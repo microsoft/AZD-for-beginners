@@ -1,30 +1,30 @@
-# Mwongozo wa Kutatua Matatizo Maalum kwa AI
+# Mwongozo Mahususi wa Utatuzi wa Matatizo wa AI
 
-**Menyuko ya Mkuu:**
-- **📚 Nyumbani kwa Kozi**: [AZD Kwa Waandishi wa Msingi](../../README.md)
-- **📖 Sura ya Hivi Sasa**: Sura ya 7 - Kutatua Matatizo & Kurekebisha Makosa
-- **⬅️ Iliyopita**: [Mwongozo wa Kurekebisha Makosa](debugging.md)
-- **➡️ Sura Ifuatayo**: [Sura ya 8: Mifumo ya Uzalishaji & Biashara](../chapter-08-production/production-ai-practices.md)
-- **🤖 Kuhusiana**: [Sura ya 2: Maendeleo ya AI-Kwanza](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Urambazaji wa Sura:**
+- **📚 Nyumbani kwa Kozi**: [AZD Kwa Waanzilishi](../../README.md)
+- **📖 Sura ya Sasa**: Sura 7 - Utatuzi wa Matatizo & Kurekebisha
+- **⬅️ Iliyotangulia**: [Mwongozo wa Kurekebisha](debugging.md)
+- **➡️ Sura Inayofuata**: [Sura 8: Mitindo ya Uzalishaji & Biashara](../chapter-08-production/production-ai-practices.md)
+- **🤖 Kuhusiana**: [Sura 2: Maendeleo ya AI-Kwanza](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-Mwongozo huu wa kina wa kutatua matatizo unashughulikia matatizo ya kawaida wakati wa kupeleka suluhisho za AI kwa AZD, ukitoa suluhisho na mbinu za kurekebisha makosa maalum kwa huduma za Azure AI.
+Mwongozo huu kamili wa utatuzi wa matatizo unashughulikia masuala yanayojitokeza wakati wa kupeleka suluhisho za AI kwa kutumia AZD, ukitoa suluhisho na mbinu za kurekebisha zinazohusiana na huduma za Azure AI.
 
-> **Eneo:** Amri zinatumia majina ya rasilimali kama mifano; zibadilishe na kuchagua usajili sahihi. Sehemu za Bicep ni vipande vya kuunganishwa kwenye kiolezo kilichopo, si utekelezaji wa pekee. Vipande vya Python vinahitaji SDK na usanidi wa programu ulioainishwa. Hakuna utekelezaji wa moja kwa moja wa Azure uliofanyika kwa ukaguzi huu.
+> **Muktadha:** Amri zinatumia majina ya rasilimali kama mfano; badilisha na chagua usajili sahihi. Vipande vya Bicep ni vipande vya kuunganishwa kwenye kiolezo kilichopo, si utekelezaji wa pekee. Vipande vya Python vinahitaji SDK zilizotajwa na usanidi wa programu. Hakukuwa na utekelezaji wa moja kwa moja wa Azure kwa mapitio haya.
 
-## Jedwali la Yaliyomo
+## Jedwali la Maudhui
 
-- [Matatizo ya Huduma ya Microsoft Foundry Models](#microsoft-foundry-models-service-issues)
-- [Matatizo ya Utafutaji wa Azure AI](#azure-ai-search-problems)
-- [Matatizo ya Utekelezaji wa Container Apps](#container-apps-deployment-issues)
+- [Masuala ya Huduma za Microsoft Foundry Models](#microsoft-foundry-models-service-issues)
+- [Matatizo ya Azure AI Search](#azure-ai-search-problems)
+- [Masuala ya Utekelezaji wa Container Apps](#container-apps-deployment-issues)
 - [Makosa ya Uthibitishaji na Ruhusa](#authentication-and-permission-errors)
 - [Kushindwa kwa Utekelezaji wa Modeli](#model-deployment-failures)
-- [Matatizo ya Utendaji na Upanuzi](#performance-and-scaling-issues)
-- [Usimamizi wa Gharama na Kiwango](#cost-and-quota-management)
-- [Zana na Mbinu za Kurekebisha Makosa](#debugging-tools-and-techniques)
+- [Masuala ya Utendaji na Upanuzi](#performance-and-scaling-issues)
+- [Usimamizi wa Gharama na Kiasi](#cost-and-quota-management)
+- [Zana na Mbinu za Kurekebisha](#debugging-tools-and-techniques)
 
-## Matatizo ya Huduma ya Microsoft Foundry Models
+## Masuala ya Huduma za Microsoft Foundry Models
 
-### Tatizo: Huduma ya OpenAI Haipatikani Kanda Hiyo
+### Tatizo: Huduma ya OpenAI Haipatikani katika Eneo
 
 **Dalili:**
 ```
@@ -32,13 +32,13 @@ Error: The requested resource type is not available in the location 'westus'
 ```
 
 **Sababu:**
-- Microsoft Foundry Models haipatikani katika kanda iliyochaguliwa
-- Kiwango kilichotumika katika kanda zinazopendekezwa kimekamilika
-- Mipaka ya uwezo wa kanda
+- Huduma za Microsoft Foundry Models hazipatikani katika eneo lililochaguliwa
+- Kiasi kimeisha katika maeneo yanayopendelewa
+- Vizuizi vya uwezo wa kikanda
 
 **Suluhisho:**
 
-1. **Kagua Upatikanaji wa Kanda:**
+1. **Angalia Upatikanaji wa Eneo:**
 ```bash
 # Inspect model/deployment-type offerings in a candidate region
 az cognitiveservices model list --location eastus2 --output json
@@ -53,7 +53,7 @@ azd env set AZURE_LOCATION eastus2
 # through infra/main.parameters.json as documented by the template.
 ```
 
-3. **Tumia Kanda Mbali Mbali:**
+3. **Tumia Maeneo Mbadala:**
 ```bicep
 // infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
@@ -65,7 +65,7 @@ azd env set AZURE_LOCATION eastus2
 param openAiLocation string = 'eastus2'
 ```
 
-### Tatizo: Kiwango cha Utekelezaji cha Modeli Kimezidiwa
+### Tatizo: Kiasi cha Utekelezaji wa Modeli Kimezidiwa
 
 **Dalili:**
 ```
@@ -74,15 +74,15 @@ Error: Deployment failed due to insufficient quota
 
 **Suluhisho:**
 
-1. **Kagua Kiwango Cha Sasa:**
+1. **Angalia Kiasi cha Sasa:**
 ```bash
 # Check quota usage
 az cognitiveservices usage list \
   --location eastus2 --output table
 ```
 
-2. **Ombi la Kuongeza Kiwango:**
-Tumia mchakato wa usimamizi wa kiwango katika lango la Foundry kwa usajili, kanda, modeli, na aina ya utekelezaji iliyoathirika. Angalia [mwongozo rasmi wa kiwango](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). Ombi la kiwango cha VM haliongezi kiwango cha modeli.
+2. **Omba Kuongezwa kwa Kiasi:**
+Tumia mtiririko wa usimamizi wa kiasi katika lango la Foundry kwa usajili, eneo, modeli, na aina ya utekelezaji iliyoguswa. Angalia [miongozo rasmi ya kiasi](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). Ombi la kiasi la VM haliongezwi kiasi cha modeli.
 
 3. **Boresha Uwezo wa Modeli:**
 ```bicep
@@ -104,7 +104,7 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }
 ```
 
-### Tatizo: Toleo la API Halili
+### Tatizo: Toleo la API Batili
 
 **Dalili:**
 ```
@@ -119,12 +119,12 @@ Error: The API version '2023-05-15' is not available for OpenAI
 AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
-2. **Kagua Ulinganifu wa Toleo la API:**
-Angalia [marejeo ya mzunguko wa maisha wa Azure OpenAI API](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle). Toleo la API za mtoaji rasilimali za ARM **halisitishi** orodha ya toleo za API za inference/data-plane. Wateja wapya wa v1 hutumia `/openai/v1/` bila tarehe ya `api-version`; usichanganye usanidi wa wateja wawili.
+2. **Angalia Ulinganifu wa Toleo la API:**
+Angalia [marejeleo ya mzunguko wa maisha ya API ya Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle). Toleo za API za mtoaji rasilimali za ARM **hazitoi** toleo za API za upelelezi/ujiandaaji data. Wateja wapya wa v1 hutumia `/openai/v1/` bila `api-version` yenye tarehe; usichanganye usanidi huo wa wateja wawili.
 
-## Matatizo ya Utafutaji wa Azure AI
+## Matatizo ya Azure AI Search
 
-### Tatizo: Kiwango cha Bei cha Huduma ya Utafutaji Hakitoshi
+### Tatizo: Kiwango cha Bei cha Huduma ya Utafutaji Kinachokosekana
 
 **Dalili:**
 ```
@@ -133,9 +133,9 @@ Error: Semantic search requires Basic tier or higher
 
 **Suluhisho:**
 
-1. **Tumia Kiwango cha Bei Kinachoungwa Mkono:**
+1. **Tumia Kiwanda cha Bei Kinachoungwa Mkono:**
 
-Kiwigo cha semantiki kinahitaji Basic au kikubwa zaidi. Kuondoka kutoka Free/Basic kwenda kiwango kingine kunaweza kuhitaji kuunda huduma mpya ya utafutaji na kujenga upya viwango; kuhariri SKU si kuboresha moja kwa moja.
+Kiwango cha semantic kinahitaji Basic au juu zaidi. Kuweka kiwango kutoka Free/Basic hadi kiwango tofauti kunaweza kuhitaji kuunda huduma mpya ya utafutaji na kujenga upya faharasa; kuhariri SKU si kuboresha kwa hakika mahali hapo.
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -154,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **Zima Utafutaji wa Semantiki (Maendeleo):**
+2. **Zima Utafutaji wa Semantic (Maendeleo):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -168,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### Tatizo: Kushindwa kwa Uundaji wa Kiwango
+### Tatizo: Kushindwa Kuunda Faharasa
 
 **Dalili:**
 ```
@@ -185,7 +185,7 @@ az search admin-key show \
   --resource-group YOUR_RG
 ```
 
-2. **Kagua Mchoro wa Kiwango:**
+2. **Kagua Mchoro wa Faharasa:**
 ```python
 # Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
@@ -202,7 +202,7 @@ def validate_index_schema(index_definition):
             raise ValueError(f"Missing required field: {required}")
 ```
 
-3. **Tumia Kitambulisho Kilichosimamiwa:**
+3. **Tumia Utambulisho Ulio Simamiwa:**
 ```bicep
 // Grant index-definition management permissions to the managed identity.
 // Search Index Data Contributor manages documents, not index definitions.
@@ -217,9 +217,9 @@ resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 }
 ```
 
-## Matatizo ya Utekelezaji wa Container Apps
+## Masuala ya Utekelezaji wa Programu za Kontena
 
-### Tatizo: Kushindwa kwa Ujenzi wa Container
+### Tatizo: Kushindwa Kujenga Kontena
 
 **Dalili:**
 ```
@@ -250,7 +250,7 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **Thibitisha Kutegemea:**
+2. **Thibitisha Vitegemezi:**
 ```txt
 # Dependency names for these snippets. Resolve supported versions in your
 # project's environment, test together, then commit a lock/pinned requirements file.
@@ -275,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### Tatizo: Kushindwa kwa Kuanzisha Container App
+### Tatizo: Kushindwa Kuanza Programu ya Kontena
 
 **Dalili:**
 ```
@@ -284,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **Suluhisho:**
 
-1. **Ongeza Muda wa Kusubiri Kuanzishwa:**
+1. **Ongeza Muda wa Kukubali Kuanzisha:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -317,7 +317,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **Boresha Uingizaji wa Modeli:**
+2. **Boresha Upakaji wa Mfano:**
 ```python
 # Lazy load models to reduce startup time
 # Illustrative skeleton: implement _initialize_client and synchronize concurrent
@@ -352,7 +352,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## Makosa ya Uthibitishaji na Ruhusa
 
-### Tatizo: Ruhusa ya Kitambulisho Kilichosimamiwa Imekataliwa
+### Tatizo: Ruhusa ya Utambulisho Ulioendeshwa Imekataliwa
 
 **Dalili:**
 ```
@@ -361,7 +361,7 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **Suluhisho:**
 
-1. **Thibitisha Miaridhi ya Roli:**
+1. **Thibitisha Uteuzi wa Nafasi:**
 ```bash
 # Check current role assignments
 az role assignment list \
@@ -369,7 +369,7 @@ az role assignment list \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
 
-2. **Weka Roli Zinazohitajika:**
+2. **Weka Nafasi Zinazohitajika:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -403,9 +403,9 @@ def test_authentication():
 test_authentication()
 ```
 
-Upatikanaji wa tokeni unaonyesha uthibitishaji, si ruhusa ya kuitisha modeli. Jaribu operesheni inayokusudiwa kando. Kwenye eneo la nyumba, `DefaultAzureCredential` inaweza kutumia vibali vya msanidi; Azure, hakikisha kitambulisho kilichosimamiwa kinachokusudiwa kimechaguliwa.
+Kupata tokeni kunaonyesha uthibitishaji, si ruhusa ya kuitisha mfano. Jaribu operesheni inayokusudiwa tofauti. Kwenye kompyuta yako, `DefaultAzureCredential` inaweza kutumia sifa za msanidi; kwenye Azure, thibitisha utambulisho ulioendeshwa unaokusudiwa umechaguliwa.
 
-### Tatizo: Upatikanaji wa Key Vault Umekataliwa
+### Tatizo: Kupata Key Vault Kumekataliwa
 
 **Dalili:**
 ```
@@ -416,7 +416,7 @@ Error: The user, group or application does not have secrets get permission
 
 1. **Toa Ruhusa za Key Vault:**
 
-Tumia kipande cha sera ya ufikiaji ifuatayo kwa kundi lenye `enableRbacAuthorization: false` pekee. Kwa Ghuba yenye RBAC, tumia chaguo la 2; kuongeza sera ya ufikiaji hakuiti ufikiaji wa data-plane kwa hali ya RBAC.
+Tumia sehemu ya sera ya ufikiaji ifuatayo kwa vault iliyo na `enableRbacAuthorization: false` pekee. Kwa vault inayotumia RBAC, tumia chaguo la 2; kuongeza sera ya ufikiaji hakiwezi kutoa ufikiaji wa data-plane katika hali ya RBAC.
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -437,7 +437,7 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 
 2. **Tumia RBAC Badala ya Sera za Ufikiaji:**
 
-Ghuba lazima iwe na `enableRbacAuthorization: true`; kubadilisha mifano ya ruhusa kunahitaji mpito uliopangwa wa ufikiaji uliopo.
+Vault inapaswa kuwa na `enableRbacAuthorization: true`; kubadilisha mifumo ya ruhusa kunahitaji mpango wa kuhamisha ufikiaji uliopo.
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -450,9 +450,9 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## Kushindwa kwa Utekelezaji wa Modeli
+## Kushindwa Kusambaza Mfano
 
-### Tatizo: Toleo la Modeli Halipatikani
+### Tatizo: Toleo la Mfano Halipatikani
 
 **Dalili:**
 ```
@@ -461,7 +461,7 @@ Error: Model version 'gpt-4-32k' is not available
 
 **Suluhisho:**
 
-1. **Angalia Modeli Zilizopo:**
+1. **Angalia Mifano Iliyo Patikana:**
 ```bash
 # List available models
 az cognitiveservices account list-models \
@@ -471,7 +471,7 @@ az cognitiveservices account list-models \
   --output table
 ```
 
-2. **Chagua Modeli Iliyo Patikana Ibukishwe Sawa:**
+2. **Chagua Mfano Iliyo Patikana kwa Uwazi:**
 ```bicep
 // Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
@@ -498,7 +498,7 @@ resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@202
 }
 ```
 
-3. **Thibitisha Modeli Kabla ya Utekelezaji:**
+3. **Thibitisha Mfano Kabla ya Kusambaza:**
 ```bash
 # Management-plane catalog for the actual account
 az cognitiveservices account list-models \
@@ -506,18 +506,18 @@ az cognitiveservices account list-models \
 # Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
-## Matatizo ya Utendaji na Upanuzi
+## Masuala ya Utendaji na Upanuzi
 
-### Tatizo: Majibu Yenye uchelewe Mkubwa
+### Tatizo: Majibu ya Kuchelewa Sana
 
 **Dalili:**
 - Muda wa majibu > sekunde 30
-- Makosa ya muda wa kusubiri
-- Uzoefu mbaya wa mtumiaji
+- Makosa ya muda umekwisha (timeout)
+- Uzoefu duni wa mtumiaji
 
 **Suluhisho:**
 
-1. **Tekeleza Muda wa Kusubiri Maombi:**
+1. **Tekeleza Muda wa Kusubiri Majibu:**
 ```python
 # Configure proper timeouts
 import httpx
@@ -532,7 +532,7 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **Ongeza Uhifadhi wa Majibu:**
+2. **Ongeza Kuhifadhia Majibu:**
 ```python
 # Redis cache for responses
 import redis.asyncio as redis
@@ -552,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **Sanidi Usanidi wa Kujipandisha Kiwango Kiotomatiki:**
+3. **Sanidi Ujazo wa Kujiendesha Kwa-Auto:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -643,12 +643,12 @@ class MemoryOptimizedAI:
 
 ## Usimamizi wa Gharama na Kiwango
 
-### Tatizo: Gharama Zinazozidi Kutarajiwa
+### Tatizo: Gharama za Juu za Ghafla
 
 **Dalili:**
-- Bili ya Azure zaidi ya ilivyotarajiwa
-- Matumizi ya tokeni yamezidi makadirio
-- Tahadhari za bajeti zimetokea
+- Bili ya Azure juu zaidi ya ilivyotarajiwa
+- Matumizi ya tokeni yanazidi makisio
+- Onyo za bajeti zimeanzishwa
 
 **Suluhisho:**
 
@@ -671,9 +671,9 @@ class TokenTracker:
         return total_tokens
 ```
 
-Hii ni counter ya kumbukumbu inayoonyesha mfano, si udhibiti wa matumizi ya kila mwezi: huanzishwa upya baada ya kuanzisha, haishiriki kati ya nakala, na huangalia matumizi baada ya simu pekee. Kikomo halisi kinahitaji uhasibu sugu, uhifadhi salama wa mi concurrent kabla ya maombi, na sera ya upya kila mwezi. Vipimo vya kumbukumbu za container pia lazima viangalie vikwazo vya cgroup; `psutil.virtual_memory()` si kipimo cha uhakika cha kikomo cha container, na ukusanyaji wa takataka hauzimishi kikomo cha kumbukumbu.
+Hii hesabu ya kumbukumbu ni mfano, si udhibiti wa matumizi ya kila mwezi: huanzishwa upya baada ya kuanzisha, haitaunganishwi kati ya nakala, na inalenga matumizi baada ya simu tu. Kiwango halisi kinahitaji uhasibu thabiti, uhifadhi salama wa ushindani kabla ya maombi, na sera ya upya kila mwezi. Sentimiment ya kumbukumbu ya chombo inapaswa pia kuzingatia mipaka ya cgroup; `psutil.virtual_memory()` sio kipimo cha kuaminika cha kikomo cha chombo, na ukusanyaji wa takataka hauendeshi kikomo cha kumbukumbu.
 
-2. **Sanidi Tahadhari za Gharama:**
+2. **Weka Onyo za Gharama:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
@@ -699,9 +699,9 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-Taja `budgetStartDate` na `budgetEndDate` kwenye kiolezo chako. Bajeti hutangaza; hazizui rasilimali wala kuweka kikomo kadi cha matumizi.
+Tangaza `budgetStartDate` na `budgetEndDate` katika kiolezo chako. Bajeti hutuma arifa; hazizuizi rasilimali wala kuanzisha kikomo kizito cha matumizi.
 
-3. **Boresha Uteuzi wa Modeli:**
+3. **Boresha Uteuzi wa Mfano:**
 ```python
 # Cost-aware model selection
 MODEL_COST_TIERS = {
@@ -738,19 +738,22 @@ azd monitor --live
 azd env get-values
 ```
 
-### Amri za Ongezeko la AZD AI kwa Uchunguzi
+### Amri za Kiongezi cha AZD AI kwa Uchunguzi
 
-Ikiwa uliweka mawakala kwa kutumia `azd ai agent init`, zana za ziada zipo:
+Ikiwa umeweka mawakala kwa kutumia `azd ai agent init`, zana hizi za ziada zinapatikana:
 
 ```bash
-# Ensure the agents extension is installed
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
 # Check project storage permissions and agent configuration
 azd ai agent doctor
 
 # Inspect the deployed endpoint
 azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
 
 # Use the MCP server to let AI tools query project state
 azd mcp start
@@ -759,15 +762,17 @@ azd mcp start
 azd infra generate
 ```
 
-> **Kipengele:** Tumia `azd infra generate` kuandika IaC kwenye disk ili uchunguze hasa rasilimali gani ziliwekwa. Hii ni muhimu sana wakati wa kurekebisha matatizo ya usanidi wa rasilimali. Angalia [marejeo ya AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) kwa maelezo kamili.
+> **Kidokezo:** Tumia `azd infra generate` kuandika IaC kwenye diski ili uweze kuchunguza hasa rasilimali zilizotolewa. Hii ni muhimu sana wakati wa kurekebisha matatizo ya usanidi wa rasilimali. Tazama [marejeleo ya AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) kwa maelezo kamili.
 
-**Uchunguzi unajua toleo (2026-11-04):** Mawakala wa `1.0.0-beta.23` yanahitaji `azd >= 1.37.0`; sasisha CLI kuu kabla ya ongezeko lisiloendana. Toa la wakala huu linaleta onyo la RBAC za msanidi katika matokeo ya mwisho ya utekelezaji na linaonyesha toleo lilohusika katika kushindwa kwa uanzilishi/muda uliopitwa. Muda uliopita hauonyeshi kuwa utekelezaji umefeli: chunguza toleo lilijaribiwa kabla ya kujaribu tena. Pia linaondoa wito wa A2A 0.3 unaonyesha ujumbe wa mzunguko wa maisha badala ya majibu yaliyokamilika. Core `azd 1.37.1` inarekebisha usambazaji wa kufuta kati ya ongezeko; `1.37.2` inaboresha uthibitisho muhimu wa utoaji na uendeshaji wa kufuta.
+**Uchunguzi wa mtiririko wa GA (2026-11-09):** Hakikisha `azd version` ni angalau 1.37.0 na chunguza `azd ext list --installed`. Sasisha CLI kuu kwanza kwa `azd update` au kituo cha kusakinisha, kisha sasisha kifurushi kwa `azd ext upgrade microsoft.foundry`. Kwa kushindwa kwa ndani, angalia uv wa sasa, Python 3.13+ kwa mfano wa msingi, `PYTHONNOUSERSITE: "1"` katika usanidi wa huduma yake, na stakabadhi za Azure zinazotumiwa na `DefaultAzureCredential`. Endelea kuendesha `azd ai agent run` wakati unatekeleza `--local` kutoka kwenye terminal ya pili kwenye saraka ya mradi.
 
-Ikiwa amri ya tathmini ya funzo la zamani inayochapisha tu mwongozo wa mpito, weka `azure.ai.evaluations` (`1.0.0-beta.2` inahitaji `azd >= 1.33.0`) na tumia `azd ai eval init`, `generate`, na `run start`. Kipengele cha optimization `--config` hakikubali tena faili za tathmini za zamani. Angalia [mpito wa tathmini](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) na [mpito wa optimization](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+Mafanikio ya utoaji hayaonyeshi kuwa mendelezi ana upatikanaji wa data-plane. Angalia onyo za RBAC na [matrix ya ruhusa za mgeni aliye hifadhiwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions). Muda wa kusubiri hauoneshi kushindwa kwa utekelezaji: chunguza toleo lililojaribiwa na kumbukumbu kabla ya kujaribu tena. Mawakala wa awali beta.23 waliboresha onyo hizi na matokeo ya A2A; marekebisho hayo ya kihistoria yameelezwa katika [noti za toleo](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes), si sharti la kusakinisha beta hiyo.
 
-### Kurekebisha Makosa ya Programu
+Ikiwa `azd ai eval` haipatikani, saka `azure.ai.evaluations` kwa tofauti; kifurushi cha GA hakijijumuishi. Ikiwa amri ya tathmini ya wakala ya mafunzo ya zamani inachapisha tu mwongozo wa uhamisho, tumia mtiririko wa kazi wa tofauti wa `azd ai eval`. `--config` ya uboreshaji haikubali tena faili za tathmini za urithi. Angalia [uhamisho wa tathmini](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) na [uhamisho wa uboreshaji](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
 
-1. **Kuingiza Logi kwa Muundo:**
+### Urekebishaji wa Programu
+
+1. **Kulogwa Kwa Muundo:**
 ```python
 import logging
 import json
@@ -791,7 +796,7 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **Vituo vya Ukaguzi wa Afya:**
+2. **Mafanikio ya Angalo za Ukaguzi wa Afya:**
 ```python
 # Integration fragment: add to an existing FastAPI app, protect this diagnostic
 # endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
@@ -855,39 +860,39 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## Msimbo wa Makosa Yanayojirudia na Suluhisho
+## Msimbo wa Makosa ya Kawaida na Suluhisho
 
 | Msimbo wa Kosa | Maelezo | Suluhisho |
 |------------|-------------|----------|
-| 401 | Hauruhusiwi | Kagua funguo za API na usanidi wa kitambulisho kilichosimamiwa |
-| 403 | Imekwama | Thibitisha miaridhi ya majukumu ya RBAC |
-| 429 | Kiwango Kimezuiwa | Tekeleza mantiki ya kurudia na kuongezeka kwa muda wa kusubiri |
-| 500 | Kosa la Seva ya Ndani | Kagua hali ya utekelezaji wa modeli na vikumbusahisho |
-| 503 | Huduma Haipatikani | Thibitisha afya ya huduma na upatikanaji wa kanda |
+| 401 | Hauruhusiwi | Kagua funguo za API na usanidi wa utambulisho uliosimamiwa |
+| 403 | Imepigwa Marufuku | Thibitisha upangaji wa kazi za RBAC |
+| 429 | Mkondo Umeachwa Kiasi | Tekeleza mantiki ya jaribio tena kwa upunguzaji wa kuzidi |
+| 500 | Kosa la Ndani la Seva | Kagua hali ya usambazaji wa mfano na kumbukumbu |
+| 503 | Huduma Haipatikani | Hakikisha afya ya huduma na upatikanaji wa kikanda |
 
-## Hatua Ifuatayo
+## Hatua Zifuatazo
 
-1. **Pitisha [Mwongozo wa Utekelezaji wa AI Modeli](../chapter-02-ai-development/ai-model-deployment.md)** kwa mbinu bora za utekelezaji
-2. **Kamilisha [Mawazo ya Uzalishaji ya AI](../chapter-08-production/production-ai-practices.md)** kwa suluhisho tayari kwa biashara
-3. **Jiunge na [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** kwa msaada wa jamii
-4. **Wasilisha matatizo** kwenye [hifadhi ya AZD GitHub](https://github.com/Azure/azure-dev) kwa matatizo maalum ya AZD
+1. **Pitia [Mwongozo wa Usambazaji wa Mfano wa AI](../chapter-02-ai-development/ai-model-deployment.md)** kwa mbinu bora za usambazaji
+2. **Kamilisha [Mazingira ya AI kwa Uzalishaji](../chapter-08-production/production-ai-practices.md)** kwa suluhisho zenye ufanisi wa viwandani
+3. **Jiunge na [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** kwa msaada wa jumuiya
+4. **Tuma matatizo** kwenye [hifadhidata ya GitHub ya AZD](https://github.com/Azure/azure-dev) kwa matatizo maalum ya AZD
 
 ## Rasilimali
 
-- [Utaratibu wa kutatua matatizo ya ukomo na utendaji wa Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
-- [Kutatua Matatizo ya Container Apps](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Kutatua Matatizo ya Azure AI Search](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Ujuzi wa Mwakala wa Azure Diagnostics**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - Sakinisha ujuzi wa kutatua matatizo wa Azure katika mhariri wako: `npx skills add microsoft/github-copilot-for-azure`
+- [Utatuzi wa shida za ukiukaji na kupunguza kwa Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Utatuzi wa shida za Container Apps](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Utatuzi wa shida za Azure AI Search](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Ujuzi wa Wakala wa Azure Diagnostics**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - Sakinisha ujuzi wa utatuzi wa Azure katika mhariri wako: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Menyuko ya Mkuu:**
-- **📚 Nyumbani kwa Kozi**: [AZD Kwa Waandishi wa Msingi](../../README.md)
-- **📖 Sura ya Hivi Sasa**: Sura ya 7 - Kutatua Matatizo & Kurekebisha Makosa
-- **⬅️ Iliyopita**: [Mwongozo wa Kurekebisha Makosa](debugging.md)
-- **➡️ Sura Ifuatayo**: [Sura ya 8: Mifumo ya Uzalishaji & Biashara](../chapter-08-production/production-ai-practices.md)
-- **🤖 Kuhusiana**: [Sura ya 2: Maendeleo ya AI-Kwanza](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 Marejeleo**: [Kutatua Matatizo za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+**Uvinjari wa Sura:**
+- **📚 Nyumbani kwa Kozi**: [AZD Kwa Waanzilishi](../../README.md)
+- **📖 Sura ya Sasa**: Sura 7 - Utatuzi wa Shida na Urekebishaji
+- **⬅️ Iliyopita**: [Mwongozo wa Urekebishaji](debugging.md)
+- **➡️ Sura Ifuatayo**: [Sura 8: Mifumo ya Uzalishaji na Biashara](../chapter-08-production/production-ai-practices.md)
+- **🤖 Kuhusiana**: [Sura 2: Maendeleo ya kwanza AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 Marejeleo**: [Utatuzi wa shida za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
