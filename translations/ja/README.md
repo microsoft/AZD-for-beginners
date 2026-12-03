@@ -186,7 +186,7 @@ az login
 azd auth login
 ```
 
-どれが必要か迷ったら、[Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup) のフルセットアップフローを参照してください。
+どれが必要か迷ったら、[インストールとセットアップ](docs/chapter-01-foundation/installation.md#authentication-setup) のフルセットアップフローを参照してください。
 
 ### ステップ 3: 最初のアプリをデプロイ
 
