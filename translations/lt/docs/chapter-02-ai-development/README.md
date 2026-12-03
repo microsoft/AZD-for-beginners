@@ -1,39 +1,43 @@
-# 2 skyrius: AI-Pirmasis kūrimas
+# 2 skyrius: AI-pirmoji plėtra
 
-**📚 Kursas**: [AZD Pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 4-5 valandos su praktiniu užsiėmimu | **⭐ Sudėtingumas**: Tarpinis
+**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 4-5 valandos įskaitant seminarą | **⭐ Sudėtingumas**: Vidutinis
 
 ---
 
 ## Apžvalga
 
-Šiame skyriuje daugiausia dėmesio skiriama AI pagrįstų programų diegimui naudojant Azure Developer CLI ir Microsoft Foundry paslaugas. Nuo paprastų AI pokalbių programėlių iki protingų agentų su įrankiais.
+Šis skyrius skirtas diegti AI pagrindu veikiančias programas naudojant Azure Developer CLI ir Microsoft Foundry paslaugas. Nuo paprastų AI pokalbių programėlių iki intelektualių agentų su įrankiais.
 
-> **Išleidimo apžvalga (2026-11-04):** AI CLI gairės buvo patikrintos pagal paskelbtą `azd` `1.37.2`, `azure.ai.agents` `1.0.0-beta.23` ir `azure.ai.evaluations` `1.0.0-beta.2` dokumentaciją/šaltinius. Naudokite `azd >= 1.37.0` sujungtam darbo eigai. Vertinimams dabar naudojama atskira `azd ai eval` vardų sritis; žr. [išleidimo pakeitimus ir migracijos gaires](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). Tai nėra tiesioginis diegimo patvirtinimas.
+> **Foundry GA atnaujinimas (2026-11-09):** „`microsoft.foundry` 1.0“ paketas yra [plačiai prieinamas](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Naudokite `azd >= 1.37.0`; vertinimai išlieka atskira diegimo dalimi. [Hostingomo agento vedlys](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) apima vietinį Agent Inspector testavimą ir nuotolinį kodo diegimą. Tai dokumentacijos apžvalga, o ne tiesioginis diegimo patvirtinimas; pasirenkamos peržiūros funkcijos išsaugo savo būseną.
 
 ## Mokymosi tikslai
 
-Vykdydami šį skyrių jūs:
-- Optimizuosite AI programas naudodami iš anksto sukurtus AZD šablonus
+Užbaigę šį skyrių, jūs:
+- Diegsite DI programėles naudodami iš anksto sukurtus AZD šablonus
 - Suprasite Microsoft Foundry integraciją su AZD
-- Konfigūruosite ir pritaikysite AI agentus su įrankiais
-- Diegsite RAG (Retrieval-Augmented Generation) programas
+- Įdiegsite GA paketą ir išbandysite talpinamą agentą vietoje prieš diegiant jo šaltinį Foundry aplinkoje
+- Peržvelgsite `azure.yaml`, vertinimo priemones ir projektų valymą naujo prieš pakartotinai naudojamą
+- Konfigūruosite ir pritaikysite DI agentus su įrankiais
+- Diegsite RAG (Retrieval-Augmented Generation) programėles
 
 ---
 
 ## 📚 Pamokos
 
-| # | Pamoka | Aprašymas | Laikas |
+| # | Pamoka | Aprašymas | Trukmė |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry integracija](microsoft-foundry-integration.md) | Susiekite AZD su Foundry paslaugomis | 30 min |
-| 2 | [AI agentų vadovas](agents.md) | Diegkite intelektualius agentus su įrankiais | 45 min |
-| 3 | [AI modelių diegimas](ai-model-deployment.md) | Diegkite ir konfigūruokite AI modelius | 30 min |
-| 4 | [AI praktinis užsiėmimas](ai-workshop-lab.md) | Praktika: Išnagrinėkite šabloną ir suplanuokite konvertavimą | 2-3 valandos |
+| 1 | [Microsoft Foundry integracija](microsoft-foundry-integration.md) | GA paketas, vietinis ir debesų paslaugų agentų srautas bei vertinimai | 60 min |
+| 2 | [DI agentų vadovas](agents.md) | Išdėstykite išmanius agentus su įrankiais | 45 min |
+| 3 | [DI modelio diegimas](ai-model-deployment.md) | Diegti ir konfigūruoti DI modelius | 30 min |
+| 4 | [DI dirbtuvės laboratorija](ai-workshop-lab.md) | Praktika: Išnagrinėkite šabloną ir suplanuokite konversiją | 2-3 valandos |
 
 ---
 
-## 🚀 Greitas pradžia
+## 🚀 Greitas pradėjimas
 
-Pasirinkite vieną parinktį naujame tuščiame kataloge. Gale esantis `.` inicijuoja esamą katalogą; kitu atveju AZD gali sukurti poskyrį nekeisdamas jūsų apvalkalo darbo katalogo.
+Pasirinkite vieną variantą naujame tuščiame kataloge. Sekantis `.` inicializuoja esamą katalogą; kitu atveju AZD gali sukurti poaplankį nekeisdamas jūsų apvalkalo darbinio katalogo.
+
+Dėl **GA talpinamo agento kodo diegimo kelio** pradėkite nuo [gido vedamo žingsnio](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Tam reikalingas AZD 1.37.0+, dabartinis uv, Python 3.13+, Foundry leidimai ir modelio kvota. Toliau pateikti pilni programos šablonai yra alternatyvos, o ne prielaidos tam gidui.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -51,33 +55,33 @@ azd up
 
 ---
 
-## 🤖 Pasižymintys AI šablonai
+## 🤖 Rekomenduojami AI šablonai
 
 | Šablonas | Aprašymas | Paslaugos |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG pokalbis su citatomis | OpenAI + AI Search |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG pokalbis su nuorodomis | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI agentas su įrankiais | AI Agent Service |
 | [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Pagrindinis AI pokalbis | OpenAI + Container Apps |
 
 ---
 
-## 💰 Sąnaudų supratimas
+## 💰 Sąnaudų suvokimas
 
-Tai yra iliustraciniai intervalai, o ne kainos ar limityrai; modelių srautas, Search/skaičiavimo SKU, regionas ir pasirenkamos funkcijos gali viršyti juos. Prieš teikdami paslaugas, peržiūrėkite pasirinkto pavyzdžio esamas kainų gaires.
+Tai iliustraciniai intervalai, ne kainos ar ribos; modelio srautas, Search/compute SKU, regionas ir papildomos funkcijos gali viršyti juos. Prieš pradėdami patikrinkite pasirinktos pavyzdinės versijos dabartines kainų gaires.
 
-| Aplinka | Numatomos mėnesinės išlaidos |
-|-------------|----------------------------|
-| Kūrimas | $80-150 |
-| Parengimas | $150-300 |
-| Gamyba | $300-3,500+ |
+| Aplinka | Numatomos mėnesinės sąnaudos |
+|-------------|----------------------|
+| Vystymas | 80–150 $ |
+| Testavimas | 150–300 $ |
+| Gamyba | 300–3 500+ $ |
 
-**Patariama:** Paleiskite `azd down` po testavimo, kad išvengtumėte mokesčių.
+**Valymas:** Prieš patvirtindami peržiūrėkite `azd down`: naujai sukurtam Foundry projektui ši komanda ištrina išteklių grupę ir viską joje. Pakartotinai naudojamam Foundry projektui ji palieka projektą ir agentų išteklius vietoje; norėdami atskirai pašalinti nepageidaujamus išteklius, vadovaukitės [valymo gairėmis](microsoft-foundry-integration.md#7-clean-up-deliberately).
 
 ---
 
 ## 🔗 Navigacija
 
-| Krytis | Skyrius |
+| Kryptis | Skyrius |
 |-----------|---------|
 | **Ankstesnis** | [1 skyrius: Pagrindai](../chapter-01-foundation/README.md) |
 | **Kitas** | [3 skyrius: Konfigūracija](../chapter-03-configuration/README.md) |
@@ -87,9 +91,9 @@ Tai yra iliustraciniai intervalai, o ne kainos ar limityrai; modelių srautas, S
 
 ## 📖 Susiję ištekliai
 
-- [AI trikčių šalinimas](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Gamybos AI praktikos](../chapter-08-production/production-ai-practices.md)
-- [Application Insights](../chapter-06-pre-deployment/application-insights.md)
+- [DI trikčių šalinimas](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Gamybos DI praktikos](../chapter-08-production/production-ai-practices.md)
+- [Programų įžvalgos](../chapter-06-pre-deployment/application-insights.md)
 
 ---
 
