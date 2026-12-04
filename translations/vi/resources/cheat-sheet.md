@@ -1,633 +1,690 @@
-# Command Cheat Sheet - Essential AZD Commands
+# Bảng Tóm Tắt Lệnh - Các Lệnh AZD Cơ Bản
 
-**Quick Reference for All Chapters**
-- **📚 Course Home**: [AZD For Beginners](../README.md)
-- **📖 Quick Start**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI Commands**: [Chapter 2: AI-First Development](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 Advanced**: [Chapter 4: Infrastructure as Code](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**Tham khảo Nhanh cho Tất cả Các Chương**
+- **📚 Trang Khóa Học**: [AZD Cho Người Mới Bắt Đầu](../README.md)
+- **📖 Bắt Đầu Nhanh**: [Chương 1: Nền tảng & Bắt Đầu Nhanh](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 Lệnh AI**: [Chương 2: Phát Triển Ưu Tiên AI](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 Nâng Cao**: [Chương 4: Hạ Tầng Dưới Dạng Mã](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
-## Introduction
+## Giới thiệu
 
-Tài liệu tóm tắt toàn diện này cung cấp tham khảo nhanh cho các lệnh Azure Developer CLI được sử dụng thường xuyên nhất, được tổ chức theo danh mục với các ví dụ thực tế. Hoàn hảo để tra cứu nhanh trong quá trình phát triển, khắc phục sự cố và thao tác hàng ngày với các dự án azd.
+Bảng tóm tắt toàn diện này cung cấp tham khảo nhanh các lệnh Azure Developer CLI được sử dụng phổ biến nhất, được sắp xếp theo danh mục với các ví dụ thực tiễn. Hoàn hảo để tra cứu nhanh trong quá trình phát triển, xử lý sự cố, và hoạt động hàng ngày với các dự án azd.
 
-## Learning Goals
+## Mục Tiêu Học Tập
 
-Bằng cách sử dụng bảng cheat sheet này, bạn sẽ:
-- Có truy cập tức thì đến các lệnh và cú pháp Azure Developer CLI thiết yếu
+Khi sử dụng bảng tóm tắt này, bạn sẽ:
+- Có truy cập nhanh tới các lệnh và cú pháp Azure Developer CLI thiết yếu
 - Hiểu được cách tổ chức lệnh theo các danh mục chức năng và trường hợp sử dụng
-- Tham khảo các ví dụ thực tế cho các kịch bản phát triển và triển khai phổ biến
-- Truy cập các lệnh khắc phục sự cố để giải quyết sự cố nhanh chóng
-- Tìm các tùy chọn cấu hình và tùy chỉnh nâng cao một cách hiệu quả
+- Tham khảo các ví dụ thực tế cho các kịch bản phát triển và triển khai thông dụng
+- Truy cập các lệnh xử lý sự cố để nhanh chóng giải quyết vấn đề
+- Tìm thấy các tùy chọn cấu hình và tùy chỉnh nâng cao hiệu quả
 - Xác định các lệnh quản lý môi trường và quy trình làm việc đa môi trường
 
-## Learning Outcomes
+## Kết Quả Học Tập
 
-Với việc thường xuyên tham khảo bảng này, bạn sẽ có thể:
-- Thực thi các lệnh azd một cách tự tin mà không cần tham khảo tài liệu đầy đủ
-- Nhanh chóng giải quyết các vấn đề phổ biến bằng các lệnh chẩn đoán phù hợp
-- Quản lý nhiều môi trường và kịch bản triển khai một cách hiệu quả
-- Áp dụng các tính năng azd nâng cao và các tuỳ chọn cấu hình khi cần
-- Khắc phục sự cố triển khai bằng cách sử dụng chuỗi lệnh hệ thống
-- Tối ưu hóa quy trình làm việc thông qua việc sử dụng hiệu quả các phím tắt và tuỳ chọn của azd
+Thường xuyên tham khảo bảng tóm tắt này, bạn sẽ có thể:
+- Thực thi các lệnh azd tự tin mà không cần tham khảo đầy đủ tài liệu
+- Nhanh chóng khắc phục các sự cố thường gặp bằng các lệnh chẩn đoán thích hợp
+- Quản lý hiệu quả nhiều môi trường và các kịch bản triển khai
+- Ứng dụng các tính năng và tùy chọn cấu hình azd nâng cao khi cần thiết
+- Xử lý sự cố triển khai bằng các chuỗi lệnh có hệ thống
+- Tối ưu hóa quy trình làm việc thông qua việc sử dụng các phím tắt và tùy chọn azd hiệu quả
 
-## Getting Started Commands
+## Các Lệnh Bắt Đầu
 
-### Authentication
+### Xác Thực
 ```bash
-# Đăng nhập vào Azure qua AZD
+# Login to Azure via AZD
 azd auth login
 
-# Đăng nhập vào Azure CLI (AZD sử dụng điều này phía sau)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# Kiểm tra tài khoản hiện tại
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# Đặt đăng ký mặc định
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# Đăng xuất khỏi AZD
+# Logout from AZD
 azd auth logout
 
-# Đăng xuất khỏi Azure CLI
+# Logout from Azure CLI
 az logout
 ```
 
-### Project Initialization
+### Khởi Tạo Dự Án
 ```bash
-# Duyệt các mẫu có sẵn
+# Browse available templates
 azd template list
 
-# Khởi tạo từ mẫu
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# Khởi tạo trong thư mục hiện tại
+# Initialize in current directory
 azd init .
 
-# Khởi tạo với tên tùy chỉnh
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## Core Deployment Commands
+## Các Lệnh Triển Khai Cơ Bản
 
-### Complete Deployment Workflow
+### Quy Trình Triển Khai Hoàn Chỉnh
 ```bash
-# Triển khai mọi thứ (thiết lập môi trường + triển khai)
+# Deploy everything (provision + deploy)
 azd up
 
-# Triển khai với lời nhắc xác nhận bị tắt
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# Triển khai tới môi trường cụ thể
+# Deploy to specific environment
 azd up --environment production
 
-# Triển khai với tham số tùy chỉnh
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### Infrastructure Only
+### Chỉ Hạ Tầng
 ```bash
-# Cấp phát tài nguyên Azure
+# Provision Azure resources
 azd provision
 
-# 🧪 Xem trước thay đổi hạ tầng
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# Hiển thị chế độ chạy thử (dry-run) về những tài nguyên sẽ được tạo/ sửa đổi/ xóa
-# Tương tự 'terraform plan' hoặc 'bicep what-if' - an toàn để chạy, không có thay đổi nào được áp dụng.
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### Application Only
+### Chỉ Ứng Dụng
 ```bash
-# Triển khai mã ứng dụng
+# Deploy application code
 azd deploy
 
-# Triển khai dịch vụ cụ thể
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# Triển khai tất cả các dịch vụ
+# Deploy all services
 azd deploy --all
 ```
 
-### Build and Package
+### Xây Dựng và Đóng Gói
 ```bash
-# Khôi phục (tải xuống) các phụ thuộc của ứng dụng
+# Restore (download) application dependencies
 azd restore
 
-# Khôi phục một dịch vụ cụ thể
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# Xây dựng một artifact có thể triển khai mà không triển khai
+# Build a deployable artifact without deploying
 azd package
 
-# Xây dựng một dịch vụ cụ thể
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** tải xuống các phụ thuộc của ứng dụng của bạn (npm, pip, NuGet, Maven, v.v.). Nó chạy tự động trong quá trình `azd package` và `azd deploy`, vì vậy bạn hiếm khi cần gọi trực tiếp — chạy thủ công để tiền tải các phụ thuộc (ví dụ, để làm ấm cache CI hoặc làm việc ngoại tuyến sau đó).
+> **`azd restore`** tải về các phụ thuộc của ứng dụng của bạn (npm, pip, NuGet, Maven, v.v.). Nó chạy tự động khi `azd package` và `azd deploy`, nên bạn hiếm khi gọi trực tiếp—chạy thủ công để lấy trước các phụ thuộc (ví dụ, để làm nóng bộ nhớ đệm CI hoặc làm việc ngoại tuyến sau đó).
 
-> **`azd package`** xây dựng artifact có thể triển khai (một image container hoặc zip) **mà không** đẩy nó lên Azure. Sử dụng riêng lẻ để xác minh việc build thành công, kiểm tra đầu ra, hoặc tạo artifact mà một quy trình riêng sẽ triển khai sau. `azd deploy` tự động package, vì vậy bạn chỉ cần `azd package` khi muốn có artifact mà không triển khai.
+> **`azd package`** chuẩn bị một bản đóng gói có thể triển khai mà không triển khai dịch vụ ứng dụng. Hành vi phụ thuộc vào ngôn ngữ và môi trường lưu trữ: đóng gói container có thể sử dụng các bản build từ xa của Azure và xuất bản ảnh đến registry, vì vậy không nhất thiết là hoạt động ngoại tuyến hoặc không ghi lên Azure. `azd deploy` có thể đóng gói tự động; sử dụng bước đóng gói riêng khi bạn cần bản đóng gói hoặc kiểm tra build.
 
-## 🌍 Environment Management
 
-### Environment Operations
+## 🌍 Quản Lý Môi Trường
+
+### Các Hoạt Động Môi Trường
 ```bash
-# Liệt kê tất cả môi trường
+# List all environments
 azd env list
 
-# Tạo môi trường mới
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# Chọn môi trường
+# Select environment
 azd env select production
 
-# Hiển thị các môi trường có sẵn
+# Show available environments
 azd env list
 
-# Làm mới trạng thái môi trường
+# Refresh environment state
 azd env refresh
 ```
 
-### Environment Variables
+### Biến Môi Trường
 ```bash
-# Đặt biến môi trường
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# Lấy biến môi trường
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# Liệt kê tất cả các biến môi trường
+# List all environment variables
 azd env get-values
 
-# Xóa biến môi trường
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ Configuration Commands
+Các tệp môi trường là văn bản thuần. Không xem `azd env set` như kho lưu trữ bí mật; hãy sử dụng tham chiếu Key Vault hoặc managed identity phù hợp.
 
-### Global Configuration
+## ⚙️ Các Lệnh Cấu Hình
+
+### Cấu Hình Toàn Cục
 ```bash
-# Liệt kê tất cả cấu hình
+# List all configuration
 azd config show
 
-# Đặt các giá trị mặc định toàn cục
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# Xóa cấu hình
+# Remove configuration
 azd config unset defaults.location
 
-# Đặt lại toàn bộ cấu hình
+# Reset all configuration
 azd config reset
 ```
 
-### Project Configuration
+### Cấu Hình Dự Án
 ```bash
-# Kiểm tra azure.yaml
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# Hiển thị thông tin dự án
+# Show project information
 azd show
 
-# Lấy các điểm cuối dịch vụ
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 Monitoring and Diagnostics
+## 📊 Giám Sát và Chẩn Đoán
 
-### Monitoring Dashboard
+### Bảng Điều Khiển Giám Sát
 ```bash
-# Mở bảng điều khiển giám sát trên cổng Azure
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Mở số liệu trực tiếp của Application Insights
+# Open Application Insights live metrics
 azd monitor --live
 
-# Mở blade nhật ký của Application Insights
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Mở tổng quan của Application Insights
+# Open Application Insights overview
 azd monitor --overview
 ```
 
-### Viewing Container Logs
+Application Insights phải được cấu hình bởi mẫu. Tùy chọn Live Metrics của AZD hiện chưa hỗ trợ cho ứng dụng Python; hãy dùng tổng quan, nhật ký, hoặc quy trình theo dõi được tài liệu trong ví dụ thay thế.
+
+### Xem Nhật Ký Container
 ```bash
-# Xem nhật ký qua Azure CLI (cho Container Apps)
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# Theo dõi nhật ký theo thời gian thực
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Xem nhật ký từ Azure Portal
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### Log Analytics Queries
+### Truy Vấn Log Analytics
 ```bash
-# Truy cập Log Analytics qua Azure Portal
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Truy vấn nhật ký bằng Azure CLI
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ Maintenance Commands
+## 🛠️ Các Lệnh Bảo Trì
 
-### Cleanup
+### Dọn Dẹp
 ```bash
-# Xóa tất cả tài nguyên Azure
+# Remove all Azure resources
 azd down
 
-# Buộc xóa mà không cần xác nhận
+# Force delete without confirmation
 azd down --force
 
-# Xóa vĩnh viễn các tài nguyên đã bị xóa tạm thời
+# Purge soft-deleted resources
 azd down --purge
 
-# Dọn dẹp hoàn toàn
+# Complete cleanup
 azd down --force --purge
 ```
 
-### Updates
+### Cập Nhật
 ```bash
-# Kiểm tra bản cập nhật cho azd
+# Check for azd updates
 azd version
 
-# Lấy phiên bản hiện tại
+# Get current version
 azd version
 
-# Xem cấu hình hiện tại
+# View current configuration
 azd config show
 ```
 
-## 🔧 Advanced Commands
+## 🔧 Các Lệnh Nâng Cao
 
-### Pipeline and CI/CD
+### Pipeline và CI/CD
 ```bash
-# Cấu hình GitHub Actions
+# Configure GitHub Actions
 azd pipeline config
 
-# Cấu hình Azure DevOps
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# Hiển thị cấu hình pipeline
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### Infrastructure Management
+### Quản Lý Hạ Tầng
 ```bash
-# Tạo các mẫu hạ tầng
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 Xem trước và lập kế hoạch hạ tầng
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# Mô phỏng việc thiết lập hạ tầng mà không triển khai
-# Phân tích các mẫu Bicep/Terraform và hiển thị:
-# - Các tài nguyên sẽ được thêm (màu xanh lá +)
-# - Các tài nguyên sẽ được sửa đổi (màu vàng ~)
-# - Các tài nguyên sẽ bị xóa (màu đỏ -)
-# An toàn để chạy - không có thay đổi thực tế nào được thực hiện trên môi trường Azure
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# Tổng hợp hạ tầng từ azure.yaml
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
-### Project Information
+### Thông Tin Dự Án
 ```bash
-# Hiển thị trạng thái dự án và các điểm cuối
+# Show project status and endpoints
 azd show
 
-# Hiển thị thông tin dự án chi tiết dưới dạng JSON
+# Show detailed project info as JSON
 azd show --output json
 
-# Lấy các điểm cuối dịch vụ
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI & Extensions Commands
+## 🤖 Các Lệnh AI & Tiện Ích Mở Rộng
 
-### AZD Extensions
+### Tiện Ích Mở Rộng AZD
+
+Tham chiếu Foundry GA cập nhật 2026-11-09: gói `microsoft.foundry` phiên bản 1.0, công bố [Ngày 5 tháng 11 năm 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Sử dụng `azd >= 1.37.0`; các thành phần được phiên bản độc lập và các tính năng xem trước tùy chọn giữ trạng thái riêng.
+
 ```bash
-# Liệt kê tất cả các tiện ích mở rộng có sẵn (bao gồm AI)
+# List all available extensions (including AI)
 azd extension list
 
-# Cài đặt tiện ích mở rộng Foundry agents
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# Cài đặt tiện ích mở rộng agent skills (bản xem trước)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Cài đặt tiện ích mở rộng Foundry connections (bản xem trước)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# Cài đặt tiện ích mở rộng tinh chỉnh
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# Cài đặt tiện ích mở rộng mô hình tùy chỉnh
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# Nâng cấp tất cả các tiện ích mở rộng đã cài đặt
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI Agent Commands
+Gói không bao gồm đánh giá, bộ dữ liệu, tinh chỉnh, hoặc mô hình tùy chỉnh. Việc cài đặt các tiện ích mở rộng cốt lõi riêng lẻ vẫn được hỗ trợ. Theo dõi [hướng dẫn sử dụng hosted-agent GA](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) để có mẫu chạy với Python 3.13+, uv hiện tại, quyền hạn, và hạn mức mô hình.
+
+### Các Lệnh Tác Nhân AI
 ```bash
-# Khởi tạo dự án agent từ tệp manifest
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# Chỉ định một dự án Foundry cụ thể
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# Chỉ định thư mục nguồn của agent
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# Chọn đích lưu trữ
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# Kiểm tra agent đã triển khai (in độ trễ + thời gian tới byte đầu tiên)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# Hiển thị cấu hình điểm cuối trực tiếp
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# Tạo bộ dữ liệu đánh giá, sau đó tối ưu hóa agent
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# Tải xuống mã nguồn đã triển khai của một agent lưu trữ dựa trên mã
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# Xóa một agent được lưu trữ và tất cả các phiên bản của nó (--force kết thúc các phiên đang hoạt động)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
+`--template`/`-t` thay thế cho cách ghi deprecated `--manifest`/`-m`; các manifest cũ cần được di chuyển. Hiện tại không có tùy chọn agent-init `--host containerapp`. Các bản xem trước managed-harness, voice, và dài hạn cần đăng ký riêng môi trường shell/CI; xem [tham chiếu AI CLI](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+Việc thử nghiệm cục bộ vẫn sử dụng các triển khai mô hình Azure và phát sinh chi phí. Để dọn dẹp, `azd down` xóa nhóm tài nguyên dự án Foundry mới tạo, nhưng giữ lại tài nguyên dự án tái sử dụng; chỉ xóa riêng các tài nguyên không mong muốn bạn sở hữu.
+
+### Đánh Giá và Tối Ưu AI
+```bash
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22 thay thế các lệnh đánh giá cũ bằng `azd ai eval` từ `azure.ai.evaluations`. Cấu hình đánh giá mới sử dụng các khóa camelCase. Tối ưu hóa `--config` là một yêu cầu API tối ưu độc lập, **không phải** các lệnh cũ `eval.yaml` hoặc `azure.eval.yaml` mới; sử dụng `--eval`/`--eval-config` để tái sử dụng đánh giá. Xem [cài đặt đánh giá](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) và [di chuyển tối ưu hóa](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+Đoạn runner không phải là một luồng công việc hoàn chỉnh. Commit cấu hình đánh giá đã xem xét và tài sản không bí mật, cấp quyền truy cập bộ dữ liệu/đánh giá/ mô hình, và sử dụng một môi trường cho mỗi giai đoạn. Xem ví dụ [CI/CD có xác thực](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
 ### MCP Server (Alpha)
 ```bash
-# Khởi động máy chủ MCP cho dự án của bạn
+# Start the MCP server for your project
 azd mcp start
 
-# Quản lý việc chấp thuận công cụ cho các hoạt động MCP
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### Infrastructure Generation
+### Tạo Hạ Tầng
 ```bash
-# Tạo các tệp IaC từ định nghĩa dự án của bạn
+# Generate IaC files from your project definition
 azd infra generate
 
-# Tổng hợp hạ tầng từ azure.yaml
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
 
-## 🎯 Quick Workflows
+## 🎯 Quy Trình Nhanh
 
-### Development Workflow
+### Quy Trình Phát Triển
 ```bash
-# Bắt đầu dự án mới
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# Triển khai lên môi trường phát triển
+# Deploy to development
 azd env new dev
 azd up
 
-# Thực hiện thay đổi và triển khai lại
+# Make changes and redeploy
 azd deploy
 
-# Mở bảng điều khiển giám sát
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### Multi-Environment Workflow
+### Quy Trình Đa Môi Trường
 ```bash
-# Thiết lập các môi trường
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# Triển khai lên dev
+# Deploy to dev
 azd env select dev
 azd up
 
-# Kiểm tra và đẩy lên staging
+# Test and promote to staging
 azd env select staging
 azd up
 
-# Triển khai lên production
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### Troubleshooting Workflow
+### Quy Trình Xử Lý Sự Cố
 ```bash
-# Bật chế độ gỡ lỗi
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# Kiểm tra trạng thái triển khai
-azd show
-
-# Xác thực cấu hình
+# Validate configuration
 azd config show
 
-# Mở bảng điều khiển giám sát để xem nhật ký
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# Kiểm tra trạng thái tài nguyên
+# Check resource status
 azd show --output json
 ```
 
-## 🔍 Debugging Commands
+## 🔍 Các Lệnh Gỡ Lỗi
 
-### Debug Information
+### Thông Tin Gỡ Lỗi
 ```bash
-# Bật đầu ra gỡ lỗi
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# Tắt thu thập số liệu để đầu ra sạch hơn
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# Kiểm tra cấu hình hiện tại
+# Check current configuration
 azd config show
 
-# Kiểm tra trạng thái xác thực
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
-### Template Debugging
+### Gỡ Lỗi Mẫu
 ```bash
-# Liệt kê các mẫu có sẵn cùng với chi tiết
+# List available templates with details
 azd template list --output json
 
-# Hiển thị thông tin mẫu
+# Show template information
 azd template show <template-name>
 
-# Xác thực mẫu trước khi khởi tạo
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 File and Directory Commands
+## 📁 Các Lệnh Tệp và Thư Mục
 
-### Project Structure
+### Cấu Trúc Dự Án
 ```bash
-# Hiển thị cấu trúc thư mục hiện tại
+# Show current directory structure
 tree /f  # Windows
 find . -type f  # Linux/macOS
 
-# Đi tới thư mục gốc của dự án azd
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# Hiển thị thư mục cấu hình azd
-echo $AZD_CONFIG_DIR  # Thông thường ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 Output Formatting
+## 🎨 Định Dạng Đầu Ra
 
-### JSON Output
+### Đầu Ra JSON
 ```bash
-# Lấy đầu ra JSON để viết script
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# Phân tích cú pháp bằng jq
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### Table Output
+### Đầu Ra Bảng
 ```bash
-# Định dạng dưới dạng bảng
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# Xem các dịch vụ đã triển khai
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 Common Command Combinations
+## 🔧 Các Kết Hợp Lệnh Thông Dụng
 
-### Health Check Script
+### Kịch Bản Kiểm Tra Sức Khỏe
 ```bash
 #!/bin/bash
-# Kiểm tra nhanh tình trạng
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### Deployment Validation
+### Xác Thực Triển Khai
 ```bash
 #!/bin/bash
-# Xác thực trước khi triển khai
+# Pre-deployment validation
 azd show
-azd provision --preview  # Xem trước các thay đổi trước khi triển khai
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### Environment Comparison
+### So Sánh Môi Trường
 ```bash
 #!/bin/bash
-# So sánh các môi trường
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### Resource Cleanup Script
+### Kịch Bản Dọn Dẹp Tài Nguyên
 ```bash
 #!/bin/bash
-# Dọn dẹp các môi trường cũ
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
-## 📝 Environment Variables
+## 📝 Biến Môi Trường
 
-### Common Environment Variables
+### Biến Môi Trường Phổ Biến
 ```bash
-# Cấu hình Azure
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# Cấu hình AZD
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# Cấu hình ứng dụng
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 Emergency Commands
+## 🚨 Các Lệnh Khẩn Cấp
 
-### Quick Fixes
+### Sửa Nhanh
 ```bash
-# Đặt lại xác thực
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# Buộc làm mới môi trường
+# Force refresh environment
 azd env refresh
 
-# Triển khai lại tất cả dịch vụ
+# Redeploy all services
 azd deploy
 
-# Kiểm tra trạng thái triển khai
+# Check deployment status
 azd show --output json
 ```
 
-### Recovery Commands
+### Các Lệnh Phục Hồi
 ```bash
-# Khôi phục sau triển khai thất bại - dọn dẹp và triển khai lại
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# Chỉ thiết lập lại cơ sở hạ tầng
+# Reprovision infrastructure only
 azd provision
 
-# Chỉ triển khai lại ứng dụng
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 Pro Tips
+## 💡 Mẹo Chuyên Nghiệp
 
-### Aliases for Faster Workflow
+### Bí Danh Cho Quy Trình Nhanh Hơn
 ```bash
-# Thêm vào .bashrc hoặc .zshrc của bạn
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### Function Shortcuts
+### Phím Tắt Chức Năng
 ```bash
-# Chuyển đổi môi trường nhanh chóng
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# Triển khai nhanh kèm giám sát
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# Trạng thái môi trường
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -636,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 Help and Documentation
+## 📖 Trợ Giúp và Tài Liệu
 
-### Getting Help
+### Nhận Trợ Giúp
 ```bash
-# Trợ giúp chung
+# General help
 azd --help
 azd help
 
-# Trợ giúp theo lệnh
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# Hiển thị thông tin phiên bản và bản dựng
+# Show version and build info
 azd version
 azd version --output json
 ```
 
-### Documentation Links
+### Liên Kết Tài Liệu
 ```bash
-# Mở tài liệu trong trình duyệt
+# Open documentation in browser
 azd docs
 
-# Hiển thị tài liệu mẫu
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**Tip**: Đánh dấu trang cheat sheet này và sử dụng `Ctrl+F` để nhanh chóng tìm các lệnh bạn cần!
+**Mẹo**: Đánh dấu trang bảng tóm tắt này và sử dụng `Ctrl+F` để nhanh chóng tìm các lệnh bạn cần!
 
 ---
 
-**Navigation**
-- **Previous Lesson**: [Preflight Checks](../docs/pre-deployment/preflight-checks.md)
-- **Next Lesson**: [Glossary](glossary.md)
+**Điều Hướng**
+- **Bài Học Trước**: [Kiểm Tra Trước Khi Bay](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **Bài Học Tiếp Theo**: [Bảng Thuật Ngữ](glossary.md)
 
 ---
 
-> **💡 Want Azure command help in your editor?** Install [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) with `npx skills add microsoft/github-copilot-for-azure` — 37 kỹ năng cho AI, Foundry, triển khai, chẩn đoán, và hơn thế nữa.
+> **💡 Muốn trợ giúp lệnh Azure trong trình soạn thảo của bạn?** Cài đặt [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) với `npx skills add microsoft/github-copilot-for-azure` — 37 kỹ năng cho AI, Foundry, triển khai, chẩn đoán, và hơn thế nữa.
 
 ---
 

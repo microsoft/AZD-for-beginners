@@ -1,41 +1,37 @@
-# بهترین شیوه‌ها برای بارهای کاری تولیدی هوش مصنوعی با AZD
+# بهترین شیوه‌ها برای بارکاری هوش مصنوعی در تولید با AZD
 
-**هدایت فصل:**
-- **📚 صفحه دوره**: [AZD برای مبتدیان](../../README.md)
-- **📖 فصل جاری**: فصل 8 - الگوهای تولیدی و سازمانی
-- **⬅️ فصل قبلی**: [فصل 7: رفع اشکال](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ همچنین مرتبط**: [کارگاه آموزش هوش مصنوعی](ai-workshop-lab.md)
-- **🎯 تکمیل دوره**: [AZD برای مبتدیان](../../README.md)
+**ناوبری فصل:**
+- **📚 صفحه اصلی دوره**: [مقدماتی AZD](../../README.md)
+- **📖 فصل فعلی**: فصل ۸ - الگوهای تولید و سازمانی
+- **⬅️ فصل قبلی**: [فصل ۷: عیب‌یابی](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ مرتبط نیز**: [کارگاه آزمایشگاه هوش مصنوعی](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 پایان دوره**: [مقدماتی AZD](../../README.md)
 
-## نمای کلی
+## مرور کلی
 
-این راهنما بهترین شیوه‌ها را برای استقرار بارهای کاری آماده تولید هوش مصنوعی با استفاده از Azure Developer CLI (AZD) به‌صورت جامع ارائه می‌دهد. بر اساس بازخورد جامعه Microsoft Foundry در Discord و استقرارهای واقعی مشتریان، این شیوه‌ها به متداول‌ترین چالش‌ها در سیستم‌های هوش مصنوعی تولیدی می‌پردازند.
+این راهنما الگوهای طراحی هوش مصنوعی در تولید را با استفاده از Azure Developer CLI (AZD) توضیح می‌دهد. این مرجع طراحی است، نه یک برنامه قابل استقرار یا گواهی تولید.
 
-## چالش‌های کلیدی که مطرح شده‌اند
+**محدوده مثال‌ها:** مگر اینکه صراحتاً کامل توصیف شده باشند، قطعات Bicep فرض می‌کنند پارامترها و منابع ارجاع شده از یک تمپلیت داخلی هستند. آن‌ها تصاویر/طرح‌های میزبان، هویت‌ها، تخصیص نقش‌ها، DNS، خروجی‌ها و یکپارچه‌سازی‌های مورد نیاز دیگر را حذف می‌کنند. مسیرهای سرویس YAML و اسکریپت‌های هوک/تست فایل‌های نمونه برای ایجاد در **برنامه خود شما** هستند؛ آنها توسط این دوره ارائه نمی‌شوند. از یک نمونه کارکردی AZD به عنوان پایه استفاده کنید، زیرساخت کامل را کامپایل کنید و در یک محیط ایزوله قبل از تولید آزمایش نمایید.
 
-بر اساس نتایج نظرسنجی جامعه، این‌ها مهم‌ترین چالش‌هایی هستند که توسعه‌دهندگان با آن مواجه‌اند:
+## چالش‌های کلیدی مطرح شده
 
-- **45%** در استقرارهای هوش مصنوعی چندسرویسی مشکل دارند
-- **38%** مسائل مربوط به مدیریت اعتبارنامه و اسرار دارند  
-- **35%** آماده‌سازی برای تولید و مقیاس‌دهی را دشوار می‌دانند
-- **32%** به استراتژی‌های بهتر بهینه‌سازی هزینه نیاز دارند
-- **29%** نیاز به بهبود مانیتورینگ و رفع اشکال دارند
+نگرانی‌های رایج تولید شامل استقرارهای چندسرویسی، مدیریت هویت و اسرار، مقیاس‌پذیری، کنترل هزینه‌ها و پایش است. هیچ آمار رایجی در اینجا ادعا نمی‌شود.
 
 ## الگوهای معماری برای هوش مصنوعی تولیدی
 
-### الگوی 1: معماری هوش مصنوعی مبتنی بر میکروسرویس‌ها
+### الگو ۱: معماری هوش مصنوعی میکروسرویسی
 
-**چه زمانی استفاده شود**: برنامه‌های پیچیده هوش مصنوعی با قابلیت‌های متعدد
+**زمان استفاده**: برنامه‌های هوش مصنوعی پیچیده با قابلیت‌های متعدد
 
 ```mermaid
 graph TD
-    Frontend[رابط کاربری وب] --- Gateway[دروازهٔ API] --- LB[متعادل‌کنندهٔ بار]
-    Gateway --> Chat[سرویس چت]
-    Gateway --> Image[سرویس تصویر]
-    Gateway --> Text[سرویس متن]
-    Chat --> OpenAI[مدل‌های Microsoft Foundry]
-    Image --> Vision[بینایی کامپیوتری]
-    Text --> DocIntel[هوش اسناد]
+    Frontend[Web Frontend] --- Gateway[API Gateway] --- LB[Load Balancer]
+    Gateway --> Chat[Chat Service]
+    Gateway --> Image[Image Service]
+    Gateway --> Text[Text Service]
+    Chat --> OpenAI[Microsoft Foundry Models]
+    Image --> Vision[Computer Vision]
+    Text --> DocIntel[Document Intelligence]
 ```
 
 **پیاده‌سازی AZD**:
@@ -61,13 +57,13 @@ services:
     host: containerapp
 ```
 
-### الگوی 2: پردازش هوش مصنوعی رویداد‌محور
+### الگو ۲: پردازش هوش مصنوعی رویداد-محور
 
-**چه زمانی استفاده شود**: پردازش دسته‌ای، تحلیل اسناد، جریان‌های کاری غیرهمزمان
+**زمان استفاده**: پردازش دسته‌ای، تحلیل اسناد، جریان‌های کاری ناهمزمان
 
 ```bicep
 // Event Hub for AI processing pipeline
-resource eventHub 'Microsoft.EventHub/namespaces@2023-01-01-preview' = {
+resource eventHub 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubNamespaceName
   location: location
   sku: {
@@ -78,7 +74,7 @@ resource eventHub 'Microsoft.EventHub/namespaces@2023-01-01-preview' = {
 }
 
 // Service Bus for reliable message processing
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
   name: serviceBusNamespaceName
   location: location
   sku: {
@@ -110,46 +106,48 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
 }
 ```
 
-## ملاحظات سلامت عامل‌های هوش مصنوعی
+این قطعات فضایی نام ایجاد می‌کنند، نه هاب‌ها، صف‌ها، اشتراک‌ها یا تریگرهای Function. یک Function قابل اجرا نیز به یک طرح میزبانی، پیکربندی زمان اجرا/ذخیره‌سازی، هویت متصل، RBAC و دسترسی شبکه نیاز دارد. مرجع Key Vault به اجازه خواندن راز نیاز دارد؛ خود URL نقطه پایانی مجوز نیست.
 
-وقتی یک برنامه وب سنتی خراب می‌شود، علائم آشنا هستند: صفحه بارگزاری نمی‌شود، یک API خطا برمی‌گرداند، یا یک استقرار شکست می‌خورد. برنامه‌های مبتنی بر هوش مصنوعی می‌توانند به همان روش‌ها خراب شوند—اما آن‌ها همچنین ممکن است به شکلی ظریف‌تر بدعمل کنند که پیام خطای واضحی تولید نکند.
+## تفکر در مورد سلامت عامل هوش مصنوعی
 
-این بخش به شما کمک می‌کند یک مدل ذهنی برای مانیتورینگ بارهای کاری هوش مصنوعی بسازید تا بدانید در مواقعی که چیزها درست به نظر نمی‌رسند، کجا را باید بررسی کنید.
+وقتی یک برنامه وب سنتی خراب می‌شود، علائم آن آشنا است: صفحه‌ای بارگذاری نمی‌شود، API خطا می‌دهد یا استقرار ناموفق است. برنامه‌های دارای هوش مصنوعی می‌توانند به همان روش‌ها خراب شوند—اما همچنین ممکن است به روش‌های ظریف‌تری که پیام خطای واضحی تولید نمی‌کنند، دچار خطا شوند.
 
-### چگونه سلامت عامل با سلامت برنامه سنتی تفاوت دارد
+این بخش به شما کمک می‌کند تا مدل ذهنی برای پایش بارکاری‌های هوش مصنوعی بسازید تا بدانید وقتی اوضاع درست به نظر نمی‌رسد، کجا باید نگاه کنید.
 
-یک برنامه سنتی یا کار می‌کند یا کار نمی‌کند. یک عامل هوش مصنوعی ممکن است ظاهراً کار کند اما نتایج ضعیفی تولید کند. سلامت عامل را در دو لایه در نظر بگیرید:
+### چگونه سلامت عامل با سلامت برنامه سنتی متفاوت است
 
-| لایه | چه چیزی را باید رصد کرد | کجا باید نگاه کرد |
+برنامه‌های سنتی نیز می‌توانند خطاهای صحت ظریف داشته باشند. یک عامل هوش مصنوعی کیفیت پاسخ غیرقطعی را به نگرانی‌های دستیابی و صحت معمول اضافه می‌کند. سلامت عامل را در دو لایه در نظر بگیرید:
+
+| لایه | چه چیزی را پایش کنیم | کجا نگاه کنیم |
 |-------|--------------|---------------|
-| **سلامت زیرساخت** | آیا سرویس در حال اجراست؟ آیا منابع تامین شده‌اند؟ آیا نقاط انتهایی در دسترس هستند؟ | `azd monitor`, Azure Portal وضعیت منابع، لاگ‌های کانتینر/برنامه |
-| **سلامت رفتار** | آیا عامل به‌درستی پاسخ می‌دهد؟ آیا پاسخ‌ها به‌موقع هستند؟ آیا مدل به‌درستی فراخوانی می‌شود؟ | ردیابی‌های Application Insights، معیارهای تاخیر فراخوانی مدل، لاگ‌های کیفیت پاسخ |
+| **سلامت زیرساخت** | آیا سرویس در حال اجراست؟ آیا منابع تأمین شده‌اند؟ آیا نقطه‌های پایانی در دسترس‌اند؟ | `azd monitor`، سلامت منابع در پورتال Azure، لاگ‌های کانتینر/برنامه |
+| **سلامت رفتار** | آیا عامل به درستی پاسخ می‌دهد؟ آیا پاسخ‌ها به موقع هستند؟ آیا مدل به درستی فراخوانی می‌شود؟ | ردگیری‌های Application Insights، معیارهای تأخیر فراخوانی مدل، لاگ‌های کیفیت پاسخ |
 
-سلامت زیرساخت آشناست—برای هر اپ azd یکسان است. سلامت رفتار لایه جدیدی است که بارهای کاری هوش مصنوعی معرفی می‌کنند.
+سلامت زیرساخت آشناست—برای هر برنامه azd یکسان است. سلامت رفتار لایه جدیدی است که بارکاری‌های هوش مصنوعی معرفی می‌کنند.
 
-### کجا را بررسی کنیم وقتی برنامه‌های هوش مصنوعی طبق انتظار رفتار نمی‌کنند
+### کجا نگاه کنیم وقتی برنامه‌های هوش مصنوعی طبق انتظار رفتار نمی‌کنند
 
-اگر برنامه هوش مصنوعی شما نتایجی که انتظار دارید تولید نمی‌کند، این یک چک‌لیست مفهومی است:
+اگر برنامه هوش مصنوعی شما نتایجی که انتظار دارید تولید نمی‌کند، این چک‌لیست مفهومی را دنبال کنید:
 
-1. **با اصول شروع کنید.** آیا برنامه در حال اجراست؟ آیا می‌تواند به وابستگی‌های خود دسترسی پیدا کند؟ مانند هر برنامه دیگری `azd monitor` و وضعیت منابع را بررسی کنید.
-2. **اتصال به مدل را بررسی کنید.** آیا برنامه شما با موفقیت مدل هوش مصنوعی را فراخوانی می‌کند؟ فراخوانی‌های مدل که شکست می‌خورند یا تایم‌اوت می‌شوند، شایع‌ترین علت مشکلات برنامه‌های هوش مصنوعی هستند و در لاگ‌های برنامه شما ظاهر خواهند شد.
-3. **نگاه کنید مدل چه چیزی دریافت کرده است.** پاسخ‌های هوش مصنوعی به ورودی وابسته‌اند (پرومپت و هر زمینه بازیابی‌شده). اگر خروجی اشتباه است، معمولاً ورودی اشتباه است. بررسی کنید آیا برنامه شما داده‌های درستی را به مدل می‌فرستد یا خیر.
-4. **تاخیر پاسخ را بازبینی کنید.** فراخوانی‌های مدل هوش مصنوعی کندتر از فراخوانی‌های معمول API هستند. اگر برنامه شما کند به‌نظر می‌رسد، بررسی کنید آیا زمان پاسخ مدل افزایش یافته است—این می‌تواند نشان‌دهنده محدودسازی، محدودیت‌های ظرفیت، یا تراکم در سطح منطقه باشد.
-5. **به سیگنال‌های هزینه توجه کنید.** جهش‌های غیرمنتظره در مصرف توکن یا فراخوانی‌های API می‌تواند نشان‌دهنده یک حلقه، پرومپت پیکربندی‌شده نادرست، یا تلاش‌های مجدد بیش‌ازحد باشد.
+۱. **با اصول اولیه شروع کنید.** آیا برنامه در حال اجراست؟ آیا می‌تواند به وابستگی‌هایش دسترسی داشته باشد؟ وضعیت `azd monitor` و سلامت منابع را هم مثل هر برنامه‌ای بررسی کنید.
+۲. **اتصال به مدل را بررسی کنید.** آیا برنامه شما با موفقیت مدل هوش مصنوعی را صدا می‌زند؟ شکست‌ خوردن یا تایم‌اوت تماس‌های مدل شایع‌ترین دلیل مشکلات برنامه‌های هوش مصنوعی است و در لاگ‌های برنامه ظاهر می‌شود.
+۳. **ورودی و مبنا را با ایمنی بررسی کنید.** پاسخ‌های نادرست می‌توانند ناشی از بازیابی، دستورالعمل‌ها، محدودیت‌های مدل یا اجرای ابزارها باشند. از داده‌های تشخیصی کنترل‌شده و حذف شده استفاده کنید؛ در محیط تولید ثبت کلی پرسش و پاسخ را فعال نکنید.
+۴. **تاخیر پاسخ را مرور کنید.** فراخوانی‌های مدل هوش مصنوعی کندتر از تماس‌های معمول API هستند. اگر برنامه کند به نظر می‌رسد، بررسی کنید آیا زمان پاسخ مدل افزایش یافته است—این می‌تواند نشان‌دهنده محدودیت‌ها، ظرفیت پایین یا ازدحام منطقه‌ای باشد.
+۵. **نشانه‌های هزینه را زیر نظر بگیرید.** افزایش‌های غیرمنتظره در استفاده از توکن یا تماس‌های API می‌تواند نشان‌دهنده حلقه، پرسش پیکربندی اشتباه یا تلاش‌های بیش از حد باشد.
 
-لازم نیست فوراً ابزارهای مشاهده‌پذیری را به‌خوبی بشناسید. نکته کلیدی این است که برنامه‌های هوش مصنوعی یک لایه رفتار اضافی برای مانیتور کردن دارند، و مانیتورینگ داخلی azd (`azd monitor`) نقطه شروعی برای بررسی هر دو لایه در اختیار شما می‌گذارد.
+نیازی نیست فوراً در ابزارهای مشاهده‌پذیری استاد شوید. نکته کلیدی این است که برنامه‌های هوش مصنوعی یک لایه اضافی رفتار برای پایش دارند و پایش داخلی azd (`azd monitor`) نقطه شروعی برای بررسی هر دو لایه فراهم می‌کند.
 
 ---
 
 ## بهترین شیوه‌های امنیتی
 
-### 1. مدل امنیتی صفر-اعتماد
+### ۱. مدل امنیت صفر-اعتماد
 
 **استراتژی پیاده‌سازی**:
-- هیچ ارتباط سرویس-به-سرویس بدون احراز هویت مجاز نیست
-- همه فراخوانی‌های API از شناسه‌های مدیریت‌شده استفاده کنند
-- ایزولاسیون شبکه با Private Endpoints
-- کنترل‌های دسترسی با حداقل امتیازات
+- بدون ارتباط سرویس به سرویس بدون احراز هویت
+- همه تماس‌های API از هویت‌های مدیریت شده استفاده می‌کنند
+- ایزولاسیون شبکه با نقاط پایانی خصوصی
+- کنترل‌های دسترسی با کمترین امتیاز لازم
 
 ```bicep
 // Managed Identity for each service
@@ -161,7 +159,7 @@ resource chatServiceIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2
 // Role assignments with minimal permissions
 resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: openAIAccount
-  name: guid(openAIAccount.id, chatServiceIdentity.id, openAIUserRoleDefinitionId)
+  name: guid(openAIAccount.id, chatServiceIdentity.id, '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
     principalId: chatServiceIdentity.properties.principalId
@@ -170,9 +168,9 @@ resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-### 2. مدیریت امن اسرار
+### ۲. مدیریت امن اسرار
 
-**الگوی یکپارچه‌سازی Key Vault**:
+**الگوی ادغام Key Vault**:
 
 ```bicep
 // Key Vault with proper access policies
@@ -183,7 +181,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
     tenantId: tenant().tenantId
     sku: {
       family: 'A'
-      name: 'premium'  // Use premium for production
+      name: 'standard' // Premium is needed for HSM-backed keys, not ordinary secrets
     }
     enableRbacAuthorization: true  // Use RBAC instead of access policies
     enablePurgeProtection: true    // Prevent accidental deletion
@@ -192,7 +190,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   }
 }
 
-// Store all AI service credentials
+// Optional legacy key-auth alternative; omit when using Entra ID.
 resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
   parent: keyVault
   name: 'openai-api-key'
@@ -205,9 +203,11 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-### 3. امنیت شبکه
+هویت زمان اجرا `Key Vault Secrets User` را در دامنه مناسب اختصاص داده و به میزبان متصل کنید؛ فقط `enableRbacAuthorization` به تنهایی دسترسی نمی‌دهد. ترجیحاً از احراز هویت هویت مدیریت شده OpenAI با `disableLocalAuth: true` استفاده کنید. راز کلید اختیاری فقط برای حساب‌ کلید فعال‌شده منطقی است و نقش راه‌اندازی نیز نیاز به اجازه نوشتن راز دارد.
 
-**پیکربندی Private Endpoint**:
+### ۳. امنیت شبکه
+
+**پیکربندی نقطه پایان خصوصی**:
 
 ```bicep
 // Virtual Network for AI services
@@ -265,11 +265,13 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
+نقاط پایانی خصوصی همچنین به گروه‌های منطقه DNS خصوصی/لینک‌های VNet و ادغام برنامه با VNet نیاز دارند. آنها به طور خودکار دسترسی عمومی را مسدود نمی‌کنند: پس از تایید اتصال خصوصی و دسترسی استقرار، به طور صریح دسترسی شبکه عمومی حساب AI را غیرفعال کنید.
+
 ## عملکرد و مقیاس‌پذیری
 
-### 1. استراتژی‌های خودکار مقیاس‌پذیری
+### ۱. استراتژی‌های مقیاس‌پذیری خودکار
 
-**مقیاس‌پذیری خودکار Container Apps**:
+**مقیاس‌پذیری خودکار برنامه‌های کانتینری**:
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -313,12 +315,12 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-### 2. استراتژی‌های کش کردن
+### ۲. استراتژی‌های کشینگ
 
-**Redis Cache برای پاسخ‌های هوش مصنوعی**:
+**کش Redis برای پاسخ‌های هوش مصنوعی**:
 
 ```bicep
-// Redis Premium for production workloads
+// Legacy Azure Cache for Redis example (not recommended for new deployments)
 resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
   name: redisCacheName
   location: location
@@ -333,8 +335,7 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
     redisConfiguration: {
       'maxmemory-policy': 'allkeys-lru'
     }
-    // Enable clustering for high availability
-    redisVersion: '6.0'
+    // Sharding distributes data; replication/failover provides availability.
     shardCount: 2
   }
 }
@@ -343,9 +344,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 var cacheConnectionString = '${redisCache.properties.hostName}:6380,password=${redisCache.listKeys().primaryKey},ssl=True,abortConnect=False'
 ```
 
-### 3. بالانس بار و مدیریت ترافیک
+Azure Cache for Redis Basic/Standard/Premium در مسیر [بازنشستگی](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq) است. برای طراحی‌های جدید از Azure Managed Redis و پیکربندی مستند SKU، هویت و TLS آن استفاده کنید، و از کپی این منبع قدیمی به سیستم تولید جدید خودداری کنید. خط رشته اتصال فقط یک نگهدارنده غیرعملیاتی است و نه یک اعتبارنامه. کلیدهای کش را بر اساس مجوز، مدل/دستورالعمل‌ها و نسخه بازیابی با انقضا بخش‌بندی کنید؛ کش فقط پرس‌وجو مشترک می‌تواند داده‌های کاربر دیگری را افشاء کند.
 
-**Application Gateway با WAF**:
+### ۳. مدیریت بار و ترافیک
+
+**دروازه برنامه با WAF**:
 
 ```bicep
 // Application Gateway with Web Application Firewall
@@ -381,14 +384,18 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
+این یک منبع دروازه جزئی است: استقرار واقعی به زیرشبکه/پیکربندی IP دروازه، IPها و پورت‌های جلویی، شنونده‌ها/گواهینامه‌های TLS، تنظیمات HTTP/پروب‌های پشتیبان، قوانین مسیریابی و اولویت‌ها و سیاست WAF بررسی شده نیاز دارد. نام میزبان/SNI و احراز هویت TLS باید با پشتیبان برنامه کانتینری مطابقت داشته باشد.
+
 ## 💰 بهینه‌سازی هزینه
 
-### 1. تنظیم صحیح منابع
+### ۱. اندازه‌گیری مناسب منابع
 
 **پیکربندی‌های مخصوص محیط**:
 
+این نام‌ها **ورودی‌های مثال الگوهای سفارشی** هستند، نه تنظیمات خودکار AZD. ابتدا هرکدام را به `infra/main.parameters.json`/Bicep و پیکربندی میزبان نگاشت کنید. به عنوان مثال، نمونه RAG از `AZURE_SEARCH_SERVICE_SKU` و `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` استفاده می‌کند، نه نام‌های عمومی زیر. حافظه برنامه کانتینری را به واحد پشتیبانی شده مثل `1Gi` در منبع واقعی بدهید. تغییرات زیرساخت را با `azd up` یا `azd provision` اعمال کنید؛ فقط `azd deploy` تغییرات Bicep را اعمال نمی‌کند.
+
 ```bash
-# محیط توسعه
+# Development environment
 azd env new development
 azd env set AZURE_OPENAI_SKU "S0"
 azd env set AZURE_OPENAI_CAPACITY 10
@@ -396,7 +403,7 @@ azd env set AZURE_SEARCH_SKU "basic"
 azd env set CONTAINER_CPU 0.5
 azd env set CONTAINER_MEMORY 1.0
 
-# محیط تولید
+# Production environment  
 azd env new production
 azd env set AZURE_OPENAI_SKU "S0"
 azd env set AZURE_OPENAI_CAPACITY 100
@@ -405,19 +412,21 @@ azd env set CONTAINER_CPU 2.0
 azd env set CONTAINER_MEMORY 4.0
 ```
 
-### 2. مانیتورینگ هزینه و بودجه‌ها
+### ۲. پایش هزینه و بودجه‌ها
 
 ```bicep
+// Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
+param budgetStartDate string
+
 // Cost management and budgets
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
-    amount: 2000  // $2000 monthly budget
+    amount: 2000  // In the billing currency, not necessarily USD
     category: 'Cost'
     notifications: {
       warning: {
@@ -446,38 +455,49 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-### 3. بهینه‌سازی استفاده از توکن
+گیرندگان نمونه را جایگزین کنید و دامنه/مجوزها را بررسی نمایید. هشدارهای بودجه از داده‌های صورتحساب تأخیری استفاده می‌کنند و سقف هزینه را تحمیل نمی‌کنند.
+
+### ۳. بهینه‌سازی استفاده از توکن
 
 **مدیریت هزینه OpenAI**:
 
+این فقط یک قاعده سرانگشتی مبتنی بر کاراکتر برای پیش‌نمایش UI است، **نه** اعتبارسنج محدودیت توکن مدل. کد تولیدی باید از توکنیزه کننده مناسب مدل مستقر شده استفاده کند و دستورالعمل‌های سیستم، ساختارهای ابزار، تاریخچه و بودجه خروجی را در نظر بگیرد. پیام کاربر بیش‌ازاندازه را رد کنید نه اینکه ناخواسته کوتاه کنید.
+
 ```typescript
-// بهینه‌سازی توکن در سطح برنامه
+// Application-level token optimization
 class TokenOptimizer {
   private readonly maxTokens = 4000;
   private readonly reserveTokens = 500;
   
   optimizePrompt(userInput: string, context: string): string {
     const availableTokens = this.maxTokens - this.reserveTokens;
-    const estimatedTokens = this.estimateTokens(userInput + context);
+    if (this.estimateTokens(userInput) + 8 >= availableTokens) {
+      throw new Error("User input exceeds the illustrative prompt budget");
+    }
+    const estimatedTokens = this.estimateTokens(userInput + context) + 8;
     
     if (estimatedTokens > availableTokens) {
-      // زمینه را کوتاه کنید، نه ورودی کاربر
-      context = this.truncateContext(context, availableTokens - this.estimateTokens(userInput));
+      // Truncate context, not user input
+      context = this.truncateContext(context, Math.max(0, availableTokens - this.estimateTokens(userInput) - 8));
     }
     
     return `${context}\n\nUser: ${userInput}`;
   }
   
   private estimateTokens(text: string): number {
-    // تخمین تقریبی: ۱ توکن ≈ ۴ کاراکتر
+    // Rough estimation: 1 token ≈ 4 characters
     return Math.ceil(text.length / 4);
+  }
+
+  private truncateContext(text: string, estimatedBudget: number): string {
+    return text.slice(0, Math.max(0, estimatedBudget) * 4);
   }
 }
 ```
 
-## مانیتورینگ و مشاهده‌پذیری
+## پایش و مشاهده‌پذیری
 
-### 1. Application Insights جامع
+### ۱. Application Insights جامع
 
 ```bicep
 // Application Insights with advanced features
@@ -488,8 +508,8 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   properties: {
     Application_Type: 'web'
     WorkspaceResourceId: logAnalyticsWorkspace.id
-    SamplingPercentage: 100  // Full sampling for AI apps
-    DisableIpMasking: false  // Enable for security
+    SamplingPercentage: 100  // Ingestion setting; review cost and SDK sampling separately
+    DisableIpMasking: false  // Retain IP masking
   }
 }
 
@@ -498,7 +518,7 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
   name: 'ai-high-error-rate'
   location: 'global'
   properties: {
-    description: 'Alert when AI service error rate is high'
+    description: 'Alert when failed request count exceeds 10 in five minutes'
     severity: 2
     enabled: true
     scopes: [
@@ -522,23 +542,22 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 2. مانیتورینگ مخصوص هوش مصنوعی
+### ۲. پایش مخصوص هوش مصنوعی
 
 **داشبوردهای سفارشی برای معیارهای هوش مصنوعی**:
 
 ```json
-// Dashboard configuration for AI workloads
 {
   "dashboard": {
     "name": "AI Application Monitoring",
     "tiles": [
       {
         "name": "OpenAI Request Volume",
-        "query": "requests | where name contains 'openai' | summarize count() by bin(timestamp, 5m)"
+        "query": "dependencies | where target contains 'openai' | summarize count() by bin(timestamp, 5m)"
       },
       {
         "name": "AI Response Latency",
-        "query": "requests | where name contains 'openai' | summarize avg(duration) by bin(timestamp, 5m)"
+        "query": "dependencies | where target contains 'openai' | summarize avg(duration) by bin(timestamp, 5m)"
       },
       {
         "name": "Token Usage",
@@ -553,7 +572,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 3. بررسی سلامت و مانیتورینگ زمانِ در دسترس بودن
+این JSON یک طرح تعریف شده توسط برنامه است، نه یک ساختار داشبورد وارداتی پورتال Azure. پرس‌وجوهای توکن/هزینه نیازمند این هستند که برنامه شما دقیقاً آن معیارهای سفارشی را تولید کند؛ آنها توسط AZD ایجاد نشده‌اند. فیلترهای وابستگی را برای نقطه پایانی مدل/نام بازه واقعی خود تطبیق دهید.
+
+### ۳. بررسی وضعیت سلامت و پایش زمان کارکرد
 
 ```bicep
 // Application Insights availability tests
@@ -570,7 +591,7 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
     Enabled: true
     Frequency: 300  // 5 minutes
     Timeout: 120    // 2 minutes
-    Kind: 'ping'
+    Kind: 'standard'
     Locations: [
       {
         Id: 'us-east-2-azr'
@@ -579,44 +600,16 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
         Id: 'us-west-2-azr'
       }
     ]
-    Configuration: {
-      WebTest: '''
-        <WebTest Name="AI Health Check" 
-                 Id="8d2de8d2-a2b0-4c2e-9a0d-8f9c9a0b8c8d" 
-                 Enabled="True" 
-                 CssProjectStructure="" 
-                 CssIteration="" 
-                 Timeout="120" 
-                 WorkItemIds="" 
-                 xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" 
-                 Description="" 
-                 CredentialUserName="" 
-                 CredentialPassword="" 
-                 PreAuthenticate="True" 
-                 Proxy="default" 
-                 StopOnError="False" 
-                 RecordedResultFile="" 
-                 ResultsLocale="">
-          <Items>
-            <Request Method="GET" 
-                     Guid="a5f10126-e4cd-570d-961c-cea43999a200" 
-                     Version="1.1" 
-                     Url="${webApp.properties.defaultHostName}/health" 
-                     ThinkTime="0" 
-                     Timeout="120" 
-                     ParseDependentRequests="True" 
-                     FollowRedirects="True" 
-                     RecordResult="True" 
-                     Cache="False" 
-                     ResponseTimeGoal="0" 
-                     Encoding="utf-8" 
-                     ExpectedHttpStatusCode="200" 
-                     ExpectedResponseUrl="" 
-                     ReportingName="" 
-                     IgnoreHttpStatusCode="False" />
-          </Items>
-        </WebTest>
-      '''
+    Request: {
+      RequestUrl: 'https://${webApp.properties.defaultHostName}/health'
+      HttpVerb: 'GET'
+      FollowRedirects: true
+      ParseDependentRequests: false
+    }
+    ValidationRules: {
+      ExpectedHttpStatusCode: 200
+      SSLCheck: true
+      SSLCertRemainingLifetimeCheck: 7
     }
   }
 }
@@ -624,7 +617,9 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
 
 ## بازیابی از فاجعه و دسترسی بالا
 
-### 1. استقرار چندمنطقه‌ای
+آزمون قبل فرض می‌کند App Service `webApp` و منبع Application Insights موجود است. آزمون‌های استاندارد دسترسی هزینه‌دار هستند و به نقطه پایانی قابل دسترس نیاز دارند؛ برنامه‌های فقط خصوصی به طراحی پایش خصوصی مناسب نیاز دارند. آزمون‌های پینگ URL منسوخ شده‌اند؛ از [آزمون‌های دسترسی استاندارد](https://learn.microsoft.com/azure/azure-monitor/app/availability) استفاده کنید.
+
+### ۱. استقرار چندمنطقه‌ای
 
 ```yaml
 # azure.yaml - Multi-region configuration
@@ -634,16 +629,16 @@ services:
     project: ./api
     host: containerapp
     env:
-      - AZURE_REGION=eastus
+      AZURE_REGION: eastus
   api-secondary:
     project: ./api
     host: containerapp
     env:
-      - AZURE_REGION=westus2
+      AZURE_REGION: westus2
 ```
 
 ```bicep
-// Traffic Manager for global load balancing
+// Separate App Service topology, not the Container Apps declarations above
 resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = {
   name: trafficManagerProfileName
   location: 'global'
@@ -686,7 +681,9 @@ resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = 
 }
 ```
 
-### 2. پشتیبان‌گیری و بازیابی داده‌ها
+متغیرهای محیطی موقعیت منابع را انتخاب نمی‌کنند. IaC باید میزبان‌های منطقه‌ای جداگانه را تامین و هر سرویس را با تگ‌های `resourceName` یا `azd-service-name` پیوند دهد. مثال Traffic Manager یک **توپولوژی App Service جداگانه** (`primaryAppService`/`secondaryAppService`) است، نه مسیریابی برای بیانیه‌های Container Apps. Container Apps به نقطه پایانی/دروازه خارجی مناسب، مسیریابی TLS/دامنه سفارشی و پروب‌های سلامت نیاز دارد.
+
+### ۲. پشتیبان‌گیری و بازیابی داده‌ها
 
 ```bicep
 // Backup configuration for critical data
@@ -706,40 +703,13 @@ resource backupVault 'Microsoft.DataProtection/backupVaults@2023-05-01' = {
   }
 }
 
-// Backup policy for AI models and data
-resource backupPolicy 'Microsoft.DataProtection/backupVaults/backupPolicies@2023-05-01' = {
-  parent: backupVault
-  name: 'ai-data-backup-policy'
-  properties: {
-    policyRules: [
-      {
-        backupParameters: {
-          backupType: 'Full'
-          objectType: 'AzureBackupParams'
-        }
-        trigger: {
-          schedule: {
-            repeatingTimeIntervals: [
-              'R/2024-01-01T02:00:00+00:00/P1D'  // Daily at 2 AM
-            ]
-          }
-          objectType: 'ScheduleBasedTriggerContext'
-        }
-        dataStore: {
-          datastoreType: 'VaultStore'
-          objectType: 'DataStoreInfoBase'
-        }
-        name: 'BackupDaily'
-        objectType: 'AzureBackupRule'
-      }
-    ]
-  }
-}
 ```
 
-## DevOps و یکپارچه‌سازی CI/CD
+خود Vault هیچ پشتیبانی نمی‌گیرد. یک **سیاست و نمونه پشتیبان‌گیری مخصوص بارکاری پشتیبانی شده**، مجوزهای منبع، نگهداری و آزمون‌های بازیابی را با استفاده از [ماتریس‌های پشتیبانی Azure Backup](https://learn.microsoft.com/azure/backup/backup-support-matrix) پیکربندی کنید. سیاست عمومی Azure Backup برای استقرار مدل‌های میزبانی شده Azure OpenAI وجود ندارد. تعاریف زیرساخت/استقرار مدل را در کنترل نسخه نگه دارید؛ اسناد آپلود شده، داده‌های برنامه و مصنوعات تنظیم دقیق را با ویژگی‌های پشتیبانی‌شده هر سرویس پشتیبان/صادرات محافظت کنید. RPO/RTO را صراحتاً تعریف و آزمایش کنید.
 
-### 1. جریان کاری GitHub Actions
+## ادغام DevOps و CI/CD
+
+### ۱. گردش کار GitHub Actions
 
 ```yaml
 # .github/workflows/deploy-ai-app.yml
@@ -775,151 +745,123 @@ jobs:
           python scripts/test_ai_safety.py
           python scripts/validate_prompts.py
 
-  deploy-staging:
-    needs: test
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v2
-        
-      - name: Login to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-          
-      - name: Deploy to Staging
-        run: |
-          azd env select staging
-          azd deploy
-
-  deploy-production:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v2
-        
-      - name: Login to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-          
-      - name: Deploy to Production
-        run: |
-          azd env select production
-          azd deploy
-          
-      - name: Run Production Health Checks
-        run: |
-          python scripts/health_check.py --env production
 ```
 
-### 2. اعتبارسنجی زیرساخت
+این **فقط بخش تست** یک گردش کار است و فرض می‌کند شما `requirements.txt`، `tests/` و دو اسکریپت ایمنی را ایجاد کرده‌اید. وظایف تامین هویت/استقرار احراز هویت شده OIDC را از [پیکربندی خط لوله CI/CD](#cicd-pipeline-configuration) اضافه کنید؛ با `needs: test`، یک تریگر معتبر فشاری/دستی و محیط‌های محافظت‌شده GitHub. کد درخواست کشش غیرمطمئن را با اعتبارنامه‌های ابری مستقر نکنید. یک رانر تازه محیط محلی AZD انتخاب شده ندارد؛ ورودی‌های محیط/اشتراک/موقعیت را تأمین و از `azd auth login` استفاده کنید، نه فقط `azure/login`.
+
+### ۲. اعتبارسنجی زیرساخت
 
 ```bash
 # scripts/validate_infrastructure.sh
 #!/bin/bash
+set -euo pipefail
 
 echo "Validating AI infrastructure deployment..."
 
-# بررسی کنید که همه سرویس‌های مورد نیاز در حال اجرا هستند
-services=("openai" "search" "storage" "keyvault")
-for service in "${services[@]}"; do
-    echo "Checking $service..."
-    if ! az resource list --resource-type "Microsoft.CognitiveServices/accounts" --query "[?contains(name, '$service')]" -o tsv; then
-        echo "ERROR: $service not found"
+# Requires Azure CLI login and the resource group selected explicitly.
+: "${AZURE_RESOURCE_GROUP:?Set AZURE_RESOURCE_GROUP}"
+: "${AZURE_OPENAI_NAME:?Set AZURE_OPENAI_NAME}"
+: "${AZURE_OPENAI_CHAT_DEPLOYMENT:?Set the actual deployment name}"
+
+# A successful empty list is not proof that resources exist.
+types=("Microsoft.CognitiveServices/accounts" "Microsoft.Search/searchServices"
+       "Microsoft.Storage/storageAccounts" "Microsoft.KeyVault/vaults")
+for resource_type in "${types[@]}"; do
+    count=$(az resource list --resource-group "$AZURE_RESOURCE_GROUP" \
+        --resource-type "$resource_type" --query "length(@)" -o tsv)
+    if [[ "$count" -lt 1 ]]; then
+        echo "ERROR: No $resource_type found in $AZURE_RESOURCE_GROUP"
         exit 1
     fi
 done
 
-# اعتبارسنجی استقرار مدل‌های OpenAI
+# Validate OpenAI model deployments
 echo "Validating OpenAI model deployments..."
-models=$(az cognitiveservices account deployment list --name $AZURE_OPENAI_NAME --resource-group $AZURE_RESOURCE_GROUP --query "[].name" -o tsv)
-if [[ ! $models == *"gpt-4.1-mini"* ]]; then
-  echo "ERROR: Required model gpt-4.1-mini not deployed"
+state=$(az cognitiveservices account deployment show \
+  --name "$AZURE_OPENAI_NAME" --resource-group "$AZURE_RESOURCE_GROUP" \
+  --deployment-name "$AZURE_OPENAI_CHAT_DEPLOYMENT" \
+  --query "properties.provisioningState" -o tsv)
+if [[ "$state" != "Succeeded" ]]; then
+    echo "ERROR: Required model deployment is not provisioned successfully"
     exit 1
 fi
-
-# تست اتصال سرویس هوش مصنوعی
-echo "Testing AI service connectivity..."
-python scripts/test_connectivity.py
 
 echo "Infrastructure validation completed successfully!"
 ```
 
-## چک‌لیست آمادگی تولید
+منتظر: خروجی صفر و پیام تکمیل فقط وقتی همه نوع‌های مورد انتظار وجود دارند و استقرار مدل نام‌گذاری شده تامین شده است. این موجودی/وضعیت تامین را بررسی می‌کند، **نه** سلامت منابع، توپولوژی دقیق، RBAC، دسترسی شبکه یا رفتار مدل. نوع‌های مورد انتظار را برای معماری خود تنظیم کنید، سپس تست آمادگی برنامه احراز هویت شده جداگانه انجام دهید.
+
+## فهرست بررسی آمادگی تولید
 
 ### امنیت ✅
-- [ ] همه سرویس‌ها از شناسه‌های مدیریت‌شده استفاده می‌کنند
+- [ ] همه سرویس‌ها از هویت‌های مدیریت شده استفاده می‌کنند
 - [ ] اسرار در Key Vault ذخیره شده‌اند
-- [ ] Private Endpoints پیکربندی شده‌اند
-- [ ] گروه‌های امنیت شبکه پیاده‌سازی شده‌اند
-- [ ] RBAC با حداقل امتیازات
-- [ ] WAF در نقاط انتهایی عمومی فعال است
+- [ ] نقاط پایانی خصوصی پیکربندی شده‌اند
+- [ ] گروه‌های امنیت شبکه اجرا شده‌اند
+- [ ] RBAC با کمترین امتیاز
+- [ ] WAF روی نقاط پایانی عمومی فعال است
 
 ### عملکرد ✅
-- [ ] مقیاس‌پذیری خودکار پیکربندی شده است
-- [ ] کش پیاده‌سازی شده است
-- [ ] بالانس بار تنظیم شده است
-- [ ] CDN برای محتوای ایستا
-- [ ] استخرهای اتصال دیتابیس
-- [ ] بهینه‌سازی مصرف توکن
+- [ ] مقیاس‌پذیری خودکار پیکربندی شده
+- [ ] کشینگ اجرا شده
+- [ ] تعادل بار راه‌اندازی شده
+- [ ] CDN برای محتوای استاتیک
+- [ ] اتصال پایگاه داده دسته‌ای
+- [ ] بهینه‌سازی استفاده از توکن
 
-### مانیتورینگ ✅
-- [ ] Application Insights پیکربندی شده است
-- [ ] معیارهای سفارشی تعریف شده‌اند
-- [ ] قوانین هشداردهی تنظیم شده‌اند
-- [ ] داشبورد ایجاد شده است
-- [ ] بررسی‌های سلامت پیاده‌سازی شده‌اند
-- [ ] سیاست‌های نگهداری لاگ
+### پایش ✅
+- [ ] Application Insights پیکربندی شده
+- [ ] معیارهای سفارشی تعریف شده
+- [ ] قوانین هشدارمند راه‌اندازی شده
+- [ ] داشبورد ساخته شده
+- [ ] بررسی‌های سلامت اجرا شده
+- [ ] سیاست‌های نگهداری لاگ‌ها
 
 ### قابلیت اطمینان ✅
 - [ ] استقرار چندمنطقه‌ای
 - [ ] برنامه پشتیبان‌گیری و بازیابی
-- [ ] مدارشکن‌ها پیاده‌سازی شده‌اند
-- [ ] سیاست‌های تلاش مجدد پیکربندی شده‌اند
-- [ ] کاهش تدریجی و کنترل‌شده
-- [ ] نقاط انتهایی بررسی سلامت
+- [ ] مدارشکن‌ها اجرا شده‌اند
+- [ ] سیاست‌های تلاش مجدد پیکربندی شده
+- [ ] کاهش تدریجی به شیوه مطلوب
+- [ ] نقاط پایانی بررسی سلامت
 
 ### مدیریت هزینه ✅
-- [ ] هشدارهای بودجه پیکربندی شده‌اند
-- [ ] تنظیم صحیح منابع
-- [ ] تخفیف‌های توسعه/آزمایش اعمال شده
-- [ ] رزرو نمونه‌ها خریداری شده
-- [ ] داشبورد مانیتورینگ هزینه
-- [ ] بازبینی‌های منظم هزینه
+- [ ] هشدارهای بودجه پیکربندی شده
+- [ ] اندازه‌گیری مناسب منابع
+- [ ] تخفیف‌های توسعه/تست اعمال شده
+- [ ] نمونه‌های رزرو شده خریداری شده
+- [ ] داشبورد پایش هزینه
+- [ ] بررسی‌های منظم هزینه‌ها
 
-### انطباق ✅
-- [ ] الزامات محل نگهداری داده رعایت شده‌اند
-- [ ] لاگ‌گذاری ممیزی فعال شده است
-- [ ] سیاست‌های انطباق اعمال شده‌اند
-- [ ] خطوط پایه امنیتی پیاده‌سازی شده‌اند
-- [ ] ارزیابی‌های امنیتی منظم
+### رعایت قوانین ✅
+- [ ] الزامات محل داده رعایت شده
+- [ ] ثبت لاگ حسابرسی فعال شده
+- [ ] سیاست‌های رعایت قوانین اعمال شده
+- [ ] پایه‌های امنیتی اجرا شده
+- [ ] ارزیابی‌های امنیتی دوره‌ای
 - [ ] برنامه پاسخ به حادثه
 
 ## معیارهای عملکرد
 
-### معیارهای معمول در تولید
+### اهداف نمونه تولیدی
 
-| معیار | هدف | مانیتورینگ |
+این‌ها نمونه SLO برای مذاکره و آزمون بار هستند، نه بنچمارک‌های اندازه‌گیری شده یا ضمانت‌ها. تأخیر پاسخ بستگی به طول مدل/خروجی دارد؛ هزینه ماهانه توکن بستگی به ترافیک و قیمت‌ها دارد، نه فقط تعداد توکن.
+
+| معیار | هدف | پایش |
 |--------|--------|------------|
-| **زمان پاسخ** | < 2 ثانیه | Application Insights |
-| **قابلیت دسترسی** | 99.9% | مانیتورینگ زمانِ در دسترس بودن |
-| **نرخ خطا** | < 0.1% | لاگ‌های برنامه |
-| **مصرف توکن** | < $500/ماه | مدیریت هزینه |
-| **کاربران همزمان** | 1000+ | تست بار |
-| **زمان بازیابی** | < 1 ساعت | آزمایش‌های بازیابی از فاجعه |
+| **زمان پاسخ** | کمتر از ۲ ثانیه | Application Insights |
+| **دسترس‌پذیری** | ۹۹.۹٪ | پایش زمان کارکرد |
+| **نرخ خطا** | کمتر از ۰.۱٪ | لاگ‌های برنامه |
+| **هزینه مدل** | کمتر از ۵۰۰ دلار در ماه (بودجه نمونه) | مدیریت هزینه |
+| **کاربران همزمان** | هزار و بیش‌تر | تست بار |
+| **زمان بازیابی** | کمتر از ۱ ساعت | تست‌های بازیابی از فاجعه |
 
 ### تست بار
 
+در ادامه یک طرح رابط برای اسکریپت تست بار آورده شده است که **باید آن را پیاده‌سازی کنید**؛ این مخزن `scripts/load_test.py` را ارائه نمی‌دهد. پیش از اجرای آن، بارهای کاری نماینده، اعتبارسنجی، بارهای درخواست، اظهارنظرهای تخصیص درصدی تأخیر/خطا و سقف هزینه را در ابزار تست بار انتخابی خود تعریف کنید:
+
 ```bash
-# اسکریپت تست بار برای برنامه‌های هوش مصنوعی
+# Load testing script for AI applications
 python scripts/load_test.py \
   --endpoint https://your-ai-app.azurewebsites.net \
   --concurrent-users 100 \
@@ -929,180 +871,294 @@ python scripts/load_test.py \
 
 ## 🤝 بهترین شیوه‌های جامعه
 
-بر اساس بازخورد جامعه Microsoft Foundry در Discord:
+بر اساس بازخورد جامعه Discord مایکروسافت Foundry:
 
-### برترین توصیه‌ها از جامعه:
+### برترین توصیه‌ها از جانب جامعه:
 
-1. **کوچک شروع کنید، به‌تدریج مقیاس دهید**: با SKU‌های پایه شروع کنید و بر اساس استفاده واقعی مقیاس دهید
-2. **همه‌چیز را مانیتور کنید**: از روز اول مانیتورینگ جامع راه‌اندازی کنید
-3. **امنیت را خودکار کنید**: از زیرساخت به‌عنوان کد برای امنیت یکسان استفاده کنید
-4. **به‌خوبی تست کنید**: تست‌های مخصوص هوش مصنوعی را در خط لوله خود بگنجانید
-5. **برای هزینه‌ها برنامه‌ریزی کنید**: مصرف توکن را مانیتور کنید و زود هشدارهای بودجه را تنظیم کنید
+1. **از کوچک شروع کنید، به تدریج مقیاس دهید**: با SKUهای پایه شروع کنید و بر اساس مصرف واقعی مقیاس را افزایش دهید
+2. **همه چیز را زیر نظر داشته باشید**: از روز اول نظارت جامع راه‌اندازی کنید
+3. **امنیت را خودکار کنید**: از زیرساخت به عنوان کد برای امنیت یکسان استفاده کنید
+4. **به دقت تست کنید**: تست‌های مخصوص هوش مصنوعی را در خط لوله خود بگنجانید
+5. **برای هزینه‌ها برنامه‌ریزی کنید**: مصرف توکن را زیر نظر بگیرید و زود هشدارهای بودجه را تعیین کنید
 
-### تله‌های رایج که باید اجتناب شوند:
+### اشتباهات رایج برای اجتناب:
 
-- ❌ قرار دادن کلیدهای API به‌صورت سخت‌کد در کد
-- ❌ راه‌اندازی نکردن مانیتورینگ مناسب
+- ❌ کلیدهای API را به صورت سخت‌کد در کد قرار دادن
+- ❌ راه‌اندازی نکردن نظارت صحیح
 - ❌ نادیده گرفتن بهینه‌سازی هزینه
-- ❌ تست نکردن سناریوهای خطا
+- ❌ تست نکردن سناریوهای شکست
 - ❌ استقرار بدون بررسی‌های سلامت
 
-## دستورات و افزونه‌های AZD AI
+## دستورات و افزونه‌های AZD AI CLI
 
-AZD مجموعه‌ای رو به رشد از دستورات و افزونه‌های مخصوص هوش مصنوعی دارد که جریان‌های کاری هوش مصنوعی در تولید را ساده می‌کنند. این ابزارها فاصله بین توسعه محلی و استقرار تولید برای بارهای کاری هوش مصنوعی را پر می‌کنند.
+AZD شامل مجموعه‌ای رو به رشد از دستورات و افزونه‌های مخصوص هوش مصنوعی است که جریان‌های کاری هوش مصنوعی در تولید را ساده می‌کنند. این ابزارها فاصله بین توسعه محلی و استقرار در تولید برای بارهای کاری هوش مصنوعی را پر می‌کنند.
 
-### افزونه‌های AZD برای هوش مصنوعی
+> **به‌روزرسانی Foundry GA (۲۰۲۶-۱۱-۰۹):** بسته `microsoft.foundry` به **نسخه ۱.۰ / در دسترس عموم** در [۵ نوامبر ۲۰۲۶](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/) رسید. برای این روند کاری از **`azd >= 1.37.0`** استفاده کنید. بازبینی قبلی `azd 1.37.2`، agents beta.23 و evaluations beta.2 در زیر به عنوان تاریخچه مهاجرت نگهداری شده است، نه نسخه فعلی بسته. این یک بازبینی مستندات/منبع است، نه اعتبارسنجی استقرار زنده یا ادعایی مبنی بر اینکه هر افزودنی اختیاری، API یا ویژگی پیش‌نمایش GA است.
 
-AZD از یک سیستم افزونه برای افزودن قابلیت‌های مخصوص هوش مصنوعی استفاده می‌کند. افزونه‌ها را نصب و مدیریت کنید با:
+### افزودنی‌های AZD برای هوش مصنوعی
+
+AZD از یک سیستم افزودنی برای افزودن قابلیت‌های اختصاصی هوش مصنوعی استفاده می‌کند. افزودنی‌ها را با استفاده از دستور زیر نصب و مدیریت کنید:
 
 ```bash
-# فهرست تمام افزونه‌های در دسترس (شامل هوش مصنوعی)
+# List all available extensions (including AI)
 azd extension list
 
-# مشاهده جزئیات افزونه‌های نصب‌شده
-azd extension show azure.ai.agents
+# Inspect installed versions
+azd version
+azd ext list --installed
 
-# نصب افزونه Foundry Agents
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle
+azd ext install microsoft.foundry
 
-# نصب افزونه تنظیم دقیق
+# Install the separate Foundry evaluations extension
+azd extension install azure.ai.evaluations
+
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# نصب افزونه مدل‌های سفارشی
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# به‌روزرسانی همه افزونه‌های نصب‌شده
-azd extension upgrade --all
+# Upgrade the Foundry bundle
+azd ext upgrade microsoft.foundry
 ```
 
-**افزونه‌های AI موجود:**
+**افزودنی‌های هوش مصنوعی موجود:**
 
-| افزونه | هدف | وضعیت |
+| افزودنی | هدف | وضعیت |
 |-----------|---------|--------|
-| `azure.ai.agents` | مدیریت Foundry Agent Service | پیش‌نمایش |
-| `azure.ai.skills` | مهارت‌های قابل استفاده مجدد برای عوامل | پیش‌نمایش |
-| `azure.ai.connections` | اتصالات Foundry (منابع داده، ابزارها) | پیش‌نمایش |
-| `azure.ai.finetune` | تنظیم مجدد مدل در Foundry | پیش‌نمایش |
-| `azure.ai.models` | مدل‌های سفارشی Foundry | پیش‌نمایش |
-| `azure.coding-agent` | پیکربندی عامل کدنویسی | موجود |
+| `microsoft.foundry` | بسته متا که هفت افزودنی اصلی زیر را نصب می‌کند؛ خودش گروه دستوری ندارد | بسته GA نسخه ۱.۰ |
+| `azure.ai.agents` | `azd ai agent`: راه‌اندازی نماینده، اجرای محلی و عملیات | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.connections` | `azd ai connection`: اتصال پروژه‌ها | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.inspector` | `azd ai inspector`: رابط کاربری بازرس محلی نماینده | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.projects` | `azd ai project`: منابع پروژه و استقرار مدل‌ها | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.routines` | `azd ai routine`: زمان‌بندی‌ها و محرک‌ها | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.skills` | `azd ai skill`: دستورالعمل‌های رفتاری قابل استفاده مجدد | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.toolboxes` | `azd ai toolbox`: مجموعه‌های ابزار نسخه‌بندی شده | شامل شده؛ نسخه‌بندی مستقل |
+| `azure.ai.evaluations` | مجموعه‌های داده ارزیابی، ارزیاب‌ها، گروه‌های ارزیابی و اجراها | نصب/انتشار جداگانه |
+| `azure.ai.dataset` | ثبت و نسخه‌بندی مجموعه داده‌ها | نصب/انتشار جداگانه |
+| `azure.ai.finetune` | آموزش دقیق مدل‌های Foundry | نصب/انتشار جداگانه |
+| `azure.ai.models` | مدل‌های سفارشی Foundry | نصب/انتشار جداگانه |
 
-> افزونه `azure.ai.agents` به‌سرعت تکامل می‌یابد. این دوره در برابر نسخه `0.1.40-preview` اعتبارسنجی شده است. برای گرفتن آخرین مجموعه دستورات `azd extension upgrade --all` را اجرا کنید، و برای تأیید نسخه نصب‌شده خود `azd extension show azure.ai.agents` را اجرا کنید.
+نصب جداگانه `azure.ai.agents` همچنان پشتیبانی می‌شود و وابستگی‌های آن را نصب می‌کند؛ باندل به عنوان پیش‌فرض دوره برای روند کاری GA است. باندل GA تضمین وضعیت انتشار کلی برای ویژگی‌های اختیاری اجزای آن نیست. برای اطلاعات بیشتر به [بسته‌بندی و تائید افزونه](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions) مراجعه کنید و قبل از استفاده، راهنمای فرمان نصب شده را بررسی نمایید.
 
-**افزونه‌های جدیدتر `skills` و `connections` چه هستند؟**
+> ابتدا CLI هسته را با `azd update` یا [روش نصب/به‌روزرسانی](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) مناسب به‌روزرسانی کنید، سپس `azd ext upgrade microsoft.foundry` را اجرا کنید. ارزیابی‌هایی که به صورت جداگانه نصب شده‌اند را در صورت نیاز با `azd ext upgrade azure.ai.evaluations` به‌روزرسانی کنید. فرمان `azd upgrade` هسته‌ای وجود ندارد. افزونه‌هایی که به صورت مستقل نسخه‌بندی شده‌اند را در خودکارسازی تولید ثبت و مرور کنید؛ یک به‌روزرسانی به‌طور خودکار پیکربندی قدیمی را منتقل نمی‌کند.
 
-دو افزونه پیش‌نمایش همراه با ابزارهای عامل ظاهر شدند که حتی برای مبتدیان هم درک آن‌ها ارزشمند است:
+### تغییرات و اصلاحات اخیر انتشار
 
-- **`azure.ai.skills`** — یک **مهارت** یک قابلیت قابل استفاده مجدد (یک ابزار یا رفتار بسته‌بندی‌شده) است که می‌توانید به یک یا چند عامل الصاق کنید به‌جای این‌که هر بار آن را دوباره پیاده‌سازی کنید. به آن به‌عنوان یک بلوک ساخت مشترک فکر کنید: یک مهارت "جستجو در مستندات" یا "یافتن سفارش" را یک‌بار تعریف کنید، سپس در عوامل مختلف دوباره استفاده کنید. این کار سیستم‌های چندعامله (فصل 5) را یکپارچه نگه می‌دارد و از کپی-پیست جلوگیری می‌کند.
-- **`azure.ai.connections`** — یک **اتصال** یک لینک مدیریت‌شده از پروژه Foundry شما به یک منبع خارجی است که عوامل شما به آن نیاز دارند—یک منبع داده (مانند Azure AI Search)، یک نقطه انتهایی ابزار، یا سرویس دیگری. اتصالات مرکزیت می‌دهند به اینکه *کجا* و *چگونه* عوامل به داده‌ها دسترسی دارند، بنابراین اعتبارنامه‌ها و نقاط انتهایی در یک مکان تحت حاکمیت زندگی می‌کنند به‌جای پراکنده‌شدن در کد.
+| انتشار | تغییرات این دوره |
+|---------|------------------------------|
+| `microsoft.foundry` 1.0 GA (۲۰۲۶-۱۱-۰۵) | پیش‌فرض آن به مجموعه هفت افزونه است، تنظیمات عامل/استقرار را در `azure.yaml` نگه می‌دارد، به صورت محلی با Agent Inspector آزمایش می‌کند و کد را برای ساخت فاندری از راه دور آپلود می‌کند. ارزیابی‌ها را جداگانه نصب کنید و افزونه‌های مورد نیاز را مجدداً روی اجرای CI نصب کنید. |
+| `azd 1.37.0` | APIهای پایدار پیش‌نمایش استقرار را اضافه می‌کند و ویرایش‌های افزونه را که تنظیمات نامرتبط `azure.yaml` را بازنویسی می‌کرد، اصلاح می‌کند. |
+| `azd 1.37.1` | انتقال Ctrl+C در بین افزونه‌ها را اصلاح می‌کند و لغو/تایم‌اوت‌ها را از شکست‌های کلی تمایز می‌دهد. |
+| `azd 1.37.2` | اعتبارسنجی فراهم‌آوری را بهبود می‌بخشد: هشدارهای حیاتی به طور پیش‌فرض روی **خیر** قرار می‌گیرند، در اجرای بدون نظارت بدون تایید شکست می‌دهند و لغو، هوک‌های پس از فراهم‌آوری را رد می‌کند. همچنین مقادیر محیطی حل‌نشده در فهرست‌های رد Deployment Stacks را هنگامی که آن ویژگی آلفا فعال است، اصلاح می‌کند. |
+| Agents `beta.22` | ارزیابی را به `azd ai eval` منتقل می‌کند، بهینه‌سازی را به API GA v1 تغییر می‌دهد، `toolboxes` کثیر را الزامی می‌کند و ثبت‌نام‌های managed-harness، voice، و پیش‌نمایش بلندمدت را جدا می‌کند. انتخاب مدل خاص محیط و احراز هویت جعبه‌ابزار را اصلاح می‌کند. |
+| Agents `beta.23` | `init --harness` را آشکار می‌کند؛ خروجی پاسخ A2A 0.3، مسیرها/ماژول‌های نامعتبر prompt-agent در لایه‌های زیرساخت، تشخیص تایم‌اوت فعال‌سازی و هشدارهای نگهداری RBAC توسعه‌دهنده را اصلاح می‌کند. |
+| Evaluations `beta.2` | پیکربندی ارزیابی camelCase را الزامی می‌کند، نویسندگی مکالمه استاتیک/شبیه‌سازی‌شده و منابع فایل محلی صریح را اضافه می‌کند، و مدیریت هویت/نسخه داده‌ها، شمارش گیت کیفیت، و تشخیص اجرای ناموفق را اصلاح می‌کند. |
 
-برای استقرار اولین عوامل خود به این‌ها نیاز ندارید—در حین یادگیری با `azure.ai.agents` ادامه دهید. زمانی که دیدید همان ابزار را در عوامل مختلف دوباره تکرار می‌کنید به `skills` مراجعه کنید، و زمانی که چندین عامل یک منبع داده مشترک دارند از `connections` استفاده کنید.
+تایم‌اوت فعال‌سازی عامل به معنای شکست استقرار **نیست**: نسخه و وضعیت تلاش شده را قبل از تلاش مجدد بررسی کنید. هشدارهای RBAC توسعه‌دهنده حتی زمانی که فراهم‌آوری موفق است ممکن است باقی بماند؛ قبل از فراخوانی به عنوان آن توسعه‌دهنده، دسترسی گمشده را رفع کنید.
+
+ردیف‌های بتا بالا اصلاحات قبلی و مرزهای مهاجرت را توصیف می‌کنند، نه الزام به قفل کردن پروژه‌های جدید به آن نسخه‌ها.
+
+منابع: [اعلامیه GA فاندری](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)، [انتشارهای AZD](https://github.com/Azure/azure-dev/releases)، [انتشار agents beta.23](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23)، [مهاجرت agents beta.22](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22)، و [انتشار evaluations beta.2](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
+
+**افزونه‌های بسته‌بندی شده `skills` و `connections` چیستند؟**
+
+این‌ها با بسته اصلی نصب می‌شوند اما اهداف متفاوتی دارند:
+
+- **`azure.ai.skills`** — یک **مهارت** دستورالعمل‌های رفتاری قابل استفاده مجدد برای عوامل را بسته‌بندی می‌کند. دستورالعمل‌های بررسی شده را بین عوامل به اشتراک بگذارید به جای کپی کردن آن‌ها. یک مهارت خود ابزار را پیاده‌سازی نمی‌کند یا دسترسی به داده‌ها را نمی‌دهد؛ برای اجرای ابزار از جعبه‌ابزار‌ها و کد برنامه استفاده کنید.
+- **`azure.ai.connections`** — یک **اتصال** پیوند مدیریت‌شده‌ای است از پروژه Foundry شما به منابع خارجی که عامل‌های شما به آن نیاز دارند—یک منبع داده (مانند Azure AI Search)، یک نقطه انتهایی ابزار، یا سرویس دیگری. اتصالات مرکزی می‌کنند *کجا* و *چگونه* عامل‌ها به داده‌ها دسترسی دارند، بنابراین مدارک و نقاط انتهایی در یک مکان مدیریت شده قرار دارند به جای پراکنده بودن در کد.
+
+نیازی نیست هر قابلیت بسته‌بندی‌شده را برای استقرار اولین عامل خود پیکربندی کنید. وقتی عامل‌ها دستورالعمل‌های رفتاری را به اشتراک می‌گذارند به سراغ مهارت‌ها بروید و وقتی منابع خارجی را به اشتراک می‌گذارند به سراغ اتصالات.
 
 ### راه‌اندازی پروژه‌های عامل با `azd ai agent init`
 
-دستور `azd ai agent init` یک پروژه عامل هوش مصنوعی آماده تولید را که با Microsoft Foundry Agent Service یکپارچه است اسکافولد می‌کند:
+دستور `azd ai agent init` پروژه‌ای از نوع Microsoft Foundry agent را ایجاد می‌کند. برای مشاهده یک مثال قابل اجرا از استقرار کد با Python 3.13+ و uv فعلی، آموزش [GA hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) را دنبال کنید. دستورات زیر به جای آن، نحوه پذیرش **قالب پروژه فعلی خودتان** را با استفاده از `azure.yaml` نشان می‌دهند؛ قالب محلی نام‌گذاری شده توسط این دوره ارائه نمی‌شود:
 
 ```bash
-# یک پروژهٔ جدید عامل را از مانیفست عامل مقداردهی اولیه کنید
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize a new agent project from a local project template
+azd ai agent init --template ./templates/support-agent/azure.yaml
 
-# یک پروژهٔ مشخص Foundry را مقداردهی اولیه کرده و هدف‌گذاری کنید
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Initialize and target a specific Foundry project
+azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <foundry-project-id>
 
-# با یک دایرکتوری منبع سفارشی مقداردهی اولیه کنید
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
-
-# Container Apps را به‌عنوان میزبان هدف قرار دهید
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt the template into a different directory
+azd ai agent init --template ./templates/support-agent/azure.yaml --src ./agents/my-agent
 ```
 
-**پرچم‌های کلیدی:**
+**کلیدهای مهم:**
 
-| فلگ | توضیحات |
+| کلید | توضیحات |
 |------|-------------|
-| `-m, --manifest` | مسیر یا URI به یک manifest عامل برای اضافه کردن به پروژه شما |
-| `-p, --project-id` | شناسه پروژه موجود Microsoft Foundry برای محیط azd شما |
-| `-s, --src` | دایرکتوری برای دانلود تعریف عامل (به‌صورت پیش‌فرض `src/<agent-id>`) |
-| `--host` | بازنویسی میزبان پیش‌فرض (مثلاً `containerapp`) |
-| `-e, --environment` | محیط azd برای استفاده |
+| `-t, --template` | مسیر یا URI GitHub پشتیبانی‌شده به یک سند پروژه `azure.yaml` |
+| `-p, --project-id` | شناسه پروژه Microsoft Foundry موجود برای محیط azd شما |
+| `-s, --src` | مسیر منبع برای ایجنت‌های تولید شده، یا مسیر هدف هنگام پذیرش یک پروژه |
+| `--deploy-mode code` | آپلود منبع برای ساخت دوردست Foundry به جای ساخت یک کانتینر محلی |
+| `--model-deployment` | استفاده مجدد از استقرار مدل موجود با نام در طی مقداردهی اولیه |
+| `--kind` | مقداردهی اولیه یک ایجنت `hosted`، `prompt`، یا پیش‌نمایش `prompt-voice` |
+| `--harness` | چارچوب اجرای اختیاری برای `--kind prompt`؛ نیازمند فعال‌سازی پیش‌نمایش آن است |
+| `-e, --environment` | محیط azd مورد استفاده |
 
-نکته تولید: از `--project-id` استفاده کنید تا مستقیماً به یک پروژه Foundry موجود متصل شوید، طوری که کد عامل و منابع ابری شما از ابتدا به هم پیوند داشته باشند.
+`--manifest`/`-m` یک نام مستعار منسوخ برای `--template`/`-t` است؛ تغییر نام کلید، یک مانیفست قدیمی را به سند پروژه فعلی تبدیل نمی‌کند. `--host containerapp` کلید فعلی برای init ایجنت نیست. برای یک برنامه معمولی Container Apps، از `azd init --template` به همراه قالبی که `host: containerapp` را اعلام کرده استفاده کنید.
 
-### مدیریت چرخه عمر عامل
+برای پروژه‌ای که دقیقاً یک سرویس `azure.ai.project` دارد، دستور `azd ai agent add support-agent --file ./agents/support-agent.yaml` تعریف مستقیم ایجنت را اضافه یا به‌روزرسانی می‌کند بدون راه‌اندازی یا استقرار. دستورات زمان اجرا مانیفست‌های ضمنی قدیمی `agent.yaml`/AgentManifest و تعریف‌های تو در تو سرویس `config:` را رد می‌کنند؛ آن‌ها را به یک سرویس `azure.ai.agent` فعلی منتقل کنید. وقتی init یک مرحله بعدی `cd` را چاپ می‌کند، قبل از `azd up` آن را اجرا کنید: init دایرکتوری شل شما را تغییر نمی‌دهد.
 
-فراتر از `init`، افزونه `azure.ai.agents` دستورات مربوط به چرخه عمر کامل یک عامل میزبانی‌شده—تست، ارزیابی، بهینه‌سازی، و بازنشستگی آن—را فراهم می‌کند:
+**نکته تولید**: از `--project-id` استفاده کنید تا مستقیماً به پروژه Foundry موجود متصل شوید و از ابتدا کد ایجنت و منابع فضای ابری شما پیوند شده بمانند.
+
+#### ویژگی‌های پیش‌نمایش اختیاری
+
+چارچوب مدیریت‌شده، صدا، و فراخوانی طولانی به طور پیش‌فرض به طور مستقل غیرفعال هستند. فقط سویچی که برای ویژگی مورد نیازتان لازم است را در **محیط فرآیند شل/CI** تنظیم کنید، نه با استفاده از `azd env set`:
+
+| ویژگی | متغیر محیط فرآیند |
+|---------|------------------------------|
+| چارچوب مدیریت‌شده (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
+| صدا (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
+| فراخوانی طولانی | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
+
+برای مثال، قبل از اجرای دستور مربوطه از `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` در Bash یا `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` در PowerShell استفاده کنید. یک سویچ، دیگری را فعال نمی‌کند. برای مشاهده تمام سویچ‌های پیش‌نمایش و محدودیت‌ها به [README ایجنت‌های منتشر شده](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) مراجعه کنید.
+
+### مدیریت چرخه عمر ایجنت
+
+افزونه‌ی `azure.ai.agents` بسته، از آزمایش محلی و عملیات عامل مستقر شده پشتیبانی می‌کند. برای اندازه‌گیری کیفیت، `azure.ai.evaluations` را به‌طور جداگانه نصب کنید:
 
 ```bash
-# عامل مستقر را فراخوانی کرده و زمان پاسخ‌دهی سرور را مشاهده کنید
-# (کل تأخیر و زمان تا اولین بایت)
+# Start the local agent and Agent Inspector (leave running)
+azd ai agent run
+
+# From a second terminal in the project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Invoke a deployed agent and view server response timing
+# (total latency and time to first byte)
 azd ai agent invoke
 
-# پیکربندی نقطهٔ پایانی زنده را قبل از تغییر نمایش دهید
+# Show the live endpoint configuration before changing it
 azd ai agent endpoint show
 
-# یک مجموعه‌دادهٔ ارزیابی برای عامل تولید کنید
-azd ai agent eval generate --dataset ./eval/dataset.jsonl
-
-# دستورالعمل‌های عامل را بر اساس داده‌های ارزیابی خود بهینه کنید
-# (به یک optimization_model در پروژهٔ عامل نیاز دارد)
-azd ai agent optimize
-
-# منبع مستقر شدهٔ عامل میزبانی‌شده مبتنی بر کد را دانلود کنید
-# (با اعتبارسنجی SHA-256)
+# Download the deployed source of a code-based hosted agent
+# (with SHA-256 verification)
 azd ai agent code download
 
-# یک عامل میزبان و همه نسخه‌های آن را حذف کنید
-# (--force جلسات فعال را خاتمه می‌دهد)
+# Delete a hosted agent and all of its versions
+# (--force terminates active sessions)
 azd ai agent delete --force
 ```
 
-**چرخه عمر در یک نگاه:**
+**نگاهی اجمالی به چرخه عمر:**
 
-| مرحله | دستور | استفاده در تولید |
+| مرحله | فرمان | استفاده در تولید |
 |-------|---------|----------------|
-| تست | `azd ai agent invoke` | اعتبارسنجی پاسخ‌ها و اندازه‌گیری تاخیر قبل از انتشار |
-| بازبینی | `azd ai agent endpoint show` | بررسی احراز هویت/پیکربندی نقطه انتهایی؛ شناسایی تغییرات مخرب زودهنگام |
-| اندازه‌گیری | `azd ai agent eval generate` | ساخت مجموعه ارزیابی قابل تکرار از ردیابی‌های واقعی |
-| بهبود | `azd ai agent optimize` | تنظیم دستورالعمل‌ها بر اساس کیفیت اندازه‌گیری‌شده |
-| بازیابی | `azd ai agent code download` | بازیابی سورس دقیق مستقرشده برای حسابرسی/بازگشت |
-| بازنشستگی | `azd ai agent delete --force` | از کار انداختن یک عامل و نسخه‌های آن به‌صورت پاک |
+| آزمایش محلی | `azd ai agent run`، سپس `azd ai agent invoke --local "Test prompt"` | بررسی درخواست‌ها و پاسخ‌ها پیش از استقرار؛ تماس‌های مدل Azure همچنان هزینه دارند |
+| استقرار | `azd deploy` | در حالت کد، سورس آپلود شده را به صورت راه دور در Foundry بسازید |
+| آزمایش | `azd ai agent invoke` | اعتبارسنجی پاسخ‌ها و اندازه‌گیری تأخیر پیش از انتشار |
+| عیب‌یابی | `azd ai agent doctor`، `azd ai agent monitor --follow` | بررسی تنظیمات/مجوزها و مشاهده لاگ‌های عامل جریان داده |
+| بررسی | `azd ai agent endpoint show` | بازبینی احراز هویت/پیکربندی نقطه‌پایانی؛ شناسایی زودهنگام تغییرات شکسته‌کننده |
+| اندازه‌گیری | `azd ai eval init`، `generate`، `run start` | تعریف، استقرار و اجرای ارزیابی‌های قابل تکرار |
+| بهبود | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | استفاده مجدد از یک ارزیابی سازگار برای بهینه‌سازی عامل |
+| بازیابی | `azd ai agent code download` | بازیابی سورس دقیق مستقر شده برای حسابرسی/بازگشت به عقب |
+| بازنشستگی | `azd ai agent delete --force` | پاک‌سازی کامل یک عامل و نسخه‌های آن |
 
-> این‌ها دستورات پیش‌نمایش هستند و ممکن است بین نسخه‌های افزونه تغییر کنند. برای دیدن زیر‌دستورات دقیق موجود در نسخه نصب‌شده خود `azd ai agent --help` را اجرا کنید.
+> برای بررسی دستورات در نسخه نصب شده خود، `azd ai agent --help` را اجرا کنید. بسته منتشر شده در وضعیت GA است؛ قابلیت‌های پیش‌نمایش مستقل هنوز به صورت اختیاری هستند. قبل از پاک‌سازی، حذف عامل را از حذف پروژه تفکیک کنید: `azd down` گروه منابع پروژه تازه ایجاد شده را حذف می‌کند، اما منابع پروژه استفاده شده را بر جا می‌گذارد. راهنمای [پاک‌سازی](../chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately) را دنبال کنید.
 
-### پروتکل زمینه مدل (MCP) با `azd mcp`
-AZD includes built-in MCP server support (Alpha), enabling AI agents and tools to interact with your Azure resources through a standardized protocol:
+`endpoint show` از عوامل میزبان، پرامپت، و صوتی پشتیبانی می‌کند، اما به‌روزرسانی نقطه‌پایانی فقط برای میزبانی شده‌هاست؛ عوامل گردش کار پشتیبانی نمی‌شوند. دانلود کد و نمونه بازنشستگی عامل میزبانی شده که بالاتر آمد، عملیات عمومی برای همه گونه‌های عامل نیست.
+
+#### مهاجرت ارزیابی و بررسی کیفیت
+
+از عوامل **1.0.0-beta.22 (2026-10-23)** به بعد، دستورات قدیمی `azd ai agent eval` راهنمایی برای مهاجرت ارائه می‌کنند به جای جریان کار ارزیابی قبلی. نمونه‌های قدیمی `eval generate --dataset ...` را کپی نکنید: ارزیابی اکنون زیر **`azd ai eval`** زندگی می‌کند.
+
+در یک پروژه عامل مقداردهی اولیه شده، با `azd auth login` تأیید هویت کنید، محیط/پروژه فاندری انتخاب‌شده را تأیید کنید و `azure.ai.evaluations` را نصب کنید. برای امتیاز‌دهی مبتنی بر مدل، استقرار مدل قاضی لازم است؛ تولید و شبیه‌سازی گفتگو ممکن است نیاز به انتخاب مدل‌های خاص خود داشته باشد و هزینه‌های اضافی به دنبال داشته باشد.
 
 ```bash
-# سرور MCP را برای پروژهٔ خود راه‌اندازی کنید
+# Generate a draft rubric and dataset from the deployed agent
+azd ai eval generate
+
+# After reviewing the assets, configure a named evaluation
+azd ai eval init --name quality
+
+# Review generated files, then register datasets, evaluators, and eval groups
+azd up
+
+# Start an evaluation and wait for its results
+azd ai eval run start --eval quality --wait
+
+# Inspect runs and available test-case output
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+```
+
+برای مثال اعلان GA، در هنگام تولید، گزینه‌های **Dataset and evaluator** و **Turn** را انتخاب کنید، سپس آن دارایی‌های مورد بررسی قرار گرفته و یک مدل قضاوت در زمان مقداردهی اولیه انتخاب کنید. به جای فرض اینکه دارایی‌های تولید شده قبلاً ثبت شده‌اند، مراحل چاپ شده بعدی را دنبال کنید. همچنین می‌توانید بدون تولید داده جدید، مقداردهی اولیه را بر اساس یک مجموعه داده/معیار بررسی شده موجود انجام دهید. پیکربندی ارزیابی معمولاً در `evals/azure.eval.yaml` قرار دارد که توسط سرویس `azure.ai.eval` در `azure.yaml` ارجاع داده می‌شود. کلیدها به صورت **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`) هستند؛ کلیدهای پیکربندی قدیمی snake_case رد می‌شوند. مسیرها در داخل یک پیکربندی ارجاع شده نسبت به همان فایل حل می‌شوند، نه ریشه مخزن.
+
+برای ارزیابی مکالمات، **static** را انتخاب کنید تا رونوشت‌های کامل شده را بدون فراخوانی عامل امتیازدهی کنید، یا **simulation** را برای تولید مکالمات از دانه‌های سناریو انتخاب کنید. شبیه‌سازی به یک هدف عامل، یک مدل شبیه‌ساز، و انتخاب جداگانه مدل داور نیاز دارد. برای فرمان‌های بدون نظارت، ورودی‌های فهرست شده در `azd ai eval init --help` و `azd ai eval generate --help` را فراهم کنید؛ فرض نکنید مدل تولید همچنین داور یا شبیه‌ساز است.
+
+برای CI، یک سیاست کیفیت صریح با استفاده از `azd ai eval run start --help` (`--fail-on`) پیکربندی کنید و خروجی میزبان غیر صفر را به عنوان شکست در نظر بگیرید. یک اجرای کامل به طور خودکار گذر کیفیت نیست. ردیف‌های ناموفق/خطادار و تشخیص‌ها را بازبینی کنید؛ شمارش نتایج ناقص یا ناسازگار نشانه موفقیت نیست. مجموعه داده‌های ثبت شده هویت/نسخه سرویس خود را حفظ می‌کنند؛ `--max-samples` نمی‌تواند یک زیرمجموعه از مجموعه داده ثبت شده بسازد. مجموعه داده کوچکتر را عمداً منتشر کنید، یا از منبع فایل محلی پشتیبانی شده استفاده کنید.
+
+```bash
+# Example CI policy: at least 90% of all test cases must pass
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+دروازه نرخ موفقیت از موارد آزمایش گذشته تقسیم بر کل موارد آزمایش استفاده می‌کند؛ ردیف‌های شکست‌خورده، خطادار، ردشده و به طور کلی نگذشته علیه آن محسوب می‌شوند. دروازه را با `--no-wait` که قبل از تعیین نتیجه بازمی‌گردد ترکیب نکنید.
+
+#### مهاجرت پیکربندی بهینه‌سازی
+
+بهینه‌سازی اکنون از API نسخه 1 GA استفاده می‌کند. برای استفاده مجدد از ارزیابی سازگار **سطح نوبت، پشتیبانی شده توسط دیتاست** از جریان کاری جدید:
+
+```bash
+# Replace placeholders with the evaluation name and optimizer model deployment
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+`--eval` یک ارزیابی را انتخاب می‌کند؛ `--eval-config` فایل پیکربندی آن (شامل تعاریف مبتنی بر فایل) را انتخاب می‌کند. در عوض `--config` یک **درخواست API بهینه‌سازی مستقل** به صورت YAML یا JSON می‌گیرد. عامل قدیمی `eval.yaml` یا عامل جدید `azure.eval.yaml` را به `--config` منتقل نکنید و `--config` را با `--eval`/`--eval-config` ترکیب نکنید. ارزیابی‌های مکالمه‌ای، پشتیبانی شده توسط تراس، یا شبیه‌سازی با راه میانبر بهینه‌سازی مبتنی بر دیتاست قابل تعویض نیستند؛ برای این سناریوها از فرمت درخواست بهینه‌سازی پشتیبانی‌شده استفاده کنید. قبل از به‌کارگیری یا استقرار آن‌ها را بازبینی کنید.
+
+گزینه‌های دقیق را در [مراجعه ارزیابی برای نسخه بازبینی شده](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) و [کد فرمان بهینه‌سازی برای نسخه بازبینی شده](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) ببینید.
+
+#### پیش‌نمایش استقرار عامل میزبانی فقط‌خواندنی
+
+برای یک محیط موجود متصل به Foundry با سرویس تجمیعی `azure.ai.agent` از `kind: hosted`، پیکربندی پشتیبانی‌شده را قبل از استقرار مقایسه کنید:
+
+```bash
+azd deploy <service-name> --preview --no-prompt
+```
+
+این پیش‌نمایش عامل را مستقر نمی‌کند. این یک تفاوت کامل زیرساخت/امنیتی نیست: نمایندگان اعلان/صدا/جریان‌های کاری، چیدمان‌های پیکربندی قدیمی و برخی تنظیمات میزبانی‌شده خارج از دامنه آن هستند. یک نتیجه `unknown` به معنای تأیید برای استقرار نیست. هیچ دستور مستقل `azd ai agent deploy` یا عامل `--dry-run` وجود ندارد؛ از جریان کاری اصلی استقرار استفاده کنید.
+
+### پروتکل زمینه مدل (MCP) با `azd mcp`
+
+AZD شامل پشتیبانی سرور MCP داخلی (آلفا) است که به عوامل و ابزارهای هوش مصنوعی اجازه می‌دهد از طریق یک پروتکل استاندارد با منابع Azure شما تعامل داشته باشند:
+
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# قوانین رضایت فعلی Copilot برای اجرای ابزار را بازبینی کنید
+# Review current Copilot consent rules for tool execution
 azd copilot consent list
 ```
 
-MCP سرور زمینه پروژه‌ی azd شما — محیط‌ها، سرویس‌ها و منابع Azure — را در اختیار ابزارهای توسعه مجهز به هوش مصنوعی قرار می‌دهد. این امکان را فراهم می‌سازد:
+سرور MCP زمینه پروژه azd شما - محیط‌ها، خدمات و منابع Azure - را به ابزارهای توسعه مبتنی بر هوش مصنوعی ارائه می‌دهد. این امکان را فراهم می‌کند:
 
-- **استقرار مبتنی بر کمک هوش مصنوعی**: اجازه دهید عامل‌های کدنویسی وضعیت پروژه‌ی شما را پرس‌وجو کرده و استقرارها را راه‌اندازی کنند
-- **کشف منابع**: ابزارهای هوش مصنوعی می‌توانند منابع Azure مورد استفاده پروژه‌ی شما را کشف کنند
-- **مدیریت محیط‌ها**: عامل‌ها می‌توانند بین محیط‌های dev/staging/production جابجا شوند
+- **استقرار با کمک هوش مصنوعی**: اجازه دهید عوامل کدنویسی وضعیت پروژه شما را پرس‌وجو کنند و استقرارها را فعال کنند
+- **کشف منابع**: ابزارهای هوش مصنوعی می‌توانند منابع Azure مورد استفاده پروژه شما را کشف کنند
+- **مدیریت محیط**: عوامل می‌توانند بین محیط‌های توسعه/آزمایشی/تولید جابجا شوند
 
 ### تولید زیرساخت با `azd infra generate`
 
-برای بارهای کاری AI در محیط تولید، به‌جای تکیه بر تأمین خودکار می‌توانید زیرساخت را به‌صورت Infrastructure as Code تولید و سفارشی کنید:
+برای بارهای کاری هوش مصنوعی تولیدی، می‌توانید زیرساخت به عنوان کد را تولید و سفارشی کنید به جای اینکه به تأمین خودکار وابسته باشید:
 
 ```bash
-# از تعریف پروژهٔ خود فایل‌های Bicep و Terraform تولید کنید
+# Generate supported infrastructure for this project type
 azd infra generate
 ```
 
-این کار IaC را روی دیسک می‌نویسد تا بتوانید:
-- قبل از استقرار زیرساخت را بازبینی و ممیزی کنید
-- سیاست‌های امنیتی سفارشی اضافه کنید (قواعد شبکه، endpointهای خصوصی)
-- با فرآیندهای بازبینی IaC موجود یکپارچه شوید
-- تغییرات زیرساخت را جدا از کد برنامه در کنترل نسخه نگه دارید
+پشتیبانی به پروژه/میزبان و ارائه‌دهندگان نصب‌شده بستگی دارد؛ این دستور مهندسی معکوس کلی برای منابع Azure دلخواه یا وعده تولید هر دو بایسک و Terraform نیست. `azd infra generate --help` را اجرا کرده و فرمت تولیدشده را بررسی کنید. در صورت پشتیبانی، نوشتن IaC به دیسک به شما اجازه می‌دهد:
+- زیرساخت را قبل از استقرار بررسی و ممیزی کنید
+- سیاست‌های امنیتی سفارشی (قوانین شبکه، نقاط انتهایی خصوصی) اضافه کنید
+- با فرآیندهای بررسی IaC موجود ادغام شوید
+- تغییرات زیرساخت را جدا از کد برنامه نسخه‌بندی کنید
 
-### هوک‌های چرخه عمر در محیط تولید
+### قلاب‌های چرخه عمر تولید
 
-هوک‌های AZD به شما اجازه می‌دهند منطق سفارشی را در هر مرحله از چرخه عمر استقرار تزریق کنید — که برای جریان‌های کاری AI در تولید حیاتی است:
+قلاب‌های AZD به شما اجازه می‌دهند منطق سفارشی را در هر مرحله از چرخه عمر استقرار تزریق کنید—ضروری برای جریان‌های کاری هوش مصنوعی تولیدی:
 
 ```yaml
 # azure.yaml - Production hooks example
@@ -1113,7 +1169,7 @@ hooks:
     run: scripts/validate-quotas.sh    # Check AI model quota before provisioning
   postprovision:
     shell: sh
-    run: scripts/configure-networking.sh  # Set up private endpoints
+    run: scripts/verify-networking.sh  # Verify IaC-provisioned private connectivity
   predeploy:
     shell: sh
     run: scripts/run-ai-safety-tests.sh  # Run prompt safety checks
@@ -1131,42 +1187,42 @@ services:
 ```
 
 ```bash
-# در حین توسعه یک هوک مشخص را به‌صورت دستی اجرا کنید
+# Run a specific hook manually during development
 azd hooks run predeploy
 ```
 
-**هوک‌های پیشنهادی برای محیط تولید در بارهای کاری هوش مصنوعی:**
+**قلاب‌های پیشنهادی تولیدی برای بارهای کاری هوش مصنوعی:**
 
-| هوک | کاربرد |
+| قلاب | مورد استفاده |
 |------|----------|
-| `preprovision` | اعتبارسنجی سهمیه‌های اشتراک برای ظرفیت مدل‌های AI |
-| `postprovision` | پیکربندی endpointهای خصوصی، استقرار وزن‌های مدل |
-| `predeploy` | اجرای تست‌های ایمنی AI، اعتبارسنجی الگوهای prompt |
-| `postdeploy` | تست ساده پاسخ‌های عامل، بررسی اتصال مدل |
+| `preprovision` | اعتبارسنجی سهمیه‌های اشتراک برای ظرفیت مدل هوش مصنوعی |
+| `postprovision` | تأیید اتصال خصوصی و خروجی‌های منبع مورد نیاز |
+| `predeploy` | اجرای تست‌های ایمنی هوش مصنوعی، اعتبارسنجی قالب‌های اعلان |
+| `postdeploy` | تست سریع پاسخ‌های عامل، تأیید اتصال مدل |
 
 ### پیکربندی خط لوله CI/CD
 
-از `azd pipeline config` برای اتصال پروژه‌ی خود به GitHub Actions یا Azure Pipelines با احراز هویت امن Azure استفاده کنید:
+ابتدا پروژه را به صورت محلی اعتبارسنجی کرده و یک `azd up` موفق کامل کنید. سپس از `azd pipeline config` برای اتصال آن به GitHub Actions یا Azure Pipelines با احراز هویت ایمن Azure استفاده کنید:
 
 ```bash
-# پیکربندی خط لوله CI/CD (تعاملی)
+# Configure CI/CD pipeline (interactive)
 azd pipeline config
 
-# پیکربندی با یک ارائه‌دهنده مشخص
+# Configure with a specific provider
 azd pipeline config --provider github
 ```
 
 این دستور:
-- یک service principal با کمترین دسترسی لازم ایجاد می‌کند
-- اعتبارنامه‌های فدراسیون را پیکربندی می‌کند (بدون رازهای ذخیره‌شده)
-- فایل تعریف خط لوله شما را تولید یا به‌روز می‌کند
-- متغیرهای مورد نیاز را در سیستم CI/CD شما تنظیم می‌کند
+- هویت خط لوله را ایجاد یا پیکربندی می‌کند؛ حوزه/مجوزهای نقش تولیدشده آن را مرور کنید به جای اینکه کمترین امتیاز را فرض کنید
+- اعتبارنامه‌های فدرال را پیکربندی می‌کند (هیچ راز ذخیره‌شده‌ای وجود ندارد)
+- فایل تعریف خط لوله شما را تولید یا به‌روزرسانی می‌کند
+- متغیرهای محیطی مورد نیاز را در سیستم CI/CD شما تنظیم می‌کند
 
-#### گام‌به‌گام: نخستین خط لوله GitHub Actions شما
+#### مرحله به مرحله: اولین خط لوله GitHub Actions شما
 
-در اینجا راهنمای کامل از یک پروژه‌ی عملی azd تا استقرار خودکار در هر push آمده است.
+در اینجا راهنمای کامل از یک پروژه azd کاری تا استقرارهای خودکار در هر push آمده است.
 
-**1. Make sure your project is on GitHub**
+**1. مطمئن شوید پروژه شما روی GitHub است**
 
 ```bash
 git init
@@ -1175,21 +1231,21 @@ git commit -m "Initial azd project"
 gh repo create my-ai-app --private --source=. --push
 ```
 
-**2. Run pipeline config**
+**2. اجرای پیکربندی خط لوله**
 
 ```bash
 azd pipeline config --provider github
 ```
 
-azd به‌صورت تعاملی:
-- از شما می‌پرسد کدام اشتراک Azure و کدام محیط را هدف قرار دهد
-- یک Entra **app registration + service principal** برای خط لوله ایجاد می‌کند
-- **federated credentials (OIDC)** را تنظیم می‌کند — بنابراین GitHub با توکن‌های کوتاه‌مدت به Azure احراز هویت می‌کند و **هیچ راز ذخیره‌شده‌ای وجود ندارد**
-- متغیرهای مورد نیاز را به مخزن GitHub شما push می‌کند (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
+azd به صورت تعاملی:
+- می‌پرسد کدام اشتراک Azure و محیط هدف است
+- یک **ثبت برنامه + اصلی سرویس** Entra برای خط لوله ایجاد می‌کند
+- تنظیم **اعتبارسنجی فدرال (OIDC)** — به‌طوری‌که گیت‌هاب با توکن‌های کوتاه‌مدت به آژور احراز هویت کند و **هیچ راز یا رمز عبوری ذخیره نشود**
+- متغیرهای **لازم** را به مخزن GitHub خود push کنید (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
 
-**3. Understand the generated workflow**
+**3. درک گردش کار تولید شده**
 
-azd فایل `.github/workflows/azure-dev.yml` را اضافه می‌کند. بخش‌های کلیدی شبیه به این هستند:
+برای یک قالب پشتیبانی‌شده، `.github/workflows/azure-dev.yml` را پیکربندی/بازبینی کنید. مثال Foundry زیر چک‌اوت، ورود OIDC و تنظیمات محیط هدف را حفظ می‌کند و بسته GA به علاوه ارزیابی‌ها را روی رانر نصب می‌کند. ابزارهای زنجیره‌ای برنامه و نیازهای ارائه‌دهنده زیرساخت خود را اضافه کنید؛ برای Terraform، تنظیمات تولیدشده، وضعیت راه دور و مراحل احراز هویت آن را حفظ کنید. نسخه بازبینی شده AZD را در یا بالاتر از 1.37.0 انتخاب و ثابت کنید؛ این نمونه حداقل نسخه اعلام‌شده را استفاده می‌کند.
 
 ```yaml
 # .github/workflows/azure-dev.yml
@@ -1201,6 +1257,10 @@ on:
 permissions:
   id-token: write           # required for OIDC federated login
   contents: read
+
+concurrency:
+  group: foundry-production-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -1215,67 +1275,77 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install azd
         uses: Azure/setup-azd@v2
+        with:
+          version: 1.37.0
+      - name: Install Foundry extensions
+        run: azd ext install microsoft.foundry azure.ai.evaluations
       - name: Log in with OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider "github" --tenant-id "$AZURE_TENANT_ID"
       - name: Provision infrastructure
         run: azd provision --no-prompt
       - name: Deploy application
         run: azd deploy --no-prompt
+      - name: Evaluate deployed agent
+        run: azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-**4. Verify it works**
+مرحله ارزیابی نیازمند یک `evals/azure.eval.yaml` کامیت شده، مرجع سرویس آن در `azure.yaml`، دارایی‌های تست غیرمحرمانه بازبینی‌شده و دسترسی خط لوله به مجموعه داده‌ها، ارزیاب‌ها و استقرار مدل‌های ارجاع شده است. قبل از فعال کردن این مرحله، ارزیابی `quality` را پیکربندی کنید؛ اگر پروژه شما از آن استفاده نمی‌کند، هم مرحله و هم نصب ارزیابی‌ها را حذف کنید. فقط اجرای کامل به تنهایی دروازه کیفیت نیست: این نمونه حداقل نیازمند عبور ۹۰٪ از تمام موارد است.
+
+برای هر مرحله، از یک محیط AZD جداگانه و تأییدهای مناسب استفاده کنید. گروه همزمانی تنها این گردش کار را سریالی می‌کند، نه ابزارها یا مخازن دیگر که همان عامل را به‌روزرسانی می‌کنند. مجوزهای منابع لازم و Foundry را به شناسه خط لوله بدهید و هر گونه اعتبارنامه زمان اجرا را در اسرار ذخیره کنید، نه در پیکربندی کامیت‌شده. برای الزامات خاص ارائه‌دهنده، به [راهنمای کامل CI/CD فاوندری](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli) مراجعه کنید.
+
+**4. تأیید کنید که کار می‌کند**
 
 ```bash
-# یک تغییر را ارسال کنید تا خط لوله فعال شود
+# Push a change to trigger the pipeline
 git commit -am "Trigger pipeline" --allow-empty
 git push
 ```
 
-تب **Actions** را در مخزن GitHub خود باز کنید و مشاهده کنید که workflow به‌طور خودکار `azd provision` و `azd deploy` را اجرا می‌کند.
+در تب **Actions** در مخزن GitHub خود را باز کنید و اجرای گردش کار را به‌طور خودکار در `azd provision` و `azd deploy` ببینید.
 
-> **چرا اعتبارنامه‌های فدراسیون مهم‌اند:** در گذشته خط لوله‌ها یک client secret را در GitHub ذخیره می‌کردند. اعتبارنامه‌های فدراسیون OIDC آن راز را به‌طور کامل حذف می‌کنند — GitHub در زمان اجرا یک توکن کوتاه‌مدت درخواست می‌کند، که هم ایمن‌تر است و هم نیازی به چرخش یا نشت نیست. این تنظیم پیش‌فرضی است که `azd pipeline config` انجام می‌دهد.
+> **چرا اعتبارنامه‌های فدرال اهمیت دارند:** خطوط لوله قدیمی‌تر یک راز مشتری را در GitHub ذخیره می‌کردند. اعتبارنامه‌های فدرال OIDC آن راز را کاملاً حذف می‌کنند—GitHub در زمان اجرا یک توکن کوتاه‌مدت درخواست می‌کند که هم امن‌تر است و هم لازم نیست چرخش یا لو رفتن داشته باشد. این تنظیم پیش‌فرض `azd pipeline config` است.
 
-> **رازها در مقابل متغیرها:** شناسه‌های غیرحساس (`AZURE_CLIENT_ID` و غیره) در **variables** مخزن قرار می‌گیرند. اگر برنامه‌ی شما واقعاً به یک راز در زمان ساخت نیاز دارد، آن را به‌عنوان یک GitHub **secret** اضافه کرده و با `${{ secrets.NAME }}` ارجاع دهید — اما ترجیح دهید در زمان اجرا از Key Vault + managed identity استفاده کنید (ببینید [فصل 3](../chapter-03-configuration/authsecurity.md)).
+> **رمزها در مقابل متغیرها:** شناسه‌های غیرحساس (`AZURE_CLIENT_ID` و غیره) در **متغیرهای** مخزن قرار می‌گیرند. اگر به‌طور واقعی برنامه شما هنگام ساخت به یک رمز نیاز دارد، آن را به عنوان یک **رمز** در GitHub اضافه کنید و با `${{ secrets.NAME }}` به آن ارجاع دهید—اما اولویت را به Key Vault + شناسه مدیریت‌شده در زمان اجرا بدهید (ببینید [فصل ۳](../chapter-03-configuration/authsecurity.md)).
 
-**فرآیند تولیدی با pipeline config:**
+**گردش کار تولید با پیکربندی خط لوله:**
 
 ```bash
-# 1. محیط تولید را راه‌اندازی کنید
+# 1. Set up production environment
 azd env new production
 azd env set AZURE_OPENAI_CAPACITY 100
 
-# 2. خط لوله را پیکربندی کنید
+# 2. Configure the pipeline
 azd pipeline config --provider github
 
-# 3. خط لوله در هر بار ارسال به شاخهٔ main دستور azd deploy را اجرا می‌کند
+# 3. Review the generated trigger, provisioning/deployment steps, and approvals
 ```
 
-#### گام‌به‌گام: خطوط لوله Azure DevOps
+#### گام به گام: خطوط لوله Azure DevOps
 
-Azure DevOps را به GitHub Actions ترجیح می‌دهید؟ azd به‌صورت بومی با provider `azdo` آن را پشتیبانی می‌کند. جریان تقریباً یکسان است — azd فایل خط لوله را تولید می‌کند، یک service connection ایجاد می‌کند و احراز هویت را تنظیم می‌نماید.
+ترجیح می‌دهید از Azure DevOps به جای GitHub Actions استفاده کنید؟ azd به طور بومی از طریق ارائه‌دهنده `azdo` از آن پشتیبانی می‌کند. روند تقریباً یکسان است — azd فایل خط لوله را تولید می‌کند، اتصال سرویس می‌سازد و احراز هویت را تنظیم می‌کند.
 
-**1. Make sure you have an Azure DevOps project**
+**1. اطمینان حاصل کنید که یک پروژه Azure DevOps دارید**
 
-شما به یک organization و یک project در `https://dev.azure.com/<your-org>` نیاز دارید. یک Personal Access Token (PAT) با دسترسی‌های **Build (Read & execute)**، **Code (Read & write)** و **Service Connections (Read, query & manage)** تولید کنید — azd از شما آن را درخواست خواهد کرد.
+شما به یک سازمان و یک پروژه در `https://dev.azure.com/<your-org>` نیاز دارید. یک توکن دسترسی شخصی (PAT) با مجوزهای **Build (خواندن و اجرا)**، **Code (خواندن و نوشتن)** و **Service Connections (خواندن، پرس‌وجو و مدیریت)** ایجاد کنید—azd از شما برای آن درخواست خواهد کرد.
 
-**2. Configure the pipeline**
+**۲. تنظیم خط لوله**
 
 ```bash
 azd pipeline config --provider azdo
 ```
 
-azd انجام خواهد داد:
-- درخواست organization و project Azure DevOps شما را می‌کند
-- یک **service connection** به Azure با استفاده از یک service principal ایجاد (یا مجدداً استفاده) می‌کند
-- **workload identity federation (OIDC)** را پیکربندی می‌کند تا هیچ client secret ذخیره نشود
-- یک تعریف pipeline به نام `azure-dev.yml` را به مخزن شما کامیت می‌کند
+azd موارد زیر را انجام خواهد داد:
+- درخواست سازمان و پروژه Azure DevOps شما
+- ایجاد (یا استفاده مجدد از) یک **ارتباط سرویس** به Azure با استفاده از یک سرویس پرینسیپل
+- پیکربندی **فدراسیون هویت بار کاری (OIDC)** به طوری که هیچ کلید مخفی مشتری ذخیره نشود
+- پیکربندی تعریف خط لوله (معمولاً `.azdo/pipelines/azure-dev.yml`) از قالب خط لوله پروژه
 
-**3. Review the generated `azure-dev.yml`**
+**۳. مرور خط لوله تولید شده**
 
-azd خط لوله‌ای می‌نویسد که در هر push به `main` تأمین و استقرار می‌کند:
+از خط لوله تولید شده پروژه، شامل **ارتباط سرویس Azure و مراحل احراز هویت AZD** استفاده کنید. راهنمای رسمی [راه‌اندازی Azure Pipelines](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) قطعه نصب زیر را نشان می‌دهد؛ این فقط **برای نصب است**، نه یک گردش کاری اجرا شده با احراز هویت:
 
 ```yaml
-# azure-dev.yml
+# .azdo/pipelines/azure-dev.yml (installer fragment only)
 trigger:
   - main
 
@@ -1283,71 +1353,59 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-  - task: setup-azd@1
+  - task: setup-azd@0
     displayName: Install azd
-
-  - script: azd provision --no-prompt
-    displayName: Provision Infrastructure
-    env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
-      AZURE_ENV_NAME: $(AZURE_ENV_NAME)
-      AZURE_LOCATION: $(AZURE_LOCATION)
-
-  - script: azd deploy --no-prompt
-    displayName: Deploy Application
-    env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
-      AZURE_ENV_NAME: $(AZURE_ENV_NAME)
-      AZURE_LOCATION: $(AZURE_LOCATION)
 ```
 
-**4. Where the variables come from**
+اگر این وظیفه در سازمان شما در دسترس نیست، افزودنی AZD Azure DevOps را نصب کنید. برای کارهای Foundry، نسخه AZD 1.37.0+ را تأیید و `microsoft.foundry` را روی رانر نصب کنید، به علاوه `azure.ai.evaluations` وقتی ارزیابی‌ها لازم است. مراحل شِل خالص `azd provision`/`azd deploy` را بدون احراز هویت کپی نکنید: داشتن یک ارتباط سرویس پیکربندی شده به طور خودکار همه فرآیندها را وارد AZD نمی‌کند. از ورود OIDC قالب تولید شده و زمینه مجاز وظیفه پیروی کنید و محیط/اشتراک/مکان انتخاب شده را تأمین نمایید.
 
-azd مقادیر محیط (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) را به‌صورت یک **variable group** در Azure DevOps ذخیره می‌کند تا خط لوله بتواند آن‌ها را بخواند. شما می‌توانید آن‌ها را در **Pipelines → Library** مشاهده و ویرایش کنید.
+**۴. متغیرها از کجا می‌آیند**
 
-> **همان مزیت OIDC مانند GitHub:** provider `azdo` نیز به‌صورت پیش‌فرض workload identity federation را پیکربندی می‌کند، بنابراین هیچ client secret ای در service connection ذخیره نمی‌شود — Azure DevOps در زمان اجرا یک توکن کوتاه‌مدت تبادل می‌کند. تنها در صورتی `--auth-type client-credentials` را بفرستید که سازمان شما هنوز نتواند از OIDC استفاده کند.
+azd مقادیر محیط (`AZURE_ENV_NAME`، `AZURE_LOCATION`، `AZURE_SUBSCRIPTION_ID`) را به صورت یک **گروه متغیر** در Azure DevOps ذخیره می‌کند تا خط لوله بتواند آن‌ها را بخواند. می‌توانید آن‌ها را زیر **Pipelines → Library** مشاهده و ویرایش کنید.
 
-**5. Run it**
+> **همان مزیت OIDC مثل GitHub:** ارائه‌دهنده `azdo` به طور پیش‌فرض فدراسیون هویت بار کاری را پیکربندی می‌کند، بنابراین هیچ کلید مخفی مشتری در ارتباط سرویس ذخیره نمی‌شود—Azure DevOps در زمان اجرا یک توکن کوتاه‌مدت مبادله می‌کند. تنها اگر سازمان شما هنوز نمی‌تواند از OIDC استفاده کند، `--auth-type client-credentials` را ارسال کنید.
+
+**۵. اجرا کنید**
 
 ```bash
 git commit -am "Add Azure DevOps pipeline" --allow-empty
 git push
 ```
 
-در Azure DevOps بخش **Pipelines** را باز کنید تا اجرای `azd provision` و `azd deploy` را مشاهده کنید.
+به **Pipelines** در Azure DevOps بروید تا `azd provision` و `azd deploy` را در حال اجرا مشاهده کنید.
 
 ### افزودن مؤلفه‌ها با `azd add`
 
-به‌صورت تدریجی سرویس‌های Azure را به یک پروژه‌ی موجود اضافه کنید:
+به صورت تدریجی خدمات Azure را به پروژه موجود اضافه کنید:
 
 ```bash
-# یک مولفهٔ سرویس جدید را به‌صورت تعاملی اضافه کنید
+# Add a new service component interactively
 azd add
 ```
 
-این برای توسعه برنامه‌های تولیدی مبتنی بر AI بسیار مفید است — برای مثال افزودن یک سرویس جستجوی برداری، یک endpoint جدید برای عامل، یا یک مؤلفه نظارتی به یک استقرار موجود.
+این موضوع به ویژه برای گسترش برنامه‌های هوش مصنوعی تولیدی مفید است—مثلاً افزودن یک سرویس جستجوی برداری، یک نقطه انتهایی عامل جدید، یا یک مؤلفه نظارتی به استقرار موجود.
 
 ## منابع اضافی
 
-- **چارچوب Well-Architected برای Azure**: [راهنمای بارهای کاری هوش مصنوعی](https://learn.microsoft.com/azure/well-architected/ai/)
+- **چارچوب Azure Well-Architected**: [راهنمای بار کاری AI](https://learn.microsoft.com/azure/well-architected/ai/)
 - **مستندات Microsoft Foundry**: [مستندات رسمی](https://learn.microsoft.com/azure/ai-studio/)
 - **قالب‌های جامعه**: [نمونه‌های Azure](https://github.com/Azure-Samples)
 - **جامعه Discord**: [کانال #Azure](https://discord.gg/microsoft-azure)
-- **مهارت‌های عامل برای Azure**: [microsoft/github-copilot-for-azure on skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - 37 مهارت عامل باز برای Azure AI، Foundry، استقرار، بهینه‌سازی هزینه و تشخیص‌علل. آن را در ویرایشگر خود نصب کنید:
+- **مهارت‌های عامل برای آزور**: [microsoft/github-copilot-for-azure on skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - مهارت‌های عامل قابل استفاده مجدد برای آزور AI، فاندری، استقرار، بهینه‌سازی هزینه و تشخیص. در ویرایشگر خود نصب کنید:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-**راوبوط فصل:**
-- **📚 صفحه دوره**: [AZD For Beginners](../../README.md)
-- **📖 فصل جاری**: فصل 8 - الگوهای تولیدی و سازمانی
-- **⬅️ فصل قبلی**: [فصل 7: عیب‌یابی](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ همچنین مرتبط**: [AI Workshop Lab](ai-workshop-lab.md)
-- **� پایان دوره**: [AZD For Beginners](../../README.md)
+**ناوبری فصل:**
+- **📚 صفحه اصلی دوره**: [AZD For Beginners](../../README.md)
+- **📖 فصل جاری**: فصل ۸ - الگوهای تولید و سازمانی
+- **⬅️ فصل قبلی**: [فصل ۷: رفع اشکال](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ همچنین مرتبط**: [آزمایشگاه کارگاه هوش مصنوعی](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 دوره کامل شده**: [AZD برای مبتدیان](../../README.md)
 
-**به‌خاطر داشته باشید**: بارهای کاری AI در تولید نیازمند برنامه‌ریزی دقیق، مانیتورینگ و بهینه‌سازی مداوم هستند. با این الگوها شروع کنید و آن‌ها را مطابق نیازهای خاص خود تطبیق دهید.
+**به یاد داشته باشید**: بارهای کاری هوش مصنوعی در محیط تولید نیازمند برنامه‌ریزی دقیق، نظارت و بهینه‌سازی مداوم هستند. با این الگوها شروع کنید و آن‌ها را متناسب با نیازهای خاص خود تطبیق دهید.
 
 ---
 

@@ -34,21 +34,10 @@
       "original_hash": "0bb7e3e034048c280837e12e66840af2",
       "source_file": "docs/chapter-07-troubleshooting/ai-troubleshooting.md",
       "language_code": "km",
-      "failure_date": "2026-11-24T00:16:11+00:00",
+      "failure_date": "2026-12-04T17:18:34+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'ai-troubleshooting.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/1-Select-AI-Template.md": {
-      "original_hash": "cb2d2ea3d9bc193741d132adea22d503",
-      "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
-      "language_code": "km",
-      "failure_date": "2026-11-24T00:20:23+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2 of '1-Select-AI-Template.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
@@ -56,10 +45,10 @@
       "original_hash": "9fbedacd6668e71b42c90685832ae72c",
       "source_file": "docs/chapter-08-production/production-ai-practices.md",
       "language_code": "km",
-      "failure_date": "2026-11-24T00:10:13+00:00",
+      "failure_date": "2026-12-04T17:12:54+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 2.2.1.1.2.1.1.1 of 'production-ai-practices.md', and the chunk could not be split further.",
+      "error_message": "Markdown translation remained incomplete for chunk 2.2.2.2.2.1.1.1.1.1 of 'production-ai-practices.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     }
@@ -365,8 +354,8 @@
     "language_code": "km"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "aae1218e5db7f2e2325b0e7cbbd6528f",
-    "translation_date": "2026-04-06T18:08:42+00:00",
+    "original_hash": "cb2d2ea3d9bc193741d132adea22d503",
+    "translation_date": "2026-12-04T17:22:23+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "km"
   },

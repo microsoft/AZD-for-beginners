@@ -1,32 +1,32 @@
-# AZD ಜೊತೆಗೆ Application Insights ಏಕೀಕರಣ
+# AZD ಜೊತೆಗೆ ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಇಂಟಿಗ್ರೇಷನ್
 
-⏱️ **ಅಂದಾಜು ಸಮಯ**: 40-50 ನಿಮಿಷಗಳು | 💰 **ವೆಚ್ಚ ಪರಿಣಾಮ**: ~$5-15/ತಿಂಗಳು | ⭐ **ಸಂಕೀರ್ಣತೆ**: ಮಧ್ಯಮ
+⏱️ **ಅಂದಾಜು ಸಮಯ**: 40-50 ನಿಮಿಷಗಳು | 💰 **ವೆಚ್ಚದ ಪರಿಣಾಮ**: ~₹5-15/ತಿಂಗಳು | ⭐ **ಸಂಕೀರ್ಣತೆ**: ಮಧ್ಯಮ
 
-**📚 ಕಲಿಕೆ ಮಾರ್ಗ:**
-- ← Previous: [Preflight Checks](preflight-checks.md) - ಪೂರ್ವ-ಮುಂದುವರಿಸುವ ಪರಿಶೀಲನೆ
-- 🎯 **ನೀವು ಇಲ್ಲಿ ಇದ್ದೀರಿ**: Application Insights ಏಕೀಕರಣ (ಮೇಲ್ವಿಚಾರಣೆ, ಟೆಲಿಮೆಟ್ರಿ, ಡಿಬಗಿಂಗ್)
-- → Next: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Azure ಗೆ ನಿಯೋಜಿಸುವುದು
-- 🏠 [Course Home](../../README.md)
+**📚 ಅಧ್ಯಯನ ಮಾರ್ಗ:**
+- ← ಹಿಂದಿನದು: [ಪ್ರೀಫ್ಲೈಟ್ ಚೆಕ್ಸ್](preflight-checks.md) - ಪೂರ್ವ-ವಿತರಣಾ ಪರಿಶೀಲನೆ
+- 🎯 **ನೀವು ಇಲ್ಲಿ ಇದ್ದೀರಿ**: ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಇಂಟಿಗ್ರೇಷನ್ (ನಿಗಾ, ಟೆಲಿಮೆಟ್ರಿ, ಡಿಬಗಿಂಗು)
+- → ಮುಂದಿನದು: [ವಿತರಣಾ ಮಾರ್ಗದರ್ಶಿ](../chapter-04-infrastructure/deployment-guide.md) - ಅಜೂರ್‌ಗೆ ವಿತರಿಸಿ
+- 🏠 [ಪಾಠ्यಕ್ರಮದ ಮನೆ](../../README.md)
 
 ---
 
-## ನೀವು ಕಲಿಯುವದು ಏನು
+## ನೀವು ಏನು ಕಲಿಯುತ್ತೀರಿ
 
-ಈ ಪಾಠವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದರೆ, ನೀವು:
-- AZD ಪ್ರಾಜೆಕ್ಟ್ಗಳಲ್ಲಿ **Application Insights** ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಏಕೀಕರಿಸುವುದು
-- ಮೈಕ್ರೋಸರ್ವಿಸ್‌ಗಳಿಗಾಗಿ **ವಿತರಣಾ ಟ್ರೇಸಿಂಗ್** ಕಾನ್ಫಿಗರ್ ಮಾಡುವುದು
-- **ಕಸ್ಟಂ ಟೆಲಿಮೆಟ್ರಿ** (ಮೆಟ್ರಿಕ್‌ಗಳು, ಈವೆಂಟ್‌ಗಳು, ಡಿಪೆಂಡೆನ್ಸಿಗಳು) ನಿರ್ವಹಣೆ
-- ನಿಗಾ real-ಸಮಯಕ್ಕಾಗಿ **ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳು** ಸೆಟಪ್ ಮಾಡುವುದು
-- AZD ನಿಯೋಜನೆಗಳಿಂದ **ಅಲರ್ಚುಗಳು ಮತ್ತು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು** ರಚಿಸುವುದು
-- **ಟೆಲಿಮೆಟ್ರಿ ಕ್ವೆರಿಗಳ** ಮೂಲಕ ಉತ್ಪಾದನಾ ಸಮಸ್ಯೆಗಳನ್ನು ಡಿಬಗ್ ಮಾಡುವುದು
-- **ವೆಚ್ಚ ಮತ್ತು ಸೇಂಪ್ಲಿಂಗ್** ತಂತ್ರಗಳನ್ನು tốiಮೈಜ್ ಮಾಡುವುದು
-- **AI/LLM ಅಪ್ಲಿಕೇಶನ್‌ಗಳ** ನಿಗಾವಳಿಕೆ (ಟೋಕನ್‌ಗಳು, ವಿಳಂಬ, ವೆಚ್ಚಗಳು)
+ಈ ಪಾಠವನ್ನು ಪೂರ್ಣಗೊಳಿಸುವ ಮೂಲಕ, ನೀವು:
+- AZD ಮೂಲಸೌಕರ್ಯದಲ್ಲಿ **ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್** ಘೋಷಣೆ ಮಾಡು ಮತ್ತು SDK ನಿರ್ವಹಣಾ ಸಾಧನನ್ನು ಹೊಂದಿಕೆ ಮಾಡು
+- ಮೈಕ್ರೋಸರ್ವೀಸ್ಗಳಿಗಾಗಿ **ವಿತರಿತ ಟ್ರೇಸಿಂಗ್** ಅನ್ನು ಹೊಂದಿಕೆ ಮಾಡು
+- **ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ** (ಮೆಟ್ರಿಕ್ಸ್, ಘಟನೆಗಳು, ಅವಲಂಬನೆಗಳು) ಅಳವಡಿಸು
+- ನೈಮಿಷಿಕ ಆಗಮಾವಲೋಕನಕ್ಕೆ **ಲೈವ್ ಮೆಟ್ರಿಕ್ಸ್** ಸೆಟ್ ಮಾಡು
+- AZD ವಿತರಣೆಗಳಿಂದ **ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು** ರಚಿಸು
+- **ಟೆಲಿಮೆಟ್ರಿ ಪ್ರಶ್ನೆಗಳನ್ನು** ಬಳಸಿ ಉತ್ಪಾದನಾ ಸಮಸ್ಯೆಗಳನ್ನು ಡಿಬಗ್ ಮಾಡು
+- **ವೆಚ್ಚಗಳು ಮತ್ತು ಶ್ಯಾಂಪ್ಲಿಂಗ್** ತಂತ್ರಗಳನ್ನು ಗೌರವಿಸು
+- **AI/LLM ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು** (ಟೋಕನ್ಗಳು, ತಡತೆ, ವೆಚ್ಚಗಳು) ನಿಗಾ ಮಾಡು
 
-## AZD ಜೊತೆಗೆ Application Insights ಯಾಕೆ ಮುಖ್ಯ
+## AZD ಜೊತೆಗೆ ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಯಾಕೆ ಮುಖ್ಯ
 
-### ಸವಾಲು: ಉತ್ಪಾದನಾ ಮೇಲ್ವಿಚಾರಣೆ
+### ಸವಾಲು: ಉತ್ಪಾದನಾ ಗಾಯನೀಯತೆ
 
-**Application Insights ಇಲ್ಲದೆ:**
+**ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಇಲ್ಲದೆ:**
 ```
 ❌ No visibility into production behavior
 ❌ Manual log aggregation across services
@@ -36,7 +36,7 @@
 ❌ Unknown failure rates and bottlenecks
 ```
 
-**Application Insights + AZD ಇರುವಾಗ:**
+**ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ + AZD ಜೊತೆ:**
 ```
 ✅ Automatic telemetry collection
 ✅ Centralized logs from all services
@@ -44,37 +44,37 @@
 ✅ End-to-end request tracing
 ✅ Performance metrics and insights
 ✅ Real-time dashboards
-✅ AZD provisions everything automatically
+✅ AZD provisions the monitoring declared in your templates
 ```
 
-**ಉಪಮೆ**: Application Insights ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ಗೆ "ಬ್ಲ್ಯಾಕ್ ಬಾಕ್ಸ್" ಫ್ಲೈಟ್ ರೆಕಾರ್ಡರ್ + ಕಾಕ್ಪಿಟ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಇದ್ದಂತಿದೆ. ನೀವು ಎಲ್ಲಾ ಘಟನೆಗಳನ್ನು gerçek ಸಮ್ಮುಖದಲ್ಲೇ ನೋಡಬಹುದು ಮತ್ತು ಯಾವುದೇ ಘಟನೆನ ಪುನರಾವರ್ತನೆಯನ್ನು ಆಡಬಹುದು.
+**ಉಪಮೆ**: ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಎಂದರೆ ನಿಮಗೆ "ಕಪ್ಪು ಪೆಟ್ಟಿಗೆ" ಫ್ಲೈಟ್ ರೆಕಾರ್ಡರ್ + ಕಾಕ್ಪಿಟ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಇದ್ದಂತೆ. ನೀವು ನೈಮಿಷಿಕವಾಗಿಯೇ ಎಲ್ಲವೂ ಕಾಣಬಹುದು ಮತ್ತು ಯಾವುದೇ ಘಟನೆ ಪುನರಾವರ್ತನೆ ಮಾಡಬಹುದು.
 
 ---
 
 ## ವಾಸ್ತುಶಿಲ್ಪ ಅವಲೋಕನ
 
-### AZD ವಾಸ್ತುಶಿಲ್ಪದಲ್ಲಿ Application Insights
+### AZD ವಾಸ್ತುಶಿಲ್ಪದಲ್ಲಿ ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್
 
 ```mermaid
 graph TB
-    User[ಬಳಕೆದಾರ/ಗ್ರಾಹಕ]
-    App1[ಕಂಟೈನರ್ ಆಪ್ 1<br/>API ಗೇಟ್ವೇ]
-    App2[ಕಂಟೈನರ್ ಆಪ್ 2<br/>ಉತ್ಪನ್ನ ಸೇವೆ]
-    App3[ಕಂಟೈನರ್ ಆಪ್ 3<br/>ಆದೇಶ ಸೇವೆ]
+    User[User/Client]
+    App1[Container App 1<br/>API Gateway]
+    App2[Container App 2<br/>Product Service]
+    App3[Container App 3<br/>Order Service]
     
-    AppInsights[ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್<br/>ಟೆಲಿಮೆಟ್ರಿ ಹಬ್]
-    LogAnalytics[(ಲಾಗ್ ವಿಶ್ಲೇಷಣೆ<br/>ಕಾರ್ಯಕ್ಷೇತ್ರ)]
+    AppInsights[Application Insights<br/>Telemetry Hub]
+    LogAnalytics[(Log Analytics<br/>Workspace)]
     
-    Portal[Azure ಪೋರ್ಟಲ್<br/>ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು ಮತ್ತು ಎಚ್ಚರಿಕೆಗಳು]
-    Query[Kusto ಕ್ವೆರಿಗಳು<br/>ಕಸ್ಟಮ್ ವಿಶ್ಲೇಷಣೆ]
+    Portal[Azure Portal<br/>Dashboards & Alerts]
+    Query[Kusto Queries<br/>Custom Analysis]
     
     User --> App1
     App1 --> App2
     App2 --> App3
     
-    App1 -.->|ಸ್ವಯಂ ಉಪಕರಣೀಕರಣ| AppInsights
-    App2 -.->|ಸ್ವಯಂ ಉಪಕರಣೀಕರಣ| AppInsights
-    App3 -.->|ಸ್ವಯಂ ಉಪಕರಣೀಕರಣ| AppInsights
+    App1 -.->|Auto-instrumentation| AppInsights
+    App2 -.->|Auto-instrumentation| AppInsights
+    App3 -.->|Auto-instrumentation| AppInsights
     
     AppInsights --> LogAnalytics
     LogAnalytics --> Portal
@@ -83,57 +83,62 @@ graph TB
     style AppInsights fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style LogAnalytics fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-### ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಣ್ತುಂಬಲವಾಗುವದು
 
-| Telemetry Type | What It Captures | Use Case |
+### ಸ್ವಯಂ ಚಾಲಿತವಾಗಿ ಏನು ನಿಗಾ ಮಾಡಲಾಗುತ್ತದೆ
+
+ಬೆಂಬಲಿತ ಸ್ವಯಂ-ಸ್ವಾಧೀನ ಸಾಧನವು ಸ್ಪಷ್ಟಗೊಳಿಸಲಾಗಿದೆ. ಕಸ್ಟಮ್ ಘಟನೆಗಳು ಮತ್ತು ಮೆಟ್ರೀಯುಗಳು ಅಪ್ಲಿಕೇಶನ್ ಕೋಡ್ ಅಗತ್ಯವಿದೆ; ಲಭ್ಯತೆ ಪರೀಕ್ಷೆಗಳು ಬೇರೆಯಾಗಿ ಹೊಂದಿಕೆ ಮಾಡಬೇಕು. ಸಂಪನ್ಮೂಲವಿದ್ದರೂ ಪ್ರತಿಯೊಂದು ಸಾಲನ್ನು ಹಿಡಿಯುವುದಿಲ್ಲ.
+
+| ಟೆಲಿಮೆಟ್ರಿ ಪ್ರಕಾರ | ಏನು ಹಿಡಿಯುತ್ತದೆ | ಬಳಕೆ ಪ್ರಕರಣ |
 |----------------|------------------|----------|
-| **Requests** | HTTP ವಿನಂತಿಗಳು, ಸ್ಥಿತಿ ಕೋಡ್‌ಗಳು, ಅವಧಿ | API ಪ್ರದರ್ಶನ ನಿರ್ವಹಣೆ |
-| **Dependencies** | ಹೊರಗಿನ ಕರೆಗಳು (DB, APIಗಳು, ಸ್ಟೋರೇಜ್) | ಬಾಟಲ್‌ನೆಕ್‌ಗಳನ್ನು ಗುರುತಿಸು |
-| **Exceptions** | ಸ್ಟ್ಯಾಕ್ ಟ್ರೇಸ್‌ಗಳೊಂದಿಗೆ ಅಪರಿಗಣಿತ ದೋಷಗಳು | ವೈಫಲ್ಯಗಳ ಡಿಬಗ್‌ ಮಾಡುವುದು |
-| **Custom Events** | ವ್ಯವಹಾರ ಘಟನೆಗಳು (ಸೈನ್‌ಅಪ್, ಖರೀದಿ) | ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಫನಲ್‌ಗಳು |
-| **Metrics** | ಪ್ರದರ್ಶನ ಕೌಂಟರ್‌ಗಳು, ಕಸ್ಟಮ್ ಮೆಟ್ರಿಕ್‌ಗಳು | ಸಾಮರ್ಥ್ಯ ಯೋಜನೆ |
-| **Traces** | ಗಂಭೀರತೆ ಸಹಿತ ಲಾಗ್ ಸಂದೇಶಗಳು | ಡಿಬಗ್ ಮತ್ತು ಆಡಿಟಿಂಗ್ |
-| **Availability** | ಅಪ್ಟೈಮ್ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯಾ ಸಮಯ ಪರೀಕ್ಷೆಗಳು | SLA ಮೇಲ್ವಿಚಾರಣೆ |
+| **ಕೋರಿಕೆಗಳು** | HTTP ಕೋರಿಕೆಗಳು, ಸ್ಥಿತಿ ಕೋಡ್‌ಗಳು, ಅವಧಿ | API ಕಾರ್ಯಕ್ಷಮತೆ ನಿಗಾ |
+| **ಅವಲಂಬನೆಗಳು** | ಬಾಹ್ಯ ಕರೆಗಳು (ಡಿಬಿ, APIಗಳು, ಸಂಗ್ರಹಣೆ) | ಅಡಚಣೆ ಗುರುತಿಸು |
+| **ತ್ಯಜನೆಗಳು** | ನಿಭಾಯಿಸಲಾಗದ ದೋಷಗಳು ಸ್ಟ್ಯಾಕ್ ಟ್ರೇಸ್‌ಗಳೊಂದಿಗೆ | ದೋಷ ಪರಿಹಾರ |
+| **ಕಸ್ಟಮ್ ಘಟನೆಗಳು** | ವ್ಯವಹಾರ ಘಟನೆಗಳು (ಸ್ಯೈನ್ ಅಪ್, ಖರೀದಿ) | ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಫನ್ನೆಲ್‌ಗಳು |
+| **ಮೆಟ್ರಿಕ್ಸ್** | ಕಾರ್ಯಕ್ಷಮತೆ ಕೌಂಟರ್ಗಳು, ಕಸ್ಟಮ್ ಮೆಟ್ರಿಕ್ಸ್ | ಸಾಮರ್ಥ್ಯ ಯೋಜನೆ |
+| **ಟ್ರೆಸಸ್** | ಗಂಭೀರತೆಯೊಂದಿಗೆ ಲಾಗ್ ಸಂದೇಶಗಳು | ಡಿಬಗ್ ಮತ್ತು ಪರಿಶೀಲನೆ |
+| **ಲಭ್ಯತೆ** | ಅಪ್‌ಟೈಮ್ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯಾ ಸಮಯ ಪರೀಕ್ಷೆಗಳು | SLA ನಿಗಾ |
 
 ---
 
-## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
+## ಪೂರ್ವಾಪೇಕ್ಷೆಗಳು
 
 ### ಅಗತ್ಯ ಸಾಧನಗಳು
 
 ```bash
-# Azure ಡೆವಲಪರ್ CLI ಅನ್ನು ಪರಿಶೀಲಿಸಿ
+# Verify Azure Developer CLI
 azd version
-# ✅ ನಿರೀಕ್ಷಿತ: azd ಆವೃತ್ತಿ 1.0.0 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI ಅನ್ನು ಪರಿಶೀಲಿಸಿ
+# Verify Azure CLI
 az --version
-# ✅ ನಿರೀಕ್ಷಿತ: azure-cli 2.50.0 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
-### Azure ಅಗತ್ಯತೆಗಳು
+### ಅಜೂರ್ ಅಗತ್ಯಗಳು
 
-- ಸಕ್ರಿಯ Azure ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್
+- ಸಕ್ರಿಯ ಅಜೂರ್ ಚಂದಾದಾರಿಕೆ
 - ರಚಿಸಲು ಅನುಮತಿಗಳು:
-  - Application Insightsresources
-  - Log Analytics workspaces
-  - Container Apps
-  - Resource groups
+  - ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಸಂಪನ್ಮೂಲಗಳು
+  - ಲಾಗ್ ಅನಾಲಿಟಿಕ್ಸ್ ಕಾರ್ಮಿಕ ಪ್ರದೇಶಗಳು
+  - ಕಂಟೈನರ್ ಅಪ್ಲಿಕೇಶನ್ಗಳು
+  - ಸಂಪನ್ಮೂಲ ಗುಂಪುಗಳು
 
-### ಜ್ಞಾನ ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
+### ಜ್ಞಾನ ಪೂರ್ವಾಪೇಕ್ಷೆಗಳು
 
 ನೀವು ಪೂರ್ಣಗೊಳಿಸಿರಬೇಕು:
-- [AZD Basics](../chapter-01-foundation/azd-basics.md) - AZD ಪ್ರಮುಖ ತತ್ವಗಳು
-- [Configuration](../chapter-03-configuration/configuration.md) - ಪರಿಸರ ಸೆಟಪ್
-- [First Project](../chapter-01-foundation/first-project.md) - ಮೂಲ ನಿಯೋಜನೆ
+- [AZD ಮೂಲಗಳು](../chapter-01-foundation/azd-basics.md) - ಮುಕ್ಯ AZD ಕಲ್ಪನೆಗಳು
+- [ಹೊಂದಿಕೆ](../chapter-03-configuration/configuration.md) - ವಾತಾವರಣ ಸಿದ್ಧತೆ
+- [ಮುಖ್ಯ ಯೋಜನೆ](../chapter-01-foundation/first-project.md) - ಮೂಲ ವಿತರಣೆ
 
 ---
 
-## ಪಾಠ 1: AZDೊಂದಿಗೆ ಸ್ವಯಂಚಾಲಿತ Application Insights
+## ಪಾಠ 1: AZD ಜೊತೆ ಸ್ವಯಂಚಾಲಿತ ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್
 
-### AZD ಹೇಗೆ Application Insights ಪ್ರೊವಿಷನ್ ಮಾಡುತ್ತದೆ
+### AZD ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಅನ್ನು ಹೇಗೆ ಒದಗಿಸುತ್ತದೆ
 
-AZD ನಿಯೋಜನೆಯಾಗುವಾಗ ಸ್ವಯಂಚಾಲಿತವಾಗಿ Application Insights ರಚಿಸಿ ಕಾನ್ಫಿಗರ್ ಮಾಡುತ್ತದೆ. ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ನೋಡೋಣ.
+AZD ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಒದಗಿಸುವುದು **ಪ್ರಾಜೆಕ್ಟ್ ಮೂಲಸೌಕರ್ಯ ಅದನ್ನು ಘೋಷಿಸಿದಾಗ ಮಾತ್ರ**. `azure.yaml` ಮಾತ್ರವೇ ನಿಗಾ ಅಥವಾ ಅಪ್ಲಿಕೇಶನ್ ಕೋಡ್ ಸಾಧನವನ್ನೂ ನಿರ್ಮಿಸುವುದಿಲ್ಲ.
+
+> **ಉದಾಹರಣೆ ವ್ಯಾಪ್ತಿ:** ಈ ಪಾಠವು ಇಂಟಿಗ್ರೇಷನ್ ತುಂಡುಗಳನ್ನು ಒಳಗೊಂಡಿದೆ, ಪೂರ್ಣ `monitored-app` ಪ್ರಾಜೆಕ್ಟ್ ಇಲ್ಲ. ಮುಖ್ಯ ಟೆಂಪ್ಲೇಟ್ ಮತ್ತು ಪರಿಮಾಣ ನಕ್ಷೆ, ಕಂಟೈನರ್ ಅಪ್ಲಿಕೇಶನ್ಸ್ ವಾತಾವರಣ, ರಿಜಿಸ್ಟ್ರಿ/ಚಿತ್ರ ಮತ್ತು ಗುರುತಿನ ಸಂರಚನೆ, ಡೋಕರ್ಫೈಲ್ ಹಾಗೂ ಸೇವಾ ಟ್ಯಾಗ್‌ಗಳನ್ನು ವಿತರಿಸುವ ಮೊದಲು ಒದಗಿಸಿ. ನಂತರ ಪಾಠಗಳಲ್ಲಿನ ವಿಭಿನ್ನ/ವಿಸ್ತರಣಾ ತುಂಡುಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ, ಬದಲಾವಣೆ ಇಲ್ಲದೆ ಒಂದೇ ಬಾರಿ ಹಾಕಬಹುದಾದ ಕಡತಗಳಲ್ಲ. ನೀವು ಲಭ್ಯವಿರುವ [ಮೈಕ್ರೋಸರ್ವೀಸ್ ಉದಾಹರಣೆಯ](../../../../examples/microservices)ೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ.
 
 ### ಪ್ರಾಜೆಕ್ಟ್ ರಚನೆ
 
@@ -154,9 +159,9 @@ monitored-app/
 
 ---
 
-### ಹಂತ 1: AZD ಕಾನ್ಫಿಗರ್ ಮಾಡಿ (azure.yaml)
+### ಹಂತ 1: AZD (azure.yaml) ಅನ್ನು ಹೊಂದಿಸು
 
-**File: `azure.yaml`**
+**ಫೈಲ್: `azure.yaml`**
 
 ```yaml
 name: monitored-app
@@ -169,16 +174,16 @@ services:
     language: python
     host: containerapp
 
-# AZD automatically provisions monitoring!
+# Monitoring must be declared in infra/ and enabled in application code.
 ```
 
-**ಇಷ್ಟೇ!** ಮೂಲ monitoring ಗಾಗಿ ಹೆಚ್ಚುವರಿ ಕಾನ್ಫಿಗರೇಶನ್ ಬೇಡದೆ AZD ಡಿಫಾಲ್ಟ್ ಮೂಲಕ Application Insights ರಚಿಸುತ್ತದೆ.
+ಇದು ವಿತರಿಸಬಹುದಾದ ಸೇವೆಯನ್ನು ಘೋಷಿಸುತ್ತದೆ. ಕೆಳಗಿನ Bicep ಮತ್ತು SDK ಹೊಂದಿಕೆ ನಿಗಾವಲನವನ್ನು ಒದಗಿಸುತ್ತದೆ; azd ಅವುಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸುವುದಿಲ್ಲ.
 
 ---
 
 ### ಹಂತ 2: ನಿಗಾ ಮೂಲಸೌಕರ್ಯ (Bicep)
 
-**File: `infra/core/monitoring.bicep`**
+**ಫೈಲ್: `infra/core/monitoring.bicep`**
 
 ```bicep
 param logAnalyticsName string
@@ -223,19 +228,21 @@ output logAnalyticsWorkspaceName string = logAnalytics.name
 output applicationInsightsConnectionString string = applicationInsights.properties.ConnectionString
 output applicationInsightsInstrumentationKey string = applicationInsights.properties.InstrumentationKey
 output applicationInsightsName string = applicationInsights.name
+output applicationInsightsId string = applicationInsights.id
 ```
 
 ---
 
-### ಹಂತ 3: Container App ಅನ್ನು Application Insights ಗೆ ಸಂಪರ್ಕಿಸುವುದು
+### ಹಂತ 3: ಕಂಟೈನರ್ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್‌ಗೆ ಸಂಪರ್ಕಿಸು
 
-**File: `infra/app/api.bicep`**
+**ಫೈಲ್: `infra/app/api.bicep`**
 
 ```bicep
 param name string
 param location string
 param tags object = {}
-param containerAppsEnvironmentName string
+param containerAppsEnvironmentId string
+param containerImage string
 param applicationInsightsConnectionString string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -243,6 +250,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   location: location
   tags: tags
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -259,7 +267,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Supply an accessible image and registry authentication
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -285,35 +293,29 @@ output uri string = 'https://${containerApp.properties.configuration.ingress.fqd
 
 ---
 
-### ಹಂತ 4: ಟೆಲಿಮೆಟ್ರಿ ಜೊತೆಗೆ ಅಪ್ಲಿಕೇಶನ್ ಕೋಡ್
+### ಹಂತ 4: ಟೆಲಿಮೆಟ್ರಿಯೊಂದಿಗೆ ಅಪ್ಲಿಕೇಶನ್ ಕೋಡ್
 
-**File: `src/app.py`**
+**ಫೈಲ್: `src/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.ext.flask.flask_middleware import FlaskMiddleware
-from opencensus.trace.samplers import ProbabilitySampler
+from azure.monitor.opentelemetry import configure_azure_monitor
 import logging
 import os
 
 app = Flask(__name__)
 
-# Application Insights ಸಂಪರ್ಕ ಸ್ಟ್ರಿಂಗ್ ಪಡೆಯಿರಿ
+# Get Application Insights connection string
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
 if connection_string:
-    # ವಿತರಿತ ಟ್ರೇಸಿಂಗ್ ಅನ್ನು ಸಂರಚಿಸಿ
-    middleware = FlaskMiddleware(
-        app,
-        exporter=AzureExporter(connection_string=connection_string),
-        sampler=ProbabilitySampler(rate=1.0)  # ಡೆವ್‌ಗಾಗಿ 100% ಸ್ಯಾಂಪ್ಲಿಂಗ್
+    # Azure Monitor OpenTelemetry instruments supported libraries, including Flask.
+    configure_azure_monitor(
+        connection_string=connection_string,
+        logger_name=__name__,
+        enable_live_metrics=True
     )
-    
-    # ಲಾಗಿಂಗ್ ಅನ್ನು ಸಂರಚಿಸಿ
     logger = logging.getLogger(__name__)
-    logger.addHandler(AzureLogHandler(connection_string=connection_string))
     logger.setLevel(logging.INFO)
     
     print("✅ Application Insights enabled")
@@ -325,13 +327,13 @@ else:
 @app.route('/health')
 def health():
     logger.info('Health check endpoint called')
-    return jsonify({'status': 'healthy', 'monitoring': 'enabled'})
+    return jsonify({'status': 'healthy', 'monitoring': 'enabled' if connection_string else 'disabled'})
 
 @app.route('/api/products')
 def get_products():
     logger.info('Fetching products')
     
-    # ಡೇಟಾಬೇಸ್ ಕರೆ ಅನುಕರಿಸಿ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆವಲಂಬನೆಗಾಗಿಯೇ ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ)
+    # In-memory fixture: this is not a database dependency call.
     products = [
         {'id': 1, 'name': 'Laptop', 'price': 999.99},
         {'id': 2, 'name': 'Mouse', 'price': 29.99},
@@ -356,7 +358,7 @@ def slow_endpoint():
     """Test performance tracking"""
     import time
     logger.info('Slow endpoint called')
-    time.sleep(3)  # ನಿಧಾನ ಕಾರ್ಯವನ್ನು ಅನುಕರಿಸಿ
+    time.sleep(3)  # Simulate slow operation
     logger.warning('Endpoint took 3 seconds to respond')
     return jsonify({'message': 'Slow operation completed'})
 
@@ -364,37 +366,37 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
 ```
 
-**File: `src/requirements.txt`**
+**ಫೈಲ್: `src/requirements.txt`**
 
 ```txt
-Flask==3.0.0
-opencensus-ext-azure==1.1.13
-opencensus-ext-flask==0.8.1
-gunicorn==21.2.0
+Flask
+azure-monitor-opentelemetry
+gunicorn
+requests
+openai
 ```
+
+ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ ಈ ಅವಲಂಬನೆಗಳನ್ನು ಪರಿಹರಿಸಿ, ಒಟ್ಟಿಗೆ ಪರೀಕ್ಷಿಸಿ ಮತ್ತು ಫಲಿತಾಂಶ ಸಂಸ್ಕರಣೆಗಳನ್ನು ಲಾಕ್ ಮಾಡಿ. ಹೊಸ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ಹೆಚ್ಚಾಗಿ Azure Monitor OpenTelemetry ಬಳಕೆ ಮಾಡಬೇಕು, ನಿವೃತ್ತ OpenCensus Python ರಫ್ತಿದಾರರನ್ನು ಅಲ್ಲ.
 
 ---
 
-### ಹಂತ 5: ನಿಯೋಜಿಸಿ ಮತ್ತು ದೃಢೀಕರಿಸಿ
+### ಹಂತ 5: ವಿತರಿಸಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ
 
 ```bash
-# AZD ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ
-azd init
-
-# ನಿಯೋಜಿಸಿ (Application Insights ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಒದಗಿಸುತ್ತದೆ)
+# Deploy only after completing and wiring the infrastructure fragments above
 azd up
 
-# ಅಪ್ಲಿಕೇಶನ್ URL ಅನ್ನು ಪಡೆಯಿರಿ
-APP_URL=$(azd env get-values | grep API_URL | cut -d '=' -f2 | tr -d '"')
+# Get app URL
+APP_URL=$(azd env get-value API_URL) # Requires this output in main.bicep
 
-# ಟೆಲಿಮೆಟ್ರಿ ರಚಿಸಿ
+# Generate telemetry
 curl $APP_URL/health
 curl $APP_URL/api/products
 curl $APP_URL/api/error-test
 curl $APP_URL/api/slow
 ```
 
-**✅ ನಿರೀಕ್ಷಿತ ಔಟ್‌పುಟ್:**
+**✅ ನಿರೀಕ್ಷಿತ ಫಲಿತಾಂಶ:**
 ```json
 {
   "status": "healthy",
@@ -404,47 +406,42 @@ curl $APP_URL/api/slow
 
 ---
 
-### ಹಂತ 6: Azure ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಟೆಲಿಮೆಟ್ರಿ ವೀಕ್ಷಿಸಿ
+### ಹಂತ 6: ಅಜೂರ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ವೀಕ್ಷಿಸಿ
 
 ```bash
-# Application Insights ವಿವರಗಳನ್ನು ಪಡೆಯಿ
+# Get Application Insights details
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ
+# Open in Azure Portal
 az monitor app-insights component show \
   --app $(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"') \
   --resource-group $(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"') \
   --query "appId" -o tsv
 ```
 
-**Azure Portal → Application Insights → Transaction Search ಗೆ ನವಿಗೇಟ್ ಮಾಡಿ**
+**ನಡೆದುಕೊಳ್ಳಿ ಅಜೂರ್ ಪೋರ್ಟಲ್ → ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ → ಟ್ರಾನ್ಸಾಕ್ಷನ್ ಹುಡುಕಾಟ**
 
-ನೀವು ಕಾಣಬೇಕು:
-- ✅ HTTP ವಿನಂತಿಗಳು ಮತ್ತು ಸ್ಥಿತಿಸೂಚಿಗಳು
-- ✅ ವಿನಂತಿ ಅವಧಿ (`/api/slow` ಗೆ 3+ ಸೆಕಂಡುಗಳು)
-- ✅ `/api/error-test`ರಿಂದ_exception ವಿವರಗಳು
+ನೀವು ನೋಡಬೇಕಾದವು:
+- ✅ ಸ್ಥಿತಿ ಕೋಡ್‌ಗಳೊಂದಿಗೆ HTTP ಕೋರಿಕೆಗಳು
+- ✅ ಕೋರಿಕೆಯ ಅವಧಿ (`/api/slow`ಗೆ 3+ ಸೆಕೆಂಡುಗಳು)
+- ✅ `/api/error-test`ನಿಂದ ಹೊರತಾಗಿ ವಿವರಗಳು
 - ✅ ಕಸ್ಟಮ್ ಲಾಗ್ ಸಂದೇಶಗಳು
 
 ---
 
-## ಪಾಠ 2: ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ ಮತ್ತು ಈವೆಂಟ್ಗಳು
+## ಪಾಠ 2: ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ ಮತ್ತು ಘಟನೆಗಳು
 
-### ವ್ಯವಹಾರ ಘಟನೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+### ವ್ಯವಹಾರ ಘಟನೆಗಳನ್ನು ಗಮನಿಸಿ
 
-ವ್ಯವಹಾರ-ನಿರ್ಣಾಯಕ ಘಟನೆಗಳಿಗೆ ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ ಸೇರಿಸೋಣ.
+ವ್ಯವಹಾರದ ಪ್ರಮುಖ ಘಟನೆಗಳಿಗಾಗಿ ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ ಸೇರಿಸೋಣ.
 
-**File: `src/telemetry.py`**
+**ಫೈಲ್: `src/telemetry.py`**
 
 ```python
-from opencensus.ext.azure import metrics_exporter
-from opencensus.stats import aggregation as aggregation_module
-from opencensus.stats import measure as measure_module
-from opencensus.stats import stats as stats_module
-from opencensus.stats import view as view_module
-from opencensus.tags import tag_map as tag_map_module
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import tracer as tracer_module
+from contextlib import contextmanager
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import metrics, trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
@@ -454,31 +451,19 @@ class TelemetryClient:
     def __init__(self, connection_string=None):
         self.connection_string = connection_string or os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
         
-        if not self.connection_string:
-            print("⚠️ Application Insights connection string not found")
-            return
-        
-        # ಲಾಗರ್ ಅನ್ನು ಸಂರಚಿಸಿ
+        # Configure once per process. If app.py already calls this, keep only
+        # one configure_azure_monitor call and use logger_name='telemetry'.
+        if self.connection_string:
+            configure_azure_monitor(
+                connection_string=self.connection_string,
+                logger_name=__name__,
+                enable_live_metrics=True
+            )
         self.logger = logging.getLogger(__name__)
-        self.logger.addHandler(AzureLogHandler(connection_string=self.connection_string))
         self.logger.setLevel(logging.INFO)
-        
-        # ಮೆಟ್ರಿಕ್ಸ್ ಎಕ್ಸ್ಪೋರ್ಟರ್ ಅನ್ನು ಸಂರಚಿಸಿ
-        self.stats = stats_module.stats
-        self.view_manager = self.stats.view_manager
-        self.stats_recorder = self.stats.stats_recorder
-        
-        exporter = metrics_exporter.new_metrics_exporter(
-            connection_string=self.connection_string
-        )
-        self.view_manager.register_exporter(exporter)
-        
-        # ಟ್ರೇಸರ್ ಅನ್ನು ಸಂರಚಿಸಿ
-        self.tracer = tracer_module.Tracer(
-            exporter=AzureExporter(connection_string=self.connection_string)
-        )
-        
-        print("✅ Custom telemetry client initialized")
+        self.tracer = trace.get_tracer(__name__)
+        self.meter = metrics.get_meter(__name__)
+        self.instruments = {}
     
     def track_event(self, event_name: str, properties: dict = None):
         """Track custom business event"""
@@ -486,59 +471,56 @@ class TelemetryClient:
         self.logger.info(
             f"CustomEvent: {event_name}",
             extra={
-                'custom_dimensions': {
+                # OTel log attributes become customDimensions in App Insights.
                     'event_name': event_name,
                     **properties
-                }
             }
         )
     
     def track_metric(self, metric_name: str, value: float, properties: dict = None):
         """Track custom metric"""
         properties = properties or {}
-        self.logger.info(
-            f"CustomMetric: {metric_name} = {value}",
-            extra={
-                'custom_dimensions': {
-                    'metric_name': metric_name,
-                    'value': value,
-                    **properties
-                }
-            }
-        )
+        if metric_name not in self.instruments:
+            self.instruments[metric_name] = self.meter.create_histogram(metric_name)
+        self.instruments[metric_name].record(value, attributes=properties)
     
-    def track_dependency(self, name: str, dependency_type: str, duration: float, success: bool):
-        """Track external dependency call"""
-        with self.tracer.span(name=name) as span:
-            span.add_attribute('dependency.type', dependency_type)
-            span.add_attribute('duration', duration)
-            span.add_attribute('success', success)
+    @contextmanager
+    def track_dependency(self, name: str):
+        """Time the real operation inside a client span; exceptions mark failure."""
+        with self.tracer.start_as_current_span(name, kind=SpanKind.CLIENT) as span:
+            yield span
 
-# ಜಾಗತಿಕ ಟೆಲಿಮೆಟ್ರಿ ಗ್ರಾಹಕ
+# Global telemetry client
 telemetry = TelemetryClient()
 ```
 
-### ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಕಸ್ಟಮ್ ಈವೆಂಟ್ಗಳೊಂದಿಗೆ ನವೀಕರಿಸಿ
+### ಕಸ್ಟಮ್ ಘಟನೆಗಳೊಂದಿಗೆ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನವೀಕರಿಸಿ
 
-**File: `src/app.py` (ವೃದ್ಧಿಪಡಿಸಲಾಗಿದೆ)**
+**ಫೈಲ್: `src/app.py` (ವೃದ್ಧಿಪಡಿಸಿದ)**
+
+ಇವುಗಳಿಂದ ಇರುತ್ತಿರುವ ಫ್ಲಾಸ್ಕ್ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಹೊಸ ಮಾರ್ಗಗಳನ್ನು ಸೇರಿಸಿ; ಹಳೆಯ ಆರೋಗ್ಯ ಮತ್ತು ಪರೀಕ್ಷಾ ಮಾರ್ಗಗಳನ್ನು ಉಳಿಸಿರಿ. ಕೆಳಗಿನ ಸಂಕ್ಷಿಪ್ತ ಬ್ಲಾಕ್ ಸ್ಪಷ್ಟತೆಗೆ ಬೇರೆ ಅಪ್ಲಿಕೇಶನನ್ನು ತೋರಿಸುತ್ತದೆ. ಟೆಲಿಮೆಟ್ರಿ ಪ್ರಾರಂಭ ಈಗ `telemetry.py` ನಲ್ಲಿ ಇರುತ್ತದೆ — ರಫ್ತಿದಾರರನ್ನು ಎರಡು ಬಾರಿ ಪ್ರಾರಂಭಿಸಬೇಡಿ.
 
 ```python
 from flask import Flask, request, jsonify
 from telemetry import telemetry
 import time
 import random
+import os
 
 app = Flask(__name__)
 
 @app.route('/api/purchase', methods=['POST'])
 def purchase():
     """Track purchase event with custom telemetry"""
-    data = request.json
+    data = request.get_json(silent=True) or {}
     product_id = data.get('product_id')
     quantity = data.get('quantity', 1)
     price = data.get('price', 0)
+    if not isinstance(quantity, int) or quantity < 1 or \
+       not isinstance(price, (int, float)) or price < 0:
+        return jsonify({'error': 'quantity and price must be non-negative numbers; quantity >= 1'}), 400
     
-    # ವ್ಯಾಪಾರದ ಘಟನೆ ಅನ್ನು ಅನುಸರಿಸಿ
+    # Track business event
     telemetry.track_event('Purchase', {
         'product_id': product_id,
         'quantity': quantity,
@@ -546,7 +528,7 @@ def purchase():
         'user_id': request.headers.get('X-User-Id', 'anonymous')
     })
     
-    # ಆದಾಯ ಮೆಟ್ರಿಕ್ ಅನ್ನು ಅನುಸರಿಸಿ
+    # Track revenue metric
     telemetry.track_metric('Revenue', price * quantity, {
         'product_id': product_id,
         'currency': 'USD'
@@ -565,19 +547,19 @@ def search():
     
     start_time = time.time()
     
-    # ಶೋಧನೆಯನ್ನು ಅನುಕರಣ ಮಾಡಿ (ಇದು ನಿಜವಾದ ಡೇಟಾಬೇಸ್ ಕ್ವೇರಿ ಆಗಿರುತ್ತಿತ್ತು)
+    # Simulate search (would be real database query)
     results = [{'id': 1, 'name': f'Result for {query}'}]
     
-    duration = (time.time() - start_time) * 1000  # ms ಗೆ ಪರಿವರ್ತಿಸಿ
+    duration = (time.time() - start_time) * 1000  # Convert to ms
     
-    # ಶೋಧನಾ ಘಟನೆ ಅನ್ನು ಅನುಸರಿಸಿ
+    # Track search event
     telemetry.track_event('Search', {
         'query': query,
         'results_count': len(results),
         'duration_ms': duration
     })
     
-    # ಶೋಧನೆಯ ಕಾರ್ಯಕ್ಷಮತಾ ಮೆಟ್ರಿಕ್ ಅನ್ನು ಅನುಸರಿಸಿ
+    # Track search performance metric
     telemetry.track_metric('SearchDuration', duration, {
         'query_length': len(query)
     })
@@ -589,26 +571,14 @@ def external_call():
     """Track external API dependency"""
     import requests
     
-    start_time = time.time()
-    success = True
-    
     try:
-        # ಬಾಹ್ಯ API ಕರೆ ಅನ್ನು ಅನುಕರಣ ಮಾಡಿ
-        response = requests.get('https://api.example.com/data', timeout=5)
-        result = response.json()
+        # Set an actual test endpoint; api.example.com is not a working API.
+        with telemetry.track_dependency('ExternalAPI'):
+            response = requests.get(os.environ['EXTERNAL_API_URL'], timeout=5)
+            response.raise_for_status()
+            result = response.json()
     except Exception as e:
-        success = False
-        result = {'error': str(e)}
-    
-    duration = (time.time() - start_time) * 1000
-    
-    # ನಿರ್ಭರತೆಯನ್ನು ಅನುಸರಿಸಿ
-    telemetry.track_dependency(
-        name='ExternalAPI',
-        dependency_type='HTTP',
-        duration=duration,
-        success=success
-    )
+        return jsonify({'error': 'External dependency failed'}), 502
     
     return jsonify(result)
 
@@ -619,22 +589,22 @@ if __name__ == '__main__':
 ### ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ ಪರೀಕ್ಷಿಸಿ
 
 ```bash
-# ಖರೀದಿ ಘಟನೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+# Track purchase event
 curl -X POST $APP_URL/api/purchase \
   -H "Content-Type: application/json" \
   -H "X-User-Id: user123" \
   -d '{"product_id": 1, "quantity": 2, "price": 29.99}'
 
-# ಶೋಧನಾ ಘಟನೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+# Track search event
 curl "$APP_URL/api/search?q=laptop"
 
-# ಬಾಹ್ಯ ಅವಲಂಬನೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+# Track external dependency
 curl $APP_URL/api/external-call
 ```
 
-**Azure Portal ನಲ್ಲಿ ವೀಕ್ಷಣೆ:**
+**ಅಜೂರ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ:**
 
-Application Insights → Logs ಗೆ ನವಿಗೇಟ್ ಮಾಡಿ, ನಂತರ ಚಲಾಯಿಸಿ:
+ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ → ಲಾಗ್‌ಗಳಿಗೆ ಹೋಗಿ, ನಂತರ ಕೆಳಗಿನವನ್ನನುಡಿಸಿ:
 
 ```kusto
 // View purchase events
@@ -647,10 +617,10 @@ traces
     user_id = tostring(customDimensions.user_id)
 | order by timestamp desc
 
-// View revenue metrics
+// Revenue recorded in Purchase events (not a billing ledger)
 traces
-| where customDimensions.metric_name == "Revenue"
-| summarize TotalRevenue = sum(todouble(customDimensions.value)) by bin(timestamp, 1h)
+| where customDimensions.event_name == "Purchase"
+| summarize TotalRevenue = sum(todouble(customDimensions.total_amount)) by bin(timestamp, 1h)
 | render timechart
 
 // View search performance
@@ -665,13 +635,13 @@ traces
 
 ---
 
-## ಪಾಠ 3: ಮೈಕ್ರೋಸರ್ವಿಸ್‌ಗಳಿಗಾಗಿ ವಿತರಣಾ ಟ್ರೇಸಿಂಗ್
+## ಪಾಠ 3: ಮೈಕ್ರೋಸರ್ವೀಸ್ಗಳಿಗಾಗಿ ವಿತರಿತ ಟ್ರೇಸಿಂಗ್
 
-### ಕ್ರಾಸ್-ಸರ್ವಿಸ್ ಟ್ರೇಸಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಿ
+### ಕ್ರಾಸ್-ಸರ್ವೀಸ್ ಟ್ರೇಸಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಿ
 
-ಮೈಕ್ರೋಸರ್ವಿಸ್‌ಗಳಿಗೆ, Application Insights ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇವೆಗಳ ನಡುವೆ ವಿನಂತಿಗಳನ್ನು ಕರ್ಲೇಟ್ ಮಾಡುತ್ತದೆ.
+ಹೊಂದಿಕೆಯ ಸಾಧನಗಳು ಮತ್ತು W3C ಟ್ರೇಸ್-ಸಾಂದರ್ಭಿಕ ಪ್ರಸರಣದೊಂದಿಗೆ, ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಸೇವೆಗಳ ನಡುವೆ ಕೋರಿಕೆಗಳನ್ನು ಸಂಯೋಜಿಸುತ್ತದೆ. ಕನೆಕ್ಷನ್ ಸ್ಟ್ರಿಂಗ್ ಹಂಚಿಕೊಳ್ಳುವುದು ಪೋಷक-ಮಗ ಸ್ಪಾನ್ನಗಳನ್ನು ಸ್ಥಾಪಿಸುವುದಿಲ್ಲ. ಕೆಳಗಿನ ವಾಸ್ತುಶಿಲ್ಪ ತುಂಡು ನೀವು ಅನುಷ್ಠಾನಗೊಳ್ಳಬೇಕಾದ ಮಾಯಾಜಾಲಗಳನ್ನು ಸೂಚಿಸುತ್ತದೆ.
 
-**File: `infra/main.bicep`**
+**ಫೈಲ್: `infra/main.bicep`**
 
 ```bicep
 targetScope = 'subscription'
@@ -739,40 +709,41 @@ output APPLICATIONINSIGHTS_CONNECTION_STRING string = monitoring.outputs.applica
 output GATEWAY_URL string = apiGateway.outputs.uri
 ```
 
-### ಅಂತ್ಯದಂತ್ಯನ ಟ್ರಾಂಝಾಕ್ಷನ್ ವೀಕ್ಷಿಸಿ
+### ಮುಕ್ತ ಅಂತ್ಯ-ಮುಕ್ತಾಂತ ವ್ಯವಹಾರ ವೀಕ್ಷಣೆ
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Gateway as API ಗೇಟ್ವೇ<br/>(ಟ್ರೇಸ್ ID: abc123)
-    participant Product as ಉತ್ಪನ್ನ ಸೇವೆ<br/>(ಮೂಲ ID: abc123)
-    participant Order as ಆರ್ಡರ್ ಸೇವೆ<br/>(ಮೂಲ ID: abc123)
-    participant AppInsights as ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್
+    participant Gateway as API Gateway<br/>(Trace ID: abc123)
+    participant Product as Product Service<br/>(Parent ID: abc123)
+    participant Order as Order Service<br/>(Parent ID: abc123)
+    participant AppInsights as Application Insights
     
     User->>Gateway: POST /api/checkout
-    Note over Gateway: ಟ್ರೇಸ್ ಪ್ರಾರಂಭಸಿ: abc123
-    Gateway->>AppInsights: ವಿನಂತಿ ಲಾಗ್ (ಟ್ರೇಸ್ ID: abc123)
+    Note over Gateway: Start Trace: abc123
+    Gateway->>AppInsights: Log request (Trace ID: abc123)
     
     Gateway->>Product: GET /products/123
-    Note over Product: ಮೂಲ ID: abc123
-    Product->>AppInsights: ಆಶ್ರಿತ ಕರೆ ಲಾಗ್
-    Product-->>Gateway: ಉತ್ಪನ್ನ ವಿವರಗಳು
+    Note over Product: Parent ID: abc123
+    Product->>AppInsights: Log dependency call
+    Product-->>Gateway: Product details
     
     Gateway->>Order: POST /orders
-    Note over Order: ಮೂಲ ID: abc123
-    Order->>AppInsights: ಆಶ್ರಿತ ಕರೆ ಲಾಗ್
-    Order-->>Gateway: ಆರ್ಡರ್ ರಚಿಸಲಾಗಿದೆ
+    Note over Order: Parent ID: abc123
+    Order->>AppInsights: Log dependency call
+    Order-->>Gateway: Order created
     
-    Gateway-->>User: ಚೆಕ್ಔಟ್ ಪೂರ್ಣವಾಗಿದೆ
-    Gateway->>AppInsights: ಪ್ರತಿಕ್ರಿಯೆ ಲಾಗ್ (ಅವಧಿ: 450ms)
+    Gateway-->>User: Checkout complete
+    Gateway->>AppInsights: Log response (Duration: 450ms)
     
-    Note over AppInsights: ಟ್ರೇಸ್ ID ಮೂಲಕ ಸಂಬಂಧಿಕೆ
+    Note over AppInsights: Correlation by Trace ID
 ```
-**ಎಂಡ್-ಟು-ಎಂಡ್ ಟ್ರೇಸನ್ನು ಕ್ವೇರಿ ಮಾಡಿ:**
+
+**ಅಂತ್ಯ-ಮುಕ್ತ ಟ್ರೇಸ್ ಕ್ವೇರಿ:**
 
 ```kusto
 // Find complete request flow
-let traceId = "abc123...";  // Get from response header
+let traceId = "abc123...";  // Copy operation_Id from a request in Application Insights
 dependencies
 | union requests
 | where operation_Id == traceId
@@ -788,65 +759,65 @@ dependencies
 
 ---
 
-## ಪಾಠ 4: ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳು ಮತ್ತು ರಿಯಲ್-ಟೈಂ ನಿಗಾವಳಿ
+## ಪಾಠ 4: ಲೈವ್ ಮೆಟ್ರಿಕ್ಸ್ ಮತ್ತು ನೈಮಿಷಿಕ ನಿಗಾವಲು
 
-### ಲೈವ್ ಮೆಟ್ರಿಕ್ ಸ್ಟ್ರೀಮ್ ಸಕ್ರಿಯಗೊಳಿಸಿ
+### ಲೈವ್ ಮೆಟ್ರಿಕ್ಸ್ ಸ್ಟ್ರೀಂ ಸಕ್ರಿಯಗೊಳಿಸಿ
 
-ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳು <1 ಸೆಕಂಡಿನ ವಿಳಂಬದೊಂದಿಗೆ ರಿಯಲ್-ಟೈಂ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ಒದಗಿಸುತ್ತವೆ.
+ಲೈವ್ ಮೆಟ್ರಿಕ್ಸ್ SDK ಮೂಲಕ ಬೆಂಬಲಿತಾಗಿದ್ದು ಸಕ್ರಿಯಗೊಳ್ಳುವಾಗ ನೈಮಿಷಿಕವಾಗಿ ಟೆಲಿಮೆಟ್ರಿ ಒದಗಿಸುತ್ತದೆ. ಇದು ವಿಳಂಬ SLA ಅಲ್ಲ. ಮೇಲಿನ Python OpenTelemetry ಸೆಟ್ ಅಪ್ `enable_live_metrics=True` ಬಳಸಿ ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದೆ.
 
-**ಲೈವ್ ಮೆಟ್ರಿಕ್ ಪ್ರವೇಶಿಸಿ:**
+**ಲೈವ್ ಮೆಟ್ರಿಕ್ಸ್ ಪ್ರವೇಶ:**
 
 ```bash
-# Application Insights ಸಂಪನ್ಮೂಲ ಪಡೆಯಿರಿ
+# Get Application Insights resource
 APPI_NAME=$(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"')
 
-# ಸಂಪನ್ಮೂಲ ಗುಂಪು ಪಡೆಯಿರಿ
+# Get resource group
 RG_NAME=$(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"')
 
 echo "Navigate to: Azure Portal → Resource Groups → $RG_NAME → $APPI_NAME → Live Metrics"
 ```
 
-**ನೀವು ರಿಯಲ್-ಟೈಮ್‌ನಲ್ಲಿ ನೋಡೋದು:**
-- ✅ ಬಂದಿರುವ ವಿನಂತಿ ದರ (requests/sec)
-- ✅ ಹೊರಬರುವ ಡಿಪೆಂಡೆನ್ಸಿ ಕರೆಗಳು
-- ✅ Exception ಎಣಿಕೆ
-- ✅ CPU ಮತ್ತು ಮೆಮೊರಿ ಬಳಕೆ
+**ನಾವು ನೈಮಿಷಿಕವಾಗಿ ನೋಡಬಹುದಾದವು:**
+- ✅ ಬರವಣಿಗೆಯ ರೇಟ್ (ಕೋರಿಕೆ/ಸೆಕೆಂಡ್)
+- ✅ ಹೊರಹೋಗುವ ಅವಲಂಬನೆ ಕರೆಗಳು
+- ✅ ದೋಷಗಳ ಸಂಖ್ಯೆ
+- ✅ CPU ಮತ್ತು ಮೆಮರಿ ಬಳಕೆ
 - ✅ ಸಕ್ರಿಯ ಸರ್ವರ್ ಎಣಿಕೆ
-- ✅ ಪ್ಯಾಮ್ಪಲ್ ಟೆಲಿಮೆಟ್ರಿ
+- ✅ ನಿದರ್ಶನ ಟೆಲಿಮೆಟ್ರಿ
 
-### ಪರೀಕ್ಷೆಗಾಗಿ ಲೋಡ್ ತಯಾರಿಸಿ
+### ಪರೀಕ್ಷೆಗೆ ಲೋಡ್ ಜನರೇಟ್ ಮಾಡಿ
 
 ```bash
-# ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ನೋಡಲು ಲೋಡ್ ಉತ್ಪಾದಿಸಿ
+# Generate load to see live metrics
 for i in {1..100}; do
-  curl $APP_URL/api/products &
-  curl $APP_URL/api/search?q=test$i &
+  curl --silent --max-time 10 "$APP_URL/api/products"
+  curl --silent --max-time 10 "$APP_URL/api/search?q=test$i"
 done
 
-# Azure ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ
-# ನೀವು ವಿನಂತಿಯ ದರದ ಏರಿಕೆಯನ್ನು ನೋಡಬೇಕು
+# Watch live metrics in Azure Portal
+# You should see request rate spike
 ```
 
 ---
 
-## ಪ್ರಾಯೋಗಿಕ ವ್ಯಾಯಾಮಗಳು
+## ಪ್ರಾಯೋಗಿಕ ಅಭ್ಯಾಸಗಳು
 
-### ವ್ಯಾಯಾಮ 1: ಅಲರ್ಟ್‌ಗಳನ್ನು ಸೆಟ್ ಅಪ್ ಮಾಡಿ ⭐⭐ (ಮಧ್ಯಮ)
+### ಅಭ್ಯಾಸ 1: ಎಚ್ಚರಿಕೆಗಳು ರಚಿಸಿ ⭐⭐ (ಮಧ್ಯಮ)
 
-**ಗೋಲ್**: ಹೈ ಎರರ್ ರೇಟ್ ಮತ್ತು ನಿಧಾನ ಪ್ರತಿಕ್ರಿಯೆಗಳಿಗೆ ಅಲರ್ಟ್‌ಗಳನ್ನು ರಚಿಸಿ.
+**ಗುರಿ**: ಹೆಚ್ಚಿನ ದೋಷ ದರ ಮತ್ತು ನಿಧಾನ ಪ್ರತಿಕ್ರಿಯೆಗೆ ಎಚ್ಚರಿಕೆಗಳನ್ನು ರಚಿಸಿ.
 
 **ಹಂತಗಳು:**
 
-1. **ಎರರ್ ರೇಟ್ ಕೂಡುದಕ್ಕಾಗಿ ಅಲರ್ಟ್ ರಚಿಸಿ:**
+1. **ದೋಷ ದರಕ್ಕೆ ಎಚ್ಚರಿಕೆ ರಚಿಸು:**
 
 ```bash
-# Application Insights ಸಂಪನ್ಮೂಲ ID ಪಡೆಯಿರಿ
+# Get Application Insights resource ID
 APPI_ID=$(az monitor app-insights component show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
   --query "id" -o tsv)
 
-# ಅಸಫಲವಾದ ವಿನಂತಿಗಳಿಗಾಗಿ ಮೆಟ್ರಿಕ್ ಎಚ್ಚರಿಕೆ ರಚಿಸಿ
+# Create metric alert for failed requests
 az monitor metrics alert create \
   --name "High-Error-Rate" \
   --resource-group $RG_NAME \
@@ -854,10 +825,10 @@ az monitor metrics alert create \
   --condition "count requests/failed > 10" \
   --window-size 5m \
   --evaluation-frequency 1m \
-  --description "Alert when error rate exceeds 10 per 5 minutes"
+  --description "Alert when failed request count exceeds 10 per 5 minutes"
 ```
 
-2. **ನಿಧಾನ ಪ್ರತಿಕ್ರಿಯೆಗಾಗಿ ಅಲರ್ಟ್ ರಚಿಸಿ:**
+2. **ನಿಧಾನ ಪ್ರತಿಕ್ರಿಯೆಗೆ ಎಚ್ಚರಿಕೆ ರಚಿಸು:**
 
 ```bash
 az monitor metrics alert create \
@@ -870,9 +841,9 @@ az monitor metrics alert create \
   --description "Alert when average response time exceeds 3 seconds"
 ```
 
-3. **Bicep ಮೂಲಕ ಅಲರ್ಟ್ ರಚಿಸಿ (AZD ಗೆ ಆದ್ಯತೆ):**
+3. **Bicep ಮೂಲಕ ಎಚ್ಚರಿಕೆ ರಚನೆ (AZD ಗೆ ಪ್ರಾಶಸ್ತ್ಯ):**
 
-**File: `infra/core/alerts.bicep`**
+**ಫೈಲ್: `infra/core/alerts.bicep`**
 
 ```bicep
 param applicationInsightsId string
@@ -944,57 +915,57 @@ output errorAlertId string = errorRateAlert.id
 output slowResponseAlertId string = slowResponseAlert.id
 ```
 
-4. **ಅಲರ್ಟ್‍ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ:**
+4. **ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪರೀಕ್ಷಿಸು:**
 
 ```bash
-# ದೋಷಗಳನ್ನು ಉಂಟುಮಾಡಿ
+# Generate errors
 for i in {1..20}; do
   curl $APP_URL/api/error-test
 done
 
-# ಮಂದ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಉಂಟುಮಾಡಿ
+# Generate slow responses
 for i in {1..10}; do
   curl $APP_URL/api/slow
 done
 
-# ಅಲರ್ಟ್ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ (5-10 ನಿಮಿಷ ಕಾಯಿರಿ)
+# Check rule configuration (not fired/resolved alert-instance history)
 az monitor metrics alert list \
   --resource-group $RG_NAME \
-  --query "[].{Name:name, Enabled:enabled, State:properties.enabled}" \
+  --query "[].{Name:name, Enabled:enabled}" \
   --output table
 ```
 
 **✅ ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು:**
-- ✅ ಅಲರ್ಟ್‌ಗಳು ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ
-- ✅ ಮಿತಿ ಮೀರುವಾಗ ಅಲರ್ಟ್ ಟ್ರಿಗರ್ ಆಗುತ್ತದೆ
-- ✅ Azure Portal ನಲ್ಲಿ ಅಲರ್ಟ್ ಇತಿಹಾಸವನ್ನು ನೋಡಬಹುದು
-- ✅ AZD ನಿಯೋಜನೆಗೆ ಅಳವಡಿಸಲಾಗಿದೆ
+- ✅ ಎಚ್ಚರಿಕೆಗಳು ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ
+- ✅ ಮಿತಿ ಮೀರೆದಾಗ ಎಚ್ಚರಿಕೆಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ
+- ✅ ಅಜೂರ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಎಚ್ಚರಿಕೆಯ ಇತಿಹಾಸ ವೀಕ್ಷಣೆಯಾಗುತ್ತದೆ
+- ✅ AZD ವಿತರಣೆಯೊಂದಿಗೆ ಏಕೀಕೃತ
 
 **ಸಮಯ**: 20-25 ನಿಮಿಷಗಳು
 
 ---
 
-### ವ್ಯಾಯಾಮ 2: ಕಸ್ಟಮ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಿ ⭐⭐ (ಮಧ್ಯಮ)
+### ಅಭ್ಯಾಸ 2: ಕಸ್ಟಮ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಿ ⭐⭐ (ಮಧ್ಯಮ)
 
-**ಗೋಲ್**: ಪ್ರಮುಖ ಅಪ್ಲಿಕೇಶನ್ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ತೋರಿಸುವ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ನಿರ್ಮಿಸಿ.
+**ಗುರಿ**: ಪ್ರಮುಖ ಅಪ್ಲಿಕೇಶನ್ ಮೆಟ್ರಿಕ್ಸ್ ಪ್ರದರ್ಶಿಸುವ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ನಿರ್ಮಿಸಿ.
 
 **ಹಂತಗಳು:**
 
-1. **Azure Portal ಮೂಲಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಿ:**
+1. **ಅಜೂರ್ ಪೋರ್ಟಲ್ ಮೂಲಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಿ:**
 
-Azure Portal → Dashboards → New Dashboard ಗೆ ನವಿಗೇಟ್ ಮಾಡಿ
+ಅಜೂರ್ ಪೋರ್ಟಲ್ → ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು → ಹೊಸ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಗೆ ಹೋಗಿ
 
-2. **ಮುಖ್ಯ ಮೆಟ್ರಿಕ್‌ಗಳಿಗಾಗಿ ಟೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ:**
+2. **ಪ್ರಮುಖ ಮೆಟ್ರಿಕ್ಸ್‌ಗಾಗಿ ಟೈಲುಗಳು ಸೇರಿಸಿ:**
 
-- ವಿನಂತಿ ಎಣಿಕೆ (ಕಳೆದ 24 ಗಂಟೆ)
+- ಕೊರೆಗೆ ಎಣಿಕೆ (ಕೊನೆಯ 24 ಗಂಟೆಗಳ)
 - ಸರಾಸರಿ ಪ್ರತಿಕ್ರಿಯಾ ಸಮಯ
-- ಎರರ್ ರೇಟ್
-- ಕಂಡುಬರುವ 5 ವಿಧಿಯಲ್ಲಿ ನಿಧಾನವಾದ ಕಾರ್ಯಗಳು
+- ದೋಷ ದರ
+- ಅತ್ಯಂತ ನಿಧಾನ 5 ಕಾರ್ಯಗಳು
 - ಬಳಕೆದಾರರ ಭೌಗೋಳಿಕ ವಿತರಣೆ
 
-3. **Bicep ಮೂಲಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಿ:**
+3. **Bicep ಮೂಲಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚನೆ:**
 
-**File: `infra/core/dashboard.bicep`**
+**ಫೈಲ್: `infra/core/dashboard.bicep`**
 
 ```bicep
 param dashboardName string
@@ -1011,7 +982,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
         parts: [
           // Request count
           {
-            position: { x: 0, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 0
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1032,7 +1008,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
           }
           // Error rate
           {
-            position: { x: 6, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 6
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1063,10 +1044,10 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
 output dashboardId string = dashboard.id
 ```
 
-4. **ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಅನ್ನು ನಿಯೋಜಿಸಿ:**
+4. **ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ವಿತರಿಸಿ:**
 
-```bash
-# main.bicep ಗೆ ಸೇರಿಸಿ
+```bicep
+// Add to a subscription-scoped main.bicep with rg and monitoring declared
 module dashboard './core/dashboard.bicep' = {
   name: 'dashboard'
   scope: rg
@@ -1076,30 +1057,32 @@ module dashboard './core/dashboard.bicep' = {
     location: location
   }
 }
+```
 
-# ಅಳವಡಿಸಿ
+```bash
+# Deploy
 azd up
 ```
 
 **✅ ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು:**
-- ✅ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಮುಖ್ಯ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ
-- ✅ Azure Portal ಹೋಮ್‌ಗೆ ಪಿನ್ ಮಾಡಬಹುದು
-- ✅ ರಿಯಲ್-ಟೈಂನಲ್ಲಿ ನವೀಕರಿಸುತ್ತದೆ
-- ✅ AZD ಮೂಲಕ ನಿಯೋಜಿಸುವುದಕ್ಕಿದ್ದೇ
+- ✅ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಪ್ರಮುಖ ಮೆಟ್ರಿಕ್ಸ್ ಪ್ರದರ್ಶಿಸುತ್ತದೆ
+- ✅ ಅದನ್ನು ಅಜೂರ್ ಪೋರ್ಟಲ್ ಹೋಮ್ ಗೆ ಪಿನ್ ಮಾಡಬಹುದು
+- ✅ ನೈಮಿಷಿಕವಾಗಿ ನವೀಕೃತಗೊಳ್ಳುತ್ತದೆ
+- ✅ AZD ಮೂಲಕ ವಿತರಿಸಬಹುದು
 
 **ಸಮಯ**: 25-30 ನಿಮಿಷಗಳು
 
 ---
 
-### ವ್ಯಾಯಾಮ 3: AI/LLM ಅಪ್ಲಿಕೇಶನ್ ನಿಗಾವಳಿ ⭐⭐⭐ (ಅತ್ಯಧಿಕ)
+### ಅಭ್ಯಾಸ 3: AI/LLM ಅಪ್ಲಿಕೇಶನ್ ನಿಗಾ ⭐⭐⭐ (ಅತ್ಯಂತ)
 
-**ಗೋಲ್**: Microsoft Foundry Models ಬಳಕೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ (ಟೋಕನ್‌ಗಳು, ವೆಚ್ಚ, ವಿಳಂಬ).
+**ಗುರಿ**: Microsoft Foundry ಮಾದರಿಗಳ ಬಳಕೆ (ಟೋಕನ್ ಗಳು, ವೆಚ್ಚಗಳು, ತಡತೆ) ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.
 
 **ಹಂತಗಳು:**
 
-1. **AI ನಿಗಾವಳಿ ರ್ಯಾಪರ್ ರಚಿಸಿ:**
+1. **AI ನಿಗಾ ರಾಪರ್ಸ್ ರಚಿಸಿ:**
 
-**File: `src/ai_telemetry.py`**
+**ಫೈಲ್: `src/ai_telemetry.py`**
 
 ```python
 from telemetry import telemetry
@@ -1109,19 +1092,22 @@ import time
 class MonitoredAzureOpenAI:
     """Microsoft Foundry Models client with automatic telemetry"""
     
-    def __init__(self, api_key, endpoint, api_version="2024-02-01"):
+    def __init__(self, api_key, endpoint, input_usd_per_million,
+                 output_usd_per_million, api_version="2024-10-21"):
         self.client = AzureOpenAI(
             api_key=api_key,
             api_version=api_version,
             azure_endpoint=endpoint
         )
+        self.input_rate = input_usd_per_million
+        self.output_rate = output_usd_per_million
     
     def chat_completion(self, model: str, messages: list, **kwargs):
         """Track chat completion with telemetry"""
         start_time = time.time()
         
         try:
-            # Microsoft Foundry ಮಾದರಿಗಳನ್ನು ಕರೆಮಾಡಿ
+            # Call Microsoft Foundry Models
             response = self.client.chat.completions.create(
                 model=model,
                 messages=messages,
@@ -1130,18 +1116,19 @@ class MonitoredAzureOpenAI:
             
             duration = (time.time() - start_time) * 1000  # ms
             
-            # ಬಳಕೆಯನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ
+            # Extract usage
             usage = response.usage
             prompt_tokens = usage.prompt_tokens
             completion_tokens = usage.completion_tokens
             total_tokens = usage.total_tokens
             
-            # ವೆಚ್ಚವನ್ನು ಲೆಕ್ಕಹಾಕಿ (gpt-4.1 ಬೆಲೆ)
-            prompt_cost = (prompt_tokens / 1000) * 0.03  # $0.03 ಪ್ರತಿ 1K ಟೋಕನ್‌ಗಳಿಗೆ
-            completion_cost = (completion_tokens / 1000) * 0.06  # $0.06 ಪ್ರತಿ 1K ಟೋಕನ್‌ಗಳಿಗೆ
+            # Approximation: supply actual deployment/region/contract rates.
+            # Cached input, batch, provisioned and other charges need separate accounting.
+            prompt_cost = (prompt_tokens / 1_000_000) * self.input_rate
+            completion_cost = (completion_tokens / 1_000_000) * self.output_rate
             total_cost = prompt_cost + completion_cost
             
-            # ಕಸ್ಟಮ್ ಘಟನೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+            # Track custom event
             telemetry.track_event('OpenAI_Request', {
                 'model': model,
                 'prompt_tokens': prompt_tokens,
@@ -1152,7 +1139,7 @@ class MonitoredAzureOpenAI:
                 'success': True
             })
             
-            # ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
+            # Track metrics
             telemetry.track_metric('OpenAI_Tokens', total_tokens, {
                 'model': model,
                 'type': 'total'
@@ -1182,7 +1169,7 @@ class MonitoredAzureOpenAI:
             raise
 ```
 
-2. **ನಿಗಾವಳಿಯಾದ ಕ್ಲೈಂಟ್ ಬಳಸಿಕೊಳ್ಳಿ:**
+2. **ನಿಗಾ ಮಾಡಲಾದ ಕ್ಲೈಂಟ್ ಬಳಸಿ:**
 
 ```python
 from flask import Flask, request, jsonify
@@ -1191,10 +1178,12 @@ import os
 
 app = Flask(__name__)
 
-# ನಿರೀಕ್ಷಣೆಯಡಿಯಲ್ಲಿ ಇರುವ OpenAI ಕ್ಲೈಯೆಂಟ್ ಅನ್ನು ಆರಂಭಿಸಿ
+# Initialize monitored OpenAI client
 openai_client = MonitoredAzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
+    endpoint=os.environ['AZURE_OPENAI_ENDPOINT'],
+    input_usd_per_million=float(os.environ['INPUT_USD_PER_MILLION']),
+    output_usd_per_million=float(os.environ['OUTPUT_USD_PER_MILLION'])
 )
 
 @app.route('/api/chat', methods=['POST'])
@@ -1202,9 +1191,9 @@ def chat():
     data = request.json
     user_message = data.get('message')
     
-    # ಸ್ವಯಂಚಾಲಿತ ಮೇಲ್ವಿಚಾರಣೆಯೊಂದಿಗೆ ಕರೆ ಮಾಡಿ
+    # Call with automatic monitoring
     response = openai_client.chat_completion(
-        model='gpt-4.1',
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'], # Deployment name, not catalog ID
         messages=[
             {'role': 'user', 'content': user_message}
         ]
@@ -1216,13 +1205,13 @@ def chat():
     })
 ```
 
-3. **AI ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಕ್ವೇರಿ ಮಾಡಿ:**
+3. **AI ಮೆಟ್ರಿಕ್ಸ್ ಕ್ವೇರಿ ಮಾಡು:**
 
 ```kusto
 // Total AI spend over time
 traces
 | where customDimensions.event_name == "OpenAI_Request"
-| where customDimensions.success == "True"
+| where tobool(customDimensions.success) == true
 | summarize TotalCost = sum(todouble(customDimensions.cost_usd)) by bin(timestamp, 1h)
 | render timechart
 
@@ -1251,47 +1240,34 @@ traces
 ```
 
 **✅ ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು:**
-- ✅ ಪ್ರತಿ OpenAI ಕರೆಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ
-- ✅ ಟೋಕನ್ ಬಳಕೆ ಮತ್ತು ವೆಚ್ಚಗಳು ಗೋಚರವಾಗಿವೆ
-- ✅ ವಿಳಂಬವನ್ನು ನಿಗಾ ಮಾಡಲಾಗಿದೆ
-- ✅ ಬಜೆಟ್ ಅಲರ್ಟ್‌ಗಳನ್ನು ಸೆಟ್ ಮಾಡಬಹುದು
+- ✅ ಪ್ರತಿಯೊಂದು OpenAI ಕರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಟ್ರ್ಯಾಕ್ ಆಗುತ್ತದೆ
+- ✅ ಟೋಕನ್ ಬಳಕೆ ಮತ್ತು ವೆಚ್ಚಗಳು ಕಾಣಿಸುತ್ತದೆ
+- ✅ ತಡತೆ ನಿಗಾ ಮಾಡಲಾಗಿದೆ
+- ✅ ಬಜೆಟ್ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಸೆಟ್ ಮಾಡಬಹುದು
 
 **ಸಮಯ**: 35-45 ನಿಮಿಷಗಳು
 
 ---
 
-## ವೆಚ್ಚ tốiಮೈಜೇಶನ್
+## ವೆಚ್ಚದ ಮಿತಿಗೊಳಿಸುವಿಕೆ
 
-### ಸೇಂಪ್ಲಿಂಗ್ ತಂತ್ರಗಳು
+### ಶ್ಯಾಂಪ್ಲಿಂಗ್ ತಂತ್ರಗಳು
 
-ಟೆಲಿಮೆಟ್ರಿ ಕೋಸ್ಟ್ ಅನ್ನು ನಿಯಂತ್ರಿಸಲು ಸೇಂಪ್ಲಿಂಗ್ ಬಳಸಿ:
+ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ಶ್ಯಾಂಪಲ್ ಮಾಡುವ ಮೂಲಕ ವೆಚ್ಚವನ್ನು ನಿಯಂತ್ರಿಸಿ:
 
 ```python
-from opencensus.trace.samplers import ProbabilitySampler
+import os
 
-# ಅಭಿವೃದ್ಧಿ: 100% ಸ್ಯಾಂಪ್ಲಿಂಗ್
-sampler = ProbabilitySampler(rate=1.0)
-
-# ಉತ್ಪಾದನೆ: 10% ಸ್ಯಾಂಪ್ಲಿಂಗ್ (ಖರ್ಚುಗಳನ್ನು 90% ಕಡಿಮೆ ಮಾಡುತ್ತದೆ)
-sampler = ProbabilitySampler(rate=0.1)
-
-# ಅನುಕೂಲಿತ ಸ್ಯಾಂಪ್ಲಿಂಗ್ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ)
-from opencensus.trace.samplers import AdaptiveSampler
-sampler = AdaptiveSampler()
+# Configure before the one configure_azure_monitor() call in your process.
+os.environ["OTEL_TRACES_SAMPLER"] = "microsoft.fixed_percentage"
+os.environ["OTEL_TRACES_SAMPLER_ARG"] = "0.1" # 10% trace sampling
 ```
 
-**Bicep ನಲ್ಲಿ:**
+ಟ್ರೇಸ್ ಶ್ಯಾಂಪ್ಲಿಂಗ್ ಪ್ರತಿಯೊಂದು ಟೆಲಿಮೆಟ್ರಿ ವರ್ಗವನ್ನು 90% ಇಳಿಸುವುದಿಲ್ಲ. ಮೆಟ್ರಿಕ್ಸ್ ಮತ್ತು ಸ್ವತಂತ್ರವಾಗಿ ಹೊರಬರುವ ಲಾಗ್‌ಗಳಿಗೆ ತಮ್ಮದೇ ಪ್ರಮಾಣ ನಿಯಂತ್ರಣೆ ಅಗತ್ಯ. ಆಬ್ಜರ್ವಬಿಲಿಟಿ ಅಗತ್ಯಗಳನ್ನು ಆಧರಿಸಿ ದರ ಆಯ್ಕೆಮಾಡಿ, ಸ್ಥಾಪಿತ ಉತ್ಪಾದನಾ ನಿಷೇಧವಲ್ಲ.
 
-```bicep
-resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: applicationInsightsName
-  properties: {
-    SamplingPercentage: 10  // 10% sampling
-  }
-}
-```
+SDK ಶ್ಯಾಂಪ್ಲಿಂಗ್ ಸ್ಪಷ್ಟವಾಗಿ ಸೆಟ್ ಮಾಡಿರಿ; ಘಟಕದ `SamplingPercentage` ಗುಣಧರ್ಮವು Python OpenTelemetry ಶ್ಯಾಂಪ್ಲರ್ ಹೊಂದಿಕೆಗೆ ಬದಲಿ ಅಲ್ಲ.
 
-### ಡೇಟಾ ಹಿಡಿತ ಅವಧಿ
+### ಡೇಟಾ ಉಳಿಸುವಿಕೆ
 
 ```bicep
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
@@ -1303,40 +1279,40 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 ```
 
-### ಮಾಸಿಕ ವೆಚ್ಚ ಅಂದಾಜುಗಳು
+### ಮಾಸಿಕ ವೆಚ್ಚದ ಅಂದಾಜುಗಳು
 
-| Data Volume | Retention | Monthly Cost |
+| ಡೇಟಾ ಪ್ರಮಾಣ | ಉಳಿಸುವಿಕೆ | ಮಾಸಿಕ ವೆಚ್ಚ |
 |-------------|-----------|--------------|
-| 1 GB/month | 30 days | ~$2-5 |
-| 5 GB/month | 30 days | ~$10-15 |
-| 10 GB/month | 90 days | ~$25-40 |
-| 50 GB/month | 90 days | ~$100-150 |
+| 1 GB/ತಿಂಗಳು | 30 ದಿನಗಳು | ~₹2-5 |
+| 5 GB/ತಿಂಗಳು | 30 ದಿನಗಳು | ~₹10-15 |
+| 10 GB/ತಿಂಗಳು | 90 ದಿನಗಳು | ~₹25-40 |
+| 50 GB/ತಿಂಗಳು | 90 ದಿನಗಳು | ~₹100-150 |
 
-**ಉಚಿತ ಟಿಯರ್**: 5 GB/ತಿಂಗಳು ಸೇರಿಸಲಾಗಿದೆ
+ಈ ಅಂಕಿಗಳು ಉದಾಹರಣೆಗೆ ಮಾತ್ರ, ಉಲ್ಲೇಖಗಳು ಅಲ್ಲ. ನಿಮ್ಮ ಪ್ರಾಂತ್ಯ ಮತ್ತು ಒಪ್ಪಂದದಲ್ಲಿ ಆಹಾರ, ಉಳಿಸುವಿಕೆ, ಎಚ್ಚರಿಕೆ, ಪರೀಕ್ಷಾ ಬೆಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ; ಉಚಿತ ಮಂಜೂರಾತಿಗಳು ಅಜೂರ್ ಮಾನಿಟರ್ ಬೆಲೆಯ ಪ್ರಕಾರ ಹಂಚಿಕೆ/ವಿಸ್ತಾರವಾಗಿವೆ, ಪ್ರತಿ ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಸಂಪನ್ಮೂಲಕ್ಕೆ ಖಚಿತ ಉಚಿತ SKU ಇಲ್ಲ.
 
 ---
 
-## ಜ್ಞಾನ ಪರಿಶೀಲನೆ
+## ಜ್ಞಾನ ಪರಿಶೀಲನಾ ಬಿಂದುವು
 
-### 1. ಮೂಲ ಏಕೀಕರಣ ✓
+### 1. ಮೂಲ ಇಂಟಿಗ್ರೇಶನ್ ✓
 
-ನಿಮ್ಮ ಅರಿವನ್ನು ಪರೀಕ್ಷಿಸಿ:
+ನಿಮ್ಮ ತಿಳಿವಳಿಕೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ:
 
-- [ ] **Q1**: AZD ಹೇಗೆ Application Insights ಪ್ರೊವಿಷನ್ ಮಾಡುತ್ತದೆ?
-  - **A**: `infra/core/monitoring.bicep` ನಲ್ಲಿ Bicep ಟೆಂಪ್ಲೇಟ್ಗಳ ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತವಾಗಿ
+- [ ] **Q1**: AZD ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಅನ್ನು ಹೇಗೆ ಒದಗಿಸುತ್ತದೆ?
+  - **ಉತ್ತರ**: ಪ್ರಾಜೆಕ್ಟ್‌ನ Bicep/Terraform ಟೆಂಪ್ಲೇಟ್‌ಗಳಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಘೋಷಿಸಿದ ನಿಗಾವಣಾ ಸಂಪನ್ಮೂಲಗಳನ್ನು ವಿತರಿಸುತ್ತದೆ.
 
-- [ ] **Q2**: Application Insights ಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವ ಪರಿಸರ ವರಿಯೇಬಲ್ ಯಾವದು?
-  - **A**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
+- [ ] **Q2**: ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಅನ್ನು সক্ষমಗೊಳಿಸುವ ವಾತಾವರಣ ವ್ಯತ್ಯಾಸ ಯಾವುದು?
+  - **ಉತ್ತರ**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
 
-- [ ] **Q3**: ಮೂರು ಪ್ರಮುಖ ಟೆಲಿಮೆಟ್ರಿ ಪ್ರಕಾರವೇನು?
-  - **A**: Requests (HTTP ಕರೆಗಳು), Dependencies (ಹೊರಗಿನ ಕರೆಗಳು), Exceptions (ದೋಷಗಳು)
+- [ ] **Q3**: ಮೂರು ಪ್ರಧಾನ ಟೆಲಿಮೆಟ್ರಿ ಪ್ರಕಾರಗಳು ಯಾವುವು?
+  - **ಉತ್ತರ**: ಕೋರಿಕೆಗಳು (HTTP ಕರೆಗಳು), ಅವಲಂಬನೆಗಳು (ಬಾಹ್ಯ ಕರೆಗಳು), ತ್ಯಜನೆಗಳು (ದೋಷಗಳು)
 
-**ಹಸ್ತೋದ್ಯೋಗ ಪರಿಶೀಲನೆ:**
+**ಪ್ರಾಯೋಗಿಕ ಪರಿಶೀಲನೆ:**
 ```bash
-# Application Insights ಸಂರಚಿಸಲಾಗಿದೆ ಎಂದು ಪರಿಶೀಲಿಸಿ
+# Check if Application Insights is configured
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# ಟೆಲಿಮೆಟ್ರಿ ಸರಿಯಾಗಿ ಪ್ರವಹಿಸುತ್ತಿದೆ ಎಂದು ದೃಢೀಕರಿಸಿ
+# Verify telemetry is flowing
 az monitor app-insights metrics show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
@@ -1347,18 +1323,18 @@ az monitor app-insights metrics show \
 
 ### 2. ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ ✓
 
-ನಿಮ್ಮ ಅರಿವನ್ನು ಪರೀಕ್ಷಿಸಿ:
+ನಿಮ್ಮ ತಿಳಿವಳಿಕೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ:
 
-- [ ] **Q1**: ಕಸ್ಟಮ್ ವ್ಯವಹಾರ ಘಟನೆಗಳನ್ನು ನೀವು ಹೇಗೆ ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತೀರಿ?
-  - **A**: `custom_dimensions` ಹೊಂದಿರುವ ಲಾಗರ್ ಅಥವಾ `TelemetryClient.track_event()` ಬಳಸಿ
+- [ ] **Q1**: ನೀವು ಕಸ್ಟಮ್ ವ್ಯವಹಾರ ಘಟನೆಗಳನ್ನು ಹೇಗೆ ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತೀರಾ?
+  - **ಉತ್ತರ**: ಈ ಪಾಠದ ರಾಪರ್ OTel ಲಾಗ್‌ಗಳನ್ನು `event_name` ಲಕ್ಷಣಗಳೊಂದಿಗೆ ರಚಿಸುತ್ತದೆ, `traces`ನಲ್ಲಿ ಪ್ರಶ್ನಿಸಲಾಗುತ್ತದೆ; ಇವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ `customEvents` ಅಲ್ಲ.
 
-- [ ] **Q2**: ಈವೆಂಟ್ಸ್ ಮತ್ತು ಮೆಟ್ರಿಕ್‌ಗಳ ನಡುವಿನ ಪರ್ಕೇನು?
-  - **A**: ಈವೆಂಟ್ಸ್ ವಿಶಿಷ್ಟ ಸಂಭವನೀಯತೆಗಳು, ಮೆಟ್ರಿಕ್‌ಗಳು ಸಂಖ್ಯಾತ್ಮಕ ಅಳೆಯುವಿಕೆಗಳು
+- [ ] **Q2**: ಘಟನೆಗಳು ಮತ್ತು ಮೆಟ್ರಿಕ್ಸ್ಗಳ ನಡುವಿನ ಭೇದವೇನು?
+  - **ಉತ್ತರ**: ಘಟನೆಗಳು ಅಲಭ್ಯ ಘಟನೆಗಳು, ಮೆಟ್ರಿಕ್ಸ್ ಸಂಖ್ಯಾತ್ಮಕ ಅಳತೆಗಳು
 
-- [ ] **Q3**: ಸೇವೆಗಳ ನಡುವೆ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ನೀವು ಹೇಗೆ ಕರ್ಲೇಟ್ ಮಾಡುತ್ತೀರಿ?
-  - **A**: Application Insights ಸ್ವಯಂಚಾಲಿತವಾಗಿ `operation_Id` ಬಳಸಿ ಕರ್ಲೆಲೇಶನ್ ಮಾಡುತ್ತದೆ
+- [ ] **Q3**: ಸೇವೆಗಳ ನಡುವೆ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ಒಂದೇಜಾಗೆ ಹೇಗೆ ಒಗ್ಗೂಡಿಸುತ್ತೀರಿ?
+  - **ಉತ್ತರ**: ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ `operation_Id` ಬಳಸುತ್ತದೆ
 
-**ಹಸ್ತೋದ್ಯೋಗ ಪರಿಶೀಲನೆ:**
+**ಪ್ರಾಯೋಗಿಕ ಪರಿಶೀಲನೆ:**
 ```kusto
 // Verify custom events
 traces
@@ -1368,110 +1344,106 @@ traces
 
 ---
 
-### 3. ಉತ್ಪಾದನಾ ಮೇಲ್ವಿಚಾರಣೆ ✓
+### 3. ಉತ್ಪಾದನಾ ನಿಗಾವಣೆ ✓
 
-ನಿಮ್ಮ ಅರಿವನ್ನು ಪರೀಕ್ಷಿಸಿ:
+ನಿಮ್ಮ ತಿಳಿವಳಿಕೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ:
 
-- [ ] **Q1**: ಸೇಂಪ್ಲಿಂಗ್ ಎಂದರೆ 무엇 ಮತ್ತು ಅದನ್ನು ಏಕೆ ಉಪಯೋಗಿಸಬೇಕು?
-  - **A**: ಸೆಂಪ್ಲಿಂಗ್ ಡೇಟಾ ಪ್ರಮಾಣವನ್ನು (ಮತ್ತು ವೆಚ್ಚ) ಕಡಿಮೆ ಮಾಡಿ, ಎಲ್ಲಾ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ಅಲ್ಲದೆ ಒಂದರ ಪ್ರತಿ ಪ್ರಮಾಣವನ್ನು ಮಾತ್ರ ಕ್ಯಾಪ್ಚರ್ ಮಾಡುತ್ತದೆ
+- [ ] **Q1**: ಶ್ಯಾಂಪ್ಲಿಂಗ್ ಎಂದರೆ ಏನು ಮತ್ತು ಅದನ್ನು ಏಕೆ ಬಳಸಲಾಗುತ್ತದೆ?
+  - **ಉತ್ತರ**: ಶ್ಯಾಂಪ್ಲಿಂಗ್ ಅಂದರೆ ಟೆಲಿಮೆಟ್ರಿ ಡೇಟಾ ಪ್ರಮಾಣ (ಮತ್ತು ವೆಚ್ಚ) ಕಡಿಮೆ ಮಾಡುವುದು, ಕೆಲವು ಭಾಗಗಳನ್ನು ಮಾತ್ರ ಸೆರೆಹಿಡಿಯುತ್ತದೆ
 
-- [ ] **Q2**: ಅಲರ್ಟ್‌ಗಳನ್ನು ನೀವು ಹೇಗೆ ಸೆಟ್ ಮಾಡುತ್ತೀರಿ?
-  - **A**: Application Insights ಮೆಟ್ರಿಕ್‌ಗಳ ಆಧಾರದಲ್ಲಿ Bicep ಅಥವಾ Azure Portal ನಲ್ಲಿ ಮೆಟ್ರಿಕ್ ಅಲರ್ಟ್‌ಗಳನ್ನು ಬಳಸಿ
+- [ ] **Q2**: ನೀವು ಎಚ್ಚರಿಕೆಗಳನ್ನು ಹೇಗೆ ಹೊಂದಿಸುತ್ತೀರಿ?
+  - **ಉತ್ತರ**: Bicep ಅಥವಾ ಅಜೂರ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಮೆಟ್ರಿಕ್ ಎಚ್ಚರಿಕೆಗಳನ್ನಿರುವುದನ್ನು ಬಳಸಿಕೊಳ್ಳಿ
 
-- [ ] **Q3**: Log Analytics ಮತ್ತು Application Insights ನಡುವೆ ವ್ಯತ್ಯಾಸವೇನು?
-  - **A**: Application Insights ಡೇಟಾವನ್ನು Log Analytics workspace ನಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ; App Insights ಅಪ್ಲಿಕೇಶನ್-ನಿರ್ದಿಷ್ಟ ನೋಟಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ
+- [ ] **Q3**: ಲಾಗ್ ಅನಾಲಿಟಿಕ್ಸ್ ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ನಡುವಿನ ವ್ಯತ್ಯಾಸವೇನು?
+  - **ಉತ್ತರ**: ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಡೇಟಾ ಲಾಗ್ ಅನಾಲಿಟಿಕ್ಸ್ ಕಾರ್ಮಿಕ ಪ್ರದೇಶದಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ; ಅಪ್ಲಿಕೇಶನ್ ಇನ್‌ಸೈಟ್ಸ್ ಅಪ್ಲಿಕೇಶನ್ ನಿರ್ದಿಷ್ಟ ವೀಕ್ಷಣೆಯನ್ನು ಒದಗಿಸುತ್ತದೆ
 
-**ಹಸ್ತೋದ್ಯೋಗ ಪರಿಶೀಲನೆ:**
+**ಪ್ರಾಯೋಗಿಕ ಪರಿಶೀಲನೆ:**
 ```bash
-# ಸ್ಯಾಂಪ್ಲಿಂಗ್ ಸಂರಚನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ
-az monitor app-insights component show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --query "properties.SamplingPercentage"
+# Check the sampler configured for the running application, not only the ARM component.
+az containerapp show --name "$APP_NAME" --resource-group "$RG_NAME" \
+  --query "properties.template.containers[].env[?starts_with(name, 'OTEL_TRACES_SAMPLER')]"
 ```
 
 ---
 
-## ಉತ್ತಮ ಅಭ್ಯಾಸಗಳು
+## ಅತ್ಯುತ್ತಮ ಅಭ್ಯಾಸಗಳು
 
-### ✅ ಮಾಡಿರಿ:
+### ✅ ಮಾಡಿ:
 
-1. **ಕೊರಲೆಶನ್ IDಗಳನ್ನು ಬಳಸಿ**
+1. **ಒಗ್ಗೂಡಿಕೆ ಐಡಿಗಳನ್ನು ಬಳಸಿ**
    ```python
    logger.info('Processing order', extra={
-       'custom_dimensions': {
            'order_id': order_id,
            'user_id': user_id
-       }
    })
    ```
 
-2. **ಗಂಭೀರ ಮೆಟ್ರಿಕ್‌ಗಳಿಗಾಗಿ ಅಲರ್ಟ್ ಸೆಟ್ ಮಾಡಿ**
+2. **ಗಂಭೀರ ಮೆಟ್ರಿಕ್ಸ್‌ಗಾಗಿ ಎಚ್ಚರಿಕೆಗಳನ್ನು ನಿರ್ಮಿಸಿ**
    ```bicep
    // Error rate, slow responses, availability
    ```
 
 3. **ಸಂರಚಿತ ಲಾಗಿಂಗ್ ಬಳಸಿ**
    ```python
-   # ✅ ಉತ್ತಮ: ಸಂರಚಿತ
-   logger.info('User signup', extra={'custom_dimensions': {'user_id': 123}})
+   # ✅ GOOD: Structured
+   logger.info('User signup', extra={'user_id': 'pseudonymous-id'})
    
-   # ❌ ಕೆಟ್ಟ: ಅಸಂರಚಿತ
+   # ❌ BAD: Unstructured
    logger.info(f'User 123 signed up')
    ```
 
-4. **ಡಿಪೆಂಡೆನ್ಸಿಗಳನ್ನು ನಿಗಾ ಮಾಡಿ**
+4. **ಅವಲಂಬನೆಗಳನ್ನು ನಿಗಾ ಮಾಡು**
    ```python
-   # ಡೇಟಾಬೇಸ್ ಕರೆಗಳು, HTTP ವಿನಂತಿಗಳು ಮುಂತಾದವುಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.
+   # Automatically track database calls, HTTP requests, etc.
    ```
 
-5. **ನಿಯೋಜನೆಗಳ ಸಂದರ್ಭದಲ್ಲಿ ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಬಳಸಿ**
+5. **ವಿತರಣೆಯ ಸಮಯದಲ್ಲಿ ಲೈವ್ ಮೆಟ್ರಿಕ್ಸ್ ಬಳಸಿ**
 
-### ❌ ಮಾಡಬೇಡಿ:
+### ❌ ಮಾಡಬೇಡು:
 
-1. **ಸಂವೇದನಾಶೀಲ ಡೇಟಾವನ್ನು ಲಾಗ್ ಮಾಡಬೇಡಿ**
+1. **ಸಂವೇದನಶೀಲ ಡೇಟಾವನ್ನು ಲಾಗ್ ಮಾಡಬೇಡಿ**
    ```python
-   # ❌ ಕೆಟ್ಟದು
+   # ❌ BAD
    logger.info(f'Login: {username}:{password}')
    
-   # ✅ ಉತ್ತಮ
-   logger.info('Login attempt', extra={'custom_dimensions': {'username': username}})
+   # ✅ GOOD
+   logger.info('Login attempt', extra={'result': 'failed'})
    ```
 
-2. **ಉತ್ಪಾದನದಲ್ಲಿ 100% ಸ್ಯಾಂಪ್ಲಿಂಗ್ ಬಳಸಬೇಡಿ**
+2. **ಮಾತ್ರೆ ಮತ್ತು ಡೈಗ್ನೋಸ್ಟಿಕ್ ಅಗತ್ಯಗಳನ್ನು ಮಾಪಿಸದೆ ಸಂತೂಲನೆ ಆಯ್ಕೆ ಮಾಡಬೇಡಿ**
    ```python
-   # ❌ ದುಬಾರಿ
-   sampler = ProbabilitySampler(rate=1.0)
+   # ❌ Expensive
+   # 100% traces may be appropriate for a small workload or investigation.
    
-   # ✅ ಖರ್ಚಿಗೆ ಸೂಕ್ತ
-   sampler = ProbabilitySampler(rate=0.1)
+   # ✅ Cost-effective
+   # A lower trace rate reduces visibility; validate coverage before enabling.
    ```
 
-3. **ಡೆಡ್ ಲೆಟರ್ ಕ್ಯೂಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಬೇಡಿ**
+3. **ಮರಣ ಪತ್ರಿಕೆಯ ಸಾಲುಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಬೇಡಿ**
 
-4. **ಡೇಟಾ ಹಿಡಿತ ಮಿತಿ ಸೆಟ್ ಮಾಡುತ್ತೇನೆಂದು ಮರೆತಿರಬೇಡಿ**
+4. **ಡೇಟಾ ಉಳಿಸುವ ಮಿತಿಗಳನ್ನು ಮರೆತುಬೇಡಿ**
 
 ---
 
-## ಸಮಸ್ಯೆ ಪರಿಹಾರ
+## ಸಮಸ್ಯೆ ನಿವಾರಣೆ
 
 ### ಸಮಸ್ಯೆ: ಯಾವುದೇ ಟೆಲಿಮೆಟ್ರಿ ಕಾಣಿಸುವುದಿಲ್ಲ
 
-**ರೋಗನಿರ್ಣಯ:**
+**ನಿರ್ಣಯ:**
 ```bash
-# ಕನೆಕ್ಷನ್ ಸ್ಟ್ರಿಂಗ್ ಸೆಟ್ ಆಗಿರುವುದನ್ನು ಪರಿಶೀಲಿಸಿ
+# Check connection string is set
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure Monitor ಮೂಲಕ ಅಪ್ಲಿಕೇಶನ್ ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ
+# Check application logs via Azure Monitor
 azd monitor --logs
 
-# ಅಥವಾ Container Apps ಗಾಗಿ Azure CLI ಬಳಸಿ:
+# Or use Azure CLI for Container Apps:
 az containerapp logs show --name $APP_NAME --resource-group $RG_NAME --tail 50
 ```
 
-**ಉಪಾಯ:**
+**ಸೊಲ್ಯೂಷನ್:**
 ```bash
-# Container App ನಲ್ಲಿ ಸಂಪರ್ಕ ಸ್ಟ್ರಿಂಗ್ ಪರಿಶೀಲಿಸಿ
+# Verify connection string in Container App
 az containerapp show \
   --name $APP_NAME \
   --resource-group $RG_NAME \
@@ -1481,71 +1453,70 @@ az containerapp show \
 
 ---
 
-### ಸಮಸ್ಯೆ: ಹೆಚ್ಚಿನ ವೆಚ್ಚ
+### ಸಮಸ್ಯೆ: ಹೆಚ್ಚಿನ ವೆಚ್ಚಗಳು
 
-**ರೋಗನಿರ್ಣಯ:**
+**ನಿರ್ಣಯ:**
 ```bash
-# ಡೇಟಾ ಆಮದು ಪರಿಶೀಲಿಸಿ
-az monitor app-insights metrics show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --metric "availabilityResults/count"
+# Query ingestion volume in the linked Log Analytics workspace.
+# WORKSPACE_ID is the workspace customer ID (GUID), not its ARM resource ID.
+az monitor log-analytics query --workspace "$WORKSPACE_ID" \
+  --analytics-query "Usage | where TimeGenerated > ago(30d) | where IsBillable == true | summarize IngestedMB=sum(Quantity) by DataType"
 ```
 
-**ಉಪಾಯ:**
-- ಸೆಂಪ್ಲಿಂಗ್ ರೇಟ್ ಕಡಿಮೆ ಮಾಡಿ
-- ರಿಟೆನ್ಶನ್ ಅವಧಿಯನ್ನು ಕಡಿಮೆ ಮಾಡಿ
--Verbose ಲಾಗಿಂಗ್ ಅನ್ನು ತೆಗೆದುಹಾಕಿ
+**ಸೊಲ್ಯೂಷನ್:**
+- Sampling rate ಕಡಿಮೆ ಮಾಡು
+- Retention ಅವಧಿಯನ್ನು ಕಡಿಮೆ ಮಾಡು
+- ವರ್ಬೋಸ್ ಲಾಗಿಂಗ್ ತೆಗೆದುಹಾಕು
 
 ---
 
-## ಇನ್ನಷ್ಟು ಕಲಿಯಿರಿ
+## ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ
 
-### ಅಧಿಕೃತ ಡಾಕ್ಯುಮೆಂಟೇಶನ್
-- [Application Insights Overview](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [Application Insights for Python](https://learn.microsoft.com/azure/azure-monitor/app/opencensus-python)
-- [Kusto Query Language](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
-- [AZD Monitoring](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
+### ಅಧಿಕೃತ ದಾಖಲೆ
+- [ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಅವಲೋಕನ](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
+- [ಆಝೂರ್ ಮಾನಿಟರ್ ಓಪನ್ ಟೆಲಿಮೆಟ್ರಿ ಸೆಟಪ್](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+- [ಕೂಸ್ಟೋ ಕ್ವೇರಿ ಭಾಷೆ](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
+- [AZD ಮಾನಿಟರಿಂಗ್](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
 
-### ಈ ಕೋರ್ಸ್‌ನ ಮುಂದಿನ ಹೆಜ್ಜೆಗಳು
-- ← Previous: [Preflight Checks](preflight-checks.md)
-- → Next: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md)
-- 🏠 [Course Home](../../README.md)
+### ಈ ಕೋರ್ಸಿನ ಮುಂದಿನ ಹೆಜ್ಜೆಗಳು
+- ← ಹಿಂದು: [ಪ್ರೀಫ್ಲೈಟ್ ಚೆಕ್ಸ್](preflight-checks.md)
+- → ಮುಂದಿನ: [ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್ ಗೈಡ್](../chapter-04-infrastructure/deployment-guide.md)
+- 🏠 [ಕೋರ್ಸ್ ಹೋಮ್](../../README.md)
 
-### ಸಂಬಂಧಿತ ಉದಾಹರಣೆಗಳು
-- [Microsoft Foundry Models Example](../../../../examples/azure-openai-chat) - AI ಟೆಲಿಮೆಟ್ರಿ
-- [Microservices Example](../../../../examples/microservices) - ವಿತರಣಾ ಟ್ರೇಸಿಂಗ್
+### ಸಂಬಂಧಿಸಿದ ಉದಾಹರಣೆಗಳು
+- [ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೌಂಡ್ರಿ ಮಾದರಿಗಳ ಉದಾಹರಣೆ](../../../../examples/azure-openai-chat) - AI ಟೆಲಿಮೆಟ್ರಿ
+- [ಮೈಕ್ರೋಸರ್ವಿಸಸ್ ಉದಾಹರಣೆ](../../../../examples/microservices) - ವಿತರಣೆಯ ಟ್ರೇಸಿಂಗ್
 
 ---
 
 ## ಸಾರಾಂಶ
 
-**ನೀವು ಕಲಿತಿದ್ದೀರಿ:**
-- ✅ AZD ಜೊತೆಗೆ ಸ್ವಯಂಚಾಲಿತ Application Insights ಪ್ರೊವಿಷನಿಂಗ್
-- ✅ ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ (ಈವೆಂಟ್‌ಗಳು, ಮೆಟ್ರಿಕ್‌ಗಳು, ಡಿಪೆಂಡೆನ್ಸಿಗಳು)
-- ✅ ಮೈಕ್ರೋಸರ್ವಿಸ್‌ಗಳ ನಡುವೆ ವಿತರಣಾ ಟ್ರೇಸಿಂಗ್
-- ✅ ಲೈವ್ ಮೆಟ್ರಿಕ್‌ಗಳು ಮತ್ತು ರಿಯಲ್-ಟೈಂ ನಿಗಾವಳಿ
-- ✅ ಅಲರ್ಟ್‌ಗಳು ಮತ್ತು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು
-- ✅ AI/LLM ಅಪ್ಲಿಕೇಶನ್ ನಿಗಾವಳಿ
-- ✅ ವೆಚ್ಚ tốiಮೈಜೇಶನ್ ತಂತ್ರಗಳು
+**ನೀವು ಕಲಿತದ್ದೆನ್‍ದು:**
+- ✅ AZD ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತ ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಪ್ರೀವೀಕ್ಷಣೆ
+- ✅ ಕಸ್ಟಮ್ ಟೆಲಿಮೆಟ್ರಿ (ಕಾರ್ಯಕ್ರಮಗಳು, ಅಳತೆಗಳು, ಅವಲಂಬನೆಗಳು)
+- ✅ ಮೈಕ್ರೋಸರ್ವಿಸಸ್‌ಗಳ ನಡುವೆ ವಿತರಿತ ಟ್ರೇಸಿಂಗ್
+- ✅ ಲೈವ್ ಅಳತೆ ಮತ್ತು ರಿಯಲ್-ಟೈಮ್ ಮಾನಿಟರಿಂಗ್
+- ✅ ಎಟalerts್ ಮತ್ತು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು
+- ✅ AI/LLM ಅಪ್ಲಿಕೇಶನ್ ಮಾನಿಟರಿಂಗ್
+- ✅ ವೆಚ್ಚ ಸಮೀಕ್ಷಣಾ ತಂತ್ರಗಳು
 
-**ಮುಖ್ಯ ತಿಳಿವಳಿಕೆಗಳು:**
-1. **AZD ಮಾನಿಟರಿಂಗ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಒದಗಿಸುತ್ತದೆ** - ಹಸ್ತಚಾಲಿತ ಸೆಟ್‌ಅಪ್ ಅಗತ್ಯವಿಲ್ಲ
-2. **ಸಂರಚಿತ ಲಾಗಿಂಗ್ ಬಳಸಿ** - ಕ್ವೆರಿಗಳನ್ನು ಮಾಡಲು ಸುಲಭವಾಗುತ್ತದೆ
-3. **ವ್ಯಾಪಾರ ಘಟನೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ** - ಕೇವಲ ತಾಂತ್ರಿಕ ಮೆಟ್ರಿಕ್ಸ್ ಮಾತ್ರವಲ್ಲ
-4. **AI ವೆಚ್ಚಗಳನ್ನು ಮಾನಿಟರ್ ಮಾಡಿ** - ಟೋಕನ್‌ಗಳು ಮತ್ತು ಖರ್ಚುಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ
-5. **ಅಲರ್ಟ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಿ** - ಪ್ರತಿಕ್ರಿಯಾತ್ಮಕವಲ್ಲ, ಮುಂಚಿತವಾಗಿ ಕ್ರಮವಹಿಸಿ
-6. **ವೆಚ್ಚಗಳನ್ನು ಪರಿಣಾಮಕಾರಿಯಾಗಿ ನಿರ್ವಹಿಸಿ** - ಸ್ಯಾಂಪ್ಲಿಂಗ್ ಮತ್ತು ಸಂಗ್ರಹಣೆ ಅವಧಿ ಮಿತಿಗಳನ್ನು ಬಳಸಿ
+**ಮುಖ್ಯ ಕಲಿಕೆಗಳು:**
+1. **ಮಾನಿಟರಿಂಗ್ ಅನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಘೋಷಿಸು** - AZD ನಿಮ್ಮ ಟೆಂಪ್ಲೇಟುಗಳನ್ನು ನಿಯೋಜಿಸುತ್ತದೆ; SDK ಉಪಕರಣಗಳು ಟೆಲಿಮೆಟ್ರಿ ಕಳುಹಿಸುತ್ತದೆ
+2. **ರಚನೆಯ ಲಾಗಿಂಗ್ ಉಪಯೋಗಿಸು** - ಪ್ರಶ್ನೆಯನ್ನ ಸುಲಭಗೊಳಿಸುತ್ತದೆ
+3. **ವ್ಯವಹಾರ ಘಟನೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡು** - ಕೇವಲ ತಾಂತ್ರಿಕ ಅಳತೆಗಳಲ್ಲ
+4. **AI ವೆಚ್ಚಗಳನ್ನು ಗಮನಿಸು** - ಟೋಕನ್‌ಗಳು ಮತ್ತು ಖರ್ಚು ಟ್ರ್ಯಾಕಿಂಗ್
+5. **ಎಚ್ಚರಿಕೆಗಳನ್ನು ಸೆಟ್ ಮಾಡಿ** - ಪ್ರತಿಕ್ರಿಯಾಶೀಲವಾಗದೆ ಪ್ರೊಆಕ್ಟಿವ್ ಆಗಿರಿ
+6. **ವೆಚ್ಚಗಳನ್ನು ಆದರ್ಶಗೊಳಿಸು** - ಸಂಗ್ರಹಣ ಹಾಗೂ ಉಳಿಸುವ ಮಿತಿಗಳನ್ನು ಬಳಸಿ
 
-**ಮುಂದಿನ ಹಂತಗಳು:**
-1. ಪ್ರಾಯೋಗಿಕ ಅಭ್ಯಾಸಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ
-2. ನಿಮ್ಮ AZD ಯೋಜನೆಗಳಿಗೆ Application Insights ಅನ್ನು ಸೇರಿಸಿ
-3. ನಿಮ್ಮ ತಂಡಕ್ಕಾಗಿ ಕಸ್ಟಮ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳನ್ನು ರಚಿಸಿ
-4. ಕಲಿಯಿರಿ [ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್ ಮಾರ್ಗದರ್ಶಿ](../chapter-04-infrastructure/deployment-guide.md)
+**ಮುಂದಿನ ಹೆಜ್ಜೆಗಳು:**
+1. ಅನುಭವಾತ್ಮಕ ವ್ಯಾಯಾಮಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸು
+2. ನಿಮ್ಮ AZD ಪ್ರಾಜೆಕ್ಟ್ಗಳಿಗೆ ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಅನ್ನು ಸೇರಿಸು
+3. ನಿಮ್ಮ ತಂಡಕ್ಕೆ ಕಸ್ಟಮ್ ಡ್ಯಾಶ್ಬೋರ್ಡ್‌ಗಳನ್ನು ರಚಿಸು
+4. ಕಲಿಯಿರಿ [ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್ ಗೈಡ್](../chapter-04-infrastructure/deployment-guide.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸ್ವೀಕರಣ**:
-ಈ ದಸ್ತಾವೇಜನ್ನು ಎಐ ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ ಸಹ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಶುದ್ಧತೆಗಳು ಇರಬಹುದು ಎಂಬುದನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅದರ ಮೂಲ ಭಾಷೆಯಲ್ಲಿಯೇ ಅಧಿಕೃತ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಮಹತ್ವದ ಮಾಹಿತಿಗಾಗಿ ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ಅಸಮಜ್ಞಾನತೆಗಳು ಅಥವಾ ತಪ್ಪಾಗಿ ಅರ್ಥ ಮಾಡಿದ ಪರಿಣಾಮಗಳಿಗಾಗಿ ನಾವು ಜವಾಬ್ದಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
