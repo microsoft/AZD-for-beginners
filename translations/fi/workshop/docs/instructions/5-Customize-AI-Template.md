@@ -1,470 +1,135 @@
-# 5. Customize a Template
+# 5. Räätälöi mallipohja
 
-!!! tip "OPPIMISJAKSON PÄÄTTYESSÄ OSAAT"
-    
-    - [ ] Tutkinut oletusarvoiset AI-agenttien ominaisuudet
-    - [ ] Lisännyt AI-haun omalla indeksilläsi
-    - [ ] Aktivoinut ja analysoinut jäljitysmittareita
-    - [ ] Suorittanut arviointiajon
-    - [ ] Suorittanut red-teaming -skannauksen
-    - [ ] **Lab 5: Rakensi mukautussuunnitelman** 
+!!! tip "TÄMÄN MODUULIN LOPPUUN MENNESSÄ OSAA"
 
----
-
-## 5.1 AI Agent Capabilities
-
-!!! success "Suoritettiin tämä Lab 01:ssä"
-
-- **File Search**: OpenAI:n sisäänrakennettu tiedostohaku tiedon noutamiseen
-- **Citations**: Automaattinen lähdeviitteiden lisääminen vastauksiin
-- **Customizable Instructions**: Agentin käyttäytymisen ja persoonallisuuden muokkaus
-- **Tool Integration**: Laajennettava työkalujärjestelmä mukautettuja toiminnallisuuksia varten
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 Knowledge Retrieval Options
+## 5.1 Perustason luominen
 
-!!! task "Tämän suorittamiseksi meidän täytyy tehdä muutoksia ja ottaa uudelleen käyttöön"    
-    
-    ```bash title=""
-    # Set environment variables
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+Käytä alustettuja [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) -varastoja aiemmista moduuleista. Kirjaa ylös mallipohjan revisio, AZD-versio, valittu ympäristö, mallin käyttöönotto ja toimivat esimerkkikysymykset ennen minkään muuttamista.
 
-    # Upload data and create my index
+Esimerkki toteuttaa agenttiin perustuvan chat-sovelluksen. Se **ei** muutu kahden agentin vähittäisjärjestelmäksi pelkästään asettamalla ympäristömuuttujia tai tallentamalla lisäohjeistustiedostoja. Lisäagentit, työkalukäsittelijät, reititys, valtuutus ja tiedon saatavuus vaativat sovelluskoodia.
 
-    ```
+Tarkastele tällä hetkellä käyttöönotetun agentin ohjeita ja työkaluja Foundryssa. Testaa yksi tosiasiakysymys, yksi hakukysymys ja yksi kysymys, johon esimerkkidatat eivät vastaa. Varmista viittaukset vertaamalla alkuperäisiin lähdedokumentteihin sen sijaan, että olettaisit sujuvan vastauksen olevan oikea.
 
----
+## 5.2 Räätälöi tiedonhaku
 
-**OpenAI File Search (Default):**
+Mallipohja tukee tiedostopohjaista hakua ja valinnaista Azure AI Search -integraatiota. Seuraa [nykyistä AI Search -ohjetta](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) indeksoinnin ja työkalukonfiguraation osalta.
 
-- Sisäänrakennettu Foundry-agentteihin
-- Automaattinen asiakirjojen käsittely ja indeksointi
-- Ei lisäkonfiguraatiota vaadittu
-
-**Azure AI Search (Optional):**
-
-- Hybridinen semanttinen ja vektorihaut
-- Mukautetun indeksin hallinta
-- Edistyneet hakutoiminnot
-- Vaatii `USE_AZURE_AI_SEARCH_SERVICE=true`
-
----
-
-## 5.3 [Tracing & Monitoring](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "Tämän suorittamiseksi meidän täytyy tehdä muutoksia ja ottaa uudelleen käyttöön"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**Tracing:**
-
-- OpenTelemetry-integraatio
-- Pyyntö-/vastausseuranta
-- Suorituskykymittarit
-- Saatavilla Microsoft Foundry -portaalissa
-
-**Logging:**
-
-- Sovelluksen lokit Container Appsissa
-- Rakenteellinen lokitus korrelaatio-ID:illä
-- Reaaliaikainen ja historiallinen lokien tarkastelu
-
----
-
-## 5.4 [Agent Evaluation](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**Local Evaluation:**
-
-- Sisäänrakennetut arvioijat laadun arviointiin
-- Mukautetut arviointiskriptit
-- Suorituskyvyn vertailumittaukset
-
-**Continuous Monitoring:**
-
-- Automaattinen live-interaktioiden arviointi
-- Laatumittareiden seuranta
-- Suorituskyvyn regressioiden tunnistus
-
-**CI/CD Integration:**
-
-- GitHub Actions -työnkulku
-- Automaattinen testaus ja arviointi
-- Tilastollinen vertailutestaus
-
----
-
-## 5.5 [AI Red Teaming Agent](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI Red Teaming:**
-
-- Automaattinen turvallisuusskannaus
-- Riskien arviointi AI-järjestelmille
-- Turvallisuusarviointi useissa kategorioissa
-
-**Authentication:**
-
-- Managed Identity Azure-palveluille
-- Valinnainen Azure App Service -todennus
-- Basic auth -varapalautus kehitystä varten
-
-
-
-!!! quote "TÄMÄN LABIN PÄÄTTYESSÄ SINUN TULISI OLLA"
-    - [ ] Määritellyt skenaariosi vaatimukset
-    - [ ] Mukauttanut ympäristömuuttujia (config)
-    - [ ] Mukauttanut agentin ohjeita (task)
-    - [ ] Ottanut mukautetun mallin käyttöön (app)
-    - [ ] Suorittanut käyttöönoton jälkeiset tehtävät (manuaalinen)
-    - [ ] Suorittanut testiarvioinnin
-
-Tässä esimerkissä näytetään, miten mallia voi mukauttaa yritystason vähittäiskaupan käyttötapaukseen, jossa on kaksi erikoistunutta agenttia ja useita mallien käyttöönottoja.
-
----
-
-## 5.6 Customize It For You!
-
-### 5.6.1. Scenario Requirements
-
-#### **Agent Deployments:** 
-
-   - Shopper Agent: Auttaa asiakkaita tuotteiden etsimisessä ja vertailussa
-   - Loyalty Agent: Hallinnoi asiakasetuja ja kampanjoita
-
-#### **Model Deployments:**
-
-   - `gpt-4.1`: Ensisijainen keskustelumalli
-   - `o3`: Päättelymalli monimutkaisiin kyselyihin
-   - `gpt-4.1-nano`: Kevyt malli yksinkertaisiin vuorovaikutuksiin
-   - `text-embedding-3-large`: Korkealaatuiset upotukset hakuun
-
-#### **Features:**
-
-   - Jäljitys ja valvonta otettu käyttöön
-   - AI-haku tuoteluetteloa varten
-   - Arviointikehys laadunvarmistukseen
-   - Red teaming turvallisuuden varmistamiseen
-
----
-
-### 5.6.2 Scenario Implementation
-
-
-#### 5.6.2.1. Pre-Deployment Config
-
-Create a setup script (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# Aseta ympäristön nimi
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# Määritä alue (valitse mallin saatavuuden mukaan)
-azd env set AZURE_LOCATION "eastus2"
-
-# Ota käyttöön kaikki valinnaiset palvelut
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# Määritä ensisijainen chat-malli (gpt-4.1, lähin saatavilla oleva vaihtoehto gpt-4.1:lle)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# Määritä upotusmalli parannettua hakua varten
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# Aseta agentin nimi (luo ensimmäinen agentti)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# Määritä hakuindeksi
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: Agent Instructions
-
-Create `custom-agents/shopper-agent-instructions.md`:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-Create `custom-agents/loyalty-agent-instructions.md`:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: Deployment Script
-
-Create `deploy-retail.sh`:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# Vahvista esivaatimukset
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# Valmistele ympäristö
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# Tarkista kiintiö valitussa alueessa
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# Ota infrastruktuuri ja sovellus käyttöön
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# Tallenna käyttöönoton tulosteet
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# Hae verkkosovelluksen URL-osoite
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+Palvelun käyttöönotto on vain yksi osa hakua. Ennen oman datan lataamista:
 
-#### 5.6.2.4: Post-Deployment Config
+1. Varmista, että sinulla on lupa käyttää dokumentteja ja poista arkaluonteinen tieto.
+2. Valitse alueessasi tuettu upotusmalli ja määritä sen yhteensopiva versio, käyttöönottoa tyyppi ja vektorin ulottuvuudet.
+3. Luo/täytä indeksi esimerkin dokumentoidun prosessin mukaisesti.
+4. Määritä agentin hakutyökalu käyttämään tätä indeksiä.
+5. Testaa haku, viittaukset, valtuutus ja käyttäytyminen, kun relevanttia dokumenttia ei ole.
 
-Create `configure-retail-agents.sh`:
+Älä vaihda `text-embedding-3-small`-upotusmallista toiseen tarkistamatta ulottuvuuksia ja uudelleenrakentamatta/uudelleenindeksoimatta vektoreita tarpeen mukaan. Nimi kuten `retail-products` ei ole toteutettu luettelo tai pääsynhallintapolitiikka.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 Jäljitys ja valvonta
 
-echo "🔧 Configuring retail agents..."
+Seuraa [esimerkin havaittavuusohjetta](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Varmista, että vaadittu Application Insights -resurssi ja yhteys ovat jo olemassa; jos muutat infrastruktuuriasetuksia, käytä `azd up`.
 
-# Hae käyttöönoton tiedot
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# Ohjeet manuaaliseen määritykseen
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: Testing and Validation
+Lähetä testipyyntö ja tarkastele Container Appin sovelluslokit ja agentin jäljitysnäkymä Foundryssa. Tarkista viive, työkalukutsut, virheet ja pyynnön ja jäljityksen välinen korrelaatio. Älä oleta telemetrian olevan kytketty vain koska käyttöönotto onnistui.
 
-Create `test-retail-deployment.sh`:
+Jätä `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` pois päältä, ellei sinulla ole nimenomaista suostumuksen, sensuurin, säilytyksen ja pääsynvalvonnan tarkastusta. Jäljitykset voivat sisältää arkaluonteisia työkalun argumentteja tai dokumentin sisältöä, vaikka tavalliset sovelluslokit näyttäisivät harmittomilta.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 Agentin arviointi
 
-echo "🧪 Testing retail deployment..."
+Esimerkin arviointipiste on nyt [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), ei `evals/`-hakemisto. Esimerkin juuressa käytä Python-ympäristöä, joka täyttää dokumentoidut vaatimukset:
 
-# Varmista, että ympäristömuuttujat on asetettu
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# Testaa verkkosovelluksen saatavuus
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# Suorita arviointi, jos se on konfiguroitu
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+Ennen ajoa suorita [arvioinnin ennakkovaatimukset](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testit lataavat konfiguraation valitusta `.azure/<environment>/.env`; varmista, että oikea ympäristö on valittuna. Tärkeitä syötteitä ovat:
 
-### 5.6.4 Expected Outcomes
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID` käyttäen esimerkin vaatimaa formaattia (tarkasteltu versio käyttää `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, jota käytetään tuomari-mallin käyttöönotossa
 
-After following this implementation guide, you will have:
+Tutki testejä ymmärtääksesi arvioijan valinnan, kynnysarvot, vaaditut roolit ja mallin kustannukset. Suorituksen päättyminen ei automaattisesti tarkoita hyväksyttyä laadun hallintapistettä; tarkastele pisteitä, epäonnistuneita/virheellisiä tapauksia ja linkitettyjä Foundryn tuloksia.
 
-1. **Deployed Infrastructure:**
+### Erillinen AZD-arviointilaajennus
 
-      - Microsoft Foundry -projekti mallien käyttöönotoilla
-      - Container Apps -sovellus isännöimässä web-sovellusta
-      - AI Search -palvelu tuoteluettelolle
-      - Application Insights valvontaa varten
+Kuten yllä oleva Python-testi on **esimerkkikohtainen työnkulku**. Valinnainen `azure.ai.evaluations`-laajennus on eri työnkulku, omalla `evals/azure.eval.yaml`-konfiguraatiollaan. Se asennetaan erikseen, eikä ole osana yleisesti saatavilla olevaa `microsoft.foundry` 1.0-kokonaisuutta:
 
-2. **Initial Agent:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - Shopper Agent konfiguroitu perusohjeilla
-      - Tiedostohaku-ominaisuus käytössä
-      - Jäljitys ja valvonta konfiguroitu
+Täydellistä laajennuksen asetusta varten katso [arviointityönkulut ja migraatio](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Agents-laajennuksen beta.22 versiosta lähtien, älä käytä poistettuja `azd ai agent eval`-komentoja. Arviointilaajennuksen asentaminen ei muunna esimerkin Python-testien toimintaa tai luo automaattisesti arviointikonfiguraatiota.
 
-3. **Ready for Customization:**
+Erillistä **GA-hosted-agent-harjoitusta** varten käytä tyhjää kansiota tämän työpajan esimerkin ulkopuolella ja seuraa [Foundryn paikalliseen pilveen -kävelyä](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Se käyttää AZD 1.37.0+:aa, `microsoft.foundry`-pakettia, Python 3.13+:aa ja nykyistä uv:tä. Tarkastelet `azure.yaml`, testaat paikallisesti Agent Inspectorin kanssa, otat lähdekoodin etäiseen Foundry-rakennukseen käyttöön ja luot/tarkistat aineiston ja arviointikriteerit ennen kuin määrität `azd ai eval init --name quality`. Älä korvaa tämän esimerkin testejä tai oleta, että paketin asentaminen muuttaa sen isäntämallia.
 
-      - Kehys Loyalty Agentin lisäämiseen
-      - Mukautetut ohjemallit
-      - Testaus- ja validointiskriptit
-      - Valvonta- ja arviointiasetukset
+## 5.5 AI red teaming ja jatkuva arviointi
 
-4. **Production Readiness:**
+Nykyinen esimerkki tarjoaa [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Täytä sen ennakkovaatimukset ja tarkastele suunniteltua kohdetta ja kustannuksia ennen ajoa:
 
-      - Turvallisuusskannaus red teamingilla
-      - Suorituskyvyn seuranta
-      - Laadunarviointikehys
-      - Laajennettava arkkitehtuuri
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-Tässä esimerkissä havainnollistetaan, miten AZD-mallia voidaan laajentaa ja mukauttaa tiettyihin yritysskenaarioihin säilyttäen parhaat käytännöt turvallisuuden, valvonnan ja skaalautuvuuden osalta.
+Käytä valtuutettua testiympäristöä ja synteettistä dataa. Tarkastele luotuja hyökkäyksiä ja tuloksia; tämä skannaus ei takaa sovelluksen olevan turvallinen tai vaatimustenmukainen.
+
+Myös [havaittavuusopas](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) kuvaa jatkuvan arvioinnin, joka on määritetty kontin käynnistyksen yhteydessä. Se arvioi todellisia käyttäjävuorovaikutuksia, ei generoituja testiliikenteitä, ja arviointituen saatavuus vaihtelee alueittain. Ei vuorovaikutuksia tarkoittaa ei arviointimerkintöjä. Tarkista asennettu esimerkkiversio ja arviointiasetukset sen sijaan, että olettaisit jokaisen käyttöönoton käyttävän samoja oletusasetuksia.
+
+Todennus on erillinen arvioinnista. Noudata esimerkin dokumentoitua identiteetti/pääsyasetusta. Julkisen rajapinnan suojaamiseksi ei ole dokumentoitua ”perusautentikoinnin varavaihtoehtoa”.
+
+## 5.6 Suunnitteluharjoitus: vähittäiskaupan räätälöinti
+
+!!! warning "Suunnitteluharjoitus, ei valmis käyttöönotto"
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+Kirjoita lyhyt suunnitelma, jossa käsitellään:
+
+| Alue | Päätös ja kerättävä näyttö |
+|------|----------------------------------|
+| Agenttien vastuut | Aloita yhdellä agentilla, tai perustele erilliset Shopper- ja Loyalty-agentit ja reitityslogiikka |
+| Tiedot | Määritä synteettinen katalogi/palkkiotietokanta ja päivitysten omistajuus |
+| Työkalut | Toteuta ensin vain lukuoikeudet; määritä valtuutus ja validointi kaikille kirjoituksille |
+| Mallit | Valitse saatavilla olevat malli/versio/SKU-yhdistelmät ja varmista kiintiö; vältä käyttämättömien mallien varaamista |
+| Haku | Määritä indeksointi, upotusulottuvuudet, viitteet ja asiakirjatasoiset käyttöoikeudet |
+| Arviointi | Lisää odotetun vastauksen, tukemattomien kysymysten, työkalujen käytön ja turvallisuustapaukset selkeine kynnysarvoineen |
+| Käyttö | Määritä telemetria, latenssin/virhekustannukset, kulurajat ja siivousvastuut |
+
+Tallentaminen `custom-agents/shopper-agent-instructions.md` ei saa esimerkkiä lataamaan sitä. Etsi sovelluskoodi, joka luo tai päivittää agentin, liitä tarkastamasi ohjeet sinne ja varmista agentin versio ennen testausta. Ohjeet eivät voi antaa pääsyä tietoihin tai työkaluihin, joita et ole toteuttanut.
+
+Tee yksi muutos kerrallaan, ota vaikuttavat osat uudelleen käyttöön ja suorita peruskysymykset ja arvioinnit uudelleen. Säilytä toimiva versio vertailua varten. Arkkitehtuurivinkkejä löytyy myös [vähittäiskaupan pohjapiirroksesta](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), joka ei myöskään ole valmis sovellus.
+
+!!! quote "TÄMÄN HARJOITUKSEN LOPUSSA SINULLA PITÄISI OLLA"
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+Jatka kohtaan [Infrastruktuurin purku](6-Teardown-Infrastructure.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty tekoälykäännöspalvelulla [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, ota huomioon, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää määräävänä lähteenä. Kriittisten tietojen kohdalla suositellaan ammattimaista ihmiskääntäjän tekemää käännöstä. Emme vastaa tämän käännöksen käytöstä johtuvista väärinymmärryksistä tai virheellisistä tulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
