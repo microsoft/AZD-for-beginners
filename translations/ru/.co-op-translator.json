@@ -12,8 +12,8 @@
     "language_code": "ru"
   },
   "README.md": {
-    "original_hash": "5ab5f2daf9264cd9ec13ae09828c3223",
-    "translation_date": "2026-11-10T18:25:37+00:00",
+    "original_hash": "7d76d299c366c5dc2fda84482bcaab5b",
+    "translation_date": "2026-12-04T11:51:18+00:00",
     "source_file": "README.md",
     "language_code": "ru"
   },
@@ -34,7 +34,7 @@
       "original_hash": "01c1623df4017722e09e7293cf75a45c",
       "source_file": "resources/study-guide.md",
       "language_code": "ru",
-      "failure_date": "2026-11-23T09:24:35+00:00",
+      "failure_date": "2026-12-04T11:54:50+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'study-guide.md', and the chunk could not be split further.",
@@ -45,7 +45,7 @@
       "original_hash": "a1cbc39623d29f76aefe40099c5c890e",
       "source_file": "workshop/docs/index.md",
       "language_code": "ru",
-      "failure_date": "2026-11-23T09:32:54+00:00",
+      "failure_date": "2026-12-04T11:58:05+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2 of 'index.md', and the chunk could not be split further.",
@@ -56,21 +56,10 @@
       "original_hash": "cb2d2ea3d9bc193741d132adea22d503",
       "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
       "language_code": "ru",
-      "failure_date": "2026-11-23T09:38:36+00:00",
+      "failure_date": "2026-12-04T12:00:31+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
       "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '1-Select-AI-Template.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "README.md": {
-      "original_hash": "7d76d299c366c5dc2fda84482bcaab5b",
-      "source_file": "README.md",
-      "language_code": "ru",
-      "failure_date": "2026-11-23T09:20:47+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     },
@@ -78,10 +67,10 @@
       "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
       "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
       "language_code": "ru",
-      "failure_date": "2026-11-23T09:32:07+00:00",
+      "failure_date": "2026-12-04T11:57:15+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1 of 'microsoft-foundry-integration.md', and the chunk could not be split further.",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1 of 'microsoft-foundry-integration.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
     }
