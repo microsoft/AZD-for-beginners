@@ -1,104 +1,106 @@
-# Bölüm Gezintisi
+# Yapılandırma Kılavuzu
 
-**📚 Kurs Ana Sayfası**: [AZD For Beginners](../../README.md)
+**Bölüm Navigasyonu:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar için AZD](../../README.md)
 - **📖 Mevcut Bölüm**: Bölüm 3 - Yapılandırma ve Kimlik Doğrulama
-- **⬅️ Önceki**: [İlk Projeniz](first-project.md)
-- **➡️ Sonraki**: [Dağıtım Rehberi](../chapter-04-infrastructure/deployment-guide.md)
+- **⬅️ Önceki**: [İlk Projeniz](../chapter-01-foundation/first-project.md)
+- **➡️ Sonraki**: [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md)
 - **🚀 Sonraki Bölüm**: [Bölüm 4: Kod Olarak Altyapı](../chapter-04-infrastructure/deployment-guide.md)
 
 ## Giriş
 
-Bu kapsamlı rehber, Azure Developer CLI'yi en uygun geliştirme ve dağıtım iş akışları için yapılandırmanın tüm yönlerini kapsar. Yapılandırma hiyerarşisini, ortam yönetimini, kimlik doğrulama yöntemlerini ve güvenli Azure dağıtımlarını sağlayan gelişmiş yapılandırma desenlerini öğreneceksiniz.
+> `azd 1.37.2` ile karşılaştırıldı (Kasım 2026). Bash komutları başlatılmış bir azd projesi varsayar. Tam bir dosya olarak açıkça belirtilmedikçe, YAML/Bicep parçacıkları eşleşen proje dosyalarına birleştirilecek parçalar olup, bağımsız çalıştırılabilir projeler değildir.
+
+Bu kapsamlı rehber, Azure Developer CLI'nin optimal geliştirme ve dağıtım iş akışları için yapılandırılmasının tüm yönlerini kapsar. Yapılandırma hiyerarşisi, ortam yönetimi, kimlik doğrulama yöntemleri ve verimli ve güvenli Azure dağıtımlarını sağlayan gelişmiş yapılandırma desenleri hakkında bilgi edineceksiniz.
 
 ## Öğrenme Hedefleri
 
 Bu dersin sonunda:
-- azd yapılandırma hiyerarşisinde ustalaşacak ve ayarların nasıl önceliklendirildiğini anlayacaksınız
-- genel ve proje-özel ayarları etkili şekilde yapılandıracaksınız
-- farklı yapılandırmalara sahip birden çok ortamı yöneteceksiniz
-- güvenli kimlik doğrulama ve yetkilendirme desenlerini uygulayacaksınız
-- karmaşık senaryolar için gelişmiş yapılandırma desenlerini anlayacaksınız
+- azd yapılandırma hiyerarşisini ustalaşacak ve ayarların nasıl önceliklendirildiğini anlayacaksınız
+- Küresel ve proje özel ayarları etkili şekilde yapılandıracaksınız
+- Farklı yapılandırmalara sahip birden fazla ortam yöneteceksiniz
+- Güvenli kimlik doğrulama ve yetkilendirme desenlerini uygulayacaksınız
+- Karmaşık senaryolar için gelişmiş yapılandırma desenlerini anlayacaksınız
 
 ## Öğrenme Çıktıları
 
 Bu dersi tamamladıktan sonra, şunları yapabileceksiniz:
-- azd'yi en iyi geliştirme iş akışları için yapılandırmak
-- birden çok dağıtım ortamı kurup yönetmek
-- güvenli yapılandırma yönetimi uygulamaları uygulamak
-- yapılandırma ile ilgili sorunları gidermek
-- belirli kuruluş gereksinimleri için azd davranışını özelleştirmek
+- Optimal geliştirme iş akışları için azd yapılandırmak
+- Birden çok dağıtım ortamını kurmak ve yönetmek
+- Güvenli yapılandırma yönetimi uygulamalarını hayata geçirmek
+- Yapılandırma ile ilgili sorunları gidermek
+- Özel organizasyonel gereksinimler için azd davranışını kişiselleştirmek
 
-Bu kapsamlı rehber, Azure Developer CLI'yi en uygun geliştirme ve dağıtım iş akışları için yapılandırmanın tüm yönlerini kapsar.
+Bu kapsamlı rehber, Azure Developer CLI'nin optimal geliştirme ve dağıtım iş akışları için yapılandırılmasının tüm yönlerini kapsar.
 
-## Bir azd Projesinde Yapay Zeka Ajanlarını Anlamak
+## Bir azd Projesinde AI Ajanlarını Anlamak
 
-Eğer AI ajanlarına yeniseniz, azd dünyasında onları düşünmenin basit bir yolu şu şekildedir.
+AI ajanlarına yeniyseniz, işte azd dünyasında onları düşünmenin basit bir yolu.
 
 ### Ajan Nedir?
 
-Bir ajan, bir isteği alabilen, üzerinde akıl yürütebilen ve genellikle bir AI modeli çağırarak, veri arayarak veya diğer hizmetleri çağırarak eylem gerçekleştiren bir yazılım parçasıdır. Bir azd projesinde, bir ajan web ön yüzünüzün veya API arka ucunuzun yanında başka bir **servis**'tir.
+Bir ajan, isteği alabilen, üzerinde düşünebilen ve genellikle bir AI modelini çağırarak, veri arayarak veya diğer servisleri kullanarak eyleme geçebilen bir yazılım parçasıdır. Bir azd projesinde, bir ajan web frontendinizin veya API backendinizin yanında sadece başka bir **servistir**.
 
-### Ajanlar azd Proje Yapısına Nasıl Uyuyor
+### Ajanların azd Proje Yapısına Nasıl Uyduğu
 
-Bir azd projesi üç katmandan oluşur: **altyapı**, **kod** ve **yapılandırma**. Ajanlar bu katmanlara diğer servislerin yaptığı şekilde entegre olur:
+Bir azd projesi üç katmandan oluşur: **altyapı**, **kod** ve **yapılandırma**. Ajanlar bu katmanlara diğer hizmetlerin yaptığı gibi bağlanır:
 
-| Katman | Geleneksel Bir Uygulama İçin Ne Yapar | Bir Ajan İçin Ne Yapar |
+| Katman | Geleneksel Bir Uygulama İçin Yaptığı | Bir Ajan İçin Yaptığı |
 |-------|-------------------------------------|---------------------------|
-| **Altyapı** (`infra/`) | Bir web uygulaması ve veritabanı sağlar | Bir AI model uç noktası, arama dizini veya ajan barındırıcısı sağlar |
-| **Kod** (`src/`) | Ön yüzünüzün ve API kaynak kodunuzu içerir | Ajan mantığınızı ve istem/komut tanımlarınızı içerir |
-| **Yapılandırma** (`azure.yaml`) | Servislerinizi ve barındırma hedeflerini listeler | Ajanınızı bir servis olarak listeler, koduna ve barındırma hedefine işaret eder |
+| **Altyapı** (`infra/`) | Bir web uygulaması ve veritabanı sağlar | Bir yapay zeka modeli uç noktası, arama dizini veya ajan barındırıcısı sağlar |
+| **Kod** (`src/`) | Ön uç ve API kaynak kodunuzu içerir | Ajan mantığınız ve komut tanımlarınızı içerir |
+| **Yapılandırma** (`azure.yaml`) | Hizmetlerinizi ve barındırma hedeflerini listeler | Ajanınızı bir hizmet olarak listeler ve koduna ile barındırıcısına işaret eder |
 
-### `azure.yaml`'in Rolü
+### `azure.yaml`'ın Rolü
 
-Sözdizimini şu an ezberlemeniz gerekmez. Kavramsal olarak, `azure.yaml` azd'ye şunu söylediğiniz dosyadır: *"İşte uygulamamı oluşturan servisler ve işte kodlarını bulabileceğiniz yerler."*
+Sözdizimini şu anda ezberlemenize gerek yok. Kavramsal olarak, `azure.yaml`, azd'ye şu bilgiyi verdiğiniz dosyadır: *"İşte uygulamamı oluşturan hizmetler ve bunların kodlarını nerede bulacağınız."*
 
-Projeniz bir AI ajanı içerdiğinde, `azure.yaml` basitçe bu ajanı servislerden biri olarak listeler. azd, doğru altyapıyı (ör. bir Microsoft Foundry Models uç noktası veya ajanı barındırmak için bir Container App gibi) sağlamayı ve ajan kodunuzu dağıtmayı bilir—tıpkı bir web uygulaması veya API için yapacağı gibi.
+Projeniz bir AI ajanı içerdiğinde, `azure.yaml` bu ajanı hizmetlerden biri olarak listeler. azd, o zaman doğru altyapıyı (örneğin Microsoft Foundry Models uç noktası veya ajanı barındırmak için bir Container App gibi) sağlamak ve ajan kodunuzu dağıtmak gerektiğini bilir—tıpkı bir web uygulaması veya API için yapacağı gibi.
 
-Bu, öğrenilecek temelde yeni bir şey olmadığı anlamına gelir. azd'nin bir web servisini nasıl yönettiğini anlıyorsanız, bir ajanın nasıl yönetildiğini de zaten anlamışsınızdır.
+Bu, öğrenilecek temelde yeni bir şey olmadığı anlamına gelir. Eğer azd'nin bir web servisini nasıl yönettiğini anlıyorsanız, zaten bir ajanı nasıl yönettiğini de anlarsınız.
 
-## Yapılandırma Hiyerarşisi
+## Konfigürasyon Hiyerarşisi
 
-azd hiyerarşik bir yapılandırma sistemi kullanır:
-1. **Komut satırı bayrakları** (en yüksek öncelik)
-2. **Ortam değişkenleri**
-3. **Yerel proje yapılandırması** (`.azd/config.json`)
-4. **Küresel kullanıcı yapılandırması** (`~/.azd/config.json`)
-5. **Varsayılan değerler** (en düşük öncelik)
+azd'nin tek bir evrensel katman değil, ayrı konfigürasyon yüzeyleri vardır:
+- **Küresel kullanıcı tercihleri**: `~/.azd/config.json`, `azd config` tarafından yönetilir.
+- **Proje tanımı**: `azure.yaml` hizmetleri, altyapıyı ve hook'ları belirtir.
+- **Yerel ortam seçimi**: `.azure/config.json`.
+- **Ortam başına değerler**: `.azure/<name>/.env`, `azd env` tarafından yönetilir; ek ayarlar ilgili ortamın `config.json` içinde bulunur.
+- **Bayraklar ve işlem değişkenleri**: yalnızca belirli bir komut/sağlayıcı tarafından desteklenen ayarları geçersiz kılar.
+
+Rastgele bir `azd env set` değeri otomatik olarak altyapı parametresi veya dağıtılan uygulama ayarı olmaz. Bunu parametre dosyasında, desteklenen hizmet yapılandırmasında veya bir hook içinde açıkça referans verin.
 
 ## Genel Yapılandırma
 
-### Küresel Varsayılanları Ayarlama
+### Genel Varsayılanları Ayarlama
 ```bash
-# Varsayılan aboneliği ayarla
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# Varsayılan konumu ayarla
+# Set default location
 azd config set defaults.location "eastus2"
 
-# Varsayılan kaynak grubu isimlendirme kuralını ayarla
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# Tüm genel yapılandırmayı görüntüle
+# View all global configuration
 azd config show
 
-# Bir yapılandırmayı kaldır
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### Yaygın Küresel Ayarlar
+### Yaygın Genel Ayarlar
 ```bash
-# Geliştirme tercihleri
-azd config set alpha.enable true                    # Alfa özelliklerini etkinleştir
-azd config set telemetry.enabled false             # Telemetriyi devre dışı bırak
-azd config set output.format json                  # Çıktı formatını ayarla
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# Güvenlik ayarları
-azd config set auth.useAzureCliCredential true     # Kimlik doğrulama için Azure CLI kullan
-azd config set tls.insecure false                  # TLS doğrulamasını zorunlu kıl
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# Performans ayarları
-azd config set provision.parallelism 5             # Kaynakların paralel oluşturulması
-azd config set deploy.timeout 30m                  # Dağıtım zaman aşımı
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ Proje Yapılandırması
@@ -111,7 +113,6 @@ azd config set deploy.timeout 30m                  # Dağıtım zaman aşımı
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -128,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -180,9 +173,11 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
-### Servis Yapılandırma Seçenekleri
+Bu, verilen bir başlangıç örneği değil, **proje tanımı örneğidir**. Çalıştırmadan önce referans verilen kaynak dizinlerini, hook betiklerini, paket betiklerini ve eşleşen `infra/main.bicep`/`main.parameters.json` oluşturun. Veritabanları altyapıya aittir; `postgres` yerleşik bir hizmet barındırıcısı değildir. Altyapı parametreleri sağlayıcının parametre dosyasına gider, `infra.parameters`'a değil.
 
-#### Barındırma Türleri
+### Hizmet Yapılandırma Seçenekleri
+
+#### Barındırıcı Türleri
 ```yaml
 services:
   web-static:
@@ -201,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### Dil-Özel Ayarlar
+#### Dil Özelinde Derleme Hook'ları
+
+Aşağıdaki hizmet parçaları hook'ları göstermek içindir; her hizmetin gerçek `project` ve `host` ile birleştirin. `buildCommand` ve `startCommand` genel azd hizmet özellikleri değildir. Başlatmayı uygulamada, Dockerfile'da veya ana bilgisayar altyapısında yapılandırın.
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
 ## 🌟 Ortam Yönetimi
 
 ### Ortam Oluşturma
 ```bash
-# Yeni bir ortam oluştur
+# Create a new environment
 azd env new development
 
-# Belirli bir konumla oluştur
+# Create with specific location
 azd env new staging --location "westus2"
 
-# Şablondan oluştur
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### Ortam Yapılandırması
-Her ortamın kendi yapılandırması `.azure/<env-name>/config.json` içindedir:
+Çekirdek ortam değerleri `.azure/<env-name>/.env` içinde bulunur; bunlara `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID` ve `AZURE_LOCATION` dahildir. Ek ortam JSON ayarları için `azd env config get/set` kullanın. Aşağıdaki JSON **kavramsal uygulama durumu**dur, azd yapılandırma şeması değildir; bunu azd dosyalarına kopyalamayın:
 
 ```json
 {
@@ -263,48 +265,51 @@ Her ortamın kendi yapılandırması `.azure/<env-name>/config.json` içindedir:
 ```
 
 ### Ortam Değişkenleri
+
+**Yalnızca düz metin gösterimidir.** Normal `azd env set` değerleri `.azure/<name>/.env` yazılır ve okuma komutlarıyla yazdırılabilir. Örnek API anahtarını gerçek bir kimlik bilgisi olarak kullanmayın. Gizlilik için `azd env set-secret` ve açık çalışma zamanı bağlantısı kullanın.
+
 ```bash
-# Ortam için özel değişkenleri ayarla
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# Ortam değişkenlerini görüntüle
+# View environment variables
 azd env get-values
 
-# Beklenen çıktı:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# Ortam değişkenini kaldır
+# Remove environment variable
 azd env unset DEBUG
 
-# Kaldırmayı doğrula
+# Verify removal
 azd env get-values | grep DEBUG
-# (hiçbir şey döndürmemeli)
+# (should return nothing)
 ```
 
 ### Ortam Şablonları
-Tutarlı ortam kurulumu için `.azure/env.template` oluşturun:
+Tutarlı kurulum için proje kökünde **gizli olmayan, elle bakılan** `.env.example` oluşturun. azd, `env.template` adlı dosyayı otomatik yüklemez:
 ```bash
-# Gerekli değişkenler
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# Uygulama ayarları
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# İsteğe bağlı geliştirme ayarları
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### Ortamları Bir Ekip Arasında Paylaşma
+### Takım içinde Ortamların Paylaşılması
 
-Bir projede birden fazla kişi çalıştığında, **hangi öğelerin repo ile taşındığı ve hangi öğelerin yerel kaldığı** konusunda anlaşmanız gerekir. azd her ortamı `.azure/` klasörü altında tutar ve tamamının commit edilmesi gerekmez.
+Bir projede birden fazla kişi çalıştığında, **deponuzla neyin taşındığı ve neyin yerel kaldığı** üzerine anlaşmanız gerekir. azd, her ortamı `.azure/` klasörü altında tutar ve tamamı taahhüt edilmemelidir.
 
 **`.azure/` içinde neler var:**
 
@@ -312,74 +317,75 @@ Bir projede birden fazla kişi çalıştığında, **hangi öğelerin repo ile t
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**Neyi gitignore etmelisiniz.** azd'nin varsayılan `.gitignore` dosyası zaten `.azure/`'yı hariç tutar. Böyle kalmasına dikkat edin—`.env` dosyaları gizli bilgileri içerebilir ve kaynak kimlikleri bunları oluşturan kişiye özeldir. Her ekip üyesi **kendi** ortamını yerel olarak oluşturur:
+**Ne gitignore yapılır.** azd'nin varsayılan `.gitignore` zaten `.azure/` dışlar. Böyle bırakın—`.env` dosyaları sırlar içerebilir ve kaynak kimlikleri bunları sağlayan kişiye özeldir. Her ekip üyesi **kendi** ortamını yerel olarak oluşturur:
 
 ```bash
-# Her geliştirici kendi izole ortamını elde etmek için bunu bir kez çalıştırır.
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**Ortamlar arasında geçiş yapma.** Birden çok ortamı yöneten geliştirici, komutları çalıştırmadan önce aktif olanı seçer:
+**Ortamlar arasında geçiş yapmak.** Birden fazla ortam yöneten geliştirici, komutları çalıştırmadan önce aktif olanı seçer:
 
 ```bash
-azd env list                 # tüm yerel ortamları ve hangisinin varsayılan olduğunu gör
-azd env select staging       # 'staging' ortamını aktif yap
-azd env get-values           # doğru olanı işaret ettiğinden emin ol
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**Takım için gizli olmayan varsayılanlar sağlama.** Bir şablon (yukarıdaki `.azure/env.template` gibi) commit edin ki herkes hangi değişkenleri ayarlaması gerektiğini bilsin—ama doldurulmuş değerleri asla commit etmeyin. Yeni ekip üyeleri şablonu kopyalar ve kendi değerlerini doldurur.
+**Takıma gizli olmayan varsayılanlar sağlamak.** `.env.example` dosyasını ignored `.azure/` dizininin dışında taahhüt edin. Yeni ekip arkadaşları bunu yerel olarak ignored bir dosyaya kopyalar, değerleri doldurur ve `azd env set --file <local-file>` ile açıkça içe aktarır. Çalışan bir ortamın üzerine boş yer tutucular asla içe aktarılmamalıdır.
 
-**CI/CD'deki Ortamlar.** Pipeline'lar yerel `.azure/` klasörünüzü okumaz. Bunun yerine ortam değerlerini pipeline değişkenleri/gizli değerleri olarak sağlayın ve azd bunları süreç ortamından okur:
+**CI/CD ortamları.** Pipeline'lar yerel `.azure/` klasörünüzü okumaz. Bunun yerine, ortam değerlerini pipeline değişkenleri/gizlileri olarak sağlayın ve azd bunları süreç ortamından okur:
 
 ```bash
-# CI'de azd bunları .azure/ yerine ortam değişkenlerinden okur.
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **Kural:** altyapı kodu (`infra/`, `azure.yaml`) Git'te paylaşılır; ortam *durumu ve gizli bilgileri* (`.azure/`) geliştirici başına ve pipeline başına özeldir. `azd pipeline config` pipeline değişkenlerini sizin için otomatik olarak ayarlar.
+> **Pratik kural:** altyapı kodu (`infra/`, `azure.yaml`) Git'te paylaşılır; ortam *durumu ve sırlar* (`.azure/`) geliştiriciye ve pipeline'a özeldir. `azd pipeline config` pipeline değişkenlerini sizin için otomatik olarak ayarlar.
 
 ## 🔐 Kimlik Doğrulama Yapılandırması
 
 ### Azure CLI Entegrasyonu
 ```bash
-# Azure CLI kimlik bilgilerini kullan (varsayılan)
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# Belirli bir kiracıyla oturum aç
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# Varsayılan aboneliği ayarla
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### Hizmet Prensibi Kimlik Doğrulaması
+### Servis Prensibi Kimlik Doğrulaması
 CI/CD pipeline'ları için:
 ```bash
-# Ortam değişkenlerini ayarla
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# Veya doğrudan yapılandır
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
 ### Yönetilen Kimlik
-Azure'da barındırılan ortamlar için:
+Azure barındırılan ortamlar için:
 ```bash
-# Yönetilen kimlik doğrulamasını etkinleştir
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
 ## 🏗️ Altyapı Yapılandırması
@@ -408,12 +414,13 @@ Altyapı parametrelerini `infra/main.parameters.json` içinde yapılandırın:
 ```
 
 ### Terraform Yapılandırması
-Terraform projeleri için, `infra/terraform.tfvars` içinde yapılandırın:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+Terraform projeleri için, azd `infra/main.tfvars.json` içindeki yer tutucuları yerine koyar. Bu adlar bildirilen Terraform giriş değişkenleriyle eşleşmelidir:
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
 ## 🚀 Dağıtım Yapılandırması
@@ -424,21 +431,27 @@ database_sku = "GP_Gen5_2"
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
 ### Docker Yapılandırması
@@ -448,53 +461,43 @@ services:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-Örnek `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+Yollar servis projesine göredir. Dockerfile kullandığı herhangi bir `ARG` değerini bildirmelidir. Çok aşamalı yapılar için, dağıtılabilir aşamayı sona koyun veya özel bir paketleme iş akışı kullanın; `docker.target` inceleme yapılan şemada desteklenen bir özellik değildir.
 
-## 🔧 Gelişmiş Yapılandırma
+## 🔧 İleri Düzey Yapılandırma
 
-### Özel Kaynak Adlandırma
-```bash
-# Adlandırma kurallarını belirleyin
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
+### Özel Kaynak İsimlendirme
+```yaml
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
+
+Gerçek kaynak adlarını Bicep/Terraform'da tanımlayın ve kaynak grubu oluşturmayı bu ayarla tutarlı tutun. Genel `naming.storageAccount` veya `naming.keyVault` yapılandırma anahtarı yoktur.
 
 ### Ağ Yapılandırması
-```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
+
+Bu **örnek parametre girdilerini** `infra/main.parameters.json` altında `parameters` dosyasına ekleyin ve eşleşen parametreleri Bicep'de bildirin ve kullanın. Bunlar kendi başlarına bir şey yapmazlar.
 
 ### İzleme Yapılandırması
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
-```
+Application Insights ve Log Analytics'i Bicep/Terraform'da sağlayın ve uygulama telemetrisi SDK'nızda yapılandırın. Bu kaynakları oluşturan genel bir üst düzey `monitoring` bloğu `azure.yaml` içinde yoktur. [izleme altyapısına](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability) bakın.
 
-## 🎯 Ortama Özel Yapılandırmalar
+## 🎯 Ortama Özgü Yapılandırmalar
 
 ### Geliştirme Ortamı
 ```bash
-# .azure/geliştirme/.env
+# .azure/development/.env
 DEBUG=true
 LOG_LEVEL=debug
 ENABLE_HOT_RELOAD=true
@@ -512,29 +515,30 @@ USE_PRODUCTION_APIS=true
 
 ### Üretim Ortamı
 ```bash
-# .azure/üretim/.env
+# .azure/production/.env
 DEBUG=false
 LOG_LEVEL=error
 ENABLE_MONITORING=true
 ENABLE_SECURITY_HEADERS=true
 ```
 
-## 🔍 Yapılandırma Doğrulama
+## 🔍 Yapılandırma Doğrulaması
 
-### Yapılandırmayı Doğrulama
+### Yapılandırmayı Doğrula
 ```bash
-# Yapılandırma sözdizimini kontrol et
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# Ortam değişkenlerini test et
+# Test environment variables
 azd env get-values
 
-# Altyapıyı doğrula
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
 ### Yapılandırma Betikleri
-Doğrulama betiklerini `scripts/` içinde oluşturun:
+`scripts/` içinde doğrulama betikleri oluşturun:
 
 ```bash
 #!/bin/bash
@@ -542,15 +546,15 @@ Doğrulama betiklerini `scripts/` içinde oluşturun:
 
 echo "Validating configuration..."
 
-# Gerekli ortam değişkenlerini kontrol edin
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# azure.yaml sözdizimini doğrulayın
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
@@ -565,6 +569,11 @@ echo "Configuration validation passed!"
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+Hassas değerleri sabitlemekten kaçının (örnek yapılandırmayı ayırın, aynı dosyada ikinci bir `database` anahtarı değil):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
@@ -574,7 +583,6 @@ database:
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -586,12 +594,12 @@ database:
     └── .env                # Production environment variables
 ```
 
-### 3. Sürüm Kontrolü Hususları
+### 3. Sürüm Kontrolü Dikkatleri
 ```bash
 # .gitignore
-.azure/*/config.json         # Ortam yapılandırmaları (kaynak kimliklerini içerir)
-.azure/*/.env               # Ortam değişkenleri (gizli bilgiler içerebilir)
-.env                        # Yerel ortam dosyası
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
 ### 4. Yapılandırma Dokümantasyonu
@@ -610,32 +618,32 @@ Yapılandırmanızı `CONFIG.md` içinde belgeleyin:
 - Production: Uses production database, error logging only
 ```
 
-## 🎯 Uygulamalı Alıştırmalar
+## 🎯 Uygulamalı Pratik Alıştırmalar
 
-### Alıştırma 1: Çoklu Ortam Yapılandırması (15 dakika)
+### Alıştırma 1: Çok Ortamlı Yapılandırma (15 dakika)
 
-**Hedef**: Farklı ayarlara sahip üç ortam oluşturun ve yapılandırın
+**Amaç**: Farklı değerlere sahip üç yerel ortam oluşturup yapılandırın. Başlangıçta başlatılmış bir projede başlayın; bu ortamlar zaten varsa kullanılmayan adları kullanın. Bu uygulamaya özgü değerler, şablonunuz onları tüketene kadar telemetri/çalışma zamanı ayarlarını değiştirmez.
 
 ```bash
-# Geliştirme ortamı oluştur
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# Hazırlık ortamı oluştur
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# Üretim ortamı oluştur
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# Her ortamı doğrula
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
@@ -645,52 +653,52 @@ azd env select production && azd env get-values
 - [ ] Üç ortam başarıyla oluşturuldu
 - [ ] Her ortam benzersiz yapılandırmaya sahip
 - [ ] Ortamlar arasında hatasız geçiş yapılabiliyor
-- [ ] `azd env list` tüm üç ortamı gösterir
+- [ ] `azd env list` üç ortamın tamamını gösteriyor
 
-### Alıştırma 2: Gizli Yönetimi (10 dakika)
+### Alıştırma 2: Anahtar Kasası Gizli Referansları (10-20 dakika)
 
-**Hedef**: Hassas verilerle güvenli yapılandırma uygulamaları yapmak
+**Amaç**: Düz metin yerine bir Anahtar Kasası referansı saklayın. **Başlangıç noktası:** başlatılmış bir ortam, Azure oturumu açma ve anahtar kasasında sahte bir gizli oluşturma/okuma izinlerine sahip olmak. Kasa işlemleri ücretlendirmeye tabi olabilir.
 
 ```bash
-# Gizli bilgileri ayarla (çıktıda gösterilmeyecek)
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# Gizli olmayan yapılandırmayı ayarla
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# Ortamı görüntüle (gizli bilgiler gizlenmiş olmalı)
-azd env get-values
-
-# Gizli bilgilerin saklandığını doğrula
-azd env get DB_PASSWORD  # Gerçek değeri göstermeli
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
 **Başarı Kriterleri:**
-- [ ] Gizli bilgiler terminalde gösterilmeden saklanır
-- [ ] `azd env get-values` gizlenmiş gizli bilgileri gösterir
-- [ ] Bireysel `azd env get <SECRET_NAME>` gerçek değeri alır
+- [ ] Etkileşimli komut seçilen kasa ve gizli referansını bildiriyor
+- [ ] Yerel `.env` sahte gizli yerine referans içeriyor
+- [ ] Çalışma zamanı kimliği/RBAC ve kullanımının hala yapılandırılması gerektiği açıklanabiliyor
+
+**Yaygın sorunlar:** 403 hatası doğru kasa veri düzlemi rolü ve yayılma süresi gerektirir; `azd env set ... --secret` geçerli bir komut değildir. Olağan `get-values`/`get-value` çıktısının sansürlü olduğu varsayılmamalıdır. Eğitim referansını `azd env unset TRAINING_API_KEY` ile kaldırın; bu kasa gizlisini silmez, oluşturduysanız bunu ayrı temizlemelisiniz.
 
 ## Sonraki Adımlar
 
-- [İlk Projeniz](first-project.md) - yapılandırmayı pratiğe uygulayın
-- [Dağıtım Rehberi](../chapter-04-infrastructure/deployment-guide.md) - dağıtım için yapılandırmayı kullanın
-- [Kaynakları Sağlama](../chapter-04-infrastructure/provisioning.md) - üretim hazır yapılandırmalar
+- [İlk Projeniz](../chapter-01-foundation/first-project.md) - Yapılandırmayı pratikte uygulayın
+- [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md) - Dağıtım için yapılandırma kullanımı
+- [Kaynak Sağlama](../chapter-04-infrastructure/provisioning.md) - Üretim hazır yapılandırmalar
 
 ## Kaynaklar
 
-- [azd Configuration Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml Schema](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [Environment Variables](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [azd Yapılandırma Referansı](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [azure.yaml Şeması](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [Ortam Değişkenleri](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
-**📚 Kurs Ana Sayfası**: [AZD For Beginners](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 3 - Yapılandırma ve Kimlik Doğrulama
-- **⬅️ Önceki**: [İlk Projeniz](first-project.md)
+**Bölüm Navigasyonu:**
+- **📚 Kurs Ana Sayfa**: [Yeni Başlayanlar için AZD](../../README.md)
+- **📖 Mevcut Bölüm**: Bölüm 3 - Yapılandırma & Kimlik Doğrulama
+- **⬅️ Önceki**: [İlk Projeniz](../chapter-01-foundation/first-project.md)
 - **➡️ Sonraki Bölüm**: [Bölüm 4: Kod Olarak Altyapı](../chapter-04-infrastructure/deployment-guide.md)
-- **Sonraki Ders**: [İlk Projeniz](first-project.md)
+- **Sonraki Ders**: [Kimlik Doğrulama & Güvenlik](authsecurity.md)
 
 ---
 
