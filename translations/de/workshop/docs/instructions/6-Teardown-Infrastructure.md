@@ -1,6 +1,7 @@
 # 6. Infrastruktur abbauen
 
-!!! tip "AM ENDE DIESES MODULS WERDEN SIE IN DER LAGE SEIN"
+> [!TIP]
+> **AM ENDE DIESES MODULS KÖNNEN SIE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -11,9 +12,10 @@
 
 ## Bonusübungen
 
-Bevor wir das Projekt abbauen, nehmen Sie sich ein paar Minuten für eine offene Erkundung.
+Bevor wir das Projekt abbauen, nehmen Sie sich ein paar Minuten Zeit für eine offene Erkundung.
 
-!!! info "Probieren Sie diese Erkundungsanregungen aus"
+> [!NOTE]
+> **Anregungen für die Erkundung**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Bevor wir das Projekt abbauen, nehmen Sie sich ein paar Minuten für eine offene
 
 ---
 
-## Infrastruktur zurückbauen
+## Infrastruktur außer Betrieb nehmen
 
-!!! warning "Falls Sie auch die GA gehostete Agent-Übung abgeschlossen haben"
+> [!WARNING]
+> **Wenn Sie auch die Übung mit dem von GA gehosteten Agenten abgeschlossen haben**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Den Abbau der Infrastruktur durchzuführen ist ganz einfach:
+1. Die Infrastruktur lässt sich ganz einfach abbauen:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Bestätigen Sie die ausgewählte Umgebung und überprüfen Sie die zu löschenden Ressourcen. Dies entfernt Azure-Ressourcen und kann Daten zerstören. Behalten Sie die Bestätigungsabfrage für diesen Lernworkflow bei. Nach Abschluss sehen Sie eine Ausgabe ähnlich wie:
+1. Bestätigen Sie die ausgewählte Umgebung und prüfen Sie die zu löschenden Ressourcen. Dadurch werden Azure-Ressourcen entfernt und Daten können verloren gehen. Lassen Sie die Bestätigungsaufforderung für diesen Lernablauf aktiviert. Nach Abschluss wird eine ähnliche Ausgabe angezeigt:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Bevor wir das Projekt abbauen, nehmen Sie sich ein paar Minuten für eine offene
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Überprüfen Sie die Löschung im Portal und prüfen Sie, ob es Ressourcen außerhalb des Bereitstellungsbereichs gibt. Kostenberichte und Kontingentaktualisierungen können verzögert sein. Die lokale `.azure`-Konfiguration bleibt bestehen, es sei denn, Sie entfernen sie explizit.
+1. Überprüfen Sie die Löschung im Portal und suchen Sie nach Ressourcen außerhalb des Bereitstellungsumfangs. Kostenberichte und Quota-Aktualisierungen können verzögert sein. Die lokale Konfiguration `.azure` bleibt erhalten, sofern Sie sie nicht ausdrücklich entfernen.
 
-1. `azd down --purge` beantragt zusätzlich die dauerhafte Löschung unterstützter softgelöschter Ressourcen. Verwenden Sie dies nur, wenn keine Wiederherstellung erforderlich ist und Sie die Aufbewahrungs-/Löschschutzrichtlinien verstehen. Es garantiert keine sofortige Freigabe des Kontingents.
+1. `azd down --purge` fordert zusätzlich die dauerhafte Löschung unterstützter, softgelöschter Ressourcen an. Verwenden Sie diese Option nur, wenn keine Wiederherstellung erforderlich ist und Sie die Richtlinien zur Aufbewahrung/zum Löschschutz kennen. Sie garantiert keine sofortige Freigabe von Quotas.
 
-1. Führen Sie keine erneute Bereitstellung nur zur Überprüfung der Bereinigung durch. Ein späteres absichtliches `azd up` kann Ressourcen mit den verbleibenden lokalen Eingaben neu erstellen und verursacht erneut Kosten. Modellaktualisierungen verwenden normalerweise unterstützte Bereitstellungsänderungen, keinen Abbau.
+1. Stellen Sie nicht erneut bereit, nur um die Bereinigung zu überprüfen. Ein späteres, bewusst ausgeführtes `azd up` kann Ressourcen anhand der verbleibenden lokalen Eingaben neu erstellen und verursacht erneut Kosten. Modellaktualisierungen erfolgen normalerweise über unterstützte Bereitstellungsänderungen, nicht durch einen Abbau.
 
 ---
 

@@ -2,7 +2,8 @@
 
 > تم مراجعة التوجيهات المصدرية مقابل AZD 1.37.2 والعينة الحالية في 4 نوفمبر 2026. لقطات الشاشة توضيحية؛ قد تتغير تنقلات البوابة، الافتراضات الافتراضية للنموذج، وتوافر الخدمة. هذه المراجعة لم تقم بنشر Azure حي.
 
-!!! tip "بنهاية هذه الوحدة ستكون قادرًا على"
+> [!TIP]
+> **بنهاية هذه الوحدة، ستتمكن من:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

@@ -2,7 +2,8 @@
 
 > Quellenleitfaden überprüft mit AZD 1.37.2 und dem aktuellen Beispiel am 4. November 2026. Screenshots sind illustrativ; Portalnavigation, Vorlageneinstellungen und Dienstverfügbarkeit können sich ändern. Diese Überprüfung hat keine Live-Bereitstellung in Azure durchgeführt.
 
-!!! tip "AM ENDE DIESES MODULS WERDEN SIE IN DER LAGE SEIN"
+> [!TIP]
+> **Am Ende dieses Moduls können Sie:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

@@ -1,6 +1,7 @@
 # 4. تكوين قالب
 
-!!! tip "بنهاية هذا الوحدة ستتمكن من"
+> [!TIP]
+> **بنهاية هذه الوحدة، ستكون قادرًا على:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. المختبر: تمكين البحث الاختياري والتتبع
 
-!!! warning "هذه الإعدادات يمكن أن تضيف موارد قابلة للفوترة"
+> [!WARNING]
+> **يمكن لهذه الإعدادات إضافة موارد خاضعة للفوترة**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

@@ -1,6 +1,7 @@
 # 4. Eine Vorlage konfigurieren
 
-!!! tip "AM ENDE DIESES MODULS WERDEN SIE IN DER LAGE SEIN"
+> [!TIP]
+> **Am Ende dieses Moduls können Sie:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Um ein anderes Chatmodell auszuwählen, aktualisieren Sie dessen kompatible **Na
 
 ## 4. Labor: optionale Suche und Nachverfolgung aktivieren
 
-!!! warning "Diese Einstellungen können kostenpflichtige Ressourcen hinzufügen"
+> [!WARNING]
+> **Diese Einstellungen können kostenpflichtige Ressourcen hinzufügen**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 
