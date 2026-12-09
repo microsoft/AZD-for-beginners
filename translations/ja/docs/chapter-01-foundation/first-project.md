@@ -1,7 +1,7 @@
 # あなたの最初のプロジェクト - ハンズオンチュートリアル
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD入門](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [インストールとセットアップ](installation.md)
 - **➡️ 次へ**: [構成設定](configuration.md)
@@ -34,7 +34,7 @@
 ## 開始方法
 
 ### 前提条件チェックリスト
-- ✅ Azure Developer CLI がインストールされている ([Installation Guide](installation.md))
+- ✅ Azure Developer CLI がインストールされている ([インストールガイド](installation.md))
 - ✅ `azd auth login` で AZD 認証が完了している
 - ✅ Git がシステムにインストールされている
 - ✅ Node.js 16+（このチュートリアル用）
@@ -253,7 +253,7 @@ curl "$(azd show --output json | jq -r '.services.web.endpoint')/health"
 - ✅ 主要な機能が動作する（追加/完了/削除）
 - ✅ `azd monitor --logs` が予期しないエラーなしにリクエストを記録している
 
-いずれかのチェックが失敗した場合は、[Chapter 7: Troubleshooting](../chapter-07-troubleshooting/README.md) に移動してください。
+いずれかのチェックが失敗した場合は、[第7章：トラブルシューティング](../chapter-07-troubleshooting/README.md) に移動してください。
 
 ## ステップ 6: 変更を行って再デプロイする
 
@@ -505,14 +505,14 @@ netstat -an | grep :3100
 
 ### 1. インフラをカスタマイズする
 - [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [Add databases, storage, and other services](../chapter-04-infrastructure/provisioning.md#adding-services)
+- [データベース、ストレージ、その他のサービスの追加](../chapter-04-infrastructure/provisioning.md#adding-services)
 
 ### 2. CI/CD を設定する
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - 完全な CI/CD ワークフロー
+- [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - 完全な CI/CD ワークフロー
 - [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - パイプラインの構成
 
 ### 3. 本番運用のベストプラクティス
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - セキュリティ、パフォーマンス、監視
+- [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - セキュリティ、パフォーマンス、監視
 
 ### 4. さらにテンプレートを探る
 ```bash
@@ -530,9 +530,9 @@ azd init --template todo-java-mongo
 ## 追加リソース
 
 ### 学習資料
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Azure Developer CLI ドキュメント](https://learn.microsoft.com/ja-jp/azure/developer/azure-developer-cli/)
+- [Azure アーキテクチャ センター](https://learn.microsoft.com/ja-jp/azure/architecture/)
+- [Azure Well-Architected Framework（アジュール ウェルアーキテクテッド フレームワーク）](https://learn.microsoft.com/ja-jp/azure/well-architected/)
 
 ### コミュニティとサポート
 - [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
@@ -551,7 +551,7 @@ azd init --template todo-java-mongo
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD入門](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [インストールとセットアップ](installation.md)
 - **➡️ 次へ**: [既存アプリケーションの持ち込み](bring-your-own-app.md)
