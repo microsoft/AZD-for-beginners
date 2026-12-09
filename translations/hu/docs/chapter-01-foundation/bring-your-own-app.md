@@ -1,59 +1,59 @@
-# Hozd a Saját Alkalmazásodat - az azd hozzáadása meglévő projekthez
+# Bring Your Own App - Az azd hozzáadása egy meglévő projekthez
 
 **Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlapja**: [AZD Kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 1. fejezet - Alapok & Gyors kezdés
+- **📚 Tanfolyam kezdőlapja**: [AZD kezdőknek](../../README.md)
+- **📖 Jelenlegi fejezet**: 1. fejezet - Alapok és gyors kezdés
 - **⬅️ Előző**: [Az első projekted](first-project.md)
-- **➡️ Következő**: [Fejlesztői konténerek & Codespaces](dev-containers.md)
+- **➡️ Következő**: [Dev Containers és Codespaces](dev-containers.md)
 
-> Ellenőrizve `azd 1.27.1` verzióval 2026 júliusában.
+> Parancs- és konfigurációs áttekintés célja: `azd 1.37.2` (2026. november). A generált fájlok a felismert alkalmazástól függnek; az Azure-telepítés nem történt meg ebben az áttekintésben.
 
 ## Bevezetés
 
-A [Az első projekted](first-project.md) fejezetben egy sablonból indítva telepítettél egy alkalmazást. De a legtöbb esetben már *van* egy alkalmazásod — egy Node.js API, Python Flask szolgáltatás, .NET webalkalmazás — amely egy mappában van a gépeden. Ez a lecke megmutatja, hogyan lehet az azd-t hozzáadni ehhez a meglévő kódhoz, hogy `azd up` paranccsal telepíthesd, sablon nélkül.
+A [Az első projekted](first-project.md) fejezetben egy sablonból kiindulva telepítettél alkalmazást. De a legtöbbször már *van* egy alkalmazásod – egy Node.js API, egy Python Flask szolgáltatás, egy .NET webalkalmazás – amely egy mappában ül a gépeden. Ez a lecke megmutatja, hogyan lehet hozzáadni az azd-t a meglévő kódhoz, hogy aztán sablon nélkül telepíthesd `azd up` segítségével.
 
 ## Tanulási célok
 
 A lecke végére képes leszel:
-- Megérteni az azd projekt indításának három módját
-- Lefuttatni az `azd init` parancsot meglévő kódbázisban
-- Megérteni, hogy mit csinál az `azure.yaml` és az `infra/` mappa az alkalmazásoddal
-- Tudni, mikor hagyd, hogy az azd generálja az infrastruktúrát, illetve mikor írd meg saját magad
-- Telepíteni a meglévő alkalmazásodat az Azure-ra az `azd up` segítségével
+- Megérteni az azd projekt elindításának három módját
+- Lefuttatni `azd init` egy meglévő kódbázison belül
+- Megérteni, hogy mit csinál az `azure.yaml` és az `infra/` mappa az alkalmazásod számára
+- Tudni, mikor engedd, hogy azd infrastruktúrát generáljon, és mikor írj sajátot
+- Telepíteni a meglévő alkalmazásodat Azure-ra `azd up` segítségével
 
 ## Tanulási eredmények
 
 A lecke elvégzése után képes leszel:
-- Inicializálni az azd-t egy meglévő projektben
+- Inicializálni az azd-t egy már meglévő projektben
 - Elolvasni és szerkeszteni egy alapvető `azure.yaml` fájlt
-- Generálni kezdő infrastruktúrát az `azd infra generate` paranccsal
-- Megfelelő Azure hosztot választani az alkalmazásod számára
-- Telepíteni és tisztítani a saját alkalmazásodat
+- Előállítani kezdő infrastruktúrát `azd infra generate`-tel
+- Megválasztani egy megfelelő Azure hosztot az alkalmazásodhoz
+- Telepíteni és eltakarítani a saját alkalmazásodat
 
 ---
 
-## Az azd projekt indításának három módja
+## Három mód az azd projekt elindítására
 
 | Kiindulópont | Parancs | Mikor használd |
 |----------------|---------|-------------|
-| **Sablonból** | `azd init --template <név>` | Tanuláshoz, vagy új alkalmazás indításához bevált mintából |
-| **Már meglévő kódból** | `azd init` (a projekt mappájában) | Már van alkalmazásod és szeretnéd telepíteni |
-| **Git tárházból** | `azd init --from-code` (klónozott tárházban) | Meglévő kódtárházhoz az azd elfogadása |
+| **Sablonból** | `azd init --template <name> .` (üres mappa) | Tanuláshoz vagy új alkalmazás indításához egy bevált mintából |
+| **A meglévő kódodból** | `azd init` (a projekt mappádban) | Már van alkalmazásod, és telepíteni szeretnéd |
+| **Git tárolóból** | `azd init --from-code` (egy klónozott tárolóban) | Az azd használatba vétele egy meglévő tárolóhoz |
 
-Az első lehetőséget már gyakoroltad. Ez a lecke a másodikat fedi le — a leggyakoribb valós forgatókönyvet.
+Az első lehetőséget már gyakoroltad. Ez a lecke a másodikra fókuszál – a leggyakoribb valós forgatókönyvre.
 
 ---
 
-## 1. lépés: Futtasd az `azd init` parancsot a projektedben
+## 1. lépés: Futtasd az `azd init`-t a projektedben
 
-Nyiss egy terminált **a meglévő projekted mappájában** és futtasd:
+Nyiss meg egy terminált **a meglévő projektmappádban** és futtasd:
 
 ```bash
 cd my-existing-app
 azd init
 ```
 
-Az azd megkérdezi, hogyan szeretnéd inicializálni. Válassz:
+Az azd megkérdezi, hogyan szeretnéd inicializálni. Válaszd:
 
 ```
 ? How do you want to initialize your app?
@@ -61,31 +61,30 @@ Az azd megkérdezi, hogyan szeretnéd inicializálni. Válassz:
   Select a template
 ```
 
-Válaszd a **"Használd a jelenlegi könyvtárban lévő kódot."** lehetőséget. Az azd lekéri a mappádat, felismeri a nyelvet és a keretrendszert, és javasol egy hosztot.
+Válaszd a **"Használja a kódot a jelenlegi könyvtárban."** lehetőséget. Az azd ezután átvizsgálja a mappádat, észleli a nyelvet és a keretrendszert, és egy hosztot javasol.
 
-### Amit az azd felismer
+### Amit az azd észlel
 
-Az azd olyan jeleket keres, mint a `package.json`, `requirements.txt`, `pom.xml`, `*.csproj`, vagy `Dockerfile`, és egy hozzárendelt Azure hosztot ajánl:
+Az azd megkeresi az alkalmazás jeleit, mint például `package.json`, `requirements.txt`, `pom.xml`, `*.csproj` vagy egy `Dockerfile`. A kódból induló folyamat nem egy általános hoszt-választó varázsló minden támogatott telepítési célponthoz:
 
-| Alkalmazásod | Valószínűleg felismert hoszt |
+| Az alkalmazásod | Valószínűleg észlelt hoszt |
 |----------|----------------------|
-| Node.js / Python / .NET web alkalmazás | Azure App Service vagy Container Apps |
+| Támogatott Node.js / Python / .NET webalkalmazás | Jellemzően Azure Container Apps; ellenőrizd a generált definíciót |
 | Konténerizált alkalmazás (`Dockerfile`) | Azure Container Apps |
-| Function alkalmazás | Azure Functions |
-| Statikus webhely (React/Vue build output) | Azure Static Web Apps |
+| Function app vagy Static Web Apps projekt | Használj hozzáillő sablont vagy írj saját `azure.yaml` és infrastruktúrát, ha a kódból induló út nem támogatja az elrendezésedet |
 
-Erősítsd meg a felismert szolgáltatást, az azd pedig előkészíti a szükséges fájlokat.
+Erősítsd meg az észlelt szolgáltatást, és az azd legenerálja a szükséges fájlokat.
 
 ---
 
 ## 2. lépés: Értsd meg, mit hozott létre az azd
 
-Az init parancs után két új dolog lesz a projektedben:
+Az init után nézd meg `azure.yaml`-t. A generált infrastruktúra folyamata implicit módon is kezelheti az infrastruktúrát, amíg nem futtatod `azd infra generate`-t; ne feltételezd, hogy az `infra/` már létezik:
 
 ```
 my-existing-app/
 ├── azure.yaml          # ← NEW: tells azd what to deploy and where
-├── infra/              # ← NEW: Infrastructure as Code (Bicep by default)
+├── infra/              # Materialized with azd infra generate when using implicit infrastructure
 │   ├── main.bicep
 │   └── main.parameters.json
 ├── src/ (your code)    # unchanged
@@ -94,7 +93,7 @@ my-existing-app/
 
 ### `azure.yaml` — a projekt definíciója
 
-Ez az azd projekt szíve. Egy minimális így néz ki:
+Ez az azd projekt magja. A következő **illustratív App Service definíció** illeszkedő App Service infrastruktúrát igényel; nem indok a generált Container Apps hoszt megváltoztatására infrastruktúra módosítása nélkül:
 
 ```yaml
 # azure.yaml
@@ -106,70 +105,72 @@ services:
     host: appservice         # appservice | containerapp | function | staticwebapp
 ```
 
-A `services` blokk a kulcsfontosságú rész: minden bejegyzés egy kódkönyvtárat képez le egy Azure hosztra. Ha az alkalmazásodnak van frontendje és API-ja is, két szolgáltatást fogsz látni.
+Az `services` blokk a kulcsfontosságú rész: minden bejegyzés leképezi a kódod egy mappáját egy Azure hosztra. Ha az alkalmazásodnak van frontendje és API-ja is, akkor két szolgáltatásod lesz.
 
 ### `infra/` — az Azure erőforrásaid kódként
 
-Az `infra/` mappa Bicep fájlokat tárol, amelyek az alkalmazásod által igényelt Azure erőforrásokat határozzák meg (például App Service, adatbázis stb.). Nem kell kézzel írnod ezeket — az azd generál egy működő kiindulási pontot. Később szerkesztheted őket, hogy további erőforrásokat adj hozzá, vagy szigorítsd a biztonságot ([4. fejezet](../chapter-04-infrastructure/README.md) foglalkozik vele).
+Az `infra/` mappa tartalmazza azokat a Bicep fájlokat, amelyek az alkalmazásod számára szükséges Azure erőforrásokat definiálják (például az App Service, az adatbázis stb.). Nem kell ezeket kézzel írnod — az azd létrehoz egy működő kezdőpontot. Később *szerkesztheted* őket, hogy új erőforrásokat adj hozzá vagy szigorítsd a biztonságot (erről részletesen a [4. fejezetben](../chapter-04-infrastructure/README.md)).
 
-> **Tipp:** Szeretnéd megnézni vagy testreszabni a generált infrastruktúrát telepítés előtt? Futtasd az `azd infra generate` (más néven `azd infra synth`) parancsot, hogy kiírd az IaC-t lemezre, így átnézheted és verziókezelheted.
+> **Tipp:** Szeretnéd látni vagy testreszabni a generált infrastruktúrát a telepítés előtt? Futtasd az `azd infra generate` parancsot (elérhető `azd infra synth` néven is), hogy az IaC-t lemezre írd, így átnézheted és verziókezelheted.
 
 ---
 
-## 3. lépés: Állítsd be a szükséges konfigurációt
+## 3. lépés: Kötelező konfiguráció beállítása
 
-Ha az alkalmazásodnak beállításokra vagy titkokra van szüksége (kapcsolati string, API kulcs), ne kódold be őket keményen. Használj környezeti értékeket:
+Ha az alkalmazásodnak beállításokra vagy titkokra van szüksége (például kapcsolati karakterlánc, API-kulcs), ne kódold ezeket be közvetlenül. Használd a környezeti értékeket:
 
 ```bash
-# Hozzon létre egy környezetet
+# Create an environment
 azd env new dev
 
-# Állítson be egy nem titkos értéket
+# Set a non-secret value
 azd env set API_VERSION 1.0.0
 ```
 
-Valódi titkok esetén tárold őket Key Vault-ban, és onnan hivatkozd meg az infrastruktúrádból — lásd [3. fejezet: Konfiguráció és hitelesítés](../chapter-03-configuration/authsecurity.md).
+Ez csak helyi értéket tárol. Ahhoz, hogy az alkalmazást befolyásolja, explicit módon használd fel az infrastruktúra paramétereiben, egy támogatott szolgáltatásbeállításban vagy egy hook-ként; tetszőleges változó beállítása nem konfigurálja a telepített futtatókörnyezetet.
+
+Igazi titkok esetén tárold őket a Key Vault-ban, és hivatkozz rájuk az infrastruktúrádból – lásd a [3. fejezet: Konfiguráció és hitelesítés](../chapter-03-configuration/authsecurity.md) részt.
 
 ---
 
 ## 4. lépés: Telepítés
 
-Most használd ugyanazt a munkafolyamatot, amit már ismersz:
+Használd most ugyanazt a munkafolyamatot, amit már ismersz:
 
 ```bash
-# Hitelesítés (azd-hez kötelező)
+# Authenticate (required for azd)
 azd auth login
 
-# Tekintse meg a létrehozandó erőforrásokat
+# Preview the resources that will be created
 azd provision --preview
 
-# Infrastrukturát biztosít és telepíti a kódot
+# Provision infrastructure and deploy your code
 azd up
 ```
 
-Amikor befejeződik, az azd kiírja az alkalmazásod URL-jét. Ellenőrizd ugyanúgy, mint bármelyik azd alkalmazás esetén:
+Amikor befejeződik, az azd kiírja az alkalmazásod URL-jét. Ellenőrizd ugyanúgy, mint bármely azd alkalmazás esetén:
 
 ```bash
-azd show           # végpontok megjelenítése
-azd monitor --logs # ellenőrizze a naplókat, ha szükséges
+azd show           # show endpoints
+azd monitor --logs # check logs if needed
 ```
 
 ---
 
-## Gyakori kezdő problémák
+## Gyakori első alkalommal jelentkező problémák
 
 | Tünet | Valószínű ok | Javítás |
 |---------|--------------|-----|
-| Az azd nem ismerte fel az alkalmazásomat | Hiányzó manifeszt (pl. `package.json`) | Add hozzá a manifesztet, vagy válaszd kézzel a hosztot az `azd init` során |
-| Az építés meghiúsul az `azd up` lefutása közben | Az alkalmazásnak építési lépésre van szüksége | Add meg a `buildCommand`/`outputPath` mezőket a szolgáltatáshoz az `azure.yaml`-ban |
-| Az alkalmazás elindul, de hibákat ad vissza | Hiányzó konfiguráció/titok | Állítsd be az értékeket az `azd env set` paranccsal, vagy kösd össze a Key Vault-tal |
-| Hibás hoszt lett kiválasztva | Hibás automatikus felismerés | Szerkeszd a `host:` beállítást az `azure.yaml`-ban és futtasd újra az `azd up`-ot |
+| azd nem észlelte az alkalmazásomat | Hiányzó manifest (pl. `package.json`) | Add hozzá a manifestet, vagy válaszd ki kézzel a hostot a `azd init` során |
+| A build meghiúsul a `azd up` alatt | Az alkalmazásnak szüksége van build lépésre | Állítsd be az alkalmazás csomag scriptjeit vagy a szolgáltatás `prepackage` hook-ját; a telepítési kimenethez használj `dist`, ne `buildCommand`/`outputPath` |
+| Az alkalmazás elindul, de hibákat ad vissza | Hiányzó konfiguráció/titok | Kösd be az értékeket a futó alkalmazás beállításaiba vagy egy Key Vault hivatkozásba; az `azd env set` önmagában nem elég |
+| Rossz host lett kiválasztva | Az automatikus észlelés nem felel meg az igényeidnek | Módosítsd mind az `host:`-t, mind a megfelelő infrastruktúrát, vagy válassz hozzá illeszkedő sablont |
 
-További információért lásd a [7. fejezet: Hibakeresés](../chapter-07-troubleshooting/README.md).
+További információért lásd a [7. fejezet: Hibakeresés](../chapter-07-troubleshooting/README.md) részt.
 
 ---
 
-## Tisztítás
+## Takarítás
 
 ```bash
 azd down --force --purge
@@ -179,10 +180,10 @@ azd down --force --purge
 
 ## Összefoglaló
 
-- `azd init` → **"Használd a jelenlegi könyvtárban lévő kódot"** hozzáadja az azd-t egy meglévő alkalmazáshoz.
-- Az `azure.yaml` leképezi a kódkönyvtárakat Azure hosztokra; az `infra/` Bicep formátumban definiálja az erőforrásokat.
-- Az `azd infra generate` segítségével áttekintheted vagy testreszabhatod a generált infrastruktúrát.
-- Inicializálás után a meglévő alkalmazás ugyanazt az `azd up` / `azd down` munkafolyamatot használja, mint a sablon alapú alkalmazás.
+- Az `azd init` → **„Használd a jelenlegi könyvtár kódját”** az azd hozzáadását jelenti egy már meglévő alkalmazáshoz.
+- Az `azure.yaml` leképezi a kódkönyvtáraidat Azure hosztokra; az `infra/` Bicep-ként definiálja az erőforrásokat.
+- Az `azd infra generate` lehetővé teszi a generált infrastruktúra átnézését vagy testreszabását.
+- Egyszer inicializálva a meglévő alkalmazásod pontosan ugyanazt az `azd up` / `azd down` munkafolyamatot használja, mint egy sablonalapú alkalmazás.
 
 ---
 
@@ -191,14 +192,14 @@ azd down --force --purge
 | Irány | Lecke |
 |-----------|--------|
 | **Előző** | [Az első projekted](first-project.md) |
-| **Következő** | [Fejlesztői konténerek & Codespaces](dev-containers.md) |
+| **Következő** | [Dev konténerek és Codespaces](dev-containers.md) |
 
 ## 📖 Kapcsolódó források
 
-- [AZD alapok](azd-basics.md)
-- [4. fejezet: Infrastruktúra kód formájában](../chapter-04-infrastructure/README.md)
+- [AZD Alapok](azd-basics.md)
+- [4. fejezet: Infrastruktúra kódként](../chapter-04-infrastructure/README.md)
 - [Konfiguráció & Hitelesítés](../chapter-03-configuration/authsecurity.md)
-- [Parancs gyorslista](../../resources/cheat-sheet.md)
+- [Parancs Gyorsmutató](../../resources/cheat-sheet.md)
 
 ---
 

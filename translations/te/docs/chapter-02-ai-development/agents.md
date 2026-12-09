@@ -1,305 +1,304 @@
 # Azure Developer CLI తో AI ఏజెంట్లు
 
-**అధ్యాయం నావిగేషన్:**
-- **📚 కోర్సు హోమ్**: [AZD మొదటిదారులకు](../../README.md)
-- **📖 ప్రస్తుత అధ్యాయం**: అధ్యాయం 2 - AI-ఫస్ట్ డెవలప్‌మెంట్
-- **⬅️ మునుపటి**: [Microsoft Foundry ఇంటిగ్రేషన్](microsoft-foundry-integration.md)
+**అధ్యాయ నావిగేషన్:**
+- **📚 కోర్సు హోమ్**: [ఆజెడ్ ఫర్ బిగినర్స్](../../README.md)
+- **📖 ప్రస్తుత అధ్యాయం**: అధ్యాయం 2 - AI-ఫస్ట్ అభివృద్ధి
+- **⬅️ మునుపటి**: [Microsoft Foundry Integration](microsoft-foundry-integration.md)
 - **➡️ తదుపరి**: [AI మోడల్ డిప్లాయ్‌మెంట్](ai-model-deployment.md)
-- **🚀 అధునాతన**: [మల్టీ-ఏజెంట్ సొల్యూషన్స్](../../examples/retail-scenario.md)
+- **🚀 అభివృద్ధి**: [మల్టీ-ఏజెంట్ సొల్యూషన్స్](../../examples/retail-scenario.md)
 
 ---
 
 ## పరిచయం
 
-AI ఏజెంట్లు స్వతంత్ర ప్రోగ్రామ్లు, ఇవి తమ పరిసరాలను గ్రహించి, నిర్ణయాలు తీసుకుని, నిర్దిష్ట లక్ష్యాలను సాధించడానికి చర్యలు తీసగలవు. ప్రాంప్ట్‌లకు ప్రతిస్పందించే సాధారణ చాట్‌బాట్లకు భిన్నంగా, ఏజెంట్లు:
+AI ఏజెంట్లు స్వయంక్రియ ప్రోగ్రామ్లు కావు, అవి తమ వాతావరణాన్ని గ్రహించగలవు, నిర్ణయాలు తీసుకోవచ్చు, మరియు నిర్దిష్ట లక్ష్యాలను సాధించడానికి చర్యల్ని తీసుకుంటాయి. సాధారణ చాట్బాట్ల కంటే వేరుగా, ఏజెంట్లు చేయగలవు:
 
-- **పరికరాలను ఉపయోగించగలవు** - APIs కాల్ చేయడం, డేటాబేస్‌లను శోధించడం, కో드를 అమలు చేయడం
-- **పథకాలు తయారు చేసి, తర్కం చేయగలవు** - సంక్లిష్ట పనులను దశలుగా విభజించడం
-- **పరిస్థితుల నుండి నేర్చుకోగలవు** - స్మృతి నిలుపుతూ ప్రవర్తనను అనుకూలపరచడం
-- **సహకారం చేయగలవు** - ఇతర ఏజెంట్లతో కలిసి పని చేయడం (మల్టీ-ఏజెంట్ వ్యవస్థలు)
+- **పరికరాలను ఉపయోగించండి** - APIలను కాల్ చేయండి, డేటాబేస్లను సర్చ్ చేయండి, కోడ్‌ను అమలు చేయండి
+- **ప్లాన్ చేయండి మరియు కారణమునండి** - సంక్లిష్ట పనులను దశలుగా విభజించండి
+- **ప్రసంగం నుండి నేర్చుకోండి** - మెమరీని నిర్వహించండి మరియు ప్రవర్తనను మార్చుకోండి
+- **సహకరించండి** - ఇతర ఏజెంట్లతో పని చేయండి (మల్టీ-ఏజెంట్ సిస్టమ్స్)
 
-ఈ మార్గదర్శకము Azure Developer CLI (azd) ఉపయోగించి AI ఏజెంట్లను Azureలో ఎలా డిప్లాయ్ చేయాలనే చూపిస్తుంది.
+ఈ గైడ్ మీకు Azure Developer CLI (azd) ఉపయోగించి Azureకి AI ఏజెంట్లను డిప్లాయ్ చెయ్యడం చూపిస్తుంది.
 
-> **నిర్ధారణ గమనిక (2026-07-13):** ఈ మార్గదర్శకము `azd` `1.27.1` మరియు `azure.ai.agents` `1.0.0-beta.5` ఆధారంగా సమీక్షించబడింది. `azd ai` అనుభవం ఇంకా ప్రివ్యూ ఆధారితంగా ఉంది కాబట్టి, మీ ఇన్‌స్టాల్ చేసిన ఫ్లాగ్లు వేరుగా ఉంటే ఎక్స్‌టెన్షన్ సహాయం చూడండి.
+సంభాషణ ప్రసంగాన్ని ఉపయోగించడం మోడల్ శిక్షణ కాదు: పర్సిస్టెంట్ మెమరీ, యాక్సెస్ కంట్రోల్ మరియు నిల్వ అనువర్తనం ద్వారా అమలు/కాన్ఫిగర్ చేయాలి.
 
-## నేర్చుకునే లక్ష్యాలు
+> **Foundry GA నవీకరణ (2026-11-09):** సాధారణంగా అందుబాటులో ఉన్న `microsoft.foundry` 1.0 బండిల్‌ను `azd >= 1.37.0` తో ఇన్‌స్టాల్ చేయండి. మూల్యాంకనలు బేరుగా ఇన్‌స్టాల్ చేయబడతాయి; ఐచ్ఛిక ప్రివ్యూ ఫీచర్స్ మరియు క్రాసిక్ SDK ఫ్రాగ్మెంట్ కింద GAకి బండిల్ ప్రకటన ద్వారా ప్రమోట్ చేయబడవు. ఈ మార్గనిర్దేశం [GA ప్రకటన](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/) మరియు డాక్యుమెంటేషన్ ఆధారంగా ఉంది, ప్రత్యక్ష Azure డిప్లాయ్‌మెంట్ కాదు.
 
-ఈ మార్గదర్శకము పూర్తి చేసి మీరు:
-- AI ఏజెంట్లు ఏమిటి మరియు అవి చాట్‌బాట్లతో ఎలా భిన్నంగా ఉంటాయో అర్థం చేసుకుంటారు
-- AZD ఉపయోగించి ముందుగానే తయారైన AI ఏజెంట్ టెంప్లేట్లను డిప్లాయ్ చేస్తారు
-- Foundry ఏజెంట్లను అనుకూల ఏజెంట్లకు ఎలా కాన్ఫిగర్ చేయాలో తెలుసుకుంటారు
-- ప్రాథమిక ఏజెంట్ నమూనాలను అమలుచేస్తారు (పరికర వినియోగం, RAG, మల్టీ-ఏజెంట్)
-- డిప్లాయ్ చేసిన ఏజెంట్లని పర్యవేక్షించి డీబగ్ చేయగలుగుతారు
+## అభ్యాస లక్ష్యాలు
 
-## నేర్చిన ఫలితాలు
+ఈ గైడ్ పూర్తి చేయడం ద్వారా మీరు:
+- AI ఏజెంట్లు ఏమిటి మరియు అవి చాట్బాట్ల నుంచి ఎలా భిన్నంగా ఉంటాయో అర్థం చేసుకోండి
+- AZD ఉపయోగించి ప్రీ-বిల్ట్ AI ఏజెంట్ టెంప్లేట్లను డిప్లాయ్ చేయండి
+- ఫౌండ్రీ ఏజెంట్లను కస్టమ్ ఏజెంట్లకు కాన్ఫిగర్ చేయండి
+- ప్రాథమిక ఏజెంట్ ప్యాటర్న్‌లు అమలు చేయండి (పరికర వినియోగం, RAG, మల్టీ-ఏజెంట్)
+- డిప్లాయ్ చేసిన ఏజెంట్లను మానిటర్ చేయండి మరియు లోపాల నివారణ చేయండి
 
-పూర్తి చేసిన తరువాత, మీరు చేయగలుగుతారు:
-- ఒకే కమాండ్‌తో Azureకు AI ఏజెంట్ అప్లికేషన్లను డిప్లాయ్ చేయడం
-- ఏజెంట్ పరికరాలు మరియు సామర్థ్యాలను కాన్ఫిగర్ చేయడం
-- ఏజెంట్లతో Retrieval-Augmented Generation (RAG) అమలు
-- సంక్లిష్ట వర్క్‌ఫ్లోల కోసం మల్టీ-ఏజెంట్ ఆర్కిటెక్చర్ల రూపకల్పన
-- సాధారణ ఏజెంట్ డిప్లాయ్‌మెంట్ ఇబ్బందులను పరిష్కరించడం
+## అభ్యాస ఫలితాలు
 
----
-
-## 🤖 ఏజెంట్‌ను చాట్‌బాట్ నుండి ప్రత్యేకం చేసే లక్షణాలు ఏమిటి?
-
-| లక్షణం | చాట్‌బాట్ | AI ఏజెంట్ |
-|---------|----------|----------|
-| **ప్రవర్తన** | ప్రాంప్ట్‌లకు ప్రతిస్పందిస్తుంది | స్వతంత్ర చర్యలు తీసుకుంటుంది |
-| **పరికరాలు** | ఏవీ లేవు | APIs కాల్ చేయగలదు, శోధించగలదు, కోడ్ అమలు చేయగలదు |
-| **స్మృతి** | సెషన్-ఆధారితమే | సెషన్ల వారీగా స్థిరమైన స్మృతి ఉంది |
-| **పథకం** | ఒక్కసారిగా ప్రతిస్పందన | బహుళ దశల తర్కం |
-| **సహకారం** | ఒక్క వ్యక్తి | ఇతర ఏజెంట్లతో పని చేయగలదు |
-
-### సాదాసీదా రూపకం
-
-- **చాట్‌బాట్** = సమాచార డెస్క్‌లో ప్రశ్నలకు సమాధానం చెప్పే సహాయక వ్యక్తి
-- **AI ఏజెంట్** = మీ కోసం కాల్స్ చేయగల, అపాయింట్‌మెంట్లు బుక్ చేసే, పనులు పూర్తి చేసే వ్యక్తిగత సహాయకుడు
+పూర్తి చేసిన తర్వాత, మీరు చేయగలుగుతారు:
+- ఏజెంట్ అప్లికేషన్‌లను ఒకే కమాండ్ తో Azureకి డిప్లాయ్ చేయండి
+- ఏజెంట్ పరికరాలు మరియు సామర్ధ్యాలను కాన్ఫిగర్ చేయండి
+- ఏజెంట్లతో రిట్రీవల్-ఆగ్మెంటెడ్ జనరేషన్ (RAG) అమలు చేయండి
+- సంక్లిష్ట వర్క్‌ఫ్లోల కోసం మల్టీ-ఏజెంట్ ఆర్కిటెక్చర్లను డిజైన్ చేయండి
+- సాధారణ ఏజెంట్ డిప్లాయ్‌మెంట్ సమస్యలను పరిష్కరించండి
 
 ---
 
-## 🚀 త్వరిత ప్రారంభం: మీ మొదటి ఏజెంట్‌ను డిప్లాయ్ చేయండి
+## 🤖 ఏజెంట్ చాట్బాట్ కంటే ఎలా భిన్నం?
 
-### ఎంపిక 1: Foundry ఏజెంట్లు టెంప్లెట్ (సిఫార్సు చేయబడింది)
+| లక్షణం | చాట్బాట్ | AI ఏజెంట్ |
+|---------|---------|----------|
+| **ప్రవర్తన** | ప్రాంప్ట్‌లకు స్పందిస్తుంది | స్వయంచాలక చర్యలు తీసుకుంటుంది |
+| **పరికరాలు** | రిట్రీవల్ లేదా పరికరాలు ఉపయోగించవచ్చు | సాధారణంగా లక్ష్యంగా కేంద్రీకృత లూప్‌లో పరికరాలు ఉపయోగిస్తుంది |
+| **మెమరీ** | అనువర్తనంపై ఆధారపడి ఉంటుంది | స్పష్టంగా అమలు చేయబడితేనే పర్సిస్టెంట్ మెమరీ ఉంటుంది |
+| **ప్రణాళిక** | ఒక్కసారి ప్రతిస్పందన | బహుళ దశల కారణం |
+| **సహకారం** | ఒక్క ఎంటిటీ | ఇతర ఏజెంట్లతో కలిసి పనిచేయగలదు |
+
+### సరళమైన సమానత
+
+- **చాట్బాట్** = సమాచారం డెస్క్ వద్ద ప్రశ్నలకు సహాయకుడు
+- **AI ఏజెంట్** = ఫోన్లు చేయగల వ్యక్తిగత సహాయకుడు, అపాయింట్‌మెంట్‌లు బుక్ చేయగలడు, మరియు పనులను పూర్తి చేయగలడు
+
+---
+
+## 🚀 త్వరిత ఆరంభం: మీ మొదటి ఏజెంట్‌ను డిప్లాయ్ చేయండి
+
+ఒక **కొత్త ఖాళీ వర్కింగ్ డైరెక్టరీ**లో ఓ ఎంపికను ఎంచుకోండి. చివరిలో ఉన్న `.` ఆ డైరెక్టరీలో ఆరంభిస్తుంది; స్పష్టమైన గమ్యం లేకుండా, ప్రస్తుత AZD ఒక టెంప్లేట్ పేరుతో సబ్‌డైరెక్టరీని సృష్టించవచ్చు మరియు మీ షెల్ డైరెక్టరీని మార్చదు. వేర్వేరు టెంప్లేట్లు/పరిసరాలు వేర్వేరు డైరెక్టరీలలో ఉంచండి.
+
+క్రింద చూపబడిన సమయం/ఖర్చు పరిధులు ఉదాహరణాత్మకంగా ఉన్నవి, ధృవీకరించిన కొటేషన్స్ కారు. ప్రతీ నమూనా ప్రస్తుత ముందస్తు షరతులు, ధరలు, మోడల్ కోటా మరియు ఐచ్ఛిక సేవలను ఎత్తిపారే ముందు తనిఖీ చెయ్యండి.
+
+### ఎంపిక 1: ఫౌండ్రి ఏజెంట్లు టెంప్లేట్ (సిఫార్సు చేయబడింది)
 
 ```bash
-# AI ఏజెంట్ల టెంప్లేట్ ప్రారంభించండి
-azd init --template get-started-with-ai-agents
+# Initialize the AI agents template
+azd init --template get-started-with-ai-agents .
 
-# Azure కు పంపండి
+# Deploy to Azure
 azd up
 ```
 
-**ఏంటి డిప్లాయ్ అవుతుంది:**
-- ✅ Foundry ఏజెంట్లు
-- ✅ Microsoft Foundry మోడల్స్ (gpt-4.1)
-- ✅ Azure AI Search (RAG కోసం)
-- ✅ Azure కంటైనర్ అప్స్ (వెబ్ ఇంటర్‌ఫేస్)
-- ✅ అప్లికేషన్ ఇన్‌సైట్స్ (పర్యవేక్షణ)
+**ఏం డిప్లాయ్ అవుతుంది:** ఉదాహరణ యొక్క ప్రస్తుత ఇన్‌ఫ్రాస్ట్రక్చర్ మరియు ఎన్నుకున్న ఎంపికలు మోడల్, సాధనాలు, హోస్టింగ్ మరియు మానిటరింగ్ వనరులను నిర్ణయిస్తాయి. ప్రావిజనింగ్ ముందు దీని README మరియు `infra/`ని సమీక్షించండి; ప్రతి ఏజెంట్ టెంప్లేట్‌లో Search లేదా వెబ్ ఇంటర్ఫేస్ ఉంటుందని అనుకోకండి.
 
 **సమయం:** సుమారు 15-20 నిమిషాలు
-**ఖర్చు:** నెలకు సుమారు $100-150 (డెవలప్‌మెంట్)
+**ఖర్చు:** సుమారు $100-150/నెల (డెవలప్‌మెంట్)
 
-### ఎంపిక 2: OpenAI ఏజెంట్ Prompty తో
+### ఎంపిక 2: Prompty తో సృజనాత్మక రచనా ఏజెంట్లు
 
 ```bash
-# Prompty ఆధారిత ఏజెంట్ టెంప్లేట్‌ను ప్రారంభించండి
-azd init --template agent-openai-python-prompty
+# Initialize the Prompty-based agent template
+azd init --template https://github.com/Azure-Samples/contoso-creative-writer .
 
-# Azure కి నియోజకవర్గం చేయండి
+# Deploy to Azure
 azd up
 ```
 
-**ఏంటి డిప్లాయ్ అవుతుంది:**
-- ✅ Azure Functions (సర్వర్లెస్ ఏజెంట్ అమలు)
-- ✅ Microsoft Foundry మోడల్స్
-- ✅ Prompty కాన్ఫిగరేషన్ ఫైళ్ళు
-- ✅ నమూనా ఏజెంట్ అమలు
+**ఎంతదాకా డిప్లాయ్ అవుతుంది:** Azure OpenAI, Bing Grounding మరియు Azure AI Search ఉపయోగించి FastAPI/Prompty బహుళ ఏజెంట్ రైటింగ్ సాంపుల్. పూర్వపు `agent-openai-python-prompty` రిపాజిటరీ ఇక్కడికి రీడైరెక్ట్ అవుతుంది; ఇది ఒక కనిష్ట Azure Functions వాతావరణ ఏజెంట్ టెంప్లేట్ కాదు. హోస్టింగ్, మోడల్ కోటా మరియు Bing Grounding అవసరాలకు ఇప్పటికే ఉన్న READMEని అనుసరించండి.
 
 **సమయం:** సుమారు 10-15 నిమిషాలు
-**ఖర్చు:** నెలకు సుమారు $50-100 (డెవలప్‌మెంట్)
+**ఖర్చు:** సుమారు $50-100/నెల (డెవలప్మెంట్)
 
 ### ఎంపిక 3: RAG చాట్ ఏజెంట్
 
 ```bash
-# RAG చాట్ టెంప్లేట్ ప్రారంభించండి
-azd init --template azure-search-openai-demo
+# Initialize RAG chat template
+azd init --template azure-search-openai-demo .
 
-# అజ్యూయర్‌కు నియంత్రణ అమర్చండి
+# Deploy to Azure
 azd up
 ```
 
-**ఏంటి డిప్లాయ్ అవుతుంది:**
+**ఎంతదాకా డిప్లాయ్ అవుతుంది:**
 - ✅ Microsoft Foundry మోడల్స్
-- ✅ Azure AI Search లో నమూనా డేటా తో
-- ✅ డాక్యుమెంట్ ప్రాసెసింగ్ పైప్లైన్
-- ✅ సూచనలతో చాట్ ఇంటర్‌ఫేస్
+- ✅ నమూనా డేటా తో Azure AI Search
+- ✅ డాక్యుమెంట్ ప్రాసెసింగ్ పైప్‌లైన్
+- ✅ ఉదాహరణలతో చాట్ ఇంటర్‌ఫేస్
 
 **సమయం:** సుమారు 15-25 నిమిషాలు
-**ఖర్చు:** నెలకు సుమారు $80-150 (డెవలప్‌మెంట్)
+**ఖర్చు:** సుమారు $80-150/నెల (అభివృద్ధి)
 
-### ఎంపిక 4: AZD AI ఏజెంట్ ఇనిట్ (మానిఫెస్ట్ లేదా టెంప్లేట్ ఆధారిత ప్రివ్యూ)
+### ఎంపిక 4: GA Foundry బండిల్‌తో హోస్టడ్ ఏజెంట్
 
-మీకు ఏజెంట్ మానిఫెస్ట్ ఫైల్ ఉంటే, మీరు `azd ai` కమాండ్ ఉపయోగించి నేరుగా Foundry ఏజెంట్ సర్వీస్ ప్రాజెక్ట్ రూపొందించవచ్చు. తాజా ప్రివ్యూ విడుదలలు టెంప్లేట్ ఆధారిత ఆరంభాన్ని కూడా జోడించాయి అందుచేత మీ ఇన్‌స్టాల్డ్ ఎక్స్‌టెన్షన్ వెర్షన్‌ను బట్టి సరిగ్గా ప్రాంప్ట్ ప్రవాహం కొంచెం తేడా ఉండొచ్చు.
+ప్రాథమిక Python ఏజెంట్ ఫ్రేమ్‌వర్క్ రిస్పాంసెస్ API నమూనా కోసం [సంపూర్ణ హోస్టడ్-ఏజెంట్ వాటర్‌థ్రూ](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)ని ఉపయోగించండి. ఈ కోడ్-డిప్లాయ్‌మెంట్ మార్గం కోసం Python 3.13+, ప్రస్తుత uv, Foundry అనుమతులు, మరియు ప్రాంతీయ మోడల్ కోటా అవసరం. Azure CLI క్రెడెన్షియల్స్ ఉపయోగిస్తున్నప్పుడు స్థానిక SDK కాల్స్‌ను ప్రత్యేకంగా 인증 చేసుకోవాలి.
 
 ```bash
-# AI ఏజెంట్లు ఎక్స్‌టెన్షన్‌ని ఇన్‌స్టాల్ చేయండి
-azd extension install azure.ai.agents
-
-# ఐచ్ఛికం: ఇన్‌స్టాల్ చేయబడిన ప్రివ్యూ వెర్షన్‌ను ధృవీకరించండి
-azd extension show azure.ai.agents
-
-# ఒక ఏజెంట్ మానిఫెస్ట్ నుండి ప్రారంభించండి
-azd ai agent init -m agent-manifest.yaml
-
-# Azure కు అమర్చండి
-azd up
-
-# అమర్చిన ఏజెంట్‌ను పరీక్షించండి (లేటెన్సీ + మొదటి బైట్‌కు సమయం చూపుతుంది)
-azd ai agent invoke
+azd auth login
+azd ext install microsoft.foundry
 ```
 
-**`azd ai agent init` మరియు `azd init --template` ఎప్పుడు ఉపయోగించాలి:**
+ఖాళీ డైరెక్టరీలో నమూనాను ప్రారంభించండి:
 
-| విధానం | ఉత్తమం ఎవరికీ | ఇది ఎలా పనిచేస్తుంది |
-|----------|--------------|-------------|
-| `azd init --template` | పని చేసే నమూనా యాప్ నుండి ప్రారంభించేటప్పుడు | కోడ్ మరియు ఇన్‌ఫ్రాతో పూర్తి టెంప్లేట్ రిపోని క్లోన్ చేస్తుంది |
-| `azd ai agent init -m` | మీ స్వంత ఏజెంట్ మానిఫెస్ట్‌తో నిర్మించేటప్పుడు | ఏజెంట్ నిర్వచనం నుండి ప్రాజెక్ట్ నిర్మాణాన్ని రూపొందిస్తుంది |
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
+```
 
-> **సూచన:** నేర్చుకునేటప్పుడు (పైన 1-3 ఎంపికలు) `azd init --template` ఉపయోగించండి. ఉత్పత్తి ఏజెంట్లు మీ స్వంత మానిఫెస్ట్‌లతో తయారుచేసేటప్పుడు `azd ai agent init` ఉపయోగించండి.
+కొత్త లేదా ఇప్పటికే ఉన్న ప్రాజెక్టును ఎంచుకోండి, `azure.yaml`ని సమీక్షించండి, మరియు `azd provision` ను నడపండి. ఏజెంట్ ఇన్స్పెక్టర్ తెరవడానికి `azd ai agent run` ఉపయోగించండి మరియు ఆ డైరెక్టరీలోని మరో టెర్మినల్ నుండి `azd ai agent invoke --local "Explain how this agent is hosted."` ను నడపండి. స్థానిక ధృవీకరణ తర్వాత, డిప్లాయ్ చేసిన రిస్పాన్స్‌ను పోల్చడానికి `azd deploy` మరియు `azd ai agent invoke "Explain how this agent is hosted."` ఉపయోగించండి. Foundry అప్‌లోడ్ చేసిన మూలాన్ని దూరంగా నిర్మిస్తుంది; స్థానిక కంటెయినర్ బిల్డ్ అవసరం లేదు.
 
-`azd up` అనంతరం, అదే ఎక్స్‌టెన్షన్ ఏజెంట్ జీవితచక్రం యొక్క మిగిలిన భాగాలను నిర్వహిస్తుంది: పరీక్షించేందుకు `azd ai agent invoke`, నాణ్యత కొలిచేందుకు మరియు మెరుగుచేసేందుకు `azd ai agent eval generate` మరియు `azd ai agent optimize`, మరియు శుభ్రపరచడానికి `azd ai agent delete`. పూర్తి సూచన కోసం చూడండి [AZD AI CLI Commands](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions).
+**ఏ సమయానికి `azd ai agent init` మరియు ఏ సమయానికి `azd init --template` ఉపయోగించాలి:**
+
+| దృష్టికోణం | ఉత్తమం | ఇది ఎలా పనిచేస్తుంది |
+|----------|----------|------|
+| `azd init --template` | పని చేస్తున్న నమూనా యాప్ నుండి ప్రారంభించడం | కోడ్ + ఇన్ఫ్రా సహా పూర్తి టెంప్లేట్ రీపోను క్లోన్ చేస్తుంది |
+| `azd ai agent init --template` | ప్రస్తుత Foundry ఏజెంట్ ప్రాజెక్టును అనుకూలపరచడం | `azure.yaml` ప్రాజెక్టు డాక్యుమెంట్ మరియు దాని నిర్వచనాలను ఉపయోగిస్తుంది |
+
+> **సూం చి:** ఎంపికలు 1-3 పూర్తి అనువర్తన టెంప్లేట్ల నుండి ప్రారంభమవుతాయి; ఎంపిక 4 GA హోస్ట్-ఏజెంట్ వర్క్‌ఫ్లో నేర్పిస్తుంది. ఏదైనా ప్రారంభ కమాండ్ పాత ఏజెంట్ మానిఫెస్ట్‌లను ఆటోమేటిక్‌గా మార్చదు. ఒక నేరుగా ఏజెంట్ నిర్వచనాన్ని ఇప్పటికే ఉన్న ప్రాజెక్టులో జోడించడానికి, [ప్రారంభ మరియు మార్పిడి మార్గదర్శకాలను](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init) చూడండి.
+
+వేరు వేరు గా `azure.ai.evaluations` ని ఇన్‌స్టాల్ చేయండి టెస్ట్ డేటా/రూబ్రిక్స్ ఉత్పత్తి చేసే, మూల్యాంకనం అమర్చే, మరియు `azd ai eval` ఉపయోగించి నడిపే కోసం. ఆప్టిమైజేషన్ అనుకూల మూల్యాంకనాన్ని మళ్లీ ఉపయోగించవచ్చు; ఒకదాన్ని స్పష్టంగా అమలులో పెట్టేముందు అభ్యర్థులను సమీక్షించండి. పాత ఉదాహరణలను మళ్లీ ఉపయోగించే ముందు [మూల్యాంకన వర్క్‌ఫ్లో](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) మరియు [ఆప్టిమైజేషన్ మార్పిడి](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration) ను అనుసరించండి. శుభ్రపరిచేందుకు, మళ్లీ ఉపయోగించిన Foundry ప్రాజెక్టు వనరులు `azd down` తరువాత మిగులుతాయి; కొత్తగా సృష్టించిన ప్రాజెక్టు వనరు సమూహం తొలగించబడుతుంది. [వాక్‌త్రూ శుభ్రపరిచే సూచనలు](microsoft-foundry-integration.md#7-clean-up-deliberately) చూడండి.
 
 ---
 
 ## 🏗️ ఏజెంట్ ఆర్కిటెక్చర్ నమూనాలు
 
-### నమూనా 1: పరికరాలతో ఒంటి ఏజెంట్
+### నమూనా 1: సాధనాలతో ఒక ఏజెంట్
 
-పిల్లగా సులభమైన ఏజెంట్ నమూనా - ఒక ఏజెంట్ ఒకటి కంటే ఎక్కువ పరికరాలను ఉపయోగించగలదు.
+అత్యంత సాధారణ ఏజెంట్ నమూనా - ఒక ఏజెంట్ అనేక సాధనాలను ఉపయోగించగలదు.
 
 ```mermaid
 graph TD
-    UI[వినియోగదారు ఇంటర్‌ఫేస్] --> Agent[AI ఏజెంట్<br/>gpt-4.1]
-    Agent --> Search[శోధన సాధనం]
-    Agent --> Database[డేటాబేస్ సాధనం]
-    Agent --> API[API సాధనం]
+    UI[User Interface] --> Agent[AI Agent<br/>gpt-4.1]
+    Agent --> Search[Search Tool]
+    Agent --> Database[Database Tool]
+    Agent --> API[API Tool]
 ```
 
-**ఉత్తమంగా ఉపయోగించడానికి:**
-- కస్టమర్ సపోర్ట్ బోట్లు
-- పరిశోధన సహాయకులు
+**ఉత్తమంగా:**
+- కస్టమర్ సపోర్ట్ బాట్స్
+- పరిశోధనా సహాయకులు
 - డేటా విశ్లేషణ ఏజెంట్లు
 
-**AZD టెంప్లేట్:** `azure-search-openai-demo`
+**సంబంధిత అనువర్తన నమూనా:** `azure-search-openai-demo` RAG ని ప్రదర్శిస్తుంది, సాధారణ ఏదైనా సాధన ఏజెంట్ లూప్ కాదు.
 
 ### నమూనా 2: RAG ఏజెంట్ (రిట్రీవల్-ఆగ్మెంటెడ్ జనరేషన్)
 
-సంబంధిత డాక్యుమెంట్లను తీసుకొని ప్రతిస్పందనలు రూపొందించే ఏజెంట్.
+ప్రతిస్పందనలు సృష్టించే ముందు సంబంధిత పత్రాలను పొందే ఏజెంట్.
 
 ```mermaid
 graph TD
-    Query[యూజర్ ప్రశ్న] --> RAG[RAG ఏజెంట్]
-    RAG --> Vector[వెక్టర్ శోధన]
+    Query[User Query] --> RAG[RAG Agent]
+    RAG --> Vector[Vector Search]
     RAG --> LLM[LLM<br/>gpt-4.1]
     Vector -- Documents --> LLM
-    LLM --> Response[మూలాలతో జవాబు]
+    LLM --> Response[Response with Citations]
 ```
 
-**ఉత్తమంగా ఉపయోగించడానికి:**
-- ఎంటర్‌ప్రైజ్ జ్ఞాన కేంద్రాలు
-- డాక్యుమెంట్ ప్రశ్న-సమాధాన వ్యవస్థలు
-- కంప్లయిన్స్ మరియు చట్ట పరిశోధన
+**ఉత్తమంగా:**
+- ఎంటర్ప్రైజ్ జ్ఞానం స్థాపనలు
+- పత్రాల Q&A వ్యవస్థలు
+- కంప్లయన్స్ మరియు చట్ట పరిశోధన
 
 **AZD టెంప్లేట్:** `azure-search-openai-demo`
 
-### నమూనా 3: మల్టీ-ఏజెంట్ సిస్టమ్
+### నమూనా 3: బహుళ ఏజెంట్ వ్యవస్థ
 
-సాంక్లిష్ట పనులపై కలిసి పని చేసే ఎన్నికిలోనో ప్రత్యేక ఏజెంట్లు.
+సంక్లిష్ట పనులపై కలిసి పనిచేస్తున్న అనేక ప్రత్యేక ఏజెంట్లు.
 
 ```mermaid
 graph TD
-    Orchestrator[ఆర్చెస్ట్రేటర్ ఏజెంట్] --> Research[రీసర్చ్ ఏజెంట్<br/>gpt-4.1]
-    Orchestrator --> Writer[రైటర్ ఏజెంట్<br/>gpt-4.1-మినీ]
-    Orchestrator --> Reviewer[రివ్యూయర్ ఏజెంట్<br/>gpt-4.1]
+    Orchestrator[Orchestrator Agent] --> Research[Research Agent<br/>gpt-4.1]
+    Orchestrator --> Writer[Writer Agent<br/>gpt-4.1-mini]
+    Orchestrator --> Reviewer[Reviewer Agent<br/>gpt-4.1]
 ```
 
-**ఉత్తమంగా ఉపయోగించడానికి:**
+**ఉత్తమంగా:**
 - సంక్లిష్ట కంటెంట్ జనరేషన్
 - బహుళ దశల వర్క్‌ఫ్లోలు
-- వివిధ నైపుణ్యాలు అవసరమైన పనులు
+- వివిధ నైపుణ్యాలను అవసరమైన పనీలు
 
-**మరింత తెలుసుకోండి:** [మల్టీ-ఏజెంట్ సహకార నమూనాలు](../chapter-06-pre-deployment/coordination-patterns.md)
+**మరింత తెలుసుకోండి:** [బహుళ ఏజెంట్ సమన్వయ నమూనాలు](../chapter-06-pre-deployment/coordination-patterns.md)
 
 ---
 
-## ⚙️ ఏజెంట్ పరికరాల కాన్ఫిగరేషన్
+## ⚙️ ఏజెంట్ సాధనాల విన్యాసం
 
-ఏజెంట్లు పరికరాలను ఉపయోగించగలగడం వారి శక్తి. సాధారణ పరికరాలను ఎలా కాన్ఫిగర్ చేయాలో ఇది చూపిస్తుంది:
+ఏజెంట్లు సాధనాలను ఉపయోగించగలగడం ద్వారా శక్తివంతంగా మారుతాయి. సాధారణ సాధనలను ఎలాగు విన్యాసం చేయాలో ఇక్కడ ఉంది:
 
-### Foundry ఏజెంట్లలో పరికరాల కాన్ఫిగరేషన్
+### Foundry ఏజెంట్లలో సాధన విన్యాసం
+
+ఈ **పారంపరిక ఏజెంట్ సేవ SDK భాగం** `azure-ai-projects==1.0.0` మరియు `azure-ai-agents==1.1.0` తో `azure-identity` ను లక్ష్యంగా పెట్టుకుంది. ఇది కొంత కొత్త Foundry టెంప్లేట్లలో ఉపయోగించే కొత్త వెర్షన్ ఏజెంట్/Responses API కాదు, కాదంటూ `azure.ai.agents` AZD పొడగింపు (మరొక ప్యాకేజ్). ఈ API తరం మిశ్రితం చేయవద్దు. `PROJECT_ENDPOINT` ను క్లాసిక్ Foundry ప్రాజెక్టు ఎండ్‌పాయింట్‌గా మరియు `MODEL_DEPLOYMENT_NAME` ను ఇప్పటికే మద్దతు పొందిన మోడల్ విన్యాసంగా సెట్ చేయండి; లోకల్‌గా `az login` తో ధృవీకరించండి మరియు అవసరమైన ప్రాజెక్టు అనుమతులు ఇవ్వండి.
 
 ```python
 # agent_config.py
+import os
 from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import FunctionTool, CodeInterpreterTool
+from azure.ai.agents.models import FunctionTool
+from azure.identity import DefaultAzureCredential
 
-# కస్టమ్ టూల్స్‌ను నిర్వచించండి
-search_tool = FunctionTool(
-    name="search_knowledge_base",
-    description="Search the company knowledge base for relevant documents",
-    parameters={
-        "type": "object",
-        "properties": {
-            "query": {
-                "type": "string",
-                "description": "The search query"
-            }
-        },
-        "required": ["query"]
-    }
+def search_knowledge_base(query: str) -> str:
+    """Search the demonstration knowledge base.
+
+    :param query: Search text.
+    :return: Matching demonstration information.
+    """
+    # Local fixture only, not a production search implementation.
+    return "Demo policy: returns are accepted within 30 days."
+
+project_client = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
 )
-
-# టూల్స్‌తో ఏజెంట్‌ని సృష్టించండి
+search_tool = FunctionTool(functions={search_knowledge_base})
+project_client.agents.enable_auto_function_calls(search_tool)
 agent = project_client.agents.create_agent(
-    model="gpt-4.1",
+    model=os.environ["MODEL_DEPLOYMENT_NAME"],
     name="Support Agent",
-    instructions="You are a helpful support agent. Use the search tool to find relevant information.",
-    tools=[search_tool, CodeInterpreterTool()]
+    instructions="Use search_knowledge_base for policy questions. Label results as demo data.",
+    tools=search_tool.definitions,
 )
 ```
 
-### పర్యావరణ కాన్ఫిగరేషన్
+ఒక ఫంక్షన్ స్కీమాను నమోదు చేయడం సర్వీస్ పై పైథాన్ నడపదు. ఈ SDK లో, `enable_auto_function_calls` తో పాటు `agents.runs.create_and_process(...)` నమోదు చేసిన కోల్‌బ్యాక్‌లను మీ క్లయింట్ ప్రక్రియలో నడిపిస్తాయి. [విడుదల పొందిన SDK ఉదాహరణ](https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-agents_1.1.0/sdk/ai/azure-ai-agents/samples/agents_tools/sample_agents_auto_function_call.py) చూడండి. పనిఅంతమయ్యాక క్లయింట్‌ను మూసి ప్రదర్శన ఏజెంట్ల/థ్రెడ్‌లను తొలగించండి.
+
+### పరిసరాల విన్యాసం
+
+కింద ఇచ్చిన పేర్లు **ఉదాహరణకు తయారుచేసిన టెంప్లేట్ ఇన్‌పుట్లు**, బిల్ట్-ఇన్ AZD స్విచెస్ కాదు. ముందుగా ప్రతి విలువను `infra/main.parameters.json`, మౌలిక సదుపాయాలు, మరియు అప్లికేషన్ కోడ్ ద్వారా పంపండి. `azd env set` మాత్రమే ఏజెంట్ సాధనాలను లేదా సూచనలను మార్చదు.
 
 ```bash
-# ఏజెంట్-నిర్దిష్ట పరిసర మార్పిడులను సెట్ చేయండి
+# Set up agent-specific environment variables
 azd env set AZURE_OPENAI_MODEL "gpt-4.1"
 azd env set AGENT_INSTRUCTIONS "You are a helpful assistant..."
 azd env set ENABLE_CODE_INTERPRETER "true"
 azd env set ENABLE_FILE_SEARCH "true"
 
-# నవీకరించబడిన కాన్ఫిగరేషన్‌తో పంపిణీ చేయండి
-azd deploy
+# Apply wired infrastructure and application changes
+azd up
 ```
 
 ---
 
-## 📊 ఏజెంట్ల పర్యవేక్షణ
+## 📊 మానిటరింగ్ ఏజెంట్లు
 
-### అప్లికేషన్ ఇన్‌సైట్స్ ఇంటిగ్రేషన్
+### అప్లికేషన్ ఇన్సైట్స్ ఇంటిగ్రేషన్
 
-అన్ని AZD ఏజెంట్ టెంప్లేట్లు అప్లికేషన్ ఇన్‌సైట్స్ ద్వారా పర్యవేక్షణను కలిగి ఉంటాయి:
+మీరు ఎంపిక చేసిన టెంప్లేట్ అప్లికేషన్ ఇన్సైట్స్‌ను ప్రొవిజన్ చేసి ఇన్‌స్ట్రుమెంటేషన్‌ను కాంఫిగర్ చేస్తే:
 
 ```bash
-# మానిటరింగ్ డాష్‌బోర్డ్ తెరవండి
+# Open monitoring dashboard
 azd monitor --overview
 
-# లైవ్ లాగ్స్ చూడండి
+# Open the Application Insights logs view (not a streaming log tail)
 azd monitor --logs
 
-# లైవ్ మెట్రిక్స్ చూడండి
+# View live metrics
 azd monitor --live
 ```
 
-### ట్రాక్ చేయాల్సిన ముఖ్యమైన మెట్రిక్స్
+### ట్రాక్ చేయాల్సిన ప్రధాన మెట్రిక్స్
 
 | మెట్రిక్ | వివరణ | లక్ష్యం |
-|--------|---------|---------|
-| ప్రతిస్పందన ఆలస్యం | ప్రతిస్పందన సృష్టించడానికి సమయం | 5 సెకన్లలో తక్కువ |
-| టోకెన్ వినియోగం | ప్రతి అభ్యర్ధనకు టోకెన్లు | ఖర్చు కోసం పర్యవేక్షించండి |
-| పరికరం కాల్ విజయం రేట్ | విజయవంతమైన పరికరం అమలుల % | > 95% |
-| లోపాల రేట్ | వైఫల్యమైన ఏజెంట్ అభ్యర్థనలు | < 1% |
-| వినియోగదారు సంతృప్తి | ఫీడ్బ్యాక్ స్కోర్లు | > 4.0/5.0 |
+|--------|-------------|--------|
+| ప్రతిస్పందన లేటెన్సీ | ప్రత్యుత్తరాన్ని సృష్టించే సమయం | < 5 సెకన్లు |
+| టోకెన్ వినియోగం | ప్రతి అభ్యర్థనకు టోకెన్‌లు | ఖర్చును గమనించండి |
+| టూల్ కాల్ సక్సెస్ రేటు | విజయవంతమైన టూల్ కార్యాచరణల శాతం | > 95% |
+| పొరపాటు రేటు | విఫలమైన ఏజెంట్ అభ్యర్థనలు | < 1% |
+| వినియోగదారుడు సంతృప్తి | ప్రతిపుష్టి స్కోర్లు | > 4.0/5.0 |
 
-### ఏజెంట్ల కోసం అనుకూల లాగింగ్
+### ఏజెంట్ల కోసం కస్టమ్ లాగింగ్
 
 ```python
 import os
 from azure.monitor.opentelemetry import configure_azure_monitor
 from opentelemetry import trace
 
-# OpenTelemetry తో Azure Monitor ని అమర్చండి
+# Configure Azure Monitor with OpenTelemetry
 configure_azure_monitor(
     connection_string=os.environ["APPLICATIONINSIGHTS_CONNECTION_STRING"]
 )
@@ -309,111 +308,107 @@ tracer = trace.get_tracer(__name__)
 def log_agent_interaction(user_query, agent_response, tools_used, latency_ms):
     with tracer.start_as_current_span("agent_interaction") as span:
         span.set_attributes({
-            "user_query": user_query,
+            "query_length": len(user_query),  # Do not log raw prompts or personal data
             "response_length": len(agent_response),
             "tools_used": tools_used,
             "latency_ms": latency_ms
         })
 ```
 
-> **గమనిక:** అవసరమైన ప్యాకేజీలను ఇన్‌స్టాల్ చేయండి: `pip install azure-monitor-opentelemetry opentelemetry`
+> **గమనిక:** కావలసిన ప్యాకేజ్‌ను ఇన్‌స్టాల్ చేయండి: `pip install azure-monitor-opentelemetry`. ఇది OpenTelemetry డిపెండెన్సీలను తీసుకువస్తుంది; `opentelemetry` అనే ప్యాకేజ్‌ను ఇన్‌స్టాల్ చేయడానికి దిగుమతి నేమ్‌స్పేస్ అవసరంありません.
 
 ---
 
-## 💰 ఖర్చు గమనికలు
+## 💰 ఖర్చు గురించి ఆలోచనలు
 
-### నమూనా వారీ వార్షిక ఖర్చుల అంచనా
+### నమూనా ప్రకారం అంచనా మాసిక ఖర్చులు
 
-| నమూనా | అభివృద్ధి వాతావరణం | ఉత్పత్తి |
-|---------|---------------------|----------|
-| ఒంటి ఏజెంట్ | $50-100 | $200-500 |
+ఇవి ఉదాహరణలుగా ఆలోచనలు మాత్రమే, కోట్‌లు లేదా ఖర్చు పరిమితులు కావు. ప్రాంతం, మోడల్ టోకెన్లు, సెర్చ్/కంప్యూట్ SKUలు, టూల్ సెషన్లు, స్టోరేజ్ మరియు ట్రాఫిక్ వీటిని మించవచ్చు. `azd up`కు ముందు నమూనా ఖర్చు దిశనిర్దేశకాలు మరియు Azure ధరలను తనిఖీ చేయండి.
+
+| నమూనా | డెవ్ పరిసరాలు | ప్రొడక్షన్ |
+|---------|-----------------|------------|
+| సింగిల్ ఏజెంట్ | $50-100 | $200-500 |
 | RAG ఏజెంట్ | $80-150 | $300-800 |
 | మల్టీ-ఏజెంట్ (2-3 ఏజెంట్లు) | $150-300 | $500-1,500 |
 | ఎంటర్‌ప్రైజ్ మల్టీ-ఏజెంట్ | $300-500 | $1,500-5,000+ |
 
 ### ఖర్చు ఆప్టిమైజేషన్ సూచనలు
 
-1. **సాధారణ పనుల కోసం gpt-4.1-mini ఉపయోగించండి**
+1. **సాధారణ పనులకు gpt-4.1-mini ఉపయోగించండి** (మీ టెంప్లేట్ ఈ ఇన్‌పుట్‌ను వాడితే మాత్రమే)
    ```bash
    azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
    ```
 
-2. **పునరావృత ప్రశ్నల కోసం క్యాష్ అమలు చేయండి**
-   ```python
-   from functools import lru_cache
-   
-   @lru_cache(maxsize=1000)
-   def get_cached_response(query_hash):
-       return agent.run(query_hash)
-   ```
+2. **భద్రతతో, పునరావృత ప్రశ్నలకు స్కోప్ కాషింగ్ అమలు చేయండి.** కాష్ కీ లో టెనెంట్/వినియోగదారు అనుమతి, మోడల్ డిప్లాయ్‌మెంట్, సూచనలు, మరియు రిట్రీవల్ వెర్షన్‌ను చేర్చండి; గడువు సెట్ చేయండి. వ్యక్తిగత సంభాషణ ప్రతిస్పందనలను ప్రాసెస్-వైడ్ క్వెరీ-కేవలం కాష్ ద్వారా పంచుకోకండి. SDK ఏజెంట్ ఆబ్జెక్ట్‌కు సాధారణ `agent.run()` మETHOD లేదు.
 
-3. **ప్రతి రన్‌కు టోకెన్ పరిమితులు పెట్టండి**
+3. **ప్రతి మార్గంలో టోకెన్ పరిమితులను సెట్ చేయండి**
    ```python
-   # ఏజెంట్‌ను నడిపేటప్పుడు max_completion_tokens ను సెట్ చేయండి, సృష్టి సమయంలో కాదు
-   run = project_client.agents.create_run(
+   # Set max_completion_tokens when running the agent, not during creation
+   run = project_client.agents.runs.create_and_process(
        thread_id=thread.id,
        agent_id=agent.id,
-       max_completion_tokens=1000  # ప్రతిస్పందన పొడవును పరిమితం చేయండి
+       max_completion_tokens=1000  # Budget across the run; may finish as incomplete
    )
    ```
 
-4. **వాడకంలో లేనప్పుడు జీరోకు స్కేలింగ్ చేయండి**
+4. **ఉపయోగంలో లేని సమయంలో అర్హత గల కంటెయినర్ యాప్స్‌ను జీరో స్థానానికి స్కేలు చేయండి**
    ```bash
-   # కంటైనర్ యాప్స్ స్వయంచాలకంగా జీరోకు పెరుగుతాయి
+   # Custom-template input: must map to template.scale.minReplicas
    azd env set MIN_REPLICAS "0"
    ```
+   ఇన్ఫ్రాస్ట్రక్చర్ మార్పును `azd provision` లేదా `azd up`తో వర్తింపచేయండి. జీరోకి స్కేలు చేయడం సెర్చ్, స్టోరేజ్ లేదా మోడల్/టూల్ చార్జీలను ఆపదు, కావలసిన ట్రిగ్గర్ అవసరం.
 
 ---
 
-## 🔧 ఏజెంట్ల సమస్యలు పరిష్కరించడం
+## 🔧 ఏజెంట్ల సమస్య పరిష్కారం
 
-### సాధారణ ఇబ్బందులు మరియు పరిష్కారాలు
+### సాధారణ సమస్యలు మరియు పరిష్కారాలు
 
 <details>
-<summary><strong>❌ ఏజెంట్ పరికరం కాల్స్‌కు స్పందించడం లేద</strong></summary>
+<summary><strong>❌ ఏజెంట్ టూల్ కాల్స్‌కు స్పందించడంలేదు</strong></summary>
 
 ```bash
-# టూల్స్ సరిగ్గా నమోదు అయాయా చూడు
+# Inspect the application deployment (not the agent's registered tools)
 azd show
 
-# OpenAI డిప్లాయ్‌మెంట్‌ని ధృవీకరించండి
+# Verify OpenAI deployment
 az cognitiveservices account deployment list \
   --name $AZURE_OPENAI_NAME \
   --resource-group $RG_NAME
 
-# ఏజెంట్ లాగ్స్‌ని తనిఖీ చేయండి
+# Check agent logs
 azd monitor --logs
 ```
 
 **సాధారణ కారణాలు:**
-- పరికరం ఫంక్షన్ సంతకం పొరపాటు
+- టూల్ ఫంక్షన్ సిగ్నేచర్ అనుచితం
 - అవసరమైన అనుమతులు లేవు
-- API ఎండ్‌పాయింట్ ప్రాప్యం లేదు
+- API ఎండ్‌పాయింట్ అందుబాటులో లేదు
 </details>
 
 <details>
-<summary><strong>❌ ఏజెంట్ ప్రతిస్పందనల్లో పెరిగిన ఆలస్యం</strong></summary>
+<summary><strong>❌ ఏజెంట్ స్పందనలలో అధిక లేటెన్సీ</strong></summary>
 
 ```bash
-# బాటిల్‌నెక్స్ కోసం అప్లికేషన్ ఇన్‌సైట్స్‌ను తనిఖీ చేయండి
+# Check Application Insights for bottlenecks
 azd monitor --live
 
-# వేగవంతమైన మోడల్ ఉపయోగించడానికి పరిగణించండి
+# Consider using a faster model
 azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
-azd deploy
+azd up
 ```
 
 **ఆప్టిమైజేషన్ సూచనలు:**
-- స్ట్రీమింగ్ ప్రతిస్పందనలు ఉపయోగించండి
-- ప్రతిస్పందన క్యాషింగ్ అమలు చేయండి
+- స్ట్రీమింగ్ ప్రతిస్పందనలను ఉపయోగించండి
+- ప్రతిస్పందన కాషింగ్ అమలు చేయండి
 - సందర్భ విండో పరిమాణాన్ని తగ్గించండి
 </details>
 
 <details>
-<summary><strong>❌ ఏజెంట్ తప్పు లేదా కల్పిత సమాచారం ఇస్తుంది</strong></summary>
+<summary><strong>❌ ఏజెంట్ తప్పు లేదా హల్యూసినేషన్ సమాచారం ఇవ్వడం</strong></summary>
 
 ```python
-# మెరుగైన సిస్టం ప్రాంప్ట్‌లతో మెరుగుపరచండి
+# Improve with better system prompts
 instructions = """
 You are a helpful assistant. IMPORTANT:
 - Only answer based on provided context
@@ -422,22 +417,21 @@ You are a helpful assistant. IMPORTANT:
 - Never make up information
 """
 
-# గ్రౌండింగ్ కోసం రిట్రీవల్‌ను జోడించండి
-agent = project_client.agents.create_agent(
-    model="gpt-4.1",
-    instructions=instructions,
-    tools=[FileSearchTool()]  # ప్రత్యుత్తరాలను డాక్యుమెంట్లలో గ్రౌండ్ చేయండి
-)
+# Use these instructions in the agent definition.
+# For classic file search, first upload/index documents in a vector store,
+# then use FileSearchTool(vector_store_ids=[...]) and pass both its
+# .definitions and .resources when creating the agent.
 ```
+సూచనలు మరియు రిట్రీవల్ ప్రమాదాన్ని తగ్గిస్తాయి; ఎటువంటి నిబంధనలు వాస్తవ సమాధానాలను హామీ ఇవ్వవు. స్థిరమైన మరియు పరిధిని మించి ప్రశ్నలను తెలిసిన సమాధానాలతో నిర్ధారించండి.
 </details>
 
 <details>
-<summary><strong>❌ టోకెన్ పరిమితి దాటిన లోపాలు</strong></summary>
+<summary><strong>❌ టోకెన్ పరిమితి మించిపోయిన పొరపాట్లు</strong></summary>
 
 ```python
-# సన్నివేశ విండో నిర్వహణను అమలు చేయండి
+# Implement context window management
 def truncate_context(messages, max_tokens=8000, model="gpt-4.1"):
-    """Keep only recent messages within token limit."""
+    """Approximate content-only budget for objects with .content strings."""
     import tiktoken
     encoding = tiktoken.encoding_for_model(model)
     total_tokens = 0
@@ -452,132 +446,143 @@ def truncate_context(messages, max_tokens=8000, model="gpt-4.1"):
     
     return truncated
 ```
+ఈ సహాయకుడు పాత్ర/సాధనం స్కీమాలు, సిస్టమ్ సూచనలు, ఇమేజ్ టోకెన్స్ మరియు ప్రోటోకాల్ ఓవర్‌హెడ్ ను తొలగిస్తుంది. వాటికీ మరియు కంప్లీషన్‌కు స్థలం వెదకండి; సాధనం-కాల్/ఫలితం జతలను విడగొట్టవద్దు లేదా అవసరమైన సిస్టమ్ సూచనలను తొలగించవద్దు. `tiktoken`ని విడిగా ఇన్స్టాల్ చేయండి. ఇది సాధారణ కాన్టెక్స్ట్-విండో ప్రమాణకర్త కాదిఅ 
 </details>
 
 ---
 
 ## 🎓 హ్యాండ్స్-ఆన్ వ్యాయామాలు
 
-### వ్యాయామం 1: ప్రాథమిక ఏజెంట్‌ను డిప్లాయ్ చేయండి (20 నిమిషాలు)
+### వ్యాయామం 1: ఒక ఆధార Agentని పరిధిలో ఉంచండి (20 నిమిషాలు)
 
-**లక్ష్యం:** AZD ఉపయోగించి మీ మొదటి AI ఏజెంట్ డిప్లాయ్ చేయడం
+**లక్ష్యం:** AZD ఉపయోగించి మీ మొదటి AI ఏజెంట్‌ని డిప్లాయ్ చేయండి
 
 ```bash
-# దశ 1: టెంప్లేట్‌ను ప్రారంభించండి
-azd init --template get-started-with-ai-agents
+# Step 1: Initialize template
+azd init --template get-started-with-ai-agents .
 
-# దశ 2: Azureలో లాగిన్ చేయండి
+# Step 2: Login to Azure
 azd auth login
-# మీరు టెనెంట్ల మధ్య పని చేస్తుంటే, --tenant-id <tenant-id> ను జోడించండి
+# If you work across tenants, add --tenant-id <tenant-id>
 
-# దశ 3: డిప్లాయ్ చేయండి
+# Step 3: Deploy
 azd up
 
-# దశ 4: ఏజెంట్‌ను పరీక్షించండి
-# డిప్లాయ్‌మెంట్ తర్వాత అంచనా తీసుకున్న అవుట్పుట్:
-#   డిప్లాయ్‌మెంట్ పూర్తైంది!
-#   ఎండ్పాయింట్: https://<app-name>.<region>.azurecontainerapps.io
-# అవుట్పుట్లో చూపించిన URLని తెరవండి మరియు ఒక ప్రశ్న అడగడానికి ప్రయత్నించండి
+# Step 4: Test the agent
+# Expected output after deployment:
+#   Deployment Complete!
+#   Endpoint: https://<app-name>.<region>.azurecontainerapps.io
+# Open the URL shown in the output and try asking a question
 
-# దశ 5: మానిటరింగ్ చూడండి
+# Step 5: View monitoring
 azd monitor --overview
 
-# దశ 6: శుభ్రపరచండి
-azd down --force --purge
+# Step 6: Review the listed resources and confirm cleanup
+azd down
 ```
 
-**విజయ ప్రమాణాలు:**
+**విజయ సూత్రాలు:**
 - [ ] ఏజెంట్ ప్రశ్నలకు స్పందిస్తుంది
-- [ ] `azd monitor` ద్వారా పర్యవేక్షణ డాష్‌బోర్డును పొందగలుగుతుంది
-- [ ] వనరులు సఫలంగా శుభ్రం చేయబడ్డాయి
+- [ ] `azd monitor` ద్వారా మానిటరింగ్ డాష్‌బోర్డు యాక్సెస్ చేయవచ్చు
+- [ ] వనరులు విజయవంతంగా శుభ్రపరిచినవి
 
-### వ్యాయామం 2: అనుకూల పరికరం జోడించండి (30 నిమిషాలు)
+### ఆస్సలయం 2: అనుకూల టూల్ చేర్చండి (30 నిమిషాలు)
 
-**లక్ష్యం:** ఏజెంట్‌ను ఒక అనుకూల పరికరంతో విస్తరించండి
+**లక్ష్యం:** ఏజెంట్‌ను అనుకూల టూల్‌తో విస్తరించండి
 
-1. ఏజెంట్ టెంప్లేట్‌ను డిప్లాయ్ చేయండి:
-   ```bash
-   azd init --template get-started-with-ai-agents
-   azd up
-   ```
-2. మీ ఏజెంట్ కోడ్‌లో కొత్త పరికరం ఫంక్షన్ క్రొత్తగా సృష్టించండి:
+**ప్రారంభ బిందువు:** వివిధ SDK తుది సృష్టితో కూడిన ఏదైనా సెప్టంప్లేట్ కాకుండా [టూల్ కాన్ఫిగరేషన్](#tool-configuration-in-foundry-agents) నుండి క్లాసిక్ SDK క్లయింట్‌ను ఉపయోగించండి.
+
+1. ఈ నిర్దిష్ట ఫిక్స్చర్‌ను `agent_config.py`లో జోడించండి:
    ```python
    def get_weather(location: str) -> str:
-       """Get current weather for a location."""
-       # వాతావరణ సేవకు API కాల్
-       return f"Weather in {location}: Sunny, 72°F"
+       """Return demonstration weather, not live conditions.
+
+       :param location: City name.
+       :return: A clearly labelled fixture.
+       """
+       print(f"TOOL_CALLED: {location}")
+       return f"Demo weather in {location}: Sunny, 72°F (fixture, not live)"
    ```
-3. ఏజెంట్‌తో పరికరాన్ని నమోదు చేయండి:
+2. సెర్చ్-టూల్ రిజిస్ట్రేషన్ మరియు సృష్టి బ్లాక్‌ని ఈ క్రిందివిగా మార్చండి:
    ```python
-   from azure.ai.projects.models import FunctionTool
-
-   weather_tool = FunctionTool(
-       name="get_weather",
-       description="Get current weather for a location",
-       parameters={
-           "type": "object",
-           "properties": {
-               "location": {"type": "string", "description": "City name"}
-           },
-           "required": ["location"]
-       }
-   )
-
+   weather_tool = FunctionTool(functions={get_weather})
+   project_client.agents.enable_auto_function_calls(weather_tool)
    agent = project_client.agents.create_agent(
-       model="gpt-4.1",
+       model=os.environ["MODEL_DEPLOYMENT_NAME"],
        name="Weather Agent",
-       tools=[weather_tool]
+       instructions="Call get_weather for weather questions; explain that it returns demo data.",
+       tools=weather_tool.definitions,
    )
+   thread = project_client.agents.threads.create()
+   try:
+       project_client.agents.messages.create(
+           thread_id=thread.id, role="user", content="Use get_weather for Seattle."
+       )
+       run = project_client.agents.runs.create_and_process(
+           thread_id=thread.id, agent_id=agent.id
+       )
+       if run.status != "completed":
+           raise RuntimeError(f"Run status: {run.status}; error: {run.last_error}")
+       for message in project_client.agents.messages.list(thread_id=thread.id):
+           for text in message.text_messages:
+               print(text.text.value)
+   finally:
+       project_client.agents.threads.delete(thread.id)
+       project_client.agents.delete_agent(agent.id)
+       project_client.close()
    ```
-4. మళ్లీ డిప్లాయ్ చేసి పరీక్షించండి:
+3. స్థానికంగా నడపండి (ఇది ఉన్న Azure ప్రాజెక్ట్‌ను పిలవడం మరియు మోడల్ ఛార్జులను పెట్టుకుంటుంది):
    ```bash
-   azd deploy
-   # అడగండి: "సియాటిల్ లో వాతావరణం ఎలా ఉంది?"
-   # ఊహించబడింది: ఏజెంట్ get_weather("సియాటిల్")ను పిలిచి వాతావరణ సమాచారాన్ని అందిస్తుంది
+   python agent_config.py
+   # Expected: TOOL_CALLED: Seattle, then a completed answer labelled demo data.
    ```
 
 **విజయ ప్రమాణాలు:**
-- [ ] ఏజెంట్ వాతావరణ సంబంధిత ప్రశ్నలను గుర్తిస్తుంది
-- [ ] పరికరం సరిగా పిలవబడుతుంది
-- [ ] ప్రతిస్పందన వాతావరణ సమాచారాన్ని కలిగి ఉంటుంది
+- [ ] ఏజెంట్ వాతావరణ సంబంధించిన ప్రశ్నలను గుర్తిస్తుంది
+- [ ] టూల్ సరిగా పిలవబడింది
+- [ ] సమాధానం వాతావరణ సమాచారాన్ని కలిగి ఉంది
 
-### వ్యాయామం 3: RAG ఏజెంట్ సృష్టించండి (45 నిమిషాలు)
+### వ్యాయామం 3: RAG ఏజెంట్‌ను నిర్మించండి (45 నిమిషాలు)
 
-**లక్ష్యం:** మీ డాక్యుమెంట్ల నుండి ప్రశ్నలకు సమాధానాలను ఇచ్చే ఏஜెంట్‌ను సృష్టించండి
+**లక్ష్యం:** మీ డాక్యుమెంట్ల నుండి ప్రశ్నలకు సమాధానం ఇవ్వగల ఏజెంట్‌ను సృష్టించండి
 
 ```bash
-# దశ 1: RAG టెంప్లేట్‌ను విస్తరించండి
-azd init --template azure-search-openai-demo
+# Step 1: Deploy RAG template
+azd init --template azure-search-openai-demo .
 azd up
 
-# దశ 2: మీ డాక్యూమెంట్స్‌ను అప్‌లోడ్ చేసుకోండి
-# PDF/TXT ఫైళ్లను data/ డిరెక్టరీలో ఉంచి, తర్వాత ఈ కమాండ్ నడపండి:
-python scripts/prepdocs.py
+# Step 2: Upload your documents
+# For the sample's local ingestion path, place supported files in data/.
+# Run from the sample root after following its Python environment setup:
+./scripts/prepdocs.sh
+# Windows PowerShell equivalent: .\\scripts\\prepdocs.ps1
 
-# దశ 3: డొమైన్-స్పెసిఫిక్ ప్రశ్నలతో పరీక్షించండి
-# azd up అవుట్పుట్ నుండి వెబ్ యాప్ URL ని తెరవండి
-# మీ అప్‌లోడ్ చేసిన డాక్యూమెంట్స్ గురించి ప్రశ్నలని అడగండి
-# ప్రతిస్పందనలు [doc.pdf] వంటి సిటేషన్ రిఫరెన్సులను కలిగి ఉండాలి
+# Step 3: Test with domain-specific questions
+# Open the web app URL from the azd up output
+# Ask questions about your uploaded documents
+# Responses should include citation references like [doc.pdf]
 ```
 
 **విజయ ప్రమాణాలు:**
-- [ ] ఏజెంట్ అప్లోడ్ చేసిన డాక్యుమెంట్ల నుండి సమాధానాలు ఇస్తుంది
-- [ ] ప్రతిస్పందనలు సూచనలతో ఉంటాయి
-- [ ] పరిధి వెలుపల ప్రశ్నలపై కల్పిత సమాచారం లేదు
+- [ ] ఏజెంట్ అప్లోడ్ చేసిన డాక్యుమెంట్ల నుండి సమాధానం ఇస్తుంది
+- [ ] సమాధానాలు స్ట్రోతాలతో సహా ఉంటాయి
+- [ ] పరిధి వెలుపల పరీక్షా ప్రశ్నలు మద్దతు లేని హామీల లేకుండా వ్యవహరించబడతాయి (ప్రతి భవిష్యత్తు ప్రశ్నకి హామీ కాదు)
+
+`USE_CLOUD_INGESTION=true` ఉంటే, నమూనా క్లోడ్ ఇంజెస్టన్/అప్లోడ్ వర్క్‌ఫ్లో వాడండి; స్థానిక రాపెర్ అవగాహనను జయించదు. పరీక్ష తర్వాత, RAG వాతావరణంలో `azd down` నడపండి మరియు తొలగించాల్సిన వనరులను పరిశీలించండి.
 
 ---
 
-## 📚 తదుపరి చర్యలు
+## 📚 తదుపరి దశలు
 
-మీరు AI ఏజెంట్లను అర్థం చేసుకున్న తరువాత, ఈ అధునాతన విషయాలను పరిశీలించండి:
+ఇప్పుడు మీరు AI ఏజెంట్లను అర్థం చేసుకున్నందున, ఈ అభివృద్ధి అంశాలను అన్వేషించండి:
 
 | విషయం | వివరణ | లింక్ |
-|---------|---------|-------|
-| **మల్టీ-ఏజెంట్ సిస్టమ్స్** | పలు సహకార ఏజెంట్లతో వ్యవస్థలను నిర్మించండి | [రిటైల్ మల్టీ-ఏజెంట్ ఉదాహరణ](../../examples/retail-scenario.md) |
-| **సహకార నమూనాలు** | ఆర్కెస్ట్రేషన్ మరియు కమ్యూనికేషన్ నమూనాలను నేర్చుకోండి | [సహకార నమూనాలు](../chapter-06-pre-deployment/coordination-patterns.md) |
-| **ఉత్పత్తి డిప్లాయ్‌మెంట్** | ఎంటర్‌ప్రైజ్-తయారైన ఏజెంట్ డిప్లాయ్‌మెంట్ | [ఉత్పత్తి AI ఆచరణలు](../chapter-08-production/production-ai-practices.md) |
-| **ఏజెంట్ మూల్యాంకనం** | ఏజెంట్ పనితీరు పరీక్షించి మూల్యాంకనం చేయండి | [AI సమస్య పరిష్కారం](../chapter-07-troubleshooting/ai-troubleshooting.md) |
-| **AI వర్క్‌షాప్ ల్యాబ్** | ప్రాక్టికల్: మీ AI పరిష్కారాన్ని AZD-కుటుంబం చేయండి | [AI వర్క్‌షాప్ ల్యాబ్](ai-workshop-lab.md) |
+|-------|-------------|------|
+| **మల్టీ-ఏజెంట్ సిస్టమ్‌లు** | బహుళ సహకరించే ఏజెంట్లతో సిస్టమ్‌లను నిర్మించండి | [రెటైల్ మల్టీ-ఏజెంట్ ఉదాహరణ](../../examples/retail-scenario.md) |
+| **కోఆర్డినేషన్ నమూనాలు** | సమన్వయం మరియు కమ్యూనికేషన్ నమూనాలను నేర్చుకోండి | [కోఆర్డినేషన్ నమూనాలు](../chapter-06-pre-deployment/coordination-patterns.md) |
+| **ఉత్పత్తి అమలు** | సంస్థ-సిద్ధమైన ఏజెంట్ అమలుకు | [ఉత్పత్తి AI ఆచారాలు](../chapter-08-production/production-ai-practices.md) |
+| **ఏజెంట్ పరిశీలన** | ఏజెంట్ పనితీరు పరీక్ష మరియు మూల్యాంకనం | [AI సమస్య పరిష్కారం](../chapter-07-troubleshooting/ai-troubleshooting.md) |
+| **AI వర్క్‌షాప్ ల్యాబ్** | చేతితో చేయడం: మీ AI పరిష్కారాన్ని AZD-కు సిద్ధం చేయండి | [AI వర్క్‌షాప్ ల్యాబ్](ai-workshop-lab.md) |
 
 ---
 
@@ -585,21 +590,21 @@ python scripts/prepdocs.py
 
 ### అధికారిక డాక్యుమెంటేషన్
 - [Microsoft Foundry Agent Service](https://learn.microsoft.com/azure/ai-services/agents/)
-- [Microsoft Foundry Agent Service Quickstart](https://learn.microsoft.com/azure/ai-services/agents/quickstart)
-- [Semantic Kernel Agent Framework](https://learn.microsoft.com/semantic-kernel/)
+- [Microsoft Foundry Agent Service త్వరిత ప్రారంభం](https://learn.microsoft.com/azure/ai-services/agents/quickstart)
+- [సెమాంటిక్ కర్నల్ ఏజెంట్ ఫ్రేమ్‌వర్క్](https://learn.microsoft.com/semantic-kernel/)
 
 ### ఏజెంట్ల కోసం AZD టెంప్లేట్లు
 - [AI ఏజెంట్లతో ప్రారంభించండి](https://github.com/Azure-Samples/get-started-with-ai-agents)
-- [Agent OpenAI Python Prompty](https://github.com/Azure-Samples/agent-openai-python-prompty)
+- [Promptyతో సృజనాత్మక రచనా ఏజెంట్లు](https://github.com/Azure-Samples/contoso-creative-writer)
 - [Azure Search OpenAI డెమో](https://github.com/Azure-Samples/azure-search-openai-demo)
 
 ### కమ్యూనిటీ వనరులు
-- [Awesome AZD - Agent Templates](https://azure.github.io/awesome-azd/?tags=ai-agents)
-- [Azure AI Discord](https://discord.gg/microsoft-azure)
-- [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
+- [అద్భుతమైన AZD - ఏజెంట్ టెంప్లేట్లు](https://azure.github.io/awesome-azd/?tags=ai-agents)
+- [Azure AI డిస్కోర్డ్](https://discord.gg/microsoft-azure)
+- [Microsoft Foundry డిస్కోర్డ్](https://discord.gg/nTYy5BXMWG)
 
 ### మీ ఎడిటర్ కోసం ఏజెంట్ నైపుణ్యాలు
-- [**Microsoft Azure ఏజెంట్ నైపుణ్యాలు**](https://skills.sh/microsoft/github-copilot-for-azure) - GitHub Copilot, కర్సర్ లేదా ఏదైనా మద్దతు ఉన్న ఏజెంట్ కోసం Azure డెవలప్‌మెంట్ కోసం పునర్వినియోగించదగిన AI ఏజెంట్ నైపుణ్యాలను ఇన్‌స్టాల్ చేయండి. ఇందులో [Azure AI](https://skills.sh/microsoft/github-copilot-for-azure/azure-ai), [Microsoft Foundry](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry), [డిప్లాయ్‌మెంట్](https://skills.sh/microsoft/github-copilot-for-azure/azure-deploy), మరియు [డయాగ్నోస్టిక్స్](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) నైపుణ్యాలు ఉన్నాయి:
+- [**Microsoft Azure ఏజెంట్ నైపుణ్యాలు**](https://skills.sh/microsoft/github-copilot-for-azure) - GitHub Copilot, Cursor లేదా ఏ మద్దతు ఉన్న ఏజెంట్లో Azure అభివృద్ధికి ఉపయోగించే పునర్వినియోగించుకునే AI ఏజెంట్ నైపుణ్యాలను ఇన్‌స్టాల్ చేయండి. ఇందులో [Azure AI](https://skills.sh/microsoft/github-copilot-for-azure/azure-ai), [Microsoft Foundry](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry), [అమలు](https://skills.sh/microsoft/github-copilot-for-azure/azure-deploy), మరియు [నిర్ధారణ](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) నైపుణ్యాలు ఉంటాయి:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
@@ -607,8 +612,8 @@ python scripts/prepdocs.py
 ---
 
 **నావిగేషన్**
-- **మునుపటి పాఠం**: [Microsoft Foundry ఇంటిగ్రేషన్](microsoft-foundry-integration.md)
-- **తదుపరి పాఠం**: [AI మోడల్ డిప్లాయ్‌మెంట్](ai-model-deployment.md)
+- **మునుపటి పాఠం**: [Microsoft Foundry సమామేళనం](microsoft-foundry-integration.md)
+- **తరువాత పాఠం**: [AI మోడల్ అమలు](ai-model-deployment.md)
 
 ---
 

@@ -6,15 +6,15 @@
 
 ## Yleiskatsaus
 
-Tässä luvussa käsitellään edistyneitä moniagenttisen arkkitehtuurin malleja, agenttien orkestrointia sekä tuotantovalmiita tekoälykäyttöönottoja monimutkaisiin tilanteisiin.
+Tässä luvussa käsitellään edistyneitä moniagenttiarkkitehtuurimalleja, agenttien orkestrointia sekä tuotantovalmiita tekoälysovelluksia monimutkaisiin tilanteisiin.
 
-> Vahvistettu `azd 1.27.1` -version kanssa heinäkuussa 2026.
+> Komentoriviohjeistus tarkistettu julkaistua `azd 1.37.2` viitetta vastaan. Pilvijakelut eivät toteutettu.
 
 ## Oppimistavoitteet
 
-Tässä luvussa opit:
-- Ymmärtämään moniagenttisen arkkitehtuurin malleja
-- Ottaamaan käyttöön koordinoituja tekoälyagenttijärjestelmiä
+Tämän luvun suorittamalla opit:
+- Ymmärtämään moniagenttiarkkitehtuurimalleja
+- Käyttämään koordinoituja tekoälyagenttijärjestelmiä
 - Toteuttamaan agenttien välistä viestintää
 - Rakentamaan tuotantovalmiita moniagenttiratkaisuja
 
@@ -24,28 +24,30 @@ Tässä luvussa opit:
 
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [Moniagentin perusteet](multi-agent-basics.md) | Käytännössä: ota käyttöön toimiva moniagenttisovellus komennolla `azd up` | 45 min |
+| 1 | [Moni-agenttijärjestelmän perusteet](multi-agent-basics.md) | Käytännön harjoitus: ota käyttöön toimiva moni-agenttisovellus käyttämällä `azd up` | 45 min |
 | 2 | [Koordinointimallit](../chapter-06-pre-deployment/coordination-patterns.md) | Agenttien orkestrointistrategiat (jatkuu luvussa 6) | 30 min |
-| 3 | [ARM-mallipohjan käyttöönotto](../../examples/retail-multiagent-arm-template/README.md) | Yhden klikkauksen käyttöönottoesimerkki | 30 min |
+| 3 | [ARM-mallin käyttöönotto](../../examples/retail-multiagent-arm-template/README.md) | Yhden napsautuksen käyttöönottoesimerkki | 30 min |
 
-> **Aloita oppitunnista 1.** Se on ainoa täysin käytännönläheinen ja käyttöön otettava oppitunti tässä luvussa. Oppitunti 2 on luvussa 6 (jaettu alustavan käyttöönoton suunnittelun kanssa), ja [Retail Multi-Agent Solution](../../examples/retail-scenario.md) on arkkitehtuurin suunnittelumalli — suunnittelun viite, ei yhdellä komennolla käytettävä malli.
+> **Aloita oppitunnista 1.** Se on tämän luvun ainoa täysin käytännönläheinen ja otettavissa käyttöön sopiva oppitunti. Oppitunti 2 löytyy luvusta 6 (se liittyy esiasennuksen suunnitteluun), ja [Retail Multi-Agent Solution](../../examples/retail-scenario.md) on arkkitehtuurisuunnitelma – suunnittelun viite, ei yhden käskyn mallipohja.
 
 ---
 
-## 🚀 Aloita nopeasti
+## 🚀 Nopean aloituksen opas
 
 ```bash
-# Vaihtoehto 1: Ota käyttöön mallipohjasta
-azd init --template agent-openai-python-prompty
+# Option 1: Deploy the multi-agent template used in Lesson 1
+azd init --template Azure-Samples/contoso-creative-writer .
 azd up
 
-# Vaihtoehto 2: Ota käyttöön agentin manifestista (vaatii azure.ai.agents-laajennuksen)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Option 2: Initialize a Foundry agent interactively with the GA bundle
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> **Mikä lähestymistapa?** Käytä `azd init --template` aloittaaksesi toimivasta esimerkistä. Käytä `azd ai agent init` kun sinulla on oma agenttimentiteetti. Katso [AZD AI CLI -viite](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) saadaksesi täydelliset tiedot.
+> **Mikä lähestymistapa?** Käytä `azd init --template` aloittaaksesi toimivasta mallista. Käytä `azd ai agent init` vuorovaikutteisesti tai `azd ai agent init --template <path-to-azure.yaml>` nykyisen agenttiprojektin omaksumiseen. Katso [AZD AI CLI -viite](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) versiovaatimuksista ja evaluoinnin siirrosta.
+
+Suorita nämä vaihtoehdot erillisissä tyhjissä kansioissa. GA Foundry -työnkulku vaatii `azd >= 1.37.0`; sen vuorovaikutteinen toiminto ei luo mukautettua Service Bus -putkea koordinointitehtävässä. Paikalliseen testaukseen, koodin käyttöönottoon ja uusien-versus-uudelleenkäytettyjen-projektien siivoukseen noudata [isäntäagentin läpikäyntiä](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -53,20 +55,20 @@ azd up
 
 ```mermaid
 graph TD
-    Orchestrator[Orkestrointiedustaja<br/>Reitittää pyyntöjä, hallinnoi työnkulkua] --> Customer[Asiakkaan edustaja<br/>Käyttäjän kyselyt, mieltymykset]
-    Orchestrator --> Inventory[Varaston edustaja<br/>Varastotasot, tilaukset]
+    Orchestrator[Orchestrator Agent<br/>Routes requests, manages workflow] --> Customer[Customer Agent<br/>User queries, preferences]
+    Orchestrator --> Inventory[Inventory Agent<br/>Stock levels, orders]
 ```
 
 ---
 
 ## 🎯 Esitelty ratkaisu: Retail Multi-Agent
 
-[Retail Multi-Agent Solution](../../examples/retail-scenario.md) osoittaa:
+Ratkaisu [Retail Multi-Agent Solution](../../examples/retail-scenario.md) esittelee:
 
-- **Asiakasagentti**: Käsittelee käyttäjän vuorovaikutuksen ja mieltymykset
+- **Asiakasagentti**: Käsittelee käyttäjän vuorovaikutuksia ja mieltymyksiä
 - **Varastoagentti**: Hallinnoi varastoa ja tilausten käsittelyä
-- **Orkestroija**: Koordinoi agenttien toimintaa
-- **Jaettu Muisti**: Agenttien välinen kontekstinhallinta
+- **Orkestroija**: Koordinoi agenttien välillä
+- **Jaettu muisti**: Agenttien välinen kontekstinhallinta
 
 ### Käytetyt palvelut
 
@@ -75,8 +77,8 @@ graph TD
 | Microsoft Foundry Models | Kielen ymmärtäminen |
 | Azure AI Search | Tuotekatalogi |
 | Cosmos DB | Agentin tila ja muisti |
-| Container Apps | Agentin hosting |
-| Application Insights | Monitorointi |
+| Container Apps | Agentin isännöinti |
+| Application Insights | Seuranta |
 
 ---
 
@@ -85,15 +87,15 @@ graph TD
 | Suunta | Luku |
 |-----------|---------|
 | **Edellinen** | [Luku 4: Infrastruktuuri](../chapter-04-infrastructure/README.md) |
-| **Seuraava** | [Luku 6: Esikattelu](../chapter-06-pre-deployment/README.md) |
+| **Seuraava** | [Luku 6: Esiasennus](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Aiheeseen liittyvät resurssit
+## 📖 Liittyvät resurssit
 
-- [Tekoälyagenttien opas](../chapter-02-ai-development/agents.md)
-- [Tuotannon tekoälykäytännöt](../chapter-08-production/production-ai-practices.md)
-- [Tekoälyn vianmääritys](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [AI Agents Guide](../chapter-02-ai-development/agents.md)
+- [Production AI Practices](../chapter-08-production/production-ai-practices.md)
+- [AI Troubleshooting](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 
