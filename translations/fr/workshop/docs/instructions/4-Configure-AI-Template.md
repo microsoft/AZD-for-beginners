@@ -1,6 +1,7 @@
-# 4. Configurer un Modèle
+# 4. Configurer un modèle
 
-!!! tip "À LA FIN DE CE MODULE, VOUS SAUREZ"
+> [!TIP]
+> **À la fin de ce module, vous serez en mesure de :**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -11,7 +12,7 @@
 
 ## 1. Commencez par le modèle réel
 
-Ouvrez le [`azure.yaml` dans Démarrer avec les Agents IA](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) dans le dépôt que vous avez initialisé. Le modèle amont peut changer indépendamment de cet atelier. L'**extrait** suivant a été vérifié le 4 novembre 2026 ; ce n’est pas un remplacement du fichier complet :
+Ouvrez le [`azure.yaml` dans Bien démarrer avec les agents IA](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) dans le dépôt que vous avez initialisé. Le modèle en amont peut changer indépendamment de cet atelier. L'**extrait** suivant a été vérifié le 4 novembre 2026 ; il ne remplace pas le fichier complet :
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
@@ -31,31 +32,31 @@ services:
 ```
 
 - `name` identifie le projet AZD ; `metadata.template` enregistre la version du modèle.
-- `requiredVersions.azd` est le minimum du modèle, et non une recommandation pour rester sur une ancienne CLI. Utilisez une version AZD supportée actuelle.
-- `services` définit les cibles de déploiement de l'application. Ce modèle déploie son API Python et son frontend comme un seul service Container Apps.
+- `requiredVersions.azd` correspond à la version minimale du modèle, et non à une recommandation de rester sur une ancienne version de l’interface de ligne de commande. Utilisez une version actuelle et prise en charge d’AZD.
+- `services` définit les cibles de déploiement de l’application. Ce modèle déploie son API Python et son interface utilisateur en tant qu’un seul service Container Apps.
 - `project` est relatif à `azure.yaml`.
-- `remoteBuild` demande une compilation distante du conteneur. Votre identité doit toujours disposer des autorisations Azure requises.
+- `remoteBuild` demande une compilation de conteneur à distance. Votre identité doit toujours disposer des autorisations Azure requises.
 
-Les fichiers Bicep du modèle sous `infra/`, et non la seule liste `services`, déclarent des ressources telles que Microsoft Foundry, les déploiements de modèles, le stockage et la recherche IA optionnelle.
+Les fichiers Bicep du modèle sous `infra/`, et non la seule liste `services`, déclarent des ressources telles que Microsoft Foundry, les déploiements de modèles, le stockage et la recherche IA facultative.
 
-## 2. Comprendre les crochets de cycle de vie
+## 2. Comprendre les hooks du cycle de vie
 
-Inspectez la section `hooks` et ses scripts référencés avant d’exécuter le modèle. La version examinée contient :
+Examinez la section `hooks` et les scripts référencés avant d’exécuter le modèle. La version examinée contient :
 
-| Crochet | Objectif | Comportement important |
+| Hook | Objectif | Comportement important |
 |------|---------|--------------------|
-| `preup` | Valider les entrées environnementales du modèle avant le workflow `up` | Les scripts shell spécifiques à la plateforme peuvent arrêter le workflow en cas d’échec |
-| `postdeploy` | Exécuter la configuration spécifique au modèle après le déploiement de l'application | Inspectez `continueOnError` et la sortie du script ; un déploiement réussi ne prouve pas que toutes les tâches de configuration ont réussi |
+| `preup` | Valider les entrées de l’environnement du modèle avant le flux de travail `up` | Les scripts shell propres à chaque plateforme peuvent interrompre le flux de travail en cas d’échec |
+| `postdeploy` | Exécuter la configuration propre au modèle après le déploiement de l’application | Examinez `continueOnError` et la sortie du script ; un déploiement réussi ne prouve pas que toutes les tâches de configuration ont abouti |
 
-Cette version ne contient **pas** l'ancien crochet `postprovision` / `write_env` montré dans le matériel d’atelier antérieur. Ne copiez pas les références de crochet vers des scripts qui n’existent plus.
+Cette version ne contient **pas** le hook `postprovision` / `write_env` plus ancien présenté dans les documents antérieurs de l’atelier. Ne copiez pas de références à des scripts de hook qui n’existent plus.
 
-Les clés de crochet sélectionnent les événements du cycle de vie ; `posix` et `windows` sélectionnent les implémentations de plateforme. `shell`, `run`, `interactive`, et `continueOnError` contrôlent l’exécution. Ce sont des scripts exécutables avec vos permissions, donc révisez-les comme vous le feriez pour du code d’application.
+Les clés de hook sélectionnent les événements du cycle de vie ; `posix` et `windows` sélectionnent les implémentations de plateforme. `shell`, `run`, `interactive` et `continueOnError` contrôlent l’exécution. Ce sont des scripts exécutables avec vos autorisations : examinez-les comme vous le feriez pour du code d’application.
 
-Voir la [documentation des crochets AZD](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) pour le cycle de vie complet.
+Consultez la [documentation sur les hooks AZD](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) pour connaître le cycle de vie complet.
 
-## 3. Retracez les entrées environnementales dans l'infrastructure
+## 3. Suivre les entrées de l’environnement jusqu’à l’infrastructure
 
-Exécutez ces commandes depuis le dépôt d'échantillons initialisé :
+Exécutez ces commandes depuis le dépôt d’exemple initialisé :
 
 ```bash
 azd env list
@@ -63,11 +64,11 @@ azd env get-value AZURE_ENV_NAME
 azd env get-value AZURE_LOCATION
 ```
 
-Inspectez `infra/main.parameters.json` pour voir quelles variables d'environnement le modèle consomme réellement. Définir un nom arbitraire avec `azd env set` ne modifie pas automatiquement une ressource Azure.
+Examinez `infra/main.parameters.json` pour voir quelles variables d’environnement le modèle utilise réellement. Définir un nom arbitraire avec `azd env set` ne modifie pas automatiquement une ressource Azure.
 
-Les valeurs par défaut examinées incluent :
+Les valeurs par défaut examinées comprennent :
 
-| Entrée | Défaut / objectif |
+| Entrée | Valeur par défaut / objectif |
 |-------|-------------------|
 | `AZURE_AI_AGENT_MODEL_NAME` | `gpt-5-mini` |
 | `AZURE_AI_AGENT_MODEL_VERSION` | `2025-08-07` |
@@ -78,15 +79,16 @@ Les valeurs par défaut examinées incluent :
 | `USE_APPLICATION_INSIGHTS` | `true` |
 | `USE_AZURE_AI_SEARCH_SERVICE` | `false` |
 | `ENABLE_AZURE_MONITOR_TRACING` | `false` |
-| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false` ; laissez désactivé à moins que la gestion des données ait été revue |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false` ; laissez cette option désactivée tant que le traitement des données n’a pas été examiné |
 
-Ce sont des entrées spécifiques à l'échantillon, pas des paramètres globaux AZD. Vérifiez la [documentation sur le support des modèles et régions](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) et le quota de votre abonnement avant de choisir un modèle, SKU, capacité ou localisation. N’interprétez pas chaque unité de capacité comme 1 000 tokens par minute.
+Il s’agit d’entrées propres à l’exemple, et non de paramètres AZD globaux. Consultez la [documentation sur la prise en charge des modèles et des régions](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) ainsi que le quota de votre abonnement avant de choisir un modèle, une référence SKU, une capacité ou un emplacement. Ne considérez pas chaque unité de capacité comme équivalant à 1 000 jetons par minute.
 
-Pour sélectionner un modèle de chat différent, mettez à jour son **nom, version, format, SKU et capacité compatibles ensemble**, suivant le [guide de personnalisation de l’échantillon](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md). Changer uniquement le nom peut laisser une version ou un type de déploiement incompatible.
+Pour sélectionner un autre modèle de conversation, mettez à jour ensemble son **nom, sa version, son format, sa référence SKU et sa capacité** compatibles, en suivant le [guide de personnalisation de l’exemple](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md). Modifier uniquement le nom peut entraîner une incompatibilité de version ou de type de déploiement.
 
-## 4. Atelier : activer la recherche et la traçabilité optionnelles
+## 4. Atelier : activer la recherche et le traçage facultatifs
 
-!!! warning "Ces paramètres peuvent ajouter des ressources facturables"
+> [!WARNING]
+> **Ces paramètres peuvent ajouter des ressources facturables**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 
@@ -102,33 +104,33 @@ azd provision --preview
 azd up
 ```
 
-Les modifications d'infrastructure nécessitent une approvisionnement ; `azd deploy` seul déploie les services applicatifs. Pour l’indexation de recherche et les options de récupération prises en charge, suivez le [guide Recherche IA](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md). Pour la surveillance, suivez le [guide d'observabilité](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
+Les modifications de l’infrastructure nécessitent un provisionnement ; `azd deploy` ne déploie que les services d’application. Pour l’indexation de recherche et les options de récupération prises en charge, suivez le [guide AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md). Pour la surveillance, suivez le [guide d’observabilité](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
 
-N’activez pas la capture de contenu prompt/réponse sur des données clients réelles sans le consentement requis, les contrôles d’accès, la politique de conservation et la redaction.
+N’activez pas la capture du contenu des invites et des réponses sur des données client réelles sans le consentement requis, les contrôles d’accès, une politique de conservation et la rédaction.
 
 ## 5. Ressources existantes et CI/CD
 
-Pour réutiliser un projet Foundry, suivez les [instructions pour ressources existantes](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources) de l’échantillon. Définir `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` modifie le chemin de déploiement ; dans ce cas, le modèle ne crée pas Application Insights ou Recherche IA pour vous. Vérifiez explicitement les dépendances, affectations de rôle et déploiements de modèles.
+Pour réutiliser un projet Foundry, suivez les [instructions sur les ressources existantes](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources) de l’exemple. Définir `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` modifie le chemin de déploiement ; dans ce scénario, le modèle ne crée pas Application Insights ni AI Search pour vous. Vérifiez explicitement les dépendances, les attributions de rôles et les déploiements de modèles.
 
-La section `pipeline.variables` contrôle les valeurs transmises dans un pipeline généré ; ce n’est pas un magasin de secrets et ne crée pas de ressources Azure. Préférez l’identité gérée dans l’application et OIDC pour CI/CD. Les fichiers d’environnement AZD sont en texte clair et ne doivent pas être committés.
+La section `pipeline.variables` contrôle les valeurs transmises à un pipeline généré ; ce n’est pas un magasin de secrets et elle ne crée pas de ressources Azure. Privilégiez l’identité managée dans l’application et OIDC pour CI/CD. Les fichiers d’environnement AZD sont en texte brut et ne doivent pas être ajoutés au dépôt.
 
-AZD prend en charge l’importation d’un fichier dotenv préparé localement et de confiance :
+AZD prend en charge l’importation d’un fichier dotenv fiable préparé localement :
 
 ```bash
 azd env set --file .env
 ```
 
-Vérifiez ce fichier avant de l’importer, et n’affichez pas les fichiers d’environnement contenant des secrets dans des terminaux partagés ou des journaux CI.
+Examinez ce fichier avant de l’importer et n’affichez pas les fichiers d’environnement contenant des secrets dans des terminaux partagés ou les journaux CI.
 
 ## 6. Vérifiez votre compréhension
 
 - Quel service `azure.yaml` déploie l’application ?
-- Quel paramètre d’infrastructure consomme chaque valeur que vous avez modifiée ?
-- Quelles modifications nécessitent un approvisionnement plutôt qu’un simple déploiement ?
-- La région et l’abonnement sélectionnés supportaient-ils le modèle et le quota ?
-- Tous les crochets de configuration ont-ils réussi, et pouvez-vous vérifier le comportement de l’application déployée ?
+- Quel paramètre d’infrastructure utilise chaque valeur que vous avez modifiée ?
+- Quelles modifications nécessitent un provisionnement plutôt qu’un simple déploiement ?
+- La région et l’abonnement sélectionnés prennent-ils en charge le modèle et le quota ?
+- Tous les hooks de configuration ont-ils réussi, et pouvez-vous vérifier le comportement de l’application déployée ?
 
-Continuez vers [Personnaliser un Modèle](5-Customize-AI-Template.md).
+Continuez avec [Personnaliser un modèle](5-Customize-AI-Template.md).
 
 ---
 

@@ -1,6 +1,7 @@
 # 1. Select a Template
 
-!!! tip "BY THE END OF THIS MODULE YOU WILL BE ABLE TO"
+> [!TIP]
+> **By the end of this module, you will be able to:**
 
     - [ ] Describe what AZD templates are
     - [ ] Discover and use AZD templates for AI
@@ -13,7 +14,7 @@
 
 Building a modern enterprise-ready AI application _from scratch_ can be daunting. It's a little bit like building your new home on your own, brick by brick. Yes, it can be done! But it is not the most effective way to get the desired end result! 
 
-Instead, we often start with an existing _design blueprint_, and work with an architect to customize it to our personal requirements. And that's exactly the approach to take when building intelligent applications. First, find a good design architecture that fits your problem space. Then work with a solution architect to customize and develop the solution for your specific scenario.
+Instead, we often start with an existing _design blueprint_, and work with an architect to customize it to our personal requirements. And that's exactly the approachto take when building intelligent applications. First, find a good design architecture that fits your problem space. Then work with a solution architect to customize and develop the solution for your specific scenario.
 
 But where can we find these design blueprints? And how do we find an architect that is willing to teach us how to customize and deploy these blueprints on our own? In this workshop, we answer those questions by introducing you to three technologies:
 
@@ -51,8 +52,8 @@ azd help
 
 For `azd` to achieve this, it needs to know the infrastructure to provision, the configuration settings to enforce, and the application to deploy. This is where [AZD templates](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) come in. 
 
-AZD templates are open-source repositories that combine sample code with infrastructure and configuration files required for deploying the solution architecture.
-By using an _Infrastructure-as-Code_ (IaC) approach, they allow template resource definitions and configuration settings to be version-controlled (just like the app source code) - creating reusable and consistent workflows across users of that project.
+AZD templates are open-source repositories that combine sample code with infrastructure and configuraton files required for deploying the solution architecture.
+By using an _Infrastructure-as-Code_ (IaC) approach, they allow template resource definitions and configuration settings to be version-controller (just like the app source code) - creating reusable and consistent workflows across users of that project.
 
 When creating or reusing an AZD template for _your_ scenario, consider these questions:
 
@@ -62,7 +63,7 @@ When creating or reusing an AZD template for _your_ scenario, consider these que
 1. How can you optimize it further? → Think built-in monitoring and automation pipelines!
 
 **🎯 | EXERCISE**: <br/> 
-Visit the [Awesome AZD](https://azure.github.io/awesome-azd/) gallery and use the filters to explore the 250+ templates currently available. See if you can find one that aligns with _your_ scenario requirements.
+Visit the [Awesome AZD](https://azure.github.io/awesome-azd/) gallery and use the filters to explore the 250+ templates currently available. See if you can find on that aligns to _your_ scenario requirements.
 
 ![Code](../../../../../translated_images/en/azd-code-to-cloud.2d9503d69d3400da.webp)
 
@@ -104,8 +105,9 @@ azd auth login
 azd up
 ```
 
-!!! info "Explore More Templates"
-    The [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) contains 250+ templates. Use the filters to find templates matching your specific requirements for language, framework, and Azure services.
+> [!NOTE]
+> **Explore More Templates**
+> The [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) contains 250+ templates. Use the filters to find templates matching your specific requirements for language, framework, and Azure services.
 
 ---
 

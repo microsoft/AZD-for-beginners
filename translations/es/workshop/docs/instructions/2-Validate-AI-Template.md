@@ -2,7 +2,8 @@
 
 > Guía revisada según AZD 1.37.2 y el ejemplo actual el 4 de noviembre de 2026. Las capturas de pantalla son ilustrativas; la navegación del portal, valores predeterminados de la plantilla y disponibilidad de servicios pueden cambiar. Esta revisión no realizó una implementación en vivo en Azure.
 
-!!! tip "AL FINAL DE ESTE MÓDULO PODRÁS"
+> [!TIP]
+> **Al finalizar este módulo, podrás:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

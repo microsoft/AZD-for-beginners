@@ -1,6 +1,7 @@
 # 7. Wrap-Up & Next Steps
 
-!!! tip "THE MAIN TAKEAWAY MESSAGES ARE"
+> [!TIP]
+> **THE MAIN TAKEAWAY MESSAGES ARE**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
