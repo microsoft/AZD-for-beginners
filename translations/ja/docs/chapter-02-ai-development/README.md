@@ -1,6 +1,6 @@
 # 第2章: AIファースト開発
 
-**📚 コース**: [AZD For Beginners](../../README.md) | **⏱️ 所要時間**: ワークショップ含む4〜5時間 | **⭐ 難易度**: 中級
+**📚 コース**: [初心者向け AZD](../../README.md) | **⏱️ 所要時間**: ワークショップ含む4〜5時間 | **⭐ 難易度**: 中級
 
 ---
 
@@ -24,10 +24,10 @@
 
 | # | レッスン | 説明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integration](microsoft-foundry-integration.md) | AZDとFoundryサービスの接続 | 30分 |
-| 2 | [AI Agents Guide](agents.md) | ツールを備えたインテリジェントエージェントの展開 | 45分 |
-| 3 | [AI Model Deployment](ai-model-deployment.md) | AIモデルの展開と設定 | 30分 |
-| 4 | [AI Workshop Lab](ai-workshop-lab.md) | 実践：テンプレートを探検し変換計画を立てる | 2〜3時間 |
+| 1 | [Microsoft Foundry 統合](microsoft-foundry-integration.md) | AZDとFoundryサービスの接続 | 30分 |
+| 2 | [AIエージェントガイド](agents.md) | ツールを備えたインテリジェントエージェントの展開 | 45分 |
+| 3 | [AIモデルのデプロイ](ai-model-deployment.md) | AIモデルの展開と設定 | 30分 |
+| 4 | [AIワークショップ・ラボ](ai-workshop-lab.md) | 実践：テンプレートを探検し変換計画を立てる | 2〜3時間 |
 
 ---
 
@@ -79,16 +79,16 @@ azd up
 
 | 方向 | 章 |
 |-----------|---------|
-| <strong>前へ</strong> | [Chapter 1: Foundation](../chapter-01-foundation/README.md) |
-| <strong>次へ</strong> | [Chapter 3: Configuration](../chapter-03-configuration/README.md) |
-| <strong>スキップ</strong> | [Chapter 8: Production Patterns](../chapter-08-production/README.md) |
+| <strong>前へ</strong> | [第1章：基礎](../chapter-01-foundation/README.md) |
+| <strong>次へ</strong> | [第3章：設定](../chapter-03-configuration/README.md) |
+| <strong>スキップ</strong> | [第8章：生産パターン](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 関連リソース
 
-- [AI Troubleshooting](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Production AI Practices](../chapter-08-production/production-ai-practices.md)
+- [AIのトラブルシューティング](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [本番環境におけるAIの実践](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
