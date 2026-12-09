@@ -1,7 +1,7 @@
 # azd の Dev Containers と GitHub Codespaces
 
 **章のナビゲーション：**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [Bring Your Own App](bring-your-own-app.md)
 - **🚀 次の章**: [第2章：AIファースト開発](../chapter-02-ai-development/README.md)
