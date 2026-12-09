@@ -1,9 +1,9 @@
-# AZD Basics - Azure Developer CLIの理解
+# AZD の基礎 - Azure Developer CLIの理解
 
-# AZD Basics - コア概念と基礎
+# AZD の基礎 - コア概念と基礎
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD入門](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [コース概要](../../README.md#-chapter-1-foundation--quick-start)
 - **➡️ 次へ**: [インストールとセットアップ](installation.md)
@@ -554,11 +554,7 @@ azd down --force --purge # Azure Developer CLI のコマンドは環境を**ハ�
 ```
 --purge
 ```
-削除される <strong>すべての関連メタデータ</strong> には以下が含まれます:
-Environment state
-Local `.azure` folder
-Cached deployment info
-Prevents azd from "remembering" previous deployments, which can cause issues like mismatched resource groups or stale registry references.
+サポートされている、論理削除（ソフトデリート）済みのAzureリソースを、追加の確認なしに完全に削除します。パージ保護（削除保護）および権限設定は引き続き適用されます。ローカル環境や `.azure/` フォルダーは削除されません。
 
 
 ### なぜ両方を使うのか？
@@ -1180,11 +1176,11 @@ azd env list
 
 **Q: 行き詰まったら、どこで助けを得られますか？**
 
-1. **AZD Documentation:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
+1. **AZD ドキュメント:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
 2. **GitHub Issues:** https://github.com/Azure/azure-dev/issues
 3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli チャンネル
 4. **Stack Overflow:** タグ `azure-developer-cli`
-5. **This Course:** [Troubleshooting Guide](../chapter-07-troubleshooting/common-issues.md)
+5. **本コース:** [Troubleshooting Guide](../chapter-07-troubleshooting/common-issues.md)
 
 **プロのコツ：** 問い合わせ前に次を実行してください：
 ```bash
@@ -1217,11 +1213,11 @@ azd version    # あなたのバージョンを表示します
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD 入門](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート  
-- **⬅️ 前へ**: [Course Overview](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ 次へ**: [Installation & Setup](installation.md)
-- **🚀 次の章**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **⬅️ 前へ**: [コース概要](../../README.md#-chapter-1-foundation--quick-start)
+- **➡️ 次へ**: [インストールとセットアップ](installation.md)
+- **🚀 次の章**: [第2章: AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 
