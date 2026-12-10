@@ -1,6 +1,7 @@
 # 3. បំបែកគំរូមួយ
 
-!!! tip "នៅចុងបច្ចេកវិទ្យានេះ អ្នកនឹងអាចធ្វើបាន"
+> [!TIP]
+> **នៅចុងបញ្ចប់នៃម៉ូឌុលនេះ អ្នកនឹងអាច:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

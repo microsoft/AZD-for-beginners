@@ -1,6 +1,7 @@
 # 4. កំណត់រចនាសម្ព័ន្ធមួយគំរូ
 
-!!! tip "នៅចុងបញ្ចប់នៃមូឌុលនេះ អ្នកនឹងអាចធ្វើបាន"
+> [!TIP]
+> **នៅចុងបញ្ចប់នៃម៉ូឌុលនេះ អ្នកនឹងអាច:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## ៤. រោងចក្រ៖ បើកការស្វែងរក និងការតាមដានជាជម្រើស
 
-!!! warning "ការកំណត់ទាំងនេះអាចបន្ថែមធនធានដែលត្រូវគិតប្រាក់"
+> [!WARNING]
+> **ការកំណត់ទាំងនេះអាចបន្ថែមធនធានដែលត្រូវគិតថ្លៃ**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 
