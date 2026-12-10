@@ -1,583 +1,216 @@
-# Microsoft Foundry Models 聊天應用程式
+# Azure OpenAI Chat — 本機 CLI 與 AZD 基礎架構
 
-**學習路徑：** Intermediate ⭐⭐ | **時間：** 35-45 minutes | **費用：** $50-200/month
+**難度:** 中級 · **時間:** 包含設定需 35–60 分鐘
 
-一個完整的 Microsoft Foundry Models 聊天應用程式，使用 Azure Developer CLI (azd) 部署。本範例示範 gpt-4.1 的部署、受保護的 API 存取，以及一個簡單的聊天介面。
+此範例會佈建 **Azure OpenAI 資源與 Key Vault**, 然後在
+互動式 Python 聊天 CLI <strong>您的電腦上</strong>. 不會託管 Web 應用程式
+或 Container App。預設模型為 `gpt-4.1`，版本 `2025-04-14`，且
+`GlobalStandard` 部署容量為 20。佈建前，請在
+您選取的區域中確認目前的可用性與配額；模型生命週期日期可能會變動。
 
-## 🎯 你將學到
+## 學習目標
 
-- 部署 Microsoft Foundry Models Service 與 gpt-4.1 模型
-- 使用 Key Vault 保護 OpenAI API 金鑰
-- 使用 Python 建立簡單聊天介面
-- 監控 token 使用量與成本
-- 實作速率限制與錯誤處理
-
-## 📦 所含內容
-
-✅ **Microsoft Foundry Models Service** - gpt-4.1 模型部署  
-✅ **Python 聊天應用** - 簡單的命令列聊天介面  
-✅ **Key Vault 整合** - 安全的 API 金鑰儲存  
-✅ **ARM 範本** - 完整的基礎架構即程式碼  
-✅ <strong>成本監控</strong> - Token 使用追蹤  
-✅ <strong>速率限制</strong> - 防止配額耗盡  
-
-## Architecture
+- 使用 Bicep 和 azd 佈建模型基礎架構。
+- 從 Key Vault 擷取 API 金鑰，而不將金鑰放入部署輸出。
+- 傳送 Chat Completions 請求並維護對話記錄。
+- 解讀 token 數量與成本估算的限制。
 
 ```mermaid
-graph TD
-    App[Python 聊天應用程式<br/>本地/雲端<br/>命令列介面<br/>對話記錄<br/>Token 使用追蹤] -- "HTTPS（API 金鑰）" --> Foundry[微軟 Foundry 模型服務<br/>gpt-4.1 模型<br/>每分鐘 20K 令牌容量<br/>多區域故障轉移]
-    Foundry --> KV[Azure 金鑰保管庫<br/>OpenAI API 金鑰<br/>端點 URL]
-    Foundry -. 託管身分識別 .-> KV
+flowchart LR
+    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
+    Deploy --> KV[Key Vault stores endpoint + API key]
+    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
+    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
 ```
 
-## Prerequisites
+此範例不包含受控識別執行階段整合、多區域容錯移轉、自訂
+速率限制器、串流模式或託管運算。OpenAI SDK
+最多會針對可重試的失敗重試兩次；CLI 會回報仍未解決的錯誤。
 
-### Required
+## 必要條件
 
-- **Azure Developer CLI (azd)** - [安裝指南](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-- **Azure 訂閱** 且具備 OpenAI 存取權 - [Request access](https://aka.ms/oai/access)
-- **Python 3.9+** - [Install Python](https://www.python.org/downloads/)
-
-### Verify Prerequisites
+- 目前的穩定版 [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (審查時發布的版本：1.37.2).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.10+** (建議使用 3.11) 以及虛擬環境。
+- 具有建立 Cognitive Services 和 Key Vault
+  資源、部署模型及讀取保存庫秘密之權限的 Azure 訂閱。
+- 區域可用性與 `GlobalStandard` 配額 `gpt-4.1`。存取需求
+  取決於訂閱和功能；沒有保證的核准時程。
 
 ```bash
-# 檢查 azd 版本（需要 1.5.0 或更高）
 azd version
-
-# 驗證 Azure 登入
+az version
+python --version
 azd auth login
-
-# 檢查 Python 版本
-python --version  # 或 python3 --version
-
-# 驗證 OpenAI 存取權（在 Azure 入口網站檢查）
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --location eastus
+az login
 ```
 
-> **⚠️ Important:** Microsoft Foundry Models requires application approval. If you haven't applied, visit [aka.ms/oai/access](https://aka.ms/oai/access). Approval typically takes 1-2 business days.
+這些是不同的驗證工作階段。執行以下命令前，請在兩個
+工具中選取相同的訂閱。
 
-## ⏱️ 部署時程
+## 快速開始 (Bash)
 
-| Phase | Duration | What Happens |
-|-------|----------|--------------|
-| Prerequisites check | 2-3 minutes | 驗證 OpenAI 配額可用性 |
-| Deploy infrastructure | 8-12 minutes | 建立 OpenAI、Key Vault、模型部署 |
-| Configure application | 2-3 minutes | 設定環境與相依套件 |
-| **Total** | **12-18 minutes** | 準備與 gpt-4.1 聊天 |
-
-**注意：** 首次 OpenAI 部署可能因模型配置而需要較長時間。
-
-## 快速開始
+請從存放庫根目錄執行：
 
 ```bash
-# 前往範例
 cd examples/azure-openai-chat
-
-# 初始化環境
 azd env new myopenai
-
-# 部署所有項目（基礎架構 + 設定）
-azd up
-# 您會被提示：
-# 1. 選擇 Azure 訂閱
-# 2. 選擇有 OpenAI 服務的地點（例如：eastus、eastus2、westus）
-# 3. 等待 12-18 分鐘以完成部署
-
-# 安裝 Python 相依套件
-pip install -r requirements.txt
-
-# 開始聊天！
-python chat.py
+azd provision
 ```
 
-**預期輸出：**
-```
-🤖 Microsoft Foundry Models Chat Application
-Connected to: gpt-4.1 (eastus)
-Type your message (or 'quit' to exit)
+選擇支援的區域。佈建作業會建立資源群組、OpenAI 帳戶、
+模型部署、Key Vault，以及 `openai-endpoint`/`openai-api-key` 秘密。
+沒有 <strong>需要部署的服務</strong> 在 `azure.yaml`.
 
-You: Hello! Tell me about Microsoft Foundry Models.
-Assistant: Microsoft Foundry Models Service provides REST API access to OpenAI's powerful language models including gpt-4.1, GPT-3.5-Turbo, and Embeddings...
-
-[Tokens used: 145 | Estimated cost: $0.0044]
-```
-
-## ✅ 驗證部署
-
-### Step 1: 檢查 Azure 資源
+載入非機密輸出，並將秘密擷取到目前的 shell：
 
 ```bash
-# 檢視已部署的資源
-azd show
-
-# 預期輸出顯示：
-# - OpenAI 服務：（資源名稱）
-# - 金鑰保管庫：（資源名稱）
-# - 部署：gpt-4.1
-# - 區域：eastus（或您選擇的區域）
-```
-
-### Step 2: 測試 OpenAI API
-
-```bash
-# 取得 OpenAI 端點與金鑰
-OPENAI_ENDPOINT=$(azd env get-value AZURE_OPENAI_ENDPOINT)
-OPENAI_KEY=$(azd env get-value AZURE_OPENAI_API_KEY)
-
-# 測試 API 呼叫
-curl "$OPENAI_ENDPOINT/openai/deployments/gpt-4.1/chat/completions?api-version=2024-08-01-preview" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $OPENAI_KEY" \
-  -d '{
-    "messages": [{"role": "user", "content": "Say hello!"}],
-    "max_tokens": 50
-  }'
-```
-
-**預期回應：**
-```json
-{
-  "choices": [
-    {
-      "message": {
-        "role": "assistant",
-        "content": "Hello! How can I assist you today?"
-      }
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 8,
-    "completion_tokens": 9,
-    "total_tokens": 17
-  }
-}
-```
-
-### Step 3: 驗證 Key Vault 存取
-
-```bash
-# 列出 Key Vault 中的機密
-KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
-
-az keyvault secret list \
-  --vault-name $KV_NAME \
-  --query "[].name" \
-  --output table
-```
-
-**預期的 Secrets:**
-- `openai-api-key`
-- `openai-endpoint`
-
-**成功標準：**
-- ✅ 已部署 gpt-4.1 的 OpenAI 服務
-- ✅ API 呼叫回傳有效的完成結果
-- ✅ Secrets 已儲存在 Key Vault
-- ✅ Token 使用追蹤運作正常
-
-## 專案結構
-
-```
-azure-openai-chat/
-├── README.md                   ✅ This guide
-├── azure.yaml                  ✅ AZD configuration
-├── infra/                      ✅ Infrastructure as Code
-│   ├── main.bicep             ✅ Main Bicep template
-│   ├── main.parameters.json   ✅ Parameters
-│   └── openai.bicep           ✅ OpenAI resource definition
-├── src/                        ✅ Application code
-│   ├── chat.py                ✅ Chat interface
-│   ├── config.py              ✅ Configuration loader
-│   └── requirements.txt       ✅ Python dependencies
-└── .gitignore                  ✅ Git ignore rules
-```
-
-## 應用程式功能
-
-### Chat Interface (`chat.py`)
-
-聊天應用包含：
-
-- **Conversation History** - 維持訊息間的上下文
-- **Token Counting** - 追蹤使用量並預估成本
-- **Error Handling** - 優雅處理速率限制與 API 錯誤
-- **Cost Estimation** - 即時計算每則訊息的成本
-- **Streaming Support** - 選用的串流回應支援
-
-### 指令
-
-在聊天時，你可以使用：
-- `quit` or `exit` - 結束會話
-- `clear` - 清除對話紀錄
-- `tokens` - 顯示總 token 使用
-- `cost` - 顯示估計總成本
-
-### Configuration (`config.py`)
-
-從環境變數載入設定：
-```python
-AZURE_OPENAI_ENDPOINT  # 來自金鑰保管庫
-AZURE_OPENAI_API_KEY   # 來自金鑰保管庫
-AZURE_OPENAI_MODEL     # 預設: gpt-4.1
-AZURE_OPENAI_MAX_TOKENS # 預設: 800
-```
-
-## 使用範例
-
-### 基本聊天
-
-```bash
-python chat.py
-```
-
-### 使用自訂模型聊天
-
-```bash
-export AZURE_OPENAI_MODEL=gpt-35-turbo
-python chat.py
-```
-
-### 串流聊天
-
-```bash
-python chat.py --stream
-```
-
-### 範例對話
-
-```
-You: Explain Microsoft Foundry Models Service in 3 sentences.
-Assistant: Microsoft Foundry Models Service is Microsoft Azure's cloud platform offering 
-that provides access to OpenAI's powerful language models. It enables developers 
-to integrate capabilities like gpt-4.1 into their applications with enterprise-grade 
-security and compliance. The service includes features for content filtering, 
-abuse monitoring, and responsible AI practices.
-
-[Tokens used: 89 | Estimated cost: $0.0027]
-
-You: What models are available?
-Assistant: Microsoft Foundry Models Service offers several model families including gpt-4.1 
-(most capable), GPT-3.5-Turbo (faster and cost-effective), and Embeddings models 
-for vector search. Each model has different capabilities, pricing, and token limits.
-
-[Tokens used: 67 | Estimated cost: $0.0020]
-
-Total session: 156 tokens | $0.0047
-```
-
-## 成本管理
-
-### Token 價格 (gpt-4.1)
-
-| Model | Input (per 1K tokens) | Output (per 1K tokens) |
-|-------|----------------------|------------------------|
-| gpt-4.1 | $0.03 | $0.06 |
-| GPT-3.5-Turbo | $0.0015 | $0.002 |
-
-### 估計每月成本
-
-根據使用模式：
-
-| Usage Level | Messages/Day | Tokens/Day | Monthly Cost |
-|-------------|--------------|------------|--------------|
-| **Light** | 20 messages | 3,000 tokens | $3-5 |
-| **Moderate** | 100 messages | 15,000 tokens | $15-25 |
-| **Heavy** | 500 messages | 75,000 tokens | $75-125 |
-
-**基礎基礎設施成本：** $1-2/month (Key Vault + minimal compute)
-
-### 成本優化建議
-
-```bash
-# 1. 對於較簡單的任務使用 GPT-3.5-Turbo（便宜 20 倍）
-export AZURE_OPENAI_MODEL=gpt-35-turbo
-
-# 2. 減少最大 token 數以縮短回應
-export AZURE_OPENAI_MAX_TOKENS=400
-
-# 3. 監控 token 使用量
-python chat.py --show-tokens
-
-# 4. 設定預算警示
-az consumption budget create \
-  --budget-name "openai-budget" \
-  --amount 50 \
-  --time-grain Monthly
-```
-
-## 監控
-
-### 查看 Token 使用
-
-```bash
-# 在 Azure 入口網站：
-# OpenAI 資源 → 指標 → 選取「Token Transaction」
-
-# 或透過 Azure CLI：
-az monitor metrics list \
-  --resource $(azd env get-value AZURE_OPENAI_RESOURCE_ID) \
-  --metric "TokenTransaction" \
-  --start-time $(date -u -d '1 hour ago' '+%Y-%m-%dT%H:%M:%S') \
-  --interval PT1M
-```
-
-### 查看 API 日誌
-
-```bash
-# 串流診斷日誌
-az monitor diagnostic-settings create \
-  --resource $(azd env get-value AZURE_OPENAI_RESOURCE_ID) \
-  --name openai-logs \
-  --logs '[{"category": "Audit", "enabled": true}]' \
-  --workspace $(azd env get-value LOG_ANALYTICS_WORKSPACE_ID)
-
-# 查詢日誌
-az monitor log-analytics query \
-  --workspace $(azd env get-value LOG_ANALYTICS_WORKSPACE_ID) \
-  --analytics-query "AzureDiagnostics | where Category == 'Audit' | top 10 by TimeGenerated"
-```
-
-## 疑難排解
-
-### 問題：「Access Denied」錯誤
-
-**症狀：** 呼叫 API 時出現 403 Forbidden
-
-**解決方法：**
-```bash
-# 1. 確認已獲准存取 OpenAI
-az cognitiveservices account show \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP)
-
-# 2. 檢查 API 金鑰是否正確
-azd env get-value AZURE_OPENAI_API_KEY
-
-# 3. 確認端點 URL 格式
-azd env get-value AZURE_OPENAI_ENDPOINT
-# 應為: https://[name].openai.azure.com/
-```
-
-### 問題：「Rate Limit Exceeded」
-
-**症狀：** 429 Too Many Requests
-
-**解決方法：**
-```bash
-# 1. 檢查目前配額
-az cognitiveservices account deployment show \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --deployment-name gpt-4.1
-
-# 2. 申請提高配額（如有需要）
-# 前往 Azure 入口網站 → OpenAI 資源 → 配額 → 申請提高
-
-# 3. 實作重試邏輯（已在 chat.py 中）
-# 應用程式會自動以指數退避重試
-```
-
-### 問題：「Model Not Found」
-
-**症狀：** 針對部署回傳 404 錯誤
-
-**解決方法：**
-```bash
-# 1. 列出可用的部署
-az cognitiveservices account deployment list \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP)
-
-# 2. 驗證環境中的模型名稱
-echo $AZURE_OPENAI_MODEL
-
-# 3. 更新為正確的部署名稱
-export AZURE_OPENAI_MODEL=gpt-4.1  # 或 gpt-35-turbo
-```
-
-### 問題：高延遲
-
-**症狀：** 回應時間較慢 (>5 seconds)
-
-**解決方法：**
-```bash
-# 1. 檢查區域延遲
-# 部署到最接近使用者的區域
-
-# 2. 減少 max_tokens 以加快回應速度
-export AZURE_OPENAI_MAX_TOKENS=400
-
-# 3. 使用串流以提升使用者體驗
-python chat.py --stream
-```
-
-## 安全最佳實務
-
-### 1. 保護 API 金鑰
-
-```bash
-# 切勿將金鑰提交到原始碼版本控制系統
-# 使用 Key Vault（已設定）
-
-# 定期輪換金鑰
-az cognitiveservices account keys regenerate \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --key-name key1
-```
-
-### 2. 實作內容過濾
-
-```python
-# Microsoft Foundry 模型包含內建的內容過濾功能
-# 在 Azure 入口網站中設定：
-# OpenAI 資源 → 內容過濾器 → 建立自訂過濾器
-
-# 類別：仇恨、性相關、暴力、自我傷害
-# 等級：低、中、高的過濾強度
-```
-
-### 3. 使用託管身分（生產環境）
-
-```bash
-# 在生產部署時，請使用受管身分識別
-# 而非使用 API 金鑰（需要將應用程式託管於 Azure）
-
-# 更新 infra/openai.bicep 以包含：
-# identity: { type: 'SystemAssigned' }
-```
-
-## 開發
-
-### 本機執行
-
-```bash
-# 安裝相依套件
-pip install -r src/requirements.txt
-
-# 設定環境變數
-export AZURE_OPENAI_ENDPOINT="https://[name].openai.azure.com/"
-export AZURE_OPENAI_API_KEY="your-api-key"
-export AZURE_OPENAI_MODEL="gpt-4.1"
-
-# 執行應用程式
+export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
+export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
+KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
+export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
+  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-### 執行測試
+在 PowerShell 中，使用 `.\.venv\Scripts\Activate.ps1` 啟用，並指派環境
+變數時使用 `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
+(；模型也請以相同方式設定)。使用
+`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
+先設定 `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` 。
 
-```bash
-# 安裝測試相依套件
-pip install pytest pytest-cov
+請勿列印、提交或將 API 金鑰貼到問題回報中。CLI 會讀取處理程序
+環境變數；不會 <strong>自行</strong> 擷取 Key Vault 秘密或載入 `.env` 檔案。
+`config.py` 會在啟動時驗證端點、token 限制和溫度。
 
-# 執行測試
-pytest tests/ -v
+預期輸出 (內容與用量會有所不同):
 
-# 啟用覆蓋率
-pytest tests/ --cov=src --cov-report=html
+```text
+Azure OpenAI Chat Application
+Model: gpt-4.1
+...
+You: Say hello in one sentence.
+Assistant: Hello! How can I help you today?
+[Tokens: ... | Cost: $...]
 ```
 
-### 更新模型部署
+指令： `stats` 顯示總計、 `clear` 清除對話記錄，而
+`quit`/`exit` 則 `--stream`, `--show-tokens`, `tokens`,
+或 `cost` 結束工作階段。
+
+## 驗證部署
+
+載入上述 shell 變數後：
 
 ```bash
-# 部署不同的模型版本
-az cognitiveservices account deployment create \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --deployment-name gpt-35-turbo \
-  --model-name gpt-35-turbo \
-  --model-version "0613" \
-  --model-format OpenAI \
-  --sku-capacity 20 \
-  --sku-name "Standard"
+curl --fail-with-body \
+  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
+  -H "Content-Type: application/json" \
+  -H "api-key: $AZURE_OPENAI_API_KEY" \
+  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
+
+az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
 ```
 
-## 清理
+成功：API 傳回 HTTP 200，並包含 `choices[0].message.content` 以及 `usage`;
+保存庫中會列出 `openai-api-key` 和 `openai-endpoint`。ARM 部署成功
+本身並不能驗證推論功能。
+
+## 檔案與設定
+
+```text
+azure.yaml                         # Infrastructure-only AZD project
+infra/main.bicep                   # Subscription deployment
+infra/main.parameters.json         # Environment, location, principal ID
+infra/resources/openai.bicep       # Account + model
+infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
+infra/resources/secrets.bicep      # Writes secrets, no key output
+src/chat.py                        # Interactive CLI
+src/config.py                      # Environment validation
+src/requirements.txt               # Python packages
+```
+
+若要變更已佈建模型的/版本/或容量，請編輯
+`infra/main.bicep` 中的預設值，然後執行 `azd provision`。設定 `AZURE_OPENAI_MODEL` 於您的
+shell 中只會選取一個 <strong>現有部署名稱</strong>; 不會部署另一個模型。
+
+| 執行階段變數 | 預設值 / 來源 |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | 必要；azd 非機密輸出 |
+| `AZURE_OPENAI_API_KEY` | 必要；從 Key Vault 擷取 |
+| `AZURE_OPENAI_MODEL` | `gpt-4.1`；Azure 部署名稱 |
+| `AZURE_OPENAI_MAX_TOKENS` | 800 (驗證範圍 1–4096) |
+| `AZURE_OPENAI_TEMPERATURE` | 0.7 (範圍 0–2) |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 美元；未快取輸入的示意費率 |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 美元；示意輸出費率 |
+
+## 成本與安全性限制
+
+成本顯示是 <strong>估算值</strong>, 而非 Azure 帳單金額。此估算會將 API token
+用量乘以設定費率，且未計入快取輸入折扣、
+區域/SKU 差異、稅金、價格變動或失敗後/重試的呼叫。
+使用其他模型或 SKU 時，請覆寫 <strong>兩項費率</strong> ，並確認目前的
+[Azure OpenAI 定價](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+舉例來說，以預設費率計算，100 個請求各使用 500 個未快取輸入 token 和 200 個輸出 token，
+費用為 `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
+Key Vault 作業與/儲存會產生個別費用。沒有固定的 $50/月
+費用；此本機 CLI 與範本不包含託管運算。
+
+此保存庫使用部署主體的存取原則；這不是 RBAC 或
+受控識別應用程式範例。教學用途會使用公用端點和 API 金鑰驗證。
+調整權限，並在改作正式環境用途前，加入適當的身分識別、/網路
+控制措施。
+
+## 實作練習
+
+### 1. 驗證對話內容並重設
+
+**啟動:** 正在執行的 CLI。 **目標:** 觀察對話記錄。
+說「記住 cedar 這個字」，接著問「我請你記住哪個字？」
+執行 `stats`；兩輪成功的對話應計為交換了兩則訊息。
+執行 `clear` 和 `stats`；交換訊息數應為零 (token 總數仍會保留).
+模型的確切措辭並非固定。
+
+### 2. 變更回應限制
+
+**啟動:** 並結束 CLI，但保留相同的 shell。
+執行 `export AZURE_OPENAI_MAX_TOKENS=100`，重新啟動 `python src/chat.py`，並要求
+簡短說明 azd。確認橫幅顯示 100。
+使用 `unset AZURE_OPENAI_MAX_TOKENS`恢復原設定。較小的回應限制不會
+減少已傳送的歷史訊息 token。
+
+### 常見問題
+
+- **缺少環境變數:** 佈建不會匯出 shell 值；
+  請重複執行匯出步驟。新的終端機也需要重新設定。
+- **讀取 Key Vault 時發生 403:** 請確認 Azure CLI 訂閱/登入狀態，以及主體是否列於
+  保存庫存取原則中。原則變更可能需要一些時間才會生效。
+- **推論時發生 404:** 請檢查部署名稱、端點和部署狀態。
+- **推論時發生 429:** 請等候速率限制重設；並確認區域模型配額。
+  CLI 會從對話記錄中移除失敗的對話輪次，因此重試不會重複計入。
+- **內容長度:** 此範例不會截短過長的對話；請使用 `clear`.
+- **模型無法使用/或已淘汰:** 請查閱目前的模型可用性，並一併更新
+  模型/版本/與 SKU；API 版本和模型版本是不同的設定。
+
+## 清除資源與後續步驟
 
 ```bash
-# 刪除所有 Azure 資源
-azd down --force --purge
-
-# 將移除：
-# - OpenAI 服務
-# - Key Vault（含 90 天軟刪除）
-# - 資源群組
-# - 所有部署與設定
+azd down
+unset AZURE_OPENAI_API_KEY
 ```
 
-## 下一步
+Key Vault 軟刪除保留期限為七天；清除需要另外的權限。
+此專案沒有提交測試套件；請勿執行不存在的 `pytest tests/` 命令。
+擴充程式碼前，請先新增模擬 API 測試。
 
-### 擴充此範例
-
-1. <strong>新增網頁介面</strong> - 建立 React/Vue 前端
-   ```bash
-   # 將前端服務新增到 azure.yaml
-   # 部署到 Azure Static Web Apps
-   ```
-
-2. **實作 RAG** - 新增使用 Azure AI Search 的文件搜尋
-   ```python
-   # 整合 Azure AI Search
-   # 上傳文件並建立向量索引
-   ```
-
-3. **新增 Function Calling** - 啟用工具使用
-   ```python
-   # 在 chat.py 中定義函式
-   # 讓 gpt-4.1 呼叫外部 API
-   ```
-
-4. <strong>多模型支援</strong> - 部署多個模型
-   ```bash
-   # 新增 gpt-35-turbo 及嵌入模型
-   # 實作模型路由邏輯
-   ```
-
-### 相關範例
-
-- **[Retail Multi-Agent](../retail-scenario.md)** - 進階的多代理架構
-- **[Database App](../../../../examples/database-app)** - 新增永久性儲存
-- **[Container Apps](../../../../examples/container-app)** - 以容器化服務部署
-
-### 學習資源
-
-- 📚 [AZD For Beginners Course](../../README.md) - 主要課程首頁
-- 📚 [Microsoft Foundry Models Documentation](https://learn.microsoft.com/azure/ai-services/openai/) - 官方文件
-- 📚 [OpenAI API Reference](https://platform.openai.com/docs/api-reference) - API 詳細資料
-- 📚 [Responsible AI](https://www.microsoft.com/ai/responsible-ai) - 最佳實務
-
-## 其他資源
-
-### 文件
-- **[Microsoft Foundry Models Service](https://learn.microsoft.com/azure/ai-services/openai/)** - 完整指南
-- **[gpt-4.1 Models](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)** - 模型能力
-- **[Content Filtering](https://learn.microsoft.com/azure/ai-services/openai/concepts/content-filter)** - 安全功能
-- **[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)** - azd 參考
-
-### 教學
-- **[OpenAI Quickstart](https://learn.microsoft.com/azure/ai-services/openai/quickstart)** - 首次部署
-- **[Chat Completions](https://learn.microsoft.com/azure/ai-services/openai/how-to/chatgpt)** - 建立聊天應用
-- **[Function Calling](https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling)** - 進階功能
-
-### 工具
-- **[Microsoft Foundry Models Studio](https://oai.azure.com/)** - 網頁式 playground
-- **[Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)** - 撰寫更好提示的指南
-- **[Token Calculator](https://platform.openai.com/tokenizer)** - 估算 token 使用量
-
-### 社群
-- **[Azure AI Discord](https://discord.gg/azure)** - 向社群尋求協助
-- **[GitHub Discussions](https://github.com/Azure-Samples/openai/discussions)** - 問答論壇
-- **[Azure Blog](https://azure.microsoft.com/blog/tag/azure-openai-service/)** - 最新更新
-
----
-
-**🎉 成功！** 你已部署 Microsoft Foundry Models 並建立可運作的聊天應用程式。開始探索 gpt-4.1 的功能，並嘗試不同的提示與使用情境。
-
-**有問題嗎？** [Open an issue](https://github.com/microsoft/AZD-for-beginners/issues) 或查看 [FAQ](../../resources/faq.md)
-
-**成本提醒：** 測試結束後請記得執行 `azd down` 以避免持續費用（活動使用約 $50-100/month）。
+[容器範例](../../../../examples/container-app) · [零售架構藍圖](../retail-scenario.md) ·
+[課程首頁](../../README.md) · [回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

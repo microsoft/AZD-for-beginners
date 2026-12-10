@@ -1,120 +1,122 @@
-# AZD Basics - 認識 Azure Developer CLI
+# AZD 基礎 - 核心概念與基礎知識
 
-# AZD Basics - 核心概念與基礎知識
-
-**章節導航:**
-- **📚 課程首頁**: [初學者的 AZD](../../README.md)
-- **📖 目前章節**: 第一章 - 基礎與快速入門
-- **⬅️ 上一章**: [課程總覽](../../README.md#-chapter-1-foundation--quick-start)
+**章節導覽：**
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 1 章 - 基礎與快速入門
+- **⬅️ 上一章**: [課程概覽](../../README.md#-chapter-1-foundation--quick-start)
 - **➡️ 下一章**: [安裝與設定](installation.md)
-- **🚀 下一章節**: [第二章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 下一章**: [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## 介紹
+## 簡介
 
-本課程介紹 Azure Developer CLI（azd），這是一款強大的命令列工具，加快您從本機開發到 Azure 部署的流程。您將學習基礎概念、核心功能，並了解 azd 如何簡化雲端原生應用的部署。
+> 已根據 `azd 1.37.2` 審閱（2026 年 11 月）。Bash 命令使用帶引號的佔位符，請務必替換。範本工作流程使用 `.` 初始化目前目錄；如果沒有提供目錄參數，範本初始化會建立子目錄，而且不會更改 Shell 的工作目錄。進階程式碼片段僅供說明，並非完整專案。
+
+本課程會介紹 Azure Developer CLI (azd)，這是一款功能強大的命令列工具，可加快你從本機開發到部署至 Azure 的進程。你將學習基本概念和核心功能，並了解 azd 如何簡化雲端原生應用程式的部署。
 
 ## 學習目標
 
-課程結束後，您將能夠：
-- 理解什麼是 Azure Developer CLI 及其主要用途
-- 學習範本、環境與服務的核心概念
-- 探索包括範本驅動開發與基礎架構即程式碼的關鍵功能
-- 理解 azd 專案結構與工作流程
-- 準備安裝與設定 azd，建立您的開發環境
+完成本課程後，你將能夠：
+- 了解 Azure Developer CLI 是甚麼及其主要用途
+- 學習範本、環境和服務等核心概念
+- 探索範本驅動開發和基礎結構即程式碼等主要功能
+- 了解 azd 專案結構和工作流程
+- 為開發環境安裝及設定 azd 做好準備
 
 ## 學習成果
 
-完成本課後，您能：
-- 解釋 azd 在現代雲端開發流程中的角色
-- 識別 azd 專案結構中的各組件
-- 描述範本、環境與服務如何協同運作
-- 了解使用 azd 基礎架構即程式碼的好處
-- 辨識不同 azd 指令及其用途
+完成本課程後，你將能夠：
+- 說明 azd 在現代雲端開發工作流程中的角色
+- 識別 azd 專案結構的組成部分
+- 描述範本、環境和服務如何協同運作
+- 了解使用 azd 實踐基礎結構即程式碼的好處
+- 識別不同的 azd 命令及其用途
 
-## 什麼是 Azure Developer CLI（azd）？
+## 甚麼是 Azure Developer CLI (azd)？
 
-Azure Developer CLI（azd）是一款命令行工具，設計用於加速您從本機開發到 Azure 部署的流程。它簡化了在 Azure 上建立、部署與管理雲端原生應用的過程。
+Azure Developer CLI (azd) 是一款命令列工具，旨在加快你從本機開發到部署至 Azure 的進程。它簡化了在 Azure 上建置、部署和管理雲端原生應用程式的流程。
 
-### azd 可以部署哪些東西？
+### 你可以使用 azd 部署甚麼？
 
-azd 支援廣泛的工作負載，而且列表持續增加。今天，您可以使用 azd 部署：
+azd 支援各種工作負載，而且支援範圍持續擴大。現時，你可以使用 azd 部署：
 
-| 工作負載類型 | 範例 | 同一工作流程？ |
-|--------------|-------|---------------|
-| <strong>傳統應用程式</strong> | 網頁應用、REST API、靜態網站 | ✅ `azd up` |
-| <strong>服務與微服務</strong> | 容器應用、函式應用、多服務後端 | ✅ `azd up` |
-| **AI 驅動應用程式** | 內建 Microsoft Foundry 模型的聊天應用、具 AI 搜尋的 RAG 解決方案 | ✅ `azd up` |
-| <strong>智慧代理</strong> | Foundry 托管代理、多代理協調 | ✅ `azd up` |
+| 工作負載類型 | 範例 | 工作流程相同？ |
+|---------------|----------|----------------|
+| <strong>傳統應用程式</strong> | Web 應用程式、REST API、靜態網站 | ✅ `azd up` |
+| <strong>服務和微服務</strong> | Container Apps、Function Apps、多服務後端 | ✅ `azd up` |
+| **AI 應用程式** | 使用 Microsoft Foundry Models 的聊天應用程式、使用 AI Search 的 RAG 解決方案 | ✅ `azd up` |
+| <strong>智能代理程式</strong> | 由 Foundry 託管的代理程式、多代理程式協調 | ✅ `azd up` |
 
-關鍵是<strong>無論您部署什麼，azd 的生命週期保持一致</strong>。您會初始化專案、佈建基礎架構、部署程式碼、監控應用，以及清理資源—不論是簡單網站還是複雜 AI 代理。
+關鍵在於，**無論你部署甚麼，azd 的生命週期都維持不變**。你會初始化專案、佈建基礎結構、部署程式碼、監察應用程式，並在完成後清理資源——無論部署的是簡單網站還是複雜的 AI 代理程式，流程都一樣。
 
-這種連貫性是刻意設計的。azd 把 AI 能力視為應用可使用的另一種類型服務，而非根本不同的東西。從 azd 角度來看，使用 Microsoft Foundry 模型的聊天端點只是另一個需要設定與部署的服務。
+這種一致性是刻意設計的。azd 將 AI 功能視為應用程式可使用的另一類服務，而不是截然不同的事物。從 azd 的角度來看，由 Microsoft Foundry Models 支援的聊天端點，只是另一項需要設定和部署的服務。
 
-### 🎯 為何使用 AZD？實務比較
+### 🎯 為甚麼使用 AZD？實際比較
 
-讓我們比較一下部署簡單的網頁應用＋資料庫的流程：
+讓我們比較部署附帶資料庫的簡單 Web 應用程式：
 
-#### ❌ 沒有 AZD：手動 Azure 部署（30 分鐘以上）
+#### ❌ 不使用 AZD：手動部署至 Azure（30 分鐘以上）
+
+**這是 Bash 比較示例，並非可直接執行的應用程式入門範本。** 假設已有應用程式程式碼、唯一的資源名稱、Azure CLI 驗證，以及所需的任何 CLI 擴充功能。請使用下方的範本練習完成受支援的端對端流程。
 
 ```bash
-# 第一步：建立資源群組
+# Step 1: Create resource group
 az group create --name myapp-rg --location eastus
 
-# 第二步：建立應用服務計劃
+# Step 2: Create App Service Plan
 az appservice plan create --name myapp-plan \
   --resource-group myapp-rg \
   --sku B1 --is-linux
 
-# 第三步：建立網站應用
+# Step 3: Create Web App
 az webapp create --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --plan myapp-plan \
-  --runtime "NODE:18-lts"
+  --runtime "NODE:22-lts"
 
-# 第四步：建立 Cosmos DB 帳戶（需時 10-15 分鐘）
+# Step 4: Create Cosmos DB account (10-15 minutes)
 az cosmosdb create --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --kind MongoDB
 
-# 第五步：建立資料庫
+# Step 5: Create database
 az cosmosdb mongodb database create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --name tododb
 
-# 第六步：建立集合
+# Step 6: Create collection
 az cosmosdb mongodb collection create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --database-name tododb \
   --name todos
 
-# 第七步：取得連接字串
+# Step 7: Get connection string
 CONN_STR=$(az cosmosdb keys list \
   --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --type connection-strings \
   --query "connectionStrings[0].connectionString" -o tsv)
 
-# 第八步：配置應用程式設定
+# Step 8: Configure app settings
 az webapp config appsettings set \
   --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --settings MONGODB_URI="$CONN_STR"
 
-# 第九步：啟用紀錄
+# Step 9: Enable logging
 az webapp log config --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --application-logging filesystem \
   --detailed-error-messages true
 
-# 第十步：設定 Application Insights
+# Step 10: Set up Application Insights
 az monitor app-insights component create \
   --app myapp-insights \
   --location eastus \
   --resource-group myapp-rg
 
-# 第十一步：將 App Insights 連結至網站應用
+# Step 11: Link App Insights to Web App
 INSTRUMENTATION_KEY=$(az monitor app-insights component show \
   --app myapp-insights \
   --resource-group myapp-rg \
@@ -125,230 +127,240 @@ az webapp config appsettings set \
   --resource-group myapp-rg \
   --settings APPINSIGHTS_INSTRUMENTATIONKEY="$INSTRUMENTATION_KEY"
 
-# 第十二步：本地端建置應用程式
+# Step 12: Build application locally
 npm install
 npm run build
 
-# 第十三步：建立部署套件
+# Step 13: Create deployment package
 zip -r app.zip . -x "*.git*" "node_modules/*"
 
-# 第十四步：部署應用程式
+# Step 14: Deploy application
 az webapp deployment source config-zip \
   --resource-group myapp-rg \
   --name myapp-web-unique123 \
   --src app.zip
 
-# 第十五步：等待並祈禱它能運作 🙏
-# （無自動驗證，需要手動測試）
+# Step 15: Wait and pray it works 🙏
+# (No automated validation, manual testing required)
 ```
 
 **問題：**
-- ❌ 需要記住並按順序執行 15+ 指令
-- ❌ 30-45 分鐘的手動操作
-- ❌ 容易犯錯（打錯字或參數錯誤）
-- ❌ 連接字串洩露在終端機歷史紀錄
-- ❌ 失敗無自動回滾
-- ❌ 難以團隊複製
-- ❌ 每次差異很大（不可重現）
+- ❌ 需要記住並按順序執行 15 個以上的命令
+- ❌ 需要 30 至 45 分鐘手動操作
+- ❌ 容易出錯（打錯字、參數錯誤）
+- ❌ 憑證需要明確處理；偵錯記錄和 Shell 追蹤可能會洩露憑證
+- ❌ 發生問題時沒有自動復原功能
+- ❌ 難以為團隊成員重現部署
+- ❌ 每次操作都不同（無法重現）
 
-#### ✅ 使用 AZD：自動化部署（5 指令，10-15 分鐘）
+#### ✅ 使用 AZD：自動化部署（5 個命令，10 至 15 分鐘）
 
 ```bash
-# 第一步：從範本初始化
-azd init --template todo-nodejs-mongo
+# Step 1: Initialize from template
+azd init --template todo-nodejs-mongo .
 
-# 第二步：驗證身份
+# Step 2: Authenticate
 azd auth login
 
-# 第三步：建立環境
-azd env new dev
+# Step 3: Select the environment created during init
+azd env select dev
 
-# 第四步：預覽變更（可選但建議）
+# Step 4: Preview changes (optional but recommended)
 azd provision --preview
 
-# 第五步：部署所有內容
+# Step 5: Deploy everything
 azd up
 
-# ✨ 完成！所有項目已部署、配置並監控
+# ✨ Done! Everything is deployed, configured, and monitored
 ```
 
-**優點：**
-- ✅ **5 個指令**，取代 15+ 手動步驟
-- ✅ 總時間 **10-15 分鐘**（大部分在等待 Azure）
-- ✅ <strong>手動錯誤更少</strong>，一致且範本驅動的工作流程
-- ✅ <strong>安全管理秘密</strong>，許多範本使用 Azure 管理的秘密存放
-- ✅ <strong>可重複部署</strong>，每次同一流程
-- ✅ <strong>完全可重現</strong>，結果一致
-- ✅ <strong>團隊友善</strong>，任何人用相同指令都能部署
-- ✅ <strong>基礎架構即程式碼</strong>，Bicep 範本版本控管
-- ✅ <strong>內建監控</strong>，自動設定 Application Insights
+**好處：**
+- ✅ **5 個命令**，相比手動操作的 15 個以上步驟
+- ✅ **總共 10 至 15 分鐘**（大部分時間用於等待 Azure）
+- ✅ <strong>減少手動錯誤</strong> - 一致的範本驅動工作流程
+- ✅ <strong>安全處理密碼</strong> - 許多範本會使用由 Azure 管理的密碼儲存空間
+- ✅ <strong>可重複部署</strong> - 每次使用相同工作流程
+- ✅ <strong>可重複的基礎結構定義</strong> - 仍受配額、區域供應情況和範本版本限制
+- ✅ <strong>適合團隊使用</strong> - 任何人都可以使用相同命令部署
+- ✅ <strong>基礎結構即程式碼</strong> - 以版本控制管理的 Bicep 範本
+- ✅ <strong>由範本定義監察功能</strong> - 範本包含 Application Insights 時即可使用
 
-### 📊 時間與錯誤減少比較
+### 所需時間與可靠性
 
-| 指標 | 手動部署 | AZD 部署 | 改善幅度 |
-|:-----|:---------|:---------|:----------|
-| <strong>指令數量</strong> | 15+ | 5 | 少 67% |
-| <strong>時間</strong> | 30-45 分鐘 | 10-15 分鐘 | 快 60% |
-| <strong>錯誤率</strong> | 約 40% | <5% | 降 88% |
-| <strong>一致性</strong> | 低（手動） | 100%（自動） | 完美 |
-| <strong>團隊上手時間</strong> | 2-4 小時 | 30 分鐘 | 快 75% |
-| <strong>回滾時間</strong> | 30 分鐘以上（手動） | 2 分鐘（自動） | 快 93% |
+上述時間僅為估算，並非基準測試。azd 可減少你需要協調的命令數目，但不能保證部署時間、杜絕錯誤，或提供自動應用程式／資料庫復原功能。請在原始碼控制中保留可正常運作的版本，並測試復原程序。
 
 ## 核心概念
 
 ### 範本
-範本是 azd 的基礎。它包含：
-- <strong>應用程式程式碼</strong> - 您的源碼與依賴
-- <strong>基礎架構定義</strong> - 以 Bicep 或 Terraform 定義的 Azure 資源
-- <strong>設定檔</strong> - 設定值與環境變數
-- <strong>部署腳本</strong> - 自動部署工作流程
+範本是 azd 的基礎，包含：
+- <strong>應用程式程式碼</strong> - 你的原始碼和相依項目
+- <strong>基礎結構定義</strong> - 使用 Bicep 或 Terraform 定義的 Azure 資源
+- <strong>設定檔</strong> - 設定和環境變數
+- <strong>部署指令碼</strong> - 自動化部署工作流程
 
 ### 環境
 環境代表不同的部署目標：
-- <strong>開發環境</strong> - 用於測試與開發
-- <strong>預備環境</strong> - 上線前環境
-- <strong>生產環境</strong> - 實際運行的生產環境
+- <strong>開發</strong> - 用於測試和開發
+- <strong>預備</strong> - 上線前的環境
+- <strong>生產</strong> - 正式生產環境
 
-每個環境維護：
-- Azure 資源群組
-- 設定參數
+每個環境各自維護：
+- 環境名稱和值；資源隔離方式取決於基礎結構範本
+- 設定
 - 部署狀態
 
 ### 服務
-服務是應用的構建模組：
-- <strong>前端</strong> - 網頁應用、SPA
+`azure.yaml` 中的服務描述可部署的應用程式元件：
+- <strong>前端</strong> - Web 應用程式、單頁應用程式 (SPA)
 - <strong>後端</strong> - API、微服務
-- <strong>資料庫</strong> - 資料存放方案
-- <strong>儲存</strong> - 檔案與 Blob 儲存
+
+資料庫和儲存空間通常會佈建為基礎結構資源，而非虛構 `host: postgres` 之類的服務主機。
 
 ## 主要功能
 
 ### 1. 範本驅動開發
 ```bash
-# 瀏覽可用模板
+# Browse available templates
 azd template list
 
-# 從模板初始化
-azd init --template <template-name>
+# Initialize from a template
+azd init --template "<template-name>" .
 ```
 
-### 2. 基礎架構即程式碼
-- **Bicep** - Azure 的特定語言
-- **Terraform** - 多雲基礎架構工具
-- **ARM 範本** - Azure 資源管理器範本
+### 2. 基礎結構即程式碼
+- **Bicep** - Azure 的領域專用語言
+- **Terraform** - 多雲基礎結構工具
+- Bicep 會編譯為 ARM 範本；原始 ARM JSON 並非獨立的內建 `infra.provider`。
 
-### 3. 整合工作流程
+### 3. 整合式工作流程
 ```bash
-# 完整部署工作流程
-azd up            # 配置＋部署，這是首次設置時無需手動操作的流程
+# Complete deployment workflow
+azd up            # Provision + Deploy this is hands off for first time setup
 
-# 🧪 新增：部署前預覽基礎設施變更（安全）
-azd provision --preview    # 模擬基礎設施部署而不做出實際更改
+# 🧪 NEW: Preview infrastructure changes before deployment (SAFE)
+azd provision --preview    # Simulate infrastructure deployment without making changes
 
-azd provision     # 如果更新基礎設施，使用此方法創建 Azure 資源
-azd deploy        # 部署應用程式代碼或在更新後重新部署應用程式代碼
-azd down          # 清理資源
+azd provision     # Create Azure resources if you update the infrastructure use this
+azd deploy        # Deploy application code or redeploy application code once update
+azd down          # Clean up resources
 ```
 
-#### 🛡️ 使用預覽進行安全基礎架構規劃
-`azd provision --preview` 指令是安全部署的重大利器：
-- <strong>模擬執行</strong> - 顯示將被建立、修改或刪除的資源
-- <strong>零風險</strong> - 不會對 Azure 環境做出實際更改
-- <strong>團隊協作</strong> - 部署前共享預覽結果
-- <strong>成本估算</strong> - 事先了解資源花費
+#### 🛡️ 使用預覽功能安全規劃基礎結構
+`azd provision --preview` 命令為安全部署帶來重大改變：
+- <strong>模擬執行分析</strong> - 顯示將會建立、修改或刪除的項目
+- <strong>不會套用基礎結構變更</strong> - 檢視提供者的變更；由於專案掛鉤可能會執行具副作用的命令，請先檢查這些掛鉤
+- <strong>團隊協作</strong> - 在部署前分享預覽結果
+- <strong>成本規劃參考</strong> - 檢查建議的 SKU，然後使用 Azure 定價計算機計算價格；預覽不會計算價格
 
 ```bash
-# 範例預覽工作流程
-azd provision --preview           # 查看將會更改的內容
-# 審查輸出，與團隊討論
-azd provision                     # 自信地套用更改
+# Example preview workflow
+azd provision --preview           # See what will change
+# Review the output, discuss with team
+azd provision                     # Apply changes with confidence
 ```
 
-### 📊 視覺化：AZD 開發工作流程
+### 📊 圖解：AZD 開發工作流程
 
 ```mermaid
 graph LR
-    A[azd 初始化] -->|初始化專案| B[azd 認證登入]
-    B -->|認證| C[azd 新環境]
-    C -->|建立環境| D{首次部署？}
-    D -->|是| E[azd 啟動]
-    D -->|否| F[azd 提供資源 --預覽]
-    F -->|檢視變更| G[azd 提供資源]
-    E -->|提供資源及部署| H[資源運行中]
-    G -->|更新基礎設施| H
-    H -->|監控| I[azd 監控]
-    I -->|修改程式碼| J[azd 部署]
-    J -->|只重新部署程式碼| H
-    H -->|清理| K[azd 關閉]
+    %% Initialization Phase
+    subgraph Setup & Init
+        A[azd init] -->|Initialize project| B[azd auth login]
+        B -->|Authenticate| C[azd env new]
+        C -->|Create environment| D{First deployment?}
+    end
+
+    %% Deployment Phase
+    D -->|Yes| E[azd up]
+    D -->|No| F[azd provision --preview]
     
-    style A fill:#e1f5fe
-    style E fill:#c8e6c9
-    style F fill:#fff9c4
-    style H fill:#c5e1a5
-    style K fill:#ffcdd2
+    F -->|Review changes| G[azd provision]
+    
+    %% Operational Phase
+    E -->|Provisions & deploys| H((Resources running))
+    G -->|Updates infrastructure| H
+    
+    H -->|Monitor logs/metrics| I[azd monitor]
+    
+    %% Daily Dev Loop
+    J[azd deploy] -->|Redeploy code only| H
+    H -->|Make code changes| J
+    
+    %% Cleanup
+    H -->|Teardown resources| K[azd down]
+
+    %% Styling
+    style A fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style F fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
+    style H fill:#d1c4e9,stroke:#512da8,stroke-width:2px
+    style J fill:#e1f5fe,stroke:#01579b,stroke-width:1px
+    style K fill:#ffcdd2,stroke:#c62828,stroke-width:2px
 ```
 
 **工作流程說明：**
-1. **Init** - 從範本或新專案起步
-2. **Auth** - 驗證 Azure 身份
-3. **Environment** - 建立隔離部署環境
-4. **Preview** - 🆕 先預覽基礎架構變更（安全流程）
-5. **Provision** - 建立／更新 Azure 資源
-6. **Deploy** - 推送應用程式程式碼
-7. **Monitor** - 監控應用程式效能
-8. **Iterate** - 修改並重新部署程式碼
-9. **Cleanup** - 完成後移除資源
+1. <strong>初始化</strong> - 使用範本或新專案開始
+2. <strong>驗證</strong> - 使用 Azure 進行驗證
+3. <strong>環境</strong> - 建立隔離的部署環境
+4. <strong>預覽</strong> - 🆕 一律先預覽基礎結構變更（安全做法）
+5. <strong>佈建</strong> - 建立／更新 Azure 資源
+6. <strong>部署</strong> - 發佈你的應用程式程式碼
+7. <strong>監察</strong> - 觀察應用程式效能
+8. <strong>反覆改進</strong> - 作出變更並重新部署程式碼
+9. <strong>清理</strong> - 完成後移除資源
 
 ### 4. 環境管理
 ```bash
-# 建立及管理環境
-azd env new <environment-name>
-azd env select <environment-name>
+# Create and manage environments
+azd env new "<environment-name>"
+azd env select "<environment-name>"
 azd env list
 ```
 
-### 5. 擴充與 AI 指令
+### 5. 擴充功能和 AI 命令
 
-azd 使用擴充系統，增加核心 CLI 以外的功能。這在 AI 工作負載中特別有用：
+azd 使用擴充功能系統，為核心 CLI 加入更多功能，對 AI 工作負載尤其有用：
 
 ```bash
-# 列出可用的擴充套件
+# List available extensions
 azd extension list
 
-# 安裝 Foundry 代理擴充套件
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# 從清單初始化 AI 代理項目
-azd ai agent init -m agent-manifest.yaml
+# Initialize an AI agent project interactively
+azd ai agent init
 
-# 測試已部署的代理（顯示延遲和首字節時間）
+# Test a deployed agent (shows latency and time-to-first-byte)
 azd ai agent invoke
 
-# 啟動用於 AI 輔助開發的 MCP 伺服器（Alpha）
+# Start the MCP server for AI-assisted development (Alpha)
 azd mcp start
 ```
 
-**代理生命週期，端到端。** 安裝 `azure.ai.agents` 後，透過單一工作流程，從想法到運轉且監控的代理程式。開始時不必全部使用，只要知道流程：
+**代理程式的端對端生命週期。** GA `microsoft.foundry` 套件包含 `azure.ai.agents` 和另外六個核心擴充功能。請另外安裝 `azure.ai.evaluations` 以作評估。此工作流程請使用 `azd >= 1.37.0`。你不必在第一天就用上所有這些功能：
 
-| 階段 | 指令 | 功能說明 |
-|------|-------|----------|
-| <strong>腳手架</strong> | `azd ai agent init -m <manifest>` | 從清單生成代理專案 |
-| <strong>測試</strong> | `azd ai agent invoke` | 呼叫代理並查看回應時間 |
-| <strong>評估</strong> | `azd ai agent eval generate` | 為代理建立評估資料集 |
-| <strong>優化</strong> | `azd ai agent optimize` | 依資料優化代理指令 |
-| <strong>檢視</strong> | `azd ai agent endpoint show` | 查看運作中的端點設定 |
-| <strong>清理</strong> | `azd ai agent delete` | 刪除托管代理及所有版本 |
+| 階段 | 命令 | 功能 |
+|-------|---------|--------------|
+| <strong>建立範本</strong> | `azd ai agent init --template <path-to-azure.yaml>` | 使用目前的代理程式專案範本 |
+| <strong>在本機執行</strong> | `azd ai agent run`，然後在另一個終端機執行 `azd ai agent invoke --local "Test prompt"` | 在 Agent Inspector 中檢查本機活動；模型呼叫仍會使用 Azure |
+| <strong>部署</strong> | `azd deploy` | 對於程式碼模式的託管代理程式，上傳原始碼以進行遠端 Foundry 建置 |
+| <strong>測試</strong> | `azd ai agent invoke` | 呼叫代理程式並查看回應時間 |
+| <strong>評估</strong> | `azd ai eval init`、`generate`、`run start` | 使用獨立擴充功能設定、部署和執行評估 |
+| <strong>改進</strong> | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | 重用相容的評估來最佳化代理程式 |
+| <strong>檢查</strong> | `azd ai agent endpoint show` | 查看即時端點設定 |
+| <strong>清理</strong> | `azd ai agent delete` | 刪除託管代理程式及其所有版本 |
 
-> 擴充詳細說明見 [第二章：AI 優先開發](../chapter-02-ai-development/agents.md) 及 [AZD AI CLI 指令](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 參考資料。
+> 請從 [GA 託管代理程式逐步指南](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) 開始，當中涵蓋先決條件、佈建和安全清理。你可以在 [AZD AI CLI 命令](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)參考資料中進一步了解擴充功能。
 
 ## 📁 專案結構
 
-典型 azd 專案結構：
+一般 azd 專案結構：
 ```
 my-app/
-├── .azd/                    # azd configuration
-│   └── config.json
-├── .azure/                  # Azure deployment artifacts
+├── .azure/                  # Local environments and selected-environment config
+│   ├── config.json
+│   └── dev/.env
 ├── .devcontainer/          # Development container config
 ├── .github/workflows/      # GitHub Actions
 ├── .vscode/               # VS Code settings
@@ -389,305 +401,298 @@ hooks:
 ```
 
 ### .azure/config.json
-環境專屬設定：
+專案本機的預設環境選擇（示例；由 azd 管理）：
 ```json
 {
-  "version": 1,
-  "defaultEnvironment": "dev",
-  "environments": {
-    "dev": {
-      "subscriptionId": "your-subscription-id",
-      "location": "eastus"
-    }
-  }
+  "defaultEnvironment": "dev"
 }
 ```
 
-## 🎪 常見工作流程與實作練習
+## 🎪 常見工作流程及實作練習
 
-> **💡 學習秘訣：** 按順序完成這些練習，逐步建立您的 AZD 技能。
+> **💡 學習提示：** 請按順序完成這些練習，逐步提升 AZD 技能。
 
-### 🎯 練習 1：初始化您的第一個專案
+### 🎯 練習 1：初始化你的第一個專案
 
-**目標：** 建立 AZD 專案並探索結構
+**目標：** 建立 AZD 專案並探索其結構
 
 **步驟：**
 ```bash
-# 使用已驗證的範本
-azd init --template todo-nodejs-mongo
+# Use a proven template
+mkdir azd-basics-practice
+cd azd-basics-practice
+# Choose "dev" for the environment name when prompted
+azd init --template todo-nodejs-mongo .
 
-# 探索已產生的檔案
-ls -la  # 查看包括隱藏檔案的所有檔案
+# Explore the generated files
+ls -la  # View all files including hidden ones
 
-# 建立的主要檔案：
-# - azure.yaml (主要設定)
-# - infra/ (基礎設施程式碼)
-# - src/ (應用程式程式碼)
+# Key files created:
+# - azure.yaml (main config)
+# - infra/ (infrastructure code)
+# - src/ (application code)
 ```
 
-**✅ 成功標準：** 您擁有 azure.yaml、infra/ 與 src/ 目錄
+**✅ 成功條件：** 你已擁有 azure.yaml、infra/ 和 src/ 目錄
 
 ---
 
-### 🎯 練習 2：部署到 Azure
+### 🎯 練習 2：部署至 Azure
 
 **目標：** 完成端對端部署
 
 **步驟：**
 ```bash
-# 1. 驗證身份
-az login && azd auth login
+# 1. Authenticate
+azd auth login
 
-# 2. 建立環境
-azd env new dev
+# 2. Select the dev environment created in Exercise 1
+azd env select dev
 azd env set AZURE_LOCATION eastus
 
-# 3. 預覽更改（建議）
+# 3. Preview changes (RECOMMENDED)
 azd provision --preview
 
-# 4. 部署所有內容
+# 4. Deploy everything
 azd up
 
-# 5. 驗證部署
-azd show    # 查看你的應用程式網址
+# 5. Verify deployment
+azd show    # View your app URL
 ```
 
-**預估時間：** 10-15 分鐘  
-**✅ 成功標準：** 瀏覽器開啟應用程式網址
+**預計時間：** 10 至 15 分鐘  
+**✅ 成功條件：** 應用程式網址可在瀏覽器中開啟
 
 ---
 
-### 🎯 練習 3：多環境部署
+### 🎯 練習 3：多個環境
 
-**目標：** 部署至 dev 與 staging 環境
+**目標：** 部署至開發和預備環境
 
 **步驟：**
 ```bash
-# 已經有開發環境，建立測試環境
+# Already have dev, create staging
 azd env new staging
 azd env set AZURE_LOCATION westus2
 azd up
 
-# 在它們之間切換
+# Switch between them
 azd env list
 azd env select dev
 ```
 
-**✅ 成功標準：** Azure 入口網站中有兩個資源群組
+**✅ 成功條件：** Azure 入口網站中有兩個獨立的資源群組
+
+**清理：** 練習 3 會建立第二個需付費的部署。完成後請刪除兩個部署：
+
+```bash
+azd down --environment dev
+azd down --environment staging
+```
 
 ---
 
-### 🛡️ 徹底重置：`azd down --force --purge`
+### 🛡️ 破壞性清理：`azd down --force --purge`
 
-需要完全重設時：
+當你確定要刪除所選環境的 Azure 資源時：
 
 ```bash
 azd down --force --purge
 ```
 
 **功能：**
-- `--force`：無確認提示
-- `--purge`：刪除所有本機狀態與 Azure 資源
+- `--force`：不會顯示確認提示
+- `--purge`：亦會永久刪除受支援的軟刪除資源（例如 Key Vault），但須視乎清除保護設定而定。它不會刪除本機的 `.azure/` 目錄。
 
-**使用時機：**
-- 部署中途失敗
-- 切換專案
-- 需要全新開始
+**適用時機：** 不再需要臨時環境時。遇到驗證、配額或設定錯誤時，不要把破壞性清理當作首選解決方法。
 
 ---
 
 ## 🎪 原始工作流程參考
 
-### 新專案啟動
+### 開始新專案
 ```bash
-# 方法 1：使用現有模板
-azd init --template todo-nodejs-mongo
+# Method 1: Use existing template
+azd init --template todo-nodejs-mongo .
 
-# 方法 2：從頭開始
+# Method 2: Start from scratch
 azd init
 
-# 方法 3：使用當前目錄
+# Method 3: Use current directory
 azd init .
 ```
 
 ### 開發週期
 ```bash
-# 設定開發環境
+# Set up development environment
 azd auth login
 azd env new dev
 azd env select dev
 
-# 部署所有項目
+# Deploy everything
 azd up
 
-# 進行更改並重新部署
+# Make changes and redeploy
 azd deploy
 
-# 完成後清理
-azd down --force --purge # Azure Developer CLI 中的命令是對您環境的**硬重置**——特別適用於排解部署失敗、清理孤立資源或準備全新重新部署時。
+# Clean up when done
+azd down --force --purge # Deletes this environment's discovered Azure resources; review before forcing deletion.
 ```
 
-## 理解 `azd down --force --purge`
-`azd down --force --purge` 是一個強大的指令，可以完整拆除您的 azd 環境及其所有關聯資源。以下是每個參數的說明：
+## 了解 `azd down --force --purge`
+`azd down --force --purge` 命令可以徹底拆除 azd 環境及所有相關資源。以下說明各個旗標的作用：
 ```
 --force
 ```
-- 跳過確認提示。
-- 適合無法手動輸入的自動化或腳本運作。
-- 確保拆除流程不中斷，即使 CLI 偵測到不一致。
+- 略過確認提示。
+- 適用於無法手動輸入的自動化或指令碼。
+- 不會略過權限、清除保護或刪除失敗等問題。
 
 ```
 --purge
 ```
-刪除<strong>所有關聯的元資料</strong>，包括：
-環境狀態
-本機 `.azure` 資料夾
-快取的部署資訊
-防止 azd 繼續「記憶」先前的部署，避免資源群組錯置或陳舊的登錄參考。
+在沒有額外確認的情況下，永久刪除受支援的 Azure 軟刪除資源。清除保護和權限限制仍然適用。它<strong>不會</strong>移除本機環境或 `.azure/` 資料夾。
 
-### 為什麼兩者一起用？
-當 `azd up` 因為殘留狀態或部分部署卡住時，這套組合確保得到<strong>乾淨的初始狀態</strong>。
 
-特別適用於 Azure 入口網站中手動刪除資源後，或切換範本、環境或資源群組命名規則時。
+### 為甚麼要同時使用兩者？
+只有在你確定要刪除所選環境的 Azure 資源及清除可復原資源時，才同時使用兩者。這是破壞性清理，不是一般的修復方式或本機狀態重設方法。
 
-### 管理多環境
+在 Azure 入口網站手動刪除資源後，或切換範本、環境或資源群組命名慣例時，這項功能尤其有用。
+
+
+### 管理多個環境
 ```bash
-# 建立預備環境
+# Create staging environment
 azd env new staging
 azd env select staging
 azd up
 
-# 切換回開發環境
+# Switch back to dev
 azd env select dev
 
-# 比較環境
+# Compare environments
 azd env list
 ```
 
-## 🔐 認證與憑證
+## 🔐 驗證和憑證
 
-了解認證對成功部署 azd 至關重要。Azure 使用多種認證方式，azd 也使用與其他 Azure 工具相同的憑證鏈。
+請區分部署驗證（`azd auth login`）與應用程式 SDK 驗證（`DefaultAzureCredential`）。兩者各自獨立。azd 預設不會使用 Azure CLI 憑證。
 
-### Azure CLI 認證（`az login`）
+### Azure CLI 驗證（`az login`）
 
-使用 azd 前，需先透過 Azure CLI 驗證身分。最常用方式是：
+執行 `azd auth login` 以供 azd 使用。以下 Azure CLI 命令屬可選項目，會另外驗證 `az` 命令：
 
 ```bash
-# 互動式登入（開啟瀏覽器）
+# Interactive login (opens browser)
 az login
 
-# 使用指定租戶登入
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# 使用服務主體登入
-az login --service-principal -u <app-id> -p <password> --tenant <tenant-id>
+# Login with service principal
+az login --service-principal -u "<app-id>" -p "<password>" --tenant "<tenant-id>"
 
-# 檢查當前登入狀態
+# Check current login status
 az account show
 
-# 列出可用訂閱
+# List available subscriptions
 az account list --output table
 
-# 設定預設訂閱
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### 認證流程
-1. <strong>互動式登入</strong>：開啟預設瀏覽器完成驗證
-2. <strong>裝置碼流程</strong>：適用於無法使用瀏覽器的環境
-3. <strong>服務主體</strong>：用於自動化和 CI/CD 場景
-4. <strong>受管身份</strong>：用於 Azure 托管的應用程式
+### 驗證流程
+1. <strong>互動式登入</strong>：開啟你的預設瀏覽器以進行驗證
+2. <strong>裝置代碼流程</strong>：適用於無法存取瀏覽器的環境
+3. <strong>服務主體</strong>：適用於自動化和 CI/CD 情境
+4. <strong>受控識別碼</strong>：適用於由 Azure 託管的應用程式
 
-### DefaultAzureCredential 憑證鏈
+### DefaultAzureCredential 鏈
 
-`DefaultAzureCredential` 是一種簡化驗證體驗的憑證類型，會自動依序嘗試多種憑證來源：
+`DefaultAzureCredential` 是一種認證類型，會按特定順序自動嘗試多個認證來源，提供簡化的驗證體驗：
 
-#### 憑證鏈順序
+#### 應用程式 SDK 認證鏈
+
+確切的認證鏈視乎 Azure Identity SDK 的語言、版本、已安裝的外掛程式和選項而定。此圖表僅供概念說明，並非固定的 azd 驗證順序；較新的 SDK 亦可能包含 Azure Developer CLI 認證。
 ```mermaid
 graph TD
-    A[DefaultAzureCredential] --> B[環境變數]
-    B --> C[工作負載身份]
-    C --> D[託管身份]
+    A[DefaultAzureCredential] --> B[Environment Variables]
+    B --> C[Workload Identity]
+    C --> D[Managed Identity]
     D --> E[Visual Studio]
     E --> F[Visual Studio Code]
     F --> G[Azure CLI]
     G --> H[Azure PowerShell]
-    H --> I[互動式瀏覽器]
+    H --> I[Interactive Browser]
 ```
 
 #### 1. 環境變數
 ```bash
-# 設置服務主體的環境變數
+# Set environment variables for service principal
 export AZURE_CLIENT_ID="<app-id>"
 export AZURE_CLIENT_SECRET="<password>"
 export AZURE_TENANT_ID="<tenant-id>"
 ```
 
-#### 2. 工作負載身份（Kubernetes/GitHub Actions）
-自動於以下場景啟用：
-- 具有工作負載身份的 Azure Kubernetes Service（AKS）
-- 支援 OIDC 聯邦的 GitHub Actions
-- 其他聯邦身份場景
+#### 2. 工作負載身分識別（Kubernetes/GitHub Actions）
+會在以下情況自動使用：
+- 採用工作負載身分識別的 Azure Kubernetes Service (AKS)
+- 使用 OIDC 聯合的 GitHub Actions
+- 其他聯合身分識別情境
 
-#### 3. 受管身份
-用於以下 Azure 資源：
-- 虛擬機
-- 應用服務
-- Azure 函式
-- 容器實例
+#### 3. 受控識別碼
+適用於以下 Azure 資源：
+- 虛擬機器
+- App Service
+- Azure Functions
+- Container Instances
 
 ```bash
-# 檢查是否在具有托管身份的 Azure 資源上運行
-az account show --query "user.type" --output tsv
-# 回傳: 如果使用托管身份則回傳 "servicePrincipal"
+# Inspect a deployed Container App's configured identity (requires az login)
+az containerapp show --name "<app-name>" --resource-group "<rg-name>" --query identity
 ```
 
-#### 4. 開發工具整合
-- **Visual Studio**：自動使用登入帳號
-- **VS Code**：使用 Azure Account 擴充的憑證
-- **Azure CLI**：使用 `az login` 認證（本機開發最常用）
+#### 4. 開發人員工具整合
+- **Visual Studio**：自動使用已登入的帳戶
+- **VS Code**：支援情況視乎 SDK 及其支援的代理程式／外掛程式設定而定
+- **Azure CLI**：使用 `az login` 認證（最常用於本機開發）
 
-### AZD 認證設定
+### AZD 驗證設定
 
 ```bash
-# 方法 1：使用 Azure CLI（建議用於開發）
-az login
-azd auth login  # 使用現有的 Azure CLI 憑證
+# Method 1: Direct azd authentication (recommended)
+azd auth login
 
-# 方法 2：直接 azd 認證
-azd auth login --use-device-code  # 適用於無頭環境
+# Method 2: Direct azd authentication
+azd auth login --use-device-code  # For headless environments
 
-# 方法 3：檢查認證狀態
+# Method 3: Check authentication status
 azd auth login --check-status
 
-# 方法 4：登出並重新認證
+# Method 4: Logout and re-authenticate
 azd auth logout
 azd auth login
 ```
 
-### 認證最佳實踐
+### 驗證最佳做法
 
-#### 本機開發時
+#### 本機開發
 ```bash
-# 1. 使用 Azure CLI 登入
-az login
-
-# 2. 驗證正確的訂閱
-az account show
-az account set --subscription "Your Subscription Name"
-
-# 3. 使用 azd 及現有認證
+# 1. Log in to azd
 azd auth login
+
+# 2. Select the subscription for this initialized environment
+azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
+
+# 3. Check azd sign-in details (read the status message)
+azd auth login --check-status
 ```
 
-#### 適用於 CI/CD 流水線
+#### CI/CD 管道
 ```yaml
-# GitHub Actions example
-- name: Azure Login
-  uses: azure/login@v1
-  with:
-    creds: ${{ secrets.AZURE_CREDENTIALS }}
-
+# Partial GitHub Actions steps: assumes checkout, azd installation,
+# required AZURE_* environment values, and pipeline secret configuration.
 - name: Deploy with azd
   run: |
     azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
@@ -696,177 +701,182 @@ azd auth login
     azd up --no-prompt
 ```
 
-#### 適用於生產環境
-- 在 Azure 資源上運行時使用 **Managed Identity**
-- 自動化場景使用 **Service Principal**
-- 避免在程式碼或配置檔中儲存認證
-- 使用 **Azure Key Vault** 管理敏感配置
+#### 生產環境
+- 在 Azure 資源上執行時使用 <strong>受控識別碼</strong>
+- 在自動化情境中使用 <strong>服務主體</strong>
+- 避免將認證儲存在程式碼或設定檔中
+- 使用 **Azure Key Vault** 儲存敏感設定
 
-### 常見認證問題與解決方案
+### 常見驗證問題及解決方案
 
-#### 問題：找不到訂閱
+#### 問題：「找不到訂用帳戶」
 ```bash
-# 解決方案：設定預設訂閱
+# Solution: Set default subscription
 az account list --output table
 az account set --subscription "<subscription-id>"
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 ```
 
-#### 問題：權限不足
+#### 問題：「權限不足」
 ```bash
-# 解決方案：檢查並分配所需角色
+# Solution: Check and assign required roles
 az role assignment list --assignee $(az account show --query user.name --output tsv)
 
-# 常見所需角色：
-# - 參與者（用於資源管理）
-# - 使用者存取管理員（用於角色分配）
+# Common required roles:
+# - Contributor (for resource management)
+# - User Access Administrator (for role assignments)
 ```
 
-#### 問題：憑證已過期
+#### 問題：「權杖已過期」
 ```bash
-# 解決方案：重新驗證
+# Solution: Re-authenticate
 az logout
 az login
 azd auth logout
 azd auth login
 ```
 
-### 不同情境下的認證
+### 不同情境中的驗證
 
-#### 本地開發
+#### 本機開發
 ```bash
-# 個人發展帳戶
+# Personal development account
 az login
 azd auth login
 ```
 
 #### 團隊開發
 ```bash
-# 使用指定租戶作為組織
+# Use specific tenant for organization
 az login --tenant contoso.onmicrosoft.com
-azd auth login
+azd auth login --tenant-id "<tenant-id>"
 ```
 
-#### 多租戶情境
+#### 多租用戶情境
 ```bash
-# 切換租戶
+# Switch between tenants
 az login --tenant tenant1.onmicrosoft.com
-# 部署到租戶 1
+azd auth login --tenant-id "<tenant-1-id>"
+# Select an environment configured with tenant 1's subscription
+azd env select tenant1-dev
+# Deploy to tenant 1
 azd up
 
 az login --tenant tenant2.onmicrosoft.com  
-# 部署到租戶 2
+azd auth login --tenant-id "<tenant-2-id>"
+azd env select tenant2-dev
+# Deploy to tenant 2
 azd up
 ```
 
-### 安全考量
+### 安全性考量
 
-1. <strong>憑證儲存</strong>：絕不將憑證存放於原始程式碼
-2. <strong>權限限制</strong>：為服務主體採用最小權限原則
-3. <strong>定期輪替</strong>：定期更新服務主體祕密
-4. <strong>審計追蹤</strong>：監控認證與部署活動
-5. <strong>網路安全</strong>：盡可能使用私有端點
+1. <strong>認證儲存</strong>：切勿將認證儲存在原始程式碼中
+2. <strong>限制範圍</strong>：服務主體應遵循最低權限原則
+3. <strong>輪替權杖</strong>：定期輪替服務主體密碼
+4. <strong>稽核記錄</strong>：監察驗證和部署活動
+5. <strong>網絡安全</strong>：盡可能使用私人端點
 
-### 認證故障排除
+### 驗證疑難排解
 
 ```bash
-# 偵錯身份驗證問題
+# Debug authentication issues
 azd auth login --check-status
 az account show
 az account get-access-token
 
-# 常用診斷指令
-whoami                          # 當前用戶上下文
-az ad signed-in-user show      # Microsoft Entra ID 用戶詳情
-az group list                  # 測試資源存取
+# Common diagnostic commands
+whoami                          # Current user context
+az ad signed-in-user show      # Microsoft Entra ID user details
+az group list                  # Test resource access
 ```
 
-## 了解 `azd down --force --purge`
+## 命令探索
 
-### 偵測
+### 探索
 ```bash
-azd template list              # 瀏覽範本
-azd template show <template>   # 範本詳細資料
-azd init --help               # 初始化選項
+azd template list              # Browse templates
+azd template list --help       # Template discovery options
+azd init --help               # Initialization options
 ```
 
 ### 專案管理
 ```bash
-azd show                     # 專案概覽
-azd env list                # 可用環境及預設選擇
-azd config show            # 配置設定
+azd show                     # Project overview
+azd env list                # Available environments and selected default
+azd config show            # Configuration settings
 ```
 
-### 監控
+### 監察
 ```bash
-azd monitor                  # 開啟 Azure 入口網站監控
-azd monitor --logs           # 查看應用程式日誌
-azd monitor --live           # 查看即時指標
-azd pipeline config          # 設定 CI/CD
+azd monitor                  # Open Azure portal monitoring
+azd monitor --logs           # View application logs
+azd monitor --live           # View live metrics
+azd pipeline config          # Set up CI/CD
 ```
 
-## 最佳實踐
+## 最佳做法
 
-### 1. 使用有意義的命名
+### 1. 使用有意義的名稱
 ```bash
-# 好
+# Good
 azd env new production-east
-azd init --template web-app-secure
+azd init --template todo-nodejs-mongo .
 
-# 避免
+# Avoid
 azd env new env1
-azd init --template template1
+azd init --template template1 .
 ```
 
-### 2. 利用範本
+### 2. 善用範本
 - 從現有範本開始
-- 依需求自訂
-- 為組織建立可重用範本
+- 按照你的需要自訂
+- 為你的組織建立可重用的範本
 
-### 3. 環境隔離
-- 為開發、測試與生產使用不同環境
-- 絕不從本地機器直接部署到生產環境
-- 生產部署使用 CI/CD 流程
+### 3. 隔離環境
+- 為開發／預備／生產環境使用不同環境
+- 切勿從本機電腦直接部署至生產環境
+- 使用 CI/CD 管道進行生產部署
 
-### 4. 配置管理
-- 使用環境變數存放敏感資料
-- 將配置納入版本控制
-- 撰寫文件說明環境特定設定
+### 4. 設定管理
+- 使用受控識別碼和 Key Vault 管理密碼；一般 `azd env set` 值會以純文字儲存在本機
+- 將設定存放在版本控制中
+- 記錄環境專屬設定
 
-## 學習進程
+## 學習進度
 
-### 初學者 (第1-2週)
-1. 安裝 azd 並進行認證
-2. 部署簡單範本
+### 初學者（第 1–2 週）
+1. 安裝 azd 並完成驗證
+2. 部署簡單的範本
 3. 了解專案結構
-4. 學習基本指令（up、down、deploy）
+4. 學習基本命令（up、down、deploy）
 
-### 進階 (第3-4週)
+### 中級（第 3–4 週）
 1. 自訂範本
 2. 管理多個環境
-3. 理解基礎設施程式碼
-4. 設定 CI/CD 流水線
+3. 了解基礎結構程式碼
+4. 設定 CI/CD 管道
 
-### 高階 (第5週以後)
+### 進階（第 5 週起）
 1. 建立自訂範本
-2. 深入基礎設施設計模式
+2. 進階基礎結構模式
 3. 多區域部署
-4. 企業級配置
+4. 企業級設定
 
 ## 下一步
 
-**📖 繼續第1章學習：**
-- [安裝與設定](installation.md) - 安裝並配置 azd
+**📖 繼續第 1 章的學習：**
+- [安裝與設定](installation.md) - 安裝並設定 azd
 - [你的第一個專案](first-project.md) - 完成實作教學
-- [配置指南](configuration.md) - 進階配置選項
+- [設定指南](../chapter-03-configuration/configuration.md) - 進階設定選項
 
-**🎯 準備好進入下一章？**
-- [第2章：AI優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md) - 開始建置 AI 應用
+**🎯 準備好開始下一章？**
+- [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md) - 開始建置 AI 應用程式
 
-## 附加資源
+## 其他資源
 
 - [Azure Developer CLI 概覽](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [範本集錦](https://azure.github.io/awesome-azd/)
+- [範本庫](https://azure.github.io/awesome-azd/)
 - [社群範例](https://github.com/Azure-Samples)
 
 ---
@@ -875,162 +885,164 @@ azd init --template template1
 
 ### 一般問題
 
-**問：AZD 和 Azure CLI 有什麼差別？**
+**問：AZD 和 Azure CLI 有甚麼分別？**
 
-答：Azure CLI (`az`) 用於管理單一 Azure 資源。AZD (`azd`) 用於管理整個應用：
+答：Azure CLI (`az`) 用於管理個別 Azure 資源。AZD (`azd`) 用於管理整個應用程式：
 
 ```bash
-# Azure CLI - 低層資源管理
+# Azure CLI - Low-level resource management
 az webapp create --name myapp --resource-group rg
 az sql server create --name myserver --resource-group rg
-# ...仍需多個指令
+# ...many more commands needed
 
-# AZD - 應用程式層級管理
-azd up  # 部署包含所有資源的整個應用程式
+# AZD - Application-level management
+azd up  # Deploys entire app with all resources
 ```
 
-**這樣想：**
-- `az` = 操作單個樂高積木
-- `azd` = 操作完整樂高套組
+**可以這樣理解：**
+- `az` = 操作個別樂高積木
+- `azd` = 使用完整的樂高套裝
 
 ---
 
-**問：使用 AZD 需要懂 Bicep 或 Terraform 嗎？**
+**問：使用 AZD 是否需要懂得 Bicep 或 Terraform？**
 
-答：不需要！先從範本開始：
+答：不需要！從範本開始：
 ```bash
-# 使用現有範本 - 無需具備基礎設施即代碼知識
-azd init --template todo-nodejs-mongo
+# Use existing template - no IaC knowledge needed
+azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-你可稍後學習 Bicep 來自訂基礎設施。範本已提供可運作的範例供學習。
+你可以稍後學習 Bicep，以自訂基礎結構。範本提供可供學習的實用範例。
 
 ---
 
-**問：運行 AZD 範本費用多少？**
+**問：執行 AZD 範本需要多少費用？**
 
-答：費用依範本不同。大多數開發範本每月約 50-150 美元：
+答：費用視乎區域、SKU、運作時間、資料庫模式和模型用量而定。即使閒置，開發環境每月亦可能產生可觀費用；不要假設費用一律介乎 $50-150：
 
 ```bash
-# 部署前預覽成本
+# Preview resource changes (not prices)
 azd provision --preview
 
-# 不使用時請務必清理
-azd down --force --purge  # 刪除所有資源
+# Always cleanup when not using
+azd down --force --purge  # Removes all resources
 ```
 
-**專業提示：** 利用免費階層：
-- App Service：F1（免費）方案
-- Microsoft Foundry 模型：Azure OpenAI 每月 50,000 代幣免費
-- Cosmos DB：每秒 1000 RU 免費階層
+**小貼士：** 在可用的情況下使用免費層：
+- App Service：F1（免費）層
+- Azure OpenAI：沒有一般適用且保證每月免費的權杖額度；請查閱目前的模型和方案定價
+- Cosmos DB：符合資格的已佈建輸送量帳戶可選用免費層；無伺服器範本不會自動符合資格
 
 ---
 
-**問：可以用 AZD 搭配現有 Azure 資源嗎？**
+**問：我可以將 AZD 用於現有的 Azure 資源嗎？**
 
-答：可以，但建議從新開始。AZD 最適合管理全生命週期。針對現有資源：
+答：可以，但從頭開始會更容易。AZD 在管理整個生命週期時效果最好。對於現有資源：
 
 ```bash
-# 選項 1：導入現有資源（進階）
+# Option 1: Import existing resources (advanced)
 azd init
-# 然後修改 infra/ 以引用現有資源
+# Then modify infra/ to reference existing resources
 
-# 選項 2：重新開始（推薦）
-azd init --template matching-your-stack
-azd up  # 建立新環境
+# Option 2: Start fresh (recommended)
+azd init --template "<verified-template-name>" .
+azd up  # Creates new environment
 ```
 
 ---
 
-**問：如何與團隊分享我的專案？**
+**問：如何與隊友共用我的專案？**
 
 答：將 AZD 專案提交至 Git（但不要提交 .azure 資料夾）：
 
 ```bash
-# 默認已包含於 .gitignore 中
-.azure/        # 包含機密與環境資料
-*.env          # 環境變數
+# Already in .gitignore by default
+.azure/        # Contains secrets and environment data
+*.env          # Environment variables
 
-# 隊伍成員如下：
-git clone <your-repo>
+# Team members then:
+git clone "<your-repo>"
+# Change into the cloned repository before running the remaining commands.
 azd auth login
-azd env new <their-name>-dev
+azd env new "<their-name>-dev"
 azd up
 ```
 
-每個人都可從相同範本獲得一致的基礎設施。
+每個人都會使用相同範本取得完全相同的基礎結構。
 
 ---
 
 ### 疑難排解問題
 
-**問：「azd up」中途失敗怎麼辦？**
+**問：「azd up」執行到一半失敗了，該怎麼辦？**
 
-答：檢查錯誤，修正後重試：
+答：檢查錯誤、修正問題，然後重試：
 
 ```bash
-# 查看詳細日誌
-azd show
+# Capture detailed diagnostics (redact sensitive values before sharing)
+azd up --debug
 
-# 常見修復方法：
+# Common fixes:
 
-# 1. 若配額超出：
-azd env set AZURE_LOCATION "westus2"  # 嘗試不同地區
+# 1. If quota exceeded:
+azd env set AZURE_LOCATION "westus2"  # Try different region
 
-# 2. 若資源名稱衝突：
-azd down --force --purge  # 清理環境
-azd up  # 重試
+# 2. If resource name conflict:
+azd down --force --purge  # Clean slate
+azd up  # Retry
 
-# 3. 若認證過期：
+# 3. If auth expired:
 az login
 azd auth login
 azd up
 ```
 
-**最常見問題：** 選擇錯誤的 Azure 訂閱
+**最常見的問題：** 選取了錯誤的 Azure 訂用帳戶
 ```bash
 az account list --output table
 az account set --subscription "<correct-subscription>"
+azd env set AZURE_SUBSCRIPTION_ID "<correct-subscription-id>"
 ```
 
 ---
 
-**問：如何只部署程式碼修改，不想重建資源？**
+**問：如何只部署程式碼變更，而不重新佈建？**
 
-答：使用 `azd deploy` 取代 `azd up`：
+答：使用 `azd deploy`，而非 `azd up`：
 
 ```bash
-azd up          # 第一次：配置 + 部署（慢）
+azd up          # First time: provision + deploy (slow)
 
-# 進行程式碼更改...
+# Make code changes...
 
-azd deploy      # 之後：只部署（快）
+azd deploy      # Subsequent times: deploy only (fast)
 ```
 
 速度比較：
-- `azd up`：10-15 分鐘（包含基礎設施）
+- `azd up`：10-15 分鐘（佈建基礎結構）
 - `azd deploy`：2-5 分鐘（僅部署程式碼）
 
 ---
 
-**問：可以自訂基礎設施範本嗎？**
+**問：我可以自訂基礎結構範本嗎？**
 
-答：可以！編輯 `infra/` 下的 Bicep 檔案：
+答：可以！編輯 `infra/` 中的 Bicep 檔案：
 
 ```bash
-# azd 初始化後
+# After azd init
 cd infra/
-code main.bicep  # 在 VS Code 編輯
+code main.bicep  # Edit in VS Code
 
-# 預覽更改
+# Preview changes
 azd provision --preview
 
-# 套用更改
+# Apply changes
 azd provision
 ```
 
-**提示：** 從小改起 —— 先改 SKU：
+**提示：** 從小處着手——先變更 SKU：
 ```bicep
 // infra/main.bicep
 sku: {
@@ -1040,51 +1052,50 @@ sku: {
 
 ---
 
-**問：如何刪除 AZD 建立的所有東西？**
+**問：如何刪除 AZD 建立的所有項目？**
 
-答：一行指令可移除所有資源：
+答：一個命令即可移除所有資源：
 
 ```bash
 azd down --force --purge
 
-# 這會刪除：
-# - 所有 Azure 資源
-# - 資源群組
-# - 本地環境狀態
-# - 快取的部署資料
+# This deletes:
+# - Azure resources/resource groups discovered for the selected environment
+# - Supported soft-deleted resources, if purge protection allows
+# Local .azure files remain; shared/external resources may remain too.
 ```
 
-**使用時機：**
-- 測試範本結束後
-- 轉換專案時
-- 想重新開始
+**以下情況請務必執行此命令：**
+- 完成範本測試後
+- 切換至其他專案時
+- 想要重新開始時
 
-**省錢秘訣：** 刪除未使用資源避免收費
+**費用檢查：** 在 Azure 中確認刪除，並檢查是否有保留或共用的資源。先前已產生的費用仍須支付。
 
 ---
 
-**問：如果不慎在 Azure 入口網站刪了資源怎麼辦？**
+**問：如果我不小心在 Azure 入口網站刪除了資源，該怎麼辦？**
 
-答：AZD 狀態可能不同步。建議重新開始：
+答：AZD 狀態可能會不同步。要重新開始，請：
 
 ```bash
-# 1. 移除本地狀態
+# 1. Delete remaining resources only if that is your intent
 azd down --force --purge
 
-# 2. 從頭開始
+# 2. Start fresh
 azd up
 
-# 替代方案：讓 AZD 偵測並修復
-azd provision  # 將會建立缺少的資源
+# Alternative: Let AZD detect and fix
+azd provision  # Will create missing resources
 ```
 
 ---
 
 ### 進階問題
 
-**問：可以在 CI/CD 流水線使用 AZD 嗎？**
+**問：我可以在 CI/CD 管道中使用 AZD 嗎？**
 
-答：可以！這是 GitHub Actions 範例：
+答：可以！以下是 GitHub Actions 範例：
 
 ```yaml
 # .github/workflows/deploy.yml
@@ -1098,7 +1109,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       
       - name: Install azd
         run: curl -fsSL https://aka.ms/install-azd.sh | bash
@@ -1111,100 +1122,100 @@ jobs:
             --tenant-id ${{ secrets.AZURE_TENANT_ID }}
       
       - name: Deploy
+        env:
+          AZURE_ENV_NAME: dev
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: azd up --no-prompt
 ```
 
 ---
 
-**問：如何處理祕密和敏感資料？**
+**問：如何處理密碼和敏感資料？**
 
-答：AZD 會自動整合 Azure Key Vault：
+答：明確使用 Key Vault。`azd env set` 會將一般值寫入本機環境檔案；它不會自動建立保存庫、指派角色，或將密碼注入應用程式。
 
 ```bash
-# 機密資料存放喺 Key Vault，唔係喺代碼入面
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)"
-
-# AZD 自動完成：
-# 1. 建立 Key Vault
-# 2. 存儲機密
-# 3. 透過管理身份授予應用程式存取權限
-# 4. 喺執行時注入
+# Interactive: create/select a Key Vault secret and save its reference
+azd env set-secret DATABASE_PASSWORD
 ```
 
+你需要具備適當的保存庫權限。你的基礎結構／應用程式仍須將密碼連接至使用端，並授予執行階段身分識別存取權。切勿在記錄中輸出已解析的密碼值。
+
 **切勿提交：**
-- `.azure/` 資料夾（含環境資料）
-- `.env` 檔（本地祕密）
-- 連線字串
+- `.azure/` 資料夾（包含環境資料）
+- `.env` 檔案（本機密碼）
+- 連接字串
 
 ---
 
-**問：可以部署到多個區域嗎？**
+**問：我可以部署至多個區域嗎？**
 
-答：可，為每個區域建立環境：
+答：可以，為每個區域建立一個環境：
 
 ```bash
-# 東美環境
+# East US environment
 azd env new prod-eastus
 azd env set AZURE_LOCATION eastus
 azd up
 
-# 西歐環境
+# West Europe environment
 azd env new prod-westeurope
 azd env set AZURE_LOCATION westeurope
 azd up
 
-# 每個環境都是獨立的
+# Each environment is independent
 azd env list
 ```
 
-真正的多區域應用，需自訂 Bicep 範本同時部署多個區域。
+如要真正建置多區域應用程式，請自訂 Bicep 範本，以同時部署至多個區域。
 
 ---
 
-**問：卡關時在哪裡尋求幫助？**
+**問：遇到困難時可以在哪裏尋求協助？**
 
-1. **AZD 文件:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
-2. **GitHub 問題區:** https://github.com/Azure/azure-dev/issues
-3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli 頻道
-4. **Stack Overflow:** 標籤 `azure-developer-cli`
-5. **本課程:** [故障排除指南](../chapter-07-troubleshooting/common-issues.md)
+1. **AZD 文件：** https://learn.microsoft.com/azure/developer/azure-developer-cli/
+2. **GitHub 問題：** https://github.com/Azure/azure-dev/issues
+3. **Discord：** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli 頻道
+4. **Stack Overflow：** 標記 `azure-developer-cli`
+5. **本課程：** [疑難排解指南](../chapter-07-troubleshooting/common-issues.md)
 
-**專業提示：** 提問前先執行：
+**小貼士：** 提問前，請執行：
 ```bash
-azd show       # 顯示當前狀態
-azd version    # 顯示你的版本
+azd show       # Shows current state
+azd version    # Shows your version
 ```
-在問題中包含此資訊，加快獲得幫助。
+在問題中附上這些資料，以便更快獲得協助。
 
 ---
 
-## 🎓 下一步是？
+## 🎓 接下來呢？
 
-你已了解 AZD 基礎。請選擇你的路徑：
+你現在已了解 AZD 的基礎知識。選擇適合你的學習路徑：
 
-### 🎯 初學者路線：
-1. **接下來：** [安裝與設定](installation.md) - 在機器安裝 AZD
-2. **然後：** [你的第一個專案](first-project.md) - 部署你的第一個應用
-3. **練習：** 完成本課的所有三個練習
+### 🎯 初學者：
+1. **下一步：** [安裝與設定](installation.md) - 在你的電腦上安裝 AZD
+2. **然後：** [你的第一個專案](first-project.md) - 部署你的第一個應用程式
+3. **練習：** 完成本課的全部 3 個練習
 
-### 🚀 AI 開發者路線：
-1. **跳到：** [第2章：AI優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
-2. **部署：** 開始使用 `azd init --template get-started-with-ai-chat`
-3. **學習：** 一邊部署一邊建構
+### 🚀 AI 開發人員：
+1. **直接前往：** [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+2. **部署：** 在空白專案目錄中，從 `azd init --template get-started-with-ai-chat .` 開始
+3. **學習：** 在部署時同時建置
 
-### 🏗️ 進階開發者路線：
-1. **複習：** [配置指南](configuration.md) - 進階設定
-2. **探索：** [基礎設施即程式碼](../chapter-04-infrastructure/provisioning.md) - 深入 Bicep
-3. **打造：** 建立自訂範本套件
+### 🏗️ 資深開發人員：
+1. **檢視：** [設定指南](../chapter-03-configuration/configuration.md) - 進階設定
+2. **探索：** [基礎結構即程式碼](../chapter-04-infrastructure/provisioning.md) - 深入了解 Bicep
+3. **建置：** 為你的技術堆疊建立自訂範本
 
 ---
 
 **章節導覽：**
-- **📚 課程首頁**: [AZD 初學入門](../../README.md)
-- **📖 目前章節**: 第1章 - 基礎與快速起步  
-- **⬅️ 上一頁**: [課程總覽](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ 下一頁**: [安裝與設定](installation.md)
-- **🚀 下一章**: [第2章：AI優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 課程首頁**：[AZD 初學者課程](../../README.md)
+- **📖 目前章節**：第 1 章 - 基礎知識與快速入門  
+- **⬅️ 上一頁**：[課程概覽](../../README.md#-chapter-1-foundation--quick-start)
+- **➡️ 下一頁**：[安裝與設定](installation.md)
+- **🚀 下一章**：[第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

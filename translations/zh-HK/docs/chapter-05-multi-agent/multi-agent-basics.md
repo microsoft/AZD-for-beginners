@@ -1,237 +1,248 @@
-# 多代理基礎 - 部署你的第一個協調 AI 系統
+# 多代理程式入門——部署你的第一個協作式 AI 系統
 
-**章節導航：**
-- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
-- **📖 本章內容**: 第五章 - 多代理 AI 解決方案
-- **⬅️ 上一章**: [第四章：基礎架構](../chapter-04-infrastructure/README.md)
-- **➡️ 下一章**: [協調模式](../chapter-06-pre-deployment/coordination-patterns.md)
+**章節導覽:**
+- **📚 課程首頁**: [AZD For Beginners](../../README.md)
+- **📖 目前章節**: 第 5 章：多代理程式 AI 解決方案
+- **⬅️ 上一章**: [第 4 章：基礎架構](../chapter-04-infrastructure/README.md)
+- **➡️ 下一章**: [協作模式](../chapter-06-pre-deployment/coordination-patterns.md)
 
-> 於 2026 年 7 月以 `azd 1.27.1` 驗證通過。
+> 指令指南已根據已發布的 `azd 1.37.2` 參考資料核對。未有執行雲端部署。
 
 ## 簡介
 
-在前面章節中，你部署了一個單一應用程式—而在第二章中你部署了一個單獨的 AI 代理。本課程將邁出下一步：部署一個<strong>多代理系統</strong>，讓多個專門的代理一起協作，解決單一代理無法單獨有效處理的問題。
+在前幾章中，你部署了一個應用程式，而在第 2 章中，你部署了一個 AI 代理程式。本課程會帶你更進一步：部署一個 <strong>多代理程式系統</strong>, 由多個專門代理程式協同合作，解決任何單一代理程式都難以獨自妥善處理的問題。
 
-對初學者來說的好消息是：**你不需要學習新指令。** 多代理方案依然是 azd 專案。你會使用 `azd init`、`azd up`、測試，再 `azd down`—這和你已經知道的工作流程完全相同。改變的是內部應用程式的<em>架構</em>。
+對初學者來說，好消息是： **你不需要使用新指令.** 多代理程式解決方案仍然是一個 azd 專案。你仍會 `azd init`, `azd up`、測試及 `azd down`——完全沿用你已熟悉的工作流程。改變的是應用程式內部的 <em>架構</em> 。
 
 ## 學習目標
 
-完成本課後，你將能夠：
-- 了解「多代理」的意義以及何時適合採用較高複雜度
-- 辨識多代理系統中常見的角色（協調者 + 專家）
-- 使用 `azd up` 部署一個真正可用的多代理範本
-- 理解支援多代理應用程式的 Azure 資源
-- 知道如何安全地驗證、自訂與拆除方案
+完成本課程後，你將能夠：
+- 了解「多代理程式」的意思，以及何時值得承擔額外的複雜性
+- 識別多代理程式系統中的常見角色 (協調者 + 專家代理程式)
+- 部署一個真正可運作的多代理程式範本，並 `azd up`
+- 了解支援多代理程式應用程式的 Azure 資源
+- 了解如何安全地驗證、自訂及拆除解決方案
 
 ## 學習成果
 
-完成本課後，你將能夠：
-- 說明單一代理和多代理系統的差異
-- 在單一代理搭配工具與真正多代理設計間做出選擇
-- 使用 azd 完成多代理範本的端到端部署與測試
-- 辨識每個代理運行的位置及它們如何溝通
-- 清理所有資源以避免持續產生費用
+完成本課程後，你將能夠：
+- 說明單一代理程式與多代理程式系統之間的分別
+- 選擇使用配備工具的單一代理程式，還是真正的多代理程式設計
+- 使用 azd 端到端部署及測試多代理程式範本
+- 識別每個代理程式的執行位置及彼此的通訊方式
+- 清理所有資源，以免持續產生費用
 
 ---
 
-## 什麼是多代理系統？
+## 甚麼是多代理程式系統？
 
-單一 AI 代理是一個模型搭配一組指令以及（可選擇）一些工具。這對於專注任務很有效。但隨著任務增大─研究、寫作、校對、事實核查─把所有內容塞入一個提示會讓代理變得更慢、更不可靠且較難除錯。
+單一 AI 代理程式是一個模型，配有一組指示和 (（可選的）) 一些工具。這很適合處理目標明確的任務。但任務愈來愈複雜——先研究，再撰寫，然後編輯，最後查核事實——把所有內容都塞進一個提示，會令代理程式變慢、可靠性降低，也更難除錯。
 
-<strong>多代理系統</strong>將工作分割成由協調者安排的專門角色：
+一個 <strong>多代理程式系統</strong> 會把工作分配給各自擅長一項工作的專家代理程式，並由協調者統籌：
 
 ```mermaid
 graph TD
-    User([用戶請求]) --> Orchestrator[編排代理<br/>計劃及分配工作]
-    Orchestrator --> Researcher[研究代理<br/>收集資料]
-    Orchestrator --> Writer[撰寫代理<br/>草擬內容]
-    Orchestrator --> Editor[編輯代理<br/>審查及潤色]
+    User([User request]) --> Orchestrator[Orchestrator Agent<br/>Plans and routes the work]
+    Orchestrator --> Researcher[Researcher Agent<br/>Gathers facts]
+    Orchestrator --> Writer[Writer Agent<br/>Drafts content]
+    Orchestrator --> Editor[Editor Agent<br/>Reviews and refines]
     Researcher --> Orchestrator
     Writer --> Orchestrator
     Editor --> Orchestrator
-    Orchestrator --> Result([最終答案])
+    Orchestrator --> Result([Final answer])
 ```
 
-### 你會常見的兩個角色
+### 你一定會見到的兩種角色
 
-| 角色 | 任務 | 範例 |
+| 角色 | 工作 | 例子 |
 |------|-----|---------|
-| <strong>協調者</strong> | 決定<em>下一步要做什麼</em>並在代理間分配工作 | 「先研究、再寫作、最後校對」 |
-| <strong>專家</strong> | 專注於做好一項任務並回傳結果 | 專門收集資料的「研究員」 |
+| <strong>協調者</strong> | 決定 <em>下一步該做甚麼</em> 並在代理程式之間分派工作 | 「先研究，再撰寫，然後編輯」 |
+| <strong>專家代理程式</strong> | 專注處理一項工作並傳回結果 | 只負責蒐集資料的「研究員」 |
 
-### 你真的需要多個代理嗎？
+### 你真的需要多個代理程式嗎？
 
-從簡單開始。當以下情況之一成立時，才考慮使用多代理：
+由簡單開始。只有在以下情況之一成立時，才考慮使用多代理程式 <strong>才</strong> 值得採用：
 
-- ✅ 任務有<strong>明顯階段</strong>，每階段受益於不同指令（研究 vs. 寫作 vs. 校閱）
-- ✅ 想讓專家<strong>平行作業</strong>以節省時間
-- ✅ 不同步驟需要<strong>不同工具或資料來源</strong>
-- ✅ 需要每步驟都<strong>能獨立測試和除錯</strong>
+- ✅ 任務有 <strong>不同階段</strong> 並且各階段適合採用不同指示 (研究 vs. 撰寫 vs. 審閱)
+- ✅ 你希望專家代理程式 <strong>並行執行</strong> 以節省時間
+- ✅ 不同步驟需要 <strong>不同工具或資料來源</strong>
+- ✅ 你需要每個步驟都能 <strong>獨立測試及除錯</strong>
 
-如果你的任務是單一問答或簡單的工具呼叫，<strong>搭配工具的單一代理</strong>（第二章）比較簡單、便宜且易於操作。
+如果你的任務只是回答單一問題，或進行簡單的工具呼叫，那麼使用 <strong>配備工具的單一代理程式</strong> (第 2 章) 會更簡單、成本更低，也更容易操作。
 
-> **初學者小提醒：**「代理越多」不代表「越好」。每個代理都會增加延遲、成本和監控項目。只有當問題明確分成多部分時，才新增代理。
+> **初學者提示:** 「代理程式愈多」不代表「愈好」。每個代理程式都會增加延遲、成本，以及一項需要監察的新事物。只有在問題明確可分拆成不同部分時，才增加代理程式。
 
 ---
 
-## 在 Azure 上建構多代理的兩種方式
+## 在 Azure 上建置多代理程式系統的兩種方式
 
-| 方法 | 內容 | 適合場景 |
+| 方法 | 內容 | 最適合 |
 |----------|-----------|----------|
-| **單一代理 + 工具** | 一個 Foundry 代理呼叫函數/工具 | 簡單流程，入門使用 |
-| <strong>多個協調代理</strong> | 多個代理由協調者管理 | 明確階段、平行工作、專業分工 |
+| **單一代理程式 + 工具** | 一個會呼叫函式/工具的 Foundry 代理程式 | 簡單工作流程、入門用途 |
+| <strong>多個協作代理程式</strong> | 由協調者統籌的多個代理程式 | 不同階段、並行工作、專業分工 |
 
-本課程聚焦第二種方法，使用<strong>現成範本</strong>，你可以先看到一個真實運行的多代理系統，然後再自行建立。
+本課程會使用 <strong>現成範本</strong>, 介紹第二種方法，讓你在自行建置之前，先看看真正運作中的多代理程式系統。
 
 ---
 
-## 實作：部署一個多代理應用程式
+## 實作：部署可運作的多代理程式應用程式
 
-我們將部署 **Contoso Creative Writer**，一個官方 Azure 範例，使用多個代理（研究員、作者、編輯）協同完成文章寫作。它是很好的多代理入門應用，角色容易理解。
+我們會部署 **Contoso Creative Writer**, 這是 Azure 官方範例，會協調研究、產品、撰寫及編輯代理程式來產生文章。繼續之前，請查看 [範例的先決條件及費用](https://github.com/Azure-Samples/contoso-creative-writer#azure-account-requirements)：此範例需要模型配額、Azure AI Search、Bing Grounding 存取權、Python、Docker，以及相容 Bash 的掛鈎。模型及區域是否可用取決於你的訂用帳戶；選擇特定區域並不保證部署成功。
 
 ### 步驟 1：初始化範本
 
 ```bash
-# 建立一個工作資料夾
+# Create a working folder
 mkdir creative-writer && cd creative-writer
 
-# 從官方多代理範本進行初始化
-azd init --template contoso-creative-writer
+# Initialize from the official multi-agent template
+azd init --template Azure-Samples/contoso-creative-writer .
 ```
 
-> 你可以隨時在 [Awesome AZD AI gallery](https://azure.github.io/awesome-azd/?tags=ai) 瀏覽更多多代理範本。其他對初學者友善的選項包含 `get-started-with-ai-agents` 和 `azure-ai-travel-agents`。
+> 你隨時可以在以下位置瀏覽更多多代理程式範本： [Awesome AZD AI gallery](https://azure.github.io/awesome-azd/?tags=ai)。其他適合初學者的選項包括 `get-started-with-ai-agents` 和 `azure-ai-travel-agents`.
 
-### 步驟 2：驗證身份
+### 步驟 2：驗證
 
 ```bash
-# azd 工作流程所需
+# Required for azd workflows
 azd auth login
+
+# Also required by this sample's Azure CLI hooks
+az login
 ```
 
-### 步驟 3：建立環境
+### 步驟 3：檢查環境
 
 ```bash
-azd env new dev
+# init normally creates/selects an environment; confirm it before proceeding
+azd env list
+# Only if you need an additional environment:
+# azd env new dev
 ```
 
 ### 步驟 4：預覽，然後部署
 
 ```bash
-# 在花費任何費用前先查看將會創建甚麼（建議）
+# See what will be created before spending anything (recommended)
 azd provision --preview
 
-# 一步完成基礎設施配置及所有代理部署
+# Provision infrastructure and deploy all agents in one step
 azd up
 ```
 
-`azd up` 將提示你選擇訂閱和區域，接著會配置 Azure 資源並部署應用程式。AI 部署可能比普通網頁應用要花更長時間—如果你部署較大型模型，可以延長部署等待時間：
+`azd up` 會提示你設定缺少的訂用帳戶及區域設定，然後佈建資源並部署應用程式。預覽不會預留配額，也不保證部署成功；範本掛鈎在佈建預覽期間仍可能執行，所以請先檢查掛鈎。若要延長 azd 等待每項 <strong>服務部署</strong> (而非模型佈建):
 
 ```bash
 azd deploy --timeout 1800
 ```
 
-> **關於成本與容量提醒：** 多代理應用部署 AI 模型需用配額並產生成本。如果 `azd up` 因模型配額失敗，請參考 [AI 疑難排解](../chapter-07-troubleshooting/ai-troubleshooting.md) 中的區域與配額調整，及第六章的 [容量規劃](../chapter-06-pre-deployment/capacity-planning.md)。
+逾時只會停止 azd 的等待，不會取消 Azure 中的部署。重試之前，請先檢查資源狀態。
+
+> **費用及容量注意事項:** 多代理程式應用程式會部署會消耗配額並產生費用的 AI 模型。如果 `azd up` 因模型配額而失敗，請參閱 [AI 疑難排解](../chapter-07-troubleshooting/ai-troubleshooting.md) 了解區域及配額的解決方法，並參閱第 6 章 [容量規劃](../chapter-06-pre-deployment/capacity-planning.md).
 
 ---
 
-## 理解你部署的內容
+## 了解你部署了甚麼
 
-一般這類多代理應用會配置一組 Azure 資源，與上圖中各職責直接對應：
+像這樣的典型多代理程式應用程式會佈建一組 Azure 資源，直接對應上方圖表中的各項職責：
 
 | 資源 | 用途 |
 |----------|----------------|
-| **Microsoft Foundry / 模型** | 托管每個代理使用的語言模型 |
-| **Azure AI 搜尋** | 提供研究員代理可以檢索的依據資料 |
-| **Container Apps** (或 App Service) | 托管協調者與代理程式碼 |
-| **Cosmos DB** (部分範例) | 儲存代理間共享的狀態／記憶資料 |
-| **Application Insights** | 追蹤跨代理的請求，以便除錯流程 |
+| **Microsoft Foundry / 模型** | 託管各代理程式使用的語言模型 |
+| **Azure AI Search** | 為研究員代理程式提供可供搜尋的依據資料 |
+| **Container Apps** (或 App Service) | 託管協調者及代理程式程式碼 |
+| **Cosmos DB** (部分範例會使用) | 儲存共用狀態/在代理程式之間傳遞的記憶體 |
+| **Application Insights** | 追蹤要求 <em>跨越</em> 多個代理程式，讓你能夠除錯整個流程 |
 
-### 代理如何彼此溝通
+### 代理程式如何互相溝通
 
-大多數 azd 多代理範例中，<strong>協調者運行在你的應用程式碼中</strong>（例如用 Semantic Kernel 或 Microsoft Agent Framework 等框架）。協調者輪流呼叫專家代理，傳遞結果，組裝最終答案。代理間共享上下文方式有：
+在大部分 azd 多代理程式範例中， <strong>協調者會在你的應用程式程式碼中執行</strong> (例如使用 Semantic Kernel 或 Microsoft Agent Framework 等架構)。協調者會依次呼叫各個專家代理程式，傳遞結果，並組合最終答案。代理程式會透過以下方式共用上下文：
 
-- **函數／工具呼叫** — 協調者調用專家代理並獲得結果
-- <strong>共享記憶體</strong> — 使用資料庫（通常是 Cosmos DB）存取雙方均可讀取的狀態
-- **訊息／事件** — 為鬆散耦合，代理間透過佇列或 Service Bus 通訊
+- **函式/工具呼叫** ——協調者呼叫專家代理程式並取得結果
+- <strong>共用記憶體</strong> ——資料庫 (通常是 Cosmos DB) 會儲存兩個代理程式都能讀取的狀態
+- **訊息/事件** ——若要減少耦合，代理程式可透過佇列或 Service Bus 溝通
 
-> **這對除錯的重要性：** 因為每個步驟都是獨立的，Application Insights 可以告訴你到底是哪個代理變慢或失敗。這就是最初決定將工作拆分給多代理的主要原因。
+> **這對除錯有甚麼幫助:** 由於每個步驟都是獨立的，Application Insights 會顯示 <em>哪個</em> 代理程式運行緩慢或發生故障。這正是把工作分配給不同代理程式的一個重要原因。
 
 ---
 
-## 驗證部署是否成功
+## 驗證部署
 
-在繼續之前，先確認系統實際在運作：
+繼續之前，請確認系統確實正常運作：
 
 ```bash
-# 顯示已部署的端點
+# Show the deployed endpoints
 azd show
 
-# 打開應用程式的監控儀表板
+# Open the app's monitoring dashboard
 azd monitor
 
-# 如果有異常，追蹤記錄檔
+# Open Application Insights Logs (not a terminal log stream)
 azd monitor --logs
 ```
 
-接著從 `azd show` 拿到應用程式網址，嘗試一個可觸發所有代理的請求（例如在 Creative Writer 寫一篇指定主題的短文）。在 Application Insights 的<strong>交易搜尋</strong>中，應該看到請求分散至研究員、作者和編輯步驟。
+然後開啟來自 `azd show` 的應用程式 URL，並要求它撰寫一篇短文。使用範例的偵錯檢視來檢查代理程式工作流程。只有在範例有設定檢測並關聯追蹤資料時，Application Insights 交易搜尋才會顯示個別步驟；azd 不會自動加入代理程式追蹤跨度。
 
-**成功條件：**
-- ✅ `azd show` 顯示可訪問的端點
-- ✅ 一個請求結果明顯經過多階段處理
-- ✅ Application Insights 顯示多於一個代理步驟的追蹤紀錄
+**成功準則:**
+- ✅ `azd show` 會列出可連線的端點
+- ✅ 要求會產生明顯經過多個階段處理的結果
+- ✅ 偵錯檢視會顯示多個代理程式步驟；如果已啟用追蹤，請在資料匯入後確認相應的遙測資料
 
 ---
 
-## 自訂：新增或調整代理
+## 自訂：新增或調整代理程式
 
-由於每個代理就是指令加工具，自訂相對容易：
+由於每個代理程式都只是指示加工具，因此自訂起來並不困難：
 
-1. <strong>找到範本中的代理定義</strong>（通常在 `prompts/`、`agents/` 或 `*.prompty` 等檔案集）
-2. <strong>調整代理指令</strong> — 例如告訴編輯代理做出特定語氣或字數限制
-3. <strong>只部署程式碼</strong> 而基礎架構保持不變：
+1. <strong>在範本中尋找代理程式定義</strong> 的位置 (通常是 `prompts/`, `agents/`，或 `*.prompty` 一組檔案).
+2. <strong>微調代理程式的指示</strong> ——例如，要求編輯代理程式遵循特定語氣或字數限制。
+3. <strong>只重新部署程式碼</strong> (基礎架構不變):
 
    ```bash
    azd deploy
    ```
 
-若要進一步從<em>你自己的</em> manifest 建立代理，使用代理擴充與其完整生命週期：
+若要進一步探索你的 <em>自有</em> Foundry 代理程式專案，請在另一個空目錄中使用 AZD 1.37.0+ 的 GA 套件：
 
 ```bash
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
-azd ai agent invoke      # 測試，連同回應時間
+azd ai agent invoke      # test, with response timing
 ```
 
-詳見[第二章：代理](../chapter-02-ai-development/agents.md)與[AZD AI CLI 參考](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)關於完整代理生命週期（`invoke`、`eval generate`、`optimize`、`delete`）。
+請參閱 [GA 託管代理程式操作指南](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) 了解 Agent Inspector 本機測試、遠端程式碼部署及清理責任。 [AZD AI CLI 參考資料](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 亦介紹獨立的評估擴充功能、最佳化及代理程式刪除。
 
 ---
 
-## 清理資源
+## 清理
 
-多代理應用會運作多個計費服務，使用完畢後請全部拆除：
+多代理程式應用程式會執行多項收費服務。完成後請拆除所有資源：
 
 ```bash
-azd down --force --purge
+# Review the resources and confirm deletion interactively
+azd down
 ```
 
-`--purge` 參數還會移除軟刪除的 AI 資源（例如 Foundry/Azure AI Services 帳戶），避免未來部署受阻或持續產生成本。
+刪除具破壞性。對於可棄用的實驗環境， `azd down --force --purge` 會略過刪除作業及受支援的軟刪除清除確認；在支援的情況下，清除操作不可復原，而且可能受清除保護阻止。軟刪除涉及的是資源恢復/時的名稱重用問題，並不代表一定會持續產生費用。清理後請檢查保留的資源及帳單。
+
+如果你亦曾針對現有 Foundry 專案初始化託管代理程式， `azd down` 會保留該專案的代理程式及其他資源。請只移除由你擁有且不需要的資源。若 AZD 環境建立了新的 Foundry 專案， `azd down` 則會刪除資源群組及其中的所有內容。
 
 ---
 
-## 關於生產環境的多代理系統說明
+## 關於正式環境多代理程式系統的補充說明
 
-此資源庫中的 [零售多代理方案](../../examples/retail-scenario.md) 是一個<strong>架構藍圖</strong>，非一鍵式範本—它說明正式生產的零售系統<em>應該</em>如何建置（並明確指出完整建置是一項龐大工程）。在你部署過此處工作範本後，可用它做設計參考。若要了解生產環境需求（韌性、成本、監控、治理），請繼續參閱[第八章：生產 AI 實務](../chapter-08-production/production-ai-practices.md)。
+本儲存庫中的 [Retail Multi-Agent Solution](../../examples/retail-scenario.md) 是一份 <strong>架構藍圖</strong>, ，而非一鍵部署範本——它說明正式零售系統 <em>會如何</em> 建置 (，並明確指出完整建置需要投入大量工作)。請先在此部署可運作的範例， <em>之後</em> 再把它當作設計參考。若要了解正式環境的相關事項， (包括韌性、成本、監察及治理)，請繼續閱讀 [第 8 章：正式環境 AI 實務](../chapter-08-production/production-ai-practices.md).
 
 ---
 
 ## 摘要
 
-- 多代理系統將工作分配給專業代理，並由一名協調者負責協調。
-- 只有在任務有明確階段、平行工作或每步不同工具時使用，否則建議用單一代理。
-- azd 工作流程不變：`azd init` → `azd up` → 測試 → `azd down`。
-- 真實範本如 `contoso-creative-writer` 現在就能讓你體驗並自訂運作中的多代理應用。
-- 跨代理的 Application Insights 追蹤是多代理設計帶來的重要實務好處。
+- 多代理程式系統會把工作分配給多個專家代理程式，並由協調者統籌。
+- 只有在任務有明確階段、需要並行處理，或各步驟需要不同工具時才採用；否則請優先使用單一代理程式。
+- azd 工作流程維持不變： `azd init` → `azd up` → 測試 → `azd down`.
+- 像 `contoso-creative-writer` 這樣的實用範本，讓你今天就能查看並自訂可運作的多代理程式應用程式。
+- 跨代理程式的 Application Insights 追蹤，是多代理程式設計最重要的實際優勢之一。
 
 ---
 
@@ -239,14 +250,14 @@ azd down --force --purge
 
 | 方向 | 課程 |
 |-----------|--------|
-| <strong>上一章</strong> | [第四章：基礎架構](../chapter-04-infrastructure/README.md) |
-| <strong>下一章</strong> | [協調模式](../chapter-06-pre-deployment/coordination-patterns.md) |
+| <strong>上一章</strong> | [第 4 章：基礎架構](../chapter-04-infrastructure/README.md) |
+| <strong>下一章</strong> | [協作模式](../chapter-06-pre-deployment/coordination-patterns.md) |
 
 ## 📖 相關資源
 
-- [AI 代理指南](../chapter-02-ai-development/agents.md)
-- [協調模式](../chapter-06-pre-deployment/coordination-patterns.md)
-- [生產 AI 實務](../chapter-08-production/production-ai-practices.md)
+- [AI 代理程式指南](../chapter-02-ai-development/agents.md)
+- [協作模式](../chapter-06-pre-deployment/coordination-patterns.md)
+- [正式環境 AI 實務](../chapter-08-production/production-ai-practices.md)
 - [AI 疑難排解](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---

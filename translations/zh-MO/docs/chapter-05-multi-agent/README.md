@@ -1,51 +1,53 @@
-# 第五章：多代理 AI 解決方案
+# 第 5 章：多代理 AI 解決方案
 
-**📚 課程**: [AZD 初學者入門](../../README.md) | **⏱️ 時間**: 2-3 小時 | **⭐ 難度**: 高階
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 2-3 小時 | **⭐ 複雜程度**: 進階
 
 ---
 
 ## 概覽
 
-本章涵蓋進階多代理架構模式、代理協調及適用於複雜場景的生產等級 AI 部署。
+本章涵蓋進階多代理架構模式、代理協調，以及適用於複雜情境的可投入生產環境 AI 部署。
 
-> 於 2026 年 7 月使用 `azd 1.27.1` 驗證通過。
+> 命令指引已根據已發佈的 `azd 1.37.2` 參考資料進行審核。未執行雲端部署。
 
 ## 學習目標
 
-完成本章後，您將能：
-- 理解多代理架構模式
-- 部署協調運作的 AI 代理系統
-- 實現代理對代理的通信
-- 建立生產等級的多代理解決方案
+完成本章後，你將能夠：
+- 了解多代理架構模式
+- 部署協調式 AI 代理系統
+- 實作代理對代理通訊
+- 建置可投入生產環境的多代理解決方案
 
 ---
 
-## 📚 課程內容
+## 📚 課程
 
 | # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [多代理基礎](multi-agent-basics.md) | 實作：使用 `azd up` 部署運作中的多代理應用程式 | 45 分鐘 |
-| 2 | [協調模式](../chapter-06-pre-deployment/coordination-patterns.md) | 代理協調策略（續於第六章） | 30 分鐘 |
+| 1 | [多代理基礎知識](multi-agent-basics.md) | 實作：使用 `azd up` 部署可運作的多代理應用程式 | 45 分鐘 |
+| 2 | [協調模式](../chapter-06-pre-deployment/coordination-patterns.md) | 代理協調策略（於第 6 章繼續） | 30 分鐘 |
 | 3 | [ARM 範本部署](../../examples/retail-multiagent-arm-template/README.md) | 一鍵部署範例 | 30 分鐘 |
 
-> **請從課程 1 開始。** 這是本章唯一完整的實作可部署課程。課程 2 位於第六章（與部署前規劃共享），而 [零售多代理解決方案](../../examples/retail-scenario.md) 是架構範本——設計參考，非一鍵範本。
+> <strong>從第 1 課開始。</strong>這是本章中唯一完全實作型、可部署的課程。第 2 課位於第 6 章（與部署前規劃共用），而 [零售多代理解決方案](../../examples/retail-scenario.md) 是架構藍圖——一份設計參考，而非單一命令範本。
 
 ---
 
 ## 🚀 快速開始
 
 ```bash
-# 選項 1：從範本部署
-azd init --template agent-openai-python-prompty
+# Option 1: Deploy the multi-agent template used in Lesson 1
+azd init --template Azure-Samples/contoso-creative-writer .
 azd up
 
-# 選項 2：從代理程式清單部署（需要 azure.ai.agents 擴充功能）
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Option 2: Initialize a Foundry agent interactively with the GA bundle
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> **哪種方法？** 使用 `azd init --template` 從現成範例開始。有自己的代理清單時，請使用 `azd ai agent init`。詳細資訊請見 [AZD AI CLI 參考](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)。
+> <strong>應採用哪種方式？</strong>使用 `azd init --template` 從可運作的範例開始。可互動使用 `azd ai agent init`，或使用 `azd ai agent init --template <path-to-azure.yaml>` 採用現有的代理專案。如需版本要求及評估遷移資訊，請參閱 [AZD AI CLI 參考資料](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)。
+
+請在不同的空資料夾中執行這些替代方案。GA Foundry 工作流程需要 `azd >= 1.37.0`；其互動流程不會產生協調課程中的自訂 Service Bus 管線。如需本機測試、程式碼部署，以及新專案與重用專案的清理方式，請參閱[託管代理逐步指南](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)。
 
 ---
 
@@ -53,28 +55,28 @@ azd up
 
 ```mermaid
 graph TD
-    Orchestrator[調度器代理<br/>路由請求，管理工作流程] --> Customer[客戶代理<br/>用戶查詢，偏好]
-    Orchestrator --> Inventory[庫存代理<br/>庫存水平，訂單]
+    Orchestrator[Orchestrator Agent<br/>Routes requests, manages workflow] --> Customer[Customer Agent<br/>User queries, preferences]
+    Orchestrator --> Inventory[Inventory Agent<br/>Stock levels, orders]
 ```
 
 ---
 
 ## 🎯 精選解決方案：零售多代理
 
-[零售多代理解決方案](../../examples/retail-scenario.md) 展示：
+[零售多代理解決方案](../../examples/retail-scenario.md)展示了：
 
-- <strong>客戶代理</strong>：處理用戶互動與偏好
+- <strong>客戶代理</strong>：處理使用者互動及偏好設定
 - <strong>庫存代理</strong>：管理庫存及訂單處理
-- <strong>協調者</strong>：代理間協調
-- <strong>共享記憶體</strong>：跨代理上下文管理
+- <strong>協調器</strong>：協調各代理之間的工作
+- <strong>共用記憶體</strong>：管理跨代理情境
 
-### 使用服務
+### 使用的服務
 
-| 服務 | 功能 |
+| 服務 | 用途 |
 |---------|---------|
 | Microsoft Foundry Models | 語言理解 |
 | Azure AI Search | 產品目錄 |
-| Cosmos DB | 代理狀態與記憶體 |
+| Cosmos DB | 代理狀態及記憶體 |
 | Container Apps | 代理託管 |
 | Application Insights | 監控 |
 
@@ -82,17 +84,17 @@ graph TD
 
 ## 🔗 導覽
 
-| 前往 | 章節 |
+| 方向 | 章節 |
 |-----------|---------|
-| <strong>上一章</strong> | [第四章：基礎建設](../chapter-04-infrastructure/README.md) |
-| <strong>下一章</strong> | [第六章：部署前準備](../chapter-06-pre-deployment/README.md) |
+| <strong>上一章</strong> | [第 4 章：基礎結構](../chapter-04-infrastructure/README.md) |
+| <strong>下一章</strong> | [第 6 章：部署前準備](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 相關資源
 
 - [AI 代理指南](../chapter-02-ai-development/agents.md)
-- [生產 AI 實務](../chapter-08-production/production-ai-practices.md)
+- [生產環境 AI 實務](../chapter-08-production/production-ai-practices.md)
 - [AI 疑難排解](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---

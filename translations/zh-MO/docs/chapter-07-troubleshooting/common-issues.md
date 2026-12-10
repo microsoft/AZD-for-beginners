@@ -1,509 +1,522 @@
-# 常見問題與解決方案
+# 常見問題及解決方案
 
-**章節導航:**
-- **📚 課程首頁**: [初學者的 AZD](../../README.md)
-- **📖 目前章節**: 第7章 - 疑難排解與除錯
-- **⬅️ 上一章**: [第6章：預備檢查](../chapter-06-pre-deployment/preflight-checks.md)
-- **➡️ 下一章**: [除錯指南](debugging.md)
-- **🚀 下一章節**: [第8章：生產與企業範例](../chapter-08-production/production-ai-practices.md)
+**章節導覽：**
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 7 章 - 疑難排解與偵錯
+- **⬅️ 上一章**: [第 6 章：部署前檢查](../chapter-06-pre-deployment/preflight-checks.md)
+- **➡️ 下一篇**: [偵錯指南](debugging.md)
+- **🚀 下一章**: [第 8 章：生產環境與企業模式](../chapter-08-production/production-ai-practices.md)
 
 ## 簡介
 
-本綜合疑難排解指南涵蓋使用 Azure Developer CLI 時最常遇到的問題。學習如何診斷、排解及解決認證、部署、基礎建設配置及應用程式設定的常見問題。每個問題均包含詳細的症狀說明、根本原因及逐步解決程序。
+這份全面的疑難排解指南涵蓋使用 Azure Developer CLI 時最常遇到的問題。了解如何診斷、排解及解決驗證、部署、基礎結構佈建和應用程式設定方面的常見問題。每項問題均包含詳細的症狀、根本原因，以及逐步解決程序。
 
 ## 學習目標
 
-完成本指南後，您將能：
-- 精通 Azure Developer CLI 問題的診斷技術
-- 理解常見的認證及權限問題及其解決方案
-- 解決部署失敗、基礎設施配置錯誤及設定問題
-- 實施主動監控及除錯策略
-- 採用系統化的疑難排解方法處理複雜問題
-- 設定適當的日誌與監控以預防未來問題
+完成這份指南後，你將能夠：
+- 掌握 Azure Developer CLI 問題的診斷技巧
+- 了解常見的驗證和權限問題及其解決方案
+- 解決部署失敗、基礎結構佈建錯誤及設定問題
+- 實施主動監控和偵錯策略
+- 對複雜問題套用系統化的疑難排解方法
+- 設定適當的記錄和監控，以防止日後出現問題
 
 ## 學習成果
 
-完成後，您將能：
-- 使用內建診斷工具診斷 Azure Developer CLI 問題
-- 獨立解決認證、訂閱及權限相關問題
-- 有效排除部署失敗及基礎設施配置錯誤
-- 除錯應用程式設定問題及環境特定問題
-- 實施監控與警報以主動識別潛在問題
-- 採用日誌、除錯及問題解決的最佳實踐流程
+完成後，你將能夠：
+- 使用 Azure Developer CLI 內建的診斷工具診斷問題
+- 獨立解決驗證、訂用帳戶和權限相關問題
+- 有效地排解部署失敗和基礎結構佈建錯誤
+- 偵錯應用程式設定問題和環境特定問題
+- 實施監控和警示，以主動識別潛在問題
+- 將記錄、偵錯和問題解決工作流程的最佳做法付諸實踐
 
 ## 快速診斷
 
-在深入特定問題之前，請先執行以下命令以收集診斷資訊：
+> 請以你環境中的值取代範例名稱/ID。以下會分別標示 Bash、Bicep、JavaScript 和參數檔片段；它們並非一段可執行的指令碼。分享診斷資料前，請檢查具破壞性的操作並遮蓋機密資料。`azd monitor --logs` 會開啟瀏覽器；不會串流終端機記錄。
+
+在深入了解特定問題之前，請執行以下命令以收集診斷資訊：
 
 ```bash
-# 檢查 azd 版本與狀態
+# Check azd version and health
 azd version
 azd config show
 
-# 驗證 Azure 認證
+# Verify Azure authentication
 az account show
 az account list
 
-# 檢查當前環境
+# Check current environment
 azd env list
 azd env get-values
 
-# 啟用除錯紀錄
-export AZD_DEBUG=true
+# Enable debug logging for the command being investigated
 azd <command> --debug
 ```
 
-## 認證問題
+## 驗證問題
 
-### 問題："取得存取權杖失敗"
-**症狀:**
-- `azd up` 執行失敗並出現認證錯誤
-- 指令回傳 "未授權" 或 "存取拒絕"
+### 問題：「無法取得存取權杖」
+**症狀：**
+- `azd up` 因驗證錯誤而失敗
+- 命令傳回「未經授權」或「存取遭拒」
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 使用 Azure CLI 重新認證
+# 1. Authenticate azd separately (Azure CLI login alone may not authenticate azd)
+azd auth login
+azd auth login --check-status --output json
+
+# 2. Authenticate Azure CLI when using az commands
 az login
 az account show
 
-# 2. 清除快取憑證
+# 2. Clear cached credentials
 az account clear
 az login
 
-# 3. 使用裝置代碼流程（用於無頭系統）
+# 3. Use device code flow (for headless systems)
 az login --use-device-code
 
-# 4. 設定明確的訂閱
+# 4. Set explicit subscription
 az account set --subscription "your-subscription-id"
-azd config set defaults.subscription "your-subscription-id"
+azd env set AZURE_SUBSCRIPTION_ID "your-subscription-id"
 ```
 
-### 問題：部署時 "權限不足"
-**症狀:**
-- 部署失敗並出現權限錯誤
+### 問題：部署期間出現「權限不足」
+**症狀：**
+- 部署因權限錯誤而失敗
 - 無法建立某些 Azure 資源
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 檢查您的 Azure 角色指派
+# 1. Check your Azure role assignments
 az role assignment list --assignee $(az account show --query user.name -o tsv)
 
-# 2. 確保您擁有所需的角色
-# - 貢獻者（用於資源建立）
-# - 使用者存取管理員（用於角色指派）
+# 2. Ensure you have required roles
+# - Contributor (for resource creation)
+# - User Access Administrator (for role assignments)
 
-# 3. 聯絡您的 Azure 管理員以取得適當權限
+# 3. Contact your Azure administrator for proper permissions
 ```
 
-### 問題：多租戶認證問題
-**解決方案:**
+### 問題：多租用戶驗證問題
+**解決方案：**
 ```bash
-# 1. 用指定租戶登入
+# 1. Login with specific tenant
 az login --tenant "your-tenant-id"
 
-# 2. 在設定中設定租戶
-azd config set auth.tenantId "your-tenant-id"
+# 2. Authenticate azd with that tenant too
+azd auth login --tenant-id "your-tenant-id"
 
-# 3. 若切換租戶，清除租戶快取
+# 3. Clear tenant cache if switching tenants
 az account clear
 ```
 
-## 🏗️ 基礎設施配置錯誤
+## 🏗️ 基礎結構佈建錯誤
 
 ### 問題：資源名稱衝突
-**症狀:**
-- 顯示「資源名稱已存在」錯誤
-- 部署在資源建立時失敗
+**症狀：**
+- 出現「資源名稱已存在」錯誤
+- 建立資源期間部署失敗
 
-**解決方案:**
-```bash
-# 1. 使用包含標記的獨特資源名稱
-# 在你的 Bicep 模板中：
+**解決方案：**
+```bicep
+// 1. Fragment inside your Bicep template
 var resourceToken = toLower(uniqueString(subscription().id, environmentName, location))
+// Inside a resource declaration:
 name: '${applicationName}-${resourceToken}'
+```
 
-# 2. 更改環境名稱
+```bash
+# 2. Change environment name
 azd env new my-app-dev-$(whoami)-$(date +%s)
 
-# 3. 清理現有資源
-azd down --force --purge
+# 3. Delete ONLY a disposable environment after inspecting it and backing up data
+azd down
 ```
 
-### 問題：地點/區域不可用
-**症狀:**
-- 顯示「地點 'xyz' 不適用於此資源類型」
-- 選定區域中某些 SKU 不可用
+### 問題：無法使用所選位置/區域
+**症狀：**
+- 「資源類型無法使用位置 'xyz'」
+- 所選區域無法使用某些 SKU
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 檢查資源類型的可用地點
+# 1. Check available locations for resource types
 az provider show --namespace Microsoft.Web --query "resourceTypes[?resourceType=='sites'].locations" -o table
 
-# 2. 使用常見可用區域
-azd config set defaults.location eastus2
-# 或者
+# 2. For a NEW environment choose a region supported by all required services
 azd env set AZURE_LOCATION eastus2
 
-# 3. 按區域檢查服務可用性
-# 訪問：https://azure.microsoft.com/global-infrastructure/services/
+# 3. Check service availability by region
+# Visit: https://azure.microsoft.com/global-infrastructure/services/
 ```
 
-### 問題：配額超出錯誤
-**症狀:**
-- 顯示「資源類型配額超出」
-- 顯示「已達資源最大數量」
+變更位置變數不會遷移現有資源。現有的資源群組或資源可能不接受位置變更；如要在其他區域重新部署，請使用另一個環境。
 
-**解決方案:**
+### 問題：超出配額錯誤
+**症狀：**
+- 「超出資源類型的配額」
+- 「已達資源數目上限」
+
+**解決方案：**
 ```bash
-# 1. 檢查當前配額使用情況
+# 1. Check current quota usage
 az vm list-usage --location eastus2 -o table
 
-# 2. 通過 Azure 入口網站申請增加配額
-# 前往：訂閱 > 使用量 + 配額
+# 2. Request quota increase through Azure portal
+# Go to: Subscriptions > Usage + quotas
 
-# 3. 開發時使用較小的 SKU
-# 在 main.parameters.json 中：
+```
+
+如要進行開發，請在 `infra/main.parameters.json` 中選用受支援且規模較小的 SKU：
+
+```json
 {
   "appServiceSku": {
-    "value": "B1"  // Instead of P1v3
+    "value": "B1"
   }
 }
+```
 
-# 4. 清理未使用的資源
+```bash
+# 4. Clean up unused resources
 az resource list --query "[?contains(name, 'unused')]" -o table
 ```
 
 ### 問題：Bicep 範本錯誤
-**症狀:**
+**症狀：**
 - 範本驗證失敗
-- Bicep 檔案語法錯誤
+- Bicep 檔案中有語法錯誤
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 驗證 Bicep 語法
+# 1. Validate Bicep syntax
 az bicep build --file infra/main.bicep
 
-# 2. 使用 Bicep 靜態代碼分析工具
+# 2. Use Bicep linter
 az bicep lint --file infra/main.bicep
 
-# 3. 檢查參數文件語法
+# 3. Check parameter file syntax
 cat infra/main.parameters.json | jq '.'
 
-# 4. 預覽部署更改
+# 4. Preview deployment changes
 azd provision --preview
 ```
 
 ## 🚀 部署失敗
 
 ### 問題：建置失敗
-**症狀:**
+**症狀：**
 - 部署期間應用程式建置失敗
-- 套件安裝出錯
+- 套件安裝錯誤
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 使用除錯標誌檢查建置輸出
-azd deploy --service web --debug
+# 1. Check build output with debug flag
+azd deploy web --debug
 
-# 2. 檢視已部署服務狀態
+# 2. View deployed service status
 azd show
 
-# 3. 在本地測試建置
+# 3. Test build locally
 cd src/web
 npm install
 npm run build
 
-# 3. 檢查 Node.js/Python 版本相容性
-node --version  # 應符合 azure.yaml 設定
+# 3. Check Node.js/Python version compatibility
+node --version  # Should match azure.yaml settings
 python --version
 
-# 4. 清除建置快取
-rm -rf node_modules package-lock.json
-npm install
+# 4. Clear build cache
+# Preserve the committed dependency lock for reproducibility
+npm ci
 
-# 5. 如使用容器，檢查 Dockerfile
+# 5. Check Dockerfile if using containers
 docker build -t test-image .
 docker run --rm test-image
 ```
 
 ### 問題：容器部署失敗
-**症狀:**
+**症狀：**
 - 容器應用程式無法啟動
-- 映像檔拉取失敗
+- 映像提取錯誤
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 本地測試 Docker 建置
+# 1. Test Docker build locally
 docker build -t my-app:latest .
 docker run --rm -p 3000:3000 my-app:latest
 
-# 2. 使用 Azure CLI 檢查容器日誌
+# 2. Check container logs using Azure CLI
 az containerapp logs show --name my-app --resource-group my-rg --follow
 
-# 3. 透過 azd 監控應用程式
+# 3. Monitor application through azd
 azd monitor --logs
 
-# 3. 驗證容器註冊表訪問權限
+# 3. Verify container registry access
 az acr login --name myregistry
 
-# 4. 檢查容器應用配置
+# 4. Check container app configuration
 az containerapp show --name my-app --resource-group my-rg
 ```
 
 ### 問題：資料庫連線失敗
-**症狀:**
-- 應用程式無法連接資料庫
+**症狀：**
+- 應用程式無法連線至資料庫
 - 連線逾時錯誤
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 檢查數據庫防火牆規則
+# 1. Check database firewall rules
 az postgres flexible-server firewall-rule list --name mydb --resource-group myrg
 
-# 2. 從應用程序測試連接
-# 暫時加入至你的應用程序：
+# 2. Test connectivity from application
+# Add to your app temporarily:
 curl -v telnet://mydb.postgres.database.azure.com:5432
 
-# 3. 驗證連接字串格式
+# 3. Verify connection string format
 azd env get-values | grep DATABASE
 
-# 4. 檢查數據庫伺服器狀態
+# 4. Check database server status
 az postgres flexible-server show --name mydb --resource-group myrg --query state
 ```
 
 ## 🔧 設定問題
 
-### 問題：環境變數無效
-**症狀:**
+### 問題：環境變數無法運作
+**症狀：**
 - 應用程式無法讀取設定值
-- 環境變數顯示為空
+- 環境變數顯示為空白
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 驗證環境變量是否已設定
+# 1. Verify environment variables are set
 azd env get-values
-azd env get DATABASE_URL
+azd env get-value DATABASE_URL
 
-# 2. 檢查 azure.yaml 中的變量名稱
-cat azure.yaml | grep -A 5 env:
+# 2. Check how your Bicep/template maps values into the deployed app.
+# azd env set updates local environment values; it does not directly update runtime settings.
 
-# 3. 重新啟動應用程式
-azd deploy --service web
+# 3. Restart the application
+azd deploy web
 
-# 4. 檢查應用服務配置
+# 4. Check app service configuration
 az webapp config appsettings list --name myapp --resource-group myrg
 ```
 
 ### 問題：SSL/TLS 憑證問題
-**症狀:**
-- HTTPS 無法正常運作
+**症狀：**
+- HTTPS 無法運作
 - 憑證驗證錯誤
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 檢查 SSL 證書狀態
+# 1. Check SSL certificate status
 az webapp config ssl list --resource-group myrg
 
-# 2. 僅啟用 HTTPS
+# 2. Enable HTTPS only
 az webapp update --name myapp --resource-group myrg --https-only true
 
-# 3. 新增自訂網域（如有需要）
+# 3. Add custom domain (if needed)
 az webapp config hostname add --webapp-name myapp --resource-group myrg --hostname mydomain.com
 ```
 
 ### 問題：CORS 設定問題
-**症狀:**
-- 前端無法調用 API
-- 跨來源請求被攔阻
+**症狀：**
+- 前端無法呼叫 API
+- 跨來源要求遭封鎖
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 配置 App Service 的 CORS
+# 1. Configure CORS for App Service
 az webapp cors add --name myapi --resource-group myrg --allowed-origins https://myapp.azurewebsites.net
 
-# 2. 更新 API 以處理 CORS
-# 在 Express.js 中：
+```
+
+2. 更新現有的 Express 應用程式（已匯入 `cors`）：
+
+```javascript
 app.use(cors({
   origin: process.env.FRONTEND_URL,
   credentials: true
 }));
+```
 
-# 3. 檢查是否在正確的 URL 上運行
+```bash
+# 3. Check if running on correct URLs
 azd show
 ```
 
 ## 🌍 環境管理問題
 
-### 問題：環境切換問題
-**症狀:**
-- 使用錯誤環境
-- 設定切換不正確
+### 問題：切換環境時遇到問題
+**症狀：**
+- 使用了錯誤的環境
+- 設定未能正確切換
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 列出所有環境
+# 1. List all environments
 azd env list
 
-# 2. 明確選擇環境
+# 2. Explicitly select environment
 azd env select production
 
-# 3. 驗證當前環境
+# 3. Verify current environment
 azd env list
 
-# 4. 如損壞則建立新環境
+# 4. Create new environment if corrupted
 azd env new production-new
 azd env select production-new
 ```
 
-### 問題：環境損壞
-**症狀:**
-- 環境狀態顯示無效
+### 問題：環境損毀
+**症狀：**
+- 環境顯示無效狀態
 - 資源與設定不符
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 重新整理環境狀態
+# 1. Refresh environment state
 azd env refresh
 
-# 2. 重置環境配置
+# 2. Reset environment configuration
 azd env new production-reset
-# 複製所需的環境變量
+# Copy over required environment variables
 azd env set DATABASE_URL "your-value"
 
-# 3. 匯入現有資源（如果可能的話）
-# 手動更新 .azure/production/config.json 內的資源 ID
+# 3. azd env refresh reads outputs of a previous deployment; it does not
+# import arbitrary existing resources or reconcile template drift.
+# To adopt resources, use the template's documented existing-resource parameters.
 ```
 
-## 🔍 性能問題
+## 🔍 效能問題
 
-### 問題：部署時間過慢
-**症狀:**
-- 部署花費過久
+### 問題：部署時間過長
+**症狀：**
+- 部署耗時過長
 - 部署期間逾時
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 部署特定服務以加快迭代速度
-azd deploy --service web
-azd deploy --service api
+# 1. Deploy specific services for faster iteration
+azd deploy web
+azd deploy api
 
-# 2. 在基礎設施未變更時使用純代碼部署
-azd deploy  # 比 azd up 更快
+# 2. Use code-only deployment when infrastructure unchanged
+azd deploy  # Faster than azd up
 
-# 3. 優化構建流程
-# 在 package.json 中：
-"scripts": {
-  "build": "webpack --mode=production --optimize-minimize"
-}
+# 3. Optimize the project's actual build script and image layers.
 
-# 4. 檢查資源位置（使用相同區域）
-azd config set defaults.location eastus2
+# 4. Check resource locations (use same region)
+# Do not change AZURE_LOCATION to fix the latency of an existing deployment.
 ```
 
-### 問題：應用程式性能問題
-**症狀:**
-- 響應時間緩慢
-- 資源使用率過高
+### 問題：應用程式效能問題
+**症狀：**
+- 回應時間緩慢
+- 資源使用量偏高
 
-**解決方案:**
+**解決方案：**
 ```bash
-# 1. 擴大資源規模
-# 更新 main.parameters.json 中的 SKU：
-"appServiceSku": {
-  "value": "S2"  // Scale up from B1
-}
+# 1. Scale up resources
+# Update the SKU parameter in infra/main.parameters.json, then review and
+# provision infrastructure changes. azd deploy alone does not apply SKU changes.
+azd provision --preview
 
-# 2. 啟用 Application Insights 監控
+# 2. Enable Application Insights monitoring
 azd monitor --overview
 
-# 3. 在 Azure 中檢查應用程式日誌
+# 3. Check application logs in Azure
 az webapp log tail --name myapp --resource-group myrg
-# 或者對於容器應用程式：
+# or for Container Apps:
 az containerapp logs show --name myapp --resource-group myrg --follow
 
-# 4. 實施快取
-# 將 Redis 快取新增到您的基礎架構中
+# 4. Implement caching
+# Add Redis cache to your infrastructure
 ```
 
-## 🛠️ 疑難排解工具與指令
+## 🛠️ 疑難排解工具和命令
 
-### 除錯指令
+### 偵錯命令
 ```bash
-# 全面除錯
-export AZD_DEBUG=true
-azd up --debug 2>&1 | tee debug.log
+# Comprehensive debugging
+# Only rerun a mutating command when retrying is appropriate.
+azd show --debug
 
-# 檢查 azd 版本
+# Check azd version
 azd version
 
-# 檢視當前配置
+# View current configuration
 azd config show
 
-# 測試連線
+# Test connectivity
 curl -v https://myapp.azurewebsites.net/health
 ```
 
-### 日誌分析
+### 記錄分析
 ```bash
-# 透過 Azure CLI 的應用程式日誌
+# Application logs via Azure CLI
 az webapp log tail --name myapp --resource-group myrg
 
-# 使用 azd 監控應用程式
+# Monitor application with azd
 azd monitor --logs
 azd monitor --live
 
-# Azure 資源日誌
-az monitor activity-log list --resource-group myrg --start-time 2024-01-01 --max-events 50
+# Azure resource logs
+az monitor activity-log list --resource-group myrg --offset 1h --max-events 50
 
-# 容器日誌（用於容器應用程式）
+# Container logs (for Container Apps)
 az containerapp logs show --name myapp --resource-group myrg --follow
 ```
 
 ### 資源調查
 ```bash
-# 列出所有資源
+# List all resources
 az resource list --resource-group myrg -o table
 
-# 檢查資源狀態
+# Check resource status
 az webapp show --name myapp --resource-group myrg --query state
 
-# 網絡診斷
+# Network diagnostics
 az network watcher test-connectivity --source-resource myvm --dest-address myapp.azurewebsites.net --dest-port 443
 ```
 
-## 🆘 尋求額外協助
+## 🆘 取得更多協助
 
-### 何時升級
-- 嘗試所有解決方案後認證問題仍持續
-- Azure 服務基礎架構問題
-- 帳單或訂閱相關疑問
-- 安全性顧慮或事件
+### 何時升級處理
+- 嘗試所有解決方案後，驗證問題仍然存在
+- Azure 服務的基礎結構問題
+- 帳單或訂用帳戶相關問題
+- 安全疑慮或事件
 
-### 支援管道
+### 支援渠道
 ```bash
-# 1. 檢查 Azure 服務狀態
+# 1. Check Azure Service Health
 az rest --method get --uri "https://management.azure.com/subscriptions/{subscription-id}/providers/Microsoft.ResourceHealth/availabilityStatuses?api-version=2020-05-01"
 
-# 2. 創建 Azure 支援單
-# 前往：https://portal.azure.com -> 幫助 + 支援
+# 2. Create Azure support ticket
+# Go to: https://portal.azure.com -> Help + support
 
-# 3. 社群資源
-# - Stack Overflow：azure-developer-cli 標籤
-# - GitHub 問題追蹤：https://github.com/Azure/azure-dev/issues
-# - Microsoft 問答：https://learn.microsoft.com/en-us/answers/
+# 3. Community resources
+# - Stack Overflow: azure-developer-cli tag
+# - GitHub Issues: https://github.com/Azure/azure-dev/issues
+# - Microsoft Q&A: https://learn.microsoft.com/en-us/answers/
 ```
 
-### 收集資訊
-聯絡支援前，請收集：
-- `azd version` 輸出結果
-- `azd config show` 輸出結果
+### 需要收集的資訊
+聯絡支援人員前，請收集以下資料：
+- `azd version` 輸出
+- `azd config show` 輸出
 - `azd show` 輸出（目前部署狀態）
-- 錯誤訊息（完整文字）
+- 錯誤訊息（完整內容）
 - 重現問題的步驟
-- 環境詳情（`azd env get-values`）
-- 問題開始的時間軸
+- 已遮蓋敏感資料的環境詳細資料（切勿分享原始的 `azd env get-values`，其中可能包含機密資料）
+- 問題開始的時間
 
-### 日誌收集腳本
+### 記錄收集指令碼
 ```bash
 #!/bin/bash
 # collect-debug-info.sh
@@ -518,7 +531,7 @@ az --version >> debug-logs/system-info.txt
 echo "Configuration:" > debug-logs/config.txt
 azd config show >> debug-logs/config.txt
 azd env list >> debug-logs/config.txt
-azd env get-values >> debug-logs/config.txt
+# Do not collect environment values automatically: they can contain credentials.
 
 echo "Current deployment status:" > debug-logs/status.txt
 azd show >> debug-logs/status.txt
@@ -526,75 +539,77 @@ azd show >> debug-logs/status.txt
 echo "Debug information collected in debug-logs/"
 ```
 
-## 📊 問題預防
+## 📊 預防問題
 
 ### 部署前檢查清單
 ```bash
-# 1. 驗證身份認證
+# 1. Validate authentication
 az account show
 
-# 2. 檢查配額和限制
+# 2. Check quotas and limits
 az vm list-usage --location eastus2
 
-# 3. 驗證範本
+# 3. Validate templates
 az bicep build --file infra/main.bicep
 
-# 4. 先進行本地測試
+# 4. Test locally first
 npm run build
 npm run test
 
-# 5. 使用模擬執行部署
+# 5. Use dry-run deployments
 azd provision --preview
 ```
 
-### 監控設置
-```bash
-# 啟用應用程式洞察
-# 新增至 main.bicep：
+### 監控設定
+```bicep
+// Illustrative fragment, not a complete resource definition:
 resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   // ... configuration
 }
+```
 
-# 設定警示
+```bash
+# Example App Service PLAN CPU alert (not a site metric)
 az monitor metrics alert create \
   --name "High CPU Usage" \
   --resource-group myrg \
-  --scopes /subscriptions/{id}/resourceGroups/myrg/providers/Microsoft.Web/sites/myapp \
-  --condition "avg Percentage CPU > 80"
+  --scopes /subscriptions/{id}/resourceGroups/myrg/providers/Microsoft.Web/serverfarms/myplan \
+  --condition "avg CpuPercentage > 80"
 ```
 
 ### 定期維護
 ```bash
-# 每週健康檢查
+# Weekly health checks (project-specific script you must implement)
 ./scripts/health-check.sh
 
-# 每月成本檢討
-az consumption usage list --billing-period-name 202401
+# Monthly cost review
+# Review current Cost Management data in the portal; Consumption API support
+# depends on your billing agreement.
 
-# 季度安全檢查
-az security assessment list --resource-group myrg
+# Quarterly security review
+az security assessment list
 ```
 
 ## 相關資源
 
-- [除錯指南](debugging.md) - 進階除錯技巧
-- [資源配置](../chapter-04-infrastructure/provisioning.md) - 基礎架構疑難排解
-- [容量規劃](../chapter-06-pre-deployment/capacity-planning.md) - 資源規劃指南
-- [SKU 選擇](../chapter-06-pre-deployment/sku-selection.md) - 服務等級建議
+- [偵錯指南](debugging.md) - 進階偵錯技巧
+- [佈建資源](../chapter-04-infrastructure/provisioning.md) - 基礎結構疑難排解
+- [容量規劃](../chapter-06-pre-deployment/capacity-planning.md) - 資源規劃指引
+- [SKU 選擇](../chapter-06-pre-deployment/sku-selection.md) - 服務層級建議
 
 ---
 
-<strong>提示</strong>: 將本指南加入書籤，遇到問題時隨時參考。大多數問題皆已有既定解決方案！
+<strong>提示</strong>：將本指南加入書籤，遇到問題時隨時參閱。大部分問題都曾經出現過，並且已有相應的解決方案！
 
 ---
 
-<strong>導航</strong>
-- <strong>上一課</strong>: [資源配置](../chapter-04-infrastructure/provisioning.md)
-- <strong>下一課</strong>: [除錯指南](debugging.md)
+<strong>導覽</strong>
+- <strong>上一課</strong>: [佈建資源](../chapter-04-infrastructure/provisioning.md)
+- <strong>下一課</strong>: [偵錯指南](debugging.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於確保準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議採用專業人工翻譯。本公司不對因使用本翻譯而引起的任何誤解或誤釋承擔責任。
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

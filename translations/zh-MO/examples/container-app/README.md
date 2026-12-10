@@ -1,849 +1,134 @@
-# Container App 部署範例與 AZD
+# 使用 AZD 部署 Container App 的範例
 
-此目錄包含使用 Azure Developer CLI (AZD) 部署容器化應用程式到 Azure Container Apps 的完整範例。這些範例展示了實際應用模式、最佳實踐及生產環境配置。
+此目錄包含兩個學習範例，提供原始碼、Dockerfile、
+Bicep 基礎架構，以及 `azure.yaml`。兩者均未針對生產環境進行安全加固。
 
-## 📚 目錄
+## 選擇範例
 
-- [概覽](#概覽)
-- [先決條件](#先決條件)
-- [快速開始範例](#快速開始範例)
-- [生產範例](#生產範例)
-- [進階模式](#進階模式)
-- [最佳實踐](#最佳實踐)
+| 範例 | 實作內容 | 先決條件 |
+|---|---|---|
+| [簡單 Flask API](../../../../examples/container-app/simple-flask-api) | 單一 Python CRUD API、記憶體內項目、健康探查、HTTP 擴縮 | 基本命令列介面及 HTTP 知識 |
+| [雙服務微服務](../../../../examples/container-app/microservices) | Node.js 閘道、僅供內部使用的唯讀 Python 產品服務、遙測及擴縮 | 請先完成單一服務範例 |
 
-## 概覽
-
-Azure Container Apps 是全託管的無伺服器容器平台，讓您能在不管理基礎架構的情況下執行微服務及容器化應用程式。結合 AZD，您可以享有：
-
-- <strong>簡化部署</strong>：一指令即可部署容器連同基礎架構
-- <strong>自動擴充</strong>：依 HTTP 流量或事件從零擴到多個副本
-- <strong>整合網絡</strong>：內建服務發現及流量拆分
-- <strong>管理身份</strong>：安全連接 Azure 資源的認證
-- <strong>成本優化</strong>：只付您使用的資源費用
+包括設定和驗證，需時 30–60 分鐘。Azure 佈建時間因情況而異。
 
 ## 先決條件
 
-開始前請確保您擁有：
+- [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 供驗證命令使用
+- Docker，且其背景服務正在執行，以便建置這些容器映像
+- 具備建立資源權限且區域配額充足的 Azure 訂用帳戶
+- Shell 範例需使用 Bash，或使用相應的 PowerShell 命令
 
 ```bash
-# 檢查 AZD 安裝
 azd version
-
-# 檢查 Azure CLI
 az version
-
-# 檢查 Docker（用於建立自訂映像檔）
-docker --version
-
-# 驗證 AZD 部署的身份
+docker info
 azd auth login
-
-# 選擇性：如果您打算直接執行 az 命令，請登入 Azure CLI
 az login
 ```
 
-**必要的 Azure 資源：**
-- 有效的 Azure 訂閱
-- 資源群組建立權限
-- Container Apps 環境存取權限
+這兩項工具的登入工作階段各自獨立。請使用目前的穩定版 azd；截至審查時，
+已發佈的最新版本為 1.37.2。較舊的最低版本聲明並不代表
+相容性保證。
 
-## 快速開始範例
+## 快速入門
 
-### 1. 簡單 Web API (Python Flask)
-
-部署基本 REST API 至 Azure Container Apps。
-
-**範例：Python Flask API**
-
-```yaml
-# azure.yaml
-name: flask-api-demo
-metadata:
-  template: flask-api-demo@0.0.1-beta
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-```
-
-**部署步驟：**
+在存放庫根目錄執行：
 
 ```bash
-# 從範本初始化
-azd init --template todo-python-mongo
-
-# 佈署基礎設施同埋發佈
+cd examples/container-app/simple-flask-api
+azd env new flask-demo
 azd up
-
-# 測試發佈
-azd show
-curl $(azd show --output json | jq -r '.services.api.endpoint')/health
+API_URL=$(azd env get-value API_ENDPOINT)
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**主要功能：**
-- 自動從 0 擴充至 10 個副本
-- 健康檢查與存活檢測
-- 環境變數注入
-- 整合 Application Insights
+預期結果：HTTP 200，並傳回 `"status": "healthy"`。請依照範例 README 建立、
+讀取、更新及刪除項目，並檢視日誌。
 
-### 2. Node.js Express API
+```mermaid
+flowchart LR
+    Code[Source + Dockerfile] --> Build[azd builds and publishes image]
+    Bicep[Bicep infrastructure] --> Azure[Registry + Container Apps environment]
+    Build --> Deploy[Service Bicep deploys image, ingress and probes]
+    Azure --> Deploy
+    Deploy --> Verify[Test endpoint + inspect logs]
+```
 
-部署帶有 MongoDB 整合的 Node.js 後端。
+初始佈建會使用連接埠 80 上的公開 hello-world 映像。服務專屬的
+Bicep 參數檔案可讓 `azd deploy` 以建置的應用程式映像取代它
+並設定正確的應用程式連接埠/探查 (Flask 使用 8000/產品服務使用 8000，閘道使用 8080).
+請將這些檔案與其 `azure.yaml` `module` 設定一併保留。
+
+## 設定：哪些內容會變更哪些項目
+
+`azure.yaml` 用來選取原始碼目錄、語言、主機及部署模組。
+容器 CPU/記憶體、輸入流量、探查、副本數目及擴縮規則皆定義於
+在 **Bicep**, 而非任意的 `resources`, `scale`或 `regions` 服務屬性。
+
+`azd env set SOME_VALUE ...` 會在本機儲存值。只有參數、環境對應或掛勾明確使用該值時，才會變更已部署的
+資源。只有參數、環境對應或掛勾明確使用該值時，才會變更已部署的
+值。這些範例不會使用 `MAX_REPLICAS`, `SCALE_TO_ZERO_TIMEOUT`,
+`CONTAINER_APP_REPLICA_TYPE`，也不會使用 azd 環境值中的自訂金絲雀設定。
+編輯相關的 Bicep 檔案，然後執行 `azd up` 以重新佈建及部署。
+
+請勿將應用程式原始碼放在 `infra/`. `project` 必須指向包含 Dockerfile 和相依性資訊清單的原始碼
+目錄。
+
+## 監視與成本
+
+- `azd monitor --logs` 會開啟入口網站檢視畫面；並非終端機日誌串流。
+  請使用 `az containerapp logs show --follow` 並填入實際資源名稱。
+- 簡單 API 會寫入 stdout 日誌，並透過 Container Apps/Log Analytics 收集。
+  其佈建的 Application Insights 資源不會自動進行檢測。
+- 微服務閘道使用 Node.js Application Insights SDK；Python
+  服務會匯出應用程式日誌追蹤。完整的 Python 請求/相依性追蹤
+  並未設定。
+- 縮至零可減少計算費用，但容器登錄及日誌擷取/儲存
+  仍可能產生費用。微服務的預設設定會讓副本持續執行。
+  請使用
+  [Azure 價格計算機](https://azure.microsoft.com/pricing/calculator/).
+
+## 進階模式 — 範例未包含的實作
+
+以下是設計方向，並非額外的本機專案或可直接複製執行的程式碼片段：
+
+- **持續性資料與驗證:** 取代記憶體內儲存區，並加入
+  Microsoft Entra ID 驗證/及授權機制，再用於生產環境。
+- **藍綠部署/金絲雀部署:** 使用 Container Apps 多修訂版本模式、修訂版本
+  標籤、流量權重、健康狀態驗證及復原程序。
+  這些範例中沒有 `deploymentStrategy: canary` azd 設定。
+  請參閱 [修訂版本管理](https://learn.microsoft.com/azure/container-apps/revisions).
+- **多區域:** 在 Bicep 中建立個別環境及應用程式，並設計
+  全域路由及資料一致性。服務 `regions` 清單並非 azd
+  部署機制。
+- **佇列背景工作者:** 加入背景工作者原始碼、相依性、佇列資源、具備資料平面角色的受控
+  識別，以及經驗證的擴縮規則。請勿複製
+  空白的 `src/worker` 路徑，並期待它成為可執行專案。
+- **Dapr:** 佈建元件、設定 sidecar、安裝相符的 SDK，
+  並實作狀態及/pub-sub 錯誤處理。
+- **秘密:** 盡可能使用受控識別及角色指派。僅僅
+  建立 Key Vault，並不會授予應用程式存取權或載入秘密。
+
+## 清理
+
+在範例目錄中執行：
 
 ```bash
-# 初始化 Node.js API 模板
-azd init --template todo-nodejs-mongo
-
-# 配置環境變量
-azd env set DATABASE_NAME todosdb
-azd env set COLLECTION_NAME todos
-
-# 部署
-azd up
-
-# 通過 Azure 監控查看日誌
-azd monitor --logs
+azd down
 ```
 
-**基礎架構重點：**
-```bicep
-// Bicep snippet from infra/main.bicep
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'api-${resourceToken}'
-  location: location
-  properties: {
-    managedEnvironmentId: containerEnv.id
-    configuration: {
-      ingress: {
-        external: true
-        targetPort: 3000
-        transport: 'auto'
-      }
-      secrets: [
-        {
-          name: 'mongodb-connection'
-          value: mongoConnection
-        }
-      ]
-    }
-    template: {
-      containers: [
-        {
-          name: 'api'
-          image: containerImage
-          env: [
-            {
-              name: 'DATABASE_URL'
-              secretRef: 'mongodb-connection'
-            }
-          ]
-        }
-      ]
-      scale: {
-        minReplicas: 0
-        maxReplicas: 10
-      }
-    }
-  }
-}
-```
-
-### 3. 靜態前端 + API 後端
-
-部署擁有 React 前端及 API 後端的全端應用程式。
-
-```bash
-# 初始化全棧範本
-azd init --template todo-csharp-sql-swa-func
-
-# 檢視設定
-cat azure.yaml
-
-# 部署兩個服務
-azd up
-
-# 開啟應用程式
-azd show --output json | jq -r '.services.web.endpoint' | xargs start
-```
-
-## 生產範例
-
-### 範例 1：微服務架構
-
-<strong>情境</strong>：多重微服務的電商應用程式
-
-**目錄結構：**
-```
-microservices-demo/
-├── azure.yaml
-├── infra/
-│   ├── main.bicep
-│   ├── app/
-│   │   ├── container-env.bicep
-│   │   ├── product-service.bicep
-│   │   ├── order-service.bicep
-│   │   └── payment-service.bicep
-│   └── core/
-│       ├── storage.bicep
-│       └── database.bicep
-└── src/
-    ├── product-service/
-    ├── order-service/
-    └── payment-service/
-```
-
-**azure.yaml 配置：**
-```yaml
-name: microservices-ecommerce
-services:
-  product-service:
-    project: ./src/product-service
-    language: python
-    host: containerapp
-    
-  order-service:
-    project: ./src/order-service
-    language: csharp
-    host: containerapp
-    
-  payment-service:
-    project: ./src/payment-service
-    language: nodejs
-    host: containerapp
-```
-
-**部署：**
-```bash
-# 初始化項目
-azd init
-
-# 設定生產環境
-azd env new production
-
-# 配置生產設定
-azd env set ENVIRONMENT production
-azd env set MIN_REPLICAS 2
-azd env set MAX_REPLICAS 50
-
-# 部署所有服務
-azd up
-
-# 監控部署
-azd monitor --overview
-```
-
-### 範例 2：AI 支援的 Container App
-
-<strong>情境</strong>：整合 Microsoft Foundry 模型的 AI 聊天應用程式
-
-**檔案：src/ai-chat/app.py**
-```python
-from flask import Flask, request, jsonify
-from azure.identity import DefaultAzureCredential
-from azure.keyvault.secrets import SecretClient
-import openai
-
-app = Flask(__name__)
-
-# 使用託管身份以確保安全訪問
-credential = DefaultAzureCredential()
-vault_url = "https://{vault-name}.vault.azure.net"
-client = SecretClient(vault_url=vault_url, credential=credential)
-
-@app.route('/api/chat', methods=['POST'])
-def chat():
-    user_message = request.json.get('message')
-    
-    # 從金鑰保管庫取得 OpenAI 金鑰
-    openai_key = client.get_secret("openai-api-key").value
-    openai.api_key = openai_key
-    
-    response = openai.ChatCompletion.create(
-        model="gpt-4.1",
-        messages=[{"role": "user", "content": user_message}]
-    )
-    
-    return jsonify({"response": response.choices[0].message.content})
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000)
-```
-
-**檔案：azure.yaml**
-```yaml
-name: ai-chat-app
-services:
-  api:
-    project: ./src/ai-chat
-    language: python
-    host: containerapp
-```
-
-**檔案：infra/main.bicep**
-```bicep
-param location string = resourceGroup().location
-param environmentName string
-
-var resourceToken = uniqueString(subscription().id, environmentName, location)
-
-// Container Apps Environment
-module containerEnv './app/container-env.bicep' = {
-  name: 'container-env-${resourceToken}'
-  params: {
-    location: location
-    environmentName: environmentName
-  }
-}
-
-// Key Vault for secrets
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
-  name: 'kv-${resourceToken}'
-  location: location
-  properties: {
-    sku: {
-      family: 'A'
-      name: 'standard'
-    }
-    tenantId: subscription().tenantId
-    enableRbacAuthorization: true
-  }
-}
-
-// Container App with Managed Identity
-module aiChatApp './app/container-app.bicep' = {
-  name: 'ai-chat-app-${resourceToken}'
-  params: {
-    location: location
-    environmentId: containerEnv.outputs.environmentId
-    containerImage: 'your-registry.azurecr.io/ai-chat:latest'
-    keyVaultName: keyVault.name
-  }
-}
-```
-
-**部署命令：**
-```bash
-# 設置環境
-azd init --template ai-chat-app
-azd env new dev
-
-# 配置 OpenAI
-azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
-azd env set AZURE_OPENAI_DEPLOYMENT "gpt-4.1"
-
-# 部署
-azd up
-
-# 測試 API
-curl -X POST $(azd show --output json | jq -r '.services.api.endpoint')/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message": "Hello, how are you?"}'
-```
-
-### 範例 3：背景工作者與佇列處理
-
-<strong>情境</strong>：訂單處理系統搭配訊息佇列
-
-**目錄結構：**
-```
-queue-worker/
-├── azure.yaml
-├── infra/
-│   ├── main.bicep
-│   ├── app/
-│   │   ├── api.bicep
-│   │   └── worker.bicep
-│   └── core/
-│       ├── storage-queue.bicep
-│       └── servicebus.bicep
-└── src/
-    ├── api/
-    └── worker/
-```
-
-**檔案：src/worker/processor.py**
-```python
-import os
-from azure.storage.queue import QueueClient
-from azure.identity import DefaultAzureCredential
-
-def process_orders():
-    credential = DefaultAzureCredential()
-    queue_url = os.getenv('AZURE_QUEUE_URL')
-    
-    queue_client = QueueClient.from_queue_url(
-        queue_url=queue_url,
-        credential=credential
-    )
-    
-    while True:
-        messages = queue_client.receive_messages(max_messages=10)
-        for message in messages:
-            # 處理訂單
-            print(f"Processing order: {message.content}")
-            
-            # 完成消息
-            queue_client.delete_message(message)
-
-if __name__ == '__main__':
-    process_orders()
-```
-
-**檔案：azure.yaml**
-```yaml
-name: order-processing
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-    
-  worker:
-    project: ./src/worker
-    language: python
-    host: containerapp
-```
-
-**部署：**
-```bash
-# 初始化
-azd init
-
-# 使用隊列配置部署
-azd up
-
-# 根據隊列長度擴展工作者數量
-az containerapp update \
-  --name worker \
-  --resource-group rg-order-processing \
-  --scale-rule-name queue-scaling \
-  --scale-rule-type azure-queue \
-  --scale-rule-metadata queueName=orders accountName=storageaccount
-```
-
-## 進階模式
-
-### 模式 1：藍綠部署
-
-```bash
-# 建立沒有流量的新修訂版本
-azd deploy api --revision-suffix blue --no-traffic
-
-# 測試新的修訂版本
-curl https://api--blue.nicegrass-12345.eastus.azurecontainerapps.io/health
-
-# 分配流量（20% 到藍色，80% 到目前版本）
-az containerapp ingress traffic set \
-  --name api \
-  --resource-group rg-myapp \
-  --revision-weight latest=80 blue=20
-
-# 完全切換到藍色
-az containerapp ingress traffic set \
-  --name api \
-  --resource-group rg-myapp \
-  --revision-weight blue=100
-```
-
-### 模式 2：使用 AZD 的金絲雀部署
-
-**檔案：.azure/dev/config.json**
-```json
-{
-  "deploymentStrategy": "canary",
-  "canary": {
-    "initialTrafficPercentage": 10,
-    "incrementPercentage": 10,
-    "intervalMinutes": 5
-  }
-}
-```
-
-**部署指令腳本：**
-```bash
-#!/bin/bash
-# deploy-canary.sh
-
-# 以 10% 流量部署新版本
-azd deploy api --revision-mode multiple
-
-# 監察指標
-azd monitor --service api --duration 5m
-
-# 逐步增加流量
-for i in {20..100..10}; do
-  echo "Increasing traffic to $i%"
-  az containerapp revision set-traffic \
-    --name api \
-    --resource-group rg-myapp \
-    --revision-weight latest=$i
-  
-  sleep 300  # 等待 5 分鐘
-done
-```
-
-### 模式 3：多區域部署
-
-**檔案：azure.yaml**
-```yaml
-name: global-app
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-    regions:
-      - eastus
-      - westeurope
-      - southeastasia
-```
-
-**檔案：infra/multi-region.bicep**
-```bicep
-param regions array = ['eastus', 'westeurope', 'southeastasia']
-
-module containerApps './app/container-app.bicep' = [for region in regions: {
-  name: 'app-${region}'
-  params: {
-    location: region
-    environmentName: environmentName
-  }
-}]
-
-// Traffic Manager for global load balancing
-resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = {
-  name: 'tm-global-app'
-  location: 'global'
-  properties: {
-    trafficRoutingMethod: 'Performance'
-    endpoints: [for i in range(0, length(regions)): {
-      name: 'endpoint-${regions[i]}'
-      type: 'Microsoft.Network/trafficManagerProfiles/externalEndpoints'
-      properties: {
-        target: containerApps[i].outputs.fqdn
-        endpointStatus: 'Enabled'
-      }
-    }]
-  }
-}
-```
-
-**部署：**
-```bash
-# 部署到所有地區
-azd up
-
-# 驗證端點
-azd show --output json | jq '.services.api.endpoints'
-```
-
-### 模式 4：Dapr 整合
-
-**檔案：infra/app/dapr-enabled.bicep**
-```bicep
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'dapr-app'
-  properties: {
-    configuration: {
-      dapr: {
-        enabled: true
-        appId: 'order-service'
-        appPort: 8000
-        appProtocol: 'http'
-      }
-    }
-    template: {
-      containers: [
-        {
-          name: 'app'
-          image: containerImage
-        }
-      ]
-    }
-  }
-}
-```
-
-**含 Dapr 的應用程式程式碼：**
-```python
-from flask import Flask
-from dapr.clients import DaprClient
-
-app = Flask(__name__)
-
-@app.route('/orders', methods=['POST'])
-def create_order():
-    with DaprClient() as client:
-        # 儲存狀態
-        client.save_state(
-            store_name='statestore',
-            key='order-123',
-            value={'status': 'pending'}
-        )
-        
-        # 發佈事件
-        client.publish_event(
-            pubsub_name='pubsub',
-            topic_name='orders',
-            data={'orderId': '123'}
-        )
-    
-    return {'status': 'created'}
-```
-
-## 最佳實踐
-
-### 1. 資源組織
-
-```bash
-# 使用一致的命名規則
-azd env set AZURE_ENV_NAME "myapp-prod"
-azd env set AZURE_LOCATION "eastus"
-
-# 為資源標記以便成本追蹤
-azd env set AZURE_TAGS "Environment=Production,CostCenter=Engineering"
-```
-
-### 2. 安全最佳實踐
-
-```bicep
-// Always use managed identity
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  identity: {
-    type: 'SystemAssigned'
-  }
-}
-
-// Store secrets in Key Vault
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
-  properties: {
-    enableRbacAuthorization: true
-    networkAcls: {
-      defaultAction: 'Deny'
-      bypass: 'AzureServices'
-    }
-  }
-}
-
-// Use private endpoints
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
-  properties: {
-    subnet: {
-      id: subnetId
-    }
-    privateLinkServiceConnections: [
-      {
-        name: 'containerapp-connection'
-        properties: {
-          privateLinkServiceId: containerApp.id
-        }
-      }
-    ]
-  }
-}
-```
-
-### 3. 效能優化
-
-```yaml
-# azure.yaml with performance settings
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    resources:
-      cpu: 1.0
-      memory: 2Gi
-    scale:
-      minReplicas: 2
-      maxReplicas: 20
-      rules:
-        - name: http-rule
-          http:
-            concurrent: 100
-```
-
-### 4. 監控與可觀測性
-
-```bash
-# 啟用 Application Insights
-azd env set APPLICATIONINSIGHTS_CONNECTION_STRING "InstrumentationKey=..."
-
-# 即時檢視日誌
-azd monitor --logs
-# 或使用 Azure CLI 管理容器應用程式：
-az containerapp logs show --name api --resource-group rg-myapp --follow
-
-# 監控指標
-azd monitor --live
-
-# 建立警報
-az monitor metrics alert create \
-  --name high-cpu-alert \
-  --resource-group rg-myapp \
-  --scopes $(azd show --output json | jq -r '.services.api.resourceId') \
-  --condition "avg CPU > 80" \
-  --description "Alert when CPU exceeds 80%"
-```
-
-### 5. 成本優化
-
-```bash
-# 未使用時縮減至零
-az containerapp update \
-  --name api \
-  --resource-group rg-myapp \
-  --min-replicas 0
-
-# 開發環境使用現貨實例
-azd env set CONTAINER_APP_REPLICA_TYPE "Spot"
-
-# 設置預算警報
-az consumption budget create \
-  --budget-name myapp-budget \
-  --amount 100 \
-  --time-grain Monthly \
-  --threshold 80
-```
-
-### 6. CI/CD 整合
-
-**GitHub Actions 範例：**
-```yaml
-name: Deploy to Azure Container Apps
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v1
-      
-      - name: Login to Azure
-        run: |
-          azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
-            --client-secret ${{ secrets.AZURE_CLIENT_SECRET }} \
-            --tenant-id ${{ secrets.AZURE_TENANT_ID }}
-      
-      - name: Deploy
-        run: azd up --no-prompt
-        env:
-          AZURE_ENV_NAME: ${{ secrets.AZURE_ENV_NAME }}
-          AZURE_LOCATION: ${{ secrets.AZURE_LOCATION }}
-```
-
-## 常用指令參考
-
-```bash
-# 初始化新的容器應用程式專案
-azd init --template <template-name>
-
-# 部署基礎設施及應用程式
-azd up
-
-# 僅部署應用程式代碼（跳過基礎設施）
-azd deploy
-
-# 僅配置基礎設施
-azd provision
-
-# 檢視已部署的資源
-azd show
-
-# 使用 azd monitor 或 Azure CLI 串流日誌
-azd monitor --logs
-# az containerapp logs show --name <service-name> --resource-group <rg-name> --follow
-
-# 監控應用程式
-azd monitor --overview
-
-# 清理資源
-azd down --force --purge
-```
-
-## 疑難排解
-
-### 問題：容器啟動失敗
-
-```bash
-# 使用 Azure CLI 檢查日誌
-az containerapp logs show --name api --resource-group rg-myapp --tail 100
-
-# 查看容器事件
-az containerapp revision show \
-  --name api \
-  --resource-group rg-myapp \
-  --revision latest
-
-# 本地測試
-docker build -t api:local ./src/api
-docker run -p 8000:8000 api:local
-```
-
-### 問題：無法存取容器應用程式端點
-
-```bash
-# 驗證入口配置
-az containerapp show \
-  --name api \
-  --resource-group rg-myapp \
-  --query properties.configuration.ingress
-
-# 檢查內部入口是否已啟用
-az containerapp ingress update \
-  --name api \
-  --resource-group rg-myapp \
-  --external true
-```
-
-### 問題：效能問題
-
-```bash
-# 檢查資源使用情況
-az monitor metrics list \
-  --resource $(azd show --output json | jq -r '.services.api.resourceId') \
-  --metric "CPUPercentage,MemoryPercentage"
-
-# 擴充資源
-az containerapp update \
-  --name api \
-  --resource-group rg-myapp \
-  --cpu 2.0 \
-  --memory 4Gi
-```
-
-## 額外資源與範例
-- [微服務範例](./microservices/README.md)
-- [簡易 Flask API 範例](./simple-flask-api/README.md)
-- [Azure Container Apps 文件](https://learn.microsoft.com/azure/container-apps/)
-- [AZD 範本庫](https://azure.github.io/awesome-azd/)
-- [Container Apps 範例](https://github.com/Azure-Samples/container-apps-samples)
-- [Bicep 範本](https://learn.microsoft.com/azure/azure-resource-manager/bicep/)
-
-## 貢獻
-
-要貢獻新的 container app 範例：
-
-1. 建立新的子目錄放入範例
-2. 包含完整的 `azure.yaml`、`infra/` 與 `src/` 檔案
-3. 撰寫完整 README 含部署教學
-4. 使用 `azd up` 測試部署
-5. 提交 pull request
-
----
-
-**需要幫助？** 加入 [Microsoft Foundry Discord](https://discord.gg/microsoft-azure) 社群尋求支援與提問。
+檢查刪除提示，並確認已移除專用資源群組。
+未經額外設計及測試，請勿將這些範例作為生產環境基準。
+
+[範例索引](../README.md) · [課程首頁](../../README.md) ·
+[Container Apps 文件](https://learn.microsoft.com/azure/container-apps/) ·
+[回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。儘管我們致力於確保準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不承擔因使用此翻譯所產生的任何誤解或錯誤詮釋的責任。
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

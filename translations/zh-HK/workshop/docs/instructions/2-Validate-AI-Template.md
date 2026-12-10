@@ -1,295 +1,153 @@
 # 2. 驗證範本
 
-> 於 2026 年 7 月使用 `azd 1.27.1` 驗證。
+> 已於 2026 年 11 月 4 日根據 AZD 1.37.2 及目前的範例檢視來源指引。螢幕截圖僅供說明；入口網站導覽、範本預設值及服務供應情況均可能變更。本次檢視並未進行即時 Azure 部署。
 
-!!! tip "完成本模組後，你將能夠"
+> [!TIP]
+> **完成本模組後，你將能夠：**
 
-    - [ ] 分析 AI 解決方案架構
-    - [ ] 了解 AZD 部署工作流程
-    - [ ] 運用 GitHub Copilot 協助使用 AZD
-    - [ ] **實驗 2：** 部署並驗證 AI Agents 範本
-
----
-
-
-## 1. 簡介
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) 或 `azd` 是一款開源指令列工具，簡化開發者在建立及部署應用程式至 Azure 時的工作流程。
-
-[AZD 範本](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) 是標準化的儲存庫，包含示範應用程式碼、_基礎結構即程式碼_ 資產與 `azd` 設定檔，以提供一致性的解決方案架構。基礎設施的佈建只需透過 `azd provision` 指令，而執行 `azd up` 則同時佈建基礎設施 <strong>及</strong> 部署應用程式，一氣呵成！
-
-因此，只要找到最符合應用程式與基礎設施需求的 _AZD 起始範本_，再依情境需求自訂儲存庫，即可輕鬆啟動你的應用程式開發流程。
-
-在開始之前，先確定已經安裝 Azure Developer CLI。
-
-1. 開啟 VS Code 終端機並輸入以下指令：
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. 你應該會看到類似這樣的畫面！
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**你現在已做好使用 azd 選擇並部署範本的準備**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. 範本選擇
+## 1. 檢查先決條件
 
-Microsoft Foundry 平台提供一系列[建議的 AZD 範本](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)，涵蓋熱門解決方案場景，如 _多代理流程自動化_ 及 _多模內容處理_。你也可以造訪 Microsoft Foundry 入口網站來探索這些範本。
+[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) 會使用範本的設定、基礎結構及程式碼管理應用程式部署。檢查已安裝的版本：
 
-1. 訪問 [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. 於提示時登入 Microsoft Foundry 入口網站 - 你會看到類似畫面。
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/zh-HK/01-pick-template.60d2d5fff5ebc374.webp)
+如有需要，請使用[目前的安裝／更新指示](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)。經檢視的範例指定 AZD `>=1.14.0`，但建議使用目前受支援的版本。選用的 AI 擴充功能有各自的版本要求；此範例的一般 `azd up` 工作流程不需要 agents 擴充功能。
 
+佈建前，請閱讀範例的 [Azure 帳戶設定](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md)及[部署指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md)。確認你的訂用帳戶、權限、模型供應情況、區域配額及預計費用。Azure 免費帳戶並不保證你可以使用每項所需服務，或免費使用這些服務。
 
-**Basic** 選項為起始範本：
+## 2. 開啟已選取的範例
 
-1. [ ] [開始使用 AI 聊天](https://github.com/Azure-Samples/get-started-with-ai-chat)，能部署一個基礎的聊天應用程式（搭配你的資料）至 Azure Container Apps。使用此範本可探索基本的 AI 聊天機器人場景。
-1. [X] [開始使用 AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents)，部署標準的 AI Agent（使用 Foundry Agents）。此範本適合熟悉包含工具及模型的代理型 AI 解決方案。
+使用在模組 1 中初始化的 [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) 存放庫。如果尚未初始化，請選擇以下其中一個替代方法：
 
-在新瀏覽器標籤頁開啟第二個連結（或點擊相關卡片的 `Open in GitHub`），你會看到該 AZD 範本的儲存庫。花點時間瀏覽 README。應用程式架構如下：
+- 開啟[範例的 Codespace](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents)。
+- 複製範例，並按照其本機／開發容器設定操作。
+- 在<strong>空白目錄</strong>中執行：
 
-![Arch](../../../../../translated_images/zh-HK/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+不要在現有專案上初始化第二個範本。後續指令請在包含 `azure.yaml` 的範例根目錄中執行，而不是在課程存放庫根目錄中執行。
 
-## 3. 啟用範本
+此範例會在 Container Apps 中託管由代理程式支援的聊天應用程式，並佈建支援所需的 Foundry 資源。請檢視目前的架構及選用服務，不要將舊螢幕截圖視為確切的資源清單。
 
-讓我們嘗試部署這個範本並確保其有效。我們會依循[開始使用](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started)部分的指引。
+![架構示意圖](../../../../../translated_images/zh-HK/architecture.8cec470ec15c65c7.webp)
 
-1. 選擇範本儲存庫的工作環境：
+## 3. 謹慎部署
 
-      - **GitHub Codespaces**：點擊 [此連結](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) 並確認 `Create codespace`
-      - <strong>本機複製或開發容器</strong>：複製 `Azure-Samples/get-started-with-ai-agents` 並在 VS Code 中開啟
+```bash
+azd auth login
+azd up
+```
 
-1. 等待 VS Code 終端機準備好，再輸入以下指令：
+檢視提示：
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. 選擇唯一的 AZD 環境名稱。
+2. 選取預定使用的訂用帳戶，而非單純選取第一個顯示的訂用帳戶。
+3. 選取支援所需模型／版本／SKU 且符合你配額的區域。
+4. 閱讀佈建、部署及部署後 Hook 的輸出。
 
-完成會觸發的工作流程步驟：
+經檢視的預設值包括 `gpt-5-mini`、版本 `2025-08-07` 及 `GlobalStandard`。檢查已初始化的範本及[支援的模型／區域組合](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support)。沒有任何區域可保證在所有情況下都能使用。
 
-1. 系統將提示你登入 Azure - 按指示完成驗證
-1. 輸入獨一無二的環境命名，如我使用 `nitya-mshack-azd`
-1. 這會建立 `.azure/` 資料夾 - 其中會包含以環境名稱命名的子資料夾
-1. 系統會提示選擇訂閱名稱 - 選擇預設的
-1. 系統會提示選擇地區 - 使用 `East US 2`
+部署所需時間各有不同。如果佈建失敗，請保留錯誤訊息，並在重試前修正原因。不要將刪除部署或永久清除資源當作一般疑難排解步驟。
 
-接著等待佈建完成。**此過程約需 10-15 分鐘**
+## 4. 驗證應用程式
 
-1. 完成後，畫面會顯示類似成功訊息：
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. 你的 Azure 入口網站將有一個以該環境命名的資源群組：
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/zh-HK/02-provisioned-infra.46c706b14f56e0bf.webp)
+開啟 `api_and_frontend` 的端點，或在 [Azure 入口網站](https://portal.azure.com/)的部署資源群組中尋找 Container App。如果需要登入，請按照範例的存取／驗證指示操作；不要為了通過基本測試而停用驗證。
 
-1. <strong>你現在已準備好驗證已部署的基礎架構和應用程式</strong>。
+![應用程式畫面示意圖](../../../../../translated_images/zh-HK/03-test-application.471910da12c3038e.webp)
 
----
+試問幾條[範例問題](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)：
 
-## 4. 範本驗證
+- 一條一般事實問題。
+- 一條答案應該包含在範例已上載文件中的問題。
+- 一條無法從這些文件中找到答案的問題。
 
-1. 造訪 Azure 入口網站的 [資源群組](https://portal.azure.com/#browse/resourcegroups) 頁面 - 提示時登入
-1. 點擊你的環境名稱的 RG（資源群組）- 你會看到上方畫面
+確認使用者介面載入、API 有回應、擷取功能使用預期資料、引用內容與來源內容相符，並且系統能妥善處理無法支援的問題。單憑 `azd up` 訊息成功，並不能證明以上結果。
 
-      - 點擊 Azure Container Apps 資源
-      - 點擊 _Essentials_ 區塊（右上方）的應用程式網址
+## 5. 檢查已部署的代理程式
 
-1. 你應該會看到類似的代管應用程式前端 UI：
+在 [Foundry 入口網站](https://ai.azure.com/)中開啟你的專案。在經檢視的入口網站操作流程中，選取 **Build**，然後選取 **Agents**，並找出由範例建立的代理程式。導覽標籤可能會變更。
 
-   ![App](../../../../../translated_images/zh-HK/03-test-application.471910da12c3038e.webp)
+記錄以下資料：
 
-1. 試著問幾個[範例問題](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- 代理程式名稱及版本。
+- 其設定的模型部署。
+- 實際指示及已啟用的工具。
+- 已連結的檔案或搜尋索引，以及設定是否已成功完成。
 
-      1. 問：「法國的首都是哪裡？」 ```What is the capital of France?``` 
-      1. 問：「兩人用 200 美元以下最好帳篷是哪款？有哪些特點？」```What's the best tent under $200 for two people, and what features does it include?```
+經檢視的範例使用 `agent_name:agent_version` 格式的代理程式識別碼進行評估測試。不要將舊螢幕截圖中的傳統代理程式／執行緒識別碼複製到較新的 API 工作流程中。
 
-1. 你應該會得到如下類似回答。_但這是如何運作的？_
+將已上載的文件與你已初始化版本中的 `src/files/` 比較。較早的螢幕截圖顯示 32 個檔案；這並非目前預設值的保證數目。請根據實際的合成來源資料，核實任何有關範例客戶／產品的答案；本練習不要上載真實客戶資料。
 
-      ![App](../../../../../translated_images/zh-HK/03-test-question.521c1e863cbaddb6.webp)
+## 6. 與 Playground 比較
 
----
+在 Foundry 中開啟已選取代理程式的 Playground，並提出相同的擷取問題。比較已設定的代理程式版本、工具、引用及答案質素與已部署應用程式的結果。
 
-## 5. 代理驗證
+回應具有機率性；逐字相同並非評估標準。如果結果有顯著差異，請檢查應用程式和 Playground 是否使用相同的專案、代理程式／版本及知識來源。
 
-Azure Container App 部署一個端點，連接至 Microsoft Foundry 專案中為此範本佈建的 AI Agent。讓我們看看這代表甚麼。
+## 7. 檢查可觀測性的先決條件
 
-1. 回到 Azure 入口網站中你資源群組的 _總覽_ 頁面
+範例的[可觀測性指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md)是追蹤、評估及紅隊測試設定的準則。
 
-1. 點擊清單中的 `Microsoft Foundry` 資源
+在經檢視的基礎結構預設值中，Application Insights 已啟用，但<strong>用戶端追蹤已停用</strong>（`ENABLE_AZURE_MONITOR_TRACING=false`）。建立監視資源並不能證明應用程式有匯出追蹤資料。模組 5 會介紹如何啟用追蹤及產生測試要求。
 
-1. 你會看到這個畫面。點擊 `前往 Microsoft Foundry 入口網站` 按鈕。
-   ![Foundry](../../../../../translated_images/zh-HK/04-view-foundry-project.fb94ca41803f28f3.webp)
+使用 Container App 的應用程式記錄檔調查啟動／API 錯誤。在 Foundry 中，檢查代理程式可用的追蹤及監視檢視。評估項目需要相關設定、受支援的評估器／區域及實際要求；不保證每次執行都會自動出現評估項目。
 
-1. 你應該會看到你的 AI 應用程式的 Foundry 專案頁面
-   ![Project](../../../../../translated_images/zh-HK/05-visit-foundry-portal.d734e98135892d7e.webp)
+除非已檢視其私隱、保留、存取及編輯要求，否則請保持提示／回應內容擷取功能停用。
 
-1. 點擊 `Agents` - 你會看到專案中已佈建的預設 Agent
-   ![Agents](../../../../../translated_images/zh-HK/06-visit-agents.bccb263f77b00a09.webp)
+## 8. 了解環境值
 
-1. 選中它 - 會看到代理詳情。請注意以下：
+AZD 會將所選環境儲存在 `.azure/<environment-name>/` 下。你可以使用以下指令讀取持續輸入及部署輸出：
 
-      - 代理預設始終使用檔案搜尋
-      - 代理的 `Knowledge` 表示已上傳 32 個檔案（用於檔案搜尋）
-      ![Agents](../../../../../translated_images/zh-HK/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. 在左側選單找 `Data+indexes` 選項並點擊查看詳情。
+`azd env get-values` 會列出所有值，其中可能包括敏感設定。請勿將該輸出貼到公開議題或記錄檔中。
 
-      - 你會看到用於知識的 32 個資料檔案已上傳。
-      - 這些對應至 `src/files` 中的 12 個客戶檔案及 20 個產品檔案
-      ![Data](../../../../../translated_images/zh-HK/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD 執行指令／Hook 時會使用所選環境，而處理程序環境變數亦可能影響指令及範本。但這<strong>不會</strong>將值匯出至你的父 Shell 或每個獨立啟動的 Python 程序。請按照範例的[本機開發指示](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md)操作。
 
-**你已驗證代理運作正常！** 
+範本預設值可以在 `infra/main.parameters.json` 中套用，而不會顯示為明確的本機值。設定任意變數並不會改變基礎結構，除非範本有使用該變數。
 
-1. 代理回應基於這些檔案中的知識。
-1. 你現在可以針對該資料提出問題，並獲得有根據的回答。
-1. 例如：`customer_info_10.json` 描述了 "Amanda Perez" 的 3 次購買紀錄。
+例如，如要明確選取經檢視的模型預設值：
 
-回到含 Container App 端點的瀏覽器標籤頁，問：「Amanda Perez 擁有哪些產品？」。你應該會看到類似如下：
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/zh-HK/09-ask-in-aca.4102297fc465a4d5.webp)
+請先檢視相容性、容量、供應情況及計劃中的變更。更新基礎結構需要進行佈建；單靠 `azd deploy` 並不足夠。更改為受支援的模型通常不需要拆除整個應用程式。
 
----
+`azd env refresh` 會擷取可存取環境的部署輸出；它不會重建所有自訂輸入、同步處理秘密，亦不能取代設定管理。
 
-## 6. 代理操演場
+## 9. 記錄基準狀態
 
-讓我們藉由在 Agents Playground 操演代理，來建立對 Microsoft Foundry 功能的更深入理解。
+- [ ] 已核實正確的環境、訂用帳戶、區域及模型。
+- [ ] 佈建、部署及所需的設定 Hook 均已完成，且沒有尚未解決的錯誤。
+- [ ] 已檢查應用程式存取、聊天、擷取及引用。
+- [ ] 已識別代理程式／版本及知識來源。
+- [ ] 已記錄可觀測性的先決條件及任何尚未解決的問題。
 
-1. 回到 Microsoft Foundry 中的 `Agents` 頁面 - 選擇預設代理
-1. 點擊 `Try in Playground` 選項 - 你應該會看到如下的操演場介面
-1. 提問相同問題：「Amanda Perez 擁有哪些產品？」
-
-    ![Data](../../../../../translated_images/zh-HK/09-ask-in-playground.a1b93794f78fa676.webp)
-
-你會得到相同（或類似）的回應 - 但同時可獲得額外資訊，幫助你了解代理應用程式的品質、成本與效能。例如：
-
-1. 請注意回應中引用了用於支持回答的資料檔案
-1. 將滑鼠移至任一檔案標籤 - 資料是否與你的查詢及顯示結果相符？
-
-你還會看到回應下方有一行 _統計資料_。
-
-1. 將滑鼠停留在任一指標上 - 例如安全性（Safety），你會看到類似下方的畫面
-1. 評估的等級是否符合你對回應安全程度的直覺？
-
-      ![Data](../../../../../translated_images/zh-HK/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. 內建觀察能力
-
-觀察能力是指為應用程式添加量測工具，用以產生可用於理解、除錯及優化其運作的資料。想要體會其運作方式：
-
-1. 點擊 `View Run Info` 按鈕 - 你會看到此視圖。這是[代理追蹤](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) 的一個實例。_你也可以透過頂層選單中的 Thread Logs 獲得此視圖_。
-
-   - 了解代理執行步驟及所啟用工具
-   - 了解總 Token 計數（相對於輸出 Token 使用量）以評估回應
-   - 了解延遲及執行時間分布位置
-
-      ![Agent](../../../../../translated_images/zh-HK/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. 點擊 `Metadata` 頁籤查看執行的其他屬性，這些屬性或可提供除錯時的有用上下文。
-
-      ![Agent](../../../../../translated_images/zh-HK/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. 點擊 `Evaluations` 頁籤查看代理回應的自動評估結果。包括安全性評估（如自我傷害）及代理專屬評估（如意圖解析、任務遵守）。
-
-      ![Agent](../../../../../translated_images/zh-HK/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. 最後，點擊側邊選單的 `Monitoring` 頁籤。
-
-      - 選擇展示頁面的 `Resource usage` 頁籤 - 觀看各項指標。
-      - 追蹤應用程式使用成本（tokens）及負載（請求數）。
-      - 追蹤應用程式從收到請求到回應第一個及最後一個位元組的延遲。
-
-      ![Agent](../../../../../translated_images/zh-HK/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. 環境變數
-
-到目前為止，我們已在瀏覽器中走過部署流程，並驗證基礎架構已佈建且應用程式運作正常。但若想 _以程式碼優先_ 的方式作業，我們需要將相關變數配置於本機開發環境中，以便操作這些資源。利用 `azd` 可以輕鬆達成。
-
-1. Azure Developer CLI 透過[環境變數](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash)來存取與管理應用程式部署的設定。
-
-1. 環境變數儲存在 `.azure/<env-name>/.env` 檔案中 - 以 `env-name` 為範圍，隔離同一儲存庫中不同部署目標的環境。
-
-1. `azd` 指令執行特定命令時（如 `azd up`），會自動載入環境變數。需注意的是，`azd` 不會自動讀取 _作業系統層級_ 的環境變數（如 shell 設定），請改用 `azd set env` 和 `azd get env` 在腳本中傳遞資訊。
-
-
-嘗試執行以下幾個指令：
-
-1. 取得此環境現存的所有 `azd` 環境變數：
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      你會看到類似：
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. 取得特定值 - 例如，想查是否設置 `AZURE_AI_AGENT_MODEL_NAME`
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      你會看到類似下方結果 — 預設並未設置！
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. 設置新的 `azd` 環境變數。這裡，我們更新代理模型名稱。_注意：更改會立即反映到 `.azure/<env-name>/.env` 檔案中。_
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      現在，你能查到該值已設置：
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. 某些資源是持續性的（例如模型部署），僅靠 `azd up` 無法強制重新部署。讓我們嘗試拆除原本的部署並以更改後的環境變數重新部署。
-
-1. <strong>刷新</strong> 若你之前使用 azd 範本已佈建基礎設施，可用此指令根據 Azure 目前佈建狀態刷新本機環境變數的狀態：
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      這是同步多於兩個本地開發環境（例如多名開發人員的團隊）環境變數的強大方法，讓已部署的基礎架構成為環境變數狀態的真實依據。團隊成員只需_刷新_變數即可重新同步。
-
----
-
-## 9. 恭喜你 🏆
-
-你剛完成了整個端對端工作流程，其中你：
-
-- [X] 選擇了你想使用的 AZD 範本
-- [X] 在支援的開發環境中打開範本
-- [X] 部署並驗證範本能運作
+繼續前往[解構範本](3-Deconstruct-AI-Template.md)。
 
 ---
 

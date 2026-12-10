@@ -1,47 +1,49 @@
-# 使用 AZD 配置 Azure 資源
+# 使用 AZD 部署 Azure 資源
 
 **章節導覽:**
-- **📚 課程首頁**：[AZD 初學者指南](../../README.md)
-- **📖 目前章節**：第 4 章 - 基礎設施即代碼及部署
-- **⬅️ 上一節**：[部署指南](deployment-guide.md)
-- **➡️ 下一章**：[第 5 章：多代理 AI 解決方案](../../examples/retail-scenario.md)
-- **🔧 相關章節**：[第 6 章：部署前驗證](../chapter-06-pre-deployment/capacity-planning.md)
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 4 章 - 基礎架構即程式碼與部署
+- **⬅️ 上一章**: [部署指南](deployment-guide.md)
+- **➡️ 下一章**: [第 5 章：多代理程式 AI 解決方案](../../examples/retail-scenario.md)
+- **🔧 相關章節**: [第 6 章：部署前驗證](../chapter-06-pre-deployment/capacity-planning.md)
 
-## 介紹
+## 簡介
 
-本綜合指南涵蓋使用 Azure Developer CLI 配置和管理 Azure 資源所需的所有知識。學習如何運用基礎設施即代碼 (IaC) 模式，從基礎資源創建到使用 Bicep、ARM 模板、Terraform 和 Pulumi 實現先進的企業級基礎設施架構。
+本指南涵蓋如何使用 Azure Developer CLI 內置的 Bicep 和 Terraform 提供者佈建及管理 Azure 資源。
+
+> 審閱日期： `azd 1.37.2` (2026 年 11 月)。除非另有註明，Bicep、Terraform 和指令碼範例均為 <strong>示意片段</strong>, 而非完整範本。請將它們合併至具備所提及參數、模組、身分識別、網絡和應用程式程式碼的專案中。本次審閱並未實際執行 Azure 佈建。
 
 ## 學習目標
 
-完成本指南後，您將能夠：
-- 精通基礎設施即代碼原則及 Azure 資源配置
-- 理解 Azure Developer CLI 支援的多個 IaC 供應商
-- 設計及實現適用於常見應用架構的 Bicep 模板
-- 配置資源參數、變數及針對環境的特定設定
-- 實施進階基礎設施模式，包括網絡與安全性
-- 管理資源生命週期、更新及依賴關係解析
+完成本指南後，你將能夠：
+- 掌握基礎架構即程式碼原則和 Azure 資源佈建
+- 了解 Azure Developer CLI 支援的多種 IaC 提供者
+- 為常見應用程式架構設計及實作 Bicep 範本
+- 設定資源參數、變數和環境專屬設定
+- 實作包括網絡和安全性的進階基礎架構模式
+- 管理資源生命週期、更新和相依性解析
 
 ## 學習成果
 
-完成後，您將能夠：
-- 使用 Bicep 和 ARM 模板設計及提供 Azure 基礎設施
-- 配置具適當資源依賴的複雜多服務架構
-- 對多環境及配置實現參數化模板
-- 疑難排解基礎設施配置問題及部署失敗
-- 將 Azure 優良架構框架原則應用於基礎設施設計
-- 管理基礎設施更新並實施版本控制策略
+完成後，你將能夠：
+- 使用 Bicep 和 ARM 範本設計及佈建 Azure 基礎架構
+- 設定具備適當資源相依性的複雜多服務架構
+- 為多個環境和設定實作參數化範本
+- 疑難排解基礎架構佈建問題並解決部署失敗
+- 在基礎架構設計中套用 Azure Well-Architected Framework 原則
+- 管理基礎架構更新並實作基礎架構版本控制策略
 
-## 基礎設施配置概述
+## 基礎架構佈建概覽
 
-Azure Developer CLI 支援多種基礎設施即代碼 (IaC) 供應商：
-- **Bicep**（推薦）— Azure 專屬領域語言
-- **ARM 模板**— 基於 JSON 的 Azure 資源管理器模板
-- **Terraform**— 多雲基礎設施工具
-- **Pulumi**— 使用通用程式語言的現代基礎設施即代碼
+Azure Developer CLI 支援多種基礎架構即程式碼 (IaC) 提供者：
+- **Bicep** (建議使用) - Azure 專用領域語言
+- **ARM 範本** - Bicep 會編譯為 ARM；原始 ARM JSON 並非另一個內置提供者 `infra.provider`
+- **Terraform** - 多雲端基礎架構工具
+- <strong>擴充功能提供者</strong> - 需要另外安裝提供者擴充功能，並依照其文件設定；不要假設任何提供者字串都受支援
 
 ## 了解 Azure 資源
 
-### 資源層級結構
+### 資源階層
 ```
 Azure Account
 └── Subscriptions
@@ -49,18 +51,19 @@ Azure Account
         └── Resources (App Service, Storage, Database, etc.)
 ```
 
-### 常用 Azure 應用服務
-- <strong>計算</strong>：App Service、Container Apps、Functions、虛擬機器
-- <strong>儲存</strong>：儲存帳戶、Cosmos DB、SQL 資料庫、PostgreSQL
-- <strong>網絡</strong>：虛擬網路、應用程式閘道、CDN
-- <strong>安全性</strong>：Key Vault、Application Insights、Log Analytics
-- **AI/ML**：Azure AI 服務、Azure OpenAI、Azure Machine Learning
+### 應用程式常用的 Azure 服務
+- <strong>計算</strong>: App Service、Container Apps、Functions、Virtual Machines
+- <strong>儲存體</strong>: Storage Account、Cosmos DB、SQL Database、PostgreSQL
+- <strong>網絡</strong>: Virtual Network、Application Gateway、CDN
+- <strong>安全性</strong>: Key Vault、Application Insights、Log Analytics
+- **AI/ML**: Azure AI Services、Azure OpenAI、Azure Machine Learning
 
-## Bicep 基礎設施模板
+## Bicep 基礎架構範本
 
-### 基本 Bicep 模板結構
+### 基本 Bicep 範本結構
 ```bicep
-// infra/main.bicep
+// infra/modules/web.bicep - resource-group-scoped module fragment
+targetScope = 'resourceGroup'
 @description('The name of the environment')
 param environmentName string
 
@@ -75,11 +78,6 @@ var resourceToken = toLower(uniqueString(subscription().id, environmentName, loc
 var tags = {
   'azd-env-name': environmentName
   'azd-app': applicationName
-}
-
-// Resource Group (created automatically by azd)
-resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' existing = {
-  name: '${applicationName}-${environmentName}-rg'
 }
 
 // App Service Plan
@@ -100,11 +98,14 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
 resource webApp 'Microsoft.Web/sites@2022-03-01' = {
   name: '${applicationName}-web-${resourceToken}'
   location: location
-  tags: tags
+  tags: union(tags, { 'azd-service-name': 'web' })
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     serverFarmId: appServicePlan.id
     siteConfig: {
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|22-lts'
       alwaysOn: true
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
@@ -128,9 +129,11 @@ output WEB_URL string = 'https://${webApp.properties.defaultHostName}'
 output WEB_NAME string = webApp.name
 ```
 
-### 進階 Bicep 範式
+如要用於完整的 azd 專案，請從訂用帳戶範圍呼叫此模組 `infra/main.bicep` 以建立已加上標籤的資源群組，並傳入其範圍。請配合 `environmentName`/`location` 中的 `main.parameters.json`。 `azd-service-name: web` 標籤會將資源與 `services.web`相關聯；單靠任意的輸出名稱並不會設定服務探索。
 
-#### 模組化基礎設施
+### 進階 Bicep 模式
+
+#### 模組化基礎架構
 ```bicep
 // infra/modules/app-service.bicep
 @description('App Service configuration')
@@ -142,11 +145,14 @@ param appSettings array = []
 resource webApp 'Microsoft.Web/sites@2022-03-01' = {
   name: name
   location: location
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     serverFarmId: planId
     siteConfig: {
       appSettings: appSettings
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|22-lts'
       alwaysOn: true
     }
     httpsOnly: true
@@ -179,7 +185,7 @@ module webAppModule 'modules/app-service.bicep' = {
 }
 ```
 
-#### 條件資源建立
+#### 有條件地建立資源
 ```bicep
 @description('Whether to create a database')
 param createDatabase bool = true
@@ -200,13 +206,13 @@ resource database 'Microsoft.Sql/servers/databases@2021-11-01' = if (createDatab
 }
 ```
 
-## 🌐 使用 Terraform 搭配 azd
+## 🌐 在 azd 中使用 Terraform
 
-Bicep 是 azd 的預設語言，但 azd 也支援 **Terraform**—當您的團隊已標準化使用 Terraform 或管理多雲基礎設施時非常有用。azd 的工作流程（`azd up`、`azd provision`、`azd down`）相同，僅基礎設施語言及資料夾結構不同。
+Bicep 是 azd 的預設選項，但 azd 亦支援 **Terraform**—如果你的團隊已採用 Terraform 作為標準，或你需要管理多雲端基礎架構，這會是實用選擇。azd 工作流程 (`azd up`, `azd provision`, `azd down`) 完全相同；只有基礎架構語言和資料夾配置有所不同。
 
-### 告訴 azd 使用 Terraform
+### 設定 azd 使用 Terraform
 
-在 `azure.yaml` 中新增一個指向 Terraform 供應商的 `infra` 部分：
+新增 `infra` 區段至 `azure.yaml` ，並指向 Terraform 提供者：
 
 ```yaml
 # azure.yaml
@@ -221,9 +227,9 @@ services:
     host: containerapp
 ```
 
-### Terraform 資料夾結構
+### Terraform 資料夾配置
 
-使用 Terraform 供應商時，您的 `infra/` 資料夾會使用 `.tf` 檔案取代 Bicep：
+使用 Terraform 提供者時，你的 `infra/` 資料夾會使用 `.tf` 檔案，而非 Bicep：
 
 ```
 infra/
@@ -234,7 +240,9 @@ infra/
 └── main.tfvars.json   # values azd injects per environment
 ```
 
-### 一個簡易的 `main.tf`
+### 一個 `main.tf` 片段
+
+此片段只會建立資源群組和方案，並不會建立可部署的服務。你還必須宣告輸入變數、相容的 `azurerm` 提供者、Web 應用程式及其服務標籤/資源名稱對應。
 
 ```hcl
 # infra/main.tf
@@ -255,7 +263,7 @@ resource "azurerm_service_plan" "plan" {
 
 ### azd 如何連接 Terraform 輸出
 
-azd 會讀取 Terraform **outputs** 以得知您的端點並將環境值連回您的應用。輸出名稱很重要—azd 尋找特定的名稱：
+azd 會將 Terraform <strong>輸出</strong> 讀取至環境值。此片段假設你已定義 `azurerm_linux_web_app.web`；服務探索仍需要相符的資源名稱或 `azd-service-name` 標籤：
 
 ```hcl
 # infra/outputs.tf
@@ -264,111 +272,48 @@ output "AZURE_LOCATION" {
 }
 
 output "SERVICE_WEB_ENDPOINT_URL" {
-  value = azurerm_linux_web_app.web.default_hostname
+  value = "https://${azurerm_linux_web_app.web.default_hostname}"
 }
 ```
 
-> **重要提示:** azd 使用 `azd-env-name` 標籤及 `AZURE_*` 輸出來追蹤每個環境的資源。始終以 `"azd-env-name" = var.environment_name` 標記您的資源群組，讓 `azd down` 能找到並清除所有資源。
+> **重要:** azd 會使用 `azd-env-name` 標籤和 `AZURE_*` 輸出，以追蹤各環境的資源。請務必為資源群組加上 `"azd-env-name" = var.environment_name` ，以便 `azd down` 找到並移除所有資源。
 
 ### 使用 Terraform 部署
 
-指令與 Bicep 完全相同：
+指令與使用 Bicep 時完全相同：
 
 ```bash
 azd auth login
 azd env new dev
-azd provision --preview   # azd 在背後執行 'terraform plan'
-azd up                    # 配置 + 部署
-azd down --force          # 銷毀由 Terraform 管理的資源
+azd provision --preview   # azd runs 'terraform plan' under the hood
+azd up                    # provision + deploy
+azd down --force          # destroys the Terraform-managed resources
 ```
 
-> **前置條件：** 必須安裝 Terraform 且在您的 `PATH` 中。azd 管理 Terraform <em>工作流程</em>，但不會為您安裝 Terraform。狀態預設為本地狀態；團隊環境應於 `provider.tf` 配置遠端後端（例如 Azure 儲存後端）。
+> **先決條件:** 必須已安裝 Terraform，並將其加入 `PATH`。azd 會管理 Terraform <em>工作流程</em> 但不會代你安裝 Terraform。狀態預設會由 azd 儲存在本機；如要供團隊使用，請設定遠端後端 (例如 Azure Storage 後端) 。 `provider.tf`.
 
-若要取得完整且可執行的基於 Terraform 的入門範本，請瀏覽 [Awesome AZD 圖庫](https://azure.github.io/awesome-azd/) 並篩選 Terraform，或參見官方 [azd Terraform 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd)。
+如要尋找完整且可執行的 Terraform 入門範本，請瀏覽 [Awesome AZD 圖庫](https://azure.github.io/awesome-azd/) 並篩選 Terraform 範本，或參閱官方 [azd Terraform 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
 
-## 🧩 使用 Pulumi 搭配 azd
+## 🧩 其他基礎架構工具
 
-如果您的團隊使用通用程式語言（TypeScript、Python、Go 或 C#）而非 DSL 來撰寫基礎設施，azd 也支援 **Pulumi**。與 Terraform 一樣，`azd up` / `azd provision` / `azd down` 工作流程不變，只有基礎設施工具及資料夾結構不同。
+Pulumi 並非 azd 1.37.2 的內置佈建提供者。單靠設定 `infra.provider: pulumi` 並不足以建立可運作的整合，而 `azd env new` 亦不會自動建立/或選取 Pulumi 堆疊。如果你使用其他 IaC 工具，請按照已驗證的提供者擴充功能文件操作，或在自己的工作流程中明確管理其生命週期。本課程並未提供或驗證 Pulumi 提供者。
 
-### 告訴 azd 使用 Pulumi
+## 🎯 為服務選擇代管平台
 
-```yaml
-# azure.yaml
-name: my-pulumi-app
-infra:
-  provider: pulumi      # default is "bicep"
-  path: infra           # folder containing your Pulumi program
-services:
-  web:
-    project: ./src
-    language: js
-    host: containerapp
-```
+中的 `host` 欄位會決定程式碼的執行位置。azd 支援多種代管平台——選擇合適的平台比基礎架構語言更重要。以下是適合初學者的比較： `azure.yaml` 以下是適合初學者的比較：
 
-### Pulumi 資料夾結構
+| `host` 值 | 最適用於 | 原因 |
+|--------------|----------|-----|
+| `appservice` | 傳統 Web 應用程式和 API | 最簡單的 PaaS；無需使用容器 |
+| `staticwebapp` | 前端 SPA (React、Vue、Angular) | 全球 CDN + 免費 SSL，內置 API 支援 |
+| `function` | 事件驅動和無伺服器工作負載 | 可縮減至零，按執行次數付費 |
+| `containerapp` | 容器化微服務 | 無伺服器容器，可縮減至零，內置輸入流量 |
+| `aks` | 需要複雜協調功能的工作負載 | 只有在確實需要時，才使用完整的 Kubernetes 控制功能 |
+| `springapp` | 現有 Azure Spring Apps 部署 | 舊版目標；服務將於 2028 年 3 月 31 日退役，並已停止接受新客戶 |
 
-```
-infra/
-├── Pulumi.yaml          # project definition
-├── Pulumi.dev.yaml      # stack config (one per environment)
-├── index.ts             # your resource program (or __main__.py, main.go, etc.)
-├── package.json         # dependencies (for TypeScript)
-└── tsconfig.json
-```
+### 何時選用 AKS
 
-### 一個簡易的 `index.ts`
-
-```typescript
-import * as azure from "@pulumi/azure-native";
-import * as pulumi from "@pulumi/pulumi";
-
-const environmentName = pulumi.getStack();
-
-// 為每個資源加標籤，以便 azd 可以追蹤及清理它們
-const tags = { "azd-env-name": environmentName };
-
-const rg = new azure.resources.ResourceGroup("rg", {
-  resourceGroupName: `rg-${environmentName}`,
-  tags,
-});
-
-// azd 會將這些輸出讀回你的環境
-export const AZURE_LOCATION = rg.location;
-export const SERVICE_WEB_ENDPOINT_URL = "https://...";
-```
-
-### Stacks 對應 azd 環境
-
-Pulumi 以 **stacks** 組織部署，azd 將每個 azd 環境映射到同名的 Pulumi stack。當您執行 `azd env new staging` 時，azd 會選擇（或創建）名為 `staging` 的 Pulumi stack。相同的 `azd-env-name` 標記和 `AZURE_*` 輸出規則適用，讓 `azd down` 能找到並清除所有資源。
-
-### 使用 Pulumi 部署
-
-```bash
-azd auth login
-azd env new dev
-azd provision --preview   # azd 在背後運行 'pulumi preview'
-azd up                    # 佈置 + 部署
-azd down --force          # 運行 'pulumi destroy'
-```
-
-> **前置條件：** Pulumi 必須安裝並在您的 `PATH` 中，且需要狀態後端（Pulumi Cloud 或 Azure Blob Storage 等自主管理後端）。azd 管理 Pulumi <em>工作流程</em>，不負責安裝。詳見官方 [azd Pulumi 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-pulumi-for-azd)。
-
-## 🎯 選擇服務的託管環境
-
-`azure.yaml` 中的 `host` 欄位決定您的程式碼執行位置。azd 支援多種託管環境—選擇適合的比基礎設施語言更重要。以下是初學者友善的比較：
-
-| `host` 值        | 適用場景               | 原因                              |
-|------------------|------------------------|----------------------------------|
-| `appservice`     | 傳統 web 應用和 API     | 最簡單的 PaaS；無需容器          |
-| `staticwebapp`   | 前端單頁應用（React、Vue、Angular） | 全球 CDN + 免費 SSL，內建 API 支援 |
-| `function`       | 事件驅動及無伺服器工作負載 | 支援彈性縮放至零，按執行付費      |
-| `containerapp`   | 容器化微服務           | 無伺服器容器，彈性縮放至零，內建入口流量控制 |
-| `aks`            | 複雜編排需求           | 真正需要時提供完整 Kubernetes 控制 |
-| `springapp`      | Java Spring Boot 應用  | 針對 Spring 優化的 Azure Spring Apps 管理型執行環境 |
-
-### 何時使用 AKS
-
-**Azure Kubernetes Service (`host: aks`)** 為您提供 Kubernetes 的完整功能—自訂控制器、服務網格、複雜網絡及細緻排程。其強大功能帶來較高的運維負擔：您需要管理節點池、升級及叢集網絡。
+**Azure Kubernetes Service (`host: aks`)** 讓你充分運用 Kubernetes 的功能——自訂控制器、服務網格、複雜網絡和精細排程。這些功能亦會帶來額外營運工作：你需要管理節點集區、升級和叢集網絡。
 
 ```yaml
 services:
@@ -378,11 +323,11 @@ services:
     host: aks          # deploys to an existing AKS cluster
 ```
 
-> **若能，請先從簡單開始。** 對於大多數微服務來說，**Container Apps** 提供容器、彈性擴展及縮放至零，無須管理叢集。只有當您需要 Kubernetes 特定功能時才選擇 AKS。
+> **可以的話，先選較簡單的方案.** 對大部分微服務而言， **Container Apps** 提供容器、自動調整和縮減至零功能，無需管理叢集。只有在需要 Kubernetes 專屬功能時，才選用 AKS。
 
 ### 何時使用 Azure Spring Apps
 
-**Azure Spring Apps (`host: springapp`)** 是專為 Spring Boot 打造的管理型執行環境。它處理服務發現、配置伺服器及藍綠部署，讓 Java 團隊無需自行營運基礎設施。
+**Azure Spring Apps (`host: springapp`)** 是專為 Spring Boot 設計的受管理執行階段。它會處理服務探索、設定伺服器和藍綠部署，讓 Java 團隊無需自行管理基礎架構。
 
 ```yaml
 services:
@@ -392,9 +337,9 @@ services:
     host: springapp
 ```
 
-> 若您已有 Spring Boot 應用並希望使用為其優化的執行環境，請使用 `springapp`。對於無 Spring 依賴的新容器化 Java 應用，`containerapp` 通常是更簡單的選擇。
+> 新的初學者專案請勿選用 Azure Spring Apps：它已停止接受新客戶，並將於 [2028 年 3 月 31 日退役](https://learn.microsoft.com/azure/spring-apps/basic-standard/retirement-announcement)。請改用 Container Apps 等受支援的替代方案，並為現有部署規劃遷移。
 
-## 🗃️ 資料庫配置
+## 🗃️ 資料庫佈建
 
 ### Cosmos DB
 ```bicep
@@ -446,6 +391,8 @@ resource todoContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/conta
 ```
 
 ### PostgreSQL
+**片段的先決條件:** 宣告 `@secure() param databasePassword string` 並使用已提供的強值。選擇公開存取 <strong>或</strong> 整合委派子網/和以下的私人 DNS；這兩個片段不會自動互相連接。
+
 ```bicep
 resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2022-12-01' = {
   name: '${applicationName}-postgres-${resourceToken}'
@@ -492,7 +439,9 @@ resource firewallRule 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2
 }
 ```
 
-## 🔒 安全性與密鑰管理
+此 `0.0.0.0` 規則允許來自你所屬訂用帳戶以外的 Azure 服務連線。這並非私人網絡；實際工作負載應優先採用受限網絡設計。
+
+## 🔒 安全性和秘密管理
 
 ### Key Vault 整合
 ```bicep
@@ -536,7 +485,7 @@ resource databaseConnectionSecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01'
 }
 ```
 
-### 託管身份配置
+### 受管理身分識別設定
 ```bicep
 resource webApp 'Microsoft.Web/sites@2022-03-01' = {
   name: '${applicationName}-web-${resourceToken}'
@@ -553,8 +502,8 @@ resource webApp 'Microsoft.Web/sites@2022-03-01' = {
           value: '@Microsoft.KeyVault(VaultName=${keyVault.name};SecretName=database-connection-string)'
         }
         {
-          name: 'AZURE_CLIENT_ID'
-          value: webApp.identity.principalId
+          name: 'NODE_ENV'
+          value: 'production'
         }
       ]
     }
@@ -562,9 +511,11 @@ resource webApp 'Microsoft.Web/sites@2022-03-01' = {
 }
 ```
 
-## 🌍 網絡與連線
+如使用系統指派身分識別，請勿將 `AZURE_CLIENT_ID` 設為其主體 ID。使用者指派身分識別則使用其 **用戶端 ID**, 而非其物件/主體 ID。Key Vault 參考亦需要為應用程式身分識別指派保存庫角色，並設定網絡存取權。
 
-### 虛擬網路配置
+## 🌍 網絡和連線
+
+### 虛擬網絡設定
 ```bicep
 resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   name: '${applicationName}-vnet-${resourceToken}'
@@ -627,7 +578,9 @@ resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLin
 }
 ```
 
-### 帶 SSL 的應用程式閘道
+### 使用 SSL 的 Application Gateway
+**不完整的架構片段，並非可部署的閘道:** 請新增專用的 `gateway-subnet` 至 VNet，並設定後端集區、HTTP 設定、接聽程式、附有優先次序的路由規則，以及 TLS 憑證 (或已授權的 Key Vault 參考)。只開啟 443 連接埠並不會設定 HTTPS。
+
 ```bicep
 resource publicIP 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   name: '${applicationName}-agw-pip-${resourceToken}'
@@ -690,7 +643,7 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
-## 📊 監控與可觀察性
+## 📊 監視和可觀測性
 
 ### Application Insights
 ```bicep
@@ -721,7 +674,7 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 output APPLICATION_INSIGHTS_CONNECTION_STRING string = applicationInsights.properties.ConnectionString
 ```
 
-### 自訂指標與警示
+### 自訂計量和警示
 ```bicep
 resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
   name: '${applicationName}-cpu-alert'
@@ -731,7 +684,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
     description: 'Alert when CPU usage is high'
     severity: 2
     enabled: true
-    scopes: [webApp.id]
+    scopes: [appServicePlan.id]
     evaluationFrequency: 'PT5M'
     windowSize: 'PT5M'
     criteria: {
@@ -740,6 +693,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
         {
           name: 'CPU Usage'
           metricName: 'CpuPercentage'
+          metricNamespace: 'Microsoft.Web/serverfarms'
           operator: 'GreaterThan'
           threshold: 80
           timeAggregation: 'Average'
@@ -755,11 +709,14 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-## 🔧 環境特定配置
+## 🔧 環境專屬設定
 
 ### 不同環境的參數檔案
+以下兩個檔案是 <strong>可替代使用的參數檔案範例</strong>. azd 不會自動選取 `main.parameters.dev.json` 或 `main.parameters.prod.json` 作為環境名稱。請使用實際的 `main.parameters.json` 並套用環境替換 (例如 `${APP_SERVICE_SKU=B1}`)，並在 Bicep 中宣告及/使用每個參數。
+
+的範例內容 `infra/main.parameters.dev.json`:
+
 ```json
-// infra/main.parameters.dev.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -783,8 +740,9 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
+的範例內容 `infra/main.parameters.prod.json`:
+
 ```json
-// infra/main.parameters.prod.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -811,7 +769,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 條件式資源配置
+### 有條件地佈建資源
 ```bicep
 @description('Environment type (dev, staging, prod)')
 @allowed(['dev', 'staging', 'prod'])
@@ -819,7 +777,7 @@ param environmentType string = 'dev'
 
 // Development resources
 resource devStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (environmentType == 'dev') {
-  name: '${applicationName}devstorage${resourceToken}'
+  name: 'stdev${resourceToken}'
   location: location
   kind: 'StorageV2'
   sku: {
@@ -829,7 +787,7 @@ resource devStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (environ
 
 // Production resources with geo-redundancy
 resource prodStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (environmentType == 'prod') {
-  name: '${applicationName}prodstorage${resourceToken}'
+  name: 'stprod${resourceToken}'
   location: location
   kind: 'StorageV2'
   sku: {
@@ -843,7 +801,7 @@ resource prodStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (enviro
 }
 ```
 
-## 🚀 進階配置模式
+## 🚀 進階佈建模式
 
 ### 多區域部署
 ```bicep
@@ -913,78 +871,54 @@ resource trafficManager 'Microsoft.Network/trafficmanagerprofiles@2022-04-01' = 
 }
 ```
 
-### 基礎設施測試
-```bicep
-// infra/test/main.test.bicep
-param location string = resourceGroup().location
+### 基礎架構測試
+```bash
+# Local compilation checks syntax/types; this does not provision infrastructure
+az bicep build --file infra/main.bicep --stdout
 
-module mainTemplate '../main.bicep' = {
-  name: 'main-template-test'
-  params: {
-    environmentName: 'test'
-    location: location
-    applicationName: 'testapp'
-  }
-}
-
-// Test assertions
-resource testScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
-  name: 'test-deployment'
-  location: location
-  kind: 'AzurePowerShell'
-  properties: {
-    azPowerShellVersion: '8.0'
-    scriptContent: '''
-      $webAppName = "${mainTemplate.outputs.WEB_NAME}"
-      $response = Invoke-WebRequest -Uri "https://${mainTemplate.outputs.WEB_URL}/health" -UseBasicParsing
-      if ($response.StatusCode -ne 200) {
-        throw "Health check failed"
-      }
-      Write-Output "All tests passed!"
-    '''
-    timeout: 'PT10M'
-    cleanupPreference: 'OnSuccess'
-    retentionInterval: 'P1D'
-  }
-}
+# After deploying your own complete app, test an actual application route
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+curl --fail --show-error "$WEB_URL"
 ```
 
-## 🧪 基礎設施預覽與驗證（新功能）
+佈建基礎架構不會部署應用程式程式碼。只有在 `azd deploy`/`azd up`之後才執行應用程式檢查；並只在應用程式有實作 `/health` 時使用。ARM 部署指令碼會建立 Azure 資源，並需要額外的身分識別、受支援的執行階段版本和權限；它們並非本機單元測試。
 
-### 部署前預覽基礎設施變更
+## 🧪 基礎架構預覽與驗證 (新)
 
-`azd provision --preview` 功能讓您在實際部署資源前，<strong>模擬基礎設施配置</strong>。其理念類似於 `terraform plan` 或 `bicep what-if`，提供您的 Azure 環境中將會被更改內容的<strong>乾跑檢視</strong>。
+### 部署前預覽基礎架構變更
 
-#### 🛠️ 它會做什麼
-- **分析您的 IaC 模板**（Bicep 或 Terraform）
-- <strong>顯示資源變更預覽</strong>：新增、刪除、更新
-- <strong>不會套用變更</strong>—純讀取且安全執行
+此 `azd provision --preview` 功能可讓你在實際部署資源前 <strong>模擬基礎架構佈建</strong> 。概念上類似 `terraform plan` 或 `bicep what-if`，讓你以 <strong>試運行檢視</strong> 即將對 Azure 環境作出的變更。
+
+#### 🛠️ 功能說明
+- **分析你的 IaC 範本** (Bicep 或 Terraform)
+- <strong>預覽資源變更</strong>: 新增、刪除、更新
+- <strong>不會套用提供者提出的基礎架構變更</strong> ——請先檢查專案掛鈎；指令碼可能帶有副作用，而預覽仍需要 Azure 權限
 
 #### 使用情境
 ```bash
-# 部署前預覽基礎設施變更
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# 指定環境的預覽
+# Preview for specific environment
 azd provision --preview -e production
 ```
 
-此命令能助您：
-- <strong>於資源確認前驗證基礎設施變更</strong>
-- <strong>早期捕捉錯誤配置</strong>
-- <strong>團隊協作時更安全</strong>
-- <strong>確保最小權限部署無意外</strong>
+此指令可協助你：
+- <strong>驗證基礎架構變更</strong> 以免直接提交資源變更
+- <strong>及早發現設定錯誤</strong> 以免延誤開發週期
+- <strong>安全協作</strong> 適用於團隊環境
+- <strong>確保部署遵循最低權限原則</strong> 避免意外
 
-尤其適用於：
-- 處理複雜多服務環境
-- 變更生產基礎設施
-- PR 審核前驗證模板修改
-- 教導新成員基礎設施模式
+以下情況尤其適用：
+- 處理複雜的多服務環境
+- 變更生產環境基礎架構
+- 在 PR 核准前驗證範本修改
+- 培訓新團隊成員了解基礎架構模式
 
-### 範例預覽輸出
-實際預覽輸出依不同供應商及專案結構而異，但結果會清晰顯示建議的變更，讓您在套用前知道內容。
+### 預覽輸出範例
+實際預覽輸出會因提供者和專案結構而異，但在套用任何變更前，結果應清楚列出建議的變更。
 
-```bash
+```text
 $ azd provision --preview
 
 🔍 Previewing infrastructure changes...
@@ -1007,22 +941,26 @@ The following resources will be destroyed:
 ✅ Preview completed successfully!
 ```
 
-## 🔄 資源更新與遷移
+## �🔄 資源更新和遷移
 
-### 安全的資源更新
+### 安全更新資源
 ```bash
-# 先預覽基礎設施變更（建議）
+# Preview infrastructure changes first (RECOMMENDED)
 azd provision --preview
 
-# 在確認預覽後應用變更
-azd provision --confirm-with-no-prompt
+# Apply changes after preview confirmation
+azd provision
+# In automation, --no-prompt uses known values and fails on unresolved decisions;
+# it is not an approval bypass.
 
-# 若要回滾，使用 Git 還原基礎設施變更：
-git revert HEAD  # 還原最後一次基礎設施提交
-azd provision    # 應用之前的基礎設施狀態
+# For rollback, use Git to revert infrastructure changes:
+git revert HEAD  # Revert last infrastructure commit
+azd provision    # Apply previous infrastructure state
 ```
 
 ### 資料庫遷移
+**不完整的部署指令碼模式:** 需要設定所需的使用者指派身分識別、受支援的 Azure CLI 執行階段、可用的遷移工具、已提供的遷移目錄/設定和資料庫連線。單靠將此資源貼入範本並不能執行。
+
 ```bicep
 resource migrationScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
   name: 'database-migration'
@@ -1047,25 +985,29 @@ resource migrationScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
     ]
     timeout: 'PT30M'
     cleanupPreference: 'OnSuccess'
+    retentionInterval: 'P1D'
   }
 }
 ```
 
-## 🎯 最佳實踐
+## 🎯 最佳做法
 
-### 1. 資源命名規範
+### 1. 資源命名慣例
 ```bicep
 var naming = {
   resourceGroup: 'rg-${applicationName}-${environmentName}-${location}'
   appService: '${applicationName}-web-${resourceToken}'
   database: '${applicationName}-db-${resourceToken}'
-  storage: '${take(replace(applicationName, '-', ''), 15)}${environmentName}sa${take(resourceToken, 8)}'
-  keyVault: '${take(applicationName, 15)}-kv-${take(resourceToken, 8)}'
+  storage: 'st${resourceToken}' // lowercase alphanumeric, <=24 characters
+  keyVault: 'kv-${resourceToken}' // <=24 characters
 }
 ```
 
 ### 2. 標籤策略
 ```bicep
+// utcNow is only allowed in a parameter default, not directly in a variable.
+param deploymentDate string = utcNow('yyyy-MM-dd')
+
 var commonTags = {
   'azd-env-name': environmentName
   'azd-app': applicationName
@@ -1073,7 +1015,7 @@ var commonTags = {
   'cost-center': 'engineering'
   'owner': 'platform-team'
   'project': applicationName
-  'created-date': utcNow('yyyy-MM-dd')
+  'deployment-date': deploymentDate
 }
 ```
 
@@ -1093,7 +1035,7 @@ param location string
 param appServiceSku string = 'B1'
 ```
 
-### 4. 輸出組織
+### 4. 輸出管理
 ```bicep
 // Service endpoints
 output WEB_URL string = 'https://${webApp.properties.defaultHostName}'
@@ -1108,25 +1050,25 @@ output DATABASE_NAME string = database.name
 output DATABASE_CONNECTION_STRING_KEY string = '@Microsoft.KeyVault(VaultName=${keyVault.name};SecretName=database-connection-string)'
 ```
 
-## 下一步
+## 後續步驟
 
-- [部署前規劃](../chapter-06-pre-deployment/capacity-planning.md) - 驗證資源可用性
-- [常見問題](../chapter-07-troubleshooting/common-issues.md) - 疑難排解基礎設施問題
-- [除錯指南](../chapter-07-troubleshooting/debugging.md) - 偵錯配置問題
-- [SKU 選擇](../chapter-06-pre-deployment/sku-selection.md) - 選擇合適的服務等級
+- [部署前規劃](../chapter-06-pre-deployment/capacity-planning.md) - 驗證資源是否可用
+- [常見問題](../chapter-07-troubleshooting/common-issues.md) - 疑難排解基礎架構問題
+- [除錯指南](../chapter-07-troubleshooting/debugging.md) - 除錯佈建問題
+- [SKU 選擇](../chapter-06-pre-deployment/sku-selection.md) - 選擇合適的服務層級
 
-## 附加資源
+## 其他資源
 
 - [Azure Bicep 文件](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure 資源管理器模板](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/)
+- [Azure Resource Manager 範本](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/)
 - [Azure 架構中心](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure 優良架構框架](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Azure 良好架構框架](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ---
 
 <strong>導覽</strong>
-- <strong>上一課</strong>：[部署指南](deployment-guide.md)
-- <strong>下一課</strong>：[容量規劃](../chapter-06-pre-deployment/capacity-planning.md)
+- <strong>上一課</strong>: [部署指南](deployment-guide.md)
+- <strong>下一課</strong>: [容量規劃](../chapter-06-pre-deployment/capacity-planning.md)
 
 ---
 

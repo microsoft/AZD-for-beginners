@@ -1,6 +1,7 @@
 # 6. 拆除基礎設施
 
-!!! tip "到本單元結束時，您將能夠"
+> [!TIP]
+> **完成本模組後，您將能夠：**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -11,9 +12,10 @@
 
 ## 額外練習
 
-在拆除專案之前，花幾分鐘進行一些開放式探索。
+在拆除專案之前，請花幾分鐘進行一些開放式探索。
 
-!!! info "嘗試這些探索提示"
+> [!NOTE]
+> <strong>試試以下探索提示</strong>
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@
 
 ---
 
-## 解除基礎設施佈署
+## 取消佈建基礎設施
 
-!!! warning "如果您也完成了 GA 托管代理練習"
+> [!WARNING]
+> **如果您亦完成了 GA 託管代理程式練習**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. 拆除基礎設施非常簡單：
+1. 拆除基礎設施非常簡單，只需：
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. 確認所選環境並檢查將被刪除的資源。這會刪除 Azure 資源並可能導致資料遺失。請保留此學習工作流程中的確認提示。完成後，您會看到類似的輸出：
+1. 確認所選環境，並檢視將要刪除的資源。此操作會移除 Azure 資源，並可能銷毀資料。請在此學習工作流程中保留確認提示。完成後，您會看到類似以下的輸出：
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. 在入口網站中驗證刪除，並檢查是否有部署範圍外的資源。成本報告和配額更新可能會延遲。除非您明確刪除，否則本地 `.azure` 設定將保留。
+1. 在入口網站中確認刪除，並檢查部署範圍以外的資源。成本報告及配額更新可能會延遲。除非您明確將其移除，否則本機 `.azure` 設定仍會保留。
 
-1. `azd down --purge` 另外會請求永久刪除支援的軟刪除資源。請僅在不需要復原、且您了解保留/清除保護政策時使用。此操作不保證立即釋放配額。
+1. `azd down --purge` 亦會要求永久刪除受支援的軟刪除資源。只有在不需要復原，而且您了解保留／清除保護政策時才使用此功能。此功能不保證配額會立即釋放。
 
-1. 不要僅為驗證清理而重新部署。稍後的刻意 `azd up` 可以利用剩餘的本地輸入重新建立資源，且會再次產生費用。模型更新通常使用支援的佈署變更，而非拆除。
+1. 請勿僅為了確認清理完成而重新部署。之後有意執行的 `azd up` 可能會使用剩餘的本機輸入重新建立資源，並再次產生費用。模型更新通常會使用受支援的佈建變更，而非拆除。
 
 ---
 

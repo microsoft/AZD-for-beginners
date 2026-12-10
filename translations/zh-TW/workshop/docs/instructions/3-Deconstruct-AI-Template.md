@@ -1,6 +1,7 @@
-# 3. 拆解範本
+# 3. 解構範本
 
-!!! tip "在本單元結束時，您將能夠"
+> [!TIP]
+> **完成本模組後，您將能夠：**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points
@@ -11,16 +12,16 @@
 
 ## 1. 啟用 GitHub Copilot
 
-在 VS Code 中開啟已初始化的 AI 範例並啟用 [GitHub Copilot](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode)。使用擁有合資格方案的帳戶登入；使用限制會有所不同。請求 Copilot 在授權變更前解釋此儲存庫。
+在 VS Code 中開啟已初始化的 AI 範例，並啟用 [GitHub Copilot](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode)。使用具有適用方案的帳戶登入；使用量限制因方案而異。授權變更前，先請 Copilot 說明此存放庫。
 
-### 可選的 MCP 伺服器
+### 選用的 MCP 伺服器
 
-這些服務可以提供額外工具：
+這些服務可提供額外工具：
 
-- [Azure MCP 伺服器](https://learn.microsoft.com/azure/developer/azure-mcp-server/overview)
-- [Microsoft Learn MCP 伺服器](https://learn.microsoft.com/training/support/mcp)
+- [Azure MCP Server](https://learn.microsoft.com/azure/developer/azure-mcp-server/overview)
+- [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp)
 
-在 VS Code 中，請檢視 [MCP 配置指南](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) 並在需要時建立 `.vscode/mcp.json`：
+在 VS Code 中檢閱 [MCP 設定指引](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)，並視需要建立 `.vscode/mcp.json`：
 
 ```json
 {
@@ -38,31 +39,31 @@
 }
 ```
 
-`npx` 命令需要受支援的 Node.js/npm 安裝，並會下載可執行程式碼。請檢查套件並固定核准的版本，以利團隊可重現的設定。使用 VS Code 的 MCP 控制啟動伺服器並檢查其可用工具；名稱版本間可能會變。
+`npx` 命令需要受支援的 Node.js/npm 安裝，並會下載可執行程式碼。請檢閱套件，並固定使用核准的版本，以建立可重現的團隊設定。使用 VS Code 的 MCP 控制項啟動伺服器，並檢查可用工具；名稱可能會因版本而異。
 
-**認證是分開的。** 使用 `azd auth login` 進行 AZD 認證。請依 Azure MCP 文件操作其工具的認證流程；僅 AZD 登入無法建立 MCP 連線。當練習或掛勾執行 Azure CLI 時，請另行使用 `az login`。
+**驗證是獨立的。** AZD 請使用 `azd auth login`。Azure MCP 工具請遵循其文件所述的驗證流程；僅登入 AZD 並不會建立 MCP 工作階段。如果練習或掛鉤會呼叫 Azure CLI，請另外使用 `az login`。
 
-嘗試只讀提示：
+試試唯讀提示：
 
-1.「使用 Microsoft Learn MCP 查找 Azure Developer CLI 配置文件。」
-2.「解釋此儲存庫的 `azure.yaml`；列出實作每個掛勾的檔案。」
-3.「利用可用的 Azure MCP 工具，列出我的部署資源但不修改任何內容。」
+1. 「使用 Microsoft Learn MCP 尋找 Azure Developer CLI 設定文件。」
+2. 「說明此存放庫的 `azure.yaml`；引用實作各個掛鉤的檔案。」
+3. 「使用可用的 Azure MCP 工具，列出我已部署的資源，不要進行任何修改。」
 
-檢查所選租戶/訂閱和每個建議的工具呼叫。不要僅為了探索架構而核准建立、刪除或變更資源存取。
+請確認所選的租用戶／訂用帳戶以及每個提議的工具呼叫。不要只為了探索架構，就核准建立或刪除資源，或變更存取權。
 
-## 2. 理解架構
+## 2. 了解架構
 
-該範例在 Azure Container Apps 中託管 Python FastAPI 後端及 React/TypeScript 前端。後端與 Microsoft Foundry 專案中的代理程式通訊。資料擷取與可觀察性依賴啟用的範本功能和成功設定；僅憑應用部署並無保證。
+此範例會在 Azure Container Apps 中託管 Python FastAPI 後端和 React/TypeScript 前端。後端會與 Microsoft Foundry 專案中的代理程式通訊。檢索和可觀測性取決於啟用的範本功能及設定是否成功；不能只因為應用程式已部署，就認定這些功能一定可用。
 
-![示意架構](../../../../../translated_images/zh-TW/architecture.8cec470ec15c65c7.webp)
+![架構示意圖](../../../../../translated_images/zh-TW/architecture.8cec470ec15c65c7.webp)
 
-將本圖與 [最新上游部署指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md) 及您實際資源比較。檢查已配置的模型部署、代理工具、管理身份、角色指派以及選用的 AI 搜尋/應用洞察資源。
+請將此圖與[目前的上游部署指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md)及您的實際資源進行比較。檢查已設定的模型部署、代理程式工具、受控識別、角色指派，以及選用的 AI Search/Application Insights 資源。
 
-**練習:** 請 Copilot 追蹤一次從前端透過 API 到 Foundry 的聊天請求，並附上檔案與函式參考。開啟那些參考並驗證解說。請勿只憑圖示推斷已實作的認證、路由或授權。
+**練習：** 請 Copilot 追蹤一個聊天要求如何從前端經過 API 傳送至 Foundry，並提供檔案和函式參照。開啟這些參照並確認說明內容。不要只根據圖表推斷已實作驗證、路由或授權。
 
-## 3. 儲存庫結構
+## 3. 存放庫結構
 
-以下挑選的路徑已於 2026 年 11 月 4 日與範例核對。您所初始化的修訂版本仍為真實資料來源：
+以下所列路徑已於 2026 年 11 月 4 日與此範例核對。您初始化的修訂版本仍是判斷依據：
 
 ```text
 get-started-with-ai-agents/
@@ -104,26 +105,26 @@ get-started-with-ai-agents/
     troubleshooting.md
 ```
 
-### 基礎建設與配置
+### 基礎結構和設定
 
-`infra/main.bicep` 負責協調資源；`main.parameters.json` 將範本輸入連接至 AZD 環境值。`azure.yaml` 選擇應用服務與生命週期掛勾。追蹤 `USE_AZURE_AI_SEARCH_SERVICE` 等輸入在這些檔案中到底改變什麼。
+`infra/main.bicep` 負責協調資源；`main.parameters.json` 將範本輸入連結至 AZD 環境值。`azure.yaml` 會選取應用程式服務和生命週期掛鉤。請追蹤 `USE_AZURE_AI_SEARCH_SERVICE` 這類輸入在這些檔案中的流向，以找出實際會變更的內容。
 
-### 應用與身份
+### 應用程式和身分識別
 
-同時閱讀 `src/api/` 和 `src/frontend/`。找出代理在哪裡建立或擷取、指令/工具如何配置，以及每個 Azure 呼叫使用哪個身份。`src/files/` 下的示範檔案為展示資料，不是生產目錄或授權模型。
+一起閱讀 `src/api/` 和 `src/frontend/`。找出代理程式的建立或擷取位置、指示／工具的設定位置，以及每個 Azure 呼叫所使用的身分識別。`src/files/` 下的範例檔案僅供示範，並非正式環境的目錄或授權模型。
 
-### 測試與可觀察性
+### 測試和可觀測性
 
-目前評估與紅隊的切入點在 `tests/`；較舊的 `evals/` 和 `airedteaming/` 目錄參考對這個範例而言已過時。請閱讀 `docs/observability.md` 了解嚮往執行雲端測試的先決條件與花費。這些 Python 測試與選用的 `azure.ai.evaluations` AZD 擴充不同。
+目前的評估和紅隊測試入口位於 `tests/`；較舊的 `evals/` 和 `airedteaming/` 目錄參照不適用於此範例。執行雲端測試前，請閱讀 `docs/observability.md`，了解必要條件和費用。這些 Python 測試與選用的 `azure.ai.evaluations` AZD 擴充功能無關。
 
 ## 4. 驗證您的發現
 
-- 確認一個範例問題的 API 路由、代理互動與擷取程式碼。
-- 解釋哪個身份存取 Foundry，且哪個設定選擇其端點。
-- 找出實際的部署前和部署後指令碼及其錯誤處理行為。
-- 列出任何在您的部署中缺少的相依項或選用功能。
+- 找出一個範例問題所使用的 API 路由、代理程式互動和檢索程式碼。
+- 說明哪個身分識別會存取 Foundry，以及哪個設定會選取其端點。
+- 找出實際的部署前和部署後指令碼，並說明其錯誤處理方式。
+- 列出部署中缺少的任何相依項目或選用功能。
 
-繼續前往 [配置範本](4-Configure-AI-Template.md)。
+繼續前往[設定範本](4-Configure-AI-Template.md)。
 
 ---
 

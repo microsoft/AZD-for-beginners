@@ -1,81 +1,83 @@
-# AI 實驗室工作坊：讓您的 AI 解決方案可用 AZD 部署
+# AI 工作坊實驗室：讓您的 AI 解決方案可透過 AZD 部署
 
 **章節導覽：**
 - **📚 課程首頁**: [AZD 初學者指南](../../README.md)
 - **📖 目前章節**: 第 2 章 - AI 優先開發
-- **⬅️ 前一章節**: [AI 模型部署](ai-model-deployment.md)
-- **➡️ 下一章節**: [生產 AI 最佳實踐](production-ai-practices.md)
-- **🚀 下一章**: [第 3 章：配置](../chapter-03-configuration/configuration.md)
+- **⬅️ 上一章**: [AI 模型部署](ai-model-deployment.md)
+- **➡️ 下一章**: [AI 生產環境最佳做法](../chapter-08-production/production-ai-practices.md)
+- **🚀 下一章**: [第 3 章：設定](../chapter-03-configuration/configuration.md)
 
-## 工作坊概述
+## 工作坊概覽
 
-這個實作工作坊引導開發者將現有的 AI 範本利用 Azure Developer CLI (AZD) 進行部署。您將學習使用 Microsoft Foundry 服務的生產 AI 部署關鍵模式。
+這個實作實驗室將引導開發人員了解如何使用 Azure Developer CLI (AZD) 部署現有的 AI 範本。您將學習使用 Microsoft Foundry 服務進行 AI 生產環境部署的重要模式。
 
-> **驗證備註 (2026-07-13)：** 此工作坊已於 `azd` `1.27.1` 版本上檢測過。如果您本地安裝的版本較舊，請先更新 AZD，以確保認證、範本和部署工作流程符合下列步驟。
+> **發佈審閱 (2026-11-04)：** 已根據 `azd` `1.37.2` 發佈版本及所連結範例目前的設定，核對 AZD 命令指引和範例設定名稱。這是文件審閱，並非即時部署驗證。RAG 實驗室不需要代理程式擴充功能；如需評估代理程式，請使用獨立的 `azure.ai.evaluations` 擴充功能和[目前的評估工作流程](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks)，而非舊版代理程式評估命令。
 
-**時間長度：** 2-3 小時  
-**程度：** 中階  
-**先決條件：** 具備基礎 Azure 知識，熟悉 AI/ML 概念
+**所需時間：** 2-3 小時  
+**程度：** 中級  
+**先決條件：** 具備基本 Azure 知識，熟悉 AI/ML 概念
 
 ## 🎓 學習目標
 
 完成本工作坊後，您將能夠：
-- ✅ 將現有 AI 應用轉換為使用 AZD 範本
-- ✅ 使用 AZD 配置 Microsoft Foundry 服務
-- ✅ 執行 AI 服務的安全憑證管理
-- ✅ 部署具備監控的生產級 AI 應用
-- ✅ 排解常見的 AI 部署問題
+- ✅ 探索現有的 AI AZD 範本，並規劃轉換您自己的應用程式
+- ✅ 使用 AZD 設定 Microsoft Foundry 服務
+- ✅ 為 AI 服務實作安全的認證管理
+- ✅ 部署具備監控功能的 AI 參考應用程式
+- ✅ 疑難排解常見的 AI 部署問題
 
 ## 先決條件
 
-### 必備工具
+### 必要工具
 - 已安裝 [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
 - 已安裝 [Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli)
 - 已安裝 [Git](https://git-scm.com/)
-- 程式碼編輯器 (建議使用 VS Code)
+- 程式碼編輯器（建議使用 VS Code）
+
+這些命令區塊使用 Bash 語法（包括續行和 `grep`）。在 Windows 上，請使用 Git Bash/WSL，或將命令轉換為 PowerShell 語法。另外，請安裝[範例的本機環境設定](https://github.com/Azure-Samples/azure-search-openai-demo#local-environment)中列出的語言、套件管理員和容器工具。
 
 ### Azure 資源
-- 具備具貢獻者權限的 Azure 訂閱
-- 可存取 Microsoft Foundry Models 服務（或有申請存取權的能力）
-- 有建立資源群組的權限
+- 具備資源佈建和角色指派權限的 Azure 訂用帳戶（僅有參與者角色無法建立 RBAC 指派；請使用獲授權的角色管理員，或範例文件所述的等效方案）
+- 可存取 Microsoft Foundry Models 服務（或可申請存取權）
+- 資源組建立權限
 
 ### 知識先決條件
-- 對 Azure 服務有基本了解
-- 熟悉命令列介面操作
-- 基本 AI/ML 概念（API、模型、提示詞）
+- 對 Azure 服務有基本認識
+- 熟悉命令列介面
+- 具備 AI/ML 基本概念（API、模型、提示）
 
-## 實驗室環境建立
+## 實驗室設定
 
-### 第 1 步：環境準備
+### 步驟 1：環境準備
 
-1. **驗證工具安裝：**
+1. **確認工具已安裝：**
 ```bash
-# 檢查 AZD 安裝
+# Check AZD installation
 azd version
 
-# 檢查 Azure CLI
+# Check Azure CLI
 az --version
 
-# 登入 Azure 以進行 AZD 工作流程
+# Login to Azure for AZD workflows
 azd auth login
 
-# 只有在你計劃在診斷期間執行 az 命令時才登入 Azure CLI
+# Login to Azure CLI only if you plan to run az commands during diagnostics
 az login
 ```
 
-如果您在多個租戶間操作或訂閱無法自動偵測，請使用 `azd auth login --tenant-id <tenant-id>` 重試登入。
+如果您在多個租用戶中工作，或系統未自動偵測到您的訂用帳戶，請使用 `azd auth login --tenant-id <tenant-id>` 重試。
 
-2. **克隆工作坊倉庫：**
+2. **複製工作坊儲存庫：**
 ```bash
 git clone https://github.com/Azure-Samples/azure-search-openai-demo
 cd azure-search-openai-demo
 ```
 
-## 模組 1：了解 AI 應用的 AZD 結構
+## 模組 1：了解 AI 應用程式的 AZD 結構
 
-### AI AZD 範本的結構解析
+### AI 就緒 AZD 範本的結構
 
-探索 AI 就緒 AZD 範本中的主要檔案：
+探索 AI 就緒 AZD 範本中的重要檔案：
 
 ```
 azure-search-openai-demo/
@@ -83,48 +85,48 @@ azure-search-openai-demo/
 ├── infra/                   # Infrastructure as Code
 │   ├── main.bicep          # Main infrastructure template
 │   ├── main.parameters.json # Environment parameters
-│   └── modules/            # Reusable Bicep modules
-│       ├── openai.bicep    # Microsoft Foundry Models configuration
-│       ├── search.bicep    # Azure AI Search setup
-│       └── webapp.bicep    # Web app configuration
-├── app/                    # Application code
+│   ├── core/               # Shared infrastructure modules
+│   └── app/                # Application-specific infrastructure
+├── app/                    # Backend, frontend, and optional ingestion functions
 ├── scripts/               # Deployment scripts
 └── .azure/               # AZD environment files
 ```
 
-### **實驗練習 1.1：瀏覽配置**
+已簽出的範例可能會變更；`.azure/` 會在環境初始化後出現，不一定會在全新複製的儲存庫中存在。請檢查實際簽出的內容，而不要為了符合此示意圖而建立缺少的目錄。
 
-1. **檢視 azure.yaml 檔案：**
+### **實驗練習 1.1：探索設定**
+
+1. **檢查 azure.yaml 檔案：**
 ```bash
 cat azure.yaml
 ```
 
-**重點觀察：**
-- AI 組件的服務定義
-- 環境變數映射
+**請留意：**
+- AI 元件的服務定義
+- 環境變數對應
 - 主機設定
 
-2. **檢閱 main.bicep 基礎架構：**
+2. **檢閱 main.bicep 基礎結構：**
 ```bash
 cat infra/main.bicep
 ```
 
-**須識別的關鍵 AI 範式：**
+**要識別的重要 AI 模式：**
 - Microsoft Foundry Models 服務佈建
-- Azure AI 搜尋整合
-- 安全的金鑰管理
-- 網路安全配置
+- Azure AI Search 整合
+- 安全金鑰管理
+- 網絡安全設定
 
-### **討論點：這些模式為何重要**
+### **討論要點：這些模式對 AI 為何重要**
 
-- <strong>服務依賴</strong>：AI 應用常需多個協調服務
-- <strong>安全性</strong>：API 金鑰與端點需安全管理
-- <strong>擴展性</strong>：AI 工作負載有獨特的擴展需求
-- <strong>成本管理</strong>：AI 服務若未適當配置可能成本高昂
+- <strong>服務相依性</strong>: AI 應用程式通常需要多個互相協調的服務
+- <strong>安全性</strong>: API 金鑰和端點需要安全管理
+- <strong>可擴縮性</strong>: AI 工作負載有獨特的擴縮需求
+- <strong>成本管理</strong>: 若設定不當，AI 服務可能十分昂貴
 
-## 模組 2：部署您的第一個 AI 應用
+## 模組 2：部署您的第一個 AI 應用程式
 
-### 第 2.1 步：初始化環境
+### 步驟 2.1：初始化環境
 
 1. **建立新的 AZD 環境：**
 ```bash
@@ -133,87 +135,89 @@ azd env new myai-workshop
 
 2. **設定必要參數：**
 ```bash
-# 設定你喜愛的 Azure 區域
+# Set your preferred Azure region
 azd env set AZURE_LOCATION eastus
 
-# 選擇性：設定特定的 OpenAI 模型
-azd env set AZURE_OPENAI_MODEL gpt-4.1-mini
+# Optional: select a chat model supported by your region and quota
+azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1-mini
 ```
 
-### 第 2.2 步：部署基礎架構及應用程式
+### 步驟 2.2：部署基礎結構和應用程式
 
 1. **使用 AZD 部署：**
 ```bash
 azd up
 ```
 
-**`azd up` 過程中發生：**
+**在 `azd up` 期間會發生以下情況：**
 - ✅ 佈建 Microsoft Foundry Models 服務
-- ✅ 建立 Azure AI 搜尋服務
-- ✅ 設置 Web 應用的 App Service
-- ✅ 配置網路與安全性
-- ✅ 部署應用程式代碼
-- ✅ 設置監控與日誌記錄
+- ✅ 建立 Azure AI Search 服務
+- ✅ 為後端和隨附的前端設定 Azure Container Apps（目前範例的預設值）
+- ✅ 設定網絡和安全性
+- ✅ 部署應用程式程式碼
+- ✅ 設定監控和記錄
 
-2. <strong>監控部署進度</strong>並留意建立中的資源。
+2. <strong>監控部署進度</strong>，並記下正在建立的資源。
 
-### 第 2.3 步：驗證部署結果
+### 步驟 2.3：驗證部署
 
-1. **檢查已部署資源：**
+1. **檢查已部署的資源：**
 ```bash
 azd show
 ```
 
-2. **開啟已部署應用程式：**
+2. **開啟已部署的應用程式：**
 ```bash
 azd show
 ```
 
-開啟 `azd show` 輸出中顯示的網頁端點。
+開啟 `azd show` 輸出中顯示的 Web 端點。
 
 3. **測試 AI 功能：**
-   - 瀏覽至網頁應用
-   - 嘗試範例查詢
-   - 確認 AI 回應是否正常
+   - 瀏覽至 Web 應用程式
+   - 試用範例查詢
+   - 確認 AI 回應正常運作
 
-### **實驗練習 2.1：故障排除**
+### **實驗練習 2.1：疑難排解練習**
 
-<strong>場景</strong>：部署成功，但 AI 沒有回應。
+<strong>情境</strong>: 部署成功，但 AI 沒有回應。
 
-**常見檢查問題：**
-1. **OpenAI API 金鑰**：確認設定正確
-2. <strong>模型可用性</strong>：檢查所屬地區是否支援模型
-3. <strong>網路連通性</strong>：確保服務間能夠互通
-4. **RBAC 權限**：確認應用有存取 OpenAI 的權限
+**請檢查以下常見問題：**
+1. <strong>驗證</strong>: 確認受控識別和角色指派；只有在您刻意啟用以金鑰為基礎的驗證時，才檢查 API 金鑰
+2. <strong>模型可用性</strong>: 檢查您的區域是否支援該模型
+3. <strong>網絡連線</strong>: 確保服務之間可以通訊
+4. **RBAC 權限**: 確認應用程式可以存取 OpenAI
 
-**除錯指令：**
+**偵錯命令：**
 ```bash
-# 檢查環境變量
+# Check environment variables
 azd env get-values
 
-# 查看部署日誌
-az webapp log tail --name YOUR_APP_NAME --resource-group YOUR_RG
+# Open the selected environment's logging view
+azd monitor --logs
 
-# 檢查 OpenAI 部署狀態
+# Check OpenAI deployment status
 az cognitiveservices account deployment list --name YOUR_OPENAI_NAME --resource-group YOUR_RG
 ```
 
-## 模組 3：依需求定制 AI 應用
+## 模組 3：根據您的需求自訂 AI 應用程式
 
-### 第 3.1 步：修改 AI 配置
+### 步驟 3.1：修改 AI 設定
 
 1. **更新 OpenAI 模型：**
 ```bash
-# 更改為不同的模型（如果您所在地區有提供）
-azd env set AZURE_OPENAI_MODEL gpt-4.1
+# Change to a different model (if available in your region)
+azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1
 
-# 使用新配置重新部署
-azd deploy
+# Apply the model infrastructure change, then deploy the application
+azd up
 ```
 
-2. **新增額外 AI 服務：**
+2. **新增 AI 服務：**
 
-編輯 `infra/main.bicep` 新增文件智能服務：
+編輯 `infra/main.bicep` 以新增 Document Intelligence：
+
+以下為示意片段，並非完整範本。範例可能已佈建文件處理服務：請先檢查目前的基礎結構，再新增資源，以免重複。自訂新增項目需要連接輸出、識別和應用程式設定。
 
 ```bicep
 // Add to main.bicep
@@ -230,64 +234,68 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### 第 3.2 步：環境特定配置
+### 步驟 3.2：依環境設定
 
-<strong>最佳實踐</strong>：開發與生產採用不同配置。
+<strong>最佳做法</strong>: 為開發環境和生產環境使用不同設定。
 
 1. **建立生產環境：**
 ```bash
 azd env new myai-production
 ```
 
-2. **設定生產專用參數：**
+2. **設定生產環境專用參數：**
 ```bash
-# 生產階段通常使用較高的庫存單位
-azd env set AZURE_OPENAI_SKU S0
-azd env set AZURE_SEARCH_SKU standard
+# Use the sample's actual Search SKU parameter
+azd env set AZURE_SEARCH_SERVICE_SKU standard
 
-# 啟用額外的安全功能
-azd env set ENABLE_PRIVATE_ENDPOINTS true
+# Enable private endpoints using the sample's parameter
+azd env set AZURE_USE_PRIVATE_ENDPOINT true
 ```
 
-### **實驗練習 3.1：成本優化**
+這些名稱來自範例的 [main.parameters.json](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/infra/main.parameters.json)。`azd env set` 會儲存值，但不會令任意變數生效：範本必須使用該變數。停用公用存取權之前，請先參閱範例的[網絡隔離指南](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/deploy_private.md)，並使用 `azd up` 套用基礎結構變更。僅憑 OpenAI SKU `S0` 並不能決定模型的輸送量；模型部署類型和容量亦會影響輸送量。
 
-<strong>挑戰</strong>：為開發環境配置成本效益最高的範本。
+### **實驗練習 3.1：成本最佳化**
+
+<strong>挑戰</strong>: 將範本設定為適合開發用途且具成本效益。
 
 **任務：**
-1. 確認哪些 SKU 可調整為免費/基礎等級
-2. 配置環境變數以達到最低成本
-3. 部署並與生產配置比較成本差異
+1. 選取可棄用的工作坊環境：`azd env select myai-workshop`。
+2. 從 `infra/main.parameters.json` 和所選環境記錄目前的 Search SKU 和模型容量。
+3. 確認模型/區域配額後，使用以下支援的輸入：
+   ```bash
+   azd env set AZURE_SEARCH_SERVICE_SKU basic
+   azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 10
+   azd up
+   ```
+4. 在入口網站中確認 Search SKU 和部署容量，並使用定價計算器估算差額。請勿預期帳單資料會即時更新。
 
-**解決提示：**
-- 儘可能使用 Azure AI Services 的 F0 (免費) 等級
-- 開發時，以搜尋服務使用基礎等級
-- 可考慮使用消耗式方案的函數服務
+**成功準則：** Search 使用 Basic，聊天部署具備所要求且受支援的容量，而應用程式仍能回答範例問題。容量 `10` 是速率限制配置，並非 Token 價格折扣。Search 層級變更可能受限制或需要重新建立；請勿在生產環境資源上進行測試。F0 屬於特定服務，並非 Azure OpenAI 模型 SKU。
 
-## 模組 4：安全與生產最佳實踐
+## 模組 4：安全性和生產環境最佳做法
 
-### 第 4.1 步：安全憑證管理
+### 步驟 4.1：安全認證管理
 
-<strong>當前挑戰</strong>：許多 AI 應用固定寫入 API 金鑰或使用不安全儲存方式。
+<strong>目前的挑戰</strong>: 許多 AI 應用程式會將 API 金鑰寫死在程式碼中，或使用不安全的儲存方式。
 
-**AZD 解決方案**：結合管理識別與 Key Vault。
+**AZD 解決方案**: 受控識別 + Key Vault 整合。
 
-1. **檢視範本中的安全配置：**
+1. **檢閱範本中的安全性設定：**
 ```bash
-# 尋找金鑰庫及管理身份配置
+# Look for Key Vault and Managed Identity configuration
 grep -r "keyVault\|managedIdentity" infra/
 ```
 
-2. **驗證管理識別功能：**
+2. **確認受控識別正常運作：**
 ```bash
-# 檢查網絡應用程式是否具有正確的身份配置
-az webapp identity show --name YOUR_APP_NAME --resource-group YOUR_RG
+# For the sample's default Container Apps host
+az containerapp identity show --name YOUR_CONTAINER_APP_NAME --resource-group YOUR_RG
 ```
 
-### 第 4.2 步：網路安全
+### 步驟 4.2：網絡安全
 
-1. <strong>啟用私人端點</strong>（若尚未配置）：
+1. <strong>啟用私人端點</strong>，使用範例支援的網絡設定（如果尚未設定）。
 
-新增至您的 bicep 範本：
+對於您自己的範本，以下示意片段顯示 OpenAI 端點連線。它亦需要 VNet、私人 DNS 設定及應用程式連線能力；請勿原樣貼入範例，因為範例已包含私人端點模組：
 ```bicep
 // Private endpoint for OpenAI
 resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
@@ -310,82 +318,70 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-### 第 4.3 步：監控與可觀測性
+### 步驟 4.3：監控和可觀測性
 
-1. **配置 Application Insights：**
+1. **設定 Application Insights：**
 ```bash
-# 應用程式洞察應自動配置
-# 檢查配置：
-az monitor app-insights component show --app YOUR_APP_NAME --resource-group YOUR_RG
+# Application Insights should be automatically configured
+# Check the configuration:
+az monitor app-insights component show --app YOUR_APP_INSIGHTS_NAME --resource-group YOUR_RG
 ```
 
-2. **設置 AI 專用監控：**
-
-新增 AI 運作的自訂指標：
-```bicep
-// In your web app configuration
-resource webApp 'Microsoft.Web/sites@2023-01-01' = {
-  properties: {
-    siteConfig: {
-      appSettings: [
-        {
-          name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: applicationInsights.properties.ConnectionString
-        }
-        {
-          name: 'OPENAI_MONITOR_ENABLED'
-          value: 'true'
-        }
-      ]
-    }
-  }
-}
+2. **啟用範例的 Application Insights 整合：**
+```bash
+azd env set AZURE_USE_APPLICATION_INSIGHTS true
+azd up
+azd monitor --overview
 ```
 
-### **實驗練習 4.1：安全稽核**
+範例的檢測功能會發出遙測資料；任意的 `OPENAI_MONITOR_ENABLED` 設定並不會啟用 AI 指標。請檢閱模型呼叫、延遲、失敗和 Token 使用量的追蹤資料，並避免記錄敏感的提示或回應。
 
-<strong>任務</strong>：檢視您部署的安全最佳實踐落實情況。
+### **實驗練習 4.1：安全性稽核**
+
+<strong>任務</strong>: 檢查您的部署是否符合安全性最佳做法。
 
 **檢查清單：**
-- [ ] 代碼或配置無硬編碼機密資訊
-- [ ] 使用管理識別進行服務間驗證
-- [ ] Key Vault 儲存敏感設定
-- [ ] 網路存取受到適當限制
-- [ ] 啟用監控與日誌記錄
+- [ ] 程式碼或設定中沒有寫死的機密資料
+- [ ] 使用受控識別進行服務對服務驗證
+- [ ] 使用 Key Vault 儲存敏感設定
+- [ ] 已妥善限制網絡存取
+- [ ] 已啟用監控和記錄
 
 ## 模組 5：轉換您自己的 AI 應用程式
 
-### 第 5.1 步：評估工作表
+### 步驟 5.1：評估工作表
 
-**在轉換應用前，回答以下問題：**
+<strong>轉換應用程式之前</strong>，請回答以下問題：
 
-1. **應用架構：**
-   - 您的應用使用了哪些 AI 服務？
-   - 需要哪些運算資源？
-   - 是否需要資料庫？
-   - 服務間有哪些相互依賴？
+1. **應用程式架構：**
+   - 您的應用程式使用哪些 AI 服務？
+   - 它需要哪些運算資源？
+   - 它是否需要資料庫？
+   - 各服務之間有哪些相依性？
 
-2. **安全需求：**
-   - 您的應用處理哪些敏感資料？
-   - 有哪些合規需求？
-   - 是否需要私人網路？
+2. **安全性要求：**
+   - 您的應用程式會處理哪些敏感資料？
+   - 您有哪些合規要求？
+   - 您是否需要私人網絡？
 
-3. **擴展需求：**
-   - 預期的負載是多少？
-   - 需要自動擴展嗎？
-   - 有區域限制需求嗎？
+3. **擴縮要求：**
+   - 您預期的負載是多少？
+   - 您是否需要自動擴縮？
+   - 是否有區域要求？
 
-### 第 5.2 步：建立您的 AZD 範本
+### 步驟 5.2：建立您的 AZD 範本
 
-**依照此模式轉換您的應用：**
+**按照以下模式轉換您的應用程式：**
+
+**僅提供基架：** 本節不包含 API/Web 應用程式原始碼、主機基礎結構、模型部署、識別/RBAC，或已完成的 `main.parameters.json`。資源組範圍的 Bicep 示範了模組組合；一般的 AZD 訂用帳戶範圍進入點必須建立資源組，並在該範圍呼叫它。複製這些片段後，請勿預期 `azd up` 會部署完整應用程式。如需可執行的基礎版本，請繼續使用模組 1 的 RAG 範本。
 
 1. **建立基本結構：**
 ```bash
 mkdir my-ai-app-azd
 cd my-ai-app-azd
 
-# 初始化 AZD 模板
-azd init --template minimal
+# Initialize AZD template
+azd init --template minimal .
 ```
 
 2. **建立 azure.yaml：**
@@ -411,7 +407,7 @@ hooks:
     run: echo "Preparing AI models..."
 ```
 
-3. **建立基礎架構範本：**
+3. **建立基礎結構範本：**
 
 **infra/main.bicep** - 主要範本：
 ```bicep
@@ -448,6 +444,7 @@ resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
   properties: {
     customSubDomainName: name
+    disableLocalAuth: true
   }
 }
 
@@ -455,58 +452,60 @@ output endpoint string = openAIAccount.properties.endpoint
 output name string = openAIAccount.name
 ```
 
-### **實驗練習 5.1：範本建立挑戰**
+### **實驗練習 5.1：建立範本挑戰**
 
-<strong>挑戰</strong>：為文件處理 AI 應用建立 AZD 範本。
+<strong>挑戰</strong>: 為文件處理 AI 應用程式建立 AZD 範本。
 
-**需求：**
-- Microsoft Foundry Models 用於內容分析
-- 文件智能服務做 OCR
-- 用於上傳文件的儲存帳戶
-- 用於處理邏輯的函數應用
-- 用戶介面的 Web 應用
+**要求：**
+- 用於內容分析的 Microsoft Foundry Models
+- 用於 OCR 的 Document Intelligence
+- 用於上載文件的儲存體帳戶
+- 用於處理邏輯的 Function App
+- 用於使用者介面的 Web 應用程式
 
-**加分項目：**
+**額外加分：**
 - 加入適當的錯誤處理
 - 包含成本估算
-- 設置監控儀表板
+- 設定監控儀表板
 
-## 模組 6：常見問題排解
+## 模組 6：疑難排解常見問題
 
 ### 常見部署問題
 
-#### 問題 1：OpenAI 服務配額超過
-**症狀：** 部署因配額錯誤失敗
+#### 問題 1：OpenAI 服務配額超出
+**徵狀：** 部署因配額錯誤而失敗
 **解決方案：**
 ```bash
-# 檢查當前配額
+# Check current quotas
 az cognitiveservices usage list --location eastus
 
-# 請求配額增加或嘗試其他地區
+# Request quota increase, OR try a new disposable environment in another region.
+# Azure resources cannot be relocated merely by changing AZURE_LOCATION.
+azd env new myai-quota-test
 azd env set AZURE_LOCATION westus2
 azd up
 ```
 
-#### 問題 2：模型在地區不可用
-**症狀：** AI 回應失敗或模型部署錯誤
+#### 問題 2：模型在區域中不可用
+**徵狀：** AI 回應失敗或模型部署發生錯誤
 **解決方案：**
 ```bash
-# 按區域檢查模型可用性
+# Check model availability by region
 az cognitiveservices model list --location eastus
 
-# 更新為可用的模型
-azd env set AZURE_OPENAI_MODEL gpt-4.1-mini
-azd deploy
+# Update to available model
+azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1-mini
+azd up
 ```
 
-#### 問題 3：權限不足
-**症狀：** 呼叫 AI 服務時出現 403 禁止錯誤
+#### 問題 3：權限問題
+**徵狀：** 呼叫 AI 服務時出現 403 Forbidden 錯誤
 **解決方案：**
 ```bash
-# 檢查角色分配
+# Check role assignments
 az role assignment list --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 
-# 新增缺失的角色
+# Add missing roles
 az role assignment create \
   --assignee YOUR_PRINCIPAL_ID \
   --role "Cognitive Services OpenAI User" \
@@ -515,169 +514,178 @@ az role assignment create \
 
 ### 效能問題
 
-#### 問題 4：AI 回應遲緩
+#### 問題 4：AI 回應緩慢
 **調查步驟：**
-1. 檢查 Application Insights 的效能指標
-2. 查看 Azure 入口網站的 OpenAI 服務指標
-3. 驗證網路連線和延遲
+1. 在 Application Insights 中檢查效能指標
+2. 在 Azure 入口網站中檢閱 OpenAI 服務指標
+3. 確認網絡連線和延遲
 
 **解決方案：**
 - 為常見查詢實作快取
-- 使用適合的 OpenAI 模型
-- 為高流量場景考慮讀取副本
+- 為您的使用案例使用合適的 OpenAI 模型
+- 只有在檢查模型 RPM/TPM 限制後，才擴展應用程式複本；Azure OpenAI 部署不提供通用的資料庫式「唯讀複本」設定
 
-### **實驗練習 6.1：除錯挑戰**
+### **實驗練習 6.1：偵錯挑戰**
 
-<strong>場景</strong>：部署成功，但應用返回 500 錯誤。
+<strong>情境</strong>: 部署成功，但應用程式傳回 500 錯誤。
 
-**除錯任務：**
-1. 檢查應用程式日誌
-2. 驗證服務連線
-3. 測試認證
-4. 檢閱配置
+**偵錯任務：**
+1. 檢查應用程式記錄
+2. 確認服務連線能力
+3. 測試驗證
+4. 檢閱設定
 
-**可用工具：**
-- 使用 `azd show` 查看部署概要
-- Azure 入口網站檢視詳細服務日誌
-- Application Insights 監控應用性能
+**使用的工具：**
+- `azd show` 用於部署概覽
+- Azure 入口網站，用於查看詳細服務記錄
+- Application Insights，用於應用程式遙測
 
-## 模組 7：監控與優化
+## 模組 7：監視與最佳化
 
-### 第 7.1 步：設置全面監控
+### 步驟 7.1：設定全面監視
 
 1. **建立自訂儀表板：**
 
-於 Azure 入口網站建立含有以下內容的儀表板：
-- OpenAI 請求數量與延遲
-- 應用錯誤率
+前往 Azure 入口網站並建立儀表板，包含：
+- OpenAI 要求數量和延遲時間
+- 應用程式錯誤率
 - 資源使用率
 - 成本追蹤
 
-2. **設置警示：**
+2. **設定警示：**
 ```bash
-# 高錯誤率警報
+# Failed-request count on the Application Insights component (not a percentage)
 az monitor metrics alert create \
-  --name "AI-App-High-Error-Rate" \
+  --name "AI-App-Failed-Requests" \
   --resource-group YOUR_RG \
-  --target-resource-id YOUR_APP_ID \
-  --condition "avg Http5xx greater than 10" \
-  --description "Alert when error rate is high"
+  --scopes YOUR_APPLICATION_INSIGHTS_RESOURCE_ID \
+  --condition "count requests/failed > 10" \
+  --window-size 5m \
+  --evaluation-frequency 1m \
+  --description "More than 10 failed requests in five minutes"
 ```
 
-### 第 7.2 步：成本優化
+確認元件會發出要求遙測資料，並在需要通知時新增動作群組。此指標是計數，而非失敗百分比；若要設定速率警示，則需要適當的查詢和分母。
 
-1. **分析當前成本：**
+### 步驟 7.2：成本最佳化
+
+1. **分析目前成本：**
 ```bash
-# 使用 Azure CLI 獲取成本數據
-az consumption usage list --start-date 2024-01-01 --end-date 2024-01-31
+# Set a recent reporting window supported by your billing account.
+az consumption usage list --start-date YYYY-MM-DD --end-date YYYY-MM-DD
 ```
 
-2. **執行成本控管：**
-- 設置預算警示
-- 使用自動擴縮策略
-- 實作請求快取
-- 監控 OpenAI 令牌使用狀況
+請替換日期預留位置。消耗量 API 的支援情況因計費協議而異；如果無法取得使用量詳細資料，請在入口網站中使用 Cost Management。成本資料會延遲，並非即時測試依據。
 
-### **實驗練習 7.1：效能優化**
+2. **實施成本控制：**
+- 設定預算警示
+- 使用自動調整規模原則
+- 實施要求快取
+- 監視 OpenAI 的權杖使用量
 
-<strong>任務</strong>：優化 AI 應用的效能與成本。
+### **實驗 7.1：效能最佳化**
 
-**需改善的指標：**
-- 將平均回應時間降低 20%
-- 將月度成本降低 15%
-- 維持 99.9% 正常運作時間
+<strong>任務</strong>：同時針對效能和成本最佳化 AI 應用程式。
 
-**可嘗試策略：**
+**要改善的指標：**
+- 將平均回應時間縮短 20%
+- 將每月成本降低 15%
+- 定義 99.9% 可用性的 SLO 和測量時段（短時間的實驗無法證明每月正常運作時間）
+
+**可嘗試的策略：**
 - 實施回應快取
-- 優化提示詞以提升令牌效率
-- 使用適當的運算 SKU
-- 設定合適的自動擴縮
+- 最佳化提示詞以有效使用權杖
+- 使用合適的運算 SKU
+- 設定適當的自動調整規模
 
-## 終極挑戰：端到端實作
+## 最終挑戰：端對端實作
 
-### 挑戰場景
+### 挑戰情境
 
-您的任務是建立一個生產級的 AI 客戶服務聊天機器人，需符合以下需求：
+這是一項<strong>可選的架構／設計挑戰</strong>，並非提供的可執行實驗或正式環境認證。請提出一個由 AI 支援的客戶服務聊天機械人方案，並記錄哪些要求仍需進一步實作和提供證據：
 
-**功能性需求：**
-- 提供客戶互動的網頁介面
-- 整合 Microsoft Foundry Models 以提供回應
-- 使用 Azure AI Search 提供文件搜尋能力
-- 整合現有客戶資料庫
-- 支援多語言
+**功能要求：**
+- 用於客戶互動的網頁介面
+- 整合 Microsoft Foundry Models 以產生回應
+- 使用 Azure AI Search 的文件搜尋功能
+- 與現有客戶資料庫整合
+- 支援多種語言
 
-**非功能性需求：**
-- 支持 1000 名同時使用者
-- 保證 99.9% 正常運作服務水準協議（SLA）
-- 符合 SOC 2 合規要求
-- 成本低於每月 500 美元
-- 部署至多個環境（開發、測試、生產）
+**非功能要求：**
+- 支援 1000 名並行使用者
+- 99.9% 正常運作時間 SLA
+- 符合 SOC 2
+- 每月成本低於 $500
+- 部署至多個環境（開發、預備、正式環境）
+
+這些是假設的持份者限制，並非可以同時保證達成的結果。估算成本前，請先定義要求速率、提示詞／輸出大小和工作階段持續時間；1,000 名並行使用者並未界定工作負載，也無法證明 $500 的預算可行。SOC 2 是組織層面的稽核結果，並非啟用 AZD 範本即可達成。請指出取捨，並以證據說明不可行的限制。
 
 ### 實作步驟
 
 1. <strong>設計架構</strong>
 2. **建立 AZD 範本**
 3. <strong>實施安全措施</strong>
-4. <strong>設置監控與警示</strong>
-5. <strong>建立部署管線</strong>
-6. <strong>撰寫解決方案文件</strong>
+4. <strong>設定監視和警示</strong>
+5. <strong>建立部署管道</strong>
+6. <strong>記錄解決方案</strong>
 
-### 評估標準
+### 評估準則
 
-- ✅ <strong>功能性</strong>：是否滿足所有需求？
-- ✅ <strong>安全性</strong>：是否落實最佳安全實踐？
-- ✅ <strong>擴展性</strong>：是否能負擔預期負載？
-- ✅ <strong>可維護性</strong>：代碼與基礎架構是否組織良好？
-- ✅ <strong>成本</strong>：是否控制在預算內？
+- ✅ <strong>功能</strong>：是否已展示已實作的功能，並明確指出尚未解決的問題？
+- ✅ <strong>安全性</strong>：是否已實施最佳做法？
+- ✅ <strong>延展性</strong>：能否應付負載？
+- ✅ <strong>可維護性</strong>：程式碼和基礎結構是否整理妥當？
+- ✅ <strong>成本</strong>：是否符合預算？
 
-## 額外資源
+## 其他資源
 
-### 微軟官方文件
+### Microsoft 文件
 - [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
 - [Microsoft Foundry Models 服務文件](https://learn.microsoft.com/azure/cognitive-services/openai/)
 - [Microsoft Foundry 文件](https://learn.microsoft.com/azure/ai-studio/)
 
 ### 範本範例
-- [Microsoft Foundry Models 聊天應用](https://github.com/Azure-Samples/azure-search-openai-demo)
-- [OpenAI 聊天應用快速入門](https://github.com/Azure-Samples/openai-chat-app-quickstart)
-
-- [Contoso Chat](https://github.com/Azure-Samples/contoso-chat)
+- [Microsoft Foundry Models 聊天應用程式](https://github.com/Azure-Samples/azure-search-openai-demo)
+- [OpenAI 聊天應用程式快速入門](https://github.com/Azure-Samples/openai-chat-app-quickstart)
+- [Contoso 聊天](https://github.com/Azure-Samples/contoso-chat)
 
 ### 社群資源
 - [Microsoft Foundry Discord](https://discord.gg/microsoft-azure)
 - [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Awesome AZD Templates](https://azure.github.io/awesome-azd/)
+- [優質 AZD 範本](https://azure.github.io/awesome-azd/)
 
-## 🎓 完成證書
+## 🎓 完成檢查點
 
-恭喜！你已完成 AI 工作坊實驗。你現在應該能夠：
+恭喜！你已完成 AI 工作坊實驗。現在你應該能夠：
 
-- ✅ 將現有 AI 應用轉換成 AZD 模板
-- ✅ 部署生產就緒的 AI 應用程式
-- ✅ 實施 AI 工作負載的安全最佳實踐
-- ✅ 監控並優化 AI 應用效能
+- ✅ 說明如何將現有 AI 應用程式調整為 AZD 範本
+- ✅ 部署和測試 AI 參考應用程式
+- ✅ 為 AI 工作負載實施安全最佳做法
+- ✅ 監視和最佳化 AI 應用程式效能
 - ✅ 疑難排解常見部署問題
 
-### 下一步
-1. 將這些模式應用於你的 AI 專案
-2. 將模板回饋給社群
-3. 加入 Microsoft Foundry Discord 獲取持續支持
-4. 探索進階主題，如多區域部署
+**清理：** 執行 `azd env list`，選取在此實驗中建立的每個臨時環境（`myai-workshop`，以及如有部署則包括 `myai-production`/`myai-quota-test`），並在每個環境中執行 `azd down`。請檢閱刪除計劃；僅刪除環境的本機設定並不會刪除 Azure 資源。除非你了解不可逆的已軟刪除資源移除操作，否則請避免使用 `--purge`。
+
+### 後續步驟
+1. 將這些模式套用至你自己的 AI 專案
+2. 將範本回饋給社群
+3. 加入 Microsoft Foundry Discord，以持續獲得支援
+4. 探索多區域部署等進階主題
 
 ---
 
-<strong>工作坊回饋</strong>：請在 [Microsoft Foundry Discord #Azure 頻道](https://discord.gg/microsoft-azure) 分享你的體驗，幫助我們改進此工作坊。
+<strong>工作坊意見</strong>：請在 [Microsoft Foundry Discord #Azure 頻道](https://discord.gg/microsoft-azure)分享你的體驗，協助我們改善此工作坊。
 
 ---
 
-**章節導航：**
-- **📚 課程首頁**： [AZD For Beginners](../../README.md)
-- **📖 目前章節**： 第二章 - AI 優先開發
-- **⬅️ 上一章**： [AI 模型部署](ai-model-deployment.md)
-- **➡️ 下一章**： [生產 AI 最佳實務](production-ai-practices.md)
-- **🚀 下一章節**： [第三章：設定](../chapter-03-configuration/configuration.md)
+**章節導覽：**
+- **📚 課程首頁**：[AZD 初學者指南](../../README.md)
+- **📖 目前章節**：第 2 章 - AI 優先開發
+- **⬅️ 上一章**：[AI 模型部署](ai-model-deployment.md)
+- **➡️ 下一章**：[正式環境 AI 最佳做法](../chapter-08-production/production-ai-practices.md)
+- **🚀 下一章**：[第 3 章：設定](../chapter-03-configuration/configuration.md)
 
-**需要幫助？** 加入我們的社群，獲取關於 AZD 與 AI 部署的支援與討論。
+**需要協助？** 加入我們的社群，獲取支援並討論 AZD 和 AI 部署。
 
 ---
 

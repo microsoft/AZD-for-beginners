@@ -1,6 +1,7 @@
 # 4. 配置模板
 
-!!! tip "在本模塊結束時，您將能夠"
+> [!TIP]
+> **完成本模組後，你將能夠：**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. 實驗：啟用可選的搜尋與追蹤
 
-!!! warning "這些設定可能會新增會產生費用的資源"
+> [!WARNING]
+> <strong>這些設定可能會新增需收費的資源</strong>
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

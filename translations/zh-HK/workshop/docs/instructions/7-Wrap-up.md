@@ -1,6 +1,7 @@
-# 7. 總結與後續步驟
+# 7. 總結及後續步驟
 
-!!! tip "主要重點摘要"
+> [!TIP]
+> <strong>主要重點如下</strong>
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,98 +10,98 @@
 
 ---
 
-## 1. 你所達成的事項
+## 1. 你已完成的事項
 
-恭喜你！在這次工作坊中，你已成功：
+恭喜！在本工作坊中，你已成功：
 
-| 模組 | 達成內容 |
+| 模組 | 成就 |
 |:---|:---|
-| **模組 1** | 探索 Azure Developer CLI 並選擇 AI 模板 |
-| **模組 2** | 部署並驗證完整的 AI 代理方案 |
-| **模組 3** | 解構模板以理解其架構 |
-| **模組 4** | 探索 `azure.yaml` 配置與生命週期鉤子 |
-| **模組 5** | 根據自己的場景自訂模板 |
-| **模組 6** | 安全拆除基礎設施並管理資源 |
+| **模組 1** | 認識 Azure Developer CLI 並選取 AI 範本 |
+| **模組 2** | 部署並驗證完整的 AI 代理程式解決方案 |
+| **模組 3** | 解構範本以了解其架構 |
+| **模組 4** | 探索 `azure.yaml` 設定和生命週期掛鉤 |
+| **模組 5** | 為你自己的情境自訂範本 |
+| **模組 6** | 安全地拆除基礎結構並管理資源 |
 
 ---
 
-## 2. 掌握的關鍵概念
+## 2. 已掌握的核心概念
 
 ### Azure Developer CLI (azd)
-- `azd init` - 從模板初始化專案
-- `azd up` - 一鍵佈署與部署
+- `azd init` - 從範本初始化專案
+- `azd up` - 使用一個命令佈建和部署
 - `azd env` - 管理環境變數
-- `azd down` - 安全清理資源
+- `azd down` - 安全地清理資源
 
-### AZD 模板結構
-- `azure.yaml` - 配置與部署鉤子
-- `infra/` - Bicep 基礎設施即程式碼
-- `src/` - 應用程式原始碼
-- `scripts/` - 自動化與安裝腳本
+### AZD 範本結構
+- `azure.yaml` - 設定和部署掛鉤
+- `infra/` - Bicep 基礎結構即程式碼
+- `src/` - 應用程式原始程式碼
+- `scripts/` - 自動化和設定指令碼
 
 ### Microsoft Foundry 功能
-- AI 代理服務用於智慧助理
-- 檔案搜尋與 Azure AI Search 用於知識檢索
-- 內建追蹤、監控與評估
-- 紅隊測試用於 AI 安全驗證
+- AI Agent Service 可建立智能助理
+- File Search 和 Azure AI Search 可擷取知識
+- 內置追蹤、監控和評估功能
+- 紅隊測試可驗證 AI 安全性
 
 ---
 
-## 3. 繼續你的學習之旅
+## 3. 繼續你的學習旅程
 
-### 建議的下一步
+### 建議的後續步驟
 
 | 路徑 | 資源 | 時間 |
 |:---|:---|:---|
-| <strong>完成課程</strong> | [AZD 初學者課程](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | 自主學習 |
-| <strong>嘗試其他模板</strong> | [Microsoft Foundry 模板](https://ai.azure.com/templates) | 1-2 小時 |
-| <strong>深入探索</strong> | [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | 持續進行 |
+| <strong>完成課程</strong> | [AZD 初學者課程](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | 自訂進度 |
+| <strong>試用其他範本</strong> | [Microsoft Foundry 範本](https://ai.azure.com/templates) | 1-2 小時 |
+| <strong>深入了解</strong> | [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | 持續進行 |
 | <strong>社群</strong> | [Azure Discord](https://aka.ms/foundry/discord) | 立即加入！ |
 
-### 建議接下來嘗試的模板
+### 建議接下來試用的範本
 
-1. **[開始使用 AI 聊天](https://github.com/Azure-Samples/get-started-with-ai-chat)** - 使用您的資料進行基礎聊天
-2. **[Azure Search OpenAI 演示](https://github.com/Azure-Samples/azure-search-openai-demo)** - 進階 RAG 模式
-3. **[Contoso 聊天](https://github.com/Azure-Samples/contoso-chat)** - 企業零售場景
+1. **[開始使用 AI 聊天](https://github.com/Azure-Samples/get-started-with-ai-chat)** - 使用你的資料進行基本聊天
+2. **[Azure Search OpenAI 示範](https://github.com/Azure-Samples/azure-search-openai-demo)** - 進階 RAG 模式
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - 企業零售情境
 
 ---
 
 ## 4. 工作坊挑戰
 
-準備好考驗你的技能了嗎？嘗試以下挑戰：
+準備好測試你的技能了嗎？試試以下挑戰：
 
-| 挑戰 | 描述 | 難度 |
+| 挑戰 | 說明 | 難度 |
 |:---|:---|:---|
-| **1. 多代理場景** | 部署並自訂適用於不同產業（如醫療、金融） | ⭐⭐ |
-| **2. 自訂知識庫** | 新增自己的資料檔案並建立自訂搜尋索引 | ⭐⭐⭐ |
-| **3. 正式佈署** | 使用 `azd pipeline config` 設定 GitHub Actions 的 CI/CD | ⭐⭐⭐⭐ |
+| **1. 多代理程式情境** | 為其他行業部署並自訂（例如醫療保健、金融） | ⭐⭐ |
+| **2. 自訂知識庫** | 新增你自己的資料檔案並建立自訂搜尋索引 | ⭐⭐⭐ |
+| **3. 正式環境部署** | 使用 `azd pipeline config` 設定 GitHub Actions CI/CD | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. 分享你的回饋
+## 5. 分享你的意見
 
-你的回饋將幫助我們改進此工作坊！
+你的意見有助我們改進這個工作坊！
 
-- **GitHub 問題**: [發表回饋](https://github.com/microsoft/azd-for-beginners/issues) - 標註 `Workshop`
-- **Discord**：加入 [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - 發佈於 `#get-help`
-- <strong>貢獻</strong>：透過提交拉取請求幫助改進工作坊！
+- **GitHub Issues**: [發佈意見](https://github.com/microsoft/azd-for-beginners/issues) - 加上 `Workshop` 標籤
+- **Discord**: 加入 [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - 在 `#get-help` 發佈
+- <strong>貢獻</strong>: 提交提取要求，協助改進工作坊！
 
 ---
 
-## 感謝你！🎉
+## 多謝！🎉
 
-感謝你完成 AZD for AI Developers 工作坊。我們希望這次經驗能讓你獲得打造和部署 Azure AI 應用程式的技能和信心。
+感謝你完成 AZD for AI Developers 工作坊。我們希望這次體驗讓你具備在 Azure 上建置和部署 AI 應用程式所需的技能和信心。
 
-**持續構建，持續學習，歡迎加入 Azure AI 開發者社群！**
+**繼續建置、繼續學習，歡迎加入 Azure AI 開發人員社群！**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 課程首頁** | [AZD 新手指南](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📚 課程首頁** | [AZD 初學者課程](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
 | **📖 文件** | [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
 | **🛠️ AI 範本** | [Microsoft Foundry 範本](https://ai.azure.com/templates) |
-| **💬 社區** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **💬 社群** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---
 

@@ -1,44 +1,80 @@
-# 變更記錄 - AZD 初學者指南
+# 變更紀錄 - AZD 初學者指南
 
-## 介紹
+## 簡介
 
-本變更記錄記錄 AZD For Beginners 儲存庫的所有重大變更、更新和改進。我們遵循語義版本控制原則並維護此日誌，以幫助用戶了解版本間的變化。
+本變更紀錄記錄 AZD 初學者指南儲存庫中所有重要變更、更新與改進。我們遵循語意化版本原則，並維護此紀錄，協助使用者瞭解各版本之間的變更。
 
 ## 學習目標
 
-通過查看此變更記錄，您將能夠：
-- 保持對新功能和內容新增的了解
-- 理解現有文件的改進
-- 跟踪 bug 修正和更正，確保準確性
-- 隨著時間推移，追蹤學習材料的演變
+檢視此變更紀錄後，您將能夠：
+- 掌握新功能與新增內容
+- 瞭解現有文件的改進之處
+- 追蹤錯誤修正與更正，確保內容準確
+- 瞭解學習教材隨時間的演進
 
 ## 學習成果
 
-查看變更記錄條目後，您將能夠：
-- 識別可用的新內容和學習資源
-- 瞭解哪些章節已被更新或改進
-- 根據最新材料規劃您的學習路徑
-- 提出反饋和改進建議
+檢視變更紀錄項目後，您將能夠：
+- 找出可供學習的新內容與資源
+- 瞭解哪些章節已更新或改進
+- 根據最新教材規劃學習路徑
+- 提供意見回饋與建議，協助未來改進
 
-## 版本歷史
+## 版本記錄
+
+### [v3.25.0] - 2026-11-09
+
+#### Microsoft Foundry 擴充功能 1.0 現已正式推出
+
+此 `microsoft.foundry` 1.0 套件已 <strong>正式推出並全面供應</strong>, 如 [2026 年 11 月 5 日](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)所宣布。課程現在教授已正式推出的 GA 工作流程，而非即將推出的版本。開始使用 AZD **1.37.0 或更新版本** 和 `azd ext install microsoft.foundry`.
+
+#### 本次課程更新內容
+- 英文版指南將 GA 套件列為預設安裝路徑，並說明其七個可獨立設定版本的核心擴充功能。
+- 一個 [代管代理程式操作指南](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) 涵蓋上游 Python Agent Framework Responses API 範例、最新版 uv、Python 3.13 以上版本、新的/現有專案選取、模型重複使用，以及審查 `azure.yaml`.
+- 本機到雲端的工作流程涵蓋 Agent Inspector 測試、由 Azure 支援的模型呼叫成本、遠端程式碼建置、已部署的呼叫、雲端追蹤、部署預覽、記錄檔與診斷。
+- 另有獨立的評估指南，說明如何產生與檢視資料集/評分規準、設定具名評估、註冊資產，以及檢查結果。較舊的評估/最佳化指示僅供遷移歷程參考，並非目前版本基準。
+- Foundry CI/CD 指南涵蓋執行器擴充功能安裝、已驗證的部署、評估資產/存取權，以及明確的品質閘門。
+- 清除指南會區分新建與重複使用的 Foundry 專案。工作坊連結至獨立的 GA 練習，不會取代該練習專屬的測試。
+- 課程導覽、學習目標、設定必要條件、速查表、常見問題集與學習指南皆反映 GA 工作流程。產生的翻譯不會手動編輯。
+
+#### 審查範圍
+- 內容依據 GA 公告、連結的 Microsoft Learn 指南與上游範例設定。未執行即時 Azure 佈建、部署、模型呼叫或評估。
+- 套件 GA 不代表每項選用功能、獨立擴充功能或 SDK 都已 GA，也不代表範例已通過正式環境使用認證。
+
+### [v3.24.0]- 2026-11-04
+
+#### 修正
+- 修復英文課程導覽、已移動頁面的路徑、缺少的錨點及過時的外部參照，包括第 2 章中指向正式環境 AI 指南的連結。
+- 依據已發布的 AZD 1.37.2、agents 1.0.0-beta.23 與 evaluations 1.0.0-beta.2，檢查目前指南。記錄獨立的 `azd ai eval` 工作流程與最佳化設定遷移。
+- 更正 CLI 不支援的旗標、驗證界線、明文環境變數/機密資訊指南、基礎結構更新、模型設定與可能造成破壞的復原範例。
+- 依據目前的 AI Agents 範例更新工作坊內容，包括實際使用的 hooks、設定輸入、評估測試、紅隊測試入口與可觀測性。
+- 更正範例實作說明，並修復相關的應用程式/基礎結構/設定問題。明確區分 Retail 架構教材與完整可運作的應用程式。
+- 恢復 CodeQL 語言矩陣、為開發容器選用支援的 Node.js 24，並使設定驗證工具在版本指令失敗時回報錯誤。
+
+#### 新增
+- 僅限英文的離線連結/錨點檢查工具、迴歸測試，以及會以嚴格模式建置工作坊的文件工作流程。排除產生的翻譯與翻譯後的圖片。
+
+#### 驗證範圍
+- 原始碼、語法、設定、本機行為與網路連結檢查，無法證明 Azure 即時部署能力、配額、RBAC、區域模型供應情況、計費、安全性合規或正式環境就緒程度。
+- 以下較早的項目僅為歷史紀錄，並非目前的指令或版本指示。
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 更新：版本貨幣性更新
-**本版本根據 `azd` `1.27.1`（2026 年 7 月，最新穩定版本）及目前的預覽版 AI 代理擴充套件 `azure.ai.agents` `1.0.0-beta.5` 重新驗證課程，將所有「驗證通過」標籤更新至 1.26.0、1.27.0 和 1.27.1 版本之後的最新狀態。**
+#### AZD 1.27.1 更新：版本時效性更新
+**此版本重新依據 `azd` `1.27.1` (2026 年 7 月的最新穩定版本) 以及目前的預覽版 AI agent 擴充功能 `azure.ai.agents` `1.0.0-beta.5`驗證課程，並在 1.26.0、1.27.0 與 1.27.1 版本推出後，更新所有「已依據……驗證」標示.**
 
 #### 變更
-- **✅ 驗證基準更新**，由 `azd 1.25.6`（2026 年 6 月）升級至 `azd 1.27.1`（2026 年 7 月），範圍涵蓋根目錄 README、所有章節 README、第 1 章開發容器課程（含固定版號範例）、第 4 章自訂範本課程、第 5 章多代理課程及工作坊文件
-- **🤖 第 2 章基準更新**，由 `azd 1.23.12`（2026 年 3 月）升級至 `azd 1.27.1`，覆蓋 `agents.md`、`ai-model-deployment.md`、`ai-workshop-lab.md` 與 `microsoft-foundry-integration.md`，並將驗證注釋日期更新為 2026-07-13
-- **🧩 AI 代理擴充套件升級**，由 `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` 更新為目前的 `1.0.0-beta.5` 版本，適用於第 2 章 README 和 `agents.md`
-- **🧪 工作坊驗證範例**（`azd version` 輸出）更新至 `1.27.1`
+- **✅ 更新驗證基準** 從 `azd 1.25.6` (2026 年 6 月) 至 `azd 1.27.1` (2026 年 7 月) 涵蓋根目錄 README、所有章節 README、第 1 章開發容器課程 (包括固定版本範例)、第 4 章自訂範本課程、第 5 章多代理程式課程與工作坊文件
+- **🤖 更新第 2 章基準** 從 `azd 1.23.12` (2026 年 3 月) 至 `azd 1.27.1` 涵蓋 `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`，並 `microsoft-foundry-integration.md`將驗證備註日期更新為 2026-07-13
+- **🧩 升級 AI agent 擴充功能** 從 `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` 至目前的 `1.0.0-beta.5` 版本，更新第 2 章 README 與 `agents.md`
+- **🧪 工作坊驗證範例的** (`azd version` 輸出) 更新為 `1.27.1`
 
-#### 相關 azd 版本說明（1.26.0 → 1.27.1）
-- **1.26.0（2026-06-24）：** 支援 Azure Functions Flex Consumption 的 Go 語言、每租戶訂閱篩選的 `azd config sub-filter`、自包含擴充套件包 (`azd x pack --bundle`) 以及 `azd tool install azure-skills`
-- **1.27.0（2026-06-30）：** 可直接在 `azure.yaml` 中建模 Azure AI Foundry 專案/代理（無需 Bicep 或 Terraform 初始化）、App Service 容器部署支援（`host: appservice` + `language: docker`）、`azd extension` 命令支援直接 `-s/--source`參數，及 `azd tool uninstall`
-- **1.27.1（2026-07-09）：** `azd extension install` 新增 `--no-dependencies` 標誌、預設排除已棄用的模型於目錄/配額提示中，以及多項錯誤修正
+#### azd 相關版本備註 (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** 支援 Azure Functions 的 Flex Consumption 方案、依租用戶篩選訂用帳戶， `azd config sub-filter` 自含式擴充功能套件 (`azd x pack --bundle`)，以及 `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** 直接在/中建立 Model Azure AI Foundry 專案 `azure.yaml` (不使用 Bicep/不使用 Terraform 的 init)、App Service 的容器部署支援 (`host: appservice` + `language: docker`)、直接 `-s/--source` 用於 `azd extension` 命令，以及 `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` 用於 `azd extension install`從目錄中排除已棄用的模型/預設配額提示，以及多項錯誤修正
 
-#### 更新檔案
+#### 已更新的檔案
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -62,48 +98,48 @@
 
 ### [v3.22.0] - 2026-06-16
 
-#### 初學者填補空白＃2：範本撰寫、開發容器、Pulumi、Azure DevOps、服務主體等功能
-**本版本填補了 azd 覆蓋分析顯示的剩餘中階知識空白：如何撰寫和發佈自己的範本、可重現的開發容器/Codespaces 環境、Pulumi 基礎設施提供者、Azure DevOps CI/CD 演練、服務主體驗證、主機選擇指引（AKS/Spring Apps）、`azd restore` / `azd package` 解釋、hook 錯誤處理，以及團隊/共享環境實踐。**
+#### 初學者內容補強 #2：範本撰寫、開發容器、Pulumi、Azure DevOps、服務主體等
+**此版本補足 azd-coverage 分析所發現的剩餘中階內容缺口：如何撰寫並發佈自己的範本、可重現的開發容器/Codespaces 環境、Pulumi 基礎結構提供者、Azure DevOps CI/CD 操作指南、服務主體驗證、主機選擇指南 (AKS/Spring Apps), `azd restore`/`azd package` 說明、hook 錯誤處理，以及團隊/共用環境的實務做法.**
 
 #### 新增
-- **🧱 新增第 4 章課程** `docs/chapter-04-infrastructure/custom-templates.md` — 撰寫自有 azd 範本的必要結構 (`azure.yaml`、`infra/`、`src/`)、`metadata.template` 欄位、利用 `uniqueString()` 資源標記與 `azd-env-name` 標籤參數化基礎設施、本地使用 `azd init --template <local-path>` 測試、發佈至 GitHub 與提交至 Awesome AZD 畫廊
-- **📦 新增第 1 章課程** `docs/chapter-01-foundation/dev-containers.md` — 利用 Dev Containers 和 GitHub Codespaces 重現 azd 環境：使用官方 `ghcr.io/azure/azure-dev/azd` 功能的最簡化 `.devcontainer/devcontainer.json`、語言專用功能、容器主機的 `docker-in-docker`，以及遠端登入的 `azd auth login --use-device-code`
-- **🧩 Pulumi 與 azd** 小節加入 `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`、Pulumi 資料夾結構、堆疊映射至 azd 環境、必需的輸出/標籤，以及相同的 `azd up` / `azd down` 工作流程
-- **🎯 主機選擇指引** 加入 `docs/chapter-04-infrastructure/provisioning.md` — 針對初學者友好的 `appservice`、`staticwebapp`、`function`、`containerapp`、`aks`、`springapp` 比較，以及何時選擇 AKS 或 Azure Spring Apps 的指導
-- **🛠️ Azure DevOps CI/CD 演練** 加入 `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`、工作負載識別聯邦(OIDC)服務連線、產生的 `azure-dev.yml` 及變數組設定
-- **🔑 服務主體（模式 4）** 新增至 `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`、使用客戶端密鑰與聯邦/OIDC 資格的非交互式 `azd auth login`、何時使用及安全存儲資格
-- **🪝 Hook 錯誤處理** 新增於 `docs/chapter-04-infrastructure/deployment-guide.md` 子節 — 退出碼及 `set -e`、`continueOnError`、使用 `azd hooks run` 隔離測試 hook、作業系統專屬 shell 及 `--debug`
-- **👥 團隊 / 共享環境** 新增於 `docs/chapter-03-configuration/configuration.md` — `.azure/` 目錄內容、gitignore 規則、每開發者環境管理、`azd env list` / `select`、在 CI/CD 中提供環境值
-- **🧰 `azd restore` 與擴展 `azd package`** 於 `resources/cheat-sheet.md` 解釋 — 還原依賴、建置可部署工件而無需部署
+- **🧱 第 4 章新課程** `docs/chapter-04-infrastructure/custom-templates.md` — 撰寫自己的 azd 範本：必要結構 (`azure.yaml`, `infra/`, `src/`)、 `metadata.template` 欄位、使用 `uniqueString()` 資源權杖與 `azd-env-name` 標籤將基礎結構參數化、在本機測試 `azd init --template <local-path>`、發佈至 GitHub，並提交至 Awesome AZD 展示庫
+- **📦 第 1 章新課程** `docs/chapter-01-foundation/dev-containers.md` — 使用 Dev Containers 與 GitHub Codespaces 建立可重現的 azd 環境：最小化 `.devcontainer/devcontainer.json` 使用官方 `ghcr.io/azure/azure-dev/azd` 功能、語言專屬功能、 `docker-in-docker` 適用於容器主機的 `azd auth login --use-device-code` 遠端登入
+- **🧩 使用 azd 搭配 Pulumi** 中的章節 `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`、Pulumi 資料夾配置、對應至 azd 環境的堆疊、必要輸出/標記，以及相同的 `azd up` / `azd down` 工作流程
+- **🎯 主機選擇指南** 位於 `docs/chapter-04-infrastructure/provisioning.md` — 初學者也易於理解的比較，涵蓋 `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`，以及 `springapp`，並說明何時選擇 AKS 或 Azure Spring Apps
+- **🛠️ Azure DevOps CI/CD 操作指南** 位於 `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`、使用工作負載識別同盟的服務連線 (OIDC)、產生的 `azure-dev.yml`，以及變數群組設定
+- **🔑 服務主體 (模式 4)** 新增至 `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`、非互動式 `azd auth login` 使用用戶端密碼或同盟/OIDC 認證、使用時機與安全的認證儲存方式
+- **🪝 Hook 錯誤處理** 位於 `docs/chapter-04-infrastructure/deployment-guide.md` 的子章節，說明結束代碼與 `set -e`, `continueOnError`、使用 `azd hooks run`單獨測試 hooks、依作業系統區分的 shell，以及 `--debug`
+- **👥 團隊 / 共用環境** 位於 `docs/chapter-03-configuration/configuration.md` 中的內容 `.azure/`、應加入 gitignore 的內容、每位開發人員各自的環境、 `azd env list`/`select`，以及在 CI 中提供環境值/CD
+- **🧰 `azd restore` 和擴充 `azd package`** 中的說明 `resources/cheat-sheet.md` — 還原相依套件並建置可部署的成品，但不進行部署
 
 #### 變更
-- **🧭 第 4 章課程表更新**，加入新「撰寫自有範本」課程（課程 3）
-- **🧭 第 1 章課程表更新**，加入新「開發容器與 Codespaces」課程（課程 5）；並在 `bring-your-own-app.md` 與 `dev-containers.md` 之間設定導航頁腳連結
+- **🧭 第 4 章課程表** 已更新，納入新的「撰寫自己的範本」課程 (第 3 課)
+- **🧭 第 1 章課程表** 已更新，納入新的「開發容器與 Codespaces」課程 (第 5 課)；導覽頁尾已串接 `bring-your-own-app.md` 與 `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### 初學者填補空白：實作多代理課程、「加入現有應用程式」、Terraform 及 CI/CD 演練
-**本版本透過新增兩個實作課程（可部署多代理演練及為現有應用加上 azd）、初學者友善的 hook 介紹、Terraform 與 azd 範例章節、逐步 GitHub Actions 流程演練、預覽擴充套件解說，以及明確的部署驗證檢查表，填補完整初學者指南的最大空白。**
+#### 初學者內容補強：動手操作多代理程式課程、「使用自己的應用程式」、Terraform 與 CI/CD 操作指南
+**此版本新增兩個動手操作課程，補足完整初學者指南中的最大缺口 (包括可部署的多代理程式操作指南，以及將 azd 加入現有應用程式)，另新增初學者適用的 hooks 入門、Terraform 搭配 azd 章節、逐步操作的 GitHub Actions 管線指南、新預覽版擴充功能說明，以及明確的部署驗證檢查清單.**
 
 #### 新增
-- **🤝 新增第 5 章課程** `docs/chapter-05-multi-agent/multi-agent-basics.md` — 完全實作的兩代理演練（協調者 + 專家代理），使用真實範本 (`contoso-creative-writer`)，涵蓋何時使用多代理、`azd up` 流程、理解部署資源、跨代理追蹤、客製化及清理
-- **📦 新增第 1 章課程** `docs/chapter-01-foundation/bring-your-own-app.md` — 如何使用 `azd init` 將 azd 新增至現有專案（「在目前目錄使用程式碼」）、理解 `azure.yaml` 及 `infra/`、`azd infra generate`、主機偵測及 `azd up` 部署
-- **🌐 Terraform 與 azd** 小節新增於 `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` 配置、`.tf` 資料夾結構、必要的 `AZURE_*` 輸出及 `azd-env-name` 標籤，以及相同的 `azd up` / `azd down` 工作流程（填補只說支持 Terraform 卻只示範 Bicep 的空白）
-- **⚙️ 逐步 GitHub Actions 流程演練** 加入 `docs/chapter-08-production/production-ai-practices.md` — 從 GitHub 儲存庫到自動部署：`azd pipeline config`、OIDC 聯邦憑證（無存儲密碼）、產生的 `azure-dev.yml` 以及密鑰與變數指南
-- **🪝 初學者「初識 hooks？」介紹** 加入 `docs/chapter-04-infrastructure/deployment-guide.md` — hook 是什麼、hook 階段表、極簡第一個 hook 及使用 `azd hooks run` 手動執行 hook
-- **✅ 新增「驗證您的部署」檢查表** 至 `docs/chapter-01-foundation/first-project.md` 第 5 步驟 — 冒煙測試、健康端點檢查及明確的成功標準
-- **🧩 新預覽擴充套件說明** `azure.ai.skills` 與 `azure.ai.connections`（功能及何時使用）加入 `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 第 5 章新課程** `docs/chapter-05-multi-agent/multi-agent-basics.md` — 完整的動手操作課程，示範如何部署雙代理程式 (協調器 + 專家代理程式) 並使用實際範本 (`contoso-creative-writer`)，涵蓋何時使用多代理程式、 `azd up` 工作流程、瞭解已部署的資源、跨代理程式追蹤、自訂與清除
+- **📦 第 1 章新課程** `docs/chapter-01-foundation/bring-your-own-app.md` — 如何使用 `azd init` (「在目前目錄中使用程式碼」)將 azd 加入現有專案、瞭解 `azure.yaml` 與 `infra/`, `azd infra generate`、偵測主機，以及使用 `azd up`
+- **🌐 Terraform 搭配 azd** 章節新增至 `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` 設定、 `.tf` 資料夾配置、必要 `AZURE_*` 輸出與 `azd-env-name` 標記，以及相同的 `azd up` / `azd down` 工作流程 (補足先前宣稱支援 Terraform，卻只展示 Bicep 的內容缺口)
+- **⚙GitHub Actions 逐步操作指南** 於 `docs/chapter-08-production/production-ai-practices.md` — 從 GitHub 儲存庫到自動化部署： `azd pipeline config`、OIDC 聯合憑證 (不儲存秘密)，產生的 `azure-dev.yml`，以及秘密與變數的使用指引
+- **🪝 新手「剛接觸 hooks？」入門介紹** 於 `docs/chapter-04-infrastructure/deployment-guide.md` — 說明 hook 是什麼、列出 hook 階段表、介紹第一個最精簡的 hook，以及如何手動執行 hooks，並使用 `azd hooks run`
+- **✅ "「確認部署」檢查清單** 新增至 `docs/chapter-01-foundation/first-project.md` 第 5 步 — 冒煙測試、健康狀態端點檢查，以及明確的成功條件
+- **🧩 新 preview 擴充功能說明** `azure.ai.skills` 和 `azure.ai.connections` (它們是什麼，以及何時適合使用) 於 `docs/chapter-08-production/production-ai-practices.md`
 
 #### 變更
-- **🧭 第 5 章課程表修正**：`multi-agent-basics.md` 現為課程 1（唯一全實作課程），誠實標示課程 2 位於第 6 章，零售場景為架構藍圖，而非一鍵範本
-- **🧭 第 1 章課程表更新**，加入新「加入現有應用程式」課程（課程 4）
-- **🔗 導航頁腳更新**：`first-project.md` 現向前連結至 `bring-your-own-app.md`
+- **🧭 第 5 章課程表** 已修正： `multi-agent-basics.md` 現在是第 1 課 (唯一一堂完整的實作課程)，並如實標示第 2 課位於第 6 章，而 Retail 情境是架構藍圖，不是可用單一命令執行的範本
+- **🧭 第 1 章課程表** 現在已納入新的「自備應用程式」課程 (第 4 課)
+- **🔗 導覽頁尾** 已更新： `first-project.md` 現在會連結至 `bring-your-own-app.md`
 
-#### 修復
-- **🧱 補齊「宣稱但缺失的」Terraform 空白** — 先前課程提及 Terraform 支援卻未展示
-- **🔀 修正誤導性的第 5 章交叉連結**，消除暗示存在完整多代理實作的誤解，實際僅為架構藍圖
+#### 已修正
+- **🧱 補上「有提及但缺少內容」的 Terraform 缺口** — 課程先前提到了 Terraform 支援，卻沒有實際說明
+- **🔀 修正容易誤導的第 5 章交叉連結** 這些連結原先讓人以為已有完整的多代理程式實作，但實際上只有架構藍圖
 
-#### 更新檔案
+#### 更新的檔案
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/bring-your-own-app.md` *(新增)*
@@ -118,31 +154,30 @@
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 更新，完整代理生命週期指令與 Aspire 品牌更新
-
-**此版本針對 `azd` `1.25.6`（2026 年 6 月）和 `azure.ai.agents` `0.1.40-preview` 擴充套件重新驗證課程內容，將 AI 指引從「架構代理」擴展至完整代理生命週期（測試 → 評估 → 優化 → 檢查 → 刪除），呈現新的 `azure.ai.skills` 與 `azure.ai.connections` 預覽擴充套件，並註明「.NET Aspire」改名為「Aspire」的產品品牌更新。**
+#### AZD 1.25.6 更新、完整代理程式生命週期命令與 Aspire 品牌更名
+**此版本重新依據 `azd` `1.25.6` (2026 年 6 月) 以及 `azure.ai.agents` `0.1.40-preview` 擴充功能重新驗證課程，並將 AI 指引從「建置代理程式範本」擴展至完整的代理程式生命週期 (測試 → 評估 → 最佳化 → 檢查 → 刪除)，介紹新的 `azure.ai.skills` 和 `azure.ai.connections` preview 擴充功能，並說明產品品牌從「.NET Aspire」更名為「Aspire」.**
 
 #### 新增
-- **🔁 新手與 AI 工程師的完整代理生命週期涵蓋**，貫穿所有文件：
-  - `docs/chapter-01-foundation/azd-basics.md` — 在擴充套件與 AI 命令部分新增生命週期表（架構 → 測試 → 測量 → 改善 → 檢查 → 清理）
-  - `docs/chapter-08-production/production-ai-practices.md` — 新增「管理代理生命週期」章節，涵蓋 `azd ai agent invoke`、`endpoint show`、`eval generate`、`optimize`、`code download` 與 `delete --force`
-  - `resources/cheat-sheet.md` — 擴充 AI 代理命令，涵蓋 `invoke`、`endpoint show`、`eval generate`、`optimize`、`code download` 與 `delete --force`
-- **🧩 新增預覽擴充套件** 文件化：`azure.ai.skills`（可重用代理技能）與 `azure.ai.connections`（Foundry 連線）新增至擴充套件表及備忘單
-- **⏱️ 回應時效指引** — `azd ai agent invoke` 範例現在會顯示總延遲與首字節時間
-- **📌 版本橫幅** 出現在根目錄 README，提醒學習者使用 `azd version` 與 `azd upgrade`
+- **🔁 完整的代理程式生命週期說明** 供文件中的初學者和 AI 工程師參考：
+  - `docs/chapter-01-foundation/azd-basics.md` — 生命週期表 (建置範本 → 測試 → 衡量 → 改進 → 檢查 → 清理) 新增至擴充功能與 AI 命令一節
+  - `docs/chapter-08-production/production-ai-practices.md` — 新增「管理代理程式生命週期」一節，涵蓋 `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`，以及 `delete --force`
+  - `resources/cheat-sheet.md` — 擴充 AI 代理程式命令，加入 `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`，以及 `delete --force`
+- **🧩 新的 preview 擴充功能** 已加入文件： `azure.ai.skills` (可重複使用的代理程式技能) 和 `azure.ai.connections` (Foundry 連線) 已新增至擴充功能表格和速查表
+- **⏱️ 回應時間指引** — `azd ai agent invoke` 範例現在會註明它會輸出總延遲時間和第一個位元組所需時間
+- **📌 版本橫幅** 已新增至根目錄 README，指引學習者查看 `azd version` 和 `azd upgrade`
 
 #### 變更
-- **✅ 驗證基準更新**，從所有章節 README 與工作坊文件中的 `azd 1.23.12`（2026 年 3 月）更新到 `azd 1.25.6`（2026 年 6 月）
-- **🤖 第二章擴充說明** 從 `azure.ai.agents` `0.1.18-preview` 更新至 `0.1.40-preview`
-- **🧪 工作坊驗證範例** （`azd version` 輸出）更新至 `1.25.6`
-- **🧭 README「今日 azd 新功能」** 更新以彰顯端對端代理生命週期，新 AI 擴充套件與近期的生活便利性修正（`azd init` 可重入操作、`azd auth login` 清除過期令牌、`azd tool` 第一次執行提示）
-- **📖 第二章 agents.md（方案 4）** 現在引導學習者使用部署後生命週期命令，取代僅止於 `azd up`
+- **✅ 已更新驗證基準** 從 `azd 1.23.12` (2026 年 3 月) 至 `azd 1.25.6` (2026 年 6 月) 適用於所有章節 README 和工作坊文件
+- **🤖 第 2 章擴充功能備註** 已更新，從 `azure.ai.agents` `0.1.18-preview` 改為 `0.1.40-preview`
+- **🧪 工作坊驗證範例** (`azd version` 輸出) 已更新為 `1.25.6`
+- **🧭 README「azd 最新動態」"** 已更新，重點介紹端對端代理程式生命週期、新的 AI 擴充功能，以及近期提升易用性的修正 (`azd init` 冪等性、 `azd auth login` 清除過期權杖、 `azd tool` 首次執行提示)
+- **📖 第 2 章 agents.md (選項 4)** 現在會引導學習者使用部署後的生命週期命令，而非只介紹到 `azd up`
 
-#### 修正
-- **🏷️ 產品命名** — 新增 Aspire 品牌重塑說明（「.NET Aspire」現改為單純「Aspire」）；azd 對 Aspire 的支援不變
-- **🔎 針對 Azure Developer CLI 發行管道的即時發行驗證**：穩定版 CLI `1.25.6`（2026-06-12）與 `azure.ai.agents` `0.1.40-preview`（2026-06-15）
+#### 已修正
+- **🏷️ 產品命名** — 新增 Aspire 品牌更名說明 (「.NET Aspire」現在簡稱為「Aspire」)；azd 對 Aspire 的支援維持不變
+- **🔎 即時發行版本驗證** 已根據 Azure Developer CLI 發行動態消息確認：穩定版 CLI `1.25.6` (2026-06-12) 和 `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
-#### 更新檔案
+#### 更新的檔案
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -164,25 +199,25 @@
 
 ### [v3.19.1] - 2026-03-27
 
-#### 新手入門說明、環境驗證與最終 AZD 命令整理
-**此版本延續 AZD 1.23 驗證檢查，進行針對新手的文件回顧：清楚說明 AZD 為首的驗證指引、加入本地設定驗證腳本、針對關鍵命令進行現行 AZD CLI 現場驗證，並移除變更紀錄外最後剩餘的過時英文命令引用。**
+#### 新手入門說明釐清、設定驗證與 AZD 命令全面整理
+**此版本延續 AZD 1.23 驗證檢查，進一步以新手為重點檢視文件：釐清以 AZD 為優先的驗證指引、加入本機設定驗證指令碼、依據即時 AZD CLI 確認重要命令，並移除變更記錄以外英文原始文件中最後幾處過時的命令參照.**
 
 #### 新增
-- **🧪 新手設定驗證腳本**：提供 `validate-setup.ps1` 與 `validate-setup.sh`，方便學習者在第一章開始前確認必要工具
-- **✅ 設定驗證前置步驟**：於根目錄及第一章 README 中加入，使得缺少先決條件能在使用 `azd up` 之前被偵測出來
+- **🧪 新手設定驗證指令碼** 搭配 `validate-setup.ps1` 和 `validate-setup.sh` 讓學習者在開始第 1 章前確認所需工具
+- **✅ 前置設定驗證步驟** 已新增至根目錄 README 和第 1 章 README，讓缺少必要條件的情況能在 `azd up`
 
-#### 變更
-- **🔐 新手認證指引** 統一將 `azd auth login` 視為 AZD 工作流程的主要途徑，並將 `az login` 標示為選用，除非直接使用 Azure CLI 命令
-- **📚 第一章入門流程** 現在引導學習者先驗證本地環境，再進行安裝、認證與首次部署步驟
-- **🛠️ 驗證訊息** 清楚區分封鎖性需求與可選的 Azure CLI 警告，適用於僅 AZD 的新手路徑
-- **📖 設定、故障排除與範例文件** 區分必須的 AZD 認證與可選的 Azure CLI 登入，過去兩者多無上下文區別
+#### 之前先行發現
+- **🔐 新手驗證指引** 現在一致地將 `azd auth login` 視為 AZD 工作流程的主要方式，並將 `az login` 標示為選用項目，除非直接使用 Azure CLI 命令
+- **📚 第 1 章入門流程** 現在會引導學習者在安裝、驗證和首次部署之前，先確認本機設定
+- **🛠️ 驗證器訊息** 現在會明確區分 AZD 新手流程中的必要條件和非必要的 Azure CLI 警告
+- **📖 設定、疑難排解和範例文件** 現在會區分必要的 AZD 驗證與非必要的 Azure CLI 登入；先前兩者並列時未提供說明
 
-#### 修正
-- **📋 剩餘英文命令引用** 全數更新至最新 AZD 形式，包括備忘單中的 `azd config show` 與面向 Azure 入口網站概覽指引的 `azd monitor --overview`
-- **🧭 第一章的新手承諾** 弱化，以避免對所有範本與 Azure 資源保證零錯誤或回滾行為的過度承諾
-- **🔎 現場 CLI 驗證**：確認目前支援指令包括 `azd env get-values`、`azd template list`、`azd extension list --installed`、`azd copilot consent list`、`azd mcp start`、`azd provision --preview`、`azd monitor --logs` 以及 `azd down --force --purge`
+#### 已修正
+- **📋 英文原始文件中剩餘的命令參照** 已更新為目前的 AZD 格式，包括 `azd config show` 速查表中的內容，以及 `azd monitor --overview` 原本預期提供 Azure 入口網站總覽指引的位置
+- **🧭 第 1 章的新手聲明** 已調整措辭，避免過度承諾所有範本和 Azure 資源都能保證零錯誤或回復行為
+- **🔎 即時 CLI 驗證** 已確認目前支援 `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`，以及 `azd down --force --purge`
 
-#### 更新檔案
+#### 更新的檔案
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -201,40 +236,40 @@
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 驗證、工作坊環境擴充與 AI 模型刷新
-**本版本針對 `azd` `1.23.12` 進行文件驗證掃描，更新過時的 AZD 命令範例，刷新 AI 模型指引符合目前預設，並將工作坊指導擴展至除 GitHub Codespaces 外的 dev container 和本地克隆。**
+#### AZD 1.23.12 驗證、擴充工作坊環境與更新 AI 模型
+**此版本依據 `azd` `1.23.12`執行文件驗證檢查、更新過時的 AZD 命令範例、將 AI 模型指引更新為目前的預設值，並擴大工作坊指示的適用範圍，不再只支援 GitHub Codespaces，也支援開發容器和本機複製的存放庫.**
 
 #### 新增
-- **✅ 驗證註記** 散佈於核心章節與工作坊文件，明確說明測試驗證的 AZD 基準，供使用更新或舊版 CLI 的學習者參考
-- **⏱️ 部署逾時指引**：針對長時間執行的 AI 應用部署提供 `azd deploy --timeout 1800` 用法說明
-- **🔎 擴充檢視步驟**：於 AI 工作流程文件中提供 `azd extension show azure.ai.agents` 示範
-- **🌐 更廣泛的工作坊環境指引**：涵蓋 GitHub Codespaces、dev container 與使用 MkDocs 的本地克隆
+- **✅ 核心章節和工作坊文件中的驗證說明** 讓使用較新或較舊 CLI 版本的學習者清楚了解已測試的 AZD 基準
+- **⏱️ 部署逾時指引** 適用於使用以下項目的長時間執行 AI 應用程式部署： `azd deploy --timeout 1800`
+- **🔎 擴充功能檢查步驟** 使用 `azd extension show azure.ai.agents` AI 工作流程文件中的內容
+- **🌐 擴充工作坊環境指引** 涵蓋 GitHub Codespaces、開發容器和搭配 MkDocs 的本機複製存放庫
 
 #### 變更
-- **📚 各章節介紹 README** 現統一標註針對 `azd 1.23.12` 的驗證，涵蓋基礎、設定、基礎設施、多代理、預部署、故障排除與生產各部分
-- **🛠️ AZD 命令引用** 於所有文件更新至最新形式：
-  - `azd config list` 改為 `azd config show`
-  - `azd env show` 根據上下文改為 `azd env list` 或 `azd env get-value(s)`
-  - `azd auth whoami` 改為 `azd auth status`
-  - 指向 Application Insights 概覽時，`azd monitor` 改為 `azd monitor --overview`
-- **🧪 預覽版 Provision 範例** 簡化為目前支援用法，例如 `azd provision --preview` 及 `azd provision --preview -e production`
-- **🧭 工作坊流程** 更新，使學習者能在 Codespaces、dev container 或本地克隆中完成實驗，不再限定 Codespaces
-- **🔐 認證指引** 現建議 AZD 工作流程優先使用 `azd auth login`，並將 `az login` 放為選用，除非直接使用 Azure CLI 命令
+- **📚 章節簡介 README** 現在統一註明已依據 `azd 1.23.12` 完成基礎、組態、基礎結構、多代理程式、部署前、疑難排解和正式環境等章節的驗證
+- **🛠️ AZD 命令參照** 已在文件中更新為目前的格式：
+  - `azd config list` → `azd config show`
+  - `azd env show` → `azd env list` 或 `azd env get-value(s)` 視情境而定
+  - `azd auth whoami` → `azd auth status`
+  - `azd monitor` → `azd monitor --overview` 適用於原本預期介紹 Application Insights 概觀的位置
+- **🧪 佈建 preview 範例** 已簡化為目前支援的用法，例如 `azd provision --preview` 和 `azd provision --preview -e production`
+- **🧭 工作坊流程** 已更新，讓學習者可在 Codespaces、開發容器或本機複製的存放庫中完成實驗，不再假設只能在 Codespaces 執行
+- **🔐 驗證指引** 現在優先使用 `azd auth login` 執行 AZD 工作流程，並將 `az login` 列為直接使用 Azure CLI 命令時的選用方式
 
-#### 修正
-- **🪟 Windows 安裝命令** 依照安裝指南統一調整為目前 `winget` 套件大小寫格式
-- **🐧 Linux 安裝指引** 修正避免不支援的發行版專有 `azd` 套件管理器指令，改以釋出資產指引為主
-- **📦 AI 模型範例** 從舊的預設如 `gpt-35-turbo` 與 `text-embedding-ada-002` 更新為現行範例，如 `gpt-4.1-mini`、`gpt-4.1` 與 `text-embedding-3-large`
-- **📋 部署與診斷程式碼片段** 修正為使用當前環境與狀態命令於記錄、腳本及故障排除步驟中
-- **⚙️ GitHub Actions 指引** 從 `Azure/setup-azd@v1.0.0` 更新為 `Azure/setup-azd@v2`
-- **🤖 MCP/Copilot 同意指引** 從 `azd mcp consent` 更新為 `azd copilot consent list`
+#### 已修正
+- **🪟 Windows 安裝命令** 已統一為目前的 `winget` 安裝指南中的套件名稱大小寫
+- **🐧 Linux 安裝指引** 已修正，避免提供不受支援的發行版專屬 `azd` 套件管理員指示，並在適當情況下改為指向發行資產
+- **📦 AI 模型範例** 已將舊版預設值（例如 `gpt-35-turbo` 和 `text-embedding-ada-002` ）更新為目前的範例，例如 `gpt-4.1-mini`, `gpt-4.1`，以及 `text-embedding-3-large`
+- **📋 部署與診斷程式碼片段** 已修正日誌、指令碼和疑難排解步驟中的環境與狀態命令，使其符合目前格式
+- **⚙️ GitHub Actions 指引** 已從 `Azure/setup-azd@v1.0.0` 更新為 `Azure/setup-azd@v2`
+- **🤖 MCP/Copilot 同意指引** 已從 `azd mcp consent` 更新為 `azd copilot consent list`
 
-#### 改善
-- **🧠 AI 章指引** 更詳細說明預覽階段敏感的 `azd ai` 行為、租戶特定登入、現有擴充使用情況與更新的模型部署建議
-- **🧪 工作坊說明** 使用更真實的版本範例與更清晰的環境設定語句促進實作體驗
-- **📈 生產與故障排除文件** 更加符合目前監控、備援模型與成本層級範例
+#### 改進
+- **🧠 AI 章節指引** 現在更清楚說明容易受 preview 版本影響的 `azd ai` 行為、依租用戶而異的登入方式、目前的擴充功能用法，以及更新後的模型部署建議
+- **🧪 工作坊指示** 現在採用更貼近實際情況的版本範例，並以更清楚的語言說明實作實驗的環境設定
+- **📈 正式環境和疑難排解文件** 現在更符合目前的監視、備援模型和成本層級範例
 
-#### 更新檔案
+#### 更新的檔案
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/azd-basics.md`
 - `docs/chapter-01-foundation/installation.md`
@@ -268,46 +303,45 @@
 ### [v3.18.0] - 2026-03-16
 
 #### AZD AI CLI 命令、內容驗證與範本擴充
-**本版本在所有 AI 相關章節新增 `azd ai`、`azd extension` 與 `azd mcp` 命令涵蓋範圍，修正 agents.md 中斷鏈接和過時程式碼，更新備忘單，並全面改造範本示例章節，提供驗證過的說明與新的 Azure AI AZD 範本。**
+**此版本新增 `azd ai`, `azd extension`並 `azd mcp` 涵蓋所有 AI 相關章節的命令，修正 agents.md 中的失效連結與已棄用程式碼、更新速查表，並全面改版 Example Templates 區段，加入經驗證的說明和新的 Azure AI AZD 範本.**
 
 #### 新增
-- **🤖 AZD AI CLI 涵蓋** 延伸至 7 個檔案（此前僅在第 8 章）：
-  - `docs/chapter-01-foundation/azd-basics.md` — 新增「擴充套件與 AI 命令」章節，介紹 `azd extension`、`azd ai agent init` 與 `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — 方案 4：`azd ai agent init` 及範本與清單方式的比較表
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — 「Foundry 的 AZD 擴充套件」及「代理先行部署」子章節
-
-  - `docs/chapter-05-multi-agent/README.md` — 快速入門現在顯示模板和清單兩種部署路徑
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — 部署部分現在包含 `azd ai agent init` 選項
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — 「診斷用 AZD AI 擴充指令」子段落
-  - `resources/cheat-sheet.md` — 新增「AI 與擴充指令」部分，包含 `azd extension`、`azd ai agent init`、`azd mcp` 和 `azd infra generate`
-- **📦 新增 AZD AI 範例模板** 在 `microsoft-foundry-integration.md`：
-  - **azure-search-openai-demo-csharp** — 使用 Blazor WebAssembly、Semantic Kernel 與語音聊天支援的 .NET RAG 聊天
-  - **azure-search-openai-demo-java** — Java RAG 聊天，採用 Langchain4J，提供 ACA/AKS 部署選項
-  - **contoso-creative-writer** — 多代理創意寫作應用，使用 Azure AI Agent 服務、Bing Grounding 與 Prompty
-  - **serverless-chat-langchainjs** — 無伺服器 RAG，結合 Azure Functions + LangChain.js + Cosmos DB，支援 Ollama 本地開發
-  - **chat-with-your-data-solution-accelerator** — 企業級 RAG 加速器，含管理門戶、Teams 整合及 PostgreSQL/Cosmos DB 選項
-  - **azure-ai-travel-agents** — 多代理 MCP 編排參考應用，服務端涵蓋 .NET、Python、Java 與 TypeScript
-  - **azd-ai-starter** — 極簡 Azure AI 基礎設施 Bicep 啟動模板
-  - **🔗 精彩 AZD AI 展示館連結** — 參考 [awesome-azd AI gallery](https://azure.github.io/awesome-azd/?tags=ai)（超過 80 個模板）
+- **🤖 AZD AI CLI 涵蓋範圍** 涵蓋 7 個檔案 (先前僅在第 8 章介紹):
+  - `docs/chapter-01-foundation/azd-basics.md` — 新增「擴充功能與 AI 命令」區段，介紹 `azd extension`, `azd ai agent init`和 `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — 選項 4： `azd ai agent init` 並附比較表 (範本與資訊清單方法)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` —「Foundry 的 AZD 擴充功能」和「以代理程式為優先的部署」子區段
+  - `docs/chapter-05-multi-agent/README.md` — 快速入門現在同時說明以範本和資訊清單為基礎的部署方式
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — 部署區段現在包含 `azd ai agent init` 選項
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` —「用於診斷的 AZD AI 擴充功能命令」子區段
+  - `resources/cheat-sheet.md` — 新增「AI 與擴充功能命令」區段，包含 `azd extension`, `azd ai agent init`, `azd mcp`和 `azd infra generate`
+- **📦 新的 AZD AI 範例範本** 位於 `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** — 使用 Blazor WebAssembly、Semantic Kernel 的 .NET RAG 聊天應用程式，並支援語音聊天
+  - **azure-search-openai-demo-java** — 使用 Langchain4J 和 ACA 的 Java RAG 聊天應用程式/AKS 部署選項
+  - **contoso-creative-writer** — 使用 Azure AI Agent Service、Bing Grounding 和 Prompty 的多代理程式創意寫作應用程式
+  - **serverless-chat-langchainjs** — 使用 Azure Functions、LangChain.js 和 Cosmos DB 的無伺服器 RAG，並支援 Ollama 本機開發
+  - **chat-with-your-data-solution-accelerator** — 企業級 RAG 加速器，包含管理入口網站、Teams 整合和 PostgreSQL/Cosmos DB 選項
+  - **azure-ai-travel-agents** — 多代理程式 MCP 協調參考應用程式，伺服器使用 .NET、Python、Java 和 TypeScript
+  - **azd-ai-starter** — 精簡的 Azure AI 基礎架構 Bicep 起始範本
+  - **🔗 Awesome AZD AI Gallery 連結** — 參考 [awesome-azd AI 圖庫](https://azure.github.io/awesome-azd/?tags=ai) (80 多個範本)
 
 #### 修正
-- **🔗 agents.md 導覽**：上一頁/下一頁連結現在與第 2 章 README 課程順序相符（Microsoft Foundry Integration → Agents → AI Model Deployment）
-- **🔗 agents.md 壞掉連結**：將 `production-ai-practices.md` 修正為 `../chapter-08-production/production-ai-practices.md`（共 3 處）
-- **📦 agents.md 棄用代碼**：以 `azure-monitor-opentelemetry` + OpenTelemetry SDK 取代 `opencensus`
-- **🐛 agents.md 無效 API**：將 `max_tokens` 從 `create_agent()` 移至 `create_run()`，並改名為 `max_completion_tokens`
-- **🔢 agents.md 代幣計數**：以 `tiktoken.encoding_for_model()` 取代粗略 `len//4` 估算
-- **azure-search-openai-demo**：服務更正為「Azure AI Search + Azure Container Apps」，取代「Cognitive Search + App Service」（預設主機於 2024 年 10 月變更）
-- **contoso-chat**：更新描述以參考 Azure AI Foundry + Prompty，符合實際倉庫標題與技術架構
+- **🔗 agents.md 導覽**: 上一頁/下一頁連結現在符合第 2 章 README 的課程順序 (Microsoft Foundry 整合 → 代理程式 → AI 模型部署)
+- **🔗 agents.md 失效連結**: `production-ai-practices.md` 已更正為 `../chapter-08-production/production-ai-practices.md` (3 處)
+- **📦 agents.md 已棄用程式碼**: 已將 `opencensus` 替換為 `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 agents.md 無效 API**: 已將 `max_tokens` 從 `create_agent()` 移至 `create_run()` ，作為 `max_completion_tokens`
+- **🔢 agents.md 權杖計數**: 已將粗略的 `len//4` 估算替換為 `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: 已將服務從「Cognitive Search + App Service」更正為「Azure AI Search + Azure Container Apps」 (預設主機於 2024 年 10 月變更)
+- **contoso-chat**: 已更新說明，改為參照 Azure AI Foundry + Prompty，與儲存庫實際標題及技術堆疊一致
 
 #### 移除
-- **ai-document-processing**：移除無法運作的模板參考（該倉庫未公開為 AZD 模板）
+- **ai-document-processing**: 已移除無法使用的範本參照 (儲存庫無法以 AZD 範本公開存取)
 
 #### 改善
-- **📝 agents.md 練習**：練習 1 現示預期輸出和 `azd monitor` 步驟；練習 2 包含完整 `FunctionTool` 註冊程式碼；練習 3 用具體 `prepdocs.py` 指令替換模糊指示
-- **📚 agents.md 資源**：更新文件連結至最新 Azure AI Agent Service 文件與快速入門
-- **📋 agents.md 下一步表格**：加入 AI 工作坊實驗室連結，涵蓋完整章節內容
+- **📝 agents.md 練習**: 練習 1 現在會顯示預期輸出和 `azd monitor` 步驟；練習 2 加入完整的 `FunctionTool` 註冊程式碼；練習 3 將模糊的指引改為具體的 `prepdocs.py` 命令
+- **📚 agents.md 資源**: 已將文件連結更新為目前的 Azure AI Agent Service 文件和快速入門
+- **📋 agents.md 後續步驟表格**: 已新增 AI Workshop Lab 連結，涵蓋完整章節內容
 
-#### 更新檔案
+#### 已更新的檔案
 - `docs/chapter-01-foundation/azd-basics.md`
 - `docs/chapter-02-ai-development/agents.md`
 - `docs/chapter-02-ai-development/microsoft-foundry-integration.md`
@@ -321,50 +355,50 @@
 ### [v3.17.0] - 2026-02-05
 
 #### 課程導覽強化
-**此版本使用更完善的表格格式，改善 README.md 章節導覽。**
+**此版本以強化的表格格式改善 README.md 章節導覽.**
 
 #### 變更
-- <strong>課程地圖表格</strong>：加強包含直接課程連結、預估時長與難度評級
-- <strong>資料夾清理</strong>：移除多餘舊資料夾（deployment/、getting-started/、pre-deployment/、troubleshooting/）
-- <strong>連結驗證</strong>：課程地圖表中 21+ 個內部連結均檢查無誤
+- <strong>課程地圖表格</strong>: 已強化，加入直接課程連結、課程時間估計和複雜度評等
+- <strong>資料夾清理</strong>: 已移除重複的舊資料夾 (deployment/、getting-started/、pre-deployment/、troubleshooting/)
+- <strong>連結驗證</strong>: 已驗證課程地圖表格中的 21 個以上內部連結
 
 ### [v3.16.0] - 2026-02-05
 
 #### 產品名稱更新
-**此版本更新產品參考為目前的 Microsoft 品牌名稱。**
+**此版本將產品參照更新為 Microsoft 目前的品牌名稱.**
 
 #### 變更
-- **Microsoft Foundry → Microsoft Foundry**：所有非翻譯檔案中更新使用
-- **Azure AI Agent Service → Foundry Agents**：服務名稱更新反映現行品牌
+- **Microsoft Foundry → Microsoft Foundry**: 已更新所有非翻譯檔案中的參照
+- **Azure AI Agent Service → Foundry Agents**: 已更新服務名稱以符合目前品牌
 
-#### 更新檔案
+#### 已更新的檔案
 - `README.md` - 主要課程首頁
-- `changelog.md` - 版本歷史
+- `changelog.md` - 版本歷程
 - `course-outline.md` - 課程結構
-- `docs/chapter-02-ai-development/agents.md` - AI 代理指南
+- `docs/chapter-02-ai-development/agents.md` - AI 代理程式指南
 - `examples/README.md` - 範例文件
-- `workshop/README.md` - 工作坊首頁
-- `workshop/docs/index.md` - 工作坊索引
-- `workshop/docs/instructions/*.md` - 所有工作坊指示文件
+- `workshop/README.md` - Workshop 首頁
+- `workshop/docs/index.md` - Workshop 索引
+- `workshop/docs/instructions/*.md` - 所有 Workshop 指示檔案
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### 主要倉庫重構：以章節為基礎的資料夾名稱
-**此版本將文件重組至專門的章節資料夾，以利更清晰的導覽。**
+#### 重大儲存庫重組：依章節命名資料夾
+**此版本將文件重組至專屬章節資料夾，讓導覽更清楚.**
 
-#### 資料夾更名
-舊資料夾被章節編號資料夾取代：
+#### 資料夾重新命名
+舊資料夾已替換為依章節編號命名的資料夾：
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
 - `docs/pre-deployment/` → `docs/chapter-06-pre-deployment/`
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
-- 新增資料夾：`docs/chapter-05-multi-agent/`
+- 新增： `docs/chapter-05-multi-agent/`
 
-#### 文件遷移
-| 檔案 | 從 | 至 |
+#### 檔案遷移
+| 檔案 | 來源 | 目的地 |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
 | installation.md | getting-started/ | chapter-01-foundation/ |
@@ -378,942 +412,938 @@
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| 所有預部署檔案 | pre-deployment/ | chapter-06-pre-deployment/ |
+| 所有部署前檔案 | pre-deployment/ | chapter-06-pre-deployment/ |
 | 所有疑難排解檔案 | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### 新增
-- **📚 章節 README 文件**：在每個章節資料夾建立 README.md，內容包括：
-  - 學習目標和時長
-  - 課程表與說明
-  - 快速啟動指令
-  - 導航至其他章節
+- **📚 章節 README 檔案**: 在每個章節資料夾中建立 README.md，內容包括：
+  - 學習目標和所需時間
+  - 附有說明的課程表格
+  - 快速入門命令
+  - 前往其他章節的導覽
 
 #### 變更
-- **🔗 更新所有內部連結**：跨所有文件更新超過 78 個路徑
-- **🗺️ 主要 README.md**：更新課程地圖反映新章節結構
-- **📝 examples/README.md**：更新章節資料夾交叉引用
+- **🔗 更新所有內部連結**: 已更新所有文件檔案中的 78 個以上路徑
+- **🗺️ 主要 README.md**: 已使用新的章節結構更新課程地圖
+- **📝 examples/README.md**: 已更新指向章節資料夾的交叉參照
 
 #### 移除
-- 舊資料夾結構（getting-started/、microsoft-foundry/、deployment/、pre-deployment/、troubleshooting/、ai-foundry/）
+- 舊資料夾結構 (getting-started/、microsoft-foundry/、deployment/、pre-deployment/、troubleshooting/、ai-foundry/)
 
 ---
 
 ### [v3.14.0] - 2026-02-05
 
-#### 倉庫重構：章節導覽
-**此版本新增章節導覽 README 文件（後續被 v3.15.0 取代）。**
+#### 儲存庫重組：章節導覽
+**此版本新增章節導覽 README 檔案 (已由 v3.15.0 取代).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
-#### 新增 AI 代理指南
-**此版本增加完整指南，介紹如何使用 Azure Developer CLI 部署 AI 代理。**
+#### 全新 AI 代理程式指南
+**此版本新增完整指南，說明如何使用 Azure Developer CLI 部署 AI 代理程式.**
 
 #### 新增
-- **🤖 docs/microsoft-foundry/agents.md**：完整指南涵蓋：
-  - 什麼是 AI 代理以及它們與聊天機器人的差異
-  - 三個快速啟動代理模板（Foundry Agents、Prompty、RAG）
-  - 代理架構模式（單一代理、RAG、多代理）
+- **🤖 docs/microsoft-foundry/agents.md**: 完整指南涵蓋：
+  - AI 代理程式的定義及其與聊天機器人的差異
+  - 三個快速入門代理程式範本 (Foundry Agents、Prompty、RAG)
+  - 代理程式架構模式 (單一代理程式、RAG、多代理程式)
   - 工具設定與自訂
-  - 監控與度量追蹤
+  - 監視和指標追蹤
   - 成本考量與最佳化
   - 常見疑難排解情境
-  - 三個實作練習與成功標準
+  - 三個附有成功準則的實作練習
 
-#### 內容架構
-- <strong>介紹</strong>：初學者的代理概念
-- <strong>快速入門</strong>：使用 `azd init --template get-started-with-ai-agents` 部署代理
-- <strong>架構模式</strong>：代理模式視覺圖解
-- <strong>設定</strong>：工具組態與環境變數
-- <strong>監控</strong>：Application Insights 整合
-- <strong>練習</strong>：進階實作練習（每項 20-45 分鐘）
+#### 內容結構
+- <strong>簡介</strong>: 適合初學者的代理程式概念
+- <strong>快速入門</strong>: 使用以下方式部署代理程式： `azd init --template get-started-with-ai-agents`
+- <strong>架構模式</strong>: 代理程式模式的視覺化圖表
+- <strong>設定</strong>: 工具設定和環境變數
+- <strong>監視</strong>: Application Insights 整合
+- <strong>練習</strong>: 循序漸進的實作學習 (每個 20 到 45 分鐘)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
 #### DevContainer 環境更新
-**此版本使用現代工具和更佳預設，更新開發容器設定，提升 AZD 學習體驗。**
+**此版本使用現代化工具和更完善的預設值更新開發容器設定，改善 AZD 學習體驗.**
 
 #### 變更
-- **🐳 基底映像**：由 `python:3.12-bullseye` 更新為 `python:3.12-bookworm`（最新 Debian 穩定版）
-- **📛 容器名稱**：由「Python 3」改名為「AZD for Beginners」以提高清楚度
+- **🐳 基礎映像**: 已從 `python:3.12-bullseye` 更新為 `python:3.12-bookworm` (最新的 Debian 穩定版)
+- **📛 容器名稱**: 為了清楚易懂，已從「Python 3」重新命名為「AZD 初學者」
 
 #### 新增
-- **🔧 新增開發容器功能**：
-  - 啟用 Bicep 支援的 `azure-cli`
-  - `node:20`（AZD 模板長期支援版本）
-  - 用於模板管理的 `github-cli`
-  - 支援容器應用部署的 `docker-in-docker`
+- **🔧 新的 Dev Container 功能**:
+  - `azure-cli` 並啟用 Bicep 支援
+  - `node:20` (用於 AZD 範本的 LTS 版本)
+  - `github-cli` 用於範本管理
+  - `docker-in-docker` 用於容器應用程式部署
 
-- **🔌 端口轉發**：預設開放常用開發端口：
-  - 8000（MkDocs 預覽）
-  - 3000（網頁應用）
-  - 5000（Python Flask）
-  - 8080（API）
+- **🔌 連接埠轉送**: 已預先設定常用開發連接埠：
+  - 8000 (MkDocs 預覽)
+  - 3000 (Web 應用程式)
+  - 5000 (Python Flask)
+  - 8080 (API)
 
-- **🧩 新增 VS Code 擴充功能**：
-  - `ms-python.vscode-pylance` - 強化 Python 智慧感知
+- **🧩 新的 VS Code 擴充功能**:
+  - `ms-python.vscode-pylance` - 強化 Python IntelliSense
   - `ms-azuretools.vscode-azurefunctions` - Azure Functions 支援
   - `ms-azuretools.vscode-docker` - Docker 支援
   - `ms-azuretools.vscode-bicep` - Bicep 語言支援
   - `ms-azure-devtools.azure-resource-groups` - Azure 資源管理
   - `yzhang.markdown-all-in-one` - Markdown 編輯
-  - `DavidAnson.vscode-markdownlint` - Markdown 語法檢查
+  - `DavidAnson.vscode-markdownlint` - Markdown 檢查
   - `bierner.markdown-mermaid` - Mermaid 圖表支援
-  - `redhat.vscode-yaml` - YAML 支援（用於 azure.yaml）
+  - `redhat.vscode-yaml` - YAML 支援 (適用於 azure.yaml)
   - `eamodio.gitlens` - Git 視覺化
-  - `mhutchie.git-graph` - Git 歷史紀錄
+  - `mhutchie.git-graph` - Git 歷程記錄
 
-- **⚙️ VS Code 設定**：新增 Python 直譯器、保存自動格式化與修剪空白字元的預設設定
+- **⚙️ VS Code 設定**: 新增 Python 解譯器、儲存時格式化及移除空白字元的預設設定
 
-- **📦 更新 requirements-dev.txt**：
-  - 新增 MkDocs minify 外掛
-  - 新增 pre-commit 以維護程式碼品質
-  - 新增 Azure SDK 套件（azure-identity、azure-mgmt-resource）
+- **📦 已更新 requirements-dev.txt**:
+  - 新增 MkDocs minify 外掛程式
+  - 新增 pre-commit 以確保程式碼品質
+  - 新增 Azure SDK 套件 (azure-identity、azure-mgmt-resource)
 
 #### 修正
-- <strong>建置後命令</strong>：現在於容器啟動時驗證 AZD 和 Azure CLI 是否安裝
+- <strong>建立後命令</strong>: 現在會在容器啟動時驗證 AZD 和 Azure CLI 是否已安裝
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### 適合初學者的 README 改版
-**此版本大幅改進 README.md，讓初學者更易理解，並新增 AI 開發者必備資源。**
+#### 全面改版 README，讓初學者更容易上手
+**此版本大幅改善 README.md，讓初學者更容易閱讀，並新增 AI 開發人員必備的資源.**
 
 #### 新增
-- **🆚 Azure CLI 與 AZD 比較**：清楚說明兩工具使用時機，附實際範例
-- **🌟 精彩 AZD 連結**：直接連結社群模板館和貢獻資源：
-  - [精彩 AZD 展示館](https://azure.github.io/awesome-azd/) - 200+ 可直接部署模板
-  - [提交模板](https://github.com/Azure/awesome-azd/issues) - 社群貢獻
-- **🎯 快速入門指南**：簡化三步驟起始流程（安裝 → 登入 → 部署）
-- **📊 依經驗導覽表**：根據開發者經驗給予清晰起點建議
+- **🆚 Azure CLI 與 AZD 比較**: 清楚說明各工具的適用時機，並提供實際範例
+- **🌟 Awesome AZD 連結**: 直接連結至社群範本圖庫和貢獻資源：
+  - [Awesome AZD 圖庫](https://azure.github.io/awesome-azd/) - 200 多個可立即部署的範本
+  - [提交範本](https://github.com/Azure/awesome-azd/issues) - 社群貢獻
+- **🎯 快速入門指南**: 精簡為 3 個步驟的入門區段 (安裝 → 登入 → 部署)
+- **📊 依經驗程度分類的導覽表格**: 清楚指引不同經驗程度的開發人員從何處開始
 
 #### 變更
-- **README 結構**：重新組織，採漸進揭露方式優先呈現關鍵資訊
-- <strong>介紹段落</strong>：改寫說明「`azd up` 的魔法」給完全新手
-- <strong>刪除重複內容</strong>：移除重複的疑難排解段落
-- <strong>疑難排解指令</strong>：修正 `azd logs` 改用有效指令 `azd monitor --logs`
+- **README 結構**: 重新組織內容，循序呈現資訊，優先顯示重要資訊
+- <strong>簡介區段</strong>: 已改寫，向完全的初學者說明「 `azd up`」
+- <strong>移除重複內容</strong>: 已刪除重複的疑難排解區段
+- <strong>疑難排解命令</strong>：修正 `azd logs` 參照，改用有效的 `azd monitor --logs`
 
-#### 修正
-
-- **🔐 認證指令**：在 cheat-sheet.md 中新增 `azd auth login` 和 `azd auth logout`
-- <strong>無效指令參考</strong>：移除 README 疑難排解部分剩餘的 `azd logs`
+#### 已修正
+- **🔐 驗證命令**：在 cheat-sheet.md 新增 `azd auth login` 和 `azd auth logout`
+- <strong>無效的命令參照</strong>：從 README 疑難排解章節移除剩餘的 `azd logs`
 
 #### 備註
-- <strong>範圍</strong>：變更套用於主 README.md 與 resources/cheat-sheet.md
-- <strong>目標讀者</strong>：專為剛接觸 AZD 的開發者改進
+- <strong>範圍</strong>：變更套用至主要 README.md 和 resources/cheat-sheet.md
+- <strong>目標對象</strong>：改進內容特別針對 AZD 新手開發人員
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Azure Developer CLI 指令準確性更新
-**此版本修正文件中不存在的 AZD 指令，確保所有程式碼範例均使用有效的 Azure Developer CLI 語法。**
+#### Azure Developer CLI 命令準確性更新
+**此版本修正文件中不存在的 AZD 命令，確保所有程式碼範例都使用有效的 Azure Developer CLI 語法。**
 
-#### 修正
-- **🔧 移除不存在的 AZD 指令**：全面稽核並更正無效指令：
+#### 已修正
+- **🔧 移除不存在的 AZD 命令**：全面稽核並修正無效命令：
   - `azd logs`（不存在）→ 替換為 `azd monitor --logs` 或 Azure CLI 替代方案
-  - `azd service` 子指令（不存在）→ 替換為 `azd show` 和 Azure CLI
-  - `azd infra import/export/validate`（不存在）→ 移除或替換為有效替代
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` 標誌（不存在）→ 移除
-  - `azd provision --what-if/--rollback` 標誌（不存在）→ 更新為使用 `--preview`
+  - `azd service` 子命令（不存在）→ 替換為 `azd show` 和 Azure CLI
+  - `azd infra import/export/validate`（不存在）→ 移除或替換為有效的替代方案
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` 旗標（不存在）→ 移除
+  - `azd provision --what-if/--rollback` 旗標（不存在）→ 更新為使用 `--preview`
   - `azd config validate`（不存在）→ 替換為 `azd config list`
   - `azd info`、`azd history`、`azd metrics`（不存在）→ 移除
 
-- **📚 已更新檔案修正指令**：
-  - `resources/cheat-sheet.md`：指令參考大幅更新
-  - `docs/deployment/deployment-guide.md`：修正還原及部署策略
-  - `docs/troubleshooting/debugging.md`：糾正日誌分析部分
-  - `docs/troubleshooting/common-issues.md`：更新疑難排解指令
-  - `docs/troubleshooting/ai-troubleshooting.md`：修正 AZD 偵錯段落
-  - `docs/getting-started/azd-basics.md`：修正監控指令
-  - `docs/getting-started/first-project.md`：更新監控和偵錯範例
-  - `docs/getting-started/installation.md`：修正幫助與版本示範
-  - `docs/pre-deployment/application-insights.md`：修正日誌檢視指令
-  - `docs/pre-deployment/coordination-patterns.md`：修正代理偵錯指令
+- **📚 已修正命令的檔案**：
+  - `resources/cheat-sheet.md`：全面改寫命令參考
+  - `docs/deployment/deployment-guide.md`：修正回復和部署策略
+  - `docs/troubleshooting/debugging.md`：修正記錄分析章節
+  - `docs/troubleshooting/common-issues.md`：更新疑難排解命令
+  - `docs/troubleshooting/ai-troubleshooting.md`：修正 AZD 偵錯章節
+  - `docs/getting-started/azd-basics.md`：修正監視命令
+  - `docs/getting-started/first-project.md`：更新監視和偵錯範例
+  - `docs/getting-started/installation.md`：修正說明和版本範例
+  - `docs/pre-deployment/application-insights.md`：修正記錄檢視命令
+  - `docs/pre-deployment/coordination-patterns.md`：修正代理程式偵錯命令
 
-- **📝 版本參考更新**：
-  - `docs/getting-started/installation.md`：將硬編碼的 `1.5.0` 版本改為通用的 `1.x.x` 並連結發布頁
+- **📝 更新版本參考**：
+  - `docs/getting-started/installation.md`：將寫死的 `1.5.0` 版本改為通用的 `1.x.x`，並加入發行版本連結
 
-#### 變更
-- <strong>還原策略</strong>：將文件更新為使用基於 Git 的還原（AZD 原生無還原功能）
-- <strong>日誌檢視</strong>：用 `azd monitor --logs`、`azd monitor --live` 和 Azure CLI 指令取代 `azd logs`
-- <strong>效能部分</strong>：移除不存在的平行/增量部署標誌，提供有效替代方案
+#### 已變更
+- <strong>回復策略</strong>：更新文件，改用以 Git 為基礎的回復方式（AZD 沒有原生回復功能）
+- <strong>記錄檢視</strong>：將 `azd logs` 參照替換為 `azd monitor --logs`、`azd monitor --live` 和 Azure CLI 命令
+- <strong>效能章節</strong>：移除不存在的平行／增量部署旗標，並提供有效的替代方案
 
-#### 技術細節
-- **有效的 AZD 指令**：`init`、`up`、`auth`、`deploy`、`down`、`provision`、`publish`、`completion`、`config`、`env`、`show`、`version`、`monitor`
-- **有效的 azd monitor 標誌**：`--live`、`--logs`、`--overview`
-- <strong>移除功能</strong>：`azd logs`、`azd service`、`azd infra import/export/validate`、`azd history`、`azd metrics`、`azd info`、`azd config validate`
+#### 技術詳細資料
+- **有效的 AZD 命令**：`init`、`up`、`auth`、`deploy`、`down`、`provision`、`publish`、`completion`、`config`、`env`、`show`、`version`、`monitor`
+- **有效的 azd monitor 旗標**：`--live`、`--logs`、`--overview`
+- <strong>已移除的功能</strong>：`azd logs`、`azd service`、`azd infra import/export/validate`、`azd history`、`azd metrics`、`azd info`、`azd config validate`
 
 #### 備註
-- <strong>驗證</strong>：指令已依 Azure Developer CLI v1.23.x 版本驗證
+- <strong>驗證</strong>：已根據 Azure Developer CLI v1.23.x 驗證命令
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### 互動工作坊完成與文件品質更新
-**此版本完成所有互動工作坊模組，修復所有斷裂的文件連結，並提升 Microsoft AZD AI 開發者整體內容品質。**
+#### 工作坊完成與文件品質更新
+**此版本完成互動式工作坊模組、修正所有失效的文件連結，並提升使用 Microsoft AZD 的 AI 開發人員所需的整體內容品質。**
 
 #### 新增
-- **📝 CONTRIBUTING.md**：新增貢獻指南文件，內容包含：
-  - 明確的問題回報與變更提案指示
+- **📝 CONTRIBUTING.md**：新增貢獻指南文件，包含：
+  - 回報問題和提出變更的明確指示
   - 新內容的文件標準
-  - 程式碼範例指導與提交訊息慣例
+  - 程式碼範例指南和提交訊息慣例
   - 社群參與資訊
 
-#### 完成
+#### 已完成
 - **🎯 工作坊模組 7（總結）**：完整完成總結模組，包含：
-  - 工作坊成就全面概述
-  - AZD、範本與 Microsoft Foundry 關鍵概念掌握
-  - 學習旅程後續建議
-  - 工作坊挑戰練習與難度評比
-  - 社群回饋與支援連結
+  - 工作坊成果的全面摘要
+  - 涵蓋 AZD、範本和 Microsoft Foundry 的核心概念掌握情況章節
+  - 延續學習旅程的建議
+  - 附有難度評級的工作坊挑戰練習
+  - 社群意見回饋和支援連結
 
-- **📚 工作坊模組 3（拆解）**：更新學習目標，含：
-  - GitHub Copilot 與 MCP 伺服器啟用指南
-  - AZD 範本資料夾結構理解
-  - 基於程式碼基礎設施 (Bicep) 組織模式
+- **📚 工作坊模組 3（拆解）**：更新學習目標，包含：
+  - 啟用含 MCP 伺服器的 GitHub Copilot 指引
+  - AZD 範本資料夾結構說明
+  - 基礎結構即程式碼 (Bicep) 組織模式
   - 實作實驗室指示
 
-- **🔧 工作坊模組 6（拆除）**：完成，包含：
-  - 資源清理及成本管理目標
-  - 使用 `azd down` 安全解除基礎架構佈署
-  - 軟刪除的認知服務復原指導
-  - 額外探索題目如 GitHub Copilot 與 Azure 入口網站
+- **🔧 工作坊模組 6（拆除）**：已完成，包含：
+  - 資源清理和成本管理目標
+  - 使用 `azd down` 安全取消佈建基礎結構
+  - 復原軟刪除認知服務的指引
+  - GitHub Copilot 和 Azure 入口網站的額外探索提示
 
-#### 修正
-- **🔗 斷裂連結修復**：解決 15+ 內部文件斷裂連結：
-  - `docs/ai-foundry/ai-model-deployment.md`：修正至 microsoft-foundry-integration.md 的路徑
-  - `docs/troubleshooting/ai-troubleshooting.md`：修正 ai-model-deployment.md 和 production-ai-practices.md 路徑
-  - `docs/getting-started/first-project.md`：將不存在的 cicd-integration.md 替換為 deployment-guide.md
-  - `examples/retail-scenario.md`：修正常見問答與疑難排解指南路徑
-  - `examples/container-app/microservices/README.md`：修正課程首頁與部署指南路徑
-  - `resources/faq.md` 及 `resources/glossary.md`：更新 AI 章節參考
-  - `course-outline.md`：修正講師指南及 AI 工作坊實驗室參考
+#### 已修正
+- **🔗 修正失效連結**：解決 15 個以上失效的內部文件連結：
+  - `docs/ai-foundry/ai-model-deployment.md`：修正指向 microsoft-foundry-integration.md 的路徑
+  - `docs/troubleshooting/ai-troubleshooting.md`：修正 ai-model-deployment.md 和 production-ai-practices.md 的路徑
+  - `docs/getting-started/first-project.md`：以 deployment-guide.md 替換不存在的 cicd-integration.md
+  - `examples/retail-scenario.md`：修正 FAQ 和疑難排解指南的路徑
+  - `examples/container-app/microservices/README.md`：修正課程首頁和部署指南的路徑
+  - `resources/faq.md` 和 `resources/glossary.md`：更新 AI 章節參照
+  - `course-outline.md`：修正講師指南和 AI 工作坊實驗室參照
 
-- **📅 工作坊狀態橫幅**：從「施工中」更新為 2026 年 2 月的活動狀態
+- **📅 工作坊狀態橫幅**：將「施工中」更新為工作坊進行中狀態，日期為 2026 年 2 月
 
-- **🔗 工作坊導覽**：修正 README.md 中指向不存在 lab-1-azd-basics 資料夾的斷鏈導覽
+- **🔗 工作坊導覽**：修正工作坊 README.md 中指向不存在的 lab-1-azd-basics 資料夾的失效導覽連結
 
-#### 變更
-- <strong>工作坊簡報</strong>：移除「施工中」警告，工作坊已完成並可使用
-- <strong>導覽一致性</strong>：確保所有工作坊模組均有適當的模組間導覽
-- <strong>學習路徑參考</strong>：更新章節交叉參照，使用正確的 microsoft-foundry 路徑
+#### 已變更
+- <strong>工作坊呈現方式</strong>：移除「施工中」警告，工作坊現已完成並可供使用
+- <strong>導覽一致性</strong>：確保所有工作坊模組都有適當的模組間導覽
+- <strong>學習路徑參照</strong>：更新章節交互參照，改用正確的 microsoft-foundry 路徑
 
 #### 已驗證
-- ✅ 所有英文 Markdown 檔案具有效的內部連結
-- ✅ 工作坊模組 0-7 完整，含學習目標
-- ✅ 章節與模組間導覽正常運作
-- ✅ 內容適用於使用 Microsoft AZD 的 AI 開發者
-- ✅ 全程維持初學者友好語言與結構
-- ✅ CONTRIBUTING.md 清楚提供社群貢獻指引
+- ✅ 所有英文 Markdown 檔案的內部連結皆有效
+- ✅ 工作坊模組 0-7 均已完成並包含學習目標
+- ✅ 章節與模組之間的導覽運作正常
+- ✅ 內容適用於使用 Microsoft AZD 的 AI 開發人員
+- ✅ 全文維持適合初學者的語言和結構
+- ✅ CONTRIBUTING.md 為社群貢獻者提供明確指引
 
 #### 技術實作
-- <strong>連結驗證</strong>：採用自動化 PowerShell 腳本驗證所有 .md 內部連結
-- <strong>內容稽核</strong>：手動審查工作坊完整性與初學者適用性
-- <strong>導覽系統</strong>：應用一致的章節與模組導覽模式
+- <strong>連結驗證</strong>：自動化 PowerShell 指令碼已驗證所有 .md 內部連結
+- <strong>內容稽核</strong>：人工檢閱工作坊完整性和對初學者的適用性
+- <strong>導覽系統</strong>：採用一致的章節和模組導覽模式
 
 #### 備註
-- <strong>範圍</strong>：變更僅套用於英文文件
-- <strong>翻譯</strong>：翻譯資料夾此版本未更新（稍後將由自動翻譯同步）
-- <strong>工作坊時長</strong>：完整工作坊現提供 3-4 小時的實作學習
+- <strong>範圍</strong>：變更僅套用至英文文件
+- <strong>翻譯</strong>：此版本未更新翻譯資料夾（自動翻譯稍後會同步）
+- <strong>工作坊時長</strong>：完整工作坊現在提供 3-4 小時的實作學習
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### 進階文件：監控、安全與多代理模式
-**此版本新增全面的 A 級課程，涵蓋 Application Insights 整合、認證模式、以及生產佈署的多代理協調。**
+#### 進階文件：監視、安全性與多代理程式模式
+**此版本新增 A 級完整課程，涵蓋 Application Insights 整合、驗證模式，以及適用於正式環境部署的多代理程式協調。**
 
 #### 新增
 - **📊 Application Insights 整合課程**：位於 `docs/pre-deployment/application-insights.md`：
-  - 專注於 AZD 的佈署與自動配置
-  - 完整的 Application Insights + Log Analytics Bicep 範本
-  - Python 應用程式含客製遙測（1,200+ 行程式碼）
-  - AI/LLM 監控模式（Microsoft Foundry 模型令牌/成本追蹤）
-  - 6 張 Mermaid 圖（架構、分布式追蹤、遙測流程）
-  - 3 項實作練習（警示、儀表板、AI 監控）
-  - Kusto 查詢範例及成本優化策略
-  - 實時指標串流與即時偵錯
-  - 40-50 分鐘學習時間，提供生產就緒模式
+  - 以 AZD 為核心的部署與自動佈建
+  - Application Insights + Log Analytics 的完整 Bicep 範本
+  - 可運作的 Python 應用程式與自訂遙測資料（1,200 多行）
+  - AI/LLM 監視模式（Microsoft Foundry Models 權杖／成本追蹤）
+  - 6 個 Mermaid 圖表（架構、分散式追蹤、遙測資料流程）
+  - 3 個實作練習（警示、儀表板、AI 監視）
+  - Kusto 查詢範例和成本最佳化策略
+  - 即時計量串流和即時偵錯
+  - 40-50 分鐘學習時間，並採用可用於正式環境的模式
 
-- **🔐 認證與安全模式課程**：位於 `docs/getting-started/authsecurity.md`：
-  - 3 種認證模式（連接字串、Key Vault、託管身份）
-  - 安全佈署完整 Bicep 基礎架構範本
-  - Node.js 應用程式碼包含 Azure SDK 整合
-  - 3 項完整練習（啟用託管身份、用戶指派身份、Key Vault 轉換）
-  - 安全最佳實踐與 RBAC 配置
-  - 疑難排解指南與成本分析
-  - 支援生產的無密碼認證模式
+- **🔐 驗證與安全性模式課程**：位於 `docs/getting-started/authsecurity.md`：
+  - 3 種驗證模式（連接字串、Key Vault、受控識別）
+  - 安全部署所需的完整 Bicep 基礎結構範本
+  - 整合 Azure SDK 的 Node.js 應用程式程式碼
+  - 3 個完整練習（啟用受控識別、使用者指派識別、Key Vault 輪替）
+  - 安全性最佳做法和 RBAC 設定
+  - 疑難排解指南和成本分析
+  - 可用於正式環境的無密碼驗證模式
 
-- **🤖 多代理協調模式課程**：位於 `docs/pre-deployment/coordination-patterns.md`：
-  - 5 種協調模式（序列、平行、階層、事件驅動、共識）
-  - 完整調度者服務實作（Python/Flask，1,500+ 行程式碼）
-  - 3 種專門代理實作（研究、撰寫、編輯）
-  - 服務匯流排整合訊息佇列
-  - Cosmos DB 狀態管理用於分布式系統
-  - 6 張 Mermaid 圖展示代理互動
-  - 3 項進階練習（逾時處理、重試邏輯、斷路器）
-  - 成本細目（每月 $240-565）及優化策略
-  - Application Insights 監控整合
+- **🤖 多代理程式協調模式課程**：位於 `docs/pre-deployment/coordination-patterns.md`：
+  - 5 種協調模式（循序、平行、階層式、事件驅動、共識）
+  - 完整協調器服務實作（Python/Flask，1,500 多行）
+  - 3 種專用代理程式實作（研究、撰寫、編輯）
+  - Service Bus 訊息佇列整合
+  - Cosmos DB 分散式系統狀態管理
+  - 6 個顯示代理程式互動的 Mermaid 圖表
+  - 3 個進階練習（逾時處理、重試邏輯、斷路器）
+  - 成本明細（每月 $240-565）及最佳化策略
+  - 整合 Application Insights 進行監視
 
 #### 強化
-- <strong>預佈署章節</strong>：現在包含全面監控與協調模式
-- <strong>入門章節</strong>：增加專業認證模式
-- <strong>生產準備</strong>：涵蓋從安全到可觀測性的完整內容
-- <strong>課程大綱</strong>：更新以參考第 3 與第 6 章的新課程
+- <strong>部署前章節</strong>：現在包含完整的監視和協調模式
+- <strong>快速入門章節</strong>：新增專業驗證模式
+- <strong>正式環境就緒</strong>：完整涵蓋從安全性到可觀測性的內容
+- <strong>課程大綱</strong>：更新內容，參照第 3 章和第 6 章的新課程
 
-#### 變更
-- <strong>學習進度</strong>：更好整合安全與監控內容於整個課程
-- <strong>文件品質</strong>：新課程達到穩定的 A 級標準（95-97%）
-- <strong>生產模式</strong>：提供企業部署的端到端完整覆蓋
+#### 已變更
+- <strong>學習進程</strong>：在整門課程中更完善地整合安全性和監視內容
+- <strong>文件品質</strong>：新課程皆符合一致的 A 級標準（95-97%）
+- <strong>正式環境模式</strong>：完整涵蓋企業部署的端對端流程
 
-#### 改善
-- <strong>開發者體驗</strong>：從開發到生產監控清晰路徑
-- <strong>安全標準</strong>：專業認證與機密管理模式
-- <strong>可觀測性</strong>：AZD 與 Application Insights 完整整合
-- **AI 工作負載**：專為 Microsoft Foundry 模型與多代理系統量身監控
+#### 改進
+- <strong>開發人員體驗</strong>：提供從開發到正式環境監視的清晰路徑
+- <strong>安全性標準</strong>：提供驗證和祕密管理的專業模式
+- <strong>可觀測性</strong>：與 AZD 完整整合 Application Insights
+- **AI 工作負載**：針對 Microsoft Foundry Models 和多代理程式系統提供專用監視
 
 #### 已驗證
-- ✅ 所有課程含完整可執行程式碼（非片段）
-- ✅ 以 Mermaid 圖表輔助視覺學習（3 課程共 19 張）
-- ✅ 含驗證步驟的實作練習（共 9 項）
-- ✅ 生產就緒 Bicep 範本可由 `azd up` 部署
-- ✅ 成本分析與優化策略
-- ✅ 疑難排解指南與最佳實踐
-- ✅ 知識檢核點與驗證指令
+- ✅ 所有課程都包含完整可運作的程式碼（而非程式碼片段）
+- ✅ 提供 Mermaid 圖表以利視覺化學習（3 門課程共 19 個）
+- ✅ 提供含驗證步驟的實作練習（共 9 個）
+- ✅ 可透過 `azd up` 部署的正式環境就緒 Bicep 範本
+- ✅ 成本分析和最佳化策略
+- ✅ 疑難排解指南和最佳做法
+- ✅ 附有驗證命令的知識檢查點
 
-#### 文件評分結果
-- **docs/pre-deployment/application-insights.md**：- 全面監控指南
-- **docs/getting-started/authsecurity.md**：- 專業安全模式
-- **docs/pre-deployment/coordination-patterns.md**：- 高階多代理架構
-- <strong>整體新內容</strong>：- 穩定一致的高品質標準
+#### 文件評級結果
+- **docs/pre-deployment/application-insights.md**：- 完整的監視指南
+- **docs/getting-started/authsecurity.md**：- 專業安全性模式
+- **docs/pre-deployment/coordination-patterns.md**：- 進階多代理程式架構
+- <strong>整體新增內容</strong>：- 維持一致的高品質標準
 
 #### 技術實作
-- **Application Insights**：Log Analytics + 自訂遙測 + 分布式追蹤
-- <strong>認證</strong>：託管身份 + Key Vault + RBAC 模式
-- <strong>多代理</strong>：服務匯流排 + Cosmos DB + Container Apps + 編排
-- <strong>監控</strong>：即時指標 + Kusto 查詢 + 警示 + 儀表板
-- <strong>成本管理</strong>：採樣策略、保留政策、預算控管
+- **Application Insights**：Log Analytics + 自訂遙測資料 + 分散式追蹤
+- <strong>驗證</strong>：受控識別 + Key Vault + RBAC 模式
+- <strong>多代理程式</strong>：Service Bus + Cosmos DB + Container Apps + 協調
+- <strong>監視</strong>：即時計量 + Kusto 查詢 + 警示 + 儀表板
+- <strong>成本管理</strong>：取樣策略、保留原則、預算控制
 
 ### [v3.7.0] - 2025-11-19
 
-#### 文件品質提升與新增 Microsoft Foundry Models 範例
-**此版本提升整個倉庫的文件品質，並新增完整 Microsoft Foundry Models 部署範例，包含 gpt-4.1 聊天介面。**
+#### 文件品質改進與全新 Microsoft Foundry Models 範例
+**此版本提升整個存放庫的文件品質，並新增完整的 Microsoft Foundry Models 部署範例，提供 gpt-4.1 聊天介面。**
 
 #### 新增
-- **🤖 Microsoft Foundry Models 聊天範例**：完整 gpt-4.1 部署與 `examples/azure-openai-chat/` 的運作實作：
-  - 完整的 Microsoft Foundry Models 基礎架構（gpt-4.1 模型部署）
-  - Python 命令列聊天介面，含對話歷史
-  - Key Vault 整合以安全儲存 API 金鑰
-  - 令牌使用追蹤與成本估算
-  - 速率限制與錯誤處理
-  - 詳盡 README，含 35-45 分鐘部署指南
-  - 11 個生產就緒檔案（Bicep 範本、Python 應用、設定）
+- **🤖 Microsoft Foundry Models 聊天範例**：在 `examples/azure-openai-chat/` 中提供完整的 gpt-4.1 部署和可運作的實作：
+  - 完整的 Microsoft Foundry Models 基礎結構（gpt-4.1 模型部署）
+  - 具備對話歷程記錄的 Python 命令列聊天介面
+  - 整合 Key Vault，以安全儲存 API 金鑰
+  - 權杖使用量追蹤和成本估算
+  - 速率限制和錯誤處理
+  - 完整的 README，附有 35-45 分鐘部署指南
+  - 11 個可用於正式環境的檔案（Bicep 範本、Python 應用程式、設定）
 - **📚 文件練習**：在設定指南中新增實作練習：
   - 練習 1：多環境設定（15 分鐘）
   - 練習 2：祕密管理實作（10 分鐘）
-  - 明確成功準則與驗證步驟
-- **✅ 部署驗證**：新增部署指南驗證段落：
-  - 健康檢查程序
-  - 成功準則清單
-  - 所有部署指令的預期輸出
-  - 快速疑難排解參考
+  - 明確的成功條件和驗證步驟
+- **✅ 部署驗證**：在部署指南中新增驗證章節：
+  - 健全狀況檢查程序
+  - 成功條件檢查清單
+  - 所有部署命令的預期輸出
+  - 疑難排解快速參考
 
 #### 強化
-- **examples/README.md**：更新至 A 級品質（93%）：
-  - 在所有相關段落新增 azure-openai-chat
-  - 本地範例數量從 3 增至 4
-  - 加入 AI 應用範例表
-  - 整合至中階使用者快速開始指南
-  - 新增 Microsoft Foundry 範本章節
-  - 更新比較矩陣與技術探索部分
-- <strong>文件品質</strong>：docs 資料夾整體由 B+ (87%) 提升至 A- (92%)：
-
-  - 新增關鍵指令範例的預期輸出
-  - 包含配置變更的驗證步驟
-  - 強化實務操作的實作練習
+- **examples/README.md**：更新為 A 級品質（93%）：
+  - 在所有相關章節新增 azure-openai-chat
+  - 將本機範例數量從 3 個更新為 4 個
+  - 新增至 AI 應用程式範例表格
+  - 整合至中階使用者快速入門
+  - 新增至 Microsoft Foundry 範本章節
+  - 更新比較矩陣和技術探索章節
+- <strong>文件品質</strong>: 改善至 B+ (87%) → A- (92%) ，涵蓋 docs 資料夾：
+  - 在關鍵命令範例中新增預期輸出
+  - 加入設定變更的驗證步驟
+  - 透過實作練習強化動手學習
 
 #### 變更
-- <strong>學習進程</strong>：為中階學習者更好整合 AI 範例
-- <strong>文件結構</strong>：更多具體行動的練習並明確結果
-- <strong>驗證流程</strong>：為關鍵工作流程新增明確成功標準
+- <strong>學習進程</strong>: 為中階學習者更完善地整合 AI 範例
+- <strong>文件結構</strong>: 提供結果明確、可實際操作的練習
+- <strong>驗證流程</strong>: 為重要工作流程新增明確的成功條件
 
 #### 改善
-- <strong>開發者體驗</strong>：Microsoft Foundry Models 部署時間縮短為 35-45 分鐘（相較於複雜方案的 60-90 分鐘）
-- <strong>成本透明</strong>：Microsoft Foundry Models 範例清楚成本估算（每月 50-200 美元）
-- <strong>學習路徑</strong>：AI 開發者有明確入口，使用 azure-openai-chat
-- <strong>文件標準</strong>：預期輸出和驗證步驟一致性
+- <strong>開發人員體驗</strong>: 部署 Microsoft Foundry Models 現在只需 35–45 分鐘 (複雜替代方案則需 60–90 分鐘)
+- <strong>成本透明度</strong>: 明確的成本估算 ($50-200/月) 適用於 Microsoft Foundry Models 範例
+- <strong>學習路徑</strong>: AI 開發人員可透過 azure-openai-chat 找到明確的入門方式
+- <strong>文件標準</strong>: 一致的預期輸出與驗證步驟
 
-#### 驗證
-- ✅ Microsoft Foundry Models 範例可用 `azd up` 完全運作
-- ✅ 11 個實作檔案語法皆正確
-- ✅ README 指示與實際部署經驗相符
-- ✅ 文件連結更新超過 8 個位置
-- ✅ 範例索引準確反映 4 個本地範例
-- ✅ 表格中無重複外部連結
-- ✅ 所有導航參考正確
+#### 已驗證
+- ✅ Microsoft Foundry Models 範例可正常運作，並附有 `azd up`
+- ✅ 所有 11 個實作檔案的語法均正確
+- ✅ README 指示與實際部署體驗一致
+- ✅ 已更新 8 個以上位置的文件連結
+- ✅ 範例索引正確列出 4 個本機範例
+- ✅ 表格中沒有重複的外部連結
+- ✅ 所有導覽參照皆正確
 
 #### 技術實作
-- **Microsoft Foundry Models 架構**：gpt-4.1 + Key Vault + Container Apps 模式
-- <strong>安全性</strong>：已支援 Managed Identity，秘密存於 Key Vault
-- <strong>監控</strong>：整合 Application Insights
-- <strong>成本管理</strong>：代幣追蹤與使用優化
-- <strong>部署</strong>：單一 `azd up` 指令完成整套部署
+- **Microsoft Foundry Models 架構**: gpt-4.1 + Key Vault + Container Apps 模式
+- <strong>安全性</strong>: 可使用受控識別，機密資訊儲存於 Key Vault
+- <strong>監控</strong>: Application Insights 整合
+- <strong>成本管理</strong>: 權杖追蹤與使用量最佳化
+- <strong>部署</strong>: 單一 `azd up` 命令即可完成整個設定流程
 
 ### [v3.6.0] - 2025-11-19
 
 #### 重大更新：Container App 部署範例
-**本版本引入完整的生產級容器應用部署範例，透過 Azure Developer CLI (AZD) 並附完整文件，整合於學習路徑中。**
+**此版本透過 Azure Developer CLI (AZD)推出完整且適合正式環境使用的容器應用程式部署範例，並附上完整文件及學習路徑整合.**
 
 #### 新增
-- **🚀 Container App 範例**：新增本地範例於 `examples/container-app/`：
-  - [主導覽](examples/container-app/README.md)：容器部署全覽、快速入門、生產及進階模式
-  - [簡易 Flask API](../../examples/container-app/simple-flask-api)：適合初學者的 REST API，包含零規模擴展、健康檢查、監控與除錯
-  - [微服務架構](../../examples/container-app/microservices)：生產級多服務部署（API Gateway、產品、訂單、使用者、通知），非同步訊息、Service Bus、Cosmos DB、Azure SQL、分散式追蹤、藍綠／金絲雀部署
-- <strong>最佳實踐</strong>：針對容器工作負載的安全、監控、成本優化與 CI/CD 指導
-- <strong>程式碼範例</strong>：完整 `azure.yaml`、Bicep 範本及多語言服務實作（Python、Node.js、C#、Go）
-- <strong>測試與除錯</strong>：端對端測試流程、監控命令、故障排除指引
+- **🚀 Container App 範例**: 新增本機範例，位於 `examples/container-app/`:
+  - [總覽指南](examples/container-app/README.md)：完整介紹容器化部署、快速入門、正式環境及進階模式
+  - [簡易 Flask API](../../examples/container-app/simple-flask-api)適合初學者的 REST API，包含縮減至零、健康狀態探測、監控及疑難排解
+  - [微服務架構](../../examples/container-app/microservices)適合正式環境的多服務部署 (API 閘道、產品、訂單、使用者、通知)、非同步訊息、Service Bus、Cosmos DB、Azure SQL、分散式追蹤、藍綠部署/金絲雀部署
+- <strong>最佳做法</strong>: 容器化工作負載的安全性、監控、成本最佳化及 CI/CD 指引
+- <strong>程式碼範例</strong>: 完整範例 `azure.yaml`、Bicep 範本及多語言服務實作 (Python、Node.js、C#、Go)
+- <strong>測試與疑難排解</strong>: 端對端測試案例、監控命令、疑難排解指引
 
 #### 變更
-- **README.md**：新增功能並連結 Container App 範例，置於「本地範例 - 容器應用」下
-- **examples/README.md**：強調 Container App 範例，新增比較矩陣條目，並更新技術與架構參考
-- <strong>課程大綱與學習指南</strong>：引用新 Container App 範例及部署模式於相關章節
+- **README.md**: 更新內容，加入新的容器應用程式範例連結，並置於「本機範例 - 容器應用程式」之下
+- **範例/README.md**: 更新內容，醒目呈現容器應用程式範例、新增比較矩陣項目，並更新技術/架構參照
+- <strong>課程大綱與讀書指南</strong>: 更新內容，在相關章節中參照新的容器應用程式範例及部署模式
 
-#### 驗證
-- ✅ 全新範例可使用 `azd up` 部署且遵循最佳實踐
-- ✅ 文件跨鏈接與導航已更新
-- ✅ 範例涵蓋初階至進階場景，包括生產微服務
+#### 已驗證
+- ✅ 所有新範例皆可使用 `azd up` 部署，並遵循最佳做法
+- ✅ 已更新文件交互連結與導覽
+- ✅ 範例涵蓋從初學者到進階的情境，包括正式環境微服務
 
 #### 備註
-- <strong>範圍</strong>：僅限英文文件及範例
-- <strong>後續步驟</strong>：未來版本將擴增更多先進容器模式與 CI/CD 自動化
+- <strong>範圍</strong>: 僅包含英文文件與範例
+- <strong>後續步驟</strong>: 未來版本將加入更多進階容器模式及 CI/CD 自動化
 
 ### [v3.5.0] - 2025-11-19
 
-#### 產品品牌更新：Microsoft Foundry
-**本版本於所有英文文件中，全面將產品名稱從「Microsoft Foundry」變更為「Microsoft Foundry」，反映微軟官方品牌更新。**
+#### 產品重新命名：Microsoft Foundry
+**此版本在所有英文文件中，將產品名稱從「Microsoft Foundry」全面更名為「Microsoft Foundry」，以反映 Microsoft 的官方重新命名.**
 
 #### 變更
-- **🔄 產品名稱更新**：從「Microsoft Foundry」全面重命名為「Microsoft Foundry」
-  - 更新位於 `docs/` 資料夾中所有英文文件參考
-  - 資料夾更名：`docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - 檔案更名：`azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - 總計更新 7 個文件中 23 處內容參考
+- **🔄 產品名稱更新**: 將「Microsoft Foundry」全面更名為「Microsoft Foundry」
+  - 更新英文文件中位於 `docs/` 資料夾
+  - 重新命名資料夾： `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - 重新命名檔案： `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - 總計：在 7 個文件檔案中更新了 23 處內容參照
 
-- **📁 資料夾結構變更**：
-  - `docs/ai-foundry/` 更名為 `docs/microsoft-foundry/`
-  - 所有交叉參照更新以反映新資料夾結構
-  - 全文件導航連結驗證無誤
+- **📁 資料夾結構變更**:
+  - `docs/ai-foundry/` 已重新命名為 `docs/microsoft-foundry/`
+  - 已更新所有交互參照，以反映新的資料夾結構
+  - 已驗證所有文件中的導覽連結
 
-- **📄 檔案重新命名**：
-  - `azure-ai-foundry-integration.md` 改名為 `microsoft-foundry-integration.md`
-  - 所有內部連結皆更新對應新檔名
+- **📄 檔案重新命名**:
+  - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - 已更新所有內部連結，使其指向新的檔名
 
-#### 更新檔案
-- <strong>章節文件</strong>（7 個檔案）：
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 處導航連結更新
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 處產品名稱參考更新
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - 先前已使用 Microsoft Foundry
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 處參考更新（概覽、社群回饋、文件）
-  - `docs/getting-started/azd-basics.md` - 4 處交叉參照更新
-  - `docs/getting-started/first-project.md` - 2 處章節導航連結更新
-  - `docs/getting-started/installation.md` - 2 處下一章節連結更新
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 處參考更新（導航、Discord 社群）
-  - `docs/troubleshooting/common-issues.md` - 1 處導航連結更新
-  - `docs/troubleshooting/debugging.md` - 1 處導航連結更新
+#### 已更新的檔案
+- <strong>章節文件</strong> (7 個檔案):
+  - `docs/microsoft-foundry/ai-model-deployment.md` - 更新 3 個導覽連結
+  - `docs/microsoft-foundry/ai-workshop-lab.md` - 更新 4 處產品名稱參照
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - 已使用 Microsoft Foundry (（先前更新已完成）)
+  - `docs/microsoft-foundry/production-ai-practices.md` - 更新 3 處參照 (（總覽、社群意見回饋、文件）)
+  - `docs/getting-started/azd-basics.md` - 更新 4 個交互參照連結
+  - `docs/getting-started/first-project.md` - 更新 2 個章節導覽連結
+  - `docs/getting-started/installation.md` - 更新 2 個下一章連結
+  - `docs/troubleshooting/ai-troubleshooting.md` - 更新 3 處參照 (（導覽、Discord 社群）)
+  - `docs/troubleshooting/common-issues.md` - 更新 1 個導覽連結
+  - `docs/troubleshooting/debugging.md` - 更新 1 個導覽連結
 
-- <strong>課程結構檔案</strong>（2 個檔案）：
-  - `README.md` - 17 處參考更新（課程概覽、章節標題、範本區塊、社群洞見）
-  - `course-outline.md` - 14 處參考更新（概覽、學習目標、章節資源）
+- <strong>課程結構檔案</strong> (2 個檔案):
+  - `README.md` - 更新 17 處參照 (（課程總覽、章節標題、範本章節、社群見解）)
+  - `course-outline.md` - 更新 14 處參照 (（總覽、學習目標、課程資源）)
 
-#### 驗證
-- ✅ 英文文件中不再包含「ai-foundry」資料夾路徑參考
-- ✅ 英文文件中不再有「Microsoft Foundry」產品名稱參考殘留
-- ✅ 所有依新資料夾結構的導航連結皆正常運作
-- ✅ 完成檔案與資料夾更名
-- ✅ 章節間交叉參考已驗證無誤
+#### 已驗證
+- ✅ 英文文件中不再有任何「ai-foundry」資料夾路徑參照
+- ✅ 英文文件中不再有任何「Microsoft Foundry」產品名稱參照
+- ✅ 新資料夾結構中的所有導覽連結均可正常使用
+- ✅ 已成功完成檔案與資料夾重新命名
+- ✅ 已驗證各章節之間的交互參照
 
 #### 備註
-- <strong>範圍</strong>：本次變更僅限於 `docs/` 資料夾中的英文文件
-- <strong>翻譯版</strong>：翻譯資料夾 (`translations/`) 尚未更新
-- <strong>研討會</strong>：工作坊材料 (`workshop/`) 尚未更新
-- <strong>範例</strong>：範例檔案可能仍然引用舊名（將於未來版本處理）
-- <strong>外部連結</strong>：外部 URL 及 GitHub 倉庫連結維持原狀
+- <strong>範圍</strong>: 變更僅套用於 `docs/` 資料夾中的英文文件
+- <strong>翻譯</strong>: 翻譯資料夾 (`translations/`) 此版本未更新
+- <strong>工作坊</strong>: 工作坊教材 (`workshop/`) 此版本未更新
+- <strong>範例</strong>: 範例檔案可能仍使用舊名稱 (將於未來更新中處理)
+- <strong>外部連結</strong>: 外部 URL 與 GitHub 儲存庫參照維持不變
 
-#### 參與者遷移指南
-若您有本地分支或文檔仍指向舊結構：
-1. 更新資料夾參考：`docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. 更新檔案參考：`azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+#### 貢獻者遷移指南
+如果您的本機分支或文件仍參照舊結構：
+1. 更新資料夾參照： `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. 更新檔案參照： `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
 3. 替換產品名稱：「Microsoft Foundry」→「Microsoft Foundry」
-4. 確認所有內部文件連結仍可正常使用
+4. 確認所有內部文件連結仍可正常運作
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### 基礎建設預覽與驗證強化
-**本版本全面支援 Azure Developer CLI 新增的基礎建設預覽功能並提升工作坊使用者體驗。**
+#### 基礎結構預覽與驗證功能增強
+**此版本全面支援 Azure Developer CLI 新推出的預覽功能，並改善工作坊使用者體驗.**
 
 #### 新增
-- **🧪 azd provision --preview 功能文件**：涵蓋全新基礎建設預覽功能
-  - 指令參考與用法示例收錄於速查表
-  - 預置指南中詳述整合、應用案例與優勢
-  - 預檢查機制整合以強化安全部署驗證
-  - 入門指南更新，導入安全優先的部署實務
-- **🚧 工作坊狀態橫幅**：專業 HTML 橫幅顯示工作坊開發狀態
-  - 漸層設計搭配施工指示，清晰溝通用戶
-  - 最新更新時間戳示透明度
-  - 支援各類裝置的行動響應式設計
+- **🧪 azd provision --preview 功能文件**: 完整介紹新的基礎結構預覽功能
+  - 速查表中的命令參考與使用範例
+  - 在佈建指南中詳細說明整合方式、使用案例及優點
+  - 整合部署前檢查，讓部署驗證更安全
+  - 更新入門指南，介紹安全優先的部署實務
+- **🚧 工作坊狀態橫幅**: 以專業的 HTML 橫幅標示工作坊開發狀態
+  - 採用漸層設計及施工指示標記，清楚傳達資訊給使用者
+  - 顯示最後更新時間，確保資訊透明
+  - 適用於各類裝置的行動裝置回應式設計
 
 #### 強化
-- <strong>基礎建設安全性</strong>：整個部署文件中整合預覽功能
-- <strong>部署前驗證</strong>：自動化腳本新增基礎建設預覽測試
-- <strong>開發流程</strong>：更新指令序列，將預覽納入最佳實務
-- <strong>工作坊體驗</strong>：明確告知用戶內容開發狀態
+- <strong>基礎結構安全性</strong>: 在整份部署文件中整合預覽功能
+- <strong>部署前驗證</strong>: 自動化指令碼現在會納入基礎結構預覽測試
+- <strong>開發人員工作流程</strong>: 更新命令順序，將預覽納入最佳做法
+- <strong>工作坊體驗</strong>: 明確告知使用者內容目前的開發狀態
 
 #### 變更
-- <strong>部署最佳實務</strong>：建議採用預覽優先工作流程
-- <strong>文件流程</strong>：基礎建設驗證提前納入學習流程
-- <strong>工作坊呈現</strong>：專業狀態通知並附明確開發時程
+- <strong>部署最佳做法</strong>: 現在建議採用預覽優先的工作流程
+- <strong>文件流程</strong>: 將基礎結構驗證提前至學習流程的早期階段
+- <strong>工作坊呈現方式</strong>: 以專業方式清楚說明狀態與開發時程
 
-#### 改進
-- <strong>安全優先</strong>：基礎建設變更可於部署前驗證
-- <strong>團隊協作</strong>：可分享預覽結果以供審核與批准
-- <strong>成本意識</strong>：部署前更清楚預算與資源花費
-- <strong>風險降低</strong>：透過先行驗證減少部署失敗
+#### 改善
+- <strong>安全優先的方法</strong>: 現在可在部署前驗證基礎結構變更
+- <strong>團隊協作</strong>: 可分享預覽結果，以供審查與核准
+- <strong>成本意識</strong>: 在佈建前更了解資源成本
+- <strong>風險降低</strong>: 透過事前驗證減少部署失敗
 
 #### 技術實作
-- <strong>多文件整合</strong>：4 個關鍵檔案中均有預覽功能文件
-- <strong>指令範例</strong>：文件中保持一致語法與範例
-- <strong>最佳實務整合</strong>：驗證流程與指令腳本內均含預覽
-- <strong>視覺標示</strong>：明確「NEW」標記讓新功能易於發現
+- <strong>多文件整合</strong>: 在 4 個重要檔案中記錄預覽功能
+- <strong>命令模式</strong>: 整份文件採用一致的語法與範例
+- <strong>整合最佳做法</strong>: 在驗證工作流程與指令碼中納入預覽功能
+- <strong>視覺提示</strong>: 以明確的「全新」功能標示，方便使用者發現
 
-#### 工作坊基礎建設
-- <strong>狀態通知</strong>：專業 HTML 橫幅搭配漸層樣式
-- <strong>用戶體驗</strong>：清楚說明開發狀態，避免誤解
-- <strong>專業呈現</strong>：維持倉庫可信度並設立期望
-- <strong>時程透明</strong>：2025 年 10 月最後更新時間標示
+#### 工作坊基礎結構
+- <strong>狀態傳達</strong>: 採用漸層樣式的專業 HTML 橫幅
+- <strong>使用者體驗</strong>: 清楚標示開發狀態，避免造成混淆
+- <strong>專業呈現</strong>: 在建立明確預期的同時維護儲存庫的可信度
+- <strong>時程透明度</strong>: 標示 2025 年 10 月的最後更新時間，確保資訊可追溯
 
 ### [v3.3.0] - 2025-09-24
 
-#### 強化工作坊材料與互動學習體驗
-**本版本引入全面的瀏覽器互動式工作坊指南及結構化學習路徑。**
+#### 強化工作坊教材與互動式學習體驗
+**此版本提供完整的工作坊教材，包括瀏覽器式互動指南及結構化學習路徑.**
 
 #### 新增
-- **🎥 互動式工作坊指南**：基於瀏覽器的工作坊體驗，搭配 MkDocs 預覽功能
-- **📝 結構性工作坊指導**：7 步驟引導式學習流程，從探索至自訂化
-  - 0-介紹：工作坊概覽與設定
-  - 1-選擇 AI 模板：範本探索與選擇過程
-  - 2-驗證 AI 模板：部署與驗證程序
-  - 3-拆解 AI 模板：理解模板架構
-  - 4-配置 AI 模板：設定與自訂
-  - 5-自訂 AI 模板：進階修改與迭代
-  - 6-拆除基礎設施：清理與資源管理
-  - 7-結束：總結與後續步驟
-- **🛠️ 工作坊工具**：使用 MkDocs 配置 Material 主題提升學習體驗
-- **🎯 實務學習路徑**：3 步驟法 （探索 → 部署 → 自訂）
-- **📱 GitHub Codespaces 整合**：無縫開發環境設定
+- **🎥 互動式工作坊指南**: 可在瀏覽器中使用的工作坊體驗，支援 MkDocs 預覽功能
+- **📝 結構化工作坊指引**: 從探索到自訂的 7 步驟引導式學習路徑
+  - 0-Introduction：工作坊總覽與設定
+  - 1-Select-AI-Template：範本探索與選取流程
+  - 2-Validate-AI-Template：部署與驗證程序
+  - 3-Deconstruct-AI-Template：了解範本架構
+  - 4-Configure-AI-Template：設定與自訂
+  - 5-Customize-AI-Template：進階修改與反覆調整
+  - 6-Teardown-Infrastructure：清除與資源管理
+  - 7-Wrap-up：總結與後續步驟
+- **🛠️ 工作坊工具**: 使用 Material 主題的 MkDocs 設定，提供更完善的學習體驗
+- **🎯 實作學習路徑**: 三步驟方法 (探索 → 部署 → 自訂)
+- **📱 GitHub Codespaces 整合**: 輕鬆設定開發環境
 
 #### 強化
-- **AI 工作坊實驗室**：擴展為 2-3 小時完整結構化學習體驗
-- <strong>工作坊文件</strong>：專業呈現，具導航與視覺輔助
-- <strong>學習進程</strong>：從範本選擇到生產部署明確指導
-- <strong>開發者體驗</strong>：整合工具以簡化開發流程
+- **AI 工作坊實驗室**: 擴充為完整的 2–3 小時結構化學習體驗
+- <strong>工作坊文件</strong>: 提供專業呈現方式、導覽與視覺輔助
+- <strong>學習進程</strong>: 從選取範本到部署至正式環境，提供清楚的逐步指引
+- <strong>開發人員體驗</strong>: 整合工具，簡化開發工作流程
 
 #### 改善
-- <strong>可及性</strong>：瀏覽器介面具備搜尋、複製代碼與主題切換
-- <strong>自定節奏學習</strong>：工作坊架構彈性適應不同學習速度
-- <strong>實務應用</strong>：真實 AI 模板部署範例
-- <strong>社群整合</strong>：Discord 支援與合作
+- <strong>易用性</strong>: 提供瀏覽器介面，支援搜尋、複製功能及主題切換
+- <strong>自主學習</strong>: 彈性的工作坊架構，適用於不同的學習速度
+- <strong>實際應用</strong>: 真實世界的 AI 範本部署情境
+- <strong>社群整合</strong>: 整合 Discord，支援工作坊交流與協作
 
 #### 工作坊功能
-- <strong>內建搜尋</strong>：快速關鍵字與課程查找
-- <strong>代碼區塊複製</strong>：滑鼠懸停即複製所有範例代碼
-- <strong>主題切換</strong>：支援深色／淺色模式
-- <strong>視覺資產</strong>：截圖與圖解加強理解
-- <strong>協助整合</strong>：直接連結 Discord 社群支援
+- <strong>內建搜尋</strong>: 快速搜尋關鍵字與課程
+- <strong>複製程式碼區塊</strong>: 所有程式碼範例皆可在游標懸停時複製
+- <strong>主題切換</strong>: 深色/與淺色模式，滿足不同偏好
+- <strong>視覺素材</strong>: 提供螢幕擷取畫面與圖表，幫助深入理解
+- <strong>說明整合</strong>: 直接前往 Discord 尋求社群支援
 
 ### [v3.2.0] - 2025-09-17
 
-#### 大幅調整導航與章節化學習系統
-**本版本導入完整章節式學習架構，全面增強倉庫內的導航體驗。**
+#### 重大導覽重整與章節式學習系統
+**此版本在整個儲存庫中導入完整的章節式學習架構，並強化導覽功能.**
 
 #### 新增
-- **📚 章節式學習系統**：將整個課程重構為 8 個循序漸進的學習章節
-  - 第一章：基礎與快速入門 (⭐ - 30-45 分鐘)
-  - 第二章：AI 優先開發 (⭐⭐ - 1-2 小時)
-  - 第三章：配置與身份驗證 (⭐⭐ - 45-60 分鐘)
-  - 第四章：基礎建設即程式碼與部署 (⭐⭐⭐ - 1-1.5 小時)
-  - 第五章：多代理 AI 解決方案 (⭐⭐⭐⭐ - 2-3 小時)
-  - 第六章：部署前驗證與規劃 (⭐⭐ - 1 小時)
-  - 第七章：故障排除與除錯 (⭐⭐ - 1-1.5 小時)
-  - 第八章：生產與企業實踐 (⭐⭐⭐⭐ - 2-3 小時)
-- **📚 完整導航系統**：所有文件均設置一致的導航標題與頁尾
-- **🎯 進度追蹤**：課程完成核對清單與學習驗證系統
-- **🗺️ 學習路徑指引**：為不同經驗層及目標提供明確入口
-- **🔗 交叉參考導航**：清楚連結相關章節與先決條件
+- **📚 章節式學習系統**: 將整套課程重新規劃為 8 個循序漸進的學習章節
+  - 第 1 章：基礎與快速入門 (⭐ - 30–45 分鐘)
+  - 第 2 章：AI 優先開發 (⭐⭐ - 1–2 小時)
+  - 第 3 章：設定與驗證 (⭐⭐ - 45–60 分鐘)
+  - 第 4 章：基礎結構即程式碼與部署 (⭐⭐⭐ - 1–1.5 小時)
+  - 第 5 章：多代理程式 AI 解決方案 (⭐⭐⭐⭐ - 2–3 小時)
+  - 第 6 章：部署前驗證與規劃 (⭐⭐ - 1 小時)
+  - 第 7 章：疑難排解與偵錯 (⭐⭐ - 1–1.5 小時)
+  - 第 8 章：正式環境與企業模式 (⭐⭐⭐⭐ - 2–3 小時)
+- **📚 完整的導覽系統**: 所有文件均採用一致的導覽頁首與頁尾
+- **🎯 進度追蹤**: 課程完成檢查清單與學習驗證系統
+- **🗺️ 學習路徑指引**: 為不同經驗程度與目標提供明確的入門方式
+- **🔗 交互參照導覽**: 清楚連結相關章節與先修內容
 
 #### 強化
-- **README 結構**：改造為章節制組織的結構化學習平台
-- <strong>文件導航</strong>：每頁納入章節上下文與進程指引
-- <strong>範本組織</strong>：範例與模板映射至適合的學習章節
-
-- <strong>資源整合</strong>：與相關章節連結的速查表、常見問答與學習指南
-- <strong>工作坊整合</strong>：對應多個章節學習目標的實作實驗室
+- **README 結構**: 改造成採用章節式架構的結構化學習平台
+- <strong>文件導覽</strong>: 每一頁現在都包含章節脈絡與學習進度指引
+- <strong>範本組織方式</strong>: 將範例與範本對應至適當的學習章節
+- <strong>資源整合</strong>: 將速查表、常見問題與讀書指南連結至相關章節
+- <strong>工作坊整合</strong>: 將實作實驗室對應至多個章節的學習目標
 
 #### 變更
-- <strong>學習進程</strong>：從線性文件轉換為靈活的章節式學習
-- <strong>設定放置位置</strong>：將設定指南重新定位為第3章以優化學習流程
-- **AI內容整合**：在整個學習過程中更好地整合AI專屬內容
-- <strong>生產內容</strong>：第8章匯整進階模式，專為企業學習者設計
+- <strong>學習進程</strong>：從線性文件轉變為彈性的章節式學習
+- <strong>組態指南位置</strong>：將組態指南重新安排為第 3 章，讓學習流程更加順暢
+- **AI 內容整合**：在整個學習過程中更完善地整合 AI 專屬內容
+- <strong>正式環境內容</strong>：將進階模式整合至第 8 章，適合企業學習者
 
-#### 改善
-- <strong>使用者體驗</strong>：清晰的導航麵包屑與章節進度指示
-- <strong>無障礙設計</strong>：一致的導航模式便於課程瀏覽
-- <strong>專業呈現</strong>：大學風格課程結構，適合學術與企業培訓
-- <strong>學習效率</strong>：透過改進的組織結構減少查找相關內容的時間
+#### 改進項目
+- <strong>使用者體驗</strong>：清楚的導覽麵包屑與章節進度指示
+- <strong>無障礙性</strong>：一致的導覽模式，讓課程瀏覽更輕鬆
+- <strong>專業呈現</strong>：適合學術與企業訓練的大學式課程架構
+- <strong>學習效率</strong>：透過改善組織方式，縮短尋找相關內容所需的時間
 
 #### 技術實作
-- <strong>導航標頭</strong>：40多個文件中標準化章節導航
-- <strong>頁腳導航</strong>：一致的進度引導與章節完成指示
-- <strong>交叉連結</strong>：全面的內部連結系統連接相關概念
-- <strong>章節對應</strong>：模板與範例明確對應學習目標
+- <strong>導覽標頭</strong>：在 40 多個文件檔案中統一章節導覽
+- <strong>頁尾導覽</strong>：一致的進度指引與章節完成指示
+- <strong>交叉連結</strong>：完善的內部連結系統，串聯相關概念
+- <strong>章節對應</strong>：範本與範例皆清楚對應學習目標
 
 #### 學習指南強化
-- **📚 全面學習目標**：重組學習指南對應8章系統
-- **🎯 章節評量**：每章包含具體學習目標與實務練習
-- **📋 進度追蹤**：具可量化結果與完成清單的每週學習計畫
-- **❓ 評量問題**：針對各章節的知識驗證題與專業成果
-- **🛠️ 實務練習**：實機部署情境與故障排除活動
-- **📊 技能進階**：明確從基礎概念到企業模式的職涯發展焦點
-- **🎓 證照框架**：專業發展成果與社群認可系統
-- **⏱️ 時間管理**：有里程碑驗證的結構化10週學習計畫
+- **📚 完整的學習目標**：重新建構學習指南，以符合 8 章節系統
+- **🎯 依章節進行評量**：每章都包含特定學習目標與實作練習
+- **📋 進度追蹤**：每週學習時程，包含可衡量的成果與完成檢查清單
+- **❓ 評量問題**：每章皆提供知識驗證問題，並具備專業成果
+- **🛠️ 實作練習**：透過真實部署情境與疑難排解，進行動手操作
+- **📊 技能進程**：從基本概念到企業級模式的明確進階路徑，著重職涯發展
+- **🎓 認證架構**：專業發展成果與社群認可系統
+- **⏱️ 時程管理**：結構化的 10 週學習計畫，並設有里程碑驗證
 
 ### [v3.1.0] - 2025-09-17
 
-#### 強化多代理AI解決方案
-**此版本改進零售多代理解決方案，優化代理命名與文件內容。**
+#### 強化多代理程式 AI 解決方案
+**此版本透過改進代理程式命名與強化文件，改善多代理程式零售解決方案。**
 
 #### 變更
-- <strong>多代理術語</strong>：將零售多代理解決方案中的 "Cora agent" 全面替換為 "Customer agent" 以增進清晰度
-- <strong>代理架構</strong>：更新所有文件、ARM模板與程式碼範例，統一使用 "Customer agent" 命名
-- <strong>配置範例</strong>：現代化代理配置模式並更新命名規則
-- <strong>文件一致性</strong>：確保所有引用均使用專業且具描述性的代理名稱
+- <strong>多代理程式術語</strong>：在零售多代理程式解決方案中，全面將「Cora agent」替換為「Customer agent」，使其更易於理解
+- <strong>代理程式架構</strong>：更新所有文件、ARM 範本與程式碼範例，統一使用「Customer agent」命名
+- <strong>組態範例</strong>：採用更新的命名慣例，改良代理程式組態模式
+- <strong>文件一致性</strong>：確保所有參照皆使用專業且具描述性的代理程式名稱
 
-#### 強化
-- **ARM模板套件**：更新 retail-multiagent-arm-template，包含 Customer agent 參考
-- <strong>架構圖</strong>：刷新 Mermaid 架構圖，更新代理命名
-- <strong>程式碼範例</strong>：Python 類別與實作範例改用 CustomerAgent 命名
-- <strong>環境變數</strong>：所有部署腳本使用 CUSTOMER_AGENT_NAME 命名規則
+#### 強化項目
+- **ARM 範本套件**：更新 retail-multiagent-arm-template，加入 Customer agent 參照
+- <strong>架構圖</strong>：更新 Mermaid 圖表中的代理程式命名
+- <strong>程式碼範例</strong>：Python 類別與實作範例現在使用 CustomerAgent 命名
+- <strong>環境變數</strong>：更新所有部署指令碼，使用 CUSTOMER_AGENT_NAME 慣例
 
-#### 改善
-- <strong>開發者體驗</strong>：文件中代理角色與職責更加清晰
-- <strong>生產準備</strong>：更符合企業命名慣例
-- <strong>學習資源</strong>：為教育用途提供更直觀的代理命名
-- <strong>模板可用性</strong>：簡化代理功能與部署模式的理解
+#### 改進項目
+- <strong>開發人員體驗</strong>：在文件中更清楚說明代理程式的角色與責任
+- <strong>正式環境就緒度</strong>：更符合企業命名慣例
+- <strong>學習教材</strong>：採用更直覺的代理程式命名，便於教學
+- <strong>範本易用性</strong>：簡化對代理程式功能與部署模式的理解
 
-#### 技術細節
-- 更新 Mermaid 架構圖引用 CustomerAgent
-- Python 範例中將 CoraAgent 類名替換為 CustomerAgent
-- 修改 ARM JSON 配置，使用 "customer" 代理類型
-- 環境變數從 CORA_AGENT_* 更新為 CUSTOMER_AGENT_*
-- 更新所有部署命令與容器配置
+#### 技術詳細資料
+- 更新 Mermaid 架構圖，加入 CustomerAgent 參照
+- 在 Python 範例中將類別名稱 CoraAgent 替換為 CustomerAgent
+- 修改 ARM 範本 JSON 組態，使用「customer」代理程式類型
+- 將環境變數從 CORA_AGENT_* 更新為 CUSTOMER_AGENT_* 模式
+- 更新所有部署命令與容器組態
 
 ### [v3.0.0] - 2025-09-12
 
-#### 重大變更 - AI開發者專注與 Microsoft Foundry 整合
-**此版本將倉庫轉型為專注AI的完整學習資源，並整合 Microsoft Foundry。**
+#### 重大變更 - 著重 AI 開發人員並整合 Microsoft Foundry
+**此版本將存放庫轉型為完整的 AI 導向學習資源，並整合 Microsoft Foundry。**
 
 #### 新增
-- **🤖 AI優先學習路徑**：全面重組，優先支援AI開發者及工程師
-- **Microsoft Foundry 整合指南**：完備的 AZD 與 Microsoft Foundry 服務連接文件
-- **AI模型部署模式**：涵蓋模型選擇、配置及生產部署策略的詳細指南
-- **AI工作坊實驗室**：2-3小時實作課程，教導將AI應用轉為可由AZD部署的解決方案
-- **生產AI最佳實踐**：企業等級擴充、監控與安全模範
-- **AI專屬除錯指南**：涵蓋 Microsoft Foundry 模型、認知服務及AI部署問題的全面除錯
-- **AI模板集**：精選 Microsoft Foundry 模板及難易度評級
-- <strong>工作坊教材</strong>：完善的工作坊結構含實作實驗室與參考資料
+- **🤖 AI 優先學習路徑**：全面重新建構，優先服務 AI 開發人員與工程師
+- **Microsoft Foundry 整合指南**：提供 AZD 與 Microsoft Foundry 服務連線的完整文件
+- **AI 模型部署模式**：詳細說明模型選擇、組態與正式環境部署策略
+- **AI 工作坊實驗室**：提供 2-3 小時的實作工作坊，將 AI 應用程式轉換為可透過 AZD 部署的解決方案
+- **正式環境 AI 最佳做法**：可供企業採用的模式，用於擴充、監視及保護 AI 工作負載
+- **AI 專屬疑難排解指南**：針對 Microsoft Foundry Models、Cognitive Services 與 AI 部署問題提供完整的疑難排解資訊
+- **AI 範本集**：精選 Microsoft Foundry 範本，並標示複雜度評級
+- <strong>工作坊教材</strong>：完整的工作坊架構，包含實作實驗室與參考資料
 
-#### 強化
-- **README結構**：聚焦AI開發者，並有Microsoft Foundry Discord社群45%的興趣數據支撐
-- <strong>學習路徑</strong>：除傳統學生及DevOps工程師路徑外，新增專屬AI開發者旅程
-- <strong>模板推薦</strong>：特色AI模板包括 azure-search-openai-demo、contoso-chat 與 openai-chat-app-quickstart
-- <strong>社群整合</strong>：增強Discord社群支援，設立AI專區頻道與討論
+#### 強化項目
+- **README 架構**：著重 AI 開發人員，並納入來自 Microsoft Foundry Discord 的 45% 社群興趣數據
+- <strong>學習路徑</strong>：除了學生與 DevOps 工程師的傳統路徑，也提供專屬的 AI 開發人員學習歷程
+- <strong>範本推薦</strong>：精選 AI 範本，包括 azure-search-openai-demo、contoso-chat 與 openai-chat-app-quickstart
+- <strong>社群整合</strong>：強化 Discord 社群支援，新增 AI 專屬頻道與討論
 
-#### 安全與生產焦點
-- <strong>管理身分模式</strong>：AI專用認證與安全設定
-- <strong>成本優化</strong>：AI工作負載的token使用量追蹤與預算控管
-- <strong>多區域部署</strong>：全球AI應用部署策略
-- <strong>效能監控</strong>：AI專屬指標與Application Insights整合
+#### 安全性與正式環境焦點
+- <strong>受控識別模式</strong>：AI 專屬的驗證與安全性組態
+- <strong>成本最佳化</strong>：AI 工作負載的 Token 使用量追蹤與預算控制
+- <strong>多區域部署</strong>：全球部署 AI 應用程式的策略
+- <strong>效能監視</strong>：AI 專屬指標與 Application Insights 整合
 
 #### 文件品質
-- <strong>線性課程結構</strong>：從入門到進階AI部署模式的邏輯進階
-- **已驗證URL**：所有外部倉庫連結均測試可用
-- <strong>完整參考</strong>：所有內部文件連結皆有效
-- <strong>生產就緒</strong>：配合真實案例的企業部署模式
+- <strong>線性課程架構</strong>：從初學者逐步進階至 AI 部署進階模式
+- **已驗證的 URL**：已確認所有外部存放庫連結有效且可存取
+- <strong>完整參考資料</strong>：已驗證所有內部文件連結，確保其正常運作
+- <strong>正式環境就緒</strong>：提供企業部署模式與真實案例
 
 ### [v2.0.0] - 2025-09-09
 
-#### 重大變更 - 倉庫重新結構與專業提升
-**此版本象徵倉庫結構與內容呈現的重大重整。**
+#### 重大變更 - 存放庫重構與專業度提升
+**此版本大幅改造存放庫架構與內容呈現方式。**
 
 #### 新增
-- <strong>結構化學習框架</strong>：所有文件頁面新增介紹、學習目標與學習成果區塊
-- <strong>導航系統</strong>：整合前後課程連結，指引學習流程
-- <strong>學習指南</strong>：完善 study-guide.md，含學習目標、練習與評量材料
-- <strong>專業呈現</strong>：移除所有emoji圖示，提升可及性與專業外觀
-- <strong>內容結構強化</strong>：改進學習資源的組織與流程
+- <strong>結構化學習架構</strong>：現在所有文件頁面皆包含簡介、學習目標與學習成果章節
+- <strong>導覽系統</strong>：在所有文件中新增上一課／下一課連結，引導學習進程
+- <strong>學習指南</strong>：完整的 study-guide.md，包含學習目標、練習題與評量教材
+- <strong>專業呈現</strong>：移除所有表情符號圖示，提升無障礙性與專業外觀
+- <strong>強化內容架構</strong>：改善學習教材的組織方式與流程
 
 #### 變更
-- <strong>文件格式</strong>：標準化所有文件，採用一致且聚焦學習的結構
-- <strong>導航流程</strong>：實現學習資料的邏輯進展
-- <strong>內容呈現</strong>：移除裝飾元素，採用清晰且專業的格式
-- <strong>連結結構</strong>：更新所有內部連結以支持新導航系統
+- <strong>文件格式</strong>：統一所有文件，使其採用一致且著重學習的架構
+- <strong>導覽流程</strong>：在所有學習教材中實作符合邏輯的進程
+- <strong>內容呈現</strong>：移除裝飾元素，改採清晰、專業的格式
+- <strong>連結架構</strong>：更新所有內部連結，以支援新的導覽系統
 
-#### 改善
-- <strong>無障礙設計</strong>：移除對emoji的依賴，提高螢幕閱讀器相容性
-- <strong>專業外觀</strong>：乾淨、學術風格呈現，適合企業學習
-- <strong>學習體驗</strong>：結構化方式，為每課節設明確目標與成果
-- <strong>內容組織</strong>：強化相關主題間的邏輯連結與流程
+#### 改進項目
+- <strong>無障礙性</strong>：移除對表情符號的依賴，提升與螢幕閱讀器的相容性
+- <strong>專業外觀</strong>：簡潔的學術風格呈現方式，適合企業學習
+- <strong>學習體驗</strong>：採用結構化方法，為每堂課明確訂定目標與成果
+- <strong>內容組織</strong>：改善邏輯流程，並加強相關主題之間的連結
 
 ### [v1.0.0] - 2025-09-09
 
-#### 初始發布 - 全面AZD學習資源庫
+#### 初始版本 - 完整的 AZD 學習存放庫
 
 #### 新增
 - <strong>核心文件架構</strong>
-  - 完整入門指南系列
-  - 全面部署與資源提供文件
-  - 詳細除錯與故障排解指引
+  - 完整的入門指南系列
+  - 完整的部署與佈建文件
+  - 詳細的疑難排解資源與偵錯指南
   - 部署前驗證工具與程序
 
 - <strong>入門模組</strong>
-  - AZD 基礎知識：核心概念與術語
-  - 安裝指南：平台特定安裝指示
-  - 設定指南：環境設置與認證
-  - 首個專案教學：逐步實作學習
+  - AZD 基礎：核心概念與術語
+  - 安裝指南：依平台提供的設定指示
+  - 組態指南：環境設定與驗證
+  - 第一個專案教學課程：逐步動手學習
 
-- <strong>部署與資源提供模組</strong>
-  - 部署指南：完整工作流程文件
-  - 資源提供指南：以Bicep實現基礎架構即程式碼
-  - 生產部署最佳實踐
+- <strong>部署與佈建模組</strong>
+  - 部署指南：完整的工作流程文件
+  - 佈建指南：使用 Bicep 進行基礎結構即程式碼
+  - 正式環境部署的最佳做法
   - 多服務架構模式
 
 - <strong>部署前驗證模組</strong>
-  - 容量規劃：Azure資源可用性驗證
-  - SKU選擇：完整服務層級指引
-  - 預檢檢查：自動化驗證腳本（PowerShell與Bash）
+  - 容量規劃：驗證 Azure 資源可用性
+  - SKU 選擇：完整的服務層級指引
+  - 飛行前檢查：自動化驗證指令碼（PowerShell 和 Bash）
   - 成本估算與預算規劃工具
 
-- <strong>故障排解模組</strong>
-  - 常見問題：頻繁遇見的問題與解決
-  - 除錯指南：系統化排錯方法
+- <strong>疑難排解模組</strong>
+  - 常見問題：常遇到的問題與解決方案
+  - 偵錯指南：系統化疑難排解方法
   - 進階診斷技術與工具
-  - 效能監控與優化
+  - 效能監視與最佳化
 
 - <strong>資源與參考資料</strong>
-  - 命令速查表：重要命令快速參考
-  - 詞彙表：完整術語與縮寫定義
-  - FAQ：詳細常見問題解答
-  - 外部資源連結與社群連結
+  - 命令速查表：重要命令的快速參考
+  - 詞彙表：完整的術語與縮寫定義
+  - 常見問題集：常見問題的詳細解答
+  - 外部資源連結與社群交流管道
 
-- <strong>範例與模板</strong>
-  - 簡單Web應用範例
-  - 靜態網站部署模板
-  - 容器應用設定
-  - 數據庫整合模式
+- <strong>範例與範本</strong>
+  - 簡易 Web 應用程式範例
+  - 靜態網站部署範本
+  - 容器應用程式組態
+  - 資料庫整合模式
   - 微服務架構範例
   - 無伺服器函式實作
 
-#### 特點
-- <strong>多平台支援</strong>：Windows、macOS及Linux安裝與配置指南
-- <strong>多種技能層級</strong>：內容涵蓋學生至專業開發者
-- <strong>實務導向</strong>：實作範例與真實情境
-- <strong>全面內容涵蓋</strong>：從基礎概念至進階企業模式
-- <strong>安全優先設計</strong>：貫穿安全最佳實踐
-- <strong>成本優化</strong>：成本效益的部署與資源管理指導
+#### 功能
+- <strong>多平台支援</strong>：提供 Windows、macOS 與 Linux 的安裝及組態指南
+- <strong>多種技能程度</strong>：內容適用於學生到專業開發人員
+- <strong>實務導向</strong>：動手操作範例與真實情境
+- <strong>完整涵蓋</strong>：從基本概念到進階企業模式
+- <strong>安全性優先的方法</strong>：將安全性最佳做法融入各處
+- <strong>成本最佳化</strong>：提供具成本效益的部署與資源管理指引
 
 #### 文件品質
-- <strong>詳細程式碼範例</strong>：實用且經測試的程式碼範本
-- <strong>逐步指導</strong>：清晰、可執行的操作引導
-- <strong>全面錯誤處理</strong>：常見問題排錯
-- <strong>最佳實踐整合</strong>：業界標準與建議
-- <strong>版本相容性</strong>：與最新Azure服務及azd功能同步
+- <strong>詳細的程式碼範例</strong>：實用且經過測試的程式碼範例
+- <strong>逐步指示</strong>：清晰且可執行的指引
+- <strong>完整的錯誤處理</strong>：常見問題的疑難排解資訊
+- <strong>整合最佳做法</strong>：業界標準與建議
+- <strong>版本相容性</strong>：與最新的 Azure 服務和 azd 功能保持同步
 
-## 計畫中的未來增強功能
+## 未來規劃的強化項目
 
-### 版本 3.1.0（計劃中）
-#### AI平台擴展
+### 版本 3.1.0（規劃中）
+#### AI 平台擴充
 - <strong>多模型支援</strong>：整合 Hugging Face、Azure Machine Learning 與自訂模型的模式
-- **AI代理框架**：LangChain、Semantic Kernel 與 AutoGen 部署模板
-- **進階RAG模式**：Azure AI Search 以外的向量資料庫選項（Pinecone、Weaviate等）
-- **AI可觀察性**：增強模型效能、token使用與回應品質監控
+- **AI 代理程式架構**：適用於 LangChain、Semantic Kernel 與 AutoGen 部署的範本
+- **進階 RAG 模式**：Azure AI Search 以外的向量資料庫選項（Pinecone、Weaviate 等）
+- **AI 可觀測性**：強化模型效能、Token 使用量與回應品質的監視
 
-#### 開發者體驗
-- **VS Code 擴充套件**：整合 AZD 與 Microsoft Foundry 的開發體驗
-- **GitHub Copilot 整合**：AI輔助的 AZD 模板生成
-- <strong>互動教學</strong>：具自動驗證的AI場景實作練習
-- <strong>影片內容</strong>：專注於AI部署的視覺化補充教學
+#### 開發人員體驗
+- **VS Code 擴充功能**：整合式 AZD + Microsoft Foundry 開發體驗
+- **GitHub Copilot 整合**：運用 AI 輔助產生 AZD 範本
+- <strong>互動式教學課程</strong>：針對 AI 情境提供動手操作的程式設計練習與自動化驗證
+- <strong>影片內容</strong>：為視覺型學習者提供 AI 部署的補充影片教學課程
 
-### 版本 4.0.0（計劃中）
-#### 企業AI模式
-- <strong>治理框架</strong>：AI模型治理、合規與稽核追蹤
-- **多租戶AI**：提供隔離AI服務以服務多個客戶
-- **邊緣AI部署**：整合 Azure IoT Edge 與容器實例
-- **混合雲AI**：AI工作負載的多雲與混合部署模式
+### 版本 4.0.0（規劃中）
+#### 企業 AI 模式
+- <strong>治理架構</strong>：AI 模型治理、法規遵循與稽核追蹤記錄
+- **多租用戶 AI**：為多個客戶提供隔離式 AI 服務的模式
+- **邊緣 AI 部署**：與 Azure IoT Edge 和容器執行個體整合
+- **混合雲端 AI**：適用於 AI 工作負載的多雲端與混合式部署模式
 
 #### 進階功能
-- **AI管線自動化**：與 Azure Machine Learning 管線的MLOps整合
+- **AI 管線自動化**：與 Azure Machine Learning 管線進行 MLOps 整合
 - <strong>進階安全性</strong>：零信任模式、私人端點與進階威脅防護
-- <strong>效能優化</strong>：針對高吞吐AI應用的優化與擴充策略
-- <strong>全球分發</strong>：AI應用的內容傳遞與邊緣快取策略
+- <strong>效能最佳化</strong>：適用於高輸送量 AI 應用程式的進階調校與擴充策略
+- <strong>全球散佈</strong>：適用於 AI 應用程式的內容傳遞與邊緣快取模式
 
-### 版本 3.0.0（計劃中）- 已由現行發布取代
-#### 建議新增 - 已於 v3.0.0 實施
-- ✅ **AI專注內容**：全面 Microsoft Foundry 整合（已完成）
-- ✅ <strong>互動教學</strong>：AI工作坊實作實驗室（已完成）
-- ✅ <strong>進階安全模組</strong>：AI專屬安全模式（已完成）
-- ✅ <strong>效能優化</strong>：AI工作負載調校策略（已完成）
+### 版本 3.0.0（規劃中）- 已由目前版本取代
+#### 提議新增項目 - 現已在 v3.0.0 實作
+- ✅ **AI 導向內容**：完整整合 Microsoft Foundry（已完成）
+- ✅ <strong>互動式教學課程</strong>：AI 實作工作坊實驗室（已完成）
+- ✅ <strong>進階安全性模組</strong>：AI 專屬安全模式（已完成）
+- ✅ <strong>效能最佳化</strong>：AI 工作負載調校策略（已完成）
 
-### 版本 2.1.0（計劃中）- 部分於 v3.0.0 實施
-#### 小幅增強 - 部分已完成於現行版本
-- ✅ <strong>額外範例</strong>：AI專注的部署場景（已完成）
-- ✅ **擴充FAQ**：AI專屬問題與除錯（已完成）
-- <strong>工具整合</strong>：增強IDE與編輯器整合指導
-- ✅ <strong>監控擴展</strong>：AI專用監控與警示模式（已完成）
+### 版本 2.1.0（規劃中）- 部分內容已在 v3.0.0 實作
+#### 次要強化項目 - 部分已在目前版本完成
+- ✅ <strong>其他範例</strong>：AI 導向的部署情境（已完成）
+- ✅ <strong>擴充常見問題集</strong>：AI 專屬問題與疑難排解（已完成）
+- <strong>工具整合</strong>：強化 IDE 與編輯器整合指南
+- ✅ <strong>監視功能擴充</strong>：AI 專屬監視與警示模式（已完成）
 
-#### 尚在計劃中未來版本
-- <strong>行動友好文件</strong>：響應式設計以強化行動學習
+#### 仍規劃於未來版本推出
+- <strong>行動裝置友善文件</strong>：提供適用於行動裝置學習的回應式設計
 - <strong>離線存取</strong>：可下載的文件套件
-- **進階IDE整合**：AZD與AI工作流的VS Code擴充
+- **強化 IDE 整合**：適用於 AZD + AI 工作流程的 VS Code 擴充功能
 - <strong>社群儀表板</strong>：即時社群指標與貢獻追蹤
 
-## 對變更日誌的貢獻
+## 參與更新記錄
 
-### 報告變更
-對本倉庫貢獻時，請確保變更日誌條目包含：
+### 回報變更
+對此存放庫做出貢獻時，請確保更新記錄項目包含：
 
-1. <strong>版本號碼</strong>：遵循語義化版本規範（主版本.次版本.補丁）
-2. <strong>日期</strong>：發布或更新日期，格式為 YYYY-MM-DD
-3. <strong>類別</strong>：新增、變更、棄用、移除、修正、安全
-4. <strong>明確描述</strong>：簡潔說明變更內容
-5. <strong>影響評估</strong>：對現有使用者的影響說明
+1. <strong>版本號碼</strong>：遵循語意化版本編號（major.minor.patch）
+2. <strong>日期</strong>：以 YYYY-MM-DD 格式標示發行或更新日期
+3. <strong>類別</strong>：新增、變更、棄用、移除、修正、安全性
+4. <strong>清楚的描述</strong>：簡潔描述變更內容
+5. <strong>影響評估</strong>：說明變更對現有使用者的影響
 
 ### 變更類別
 
 #### 新增
-- 新功能、文件區塊或能力
-- 新增範例、模板或學習資源
-- 額外工具、腳本或實用程式
+- 新功能、文件章節或功能
+- 新範例、範本或學習資源
+- 其他工具、指令碼或公用程式
 
 #### 變更
-- 對現有功能或文件的修改
-- 改善清晰度或準確性的更新
-- 內容或組織重整
+- 修改現有功能或文件
+- 提升清晰度或準確性的更新
+- 重整內容或組織方式
 
 #### 棄用
-- 將逐步淘汰的功能或方法
-- 預定移除的文件區塊
-- 有更佳替代方案的方法
+- 即將淘汰的功能或方法
+- 預定移除的文件章節
+- 已有更佳替代方案的方法
 
 #### 移除
 - 不再相關的功能、文件或範例
-- 過時資訊或棄用方法
-- 重複或合併的內容
+- 過時資訊或已棄用的方法
+- 多餘或已整合的內容
 
 #### 修正
-- 文件或程式碼中的錯誤修正
-- 已回報問題的解決
-- 準確度或功能性的提升
-
+- 修正文件或程式碼中的錯誤
+- 解決回報的問題或疑難
+- 提升準確度或功能
 
 #### 安全性
-- 與安全性相關的改進或修復
-- 安全最佳實踐的更新
-- 安全漏洞的解決
+- 與安全性相關的改進或修正
+- 安全性最佳做法的更新
+- 解決安全性弱點
 
-### 語意版本控制指南
+### 語意化版本編號指南
 
-#### 主要版本 (X.0.0)
-- 需使用者介入的破壞性變更
-- 內容或組織的重大重構
-- 改變基本方法或策略的變更
+#### 主要版本（X.0.0）
+- 需要使用者採取行動的重大變更
+- 內容或組織架構的重大重整
+- 改變基本方法或方法論的變更
 
 #### 次要版本 (X.Y.0)
-- 新功能或內容新增
-- 維持向後相容性的強化
-- 額外的範例、工具或資源
+- 新功能或新增內容
+- 維持回溯相容性的增強功能
+- 額外範例、工具或資源
 
-#### 修補版本 (X.Y.Z)
-- 錯誤修正與校正
-- 對現有內容的小幅改進
-- 澄清說明與微小增強
+#### 修補程式版本 (X.Y.Z)
+- 錯誤修正
+- 現有內容的小幅改進
+- 說明與小幅增強
 
-## 社群回饋與建議
+## 社群意見回饋與建議
 
-我們積極鼓勵社群提供回饋以改進此學習資源：
+我們積極鼓勵社群提供意見回饋，以改進此學習資源：
 
-### 如何提供回饋
-- **GitHub Issues**：回報問題或建議改進（歡迎針對 AI 相關議題）
-- **Discord 討論**：分享想法並與 Microsoft Foundry 社群互動
+### 如何提供意見回饋
+- **GitHub Issues**：回報問題或提出改進建議（歡迎提出 AI 相關問題）
+- **Discord 討論**：分享想法並參與 Microsoft Foundry 社群交流
 - **Pull Requests**：直接貢獻內容改進，尤其是 AI 範本與指南
-- **Microsoft Foundry Discord**：參與 #Azure 頻道進行 AZD + AI 議題討論
-- <strong>社群論壇</strong>：參與更廣泛的 Azure 開發者討論
+- **Microsoft Foundry Discord**：參與 #Azure 頻道中的 AZD + AI 討論
+- <strong>社群論壇</strong>：參與更廣泛的 Azure 開發人員討論
 
-### 回饋分類
-- **AI 內容準確度**：修正 AI 服務整合與部署資訊
-- <strong>學習體驗</strong>：針對 AI 開發者學習流程的改進建議
-- **缺失 AI 內容**：請求新增更多 AI 範本、模式或範例
-- <strong>無障礙性</strong>：改善多元學習需求的功能
-- **AI 工具整合**：提出更佳 AI 開發流程整合的建議
-- **生產環境 AI 模式**：企業 AI 部署模式的需求
+### 意見回饋類別
+- **AI 內容準確性**：修正 AI 服務整合與部署資訊
+- <strong>學習體驗</strong>：改進 AI 開發人員學習流程的建議
+- **缺少的 AI 內容**：要求新增 AI 範本、模式或範例
+- <strong>無障礙設計</strong>：針對不同學習需求提出改進
+- **AI 工具整合**：改善 AI 開發工作流程整合的建議
+- **正式環境 AI 模式**：企業 AI 部署模式的需求
 
 ### 回應承諾
-- <strong>問題回應</strong>：針對回報的問題，48 小時內回應
-- <strong>功能請求</strong>：一週內評估
-- <strong>社群貢獻</strong>：一週內審核
-- <strong>安全議題</strong>：立即優先處理與快速回應
+- <strong>問題回覆</strong>：在回報問題後 48 小時內
+- <strong>功能要求</strong>：在一週內評估
+- <strong>社群貢獻</strong>：在一週內審查
+- <strong>安全性問題</strong>：優先立即處理並加速回覆
 
-## 維護計畫
+## 維護時程
 
 ### 定期更新
-- <strong>每月檢視</strong>：內容準確度與連結驗證
-- <strong>每季更新</strong>：主要內容新增與改進
-- <strong>半年檢視</strong>：全面重構與強化
-- <strong>年度發行</strong>：重大版本更新與重大改進
+- <strong>每月檢查</strong>：內容準確性與連結驗證
+- <strong>每季更新</strong>：重大內容新增與改進
+- <strong>每半年檢查</strong>：全面重整與增強
+- <strong>年度發行版本</strong>：包含重大改進的主要版本更新
 
 ### 監控與品質保證
 - <strong>自動化測試</strong>：定期驗證程式碼範例與連結
-- <strong>社群回饋整合</strong>：定期納入使用者建議
-- <strong>技術更新</strong>：與最新 Azure 服務及 azd 發行保持一致
-- <strong>無障礙性審核</strong>：定期檢視符合包容性設計原則
+- <strong>整合社群意見回饋</strong>：定期納入使用者建議
+- <strong>技術更新</strong>：與最新 Azure 服務和 azd 發行版本保持一致
+- <strong>無障礙稽核</strong>：定期檢視是否符合包容性設計原則
 
 ## 版本支援政策
 
-### 當前版本支援
-- <strong>最新主要版本</strong>：完整支援與定期更新
-- <strong>前一主要版本</strong>：12 個月的安全更新與重要修補
-- <strong>舊版</strong>：僅社群支援，無官方更新
+### 目前版本支援
+- <strong>最新主要版本</strong>：提供完整支援與定期更新
+- <strong>前一個主要版本</strong>：提供安全性更新與重大修正，為期 12 個月
+- <strong>舊版</strong>：僅提供社群支援，不提供官方更新
 
-### 遷移指引
-主要版本發行時，我們提供：
-- <strong>遷移指南</strong>：逐步轉換說明
-- <strong>相容性說明</strong>：關於破壞性變更的細節
-- <strong>工具支援</strong>：協助遷移的腳本或工具
-- <strong>社群支援</strong>：專門的遷移問題論壇
+### 移轉指南
+發行主要版本時，我們會提供：
+- <strong>移轉指南</strong>：逐步轉換指示
+- <strong>相容性注意事項</strong>：重大變更的詳細資訊
+- <strong>工具支援</strong>：協助移轉的指令碼或公用程式
+- <strong>社群支援</strong>：專門解答移轉問題的論壇
 
 ---
 
 <strong>導覽</strong>
 - <strong>上一課</strong>：[學習指南](resources/study-guide.md)
-- <strong>下一課</strong>：返回 [主要自述檔](README.md)
+- <strong>下一課</strong>：返回[主要 README](README.md)
 
-<strong>保持更新</strong>：追蹤本存放庫以獲得有關新發行版本及重要學習材料更新的通知。
+<strong>隨時掌握最新資訊</strong>：關注此存放庫，以接收有關新發行版本及學習教材重要更新的通知。
 
 ---
 
