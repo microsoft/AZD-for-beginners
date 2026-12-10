@@ -177,26 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Expected: HTTP 200 hello-world page, **not a chat response**. An HTTP error does
 not count as successful verification.
 
-To test actual primary model inference (billable):
+To test all four model deployments with **synthetic inputs only** (billable),
+use the passwordless smoke checker. Your signed-in identity needs an inference
+role such as **Cognitive Services OpenAI User**, scoped to the new accounts or
+their dedicated group. Management-plane permission alone does not grant model
+inference. The template does not assign that role for you.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/v1/responses" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"model":"chat","input":"Say hello","max_output_tokens":4096,"store":false}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Expected: JSON with `status: "completed"`, an `output` text message, and `usage`.
-The deployment name is `chat`, not the underlying model name `gpt-6.1-sol`.
-Reasoning tokens count toward `max_output_tokens`; inspect incomplete responses
-instead of treating an HTTP 200 without completed text as success.
+Run this from this sample directory after a **multi-region** deployment. The
+single-region quick start intentionally skips inventory and embeddings, so it
+cannot pass this four-deployment check. Set `SUBSCRIPTION_ID` and `RG` privately;
+do not commit their values or deployment output.
+
+Expected: completed chat/inventory/grader checks with positive token usage and
+two finite, nonzero, 1,536-dimension embedding vectors. The inventory check uses
+a made-up product and verifies its SKU. The checker uses short-lived Entra
+tokens in memory, never retrieves API keys, refuses redirects, and does not
+print endpoints, resource identifiers, model text, or embedding values.
+
+Responses requests set `store: false`; this does not disable Azure's applicable
+service logging or abuse-monitoring policies. Azure receives the synthetic test
+requests, and `GlobalStandard` processing can occur outside the account region.
+Reasoning tokens count toward the output limit; an incomplete response is a
+failed check, not a successful HTTP-only test. These are deployment smoke tests,
+not evidence of an implemented agent, inventory integration, retrieval pipeline,
+or cross-region failover.
 
 ## 🔧 Post-Deployment: Next Steps
 
