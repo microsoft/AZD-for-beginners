@@ -196,6 +196,11 @@ at `1.9.1`, within the SDK 2.x peer range. Exporter `beta.48` introduces SDK 3.x
 dependencies; allowing both API generations in this graph caused registration
 errors and a no-op tracer provider. Keep these compatibility constraints until
 an SDK update passes the enabled-telemetry regression.
+The HTTP instrumentation override pins `@opentelemetry/instrumentation-http` to
+`0.222.0` to fix [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+This release redacts known sensitive query parameters, such as signed URL
+credentials, from incoming request spans. The telemetry regression checks this
+redaction while preserving non-sensitive query parameters.
 
 The Node SDK collects gateway requests/dependencies. Python uses the supported
 `microsoft-opentelemetry` distro, not retired OpenCensus. Before Flask is created,

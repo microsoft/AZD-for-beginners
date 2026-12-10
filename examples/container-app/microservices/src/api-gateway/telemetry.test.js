@@ -34,12 +34,23 @@ test('enabled SDK instruments incoming requests and outgoing dependencies', () =
         const health = await fetch(base + '/health');
         await health.text();
         assert.equal(health.status, 200);
+        const sensitive = await fetch(base +
+          '/health?sig=test-sas-secret&X-Amz-Signature=test-aws-secret&X-Goog-Signature=test-gcs-secret&view=public');
+        await sensitive.text();
+        assert.equal(sensitive.status, 200);
         const unavailable = await fetch(base + '/api/products');
         await unavailable.text();
         assert.equal(unavailable.status, 503);
         await sdk.flushAzureMonitor();
         assert.ok(spans.some(span => span.kind === 1), 'Expected incoming SERVER spans');
         assert.ok(spans.some(span => span.kind === 2), 'Expected outgoing CLIENT spans');
+        const querySpan = spans.find(span => span.kind === 1 &&
+          String(span.attributes['url.query']).includes('view=public'));
+        assert.ok(querySpan, 'Expected an incoming span retaining the non-sensitive query parameter');
+        const attributes = JSON.stringify(querySpan.attributes);
+        for (const secret of ['test-sas-secret', 'test-aws-secret', 'test-gcs-secret']) {
+          assert.ok(!attributes.includes(secret), 'Incoming span must not expose ' + secret);
+        }
         assert.ok(spans.some(serverSpan => serverSpan.kind === 1 &&
           spans.some(clientSpan => clientSpan.kind === 2 &&
             clientSpan.spanContext().traceId === serverSpan.spanContext().traceId)),
