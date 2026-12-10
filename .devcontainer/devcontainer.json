@@ -2,8 +2,8 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/python
 {
 	"name": "AZD for Beginners",
-	// Python 3.15 with Debian Trixie
-	"image": "mcr.microsoft.com/devcontainers/python:3-3.15-trixie",
+	// Python 3.15 with Debian Bookworm
+	"image": "mcr.microsoft.com/devcontainers/python:3-3.15-bookworm",
 	
 	// Dev container features - tools installed in the container
 	"features": {
@@ -17,12 +17,16 @@
 		},
 		// Node.js - required for many AZD templates
 		"ghcr.io/devcontainers/features/node:1": {
-			"version": "26"
+			"version": "26",
+			"pnpmVersion": "none",
+			"installYarnUsingApt": true
 		},
 		// GitHub CLI - useful for template management
 		"ghcr.io/devcontainers/features/github-cli:1": {},
 		// Docker-in-Docker - for container app deployments
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {
+			"moby": false
+		}
 	},
 
 	// Forward ports for local development
