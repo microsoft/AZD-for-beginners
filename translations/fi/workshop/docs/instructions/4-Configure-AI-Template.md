@@ -1,6 +1,7 @@
 # 4. Määritä malli
 
-!!! tip "TÄMÄN MODUULIN LOPPUUN MENNESSÄ OSAA"
+> [!TIP]
+> **Moduulin päätteeksi osaat::**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Valitaksesi eri chat-mallin päivitä sen yhteensopivat **nimi, versio, muoto, S
 
 ## 4. Lab: ota käyttöön valinnainen haku ja jäljitys
 
-!!! warning "Nämä asetukset voivat lisätä veloitettuja resursseja"
+> [!WARNING]
+> **Nämä asetukset voivat lisätä laskutettavia resursseja**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

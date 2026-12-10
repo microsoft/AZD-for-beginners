@@ -1,22 +1,24 @@
-# Kapitel 2: AI-Første Udvikling
+# Kapitel 2: AI-først udvikling
 
-**📚 Kursus**: [AZD For Begyndere](../../README.md) | **⏱️ Varighed**: 4-5 timer inklusive workshop | **⭐ Kompleksitet**: Mellem
+**📚 Kursus**: [AZD for begyndere](../../README.md) | **⏱️ Varighed**: 4-5 timer inklusive workshoppen | **⭐ Kompleksitet**: Mellemniveau
 
 ---
 
 ## Oversigt
 
-Dette kapitel fokuserer på implementering af AI-drevne applikationer ved hjælp af Azure Developer CLI og Microsoft Foundry-tjenester. Fra simple AI-chatapps til intelligente agenter med værktøjer.
+Dette kapitel fokuserer på implementering af AI-drevne applikationer ved hjælp af Azure Developer CLI og Microsoft Foundry-tjenester. Fra enkle AI-chatapps til intelligente agenter med værktøjer.
 
-> **Udgivelsesgennemgang (2026-11-04):** AI CLI vejledning blev kontrolleret i forhold til publiceret `azd` `1.37.2`, `azure.ai.agents` `1.0.0-beta.23`, og `azure.ai.evaluations` `1.0.0-beta.2` dokumentation/kilde. Brug `azd >= 1.37.0` til den samlede arbejdsgang. Evalueringer bruger nu det separate `azd ai eval` navneområde; se [udgivelsesændringer og migrationsvejledning](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). Dette er ikke en live implementeringsvalidering.
+> **Foundry GA-opdatering (2026-11-09):** Den `microsoft.foundry` 1.0-pakke er [generelt tilgængelig](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Brug `azd >= 1.37.0`; evalueringer kræver fortsat en separat installation. Gennemgangen af [hosted-agent](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) omfatter lokal test med Agent Inspector og implementering af kode til fjernmiljøet. Dette er en dokumentationsgennemgang, ikke en validering af en live-implementering; valgfrie preview-funktioner bevarer deres egen status.
 
 ## Læringsmål
 
-Ved at gennemføre dette kapitel vil du:
-- Implementere AI-applikationer ved hjælp af forbyggede AZD-skabeloner
-- Forstå Microsoft Foundry integration med AZD
+Når du har gennemført dette kapitel, kan du:
+- Implementere AI-applikationer ved hjælp af færdige AZD-skabeloner
+- Forstå integrationen mellem Microsoft Foundry og AZD
+- Installere GA-pakken og teste en hosted agent lokalt, før dens kildekode implementeres til Foundry
+- Gennemgå `azure.yaml`, evalueringsressourcer og oprydning for nye kontra genbrugte projekter
 - Konfigurere og tilpasse AI-agenter med værktøjer
-- Implementere RAG (Retrieval-Augmented Generation) applikationer
+- Implementere RAG- (hentningsforstærkede genererings-) applikationer
 
 ---
 
@@ -24,16 +26,18 @@ Ved at gennemføre dette kapitel vil du:
 
 | # | Lektion | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integration](microsoft-foundry-integration.md) | Forbind AZD med Foundry-tjenester | 30 min |
-| 2 | [AI Agents Guide](agents.md) | Implementer intelligente agenter med værktøjer | 45 min |
-| 3 | [AI Model Deployment](ai-model-deployment.md) | Implementer og konfigurer AI-modeller | 30 min |
-| 4 | [AI Workshop Lab](ai-workshop-lab.md) | Praktisk: Udforsk en skabelon og planlæg din konvertering | 2-3 timer |
+| 1 | [Microsoft Foundry-integration](microsoft-foundry-integration.md) | GA-pakke, arbejdsgang fra hosted-agent lokalt til skyen samt evalueringer | 60 min. |
+| 2 | [Guide til AI-agenter](agents.md) | Implementer intelligente agenter med værktøjer | 45 min. |
+| 3 | [Implementering af AI-modeller](ai-model-deployment.md) | Implementer og konfigurer AI-modeller | 30 min. |
+| 4 | [AI-workshoplaboratorium](ai-workshop-lab.md) | Praktisk: Udforsk en skabelon, og planlæg konverteringen | 2-3 timer |
 
 ---
 
 ## 🚀 Hurtig start
 
-Vælg en mulighed i en ny tom mappe. Den afsluttende `.` initialiserer den aktuelle mappe; ellers kan AZD oprette en undermappe uden at ændre din shells arbejdsmappe.
+Vælg én mulighed i en ny, tom mappe. Den afsluttende `.` initialiserer den aktuelle mappe; ellers kan AZD oprette en undermappe uden at ændre shellens arbejdsmappe.
+
+Til **GA-stien til kodeimplementering af hosted agents**, skal du starte med den [guidede gennemgang](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Den kræver AZD 1.37.0+, en aktuel version af uv, Python 3.13+, Foundry-tilladelser og modelkvote. De fulde applikationsskabeloner nedenfor er alternativer, ikke forudsætninger for denne gennemgang.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -51,11 +55,11 @@ azd up
 
 ---
 
-## 🤖 Fremhævede AI-skabeloner
+## 🤖 Udvalgte AI-skabeloner
 
 | Skabelon | Beskrivelse | Tjenester |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG chat med kildehenvisninger | OpenAI + AI Search |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG-chat med kildehenvisninger | OpenAI + AI Search |
 | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI-agent med værktøjer | AI Agent Service |
 | [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Grundlæggende AI-chat | OpenAI + Container Apps |
 
@@ -63,15 +67,15 @@ azd up
 
 ## 💰 Omkostningsbevidsthed
 
-Dette er illustrative intervaller, ikke tilbud eller grænser; modeltrafik, Search/compute SKUs, region og valgfrie funktioner kan overskride dem. Gennemgå den valgte prøves aktuelle prisvejledning før udrulning.
+Dette er vejledende intervaller, ikke tilbud eller øvre grænser; trafik til modeller, Search-/compute-SKU'er, region og valgfrie funktioner kan medføre højere omkostninger. Gennemgå den aktuelle prisvejledning for den valgte eksempelapplikation, før du klargør ressourcer.
 
-| Miljø | Anslået månedlig omkostning |
+| Miljø | Anslåede månedlige omkostninger |
 |-------------|----------------------|
 | Udvikling | $80-150 |
-| Test | $150-300 |
-| Produktion | $300-3.500+ |
+| Iscenesættelse | $150-300 |
+| Produktion | $300-3,500+ |
 
-**Tip:** Kør `azd down` efter test for at undgå gebyrer.
+**Oprydning:** Gennemgå `azd down` før du bekræfter: For et nyoprettet Foundry-projekt slettes ressourcegruppen og alt i den. For et genbrugt Foundry-projekt bevares projektet og agentressourcerne; følg [vejledningen til oprydning i gennemgangen](microsoft-foundry-integration.md#7-clean-up-deliberately) for at fjerne uønskede ressourcer separat.
 
 ---
 
@@ -79,16 +83,16 @@ Dette er illustrative intervaller, ikke tilbud eller grænser; modeltrafik, Sear
 
 | Retning | Kapitel |
 |-----------|---------|
-| **Forrige** | [Kapitel 1: Foundation](../chapter-01-foundation/README.md) |
+| **Forrige** | [Kapitel 1: Grundlag](../chapter-01-foundation/README.md) |
 | **Næste** | [Kapitel 3: Konfiguration](../chapter-03-configuration/README.md) |
 | **Spring til** | [Kapitel 8: Produktionsmønstre](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Relaterede Ressourcer
+## 📖 Relaterede ressourcer
 
-- [AI Fejlfinding](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Produktionspraksis for AI](../chapter-08-production/production-ai-practices.md)
+- [Fejlfinding af AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Praksis for AI i produktion](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

@@ -1,6 +1,7 @@
-# 6. Nedbygging av infrastruktur
+# 6. Avvikling av infrastrukturen
 
-!!! tip "ETTER DETTE MODULEN VIL DU KUNNE"
+> [!TIP]
+> **VED SLUTTEN AV DENNE MODULEN VIL DU KUNNE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Bonusoppgaver
+## Bonusøvelser
 
-Før vi river ned prosjektet, ta noen minutter til å gjøre litt åpen utforskning.
+Før vi avvikler prosjektet, kan du bruke noen minutter på å utforske på egen hånd.
 
-!!! info "Prøv disse utforskningsspørsmålene"
+> [!NOTE]
+> **Prøv disse utforskingsoppgavene**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Før vi river ned prosjektet, ta noen minutter til å gjøre litt åpen utforskn
 
 ---
 
-## Avvikle infrastruktur
+## Avprovisjoner infrastrukturen
 
-!!! warning "Hvis du også fullførte øvelsen med GA hosted-agent"
+> [!WARNING]
+> **Hvis du også fullførte øvelsen med GA-vertsagenten**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Nedbygging av infrastruktur er så enkelt som:
+1. Det er enkelt å avvikle infrastrukturen:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Bekreft valgt miljø og gjennomgå ressursene som skal slettes. Dette fjerner Azure-ressurser og kan ødelegge data. Behold bekreftelsesprompten for denne læringsprosessen. Når dette er gjort ser du output som ligner på:
+1. Bekreft det valgte miljøet og gå gjennom ressursene som skal slettes. Dette fjerner Azure-ressurser og kan ødelegge data. Behold bekreftelsesforespørselen for denne læringsarbeidsflyten. Når prosessen er fullført, ser du utdata som ligner på dette:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Før vi river ned prosjektet, ta noen minutter til å gjøre litt åpen utforskn
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verifiser sletting i portalen og sjekk etter ressurser utenfor deployeringens omfang. Kostnadsrapportering og kvoteoppdateringer kan ha forsinkelser. Lokal `.azure` konfigurasjon forblir med mindre du eksplisitt fjerner den.
+1. Kontroller slettingen i portalen, og se etter ressurser utenfor distribusjonens omfang. Kostnadsrapportering og kvoteoppdateringer kan være forsinket. Lokal `.azure` konfigurasjon blir værende med mindre du fjerner den eksplisitt.
 
-1. `azd down --purge` ber også om permanent sletting av støttede mykt-slettede ressurser. Bruk den bare når gjenoppretting ikke er nødvendig og du forstår retningslinjer for oppbevaring/slettingsbeskyttelse. Det garanterer ikke umiddelbar kvoteutgivelse.
+1. `azd down --purge` ber i tillegg om permanent sletting av støttede mykslettede ressurser. Bruk den bare når gjenoppretting ikke er nødvendig, og når du forstår retningslinjene for oppbevaring//beskyttelse mot permanent sletting. Dette garanterer ikke at kvoten frigjøres umiddelbart.
 
-1. Ikke deploy på nytt bare for å verifisere opprydding. En senere bevisst `azd up` kan gjenopprette ressurser ved å bruke de gjenværende lokale inputene, og påløper kostnader på nytt. Modelloppdateringer bruker normalt støttede provisjoneringsendringer, ikke nedbygging.
+1. Ikke distribuer på nytt bare for å bekrefte oppryddingen. En senere, bevisst `azd up` kan gjenskape ressurser ved hjelp av gjenværende lokale inndata, og medfører nye kostnader. Modelloppdateringer bruker vanligvis støttede provisjoneringsendringer, ikke avvikling.
 
 ---
 

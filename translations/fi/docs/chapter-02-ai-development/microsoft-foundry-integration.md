@@ -1,52 +1,54 @@
 # Microsoft Foundryn integrointi AZD:hen
 
 **Luvun navigointi:**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 2 - AI-Ensimmäinen Kehitys
+- **📚 Kurssin etusivu**: [AZD for Beginners](../../README.md)
+- **📖 Nykyinen luku**: Luku 2 – Tekoälylähtöinen kehitys
 - **⬅️ Edellinen luku**: [Luku 1: Ensimmäinen projektisi](../chapter-01-foundation/first-project.md)
-- **➡️ Seuraava**: [AI-agentit](agents.md)
-- **🚀 Seuraava luku**: [Luku 3: Konfigurointi](../chapter-03-configuration/configuration.md)
+- **➡️ Seuraava**: [Tekoälyagentit](agents.md)
+- **🚀 Seuraava luku**: [Luku 3: Määritys](../chapter-03-configuration/configuration.md)
 
 ## Yleiskatsaus
 
-Tässä oppaassa demonstroidaan, kuinka Microsoft Foundryn palvelut integroidaan Azure Developer CLI:n (AZD) kanssa sujuvoittaen AI-sovellusten käyttöönottoa. Microsoft Foundry tarjoaa kattavan alustan AI-sovellusten rakentamiseen, käyttöönottoon ja hallintaan, kun taas AZD yksinkertaistaa infrastruktuuri- ja käyttöönotto-prosessia.
+Tässä oppaassa näytetään, miten Microsoft Foundry -palvelut integroidaan Azure Developer CLI:n kanssa (AZD) tekoälysovellusten käyttöönoton sujuvoittamiseksi. Microsoft Foundry tarjoaa kattavan alustan tekoälysovellusten rakentamiseen, käyttöönottoon ja hallintaan, kun taas AZD yksinkertaistaa infrastruktuuria ja käyttöönottoa.
 
-## Mikä on Microsoft Foundry?
+## Mikä Microsoft Foundry on?
 
-Microsoft Foundry on Microsoftin yhtenäinen AI-kehitysalusta, joka sisältää:
+Microsoft Foundry on Microsoftin yhtenäinen tekoälyn kehitysalusta, joka sisältää seuraavat:
 
-- **Malliluettelo**: Pääsy edistyneimpiin AI-malleihin
-- **Prompt Flow**: Visuaalinen suunnittelutyökalu AI-työnkuluille
-- **Microsoft Foundry -portaali**: Integroitu kehitysympäristö AI-sovelluksille
-- **Käyttöönoton vaihtoehdot**: Useita isännöinti- ja skaalausvaihtoehtoja
-- **Turva ja turvallisuus**: Sisäänrakennetut vastuulliset AI-ominaisuudet
+- **Malliluettelo**: Pääsy huipputason tekoälymalleihin
+- **Prompt Flow**: Tekoälyn työnkulkujen visuaalinen suunnittelutyökalu
+- **Microsoft Foundry -portaali**: Tekoälysovellusten integroitu kehitysympäristö
+- **Käyttöönottovaihtoehdot**: Useita isännöinti- ja skaalausvaihtoehtoja
+- **Turvallisuus**: Sisäänrakennetut vastuullisen tekoälyn ominaisuudet
 
-## AZD + Microsoft Foundry: Parempi yhdessä
+## AZD + Microsoft Foundry: yhdessä parempia
 
-| Ominaisuus | Microsoft Foundry | AZD-integroinnin hyödyt |
+| Ominaisuus | Microsoft Foundry | AZD-integroinnin hyöty |
 |---------|-----------------|------------------------|
-| **Mallien käyttöönotto** | Manuaalinen portaalin käyttöönotto | Automaattiset, toistettavat käyttöönotot |
-| **Infrastruktuuri** | Klikkaa-toiminnolla varaaminen | Infrastrukturin koodina (Bicep) |
-| **Ympäristön hallinta** | Yhden ympäristön fokus | Moniympäristö (dev/staging/prod) |
-| **CI/CD-integrointi** | Rajoitettu | Natiivinen GitHub Actions -tuki |
-| **Kustannusten hallinta** | Perusseuranta | Ympäristökohtainen kustannusten optimointi |
+| **Mallin käyttöönotto** | Manuaalinen käyttöönotto portaalissa | Automatisoidut, toistettavat käyttöönotot |
+| **Infrastruktuuri** | Projektin ja resurssien määritys | Aloita seuraavasta: `azure.yaml`; luo tarvittaessa Bicep- tai Terraform-tiedostot |
+| **Ympäristön hallinta** | Keskitytään yhteen ympäristöön | Useita ympäristöjä (kehitys/esituotanto/tuotanto) |
+| **Jatkuva integrointi// jatkuvan toimituksen integrointi** | Käyttöönotto- ja arviointipalvelut | Käytä määritystä uudelleen GitHub Actionsissa tai Azure DevOpsissa |
+| **Kustannusten hallinta** | Perustason seuranta | Ympäristökohtainen kustannusten optimointi |
 
-## Vaatimukset
+## Edellytykset
 
-- Azure-tilaus asianmukaisilla käyttöoikeuksilla
-- Azure Developer CLI asennettuna
-- Pääsy Microsoft Foundryn Mallipalveluihin
-- Perustiedot Microsoft Foundrysta
+- Azure-tilaus, johon sinulla on asianmukaiset käyttöoikeudet
+- Azure Developer CLI 1.37.0 tai uudempi GA Foundry -työnkulkua varten
+- Pääsy Microsoft Foundry Models -palveluihin
+- Microsoft Foundryn perusteiden tuntemus
 
-> **Julkaisukatsaus (2026-11-04):** AI CLI -ohjeistus tarkistettiin `azd` `1.37.2`, agentit `1.0.0-beta.23` ja arviointien `1.0.0-beta.2` dokumentaation/lähteen kanssa. Käytä yhdistettyyn työnkulkuun `azd >= 1.37.0`. Katso [julkaisumuutokset ja korjaukset](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes); tämä katsaus ei varmista kaikkia mallipohjia tai SDK-esimerkkejä reaaliaikaisen käyttöönoton osalta.
+> **Foundryn GA-päivitys (2026-11-09):** Laajennuspaketin `microsoft.foundry` versio saavutti 1.0:n, ja se tuli yleisesti saataville [5. marraskuuta 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Alla oleva läpikäynti perustuu tähän ilmoitukseen ja linkitettyyn Microsoft Learn -pika-aloitusoppaaseen. Tämä on dokumentaation tarkistus, ei käynnissä olevan käyttöönoton validointi. Valinnaiset esikatseluominaisuudet ja erikseen julkaistut laajennukset säilyttävät oman julkaisutilansa.
+
+**Oppimistavoitteet:** Asenna GA-paketti, tutustu agentin `azure.yaml`, vertaile paikallisia ja käyttöönotettuja vastauksia sekä selitä arvioinnin, jatkuvan integroinnin// jatkuvan toimituksen ja siivouksen rajaukset. Katso vaiheittainen agentin käyttöönotto-ohjeesta [isännöidyn agentin käyttöönoton läpikäynti](#hosted-agent-walkthrough-ga). Alla olevat resurssikatkelmat käsittelevät muita integrointimalleja.
 
 ## Keskeiset integrointimallit
 
-**Esimerkkien laajuus:** Alla oleva Bicep sisältää havainnollistavia resurssipaloja, ei täydellistä otettavissa olevaa mallia. Mallipohjan pitää määritellä nimet, `location`, viitattavat resurssit, tunnisteet, tulosteet ja sovelluksen isännöinti. Käytä linkitettyä esimerkkipohjaa ajettavan lähtökohdan saamiseksi. Bash-esimerkit vaativat Azure CLI -todennuksen erikseen `azd auth login`:sta.
+**Esimerkkien laajuus:** Alla oleva Bicep sisältää havainnollistavia resurssikatkelmia, ei täydellistä käyttöönotettavaa mallipohjaa. Ympäröivässä mallipohjassa on määritettävä nimet, `location`, viitatut resurssit, identiteetit, tulosteet ja sovelluksen isännöinti. Käytä suoritettavaa aloituspistettä varten linkitettyä esimerkkiä. Bash-esimerkit edellyttävät Azure CLI -todennusta erikseen `azd auth login`.
 
-### Malli 1: Microsoft Foundryn mallien integrointi
+### Malli 1: Microsoft Foundry Models -integrointi
 
-**Käyttötapaus**: Ota käyttöön chat-sovelluksia Azure OpenAI -malleilla Microsoft Foundryssa
+**Käyttötapaus**: Ota käyttöön chat-sovelluksia, joissa käytetään Microsoft Foundryn Azure OpenAI -malleja
 
 ```yaml
 # azure.yaml
@@ -93,11 +95,11 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05
 }
 ```
 
-Käyttäjällä pitää olla liitetty hallittu identiteetti ja `Cognitive Services OpenAI User` tilitason laajuudessa; avaimien poistaminen ei anna pääsyä. Tarkista alueen/mallin/SKU:n saatavuus ja kvootat ennen käyttöönottoa.
+Kutsujalla on oltava liitetty hallittu identiteetti ja `Cognitive Services OpenAI User` tilin laajuudessa; avainten poistaminen käytöstä ei myönnä käyttöoikeuksia. Tarkista alueen/mallin/SKU:n saatavuus ja kiintiö ennen käyttöönottoa.
 
-### Malli 2: AI-haun + RAG-integrointi
+### Malli 2: AI Search + RAG -integrointi
 
-**Käyttötapaus**: Käyttöönotto hakua täydentävillä (retrieval-augmented generation, RAG) sovelluksilla
+**Käyttötapaus**: Ota käyttöön hakuun perustuvan generoinnin (RAG) sovelluksia
 
 ```bicep
 // Azure AI Search
@@ -116,11 +118,11 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 
 ```
 
-Tälle integraatiolle ei ole olemassa `Microsoft.Search/searchServices/dataConnections` ARM-resurssia. Konfiguroi Search-indeksi, tietolähde, indeksoija/skillset tai vektoroija tuettujen Search data-plane API:en kautta. Jos Search kutsuu upotusmallia, ota sen hallittu identiteetti käyttöön, anna asiaankuuluva rooli mallille ja konfiguroi sen upotus-skilli/vektoroija. Katso [integroitu vektorisointi](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
+Tälle integroinnille ei ole `Microsoft.Search/searchServices/dataConnections` ARM-resurssia. Määritä Search-indeksi, tietolähde, indeksoija/taitokokonaisuus tai vektorisoija tuetuilla Search-tason datan API-rajapinnoilla. Jos Search kutsuu upotusmallia, ota käyttöön sen hallittu identiteetti, myönnä sille tarvittava mallirooli ja määritä upotustaito/tai vektorisoija. Katso [integroitu vektorointi](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
 
-### Malli 3: Dokumenttien älykkyyden integrointi
+### Malli 3: Document Intelligence -integrointi
 
-**Käyttötapaus**: Dokumenttien käsittely- ja analyysityönkulut
+**Käyttötapaus**: Asiakirjojen käsittelyn ja analysoinnin työnkulut
 
 ```bicep
 // Document Intelligence service
@@ -151,13 +153,13 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 }
 ```
 
-## 🔧 Konfigurointimallit
+## 🔧 Määritysmallit
 
-### Ympäristömuuttujien asettaminen
+### Ympäristömuuttujien määrittäminen
 
-Lukuun ottamatta dokumentoituja AZD-asetuksia kuten `AZURE_LOCATION`, nämä ovat **custom-template syötteen nimiä**. Niillä ei ole vaikutusta, ellei mallipohja/sovellus käytä niitä parametrien ja isäntäympäristöjen kartoitusten kautta. `azure-search-openai-demo`:lle käytä sen todellisia nimiä, kuten `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` ja `AZURE_SEARCH_SERVICE_SKU`, sen sijaan. Mallikapasiteetti ei viittaa tilin SKU:hun.
+Dokumentoitujen AZD-asetusten, kuten `AZURE_LOCATION`, lisäksi nämä ovat **mukautettuja mallipohjan syötenimiä**. Niillä ei ole vaikutusta, ellei mallipohja/sovellus käytä niitä parametrien ja isäntäympäristön määritysten kautta. Käytä `azure-search-openai-demo`, sen sijaan todellisia nimiä, kuten `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` ja `AZURE_SEARCH_SERVICE_SKU` . Mallin kapasiteetti ei ole tilin SKU.
 
-**Tuotantokonfiguraatio:**
+**Tuotantoympäristön määritys:**
 ```bash
 # Core AI services
 azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
@@ -173,7 +175,7 @@ azd env set AZURE_OPENAI_CAPACITY 30
 azd env set AZURE_SEARCH_SKU "standard"
 ```
 
-**Kehityskonfiguraatio:**
+**Kehitysympäristön määritys:**
 ```bash
 # Cost-optimized settings for development
 azd env set AZURE_OPENAI_CAPACITY 10
@@ -181,9 +183,9 @@ azd env set AZURE_SEARCH_SKU "basic"
 azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # Free tier
 ```
 
-### Turvallinen konfigurointi Key Vaultilla
+### Suojattu määritys Key Vaultin avulla
 
-Suosi Entra ID:tä, jossa paikallinen avaintodennus on estetty. Seuraava on vain **perintöavaintodennuksen vaihtoehto** sovelluksille, jotka vaativat avaimia: se edellyttää tiliä, jolla avaintodennus on käytössä, sovelluksen identiteetti liitettynä isännälle sekä Key Vault -pääsyn/verkon toimivuuden. Älä yhdistä avainten noutoa `disableLocalAuth: true` kanssa ja odota avainpohjaisten kutsujen toimivan.
+Suosi Entra ID:tä siten, että paikallinen avaintodennus on poistettu käytöstä. Seuraava on vain **vanha vaihtoehto avaintodennukselle** sovelluksille, jotka tarvitsevat avaimia: se edellyttää tiliä, jossa avaintodennus on käytössä, sovelluksen isäntään liitettyä sovellusidentiteettiä ja toimivaa Key Vault -käyttöä/sekä verkkoyhteyksiä. Älä yhdistä avainten noutoa asetukseen `disableLocalAuth: true` ja oleta, että avainpohjaiset kutsut toimivat.
 
 ```bicep
 // Key Vault for secrets
@@ -219,49 +221,132 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-## Käyttöönoton työnkulut
+## Käyttöönottotyönkulut
 
-### AZD-laajennukset Foundrylle
+### Foundryn AZD-laajennukset
 
-AZD tarjoaa laajennuksia, jotka lisäävät AI-spesifisiä ominaisuuksia Microsoft Foundryn palveluiden käyttöön:
+Asenna GA-työnkulkua varten `microsoft.foundry` paketti sen sijaan, että kokoaisit keskeiset laajennukset yksi kerrallaan:
 
 ```bash
-# Install the Foundry agents extension
-azd extension install azure.ai.agents
+# Check the core CLI, then sign in and install the GA bundle
+azd version
+azd auth login
+azd ext install microsoft.foundry
 
-# Install the separate evaluations extension
-azd extension install azure.ai.evaluations
-
-# Install the fine-tuning extension
-azd extension install azure.ai.finetune
-
-# Install the custom models extension
-azd extension install azure.ai.models
-
-# List installed extensions
-azd extension list --installed
-
-# Inspect the currently installed agent extension version
-azd extension show azure.ai.agents
+# Verify installation and update the bundle when needed
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-AI-laajennukset kehittyvät edelleen nopeasti esikatseluvaiheessa. Jos komento käyttäytyy eri tavalla kuin tässä esitetään, päivitä asiaankuuluva laajennus ennen projektin vianetsintää.
+Paketti asentaa agentit, yhteydet, tarkastimen, projektit, rutiinit, taidot ja työkalupakit. Se ei lisää `microsoft.foundry` komentoryhmää. Arvioinnit, tietojoukot, hienosäätö ja mukautetut mallit asennetaan tarvittaessa erikseen. Katso [laajennuspakettien viite](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions).
 
-### Agenttikeskeinen käyttöönotto `azd ai` kanssa
+### Isännöidyn agentin läpikäynti (GA)
 
-Käytä `azd ai agent init` vuorovaikutteisesti, tai ota käyttöön nykyinen `azure.yaml` agenttiprojektin mallipohja, joka on kytketty Foundry Agent Serviceen:
+Isännöity **agentti** suorittaa agenttikoodisi Foundryn hallinnoimassa laskentaympäristössä. Tässä harjoituksessa käytetään alkuperäistä Python Agent Framework Responses API -perusesimerkkiä, ei muiden oppituntien klassisen Agent Service SDK:n katkelmia.
+
+#### 1. Valmistele ja alusta
+
+Käytä tyhjää hakemistoa tämän kurssin työhakemiston ulkopuolella. Asenna Python 3.13 tai uudempi sekä ajantasainen [uv-julkaisu](https://docs.astral.sh/uv/getting-started/installation/). Erillisissä uv-asennuksissa voidaan käyttää komentoa `uv self update`. Tarkista [isännöidyn agentin käyttöoikeudet](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions), mallin saatavuus ja kiintiö tilauksessasi ja alueellasi ennen resurssien luomista. Azure-resurssit ja paikalliset mallikutsut ovat maksullisia.
+
+Suorita edellä kuvatut `azd auth login` ja paketin asennus. Paikallinen esimerkkikoodi käyttää `DefaultAzureCredential`; jos käytät Azure CLI -tunnistetietoja, kirjaudu sisään komennolla `az login` käyttäen samaa tiliä ja vuokraajaa kuin AZD:ssä. Pelkkä AZD:hen kirjautuminen ei kirjaa sinua Azure CLI:hin.
+
+Suorita tämä yksirivinen komento Bashissa tai PowerShellissä:
+
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
+```
+
+Valitse uusi tai aiemmin luotu Foundry-projekti sekä haluamasi tilaus ja alue. Jos haluat käyttää mallin käyttöönottoa uudelleen, lisää `--model-deployment <existing-deployment-name>` alustuskomentoon **ennen sen suorittamista**, ja valitse olemassa oleva projekti. Pysy hakemistossa, joka sisältää luodun `azure.yaml` tiedoston, kun suoritat loput komennot.
+
+#### 2. Tutustu käyttöönoton määrittelyyn
+
+Avaa `azure.yaml` ja etsi nämä asetukset [alkuperäisestä esimerkistä](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml):
+
+| Asetus | Tarkistettava asia |
+|---------|---------------|
+| `host: azure.ai.project` ja `deployments` | Tarkoitettu Foundry-projekti ja mallin nimi, versio, käyttöönoton SKU ja kapasiteetti |
+| `host: azure.ai.agent` ja `project` | Isännöity agentti ja hakemisto, joka sisältää sen lähdekoodin |
+| `codeConfiguration` | Python-ajoaika ja käynnistyskohta; tarkastellussa esimerkissä käytetään arvoja `python_3_13` ja `main.py` |
+| `uses` | Riippuvuus Foundry-projektipalvelusta |
+| `container.resources` | Suoritin- ja muistivaraus, vaikka koodi käännetään etänä |
+| `env` | Mallin käyttöönoton yhdistämismääritys ja asetus `PYTHONNOUSERSITE: "1"` käyttäjäkohtaisten sivustopakettien lataamisen poistamiseksi käytöstä |
+| `infra.provider` | `microsoft.foundry`, joka luo tarvittavan infrastruktuurin |
+
+Tallenna tarkistettu `azure.yaml` ja agenttikoodi samaan versiohallintaan. Aloittamiseen ei tarvita itse kirjoitettua infrastruktuuria; jos tarvitset muokattavia resurssien luontitiedostoja, seuraa ohjetta [infrastruktuurin irrottamisesta](https://learn.microsoft.com/azure/foundry/agents/concepts/cli-infrastructure) Bicepiä tai Terraformia varten ja jatka käyttöä komennolla `azd provision`. Älä tallenna tunnistetietoja tai `.azure/` ympäristön tilaa versiohallintaan.
+
+#### 3. Luo resurssit ja testaa paikallisesti
 
 ```bash
-# Initialize from a current project template (supply your template path)
-azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <foundry-project-id>
+azd provision
+azd ai agent run
+```
 
-# Deploy to Azure
+Resurssien luonti voi luoda puuttuvia mallin käyttöönottoja **myös uudelleenkäytettyyn projektiin**. Tarkista mallikehotteet ja valitse saatavilla oleva verkkokäyttöönottotyyppi, kuten Global Standard tai Data Zone Standard; kiintiöt ja alueellinen tuki vaihtelevat.
+
+Paikallinen suoritus valmistelee riippuvuudet ja avaa **Agent Inspectorin**, jossa voit tarkastella pyyntöjä, vastauksia ja työkalujen/sekä mallin toimintaa. Jätä se käyntiin ja avaa toinen pääte samassa projektihakemistossa:
+
+```bash
+azd ai agent invoke --local "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+**Tarkistuspiste:** Varmista, että saat asiaankuuluvan vastauksen ja pystyt tarkastelemaan siihen liittyvää paikallista toimintaa. Paikallinen suoritus kutsuu silti Azure-mallin käyttöönottoa; kyseessä ei ole offline- eikä maksuton testi. Käytä synteettisiä kehotteita äläkä paljasta tarkastimen tulosteissa salaisuuksia tai arkaluonteisia tietoja.
+
+#### 4. Ota käyttöön ja vertaile
+
+Pysäytä paikallinen suoritus näppäinyhdistelmällä Ctrl+C, kun olet valmis. Määritä tai tarkista ennen etäkutsua projektin [Application Insights -yhteys ja jälkien lukuoikeus](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources#connect-application-insights-for-agent-tracing).
+
+```bash
+azd deploy
+azd ai agent invoke "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+Koodin käyttöönottotilassa AZD lataa lähdekoodin etäkäyttöön Foundry-koontia varten; tätä polkua varten paikallista säilön koontia ei tarvita. Käyttöönoton tuloste sisältää leikkikentän ja päätepisteen linkit. Varmista, että käyttöönotettu agentti antaa vastauksen ja että sen pilvijälki näkyy; pelkät paikalliset Inspector-tapahtumat eivät todista pilvijäljityksen toimivuutta.
+
+Kun teet myöhempiä muutoksia, tarkista isännöidyn agentin tuettu määritys komennolla `azd deploy --preview`. Suoratoista lokit komennolla `azd ai agent monitor --follow`, tai selvitä määritys- ja käyttöoikeusongelmia komennolla `azd ai agent doctor`. Käyttöönoton esikatselu ei ole kattava infrastruktuuri- tai tietoturvatarkastus.
+
+#### 5. Lisää toistettava laatutarkistus
+
+Asenna erikseen julkaistu arviointilaajennus ja luo sitten testiresurssien luonnokset:
+
+```bash
+azd ext install azure.ai.evaluations
+azd ai eval generate
+```
+
+Kuvaile agentin tavoiteltua toimintaa ja valitse **tietojoukko ja arvioija**, ja sitten **Ota**. luodut testitapaukset ja arviointikriteeristö tarkasteluun ja muokkaa niitä, mukaan lukien tapaus, jossa kysytään tuetun aihealueen ulkopuolinen kysymys, ennen arvioinnin määrittämistä:
+
+```bash
+azd ai eval init --name quality
+```
+
+Valitse tarkistettu tietojoukko ja kriteeristö ja vahvista arviointimallin käyttöönotto. Tarkista `evals/azure.eval.yaml` ja sen arviointipalveluviite tiedostossa `azure.yaml`, rekisteröi sitten resurssit ja suorita:
+
+```bash
 azd up
+azd ai eval run start --eval quality
 ```
 
-`--template`/`-t` korvaa poistuvan `--manifest`/`-m` kirjoitusasun; perintömanifesteihin ja sisäkkäisiin agenttikonfiguraatioihin tarvitaan edelleen migraatiota. Arvioi agentteja `azd ai eval`:llä `azure.ai.evaluations`:sta, ei poistuneella perintötyönkululla. Katso [arviointimigraatio](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) asennusta, suoritusta ja tuloksia varten.
+Tarkastele pisteitä sekä epäonnistuneita tai virheellisiä tapauksia; arvioinnin valmistuminen ei automaattisesti tarkoita, että laatu läpäisee tarkistuksen. Myös generointi ja pisteytys aiheuttavat mallikustannuksia. Tallenna ei-salainen määritys, tietojoukot ja kriteeristöt, jotta tiimikaverit voivat vertailla muutoksia. `azd ai agent optimize` voi käyttää yhteensopivaa arviointia vertailukohtana, mutta tarkista ehdokkaat ennen niiden nimenomaista käyttöönottoa. Katso [laadunvarmistuksen portit ja siirtyminen](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) vanhojen projektien ja CI:n osalta.
 
-Katso [AZD AI CLI -komennot](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) saadaksesi täydellisen komentoviitteen ja liput.
+#### 6. Käytä työnkulkua uudelleen CI:ssä/CD:ssä
+
+Kun `azd up`on onnistunut, suorita `azd pipeline config` ja tarkista luotu GitHub Actions- tai Azure DevOps -työnkulku. Asenna `microsoft.foundry` suorittimeen sekä `azure.ai.evaluations` jos suoritat arviointeja. Säilytä luodut uloskuittaus-, kirjautumis- ja ympäristöasetukset; pelkkä asennus ei todenna putkea.
+
+Käytä kullekin vaiheelle erillistä AZD-ympäristöä, myönnä putken identiteetille tarvittavat resurssi- ja Foundry-käyttöoikeudet ja säilytä tunnistetiedot putken salaisuuksissa tai käytä federoitua identiteettiä. Tallenna arviointiresurssit ja varmista, että identiteetti pääsee käyttämään viitattuja tietojoukkoja/ja arvioijia. Katso [kurssin putkiesimerkki](../chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration) ja [Foundryn CI-//CD-opas](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli).
+
+#### 7. Siivoa harkiten
+
+Jos kyseessä on **tämän ympäristön luoma uusi projekti**, tarkista komennon `azd down` luettelemat resurssit ennen vahvistamista: se poistaa resurssiryhmän ja kaiken sen sisällön.
+
+Jos kyseessä on **uudelleenkäytetty projekti**, `azd down` komento jättää projektin, isännöidyn agentin ja muut resurssit ennalleen. Poista vain omistamasi tarpeettomat resurssit noudattamalla [pika-aloitusoppaan siivousohjeita](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources); älä poista jaettua resurssiryhmää yhden harjoituksen siivoamiseksi.
+
+**Valmistumisen tarkistus:** Selitä, mitkä asetukset ohjaavat paikallista ja pilvessä tapahtuvaa toimintaa, näytä paikalliset ja käyttöönotetut vastaukset, tarkastele arvioinnin tulosta ja selvitä, mitkä resurssit jäävät jäljelle siivouksen jälkeen.
+
+### Valinnainen: Luo runko Microsoft Foundry Skillin avulla
+
+Asenna [Microsoft Foundry Skill](https://learn.microsoft.com/azure/foundry/how-to/develop/use-microsoft-foundry-skill) koodausagenttisi isäntään ja avaa sitten erillinen tyhjä kansio. Pyydä sitä luomaan koodin käyttöönottotilassa Python Agent Framework Responses API -perusesimerkki, selittämään luotu `azure.yaml`, ja ehdottamaan tilausta, aluetta, projektia ja mallin käyttöönottoa. Vaadi hyväksyntä **ennen Azure-resurssien luomista**, , pyydä paikallista testiä ja käske pysähtymään ennen käyttöönottoa. Tarkista sen tuloste ja jatka yllä oleviin käyttöönottovaiheisiin vasta, kun olet valmis.
+
+Olemassa olevissa projekteissa `--template`/`-t` korvaa vanhentuneen `--manifest`/`-m` kirjoitusasun; lipun muuttaminen ei siirrä vanhoja manifesteja tai sisäkkäisiä agenttien määrityksiä. Katso [AI CLI -viiteopas](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init).
 
 ### Yhden komennon käyttöönotto
 
@@ -294,7 +379,7 @@ azd env set AZURE_OPENAI_CAPACITY 100
 azd up
 ```
 
-## Seuranta ja havainnointi
+## Valvonta ja havainnoitavuus
 
 ### Application Insights -integrointi
 
@@ -313,7 +398,7 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 // Custom metrics for AI operations
 ```
 
-Tämä luo Insights-resurssin, ei telemetrian instrumentointia. Kun sovelluksesi lähettää ulosmeneviä malli-kutsualueita, suorita tämä havainnollistava kysely Application Insights -lokissa (mukauta suodatinta todellisten alueiden nimien mukaan):
+Tämä luo Insights-resurssin, ei telemetriainstrumentointia. Kun sovelluksesi lähettää lähtevien mallikutsujen span-tietoja, suorita tämä havainnollistava kysely Application Insights -lokeissa (muokkaa suodatinta todellisten span-nimiesi mukaiseksi):
 
 ```kusto
 dependencies
@@ -353,11 +438,11 @@ resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
 }
 ```
 
-Käytä oikeaa vastaanottajaa ja varmista laskutusalueen käyttöoikeudet. Budjetti lähettää hälytyksiä; se ei ole kulutusraja.
+Käytä todellista vastaanottajaa ja varmista laskutusalueen käyttöoikeudet. Budjetti lähettää hälytyksiä; se ei rajoita kulutusta.
 
-## 🔐 Turvallisuuden parhaat käytännöt
+## 🔐 Suojaamisen parhaat käytännöt
 
-### Hallitun identiteetin konfigurointi
+### Hallittujen identiteettien määritys
 
 ```bicep
 // Managed identity for the web application
@@ -378,9 +463,9 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-### Verkkoturva
+### Verkon suojaus
 
-Tämä päätelaajennoksen osa vaatii myös yksityisen DNS-alueen/ryhmän, VNet-linkkejä, sovelluksen VNet-yhteyksiä ja eksplisiittisen julkisen pääsymääräyksen. Yksityisen päätelaitteen luominen ei yksin poista julkista pääsyä.
+Tämä päätepisteen osa tarvitsee myös yksityisen DNS-vyöhykkeen/ryhmän, VNet-linkit, sovelluksen VNet-yhteyden ja nimenomaisen julkisen käytön käytännön. Pelkän yksityisen päätepisteen luominen ei poista julkista käyttöä käytöstä.
 
 ```bicep
 // Private endpoints for AI services
@@ -436,11 +521,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 }
 ```
 
-Azure Cache for Redis Basic/Standard/Premium on [vähenevällä polulla](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq); käytä Azure Managed Redis -palvelua uuteen käyttöönottoon ja seuraa sen nykyisiä mallipohja- ja todennusohjeita. Kohdista välimuistitallennetut AI-vastaukset valtuutuksen, mallin/ohjeiden ja datan version mukaan, sekä aikakatkaisuilla; älä koskaan jaa yksityisiä vastauksia pelkän kyselytekstin perusteella.
+Azure Cache for Redis Basic/Standard/Premium on siirtymässä elinkaarensa loppuun [siirtymäpolulla](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq); käytä uusissa käyttöönotossa Azure Managed Redis -palvelua ja noudata sen ajantasaisia mallin/todennusohjeita. Rajaa välimuistissa olevat tekoälyvastaukset valtuutuksen, mallin/ohjeiden ja tietoversion mukaan ja määritä vanhenemisaika; älä koskaan jaa yksityisiä vastauksia pelkän kyselytekstin perusteella.
 
-### Automaattisen skaalauksen konfigurointi
+### Automaattisen skaalauksen määritys
 
-**Osittainen resurssi:** yhdistä nämä skaalaus-/sisääntulon asetukset täydelliseen Container Appiin, jossa on hallittu ympäristö, konttikuvake ja resurssirajoitukset. Lisäkopiot eivät kasvata mallin kvottaa.
+**Osittaiset resurssi:** yhdistä nämä skaalauksen/sisääntuloasetukset täydelliseen Container App -sovellukseen, jossa on hallittu ympäristö, säilökuva ja resurssirajoitukset. Lisäreplicat eivät kasvata mallikiintiötä.
 
 ```bicep
 // Container App with auto-scaling
@@ -474,13 +559,13 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-## Yleiset ongelmat ja niiden ratkaisut
+## Yleisten ongelmien vianmääritys
 
-### Ongelma 1: OpenAI-kvotan ylitys
+### Ongelma 1: OpenAI-kiintiö ylitetty
 
 **Oireet:**
-- Käyttöönotto epäonnistuu kvottavirheisiin
-- 429-virheitä sovelluslokissa
+- Käyttöönotto epäonnistuu kiintiövirheiden vuoksi
+- 429-virheitä sovelluslokeissa
 
 **Ratkaisut:**
 ```bash
@@ -498,13 +583,13 @@ azd env set AZURE_OPENAI_CAPACITY 10
 azd provision
 ```
 
-Edellä oleva kapasiteettimuuttuja koskee vain sitä mallipohjaa, joka on kytketty sen käyttöön. RAG-esimerkissä käytä `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`. Älä muuta `AZURE_LOCATION` siirtääksesi olemassa olevia resursseja; luo erillinen ympäristö uudelle alueelle ja suunnittele migraatio/siivous.
+Yllä oleva kapasiteettimuuttuja koskee vain mukautettua mallia, joka on määritetty käyttämään sitä. RAG-esimerkissä käytä `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`. Älä muuta `AZURE_LOCATION` siirtääksesi olemassa olevia resursseja paikallaan; luo uudelle alueelle erillinen ympäristö ja suunnittele siirron/siivous.
 
 ### Ongelma 2: Todennusvirheet
 
 **Oireet:**
-- 401/403-virheitä kutsuttaessa AI-palveluja
-- "Pääsy kielletty" -viestejä
+- 401/403-virheitä tekoälypalveluita kutsuttaessa
+- "Käyttö estetty" -viestejä
 
 **Ratkaisut:**
 ```bash
@@ -518,11 +603,11 @@ az containerapp identity show --name YOUR_APP --resource-group YOUR_RG
 az keyvault secret show --vault-name YOUR_KV --name openai-api-key --query id -o tsv
 ```
 
-### Ongelma 3: Mallien käyttöönotto-ongelmat
+### Ongelma 3: Mallin käyttöönotto-ongelmat
 
 **Oireet:**
-- Mallit eivät ole saatavilla käyttöönotossa
-- Tietyt malliversiot epäonnistuvat
+- Malleja ei ole saatavilla käyttöönotossa
+- Tiettyjen malliversioiden käyttö epäonnistuu
 
 **Ratkaisut:**
 ```bash
@@ -535,113 +620,113 @@ az cognitiveservices model list --location eastus
 
 ## Esimerkkimallit
 
-Nämä ovat vaihtoehtoja eivätkä peräkkäisiä komentoja. Aloita kukin erillisessä tyhjässä hakemistossa. Explisiittinen `.` -kohde pitää alustuksen nykyisessä hakemistossa; muuten nykyinen AZD voi luoda mallipohjan nimisen alihakemiston muuttamatta työskentelyhakemistoasi.
+Nämä ovat vaihtoehtoja, eivät peräkkäin suoritettavia komentoja. Aloita kukin erillisessä tyhjässä hakemistossa. Nimenomainen `.` kohde pitää alustuksen nykyisessä hakemistossasi; muuten nykyinen AZD voi luoda mallin nimisen alihakemiston muuttamatta komentotulkin työhakemistoa.
 
-### RAG-chat-sovellus (Python)
+### RAG-keskustelusovellus (Python)
 
-**Repositorio**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
+**Tietovarasto**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
 
 **Palvelut**: Azure OpenAI + Azure AI Search + Azure Container Apps + Azure Blob Storage
 
-**Kuvaus**: RAG-chat-referenssisovellus kysymyksille dokumenttiesi perusteella, Azure AI Search -hakuominaisuudella. Tarkista nykyisen näytteen tuetut mallit, valinnaiset ominaisuudet, kustannusohjeistus ja tuotantokovennus ennen käyttöä; näytteen käyttöönotto ei tee sovelluksesta tuotantovalmista.
+**Kuvaus**: RAG-keskustelusovelluksen viitesovellus asiakirjoja koskeviin kysymyksiin ja Azure AI Search -hakuun. Tarkista nykyisen esimerkin tuetut mallit, valinnaiset ominaisuudet, kustannusohjeet ja tuotantokäyttöön liittyvät vahvistukset ennen käyttöä; esimerkin käyttöönotto ei tee sovelluksesta tuotantovalmista.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template azure-search-openai-demo .
 azd up
 ```
 
-### RAG-chat-sovellus (.NET)
+### RAG-keskustelusovellus (.NET)
 
-**Repositorio**: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
+**Tietovarasto**: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
 
 **Palvelut**: Azure OpenAI + Azure AI Search + Azure Container Apps + Semantic Kernel
 
-**Kuvaus**: .NET/C#-vastine Python RAG-chat-esimerkille. Rakennettu ASP.NET Core Minimal API:lla ja Blazor WebAssemblyllä. Sisältää puheentunnistuksen chatin, GPT-4o-mini vision tuen sekä .NET MAUI Blazor Hybrid -pöytä-/mobiiliklientin.
+**Kuvaus**: .NET-versio/C# Pythonin RAG-keskusteluesimerkkiä vastaava toteutus. Rakennettu ASP.NET Core Minimal APIlla ja Blazor WebAssembly -käyttöliittymällä. Sisältää äänikeskustelun, GPT-4o-mini-näköominaisuuden sekä kumppanina toimivan .NET MAUI Blazor Hybrid -työpöytä-/ja mobiiliasiakkaan.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template azure-search-openai-demo-csharp .
 azd up
 ```
 
-### RAG-chat-sovellus (Java)
+### RAG-keskustelusovellus (Java)
 
-**Repositorio**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
+**Tietovarasto**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
 
 **Palvelut**: Azure OpenAI + Azure AI Search + Azure Container Apps / AKS + Langchain4J + Azure Cosmos DB
 
-**Kuvaus**: RAG-chat-esimerkin Java-versio, joka käyttää Langchain4J:tä AI-orchestrointiin. Tukee mikropalvelu tapahtumapohjaista arkkitehtuuria, useita haku strategioita (teksti, vektori, hybridi), dokumenttien latausta Azure Document Intelligence -palvelulla sekä käyttöönottoa Azure Container Appsissa tai Azure Kubernetes Servicessä.
+**Kuvaus**: RAG-keskusteluesimerkin Java-versio, jossa tekoälyn orkestrointiin käytetään Langchain4J:tä. Tukee mikropalvelujen tapahtumapohjaista arkkitehtuuria sekä useita hakustrategioita (teksti, vektori, yhdistelmähaku), asiakirjojen lataamista Azure Document Intelligencen avulla sekä käyttöönottoa joko Azure Container Appsissa tai Azure Kubernetes Servicessä.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template azure-search-openai-demo-java .
 azd up
 ```
 
-### Enterprise Retail Copilot Microsoft Foundrylla
+### Yritystason vähittäiskaupan copilotti Microsoft Foundryn avulla
 
-**Repositorio**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
+**Tietovarasto**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
 
 **Palvelut**: Azure OpenAI + Microsoft Foundry + Prompty + Azure AI Search + Azure Container Apps + Azure Cosmos DB
 
-**Kuvaus**: End-to-end vähittäiskaupan RAG-copilot Microsoft Foundryn ja Promptyn avulla. Contoso Outdoor -vähittäiskaupan chatbot, joka perustaa vastauksensa tuotekatalogiin ja asiakastilaustietoihin. Demonstroi koko GenAIOps-työnkulun — mallinna Promptyllä, arvioi AI-avusteisilla arvioijilla ja ota käyttöön AZD:llä Container Appsissa.
+**Kuvaus**: Kokonaisvaltainen vähittäiskaupan RAG-copilotti, jossa käytetään Microsoft Foundrya ja Promptyä. Contoso Outdoor -jälleenmyyjän chatbot, joka perustaa vastauksensa tuoteluetteloon ja asiakkaiden tilaustietoihin. Esittelee koko GenAIOps-työnkulun — prototypoi Promptyllä, arvioi tekoälyavusteisilla arvioijilla ja ota käyttöön AZD:n avulla Container Appsissa.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template contoso-chat .
 azd up
 ```
 
-### Luova kirjoittaminen monen agentin sovellus
+### Luovan kirjoittamisen moniagenttisovellus
 
-**Repositorio**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
+**Tietovarasto**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
 
 **Palvelut**: Azure OpenAI + Azure AI Agent Service + Bing Grounding + Azure AI Search + Azure Container Apps
 
-**Kuvaus**: Monen agentin esimerkki, joka demonstroi AI-agenttien orkestrointia Promptyllä. Käytössä tutkimusagentti (Bing Grounding Azure AI Agent Servicessä), tuoteagentti (Azure AI Search), kirjoittaja-agentti ja toimittaja-agentti yhteistyössä laadukkaiden, hyvin tutkittujen artikkeleiden tuottamiseksi. Sisältää CI/CD:n arvioinnilla GitHub Actionsissa.
+**Kuvaus**: Moniagenttiesimerkki, joka havainnollistaa tekoälyagenttien orkestrointia Promptyllä. Käyttää tutkimusagenttia (Bing Grounding Azure AI Agent Servicessä), tuoteagenttia (Azure AI Search), kirjoittaja-agenttia ja editoriagenttia hyvin taustoitettujen artikkelien yhteiseen tuottamiseen. Sisältää CI-/CD:n ja arvioinnin GitHub Actionsissa.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template contoso-creative-writer .
 azd up
 ```
 
-### Serverless RAG Chat (JavaScript/TypeScript)
+### Palvelimeton RAG-keskustelu (JavaScript/TypeScript)
 
-**Repositorio**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
+**Tietovarasto**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
 
 **Palvelut**: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB for NoSQL + LangChain.js
 
-**Kuvaus**: Täysin serverless RAG-chatbot LangChain.js:llä, käyttäen Azure Functionseja API:ssa ja Azure Static Web Appsia isännöintiin. Käyttää Azure Cosmos DB:tä sekä vektoritietovarastona että keskusteluhistorian tietokantana. Tukee paikallista kehitystä Ollaman avulla nollakustannuksin testaamiseen.
+**Kuvaus**: Täysin palvelimeton RAG-chatbotti, jossa käytetään LangChain.js:ää, Azure Functionsia rajapintaan ja Azure Static Web Appsia isännöintiin. Azure Cosmos DB toimii sekä vektoritietokantana että keskusteluhistorian tietokantana. Tukee paikallista kehitystä Ollamalla maksuttomia testejä varten.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template serverless-chat-langchainjs .
 azd up
 ```
 
-### Chat with Your Data -ratkaisukiihdytin
+### Chat with Your Data -ratkaisun kiihdytin
 
-**Repositorio**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
+**Tietovarasto**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
 
-**Palvelut**: Microsoft Foundry + Azure Container Apps (web/API/ingestion) + Azure AI Search Cosmos DB:n kanssa, tai PostgreSQL pgvectorlla
+**Palvelut**: Microsoft Foundry + Azure Container Apps (verkko/rajapinta/sisäänluku) + Azure AI Search ja Cosmos DB tai PostgreSQL pgvectorilla
 
-**Kuvaus**: Dokumenttien perusteella käynnistetty chat-kiihdytin viitteillä. Nykyinen näyte isännöi Reactin frontendia, FastAPI backendia ja Functions ingestion -työntekijää Container Appsissa; orkestrointivaihtoehtoja ovat Agent Framework ja LangGraph. Tietokanta/hakuvaihtoehdot valitaan käyttöönotossa. Se on lähtökohta, ei valmis tuotantojärjestelmä; älä oleta vanhempien App Servicen, Semantic Kernelin tai Prompt Flown versioiden kuvaavan nykyistä oletusta.
+**Kuvaus**: Asiakirjoihin pohjaava, viitteitä sisältävä chat-ratkaisun kiihdytin. Nykyinen esimerkki isännöi React-käyttöliittymää, FastAPI-taustajärjestelmää ja Functions-sisäänlukutyöntekijää Container Appsissa; orkestrointivaihtoehdot ovat Agent Framework ja LangGraph. Tietokanta-/hakuvaihtoehdot valitaan käyttöönoton yhteydessä. Tämä on lähtökohta, ei valmis tuotantojärjestelmä; älä oleta, että vanhemmat App Service-, Semantic Kernel- tai Prompt Flow -versiot kuvaavat nykyistä oletusratkaisua.
 
-**Nopea aloitus**:
+**Pika-aloitus**:
 ```bash
 azd init --template chat-with-your-data-solution-accelerator .
 azd up
 ```
 
-### AI-matka-agentit — monen agentin MCP-orkestrointi
+### Tekoälymatka-agentit — moniagenttinen MCP-orkestrointi
 
-**Repositorio**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
+**Tietovarasto**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
 
 **Palvelut**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP-palvelimet (.NET, Python, Java, TypeScript)
 
-**Kuvaus**: Viitesovellus monitoimijaiseen tekoälyn orkestrointiin käyttäen kolmea kehystä (LangChain.js, LlamaIndex.TS ja Microsoft Agent Framework). Sisältää MCP (Model Context Protocol) -palvelimet neljällä kielellä, jotka on otettu käyttöön palvelimettomina Azure Container Apps -sovelluksina OpenTelemetry-valvonnalla.
+**Kuvaus**: Viitesovellus moniagenttiseen tekoälyn orkestrointiin kolmella kehystyksellä (LangChain.js, LlamaIndex.TS ja Microsoft Agent Framework). Sisältää MCP- (Model Context Protocol -) palvelimia neljällä kielellä palvelimettomina Azure Container Apps -sovelluksina, joita valvotaan OpenTelemetryllä.
 
 **Pika-aloitus**:
 ```bash
@@ -649,21 +734,21 @@ azd init --template azure-ai-travel-agents .
 azd up
 ```
 
-> **Selaa lisää malleja**: Käy [Awesome AZD AI Template Galleryssa](https://azure.github.io/awesome-azd/?tags=ai) löytääksesi tällä hetkellä saatavilla olevat mallit eri kielillä ja skenaarioissa. Jokainen linkitetty esimerkki on ulkoinen repositorio, ei tämältä kurssilta tarjottu paikallinen esimerkki; tarkista sen nykyiset vaatimukset ja tuotanto-ohjeistus ennen käyttöönottoa.
+> **Selaa lisää malleja**: Käy [Awesome AZD AI Template Gallery -mallivalikoimassa](https://azure.github.io/awesome-azd/?tags=ai) ja tutustu tällä hetkellä saatavilla oleviin malleihin eri kielille ja käyttötarkoituksiin. Jokainen linkitetty esimerkki on ulkoinen tietovarasto, ei tämän kurssin mukana toimitettu paikallinen esimerkki; tutustu sen ajantasaisiin edellytyksiin ja tuotanto-ohjeisiin ennen käyttöönottoa.
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-1. **Kokeile esimerkkejä**: Aloita valmiilla mallilla, joka vastaa käyttötarkoitustasi
-2. **Muokkaa tarpeisiisi**: Muokkaa infrastruktuuria ja sovelluskoodia
-3. **Lisää valvonta**: Toteuta kattava havainnointi
-4. **Optimoi kustannukset**: Säädä asetuksia budjettisi mukaisesti
-5. **Turvaa käyttöönotto**: Ota käyttöön yritystason tietoturvamallit
-6. **Laajenna tuotantoon**: Lisää monialue- ja korkean käytettävyyden ominaisuudet
+1. **Kokeile esimerkkejä**: Aloita valmiilla mallilla, joka vastaa käyttötapaustasi
+2. **Mukauta tarpeisiisi**: Muokkaa infrastruktuuria ja sovelluskoodia
+3. **Lisää valvonta**: Toteuta kattava havainnoitavuus
+4. **Optimoi kustannukset**: Hienosäädä määritykset budjettisi mukaisiksi
+5. **Suojaa käyttöönotto**: Toteuta yritystason suojausmalleja
+6. **Skaalaa tuotantoon**: Lisää usean alueen ja korkean käytettävyyden ominaisuuksia
 
 ## 🎯 Käytännön harjoitukset
 
-### Harjoitus 1: Ota käyttöön Microsoft Foundry Models Chat -sovellus (30 minuuttia)
-**Tavoite**: Ota käyttöön ja testaa tekoälyä käyttävä chat-viitesovellus
+### Harjoitus 1: Ota Microsoft Foundry Models -keskustelusovellus käyttöön (30 minuuttia)
+**Tavoite**: Ota tekoälyn keskustelusovelluksen viitesovellus käyttöön ja testaa sitä
 
 ```bash
 # Initialize template
@@ -684,23 +769,23 @@ azd show
 # Monitor AI operations
 azd monitor
 
-# Clean up
-azd down --force --purge
+# Review the listed resources and confirm cleanup
+azd down
 ```
 
 **Onnistumiskriteerit:**
-- [ ] Käyttöönotto valmistuu ilman käyttökatko- tai määrärahaongelmia
-- [ ] Chat-käyttöliittymään pääsee selaimella
-- [ ] Voi esittää kysymyksiä ja saada tekoälyn tuottamia vastauksia
-- [ ] Application Insights näyttää telemetriatiedot
-- [ ] Resurssit on onnistuneesti siivottu käytön jälkeen
+- [ ] Käyttöönotto valmistuu ilman kiintiövirheitä
+- [ ] Keskustelukäyttöliittymää voi käyttää selaimessa
+- [ ] Kysymyksiä voi esittää ja saada tekoälyn tuottamia vastauksia
+- [ ] Application Insights näyttää telemetriatietoja
+- [ ] Resurssit on siivottu onnistuneesti
 
-**Kustannukset:** Tarkista mallin tämänhetkinen kustannusopas ja valitut SKU:t ennen käyttöönottoa. Laskutus jatkuu, kunnes resurssit poistetaan; kiinteää 30 minuutin kustannusarviota ei voida soveltaa kaikkiin kokoonpanoihin.
+**Kustannukset:** Tutustu esimerkin ajantasaiseen kustannusoppaaseen ja valittuihin SKU-tasoihin ennen käyttöönottoa. Laskutus jatkuu, kunnes resurssit poistetaan; kiinteä 30 minuutin kustannusarvio ei päde kaikkiin määrityksiin.
 
-### Harjoitus 2: Moneen malliin perustuvan käyttöönoton määrittäminen (45 minuuttia)
-**Tavoite**: Ota käyttöön useita tekoälymalleja eri kokoonpanoilla
+### Harjoitus 2: Määritä monen mallin käyttöönotto (45 minuuttia)
+**Tavoite**: Ota käyttöön useita tekoälymalleja erilaisilla määrityksillä
 
-**Lähtökohta:** Olemassa oleva Azure OpenAI -tili ja AZD-resurssiryhmämoduuli, joka osaa kutsua tätä tiedostoa. Luo `infra/ai-models.bicep` seuraavalla sisällöllä editorissasi. Tätä ei oteta automaattisesti käyttöön vain siksi, että se on alla `infra/`.
+**Lähtökohta:** Olemassa oleva Azure OpenAI -tili ja AZD-resurssiryhmän moduuli, joka voi kutsua tätä tiedostoa. Luo `infra/ai-models.bicep` editorillasi seuraavan sisältöinen tiedosto. Sitä ei oteta käyttöön automaattisesti vain siksi, että se sijaitsee `infra/`.
 
 ```bicep
 param openAiAccountName string
@@ -745,7 +830,7 @@ resource embedding 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
 }
 ```
 
-Lisää tilin omistamasta resurssiryhmämoduulista moduulikutsu (muokkaa symbolin nimeä todellisen tilisi mukaan):
+tilin omistavasta resurssiryhmätason moduulista käsin lisää moduulikutsu (muokkaa symbolin nimeä vastaamaan todellista tiliäsi):
 
 ```bicep
 module additionalModels 'ai-models.bicep' = {
@@ -756,7 +841,7 @@ module additionalModels 'ai-models.bicep' = {
 }
 ```
 
-Älä määrittele samoja käyttöönottoja molemmissa moduuleissa. Jos AZD-kohdepiste on tilitasolla, kutsu tämä resurssiryhmän lapsimoduulista ja säädä polku vastaavasti. Käännä kyseinen moduuli komennolla `az bicep build --file <path-to-containing-module>` ja sen jälkeen:
+Älä määritä samoja käyttöönottoja molemmissa moduuleissa. Jos AZD:n aloituspiste on tilaustasolla, kutsu tätä sen resurssiryhmätason alitason moduulista ja säädä suhteellista polkua. Rakenna kyseinen sisältävä moduuli komennolla `az bicep build --file <path-to-containing-module>`, ja sitten:
 
 ```bash
 azd provision
@@ -766,15 +851,15 @@ az cognitiveservices account deployment list \
 ```
 
 **Onnistumiskriteerit:**
-- [ ] Useita malleja otettu käyttöön onnistuneesti
-- [ ] Eri kapasiteettiasetukset käytössä
-- [ ] Malleihin pääsee käsiksi API:n kautta
-- [ ] Pystyy kutsumaan molempia malleja sovelluksesta
+- [ ] Useita malleja on otettu käyttöön onnistuneesti
+- [ ] Kapasiteettiasetukset on määritetty eri malleille
+- [ ] Mallit ovat käytettävissä rajapinnan kautta
+- [ ] Molempia malleja voi kutsua sovelluksesta
 
-### Harjoitus 3: Kustannusseurannan käyttöönotto (20 minuuttia)
-**Tavoite**: Määritä budjettihälytykset ja kustannusseuranta
+### Harjoitus 3: Toteuta kustannusten seuranta (20 minuuttia)
+**Tavoite**: Määritä budjettihälytykset ja kustannusten seuranta
 
-**Lähtökohta:** Edellä esitetty budjettimalli ja resurssiryhmän infrastruktuurimoduuli. Lisää tämä resurssi editorissa; välitä `budgetStartDate` parametrikartoituksestasi (älä kopioi parametria, jos se on jo määritelty). Vaihda vastaanottaja ja varmista, että sinulla on oikeus kirjoittaa budjetteja.
+**Lähtökohta:** Yllä oleva budjettimalli ja resurssiryhmätason infrastruktuurimoduuli. Lisää tämä resurssi editorillasi; välitä `budgetStartDate` parametrikartoituksesta (älä määritä parametria uudelleen, jos se on jo ilmoitettu). Korvaa vastaanottaja ja varmista, että sinulla on oikeus kirjoittaa budjettia.
 
 ```bicep
 param budgetStartDate string
@@ -814,24 +899,24 @@ az rest --method get \
   --url "https://management.azure.com/subscriptions/YOUR_SUB/resourceGroups/YOUR_RG/providers/Microsoft.Consumption/budgets/ai-monthly-budget?api-version=2024-08-01"
 ```
 
-Odotettu: vastaus sisältää `amount: 200`, molemmat kynnysarvot ja sinun vastaanottajasi. Tarkista todelliset kustannukset Azure-portaalin Kustannusten hallinnasta; kustannustiedot voivat viivästyä, eikä hälytyksen tarvitse laueta lyhyen harjoituksen aikana.
+Odotettu tulos: vastaus sisältää `amount: 200`, molemmat kynnysarvot ja vastaanottajasi. Tarkista todelliset veloitukset portaalin Kustannusten hallinnasta; kustannustiedot viivästyvät, eikä hälytyksen tarvitse laueta lyhyen harjoituksen aikana.
 
 **Onnistumiskriteerit:**
-- [ ] Budjettihälytys luotu Azureen
-- [ ] Sähköpostihälytykset määritetty
-- [ ] Kustannustiedot näkyvissä Azure-portaalissa
-- [ ] Budjetin kynnysarvot sopivat käyttötarpeeseen
+- [ ] Budjettihälytys luotu Azuressa
+- [ ] Sähköposti-ilmoitukset määritetty
+- [ ] Kustannustietoja voi tarkastella Azure-portaalissa
+- [ ] Budjettikynnykset määritetty asianmukaisesti
 
-## 💡 Usein Kysytyt Kysymykset
+## 💡 Usein kysytyt kysymykset
 
 <details>
-<summary><strong>Kuinka voin vähentää Microsoft Foundry Models -mallien kustannuksia kehityksen aikana?</strong></summary>
+<summary><strong>Miten voin vähentää Microsoft Foundry Models -kustannuksia kehityksen aikana?</strong></summary>
 
-1. **Tarkista hinnoittelu**: Azure OpenAI -malleilla ei ole universaalia ilmaista 50 000 tokenin kuukausittaista kiintiötä
-2. **Säädä kapasiteetti sopivaksi**: Kapasiteetti `10` tarkoittaa tyypillisesti 10 000 TPM näille Standard-tekstimalleille, ei 10 TPM. Rajoituksen alentaminen ei laske tokenin hintaa
-3. **Käytä azd down -komentoa**: Poista väliaikaiset resurssit, kun et aktiivisesti kehitä (ei vapauta varoja)
-4. **Välimuistita vastaukset**: Käytä Redis-välimuistia toistuviin kyselyihin
-5. **Käytä kehotteiden optimointia**: Vähennä tokenien kulutusta tehokkailla kehotteilla
+1. **Tarkista hinnoittelu**: Azure OpenAI -malleille ei ole yleistä 50 000 tokenin kuukausittaista maksutonta kiintiötä
+2. **Mitoita kapasiteetti oikein**: Kapasiteetti `10` tarkoittaa näissä Standard-tekstimalleissa yleensä 10 000 TPM:ää, ei 10 TPM:ää. Tämän nopeusrajan pienentäminen ei vähennä token-kohtaisia hintoja
+3. **Käytä komentoa azd down**: Poista väliaikaiset resurssit, kun et aktiivisesti kehitä (tämä ei ole resurssien vapauttamista)
+4. **Välimuistita vastaukset**: Toteuta Redis-välimuisti toistuville kyselyille
+5. **Käytä kehotetekniikkaa**: Vähennä tokenien käyttöä tehokkailla kehotteilla
 
 ```bash
 # Development configuration
@@ -842,22 +927,22 @@ azd provision
 </details>
 
 <details>
-<summary><strong>Mikä ero on Microsoft Foundry Modelsilla ja OpenAI API:lla?</strong></summary>
+<summary><strong>Mitä eroa on Microsoft Foundry Modelsilla ja OpenAI APIlla?</strong></summary>
 
 **Microsoft Foundry Models**:
-- Yritystason tietoturva ja vaatimustenmukaisuus
-- Yksityisen verkon integraatio
-- SLA-takuu
-- Hallinnoitu identiteetin todennus
-- Suuremmat käyttökiintiöt saatavilla
+- Yritystason suojaus ja vaatimustenmukaisuus
+- Yksityisen verkon integrointi
+- SLA-takuut
+- Hallittujen identiteettien todennus
+- Saatavilla suurempia kiintiöitä
 
-**OpenAI API**: Erillinen palveluntarjoaja/API, jolla on omat mallien saatavuudet, hinnoittelu, todennus ja yritysliitettävyyden vaihtoehdot. Vertaa nykyisiä tarjouksia äläkä oleta, että se on vain julkisen internetin käytössä tai toimittaa malleja ensin.
+**OpenAI API**: Erillinen palveluntarjoaja/API-tarjonta, jolla on omat mallien saatavuus-, hinnoittelu-, todennus- ja yritysten verkkoyhteysvaihtoehtonsa. Vertaa nykyisiä tarjontoja sen sijaan, että olettaisit sen käyttävän vain julkista internetiä tai julkaisevan mallit aina ensimmäisenä.
 
-Valitse organisaation vaatimusten mukaan; tämän kurssin Azure-spesifiset hallinnoidut identiteetti- ja yksityinen-linkki-esimerkit koskevat Azure-isännöityjä palveluita, eivät kaikkia Foundryn luettelon malleja tai palveluntarjoajia.
+Valitse organisaatiosi vaatimusten perusteella; tämän kurssin Azure-kohtaiset hallitun identiteetin ja private link -esimerkit koskevat Azure-isännöityjä palveluita, eivät kaikkia Foundry-luettelon/palveluntarjoajia.
 </details>
 
 <details>
-<summary><strong>Kuinka käsittelen Microsoft Foundry Models -määrärahaoikaisut?</strong></summary>
+<summary><strong>Miten käsittelen Microsoft Foundry Models -kiintiön ylitysvirheitä?</strong></summary>
 
 ```bash
 # Check current quota
@@ -881,7 +966,7 @@ azd provision
 <details>
 <summary><strong>Voinko käyttää omia tietojani Microsoft Foundry Modelsin kanssa?</strong></summary>
 
-Kyllä! Käytä **Azure AI Searchia** RAG-mallin (Retrieval Augmented Generation) kanssa:
+Kyllä! Käytä **Azure AI Searchia** RAG-toteutukseen (Retrieval Augmented Generation):
 
 ```yaml
 # azure.yaml
@@ -895,18 +980,18 @@ services:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
-Katso [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) -malli.
+Katso [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) malli.
 </details>
 
 <details>
-<summary><strong>Kuinka turvaan tekoälymallien päätepisteet?</strong></summary>
+<summary><strong>Miten suojaan tekoälymallien päätepisteet?</strong></summary>
 
 **Parhaat käytännöt**:
-1. Käytä hallinnoitua identiteettiä (ei API-avaimia)
-2. Ota käyttöön yksityiset päätepisteet
+1. Käytä hallittua identiteettiä (ei API-avaimia)
+2. Ota yksityiset päätepisteet käyttöön
 3. Määritä verkkoturvaryhmät
-4. Toteuta nopeusrajoitus
-5. Käytä Azure Key Vaultia salaisuuksien hallintaan
+4. Ota käyttöön pyyntöjen nopeuden rajoitus
+5. Käytä Azure Key Vaultia salaisuuksien tallentamiseen
 
 ```bicep
 // Managed Identity authentication
@@ -929,20 +1014,20 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 ## Yhteisö ja tuki
 
 - **Microsoft Foundry Discord**: [#Azure-kanava](https://discord.gg/microsoft-azure)
-- **AZD GitHub**: [Ongelmat ja keskustelut](https://github.com/Azure/azure-dev)
+- **AZD GitHubissa**: [Ongelmat ja keskustelut](https://github.com/Azure/azure-dev)
 - **Microsoft Learn**: [Virallinen dokumentaatio](https://learn.microsoft.com/azure/ai-studio/)
-- **Agentti-taidot**: [Microsoft Foundry -taito skills.sh:ssä](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - Asenna Azure + Foundry agenttitaidot editoriisi komennolla `npx skills add microsoft/github-copilot-for-azure`
+- **Agent Skills**: [Microsoft Foundry -taito skills.sh-palvelussa](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - Asenna Azure- ja Foundry-agenttitaidot editoriisi käyttämällä `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Luvun navigointi:**
-- **📚 Kurssin aloitus**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 2 - AI-Ensisijainen kehitys
+**Lukujen selaus:**
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../../README.md)
+- **📖 Nykyinen luku**: Luku 2 – tekoälylähtöinen kehitys
 - **⬅️ Edellinen luku**: [Luku 1: Ensimmäinen projektisi](../chapter-01-foundation/first-project.md)
-- **➡️ Seuraava**: [AI-agentit](agents.md)
-- **🚀 Seuraava luku**: [Luku 3: Konfigurointi](../chapter-03-configuration/configuration.md)
+- **➡️ Seuraava**: [Tekoälyagentit](agents.md)
+- **🚀 Seuraava luku**: [Luku 3: Määritys](../chapter-03-configuration/configuration.md)
 
-**Tarvitsetko apua?** Liity yhteisökeskusteluihin tai avaa issue repositoriossa. Azure AI + AZD -yhteisö on täällä auttamassa sinua menestymään!
+**Tarvitsetko apua?** Osallistu yhteisömme keskusteluihin tai avaa ongelma repositoriossa. Azure AI + AZD -yhteisö auttaa sinua onnistumaan!!
 
 ---
 

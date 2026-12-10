@@ -1,118 +1,117 @@
 # 1. Valitse malli
 
-!!! tip "TÄMÄN MODUULIN LOPPUUN MENNESSÄ OSAAT:"
+> [!TIP]
+> **Tämän moduulin päätteeksi osaat:**
 
-    - [ ] Kuvaile, mitä AZD-mallit ovat
-    - [ ] Löydä ja käytä AZD-malleja tekoälyä varten
-    - [ ] Aloita AI Agents -mallin käyttö
-    - [ ] **Lab 1:** AZD nopea aloitus Codespacesissa tai kehityssäiliössä
+    - [ ] Describe what AZD templates are
+    - [ ] Discover and use AZD templates for AI
+    - [ ] Get started with the AI Agents template
+    - [ ] **Lab 1:** AZD Quickstart in Codespaces or a dev container
 
 ---
 
-## 1. Rakentajan vertauskuva
+## 1. Vertauskuva rakentamiseen
 
-Moderneista yritysvalmiista tekoälysovelluksista _alusta alkaen_ voi olla pelottavaa rakentaa. Se on vähän kuin rakentaisit uuden kotisi itse, tiili tiileltä. Kyllä, se on mahdollista! Mutta se ei ole tehokkain tapa saavuttaa toivottu lopputulos! 
+Modernin, yrityskäyttöön valmiin tekoälysovelluksen rakentaminen _alusta alkaen_ voi tuntua vaativalta. Se muistuttaa hieman uuden kodin rakentamista yksin tiili kerrallaan. Kyllä, se onnistuu! Mutta se ei ole tehokkain tapa saavuttaa haluttu lopputulos! 
 
-Sen sijaan usein aloitetaan olemassa olevalla _suunnitelmapiirroksella_ ja tehdään yhteistyötä arkkitehdin kanssa räätälöidäksemme sen omiin tarpeisiimme. Ja juuri tällainen lähestymistapa kannattaa ottaa älykkäiden sovellusten rakentamisessa. Etsi ensin hyvä arkkitehtuurisuunnitelma, joka sopii ongelmaasi. Työskentele sitten ratkaisun arkkitehdin kanssa räätälöidäksesi ja kehittääksesi ratkaisun juuri sinun skenaariollesi.
+Sen sijaan aloitamme usein olemassa olevasta _suunnitelmasta_, ja mukautamme sitä arkkitehdin kanssa vastaamaan omia tarpeitamme. Juuri näin kannattaa toimia myös älykkäitä sovelluksia rakennettaessa. Etsi ensin ongelmaasi sopiva hyvä arkkitehtuurimalli. Työskentele sitten ratkaisuarkkitehdin kanssa ja mukauta sekä kehitä ratkaisu omaan käyttötapaukseesi sopivaksi.
 
-Mutta mistä löydämme nämä suunnitelmapiirrokset? Entä miten löydämme arkkitehdin, joka on valmis opettamaan meille, kuinka räätälöidä ja ottaa nämä suunnitelmat käyttöön itse? Tässä työpajassa vastaamme näihin kysymyksiin esittelemällä kolme teknologiaa:
+Mutta mistä näitä suunnitelmia löytyy? Entä miten löydämme arkkitehdin, joka opettaa meitä mukauttamaan ja ottamaan nämä suunnitelmat käyttöön itse? Tässä työpajassa vastaamme näihin kysymyksiin esittelemällä kolme teknologiaa:
 
-1. [Azure Developer CLI](https://aka.ms/azd) - avoimen lähdekoodin työkalu, joka nopeuttaa kehittäjän polkua paikallisesta kehityksestä (build) pilveen käyttöönottoon (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - standardisoituja avoimen lähdekoodin arkistoja, jotka sisältävät esimerkkikoodia, infrastruktuuri- ja konfiguraatiotiedostoja tekoälyratkaisun arkkitehtuurin käyttöönottoa varten.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - koodausagentti, joka pohjautuu Azure-osaamiseen ja voi ohjata meitä koodikannan läpikäynnissä ja muutosten tekemisessä luonnollisen kielen avulla.
+1. [Azure Developer CLI](https://aka.ms/azd) – avoimen lähdekoodin työkalu, joka nopeuttaa kehittäjän matkaa paikallisesta kehityksestä (koontiin) pilveen käyttöönottoon (julkaisuun).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) – standardoituja avoimen lähdekoodin tietovarastoja, jotka sisältävät esimerkkikoodia sekä infrastruktuuri- ja määritystiedostoja tekoälyratkaisun arkkitehtuurin käyttöönottoon.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) – Azure-tietämykseen perustuva koodausagentti, joka auttaa navigoimaan koodikannassa ja tekemään muutoksia luonnollisella kielellä.
 
-Näiden työkalujen avulla voimme nyt _löytää_ oikean mallin, _ottaa sen käyttöön_ varmistaaksemme, että se toimii, ja _räätälöidä_ sen vastaamaan erityisiä skenaarioitamme. Sukelletaan sisään ja opitaan, miten nämä toimivat.
+Näiden työkalujen avulla voimme nyt _etsiä_ sopivan mallin, _ottaa_ sen käyttöön ja varmistaa, että se toimii, sekä _mukauttaa_ sen omiin käyttötapauksiimme sopivaksi. Tutustutaan näihin ja opitaan, miten ne toimivat.
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-The [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (or `azd`) on avoimen lähdekoodin komentorivityökalu, joka voi nopeuttaa koodista pilveen -matkaasi kehittäjäystävällisillä komennoilla, jotka toimivat johdonmukaisesti IDE- (kehitys) ja CI/CD- (devops)ympäristöissä.
+on [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (eli `azd`) on avoimen lähdekoodin komentorivityökalu, joka voi nopeuttaa koodista pilveen -matkaasi kehittäjäystävällisillä komennoilla, jotka toimivat yhdenmukaisesti eri IDE-ympäristöissä (kehitys-) ja CI-/CD- (DevOps-) ympäristöissä.
 
-With `azd`, your deployment journey can be as simple as:
+Sen `azd`avulla käyttöönotto voi olla niinkin yksinkertaista kuin:
 
-- `azd init` - Alustaa uuden tekoälyprojektin olemassa olevasta AZD-mallista.
-- `azd up` - Provisionoi infrastruktuurin ja ottaa sovelluksesi käyttöön yhdellä komennolla.
-- `azd monitor` - Hanki reaaliaikaista valvontaa ja diagnostiikkaa käyttöönotetulle sovelluksellesi.
-- `azd pipeline config` - Konfiguroi CI/CD-putket automatisoimaan käyttöönoton Azureen.
+- `azd init` – alustaa uuden tekoälyprojektin olemassa olevasta AZD-mallista.
+- `azd up` – valmistelee infrastruktuurin ja ottaa sovelluksen käyttöön yhdellä vaiheella.
+- `azd monitor` – tarjoaa käyttöönotetun sovelluksen reaaliaikaisen valvonnan ja diagnostiikan.
+- `azd pipeline config` – määrittää CI-/CD-putket Azureen käyttöönoton automatisointia varten.
 
-**🎯 | HARJOITUS**: <br/> Tutki `azd`-komentorivityökalua nykyisessä työpaja-ympäristössäsi nyt. Tämä voi olla GitHub Codespaces, dev container, tai paikallinen klooni, jossa edellytykset ovat asennettuna. Aloita kirjoittamalla tämä komento nähdäksesi, mitä työkalu osaa:
+**🎯 | HARJOITUS**: <br/> Tutustu `azd` komentorivityökaluun nykyisessä työpajaympäristössäsi. Se voi olla GitHub Codespaces, dev-kontti tai paikallinen klooni, johon tarvittavat edellytykset on asennettu. Aloita kirjoittamalla tämä komento nähdäksesi, mitä työkalulla voi tehdä:
 
 ```bash title="" linenums="0"
 azd help
 ```
 
-![Virtaus](../../../../../translated_images/fi/azd-flow.19ea67c2f81eaa66.webp)
+![Flow](../../../../../translated_images/fi/azd-flow.19ea67c2f81eaa66.webp)
 
 ---
 
 ## 3. AZD-malli
 
-Jotta `azd` voi tehdä tämän, sen täytyy tietää provisionoitava infrastruktuuri, pakotettavat konfiguraatioasetukset ja julkaistava sovellus. Tässä kohtaa [AZD-mallit](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) tulevat mukaan. 
+Jotta `azd` voi tehdä tämän, sen on tiedettävä, mitä infrastruktuuria valmistellaan, mitä määritysasetuksia käytetään ja mikä sovellus otetaan käyttöön. Tässä [AZD-mallit](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) tulevat mukaan. 
 
-AZD-mallit ovat avoimen lähdekoodin arkistoja, jotka yhdistävät esimerkkikoodin infrastruktuuri- ja konfiguraatiotiedostoihin, jotka vaaditaan ratkaisun arkkitehtuurin käyttöönottoon.
-Käyttämällä _Infrastructure-as-Code_ (IaC) -lähestymistapaa ne sallivat mallin resurssimäärittelyjen ja konfiguraatioasetusten olla versionhallinnassa (samoin kuin sovelluksen lähdekoodi) - luoden uudelleenkäytettäviä ja johdonmukaisia työnkulkuja projektin käyttäjille.
+AZD-mallit ovat avoimen lähdekoodin tietovarastoja, joissa yhdistyvät esimerkkikoodi sekä ratkaisuarkkitehtuurin käyttöönottoon tarvittavat infrastruktuuri- ja määritystiedostot.
+Käyttämällä _infrastruktuuria koodina_ ((IaC)) mallien resurssimääritykset ja määritysasetukset voidaan versioida (aivan kuten sovelluksen lähdekoodi) – näin projektin käyttäjät saavat käyttöönsä uudelleenkäytettäviä ja yhdenmukaisia työnkulkuja.
 
-Kun luot tai käytät uudelleen AZD-mallia omaasi skenaarioosi, harkitse näitä kysymyksiä:
+Kun luot AZD-mallin tai käytät sitä uudelleen _omaan_ käyttötapaukseesi, pohdi seuraavia kysymyksiä:
 
-1. What are you building? → Onko olemassa mallia, joka sisältää aloituskoodin kyseiseen skenaarioon?
-1. How is your solution architected? → Onko olemassa malli, joka sisältää tarvittavat resurssit?
-1. How is your solution deployed? → Ajattele `azd deploy` -komentoa esikäsittely- ja jälkikäsittelykoukuilla!
-1. How can you optimize it further? → Ajattele sisäänrakennettua valvontaa ja automaatioputkia!
+1. Mitä olet rakentamassa? → Löytyykö tähän käyttötapaukseen sopivaa mallia, jossa on aloituskoodi?
+1. Miten ratkaisusi arkkitehtuuri on suunniteltu? → Löytyykö mallista tarvittavat resurssit?
+1. Miten ratkaisusi otetaan käyttöön? → Mieti `azd deploy` käyttöönottoa edeltäviä/ja sen jälkeisiä käsittelykoukkuja!
+1. Miten voit optimoida sitä lisää? → Mieti sisäänrakennettua valvontaa ja automatisointiputkia!
 
 **🎯 | HARJOITUS**: <br/> 
-Vieraile [Awesome AZD](https://azure.github.io/awesome-azd/) -galleriassa ja käytä suodattimia tutkiaksesi yli 250 saatavilla olevaa mallia. Katso, löydätkö sellaisen, joka vastaa _sinun_ skenaarion vaatimuksia.
+Käy [Awesome AZD](https://azure.github.io/awesome-azd/) -galleriassa ja tutustu suodattimien avulla yli 250 saatavilla olevaan malliin. Etsi niistä käyttötapaukseesi sopiva malli _omaan_ tilanteeseesi.
 
-![Koodi](../../../../../translated_images/fi/azd-code-to-cloud.2d9503d69d3400da.webp)
+![Code](../../../../../translated_images/fi/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. Tekoälysovellusten mallipohjat
+## 4. Tekoälysovellusmallit
 
-Tekoälyä hyödyntäville sovelluksille Microsoft tarjoaa erikoistuneita malleja, joissa on **Microsoft Foundry** ja **Foundry Agents**. Nämä mallit nopeuttavat matkaasi kohti älykkäitä, tuotantovalmiita sovelluksia.
+Tekoälypohjaisia sovelluksia varten Microsoft tarjoaa erikoistuneita malleja, joissa on mukana **Microsoft Foundry** ja **Foundry Agents**. Nämä mallit nopeuttavat älykkäiden, tuotantokäyttöön valmiiden sovellusten rakentamista.
 
-### Microsoft Foundry & Foundry Agents -mallit
+### Microsoft Foundry- ja Foundry Agents -mallit
 
-Valitse alla malli käyttöönottoa varten. Jokainen malli on saatavilla [Awesome AZD](https://azure.github.io/awesome-azd/) -sivustolla ja voidaan alustaa yhdellä komennolla.
+Valitse alta malli käyttöönottoa varten. Jokainen malli on saatavilla [Awesome AZD](https://azure.github.io/awesome-azd/) -galleriassa, ja sen voi alustaa yhdellä komennolla.
 
-| Template | Description | Deploy Command |
+| Malli | Kuvaus | Käyttöönottokomento |
 |----------|-------------|----------------|
-| **[AI Chat with RAG](https://azure.github.io/awesome-azd/?tags=ai&tags=rag)** | Keskustelusovellus, joka käyttää Retrieval Augmented Generationia Microsoft Foundryn avulla | `azd init -t azure-samples/azure-search-openai-demo` |
-| **[Foundry Agent Service Starter](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Rakenna tekoälyagentteja Foundry Agents -tekniikalla autonomisiin tehtävien suorittamiseen | `azd init -t azure-samples/foundry-agent-service-starter` |
-| **[Multi-Agent Orchestration](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Koordinoi useita Foundry-agentteja monimutkaisiin työnkulkuihin | `azd init -t azure-samples/multi-agent-orchestration` |
-| **[AI Document Intelligence](https://azure.github.io/awesome-azd/?tags=ai&tags=document)** | Uuttaa ja analysoi asiakirjoja Microsoft Foundryn malleilla | `azd init -t azure-samples/ai-document-processing` |
-| **[Conversational AI Bot](https://azure.github.io/awesome-azd/?tags=ai&tags=bot)** | Rakenna älykkäitä chattibotteja Microsoft Foundryn integraation avulla | `azd init -t azure-samples/ai-chat-protocol` |
-| **[AI Image Generation](https://azure.github.io/awesome-azd/?tags=ai&tags=dalle)** | Luo kuvia DALL-E:llä Microsoft Foundryn kautta | `azd init -t azure-samples/ai-image-generation` |
-| **[Semantic Kernel Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=semantic-kernel)** | Tekoälyagentteja, jotka käyttävät Semantic Kernelia Foundry-agenttien kanssa | `azd init -t azure-samples/semantic-kernel-agent` |
-| **[AutoGen Multi-Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=autogen)** | Moniagenttijärjestelmiä AutoGen-kehyksen avulla | `azd init -t azure-samples/autogen-multi-agent` |
+| **[Tekoälychat RAG-toiminnolla](https://github.com/Azure-Samples/azure-search-openai-demo)** | Hakuun perustuva chat-sovellus | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Aloita tekoälyagenttien käyttö](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Agenttipohjainen chat-sovellus, jota käytetään koko työpajassa | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Aloita tekoälychatin käyttö](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Aloittelijoille tarkoitettu tekoälychat-sovellus | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+
+Nämä ovat vaihtoehtoja: alusta **yksi** malli omaan tyhjään hakemistoonsa. Lopussa oleva `.` määrittää kyseisen hakemiston; jos se jätetään pois nykyisissä AZD-versioissa, malli luo oman nimensä mukaisen alihakemiston. Alustus lataa projektin; `azd up` suorittaa maksullisen käyttöönoton, kun olet tarkistanut edellytykset, resurssit, alueiden tuen ja kiintiöt.
 
 ### Pika-aloitus
 
-1. **Selaa malleja**: Vieraile [https://azure.github.io/awesome-azd/] ja suodata `AI`, `Agents`, tai `Microsoft Foundry`
-2. **Valitse mallisi**: Valitse sellainen, joka vastaa käyttötapaustasi
-3. **Alusta**: Suorita valitun mallin `azd init` -komento
-4. **Ota käyttöön**: Suorita `azd up` provisionoidaksesi ja ottaaksesi käyttöön
+1. **Selaa malleja**: Siirry osoitteeseen [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) ja suodata `AI`, `Agents`, tai `Microsoft Foundry`
+2. **Valitse malli**: Valitse käyttötapaukseesi sopiva malli
+3. **Alusta**: Suorita valitsemasi mallin `azd init` komento
+4. **Ota käyttöön**: Suorita `azd up` infrastruktuurin valmistelua ja käyttöönottoa varten
 
 **🎯 | HARJOITUS**: <br/>
-Valitse yksi yllä olevista malleista skenaariosi perusteella:
+Valitse yllä olevista malleista käyttötapaukseesi sopiva:
 
-- **Rakennatko chatbotin?** → Aloita **AI Chat with RAG**- tai **Conversational AI Bot** -mallilla
-- **Tarvitsetko autonomisia agentteja?** → Kokeile **Foundry Agent Service Starter**- tai **Multi-Agent Orchestration** -mallia
-- **Käsitteletkö asiakirjoja?** → Käytä **AI Document Intelligence** -mallia
-- **Haluatko tekoälyn koodiapua?** → Tutustu **Semantic Kernel Agent**- tai **AutoGen Multi-Agent** -malleihin
+- **Työpajan jatkaminen?** → Valitse **Aloita tekoälyagenttien käyttö**
+- **Hakuun perustuvan chatin rakentaminen?** → Tutustu malliin **Tekoälychat RAG-toiminnolla** erikseen
+- **Tarvitsetko toisenlaisen arkkitehtuurin??** → Etsi malli galleriasta ja tarkista sen varsinainen tietovarasto, toteutuksen tila ja edellytykset
 
-```bash title="Example: Deploy the AI Chat with RAG template" linenums="0"
-azd init -t azure-samples/azure-search-openai-demo
+```bash title="Initialize the workshop template in an empty directory" linenums="0"
+azd init -t Azure-Samples/get-started-with-ai-agents .
+azd auth login
 azd up
 ```
 
-!!! info "Tutustu lisämalleihin"
-    The [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) sisältää yli 250 mallia. Käytä suodattimia löytääksesi malleja, jotka vastaavat erityisvaatimuksiasi kielen, kehyksen ja Azure-palveluiden osalta.
+> [!NOTE]
+> **Tutustu muihin malleihin**
+> Yli [Awesome AZD -galleria](https://azure.github.io/awesome-azd/) sisältää yli 250 mallia. Etsi suodattimien avulla malleja, jotka vastaavat juuri sinun kieliä, kehystä ja Azure-palveluita koskevia vaatimuksiasi.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, ota huomioon, että automaattisissa käännöksissä voi esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää määräävänä lähteenä. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

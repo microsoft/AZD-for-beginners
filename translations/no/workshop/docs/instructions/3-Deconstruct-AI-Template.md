@@ -1,6 +1,7 @@
 # 3. Demonter en mal
 
-!!! tip "ETTER DETTE MODULEN VIL DU KUNNE"
+> [!TIP]
+> **Etter denne modulen vil du kunne:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

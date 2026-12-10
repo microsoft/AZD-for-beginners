@@ -1,237 +1,248 @@
-# Grundlæggende om Multi-Agent - Udrul dit første koordinerede AI-system
+# Grundlæggende om multiagent-systemer – udrul dit første koordinerede AI-system
 
 **Kapitelnavigation:**
-- **📚 Kursus Forside**: [AZD For Beginners](../../README.md)
-- **📖 Nuværende Kapitlet**: Kapitel 5 - Multi-Agent AI-løsninger
+- **📚 Kursusoversigt**: [AZD for begyndere](../../README.md)
+- **📖 Aktuelt kapitel**: Kapitel 5 – Multiagent-AI-løsninger
 - **⬅️ Forrige**: [Kapitel 4: Infrastruktur](../chapter-04-infrastructure/README.md)
-- **➡️ Næste**: [Koordineringsmønstre](../chapter-06-pre-deployment/coordination-patterns.md)
+- **➡️ Næste**: [Koordinationsmønstre](../chapter-06-pre-deployment/coordination-patterns.md)
 
-> Valideret mod `azd 1.27.1` i juli 2026.
+> Kommandoerne er gennemgået i forhold til den udgivne `azd 1.37.2` reference. Cloud-udrulninger blev ikke udført.
 
 ## Introduktion
 
-I de tidligere kapitler implementerede du en enkelt applikation—og i Kapitel 2 implementerede du en enkelt AI-agent. Denne lektion tager det næste skridt: udrulning af et **multi-agent system**, hvor flere specialiserede agenter arbejder sammen om at løse et problem, som ingen enkelt agent kunne klare godt på egen hånd.
+I de foregående kapitler udrullede du en enkelt applikation – og i kapitel 2 udrullede du en enkelt AI-agent. I denne lektion tager vi det næste skridt: at udrulle et **multiagent-system**, hvor flere specialiserede agenter arbejder sammen om at løse et problem, som ingen enkelt agent kunne håndtere godt alene.
 
-Den gode nyhed for begyndere: **du behøver ikke nye kommandoer.** En multi-agent løsning er stadig et azd-projekt. Du vil `azd init`, `azd up`, teste og `azd down`—præcis den workflow, du allerede kender. Det, der ændrer sig, er *formen* på appen indeni.
+Den gode nyhed for begyndere: **du behøver ikke nye kommandoer.** En multiagent-løsning er stadig et azd-projekt. Du vil `azd init`, `azd up`, teste og `azd down`— præcis den arbejdsgang, du allerede kender. Det, der ændrer sig, er *formen* på appen indeni.
 
 ## Læringsmål
 
-Ved slutningen af denne lektion vil du:
-- Forstå, hvad "multi-agent" betyder, og hvornår det er værd den ekstra kompleksitet
-- Genkende de almindelige roller i et multi-agent system (orkestrator + specialister)
-- Udrulle en ægte, fungerende multi-agent skabelon med `azd up`
-- Forstå de Azure-ressourcer, der understøtter en multi-agent app
-- Vide, hvordan du verificerer, tilpasser og nedlægger løsningen sikkert
+Når du er færdig med denne lektion, kan du:
+- Forstå, hvad "multiagent" betyder, og hvornår den ekstra kompleksitet er det værd
+- Genkende de almindelige roller i et multiagent-system (orkestrator + specialister)
+- Udrulle en fungerende skabelon til flere agenter med `azd up`
+- Forstå de Azure-ressourcer, der understøtter en multiagent-app
+- Vide, hvordan du verificerer, tilpasser og sikkert fjerner løsningen
 
 ## Læringsudbytte
 
-Efter at have gennemført denne lektion vil du kunne:
-- Forklare forskellen mellem en enkelt agent og et multi-agent system
-- Vælge mellem en enkelt agent med værktøjer og et ægte multi-agent design
-- Udrulle og teste en multi-agent skabelon fra ende til anden med azd
+Når du har gennemført denne lektion, kan du:
+- Forklare forskellen mellem en enkelt agent og et multiagent-system
+- Vælge mellem en enkelt agent med værktøjer og et egentligt multiagent-design
+- Udrulle og teste en multiagent-skabelon fra start til slut med azd
 - Identificere, hvor hver agent kører, og hvordan de kommunikerer
 - Rydde op i alle ressourcer for at undgå løbende omkostninger
 
 ---
 
-## Hvad er et Multi-Agent System?
+## Hvad er et multiagent-system?
 
-En enkelt AI-agent er en model med et sæt instruktioner og (valgfrit) nogle værktøjer. Det fungerer godt til fokuserede opgaver. Men efterhånden som en opgave vokser—forskning, så skrivning, derefter redigering og faktatjek—gør en alt-i-en prompt agenten langsommere, mindre pålidelig, og sværere at fejlsøge.
+En enkelt AI-agent er én model med et sæt instruktioner og (eventuelt) nogle værktøjer. Det fungerer godt til afgrænsede opgaver. Men når en opgave vokser – først research, så skrivning, derefter redigering og til sidst faktatjek – gør det agenten langsommere, mindre pålidelig og sværere at fejlfinde, hvis alt presses ind i én prompt.
 
-Et **multi-agent system** deler arbejdet op i specialister, der hver udfører én opgave godt, koordineret af en orkestrator:
+Et **multiagent-system** opdeler arbejdet mellem specialister, der hver især udfører én opgave godt, koordineret af en orkestrator:
 
 ```mermaid
 graph TD
-    User([Brugeranmodning]) --> Orchestrator[Orkestratoragent<br/>Planlægger og styrer arbejdet]
-    Orchestrator --> Researcher[Forskeragent<br/>Indsamler fakta]
-    Orchestrator --> Writer[Skriveagent<br/>Udkast til indhold]
-    Orchestrator --> Editor[Redaktøragent<br/>Gennemgår og forbedrer]
+    User([User request]) --> Orchestrator[Orchestrator Agent<br/>Plans and routes the work]
+    Orchestrator --> Researcher[Researcher Agent<br/>Gathers facts]
+    Orchestrator --> Writer[Writer Agent<br/>Drafts content]
+    Orchestrator --> Editor[Editor Agent<br/>Reviews and refines]
     Researcher --> Orchestrator
     Writer --> Orchestrator
     Editor --> Orchestrator
-    Orchestrator --> Result([Endeligt svar])
+    Orchestrator --> Result([Final answer])
 ```
 
-### De to roller du altid vil se
+### De to roller, du altid vil se
 
 | Rolle | Opgave | Eksempel |
-|------|---------|---------|
-| **Orkestrator** | Beslutter *hvad der sker næste* og dirigerer arbejde mellem agenter | "Først research, så skriv, så rediger" |
-| **Specialist** | Udfører en fokuseret opgave og returnerer et resultat | En "forsker" der kun indsamler fakta |
+|------|-----|---------|
+| **Orkestrator** | Afgør *hvad der skal ske som det næste* og fordeler arbejdet mellem agenterne | "Først research, så skrivning og derefter redigering" |
+| **Specialist** | Udfører én afgrænset opgave og returnerer et resultat | En "researcher", der kun indsamler fakta |
 
-### Har du virkelig brug for flere agenter?
+### Har du faktisk brug for flere agenter?
 
-Start enkelt. Gå efter multi-agent **kun** hvis en af disse er sand:
+Begynd enkelt. Vælg multiagent **kun** når ét af følgende gælder:
 
-- ✅ Opgaven har **tydelige faser**, som drager fordel af forskellige instruktioner (forskning vs. skrive vs. gennemgang)
+- ✅ Opgaven har **tydeligt adskilte faser** der har gavn af forskellige instruktioner (research kontra skrivning kontra gennemgang)
 - ✅ Du vil have specialister til at køre **parallelt** for at spare tid
 - ✅ Forskellige trin kræver **forskellige værktøjer eller datakilder**
-- ✅ Du har brug for, at hvert trin er **uafhængigt testbart og fejlfinderbart**
+- ✅ Du har brug for, at hvert trin kan **testes og fejlfindes uafhængigt**
 
-Hvis din opgave er et enkelt spørgsmål-og-svar eller et simpelt værktøjskald, er en **enkelt agent med værktøjer** (Kapitel 2) enklere, billigere og lettere at betjene.
+Hvis din opgave er et enkelt spørgsmål og svar eller et simpelt værktøjskald, er en **enkelt agent med værktøjer** (Kapitel 2) enklere, billigere og lettere at drifte.
 
-> **Begynder-tips:** "Flere agenter" er ikke nødvendigvis "bedre." Hver agent tilføjer ventetid, omkostninger og et nyt element at overvåge. Tilføj agenter kun, når problemet tydeligt opdeles i dele.
+> **Tip til begyndere:** "Flere agenter" er ikke det samme som "bedre". Hver agent øger svartiden og omkostningerne og tilføjer noget nyt, der skal overvåges. Tilføj kun agenter, når problemet tydeligt kan opdeles i dele.
 
 ---
 
-## To måder at bygge multi-agent i Azure
+## To måder at bygge multiagent-løsninger på Azure
 
 | Tilgang | Hvad det er | Bedst til |
-|----------|------------|----------|
-| **Enkelt agent + værktøjer** | Én Foundry-agent, der kalder funktioner/værktøjer | Enkle workflows, at komme i gang |
-| **Flere koordinerede agenter** | Flere agenter med en orkestrator | Tydelige faser, parallel arbejde, specialisering |
+|----------|-----------|----------|
+| **Enkelt agent + værktøjer** | Én Foundry-agent, der kalder funktioner/værktøjer | Enkle arbejdsgange, at komme i gang |
+| **Flere koordinerede agenter** | Flere agenter med en orkestrator | Adskilte faser, parallelt arbejde, specialisering |
 
-Denne lektion fokuserer på den anden tilgang ved hjælp af en **færdiglavet skabelon**, så du kan se et rigtigt multi-agent system køre, før du bygger dit eget.
+Denne lektion fokuserer på den anden tilgang ved hjælp af en **færdiglavet skabelon**, så du kan se et ægte multiagent-system køre, før du bygger dit eget.
 
 ---
 
-## Praktisk: Udrul en fungerende Multi-Agent App
+## Praktisk øvelse: Udrul en fungerende multiagent-app
 
-Vi vil udrulle **Contoso Creative Writer**, et officielt Azure-eksempel, der bruger flere agenter (forsker, forfatter, redaktør) koordineret til at producere en artikel. Det er en fantastisk første multi-agent app, da rollerne er lette at forstå.
+Vi udruller **Contoso Creative Writer**, et officielt Azure-eksempel, der koordinerer research-, produkt-, skrive- og redigeringsagenter for at udarbejde en artikel. Før du fortsætter, skal du kontrollere [forudsætninger og omkostninger for eksemplet](https://github.com/Azure-Samples/contoso-creative-writer#azure-account-requirements): det kræver modelkvote, Azure AI Search, adgang til Bing Grounding, Python, Docker og Bash-kompatible hooks. Tilgængeligheden af modeller og regioner afhænger af dit abonnement; det er ikke garanteret, at udrulningen lykkes, blot fordi du vælger en bestemt region.
 
 ### Trin 1: Initialiser skabelonen
 
 ```bash
-# Opret en arbejdsmappe
+# Create a working folder
 mkdir creative-writer && cd creative-writer
 
-# Initialiser fra den officielle multi-agent skabelon
-azd init --template contoso-creative-writer
+# Initialize from the official multi-agent template
+azd init --template Azure-Samples/contoso-creative-writer .
 ```
 
-> Find flere multi-agent skabeloner når som helst i [Awesome AZD AI-galleriet](https://azure.github.io/awesome-azd/?tags=ai). Andre begynder-venlige muligheder inkluderer `get-started-with-ai-agents` og `azure-ai-travel-agents`.
+> Du kan altid finde flere multiagent-skabeloner i [Awesome AZD AI-galleriet](https://azure.github.io/awesome-azd/?tags=ai). Andre begyndervenlige muligheder omfatter `get-started-with-ai-agents` og `azure-ai-travel-agents`.
 
-### Trin 2: Autentificer
+### Trin 2: Godkend
 
 ```bash
-# Påkrævet for azd arbejdsgange
+# Required for azd workflows
 azd auth login
+
+# Also required by this sample's Azure CLI hooks
+az login
 ```
 
-### Trin 3: Opret et miljø
+### Trin 3: Kontrollér miljøet
 
 ```bash
-azd env new dev
+# init normally creates/selects an environment; confirm it before proceeding
+azd env list
+# Only if you need an additional environment:
+# azd env new dev
 ```
 
-### Trin 4: Forhåndsvis, så udrul
+### Trin 4: Forhåndsvis, og udrul derefter
 
 ```bash
-# Se hvad der vil blive oprettet, før du bruger noget (anbefales)
+# See what will be created before spending anything (recommended)
 azd provision --preview
 
-# Provisioner infrastruktur og implementer alle agenter i ét trin
+# Provision infrastructure and deploy all agents in one step
 azd up
 ```
 
-`azd up` vil bede om et abonnement og en region, derefter oprette Azure-ressourcerne og udrulle applikationen. AI-udrulninger kan tage længere tid end en simpel webapp—hvis du udruller større modeller, kan du forlænge udrulnings timeout:
+`azd up` beder om manglende indstillinger for abonnement og region og klargør derefter ressourcer og udruller applikationen. Forhåndsvisningen reserverer ikke kvote og garanterer ikke, at det lykkes; skabelonens hooks kan stadig køre under en forhåndsvisning af klargøringen, så undersøg dem først. Hvis du vil forlænge den tid, azd venter på hver **tjenesteudrulning** (ikke modelklargøring):
 
 ```bash
 azd deploy --timeout 1800
 ```
 
-> **Bemærk om omkostninger og kapacitet:** Multi-agent apps udruller AI-modeller, der forbruger kvote og medfører omkostninger. Hvis `azd up` fejler på modelkvote, se [AI Fejlfinding](../chapter-07-troubleshooting/ai-troubleshooting.md) for region- og kvoteløsninger, og Kapitel 6 [Kapacitetsplanlægning](../chapter-06-pre-deployment/capacity-planning.md).
+En timeout får azd til at holde op med at vente; den annullerer ikke udrulningen i Azure. Undersøg ressourcens tilstand, før du prøver igen.
+
+> **Vær opmærksom på omkostninger og kapacitet:** Multiagent-apps udruller AI-modeller, der bruger kvote og medfører omkostninger. Hvis `azd up` mislykkes på grund af modelkvote, kan du se [Fejlfinding af AI](../chapter-07-troubleshooting/ai-troubleshooting.md) for løsninger på problemer med regioner og kvoter samt kapitel 6 [Kapacitetsplanlægning](../chapter-06-pre-deployment/capacity-planning.md).
 
 ---
 
 ## Forstå, hvad du har udrullet
 
-En typisk multi-agent app som denne opretter et sæt Azure-ressourcer, der direkte afspejler ansvarene i diagrammet ovenfor:
+En typisk multiagent-app som denne klargør et sæt Azure-ressourcer, der direkte svarer til ansvarsområderne i diagrammet ovenfor:
 
 | Ressource | Hvorfor den er der |
-|----------|------------------|
-| **Microsoft Foundry / Modeller** | Host for de sprogmodeller, som hver agent bruger |
-| **Azure AI Search** | Giver forsker-agenten forankret data at søge i |
-| **Container Apps** (eller App Service) | Host for orkestrator og agent-kode |
-| **Cosmos DB** (i nogle eksempler) | Gemmer delt tilstand/hukommelse, der deles mellem agenter |
-| **Application Insights** | Sporer forespørgsler *på tværs af* agenter, så du kan fejlsøge flowet |
+|----------|----------------|
+| **Microsoft Foundry / Modeller** | Er vært for de sprogmodeller, hver agent bruger |
+| **Azure AI Search** | Giver researcher-agenten grundede data at søge i |
+| **Container Apps** (eller App Service) | Er vært for orkestratoren og agentkoden |
+| **Cosmos DB** (i nogle eksempler) | Lagrer delt tilstand/hukommelse, der videregives mellem agenter |
+| **Application Insights** | Sporer anmodninger *på tværs af* agenter, så du kan fejlfinde forløbet |
 
-### Hvordan agenterne kommunikerer med hinanden
+### Sådan kommunikerer agenterne med hinanden
 
-I de fleste azd multi-agent eksempler kører **orkestratoren i din applikationskode** (for eksempel ved brug af et framework som Semantic Kernel eller Microsoft Agent Framework). Orkestratoren kalder hver specialistagent efter tur, viderebringer resultaterne og samler det endelige svar. Agenterne deler kontekst via:
+I de fleste azd-eksempler med flere agenter **kører orkestratoren i din applikationskode** (for eksempel ved hjælp af et framework som Semantic Kernel eller Microsoft Agent Framework). Orkestratoren kalder hver specialistagent efter tur, videregiver resultaterne og sammensætter det endelige svar. Agenterne deler kontekst via:
 
-- **Funktion-/værktøjsopkald** — orkestratoren påkalder en specialist og får et resultat tilbage
+- **Funktions-//værktøjskald** — orkestratoren kalder en specialist og får et resultat tilbage
 - **Delt hukommelse** — en database (ofte Cosmos DB) indeholder tilstand, som begge agenter kan læse
-- **Beskeder/begivenheder** — til løsere kobling kommunikerer agenter via en kø eller Service Bus
+- **Beskeder//hændelser** — ved løsere kobling kommunikerer agenterne via en kø eller Service Bus
 
-> **Hvorfor det er vigtigt for fejlsøgning:** fordi hvert trin er separat, viser Application Insights dig *hvilken* agent der var langsom eller fejlede. Det er en hovedårsag til at opdele arbejde på tværs af agenter fra starten.
+> **Derfor er det vigtigt ved fejlfinding:** da hvert trin er separat, viser Application Insights dig *hvilken* agent der var langsom eller fejlede. Det er en af hovedårsagerne til overhovedet at opdele arbejdet mellem agenter.
 
 ---
 
-## Verificer udrulningen
+## Verificér udrulningen
 
-Bekræft at systemet rent faktisk fungerer, før du går videre:
+Bekræft, at systemet faktisk fungerer, før du går videre:
 
 ```bash
-# Vis de implementerede endpoints
+# Show the deployed endpoints
 azd show
 
-# Åbn appens overvågningsdashboard
+# Open the app's monitoring dashboard
 azd monitor
 
-# Følg logfilerne, hvis noget ser forkert ud
+# Open Application Insights Logs (not a terminal log stream)
 azd monitor --logs
 ```
 
-Åbn derefter app-URL'en fra `azd show` og prøv en forespørgsel, som involverer alle agenterne (for Creative Writer, bed den skrive en kort artikel om et emne). I Application Insights **transaction search** skal du kunne se forespørgslen spredes ud over forsker-, forfatter- og redigeringstrinnene.
+Åbn derefter appens URL fra `azd show` og bed den om at skrive en kort artikel. Brug eksemplets fejlfindingsvisning til at undersøge agenternes arbejdsgang. Application Insights' transaktionssøgning kan kun vise de enkelte trin, hvis eksemplet instrumenterer og korrelerer dem; azd tilføjer ikke automatisk sporingsspænd for agenter.
 
-**Succes kriterier:**
-- ✅ `azd show` viser en tilgængelig endpoint
-- ✅ En forespørgsel producerer et resultat, der tydeligt gik gennem flere faser
-- ✅ Application Insights viser spor for mere end ét agenttrin
+**Succeskriterier:**
+- ✅ `azd show` viser et tilgængeligt slutpunkt
+- ✅ En anmodning giver et resultat, der tydeligt er gået igennem flere faser
+- ✅ Fejlfindingsvisningen viser flere agenttrin; hvis sporing er aktiveret, skal du kontrollere den tilsvarende telemetri, efter den er indlæst
 
 ---
 
-## Tilpas: Tilføj eller juster en agent
+## Tilpas: Tilføj eller justér en agent
 
-Fordi hver agent blot er instruktioner plus værktøjer, er tilpasning overkommelig:
+Da hver agent blot består af instruktioner og værktøjer, er det overskueligt at tilpasse den:
 
-1. **Find agentdefinitionerne** i skabelonen (ofte et sæt filer `prompts/`, `agents/` eller `*.prompty`).
-2. **Justér en agents instruktioner** — for eksempel, fortæl redaktør-agenten at håndhæve en bestemt tone eller ordantal.
-3. **Udrul kun koden igen** (infrastrukturen ændres ikke):
+1. **Find agentdefinitionerne** i skabelonen (ofte en `prompts/`, `agents/`eller `*.prompty` samling filer).
+2. **Justér en agents instruktioner** — fortæl for eksempel redigeringsagenten, at den skal håndhæve en bestemt tone eller ordgrænse.
+3. **Udrul kun koden igen** (infrastrukturen er uændret):
 
    ```bash
    azd deploy
    ```
 
-For at gå videre og bygge agenter fra dit *egen* manifest, brug agent-udvidelsen og dens fulde livscyklus:
+Hvis du vil arbejde videre med dit *eget* Foundry-agentprojekt, skal du bruge GA-pakken med AZD 1.37.0+ i en separat, tom mappe:
 
 ```bash
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
-azd ai agent invoke      # test, med svartid
+azd ai agent invoke      # test, with response timing
 ```
 
-Se [Kapitel 2: Agenter](../chapter-02-ai-development/agents.md) og [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for den komplette agentlivscyklus (`invoke`, `eval generate`, `optimize`, `delete`).
+Se [vejledningen til GA-hostede agenter](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) for lokal test med Agent Inspector, fjernudrulning af kode og ansvar for oprydning. Referencen til [AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) dækker også den separate udvidelse til evaluering, optimering og sletning af agenter.
 
 ---
 
-## Ryd Op
+## Ryd op
 
-Multi-agent apps kører flere fakturerbare tjenester. Nedlæg alt, når du er færdig:
+Multiagent-apps kører flere tjenester, der faktureres. Fjern alt, når du er færdig:
 
 ```bash
-azd down --force --purge
+# Review the resources and confirm deletion interactively
+azd down
 ```
 
-Flaget `--purge` fjerner også blødt slettede AI-ressourcer (som Foundry/Azure AI Services-konti), så de ikke blokerer for en fremtidig udrulning eller fortsætter med at påløbe omkostninger.
+Sletning er destruktiv. I et midlertidigt testmiljø `azd down --force --purge` springer sletning og bekræftelser på understøttet fjernelse af soft-deleted ressourcer over; permanent fjernelse kan ikke fortrydes, hvor den understøttes, og kan være blokeret af beskyttelse mod permanent fjernelse. Soft deletion giver anledning til bekymring om genbrug af/navne, men er ikke i sig selv bevis på løbende omkostninger. Kontrollér, om der stadig findes ressourcer, og gennemgå faktureringen efter oprydningen.
+
+Hvis du også har initialiseret en hostet agent i et eksisterende Foundry-projekt, `azd down` lader det projektets agent og øvrige ressourcer blive. Fjern kun uønskede ressourcer, som du selv ejer separat. For et nyt Foundry-projekt, der er oprettet af dets AZD-miljø, `azd down` sletter det ressourcegruppen og alt indhold i den.
 
 ---
 
-## En note om produktions multi-agent systemer
+## Bemærkning om multiagent-systemer i produktion
 
-[Retail Multi-Agent Solution](../../examples/retail-scenario.md) i dette repo er en **arkitekturplan**, ikke en one-command skabelon—den dokumenterer, hvordan et produktionsdetailhandelsystem *ville* blive bygget (og det understreges, at en fuld implementering er en omfattende indsats). Brug den som designreference *efter* du har udrullet et fungerende eksempel her. For produktionshensyn (modstandsdygtighed, omkostninger, overvågning, styring) fortsæt til [Kapitel 8: Produktions AI-praksis](../chapter-08-production/production-ai-practices.md).
+Den [Retail Multi-Agent Solution](../../examples/retail-scenario.md) i dette repo er en **arkitekturplan**, ikke en skabelon, der kan udrulles med én kommando – den beskriver, hvordan et detailhandelssystem i produktion *ville* blive bygget (og gør det klart, at en komplet implementering er en betydelig opgave). Brug den som designreference *efter* at du har udrullet et fungerende eksempel her. Hvis du vil se på forhold vedrørende produktion (robusthed, omkostninger, overvågning og styring), kan du fortsætte til [Kapitel 8: AI-praksis til produktion](../chapter-08-production/production-ai-practices.md).
 
 ---
 
-## Resumé
+## Opsummering
 
-- Et multi-agent system deler arbejde på tværs af specialister koordineret af en orkestrator.
-- Brug det kun, når opgaven har tydelige faser, parallelisme eller forskellige værktøjer pr. trin—ellers foretræk en enkelt agent.
-- Azd workflowet er uændret: `azd init` → `azd up` → test → `azd down`.
-- En rigtig skabelon som `contoso-creative-writer` lader dig se og tilpasse en fungerende multi-agent app i dag.
-- Application Insights sporing på tværs af agenter er en af de største praktiske fordele ved multi-agent designet.
+- Et multiagent-system fordeler arbejdet mellem specialister, der koordineres af en orkestrator.
+- Brug det kun, når opgaven har adskilte faser, mulighed for parallel udførelse eller forskellige værktøjer til hvert trin – ellers bør du foretrække en enkelt agent.
+- azd-arbejdsgangen er uændret: `azd init` → `azd up` → test → `azd down`.
+- Med en rigtig skabelon som `contoso-creative-writer` kan du allerede nu se og tilpasse en fungerende multiagent-app.
+- Sporing på tværs af agenter i Application Insights er en af de største praktiske fordele ved multiagent-designet.
 
 ---
 
@@ -240,14 +251,14 @@ Flaget `--purge` fjerner også blødt slettede AI-ressourcer (som Foundry/Azure 
 | Retning | Lektion |
 |-----------|--------|
 | **Forrige** | [Kapitel 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
-| **Næste** | [Koordineringsmønstre](../chapter-06-pre-deployment/coordination-patterns.md) |
+| **Næste** | [Koordinationsmønstre](../chapter-06-pre-deployment/coordination-patterns.md) |
 
-## 📖 Relaterede Ressourcer
+## 📖 Relaterede ressourcer
 
-- [AI Agent Guide](../chapter-02-ai-development/agents.md)
-- [Koordineringsmønstre](../chapter-06-pre-deployment/coordination-patterns.md)
-- [Produktions AI-praksis](../chapter-08-production/production-ai-practices.md)
-- [AI fejlfinding](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Guide til AI-agenter](../chapter-02-ai-development/agents.md)
+- [Koordinationsmønstre](../chapter-06-pre-deployment/coordination-patterns.md)
+- [AI-praksis til produktion](../chapter-08-production/production-ai-practices.md)
+- [Fejlfinding af AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

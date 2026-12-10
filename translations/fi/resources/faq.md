@@ -1,102 +1,110 @@
-# Usein Kysytyt Kysymykset (UKK)
+# Usein kysytyt kysymykset (UKK)
 
-**Apua luvun mukaan**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../README.md)
-- **🚆 Asennusongelmat**: [Luku 1: Asennus & Asetukset](../docs/chapter-01-foundation/installation.md)
-- **🤖 AI-kysymykset**: [Luku 2: AI-Ensimmäinen Kehitys](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🔧 Vianetsintä**: [Luku 7: Vianetsintä & Virheenkorjaus](../docs/chapter-07-troubleshooting/common-issues.md)
+**Hanki apua luvuittain**
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../README.md)
+- **🚆 Asennusongelmat**: [Luku 1: Asennus ja määritys](../docs/chapter-01-foundation/installation.md)
+- **🤖 Tekoälyä koskevat kysymykset**: [Luku 2: Tekoälylähtöinen kehitys](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🔧 Vianmääritys**: [Luku 7: Vianmääritys ja virheenkorjaus](../docs/chapter-07-troubleshooting/common-issues.md)
 
 ## Johdanto
 
-Tämä kattava UKK tarjoaa vastauksia yleisimpiin kysymyksiin Azure Developer CLI:stä (azd) ja Azure-julkaisuista. Löydä nopeita ratkaisuja yleisiin ongelmiin, ymmärrä parhaat käytännöt ja saa selvyyttä azd-käsitteisiin ja työskentelytapoihin.
+Tämä kattava UKK vastaa yleisimpiin Azure Developer CLI:tä (azd) ja Azure-käyttöönottoja koskeviin kysymyksiin. Löydä nopeita ratkaisuja yleisiin ongelmiin, tutustu parhaisiin käytäntöihin ja selvitä azd:n käsitteitä ja työnkulkuja.
 
 ## Oppimistavoitteet
 
-Käymällä tämän UKK:n läpi sinä:
-- Löydät nopeasti vastauksia yleisiin Azure Developer CLI -kysymyksiin ja ongelmiin
-- Ymmärrät keskeiset käsitteet ja terminologian käytännön kysymys-vastaus -muodossa
-- Pääset käsiksi vianetsintäratkaisuihin yleisissä ongelmatilanteissa ja virheskenaarioissa
-- Opit parhaat käytännöt kysytyimpien optimointikysymysten kautta
-- Tutustut edistyneisiin ominaisuuksiin ja kyvykkyyksiin asiantuntijatason kysymysten avulla
-- Saat tehokkaan viitteen kustannus-, turvallisuus- ja julkaisustrategioista
+Tämän UKK:n avulla voit:
+- Löytää nopeasti vastauksia yleisiin Azure Developer CLI:tä koskeviin kysymyksiin ja ongelmiin
+- Ymmärtää keskeisiä käsitteitä ja termejä käytännön kysymysten ja vastausten avulla
+- Löytää vianmääritysratkaisuja yleisiin ongelmiin ja virhetilanteisiin
+- Oppia parhaita käytäntöjä yleisten optimointia koskevien kysymysten avulla
+- Tutustua edistyneisiin ominaisuuksiin ja toimintoihin asiantuntijatason kysymysten avulla
+- Löytää tehokkaasti ohjeita kustannuksiin, tietoturvaan ja käyttöönottostrategioihin
 
 ## Oppimistulokset
 
-Käyttämällä tätä UKK:ta säännöllisesti pystyt:
-- Ratkaisemaan yleisimpiä Azure Developer CLI -ongelmia itsenäisesti annettujen ratkaisujen avulla
-- Tekemään tietoon perustuvia päätöksiä julkaisutavoista ja konfiguraatioista
-- Ymmärtämään azd:n ja muiden Azure-työkalujen ja -palveluiden välisen suhteen
-- Soveltamaan parhaita käytäntöjä yhteisön kokemuksen ja asiantuntijoiden suositusten pohjalta
-- Vianetsimään tehokkaasti todennus-, julkaisu- ja konfiguraatio-ongelmia
-- Optimoimaan kustannuksia ja suorituskykyä UKK:n antamien näkemyksien ja suositusten avulla
+Kun palaat tähän UKK:hon säännöllisesti, pystyt:
+- Ratkaisemaan yleisiä Azure Developer CLI -ongelmia itsenäisesti annettujen ratkaisujen avulla
+- Tekemään tietoon perustuvia päätöksiä käyttöönottostrategioista ja määrityksistä
+- Ymmärtämään azd:n ja muiden Azure-työkalujen ja -palvelujen välisen suhteen
+- Soveltamaan yhteisön kokemukseen ja asiantuntijoiden suosituksiin perustuvia parhaita käytäntöjä
+- Selvittämään tehokkaasti todennus-, käyttöönotto- ja määritysongelmia
+- Optimoimaan kustannuksia ja suorituskykyä UKK:n tietojen ja suositusten avulla
 
 ## Sisällysluettelo
 
 - [Aloittaminen](#getting-started)
-- [Todennus & Käyttöoikeus](#authentication--access)
-- [Mallipohjat & Projektit](#templates--projects)
-- [Julkaisu & Infrastruktuuri](#deployment--infrastructure)
-- [Konfiguraatio & Ympäristöt](#configuration--environments)
-- [Vianetsintä](#troubleshooting)
-- [Kustannukset & Laskutus](#cost--billing)
-- [Parhaat Käytännöt](#best-practices)
-- [Edistyneet Aiheet](#advanced-topics)
+- [Todennus ja käyttöoikeudet](#authentication--access)
+- [Mallit ja projektit](#templates--projects)
+- [Käyttöönotto ja infrastruktuuri](#deployment--infrastructure)
+- [Määritys ja ympäristöt](#configuration--environments)
+- [Vianmääritys](#troubleshooting)
+- [Kustannukset ja laskutus](#cost--billing)
+- [Parhaat käytännöt](#best-practices)
+- [Edistyneet aiheet](#advanced-topics)
 
 ---
 
 ## Aloittaminen
 
 ### K: Mikä on Azure Developer CLI (azd)?
-**V**: Azure Developer CLI (azd) on kehittäjäkeskeinen komentorivityökalu, joka nopeuttaa sovelluksesi siirtymistä paikallisesta kehitysympäristöstä Azureen. Se tarjoaa parhaat käytännöt mallipohjien kautta ja auttaa koko julkaisuprosessissa.
+**V**: Azure Developer CLI (azd) on kehittäjille suunnattu komentorivityökalu, joka nopeuttaa sovelluksen siirtämistä paikallisesta kehitysympäristöstä Azureen. Se tarjoaa parhaita käytäntöjä mallien avulla ja tukee käyttöönoton koko elinkaarta.
 
 ### K: Miten azd eroaa Azure CLI:stä?
 **V**: 
-- **Azure CLI**: Monipuolinen työkalu Azure-resurssien hallintaan
-- **azd**: Kehittäjäkeskeinen työkalu sovellusten julkaisutyöskentelyihin
-- azd:llä on oma todennus- ja julkaisutyöskentelynsä; Azure CLI on erillinen, täydentävä työkalu
-- azd sisältää mallipohjat, ympäristöjen hallinnan ja julkaisun automatisoinnin
+- **Azure CLI**: Yleiskäyttöinen työkalu Azure-resurssien hallintaan
+- **azd**: Kehittäjille suunnattu työkalu sovellusten käyttöönottotyönkulkuihin
+- azd:llä on oma todennus- ja käyttöönottotyönkulkunsa; Azure CLI on erillinen, täydentävä työkalu
+- azd sisältää malleja, ympäristönhallinnan ja käyttöönoton automatisoinnin
 
-### K: Tarvitsenko Azure CLI:n asennettuna käyttääkseni azd:tä?
-**V**: Ei ydintyöskentelyyn AZD:n kanssa. Todennu `azd auth login`. Asenna Azure CLI erikseen, kun mallipohjan koukku tai harjoitus suorittaa nimenomaisesti `az` -komentoja.
+### K: Tarvitsenko Azure CLI:n asennettuna azd:n käyttöä varten?
+**V**: AZD:n peruskäyttö ei sitä edellytä. Todenna komennolla `azd auth login`. Asenna Azure CLI erikseen, jos mallin hook tai harjoitus suorittaa nimenomaisesti `az` komentoja.
 
 ### K: Mitä ohjelmointikieliä azd tukee?
-**V**: azd ei ole sidottu mihinkään kieliin. Se toimii:
-- Node.js/JavaScript/TypeScriptin kanssa
-- Pythonin kanssa
-- .NET/C# kanssa
-- Javan kanssa
-- Gon kanssa
-- PHP:n kanssa
-- Staattisten verkkosivustojen kanssa
-- Säilöttyjen sovellusten kanssa
+**V**: azd ei ole sidottu tiettyyn ohjelmointikieleen. Se toimii seuraavien kanssa:
+- Node.js/JavaScript/TypeScript
+- Python
+- .NET/C#
+- Java
+- Go
+- PHP
+- Staattiset verkkosivustot
+- Kontitetut sovellukset
 
 ### K: Voinko käyttää azd:tä olemassa olevien projektien kanssa?
 **V**: Kyllä! Voit joko:
-1. Käyttää `azd init` lisätäksesi azd-konfiguraation olemassa oleviin projekteihin
-2. Mukauttaa nykyisiä projekteja vastaamaan azd-mallipohjarakennetta
-3. Luoda omia mallipohjia olemassa olevan arkkitehtuurisi pohjalta
+1. käyttää komentoa `azd init` lisätäksesi azd-määritykset olemassa oleviin projekteihin
+2. mukauttaa olemassa olevia projekteja azd-mallin rakenteeseen sopiviksi
+3. luoda mukautettuja malleja nykyisen arkkitehtuurisi pohjalta
+
+### K: Mitä tapahtui Foundry-laajennuksen yleisen saatavuuden myötä?
+**V**: Paketti `microsoft.foundry` saavutti version 1.0 ja yleisen saatavuuden 5. marraskuuta 2026. AZD-versiolla 1.37.0 tai uudemmalla voit asentaa komennolla `azd ext install microsoft.foundry` seitsemän ydintoimintojen laajennusta agenteille, yhteyksille, tarkastimelle, projekteille, rutiineille, taidoille ja työkalupakeille. Kyseessä ei ole uusi komentojen nimiavaruus, ja sen osat versioidaan itsenäisesti. Arvioinnit, tietojoukot, hienosäätö ja mukautetut mallit asennetaan erikseen; valinnaisista esikatseluominaisuuksista ei tule yleisesti saatavilla olevia vain siksi, että paketti on yleisesti saatavilla.
+
+Opastuksessa [isännöidyn agentin käyttöönottoon](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) käytetään Python 3.13:a tai uudempaa versiota ja uv:n nykyistä versiota. `azd ai agent run` avaa Agent Inspectorin paikallisesti, mutta mallikutsut käyttävät edelleen Azurea ja aiheuttavat kustannuksia. Kooditila `azd deploy` lataa lähdekoodin etärakennusta varten ilman paikallista konttirakennusta.
+
+### K: Poistaako `azd down` isännöidyn agentin olemassa olevasta Foundry-projektista?
+**V**: Ei isännöidyn agentin pikaoppaan uudelleenkäytettävän projektin toimintatavassa: se jättää projektin, isännöidyn agentin ja muut resurssit ennalleen. Poista tarpeettomat resurssit erikseen äläkä poista jaettuja resursseja. Jos ympäristö loi uuden Foundry-projektin, `azd down` poistaa sen resurssiryhmän ja kaiken siihen kuuluvan. Tutustu [siivousohjeisiin](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately) ja poistamisen vahvistuskehotteisiin ennen vahvistamista.
 
 ---
 
-## Todennus & Käyttöoikeus
+## Todennus ja käyttöoikeudet
 
-### K: Miten todennan Azuren kanssa azd:llä?
-**V**: Käytä `azd auth login`, joka avaa selaimen Azuren todennusta varten. CI/CD-tilanteissa käytä palvelutunnuksia tai hallittuja identiteettejä.
+### K: Miten todennan Azuren kanssa azd:tä käyttäessäni?
+**V**: Käytä komentoa `azd auth login` joka avaa selainikkunan Azure-todennusta varten. CI-/CD-tilanteissa käytä palvelun päänimiä tai hallittuja identiteettejä.
 
 ### K: Voinko käyttää azd:tä useiden Azure-tilausten kanssa?
-**V**: Kyllä. Käytä `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>` määrittääksesi, mitä tilausta kukin ympäristö käyttää.
+**V**: Kyllä. Määritä komennolla `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>` kullekin ympäristölle käytettävä tilaus.
 
-### K: Mitä käyttöoikeuksia tarvitsen azd:llä julkaisuun?
-**V**: Tyypillisesti tarvitset:
-- **Osallistujan** rooli resurssiryhmässä tai tilauksessa
-- **Käyttöoikeuksien hallinnan** rooli, jos julkaiset resursseja, jotka vaativat roolimäärityksiä
-- Tarkemmat oikeudet vaihtelevat mallipohjan ja julkaistavien resurssien mukaan
+### K: Mitä käyttöoikeuksia tarvitsen azd-käyttöönottoon?
+**V**: Tarvitset yleensä seuraavat:
+- **Contributor** -rooli resurssiryhmässä tai tilauksessa
+- **User Access Administrator** jos otat käyttöön resursseja, jotka edellyttävät roolimäärityksiä
+- Tarvittavat käyttöoikeudet vaihtelevat mallin ja käyttöönotettavien resurssien mukaan
 
-### K: Voinko käyttää azd:tä CI/CD-putkissa?
-**V**: Totta kai! azd on suunniteltu CI/CD-integraatiota varten. Käytä palvelutunnuksia todennukseen ja aseta ympäristömuuttujat konfiguraatiota varten.
+### K: Voinko käyttää azd:tä CI-/CD-putkissa?
+**V**: Ehdottomasti! azd on suunniteltu CI-/CD-integraatioon. Käytä todennukseen palvelun päänimiä ja määritä asetukset ympäristömuuttujilla.
 
-### K: Miten käsittelen todennusta GitHub Actions -työnkuluissa?
-**V**: Suosi työkuorma-identiteetin federaatiota (OIDC), joka on määritelty `azd pipeline config`. Luotu työnkulku asentaa AZD:n ja todentaa AZD:n suoraan federoidun identiteetin avulla. Pelkkä `azure/login` -askel ei luo AZD-kirjautumista. Kirjautumisen sisältävä askel olemassa olevassa työssä on:
+### K: Miten käsittelen todennuksen GitHub Actionsissa?
+**V**: Suosi työkuorman identiteetin federoitumista (OIDC), joka määritetään komennolla `azd pipeline config`. Luotu työnkulku asentaa AZD:n ja todentaa sen suoraan federoidulla identiteetillä. Pelkkä `azure/login` vaihe ei kirjaa AZD:tä sisään. Kirjautumisvaihe olemassa olevassa työssä on seuraavanlainen:
 ```yaml
 permissions:
   contents: read
@@ -111,55 +119,55 @@ steps:
       --federated-credential-provider github
 ```
 
-Tee valmistelu tai julkaisu kirjautumisen jälkeen, käyttäen tarkoitettua AZD-ympäristöä, tilausta ja sijaintia. Identiteetin federointi-sertifikaatin on luotettava työnkulun arkistoa/viitettä tai GitHub-ympäristöä, ja sen Azure-roolien on sallittava pyydetyt toiminnot.
+Tee valmistelu tai käyttöönotto kirjautumisen jälkeen, kun haluttu AZD-ympäristö, tilaus ja sijainti on määritetty. Identiteetin federoidun tunnistetiedon on luotettava työnkulun arkiston/viitteeseen tai GitHub-ympäristöön, ja sen Azure-roolien on sallittava pyydetyt toiminnot.
 
 ---
 
-## Mallipohjat & Projektit
+## Mallit ja projektit
 
-### K: Mistä löydän azd-mallipohjia?
+### K: Mistä löydän azd-malleja?
 **V**: 
-- Viralliset ja yhteisön mallipohjat: [Awesome AZD](https://azure.github.io/awesome-azd/)
-- Yhteisön mallipohjat: GitHub-haulla "azd-template"
-- Selaa saatavilla olevia mallipohjia käyttämällä `azd template list`
+- Viralliset mallit ja yhteisön mallit: [Awesome AZD](https://azure.github.io/awesome-azd/)
+- Yhteisön mallit: hae GitHubista hakusanalla "azd-template"
+- Käytä komentoa `azd template list` saatavilla olevien mallien selaamiseen
 
-### K: Miten teen oman mallipohjan?
+### K: Miten luon mukautetun mallin?
 **V**: 
-1. Aloita olemassa olevasta mallipohjarakenteesta
-2. Muokkaa `azure.yaml`-, infrastruktuuri- ja sovelluskooditiedostoja
-3. Testaa huolellisesti `azd up` avulla
-4. Julkaise GitHubissa asianmukaisilla tageilla
+1. Aloita olemassa olevan mallin rakenteesta
+2. Muokkaa `azure.yaml`, infrastruktuuritiedostoja ja sovelluskoodia
+3. Testaa huolellisesti komennolla `azd up`
+4. Julkaise GitHubissa sopivilla tunnisteilla
 
-### K: Voinko käyttää azd:tä ilman mallipohjaa?
-**V**: Kyllä, käytä `azd init` olemassa olevassa projektissa luodaksesi tarvittavat konfiguraatiotiedostot. Sinun täytyy manuaalisesti konfiguroida `azure.yaml` ja infrastruktuuritiedostot.
+### K: Voinko käyttää azd:tä ilman mallia?
+**V**: Kyllä, luo komennolla `azd init` tarvittavat määritystiedostot olemassa olevaan projektiin. Sinun on määritettävä manuaalisesti `azure.yaml` ja infrastruktuuritiedostot.
 
-### K: Mikä on ero virallisten ja yhteisön mallipohjien välillä?
+### K: Mitä eroa on virallisilla ja yhteisön malleilla?
 **V**: 
-- **Viralliset mallipohjat**: Microsoftin ylläpitämiä, säännöllisesti päivitettyjä, kattava dokumentaatio
-- **Yhteisön mallipohjat**: Kehittäjien luomia, voivat olla erikoistuneita käyttötapauksia, laatu ja ylläpito vaihtelee
+- **Viralliset mallit**: Microsoft ylläpitää niitä, niitä päivitetään säännöllisesti ja niihin kuuluu kattava dokumentaatio
+- **Yhteisön mallit**: Kehittäjien luomia; ne voivat palvella erikoistuneita käyttötapauksia, ja niiden laatu ja ylläpito voivat vaihdella
 
-### K: Miten päivitän mallipohjan projektissani?
-**V**: Mallipohjat eivät päivity automaattisesti. Voit:
-1. Verrata ja yhdistää muutokset lähdemallipohjaan manuaalisesti
-2. Aloittaa alusta `azd init` käyttäen päivitettyä mallipohjaa
-3. Poimia valikoidusti parannuksia päivitetystä mallipohjasta
+### K: Miten päivitän projektini mallin?
+**V**: Malleja ei päivitetä automaattisesti. Voit:
+1. vertailla ja yhdistää lähdemallin muutokset manuaalisesti
+2. aloittaa alusta komennolla `azd init` käyttäen päivitettyä mallia
+3. valita yksittäisiä parannuksia päivitetyistä malleista
 
 ---
 
-## Julkaisu & Infrastruktuuri
+## Käyttöönotto ja infrastruktuuri
 
-### K: Mitä Azure-palveluita azd voi julkaista?
-**V**: azd voi julkaista mitä tahansa Azure-palvelua Bicep/ARM-mallien kautta, mukaan lukien:
-- Sovelluspalvelut, Säilösovellukset, Toiminnot
-- Tietokannat (SQL, PostgreSQL, Cosmos DB)
-- Tallennus, Key Vault, Sovelluksen tiedonkeruu
-- Verkkoratkaisut, turvallisuus ja valvontaresurssit
+### K: Mitä Azure-palveluita azd voi ottaa käyttöön?
+**V**: azd voi ottaa käyttöön minkä tahansa Azure-palvelun Bicepin/ARM-mallien avulla, mukaan lukien:
+- App Services, Container Apps ja Functions
+- Tietokannat (SQL, PostgreSQL ja Cosmos DB)
+- Storage, Key Vault ja Application Insights
+- Verkko-, tietoturva- ja valvontaresurssit
 
-### K: Voinko julkaista useisiin alueisiin?
-**V**: Kyllä, konfiguroi useita alueita Bicep-malleissasi ja aseta sijaintiparametri oikein kullekin ympäristölle.
+### K: Voinko ottaa käyttöön useilla alueilla?
+**V**: Kyllä. Määritä Bicep-malleihisi useita alueita ja aseta kullekin ympäristölle sopiva sijaintiparametri.
 
-### K: Miten käsittelen tietokannan skeeman migraatiot?
-**V**: Käytä julkaisukoukkuja `azure.yaml`:
+### K: Miten käsittelen tietokannan skeeman siirrot?
+**V**: Käytä käyttöönoton hookeja komennossa `azure.yaml`:
 ```yaml
 hooks:
   postdeploy:
@@ -169,137 +177,137 @@ hooks:
       run: ./scripts/migrate-database.ps1
 ```
 
-### K: Voinko julkaista pelkän infrastruktuurin ilman sovelluksia?
-**V**: Kyllä, käytä `azd provision` julkaistaksesi vain mallipohjassa määritellyt infrastruktuurikomponentit.
+### K: Voinko ottaa käyttöön vain infrastruktuurin ilman sovelluksia?
+**V**: Kyllä, käytä komentoa `azd provision` ottaaksesi käyttöön vain malleissasi määritetyt infrastruktuurikomponentit.
 
-### K: Miten julkaisen olemassa oleville Azure-resursseille?
-**V**: Kyllä, kun mallipohja tukee sitä. Viittaa olemassa oleviin resursseihin käyttäen Bicep:n `existing` -määrittelyjä tai mallipohjan dokumentoituja olemassa olevan resurssin parametreja ja kartoita sovelluspalvelut niiden tarkoitettuihin kohteisiin. Tämä ei tuo omistajuutta eikä automaattisesti luo puuttuvia käyttöoikeuksia. Tarkista mallipohja ennen julkaisua.
+### K: Miten otan käyttöön olemassa oleviin Azure-resursseihin?
+**V**: Kyllä, jos malli tukee sitä. Viittaa olemassa oleviin resursseihin Bicepin `existing` määrityksillä tai mallin dokumentoiduilla olemassa olevien resurssien parametreilla ja yhdistä sovelluspalvelut niille tarkoitettuihin kohteisiin. Tämä ei siirrä omistajuutta eikä luo puuttuvia käyttöoikeuksia automaattisesti. Tarkista malli ennen käyttöönottoa.
 
-### K: Voinko käyttää Terraformia Bicep:n sijaan?
-**A**: Kyllä. AZD tukee Terraformia sekä Bicepiä. Valitse Terraform-pohjainen malli tai konfiguroi `infra.provider: terraform` tiedostossa `azure.yaml` sopivilla Terraform-tiedostoilla ja tila/backend-asetuksilla. Katso [Terraform-työnkulku](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
+### K: Voinko käyttää Bicepin sijaan Terraformia?
+**V**: Kyllä. AZD tukee sekä Terraformia että Bicepiä. Valitse Terraform-pohjainen malli tai määritä `infra.provider: terraform` komennossa `azure.yaml`sopivat Terraform-tiedostot ja tilan/taustajärjestelmän määritys. Katso [Terraform-työnkulku](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
 
 ---
 
-## Konfiguraatio & Ympäristöt
+## Määritys ja ympäristöt
 
-### K: Miten hallitsen eri ympäristöjä (dev, staging, prod)?
-**A**: Luo erilliset ympäristöt `azd env new <environment-name>` avulla ja määritä jokaiselle eri asetukset:
+### K: Miten hallitsen eri ympäristöjä (kehitys, testaus, tuotanto)?
+**V**: Luo erilliset ympäristöt komennolla `azd env new <environment-name>` ja määritä kullekin erilaiset asetukset:
 ```bash
 azd env new development
 azd env new staging  
 azd env new production
 ```
 
-### K: Missä ympäristökonfiguraatiot sijaitsevat?
-**A**: Projektihakemiston `.azure` kansiossa. Jokaisella ympäristöllä on oma kansionsa konfiguraatiotiedostoineen.
+### K: Mihin ympäristömääritykset tallennetaan?
+**V**: Projektihakemiston `.azure` kansioon. Jokaisella ympäristöllä on oma kansionsa ja määritystiedostonsa.
 
-### K: Miten määritän ympäristökohtaisen konfiguraation?
-**A**: Käytä `azd env set` ympäristömuuttujien määrittämiseen:
+### K: Miten määritän ympäristökohtaisia asetuksia?
+**V**: Määritä ympäristömuuttujat komennolla `azd env set` :
 ```bash
 azd env set AZURE_LOCATION eastus
 azd env set DATABASE_TIER Basic
 ```
 
-### K: Voinko jakaa ympäristökonfiguraatioita tiimin jäsenten kesken?
-**A**: `.azure` kansio sisältää arkaluontoista tietoa eikä sitä tule sitoa versionhallintaan. Sen sijaan:
-1. Dokumentoi vaaditut ympäristömuuttujat
-2. Käytä käyttöönotto-skriptejä ympäristöjen perustamiseen
-3. Käytä Azure Key Vaultia arkaluontoisten konfiguraatioiden hallintaan
+### K: Voinko jakaa ympäristömääritykset tiimin muiden jäsenten kanssa?
+**V**: Kansio `.azure` sisältää arkaluonteisia tietoja, eikä sitä pidä tallentaa versionhallintaan. Sen sijaan voit:
+1. Dokumentoida tarvittavat ympäristömuuttujat
+2. Käyttää käyttöönottoskriptejä ympäristöjen määrittämiseen
+3. Käyttää Azure Key Vaultia arkaluonteisten asetusten hallintaan
 
-### K: Miten ylikirjoitan mallin oletusasetukset?
-**A**: Aseta mallin parametreihin vastaavat ympäristömuuttujat:
+### K: Miten ohitan mallin oletusarvot?
+**V**: Aseta mallin parametreja vastaavat ympäristömuuttujat:
 ```bash
 azd env set AZURE_LOCATION westus2
 azd env set SKU_NAME "B1"
 ```
 
-Vain malli käyttää muuttujat vaikuttavat käyttöönottoon. Edellä `SKU_NAME` on esimerkki mukautetusta syötteestä, ei universaali AZD-asetus.
+Käyttöönottoon vaikuttavat vain mallin käyttämät muuttujat. `SKU_NAME` Yllä oleva on esimerkki mukautetusta syötteestä, ei yleinen AZD-asetus.
 
 ---
 
 ## Vianmääritys
 
-### K: Miksi `azd up` epäonnistuu?
-**A**: Yleisiä syitä:
-1. **Todennusongelmat**: Suorita `azd auth login`
-2. **Riittämättömät käyttöoikeudet**: Tarkista Azure-roolisi
-3. **Resurssien nimiristiriidat**: Tarkista ristiriitainen resurssi ja mallin nimeämissyötteet; luo tarvittaessa erillinen ympäristö `azd env new` avulla
-4. **Kiintiö-/kapasiteettiongelmat**: Tarkista alueellinen saatavuus
+### K: Miksi komento `azd up` epäonnistuu?
+**V**: Yleisiä syitä:
+1. **Todennusongelmat**: Suorita komento `azd auth login`
+2. **Riittämättömät käyttöoikeudet**: Tarkista Azure-roolimääritykset
+3. **Resurssien nimiristiriidat**: Tarkista ristiriitainen resurssi ja mallin nimenantoon liittyvät syötteet; luo tarvittaessa erillinen ympäristö komennolla `azd env new` eristämistä varten
+4. **Kiintiö-/tai kapasiteettiongelmat**: Tarkista alueellinen saatavuus
 5. **Mallivirheet**: Vahvista Bicep-mallit
 
-### K: Miten debuggaan käyttöönotto-epäonnistumiset?
-**A**: 
-1. Käytä `azd deploy --debug` tarkka-ajoa varten
-2. Tarkista Azuren portaalin käyttöönottohistoria
-3. Tarkastele Aktiviteettilokia Azure-portaalissa
-4. Käytä `azd show` nykyisen ympäristötilan näyttämiseen
+### K: Miten teen käyttöönoton virheistä vianmäärityksen?
+**V**: 
+1. Käytä komentoa `azd deploy --debug` yksityiskohtaista tulostetta varten
+2. Tarkista käyttöönottohistoria Azure-portaalissa
+3. Tarkista Azure-portaalin toimintoloki
+4. Käytä komentoa `azd show` nykyisen ympäristön tilan näyttämiseen
 
-### K: Miksi ympäristömuuttujat eivät toimi?
-**A**: Tarkista:
+### K: Miksi ympäristömuuttujani eivät toimi?
+**V**: Tarkista seuraavat:
 1. Muuttujien nimet vastaavat täsmälleen mallin parametreja
-2. Arvot on oikein lainausmerkitty jos ne sisältävät välilyöntejä
-3. Oikea ympäristö on valittu: `azd env select <environment>`
-4. Muuttujat on asetettu oikeaan ympäristöön
+2. Arvot on lainausmerkitty oikein, jos ne sisältävät välilyöntejä
+3. Ympäristö on valittu: `azd env select <environment>`
+4. Muuttujat on asetettu oikeassa ympäristössä
 
-### K: Miten puhdistan epäonnistuneet käyttöönotot?
-**A**: 
+### K: Miten siivoan epäonnistuneet käyttöönotot?
+**V**: 
 ```bash
 azd down
 ```
- Tarkista valittu ympäristö ja poiston vahvistus ensin. Tämä poistaa provisionoidut Azure-resurssit, ei paikallista `.azure` ympäristökonfiguraatiota. `--purge` pyytää lisäksi pysyvää poistoa tuetuista pehmeästi poistetusta resursseista ja sen suoritus voi estyä säilytys- tai poistoturvan takia; se ei ole tavallinen palautustoimenpide.
+Tarkista ensin valittu ympäristö ja poistamisen vahvistus. Tämä poistaa käyttöön otetut Azure-resurssit, ei paikallista `.azure` ympäristön määritystä. `--purge` pyytää lisäksi tuettujen, pehmeästi poistettujen resurssien pysyvää poistamista, ja sen voi estää säilytyksen/tyhjennyssuojaus; kyse ei ole tavanomaisesta palautustoimesta.
 
-### K: Miksi sovellukseni ei ole saavutettavissa käyttöönoton jälkeen?
-**A**: Tarkista:
-1. Käyttöönotto on suoritettu onnistuneesti
-2. Sovellus on käynnissä (tarkista lokit Azure-portaalista)
+### K: Miksi sovellukseeni ei pääse käyttöönoton jälkeen?
+**V**: Tarkista seuraavat:
+1. Käyttöönotto valmistui onnistuneesti
+2. Sovellus on käynnissä (tarkista lokit Azure-portaalissa)
 3. Verkon suojausryhmät sallivat liikenteen
-4. DNS-/omien domainien asetukset ovat oikein
+4. DNS- ja/mukautetut toimialueet on määritetty oikein
 
 ---
 
-## Kustannukset & Laskutus
+## Kustannukset ja laskutus
 
 ### K: Kuinka paljon azd-käyttöönotot maksavat?
-**A**: Kustannukset riippuvat:
-- Käytetyistä Azure-palveluista
-- Valituista palvelutasoista/SKUista
-- Alueellisista hinnoittelueroista
-- Käyttömalleista
+**V**: Kustannukset riippuvat seuraavista:
+- Käyttöönotetut Azure-palvelut
+- Palvelutasot/Valitut SKU:t
+- Alueelliset hintaerot
+- Käyttötavat
 
-Käytä arvioihin [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/) -työkalua.
+Käytä [Azure-hinnoittelulaskuria](https://azure.microsoft.com/pricing/calculator/) arvioiden tekemiseen.
 
-### K: Miten hallitsen kustannuksia azd-käyttöönotossa?
-**A**: 
-1. Käytä alemman tason SKUja kehitysympäristöissä
-2. Aseta Azure-budjetit ja hälytykset
-3. Käytä `azd down` poistaaksesi resurssit tarpeen mukaan
-4. Valitse sopivat alueet (hinnat vaihtelevat sijainnin mukaan)
+### K: Miten hallitsen azd-käyttöönottojen kustannuksia?
+**V**: 
+1. Käytä kehitysympäristöissä alemman tason SKU:ita
+2. Määritä Azure-budjetit ja -hälytykset
+3. Käytä komentoa `azd down` resurssien poistamiseen, kun niitä ei tarvita
+4. Valitse sopivat alueet (kustannukset vaihtelevat sijainnin mukaan)
 5. Käytä Azure Cost Management -työkaluja
 
-### K: Onko azd-malleille tarjolla ilmaisia tasoja?
-**A**: Joillakin palveluilla on ilmaisia SKUja tai kuukausittaisia myönnytyksiä, jotka riippuvat kelpoisuudesta, hosting-suunnitelmasta, alueesta ja tilausrajoista. Nämä eivät tee koko mallista ilmaista: tietokannat, haku, verkko, rekisteri, telemetria ja mallin päättely voivat aiheuttaa kustannuksia erikseen. Tarkista [Azure ilmaiset palvelut](https://azure.microsoft.com/free/) ja nykyiset hinnat kaikille resursseille ennen käyttöönottoa.
+### K: Onko azd-malleille tarjolla maksuttomia tasovaihtoehtoja?
+**V**: Joissakin palveluissa on maksuttomia SKU-vaihtoehtoja tai kuukausittaisia käyttöoikeuksia, joihin sovelletaan kelpoisuus-, hosting-palvelupaketti-, alue- ja tilausrajoituksia. Tämä ei tee koko mallista maksutonta: tietokannoista, hausta, verkkoyhteyksistä, rekisteristä, telemetriasta ja mallien päättelystä voi aiheutua erillisiä maksuja. Tarkista [Azuren maksuttomien palveluiden luettelo](https://azure.microsoft.com/free/) ja kunkin resurssin ajantasainen hinnoittelu ennen käyttöönottoa.
 
-### K: Miten arvioin kustannuksia ennen käyttöönottoa?
-**A**: 
+### K: Miten arvioin kustannukset ennen käyttöönottoa?
+**V**: 
 1. Tarkista mallin `main.bicep` nähdäksesi luotavat resurssit
-2. Käytä Azure Pricing Calculatoria tiettyjen SKUjen kanssa
-3. Ota käyttöön ensin kehitysympäristössä seurataksesi todellisia kustannuksia
+2. Käytä Azure-hinnoittelulaskuria ja määritä tarkat SKU-vaihtoehdot
+3. Ota malli ensin käyttöön kehitysympäristössä ja seuraa todellisia kustannuksia
 4. Käytä Azure Cost Managementia yksityiskohtaiseen kustannusanalyysiin
 
 ---
 
 ## Parhaat käytännöt
 
-### K: Mitkä ovat parhaat käytännöt azd-projektin rakenteelle?
-**A**: 
+### K: Mitkä ovat azd-projektin rakenteen parhaat käytännöt?
+**V**: 
 1. Pidä sovelluskoodi erillään infrastruktuurista
-2. Käytä merkityksellisiä palvelunimiä `azure.yaml` -tiedostoissa
-3. Toteuta asianmukainen virheenkäsittely build-skripteissä
-4. Käytä ympäristökohtaisia konfiguraatioita
+2. Käytä palveluille kuvaavia nimiä tiedostossa `azure.yaml`
+3. Toteuta koontikomentosarjoihin asianmukainen virheenkäsittely
+4. Käytä ympäristökohtaisia määrityksiä
 5. Sisällytä kattava dokumentaatio
 
 ### K: Miten järjestän useita palveluita azd:ssä?
-**A**: Käytä suositeltua rakennetta:
+**V**: Käytä suositeltua rakennetta:
 ```
 ├── src/
 │   ├── web/          # Frontend service
@@ -310,33 +318,33 @@ Käytä arvioihin [Azure Pricing Calculator](https://azure.microsoft.com/pricing
 └── README.md         # Project documentation
 ```
 
-### K: Pitäisikö minun sitoa `.azure` kansio versionhallintaan?
-**A**: **Ei!** Kansiosta `.azure` löytyy arkaluonteista tietoa. Lisää se tiedostoon `.gitignore`:
+### K: Pitäisikö `.azure` kansio lisätä versionhallintaan?
+**V**: **Ei!** Kansio `.azure` sisältää arkaluonteisia tietoja. Lisää se tiedostoon `.gitignore`:
 ```gitignore
 .azure/
 ```
 
-### K: Kuinka käsittelen salaisuuksia ja arkaluontoisia asetuksia?
+### K: Miten käsittelen salaisuuksia ja arkaluonteisia määrityksiä?
 **V**: 
-1. Käytä Azure Key Vaultia salaisuuksien hallintaan
-2. Viittaa Key Vaultin salaisuuksiin sovelluksen asetuksissa
-3. Älä koskaan tallenna salaisuuksia versionhallintaan
-4. Käytä hallittuja tunnuksia palveluiden väliseen tunnistautumiseen
+1. Käytä Azure Key Vaultia salaisuuksien tallentamiseen
+2. Viittaa sovelluksen määrityksissä Key Vaultin salaisuuksiin
+3. Älä koskaan lisää salaisuuksia versionhallintaan
+4. Käytä hallittuja identiteettejä palveluiden väliseen todennukseen
 
-### K: Mikä on suositeltu tapa CI/CD:n kanssa azd:llä?
+### K: Mikä on suositeltu tapa toteuttaa CI/CD azd:llä?
 **V**: 
-1. Käytä erillisiä ympäristöjä kuhunkin vaiheeseen (kehitys/välivaihe/tuotanto)
-2. Toteuta automaattiset testit ennen käyttöönottoa
-3. Käytä palveluperheen tunnuksia tunnistautumiseen
-4. Tallenna arkaluontoiset asetukset putkien salaisuuksiin/muuttujiin
-5. Toteuta hyväksymisportit tuotantokäyttöönotolle
+1. Käytä kullekin vaiheelle erillistä ympäristöä (kehitys/esituotanto/tuotanto)
+2. Toteuta automaattinen testaus ennen käyttöönottoa
+3. Käytä todennukseen palvelun päänimiä
+4. Tallenna arkaluonteiset määritykset putken salaisuuksiin/muuttujiin
+5. Lisää hyväksyntäportit tuotantoon tehtäville käyttöönotolle
 
 ---
 
 ## Edistyneet aiheet
 
-### K: Voinko laajentaa azd:tä mukautetulla toiminnallisuudella?
-**V**: Kyllä, käyttämällä käyttöönoton koukkuja `azure.yaml`:
+### K: Voinko laajentaa azd:tä mukautetuilla toiminnoilla?
+**V**: Kyllä, käyttöönoton hookeilla tiedostossa `azure.yaml`:
 ```yaml
 hooks:
   predeploy:
@@ -345,32 +353,32 @@ hooks:
     run: ./scripts/custom-config.sh
 ```
 
-### K: Kuinka integroin azd:n olemassa oleviin DevOps-prosesseihin?
+### K: Miten integroin azd:n nykyisiin DevOps-prosesseihin?
 **V**: 
-1. Käytä azd-komentoja olemassa olevissa putkiskripteissä
-2. Standardisoi azd-mallit tiimien kesken
-3. Integroi olemassa olevaan valvontaan ja hälytyksiin
-4. Käytä azd:n JSON-tulostetta putkien integraatioon
+1. Käytä azd-komentoja nykyisissä putkien komentosarjoissa
+2. Ota azd-mallit käyttöön yhdenmukaisena käytäntönä tiimeissä
+3. Integroi nykyisiin valvonta- ja hälytysjärjestelmiin
+4. Käytä azd:n JSON-tulostetta putki-integraatioon
 
 ### K: Voinko käyttää azd:tä Azure DevOpsin kanssa?
 **V**: Kyllä, azd toimii minkä tahansa CI/CD-järjestelmän kanssa. Luo Azure DevOps -putkia, jotka käyttävät azd-komentoja.
 
-### K: Kuinka voin osallistua azd:n kehitykseen tai luoda yhteisömalleja?
+### K: Miten voin osallistua azd:n kehittämiseen tai luoda yhteisömalleja?
 **V**: 
-1. **azd-työkalu**: Osallistu [Azure/azure-dev](https://github.com/Azure/azure-dev)
-2. **Mallit**: Seuraa [Awesome AZD gallery contribution instructions](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
-3. **Dokumentaatio**: Osallistu dokumentaatioon [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
+1. **azd-työkalu**: Osallistu kehittämiseen: [Azure/azure-dev](https://github.com/Azure/azure-dev)
+2. **Mallit**: Noudata [Awesome AZD -gallerian osallistumisohjeita](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
+3. **Dokumentaatio**: Osallistu dokumentaation kehittämiseen: [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
 
-### K: Mikä on azd:n tiekartta?
+### K: Millainen azd:n tiekartta on?
 **V**: Katso [virallinen tiekartta](https://github.com/Azure/azure-dev/projects) suunnitelluista ominaisuuksista ja parannuksista.
 
-### K: Kuinka siirryn muista käyttöönoton työkaluista azd:hen?
+### K: Miten siirryn muista käyttöönottotyökaluista azd:hen?
 **V**: 
-1. Analysoi nykyinen käyttöönoton arkkitehtuuri
+1. Analysoi nykyinen käyttöönottoratkaisu
 2. Luo vastaavat Bicep-mallit
-3. Konfiguroi `azure.yaml` vastaamaan nykyisiä palveluita
+3. Määritä `azure.yaml` vastaamaan nykyisiä palveluita
 4. Testaa perusteellisesti kehitysympäristössä
-5. Siirrä ympäristöt asteittain
+5. Siirrä ympäristöt vaiheittain
 
 ---
 
@@ -378,31 +386,31 @@ hooks:
 
 ### **Etsi ensin**
 - Tarkista [virallinen dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- Etsi [GitHub-ongelmista](https://github.com/Azure/azure-dev/issues) samanlaisia ongelmia
+- Hae [GitHub-ongelmista](https://github.com/Azure/azure-dev/issues) samankaltaisia ongelmia
 
-### **Hanki apua**
-- [GitHub Discussions](https://github.com/Azure/azure-dev/discussions) - Yhteisön tuki
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-developer-cli) - Teknisiä kysymyksiä
-- [Azure Discord](https://discord.gg/azure) - Reaaliaikainen keskustelu yhteisön kanssa
+### **Pyydä apua**
+- [GitHub-keskustelut](https://github.com/Azure/azure-dev/discussions) – yhteisön tuki
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-developer-cli) – tekniset kysymykset
+- [Azure Discord](https://discord.gg/azure) – reaaliaikainen keskustelu yhteisön kanssa
 
 ### **Ilmoita ongelmista**
-- [GitHub Issues](https://github.com/Azure/azure-dev/issues/new) - Virheraportit ja ominaisuuspyynnöt
-- Sisällytä oleelliset lokit, virheilmoitukset ja toistovaiheet
+- [GitHub-ongelmat](https://github.com/Azure/azure-dev/issues/new) – virheraportit ja ominaisuuspyynnöt
+- Liitä mukaan olennaiset lokit, virheilmoitukset ja ongelman toistamiseen tarvittavat vaiheet
 
-### **Opiskele lisää**
-- [Azure Developer CLI dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### **Lue lisää**
+- [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ---
 
-*Tekninen ohjeistus tarkistettu: 4. marraskuuta 2026. Pilvipalveluiden saatavuus ja hinnoittelu tulee tarkistaa tilauksesi ja alueesi mukaan.*
+*Tekninen ohjeistus tarkistettu: 4. marraskuuta 2026. Pilvipalveluiden saatavuus ja hinnoittelu on tarkistettava tilauksen ja alueen mukaan.*
 
 ---
 
-**Navigointi**
+**Siirtyminen**
 - **Edellinen oppitunti**: [Sanasto](glossary.md)
-- **Seuraava oppitunti**: [Opas](study-guide.md)
+- **Seuraava oppitunti**: [Opinto-opas](study-guide.md)
 
 ---
 
