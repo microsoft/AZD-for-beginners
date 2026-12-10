@@ -1,65 +1,45 @@
 # 使用 Azure Developer CLI 部署 AI 模型
 
-**章节导航：**
-- **📚 课程首页**：[AZD 初学者指南](../../README.md)
-- **📖 当前章节**：第2章 - AI优先开发
-- **⬅️ 上一章**：[Microsoft Foundry 集成](microsoft-foundry-integration.md)
-- **➡️ 下一章**：[AI 实验室](ai-workshop-lab.md)
-- **🚀 后续章节**：[第3章：配置](../chapter-03-configuration/configuration.md)
+**章节导航:**
+- **📚 课程主页**: [AZD 初学者指南](../../README.md)
+- **📖 当前章节**: 第 2 章 - AI 优先开发
+- **⬅️ 上一章**: [AI 智能体](agents.md)
+- **➡️ 下一章**: [AI Workshop Lab](ai-workshop-lab.md)
+- **🚀 下一章**: [第 3 章：配置](../chapter-03-configuration/configuration.md)
 
-本指南提供了使用 AZD 模板部署 AI 模型的全面说明，涵盖从模型选择到生产部署模式的所有内容。
+本指南全面介绍如何使用 AZD 模板部署 AI 模型，涵盖从模型选择到生产部署模式的所有内容。
 
-> **验证说明（2026-07-13）：** 本指南中的 AZD 工作流已使用 `azd` `1.27.1` 版本进行了核验。针对服务部署时间超过默认时限的 AI 部署，当前 AZD 版本支持 `azd deploy --timeout <seconds>`。
+> **发布审查 (2026-11-04):** 相关 CLI 更改已对照 `azd` `1.37.2`进行了审查；模型的可用性、版本和配额仍取决于区域和订阅。 `azd deploy --timeout <seconds>` 控制服务部署时段，并不保证智能体已激活。请参阅 [当前发行说明和 AI 迁移指南](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
 ## 目录
 
-- [模型选择策略](#模型选择策略)
-- [AI 模型的 AZD 配置](#ai-模型的-azd-配置)
-- [部署模式](#部署模式)
-- [模型管理](#模型管理)
-- [生产注意事项](#生产注意事项)
-- [监控与可观测性](#监控与可观测性)
+- [模型选择策略](#model-selection-strategy)
+- [AI 模型的 AZD 配置](#azd-configuration-for-ai-models)
+- [部署模式](#deployment-patterns)
+- [模型管理](#model-management)
+- [生产环境注意事项](#production-considerations)
+- [监控与可观测性](#monitoring-and-observability)
 
 ## 模型选择策略
 
-### Microsoft Foundry 模型
+### Microsoft Foundry 中的 Azure OpenAI 模型
 
-为您的用例选择合适的模型：
+根据你的使用场景选择合适的模型：
 
-```yaml
-# azure.yaml - Model configuration
-services:
-  ai-service:
-    project: ./infra
-    host: containerapp
-    config:
-      AZURE_OPENAI_MODELS: |
-        [
-          {
-            "name": "gpt-4.1-mini",
-            "version": "2024-07-18",
-            "deployment": "gpt-4.1-mini",
-            "capacity": 10,
-            "format": "OpenAI"
-          },
-          {
-            "name": "text-embedding-3-large",
-            "version": "1",
-            "deployment": "text-embedding-3-large", 
-            "capacity": 30,
-            "format": "OpenAI"
-          }
-        ]
-```
+在 Bicep 中声明模型部署 (下方)中，而不是任意 `services.*.config.AZURE_OPENAI_MODELS` 设置。AZD 不会将此类设置解释为模型资源列表。服务的 `project` 指向应用程序源代码，而不是其 `infra/` 目录。
+
+示例使用已发布的 `gpt-4.1-mini` 版本 **`2025-04-14`** 和嵌入模型版本 **`1`**. 在预配之前，请确认目标区域/和账户支持该模型版本和部署 SKU。
 
 ### 模型容量规划
 
-| 模型类型 | 使用场景 | 推荐容量 | 成本考虑 |
+| 模型类型 | 使用场景 | 示例性令牌需求 | 成本注意事项 |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | 聊天，问答 | 10-50 TPM | 适合大多数工作负载的成本效益方案 |
-| gpt-4.1 | 复杂推理 | 20-100 TPM | 成本较高，适用于高级功能 |
-| text-embedding-3-large | 搜索，RAG | 30-120 TPM | 语义搜索和检索的强力默认选择 |
-| Whisper | 语音转文本 | 10-50 TPM | 音频处理工作负载 |
+| gpt-4.1-mini | 聊天、问答 | 10,000-50,000 TPM | 针对你的工作负载对成本和质量进行基准测试 |
+| gpt-4.1 | 复杂任务 | 20,000-100,000 TPM | 评估质量提升是否值得相应的令牌成本 |
+| text-embedding-3-large | 搜索、RAG | 30,000-120,000 TPM | 同时考虑数据摄取流量和查询流量 |
+| Whisper | 语音转文本 | 根据音频时长和请求限制进行规划 | 不要套用文本模型的 TPM 容量公式 |
+
+TPM 表示每分钟令牌数。对于这些 Standard 文本部署，ARM `sku.capacity` 以 **1,000 TPM 为单位**, 而不是单个 TPM (容量 `10` 表示 10,000 TPM)。RPM 与 TPM 的比率因模型/和部署类型而异；请根据 [配额文档](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic)核实这两项限制。这些范围仅为示例，并非容量规划建议。
 
 ## AI 模型的 AZD 配置
 
@@ -69,6 +49,9 @@ services:
 
 ```bicep
 // infra/main.bicep
+param openAiAccountName string
+param location string = resourceGroup().location
+
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
@@ -76,7 +59,7 @@ param openAiModelDeployments array = [
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
     sku: {
       name: 'Standard'
@@ -103,6 +86,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   kind: 'OpenAI'
   properties: {
     customSubDomainName: openAiAccountName
+    disableLocalAuth: true
     networkAcls: {
       defaultAction: 'Allow'
     }
@@ -124,17 +108,20 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
+这是一个作用域为资源组的 <strong>开发基础设施示例</strong>, 并非完整的 AZD 应用程序模板。此账户允许公共网络访问，并要求调用方使用 Entra ID/RBAC 身份验证 (`Cognitive Services OpenAI User` 进行身份验证)。生产环境需要第 8 章所述的专用终结点、DNS 和应用程序连接。AZD 还需要主模板/参数映射和应用程序主机资源；如需完整部署，请使用可运行的示例。
+
 ### 环境变量
 
-配置您的应用环境：
+配置应用程序环境：
 
 ```bash
-# .env 配置
+# .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
 AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
+
+这些是应用程序自定义的名称；请将它们接入主机配置。下方健康检查使用的 Azure OpenAI v1 终结点不需要带日期的 `api-version` 查询参数；旧版 `AzureOpenAI` 客户端则需要，因此请遵循应用程序所用的 API 代际。
 
 ## 部署模式
 
@@ -146,20 +133,21 @@ services:
   ai-app:
     project: ./src
     host: containerapp
-    config:
+    env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
       AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
 ```
 
-适合：
+适用于：
 - 开发和测试
-- 单一市场应用
+- 面向单一市场的应用程序
 - 成本优化
 
 ### 模式 2：多区域部署
 
 ```bicep
-// Multi-region deployment
+// Illustrative fragment: extend the complete account declaration above.
+// Each region must support the selected model/SKU and have quota.
 param regions array = ['eastus2', 'westus2', 'francecentral']
 
 resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [for region in regions: {
@@ -169,14 +157,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-适合：
-- 全球应用
-- 高可用性需求
+省略的账户属性/必须提供 SKU；按此片段当前写法无法部署。请在每个账户中部署模型，并分别实现路由/故障转移和数据驻留控制。
+
+适用于：
+- 全球应用程序
+- 高可用性要求
 - 负载分配
 
 ### 模式 3：混合部署
 
-结合 Microsoft Foundry 模型与其他 AI 服务：
+将 Microsoft Foundry 模型与其他 AI 服务结合使用：
+
+以下片段假设名称和 `location` 由其所属模板提供。
 
 ```bicep
 // Hybrid AI services
@@ -209,14 +201,14 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### 版本控制
 
-在 AZD 配置中跟踪模型版本：
+在应用程序配置或 IaC 中跟踪模型版本。此 JSON 是一个 <strong>由应用程序定义的示例</strong>, 而非内置的 AZD 模型架构；必须显式实现并部署回退机制：
 
 ```json
 {
   "models": {
     "chat": {
       "name": "gpt-4.1-mini",
-      "version": "2024-07-18",
+      "version": "2025-04-14",
       "fallback": "gpt-4.1"
     },
     "embedding": {
@@ -229,25 +221,25 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### 模型更新
 
-使用 AZD 钩子进行模型更新：
+使用 AZD 挂钩进行只读可用性检查，然后更新 IaC 并进行预配：
 
 ```bash
 #!/bin/bash
-# hooks/predeploy.sh
+# Illustrative hooks/check-model.sh (requires Azure CLI login and these variables)
 
 echo "Checking model availability..."
 az cognitiveservices account list-models \
-  --name $AZURE_OPENAI_ACCOUNT_NAME \
-  --resource-group $AZURE_RESOURCE_GROUP \
+  --name "$AZURE_OPENAI_ACCOUNT_NAME" \
+  --resource-group "$AZURE_RESOURCE_GROUP" \
   --query "[?name=='gpt-4.1-mini']"
 
-# 如果部署时间超过默认超时
-azd deploy --timeout 1800
 ```
+
+运行 `azd up` <strong>在</strong> 挂钩之外，以应用更改后的模型基础设施并部署代码。切勿在 `azd deploy` 挂钩中调用 `predeploy` ：这会递归触发同一个挂钩。 `azd deploy --timeout 1800` 会延长应用程序部署超时时间；它不会更新 Bicep 资源。
 
 ### A/B 测试
 
-部署多个模型版本：
+下面的示例资源选择一个部署名称和容量；它创建 <strong>一个</strong> 部署，而不是 A/B 测试。若要进行真正的实验，请预配两个不同的部署资源，将受控比例的请求路由到各自的部署，并比较质量、延迟和成本。此示例假设使用账户示例中的 `openAi` ：
 
 ```bicep
 param enableABTesting bool = false
@@ -259,7 +251,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
@@ -269,14 +261,15 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 }
 ```
 
-## 生产注意事项
+## 生产环境注意事项
 
 ### 容量规划
 
 根据使用模式计算所需容量：
 
 ```python
-# 容量计算示例
+# Capacity calculation example
+import math
 def calculate_required_capacity(
     requests_per_minute: int,
     avg_prompt_tokens: int,
@@ -286,9 +279,9 @@ def calculate_required_capacity(
     """Calculate required TPM capacity."""
     total_tokens_per_request = avg_prompt_tokens + avg_completion_tokens
     total_tpm = requests_per_minute * total_tokens_per_request
-    return int(total_tpm * (1 + safety_margin))
+    return math.ceil(total_tpm * (1 + safety_margin))
 
-# 使用示例
+# Example usage
 required_capacity = calculate_required_capacity(
     requests_per_minute=10,
     avg_prompt_tokens=500,
@@ -298,9 +291,13 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-### 自动扩缩容配置
+预期输出： `Required capacity: 9100 TPM`。容量以 1,000 TPM 为单位时，向上取整，至少达到 `10`，然后核实特定模型的 RPM，并估算服务速率限制 (（包括请求的输出预算）)。此令牌需求估算不能保证不会受到限流。
 
-配置容器应用的自动扩缩容：
+### 自动缩放配置
+
+为 Container Apps 配置自动缩放：
+
+**部分资源:** 将这些 `template.scale` 设置合并到完整的 Container App 配置中，其中应包含位置、托管环境、容器映像、资源和入口。扩展副本数量不会增加模型配额。
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -340,16 +337,19 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 实施成本控制：
 
+**示例预算资源:** 将 `budgetStartDate` 定义为当前月份在 UTC 时区的第一天 (例如 `2026-11-01T00:00:00Z` 在本次审查中使用)，并替换联系人地址。开始日期必须符合服务当前的日期限制。预算会根据延迟到账的计费数据发送警报，但不会停止支出。
+
 ```bicep
+param budgetStartDate string
+
 @description('Enable cost management alerts')
 param enableCostAlerts bool = true
 
-resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCostAlerts) {
+resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCostAlerts) {
   name: 'ai-budget-alert'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 1000
@@ -372,7 +372,7 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCost
 
 ### Application Insights 集成
 
-配置 AI 工作负载监控：
+为 AI 工作负载配置监控：
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -385,74 +385,45 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-// Custom metrics for AI models
-resource aiMetrics 'Microsoft.Insights/components/analyticsItems@2020-02-02' = {
-  parent: applicationInsights
-  name: 'ai-model-metrics'
-  properties: {
-    content: '''
-      customEvents
-      | where name == "AI_Model_Request"
-      | extend model = tostring(customDimensions.model)
-      | extend tokens = toint(customDimensions.tokens)
-      | extend latency = toint(customDimensions.latency_ms)
-      | summarize 
-          requests = count(),
-          avg_tokens = avg(tokens),
-          avg_latency = avg(latency)
-        by model, bin(timestamp, 5m)
-    '''
-    type: 'query'
-    scope: 'shared'
-  }
-}
 ```
+
+此资源片段假设 `applicationInsightsName`, `location`和现有的 `logAnalyticsWorkspace`。它会预配监控，但不会为应用添加检测，也不会创建自定义指标。
 
 ### 自定义指标
 
-跟踪 AI 相关指标：
+跟踪 AI 专属指标：
+
+使用受支持的 [Azure Monitor OpenTelemetry 发行版](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)而非旧版 `applicationinsights` Python SDK。安装 `azure-monitor-opentelemetry`、配置 `APPLICATIONINSIGHTS_CONNECTION_STRING`并在启动时初始化一次：
 
 ```python
-# AI模型的自定义遥测
-import logging
-from applicationinsights import TelemetryClient
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
 
-class AITelemetry:
-    def __init__(self, instrumentation_key: str):
-        self.client = TelemetryClient(instrumentation_key)
-    
-    def track_model_request(self, model: str, tokens: int, latency_ms: int, success: bool):
-        """Track AI model request metrics."""
-        self.client.track_event(
-            'AI_Model_Request',
-            {
-                'model': model,
-                'tokens': str(tokens),
-                'latency_ms': str(latency_ms),
-                'success': str(success)
-            }
-        )
-        
-    def track_model_error(self, model: str, error_type: str, error_message: str):
-        """Track AI model errors."""
-        self.client.track_exception(
-            type=error_type,
-            value=error_message,
-            properties={
-                'model': model,
-                'component': 'ai_model'
-            }
-        )
+configure_azure_monitor()
+tracer = trace.get_tracer(__name__)
+
+def record_request(model: str, tokens: int, latency_ms: int, success: bool):
+    with tracer.start_as_current_span("AI_Model_Request") as span:
+        span.set_attribute("ai.model", model)
+        span.set_attribute("ai.tokens", tokens)
+        span.set_attribute("ai.latency_ms", latency_ms)
+        span.set_attribute("ai.success", success)
 ```
+
+这展示的是属性发送，而非实际的模型调用检测。请将真实请求包装在一个 span 中以测量其时长；在 Application Insights 中检查 `dependencies`/`traces` 。不要发送提示、响应、密钥或包含敏感数据的原始异常消息。
 
 ### 健康检查
 
-实施 AI 服务健康监测：
+实现 AI 服务健康监控：
+
+安装 `fastapi`, `uvicorn`, `httpx`和 `azure-identity`。设置上文的终结点/部署变量，并向调用方授予 `Cognitive Services OpenAI User`。此 <strong>就绪探测</strong> 通过 Entra ID 使用 Azure OpenAI v1 数据平面；它会发起一次计费的模型调用。保存为 `uvicorn health:app` 后运行 `health.py`。使用单独的轻量级存活检查，限制速率/并缓存就绪检查结果；如果没有访问控制，请勿公开此路由。
 
 ```python
-# 健康检查端点
+# health.py
+import os
 from fastapi import FastAPI, HTTPException
 import httpx
+from azure.identity.aio import DefaultAzureCredential
 
 app = FastAPI()
 
@@ -460,44 +431,50 @@ app = FastAPI()
 async def check_ai_models():
     """Check AI model availability."""
     try:
-        # 测试 OpenAI 连接
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/deployments",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
+        async with DefaultAzureCredential() as credential:
+            token = await credential.get_token("https://ai.azure.com/.default")
+        endpoint = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/")
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(
+                f"{endpoint}/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {token.token}"},
+                json={
+                    "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
+                    "messages": [{"role": "user", "content": "Reply OK."}],
+                    "max_completion_tokens": 8,
+                },
             )
-            
-        if response.status_code == 200:
-            return {"status": "healthy", "models": response.json()}
-        else:
-            raise HTTPException(status_code=503, detail="AI models unavailable")
-            
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Health check failed: {str(e)}")
+        response.raise_for_status()
+        return {"status": "healthy"}
+    except Exception:
+        # Record sanitized internal diagnostics, not service responses/tokens.
+        raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
+
+预期结果： `GET /health/ai-models` 当配置的聊天部署可用时返回 `200 {"status":"healthy"}` ，否则返回 `503` 且不会泄露上游详细信息。列出部署属于管理平面操作，并非有效的数据平面健康探测。
 
 ## 后续步骤
 
 1. **查看 [Microsoft Foundry 集成指南](microsoft-foundry-integration.md)** 了解服务集成模式
-2. **完成 [AI 实验室](ai-workshop-lab.md)** 获取动手实践经验
-3. **实施 [生产 AI 实践](production-ai-practices.md)** 支持企业级部署
-4. **探索 [AI 故障排除指南](../chapter-07-troubleshooting/ai-troubleshooting.md)** 处理常见问题
+2. **完成 [AI Workshop Lab](ai-workshop-lab.md)** 获取实践经验
+3. **实施 [生产环境 AI 实践](../chapter-08-production/production-ai-practices.md)** 用于企业部署
+4. **查阅 [AI 故障排除指南](../chapter-07-troubleshooting/ai-troubleshooting.md)** 了解常见问题
 
 ## 资源
 
 - [Microsoft Foundry 模型可用性](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [Azure Developer CLI 文档](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [容器应用扩展](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Container Apps 缩放](https://learn.microsoft.com/azure/container-apps/scale-app)
 - [AI 模型成本优化](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**章节导航：**
-- **📚 课程首页**：[AZD 初学者指南](../../README.md)
-- **📖 当前章节**：第2章 - AI优先开发
-- **⬅️ 上一章**：[Microsoft Foundry 集成](microsoft-foundry-integration.md)
-- **➡️ 下一章**：[AI 实验室](ai-workshop-lab.md)
-- **🚀 后续章节**：[第3章：配置](../chapter-03-configuration/configuration.md)
+**章节导航:**
+- **📚 课程主页**: [AZD 初学者指南](../../README.md)
+- **📖 当前章节**: 第 2 章 - AI 优先开发
+- **⬅️ 上一章**: [AI 智能体](agents.md)
+- **➡️ 下一章**: [AI Workshop Lab](ai-workshop-lab.md)
+- **🚀 下一章**: [第 3 章：配置](../chapter-03-configuration/configuration.md)
 
 ---
 

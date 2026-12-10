@@ -1,470 +1,138 @@
-# 5. ایک ٹیمپلیٹ کو اپنی مرضی کے مطابق بنائیں
+# 5. ٹیمپلیٹ کو حسبِ ضرورت بنائیں
 
-!!! tip "اس ماڈیول کے اختتام تک آپ قابل ہو جائیں گے"
+[!TIP]
+> **اس ماڈیول کے اختتام تک آپ یہ کر سکیں گے:**
 
-    - [ ] ڈیفالٹ AI ایجنٹ صلاحیتوں کو دریافت کیا
-    - [ ] اپنی خود کی انڈیکس کے ساتھ AI سرچ شامل کی
-    - [ ] ٹریسنگ میٹرکس کو فعال اور تجزیہ کیا
-    - [ ] ایک تشخیصی رن چلایا
-    - [ ] ریڈ-ٹیمنگ اسکین انجام دیا
-    - [ ] **لیب 5: اپنی مرضی کے مطابق بنانے کا منصوبہ تیار کیا** 
-
----
-
-## 5.1 AI ایجنٹ کی صلاحیتیں
-
-!!! success "ہم نے یہ کام لیب 01 میں مکمل کیا"
-
-- **فائل سرچ**: جانکاری بازیافت کے لیے OpenAI کا بلٹ ان فائل سرچ
-- **حوالہ جات**: ردعمل میں خودکار ماخذ کا تذکرہ
-- **حسب ضرورت ہدایات**: ایجنٹ کے رویے اور شخصیت میں ترمیم کریں
-- **ٹول انضمام**: اپنی مرضی کی صلاحیتوں کے لیے وسعت پذیر ٹول سسٹم
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 معلومات بازیافت کے اختیارات
+## 5.1 بنیادی حالت قائم کریں
 
-!!! task "اسے مکمل کرنے کے لیے ہمیں تبدیلیاں کرنی ہوں گی اور دوبارہ تعینات کرنا ہوگا"    
-    
-    ```bash title=""
-    # ماحول کی متغیرات مقرر کریں
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+پچھلے ماڈیولز سے تیار کردہ [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) ریپوزٹری استعمال کریں۔ کچھ بھی تبدیل کرنے سے پہلے ٹیمپلیٹ کی نظرثانی، AZD ورژن، منتخب ماحول، ماڈل کی تعیناتی، اور آزمائشی نمونے کے سوالات ریکارڈ کریں۔
 
-    # ڈیٹا اپلوڈ کریں اور اپنی انڈیکس بنائیں
+یہ نمونہ ایجنٹ سے چلنے والی چیٹ ایپلیکیشن نافذ کرتا ہے۔ صرف ماحول کے متغیرات ترتیب دینے یا اضافی ہدایات والی فائلیں محفوظ کرنے سے یہ دو ایجنٹوں والا ریٹیل سسٹم **نہیں** بن جاتا۔ اضافی ایجنٹس، ٹول ہینڈلرز، روٹنگ، اجازت نامے، اور ڈیٹا تک رسائی کے لیے ایپلیکیشن کوڈ درکار ہے۔
 
-    ```
+Foundry میں فی الحال تعینات ایجنٹ کی ہدایات اور ٹولز کا معائنہ کریں۔ ایک حقائق پر مبنی سوال، ایک معلومات بازیافت کرنے والا سوال، اور ایک ایسا سوال آزمائیں جس کا جواب نمونے کا ڈیٹا نہیں دے سکتا۔ رواں جواب کو درست فرض کرنے کے بجائے حوالہ جات کی اصل ماخذی دستاویزات سے تصدیق کریں۔
 
----
+## 5.2 معلومات کی بازیافت کو حسبِ ضرورت بنائیں
 
-**OpenAI فائل سرچ (ڈیفالٹ):**
+ٹیمپلیٹ فائل پر مبنی معلومات کی بازیافت اور اختیاری Azure AI Search انضمام کو سپورٹ کرتا ہے۔ اشاریہ سازی اور ٹول کی ترتیب کے لیے [موجودہ AI Search رہنما](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) پر عمل کریں۔
 
-- Foundry ایجنٹس میں بلٹ ان
-- خودکار دستاویز پروسیسنگ اور انڈیکسنگ
-- مزید کوئی کنفیگریشن ضروری نہیں
-
-**Azure AI سرچ (اختیاری):**
-
-- ہائبرڈ سیمانٹک اور ویکٹر سرچ
-- اپنی مرضی کے انڈیکس مینجمنٹ
-- اعلیٰ درجے کی تلاش کی صلاحیتیں
-- ضرورت ہے `USE_AZURE_AI_SEARCH_SERVICE=true` کی
-
----
-
-## 5.3 [ٹریسنگ اور مانیٹرنگ](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "اسے مکمل کرنے کے لیے ہمیں تبدیلیاں کرنی ہوں گی اور دوبارہ تعینات کرنا ہوگا"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**ٹریسنگ:**
-
-- OpenTelemetry انضمام
-- درخواست/ردعمل کی ٹریکنگ
-- کارکردگی کے میٹرکس
-- Microsoft Foundry پورٹل میں دستیاب
-
-**لاگنگ:**
-
-- کنٹینر ایپس میں اپلیکیشن لاگز
-- ساختی لاگنگ بمعہ کارلیشن IDs
-- حقیقی وقت اور تاریخی لاگز دیکھنے کی سہولت
-
----
-
-## 5.4 [ایجنٹ تشخیص](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**مقامی تشخیص:**
-
-- معیار کے تخمینے کے لیے بلٹ ان ایویلیوایٹرز
-- حسب ضرورت تشخیصی اسکرپٹس
-- کارکردگی کی جانچ
-
-**مسلسل مانیٹرنگ:**
-
-- لائیو تعاملات کی خودکار تشخیص
-- معیار کے میٹرکس کی نگرانی
-- کارکردگی کا ریگریشن پتہ لگانا
-
-**CI/CD انضمام:**
-
-- GitHub Actions ورک فلو
-- خودکار ٹیسٹنگ اور جائزہ
-- شماریاتی موازنہ ٹیسٹنگ
-
----
-
-## 5.5 [AI ریڈ ٹیمنگ ایجنٹ](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI ریڈ ٹیمنگ:**
-
-- خودکار سیکیورٹی اسکیننگ
-- AI سسٹمز کے لیے خطرے کا اندازہ
-- متعدد زمروں میں حفاظتی تشخیص
-
-**تصدیق:**
-
-- Azure سروسز کے لیے Managed Identity
-- متبادل Azure App Service تصدیق
-- ترقی کے لیے بیسک آتھ فال بیک
-
-!!!
-
-    quote "اس لیب کے اختتام تک آپ کے پاس ہونا چاہیے"
-    - [ ] اپنے منظر نامے کی ضروریات کی تعریف کی
-    - [ ] حسب مرضی ماحول کی متغیرات (کنفیگریشن)
-    - [ ] حسب ضرورت ایجنٹ ہدایات (ٹاسک)
-    - [ ] حسب ضرورت ٹیمپلیٹ تعینات کیا (ایپ)
-    - [ ] بعد از تعیناتی کام مکمل کیے (دستی)
-    - [ ] تشخیصی جائزہ چلایا
-
-یہ مثال ایک انٹرپرائز ریٹیل استعمال کے کیس کے لیے ٹیمپلیٹ کی تخصیص کی وضاحت کرتی ہے جس میں دو مخصوص ایجنٹس اور متعدد ماڈل تعیناتی شامل ہیں۔
-
----
-
-## 5.6 اسے اپنے لیے حسبِ ضرورت بنائیں!
-
-### 5.6.1 منظر نامے کی ضروریات
-
-#### **ایجنٹ کی تعیناتیاں:** 
-
-   - شاپر ایجنٹ: گاہکوں کو مصنوعات تلاش کرنے اور موازنہ کرنے میں مدد دیتا ہے
-   - لائلٹی ایجنٹ: گاہکوں کے انعامات اور پروموشنز کا انتظام کرتا ہے
-
-#### **ماڈل کی تعیناتیاں:**
-
-   - `gpt-4.1`: بنیادی چیٹ ماڈل
-   - `o3`: پیچیدہ سوالات کے لیے استدلال ماڈل
-   - `gpt-4.1-nano`: آسان تعاملات کے لیے ہلکا پھلکا ماڈل
-   - `text-embedding-3-large`: سرچ کے لیے اعلیٰ معیار کے ایمبیڈنگز
-
-#### **خصوصیات:**
-
-   - ٹریسنگ اور مانیٹرنگ فعال
-   - پروڈکٹ کیٹلاگ کے لیے AI سرچ
-   - معیار کی ضمانت کے لیے تشخیصی فریم ورک
-   - سیکیورٹی کی تصدیق کے لیے ریڈ ٹیمنگ
-
----
-
-### 5.6.2 منظر نامے کی تنفیذ
-
-
-#### 5.6.2.1. پری-ڈیپلوئیمنٹ کنفیگریشن
-
-ایک سیٹ اپ اسکرپٹ بنائیں (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# ماحول کا نام سیٹ کریں
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# خطہ ترتیب دیں (ماڈل کی دستیابی کی بنیاد پر انتخاب کریں)
-azd env set AZURE_LOCATION "eastus2"
-
-# تمام اختیاری خدمات کو فعال کریں
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# بنیادی چیٹ ماڈل کو ترتیب دیں (gpt-4.1 جیسا قریب ترین دستیاب ماڈل)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# بہتر تلاش کے لئے ایمبیڈنگ ماڈل کو ترتیب دیں
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# ایجنٹ کا نام سیٹ کریں (پہلا ایجنٹ بنائے گا)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# تلاش کا انڈیکس ترتیب دیں
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: ایجنٹ ہدایات
-
-`custom-agents/shopper-agent-instructions.md` بنائیں:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-`custom-agents/loyalty-agent-instructions.md` بنائیں:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: تعیناتی اسکرپٹ
-
-`deploy-retail.sh` بنائیں:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# ضروریات کی تصدیق کریں
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# ماحول ترتیب دیں
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# منتخب علاقے میں کوٹا چیک کریں
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# ڈھانچے اور ایپلیکیشن کو تعینات کریں
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# تعیناتی کے نتائج محفوظ کریں
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# ویب ایپ کا URL حاصل کریں
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+سروس کو فعال کرنا معلومات کی بازیافت کا صرف ایک حصہ ہے۔ اپنا ڈیٹا اپ لوڈ کرنے سے پہلے:
 
-#### 5.6.2.4: بعد از تعیناتی کنفیگریشن
+1. تصدیق کریں کہ آپ کو دستاویزات استعمال کرنے کی اجازت ہے اور حساس معلومات ہٹا دیں۔
+2. اپنے علاقے میں معاون ایمبیڈنگ ماڈل منتخب کریں اور اس کا مطابقت پذیر ورژن، تعیناتی کی قسم، اور ویکٹر کے ابعاد مقرر کریں۔
+3. نمونے میں درج عمل کے مطابق اشاریہ بنائیں/اس میں ڈیٹا بھریں۔
+4. ایجنٹ کے معلومات بازیافت کرنے والے ٹول کو اس اشاریے کے استعمال کے لیے ترتیب دیں۔
+5. معلومات کی بازیافت، حوالہ جات، اجازت ناموں، اور ایسی صورت میں رویے کی جانچ کریں جب کوئی متعلقہ دستاویز موجود نہ ہو۔
 
-`configure-retail-agents.sh` بنائیں:
+ابعاد کی جانچ اور ضرورت کے مطابق ویکٹرز دوبارہ بنانے/اشاریہ سازی کیے بغیر `text-embedding-3-small` سے کسی دوسرے ایمبیڈنگ ماڈل پر نہ جائیں۔ `retail-products` جیسا نام کسی نافذ کردہ کیٹلاگ یا رسائی کنٹرول پالیسی کے برابر نہیں ہے۔
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 ٹریسنگ اور نگرانی
 
-echo "🔧 Configuring retail agents..."
+[نمونے کی مشاہدہ پذیری سے متعلق رہنما](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring) پر عمل کریں۔ یقینی بنائیں کہ مطلوبہ Application Insights وسیلہ اور کنکشن پہلے سے موجود ہیں؛ اگر بنیادی ڈھانچے کی ترتیبات تبدیل کر رہے ہیں تو `azd up` استعمال کریں۔
 
-# تعیناتی کی معلومات حاصل کریں
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# دستی ترتیب کے لیے ہدایات
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: ٹیسٹنگ اور توثیق
+ایک آزمائشی درخواست بھیجیں، پھر Container App کے ایپلیکیشن لاگز اور Foundry میں ایجنٹ کے ٹریسنگ منظر کا معائنہ کریں۔ تاخیر، ٹول کالز، خرابیوں، اور درخواست اور ٹریس کے باہمی تعلق کی جانچ کریں۔ صرف تعیناتی کامیاب ہونے کی بنا پر یہ فرض نہ کریں کہ ٹیلی میٹری منسلک ہے۔
 
-`test-retail-deployment.sh` بنائیں:
+جب تک آپ رضامندی، حساس معلومات کی حذف کاری، برقرار رکھنے کی مدت، اور رسائی کنٹرولز کا واضح طور پر جائزہ نہ لے لیں، `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` کو غیر فعال رکھیں۔ عام ایپلیکیشن لاگز بے ضرر دکھائی دینے کے باوجود ٹریسز میں حساس ٹول دلائل یا دستاویز کا مواد شامل ہو سکتا ہے۔
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 ایجنٹ کی جانچ
 
-echo "🧪 Testing retail deployment..."
+نمونے کا جانچ کا نقطۂ آغاز اب [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py) ہے، `evals/` ڈائریکٹری نہیں۔ نمونے کی جڑ سے، ایسا Python ماحول استعمال کریں جو اس کی دستاویزی ضروریات پوری کرتا ہو:
 
-# یقینی بنائیں کہ ماحولیاتی متغیرات سیٹ ہیں
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# ویب ایپلیکیشن کی دستیابی کا ٹیسٹ کریں
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# اگر ترتیب دی گئی ہو تو جانچ چلائیں
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+چلانے سے پہلے [جانچ کی پیشگی شرائط](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) مکمل کریں۔ ٹیسٹ منتخب کردہ `.azure/<environment>/.env` سے ترتیب حاصل کرتے ہیں؛ تصدیق کریں کہ مطلوبہ ماحول منتخب ہے۔ اہم اِن پٹس میں شامل ہیں:
 
-### 5.6.4 متوقع نتائج
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`، موجودہ نمونے کے لیے درکار فارمیٹ میں (جائزہ شدہ ورژن میں `agent_name:agent_version` استعمال ہوتا ہے)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`، جو بطور جج ماڈل کی تعیناتی استعمال ہوتا ہے
 
-اس نفاذی رہنمائی پر عمل کرنے کے بعد، آپ کے پاس ہوگا:
+جانچ کنندہ کے انتخاب، حدِ معیار، مطلوبہ کرداروں، اور ماڈل کے اخراجات کو سمجھنے کے لیے ٹیسٹس کا معائنہ کریں۔ کامیاب تکمیل کا مطلب یہ نہیں کہ معیار کا معیارِ قبولیت بھی خودکار طور پر پورا ہو گیا؛ نتائج، ناکام/غلطی والے کیسز، اور منسلک Foundry نتائج کا معائنہ کریں۔
 
-1. **تعمیراتی ڈھانچہ تعینات کیا گیا:**
+### AZD کی جانچ کی علیحدہ توسیع
 
-      - ماڈل کی تعیناتیاں کے ساتھ Microsoft Foundry پروجیکٹ
-      - ویب ایپلیکیشن کی میزبانی کے لیے کنٹینر ایپس
-      - پروڈکٹ کیٹلاگ کے لیے AI سرچ سروس
-      - مانیٹرنگ کے لیے اپلیکیشن انسائٹس
+اوپر دیا گیا Python ٹیسٹ **نمونے کے لیے مخصوص طریقۂ کار** ہے۔ اختیاری `azure.ai.evaluations` توسیع ایک مختلف طریقۂ کار ہے، جس کی اپنی `evals/azure.eval.yaml` ترتیب ہے۔ اسے الگ سے انسٹال کیا جاتا ہے؛ یہ عام طور پر دستیاب `microsoft.foundry` 1.0 بنڈل میں شامل نہیں ہے:
 
-2. **ابتدائی ایجنٹ:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - بنیادی ہدایات کے ساتھ شاپر ایجنٹ
-      - فعال فائل سرچ صلاحیت
-      - ٹریسنگ اور مانیٹرنگ کی ترتیب
+توسیع کی مکمل ترتیب کے لیے [جانچ کے طریقۂ کار اور منتقلی](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md) دیکھیں۔ agents extension beta.22 سے، ہٹا دی گئی `azd ai agent eval` کمانڈز استعمال نہ کریں۔ جانچ کی توسیع انسٹال کرنے سے نمونے کے Python ٹیسٹس تبدیل نہیں ہوتے اور نہ ہی خودکار طور پر جانچ کی ترتیب بنتی ہے۔
 
-3. **حسب ضرورت کے لیے تیار:**
+علیحدہ **GA ہوسٹڈ ایجنٹ کی مشق** کے لیے، اس ورکشاپ کے نمونے سے باہر ایک خالی فولڈر استعمال کریں اور [Foundry کا مقامی سے کلاؤڈ تک رہنما](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) پر عمل کریں۔ اس میں AZD 1.37.0+، `microsoft.foundry` بنڈل، Python 3.13+، اور موجودہ uv استعمال ہوتے ہیں۔ آپ `azure.yaml` کا معائنہ کریں گے، Agent Inspector کے ساتھ مقامی طور پر ٹیسٹ کریں گے، دور دراز Foundry بلڈ کے لیے ماخذ کو تعینات کریں گے، اور `azd ai eval init --name quality` ترتیب دینے سے پہلے ڈیٹاسیٹ اور جانچ کے معیار تیار کر کے ان کا جائزہ لیں گے۔ اس نمونے کے ٹیسٹس کی جگہ اسے استعمال نہ کریں اور نہ یہ فرض کریں کہ بنڈل انسٹال کرنے سے اس کا ہوسٹنگ ماڈل تبدیل ہو جاتا ہے۔
 
-      - لائلٹی ایجنٹ شامل کرنے کا فریم ورک
-      - حسب مرضی ہدایات کے ٹیمپلیٹس
-      - ٹیسٹنگ اور توثیق اسکرپٹس
-      - مانیٹرنگ اور تشخیص کی ترتیب
+## 5.5 AI ریڈ ٹیمنگ اور مسلسل جانچ
 
-4. **پروڈکشن کے لیے تیار:**
+موجودہ نمونہ [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py) فراہم کرتا ہے۔ چلانے سے پہلے اس کی پیشگی شرائط پوری کریں اور مطلوبہ ہدف اور اخراجات کا جائزہ لیں:
 
-      - ریڈ ٹیمنگ کے ساتھ سیکیورٹی اسکیننگ
-      - کارکردگی کی نگرانی
-      - معیار کی تشخیصی فریم ورک
-      - توسیع پذیر فن تعمیر
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-یہ مثال ظاہر کرتی ہے کہ AZD ٹیمپلیٹ کو مخصوص انٹرپرائز منظرناموں کے لیے کیسے بڑھایا اور اپنی مرضی کے مطابق بنایا جا سکتا ہے جبکہ سیکیورٹی، مانیٹرنگ، اور توسیع پذیری کے لیے بہترین طریقے برقرار رکھے جاتے ہیں۔
+مجاز آزمائشی تعیناتی اور مصنوعی ڈیٹا استعمال کریں۔ تیار کردہ حملوں اور نتائج کا جائزہ لیں؛ یہ اسکین اس بات کو ثابت نہیں کرتا کہ ایپلیکیشن محفوظ یا ضوابط کے مطابق ہے۔
+
+[مشاہدہ پذیری کا رہنما](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) کنٹینر کے آغاز پر ترتیب دی جانے والی مسلسل جانچ بھی بیان کرتا ہے۔ یہ حقیقی صارفین کے تعاملات کا جائزہ لیتی ہے، تیار کردہ آزمائشی ٹریفک کا نہیں، اور جانچ کنندہ کی معاونت علاقے کے لحاظ سے مختلف ہوتی ہے۔ کوئی تعامل نہ ہو تو جانچ کے اندراجات بھی نہیں ہوں گے۔ یہ فرض کرنے کے بجائے کہ ہر تعیناتی کی طے شدہ ترتیبات یکساں ہیں، انسٹال شدہ نمونے کے ورژن اور جانچ کنندہ کی ترتیب کی تصدیق کریں۔
+
+توثیق، جانچ سے الگ ہے۔ نمونے کی دستاویزی شناخت/رسائی کی ترتیب پر عمل کریں۔ عوامی اینڈپوائنٹ کی حفاظت کے لیے انحصار کرنے کی خاطر کوئی دستاویزی “بنیادی توثیق کا متبادل” موجود نہیں ہے۔
+
+## 5.6 ڈیزائن کی مشق: ریٹیل حسبِ ضرورت بنانا
+
+> [!WARNING]
+> **ڈیزائن کی مشق، مکمل تعیناتی نہیں**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+ان نکات کا احاطہ کرتے ہوئے ایک مختصر منصوبہ لکھیں:
+
+| شعبہ | فیصلہ اور جمع کیا جانے والا ثبوت |
+|------|----------------------------------|
+| ایجنٹوں کی ذمہ داریاں | ایک ایجنٹ سے آغاز کریں، یا الگ خریدار اور وفاداری کے ایجنٹس اور روٹنگ منطق کا جواز پیش کریں |
+| ڈیٹا | مصنوعی کیٹلاگ/انعامات کا ڈیٹاسیٹ اور اپ ڈیٹس کی ذمہ داری متعین کریں |
+| ٹولز | پہلے صرف پڑھنے والے ہینڈلرز نافذ کریں؛ کسی بھی تحریری عمل کے لیے اجازت اور توثیق کی وضاحت کریں |
+| ماڈلز | دستیاب ماڈل/ورژن/SKU کے مجموعے منتخب کریں اور کوٹے کی تصدیق کریں؛ غیر استعمال شدہ ماڈلز کی فراہمی سے گریز کریں |
+| معلومات کی بازیافت | اشاریہ سازی، ایمبیڈنگ کے ابعاد، حوالہ جات، اور دستاویز کی سطح پر رسائی کنٹرول متعین کریں |
+| جانچ | واضح حدِ معیار کے ساتھ متوقع جوابات، غیر معاون سوالات، ٹول کے استعمال، اور حفاظت سے متعلق کیسز شامل کریں |
+| آپریشنز | ٹیلی میٹری، تاخیر/خرابی کے بجٹ، اخراجات کی حدود، اور صفائی کی ذمہ داری متعین کریں |
+
+`custom-agents/shopper-agent-instructions.md` محفوظ کرنے سے نمونہ اسے لوڈ نہیں کرتا۔ وہ ایپلیکیشن کوڈ تلاش کریں جو ایجنٹ بناتا/اپ ڈیٹ کرتا ہے، اپنی نظرثانی شدہ ہدایات وہاں منسلک کریں، اور ٹیسٹ کرنے سے پہلے نتیجے میں بننے والے ایجنٹ کے ورژن کی تصدیق کریں۔ ہدایات ایسے ڈیٹا یا ٹولز تک رسائی نہیں دے سکتیں جنہیں آپ نے نافذ نہیں کیا۔
+
+ایک وقت میں ایک تبدیلی کریں، متاثرہ اجزا دوبارہ تعینات کریں، اور اپنے بنیادی سوالات اور جانچیں دوبارہ چلائیں۔ موازنے کے لیے ایک فعال نظرثانی محفوظ رکھیں۔ آرکیٹیکچر سے متعلق خیالات کے لیے [ریٹیل بلیوپرنٹ](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md) دیکھیں؛ یہ بھی ایک مکمل ریٹیل ایپلیکیشن نہیں ہے۔
+
+> [!NOTE]
+> **اس لیب کے اختتام تک آپ کے پاس یہ ہونا چاہیے**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+[انفراسٹرکچر کو ختم کریں](6-Teardown-Infrastructure.md) پر جاری رکھیں۔
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ڈسکلیمر**:
-اس دستاویز کا ترجمہ AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) استعمال کرتے ہوئے کیا گیا ہے۔ جبکہ ہم درستگی کے لیے کوشش کرتے ہیں، براہ کرم آگاہ رہیں کہ خودکار ترجموں میں غلطیاں یا بے دقتیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی مادری زبان میں ہی معتبر ماخذ سمجھنا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے لیے ذمہ دار نہیں ہیں۔
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

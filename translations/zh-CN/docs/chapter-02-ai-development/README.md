@@ -1,39 +1,43 @@
-# 第二章：AI优先开发
+# 第 2 章：AI 优先开发
 
-**📚 课程**：[AZD 入门](../../README.md) | **⏱️ 时长**：包括研讨会在内约4-5小时 | **⭐ 复杂度**：中级
+**📚 课程**: [AZD 初学者指南](../../README.md) | **⏱️ 时长**: 4-5 小时（含研讨会） | **⭐ 难度**: 中级
 
 ---
 
 ## 概述
 
-本章聚焦于使用 Azure Developer CLI 和 Microsoft Foundry 服务部署 AI 驱动的应用程序。从简单的 AI 聊天应用到带有工具的智能代理。
+本章重点介绍如何使用 Azure Developer CLI 和 Microsoft Foundry 服务部署 AI 应用。内容涵盖从简单的 AI 聊天应用到配备工具的智能代理。
 
-> **版本审查 (2026-11-04)：** AI CLI 指南已经与发布的 `azd` `1.37.2`、`azure.ai.agents` `1.0.0-beta.23` 和 `azure.ai.evaluations` `1.0.0-beta.2` 文档/源码进行了核对。组合工作流使用 `azd >= 1.37.0`。评估现在使用独立的 `azd ai eval` 命名空间；详见[版本变更和迁移指南](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)。这不是实时部署验证。
+> **Foundry GA 更新 (2026-11-09):** 该 `microsoft.foundry` 1.0 捆绑包已 [正式发布](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)。请使用 `azd >= 1.37.0`；评估仍需单独安装。 [托管代理演练](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) 介绍如何使用 Agent Inspector 在本地测试，以及如何将代码部署到远程环境。这是文档审查，并非实时部署验证；可选预览功能仍保持各自的状态。
 
 ## 学习目标
 
-完成本章后，您将能够：
+完成本章后，你将能够：
 - 使用预构建的 AZD 模板部署 AI 应用
-- 理解 Microsoft Foundry 与 AZD 的集成
-- 配置并自定义带工具的 AI 代理
-- 部署 RAG（检索增强生成）应用
+- 了解 Microsoft Foundry 与 AZD 的集成
+- 安装 GA 捆绑包，在本地测试托管代理，然后再将其源代码部署到 Foundry
+- 查看 `azure.yaml`、评估资源，以及新建项目与复用项目的清理方式
+- 使用工具配置和自定义 AI 代理
+- 部署 RAG (检索增强生成) 应用
 
 ---
 
 ## 📚 课程
 
-| # | 课程 | 描述 | 时间 |
+| # | 课程 | 说明 | 时长 |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry 集成](microsoft-foundry-integration.md) | 连接 AZD 与 Foundry 服务 | 30 分钟 |
-| 2 | [AI 代理指南](agents.md) | 使用工具部署智能代理 | 45 分钟 |
-| 3 | [AI 模型部署](ai-model-deployment.md) | 部署并配置 AI 模型 | 30 分钟 |
-| 4 | [AI 实验室](ai-workshop-lab.md) | 实操：探索模板并规划您的转换 | 2-3 小时 |
+| 1 | [Microsoft Foundry 集成](microsoft-foundry-integration.md) | GA 捆绑包、托管代理从本地到云端的工作流，以及评估 | 60 分钟 |
+| 2 | [AI 代理指南](agents.md) | 部署配备工具的智能代理 | 45 分钟 |
+| 3 | [AI 模型部署](ai-model-deployment.md) | 部署和配置 AI 模型 | 30 分钟 |
+| 4 | [AI 研讨会实验](ai-workshop-lab.md) | 动手实践：探索模板并规划转换 | 2-3 小时 |
 
 ---
 
-## 🚀 快速开始
+## 🚀 快速入门
 
-选择一个选项在一个新的空目录中。尾随的`.`会初始化当前目录；否则，AZD可以创建一个子目录而不更改shell的工作目录。
+在新的空目录中选择一个选项。末尾的 `.` 会初始化当前目录；否则 AZD 可以创建子目录，而不会更改 shell 的工作目录。
+
+对于 **GA 托管代理代码部署路径，**, 请从 [分步演练](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)开始。此流程需要 AZD 1.37.0 或更高版本、当前版本的 uv、Python 3.13 或更高版本、Foundry 权限和模型配额。以下完整应用模板是其他选择，并非该演练的前置条件。
 
 ```bash
 # Option 1: RAG Chat Application
@@ -53,25 +57,25 @@ azd up
 
 ## 🤖 精选 AI 模板
 
-| 模板 | 描述 | 服务 |
+| 模板 | 说明 | 服务 |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | 带引用的RAG聊天 | OpenAI + AI搜索 |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | 具备工具的AI代理 | AI代理服务 |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 基础AI聊天 | OpenAI + 容器应用 |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | 带引用的 RAG 聊天 | OpenAI + AI Search |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | 配备工具的 AI 代理 | AI Agent Service |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 基础 AI 聊天 | OpenAI + Container Apps |
 
 ---
 
-## 💰 成本意识
+## 💰 成本提示
 
-这些是示意范围，不是报价或上限；模型流量、搜索/计算SKU、区域和可选功能可能超出这些范围。请在配置前查看您选择的示例的当前定价指南。
+这些只是示意性范围，并非报价或上限；模型流量、Search/计算 SKU、区域和可选功能都可能导致费用超出这些范围。预配资源前，请查看所选示例当前的定价指南。
 
-| 环境 | 预计月成本 |
+| 环境 | 预计每月费用 |
 |-------------|----------------------|
 | 开发 | $80-150 |
 | 预发布 | $150-300 |
 | 生产 | $300-3,500+ |
 
-**提示：** 测试后运行`azd down`以避免收费。
+**清理:** 请先查看 `azd down` 再确认：对于新建的 Foundry 项目，这会删除资源组及其中的所有内容。对于复用的 Foundry 项目，则会保留该项目和代理资源；请按照 [演练中的清理指南](microsoft-foundry-integration.md#7-clean-up-deliberately) 单独删除不需要的资源。
 
 ---
 
@@ -79,17 +83,17 @@ azd up
 
 | 方向 | 章节 |
 |-----------|---------|
-| <strong>上一步</strong> | [第1章：基础](../chapter-01-foundation/README.md) |
-| <strong>下一步</strong> | [第3章：配置](../chapter-03-configuration/README.md) |
-| <strong>跳转到</strong> | [第8章：生产模式](../chapter-08-production/README.md) |
+| <strong>上一章</strong> | [第 1 章：基础](../chapter-01-foundation/README.md) |
+| <strong>下一章</strong> | [第 3 章：配置](../chapter-03-configuration/README.md) |
+| <strong>跳转到</strong> | [第 8 章：生产模式](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 相关资源
 
-- [AI故障排除](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [AI 故障排除](../chapter-07-troubleshooting/ai-troubleshooting.md)
 - [生产环境 AI 实践](../chapter-08-production/production-ai-practices.md)
-- [应用程序洞察](../chapter-06-pre-deployment/application-insights.md)
+- [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
 

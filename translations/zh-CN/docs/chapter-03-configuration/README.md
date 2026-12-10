@@ -1,82 +1,82 @@
-# 第3章：配置与身份验证
+# 第 3 章：配置与身份验证
 
-**📚 课程**：[AZD 初学者指南](../../README.md) | **⏱️ 时长**：45-60分钟 | **⭐ 难度**：中级
+**📚 课程**: [AZD 初学者指南](../../README.md) | **⏱️ 时长**: 90-150 分钟（包括集成练习） | **⭐ 难度**: 中级
 
 ---
 
 ## 概述
 
-本章涵盖 Azure 开发者 CLI 部署的环境配置、身份验证模式及安全最佳实践。
+本章介绍 Azure Developer CLI 部署的环境配置、身份验证模式和安全最佳实践。
 
-> 已使用 `azd 1.27.1` 于2026年7月验证。
+> 命令和配置审查目标：`azd 1.37.2`（2026 年 11 月）。审查期间未运行实时 Azure 资源预配。
 
 ## 学习目标
 
-完成本章后，您将：
-- 掌握 AZD 配置层级
-- 管理多个环境（开发、测试、生产）
-- 实施受管身份的安全身份验证
-- 配置特定环境设置
+完成本章后，你将能够：
+- 掌握 AZD 配置层次结构
+- 管理多个环境（dev、staging、prod）
+- 使用托管标识实现安全身份验证
+- 配置特定于环境的设置
 
 ---
 
-## 📚 课程内容
+## 📚 课程
 
-| # | 课程 | 描述 | 时间 |
+| # | 课程 | 说明 | 时间 |
 |---|--------|-------------|------|
-| 1 | [配置指南](configuration.md) | 环境设置与管理 | 30分钟 |
-| 2 | [身份验证与安全](authsecurity.md) | 受管身份和RBAC模式 | 30分钟 |
+| 1 | [配置指南](configuration.md) | 环境设置与管理 | 30 分钟 |
+| 2 | [身份验证与安全](authsecurity.md) | 托管标识和 RBAC 模式 | 30 分钟 |
 
 ---
 
 ## 🚀 快速开始
 
+请在<strong>已初始化的 azd 应用程序</strong>根目录下运行，而不是在课程代码库中运行。如果这些环境名称已存在，请使用未占用的名称。
+
 ```bash
-# 创建多个环境
+# Create multiple environments
 azd env new dev
 azd env new staging
 azd env new prod
 
-# 切换环境
+# Switch environments
 azd env select prod
 
-# 设置环境变量
+# Set environment variables
 azd env set AZURE_LOCATION eastus
 azd env set SKU_NAME P1v3
 
-# 查看配置
+# View configuration
 azd env get-values
 ```
 
+`SKU_NAME` 仅供说明：只有在模板明确使用它时，它才会影响基础设施。普通的 `azd env set` 值会以明文形式保存在本地；它们不是安全的机密存储方式。
+
 ---
 
-## 🔧 配置层级
+## 🔧 配置层次结构
 
-AZD 按以下顺序应用设置（后者覆盖前者）：
-
-1. <strong>默认值</strong>（内置于模板中）
-2. **azure.yaml**（项目配置）
-3. <strong>环境变量</strong>（`azd env set`）
-4. <strong>命令行参数</strong>（`--location eastus`）
+请区分三种不同的配置面：全局首选项（`azd config`）、项目结构（`azure.yaml`）和每个环境的值（`azd env`）。标志只会覆盖其实际支持的设置；任意环境变量不会通用地覆盖 `azure.yaml` 或 Bicep。
 
 ---
 
 ## 🔐 安全最佳实践
 
 ```bash
-# 使用托管身份（推荐）
-azd env set AZURE_USE_MANAGED_IDENTITY true
+# Runtime managed identity must be enabled in infrastructure and granted RBAC.
+# To authenticate azd itself on an Azure host with an assigned identity:
+# azd auth login --managed-identity
 
-# 检查 AZD 认证状态
-azd auth status
+# Check AZD authentication status
+azd auth login --check-status
 
-# 可选：如果计划运行 az 命令，验证 Azure CLI 上下文
+# Optional: verify Azure CLI context if you plan to run az commands
 az account show
 
-# 如有需要，重新认证
+# Re-authenticate if needed
 azd auth login
 
-# 可选：刷新 Azure CLI 的 az 命令认证
+# Optional: refresh Azure CLI authentication for az commands
 az login
 ```
 
@@ -86,15 +86,15 @@ az login
 
 | 方向 | 章节 |
 |-----------|---------|
-| <strong>上一章</strong> | [第2章：AI开发](../chapter-02-ai-development/README.md) |
-| <strong>下一章</strong> | [第4章：基础设施](../chapter-04-infrastructure/README.md) |
+| <strong>上一章</strong> | [第 2 章：AI 开发](../chapter-02-ai-development/README.md) |
+| <strong>下一章</strong> | [第 4 章：基础设施](../chapter-04-infrastructure/README.md) |
 
 ---
 
 ## 📖 相关资源
 
 - [部署前检查](../chapter-06-pre-deployment/README.md)
-- [故障排查](../chapter-07-troubleshooting/common-issues.md)
+- [故障排除](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

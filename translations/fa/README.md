@@ -1,24 +1,24 @@
-# AZD برای مبتدی‌ها: یک مسیر یادگیری ساختاریافته
+# AZD برای مبتدیان: مسیر یادگیری ساختاریافته
 
-![AZD-for-beginners](../../translated_images/fa/azdbeginners.5527441dd9f74068.webp) 
+![AZD برای مبتدیان](../../translated_images/fa/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/azd-for-beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/azd-for-beginners/stargazers/)
+[![ناظران GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![انشعاب‌های GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![ستاره‌های GitHub](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
-[![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![دیسکورد Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
+[![دیسکورد Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
 ### ترجمه‌های خودکار (همیشه به‌روز)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](./README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[عربی](../ar/README.md) | [بنگالی](../bn/README.md) | [بلغاری](../bg/README.md) | [برمه‌ای (میانمار)](../my/README.md) | [چینی (ساده‌شده)](../zh-CN/README.md) | [چینی (سنتی، هنگ‌کنگ)](../zh-HK/README.md) | [چینی (سنتی، ماکائو)](../zh-MO/README.md) | [چینی (سنتی، تایوان)](../zh-TW/README.md) | [کرواتی](../hr/README.md) | [چکی](../cs/README.md) | [دانمارکی](../da/README.md) | [هلندی](../nl/README.md) | [استونیایی](../et/README.md) | [فنلاندی](../fi/README.md) | [فرانسوی](../fr/README.md) | [آلمانی](../de/README.md) | [یونانی](../el/README.md) | [عبری](../he/README.md) | [هندی](../hi/README.md) | [مجاری](../hu/README.md) | [اندونزیایی](../id/README.md) | [ایتالیایی](../it/README.md) | [ژاپنی](../ja/README.md) | [کانادایی](../kn/README.md) | [خمری](../km/README.md) | [کره‌ای](../ko/README.md) | [لیتوانیایی](../lt/README.md) | [مالایی](../ms/README.md) | [مالایالامی](../ml/README.md) | [مراتی](../mr/README.md) | [نپالی](../ne/README.md) | [پیجین نیجریه‌ای](../pcm/README.md) | [نروژی](../no/README.md) | [فارسی (فارسی)](./README.md) | [لهستانی](../pl/README.md) | [پرتغالی (برزیل)](../pt-BR/README.md) | [پرتغالی (پرتغال)](../pt-PT/README.md) | [پنجابی (گورموکی)](../pa/README.md) | [رومانیایی](../ro/README.md) | [روسی](../ru/README.md) | [صربی (سیریلیک)](../sr/README.md) | [اسلواکی](../sk/README.md) | [اسلوونیایی](../sl/README.md) | [اسپانیایی](../es/README.md) | [سواحیلی](../sw/README.md) | [سوئدی](../sv/README.md) | [تاگالوگ (فیلیپینی)](../tl/README.md) | [تامیلی](../ta/README.md) | [تلوگو](../te/README.md) | [تایلندی](../th/README.md) | [ترکی](../tr/README.md) | [اوکراینی](../uk/README.md) | [اردو](../ur/README.md) | [ویتنامی](../vi/README.md)
 
-> **ترجیح می‌دهید به صورت محلی کلون کنید؟**
+> **ترجیح می‌دهید به‌صورت محلی کلون کنید؟?**
 >
-> این مخزن شامل بیش از ۵۰ ترجمه زبان است که به طور قابل توجهی حجم دانلود را افزایش می‌دهد. برای کلون کردن بدون ترجمه‌ها، از sparse checkout استفاده کنید:
+> این مخزن شامل ترجمه‌هایی به بیش از ۵۰ زبان است که حجم دانلود را به‌طور چشمگیری افزایش می‌دهد. برای کلون‌کردن بدون ترجمه‌ها، از checkout تنک استفاده کنید:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -27,92 +27,92 @@
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
 >
-> **CMD (ویندوز):**
+> **CMD (Windows):**
 > ```cmd
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> این به شما همه چیز لازم برای تکمیل دوره را با دانلودی بسیار سریع‌تر می‌دهد.
+> با این روش هرآنچه برای گذراندن دوره نیاز دارید دریافت می‌کنید و دانلودتان بسیار سریع‌تر خواهد بود.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 چه چیز جدیدی در azd امروز است
+## 🆕 تازه‌های azd امروز
 
-> 📌 این دوره با **`azd 1.27.1`** (جولای ۲۰۲۶) اعتبارسنجی شده است. نسخه خود را با `azd version` بررسی کنید، و با `azd upgrade` آخرین نسخه را بگیرید.
+> 📌 **به‌روزرسانی عرضه عمومی Foundry (2026-11-09):** بستهٔ **`microsoft.foundry` ۱.۰ اکنون به‌صورت عمومی در دسترس است**, که در [۵ نوامبر ۲۰۲۶](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). از **`azd >= 1.37.0`** استفاده کنید و آن را با `azd ext install microsoft.foundry`نصب کنید. برای راه‌اندازی، آزمایش محلی و استقرار، [راهنمای گام‌به‌گام عامل میزبانی‌شده](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) را دنبال کنید. این به‌روزرسانی بر اساس راهنمای منتشرشده است، نه استقرار زنده در Azure؛ عرضه عمومی بسته به این معنا نیست که همهٔ ویژگی‌های اختیاری، افزونه‌ها یا SDKها نیز به‌صورت عمومی در دسترس‌اند.
 
-Azure Developer CLI فراتر از برنامه‌های وب سنتی و APIها رشد کرده است. امروز، azd ابزار واحد برای استقرار **هر** برنامه‌ای در آزور است — از جمله برنامه‌های هوش مصنوعی و عوامل هوشمند.
+Azure Developer CLI از انواع برنامه‌ها، ازجمله برنامه‌های وب، APIها و عامل‌های هوش مصنوعی، از طریق میزبان‌ها، قالب‌ها و افزونه‌های پشتیبانی‌شده پشتیبانی می‌کند.
 
-این یعنی برای شما:
+این موضوع برای شما چه معنایی دارد:
 
-- **عوامل هوش مصنوعی اکنون بارهای کاری اصلی azd هستند.** می‌توانید پروژه‌های عامل هوش مصنوعی را با همان روند `azd init` → `azd up` که قبلاً می‌شناسید، مقداردهی اولیه، مستقر و مدیریت کنید.
-- **چرخه عمر کامل عامل از طریق CLI.** افزونه `azure.ai.agents` اکنون کل مسیر را پوشش می‌دهد — `azd ai agent init` برای اسکافلد، `azd ai agent invoke` برای تست (با خروجی زمان پاسخ)، `azd ai agent eval generate` و `azd ai agent optimize` برای سنجش و بهبود کیفیت، و `azd ai agent delete` برای پاکسازی.
-- **بلاک‌های ساختمانی بیشتر برای هوش مصنوعی.** افزونه‌های پیش‌نمایش جدید — `azure.ai.skills` و `azure.ai.connections` — به شما اجازه می‌دهند که مهارت‌های قابل استفاده مجدد عامل و اتصالات Foundry را مستقیماً با azd مدیریت کنید.
-- **ادغام Microsoft Foundry** مستقیماً استقرار مدل، میزبانی عامل و پیکربندی سرویس هوش مصنوعی را به اکوسیستم قالب azd می‌آورد.
-- **اصول روزمره صاف‌تر.** نسخه‌های اخیر `azd init` را ایزومورفیک (ایمن برای اجرای مجدد) کرده‌اند، `azd auth login` را طوری ساخته‌اند که به صورت خودکار توکن‌های قدیمی را پاک کند، و یک راه‌اندازی دوستانه اولیه `azd tool` اضافه کرده‌اند.
-- **روند اصلی تغییر نکرده است.** چه یک برنامه todo، یک میکروسرویس، یا یک راه حل هوش مصنوعی چندعاملی مستقر کنید، دستورات همانند گذشته است.
+- **بسته‌ای با عرضه عمومی برای توسعه با Foundry.** `microsoft.foundry` هفت افزونهٔ اصلی، ازجمله agents، projects و Agent Inspector را نصب می‌کند. کد عامل و تنظیمات استقرار در `azure.yaml`.
+- **ابتدا به‌صورت محلی آزمایش کنید، سپس کدتان را مستقر کنید.** از `azd ai agent init --deploy-mode code`, `azd provision`و `azd ai agent run` برای بررسی درخواست‌ها و پاسخ‌های محلی استفاده کنید. سپس از `azd deploy` برای ساخت از راه دور در Foundry استفاده کنید؛ بدون نیاز به ساخت محلی کانتینر.
+- **کیفیت را جداگانه بسنجید.** نصب کنید **`azure.ai.evaluations`** برای `azd ai eval generate`, `init`و `run start`؛ این مورد در بسته گنجانده نشده است. مجموعه‌داده‌ها و معیارهای ارزیابیِ بازبینی‌شده را همراه کدتان نگه دارید. برای پروژه‌های قدیمی‌تر، از [راهنمای مهاجرت ارزیابی و بهینه‌سازی](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **استفادهٔ دوباره از پیکربندی در CI/و CD.** پس از موفقیت‌آمیز بودن `azd up`، یک خط لوله را با `azd pipeline config`پیکربندی کنید. بسته را روی runner نصب کنید و تنظیمات احراز هویت و محیطِ تولیدشده را نگه دارید.
+- **کارهای روزمرهٔ پایه روان‌تر شده‌اند.** نسخه‌های اخیر `azd init` را idempotent کردند (تا اجرای دوباره ایمن باشد)، `azd auth login` توکن‌های منقضی‌شده را به‌طور خودکار پاک می‌کند و یک پیام دوستانه برای `azd tool` راه‌اندازی نخستین‌بار اضافه کرده‌اند.
+- **جریان کاری اصلی تغییر نکرده است.** چه برنامهٔ todo، چه یک ریزخدمت یا راهکار هوش مصنوعی چندعاملی را مستقر کنید، فرمان‌ها یکسان‌اند.
 
-> **نکته برای کاربران Aspire:** مایکروسافت اکنون محصول را ساده "Aspire" (قبلاً ".NET Aspire") می‌نامد. پشتیبانی azd از Aspire تغییر نکرده است — فقط نام به‌روز شده است.
+> **نکته‌ای برای کاربران Aspire:** مایکروسافت اکنون از نام سادهٔ **Aspire** (که پیش‌تر «.NET Aspire» نام داشت)برای این محصول استفاده می‌کند. پشتیبانی azd از Aspire بدون تغییر است؛ فقط نام به‌روزرسانی شده است.
 
-اگر قبلاً از azd استفاده کرده باشید، پشتیبانی AI گسترشی طبیعی است — نه ابزار جدا یا مسیر پیشرفته. اگر تازه شروع می‌کنید، یک روند کاری یاد می‌گیرید که برای همه چیز کار می‌کند.
+اگر قبلاً از azd استفاده کرده‌اید، پشتیبانی از هوش مصنوعی گسترشی طبیعی است، نه ابزاری جداگانه یا مسیری پیشرفته. اگر تازه شروع کرده‌اید، یک جریان کاری یاد می‌گیرید که برای همه‌چیز کاربرد دارد.
 
 ---
 
-## 🚀 Azure Developer CLI (azd) چیست؟
+## 🚀 Azure Developer CLI چیست (azd)?
 
-**Azure Developer CLI (azd)** ابزاری خط فرمان دوستانه برای توسعه‌دهندگان است که ساده می‌کند استقرار برنامه‌ها در آزور را. به جای ایجاد دستی و اتصال ده‌ها منبع آزور، می‌توانید کل برنامه‌ها را با یک دستور مستقر کنید.
+**Azure Developer CLI (azd)** ابزاری خط فرمان و مناسب توسعه‌دهندگان است که استقرار برنامه‌ها در Azure را ساده می‌کند. به‌جای ایجاد و متصل‌کردن دستی ده‌ها منبع Azure، می‌توانید کل برنامه‌ها را با یک فرمان مستقر کنید.
 
 ### جادوی `azd up`
 
 ```bash
-# این دستور تنها همه کارها را انجام می‌دهد:
-# ✅ همه منابع آزور را ایجاد می‌کند
-# ✅ شبکه و امنیت را پیکربندی می‌کند
-# ✅ کد برنامه شما را می‌سازد
-# ✅ در آزور مستقر می‌کند
-# ✅ یک آدرس URL کاری به شما می‌دهد
+# This single command does everything:
+# ✅ Creates all Azure resources  
+# ✅ Configures networking and security
+# ✅ Builds your application code
+# ✅ Deploys to Azure
+# ✅ Gives you a working URL
 azd up
 ```
 
-**همین است!** کلیک در پورتال آزور لازم نیست، قالب‌های پیچیده ARM نیازی به یادگیری ندارند، پیکربندی دستی لازم نیست — فقط برنامه‌های کار کرده روی آزور.
+قالب، برنامه و پیکربندی زیرساخت را فراهم می‌کند. استقرار موفق همچنان به سرویس‌های پشتیبانی‌شده،/مدل‌ها، سهمیه و مجوزهای کافی، ورودی‌های درست و بررسی برنامهٔ مستقرشده نیاز دارد. `azd up` به‌طور خودکار تضمین نمی‌کند که یک قالب امن، سازگار با مقررات یا آمادهٔ تولید باشد.
 
 ---
 
-## ❓ تفاوت Azure Developer CLI با Azure CLI چیست؟
+## ❓ تفاوت Azure Developer CLI و Azure CLI چیست؟
 
-این رایج‌ترین سوالی است که مبتدیان می‌پرسند. پاسخ ساده این است:
+این رایج‌ترین پرسشی است که مبتدیان می‌پرسند. پاسخ ساده این است:
 
 | ویژگی | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **هدف** | مدیریت منابع منفرد آزور | استقرار برنامه‌های کامل |
-| **ذهنیت** | تمرکز بر زیرساخت | تمرکز بر برنامه |
+| **کاربرد** | مدیریت منابع جداگانهٔ Azure | استقرار برنامه‌های کامل |
+| **رویکرد** | متمرکز بر زیرساخت | متمرکز بر برنامه |
 | **مثال** | `az webapp create --name myapp...` | `azd up` |
-| **شیب یادگیری** | باید خدمات آزور را بلد باشید | فقط برنامه خود را بشناسید |
-| **مناسب برای** | DevOps، زیرساخت | توسعه‌دهندگان، نمونه‌سازی سریع |
+| **منحنی یادگیری** | باید با سرویس‌های Azure آشنا باشید | فقط باید برنامه‌تان را بشناسید |
+| **مناسب برای** | DevOps، زیرساخت | توسعه‌دهندگان، نمونه‌سازی اولیه |
 
-### تشبیه ساده
+### یک تشبیه ساده
 
-- **Azure CLI** مثل داشتن همه ابزارهای ساخت خانه است—چکش‌ها، اره‌ها، میخ‌ها. می‌توانید هر چیزی بسازید، اما باید ساخت‌وساز را بلد باشید.
-- **Azure Developer CLI** مثل استخدام یک پیمانکار است—شما آنچه می‌خواهید را توصیف می‌کنید و آن‌ها ساخت را انجام می‌دهند.
+- **Azure CLI** مثل داشتن همهٔ ابزارهای ساخت خانه است: چکش، اره و میخ. می‌توانید هر چیزی بسازید، اما باید ساخت‌وساز را بلد باشید.
+- **Azure Developer CLI** مثل استخدام پیمانکار است: توضیح می‌دهید چه می‌خواهید و او کار ساخت را انجام می‌دهد.
 
-### کی از هرکدام استفاده کنیم
+### چه زمانی از هرکدام استفاده کنیم
 
 | سناریو | از این استفاده کنید |
 |----------|----------|
-| "می‌خواهم وب اپم را سریع مستقر کنم" | `azd up` |
-| "فقط نیاز به ساخت یک حساب ذخیره‌سازی دارم" | `az storage account create` |
-| "دارم یک برنامه هوش مصنوعی کامل می‌سازم" | `azd init --template azure-search-openai-demo` |
-| "نیاز دارم یک منبع خاص آزور را اشکال‌زدایی کنم" | `az resource show` |
-| "می‌خواهم استقرار آماده تولید در چند دقیقه داشته باشم" | `azd up --environment production` |
+| «می‌خواهم برنامهٔ وبم را سریع مستقر کنم» | `azd up` |
+| «فقط باید یک حساب ذخیره‌سازی بسازم» | `az storage account create` |
+| «دارم یک برنامهٔ کامل هوش مصنوعی می‌سازم» | `azd init --template azure-search-openai-demo` |
+| «باید یک منبع مشخص Azure را اشکال‌زدایی کنم» | `az resource show` |
+| «می‌خواهم در محیط تولیدیِ پیکربندی‌شده‌ام مستقر کنم» | پیش از استقرار، پیکربندی، دسترسی، هزینه و موانع عملیاتی را بررسی کنید `azd up --environment production` |
 
-### آن‌ها با هم کار می‌کنند!
+### آن‌ها در کنار هم کار می‌کنند!!
 
-AZD از Azure CLI در پس‌زمینه استفاده می‌کند. شما می‌توانید هر دو را استفاده کنید:
+AZD و Azure CLI احراز هویت و پیکربندی جداگانه‌ای دارند. برای AZD از `azd auth login` و `az login` وقتی یک hook یا فرمان تشخیصی صراحتاً به Azure CLI نیاز دارد، از آن استفاده کنید. می‌توانید از هر دو استفاده کنید:
 ```bash
-# برنامه خود را با AZD مستقر کنید
+# Deploy your app with AZD
 azd up
 
-# سپس منابع خاص را با Azure CLI بهینه‌سازی کنید
+# Then fine-tune specific resources with Azure CLI
 az webapp config set --name myapp --always-on true
 ```
 
@@ -120,48 +120,50 @@ az webapp config set --name myapp --always-on true
 
 ## 🌟 قالب‌ها را در Awesome AZD پیدا کنید
 
-از صفر شروع نکنید! **Awesome AZD** مجموعه‌ای از قالب‌های آماده برای استقرار است:
+از صفر شروع نکنید! **Awesome AZD** مجموعهٔ جامعه از قالب‌های آمادهٔ استقرار است:
 
-| منبع | توضیح |
+| منبع | توضیحات |
 |----------|-------------|
-| 🔗 [**گالری Awesome AZD**](https://azure.github.io/awesome-azd/) | مرور بیش از ۲۰۰ قالب با یک کلیک استقرار |
-| 🔗 [**ارسال قالب**](https://github.com/Azure/awesome-azd/issues) | قالب خود را به جامعه اضافه کنید |
-| 🔗 [**مخزن GitHub**](https://github.com/Azure/awesome-azd) | ستاره بدهید و منبع را بررسی کنید |
+| 🔗 [**گالری Awesome AZD**](https://azure.github.io/awesome-azd/) | بیش از ۲۰۰ قالب را با امکان استقرار تنها با یک کلیک مرور کنید |
+| 🔗 [**ارسال یک قالب**](https://github.com/Azure/awesome-azd/issues) | قالب خود را با جامعه به اشتراک بگذارید |
+| 🔗 [**مخزن GitHub**](https://github.com/Azure/awesome-azd) | به پروژه ستاره بدهید و کد منبع را بررسی کنید |
 
-### قالب‌های محبوب هوش مصنوعی از Awesome AZD
+### قالب‌های محبوب هوش مصنوعی در Awesome AZD
+
+هر قالب را در پوشه‌ای خالی و جداگانه انتخاب کنید؛ فرمان‌های زیر جایگزین یکدیگرند. آرگومان انتهایی `.` آن پوشه را مقداردهی اولیه می‌کند.
 
 ```bash
-# گفتگوی RAG با مدل‌های Microsoft Foundry + جستجوی هوش مصنوعی
-azd init --template azure-search-openai-demo
+# RAG Chat with Microsoft Foundry Models + AI Search
+azd init --template azure-search-openai-demo .
 
-# برنامه چت سریع هوش مصنوعی
-azd init --template openai-chat-app-quickstart
+# Quick AI Chat Application
+azd init --template openai-chat-app-quickstart .
 
-# عامل‌های هوش مصنوعی با عامل‌های Foundry
-azd init --template get-started-with-ai-agents
+# AI Agents with Foundry Agents
+azd init --template get-started-with-ai-agents .
 ```
 
 ---
 
-## 🎯 شروع در ۳ مرحله
+## 🎯 شروع کار در ۳ گام
 
-قبل از شروع، مطمئن شوید ماشین شما برای قالبی که می‌خواهید مستقر کنید آماده است:
+پیش از شروع، مطمئن شوید رایانه‌تان برای قالبی که می‌خواهید مستقر کنید آماده است:
 
-**ویندوز:**
+**Windows:**
 ```powershell
 .\validate-setup.ps1
 ```
 
-**macOS / لینوکس:**
+**macOS / Linux:**
 ```bash
 bash ./validate-setup.sh
 ```
 
-اگر هر بررسی موردنیاز رد شد، ابتدا آن را رفع کنید و سپس با شروع سریع ادامه دهید.
+اگر هرکدام از بررسی‌های لازم ناموفق بود، ابتدا آن را برطرف کنید و سپس راه‌اندازی سریع را ادامه دهید.
 
-### مرحله ۱: نصب AZD (۲ دقیقه)
+### گام ۱: نصب AZD (۲ دقیقه)
 
-**ویندوز:**
+**Windows:**
 ```powershell
 winget install microsoft.azd
 ```
@@ -171,444 +173,441 @@ winget install microsoft.azd
 brew tap azure/azd && brew install azd
 ```
 
-**لینوکس:**
+**Linux:**
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### مرحله ۲: احراز هویت برای AZD
+### گام ۲: احراز هویت برای AZD
 
 ```bash
-# اختیاری اگر قصد دارید دستورات Azure CLI را مستقیماً در این دوره استفاده کنید
+# Optional if you plan to use Azure CLI commands directly in this course
 az login
 
-# لازم برای گردش‌های کاری AZD
+# Required for AZD workflows
 azd auth login
 ```
 
-اگر مطمئن نیستید کدام را نیاز دارید، روند کامل راه‌اندازی را در [نصب و راه‌اندازی](docs/chapter-01-foundation/installation.md#authentication-setup) دنبال کنید.
+اگر مطمئن نیستید به کدام‌یک نیاز دارید، جریان کامل راه‌اندازی را در [نصب و راه‌اندازی](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### مرحله ۳: اولین برنامه خود را مستقر کنید
+### گام ۳: استقرار نخستین برنامه
 
 ```bash
-# مقداردهی اولیه از یک قالب
-azd init --template todo-nodejs-mongo
+# Initialize from a template
+azd init --template todo-nodejs-mongo .
 
-# استقرار در آزور (همه چیز را ایجاد می‌کند!)
+# Deploy to Azure (creates everything!)
 azd up
 ```
 
-**🎉 تمام شد!** برنامه شما اکنون روی آزور زنده است.
+**🎉 همین بود!** برنامه‌تان اکنون در Azure فعال است.
 
-### پاکسازی (فراموش نکنید!)
+### پاک‌سازی (فراموش نکنید!)
 
 ```bash
-# حذف تمام منابع پس از اتمام آزمایش
+# Remove all resources when done experimenting
 azd down --force --purge
 ```
 
 ---
 
-## 📚 چگونه از این دوره استفاده کنیم
+## 📚 نحوهٔ استفاده از این دوره
 
-این دوره برای **یادگیری مرحله‌ای** طراحی شده است - از جایی که راحت‌اید شروع کنید و به تدریج بالا بیایید:
+این دوره برای **یادگیری تدریجی** طراحی شده است؛ از جایی شروع کنید که برایتان راحت است و کم‌کم پیش بروید:
 
-| تجربه شما | از اینجا شروع کنید |
+| تجربهٔ شما | از اینجا شروع کنید |
 |-----------------|------------|
-| **کاملاً تازه‌کار در آزور** | [فصل ۱: پایه‌ها](#-chapter-1-foundation--quick-start) |
-| **آژور را می‌شناسید، azd تازه‌کارید** | [فصل ۱: پایه‌ها](#-chapter-1-foundation--quick-start) |
-| **می‌خواهید برنامه‌های هوش مصنوعی مستقر کنید** | [فصل ۲: توسعه AI-اول](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **می‌خواهید تمرین عملی کنید** | [🎓 کارگاه تعاملی](workshop/README.md) - آزمایشگاه راهنمای ۳-۴ ساعته |
-| **نیاز به الگوهای تولید دارید** | [فصل ۸: تولید و سازمانی](#-chapter-8-production--enterprise-patterns) |
+| **تازه‌کار Azure هستم** | [فصل ۱: مبانی](#-chapter-1-foundation--quick-start) |
+| **با Azure آشنا هستم، اما با AZD نه** | [فصل ۱: مبانی](#-chapter-1-foundation--quick-start) |
+| **می‌خواهم برنامه‌های هوش مصنوعی مستقر کنم** | [فصل ۲: توسعه با محوریت هوش مصنوعی](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **تمرین عملی می‌خواهم** | [🎓 کارگاه تعاملی](workshop/README.md) — آزمایشگاه هدایت‌شدهٔ ۳ تا ۴ ساعته |
+| **به الگوهای مناسب محیط تولید نیاز دارم** | [فصل ۸: تولید و سازمانی](#-chapter-8-production--enterprise-patterns) |
 
 ### راه‌اندازی سریع
 
-1. **مخزن را فورک کنید**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **کلون کنید**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **کمک بگیرید**: [جامعه Discord آزور](https://discord.com/invite/ByRwuEEgH4)
+1. **از این مخزن یک fork بسازید**: [![انشعاب‌های GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **آن را کلون کنید**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **دریافت راهنمایی**: [انجمن Azure در دیسکورد](https://discord.com/invite/ByRwuEEgH4)
 
-> **ترجیح می‌دهید به صورت محلی کلون کنید؟**
+> **ترجیح می‌دهید به‌صورت محلی کلون کنید؟?**
 
-> این مخزن شامل بیش از ۵۰ ترجمه زبان است که به طور قابل توجهی حجم دانلود را افزایش می‌دهد. برای کلون کردن بدون ترجمه‌ها، از sparse checkout استفاده کنید:
+> این مخزن شامل بیش از ۵۰ ترجمهٔ زبانی است که حجم دانلود را به‌طور چشمگیری افزایش می‌دهد. برای کلون‌کردن بدون ترجمه‌ها، از sparse checkout استفاده کنید:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> این به شما همه چیز لازم برای تکمیل دوره را با دانلودی بسیار سریع‌تر می‌دهد.
+> این کار همه‌چیزی را که برای گذراندن دوره نیاز دارید، با دانلودی بسیار سریع‌تر در اختیارتان می‌گذارد.
 
 
-## مرور کلی دوره
+## مروری بر دوره
 
-آژور دِولوپر CLI (azd) را از طریق فصل‌های ساختاریافته‌ای که برای یادگیری مرحله‌ای طراحی شده‌اند، یاد بگیرید. **تمرکز ویژه بر استقرار برنامه‌های هوش مصنوعی با ادغام Microsoft Foundry.**
+با فصل‌های ساختاریافته‌ای که برای یادگیری تدریجی طراحی شده‌اند، بر Azure Developer CLI (azd) مسلط شوید. **تمرکز ویژه بر استقرار برنامه‌های هوش مصنوعی با یکپارچه‌سازی Microsoft Foundry است.**
 
+### چرا این دوره برای توسعه‌دهندگان امروزی ضروری است
 
-### چرا این دوره برای توسعه‌دهندگان مدرن ضروری است  
+توسعه‌دهندگانی که بارهای کاری هوش مصنوعی را مستقر می‌کنند، معمولاً به راهنمایی دربارهٔ موارد زیر نیاز دارند:
+- معماری‌های پیچیدهٔ هوش مصنوعی با چندین سرویس
+- بهترین روش‌های استقرار هوش مصنوعی در محیط عملیاتی  
+- یکپارچه‌سازی و پیکربندی سرویس‌های هوش مصنوعی Azure
+- بهینه‌سازی هزینه برای بارهای کاری هوش مصنوعی
+- عیب‌یابی مشکلات استقرار ویژهٔ هوش مصنوعی
 
-بر اساس دیدگاه‌های جامعه Discord مایکروسافت فاندری، **۴۵٪ توسعه‌دهندگان می‌خواهند از AZD برای بارهای کاری هوش مصنوعی استفاده کنند** اما با چالش‌های زیر مواجه هستند:  
-- معماری‌های پیچیده چندسرویسی هوش مصنوعی  
-- بهترین شیوه‌های استقرار هوش مصنوعی در محیط تولید  
-- یکپارچه‌سازی و پیکربندی سرویس‌های هوش مصنوعی Azure  
-- بهینه‌سازی هزینه برای بارهای کاری هوش مصنوعی  
-- عیب‌یابی مسائل خاص استقرار هوش مصنوعی  
+### اهداف یادگیری
 
-### اهداف یادگیری  
+با گذراندن این دورهٔ ساختاریافته، شما:
+- **بر مبانی AZD مسلط می‌شوید**: مفاهیم اصلی، نصب و پیکربندی
+- **برنامه‌های هوش مصنوعی را مستقر می‌کنید**: از AZD همراه با سرویس‌های Microsoft Foundry استفاده می‌کنید
+- **زیرساخت به‌عنوان کد را پیاده‌سازی می‌کنید**: منابع Azure را با قالب‌های Bicep مدیریت می‌کنید
+- **استقرارها را عیب‌یابی می‌کنید**: مشکلات رایج را برطرف و اشکال‌زدایی می‌کنید
+- **برای محیط عملیاتی بهینه‌سازی می‌کنید**: امنیت، مقیاس‌پذیری، پایش و مدیریت هزینه
+- **راهکارهای چندعاملی می‌سازید**: معماری‌های پیچیدهٔ هوش مصنوعی را مستقر می‌کنید
 
-با سپری کردن این دوره ساختاریافته، شما:  
-- **اصول AZD را مسلط می‌شوید**: مفاهیم اصلی، نصب و پیکربندی  
-- **برنامه‌های هوش مصنوعی را مستقر می‌کنید**: استفاده از AZD با خدمات مایکروسافت فاندری  
-- **زیرساخت را به عنوان کد پیاده‌سازی می‌کنید**: مدیریت منابع Azure با قالب‌های Bicep  
-- **عیب‌یابی استقرارها**: حل مشکلات رایج و رفع خطاها  
-- **برای محیط تولید بهینه‌سازی می‌کنید**: امنیت، مقیاس‌پذیری، پایش و مدیریت هزینه  
-- **راهکارهای چندعامل را می‌سازید**: استقرار معماری‌های پیچیده هوش مصنوعی  
+## پیش از شروع: حساب‌ها، دسترسی و پیش‌نیازها
 
-## پیش از شروع: حساب‌ها، دسترسی‌ها و فرضیات  
+پیش از شروع فصل ۱، مطمئن شوید موارد زیر را آماده کرده‌اید. مراحل نصب که در ادامهٔ این راهنما آمده‌اند، بر این فرض استوارند که این پیش‌نیازهای اولیه از قبل فراهم شده‌اند.
 
-پیش از شروع فصل ۱، مطمئن شوید موارد زیر را دارید. مراحل نصب بعدی این راهنما فرض می‌کند این موارد پایه قبلاً آماده شده‌اند.  
+- **اشتراک Azure**: می‌توانید برای شروع از اشتراک موجود محل کار یا حساب شخصی خود استفاده کنید، یا یک [دورهٔ آزمایشی رایگان](https://aka.ms/azurefreetrial) ایجاد کنید.
+- **مجوز ایجاد منابع Azure**: برای بیشتر تمرین‌ها، باید دست‌کم دسترسی **Contributor** به اشتراک یا گروه منابع هدف داشته باشید. در برخی فصل‌ها ممکن است فرض بر این باشد که می‌توانید گروه‌های منابع، هویت‌های مدیریت‌شده و تخصیص‌های RBAC ایجاد کنید.
+- [**حساب GitHub**](https://github.com): این حساب برای ایجاد فورک از مخزن، پیگیری تغییرات خودتان و استفاده از GitHub Codespaces در کارگاه مفید است.
+- **پیش‌نیازهای اجرای قالب‌ها**: برخی قالب‌ها به ابزارهای محلی مانند Node.js، Python، Java یا Docker نیاز دارند. پیش از شروع، اعتبارسنج راه‌اندازی را اجرا کنید تا ابزارهای غایب را زودتر شناسایی کنید.
+- **آشنایی اولیه با ترمینال**: لازم نیست متخصص باشید، اما باید با اجرای دستورهایی مانند `git clone`، `azd auth login` و `azd up` راحت باشید.
 
-- **یک اشتراک Azure**: می‌توانید از اشتراک موجود کار یا حساب خود استفاده کنید یا یک [آزمایش رایگان](https://aka.ms/azurefreetrial) ایجاد کنید.  
-- **اجازه ایجاد منابع Azure**: برای اکثر تمرین‌ها، باید حداقل دسترسی **Contributor** روی اشتراک یا گروه منبع هدف داشته باشید. برخی فصل‌ها ممکن است فرض کنند می‌توانید گروه منبع، هویت‌های مدیریت‌شده و انتساب‌های RBAC ایجاد کنید.  
-- [**یک حساب GitHub**](https://github.com): برای فورک کردن مخزن، ردیابی تغییرات شخصی و استفاده از GitHub Codespaces برای کارگاه مفید است.  
-- **پیش‌نیازهای اجرای قالب‌ها**: بعضی قالب‌ها نیاز به ابزارهای محلی مثل Node.js، Python، Java یا Docker دارند. پیش از شروع اعتبارسنج راه‌اندازی را اجرا کنید تا ابزارهای ناقص را زود متوجه شوید.  
-- **آشنایی پایه با ترمینال**: لازم نیست حرفه‌ای باشید اما باید راحت باشید که دستوراتی مانند `git clone`، `azd auth login` و `azd up` را اجرا کنید.  
+> **در اشتراک سازمانی کار می‌کنید؟**
+> اگر محیط Azure شما را یک مدیر اداره می‌کند، از قبل مطمئن شوید که می‌توانید منابع را در اشتراک یا گروه منابعی که قصد استفاده از آن را دارید مستقر کنید. در غیر این صورت، پیش از شروع، درخواست یک اشتراک آزمایشی یا دسترسی Contributor بدهید.
 
-> **در یک اشتراک سازمانی کار می‌کنید؟**  
-> اگر محیط Azure شما توسط مدیر کنترل می‌شود، پیشاپیش اطمینان حاصل کنید می‌توانید منابع را در اشتراک یا گروه منبعی که قصد استفاده دارید مستقر کنید. در غیر این صورت، پیش از شروع درخواست اشتراک فضای تمرینی یا دسترسی Contributor بدهید.  
+> **تازه با Azure آشنا شده‌اید؟**
+> برای اینکه بتوانید تمرین‌ها را از ابتدا تا انتها و بدون انتظار برای تأییدهای سطح مستأجر انجام دهید، با دورهٔ آزمایشی Azure یا اشتراک پرداخت به‌ازای‌مصرف خودتان در https://aka.ms/azurefreetrial شروع کنید.
 
-> **با Azure تازه‌کار هستید؟**  
-> با آزمایش رایگان Azure خود یا اشتراک پرداخت بر اساس مصرف در https://aka.ms/azurefreetrial شروع کنید تا تمرین‌ها را از ابتدا تا انتها بدون انتظار تایید روی سطوح سازمانی انجام دهید.  
+## 🗺️ نقشهٔ دوره: پیمایش سریع بر اساس فصل
 
-## 🗺️ نقشه دوره: ناوبری سریع بر اساس فصل  
+هر فصل یک README اختصاصی دارد که شامل اهداف یادگیری، راه‌اندازی سریع و تمرین‌هاست:
 
-هر فصل دارای README اختصاصی با اهداف یادگیری، شروع سریع و تمرین‌ها است:  
+| فصل | موضوع | درس‌ها | مدت‌زمان | پیچیدگی |
+|---------|-------|---------|----------|------------|
+| **[فصل ۱: مبانی](docs/chapter-01-foundation/README.md)** | شروع کار | [مبانی AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [نصب](docs/chapter-01-foundation/installation.md) &#124; [اولین پروژه](docs/chapter-01-foundation/first-project.md) | 30-45 دقیقه | ⭐ |
+| **[فصل ۲: توسعهٔ هوش مصنوعی](docs/chapter-02-ai-development/README.md)** | برنامه‌های مبتنی بر هوش مصنوعی | [یکپارچه‌سازی Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [عامل‌های هوش مصنوعی](docs/chapter-02-ai-development/agents.md) &#124; [استقرار مدل](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [کارگاه](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ساعت | ⭐⭐ |
+| **[فصل ۳: پیکربندی](docs/chapter-03-configuration/README.md)** | احراز هویت و امنیت | [پیکربندی](docs/chapter-03-configuration/configuration.md) &#124; [احراز هویت و امنیت](docs/chapter-03-configuration/authsecurity.md) | 45-60 دقیقه | ⭐⭐ |
+| **[فصل ۴: زیرساخت](docs/chapter-04-infrastructure/README.md)** | IaC و استقرار | [راهنمای استقرار](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [تأمین منابع](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ساعت | ⭐⭐⭐ |
+| **[فصل ۵: چندعاملی](docs/chapter-05-multi-agent/README.md)** | راهکارهای عامل هوش مصنوعی | [سناریوی خرده‌فروشی](examples/retail-scenario.md) &#124; [الگوهای هماهنگی](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ساعت | ⭐⭐⭐⭐ |
+| **[فصل ۶: پیش از استقرار](docs/chapter-06-pre-deployment/README.md)** | برنامه‌ریزی و اعتبارسنجی | [بررسی‌های پیش از اجرا](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [برنامه‌ریزی ظرفیت](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [انتخاب SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ساعت | ⭐⭐ |
+| **[فصل ۷: عیب‌یابی](docs/chapter-07-troubleshooting/README.md)** | اشکال‌زدایی و رفع مشکل | [مشکلات رایج](docs/chapter-07-troubleshooting/common-issues.md) &#124; [اشکال‌زدایی](docs/chapter-07-troubleshooting/debugging.md) &#124; [مشکلات هوش مصنوعی](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ساعت | ⭐⭐ |
+| **[فصل ۸: محیط عملیاتی](docs/chapter-08-production/README.md)** | الگوهای سازمانی | [روش‌های محیط عملیاتی](docs/chapter-08-production/production-ai-practices.md) | 2-3 ساعت | ⭐⭐⭐⭐ |
+| **[🎓 کارگاه](workshop/README.md)** | آزمایشگاه عملی | [مقدمه](workshop/docs/instructions/0-Introduction.md) &#124; [انتخاب](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [اعتبارسنجی](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [تجزیه](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [پیکربندی](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [سفارشی‌سازی](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [جمع‌آوری](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [جمع‌بندی](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ساعت | ⭐⭐ |
 
-| فصل | موضوع | درس‌ها | مدت | پیچیدگی |  
-|---------|-------|---------|----------|------------|  
-| **[فصل ۱: پایه](docs/chapter-01-foundation/README.md)** | شروع به کار | [مفاهیم AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [نصب](docs/chapter-01-foundation/installation.md) &#124; [اولین پروژه](docs/chapter-01-foundation/first-project.md) | ۳۰-۴۵ دقیقه | ⭐ |  
-| **[فصل ۲: توسعه هوش مصنوعی](docs/chapter-02-ai-development/README.md)** | برنامه‌های هوش مصنوعی | [یکپارچه‌سازی فاندری](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [عامل‌های هوش مصنوعی](docs/chapter-02-ai-development/agents.md) &#124; [استقرار مدل](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [کارگاه](docs/chapter-02-ai-development/ai-workshop-lab.md) | ۱-۲ ساعت | ⭐⭐ |  
-| **[فصل ۳: پیکربندی](docs/chapter-03-configuration/README.md)** | احراز هویت و امنیت | [پیکربندی](docs/chapter-03-configuration/configuration.md) &#124; [احراز هویت و امنیت](docs/chapter-03-configuration/authsecurity.md) | ۴۵-۶۰ دقیقه | ⭐⭐ |  
-| **[فصل ۴: زیرساخت](docs/chapter-04-infrastructure/README.md)** | IaC و استقرار | [راهنمای استقرار](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [تأمین منابع](docs/chapter-04-infrastructure/provisioning.md) | ۱-۱.۵ ساعت | ⭐⭐⭐ |  
-| **[فصل ۵: چندعامل](docs/chapter-05-multi-agent/README.md)** | راهکارهای عامل هوش مصنوعی | [سناریوی فروشگاه](examples/retail-scenario.md) &#124; [الگوهای هماهنگی](docs/chapter-06-pre-deployment/coordination-patterns.md) | ۲-۳ ساعت | ⭐⭐⭐⭐ |  
-| **[فصل ۶: پیش از استقرار](docs/chapter-06-pre-deployment/README.md)** | برنامه‌ریزی و اعتبارسنجی | [بررسی‌های مقدماتی](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [برنامه‌ریزی ظرفیت](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [انتخاب SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | ۱ ساعت | ⭐⭐ |  
-| **[فصل ۷: عیب‌یابی](docs/chapter-07-troubleshooting/README.md)** | دیباگ و رفع مشکلات | [مسائل رایج](docs/chapter-07-troubleshooting/common-issues.md) &#124; [دیباگ](docs/chapter-07-troubleshooting/debugging.md) &#124; [مسائل هوش مصنوعی](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | ۱-۱.۵ ساعت | ⭐⭐ |  
-| **[فصل ۸: تولید](docs/chapter-08-production/README.md)** | الگوهای سازمانی | [شیوه‌های تولید](docs/chapter-08-production/production-ai-practices.md) | ۲-۳ ساعت | ⭐⭐⭐⭐ |  
-| **[🎓 کارگاه](workshop/README.md)** | آزمایش عملی | [مقدمه](workshop/docs/instructions/0-Introduction.md) &#124; [انتخاب](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [اعتبارسنجی](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [شکستن قالب](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [پیکربندی](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [سفارشی‌سازی](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [جمع‌آوری](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [خلاصه](workshop/docs/instructions/7-Wrap-up.md) | ۳-۴ ساعت | ⭐⭐ |  
+**مدت‌زمان کل دوره:** ~10-14 ساعت | **پیشرفت مهارتی:** مبتدی → آماده برای محیط عملیاتی
 
-**مدت کل دوره:** تقریباً ۱۰-۱۴ ساعت | **پیشرفت مهارت:** مبتدی → آماده تولید  
+---
 
----  
+## 📚 فصل‌های یادگیری
 
-## 📚 فصل‌های یادگیری  
+*مسیر یادگیری خود را بر اساس میزان تجربه و اهدافتان انتخاب کنید*
 
-*مسیر یادگیری خود را بر اساس سطح تجربه و اهداف انتخاب کنید*  
+### 🚀 فصل ۱: مبانی و شروع سریع
+**پیش‌نیازها**: اشتراک Azure، آشنایی اولیه با خط فرمان  
+**مدت‌زمان**: 30-45 دقیقه  
+**پیچیدگی**: ⭐
 
-### 🚀 فصل ۱: پایه و شروع سریع  
-**پیش‌نیازها**: اشتراک Azure، آشنایی پایه با خط فرمان  
-**مدت زمان**: ۳۰-۴۵ دقیقه  
-**پیچیدگی**: ⭐  
+#### آنچه یاد می‌گیرید
+- آشنایی با مبانی Azure Developer CLI
+- نصب AZD روی پلتفرم خود
+- نخستین استقرار موفق شما
 
-#### آنچه یاد می‌گیرید  
-- درک اصول Azure Developer CLI  
-- نصب AZD روی پلتفرم خود  
-- اولین استقرار موفق شما  
+#### منابع یادگیری
+- **🎯 از اینجا شروع کنید**: [Azure Developer CLI چیست؟](#-what-is-azure-developer-cli-azd)
+- **📖 مبانی نظری**: [مبانی AZD](docs/chapter-01-foundation/azd-basics.md) - مفاهیم اصلی و اصطلاحات
+- **⚙️ راه‌اندازی**: [نصب و راه‌اندازی](docs/chapter-01-foundation/installation.md) - راهنماهای ویژهٔ هر پلتفرم
+- **🛠️ تمرین عملی**: [اولین پروژهٔ شما](docs/chapter-01-foundation/first-project.md) - آموزش گام‌به‌گام
+- **📋 مرجع سریع**: [برگهٔ تقلب دستورها](resources/cheat-sheet.md)
 
-#### منابع یادگیری  
-- **🎯 از اینجا شروع کنید**: [Azure Developer CLI چیست؟](#what-is-azure-developer-cli)  
-- **📖 نظریه**: [مفاهیم AZD](docs/chapter-01-foundation/azd-basics.md) - مفاهیم و اصطلاحات پایه  
-- **⚙️ نصب و راه‌اندازی**: [نصب و راه‌اندازی](docs/chapter-01-foundation/installation.md) - راهنماهای اختصاصی پلتفرم  
-- **🛠️ عملی**: [اولین پروژه](docs/chapter-01-foundation/first-project.md) - آموزش گام‌به‌گام  
-- **📋 مرجع سریع**: [برگه تقلب دستورات](resources/cheat-sheet.md)  
-
-#### تمرین‌های عملی  
+#### تمرین‌های عملی
 ```bash
-# بررسی سریع نصب
+# Quick installation check
 azd version
 
-# برنامه اول خود را استقرار دهید
-azd init --template todo-nodejs-mongo
+# Deploy your first application
+azd init --template todo-nodejs-mongo .
 azd up
 ```
-  
-**💡 نتایج فصل**: موفقیت در استقرار یک برنامه وب ساده روی Azure با استفاده از AZD  
 
-**✅ معیار تایید موفقیت:**  
+**💡 دستاورد فصل**: استقرار موفق یک برنامهٔ وب ساده در Azure با استفاده از AZD
+
+**✅ اعتبارسنجی موفقیت:**
 ```bash
-# پس از اتمام فصل ۱، شما باید بتوانید:
-azd version              # نسخه نصب شده را نمایش می‌دهد
-azd init --template todo-nodejs-mongo  # پروژه را مقداردهی اولیه می‌کند
-azd up                  # به Azure مستقر می‌کند
-azd show                # آدرس اینترنتی برنامه در حال اجرا را نمایش می‌دهد
-# برنامه در مرورگر باز می‌شود و کار می‌کند
-azd down --force --purge  # منابع را پاکسازی می‌کند
+# After completing Chapter 1, you should be able to:
+azd version              # Shows installed version
+azd init --template todo-nodejs-mongo  # Initializes project
+azd up                  # Deploys to Azure
+azd show                # Displays running app URL
+# Application opens in browser and works
+azd down --force --purge  # Cleans up resources
 ```
-  
-**📊 زمان مورد نیاز:** ۳۰-۴۵ دقیقه  
-**📈 سطح مهارت پس از دوره:** قادر به استقرار مستقل برنامه‌های پایه  
-**📈 سطح مهارت پس از دوره:** قادر به استقرار مستقل برنامه‌های پایه  
 
----  
+**📊 زمان موردنیاز:** 30-45 دقیقه  
+**📈 سطح مهارت پس از پایان:** توانایی استقرار مستقل برنامه‌های پایه
 
-### 🤖 فصل ۲: توسعه هوش مصنوعی (توصیه شده برای توسعه‌دهندگان هوش مصنوعی)  
-**پیش‌نیازها**: فصل ۱ کامل شده باشد  
-**مدت زمان**: ۱-۲ ساعت  
-**پیچیدگی**: ⭐⭐  
+---
 
-#### آنچه یاد می‌گیرید  
-- یکپارچه‌سازی مایکروسافت فاندری با AZD  
-- استقرار برنامه‌های هوش مصنوعی  
-- درک پیکربندی سرویس‌های هوش مصنوعی  
+### 🤖 فصل ۲: توسعهٔ مبتنی بر هوش مصنوعی (پیشنهادی برای توسعه‌دهندگان هوش مصنوعی)
+**پیش‌نیازها**: تکمیل فصل ۱  
+**مدت‌زمان**: 1-2 ساعت  
+**پیچیدگی**: ⭐⭐
 
-#### منابع یادگیری  
-- **🎯 از اینجا شروع کنید**: [یکپارچه‌سازی مایکروسافت فاندری](docs/chapter-02-ai-development/microsoft-foundry-integration.md)  
-- **🤖 عوامل هوش مصنوعی**: [راهنمای عوامل هوش مصنوعی](docs/chapter-02-ai-development/agents.md) - استقرار عوامل هوشمند با AZD  
-- **📖 الگوها**: [استقرار مدل هوش مصنوعی](docs/chapter-02-ai-development/ai-model-deployment.md) - استقرار و مدیریت مدل‌های هوش مصنوعی  
-- **🛠️ کارگاه**: [کارگاه هوش مصنوعی](docs/chapter-02-ai-development/ai-workshop-lab.md) - آماده سازی راهکارهای هوش مصنوعی برای AZD  
-- **🎥 راهنمای تعاملی**: [مواد کارگاه](workshop/README.md) - یادگیری مبتنی بر مرورگر با MkDocs * محیط DevContainer  
-- **📋 قالب‌ها**: [قالب‌های مایکروسافت فاندری](#منابع-کارگاه)  
-- **📝 نمونه‌ها**: [نمونه‌های استقرار AZD](examples/README.md)  
+#### آنچه یاد می‌گیرید
+- یکپارچه‌سازی Microsoft Foundry با AZD
+- استقرار برنامه‌های مبتنی بر هوش مصنوعی
+- آشنایی با پیکربندی سرویس‌های هوش مصنوعی
 
-#### تمرین‌های عملی  
+#### منابع یادگیری
+- **🎯 از اینجا شروع کنید**: [یکپارچه‌سازی Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 عامل‌های هوش مصنوعی**: [راهنمای عامل‌های هوش مصنوعی](docs/chapter-02-ai-development/agents.md) - استقرار عامل‌های هوشمند با AZD
+- **📖 الگوها**: [استقرار مدل هوش مصنوعی](docs/chapter-02-ai-development/ai-model-deployment.md) - استقرار و مدیریت مدل‌های هوش مصنوعی
+- **🛠️ کارگاه**: [آزمایشگاه کارگاه هوش مصنوعی](docs/chapter-02-ai-development/ai-workshop-lab.md) - آماده‌سازی راهکارهای هوش مصنوعی برای AZD
+- **🎥 راهنمای تعاملی**: [مطالب کارگاه](workshop/README.md) - یادگیری مبتنی بر مرورگر با MkDocs * محیط DevContainer
+- **📋 قالب‌ها**: [قالب‌های Microsoft Foundry](#featured-microsoft-foundry-templates)
+- **📝 نمونه‌ها**: [نمونه‌های استقرار AZD](examples/README.md)
+
+#### تمرین‌های عملی
 ```bash
-# اولین برنامه هوش مصنوعی خود را استقرار دهید
-azd init --template azure-search-openai-demo
+# Deploy your first AI application
+azd init --template azure-search-openai-demo .
 azd up
 
-# قالب‌های هوش مصنوعی بیشتری را امتحان کنید
-azd init --template openai-chat-app-quickstart
-azd init --template agent-openai-python-prompty
+# Try additional AI templates
+azd init --template openai-chat-app-quickstart .
+azd init --template agent-openai-python-prompty .
 ```
-  
-**💡 نتایج فصل**: استقرار و پیکربندی برنامه چت هوش مصنوعی با قابلیت‌های RAG  
 
-**✅ معیار تایید موفقیت:**  
+**💡 دستاورد فصل**: استقرار و پیکربندی یک برنامهٔ گفت‌وگوی مبتنی بر هوش مصنوعی با قابلیت‌های RAG
+
+**✅ اعتبارسنجی موفقیت:**
 ```bash
-# پس از فصل ۲، شما باید بتوانید:
-azd init --template azure-search-openai-demo
+# After Chapter 2, you should be able to:
+azd init --template azure-search-openai-demo .
 azd up
-# رابط چت هوش مصنوعی را آزمایش کنید
-# سوال بپرسید و پاسخ‌های مبتنی بر هوش مصنوعی با منابع دریافت کنید
-# اطمینان حاصل کنید که یکپارچگی جستجو کار می‌کند
-azd monitor  # بررسی کنید که Application Insights تله‌متری را نشان می‌دهد
+# Test the AI chat interface
+# Ask questions and get AI-powered responses with sources
+# Verify search integration works
+azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
-  
-**📊 زمان مورد نیاز:** ۱-۲ ساعت  
-**📈 سطح مهارت پس از دوره:** توانایی استقرار و پیکربندی برنامه‌های هوش مصنوعی آماده تولید  
-**💰 آگاهی هزینه‌ها:** درک هزینه‌های توسعه ۸۰-۱۵۰ دلار در ماه، هزینه‌های تولید ۳۰۰-۳۵۰۰ دلار در ماه  
 
-#### 💰 ملاحظات هزینه برای استقرارهای هوش مصنوعی  
+**📊 زمان موردنیاز:** 1-2 ساعت  
+**📈 سطح مهارت پس از پایان:** توانایی استقرار برنامه‌های یادگیری هوش مصنوعی و شناسایی نیازمندی‌های دیگر برای آمادگی محیط عملیاتی
+**💰 آگاهی از هزینه:** آشنایی با هزینه‌های توسعهٔ 80-150 دلار در ماه و هزینه‌های محیط عملیاتی 300-3500 دلار در ماه
 
-**محیط توسعه (برآورد ۸۰-۱۵۰ دلار/ماه):**  
-- مدل‌های مایکروسافت فاندری (پرداخت به اندازه مصرف): ۰-۵۰ دلار در ماه (بر اساس مصرف توکن)  
-- جستجوی هوش مصنوعی (سطح پایه): ۷۵ دلار در ماه  
-- برنامه‌های Container (مصرفی): ۰-۲۰ دلار در ماه  
-- ذخیره‌سازی (استاندارد): ۱-۵ دلار در ماه  
+#### 💰 ملاحظات هزینه برای استقرارهای هوش مصنوعی
 
-**محیط تولید (برآورد ۳۰۰-۳۵۰۰+ دلار/ماه):**  
-- مدل‌های مایکروسافت فاندری (PTU برای عملکرد ثابت): ۳۰۰۰+ دلار در ماه یا پرداخت بر اساس مصرف با حجم بالا  
-- جستجوی هوش مصنوعی (سطح استاندارد): ۲۵۰ دلار در ماه  
-- برنامه‌های Container (اختصاصی): ۵۰-۱۰۰ دلار در ماه  
-- Application Insights: ۵-۵۰ دلار در ماه  
-- ذخیره‌سازی (پریمیوم): ۱۰-۵۰ دلار در ماه  
+**محیط توسعه (هزینهٔ تخمینی 80-150 دلار در ماه):**
+- مدل‌های Microsoft Foundry (پرداخت به‌ازای‌مصرف): 0-50 دلار در ماه (بر اساس میزان استفاده از توکن)
+- جست‌وجوی هوش مصنوعی (ردهٔ Basic): 75 دلار در ماه
+- Container Apps (مصرفی): 0-20 دلار در ماه
+- فضای ذخیره‌سازی (استاندارد): 1-5 دلار در ماه
 
-**💡 نکات بهینه‌سازی هزینه:**  
-- از مدل‌های مایکروسافت فاندری **سطح رایگان** برای یادگیری استفاده کنید (Azure OpenAI با ۵۰،۰۰۰ توکن در ماه همراه است)  
-- هنگام عدم توسعه فعال، با دستور `azd down` منابع را آزاد کنید  
-- با صورت‌حساب مبتنی بر مصرف شروع کنید، فقط برای تولید به PTU ارتقا دهید  
-- از دستور `azd provision --preview` برای برآورد هزینه‌ها پیش از استقرار استفاده کنید  
-- مقیاس‌بندی خودکار را فعال کنید: تنها برای مصرف واقعی هزینه پرداخت کنید  
+**محیط عملیاتی (هزینهٔ تخمینی 300-3,500+ دلار در ماه):**
+- مدل‌های Microsoft Foundry (PTU برای عملکرد پایدار): بیش از 3,000 دلار در ماه یا پرداخت به‌ازای‌مصرف با حجم بالا
+- جست‌وجوی هوش مصنوعی (ردهٔ Standard): 250 دلار در ماه
+- Container Apps (اختصاصی): 50-100 دلار در ماه
+- Application Insights: 5-50 دلار در ماه
+- فضای ذخیره‌سازی (Premium): 10-50 دلار در ماه
 
-**پایش هزینه:**  
+**💡 نکته‌هایی برای بهینه‌سازی هزینه:**
+- قیمت‌گذاری استنتاج مدل و اعتبارهای ویژهٔ حساب خود را بررسی کنید؛ Azure OpenAI شامل سهمیهٔ رایگان عمومی 50,000 توکن در ماه نیست
+- پس از بررسی محیط انتخاب‌شده، برای حذف منابع زمانی که دیگر به آن‌ها نیاز ندارید، `azd down` را اجرا کنید
+- با صورتحساب مبتنی بر مصرف شروع کنید و فقط برای محیط عملیاتی به PTU ارتقا دهید
+- از `azd provision --preview` برای بررسی زیرساخت برنامه‌ریزی‌شده استفاده کنید، سپس هزینهٔ منابع حاصل را با Azure Pricing Calculator محاسبه کنید
+- مقیاس‌گذاری خودکار را فعال کنید: فقط هزینهٔ مصرف واقعی را بپردازید
+
+**پایش هزینه:**
 ```bash
-# بررسی هزینه‌های ماهانه تخمینی
+# Inspect planned resources (this does not calculate prices)
 azd provision --preview
 
-# نظارت بر هزینه‌های واقعی در پرتال آزور
+# Monitor actual costs in Azure Portal
 az consumption budget list --resource-group <your-rg>
 ```
-  
----  
 
-### ⚙️ فصل ۳: پیکربندی و احراز هویت  
-**پیش‌نیازها**: فصل ۱ کامل شده باشد  
-**مدت زمان**: ۴۵-۶۰ دقیقه  
-**پیچیدگی**: ⭐⭐  
+---
 
-#### آنچه یاد می‌گیرید  
-- پیکربندی و مدیریت محیط  
-- بهترین شیوه‌های احراز هویت و امنیت  
-- نامگذاری و سازماندهی منابع  
+### ⚙️ فصل ۳: پیکربندی و احراز هویت
+**پیش‌نیازها**: تکمیل فصل ۱  
+**مدت‌زمان**: 45-60 دقیقه  
+**پیچیدگی**: ⭐⭐
 
-#### منابع یادگیری  
-- **📖 پیکربندی**: [راهنمای پیکربندی](docs/chapter-03-configuration/configuration.md) - راه‌اندازی محیط  
-- **🔐 امنیت**: [الگوهای احراز هویت و هویت مدیریت‌شده](docs/chapter-03-configuration/authsecurity.md) - الگوهای احراز هویت  
-- **📝 نمونه‌ها**: [نمونه برنامه پایگاه داده](examples/database-app/README.md) - نمونه‌های پایگاه داده AZD  
+#### آنچه یاد می‌گیرید
+- پیکربندی و مدیریت محیط‌ها
+- بهترین روش‌های احراز هویت و امنیت
+- نام‌گذاری و سازمان‌دهی منابع
 
-#### تمرین‌های عملی  
-- پیکربندی چندین محیط (توسعه، مرحله‌بندی، تولید)  
-- راه‌اندازی احراز هویت هویت مدیریت‌شده  
-- پیاده‌سازی پیکربندی‌های مخصوص هر محیط  
+#### منابع یادگیری
+- **📖 پیکربندی**: [راهنمای پیکربندی](docs/chapter-03-configuration/configuration.md) - راه‌اندازی محیط
+- **🔐 امنیت**: [الگوهای احراز هویت و هویت مدیریت‌شده](docs/chapter-03-configuration/authsecurity.md) - الگوهای احراز هویت
+- **📝 نمونه‌ها**: [نمونهٔ برنامهٔ پایگاه داده](examples/database-app/README.md) - نمونه‌های پایگاه دادهٔ AZD
 
-**💡 نتایج فصل**: مدیریت چند محیط با احراز هویت و امنیت مناسب  
+#### تمرین‌های عملی
+- پیکربندی چند محیط (توسعه، مرحله‌بندی، محیط عملیاتی)
+- راه‌اندازی احراز هویت با هویت مدیریت‌شده
+- پیاده‌سازی پیکربندی‌های ویژهٔ هر محیط
 
----  
+**💡 دستاورد فصل**: مدیریت چند محیط با احراز هویت و امنیت مناسب
 
-### 🏗️ فصل ۴: زیرساخت به عنوان کد و استقرار  
-**پیش‌نیازها**: فصل‌های ۱ تا ۳ کامل شده باشد  
-**مدت زمان**: ۱-۱.۵ ساعت  
-**پیچیدگی**: ⭐⭐⭐  
+---
 
-#### آنچه یاد می‌گیرید  
-- الگوهای پیشرفته استقرار  
-- زیرساخت به عنوان کد با Bicep  
-- استراتژی‌های تأمین منابع  
+### 🏗️ فصل ۴: زیرساخت به‌عنوان کد و استقرار
+**پیش‌نیازها**: تکمیل فصل‌های 1-3  
+**مدت‌زمان**: 1-1.5 ساعت  
+**پیچیدگی**: ⭐⭐⭐
 
-#### منابع یادگیری  
-- **📖 استقرار**: [راهنمای استقرار](docs/chapter-04-infrastructure/deployment-guide.md) - جریان کاری کامل  
-- **🏗️ تأمین منابع**: [تأمین منابع](docs/chapter-04-infrastructure/provisioning.md) - مدیریت منابع Azure  
-- **📝 نمونه‌ها**: [نمونه برنامه Container](../../examples/container-app) - استقرارهای کانتینری شده  
+#### آنچه یاد می‌گیرید
+- الگوهای پیشرفتهٔ استقرار
+- زیرساخت به‌عنوان کد با Bicep
+- راهبردهای تأمین منابع
 
-#### تمرین‌های عملی  
-- ایجاد قالب‌های Bicep سفارشی  
-- استقرار برنامه‌های چندسرویسی  
-- پیاده‌سازی استراتژی‌های استقرار آبی-سبز  
+#### منابع یادگیری
+- **📖 استقرار**: [راهنمای استقرار](docs/chapter-04-infrastructure/deployment-guide.md) - گردش‌کارهای کامل
+- **🏗️ تأمین منابع**: [تأمین منابع](docs/chapter-04-infrastructure/provisioning.md) - مدیریت منابع Azure
+- **📝 نمونه‌ها**: [نمونهٔ برنامهٔ کانتینری](../../examples/container-app) - استقرارهای کانتینری
 
-**💡 نتایج فصل**: استقرار برنامه‌های پیچیده چندسرویسی با استفاده از قالب‌های زیرساخت سفارشی  
+#### تمرین‌های عملی
+- ایجاد قالب‌های سفارشی Bicep
+- استقرار برنامه‌های چندسرویسی
+- پیاده‌سازی راهبردهای استقرار آبی-سبز
 
----  
+**💡 دستاورد فصل**: استقرار برنامه‌های پیچیدهٔ چندسرویسی با استفاده از قالب‌های زیرساخت سفارشی
 
+---
 
-### 🎯 فصل ۵: راهکارهای هوش مصنوعی چندعاملی (پیشرفته)
-**پیش‌نیازها**: تکمیل فصل‌های ۱ و ۲  
-**مدت زمان**: ۲-۳ ساعت  
+### 🎯 فصل ۵: راهکارهای چندعاملی هوش مصنوعی (پیشرفته)
+**پیش‌نیازها**: تکمیل فصل‌های 1-2  
+**مدت‌زمان**: 2-3 ساعت  
 **پیچیدگی**: ⭐⭐⭐⭐
 
-#### آنچه خواهید آموخت
+#### آنچه یاد می‌گیرید
 - الگوهای معماری چندعاملی
-- هماهنگی و ارکستراسیون عوامل
-- استقرار آماده تولید هوش مصنوعی
+- ارکستراسیون و هماهنگی عامل‌ها
+- استقرارهای هوش مصنوعی آماده برای محیط عملیاتی
 
-#### منابع آموزشی
-- **🤖 پروژه منتخب**: [راهکار چندعاملی خرده‌فروشی](examples/retail-scenario.md) - پیاده‌سازی کامل
-- **🛠️ قالب‌های ARM**: [بسته قالب ARM](../../examples/retail-multiagent-arm-template) - استقرار با یک کلیک
+#### منابع یادگیری
+- **🤖 طراحی ویژه**: [راهکار چندعاملی خرده‌فروشی](examples/retail-scenario.md) - طرح اولیهٔ معماری، نه یک برنامهٔ کامل
+- **🛠️ قالب‌های ARM**: [بستهٔ قالب ARM](../../examples/retail-multiagent-arm-template) - چارچوب زیرساخت؛ پیش‌نیازها و اجزای برنامهٔ غایب را بررسی کنید
 - **📖 معماری**: [الگوهای هماهنگی چندعاملی](docs/chapter-06-pre-deployment/coordination-patterns.md) - الگوها
 
 #### تمرین‌های عملی
 ```bash
-# استقرار راه‌حل چندعامله کامل خرده‌فروشی
+# Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
-./deploy.sh
+cat README.md
 
-# بررسی پیکربندی‌های عامل‌ها
+# After an intentional deployment, inspect infrastructure state
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 نتیجه فصل**: استقرار و مدیریت راهکار هوش مصنوعی چندعاملی آماده تولید با عوامل مشتری و موجودی
+**💡 دستاورد فصل**: طراحی چندعاملی را درک کنید و کارهای پیاده‌سازی، اعتبارسنجی و عملیاتی موردنیاز فراتر از چارچوب زیرساخت را شناسایی کنید
 
 ---
 
 ### 🔍 فصل ۶: اعتبارسنجی و برنامه‌ریزی پیش از استقرار
-**پیش‌نیازها**: تکمیل فصل ۴  
-**مدت زمان**: ۱ ساعت  
+**پیش‌نیازها**: فصل ۴ تکمیل شده باشد  
+**مدت‌زمان**: ۱ ساعت  
 **پیچیدگی**: ⭐⭐
 
-#### آنچه خواهید آموخت
+#### آنچه یاد خواهید گرفت
 - برنامه‌ریزی ظرفیت و اعتبارسنجی منابع
-- استراتژی‌های انتخاب SKU
-- بررسی‌های پیش از پرواز و اتوماسیون
+- راهبردهای انتخاب SKU
+- بررسی‌های پیش از اجرا و خودکارسازی
 
-#### منابع آموزشی
+#### منابع یادگیری
 - **📊 برنامه‌ریزی**: [برنامه‌ریزی ظرفیت](docs/chapter-06-pre-deployment/capacity-planning.md) - اعتبارسنجی منابع
-- **💰 انتخاب**: [انتخاب SKU](docs/chapter-06-pre-deployment/sku-selection.md) - انتخاب‌های مقرون به صرفه
-- **✅ اعتبارسنجی**: [بررسی‌های پیش پرواز](docs/chapter-06-pre-deployment/preflight-checks.md) - اسکریپت‌های خودکار
+- **💰 انتخاب**: [انتخاب SKU](docs/chapter-06-pre-deployment/sku-selection.md) - گزینه‌های مقرون‌به‌صرفه
+- **✅ اعتبارسنجی**: [بررسی‌های پیش از اجرا](docs/chapter-06-pre-deployment/preflight-checks.md) - اسکریپت‌های خودکار
 
 #### تمرین‌های عملی
 - اجرای اسکریپت‌های اعتبارسنجی ظرفیت
-- بهینه‌سازی انتخاب‌های SKU برای کاهش هزینه
-- پیاده‌سازی بررسی‌های اتوماتیک پیش از استقرار
+- بهینه‌سازی انتخاب SKUها برای کاهش هزینه
+- پیاده‌سازی بررسی‌های خودکار پیش از استقرار
 
-**💡 نتیجه فصل**: اعتبارسنجی و بهینه‌سازی استقرارها قبل از اجرا
+**💡 دستاورد فصل**: اعتبارسنجی و بهینه‌سازی استقرارها پیش از اجرا
 
 ---
 
-### 🚨 فصل ۷: عیب‌یابی و دیباگ
-**پیش‌نیازها**: تکمیل هر فصل استقرار  
-**مدت زمان**: ۱-۱.۵ ساعت  
+### 🚨 فصل ۷: عیب‌یابی و اشکال‌زدایی
+**پیش‌نیازها**: هر فصل استقراری تکمیل شده باشد  
+**مدت‌زمان**: ۱ تا ۱٫۵ ساعت  
 **پیچیدگی**: ⭐⭐
 
-#### آنچه خواهید آموخت
-- رویکردهای سیستماتیک دیباگ
+#### آنچه یاد خواهید گرفت
+- رویکردهای نظام‌مند اشکال‌زدایی
 - مشکلات رایج و راه‌حل‌ها
-- عیب‌یابی مخصوص هوش مصنوعی
+- عیب‌یابی ویژهٔ هوش مصنوعی
 
-#### منابع آموزشی
+#### منابع یادگیری
 - **🔧 مشکلات رایج**: [مشکلات رایج](docs/chapter-07-troubleshooting/common-issues.md) - پرسش‌های متداول و راه‌حل‌ها
-- **🕵️ راهنمای دیباگ**: [راهنمای دیباگ](docs/chapter-07-troubleshooting/debugging.md) - راهبردهای گام به گام
-- **🤖 مشکلات هوش مصنوعی**: [عیب‌یابی مخصوص AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - مشکلات سرویس‌های هوش مصنوعی
+- **🕵️ اشکال‌زدایی**: [راهنمای اشکال‌زدایی](docs/chapter-07-troubleshooting/debugging.md) - راهبردهای گام‌به‌گام
+- **🤖 مشکلات هوش مصنوعی**: [عیب‌یابی ویژهٔ هوش مصنوعی](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - مشکلات سرویس هوش مصنوعی
 
 #### تمرین‌های عملی
 - تشخیص خطاهای استقرار
 - رفع مشکلات احراز هویت
-- دیباگ اتصال سرویس‌های AI
+- اشکال‌زدایی اتصال سرویس هوش مصنوعی
 
-**💡 نتیجه فصل**: توانایی مستقل عیب‌یابی و رفع مشکلات معمول استقرار
+**💡 دستاورد فصل**: تشخیص و رفع مستقل مشکلات رایج استقرار
 
 ---
 
-### 🏢 فصل ۸: الگوهای تولید و سازمانی
-**پیش‌نیازها**: تکمیل فصل‌های ۱ تا ۴  
-**مدت زمان**: ۲-۳ ساعت  
+### 🏢 فصل ۸: الگوهای محیط عملیاتی و سازمانی
+**پیش‌نیازها**: فصل‌های ۱ تا ۴ تکمیل شده باشند  
+**مدت‌زمان**: ۲ تا ۳ ساعت  
 **پیچیدگی**: ⭐⭐⭐⭐
 
-#### آنچه خواهید آموخت
-- استراتژی‌های استقرار تولید
+#### آنچه یاد خواهید گرفت
+- راهبردهای استقرار در محیط عملیاتی
 - الگوهای امنیت سازمانی
-- مانیتورینگ و بهینه‌سازی هزینه
+- پایش و بهینه‌سازی هزینه
 
-#### منابع آموزشی
-- **🏭 تولید**: [بهترین روش‌های AI تولید](docs/chapter-08-production/production-ai-practices.md) - الگوهای سازمانی
-- **📝 نمونه‌ها**: [نمونه‌های میکروسرویس](../../examples/microservices) - معماری‌های پیچیده
-- **📊 مانیتورینگ**: [یکپارچه‌سازی Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - مانیتورینگ
+#### منابع یادگیری
+- **🏭 محیط عملیاتی**: [بهترین روش‌های هوش مصنوعی در محیط عملیاتی](docs/chapter-08-production/production-ai-practices.md) - الگوهای سازمانی
+- **📝 نمونه‌ها**: [نمونهٔ ریزخدمت‌ها](../../examples/microservices) - معماری‌های پیچیده
+- **📊 پایش**: [یکپارچه‌سازی Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - پایش
 
 #### تمرین‌های عملی
 - پیاده‌سازی الگوهای امنیت سازمانی
-- راه‌اندازی مانیتورینگ جامع
-- استقرار در تولید با حاکمیت صحیح
+- راه‌اندازی پایش جامع
+- استقرار در محیط عملیاتی با حاکمیت مناسب
 
-**💡 نتیجه فصل**: استقرار برنامه‌های سازمانی آماده تولید با تمامی قابلیت‌ها
+**💡 دستاورد فصل**: استقرار برنامه‌های آمادهٔ سازمانی با قابلیت‌های کامل محیط عملیاتی
 
 ---
 
-## 🎓 مرور کارگاه: تجربه عملی یادگیری
+## 🎓 مروری بر کارگاه: تجربهٔ یادگیری عملی
 
-> **⚠️ وضعیت کارگاه: در حال توسعه فعال**  
-> محتوای کارگاه هم‌اکنون در حال توسعه و بهینه‌سازی است. ماژول‌های اصلی عملکرد دارند ولی برخی بخش‌های پیشرفته کامل نشده‌اند. در حال تلاش برای تکمیل همه محتوا هستیم. [پیگیری پیشرفت →](workshop/README.md)
+> **⚠️ وضعیت کارگاه: در حال توسعه**  
+> مطالب کارگاه در حال حاضر در دست توسعه و بهبود هستند. ماژول‌های اصلی عملیاتی هستند، اما برخی بخش‌های پیشرفته هنوز کامل نشده‌اند. ما فعالانه در تلاشیم تا همهٔ محتوا را تکمیل کنیم. [پیگیری پیشرفت →](workshop/README.md)
 
-### مواد تعاملی کارگاه
-**تجربه یادگیری عملی جامع با ابزارهای مبتنی بر مرورگر و تمرین‌های راهنمایی شده**
+### مطالب تعاملی کارگاه
+**یادگیری عملی جامع با ابزارهای مبتنی بر مرورگر و تمرین‌های هدایت‌شده**
 
-مواد کارگاه یک تجربه تعاملی ساختاریافته فراهم می‌کند که مکمل برنامه درسی فصلی فوق است. کارگاه برای یادگیری خودسرانه و جلسات با مربی طراحی شده است.
+مطالب کارگاه ما تجربه‌ای ساختاریافته و تعاملی از یادگیری فراهم می‌کنند که مکمل برنامهٔ درسی فصل‌محور بالاست. این کارگاه هم برای یادگیری خودآموز و هم برای جلسات با هدایت مدرس طراحی شده است.
 
 #### 🛠️ ویژگی‌های کارگاه
-- **رابط مبتنی بر مرورگر**: کارگاه کامل با MkDocs و امکانات جستجو، کپی و تم‌ها
-- **یکپارچه‌سازی GitHub Codespaces**: راه‌اندازی محیط توسعه با یک کلیک
-- **مسیر یادگیری ساختاریافته**: ۸ ماژول تمرینی راهنمایی شده (۳-۴ ساعت مجموع)
-- **روش‌شناسی پیش‌رونده**: مقدمه → انتخاب → اعتبارسنجی → تجزیه→ پیکربندی → شخصی‌سازی → پاک‌سازی → جمع‌بندی
-- **محیط تعاملی DevContainer**: ابزارها و وابستگی‌های پیش‌پیکربندی شده
+- **رابط مبتنی بر مرورگر**: کارگاه کامل مبتنی بر MkDocs با قابلیت‌های جست‌وجو، کپی و انتخاب پوسته
+- **یکپارچه‌سازی با GitHub Codespaces**: راه‌اندازی محیط توسعه با یک کلیک
+- **مسیر یادگیری ساختاریافته**: تمرین‌های هدایت‌شده در ۸ ماژول (در مجموع ۳ تا ۴ ساعت)
+- **روش‌شناسی تدریجی**: مقدمه → انتخاب → اعتبارسنجی → واکاوی → پیکربندی → سفارشی‌سازی → برچیدن → جمع‌بندی
+- **محیط تعاملی DevContainer**: ابزارها و وابستگی‌های ازپیش‌پیکربندی‌شده
 
 #### 📚 ساختار ماژول‌های کارگاه
-کارگاه از **روش‌شناسی پیش‌رونده ۸ ماژوله** پیروی می‌کند که شما را از کشف تا تسلط بر استقرار می‌برد:
+این کارگاه از **روش‌شناسی تدریجی ۸ ماژولی** پیروی می‌کند که شما را از مرحلهٔ کشف تا تسلط بر استقرار پیش می‌برد:
 
-| ماژول | موضوع | کاری که انجام می‌دهید | مدت زمان |
+| ماژول | موضوع | کاری که انجام خواهید داد | مدت‌زمان |
 |--------|-------|----------------|----------|
-| **0. مقدمه** | مرور کارگاه | درک اهداف یادگیری، پیش‌نیازها و ساختار کارگاه | ۱۵ دقیقه |
-| **1. انتخاب** | کشف قالب | کاوش قالب‌های AZD و انتخاب قالب هوش مصنوعی مناسب سناریو | ۲۰ دقیقه |
-| **2. اعتبارسنجی** | استقرار و بررسی | استقرار قالب با `azd up` و اعتبارسنجی کارکرد زیرساخت | ۳۰ دقیقه |
-| **3. تجزیه** | درک ساختار | استفاده از GitHub Copilot برای بررسی معماری قالب، فایل‌های Bicep و سازماندهی کد | ۳۰ دقیقه |
-| **4. پیکربندی** | بررسی عمیق azure.yaml | تسلط بر پیکربندی `azure.yaml`، هوک‌های چرخه عمر و متغیرهای محیطی | ۳۰ دقیقه |
-| **5. شخصی‌سازی** | سفارشی‌سازی | فعال‌سازی جستجوی AI، ردیابی، ارزیابی و سفارشی‌سازی برای سناریوی شما | ۴۵ دقیقه |
-| **6. پاک‌سازی** | تمیزکاری | حذف امن منابع با `azd down --purge` | ۱۵ دقیقه |
-| **7. جمع‌بندی** | گام‌های بعدی | مرور دستاوردها، مفاهیم کلیدی و ادامه مسیر یادگیری | ۱۵ دقیقه |
+| **۰. مقدمه** | مروری بر کارگاه | آشنایی با اهداف یادگیری، پیش‌نیازها و ساختار کارگاه | ۱۵ دقیقه |
+| **۱. انتخاب** | کشف قالب‌ها | بررسی قالب‌های AZD و انتخاب قالب هوش مصنوعی مناسب برای سناریوی خود | ۲۰ دقیقه |
+| **۲. اعتبارسنجی** | استقرار و تأیید | استقرار قالب با `azd up` و اعتبارسنجی عملکرد زیرساخت | ۳۰ دقیقه |
+| **۳. واکاوی** | درک ساختار | استفاده از GitHub Copilot برای بررسی معماری قالب، فایل‌های Bicep و سازمان‌دهی کد | ۳۰ دقیقه |
+| **۴. پیکربندی** | بررسی عمیق azure.yaml | تسلط بر پیکربندی `azure.yaml`، هوک‌های چرخهٔ عمر و متغیرهای محیطی | ۳۰ دقیقه |
+| **۵. سفارشی‌سازی** | مطابق نیاز خود کنید | فعال‌سازی AI Search، ردیابی و ارزیابی و سفارشی‌سازی برای سناریوی خود | ۴۵ دقیقه |
+| **۶. برچیدن** | پاک‌سازی | حذف ایمن منابع با `azd down --purge` | ۱۵ دقیقه |
+| **۷. جمع‌بندی** | گام‌های بعدی | مرور دستاوردها و مفاهیم کلیدی و ادامهٔ مسیر یادگیری | ۱۵ دقیقه |
 
 **روند کارگاه:**
 ```
@@ -621,156 +620,155 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
 
 #### 🚀 شروع کار با کارگاه
 ```bash
-# گزینه ۱: گیت‌هاب کد‌اسپیسز (توصیه شده)
-# روی "Code" کلیک کنید → "Create codespace on main" در مخزن
+# Option 1: GitHub Codespaces (Recommended)
+# Click "Code" → "Create codespace on main" in the repository
 
-# گزینه ۲: توسعه محلی
+# Option 2: Local Development
 git clone https://github.com/microsoft/azd-for-beginners.git
 cd azd-for-beginners/workshop
-# دستورالعمل‌های نصب در workshop/README.md را دنبال کنید
+# Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 نتایج یادگیری کارگاه
-با تکمیل کارگاه، شرکت‌کنندگان قادر خواهند بود:
-- **استقرار برنامه‌های هوش مصنوعی تولیدی**: استفاده از AZD با سرویس‌های Microsoft Foundry
-- **تسلط بر معماری چندعاملی**: پیاده‌سازی راهکارهای هماهنگ عوامل هوشمند
-- **پیاده‌سازی بهترین شیوه‌های امنیتی**: پیکربندی احراز هویت و کنترل دسترسی
-- **بهینه‌سازی مقیاس‌پذیری**: طراحی استقرارهای مقرون به صرفه و کارا
-- **عیب‌یابی استقرارها**: حل مستقل مشکلات متداول
+#### 🎯 دستاوردهای یادگیری کارگاه
+با تکمیل کارگاه، شرکت‌کنندگان می‌توانند:
+- **استقرار برنامه‌های هوش مصنوعی در محیط عملیاتی**: استفاده از AZD همراه با سرویس‌های Microsoft Foundry
+- **تسلط بر معماری‌های چندعاملی**: پیاده‌سازی راهکارهای هماهنگِ عامل‌های هوش مصنوعی
+- **پیاده‌سازی بهترین روش‌های امنیتی**: پیکربندی احراز هویت و کنترل دسترسی
+- **بهینه‌سازی برای مقیاس‌پذیری**: طراحی استقرارهای مقرون‌به‌صرفه و کارآمد
+- **عیب‌یابی استقرارها**: رفع مستقل مشکلات رایج
 
 #### 📖 منابع کارگاه
-- **🎥 راهنمای تعاملی**: [مواد کارگاه](workshop/README.md) - محیط یادگیری مبتنی بر مرورگر
-- **📋 دستورالعمل هر ماژول**:
-  - [0. مقدمه](workshop/docs/instructions/0-Introduction.md) - مرور و اهداف کارگاه
-  - [1. انتخاب](workshop/docs/instructions/1-Select-AI-Template.md) - یافتن و انتخاب قالب‌های هوش مصنوعی
-  - [2. اعتبارسنجی](workshop/docs/instructions/2-Validate-AI-Template.md) - استقرار و بررسی قالب‌ها
-  - [3. تجزیه](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - بررسی معماری قالب
-  - [4. پیکربندی](workshop/docs/instructions/4-Configure-AI-Template.md) - تسلط بر azure.yaml
-  - [5. شخصی‌سازی](workshop/docs/instructions/5-Customize-AI-Template.md) - سفارشی‌سازی سناریو
-  - [6. پاک‌سازی](workshop/docs/instructions/6-Teardown-Infrastructure.md) - تمیزکاری منابع
-  - [7. جمع‌بندی](workshop/docs/instructions/7-Wrap-up.md) - مرور و گام‌های بعدی
-- **🛠️ آزمایشگاه کارگاه AI**: [آزمایشگاه کارگاه AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - تمرین‌های متمرکز بر AI
-- **💡 شروع سریع**: [راهنمای راه‌اندازی کارگاه](workshop/README.md#quick-start) - پیکربندی محیط
+- **🎥 راهنمای تعاملی**: [مطالب کارگاه](workshop/README.md) - محیط یادگیری مبتنی بر مرورگر
+- **📋 دستورالعمل‌های گام‌به‌گام ماژول‌ها**:
+  - [۰. مقدمه](workshop/docs/instructions/0-Introduction.md) - مروری بر کارگاه و اهداف
+  - [۱. انتخاب](workshop/docs/instructions/1-Select-AI-Template.md) - یافتن و انتخاب قالب‌های هوش مصنوعی
+  - [۲. اعتبارسنجی](workshop/docs/instructions/2-Validate-AI-Template.md) - استقرار و تأیید قالب‌ها
+  - [۳. واکاوی](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - بررسی معماری قالب
+  - [۴. پیکربندی](workshop/docs/instructions/4-Configure-AI-Template.md) - تسلط بر azure.yaml
+  - [۵. سفارشی‌سازی](workshop/docs/instructions/5-Customize-AI-Template.md) - سفارشی‌سازی برای سناریوی خود
+  - [۶. برچیدن](workshop/docs/instructions/6-Teardown-Infrastructure.md) - پاک‌سازی منابع
+  - [۷. جمع‌بندی](workshop/docs/instructions/7-Wrap-up.md) - مرور و گام‌های بعدی
+- **🛠️ آزمایشگاه کارگاه هوش مصنوعی**: [آزمایشگاه کارگاه هوش مصنوعی](docs/chapter-02-ai-development/ai-workshop-lab.md) - تمرین‌های متمرکز بر هوش مصنوعی
+- **💡 شروع سریع**: [راهنمای راه‌اندازی کارگاه](workshop/README.md#browser-based-guide) - پیکربندی محیط
 
-**مناسب برای**: آموزش‌های شرکتی، دوره‌های دانشگاهی، یادگیری خودسرانه و بوت‌کمپ‌های توسعه‌دهنده.
-
----
-
-## 📖 کاوش عمیق: قابلیت‌های AZD
-
-فراتر از مبانی، AZD امکانات قدرتمندی برای استقرار تولید ارائه می‌دهد:
-
-- **استقرار بر اساس قالب‌ها** - استفاده از قالب‌های پیش‌ساخته برای الگوهای رایج برنامه‌ها
-- **زیرساخت به عنوان کد** - مدیریت منابع Azure با Bicep یا Terraform  
-- **گردش‌های کاری یکپارچه** - فراهم‌آوری، استقرار و مانیتورینگ برنامه‌ها به صورت یکپارچه
-- **دوستدار توسعه‌دهنده** - بهینه شده برای بهره‌وری و تجربه توسعه‌دهنده
-
-### **AZD + Microsoft Foundry: مناسب برای استقرارهای AI**
-
-**چرا AZD برای راهکارهای AI؟** AZD به چالش‌های اصلی توسعه‌دهندگان AI پاسخ می‌دهد:
-
-- **قالب‌های آماده AI** - قالب‌های پیش‌پیکربندی شده برای مدل‌های Microsoft Foundry، سرویس‌های Azure AI و بارهای کاری ML
-- **استقرارهای امن AI** - الگوهای امنیتی ساخته شده برای سرویس‌های AI، کلیدهای API و نقاط پایان مدل  
-- **الگوهای تولید AI** - بهترین روش‌ها برای استقرارهای مقیاس‌پذیر و مقرون به صرفه برنامه‌های AI
-- **گردش کار کامل AI** - از توسعه مدل تا استقرار تولید با مانیتورینگ صحیح
-- **بهینه‌سازی هزینه** - تخصیص منابع هوشمند و استراتژی‌های مقیاس‌دهی برای بارهای کاری AI
-- **یکپارچه‌سازی Microsoft Foundry** - اتصال یکپارچه به کاتالوگ مدل و نقاط پایان Microsoft Foundry
+**مناسب برای**: آموزش سازمانی، دوره‌های دانشگاهی، یادگیری خودآموز و دوره‌های فشردهٔ توسعه‌دهندگان.
 
 ---
 
-## 🎯 کتابخانه قالب‌ها و نمونه‌ها
+## 📖 بررسی عمیق: قابلیت‌های AZD
 
-### نمونه‌های منتخب: قالب‌های Microsoft Foundry
-**اگر قصد استقرار برنامه‌های AI را دارید، از اینجا شروع کنید!**
+فراتر از مبانی، AZD قابلیت‌های قدرتمندی برای استقرارهای محیط عملیاتی فراهم می‌کند:
 
-> **توجه:** این قالب‌ها الگوهای مختلف AI را نشان می‌دهند. برخی نمونه‌های خارجی Azure هستند، برخی پیاده‌سازی‌های محلی.
+- **استقرار مبتنی بر قالب** - استفاده از قالب‌های آماده برای الگوهای رایج برنامه
+- **زیرساخت به‌عنوان کد** - مدیریت منابع Azure با استفاده از Bicep یا Terraform  
+- **گردش‌کارهای یکپارچه** - تأمین، استقرار و پایش یکپارچهٔ برنامه‌ها
+- **مناسب برای توسعه‌دهندگان** - بهینه‌سازی‌شده برای بهره‌وری و تجربهٔ توسعه‌دهندگان
 
-| قالب | فصل | پیچیدگی | خدمات | نوع |
+### **AZD + Microsoft Foundry: مناسب برای استقرارهای هوش مصنوعی**
+
+**چرا AZD برای راهکارهای هوش مصنوعی؟** AZD به مهم‌ترین چالش‌هایی می‌پردازد که توسعه‌دهندگان هوش مصنوعی با آن‌ها روبه‌رو هستند:
+
+- **قالب‌های آمادهٔ هوش مصنوعی** - قالب‌های ازپیش‌پیکربندی‌شده برای مدل‌های Microsoft Foundry، سرویس‌های Azure AI و بارهای کاری یادگیری ماشین
+- **استقرارهای امن هوش مصنوعی** - الگوهای امنیتی توکار برای سرویس‌های هوش مصنوعی، کلیدهای API و نقاط پایانی مدل  
+- **الگوهای هوش مصنوعی برای محیط عملیاتی** - بهترین روش‌ها برای استقرار برنامه‌های هوش مصنوعی مقیاس‌پذیر و مقرون‌به‌صرفه
+- **گردش‌کارهای سرتاسری هوش مصنوعی** - از توسعهٔ مدل تا استقرار در محیط عملیاتی همراه با پایش مناسب
+- **بهینه‌سازی هزینه** - تخصیص هوشمند منابع و راهبردهای مقیاس‌پذیری برای بارهای کاری هوش مصنوعی
+- **یکپارچه‌سازی Microsoft Foundry** - اتصال یکپارچه به کاتالوگ مدل‌ها و نقاط پایانی Microsoft Foundry
+
+---
+
+## 🎯 کتابخانهٔ قالب‌ها و نمونه‌ها
+
+### ویژه: قالب‌های Microsoft Foundry
+**اگر در حال استقرار برنامه‌های هوش مصنوعی هستید، از اینجا شروع کنید!**
+
+> **توجه:** این قالب‌ها الگوهای گوناگون هوش مصنوعی را نشان می‌دهند. برخی نمونه‌های خارجی Azure Samples هستند و برخی دیگر پیاده‌سازی‌های محلی.
+
+| قالب | فصل | پیچیدگی | سرویس‌ها | نوع |
 |----------|---------|------------|----------|------|
-| [**شروع با چت AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | فصل ۲ | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | خارجی |
-| [**شروع با عوامل AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | فصل ۲ | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| خارجی |
-| [**دموی Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | فصل ۲ | ⭐⭐ | AzureOpenAI + Azure AI Search + App Service + Storage | خارجی |
-| [**شروع سریع برنامه چت OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | فصل ۲ | ⭐ | AzureOpenAI + Container Apps + Application Insights | خارجی |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | فصل ۵ | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | خارجی |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | فصل ۸ | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | خارجی |
-| [**راهکار چندعاملی خرده‌فروشی**](examples/retail-scenario.md) | فصل ۵ | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Storage + Container Apps + Cosmos DB | **محلی** |
+| [**شروع کار با گفت‌وگوی هوش مصنوعی**](https://github.com/Azure-Samples/get-started-with-ai-chat) | فصل ۲ | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | خارجی |
+| [**شروع کار با عامل‌های هوش مصنوعی**](https://github.com/Azure-Samples/get-started-with-ai-agents) | فصل ۲ | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| خارجی |
+| [**نمایش Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | فصل ۲ | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (پیش‌فرض) + Storage | خارجی |
+| [**شروع سریع برنامهٔ گفت‌وگوی OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | فصل ۲ | ⭐ | AzureOpenAI + Container Apps + Application Insights | خارجی |
+| [**عامل OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | فصل ۵ | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | خارجی |
+| [**گفت‌وگوی RAG شرکت Contoso**](https://github.com/Azure-Samples/contoso-chat) | فصل ۸ | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | خارجی |
+| [**راهکار چندعاملی خرده‌فروشی**](examples/retail-scenario.md) | فصل ۵ | ⭐⭐⭐⭐ | معماری پیشنهادی و چارچوب زیرساخت؛ پیاده‌سازی برنامه لازم است | **طرح اولیهٔ محلی** |
 
-### نمونه‌های منتخب: سناریوهای آموزشی کامل
-**قالب‌های برنامه آماده تولید مطابق با فصل‌های آموزشی**
+### ویژه: سناریوهای کامل یادگیری
+**قالب‌های برنامهٔ آمادهٔ محیط عملیاتی، مرتبط با فصل‌های یادگیری**
 
-| قالب | فصل آموزشی | پیچیدگی | نکته کلیدی یادگیری |
+| قالب | فصل یادگیری | پیچیدگی | نکتهٔ کلیدی یادگیری |
 |----------|------------------|------------|--------------|
-| [**شروع سریع برنامه چت openai**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | فصل ۲ | ⭐ | الگوهای ابتدایی استقرار AI |
-| [**دموی azure-search-openai**](https://github.com/Azure-Samples/azure-search-openai-demo) | فصل ۲ | ⭐⭐ | پیاده‌سازی RAG با Azure AI Search |
-| [**ai-document-processing**](https://github.com/Azure-Samples/ai-document-processing) | فصل ۴ | ⭐⭐ | یکپارچه‌سازی Document Intelligence |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | فصل ۵ | ⭐⭐⭐ | چارچوب عامل و فراخوانی توابع |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | فصل ۸ | ⭐⭐⭐ | ارکستراسیون هوش مصنوعی سازمانی |
-| [**راهکار چندعاملی خرده‌فروشی**](examples/retail-scenario.md) | فصل ۵ | ⭐⭐⭐⭐ | معماری چندعاملی با عوامل مشتری و موجودی |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | فصل ۲ | ⭐ | الگوهای پایهٔ استقرار هوش مصنوعی |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | فصل ۲ | ⭐⭐ | پیاده‌سازی RAG با Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | فصل ۲ | ⭐⭐ | گفت‌وگوی مبتنی بر عامل و آزمون‌های ارزیابی ویژهٔ نمونه |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | فصل ۵ | ⭐⭐⭐ | چارچوب عامل و فراخوانی تابع |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | فصل ۸ | ⭐⭐⭐ | هماهنگ‌سازی هوش مصنوعی سازمانی |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | فصل ۵ | ⭐⭐⭐⭐ | معماری چندعاملی با عامل‌های مشتری و موجودی |
 
 ### یادگیری بر اساس نوع نمونه
 
-> **📌 نمونه‌های محلی در مقابل خارجی:**  
-> **نمونه‌های محلی** (در این مخزن) = آماده استفاده فوری  
-> **نمونه‌های خارجی** (نمونه‌های Azure) = کلون از مخازن مرتبط
+> **📌 نمونه‌های محلی در برابر خارجی:**  
+> **نمونه‌های محلی** (در این مخزن) = برای آگاهی از وضعیت پیاده‌سازی و پیش‌نیازها، README نمونه را بررسی کنید
+> **نمونه‌های خارجی** (Azure Samples) = از مخزن‌های پیوندشده کلون بگیرید
 
-#### نمونه‌های محلی (آماده استفاده)
-- [**راهکار چندعاملی خرده‌فروشی**](examples/retail-scenario.md) - پیاده‌سازی کامل آماده تولید با قالب‌های ARM
-  - معماری چندعاملی (عوامل مشتری + موجودی)
-  - مانیتورینگ و ارزیابی جامع
-  - استقرار با یک کلیک از طریق قالب ARM
+#### نمونه‌های محلی (آمادهٔ استفاده)
+- [**راهکار چندعاملی خرده‌فروشی**](examples/retail-scenario.md) - طرح اولیهٔ معماری با چارچوب زیرساخت ARM
+  - نقش‌های پیشنهادی برای عامل‌های مشتری و موجودی
+  - پایش، ارزیابی و کد برنامه باید پیاده‌سازی و تأیید شوند
+  - تأمین منابع به‌تنهایی برنامهٔ خرده‌فروشیِ کارآمدی ایجاد نمی‌کند
 
 #### نمونه‌های محلی - برنامه‌های کانتینری (فصل‌های ۲ تا ۵)
 **نمونه‌های جامع استقرار کانتینر در این مخزن:**
+- [**نمونه‌های Container App**](examples/container-app/README.md) - راهنمای کامل استقرارهای کانتینری
+  - [API سادهٔ Flask](../../examples/container-app/simple-flask-api) - REST API پایه با مقیاس‌پذیری تا صفر
+  - [معماری ریزخدمت‌ها](../../examples/container-app/microservices) - نمونهٔ آموزشی دو سرویسی؛ سخت‌سازی برای محیط عملیاتی به کار بیشتری نیاز دارد
+  - الگوهای استقرار شروع سریع، محیط عملیاتی و پیشرفته
+  - راهنمایی دربارهٔ پایش، امنیت و بهینه‌سازی هزینه
 
-- [**نمونه‌های برنامه کانتینری**](examples/container-app/README.md) - راهنمای کامل استقرارهای کانتینری
-  - [API ساده Flask](../../examples/container-app/simple-flask-api) - API REST پایه با قابلیت مقیاس‌پذیری صفر
-  - [معماری میکروسرویس‌ها](../../examples/container-app/microservices) - استقرار چندخدمتی آماده تولید
-  - الگوهای شروع سریع، تولید و پیشرفته استقرار
-  - راهنمایی‌های مانیتورینگ، امنیت و بهینه‌سازی هزینه
-
-#### نمونه‌های خارجی - برنامه‌های ساده (فصل‌های ۱-۲)
-**برای شروع این مخازن نمونه Azure را کلون کنید:**
-- [برنامه وب ساده - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - الگوهای پایه استقرار
+#### نمونه‌های خارجی - برنامه‌های ساده (فصل‌های ۱ تا ۲)
+**برای شروع، این مخزن‌های Azure Samples را کلون کنید:**
+- [برنامهٔ وب ساده - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - الگوهای پایهٔ استقرار
 - [وب‌سایت ایستا - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - استقرار محتوای ایستا
-- [برنامه کانتینر - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - استقرار API REST
+- [برنامهٔ کانتینری - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - استقرار REST API
 
-#### نمونه‌های خارجی - یکپارچه‌سازی پایگاه داده (فصل‌های ۳-۴)  
-- [برنامه پایگاه داده - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - الگوهای اتصال پایگاه داده
-- [توابع + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - جریان داده بدون سرور
+#### نمونه‌های خارجی - یکپارچه‌سازی پایگاه داده (فصل‌های ۳ تا ۴)  
+- [برنامهٔ پایگاه داده - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - الگوهای اتصال به پایگاه داده
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - گردش‌کار دادهٔ بدون سرور
 
-#### نمونه‌های خارجی - الگوهای پیشرفته (فصل‌های ۴-۸)
-- [میکروسرویس‌های جاوا](https://github.com/Azure-Samples/java-microservices-aca-lab) - معماری چندخدمتی
-- [مشاغل برنامه‌های کانتینر](https://github.com/Azure-Samples/container-apps-jobs) - پردازش پس‌زمینه  
-- [خط لوله ML سازمانی](https://github.com/Azure-Samples/mlops-v2) - الگوهای آماده تولید ML
+#### نمونه‌های خارجی - الگوهای پیشرفته (فصل‌های ۴ تا ۸)
+- [میکروسرویس‌های Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - معماری‌های چندسرویسی
+- [کارهای Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - پردازش پس‌زمینه  
+- [خط لولهٔ یادگیری ماشین سازمانی](https://github.com/Azure/mlops-v2) - الگوهای مرجع MLOps؛ قالب آمادهٔ AZD نیست
 
-### مجموعه قالب‌های خارجی
-- [**گالری قالب رسمی AZD**](https://azure.github.io/awesome-azd/) - مجموعه گردآوری شده قالب‌های رسمی و جامعه
-- [**قالب‌های Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - مستندات قالب مایکروسافت لرن
-- [**فهرست نمونه‌ها**](examples/README.md) - نمونه‌های آموزشی محلی با توضیحات مفصل
+### مجموعه‌های قالب خارجی
+- [**گالری رسمی قالب‌های AZD**](https://azure.github.io/awesome-azd/) - مجموعه‌ای گزینش‌شده از قالب‌های رسمی و جامعه‌محور
+- [**قالب‌های Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - مستندات قالب در Microsoft Learn
+- [**پوشهٔ نمونه‌ها**](examples/README.md) - نمونه‌های آموزشی محلی همراه با توضیحات مفصل
 
 ---
 
-## 📚 منابع یادگیری و مراجع
+## 📚 منابع آموزشی و مراجع
 
 ### مراجع سریع
-- [**برگه تقلب دستورات**](resources/cheat-sheet.md) - دستورات اساسی azd سازماندهی شده بر اساس فصل
+- [**برگهٔ تقلب فرمان‌ها**](resources/cheat-sheet.md) - فرمان‌های ضروری azd، دسته‌بندی‌شده بر اساس فصل
 - [**واژه‌نامه**](resources/glossary.md) - اصطلاحات Azure و azd  
-- [**سؤالات متداول**](resources/faq.md) - پرسش‌های رایج سازمان‌یافته بر اساس فصل‌های آموزشی
+- [**پرسش‌های متداول**](resources/faq.md) - پرسش‌های رایج، دسته‌بندی‌شده بر اساس فصل آموزشی
 - [**راهنمای مطالعه**](resources/study-guide.md) - تمرین‌های جامع
 
 ### کارگاه‌های عملی
-- [**کارگاه آزمایشگاه AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - راه‌اندازی راه‌حل‌های AI خود برای استقرار با AZD (۲-۳ ساعت)
-- [**کارگاه تعاملی**](workshop/README.md) - تمرین‌های ۸ ماژوله با MkDocs و GitHub Codespaces
-  - پیروی از: معرفی → انتخاب → اعتبارسنجی → تحلیل → پیکربندی → سفارشی‌سازی → جمع‌بندی → پایان
+- [**آزمایشگاه کارگاه هوش مصنوعی**](docs/chapter-02-ai-development/ai-workshop-lab.md) - راهکارهای هوش مصنوعی خود را برای استقرار با AZD آماده کنید (۲ تا ۳ ساعت)
+- [**کارگاه تعاملی**](workshop/README.md) - تمرین‌های هدایت‌شده در ۸ ماژول، با MkDocs و GitHub Codespaces
+  - شامل: مقدمه → انتخاب → اعتبارسنجی → تجزیه‌وتحلیل → پیکربندی → سفارشی‌سازی → حذف → جمع‌بندی
 
-### منابع یادگیری خارجی
+### منابع آموزشی خارجی
 - [مستندات Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [مرکز معماری Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [ماشین حساب قیمت Azure](https://azure.microsoft.com/pricing/calculator/)
+- [ماشین‌حساب قیمت‌گذاری Azure](https://azure.microsoft.com/pricing/calculator/)
 - [وضعیت Azure](https://status.azure.com/)
 
-### مهارت‌های عامل AI برای ویرایشگر شما
-- [**مهارت‌های Microsoft Azure در skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - ۳۷ مهارت عامل باز متن برای AI Azure، Foundry، استقرار، تشخیص، بهینه‌سازی هزینه و بیشتر. آن‌ها را در GitHub Copilot، Cursor، Claude Code یا هر عامل پشتیبانی شده نصب کنید:
+### مهارت‌های عامل هوش مصنوعی برای ویرایشگرتان
+- [**مهارت‌های Microsoft Azure در skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - ۳۷ مهارت باز برای عامل‌ها در زمینهٔ هوش مصنوعی Azure، Foundry، استقرار، عیب‌یابی، بهینه‌سازی هزینه و موارد دیگر. آن‌ها را در GitHub Copilot، Cursor، Claude Code یا هر عامل پشتیبانی‌شده‌ای نصب کنید:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
@@ -779,55 +777,55 @@ cd azd-for-beginners/workshop
 
 ## 🔧 راهنمای سریع عیب‌یابی
 
-**مشکلات رایج مبتدیان و راه‌حل‌های فوری:**
+**مشکلات رایجی که تازه‌کارها با آن روبه‌رو می‌شوند و راه‌حل‌های فوری:**
 
 <details>
-<summary><strong>❌ "فرمان azd پیدا نشد"</strong></summary>
+<summary><strong>❌ «azd: فرمان پیدا نشد»</strong></summary>
 
 ```bash
-# ابتدا AZD را نصب کنید
-# ویندوز (PowerShell):
+# Install AZD first
+# Windows (PowerShell):
 winget install microsoft.azd
 
-# مک‌اواس:
+# macOS:
 brew tap azure/azd && brew install azd
 
-# لینوکس:
+# Linux:
 curl -fsSL https://aka.ms/install-azd.sh | bash
 
-# نصب را تأیید کنید
+# Verify installation
 azd version
 ```
 </details>
 
 <details>
-<summary><strong>❌ "اشتراک یافت نشد" یا "اشتراک تنظیم نشده"</strong></summary>
+<summary><strong>❌ «اشتراکی پیدا نشد» یا «اشتراک تنظیم نشده است»</strong></summary>
 
 ```bash
-# فهرست اشتراک‌های موجود
+# List available subscriptions
 az account list --output table
 
-# تنظیم اشتراک پیش‌فرض
+# Set default subscription
 az account set --subscription "<subscription-id-or-name>"
 
-# تنظیم برای محیط AZD
+# Set for AZD environment
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 
-# تأیید اعتبار
+# Verify
 az account show
 ```
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" یا "حد اعتبار مصرف شده"</strong></summary>
+<summary><strong>❌ «InsufficientQuota» یا «از سهمیه فراتر رفتید»</strong></summary>
 
 ```bash
-# آزمایش منطقه‌های مختلف Azure
+# Try different Azure region
 azd env set AZURE_LOCATION "westus2"
 azd up
 
-# یا استفاده از SKUهای کوچکتر در توسعه
-# ویرایش infra/main.parameters.json:
+# Or use smaller SKUs in development
+# Edit infra/main.parameters.json:
 {
   "sku": "B1"  // Instead of "P1V2"
 }
@@ -835,180 +833,177 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ مشکل در میانه اجرای دستور "azd up"</strong></summary>
+<summary><strong>❌ اجرای «azd up» در میانهٔ کار ناموفق می‌شود</strong></summary>
 
 ```bash
-# گزینه ۱: پاک‌سازی و تلاش مجدد
-azd down --force --purge
-azd up
+# Option 1: Inspect the error and retry after correcting its cause
+azd show
+azd up --debug
 
-# گزینه ۲: فقط زیرساخت را اصلاح کنید
+# Option 2: Just fix infrastructure
 azd provision
 
-# گزینه ۳: وضعیت دقیق را بررسی کنید
+# Option 3: Check detailed status
 azd show
 
-# گزینه ۴: لاگ‌ها را در Azure Monitor بررسی کنید
+# Option 4: Check logs in Azure Monitor
 azd monitor --logs
 ```
 </details>
 
 <details>
-<summary><strong>❌ "خطای احراز هویت" یا "توکن منقضی شده"</strong></summary>
+<summary><strong>❌ «احراز هویت ناموفق بود» یا «توکن منقضی شده است»</strong></summary>
 
 ```bash
-# مجدداً تأیید هویت برای AZD
+# Re-authenticate for AZD
 azd auth logout
 azd auth login
 
-# اختیاری: اگر فرمان‌های az را اجرا می‌کنید، Azure CLI را نیز به‌روزرسانی کنید
+# Optional: refresh Azure CLI too if you are running az commands
 az logout
 az login
 
-# تایید صحت احراز هویت
+# Verify authentication
 az account show
 ```
 </details>
 
 <details>
-<summary><strong>❌ "منبع از قبل وجود دارد" یا تعارض نام‌ها</strong></summary>
+<summary><strong>❌ «منبع از قبل وجود دارد» یا تداخل در نام‌گذاری</strong></summary>
 
 ```bash
-# AZD نام‌های منحصر به فرد تولید می‌کند، اما در صورت تداخل:
-azd down --force --purge
-
-# سپس با محیط جدید دوباره تلاش کنید
+# Inspect the conflicting resource before changing or deleting anything.
+# For an isolated new deployment, create a separate environment:
 azd env new dev-v2
 azd up
 ```
 </details>
 
 <details>
-<summary><strong>❌ استقرار قالب‌ها بیش از حد طول می‌کشد</strong></summary>
+<summary><strong>❌ استقرار قالب بیش از حد طول می‌کشد</strong></summary>
 
-**زمان انتظار معمول:**
-- برنامه وب ساده: ۵-۱۰ دقیقه
-- برنامه با پایگاه داده: ۱۰-۱۵ دقیقه
-- برنامه‌های AI: ۱۵-۲۵ دقیقه (راه‌اندازی OpenAI کند است)
+**زمان‌های انتظار معمول:**
+- برنامهٔ وب ساده: ۵ تا ۱۰ دقیقه
+- برنامه همراه با پایگاه داده: ۱۰ تا ۱۵ دقیقه
+- برنامه‌های هوش مصنوعی: ۱۵ تا ۲۵ دقیقه (تأمین OpenAI کند است)
 
 ```bash
-# بررسی پیشرفت
+# Check progress
 azd show
 
-# اگر بیش از ۳۰ دقیقه گیر کردید، پورتال Azure را بررسی کنید:
+# If stuck >30 minutes, check Azure Portal:
 azd monitor --overview
-# به دنبال استقرارهای ناموفق بگردید
+# Look for failed deployments
 ```
 </details>
 
 <details>
-<summary><strong>❌ "دسترسی ممنوع" یا "عدم اجازه"</strong></summary>
+<summary><strong>❌ «اجازه رد شد» یا «دسترسی ممنوع است»</strong></summary>
 
 ```bash
-# نقش Azure خود را بررسی کنید
+# Check your Azure role
 az role assignment list --assignee $(az account show --query user.name -o tsv)
 
-# حداقل به نقش "همکار" نیاز دارید
-# از مدیر Azure خود بخواهید تا اعطا کند:
-# - همکار (برای منابع)
-# - مدیر دسترسی کاربران (برای تخصیص نقش‌ها)
+# You need at least "Contributor" role
+# Ask your Azure admin to grant:
+# - Contributor (for resources)
+# - User Access Administrator (for role assignments)
 ```
 </details>
 
 <details>
-<summary><strong>❌ نمی‌توان آدرس برنامه مستقر شده را پیدا کرد</strong></summary>
+<summary><strong>❌ نشانی اینترنتی برنامهٔ مستقرشده را پیدا نمی‌کنم</strong></summary>
 
 ```bash
-# نمایش تمام نقاط انتهایی سرویس
+# Show all service endpoints
 azd show
 
-# یا باز کردن پرتال آزور
+# Or open Azure Portal
 azd monitor
 
-# بررسی سرویس خاص
+# Check specific service
 azd env get-values
-# جستجو برای متغیرهای *_URL
+# Look for *_URL variables
 ```
 </details>
 
 ### 📚 منابع کامل عیب‌یابی
 
-- **راهنمای مشکلات رایج:** [راه‌حل‌های دقیق](docs/chapter-07-troubleshooting/common-issues.md)
-- **مسائل خاص AI:** [عیب‌یابی AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **راهنمای اشکال‌زدایی:** [اشکال‌زدایی گام به گام](docs/chapter-07-troubleshooting/debugging.md)
-- **کمک بگیرید:** [Discord Azure](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **راهنمای مشکلات رایج:** [راه‌حل‌های مفصل](docs/chapter-07-troubleshooting/common-issues.md)
+- **مشکلات ویژهٔ هوش مصنوعی:** [عیب‌یابی هوش مصنوعی](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **راهنمای اشکال‌زدایی:** [اشکال‌زدایی گام‌به‌گام](docs/chapter-07-troubleshooting/debugging.md)
+- **دریافت راهنمایی:** [Discord آژور](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
 ## 🎓 پایان دوره و گواهی‌نامه
 
 ### پیگیری پیشرفت
-پیشرفت یادگیری خود را در هر فصل دنبال کنید:
+پیشرفت آموزشی خود را در هر فصل پیگیری کنید:
 
-- [ ] **فصل ۱**: پایه و شروع سریع ✅
-- [ ] **فصل ۲**: توسعه هوش مصنوعی محور ✅  
+- [ ] **فصل ۱**: مبانی و شروع سریع ✅
+- [ ] **فصل ۲**: توسعه با رویکرد هوش مصنوعی در اولویت ✅  
 - [ ] **فصل ۳**: پیکربندی و احراز هویت ✅
-- [ ] **فصل ۴**: زیرساخت به عنوان کد و استقرار ✅
-- [ ] **فصل ۵**: راهکارهای چندعاملی AI ✅
+- [ ] **فصل ۴**: زیرساخت به‌عنوان کد و استقرار ✅
+- [ ] **فصل ۵**: راهکارهای هوش مصنوعی چندعاملی ✅
 - [ ] **فصل ۶**: اعتبارسنجی و برنامه‌ریزی پیش از استقرار ✅
 - [ ] **فصل ۷**: عیب‌یابی و اشکال‌زدایی ✅
 - [ ] **فصل ۸**: الگوهای تولید و سازمانی ✅
 
-### تأیید یادگیری
-پس از پایان هر فصل، دانش خود را تأیید کنید با:
-1. **تمرین عملی**: تکمیل استقرار عملی فصل
-2. **بررسی دانش**: مرور بخش سؤالات متداول فصل شما
-3. **بحث جامعه**: اشتراک تجربه خود در Discord Azure
-4. **فصل بعدی**: رفتن به سطح پیچیدگی بعدی
+### ارزیابی یادگیری
+پس از تکمیل هر فصل، دانش خود را با این کارها ارزیابی کنید:
+1. **تمرین عملی**: استقرار عملی فصل را انجام دهید
+2. **سنجش دانش**: بخش پرسش‌های متداول فصل را مرور کنید
+3. **گفت‌وگوی اجتماعی**: تجربهٔ خود را در Discord آژور به اشتراک بگذارید
+4. **فصل بعدی**: به سطح پیچیدگی بعدی بروید
 
-### مزایای پایان دوره
-بعد از اتمام همه فصل‌ها، شما خواهید داشت:
-- **تجربه تولید**: برنامه‌های واقعی AI مستقر شده در Azure
-- **مهارت‌های حرفه‌ای**: توانایی استقرار آماده سازمان  
-- **شناخت جامعه**: عضو فعال جامعه توسعه‌دهندگان Azure
-- **پیشرفت شغلی**: تخصص‌های پرتقاضای AZD و استقرار AI
+### مزایای تکمیل دوره
+با تکمیل همهٔ فصل‌ها، این دستاوردها را خواهید داشت:
+- **تجربهٔ عملی در محیط تولید**: استقرار برنامه‌های واقعی هوش مصنوعی در Azure
+- **مهارت‌های حرفه‌ای**: توانایی‌های استقرار آمادهٔ محیط سازمانی  
+- **شناخته‌شدن در جامعه**: عضوی فعال در جامعهٔ توسعه‌دهندگان Azure
+- **پیشرفت شغلی**: تخصص پرتقاضا در AZD و استقرار هوش مصنوعی
 
 ---
 
 ## 🤝 جامعه و پشتیبانی
 
-### گرفتن کمک و پشتیبانی
-- **مسائل فنی**: [گزارش اشکال و درخواست ویژگی](https://github.com/microsoft/azd-for-beginners/issues)
-- **سؤالات یادگیری**: [جامعه Discord Microsoft Azure](https://discord.gg/microsoft-azure) و [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **کمک خاص AI**: به [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG) بپیوندید
+### دریافت راهنمایی و پشتیبانی
+- **مشکلات فنی**: [گزارش اشکال‌ها و درخواست قابلیت‌ها](https://github.com/microsoft/azd-for-beginners/issues)
+- **پرسش‌های آموزشی**: [جامعهٔ Microsoft Azure در Discord](https://discord.gg/microsoft-azure) و [![Discord مربوط به Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **راهنمایی ویژهٔ هوش مصنوعی**: به اینجا بپیوندید: [![Discord مربوط به Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **مستندات**: [مستندات رسمی Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### بینش‌های جامعه از Microsoft Foundry Discord
+### دیدگاه‌های جامعه در Discord مربوط به Microsoft Foundry
 
-**نتایج نظرسنجی اخیر از کانال #Azure:**
-- **۴۵٪** از توسعه‌دهندگان می‌خواهند AZD را برای بارهای کاری AI استفاده کنند
-- **چالش‌های اصلی**: استقرار چندخدمتی، مدیریت اعتبارنامه، آمادگی تولید  
-- **بیشترین درخواست‌ها**: قالب‌های خاص AI، راهنمایی‌های عیب‌یابی، بهترین شیوه‌ها
+**موضوعاتی که جامعه درباره‌شان گفت‌وگو می‌کند:**
+- استقرارهای چندسرویسی، مدیریت اعتبارنامه‌ها و آمادگی برای محیط تولید
+- قالب‌های ویژهٔ هوش مصنوعی، راهنماهای عیب‌یابی و بهترین روش‌ها
 
-**به جامعه ما بپیوندید تا:**
-- تجربیات AZD + AI خود را به اشتراک بگذارید و کمک بگیرید
-- به نسخه‌های پیش‌نمایش اولیه قالب‌های جدید AI دسترسی داشته باشید
-- به بهبود بهترین شیوه‌های استقرار AI کمک کنید
-- به توسعه ویژگی‌های آینده AI + AZD تأثیر بگذارید
+**به جامعهٔ ما بپیوندید تا:**
+- تجربه‌های AZD و هوش مصنوعی خود را به اشتراک بگذارید و راهنمایی بگیرید
+- به پیش‌نمایش‌های اولیهٔ قالب‌های جدید هوش مصنوعی دسترسی پیدا کنید
+- در بهترین روش‌های استقرار هوش مصنوعی مشارکت کنید
+- بر توسعهٔ قابلیت‌های آیندهٔ هوش مصنوعی و AZD اثر بگذارید
 
 ### مشارکت در دوره
-ما مشارکت‌ها را خوش‌آمد می‌گوییم! لطفاً راهنمای [مشارکت](CONTRIBUTING.md) ما را برای جزئیات درباره:
-- **بهبود محتوا**: ارتقاء فصل‌ها و نمونه‌های موجود
-- **نمونه‌های جدید**: افزودن سناریوها و قالب‌های واقعی  
-- **ترجمه**: کمک به حفظ پشتیبانی چندزبانه
-- **گزارش اشکال**: بهبود دقت و وضوح
-- **استانداردهای جامعه**: پیروی از دستورالعمل‌های فراگیر جامعه ما
+از مشارکت شما استقبال می‌کنیم! لطفاً برای آگاهی از جزئیات دربارهٔ موارد زیر، [راهنمای مشارکت](CONTRIBUTING.md) را بخوانید:
+- **بهبود محتوا**: فصل‌ها و نمونه‌های موجود را بهتر کنید
+- **نمونه‌های جدید**: سناریوها و قالب‌های دنیای واقعی اضافه کنید  
+- **ترجمه**: به حفظ پشتیبانی چندزبانه کمک کنید
+- **گزارش اشکال‌ها**: دقت و وضوح را بهبود دهید
+- **استانداردهای جامعه**: از دستورالعمل‌های جامعهٔ فراگیر ما پیروی کنید
 
 ---
 
 ## 📄 اطلاعات دوره
 
 ### مجوز
-این پروژه تحت مجوز MIT است - برای جزئیات به فایل [LICENSE](../../LICENSE) مراجعه کنید.
+این پروژه تحت مجوز MIT منتشر شده است؛ برای جزئیات به فایل [LICENSE](../../LICENSE) مراجعه کنید.
 
-### منابع مرتبط یادگیری مایکروسافت
+### منابع آموزشی مرتبط از Microsoft
 
-تیم ما دوره‌های جامع دیگری نیز تولید می‌کند:
+تیم ما دوره‌های آموزشی جامع دیگری نیز ارائه می‌کند:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1017,51 +1012,50 @@ azd env get-values
 [![LangChain برای مبتدیان](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
+### Azure / Edge / MCP / عامل‌ها
 [![AZD برای مبتدیان](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI برای مبتدیان](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![هوش مصنوعی لبه‌ای برای مبتدیان](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP برای مبتدیان](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents برای مبتدیان](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![عامل‌های هوش مصنوعی برای مبتدیان](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### سری AI مولد
-[![AI مولد برای مبتدیان](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI مولد (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![AI مولد (جاوا)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-
-[![هوش مصنوعی تولیدی (جاوااسکریپت)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### آموزش اصلی
-[![یادگیری ماشین برای تازه‌کارها](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![علم داده برای تازه‌کارها](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![هوش مصنوعی برای تازه‌کارها](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![امنیت سایبری برای تازه‌کارها](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![توسعه وب برای تازه‌کارها](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![اینترنت اشیاء برای تازه‌کارها](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![توسعه XR برای تازه‌کارها](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### مجموعهٔ هوش مصنوعی مولد
+[![هوش مصنوعی مولد برای مبتدیان](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![هوش مصنوعی مولد (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![هوش مصنوعی مولد (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![هوش مصنوعی مولد (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### سری کوپایلوت
-[![کوپایلوت برای برنامه‌نویسی جفتی با هوش مصنوعی](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![کوپایلوت برای C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![ماجراجویی کوپایلوت](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### یادگیری پایه
+[![یادگیری ماشین برای مبتدیان](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![علم داده برای مبتدیان](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![هوش مصنوعی برای مبتدیان](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![امنیت سایبری برای مبتدیان](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![توسعهٔ وب برای مبتدیان](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![اینترنت اشیا برای مبتدیان](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![توسعهٔ XR برای مبتدیان](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### مجموعهٔ Copilot
+[![Copilot برای برنامه‌نویسی دونفره با هوش مصنوعی](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot برای C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![ماجراجویی با Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ ناوبری دوره
+## 🗺️ راهبری دوره
 
-**🚀 آماده شروع یادگیری هستید؟**
+**🚀 آماده‌اید یادگیری را آغاز کنید?**
 
-**تازه‌کارها**: با [فصل 1: پایه و شروع سریع](#-chapter-1-foundation--quick-start) شروع کنید  
-**توسعه‌دهندگان هوش مصنوعی**: به [فصل 2: توسعه هوش مصنوعی محور](#-chapter-2-ai-first-development-recommended-for-ai-developers) بروید  
-**توسعه‌دهندگان باتجربه**: با [فصل 3: پیکربندی و احراز هویت](#️-chapter-3-configuration--authentication) شروع کنید
+**مبتدیان**: از اینجا شروع کنید: [فصل ۱: مبانی و شروع سریع](#-chapter-1-foundation--quick-start)  
+**توسعه‌دهندگان هوش مصنوعی**: به این بخش بروید: [فصل ۲: توسعه با رویکرد هوش مصنوعی در اولویت](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**توسعه‌دهندگان باتجربه**: از اینجا آغاز کنید: [فصل ۳: پیکربندی و احراز هویت](#️-chapter-3-configuration--authentication)
 
-**گام‌های بعدی**: [شروع فصل 1 - مبانی AZD](docs/chapter-01-foundation/azd-basics.md) →
+**گام‌های بعدی**: [شروع فصل ۱ - مبانی AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

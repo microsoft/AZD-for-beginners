@@ -1,784 +1,239 @@
-# Retail Multi-Agent Solution - Infrastructure Template
+# 零售多智能体基础设施脚手架
 
-**Chapter 5: Production Deployment Package**
-- **📚 Course Home**: [AZD 初学者指南](../../README.md)
-- **📖 Related Chapter**: [第 5 章：多代理 AI 解决方案](../../README.md#-chapter-5-multi-agent-ai-solutions-advanced)
-- **📝 Scenario Guide**: [完整架构](../retail-scenario.md)
-- **🎯 Quick Deploy**: [一键部署](#-quick-deployment)
+**高级架构示例——不是可运行的多智能体应用程序.**
 
-> **⚠️ 仅限基础设施模板**  
-> 此 ARM 模板部署 **Azure 资源**，用于多代理系统。  
->  
-> **部署内容（15-25 分钟）：**
-> - ✅ Microsoft Foundry 模型（gpt-4.1、gpt-4.1-mini、跨 3 个区域的 embeddings）
-> - ✅ AI Search 服务（空白，已准备好创建索引）
-> - ✅ 容器应用（占位镜像，准备部署您的代码）
-> - ✅ 存储、Cosmos DB、Key Vault、Application Insights
->  
-> **未包含（需要开发）：**
-> - ❌ 代理实现代码（Customer Agent、Inventory Agent）
-> - ❌ 路由逻辑和 API 端点
-> - ❌ 前端聊天 UI
-> - ❌ 搜索索引模式和数据管道
-> - ❌ **预计开发工时：80-120 小时**
->  
-> **使用此模板的场景：**
-> - ✅ 您想为多代理项目预配 Azure 基础设施
-> - ✅ 您计划单独开发代理实现
-> - ✅ 您需要面向生产的基础设施基线
->  
-> **不适用的场景：**
-> - ❌ 您期望立即获得可运行的多代理演示
-> - ❌ 您在寻找完整的应用程序代码示例
+[课程主页](../../README.md) ·
+[第 5 章](../../docs/chapter-05-multi-agent/README.md) ·
+[架构蓝图](../retail-scenario.md)
 
-## Overview
+## 此部署会创建什么
 
-该目录包含一个用于部署多代理客户支持系统<strong>基础设施基础</strong>的完整 Azure 资源管理器 (ARM) 模板。该模板会预配所有必要的 Azure 服务，进行适当配置并互联，为您的应用程序开发做好准备。
+此目录包含 ARM 模板、参数和 Bash 部署脚本。
+此处 **没有 `azure.yaml` 零售应用程序源代码**.
 
-**部署完成后，您将拥有：** 面向生产的 Azure 基础设施  
-**要完成系统，您需要：** 代理代码、前端 UI 和数据配置（参见 [Architecture Guide](../retail-scenario.md)）
+| 资源 | 预配后的实际状态 |
+|---|---|
+| 主 Azure OpenAI 帐户 | `gpt-4.1-chat` 使用 `gpt-4.1` 版本的部署 `2025-04-14`, `GlobalStandard` |
+| 辅助 OpenAI 帐户 (可选) | `gpt-4.1-mini-inventory`，模型 `gpt-4.1-mini` 版本 `2025-04-14`, `GlobalStandard` |
+| 嵌入帐户 (可选) | `text-embedding-ada-002` 版本 `2`, `Standard`；没有索引管道 |
+| 评分器 OpenAI 帐户 | `gpt-4.1-grader`，模型 `gpt-4.1` 版本 `2025-04-14`, `GlobalStandard`；没有评估器 |
+| AI Search | 空服务；没有索引或文档 |
+| 存储 | 为空 `documents` 和 `uploads` Blob 容器 |
+| Cosmos DB | 无服务器帐户、 `chathistory` 数据库、 `conversations` 按以下项分区的容器： `/userId`，项 TTL 为 30 天 |
+| Container Apps | 路由器和前端均运行 `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` 在端口 80 上 |
+| Key Vault (可选) | 空的、启用了 RBAC 的保管库； <strong>没有机密或角色分配</strong> |
+| Application Insights / Log Analytics (可选) | 资源和环境日志收集；没有自定义应用程序检测、警报或仪表板 |
+| Document Intelligence | S0 帐户；没有文档处理工作流 |
 
-## 🎯 What Gets Deployed
+旧版 Bing Search v7 已于 2025 年 8 月 11 日停用，且 <strong>未预配</strong>.
+未实现替代的 Web 接地集成。
 
-### Core Infrastructure (Status After Deployment)
+**不包括:** 客户/库存智能体、路由器 `/chat` API、前端聊天 UI、
+搜索架构或引入脚本、Azure Container Registry、专用终结点、
+托管标识、RBAC 分配、自动故障转移、Front Door、红队
+扫描器、评估 CLI、身份验证或 CI/CD。
 
-✅ **Microsoft Foundry 模型服务**（已准备好进行 API 调用）
-  - 主区域：gpt-4.1 部署（20K TPM 容量）
-  - 次要区域：gpt-4.1-mini 部署（10K TPM 容量）
-  - 第三区域：文本嵌入模型（30K TPM 容量）
-  - 评估区域：gpt-4.1 grader 模型（15K TPM 容量）
-  - **状态：** 完全可用 - 可立即进行 API 调用
+ARM 成功消息只能确认资源已预配，不能证明
+应用程序功能、安全性、可用性或生产就绪性。
 
-✅ **Azure AI Search**（空白 - 已准备好配置）
-  - 启用向量搜索功能
-  - 标准层，1 分区，1 副本
-  - **状态：** 服务正在运行，但需要创建索引
-  - **需要的操作：** 根据您的模式创建搜索索引
+## 先决条件和成本
 
-✅ **Azure 存储帐户**（空白 - 已准备好上传）
-  - Blob 容器： `documents`、`uploads`
-  - 安全配置（仅 HTTPS、无公共访问）
-  - **状态：** 已准备好接收文件
-  - **需要的操作：** 上传您的产品数据和文档
-
-⚠️ **Container Apps 环境**（已部署占位镜像）
-  - Agent router 应用（nginx 默认镜像）
-  - 前端应用（nginx 默认镜像）
-  - 已配置自动缩放（0-10 实例）
-  - **状态：** 正在运行占位容器
-  - **需要的操作：** 构建并部署您的代理应用
-
-✅ **Azure Cosmos DB**（空白 - 已准备好存储数据）
-  - 预配置数据库和容器
-  - 针对低延迟操作进行优化
-  - 启用 TTL 以自动清理
-  - **状态：** 已准备好存储聊天历史
-
-✅ **Azure Key Vault**（可选 - 已准备好存储机密）
-  - 启用软删除
-  - 为托管标识配置 RBAC
-  - **状态：** 已准备好存储 API 密钥和连接字符串
-
-✅ **Application Insights**（可选 - 监控已启用）
-  - 连接到 Log Analytics 工作区
-  - 配置自定义指标和警报
-  - **状态：** 已准备好接收来自您的应用的遥测
-
-✅ **Document Intelligence**（已准备好进行 API 调用）
-  - S0 层，面向生产工作负载
-  - **状态：** 已准备好处理上传的文档
-
-✅ **Bing Search API**（已准备好进行 API 调用）
-  - S1 层，面向实时搜索
-  - **状态：** 已准备好执行网页搜索查询
-
-### Deployment Modes
-
-| Mode | OpenAI Capacity | Container Instances | Search Tier | Storage Redundancy | Best For |
-|------|-----------------|---------------------|-------------|-------------------|----------|
-| **Minimal** | 10K-20K TPM | 0-2 replicas | Basic | LRS (Local) | 开发/测试、学习、概念验证 |
-| **Standard** | 30K-60K TPM | 2-5 replicas | Standard | ZRS (Zone) | 生产、中等流量（<10K 用户） |
-| **Premium** | 80K-150K TPM | 5-10 replicas, zone-redundant | Premium | GRS (Geo) | 企业、高流量（>10K 用户）、99.99% SLA |
-
-**成本影响：**
-- **Minimal → Standard：** 约 4 倍成本增加（$100-370/月 → $420-1,450/月）
-- **Standard → Premium：** 约 3 倍成本增加（$420-1,450/月 → $1,150-3,500/月）
-- **选择依据：** 预期负载、SLA 要求、预算限制
-
-**容量规划：**
-- **TPM (Tokens Per Minute)：** 所有模型部署的总和
-- **容器实例：** 自动缩放范围（最小-最大副本数）
-- **搜索层级：** 影响查询性能和索引大小限制
-
-## 📋 Prerequisites
-
-### Required Tools
-1. **Azure CLI** (version 2.50.0 or higher)
-   ```bash
-   az --version  # 检查版本
-   az login      # 验证身份
-   ```
-
-2. **Active Azure subscription** with Owner or Contributor access
-   ```bash
-   az account show  # 验证订阅
-   ```
-
-### Required Azure Quotas
-
-在部署之前，请在目标区域验证配额是否充足：
+- Bash (Git Bash/Windows 上的 WSL) 以及
+  [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- 具有创建所有所列资源权限的订阅。
+- 检查 **每个模型/版本/在所选区域中的 SKU 是否可用，** 以及
+  订阅配额。默认值仅供示例，不作保证。
+  请参阅 [模型可用性](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- 选择一个专用资源组，以便测试后删除。
 
 ```bash
-# 检查 Microsoft Foundry 模型在您所在地区的可用性
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --location eastus2
-
-# 验证 OpenAI 配额（以 gpt-4.1 为例）
-az cognitiveservices usage list \
-  --location eastus2 \
-  --query "[?name.value=='OpenAI.Standard.gpt-4.1']"
-
-# 检查容器应用的配额
-az provider show \
-  --namespace Microsoft.App \
-  --query "resourceTypes[?resourceType=='managedEnvironments'].locations"
+az version
+az login
+az account show --query "{subscription:id,name:name}" -o table
+az cognitiveservices usage list --location eastus2 -o table
 ```
 
-**最低所需配额：**
-- **Microsoft Foundry 模型：** 跨区域 3-4 个模型部署
-  - gpt-4.1：20K TPM（每分钟令牌数）
-  - gpt-4.1-mini：10K TPM
-  - `text-embedding-ada-002`：30K TPM
-  - **注意：** gpt-4.1 在某些区域可能有候补名单 - 请检查 [model availability](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- **Container Apps：** 托管环境 + 2-10 个容器实例
-- **AI Search：** 标准层（Basic 层不足以支持向量搜索）
-- **Cosmos DB：** 标准预配吞吐量
+默认位置：主区域 `eastus2`、辅助区域 `westus2`、嵌入区域 `francecentral`;
+评分器默认使用主区域，除非提供 `graderLocation` 。
+`--no-multi-region` 会跳过辅助帐户和嵌入帐户；不会跳过
+评分器帐户。
 
-**如果配额不足：**
-1. 转到 Azure 门户 → Quotas → 请求增加
-2. 或使用 Azure CLI：
-   ```bash
-   az support tickets create \
-     --ticket-name "OpenAI-Quota-Increase" \
-     --severity "minimal" \
-     --description "Request quota increase for Microsoft Foundry Models gpt-4.1 in eastus2"
-   ```
-3. 考虑可用性的替代区域
+即使 Search 为空，只要已预配就会产生费用。Container Apps 最小副本数、
+存储冗余、Cosmos DB 请求/存储、模型令牌、Document Intelligence
+调用和日志引入/存储都可能增加费用。不存在 **固定或经过验证的
+月度总费用**. 请使用以下工具估算确切 SKU 的费用：
+[Azure 定价计算器](https://azure.microsoft.com/pricing/calculator/) 并
+在部署前配置预算。
 
-## 🚀 Quick Deployment
+### 部署模式
 
-### Option 1: Using Azure CLI
+这些设置表示资源规模， **并非生产或 SLA 认证**:
+
+| 模式 | 聊天 / mini / 嵌入 / 评分器容量单位 | 路由器副本数 | 前端副本数 | Search 层级 | 存储 |
+|---|---|---|---|---|---|
+| 最小 | 10 / 10 / 20 / 5 | 0–3 | 1–2 | basic，1 个副本 | Standard_LRS |
+| 标准 | 20 / 15 / 30 / 15 | 1–3 | 1–2 | standard，1 个副本 | Standard_ZRS |
+| 高级 | 40 / 30 / 60 / 30 | 1–10 | 1–5 | standard2，2 个副本 | Standard_GRS |
+
+模型容量单位因模型/SKU 而异；不要将它们相加并视为通用 TPM
+保证。Premium 不会启用具有区域冗余的 Container Apps：这需要
+额外的网络设计。Basic Search 支持向量搜索，但受
+服务限制约束；它并非天生与向量不兼容。
+
+## 🚀 快速部署
+
+请先查看 `azuredeploy.json` 和 `azuredeploy.parameters.json` 。以下命令
+会 **创建会产生费用的 Azure 资源，**; 并非离线检查。
+
+在存储库根目录中运行：
 
 ```bash
-# 克隆或下载模板文件
-git clone <repository-url>
 cd examples/retail-multiagent-arm-template
-
-# 使部署脚本可执行
-chmod +x deploy.sh
-
-# 使用默认设置部署
-./deploy.sh -g myResourceGroup
-
-# 为生产环境部署并启用高级功能
-./deploy.sh -g myProdRG -e prod -m premium -l eastus2
+bash deploy.sh --help
+bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-### Option 2: Using Azure Portal
+此脚本使用相对于脚本自身目录的路径，检查登录状态/工具/参数，
+在资源组不存在时创建该资源组，验证部署、预配资源，并
+显示非机密输出。无需也不会执行 `jq`、数据填充、机密检索或
+部署后应用程序设置。
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fmicrosoft%2Fazd-for-beginners%2Fmain%2Fexamples%2Fretail-multiagent-arm-template%2Fazuredeploy.json)
-
-### Option 3: Using Azure CLI directly
+脚本的默认命令行值会覆盖参数文件中的对应值。要设置辅助
+和第三级/区域等选项，请编辑参数文件；如果需要任意参数覆盖，请使用直接 CLI 部署：
+。
 
 ```bash
-# 创建资源组
-az group create --name myResourceGroup --location eastus2
-
-# 部署模板
+az group create --name retail-learning-rg --location eastus2
 az deployment group create \
-  --resource-group myResourceGroup \
-  --template-file azuredeploy.json \
-  --parameters azuredeploy.parameters.json
-```
-
-## ⏱️ Deployment Timeline
-
-### What to Expect
-
-| Phase | Duration | What Happens |
-|-------|----------|--------------||
-| **Template Validation** | 30-60 seconds | Azure 验证 ARM 模板语法和参数 |
-| **Resource Group Setup** | 10-20 seconds | 创建资源组（如有需要） |
-| **OpenAI Provisioning** | 5-8 minutes | 创建 3-4 个 OpenAI 帐户并部署模型 |
-| **Container Apps** | 3-5 minutes | 创建环境并部署占位容器 |
-| **Search & Storage** | 2-4 minutes | 预配 AI Search 服务和存储帐户 |
-| **Cosmos DB** | 2-3 minutes | 创建数据库并配置容器 |
-| **Monitoring Setup** | 2-3 minutes | 设置 Application Insights 和 Log Analytics |
-| **RBAC Configuration** | 1-2 minutes | 配置托管标识和权限 |
-| **Total Deployment** | **15-25 minutes** | 基础设施部署完成 |
-
-**部署后：**
-- ✅ **基础设施就绪：** 所有 Azure 服务已预配并运行
-- ⏱️ **应用开发：** 80-120 小时（由您负责）
-- ⏱️ **索引配置：** 15-30 分钟（需要您的模式）
-- ⏱️ **数据上传：** 根据数据集大小而异
-- ⏱️ **测试与验证：** 2-4 小时
-
----
-
-## ✅ Verify Deployment Success
-
-### Step 1: Check Resource Provisioning (2 minutes)
-
-```bash
-# 验证所有资源是否已成功部署
-az resource list \
-  --resource-group myResourceGroup \
-  --query "[?provisioningState!='Succeeded'].{Name:name, Status:provisioningState, Type:type}" \
-  --output table
-```
-
-**预期：** 空表（所有资源显示为 "Succeeded" 状态）
-
-### Step 2: Verify Microsoft Foundry Models Deployments (3 minutes)
-
-```bash
-# 列出所有 OpenAI 账户
-az cognitiveservices account list \
-  --resource-group myResourceGroup \
-  --query "[?kind=='OpenAI'].{Name:name, Location:location, Status:properties.provisioningState}" \
-  --output table
-
-# 检查主要区域的模型部署
-OPENAI_NAME=$(az cognitiveservices account list \
-  --resource-group myResourceGroup \
-  --query "[?kind=='OpenAI'] | [0].name" -o tsv)
-
-az cognitiveservices account deployment list \
-  --name $OPENAI_NAME \
-  --resource-group myResourceGroup \
-  --output table
-```
-
-**预期：** 
-- 3-4 个 OpenAI 帐户（主、次、第三级和评估区域）
-- 每个帐户 1-2 个模型部署（gpt-4.1、gpt-4.1-mini、`text-embedding-ada-002`）
-
-### Step 3: Test Infrastructure Endpoints (5 minutes)
-
-```bash
-# 获取容器应用的 URL
-az containerapp list \
-  --resource-group myResourceGroup \
-  --query "[].{Name:name, URL:properties.configuration.ingress.fqdn, Status:properties.runningStatus}" \
-  --output table
-
-# 测试路由器端点（占位图像将响应）
-ROUTER_URL=$(az containerapp show \
-  --name retail-router \
-  --resource-group myResourceGroup \
-  --query "properties.configuration.ingress.fqdn" -o tsv)
-
-echo "Testing: https://$ROUTER_URL"
-curl -I https://$ROUTER_URL || echo "Container running (placeholder image - expected)"
-```
-
-**预期：** 
-- Container Apps 显示 "Running" 状态
-- 占位 nginx 返回 HTTP 200 或 404（尚无应用代码）
-
-### Step 4: Verify Microsoft Foundry Models API Access (3 minutes)
-
-```bash
-# 获取 OpenAI 端点和密钥
-OPENAI_ENDPOINT=$(az cognitiveservices account show \
-  --name $OPENAI_NAME \
-  --resource-group myResourceGroup \
-  --query "properties.endpoint" -o tsv)
-
-OPENAI_KEY=$(az cognitiveservices account keys list \
-  --name $OPENAI_NAME \
-  --resource-group myResourceGroup \
-  --query "key1" -o tsv)
-
-# 测试 gpt-4.1 部署
-curl "${OPENAI_ENDPOINT}openai/deployments/gpt-4.1/chat/completions?api-version=2024-08-01-preview" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $OPENAI_KEY" \
-  -d '{
-    "messages": [{"role": "user", "content": "Say hello"}],
-    "max_tokens": 10
-  }'
-```
-
-**预期：** 返回包含聊天完成的 JSON 响应（确认 OpenAI 可用）
-
-### What's Working vs. What's Not
-
-**✅ 部署后可用：**
-- Microsoft Foundry 模型已部署并接受 API 调用
-- AI Search 服务运行（为空，尚未创建索引）
-- Container Apps 运行（占位 nginx 镜像）
-- 存储帐户可访问并准备接收上传
-- Cosmos DB 已准备好进行数据操作
-- Application Insights 正在收集基础设施遥测
-- Key Vault 已准备好存储机密
-
-**❌ 尚未可用（需开发）：**
-- 代理端点（未部署应用代码）
-- 聊天功能（需要前端 + 后端实现）
-- 搜索查询（尚未创建搜索索引）
-- 文档处理管道（未上传数据）
-- 自定义遥测（需要应用程序埋点）
-
-**下一步：** 请参见 [Post-Deployment Configuration](#-post-deployment-next-steps) 以开发并部署您的应用
-
----
-
-## ⚙️ Configuration Options
-
-### Template Parameters
-
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `projectName` | string | "retail" | 所有资源名称的前缀 |
-| `location` | string | Resource group location | 主要部署区域 |
-| `secondaryLocation` | string | "westus2" | 用于多区域部署的次要区域 |
-| `tertiaryLocation` | string | "francecentral" | 用于嵌入模型的区域 |
-| `environmentName` | string | "dev" | 环境标识（dev/staging/prod） |
-| `deploymentMode` | string | "standard" | 部署配置（minimal/standard/premium） |
-| `enableMultiRegion` | bool | true | 启用多区域部署 |
-| `enableMonitoring` | bool | true | 启用 Application Insights 和日志 |
-| `enableSecurity` | bool | true | 启用 Key Vault 和增强安全性 |
-
-### Customizing Parameters
-
-编辑 `azuredeploy.parameters.json`：
-
-```json
-{
-  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
-  "contentVersion": "1.0.0.0",
-  "parameters": {
-    "projectName": {
-      "value": "mycompany"
-    },
-    "environmentName": {
-      "value": "prod"
-    },
-    "deploymentMode": {
-      "value": "premium"
-    },
-    "location": {
-      "value": "eastus2"
-    }
-  }
-}
-```
-
-## 🏗️ Architecture Overview
-
-```mermaid
-graph TD
-    Frontend[前端<br/>容器应用] --> Router[代理路由器<br/>容器应用] --> Agents[代理<br/>客户 + 库存]
-    Router --> Search[AI 搜索<br/>向量数据库]
-    Router --> Models[Microsoft Foundry 模型<br/>多区域]
-    Agents --> Storage[存储<br/>文档]
-    Search --> CosmosDB[Cosmos DB<br/>聊天记录]
-    Models --> AppInsights[应用洞察<br/>监控]
-    Storage --> KeyVault[密钥保管库<br/>机密]
-```
-## 📖 Deployment Script Usage
-
-`deploy.sh` 脚本提供交互式部署体验：
-
-```bash
-# 显示帮助
-./deploy.sh --help
-
-# 基础部署
-./deploy.sh -g myResourceGroup
-
-# 使用自定义设置的高级部署
-./deploy.sh \
-  -g myProductionRG \
-  -p companyname \
-  -e prod \
-  -m premium \
-  -l eastus2
-
-# 不启用多区域的开发部署
-./deploy.sh \
-  -g myDevRG \
-  -e dev \
-  -m minimal \
-  --no-multi-region \
-  --no-security
-```
-
-### Script Features
-
-- ✅ <strong>先决条件验证</strong>（Azure CLI、登录状态、模板文件）
-- ✅ <strong>资源组管理</strong>（若不存在则创建）
-- ✅ <strong>部署前的模板验证</strong>
-- ✅ <strong>带颜色输出的进度监控</strong>
-- ✅ <strong>显示部署输出</strong>
-- ✅ <strong>部署后指导</strong>
-
-## 📊 Monitoring Deployment
-
-### Check Deployment Status
-
-```bash
-# 列出部署
-az deployment group list --resource-group myResourceGroup --output table
-
-# 获取部署详情
-az deployment group show \
-  --resource-group myResourceGroup \
-  --name retail-deployment-YYYYMMDD-HHMMSS
-
-# 监视部署进度
-az deployment group create \
-  --resource-group myResourceGroup \
+  --resource-group retail-learning-rg \
+  --name retail-learning \
   --template-file azuredeploy.json \
   --parameters azuredeploy.parameters.json \
-  --verbose
+  --parameters projectName=retail environmentName=dev \
+    deploymentMode=minimal enableMultiRegion=false
 ```
 
-### Deployment Outputs
+预配可能需要 15–45 分钟或更长时间，也可能因区域配额或
+模型生命周期限制而失败。不要盲目重试：先查看失败的操作。
 
-部署成功后，可获取以下输出：
+## 配置选项
 
-- **Frontend URL：** Web 界面的公开端点
-- **Router URL：** 代理路由的 API 端点
-- **OpenAI Endpoints：** 主、次 OpenAI 服务端点
-- **Search Service：** Azure AI Search 服务端点
-- **Storage Account：** 文档存储的存储帐户名称
-- **Key Vault：** Key Vault 的名称（如果启用）
-- **Application Insights：** 监控服务的名称（如果启用）
+| 参数 | 模板中的默认值 | 含义 |
+|---|---|---|
+| `projectName` | 必需 (`retail` 在参数文件中) | 3–10 个小写字母/数字 |
+| `location` | 资源组位置 | 主区域 (`eastus2` 在参数文件中) |
+| `secondaryLocation` | `westus2` | Mini 模型帐户区域 |
+| `tertiaryLocation` | `francecentral` | 嵌入帐户区域 |
+| `graderLocation` | 主区域 | 独立评分器帐户区域 |
+| `environmentName` | `dev` | `dev`, `staging`，或 `prod`；仅为名称，不是强化安全设置 |
+| `deploymentMode` | `standard` | SKU/容量选择 |
+| `enableMultiRegion` | `true` | 添加辅助帐户和嵌入帐户 |
+| `enableMonitoring` | `true` | 添加 Insights/工作区和环境日志收集 |
+| `enableSecurity` | `true` | 仅创建一个空的、启用了 RBAC 的保管库 |
 
-## 🔧 Post-Deployment: Next Steps
-> **📝 重要：** 基础设施已部署，但您需要开发并部署应用程序代码。
+容易引起误解的 `openAiApiVersion` 参数已移除：数据平面 API 版本
+不会控制 ARM 资源版本或模型版本。模型名称/与版本的配对
+位于 `variables.modelDeployments`中；请将它们与部署 SKU 一并检查。
 
-### 第1阶段：开发代理应用（您的责任）
+## 验证预配
 
-ARM 模板会创建带有占位符 nginx 镜像的<strong>空容器应用</strong>。您必须：
-
-**必需的开发：**
-1. <strong>代理实现</strong> (30-40 hours)
-   - 集成 gpt-4.1 的客服代理
-   - 集成 gpt-4.1-mini 的库存代理
-   - 代理路由逻辑
-
-2. <strong>前端开发</strong> (20-30 hours)
-   - 聊天界面 UI (React/Vue/Angular)
-   - 文件上传功能
-   - 响应渲染和格式化
-
-3. <strong>后端服务</strong> (12-16 hours)
-   - FastAPI 或 Express 路由器
-   - 认证中间件
-   - 遥测集成
-
-**参见：** [架构指南](../retail-scenario.md) 以获取详细的实现模式和代码示例
-
-### 第2阶段：配置 AI 搜索索引（15-30 分钟）
-
-创建与您的数据模型匹配的搜索索引：
+使用脚本输出中的部署名称，或 `az deployment group list`.
+对于上面的直接部署：
 
 ```bash
-# 获取搜索服务详细信息
-SEARCH_NAME=$(az search service list \
-  --resource-group myResourceGroup \
-  --query "[0].name" -o tsv)
-
-SEARCH_KEY=$(az search admin-key show \
-  --service-name $SEARCH_NAME \
-  --resource-group myResourceGroup \
-  --query "primaryKey" -o tsv)
-
-# 使用您的模式创建索引（示例）
-curl -X POST "https://${SEARCH_NAME}.search.windows.net/indexes?api-version=2023-11-01" \
-  -H "Content-Type: application/json" \
-  -H "api-key: ${SEARCH_KEY}" \
-  -d '{
-    "name": "products",
-    "fields": [
-      {"name": "id", "type": "Edm.String", "key": true},
-      {"name": "title", "type": "Edm.String", "searchable": true},
-      {"name": "content", "type": "Edm.String", "searchable": true},
-      {"name": "category", "type": "Edm.String", "filterable": true},
-      {"name": "content_vector", "type": "Collection(Edm.Single)", 
-       "searchable": true, "dimensions": 1536, "vectorSearchProfile": "default"}
-    ],
-    "vectorSearch": {
-      "algorithms": [{"name": "default", "kind": "hnsw"}],
-      "profiles": [{"name": "default", "algorithm": "default"}]
-    }
-  }'
+RG=retail-learning-rg
+DEPLOYMENT=retail-learning
+az deployment group show -g "$RG" -n "$DEPLOYMENT" \
+  --query properties.provisioningState -o tsv
+az deployment operation group list -g "$RG" -n "$DEPLOYMENT" -o table
+az resource list -g "$RG" -o table
 ```
 
-**资源：**
-- [AI 搜索索引架构设计](https://learn.microsoft.com/azure/search/search-what-is-an-index)
-- [向量搜索配置](https://learn.microsoft.com/azure/search/vector-search-how-to-create-index)
+预期结果：部署状态为 `Succeeded`。如果失败，请检查操作错误
+详细信息。仅查看资源列表并不能可靠地检查预配状态。
 
-### 第3阶段：上传您的数据（时间视情况而定）
-
-一旦您拥有产品数据和文档：
+测试占位符 **根页面，**, 而不是不存在的智能体终结点：
 
 ```bash
-# 获取存储帐户详细信息
-STORAGE_NAME=$(az storage account list \
-  --resource-group myResourceGroup \
-  --query "[0].name" -o tsv)
-
-STORAGE_KEY=$(az storage account keys list \
-  --account-name $STORAGE_NAME \
-  --resource-group myResourceGroup \
-  --query "[0].value" -o tsv)
-
-# 上传您的文档
-az storage blob upload-batch \
-  --destination documents \
-  --source /path/to/your/product/docs \
-  --account-name $STORAGE_NAME \
-  --account-key $STORAGE_KEY
-
-# 示例：上传单个文件
-az storage blob upload \
-  --container-name documents \
-  --name "product-manual.pdf" \
-  --file /path/to/product-manual.pdf \
-  --account-name $STORAGE_NAME \
-  --account-key $STORAGE_KEY
+ROUTER_URL=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
+  --query properties.outputs.routerUrl.value -o tsv)
+curl --fail-with-body "$ROUTER_URL"
 ```
 
-### 第4阶段：构建并部署您的应用（8-12 小时）
+预期结果：HTTP 200 的 hello-world 页面， <strong>而不是聊天响应</strong>. HTTP 错误
+不算验证成功。
 
-一旦您开发了代理代码：
+若要测试实际的主模型推理 (（会产生费用）：):
 
 ```bash
-# 1. 创建 Azure 容器注册表（如有需要）
-az acr create \
-  --name myregistry \
-  --resource-group myResourceGroup \
-  --sku Basic
-
-# 2. 构建并推送代理路由器镜像
-docker build -t myregistry.azurecr.io/agent-router:v1 /path/to/your/router/code
-az acr login --name myregistry
-docker push myregistry.azurecr.io/agent-router:v1
-
-# 3. 构建并推送前端镜像
-docker build -t myregistry.azurecr.io/frontend:v1 /path/to/your/frontend/code
-docker push myregistry.azurecr.io/frontend:v1
-
-# 4. 使用你的镜像更新容器应用
-az containerapp update \
-  --name retail-router \
-  --resource-group myResourceGroup \
-  --image myregistry.azurecr.io/agent-router:v1
-
-az containerapp update \
-  --name retail-frontend \
-  --resource-group myResourceGroup \
-  --image myregistry.azurecr.io/frontend:v1
-
-# 5. 配置环境变量
-az containerapp update \
-  --name retail-router \
-  --resource-group myResourceGroup \
-  --set-env-vars \
-    OPENAI_ENDPOINT=secretref:openai-endpoint \
-    OPENAI_KEY=secretref:openai-key \
-    SEARCH_ENDPOINT=secretref:search-endpoint \
-    SEARCH_KEY=secretref:search-key
+OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
+  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
+OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
+  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
+OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
+  --query key1 -o tsv)
+curl --fail-with-body \
+  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
+  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
+  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
+unset OPENAI_KEY
 ```
 
-### 第5阶段：测试您的应用（2-4 小时）
+预期结果：包含 `choices` 和 `usage`的 JSON。部署名称为
+`gpt-4.1-chat`，而不是底层模型名称 `gpt-4.1`.
+
+## 🔧 部署后：后续步骤
+
+这是一个 <strong>开发待办事项</strong>, 而不是已完成的练习：
+
+1. 实现经过身份验证的客户/库存智能体和路由器契约。
+2. 实现前端并验证其配置。
+3. 创建并填充搜索索引，其维度/配置文件应与
+   嵌入模型相匹配，并处理文档失败和更新。
+4. 创建注册表并配置映像拉取标识/权限。
+5. 构建并推送实际映像。测试前，应更改 Container App 的入口端口和探测设置，使其
+   与这些映像相匹配；此处的端口 80 属于占位符。
+6. 配置机密或托管标识，以及范围受限的数据平面角色。不要
+   引用虚构的机密名称：此模板不会创建任何应用程序机密。
+7. 为应用程序添加检测、配置警报、测试故障/恢复，并使用有代表性的真实样本和人工审核来评估
+   结果。
+
+有关设计边界，请参阅 [架构蓝图](../retail-scenario.md) 。
+
+## 故障排除和安全边界
+
+- **模型不可用:** 请检查模型/版本、/SKU、区域和订阅配额；
+  脚本不会预先检查模型目录。
+- **监视已禁用:** 环境日志目标是 `none`，而不是
+  无效的空 Log Analytics 配置。
+- **仅有占位符:** `/chat`，智能体评估和文件引入均未实现。
+- **网络/和标识:** 已启用公共终结点和本地身份验证。
+  仅启用 Key Vault RBAC 并不会创建角色分配或标识。
+- **生产环境:** 应添加身份验证、范围受限的标识、机密管理、
+  适当的专用网络、可用性设计和运维测试。
+  仅有多区域模型帐户并不能提供故障转移。
+
+## 清理
+
+此处没有 AZD 项目； `azd down` 不是清理命令。
+确认该资源组中仅包含用于学习的资源后：
 
 ```bash
-# 获取你的应用程序 URL
-ROUTER_URL=$(az containerapp show \
-  --name retail-router \
-  --resource-group myResourceGroup \
-  --query "properties.configuration.ingress.fqdn" -o tsv)
-
-# 测试代理端点（在你的代码部署后）
-curl -X POST "https://${ROUTER_URL}/chat" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "message": "Hello, I need help with my order",
-    "agent": "customer"
-  }'
-
-# 检查应用程序日志
-az containerapp logs show \
-  --name retail-router \
-  --resource-group myResourceGroup \
-  --follow
+az group delete --name retail-learning-rg --yes
+az group exists --name retail-learning-rg
 ```
 
-### 实施资源
+删除完成后的预期结果： `false`。Key Vault 和 Cognitive Services
+已软删除的资源可能会保留名称；清除它们需要适当的权限。
+请在 Cost Management 中检查延迟产生的使用费用。
 
-**架构与设计：**
-- 📖 [完整架构指南](../retail-scenario.md) - 详细的实现模式
-- 📖 [多代理设计模式](https://learn.microsoft.com/azure/architecture/ai-ml/guide/multi-agent-systems)
-
-**代码示例：**
-- 🔗 [Microsoft Foundry Models Chat 示例](https://github.com/Azure-Samples/azure-search-openai-demo) - RAG 模式
-- 🔗 [Semantic Kernel](https://github.com/microsoft/semantic-kernel) - 代理框架（C#）
-- 🔗 [LangChain Azure](https://github.com/langchain-ai/langchain) - 代理编排（Python）
-- 🔗 [AutoGen](https://github.com/microsoft/autogen) - 多代理对话
-
-**估计总工作量：**
-- 基础设施部署：15-25 分钟（✅ 已完成）
-- 应用开发：80-120 小时（🔨 您的工作）
-- 测试与优化：15-25 小时（🔨 您的工作）
-
-## 🛠️ 故障排除
-
-### 常见问题
-
-#### 1. Microsoft Foundry 模型配额超限
-
-```bash
-# 检查当前配额使用情况
-az cognitiveservices usage list --location eastus2
-
-# 请求增加配额
-az support tickets create \
-  --ticket-name "OpenAI-Quota-Increase" \
-  --severity "minimal" \
-  --description "Request quota increase for Microsoft Foundry Models in region X"
-```
-
-#### 2. 容器应用部署失败
-
-```bash
-# 检查容器应用日志
-az containerapp logs show \
-  --name retail-router \
-  --resource-group myResourceGroup \
-  --follow
-
-# 重启容器应用
-az containerapp revision restart \
-  --name retail-router \
-  --resource-group myResourceGroup
-```
-
-#### 3. 搜索服务初始化
-
-```bash
-# 验证搜索服务状态
-az search service show \
-  --name <search-service-name> \
-  --resource-group myResourceGroup
-
-# 测试搜索服务的连通性
-curl -X GET "https://<search-service-name>.search.windows.net/indexes?api-version=2023-11-01" \
-  -H "api-key: <search-admin-key>"
-```
-
-### 部署验证
-
-```bash
-# 验证所有资源已创建
-az resource list \
-  --resource-group myResourceGroup \
-  --output table
-
-# 检查资源健康状况
-az resource list \
-  --resource-group myResourceGroup \
-  --query "[?provisioningState!='Succeeded'].{Name:name, Status:provisioningState, Type:type}" \
-  --output table
-```
-
-## 🔐 安全注意事项
-
-### 密钥管理
-- 所有密钥在 Azure Key Vault 中存储（启用时）
-- 容器应用使用托管身份进行身份验证
-- 存储帐户具有安全默认值（仅限 HTTPS，无公共 blob 访问）
-
-### 网络安全
-- 容器应用尽可能使用内部网络
-- 搜索服务配置了私有终结点选项
-- Cosmos DB 配置为最小必要权限
-
-### RBAC 配置
-```bash
-# 为托管标识分配必要的角色
-az role assignment create \
-  --assignee <container-app-managed-identity> \
-  --role "Cognitive Services OpenAI User" \
-  --scope <openai-resource-id>
-```
-
-## 💰 成本优化
-
-### 成本估算（每月，美元）
-
-| 模式 | OpenAI | 容器应用 | 搜索 | 存储 | 总估算 |
-|------|--------|----------------|--------|---------|------------|
-| 最小 | $50-200 | $20-50 | $25-100 | $5-20 | $100-370 |
-| 标准 | $200-800 | $100-300 | $100-300 | $20-50 | $420-1450 |
-| 高级 | $500-2000 | $300-800 | $300-600 | $50-100 | $1150-3500 |
-
-### 成本监控
-
-```bash
-# 设置预算提醒
-az consumption budget create \
-  --account-name <subscription-id> \
-  --budget-name "retail-budget" \
-  --amount 500 \
-  --time-grain Monthly \
-  --start-date 2024-01-01 \
-  --end-date 2024-12-31
-```
-
-## 🔄 更新与维护
-
-### 模板更新
-- 对 ARM 模板文件进行版本控制
-- 首先在开发环境中测试更改
-- 对更新使用增量部署模式
-
-### 资源更新
-```bash
-# 使用新参数更新
-az deployment group create \
-  --resource-group myResourceGroup \
-  --template-file azuredeploy.json \
-  --parameters azuredeploy.parameters.json \
-  --mode Incremental
-```
-
-### 备份与恢复
-- 已启用 Cosmos DB 自动备份
-- 已启用 Key Vault 软删除
-- 保留容器应用修订以便回滚
-
-## 📞 支持
-
-- <strong>模板问题</strong>： [GitHub 问题](https://github.com/microsoft/azd-for-beginners/issues)
-- **Azure 支持**： [Azure 支持门户](https://portal.azure.com/#blade/Microsoft_Azure_Support/HelpAndSupportBlade)
-- <strong>社区</strong>： [Azure AI Discord](https://discord.gg/microsoft-azure)
-
----
-
-**⚡ 准备好部署您的多代理解决方案了吗？**
-
-从这里开始： `./deploy.sh -g myResourceGroup`
+[报告问题](https://github.com/microsoft/AZD-for-beginners/issues) ·
+[Azure AI Search](https://learn.microsoft.com/azure/search/) ·
+[Container Apps](https://learn.microsoft.com/azure/container-apps/)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**:
-本文件已使用 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们力求准确，但请注意自动翻译可能包含错误或不准确之处。原始文档的母语版本应被视为权威来源。对于关键信息，建议采用专业人工翻译。对于因使用本翻译而产生的任何误解或误读，我们不承担任何责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
