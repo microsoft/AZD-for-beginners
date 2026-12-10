@@ -1,26 +1,28 @@
-# คู่มือแก้ไขปัญหาเฉพาะ AI
+# คู่มือแก้ไขปัญหาเฉพาะด้าน AI
 
 **การนำทางบท:**
-- **📚 หน้าแรกของคอร์ส**: [AZD For Beginners](../../README.md)
-- **📖 บทปัจจุบัน**: บทที่ 7 - การแก้ไขปัญหาและการดีบั๊ก
-- **⬅️ ก่อนหน้า**: [คู่มือดีบั๊ก](debugging.md)
-- **➡️ บทถัดไป**: [บทที่ 8: รูปแบบการผลิตและองค์กร](../chapter-08-production/production-ai-practices.md)
-- **🤖 ที่เกี่ยวข้อง**: [บทที่ 2: การพัฒนา AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 หน้าหลักหลักสูตร**: [AZD สำหรับผู้เริ่มต้น](../../README.md)
+- **📖 บทปัจจุบัน**: บทที่ 7 - การแก้ไขปัญหาและการดีบัก
+- **⬅️ ก่อนหน้า**: [คู่มือการดีบัก](debugging.md)
+- **➡️ บทถัดไป**: [บทที่ 8: รูปแบบสำหรับการใช้งานจริงและองค์กร](../chapter-08-production/production-ai-practices.md)
+- **🤖 ที่เกี่ยวข้อง**: [บทที่ 2: การพัฒนาโดยให้ AI เป็นอันดับแรก](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-คู่มือการแก้ไขปัญหาครอบคลุมนี้ครอบคลุมปัญหาทั่วไปเมื่อปรับใช้โซลูชัน AI ด้วย AZD โดยให้วิธีแก้ไขและเทคนิคการดีบั๊กเฉพาะบริการ Azure AI
+คู่มือแก้ไขปัญหาฉบับครอบคลุมนี้กล่าวถึงปัญหาที่พบบ่อยเมื่อปรับใช้โซลูชัน AI ด้วย AZD พร้อมแนวทางแก้ไขและเทคนิคการดีบักที่เฉพาะเจาะจงสำหรับบริการ Azure AI
+
+> **ขอบเขต:** คำสั่งใช้ชื่อตัวอย่างของทรัพยากร โปรดแทนที่และเลือกการสมัครใช้งานที่ถูกต้อง บล็อก Bicep เป็นส่วนย่อยที่ต้องผสานเข้ากับเทมเพลตที่มีอยู่ ไม่ใช่การปรับใช้แบบสแตนด์อโลน ข้อมูลโค้ด Python ต้องใช้ SDK และการกำหนดค่าแอปพลิเคชันตามที่ระบุ การตรวจทานนี้ไม่ได้ดำเนินการปรับใช้ Azure จริง
 
 ## สารบัญ
 
-- [ปัญหาบริการ Microsoft Foundry Models](#azure-openai-service-issues)
-- [ปัญหา Azure AI Search](#ปัญหา-azure-ai-search)
-- [ปัญหาการปรับใช้ Container Apps](#ปัญหาการปรับใช้-container-apps)
-- [ข้อผิดพลาดการตรวจสอบสิทธิ์และสิทธิ์](#ข้อผิดพลาดการตรวจสอบสิทธิ์และสิทธิ์)
-- [ข้อผิดพลาดการปรับใช้โมเดล](#ข้อผิดพลาดการปรับใช้โมเดล)
-- [ปัญหาด้านประสิทธิภาพและการปรับขนาด](#ปัญหาด้านประสิทธิภาพและการปรับขนาด)
-- [การจัดการค่าใช้จ่ายและโควต้า](#การจัดการค่าใช้จ่ายและโควต้า)
-- [เครื่องมือและเทคนิคการดีบั๊ก](#เครื่องมือและเทคนิคการดีบั๊ก)
+- [ปัญหาเกี่ยวกับบริการ Microsoft Foundry Models](#microsoft-foundry-models-service-issues)
+- [ปัญหาเกี่ยวกับ Azure AI Search](#azure-ai-search-problems)
+- [ปัญหาการปรับใช้ Container Apps](#container-apps-deployment-issues)
+- [ข้อผิดพลาดด้านการตรวจสอบสิทธิ์และสิทธิ์](#authentication-and-permission-errors)
+- [การปรับใช้โมเดลล้มเหลว](#model-deployment-failures)
+- [ปัญหาด้านประสิทธิภาพและการปรับขนาด](#performance-and-scaling-issues)
+- [การจัดการค่าใช้จ่ายและโควตา](#cost-and-quota-management)
+- [เครื่องมือและเทคนิคการดีบัก](#debugging-tools-and-techniques)
 
-## ปัญหาบริการ Microsoft Foundry Models
+## ปัญหาเกี่ยวกับบริการ Microsoft Foundry Models
 
 ### ปัญหา: บริการ OpenAI ไม่พร้อมใช้งานในภูมิภาค
 
@@ -30,35 +32,30 @@ Error: The requested resource type is not available in the location 'westus'
 ```
 
 **สาเหตุ:**
-- Microsoft Foundry Models ไม่พร้อมใช้งานในภูมิภาคที่เลือก
-- โควต้าใช้หมดในภูมิภาคที่ต้องการ
-- ข้อจำกัดความจุในภูมิภาค
+- Microsoft Foundry Models ไม่มีให้บริการในภูมิภาคที่เลือก
+- โควตาในภูมิภาคที่ต้องการหมดแล้ว
+- ข้อจำกัดด้านความจุของภูมิภาค
 
 **วิธีแก้ไข:**
 
-1. **ตรวจสอบความพร้อมใช้งานของภูมิภาค:**
+1. **ตรวจสอบความพร้อมใช้งานในภูมิภาค:**
 ```bash
-# แสดงรายการภูมิภาคที่มีให้สำหรับ OpenAI
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **อัปเดตการตั้งค่า AZD:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **อัปเดตการกำหนดค่า AZD:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
-3. **ใช้ภูมิภาคทางเลือก:**
+3. **ใช้ภูมิภาคอื่น:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -68,7 +65,7 @@ parameters:
 param openAiLocation string = 'eastus2'
 ```
 
-### ปัญหา: โควต้าการปรับใช้โมเดลเกินขีดจำกัด
+### ปัญหา: โควตาการปรับใช้โมเดลเกินขีดจำกัด
 
 **อาการ:**
 ```
@@ -77,38 +74,32 @@ Error: Deployment failed due to insufficient quota
 
 **วิธีแก้ไข:**
 
-1. **ตรวจสอบโควต้าปัจจุบัน:**
+1. **ตรวจสอบโควตาปัจจุบัน:**
 ```bash
-# ตรวจสอบการใช้งานโควต้า
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **ขอเพิ่มโควต้า:**
-```bash
-# ส่งคำขอเพิ่มโควต้า
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **ขอเพิ่มโควตา:**
+ใช้ขั้นตอนการจัดการโควตาในพอร์ทัล Foundry สำหรับการสมัครใช้งาน ภูมิภาค โมเดล และชนิดการปรับใช้ที่ได้รับผลกระทบ ดู[คำแนะนำเกี่ยวกับโควตาอย่างเป็นทางการ](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota) การขอโควตา VM ไม่ได้เพิ่มโควตาโมเดล
 
-3. **ปรับแต่งความจุของโมเดล:**
+3. **ปรับความจุของโมเดลให้เหมาะสม:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
@@ -124,21 +115,16 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 1. **ใช้เวอร์ชัน API ที่รองรับ:**
 ```python
-# ใช้เวอร์ชันที่รองรับล่าสุด
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
 2. **ตรวจสอบความเข้ากันได้ของเวอร์ชัน API:**
-```bash
-# แสดงรายการเวอร์ชัน API ที่รองรับ
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+ตรวจสอบ[ข้อมูลอ้างอิงวงจรการใช้งาน Azure OpenAI API](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle) เวอร์ชัน API ของผู้ให้บริการทรัพยากร ARM **ไม่ได้**แสดงรายการเวอร์ชัน API สำหรับ inference/data plane ไคลเอ็นต์ v1 รุ่นใหม่ใช้ `/openai/v1/` โดยไม่มี `api-version` ที่ระบุวันที่ อย่าผสมการกำหนดค่าไคลเอ็นต์ทั้งสองแบบเข้าด้วยกัน
 
-## ปัญหา Azure AI Search
+## ปัญหาเกี่ยวกับ Azure AI Search
 
-### ปัญหา: ระดับราคาบริการค้นหาไม่เพียงพอ
+### ปัญหา: ระดับราคาของบริการ Search ไม่เพียงพอ
 
 **อาการ:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **วิธีแก้ไข:**
 
-1. **อัปเกรดระดับราคา:**
+1. **ใช้ระดับราคาที่รองรับ:**
+
+Semantic ranker ต้องใช้ Basic ขึ้นไป การย้ายจาก Free/Basic ไปยังระดับอื่นอาจต้องสร้างบริการ search ใหม่และสร้างดัชนีใหม่ การแก้ไข SKU ไม่ได้รับประกันว่าจะอัปเกรดได้โดยไม่ต้องสร้างใหม่
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **ปิดการใช้งาน Semantic Search (สำหรับการพัฒนา):**
+2. **ปิดใช้ Semantic Search (สำหรับการพัฒนา):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### ปัญหา: การสร้างดัชนีล้มเหลว
+### ปัญหา: สร้างดัชนีไม่สำเร็จ
 
 **อาการ:**
 ```
@@ -188,9 +177,9 @@ Error: Cannot create index, insufficient permissions
 
 **วิธีแก้ไข:**
 
-1. **ตรวจสอบคีย์บริการค้นหา:**
+1. **ตรวจสอบคีย์ของบริการ Search:**
 ```bash
-# รับคีย์ผู้ดูแลระบบบริการค้นหา
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
@@ -198,12 +187,13 @@ az search admin-key show \
 
 2. **ตรวจสอบสคีมาดัชนี:**
 ```python
-# ตรวจสอบความถูกต้องของสคีมาอินเด็กซ์
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -212,15 +202,16 @@ def validate_index_schema(index_definition):
             raise ValueError(f"Missing required field: {required}")
 ```
 
-3. **ใช้ Managed Identity:**
+3. **ใช้ข้อมูลระบุตัวตนที่มีการจัดการ:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
@@ -228,7 +219,7 @@ resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 
 ## ปัญหาการปรับใช้ Container Apps
 
-### ปัญหา: การสร้าง Container ล้มเหลว
+### ปัญหา: การสร้างคอนเทนเนอร์ล้มเหลว
 
 **อาการ:**
 ```
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **ตรวจสอบความถูกต้องของ dependencies:**
+2. **ตรวจสอบความถูกต้องของการขึ้นต่อกัน:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
-3. **เพิ่มการตรวจสอบสุขภาพ:**
+3. **เพิ่มการตรวจสอบสถานะ:**
 ```python
-# main.py - เพิ่มจุดเช็คสุขภาพ (health check endpoint)
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### ปัญหา: Container App เริ่มต้นล้มเหลว
+### ปัญหา: แอปคอนเทนเนอร์เริ่มต้นไม่สำเร็จ
 
 **อาการ:**
 ```
@@ -292,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **วิธีแก้ไข:**
 
-1. **เพิ่มเวลา timeout ในการเริ่มต้น:**
+1. **เพิ่มระยะหมดเวลาการเริ่มต้น:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **ปรับแต่งการโหลดโมเดล:**
+2. **ปรับการโหลดโมเดลให้เหมาะสม:**
 ```python
-# โหลดโมเดลแบบขี้เกียจเพื่อลดเวลาการเริ่มต้น
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,23 +336,23 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # เริ่มต้นไคลเอนต์ AI ที่นี่
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # การเริ่มต้น
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # การปิดระบบ
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
 
-## ข้อผิดพลาดการตรวจสอบสิทธิ์และสิทธิ์
+## ข้อผิดพลาดด้านการตรวจสอบสิทธิ์และสิทธิ์
 
-### ปัญหา: สิทธิ์ Managed Identity ถูกปฏิเสธ
+### ปัญหา: ปฏิเสธสิทธิ์ของข้อมูลระบุตัวตนที่มีการจัดการ
 
 **อาการ:**
 ```
@@ -366,9 +361,9 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **วิธีแก้ไข:**
 
-1. **ตรวจสอบการมอบหมายบทบาท:**
+1. **ตรวจสอบการกำหนดบทบาท:**
 ```bash
-# ตรวจสอบการมอบหมายบทบาทในปัจจุบัน
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
@@ -393,20 +388,24 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 
 3. **ทดสอบการตรวจสอบสิทธิ์:**
 ```python
-# ทดสอบการตรวจสอบสิทธิ์ด้วย managed identity
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### ปัญหา: การเข้าถึง Key Vault ถูกปฏิเสธ
+การรับโทเค็นสำเร็จเป็นการพิสูจน์ว่าการตรวจสอบสิทธิ์ผ่าน ไม่ได้พิสูจน์ว่ามีสิทธิ์เรียกใช้โมเดล ให้ทดสอบการดำเนินการที่ต้องการแยกต่างหาก ในเครื่อง `DefaultAzureCredential` อาจใช้ข้อมูลประจำตัวของนักพัฒนา แต่ใน Azure ให้ตรวจสอบว่าเลือกข้อมูลระบุตัวตนที่มีการจัดการที่ต้องการแล้ว
+
+### ปัญหา: ปฏิเสธการเข้าถึง Key Vault
 
 **อาการ:**
 ```
@@ -415,7 +414,9 @@ Error: The user, group or application does not have secrets get permission
 
 **วิธีแก้ไข:**
 
-1. **ให้สิทธิ์ Key Vault:**
+1. **ให้สิทธิ์เข้าถึง Key Vault:**
+
+ใช้ส่วนย่อยของนโยบายการเข้าถึงต่อไปนี้เฉพาะกับ vault ที่มี `enableRbacAuthorization: false` สำหรับ vault ที่เปิดใช้ RBAC ให้ใช้ตัวเลือก 2 การเพิ่มนโยบายการเข้าถึงไม่ได้ให้สิทธิ์เข้าถึง data plane ในโหมด RBAC
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -435,6 +436,8 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 ```
 
 2. **ใช้ RBAC แทนนโยบายการเข้าถึง:**
+
+vault ต้องมี `enableRbacAuthorization: true` การเปลี่ยนรูปแบบสิทธิ์ต้องมีการวางแผนย้ายสิทธิ์การเข้าถึงที่มีอยู่
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -447,9 +450,9 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## ข้อผิดพลาดการปรับใช้โมเดล
+## การปรับใช้โมเดลล้มเหลว
 
-### ปัญหา: เวอร์ชันโมเดลไม่พร้อมใช้งาน
+### ปัญหา: ไม่มีเวอร์ชันโมเดลที่ต้องการ
 
 **อาการ:**
 ```
@@ -458,81 +461,65 @@ Error: Model version 'gpt-4-32k' is not available
 
 **วิธีแก้ไข:**
 
-1. **ตรวจสอบโมเดลที่มีอยู่:**
+1. **ตรวจสอบโมเดลที่พร้อมใช้งาน:**
 ```bash
-# แสดงรายชื่อโมเดลที่มีอยู่
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **ใช้ fallback ของโมเดล:**
+2. **เลือกโมเดลที่พร้อมใช้งานอย่างชัดเจน:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
-3. **ตรวจสอบโมเดลก่อนปรับใช้:**
-```python
-# การตรวจสอบความถูกต้องของโมเดลก่อนการใช้งานจริง
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **ตรวจสอบความถูกต้องของโมเดลก่อนปรับใช้:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
 ## ปัญหาด้านประสิทธิภาพและการปรับขนาด
 
-### ปัญหา: การตอบสนองมีความล่าช้าสูง
+### ปัญหา: การตอบสนองมีความหน่วงสูง
 
 **อาการ:**
 - เวลาตอบสนอง > 30 วินาที
-- เกิดข้อผิดพลาด timeout
+- ข้อผิดพลาดเกี่ยวกับการหมดเวลา
 - ประสบการณ์ผู้ใช้ไม่ดี
 
 **วิธีแก้ไข:**
 
-1. **กำหนดระยะเวลา timeout สำหรับคำขอ:**
+1. **กำหนดเวลาหมดเวลาของคำขอ:**
 ```python
-# กำหนดเวลาหมดอายุที่เหมาะสม
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **เพิ่มการแคชการตอบสนอง:**
+2. **เพิ่มแคชการตอบสนอง:**
 ```python
-# แคช Redis สำหรับการตอบกลับ
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -565,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **ตั้งค่า auto-scaling:**
+3. **กำหนดค่าการปรับขนาดอัตโนมัติ:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### ปัญหา: ข้อผิดพลาด Memory Out of Errors
+### ปัญหา: หน่วยความจำไม่เพียงพอ
 
 **อาการ:**
 ```
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **ปรับแต่งการใช้งานหน่วยความจำ:**
+2. **ปรับการใช้หน่วยความจำให้เหมาะสม:**
 ```python
-# การจัดการโมเดลที่ประหยัดหน่วยความจำ
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # ตรวจสอบการใช้หน่วยความจำก่อนการประมวลผล
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # บังคับการเก็บขยะ
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # ทำความสะอาดหลังการประมวลผล
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## การจัดการค่าใช้จ่ายและโควต้า
+## การจัดการค่าใช้จ่ายและโควตา
 
 ### ปัญหา: ค่าใช้จ่ายสูงเกินคาด
 
 **อาการ:**
-- บิล Azure สูงกว่าที่คาดไว้
-- การใช้โทเค็นเกินประมาณการณ์
-- แจ้งเตือนงบประมาณเกิดขึ้น
+- ใบเรียกเก็บเงิน Azure สูงกว่าที่คาด
+- การใช้โทเค็นเกินกว่าที่ประเมินไว้
+- มีการเรียกใช้การแจ้งเตือนงบประมาณ
 
 **วิธีแก้ไข:**
 
-1. **ตั้งค่าควบคุมค่าใช้จ่าย:**
+1. **ใช้การควบคุมค่าใช้จ่าย:**
 ```python
-# การติดตามการใช้งานโทเค็น
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
+ตัวนับในหน่วยความจำนี้เป็นเพียงตัวอย่างประกอบ ไม่ใช่การควบคุมค่าใช้จ่ายรายเดือน โดยจะเริ่มนับใหม่เมื่อรีสตาร์ต ไม่ใช้ร่วมกันระหว่างเรพลิกา และตรวจสอบการใช้งานหลังจากเรียกใช้แล้วเท่านั้น การกำหนดขีดจำกัดจริงต้องมีการบันทึกบัญชีแบบถาวร การจองที่รองรับการทำงานพร้อมกันก่อนส่งคำขอ และนโยบายรีเซ็ตรายเดือน เมตริกหน่วยความจำของคอนเทนเนอร์ต้องคำนึงถึงขีดจำกัด cgroup ด้วย `psutil.virtual_memory()` ไม่ใช่วิธีวัดขีดจำกัดคอนเทนเนอร์ที่เชื่อถือได้ และการเก็บคืนหน่วยความจำไม่สามารถบังคับใช้ขีดจำกัดหน่วยความจำได้
+
 2. **ตั้งค่าการแจ้งเตือนค่าใช้จ่าย:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **ปรับแต่งการเลือกโมเดล:**
+ประกาศ `budgetStartDate` และ `budgetEndDate` ในเทมเพลตของคุณ งบประมาณจะแจ้งเตือน แต่ไม่ได้หยุดทรัพยากรหรือกำหนดเพดานค่าใช้จ่ายแบบตายตัว
+
+3. **ปรับการเลือกโมเดลให้เหมาะสม:**
 ```python
-# การเลือกโมเดลโดยคำนึงถึงค่าใช้จ่าย
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -722,55 +717,67 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
         return 'gpt-4.1'
 ```
 
-## เครื่องมือและเทคนิคการดีบั๊ก
+## เครื่องมือและเทคนิคการดีบัก
 
-### คำสั่งดีบั๊ก AZD
+### คำสั่งดีบัก AZD
 
 ```bash
-# เปิดใช้งานการบันทึกแบบละเอียด
+# Enable verbose logging
 azd up --debug
 
-# ตรวจสอบสถานะการปรับใช้
+# Check deployment status
 azd show
 
-# ดูบันทึกแอปพลิเคชัน (เปิดแผงควบคุมการตรวจสอบ)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# ดูเมตริกแบบเรียลไทม์
+# View live metrics
 azd monitor --live
 
-# ตรวจสอบตัวแปรแวดล้อม
+# Check environment variables
 azd env get-values
 ```
 
-### คำสั่ง AZD AI Extension สำหรับการวินิจฉัย
+### คำสั่งส่วนขยาย AZD AI สำหรับการวินิจฉัย
 
-ถ้าคุณได้ปรับใช้ agents โดยใช้ `azd ai agent init` เครื่องมือเพิ่มเติมเหล่านี้จะพร้อมใช้งาน:
+หากคุณปรับใช้เอเจนต์โดยใช้ `azd ai agent init` จะมีเครื่องมือเพิ่มเติมเหล่านี้ให้ใช้งาน:
 
 ```bash
-# ตรวจสอบให้แน่ใจว่าได้ติดตั้งส่วนขยาย agents แล้ว
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# เริ่มต้นใหม่หรื่ออัปเดตเอเจนต์จากไฟล์ manifest
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# ใช้เซิร์ฟเวอร์ MCP เพื่อให้เครื่องมือ AI สามารถสอบถามสถานะโครงการได้
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# สร้างไฟล์โครงสร้างพื้นฐานสำหรับการตรวจสอบและการตรวจสอบย้อนหลัง
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **เคล็ดลับ:** ใช้ `azd infra generate` เพื่อเขียน IaC ลงดิสก์ เพื่อให้คุณตรวจสอบได้ชัดเจนว่าได้จัดเตรียมทรัพยากรอะไรบ้าง ซึ่งมีประโยชน์มากเมื่อดีบั๊กปัญหาการกำหนดค่าทรัพยากร ดูรายละเอียดเพิ่มเติมได้ที่ [การอ้างอิง AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)
+> **เคล็ดลับ:** ใช้ `azd infra generate` เพื่อเขียน IaC ลงดิสก์ เพื่อให้คุณตรวจสอบทรัพยากรที่ได้รับการจัดเตรียมไว้ได้อย่างละเอียด ซึ่งมีประโยชน์อย่างยิ่งเมื่อแก้ไขปัญหาการกำหนดค่าทรัพยากร ดูรายละเอียดทั้งหมดได้ที่[ข้อมูลอ้างอิง AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)
 
-### การดีบั๊กแอปพลิเคชัน
+**การวินิจฉัยเวิร์กโฟลว์ GA (2026-11-09):** ตรวจสอบว่า `azd version` เป็นเวอร์ชัน 1.37.0 ขึ้นไป และตรวจสอบ `azd ext list --installed` อัปเดต CLI หลักก่อนด้วย `azd update` หรือตัวติดตั้ง จากนั้นอัปเดตบันเดิลด้วย `azd ext upgrade microsoft.foundry` หากพบปัญหาในเครื่อง ให้ตรวจสอบ uv เวอร์ชันปัจจุบัน, Python 3.13+ สำหรับตัวอย่างพื้นฐาน, `PYTHONNOUSERSITE: "1"` ในการกำหนดค่าบริการ และข้อมูลประจำตัว Azure ที่ใช้โดย `DefaultAzureCredential` เปิด `azd ai agent run` ค้างไว้ขณะเรียกใช้ `--local` จากเทอร์มินัลที่สองในไดเรกทอรีโครงการ
 
-1. **การบันทึกแบบมีโครงสร้าง:**
+การจัดเตรียมทรัพยากรสำเร็จไม่ได้พิสูจน์ว่านักพัฒนามีสิทธิ์เข้าถึง data plane โปรดตรวจสอบคำเตือน RBAC และ[เมทริกซ์สิทธิ์ของเอเจนต์ที่โฮสต์](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions) การหมดเวลาไม่ได้ยืนยันว่าการปรับใช้ล้มเหลว ให้ตรวจสอบเวอร์ชันที่พยายามใช้และบันทึกก่อนลองอีกครั้ง เอเจนต์รุ่นก่อนหน้า beta.23 ปรับปรุงคำเตือนเหล่านี้และผลลัพธ์ A2A โดยระบุการแก้ไขในอดีตดังกล่าวไว้ใน[บันทึกประจำรุ่น](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes) ซึ่งไม่ได้หมายความว่าต้องติดตั้งรุ่นเบต้านั้น
+
+หากไม่มี `azd ai eval` ให้ติดตั้ง `azure.ai.evaluations` แยกต่างหาก เนื่องจากบันเดิล GA ไม่มีส่วนนี้ หากคำสั่งประเมินเอเจนต์ในบทช่วยสอนรุ่นเก่าแสดงเพียงคำแนะนำการย้ายระบบ ให้ใช้เวิร์กโฟลว์ `azd ai eval` แยกต่างหาก `--config` ของ Optimization ไม่รองรับไฟล์ประเมินแบบเก่าอีกต่อไป ดู[การย้ายระบบการประเมิน](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) และ[การย้ายระบบ Optimization](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration)
+
+### การดีบักแอปพลิเคชัน
+
+1. **การบันทึกข้อมูลแบบมีโครงสร้าง:**
 ```python
 import logging
 import json
 
-# กำหนดค่าการบันทึกแบบมีโครงสร้างสำหรับแอปพลิเคชัน AI
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,31 +796,35 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **จุดสิ้นสุดตรวจสอบสุขภาพ:**
+2. **ปลายทางตรวจสอบสถานะ:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # ตรวจสอบการเชื่อมต่อ OpenAI
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # ตรวจสอบบริการค้นหา
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
@@ -849,43 +860,43 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## รหัสข้อผิดพลาดทั่วไปและวิธีแก้ไข
+## รหัสข้อผิดพลาดที่พบบ่อยและวิธีแก้ไข
 
 | รหัสข้อผิดพลาด | คำอธิบาย | วิธีแก้ไข |
 |------------|-------------|----------|
-| 401 | ไม่ได้รับอนุญาต | ตรวจสอบคีย์ API และการตั้งค่า managed identity |
-| 403 | ถูกปฏิเสธ | ยืนยันการมอบหมายบทบาท RBAC |
-| 429 | ถูกจำกัดอัตรา | ใช้ตรรกะ retry พร้อม backoff แบบ exponential |
-| 500 | ข้อผิดพลาดภายในเซิร์ฟเวอร์ | ตรวจสอบสถานะและบันทึกการปรับใช้โมเดล |
-| 503 | บริการไม่พร้อมใช้งาน | ตรวจสอบสุขภาพบริการและความพร้อมใช้งานภูมิภาค |
+| 401 | ไม่ได้รับอนุญาต | ตรวจสอบคีย์ API และการกำหนดค่าข้อมูลระบุตัวตนที่มีการจัดการ |
+| 403 | ถูกห้าม | ตรวจสอบการกำหนดบทบาท RBAC |
+| 429 | ถูกจำกัดอัตราการเรียกใช้ | ใช้ตรรกะการลองใหม่โดยเพิ่มช่วงเวลารอแบบทวีคูณ |
+| 500 | ข้อผิดพลาดภายในเซิร์ฟเวอร์ | ตรวจสอบสถานะการปรับใช้โมเดลและบันทึก |
+| 503 | บริการไม่พร้อมใช้งาน | ตรวจสอบสถานะบริการและความพร้อมใช้งานในภูมิภาค |
 
 ## ขั้นตอนถัดไป
 
-1. **ทบทวน [คู่มือการปรับใช้โมเดล AI](../chapter-02-ai-development/ai-model-deployment.md)** สำหรับแนวทางปฏิบัติที่ดีในการปรับใช้
-2. **ทำความเข้าใจ [แนวทางปฏิบัติ AI ในการผลิต](../chapter-08-production/production-ai-practices.md)** สำหรับโซลูชันพร้อมใช้งานองค์กร
+1. **ทบทวน [คู่มือการปรับใช้โมเดล AI](../chapter-02-ai-development/ai-model-deployment.md)** เพื่อดูแนวทางปฏิบัติที่ดีที่สุดในการปรับใช้
+2. **ทำ [แนวทางปฏิบัติ AI สำหรับระบบใช้งานจริง](../chapter-08-production/production-ai-practices.md) ให้เสร็จสมบูรณ์** เพื่อสร้างโซลูชันที่พร้อมสำหรับองค์กร
 3. **เข้าร่วม [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** เพื่อรับการสนับสนุนจากชุมชน
-4. **ส่งปัญหา** ไปยัง [ที่เก็บโค้ด AZD บน GitHub](https://github.com/Azure/azure-dev) สำหรับปัญหาเฉพาะ AZD
+4. **ส่งปัญหา** ไปยัง [ที่เก็บ GitHub ของ AZD](https://github.com/Azure/azure-dev) หากเป็นปัญหาเฉพาะของ AZD
 
 ## แหล่งข้อมูล
 
-- [การแก้ไขปัญหาบริการ Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
+- [การแก้ไขปัญหาโควตาและการจำกัดอัตราการเรียกใช้ของ Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
 - [การแก้ไขปัญหา Container Apps](https://learn.microsoft.com/azure/container-apps/troubleshooting)
 - [การแก้ไขปัญหา Azure AI Search](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**ทักษะตัวแทนวินิจฉัย Azure**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - ติดตั้งทักษะการแก้ไขปัญหา Azure ใน editor ของคุณ: `npx skills add microsoft/github-copilot-for-azure`
+- [**ทักษะ Azure Diagnostics Agent**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - ติดตั้งทักษะการแก้ไขปัญหา Azure ในเอดิเตอร์ของคุณ: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
 **การนำทางบท:**
-- **📚 หน้าแรกของคอร์ส**: [AZD For Beginners](../../README.md)
-- **📖 บทปัจจุบัน**: บทที่ 7 - การแก้ไขปัญหาและการดีบั๊ก
-- **⬅️ ก่อนหน้า**: [คู่มือดีบั๊ก](debugging.md)
-- **➡️ บทถัดไป**: [บทที่ 8: รูปแบบการผลิตและองค์กร](../chapter-08-production/production-ai-practices.md)
-- **🤖 ที่เกี่ยวข้อง**: [บทที่ 2: การพัฒนา AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 อ้างอิง**: [การแก้ไขปัญหา Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+- **📚 หน้าหลักหลักสูตร**: [AZD สำหรับผู้เริ่มต้น](../../README.md)
+- **📖 บทปัจจุบัน**: บทที่ 7 - การแก้ไขปัญหาและการดีบัก
+- **⬅️ ก่อนหน้า**: [คู่มือการดีบัก](debugging.md)
+- **➡️ บทถัดไป**: [บทที่ 8: รูปแบบสำหรับการใช้งานจริงและองค์กร](../chapter-08-production/production-ai-practices.md)
+- **🤖 ที่เกี่ยวข้อง**: [บทที่ 2: การพัฒนาโดยให้ AI เป็นอันดับแรก](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 ข้อมูลอ้างอิง**: [การแก้ไขปัญหา Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**คำปฏิเสธความรับผิดชอบ**:  
-เอกสารฉบับนี้ได้รับการแปลโดยใช้บริการแปลภาษาอัตโนมัติ [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้ความถูกต้องสูงสุด โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางถือเป็นแหล่งข้อมูลที่ถูกต้องและน่าเชื่อถือ สำหรับข้อมูลที่สำคัญควรใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดใด ๆ ที่เกิดจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,6 +1,7 @@
 # 4. Konfigurera en mall
 
-!!! tip "I SLUTET AV DENNA MODUL KOMMER DU ATT KUNNA"
+> [!TIP]
+> **I slutet av den här modulen kommer du att kunna:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ För att välja en annan chattmodell, uppdatera dess kompatibla **namn, version,
 
 ## 4. Lab: aktivera valfri sökning och spårning
 
-!!! warning "Dessa inställningar kan lägga till avgiftsbelagda resurser"
+> [!WARNING]
+> **Dessa inställningar kan lägga till resurser som debiteras**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

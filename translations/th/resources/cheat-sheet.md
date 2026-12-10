@@ -1,238 +1,244 @@
-# Command Cheat Sheet - คำสั่ง AZD ที่จำเป็น
+# ชีตสรุปคำสั่ง Command - คำสั่ง AZD ที่จำเป็น
 
-**เอกสารอ้างอิงด่วนสำหรับบททั้งหมด**
-- **📚 หน้าแรกคอร์ส**: [AZD สำหรับผู้เริ่มต้น](../README.md)
-- **📖 เริ่มต้นอย่างรวดเร็ว**: [บทที่ 1: พื้นฐาน & เริ่มต้นอย่างรวดเร็ว](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 คำสั่ง AI**: [บทที่ 2: การพัฒนาโดยใช้ AI เป็นหลัก](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 ขั้นสูง**: [บทที่ 4: โครงสร้างพื้นฐานเป็นโค้ด](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**ข้อมูลอ้างอิงฉบับย่อสำหรับทุกบท**
+- **📚 หน้าหลักของหลักสูตร**: [AZD สำหรับผู้เริ่มต้น](../README.md)
+- **📖 เริ่มต้นอย่างรวดเร็ว**: [บทที่ 1: พื้นฐานและเริ่มต้นอย่างรวดเร็ว](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 คำสั่ง AI**: [บทที่ 2: การพัฒนาแบบ AI-First](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 ขั้นสูง**: [บทที่ 4: โครงสร้างพื้นฐานในรูปแบบโค้ด](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
 ## บทนำ
 
-ชีทโกงฉบับครบถ้วนนี้ให้เอกสารอ้างอิงด่วนสำหรับคำสั่ง Azure Developer CLI ที่ใช้บ่อยที่สุด โดยจัดหมวดหมู่และตัวอย่างใช้งานจริง เหมาะสำหรับค้นหาอย่างรวดเร็วในระหว่างพัฒนา แก้ไขปัญหา และปฏิบัติงานประจำวันกับโปรเจกต์ azd
+ชีตสรุปฉบับครบถ้วนนี้เป็นข้อมูลอ้างอิงอย่างรวดเร็วสำหรับคำสั่ง Azure Developer CLI ที่ใช้บ่อยที่สุด โดยจัดหมวดหมู่พร้อมตัวอย่างที่นำไปใช้ได้จริง เหมาะสำหรับค้นหาข้อมูลระหว่างการพัฒนา การแก้ไขปัญหา และการดำเนินงานประจำวันกับโปรเจ็กต์ azd
 
 ## เป้าหมายการเรียนรู้
 
-โดยใช้ชีทโกงนี้ คุณจะได้:
-- เข้าถึงคำสั่งและไวยากรณ์ Azure Developer CLI ที่จำเป็นทันที
-- เข้าใจการจัดกลุ่มคำสั่งตามหมวดฟังก์ชันและกรณีใช้งาน
-- อ้างอิงตัวอย่างใช้งานจริงสำหรับสถานการณ์พัฒนาและปรับใช้ทั่วไป
-- เข้าถึงคำสั่งแก้ไขปัญหาอย่างรวดเร็วเพื่อแก้ปัญหา
-- ค้นหาตัวเลือกการกำหนดค่าและปรับแต่งขั้นสูงได้อย่างมีประสิทธิภาพ
-- ค้นหาคำสั่งจัดการสภาพแวดล้อมและการทำงานหลายสภาพแวดล้อม
+เมื่อใช้ชีตสรุปนี้ คุณจะสามารถ:
+- เข้าถึงคำสั่งและไวยากรณ์ที่จำเป็นของ Azure Developer CLI ได้ทันที
+- เข้าใจการจัดกลุ่มคำสั่งตามหมวดหมู่การทำงานและกรณีใช้งาน
+- ดูตัวอย่างที่นำไปใช้ได้จริงสำหรับสถานการณ์การพัฒนาและการปรับใช้ที่พบบ่อย
+- เข้าถึงคำสั่งแก้ไขปัญหาเพื่อแก้ปัญหาได้อย่างรวดเร็ว
+- ค้นหาตัวเลือกการกำหนดค่าและการปรับแต่งขั้นสูงได้อย่างมีประสิทธิภาพ
+- ค้นหาคำสั่งจัดการสภาพแวดล้อมและเวิร์กโฟลว์ที่ใช้หลายสภาพแวดล้อม
 
 ## ผลลัพธ์การเรียนรู้
 
-เมื่ออ้างอิงชีทโกงนี้เป็นประจำ คุณจะสามารถ:
-- รันคำสั่ง azd ได้อย่างมั่นใจโดยไม่ต้องดูเอกสารเต็ม
-- แก้ไขปัญหาทั่วไปได้รวดเร็วด้วยคำสั่งวินิจฉัยที่เหมาะสม
-- จัดการหลายสภาพแวดล้อมและสถานการณ์การปรับใช้อย่างมีประสิทธิภาพ
-- ใช้ฟีเจอร์ azd ขั้นสูงและตัวเลือกกำหนดค่าเมื่อจำเป็น
-- แก้ไขปัญหาการปรับใช้โดยใช้ชุดคำสั่งอย่างเป็นระบบ
-- ปรับเวิร์กโฟลว์ให้เหมาะสมผ่านการใช้ทางลัดและตัวเลือก azd อย่างมีประสิทธิภาพ
+เมื่ออ้างอิงชีตสรุปนี้เป็นประจำ คุณจะสามารถ:
+- เรียกใช้คำสั่ง azd ได้อย่างมั่นใจโดยไม่ต้องเปิดดูเอกสารฉบับเต็ม
+- แก้ปัญหาที่พบบ่อยได้อย่างรวดเร็วด้วยคำสั่งวินิจฉัยที่เหมาะสม
+- จัดการหลายสภาพแวดล้อมและสถานการณ์การปรับใช้ได้อย่างมีประสิทธิภาพ
+- ใช้ฟีเจอร์ขั้นสูงและตัวเลือกการกำหนดค่าของ azd ได้ตามต้องการ
+- แก้ไขปัญหาการปรับใช้ด้วยลำดับคำสั่งที่เป็นระบบ
+- ปรับเวิร์กโฟลว์ให้มีประสิทธิภาพด้วยการใช้ทางลัดและตัวเลือกของ azd อย่างเหมาะสม
 
-## คำสั่งเริ่มต้น
+## คำสั่งเริ่มต้นใช้งาน
 
-### การยืนยันตัวตน
+### การตรวจสอบสิทธิ์
 ```bash
-# ลงชื่อเข้าใช้ Azure ผ่าน AZD
+# Login to Azure via AZD
 azd auth login
 
-# ลงชื่อเข้าใช้ Azure CLI (AZD ใช้งานสิ่งนี้ภายใน)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# ตรวจสอบบัญชีปัจจุบัน
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# ตั้งค่าการสมัครสมาชิกรายการเริ่มต้น
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# ออกจากระบบจาก AZD
+# Logout from AZD
 azd auth logout
 
-# ออกจากระบบจาก Azure CLI
+# Logout from Azure CLI
 az logout
 ```
 
-### การเริ่มต้นโปรเจกต์
+### การเริ่มต้นโปรเจ็กต์
 ```bash
-# เรียกดูแม่แบบที่มีอยู่
+# Browse available templates
 azd template list
 
-# เริ่มต้นจากแม่แบบ
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# เริ่มต้นในไดเรกทอรีปัจจุบัน
+# Initialize in current directory
 azd init .
 
-# เริ่มต้นด้วยชื่อที่กำหนดเอง
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## คำสั่งปรับใช้หลัก
+## คำสั่งหลักสำหรับการปรับใช้
 
-### เวิร์กโฟลว์ปรับใช้ครบวงจร
+### เวิร์กโฟลว์การปรับใช้แบบครบวงจร
 ```bash
-# ติดตั้งทุกอย่าง (จัดสรร + ติดตั้ง)
+# Deploy everything (provision + deploy)
 azd up
 
-# ติดตั้งโดยไม่ต้องยืนยัน
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# ติดตั้งไปยังสภาพแวดล้อมเฉพาะ
+# Deploy to specific environment
 azd up --environment production
 
-# ติดตั้งด้วยพารามิเตอร์ที่กำหนดเอง
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
 ### เฉพาะโครงสร้างพื้นฐาน
 ```bash
-# เตรียมทรัพยากร Azure
+# Provision Azure resources
 azd provision
 
-# 🧪 ดูตัวอย่างการเปลี่ยนแปลงโครงสร้างพื้นฐาน
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# แสดงภาพจำลองว่าจะมีการสร้าง/แก้ไข/ลบทรัพยากรอะไรบ้าง
-# คล้ายกับ 'terraform plan' หรือ 'bicep what-if' - ปลอดภัยในการรัน ไม่มีการเปลี่ยนแปลงใดๆ ถูกนำไปใช้
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
 ### เฉพาะแอปพลิเคชัน
 ```bash
-# ติดตั้งโค้ดแอปพลิเคชัน
+# Deploy application code
 azd deploy
 
-# ติดตั้งบริการเฉพาะ
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# ติดตั้งบริการทั้งหมด
+# Deploy all services
 azd deploy --all
 ```
 
-### สร้างและแพ็กเกจ
+### สร้างและจัดแพ็กเกจ
 ```bash
-# กู้คืน (ดาวน์โหลด) การพึ่งพาของแอปพลิเคชัน
+# Restore (download) application dependencies
 azd restore
 
-# กู้คืนบริการเฉพาะ
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# สร้างอาร์ติแฟกต์สำหรับการปรับใช้โดยไม่ต้องปรับใช้
+# Build a deployable artifact without deploying
 azd package
 
-# สร้างบริการเฉพาะ
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** ดาวน์โหลด dependencies ของแอปคุณ (npm, pip, NuGet, Maven ฯลฯ) โดยจะรันอัตโนมัติในขั้นตอน `azd package` และ `azd deploy` ดังนั้นคุณจึงไม่ค่อยต้องเรียกใช้โดยตรง — รันด้วยตัวเองเมื่อต้องการดึง dependencies ล่วงหน้า (เช่น เพื่ออุ่นแคช CI หรืองานออฟไลน์ภายหลัง)
+> **`azd restore`** ดาวน์โหลดทรัพยากรที่แอปของคุณต้องใช้ (เช่น npm, pip, NuGet, Maven). โดยจะทำงานโดยอัตโนมัติระหว่าง `azd package` และ `azd deploy`จึงแทบไม่ต้องเรียกใช้โดยตรง—เรียกใช้เองเพื่อดึงทรัพยากรที่ต้องใช้มาไว้ล่วงหน้า (ตัวอย่างเช่น เพื่อเตรียมแคช CI หรือทำงานแบบออฟไลน์ภายหลัง).
 
-> **`azd package`** สร้าง artifacts สำหรับปรับใช้ (เช่น container image หรือ zip) **โดยไม่** ดันไปยัง Azure ใช้แยกตอนเพื่อยืนยันว่าการสร้างผ่าน ตรวจสอบผลลัพธ์ หรือสร้าง artifacts เพื่อให้กระบวนการอื่นมาปรับใช้ต่อทีหลัง `azd deploy` จะทำการแพ็กเกจให้อัตโนมัติ ดังนั้นคุณต้องใช้ `azd package` เฉพาะเวลาต้องการ artifacts โดยไม่ปรับใช้เท่านั้น
+> **`azd package`** เตรียมอาร์ติแฟกต์ที่พร้อมนำไปปรับใช้ โดยไม่ปรับใช้บริการแอปพลิเคชัน ลักษณะการทำงานขึ้นอยู่กับภาษาและโฮสต์: การจัดแพ็กเกจคอนเทนเนอร์อาจใช้การสร้างระยะไกลของ Azure และเผยแพร่อิมเมจไปยังรีจิสทรี ดังนั้นจึงไม่จำเป็นต้องทำงานแบบออฟไลน์หรือไม่มีการเขียนข้อมูลไปยัง Azure `azd deploy` จัดแพ็กเกจโดยอัตโนมัติได้; ใช้ขั้นตอนจัดแพ็กเกจแยกต่างหากเมื่อต้องการอาร์ติแฟกต์หรือตรวจสอบการสร้าง
 
 
 ## 🌍 การจัดการสภาพแวดล้อม
 
 ### การดำเนินการกับสภาพแวดล้อม
 ```bash
-# แสดงรายการสภาพแวดล้อมทั้งหมด
+# List all environments
 azd env list
 
-# สร้างสภาพแวดล้อมใหม่
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# เลือกสภาพแวดล้อม
+# Select environment
 azd env select production
 
-# แสดงสภาพแวดล้อมที่มีอยู่
+# Show available environments
 azd env list
 
-# รีเฟรชสถานะของสภาพแวดล้อม
+# Refresh environment state
 azd env refresh
 ```
 
 ### ตัวแปรสภาพแวดล้อม
 ```bash
-# ตั้งค่าตัวแปรสภาพแวดล้อม
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# ดึงค่าตัวแปรสภาพแวดล้อม
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# แสดงรายการตัวแปรสภาพแวดล้อมทั้งหมด
+# List all environment variables
 azd env get-values
 
-# ลบตัวแปรสภาพแวดล้อม
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ คำสั่งกำหนดค่า
+ไฟล์สภาพแวดล้อมเป็นข้อความธรรมดา อย่าใช้ `azd env set` เป็นที่จัดเก็บความลับ; ใช้การอ้างอิง Key Vault หรือ managed identity ตามความเหมาะสม
 
-### การตั้งค่าระดับระบบ
+## ⚙️ คำสั่งการกำหนดค่า
+
+### การกำหนดค่าส่วนกลาง
 ```bash
-# แสดงรายการการกำหนดค่าทั้งหมด
+# List all configuration
 azd config show
 
-# ตั้งค่าค่าเริ่มต้นทั่วโลก
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# ลบการกำหนดค่า
+# Remove configuration
 azd config unset defaults.location
 
-# รีเซ็ตการกำหนดค่าทั้งหมด
+# Reset all configuration
 azd config reset
 ```
 
-### การตั้งค่าโครงการ
+### การกำหนดค่าโปรเจ็กต์
 ```bash
-# ตรวจสอบความถูกต้องของ azure.yaml
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# แสดงข้อมูลโครงการ
+# Show project information
 azd show
 
-# รับจุดเชื่อมต่อบริการ
+# Get service endpoints
 azd show --output json
 ```
 
 ## 📊 การตรวจสอบและวินิจฉัย
 
-### แดชบอร์ดตรวจสอบ
+### แดชบอร์ดการตรวจสอบ
 ```bash
-# เปิดแดชบอร์ดการตรวจสอบของพอร์ทัล Azure
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# เปิดเมตริกสดของ Application Insights
+# Open Application Insights live metrics
 azd monitor --live
 
-# เปิดบล็อกบันทึกของ Application Insights
+# Open Application Insights logs blade
 azd monitor --logs
 
-# เปิดภาพรวมของ Application Insights
+# Open Application Insights overview
 azd monitor --overview
 ```
 
-### ดูบันทึกคอนเทนเนอร์
+เทมเพลตต้องกำหนดค่า Application Insights ไว้ก่อน ขณะนี้ AZD ยังไม่รองรับตัวเลือก Live Metrics สำหรับแอปพลิเคชัน Python ให้ใช้ภาพรวม บันทึก หรือเวิร์กโฟลว์การติดตามตัวอย่างที่มีเอกสารกำกับแทน
+
+### การดูบันทึกคอนเทนเนอร์
 ```bash
-# ดูบันทึกผ่าน Azure CLI (สำหรับ Container Apps)
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# ติดตามบันทึกแบบเรียลไทม์
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# ดูบันทึกจาก Azure Portal
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
 ### คิวรี Log Analytics
 ```bash
-# เข้าถึงการวิเคราะห์บันทึกผ่านพอร์ทัล Azure
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# สืบค้นบันทึกโดยใช้ Azure CLI
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
@@ -240,150 +246,210 @@ az monitor log-analytics query \
 
 ## 🛠️ คำสั่งบำรุงรักษา
 
-### ทำความสะอาด
+### การล้างข้อมูล
 ```bash
-# ลบทรัพยากร Azure ทั้งหมด
+# Remove all Azure resources
 azd down
 
-# ลบโดยบังคับโดยไม่ต้องยืนยัน
+# Force delete without confirmation
 azd down --force
 
-# กำจัดทรัพยากรที่ถูกลบแบบนุ่มนวล
+# Purge soft-deleted resources
 azd down --purge
 
-# ทำความสะอาดให้เสร็จสมบูรณ์
+# Complete cleanup
 azd down --force --purge
 ```
 
-### อัปเดต
+### การอัปเดต
 ```bash
-# ตรวจสอบการอัปเดต azd
+# Check for azd updates
 azd version
 
-# รับเวอร์ชันปัจจุบัน
+# Get current version
 azd version
 
-# ดูการตั้งค่าปัจจุบัน
+# View current configuration
 azd config show
 ```
 
 ## 🔧 คำสั่งขั้นสูง
 
-### ไพพลายน์และ CI/CD
+### ไปป์ไลน์และ CI/CD
 ```bash
-# กำหนดค่าการทำงานของ GitHub Actions
+# Configure GitHub Actions
 azd pipeline config
 
-# กำหนดค่าการทำงานของ Azure DevOps
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# แสดงการกำหนดค่า pipeline
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### จัดการโครงสร้างพื้นฐาน
+### การจัดการโครงสร้างพื้นฐาน
 ```bash
-# สร้างเทมเพลตโครงสร้างพื้นฐาน
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 ตัวอย่างโครงสร้างพื้นฐานและการวางแผน
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# จำลองการจัดเตรียมโครงสร้างพื้นฐานโดยไม่ต้องปรับใช้
-# วิเคราะห์เทมเพลต Bicep/Terraform และแสดง:
-# - ทรัพยากรที่ต้องเพิ่ม (สีเขียว +)
-# - ทรัพยากรที่ต้องแก้ไข (สีเหลือง ~)
-# - ทรัพยากรที่ต้องลบ (สีแดง -)
-# ปลอดภัยที่จะเรียกใช้ - ไม่มีการเปลี่ยนแปลงจริงในสภาพแวดล้อม Azure
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# สังเคราะห์โครงสร้างพื้นฐานจาก azure.yaml
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
-### ข้อมูลโปรเจกต์
+### ข้อมูลโปรเจ็กต์
 ```bash
-# แสดงสถานะโครงการและจุดเชื่อมต่อ
+# Show project status and endpoints
 azd show
 
-# แสดงข้อมูลโครงการโดยละเอียดในรูปแบบ JSON
+# Show detailed project info as JSON
 azd show --output json
 
-# ดึงจุดเชื่อมต่อบริการ
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 คำสั่ง AI & ส่วนขยาย
+## 🤖 คำสั่ง AI และส่วนขยาย
 
 ### ส่วนขยาย AZD
+
+อัปเดตข้อมูลอ้างอิง Foundry GA เมื่อ 2026-11-09: `microsoft.foundry` ชุดรวมเวอร์ชัน 1.0 ซึ่งประกาศเมื่อ [5 พฤศจิกายน 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). ใช้ `azd >= 1.37.0`; แต่ละคอมโพเนนต์มีการกำหนดเวอร์ชันแยกจากกัน และฟีเจอร์พรีวิวที่เป็นตัวเลือกยังคงมีสถานะของตนเอง
+
 ```bash
-# แสดงรายการส่วนขยายทั้งหมดที่มี (รวมถึง AI)
+# List all available extensions (including AI)
 azd extension list
 
-# ติดตั้งส่วนขยายตัวแทน Foundry
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# ติดตั้งส่วนขยายทักษะตัวแทน (ตัวอย่าง)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# ติดตั้งส่วนขยายการเชื่อมต่อ Foundry (ตัวอย่าง)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# ติดตั้งส่วนขยายการปรับจูนละเอียด
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# ติดตั้งส่วนขยายโมเดลที่กำหนดเอง
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# อัปเกรดส่วนขยายที่ติดตั้งทั้งหมด
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
+
+ชุดรวมนี้ไม่มีการประเมินผล ชุดข้อมูล การปรับแต่งแบบ fine-tuning หรือโมเดลแบบกำหนดเอง ยังคงติดตั้งส่วนขยายหลักแต่ละรายการแยกกันได้ โปรดดู [คำแนะนำการใช้งาน hosted agent แบบ GA](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) สำหรับตัวอย่างที่รันได้ ซึ่งใช้ Python 3.13+, uv เวอร์ชันปัจจุบัน, สิทธิ์ที่จำเป็น และโควตาโมเดล
 
 ### คำสั่ง AI Agent
 ```bash
-# เริ่มต้นโครงการตัวแทนจาก manifest
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# เลือกเป้าหมายโครงการ Foundry เฉพาะ
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# กำหนดไดเรกทอรีแหล่งที่มาของตัวแทน
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# เลือกเป้าหมายการโฮสต์
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# ทดสอบตัวแทนที่ปรับใช้แล้ว (แสดงความล่าช้า + เวลาในการรับไบต์แรก)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# แสดงการกำหนดค่าจุดสิ้นสุดสด
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# สร้างชุดข้อมูลการประเมินผล แล้วปรับปรุงตัวแทน
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# ดาวน์โหลดซอร์สที่ปรับใช้ของตัวแทนที่โฮสต์ด้วยโค้ด
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# ลบตัวแทนที่โฮสต์และเวอร์ชันทั้งหมด (--force จะสิ้นสุดเซสชันที่ใช้งานอยู่)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
-### MCP Server (อัลฟ่า)
+`--template`/`-t` ใช้แทน `--manifest`/`-m` รูปแบบที่เลิกใช้แล้ว; manifest แบบเดิมต้องย้ายรูปแบบ ปัจจุบันไม่มีตัวเลือก agent-init `--host containerapp` พรีวิว managed-harness, voice และ long-running ต้องเปิดใช้ shell/CI แยกกันสำหรับแต่ละสภาพแวดล้อม; ดู [ข้อมูลอ้างอิง AI CLI](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+การทดสอบในเครื่องยังคงใช้การปรับใช้โมเดล Azure และมีค่าใช้จ่าย สำหรับการล้างข้อมูล `azd down` จะลบกลุ่มทรัพยากรของโปรเจ็กต์ Foundry ที่สร้างขึ้นใหม่ แต่จะคงทรัพยากรของโปรเจ็กต์ที่นำกลับมาใช้ไว้; ลบเฉพาะทรัพยากรที่ไม่ต้องการซึ่งคุณเป็นเจ้าของ โดยดำเนินการแยกต่างหาก
+
+### การประเมินผลและการปรับแต่ง AI
 ```bash
-# เริ่มเซิร์ฟเวอร์ MCP สำหรับโปรเจกต์ของคุณ
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22 แทนที่คำสั่งประเมินผลแบบเดิมด้วย `azd ai eval` จาก `azure.ai.evaluations`. การกำหนดค่าการประเมินผลแบบใหม่ใช้คีย์ camelCase การปรับแต่ง `--config` ใช้คำขอ API สำหรับการปรับแต่งแบบแยกเดี่ยว **ไม่ใช่** รูปแบบเดิม `eval.yaml` หรือรูปแบบใหม่ `azure.eval.yaml`; ใช้ `--eval`/`--eval-config` เพื่อนำการประเมินผลกลับมาใช้ซ้ำ ดู [การตั้งค่าการประเมินผล](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) และ [การย้ายการปรับแต่ง](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+ส่วน runner ไม่ใช่เวิร์กโฟลว์ที่สมบูรณ์ ให้ commit การกำหนดค่าการประเมินผลและแอสเซ็ตที่ไม่ใช่ความลับซึ่งผ่านการตรวจสอบแล้ว ให้สิทธิ์เข้าถึงชุดข้อมูล/ผู้ประเมินผล/และโมเดล แล้วใช้สภาพแวดล้อมแยกกันในแต่ละระยะ ดู [ตัวอย่าง CI ที่ผ่านการตรวจสอบสิทธิ์/และ CD](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### เซิร์ฟเวอร์ MCP (อัลฟา)
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# จัดการความยินยอมเครื่องมือสำหรับการดำเนินการ MCP
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
 ### การสร้างโครงสร้างพื้นฐาน
 ```bash
-# สร้างไฟล์ IaC จากคำจำกัดความโปรเจคของคุณ
+# Generate IaC files from your project definition
 azd infra generate
 
-# สังเคราะห์โครงสร้างพื้นฐานจาก azure.yaml
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
@@ -392,56 +458,53 @@ azd infra synth
 
 ### เวิร์กโฟลว์การพัฒนา
 ```bash
-# เริ่มโครงการใหม่
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# ปล่อยใช้งานสู่การพัฒนา
+# Deploy to development
 azd env new dev
 azd up
 
-# ทำการเปลี่ยนแปลงและปล่อยใช้งานใหม่
+# Make changes and redeploy
 azd deploy
 
-# เปิดแดชบอร์ดการติดตามผล
+# Open monitoring dashboard
 azd monitor --live
 ```
 
 ### เวิร์กโฟลว์หลายสภาพแวดล้อม
 ```bash
-# ตั้งค่าสภาพแวดล้อม
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# ติดตั้งใช้งานในสภาพแวดล้อมพัฒนา
+# Deploy to dev
 azd env select dev
 azd up
 
-# ทดสอบและเลื่อนระดับไปยังสเตจจิ้ง
+# Test and promote to staging
 azd env select staging
 azd up
 
-# ติดตั้งใช้งานในสภาพแวดล้อมการผลิต
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### เวิร์กโฟลว์การแก้ปัญหา
+### เวิร์กโฟลว์การแก้ไขปัญหา
 ```bash
-# เปิดโหมดดีบัก
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# ตรวจสอบสถานะการปรับใช้
-azd show
-
-# ตรวจสอบความถูกต้องของการตั้งค่า
+# Validate configuration
 azd config show
 
-# เปิดแดชบอร์ดเฝ้าระวังสำหรับบันทึก
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# ตรวจสอบสถานะทรัพยากร
+# Check resource status
 azd show --output json
 ```
 
@@ -449,186 +512,179 @@ azd show --output json
 
 ### ข้อมูลดีบัก
 ```bash
-# เปิดใช้งานการแสดงผลดีบัก
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# ปิดการส่งข้อมูล telemetry เพื่อผลลัพธ์ที่สะอาดขึ้น
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# ตรวจสอบการตั้งค่าปัจจุบัน
+# Check current configuration
 azd config show
 
-# ตรวจสอบสถานะการยืนยันตัวตน
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
-### ดีบักเทมเพลต
+### การดีบักเทมเพลต
 ```bash
-# แสดงรายการแม่แบบที่มีรายละเอียด
+# List available templates with details
 azd template list --output json
 
-# แสดงข้อมูลแม่แบบ
+# Show template information
 azd template show <template-name>
 
-# ตรวจสอบความถูกต้องของแม่แบบก่อนเริ่มต้น
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
 ## 📁 คำสั่งไฟล์และไดเรกทอรี
 
-### โครงสร้างโปรเจกต์
+### โครงสร้างโปรเจ็กต์
 ```bash
-# แสดงโครงสร้างไดเรกทอรีปัจจุบัน
-tree /f  # วินโดวส์
-find . -type f  # ลินุกซ์/macOS
+# Show current directory structure
+tree /f  # Windows
+find . -type f  # Linux/macOS
 
-# ไปที่โฟลเดอร์หลักของโปรเจกต์ azd
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# แสดงโฟลเดอร์การตั้งค่า azd
-echo $AZD_CONFIG_DIR  # ปกติจะอยู่ที่ ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 การฟอร์แมตผลลัพธ์
+## 🎨 การจัดรูปแบบเอาต์พุต
 
-### ผลลัพธ์ JSON
+### เอาต์พุต JSON
 ```bash
-# รับผลลัพธ์ JSON สำหรับการเขียนสคริปต์
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# แยกวิเคราะห์ด้วย jq
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### ผลลัพธ์ตาราง
+### เอาต์พุตแบบตาราง
 ```bash
-# จัดรูปแบบเป็นตาราง
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# ดูบริการที่ได้ปรับใช้แล้ว
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 การรวมคำสั่งที่ใช้บ่อย
+## 🔧 การจับคู่คำสั่งที่ใช้บ่อย
 
-### สคริปต์ตรวจสุขภาพ
+### สคริปต์ตรวจสอบสถานะ
 ```bash
 #!/bin/bash
-# ตรวจสอบสุขภาพอย่างรวดเร็ว
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### การตรวจสอบความถูกต้องก่อนปรับใช้
+### การตรวจสอบความถูกต้องของการปรับใช้
 ```bash
 #!/bin/bash
-# การตรวจสอบก่อนการปรับใช้งาน
+# Pre-deployment validation
 azd show
-azd provision --preview  # ตรวจสอบการเปลี่ยนแปลงก่อนทำการปรับใช้งาน
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
 ### การเปรียบเทียบสภาพแวดล้อม
 ```bash
 #!/bin/bash
-# เปรียบเทียบสภาพแวดล้อม
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### สคริปต์ทำความสะอาดทรัพยากร
+### สคริปต์ล้างทรัพยากร
 ```bash
 #!/bin/bash
-# ทำความสะอาดสภาพแวดล้อมเก่า ๆ
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
 ## 📝 ตัวแปรสภาพแวดล้อม
 
 ### ตัวแปรสภาพแวดล้อมที่ใช้บ่อย
 ```bash
-# การกำหนดค่า Azure
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# การกำหนดค่า AZD
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# การกำหนดค่าแอปพลิเคชัน
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
 ## 🚨 คำสั่งฉุกเฉิน
 
-### การแก้ไขปัญหาอย่างรวดเร็ว
+### วิธีแก้ไขด่วน
 ```bash
-# รีเซ็ตการยืนยันตัวตน
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# บังคับรีเฟรชสภาพแวดล้อม
+# Force refresh environment
 azd env refresh
 
-# ติดตั้งบริการทั้งหมดใหม่
+# Redeploy all services
 azd deploy
 
-# ตรวจสอบสถานะการติดตั้ง
+# Check deployment status
 azd show --output json
 ```
 
 ### คำสั่งกู้คืน
 ```bash
-# กู้คืนจากการปรับใช้ที่ล้มเหลว - ทำความสะอาดและปรับใช้ใหม่
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# จัดเตรียมโครงสร้างพื้นฐานใหม่เท่านั้น
+# Reprovision infrastructure only
 azd provision
 
-# ปรับใช้แอปพลิเคชันใหม่เท่านั้น
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 เคล็ดลับมือโปร
+## 💡 เคล็ดลับจากผู้เชี่ยวชาญ
 
-### ชื่อย่อสำหรับเวิร์กโฟลว์ที่เร็วขึ้น
+### นามแฝงเพื่อทำงานได้รวดเร็วยิ่งขึ้น
 ```bash
-# เพิ่มเข้าไปในไฟล์ .bashrc หรือ .zshrc ของคุณ
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### ทางลัดฟังก์ชัน
+### ทางลัดด้วยฟังก์ชัน
 ```bash
-# สลับสภาพแวดล้อมอย่างรวดเร็ว
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# การปรับใช้ที่รวดเร็วพร้อมการตรวจสอบ
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# สถานะสภาพแวดล้อม
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -637,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 ความช่วยเหลือและเอกสาร
+## 📖 วิธีใช้และเอกสารประกอบ
 
 ### ขอความช่วยเหลือ
 ```bash
-# ความช่วยเหลือทั่วไป
+# General help
 azd --help
 azd help
 
-# ความช่วยเหลือเฉพาะคำสั่ง
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# แสดงเวอร์ชันและข้อมูลการสร้าง
+# Show version and build info
 azd version
 azd version --output json
 ```
 
-### ลิงก์เอกสาร
+### ลิงก์เอกสารประกอบ
 ```bash
-# เปิดเอกสารในเบราว์เซอร์
+# Open documentation in browser
 azd docs
 
-# แสดงเอกสารแม่แบบ
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**เคล็ดลับ**: บุ๊กมาร์กชีทโกงนี้ไว้และใช้ `Ctrl+F` เพื่อค้นหาคำสั่งที่ต้องการได้รวดเร็ว!
+**เคล็ดลับ**: บุ๊กมาร์กชีตสรุปนี้ไว้ แล้วใช้ `Ctrl+F` เพื่อค้นหาคำสั่งที่ต้องการได้อย่างรวดเร็ว!
 
 ---
 
 **การนำทาง**
-- **บทเรียนก่อนหน้า**: [ตรวจสอบก่อนปรับใช้](../docs/pre-deployment/preflight-checks.md)
-- **บทเรียนถัดไป**: [พจนานุกรม](glossary.md)
+- **บทเรียนก่อนหน้า**: [การตรวจสอบก่อนเริ่ม](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **บทเรียนถัดไป**: [อภิธานศัพท์](glossary.md)
 
 ---
 
-> **💡 ต้องการความช่วยเหลือคำสั่ง Azure ในโปรแกรมแก้ไขของคุณไหม?** ติดตั้ง [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) ด้วย `npx skills add microsoft/github-copilot-for-azure` — 37 ทักษะสำหรับ AI, Foundry, ปรับใช้, วินิจฉัย และอื่น ๆ อีกมากมาย.
+> **💡 ต้องการความช่วยเหลือเกี่ยวกับคำสั่ง Azure ในตัวแก้ไขโค้ดของคุณหรือไม่?** ติดตั้ง [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) ด้วย `npx skills add microsoft/github-copilot-for-azure` — มี 37 ทักษะสำหรับ AI, Foundry, การปรับใช้ การวินิจฉัย และอื่น ๆ
 
 ---
 

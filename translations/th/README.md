@@ -1,24 +1,24 @@
-# AZD สำหรับผู้เริ่มต้น: การเรียนรู้ที่เป็นระบบ
+# AZD สำหรับผู้เริ่มต้น: เส้นทางการเรียนรู้แบบมีโครงสร้าง
 
-![AZD-for-beginners](../../translated_images/th/azdbeginners.5527441dd9f74068.webp) 
+![AZD สำหรับผู้เริ่มต้น](../../translated_images/th/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/azd-for-beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/azd-for-beginners/stargazers/)
+[![ผู้เฝ้าดู GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Fork บน GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![ดาวบน GitHub](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### การแปลอัตโนมัติ (อัปเดตล่าสุดเสมอ)
+### คำแปลอัตโนมัติ (อัปเดตอยู่เสมอ)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](./README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[อาหรับ](../ar/README.md) | [เบงกาลี](../bn/README.md) | [บัลแกเรีย](../bg/README.md) | [พม่า (เมียนมาร์)](../my/README.md) | [จีน (ตัวย่อ)](../zh-CN/README.md) | [จีน (ตัวเต็ม ฮ่องกง)](../zh-HK/README.md) | [จีน (ตัวเต็ม มาเก๊า)](../zh-MO/README.md) | [จีน (ตัวเต็ม ไต้หวัน)](../zh-TW/README.md) | [โครเอเชีย](../hr/README.md) | [เช็ก](../cs/README.md) | [เดนมาร์ก](../da/README.md) | [ดัตช์](../nl/README.md) | [เอสโตเนีย](../et/README.md) | [ฟินแลนด์](../fi/README.md) | [ฝรั่งเศส](../fr/README.md) | [เยอรมัน](../de/README.md) | [กรีก](../el/README.md) | [ฮิบรู](../he/README.md) | [ฮินดี](../hi/README.md) | [ฮังการี](../hu/README.md) | [อินโดนีเซีย](../id/README.md) | [อิตาลี](../it/README.md) | [ญี่ปุ่น](../ja/README.md) | [กันนาดา](../kn/README.md) | [เขมร](../km/README.md) | [เกาหลี](../ko/README.md) | [ลิทัวเนีย](../lt/README.md) | [มาเลย์](../ms/README.md) | [มาลายาลัม](../ml/README.md) | [มราฐี](../mr/README.md) | [เนปาล](../ne/README.md) | [ไนจีเรียนพิดจิน](../pcm/README.md) | [นอร์เวย์](../no/README.md) | [เปอร์เซีย (ฟาร์ซี)](../fa/README.md) | [โปแลนด์](../pl/README.md) | [โปรตุเกส (บราซิล)](../pt-BR/README.md) | [โปรตุเกส (โปรตุเกส)](../pt-PT/README.md) | [ปัญจาบี (กุรมุขี)](../pa/README.md) | [โรมาเนีย](../ro/README.md) | [รัสเซีย](../ru/README.md) | [เซอร์เบีย (ซีริลลิก)](../sr/README.md) | [สโลวัก](../sk/README.md) | [สโลวีเนีย](../sl/README.md) | [สเปน](../es/README.md) | [สวาฮีลี](../sw/README.md) | [สวีเดน](../sv/README.md) | [ตากาล็อก (ฟิลิปปินส์)](../tl/README.md) | [ทมิฬ](../ta/README.md) | [เตลูกู](../te/README.md) | [ไทย](./README.md) | [ตุรกี](../tr/README.md) | [ยูเครน](../uk/README.md) | [อูรดู](../ur/README.md) | [เวียดนาม](../vi/README.md)
 
-> **ต้องการโคลนไปเครื่องคุณเองใช่ไหม?**
+> **ต้องการโคลนไว้ในเครื่องหรือไม่?**
 >
-> แหล่งเก็บนี้รวมการแปลมากกว่า 50 ภาษา ซึ่งเพิ่มขนาดการดาวน์โหลดอย่างมาก หากต้องการโคลนโดยไม่รวมการแปล ให้ใช้ sparse checkout:
+> ที่เก็บนี้มีคำแปลมากกว่า 50 ภาษา ซึ่งทำให้ขนาดดาวน์โหลดเพิ่มขึ้นอย่างมาก หากต้องการโคลนโดยไม่รวมคำแปล ให้ใช้ sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,33 +34,33 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> วิธีนี้จะให้คุณทุกอย่างที่จำเป็นสำหรับการเรียนหลักสูตรโดยดาวน์โหลดได้เร็วขึ้นมาก
+> วิธีนี้จะได้ทุกสิ่งที่จำเป็นสำหรับการเรียนจบหลักสูตร โดยดาวน์โหลดได้เร็วขึ้นมาก
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 มีอะไรใหม่ใน azd วันนี้
+## 🆕 ข่าวใหม่วันนี้เกี่ยวกับ azd
 
-> 📌 หลักสูตรนี้ตรวจสอบแล้วกับ **`azd 1.27.1`** (กรกฎาคม 2026) รัน `azd version` เพื่อตรวจสอบการสร้าง และ `azd upgrade` เพื่อรับเวอร์ชันล่าสุด
+> 📌 **อัปเดต Foundry GA (2026-11-09):** **`microsoft.foundry` รุ่น 1.0 พร้อมใช้งานทั่วไปแล้ว** โดยประกาศเมื่อวันที่ [5 พฤศจิกายน 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/) ใช้ **`azd >= 1.37.0`** และติดตั้งด้วย `azd ext install microsoft.foundry` ดูขั้นตอนใน [คู่มือแนะนำการใช้งานโฮสต์เอเจนต์](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) สำหรับการตั้งค่า การทดสอบในเครื่อง และการปรับใช้ การอัปเดตนี้อ้างอิงจากแนวทางที่เผยแพร่แล้ว ไม่ใช่การปรับใช้ Azure แบบสด การที่บันเดิลพร้อมใช้งานทั่วไปไม่ได้หมายความว่าฟีเจอร์เสริม ส่วนขยาย หรือ SDK ทุกตัวจะพร้อมใช้งานทั่วไปด้วย
 
-Azure Developer CLI เติบโตเกินกว่าแอปเว็บและ API แบบเดิมๆ วันนี้ azd เป็นเครื่องมือเดียวสำหรับปรับใช้แอปพลิเคชัน **ใด ๆ** สู่ Azure — รวมแอป AI และเอเย่นต์อัจฉริยะ
+Azure Developer CLI รองรับแอปพลิเคชันหลายประเภท รวมถึงเว็บแอป API และเอเจนต์ AI ผ่านโฮสต์ เทมเพลต และส่วนขยายที่รองรับ
 
 นี่คือสิ่งที่หมายถึงสำหรับคุณ:
 
-- **เอเย่นต์ AI เป็นงานใน azd ชั้นหนึ่ง** คุณสามารถเริ่มต้น ปรับใช้ และจัดการโปรเจกต์เอเย่นต์ AI โดยใช้กระบวนการ `azd init` → `azd up` ที่คุณคุ้นเคยแล้ว
-- **วงจรชีวิตเอเย่นต์ครบถ้วนจาก CLI** ส่วนขยาย `azure.ai.agents` ครอบคลุมทุกขั้นตอน — `azd ai agent init` เพื่อสร้างโครงร่าง, `azd ai agent invoke` เพื่อทดสอบ (พร้อมผลลัพธ์เวลาตอบสนอง), `azd ai agent eval generate` และ `azd ai agent optimize` เพื่อวัดและปรับปรุงคุณภาพ, และ `azd ai agent delete` เพื่อทำความสะอาด
-- **บล็อกการสร้าง AI เพิ่มเติม** ส่วนขยายตัวอย่างใหม่—`azure.ai.skills` และ `azure.ai.connections`—ช่วยให้คุณจัดการทักษะเอเย่นต์ที่ใช้ซ้ำและการเชื่อมต่อ Foundry ได้โดยตรงกับ azd
-- **การรวม Microsoft Foundry** นำการปรับใช้โมเดล, การโฮสต์เอเย่นต์ และการตั้งค่าเซอร์วิส AI เข้าสู่ระบบแม่แบบ azd โดยตรง
-- **พื้นฐานประจำวันที่ราบรื่นขึ้น** การอัปเดตล่าสุดทำให้ `azd init` เป็นแบบ idempotent (ปลอดภัยที่จะรันซ้ำ), ทำให้ `azd auth login` ลบโทเค็นหมดอายุโดยอัตโนมัติ และเพิ่มคำแนะนำการตั้งค่า `azd tool` แบบเป็นมิตรในครั้งแรกที่ใช้งาน
-- **เวิร์กโฟลว์หลักไม่เปลี่ยนแปลง** ไม่ว่าคุณจะกำลังปรับใช้แอปทูโด, ไมโครเซอร์วิส หรือโซลูชัน AI หลายเอเจนต์ คำสั่งก็เหมือนกัน
+- **บันเดิลสำหรับการพัฒนา Foundry ที่พร้อมใช้งานทั่วไป** `microsoft.foundry` ติดตั้งส่วนขยายหลักเจ็ดรายการ ซึ่งรวมถึง agents, projects และ Agent Inspector โค้ดของเอเจนต์และการตั้งค่าการปรับใช้จะอยู่รวมกันใน `azure.yaml`
+- **ทดสอบในเครื่อง แล้วจึงปรับใช้โค้ดของคุณ** ใช้ `azd ai agent init --deploy-mode code`, `azd provision` และ `azd ai agent run` เพื่อตรวจสอบคำขอและการตอบกลับในเครื่อง จากนั้นใช้ `azd deploy` เพื่อสร้างจากระยะไกลใน Foundry โดยไม่ต้องสร้างคอนเทนเนอร์ในเครื่อง
+- **วัดคุณภาพแยกต่างหาก** ติดตั้ง **`azure.ai.evaluations`** สำหรับ `azd ai eval generate`, `init` และ `run start` ซึ่งไม่ได้รวมอยู่ในบันเดิล เก็บชุดข้อมูลและเกณฑ์ประเมินที่ผ่านการตรวจทานไว้กับโค้ดของคุณ สำหรับโปรเจกต์เก่า ให้ทำตาม [คู่มือการย้ายข้อมูลสำหรับการประเมินและการเพิ่มประสิทธิภาพ](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks)
+- **นำการกำหนดค่าไปใช้ซ้ำใน CI/CD** หลังจาก `azd up` สำเร็จแล้ว ให้กำหนดค่าไปป์ไลน์ด้วย `azd pipeline config` ติดตั้งบันเดิลบน runner และเก็บการตั้งค่าการตรวจสอบสิทธิ์และสภาพแวดล้อมที่สร้างขึ้นไว้
+- **พื้นฐานที่ราบรื่นขึ้นในแต่ละวัน** รุ่นล่าสุดทำให้ `azd init` ทำงานซ้ำได้โดยไม่เกิดปัญหา (ปลอดภัยเมื่อต้องเรียกใช้อีกครั้ง) ทำให้ `azd auth login` ล้างโทเค็นที่หมดอายุโดยอัตโนมัติ และเพิ่มข้อความแจ้งการตั้งค่าแบบเข้าใจง่ายสำหรับการเรียกใช้ `azd tool` ครั้งแรก
+- **เวิร์กโฟลว์หลักยังคงเหมือนเดิม** ไม่ว่าคุณจะปรับใช้แอป todo, ไมโครเซอร์วิส หรือโซลูชัน AI แบบหลายเอเจนต์ คำสั่งก็เหมือนกัน
 
-> **หมายเหตุสำหรับผู้ใช้ Aspire:** Microsoft ตอนนี้เรียกผลิตภัณฑ์นี้เพียงว่า **Aspire** (เดิม ".NET Aspire") การสนับสนุน Aspire ของ azd ไม่เปลี่ยนแปลง—มีเพียงชื่อที่ได้รับการอัปเดต
+> **หมายเหตุสำหรับผู้ใช้ Aspire:** ขณะนี้ Microsoft เรียกผลิตภัณฑ์นี้สั้น ๆ ว่า **Aspire** (เดิมคือ ".NET Aspire") การรองรับ Aspire ของ azd ยังคงเหมือนเดิม มีเพียงการเปลี่ยนชื่อเท่านั้น
 
-หากคุณเคยใช้ azd มาก่อน การสนับสนุน AI เป็นส่วนขยายโดยธรรมชาติ—ไม่ใช่เครื่องมือแยกหรือเส้นทางขั้นสูง หากคุณเริ่มต้นใหม่ คุณจะได้เรียนรู้เวิร์กโฟลว์เดียวที่ใช้ได้กับทุกอย่าง
+หากคุณเคยใช้ azd มาก่อน การรองรับ AI ก็เป็นส่วนขยายที่เป็นธรรมชาติ ไม่ใช่เครื่องมือแยกต่างหากหรือหลักสูตรขั้นสูง หากคุณเพิ่งเริ่มต้น คุณจะได้เรียนรู้เวิร์กโฟลว์เดียวที่ใช้ได้กับทุกอย่าง
 
 ---
 
 ## 🚀 Azure Developer CLI (azd) คืออะไร?
 
-**Azure Developer CLI (azd)** เป็นเครื่องมือบรรทัดคำสั่งที่ใช้งานง่ายสำหรับนักพัฒนา ซึ่งทำให้การปรับใช้แอปพลิเคชันไปยัง Azure เป็นเรื่องง่าย แทนที่จะสร้างและเชื่อมต่อทรัพยากร Azure หลายสิบรายการด้วยตนเอง คุณสามารถปรับใช้แอปพลิเคชันทั้งหมดได้ด้วยคำสั่งเดียว
+**Azure Developer CLI (azd)** เป็นเครื่องมือบรรทัดคำสั่งที่ใช้งานง่ายสำหรับนักพัฒนา ช่วยให้การปรับใช้แอปพลิเคชันไปยัง Azure เป็นเรื่องง่าย แทนที่จะสร้างและเชื่อมต่อทรัพยากร Azure หลายสิบรายการด้วยตนเอง คุณสามารถปรับใช้แอปพลิเคชันทั้งชุดได้ด้วยคำสั่งเดียว
 
 ### ความมหัศจรรย์ของ `azd up`
 
@@ -74,40 +74,40 @@ Azure Developer CLI เติบโตเกินกว่าแอปเว็
 azd up
 ```
 
-**แค่นั้นแหละ!** ไม่มีการคลิก Azure Portal ไม่มีแม่แบบ ARM ซับซ้อนให้ต้องเรียนรู้ก่อน ไม่มีการกำหนดค่าด้วยตนเอง—แค่แอปพลิเคชันที่ทำงานได้บน Azure
+เทมเพลตจะจัดเตรียมแอปพลิเคชันและการกำหนดค่าโครงสร้างพื้นฐานให้ การปรับใช้ให้สำเร็จยังคงต้องอาศัยบริการ/โมเดลที่รองรับ โควตาและสิทธิ์ที่เพียงพอ อินพุตที่ถูกต้อง และการตรวจสอบแอปพลิเคชันที่ปรับใช้แล้ว `azd up` ไม่ได้ทำให้เทมเพลตมีความปลอดภัย เป็นไปตามข้อกำหนด หรือพร้อมใช้งานจริงโดยอัตโนมัติ
 
 ---
 
-## ❓ Azure Developer CLI กับ Azure CLI ต่างกันอย่างไร?
+## ❓ Azure Developer CLI กับ Azure CLI: แตกต่างกันอย่างไร?
 
-นี่เป็นคำถามที่พบบ่อยที่สุดสำหรับมือใหม่ คำตอบง่ายๆ คือ:
+นี่เป็นคำถามที่ผู้เริ่มต้นถามบ่อยที่สุด คำตอบง่าย ๆ คือ:
 
 | ฟีเจอร์ | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **วัตถุประสงค์** | จัดการทรัพยากร Azure รายบุคคล | ปรับใช้แอปพลิเคชันครบชุด |
-| **แนวคิด** | มุ่งเน้นโครงสร้างพื้นฐาน | มุ่งเน้นแอปพลิเคชัน |
+| **วัตถุประสงค์** | จัดการทรัพยากร Azure แต่ละรายการ | ปรับใช้แอปพลิเคชันทั้งชุด |
+| **แนวคิดหลัก** | เน้นโครงสร้างพื้นฐาน | เน้นแอปพลิเคชัน |
 | **ตัวอย่าง** | `az webapp create --name myapp...` | `azd up` |
-| **ความยากในการเรียนรู้** | ต้องรู้บริการ Azure | แค่รู้จักแอปของคุณ |
-| **เหมาะสำหรับ** | DevOps, โครงสร้างพื้นฐาน | นักพัฒนา, การสร้างต้นแบบ |
+| **ความยากในการเรียนรู้** | ต้องรู้จักบริการ Azure | แค่รู้จักแอปของคุณ |
+| **เหมาะที่สุดสำหรับ** | DevOps, โครงสร้างพื้นฐาน | นักพัฒนา, การสร้างต้นแบบ |
 
-### อุปมาอย่างง่าย
+### อุปมาแบบง่าย ๆ
 
-- **Azure CLI** เหมือนกับมีเครื่องมือทั้งหมดสำหรับสร้างบ้าน—ค้อน, เลื่อย, ตะปู คุณสร้างอะไรได้ทั้งหมด แต่คุณต้องรู้การก่อสร้าง
-- **Azure Developer CLI** เหมือนกับการจ้างผู้รับเหมา—คุณบอกสิ่งที่ต้องการแล้วพวกเขาจะจัดการเรื่องก่อสร้าง
+- **Azure CLI** เปรียบเสมือนการมีเครื่องมือสร้างบ้านครบชุด ทั้งค้อน เลื่อย และตะปู คุณสร้างอะไรก็ได้ แต่ต้องรู้เรื่องการก่อสร้าง
+- **Azure Developer CLI** เปรียบเสมือนการจ้างผู้รับเหมา คุณบอกสิ่งที่ต้องการ แล้วพวกเขาจัดการสร้างให้
 
-### เมื่อไหร่ควรใช้แต่ละตัว
+### ควรใช้แต่ละตัวเมื่อใด
 
-| สถานการณ์ | ใช้ตัวนี้ |
+| สถานการณ์ | ใช้สิ่งนี้ |
 |----------|----------|
-| "ฉันต้องการปรับใช้เว็บแอปได้เร็วๆ นี้" | `azd up` |
-| "ฉันต้องสร้างแค่บัญชีจัดเก็บข้อมูล" | `az storage account create` |
-| "ฉันกำลังสร้างแอป AI ครบวงจร" | `azd init --template azure-search-openai-demo` |
-| "ฉันต้องดีบักทรัพยากร Azure เฉพาะ" | `az resource show` |
-| "ฉันต้องการปรับใช้ที่พร้อมใช้งานในเวลาไม่กี่นาที" | `azd up --environment production` |
+| "ฉันต้องการปรับใช้เว็บแอปอย่างรวดเร็ว" | `azd up` |
+| "ฉันต้องการสร้างแค่บัญชีที่เก็บข้อมูล" | `az storage account create` |
+| "ฉันกำลังสร้างแอปพลิเคชัน AI แบบครบวงจร" | `azd init --template azure-search-openai-demo` |
+| "ฉันต้องการแก้ไขข้อบกพร่องของทรัพยากร Azure รายการหนึ่ง" | `az resource show` |
+| "ฉันต้องการปรับใช้กับสภาพแวดล้อมใช้งานจริงที่กำหนดค่าไว้" | ตรวจสอบการกำหนดค่า การเข้าถึง ค่าใช้จ่าย และเงื่อนไขด้านการปฏิบัติงานก่อน `azd up --environment production` |
 
-### ทั้งสองทำงานร่วมกันได้!
+### ใช้ร่วมกันได้!
 
-AZD ใช้ Azure CLI เป็นพื้นหลัง คุณสามารถใช้ทั้งสองได้:
+AZD และ Azure CLI มีการตรวจสอบสิทธิ์และการกำหนดค่าแยกจากกัน ใช้ `azd auth login` สำหรับ AZD และใช้ `az login` เมื่อ hook หรือคำสั่งวินิจฉัยต้องใช้ Azure CLI โดยเฉพาะ คุณสามารถใช้ทั้งสองอย่างได้:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,34 +118,36 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 ค้นหาแม่แบบใน Awesome AZD
+## 🌟 ค้นหาเทมเพลตใน Awesome AZD
 
-ไม่ต้องเริ่มจากศูนย์! **Awesome AZD** คือคอลเลกชันชุมชนของแม่แบบพร้อมใช้งานสำหรับการปรับใช้:
+อย่าเริ่มต้นจากศูนย์! **Awesome AZD** คือแหล่งรวมเทมเพลตพร้อมปรับใช้จากชุมชน:
 
-| ทรัพยากร | คำอธิบาย |
+| แหล่งข้อมูล | คำอธิบาย |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | เรียกดูแม่แบบกว่า 200 แม่แบบ พร้อมปรับใช้ด้วยคลิกเดียว |
-| 🔗 [**ส่งแม่แบบ**](https://github.com/Azure/awesome-azd/issues) | มีส่วนร่วมส่งแม่แบบของคุณเองให้กับชุมชน |
+| 🔗 [**แกลเลอรี Awesome AZD**](https://azure.github.io/awesome-azd/) | เรียกดูเทมเพลตกว่า 200 รายการ พร้อมปรับใช้ได้ด้วยคลิกเดียว |
+| 🔗 [**ส่งเทมเพลต**](https://github.com/Azure/awesome-azd/issues) | ร่วมแบ่งปันเทมเพลตของคุณกับชุมชน |
 | 🔗 [**ที่เก็บ GitHub**](https://github.com/Azure/awesome-azd) | กดดาวและสำรวจซอร์สโค้ด |
 
-### แม่แบบ AI ยอดนิยมจาก Awesome AZD
+### เทมเพลต AI ยอดนิยมจาก Awesome AZD
+
+เลือกเทมเพลตหนึ่งรายการในไดเรกทอรีว่างของตัวเอง คำสั่งด้านล่างเป็นตัวเลือกให้เลือกใช้ เครื่องหมาย `.` ที่ต่อท้ายจะเริ่มต้นไดเรกทอรีนั้น
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 
 # Quick AI Chat Application
-azd init --template openai-chat-app-quickstart
+azd init --template openai-chat-app-quickstart .
 
 # AI Agents with Foundry Agents
-azd init --template get-started-with-ai-agents
+azd init --template get-started-with-ai-agents .
 ```
 
 ---
 
-## 🎯 เริ่มต้นใน 3 ขั้นตอน
+## 🎯 เริ่มต้นใช้งานใน 3 ขั้นตอน
 
-ก่อนเริ่มต้น ให้แน่ใจว่าเครื่องของคุณพร้อมสำหรับแม่แบบที่คุณต้องการใช้งาน:
+ก่อนเริ่มต้น ตรวจสอบให้แน่ใจว่าเครื่องของคุณพร้อมสำหรับเทมเพลตที่ต้องการปรับใช้:
 
 **Windows:**
 ```powershell
@@ -157,7 +159,7 @@ azd init --template get-started-with-ai-agents
 bash ./validate-setup.sh
 ```
 
-หากการตรวจสอบใด ๆ ที่จำเป็นล้มเหลว ให้แก้ไขก่อนแล้วจึงดำเนินการต่อด้วยการเริ่มต้นอย่างรวดเร็ว
+หากการตรวจสอบข้อใดที่จำเป็นไม่ผ่าน ให้แก้ไขก่อนแล้วจึงดำเนินการเริ่มต้นใช้งานอย่างรวดเร็วต่อ
 
 ### ขั้นตอนที่ 1: ติดตั้ง AZD (2 นาที)
 
@@ -186,21 +188,21 @@ az login
 azd auth login
 ```
 
-หากคุณไม่แน่ใจว่าต้องการอันไหน ให้ทำตามขั้นตอนการติดตั้งทั้งหมดใน [Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
+หากไม่แน่ใจว่าต้องใช้ตัวเลือกใด ให้ทำตามขั้นตอนการตั้งค่าทั้งหมดใน [การติดตั้งและการตั้งค่า](docs/chapter-01-foundation/installation.md#authentication-setup)
 
-### ขั้นตอนที่ 3: นำแอปของคุณขึ้นใช้งานครั้งแรก
+### ขั้นตอนที่ 3: ปรับใช้แอปแรกของคุณ
 
 ```bash
 # Initialize from a template
-azd init --template todo-nodejs-mongo
+azd init --template todo-nodejs-mongo .
 
 # Deploy to Azure (creates everything!)
 azd up
 ```
 
-**🎉 เสร็จสิ้น!** แอปของคุณพร้อมใช้งานบน Azure แล้ว
+**🎉 เพียงเท่านี้!** แอปของคุณพร้อมใช้งานบน Azure แล้ว
 
-### ทำความสะอาด (อย่าลืม!)
+### ล้างทรัพยากร (อย่าลืม!)
 
 ```bash
 # Remove all resources when done experimenting
@@ -209,128 +211,128 @@ azd down --force --purge
 
 ---
 
-## 📚 วิธีการใช้คอร์สนี้
+## 📚 วิธีใช้หลักสูตรนี้
 
-คอร์สนี้ออกแบบมาเพื่อการเรียนรู้แบบ **ก้าวหน้า** - เริ่มจากจุดที่คุณรู้สึกสบายใจแล้วค่อย ๆ พัฒนาขึ้นไป:
+หลักสูตรนี้ออกแบบมาเพื่อ **การเรียนรู้แบบค่อยเป็นค่อยไป** — เริ่มจากจุดที่คุณรู้สึกมั่นใจ แล้วพัฒนาต่อไป:
 
 | ประสบการณ์ของคุณ | เริ่มที่นี่ |
 |-----------------|------------|
-| **ใหม่กับ Azure** | [บทที่ 1: พื้นฐาน](#-chapter-1-foundation--quick-start) |
-| **รู้จัก Azure, ใหม่กับ AZD** | [บทที่ 1: พื้นฐาน](#-chapter-1-foundation--quick-start) |
-| **ต้องการดีพลอยแอป AI** | [บทที่ 2: การพัฒนาแบบ AI-First](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **ต้องการฝึกปฏิบัติจริง** | [🎓 เวิร์กช็อปเชิงโต้ตอบ](workshop/README.md) - แล็บที่ได้รับคำแนะนำ 3-4 ชั่วโมง |
-| **ต้องการรูปแบบการใช้งานจริงในผลิตภัณฑ์** | [บทที่ 8: การผลิตและองค์กร](#-chapter-8-production--enterprise-patterns) |
+| **เพิ่งเริ่มใช้ Azure** | [บทที่ 1: พื้นฐาน](#-chapter-1-foundation--quick-start) |
+| **รู้จัก Azure แต่เพิ่งเริ่มใช้ AZD** | [บทที่ 1: พื้นฐาน](#-chapter-1-foundation--quick-start) |
+| **ต้องการปรับใช้แอป AI** | [บทที่ 2: การพัฒนาโดยเน้น AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **ต้องการฝึกปฏิบัติจริง** | [🎓 เวิร์กช็อปแบบโต้ตอบ](workshop/README.md) - ห้องปฏิบัติการแนะนำ 3-4 ชั่วโมง |
+| **ต้องการรูปแบบสำหรับระบบใช้งานจริง** | [บทที่ 8: ระบบใช้งานจริงและองค์กร](#-chapter-8-production--enterprise-patterns) |
 
-### การตั้งค่าอย่างรวดเร็ว
+### ตั้งค่าอย่างรวดเร็ว
 
-1. **Fork รีโพซิทอรีนี้**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **โคลนมัน**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **ขอความช่วยเหลือ**: [Azure Discord Community](https://discord.com/invite/ByRwuEEgH4)
+1. **Fork ที่เก็บนี้**: [![Fork บน GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **โคลนที่เก็บ**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **ขอความช่วยเหลือ**: [ชุมชน Azure Discord](https://discord.com/invite/ByRwuEEgH4)
 
-> **ชอบโคลนในเครื่องไหม?**
+> **ต้องการโคลนไว้ในเครื่องหรือไม่?**
 
-> รีโพซิทอรีนี้มีการแปลมากกว่า 50 ภาษา ซึ่งทำให้ขนาดการดาวน์โหลดเพิ่มขึ้นอย่างมาก หากต้องการโคลนโดยไม่รวมการแปล ให้ใช้ sparse checkout:
+> คลังเก็บนี้มีคำแปลมากกว่า 50 ภาษา ซึ่งเพิ่มขนาดการดาวน์โหลดอย่างมาก หากต้องการโคลนโดยไม่รวมคำแปล ให้ใช้ sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> วิธีนี้จะให้ทุกสิ่งที่คุณต้องการเพื่อทำหลักสูตรให้เสร็จด้วยการดาวน์โหลดที่รวดเร็วมากขึ้น
+> วิธีนี้จะช่วยให้คุณได้ทุกอย่างที่จำเป็นสำหรับการเรียนให้จบหลักสูตร พร้อมดาวน์โหลดได้เร็วขึ้นมาก
 
 
 ## ภาพรวมหลักสูตร
 
-เชี่ยวชาญ Azure Developer CLI (azd) ผ่านบทเรียนที่จัดโครงสร้างไว้อย่างเป็นขั้นตอนเพื่อการเรียนรู้แบบก้าวหน้า **เน้นพิเศษที่การปรับใช้แอป AI พร้อมการผสาน Microsoft Foundry**
+เรียนรู้ Azure Developer CLI (azd) ให้เชี่ยวชาญผ่านบทเรียนที่มีโครงสร้างและออกแบบมาเพื่อการเรียนรู้อย่างต่อเนื่อง **เน้นเป็นพิเศษที่การปรับใช้แอปพลิเคชัน AI ด้วยการผสานรวม Microsoft Foundry**
 
-### ทำไมหลักสูตรนี้จึงจำเป็นสำหรับนักพัฒนาร่วมสมัย
+### เหตุใดหลักสูตรนี้จึงจำเป็นสำหรับนักพัฒนายุคใหม่
 
-โดยอิงจากข้อมูลเชิงลึกจากชุมชน Microsoft Foundry Discord, **45% ของนักพัฒนาต้องการใช้ AZD สำหรับงาน AI** แต่ประสบปัญหากับ:
-- สถาปัตยกรรม AI หลายบริการที่ซับซ้อน
-- แนวทางปฏิบัติที่ดีที่สุดสำหรับการปรับใช้ AI ในสภาพแวดล้อมการผลิต
-- การผสานและการกำหนดค่าบริการ AI บน Azure
-- การเพิ่มประสิทธิภาพต้นทุนสำหรับเวิร์กโหลด AI
-- การแก้ไขปัญหาการปรับใช้เฉพาะ AI
+นักพัฒนาที่ปรับใช้งาน AI มักต้องการคำแนะนำเกี่ยวกับ:
+- สถาปัตยกรรม AI ที่ซับซ้อนและประกอบด้วยบริการหลายรายการ
+- แนวทางปฏิบัติที่ดีที่สุดในการปรับใช้ AI สำหรับใช้งานจริง  
+- การผสานรวมและการกำหนดค่าบริการ Azure AI
+- การปรับต้นทุนให้เหมาะสมสำหรับงาน AI
+- การแก้ไขปัญหาการปรับใช้ที่เกี่ยวข้องกับ AI โดยเฉพาะ
 
-### เป้าหมายการเรียนรู้
+### วัตถุประสงค์การเรียนรู้
 
-โดยการทำหลักสูตรที่มีโครงสร้างนี้ให้สำเร็จ คุณจะ:
-- **เชี่ยวชาญพื้นฐาน AZD**: แนวคิดหลัก การติดตั้ง และการตั้งค่า
-- **ปรับใช้แอป AI**: ใช้ AZD กับบริการ Microsoft Foundry
-- **นำนโยบาย Infrastructure as Code มาใช้**: จัดการทรัพยากร Azure ด้วยเท็มเพลต Bicep
-- **แก้ไขปัญหาการติดตั้ง**: แก้ไขปัญหาทั่วไปและดีบักปัญหา
-- **เพิ่มประสิทธิภาพสำหรับการใช้งานจริง**: ความปลอดภัย, การปรับขนาด, การตรวจสอบ และการจัดการค่าใช้จ่าย
-- **สร้างโซลูชัน Multi-Agent**: ติดตั้งสถาปัตยกรรม AI ที่ซับซ้อน
+เมื่อเรียนจบหลักสูตรที่มีโครงสร้างนี้ คุณจะสามารถ:
+- **เชี่ยวชาญพื้นฐาน AZD**: แนวคิดหลัก การติดตั้ง และการกำหนดค่า
+- **ปรับใช้แอปพลิเคชัน AI**: ใช้ AZD ร่วมกับบริการ Microsoft Foundry
+- **นำโครงสร้างพื้นฐานเป็นโค้ดมาใช้**: จัดการทรัพยากร Azure ด้วยเทมเพลต Bicep
+- **แก้ไขปัญหาการปรับใช้**: แก้ไขปัญหาทั่วไปและดีบักข้อผิดพลาด
+- **ปรับให้เหมาะสมสำหรับใช้งานจริง**: ความปลอดภัย การปรับขนาด การตรวจสอบ และการจัดการต้นทุน
+- **สร้างโซลูชันแบบหลายเอเจนต์**: ปรับใช้สถาปัตยกรรม AI ที่ซับซ้อน
 
-## ก่อนที่คุณจะเริ่ม: บัญชี, การเข้าถึง, และสมมติฐาน
+## ก่อนเริ่มต้น: บัญชี การเข้าถึง และข้อสมมติ
 
-ก่อนที่คุณจะเริ่มบทที่ 1 ให้แน่ใจว่าคุณมีสิ่งต่อไปนี้พร้อมใช้งาน ขั้นตอนการติดตั้งในคู่มือต่อไปนี้จะสมมติว่าคุณได้จัดการสิ่งพื้นฐานเหล่านี้แล้ว
+ก่อนเริ่มบทที่ 1 โปรดตรวจสอบว่าคุณเตรียมสิ่งต่อไปนี้ไว้แล้ว ขั้นตอนการติดตั้งในภายหลังของคู่มือนี้จะถือว่าคุณจัดการพื้นฐานเหล่านี้เรียบร้อยแล้ว
 
-- **การสมัครสมาชิก Azure**: คุณสามารถใช้การสมัครสมาชิกที่มีอยู่จากที่ทำงานหรือตามบัญชีของคุณเอง หรือสร้าง [ทดลองใช้ฟรี](https://aka.ms/azurefreetrial) เพื่อเริ่มต้น
-- **สิทธิ์การสร้างทรัพยากร Azure**: สำหรับแบบฝึกหัดส่วนใหญ่ คุณควรมีการเข้าถึงอย่างน้อยระดับ **Contributor** บนการสมัครสมาชิกหรือกลุ่มทรัพยากรเป้าหมาย บางบทอาจสมมติว่าคุณสามารถสร้างกลุ่มทรัพยากร, managed identities และการกำหนด RBAC
-- [**บัญชี GitHub**](https://github.com): มีประโยชน์สำหรับการ Fork รีโพสิทอรี ติดตามการเปลี่ยนแปลงของตัวเอง และใช้ GitHub Codespaces สำหรับเวิร์กช็อป
-- **ข้อกำหนดการรันไทม์ของเท็มเพลต**: เท็มเพลตบางชุดต้องมีเครื่องมือท้องถิ่นเช่น Node.js, Python, Java หรือ Docker ให้รันตัวตรวจสอบการตั้งค่าก่อนเริ่มต้นเพื่อจับข้อผิดพลาดของเครื่องมือที่ขาดหายไปตั้งแต่ต้น
-- **ความคุ้นเคยพื้นฐานกับ Terminal**: คุณไม่จำเป็นต้องเป็นผู้เชี่ยวชาญ แต่ควรใช้งานคำสั่งเช่น `git clone`, `azd auth login`, และ `azd up` ได้อย่างสบายใจ
+- **การสมัครใช้งาน Azure**: คุณสามารถใช้การสมัครใช้งานที่มีอยู่จากที่ทำงานหรือบัญชีส่วนตัว หรือสร้าง [รุ่นทดลองใช้ฟรี](https://aka.ms/azurefreetrial) เพื่อเริ่มต้น
+- **สิทธิ์ในการสร้างทรัพยากร Azure**: สำหรับแบบฝึกหัดส่วนใหญ่ คุณควรมีสิทธิ์ระดับ **Contributor** เป็นอย่างน้อยในการสมัครใช้งานหรือกลุ่มทรัพยากรเป้าหมาย บางบทอาจกำหนดให้คุณสร้างกลุ่มทรัพยากร ข้อมูลประจำตัวที่มีการจัดการ และการกำหนด RBAC ได้ด้วย
+- [**บัญชี GitHub**](https://github.com): มีประโยชน์สำหรับการแยกสำเนาคลังเก็บ การติดตามการเปลี่ยนแปลงของคุณเอง และการใช้ GitHub Codespaces สำหรับเวิร์กชอป
+- **ข้อกำหนดเบื้องต้นของรันไทม์เทมเพลต**: เทมเพลตบางรายการต้องใช้เครื่องมือในเครื่อง เช่น Node.js, Python, Java หรือ Docker เรียกใช้ตัวตรวจสอบการตั้งค่าก่อนเริ่ม เพื่อให้ทราบถึงเครื่องมือที่ขาดหายไปตั้งแต่เนิ่นๆ
+- **ความคุ้นเคยพื้นฐานกับเทอร์มินัล**: คุณไม่จำเป็นต้องเป็นผู้เชี่ยวชาญ แต่ควรใช้งานคำสั่งอย่าง `git clone`, `azd auth login` และ `azd up` ได้อย่างคล่องแคล่ว
 
-> **ทำงานในสภาพแวดล้อมองค์กร?**
-> หากสภาพแวดล้อม Azure ของคุณถูกจัดการโดยผู้ดูแลระบบ ให้ยืนยันล่วงหน้าว่าคุณสามารถติดตั้งทรัพยากรในการสมัครสมาชิกหรือกลุ่มทรัพยากรที่คุณตั้งใจใช้ได้หรือไม่ หากไม่ได้ ให้ขอการสมัครสมาชิกทรงกล่องทรายหรือสิทธิ์ Contributor ก่อนเริ่ม
+> **ใช้งานการสมัครใช้งานระดับองค์กรอยู่หรือไม่?**
+> หากผู้ดูแลระบบจัดการสภาพแวดล้อม Azure ของคุณ โปรดยืนยันล่วงหน้าว่าคุณสามารถปรับใช้ทรัพยากรในการสมัครใช้งานหรือกลุ่มทรัพยากรที่วางแผนจะใช้ได้ หากทำไม่ได้ ให้ขอการสมัครใช้งานแบบแซนด์บ็อกซ์หรือสิทธิ์ Contributor ก่อนเริ่ม
 
-> **ใหม่กับ Azure?**
-> เริ่มต้นด้วยการทดลองใช้ฟรี Azure ของตัวเอง หรือสมัครสมาชิกแบบจ่ายตามการใช้งานที่ https://aka.ms/azurefreetrial เพื่อให้คุณสามารถทำแบบฝึกหัดตั้งแต่ต้นจนจบได้โดยไม่ต้องรอการอนุมัติระดับ tenant
+> **เพิ่งเริ่มใช้ Azure หรือไม่?**
+> เริ่มด้วยรุ่นทดลองใช้ Azure หรือการสมัครใช้งานแบบจ่ายตามการใช้งานของคุณเองที่ https://aka.ms/azurefreetrial เพื่อให้ทำแบบฝึกหัดได้ตั้งแต่ต้นจนจบโดยไม่ต้องรอการอนุมัติระดับผู้เช่า
 
-## 🗺️ แผนที่หลักสูตร: นำทางด่วนตามบท
+## 🗺️ แผนผังหลักสูตร: นำทางอย่างรวดเร็วตามบท
 
-แต่ละบทมี README เฉพาะพร้อมวัตถุประสงค์การเรียนรู้ การเริ่มต้นอย่างรวดเร็ว และแบบฝึกหัด:
+แต่ละบทมี README เฉพาะพร้อมวัตถุประสงค์การเรียนรู้ วิธีเริ่มต้นอย่างรวดเร็ว และแบบฝึกหัด:
 
 | บท | หัวข้อ | บทเรียน | ระยะเวลา | ความซับซ้อน |
 |---------|-------|---------|----------|------------|
-| **[บท 1: รากฐาน](docs/chapter-01-foundation/README.md)** | การเริ่มต้น | [พื้นฐาน AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [การติดตั้ง](docs/chapter-01-foundation/installation.md) &#124; [โปรเจกต์แรก](docs/chapter-01-foundation/first-project.md) | 30-45 นาที | ⭐ |
-| **[บท 2: การพัฒนา AI](docs/chapter-02-ai-development/README.md)** | แอป AI-First | [Microsoft Foundry การผสานรวม](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI Agents](docs/chapter-02-ai-development/agents.md) &#124; [การติดตั้งโมเดล](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [เวิร์กช็อป](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ชั่วโมง | ⭐⭐ |
-| **[บท 3: การตั้งค่า](docs/chapter-03-configuration/README.md)** | การตรวจสอบความถูกต้องและความปลอดภัย | [การตั้งค่า](docs/chapter-03-configuration/configuration.md) &#124; [การตรวจสอบความถูกต้องและความปลอดภัย](docs/chapter-03-configuration/authsecurity.md) | 45-60 นาที | ⭐⭐ |
-| **[บท 4: โครงสร้างพื้นฐาน](docs/chapter-04-infrastructure/README.md)** | IaC & การติดตั้ง | [คู่มือการติดตั้ง](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [การจัดสรรทรัพยากร](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ชั่วโมง | ⭐⭐⭐ |
-| **[บท 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | โซลูชัน AI Agent | [สถานการณ์ค้าปลีก](examples/retail-scenario.md) &#124; [รูปแบบการประสานงาน](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ชั่วโมง | ⭐⭐⭐⭐ |
-| **[บท 6: ก่อนการติดตั้ง](docs/chapter-06-pre-deployment/README.md)** | การวางแผน & การตรวจสอบ | [การตรวจสอบก่อนเริ่ม](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [การวางแผนกำลังการผลิต](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [การเลือก SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ชั่วโมง | ⭐⭐ |
-| **[บท 7: การแก้ไขปัญหา](docs/chapter-07-troubleshooting/README.md)** | การดีบักและแก้ไข | [ปัญหาทั่วไป](docs/chapter-07-troubleshooting/common-issues.md) &#124; [การดีบัก](docs/chapter-07-troubleshooting/debugging.md) &#124; [ปัญหา AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ชั่วโมง | ⭐⭐ |
-| **[บท 8: การใช้งานจริง](docs/chapter-08-production/README.md)** | รูปแบบองค์กร | [แนวปฏิบัติด้านการผลิต](docs/chapter-08-production/production-ai-practices.md) | 2-3 ชั่วโมง | ⭐⭐⭐⭐ |
-| **[🎓 เวิร์กช็อป](workshop/README.md)** | ห้องปฏิบัติการปฏิบัติ | [แนะนำ](workshop/docs/instructions/0-Introduction.md) &#124; [การเลือก](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [การตรวจสอบ](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [การแยกส่วน](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [การตั้งค่า](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [การปรับแต่ง](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [การรื้อถอน](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [สรุป](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ชั่วโมง | ⭐⭐ |
+| **[บท 1: พื้นฐาน](docs/chapter-01-foundation/README.md)** | เริ่มต้นใช้งาน | [พื้นฐาน AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [การติดตั้ง](docs/chapter-01-foundation/installation.md) &#124; [โปรเจกต์แรก](docs/chapter-01-foundation/first-project.md) | 30-45 นาที | ⭐ |
+| **[บท 2: การพัฒนา AI](docs/chapter-02-ai-development/README.md)** | แอปที่เน้น AI เป็นหลัก | [การผสานรวม Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [เอเจนต์ AI](docs/chapter-02-ai-development/agents.md) &#124; [การปรับใช้โมเดล](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [เวิร์กชอป](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ชม. | ⭐⭐ |
+| **[บท 3: การกำหนดค่า](docs/chapter-03-configuration/README.md)** | การรับรองความถูกต้องและความปลอดภัย | [การกำหนดค่า](docs/chapter-03-configuration/configuration.md) &#124; [การรับรองความถูกต้องและความปลอดภัย](docs/chapter-03-configuration/authsecurity.md) | 45-60 นาที | ⭐⭐ |
+| **[บท 4: โครงสร้างพื้นฐาน](docs/chapter-04-infrastructure/README.md)** | IaC และการปรับใช้ | [คู่มือการปรับใช้](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [การเตรียมใช้งาน](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ชม. | ⭐⭐⭐ |
+| **[บท 5: หลายเอเจนต์](docs/chapter-05-multi-agent/README.md)** | โซลูชันเอเจนต์ AI | [สถานการณ์ค้าปลีก](examples/retail-scenario.md) &#124; [รูปแบบการประสานงาน](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ชม. | ⭐⭐⭐⭐ |
+| **[บท 6: ก่อนการปรับใช้](docs/chapter-06-pre-deployment/README.md)** | การวางแผนและการตรวจสอบ | [การตรวจสอบก่อนเริ่ม](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [การวางแผนความจุ](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [การเลือก SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ชม. | ⭐⭐ |
+| **[บท 7: การแก้ไขปัญหา](docs/chapter-07-troubleshooting/README.md)** | ดีบักและแก้ไข | [ปัญหาทั่วไป](docs/chapter-07-troubleshooting/common-issues.md) &#124; [การดีบัก](docs/chapter-07-troubleshooting/debugging.md) &#124; [ปัญหา AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ชม. | ⭐⭐ |
+| **[บท 8: ใช้งานจริง](docs/chapter-08-production/README.md)** | รูปแบบสำหรับองค์กร | [แนวปฏิบัติสำหรับใช้งานจริง](docs/chapter-08-production/production-ai-practices.md) | 2-3 ชม. | ⭐⭐⭐⭐ |
+| **[🎓 เวิร์กชอป](workshop/README.md)** | ห้องปฏิบัติการลงมือทำ | [บทนำ](workshop/docs/instructions/0-Introduction.md) &#124; [การเลือก](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [การตรวจสอบ](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [การแยกส่วน](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [การกำหนดค่า](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [การปรับแต่ง](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [การรื้อถอน](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [สรุป](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ชม. | ⭐⭐ |
 
-**ระยะเวลาทั้งหมดของหลักสูตร:** ~10-14 ชั่วโมง | **การพัฒนาทักษะ:** ผู้เริ่มต้น → พร้อมใช้งานจริง
+**ระยะเวลารวมของหลักสูตร:** ~10-14 ชั่วโมง | **พัฒนาทักษะจาก:** ผู้เริ่มต้น → พร้อมใช้งานจริง
 
 ---
 
-## 📚 บทเรียนการเรียนรู้
+## 📚 บทเรียน
 
-*เลือกเส้นทางการเรียนรู้ของคุณตามระดับประสบการณ์และเป้าหมาย*
+*เลือกเส้นทางการเรียนรู้ตามระดับประสบการณ์และเป้าหมายของคุณ*
 
-### 🚀 บทที่ 1: รากฐาน & เริ่มต้นด่วน
-**ข้อกำหนดล่วงหน้า**: การสมัครสมาชิก Azure, ความรู้พื้นฐานเกี่ยวกับบรรทัดคำสั่ง  
+### 🚀 บทที่ 1: พื้นฐานและเริ่มต้นอย่างรวดเร็ว
+**ข้อกำหนดเบื้องต้น**: การสมัครใช้งาน Azure ความรู้พื้นฐานเกี่ยวกับบรรทัดคำสั่ง  
 **ระยะเวลา**: 30-45 นาที  
 **ความซับซ้อน**: ⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- ความเข้าใจพื้นฐาน Azure Developer CLI
-- การติดตั้ง AZD บนแพลตฟอร์มของคุณ
-- การติดตั้งโปรเจกต์แรกที่สำเร็จ
+- ทำความเข้าใจพื้นฐานของ Azure Developer CLI
+- ติดตั้ง AZD บนแพลตฟอร์มของคุณ
+- การปรับใช้ครั้งแรกที่สำเร็จ
 
-#### แหล่งข้อมูลสำหรับการเรียนรู้
-- **🎯 เริ่มที่นี่**: [Azure Developer CLI คืออะไร?](#what-is-azure-developer-cli)
+#### แหล่งเรียนรู้
+- **🎯 เริ่มที่นี่**: [Azure Developer CLI คืออะไร?](#-what-is-azure-developer-cli-azd)
 - **📖 ทฤษฎี**: [พื้นฐาน AZD](docs/chapter-01-foundation/azd-basics.md) - แนวคิดหลักและคำศัพท์
-- **⚙️ การติดตั้ง**: [การติดตั้งและตั้งค่า](docs/chapter-01-foundation/installation.md) - คู่มือเฉพาะแพลตฟอร์ม
-- **🛠️ ปฏิบัติ**: [โปรเจกต์แรกของคุณ](docs/chapter-01-foundation/first-project.md) - บทช่วยสอนทีละขั้นตอน
-- **📋 เอกสารอ้างอิงด่วน**: [แผ่นคำสั่งคำสั่ง](resources/cheat-sheet.md)
+- **⚙️ การตั้งค่า**: [การติดตั้งและการตั้งค่า](docs/chapter-01-foundation/installation.md) - คู่มือตามแพลตฟอร์ม
+- **🛠️ ลงมือทำ**: [โปรเจกต์แรกของคุณ](docs/chapter-01-foundation/first-project.md) - บทแนะนำทีละขั้นตอน
+- **📋 ข้อมูลอ้างอิงด่วน**: [สรุปคำสั่ง](resources/cheat-sheet.md)
 
-#### แบบฝึกหัดปฏิบัติ
+#### แบบฝึกหัดภาคปฏิบัติ
 ```bash
 # Quick installation check
 azd version
 
 # Deploy your first application
-azd init --template todo-nodejs-mongo
+azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**💡 ผลลัพธ์ของบทเรียน**: ติดตั้งแอปเว็บง่าย ๆ บน Azure โดยใช้ AZD ได้สำเร็จ
+**💡 ผลลัพธ์ของบท**: ปรับใช้เว็บแอปพลิเคชันอย่างง่ายไปยัง Azure โดยใช้ AZD ได้สำเร็จ
 
-**✅ การยืนยันความสำเร็จ:**
+**✅ การตรวจสอบความสำเร็จ:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
@@ -342,47 +344,46 @@ azd down --force --purge  # Cleans up resources
 ```
 
 **📊 เวลาที่ใช้:** 30-45 นาที  
-**📈 ระดับทักษะหลังเรียน:** สามารถติดตั้งแอปพื้นฐานได้ด้วยตนเอง
-**📈 ระดับทักษะหลังเรียน:** สามารถติดตั้งแอปพื้นฐานได้ด้วยตนเอง
+**📈 ระดับทักษะหลังเรียน:** สามารถปรับใช้แอปพลิเคชันพื้นฐานได้ด้วยตนเอง
 
 ---
 
-### 🤖 บทที่ 2: การพัฒนา AI-First (แนะนำสำหรับนักพัฒนา AI)
-**ข้อกำหนดล่วงหน้า**: จบบทที่ 1  
+### 🤖 บทที่ 2: การพัฒนาที่เน้น AI เป็นหลัก (แนะนำสำหรับนักพัฒนา AI)
+**ข้อกำหนดเบื้องต้น**: เรียนบทที่ 1 จบแล้ว  
 **ระยะเวลา**: 1-2 ชั่วโมง  
 **ความซับซ้อน**: ⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
 - การผสานรวม Microsoft Foundry กับ AZD
-- การติดตั้งแอปพลิเคชันที่ขับเคลื่อนด้วย AI
-- ความเข้าใจการกำหนดค่าบริการ AI
+- การปรับใช้แอปพลิเคชันที่ขับเคลื่อนด้วย AI
+- ทำความเข้าใจการกำหนดค่าบริการ AI
 
-#### แหล่งข้อมูลสำหรับการเรียนรู้
+#### แหล่งเรียนรู้
 - **🎯 เริ่มที่นี่**: [การผสานรวม Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI Agents**: [คู่มือ AI Agents](docs/chapter-02-ai-development/agents.md) - ติดตั้งตัวแทนอัจฉริยะด้วย AZD
-- **📖 รูปแบบ**: [การติดตั้งโมเดล AI](docs/chapter-02-ai-development/ai-model-deployment.md) - ติดตั้งและจัดการโมเดล AI
-- **🛠️ เวิร์กช็อป**: [ห้องปฏิบัติการ AI Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) - ทำให้โซลูชัน AI ของคุณพร้อมกับ AZD
-- **🎥 คู่มืออินเทอร์แอกทีฟ**: [วัสดุเวิร์กช็อป](workshop/README.md) - การเรียนรู้ผ่านบราวเซอร์ด้วย MkDocs * สภาพแวดล้อม DevContainer
-- **📋 เท็มเพลต**: [เท็มเพลต Microsoft Foundry](#featured-microsoft-foundry-templates)
-- **📝 ตัวอย่าง**: [ตัวอย่างการติดตั้ง AZD](examples/README.md)
+- **🤖 เอเจนต์ AI**: [คู่มือเอเจนต์ AI](docs/chapter-02-ai-development/agents.md) - ปรับใช้เอเจนต์อัจฉริยะด้วย AZD
+- **📖 รูปแบบ**: [การปรับใช้โมเดล AI](docs/chapter-02-ai-development/ai-model-deployment.md) - ปรับใช้และจัดการโมเดล AI
+- **🛠️ เวิร์กชอป**: [ห้องปฏิบัติการเวิร์กชอป AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - เตรียมโซลูชัน AI ของคุณให้พร้อมใช้งานกับ AZD
+- **🎥 คู่มือแบบโต้ตอบ**: [เอกสารเวิร์กชอป](workshop/README.md) - เรียนรู้ผ่านเบราว์เซอร์ด้วย MkDocs * สภาพแวดล้อม DevContainer
+- **📋 เทมเพลต**: [เทมเพลต Microsoft Foundry](#featured-microsoft-foundry-templates)
+- **📝 ตัวอย่าง**: [ตัวอย่างการปรับใช้ AZD](examples/README.md)
 
-#### แบบฝึกหัดปฏิบัติ
+#### แบบฝึกหัดภาคปฏิบัติ
 ```bash
 # Deploy your first AI application
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 azd up
 
 # Try additional AI templates
-azd init --template openai-chat-app-quickstart
-azd init --template agent-openai-python-prompty
+azd init --template openai-chat-app-quickstart .
+azd init --template agent-openai-python-prompty .
 ```
 
-**💡 ผลลัพธ์ของบทเรียน**: ติดตั้งและกำหนดค่าแอปแชต AI ที่มีความสามารถ RAG
+**💡 ผลลัพธ์ของบท**: ปรับใช้และกำหนดค่าแอปพลิเคชันแชตที่ขับเคลื่อนด้วย AI ซึ่งมีความสามารถ RAG
 
-**✅ การยืนยันความสำเร็จ:**
+**✅ การตรวจสอบความสำเร็จ:**
 ```bash
 # After Chapter 2, you should be able to:
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 azd up
 # Test the AI chat interface
 # Ask questions and get AI-powered responses with sources
@@ -392,34 +393,34 @@ azd down --force --purge
 ```
 
 **📊 เวลาที่ใช้:** 1-2 ชั่วโมง  
-**📈 ระดับทักษะหลังเรียน:** สามารถติดตั้งและกำหนดค่าแอป AI ที่พร้อมใช้งานจริงได้  
-**💰 ระวังค่าใช้จ่าย:** เข้าใจถึงค่าใช้จ่ายในการพัฒนา $80-150/เดือน, ค่าใช้จ่ายจริง $300-3500/เดือน
+**📈 ระดับทักษะหลังเรียน:** สามารถปรับใช้แอปพลิเคชันการเรียนรู้ AI และระบุข้อกำหนดเพิ่มเติมเพื่อเตรียมความพร้อมสำหรับการใช้งานจริงได้
+**💰 ความเข้าใจเรื่องต้นทุน:** เข้าใจต้นทุนการพัฒนา $80-150/เดือน และต้นทุนสำหรับใช้งานจริง $300-3500/เดือน
 
-#### 💰 การพิจารณาค่าใช้จ่ายสำหรับการติดตั้ง AI
+#### 💰 ข้อควรพิจารณาด้านต้นทุนสำหรับการปรับใช้ AI
 
 **สภาพแวดล้อมการพัฒนา (ประมาณ $80-150/เดือน):**
-- โมเดล Microsoft Foundry (จ่ายตามการใช้งาน): $0-50/เดือน (ขึ้นกับการใช้ token)
-- AI Search (ระดับพื้นฐาน): $75/เดือน
-- Container Apps (แบบการใช้): $0-20/เดือน
-- Storage (มาตรฐาน): $1-5/เดือน
+- โมเดล Microsoft Foundry (จ่ายตามการใช้งาน): $0-50/เดือน (ขึ้นอยู่กับปริมาณโทเค็นที่ใช้)
+- AI Search (ระดับ Basic): $75/เดือน
+- Container Apps (แบบ Consumption): $0-20/เดือน
+- พื้นที่จัดเก็บข้อมูล (Standard): $1-5/เดือน
 
-**สภาพแวดล้อมการใช้งานจริง (ประมาณ $300-3,500+/เดือน):**
-- โมเดล Microsoft Foundry (PTU เพื่อประสิทธิภาพสม่ำเสมอ): $3,000+/เดือน หรือ จ่ายตามการใช้ที่มีปริมาณสูง
-- AI Search (ระดับมาตรฐาน): $250/เดือน
-- Container Apps (แบบเฉพาะ): $50-100/เดือน
+**สภาพแวดล้อมสำหรับใช้งานจริง (ประมาณ $300-3,500+/เดือน):**
+- โมเดล Microsoft Foundry (PTU เพื่อประสิทธิภาพที่สม่ำเสมอ): $3,000+/เดือน หรือจ่ายตามการใช้งานเมื่อมีปริมาณสูง
+- AI Search (ระดับ Standard): $250/เดือน
+- Container Apps (แบบ Dedicated): $50-100/เดือน
 - Application Insights: $5-50/เดือน
-- Storage (พรีเมียม): $10-50/เดือน
+- พื้นที่จัดเก็บข้อมูล (Premium): $10-50/เดือน
 
-**💡 เคล็ดลับการปรับค่าใช้จ่าย:**
-- ใช้โมเดล Microsoft Foundry ใน **ระดับฟรี** สำหรับการเรียนรู้ (Azure OpenAI รวม 50,000 tokens/เดือน)
-- รัน `azd down` เพื่อยกเลิกการจัดสรรทรัพยากรเมื่อไม่พัฒนาอย่างต่อเนื่อง
-- เริ่มต้นด้วยการคิดค่าบริการตามการใช้งาน อัปเกรดเป็น PTU เฉพาะสำหรับการใช้งานจริง
-- ใช้ `azd provision --preview` เพื่อประเมินค่าใช้จ่ายก่อนติดตั้ง
-- เปิดใช้งานการปรับขนาดอัตโนมัติ: จ่ายเฉพาะการใช้งานจริง
+**💡 เคล็ดลับการปรับต้นทุนให้เหมาะสม:**
+- ตรวจสอบราคาการอนุมานของโมเดลและเครดิตเฉพาะบัญชี Azure OpenAI ไม่ได้รวมสิทธิ์ใช้งานฟรี 50,000 โทเค็นต่อเดือนแบบเดียวกันสำหรับทุกบัญชี
+- เรียกใช้ `azd down` เพื่อลบทรัพยากรเมื่อไม่จำเป็นต้องใช้แล้ว หลังจากตรวจสอบสภาพแวดล้อมที่เลือก
+- เริ่มด้วยการเรียกเก็บเงินตามการใช้งาน แล้วอัปเกรดเป็น PTU เฉพาะสำหรับใช้งานจริงเท่านั้น
+- ใช้ `azd provision --preview` เพื่อตรวจสอบโครงสร้างพื้นฐานที่วางแผนไว้ จากนั้นประเมินราคาทรัพยากรที่ได้ด้วย Azure Pricing Calculator
+- เปิดใช้การปรับขนาดอัตโนมัติ: จ่ายเฉพาะการใช้งานจริง
 
-**การตรวจสอบค่าใช้จ่าย:**
+**การตรวจสอบต้นทุน:**
 ```bash
-# Check estimated monthly costs
+# Inspect planned resources (this does not calculate prices)
 azd provision --preview
 
 # Monitor actual costs in Azure Portal
@@ -428,187 +429,187 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ บทที่ 3: การตั้งค่า & การตรวจสอบความถูกต้อง
-**ข้อกำหนดล่วงหน้า**: จบบทที่ 1  
+### ⚙️ บทที่ 3: การกำหนดค่าและการรับรองความถูกต้อง
+**ข้อกำหนดเบื้องต้น**: เรียนบทที่ 1 จบแล้ว  
 **ระยะเวลา**: 45-60 นาที  
 **ความซับซ้อน**: ⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- การตั้งค่าและการจัดการสภาพแวดล้อม
-- แนวทางปฏิบัติที่ดีที่สุดด้านการตรวจสอบความถูกต้องและความปลอดภัย
+- การกำหนดค่าและการจัดการสภาพแวดล้อม
+- แนวทางปฏิบัติที่ดีที่สุดด้านการรับรองความถูกต้องและความปลอดภัย
 - การตั้งชื่อและการจัดระเบียบทรัพยากร
 
-#### แหล่งข้อมูลสำหรับการเรียนรู้
-- **📖 การตั้งค่า**: [คู่มือการตั้งค่า](docs/chapter-03-configuration/configuration.md) - การตั้งค่าสภาพแวดล้อม
-- **🔐 ความปลอดภัย**: [รูปแบบการตรวจสอบความถูกต้องและ managed identity](docs/chapter-03-configuration/authsecurity.md) - รูปแบบการตรวจสอบความถูกต้อง
+#### แหล่งเรียนรู้
+- **📖 การกำหนดค่า**: [คู่มือการกำหนดค่า](docs/chapter-03-configuration/configuration.md) - การตั้งค่าสภาพแวดล้อม
+- **🔐 ความปลอดภัย**: [รูปแบบการรับรองความถูกต้องและข้อมูลประจำตัวที่มีการจัดการ](docs/chapter-03-configuration/authsecurity.md) - รูปแบบการรับรองความถูกต้อง
 - **📝 ตัวอย่าง**: [ตัวอย่างแอปฐานข้อมูล](examples/database-app/README.md) - ตัวอย่างฐานข้อมูล AZD
 
-#### แบบฝึกหัดปฏิบัติ
-- ตั้งค่าสภาพแวดล้อมหลายชุด (dev, staging, prod)
-- ตั้งค่าการตรวจสอบความถูกต้องด้วย managed identity
-- นำนโยบายเฉพาะสำหรับสภาพแวดล้อมไปใช้
+#### แบบฝึกหัดภาคปฏิบัติ
+- กำหนดค่าสภาพแวดล้อมหลายรายการ (dev, staging, prod)
+- ตั้งค่าการรับรองความถูกต้องด้วยข้อมูลประจำตัวที่มีการจัดการ
+- นำการกำหนดค่าเฉพาะสภาพแวดล้อมมาใช้
 
-**💡 ผลลัพธ์ของบทเรียน**: จัดการสภาพแวดล้อมหลายชุดด้วยการตรวจสอบความถูกต้องและความปลอดภัยที่เหมาะสม
+**💡 ผลลัพธ์ของบท**: จัดการสภาพแวดล้อมหลายรายการด้วยการรับรองความถูกต้องและความปลอดภัยที่เหมาะสม
 
 ---
 
-### 🏗️ บทที่ 4: Infrastructure as Code & การติดตั้ง
-**ข้อกำหนดล่วงหน้า**: จบบทที่ 1-3  
+### 🏗️ บทที่ 4: โครงสร้างพื้นฐานเป็นโค้ดและการปรับใช้
+**ข้อกำหนดเบื้องต้น**: เรียนบทที่ 1-3 จบแล้ว  
 **ระยะเวลา**: 1-1.5 ชั่วโมง  
 **ความซับซ้อน**: ⭐⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- รูปแบบการติดตั้งขั้นสูง
-- Infrastructure as Code ด้วย Bicep
-- กลยุทธ์การจัดสรรทรัพยากร
+- รูปแบบการปรับใช้ขั้นสูง
+- โครงสร้างพื้นฐานเป็นโค้ดด้วย Bicep
+- กลยุทธ์การเตรียมใช้งานทรัพยากร
 
-#### แหล่งข้อมูลสำหรับการเรียนรู้
-- **📖 การติดตั้ง**: [คู่มือการติดตั้ง](docs/chapter-04-infrastructure/deployment-guide.md) - เวิร์กโฟลว์ครบวงจร
-- **🏗️ การจัดสรรทรัพยากร**: [การจัดสรรทรัพยากร](docs/chapter-04-infrastructure/provisioning.md) - การจัดการทรัพยากร Azure
-- **📝 ตัวอย่าง**: [ตัวอย่าง Container App](../../examples/container-app) - การติดตั้งแบบ containerized
+#### แหล่งเรียนรู้
+- **📖 การปรับใช้**: [คู่มือการปรับใช้](docs/chapter-04-infrastructure/deployment-guide.md) - เวิร์กโฟลว์ทั้งหมด
+- **🏗️ การเตรียมใช้งาน**: [การเตรียมใช้งานทรัพยากร](docs/chapter-04-infrastructure/provisioning.md) - การจัดการทรัพยากร Azure
+- **📝 ตัวอย่าง**: [ตัวอย่าง Container App](../../examples/container-app) - การปรับใช้แอปพลิเคชันแบบคอนเทนเนอร์
 
-#### แบบฝึกหัดปฏิบัติ
-- สร้างเท็มเพลต Bicep ที่กำหนดเอง
-- ติดตั้งแอปพลิเคชันหลายบริการ
-- นำนโยบาย blue-green deployment ไปใช้
+#### แบบฝึกหัดภาคปฏิบัติ
+- สร้างเทมเพลต Bicep แบบกำหนดเอง
+- ปรับใช้แอปพลิเคชันที่ประกอบด้วยบริการหลายรายการ
+- นำกลยุทธ์การปรับใช้แบบ Blue-Green มาใช้
 
-**💡 ผลลัพธ์ของบทเรียน**: ติดตั้งแอปพลิเคชันหลายบริการที่ซับซ้อนโดยใช้เท็มเพลตโครงสร้างพื้นฐานที่กำหนดเอง
+**💡 ผลลัพธ์ของบท**: ปรับใช้แอปพลิเคชันที่ซับซ้อนและประกอบด้วยบริการหลายรายการโดยใช้เทมเพลตโครงสร้างพื้นฐานแบบกำหนดเอง
 
 ---
 
-### 🎯 บทที่ 5: โซลูชัน AI Multi-Agent (ขั้นสูง)
-**ข้อกำหนดล่วงหน้า**: จบบทที่ 1-2  
+### 🎯 บทที่ 5: โซลูชัน AI แบบหลายเอเจนต์ (ขั้นสูง)
+**ข้อกำหนดเบื้องต้น**: เรียนบทที่ 1-2 จบแล้ว  
 **ระยะเวลา**: 2-3 ชั่วโมง  
 **ความซับซ้อน**: ⭐⭐⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- รูปแบบโครงสร้างหลายตัวแทน
-- การจัดการและประสานงานตัวแทน
-- การติดตั้ง AI ที่พร้อมใช้งานจริง
+- รูปแบบสถาปัตยกรรมแบบหลายเอเจนต์
+- การจัดการและประสานงานเอเจนต์
+- การปรับใช้ AI ที่พร้อมใช้งานจริง
 
-#### แหล่งข้อมูลสำหรับการเรียนรู้
-- **🤖 โปรเจกต์เด่น**: [โซลูชัน Multi-Agent ค้าปลีก](examples/retail-scenario.md) - การติดตั้งครบวงจร
-- **🛠️ เท็มเพลต ARM**: [แพ็คเกจเท็มเพลต ARM](../../examples/retail-multiagent-arm-template) - การติดตั้งด้วยคลิกเดียว
-- **📖 สถาปัตยกรรม**: [รูปแบบการประสานงาน Multi-agent](docs/chapter-06-pre-deployment/coordination-patterns.md) - รูปแบบต่าง ๆ
+#### แหล่งเรียนรู้
+- **🤖 ดีไซน์เด่น**: [โซลูชันหลายเอเจนต์สำหรับธุรกิจค้าปลีก](examples/retail-scenario.md) - พิมพ์เขียวสถาปัตยกรรม ไม่ใช่แอปพลิเคชันที่สมบูรณ์
+- **🛠️ เทมเพลต ARM**: [แพ็กเกจเทมเพลต ARM](../../examples/retail-multiagent-arm-template) - โครงร่างโครงสร้างพื้นฐาน โปรดตรวจสอบข้อกำหนดเบื้องต้นและคอมโพเนนต์แอปพลิเคชันที่ขาดหายไป
+- **📖 สถาปัตยกรรม**: [รูปแบบการประสานงานหลายเอเจนต์](docs/chapter-06-pre-deployment/coordination-patterns.md) - รูปแบบ
 
-#### แบบฝึกหัดปฏิบัติ
+#### แบบฝึกหัดภาคปฏิบัติ
 ```bash
-# Deploy the complete retail multi-agent solution
+# Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
-./deploy.sh
+cat README.md
 
-# Explore agent configurations
+# After an intentional deployment, inspect infrastructure state
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 ผลลัพธ์ของบทเรียน**: ติดตั้งและจัดการโซลูชัน AI แบบ multi-agent ที่พร้อมใช้งานจริง พร้อมตัวแทนลูกค้าและตัวแทนสินค้าคงคลัง
+**💡 ผลลัพธ์ของบท**: ทำความเข้าใจการออกแบบหลายเอเจนต์ และระบุงานด้านการนำไปใช้ การตรวจสอบความถูกต้อง และการดำเนินงานที่จำเป็นนอกเหนือจากโครงร่างโครงสร้างพื้นฐาน
 
 ---
 
-### 🔍 บทที่ 6: การวางแผนและตรวจสอบก่อนการติดตั้ง
-**ข้อกำหนดล่วงหน้า**: จบบทที่ 4  
+### 🔍 บทที่ 6: การตรวจสอบความถูกต้องและการวางแผนก่อนนำไปใช้
+**ข้อกำหนดเบื้องต้น**: เรียนจบบทที่ 4  
 **ระยะเวลา**: 1 ชั่วโมง  
 **ความซับซ้อน**: ⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- การวางแผนกำลังการผลิตและการตรวจสอบทรัพยากร
+- การวางแผนความจุและการตรวจสอบทรัพยากร
 - กลยุทธ์การเลือก SKU
-- การตรวจสอบก่อนทำการติดตั้งและระบบอัตโนมัติ
+- การตรวจสอบก่อนเริ่มและระบบอัตโนมัติ
 
-#### แหล่งข้อมูลสำหรับการเรียนรู้
+#### แหล่งเรียนรู้
 - **📊 การวางแผน**: [การวางแผนความจุ](docs/chapter-06-pre-deployment/capacity-planning.md) - การตรวจสอบทรัพยากร
 - **💰 การเลือก**: [การเลือก SKU](docs/chapter-06-pre-deployment/sku-selection.md) - ตัวเลือกที่คุ้มค่า
-- **✅ การตรวจสอบ**: [การตรวจสอบก่อนบิน](docs/chapter-06-pre-deployment/preflight-checks.md) - สคริปต์อัตโนมัติ
+- **✅ การตรวจสอบความถูกต้อง**: [การตรวจสอบก่อนเริ่ม](docs/chapter-06-pre-deployment/preflight-checks.md) - สคริปต์อัตโนมัติ
 
-#### แบบฝึกหัดปฏิบัติ
-- รันสคริปต์ตรวจสอบความจุ
-- ปรับแต่งการเลือก SKU เพื่อความคุ้มค่า
-- ดำเนินการตรวจสอบอัตโนมัติก่อนการปรับใช้
+#### แบบฝึกหัดภาคปฏิบัติ
+- เรียกใช้สคริปต์ตรวจสอบความจุ
+- ปรับตัวเลือก SKU ให้เหมาะสมเพื่อประหยัดค่าใช้จ่าย
+- ใช้การตรวจสอบก่อนนำไปใช้แบบอัตโนมัติ
 
-**💡 ผลลัพธ์บทเรียน**: ตรวจสอบและปรับปรุงการปรับใช้ก่อนการดำเนินการ
+**💡 ผลลัพธ์ของบท**: ตรวจสอบและปรับการนำไปใช้ให้เหมาะสมก่อนดำเนินการ
 
 ---
 
-### 🚨 บทที่ 7: การแก้ไขปัญหา & การดีบัก
-**ข้อกำหนดเบื้องต้น**: บทใดก็ได้ที่เกี่ยวกับการปรับใช้เสร็จสมบูรณ์  
+### 🚨 บทที่ 7: การแก้ไขปัญหาและการดีบัก
+**ข้อกำหนดเบื้องต้น**: เรียนจบบทเกี่ยวกับการนำไปใช้บทใดก็ได้  
 **ระยะเวลา**: 1-1.5 ชั่วโมง  
 **ความซับซ้อน**: ⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- วิธีการดีบักอย่างเป็นระบบ
-- ปัญหาทั่วไปและวิธีแก้ไข
-- การแก้ไขปัญหาเฉพาะ AI
+- แนวทางการดีบักอย่างเป็นระบบ
+- ปัญหาที่พบบ่อยและวิธีแก้ไข
+- การแก้ไขปัญหาเฉพาะด้าน AI
 
-#### แหล่งการเรียนรู้
+#### แหล่งเรียนรู้
 - **🔧 ปัญหาทั่วไป**: [ปัญหาทั่วไป](docs/chapter-07-troubleshooting/common-issues.md) - คำถามที่พบบ่อยและวิธีแก้ไข
 - **🕵️ การดีบัก**: [คู่มือการดีบัก](docs/chapter-07-troubleshooting/debugging.md) - กลยุทธ์ทีละขั้นตอน
-- **🤖 ปัญหา AI**: [การแก้ไขปัญหา AI เฉพาะ](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - ปัญหาเกี่ยวกับบริการ AI
+- **🤖 ปัญหา AI**: [การแก้ไขปัญหาเฉพาะด้าน AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - ปัญหาของบริการ AI
 
-#### แบบฝึกหัดปฏิบัติ
-- วินิจฉัยความล้มเหลวในการปรับใช้
-- แก้ไขปัญหาการพิสูจน์ตัวตน
+#### แบบฝึกหัดภาคปฏิบัติ
+- วินิจฉัยความล้มเหลวในการนำไปใช้
+- แก้ไขปัญหาการรับรองความถูกต้อง
 - ดีบักการเชื่อมต่อบริการ AI
 
-**💡 ผลลัพธ์บทเรียน**: วินิจฉัยและแก้ไขปัญหาการปรับใช้อย่างอิสระ
+**💡 ผลลัพธ์ของบท**: วินิจฉัยและแก้ไขปัญหาการนำไปใช้ที่พบบ่อยได้ด้วยตนเอง
 
 ---
 
-### 🏢 บทที่ 8: รูปแบบการผลิต & องค์กร
-**ข้อกำหนดเบื้องต้น**: บทที่ 1-4 เสร็จสมบูรณ์  
+### 🏢 บทที่ 8: รูปแบบสำหรับระบบจริงและองค์กร
+**ข้อกำหนดเบื้องต้น**: เรียนจบบทที่ 1-4  
 **ระยะเวลา**: 2-3 ชั่วโมง  
 **ความซับซ้อน**: ⭐⭐⭐⭐
 
 #### สิ่งที่คุณจะได้เรียนรู้
-- กลยุทธ์การปรับใช้การผลิต
-- รูปแบบความปลอดภัยขององค์กร
-- การตรวจสอบและการเพิ่มประสิทธิภาพต้นทุน
+- กลยุทธ์การนำไปใช้ในระบบจริง
+- รูปแบบการรักษาความปลอดภัยระดับองค์กร
+- การตรวจสอบและการปรับต้นทุนให้เหมาะสม
 
-#### แหล่งการเรียนรู้
-- **🏭 การผลิต**: [แนวทางปฏิบัติที่ดีที่สุดสำหรับ AI ในการผลิต](docs/chapter-08-production/production-ai-practices.md) - รูปแบบองค์กร
-- **📝 ตัวอย่าง**: [ตัวอย่างไมโครเซอร์วิส](../../examples/microservices) - สถาปัตยกรรมซับซ้อน
-- **📊 การตรวจสอบ**: [การผสาน Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - การตรวจสอบ
+#### แหล่งเรียนรู้
+- **🏭 ระบบจริง**: [แนวทางปฏิบัติที่ดีที่สุดสำหรับ AI ในระบบจริง](docs/chapter-08-production/production-ai-practices.md) - รูปแบบระดับองค์กร
+- **📝 ตัวอย่าง**: [ตัวอย่างไมโครเซอร์วิส](../../examples/microservices) - สถาปัตยกรรมที่ซับซ้อน
+- **📊 การตรวจสอบ**: [การผสานรวม Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - การตรวจสอบ
 
-#### แบบฝึกหัดปฏิบัติ
-- ดำเนินการรูปแบบความปลอดภัยขององค์กร
-- ตั้งค่าการตรวจสอบครอบคลุม
-- ปรับใช้สู่การผลิตพร้อมการกำกับดูแลที่เหมาะสม
+#### แบบฝึกหัดภาคปฏิบัติ
+- นำรูปแบบการรักษาความปลอดภัยระดับองค์กรไปใช้
+- ตั้งค่าการตรวจสอบที่ครอบคลุม
+- นำไปใช้ในระบบจริงโดยมีการกำกับดูแลอย่างเหมาะสม
 
-**💡 ผลลัพธ์บทเรียน**: ปรับใช้แอปพลิเคชันพร้อมใช้ในองค์กรด้วยความสามารถการผลิตครบถ้วน
+**💡 ผลลัพธ์ของบท**: นำแอปพลิเคชันที่พร้อมใช้งานในองค์กรไปใช้ พร้อมความสามารถสำหรับระบบจริงอย่างครบถ้วน
 
 ---
 
-## 🎓 ภาพรวมเวิร์กช็อป: ประสบการณ์เรียนรู้แบบลงมือทำ
+## 🎓 ภาพรวมเวิร์กช็อป: ประสบการณ์การเรียนรู้แบบลงมือทำ
 
-> **⚠️ สถานะเวิร์กช็อป: กำลังพัฒนา**  
-> วัสดุเวิร์กช็อปกำลังถูกพัฒนาและปรับปรุง โมดูลหลักสามารถใช้งานได้ แต่ยังมีบางส่วนระดับสูงที่ยังไม่เสร็จสมบูรณ์ เรากำลังเร่งทำเนื้อหาให้ครบถ้วน [ติดตามความคืบหน้า →](workshop/README.md)
+> **⚠️ สถานะเวิร์กช็อป: อยู่ระหว่างการพัฒนา**  
+> ขณะนี้กำลังพัฒนาและปรับปรุงเนื้อหาเวิร์กช็อป โมดูลหลักใช้งานได้แล้ว แต่บางส่วนขั้นสูงยังไม่สมบูรณ์ เรากำลังดำเนินการให้เนื้อหาทั้งหมดเสร็จสมบูรณ์ [ติดตามความคืบหน้า →](workshop/README.md)
 
-### วัสดุเวิร์กช็อปแบบโต้ตอบ
-**เรียนรู้เชิงลึกด้วยเครื่องมือเบราว์เซอร์และแบบฝึกหัดนำทาง**
+### สื่อเวิร์กช็อปแบบโต้ตอบ
+**การเรียนรู้แบบลงมือทำอย่างครอบคลุมด้วยเครื่องมือบนเบราว์เซอร์และแบบฝึกหัดที่มีคำแนะนำ**
 
-วัสดุเวิร์กช็อปของเราให้ประสบการณ์การเรียนรู้ที่มีโครงสร้างและโต้ตอบ เข้ากับหลักสูตรแบบแบ่งบทเรียน เวิร์กช็อปนี้ออกแบบเพื่อเรียนรู้ด้วยตนเองและการเรียนการสอนโดยผู้ดูแล
+สื่อเวิร์กช็อปของเรามอบประสบการณ์การเรียนรู้แบบโต้ตอบที่มีโครงสร้าง เพื่อเสริมหลักสูตรตามบทข้างต้น เวิร์กช็อปนี้ออกแบบมาสำหรับทั้งการเรียนรู้ด้วยตนเองตามจังหวะของผู้เรียนและการเรียนการสอนโดยมีผู้สอน
 
-#### 🛠️ ฟีเจอร์เวิร์กช็อป
-- **อินเทอร์เฟซบนเบราว์เซอร์**: เวิร์กช็อปที่ใช้ MkDocs ครบถ้วน พร้อมการค้นหา คัดลอก และฟีเจอร์ธีม
-- **ผสาน GitHub Codespaces**: การตั้งค่าสภาพแวดล้อมพัฒนาแบบคลิกเดียว
-- **เส้นทางเรียนรู้ที่มีโครงสร้าง**: 8 โมดูลแบบฝึกหัดนำทาง (เวลา 3-4 ชั่วโมงรวม)
-- **วิธีการแบบก้าวหน้า**: แนะนำ → การเลือก → การตรวจสอบ → การแยกวิเคราะห์ → การกำหนดค่า → การปรับแต่ง → การรื้อถอน → สรุป
-- **สภาพแวดล้อม DevContainer โต้ตอบได้**: เครื่องมือและส่วนประกอบที่ติดตั้งไว้ล่วงหน้า
+#### 🛠️ คุณสมบัติของเวิร์กช็อป
+- **อินเทอร์เฟซบนเบราว์เซอร์**: เวิร์กช็อปที่ขับเคลื่อนด้วย MkDocs อย่างครบถ้วน พร้อมฟังก์ชันค้นหา คัดลอก และเลือกธีม
+- **การผสานรวม GitHub Codespaces**: ตั้งค่าสภาพแวดล้อมการพัฒนาด้วยคลิกเดียว
+- **เส้นทางการเรียนรู้ที่มีโครงสร้าง**: แบบฝึกหัดแนะนำ 8 โมดูล (รวม 3-4 ชั่วโมง)
+- **แนวทางแบบค่อยเป็นค่อยไป**: แนะนำ → เลือก → ตรวจสอบความถูกต้อง → แยกส่วนทำความเข้าใจ → กำหนดค่า → ปรับแต่ง → รื้อถอน → สรุป
+- **สภาพแวดล้อม DevContainer แบบโต้ตอบ**: เครื่องมือและสิ่งที่ต้องใช้ซึ่งกำหนดค่าไว้ล่วงหน้า
 
 #### 📚 โครงสร้างโมดูลเวิร์กช็อป
-เวิร์กช็อปนี้แนะนำโดย **วิธีการแบบก้าวหน้า 8 โมดูล** ที่พาคุณจากการค้นพบไปสู่ความชำนาญในการปรับใช้:
+เวิร์กช็อปนี้ใช้ **แนวทางแบบค่อยเป็นค่อยไป 8 โมดูล** ซึ่งจะพาคุณตั้งแต่การค้นหาไปจนถึงความเชี่ยวชาญในการนำไปใช้:
 
 | โมดูล | หัวข้อ | สิ่งที่คุณจะทำ | ระยะเวลา |
 |--------|-------|----------------|----------|
-| **0. แนะนำ** | ภาพรวมเวิร์กช็อป | เข้าใจวัตถุประสงค์การเรียนรู้ ข้อกำหนดเบื้องต้น และโครงสร้างเวิร์กช็อป | 15 นาที |
-| **1. การเลือก** | การค้นหาเทมเพลต | สำรวจเทมเพลต AZD และเลือกเทมเพลต AI ที่เหมาะกับสถานการณ์ของคุณ | 20 นาที |
-| **2. การตรวจสอบ** | ปรับใช้ & ตรวจสอบ | ปรับใช้เทมเพลตด้วย `azd up` และตรวจสอบว่าโครงสร้างทำงาน | 30 นาที |
-| **3. การแยกวิเคราะห์** | เข้าใจโครงสร้าง | ใช้ GitHub Copilot เพื่อสำรวจสถาปัตยกรรมเทมเพลต ไฟล์ Bicep และการจัดการโค้ด | 30 นาที |
-| **4. การกำหนดค่า** | ประเมินรายละเอียด azure.yaml | เชี่ยวชาญการกำหนดค่า `azure.yaml`, lifecycle hooks, และตัวแปรสภาพแวดล้อม | 30 นาที |
-| **5. การปรับแต่ง** | ทำให้เป็นของคุณเอง | เปิดใช้งาน AI Search, tracing, evaluation และปรับแต่งตามสถานการณ์ของคุณ | 45 นาที |
-| **6. การรื้อถอน** | ล้างข้อมูล | ยกเลิกทรัพยากรอย่างปลอดภัยด้วย `azd down --purge` | 15 นาที |
-| **7. สรุป** | ขั้นตอนถัดไป | ทบทวนผลงาน แนวคิดสำคัญ และเดินหน้าต่อกับการเรียนรู้ของคุณ | 15 นาที |
+| **0. แนะนำ** | ภาพรวมเวิร์กช็อป | ทำความเข้าใจวัตถุประสงค์การเรียนรู้ ข้อกำหนดเบื้องต้น และโครงสร้างเวิร์กช็อป | 15 นาที |
+| **1. เลือก** | การค้นหาเทมเพลต | สำรวจเทมเพลต AZD และเลือกเทมเพลต AI ที่เหมาะกับสถานการณ์ของคุณ | 20 นาที |
+| **2. ตรวจสอบความถูกต้อง** | นำไปใช้และตรวจสอบ | นำเทมเพลตไปใช้ด้วย `azd up` และตรวจสอบว่าโครงสร้างพื้นฐานทำงานได้ | 30 นาที |
+| **3. แยกส่วนทำความเข้าใจ** | ทำความเข้าใจโครงสร้าง | ใช้ GitHub Copilot เพื่อสำรวจสถาปัตยกรรมของเทมเพลต ไฟล์ Bicep และการจัดระเบียบโค้ด | 30 นาที |
+| **4. กำหนดค่า** | เจาะลึก azure.yaml | เชี่ยวชาญการกำหนดค่า `azure.yaml` ฮุกวงจรชีวิต และตัวแปรสภาพแวดล้อม | 30 นาที |
+| **5. ปรับแต่ง** | ปรับให้เป็นแบบของคุณ | เปิดใช้งาน AI Search, การติดตาม, การประเมิน และปรับแต่งให้เหมาะกับสถานการณ์ของคุณ | 45 นาที |
+| **6. รื้อถอน** | ล้างข้อมูล | ยกเลิกการจัดเตรียมทรัพยากรอย่างปลอดภัยด้วย `azd down --purge` | 15 นาที |
+| **7. สรุป** | ขั้นตอนถัดไป | ทบทวนสิ่งที่ทำสำเร็จ แนวคิดสำคัญ และเรียนรู้ต่อไป | 15 นาที |
 
-**ลำดับขั้นตอนเวิร์กช็อป:**
+**ขั้นตอนของเวิร์กช็อป:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -617,7 +618,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 เริ่มต้นกับเวิร์กช็อป
+#### 🚀 เริ่มต้นใช้งานเวิร์กช็อป
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -628,158 +629,158 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 ผลลัพธ์การเรียนรู้เวิร์กช็อป
-เมื่อเสร็จเวิร์กช็อปนี้ ผู้เข้าร่วมจะสามารถ:
-- **ปรับใช้แอปพลิเคชัน AI สำหรับการผลิต**: ใช้ AZD ร่วมกับบริการ Microsoft Foundry
-- **ชำนาญสถาปัตยกรรมหลายเอเยนต์**: นำเสนอวิธีแก้ปัญหา AI agent ประสานงาน
-- **ประยุกต์ใช้แนวปฏิบัติด้านความปลอดภัย**: กำหนดการพิสูจน์ตัวตนและควบคุมการเข้าถึง
-- **ปรับให้เหมาะกับขนาด**: ออกแบบการปรับใช้ที่มีประสิทธิภาพและคุ้มค่า
-- **แก้ไขปัญหาการปรับใช้**: แก้ไขปัญหาทั่วไปด้วยตนเอง
+#### 🎯 ผลลัพธ์การเรียนรู้จากเวิร์กช็อป
+เมื่อเข้าร่วมเวิร์กช็อปจนจบ ผู้เข้าร่วมจะสามารถ:
+- **นำแอปพลิเคชัน AI สำหรับระบบจริงไปใช้**: ใช้ AZD ร่วมกับบริการ Microsoft Foundry
+- **เชี่ยวชาญสถาปัตยกรรมหลายเอเจนต์**: ใช้โซลูชันเอเจนต์ AI ที่ทำงานประสานกัน
+- **นำแนวทางปฏิบัติที่ดีที่สุดด้านความปลอดภัยไปใช้**: กำหนดค่าการรับรองความถูกต้องและการควบคุมการเข้าถึง
+- **ปรับให้รองรับการขยายขนาด**: ออกแบบการนำไปใช้ที่คุ้มค่าและมีประสิทธิภาพ
+- **แก้ไขปัญหาการนำไปใช้**: แก้ปัญหาที่พบบ่อยได้ด้วยตนเอง
 
-#### 📖 แหล่งข้อมูลเวิร์กช็อป
-- **🎥 คู่มือโต้ตอบ**: [วัสดุเวิร์กช็อป](workshop/README.md) - สภาพแวดล้อมเรียนรู้บนเบราว์เซอร์
+#### 📖 ทรัพยากรเวิร์กช็อป
+- **🎥 คู่มือแบบโต้ตอบ**: [สื่อเวิร์กช็อป](workshop/README.md) - สภาพแวดล้อมการเรียนรู้บนเบราว์เซอร์
 - **📋 คำแนะนำทีละโมดูล**:
-  - [0. แนะนำ](workshop/docs/instructions/0-Introduction.md) - ภาพรวมและวัตถุประสงค์เวิร์กช็อป
-  - [1. การเลือก](workshop/docs/instructions/1-Select-AI-Template.md) - ค้นหาและเลือกเทมเพลต AI
-  - [2. การตรวจสอบ](workshop/docs/instructions/2-Validate-AI-Template.md) - ปรับใช้และตรวจสอบเทมเพลต
-  - [3. การแยกวิเคราะห์](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - สำรวจสถาปัตยกรรมเทมเพลต
-  - [4. การกำหนดค่า](workshop/docs/instructions/4-Configure-AI-Template.md) - เชี่ยวชาญ azure.yaml
-  - [5. การปรับแต่ง](workshop/docs/instructions/5-Customize-AI-Template.md) - ปรับแต่งตามสถานการณ์ของคุณ
-  - [6. การรื้อถอน](workshop/docs/instructions/6-Teardown-Infrastructure.md) - ล้างทรัพยากร
+  - [0. แนะนำ](workshop/docs/instructions/0-Introduction.md) - ภาพรวมและวัตถุประสงค์ของเวิร์กช็อป
+  - [1. เลือก](workshop/docs/instructions/1-Select-AI-Template.md) - ค้นหาและเลือกเทมเพลต AI
+  - [2. ตรวจสอบความถูกต้อง](workshop/docs/instructions/2-Validate-AI-Template.md) - นำเทมเพลตไปใช้และตรวจสอบ
+  - [3. แยกส่วนทำความเข้าใจ](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - สำรวจสถาปัตยกรรมของเทมเพลต
+  - [4. กำหนดค่า](workshop/docs/instructions/4-Configure-AI-Template.md) - เชี่ยวชาญ azure.yaml
+  - [5. ปรับแต่ง](workshop/docs/instructions/5-Customize-AI-Template.md) - ปรับแต่งให้เหมาะกับสถานการณ์ของคุณ
+  - [6. รื้อถอน](workshop/docs/instructions/6-Teardown-Infrastructure.md) - ล้างทรัพยากร
   - [7. สรุป](workshop/docs/instructions/7-Wrap-up.md) - ทบทวนและขั้นตอนถัดไป
-- **🛠️ ห้องแลบเวิร์กช็อป AI**: [ห้องแลบเวิร์กช็อป AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - แบบฝึกหัดเน้น AI
-- **💡 เริ่มต้นอย่างรวดเร็ว**: [คู่มือการตั้งค่าเวิร์กช็อป](workshop/README.md#quick-start) - การกำหนดค่าสภาพแวดล้อม
+- **🛠️ ห้องปฏิบัติการเวิร์กช็อป AI**: [ห้องปฏิบัติการเวิร์กช็อป AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - แบบฝึกหัดที่เน้น AI
+- **💡 เริ่มต้นอย่างรวดเร็ว**: [คู่มือการตั้งค่าเวิร์กช็อป](workshop/README.md#browser-based-guide) - การกำหนดค่าสภาพแวดล้อม
 
-**เหมาะสำหรับ**: การฝึกอบรมองค์กร หลักสูตรมหาวิทยาลัย การเรียนรู้ด้วยตนเอง และคอร์สบูตแคมป์สำหรับนักพัฒนา
+**เหมาะสำหรับ**: การฝึกอบรมในองค์กร หลักสูตรมหาวิทยาลัย การเรียนรู้ด้วยตนเอง และหลักสูตรเร่งรัดสำหรับนักพัฒนา
 
 ---
 
 ## 📖 เจาะลึก: ความสามารถของ AZD
 
-นอกเหนือจากพื้นฐานแล้ว AZD ยังมอบคุณสมบัติที่ทรงพลังสำหรับการปรับใช้ในสภาพแวดล้อมการผลิต:
+นอกเหนือจากพื้นฐานแล้ว AZD ยังมีฟีเจอร์ทรงพลังสำหรับการนำไปใช้ในระบบจริง:
 
-- **การปรับใช้ด้วยเทมเพลต** - ใช้เทมเพลตที่เตรียมไว้ล่วงหน้าสำหรับรูปแบบแอปพลิเคชันทั่วไป
-- **โครงสร้างพื้นฐานเป็นโค้ด** - จัดการทรัพยากร Azure ด้วย Bicep หรือ Terraform  
-- **เวิร์กโฟลว์แบบบูรณาการ** - ให้บริการติดตั้ง ปรับใช้ และตรวจสอบแอปพลิเคชันอย่างราบรื่น
-- **เป็นมิตรกับนักพัฒนา** - ปรับให้เหมาะกับประสิทธิภาพและประสบการณ์ของนักพัฒนา
+- **การนำไปใช้ด้วยเทมเพลต** - ใช้เทมเพลตที่สร้างไว้ล่วงหน้าสำหรับรูปแบบแอปพลิเคชันทั่วไป
+- **โครงสร้างพื้นฐานในรูปแบบโค้ด** - จัดการทรัพยากร Azure ด้วย Bicep หรือ Terraform  
+- **เวิร์กโฟลว์แบบผสานรวม** - จัดเตรียม นำไปใช้ และตรวจสอบแอปพลิเคชันได้อย่างราบรื่น
+- **เป็นมิตรกับนักพัฒนา** - ปรับให้เหมาะกับประสิทธิภาพการทำงานและประสบการณ์ของนักพัฒนา
 
-### **AZD + Microsoft Foundry: เหมาะสำหรับการปรับใช้ AI**
+### **AZD + Microsoft Foundry: เหมาะอย่างยิ่งสำหรับการนำ AI ไปใช้**
 
-**ทำไมต้อง AZD สำหรับโซลูชัน AI?** AZD แก้ไขปัญหาหลักที่นักพัฒนา AI เผชิญ:
+**เหตุใดจึงใช้ AZD สำหรับโซลูชัน AI?** AZD ช่วยจัดการกับความท้าทายหลักที่นักพัฒนา AI ต้องเผชิญ:
 
-- **เทมเพลตพร้อมใช้งานสำหรับ AI** - เทมเพลตที่ตั้งค่าล่วงหน้าสำหรับโมเดล Microsoft Foundry, บริการ Azure AI และการทำงาน ML
-- **การปรับใช้ AI ที่ปลอดภัย** - รูปแบบความปลอดภัยในตัวสำหรับบริการ AI, API keys และ endpoints ของโมเดล  
-- **รูปแบบ AI สำหรับการผลิต** - แนวทางปฏิบัติที่ดีที่สุดสำหรับการปรับใช้แอป AI ที่ขยายได้และคุ้มค่า
-- **เวิร์กโฟลว์ AI จากต้นทางถึงปลายทาง** - จากการพัฒนาโมเดลสู่การปรับใช้การผลิตพร้อมการตรวจสอบอย่างเหมาะสม
-- **การเพิ่มประสิทธิภาพต้นทุน** - การจัดสรรทรัพยากรอย่างชาญฉลาดและกลยุทธ์การปรับขนาดสำหรับงาน AI
-- **การผสาน Microsoft Foundry** - การเชื่อมต่อที่ไร้รอยต่อกับแคตตาล็อกโมเดลและ endpoints ของ Microsoft Foundry
+- **เทมเพลตพร้อมใช้กับ AI** - เทมเพลตที่กำหนดค่าไว้ล่วงหน้าสำหรับ Microsoft Foundry Models, Azure AI Services และเวิร์กโหลด ML
+- **การนำ AI ไปใช้อย่างปลอดภัย** - รูปแบบความปลอดภัยในตัวสำหรับบริการ AI คีย์ API และเอ็นด์พอยต์โมเดล  
+- **รูปแบบ AI สำหรับระบบจริง** - แนวทางปฏิบัติที่ดีที่สุดสำหรับการนำแอปพลิเคชัน AI ที่ปรับขนาดได้และคุ้มค่าไปใช้
+- **เวิร์กโฟลว์ AI แบบครบวงจร** - ตั้งแต่การพัฒนาโมเดลไปจนถึงการนำไปใช้ในระบบจริง พร้อมการตรวจสอบที่เหมาะสม
+- **การปรับต้นทุนให้เหมาะสม** - การจัดสรรทรัพยากรและกลยุทธ์การปรับขนาดอย่างชาญฉลาดสำหรับเวิร์กโหลด AI
+- **การผสานรวม Microsoft Foundry** - เชื่อมต่อกับแค็ตตาล็อกโมเดลและเอ็นด์พอยต์ของ Microsoft Foundry ได้อย่างราบรื่น
 
 ---
 
-## 🎯 ไลบรารีเทมเพลต & ตัวอย่าง
+## 🎯 คลังเทมเพลตและตัวอย่าง
 
-### ไฮไลท์: เทมเพลต Microsoft Foundry
-**เริ่มที่นี่หากคุณกำลังปรับใช้แอป AI!**
+### แนะนำ: เทมเพลต Microsoft Foundry
+**เริ่มที่นี่หากคุณกำลังนำแอปพลิเคชัน AI ไปใช้!**
 
-> **หมายเหตุ:** เทมเพลตเหล่านี้แสดงรูปแบบ AI ต่าง ๆ บางส่วนเป็นตัวอย่าง Azure ภายนอก บางส่วนเป็นการใช้งานภายในเครื่อง
+> **หมายเหตุ:** เทมเพลตเหล่านี้แสดงรูปแบบ AI ที่หลากหลาย บางรายการเป็น Azure Samples ภายนอก ส่วนรายการอื่นเป็นการพัฒนาภายใน
 
 | เทมเพลต | บท | ความซับซ้อน | บริการ | ประเภท |
 |----------|---------|------------|----------|------|
-| [**เริ่มต้นกับแชท AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | บทที่ 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | ภายนอก |
-| [**เริ่มต้นกับ AI agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | บทที่ 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| ภายนอก |
-| [**สาธิต Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | บทที่ 2 | ⭐⭐ | AzureOpenAI + Azure AI Search + App Service + Storage | ภายนอก |
-| [**เริ่มต้นอย่างรวดเร็วแอปแชท OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | บทที่ 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | ภายนอก |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | บทที่ 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | ภายนอก |
+| [**เริ่มต้นใช้งานแชต AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | บทที่ 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | ภายนอก |
+| [**เริ่มต้นใช้งานเอเจนต์ AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | บทที่ 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| ภายนอก |
+| [**สาธิต Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | บทที่ 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (ค่าเริ่มต้น) + Storage | ภายนอก |
+| [**เริ่มต้นใช้งานแอปแชต OpenAI อย่างรวดเร็ว**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | บทที่ 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | ภายนอก |
+| [**เอเจนต์ OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | บทที่ 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | ภายนอก |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | บทที่ 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | ภายนอก |
-| [**โซลูชันหลายเอเยนต์สำหรับค้าปลีก**](examples/retail-scenario.md) | บทที่ 5 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Storage + Container Apps + Cosmos DB | **ภายในเครื่อง** |
+| [**โซลูชันหลายเอเจนต์สำหรับธุรกิจค้าปลีก**](examples/retail-scenario.md) | บทที่ 5 | ⭐⭐⭐⭐ | สถาปัตยกรรมที่เสนอและโครงร่างโครงสร้างพื้นฐาน แอปพลิเคชันต้องมีการพัฒนาเพิ่มเติม | **พิมพ์เขียวภายใน** |
 
-### ไฮไลท์: สถานการณ์การเรียนรู้ครบถ้วน
-**เทมเพลตแอปที่พร้อมใช้งานสำหรับการผลิต จัดแมปกับบทเรียนต่าง ๆ**
+### แนะนำ: สถานการณ์การเรียนรู้แบบครบถ้วน
+**เทมเพลตแอปพลิเคชันพร้อมใช้ในระบบจริงที่เชื่อมโยงกับบทเรียน**
 
-| เทมเพลต | บทเรียน | ความซับซ้อน | การเรียนรู้หลัก |
+| เทมเพลต | บทเรียน | ความซับซ้อน | สิ่งสำคัญที่ได้เรียนรู้ |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | บทที่ 2 | ⭐ | รูปแบบพื้นฐานของการปรับใช้ AI |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | บทที่ 2 | ⭐⭐ | การใช้งาน RAG ด้วย Azure AI Search |
-| [**ai-document-processing**](https://github.com/Azure-Samples/ai-document-processing) | บทที่ 4 | ⭐⭐ | การบูรณาการ Document Intelligence |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | บทที่ 5 | ⭐⭐⭐ | กรอบงาน agent และการเรียกใช้งานฟังก์ชัน |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | บทที่ 8 | ⭐⭐⭐ | การประสานงาน AI ขององค์กร |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | บทที่ 5 | ⭐⭐⭐⭐ | สถาปัตยกรรมหลายเอเยนต์กับเอเยนต์ลูกค้าและสินค้าคงคลัง |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | บทที่ 2 | ⭐ | รูปแบบพื้นฐานสำหรับการนำ AI ไปใช้ |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | บทที่ 2 | ⭐⭐ | การนำ RAG ไปใช้ด้วย Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | บทที่ 2 | ⭐⭐ | แชตที่ขับเคลื่อนด้วยเอเจนต์และการทดสอบประเมินผลเฉพาะตัวอย่าง |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | บทที่ 5 | ⭐⭐⭐ | เฟรมเวิร์กเอเจนต์และการเรียกใช้ฟังก์ชัน |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | บทที่ 8 | ⭐⭐⭐ | การประสานงาน AI ระดับองค์กร |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | บทที่ 5 | ⭐⭐⭐⭐ | สถาปัตยกรรมหลายเอเจนต์ที่มีเอเจนต์ Customer และ Inventory |
 
-### การเรียนรู้ด้วยตัวอย่างตามประเภท
+### เรียนรู้ผ่านประเภทของตัวอย่าง
 
-> **📌 ตัวอย่างภายในเครื่อง vs ภายนอก:**  
-> **ตัวอย่างภายในเครื่อง** (ในที่เก็บนี้) = พร้อมใช้ทันที  
+> **📌 ตัวอย่างภายในและภายนอก:**  
+> **ตัวอย่างภายใน** (ใน repo นี้) = ตรวจสอบ README ของตัวอย่างเพื่อดูสถานะการพัฒนาและข้อกำหนดเบื้องต้น
 > **ตัวอย่างภายนอก** (Azure Samples) = โคลนจากที่เก็บที่ลิงก์ไว้
 
-#### ตัวอย่างภายในเครื่อง (พร้อมใช้)
-- [**โซลูชันหลายเอเยนต์สำหรับค้าปลีก**](examples/retail-scenario.md) - การใช้งานพร้อมผลิตอย่างครบถ้วนด้วยเทมเพลต ARM
-  - สถาปัตยกรรมหลายเอเยนต์ (เอเยนต์ลูกค้า + สินค้าคงคลัง)
-  - การตรวจสอบและประเมินผลอย่างครบถ้วน
-  - ปรับใช้แบบคลิกเดียวผ่านเทมเพลต ARM
+#### ตัวอย่างภายใน (พร้อมใช้งาน)
+- [**โซลูชันหลายเอเจนต์สำหรับธุรกิจค้าปลีก**](examples/retail-scenario.md) - พิมพ์เขียวสถาปัตยกรรมพร้อมโครงร่างโครงสร้างพื้นฐาน ARM
+  - บทบาทที่เสนอสำหรับเอเจนต์ Customer และ Inventory
+  - ต้องพัฒนาและตรวจสอบการตรวจสอบ การประเมิน และโค้ดแอปพลิเคชัน
+  - การจัดเตรียมทรัพยากรเพียงอย่างเดียวไม่ได้ทำให้ได้แอปพลิเคชันค้าปลีกที่ใช้งานได้
 
-#### ตัวอย่างภายในเครื่อง - แอปคอนเทนเนอร์ (บทที่ 2-5)
-**ตัวอย่างการปรับใช้คอนเทนเนอร์ที่ครบถ้วนในที่เก็บนี้:**
-- [**ตัวอย่างแอปคอนเทนเนอร์**](examples/container-app/README.md) - คู่มือครบถ้วนสำหรับการปรับใช้แบบคอนเทนเนอร์
-  - [API Flask ง่าย ๆ](../../examples/container-app/simple-flask-api) - REST API พื้นฐานพร้อม scale-to-zero
-  - [สถาปัตยกรรมไมโครเซอร์วิส](../../examples/container-app/microservices) - การปรับใช้หลายบริการพร้อมใช้ในผลิต
-  - รูปแบบเริ่มต้นใช้งาน, การผลิต และการปรับใช้ขั้นสูง
-  - คำแนะนำการตรวจสอบ ความปลอดภัย และการเพิ่มประสิทธิภาพต้นทุน
+#### ตัวอย่างภายใน - แอปพลิเคชันคอนเทนเนอร์ (บทที่ 2-5)
+**ตัวอย่างการนำคอนเทนเนอร์ไปใช้ที่ครอบคลุมใน repo นี้:**
+- [**ตัวอย่าง Container App**](examples/container-app/README.md) - คู่มือฉบับสมบูรณ์สำหรับการนำแอปพลิเคชันแบบคอนเทนเนอร์ไปใช้
+  - [Simple Flask API](../../examples/container-app/simple-flask-api) - REST API พื้นฐานที่ปรับขนาดลงเป็นศูนย์ได้
+  - [สถาปัตยกรรมไมโครเซอร์วิส](../../examples/container-app/microservices) - ตัวอย่างการเรียนรู้ที่มีสองบริการ การเสริมความพร้อมสำหรับระบบจริงเป็นงานเพิ่มเติม
+  - รูปแบบการนำไปใช้แบบเริ่มต้นอย่างรวดเร็ว สำหรับระบบจริง และขั้นสูง
+  - คำแนะนำด้านการตรวจสอบ ความปลอดภัย และการปรับต้นทุนให้เหมาะสม
 
-#### ตัวอย่างภายนอก - แอปพลิเคชันง่าย ๆ (บทที่ 1-2)
-**โคลนที่เก็บตัวอย่าง Azure เหล่านี้เพื่อเริ่มต้น:**
-- [เว็บแอปง่าย ๆ - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - รูปแบบการปรับใช้พื้นฐาน
-- [เว็บไซต์สถิติคงที่ - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - การปรับใช้เนื้อหาสถิติคงที่
-- [แอปคอนเทนเนอร์ - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - การปรับใช้ REST API
+#### ตัวอย่างภายนอก - แอปพลิเคชันอย่างง่าย (บทที่ 1-2)
+**โคลนที่เก็บ Azure Samples เหล่านี้เพื่อเริ่มต้นใช้งาน:**
+- [เว็บแอปอย่างง่าย - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - รูปแบบการนำไปใช้พื้นฐาน
+- [เว็บไซต์แบบสแตติก - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - การนำเนื้อหาแบบสแตติกไปใช้
+- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - การปรับใช้ REST API
 
-#### ตัวอย่างภายนอก - การบูรณาการฐานข้อมูล (บทที่ 3-4)  
+#### ตัวอย่างภายนอก - การผสานรวมฐานข้อมูล (บทที่ 3-4)  
 - [แอปฐานข้อมูล - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - รูปแบบการเชื่อมต่อฐานข้อมูล
-- [ฟังก์ชัน + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - เวิร์กโฟลว์ข้อมูลแบบไร้เซิร์ฟเวอร์
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - เวิร์กโฟลว์ข้อมูลแบบไร้เซิร์ฟเวอร์
 
 #### ตัวอย่างภายนอก - รูปแบบขั้นสูง (บทที่ 4-8)
-- [ไมโครเซอร์วิส Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - สถาปัตยกรรมหลายบริการ
-- [งาน Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - การประมวลผลเบื้องหลัง  
-- [ML Pipeline องค์กร](https://github.com/Azure-Samples/mlops-v2) - รูปแบบ ML พร้อมพัฒนาผลิต
+- [ไมโครเซอร์วิส Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - สถาปัตยกรรมแบบหลายบริการ
+- [งานของ Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - การประมวลผลเบื้องหลัง  
+- [ไปป์ไลน์ ML ระดับองค์กร](https://github.com/Azure/mlops-v2) - รูปแบบอ้างอิง MLOps; ไม่ใช่เทมเพลต AZD ที่พร้อมใช้งานทันที
 
-### คอลเลกชันเทมเพลตภายนอก
-- [**แกลเลอรีเทมเพลต AZD อย่างเป็นทางการ**](https://azure.github.io/awesome-azd/) - คอลเลกชันคัดสรรเทมเพลตอย่างเป็นทางการและชุมชน
+### ชุดเทมเพลตภายนอก
+- [**แกลเลอรีเทมเพลต AZD อย่างเป็นทางการ**](https://azure.github.io/awesome-azd/) - คอลเลกชันที่คัดสรรจากเทมเพลตอย่างเป็นทางการและจากชุมชน
 - [**เทมเพลต Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - เอกสารเทมเพลต Microsoft Learn
-- [**ไดเรกทอรีตัวอย่าง**](examples/README.md) - ตัวอย่างการเรียนรู้ภายในด้วยคำอธิบายละเอียด
+- [**ไดเรกทอรีตัวอย่าง**](examples/README.md) - ตัวอย่างการเรียนรู้ในเครื่องพร้อมคำอธิบายโดยละเอียด
 
 ---
 
-## 📚 แหล่งการเรียนรู้ & การอ้างอิง
+## 📚 แหล่งเรียนรู้และเอกสารอ้างอิง
 
-### เอกสารอ้างอิงอย่างรวดเร็ว
-- [**แผ่นชีทคำสั่ง**](resources/cheat-sheet.md) - คำสั่ง azd ที่จำเป็นจัดเรียงตามบทเรียน
-- [**ศัพท์เฉพาะ**](resources/glossary.md) - คำศัพท์ของ Azure และ azd  
-- [**คำถามที่พบบ่อย**](resources/faq.md) - คำถามทั่วไปจัดเรียงตามบทเรียน
-- [**คู่มือการศึกษา**](resources/study-guide.md) - แบบฝึกหัดครบวงจร
+### เอกสารอ้างอิงฉบับย่อ
+- [**สรุปคำสั่ง**](resources/cheat-sheet.md) - คำสั่ง azd ที่จำเป็น จัดตามบท
+- [**อภิธานศัพท์**](resources/glossary.md) - คำศัพท์เกี่ยวกับ Azure และ azd  
+- [**คำถามที่พบบ่อย**](resources/faq.md) - คำถามทั่วไป จัดตามบทเรียน
+- [**คู่มือการศึกษา**](resources/study-guide.md) - แบบฝึกหัดฝึกฝนที่ครอบคลุม
 
-### เวิร์กช็อปเชิงปฏิบัติ
-- [**ห้องปฏิบัติการเวิร์กช็อป AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - ทำให้โซลูชัน AI ของคุณสามารถ deploy ด้วย AZD (2-3 ชั่วโมง)
-- [**เวิร์กช็อปแบบโต้ตอบ**](workshop/README.md) - แบบฝึกหัดแนะนำ 8 โมดูล ด้วย MkDocs และ GitHub Codespaces
-  - ตามลำดับ: แนะนำ → เลือก → ตรวจสอบ → แยกส่วน → กำหนดค่า → ปรับแต่ง → ทำลาย → สรุป
+### เวิร์กช็อปลงมือปฏิบัติ
+- [**แล็บเวิร์กช็อป AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - ทำให้โซลูชัน AI ของคุณพร้อมปรับใช้ด้วย AZD (2-3 ชั่วโมง)
+- [**เวิร์กช็อปแบบอินเทอร์แอกทีฟ**](workshop/README.md) - แบบฝึกหัดแนะนำทีละขั้น 8 โมดูลด้วย MkDocs และ GitHub Codespaces
+  - ดำเนินตามลำดับ: บทนำ → การเลือก → การตรวจสอบความถูกต้อง → การแยกองค์ประกอบ → การกำหนดค่า → การปรับแต่ง → การรื้อถอน → สรุป
 
-### แหล่งเรียนรู้นอก
+### แหล่งเรียนรู้ภายนอก
 - [เอกสาร Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [ศูนย์สถาปัตยกรรม Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [เครื่องคิดเลขราคา Azure](https://azure.microsoft.com/pricing/calculator/)
+- [เครื่องคำนวณราคา Azure](https://azure.microsoft.com/pricing/calculator/)
 - [สถานะ Azure](https://status.azure.com/)
 
-### ทักษะเอเจนต์ AI สำหรับตัวแก้ไขของคุณ
-- [**ทักษะ Microsoft Azure บน skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - ทักษะเอเจนต์เปิด 37 รายการ สำหรับ Azure AI, Foundry, การ deploy, การวินิจฉัย, การเพิ่มประสิทธิภาพราคา และอื่นๆ ติดตั้งได้ใน GitHub Copilot, Cursor, Claude Code หรือเอเจนต์ที่รองรับ:
+### ทักษะ AI Agent สำหรับโปรแกรมแก้ไขโค้ดของคุณ
+- [**ทักษะ Microsoft Azure บน skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - ทักษะเอเจนต์แบบเปิด 37 รายการสำหรับ Azure AI, Foundry, การปรับใช้, การวินิจฉัยปัญหา, การเพิ่มประสิทธิภาพค่าใช้จ่าย และอื่น ๆ ติดตั้งใน GitHub Copilot, Cursor, Claude Code หรือเอเจนต์ที่รองรับได้:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 คู่มือแก้ไขปัญหาอย่างรวดเร็ว
+## 🔧 คู่มือแก้ไขปัญหาเบื้องต้น
 
-**ปัญหาทั่วไปที่ผู้เริ่มต้นเจอและวิธีแก้ไขทันที:**
+**ปัญหาทั่วไปที่ผู้เริ่มต้นพบและวิธีแก้ไขทันที:**
 
 <details>
-<summary><strong>❌ "azd: ไม่พบคำสั่ง"</strong></summary>
+<summary><strong>❌ "azd: command not found"</strong></summary>
 
 ```bash
 # Install AZD first
@@ -798,7 +799,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "ไม่พบการสมัครใช้งาน" หรือ "ยังไม่ได้ตั้งค่าการสมัครใช้งาน"</strong></summary>
+<summary><strong>❌ "No subscription found" หรือ "Subscription not set"</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -816,7 +817,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" หรือ "เกินโควต้า"</strong></summary>
+<summary><strong>❌ "InsufficientQuota" หรือ "Quota exceeded"</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -832,12 +833,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" ล้มเหลวกึ่งกลางทาง</strong></summary>
+<summary><strong>❌ "azd up" ล้มเหลวระหว่างดำเนินการ</strong></summary>
 
 ```bash
-# Option 1: Clean and retry
-azd down --force --purge
-azd up
+# Option 1: Inspect the error and retry after correcting its cause
+azd show
+azd up --debug
 
 # Option 2: Just fix infrastructure
 azd provision
@@ -851,7 +852,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "การรับรองความถูกต้องล้มเหลว" หรือ "โทเค็นหมดอายุ"</strong></summary>
+<summary><strong>❌ "Authentication failed" หรือ "Token expired"</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -868,25 +869,23 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "ทรัพยากรมีอยู่แล้ว" หรือปัญหาการตั้งชื่อซ้ำ</strong></summary>
+<summary><strong>❌ "Resource already exists" หรือชื่อซ้ำกัน</strong></summary>
 
 ```bash
-# AZD generates unique names, but if conflict:
-azd down --force --purge
-
-# Then retry with fresh environment
+# Inspect the conflicting resource before changing or deleting anything.
+# For an isolated new deployment, create a separate environment:
 azd env new dev-v2
 azd up
 ```
 </details>
 
 <details>
-<summary><strong>❌ การ deploy เทมเพลตใช้เวลานานเกินไป</strong></summary>
+<summary><strong>❌ การปรับใช้เทมเพลตใช้เวลานานเกินไป</strong></summary>
 
 **เวลารอปกติ:**
-- แอปเว็บง่ายๆ: 5-10 นาที
+- เว็บแอปอย่างง่าย: 5-10 นาที
 - แอปที่มีฐานข้อมูล: 10-15 นาที
-- แอป AI: 15-25 นาที (การจัดเตรียม OpenAI ช้า)
+- แอปพลิเคชัน AI: 15-25 นาที (การจัดเตรียม OpenAI ใช้เวลานาน)
 
 ```bash
 # Check progress
@@ -899,7 +898,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "ไม่ได้รับอนุญาต" หรือ "ถูกปฏิเสธ"</strong></summary>
+<summary><strong>❌ "Permission denied" หรือ "Forbidden"</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -913,7 +912,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ ไม่พบ URL แอปที่ deploy แล้ว</strong></summary>
+<summary><strong>❌ ไม่พบ URL ของแอปพลิเคชันที่ปรับใช้แล้ว</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -928,84 +927,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 แหล่งข้อมูลแก้ไขปัญหาเต็มรูปแบบ
+### 📚 แหล่งข้อมูลการแก้ไขปัญหาฉบับเต็ม
 
 - **คู่มือปัญหาทั่วไป:** [วิธีแก้ไขโดยละเอียด](docs/chapter-07-troubleshooting/common-issues.md)
-- **ปัญหาเจาะจง AI:** [แก้ไขปัญหา AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **คู่มือดีบั๊ก:** [ดีบั๊กทีละขั้นตอน](docs/chapter-07-troubleshooting/debugging.md)
+- **ปัญหาเฉพาะด้าน AI:** [การแก้ไขปัญหา AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **คู่มือการดีบัก:** [การดีบักทีละขั้นตอน](docs/chapter-07-troubleshooting/debugging.md)
 - **ขอความช่วยเหลือ:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
 ## 🎓 การเรียนจบหลักสูตรและการรับรอง
 
-### การติดตามความก้าวหน้า
-ติดตามความก้าวหน้าการเรียนรู้ตามแต่ละบทได้ดังนี้:
+### ติดตามความคืบหน้า
+ติดตามความคืบหน้าในการเรียนรู้ของคุณในแต่ละบท:
 
 - [ ] **บทที่ 1**: พื้นฐานและเริ่มต้นอย่างรวดเร็ว ✅
-- [ ] **บทที่ 2**: การพัฒนา AI-First ✅  
+- [ ] **บทที่ 2**: การพัฒนาโดยให้ AI เป็นหลัก ✅  
 - [ ] **บทที่ 3**: การกำหนดค่าและการรับรองความถูกต้อง ✅
-- [ ] **บทที่ 4**: โครงสร้างพื้นฐานเป็นโค้ดและการ deploy ✅
-- [ ] **บทที่ 5**: โซลูชัน AI หลายเอเจนต์ ✅
-- [ ] **บทที่ 6**: การตรวจสอบและวางแผนก่อน deploy ✅
-- [ ] **บทที่ 7**: การแก้ไขปัญหาและดีบั๊ก ✅
-- [ ] **บทที่ 8**: รูปแบบการผลิตและองค์กร ✅
+- [ ] **บทที่ 4**: โครงสร้างพื้นฐานเป็นโค้ดและการปรับใช้ ✅
+- [ ] **บทที่ 5**: โซลูชัน AI แบบหลายเอเจนต์ ✅
+- [ ] **บทที่ 6**: การตรวจสอบความถูกต้องและการวางแผนก่อนปรับใช้ ✅
+- [ ] **บทที่ 7**: การแก้ไขปัญหาและการดีบัก ✅
+- [ ] **บทที่ 8**: รูปแบบการใช้งานจริงและระดับองค์กร ✅
 
-### การตรวจสอบการเรียนรู้
-หลังจากจบบทเรียนแต่ละบท ตรวจสอบความรู้ของคุณโดย:
-1. **แบบฝึกปฏิบัติ**: ทำการ deploy มือในบท
-2. **ตรวจสอบความรู้**: ทบทวนส่วนคำถามที่พบบ่อยของบท
-3. **อภิปรายในชุมชน**: แชร์ประสบการณ์ใน Azure Discord
-4. **บทต่อไป**: ไปยังบทถัดไปที่มีความซับซ้อนมากขึ้น
+### ตรวจสอบการเรียนรู้
+หลังจากเรียนจบแต่ละบทแล้ว ให้ตรวจสอบความรู้ของคุณโดย:
+1. **แบบฝึกหัดภาคปฏิบัติ**: ปรับใช้ด้วยการลงมือปฏิบัติตามบทให้เสร็จ
+2. **ทดสอบความรู้**: ทบทวนส่วนคำถามที่พบบ่อยของบทนั้น
+3. **พูดคุยกับชุมชน**: แบ่งปันประสบการณ์ของคุณใน Azure Discord
+4. **บทถัดไป**: ไปยังระดับความซับซ้อนถัดไป
 
-### ประโยชน์จากการเรียนจบหลักสูตร
-หลังจากเรียนจบครบทุกบท คุณจะได้รับ:
-- **ประสบการณ์ผลิตจริง**: Deploy แอป AI จริงบน Azure
-- **ทักษะมืออาชีพ**: ความสามารถการ deploy สำหรับองค์กร  
-- **การยอมรับในชุมชน**: สมาชิกที่มีส่วนร่วมในชุมชนนักพัฒนา Azure
-- **ความก้าวหน้าในอาชีพ**: ความเชี่ยวชาญ AZD และ AI ที่ต้องการ
+### ประโยชน์เมื่อเรียนจบหลักสูตร
+เมื่อเรียนจบทุกบท คุณจะมี:
+- **ประสบการณ์ใช้งานจริง**: ปรับใช้แอปพลิเคชัน AI จริงบน Azure
+- **ทักษะระดับมืออาชีพ**: ความสามารถในการปรับใช้ที่พร้อมสำหรับองค์กร  
+- **การยอมรับจากชุมชน**: เป็นสมาชิกที่มีส่วนร่วมในชุมชนนักพัฒนา Azure
+- **ความก้าวหน้าในอาชีพ**: ความเชี่ยวชาญด้าน AZD และการปรับใช้ AI ซึ่งเป็นที่ต้องการ
 
 ---
 
 ## 🤝 ชุมชนและการสนับสนุน
 
-### ขอความช่วยเหลือและสนับสนุน
-- **ปัญหาทางเทคนิค**: [รายงานบั๊กและขอฟีเจอร์](https://github.com/microsoft/azd-for-beginners/issues)
-- **คำถามด้านการเรียนรู้**: [ชุมชน Microsoft Azure Discord](https://discord.gg/microsoft-azure) และ [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **ความช่วยเหลือเฉพาะ AI**: เข้าร่วม [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **เอกสาร**: [เอกสาร Azure Developer CLI อย่างเป็นทางการ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### ขอความช่วยเหลือและการสนับสนุน
+- **ปัญหาทางเทคนิค**: [รายงานข้อบกพร่องและขอฟีเจอร์](https://github.com/microsoft/azd-for-beginners/issues)
+- **คำถามเกี่ยวกับการเรียนรู้**: [ชุมชน Microsoft Azure Discord](https://discord.gg/microsoft-azure) และ [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **ความช่วยเหลือเฉพาะด้าน AI**: เข้าร่วม [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **เอกสารประกอบ**: [เอกสาร Azure Developer CLI อย่างเป็นทางการ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### ข้อมูลเชิงลึกจาก Microsoft Foundry Discord
+### ข้อมูลเชิงลึกจากชุมชน Microsoft Foundry Discord
 
-**ผลโหวตรายล่าสุดจากช่อง #Azure:**
-- **45%** ของนักพัฒนาต้องการใช้ AZD สำหรับงาน AI
-- **ความท้าทายสูงสุด**: การ deploy หลายบริการ, การจัดการข้อมูลรับรอง, ความพร้อมผลิต  
-- **คำขอมากที่สุด**: เทมเพลต AI เจาะจง, คู่มือแก้ไขปัญหา, แนวปฏิบัติที่ดีที่สุด
+**หัวข้อที่ชุมชนพูดคุยกัน:**
+- การปรับใช้หลายบริการ การจัดการข้อมูลรับรอง และความพร้อมสำหรับใช้งานจริง
+- เทมเพลตเฉพาะด้าน AI คู่มือแก้ไขปัญหา และแนวทางปฏิบัติที่ดีที่สุด
 
 **เข้าร่วมชุมชนของเราเพื่อ:**
-- แชร์ประสบการณ์ AZD + AI และรับความช่วยเหลือ
-- เข้าถึงตัวอย่าง AI เทมเพลตรุ่นทดลองล่วงหน้า
-- ร่วมพัฒนาแนวปฏิบัติที่ดีที่สุดสำหรับการ deploy AI
-- มีอิทธิพลต่อการพัฒนา AI + AZD ในอนาคต
+- แบ่งปันประสบการณ์การใช้ AZD + AI และรับความช่วยเหลือ
+- เข้าถึงตัวอย่างเทมเพลต AI ใหม่ก่อนใคร
+- ร่วมสร้างแนวทางปฏิบัติที่ดีที่สุดในการปรับใช้ AI
+- มีส่วนกำหนดทิศทางการพัฒนาฟีเจอร์ AI + AZD ในอนาคต
 
-### การมีส่วนร่วมกับหลักสูตร
+### ร่วมให้ข้อมูลแก่หลักสูตร
 เรายินดีรับการมีส่วนร่วม! โปรดอ่าน [คู่มือการมีส่วนร่วม](CONTRIBUTING.md) เพื่อดูรายละเอียดเกี่ยวกับ:
-- **ปรับปรุงเนื้อหา**: พัฒนาบทเรียนและตัวอย่างที่มีอยู่
-- **ตัวอย่างใหม่**: เพิ่มสถานการณ์และเทมเพลตจากโลกจริง  
-- **การแปลภาษา**: ช่วยรักษาการสนับสนุนหลายภาษา
-- **รายงานบั๊ก**: ปรับปรุงความถูกต้องและความชัดเจน
-- **มาตรฐานชุมชน**: ปฏิบัติตามแนวทางชุมชนที่ครอบคลุม
+- **ปรับปรุงเนื้อหา**: ปรับปรุงบทและตัวอย่างที่มีอยู่
+- **ตัวอย่างใหม่**: เพิ่มสถานการณ์และเทมเพลตจากการใช้งานจริง  
+- **การแปล**: ช่วยดูแลการรองรับหลายภาษา
+- **รายงานข้อบกพร่อง**: ปรับปรุงความถูกต้องและความชัดเจน
+- **มาตรฐานชุมชน**: ปฏิบัติตามแนวทางชุมชนที่เปิดกว้างสำหรับทุกคน
 
 ---
 
 ## 📄 ข้อมูลหลักสูตร
 
-### ใบอนุญาต
-โครงการนี้ใช้ใบอนุญาต MIT License - ดูไฟล์ [LICENSE](../../LICENSE) สำหรับรายละเอียด
+### สัญญาอนุญาต
+โปรเจกต์นี้เผยแพร่ภายใต้สัญญาอนุญาต MIT ดูรายละเอียดได้ในไฟล์ [LICENSE](../../LICENSE) ไฟล์
 
-### แหล่งการเรียนรู้ที่เกี่ยวข้องของ Microsoft
+### แหล่งเรียนรู้ของ Microsoft ที่เกี่ยวข้อง
 
-ทีมงานของเราผลิตหลักสูตรการเรียนรู้อื่น ๆ ที่ครอบคลุม:
+ทีมของเราจัดทำหลักสูตรการเรียนรู้อื่น ๆ ที่ครอบคลุมด้วย:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1014,7 +1012,7 @@ azd env get-values
 [![LangChain สำหรับผู้เริ่มต้น](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
+### Azure / Edge / MCP / เอเจนต์
 [![AZD สำหรับผู้เริ่มต้น](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI สำหรับผู้เริ่มต้น](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP สำหรับผู้เริ่มต้น](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
@@ -1022,7 +1020,7 @@ azd env get-values
 
 ---
  
-### ชุด Generative AI
+### ชุดหลักสูตร Generative AI
 [![Generative AI สำหรับผู้เริ่มต้น](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
@@ -1032,19 +1030,19 @@ azd env get-values
  
 ### การเรียนรู้พื้นฐาน
 [![ML สำหรับผู้เริ่มต้น](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science สำหรับผู้เริ่มต้น](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![วิทยาการข้อมูลสำหรับผู้เริ่มต้น](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI สำหรับผู้เริ่มต้น](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersecurity สำหรับผู้เริ่มต้น](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev สำหรับผู้เริ่มต้น](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![ความปลอดภัยทางไซเบอร์สำหรับผู้เริ่มต้น](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![การพัฒนาเว็บสำหรับผู้เริ่มต้น](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT สำหรับผู้เริ่มต้น](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR Development สำหรับผู้เริ่มต้น](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![การพัฒนา XR สำหรับผู้เริ่มต้น](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### ชุด Copilot
-[![Copilot สำหรับการเขียนโปรแกรมคู่ AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### ชุดหลักสูตร Copilot
+[![Copilot สำหรับการเขียนโปรแกรมร่วมกับ AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot สำหรับ C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![การผจญภัยกับ Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
@@ -1054,8 +1052,8 @@ azd env get-values
 **🚀 พร้อมเริ่มเรียนหรือยัง?**
 
 **ผู้เริ่มต้น**: เริ่มที่ [บทที่ 1: พื้นฐานและเริ่มต้นอย่างรวดเร็ว](#-chapter-1-foundation--quick-start)  
-**นักพัฒนา AI**: ข้ามไปที่ [บทที่ 2: การพัฒนา AI-First](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**นักพัฒนามากประสบการณ์**: เริ่มที่ [บทที่ 3: การกำหนดค่าและการรับรองความถูกต้อง](#️-chapter-3-configuration--authentication)
+**นักพัฒนา AI**: ข้ามไปที่ [บทที่ 2: การพัฒนาโดยให้ AI เป็นหลัก](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**นักพัฒนาที่มีประสบการณ์**: เริ่มต้นที่ [บทที่ 3: การกำหนดค่าและการรับรองความถูกต้อง](#️-chapter-3-configuration--authentication)
 
 **ขั้นตอนถัดไป**: [เริ่มบทที่ 1 - พื้นฐาน AZD](docs/chapter-01-foundation/azd-basics.md) →
 

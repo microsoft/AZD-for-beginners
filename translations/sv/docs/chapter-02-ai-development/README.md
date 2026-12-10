@@ -1,22 +1,24 @@
-# Kapitel 2: AI-Först Utveckling
+# Kapitel 2: AI-först utveckling
 
-**📚 Kurs**: [AZD För Nybörjare](../../README.md) | **⏱️ Varaktighet**: 4-5 timmar inklusive workshop | **⭐ Svårighetsgrad**: Medelnivå
+**📚 Kurs**: [AZD för nybörjare](../../README.md) | **⏱️ Varaktighet**: 4–5 timmar inklusive workshoppen | **⭐ Komplexitet**: Medel
 
 ---
 
 ## Översikt
 
-Detta kapitel fokuserar på att distribuera AI-drivna applikationer med Azure Developer CLI och Microsoft Foundry-tjänster. Från enkla AI-chattappar till intelligenta agenter med verktyg.
+Det här kapitlet fokuserar på att distribuera AI-drivna program med Azure Developer CLI och Microsoft Foundry-tjänster. Från enkla AI-chattappar till intelligenta agenter med verktyg.
 
-> **Versionsgranskning (2026-11-04):** AI CLI-vägledning kontrollerades mot publicerad `azd` `1.37.2`, `azure.ai.agents` `1.0.0-beta.23`, och `azure.ai.evaluations` `1.0.0-beta.2` dokumentation/källa. Använd `azd >= 1.37.0` för den kombinerade arbetsflödet. Utvärderingar använder nu det separata `azd ai eval` namnområdet; se [versionsändringar och migrationsvägledning](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). Detta är inte en live-distributionsvalidering.
+> **Foundry GA-uppdatering (2026-11-09):** `microsoft.foundry`-paketet 1.0 är [allmänt tillgängligt](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Använd `azd >= 1.37.0`; utvärderingar kräver fortfarande en separat installation. [Genomgången av värdbaserade agenter](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) omfattar lokal testning med Agent Inspector och fjärrdistribution av kod. Detta är en dokumentationsgranskning, inte en validering av en aktiv distribution; valfria förhandsversionsfunktioner behåller sin egen status.
 
 ## Lärandemål
 
-Genom att slutföra detta kapitel kommer du att:
-- Distribuera AI-applikationer med färdiga AZD-mallar
-- Förstå Microsoft Foundry-integration med AZD
+När du har slutfört det här kapitlet kan du:
+- Distribuera AI-program med AZD-mallar som redan är färdiga
+- Förstå integreringen mellan Microsoft Foundry och AZD
+- Installera GA-paketet och testa en värdbaserad agent lokalt innan du distribuerar dess källkod till Foundry
+- Granska `azure.yaml`, utvärderingstillgångar och rensning av nya respektive återanvända projekt
 - Konfigurera och anpassa AI-agenter med verktyg
-- Distribuera RAG (Retrieval-Augmented Generation) applikationer
+- Distribuera RAG-program (Retrieval-Augmented Generation)
 
 ---
 
@@ -24,16 +26,18 @@ Genom att slutföra detta kapitel kommer du att:
 
 | # | Lektion | Beskrivning | Tid |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integration](microsoft-foundry-integration.md) | Koppla AZD med Foundry-tjänster | 30 min |
-| 2 | [AI Agents Guide](agents.md) | Distribuera intelligenta agenter med verktyg | 45 min |
-| 3 | [AI Model Deployment](ai-model-deployment.md) | Distribuera och konfigurera AI-modeller | 30 min |
-| 4 | [AI Workshop Lab](ai-workshop-lab.md) | Praktiskt: Utforska en mall och planera din omvandling | 2-3 timmar |
+| 1 | [Microsoft Foundry-integrering](microsoft-foundry-integration.md) | GA-paket, arbetsflöde från lokal dator till moln för värdbaserade agenter samt utvärderingar | 60 min |
+| 2 | [Guide till AI-agenter](agents.md) | Distribuera intelligenta agenter med verktyg | 45 min |
+| 3 | [Distribution av AI-modeller](ai-model-deployment.md) | Distribuera och konfigurera AI-modeller | 30 min |
+| 4 | [Praktisk AI-workshop](ai-workshop-lab.md) | Praktiskt arbete: Utforska en mall och planera din konvertering | 2–3 timmar |
 
 ---
 
-## 🚀 Kom igång snabbt
+## 🚀 Snabbstart
 
-Välj ett alternativ i en ny tom katalog. Det avslutande `.` initierar den aktuella katalogen; annars kan AZD skapa en undermapp utan att ändra din shells arbetskatalog.
+Välj ett alternativ i en ny, tom katalog. Det avslutande `.` initierar den aktuella katalogen; annars kan AZD skapa en underkatalog utan att ändra skalets arbetskatalog.
+
+För **GA-arbetsflödet för distribution av värdbaserad agentkod** börjar du med [den guidade genomgången](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Den kräver AZD 1.37.0+, en aktuell version av uv, Python 3.13+, Foundry-behörigheter och modellkvot. De fullständiga programmallarna nedan är alternativ, inte förutsättningar för den genomgången.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -63,15 +67,15 @@ azd up
 
 ## 💰 Kostnadsmedvetenhet
 
-Detta är illustrativa intervall, inte offerter eller tak; modelltrafik, Search/compute SKUs, region och valfria funktioner kan överskrida dem. Granska din valda exempels aktuella prisrekommendation innan provisioning.
+Det här är ungefärliga intervall, inte offerter eller kostnadstak; modelltrafik, SKU:er för Search och beräkning, region samt valfria funktioner kan medföra högre kostnader. Läs aktuell prisinformation för det valda exemplet innan du etablerar resurser.
 
-| Miljö | Uppskattad månads kostnad |
+| Miljö | Beräknad månadskostnad |
 |-------------|----------------------|
 | Utveckling | $80-150 |
-| Utrullning | $150-300 |
+| Testmiljö | $150-300 |
 | Produktion | $300-3,500+ |
 
-**Tips:** Kör `azd down` efter testning för att undvika avgifter.
+**Rensning:** Granska `azd down` innan du bekräftar: för ett nyskapat Foundry-projekt tar det bort resursgruppen och allt i den. För ett återanvänt Foundry-projekt lämnas projektet och agentresurserna kvar; följ [vägledningen för rensning i genomgången](microsoft-foundry-integration.md#7-clean-up-deliberately) för att ta bort oönskade resurser separat.
 
 ---
 
@@ -79,7 +83,7 @@ Detta är illustrativa intervall, inte offerter eller tak; modelltrafik, Search/
 
 | Riktning | Kapitel |
 |-----------|---------|
-| **Föregående** | [Kapitel 1: Grundläggande](../chapter-01-foundation/README.md) |
+| **Föregående** | [Kapitel 1: Grunderna](../chapter-01-foundation/README.md) |
 | **Nästa** | [Kapitel 3: Konfiguration](../chapter-03-configuration/README.md) |
 | **Hoppa till** | [Kapitel 8: Produktionsmönster](../chapter-08-production/README.md) |
 
@@ -87,8 +91,8 @@ Detta är illustrativa intervall, inte offerter eller tak; modelltrafik, Search/
 
 ## 📖 Relaterade resurser
 
-- [AI Felsökning](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Produktionspraxis för AI](../chapter-08-production/production-ai-practices.md)
+- [Felsökning av AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [AI-metoder för produktion](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
