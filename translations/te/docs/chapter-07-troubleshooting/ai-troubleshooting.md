@@ -1,28 +1,30 @@
-# AI-స్పెసిఫిక్ సమస్యల పరిష్కరణ మార్గదర్శి
+# AI-నిర్దిష్ట సమస్యల పరిష్కార మార్గదర్శిని
 
 **అధ్యాయ నావిగేషన్:**
-- **📚 Course Home**: [AZD ప్రారంభికులకు](../../README.md)
-- **📖 Current Chapter**: Chapter 7 - సమస్యలు పరిష్కరణ & డీబగ్గింగ్
-- **⬅️ Previous**: [డీబగ్గింగ్ గైడ్](debugging.md)
-- **➡️ Next Chapter**: [అధ్యాయం 8: ఉత్పత్తి & ఎంటర్ప్రైజ్ నమూనాలు](../chapter-08-production/production-ai-practices.md)
-- **🤖 Related**: [అధ్యాయం 2: AI-ఫస్ట్ డెవలప్‌మెంట్](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 కోర్సు హోమ్**: [ప్రారంభకుల కోసం AZD](../../README.md)
+- **📖 ప్రస్తుత అధ్యాయం**: అధ్యాయం 7 - సమస్యల పరిష్కారం మరియు డీబగ్గింగ్
+- **⬅️ మునుపటి**: [డీబగ్గింగ్ మార్గదర్శిని](debugging.md)
+- **➡️ తదుపరి అధ్యాయం**: [అధ్యాయం 8: ఉత్పత్తి మరియు ఎంటర్‌ప్రైజ్ నమూనాలు](../chapter-08-production/production-ai-practices.md)
+- **🤖 సంబంధిత**: [అధ్యాయం 2: AI-ప్రథమ అభివృద్ధి](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-ఈ సమగ్ర సమస్యల పరిష్కరణ గైడ్ AZD తో AI పరిష్కారాలను despleoy చేసినప్పుడు ఎదురయ్యే సాధారణ సమస్యలను మరియు Azure AI సేవలకు ప్రత్యేకంగా పరిష్కారాలు మరియు డీబగ్గింగ్ సాంకేతికాలను అందిస్తుంది.
+ఈ సమగ్ర సమస్యల పరిష్కార మార్గదర్శిని, AZDతో AI పరిష్కారాలను అమలు చేసేటప్పుడు ఎదురయ్యే సాధారణ సమస్యలకు పరిష్కారాలను మరియు Azure AI సేవలకు ప్రత్యేకమైన డీబగ్గింగ్ పద్ధతులను అందిస్తుంది.
+
+> **పరిధి:** కమాండ్లలో ఉదాహరణ వనరు పేర్లు ఉపయోగించబడ్డాయి; వాటిని మీ పేర్లతో మార్చి, సరైన సబ్‌స్క్రిప్షన్‌ను ఎంచుకోండి. Bicep బ్లాక్‌లు ఇప్పటికే ఉన్న టెంప్లేట్‌లో విలీనం చేయాల్సిన భాగాలు, స్వతంత్ర డిప్లాయ్‌మెంట్‌లు కావు. Python స్నిప్పెట్‌లకు పేర్కొన్న SDKలు మరియు అప్లికేషన్ కాన్ఫిగరేషన్ అవసరం. ఈ సమీక్ష కోసం Azureలో ప్రత్యక్ష డిప్లాయ్‌మెంట్ ఏదీ నిర్వహించలేదు.
 
 ## విషయ సూచిక
 
-- [Microsoft Foundry Models Service Issues](#azure-openai-service-issues)
-- [Azure AI Search Problems](#azure-ai-search-problems)
-- [Container Apps Deployment Issues](#container-apps-deployment-issues)
-- [Authentication and Permission Errors](#authentication-and-permission-errors)
-- [Model Deployment Failures](#model-deployment-failures)
-- [Performance and Scaling Issues](#performance-and-scaling-issues)
-- [Cost and Quota Management](#cost-and-quota-management)
-- [Debugging Tools and Techniques](#debugging-tools-and-techniques)
+- [Microsoft Foundry Models సేవ సమస్యలు](#microsoft-foundry-models-service-issues)
+- [Azure AI Search సమస్యలు](#azure-ai-search-problems)
+- [Container Apps డిప్లాయ్‌మెంట్ సమస్యలు](#container-apps-deployment-issues)
+- [ప్రామాణీకరణ మరియు అనుమతి లోపాలు](#authentication-and-permission-errors)
+- [మోడల్ డిప్లాయ్‌మెంట్ వైఫల్యాలు](#model-deployment-failures)
+- [పనితీరు మరియు స్కేలింగ్ సమస్యలు](#performance-and-scaling-issues)
+- [ఖర్చు మరియు కోటా నిర్వహణ](#cost-and-quota-management)
+- [డీబగ్గింగ్ సాధనాలు మరియు పద్ధతులు](#debugging-tools-and-techniques)
 
-## Microsoft Foundry Models Service Issues
+## Microsoft Foundry Models సేవ సమస్యలు
 
-### Issue: OpenAI Service Unavailable in Region
+### సమస్య: ఈ ప్రాంతంలో OpenAI సేవ అందుబాటులో లేదు
 
 **లక్షణాలు:**
 ```
@@ -30,35 +32,30 @@ Error: The requested resource type is not available in the location 'westus'
 ```
 
 **కారణాలు:**
-- ఎంపిక చేసిన ప్రాంతంలో Microsoft Foundry మోడల్స్ అందుబాటులో లేవు
-- ప్రాధాన్య ప్రాంతాల్లో కోటా ముగిసినది
+- ఎంచుకున్న ప్రాంతంలో Microsoft Foundry Models అందుబాటులో లేదు
+- ప్రాధాన్య ప్రాంతాల్లో కోటా పూర్తిగా వినియోగించబడింది
 - ప్రాంతీయ సామర్థ్య పరిమితులు
 
 **పరిష్కారాలు:**
 
-1. **ప్రాంతం అందుబాటును తనిఖీ చేయండి:**
+1. **ప్రాంత లభ్యతను తనిఖీ చేయండి:**
 ```bash
-# OpenAI కోసం అందుబాటులో ఉన్న ప్రాంతాలను జాబితా చేయండి
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **AZD కాన్ఫిగరేషన్‌ను 업데이트 చేయండి:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **AZD కాన్ఫిగరేషన్‌ను నవీకరించండి:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
-3. **వికల్ప ప్రాంతాలను ఉపయోగించండి:**
+3. **ప్రత్యామ్నాయ ప్రాంతాలను ఉపయోగించండి:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -68,7 +65,7 @@ parameters:
 param openAiLocation string = 'eastus2'
 ```
 
-### Issue: Model Deployment Quota Exceeded
+### సమస్య: మోడల్ డిప్లాయ్‌మెంట్ కోటా మించిపోయింది
 
 **లక్షణాలు:**
 ```
@@ -79,41 +76,35 @@ Error: Deployment failed due to insufficient quota
 
 1. **ప్రస్తుత కోటాను తనిఖీ చేయండి:**
 ```bash
-# క్వోటా వినియోగాన్ని తనిఖీ చేయండి
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **కోటా పెంపుని అభ్యర్థించండి:**
-```bash
-# క్వోటా పెంపు అభ్యర్థనను సమర్పించండి
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **కోటా పెంపును అభ్యర్థించండి:**
+ప్రభావిత సబ్‌స్క్రిప్షన్, ప్రాంతం, మోడల్ మరియు డిప్లాయ్‌మెంట్ రకం కోసం Foundry పోర్టల్‌లోని కోటా నిర్వహణ విధానాన్ని ఉపయోగించండి. చూడండి [అధికారిక కోటా మార్గదర్శకం](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). VM కోటా అభ్యర్థన మోడల్ కోటాను పెంచదు.
 
 3. **మోడల్ సామర్థ్యాన్ని ఆప్టిమైజ్ చేయండి:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
 
-### Issue: Invalid API Version
+### సమస్య: చెల్లని API వెర్షన్
 
 **లక్షణాలు:**
 ```
@@ -122,23 +113,18 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 **పరిష్కారాలు:**
 
-1. **మద్దతు ఇవ్వబడిన API వెర్షన్‌ను ఉపయోగించండి:**
+1. **మద్దతు ఉన్న API వెర్షన్‌ను ఉపయోగించండి:**
 ```python
-# తాజాగా మద్దతు పొందిన సంచికను ఉపయోగించండి
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
 2. **API వెర్షన్ అనుకూలతను తనిఖీ చేయండి:**
-```bash
-# మద్దతు ఉన్న API వెర్షన్లను జాబితా చేయండి
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+చూడండి [Azure OpenAI API జీవితచక్ర సూచన](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)చేయవు **కాదు** ఇన్‌ఫరెన్స్ డేటా-ప్లేన్ API వెర్షన్‌లను జాబితా చేయడం. కొత్త v1 క్లయింట్లు ఉపయోగించేవి/తేదీతో కూడిన `/openai/v1/` లేకుండా `api-version`; ఈ రెండు క్లయింట్ కాన్ఫిగరేషన్‌లను కలిపి ఉపయోగించవద్దు.
 
-## Azure AI Search Problems
+## Azure AI Search సమస్యలు
 
-### Issue: Search Service Pricing Tier Insufficient
+### సమస్య: Search సేవ ధర శ్రేణి సరిపోదు
 
 **లక్షణాలు:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **పరిష్కారాలు:**
 
-1. **ధర స్థాయిని అప్ గ్రేడ్ చేయండి:**
+1. **మద్దతు ఉన్న ధర శ్రేణిని ఉపయోగించండి:**
+
+సెమాంటిక్ ర్యాంకర్‌కు Basic లేదా అంతకంటే ఎక్కువ స్థాయి అవసరం. Free నుంచి/Basicకు లేదా వేరే శ్రేణికి మారడానికి కొత్త search సేవను సృష్టించి, ఇండెక్స్‌లను మళ్లీ నిర్మించాల్సి రావచ్చు; SKUని సవరించడం ద్వారా అదే సేవలో అప్‌గ్రేడ్ అవుతుందని హామీ లేదు.
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **సెమాంటిక్ శోధనని (వికాస సమయంలో) అడ్డుకోండి:**
+2. **సెమాంటిక్ సెర్చ్‌ను నిలిపివేయండి (అభివృద్ధి):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### Issue: Index Creation Failures
+### సమస్య: ఇండెక్స్ సృష్టి విఫలమవుతోంది
 
 **లక్షణాలు:**
 ```
@@ -188,22 +177,23 @@ Error: Cannot create index, insufficient permissions
 
 **పరిష్కారాలు:**
 
-1. **శోధన సేవ కీస్‌ను నిర్ధారించండి:**
+1. **Search సేవ కీలు ధృవీకరించండి:**
 ```bash
-# శోధన సేవ నిర్వాహక కీ పొందండి
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
 ```
 
-2. **ఇండెక్స్ స్కీమాను చెక్ చేయండి:**
+2. **ఇండెక్స్ స్కీమాను తనిఖీ చేయండి:**
 ```python
-# ఇన్డెక్స్ స్కీమాను ధృవీకరించండి
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -212,23 +202,24 @@ def validate_index_schema(index_definition):
             raise ValueError(f"Missing required field: {required}")
 ```
 
-3. **Managed Identityని ఉపయోగించండి:**
+3. **మేనేజ్‌డ్ ఐడెంటిటీని ఉపయోగించండి:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
 
-## Container Apps Deployment Issues
+## Container Apps డిప్లాయ్‌మెంట్ సమస్యలు
 
-### Issue: Container Build Failures
+### సమస్య: కంటైనర్ బిల్డ్ విఫలమవుతోంది
 
 **లక్షణాలు:**
 ```
@@ -237,7 +228,7 @@ Error: Failed to build container image
 
 **పరిష్కారాలు:**
 
-1. **Dockerfile సింటాక్స్‌ను తనిఖీ చేయండి:**
+1. **Dockerfile సింటాక్స్ తనిఖీ చేయండి:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **డిపెండెన్సీలను నిర్ధారించుకోండి:**
+2. **డిపెండెన్సీలను ధృవీకరించండి:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
-3. **ఆరోగ్య తనిఖీ కలపండి:**
+3. **హెల్త్ చెక్ జోడించండి:**
 ```python
-# main.py - హెల్త్ చెక్ ఎండ్‌పాయింట్ జోడించండి
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### Issue: Container App Startup Failures
+### సమస్య: Container App ప్రారంభం కావడం లేదు
 
 **లక్షణాలు:**
 ```
@@ -292,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **పరిష్కారాలు:**
 
-1. **స్టార్ట్‌అప్ టైమ్‌అవుట్ పెంచండి:**
+1. **ప్రారంభ సమయ పరిమితిని పెంచండి:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -327,9 +319,12 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 2. **మోడల్ లోడింగ్‌ను ఆప్టిమైజ్ చేయండి:**
 ```python
-# స్టార్ట్‌అప్ సమయాన్ని తగ్గించడానికి మోడళ్లను ఆలస్యంగా లోడ్ చేయండి
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,23 +336,23 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # ఇక్కడ AI క్లయింట్‌ను ప్రారంభించండి
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # ప్రారంభం
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # ఆపివేత
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
 
-## Authentication and Permission Errors
+## ప్రామాణీకరణ మరియు అనుమతి లోపాలు
 
-### Issue: Managed Identity Permission Denied
+### సమస్య: మేనేజ్‌డ్ ఐడెంటిటీకి అనుమతి నిరాకరించబడింది
 
 **లక్షణాలు:**
 ```
@@ -366,15 +361,15 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **పరిష్కారాలు:**
 
-1. **రోల్ అసైన్‌మెంట్లను నిర్ధారించండి:**
+1. **పాత్ర కేటాయింపులను ధృవీకరించండి:**
 ```bash
-# ప్రస్తుత పాత్రల కేటాయింపులను తనిఖీ చేయండి
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
 
-2. **అవసరమైన రోల్స్‌ను అసైన్ చేయండి:**
+2. **అవసరమైన పాత్రలను కేటాయించండి:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -391,22 +386,26 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-3. **ప్రామాణీకరణను టెస్ట్ చేయండి:**
+3. **ప్రామాణీకరణను పరీక్షించండి:**
 ```python
-# నిర్వహించబడిన ఐడెంటిటీ ప్రామాణీకరణను పరీక్షించండి
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### Issue: Key Vault Access Denied
+టోకెన్ పొందగలగడం ప్రామాణీకరణను మాత్రమే నిరూపిస్తుంది; మోడల్‌ను పిలిచే అనుమతిని కాదు. ఉద్దేశించిన ఆపరేషన్‌ను విడిగా పరీక్షించండి. స్థానికంగా, `DefaultAzureCredential` డెవలపర్ ఆధారాలను ఉపయోగించవచ్చు; Azureలో ఉద్దేశించిన మేనేజ్‌డ్ ఐడెంటిటీ ఎంచుకోబడిందో ధృవీకరించండి.
+
+### సమస్య: Key Vault యాక్సెస్ నిరాకరించబడింది
 
 **లక్షణాలు:**
 ```
@@ -415,7 +414,9 @@ Error: The user, group or application does not have secrets get permission
 
 **పరిష్కారాలు:**
 
-1. **Key Vault అనుమతుల‌ను ఇవ్వండి:**
+1. **Key Vault అనుమతులను మంజూరు చేయండి:**
+
+ఈ యాక్సెస్-పాలసీ భాగాన్ని ఉన్న వాల్ట్ కోసం మాత్రమే ఉపయోగించండి `enableRbacAuthorization: false`కోసం. RBAC-ప్రారంభించిన వాల్ట్‌కు ఎంపిక 2ను ఉపయోగించండి; RBAC మోడ్‌లో యాక్సెస్ పాలసీని జోడించడం ద్వారా డేటా-ప్లేన్ యాక్సెస్ లభించదు.
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **అాక్సెస్ పాలసీల బదులుగా RBAC ఉపయోగించండి:**
+2. **యాక్సెస్ పాలసీలకు బదులుగా RBACను ఉపయోగించండి:**
+
+వాల్ట్‌లో తప్పనిసరిగా `enableRbacAuthorization: true`ఉండాలి; అనుమతి నమూనాలను మార్చడానికి ఇప్పటికే ఉన్న యాక్సెస్‌ను ప్రణాళికాబద్ధంగా మైగ్రేట్ చేయాలి.
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -447,9 +450,9 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## Model Deployment Failures
+## మోడల్ డిప్లాయ్‌మెంట్ వైఫల్యాలు
 
-### Issue: Model Version Not Available
+### సమస్య: మోడల్ వెర్షన్ అందుబాటులో లేదు
 
 **లక్షణాలు:**
 ```
@@ -458,81 +461,65 @@ Error: Model version 'gpt-4-32k' is not available
 
 **పరిష్కారాలు:**
 
-1. **అందుబాటులో ఉన్న మోడల్స్‌ని తనిఖీ చేయండి:**
+1. **అందుబాటులో ఉన్న మోడళ్లను తనిఖీ చేయండి:**
 ```bash
-# అందుబాటులో ఉన్న మోడల్స్‌ను జాబితా చేయండి
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **మోడల్ ఫాల్బ్యాక్స్‌ను ఉపయోగించండి:**
+2. **అందుబాటులో ఉన్న మోడల్‌ను స్పష్టంగా ఎంచుకోండి:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
-3. **డిప్లాయ్‌మెంట్‌కు ముందు మోడల్‌ను నిర్ధారించండి:**
-```python
-# డిప్లాయ్‌మెంట్‌కు ముందు మోడల్ ధృవీకరణ
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **డిప్లాయ్‌మెంట్‌కు ముందు మోడల్‌ను ధృవీకరించండి:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
-## Performance and Scaling Issues
+## పనితీరు మరియు స్కేలింగ్ సమస్యలు
 
-### Issue: High Latency Responses
+### సమస్య: ప్రతిస్పందనల్లో అధిక ఆలస్యం
 
 **లక్షణాలు:**
-- స్పందన సమయాలు > 30 seconden
-- టైమ్‌అవుట్ లోపాలు
-- చెడ్డ వినియోగదారు అనుభవం
+- ప్రతిస్పందన సమయాలు > 30 సెకన్లు
+- సమయ పరిమితి లోపాలు
+- వినియోగదారు అనుభవం పేలవంగా ఉండటం
 
 **పరిష్కారాలు:**
 
-1. **రిక్వెస్ట్ టైమ్‌అవుట్‌లను అమలు చేయండి:**
+1. **అభ్యర్థన సమయ పరిమితులను అమలు చేయండి:**
 ```python
-# సరైన టైమ్‌అవుట్‌లను కాన్ఫిగర్ చేయండి
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **ప్రతిస్పందన క్యాచింగ్ జోడించండి:**
+2. **ప్రతిస్పందన కాషింగ్‌ను జోడించండి:**
 ```python
-# స్పందనల కోసం Redis క్యాష్
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### Issue: Memory Out of Errors
+### సమస్య: మెమరీ లోపాలు
 
 **లక్షణాలు:**
 ```
@@ -608,7 +595,7 @@ Error: Container killed due to memory limit exceeded
 
 **పరిష్కారాలు:**
 
-1. **మెమొరీ కేటాయింపుని పెంచండి:**
+1. **మెమరీ కేటాయింపును పెంచండి:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **మెమొరీ వినియోగాన్ని ఆప్టిమైజ్ చేయండి:**
+2. **మెమరీ వినియోగాన్ని ఆప్టిమైజ్ చేయండి:**
 ```python
-# స్మృతి-సమర్థవంతమైన మోడల్ నిర్వహణ
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # ప్రాసెసింగ్ ప్రారంభించే ముందు స్మృతి వినియోగాన్ని తనిఖీ చేయండి
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # గార్బేజ్ కలెక్షన్‌ను బలవంతంగా అమలు చేయండి
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # ప్రాసెసింగ్ తర్వాత శుభ్రపరచండి
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## Cost and Quota Management
+## ఖర్చు మరియు కోటా నిర్వహణ
 
-### Issue: Unexpected High Costs
+### సమస్య: ఊహించని అధిక ఖర్చులు
 
 **లక్షణాలు:**
-- Azure బిల్ అంచనాకు కన్నా ఎక్కువ
-- టోకెన్ వినియోగం అంచనాలను అధిగమించడం
-- బడ్జెట్ అలర్ట్స్ ట్రిగ్గర్ అవడం
+- Azure బిల్లు అంచనాకన్నా ఎక్కువగా ఉంది
+- టోకెన్ వినియోగం అంచనాలను మించుతోంది
+- బడ్జెట్ హెచ్చరికలు వచ్చాయి
 
 **పరిష్కారాలు:**
 
 1. **ఖర్చు నియంత్రణలను అమలు చేయండి:**
 ```python
-# టోకెన్ వినియోగాన్ని పర్యవేక్షించడం
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
-2. **ఖర్చు అలర్ట్స్ ఏర్పాటు చేయండి:**
+ఈ ఇన్-మెమరీ కౌంటర్ ఉదాహరణ కోసం మాత్రమే; ఇది నెలవారీ ఖర్చు నియంత్రణ కాదు: పునఃప్రారంభించినప్పుడు ఇది రీసెట్ అవుతుంది, రెప్లికాల మధ్య పంచుకోబడదు, కాల్ తర్వాత మాత్రమే వినియోగాన్ని తనిఖీ చేస్తుంది. నిజమైన పరిమితికి శాశ్వత లెక్కింపు, అభ్యర్థనలకు ముందు సమకాలీనత-సురక్షిత రిజర్వేషన్‌లు, నెలవారీ రీసెట్ విధానం అవసరం. కంటైనర్ మెమరీ మెట్రిక్‌లలో cgroup పరిమితులను కూడా పరిగణించాలి; `psutil.virtual_memory()` ఇది కంటైనర్ పరిమితిని కొలవడానికి నమ్మదగిన పద్ధతి కాదు; గార్బేజ్ కలెక్షన్ మెమరీ పరిమితిని అమలు చేయదు.
+
+2. **ఖర్చు హెచ్చరికలను ఏర్పాటు చేయండి:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
+మీ టెంప్లేట్‌లో ప్రకటించండి `budgetStartDate` మరియు `budgetEndDate` . బడ్జెట్‌లు నోటిఫికేషన్‌లు పంపుతాయి; అవి వనరులను ఆపవు లేదా కఠినమైన ఖర్చు పరిమితిని విధించవు.
+
 3. **మోడల్ ఎంపికను ఆప్టిమైజ్ చేయండి:**
 ```python
-# ఖర్చును పరిగణనలోకి తీసుకునే మోడల్ ఎంపిక
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -722,55 +717,67 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
         return 'gpt-4.1'
 ```
 
-## Debugging Tools and Techniques
+## డీబగ్గింగ్ సాధనాలు మరియు పద్ధతులు
 
-### AZD Debugging Commands
+### AZD డీబగ్గింగ్ కమాండ్లు
 
 ```bash
-# వివరణాత్మక లాగింగ్‌ను ప్రారంభించండి
+# Enable verbose logging
 azd up --debug
 
-# డిప్లాయ్‌మెంట్ స్థితిని తనిఖీ చేయండి
+# Check deployment status
 azd show
 
-# అప్లికేషన్ లాగ్‌లను చూడండి (మానిటరింగ్ డాష్‌బోర్డు తెరుచుకుంటుంది)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# లైవ్ మెట్రిక్స్‌ను చూడండి
+# View live metrics
 azd monitor --live
 
-# ఎన్విరాన్మెంట్ వేరియబుల్స్‌ను తనిఖీ చేయండి
+# Check environment variables
 azd env get-values
 ```
 
-### AZD AI Extension Commands for Diagnostics
+### నిర్ధారణ కోసం AZD AI ఎక్స్‌టెన్షన్ కమాండ్లు
 
-If you deployed agents using `azd ai agent init`, these additional tools are available:
+మీరు ఏజెంట్‌లను డిప్లాయ్ చేసి ఉంటే `azd ai agent init`, ఈ అదనపు సాధనాలు అందుబాటులో ఉన్నాయి:
 
 ```bash
-# ఏజెంట్స్ ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ అయి ఉందని నిర్ధారించండి
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# మానిఫెస్ట్ నుండి ఏజెంట్ను పునఃప్రారంభించండి లేదా నవీకరించండి
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# AI టూల్స్‌కు ప్రాజెక్ట్ స్థితిని ప్రశ్నించడానికి MCP సర్వర్‌ను ఉపయోగించండి
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# సమీక్ష మరియు ఆడిట్ కోసం ఇన్ఫ్రాస్ట్రక్చర్ ఫైళ్లను రూపొందించండి
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **సూచన:** `azd infra generate` ను ఉపయోగించి IaC ను డిస్క్‌కి రాయండి, తద్వారా ఏ వనరులు provision చేయబడ్డాయో మీరు ఖచ్చితంగా తనిఖీ చేయగలుగుతారు. వనరు కాన్ఫిగరేషన్ సమస్యలను డీబగ్గింగ్ చేస్తున్నప్పుడు ఇది అమూల్యమైనది. పూర్తి వివరాలకు [AZD AI CLI సూచిక](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) చూడండి.
+> **చిట్కా:** ఉపయోగించండి `azd infra generate` IaCని డిస్క్‌లో రాయడానికి; తద్వారా ఏ వనరులు కేటాయించబడ్డాయో ఖచ్చితంగా పరిశీలించవచ్చు. వనరు కాన్ఫిగరేషన్ సమస్యలను డీబగ్ చేసేటప్పుడు ఇది ఎంతో ఉపయోగకరం. పూర్తి వివరాల కోసం చూడండి [AZD AI CLI సూచన](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) .
 
-### Application Debugging
+**GA వర్క్‌ఫ్లో నిర్ధారణ (2026-11-09):** తనిఖీ చేయండి `azd version` కనీసం 1.37.0 ఉందని, అలాగే తనిఖీ చేయండి `azd ext list --installed`. ముందుగా కోర్ CLIని `azd update` లేదా దాని ఇన్‌స్టాలర్‌తో నవీకరించండి; ఆ తర్వాత బండిల్‌ను `azd ext upgrade microsoft.foundry`తో నవీకరించండి. స్థానిక వైఫల్యాల కోసం, ప్రస్తుత uv, ప్రాథమిక నమూనాకు Python 3.13+, దాని సేవ కాన్ఫిగరేషన్‌లో `PYTHONNOUSERSITE: "1"` మరియు ఉపయోగించే Azure ఆధారాలను తనిఖీ చేయండి `DefaultAzureCredential`. `azd ai agent run` అమలులో ఉంచండి; అదే సమయంలో `--local` ను ప్రాజెక్ట్ డైరెక్టరీలోని మరో టెర్మినల్ నుంచి ప్రారంభించండి.
+
+ప్రొవిజనింగ్ విజయవంతమవడం వల్ల డెవలపర్‌కు డేటా-ప్లేన్ యాక్సెస్ ఉందని నిరూపించదు. RBAC హెచ్చరికలను మరియు [హోస్ట్ చేసిన ఏజెంట్ అనుమతుల పట్టికను](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)సమీక్షించండి. సమయ పరిమితి ముగిసిందంటే డిప్లాయ్‌మెంట్ విఫలమైందని నిర్ధారణ కాదు: మళ్లీ ప్రయత్నించే ముందు ప్రయత్నించిన వెర్షన్‌ను, లాగ్‌లను పరిశీలించండి. గతంలో ఏజెంట్ల beta.23 ఈ హెచ్చరికలను మరియు A2A అవుట్‌పుట్‌ను మెరుగుపరిచింది; ఆ చారిత్రక పరిష్కారాల వివరాలు [విడుదల గమనికల్లో](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)ఉన్నాయి; ఆ betaను ఇన్‌స్టాల్ చేయడం తప్పనిసరి కాదు.
+
+అందుబాటులో లేకపోతే `azd ai eval` ను విడిగా ఇన్‌స్టాల్ చేయండి; GA బండిల్‌లో అది ఉండదు. పాత ట్యుటోరియల్‌లోని ఏజెంట్-మూల్యాంకన కమాండ్ కేవలం మైగ్రేషన్ సూచనలనే చూపిస్తే, విడిగా ఉన్న `azure.ai.evaluations` వర్క్‌ఫ్లోను ఉపయోగించండి. Optimization యొక్క `azd ai eval` ఇకపై పాత మూల్యాంకన ఫైళ్లను అంగీకరించదు. చూడండి `--config` మూల్యాంకన మైగ్రేషన్ [మరియు](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) ఆప్టిమైజేషన్ మైగ్రేషన్ [వివరాలను.](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### అప్లికేషన్ డీబగ్గింగ్
 
 1. **నిర్మిత లాగింగ్:**
 ```python
 import logging
 import json
 
-# ఏఐ అప్లికేషన్ల కోసం నిర్మాణాత్మక లాగింగ్‌ను కాన్ఫిగర్ చేయండి
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -791,34 +798,38 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
 
 2. **హెల్త్ చెక్ ఎండ్‌పాయింట్లు:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI కనెక్టివిటీని తనిఖీ చేయండి
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # శోధన సేవను తనిఖీ చేయండి
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
 
-3. **పర్ఫార్మెన్స్ మానిటరింగ్:**
+3. **పనితీరు పర్యవేక్షణ:**
 ```python
 import time
 from functools import wraps
@@ -849,43 +860,43 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## Common Error Codes and Solutions
+## సాధారణ ఎర్రర్ కోడ్‌లు మరియు పరిష్కారాలు
 
-| లోపం కోడ్ | వివరణ | పరిష్కారం |
+| ఎర్రర్ కోడ్ | వివరణ | పరిష్కారం |
 |------------|-------------|----------|
-| 401 | అనధికారిక | API కీస్ మరియు Managed Identity కాన్ఫిగరేషన్‌ను తనిఖీ చేయండి |
-| 403 | నిషేధితం | RBAC రోల్ అసైన్‌మెంట్‌లను నిర్ధారించండి |
-| 429 | రేట్ పరిమితి | ఎక్స్‌పోనెన్షియల్ బ్యాక్‌ఆఫ్త్తో రీట్రై లాజిక్ అమలు చేయండి |
+| 401 | అనధికారిత | API కీలు మరియు మేనేజ్‌డ్ ఐడెంటిటీ కాన్ఫిగరేషన్‌ను తనిఖీ చేయండి |
+| 403 | నిషేధించబడింది | RBAC పాత్ర కేటాయింపులను ధృవీకరించండి |
+| 429 | అభ్యర్థన పరిమితి మించిపోయింది | ఎక్స్‌పోనెన్షియల్ బ్యాక్‌ఆఫ్‌తో రీట్రై లాజిక్‌ను అమలు చేయండి |
 | 500 | అంతర్గత సర్వర్ లోపం | మోడల్ డిప్లాయ్‌మెంట్ స్థితి మరియు లాగ్‌లను తనిఖీ చేయండి |
-| 503 | సేవ అందుబాటులో లేదు | సేవ ఆరోగ్యం మరియు ప్రాంతీయ అందుబాటును నిర్ధారించండి |
+| 503 | సేవ అందుబాటులో లేదు | సేవ ఆరోగ్యం మరియు ప్రాంతీయ లభ్యతను ధృవీకరించండి |
 
-## Next Steps
+## తదుపరి చర్యలు
 
-1. **[AI మోడల్ డిప్లాయ్‌మెంట్ గైడ్](../chapter-02-ai-development/ai-model-deployment.md)**ని డిప్లాయ్‌మెంట్ ఉత్తమ అభ్యాసాల కోసం సమీక్షించండి
-2. **[Production AI Practices](../chapter-08-production/production-ai-practices.md)**ను ఎంటర్ప్రైజ్-రెడీ పరిష్కారాల కోసం పూర్తి చేయండి
-3. **కమ్యూనిటీ మద్దతుకు [Microsoft Foundry Discord](https://aka.ms/foundry/discord)**లో చేరండి
-4. AZD-సంబంధిత సమస్యల కోసం [AZD GitHub repository](https://github.com/Azure/azure-dev)కి ఈష్యూలను సమర్పించండి
+1. **సమీక్షించండి [AI మోడల్ డిప్లాయ్‌మెంట్ మార్గదర్శిని](../chapter-02-ai-development/ai-model-deployment.md)** డిప్లాయ్‌మెంట్ ఉత్తమ పద్ధతుల కోసం
+2. **పూర్తి చేయండి [ఉత్పత్తి AI పద్ధతులు](../chapter-08-production/production-ai-practices.md)** ఎంటర్‌ప్రైజ్‌కు సిద్ధమైన పరిష్కారాల కోసం
+3. **చేరండి [Microsoft Foundry Discordలో](https://aka.ms/foundry/discord)** సమాజ సహాయం కోసం
+4. **సమస్యలను సమర్పించండి** కు [AZD GitHub రిపాజిటరీ](https://github.com/Azure/azure-dev) AZD-సంబంధిత సమస్యల కోసం
 
 ## వనరులు
 
-- [Microsoft Foundry Models Service Troubleshooting](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Apps Troubleshooting](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Search Troubleshooting](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - మీ ఎడిటర్‌లో Azure ట్రబుల్షూటింగ్ స్కిల్స్‌ని ఇన్‌స్టాల్ చేయండి: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI కోటా మరియు థ్రాట్లింగ్ సమస్యల పరిష్కారం](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps సమస్యల పరిష్కారం](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Search సమస్యల పరిష్కారం](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure డయాగ్నోస్టిక్స్ ఏజెంట్ స్కిల్**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - మీ ఎడిటర్‌లో Azure సమస్యల పరిష్కార స్కిల్‌లను ఇన్‌స్టాల్ చేయండి: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
 **అధ్యాయ నావిగేషన్:**
-- **📚 Course Home**: [AZD ప్రారంభికులకు](../../README.md)
-- **📖 Current Chapter**: Chapter 7 - సమస్యలు పరిష్కరణ & డీబగ్గింగ్
-- **⬅️ Previous**: [డీబగ్గింగ్ గైడ్](debugging.md)
-- **➡️ Next Chapter**: [అధ్యాయం 8: ఉత్పత్తి & ఎంటర్ప్రైజ్ నమూనాలు](../chapter-08-production/production-ai-practices.md)
-- **🤖 Related**: [అధ్యాయం 2: AI-ఫస్ట్ డెవలప్‌మెంట్](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 Reference**: [Azure Developer CLI Troubleshooting](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+- **📚 కోర్సు హోమ్**: [ప్రారంభకుల కోసం AZD](../../README.md)
+- **📖 ప్రస్తుత అధ్యాయం**: అధ్యాయం 7 - సమస్యల పరిష్కారం మరియు డీబగ్గింగ్
+- **⬅️ మునుపటి**: [డీబగ్గింగ్ మార్గదర్శిని](debugging.md)
+- **➡️ తదుపరి అధ్యాయం**: [అధ్యాయం 8: ఉత్పత్తి మరియు ఎంటర్‌ప్రైజ్ నమూనాలు](../chapter-08-production/production-ai-practices.md)
+- **🤖 సంబంధిత**: [అధ్యాయం 2: AI-ప్రథమ అభివృద్ధి](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 సూచన**: [Azure Developer CLI సమస్యల పరిష్కారం](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అస్పష్టీకరణ**:
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ద్వారా అనువదించారు. మేము సాధ్యమైనంత ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో తప్పులు లేదా తేలికపాటి లోపాలు ఉండొచ్చు. అసలు పత్రాన్ని దాని స్థానిక భాషలో ఉన్నదే అధికారిక మూలంగా పరిగణించాలి. అత్యవసరమైన లేదా కీలకమైన సమాచారం కోసం, నైపుణ్యంతో చేసిన మానవ అనువాదాన్ని సిఫార్సు చేయబడుతుంది. ఈ అనువాదాన్ని ఉపయోగించడం వల్ల ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుగా అర్థం చేసుకోవడంపై మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

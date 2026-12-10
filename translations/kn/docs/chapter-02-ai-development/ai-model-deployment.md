@@ -1,74 +1,57 @@
-# Azure Developer CLI ಮೂಲಕ AI ಮಾದರಿ ನಿಯೋಜನೆ
+# Azure Developer CLI ಮೂಲಕ AI ಮಾದರಿಗಳ ನಿಯೋಜನೆ
 
-**ಚಾಪ್ಟರ್ ನ್ಯಾವಿಗೇಶನ್:**
-- **📚 ಕೋರ್ಸ್ ಮನೆ**: [AZD For Beginners](../../README.md)
+**ಅಧ್ಯಾಯದ ನ್ಯಾವಿಗೇಶನ್:**
+- **📚 ಕೋರ್ಸ್ ಮುಖಪುಟ**: [ಆರಂಭಿಕರಿಗಾಗಿ AZD](../../README.md)
 - **📖 ಪ್ರಸ್ತುತ ಅಧ್ಯಾಯ**: ಅಧ್ಯಾಯ 2 - AI-ಪ್ರಥಮ ಅಭಿವೃದ್ಧಿ
-- **⬅️ ಹಿಂದಿನ**: [Microsoft Foundry Integration](microsoft-foundry-integration.md)
-- **➡️ ಮುಂದಿನ**: [AI Workshop Lab](ai-workshop-lab.md)
+- **⬅ಹಿಂದಿನದು**: [AI ಏಜೆಂಟ್‌ಗಳು](agents.md)
+- **➡ಮುಂದಿನದು**: [AI ಕಾರ್ಯಾಗಾರ ಪ್ರಯೋಗಾಲಯ](ai-workshop-lab.md)
 - **🚀 ಮುಂದಿನ ಅಧ್ಯಾಯ**: [ಅಧ್ಯಾಯ 3: ಸಂರಚನೆ](../chapter-03-configuration/configuration.md)
 
-ಈ ಮಾರ್ಗಸೂಚಿ ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡಲಿಂದ ಉತ್ಪನ್ನ ನಿಯೋಜನಾಭಿವೃದ್ಧಿ ಮಾದರಿಗಳನ್ನು ಆವರಿಸಿ AZD ಟೆಂಪ್ಲೇಟುಗಳ ಬಳಕೆ ಮೂಲಕ AI ಮಾದರಿಗಳ ನಿಯೋಜನೆಗೆ ಸಂಪೂರ್ಣ ಸೂಚನೆಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.
+ಈ ಮಾರ್ಗದರ್ಶಿಯು ಮಾದರಿ ಆಯ್ಕೆಯಿಂದ ಹಿಡಿದು ಉತ್ಪಾದನಾ ನಿಯೋಜನೆ ಮಾದರಿಗಳವರೆಗೆ, AZD ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಬಳಸಿಕೊಂಡು AI ಮಾದರಿಗಳನ್ನು ನಿಯೋಜಿಸಲು ಸಮಗ್ರ ಸೂಚನೆಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.
 
-> **ಪರಿಶೀಲನೆ ಟಿಪ್ಪಣಿ (2026-07-13):** ಈ ಮಾರ್ಗಸೂಚಿಯ AZD ವರ್ಕ್‌ಫ್ಲೋವನ್ನು `azd` `1.27.1` ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಡೀಫಾಲ್ಟ್ ಸೇವಾ ನಿಯೋಜನೆ ವಿಂಡೋಕ್ಕಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುವ AI ನಿಯೋಜನೆಗಳಿಗೆ, ಪ್ರಸ್ತುತ AZD ಬಿಡುಗಡೆಗಳು `azd deploy --timeout <seconds>` ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತವೆ.
+> **ಬಿಡುಗಡೆ ಪರಿಶೀಲನೆ (2026-11-04):** ಸಂಬಂಧಿತ CLI ಬದಲಾವಣೆಗಳನ್ನು ಇದರೊಂದಿಗೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ `azd` `1.37.2`; ಮಾದರಿಗಳ ಲಭ್ಯತೆ, ಆವೃತ್ತಿಗಳು ಮತ್ತು ಕೋಟಾ ಪ್ರದೇಶ ಹಾಗೂ ಚಂದಾದಾರಿಕೆಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತವೆ. `azd deploy --timeout <seconds>` ಸೇವೆಯ ನಿಯೋಜನಾ ಅವಧಿಯನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ; ಏಜೆಂಟ್ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ ಎಂಬ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ನೋಡಿ [ಪ್ರಸ್ತುತ ಬಿಡುಗಡೆ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು AI ವಲಸೆ ಮಾರ್ಗದರ್ಶನ](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
-## ವಿಷಯಗಳ ಪಟ್ಟಿಯನ್ನು
+## ಪರಿವಿಡಿ
 
-- [ಮಾದರಿ ಆಯ್ಕೆ ಶಾಸ್ತ್ರ](#ಮಾದರಿ-ಆಯ್ಕೆ-ಶಾಸ್ತ್ರ)
-- [AI ಮಾದರಿಗಳಿಗೆ AZD ಸಂರಚನೆ](#ai-ಮಾದರಿಗಳಿಗೆ-azd-ಸಂರಚನೆ)
-- [ನಿಯೋಜನೆ ಮಾದರಿಗಳು](#ನಿಯೋಜನೆ-ಮಾದರಿಗಳು)
-- [ಮಾದರಿ ನಿರ್ವಹಣೆ](#ಮಾದರಿ-ನಿರ್ವಹಣೆ)
-- [ಉತ್ಪಾದನಾ ಪರಿಗಣನೆಗಳು](#ಉತ್ಪಾದನೆ-ಪರಿಗಣನೆಗಳು)
-- [ನಿಗಾವಣೆ ಮತ್ತು ವೀಕ್ಷಣೆ](#ನಿಗಾವಣೆ-ಮತ್ತು-ವೀಕ್ಷಣೆ)
+- [ಮಾದರಿ ಆಯ್ಕೆ ತಂತ್ರ](#model-selection-strategy)
+- [AI ಮಾದರಿಗಳಿಗಾಗಿ AZD ಸಂರಚನೆ](#azd-configuration-for-ai-models)
+- [ನಿಯೋಜನೆ ಮಾದರಿಗಳು](#deployment-patterns)
+- [ಮಾದರಿ ನಿರ್ವಹಣೆ](#model-management)
+- [ಉತ್ಪಾದನಾ ಪರಿಗಣನೆಗಳು](#production-considerations)
+- [ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ವೀಕ್ಷಣೀಯತೆ](#monitoring-and-observability)
 
-## ಮಾದರಿ ಆಯ್ಕೆ ಶಾಸ್ತ್ರ
+## ಮಾದರಿ ಆಯ್ಕೆ ತಂತ್ರ
 
-### Microsoft Foundry ಮಾದರಿಗಳು
+### Microsoft Foundryಯಲ್ಲಿನ Azure OpenAI ಮಾದರಿಗಳು
 
-ನಿಮ್ಮ ಬಳಕೆಯ ಪ್ರಕರಣಕ್ಕೆ ಸರಿಯಾದ ಮಾದರಿಯನ್ನು ಆರಿಸಿ:
+ನಿಮ್ಮ ಬಳಕೆಯ ಸಂದರ್ಭಕ್ಕೆ ಸೂಕ್ತವಾದ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ:
 
-```yaml
-# azure.yaml - Model configuration
-services:
-  ai-service:
-    project: ./infra
-    host: containerapp
-    config:
-      AZURE_OPENAI_MODELS: |
-        [
-          {
-            "name": "gpt-4.1-mini",
-            "version": "2024-07-18",
-            "deployment": "gpt-4.1-mini",
-            "capacity": 10,
-            "format": "OpenAI"
-          },
-          {
-            "name": "text-embedding-3-large",
-            "version": "1",
-            "deployment": "text-embedding-3-large", 
-            "capacity": 30,
-            "format": "OpenAI"
-          }
-        ]
-```
+Bicepನಲ್ಲಿ ಮಾದರಿ ನಿಯೋಜನೆಗಳನ್ನು ಘೋಷಿಸಿ (ಕೆಳಗೆ), ಯಾದೃಚ್ಛಿಕ `services.*.config.AZURE_OPENAI_MODELS` ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅಲ್ಲ. ಇಂತಹ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಮಾದರಿ ಸಂಪನ್ಮೂಲಗಳ ಪಟ್ಟಿಯೆಂದು AZD ಅರ್ಥೈಸುವುದಿಲ್ಲ. ಸೇವೆಯ `project` ಅಪ್ಲಿಕೇಶನ್ ಮೂಲವನ್ನು ಸೂಚಿಸುತ್ತದೆ; ಅದರ `infra/` ಡೈರೆಕ್ಟರಿಯನ್ನು ಅಲ್ಲ.
+
+ಉದಾಹರಣೆಗಳು ಪ್ರಕಟಿತ `gpt-4.1-mini` ಆವೃತ್ತಿ **`2025-04-14`** ಮತ್ತು ಎಂಬೆಡಿಂಗ್ ಆವೃತ್ತಿಯನ್ನು ಬಳಸುತ್ತವೆ **`1`**. ನಿಮ್ಮ ಗುರಿ ಪ್ರದೇಶದಲ್ಲಿ ಮಾದರಿ ಆವೃತ್ತಿ ಮತ್ತು ನಿಯೋಜನೆ SKU ಬೆಂಬಲಿತವಾಗಿವೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ/ಸಂಪನ್ಮೂಲಗಳನ್ನು ಒದಗಿಸುವ ಮೊದಲು ಖಾತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.
 
 ### ಮಾದರಿ ಸಾಮರ್ಥ್ಯ ಯೋಜನೆ
 
-| ಮಾದರಿ ಪ್ರಕಾರ | ಬಳಕೆಯ ಪ್ರಕರಣ | ಶಿಫಾರಸು ಮಾಡಿದ ಸಾಮರ್ಥ್ಯ | ವೆಚ್ಚ ಪರಿಗಣನೆಗಳು |
+| ಮಾದರಿ ಪ್ರಕಾರ | ಬಳಕೆಯ ಸಂದರ್ಭ | ಉದಾಹರಣೆಯ ಟೋಕನ್ ಬೇಡಿಕೆ | ವೆಚ್ಚದ ಪರಿಗಣನೆಗಳು |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | ಸಂಭಾಷಣೆ, ಪ್ರಶ್ನೋತ್ತರ | 10-50 TPM | ಬಹುತೇಕ ಕಾರ್ಯಭಾರಗಳಿಗೆ ವೆಚ್ಚ ಸಾಗುವಿಕೆ ಯುಕ್ತ |
-| gpt-4.1 | ಸಂಕೀರ್ಣ ತರ್ಕಾಶಕ್ತಿ | 20-100 TPM | ಹೆಚ್ಚು ವೆಚ್ಚ, ಮೌಲ್ಯಯುತ ವೈಶಿಷ್ಟ್ಯಗಳಿಗೆ ಉಪಯೋಗಿಸಿ |
-| text-embedding-3-large | ಶೋಧನೆ, RAG | 30-120 TPM | ಅರ್ಥಪೂರ್ಣ ಶೋಧನೆ ಮತ್ತು ಪವಾದಕ್ಕಾಗಿ ಶಕ್ತಿಶಾಲಿ ಡೀಫಾಲ್ಟ್ ಆಯ್ಕೆ |
-| Whisper | ಮಾತು-देखि-ಪಠ್ಯ | 10-50 TPM | ಧ್ವನಿ ಸಂಸ್ಕರಣೆ ಕಾರ್ಯಭಾರಗಳು |
+| gpt-4.1-mini | ಚಾಟ್, ಪ್ರಶ್ನೋತ್ತರ | 10,000-50,000 TPM | ನಿಮ್ಮ ಕೆಲಸದ ಹೊರೆಗೆ ವೆಚ್ಚ ಮತ್ತು ಗುಣಮಟ್ಟವನ್ನು ಮಾನದಂಡಗಳ ಮೂಲಕ ಪರಿಶೀಲಿಸಿ |
+| gpt-4.1 | ಸಂಕೀರ್ಣ ಕಾರ್ಯಗಳು | 20,000-100,000 TPM | ಟೋಕನ್ ವೆಚ್ಚಕ್ಕೆ ಹೋಲಿಸಿ ಗುಣಮಟ್ಟದ ಸುಧಾರಣೆಯನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ |
+| text-embedding-3-large | ಹುಡುಕಾಟ, RAG | 30,000-120,000 TPM | ಪ್ರಶ್ನೆಗಳ ಜೊತೆಗೆ ಡೇಟಾ ಒಳಸೇರಿಸುವಿಕೆಯನ್ನೂ ಪರಿಗಣಿಸಿ |
+| Whisper | ಧ್ವನಿಯಿಂದ ಪಠ್ಯಕ್ಕೆ | ಆಡಿಯೊ ಅವಧಿ ಮತ್ತು ವಿನಂತಿ ಮಿತಿಗಳ ಆಧಾರದಲ್ಲಿ ಯೋಜಿಸಿ | ಪಠ್ಯ ಮಾದರಿಯ TPM ಸಾಮರ್ಥ್ಯ ಸೂತ್ರವನ್ನು ಅನ್ವಯಿಸಬೇಡಿ |
 
-## AI ಮಾದರಿಗಳಿಗೆ AZD ಸಂರಚನೆ
+TPM ಎಂದರೆ ಪ್ರತಿ ನಿಮಿಷದ ಟೋಕನ್‌ಗಳು. ಈ Standard ಪಠ್ಯ ನಿಯೋಜನೆಗಳಿಗೆ, ARM `sku.capacity` ಇದನ್ನು **1,000-TPM ಘಟಕಗಳಲ್ಲಿ**, ಪ್ರತ್ಯೇಕ TPM ಸಾಮರ್ಥ್ಯವಾಗಿ ಅಲ್ಲ (ಸಾಮರ್ಥ್ಯ `10` ಎಂದರೆ 10,000 TPM). RPM-ನಿಂದ-TPM ಅನುಪಾತಗಳು ಮಾದರಿಯನ್ನು ಅವಲಂಬಿಸಿ ಬದಲಾಗುತ್ತವೆ/ನಿಯೋಜನೆ ಪ್ರಕಾರ; ಎರಡೂ ಮಿತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ [ಕೋಟಾ ದಸ್ತಾವೇಜೀಕರಣ](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). ಈ ವ್ಯಾಪ್ತಿಗಳು ಉದಾಹರಣೆಗಳು ಮಾತ್ರ; ಸಾಮರ್ಥ್ಯ ಗಾತ್ರ ನಿರ್ಧಾರಕ್ಕೆ ಶಿಫಾರಸುಗಳಲ್ಲ.
 
-### Bicep ಟೆಂಪ್ಲೇಟು ಸಂರಚನೆ
+## AI ಮಾದರಿಗಳಿಗಾಗಿ AZD ಸಂರಚನೆ
 
-Bicep ಟೆಂಪ್ಲೇಟುಗಳ ಮೂಲಕ ಮಾದರಿ ನಿಯೋಜನೆಗಳನ್ನು ರಚಿಸಿ:
+### Bicep ಟೆಂಪ್ಲೇಟ್ ಸಂರಚನೆ
+
+Bicep ಟೆಂಪ್ಲೇಟ್‌ಗಳ ಮೂಲಕ ಮಾದರಿ ನಿಯೋಜನೆಗಳನ್ನು ರಚಿಸಿ:
 
 ```bicep
 // infra/main.bicep
+param openAiAccountName string
+param location string = resourceGroup().location
+
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
@@ -76,7 +59,7 @@ param openAiModelDeployments array = [
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
     sku: {
       name: 'Standard'
@@ -103,6 +86,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   kind: 'OpenAI'
   properties: {
     customSubDomainName: openAiAccountName
+    disableLocalAuth: true
     networkAcls: {
       defaultAction: 'Allow'
     }
@@ -124,21 +108,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-### ಪರಿಸರ ಚರಗಳು
+ಇದು ಸಂಪನ್ಮೂಲ ಗುಂಪಿಗೆ ವ್ಯಾಪ್ತಿಗೊಳಿಸಿದ **ಅಭಿವೃದ್ಧಿ ಮೂಲಸೌಕರ್ಯದ ಉದಾಹರಣೆ**, ಸಂಪೂರ್ಣ AZD ಅಪ್ಲಿಕೇಶನ್ ಟೆಂಪ್ಲೇಟ್ ಅಲ್ಲ. ಈ ಖಾತೆಯು ಸಾರ್ವಜನಿಕ ನೆಟ್‌ವರ್ಕ್ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸುತ್ತದೆ ಮತ್ತು ಕರೆ ಮಾಡುವವರಿಗೆ Entra ID/RBAC ದೃಢೀಕರಣವನ್ನು (`Cognitive Services OpenAI User` ಅಗತ್ಯಪಡಿಸುತ್ತದೆ). ಉತ್ಪಾದನಾ ಪರಿಸರಕ್ಕೆ ಅಧ್ಯಾಯ 8ರಲ್ಲಿ ವಿವರಿಸಿರುವ ಖಾಸಗಿ ಎಂಡ್‌ಪಾಯಿಂಟ್, DNS ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಸಂಪರ್ಕದ ಅಗತ್ಯವಿದೆ. AZDಗೆ ಮುಖ್ಯ ಟೆಂಪ್ಲೇಟ್‌ನ/ಪ್ಯಾರಾಮೀಟರ್ ಮ್ಯಾಪಿಂಗ್ ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಹೋಸ್ಟ್ ಸಂಪನ್ಮೂಲಗಳೂ ಬೇಕಾಗುತ್ತವೆ; ಸಂಪೂರ್ಣ ನಿಯೋಜನೆಗಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮಾದರಿಯನ್ನು ಬಳಸಿ.
+
+### ಪರಿಸರ ವೇರಿಯೇಬಲ್‌ಗಳು
 
 ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ಪರಿಸರವನ್ನು ಸಂರಚಿಸಿ:
 
 ```bash
-# .env ಸಂರಚನೆ
+# .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
 AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
+ಇವುಗಳನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ವ್ಯಾಖ್ಯಾನಿಸಿರುವ ಹೆಸರುಗಳಾಗಿವೆ; ಅವುಗಳನ್ನು ನಿಮ್ಮ ಹೋಸ್ಟ್ ಸಂರಚನೆಗೆ ಜೋಡಿಸಿ. ಕೆಳಗಿನ ಆರೋಗ್ಯ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಬಳಸುವ Azure OpenAI v1 ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ದಿನಾಂಕ ಹೊಂದಿರುವ `api-version` ಪ್ರಶ್ನೆ ಪ್ಯಾರಾಮೀಟರ್ ಅಗತ್ಯವಿಲ್ಲ; ಹಳೆಯ `AzureOpenAI` ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ಅದು ಬೇಕಾಗುತ್ತದೆ; ಆದ್ದರಿಂದ ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ಬಳಸುವ API ತಲೆಮಾರನ್ನು ಅನುಸರಿಸಿ.
+
 ## ನಿಯೋಜನೆ ಮಾದರಿಗಳು
 
-### ಮಾದರಿ 1: ಏಕ-ಪ್ರಾಂತ್ಯ ನಿಯೋಜನೆ
+### ಮಾದರಿ 1: ಏಕ-ಪ್ರದೇಶ ನಿಯೋಜನೆ
 
 ```yaml
 # azure.yaml - Single region
@@ -146,20 +133,21 @@ services:
   ai-app:
     project: ./src
     host: containerapp
-    config:
+    env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
       AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
 ```
 
-ಇದಕ್ಕೆ ಅತ್ಯುತ್ತಮ:
+ಇದಕ್ಕೆ ಸೂಕ್ತ:
 - ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಪರೀಕ್ಷೆ
-- ಏಕ ಮಾರುಕಟ್ಟೆ ಅಪ್ಲಿಕೇಶನ್ಗಳು
-- ವೆಚ್ಚ ಆಪ್ಟಿಮೈಜೆಷನ್
+- ಏಕ ಮಾರುಕಟ್ಟೆಯ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು
+- ವೆಚ್ಚ ಆಪ್ಟಿಮೈಜೇಶನ್
 
-### ಮಾದರಿ 2: ಬಹು-ಪ್ರಾಂತ್ಯ ನಿಯೋಜನೆ
+### ಮಾದರಿ 2: ಬಹು-ಪ್ರದೇಶ ನಿಯೋಜನೆ
 
 ```bicep
-// Multi-region deployment
+// Illustrative fragment: extend the complete account declaration above.
+// Each region must support the selected model/SKU and have quota.
 param regions array = ['eastus2', 'westus2', 'francecentral']
 
 resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [for region in regions: {
@@ -169,14 +157,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-ಇದಕ್ಕೆ ಅತ್ಯುತ್ತಮ:
-- ಗ್ಲೋಬಲ್ ಅಪ್ಲಿಕೇಶನ್ಗಳು
-- ಉಚ್ಛ ಲಭ್ಯತೆ ಅವಶ್ಯಕತೆಗಳು
-- ಲೋಡ್ ವಿತರಣೆ
+ಬಿಡಲಾದ ಖಾತೆ ಗುಣಲಕ್ಷಣಗಳ/SKU ಅನ್ನು ಒದಗಿಸಬೇಕು; ಇಲ್ಲಿ ಬರೆದಿರುವಂತೆ ಈ ತುಣುಕು ನಿಯೋಜನೆಗೆ ಸಿದ್ಧವಾಗಿಲ್ಲ. ಪ್ರತಿ ಖಾತೆಯಲ್ಲೂ ಮಾದರಿಗಳನ್ನು ನಿಯೋಜಿಸಿ, ರೂಟಿಂಗ್/ಫೇಲ್‌ಓವರ್ ಮತ್ತು ಡೇಟಾ-ನಿವಾಸ ನಿಯಂತ್ರಣಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಅಳವಡಿಸಿ.
 
-### ಮಾದರಿ 3: ಸಂಯುಕ್ತ ನಿಯೋಜನೆ
+ಇದಕ್ಕೆ ಸೂಕ್ತ:
+- ಜಾಗತಿಕ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು
+- ಹೆಚ್ಚಿನ ಲಭ್ಯತೆಯ ಅಗತ್ಯತೆಗಳು
+- ಲೋಡ್ ಹಂಚಿಕೆ
 
-Microsoft Foundry ಮಾದರಿಗಳನ್ನು ಇತರ AI சேवೆಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸಿ:
+### ಮಾದರಿ 3: ಹೈಬ್ರಿಡ್ ನಿಯೋಜನೆ
+
+Microsoft Foundry ಮಾದರಿಗಳನ್ನು ಇತರ AI ಸೇವೆಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸಿ:
+
+ಕೆಳಗಿನ ತುಣುಕುಗಳು ಹೆಸರುಗಳು ಮತ್ತು `location` ಅವುಗಳನ್ನು ಒಳಗೊಂಡಿರುವ ಟೆಂಪ್ಲೇಟ್ ಒದಗಿಸುತ್ತದೆ ಎಂದು ಊಹಿಸುತ್ತವೆ.
 
 ```bicep
 // Hybrid AI services
@@ -207,16 +199,16 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ## ಮಾದರಿ ನಿರ್ವಹಣೆ
 
-### ವರ್ಸನ್ ನಿಯಂತ್ರಣ
+### ಆವೃತ್ತಿ ನಿಯಂತ್ರಣ
 
-ನಿಮ್ಮ AZD ಸಂರಚನೆಯಲ್ಲಿ ಮಾದರಿ ವರ್ಸನ್ನಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ:
+ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ಸಂರಚನೆ ಅಥವಾ IaCನಲ್ಲಿ ಮಾದರಿ ಆವೃತ್ತಿಗಳನ್ನು ದಾಖಲಿಸಿ. ಈ JSON ಒಂದು **ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ವ್ಯಾಖ್ಯಾನಿಸಿರುವ ಉದಾಹರಣೆ**, ಅಂತರ್ನಿರ್ಮಿತ AZD ಮಾದರಿ ಸ್ಕೀಮಾ ಅಲ್ಲ; ಫಾಲ್‌ಬ್ಯಾಕ್ ಅನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಅಳವಡಿಸಿ ನಿಯೋಜಿಸಬೇಕು:
 
 ```json
 {
   "models": {
     "chat": {
       "name": "gpt-4.1-mini",
-      "version": "2024-07-18",
+      "version": "2025-04-14",
       "fallback": "gpt-4.1"
     },
     "embedding": {
@@ -227,27 +219,27 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### ಮಾದರಿ ಸುಧಾರಣೆಗಳು
+### ಮಾದರಿ ನವೀಕರಣಗಳು
 
-ಮಾದರಿ ಸುಧಾರಣೆಗಳಿಗೆ AZD ಹೂಕಳನ್ನು ಬಳಸಿ:
+ಓದಲು ಮಾತ್ರದ ಲಭ್ಯತೆ ಪರಿಶೀಲನೆಗಾಗಿ AZD ಹುಕ್ ಬಳಸಿ, ನಂತರ IaC ಅನ್ನು ನವೀಕರಿಸಿ ಮತ್ತು ಒದಗಿಸಿ:
 
 ```bash
 #!/bin/bash
-# hooks/predeploy.sh
+# Illustrative hooks/check-model.sh (requires Azure CLI login and these variables)
 
 echo "Checking model availability..."
 az cognitiveservices account list-models \
-  --name $AZURE_OPENAI_ACCOUNT_NAME \
-  --resource-group $AZURE_RESOURCE_GROUP \
+  --name "$AZURE_OPENAI_ACCOUNT_NAME" \
+  --resource-group "$AZURE_RESOURCE_GROUP" \
   --query "[?name=='gpt-4.1-mini']"
 
-# ನಿಯೋಜನೆ ಡೀಫಾಲ್ಟ್ ಸಮಯ ಮೀರಿದರೆ
-azd deploy --timeout 1800
 ```
+
+ಚಲಾಯಿಸಿ `azd up` **ಹೊರಗೆ** ಬದಲಾಗಿರುವ ಮಾದರಿ ಮೂಲಸೌಕರ್ಯವನ್ನು ಅನ್ವಯಿಸಿ ಕೋಡ್ ನಿಯೋಜಿಸಲು ಹುಕ್‌ನ `azd deploy` ಅನ್ನು ಬಳಸಬೇಡಿ `predeploy` ಹುಕ್‌ನಿಂದ: ಅದು ಅದೇ ಹುಕ್ ಅನ್ನು ಪುನರಾವರ್ತಿತವಾಗಿ ಪ್ರಚೋದಿಸುತ್ತದೆ. `azd deploy --timeout 1800` ಅಪ್ಲಿಕೇಶನ್ ನಿಯೋಜನೆಯ ಕಾಲಮಿತಿಯನ್ನು ವಿಸ್ತರಿಸುತ್ತದೆ; ಅದು Bicep ಸಂಪನ್ಮೂಲಗಳನ್ನು ನವೀಕರಿಸುವುದಿಲ್ಲ.
 
 ### A/B ಪರೀಕ್ಷೆ
 
-ಬಹು ಮಾದರಿ ವರ್ಸನ್ನಗಳನ್ನು ನಿಯೋಜಿಸಿ:
+ಕೆಳಗಿನ ಉದಾಹರಣೆಯ ಸಂಪನ್ಮೂಲವು ನಿಯೋಜನೆಯ ಹೆಸರು ಮತ್ತು ಸಾಮರ್ಥ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡುತ್ತದೆ; ಇದು **ಒಂದು** ನಿಯೋಜನೆಯನ್ನು ಸೃಷ್ಟಿಸುತ್ತದೆ; A/B ಪರೀಕ್ಷೆಯನ್ನಲ್ಲ. ನೈಜ ಪ್ರಯೋಗಕ್ಕಾಗಿ, ಎರಡು ವಿಭಿನ್ನ ನಿಯೋಜನೆ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಒದಗಿಸಿ, ನಿಯಂತ್ರಿತ ಪ್ರಮಾಣದ ವಿನಂತಿಗಳನ್ನು ಪ್ರತಿಯೊಂದಕ್ಕೂ ಕಳುಹಿಸಿ, ಗುಣಮಟ್ಟ, ವಿಳಂಬ ಮತ್ತು ವೆಚ್ಚವನ್ನು ಹೋಲಿಸಿ. ಇದು ಖಾತೆಯ ಉದಾಹರಣೆಯಲ್ಲಿನ `openAi` ಅನ್ನು ಬಳಸುತ್ತದೆ:
 
 ```bicep
 param enableABTesting bool = false
@@ -259,7 +251,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
@@ -269,14 +261,15 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 }
 ```
 
-## ಉತ್ಪಾದನೆ ಪರಿಗಣನೆಗಳು
+## ಉತ್ಪಾದನಾ ಪರಿಗಣನೆಗಳು
 
 ### ಸಾಮರ್ಥ್ಯ ಯೋಜನೆ
 
-ಬಳಕೆ ಮಾದರಿಗಳ ಆಧಾರದಲ್ಲಿ ಅಗತ್ಯ ಸಾಮರ್ಥ್ಯವನ್ನು ಲೆಕ್ಕಹಾಕಿರಿ:
+ಬಳಕೆಯ ಮಾದರಿಗಳ ಆಧಾರದಲ್ಲಿ ಅಗತ್ಯವಿರುವ ಸಾಮರ್ಥ್ಯವನ್ನು ಲೆಕ್ಕಹಾಕಿ:
 
 ```python
-# ಸಾಮರ್ಥ್ಯ ಲೆಕ್ಕಾಚಾರದ ಉದಾಹರಣೆ
+# Capacity calculation example
+import math
 def calculate_required_capacity(
     requests_per_minute: int,
     avg_prompt_tokens: int,
@@ -286,9 +279,9 @@ def calculate_required_capacity(
     """Calculate required TPM capacity."""
     total_tokens_per_request = avg_prompt_tokens + avg_completion_tokens
     total_tpm = requests_per_minute * total_tokens_per_request
-    return int(total_tpm * (1 + safety_margin))
+    return math.ceil(total_tpm * (1 + safety_margin))
 
-# ಬಳಕೆಯ ಉದಾಹರಣೆ
+# Example usage
 required_capacity = calculate_required_capacity(
     requests_per_minute=10,
     avg_prompt_tokens=500,
@@ -298,9 +291,13 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
+ನಿರೀಕ್ಷಿತ ಔಟ್‌ಪುಟ್: `Required capacity: 9100 TPM`. 1,000-TPM ಸಾಮರ್ಥ್ಯ ಘಟಕಗಳನ್ನು ಬಳಸಿ, ಕನಿಷ್ಠ `10`ಕ್ಕೆ ಮೇಲಕ್ಕೆ ಪೂರ್ಣಾಂಕಗೊಳಿಸಿ; ನಂತರ ಮಾದರಿ-ನಿರ್ದಿಷ್ಟ RPM ಮತ್ತು ಸೇವೆಯ ದರ-ಮಿತಿ ಅಂದಾಜನ್ನು ಪರಿಶೀಲಿಸಿ (ಕೋರಿದ ಔಟ್‌ಪುಟ್ ಬಜೆಟ್‌ನ್ನೂ ಒಳಗೊಂಡಂತೆ). ಈ ಟೋಕನ್ ಬೇಡಿಕೆಯ ಅಂದಾಜು ಥ್ರಾಟ್ಲಿಂಗ್ ಆಗುವುದಿಲ್ಲ ಎಂಬ ಖಾತರಿಯಲ್ಲ.
+
 ### ಸ್ವಯಂ-ಸ್ಕೇಲಿಂಗ್ ಸಂರಚನೆ
 
-ಕಂಟೈನರ್ ಅಪ್ಸ್‌ಗಾಗಿ ಸ್ವಯಂ-ಸ್ಕೇಲಿಂಗ್ ಅನ್ನು ಸಂರಚಿಸಿ:
+Container Appsಗಾಗಿ ಸ್ವಯಂ-ಸ್ಕೇಲಿಂಗ್ ಅನ್ನು ಸಂರಚಿಸಿ:
+
+**ಅಪೂರ್ಣ ಸಂಪನ್ಮೂಲ:** ಈ `template.scale` ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಸ್ಥಳ, ನಿರ್ವಹಿತ ಪರಿಸರ, ಕಂಟೇನರ್ ಇಮೇಜ್, ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಇನ್‌ಗ್ರೆಸ್ ಹೊಂದಿರುವ ಸಂಪೂರ್ಣ Container Appಗೆ ವಿಲೀನಗೊಳಿಸಿ. ರೆಪ್ಲಿಕಾಗಳನ್ನು ಸ್ಕೇಲ್ ಮಾಡುವುದರಿಂದ ಮಾದರಿ ಕೋಟಾ ಹೆಚ್ಚುವುದಿಲ್ಲ.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -336,20 +333,23 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### ವೆಚ್ಚ ಆಪ್ಟಿಮೈಜೆಷನ್
+### ವೆಚ್ಚ ಆಪ್ಟಿಮೈಜೇಶನ್
 
-ವೆಚ್ಚ ನಿಯಂತ್ರಣಗಳನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸಿ:
+ವೆಚ್ಚ ನಿಯಂತ್ರಣಗಳನ್ನು ಅಳವಡಿಸಿ:
+
+**ಉದಾಹರಣೆಯ ಬಜೆಟ್ ಸಂಪನ್ಮೂಲ:** ಪ್ರಸ್ತುತ ತಿಂಗಳ ಮೊದಲ ದಿನವನ್ನು UTCಯಲ್ಲಿ `budgetStartDate` ಎಂದು ವ್ಯಾಖ್ಯಾನಿಸಿ (ಉದಾಹರಣೆಗೆ `2026-11-01T00:00:00Z` ಈ ಪರಿಶೀಲನೆಗಾಗಿ), ಮತ್ತು ಸಂಪರ್ಕ ವಿಳಾಸವನ್ನು ಬದಲಾಯಿಸಿ. ಪ್ರಾರಂಭ ದಿನಾಂಕವು ಸೇವೆಯ ಪ್ರಸ್ತುತ ದಿನಾಂಕ ನಿರ್ಬಂಧಗಳನ್ನು ಪೂರೈಸಬೇಕು. ತಡವಾಗಿ ಬರುವ ಬಿಲ್ಲಿಂಗ್ ಡೇಟಾದ ಆಧಾರದಲ್ಲಿ ಬಜೆಟ್‌ಗಳು ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತವೆ; ವೆಚ್ಚವನ್ನು ನಿಲ್ಲಿಸುವುದಿಲ್ಲ.
 
 ```bicep
+param budgetStartDate string
+
 @description('Enable cost management alerts')
 param enableCostAlerts bool = true
 
-resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCostAlerts) {
+resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCostAlerts) {
   name: 'ai-budget-alert'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 1000
@@ -368,11 +368,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCost
 }
 ```
 
-## ನಿಗಾವಣೆ ಮತ್ತು ವೀಕ್ಷಣೆ
+## ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ವೀಕ್ಷಣೀಯತೆ
 
-### ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಏಕತೆಯ
+### Application Insights ಏಕೀಕರಣ
 
-AI ಕಾರ್ಯಭಾರಗಳಿಗಾಗಿ ನಿಗಾವಣೆಯನ್ನು ಸಂರಚಿಸಿ:
+AI ಕೆಲಸದ ಹೊರೆಗಳಿಗಾಗಿ ಮೇಲ್ವಿಚಾರಣೆಯನ್ನು ಸಂರಚಿಸಿ:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -385,74 +385,45 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-// Custom metrics for AI models
-resource aiMetrics 'Microsoft.Insights/components/analyticsItems@2020-02-02' = {
-  parent: applicationInsights
-  name: 'ai-model-metrics'
-  properties: {
-    content: '''
-      customEvents
-      | where name == "AI_Model_Request"
-      | extend model = tostring(customDimensions.model)
-      | extend tokens = toint(customDimensions.tokens)
-      | extend latency = toint(customDimensions.latency_ms)
-      | summarize 
-          requests = count(),
-          avg_tokens = avg(tokens),
-          avg_latency = avg(latency)
-        by model, bin(timestamp, 5m)
-    '''
-    type: 'query'
-    scope: 'shared'
-  }
-}
 ```
 
-### ಕಸ್ಟಮ್ ಮೀಟ್ರಿಕ್ಸ್
+ಈ ಸಂಪನ್ಮೂಲ ತುಣುಕು `applicationInsightsName`, `location`ಮತ್ತು ಈಗಾಗಲೇ ಇರುವ `logAnalyticsWorkspace`ಅನ್ನು ಊಹಿಸುತ್ತದೆ. ಇದು ಮೇಲ್ವಿಚಾರಣೆಯನ್ನು ಒದಗಿಸುತ್ತದೆ; ಆದರೆ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಇನ್‌ಸ್ಟ್ರುಮೆಂಟೇಶನ್ ಸೇರಿಸುವುದಿಲ್ಲ ಅಥವಾ ಕಸ್ಟಮ್ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ರಚಿಸುವುದಿಲ್ಲ.
 
-AI-ನಿರ್ದಿಷ್ಟ ಮೀಟ್ರಿಕ್ಸ್ ಅನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ:
+### ಕಸ್ಟಮ್ ಮೆಟ್ರಿಕ್‌ಗಳು
+
+AI-ನಿರ್ದಿಷ್ಟ ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ:
+
+ಬೆಂಬಲಿತವಾದ [Azure Monitor OpenTelemetry ವಿತರಣೆ](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)ಅನ್ನು ಬಳಸಿ; ಹಳೆಯ `applicationinsights` Python SDK ಅನ್ನು ಅಲ್ಲ. ಸ್ಥಾಪಿಸಿ `azure-monitor-opentelemetry`, ಸಂರಚಿಸಿ `APPLICATIONINSIGHTS_CONNECTION_STRING`, ಮತ್ತು ಆರಂಭದಲ್ಲಿ ಒಮ್ಮೆ ಪ್ರಾರಂಭಿಸಿ:
 
 ```python
-# AI ಮಾದರಿಗಳಿಗೆ ಕಸ್ಟಮ್ ಟೆಲೆಮೆಟ್ರಿ
-import logging
-from applicationinsights import TelemetryClient
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
 
-class AITelemetry:
-    def __init__(self, instrumentation_key: str):
-        self.client = TelemetryClient(instrumentation_key)
-    
-    def track_model_request(self, model: str, tokens: int, latency_ms: int, success: bool):
-        """Track AI model request metrics."""
-        self.client.track_event(
-            'AI_Model_Request',
-            {
-                'model': model,
-                'tokens': str(tokens),
-                'latency_ms': str(latency_ms),
-                'success': str(success)
-            }
-        )
-        
-    def track_model_error(self, model: str, error_type: str, error_message: str):
-        """Track AI model errors."""
-        self.client.track_exception(
-            type=error_type,
-            value=error_message,
-            properties={
-                'model': model,
-                'component': 'ai_model'
-            }
-        )
+configure_azure_monitor()
+tracer = trace.get_tracer(__name__)
+
+def record_request(model: str, tokens: int, latency_ms: int, success: bool):
+    with tracer.start_as_current_span("AI_Model_Request") as span:
+        span.set_attribute("ai.model", model)
+        span.set_attribute("ai.tokens", tokens)
+        span.set_attribute("ai.latency_ms", latency_ms)
+        span.set_attribute("ai.success", success)
 ```
 
-### ಆರೋಗ್ಯ ತಪಾಸಣೆಗಳು
+ಇದು ಗುಣಲಕ್ಷಣಗಳ ಹೊರಸೂಸುವಿಕೆಯನ್ನು ತೋರಿಸುತ್ತದೆ; ನೈಜ ಮಾದರಿ-ಕರೆ ಇನ್‌ಸ್ಟ್ರುಮೆಂಟೇಶನ್ ಅನ್ನು ಅಲ್ಲ. ಅದರ ಅವಧಿಯನ್ನು ಅಳೆಯಲು ನೈಜ ವಿನಂತಿಯನ್ನು spanನಲ್ಲಿ ಸುತ್ತಿ; Application Insightsನಲ್ಲಿ `dependencies`/`traces` ಅನ್ನು ಪರಿಶೀಲಿಸಿ. ಸೂಕ್ಷ್ಮ ಡೇಟಾವನ್ನು ಹೊಂದಿರುವ ಪ್ರಾಂಪ್ಟ್‌ಗಳು, ಪ್ರತಿಕ್ರಿಯೆಗಳು, ಕೀಗಳು ಅಥವಾ ಕಚ್ಚಾ ವಿನಾಯಿತಿ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಬೇಡಿ.
 
-AI ಸೇವೆ ಆರೋಗ್ಯ ನಿಗಾವಣೆಯನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸಿ:
+### ಆರೋಗ್ಯ ಪರಿಶೀಲನೆಗಳು
+
+AI ಸೇವೆಯ ಆರೋಗ್ಯ ಮೇಲ್ವಿಚಾರಣೆಯನ್ನು ಅಳವಡಿಸಿ:
+
+ಸ್ಥಾಪಿಸಿ `fastapi`, `uvicorn`, `httpx`, ಮತ್ತು `azure-identity`. ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಹೊಂದಿಸಿ/ಮೇಲಿನ ನಿಯೋಜನೆ ವೇರಿಯೇಬಲ್‌ಗಳು ಮತ್ತು ಕರೆ ಮಾಡುವವರಿಗೆ ನೀಡಿ `Cognitive Services OpenAI User`. ಈ **ಸಿದ್ಧತೆ ಪ್ರೋಬ್** Entra ID ಬಳಸಿ Azure OpenAI v1 ಡೇಟಾ ಪ್ಲೇನ್ ಅನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ; ಇದರಿಂದ ಬಿಲ್ ವಿಧಿಸಬಹುದಾದ ಮಾದರಿ ಕರೆ ನಡೆಯುತ್ತದೆ. ಹೀಗೆ ಚಲಾಯಿಸಿ `uvicorn health:app` ಇದಾಗಿ ಉಳಿಸಿದ ನಂತರ `health.py`. ಪ್ರತ್ಯೇಕ, ಲಘುವಾದ ಲೈವ್‌ನೆಸ್ ಪರಿಶೀಲನೆಯನ್ನು ಬಳಸಿ; ದರ-ಮಿತಿಗೊಳಿಸಿ/ಸಿದ್ಧತೆ ಫಲಿತಾಂಶಗಳನ್ನು ಕ್ಯಾಶ್ ಮಾಡಿ; ಪ್ರವೇಶ ನಿಯಂತ್ರಣವಿಲ್ಲದೆ ಈ ಮಾರ್ಗವನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಬಹಿರಂಗಪಡಿಸಬೇಡಿ.
 
 ```python
-# ಆರೋಗ್ಯ ಪರಿಶೀಲನಾ ಅಂತಿಮ ಬಿಂದುಗಳು
+# health.py
+import os
 from fastapi import FastAPI, HTTPException
 import httpx
+from azure.identity.aio import DefaultAzureCredential
 
 app = FastAPI()
 
@@ -460,43 +431,49 @@ app = FastAPI()
 async def check_ai_models():
     """Check AI model availability."""
     try:
-        # OpenAI ಸಂಪರ್ಕವನ್ನು ಪರೀಕ್ಷಿಸಿ
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/deployments",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
+        async with DefaultAzureCredential() as credential:
+            token = await credential.get_token("https://ai.azure.com/.default")
+        endpoint = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/")
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(
+                f"{endpoint}/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {token.token}"},
+                json={
+                    "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
+                    "messages": [{"role": "user", "content": "Reply OK."}],
+                    "max_completion_tokens": 8,
+                },
             )
-            
-        if response.status_code == 200:
-            return {"status": "healthy", "models": response.json()}
-        else:
-            raise HTTPException(status_code=503, detail="AI models unavailable")
-            
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Health check failed: {str(e)}")
+        response.raise_for_status()
+        return {"status": "healthy"}
+    except Exception:
+        # Record sanitized internal diagnostics, not service responses/tokens.
+        raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-## ಮುಂದಿನ ಹೆಜ್ಜೆಗಳು
+ನಿರೀಕ್ಷಿತ ಫಲಿತಾಂಶ: `GET /health/ai-models` ಹಿಂದಿರುಗಿಸುತ್ತದೆ `200 {"status":"healthy"}` ಸಂರಚಿಸಿದ ಚಾಟ್ ನಿಯೋಜನೆ ಬಳಸಲು ಸಾಧ್ಯವಿದ್ದಾಗ, ಅಥವಾ `503` ಅಪ್‌ಸ್ಟ್ರೀಮ್ ವಿವರಗಳನ್ನು ಬಹಿರಂಗಪಡಿಸದೆ. ನಿಯೋಜನೆಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುವುದು ನಿರ್ವಹಣಾ-ಪ್ಲೇನ್ ಕಾರ್ಯಾಚರಣೆ; ಅದು ಮಾನ್ಯ ಡೇಟಾ-ಪ್ಲೇನ್ ಆರೋಗ್ಯ ಪರಿಶೀಲನೆಯಲ್ಲ.
 
-1. **ಸೇವಾ ಏಕತೆಯ ಮಾದರಿಗಾಗಿ [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md) ಪರಿಶೀಲಿಸಿ**
-2. ** ಪರಿಚಯಾತ್ಮಕ ಅನುಭವಕ್ಕಾಗಿ [AI Workshop Lab](ai-workshop-lab.md) ಪೂರ್ಣಗೊಳಿಸಿ**
-3. **ಉದ್ಯಮ ನಿಯೋಜನೆಗಳಿಗೆ [Production AI Practices](production-ai-practices.md) ಅನುಷ್ಠಾನಗೊಳಿಸಿ**
-4. **ಸಾಮಾನ್ಯ ಸಮಸ್ಯೆಗಳಿಗೆ [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md) ಅನ್ವೇಷಿಸಿ**
+## ಮುಂದಿನ ಹಂತಗಳು
+
+1. **ಪರಿಶೀಲಿಸಿ [Microsoft Foundry ಏಕೀಕರಣ ಮಾರ್ಗದರ್ಶಿ](microsoft-foundry-integration.md)** ಸೇವಾ ಏಕೀಕರಣದ ಮಾದರಿಗಳಿಗಾಗಿ
+2. **ಪೂರ್ಣಗೊಳಿಸಿ [AI ಕಾರ್ಯಾಗಾರ ಪ್ರಯೋಗಾಲಯ](ai-workshop-lab.md)** ಪ್ರಾಯೋಗಿಕ ಅನುಭವಕ್ಕಾಗಿ
+3. **ಅಳವಡಿಸಿ [ಉತ್ಪಾದನಾ AI ಅಭ್ಯಾಸಗಳು](../chapter-08-production/production-ai-practices.md)** ಎಂಟರ್‌ಪ್ರೈಸ್ ನಿಯೋಜನೆಗಳಿಗಾಗಿ
+4. **ಅನ್ವೇಷಿಸಿ [AI ದೋಷನಿವಾರಣೆ ಮಾರ್ಗದರ್ಶಿ](../chapter-07-troubleshooting/ai-troubleshooting.md)** ಸಾಮಾನ್ಯ ಸಮಸ್ಯೆಗಳಿಗಾಗಿ
 
 ## ಸಂಪನ್ಮೂಲಗಳು
 
 - [Microsoft Foundry ಮಾದರಿಗಳ ಲಭ್ಯತೆ](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI ಡಾಕ್ಯುಮೆಂಟೇಶನ್](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [ಕಂಟೈನರ್ ಅಪ್ಸ್ ಸ್ಕೇಲಿಂಗ್](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [AI ಮಾದರಿ ವೆಚ್ಚ ಆಪ್ಟಿಮೈಜೆಷನ್](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Azure Developer CLI ದಸ್ತಾವೇಜೀಕರಣ](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Container Apps ಸ್ಕೇಲಿಂಗ್](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [AI ಮಾದರಿ ವೆಚ್ಚ ಆಪ್ಟಿಮೈಜೇಶನ್](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**ಚಾಪ್ಟರ್ ನ್ಯಾವಿಗೇಶನ್:**
-- **📚 ಕೋರ್ಸ್ ಮನೆ**: [AZD For Beginners](../../README.md)
+**ಅಧ್ಯಾಯದ ನ್ಯಾವಿಗೇಶನ್:**
+- **📚 ಕೋರ್ಸ್ ಮುಖಪುಟ**: [ಆರಂಭಿಕರಿಗಾಗಿ AZD](../../README.md)
 - **📖 ಪ್ರಸ್ತುತ ಅಧ್ಯಾಯ**: ಅಧ್ಯಾಯ 2 - AI-ಪ್ರಥಮ ಅಭಿವೃದ್ಧಿ
-- **⬅️ ಹಿಂದಿನ**: [Microsoft Foundry Integration](microsoft-foundry-integration.md)
-- **➡️ ಮುಂದಿನ**: [AI Workshop Lab](ai-workshop-lab.md)
+- **⬅ಹಿಂದಿನದು**: [AI ಏಜೆಂಟ್‌ಗಳು](agents.md)
+- **➡ಮುಂದಿನದು**: [AI ಕಾರ್ಯಾಗಾರ ಪ್ರಯೋಗಾಲಯ](ai-workshop-lab.md)
 - **🚀 ಮುಂದಿನ ಅಧ್ಯಾಯ**: [ಅಧ್ಯಾಯ 3: ಸಂರಚನೆ](../chapter-03-configuration/configuration.md)
 
 ---

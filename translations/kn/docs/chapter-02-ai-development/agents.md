@@ -1,305 +1,304 @@
-# Azure Developer CLI ಸಹಿತ AI ಏಜೆಂಟ್ಗಳು
+# Azure Developer CLI ಜೊತೆಗಿನ AI ಏಜೆಂಟ್‌ಗಳು
 
-**ಅಧ್ಯಾಯ ನ್ಯವಿಗೇಶನ್:**
-- **📚 ಕೋರ್ಸ್ ಮನೆ**: [ಆಜಿಡಿ ಶ್ರುತಿ](../../README.md)
-- **📖 ಪ್ರಸ್ತುತ ಅಧ್ಯಾಯ**: ಅಧ್ಯಾಯ 2 - AI-ಮುಖ್ಯ ಅಭಿವೃದ್ಧಿ
-- **⬅️ ಹಿಂದಿನದು**: [Microsoft Foundry ಸಂಯೋಜನೆ](microsoft-foundry-integration.md)
+**ಅಧ್ಯಾಯ ಸಂಚರಣೆ:**
+- **📚 ಕೋರ್ಸ್ ಮುಖಪುಟ**: [ಆರಂಭಿಕರಿಗಾಗಿ AZD](../../README.md)
+- **📖 ಪ್ರಸ್ತುತ ಅಧ್ಯಾಯ**: ಅಧ್ಯಾಯ 2 - AI-ಮೊದಲ ಅಭಿವೃದ್ಧಿ
+- **⬅️ ಹಿಂದಿನದು**: [Microsoft Foundry ಏಕೀಕರಣ](microsoft-foundry-integration.md)
 - **➡️ ಮುಂದಿನದು**: [AI ಮಾದರಿ ನಿಯೋಜನೆ](ai-model-deployment.md)
-- **🚀 ಉನ್ನತ**: [ಮಲ್ಟಿ-ಏಜೆಂಟ್ ಪರಿಹಾರಗಳು](../../examples/retail-scenario.md)
+- **🚀 ಮುಂದುವರಿದ**: [ಬಹು-ಏಜೆಂಟ್ ಪರಿಹಾರಗಳು](../../examples/retail-scenario.md)
 
 ---
 
 ## ಪರಿಚಯ
 
-AI ಏಜೆಂಟ್ಗಳು ಸ್ವಯಂಚಾಲಿತ ಪ್ರೋಗ್ರಾಮ್‌ಗಳು, ಅವುಗಳು ಸುತ್ತಲಿನ ಪರಿಸರವನ್ನು ಗ್ರಹಿಸಿ, ನಿರ್ಣಯಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ ಮತ್ತು ನಿರ್ದಿಷ್ಟ ಗುರಿಗಳನ್ನು ಸಾಧಿಸಲು ಕ್ರಮಗಳನ್ನು ಕೈಗೊಳ್ಳುತ್ತವೆ. ಸರಳ ಚಾಟ್‌ಬಾಟ್‌ಗಳ ಒಂದೇ ಪ್ರಾಂಪ್ಟ್‌ಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುವುದರ ಬದಲು, ಏಜೆಂಟ್ಗಳು:
+AI ಏಜೆಂಟ್‌ಗಳು ತಮ್ಮ ಪರಿಸರವನ್ನು ಗ್ರಹಿಸಿ, ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಂಡು, ನಿರ್ದಿಷ್ಟ ಗುರಿಗಳನ್ನು ಸಾಧಿಸಲು ಕ್ರಮ ಕೈಗೊಳ್ಳಬಲ್ಲ ಸ್ವಾಯತ್ತ ಪ್ರೋಗ್ರಾಂಗಳಾಗಿವೆ. ಪ್ರಾಂಪ್ಟ್‌ಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುವ ಸರಳ ಚಾಟ್‌ಬಾಟ್‌ಗಳಿಗಿಂತ ಭಿನ್ನವಾಗಿ, ಏಜೆಂಟ್‌ಗಳು:
 
-- **ಟೂಲ್ಗಳನ್ನು ಬಳಸುತ್ತವೆ** - API ಗಳು ಕರೆಮಾಡಲು, ಡೇಟಾಬೇಸ್ ಹುಡುಕಲು, ಕೋಡ್ ನಡಿಸಲು
-- **ಯೋಜನೆ ಮತ್ತು ತರ್ಕ** - ಸಂಕೀರ್ಣ ಕಾರ್ಯಗಳನ್ನು ಹಂತಗಳಲ್ಲಿ ವಿಭಜಿಸಿ
-- **ಪರಿಸ್ಥಿತಿಯಿಂದ ಕಲಿಯುವುದು** - ಸ್ಮೃತಿ ಇಟ್ಟುಕೊಂಡು ವರ್ತನೆ ಬದಲಾಯಿಸುವುದು
-- **ಸಹಕಾರ** - ಇತರೆ ಏಜೆಂಟ್ಗಳೊಂದಿಗೆ (ಬಹು ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳು) ಕೆಲಸ ಮಾಡುತ್ತವೆ
+- **ಪರಿಕರಗಳನ್ನು ಬಳಸಬಹುದು** - APIಗಳನ್ನು ಕರೆಯಬಹುದು, ಡೇಟಾಬೇಸ್‌ಗಳಲ್ಲಿ ಹುಡುಕಬಹುದು, ಕೋಡ್ ಕಾರ್ಯಗತಗೊಳಿಸಬಹುದು
+- **ಯೋಜಿಸಬಹುದು ಮತ್ತು ತರ್ಕಿಸಬಹುದು** - ಸಂಕೀರ್ಣ ಕಾರ್ಯಗಳನ್ನು ಹಂತಗಳಾಗಿ ವಿಭಜಿಸಬಹುದು
+- **ಸಂದರ್ಭದಿಂದ ಕಲಿಯಬಹುದು** - ಸ್ಮರಣೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳಬಹುದು ಮತ್ತು ನಡವಳಿಕೆಯನ್ನು ಹೊಂದಿಸಿಕೊಳ್ಳಬಹುದು
+- **ಸಹಕರಿಸಬಹುದು** - ಇತರ ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಬಹುದು (ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳು)
 
-ಈ ಮಾರ್ಗದರ್ಶಿ ಮೂಲಕ ನೀವು Azure Developer CLI (azd) ಬಳಸಿ AI ಏಜೆಂಟ್ಗಳನ್ನು Azure ಗೆ ನಿಯೋಜಿಸುವ ವಿಧಾನವನ್ನು ಕಲಿಯುತ್ತೀರಿ.
+Azure Developer CLI ಬಳಸಿ AI ಏಜೆಂಟ್‌ಗಳನ್ನು Azureಗೆ ನಿಯೋಜಿಸುವ ವಿಧಾನವನ್ನು ಈ ಮಾರ್ಗದರ್ಶಿ ತೋರಿಸುತ್ತದೆ (azd).
 
-> **ತಪಾಸಣೆ ಟಿಪ್ಪಣಿ (2026-07-13):** ಈ ಮಾರ್ಗದರ್ಶಿ `azd` `1.27.1` ಮತ್ತು `azure.ai.agents` `1.0.0-beta.5` ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. `azd ai` ಅನುಭವ ಇನ್ನು ಪ್ರಿವ್ಯೂ ನಿಯಂತ್ರಿತವಾಗಿದೆ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾದ ಫ್ಲಾಗ್‌ಗಳು ವಿಭಿನ್ನವಾಗಿದ್ದರೆ ವಿಸ್ತರಣೆಯ ಸಹಾಯವನ್ನು ಪರಿಶೀಲಿಸಿ.
+ಸಂಭಾಷಣೆಯ ಸಂದರ್ಭವನ್ನು ಬಳಸುವುದು ಮಾದರಿ ತರಬೇತಿಯಲ್ಲ: ನಿರಂತರ ಸ್ಮರಣೆ, ಪ್ರವೇಶ ನಿಯಂತ್ರಣ ಮತ್ತು ಡೇಟಾ ಉಳಿಕೆ ಅವಧಿಯನ್ನು/ಅಪ್ಲಿಕೇಶನ್ ಕಾನ್ಫಿಗರ್ ಮಾಡಬೇಕು.
 
-## ಕಲಿಕೆ ಗುರಿಗಳು
+> **Foundry GA ನವೀಕರಣ (2026-11-09):** ಸಾಮಾನ್ಯ ಲಭ್ಯತೆಯಲ್ಲಿರುವ `microsoft.foundry` 1.0 ಬಂಡಲ್ ಅನ್ನು `azd >= 1.37.0`ನೊಂದಿಗೆ ಸ್ಥಾಪಿಸಿ. ಮೌಲ್ಯಮಾಪನಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಸ್ಥಾಪಿಸಲಾಗುತ್ತದೆ; ಐಚ್ಛಿಕ ಪೂರ್ವವೀಕ್ಷಣೆ ವೈಶಿಷ್ಟ್ಯಗಳು ಮತ್ತು ಕೆಳಗಿನ ಕ್ಲಾಸಿಕ್ SDK ಭಾಗವನ್ನು ಬಂಡಲ್ ಪ್ರಕಟಣೆಯು GAಗೆ ಉತ್ತೇಜಿಸುವುದಿಲ್ಲ. ಈ ಮಾರ್ಗದರ್ಶನವು [GA ಪ್ರಕಟಣೆ](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/) ಮತ್ತು ದಸ್ತಾವೇಜನ್ನು ಆಧರಿಸಿದೆ; ನೇರ Azure ನಿಯೋಜನೆಯನ್ನು ಆಧರಿಸಿಲ್ಲ.
 
-ಈ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಕೆ, ನೀವು:
-- AI ಏಜೆಂಟ್ಗಳು ಏನೆಂದು ತಿಳಿದುಕೊಳ್ಳುವುದು ಮತ್ತು ಅವು ಚಾಟ್‌ಬಾಟ್‌ಗಳಿಂದ ಹೇಗೆ ವಿಭಿನ್ನವೆಂದು ಅರಿಯುವುದು
-- ಪೂರ್ವನಿರ್ಮಿತ AI ಏಜೆಂಟ್ ತಂಡುಗಳನ್ನು AZD ಬಳಸಿ ನಿಯೋಜಿಸುವುದು
-- ಕಸ್ಟಮ್ ಏಜ್ಎಂಟ್‌ಗಳಿಗೆ Foundry ಏಜೆಂಟ್‌ಗಳನ್ನು ಸಂರಚಿಸುವುದು
-- ಮೂಲಭೂತ ಏಜೆಂಟ್ ಮಾದರಿಗಳನ್ನು (ಕಂಡೂಕೊಡಲು ಸಾಧನ ಬಳಕೆ, RAG, ಬಹು-ಏಜೆಂಟ್) ಅನುಷ್ಠಾನಗೊಳಿಸುವುದು
-- ನಿಯೋಜಿಸಲಾದ ಏಜೆಂಟ್‌ಗಳನ್ನು ಗಮನಿಸಿ, ದೋಷಗಳನ್ನು ಕಂಡುಹಿಡಿಯುವುದು
+## ಕಲಿಕೆಯ ಗುರಿಗಳು
 
-## ಕಲಿತ ಫಲಿತಾಂಶಗಳು
+ಈ ಮಾರ್ಗದರ್ಶಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ ನಂತರ, ನೀವು:
+- AI ಏಜೆಂಟ್‌ಗಳೇನು ಮತ್ತು ಅವು ಚಾಟ್‌ಬಾಟ್‌ಗಳಿಂದ ಹೇಗೆ ಭಿನ್ನವಾಗಿವೆ ಎಂಬುದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವಿರಿ
+- AZD ಬಳಸಿ ಪೂರ್ವನಿರ್ಮಿತ AI ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ನಿಯೋಜಿಸುವಿರಿ
+- ಕಸ್ಟಮ್ ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ Foundry Agents ಅನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುವಿರಿ
+- ಮೂಲಭೂತ ಏಜೆಂಟ್ ವಿನ್ಯಾಸಗಳನ್ನು ಅಳವಡಿಸುವಿರಿ (ಪರಿಕರಗಳ ಬಳಕೆ, RAG, ಬಹು-ಏಜೆಂಟ್)
+- ನಿಯೋಜಿತ ಏಜೆಂಟ್‌ಗಳನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ ಡೀಬಗ್ ಮಾಡುವಿರಿ
 
-ಪೂರ್ಣಗೊಳಿಸಿದ ಮೇಲೆ, ನೀವು:
-- ಒಮ್ಮೆ ಆಜ್ಞೆಯಿಂದ Azure ಗೆ AI ಏಜೆಂಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿಯೋಜಿಸಬಹುದು
-- ಏಜೆಂಟ್ ಸಾಧನಗಳು ಮತ್ತು ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಸಂರಚಿಸಬಹುದು
-- ರಿಟ್ರೀವಲ್-ಆಗ್ಮೆಂಟೆಡ್ ಜನರೇಶನ್ (RAG) ಅನ್ನು ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಅನುಷ್ಠಾನಗೊಳಿಸಬಹುದು
-- ಸಂಕೀರ್ಣ ಕಾರ್ಯವಿಧಾನಗಳಿಗಾಗಿ ಬಹು-ಏಜೆಂಟ್ ವಾಸ್ತುಶಿಲ್ಪಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸಬಹುದು
-- ಸಾಮಾನ್ಯ ಏಜೆಂಟ್ ನಿಯೋಜನೆ ಸಮಸ್ಯೆಗಳನ್ನು ಪರಿಹರಿಸಬಹುದು
+## ಕಲಿಕೆಯ ಫಲಿತಾಂಶಗಳು
+
+ಪೂರ್ಣಗೊಳಿಸಿದ ನಂತರ, ನೀವು ಇವುಗಳನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ:
+- ಒಂದೇ ಆಜ್ಞೆಯೊಂದಿಗೆ AI ಏಜೆಂಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು Azureಗೆ ನಿಯೋಜಿಸುವುದು
+- ಏಜೆಂಟ್ ಪರಿಕರಗಳು ಮತ್ತು ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುವುದು
+- ಪುನಃಪ್ರಾಪ್ತಿ-ವರ್ಧಿತ ಉತ್ಪಾದನೆಯನ್ನು ಅಳವಡಿಸುವುದು (RAG) ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ
+- ಸಂಕೀರ್ಣ ಕಾರ್ಯಪ್ರವಾಹಗಳಿಗಾಗಿ ಬಹು-ಏಜೆಂಟ್ ವಾಸ್ತುಶಿಲ್ಪಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸುವುದು
+- ಸಾಮಾನ್ಯ ಏಜೆಂಟ್ ನಿಯೋಜನೆ ಸಮಸ್ಯೆಗಳನ್ನು ಪರಿಹರಿಸುವುದು
 
 ---
 
-## 🤖 ಏಜೆಂಟ್ ನ ವಿಶೇಷತೆ ಚಾಟ್‌ಬಾಟ್ ನಿಂದ ಏನು ಬೇರೆ?
+## 🤖 ಚಾಟ್‌ಬಾಟ್‌ಗಿಂತ ಏಜೆಂಟ್ ಹೇಗೆ ಭಿನ್ನ?
 
 | ವೈಶಿಷ್ಟ್ಯ | ಚಾಟ್‌ಬಾಟ್ | AI ಏಜೆಂಟ್ |
 |---------|---------|----------|
-| **ವರ್ತನೆ** | ಪ್ರಾಂಪ್ಟ್‌ಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುವುದು | ಸ್ವಾಯತ್ತ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುವುದು |
-| **ಟೂಲ್ಸ್** | ಇಲ್ಲ | API ಗಳು ಕರೆ ಮಾಡಬಹುದು, ಹುಡುಕಬಹುದು, ಕೋಡ್ ನಡಿಸಬಹುದು |
-| **ಸ್ಮೃತಿ** | ಸೆಷನ್ ಆಧಾರಿತ ಮಾತ್ರ | ಸೆಷನ್ ಗಳಾದ ಮೇಲೆ ಸ್ಮೃತಿ ಇರುತ್ತದೆ |
-| **ಯೋಜನೆ** | ಒಂದೇ ಪ್ರತಿಕ್ರಿಯೆ | ಬಹು ಹಂತದ ತರ್ಕ |
-| **ಸಹಕಾರ** | ಒಂದೇ ಘಟಕ | ಇತರೆ ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಬಹುದು |
+| **ನಡವಳಿಕೆ** | ಪ್ರಾಂಪ್ಟ್‌ಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ | ಸ್ವಾಯತ್ತವಾಗಿ ಕ್ರಮಗಳನ್ನು ಕೈಗೊಳ್ಳುತ್ತದೆ |
+| **ಪರಿಕರಗಳು** | ಪುನಃಪ್ರಾಪ್ತಿ ಅಥವಾ ಪರಿಕರಗಳನ್ನು ಬಳಸಬಹುದು | ಸಾಮಾನ್ಯವಾಗಿ ಗುರಿ-ಆಧಾರಿತ ಚಕ್ರದಲ್ಲಿ ಪರಿಕರಗಳನ್ನು ಬಳಸುತ್ತದೆ |
+| **ಸ್ಮರಣೆ** | ಅಪ್ಲಿಕೇಶನ್‌ನ ಮೇಲೆ ಅವಲಂಬಿತ | ಸ್ಪಷ್ಟವಾಗಿ ಅಳವಡಿಸಿದಾಗ ಮಾತ್ರ ನಿರಂತರ ಸ್ಮರಣೆ |
+| **ಯೋಜನೆ** | ಒಂದೇ ಪ್ರತಿಕ್ರಿಯೆ | ಬಹು-ಹಂತದ ತರ್ಕ |
+| **ಸಹಯೋಗ** | ಒಂದೇ ಘಟಕ | ಇತರ ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಬಹುದು |
 
 ### ಸರಳ ಹೋಲಿಕೆ
 
-- **ಚಾಟ್‌ಬಾಟ್** = ಮಾಹಿತಿ ಡೆಸ್ಕ್ನಲ್ಲಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವ ಸಹಾಯಕ ವ್ಯಕ್ತಿ
-- **AI ಏಜೆಂಟ್** = ಕರೆಗಳನ್ನು ಮಾಡಬಹುದಾದ, ನೇಮಕಾತಿಗಳನ್ನು ಬುಕ್ ಮಾಡುವ, ಮತ್ತು ನಿಮ್ಮ ಪರ ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸುವ ವೈಯಕ್ತಿಕ ಸಹಾಯಕ
+- **ಚಾಟ್‌ಬಾಟ್** = ಮಾಹಿತಿ ಮೇಜಿನಲ್ಲಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವ ಸಹಾಯಕ ವ್ಯಕ್ತಿ
+- **AI ಏಜೆಂಟ್** = ನಿಮಗಾಗಿ ಕರೆಗಳನ್ನು ಮಾಡಿ, ಸಮಯ ನಿಗದಿಪಡಿಸಿ, ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಬಲ್ಲ ವೈಯಕ್ತಿಕ ಸಹಾಯಕ
 
 ---
 
 ## 🚀 ತ್ವರಿತ ಪ್ರಾರಂಭ: ನಿಮ್ಮ ಮೊದಲ ಏಜೆಂಟ್ ಅನ್ನು ನಿಯೋಜಿಸಿ
 
-### ಆಯ್ಕೆ 1: Foundry Agents ಟೆಂಪ್ಲೇಟ್ (ಬಾವುದು)
+ಒಂದು ಆಯ್ಕೆಯನ್ನು **ಹೊಸ ಖಾಲಿ ಕಾರ್ಯನಿರ್ವಹಣಾ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ**. ಕೊನೆಯಲ್ಲಿರುವ `.` ಅಲ್ಲಿ ಆರಂಭಿಸುತ್ತದೆ; ಸ್ಪಷ್ಟ ಗಮ್ಯಸ್ಥಾನ ನೀಡದಿದ್ದರೆ, ಪ್ರಸ್ತುತ AZD ಟೆಂಪ್ಲೇಟ್ ಹೆಸರಿನ ಉಪಡೈರೆಕ್ಟರಿಯನ್ನು ರಚಿಸಬಹುದು, ಮತ್ತು ನಿಮ್ಮ ಶೆಲ್‌ನ ಡೈರೆಕ್ಟರಿಯನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ. ಪ್ರತ್ಯೇಕ ಟೆಂಪ್ಲೇಟ್‌ಗಳ/ಪರಿಸರಗಳನ್ನು ಪ್ರತ್ಯೇಕ ಡೈರೆಕ್ಟರಿಗಳಲ್ಲಿ ಇರಿಸಿ.
+
+ಕೆಳಗಿನ ಸಮಯದ/ವೆಚ್ಚದ ಶ್ರೇಣಿಗಳು ಕೇವಲ ಉದಾಹರಣೆಗೆ; ಪರಿಶೀಲಿಸಲಾದ ದರಗಳಲ್ಲ. ನಿಯೋಜನೆಗೂ ಮೊದಲು ಪ್ರತಿ ಮಾದರಿಯ ಪ್ರಸ್ತುತ ಪೂರ್ವಾಪೇಕ್ಷೆಗಳು, ಬೆಲೆ, ಮಾದರಿ ಕೋಟಾ ಮತ್ತು ಐಚ್ಛಿಕ ಸೇವೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.
+
+### ಆಯ್ಕೆ 1: Foundry Agents ಟೆಂಪ್ಲೇಟ್ (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)
 
 ```bash
-# AI ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟನ್ನು ಪ್ರಾರಂಭಿಸಿ
-azd init --template get-started-with-ai-agents
+# Initialize the AI agents template
+azd init --template get-started-with-ai-agents .
 
-# ಅಝೂರ್‌ಗೆ ನಿಯೋಜಿಸಿ
+# Deploy to Azure
 azd up
 ```
 
-**ಯಾವುವು ನಿಯೋಜನೆ ಆಗುತ್ತದೆ:**
-- ✅ Foundry Agents
-- ✅ Microsoft Foundry ಮಾದರಿಗಳು (gpt-4.1)
-- ✅ Azure AI Search (RAG ಗಾಗಿ)
-- ✅ Azure Container Apps (ವೆಬ್ ಇಂಟರ್ಫೇಸ್)
-- ✅ ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ (ನಿಗಾ)
+**ಏನು ನಿಯೋಜನೆಯಾಗುತ್ತದೆ:** ಮಾದರಿಯ ಪ್ರಸ್ತುತ ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಿದ ಆಯ್ಕೆಗಳು ಮಾದರಿ, ಪರಿಕರಗಳು, ಹೋಸ್ಟಿಂಗ್ ಹಾಗೂ ಮೇಲ್ವಿಚಾರಣಾ ಸಂಪನ್ಮೂಲಗಳನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ. ಒದಗಿಸುವ ಮೊದಲು ಅದರ README ಮತ್ತು `infra/` ಪರಿಶೀಲಿಸಿ; ಪ್ರತಿಯೊಂದು ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟ್‌ನಲ್ಲೂ Search ಅಥವಾ ವೆಬ್ ಇಂಟರ್‌ಫೇಸ್ ಇರುತ್ತದೆಂದು ಊಹಿಸಬೇಡಿ.
 
 **ಸಮಯ:** ~15-20 ನಿಮಿಷಗಳು
-**ಖರ್ಚು:** ~₹8,000-12,000/ತಿಂಗಳು (ಅಭಿವೃದ್ಧಿ)
+**ವೆಚ್ಚ:** ~$100-150/ತಿಂಗಳು (ಅಭಿವೃದ್ಧಿ)
 
-### ಆಯ್ಕೆ 2: OpenAI ಏಜೆಂಟ್ ಪ್ರಾಂಪ್ಟಿ ಮೂಲಕ
+### ಆಯ್ಕೆ 2: Prompty ಜೊತೆಗಿನ ಸೃಜನಾತ್ಮಕ ಬರವಣಿಗೆ ಏಜೆಂಟ್‌ಗಳು
 
 ```bash
-# Prompty-ಆಧಾರಿತ ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟನ್ನು ಪ್ರಾರಂಭಿಸಿ
-azd init --template agent-openai-python-prompty
+# Initialize the Prompty-based agent template
+azd init --template https://github.com/Azure-Samples/contoso-creative-writer .
 
-# ಅಜೂರ್‌ಗೆ ನಿಯೋಜಿಸಿ
+# Deploy to Azure
 azd up
 ```
 
-**ಯಾವುವು ನಿಯೋಜನೆ ಆಗುತ್ತದೆ:**
-- ✅ Azure ಫಂಕ್ಷನ್ಸ್ (ಸರ್ವರ್‌ಲೆಸ್ ಏಜೆಂಟ್ ಕಾರ್ಯಾಚರಣೆ)
-- ✅ Microsoft Foundry ಮಾದರಿಗಳು
-- ✅ ಪ್ರಾಂಪ್ಟಿ ಕಾನ್ಫಿಗರೇಶನ್ ಫೈಲ್ಗಳು
-- ✅ ಸ್ಯಾಂಪಲ್ ಏಜೆಂಟ್ ಅನುಷ್ಠಾನ
+**ಏನು ನಿಯೋಜನೆಯಾಗುತ್ತದೆ:** FastAPI/Azure OpenAI, Bing Grounding ಮತ್ತು Azure AI Search ಬಳಸುವ Prompty ಬಹು-ಏಜೆಂಟ್ ಬರವಣಿಗೆ ಮಾದರಿ. ಹಿಂದಿನ `agent-openai-python-prompty` ರೆಪೊಸಿಟರಿ ಈಗ ಇಲ್ಲಿಗೆ ಮರುನಿರ್ದೇಶಿಸುತ್ತದೆ; ಇದು ಕನಿಷ್ಠ Azure Functions ಹವಾಮಾನ-ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟ್ ಅಲ್ಲ. ಹೋಸ್ಟಿಂಗ್, ಮಾದರಿ ಕೋಟಾ ಮತ್ತು Bing Grounding ಪೂರ್ವಾಪೇಕ್ಷೆಗಳಿಗಾಗಿ ಅದರ ಪ್ರಸ್ತುತ README ಅನುಸರಿಸಿ.
 
 **ಸಮಯ:** ~10-15 ನಿಮಿಷಗಳು
-**ಖರ್ಚು:** ~₹4,000-8,000/ತಿಂಗಳು (ಅಭಿವೃದ್ಧಿ)
+**ವೆಚ್ಚ:** ~$50-100/ತಿಂಗಳು (ಅಭಿವೃದ್ಧಿ)
 
 ### ಆಯ್ಕೆ 3: RAG ಚಾಟ್ ಏಜೆಂಟ್
 
 ```bash
-# RAG ಚಾಟ್ ಟೆಂಪ್ಲೇಟನ್ನು ಪ್ರಾರಂಭಿಸಿ
-azd init --template azure-search-openai-demo
+# Initialize RAG chat template
+azd init --template azure-search-openai-demo .
 
-# Azure ಗೆ ನಿಯೋಜಿಸಿ
+# Deploy to Azure
 azd up
 ```
 
-**ಯಾವುವು ನಿಯೋಜನೆ ಆಗುತ್ತದೆ:**
-- ✅ Microsoft Foundry ಮಾದರಿಗಳು
-- ✅ Azure AI Search ಸಮೀಪ ದತ್ತಾಂಶದೊಂದಿಗೆ
-- ✅ ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕ್ರಿಯೆ ಪೈಪ್‌ಲೈನ್
-- ✅ ಉಲ್ಲೇಖಗಳುಳ್ಳ ಚಾಟ್ ಇಂಟರ್ಫೇಸ್
+**ಏನು ನಿಯೋಜನೆಯಾಗುತ್ತದೆ:**
+- ✅ Microsoft Foundry Models
+- ✅ ಮಾದರಿ ಡೇಟಾದೊಂದಿಗೆ Azure AI Search
+- ✅ ಡಾಕ್ಯುಮೆಂಟ್ ಸಂಸ್ಕರಣಾ ಪೈಪ್‌ಲೈನ್
+- ✅ ಉಲ್ಲೇಖಗಳಿರುವ ಚಾಟ್ ಇಂಟರ್‌ಫೇಸ್
 
 **ಸಮಯ:** ~15-25 ನಿಮಿಷಗಳು
-**ಖರ್ಚು:** ~₹6,500-12,000/ತಿಂಗಳು (ಅಭಿವೃದ್ಧಿ)
+**ವೆಚ್ಚ:** ~$80-150/ತಿಂಗಳು (ಅಭಿವೃದ್ಧಿ)
 
-### ಆಯ್ಕೆ 4: AZD AI ಏಜೆಂಟ್ ಆರಂಭ (ಮ್ಯಾನಿಫೆಸ್ಟ್- ಅಥವಾ ಟೆಂಪ್ಲೇಟ್ ಆಧಾರಿತ ಪ್ರಿವ್ಯೂ)
+### ಆಯ್ಕೆ 4: GA Foundry ಬಂಡಲ್‌ನೊಂದಿಗೆ ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್
 
-ನಿಮಗೆ ಏಜೆಂಟ್ ಮ್ಯಾನಿಫೆಸ್ಟ್ ಫೈಲ್ ಇದ್ದರೆ, ನೀವು `azd ai` ಆಜ್ಞೆಯನ್ನು ನೇರವಾಗಿ Foundry ಏಜೆಂಟ್ ಸೇವೆ ಪ್ರಾಜೆಕ್ಟ್ ಸ್ಕ್ಯಾಫೋಲ್ಡ್ ಮಾಡಲು ಬಳಸಿ. ಇತ್ತೀಚಿನ ಪ್ರಿವ್ಯೂ ಬಿಡುಗಡೆಗಳು ಟೆಂಪ್ಲೇಟ್ ಆಧಾರಿತ ಆರಂಭಿಕ പിന്തുണವನ್ನು ಸೇರಿಸಿದ್ದರಿಂದ, ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾದ ವಿಸ್ತರಣೆಯ ಆವೃತ್ತಿಯ ಮೇಲೆ ಅವಲಂಬಿಸಿ ಪ್ರಾಂಪ್ಟ್ ಹಾದಿ ಸ್ವಲ್ಪ ವ್ಯತ್ಯಾಸವಾಗಬಹುದು.
+ಮೂಲಭೂತ Python Agent Framework Responses API ಮಾದರಿಗಾಗಿ [ಸಂಪೂರ್ಣ ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ಮಾರ್ಗದರ್ಶಿ](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ಬಳಸಿ. ಈ ಕೋಡ್-ನಿಯೋಜನಾ ಮಾರ್ಗಕ್ಕೆ Python 3.13+, ಪ್ರಸ್ತುತ uv, Foundry ಅನುಮತಿಗಳು ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಮಾದರಿ ಕೋಟಾ ಅಗತ್ಯ. Azure CLI ರುಜುವಾತುಗಳನ್ನು ಬಳಸುವಾಗ ಸ್ಥಳೀಯ SDK ಕರೆಗಳಿಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ದೃಢೀಕರಿಸಿ.
 
 ```bash
-# AI ಏಜೆಂಟ್ ಗಳ ವಿಸ್ತರಣೆಯನ್ನು ಸ್ಥಾಪಿಸಿ
-azd extension install azure.ai.agents
-
-# वैकल्पिक: ಸ್ಥಾಪಿಸಲಾದ ಪೂರ್ವದರ್ಶನ ಆವೃತ್ತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ
-azd extension show azure.ai.agents
-
-# ಏಜೆಂಟ್ ಘೋಷಣಾಪತ್ರದಿಂದ ಪ್ರಾರಂಭಿಸಿ
-azd ai agent init -m agent-manifest.yaml
-
-# ಅಜೂರ್ ಗೆ ವಿನ್ಯಾಸಗೊಳಿಸಿ
-azd up
-
-# ವಿನ್ಯಾಸಗೊಳಿಸಿದ ಏಜೆಂಟ್ ಅನ್ನು ಪರೀಕ್ಷಿಸಿ (ವिलಂಬ ಮತ್ತು ಮೊದಲ ಬයිಟ್ ಸಮಯವನ್ನು ತೋರಿಸುತ್ತದೆ)
-azd ai agent invoke
+azd auth login
+azd ext install microsoft.foundry
 ```
 
-**`azd ai agent init` ಮತ್ತು `azd init --template` ಬಳಕೆಯ ಸಮಯ:**
+ಖಾಲಿ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ ಮಾದರಿಯನ್ನು ಆರಂಭಿಸಿ:
 
-| 접근 방식 | ಉತ್ತಮದು | ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ |
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
+```
+
+ಹೊಸ ಅಥವಾ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಪ್ರಾಜೆಕ್ಟ್ ಆಯ್ಕೆಮಾಡಿ, `azure.yaml`ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಚಲಾಯಿಸಿ `azd provision`. Agent Inspector ತೆರೆಯಲು `azd ai agent run` ಬಳಸಿ; ಅದೇ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿರುವ ಮತ್ತೊಂದು ಟರ್ಮಿನಲ್‌ನಿಂದ `azd ai agent invoke --local "Explain how this agent is hosted."`ಚಲಾಯಿಸಿ. ಸ್ಥಳೀಯವಾಗಿ ಪರಿಶೀಲಿಸಿದ ನಂತರ, ನಿಯೋಜಿತ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹೋಲಿಸಲು `azd deploy` ಮತ್ತು `azd ai agent invoke "Explain how this agent is hosted."` ಬಳಸಿ. Foundry ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಮೂಲವನ್ನು ದೂರದಿಂದಲೇ ನಿರ್ಮಿಸುತ್ತದೆ; ಸ್ಥಳೀಯ ಕಂಟೇನರ್ ನಿರ್ಮಾಣ ಅಗತ್ಯವಿಲ್ಲ.
+
+**ಯಾವಾಗ ಬಳಸಬೇಕು `azd ai agent init` ಇದನ್ನು; `azd init --template`:**
+
+| ವಿಧಾನ | ಅತ್ಯುತ್ತಮ ಬಳಕೆ | ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ |
 |----------|----------|------|
-| `azd init --template` | ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮಾದರಿ ಅಪ್ಲಿಕೇಶನಿನಿಂದ ಪ್ರಾರಂಭಿಸುವುದು | ಕೋಡ್ + ಇನ್‌ಫ್ರಾ ಇದ್ದ ಪೂರ್ಣ ಟೆಂಪ್ಲೇಟ್ ರೆಪೊ ಕ್ಲೋನ್ ಮಾಡುವುದು |
-| `azd ai agent init -m` | ನಿಮ್ಮ ಸ್ವಂತ ಏಜೆಂಟ್ ಮ್ಯಾನಿಫೆಸ್ಟ್ ನಿಂದ ನಿರ್ಮಾಣ | ನಿಮ್ಮ ಏಜೆಂಟ್ ವ್ಯಾಖ್ಯಾನದ ಆಧಾರದ ಮೇಲೆ ಪ್ರಾಜೆಕ್ಟ್ ರಚನೆ ಮಾಡುತ್ತದೆ |
+| `azd init --template` | ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮಾದರಿ ಅಪ್ಲಿಕೇಶನ್‌ನಿಂದ ಪ್ರಾರಂಭಿಸುವುದು | ಕೋಡ್ + ಮೂಲಸೌಕರ್ಯವಿರುವ ಸಂಪೂರ್ಣ ಟೆಂಪ್ಲೇಟ್ ರೆಪೊವನ್ನು ಕ್ಲೋನ್ ಮಾಡುತ್ತದೆ |
+| `azd ai agent init --template` | ಪ್ರಸ್ತುತ Foundry ಏಜೆಂಟ್ ಪ್ರಾಜೆಕ್ಟ್ ಅಳವಡಿಸಿಕೊಳ್ಳುವುದು | ಒಂದು `azure.yaml` ಪ್ರಾಜೆಕ್ಟ್ ಡಾಕ್ಯುಮೆಂಟ್ ಮತ್ತು ಅದರ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ಬಳಸುತ್ತದೆ |
 
-> **ಟಿಪ್:** ಕಲಿಯುತ್ತಿರುವಾಗ `azd init --template` ಬಳಸಿ (ಮೇಲಿನ ಆಯ್ಕೆಗಳು 1-3). ನಿಮ್ಮ ಸ್ವಂತ ಮ್ಯಾನಿಫೆಸ್ಟ್ ಗಳೊಂದಿಗೆ ಉತ್ಪಾದನಾ ಏಜೆಂಟ್ ಗಳನ್ನು ನಿರ್ಮಿಸುವಾಗ `azd ai agent init` ಬಳಸಿ.
+> **ಸಲಹೆ:** ಆಯ್ಕೆಗಳು 1-3 ಸಂಪೂರ್ಣ ಅಪ್ಲಿಕೇಶನ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳಿಂದ ಆರಂಭವಾಗುತ್ತವೆ; ಆಯ್ಕೆ 4 GA ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ಕಲಿಸುತ್ತದೆ. ಈ ಆರಂಭಿಕ ಆಜ್ಞೆಗಳಲ್ಲಿ ಯಾವುದೂ ಹಳೆಯ ಏಜೆಂಟ್ ಮ್ಯಾನಿಫೆಸ್ಟ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ಥಳಾಂತರಿಸುವುದಿಲ್ಲ. ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಪ್ರಾಜೆಕ್ಟ್‌ಗೆ ನೇರ ಏಜೆಂಟ್ ವ್ಯಾಖ್ಯಾನವನ್ನು ಸೇರಿಸಲು, ನೋಡಿ [ಆರಂಭಿಕರಣ ಮತ್ತು ಸ್ಥಳಾಂತರ ಮಾರ್ಗದರ್ಶನ](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init).
 
-`azd up` ನಂತರ, అదే ವಿಸ್ತರಣೆ ನಿಮ್ಮನ್ನು ಏಜೆಂಟ್ ಜೀವನಚಕ್ರದ ಮುಂದಿನ ಹಂತಗಳಲ್ಲಿ ಸಹಾಯಿಸುತ್ತದೆ: ಪರೀಕ್ಷೆಗಾಗಿ `azd ai agent invoke`, ಗುಣಮಟ್ಟವನ್ನು ಅಳೆಯಲು ಮತ್ತು ಉತ್ತಮಗೊಳಿಸಲು `azd ai agent eval generate` ಮತ್ತು `azd ai agent optimize`, ಮತ್ತು resources cleaned up ಮಾಡಲು `azd ai agent delete`. ಸಂಪೂರ್ಣ ಸೂಚನೆಗಾಗಿ [AZD AI CLI ಆಜ್ಞೆಗಳು](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) ನೋಡಿ.
+ಸ್ಥಾಪಿಸಿ `azure.ai.evaluations` ಪರೀಕ್ಷಾ ಡೇಟಾವನ್ನು ರಚಿಸಿ ಪರಿಶೀಲಿಸಲು ಪ್ರತ್ಯೇಕವಾಗಿ/ರೂಬ್ರಿಕ್‌ಗಳನ್ನು ರಚಿಸಿ, ಮೌಲ್ಯಮಾಪನವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಬಳಸಿ ಚಲಾಯಿಸಿ `azd ai eval`. ಹೊಂದಾಣಿಕೆಯ ಮೌಲ್ಯಮಾಪನವನ್ನು ಆಪ್ಟಿಮೈಸೇಶನ್ ಮರುಬಳಕೆ ಮಾಡಬಹುದು; ಅಭ್ಯರ್ಥಿಯನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ನಿಯೋಜಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ. ಅನುಸರಿಸಿ [ಮೌಲ್ಯಮಾಪನ ಕಾರ್ಯಪ್ರವಾಹ](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) ಮತ್ತು [ಆಪ್ಟಿಮೈಸೇಶನ್ ಸ್ಥಳಾಂತರ](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration) ಹಳೆಯ ಉದಾಹರಣೆಗಳನ್ನು ಮರುಬಳಕೆ ಮಾಡುವ ಮೊದಲು. ಸ್ವಚ್ಛಗೊಳಿಸಲು, ಮರುಬಳಸಿದ Foundry ಪ್ರಾಜೆಕ್ಟ್‌ನ ಸಂಪನ್ಮೂಲಗಳು `azd down`ನಂತರವೂ ಉಳಿಯುತ್ತವೆ; ಹೊಸದಾಗಿ ರಚಿಸಿದ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಸಂಪನ್ಮೂಲ ಗುಂಪು ಅಳಿಸಲ್ಪಡುತ್ತದೆ. ನೋಡಿ [ಮಾರ್ಗದರ್ಶಿಯ ಸ್ವಚ್ಛಗೊಳಿಸುವ ಸೂಚನೆಗಳು](microsoft-foundry-integration.md#7-clean-up-deliberately).
 
 ---
 
 ## 🏗️ ಏಜೆಂಟ್ ವಾಸ್ತುಶಿಲ್ಪ ಮಾದರಿಗಳು
 
-### ಮಾದರಿ 1: ಸಾಧನಗಳಿರುವ ಏಕ ಏಜೆಂಟ್
+### ಮಾದರಿ 1: ಪರಿಕರಗಳಿರುವ ಏಕೈಕ ಏಜೆಂಟ್
 
-ಅತ್ಯಂತ ಸರಳ ಏಜೆಂಟ್ ಮಾದರಿ - ಒಂದೇ ಏಜೆಂಟ್ ಆಗಿ ಬಹು ಸಾಧನಗಳನ್ನು ಬಳಕೆ ಮಾಡುತ್ತದೆ.
+ಅತ್ಯಂತ ಸರಳ ಏಜೆಂಟ್ ಮಾದರಿ - ಹಲವು ಪರಿಕರಗಳನ್ನು ಬಳಸಬಲ್ಲ ಒಂದು ಏಜೆಂಟ್.
 
 ```mermaid
 graph TD
-    UI[ಬಳಕೆದಾರ ಇಂಟರ್ಫೇಜ್] --> Agent[AI ಏಜೆಂಟ್<br/>gpt-4.1]
-    Agent --> Search[ಹುಡುಕು ಸಾಧನ]
-    Agent --> Database[ಡೇಟಾಬೇಸ್ ಸಾಧನ]
-    Agent --> API[API ಸಾಧನ]
+    UI[User Interface] --> Agent[AI Agent<br/>gpt-4.1]
+    Agent --> Search[Search Tool]
+    Agent --> Database[Database Tool]
+    Agent --> API[API Tool]
 ```
 
-**ಉತ್ತಮವಾಗಿದೆ:**
+**ಇದಕ್ಕೆ ಸೂಕ್ತ:**
 - ಗ್ರಾಹಕ ಬೆಂಬಲ ಬಾಟ್‌ಗಳು
-- ಸಂಶೋಧನಾ ಸಹಾಯಕರಾಗಿರುವವರು
-- ದತ್ತಾಂಶ ವಿಶ್ಲೇಷಣೆ ಏಜೆಂಟ್‌ಗಳು
+- ಸಂಶೋಧನಾ ಸಹಾಯಕರು
+- ಡೇಟಾ ವಿಶ್ಲೇಷಣಾ ಏಜೆಂಟ್‌ಗಳು
 
-**AZD ಟೆಂಪ್ಲೇಟ್:** `azure-search-openai-demo`
+**ಸಂಬಂಧಿತ ಅಪ್ಲಿಕೇಶನ್ ಮಾದರಿ:** `azure-search-openai-demo` RAG ಅನ್ನು ತೋರಿಸುತ್ತದೆ; ಸಾಮಾನ್ಯ ಅನಿಯಂತ್ರಿತ-ಪರಿಕರ ಏಜೆಂಟ್ ಚಕ್ರವನ್ನಲ್ಲ.
 
-### ಮಾದರಿ 2: RAG ಏಜೆಂಟ್ (ರಿಟ್ರೀವಲ್-ಆಗ್ಮೆಂಟೆಡ್ ಜನರೇಶನ್)
+### ಮಾದರಿ 2: RAG ಏಜೆಂಟ್ (ಪುನಃಪ್ರಾಪ್ತಿ-ವರ್ಧಿತ ಉತ್ಪಾದನೆ)
 
-ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ತಯಾರಿಸುವ ಮೊದಲು ಸಂಬಂಧಿತ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ರಿಟ್ರೀವ್ ಮಾಡುವ ಏಜೆಂಟ್.
+ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ರಚಿಸುವ ಮೊದಲು ಸಂಬಂಧಿತ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಮರಳಿ ಪಡೆಯುವ ಏಜೆಂಟ್.
 
 ```mermaid
 graph TD
-    Query[ಬಳಕೆದಾರರ ಪ್ರಶ್ನೆ] --> RAG[RAG ಏಜೆಂಟ್]
-    RAG --> Vector[ವೆಕ್ಟರ್ ಹುಡುಕಾಟ]
+    Query[User Query] --> RAG[RAG Agent]
+    RAG --> Vector[Vector Search]
     RAG --> LLM[LLM<br/>gpt-4.1]
     Vector -- Documents --> LLM
-    LLM --> Response[ಉಲ್ಲೇಖಗಳ ಜೊತೆಗೆ ಪ್ರತಿಕ್ರಿಯೆ]
+    LLM --> Response[Response with Citations]
 ```
 
-**ಉತ್ತಮವಾಗಿದೆ:**
-- ಎಂಟರ್ಪ್ರೈಸ್ ಜ್ಞಾನ ಆಧಾರಿತ ಏಜೆಂಟ್‌ಗಳು
+**ಇದಕ್ಕೆ ಸೂಕ್ತ:**
+- ಉದ್ಯಮ ಜ್ಞಾನ ಆಧಾರಗಳು
 - ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಶ್ನೋತ್ತರ ವ್ಯವಸ್ಥೆಗಳು
-- ಅನುಕೂಲತೆ ಮತ್ತು ಹಕ್ಕುಪತ್ರ ಸಂಶೋಧನೆ
+- ಅನುಸರಣೆ ಮತ್ತು ಕಾನೂನು ಸಂಶೋಧನೆ
 
 **AZD ಟೆಂಪ್ಲೇಟ್:** `azure-search-openai-demo`
 
 ### ಮಾದರಿ 3: ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆ
 
-ಸಂಕೀರ್ಣ ಕಾರ್ಯಗಳಿಗೆ ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡುವ ಹಲವಾರು ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳು.
+ಸಂಕೀರ್ಣ ಕಾರ್ಯಗಳಿಗಾಗಿ ಒಟ್ಟಿಗೆ ಕೆಲಸ ಮಾಡುವ ಹಲವು ವಿಶೇಷ ಪರಿಣತಿಯ ಏಜೆಂಟ್‌ಗಳು.
 
 ```mermaid
 graph TD
-    Orchestrator[ಸಂಯೋಜಕ ಏಜೆಂಟ್] --> Research[ಸಂಶೋಧನಾ ಏಜೆಂಟ್<br/>gpt-4.1]
-    Orchestrator --> Writer[ಲೇಖಕ ಏಜೆಂಟ್<br/>gpt-4.1-ಮಿನಿ]
-    Orchestrator --> Reviewer[ವಿಮರ್ಶಕ ಏಜೆಂಟ್<br/>gpt-4.1]
+    Orchestrator[Orchestrator Agent] --> Research[Research Agent<br/>gpt-4.1]
+    Orchestrator --> Writer[Writer Agent<br/>gpt-4.1-mini]
+    Orchestrator --> Reviewer[Reviewer Agent<br/>gpt-4.1]
 ```
 
-**ಉತ್ತಮವಾಗಿದೆ:**
+**ಇದಕ್ಕೆ ಸೂಕ್ತ:**
 - ಸಂಕೀರ್ಣ ವಿಷಯ ರಚನೆ
-- ಬಹು ಹಂತದ ಕಾರ್ಯಪಥಗಳು
-- ವಿಭಿನ್ನ ತಜ್ಞತೆ ಅಗತ್ಯವಿರುವ ಕಾರ್ಯಗಳು
+- ಬಹು-ಹಂತದ ಕಾರ್ಯಪ್ರವಾಹಗಳು
+- ವಿಭಿನ್ನ ಪರಿಣತಿ ಅಗತ್ಯವಿರುವ ಕಾರ್ಯಗಳು
 
-**ಹೆಚ್ಚು ತಿಳಿಯಿರಿ:** [ಬಹು-ಏಜೆಂಟ್ ಸಂಯೋಜನಾ ಮಾದರಿಗಳು](../chapter-06-pre-deployment/coordination-patterns.md)
+**ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ:** [ಬಹು-ಏಜೆಂಟ್ ಸಮನ್ವಯ ಮಾದರಿಗಳು](../chapter-06-pre-deployment/coordination-patterns.md)
 
 ---
 
-## ⚙️ ಏಜೆಂಟ್ ಸಾಧನಗಳ ಸಂರಚನೆ
+## ⚙️ ಏಜೆಂಟ್ ಪರಿಕರಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುವುದು
 
-ಏಜೆಂಟ್‌ಗಳು ಶಕ್ತಿಶಾಲಿಯಾಗುತ್ತವೆ ಅವರು ಸಾಧನಗಳನ್ನು ಬಳಸಲು ಸಾಮರ್ಥ್ಯದಾಗಿದ್ದಾಗ. ಇಲ್ಲಿ ಸಾಮಾನ್ಯ ಸಾಧನಗಳನ್ನು ಸಂರಚಿಸುವ ವಿಧಾನವಾಗಿದೆ:
+ಪರಿಕರಗಳನ್ನು ಬಳಸಬಲ್ಲಾಗ ಏಜೆಂಟ್‌ಗಳು ಹೆಚ್ಚು ಶಕ್ತಿಶಾಲಿಯಾಗುತ್ತವೆ. ಸಾಮಾನ್ಯ ಪರಿಕರಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುವ ವಿಧಾನ ಇಲ್ಲಿದೆ:
 
-### Foundry ಏಜೆಂಟ್‌ಗಳಲ್ಲಿ ಸಾಧನ ಸಂರಚನೆ
+### Foundry Agents ನಲ್ಲಿ ಪರಿಕರ ಕಾನ್ಫಿಗರೇಶನ್
+
+ಈ **ಕ್ಲಾಸಿಕ್ Agent Service SDK ಭಾಗ** ಇವುಗಳನ್ನು ಗುರಿಯಾಗಿರಿಸಿಕೊಂಡಿದೆ: `azure-ai-projects==1.0.0` ಮತ್ತು `azure-ai-agents==1.1.0` ಜೊತೆಗೆ `azure-identity`. ಇದು ಹೊಸ ಆವೃತ್ತಿ-ನಿರ್ದಿಷ್ಟ ಏಜೆಂಟ್‌ನ/Responses API ಅಲ್ಲ; ಪ್ರಸ್ತುತ ಕೆಲವು Foundry ಟೆಂಪ್ಲೇಟ್‌ಗಳು ಇದನ್ನು ಬಳಸುತ್ತವೆ. ಹಾಗೆಯೇ, ಇದು `azure.ai.agents` AZD ವಿಸ್ತರಣೆ (ಬೇರೆ ಪ್ಯಾಕೇಜ್)ಯನ್ನೂ ಅಲ್ಲ. ಹೊಂದಿಸಿ `PROJECT_ENDPOINT` ಕ್ಲಾಸಿಕ್ Foundry ಪ್ರಾಜೆಕ್ಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಮತ್ತು `MODEL_DEPLOYMENT_NAME` ಅನ್ನು ಈಗಾಗಲೇ ಇರುವ ಬೆಂಬಲಿತ ಮಾದರಿ ನಿಯೋಜನೆಗೆ; ಸ್ಥಳೀಯವಾಗಿ `az login` ಬಳಸಿ ದೃಢೀಕರಿಸಿ ಮತ್ತು ಅಗತ್ಯ ಪ್ರಾಜೆಕ್ಟ್ ಅನುಮತಿಗಳನ್ನು ನೀಡಿ.
 
 ```python
 # agent_config.py
+import os
 from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import FunctionTool, CodeInterpreterTool
+from azure.ai.agents.models import FunctionTool
+from azure.identity import DefaultAzureCredential
 
-# ಕಸ್ಟಮ್ ಉಪಕರಣಗಳನ್ನು ನಿರ್ಧರಿಸಿ
-search_tool = FunctionTool(
-    name="search_knowledge_base",
-    description="Search the company knowledge base for relevant documents",
-    parameters={
-        "type": "object",
-        "properties": {
-            "query": {
-                "type": "string",
-                "description": "The search query"
-            }
-        },
-        "required": ["query"]
-    }
+def search_knowledge_base(query: str) -> str:
+    """Search the demonstration knowledge base.
+
+    :param query: Search text.
+    :return: Matching demonstration information.
+    """
+    # Local fixture only, not a production search implementation.
+    return "Demo policy: returns are accepted within 30 days."
+
+project_client = AIProjectClient(
+    endpoint=os.environ["PROJECT_ENDPOINT"],
+    credential=DefaultAzureCredential(),
 )
-
-# ಉಪಕರಣಗಳೊಂದಿಗೆ ಏಜೆಂಟ್ ಅನ್ನು ರಚಿಸಿ
+search_tool = FunctionTool(functions={search_knowledge_base})
+project_client.agents.enable_auto_function_calls(search_tool)
 agent = project_client.agents.create_agent(
-    model="gpt-4.1",
+    model=os.environ["MODEL_DEPLOYMENT_NAME"],
     name="Support Agent",
-    instructions="You are a helpful support agent. Use the search tool to find relevant information.",
-    tools=[search_tool, CodeInterpreterTool()]
+    instructions="Use search_knowledge_base for policy questions. Label results as demo data.",
+    tools=search_tool.definitions,
 )
 ```
 
-### ಪರಿಸರ ಸಂರಚನೆ
+ಫಂಕ್ಷನ್ ಸ್ಕೀಮಾವನ್ನು ನೋಂದಾಯಿಸುವುದರಿಂದ ಸೇವೆಯಲ್ಲಿ Python ಕಾರ್ಯಗತಗೊಳ್ಳುವುದಿಲ್ಲ. ಈ SDKಯಲ್ಲಿ, `enable_auto_function_calls` ಜೊತೆಗೆ `agents.runs.create_and_process(...)` ನೋಂದಾಯಿತ ಕಾಲ್‌ಬ್ಯಾಕ್‌ಗಳನ್ನು ನಿಮ್ಮ ಕ್ಲೈಂಟ್ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ಚಲಾಯಿಸುತ್ತದೆ. ನೋಡಿ [ಬಿಡುಗಡೆಯಾದ SDK ಉದಾಹರಣೆ](https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-agents_1.1.0/sdk/ai/azure-ai-agents/samples/agents_tools/sample_agents_auto_function_call.py). ಕೆಲಸ ಮುಗಿದಾಗ ಕ್ಲೈಂಟ್ ಅನ್ನು ಮುಚ್ಚಿ ಮತ್ತು ಪ್ರದರ್ಶನ ಏಜೆಂಟ್‌ಗಳು ಹಾಗೂ/ಥ್ರೆಡ್‌ಗಳನ್ನು ಅಳಿಸಿ.
+
+### ಪರಿಸರ ಕಾನ್ಫಿಗರೇಶನ್
+
+ಕೆಳಗಿನ ಹೆಸರುಗಳು **ಉದಾಹರಣೆಯ ಕಸ್ಟಮ್-ಟೆಂಪ್ಲೇಟ್ ಇನ್‌ಪುಟ್‌ಗಳಾಗಿವೆ**, ಅಂತರ್ನಿರ್ಮಿತ AZD ಸ್ವಿಚ್‌ಗಳಲ್ಲ. ಮೊದಲು ಪ್ರತಿಯೊಂದು ಮೌಲ್ಯವನ್ನೂ ಇವುಗಳ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ `infra/main.parameters.json`, ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಕೋಡ್. `azd env set` ಇದೊಂದರಿಂದ ಮಾತ್ರ ಏಜೆಂಟ್‌ನ ಪರಿಕರಗಳು ಅಥವಾ ಸೂಚನೆಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.
 
 ```bash
-# ಏಜೆಂಟ್-ನಿರ್ದಿಷ್ಟ ಪರಿಸರ ಚರಗಳನ್ನು ಸೆಟ್ ಮಾಡಿ
+# Set up agent-specific environment variables
 azd env set AZURE_OPENAI_MODEL "gpt-4.1"
 azd env set AGENT_INSTRUCTIONS "You are a helpful assistant..."
 azd env set ENABLE_CODE_INTERPRETER "true"
 azd env set ENABLE_FILE_SEARCH "true"
 
-# ನವೀಕರಿಸಿದ ಸಂರಚನೆಯೊಂದಿಗೆ ನಿಯೋಜಿಸಿ
-azd deploy
+# Apply wired infrastructure and application changes
+azd up
 ```
 
 ---
 
-## 📊 ಏಜೆಂಟ್‌ಗಳ ನಿಗಾ
+## 📊 ಏಜೆಂಟ್‌ಗಳ ಮೇಲ್ವಿಚಾರಣೆ
 
-### ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಇಂಟಿಗ್ರೇಶನ್
+### Application Insights ಏಕೀಕರಣ
 
-ಎಲ್ಲಾ AZD ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟುಗಳು ನಿಗಾ ಹೋದಕ್ಕೆ ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಒಳಗೊಂಡಿವೆ:
+ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಟೆಂಪ್ಲೇಟ್ Application Insights ಅನ್ನು ಒದಗಿಸಿ, ಇನ್‌ಸ್ಟ್ರುಮೆಂಟೇಶನ್ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದರೆ:
 
 ```bash
-# ವೀಕ್ಷಣೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ
+# Open monitoring dashboard
 azd monitor --overview
 
-# ಲೈವ್ ಲಾಗ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ
+# Open the Application Insights logs view (not a streaming log tail)
 azd monitor --logs
 
-# ಲೈವ್ ಮೀಟ್ರಿಕ್ಸ್ ವೀಕ್ಷಿಸಿ
+# View live metrics
 azd monitor --live
 ```
 
-### ಟ್ರ್ಯಾಕ್ ಮಾಡುವ ಪ್ರಮುಖ ಮೆಟ್ರಿಕ್‌ಗಳು
+### ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಬೇಕಾದ ಪ್ರಮುಖ ಮೆಟ್ರಿಕ್‌ಗಳು
 
-| ಮೆಟ್ರಿಕ್ | ವರ್ಣನೆ | ಗುರಿ |
+| ಮೆಟ್ರಿಕ್ | ವಿವರಣೆ | ಗುರಿ |
 |--------|-------------|--------|
-| ಪ್ರತಿಕ್ರಿಯೆಯ ವಿಳಂಬ | ಪ್ರತಿಕ್ರಿಯೆ ಉಂಟಾಗುವ ಸಮಯ | < 5 ಸೆಕೆಂಡುಗಳು |
-| ಟೋಕನ್ ಬಳಕೆ | ಪ್ರತಿಕ್ರಿಯೆಗೆ ಟೋಕನ್ಸ್ | ವೆಚ್ಚಗಾಗಿ ನಿಗಾ |
-| ಸಾಧನ ಕರೆ ಯಶಸ್ವಿ ದರ | ಯಶಸ್ವಿಯಾದ ಸಾಧನ ಕಾರ್ಯಾಚರಣೆಗಳ % | > 95% |
-| ದೋಷ ದರ | ವಿಫಲವಾದ ಏಜೆಂಟ್ ವಿನಂತಿಗಳು | < 1% |
-| ಬಳಕೆದಾರ ತೃಪ್ತಿ | ಪ್ರತಿಕ್ರಿಯೆಗಳ ಅಂಕಗಳು | > 4.0/5.0 |
+| ಪ್ರತಿಕ್ರಿಯೆ ವಿಳಂಬ | ಪ್ರತಿಕ್ರಿಯೆ ರಚಿಸಲು ಬೇಕಾಗುವ ಸಮಯ | < 5 ಸೆಕೆಂಡುಗಳು |
+| ಟೋಕನ್ ಬಳಕೆ | ಪ್ರತಿ ವಿನಂತಿಗೆ ಟೋಕನ್‌ಗಳು | ವೆಚ್ಚದ ಮೇಲೆ ನಿಗಾ ಇರಿಸಿ |
+| ಪರಿಕರ ಕರೆ ಯಶಸ್ಸಿನ ಪ್ರಮಾಣ | ಯಶಸ್ವಿಯಾಗಿ ಕಾರ್ಯಗತಗೊಂಡ ಪರಿಕರಗಳ ಶೇಕಡಾವಾರು | > 95% |
+| ದೋಷದ ಪ್ರಮಾಣ | ವಿಫಲವಾದ ಏಜೆಂಟ್ ವಿನಂತಿಗಳು | < 1% |
+| ಬಳಕೆದಾರರ ತೃಪ್ತಿ | ಪ್ರತಿಕ್ರಿಯೆ ಅಂಕಗಳು | > 4.0/5.0 |
 
-### ಏಜೆಂಟ್‌ಗಳಿಗೆ ಕಸ್ಟಮ್ ಲಾಗಿಂಗ್
+### ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ ಕಸ್ಟಮ್ ಲಾಗಿಂಗ್
 
 ```python
 import os
 from azure.monitor.opentelemetry import configure_azure_monitor
 from opentelemetry import trace
 
-# OpenTelemetry ಜೊತೆಗೆ Azure ನಿರೀಕ್ಷಣೆಯನ್ನು ರೂಪಗೊಳಿಸಿ
+# Configure Azure Monitor with OpenTelemetry
 configure_azure_monitor(
     connection_string=os.environ["APPLICATIONINSIGHTS_CONNECTION_STRING"]
 )
@@ -309,111 +308,107 @@ tracer = trace.get_tracer(__name__)
 def log_agent_interaction(user_query, agent_response, tools_used, latency_ms):
     with tracer.start_as_current_span("agent_interaction") as span:
         span.set_attributes({
-            "user_query": user_query,
+            "query_length": len(user_query),  # Do not log raw prompts or personal data
             "response_length": len(agent_response),
             "tools_used": tools_used,
             "latency_ms": latency_ms
         })
 ```
 
-> **ಟಿಪ್:** ಅಗತ್ಯ ಪ್ಯಾಕೇಜುಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ: `pip install azure-monitor-opentelemetry opentelemetry`
+> **ಗಮನಿಸಿ:** ಅಗತ್ಯ ಪ್ಯಾಕೇಜ್ ಅನ್ನು ಸ್ಥಾಪಿಸಿ: `pip install azure-monitor-opentelemetry`. ಇದು OpenTelemetry ಅವಲಂಬನೆಗಳನ್ನು ಒಳಗೊಂಡಿದೆ; ಆಮದು ನೇಮ್‌ಸ್ಪೇಸ್‌ನ ಹೆಸರಿನ ಪ್ಯಾಕೇಜ್ ಅನ್ನು ಸ್ಥಾಪಿಸುವ ಅಗತ್ಯವಿಲ್ಲ `opentelemetry`.
 
 ---
 
 ## 💰 ವೆಚ್ಚದ ಪರಿಗಣನೆಗಳು
 
-### ಮಾದರಿಗಳ ಪ್ರಕಾರ ಮಾಸಿಕ ಅಂದಾಜು ವೆಚ್ಚಗಳು
+### ಮಾದರಿಯ ಪ್ರಕಾರ ಅಂದಾಜು ಮಾಸಿಕ ವೆಚ್ಚಗಳು
+
+ಇವು ಯೋಜನೆಗಾಗಿ ನೀಡಿದ ಅಂದಾಜು ಶ್ರೇಣಿಗಳು ಮಾತ್ರ; ದರ ಉಲ್ಲೇಖಗಳಾಗಲಿ ಖರ್ಚಿನ ಮಿತಿಗಳಾಗಲಿ ಅಲ್ಲ. ಪ್ರದೇಶ, ಮಾದರಿ ಟೋಕನ್‌ಗಳು, Search/ಕಂಪ್ಯೂಟ್ SKUಗಳು, ಪರಿಕರ ಸೆಷನ್‌ಗಳು, ಸಂಗ್ರಹಣೆ ಮತ್ತು ಟ್ರಾಫಿಕ್ ಇವುಗಳನ್ನು ಮೀರಿಸಬಹುದು. ನಿಯೋಜಿಸುವ ಮೊದಲು ಮಾದರಿಯ ವೆಚ್ಚ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು Azure ಬೆಲೆಯನ್ನು ಪರಿಶೀಲಿಸಿ `azd up`.
 
 | ಮಾದರಿ | ಅಭಿವೃದ್ಧಿ ಪರಿಸರ | ಉತ್ಪಾದನೆ |
 |---------|-----------------|------------|
-| ಏಕ ಏಜೆಂಟ್ | ₹4,000-8,000 | ₹16,000-40,000 |
-| RAG ಏಜೆಂಟ್ | ₹6,500-12,000 | ₹24,000-64,000 |
-| ಬಹು-ಏಜೆಂಟ್ (2-3 ಏಜೆಂಟ್‌ಗಳು) | ₹12,000-24,000 | ₹40,000-1,20,000 |
-| ಎಂಟರ್ಪ್ರೈಸ್ ಬಹು-ಏಜೆಂಟ್ | ₹24,000-40,000 | ₹1,20,000-4,00,000+ |
+| ಏಕೈಕ ಏಜೆಂಟ್ | $50-100 | $200-500 |
+| RAG ಏಜೆಂಟ್ | $80-150 | $300-800 |
+| ಬಹು-ಏಜೆಂಟ್ (2-3 ಏಜೆಂಟ್‌ಗಳು) | $150-300 | $500-1,500 |
+| ಉದ್ಯಮ-ಮಟ್ಟದ ಬಹು-ಏಜೆಂಟ್ | $300-500 | $1,500-5,000+ |
 
-### ವೆಚ್ಚ ತಗ್ಗಿಸುವ ಸಲಹೆಗಳು
+### ವೆಚ್ಚ ಆಪ್ಟಿಮೈಸೇಶನ್ ಸಲಹೆಗಳು
 
-1. **ಸರಳ ಕಾರ್ಯಗಳಿಗೆ gpt-4.1-mini ಬಳಸಿ**
+1. **ಸರಳ ಕಾರ್ಯಗಳಿಗಾಗಿ gpt-4.1-mini ಬಳಸಿ** (ನಿಮ್ಮ ಟೆಂಪ್ಲೇಟ್ ಈ ಇನ್‌ಪುಟ್ ಅನ್ನು ಬಳಸಿದರೆ ಮಾತ್ರ)
    ```bash
    azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
    ```
 
-2. **ಮರುಪಡೆಯುವ ಪ್ರಶ್ನೆಗಳಿಗೆ ಕ್ಯಾಶಿಂಗ್ ಅನುಷ್ಠಾನ ಮಾಡಿ**
-   ```python
-   from functools import lru_cache
-   
-   @lru_cache(maxsize=1000)
-   def get_cached_response(query_hash):
-       return agent.run(query_hash)
-   ```
+2. **ಸುರಕ್ಷಿತ, ಪುನರಾವರ್ತಿತ ಪ್ರಶ್ನೆಗಳಿಗೆ ವ್ಯಾಪ್ತಿಗೊಳಿಸಿದ ಕ್ಯಾಶಿಂಗ್ ಅಳವಡಿಸಿ.** ಕ್ಯಾಶ್ ಕೀಗೆ ಟೆನಂಟ್/ಬಳಕೆದಾರರ ದೃಢೀಕರಣ, ಮಾದರಿ ನಿಯೋಜನೆ, ಸೂಚನೆಗಳು ಮತ್ತು ಪುನಃಪ್ರಾಪ್ತಿ ಆವೃತ್ತಿಯನ್ನು ಸೇರಿಸಿ; ಅವಧಿ ಮುಕ್ತಾಯವನ್ನು ಹೊಂದಿಸಿ. ಪ್ರಕ್ರಿಯೆ-ವ್ಯಾಪಿ, ಪ್ರಶ್ನೆ-ಮಾತ್ರದ ಕ್ಯಾಶ್ ಮೂಲಕ ಖಾಸಗಿ ಸಂಭಾಷಣೆಯ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಹಂಚಬೇಡಿ. SDK ಏಜೆಂಟ್ ಆಬ್ಜೆಕ್ಟ್‌ನಲ್ಲಿ ಸಾಮಾನ್ಯ `agent.run()` ಮೆಥಡ್ ಇಲ್ಲ.
 
-3. **ಪ್ರತಿ ಕಾರ್ಯಾಚರಣೆಗೆ ಟೋಕನ್ ಮಿತಿ ನಿಗದಿಮಾಡಿ**
+3. **ಪ್ರತಿ ರನ್‌ಗೆ ಟೋಕನ್ ಮಿತಿಗಳನ್ನು ಹೊಂದಿಸಿ**
    ```python
-   # ಏಜೆಂಟ್ ಓಡಿಸುವಾಗ max_completion_tokens ನ್ನು ಸೆಟ್ ಮಾಡಿರಿ, ಸೃಜನಾತ್ಮಕ ಸಮಯದಲ್ಲಿ ಅಲ್ಲ
-   run = project_client.agents.create_run(
+   # Set max_completion_tokens when running the agent, not during creation
+   run = project_client.agents.runs.create_and_process(
        thread_id=thread.id,
        agent_id=agent.id,
-       max_completion_tokens=1000  # ಪ್ರತಿಕ್ರಿಯೆಯ ಉದ್ದವನ್ನು ಮಿತಿಪಡಿ
+       max_completion_tokens=1000  # Budget across the run; may finish as incomplete
    )
    ```
 
-4. **ಬಳಕೆಯಲ್ಲಿ ಇಲ್ಲದಾಗ ಶೂನ್ಯಕ್ಕೆ ಸ್ಕೇಲ್ ಮಾಡಿ**
+4. **ಬಳಕೆಯಲ್ಲಿಲ್ಲದಾಗ ಅರ್ಹ Container Apps ಅನ್ನು ಶೂನ್ಯಕ್ಕೆ ಸ್ಕೇಲ್ ಮಾಡಿ**
    ```bash
-   # ಕಂಟೇನರ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಶೂನ್ಯಕ್ಕೆ ಪ್ರಮಾಣಿತವಾಗುತ್ತವೆ
+   # Custom-template input: must map to template.scale.minReplicas
    azd env set MIN_REPLICAS "0"
    ```
+   ಮೂಲಸೌಕರ್ಯ ಬದಲಾವಣೆಯನ್ನು ಇದರೊಂದಿಗೆ ಅನ್ವಯಿಸಿ `azd provision` ಅಥವಾ `azd up`. ಶೂನ್ಯಕ್ಕೆ ಸ್ಕೇಲ್ ಮಾಡಲು ಸೂಕ್ತ ಟ್ರಿಗರ್ ಅಗತ್ಯ; ಇದರಿಂದ Search, ಸಂಗ್ರಹಣೆ ಅಥವಾ ಮಾದರಿ/ಪರಿಕರಗಳ ಶುಲ್ಕಗಳು ನಿಲ್ಲುವುದಿಲ್ಲ.
 
 ---
 
-## 🔧 ಏಜೆಂಟ್ ಸಮಸ್ಯಾ ನಿವಾರಣೆ
+## 🔧 ಏಜೆಂಟ್ ಸಮಸ್ಯೆ ಪರಿಹಾರ
 
 ### ಸಾಮಾನ್ಯ ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಪರಿಹಾರಗಳು
 
 <details>
-<summary><strong>❌ ಸಾಧನ ಕರೆಗಳಿಗೆ ಏಜೆಂಟ್ ಪ್ರತಿಕ್ರಿಯಿಸುವುದಿಲ್ಲ</strong></summary>
+<summary><strong>❌ ಪರಿಕರ ಕರೆಗಳಿಗೆ ಏಜೆಂಟ್ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ</strong></summary>
 
 ```bash
-# ಸಾಧನಗಳು ಸರಿಯಾಗಿ ನೋಂದಾಯಿತವಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
+# Inspect the application deployment (not the agent's registered tools)
 azd show
 
-# OpenAI ನಿಯೋಜನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ
+# Verify OpenAI deployment
 az cognitiveservices account deployment list \
   --name $AZURE_OPENAI_NAME \
   --resource-group $RG_NAME
 
-# ಏಜೆಂಟ್ ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ
+# Check agent logs
 azd monitor --logs
 ```
 
 **ಸಾಮಾನ್ಯ ಕಾರಣಗಳು:**
-- ಸಾಧನ ಕಾರ್ಯ ಸೈನ್‌ಚರ್ ಹೊಂದಿಕೆಗೆ ಫಿಟ್ ಆಗಿಲ್ಲ
-- ಅಗತ್ಯ ಅನುಮತಿಗಳು ಕೊರತೆ
-- API ಅಂತಿಮ ಬಿಂದುವು ಪ್ರವೇಶ ಸಿಗುತ್ತಿಲ್ಲ
+- ಪರಿಕರ ಫಂಕ್ಷನ್ ಸಹಿಯ ಹೊಂದಾಣಿಕೆಯಿಲ್ಲದಿರುವುದು
+- ಅಗತ್ಯ ಅನುಮತಿಗಳು ಇಲ್ಲದಿರುವುದು
+- API ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಪ್ರವೇಶಿಸಲಾಗದಿರುವುದು
 </details>
 
 <details>
-<summary><strong>❌ ಏಜೆಂಟ್ ಪ್ರತಿಕ್ರಿಯೆಗಳಲ್ಲಿ ಹೆಚ್ಚು ವಿಳಂಬ</strong></summary>
+<summary><strong>❌ ಏಜೆಂಟ್ ಪ್ರತಿಕ್ರಿಯೆಗಳಲ್ಲಿ ಹೆಚ್ಚಿನ ವಿಳಂಬ</strong></summary>
 
 ```bash
-# ಬಾಟಲ್ನೆಕ್ಸ್‌ಗಳಿಗಾಗಿ ಅಪ್ಲಿಕೇಶನ್ ಇನ್ಸೈಟ್ಸ್ ಪರಿಶೀಲಿಸಿ
+# Check Application Insights for bottlenecks
 azd monitor --live
 
-# ವೇಗವಾದ ಮಾದರಿಯನ್ನು ಬಳಸುವ ಬಗ್ಗೆ ಪರಿಗಣಿಸಿ
+# Consider using a faster model
 azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
-azd deploy
+azd up
 ```
 
-**ಉತ್ತಮಗೊಳಿಸುವ ಸಲಹೆಗಳು:**
-- ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆ ಬಳಸಿ
-- ಪ್ರತಿಕ್ರಿಯೆ ಕ್ಯಾಶಿಂಗ್ ಅನುಷ್ಠಾನ ಮಾಡಿ
-- ಕಂಟೆಕ್ಸ್ಟ್ ವಿಂಡೋ ಗಾತ್ರ ಕಡಿಮೆ ಮಾಡಿ
+**ಆಪ್ಟಿಮೈಸೇಶನ್ ಸಲಹೆಗಳು:**
+- ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಬಳಸಿ
+- ಪ್ರತಿಕ್ರಿಯೆ ಕ್ಯಾಶಿಂಗ್ ಅಳವಡಿಸಿ
+- ಸಂದರ್ಭ ವಿಂಡೋದ ಗಾತ್ರವನ್ನು ಕಡಿಮೆ ಮಾಡಿ
 </details>
 
 <details>
-<summary><strong>❌ ಏಜೆಂಟ್ ತಪ್ಪು ಅಥವಾ ತಲೆಕೆಡಿಸಿದ ಮಾಹಿತಿ ನೀಡುತ್ತಿದೆ</strong></summary>
+<summary><strong>❌ ಏಜೆಂಟ್ ತಪ್ಪಾದ ಅಥವಾ ಕಲ್ಪಿತ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತಿದೆ</strong></summary>
 
 ```python
-# ಉತ್ತಮ ಸಿಸ್ಟಮ್ ಪ್ರಾಂಪ್ಟ್‌ಗಳ ಮೂಲಕ ಸುಧಾರಣೆ ಮಾಡಿ
+# Improve with better system prompts
 instructions = """
 You are a helpful assistant. IMPORTANT:
 - Only answer based on provided context
@@ -422,22 +417,21 @@ You are a helpful assistant. IMPORTANT:
 - Never make up information
 """
 
-# ನೆಲಸದೃಷ್ಟಿಗಾಗಿ ರಿಟ್ರೀವಲ್ ಸೇರಿಸಿ
-agent = project_client.agents.create_agent(
-    model="gpt-4.1",
-    instructions=instructions,
-    tools=[FileSearchTool()]  # პასუხಗಳನ್ನು ದಾಖಲೆಗಳಲ್ಲಿ ನೆಲಸಿದ್ದಂತೆ ಮಾಡಿ
-)
+# Use these instructions in the agent definition.
+# For classic file search, first upload/index documents in a vector store,
+# then use FileSearchTool(vector_store_ids=[...]) and pass both its
+# .definitions and .resources when creating the agent.
 ```
+ಸೂಚನೆಗಳು ಮತ್ತು ಪುನಃಪ್ರಾಪ್ತಿ ಅಪಾಯವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತವೆ; ಆದರೆ ವಾಸ್ತವಿಕ ಉತ್ತರಗಳ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ಆಧಾರಿತ ಮತ್ತು ವ್ಯಾಪ್ತಿಗೆ ಹೊರಗಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ತಿಳಿದ ಉತ್ತರಗಳೊಂದಿಗೆ ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ.
 </details>
 
 <details>
 <summary><strong>❌ ಟೋಕನ್ ಮಿತಿ ಮೀರಿದ ದೋಷಗಳು</strong></summary>
 
 ```python
-# ಪ್ರಸಂಗ ವಿಂಡೋ ನಿರ್ವಹಣೆಯನ್ನು ಜಾರಿ ಮಾಡಿ
+# Implement context window management
 def truncate_context(messages, max_tokens=8000, model="gpt-4.1"):
-    """Keep only recent messages within token limit."""
+    """Approximate content-only budget for objects with .content strings."""
     import tiktoken
     encoding = tiktoken.encoding_for_model(model)
     total_tokens = 0
@@ -452,154 +446,165 @@ def truncate_context(messages, max_tokens=8000, model="gpt-4.1"):
     
     return truncated
 ```
+ಈ ಸಹಾಯಕವು role/ಟೂಲ್ ಸ್ಕೀಮಾಗಳು, ಸಿಸ್ಟಮ್ ಸೂಚನೆಗಳು, ಚಿತ್ರ ಟೋಕನ್‌ಗಳು ಮತ್ತು ಪ್ರೋಟೋಕಾಲ್ ಓವರ್‌ಹೆಡ್ ಅನ್ನು ಲೆಕ್ಕಿಸುವುದಿಲ್ಲ. ಅವುಗಳಿಗೆ ಮತ್ತು ಪೂರ್ಣಗೊಳಿಸುವಿಕೆಗೆ ಜಾಗ ಕಾಯ್ದಿರಿಸಿ; ಟೂಲ್-ಕಾಲ್/ಫಲಿತಾಂಶ ಜೋಡಿಗಳನ್ನು ಬೇರ್ಪಡಿಸಬೇಡಿ ಅಥವಾ ಅಗತ್ಯ ಸಿಸ್ಟಮ್ ಸೂಚನೆಗಳನ್ನು ಕೈಬಿಡಬೇಡಿ. ಪ್ರತ್ಯೇಕವಾಗಿ ಸ್ಥಾಪಿಸಿ `tiktoken` . ಇದು ಸಾಮಾನ್ಯ ಸಂದರ್ಭ-ವಿಂಡೋ ಪರಿಶೀಲಕವಲ್ಲ.
 </details>
 
 ---
 
-## 🎓 ಕೈಗಾರಿಕೆ ಅಭ್ಯಾಸಗಳು
+## 🎓 ಪ್ರಾಯೋಗಿಕ ಅಭ್ಯಾಸಗಳು
 
-### ಅಭ್ಯಾಸ 1: ಮೂಲಭೂತ ಏಜೆಂಟ್ ನಿಯೋಜನೆ (20 ನಿಮಿಷಗಳು)
+### ಅಭ್ಯಾಸ 1: ಮೂಲಭೂತ ಏಜೆಂಟ್ ಅನ್ನು ನಿಯೋಜಿಸಿ (20 ನಿಮಿಷಗಳು)
 
-**ಗುರಿ:** AZD ಬಳಸಿ ನಿಮ್ಮ ಮೊದಲ AI ಏಜೆಂಟ್ ನಿಯೋಜಿಸುವುದು
+**ಗುರಿ:** AZD ಬಳಸಿ ನಿಮ್ಮ ಮೊದಲ AI ಏಜೆಂಟ್ ಅನ್ನು ನಿಯೋಜಿಸಿ
 
 ```bash
-# ಹಂತ 1: ಟೆಂಪ್ಲೇಟನ್ನು ಆರಂಭಿಸಿ
-azd init --template get-started-with-ai-agents
+# Step 1: Initialize template
+azd init --template get-started-with-ai-agents .
 
-# ಹಂತ 2: ಅಜ್ಯೂರ್‌ಗೆ ಲಾಗಿನ್ ಆಗಿ
+# Step 2: Login to Azure
 azd auth login
-# ನೀವು ಬಾಡಿಗೆದಾರರ ಮಧ್ಯೆ ಕೆಲಸ ಮಾಡುವಿದ್ದರೆ, --tenant-id <tenant-id> ಸೇರಿಸಿ
+# If you work across tenants, add --tenant-id <tenant-id>
 
-# ಹಂತ 3: ನಿಯೋಜಿಸಿ
+# Step 3: Deploy
 azd up
 
-# ಹಂತ 4: ಏಜೆಂಟ್ ಅನ್ನು ಪರೀಕ್ಷಿಸಿ
-# ನಿಯೋಜನೆ ನಂತರ ನಿರೀಕ್ಷಿತ ಉತ್ಪಾದನೆ:
-#   ನಿಯೋಜನೆ ಮುಗಿಸಿದೆ!
-#   ಮುಗಿಸಲು: https://<app-name>.<region>.azurecontainerapps.io
-# ಉತ್ಪಾದನೆಯಲ್ಲಿ ತೋರಿಸಲಾದ URL ಅನ್ನು ತೆರೆಯಿಸಿ ಮತ್ತು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ
+# Step 4: Test the agent
+# Expected output after deployment:
+#   Deployment Complete!
+#   Endpoint: https://<app-name>.<region>.azurecontainerapps.io
+# Open the URL shown in the output and try asking a question
 
-# ಹಂತ 5:‌ನಿರೀಕ್ಷಣೆಯನ್ನು ವೀಕ್ಷಿಸಿ
+# Step 5: View monitoring
 azd monitor --overview
 
-# ಹಂತ 6: ಸ್ವಚ್ಚಗೊಳಿಸಿ
-azd down --force --purge
+# Step 6: Review the listed resources and confirm cleanup
+azd down
 ```
 
 **ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು:**
 - [ ] ಏಜೆಂಟ್ ಪ್ರಶ್ನೆಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ
-- [ ] `azd monitor` ಮೂಲಕ ನಿಗಾ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ ಪ್ರವೇಶಿಸಬಹುದು
+- [ ] ಇದರ ಮೂಲಕ ಮೇಲ್ವಿಚಾರಣಾ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಅನ್ನು ಪ್ರವೇಶಿಸಬಹುದು `azd monitor`
 - [ ] ಸಂಪನ್ಮೂಲಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗಿದೆ
 
-### ಅಭ್ಯಾಸ 2: ಕಸ್ಟಮ್ ಸಾಧನ ಸೇರಿಸಿ (30 ನಿಮಿಷಗಳು)
+### ಅಭ್ಯಾಸ 2: ಕಸ್ಟಮ್ ಟೂಲ್ ಸೇರಿಸಿ (30 ನಿಮಿಷಗಳು)
 
-**ಗುರಿ:** ಒಂದು ಏಜೆಂಟ್‌ನಲ್ಲಿ ಕಸ್ಟಮ್ ಸಾಧನವನ್ನು ವಿಸ್ತರಿಸುವುದು
+**ಗುರಿ:** ಕಸ್ಟಮ್ ಟೂಲ್‌ನೊಂದಿಗೆ ಏಜೆಂಟ್ ಅನ್ನು ವಿಸ್ತರಿಸಿ
 
-1. ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟ್ ಅನ್ನು ನಿಯೋಜಿಸಿ:
-   ```bash
-   azd init --template get-started-with-ai-agents
-   azd up
-   ```
-2. ನಿಮ್ಮ ಏಜೆಂಟ್ ಕೋಡ್‌ನಲ್ಲಿ ಹೊಸ ಸಾಧನ ಕಾರ್ಯಚಟುವಟಿಕೆ ಸೃಷ್ಟಿಸಿ:
+**ಆರಂಭಿಕ ಸ್ಥಿತಿ:** ಇಲ್ಲಿರುವ ಕ್ಲಾಸಿಕ್ SDK ಕ್ಲೈಂಟ್ ಬಳಸಿ [ಟೂಲ್ ಕಾನ್ಫಿಗರೇಶನ್](#tool-configuration-in-foundry-agents)ಬೇರೆ SDK ಆವೃತ್ತಿಯನ್ನು ಬಳಸುವ ಯಾದೃಚ್ಛಿಕ ಟೆಂಪ್ಲೇಟ್ ಅನ್ನು ಬಳಸಬೇಡಿ.
+
+1. ಈ ನಿರ್ಧಾರಿತ ಫಿಕ್ಸ್ಚರ್ ಅನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿ `agent_config.py`:
    ```python
    def get_weather(location: str) -> str:
-       """Get current weather for a location."""
-       # ಹವಾಮಾನ ಸೇವೆಗೆ API ಕರೆ
-       return f"Weather in {location}: Sunny, 72°F"
+       """Return demonstration weather, not live conditions.
+
+       :param location: City name.
+       :return: A clearly labelled fixture.
+       """
+       print(f"TOOL_CALLED: {location}")
+       return f"Demo weather in {location}: Sunny, 72°F (fixture, not live)"
    ```
-3. ಸಾಧನವನ್ನು ಏಜೆಂಟ್‌ಗೆ ನೋಂದಾಯಿಸಿ:
+2. ಸರ್ಚ್-ಟೂಲ್ ನೋಂದಣಿ ಮತ್ತು ರಚನೆ ಬ್ಲಾಕ್ ಅನ್ನು ಇದರೊಂದಿಗೆ ಬದಲಾಯಿಸಿ:
    ```python
-   from azure.ai.projects.models import FunctionTool
-
-   weather_tool = FunctionTool(
-       name="get_weather",
-       description="Get current weather for a location",
-       parameters={
-           "type": "object",
-           "properties": {
-               "location": {"type": "string", "description": "City name"}
-           },
-           "required": ["location"]
-       }
-   )
-
+   weather_tool = FunctionTool(functions={get_weather})
+   project_client.agents.enable_auto_function_calls(weather_tool)
    agent = project_client.agents.create_agent(
-       model="gpt-4.1",
+       model=os.environ["MODEL_DEPLOYMENT_NAME"],
        name="Weather Agent",
-       tools=[weather_tool]
+       instructions="Call get_weather for weather questions; explain that it returns demo data.",
+       tools=weather_tool.definitions,
    )
+   thread = project_client.agents.threads.create()
+   try:
+       project_client.agents.messages.create(
+           thread_id=thread.id, role="user", content="Use get_weather for Seattle."
+       )
+       run = project_client.agents.runs.create_and_process(
+           thread_id=thread.id, agent_id=agent.id
+       )
+       if run.status != "completed":
+           raise RuntimeError(f"Run status: {run.status}; error: {run.last_error}")
+       for message in project_client.agents.messages.list(thread_id=thread.id):
+           for text in message.text_messages:
+               print(text.text.value)
+   finally:
+       project_client.agents.threads.delete(thread.id)
+       project_client.agents.delete_agent(agent.id)
+       project_client.close()
    ```
-4. ಮರುನಿಯೋಜಿಸಿ ಮತ್ತು ಪರೀಕ್ಷಿಸಿ:
+3. ಸ್ಥಳೀಯವಾಗಿ ರನ್ ಮಾಡಿ (ಇದು ಈಗಿರುವ Azure ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಕರೆಯುತ್ತದೆ ಮತ್ತು ಮಾದರಿ ಬಳಕೆಗೆ ಶುಲ್ಕ ವಿಧಿಸುತ್ತದೆ):
    ```bash
-   azd deploy
-   # ಕೇಳಿ: "ಸೀಯಾಟಲ್‌ನ ಹವಾಮಾನ ಹೇಗಿದೆ?"
-   # ನಿರೀಕ್ಷಿತ: ಏಜೆಂಟ್ get_weather("Seattle") ಅನ್ನು ಕರೆ ಮಾಡಿ ಮತ್ತು ಹವಾಮಾನ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ
+   python agent_config.py
+   # Expected: TOOL_CALLED: Seattle, then a completed answer labelled demo data.
    ```
 
 **ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು:**
-- [ ] ಏಜೆಂಟ್ ವಾಯುವಾಯು ಸಂಬಂಧಿತ ಪ್ರಶ್ನೆಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ
-- [ ] ಸಾಧನವನ್ನು ಸರಿಯಾಗಿ ಕರೆ ಮಾಡಲಾಗಿದೆ
-- [ ] ಪ್ರತಿಕ್ರಿಯೆ ವಾಯುವಾಯು ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಿದೆ
+- [ ] ಏಜೆಂಟ್ ಹವಾಮಾನಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಪ್ರಶ್ನೆಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ
+- [ ] ಟೂಲ್ ಅನ್ನು ಸರಿಯಾಗಿ ಕರೆಯಲಾಗುತ್ತದೆ
+- [ ] ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಹವಾಮಾನದ ಮಾಹಿತಿ ಇರುತ್ತದೆ
 
 ### ಅಭ್ಯಾಸ 3: RAG ಏಜೆಂಟ್ ನಿರ್ಮಿಸಿ (45 ನಿಮಿಷಗಳು)
 
-**ಗುರಿ:** ನಿಮ್ಮ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಂದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ನೀಡುವ ಏಜೆಂಟ್ ರಚನೆ
+**ಗುರಿ:** ನಿಮ್ಮ ದಾಖಲೆಗಳಿಂದ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವ ಏಜೆಂಟ್ ರಚಿಸಿ
 
 ```bash
-# ಹಂತ 1: RAG ಟೆಂಪ್ಲೇಟನ್ನು ಅನ್ನು.Rollback
-azd init --template azure-search-openai-demo
+# Step 1: Deploy RAG template
+azd init --template azure-search-openai-demo .
 azd up
 
-# ಹಂತ 2: ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ
-# PDF/TXT ಕಡತಗಳನ್ನು data/ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ ಇಡಿ, ನಂತರ ಚಲಾಯಿಸಿ:
-python scripts/prepdocs.py
+# Step 2: Upload your documents
+# For the sample's local ingestion path, place supported files in data/.
+# Run from the sample root after following its Python environment setup:
+./scripts/prepdocs.sh
+# Windows PowerShell equivalent: .\\scripts\\prepdocs.ps1
 
-# ಹಂತ 3: ಡೊಮೈನ್-ನಿರ್ದಿಷ್ಟ ಪ್ರಶ್ನೆಗಳಿಂದ ಪರೀಕ್ಷಿಸಿ
-# azd up output ನಿಂದ ವೆಬ್ ಆಪ್ URL ಓಪನ್ ಮಾಡಿ
-# ನಿಮ್ಮ ಅಪ್ಲೋಡ್ ಮಾಡಲಾದ ದಾಖಲೆಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ
-# ಉತ್ತರಗಳಲ್ಲಿ [doc.pdf] ಹಾಗು ಉಲ್ಲೇಖ ಸೂಚನೆಗಳು ಸೇರಿರಲು ಬೇಕಾಗಿದೆ
+# Step 3: Test with domain-specific questions
+# Open the web app URL from the azd up output
+# Ask questions about your uploaded documents
+# Responses should include citation references like [doc.pdf]
 ```
 
 **ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳು:**
-- [ ] ಏಜೆಂಟ್ ಅಪ್ಲೋಡ್ ಮಾಡಿದ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳಿಂದ ಉತ್ತರ ನೀಡುತ್ತದೆ
-- [ ] ಪ್ರತಿಕ್ರಿಯೆಗಳಲ್ಲಿ ಉಲ್ಲೇಖಗಳಿವೆ
-- [ ] ವ್ಯಾಪ್ತಿಗಿಂತ ಹೊರಗಿನ ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ತಲೆಕೆಡಿಸುವಿಕೆ ಇಲ್ಲ
+- [ ] ಏಜೆಂಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ದಾಖಲೆಗಳಿಂದ ಉತ್ತರಿಸುತ್ತದೆ
+- [ ] ಪ್ರತಿಕ್ರಿಯೆಗಳಲ್ಲಿ ಉಲ್ಲೇಖಗಳು ಸೇರಿರುತ್ತವೆ
+- [ ] ವ್ಯಾಪ್ತಿಗೆ ಸೇರದ ಪರೀಕ್ಷಾ ಪ್ರಶ್ನೆಗಳಿಗೆ ಆಧಾರವಿಲ್ಲದ ಹೇಳಿಕೆಗಳಿಲ್ಲದೆ ಉತ್ತರಿಸಲಾಗುತ್ತದೆ (ಭವಿಷ್ಯದ ಪ್ರತಿಯೊಂದು ಪ್ರಶ್ನೆಗೂ ಇದು ಖಾತರಿಯಲ್ಲ)
+
+ಒಂದು ವೇಳೆ `USE_CLOUD_INGESTION=true`, ಮಾದರಿಯ ಕ್ಲೌಡ್ ಇಂಜೆಷನ್/ಅಪ್‌ಲೋಡ್ ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ಬಳಸಿ; ಸ್ಥಳೀಯ ರ್ಯಾಪರ್ ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಇಂಜೆಷನ್ ಅನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ. ಪರೀಕ್ಷಿಸಿದ ನಂತರ, `azd down` ಅನ್ನು RAG ಪರಿಸರದಲ್ಲಿ ರನ್ ಮಾಡಿ ಮತ್ತು ಅಳಿಸಬೇಕಾದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.
 
 ---
 
 ## 📚 ಮುಂದಿನ ಹಂತಗಳು
 
-ಈಗ ನೀವು AI ಏಜೆಂಟ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೀರಿ, ಈ ಉನ್ನತ ವಿಷಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ:
+ಈಗ ನೀವು AI ಏಜೆಂಟ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡಿರುವುದರಿಂದ, ಈ ಮುಂದುವರಿದ ವಿಷಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ:
 
 | ವಿಷಯ | ವಿವರಣೆ | ಲಿಂಕ್ |
 |-------|-------------|------|
-| **ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳು** | ಸಹಕರಿಸುವ ಬಹು ಏಜೆಂಟ್ ಗಳೊಂದಿಗೆ ವ್ಯವಸ್ಥೆ ನಿರ್ಮಿಸಿ | [ರೀಟೇಲ್ ಬಹು-ಏಜೆಂಟ್ ಉದಾಹರಣೆ](../../examples/retail-scenario.md) |
-| **ಸಂಯೋಜನೆ ಮಾದರಿಗಳು** | ಸಂಯೋಜನೆ ಮತ್ತು ಸಂವಹನ ಮಾದರಿಗಳನ್ನು ಕಲಿಯಿರಿ | [ಸಂಯೋಜನಾ ಮಾದರಿಗಳು](../chapter-06-pre-deployment/coordination-patterns.md) |
-| **ಉತ್ಪಾದನಾ ನಿಯೋಜನೆ** | ಎಂಟರ್ಪ್ರೈಸ್-ತಯಾರಾದ ಏಜೆಂಟ್ ನಿಯೋಜನೆ | [ಉತ್ಪಾದನಾ AI ಅಭ್ಯಾಸಗಳು](../chapter-08-production/production-ai-practices.md) |
-| **ಏಜೆಂಟ್ ಮೌಲ್ಯಮಾಪನ** | ಏಜೆಂಟ್ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ ಮತ್ತು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ | [AI ಸಮಸ್ಯಾ ನಿವಾರಣೆ](../chapter-07-troubleshooting/ai-troubleshooting.md) |
-| **AI ಕಾರ್ಯಾಗಾರ ಲ್ಯಾಬ್** | ಕೈಗಾರಿಕಾ ಅಭ್ಯಾಸ: ನಿಮ್ಮ AI ಪರಿಹಾರವನ್ನು AZD-ಗೆ ಸಿದ್ಧಮಾಡಿ | [AI ಕಾರ್ಯಾಗಾರ ಲ್ಯಾಬ್](ai-workshop-lab.md) |
+| **ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳು** | ಒಟ್ಟಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಅನೇಕ ಏಜೆಂಟ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ವ್ಯವಸ್ಥೆಗಳನ್ನು ನಿರ್ಮಿಸಿ | [ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರದ ಬಹು-ಏಜೆಂಟ್ ಉದಾಹರಣೆ](../../examples/retail-scenario.md) |
+| **ಸಮನ್ವಯ ಮಾದರಿಗಳು** | ಆರ್ಕೆಸ್ಟ್ರೇಶನ್ ಮತ್ತು ಸಂವಹನ ಮಾದರಿಗಳನ್ನು ತಿಳಿಯಿರಿ | [ಸಮನ್ವಯ ಮಾದರಿಗಳು](../chapter-06-pre-deployment/coordination-patterns.md) |
+| **ಉತ್ಪಾದನಾ ನಿಯೋಜನೆ** | ಉದ್ಯಮಗಳಿಗೆ ಸಿದ್ಧವಾದ ಏಜೆಂಟ್ ನಿಯೋಜನೆ | [ಉತ್ಪಾದನಾ AI ಅಭ್ಯಾಸಗಳು](../chapter-08-production/production-ai-practices.md) |
+| **ಏಜೆಂಟ್ ಮೌಲ್ಯಮಾಪನ** | ಏಜೆಂಟ್ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ ಮತ್ತು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ | [AI ದೋಷನಿವಾರಣೆ](../chapter-07-troubleshooting/ai-troubleshooting.md) |
+| **AI ಕಾರ್ಯಾಗಾರ ಪ್ರಯೋಗಾಲಯ** | ಪ್ರಾಯೋಗಿಕ: ನಿಮ್ಮ AI ಪರಿಹಾರವನ್ನು AZDಗೆ ಸಿದ್ಧಗೊಳಿಸಿ | [AI ಕಾರ್ಯಾಗಾರ ಪ್ರಯೋಗಾಲಯ](ai-workshop-lab.md) |
 
 ---
 
 ## 📖 ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳು
 
-### ಅಧಿಕೃತ ಡಾಕ್ಯುಮೆಂಟೇಶನ್
+### ಅಧಿಕೃತ ದಸ್ತಾವೇಜುಗಳು
 - [Microsoft Foundry Agent Service](https://learn.microsoft.com/azure/ai-services/agents/)
-- [Microsoft Foundry Agent Service Quickstart](https://learn.microsoft.com/azure/ai-services/agents/quickstart)
+- [Microsoft Foundry Agent Service ತ್ವರಿತ ಪ್ರಾರಂಭ](https://learn.microsoft.com/azure/ai-services/agents/quickstart)
 - [Semantic Kernel Agent Framework](https://learn.microsoft.com/semantic-kernel/)
 
-### ಏಜೆಂಟ್‌ಗಳಿಗೆ AZD ಟೆಂಪ್ಲೇಟ್‌ಗಳು
+### ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ AZD ಟೆಂಪ್ಲೇಟ್‌ಗಳು
 - [AI ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿ](https://github.com/Azure-Samples/get-started-with-ai-agents)
-- [Agent OpenAI Python Prompty](https://github.com/Azure-Samples/agent-openai-python-prompty)
+- [Prompty ಬಳಸಿ ಸೃಜನಾತ್ಮಕ ಬರವಣಿಗೆಯ ಏಜೆಂಟ್‌ಗಳು](https://github.com/Azure-Samples/contoso-creative-writer)
 - [Azure Search OpenAI ಡೆಮೋ](https://github.com/Azure-Samples/azure-search-openai-demo)
 
 ### ಸಮುದಾಯ ಸಂಪನ್ಮೂಲಗಳು
-- [ಅದ್ಭುತ AZD - ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳು](https://azure.github.io/awesome-azd/?tags=ai-agents)
+- [Awesome AZD - ಏಜೆಂಟ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳು](https://azure.github.io/awesome-azd/?tags=ai-agents)
 - [Azure AI Discord](https://discord.gg/microsoft-azure)
 - [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 
-### ನಿಮ್ಮ ಸಂಪಾದಕರಿಗೆ ಏಜೆಂಟ್ ಕೌಶಲಗಳು
-- [**Microsoft Azure ಏಜೆಂಟ್ ಕೌಶಲಗಳು**](https://skills.sh/microsoft/github-copilot-for-azure) - GitHub Copilot, Cursor ಅಥವಾ ಯಾವುದೇ ಬೆಂಬಲಿತ ಏಜೆಂಟ್‌ನಲ್ಲಿ Azure ಅಭಿವೃದ್ಧಿಗಾಗಿ ಮರುಬಳಕೆ ಮಾಡಬಹುದಾದ AI ಏಜೆಂಟ್ ಕೌಶಲಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ. ಇದರಲ್ಲಿ [Azure AI](https://skills.sh/microsoft/github-copilot-for-azure/azure-ai), [Microsoft Foundry](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry), [ನಿಯೋಜನೆ](https://skills.sh/microsoft/github-copilot-for-azure/azure-deploy), ಮತ್ತು [ರೋಗನಿರ್ಣಯ](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) ಕೌಶಲಗಳು ಸೇರಿವೆ:
+### ನಿಮ್ಮ ಎಡಿಟರ್‌ಗಾಗಿ ಏಜೆಂಟ್ ಕೌಶಲ್ಯಗಳು
+- [**Microsoft Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) - GitHub Copilot, Cursor ಅಥವಾ ಬೆಂಬಲಿತ ಯಾವುದೇ ಏಜೆಂಟ್‌ನಲ್ಲಿ Azure ಅಭಿವೃದ್ಧಿಗಾಗಿ ಮರುಬಳಕೆ ಮಾಡಬಹುದಾದ AI ಏಜೆಂಟ್ ಕೌಶಲ್ಯಗಳನ್ನು ಸ್ಥಾಪಿಸಿ. ಇವುಗಳಲ್ಲಿ ಇವುಗಳಿಗಾಗಿ ಕೌಶಲ್ಯಗಳು ಸೇರಿವೆ [Azure AI](https://skills.sh/microsoft/github-copilot-for-azure/azure-ai), [Microsoft Foundry](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry), [ನಿಯೋಜನೆ](https://skills.sh/microsoft/github-copilot-for-azure/azure-deploy), ಮತ್ತು [ರೋಗನಿರ್ಣಯ](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics):
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
@@ -607,7 +612,7 @@ python scripts/prepdocs.py
 ---
 
 **ನ್ಯಾವಿಗೇಶನ್**
-- **ಹಿಂದಿನ ಪಾಠ**: [Microsoft Foundry ಸಂಯೋಜನೆ](microsoft-foundry-integration.md)
+- **ಹಿಂದಿನ ಪಾಠ**: [Microsoft Foundry ಏಕೀಕರಣ](microsoft-foundry-integration.md)
 - **ಮುಂದಿನ ಪಾಠ**: [AI ಮಾದರಿ ನಿಯೋಜನೆ](ai-model-deployment.md)
 
 ---
