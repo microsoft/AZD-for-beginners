@@ -29,63 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "ja"
   },
-  "__translation_failures__": {
-    "docs/chapter-04-infrastructure/custom-templates.md": {
-      "original_hash": "f82036ba18ad64cd0d486442b5e8e960",
-      "source_file": "docs/chapter-04-infrastructure/custom-templates.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-10T04:36:00+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'custom-templates.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'custom-templates.md' could not rebuild the protected Markdown layout: Prose fragment 139 was empty or not a string.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/index.md": {
-      "original_hash": "a1cbc39623d29f76aefe40099c5c890e",
-      "source_file": "workshop/docs/index.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-10T05:00:48+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'index.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/5-Customize-AI-Template.md": {
-      "original_hash": "f69fee352c338ad5d49112408910a0a1",
-      "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-10T05:05:46+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of '5-Customize-AI-Template.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/container-app/README.md": {
-      "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
-      "source_file": "examples/container-app/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-10T05:06:54+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/azure-openai-chat/README.md": {
-      "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
-      "source_file": "examples/azure-openai-chat/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-10T05:10:50+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T04:09:14+00:00",
@@ -189,8 +132,8 @@
     "language_code": "ja"
   },
   "docs/chapter-04-infrastructure/custom-templates.md": {
-    "original_hash": "a5dc607fb71e6886bf5ac8f6e6629440",
-    "translation_date": "2026-07-13T22:41:40+00:00",
+    "original_hash": "f82036ba18ad64cd0d486442b5e8e960",
+    "translation_date": "2026-12-10T22:38:30+00:00",
     "source_file": "docs/chapter-04-infrastructure/custom-templates.md",
     "language_code": "ja"
   },
@@ -297,14 +240,14 @@
     "language_code": "ja"
   },
   "examples/azure-openai-chat/README.md": {
-    "original_hash": "c7a1d4eec3c9509b19f9a64a78183242",
-    "translation_date": "2026-06-18T17:21:05+00:00",
+    "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
+    "translation_date": "2026-12-10T22:40:21+00:00",
     "source_file": "examples/azure-openai-chat/README.md",
     "language_code": "ja"
   },
   "examples/container-app/README.md": {
-    "original_hash": "d85519c1f0a653c1d0c25030dbbcf655",
-    "translation_date": "2026-04-03T13:26:07+00:00",
+    "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
+    "translation_date": "2026-12-10T22:39:48+00:00",
     "source_file": "examples/container-app/README.md",
     "language_code": "ja"
   },
@@ -375,8 +318,8 @@
     "language_code": "ja"
   },
   "workshop/docs/index.md": {
-    "original_hash": "7d1e406235b80bb954883211e728a85c",
-    "translation_date": "2026-07-13T22:36:46+00:00",
+    "original_hash": "a1cbc39623d29f76aefe40099c5c890e",
+    "translation_date": "2026-12-10T22:38:51+00:00",
     "source_file": "workshop/docs/index.md",
     "language_code": "ja"
   },
@@ -411,8 +354,8 @@
     "language_code": "ja"
   },
   "workshop/docs/instructions/5-Customize-AI-Template.md": {
-    "original_hash": "177f217e8256ecf24d79ca8e52309a45",
-    "translation_date": "2026-04-03T13:11:01+00:00",
+    "original_hash": "f69fee352c338ad5d49112408910a0a1",
+    "translation_date": "2026-12-10T22:39:18+00:00",
     "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
     "language_code": "ja"
   },

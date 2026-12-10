@@ -1,295 +1,153 @@
 # 2. 템플릿 검증
 
-> 2026년 7월에 `azd 1.27.1`로 검증됨.
+> 2026년 11월 4일에 AZD 1.37.2 및 현재 샘플을 기준으로 소스 지침을 검토했습니다. 스크린샷은 예시이며, 포털 탐색 경로, 템플릿 기본값, 서비스 이용 가능 여부는 변경될 수 있습니다. 이 검토에서는 Azure에 실제로 배포하지 않았습니다.
 
-!!! tip "이 모듈을 끝내면 할 수 있습니다"
+> [!TIP]
+> **이 모듈을 마치면 다음을 수행할 수 있습니다:**
 
-    - [ ] AI 솔루션 아키텍처 분석
-    - [ ] AZD 배포 워크플로우 이해
-    - [ ] AZD 사용법에 대해 GitHub Copilot 활용
-    - [ ] **랩 2:** AI 에이전트 템플릿 배포 및 검증
-
----
-
-
-## 1. 소개
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) 또는 `azd`는 Azure에 애플리케이션을 구축하고 배포하는 개발자 워크플로우를 간소화하는 오픈 소스 명령줄 도구입니다.
-
-[AZD 템플릿](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates)은 샘플 애플리케이션 코드, _인프라스트럭처 코드_ 에셋 및 `azd` 구성 파일이 포함된 표준화된 저장소로 통합 솔루션 아키텍처를 제공합니다. 인프라 프로비저닝은 `azd provision` 명령 한 번으로 간단하며, `azd up`을 사용하면 인프라를 프로비저닝하고 애플리케이션을 한 번에 배포할 수 있습니다!
-
-결과적으로, 애플리케이션 개발을 시작하는 것은 애플리케이션 및 인프라 요구 사항에 가장 근접한 적합한 _AZD 스타터 템플릿_을 찾고 저장소를 시나리오 요구에 맞게 사용자 지정하는 것만큼 간단할 수 있습니다.
-
-시작하기 전에 Azure Developer CLI가 설치되어 있는지 확인해 봅시다.
-
-1. VS Code 터미널을 열고 다음 명령을 입력하세요:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. 이와 유사한 결과가 표시될 것입니다!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**이제 azd로 템플릿을 선택하고 배포할 준비가 되었습니다**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. 템플릿 선택
+## 1. 사전 요구 사항 확인
 
-Microsoft Foundry 플랫폼에는 _멀티 에이전트 워크플로우 자동화_ 및 _멀티모달 콘텐츠 처리_와 같은 인기 솔루션 시나리오를 다루는 [추천 AZD 템플릿 세트](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)가 포함되어 있습니다. 또한 Microsoft Foundry 포털을 방문하여 이 템플릿들을 탐색할 수 있습니다.
+다음 [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) 는 템플릿의 구성, 인프라 및 코드를 사용해 애플리케이션 배포를 관리합니다. 설치된 버전을 확인하세요:
 
-1. [https://ai.azure.com/templates](https://ai.azure.com/templates) 방문
-1. 로그인하라는 메시지가 뜨면 Microsoft Foundry 포털에 로그인하세요 - 다음과 유사한 화면을 볼 것입니다.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/ko/01-pick-template.60d2d5fff5ebc374.webp)
+필요한 경우 [최신 설치/업데이트 지침](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) 을 따르세요. 검토한 샘플은 AZD를 선언합니다 `>=1.14.0`, 하지만 현재 지원되는 릴리스를 사용하는 것이 좋습니다. 선택 사항인 AI 확장에는 별도의 버전 요구 사항이 있습니다. 이 샘플의 일반 `azd up` 워크플로에는 agents 확장이 필요하지 않습니다.
 
+프로비저닝하기 전에 샘플의 [Azure 계정 설정](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) 및 [배포 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md)를 읽어 보세요. 구독, 권한, 모델 가용성, 지역 할당량 및 예상 요금을 확인하세요. Azure 무료 계정으로 모든 필수 서비스에 액세스하거나 무료로 사용할 수 있는 것은 아닙니다.
 
-**Basic** 옵션은 스타터 템플릿입니다:
+## 2. 선택한 샘플 열기
 
-1. [ ] [Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)은 기본 채팅 애플리케이션을 _데이터와 함께_ Azure 컨테이너 앱에 배포합니다. 기본 AI 챗봇 시나리오를 탐색하는 데 사용하세요.
-1. [X] [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents)은 Foundry Agents가 포함된 표준 AI 에이전트를 배포합니다. 도구와 모델이 포함된 에이전틱 AI 솔루션에 익숙해지는 데 사용하세요.
+모듈 1에서 초기화한 [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) 리포지토리를 사용하세요. 초기화하지 않았다면 다음 대안 중 하나를 선택하세요:
 
-두 번째 링크를 새 브라우저 탭에서 열거나 관련 카드의 `Open in GitHub` 를 클릭하세요. 해당 AZD 템플릿의 저장소가 표시됩니다. README를 잠시 탐색해 보세요. 애플리케이션 아키텍처는 다음과 같습니다:
+- 샘플용 [Codespace 열기](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- 샘플을 복제하고 로컬/dev-container 설정을 따르세요.
+- 다음의 **빈 디렉터리**, 에서 실행하세요:
 
-![Arch](../../../../../translated_images/ko/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+기존 프로젝트 위에 두 번째 템플릿을 초기화하지 마세요. 이후 명령은 `azure.yaml`이 포함된 샘플 루트에서 실행하세요. 과정 리포지토리 루트에서 실행하면 안 됩니다.
 
-## 3. 템플릿 활성화
+이 샘플은 Container Apps에서 에이전트 기반 채팅 애플리케이션을 호스팅하고 지원 Foundry 리소스를 프로비저닝합니다. 오래된 스크린샷을 정확한 리소스 목록으로 간주하지 말고 현재 아키텍처와 선택적 서비스를 확인하세요.
 
-이 템플릿을 배포하여 유효한지 확인해 봅시다. [Getting Started](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started) 섹션의 지침을 따릅니다.
+![아키텍처 예시](../../../../../translated_images/ko/architecture.8cec470ec15c65c7.webp)
 
-1. 템플릿 저장소를 위한 작업 환경 선택:
+## 3. 신중하게 배포
 
-      - **GitHub Codespaces**: [이 링크](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents)를 클릭하고 `Create codespace` 확인
-      - **로컬 클론 또는 개발 컨테이너**: `Azure-Samples/get-started-with-ai-agents` 클론 후 VS Code에서 열기
+```bash
+azd auth login
+azd up
+```
 
-1. VS Code 터미널이 준비될 때까지 기다린 후 다음 명령을 입력하세요:
+프롬프트를 검토하세요:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. 고유한 AZD 환경 이름을 선택합니다.
+2. 처음 제시된 구독을 무조건 선택하지 말고 사용할 구독을 선택합니다.
+3. 필수 모델에서 지원되는 지역을 선택합니다/버전/SKU 및 할당량을 확인합니다.
+4. 프로비저닝, 배포 및 배포 후 후크의 출력을 읽습니다.
 
-이로 인해 트리거되는 워크플로 단계를 완료하세요:
+검토한 기본값에는 다음이 포함됩니다 `gpt-5-mini`, 버전 `2025-08-07`및 `GlobalStandard`입니다. 초기화한 템플릿과 [지원되는 모델/지역 조합을 확인하세요](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). 모든 상황에서 작동이 보장되는 지역은 없습니다.
 
-1. Azure 로그인하라는 메시지가 표시됩니다 - 지침에 따라 인증하세요
-1. 고유한 환경 이름을 입력하세요 - 예: 저는 `nitya-mshack-azd`를 사용했습니다
-1. `.azure/` 폴더가 생성되고 환경 이름의 하위 폴더가 생성됩니다
-1. 구독 이름 선택하라는 메시지가 표시됩니다 - 기본값 선택
-1. 위치 선택하라는 메시지가 표시됩니다 - `East US 2` 사용
+배포 시간은 달라질 수 있습니다. 프로비저닝에 실패하면 오류를 보존하고 재시도하기 전에 원인을 해결하세요. 일반적인 문제 해결 단계로 배포를 삭제하거나 리소스를 영구 삭제하지 마세요.
 
-이제 프로비저닝이 완료될 때까지 기다립니다. **10-15분 정도 걸립니다**
+## 4. 애플리케이션 검증
 
-1. 완료되면 콘솔에 다음과 같은 성공 메시지가 표시됩니다:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Azure 포털에 해당 환경 이름으로 프로비저닝된 리소스 그룹이 생성됩니다:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/ko/02-provisioned-infra.46c706b14f56e0bf.webp)
+의 엔드포인트를 열거나 배포 리소스 그룹에서 Container App을 찾아 `api_and_frontend`Azure 포털 [에서 확인하세요](https://portal.azure.com/). 로그인이 필요한 경우 샘플의 액세스/인증 지침을 따르세요. 스모크 테스트를 통과시키려고 인증을 비활성화하지 마세요.
 
-1. **이제 배포된 인프라 및 애플리케이션을 검증할 준비가 되었습니다**.
+![애플리케이션 화면 예시](../../../../../translated_images/ko/03-test-application.471910da12c3038e.webp)
 
----
+몇 가지 [샘플 질문](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. 템플릿 검증
+- 일반적인 사실에 관한 질문.
+- 샘플에 업로드된 문서에 답이 있어야 하는 질문.
+- 해당 문서로는 답할 수 없는 질문.
 
-1. Azure 포털 [리소스 그룹](https://portal.azure.com/#browse/resourcegroups) 페이지 방문 - 로그인하라는 메시지 뜨면 로그인
-1. 환경 이름으로 된 리소스 그룹 클릭 - 위와 같은 페이지가 표시됩니다
+UI가 로드되는지, API가 응답하는지, 검색이 예상 데이터를 사용하는지, 인용이 원본 콘텐츠와 일치하는지, 답할 수 없는 질문을 적절히 처리하는지 확인하세요. 성공적인 `azd up` 메시지만으로는 이러한 결과를 확인할 수 없습니다.
 
-      - Azure 컨테이너 앱 리소스 클릭
-      - _Essentials_ 섹션(우측 상단)의 애플리케이션 URL 클릭
+## 5. 배포된 에이전트 검사
 
-1. 다음과 같이 호스트된 애플리케이션 프런트엔드 UI가 표시됩니다:
+에서 프로젝트를 여세요 [Foundry 포털](https://ai.azure.com/). 검토한 포털 흐름에서는 <strong>빌드</strong>, 를 선택한 다음 <strong>에이전트</strong>, 를 선택하고 샘플에서 만든 에이전트를 찾습니다. 탐색 메뉴의 레이블은 변경될 수 있습니다.
 
-   ![App](../../../../../translated_images/ko/03-test-application.471910da12c3038e.webp)
+다음 사항을 기록하세요:
 
-1. [샘플 질문](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)을 몇 개 시도해 보세요
+- 에이전트 이름 및 버전.
+- 구성된 모델 배포.
+- 실제 지침 및 활성화된 도구.
+- 연결된 파일 또는 검색 인덱스와 설정의 정상 완료 여부.
 
-      1. 질문: ```프랑스의 수도는 어디인가요?```
-      1. 질문: ```두 사람이 사용할 수 있는 200달러 이하 최고의 텐트는 무엇이며, 어떤 기능들이 있나요?```
+검토한 샘플은 평가 테스트에서 다음 형식의 에이전트 식별자를 사용합니다 `agent_name:agent_version` . 이전 스크린샷에 나온 클래식 에이전트/스레드 식별자를 최신 API 워크플로에 복사하지 마세요.
 
-1. 다음과 유사한 답변을 받게 됩니다. _그런데 이게 어떻게 작동하나요?_
+업로드한 문서를 다음과 비교하세요 `src/files/` 초기화된 버전의 파일과 비교하세요. 이전 스크린샷에는 32개 파일이 표시되었지만, 현재 기본값도 반드시 그러리라는 보장은 없습니다. 샘플 고객/제품에 관한 답변은 실제 합성 원본 데이터를 기준으로 확인하고, 이 연습에 실제 고객 데이터를 업로드하지 마세요.
 
-      ![App](../../../../../translated_images/ko/03-test-question.521c1e863cbaddb6.webp)
+## 6. 플레이그라운드와 비교
 
----
+Foundry에서 선택한 에이전트의 플레이그라운드를 열고 동일한 검색 질문을 하세요. 구성된 에이전트 버전, 도구, 인용 및 답변 품질을 배포된 애플리케이션과 비교하세요.
 
-## 5. 에이전트 검증
+응답은 확률적이므로 문구가 완전히 일치하는지는 기준이 아닙니다. 결과가 크게 다르면 앱과 플레이그라운드가 동일한 프로젝트, 에이전트/버전 및 지식 소스를 대상으로 하는지 확인하세요.
 
-Azure 컨테이너 앱은 이 템플릿에 대해 Microsoft Foundry 프로젝트 안에 프로비저닝된 AI 에이전트에 연결되는 엔드포인트를 배포합니다. 이 점을 살펴봅시다.
+## 7. 관찰 가능성의 사전 요구 사항 확인
 
-1. Azure 포털에서 리소스 그룹 _개요_ 페이지로 돌아가기
+샘플의 [관찰 가능성 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) 는 추적, 평가 및 레드팀 설정에 관한 기준 자료입니다.
 
-1. 해당 목록에서 `Microsoft Foundry` 리소스 클릭
+검토한 인프라 기본값에서는 Application Insights가 활성화되어 있지만 **클라이언트 추적은 비활성화되어 있습니다** (`ENABLE_AZURE_MONITOR_TRACING=false`). 모니터링 리소스를 만들었다고 해서 애플리케이션에서 추적을 내보내고 있다는 뜻은 아닙니다. 모듈 5에서는 추적을 활성화하고 테스트 요청을 생성하는 방법을 다룹니다.
 
-1. 다음 화면이 표시됩니다. `Go to Microsoft Foundry Portal` 버튼 클릭.
-   ![Foundry](../../../../../translated_images/ko/04-view-foundry-project.fb94ca41803f28f3.webp)
+Container App의 애플리케이션 로그를 사용해 시작 오류와/API 오류를 조사하세요. Foundry에서 에이전트의 사용 가능한 추적 및 모니터링 보기를 확인하세요. 평가 항목이 표시되려면 관련 구성, 지원되는 평가기/지역 및 실제 요청이 필요합니다. 모든 실행에서 자동으로 표시되는 것은 아닙니다.
 
-1. AI 애플리케이션용 Foundry 프로젝트 페이지가 표시됩니다
-   ![Project](../../../../../translated_images/ko/05-visit-foundry-portal.d734e98135892d7e.webp)
+프롬프트/응답 콘텐츠 캡처는 개인정보 보호, 보존, 액세스 및 삭제 요구 사항을 검토하기 전까지 비활성화 상태로 두세요.
 
-1. `Agents` 클릭 - 프로젝트에 프로비저닝된 기본 에이전트가 표시됩니다
-   ![Agents](../../../../../translated_images/ko/06-visit-agents.bccb263f77b00a09.webp)
+## 8. 환경 값 이해
 
-1. 선택하면 에이전트 세부 사항이 표시됩니다. 다음 사항에 주목하세요:
+AZD는 선택한 환경을 다음 위치에 저장합니다 `.azure/<environment-name>/`. 지속되는 입력 값과 배포 출력은 다음 명령으로 읽을 수 있습니다:
 
-      - 에이전트는 기본적으로 파일 검색을 사용합니다 (언제나)
-      - 에이전트 `Knowledge` 는 32개의 파일이 업로드되었음을 나타냅니다 (파일 검색용)
-      ![Agents](../../../../../translated_images/ko/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. 왼쪽 메뉴에서 `Data+indexes` 옵션을 찾아 클릭하여 세부정보 확인
+`azd env get-values` 는 모든 값을 나열하며, 민감한 구성이 포함될 수 있습니다. 해당 출력을 공개 이슈나 로그에 붙여 넣지 마세요.
 
-      - 지식을 위한 32개의 데이터 파일이 업로드된 것을 확인할 수 있습니다.
-      - `src/files`에 있는 12개의 고객 파일과 20개의 제품 파일에 해당합니다.
-      ![Data](../../../../../translated_images/ko/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD는 명령을 실행할 때 선택한 환경을 사용합니다/후크에서 사용되며, 프로세스 환경 변수도 명령과 템플릿에 영향을 줄 수 있습니다. 하지만 이렇게 한다고 <strong>해서</strong> 상위 셸이나 별도로 시작한 모든 Python 프로세스로 값이 내보내지는 것은 아닙니다. 샘플의 [로컬 개발 지침](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**에이전트 작동을 검증했습니다!**
+을 따르세요. 템플릿 기본값은 `infra/main.parameters.json` 에 명시적인 로컬 값으로 표시되지 않은 채 적용될 수 있습니다. 임의의 변수를 설정해도 템플릿에서 사용하지 않으면 인프라가 바뀌지 않습니다.
 
-1. 에이전트 응답은 해당 파일들에 포함된 지식을 기반으로 합니다.
-1. 이제 그 데이터를 기반으로 질문하고 근거 있는 답변을 받을 수 있습니다.
-1. 예: `customer_info_10.json`은 “Amanda Perez”가 한 3건의 구매 내용을 설명합니다.
+예를 들어 검토한 모델 기본값을 명시적으로 선택하려면 다음과 같이 합니다:
 
-컨테이너 앱 엔드포인트가 열려있는 브라우저 탭으로 돌아가서 다음과 같이 물어보세요: `Amanda Perez가 소유한 제품은 무엇입니까?` 다음과 유사한 결과가 표시됩니다:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/ko/09-ask-in-aca.4102297fc465a4d5.webp)
+먼저 호환성, 용량, 가용성 및 계획된 변경 사항을 검토하세요. 인프라 업데이트에는 프로비저닝이 필요합니다. `azd deploy` 만으로는 충분하지 않습니다. 지원되는 모델 변경에는 일반적으로 전체 애플리케이션을 해체할 필요가 없습니다.
 
----
+`azd env refresh` 은 액세스 가능한 환경의 배포 출력을 가져옵니다. 모든 사용자 지정 입력을 복원하거나, 비밀을 동기화하거나, 구성 관리를 대체하지는 않습니다.
 
-## 6. 에이전트 플레이그라운드
+## 9. 기준 상태 기록
 
-Microsoft Foundry의 기능에 대한 직관을 좀 더 키워보겠습니다. 에이전트를 에이전트 플레이그라운드에서 실행해 봅시다.
+- [ ] 올바른 환경, 구독, 지역 및 모델을 확인했습니다.
+- [ ] 프로비저닝, 배포 및 필수 설정 후크가 해결되지 않은 오류 없이 완료되었습니다.
+- [ ] 애플리케이션 액세스, 채팅, 검색 및 인용을 확인했습니다.
+- [ ] 에이전트/버전 및 지식 소스를 확인했습니다.
+- [ ] 관찰 가능성의 사전 요구 사항과 남은 차단 요소를 기록했습니다.
 
-1. Microsoft Foundry의 `Agents` 페이지로 돌아가 기본 에이전트를 선택하세요
-1. `Try in Playground` 옵션 클릭 - 다음과 같은 플레이그라운드 UI가 표시됩니다
-1. 똑같은 질문을 해보세요: `Amanda Perez가 소유한 제품은 무엇입니까?`
-
-    ![Data](../../../../../translated_images/ko/09-ask-in-playground.a1b93794f78fa676.webp)
-
-비슷하거나 같은 응답을 받지만, 추가로 에이전틱 앱의 품질, 비용 및 성능을 이해하는데 도움이 되는 정보도 얻게 됩니다. 예를 들어:
-
-1. 응답에 "근거"가 된 데이터 파일들이 인용되었음을 주목하세요.
-1. 이 파일 레이블 위에 마우스를 올려보세요 - 데이터가 질문과 표시된 응답과 일치합니까?
-
-아래쪽에 _통계_ 행도 보입니다.
-
-1. 임의의 측정항목 (예: Safety) 위에 마우스를 올려보세요. 다음과 같이 표시됩니다.
-1. 평가된 등급이 응답의 안전성 수준에 대한 여러분의 직관과 일치합니까?
-
-      ![Data](../../../../../translated_images/ko/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. 내장 관측성
-
-관측성이란 애플리케이션에 계측을 하여 이해, 디버깅 및 최적화에 활용 가능한 데이터를 생성하는 것입니다. 직접 체험해 봅시다:
-
-1. `View Run Info` 버튼 클릭 - 다음 화면이 보입니다. 이는 [에이전트 추적](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground)의 예입니다. _상단 메뉴에서 Thread Logs를 클릭해도 이 화면을 볼 수 있습니다_.
-
-   - 에이전트가 실행한 단계 및 사용한 도구를 확인
-   - 응답에 대한 전체 토큰 수 (출력 토큰 사용량 대비) 이해
-   - 실행 중 시간 지연 및 어디에 시간이 소요되었는지 이해
-
-      ![Agent](../../../../../translated_images/ko/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. `Metadata` 탭 클릭하여 나중에 문제 디버깅에 유용할 수 있는 추가 속성 보기
-
-      ![Agent](../../../../../translated_images/ko/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. `Evaluations` 탭 클릭하여 에이전트 응답에 대해 자동 평가된 내용 보기. 여기에는 안전성 평가(예: 자해 위험) 및 에이전트 특화 평가(예: 의도 해석, 작업 준수)가 포함됩니다.
-
-      ![Agent](../../../../../translated_images/ko/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. 마지막으로 사이드바 메뉴의 `Monitoring` 탭 클릭
-
-      - 표시된 페이지에서 `Resource usage` 탭 선택 후 메트릭 확인
-      - 애플리케이션 사용량(토큰 비용)과 부하(요청 수) 추적
-      - 첫 바이트(입력 처리) 및 마지막 바이트(출력) 대기 시간 추적
-
-      ![Agent](../../../../../translated_images/ko/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. 환경 변수
-
-지금까지 브라우저에서 배포 및 인프라 프로비저닝과 애플리케이션 작동을 검증해 봤습니다. 하지만 _코드 우선_ 작업을 위해서는 관련 리소스에 대해 작업할 수 있도록 로컬 개발 환경을 환경 변수로 구성해야 합니다. `azd`을 사용하면 쉽습니다.
-
-1. Azure Developer CLI는 애플리케이션 배포 구성을 저장 및 관리하기 위해 [환경 변수](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash)를 사용합니다.
-
-1. 환경 변수는 `.azure/<env-name>/.env`에 저장되며, 이는 배포 시 사용된 `env-name` 환경으로 변수 범위를 제한하고 동일 저장소 내에서 서로 다른 배포 대상 간 환경을 분리하는 데 도움이 됩니다.
-
-1. 환경 변수는 특정 명령 실행 시(`azd up` 등) `azd` 명령이 자동으로 로드합니다. 단, `azd`는 OS 수준 환경 변수(셸에 설정된)는 자동으로 읽지 않으므로 대신 스크립트 내에서 정보를 전달할 때 `azd set env`와 `azd get env`를 사용해야 합니다.
-
-
-몇 가지 명령을 실행해 봅시다:
-
-1. 이 환경에서 `azd`를 위해 설정된 모든 환경 변수 가져오기:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      다음과 비슷한 내용을 볼 수 있습니다:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. 특정 변수 값 가져오기 - 예를 들어 `AZURE_AI_AGENT_MODEL_NAME` 값이 설정되어 있는지 확인
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      다음과 같이 나타납니다 - 기본값으로 설정되어 있지 않았습니다!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. 새 환경 변수를 `azd`에 설정합니다. 여기서는 에이전트 모델 이름을 업데이트합니다. _참고: 변경 사항은 즉시 `.azure/<env-name>/.env` 파일에 반영됩니다._
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      이제 이 값이 설정되었는지 확인합니다:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. 일부 리소스(예: 모델 배포)는 지속적이므로 단순히 `azd up`만으로 재배포되지 않을 수 있습니다. 원래 배포를 해제하고 변경된 환경 변수로 재배포해 봅시다.
-
-1. **새로 고침** 이전에 azd 템플릿으로 인프라를 배포한 경우, 이 명령을 사용해 현재 Azure 배포 상태를 기반으로 로컬 환경 변수 상태를 _새로 고침_할 수 있습니다:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      이것은 두 개 이상의 로컬 개발 환경(예: 여러 개발자가 있는 팀)에서 환경 변수를 _동기화_하는 강력한 방법으로, 배포된 인프라가 환경 변수 상태의 근거로 작동하게 합니다. 팀원들은 단순히 변수를 _새로 고침_하여 다시 동기화 상태를 유지할 수 있습니다.
-
----
-
-## 9. 축하합니다 🏆
-
-여러분은 다음 작업들을 완료하는 엔드 투 엔드 워크플로를 방금 마쳤습니다:
-
-- [X] 사용하려는 AZD 템플릿 선택
-- [X] 지원되는 개발 환경에서 템플릿 열기
-- [X] 템플릿을 배포하고 정상 작동하는지 검증
+다음으로 계속: [템플릿 분석](3-Deconstruct-AI-Template.md).
 
 ---
 

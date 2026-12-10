@@ -29,19 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "hi"
   },
-  "__translation_failures__": {
-    "docs/chapter-01-foundation/azd-basics.md": {
-      "original_hash": "edf4e3abc9f981212b54ebab3f416e44",
-      "source_file": "docs/chapter-01-foundation/azd-basics.md",
-      "language_code": "hi",
-      "failure_date": "2026-12-10T06:42:23+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 2 of 'azd-basics.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T06:17:52+00:00",
@@ -61,8 +48,8 @@
     "language_code": "hi"
   },
   "docs/chapter-01-foundation/azd-basics.md": {
-    "original_hash": "0fc7e6760b9baaa8e3f77c3df44bd539",
-    "translation_date": "2026-06-18T20:16:21+00:00",
+    "original_hash": "edf4e3abc9f981212b54ebab3f416e44",
+    "translation_date": "2026-12-10T22:48:14+00:00",
     "source_file": "docs/chapter-01-foundation/azd-basics.md",
     "language_code": "hi"
   },

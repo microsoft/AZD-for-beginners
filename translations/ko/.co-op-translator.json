@@ -29,107 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "ko"
   },
-  "__translation_failures__": {
-    "docs/chapter-04-infrastructure/deployment-guide.md": {
-      "original_hash": "cd62de73e7727b070a01f797227101e3",
-      "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:41:26+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'deployment-guide.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-05-multi-agent/multi-agent-basics.md": {
-      "original_hash": "df4c2763597c44723e5e646dcac629ca",
-      "source_file": "docs/chapter-05-multi-agent/multi-agent-basics.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:44:02+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'multi-agent-basics.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/agents.md": {
-      "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
-      "source_file": "docs/chapter-02-ai-development/agents.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:47:10+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'agents.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/ai-model-deployment.md": {
-      "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
-      "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:50:32+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'ai-model-deployment.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-      "original_hash": "e08e96e19b5b229864c77cc69b608210",
-      "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:52:58+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'coordination-patterns.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/installation.md": {
-      "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
-      "source_file": "docs/chapter-01-foundation/installation.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:57:03+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'installation.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/2-Validate-AI-Template.md": {
-      "original_hash": "2cc4a4384ba19a19b1ba9a95b63745cc",
-      "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T05:57:55+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of '2-Validate-AI-Template.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/5-Customize-AI-Template.md": {
-      "original_hash": "f69fee352c338ad5d49112408910a0a1",
-      "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T06:01:16+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of '5-Customize-AI-Template.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/azure-openai-chat/README.md": {
-      "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
-      "source_file": "examples/azure-openai-chat/README.md",
-      "language_code": "ko",
-      "failure_date": "2026-12-10T06:05:35+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T05:22:57+00:00",
@@ -173,8 +72,8 @@
     "language_code": "ko"
   },
   "docs/chapter-01-foundation/installation.md": {
-    "original_hash": "fae2b628a15559c6ac4578f2fe89f3da",
-    "translation_date": "2026-04-03T17:02:49+00:00",
+    "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
+    "translation_date": "2026-12-10T22:45:06+00:00",
     "source_file": "docs/chapter-01-foundation/installation.md",
     "language_code": "ko"
   },
@@ -185,14 +84,14 @@
     "language_code": "ko"
   },
   "docs/chapter-02-ai-development/agents.md": {
-    "original_hash": "d64024d64be3b51476aef26dd13c9f26",
-    "translation_date": "2026-07-13T23:05:34+00:00",
+    "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
+    "translation_date": "2026-12-10T22:43:00+00:00",
     "source_file": "docs/chapter-02-ai-development/agents.md",
     "language_code": "ko"
   },
   "docs/chapter-02-ai-development/ai-model-deployment.md": {
-    "original_hash": "eec217895ec6823988f8fa05b2131c20",
-    "translation_date": "2026-07-13T23:04:02+00:00",
+    "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
+    "translation_date": "2026-12-10T22:43:31+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
     "language_code": "ko"
   },
@@ -239,8 +138,8 @@
     "language_code": "ko"
   },
   "docs/chapter-04-infrastructure/deployment-guide.md": {
-    "original_hash": "b510c2b9c39b4c19ed19ed0e48cd2b49",
-    "translation_date": "2026-06-18T18:50:06+00:00",
+    "original_hash": "cd62de73e7727b070a01f797227101e3",
+    "translation_date": "2026-12-10T22:41:14+00:00",
     "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
     "language_code": "ko"
   },
@@ -257,8 +156,8 @@
     "language_code": "ko"
   },
   "docs/chapter-05-multi-agent/multi-agent-basics.md": {
-    "original_hash": "95bdd9e25bd394ab3d75b109c1963d1d",
-    "translation_date": "2026-07-13T22:58:06+00:00",
+    "original_hash": "df4c2763597c44723e5e646dcac629ca",
+    "translation_date": "2026-12-10T22:42:01+00:00",
     "source_file": "docs/chapter-05-multi-agent/multi-agent-basics.md",
     "language_code": "ko"
   },
@@ -281,8 +180,8 @@
     "language_code": "ko"
   },
   "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-    "original_hash": "87ca8d91addd89ee6757d3c2f5439618",
-    "translation_date": "2026-03-18T21:19:02+00:00",
+    "original_hash": "e08e96e19b5b229864c77cc69b608210",
+    "translation_date": "2026-12-10T22:44:33+00:00",
     "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
     "language_code": "ko"
   },
@@ -341,8 +240,8 @@
     "language_code": "ko"
   },
   "examples/azure-openai-chat/README.md": {
-    "original_hash": "c7a1d4eec3c9509b19f9a64a78183242",
-    "translation_date": "2026-06-18T18:39:33+00:00",
+    "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
+    "translation_date": "2026-12-10T22:46:45+00:00",
     "source_file": "examples/azure-openai-chat/README.md",
     "language_code": "ko"
   },
@@ -437,8 +336,8 @@
     "language_code": "ko"
   },
   "workshop/docs/instructions/2-Validate-AI-Template.md": {
-    "original_hash": "979324fb4ae43facc08b21f6e1a8efbb",
-    "translation_date": "2026-07-13T22:57:01+00:00",
+    "original_hash": "2cc4a4384ba19a19b1ba9a95b63745cc",
+    "translation_date": "2026-12-10T22:45:32+00:00",
     "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
     "language_code": "ko"
   },
@@ -455,8 +354,8 @@
     "language_code": "ko"
   },
   "workshop/docs/instructions/5-Customize-AI-Template.md": {
-    "original_hash": "177f217e8256ecf24d79ca8e52309a45",
-    "translation_date": "2026-04-03T16:00:30+00:00",
+    "original_hash": "f69fee352c338ad5d49112408910a0a1",
+    "translation_date": "2026-12-10T22:46:00+00:00",
     "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
     "language_code": "ko"
   },
