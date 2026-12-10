@@ -1,6 +1,7 @@
 # 3. Desconstruir um Template
 
-!!! tip "AO FINAL DESTE MÓDULO, VOCÊ SERÁ CAPAZ DE"
+> [!TIP]
+> **Ao final deste módulo, você será capaz de:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

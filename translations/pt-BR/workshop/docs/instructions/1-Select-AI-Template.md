@@ -1,6 +1,7 @@
-# 1. Selecione um Modelo
+# 1. Escolha um modelo
 
-!!! tip "AO FINAL DESTE MÓDULO VOCÊ SERÁ CAPAZ DE"
+> [!TIP]
+> **Ao final deste módulo, você será capaz de:**
 
     - [ ] Describe what AZD templates are
     - [ ] Discover and use AZD templates for AI
@@ -9,94 +10,94 @@
 
 ---
 
-## 1. Uma Analogia de Construtor
+## 1. Uma analogia com construção
 
-Construir uma aplicação de IA moderna e pronta para empresas _do zero_ pode ser assustador. É um pouco como construir sua nova casa sozinho, tijolo por tijolo. Sim, é possível! Mas não é a forma mais eficaz de obter o resultado desejado!
+Construir _do zero_ um aplicativo moderno de IA pronto para empresas pode ser desafiador. É um pouco como construir sua nova casa sozinho, tijolo por tijolo. Sim, é possível! Mas essa não é a maneira mais eficaz de chegar ao resultado desejado!
 
-Em vez disso, geralmente começamos com uma _planta arquitetônica_ existente e trabalhamos com um arquiteto para personalizá-la conforme nossas necessidades pessoais. E essa é exatamente a abordagem a ser adotada ao construir aplicações inteligentes. Primeiro, encontre uma boa arquitetura de design que se encaixe no seu espaço de problema. Em seguida, trabalhe com um arquiteto de soluções para customizar e desenvolver a solução para seu cenário específico.
+Em vez disso, muitas vezes começamos com um _projeto arquitetônico_ existente e trabalhamos com um arquiteto para personalizá-lo de acordo com nossos requisitos. E essa é exatamente a abordagem a ser adotada ao criar aplicativos inteligentes. Primeiro, encontre uma boa arquitetura de design que se encaixe no seu domínio do problema. Depois, trabalhe com um arquiteto de soluções para personalizar e desenvolver a solução para o seu cenário específico.
 
-Mas onde podemos encontrar essas plantas arquitetônicas? E como encontramos um arquiteto disposto a nos ensinar a customizar e implantar essas plantas sozinhos? Neste workshop, respondemos a essas perguntas apresentando três tecnologias:
+Mas onde podemos encontrar esses projetos arquitetônicos? E como podemos encontrar um arquiteto disposto a nos ensinar a personalizar e implantar esses projetos por conta própria? Neste workshop, respondemos a essas perguntas apresentando três tecnologias:
 
-1. [Azure Developer CLI](https://aka.ms/azd) - uma ferramenta open-source que acelera o caminho do desenvolvedor do desenvolvimento local (build) até a implantação em nuvem (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - repositórios padronizados open-source contendo código exemplo, arquivos de infraestrutura e configuração para implantar uma arquitetura de solução de IA.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - um agente de codificação baseado no conhecimento do Azure, que pode nos guiar na navegação do código e fazer alterações - usando linguagem natural.
+1. [Azure Developer CLI](https://aka.ms/azd) - uma ferramenta de código aberto que acelera o caminho do desenvolvedor, do desenvolvimento local (build) à implantação na nuvem (ship).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - repositórios padronizados de código aberto que contêm código de exemplo, arquivos de infraestrutura e configuração para implantar uma arquitetura de solução de IA.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - um agente de programação fundamentado no conhecimento do Azure, que pode nos orientar na navegação pela base de código e na realização de alterações usando linguagem natural.
 
-Com essas ferramentas em mãos, agora podemos _descobrir_ o modelo certo, _implantá-lo_ para validar que funciona e _customizá-lo_ para adequá-lo aos nossos cenários específicos. Vamos mergulhar e aprender como essas ferramentas funcionam.
+Com essas ferramentas em mãos, agora podemos _descobrir_ o modelo certo, _implantá-lo_ para validar que funciona e _personalizá-lo_ para atender aos nossos cenários específicos. Vamos começar e aprender como elas funcionam.
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-O [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (ou `azd`) é uma ferramenta de linha de comando open-source que pode acelerar sua jornada do código até a nuvem com um conjunto de comandos amigáveis ao desenvolvedor que funcionam de maneira consistente tanto no seu IDE (desenvolvimento) quanto nos ambientes CI/CD (devops).
+A [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (ou `azd`) é uma ferramenta de linha de comando de código aberto que pode acelerar sua jornada do código à nuvem com um conjunto de comandos voltados para desenvolvedores que funcionam de maneira consistente no seu IDE (desenvolvimento) e nos ambientes de CI/CD (DevOps).
 
 Com `azd`, sua jornada de implantação pode ser tão simples quanto:
 
 - `azd init` - Inicializa um novo projeto de IA a partir de um modelo AZD existente.
-- `azd up` - Provê infraestrutura e implanta sua aplicação em um só passo.
-- `azd monitor` - Obtenha monitoramento em tempo real e diagnósticos para sua aplicação implantada.
-- `azd pipeline config` - Configure pipelines CI/CD para automatizar a implantação no Azure.
+- `azd up` - Provisiona a infraestrutura e implanta seu aplicativo em uma única etapa.
+- `azd monitor` - Obtém monitoramento e diagnóstico em tempo real para seu aplicativo implantado.
+- `azd pipeline config` - Configura pipelines de CI/CD para automatizar a implantação no Azure.
 
-**🎯 | EXERCÍCIO**: <br/> Explore a ferramenta de linha de comando `azd` no seu ambiente atual do workshop agora. Isso pode ser GitHub Codespaces, um container de desenvolvimento, ou um clone local com os pré-requisitos instalados. Comece digitando este comando para ver o que a ferramenta pode fazer:
+**🎯 | EXERCÍCIO**: <br/> Explore agora a ferramenta de linha de comando `azd` no seu ambiente atual do workshop. Pode ser o GitHub Codespaces, um contêiner de desenvolvimento ou um clone local com os pré-requisitos instalados. Comece digitando este comando para ver o que a ferramenta pode fazer:
 
 ```bash title="" linenums="0"
 azd help
 ```
 
-![Flow](../../../../../translated_images/pt-BR/azd-flow.19ea67c2f81eaa66.webp)
+![Fluxo](../../../../../translated_images/pt-BR/azd-flow.19ea67c2f81eaa66.webp)
 
 ---
 
-## 3. O Modelo AZD
+## 3. O modelo AZD
 
-Para `azd` alcançar isso, ele precisa saber a infraestrutura a provisionar, as configurações para aplicar e a aplicação para implantar. É aí que entram os [modelos AZD](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp).
+Para que `azd` alcance esse objetivo, ele precisa saber qual infraestrutura provisionar, quais definições de configuração aplicar e qual aplicativo implantar. É aí que entram os [modelos AZD](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp).
 
-Modelos AZD são repositórios open-source que combinam código exemplo com arquivos de infraestrutura e configuração necessários para implantar a arquitetura da solução.
-Usando uma abordagem de _Infraestrutura como Código_ (IaC), eles permitem que as definições de recursos do modelo e configurações sejam controladas por versões (assim como o código fonte da aplicação) - gerando fluxos de trabalho reutilizáveis e consistentes entre os usuários daquele projeto.
+Os modelos AZD são repositórios de código aberto que combinam código de exemplo com os arquivos de infraestrutura e configuração necessários para implantar a arquitetura da solução.
+Ao usar uma abordagem de _Infraestrutura como Código_ (IaC), eles permitem que as definições de recursos e as configurações do modelo sejam controladas por versão (assim como o código-fonte do aplicativo), criando fluxos de trabalho reutilizáveis e consistentes entre os usuários desse projeto.
 
-Ao criar ou reutilizar um modelo AZD para _seu_ cenário, considere estas perguntas:
+Ao criar ou reutilizar um modelo AZD para o _seu_ cenário, considere estas perguntas:
 
-1. O que você está construindo? → Existe um modelo que tenha o código inicial para esse cenário?
-1. Como sua solução é arquitetada? → Existe um modelo que tenha os recursos necessários?
+1. O que você está criando? → Existe um modelo com código inicial para esse cenário?
+1. Como sua solução está arquitetada? → Existe um modelo com os recursos necessários?
 1. Como sua solução é implantada? → Pense em `azd deploy` com hooks de pré/pós-processamento!
-1. Como você pode otimizá-la ainda mais? → Pense em monitoramento embutido e pipelines de automação!
+1. Como você pode otimizá-la ainda mais? → Pense em monitoramento integrado e pipelines de automação!
 
-**🎯 | EXERCÍCIO**: <br/> 
-Visite a galeria [Awesome AZD](https://azure.github.io/awesome-azd/) e use os filtros para explorar os mais de 250 modelos atualmente disponíveis. Veja se consegue encontrar um que se alinhe aos requisitos do _seu_ cenário.
+**🎯 | EXERCÍCIO**: <br/>
+Acesse a galeria [Awesome AZD](https://azure.github.io/awesome-azd/) e use os filtros para explorar os mais de 250 modelos disponíveis atualmente. Veja se consegue encontrar um que se alinhe aos requisitos do _seu_ cenário.
 
-![Code](../../../../../translated_images/pt-BR/azd-code-to-cloud.2d9503d69d3400da.webp)
+![Código](../../../../../translated_images/pt-BR/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. Modelos de Aplicações de IA
+## 4. Modelos de aplicativos de IA
 
-Para aplicações impulsionadas por IA, a Microsoft oferece modelos especializados com **Microsoft Foundry** e **Foundry Agents**. Estes modelos aceleram seu caminho para construir aplicações inteligentes prontas para produção.
+Para aplicativos com tecnologia de IA, a Microsoft oferece modelos especializados que apresentam o **Microsoft Foundry** e os **Foundry Agents**. Esses modelos aceleram seu caminho para criar aplicativos inteligentes prontos para produção.
 
-### Modelos Microsoft Foundry & Foundry Agents
+### Modelos do Microsoft Foundry e do Foundry Agents
 
 Selecione um modelo abaixo para implantar. Cada modelo está disponível no [Awesome AZD](https://azure.github.io/awesome-azd/) e pode ser inicializado com um único comando.
 
-| Modelo | Descrição | Comando de Implantação |
+| Modelo | Descrição | Comando de implantação |
 |----------|-------------|----------------|
-| **[AI Chat with RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Aplicação de chat baseada em busca | `azd init -t Azure-Samples/azure-search-openai-demo .` |
-| **[Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Aplicação de chat com suporte de agentes; utilizada durante todo este workshop | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
-| **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Aplicação inicial de chat com IA | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+| **[Chat de IA com RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Aplicativo de chat com pesquisa como base | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Introdução aos agentes de IA](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Aplicativo de chat com agentes; usado ao longo deste workshop | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Introdução ao chat de IA](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Aplicativo inicial de chat com IA | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
 
-Estas são alternativas: inicialize **um** modelo em seu próprio diretório vazio. O `.` final seleciona esse diretório; omitindo-o nas versões atuais do AZD cria um subdiretório com o nome do modelo. A inicialização baixa um projeto; `azd up` realiza a implantação que gera custos após você revisar pré-requisitos, recursos, suporte de região e cotas.
+Estas são alternativas: inicialize **um** modelo em seu próprio diretório vazio. O `.` no final seleciona esse diretório; omiti-lo nas versões atuais do AZD cria um subdiretório com o nome do modelo. A inicialização baixa um projeto; `azd up` realiza a implantação que gera custos, depois que você revisar os pré-requisitos, os recursos, o suporte à região e a cota.
 
-### Início Rápido
+### Início rápido
 
-1. **Navegue pelos modelos**: Visite [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) e filtre por `AI`, `Agents`, ou `Microsoft Foundry`
-2. **Selecione seu modelo**: Escolha um que corresponda ao seu caso de uso
-3. **Inicialize**: Execute o comando `azd init` para o modelo escolhido
-4. **Implante**: Execute `azd up` para provisionar e implantar
+1. **Explorar modelos**: acesse [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) e filtre por `AI`, `Agents` ou `Microsoft Foundry`
+2. **Selecionar seu modelo**: escolha um que corresponda ao seu caso de uso
+3. **Inicializar**: execute o comando `azd init` para o modelo escolhido
+4. **Implantar**: execute `azd up` para provisionar e implantar
 
 **🎯 | EXERCÍCIO**: <br/>
-Selecione um dos modelos acima baseado no seu cenário:
+Selecione um dos modelos acima de acordo com seu cenário:
 
-- **Continuando este workshop?** → Escolha **Get Started with AI Agents**
-- **Construindo chat baseado em busca?** → Explore **AI Chat with RAG** separadamente
-- **Precisa de outra arquitetura?** → Pesquise na galeria e verifique o repositório real, status da implementação e pré-requisitos
+- **Vai continuar este workshop?** → Escolha **Introdução aos agentes de IA**
+- **Criando um chat com pesquisa como base?** → Explore separadamente **Chat de IA com RAG**
+- **Precisa de outra arquitetura?** → Pesquise na galeria e verifique o repositório real, o status da implementação e os pré-requisitos
 
 ```bash title="Initialize the workshop template in an empty directory" linenums="0"
 azd init -t Azure-Samples/get-started-with-ai-agents .
@@ -104,8 +105,9 @@ azd auth login
 azd up
 ```
 
-!!! info "Explore Mais Modelos"
-    A [Galeria Awesome AZD](https://azure.github.io/awesome-azd/) contém mais de 250 modelos. Use os filtros para encontrar modelos que correspondam aos seus requisitos específicos para linguagem, framework e serviços Azure.
+> [!NOTE]
+> **Explore mais modelos**
+> A [Galeria Awesome AZD](https://azure.github.io/awesome-azd/) contém mais de 250 modelos. Use os filtros para encontrar modelos que correspondam aos seus requisitos específicos de linguagem, framework e serviços do Azure.
 
 ---
 

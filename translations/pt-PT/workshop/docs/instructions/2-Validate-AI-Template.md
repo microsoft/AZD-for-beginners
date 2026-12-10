@@ -2,7 +2,8 @@
 
 > Orientação da fonte revista contra AZD 1.37.2 e a amostra atual em 4 de novembro de 2026. Capturas de ecrã são ilustrativas; navegação no portal, predefinições do modelo e disponibilidade do serviço podem mudar. Esta revisão não realizou uma implantação ao vivo no Azure.
 
-!!! tip "NO FINAL DESTE MÓDULO IRÁ CONSEGUIR"
+> [!TIP]
+> **No final deste módulo, será capaz de:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

@@ -1,653 +1,145 @@
-# ਉਦਾਹਰਨਾਂ - ਵਿਆਵਹਾਰਕ AZD ਟੈਂਪਲੇਟ ਅਤੇ ਸੰਰਚਨਾਵਾਂ
+# ਉਦਾਹਰਨਾਂ — ਅੰਗਰੇਜ਼ੀ ਸਰੋਤ ਅਤੇ Azure ਨਮੂਨੇ
 
-**ਉਦਾਹਰਨਾਂ ਰਾਹੀਂ ਸਿੱਖਣਾ - ਅਧਿਆਇ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ**
-- **📚 ਕੋਰਸ ਹੋਮ**: [AZD ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ](../README.md)
-- **📖 ਅਧਿਆਇ ਨਕਸ਼ਾ**: ਉਦਾਹਰਨਾਂ ਸਿੱਖਣ ਦੀ ਕਠਿਨਾਈ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ
-- **🚀 ਲੋਕਲ ਉਦਾਹਰਨ**: [Retail Multi-Agent Solution](retail-scenario.md)
-- **🤖 ਬਾਹਰੀ AI ਉਦਾਹਰਨਾਂ**: Azure Samples ਰਿਪੋਜ਼ਿਟਰੀਜ਼ ਲਈ ਲਿੰਕ
+ਇਹ ਸਿੱਖਣ ਲਈ ਨਮੂਨੇ ਹਨ, ਉਤਪਾਦਨ ਲਈ ਪ੍ਰਮਾਣਿਤ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨਹੀਂ। ਹਰੇਕ
+ਉਦਾਹਰਨ ਦੀਆਂ ਪੂਰਵ-ਲੋੜਾਂ, ਸੀਮਾਵਾਂ, ਲਾਗਤਾਂ ਅਤੇ ਸਫ਼ਾਈ ਹਦਾਇਤਾਂ
+ਕਮਾਂਡਾਂ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪੜ੍ਹੋ। ਆਪਣੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਿੱਚ Azure ਦੀ ਉਪਲਬਧਤਾ ਅਤੇ ਕੋਟੇ ਦੀ ਜਾਂਚ ਕਰੋ।
 
-> **📍 ਮਹੱਤਵਪੂਰਨ: ਲੋਕਲ ਬਨਾਮ ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ**  
-> ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ **4 ਪੂਰਨ ਲੋਕਲ ਉਦਾਹਰਨਾਂ** ਪੂਰੀਆਂ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨਾਂ ਸਮੇਤ ਹਨ:  
-> - **Microsoft Foundry Models Chat** (gpt-4.1 ਡਿਪਲੋਇਮੈਂਟ ਚੈਟ ਇੰਟਰਫੇਸ ਨਾਲ)  
-> - **Container Apps** (ਸਧਾਰਣ Flask API + ਮਾਈਕਰੋਸਰਵਿਸਿਜ)  
-> - **Database App** (ਵੈੱਬ + SQL ਡੇਟਾਬੇਸ)  
-> - **Retail Multi-Agent** (ਉਦਯੋਗ AI ਹੱਲ)  
->  
-> ਹੋਰ ਉਦਾਹਰਨਾਂ **ਬਾਹਰੀ ਹਵਾਲੇ** ਹਨ Azure-Samples ਰਿਪੋਜ਼ਿਟਰੀਜ਼ ਲਈ ਜੋ ਤੁਸੀਂ ਕਲੋਨ ਕਰ ਸਕਦੇ ਹੋ।
+- [ਕੋਰਸ ਦਾ ਮੁੱਖ ਪੰਨਾ](../README.md)
+- [ਸਥਾਪਨਾ](../docs/chapter-01-foundation/installation.md)
+- [ਸਮੱਸਿਆ ਨਿਵਾਰਣ](../docs/chapter-07-troubleshooting/common-issues.md)
 
-## ਪਰਿਚਯ
+## ਲੋਕਲ ਤੌਰ 'ਤੇ ਅਸਲ ਵਿੱਚ ਕੀ ਮੌਜੂਦ ਹੈ
 
-ਇਹ ਡਾਇਰੈਕਟਰੀ ਹੱਥ-ਅਨਭਵ ਅਭਿਆਸ ਦੇ ਰਾਹੀਂ ਤੁਹਾਨੂੰ Azure Developer CLI ਸਿੱਖਣ ਵਿੱਚ ਸਹਾਇਤਾ ਲਈ ਵਿਆਵਹਾਰਕ ਉਦਾਹਰਨਾਂ ਅਤੇ ਹਵਾਲੇ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। Retail Multi-Agent ਦ੍ਰਿਸ਼ਯ ਇੱਕ ਪੂਰਨ, ਉਤਪਾਦਨ-ਤਿਆਰ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਹੈ ਜੋ ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ। ਹੋਰ ਉਦਾਹਰਨਾਂ ਅਧਿਕਾਰਿਕ Azure Samples ਨੂੰ ਹਵਾਲਾ ਦਿੰਦੀਆਂ ਹਨ ਜੋ ਵੱਖ-ਵੱਖ AZD ਪੈਟਰਨਸ ਨੂੰ ਦਰਸਾਉਂਦੀਆਂ ਹਨ।
+ਇੱਥੇ ਹਨ **ਚਾਰ ਐਪਲੀਕੇਸ਼ਨ ਨਮੂਨੇ** ਅਤੇ **ਇੱਕ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦਾ ਖਾਕਾ**:
 
-### ਕਠਿਨਾਈ ਰੇਟਿੰਗ ਲੇਜੰਡ
+| ਉਦਾਹਰਨ | ਲੋਕਲ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ | ਸਿੱਖਣ ਦਾ ਮੁੱਖ ਵਿਸ਼ਾ | ਪੱਧਰ |
+|---|---|---|---|
+| [ਸਧਾਰਨ Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | ਕੰਟੇਨਰ ਡਿਪਲੋਇਮੈਂਟ, ਪ੍ਰੋਬ, ਲੌਗ | ਸ਼ੁਰੂਆਤੀ |
+| [ਦੋ-ਸੇਵਾ ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼](../../../examples/container-app/microservices) | Node.js ਗੇਟਵੇ ਅਤੇ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ Python ਉਤਪਾਦ ਸੇਵਾ, Dockerfiles, Bicep, `azure.yaml` | ਅੰਦਰੂਨੀ HTTPS ਸੰਚਾਰ, ਸੁਤੰਤਰ ਸਕੇਲਿੰਗ | ਦਰਮਿਆਨਾ |
+| [ਡੇਟਾਬੇਸ ਐਪ](../../../examples/database-app) | Flask ਰੀਡ API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL ਕਨੈਕਟੀਵਿਟੀ, ਸ਼ੁਰੂਆਤੀਕਰਨ, ਲੌਗ | ਦਰਮਿਆਨਾ |
+| [Azure OpenAI ਚੈਟ](../../../examples/azure-openai-chat) | ਲੋਕਲ Python CLI, Azure OpenAI ਅਤੇ Key Vault Bicep, ਸਿਰਫ਼ ਬੁਨਿਆਦੀ ਢਾਂਚਾ `azure.yaml` | ਮਾਡਲ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ, ਚੈਟ ਇਤਿਹਾਸ, ਟੋਕਨ ਅਨੁਮਾਨ | ਦਰਮਿਆਨਾ |
+| [ਰਿਟੇਲ ਬੁਨਿਆਦੀ ਢਾਂਚਾ](../../../examples/retail-multiagent-arm-template) | ARM ਟੈਂਪਲੇਟ, ਪੈਰਾਮੀਟਰ, Bash ਡਿਪਲੋਇਮੈਂਟ ਸਕ੍ਰਿਪਟ; **ਸਿਰਫ਼ hello-world ਕੰਟੇਨਰ** | ਭਵਿੱਖ ਦੀ ਮਲਟੀ-ਏਜੰਟ ਐਪਲੀਕੇਸ਼ਨ ਲਈ ਬੁਨਿਆਦੀ ਢਾਂਚਾ | ਉੱਨਤ |
 
-- ⭐ **ਬਿਨੈਅਰ** - ਮੂਲ ਧਾਰਣਾ, ਇੱਕ ਸੇਵਾ, 15-30 ਮਿੰਟ
-- ⭐⭐ **ਮੱਧਵਰਗੀ** - 여러 ਸੇਵਾਵਾਂ, ਡੇਟਾਬੇਸ ਇੰਟੀਗਰੇਸ਼ਨ, 30-60 ਮਿੰਟ
-- ⭐⭐⭐ **ਆਪਰੇਟਿੰਗ** - ਜਟਿਲ ਆਰਕੀਟੈਕਚਰ, AI ਇੰਟੀਗਰੇਸ਼ਨ, 1-2 ਘੰਟੇ
-- ⭐⭐⭐⭐ **ਮਾਹਿਰ** - ਉਤਪਾਦਨ-ਤਿਆਰ, ਏੰਟਰਪਰਾਈਜ਼ ਪੈਟਰਨ, 2+ ਘੰਟੇ
+ਇਹ [ਰਿਟੇਲ ਦ੍ਰਿਸ਼](retail-scenario.md) ਇੱਕ **ਆਰਕੀਟੈਕਚਰ ਦਾ ਖਾਕਾ ਹੈ**, ਨਾ ਕਿ
+ਪੂਰੀ ਮਲਟੀ-ਏਜੰਟ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ। ਕੋਈ ਰਿਟੇਲ ਏਜੰਟ ਕੋਡ, ਚੈਟ ਫਰੰਟਐਂਡ, ਰਾਊਟਰ
+API, ਸਰਚ ਡੇਟਾ ਪਾਈਪਲਾਈਨ, ਮੁਲਾਂਕਣ CLI, ਆਟੋਮੈਟਿਕ ਫੇਲਓਵਰ ਜਾਂ ਉਤਪਾਦਨ ਲਈ
+ਮਜ਼ਬੂਤੀਕਰਨ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ। ਇਨ੍ਹਾਂ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਡਿਜ਼ਾਈਨ, ਤਿਆਰ ਅਤੇ ਟੈਸਟ ਕਰਨਾ ਪਵੇਗਾ।
 
-## 🎯 ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ ਅਸਲ ਵਿੱਚ ਕੀ ਹੈ
+ਇਹ [ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼ ਦੀ ਸੰਖੇਪ ਜਾਣਕਾਰੀ](microservices/README.md) ਚਲਾਏ ਜਾ ਸਕਣ ਵਾਲੇ
+ਦੋ-ਸੇਵਾ ਨਮੂਨੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦੀ ਹੈ; ਇਹ ਕੋਈ ਹੋਰ ਡਿਪਲੋਇਮੈਂਟ ਡਾਇਰੈਕਟਰੀ ਨਹੀਂ ਹੈ।
 
-### ✅ ਲੋਕਲ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ (ਤਿਆਰ ਵਰਤੋਂ ਲਈ)
+## ਸਿਫ਼ਾਰਸ਼ੀ ਸਿੱਖਣ ਦਾ ਕ੍ਰਮ
 
-#### [Microsoft Foundry Models Chat Application](azure-openai-chat/README.md) 🆕
-**ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ ਚੈਟ ਇੰਟਰਫੇਸ ਸਮੇਤ ਪੂਰਾ gpt-4.1 ਡਿਪਲੋਇਮੈਂਟ**
+1. Flask API ਡਿਪਲੋਇ ਕਰੋ ਅਤੇ ਜਾਂਚੋ `/health` ਅਤੇ CRUD ਕਾਰਵਾਈਆਂ।
+2. ਡੇਟਾਬੇਸ ਐਪ ਡਿਪਲੋਇ ਕਰੋ ਅਤੇ ਇਸ ਦੇ ਪਹਿਲਾਂ ਤੋਂ ਦਰਜ ਪੰਜ ਉਤਪਾਦਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।
+3. ਦੋ-ਸੇਵਾ ਉਦਾਹਰਨ ਡਿਪਲੋਇ ਕਰੋ ਅਤੇ ਗੇਟਵੇ ਤੋਂ ਉਤਪਾਦ ਸੇਵਾ ਤੱਕ ਦੀਆਂ ਬੇਨਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।
+4. ਚੈਟ ਸਰੋਤ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰੋ ਅਤੇ ਇੰਟਰਐਕਟਿਵ CLI ਚਲਾਓ **ਲੋਕਲ ਤੌਰ 'ਤੇ**.
+5. ਕਾਰਜਸ਼ੀਲ ਉਦਾਹਰਨਾਂ ਪੂਰੀਆਂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਰਿਟੇਲ ਖਾਕੇ ਦਾ ਅਧਿਐਨ ਕਰੋ।
 
-- **ਟਿਕਾਣਾ:** `examples/azure-openai-chat/`
-- **ਕਠਿਨਾਈ:** ⭐⭐ (ਮੱਧਵਰਗੀ)
-- **ਸ਼ਾਮਲ ਕੀ ਹੈ:**
-  - ਪੂਰਾ Microsoft Foundry Models ਡਿਪਲੋਇਮੈਂਟ (gpt-4.1)
-  - Python ਕਮਾਂਡ-ਲਾਈਨ ਚੈਟ ਇੰਟਰਫੇਸ
-  - ਸੁਰੱਖਿਅਤ API ਕੁੰਜੀਆਂ ਲਈ Key Vault ਇੰਟੀਗਰੇਸ਼ਨ
-  - Bicep ਇੰਫਰਾਸਟਰਕਚਰ ਟੈਂਪਲੇਟ
-  - ਟੋਕਨ ਦੀ ਵਰਤੋਂ ਅਤੇ ਲਾਗਤ ਟ੍ਰੈਕਿੰਗ
-  - ਰੇਟ ਲਿਮਿਟਿੰਗ ਅਤੇ ਐਰਰ ਹੈਂਡਲਿੰਗ
+ਪੂਰਵ-ਲੋੜਾਂ ਅਤੇ ਤਸਦੀਕ ਸਮੇਤ ਹਰੇਕ ਐਪਲੀਕੇਸ਼ਨ ਨਮੂਨੇ ਲਈ ਲਗਭਗ
+30–60 ਮਿੰਟ ਰੱਖੋ। ਰਿਟੇਲ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਇੱਕ ਵੱਖਰਾ ਵਿਕਾਸ ਪ੍ਰੋਜੈਕਟ ਹੈ,
+30 ਮਿੰਟ ਦੀ ਵਰਕਸ਼ਾਪ ਨਹੀਂ। ਇਸ ਦਾ ਆਰਕੀਟੈਕਚਰ ਪੜ੍ਹਨ ਲਈ ਲਗਭਗ 2–3 ਘੰਟੇ ਲੱਗਦੇ ਹਨ; ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ
+ਅਤੇ ਉਤਪਾਦਨ ਲਈ ਤਿਆਰੀ ਵਿੱਚ ਗਾਈਡ ਵਿੱਚ ਦਿੱਤੇ ਮਿਸਾਲੀ
+80–120 ਵਿਕਾਸ ਘੰਟਿਆਂ ਨਾਲੋਂ ਕਾਫ਼ੀ ਵੱਧ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।
 
-**ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ:**
+## ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ
+
+ਪਹਿਲੇ ਕੰਟੇਨਰ ਨਮੂਨੇ ਲਈ, ਰਿਪੋਜ਼ਟਰੀ ਦੇ ਰੂਟ ਤੋਂ:
+
 ```bash
-# ਉਦਾਹਰਣ ਵੱਲ ਜਾਓ
-cd examples/azure-openai-chat
-
-# ਸਭ ਕੁਝ ਤੈਨਾਤ ਕਰੋ
+cd examples/container-app/simple-flask-api
+azd auth login
+azd env new flask-demo
 azd up
-
-# ਨਿਰਭਰਤਾਵਾਂ ਸਥਾਪਤ ਕਰੋ ਅਤੇ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ
-pip install -r src/requirements.txt
-python src/chat.py
+API_URL=$(azd env get-value API_ENDPOINT)
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**ਤਕਨੀਕਾਂ:** Microsoft Foundry Models, gpt-4.1, Key Vault, Python, Bicep
+ਉਮੀਦ ਕੀਤੀ ਜਾਂਦੀ ਹੈ: HTTP 200 ਅਤੇ ਇਸ ਨੂੰ ਰੱਖਣ ਵਾਲਾ JSON `"status": "healthy"`.
+ਲੋਕਲ ਕੰਟੇਨਰ ਬਿਲਡ ਲਈ Docker ਚੱਲਣਾ ਲਾਜ਼ਮੀ ਹੈ।
 
-#### [Container App Examples](container-app/README.md) 🆕
-**ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ ਵਿਸ਼ਤ੍ਰਤ ਕంటੇਨਰ ਡਿਪਲੋਇਮੈਂਟ ਉਦਾਹਰਨਾਂ ਸ਼ਾਮਲ ਹਨ**
+ਚੈਟ ਲਈ, ਪਾਲਣਾ ਕਰੋ [ਚੈਟ README ਦੀ](azure-openai-chat/README.md): ਵਰਤੋ
+`azd provision`, Key Vault ਤੋਂ ਮੌਜੂਦਾ ਸ਼ੈੱਲ ਵਿੱਚ API ਕੁੰਜੀ ਲੋਡ ਕਰੋ, ਇੰਸਟਾਲ ਕਰੋ
+`src/requirements.txt`, ਅਤੇ ਚਲਾਓ `python src/chat.py`। ਕੋਈ ਹੋਸਟ ਕੀਤੀ ਚੈਟ ਸੇਵਾ ਨਹੀਂ ਹੈ।
 
-- **ਟਿਕਾਣਾ:** `examples/container-app/`
-- **ਕਠਿਨਾਈ:** ⭐-⭐⭐⭐⭐ (ਬਿਨੈਅਰ ਤੋਂ ਮਾਹਿਰ)
-- **ਸ਼ਾਮਲ ਕੀ ਹੈ:**
-  - [ਮਾਸਟਰ ਗਾਈਡ](container-app/README.md) - ਕન્ટੇਨਰ ਡਿਪਲੋਇਮੈਂਟਸ ਦਾ ਪੂਰਾ ਝਲਕ
-  - [ਸਧਾਰਣ Flask API](../../../examples/container-app/simple-flask-api) - ਬੁਨਿਆਦੀ REST API ਉਦਾਹਰਨ
-  - [ਮਾਈਕਰੋਸਰਵਿਸ ਆਰਕੀਟੈਕਚਰ](../../../examples/container-app/microservices) - ਉਤਪਾਦਨ-ਤਿਆਰ ਬਹੁ-ਸੇਵਾ ਡਿਪਲੋਇਮੈਂਟ
-  - ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ, ਉਤਪਾਦਨ, ਅਤੇ ਉੱਨਤ ਪੈਟਰਨ
-  - ਮਾਨੀਟਰਿੰਗ, ਸੁਰੱਖਿਆ, ਅਤੇ ਲਾਗਤ ਅਪਟੀਮਾਈਜ਼ੇਸ਼ਨ
+ਰਿਟੇਲ ਲਈ, ਵਰਤੋ [ARM ਗਾਈਡ](retail-multiagent-arm-template/README.md).
+ਇਸ ਵਿੱਚ ਨਹੀਂ ਹੈ `azure.yaml` ਅਤੇ ਇਸ ਨੂੰ **ਨਹੀਂ** ਡਿਪਲੋਇ ਜਾਂ ਹਟਾਇਆ ਜਾਂਦਾ ਇਨ੍ਹਾਂ ਨਾਲ `azd up`/`azd down`.
 
-**ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ:**
+## ਲਾਗਤਾਂ ਅਤੇ ਸੀਮਾਵਾਂ
+
+- ਸਾਰੀਆਂ ਡਿਪਲੋਇਮੈਂਟਾਂ ਬਿਲਯੋਗ Azure ਸਰੋਤ ਬਣਾਉਂਦੀਆਂ ਹਨ। ਜ਼ੀਰੋ ਤੱਕ ਸਕੇਲਿੰਗ ਸਿਰਫ਼
+  ਐਪ ਕੰਪਿਊਟ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ; ਇਹ ਰਜਿਸਟਰੀ, ਡੇਟਾਬੇਸ, ਸਟੋਰੇਜ, ਸਰਚ ਜਾਂ ਲੌਗ ਦੀਆਂ ਲਾਗਤਾਂ ਖਤਮ ਨਹੀਂ ਕਰਦੀ।
+- ਸਹੀ ਕੀਮਤਾਂ ਖੇਤਰ, ਮੁਦਰਾ, ਟ੍ਰੈਫ਼ਿਕ, ਮਾਡਲ/SKU ਅਤੇ ਰਿਟੈਂਸ਼ਨ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ।
+  ਵਰਤੋ [Azure ਕੀਮਤ ਕੈਲਕੁਲੇਟਰ](https://azure.microsoft.com/pricing/calculator/)
+  ਡਿਪਲੋਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਅਤੇ Azure Cost Management ਵਿੱਚ ਬਜਟ ਕੌਂਫਿਗਰ ਕਰੋ।
+- Flask CRUD ਡੇਟਾ ਮੈਮਰੀ ਵਿੱਚ ਹੁੰਦਾ ਹੈ ਅਤੇ ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਇੱਕ ਵਰਕਰ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਰੈਪਲਿਕਾ ਤੱਕ
+  ਸੀਮਿਤ ਹੈ। ਰੀਸਟਾਰਟ ਕਰਨ ਜਾਂ ਜ਼ੀਰੋ ਤੱਕ ਸਕੇਲ ਕਰਨ 'ਤੇ ਇਹ ਗਾਇਬ ਹੋ ਜਾਂਦਾ ਹੈ। ਇਹ ਟਿਕਾਊ ਸਟੋਰੇਜ ਨਹੀਂ ਹੈ।
+- ਉਤਪਾਦ ਮਾਈਕ੍ਰੋਸਰਵਿਸ ਸਿਰਫ਼ GET ਐਂਡਪੌਇੰਟ ਉਪਲਬਧ ਕਰਵਾਉਂਦੀ ਹੈ। ਕੋਈ ਆਰਡਰ ਸੇਵਾ, ਯੂਜ਼ਰ
+  ਸੇਵਾ, ਡੇਟਾਬੇਸ, Service Bus, C#, ਜਾਂ Go ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ।
+- Application Insights ਸਰੋਤ ਹਰ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਆਪਣੇ ਆਪ ਇੰਸਟਰੂਮੈਂਟੇਸ਼ਨ ਨਹੀਂ ਜੋੜਦੇ।
+  ਅਸਲ ਵਿੱਚ ਕਿਹੜੀ ਟੈਲੀਮੈਟਰੀ ਭੇਜੀ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਹਰੇਕ ਉਦਾਹਰਨ ਦੇਖੋ।
+- ਨਮੂਨੇ ਐਪਲੀਕੇਸ਼ਨ ਪ੍ਰਮਾਣਿਕਤਾ ਲਾਗੂ ਨਹੀਂ ਕਰਦੇ। ਉਤਪਾਦਨ ਤੋਂ ਪਹਿਲਾਂ ਪਛਾਣ, ਅਧਿਕਾਰ,
+  ਸਥਾਈ ਸਟੋਰੇਜ, ਨੈੱਟਵਰਕ ਨਿਯੰਤਰਣ, ਟੈਸਟ ਅਤੇ ਸੰਚਾਲਨ ਪ੍ਰਕਿਰਿਆਵਾਂ ਜੋੜੋ।
+
+## ਬਾਹਰੀ Azure ਨਮੂਨੇ — ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਕਲੋਨ ਕਰੋ
+
+ਇਹ ਲਿੰਕ ਵੱਖਰੀਆਂ ਰਿਪੋਜ਼ਟਰੀਆਂ ਦੇ ਹਵਾਲੇ ਹਨ, **ਲੋਕਲ ਉਦਾਹਰਨਾਂ ਨਹੀਂ**.
+ਉਨ੍ਹਾਂ ਦੇ ਰੱਖ-ਰਖਾਅਕਰਤਾ ਸੈੱਟਅੱਪ ਹਦਾਇਤਾਂ, ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ, ਨਿਰਭਰਤਾਵਾਂ ਅਤੇ ਲਾਗਤਾਂ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਹਨ।
+
+| ਨਮੂਨਾ | ਮੁੱਖ ਵਿਸ਼ਾ |
+|---|---|
+| [Node.js + MongoDB ਟੂਡੂ](https://github.com/Azure-Samples/todo-nodejs-mongo) | ਡੇਟਾਬੇਸ ਨਾਲ Node.js ਐਪਲੀਕੇਸ਼ਨ |
+| [C# + SQL ਟੂਡੂ](https://github.com/Azure-Samples/todo-csharp-sql) | C# ਅਤੇ Azure SQL |
+| [Static Web Apps + Functions](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) | C ਨਾਲ ਸਟੈਟਿਕ ਫਰੰਟਐਂਡ# Functions ਅਤੇ SQL |
+| [Python Functions + MongoDB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | Python ਸਰਵਰਲੈੱਸ ਐਪਲੀਕੇਸ਼ਨ |
+| [Container Apps ਸਟੋਰ API](https://github.com/Azure-Samples/container-apps-store-api-microservice) | ਕੰਟੇਨਰਾਈਜ਼ਡ ਸਟੋਰ ਬੈਕਐਂਡ |
+| [AI ਚੈਟ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](https://github.com/Azure-Samples/get-started-with-ai-chat) | AI ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ |
+| [AI ਏਜੰਟਾਂ ਦੀ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](https://github.com/Azure-Samples/get-started-with-ai-agents) | ਏਜੰਟ ਐਪਲੀਕੇਸ਼ਨ |
+| [Search + OpenAI ਡੈਮੋ](https://github.com/Azure-Samples/azure-search-openai-demo) | ਸਰਚ ਅਤੇ ਹਵਾਲਿਆਂ ਨਾਲ RAG |
+| [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | ਗੱਲਬਾਤੀ AI ਨਮੂਨਾ |
+| [Container Apps 'ਤੇ Java](https://github.com/Azure-Samples/java-on-aca) | Java ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼ |
+
+ਹੋਰ ਪ੍ਰੋਜੈਕਟ ਲੱਭੋ [AZD ਟੈਂਪਲੇਟ ਗੈਲਰੀ ਵਿੱਚ](https://azure.github.io/awesome-azd/).
+ਇਹ ਨਾ ਮੰਨੋ ਕਿ ਕੋਈ ਬਾਹਰੀ ਪ੍ਰੋਜੈਕਟ ਸਮਰਥਨ ਕਰਦਾ ਹੈ `azd` ਜਦੋਂ ਤੱਕ ਉਸ ਦਾ ਮੌਜੂਦਾ README ਨਹੀਂ ਦੇਖ ਲੈਂਦੇ।
+
+## ਰਿਪੋਜ਼ਟਰੀ ਦੀ ਬਣਤਰ
+
+```text
+examples/
+├── azure-openai-chat/               # Local CLI + model infrastructure
+├── container-app/
+│   ├── simple-flask-api/            # Single Flask API
+│   └── microservices/               # Gateway + read-only product service
+├── database-app/                    # Flask + Azure SQL on App Service
+├── microservices/README.md          # Navigation to the canonical example
+├── retail-multiagent-arm-template/  # Infrastructure scaffold only
+└── retail-scenario.md               # Architecture blueprint
+```
+
+ਇੱਥੇ ਕੋਈ ਸਾਂਝਾ `configurations/`, `scripts/`, ਜਾਂ ਟੈਸਟ ਡਾਇਰੈਕਟਰੀ ਹੋਣ ਦਾ ਵਾਅਦਾ ਨਹੀਂ ਕਰਦਾ
+ਇਹ ਸੂਚੀ-ਪੱਤਰ। ਅਸਲ ਫਾਈਲਾਂ ਅਤੇ ਵਿਕਲਪਿਕ ਵਿਸਥਾਰ ਦੇ ਵਿਚਾਰ ਹਰੇਕ ਗਾਈਡ ਵਿੱਚ ਦਰਸਾਏ ਗਏ ਹਨ।
+
+## ਸਫ਼ਾਈ
+
+ਚਾਰ AZD ਨਮੂਨਿਆਂ ਲਈ, ਇਹ ਚਲਾਓ **ਚੁਣੀ ਹੋਈ ਨਮੂਨਾ ਡਾਇਰੈਕਟਰੀ ਤੋਂ**:
+
 ```bash
-# ਮਾਸਟਰ ਗਾਈਡ ਵੇਖੋ
-cd examples/container-app
-
-# ਸਧਾਰਨ ਫਲੇਸਕ ਏਪੀਆਈ ਤੈਨਾਤ ਕਰੋ
-cd simple-flask-api
-azd up
-
-# ਮਾਈਕਰੋਸਰਵਿਸਜ਼ ਦੀ ਉਦਾਹਰਣ ਤੈਨਾਤ ਕਰੋ
-cd ../microservices
-azd up
+azd down
 ```
 
-**ਤਕਨੀਕਾਂ:** Azure Container Apps, Docker, Python Flask, Node.js, C#, Go, Application Insights
-
-#### [Retail Multi-Agent Solution](retail-scenario.md) 🆕
-**ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ ਪੂਰਾ ਉਤਪਾਦਨ-ਤਿਆਰ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਸ਼ਾਮਲ ਹੈ**
-
-- **ਟਿਕਾਣਾ:** `examples/retail-multiagent-arm-template/`
-- **ਕਠਿਨਾਈ:** ⭐⭐⭐⭐ (ਆਪਰੇਟਿੰਗ)
-- **ਸ਼ਾਮਲ ਕੀ ਹੈ:**
-  - ਪੂਰਾ ARM ਡਿਪਲੋਇਮੈਂਟ ਟੈਂਪਲੇਟ
-  - ਮਲਟੀ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ (ਗਾਹਕ + ਇਨਵੇਂਟਰੀ)
-  - Microsoft Foundry Models ਇੰਟੀਗਰੇਸ਼ਨ
-  - RAG ਨਾਲ AI Search
-  - ਵਿਸ਼ਤ੍ਰਤ ਮਾਨੀਟਰਿੰਗ
-  - ਇੱਕ-ਕਲਿਕ ਡਿਪਲੋਇਮੈਂਟ ਸਕ੍ਰਿਪਟ
-
-**ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ:**
-```bash
-cd examples/retail-multiagent-arm-template
-./deploy.sh -g myResourceGroup
-```
-
-**ਤਕਨੀਕਾਂ:** Microsoft Foundry Models, AI Search, Container Apps, Cosmos DB, Application Insights
-
----
-
-## 🔗 ਬਾਹਰੀ Azure Samples (ਕਲੋਨ ਕਰਕੇ ਵਰਤੋ)
-
-ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਉਦਾਹਰਨਾਂ ਅਧਿਕਾਰਿਕ Azure-Samples ਰਿਪੋਜ਼ਿਟਰੀਜ਼ ਵਿੱਚ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ। ਵੱਖ-ਵੱਖ AZD ਪੈਟਰਨਸ ਦੀ ਖੋਜ ਕਰਨ ਲਈ ਇਨ੍ਹਾਂ ਨੂੰ ਕਲੋਨ ਕਰੋ:
-
-### ਸਧਾਰਣ ਐਪਲੀਕੇਸ਼ਨ (ਅਧਿਆਇ 1-2)
-
-| Template | Repository | Complexity | Services |
-|:---------|:-----------|:-----------|:---------|
-| **Python Flask API** | [ਲੋਕਲ: simple-flask-api](../../../examples/container-app/simple-flask-api) | ⭐ | Python, Container Apps, Application Insights |
-| **Microservices** | [ਲੋਕਲ: microservices](../../../examples/container-app/microservices) | ⭐⭐⭐⭐ | Multi-service, Service Bus, Cosmos DB, SQL |
-| **Node.js + MongoDB** | [todo-nodejs-mongo](https://github.com/Azure-Samples/todo-nodejs-mongo) | ⭐ | Express, Cosmos DB, Container Apps |
-| **React + Functions** | [todo-csharp-sql-swa-func](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) | ⭐ | Static Web Apps, Functions, SQL |
-| **Python Flask Container** | [container-apps-store-api](https://github.com/Azure-Samples/container-apps-store-api-microservice) | ⭐ | Python, Container Apps, API |
-
-**ਕਿਵੇਂ ਵਰਤਣਾ:**
-```bash
-# ਕਿਸੇ ਵੀ ਉਦਾਹਰਨ ਨੂੰ ਕਲੋਨ ਕਰੋ
-git clone https://github.com/Azure-Samples/todo-nodejs-mongo
-cd todo-nodejs-mongo
-
-# ਤੈਨਾਤ ਕਰੋ
-azd up
-```
-
-### AI ਐਪਲੀਕੇਸ਼ਨ ਉਦਾਹਰਨ (ਅਧਿਆਇ 2, 5, 8)
-
-| Template | Repository | Complexity | Focus |
-|:---------|:-----------|:-----------|:------|
-| **Microsoft Foundry Models Chat** | [ਲੋਕਲ: azure-openai-chat](../../../examples/azure-openai-chat) | ⭐⭐ | gpt-4.1 ਡਿਪਲੋਇਮੈਂਟ |
-| **AI Chat Quickstart** | [get-started-with-ai-chat](https://github.com/Azure-Samples/get-started-with-ai-chat) | ⭐⭐ | ਬੁਨਿਆਦੀ AI ਚੈਟ |
-| **AI Agents** | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | ⭐⭐ | ਏਜੰਟ ਫਰੇਮਵਰਕ |
-| **Search + OpenAI Demo** | [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | ⭐⭐⭐ | RAG ਪੈਟਰਨ |
-| **Contoso Chat** | [contoso-chat](https://github.com/Azure-Samples/contoso-chat) | ⭐⭐⭐⭐ | ਏੰਟਰਪਰਾਈਜ਼ AI |
-
-### ਡੇਟਾਬੇਸ ਅਤੇ ਉੱਨਤ ਪੈਟਰਨ (ਅਧਿਆਇ 3-8)
-
-| Template | Repository | Complexity | Focus |
-|:---------|:-----------|:-----------|:------|
-| **C# + SQL** | [todo-csharp-sql](https://github.com/Azure-Samples/todo-csharp-sql) | ⭐⭐ | ਡੇਟਾਬੇਸ ਇੰਟੀਗਰੇਸ਼ਨ |
-| **Python + Cosmos** | [todo-python-mongo-swa-func](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | ⭐⭐ | NoSQL ਸਰਵਰਲੈਸ |
-| **Java Microservices** | [java-microservices-aca-lab](https://github.com/Azure-Samples/java-microservices-aca-lab) | ⭐⭐⭐ | ਬਹੁ-ਸੇਵਾ |
-| **ML Pipeline** | [mlops-v2](https://github.com/Azure-Samples/mlops-v2) | ⭐⭐⭐⭐ | MLOps |
-
-## ਸਿੱਖਣ ਦੇ ਲਕਸ਼
-
-ਇਹਨਾਂ ਉਦਾਹਰਨਾਂ 'ਤੇ ਕੰਮ ਕਰਕੇ, ਤੁਸੀਂ:
-- ਹਕੀਕਤੀ ਐਪਲੀਕੇਸ਼ਨ ਨਜ਼ਾਰੇ ਨਾਲ Azure Developer CLI ਵਰਕਫਲੋਜ਼ ਦਾ ਅਭਿਆਸ ਕਰੋਗੇ
-- ਵੱਖ-ਵੱਖ ਐਪਲੀਕੇਸ਼ਨ ਆਰਕੀਟੈਕਚਰ ਅਤੇ ਉਹਨਾਂ ਦੀਆਂ azd ਇੰਪਲੀਮੈਂਟੇਸ਼ਨਾਂ ਨੂੰ ਸਮਝੋਗੇ
-- ਵੱਖ-ਵੱਖ Azure ਸੇਵਾਵਾਂ ਲਈ Infrastructure as Code ਪੈਟਰਨਸ 'ਚ ਮਾਹਿਰ ਹੋਵੋਗੇ
-- ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ ਅਤੇ ਵਾਤਾਵਰਣ-ਵਿਸ਼ੇਸ਼ ਡਿਪਲੋਇਮੈਂਟ ਰਣਨੀਤੀਆਂ ਨੂੰ ਲਾਗੂ ਕਰੋਗੇ
-- ਵਿਆਵਹਾਰਕ ਸੰਦਰਭਾਂ ਵਿੱਚ ਮਾਨੀਟਰਿੰਗ, ਸੁਰੱਖਿਆ, ਅਤੇ ਸਕੇਲਿੰਗ ਪੈਟਰਨ ਲਾਗੂ ਕਰੋਗੇ
-- ਅਸਲੀ ਡਿਪਲੋਇਮੈਂਟ ਸਿਨੇਰੀਓਜ਼ ਵਿੱਚ ਟ੍ਰਬਲਸ਼ੂਟਿੰਗ ਅਤੇ ਡੀਬੱਗਿੰਗ ਦਾ ਅਨੁਭਵ ਬਣਾਵੋਗੇ
-
-## ਸਿੱਖਣ ਦੇ ਨਤੀਜੇ
-
-ਇਹਨਾਂ ਉਦਾਹਰਨਾਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਸਮਰੱਥ ਹੋ ਜਾਵੋਗੇ:
-- Azure Developer CLI ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਵੱਖ-ਵੱਖ ਐਪਲੀਕੇਸ਼ਨ ਕਿਸਮਾਂ ਨੂੰ ਵਿਸ਼ਵਾਸ਼ਯੋਗ ਤਰੀਕੇ ਨਾਲ ਡਿਪਲੋਇ ਕਰਨ ਲਈ
-- ਦਿੱਤੇ ਗਏ ਟੈਂਪਲੇਟਸ ਨੂੰ ਆਪਣੇ ਐਪਲੀਕੇਸ਼ਨ ਦੀਆਂ ਲੋੜਾਂ ਅਨੁਸਾਰ ਅਡੈਪਟ ਕਰਨ ਲਈ
-- Bicep ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਸਟਮ ਇੰਫਰਾਸਟਰਕਚਰ ਪੈਟਰਨ ਡਿਜ਼ਾਇਨ ਅਤੇ ਲਾਗੂ ਕਰਨ ਲਈ
-- ਉਦਯੋਗਿਕ ਨਿਰਭਰਤਾਵਾਂ ਦੇ ਨਾਲ ਜਟਿਲ ਬਹੁ-ਸੇਵਾ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਸੰਰਚਿਤ ਕਰਨ ਲਈ
-- ਅਸਲੀ ਸੰਦਰਭਾਂ ਵਿੱਚ ਸੁਰੱਖਿਆ, ਮਾਨੀਟਰਿੰਗ, ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਲਈ ਸਰਵੋਤਮ ਰਣਨੀਤੀਆਂ ਲਾਗੂ ਕਰਨ ਲਈ
-- ਅਭਿਆਸਿਕ ਅਨੁਭਵ ਦੇ ਆਧਾਰ 'ਤੇ ਡਿਪਲੋਇਮੈਂਟਸ ਦੀ ਟ੍ਰਬਲਸ਼ੂਟਿੰਗ ਅਤੇ ਓਪਟੀਮਾਈਜ਼ੇਸ਼ਨ ਕਰਨ ਲਈ
-
-## ਡਾਇਰੈਕਟਰੀ ਸੰਰਚਨਾ
-
-```
-Azure Samples AZD Templates (linked externally):
-├── todo-nodejs-mongo/       # Node.js Express with MongoDB
-├── todo-csharp-sql-swa-func/ # React SPA with Static Web Apps  
-├── container-apps-store-api/ # Python Flask containerized app
-├── todo-csharp-sql/         # C# Web API with Azure SQL
-├── todo-python-mongo-swa-func/ # Python Functions with Cosmos DB
-├── java-microservices-aca-lab/ # Java microservices with Container Apps
-└── configurations/          # Common configuration examples
-    ├── environment-configs/
-    ├── bicep-modules/
-    └── scripts/
-```
-
-## ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ ਉਦਾਹਰਨਾਂ
-
-> **💡 AZD ਵਿੱਚ ਨਵਾਂ?** ਉਦਾਹਰਨ #1 (Flask API) ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ - ਇਹ ~20 ਮਿੰਟ ਲੈਂਦਾ ਹੈ ਅਤੇ ਮੁੱਖ ਸੰਕਲਪ ਸਿਖਾਉਂਦਾ ਹੈ।
-
-### ਨਵੀਆਂ ਦੀਆਂ ਲਈ
-1. **[Container App - Python Flask API](../../../examples/container-app/simple-flask-api)** (ਲੋਕਲ) ⭐  
-   ਇੱਕ ਸਧਾਰਣ REST API ਡਿਪਲੋਇ ਕਰੋ ਜਿਸ ਵਿੱਚ scale-to-zero ਹੈ  
-   **ਸਮਾਂ:** 20-25 ਮਿੰਟ | **ਲਾਗਤ:** $0-5/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** ਮੂਲ azd ਵਰਕਫਲੋ, ਕন্টੇਨਰਾਈਜ਼ੇਸ਼ਨ, ਹੈਲਥ ਪ੍ਰੋਬਜ਼  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** ਕੰਮ ਕਰ ਰਹੀ API ਐਂਡਪਾਇੰਟ ਜੋ "Hello, World!" ਵਾਪਸ ਕਰਦੀ ਹੈ ਅਤੇ ਮਾਨੀਟਰਿੰਗ ਹੋਵੇ
-
-2. **[Simple Web App - Node.js Express](https://github.com/Azure-Samples/todo-nodejs-mongo)** ⭐  
-   MongoDB ਨਾਲ ਇੱਕ Node.js Express ਵੈੱਬ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇ ਕਰੋ  
-   **ਸਮਾਂ:** 25-35 ਮਿੰਟ | **ਲਾਗਤ:** $10-30/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** ਡੇਟਾਬੇਸ ਇੰਟੀਗਰੇਸ਼ਨ, ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ, ਕਨੈਕਸ਼ਨ ਸਟ੍ਰਿੰਗਜ਼  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** Todo ਲਿਸਟ ਐਪ ਜਿਸ ਵਿੱਚ ਬਣਾਉ/ਪੜ੍ਹੋ/ਅਪਡੇਟ/ਡਿਲੀਟ ਫੰਕਸ਼ਨ ਹੋਣ
-
-3. **[Static Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func)** ⭐  
-   Azure Static Web Apps ਨਾਲ ਇੱਕ React ਸਟੈਟਿਕ ਵੈੱਬਸਾਈਟ ਹੋਸਟ ਕਰੋ  
-   **ਸਮਾਂ:** 20-30 ਮਿੰਟ | **ਲਾਗਤ:** $0-10/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** ਸਟੈਟਿਕ ਹੋਸਟਿੰਗ, ਸਰਵਰਲੈਸ ਫੰਕਸ਼ਨ, CDN ਡਿਪਲੋਇਮੈਂਟ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** React UI ਜਿਸਦਾ API ਬੈਕਐਂਡ ਹੋਵੇ, ਆਟੋਮੈਟਿਕ SSL, ਗਲੋਬਲ CDN
-
-### ਮੱਧਵਰਗੀ ਯੂਜ਼ਰਾਂ ਲਈ
-4. **[Microsoft Foundry Models Chat Application](../../../examples/azure-openai-chat)** (ਲੋਕਲ) ⭐⭐  
-   gpt-4.1 ਨੂੰ ਚੈਟ ਇੰਟਰਫੇਸ ਅਤੇ ਸੇਫ਼ API ਕੀ ਪ੍ਰਬੰਧਨ ਨਾਲ ਡਿਪਲੋਇ ਕਰੋ  
-   **ਸਮਾਂ:** 35-45 ਮਿੰਟ | **ਲਾਗਤ:** $50-200/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** Microsoft Foundry Models ਡਿਪਲੋਇਮੈਂਟ, Key Vault ਇੰਟੀਗਰੇਸ਼ਨ, ਟੋਕਨ ਟ੍ਰੈਕਿੰਗ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** gpt-4.1 ਅਤੇ ਲਾਗਤ ਮਾਨੀਟਰਿੰਗ ਵਾਲੀ ਕੰਮ ਕਰਦੀ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ
-
-5. **[Container App - Microservices](../../../examples/container-app/microservices)** (ਲੋਕਲ) ⭐⭐⭐⭐  
-   ਉਤਪਾਦਨ-ਤਿਆਰ ਬਹੁ-ਸੇਵਾ ਆਰਕੀਟੈਕਚਰ  
-   **ਸਮਾਂ:** 45-60 ਮਿੰਟ | **ਲਾਗਤ:** $50-150/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** ਸੇਵਾ ਸੰਚਾਰ, ਮੈਸੇਜ ਕਿਊਇੰਗ, ਵੰਡਿਆ ਟ੍ਰੇਸਿੰਗ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** 2-ਸੇਵਾ ਸਿਸਟਮ (API ਗੇਟਵੇ + ਉਤਪਾਦ ਸੇਵਾ) ਮਾਨੀਟਰਿੰਗ ਦੇ ਨਾਲ
-
-6. **[Database App - C# with Azure SQL](https://github.com/Azure-Samples/todo-csharp-sql)** ⭐⭐  
-   C# API ਅਤੇ Azure SQL ਡੇਟਾਬੇਸ ਨਾਲ ਵੈੱਬ ਐਪਲੀਕੇਸ਼ਨ  
-   **ਸਮਾਂ:** 30-45 ਮਿੰਟ | **ਲਾਗਤ:** $20-80/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** Entity Framework, ਡੇਟਾਬੇਸ ਮਾਈਗਰੇਸ਼ਨ, ਕਨੈਕਸ਼ਨ ਸੁਰੱਖਿਆ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** Azure SQL ਬੈਕਐਂਡ ਵਾਲਾ C# API, ਆਟੋਮੈਟਿਕ ਸਕੀਮਾ ਡਿਪਲੋਇਮੈਂਟ
-
-7. **[Serverless Function - Python Azure Functions](https://github.com/Azure-Samples/todo-python-mongo-swa-func)** ⭐⭐  
-   HTTP ਟ੍ਰਿਗਰ ਅਤੇ Cosmos DB ਨਾਲ Python Azure Functions  
-   **ਸਮਾਂ:** 30-40 ਮਿੰਟ | **ਲਾਗਤ:** $10-40/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** ਇਵੈਂਟ-ਡ੍ਰਿਵਨ ਆਰਕੀਟੈਕਚਰ, ਸਰਵਰਲੈਸ ਸਕੇਲਿੰਗ, NoSQL ਇੰਟੀਗਰੇਸ਼ਨ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** HTTP ਪ੍ਰਤੀਕਿਰਿਆ ਦੇਣ ਵਾਲਾ ਫੰਕਸ਼ਨ ਐਪ ਜਿਸਦਾ ਸਟੋਰੇਜ Cosmos DB ਵਿੱਚ ਹੋਵੇ
-
-8. **[Microservices - Java Spring Boot](https://github.com/Azure-Samples/java-microservices-aca-lab)** ⭐⭐⭐  
-   Container Apps ਅਤੇ API ਗੇਟਵੇ ਨਾਲ ਬਹੁ-ਸੇਵਾ Java ਐਪਲੀਕੇਸ਼ਨ  
-   **ਸਮਾਂ:** 60-90 ਮਿੰਟ | **ਲਾਗਤ:** $80-200/ਮਹੀਨਾ  
-   **ਤੁਸੀਂ ਸਿੱਖੋਗੇ:** Spring Boot ਡਿਪਲੋਇਮੈਂਟ, ਸੇਵਾ ਮੇਸ਼, ਲੋਡ ਬੈਲੈਂਸਿੰਗ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** ਸੇਵਾ ਖੋਜ ਅਤੇ ਰਾਉਟਿੰਗ ਵਾਲਾ ਬਹੁ-ਸੇਵਾ Java ਸਿਸਟਮ
-
-### Microsoft Foundry ਟੈਂਪਲੇਟਸ
-
-1. **[Microsoft Foundry Models Chat App - Local Example](../../../examples/azure-openai-chat)** ⭐⭐  
-   ਚੈਟ ਇੰਟਰਫੇਸ ਸਮੇਤ ਪੂਰਾ gpt-4.1 ਡਿਪਲੋਇਮੈਂਟ  
-   **ਸਮਾਂ:** 35-45 ਮਿੰਟ | **ਲਾਗਤ:** $50-200/ਮਹੀਨਾ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** ਟੋਕਨ ਟ੍ਰੈਕਿੰਗ ਅਤੇ ਲਾਗਤ ਮਾਨੀਟਰਿੰਗ ਵਾਲੀ ਕੰਮ ਕਰਦੀ ਚੈਟ ਐਪ
-
-2. **[Azure Search + OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** ⭐⭐⭐  
-   RAG ਆਰਕੀਟੈਕਚਰ ਵਾਲੀ ਇੰਟੈਲੀਜੈਂਟ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ  
-   **ਸਮਾਂ:** 60-90 ਮਿੰਟ | **ਲਾਗਤ:** $100-300/ਮਹੀਨਾ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** ਡਾਕਯੂਮੈਂਟ ਸਰਚ ਅਤੇ ਹਵਾਲਿਆਂ ਵਾਲੀ RAG-ਸਮਰਥਚੈਟ ਇੰਟਰਫੇਸ
-
-3. **[AI Document Processing](https://github.com/Azure-Samples/azure-ai-document-processing)** ⭐⭐  
-   Azure AI ਸੇਵਾਵਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡਾਕਯੂਮੈਂਟ ਵਿਸ਼ਲੇਸ਼ਣ  
-   **ਸਮਾਂ:** 40-60 ਮਿੰਟ | **ਲਾਗਤ:** $20-80/ਮਹੀਨਾ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** ਅਪਲੋਡ ਕੀਤੇ ਡਾਕਯੂਮੈਂਟਾਂ ਵਿੱਚੋਂ ਟੈਕਸਟ, ਟੇਬਲ ਅਤੇ ਐਂਟਿਟੀਜ਼ ਖਿੱਚਨ ਵਾਲਾ API
-
-4. **[Machine Learning Pipeline](https://github.com/Azure-Samples/mlops-v2)** ⭐⭐⭐⭐  
-   Azure Machine Learning ਨਾਲ MLOps ਵਰਕਫਲੋ  
-   **ਸਮਾਂ:** 2-3 ਘੰਟੇ | **ਲਾਗਤ:** $150-500/ਮਹੀਨਾ  
-   **ਉਮੀਦਿਤ ਨਤੀਜਾ:** ਟ੍ਰੇਨਿੰਗ, ਡਿਪਲੋਇਮੈਂਟ ਅਤੇ ਮਾਨੀਟਰਿੰਗ ਸਮੇਤ ਆਟੋਮੇਟਡ ML ਪਾਈਪਲਾਈਨ
-
-### ਅਸਲੀ-ਦੁਨੀਆ ਦ੍ਰਿਸ਼
-
-#### **Retail Multi-Agent Solution** 🆕
-**[Complete Implementation Guide](./retail-scenario.md)**
-
-ਇੱਕ ਵਿਆਪਕ, ਉਤਪਾਦਨ-ਤਿਆਰ ਮਲਟੀ-ਏਜੰਟ ਗਾਹਕ ਸਹਾਇਤਾ ਹੱਲ ਜੋ AZD ਨਾਲ ਏੰਟਰਪਰਾਈਜ਼-ਗਰੇਡ AI ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇਮੈਂਟ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਇਹ ਦ੍ਰਿਸ਼ ਤੁਹਾਨੂੰ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ:
-
-- **ਪੂਰੀ ਆਰਕੀਟੈਕਚਰ**: ਮਹਿਰਤਾਪੂਰਣ ਗਾਹਕ ਸੇਵਾ ਅਤੇ ਇਨਵੇਂਟਰੀ ਪ੍ਰਬੰਧਨ ਏਜੰਟਾਂ ਵਾਲੀ ਮਲਟੀ-ਏਜੰਟ ਸਿਸਟਮ
-- **ਉਤਪਾਦਨ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ**: ਬਹੁ-ਖੇਤਰ Microsoft Foundry Models ਡਿਪਲੋਇਮੈਂਟਸ, AI Search, Container Apps, ਅਤੇ ਵਿਆਪਕ ਨਿਗਰਾਨੀ
-- **ਤੁਰੰਤ-ਡਿਪਲੋਯ ਕਰਨ ਯੋਗ ARM ਟੈਮਪਲੇਟ**: ਇੱਕ-ਕਲਿੱਕ ਡਿਪਲੋਇਮੈਂਟ ਨਾਲ ਕਈ ਕਨਫਿਗਰੇਸ਼ਨ ਮੋਡ (Minimal/Standard/Premium)
-- **ਅਡਵਾਂਸਡ ਫੀਚਰ**: ਰੈੱਡ ਟੀਮਿੰਗ ਸੁਰੱਖਿਆ ਜਾਂਚ, ਏਜੰਟ ਮੁਲਾਂਕਣ ਫਰੇਮਵਰਕ, ਲਾਗਤ ਅਪਟੀਮਾਈਜ਼ੇਸ਼ਨ, ਅਤੇ ਤ੍ਰੁੱਟੀ ਨਿਰਾਕਰਣ ਗਾਈਡ
-- **ਅਸਲੀ ਕਾਰੋਬਾਰੀ ਪ੍ਰਸੰਗ**: ਰਿਟੇਲਰ ਗਾਹਕ ਸਹਾਇਤਾ ਉਪਯੋਗ ਕੇਸ ਫਾਈਲ ਅੱਪਲੋਡ, ਖੋਜ ਇੰਟੀਗਰੇਸ਼ਨ, ਅਤੇ ਗਤੀਸ਼ੀਲ ਸਕੇਲਿੰਗ ਨਾਲ
-
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Microsoft Foundry Models (gpt-4.1, gpt-4.1-mini), Azure AI Search, Container Apps, Cosmos DB, Application Insights, Document Intelligence, Bing Search API
-
-**ਜਟਿਲਤਾ**: ⭐⭐⭐⭐ (ਅਡਵਾਂਸਡ - ਐਂਟਰਪ੍ਰਾਇਜ਼ ਉਤਪਾਦਨ-ਤਿਆਰ)
-
-**ਉਪਯੁਕਤ ਲਈ**: AI ਡਿਵੈਲਪਰ, ਸੋਲੂਸ਼ਨ ਆਰਕੀਟੈਕਟ, ਅਤੇ ਉਨ੍ਹਾਂ ਟੀਮਾਂ ਲਈ ਜੋ ਉਤਪਾਦਨ ਬਹੁ-ਏਜੰਟ ਸਿਸਟਮ ਬਣਾਉਂਦੀਆਂ ਹਨ
-
-**ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ**: ਸ਼ਾਮਿਲ ARM ਟੈਮਪਲੇਟ ਨਾਲ `./deploy.sh -g myResourceGroup` ਵਰਤ ਕੇ ਪੂਰਾ ਹੱਲ 30 ਮਿੰਟ ਤੋਂ ਘੱਟ ਵਿੱਚ ਡਿਪਲੋਇ ਕਰੋ
-
-## 📋 ਵਰਤੋਂ ਨਿਰਦੇਸ਼
-
-### ਪੂਰਵ-ਸ਼ਰਤਾਂ
-
-Before running any example:
-- ✅ Azure subscription with Owner or Contributor access
-- ✅ Azure Developer CLI installed ([Installation Guide](../docs/chapter-01-foundation/installation.md))
-- ✅ Docker Desktop running (for container examples)
-- ✅ Appropriate Azure quotas (check example-specific requirements)
-
-> **💰 ਲਾਗਤ ਚੇਤਾਵਨੀ:** ਸਾਰੀਆਂ ਉਦਾਹਰਨਾਂ ਅਸਲ Azure ਸਰੋਤ ਬਣਾਉਂਦੀਆਂ ਹਨ ਜੋ ਖਰਚ ਵਾਧਾ ਕਰਦੇ ਹਨ। ਲਾਗਤ ਅੰਦਾਜ਼ੇ ਲਈ ਵਿਅਕਤੀਗਤ README ਫਾਈਲਾਂ ਵੇਖੋ। ਜਾਰੀ ਖਰਚ ਤੋਂ ਬਚਣ ਲਈ ਕੰਮ ਮੁਕੰਮਲ ਹੋਣ 'ਤੇ `azd down` ਚਲਾਉਣਾ ਯਾਦ ਰੱਖੋ।
-
-### ਉਦਾਹਰਨਾਂ ਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਉਣਾ
-
-1. **Clone or Copy Example**
-   ```bash
-   # ਚਾਹੀਦੀ ਉਦਾਹਰਨ ਤੇ ਜਾਓ
-   cd examples/simple-web-app
-   ```
-
-2. **Initialize AZD Environment**
-   ```bash
-   # ਮੌਜੂਦਾ ਟੈਮਪਲੇਟ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ
-   azd init
-   
-   # ਜਾਂ ਨਵਾਂ ਮਾਹੌਲ ਬਣਾਓ
-   azd env new my-environment
-   ```
-
-3. **Configure Environment**
-   ```bash
-   # ਲਾਜ਼ਮੀ ਵੈਰੀਏਬਲਾਂ ਸੈੱਟ ਕਰੋ
-   azd env set AZURE_LOCATION eastus
-   azd env set AZURE_SUBSCRIPTION_ID your-subscription-id
-   ```
-
-4. **Deploy**
-   ```bash
-   # ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਤੈਨਾਤ ਕਰੋ
-   azd up
-   ```
-
-5. **Verify Deployment**
-   ```bash
-   # ਸੇਵਾ ਦੇ ਐਂਡਪੌਇੰਟ ਪ੍ਰਾਪਤ ਕਰੋ
-   azd env get-values
-   
-   # ਐਂਡਪੌਇੰਟ ਦੀ ਜਾਂਚ ਕਰੋ (ਉਦਾਹਰਨ)
-   curl https://your-app-url.azurecontainer.io/health
-   ```
-   
-   **ਉਮੀਦ ਕੀਤੀਆਂ ਸਫਲਤਾ संकेतਕ:**
-   - ✅ `azd up` ਬਿਨਾਂ ਤਰੁੱਟੀ ਦੇ ਪੂਰਾ ਹੋਵੇ
-   - ✅ ਸਰਵਿਸ ਐਂਡਪੋਇੰਟ HTTP 200 ਰਿਟਰਨ ਕਰੇ
-   - ✅ Azure Portal "Running" ਸਥਿਤੀ ਦਿਖਾਏ
-   - ✅ Application Insights ਟੈਲੀਮੈਟਰੀ ਪ੍ਰਾਪਤ ਕਰ ਰਿਹਾ ਹੋਵੇ
-
-> **⚠️ ਸਮੱਸਿਆਵਾਂ?** ਡਿਪਲੋਇਮੈਂਟ ਤ੍ਰੁੱਟੀ ਨਿਰਾਕਰਨ ਲਈ [ਆਮ ਸਮੱਸਿਆਵਾਂ](../docs/chapter-07-troubleshooting/common-issues.md) ਵੇਖੋ
-
-### ਉਦਾਹਰਨਾਂ ਨੂੰ ਅਨੁਕੂਲ ਕਰਨਾ
-
-Each example includes:
-- **README.md** - ਵਿਸਥਾਰਪੂਰਣ ਸੈਟਅਪ ਅਤੇ ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ ਨਿਰਦੇਸ਼
-- **azure.yaml** - ਟਿੱਪਣੀਆਂ ਸਮੇਤ AZD ਕਨਫਿਗਰੇਸ਼ਨ
-- **infra/** - ਪੈਰਾਮੀਟਰ ਵਿਆਖਿਆਵਾਂ ਸਮੇਤ Bicep ਟੈਮਪਲੇਟ
-- **src/** - ਨਮੂਨਾ ਐਪਲੀਕੇਸ਼ਨ ਕੋਡ
-- **scripts/** - ਆਮ ਕਾਰਜਾਂ ਲਈ ਸਹਾਇਕ ਸਕ੍ਰਿਪਟਾਂ
-
-## 🎯 ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
-
-### ਉਦਾਹਰਨ ਵਰਗ
-
-#### **ਬੁਨਿਆਦੀ ਡਿਪਲੋਇਮੈਂਟ**
-- ਇਕ-ਸੇਵਾ ਐਪਲੀਕੇਸ਼ਨ
-- ਸਧਾਰਣ ਢਾਂਚਾਗਤ ਨਮੂਨੇ
-- ਬੁਨਿਆਦੀ ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ
-- ਲਾਗਤ-ਦਰਸ਼ੀ ਵਿਕਾਸ ਸੈਟਅਪ
-
-#### **ਅਡਵਾਂਸਡ ਸਥਿਤੀਆਂ**
-- ਬਹੁ-ਸੇਵਾ ਆਰਕੀਟੈਕਚਰ
-- ਜਟਿਲ ਨੈਟਵਰਕਿੰਗ ਸੰਰਚਨਾਵਾਂ
-- ਡੇਟਾਬੇਸ ਇੰਟੀਗਰੇਸ਼ਨ ਨਮੂਨੇ
-- ਸੁਰੱਖਿਆ ਅਤੇ ਅਨੁਕੂਲਤਾ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ
-
-#### **ਉਤਪਾਦਨ-ਤਿਆਰ ਨਮੂਨੇ**
-- ਉੱਚ ਉਪਲਬਧਤਾ ਸੰਰਚਨਾਵਾਂ
-- ਮਾਨੀਟਰਿੰਗ ਅਤੇ ਦਿਖਾਈ ਦੇਣਯੋਗਤਾ
-- CI/CD ਇੰਟੀਗਰੇਸ਼ਨ
-- ਡਿਜਾਸਟਰ ਰਿਕਵਰੀ ਸੈਟਅਪ
-
-## 📖 ਉਦਾਹਰਨ ਵੇਰਵੇ
-
-### Simple Web App - Node.js Express
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Node.js, Express, MongoDB, Container Apps  
-**ਜਟਿਲਤਾ**: ਸ਼ੁਰੂਆਤੀ  
-**ਧਾਰਣਾਵਾਂ**: ਬੁਨਿਆਦੀ ਡਿਪਲੋਇਮੈਂਟ, REST API, NoSQL ਡੇਟਾਬੇਸ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
-
-### Static Website - React SPA
-**ਟੈਕਨੋਲੋਜੀਜ਼**: React, Azure Static Web Apps, Azure Functions, Cosmos DB  
-**ਜਟਿਲਤਾ**: ਸ਼ੁਰੂਆਤੀ  
-**ਧਾਰਣਾਵਾਂ**: ਸਥਿਰ ਹੋਸਟਿੰਗ, ਸਰਵਰਲੈਸ ਬੈਕਐਂਡ, ਆਧੁਨਿਕ ਵੈੱਬ ਡਿਵੈਲਪਮੈਂਟ
-
-### Container App - Python Flask
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Python Flask, Docker, Container Apps, Container Registry, Application Insights  
-**ਜਟਿਲਤਾ**: ਸ਼ੁਰੂਆਤੀ  
-**ਧਾਰਣਾਵਾਂ**: ਕੰਟੇਨਰੀਕਰਨ, REST API, scale-to-zero, ਹੈਲਥ probes, ਮਾਨੀਟਰਿੰਗ  
-**ਟਿਕਾਣਾ**: [Local Example](../../../examples/container-app/simple-flask-api)
-
-### Container App - Microservices Architecture
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Python, Node.js, C#, Go, Service Bus, Cosmos DB, Azure SQL, Container Apps  
-**ਜਟਿਲਤਾ**: ਅਡਵਾਂਸਡ  
-**ਧਾਰਣਾਵਾਂ**: ਬਹੁ-ਸੇਵਾ ਆਰਕੀਟੈਕਚਰ, ਸੇਵਾ ਸੰਚਾਰ, ਸੁਨੇਹਾ 큐ਇੰਗ, ਵਿਤਰਿਤ ਟ੍ਰੇਸਿੰਗ  
-**ਟਿਕਾਣਾ**: [Local Example](../../../examples/container-app/microservices)
-
-### Database App - C# with Azure SQL
-**ਟੈਕਨੋਲੋਜੀਜ਼**: C# ASP.NET Core, Azure SQL Database, App Service  
-**ਜਟਿਲਤਾ**: ਦਰਮਿਆਨਾ  
-**ਧਾਰਣਾਵਾਂ**: Entity Framework, ਡੇਟਾਬੇਸ ਕਨੈਕਸ਼ਨ, ਵੈੱਬ API ਵਿਕਾਸ
-
-### Serverless Function - Python Azure Functions
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Python, Azure Functions, Cosmos DB, Static Web Apps  
-**ਜਟਿਲਤਾ**: ਦਰਮਿਆਨਾ  
-**ਧਾਰਣਾਵਾਂ**: ਇਵੈਂਟ-ਚਲਿਤ ਆਰਕੀਟੈਕਚਰ, ਸਰਵਰਲੈਸ ਕੰਪਿਊਟਿੰਗ, ਫੁੱਲ-ਸਟੈਕ ਵਿਕਾਸ
-
-### Microservices - Java Spring Boot
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Java Spring Boot, Container Apps, Service Bus, API Gateway  
-**ਜਟਿਲਤਾ**: ਦਰਮਿਆਨਾ  
-**ਧਾਰਣਾਵਾਂ**: ਮਾਈਕ੍ਰੋਸਰਵਿਸੇਜ਼ ਸੰਚਾਰ, ਵਿਤਰਿਤ ਸਿਸਟਮ, ਐਂਟਰਪ੍ਰਾਇਜ਼ ਨਮੂਨੇ
-
-### Microsoft Foundry Examples
-
-#### Microsoft Foundry Models Chat App
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Microsoft Foundry Models, Azure AI Search, App Service  
-**ਜਟਿਲਤਾ**: ਦਰਮਿਆਨਾ  
-**ਧਾਰਣਾਵਾਂ**: RAG ਆਰਕੀਟੈਕਚਰ, ਵੇਕਟਰ ਖੋਜ, LLM ਇੰਟੀਗਰੇਸ਼ਨ
-
-#### AI Document Processing
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Azure AI Document Intelligence, Storage, Functions  
-**ਜਟਿਲਤਾ**: ਦਰਮਿਆਨਾ  
-**ਧਾਰਣਾਵਾਂ**: ਦਸਤਾਵੇਜ਼ ਵਿਸ਼ਲੇਸ਼ਣ, OCR, ਡੇਟਾ ਨਿਕਾਸ
-
-#### Machine Learning Pipeline
-**ਟੈਕਨੋਲੋਜੀਜ਼**: Azure ML, MLOps, Container Registry  
-**ਜਟਿਲਤਾ**: ਅਡਵਾਂਸਡ  
-**ਧਾਰਣਾਵਾਂ**: ਮਾਡਲ ਟ੍ਰੇਨਿੰਗ, ਡਿਪਲੋਇਮੈਂਟ ਪਾਈਪਲਾਈਨ, ਮਾਨੀਟਰਿੰਗ
-
-## 🛠 ਸੰਰਚਨਾ ਉਦਾਹਰਨ
-
-The `configurations/` ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਦੁਬਾਰਾ ਵਰਤਣ ਯੋਗ ਘਟਕ ਹਨ:
-
-### ਵਾਤਾਵਰਣ ਸੰਰਚਨਾਵਾਂ
-- ਡਿਵੈਲਪਮੈਂਟ ਵਾਤਾਵਰਣ ਸੈਟਿੰਗਜ਼
-- ਸਟੇਜਿੰਗ ਵਾਤਾਵਰਣ ਸੰਰਚਨਾਵਾਂ
-- ਉਤਪਾਦਨ-ਤਿਆਰ ਸੰਰਚਨਾਵਾਂ
-- ਬਹੁ-ਖੇਤਰ ਡਿਪਲੋਇਮੈਂਟ ਸੀਟਅਪ
-
-### Bicep ਮਾਡਿਊਲ
-- ਦੁਬਾਰਾ ਵਰਤਣ ਯੋਗ ਇਨਫ੍ਰਾਸਟਰੱਕਚਰ ਘਟਕ
-- ਆਮ ਸਰੋਤ ਨਮੂਨੇ
-- ਸੁਰੱਖਿਆ-ਹਾਰਡਨਡ ਟੈਮਪਲੇਟ
-- ਲਾਗਤ-ਅਪਟੀਮਾਈਜ਼ਡ ਕਨਫਿਗਰੇਸ਼ਨ
-
-### ਸਹਾਇਕ ਸਕ੍ਰਿਪਟਾਂ
-- ਵਾਤਾਵਰਣ ਸੈਟਅਪ ਆਟੋਮੇਸ਼ਨ
-- ਡੇਟਾਬੇਸ ਮਾਈਗ੍ਰੇਸ਼ਨ ਸਕ੍ਰਿਪਟ
-- ਡਿਪਲੋਇਮੈਂਟ ਵੈਰੀਫਿਕੇਸ਼ਨ ਟੂਲ
-- ਲਾਗਤ ਨਿਗਰਾਨੀ ਯੂਟਿਲਿਟੀਜ਼
-
-## 🔧 ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ ਗਾਈਡ
-
-### ਆਪਣੇ ਉਪਯੋਗ ਕੇਸ ਲਈ ਉਦਾਹਰਨਾਂ ਨੂੰ ਅਨੁਕੂਲ ਕਰਨਾ
-
-1. **ਪੂਰਵ-ਸ਼ਰਤਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ**
-   - Azure ਸੇਵਾ ਦੀਆਂ ਲੋੜਾਂ ਚੈੱਕ ਕਰੋ
-   - ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਸੀਮਾਵਾਂ ਦੀ ਤਸਦੀਕ ਕਰੋ
-   - ਲਾਗਤ ਪ੍ਰਭਾਵ ਸਮਝੋ
-
-2. **ਕਨਫਿਗਰੇਸ਼ਨ ਸੋਧੋ**
-   - `azure.yaml` ਵਿੱਚ ਸਰਵਿਸ ਪਰਿਭਾਸ਼ਾਵਾਂ ਅਪਡੇਟ ਕਰੋ
-   - Bicep ਟੈਮਪਲੇਟ ਕਸਟਮਾਈਜ਼ ਕਰੋ
-   - ਵਾਤਾਵਰਣ ਵੈਰੀਏਬਲ ਅਨੁਕੂਲ ਕਰੋ
-
-3. **ਚੰਗੀ ਤਰ੍ਹਾਂ ਟੈਸਟ ਕਰੋ**
-   - ਪਹਿਲਾਂ ਡਿਵੈਲਪਮੈਂਟ ਵਾਤਾਵਰਣ 'ਤੇ ਡਿਪਲੋਇ ਕਰੋ
-   - ਕਾਰਯਕੁਸ਼ਲਤਾ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
-   - ਸਕੇਲਿੰਗ ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਟੈਸਟ ਕਰੋ
-
-4. **ਸੁਰੱਖਿਆ ਸਮੀਖਿਆ**
-   - ਪਹੁੰਚ ਨਿਯੰਤਰਣਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ
-   - ਸੀਕ੍ਰੇਟਸ ਪ੍ਰਬੰਧਨ ਲਾਗੂ ਕਰੋ
-   - ਮਾਨੀਟਰਿੰਗ ਅਤੇ ਅਲਰਟਿੰਗ ਚਾਲੂ ਕਰੋ
-
-## 📊 ਤੁਲਨਾਤਮਕ ਮੈਟ੍ਰਿਕਸ
-
-| ਉਦਾਹਰਨ | ਸੇਵਾਵਾਂ | ਡੇਟਾਬੇਸ | ਪ੍ਰਮਾਣਿਕਤਾ | ਨਿਗਰਾਨੀ | ਜਟਿਲਤਾ |
-|---------|----------|----------|------|------------|------------|
-| **Microsoft Foundry Models Chat** (ਸਥਾਨਕ) | 2 | ❌ | Key Vault | ਪੂਰਾ | ⭐⭐ |
-| **Python Flask API** (ਸਥਾਨਕ) | 1 | ❌ | ਬੁਨਿਆਦੀ | ਪੂਰਾ | ⭐ |
-| **Microservices** (ਸਥਾਨਕ) | 5+ | ✅ | ਐਂਟਰਪ੍ਰਾਇਜ਼ | ਅਡਵਾਂਸਡ | ⭐⭐⭐⭐ |
-| Node.js Express Todo | 2 | ✅ | ਬੁਨਿਆਦੀ | ਬੁਨਿਆਦੀ | ⭐ |
-| React SPA + Functions | 3 | ✅ | ਬੁਨਿਆਦੀ | ਪੂਰਾ | ⭐ |
-| Python Flask Container | 2 | ❌ | ਬੁਨਿਆਦੀ | ਪੂਰਾ | ⭐ |
-| C# Web API + SQL | 2 | ✅ | ਪੂਰਾ | ਪੂਰਾ | ⭐⭐ |
-| Python Functions + SPA | 3 | ✅ | ਪੂਰਾ | ਪੂਰਾ | ⭐⭐ |
-| Java Microservices | 5+ | ✅ | ਪੂਰਾ | ਪੂਰਾ | ⭐⭐ |
-| Microsoft Foundry Models Chat | 3 | ✅ | ਪੂਰਾ | ਪੂਰਾ | ⭐⭐⭐ |
-| AI Document Processing | 2 | ❌ | ਬੁਨਿਆਦੀ | ਪੂਰਾ | ⭐⭐ |
-| ML Pipeline | 4+ | ✅ | ਪੂਰਾ | ਪੂਰਾ | ⭐⭐⭐⭐ |
-| **Retail Multi-Agent** (ਸਥਾਨਕ) | **8+** | **✅** | **ਐਂਟਰਪ੍ਰਾਇਜ਼** | **ਅਡਵਾਂਸਡ** | **⭐⭐⭐⭐** |
-
-## 🎓 ਸਿੱਖਣ ਦਾ ਰਸਤਾ
-
-### ਸਿਫਾਰਸ਼ੀ ਤਰੱਕੀ
-
-1. **ਸਧਾਰਣ ਵੈੱਬ ਐਪ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ**
-   - ਬੁਨਿਆਦੀ AZD ਸੰਕਲਪ ਸਿੱਖੋ
-   - ਡਿਪਲੋਇਮੈਂਟ ਵਰਕਫਲੋ ਸਮਝੋ
-   - ਵਾਤਾਵਰਣ ਪ੍ਰਬੰਧਨ ਅਭਿਆਸ ਕਰੋ
-
-2. **ਸਟੈਟਿਕ ਵੈਬਸਾਈਟ ਅਜ਼ਮਾਓ**
-   - ਵੱਖ-ਵੱਖ ਹੋਸਟਿੰਗ ਵਿਕਲਪ ਵੇਖੋ
-   - CDN ਇੰਟੀਗਰੇਸ਼ਨ ਬਾਰੇ ਸਿੱਖੋ
-   - DNS ਸੰਰਚਨਾ ਸਮਝੋ
-
-3. **ਕੰਟੇਨਰ ਐਪ ਵੱਲ ਵਧੋ**
-   - ਕੰਟੇਨਰੀਕਰਨ ਦੇ ਮੁੱਲ ਸਿੱਖੋ
-   - ਸਕੇਲਿੰਗ ਸੰਕਲਪ ਸਮਝੋ
-   - Docker ਨਾਲ ਅਭਿਆਸ ਕਰੋ
-
-4. **ਡੇਟਾਬੇਸ ਇੰਟੀਗਰੇਸ਼ਨ ਜੋੜੋ**
-   - ਡੇਟਾਬੇਸ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ ਸਿੱਖੋ
-   - ਕਨੈਕਸ਼ਨ ਸਟਰਿੰਗਜ਼ ਸਮਝੋ
-   - ਸੀਕ੍ਰੇਟਸ ਮੈਨੇਜਮੈਂਟ ਅਭਿਆਸ ਕਰੋ
-
-5. **ਸਰਵਰਲੈਸ ਨੂੰ ਖੋਜੋ**
-   - ਇਵੈਂਟ-ਚਲਿਤ ਆਰਕੀਟੈਕਚਰ ਨੂੰ ਸਮਝੋ
-   - ਟ੍ਰਿਗਰ ਅਤੇ ਬਾਇੰਡਿੰਗ ਬਾਰੇ ਸਿੱਖੋ
-   - APIs ਨਾਲ ਅਭਿਆਸ ਕਰੋ
-
-6. **ਮਾਈਕ੍ਰੋਸਰਵਿਸੇਜ਼ ਬਣਾਓ**
-   - ਸੇਵਾ ਸੰਚਾਰ ਸਿੱਖੋ
-   - ਵਿਤਰਿਤ ਸਿਸਟਮ ਸਮਝੋ
-   - ਜਟਿਲ ਡਿਪਲੋਇਮੈਂਟ ਕਰਨ ਦਾ ਅਭਿਆਸ ਕਰੋ
-
-## 🔍 ਸਹੀ ਉਦਾਹਰਨ ਲੱਭਣਾ
-
-### ਟੈਕਨੋਲੋਜੀ ਸਟੈਕ ਅਨੁਸਾਰ
-- **Container Apps**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api), [Microservices (Local)](../../../examples/container-app/microservices), Java Microservices
-- **Node.js**: Node.js Express Todo App, [Microservices API Gateway (Local)](../../../examples/container-app/microservices)
-- **Python**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api), [Microservices Product Service (Local)](../../../examples/container-app/microservices), Python Functions + SPA
-- **C#**: [Microservices Order Service (Local)](../../../examples/container-app/microservices), C# Web API + SQL Database, Microsoft Foundry Models Chat App, ML Pipeline
-- **Go**: [Microservices User Service (Local)](../../../examples/container-app/microservices)
-- **Java**: Java Spring Boot Microservices
-- **React**: React SPA + Functions
-- **Containers**: [Python Flask (Local)](../../../examples/container-app/simple-flask-api), [Microservices (Local)](../../../examples/container-app/microservices), Java Microservices
-- **Databases**: [Microservices (Local)](../../../examples/container-app/microservices), Node.js + MongoDB, C# + Azure SQL, Python + Cosmos DB
-- **AI/ML**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, Microsoft Foundry Models Chat App, AI Document Processing, ML Pipeline, **Retail Multi-Agent Solution**
-- **Multi-Agent Systems**: **Retail Multi-Agent Solution**
-- **OpenAI Integration**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, Retail Multi-Agent Solution
-- **Enterprise Production**: [Microservices (Local)](../../../examples/container-app/microservices), **Retail Multi-Agent Solution**
-
-### ਆਰਕੀਟੈਕਚਰ ਪੈਟਰਨ ਅਨੁਸਾਰ
-- **Simple REST API**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api)
-- **Monolithic**: Node.js Express Todo, C# Web API + SQL
-- **Static + Serverless**: React SPA + Functions, Python Functions + SPA
-- **Microservices**: [Production Microservices (Local)](../../../examples/container-app/microservices), Java Spring Boot Microservices
-- **Containerized**: [Python Flask (Local)](../../../examples/container-app/simple-flask-api), [Microservices (Local)](../../../examples/container-app/microservices)
-- **AI-Powered**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, Microsoft Foundry Models Chat App, AI Document Processing, ML Pipeline, **Retail Multi-Agent Solution**
-- **Multi-Agent Architecture**: **Retail Multi-Agent Solution**
-- **Enterprise Multi-Service**: [Microservices (Local)](../../../examples/container-app/microservices), **Retail Multi-Agent Solution**
-
-### ਜਟਿਲਤਾ ਪੱਧਰ ਅਨੁਸਾਰ
-- **ਸ਼ੁਰੂਆਤੀ**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api), Node.js Express Todo, React SPA + Functions
-- **ਦਰਮਿਆਨਾ**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, C# Web API + SQL, Python Functions + SPA, Java Microservices, Microsoft Foundry Models Chat App, AI Document Processing
-- **ਅਡਵਾਂਸਡ**: ML Pipeline
-- **ਐਂਟਰਪ੍ਰਾਇਜ਼ ਉਤਪਾਦਨ-ਤਿਆਰ**: [Microservices (Local)](../../../examples/container-app/microservices) (Multi-service with message queuing), **Retail Multi-Agent Solution** (Complete multi-agent system with ARM template deployment)
-
-## 📚 ਵਾਧੂ ਸਰੋਤ
-
-### ਦਸਤਾਵੇਜ਼ ਲਿੰਕ
-- [Azure-Samples/awesome-azd](https://github.com/Azure-Samples/awesome-azd)
-- [Microsoft Foundry AZD Templates](https://github.com/Azure/ai-foundry-templates)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-
-### ਕਮਿਊਨਿਟੀ ਉਦਾਹਰਨ
-- [Azure Samples AZD Templates](https://github.com/Azure-Samples/azd-templates)
-- [Microsoft Foundry Templates](https://github.com/Azure/ai-foundry-templates)
-- [Azure Developer CLI Gallery](https://azure.github.io/awesome-azd/)
-- [Todo App with C# and Azure SQL](https://github.com/Azure-Samples/todo-csharp-sql)
-- [Todo App with Python and MongoDB](https://github.com/Azure-Samples/todo-python-mongo)
-- [Todo App with Node.js and PostgreSQL](https://github.com/Azure-Samples/todo-nodejs-mongo)
-- [C# API ਨਾਲ React ਵੈੱਬ ਐਪ](https://github.com/Azure-Samples/todo-csharp-cosmos-sql)
-- [Azure Container Apps Job](https://github.com/Azure-Samples/container-apps-jobs)
-- [Java ਨਾਲ Azure Functions](https://github.com/Azure-Samples/azure-functions-java-flex-consumption-azd)
-
-### ਵਧੀਆ ਅਭਿਆਸ
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
-- [Cloud Adoption Framework](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/)
-
-## 🤝 ਯੋਗਦਾਨ ਦੇ ਉਦਾਹਰਣ
-
-ਕੋਈ ਵਿਚਾਰਯੋਗ ਉਦਾਹਰਣ ਸਾਂਝਾ ਕਰਨ ਲਈ ਹੈ? ਅਸੀਂ ਯੋਗਦਾਨਾਂ ਦਾ ਸਵਾਗਤ ਕਰਦੇ ਹਾਂ!
-
-### ਜਮ੍ਹਾਂ ਕਰਨ ਲਈ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼
-1. ਸਥਾਪਿਤ ਡਾਇਰੈਕਟਰੀ ਢਾਂਚੇ ਦੀ ਪਾਲਣਾ ਕਰੋ
-2. ਵਿਸਤ੍ਰਿਤ README.md ਸ਼ਾਮਲ ਕਰੋ
-3. ਸੰਰਚਨਾ ਫਾਇਲਾਂ 'ਤੇ ਟਿੱਪਣੀਆਂ ਜੋੜੋ
-4. ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਟੈਸਟ ਕਰੋ
-5. ਲਾਗਤ ਅੰਦਾਜ਼ੇ ਅਤੇ ਲੋੜੀਂਦੀਆਂ ਸ਼ਰਤਾਂ ਸ਼ਾਮਲ ਕਰੋ
-
-### ਉਦਾਹਰਣ ਟੈਂਪਲੇਟ ਢਾਂਚਾ
-```
-example-name/
-├── README.md           # Detailed setup instructions
-├── azure.yaml          # AZD configuration
-├── infra/              # Infrastructure templates
-│   ├── main.bicep
-│   └── modules/
-├── src/                # Application source code
-├── scripts/            # Helper scripts
-├── .gitignore         # Git ignore rules
-└── docs/              # Additional documentation
-```
-
----
-
-**Pro Tip**: ਸਭ ਤੋਂ ਸਧਾਰਣ ਉਦਾਹਰਣ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਜੋ ਤੁਹਾਡੇ ਤਕਨੀਕੀ ਸਟੈਕ ਨਾਲ ਮਿਲਦੀ ਹੋਵੇ, ਫਿਰGradually ਹੌਲੇ-ਹੌਲੇ ਹੋਰ ਜਟਿਲ ਸਥਿਤੀਆਂ ਵੱਲ ਵਧੋ। ਹਰ ਉਦਾਹਰਣ ਪਿਛਲੇ ਵਾਲਿਆਂ ਦੇ ਸੰਕਲਪਾਂ 'ਤੇ ਨਿਰਮਿਤ ਹੁੰਦੀ ਹੈ!
-
-## 🚀 ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਤਿਆਰ?
-
-### ਤੁਹਾਡਾ ਸਿੱਖਣ ਰਸਤਾ
-
-1. **ਬਿਲਕੁਲ ਸ਼ੁਰੂਆਤੀ?** → [Flask API](../../../examples/container-app/simple-flask-api) ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ (⭐, 20 ਮਿੰਟ)
-2. **ਕੀ ਤੁਹਾਨੂੰ AZD ਬਾਰੇ ਬੁਨਿਆਦੀ ਗਿਆਨ ਹੈ?** → [Microservices](../../../examples/container-app/microservices) ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ (⭐⭐⭐⭐, 60 ਮਿੰਟ)
-3. **AI ਐਪ ਬਣਾ ਰਹੇ ਹੋ?** → [Microsoft Foundry Models Chat](../../../examples/azure-openai-chat) ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ (⭐⭐, 35 ਮਿੰਟ) ਜਾਂ [Retail Multi-Agent](retail-scenario.md) ਦੀ ਖੋਜ ਕਰੋ (⭐⭐⭐⭐, 2+ ਘੰਟੇ)
-4. **ਕੀ ਕੋਈ ਖਾਸ ਟੈਕ ਸਟੈਕ ਚਾਹੀਦਾ ਹੈ?** → ਉਪਰ ਦਿੱਤੇ [ਠੀਕ ਉਦਾਹਰਣ ਲੱਭਣਾ](#-finding-the-right-example) ਸੈਕਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰੋ
-
-### ਅਗਲੇ ਕਦਮ
-
-- ✅ ਉਪਰ ਦਿੱਤੇ [ਪੂਰਵ-ਆਵਸ਼ਯਕਤਾਵਾਂ](#ਪੂਰਵ-ਸ਼ਰਤਾਂ) ਨੂੰ ਸਮੀਖਿਆ ਕਰੋ
-- ✅ ਆਪਣੇ ਹੁਨਰ ਦੇ ਅਨੁਸਾਰ ਇੱਕ ਉਦਾਹਰਣ ਚੁਣੋ (ਦੇਖੋ [ਕਠਿਨਾਈ ਲੇਜੰਡ](#ਕਠਿਨਾਈ-ਰੇਟਿੰਗ-ਲੇਜੰਡ))
-- ✅ ਡਿਪਲੋਇ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਉਦਾਹਰਣ ਦਾ README ਧਿਆਨ ਨਾਲ ਪੜ੍ਹੋ
-- ✅ ਟੈਸਟ ਕਰਨ ਤੋਂ ਬਾਅਦ `azd down` ਚਲਾਉਣ ਲਈ ਰੀਮਾਇੰਡਰ ਸੈੱਟ ਕਰੋ
-- ✅ ਆਪਣਾ ਅਨੁਭਵ GitHub Issues ਜਾਂ Discussions ਰਾਹੀਂ ਸਾਂਝਾ ਕਰੋ
-
-### ਮਦਦ ਚਾਹੀਦੀ ਹੈ?
-
-- 📖 [FAQ](../resources/faq.md) - ਆਮ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ
-- 🐛 [Troubleshooting Guide](../docs/chapter-07-troubleshooting/common-issues.md) - ਡਿਪਲੋਇਮੈਂਟ ਸਮੱਸਿਆਵਾਂ ਨੂੰ ਠੀਕ ਕਰੋ
-- 💬 [GitHub Discussions](https://github.com/microsoft/AZD-for-beginners/discussions) - ਕਮਿਊਨਿਟੀ ਤੋਂ ਪੁੱਛੋ
-- 📚 [Study Guide](../resources/study-guide.md) - ਆਪਣੀ ਸਿੱਖਿਆ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰੋ
-
----
-
-**ਨੈਵੀਗੇਸ਼ਨ**
-- **📚 ਕੋਰਸ ਹੋਮ**: [AZD For Beginners](../README.md)
-- **📖 ਅਧਿਐਨ ਸਮੱਗਰੀ**: [ਅਧਿਐਨ ਗਾਈਡ](../resources/study-guide.md) | [ਚੀਟ-ਸ਼ੀਟ](../resources/cheat-sheet.md) | [ਸ਼ਬਦਾਵਲੀ](../resources/glossary.md)
-- **🔧 ਸਰੋਤ**: [FAQ](../resources/faq.md) | [Troubleshooting](../docs/chapter-07-troubleshooting/common-issues.md)
-
----
-
-*ਆਖਰੀ ਅਪਡੇਟ: ਨਵੰਬਰ 2025 | [Report Issues](https://github.com/microsoft/AZD-for-beginners/issues) | [Contribute Examples](https://github.com/microsoft/AZD-for-beginners/blob/main/CONTRIBUTING.md)*
+ਮਿਟਾਉਣ ਦੇ ਪ੍ਰੌਂਪਟ ਦੀ ਸਮੀਖਿਆ ਕਰੋ। ਰਿਟੇਲ ਲਈ, ਸਿਰਫ਼ ਉਹ ਸਮਰਪਿਤ ਰਿਸੋਰਸ ਗਰੁੱਪ ਮਿਟਾਓ
+ਜੋ ਤੁਸੀਂ ਬਣਾਇਆ ਸੀ, ਇਸ ਦੀ ARM ਗਾਈਡ ਦੀਆਂ ਹਦਾਇਤਾਂ ਵਰਤ ਕੇ। Azure Cost Management ਦੀ ਜਾਂਚ ਕਰੋ
+ਸਫ਼ਾਈ ਤੋਂ ਬਾਅਦ; ਬਿਲਿੰਗ ਡੇਟਾ ਬਾਅਦ ਵਿੱਚ ਆ ਸਕਦਾ ਹੈ।
+
+## ਯੋਗਦਾਨ
+
+ਹਰੇਕ ਐਪਲੀਕੇਸ਼ਨ ਨਮੂਨੇ ਨਾਲ ਸਰੋਤ, ਬੁਨਿਆਦੀ ਢਾਂਚਾ, ਡਿਪਲੋਇਮੈਂਟ ਕੌਂਫਿਗਰੇਸ਼ਨ, ਅਮਲਯੋਗ ਸੈੱਟਅੱਪ ਅਤੇ
+ਤਸਦੀਕ ਦੇ ਕਦਮ, ਸੀਮਾਵਾਂ ਅਤੇ ਸਫ਼ਾਈ ਹਦਾਇਤਾਂ
+ਸ਼ਾਮਲ ਕਰੋ। ਸਿਰਫ਼ ਆਰਕੀਟੈਕਚਰ ਵਾਲੀ ਸਮੱਗਰੀ ਅਤੇ ਅਧੂਰੇ ਸਨਿੱਪਟ ਸਪੱਸ਼ਟ ਤੌਰ 'ਤੇ ਲੇਬਲ ਕਰੋ।
+ਡਿਪਲੋਇਮੈਂਟ, ਕਾਰਜਸ਼ੀਲਤਾ ਅਤੇ ਸੰਚਾਲਨ ਦੇ ਟੈਸਟਾਂ ਤੋਂ ਬਿਨਾਂ ਉਤਪਾਦਨ ਲਈ ਤਿਆਰ ਹੋਣ ਦਾ ਦਾਅਵਾ ਨਾ ਕਰੋ।
+
+[ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ](../resources/faq.md) · [ਅਧਿਐਨ ਗਾਈਡ](../resources/study-guide.md) ·
+[ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

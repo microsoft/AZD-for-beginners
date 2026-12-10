@@ -1,583 +1,216 @@
-# Microsoft Foundry Models ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ
+# Azure OpenAI Chat — ਸਥਾਨਕ CLI ਅਤੇ AZD ਬੁਨਿਆਦੀ ਢਾਂਚਾ
 
-**ਸਿੱਖਣ ਦਾ ਰਸਤਾ:** ਦਰਮਿਆਨਾ ⭐⭐ | **ਸਮਾਂ:** 35-45 minutes | **ਲਾਗਤ:** $50-200/month
+**ਪੱਧਰ:** ਮੱਧਵਰਤੀ · **ਸਮਾਂ:** ਸੈੱਟਅੱਪ ਸਮੇਤ 35–60 ਮਿੰਟ
 
-ایک مکمل Microsoft Foundry Models چَیٹ ایپلیکیشن جو Azure Developer CLI (azd) ਦੀ ਵਰਤੋਂ ਨਾਲ ਡਿਪਲੋਇ ਕੀਤੀ ਗਈ ਹੈ। ਇਹ ਉਦਾਹਰਨ gpt-4.1 ਡਿਪਲੋਇਮੈਂਟ, ਸੁਰੱਖਿਅਤ API ਐਕਸੈਸ, ਅਤੇ ਇੱਕ ਸਧਾਰਣ ਚੈਟ ਇੰਟਰਫੇਸ ਦਿਖਾਉਂਦੀ ਹੈ।
+ਇਹ ਨਮੂਨਾ ਇੱਕ **Azure OpenAI ਸਰੋਤ ਅਤੇ Key Vault**, ਦਾ ਪ੍ਰਬੰਧ ਕਰਦਾ ਹੈ, ਫਿਰ ਚਲਾਉਂਦਾ ਹੈ
+ਇੱਕ ਇੰਟਰਐਕਟਿਵ Python ਚੈਟ CLI **ਤੁਹਾਡੀ ਮਸ਼ੀਨ ਉੱਤੇ**. ਇਹ ਵੈੱਬ ਐਪਲੀਕੇਸ਼ਨ ਹੋਸਟ ਨਹੀਂ ਕਰਦਾ
+ਜਾਂ Container App। ਡਿਫਾਲਟ ਮਾਡਲ ਹੈ `gpt-4.1`, ਵਰਜਨ `2025-04-14`, ਜਿਸਦੀ
+`GlobalStandard` ਤੈਨਾਤੀ ਸਮਰੱਥਾ 20 ਹੈ। ਮੌਜੂਦਾ ਉਪਲਬਧਤਾ ਅਤੇ ਕੋਟਾ ਜਾਂਚੋ
+ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਚੁਣੇ ਹੋਏ ਖੇਤਰ ਵਿੱਚ; ਮਾਡਲ ਦੇ ਜੀਵਨ-ਚੱਕਰ ਦੀਆਂ ਤਾਰੀਖਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।
 
-## 🎯 ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
+## ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
 
-- gpt-4.1 ਮਾਡਲ ਨਾਲ Microsoft Foundry Models ਸੇਵਾ ਨੂੰ ਡਿਪਲੋਇ ਕਰੋ
-- Key Vault ਨਾਲ OpenAI API ਚਾਬੀਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ
-- Python ਨਾਲ ਇਕ ਸਧਾਰਣ ਚੈਟ ਇੰਟਰਫੇਸ ਬਣਾਓ
-- ਟੋਕਨ ਵਰਤੋਂ ਅਤੇ ਲਾਗਤ ਦੀ ਨਿਗਰਾਨੀ ਕਰੋ
-- ਰੇਟ ਲਿਮਿਟਿੰਗ ਅਤੇ ਗਲਤੀ ਸੰਭਾਲ ਲਾਗੂ ਕਰੋ
-
-## 📦 ਕੀ ਸ਼ਾਮਿਲ ਹੈ
-
-✅ **Microsoft Foundry Models Service** - gpt-4.1 ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ  
-✅ **Python Chat App** - ਸਧਾਰਣ ਕਮਾਂਡ-ਲਾਈਨ ਚੈਟ ਇੰਟਰਫੇਸ  
-✅ **Key Vault Integration** - API ਚਾਬੀਆਂ ਦਾ ਸੁਰੱਖਿਅਤ ਸਟੋਰੇਜ  
-✅ **ARM Templates** - ਇੰਫਰਾਸਟਰਕਚਰ ਐਜ਼ ਕੋਡ  
-✅ **Cost Monitoring** - ਟੋਕਨ ਵਰਤੋਂ ਟ੍ਰੈਕਿੰਗ  
-✅ **Rate Limiting** - ਕੋਟਾ ਖਤਮ ਹੋਣ ਤੋਂ ਰੋਕੋ  
-
-## Architecture
+- Bicep ਅਤੇ azd ਨਾਲ ਮਾਡਲ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ।
+- ਤੈਨਾਤੀ ਆਉਟਪੁੱਟਾਂ ਵਿੱਚ API ਕੁੰਜੀ ਸ਼ਾਮਲ ਕੀਤੇ ਬਿਨਾਂ Key Vault ਤੋਂ ਇਸਨੂੰ ਪ੍ਰਾਪਤ ਕਰੋ।
+- Chat Completions ਬੇਨਤੀਆਂ ਭੇਜੋ ਅਤੇ ਗੱਲਬਾਤ ਦਾ ਇਤਿਹਾਸ ਬਣਾਈ ਰੱਖੋ।
+- ਟੋਕਨ ਗਿਣਤੀਆਂ ਅਤੇ ਲਾਗਤ ਦੇ ਅੰਦਾਜ਼ਿਆਂ ਦੀਆਂ ਸੀਮਾਵਾਂ ਸਮਝੋ।
 
 ```mermaid
-graph TD
-    App[ਪਾਇਥਨ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ<br/>ਲੋਕਲ/ਕਲਾਉਡ<br/>ਕਮਾਂਡ-ਲਾਈਨ ਇੰਟਰਫੇਸ<br/>ਗੱਲਬਾਤ ਇਤਿਹਾਸ<br/>ਟੋਕਨ ਵਰਤੋਂ ਟਰੈਕਿੰਗ] -- "HTTPS (API ਕੁੰਜੀ)" --> Foundry[Microsoft Foundry ਮਾਡਲ ਸੇਵਾ<br/>gpt-4.1 ਮਾਡਲ<br/>20K ਟੋਕਨ/ਮਿੰਟ ਦੀ ਸਮਰੱਥਾ<br/>ਮਲਟੀ-ਰੀਜਨ ਫੇਲਓਵਰ]
-    Foundry --> KV[Azure ਕੀ ਵੌਲਟ<br/>OpenAI API ਕੁੰਜੀ<br/>ਐਂਡਪੌਇੰਟ URL]
-    Foundry -. ਪਰਬੰਧਤ ਪਛਾਣ .-> KV
+flowchart LR
+    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
+    Deploy --> KV[Key Vault stores endpoint + API key]
+    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
+    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
 ```
 
-## ਪੂਰਵ-ਆਵਸ਼ਕਤਾਵਾਂ
+ਇਸ ਨਮੂਨੇ ਵਿੱਚ ਮੈਨੇਜਡ-ਆਈਡੈਂਟਿਟੀ ਰਨਟਾਈਮ ਇੰਟੀਗ੍ਰੇਸ਼ਨ, ਬਹੁ-ਖੇਤਰੀ ਫੇਲਓਵਰ, ਕਸਟਮ
+ਰੇਟ ਲਿਮਿਟਰ, ਸਟ੍ਰੀਮਿੰਗ ਮੋਡ ਜਾਂ ਹੋਸਟ ਕੀਤੀ ਕੰਪਿਊਟ ਸਮਰੱਥਾ ਨਹੀਂ ਹੈ। OpenAI SDK
+ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ਯੋਗ ਅਸਫਲਤਾਵਾਂ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਦੋ ਵਾਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਦਾ ਹੈ; CLI ਬਾਕੀ ਰਹੀਆਂ ਗਲਤੀਆਂ ਦਿਖਾਉਂਦਾ ਹੈ।
 
-### ਜ਼ਰੂਰੀ
+## ਪੂਰਵ-ਲੋੜਾਂ
 
-- **Azure Developer CLI (azd)** - [ਇੰਸਟਾਲ ਗਾਈਡ](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-- **Azure subscription** with OpenAI access - [ਐਕਸੈਸ ਦੀ ਬੇਨਤੀ](https://aka.ms/oai/access)
-- **Python 3.9+** - [ਪਾਇਥਨ ਇੰਸਟਾਲ ਕਰੋ](https://www.python.org/downloads/)
-
-### ਲੋੜੀਂਦੀਆਂ ਚੀਜ਼ਾਂ ਦੀ ਜਾਂਚ
+- ਇੱਕ ਮੌਜੂਦਾ ਸਥਿਰ [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (ਸਮੀਖਿਆ ਸਮੇਂ ਪ੍ਰਕਾਸ਼ਿਤ ਰਿਲੀਜ਼: 1.37.2).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.10+** (3.11 ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ) ਅਤੇ ਇੱਕ ਵਰਚੁਅਲ ਇਨਵਾਇਰਨਮੈਂਟ।
+- ਇੱਕ Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ, ਜਿਸ ਵਿੱਚ Cognitive Services ਅਤੇ Key Vault ਸਰੋਤ ਬਣਾਉਣ, ਮਾਡਲ ਤੈਨਾਤ ਕਰਨ
+  ਅਤੇ ਵਾਲਟ ਦੇ ਸੀਕ੍ਰੇਟ ਪੜ੍ਹਨ ਦੀ ਇਜਾਜ਼ਤ ਹੋਵੇ।
+- ਖੇਤਰੀ ਉਪਲਬਧਤਾ ਅਤੇ `GlobalStandard` ਲਈ ਕੋਟਾ `gpt-4.1`. ਪਹੁੰਚ ਦੀਆਂ ਲੋੜਾਂ
+  ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਅਤੇ ਫੀਚਰ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੀਆਂ ਹਨ; ਮਨਜ਼ੂਰੀ ਲਈ ਕੋਈ ਗਾਰੰਟੀਸ਼ੁਦਾ ਸਮਾਂ-ਸੀਮਾ ਨਹੀਂ ਹੈ।
 
 ```bash
-# azd ਵਰਜ਼ਨ ਚੈੱਕ ਕਰੋ (ਲੋੜ ਹੈ 1.5.0 ਜਾਂ ਉਸ ਤੋਂ ਉੱਚਾ)
 azd version
-
-# Azure ਲੌਗਿਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
+az version
+python --version
 azd auth login
-
-# Python ਵਰਜ਼ਨ ਚੈੱਕ ਕਰੋ
-python --version  # ਜਾਂ python3 --version
-
-# OpenAI ਪਹੁੰਚ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ (Azure ਪੋਰਟਲ ਵਿੱਚ ਚੈੱਕ ਕਰੋ)
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --location eastus
+az login
 ```
 
-> **⚠️ ਮਹੱਤਵਪੂਰਨ:** Microsoft Foundry Models ਨੂੰ ਅਪਲੀਕੇਸ਼ਨ ਮਨਜ਼ੂਰੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਜੇ ਤੁਸੀਂ ਅਰਜ਼ੀ ਨਹੀਂ ਦਿੱਤੀ, ਤਾਂ [aka.ms/oai/access](https://aka.ms/oai/access) 'ਤੇ ਜਾਓ। ਮਨਜ਼ੂਰੀ ਆਮਤੌਰ 'ਤੇ 1-2 ਕਾਰੋਬਾਰੀ ਦਿਨ ਲੈਂਦੀ ਹੈ।
+ਇਹ ਵੱਖਰੇ ਪ੍ਰਮਾਣੀਕਰਨ ਸੈਸ਼ਨ ਹਨ। ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕਮਾਂਡਾਂ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਦੋਵੇਂ
+ਟੂਲਾਂ ਵਿੱਚ ਇੱਕੋ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਚੁਣੋ।
 
-## ⏱️ ਡਿਪਲੋਇਮੈਂਟ ਸਮਾਂ-ਰੇਖਾ
+## ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ (Bash)
 
-| ਫੇਜ਼ | ਮਿਆਦ | ਕੀ ਹੁੰਦਾ ਹੈ |
-|-------|----------|--------------|
-| ਤਿਆਰੀਆਂ ਦੀ ਜਾਂਚ | 2-3 minutes | OpenAI ਕੋਟੇ ਦੀ ਉਪਲਬਧਤਾ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ |
-| ਇੰਫਰਾਸਟਰਕਚਰ ਡਿਪਲੋਇ ਕਰੋ | 8-12 minutes | OpenAI, Key Vault, ਅਤੇ ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਬਣਾਓ |
-| ਐਪਲੀਕੇਸ਼ਨ ਕੰਫਿਗਰ ਕਰੋ | 2-3 minutes | ਵਾਤਾਵਰਣ ਅਤੇ ਨਿਰਭਰਤਾਵਾਂ ਸੈਟ ਕਰੋ |
-| **ਕੁੱਲ** | **12-18 minutes** | gpt-4.1 ਨਾਲ ਚੈਟ ਕਰਨ ਲਈ ਤਿਆਰ |
-
-**ਨੋਟ:** ਪਹਿਲੀ ਵਾਰੀ OpenAI ਡਿਪਲੋਇਮੈਂਟ ਮਾਡਲ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ ਕਰਕੇ ਵਧੇਰੇ ਸਮਾਂ ਲੈ ਸਕਦੀ ਹੈ।
-
-## ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ
+ਰਿਪੋਜ਼ਟਰੀ ਦੇ ਰੂਟ ਤੋਂ ਚਲਾਓ:
 
 ```bash
-# ਉਦਾਹਰਨ ਵੱਲ ਜਾਓ
 cd examples/azure-openai-chat
-
-# ਮਾਹੌਲ ਨੂੰ ਸ਼ੁਰੂ ਕਰੋ
 azd env new myopenai
-
-# ਸਭ ਕੁਝ ਤੈਨਾਤ ਕਰੋ (ਬੁਨਿਆਦੀ ਢਾਂਚਾ + ਸੰਰਚਨਾ)
-azd up
-# ਤੁਹਾਨੂੰ ਪੁੱਛਿਆ ਜਾਵੇਗਾ:
-# 1. Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਚੁਣੋ
-# 2. OpenAI ਉਪਲਬਧਤਾ ਵਾਲਾ ਸਥਾਨ ਚੁਣੋ (ਉਦਾਹਰਨ: eastus, eastus2, westus)
-# 3. ਤੈਨਾਤ ਲਈ 12-18 ਮਿੰਟ ਉਡੀਕ ਕਰੋ
-
-# Python ਲਈ ਨਿਰਭਰਤਾਵਾਂ ਇੰਸਟਾਲ ਕਰੋ
-pip install -r requirements.txt
-
-# ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ!
-python chat.py
+azd provision
 ```
 
-**ਉਮੀਦ ਕੀਤੀ ਆਉਟਪੁੱਟ:**
-```
-🤖 Microsoft Foundry Models Chat Application
-Connected to: gpt-4.1 (eastus)
-Type your message (or 'quit' to exit)
+ਇੱਕ ਸਮਰਥਿਤ ਖੇਤਰ ਚੁਣੋ। ਸਰੋਤਾਂ ਦੇ ਪ੍ਰਬੰਧ ਨਾਲ ਇੱਕ ਸਰੋਤ ਸਮੂਹ, OpenAI ਖਾਤਾ,
+ਮਾਡਲ ਤੈਨਾਤੀ, Key Vault ਅਤੇ `openai-endpoint`/`openai-api-key` ਸੀਕ੍ਰੇਟ ਬਣਦੇ ਹਨ।
+ਇੱਥੇ **ਤੈਨਾਤ ਕਰਨ ਲਈ ਕੋਈ ਸੇਵਾਵਾਂ ਨਹੀਂ ਹਨ** ਵਿੱਚ `azure.yaml`.
 
-You: Hello! Tell me about Microsoft Foundry Models.
-Assistant: Microsoft Foundry Models Service provides REST API access to OpenAI's powerful language models including gpt-4.1, GPT-3.5-Turbo, and Embeddings...
-
-[Tokens used: 145 | Estimated cost: $0.0044]
-```
-
-## ✅ ਡਿਪਲੋਇਮੈਂਟ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
-
-### ਕਦਮ 1: Azure ਰਿਸੋਰਸ ਚੈੱਕ ਕਰੋ
+ਗੈਰ-ਸੀਕ੍ਰੇਟ ਆਉਟਪੁੱਟ ਲੋਡ ਕਰੋ ਅਤੇ ਸੀਕ੍ਰੇਟ ਨੂੰ ਆਪਣੇ ਮੌਜੂਦਾ ਸ਼ੈੱਲ ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ:
 
 ```bash
-# ਤੈਨਾਤ ਕੀਤੇ ਗਏ ਸੰਸਾਧਨਾਂ ਨੂੰ ਵੇਖੋ
-azd show
-
-# ਉਮੀਦ ਕੀਤੀ ਆਉਟਪੁੱਟ ਦਿਖਾਉਂਦੀ ਹੈ:
-# - OpenAI ਸੇਵਾ: (ਸੰਸਾਧਨ ਦਾ ਨਾਮ)
-# - ਕੀ ਵੌਲਟ: (ਸੰਸਾਧਨ ਦਾ ਨਾਮ)
-# - ਤੈਨਾਤ: gpt-4.1
-# - ਸਥਾਨ: eastus (ਜਾਂ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਰੀਜਨ)
-```
-
-### ਕਦਮ 2: OpenAI API ਦੀ ਟੈਸਟਿੰਗ ਕਰੋ
-
-```bash
-# OpenAI ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੁੰਜੀ ਪ੍ਰਾਪਤ ਕਰੋ
-OPENAI_ENDPOINT=$(azd env get-value AZURE_OPENAI_ENDPOINT)
-OPENAI_KEY=$(azd env get-value AZURE_OPENAI_API_KEY)
-
-# API ਕਾਲ ਦੀ ਜਾਂਚ ਕਰੋ
-curl "$OPENAI_ENDPOINT/openai/deployments/gpt-4.1/chat/completions?api-version=2024-08-01-preview" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $OPENAI_KEY" \
-  -d '{
-    "messages": [{"role": "user", "content": "Say hello!"}],
-    "max_tokens": 50
-  }'
-```
-
-**ਉਮੀਦ ਕੀਤੀ ਜਵਾਬ:**
-```json
-{
-  "choices": [
-    {
-      "message": {
-        "role": "assistant",
-        "content": "Hello! How can I assist you today?"
-      }
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 8,
-    "completion_tokens": 9,
-    "total_tokens": 17
-  }
-}
-```
-
-### ਕਦਮ 3: Key Vault ਐਕਸੈਸ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
-
-```bash
-# Key Vault ਵਿੱਚ ਸੀਕ੍ਰੇਟਸ ਦੀ ਸੂਚੀ ਕਰੋ
-KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
-
-az keyvault secret list \
-  --vault-name $KV_NAME \
-  --query "[].name" \
-  --output table
-```
-
-**ਉਮੀਦ ਕੀਤੀਆਂ ਸੀਕ੍ਰੇਟਸ:**
-- `openai-api-key`
-- `openai-endpoint`
-
-**ਸਫਲਤਾ ਦੇ ਮਾਪਦੰਡ:**
-- ✅ gpt-4.1 ਨਾਲ OpenAI ਸੇਵਾ ਡਿਪਲੋਇ ਕੀਤੀ ਗਈ
-- ✅ API ਕਾਲ ਵੈਧ ਜਵਾਬ ਦਿੰਦੀ ਹੈ
-- ✅ ਸੀਕ੍ਰੇਟਸ Key Vault ਵਿੱਚ ਸਟੋਰ ਕੀਤੇ ਗਏ ਹਨ
-- ✅ ਟੋਕਨ ਵਰਤੋਂ ਟ੍ਰੈਕਿੰਗ ਕੰਮ ਕਰਦੀ ਹੈ
-
-## ਪ੍ਰਾਜੈਕਟ ਸਰੰਚਨਾ
-
-```
-azure-openai-chat/
-├── README.md                   ✅ This guide
-├── azure.yaml                  ✅ AZD configuration
-├── infra/                      ✅ Infrastructure as Code
-│   ├── main.bicep             ✅ Main Bicep template
-│   ├── main.parameters.json   ✅ Parameters
-│   └── openai.bicep           ✅ OpenAI resource definition
-├── src/                        ✅ Application code
-│   ├── chat.py                ✅ Chat interface
-│   ├── config.py              ✅ Configuration loader
-│   └── requirements.txt       ✅ Python dependencies
-└── .gitignore                  ✅ Git ignore rules
-```
-
-## ਐਪਲੀਕੇਸ਼ਨ ਫੀਚਰ
-
-### Chat Interface (`chat.py`)
-
-ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਸ਼ਾਮਿਲ ਹਨ:
-
-- **ਸੰਵਾਦ ਇਤਿਹਾਸ** - ਸੁਨੇਹਿਆਂ ਦੌਰਾਨ ਸੰਦਰਭ ਬਣਾਈ ਰੱਖਦਾ ਹੈ
-- **ਟੋਕਨ ਗਿਣਤੀ** - ਵਰਤੋਂ ਟ੍ਰੈਕ ਕਰਦੀ ਹੈ ਅਤੇ ਲਾਗਤ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਉਂਦੀ ਹੈ
-- **ਗਲਤੀ ਸੰਭਾਲ** - ਰੇਟ ਸੀਮਾਵਾਂ ਅਤੇ API ਤ੍ਰੁੱਟੀਆਂ ਨੂੰ ਸੋਹਣੇ ਢੰਗ ਨਾਲ ਸੰਭਾਲਦਾ ਹੈ
-- **ਲਾਗਤ ਅੰਦਾਜ਼ਾ** - ਪ੍ਰਤੀ ਸੁਨੇਹੇ ਰੀਅਲ-ਟਾਈਮ ਲਾਗਤ ਗਣਨਾ
-- **ਸਟਰੀਮਿੰਗ ਸਮਰਥਨ** - ਵਿਕਲਪਿਕ ਸਟਰੀਮਿੰਗ ਜਵਾਬ
-
-### ਕਮਾਂਡਾਂ
-
-ਚੈਟ ਕਰਦਿਆਂ, ਤੁਸੀਂ ਵਰਤ ਸਕਦੇ ਹੋ:
-- `quit` or `exit` - ਸੈਸ਼ਨ ਖਤਮ ਕਰੋ
-- `clear` - ਗੱਲਬਾਤ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰੋ
-- `tokens` - ਕੁੱਲ ਟੋਕਨ ਵਰਤੋਂ ਦਿਖਾਓ
-- `cost` - ਕੁੱਲ ਅੰਦਾਜ਼ੀ ਲਾਗਤ ਦਿਖਾਓ
-
-### ਕੰਫਿਗਰੇਸ਼ਨ (`config.py`)
-
-ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਜ਼ ਤੋਂ ਕੰਫਿਗਰੇਸ਼ਨ ਲੋਡ ਕਰਦਾ ਹੈ:
-```python
-AZURE_OPENAI_ENDPOINT  # ਕੀ ਵੌਲਟ ਤੋਂ
-AZURE_OPENAI_API_KEY   # ਕੀ ਵੌਲਟ ਤੋਂ
-AZURE_OPENAI_MODEL     # ਡਿਫੌਲਟ: gpt-4.1
-AZURE_OPENAI_MAX_TOKENS # ਡਿਫੌਲਟ: 800
-```
-
-## ਵਰਤੋਂ ਦੇ ਉਦਾਹਰਣ
-
-### ਮੂਲ ਚੈਟ
-
-```bash
-python chat.py
-```
-
-### ਕਸਟਮ ਮਾਡਲ ਨਾਲ ਚੈਟ
-
-```bash
-export AZURE_OPENAI_MODEL=gpt-35-turbo
-python chat.py
-```
-
-### ਸਟਰੀਮਿੰਗ ਨਾਲ ਚੈਟ
-
-```bash
-python chat.py --stream
-```
-
-### ਉਦਾਹਰਣ ਸੰਵਾਦ
-
-```
-You: Explain Microsoft Foundry Models Service in 3 sentences.
-Assistant: Microsoft Foundry Models Service is Microsoft Azure's cloud platform offering 
-that provides access to OpenAI's powerful language models. It enables developers 
-to integrate capabilities like gpt-4.1 into their applications with enterprise-grade 
-security and compliance. The service includes features for content filtering, 
-abuse monitoring, and responsible AI practices.
-
-[Tokens used: 89 | Estimated cost: $0.0027]
-
-You: What models are available?
-Assistant: Microsoft Foundry Models Service offers several model families including gpt-4.1 
-(most capable), GPT-3.5-Turbo (faster and cost-effective), and Embeddings models 
-for vector search. Each model has different capabilities, pricing, and token limits.
-
-[Tokens used: 67 | Estimated cost: $0.0020]
-
-Total session: 156 tokens | $0.0047
-```
-
-## ਲਾਗਤ ਪ੍ਰਬੰਧਨ
-
-### ਟੋਕਨ ਮੁੱਲ (gpt-4.1)
-
-| ਮਾਡਲ | ਇਨਪੁੱਟ (ਹਰ 1K ਟੋਕਨ ਲਈ) | ਆਉਟਪੁੱਟ (ਹਰ 1K ਟੋਕਨ ਲਈ) |
-|-------|----------------------|------------------------|
-| gpt-4.1 | $0.03 | $0.06 |
-| GPT-3.5-Turbo | $0.0015 | $0.002 |
-
-### ਅੰਦਾਜ਼ਨਤੀ ਮਾਸਿਕ ਲਾਗਤ
-
-ਵਰਤੋਂ ਦੇ ਨਮੂਨੇ ਆਧਾਰਿਤ:
-
-| ਵਰਤੋਂ ਦਾ ਪੱਧਰ | ਸੁਨੇਹੇ/ਦਿਨ | ਟੋਕਨ/ਦਿਨ | ਮਾਸਿਕ ਲਾਗਤ |
-|-------------|--------------|------------|--------------|
-| **ਹਲਕਾ** | 20 messages | 3,000 tokens | $3-5 |
-| **ਮਧਯਮ** | 100 messages | 15,000 tokens | $15-25 |
-| **ਭਾਰੀ** | 500 messages | 75,000 tokens | $75-125 |
-
-**ਬੇਸ ਇੰਫਰਾਸਟਰਕਚਰ ਲਾਗਤ:** $1-2/month (Key Vault + minimal compute)
-
-### ਲਾਗਤ ਘਟਾਉਣ ਦੇ ਸੁਝਾਅ
-
-```bash
-# 1. ਸਧਾਰਨ ਕੰਮਾਂ ਲਈ GPT-3.5-Turbo ਦੀ ਵਰਤੋਂ ਕਰੋ (20 ਗੁਣਾ ਸਸਤਾ)
-export AZURE_OPENAI_MODEL=gpt-35-turbo
-
-# 2. ਛੋਟੇ ਜਵਾਬਾਂ ਲਈ ਅਧਿਕਤਮ ਟੋਕਨ ਘਟਾਓ
-export AZURE_OPENAI_MAX_TOKENS=400
-
-# 3. ਟੋਕਨ ਦੀ ਵਰਤੋਂ ਦੀ ਨਿਗਰਾਨੀ ਕਰੋ
-python chat.py --show-tokens
-
-# 4. ਬਜਟ ਚੇਤਾਵਨੀਆਂ ਸੈੱਟ ਕਰੋ
-az consumption budget create \
-  --budget-name "openai-budget" \
-  --amount 50 \
-  --time-grain Monthly
-```
-
-## ਨਿਗਰਾਨੀ
-
-### ਟੋਕਨ ਵਰਤੋਂ ਵੇਖੋ
-
-```bash
-# Azure ਪੋਰਟਲ ਵਿੱਚ:
-# OpenAI ਰਿਸੋਰਸ → ਮੀਟਰਿਕਸ → "ਟੋਕਨ ਲੈਣ-ਦੇਣ" ਚੁਣੋ
-
-# ਜਾਂ Azure CLI ਰਾਹੀਂ:
-az monitor metrics list \
-  --resource $(azd env get-value AZURE_OPENAI_RESOURCE_ID) \
-  --metric "TokenTransaction" \
-  --start-time $(date -u -d '1 hour ago' '+%Y-%m-%dT%H:%M:%S') \
-  --interval PT1M
-```
-
-### API ਲੌਗ ਵੇਖੋ
-
-```bash
-# ਡਾਇਗਨੋਸਟਿਕ ਲਾਗਾਂ ਨੂੰ ਸਟ੍ਰੀਮ ਕਰੋ
-az monitor diagnostic-settings create \
-  --resource $(azd env get-value AZURE_OPENAI_RESOURCE_ID) \
-  --name openai-logs \
-  --logs '[{"category": "Audit", "enabled": true}]' \
-  --workspace $(azd env get-value LOG_ANALYTICS_WORKSPACE_ID)
-
-# ਲਾਗਾਂ ਦੀ ਪੁੱਛਗਿੱਛ
-az monitor log-analytics query \
-  --workspace $(azd env get-value LOG_ANALYTICS_WORKSPACE_ID) \
-  --analytics-query "AzureDiagnostics | where Category == 'Audit' | top 10 by TimeGenerated"
-```
-
-## ਸਮੱਸਿਆ ਨਿਵਾਰਣ
-
-### ਸਮੱਸਿਆ: "Access Denied" Error
-
-**ਲੱਛਣ:** API ਨੂੰ ਕਾਲ ਕਰਦੇ ਸਮੇਂ 403 Forbidden
-
-**ਹੱਲ:**
-```bash
-# 1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ OpenAI ਦੀ ਪਹੁੰਚ ਮਨਜ਼ੂਰ ਹੈ
-az cognitiveservices account show \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP)
-
-# 2. ਜਾਂਚੋ ਕਿ API ਕੁੰਜੀ ਸਹੀ ਹੈ
-azd env get-value AZURE_OPENAI_API_KEY
-
-# 3. ਐਂਡਪੌਇੰਟ URL ਦੇ ਫਾਰਮੈਟ ਦੀ ਜਾਂਚ ਕਰੋ
-azd env get-value AZURE_OPENAI_ENDPOINT
-# ਇਹ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ: https://[name].openai.azure.com/
-```
-
-### ਸਮੱਸਿਆ: "Rate Limit Exceeded"
-
-**ਲੱਛਣ:** 429 Too Many Requests
-
-**ਹੱਲ:**
-```bash
-# 1. ਮੌਜੂਦਾ ਕੋਟਾ ਜਾਂਚੋ
-az cognitiveservices account deployment show \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --deployment-name gpt-4.1
-
-# 2. ਕੋਟਾ ਵਧਾਉਣ ਦੀ ਬੇਨਤੀ ਕਰੋ (ਜੇ ਲੋੜ ਹੋਵੇ)
-# ਜਾਓ Azure ਪੋਰਟਲ → OpenAI ਰਿਸੋਰਸ → ਕੋਟੇ → ਵਾਧੇ ਦੀ ਬੇਨਤੀ
-
-# 3. ਰੀਟ੍ਰਾਈ ਲੌਜਿਕ ਲਾਗੂ ਕਰੋ (ਪਹਿਲਾਂ ਹੀ chat.py ਵਿੱਚ ਹੈ)
-# ਐਪਲੀਕੇਸ਼ਨ ਆਟੋਮੈਟਿਕ ਤੌਰ ਤੇ ਇਕਸਪੋਨੈਂਸ਼ੀਅਲ ਬੈਕਆਫ ਨਾਲ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਦੀ ਹੈ
-```
-
-### ਸਮੱਸਿਆ: "Model Not Found"
-
-**ਲੱਛਣ:** ਡਿਪਲੋਇਮੈਂਟ ਲਈ 404 error
-
-**ਹੱਲ:**
-```bash
-# 1. ਉਪਲਬਧ ਡਿਪਲੌਇਮੈਂਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ
-az cognitiveservices account deployment list \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP)
-
-# 2. ਵਾਤਾਵਰਣ ਵਿੱਚ ਮਾਡਲ ਦਾ ਨਾਮ ਜਾਂਚੋ
-echo $AZURE_OPENAI_MODEL
-
-# 3. ਡਿਪਲੌਇਮੈਂਟ ਦਾ ਸਹੀ ਨਾਮ ਅਪਡੇਟ ਕਰੋ
-export AZURE_OPENAI_MODEL=gpt-4.1  # ਜਾਂ gpt-35-turbo
-```
-
-### ਸਮੱਸਿਆ: High Latency
-
-**ਲੱਛਣ:** ਧੀਮੇ ਜਵਾਬ ਸਮੇਂ (>5 seconds)
-
-**ਹੱਲ:**
-```bash
-# 1. ਖੇਤਰੀ ਲੈਟੈਂਸੀ ਚੈੱਕ ਕਰੋ
-# ਉਪਭੋਗਤਿਆਂ ਦੇ ਸਭ ਤੋਂ ਨੇੜਲੇ ਖੇਤਰ ਵਿੱਚ ਤੈਨਾਤ ਕਰੋ
-
-# 2. ਤੇਜ਼ ਜਵਾਬਾਂ ਲਈ max_tokens ਘਟਾਓ
-export AZURE_OPENAI_MAX_TOKENS=400
-
-# 3. ਬਿਹਤਰ ਉਪਭੋਗਤਾ ਅਨੁਭਵ ਲਈ ਸਟ੍ਰੀਮਿੰਗ ਵਰਤੋ
-python chat.py --stream
-```
-
-## ਸੁਰੱਖਿਆ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਅਭਿਆਸ
-
-### 1. API ਕੁੰਜੀਆਂ ਦੀ ਰੱਖਿਆ ਕਰੋ
-
-```bash
-# ਕਦੇ ਵੀ ਕੁੰਜੀਆਂ ਸੋਰਸ ਕੰਟਰੋਲ ਵਿੱਚ ਕਮੀਟ ਨਾ ਕਰੋ
-# Key Vault ਦੀ ਵਰਤੋਂ ਕਰੋ (ਪਹਿਲਾਂ ਹੀ ਸੰਰਚਿਤ ਹੈ)
-
-# ਕੁੰਜੀਆਂ ਨੂੰ ਨਿਯਮਤ ਤੌਰ ਤੇ ਬਦਲਦੇ ਰਹੋ
-az cognitiveservices account keys regenerate \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --key-name key1
-```
-
-### 2. ਸਮੱਗਰੀ ਫਿਲਟਰਨਗ ਲਾਗੂ ਕਰੋ
-
-```python
-# Microsoft Foundry ਮਾਡਲਾਂ ਵਿੱਚ ਬਿਲਟ-ਇਨ ਸਮੱਗਰੀ ਫਿਲਟਰਿੰਗ ਸ਼ਾਮਲ ਹੈ
-# Azure ਪੋਰਟਲ ਵਿੱਚ ਸੰਰਚਨਾ ਕਰੋ:
-# OpenAI ਰਿਸੋਰਸ → ਸਮੱਗਰੀ ਫਿਲਟਰ → ਕਸਟਮ ਫਿਲਟਰ ਬਣਾਓ
-
-# ਸ਼੍ਰੇਣੀਆਂ: ਨਫ਼ਰਤ, ਯੌਨਕ, ਹਿੰਸਾ, ਆਤਮ-ਹਾਨੀ
-# ਪੱਧਰ: ਘੱਟ, ਦਰਮਿਆਨਾ, ਉੱਚ ਫਿਲਟਰੇਸ਼ਨ
-```
-
-### 3. ਮੈਨੇਜ ਕੀਤੀ ਪਛਾਣ ਵਰਤੋਂ (ਪ੍ਰੋਡਕਸ਼ਨ)
-
-```bash
-# ਉਤਪਾਦਨ ਦੇ ਤੈਨਾਤੀਆਂ ਲਈ, ਮੈਨੇਜਡ ਆਈਡੈਂਟੀਟੀ ਦੀ ਵਰਤੋਂ ਕਰੋ
-# API ਕੁੰਜੀਆਂ ਦੀ ਥਾਂ (ਇਸ ਲਈ ਐਜ਼ੂਅਰ 'ਤੇ ਐਪ ਹੋਸਟ ਕਰਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ)
-
-# infra/openai.bicep ਨੂੰ ਅਪਡੇਟ ਕਰੋ ਤਾਂ ਕਿ ਇਹ ਸ਼ਾਮਿਲ ਹੋਵੇ:
-# identity: { type: 'SystemAssigned' }
-```
-
-## ਵਿਕਾਸ
-
-### ਲੋਕਲ ਵਿੱਖੇ ਚਲਾਓ
-
-```bash
-# ਨਿਰਭਰਤਾਵਾਂ ਸਥਾਪਿਤ ਕਰੋ
-pip install -r src/requirements.txt
-
-# ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲ ਸੈੱਟ ਕਰੋ
-export AZURE_OPENAI_ENDPOINT="https://[name].openai.azure.com/"
-export AZURE_OPENAI_API_KEY="your-api-key"
-export AZURE_OPENAI_MODEL="gpt-4.1"
-
-# ਐਪਲੀਕੇਸ਼ਨ ਚਲਾਓ
+export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
+export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
+KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
+export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
+  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-### ਟੈਸਟ ਚਲਾਓ
+PowerShell ਵਿੱਚ, ਇਸ ਨਾਲ ਐਕਟੀਵੇਟ ਕਰੋ `.\.venv\Scripts\Activate.ps1` ਅਤੇ ਵਾਤਾਵਰਣ
+ਵੇਰੀਏਬਲ ਇਸ ਨਾਲ ਸੈੱਟ ਕਰੋ `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
+(ਅਤੇ ਮਾਡਲ ਲਈ ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ)। API ਕੁੰਜੀ ਇਸਦੀ ਵਰਤੋਂ ਕਰਕੇ ਪ੍ਰਾਪਤ ਕਰੋ
+`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
+ਪਹਿਲਾਂ `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` ਸੈੱਟ ਕਰੋ।
 
-```bash
-# ਟੈਸਟ ਲਈ ਨਿਰਭਰਤਾਵਾਂ ਇੰਸਟਾਲ ਕਰੋ
-pip install pytest pytest-cov
+API ਕੁੰਜੀ ਨੂੰ ਨਾ ਛਾਪੋ, ਨਾ ਕਮਿਟ ਕਰੋ ਅਤੇ ਨਾ ਹੀ ਸਮੱਸਿਆ ਰਿਪੋਰਟਾਂ ਵਿੱਚ ਪੇਸਟ ਕਰੋ। CLI ਪ੍ਰੋਸੈਸ
+ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਪੜ੍ਹਦਾ ਹੈ; ਇਹ **ਨਹੀਂ** Key Vault ਸੀਕ੍ਰੇਟ ਪ੍ਰਾਪਤ ਕਰਦਾ ਜਾਂ `.env` ਫਾਈਲਾਂ ਲੋਡ ਕਰਦਾ।
+`config.py` ਸ਼ੁਰੂਆਤ ਵੇਲੇ ਐਂਡਪੌਇੰਟ, ਟੋਕਨ ਸੀਮਾ ਅਤੇ ਤਾਪਮਾਨ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ।
 
-# ਟੈਸਟ ਚਲਾਓ
-pytest tests/ -v
+ਉਮੀਦ ਕੀਤੀ ਆਉਟਪੁੱਟ (ਸਮੱਗਰੀ ਅਤੇ ਵਰਤੋਂ ਵੱਖ-ਵੱਖ ਹੋ ਸਕਦੇ ਹਨ):
 
-# ਕਵਰੇਜ ਦੇ ਨਾਲ
-pytest tests/ --cov=src --cov-report=html
+```text
+Azure OpenAI Chat Application
+Model: gpt-4.1
+...
+You: Say hello in one sentence.
+Assistant: Hello! How can I help you today?
+[Tokens: ... | Cost: $...]
 ```
 
-### ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਅਪਡੇਟ ਕਰੋ
+ਕਮਾਂਡਾਂ: `stats` ਕੁੱਲ ਦਿਖਾਉਂਦੀ ਹੈ, `clear` ਗੱਲਬਾਤ ਦਾ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰਦੀ ਹੈ, ਅਤੇ
+`quit`/`exit` ਸੈਸ਼ਨ ਖਤਮ ਕਰਦੀ ਹੈ। ਇੱਥੇ ਕੋਈ `--stream`, `--show-tokens`, `tokens`,
+ਜਾਂ `cost` ਕਮਾਂਡਾਂ ਨਹੀਂ ਹਨ।
+
+## ਤੈਨਾਤੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
+
+ਉੱਪਰ ਦਿੱਤੇ ਸ਼ੈੱਲ ਵੇਰੀਏਬਲ ਲੋਡ ਕਰਨ ਤੋਂ ਬਾਅਦ:
 
 ```bash
-# ਵੱਖਰਾ ਮਾਡਲ ਵਰਜ਼ਨ ਤੈਨਾਤ ਕਰੋ
-az cognitiveservices account deployment create \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --deployment-name gpt-35-turbo \
-  --model-name gpt-35-turbo \
-  --model-version "0613" \
-  --model-format OpenAI \
-  --sku-capacity 20 \
-  --sku-name "Standard"
+curl --fail-with-body \
+  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
+  -H "Content-Type: application/json" \
+  -H "api-key: $AZURE_OPENAI_API_KEY" \
+  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
+
+az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
 ```
 
-## ਸਾਫ਼-ਸੁਥਰਾ ਕਰੋ
+ਸਫਲਤਾ: API HTTP 200 ਵਾਪਸ ਕਰਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ `choices[0].message.content` ਅਤੇ `usage`;
+ਵਾਲਟ ਵਿੱਚ `openai-api-key` ਅਤੇ `openai-endpoint`ਦਿਖਦੇ ਹਨ। ARM ਤੈਨਾਤੀ ਦਾ ਸਫਲ ਹੋਣਾ
+ਇਕੱਲਾ ਇਨਫਰੈਂਸ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ।
+
+## ਫਾਈਲਾਂ ਅਤੇ ਸੰਰਚਨਾ
+
+```text
+azure.yaml                         # Infrastructure-only AZD project
+infra/main.bicep                   # Subscription deployment
+infra/main.parameters.json         # Environment, location, principal ID
+infra/resources/openai.bicep       # Account + model
+infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
+infra/resources/secrets.bicep      # Writes secrets, no key output
+src/chat.py                        # Interactive CLI
+src/config.py                      # Environment validation
+src/requirements.txt               # Python packages
+```
+
+ਪ੍ਰਬੰਧ ਕੀਤੇ ਮਾਡਲ ਦਾ/ਵਰਜਨ/ਜਾਂ ਸਮਰੱਥਾ ਬਦਲਣ ਲਈ, ਡਿਫਾਲਟਾਂ ਨੂੰ ਇਸ ਵਿੱਚ ਸੋਧੋ
+`infra/main.bicep` ਅਤੇ ਚਲਾਓ `azd provision`। ਸੈੱਟ ਕਰਨ ਨਾਲ `AZURE_OPENAI_MODEL` ਤੁਹਾਡੇ
+ਸ਼ੈੱਲ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ **ਮੌਜੂਦਾ ਤੈਨਾਤੀ ਨਾਮ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ**; ਇਹ ਕੋਈ ਹੋਰ ਮਾਡਲ ਤੈਨਾਤ ਨਹੀਂ ਕਰਦਾ।
+
+| ਰਨਟਾਈਮ ਵੇਰੀਏਬਲ | ਡਿਫਾਲਟ / ਸਰੋਤ |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | ਲਾਜ਼ਮੀ; azd ਦਾ ਗੈਰ-ਸੀਕ੍ਰੇਟ ਆਉਟਪੁੱਟ |
+| `AZURE_OPENAI_API_KEY` | ਲਾਜ਼ਮੀ; Key Vault ਤੋਂ ਪ੍ਰਾਪਤ ਕਰੋ |
+| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure ਤੈਨਾਤੀ ਨਾਮ |
+| `AZURE_OPENAI_MAX_TOKENS` | 800 (ਪ੍ਰਮਾਣਿਕਤਾ ਦੀ ਹੱਦ 1–4096) |
+| `AZURE_OPENAI_TEMPERATURE` | 0.7 (ਹੱਦ 0–2) |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; ਕੈਸ਼ ਨਾ ਕੀਤੇ ਇਨਪੁੱਟ ਦੀ ਦਰ ਦਾ ਉਦਾਹਰਣ |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; ਆਉਟਪੁੱਟ ਦਰ ਦਾ ਉਦਾਹਰਣ |
+
+## ਲਾਗਤਾਂ ਅਤੇ ਸੁਰੱਖਿਆ ਦੀਆਂ ਸੀਮਾਵਾਂ
+
+ਲਾਗਤ ਦਾ ਡਿਸਪਲੇ ਇੱਕ **ਅੰਦਾਜ਼ਾ**, ਹੈ, Azure ਬਿਲਿੰਗ ਨਹੀਂ। ਇਹ API ਟੋਕਨ
+ਵਰਤੋਂ ਨੂੰ ਸੰਰਚਿਤ ਦਰਾਂ ਨਾਲ ਗੁਣਾ ਕਰਦਾ ਹੈ ਅਤੇ ਕੈਸ਼ ਕੀਤੇ ਇਨਪੁੱਟ ਦੀਆਂ ਛੋਟਾਂ ਨੂੰ ਸ਼ਾਮਲ ਨਹੀਂ ਕਰਦਾ,
+ਖੇਤਰੀ/SKU ਦੇ ਫ਼ਰਕ, ਟੈਕਸ, ਕੀਮਤਾਂ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਜਾਂ ਅਸਫਲ/ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ਾਂ ਨੂੰ ਵੀ ਨਹੀਂ।
+ਵੱਖਰਾ ਮੁੱਲ ਸੈੱਟ ਕਰੋ **ਦੋਵੇਂ ਦਰਾਂ** ਕੋਈ ਹੋਰ ਮਾਡਲ ਜਾਂ SKU ਵਰਤਦਿਆਂ ਅਤੇ ਮੌਜੂਦਾ ਕੀਮਤਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
+[Azure OpenAI ਦੀਆਂ ਕੀਮਤਾਂ](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+ਉਦਾਹਰਣ ਵਜੋਂ, ਹਰ ਇੱਕ ਵਿੱਚ 500 ਕੈਸ਼ ਨਾ ਕੀਤੇ ਇਨਪੁੱਟ ਅਤੇ 200 ਆਉਟਪੁੱਟ ਟੋਕਨਾਂ ਵਾਲੀਆਂ 100 ਬੇਨਤੀਆਂ ਦੀ ਲਾਗਤ
+ਡਿਫਾਲਟ ਦਰਾਂ ਉੱਤੇ `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
+Key Vault ਕਾਰਵਾਈਆਂ ਅਤੇ/ਸਟੋਰੇਜ ਦੇ ਵੱਖਰੇ ਖਰਚੇ ਹਨ। ਕੋਈ ਨਿਸ਼ਚਿਤ $50/ਮਹੀਨਾਵਾਰ
+ਖਰਚਾ ਨਹੀਂ ਹੈ; ਇਸ ਸਥਾਨਕ CLI ਅਤੇ ਟੈਂਪਲੇਟ ਵਿੱਚ ਹੋਸਟ ਕੀਤੀ ਕੰਪਿਊਟ ਸਮਰੱਥਾ ਵੀ ਨਹੀਂ ਹੈ।
+
+ਵਾਲਟ ਤੈਨਾਤੀ ਕਰਨ ਵਾਲੇ ਪ੍ਰਿੰਸੀਪਲ ਲਈ ਐਕਸੈੱਸ ਪਾਲਿਸੀ ਵਰਤਦਾ ਹੈ; ਇਹ RBAC ਜਾਂ
+ਮੈਨੇਜਡ-ਆਈਡੈਂਟਿਟੀ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਉਦਾਹਰਣ ਨਹੀਂ ਹੈ। ਸਿਖਲਾਈ ਲਈ ਪਬਲਿਕ ਐਂਡਪੌਇੰਟ ਅਤੇ API-ਕੁੰਜੀ ਪ੍ਰਮਾਣੀਕਰਨ
+ਵਰਤੇ ਜਾਂਦੇ ਹਨ। ਇਜਾਜ਼ਤਾਂ ਸੀਮਤ ਕਰੋ ਅਤੇ ਢੁਕਵੇਂ ਪਛਾਣ ਤੇ/ਨੈੱਟਵਰਕ
+ਨਿਯੰਤਰਣ ਸ਼ਾਮਲ ਕਰੋ, ਇਸਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਢਾਲਣ ਤੋਂ ਪਹਿਲਾਂ।
+
+## ਵਿਹਾਰਕ ਅਭਿਆਸ
+
+### 1. ਸੰਦਰਭ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਇਸਨੂੰ ਰੀਸੈੱਟ ਕਰੋ
+
+**ਸ਼ੁਰੂ ਕਰੋ:** ਚੱਲ ਰਿਹਾ CLI। **ਟੀਚਾ:** ਇਤਿਹਾਸ ਦੇਖਣਾ।
+ਕਹੋ “ਸ਼ਬਦ ਸੀਡਰ ਯਾਦ ਰੱਖੋ,” ਫਿਰ ਪੁੱਛੋ “ਮੈਂ ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਸ਼ਬਦ ਯਾਦ ਰੱਖਣ ਲਈ ਕਿਹਾ ਸੀ?”
+ਚਲਾਓ `stats`; ਦੋ ਸਫਲ ਵਾਰੀ-ਵਟਾਂਦਰਿਆਂ ਵਿੱਚ ਦੋ ਸੁਨੇਹਿਆਂ ਦਾ ਆਦਾਨ-ਪ੍ਰਦਾਨ ਗਿਣਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।
+ਚਲਾਓ `clear` ਅਤੇ `stats`; ਆਦਾਨ-ਪ੍ਰਦਾਨ ਕੀਤੇ ਸੁਨੇਹਿਆਂ ਦੀ ਗਿਣਤੀ ਸਿਫ਼ਰ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ (ਟੋਕਨ ਦੇ ਕੁੱਲ ਅੰਕ ਬਾਕੀ ਰਹਿੰਦੇ ਹਨ).
+ਮਾਡਲ ਦੇ ਸਹੀ ਸ਼ਬਦ ਨਿਸ਼ਚਿਤ ਨਹੀਂ ਹੁੰਦੇ।
+
+### 2. ਜਵਾਬ ਦੀ ਸੀਮਾ ਬਦਲੋ
+
+**ਸ਼ੁਰੂ ਕਰੋ:** CLI ਤੋਂ ਬਾਹਰ ਨਿਕਲੋ, ਪਰ ਉਹੀ ਸ਼ੈੱਲ ਖੁੱਲ੍ਹਾ ਰੱਖੋ।
+ਚਲਾਓ `export AZURE_OPENAI_MAX_TOKENS=100`, ਮੁੜ ਚਲਾਓ `python src/chat.py`, ਅਤੇ ਪੁੱਛੋ
+azd ਬਾਰੇ ਇੱਕ ਛੋਟੀ ਵਿਆਖਿਆ। ਜਾਂਚੋ ਕਿ ਬੈਨਰ ਵਿੱਚ 100 ਦਿਖਦਾ ਹੈ।
+ਇਸ ਨਾਲ ਮੁੜ ਪਹਿਲਾਂ ਵਾਲੀ ਸਥਿਤੀ ਲਿਆਓ `unset AZURE_OPENAI_MAX_TOKENS`। ਜਵਾਬ ਦੀ ਛੋਟੀ ਸੀਮਾ
+ਪਹਿਲਾਂ ਭੇਜੇ ਗਏ ਇਤਿਹਾਸ ਦੇ ਟੋਕਨ ਘੱਟ ਨਹੀਂ ਕਰਦੀ।
+
+### ਆਮ ਸਮੱਸਿਆਵਾਂ
+
+- **ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਮੌਜੂਦ ਨਹੀਂ ਹਨ:** ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰਨ ਨਾਲ ਸ਼ੈੱਲ ਮੁੱਲ ਨਿਰਯਾਤ ਨਹੀਂ ਹੁੰਦੇ;
+  ਨਿਰਯਾਤ ਕਰਨ ਦੇ ਕਦਮ ਦੁਹਰਾਓ। ਨਵੇਂ ਟਰਮੀਨਲ ਵਿੱਚ ਇਹ ਕਦਮ ਮੁੜ ਕਰਨੇ ਪੈਣਗੇ।
+- **Key Vault ਪੜ੍ਹਨ ਵੇਲੇ 403:** Azure CLI ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ/ਲੌਗਇਨ ਅਤੇ ਪ੍ਰਿੰਸੀਪਲ ਦੀ
+  ਵਾਲਟ ਐਕਸੈੱਸ ਪਾਲਿਸੀ ਵਿੱਚ ਮੌਜੂਦਗੀ ਜਾਂਚੋ। ਪਾਲਿਸੀ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਹੋਣ ਵਿੱਚ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।
+- **ਇਨਫਰੈਂਸ ਵੇਲੇ 404:** ਤੈਨਾਤੀ ਨਾਮ, ਐਂਡਪੌਇੰਟ ਅਤੇ ਤੈਨਾਤੀ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ।
+- **ਇਨਫਰੈਂਸ ਵੇਲੇ 429:** ਰੇਟ ਸੀਮਾਵਾਂ ਰੀਸੈੱਟ ਹੋਣ ਤੱਕ ਉਡੀਕੋ; ਖੇਤਰੀ ਮਾਡਲ ਕੋਟਾ ਜਾਂਚੋ।
+  CLI ਅਸਫਲ ਵਾਰੀਆਂ ਨੂੰ ਇਤਿਹਾਸ ਵਿੱਚੋਂ ਹਟਾ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਨਾਲ ਉਹ ਦੁਹਰਾਈਆਂ ਨਾ ਜਾਣ।
+- **ਸੰਦਰਭ ਦੀ ਲੰਬਾਈ:** ਇਹ ਨਮੂਨਾ ਲੰਬੀਆਂ ਗੱਲਬਾਤਾਂ ਨੂੰ ਛੋਟਾ ਨਹੀਂ ਕਰਦਾ; ਵਰਤੋ `clear`.
+- **ਮਾਡਲ ਉਪਲਬਧ ਨਹੀਂ/ਰਿਟਾਇਰ ਹੋ ਚੁੱਕਾ:** ਮੌਜੂਦਾ ਮਾਡਲ ਉਪਲਬਧਤਾ ਵੇਖੋ ਅਤੇ ਅਪਡੇਟ ਕਰੋ
+  ਮਾਡਲ/ਵਰਜਨ/ਅਤੇ SKU ਨੂੰ ਇਕੱਠੇ; API ਵਰਜਨ ਅਤੇ ਮਾਡਲ ਵਰਜਨ ਵੱਖਰੀਆਂ ਸੈਟਿੰਗਾਂ ਹਨ।
+
+## ਸਫ਼ਾਈ ਅਤੇ ਅਗਲੇ ਕਦਮ
 
 ```bash
-# ਸਾਰੇ Azure ਰਿਸੋਰਸ ਮਿਟਾਓ
-azd down --force --purge
-
-# ਇਹ ਹਟਾਏਗਾ:
-# - OpenAI ਸੇਵਾ
-# - Key Vault (90 ਦਿਨਾਂ ਦੀ ਸੌਫਟ ਡਿਲੀਟ ਸਮੇਤ)
-# - ਰਿਸੋਰਸ ਗਰੁੱਪ
-# - ਸਾਰੇ ਡਿਪਲੋਇਮੈਂਟ ਅਤੇ ਕਨਫਿਗਰੇਸ਼ਨ
+azd down
+unset AZURE_OPENAI_API_KEY
 ```
 
-## ਅਗਲੇ ਕਦਮ
+Key Vault ਦੀ ਸਾਫਟ-ਡਿਲੀਟ ਧਾਰਨ ਮਿਆਦ ਸੱਤ ਦਿਨ ਹੈ; ਪਰਜ ਕਰਨ ਲਈ ਵੱਖਰੀਆਂ ਇਜਾਜ਼ਤਾਂ ਲੋੜੀਂਦੀਆਂ ਹਨ।
+ਕਮਿਟ ਕੀਤਾ ਹੋਇਆ ਟੈਸਟ ਸੂਟ ਨਹੀਂ ਹੈ; ਮੌਜੂਦ ਨਾ ਹੋਣ ਵਾਲੀ `pytest tests/` ਕਮਾਂਡ ਨਾ ਚਲਾਓ।
+ਕੋਡ ਨੂੰ ਵਧਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਮੌਕ API ਟੈਸਟ ਸ਼ਾਮਲ ਕਰੋ।
 
-### ਇਸ ਉਦਾਹਰਨ ਨੂੰ ਵਿਸਤਾਰ ਕਰੋ
-
-1. **ਵੈੱਬ ਇੰਟਰਫੇਸ ਸ਼ਾਮਿਲ ਕਰੋ** - React/Vue ਫਰੰਟਏਂਡ ਬਣਾਓ
-   ```bash
-   # azure.yaml ਵਿੱਚ ਫਰੰਟਏਂਡ ਸੇਵਾ ਜੋੜੋ
-   # Azure Static Web Apps 'ਤੇ ਡਿਪਲੋਏ ਕਰੋ
-   ```
-
-2. **RAG ਲਾਗੂ ਕਰੋ** - ਦਸਤਾਵੇਜ਼ ਖੋਜ ਲਈ Azure AI Search ਸ਼ਾਮਿਲ ਕਰੋ
-   ```python
-   # Azure AI Search ਨੂੰ ਇਕੀਕ੍ਰਿਤ ਕਰੋ
-   # ਦਸਤਾਵੇਜ਼ ਅਪਲੋਡ ਕਰੋ ਅਤੇ ਵੈਕਟਰ ਇੰਡੈਕਸ ਬਣਾਓ
-   ```
-
-3. **ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਸ਼ਾਮਿਲ ਕਰੋ** - ਟੂਲ ਦੀ ਵਰਤੋਂ ਯੋਗ ਬਣਾਓ
-   ```python
-   # chat.py ਵਿੱਚ ਫੰਕਸ਼ਨਾਂ ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਕਰੋ
-   # gpt-4.1 ਨੂੰ ਬਾਹਰੀ APIs ਨੂੰ ਕਾਲ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ
-   ```
-
-4. **ਮਲਟੀ-ਮਾਡਲ ਸਮਰਥਨ** - ਕਈ ਮਾਡਲ ਡਿਪਲੋਇ ਕਰੋ
-   ```bash
-   # gpt-35-turbo ਅਤੇ embeddings ਮਾਡਲ ਸ਼ਾਮِل ਕਰੋ
-   # ਮਾਡਲ ਰੂਟਿੰਗ ਲਾਜਿਕ ਨੂੰ ਲਾਗੂ ਕਰੋ
-   ```
-
-### ਸੰਬੰਧਤ ਉਦਾਹਰਣ
-
-- **[ਰਿਟੇਲ ਮਲਟੀ-ਏਜੈਂਟ](../retail-scenario.md)** - ਅਡਵਾਂਸਡ ਮੁਲਟੀ-ਏਜੈਂਟ ਆਰਕੀਟੈਕਚਰ
-- **[ਡੇਟਾਬੇਸ ਐਪ](../../../../examples/database-app)** - ਸਥਾਈ ਸਟੋਰੇਜ ਸ਼ਾਮਿਲ ਕਰੋ
-- **[ਕੰਟੇਨਰ ਐਪਸ](../../../../examples/container-app)** - ਕੰਟੇਨਰ ਬਣਾਏ ਸੇਵਾ ਵਜੋਂ ਡਿਪਲੋਇ ਕਰੋ
-
-### ਸਿੱਖਣ ਲਈ ਸਰੋਤ
-
-- 📚 [AZD ਬਿਗਿਨਰਜ਼ ਕੋਰਸ](../../README.md) - ਮੁੱਖ ਕੋਰਸ ਹੋਮ
-- 📚 [Microsoft Foundry Models Documentation](https://learn.microsoft.com/azure/ai-services/openai/) - ਆਧਿਕਾਰਕ ਦਸਤਾਵੇਜ਼
-- 📚 [OpenAI API Reference](https://platform.openai.com/docs/api-reference) - API ਵਿਵਰਣ
-- 📚 [Responsible AI](https://www.microsoft.com/ai/responsible-ai) - ਸਭ ਤੋਂ ਵਧੀਆ ਅਭਿਆਸ
-
-## ਵਾਧੂ ਸਰੋਤ
-
-### ਦਸਤਾਵੇਜ਼
-- **[Microsoft Foundry Models Service](https://learn.microsoft.com/azure/ai-services/openai/)** - ਪੂਰਾ ਗਾਈਡ
-- **[gpt-4.1 Models](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)** - ਮਾਡਲ ਸਮਰੱਥਾਵਾਂ
-- **[Content Filtering](https://learn.microsoft.com/azure/ai-services/openai/concepts/content-filter)** - ਸੁਰੱਖਿਆ ਫੀਚਰ
-- **[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)** - azd ਰੈਫਰੰਸ
-
-### ਟਿਊਟੋਰੀਅਲ
-- **[OpenAI Quickstart](https://learn.microsoft.com/azure/ai-services/openai/quickstart)** - ਪਹਿਲੀ ਡਿਪਲੋਇਮੈਂਟ
-- **[Chat Completions](https://learn.microsoft.com/azure/ai-services/openai/how-to/chatgpt)** - ਚੈਟ ਐਪ ਬਣਾਉਣਾ
-- **[Function Calling](https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling)** - ਉੱਨਤ ਫੀਚਰ
-
-### ਟੂਲ
-- **[Microsoft Foundry Models Studio](https://oai.azure.com/)** - ਵੈੱਬ-ਅਧਾਰਤ ਪਲੇਗਰਾਉਂਡ
-- **[Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)** - ਵਧੀਆ ਪ੍ਰਾਂਪਟ ਲਿਖਣ ਲਈ
-- **[Token Calculator](https://platform.openai.com/tokenizer)** - ਟੋਕਨ ਵਰਤੋਂ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਓ
-
-### ਕਮਿਊਨਟੀ
-- **[Azure AI Discord](https://discord.gg/azure)** - ਕਮਿਊਨਟੀ ਤੋਂ ਮਦਦ ਲਵੋ
-- **[GitHub Discussions](https://github.com/Azure-Samples/openai/discussions)** - Q&A ਫੋਰਮ
-- **[Azure Blog](https://azure.microsoft.com/blog/tag/azure-openai-service/)** - ਤਾਜ਼ਾ ਅੱਪਡੇਟਸ
-
----
-
-**🎉 ਸਫਲਤਾ!** ਤੁਸੀਂ Microsoft Foundry Models ਡਿਪਲੋਇ ਕੀਤਾ ਅਤੇ ਇਕ ਕੰਮ ਕਰ ਰਹੀ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਈ ਹੈ। gpt-4.1 ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਨੂੰ ਖੋਜਣਾ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਵੱਖ-ਵੱਖ ਪ੍ਰਾਂਪਟਾਂ ਅਤੇ ਵਰਤੋਂ ਕੇਸਾਂ ਨਾਲ ਪ੍ਰਯੋਗ ਕਰੋ।
-
-**ਸਵਾਲ ਹਨ?** [ਇੱਕ ਇਸ਼ੂ ਖੋਲੋ](https://github.com/microsoft/AZD-for-beginners/issues) ਜਾਂ [FAQ](../../resources/faq.md) ਨੂੰ ਚੈੱਕ ਕਰੋ
-
-**ਲਾਗਤ ਚੇਤਾਵਨੀ:** ਟੈਸਟਿੰਗ ਖ਼ਤਮ ਹੋਣ 'ਤੇ ongoing ਚਾਰਜਜ਼ ਤੋਂ ਬਚਣ ਲਈ `azd down` ਚਲਾਉਣਾ ਯਾਦ ਰੱਖੋ (~$50-100/month for active usage).
+[ਕੰਟੇਨਰ ਦੀਆਂ ਉਦਾਹਰਣਾਂ](../../../../examples/container-app) · [ਰਿਟੇਲ ਆਰਕੀਟੈਕਚਰ ਬਲੂਪ੍ਰਿੰਟ](../retail-scenario.md) ·
+[ਕੋਰਸ ਦਾ ਮੁੱਖ ਪੰਨਾ](../../README.md) · [ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

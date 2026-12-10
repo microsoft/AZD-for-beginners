@@ -1,108 +1,109 @@
-# Guia de Configuração
+# Guia de configuração
 
-**Navegação do Capítulo:**
-- **📚 Início do Curso**: [AZD For Beginners](../../README.md)
-- **📖 Capítulo Atual**: Capítulo 3 - Configuração e Autenticação
-- **⬅️ Anterior**: [Your First Project](first-project.md)
-- **➡️ Próximo**: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md)
-- **🚀 Próximo Capítulo**: [Chapter 4: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
+**Navegação do capítulo:**
+- **📚 Página inicial do curso**: [AZD para iniciantes](../../README.md)
+- **📖 Capítulo atual**: Capítulo 3 - Configuração e autenticação
+- **⬅Anterior**: [Seu primeiro projeto](../chapter-01-foundation/first-project.md)
+- **➡Próximo**: [Guia de implantação](../chapter-04-infrastructure/deployment-guide.md)
+- **🚀 Próximo capítulo**: [Capítulo 4: Infraestrutura como código](../chapter-04-infrastructure/deployment-guide.md)
 
 ## Introdução
 
-Este guia abrangente cobre todos os aspectos de configuração do Azure Developer CLI para fluxos de trabalho ideais de desenvolvimento e implantação. Você aprenderá sobre a hierarquia de configuração, gerenciamento de ambientes, métodos de autenticação e padrões avançados de configuração que permitem implantações Azure eficientes e seguras.
+> Revisado com base em `azd 1.37.2` (novembro de 2026). Os comandos Bash pressupõem um projeto azd inicializado. Salvo quando descritos explicitamente como arquivos completos, os trechos de YAML/Bicep devem ser mesclados aos arquivos correspondentes do projeto, não são projetos independentes executáveis.
 
-## Objetivos de Aprendizagem
+Este guia abrangente aborda todos os aspectos da configuração do Azure Developer CLI para otimizar os fluxos de trabalho de desenvolvimento e implantação. Você aprenderá sobre a hierarquia de configuração, o gerenciamento de ambientes, os métodos de autenticação e os padrões avançados de configuração que permitem implantações eficientes e seguras no Azure.
+
+## Objetivos de aprendizagem
 
 Ao final desta lição, você irá:
 - Dominar a hierarquia de configuração do azd e entender como as configurações são priorizadas
-- Configurar efetivamente configurações globais e específicas do projeto
-- Gerenciar múltiplos ambientes com configurações diferentes
+- Definir configurações globais e específicas de projeto de maneira eficaz
+- Gerenciar vários ambientes com configurações diferentes
 - Implementar padrões seguros de autenticação e autorização
 - Entender padrões avançados de configuração para cenários complexos
 
-## Resultados de Aprendizagem
+## Resultados de aprendizagem
 
-Após completar esta lição, você será capaz de:
-- Configurar o azd para fluxos de trabalho de desenvolvimento ideais
-- Configurar e gerenciar múltiplos ambientes de implantação
-- Implementar práticas seguras de gestão de configuração
+Após concluir esta lição, você será capaz de:
+- Configurar o azd para otimizar os fluxos de trabalho de desenvolvimento
+- Configurar e gerenciar vários ambientes de implantação
+- Implementar práticas seguras de gerenciamento de configuração
 - Solucionar problemas relacionados à configuração
 - Personalizar o comportamento do azd para requisitos organizacionais específicos
 
-Este guia abrangente cobre todos os aspectos de configuração do Azure Developer CLI para fluxos de trabalho ideais de desenvolvimento e implantação.
+Este guia abrangente aborda todos os aspectos da configuração do Azure Developer CLI para otimizar os fluxos de trabalho de desenvolvimento e implantação.
 
-## Entendendo Agentes de IA em um Projeto azd
+## Entendendo agentes de IA em um projeto azd
 
-Se você é novo em agentes de IA, aqui está uma maneira simples de pensar sobre eles dentro do mundo azd.
+Se você está começando a usar agentes de IA, veja uma maneira simples de entendê-los no contexto do azd.
 
 ### O que é um agente?
 
-Um agente é um pedaço de software que pode receber uma solicitação, raciocinar sobre ela e tomar ações—frequentemente chamando um modelo de IA, consultando dados ou invocando outros serviços. Em um projeto azd, um agente é apenas mais um **serviço** ao lado do seu frontend web ou backend de API.
+Um agente é um software que pode receber uma solicitação, raciocinar sobre ela e executar ações, muitas vezes chamando um modelo de IA, consultando dados ou invocando outros serviços. Em um projeto azd, um agente é apenas mais um **serviço** ao lado do frontend web ou do backend de API.
 
-### Como os agentes se encaixam na estrutura do projeto azd
+### Como os agentes se encaixam na estrutura de um projeto azd
 
-Um projeto azd é composto por três camadas: **infraestrutura**, **código** e **configuração**. Agentes se conectam a essas camadas da mesma forma que qualquer outro serviço:
+Um projeto azd é composto por três camadas: **infraestrutura**, **código**, e **configuração**. Os agentes se integram a essas camadas da mesma forma que qualquer outro serviço:
 
-| Layer | What It Does for a Traditional App | What It Does for an Agent |
+| Camada | O que faz para um aplicativo tradicional | O que faz para um agente |
 |-------|-------------------------------------|---------------------------|
-| **Infrastructure** (`infra/`) | Provisiona um aplicativo web e banco de dados | Provisiona um endpoint de modelo Microsoft Foundry Models, índice de busca ou host de agente |
-| **Code** (`src/`) | Contém o código-fonte do frontend e da API | Contém a lógica do agente e definições de prompt |
-| **Configuration** (`azure.yaml`) | Lista seus serviços e seus alvos de hospedagem | Lista seu agente como um serviço, apontando para seu código e host |
+| **Infraestrutura** (`infra/`) | Provisiona um aplicativo web e um banco de dados | Provisiona um endpoint de modelo de IA, um índice de pesquisa ou um host para o agente |
+| **Código** (`src/`) | Contém o código-fonte do frontend e da API | Contém a lógica do agente e as definições de prompts |
+| **Configuração** (`azure.yaml`) | Lista os serviços e seus destinos de hospedagem | Lista o agente como um serviço, apontando para seu código e host |
 
-### O papel do `azure.yaml`
+### O papel de `azure.yaml`
 
-Você não precisa memorizar a sintaxe agora. Conceitualmente, `azure.yaml` é o arquivo onde você diz ao azd: *"Aqui estão os serviços que compõem minha aplicação, e aqui está onde encontrar o código deles."*
+Você não precisa memorizar a sintaxe agora. Conceitualmente, `azure.yaml` é o arquivo em que você informa ao azd: *"Estes são os serviços que compõem meu aplicativo e aqui é onde encontrar o código deles."*
 
-Quando seu projeto inclui um agente de IA, `azure.yaml` simplesmente lista esse agente como um dos serviços. O azd então sabe provisionar a infraestrutura certa (como um endpoint Microsoft Foundry Models ou um Container App para hospedar o agente) e implantar seu código do agente—assim como faria para um app web ou API.
+Quando seu projeto inclui um agente de IA, `azure.yaml` simplesmente lista esse agente como um dos serviços. O azd então sabe que deve provisionar a infraestrutura adequada (como um endpoint do Microsoft Foundry Models ou um Container App para hospedar o agente) e implantar o código do agente, assim como faria para um aplicativo web ou uma API.
 
-Isso significa que não há nada fundamentalmente novo para aprender. Se você entende como o azd gerencia um serviço web, você já entende como ele gerencia um agente.
+Isso significa que não há nada fundamentalmente novo a aprender. Se você entende como o azd gerencia um serviço web, já entende como ele gerencia um agente.
 
-## Hierarquia de Configuração
+## Hierarquia de configuração
 
-o azd usa um sistema hierárquico de configuração:
-1. **Flags de linha de comando** (maior prioridade)
-2. **Variáveis de ambiente**
-3. **Configuração local do projeto** (`.azd/config.json`)
-4. **Configuração global do usuário** (`~/.azd/config.json`)
-5. **Valores padrão** (menor prioridade)
+O azd possui áreas de configuração distintas, não uma única camada universal de sobreposição:
+- **Preferências globais do usuário**: `~/.azd/config.json`, gerenciadas por `azd config`.
+- **Definição do projeto**: `azure.yaml` especifica serviços, infraestrutura e hooks.
+- **Seleção do ambiente local**: `.azure/config.json`.
+- **Valores por ambiente**: `.azure/<name>/.env`, gerenciados por `azd env`; configurações adicionais ficam no `config.json`.
+- **Flags e variáveis de processo**: substituem apenas as configurações compatíveis com um determinado comando/provedor.
 
-## Configuração Global
+Um valor arbitrário de `azd env set` não se torna automaticamente um parâmetro de infraestrutura ou uma configuração do aplicativo implantado. Faça referência explícita a ele no arquivo de parâmetros, em uma configuração de serviço compatível ou em um hook.
 
-### Definindo Padrões Globais
+## Configuração global
+
+### Definindo padrões globais
 ```bash
-# Definir assinatura padrão
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# Definir local padrão
+# Set default location
 azd config set defaults.location "eastus2"
 
-# Definir convenção de nomenclatura padrão para grupos de recursos
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# Exibir toda a configuração global
+# View all global configuration
 azd config show
 
-# Remover uma configuração
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### Configurações Globais Comuns
+### Configurações globais comuns
 ```bash
-# Preferências de desenvolvimento
-azd config set alpha.enable true                    # Habilitar recursos alfa
-azd config set telemetry.enabled false             # Desativar telemetria
-azd config set output.format json                  # Definir formato de saída
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# Configurações de segurança
-azd config set auth.useAzureCliCredential true     # Usar Azure CLI para autenticação
-azd config set tls.insecure false                  # Exigir verificação TLS
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# Ajuste de desempenho
-azd config set provision.parallelism 5             # Criação paralela de recursos
-azd config set deploy.timeout 30m                  # Tempo limite de implantação
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
-## 🏗️ Configuração do Projeto
+## 🏗️ Configuração do projeto
 
 ### Estrutura do azure.yaml
 O arquivo `azure.yaml` é o coração do seu projeto azd:
@@ -112,7 +113,6 @@ O arquivo `azure.yaml` é o coração do seu projeto azd:
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,9 +173,11 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
-### Opções de Configuração do Serviço
+Este é um **exemplo de definição de projeto**, não um projeto inicial fornecido. Crie os diretórios de código-fonte, scripts de hook, scripts de pacote e arquivos `infra/main.bicep`/`main.parameters.json` correspondentes mencionados antes de executá-lo. Bancos de dados pertencem à infraestrutura; `postgres` não é um host de serviço integrado. Os parâmetros de infraestrutura ficam no arquivo de parâmetros do provedor, não em `infra.parameters`.
 
-#### Tipos de Host
+### Opções de configuração de serviço
+
+#### Tipos de host
 ```yaml
 services:
   web-static:
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### Configurações Específicas por Linguagem
+#### Hooks de build específicos de linguagem
+
+Os trechos de serviço a seguir ilustram hooks; mescle-os com os valores reais de cada serviço para `project` e `host`. `buildCommand` e `startCommand` não são propriedades genéricas de serviço do azd. Configure a inicialização no aplicativo, no Dockerfile ou na infraestrutura do host.
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
-## 🌟 Gerenciamento de Ambientes
+## 🌟 Gerenciamento de ambientes
 
-### Criando Ambientes
+### Criando ambientes
 ```bash
-# Criar um novo ambiente
+# Create a new environment
 azd env new development
 
-# Criar com localização específica
+# Create with specific location
 azd env new staging --location "westus2"
 
-# Criar a partir de um modelo
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
-### Configuração do Ambiente
-Cada ambiente tem sua própria configuração em `.azure/<env-name>/config.json`:
+### Configuração de ambiente
+Os valores principais do ambiente ficam em `.azure/<env-name>/.env`, incluindo `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`e `AZURE_LOCATION`. Use `azd env config get/set` para configurações adicionais de ambiente em JSON. O JSON a seguir representa **um estado conceitual do aplicativo**, não um esquema de configuração do azd; não o copie para os arquivos do azd:
 
 ```json
 {
@@ -263,49 +264,52 @@ Cada ambiente tem sua própria configuração em `.azure/<env-name>/config.json`
 }
 ```
 
-### Variáveis de Ambiente
+### Variáveis de ambiente
+
+**Apenas uma demonstração em texto simples.** Os valores comuns de `azd env set` são gravados em `.azure/<name>/.env` e podem ser exibidos por comandos de leitura. Não use a chave de API do exemplo como credencial real. Para segredos, use `azd env set-secret` e uma integração explícita em tempo de execução.
+
 ```bash
-# Definir variáveis de ambiente específicas
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# Ver variáveis de ambiente
+# View environment variables
 azd env get-values
 
-# Saída esperada:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# Remover variável de ambiente
+# Remove environment variable
 azd env unset DEBUG
 
-# Verificar remoção
+# Verify removal
 azd env get-values | grep DEBUG
-# (não deve retornar nada)
+# (should return nothing)
 ```
 
-### Modelos de Ambiente
-Crie `.azure/env.template` para uma configuração consistente do ambiente:
+### Modelos de ambiente
+Crie um **arquivo sem segredos e mantido manualmente** `.env.example` na raiz do projeto para garantir uma configuração consistente. O azd não carrega automaticamente um arquivo chamado `env.template`:
 ```bash
-# Variáveis obrigatórias
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# Configurações do aplicativo
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# Configurações de desenvolvimento opcionais
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### Compartilhando Ambientes entre a Equipe
+### Compartilhando ambientes com a equipe
 
-Quando mais de uma pessoa trabalha em um projeto, é preciso concordar sobre **o que viaja com o repositório e o que fica local**. O azd mantém cada ambiente sob uma pasta `.azure/`, e nem tudo deve ser comitado.
+Quando mais de uma pessoa trabalha em um projeto, é preciso definir **o que é compartilhado no repositório e o que permanece local**. O azd mantém cada ambiente em uma pasta `.azure/` e nem todo o seu conteúdo deve ser incluído em commits.
 
 **O que há em `.azure/`:**
 
@@ -313,80 +317,81 @@ Quando mais de uma pessoa trabalha em um projeto, é preciso concordar sobre **o
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**O que colocar no .gitignore.** O `.gitignore` padrão do azd já exclui `.azure/`. Mantenha assim—os arquivos `.env` podem conter segredos, e IDs de recursos são específicos de quem os provisionou. Cada colega cria seu **próprio** ambiente localmente:
+**O que incluir no gitignore.** O `.gitignore` padrão do azd já exclui `.azure/`. Mantenha-o assim: os arquivos `.env` podem conter segredos, e os IDs de recursos são específicos de quem os provisionou. Cada integrante cria seu **próprio** ambiente localmente:
 
 ```bash
-# Cada desenvolvedor executa isto uma vez para obter seu próprio ambiente isolado.
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**Alternando entre ambientes.** Um desenvolvedor que gerencia vários ambientes seleciona o ativo antes de executar comandos:
+**Alternando entre ambientes.** Um desenvolvedor que gerencia vários ambientes seleciona o ambiente ativo antes de executar comandos:
 
 ```bash
-azd env list                 # ver todos os ambientes locais e qual é o padrão
-azd env select staging       # definir 'staging' como o ambiente ativo
-azd env get-values           # confirmar que você está apontando para o correto
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**Fornecendo padrões não secretos para a equipe.** Comite um template (como o `.azure/env.template` acima) para que todos saibam quais variáveis definir—mas nunca comite os valores preenchidos. Novos colegas copiam o template e preenchem os seus próprios.
+**Fornecendo padrões sem segredos à equipe.** Inclua em um commit o arquivo `.env.example` fora do diretório ignorado `.azure/` . Novos integrantes da equipe o copiam para um arquivo local ignorado, preenchem os valores e o importam explicitamente com `azd env set --file <local-file>`. Nunca importe campos vazios sobre um ambiente que já funciona.
 
-**Ambientes em CI/CD.** Pipelines não leem sua pasta local `.azure/`. Em vez disso, forneça os valores de ambiente como variáveis/secrets do pipeline, e o azd os lê do ambiente do processo:
+**Ambientes em CI/CD.** Pipelines não leem sua pasta local `.azure/` . Em vez disso, forneça os valores de ambiente como variáveis/segredos do pipeline, e o azd os lerá do ambiente do processo:
 
 ```bash
-# No CI, o azd lê estes valores do ambiente, não de .azure/
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **Regra geral:** código de infraestrutura (`infra/`, `azure.yaml`) é compartilhado no Git; *estado e segredos do ambiente* (`.azure/`) são por desenvolvedor e por pipeline. `azd pipeline config` configura as variáveis do pipeline para você automaticamente.
+> **Regra geral:** o código de infraestrutura (`infra/`, `azure.yaml`) é compartilhado no Git; o *estado do ambiente e os segredos* (`.azure/`) são específicos de cada desenvolvedor e pipeline. `azd pipeline config` configura as variáveis do pipeline automaticamente para você.
 
-## 🔐 Configuração de Autenticação
+## 🔐 Configuração de autenticação
 
 ### Integração com Azure CLI
 ```bash
-# Use credenciais do Azure CLI (padrão)
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# Fazer login com locatário específico
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# Definir assinatura padrão
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### Autenticação por Service Principal
-Para pipelines CI/CD:
+### Autenticação com entidade de serviço
+Para pipelines de CI/CD:
 ```bash
-# Defina variáveis de ambiente
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# Ou configure diretamente
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
-### Identidade Gerenciada
+### Identidade gerenciada
 Para ambientes hospedados no Azure:
 ```bash
-# Habilitar autenticação de identidade gerenciada
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
-## 🏗️ Configuração de Infraestrutura
+## 🏗️ Configuração de infraestrutura
 
-### Parâmetros do Bicep
-Configure parâmetros de infraestrutura em `infra/main.parameters.json`:
+### Parâmetros Bicep
+Configure os parâmetros de infraestrutura em `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -409,37 +414,44 @@ Configure parâmetros de infraestrutura em `infra/main.parameters.json`:
 ```
 
 ### Configuração do Terraform
-Para projetos Terraform, configure em `infra/terraform.tfvars`:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+Para projetos Terraform, o azd substitui os espaços reservados em `infra/main.tfvars.json`. Esses nomes devem corresponder às variáveis de entrada declaradas no Terraform:
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
-## 🚀 Configuração de Implantação
+## 🚀 Configuração de implantação
 
-### Configuração de Build
+### Configuração de build
 ```yaml
 # In azure.yaml
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
 ### Configuração do Docker
@@ -449,51 +461,41 @@ services:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-Exemplo `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+Os caminhos são relativos ao projeto do serviço. O Dockerfile deve declarar todos os valores de `ARG` que utiliza. Para um build de várias etapas, coloque a etapa implantável por último ou use um fluxo de empacotamento personalizado; `docker.target` não é uma propriedade compatível com o esquema revisado.
 
-## 🔧 Configuração Avançada
+## 🔧 Configuração avançada
 
-### Nomeação Personalizada de Recursos
-```bash
-# Definir convenções de nomenclatura
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
-```
-
-### Configuração de Rede
+### Nomenclatura personalizada de recursos
 ```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
 
-### Configuração de Monitoramento
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
+Defina os nomes reais dos recursos em Bicep/Terraform e mantenha a criação de grupos de recursos consistente com essa configuração. Não existem chaves de configuração genéricas `naming.storageAccount` ou `naming.keyVault` .
+
+### Configuração de rede
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
 
-## 🎯 Configurações Específicas por Ambiente
+Mescle estas **entradas ilustrativas de parâmetros** em `infra/main.parameters.json` sob `parameters`e declare e utilize os parâmetros correspondentes em Bicep. Elas não fazem nada por si só.
 
-### Ambiente de Desenvolvimento
+### Configuração de monitoramento
+Provisione Application Insights e Log Analytics em Bicep/Terraform e configure a telemetria do aplicativo no seu SDK. Não há um bloco genérico de nível superior `monitoring` em `azure.yaml` que crie esses recursos. Consulte [infraestrutura de monitoramento](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
+
+## 🎯 Configurações específicas de ambiente
+
+### Ambiente de desenvolvimento
 ```bash
 # .azure/development/.env
 DEBUG=true
@@ -502,7 +504,7 @@ ENABLE_HOT_RELOAD=true
 MOCK_EXTERNAL_APIS=true
 ```
 
-### Ambiente de Homologação
+### Ambiente de homologação
 ```bash
 # .azure/staging/.env
 DEBUG=false
@@ -511,30 +513,31 @@ ENABLE_MONITORING=true
 USE_PRODUCTION_APIS=true
 ```
 
-### Ambiente de Produção
+### Ambiente de produção
 ```bash
-# .azure/produção/.env
+# .azure/production/.env
 DEBUG=false
 LOG_LEVEL=error
 ENABLE_MONITORING=true
 ENABLE_SECURITY_HEADERS=true
 ```
 
-## 🔍 Validação de Configuração
+## 🔍 Validação de configuração
 
-### Validar Configuração
+### Validar configuração
 ```bash
-# Verificar sintaxe da configuração
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# Testar variáveis de ambiente
+# Test environment variables
 azd env get-values
 
-# Validar infraestrutura
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
-### Scripts de Configuração
+### Scripts de configuração
 Crie scripts de validação em `scripts/`:
 
 ```bash
@@ -543,39 +546,43 @@ Crie scripts de validação em `scripts/`:
 
 echo "Validating configuration..."
 
-# Verificar variáveis de ambiente necessárias
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# Validar a sintaxe do azure.yaml
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
 echo "Configuration validation passed!"
 ```
 
-## 🎓 Melhores Práticas
+## 🎓 Boas práticas
 
-### 1. Use Variáveis de Ambiente
+### 1. Use variáveis de ambiente
 ```yaml
 # Good: Use environment variables
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+Evite inserir valores confidenciais diretamente no código (configuração ilustrativa separada, não uma segunda chave `database` no mesmo arquivo):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
 ```
 
-### 2. Organize os Arquivos de Configuração
+### 2. Organize os arquivos de configuração
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -587,15 +594,15 @@ database:
     └── .env                # Production environment variables
 ```
 
-### 3. Considerações sobre Controle de Versão
+### 3. Considerações sobre controle de versão
 ```bash
 # .gitignore
-.azure/*/config.json         # Configurações de ambiente (contêm IDs de recursos)
-.azure/*/.env               # Variáveis de ambiente (podem conter segredos)
-.env                        # Arquivo de ambiente local
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
-### 4. Documentação da Configuração
+### 4. Documentação da configuração
 Documente sua configuração em `CONFIG.md`:
 ```markdown
 # Configuration Guide
@@ -611,88 +618,87 @@ Documente sua configuração em `CONFIG.md`:
 - Production: Uses production database, error logging only
 ```
 
-## 🎯 Exercícios Práticos
+## 🎯 Exercícios práticos
 
-### Exercício 1: Configuração Multi-Ambiente (15 minutos)
+### Exercício 1: Configuração de múltiplos ambientes (15 minutos)
 
-**Objetivo**: Criar e configurar três ambientes com configurações diferentes
+**Objetivo**: Crie e configure três ambientes locais com valores diferentes. Comece em um projeto inicializado; use nomes ainda não utilizados se estes já existirem. Esses valores específicos do aplicativo não alteram as configurações de telemetria/tempo de execução até que seu modelo os utilize.
 
 ```bash
-# Criar ambiente de desenvolvimento
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# Criar ambiente de homologação
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# Criar ambiente de produção
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# Verificar cada ambiente
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
-**Critérios de Sucesso:**
+**Critérios de sucesso:**
 - [ ] Três ambientes criados com sucesso
-- [ ] Cada ambiente tem configuração única
-- [ ] Consegue alternar entre ambientes sem erros
+- [ ] Cada ambiente tem uma configuração distinta
+- [ ] É possível alternar entre ambientes sem erros
 - [ ] `azd env list` mostra os três ambientes
 
-### Exercício 2: Gerenciamento de Segredos (10 minutos)
+### Exercício 2: Referências a segredos do Key Vault (10 a 20 minutos)
 
-**Objetivo**: Praticar configuração segura com dados sensíveis
+**Objetivo**: Armazene uma referência ao Key Vault em vez de texto simples. **Ponto de partida:** um ambiente inicializado, autenticação no Azure e acesso a um Key Vault com permissões para criar/ler um segredo fictício. Operações no cofre podem gerar cobranças.
 
 ```bash
-# Definir segredos (não exibidos na saída)
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# Definir configuração não secreta
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# Ver ambiente (segredos devem ser mascarados)
-azd env get-values
-
-# Verificar se os segredos estão armazenados
-azd env get DB_PASSWORD  # Deve mostrar o valor real
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
-**Critérios de Sucesso:**
-- [ ] Segredos armazenados sem aparecer no terminal
-- [ ] `azd env get-values` mostra segredos redigidos
-- [ ] `azd env get <SECRET_NAME>` recupera o valor real
+**Critérios de sucesso:**
+- [ ] O comando interativo informa o cofre selecionado e a referência ao segredo
+- [ ] O arquivo local `.env` contém uma referência em vez do segredo fictício
+- [ ] É possível explicar que a identidade em tempo de execução/o RBAC e o consumo ainda precisam ser configurados
 
-## Próximos Passos
+**Problemas comuns:** um erro 403 exige a função correta no plano de dados do cofre e tempo para propagação; `azd env set ... --secret` não é um comando válido. Não suponha que a saída comum de `get-values`/`get-value` oculte dados confidenciais. Remova a referência de treinamento com `azd env unset TRAINING_API_KEY`; isso não exclui o segredo do cofre, que deve ser removido separadamente se você o criou.
 
-- [Your First Project](first-project.md) - Aplique a configuração na prática
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Use a configuração para implantação
-- [Provisioning Resources](../chapter-04-infrastructure/provisioning.md) - Configurações prontas para produção
+## Próximos passos
+
+- [Seu primeiro projeto](../chapter-01-foundation/first-project.md) - Aplique a configuração na prática
+- [Guia de implantação](../chapter-04-infrastructure/deployment-guide.md) - Use a configuração para implantação
+- [Provisionamento de recursos](../chapter-04-infrastructure/provisioning.md) - Configurações prontas para produção
 
 ## Referências
 
-- [azd Configuration Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml Schema](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [Environment Variables](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [Referência de configuração do azd](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Esquema do azure.yaml](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [Variáveis de ambiente](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
-**Navegação do Capítulo:**
-- **📚 Início do Curso**: [AZD For Beginners](../../README.md)
-- **📖 Capítulo Atual**: Capítulo 3 - Configuração e Autenticação
-- **⬅️ Anterior**: [Your First Project](first-project.md)
-- **➡️ Próximo Capítulo**: [Chapter 4: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
-- **Próxima Lição**: [Your First Project](first-project.md)
+**Navegação do capítulo:**
+- **📚 Página inicial do curso**: [AZD para iniciantes](../../README.md)
+- **📖 Capítulo atual**: Capítulo 3 - Configuração e autenticação
+- **⬅️ Anterior**: [Seu primeiro projeto](../chapter-01-foundation/first-project.md)
+- **➡️ Próximo capítulo**: [Capítulo 4: Infraestrutura como Código](../chapter-04-infrastructure/deployment-guide.md)
+- **Próxima lição**: [Autenticação e segurança](authsecurity.md)
 
 ---
 
