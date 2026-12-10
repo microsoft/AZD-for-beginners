@@ -27,8 +27,21 @@ After completing all sections of this study guide, you will be able to:
 
 ## 8-Chapter Learning Structure
 
+Use the [dated sample validation record](../examples/VALIDATION.md) alongside
+this guide. Its December baseline is **azd 1.40.2**; the Foundry bundle's
+**1.37.0 minimum** is not a latest-version claim. A smoke test is a small check
+of a real running service, such as its health response. A successful build
+alone does not prove that the service deploys or works.
+
+Start with the [local application learning path](../examples/README.md#recommended-learning-path).
+Use generated inputs and Microsoft Entra identity authentication, not saved API
+keys or real customer data. The retail scaffold and external projects have
+separate implementation, package-network, and deployment limits; use their
+recorded evidence to choose an exercise rather than assuming every example is
+ready to run unchanged.
+
 ### Chapter 1: Foundation & Quick Start (Week 1)
-**Duration**: 30-45 minutes | **Complexity**: ⭐
+**Duration**: 75-120 minutes including the first deployment | **Complexity**: ⭐
 
 #### Learning Objectives
 - Understand Azure Developer CLI core concepts and terminology
@@ -44,9 +57,11 @@ After completing all sections of this study guide, you will be able to:
 
 #### Practical Exercises
 1. **Installation Verification**: Install AZD and verify with `azd version`
-2. **First Deployment**: Deploy todo-nodejs-mongo template successfully
+2. **First Deployment**: Deploy the [local Flask API](../examples/container-app/simple-flask-api/) and verify its health and CRUD responses; do not start from the archived todo templates
 3. **Environment Setup**: Configure your first environment variables
 4. **Resource Exploration**: Navigate deployed resources in Azure Portal
+5. **Development Environment**: Check `azd version` in the [dev container](../docs/chapter-01-foundation/dev-containers.md); distinguish image-build success from post-create setup and interactive startup
+6. **Cleanup Verification**: Review `azd down` for your selected environment and confirm its resources disappear; do not automatically purge or delete reused projects
 
 #### Assessment Questions
 - What are the core components of an AZD project?
@@ -74,8 +89,8 @@ After completing all sections of this study guide, you will be able to:
 - Local Agent Inspector versus cloud traces, source-code deployment, and evaluation assets in version control
 
 #### Practical Exercises
-1. **AI Chat Deployment**: Deploy azure-search-openai-demo template
-2. **RAG Implementation**: Configure document indexing and retrieval
+1. **Passwordless Chat**: Follow the [local chat CLI](../examples/azure-openai-chat/) to provision its dedicated resources and verify a synthetic response and conversation history
+2. **Optional RAG Project**: Review the [Search + OpenAI deployment plan](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) before indexing generated documents; its backend image build does not certify the full application
 3. **Model Configuration**: Set up multiple AI models with different purposes
 4. **AI Monitoring**: Implement Application Insights for AI workloads
 5. **GA Hosted Agent**: Follow the [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); compare local and cloud responses, review an evaluation result, and verify cleanup ownership
@@ -88,11 +103,12 @@ After completing all sections of this study guide, you will be able to:
 - Which extensions are included in `microsoft.foundry`, and why are evaluations installed separately?
 - Why do local agent tests still incur Azure model charges?
 - What does `azd down` leave behind when you reuse an existing Foundry project?
+- Why does a working local chat CLI not establish that a hosted-agent or RAG application has been deployed?
 
 ---
 
 ### Chapter 3: Configuration & Authentication (Week 3)
-**Duration**: 45-60 minutes | **Complexity**: ⭐⭐
+**Duration**: 90-150 minutes including integration practice | **Complexity**: ⭐⭐
 
 #### Learning Objectives
 - Master environment configuration and management strategies
@@ -121,7 +137,7 @@ After completing all sections of this study guide, you will be able to:
 ---
 
 ### Chapter 4: Infrastructure as Code & Deployment (Week 4-5)
-**Duration**: 1-1.5 hours | **Complexity**: ⭐⭐⭐
+**Duration**: 2-3 hours reading; allow extra deployment time | **Complexity**: ⭐⭐⭐
 
 #### Learning Objectives
 - Create and customize Bicep infrastructure templates
@@ -160,7 +176,7 @@ After completing all sections of this study guide, you will be able to:
 #### Learning Objectives
 - Design and implement multi-agent AI architectures
 - Orchestrate agent coordination and communication
-- Deploy production-ready AI solutions with monitoring
+- Identify the implementation and monitoring work required before production
 - Understand agent specialization and workflow patterns
 - Integrate containerized microservices as part of multi-agent solutions
 
@@ -173,10 +189,11 @@ After completing all sections of this study guide, you will be able to:
 
 #### Practical Exercises
 1. **Retail Architecture Review**: Analyze the retail blueprint and identify which application components must be implemented before deployment
-2. **Agent Customization**: Modify Customer and Inventory agent behaviors
-3. **Architecture Scaling**: Implement load balancing and auto-scaling
-4. **Production Monitoring**: Set up comprehensive monitoring and alerting
+2. **Agent Design**: Specify Customer and Inventory agent behavior as implementation work; the retail containers contain no agent code
+3. **Architecture Scaling**: Draft load-balancing and failover tests instead of assuming they are supplied
+4. **Production Monitoring**: Define monitoring and alerting requirements; provisioning Application Insights does not instrument an application
 5. **Microservices Integration**: Extend the [Microservices Architecture](../examples/container-app/microservices/) example to support agent-based workflows
+6. **Optional Model Smoke**: Review the retail [synthetic inference checker](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) after separately approved provisioning; all four deployments are required, and model inference is not an agent end-to-end test
 
 #### Assessment Questions
 - How do you design effective multi-agent communication patterns?
@@ -187,7 +204,7 @@ After completing all sections of this study guide, you will be able to:
 ---
 
 ### Chapter 6: Pre-Deployment Validation & Planning (Week 8)
-**Duration**: 1 hour | **Complexity**: ⭐⭐
+**Duration**: 2-4 hours reading; allow extra adapted-lab time | **Complexity**: ⭐⭐
 
 #### Learning Objectives
 - Perform comprehensive capacity planning and resource validation
@@ -212,6 +229,8 @@ After completing all sections of this study guide, you will be able to:
 - What factors influence SKU selection decisions?
 - How do you automate pre-deployment validation?
 - What strategies help optimize deployment costs?
+- Why can ARM validation and available model quota pass while a service still rejects provisioning?
+- What should you do when Azure reports an account-level provisioning restriction rather than a capacity shortage?
 
 ---
 
@@ -235,6 +254,7 @@ After completing all sections of this study guide, you will be able to:
 2. **Log Analysis**: Use Azure Monitor and Application Insights effectively
 3. **Performance Tuning**: Optimize slow-performing applications
 4. **Recovery Procedures**: Implement backup and disaster recovery
+5. **Safe Failure Handling**: Redact private diagnostics; stop and contact Azure support for a service-side provisioning restriction rather than changing identities, regions or APIs to bypass it
 
 #### Assessment Questions
 - What are the most common AZD deployment failures?
@@ -301,12 +321,12 @@ After completing all sections of this study guide, you will be able to:
 
 **Exercise 1.2: First Deployment**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Exercise 1.3: Project Structure Analysis**

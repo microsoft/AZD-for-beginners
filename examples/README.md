@@ -28,6 +28,20 @@ hardening is included. These must be designed, built, and tested separately.
 The [microservices overview](microservices/README.md) points to the runnable
 two-service sample; it is not another deployment directory.
 
+## What has been validated
+
+The [December 10, 2026 validation record](VALIDATION.md) lists the exact checks
+for each local application using azd 1.40.2. These include real HTTP checks,
+passwordless model calls, SQL persistence and managed-identity checks, and
+cross-service telemetry where implemented. The chat application remains a
+local CLI calling Azure, not a hosted web application.
+
+Retail has successful inventory and embedding inference evidence, but its
+complete multi-region scaffold remains blocked and no working agent application
+is provided. A full dev-container image build also passes, with a documented
+default post-create package-network limitation. Treat a source build, an image
+build, a live service check, and a complete Azure deployment as different results.
+
 ## Recommended learning path
 
 1. Deploy the Flask API and verify `/health` and CRUD operations.
@@ -103,7 +117,10 @@ Their maintainers own setup instructions, implementation, dependencies, and cost
 **Upstream status checked December 10, 2026:** the four `todo-*` repositories
 and `contoso-chat` in this table are **archived**. Keep them only as historical
 references, not current deployment starting points. The other five repositories
-were not archived; this metadata check does not validate their builds or deployments.
+were not archived. The [pinned follow-up](VALIDATION.md#external-source-pins-and-validation-scope)
+records 11 completed component build/test checks out of 20, including alternate
+public package transports. Nine units remain blocked; none of these external
+applications received a new Azure deployment in this audit.
 
 Discover more projects in the [AZD template gallery](https://azure.github.io/awesome-azd/).
 Do not assume an external project supports `azd` without checking its current README.
@@ -135,7 +152,9 @@ azd down
 
 Review the deletion prompt. For retail, delete only the dedicated resource group
 you created, using the instructions in its ARM guide. Check Azure Cost Management
-after cleanup; billing data can arrive later.
+after cleanup; billing data can arrive later. Verify that deletion has completed,
+not merely been submitted. Do not remove reused Foundry projects or purge
+soft-deleted items without separate ownership review and explicit approval.
 
 ## Contributing
 
