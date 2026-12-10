@@ -1,11 +1,14 @@
-FROM node:22-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --omit=dev
+ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org
+RUN npm ci --omit=dev
 
-COPY . .
+COPY app.js .
+
+USER node
 
 EXPOSE 8080
 

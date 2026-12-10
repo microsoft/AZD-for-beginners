@@ -3,11 +3,11 @@ param location string
 param tags object = {}
 param sqlServerName string
 
-resource sqlServer 'Microsoft.Sql/servers@2022-05-01-preview' existing = {
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' existing = {
   name: sqlServerName
 }
 
-resource sqlDatabase 'Microsoft.Sql/servers/databases@2022-05-01-preview' = {
+resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
   name: name
   location: location

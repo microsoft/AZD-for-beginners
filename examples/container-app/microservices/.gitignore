@@ -1,5 +1,7 @@
 # Microservices Environment Variables
 .env
+.env.*
+*.env
 .azure/
 
 # Node.js

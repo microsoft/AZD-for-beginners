@@ -23,7 +23,7 @@
     },
     "secondaryLocation": {
       "type": "string",
-      "defaultValue": "westus2",
+      "defaultValue": "westus3",
       "metadata": {
         "description": "Secondary location for multi-region deployment"
       }
@@ -106,23 +106,23 @@
     },
     "modelDeployments": {
       "chatModel": {
-        "name": "gpt-4.1",
-        "version": "2025-04-14",
+        "name": "gpt-6.1-sol",
+        "version": "2026-09-29",
         "capacity": "[if(equals(parameters('deploymentMode'), 'minimal'), 10, if(equals(parameters('deploymentMode'), 'standard'), 20, 40))]"
       },
       "chatModelMini": {
-        "name": "gpt-4.1-mini",
-        "version": "2025-04-14",
+        "name": "gpt-5.4-mini",
+        "version": "2026-03-17",
         "capacity": "[if(equals(parameters('deploymentMode'), 'minimal'), 10, if(equals(parameters('deploymentMode'), 'standard'), 15, 30))]"
       },
       "embeddingModel": {
-        "name": "text-embedding-ada-002",
-        "version": "2",
+        "name": "text-embedding-3-small",
+        "version": "1",
         "capacity": "[if(equals(parameters('deploymentMode'), 'minimal'), 20, if(equals(parameters('deploymentMode'), 'standard'), 30, 60))]"
       },
       "graderModel": {
-        "name": "gpt-4.1",
-        "version": "2025-04-14",
+        "name": "gpt-6.1-sol",
+        "version": "2026-09-29",
         "capacity": "[if(equals(parameters('deploymentMode'), 'minimal'), 5, if(equals(parameters('deploymentMode'), 'standard'), 15, 30))]"
       }
     },
@@ -289,7 +289,7 @@
     {
       "type": "Microsoft.CognitiveServices/accounts/deployments",
       "apiVersion": "2023-05-01",
-      "name": "[concat(variables('resourceNames').openAiPrimary, '/gpt-4.1-chat')]",
+      "name": "[concat(variables('resourceNames').openAiPrimary, '/chat')]",
       "dependsOn": [
         "[resourceId('Microsoft.CognitiveServices/accounts', variables('resourceNames').openAiPrimary)]"
       ],
@@ -326,7 +326,7 @@
     {
       "type": "Microsoft.CognitiveServices/accounts/deployments",
       "apiVersion": "2023-05-01",
-      "name": "[concat(variables('resourceNames').openAiSecondary, '/gpt-4.1-mini-inventory')]",
+      "name": "[concat(variables('resourceNames').openAiSecondary, '/inventory')]",
       "condition": "[parameters('enableMultiRegion')]",
       "dependsOn": [
         "[resourceId('Microsoft.CognitiveServices/accounts', variables('resourceNames').openAiSecondary)]"
@@ -364,7 +364,7 @@
     {
       "type": "Microsoft.CognitiveServices/accounts/deployments",
       "apiVersion": "2023-05-01",
-      "name": "[concat(variables('resourceNames').openAiEmbeddings, '/text-embedding-ada-002')]",
+      "name": "[concat(variables('resourceNames').openAiEmbeddings, '/embedding')]",
       "condition": "[parameters('enableMultiRegion')]",
       "dependsOn": [
         "[resourceId('Microsoft.CognitiveServices/accounts', variables('resourceNames').openAiEmbeddings)]"
@@ -377,7 +377,7 @@
         }
       },
       "sku": {
-        "name": "Standard",
+        "name": "GlobalStandard",
         "capacity": "[variables('modelDeployments').embeddingModel.capacity]"
       }
     },
@@ -401,7 +401,7 @@
     {
       "type": "Microsoft.CognitiveServices/accounts/deployments",
       "apiVersion": "2023-05-01",
-      "name": "[concat(variables('resourceNames').openAiGrader, '/gpt-4.1-grader')]",
+      "name": "[concat(variables('resourceNames').openAiGrader, '/grader')]",
       "dependsOn": [
         "[resourceId('Microsoft.CognitiveServices/accounts', variables('resourceNames').openAiGrader)]"
       ],

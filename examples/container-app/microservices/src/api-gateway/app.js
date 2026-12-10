@@ -1,22 +1,21 @@
-const express = require('express');
-const axios = require('axios');
 const appInsights = require('applicationinsights');
 
-// Initialize Application Insights
+// Start instrumentation before loading the libraries it must patch.
 if (process.env.APPLICATIONINSIGHTS_CONNECTION_STRING) {
   appInsights.setup(process.env.APPLICATIONINSIGHTS_CONNECTION_STRING)
     .setAutoDependencyCorrelation(true)
     .setAutoCollectRequests(true)
-    .setAutoCollectPerformance(true, true)
     .setAutoCollectExceptions(true)
     .setAutoCollectDependencies(true)
-    .setAutoCollectConsole(true)
     .start();
 }
 
+const express = require('express');
+const axios = require('axios');
+
 const app = express();
 const PORT = process.env.PORT || 8080;
-const PRODUCT_SERVICE_URL = process.env.PRODUCT_SERVICE_URL || 'http://product-service';
+const PRODUCT_SERVICE_URL = process.env.PRODUCT_SERVICE_URL || 'http://product-service:8000';
 
 app.use(express.json());
 
@@ -63,8 +62,7 @@ app.get('/api/products', async (req, res) => {
   } catch (error) {
     console.error('Error calling product service:', error.message);
     res.status(503).json({
-      error: 'Product service unavailable',
-      message: error.message
+      error: 'Product service unavailable'
     });
   }
 });
@@ -90,23 +88,35 @@ app.get('/api/products/:id', async (req, res) => {
     } else {
       console.error('Error calling product service:', error.message);
       res.status(503).json({
-        error: 'Product service unavailable',
-        message: error.message
+        error: 'Product service unavailable'
       });
     }
   }
 });
 
 // Error handling
-app.use((err, req, res, next) => {
-  console.error('Unhandled error:', err);
-  res.status(500).json({
-    error: 'Internal server error',
-    message: err.message
-  });
+app.use((req, res) => {
+  res.status(404).json({ error: 'Endpoint not found' });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`API Gateway listening on port ${PORT}`);
-  console.log(`Product Service URL: ${PRODUCT_SERVICE_URL}`);
+app.use((err, req, res, next) => {
+  if (err instanceof URIError) {
+    return res.status(400).json({ error: 'Invalid request path' });
+  }
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Request must be valid JSON' });
+  }
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request body too large' });
+  }
+  console.error('Unhandled error:', err.message);
+  res.status(500).json({ error: 'Internal server error' });
 });
+
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`API Gateway listening on port ${PORT}`);
+  });
+}
+
+module.exports = app;

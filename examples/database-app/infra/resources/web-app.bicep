@@ -2,22 +2,35 @@ param name string
 param location string
 param tags object = {}
 param appServicePlanId string
-param appInsightsConnectionString string
 @secure()
-param sqlConnectionString string
+param appInsightsConnectionString string
+param sqlServer string
+param sqlDatabase string
+param identityId string
+param identityClientId string
+param registryEndpoint string
 
 resource webApp 'Microsoft.Web/sites@2022-03-01' = {
   name: name
   location: location
   tags: union(tags, { 'azd-service-name': 'web' })
-  kind: 'app,linux'
+  kind: 'app,linux,container'
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${identityId}': {}
+    }
+  }
   properties: {
     serverFarmId: appServicePlanId
     httpsOnly: true
     siteConfig: {
-      linuxFxVersion: 'PYTHON|3.11'
-      appCommandLine: 'python -c "from app import init_database; init_database()" && gunicorn --bind 0.0.0.0:8000 --workers 2 --timeout 60 app:app'
+      // azd deploy replaces this placeholder with the image it builds and pushes.
+      linuxFxVersion: 'DOCKER|${registryEndpoint}/database-app:pending'
+      acrUseManagedIdentityCreds: true
+      acrUserManagedIdentityID: identityClientId
       alwaysOn: true
+      healthCheckPath: '/health'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
       appSettings: [
@@ -26,12 +39,32 @@ resource webApp 'Microsoft.Web/sites@2022-03-01' = {
           value: appInsightsConnectionString
         }
         {
-          name: 'SQL_CONNECTION_STRING'
-          value: sqlConnectionString
+          name: 'SQL_SERVER'
+          value: sqlServer
         }
         {
-          name: 'SCM_DO_BUILD_DURING_DEPLOYMENT'
-          value: 'true'
+          name: 'SQL_DATABASE'
+          value: sqlDatabase
+        }
+        {
+          name: 'AZURE_CLIENT_ID'
+          value: identityClientId
+        }
+        {
+          name: 'DOCKER_REGISTRY_SERVER_URL'
+          value: 'https://${registryEndpoint}'
+        }
+        {
+          name: 'WEBSITES_PORT'
+          value: '8000'
+        }
+        {
+          name: 'WEBSITES_ENABLE_APP_SERVICE_STORAGE'
+          value: 'false'
+        }
+        {
+          name: 'OTEL_SERVICE_NAME'
+          value: 'database-app-web'
         }
       ]
     }

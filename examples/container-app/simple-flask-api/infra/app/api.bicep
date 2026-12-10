@@ -20,15 +20,38 @@ param minReplicas int = 0
 param maxReplicas int = 1
 
 // Get container registry
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-01-01-preview' existing = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2026-11-01' existing = {
   name: containerRegistryName
 }
 
+resource pullIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2024-11-30' = {
+  name: 'id-api-${environmentName}'
+  location: location
+  tags: tags
+}
+
+resource acrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(containerRegistry.id, pullIdentity.id, 'AcrPull')
+  scope: containerRegistry
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
+    principalId: pullIdentity.properties.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
 // Flask API Container App
-resource api 'Microsoft.App/containerApps@2023-05-01' = {
+resource api 'Microsoft.App/containerApps@2026-07-01' = {
   name: 'ca-api-${environmentName}'
   location: location
   tags: union(tags, { 'azd-service-name': 'api' })
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${pullIdentity.id}': {}
+    }
+  }
+  dependsOn: [acrPull]
   properties: {
     managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
@@ -42,14 +65,7 @@ resource api 'Microsoft.App/containerApps@2023-05-01' = {
       registries: [
         {
           server: containerRegistry.properties.loginServer
-          username: containerRegistry.listCredentials().username
-          passwordSecretRef: 'registry-password'
-        }
-      ]
-      secrets: [
-        {
-          name: 'registry-password'
-          value: containerRegistry.listCredentials().passwords[0].value
+          identity: pullIdentity.id
         }
       ]
     }

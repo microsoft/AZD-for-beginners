@@ -9,12 +9,15 @@ param environmentName string
 @description('Primary location for all resources')
 param location string
 
-@description('SQL Server administrator login')
-param sqlAdminLogin string = 'sqladmin'
+@description('Object ID of the signed-in deployer, used as the SQL Entra administrator.')
+param principalId string
 
-@description('SQL Server administrator password')
-@secure()
-param sqlAdminPassword string
+@allowed(['User', 'ServicePrincipal'])
+param principalType string = 'User'
+
+@description('Your public IPv4 address, for administrative bootstrap only. Never use 0.0.0.0.')
+@minLength(7)
+param sqlClientIp string
 
 var abbrs = loadJsonContent('./abbreviations.json')
 var resourceToken = toLower(uniqueString(subscription().id, environmentName, location))
@@ -35,8 +38,10 @@ module sqlServer './resources/sql-server.bicep' = {
     name: '${abbrs.sqlServers}${resourceToken}'
     location: location
     tags: tags
-    administratorLogin: sqlAdminLogin
-    administratorLoginPassword: sqlAdminPassword
+    administratorId: principalId
+    administratorType: principalType
+    tenantId: tenant().tenantId
+    clientIp: sqlClientIp
   }
 }
 
@@ -81,6 +86,18 @@ module appInsights './resources/app-insights.bicep' = {
   }
 }
 
+module identityRegistry './resources/identity-registry.bicep' = {
+  name: 'identity-registry'
+  scope: rg
+  params: {
+    name: resourceToken
+    location: location
+    tags: tags
+    principalId: principalId
+    principalType: principalType
+  }
+}
+
 // Web App
 module webApp './resources/web-app.bicep' = {
   name: 'web-app'
@@ -91,7 +108,11 @@ module webApp './resources/web-app.bicep' = {
     tags: tags
     appServicePlanId: appServicePlan.outputs.id
     appInsightsConnectionString: appInsights.outputs.connectionString
-    sqlConnectionString: 'Server=tcp:${sqlServer.outputs.fullyQualifiedDomainName},1433;Initial Catalog=${sqlDatabase.outputs.name};Persist Security Info=False;User ID=${sqlAdminLogin};Password=${sqlAdminPassword};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;'
+    sqlServer: sqlServer.outputs.fullyQualifiedDomainName
+    sqlDatabase: sqlDatabase.outputs.name
+    identityId: identityRegistry.outputs.identityId
+    identityClientId: identityRegistry.outputs.clientId
+    registryEndpoint: identityRegistry.outputs.registryEndpoint
   }
 }
 
@@ -102,4 +123,8 @@ output WEB_APP_NAME string = webApp.outputs.name
 output WEB_APP_URI string = webApp.outputs.uri
 output SQL_SERVER_NAME string = sqlServer.outputs.name
 output SQL_DATABASE_NAME string = sqlDatabase.outputs.name
-output APPLICATIONINSIGHTS_CONNECTION_STRING string = appInsights.outputs.connectionString
+output SQL_SERVER string = sqlServer.outputs.fullyQualifiedDomainName
+output SQL_DATABASE string = sqlDatabase.outputs.name
+output WEB_IDENTITY_PRINCIPAL_ID string = identityRegistry.outputs.identityPrincipalId
+output WEB_IDENTITY_CLIENT_ID string = identityRegistry.outputs.clientId
+output AZURE_CONTAINER_REGISTRY_ENDPOINT string = identityRegistry.outputs.registryEndpoint
