@@ -1,295 +1,153 @@
-# 2. Bir Şablonu Doğrulayın
+# 2&#46; Bir Şablonu Doğrulama
 
-> Temmuz 2026'da `azd 1.27.1` sürümü ile doğrulanmıştır.
+> Kaynak yönergeleri, 4 Kasım 2026 tarihinde AZD 1&#46;37&#46;2 ve güncel örnekle karşılaştırılarak incelendi&#46; Ekran görüntüleri açıklama amaçlıdır; portalda gezinme, şablon varsayılanları ve hizmet kullanılabilirliği değişebilir&#46; Bu incelemede canlı bir Azure dağıtımı gerçekleştirilmedi&#46;
 
-!!! tip "BU MODÜLÜN SONUNDA ŞUNLARI YAPABİLİRSİNİZ"
+> [!TIP]
+> **Bu modülün sonunda şunları yapabileceksiniz:**
 
-    - [ ] Yapay Zeka Çözüm Mimarisini Analiz Etmek
-    - [ ] AZD Dağıtım İş Akışını Anlamak
-    - [ ] AZD kullanımı için GitHub Copilot'tan yardım almak
-    - [ ] **Laboratuvar 2:** AI Agents şablonunu dağıtmak ve doğrulamak
-
----
-
-
-## 1. Giriş
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) veya `azd`, Azure'a uygulama oluşturma ve dağıtım sırasında geliştirici iş akışını kolaylaştıran açık kaynak bir komut satırı aracıdır.
-
-[AZD Şablonları](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates), örnek uygulama kodu, _altyapı kodu olarak_ varlıklar ve tutarlı bir çözüm mimarisi için `azd` yapılandırma dosyalarını içeren standartlaştırılmış depolardır. Altyapının sağlanması, `azd provision` komutu kadar basittir - ve `azd up` kullanarak hem altyapıyı sağlamak hem de uygulamayı tek seferde dağıtmak mümkündür!
-
-Sonuç olarak, uygulama geliştirme sürecinizi başlatmak, uygulama ve altyapı ihtiyaçlarınıza en yakın _AZD Başlangıç şablonu_'nu bulup senaryonuza göre depoyu özelleştirmek kadar basit olabilir.
-
-Başlamadan önce, Azure Developer CLI'nin yüklü olduğundan emin olalım.
-
-1. VS Code terminalini açın ve bu komutu yazın:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Şöyle bir şey görmelisiniz!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Artık bir şablon seçip azd ile dağıtım yapmaya hazırsınız**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Şablon Seçimi
+## 1&#46; Ön koşulları denetleyin
 
-Microsoft Foundry platformu, _çok ajanlı iş akışı otomasyonu_ ve _çok modlu içerik işleme_ gibi popüler çözüm senaryolarını kapsayan [önerilen AZD şablonları seti](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started) ile birlikte gelir. Bu şablonları Microsoft Foundry portalını ziyaret ederek de keşfedebilirsiniz.
+Azure [Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) uygulama dağıtımını şablonun yapılandırmasını, altyapısını ve kodunu kullanarak yönetir&#46; Yüklü sürümünüzü denetleyin&#58;
 
-1. [https://ai.azure.com/templates](https://ai.azure.com/templates) adresini ziyaret edin
-1. İstendiğinde Microsoft Foundry portalına giriş yapın - şöyle bir şey görmelisiniz.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/tr/01-pick-template.60d2d5fff5ebc374.webp)
+Gerekirse [geçerli yükleme/güncelleştirme yönergelerini](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) kullanın&#46; İncelenen örnek AZD sürümünü belirtir&#58; `>=1.14.0`, ancak desteklenen güncel bir sürüm kullanmanız önerilir&#46; İsteğe bağlı yapay zekâ uzantılarının ayrı sürüm gereksinimleri vardır; bu örneğin olağan `azd up` iş akışı agents uzantısını gerektirmez&#46;
 
+Kaynak sağlamadan önce örneğin [Azure hesabı kurulumunu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) ve [dağıtım kılavuzunu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md)okuyun&#46; Aboneliğinizi, izinlerinizi, model kullanılabilirliğini, bölgesel kotayı ve beklenen ücretleri doğrulayın&#46; Ücretsiz Azure hesabı, gerekli her hizmete erişimi veya her hizmetin ücretsiz kullanımını garanti etmez&#46;
 
-**Temel** seçenekler başlangıç şablonlarınız:
+## 2&#46; Seçilen örneği açın
 
-1. [ ] Temel bir sohbet uygulamasını _verilerinizle birlikte_ Azure Container Apps'e dağıtan [Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat). Bunu temel bir yapay zeka sohbet botu senaryosunu keşfetmek için kullanın.
-1. [X] Standart bir AI Ajanı (Foundry Agents ile) dağıtan [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents). Araçlar ve modellerle ilgili ajan bazlı AI çözümlerini tanımak için bunu kullanın.
+1&#46; Modülde başlattığınız [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) deposunu kullanın&#46; Başlatmadıysanız şu alternatiflerden birini seçin&#58;
 
-İkinci bağlantıyı yeni bir tarayıcı sekmesinde açın (veya ilgili kart için `Open in GitHub` tıklayın). Bu AZD Şablonu deposunu görmelisiniz. README dosyasını incelemek için bir dakika ayırın. Uygulama mimarisi şöyle:
+- Örnek için bir [Codespace açın](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Örneği kopyalayın ve yerel/dev&#45;container kurulum yönergelerini izleyin&#46;
+- Bir **boş dizinde**, şunu çalıştırın&#58;
 
-![Arch](../../../../../translated_images/tr/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Mevcut bir projenin üzerine ikinci bir şablon başlatmayın&#46; Sonraki komutları, kurs deposunun kökünden değil, `azure.yaml`içeren örnek kök dizininden çalıştırın&#46;
 
-## 3. Şablon Aktivasyonu
+Örnek, Container Apps üzerinde arka ucunda bir aracı bulunan sohbet uygulaması barındırır ve destekleyici Foundry kaynaklarını sağlar&#46; Eski bir ekran görüntüsünü kaynakların kesin envanteri olarak kabul etmek yerine güncel mimariyi ve isteğe bağlı hizmetleri inceleyin&#46;
 
-Bu şablonu dağıtmayı deneyelim ve geçerli olduğundan emin olalım. [Başlarken](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started) bölümündeki rehberi takip edeceğiz.
+![Açıklama amaçlı mimari](../../../../../translated_images/tr/architecture.8cec470ec15c65c7.webp)
 
-1. Şablon deposu için bir çalışma ortamı seçin:
+## 3&#46; Bilinçli biçimde dağıtın
 
-      - **GitHub Codespaces**: [bu bağlantıya](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) tıklayın ve `Create codespace` onaylayın
-      - **Yerel klon veya geliştirme kabı**: `Azure-Samples/get-started-with-ai-agents` deposunu klonlayıp VS Code'da açın
+```bash
+azd auth login
+azd up
+```
 
-1. VS Code terminalinin hazır olmasını bekleyin, ardından aşağıdaki komutu yazın:
+İstemleri inceleyin&#58;
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Benzersiz bir AZD ortam adı seçin&#46;
+2. İlk sunulan aboneliği seçmek yerine kullanmayı amaçladığınız aboneliği seçin&#46;
+3. Gerekli modelin desteklendiği bir bölge/sürümü/SKU&#39;su ve kotanızla uyumlu bir bölge seçin&#46;
+4. Sağlama, dağıtım ve dağıtım sonrası kanca çıktısını okuyun&#46;
 
-Bu işlemin tetikleyeceği iş akışı adımlarını tamamlayın:
+İncelenen varsayılanlarda `gpt-5-mini`, sürüm `2025-08-07`ve `GlobalStandard`bulunur&#46; Başlattığınız şablonu ve [desteklenen model/bölge eşleşmelerini](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support)denetleyin&#46; Her koşulda çalışacağı garanti edilen bir bölge yoktur&#46;
 
-1. Azure'a giriş yapmanız istenecek - kimlik doğrulama talimatlarını takip edin
-1. Kendiniz için benzersiz bir ortam adı girin - örneğin `nitya-mshack-azd` kullandım
-1. Bu, `.azure/` klasörü oluşturacak - içinde ortam adıyla bir alt klasör göreceksiniz
-1. Bir abonelik adı seçmeniz istenecek - varsayılana tıklayın
-1. Bir konum seçmeniz istenecek - `East US 2` kullanın
+Dağıtım süresi değişebilir&#46; Sağlama başarısız olursa hatayı saklayın ve yeniden denemeden önce nedenini giderin&#46; Genel bir sorun giderme adımı olarak dağıtımı silmeyin veya kaynakları kalıcı olarak temizlemeyin&#46;
 
-Şimdi, sağlama işleminin tamamlanması için bekleyin. **Bu işlem 10-15 dakika sürer**
+## 4&#46; Uygulamayı doğrulayın
 
-1. İşlem bittiğinde, konsolunuzda şu gibi bir BAŞARILI mesaj göreceksiniz:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Azure Portal'ınızda artık bu ortam adına sahip sağlanmış bir kaynak grubu olacak:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/tr/02-provisioned-infra.46c706b14f56e0bf.webp)
+Şunun uç noktasını açın&#58; `api_and_frontend`ya da dağıtımın kaynak grubundaki Container App&#39;i [Azure portalında](https://portal.azure.com/)bulun&#46; Oturum açma gerekiyorsa örneğin erişim/kimlik doğrulama yönergelerini izleyin; hızlı bir testi geçmek için kimlik doğrulamayı devre dışı bırakmayın&#46;
 
-1. **Artık dağıtılan altyapıyı ve uygulamayı doğrulamaya hazırsınız**.
+![Açıklama amaçlı uygulama ekranı](../../../../../translated_images/tr/03-test-application.471910da12c3038e.webp)
 
----
+Birkaç [örnek soru](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Şablon Doğrulama
+- Genel bir bilgi sorusu&#46;
+- Yanıtı örneğe yüklenen belgelerde bulunması gereken bir soru&#46;
+- Bu belgelerden yanıtlanamayacak bir soru&#46;
 
-1. Azure Portal [Resource Groups](https://portal.azure.com/#browse/resourcegroups) sayfasını ziyaret edin - istendiğinde giriş yapın
-1. Ortam adınıza ait RG'ye tıklayın - yukarıdaki sayfayı görmelisiniz
+Arayüzün yüklendiğini, API&#39;nin yanıt verdiğini, bilgi getirme işleminin beklenen verileri kullandığını, alıntıların kaynak içeriğiyle eşleştiğini ve yanıtlanamayan soruların uygun şekilde ele alındığını doğrulayın&#46; Başarılı bir `azd up` ileti tek başına bu sonuçları kanıtlamaz&#46;
 
-      - Azure Container Apps kaynağına tıklayın
-      - _Essentials_ bölümünde (sağ üst) Uygulama URL'sine tıklayın
+## 5&#46; Dağıtılan aracıyı inceleyin
 
-1. Şurada olduğu gibi barındırılan uygulama ön yüz UI'sını görmelisiniz:
+Projenizi [Foundry portalında](https://ai.azure.com/)açın&#46; İncelenen portal akışında **Build&#39;i**, ve ardından **Agents&#39;ı**, seçin ve örneğin oluşturduğu aracıyı bulun&#46; Gezinme etiketleri değişebilir&#46;
 
-   ![App](../../../../../translated_images/tr/03-test-application.471910da12c3038e.webp)
+Şunları kaydedin&#58;
 
-1. Birkaç [örnek soru](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md) sormayı deneyin
+- Aracının adı ve sürümü&#46;
+- Yapılandırılmış model dağıtımı&#46;
+- Gerçek yönergeler ve etkinleştirilmiş araçlar&#46;
+- Hangi dosyaların veya arama dizininin bağlı olduğu ve kurulumun başarıyla tamamlanıp tamamlanmadığı&#46;
 
-      1. Sorun: ```Fransa'nın başkenti nedir?``` 
-      1. Sorun: ```İki kişi için 200$ altındaki en iyi çadır nedir ve hangi özellikleri içerir?```
+İncelenen örnek, değerlendirme testleri için `agent_name:agent_version` biçiminde bir aracı tanımlayıcısı kullanır&#46; Eski bir ekran görüntüsündeki klasik aracı/iş parçacığı tanımlayıcısını daha yeni bir API iş akışına kopyalamayın&#46;
 
-1. Aşağıda gösterildiği gibi yanıtlar almalısınız. _Peki bu nasıl çalışıyor?_
+Yüklenen belgeleri, başlattığınız sürümdeki `src/files/` ile karşılaştırın&#46; Önceki ekran görüntülerinde 32 dosya vardı; bu sayı güncel varsayılan olarak garanti edilmez&#46; Örnek müşterilerle ilgili her yanıtın/ürünlerini gerçek sentetik kaynak verilerine göre doğrulayın ve bu alıştırma için gerçek müşteri verilerini yüklemeyin&#46;
 
-      ![App](../../../../../translated_images/tr/03-test-question.521c1e863cbaddb6.webp)
+## 6&#46; Oyun alanıyla karşılaştırın
 
----
+Foundry&#39;de seçilen aracının oyun alanını açın ve aynı bilgi getirme sorusunu sorun&#46; Yapılandırılan aracı sürümünü, araçları, alıntıları ve yanıt kalitesini dağıtılan uygulamayla karşılaştırın&#46;
 
-## 5. Ajan Doğrulama
+Yanıtlar olasılıksaldır; ölçüt, kelimesi kelimesine eşleşme değildir&#46; Sonuçlar önemli ölçüde farklıysa uygulamanın ve oyun alanının aynı projeyi, aracı/sürümünü ve bilgi kaynağını hedeflediğini denetleyin&#46;
 
-Azure Container App, bu şablon için Microsoft Foundry projesinde konuşlandırılan AI Ajanına bağlanan bir uç noktayı dağıtır. Bu ne anlama geliyor, biraz bakalım.
+## 7&#46; Gözlemlenebilirlik ön koşullarını denetleyin
 
-1. Kaynak grubunuzun Azure Portal _Genel Bakış_ sayfasına geri dönün
+Örnekle ilgili [gözlemlenebilirlik kılavuzu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) izleme, değerlendirme ve kırmızı takım testlerinin kurulumunda başvurulacak temel kaynaktır&#46;
 
-1. Listede `Microsoft Foundry` kaynağına tıklayın
+İncelenen altyapı varsayılanlarında Application Insights etkindir, ancak **istemci izleme devre dışıdır** (`ENABLE_AZURE_MONITOR_TRACING=false`)&#46; Bir izleme kaynağı oluşturmak, uygulamanın izleri dışarı aktardığını kanıtlamaz&#46; Modül 5&#39;te izlemeyi etkinleştirme ve test isteği oluşturma ele alınır&#46;
 
-1. Şunu göreceksiniz. `Microsoft Foundry Portal'a Git` butonuna tıklayın.
-   ![Foundry](../../../../../translated_images/tr/04-view-foundry-project.fb94ca41803f28f3.webp)
+Başlangıç/API hatalarını araştırmak için Container App&#39;in uygulama günlüklerini kullanın&#46; Foundry&#39;de aracının kullanılabilir izleme ve gözlemleme görünümlerini inceleyin&#46; Değerlendirme girdileri için ilgili yapılandırma, desteklenen değerlendiriciler,/bölge ve gerçek istekler gerekir; bunların her çalıştırmada otomatik olarak görünmesi garanti edilmez&#46;
 
-1. AI uygulamanız için Foundry Proje sayfasını görmelisiniz
-   ![Project](../../../../../translated_images/tr/05-visit-foundry-portal.d734e98135892d7e.webp)
+Gizlilik, saklama, erişim ve maskeleme gereksinimleri incelenene kadar istem/ve yanıt içeriğinin yakalanmasını devre dışı bırakın&#46;
 
-1. `Agents`'a tıklayın - projenizde konuşlandırılmış varsayılan Ajanı görürsünüz
-   ![Agents](../../../../../translated_images/tr/06-visit-agents.bccb263f77b00a09.webp)
+## 8&#46; Ortam değerlerini anlayın
 
-1. Onu seçin - Ajan detaylarını göreceksiniz. Aşağıdakilere dikkat edin:
+AZD, seçilen ortamı `.azure/<environment-name>/`altında saklar&#46; Kalıcı girdiler ve dağıtım çıktıları şu komutla okunabilir&#58;
 
-      - Ajan varsayılan olarak Dosya Arama kullanır (her zaman)
-      - Ajanın `Knowledge` kısmında 32 dosya yüklendiği yazıyor (dosya arama için)
-      ![Agents](../../../../../translated_images/tr/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Sol menüde `Data+indexes` seçeneğini bulun ve detaylar için tıklayın.
+`azd env get-values` tüm değerleri listeler; bu değerlere hassas yapılandırmalar da dahil olabilir&#46; Bu çıktıyı herkese açık sorun kayıtlarına veya günlüklere yapıştırmayın&#46;
 
-      - Bilgi için yüklenen 32 veri dosyasını görmelisiniz.
-      - Bunlar `src/files` altındaki 12 müşteri dosyası ve 20 ürün dosyasıyla eşleşir
-      ![Data](../../../../../translated_images/tr/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD, komutlarını/kancaları çalıştırırken seçilen ortamı kullanır; işlem ortamı değişkenleri de komutları ve şablonları etkileyebilir&#46; Ancak bu, değerleri üst kabuğunuza veya bağımsız olarak başlatılan tüm Python işlemlerine **aktarmaz&#46;** Örneğin yerel geliştirme için [yönergelerini izleyin&#46;](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Ajanın çalışmasını doğruladınız!**
+Şablon varsayılanları `infra/main.parameters.json` içinde uygulanabilir ve açık yerel değerler olarak görünmeyebilir&#46; Rastgele bir değişken ayarlamak, şablon bu değişkeni kullanmadığı sürece altyapıyı değiştirmez&#46;
 
-1. Ajan yanıtları, bu dosyalardaki bilgiye dayanır.
-1. Bu verilerle ilgili sorular sorabilirsiniz ve doğrulanmış yanıtlar alırsınız.
-1. Örnek: `customer_info_10.json` "Amanda Perez"in yaptığı 3 satın almayı açıklar.
+Örneğin, incelenen model varsayılanlarını açıkça seçmek için&#58;
 
-Tarayıcı sekmesine geri dönün, Container App uç noktasında sorun: `Amanda Perez hangi ürünlere sahip?`. Şöyle bir şey görmelisiniz:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/tr/09-ask-in-aca.4102297fc465a4d5.webp)
+Önce uyumluluğu, kapasiteyi, kullanılabilirliği ve planlanan değişiklikleri inceleyin&#46; Altyapı güncelleştirmeleri için sağlama gerekir; `azd deploy` tek başına yeterli değildir&#46; Desteklenen model değişiklikleri için genellikle uygulamanın tamamını kaldırmak gerekmez&#46;
 
----
+`azd env refresh` erişilebilir bir ortamın dağıtım çıktılarını alır; tüm özel girdileri yeniden oluşturmaz, gizli bilgileri eşitlemez veya yapılandırma yönetiminin yerini almaz&#46;
 
-## 6. Ajan Oyun Alanı
+## 9&#46; Başlangıç durumunuzu kaydedin
 
-Microsoft Foundry'nin yeteneklerine biraz daha sezgi kazanalım ve Ajanı Agents Playground'da deneyelim.
+- [ ] Doğru ortam, abonelik, bölge ve model doğrulandı&#46;
+- [ ] Sağlama, dağıtım ve gerekli kurulum kancaları, çözümlenmemiş hata olmadan tamamlandı&#46;
+- [ ] Uygulamaya erişim, sohbet, bilgi getirme ve alıntılar denetlendi&#46;
+- [ ] Aracının/sürümü ve bilgi kaynağı belirlendi&#46;
+- [ ] Gözlemlenebilirlik ön koşulları ve kalan engeller belgelendi&#46;
 
-1. Microsoft Foundry'de `Agents` sayfasına geri dönün - varsayılan ajan'ı seçin
-1. `Playground'da Deneyin` seçeneğine tıklayın - böyle bir Playground UI elde etmelisiniz
-1. Aynı soruyu sorun: `Amanda Perez hangi ürünlere sahip?`
-
-    ![Data](../../../../../translated_images/tr/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Aynı (veya benzer) yanıtı alırsınız - ancak ayrıca ajan uygulamanızın kalitesi, maliyeti ve performansını anlamak için kullanabileceğiniz ek bilgiler de elde edersiniz. Örneğin:
-
-1. Yanıtın kaynaklandığı veri dosyalarını belirtiyor
-1. Bu dosya etiketlerinin üzerine gelin - veriler sorgunuz ve görüntülenen yanıt ile eşleşiyor mu?
-
-Ayrıca yanıtın altında bir _istatistik_ satırı görürsünüz.
-
-1. Herhangi bir metriğin üzerine gelin - örneğin Güvenlik. Şöyle bir şey görürsünüz
-1. Değerlendirilen güvenlik seviyesi, sizin yanıt güvenliği algınız ile uyumlu mu?
-
-      ![Data](../../../../../translated_images/tr/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Dahili İzlenebilirlik
-
-İzlenebilirlik, uygulamanızı veri üretmek için enstrümante etmekle ilgilidir; bu veriler uygulamanızın operasyonlarını anlamak, hata ayıklamak ve optimize etmek için kullanılır. Bunu anlamak için:
-
-1. `Çalıştırma Bilgilerini Görüntüle` butonuna tıklayın - şu görünümü görmelisiniz. Bu, [Ajan izleme](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) örneğidir. _Ayrıca üst menüde Thread Logs'a tıklayarak da bu görünümü alabilirsiniz_.
-
-   - Ajan tarafından kullanılan işlem adımlarını ve araçları anlayın
-   - Yanıt için toplam Token sayısını (ve çıktı token kullanımı) anlayın
-   - Gecikmeyi ve yürütmenin nerede zaman harcadığını görün
-
-      ![Agent](../../../../../translated_images/tr/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. `Metadata` sekmesine tıklayarak yürütme hakkında ek bilgileri görün, bu bilgiler sorun giderirken yararlı olabilir.
-
-      ![Agent](../../../../../translated_images/tr/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. `Evaluations` sekmesine tıklayarak ajan yanıtı üzerine yapılan otomatik değerlendirmeleri görün. Bunlar güvenlik değerlendirmelerini (örneğin, Kendine zarar verme) ve ajan spesifik değerlendirmeleri (örneğin, Niyet çözümlemesi, Görev uyumu) içerir.
-
-      ![Agent](../../../../../translated_images/tr/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Son olarak, yan menüdeki `Monitoring` sekmesine tıklayın.
-
-      - Görüntülenen sayfada `Kaynak Kullanımı` sekmesini seçin ve metrikleri görün.
-      - Uygulama kullanımını maliyet (tokenlar) ve yük (istekler) açısından takip edin.
-      - Uygulama gecikmesini ilk bayt (girdi işlemi) ve son bayt (çıktı) açısından takip edin.
-
-      ![Agent](../../../../../translated_images/tr/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Ortam Değişkenleri
-
-Şimdiye dek, dağıtımı tarayıcıda gerçekleştirdik ve altyapımızın sağlandığını, uygulamanın çalışır durumda olduğunu doğruladık. Ancak uygulama ile _kod-öncelikli_ çalışmak için, bu kaynaklarla çalışmakta ihtiyaç duyulan ilgili değişkenlerle yerel geliştirme ortamımızı yapılandırmamız gerekiyor. `azd` kullanmak bunu kolaylaştırır.
-
-1. Azure Developer CLI, uygulama dağıtımları için yapılandırma ayarlarını saklamak ve yönetmek için [ortam değişkenlerini kullanır](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash).
-
-1. Ortam değişkenleri `.azure/<env-name>/.env` dosyasında saklanır - bu, onları dağıtım sırasında kullanılan `env-name` ortamına özel yapar ve aynı depoda farklı dağıtım hedefleri arasında ortamları izole etmenize yardımcı olur.
-
-1. Ortam değişkenleri, `azd` komutu belirli bir komutu (ör. `azd up`) yürüttüğünde otomatik olarak yüklenir. Not: `azd` _işletim sistemi düzeyinde_ ortam değişkenlerini (örneğin, kabukta ayarlanmış olanlar) otomatik olarak okumaz - bunun yerine bilgi aktarımı için `azd set env` ve `azd get env` kullanılır.
-
-
-Birkaç komutu deneyelim:
-
-1. Bu ortamda `azd` için ayarlanmış tüm ortam değişkenlerini alın:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Şöyle bir şey görürsünüz:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Belirli bir değeri alın - örneğin, `AZURE_AI_AGENT_MODEL_NAME` değerini ayarlayıp ayarlamadığımızı öğrenin
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Şöyle bir şey görürsünüz - varsayılan olarak ayarlanmamıştı!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. `azd` için yeni bir ortam değişkeni ayarlayın. Burada ajan model adını güncelliyoruz. _Not: yapılan değişiklikler anında `.azure/<env-name>/.env` dosyasına yansır._
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Şimdi değerin ayarlandığını görmeliyiz:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Bazı kaynakların kalıcı olduğunu unutmayın (örneğin, model dağıtımları) ve bunlar için yalnızca `azd up` komutunu çalıştırmak yeniden dağıtım için yeterli olmayabilir. Orijinal dağıtımı kaldırıp, değiştirilen ortam değişkenleri ile yeniden dağıtımı deneyelim.
-
-1. **Yenileme** Daha önce azd şablonunu kullanarak altyapıyı dağıttıysanız - mevcut Azure dağıtımı durumuna göre yerel ortam değişkenlerinin durumunu _yenileyebilirsiniz_:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      Bu, iki veya daha fazla yerel geliştirme ortamı arasında (örneğin, birden fazla geliştiricinin bulunduğu ekip) ortam değişkenlerini _eşitlemenin_ güçlü bir yoludur - konuşlandırılan altyapının ortam değişkeni durumu için temel gerçek olarak hizmet vermesine olanak tanır. Ekip üyeleri, _yenileyerek_ değişkenleri tekrar senkronize hale getirir.
-
----
-
-## 9. Tebrikler 🏆
-
-Az önce bir uçtan uca iş akışını tamamladınız, burada şunları yaptınız:
-
-- [X] Kullanmak İstediğiniz AZD Şablonunu Seçtiniz
-- [X] Şablonu desteklenen bir geliştirme ortamında açtınız
-- [X] Şablonu dağıttınız ve çalıştığını doğruladınız
+Şuradan devam edin&#58; [Bir Şablonu Tersine Mühendislikle İnceleme](3-Deconstruct-AI-Template.md).
 
 ---
 

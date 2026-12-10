@@ -1,470 +1,138 @@
-# 5. Bir Şablonu Özelleştirme
+# 5. Şablonu özelleştirme
 
-!!! tip "BU MODÜLÜN SONUNDA ŞUNLARI YAPABİLECEKSİNİZ"
+[!TIP]
+> **BU MODÜLÜN SONUNDA ŞUNLARI YAPABİLECEKSİNİZ:**
 
-    - [ ] Varsayılan Yapay Zeka Ajanı Yeteneklerini İnceledi
-    - [ ] Kendi dizininizle AI Aramayı Ekledi
-    - [ ] İzleme (Tracing) metriklerini etkinleştirdi ve analiz etti
-    - [ ] Bir değerlendirme çalıştırması gerçekleştirdi
-    - [ ] Bir red-teaming taraması gerçekleştirdi
-    - [ ] **Lab 5: Bir Özelleştirme Planı Oluşturdu** 
-
----
-
-## 5.1 Yapay Zeka Ajanı Yetenekleri
-
-!!! success "Bunu Lab 01'de tamamladık"
-
-- **Dosya Arama**: Bilgi getirme için OpenAI'nin yerleşik dosya araması
-- **Atıflar**: Yanıtlarda otomatik kaynak gösterimi
-- **Özelleştirilebilir Talimatlar**: Ajan davranışı ve kişiliğini değiştirme
-- **Araç Entegrasyonu**: Özel yetenekler için genişletilebilir araç sistemi
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 Bilgi Getirme Seçenekleri
+## 5.1 Bir başlangıç noktası belirleme
 
-!!! task "Bunu tamamlamak için değişiklik yapmamız ve yeniden dağıtmamız gerekiyor"    
-    
-    ```bash title=""
-    # Set environment variables
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+Önceki modüllerde başlattığınız [AI Agents ile çalışmaya başlama](https://github.com/Azure-Samples/get-started-with-ai-agents) deposunu kullanın. Herhangi bir değişiklik yapmadan önce şablon revizyonunu, AZD sürümünü, seçili ortamı, model dağıtımını ve çalışan örnek soruları kaydedin.
 
-    # Upload data and create my index
+Örnek, bir aracıyla desteklenen sohbet uygulaması uygular. Yalnızca ortam değişkenlerini ayarlayarak veya ek yönerge dosyaları kaydederek **bir** iki aracılı perakende sistemine dönüşmez. Ek aracılar, araç işleyicileri, yönlendirme, yetkilendirme ve veri erişimi uygulama kodu gerektirir.
 
-    ```
+Şu anda dağıtılmış aracının yönergelerini ve araçlarını Foundry'de inceleyin. Olgusal bir soru, bilgi getirme gerektiren bir soru ve örnek verilerin yanıtlayamayacağı bir soru deneyin. Akıcı bir yanıtın doğru olduğunu varsaymak yerine alıntıları gerçek kaynak belgelerle karşılaştırarak doğrulayın.
 
----
+## 5.2 Bilgi getirmeyi özelleştirme
 
-**OpenAI File Search (Default):**
+Şablon, dosya tabanlı bilgi getirmeyi ve isteğe bağlı Azure AI Search tümleştirmesini destekler. Dizin oluşturma ve araç yapılandırması için [güncel AI Search kılavuzunu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) izleyin.
 
-- Foundry Ajanlarına yerleşik
-- Otomatik belge işleme ve indeksleme
-- Ek yapılandırma gerekmez
-
-**Azure AI Search (Optional):**
-
-- Hibrit anlamsal ve vektör arama
-- Özel indeks yönetimi
-- Gelişmiş arama yetenekleri
-- Gerektirir `USE_AZURE_AI_SEARCH_SERVICE=true`
-
----
-
-## 5.3 [İzleme & Monitörleme](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "Bunu tamamlamak için değişiklik yapmamız ve yeniden dağıtmamız gerekiyor"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**İzleme:**
-
-- OpenTelemetry entegrasyonu
-- İstek/yanıt takibi
-- Performans metrikleri
-- Microsoft Foundry portalında mevcut
-
-**Günlükleme:**
-
-- Container Apps içindeki uygulama günlükleri
-- İlişkilendirme ID'leriyle yapılandırılmış günlükleme
-- Gerçek zamanlı ve geçmişe yönelik günlük görüntüleme
-
----
-
-## 5.4 [Ajan Değerlendirmesi](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**Yerel Değerlendirme:**
-
-- Kalite değerlendirmesi için yerleşik değerlendiriciler
-- Özel değerlendirme betikleri
-- Performans kıyaslaması
-
-**Sürekli İzleme:**
-
-- Canlı etkileşimlerin otomatik değerlendirmesi
-- Kalite metriklerinin izlenmesi
-- Performans gerilemelerinin tespiti
-
-**CI/CD Entegrasyonu:**
-
-- GitHub Actions iş akışı
-- Otomatikleştirilmiş test ve değerlendirme
-- İstatistiksel karşılaştırmalı testler
-
----
-
-## 5.5 [AI Red Teaming Agent](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI Red Teaming:**
-
-- Otomatik güvenlik taraması
-- Yapay zeka sistemleri için risk değerlendirmesi
-- Çoklu kategorilerde güvenlik değerlendirmesi
-
-**Kimlik Doğrulama:**
-
-- Azure hizmetleri için Yönetilen Kimlik
-- İsteğe bağlı Azure App Service kimlik doğrulaması
-- Geliştirme için temel kimlik doğrulama yedeği
-
-
-
-!!! quote "BU LAB'IN SONUNDA SAHİP OLMANIZ GEREKENLER"
-    - [ ] Senaryo gereksinimlerinizi tanımladı
-    - [ ] Ortam değişkenlerini (config) özelleştirdi
-    - [ ] Ajan talimatlarını (görev) özelleştirdi
-    - [ ] Özelleştirilmiş şablonu (uygulama) dağıttı
-    - [ ] Dağıtımdan sonra görevleri (manuel) tamamladı
-    - [ ] Bir test değerlendirmesi çalıştırdı
-
-This example demonstrates customizing the template for an enterprise retail use case with two specialized agents and multiple model deployments.
-
----
-
-## 5.6 Customize It For You!
-
-### 5.6.1. Senaryo Gereksinimleri
-
-#### **Ajan Dağıtımları:** 
-
-   - Shopper Agent: Müşterilerin ürünleri bulmasına ve karşılaştırmasına yardımcı olur
-   - Loyalty Agent: Müşteri ödüllerini ve promosyonları yönetir
-
-#### **Model Dağıtımları:**
-
-   - `gpt-4.1`: Birincil sohbet modeli
-   - `o3`: Karmaşık sorgular için akıl yürütme modeli
-   - `gpt-4.1-nano`: Basit etkileşimler için hafif model
-   - `text-embedding-3-large`: Arama için yüksek kaliteli embedding'ler
-
-#### **Özellikler:**
-
-   - İzleme ve monitörleme etkinleştirildi
-   - Ürün kataloğu için AI Arama
-   - Kalite güvencesi için değerlendirme çerçevesi
-   - Güvenlik doğrulaması için red teaming
-
----
-
-### 5.6.2 Senaryo Uygulaması
-
-
-#### 5.6.2.1. Dağıtımdan Önce Yapılandırma
-
-Create a setup script (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# Ortam adını ayarla
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# Bölgeyi yapılandır (model kullanılabilirliğine göre seçin)
-azd env set AZURE_LOCATION "eastus2"
-
-# Tüm isteğe bağlı hizmetleri etkinleştir
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# Birincil sohbet modelini yapılandır (gpt-4.1, gpt-4.1'e en yakın mevcut seçenek olarak)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# Geliştirilmiş arama için yerleştirme (embedding) modelini yapılandır
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# Ajan adını ayarla (ilk ajanı oluşturur)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# Arama dizinini yapılandır
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: Ajan Talimatları
-
-Oluşturun `custom-agents/shopper-agent-instructions.md`:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-Oluşturun `custom-agents/loyalty-agent-instructions.md`:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: Dağıtım Betiği
-
-Oluşturun `deploy-retail.sh`:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# Önkoşulları doğrula
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# Ortamı ayarla
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# Seçilen bölgedeki kotayı kontrol et
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# Altyapıyı ve uygulamayı dağıt
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# Dağıtım çıktısını yakala
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# Web uygulamasının URL'sini al
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+Hizmeti etkinleştirmek, bilgi getirme sürecinin yalnızca bir parçasıdır. Kendi verilerinizi yüklemeden önce:
 
-#### 5.6.2.4: Dağıtımdan Sonra Yapılandırma
+1. Belgeleri kullanma izniniz olduğunu doğrulayın ve hassas bilgileri kaldırın.
+2. Bölgenizde desteklenen bir katıştırma modeli seçin ve uyumlu sürümünü, dağıtım türünü ve vektör boyutlarını ayarlayın.
+3. Oluşturun ve/dizini örnekte belgelenen süreci kullanarak doldurun.
+4. Aracının bilgi getirme aracını bu dizini kullanacak şekilde yapılandırın.
+5. Bilgi getirmeyi, alıntıları, yetkilendirmeyi ve ilgili bir belge bulunmadığında gerçekleşen davranışı test edin.
 
-Oluşturun `configure-retail-agents.sh`:
+Boyutları kontrol etmeden ve gerekirse vektörleri yeniden oluşturup `text-embedding-3-small` yeniden dizinlemeden/farklı bir katıştırma modeline geçmeyin. Şu tür bir ad `retail-products` uygulanmış bir katalog veya erişim denetimi ilkesi değildir.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 İzleme ve takip
 
-echo "🔧 Configuring retail agents..."
+Örneğin [gözlemlenebilirlik kılavuzunu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring)izleyin. Gerekli Application Insights kaynağının ve bağlantısının zaten mevcut olduğundan emin olun; altyapı ayarlarını değiştiriyorsanız `azd up`.
 
-# Dağıtım bilgilerini al
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# Manuel yapılandırma talimatları
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: Test ve Doğrulama
+Bir test isteği gönderin, ardından Container App'in uygulama günlüklerini ve Foundry'deki aracının izleme görünümünü inceleyin. Gecikmeyi, araç çağrılarını, hataları ve istek ile iz arasındaki ilişkiyi kontrol edin. Dağıtımın başarılı olmasına bakarak telemetri bağlantısının kurulduğunu varsaymayın.
 
-Oluşturun `test-retail-deployment.sh`:
+Açık rıza, maskeleme, saklama ve erişim denetimlerini özellikle incelemediyseniz `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` devre dışı bırakın. Sıradan uygulama günlükleri zararsız görünse bile izler hassas araç bağımsız değişkenleri veya belge içeriği içerebilir.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 Aracı değerlendirmesi
 
-echo "🧪 Testing retail deployment..."
+Örneğin değerlendirme giriş noktası artık [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py)değil, bir `evals/` dizindir. Örnek kök dizininden, belgelenen gereksinimleri karşılayan bir Python ortamı kullanın:
 
-# Ortam değişkenlerinin ayarlı olduğunu doğrulayın
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# Web uygulamasının kullanılabilirliğini test edin
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# Yapılandırıldıysa değerlendirmeyi çalıştırın
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+Çalıştırmadan önce [değerlendirme ön koşullarını](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md)tamamlayın. Testler yapılandırmayı seçili `.azure/<environment>/.env`ortamdan yükler; amaçlanan ortamın seçili olduğunu doğrulayın. Önemli girdiler şunlardır:
 
-### 5.6.4 Beklenen Sonuçlar
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`, geçerli örneğin gerektirdiği biçimde (incelenen sürüm `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`yargıç modeli dağıtımı olarak kullanılan
 
-Bu uygulama kılavuzunu izledikten sonra şunlara sahip olacaksınız:
+Değerlendirici seçimini, eşikleri, gerekli rolleri ve model maliyetlerini anlamak için testleri inceleyin. Çalıştırmanın tamamlanması, kalite eşiğinin otomatik olarak geçildiği anlamına gelmez; puanları, başarısız/ve hatayla sonuçlanan durumları ve bağlantılı Foundry sonuçlarını inceleyin.
 
-1. **Dağıtılmış Altyapı:**
+### Ayrı AZD Evaluations uzantısı
 
-      - Model dağıtımlarıyla Microsoft Foundry projesi
-      - Web uygulamasını barındıran Container Apps
-      - Ürün kataloğu için AI Search servisi
-      - İzleme için Application Insights
+Yukarıdaki Python testi, **örneğe özgü bir iş akışıdır**. İsteğe bağlı `azure.ai.evaluations` uzantısı, kendine ait `evals/azure.eval.yaml` yapılandırması olan farklı bir iş akışıdır. Ayrı olarak yüklenir ve genel kullanıma sunulan `microsoft.foundry` 1.0 paketine dahil değildir:
 
-2. **İlk Ajan:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - Temel talimatlarla yapılandırılmış Shopper Agent
-      - Dosya arama yeteneği etkinleştirildi
-      - İzleme ve monitörleme yapılandırıldı
+Uzantının eksiksiz kurulum bilgileri için [değerlendirme iş akışlarına ve geçişe](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md)bakın. Agents extension beta.22'den itibaren kaldırılan `azd ai agent eval` komutlarını kullanmayın. Evaluations uzantısını yüklemek, örneğin Python testlerini dönüştürmez veya otomatik olarak bir değerlendirme yapılandırması oluşturmaz.
 
-3. **Özelleştirmeye Hazır:**
+Ayrı bir **GA tarafından barındırılan aracı alıştırması**, için bu atölyenin örneğinin dışında boş bir klasör kullanın ve [Foundry yerelden buluta kılavuzunu](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)izleyin. Bu kılavuz AZD 1.37.0+, `microsoft.foundry` paketini, Python 3.13+ ve güncel uv'yi kullanır. Şunları inceleyeceksiniz: `azure.yaml`, Agent Inspector ile yerel olarak test edecek, uzak bir Foundry derlemesi için kaynak kodunu dağıtacak ve/yapılandırmadan önce bir veri kümesi ile değerlendirme ölçütlerini oluşturup inceleyeceksiniz `azd ai eval init --name quality`. Bu örneğin testlerini bununla değiştirmeyin ve paketi yüklemenin barındırma modelini değiştirdiğini varsaymayın.
 
-      - Loyalty Agent eklemek için çerçeve
-      - Özel talimat şablonları
-      - Test ve doğrulama betikleri
-      - İzleme ve değerlendirme kurulumu
+## 5.5 Yapay zekâ için kırmızı takım testleri ve sürekli değerlendirme
 
-4. **Üretim Hazırlığı:**
+Geçerli örnek şunları sağlar: [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Çalıştırmadan önce ön koşullarını tamamlayın ve hedefi ve maliyetleri inceleyin:
 
-      - Red teaming ile güvenlik taraması
-      - Performans izleme
-      - Kalite değerlendirme çerçevesi
-      - Ölçeklenebilir mimari
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-This example demonstrates how the AZD template can be extended and customized for specific enterprise scenarios while maintaining best practices for security, monitoring, and scalability.
+Yetkili bir test dağıtımı ve sentetik veriler kullanın. Oluşturulan saldırıları ve sonuçları inceleyin; bu tarama, bir uygulamanın güvenli veya uyumlu olduğunu kanıtlamaz.
+
+Ayrıca [gözlemlenebilirlik kılavuzu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) kapsayıcı başlangıcında yapılandırılan sürekli değerlendirmeyi de açıklar. Bu, oluşturulmuş test trafiğini değil gerçek kullanıcı etkileşimlerini değerlendirir ve değerlendirici desteği bölgeye göre değişir. Etkileşim yoksa değerlendirme girdisi de olmaz. Her dağıtımın aynı varsayılan ayarlara sahip olduğunu varsaymak yerine yüklenen örnek sürümünü ve değerlendirici yapılandırmasını doğrulayın.
+
+Kimlik doğrulama, değerlendirmeden ayrıdır. Örnekte belgelenen kimlik ve/erişim kurulum adımlarını izleyin. Herkese açık bir uç noktayı korumak için güvenilebilecek, belgelenmiş bir “temel kimlik doğrulama yedeği” yoktur.
+
+## 5.6 Tasarım alıştırması: perakende özelleştirmesi
+
+> [!WARNING]
+> **Tasarım alıştırmasıdır; tamamlanmış bir dağıtım değildir**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+Şunları ele alan kısa bir plan yazın:
+
+| Alan | Karar ve toplanacak kanıtlar |
+|------|----------------------------------|
+| Aracı sorumlulukları | Tek bir aracıyla başlayın veya Ayrı Shopper ve Loyalty aracılarını ve yönlendirme mantığını gerekçelendirin |
+| Veriler | Sentetik bir katalog tanımlayın/ödül veri kümesi ve güncellemelerin sorumluluğunu belirleyin |
+| Araçlar | Önce salt okunur işleyicileri uygulayın; yazma işlemleri için yetkilendirme ve doğrulamayı belirtin |
+| Modeller | Kullanılabilir model/sürümünü seçin/SKU birleşimlerini ve kotayı doğrulayın; kullanılmayacak modelleri sağlamaktan kaçının |
+| Bilgi getirme | Dizin oluşturmayı, katıştırma boyutlarını, alıntıları ve belge düzeyinde erişim denetimlerini tanımlayın |
+| Değerlendirme | Açık eşiklerle beklenen yanıt, desteklenmeyen soru, araç kullanımı ve güvenlik senaryoları ekleyin |
+| Operasyonlar | Telemetriyi, gecikme/ve hata bütçelerini, maliyet sınırlarını ve temizleme sorumluluğunu tanımlayın |
+
+Kaydetmek `custom-agents/shopper-agent-instructions.md` örneğin bunu yüklemesini sağlamaz. Şunu oluşturan uygulama kodunu bulun:/aracıyı günceller; incelediğiniz yönergeleri oraya bağlayın ve test etmeden önce ortaya çıkan aracı sürümünü doğrulayın. Yönergeler, uygulamadığınız verilere veya araçlara erişim izni veremez.
+
+Her seferinde tek bir değişiklik uygulayın, etkilenen bileşenleri yeniden dağıtın ve başlangıç sorularınızı ve değerlendirmelerinizi yeniden çalıştırın. Karşılaştırma için çalışan bir revizyonu saklayın. Mimari fikir edinmek için [perakende taslağına](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md)bakın; bu da eksiksiz bir perakende uygulaması değildir.
+
+> [!NOTE]
+> **BU LABORATUVARIN SONUNDA ŞUNLARA SAHİP OLMANIZ GEREKİR**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+Şuraya devam edin: [Altyapıyı kaldırma](6-Teardown-Infrastructure.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Feragatname**:
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı Yapay Zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba gösteriyor olsak da, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belge, kendi dilindeki haliyle yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanılması sonucunda ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumdan sorumlu değiliz.
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

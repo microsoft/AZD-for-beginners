@@ -1,191 +1,195 @@
-# Authentication Patterns and Managed Identity
+# Kimlik Doğrulama Örüntüleri ve Yönetilen Kimlik
 
-⏱️ **Estimated Time**: 45-60 minutes | 💰 **Cost Impact**: Free (no additional charges) | ⭐ **Complexity**: Intermediate
+⏱️ **Tahmini Süre**: 45-60 dakika okuma; alıştırmaları uygulamak için ek süre ayırın | 💰 **Maliyet Etkisi**: Kimlik/RBAC ücretsizdir; dağıtılan işlem kaynakları, depolama ve Key Vault ücretlendirilir | ⭐ **Karmaşıklık**: Orta
 
-**📚 Learning Path:**
-- ← Previous: [Configuration Management](configuration.md) - Yönetim ortam değişkenleri ve sırlar
-- 🎯 **You Are Here**: Kimlik Doğrulama & Güvenlik (Yönetilen Kimlik, Key Vault, güvenli desenler)
-- → Next: [First Project](first-project.md) - İlk AZD uygulamanızı oluşturun
-- 🏠 [Course Home](../../README.md)
+> Şu tarihe göre gözden geçirilmiştir: `azd 1.37.2` (Kasım 2026). Bu ders şunları içerir: **tamamı indirilebilir bir şablon olmayan açıklayıcı entegrasyon parçacıkları `secure-app` şablon**. Dağıtımdan önce başvurulan dosyaları oluşturun, uygun altyapıyı sağlayın ve yer tutucuları değiştirin. İnceleme sırasında hiçbir Azure kaynağı oluşturulmadı.
+
+**📚 Öğrenme Yolu:**
+- ← Önceki: [Yapılandırma Yönetimi](configuration.md) - Ortam değişkenlerini ve gizli dizileri yönetme
+- 🎯 **Buradasınız**: Kimlik Doğrulama ve Güvenlik (Yönetilen Kimlik, Key Vault, güvenli örüntüler)
+- → Sonraki: [Altyapı Olarak Kod](../chapter-04-infrastructure/README.md) - Kaynakları sağlama ve dağıtma
+- 🏠 [Kurs Ana Sayfası](../../README.md)
 
 ---
 
-## What You'll Learn
+## Neler Öğreneceksiniz
 
-Bu dersi tamamlayarak şunları öğreneceksiniz:
-- Azure kimlik doğrulama desenlerini anlayın (anahtarlar, bağlantı dizeleri, yönetilen kimlik)
-- Parolasız kimlik doğrulama için **Yönetilen Kimlik** uygulayın
-- **Azure Key Vault** entegrasyonu ile sırları güvenceye alın
-- AZD dağıtımları için **rol tabanlı erişim denetimi (RBAC)** yapılandırın
-- Container Apps ve Azure hizmetlerinde güvenlik en iyi uygulamalarını uygulayın
-- Anahtar tabanlı kimlik doğrulamadan kimlik tabanlı kimlik doğrulamaya geçiş yapın
+Bu dersi tamamladığınızda şunları yapabileceksiniz:
+- Azure kimlik doğrulama örüntülerini anlama (anahtarlar, bağlantı dizeleri, yönetilen kimlik)
+- Şunları uygulama: **Yönetilen Kimlik** parolasız kimlik doğrulama için
+- Gizli dizileri şu yöntemle güvenli hâle getirme: **Azure Key Vault** entegrasyonu
+- Şunları yapılandırma: **rol tabanlı erişim denetimi (RBAC)** AZD dağıtımları için
+- Container Apps ve Azure hizmetlerinde güvenlik en iyi uygulamalarını hayata geçirme
+- Anahtar tabanlı kimlik doğrulamadan kimlik tabanlı kimlik doğrulamaya geçiş yapma
 
-## Why Managed Identity Matters
+## Yönetilen Kimlik Neden Önemlidir?
 
-### The Problem: Traditional Authentication
+### Sorun: Geleneksel Kimlik Doğrulama
 
-**Before Managed Identity:**
+**Yönetilen Kimlik Öncesi:**
 ```javascript
-// ❌ GÜVENLİK RİSKİ: Koda gömülü gizli bilgiler
+// ❌ SECURITY RISK: Hardcoded secrets in code
 const connectionString = "Server=mydb.database.windows.net;User=admin;Password=P@ssw0rd123";
 const storageKey = "xK7mN9pQ2wR5tY8uI0oP3aS6dF1gH4jK...";
 const cosmosKey = "C2x7B9n4M1p8Q5w3E6r0T2y5U8i1O4p7...";
 ```
 
-**Problems:**
-- 🔴 **Kodda, yapılandırma dosyalarında, ortam değişkenlerinde açığa çıkan sırlar**
-- 🔴 **Kimlik bilgisi döndürümleri** kod değişiklikleri ve yeniden dağıtım gerektirir
-- 🔴 **Denetim kabusu** - kim, neye, ne zaman erişti?
-- 🔴 **Yayılma** - sırlar birden çok sistemde dağınık
-- 🔴 **Uyumluluk riskleri** - güvenlik denetimlerinde başarısız olur
+**Sorunlar:**
+- 🔴 **Açığa çıkan gizli diziler** kodda, yapılandırma dosyalarında ve ortam değişkenlerinde
+- 🔴 **Kimlik bilgilerini döndürme** kod değişiklikleri ve yeniden dağıtım gerektirir
+- 🔴 **Denetim kâbusu** - kim, neye, ne zaman erişti?
+- 🔴 **Dağınıklık** - gizli diziler farklı sistemlere dağılmış durumda
+- 🔴 **Uyumluluk riskleri** - güvenlik denetimlerinden geçemez
 
-### The Solution: Managed Identity
+### Çözüm: Yönetilen Kimlik
 
-**After Managed Identity:**
+**Yönetilen Kimlik Sonrası:**
 ```javascript
-// ✅ GÜVENLİ: Kod içinde gizli bilgi yok
+// ✅ SECURE: No secrets in code
 const credential = new DefaultAzureCredential();
 const client = new BlobServiceClient(
   "https://mystorageaccount.blob.core.windows.net",
-  credential  // Azure kimlik doğrulamayı otomatik olarak yönetir
+  credential  // Azure automatically handles authentication
 );
 ```
 
-**Benefits:**
-- ✅ **Kodda veya yapılandırmada sıfır sır**
-- ✅ **Otomatik döndürme** - Azure bunu yönetir
-- ✅ **Tam denetim izi** Microsoft Entra ID günlüklerinde
-- ✅ **Merkezi güvenlik** - Azure Portal'da yönetin
+**Avantajlar:**
+- ✅ **Sıfır gizli dizi** kodda veya yapılandırmada
+- ✅ **Otomatik döndürme** - bunu Azure yönetir
+- ✅ **Eksiksiz denetim izi** Microsoft Entra ID günlüklerinde
+- ✅ **Merkezi güvenlik** - Azure Portal'dan yönetin
 - ✅ **Uyumluluğa hazır** - güvenlik standartlarını karşılar
 
-**Analogy**: Geleneksel kimlik doğrulama, farklı kapılar için birden çok fiziksel anahtar taşımaya benzer. Yönetilen Kimlik, kim olduğunuza göre otomatik olarak erişim veren bir güvenlik kartına benzer — kaybolacak, kopyalanacak veya döndürülecek anahtar yok.
+**Benzetme**: Geleneksel kimlik doğrulama, farklı kapılar için birden fazla fiziksel anahtar taşımak gibidir. Yönetilen Kimlik ise kim olduğunuza göre otomatik olarak erişim sağlayan bir güvenlik kartına sahip olmak gibidir; kaybedilecek, kopyalanacak veya döndürülecek anahtar yoktur.
 
 ---
 
-## Architecture Overview
+## Mimariye Genel Bakış
 
-### Authentication Flow with Managed Identity
+### Yönetilen Kimlikle Kimlik Doğrulama Akışı
 
 ```mermaid
 sequenceDiagram
-    participant App as Uygulamanız<br/>(Konteyner Uygulaması)
-    participant MI as Yönetilen Kimlik<br/>(Microsoft Entra ID)
-    participant KV as Anahtar Kasası
-    participant Storage as Azure Depolama
-    participant DB as Azure SQL Veritabanı
+    participant App as Your Application<br/>(Container App)
+    participant MI as Managed Identity<br/>(Microsoft Entra ID)
+    participant KV as Key Vault
+    participant Storage as Azure Storage
+    participant DB as Azure SQL
     
-    App->>MI: Erişim belirteci isteği<br/>(otomatik)
-    MI->>MI: Kimliği doğrula<br/>(parola gerekmez)
-    MI-->>App: Belirteci döndür<br/>(1 saat geçerli)
+    App->>MI: Request access token<br/>(automatic)
+    MI->>MI: Verify identity<br/>(no password needed)
+    MI-->>App: Return token for requested audience<br/>(lifetime varies)
     
-    App->>KV: Gizli değeri al<br/>(belirteç kullanılarak)
-    KV->>KV: RBAC izinlerini kontrol et
-    KV-->>App: Gizli değeri döndür
+    App->>KV: Get secret<br/>(using token)
+    KV->>KV: Check RBAC permissions
+    KV-->>App: Return secret value
     
-    App->>Storage: Blob yükle<br/>(belirteç kullanılarak)
-    Storage->>Storage: RBAC izinlerini kontrol et
-    Storage-->>App: Başarılı
+    App->>Storage: Upload blob<br/>(using token)
+    Storage->>Storage: Check RBAC permissions
+    Storage-->>App: Success
     
-    App->>DB: Veri sorgula<br/>(belirteç kullanılarak)
-    DB->>DB: SQL izinlerini kontrol et
-    DB-->>App: Sonuçları döndür
+    App->>DB: Query data<br/>(using token)
+    DB->>DB: Check SQL permissions
+    DB-->>App: Return results
     
-    Note over App,DB: Tüm kimlik doğrulama işlemleri şifresiz!
+    Note over App,DB: Request a separate token for each service audience;<br/>SDK credentials handle caching and renewal
 ```
 
-### Types of Managed Identities
+### Yönetilen Kimlik Türleri
 
 ```mermaid
 graph TB
-    MI[Yönetilen Kimlik]
-    SystemAssigned[Sistem Atanmış Kimlik]
-    UserAssigned[Kullanıcı Atanmış Kimlik]
+    MI[Managed Identity]
+    SystemAssigned[System-Assigned Identity]
+    UserAssigned[User-Assigned Identity]
     
     MI --> SystemAssigned
     MI --> UserAssigned
     
-    SystemAssigned --> SA1[Yaşam döngüsü kaynağa bağlı]
-    SystemAssigned --> SA2[Otomatik oluşturma/silme]
-    SystemAssigned --> SA3[Tek kaynak için en uygun]
+    SystemAssigned --> SA1[Lifecycle tied to resource]
+    SystemAssigned --> SA2[Automatic creation/deletion]
+    SystemAssigned --> SA3[Best for single resource]
     
-    UserAssigned --> UA1[Bağımsız yaşam döngüsü]
-    UserAssigned --> UA2[Manuel oluşturma/silme]
-    UserAssigned --> UA3[Kaynaklar arasında paylaşılan]
+    UserAssigned --> UA1[Independent lifecycle]
+    UserAssigned --> UA2[Manual creation/deletion]
+    UserAssigned --> UA3[Shared across resources]
     
     style SystemAssigned fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style UserAssigned fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
 ```
 
-| Feature | System-Assigned | User-Assigned |
+| Özellik | Sistem Atamalı | Kullanıcı Atamalı |
 |---------|----------------|---------------|
-| **Lifecycle** | Kaynağa bağlı | Bağımsız |
-| **Creation** | Kaynakla birlikte otomatik | Elle oluşturma |
-| **Deletion** | Kaynakla birlikte silinir | Kaynak silindikten sonra kalıcı |
-| **Sharing** | Sadece bir kaynak | Birden fazla kaynaktan paylaşılabilir |
-| **Use Case** | Basit senaryolar | Karmaşık çok-kaynaklı senaryolar |
-| **AZD Default** | ✅ Önerilir | İsteğe bağlı |
+| **Yaşam döngüsü** | Kaynağa bağlı | Bağımsız |
+| **Oluşturma** | Kaynakla birlikte otomatik | Elle oluşturulur |
+| **Silme** | Kaynakla birlikte silinir | Kaynak silindikten sonra da kalır |
+| **Paylaşım** | Yalnızca bir kaynak | Birden fazla kaynak |
+| **Kullanım durumu** | Basit senaryolar | Karmaşık, çok kaynaklı senaryolar |
+| **Şablon seçimi** | Altyapıda tanımlanır | Altyapıda tanımlanır |
 
 ---
 
-## Prerequisites
+## Ön Koşullar
 
-### Required Tools
+### Gerekli Araçlar
 
-Önceki derslerden bunları zaten kurmuş olmalısınız:
+Önceki derslerde aşağıdakileri zaten yüklemiş olmalısınız:
 
 ```bash
-# Azure Developer CLI'yi doğrulayın
+# Verify Azure Developer CLI
 azd version
-# ✅ Beklenen: azd sürüm 1.0.0 veya daha yüksek
+# ✅ Expected: azd version 1.0.0 or higher
 
-# Azure CLI'yi doğrulayın
+# Verify Azure CLI
 az --version
-# ✅ Beklenen: azure-cli 2.50.0 veya daha yüksek
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
-### Azure Requirements
+### Azure Gereksinimleri
 
-- Aktif bir Azure aboneliği
-- İzinler:
-  - Yönetilen kimlikler oluşturmak
-  - RBAC rolleri atamak
-  - Key Vault kaynakları oluşturmak
-  - Container Apps dağıtmak
+- Etkin Azure aboneliği
+- Şu işlemler için izinler:
+  - Yönetilen kimlikler oluşturma
+  - RBAC rolleri atama
+  - Key Vault kaynakları oluşturma
+  - Container Apps dağıtma
 
-### Knowledge Prerequisites
+### Ön Koşul Bilgisi
 
-Aşağıları tamamlamış olmalısınız:
-- [Installation Guide](installation.md) - AZD kurulumu
-- [AZD Basics](azd-basics.md) - Temel kavramlar
-- [Configuration Management](configuration.md) - Ortam değişkenleri
+Şu bölümleri tamamlamış olmalısınız:
+- [Kurulum Kılavuzu](../chapter-01-foundation/installation.md) - AZD kurulumu
+- [AZD Temelleri](../chapter-01-foundation/azd-basics.md) - Temel kavramlar
+- [Yapılandırma Yönetimi](configuration.md) - Ortam değişkenleri
 
 ---
 
-## Lesson 1: Understanding Authentication Patterns
+## Ders 1: Kimlik Doğrulama Örüntülerini Anlama
 
-### Pattern 1: Connection Strings (Legacy - Avoid)
+### Örüntü 1: Bağlantı Dizeleri (Eski yöntem - Kaçının)
 
-**How it works:**
+**Nasıl çalışır:**
 ```bash
-# Bağlantı dizesi kimlik bilgileri içeriyor
+# Connection string contains credentials
 STORAGE_CONNECTION_STRING="DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=xK7mN9pQ2wR5..."
 COSMOS_CONNECTION_STRING="AccountEndpoint=https://myaccount.documents.azure.com:443/;AccountKey=C2x7..."
 SQL_CONNECTION_STRING="Server=myserver.database.windows.net;User=admin;Password=P@ssw0rd..."
 ```
 
-**Problems:**
-- ❌ Ortam değişkenlerinde görünen sırlar
-- ❌ Dağıtım sistemlerinde kayıt altına alınmış olabilir
-- ❌ Döndürmesi zor
-- ❌ Erişim denetim izi yok
+**Sorunlar:**
+- ❌ Gizli diziler ortam değişkenlerinde görünür
+- ❌ Dağıtım sistemlerinde günlüğe kaydedilir
+- ❌ Döndürmesi zordur
+- ❌ Erişim denetim izi yoktur
 
-**When to use:** Sadece yerel geliştirme için, üretimde asla.
+**Ne zaman kullanılır?:** Hedef hizmet anahtar tabanlı kimlik doğrulama gerektirdiğinde. Destekleniyorsa kimlik doğrulamayı tercih edin; aksi takdirde anahtarları güvenli biçimde saklayın ve üretim ortamı da dahil olmak üzere düzenli olarak döndürün.
 
 ---
 
-### Pattern 2: Key Vault References (Better)
+### Örüntü 2: Key Vault Başvuruları (Daha iyi)
 
-**How it works:**
+**Nasıl çalışır:**
+**Kısmi Bicep parçacıkları:** gerekli kasa alanları, Container App kimliği ve onun `configuration.secrets` girdisi belirtilmemiştir. `secretRef` bir Container App gizli dizisini adlandırır; bu **tek başına** bir Key Vault URI'si değildir. Key Vault kullanmak için adlandırılmış bu gizli diziyi şunlarla tanımlayın: `keyVaultUrl` ve yetkilendirilmiş bir `identity`.
+
 ```bicep
 // Store secret in Key Vault
 resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
@@ -204,22 +208,24 @@ env: [
 ]
 ```
 
-**Benefits:**
-- ✅ Sırlar güvenli şekilde Key Vault'ta depolanır
-- ✅ Merkezi sır yönetimi
+**Avantajlar:**
+- ✅ Gizli diziler Key Vault'ta güvenli biçimde saklanır
+- ✅ Merkezi gizli dizi yönetimi
 - ✅ Kod değişikliği olmadan döndürme
 
-**Limitations:**
-- ⚠️ Hâlâ anahtar/parola kullanımı var
-- ⚠️ Key Vault erişimini yönetmeniz gerekiyor
+**Sınırlamalar:**
+- ⚠️ Hâlâ anahtarlar/parolalar kullanılıyor
+- ⚠️ Key Vault erişimini yönetmek gerekir
 
-**When to use:** Bağlantı dizelerinden yönetilen kimliğe geçiş adımı.
+**Ne zaman kullanılır?:** Bağlantı dizelerinden yönetilen kimliğe geçiş adımı.
 
 ---
 
-### Pattern 3: Managed Identity (Best Practice)
+### Örüntü 3: Yönetilen Kimlik (En İyi Uygulama)
 
-**How it works:**
+**Nasıl çalışır:**
+**Kısmi Bicep:** kimlik bloğunu tamamlanmış bir Container App ile birleştirin ve şunları sağlayın: `storageAccount` ve rol tanımını. Rol ataması için ayrıca belirleyici bir değer gerekir: `name`.
+
 ```bicep
 // Enable managed identity
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -231,17 +237,19 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 // Grant permissions
 resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storageAccount.id, containerApp.id, storageBlobDataContributorRole)
   scope: storageAccount
   properties: {
     roleDefinitionId: storageBlobDataContributorRole
     principalId: containerApp.identity.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 ```
 
-**Application code:**
+**Uygulama kodu:**
 ```javascript
-// Gizli bilgiye ihtiyaç yok!
+// No secrets needed!
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
 
@@ -252,33 +260,33 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-**Benefits:**
-- ✅ Kod/yapılandırmada sıfır sır
-- ✅ Otomatik kimlik bilgisi döndürme
-- ✅ Tam denetim izi
+**Avantajlar:**
+- ✅ Kodda sıfır gizli dizi/yapılandırmada
+- ✅ Kimlik bilgilerinin otomatik döndürülmesi
+- ✅ Eksiksiz denetim izi
 - ✅ RBAC tabanlı izinler
 - ✅ Uyumluluğa hazır
 
-**When to use:** Üretim uygulamaları için her zaman.
+**Ne zaman kullanılır?:** Microsoft Entra kimlik doğrulamasını destekleyen hizmetlere erişen, Azure'da barındırılan uygulamalar için tercih edin.
 
 ---
 
-### Pattern 4: Service Principals (CI/CD & Automation)
+### Örüntü 4: Hizmet Sorumluları (CI/CD ve Otomasyon)
 
-Yönetilen kimlik, Azure içinde çalışan kaynaklar için altın standarttır. Peki ya Azure dışında çalışanlar — bir build ajanındaki CI/CD boru hattı veya etkileşimli oturum kullanamayan dizüstü bilgisayarınızda çalışan bir betik? İşte burada bir **service principal** devreye girer: otomatik bir işlemin oturum açabileceği kendi kimlik bilgilerine sahip insan olmayan bir kimlik.
+Yönetilen kimlik, altın standarttır *Azure içinde çalışan kaynaklar için*. Peki ya şurada çalışanlar **Azure dışında** Azure—örneğin bir derleme aracısındaki CI/CD işlem hattı veya etkileşimli oturum açmanızı kullanamayan dizüstü bilgisayarınızdaki bir betik? Böyle durumlarda **hizmet sorumlusu** devreye girer: otomatik bir işlemin oturum açmak için kullanabileceği, kendi kimlik bilgilerine sahip insan dışı bir kimlik.
 
-**How it works:**
+**Nasıl çalışır:**
 
-Bir resource group ile sınırlı (en az ayrıcalık) bir service principal oluşturun:
+Bir kaynak grubuyla sınırlandırılmış hizmet sorumlusu oluşturun (en az ayrıcalık):
 
 ```bash
 az ad sp create-for-rbac \
   --name "myapp-cicd" \
   --role contributor \
-  --scopes /subscriptions/<sub-id>/resourceGroups/<rg-name>
+  --scopes "/subscriptions/<sub-id>/resourceGroups/<rg-name>"
 ```
 
-Bu bir client ID, client secret ve tenant ID yazdırır. azd bunlarla etkileşimsiz oturum açabilir:
+Bu işlem bir istemci kimliği, istemci gizli dizisi ve kiracı kimliği yazdırır. azd bunlarla etkileşimsiz olarak oturum açabilir:
 
 ```bash
 azd auth login \
@@ -287,7 +295,7 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-**Uzun ömürlü client secret yerine federated credentials (OIDC) tercih edin.** Uzun ömürlü bir client secret yerine bir federated credential yapılandırarak boru hattının kısa ömürlü bir token takas etmesini sağlayın — sızabilecek veya döndürülecek gizli bir değer yok:
+**Birleşik kimlik bilgilerini tercih edin (OIDC) gizli diziler yerine.** Uzun ömürlü bir istemci gizli dizisi yerine, işlem hattının kısa ömürlü bir belirteç almasını sağlayan birleşik bir kimlik bilgisi yapılandırın; böylece sızdırılacak veya döndürülecek gizli dizi olmaz:
 
 ```bash
 azd auth login \
@@ -296,33 +304,33 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-> `azd pipeline config` bunu sizin için otomatik olarak ayarlar. [Bölüm 8](../chapter-08-production/production-ai-practices.md) içindeki CI/CD uygulamalarına bakın.
+> `azd pipeline config` bunu sizin için otomatik olarak ayarlar. CI/CD kılavuzları için bkz. [Bölüm 8](../chapter-08-production/production-ai-practices.md).
 
-**Benefits:**
-- ✅ Azure dışında da çalışır (build ajanları, yerel sunucular, diğer bulutlar)
-- ✅ Tek bir resource group ile sınırlandırılabilir
-- ✅ Federated (OIDC) çeşidi saklanan bir sır kullanmaz
+**Avantajlar:**
+- ✅ Azure dışında çalışır (derleme aracıları, şirket içi sistemler, diğer bulutlar)
+- ✅ Tek bir rolle, tek bir kaynak grubuyla sınırlandırılabilir
+- ✅ Birleşik (OIDC) seçeneği saklanan gizli dizi kullanmaz
 
-**Trade-offs:**
-- ⚠️ Sır tabanlı varyant dikkatli saklama ve döndürme gerektirir
-- ⚠️ Sızan bir sır, SP'nin yapabileceği her şeyi verir — kapsamları dar tutun
+**Ödünleşimler:**
+- ⚠️ Gizli dizi tabanlı seçenek, dikkatli saklama ve döndürme gerektirir
+- ⚠️ Sızdırılan bir gizli dizi, hizmet sorumlusunun yapabildiği her şeye izin verir; kapsamları dar tutun
 
-**When to use:** Yönetilen kimlik kullanamayan CI/CD boru hatları ve otomasyon. Her zaman client secret yerine **federated/OIDC** varyantını tercih edin ve iş yükü Azure içinde çalışıyorsa yönetilen kimliği tercih edin.
+**Ne zaman kullanılır?:** CI/CD işlem hatları ve yönetilen kimlik kullanamayan otomasyon. Her zaman **birleşik/OIDC** seçeneğini istemci gizli dizisine tercih edin; iş yükü Azure içinde çalışıyorsa yönetilen kimliği tercih edin.
 
-**Storing credentials safely:**
-- Asla sırları commit etmeyin — boru hattınızın gizli deposunu kullanın (GitHub Actions secrets, Azure DevOps variable groups / Key Vault).
-- SP'yi ihtiyaç duyduğu en küçük rol ve resource group ile sınırlandırın.
-- Bir son kullanma tarihi belirleyin ve döndürün ya da OIDC ile sırrı tamamen ortadan kaldırın.
+**Kimlik bilgilerini güvenle saklama:**
+- Gizli dizileri asla depoya göndermeyin; işlem hattınızın gizli dizi deposunu kullanın (GitHub Actions gizli dizileri, Azure DevOps değişken grupları / Key Vault).
+- Hizmet sorumlusunu, ihtiyaç duyduğu en dar rol ve kaynak grubuyla sınırlandırın.
+- Bir sona erme tarihi belirleyip gizli diziyi döndürün veya OIDC ile tamamen ortadan kaldırın.
 
 ---
 
-## Lesson 2: Implementing Managed Identity with AZD
+## Ders 2: AZD ile Yönetilen Kimliği Uygulama
 
-### Step-by-Step Implementation
+### Adım Adım Uygulama
 
-Gelin Azure Storage ve Key Vault'a erişmek için yönetilen kimlik kullanan güvenli bir Container App oluşturalım.
+Aşağıdaki parçacıklar, yönetilen kimliğin bir Container App projesine nasıl entegre edileceğini gösterir. Bunlar **kopyalayıp çalıştırabileceğiniz başlangıç dosyaları değildir;**: Storage modülü, tam yönetilen ortam/kayıt defteri altyapısı, Dockerfile ve parametre dosyası burada eksiksiz olarak sağlanmamıştır. Çalışan bir Container Apps şablonuyla başlayıp bu örüntüleri birleştirin; kayıt defteri yapılandırmasını ve hizmet etiketlerini koruyun.
 
-### Project Structure
+### Proje Yapısı
 
 ```
 secure-app/
@@ -341,7 +349,7 @@ secure-app/
     └── Dockerfile
 ```
 
-### 1. Configure AZD (azure.yaml)
+### 1. AZD'yi Yapılandırma (azure.yaml)
 
 ```yaml
 name: secure-app
@@ -354,18 +362,20 @@ services:
     language: js
     host: containerapp
 
-# Enable managed identity (AZD handles this automatically)
+# Managed identity must be enabled in the infrastructure, not by this YAML.
 ```
 
-### 2. Infrastructure: Enable Managed Identity
+### 2. Altyapı: Yönetilen Kimliği Etkinleştirme
 
-**File: `infra/main.bicep`**
+**Dosya: `infra/main.bicep`**
 
 ```bicep
 targetScope = 'subscription'
 
 param environmentName string
 param location string = 'eastus'
+param containerAppsEnvironmentId string
+param containerImage string
 
 var tags = { 'azd-env-name': environmentName }
 
@@ -408,6 +418,8 @@ module containerApp './app/container-app.bicep' = {
     tags: tags
     storageAccountName: storage.outputs.name
     keyVaultName: keyVault.outputs.name
+    containerAppsEnvironmentId: containerAppsEnvironmentId
+    containerImage: containerImage
   }
 }
 
@@ -418,7 +430,8 @@ module storageRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'  // Storage Blob Data Contributor
-    targetResourceId: storage.outputs.id
+    targetResourceType: 'storage'
+    targetResourceName: storage.outputs.name
   }
 }
 
@@ -429,7 +442,8 @@ module kvRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: '4633458b-17de-408a-b874-0445c86b69e6'  // Key Vault Secrets User
-    targetResourceId: keyVault.outputs.id
+    targetResourceType: 'keyvault'
+    targetResourceName: keyVault.outputs.name
   }
 }
 
@@ -439,9 +453,9 @@ output AZURE_KEY_VAULT_NAME string = keyVault.outputs.name
 output APP_URL string = containerApp.outputs.url
 ```
 
-### 3. Container App with System-Assigned Identity
+### 3. Sistem Atamalı Kimlik Kullanan Container App
 
-**File: `infra/app/container-app.bicep`**
+**Dosya: `infra/app/container-app.bicep`**
 
 ```bicep
 param name string
@@ -449,15 +463,18 @@ param location string
 param tags object = {}
 param storageAccountName string
 param keyVaultName string
+param containerAppsEnvironmentId string
+param containerImage string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   name: name
   location: location
-  tags: tags
+  tags: union(tags, { 'azd-service-name': 'api' })
   identity: {
     type: 'SystemAssigned'  // 🔑 Enable managed identity
   }
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -468,7 +485,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Must exist; configure registry credentials for private images
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -496,18 +513,28 @@ output id string = containerApp.id
 output url string = 'https://${containerApp.properties.configuration.ingress.fqdn}'
 ```
 
-### 4. RBAC Role Assignment Module
+### 4. RBAC Rol Atama Modülü
 
-**File: `infra/core/role-assignment.bicep`**
+**Dosya: `infra/core/role-assignment.bicep`**
 
 ```bicep
 param principalId string
 param roleDefinitionId string  // Azure built-in role ID
-param targetResourceId string
+@allowed(['storage', 'keyvault'])
+param targetResourceType string
+param targetResourceName string
 
-resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(principalId, roleDefinitionId, targetResourceId)
-  scope: resourceId('Microsoft.Resources/resourceGroups', resourceGroup().name)
+// Typed existing resources give Bicep a valid resource scope, not a string ID.
+resource storageTarget 'Microsoft.Storage/storageAccounts@2023-01-01' existing = {
+  name: targetResourceName
+}
+resource vaultTarget 'Microsoft.KeyVault/vaults@2023-02-01' existing = {
+  name: targetResourceName
+}
+
+resource storageAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'storage') {
+  name: guid(storageTarget.id, principalId, roleDefinitionId)
+  scope: storageTarget
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
     principalId: principalId
@@ -515,12 +542,22 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-output id string = roleAssignment.id
+resource vaultAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'keyvault') {
+  name: guid(vaultTarget.id, principalId, roleDefinitionId)
+  scope: vaultTarget
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
+    principalId: principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+// This module assigns at the target resource scope, not the whole resource group.
 ```
 
-### 5. Application Code with Managed Identity
+### 5. Yönetilen Kimlik Kullanan Uygulama Kodu
 
-**File: `src/app.js`**
+**Dosya: `src/app.js`**
 
 ```javascript
 const express = require('express');
@@ -531,29 +568,29 @@ const { SecretClient } = require('@azure/keyvault-secrets');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 🔑 Kimlik bilgilerini başlat (yönetilen kimlikle otomatik olarak çalışır)
+// 🔑 Initialize credential (works automatically with managed identity)
 const credential = new DefaultAzureCredential();
 
-// Azure Depolama kurulumu
+// Azure Storage setup
 const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
 const blobServiceClient = new BlobServiceClient(
   `https://${storageAccountName}.blob.core.windows.net`,
-  credential  // Anahtar gerekmez!
+  credential  // No keys needed!
 );
 
-// Key Vault kurulumu
+// Key Vault setup
 const keyVaultName = process.env.AZURE_KEY_VAULT_NAME;
 const secretClient = new SecretClient(
   `https://${keyVaultName}.vault.azure.net`,
-  credential  // Anahtar gerekmez!
+  credential  // No keys needed!
 );
 
-// Sağlık denetimi
+// Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'healthy', authentication: 'managed-identity' });
 });
 
-// Dosyayı blob depolamaya yükle
+// Upload file to blob storage
 app.post('/upload', async (req, res) => {
   try {
     const containerClient = blobServiceClient.getContainerClient('uploads');
@@ -562,7 +599,8 @@ app.post('/upload', async (req, res) => {
     const blobName = `file-${Date.now()}.txt`;
     const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     
-    await blockBlobClient.upload('Hello from managed identity!', 30);
+    const content = 'Hello from managed identity!';
+    await blockBlobClient.upload(content, Buffer.byteLength(content));
     
     res.json({
       success: true,
@@ -575,7 +613,7 @@ app.post('/upload', async (req, res) => {
   }
 });
 
-// Key Vault'tan gizli değeri al
+// Get secret from Key Vault
 app.get('/secret/:name', async (req, res) => {
   try {
     const secretName = req.params.name;
@@ -583,7 +621,7 @@ app.get('/secret/:name', async (req, res) => {
     
     res.json({
       name: secretName,
-      value: secret.value,
+      retrieved: secret.value !== undefined, // Never return the secret value to callers
       message: 'Secret retrieved using managed identity!'
     });
   } catch (error) {
@@ -592,7 +630,7 @@ app.get('/secret/:name', async (req, res) => {
   }
 });
 
-// Blob konteynerlerini listele (okuma erişimini gösterir)
+// List blob containers (demonstrates read access)
 app.get('/containers', async (req, res) => {
   try {
     const containers = [];
@@ -617,7 +655,7 @@ app.listen(PORT, () => {
 });
 ```
 
-**File: `src/package.json`**
+**Dosya: `src/package.json`**
 
 ```json
 {
@@ -635,23 +673,25 @@ app.listen(PORT, () => {
 }
 ```
 
-### 6. Deploy and Test
+### 6. Dağıtma ve Test Etme
+
+Bu komutları yalnızca **sonra** eksik altyapıyı, Dockerfile'ı ve eşleşen öğeleri tamamladıktan `main.parameters.json` sonra kendi projenizde çalıştırın. azd ile kimlik doğrulaması yapmak için `azd auth login`; sonraki Azure CLI denetimleri için ayrıca oturum açın `az login` . Gösterilen uç noktalar örnek amaçlıdır ve herkese açık kullanımdan önce uygun erişim denetimlerinin uygulanmasını gerektirir.
 
 ```bash
-# AZD ortamını başlat
+# Initialize AZD environment
 azd init
 
-# Altyapıyı ve uygulamayı dağıt
+# Deploy infrastructure and application
 azd up
 
-# Uygulamanın URL'sini al
-APP_URL=$(azd env get-values | grep APP_URL | cut -d '=' -f2 | tr -d '"')
+# Get the app URL
+APP_URL=$(azd env get-value APP_URL)
 
-# Sağlık kontrolünü test et
+# Test health check
 curl $APP_URL/health
 ```
 
-**✅ Expected output:**
+**✅ Beklenen çıktı:**
 ```json
 {
   "status": "healthy",
@@ -659,12 +699,12 @@ curl $APP_URL/health
 }
 ```
 
-**Test blob upload:**
+**Blob yüklemeyi test etme:**
 ```bash
 curl -X POST $APP_URL/upload
 ```
 
-**✅ Expected output:**
+**✅ Beklenen çıktı:**
 ```json
 {
   "success": true,
@@ -673,12 +713,12 @@ curl -X POST $APP_URL/upload
 }
 ```
 
-**Test container listing:**
+**Kapsayıcı listelemeyi test etme:**
 ```bash
 curl $APP_URL/containers
 ```
 
-**✅ Expected output:**
+**✅ Beklenen çıktı:**
 ```json
 {
   "containers": ["uploads"],
@@ -689,46 +729,50 @@ curl $APP_URL/containers
 
 ---
 
-## Common Azure RBAC Roles
+## Yaygın Azure RBAC Rolleri
 
-### Built-in Role IDs for Managed Identity
+### Yönetilen Kimlik için Yerleşik Rol Kimlikleri
 
-| Service | Role Name | Role ID | Permissions |
+| Hizmet | Rol Adı | Rol Kimliği | İzinler |
 |---------|-----------|---------|-------------|
-| **Storage** | Storage Blob Data Reader | `2a2b9908-6b94-4a3d-8e5a-a7d8f8cc8a12` | Blob'ları ve konteynerleri okuma |
-| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | Blob'ları okuma, yazma, silme |
-| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | Kuyruk mesajlarını okuma, yazma, silme |
-| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | Sırları okuma |
-| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | Sırları okuma, yazma, silme |
+| **Storage** | Storage Blob Data Reader | `2a2b9908-6ea1-4ae2-8e65-a410df84e7d1` | Blob'ları ve kapsayıcıları okuma |
+| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | Blob'ları okuma, yazma ve silme |
+| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | Kuyrukları okuma, yazma ve silme/iletilerini |
+| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | Gizli dizileri okuma |
+| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | Gizli dizileri okuma, yazma ve silme |
 | **Cosmos DB** | Cosmos DB Built-in Data Reader | `00000000-0000-0000-0000-000000000001` | Cosmos DB verilerini okuma |
-| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | Cosmos DB verilerini okuma, yazma |
-| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | SQL veritabanlarını yönetme |
-| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | Mesaj gönderme, alma, yönetme |
+| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | Cosmos DB verilerini okuma ve yazma |
+| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | Veritabanı kaynaklarını yönetir; SQL verilerine erişim izni vermez |
+| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | İletileri gönderme, alma ve yönetme |
 
-### How to Find Role IDs
+### Rol Kimliklerini Bulma
+
+Yukarıdaki iki Cosmos DB for NoSQL kimliği **yerel Cosmos veri düzlemi rol tanımlarıdır;**, Azure RBAC abonelik rolü kimlikleri değildir. Bunları şunlarla atayın: `az cosmosdb sql role assignment create` (veya `Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments`); şununla değil: `az role assignment create`. SQL verilerine erişim için bir Entra veritabanı kullanıcısı ve SQL izinleri gerekir.
 
 ```bash
-# Tüm yerleşik rolleri listele
+# List all built-in roles
 az role definition list --query "[].{Name:roleName, ID:name}" --output table
 
-# Belirli bir rolü ara
+# Search for specific role
 az role definition list --query "[?contains(roleName, 'Storage Blob')].{Name:roleName, ID:name}" --output table
 
-# Rolün ayrıntılarını al
+# Get role details
 az role definition list --name "Storage Blob Data Contributor"
 ```
 
 ---
 
-## Practical Exercises
+## Uygulamalı Alıştırmalar
 
-### Exercise 1: Enable Managed Identity for Existing App ⭐⭐ (Medium)
+**Üç alıştırmanın tümü için entegrasyon ön koşulları:** kendi projenizde çalışan bir Container App şablonu, eşleşen Bicep kaynakları, Azure CLI/azd oturum açma bilgileri ve gerekli rolleri atama yetkisi. Bunlar, bağımsız yerel başlangıç projeleri değil, yönlendirmeli uyarlamalardır; örnek kaynak adlarını dağıttığınız kaynak adlarıyla değiştirin.
 
-**Goal**: Varolan bir Container App dağıtımına yönetilen kimlik ekleyin
+### Alıştırma 1: Mevcut Uygulama için Yönetilen Kimliği Etkinleştirme ⭐⭐ (Orta)
 
-**Scenario**: Bağlantı dizeleri kullanan bir Container App'iniz var. Bunu yönetilen kimliğe dönüştürün.
+**Amaç**: Mevcut bir Container App dağıtımına yönetilen kimlik ekleme
 
-**Starting Point**: Bu yapılandırmaya sahip Container App:
+**Senaryo**: Bağlantı dizeleri kullanan bir Container App'iniz var. Bunu yönetilen kimlik kullanacak şekilde dönüştürün.
+
+**Başlangıç Noktası**: Şu yapılandırmaya sahip Container App:
 
 ```bicep
 // ❌ Current: Using connection string
@@ -740,9 +784,9 @@ env: [
 ]
 ```
 
-**Steps**:
+**Adımlar**:
 
-1. **Enable managed identity in Bicep:**
+1. **Bicep'te yönetilen kimliği etkinleştirme:**
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -754,7 +798,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-2. **Grant Storage access:**
+2. **Storage erişimi verme:**
 
 ```bicep
 // Get storage account reference
@@ -774,9 +818,9 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-3. **Update application code:**
+3. **Uygulama kodunu güncelleme:**
 
-**Before (connection string):**
+**Önce (bağlantı dizesi):**
 ```javascript
 const { BlobServiceClient } = require('@azure/storage-blob');
 
@@ -785,7 +829,7 @@ const blobServiceClient = BlobServiceClient.fromConnectionString(
 );
 ```
 
-**After (managed identity):**
+**Sonra (yönetilen kimlik):**
 ```javascript
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
@@ -797,7 +841,7 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-4. **Update environment variables:**
+4. **Ortam değişkenlerini güncelleme:**
 
 ```bicep
 env: [
@@ -809,54 +853,55 @@ env: [
 ]
 ```
 
-5. **Deploy and test:**
+5. **Dağıtma ve test etme:**
 
 ```bash
-# Yeniden dağıt
+# Redeploy
 azd up
 
-# Hâlâ çalıştığını test et
-curl https://myapp.azurecontainerapps.io/upload
+# Test that it still works
+APP_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+curl --fail -X POST "$APP_URL/upload"
 ```
 
-**✅ Success Criteria:**
+**✅ Başarı Ölçütleri:**
 - ✅ Uygulama hatasız dağıtılır
-- ✅ Depolama işlemleri çalışır (yükleme, listeleme, indirme)
-- ✅ Ortam değişkenlerinde bağlantı dizeleri yok
-- ✅ Azure Portal'da "Identity" panelinde kimlik görünür
+- ✅ Storage işlemleri çalışır (yükleme, listeleme, indirme)
+- ✅ Ortam değişkenlerinde bağlantı dizeleri bulunmaz
+- ✅ Kimlik, Azure Portal'da "Identity" sekmesinde görünür
 
-**Verification:**
+**Doğrulama:**
 
 ```bash
-# Yönetilen kimliğin etkinleştirildiğini kontrol edin
+# Check managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ Beklenen: "SystemAssigned"
+# ✅ Expected: "SystemAssigned"
 
-# Rol atamasını kontrol edin
+# Check role assignment
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv) \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.Storage/storageAccounts/mystorageaccount
-# ✅ Beklenen: "Storage Blob Data Contributor" rolünü gösterir
+# ✅ Expected: Shows "Storage Blob Data Contributor" role
 ```
 
-**Time**: 20-30 minutes
+**Süre**: 20-30 dakika
 
 ---
 
-### Exercise 2: Multi-Service Access with User-Assigned Identity ⭐⭐⭐ (Advanced)
+### Alıştırma 2: Kullanıcı Atamalı Kimlikle Birden Fazla Hizmete Erişim ⭐⭐⭐ (İleri)
 
-**Goal**: Birden fazla Container App arasında paylaşılan user-assigned identity oluşturun
+**Amaç**: Birden fazla Container App'te paylaşılan kullanıcı atamalı bir kimlik oluşturma
 
-**Scenario**: Aynı Storage hesabına ve Key Vault'a erişmesi gereken 3 mikro servisiniz var.
+**Senaryo**: Aynı Storage hesabına ve Key Vault'a erişmesi gereken 3 mikro hizmetiniz var.
 
-**Steps**:
+**Adımlar**:
 
-1. **Create user-assigned identity:**
+1. **Kullanıcı atamalı kimlik oluşturma:**
 
-**File: `infra/core/identity.bicep`**
+**Dosya: `infra/core/identity.bicep`**
 
 ```bicep
 param name string
@@ -874,7 +919,7 @@ output principalId string = userAssignedIdentity.properties.principalId
 output clientId string = userAssignedIdentity.properties.clientId
 ```
 
-2. **Assign roles to user-assigned identity:**
+2. **Kullanıcı atamalı kimliğe roller atama:**
 
 ```bicep
 // In main.bicep
@@ -890,7 +935,7 @@ module userIdentity './core/identity.bicep' = {
 
 // Grant Storage access
 resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'storage-contributor')
+  name: guid(storageAccount.id, environmentName, 'storage-contributor')
   scope: storageAccount
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
@@ -901,7 +946,7 @@ resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-
 
 // Grant Key Vault access
 resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'kv-secrets-user')
+  name: guid(keyVault.id, environmentName, 'kv-secrets-user')
   scope: keyVault
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
@@ -911,7 +956,7 @@ resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' =
 }
 ```
 
-3. **Assign identity to multiple Container Apps:**
+3. **Birden fazla Container App'e kimlik atama:**
 
 ```bicep
 resource apiGateway 'Microsoft.App/containerApps@2023-05-01' = {
@@ -948,18 +993,22 @@ resource orderService 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-4. **Application code (all services use same pattern):**
+4. **Uygulama kodu (tüm hizmetler aynı düzeni kullanır):**
 
 ```javascript
-const { DefaultAzureCredential, ManagedIdentityCredential } = require('@azure/identity');
+const { ManagedIdentityCredential } = require('@azure/identity');
+const { BlobServiceClient } = require('@azure/storage-blob');
 
-// Kullanıcı tarafından atanan kimlik için istemci kimliğini belirtin
+// For user-assigned identity, specify the client ID
 const credential = new ManagedIdentityCredential(
-  process.env.AZURE_CLIENT_ID  // Kullanıcı tarafından atanan kimlik istemci kimliği
+  process.env.AZURE_CLIENT_ID  // User-assigned identity client ID
 );
 
-// Veya DefaultAzureCredential'i kullanın (otomatik olarak algılar)
-const credential = new DefaultAzureCredential();
+// Alternative (choose ONE credential declaration):
+// const { DefaultAzureCredential } = require('@azure/identity');
+// const credential = new DefaultAzureCredential({
+//   managedIdentityClientId: process.env.AZURE_CLIENT_ID
+// });
 
 const blobServiceClient = new BlobServiceClient(
   `https://${process.env.STORAGE_ACCOUNT_NAME}.blob.core.windows.net`,
@@ -967,44 +1016,47 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-5. **Deploy and verify:**
+Her Container App'in çalışma zamanı ayarlarını `AZURE_CLIENT_ID` şuna `userIdentity.outputs.clientId` ve `STORAGE_ACCOUNT_NAME` Bicep'te depolama adınıza ayarlayın. Yalnızca kimliği atamak veya çalıştırmak `azd env set` bu çalışma zamanı değerlerini yapılandırmaz.
+
+5. **Dağıtın ve doğrulayın:**
 
 ```bash
 azd up
 
-# Tüm hizmetlerin depolamaya erişebildiğini test et
-curl https://api-gateway.azurecontainerapps.io/upload
-curl https://product-service.azurecontainerapps.io/upload
-curl https://order-service.azurecontainerapps.io/upload
+# Test all services can access storage
+# Replace with the actual ingress URLs reported for your three services
+curl --fail -X POST "$API_GATEWAY_URL/upload"
+curl --fail -X POST "$PRODUCT_SERVICE_URL/upload"
+curl --fail -X POST "$ORDER_SERVICE_URL/upload"
 ```
 
-**✅ Success Criteria:**
+**✅ Başarı Ölçütleri:**
 - ✅ 3 hizmet arasında paylaşılan tek bir kimlik
 - ✅ Tüm hizmetler Storage ve Key Vault'a erişebilir
-- ✅ Bir hizmeti silerseniz kimlik kalıcı olur
-- ✅ Merkezi izin yönetimi
+- ✅ Bir hizmeti silseniz bile kimlik korunur
+- ✅ İzin yönetimi merkezileştirilmiştir
 
-**Benefits of User-Assigned Identity:**
+**Kullanıcı Tarafından Atanan Kimliğin Avantajları:**
 - Yönetilecek tek bir kimlik
 - Hizmetler arasında tutarlı izinler
-- Hizmet silme durumunda kimlik kalır
-- Karmaşık mimariler için daha uygun
+- Hizmet silindiğinde de korunur
+- Karmaşık mimariler için daha uygundur
 
-**Time**: 30-40 minutes
+**Süre**: 30-40 dakika
 
 ---
 
-### Exercise 3: Implement Key Vault Secret Rotation ⭐⭐⭐ (Advanced)
+### Alıştırma 3: Key Vault Gizli Bilgilerinin Döndürülmesini Uygulama ⭐⭐⭐ (İleri Düzey)
 
-**Goal**: Üçüncü taraf API anahtarlarını Key Vault'ta depolayın ve yönetilen kimlik ile erişin
+**Amaç**: Üçüncü taraf API anahtarlarını Key Vault'ta depolayın ve bunlara yönetilen kimliği kullanarak erişin
 
-**Scenario**: Uygulamanız OpenAI, Stripe, SendGrid gibi harici bir API'yi çağırmak için API anahtarları gerektiriyor.
+**Senaryo**: Uygulamanızın harici bir API'yi çağırması gerekiyor (OpenAI, Stripe, SendGrid) ve bunun için API anahtarları gerekiyor.
 
-**Steps**:
+**Adımlar**:
 
-1. **Create Key Vault with RBAC:**
+1. **RBAC ile Key Vault oluşturun:**
 
-**File: `infra/core/keyvault.bicep`**
+**Dosya: `infra/core/keyvault.bicep`**
 
 ```bicep
 param name string
@@ -1033,13 +1085,13 @@ output name string = keyVault.name
 output uri string = keyVault.properties.vaultUri
 ```
 
-2. **Store secrets in Key Vault:**
+2. **Gizli bilgileri Key Vault'ta depolayın:**
 
 ```bash
-# Key Vault adını al
-KV_NAME=$(azd env get-values | grep AZURE_KEY_VAULT_NAME | cut -d '=' -f2 | tr -d '"')
+# Get Key Vault name
+KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
 
-# Üçüncü taraf API anahtarlarını depola
+# Store third-party API keys
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
@@ -1056,9 +1108,9 @@ az keyvault secret set \
   --value "SG.xxxxxxxxxxxxx"
 ```
 
-3. **Application code to retrieve secrets:**
+3. **Gizli bilgileri almak için uygulama kodu:**
 
-**File: `src/config.js`**
+**Dosya: `src/config.js`**
 
 ```javascript
 const { DefaultAzureCredential } = require('@azure/identity');
@@ -1075,7 +1127,7 @@ class Config {
   }
 
   async getSecret(secretName) {
-    // Önce önbelleği kontrol et
+    // Check cache first
     if (this.cache[secretName]) {
       return this.cache[secretName];
     }
@@ -1107,9 +1159,11 @@ class Config {
 module.exports = new Config();
 ```
 
-4. **Use secrets in application:**
+4. **Gizli bilgileri uygulamada kullanın:**
 
-**File: `src/app.js`**
+**Dosya: `src/app.js`**
+
+Bu **değiştirilecek uygulama parçası** gerektirir `npm install openai`, gerçek bir üçüncü taraf anahtarı, erişilebilir bir model ve çalışan projenizdeki altyapı. Azure OpenAI dağıtımı yerine doğrudan OpenAI'yi çağırır. Aşağıdaki yer tutucu anahtarlar bir isteğe yetki vermez.
 
 ```javascript
 const express = require('express');
@@ -1118,7 +1172,7 @@ const { OpenAI } = require('openai');
 
 const app = express();
 
-// Key Vault'tan alınan anahtarla OpenAI'yi başlat
+// Initialize OpenAI with key from Key Vault
 let openaiClient;
 
 async function initializeServices() {
@@ -1126,9 +1180,6 @@ async function initializeServices() {
   openaiClient = new OpenAI({ apiKey: openaiKey });
   console.log('✅ Services initialized with secrets from Key Vault');
 }
-
-// Başlangıçta çağırın
-initializeServices().catch(console.error);
 
 app.post('/chat', async (req, res) => {
   try {
@@ -1146,71 +1197,77 @@ app.post('/chat', async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log('Secure API with Key Vault integration running');
+// Start listening only after initialization succeeds.
+initializeServices().then(() => {
+  app.listen(3000, () => console.log('Key Vault demo running'));
+}).catch(error => {
+  console.error('Initialization failed:', error.message);
+  process.exitCode = 1;
 });
 ```
 
-5. **Deploy and test:**
+5. **Dağıtın ve test edin:**
 
 ```bash
 azd up
 
-# API anahtarlarının çalıştığını test et
+# Test that API keys work
 curl -X POST https://myapp.azurecontainerapps.io/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Hello AI"}'
 ```
 
-**✅ Success Criteria:**
-- ✅ Kodda veya ortam değişkenlerinde API anahtarları yok
+**✅ Başarı Ölçütleri:**
+- ✅ Kodda veya ortam değişkenlerinde API anahtarı yok
 - ✅ Uygulama anahtarları Key Vault'tan alıyor
-- ✅ Üçüncü taraf API'ler düzgün çalışıyor
-- ✅ Kod değişikliği olmadan anahtarları döndürebilme
+- ✅ Üçüncü taraf API'ler doğru çalışıyor
+- ✅ Kod değişikliği yapmadan anahtarlar döndürülebiliyor
 
-**Bir sır (secret) döndürün:**
+**Bir gizli bilgiyi döndürme:**
 
 ```bash
-# Key Vault'taki gizli değeri güncelle
+# Update secret in Key Vault
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
   --value "sk-proj-NEW_KEY_HERE"
 
-# Yeni anahtarı almak için uygulamayı yeniden başlat
+# Find the active revision name, then restart it to clear the in-process cache
+az containerapp revision list --name myapp --resource-group rg-myapp --output table
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
 **Süre**: 25-35 dakika
 
 ---
 
-## Bilgi Kontrol Noktası
+## Bilgi Kontrolü
 
-### 1. Kimlik Doğrulama Desenleri ✓
+### 1. Kimlik Doğrulama Modelleri ✓
 
-Anladığınızı test edin:
+Anladıklarınızı sınayın:
 
-- [ ] **S1**: Üç ana kimlik doğrulama deseni nelerdir? 
-  - **C**: Connection strings (eski), Key Vault referansları (geçiş), Yönetilen Kimlik (en iyi)
+- [ ] **S1**: Üç temel kimlik doğrulama modeli nelerdir? 
+  - **C**: Bağlantı dizeleri (eski), Key Vault başvuruları (geçiş), Yönetilen Kimlik (en iyi)
 
-- [ ] **S2**: Yönetilen kimlik neden connection string'lerinden daha iyidir?
-  - **C**: Kodda sır yok, otomatik döndürme, tam denetim kaydı, RBAC izinleri
+- [ ] **S2**: Yönetilen kimlik neden bağlantı dizelerinden daha iyidir?
+  - **C**: Kodda gizli bilgi bulunmaz, otomatik döndürme, eksiksiz denetim kaydı, RBAC izinleri
 
-- [ ] **S3**: Sistem atanmış yerine kullanıcı atanmış kimlik ne zaman kullanılır?
-  - **C**: Birden çok kaynak arasında kimlik paylaşılırken veya kimlik yaşam döngüsü kaynaktan bağımsız olduğunda
+- [ ] **S3**: Sistem tarafından atanan kimlik yerine hangi durumda kullanıcı tarafından atanan kimlik kullanırsınız?
+  - **C**: Kimlik birden fazla kaynak arasında paylaşıldığında veya kimliğin yaşam döngüsü kaynağın yaşam döngüsünden bağımsız olduğunda
 
 **Uygulamalı Doğrulama:**
 ```bash
-# Uygulamanızın hangi tür kimlik kullandığını kontrol edin
+# Check what type of identity your app uses
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
 
-# Kimlik için tüm rol atamalarını listeleyin
+# List all role assignments for the identity
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 ```
@@ -1219,60 +1276,60 @@ az role assignment list \
 
 ### 2. RBAC ve İzinler ✓
 
-Anladığınızı test edin:
+Anladıklarınızı sınayın:
 
-- [ ] **S1**: "Storage Blob Data Contributor" rolünün rol ID'si nedir?
+- [ ] **S1**: "Storage Blob Data Contributor" rolünün kimlik numarası nedir?
   - **C**: `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
 
 - [ ] **S2**: "Key Vault Secrets User" hangi izinleri sağlar?
-  - **C**: Sırlara salt okunur erişim (oluşturma, güncelleme veya silme yapamaz)
+  - **C**: Gizli bilgilere salt okunur erişim (oluşturamaz, güncelleyemez veya silemez)
 
-- [ ] **S3**: Bir Container App'e Azure SQL erişimi nasıl verilir?
-  - **C**: "SQL DB Contributor" rolünü atayarak veya SQL için Microsoft Entra ID kimlik doğrulamasını yapılandırarak
+- [ ] **S3**: Bir Container App'e Azure SQL erişimi nasıl verirsiniz?
+  - **C**: Microsoft Entra kimlik doğrulamasını yapılandırın, kimliği bir veritabanı kullanıcısı olarak oluşturun ve gerekli SQL izinlerini verin. "SQL DB Contributor" yalnızca Azure kaynaklarını yönetir; sorguları çalıştırma yetkisi vermez.
 
 **Uygulamalı Doğrulama:**
 ```bash
-# Belirli bir rolü bulun
+# Find specific role
 az role definition list --name "Storage Blob Data Contributor"
 
-# Kimliğinize atanan rolleri kontrol edin
+# Check what roles are assigned to your identity
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID --output table
 ```
 
 ---
 
-### 3. Key Vault Entegrasyonu ✓
+### 3. Key Vault Tümleştirmesi ✓
 
-Anladığınızı test edin:
+Anladıklarınızı sınayın:
 
-- [ ] **S1**: Erişim politikaları yerine Key Vault için RBAC nasıl etkinleştirilir?
-  - **C**: Bicep'te `enableRbacAuthorization: true` ayarlayarak
+- [ ] **S1**: Erişim ilkeleri yerine Key Vault için RBAC'yi nasıl etkinleştirirsiniz?
+  - **C**: Bicep'te `enableRbacAuthorization: true` ayarlayın
 
-- [ ] **S2**: Yönetilen kimlik kimlik doğrulamasını hangi Azure SDK kütüphanesi ele alır?
-  - **C**: `@azure/identity` içindeki `DefaultAzureCredential` sınıfı
+- [ ] **S2**: Hangi Azure SDK kitaplığı yönetilen kimlik doğrulamasını gerçekleştirir?
+  - **C**: `@azure/identity` ile `DefaultAzureCredential` sınıfı
 
-- [ ] **S3**: Key Vault sırları önbellekte ne kadar süre kalır?
-  - **C**: Uygulamaya bağlıdır; kendi önbellekleme stratejinizi uygulayın
+- [ ] **S3**: Key Vault gizli bilgileri önbellekte ne kadar süre kalır?
+  - **C**: Uygulamaya bağlıdır; kendi önbelleğe alma stratejinizi uygulayın
 
 **Uygulamalı Doğrulama:**
 ```bash
-# Key Vault erişimini test et
+# Test Key Vault access
 az keyvault secret show \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
-  --query "value"
+  --query "{name:name,enabled:attributes.enabled}"
 
-# RBAC'in etkin olup olmadığını kontrol et
+# Check RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ Beklenen: true
+# ✅ Expected: true
 ```
 
 ---
 
-## Güvenlik En İyi Uygulamaları
+## Güvenlik İçin En İyi Uygulamalar
 
 ### ✅ YAPIN:
 
@@ -1283,62 +1340,67 @@ az keyvault show \
    }
    ```
 
-2. **En düşük ayrıcalıkla RBAC rolleri kullanın**
-   - Mümkün olduğunda "Reader" rolleri kullanın
+2. **En az ayrıcalık ilkesine uygun RBAC rolleri kullanın**
+   - Mümkün olduğunda "Reader" rollerini kullanın
    - Gerekmedikçe "Owner" veya "Contributor" kullanmaktan kaçının
 
-3. **Üçüncü taraf anahtarlarını Key Vault'ta saklayın**
+3. **Üçüncü taraf anahtarlarını Key Vault'ta depolayın**
    ```javascript
    const apiKey = await secretClient.getSecret('ThirdPartyApiKey');
    ```
 
-4. **Denetim günlüklemeyi etkinleştirin**
+4. **Denetim günlüğünü etkinleştirin** (kısmi kaynak parçasıdır; kasanıza ve çalışma alanı bildirimlerinize birleştirin)
    ```bicep
-   diagnosticSettings: {
-     logs: [{ category: 'AuditEvent', enabled: true }]
+   resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+     name: 'vault-audit'
+     scope: keyVault
+     properties: {
+       workspaceId: logAnalytics.id
+       logs: [{ category: 'AuditEvent', enabled: true }]
+     }
    }
    ```
 
-5. **Geliştirme/test/üretim için farklı kimlikler kullanın**
+5. **Geliştirme için farklı kimlikler kullanın/hazırlık/üretim**
    ```bash
    azd env new dev
    azd env new staging
    azd env new prod
    ```
 
-6. **Sırları düzenli olarak döndürün**
-   - Key Vault sırlarına son kullanma tarihleri koyun
-   - Azure Functions ile döndürmeyi otomatikleştirin
+6. **Gizli bilgileri düzenli olarak döndürün**
+   - Key Vault gizli bilgileri için sona erme tarihleri belirleyin
+   - Azure Functions ile döndürme işlemini otomatikleştirin
 
 ### ❌ YAPMAYIN:
 
-1. **Sırları asla sert kodlamayın**
+1. **Gizli bilgileri asla koda sabitlemeyin**
    ```javascript
-   // ❌ KÖTÜ
+   // ❌ BAD
    const apiKey = "sk-proj-xxxxxxxxxxxxx";
    ```
 
-2. **Üretimde bağlantı dizgilerini kullanmayın**
+2. **Üretimde bağlantı dizeleri kullanmayın**
    ```javascript
-   // ❌ KÖTÜ
+   // ❌ BAD
    BlobServiceClient.fromConnectionString(process.env.STORAGE_CONNECTION_STRING)
    ```
 
-3. **Aşırı yetki vermeyin**
+3. **Aşırı izin vermeyin**
    ```bicep
    // ❌ BAD - too much access
-   roleDefinitionId: 'Owner'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8e3af657-a8ff-443c-a75c-2fe8c4bcb635')
    
    // ✅ GOOD - least privilege
-   roleDefinitionId: 'Storage Blob Data Reader'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
    ```
 
-4. **Sırları loglamayın**
+4. **Gizli bilgileri günlüklere yazmayın**
    ```javascript
-   // ❌ KÖTÜ
+   // ❌ BAD
    console.log('API Key:', apiKey);
    
-   // ✅ İYİ
+   // ✅ GOOD
    console.log('API Key retrieved successfully');
    ```
 
@@ -1350,9 +1412,9 @@ az keyvault show \
 
 ---
 
-## Sorun Giderme Rehberi
+## Sorun Giderme Kılavuzu
 
-### Sorun: Azure Storage'a erişirken "Unauthorized"
+### Sorun: Azure Storage'a erişirken "Unauthorized" hatası
 
 **Belirtiler:**
 ```
@@ -1360,26 +1422,26 @@ Error: Unauthorized (403)
 AuthorizationPermissionMismatch: This request is not authorized to perform this operation
 ```
 
-**Teşhis:**
+**Tanılama:**
 
 ```bash
-# Yönetilen kimliğin etkin olup olmadığını kontrol edin
+# Check if managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ Beklenen: "SystemAssigned" veya "UserAssigned"
+# ✅ Expected: "SystemAssigned" or "UserAssigned"
 
-# Rol atamalarını kontrol edin
+# Check role assignments
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID
 
-# Beklenen: "Storage Blob Data Contributor" veya benzer bir rol görmelisiniz
+# Expected: Should see "Storage Blob Data Contributor" or similar role
 ```
 
 **Çözümler:**
 
-1. **Doğru RBAC rolünü verin:**
+1. **Doğru RBAC rolünü atayın:**
 ```bash
 STORAGE_ID=$(az storage account show --name mystorageaccount --resource-group rg-myapp --query "id" -o tsv)
 az role assignment create \
@@ -1388,15 +1450,15 @@ az role assignment create \
   --scope $STORAGE_ID
 ```
 
-2. **Yayılmayı bekleyin (5-10 dakika sürebilir):**
+2. **Yayılmasını bekleyin (5-10 dakika sürebilir):**
 ```bash
-# Rol atama durumunu kontrol et
+# Check role assignment status
 az role assignment list --assignee $PRINCIPAL_ID --scope $STORAGE_ID
 ```
 
 3. **Uygulama kodunun doğru kimlik bilgilerini kullandığını doğrulayın:**
 ```javascript
-// DefaultAzureCredential kullandığınızdan emin olun
+// Make sure you're using DefaultAzureCredential
 const credential = new DefaultAzureCredential();
 ```
 
@@ -1410,16 +1472,16 @@ Error: Forbidden (403)
 The user, group or application does not have secrets get permission
 ```
 
-**Teşhis:**
+**Tanılama:**
 
 ```bash
-# Key Vault RBAC'in etkin olduğunu kontrol edin
+# Check Key Vault RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ Beklenen: doğru
+# ✅ Expected: true
 
-# Rol atamalarını kontrol edin
+# Check role assignments
 az role assignment list \
   --assignee $PRINCIPAL_ID \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.KeyVault/vaults/$KV_NAME
@@ -1427,14 +1489,14 @@ az role assignment list \
 
 **Çözümler:**
 
-1. **Key Vault'ta RBAC'ı etkinleştirin:**
+1. **Key Vault'ta RBAC'yi etkinleştirin:**
 ```bash
 az keyvault update \
   --name $KV_NAME \
   --enable-rbac-authorization true
 ```
 
-2. **Key Vault Secrets User rolünü verin:**
+2. **Key Vault Secrets User rolünü atayın:**
 ```bash
 KV_ID=$(az keyvault show --name $KV_NAME --query "id" -o tsv)
 az role assignment create \
@@ -1445,7 +1507,7 @@ az role assignment create \
 
 ---
 
-### Sorun: DefaultAzureCredential yerelde başarısız oluyor
+### Sorun: DefaultAzureCredential yerel ortamda başarısız oluyor
 
 **Belirtiler:**
 ```
@@ -1453,19 +1515,19 @@ Error: DefaultAzureCredential failed to retrieve a token
 CredentialUnavailableError: No credential available
 ```
 
-**Teşhis:**
+**Tanılama:**
 
 ```bash
-# Giriş yapıp yapmadığınızı kontrol edin
+# Check if you're logged in
 az account show
 
-# Azure CLI kimlik doğrulamasını kontrol edin
+# Check Azure CLI authentication
 az ad signed-in-user show
 ```
 
 **Çözümler:**
 
-1. **Azure CLI ile giriş yapın:**
+1. **Azure CLI'da oturum açın:**
 ```bash
 az login
 ```
@@ -1475,18 +1537,18 @@ az login
 az account set --subscription "Your Subscription Name"
 ```
 
-3. **Yerel geliştirme için ortam değişkenlerini kullanın:**
+3. **Yerel geliştirme için ortam değişkenleri kullanın:**
 ```bash
 export AZURE_TENANT_ID="your-tenant-id"
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 ```
 
-4. **Veya yerelde farklı bir kimlik bilgisi kullanın:**
+4. **Ya da yerel ortamda farklı bir kimlik bilgisi kullanın:**
 ```javascript
 const { DefaultAzureCredential, AzureCliCredential } = require('@azure/identity');
 
-// Yerel geliştirme için AzureCliCredential kullanın
+// Use AzureCliCredential for local dev
 const credential = process.env.NODE_ENV === 'production' 
   ? new DefaultAzureCredential()
   : new AzureCliCredential();
@@ -1494,106 +1556,101 @@ const credential = process.env.NODE_ENV === 'production'
 
 ---
 
-### Sorun: Rol ataması yayılması çok uzun sürüyor
+### Sorun: Rol atamasının yayılması çok uzun sürüyor
 
 **Belirtiler:**
 - Rol başarıyla atandı
 - Hâlâ 403 hataları alınıyor
-- Aralıklı erişim (bazen çalışıyor, bazen çalışmıyor)
+- Erişim aralıklı olarak gerçekleşiyor (bazen çalışıyor, bazen çalışmıyor)
 
 **Açıklama:**
-Azure RBAC değişiklikleri küresel olarak yayılmak için 5-10 dakika alabilir.
+Azure RBAC değişikliklerinin genel olarak yayılması 5-10 dakika sürebilir.
 
 **Çözüm:**
 
 ```bash
-# Bekleyin ve yeniden deneyin
+# Wait and retry
 echo "Waiting for RBAC propagation..."
-sleep 300  # 5 dakika bekleyin
+sleep 300  # Wait 5 minutes
 
-# Erişimi test edin
-curl https://myapp.azurecontainerapps.io/upload
+# Test access
+curl --fail -X POST "$APP_URL/upload"
 
-# Hâlâ başarısız olursa, uygulamayı yeniden başlatın
+# If still failing, restart the app
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
 ---
 
-## Maliyet Değerlendirmeleri
+## Maliyetle İlgili Hususlar
 
 ### Yönetilen Kimlik Maliyetleri
 
-| Resource | Cost |
+| Kaynak | Maliyet |
 |----------|------|
-| **Managed Identity** | 🆓 **ÜCRETSİZ** - Ücret yok |
-| **RBAC Role Assignments** | 🆓 **ÜCRETSİZ** - Ücret yok |
-| **Microsoft Entra ID Token Requests** | 🆓 **ÜCRETSİZ** - Dahil |
-| **Key Vault Operations** | $0.03 per 10,000 operations |
-| **Key Vault Storage** | $0.024 per secret per month |
+| **Yönetilen Kimlik** | 🆓 **ÜCRETSİZ** - Ücret alınmaz |
+| **RBAC Rol Atamaları** | 🆓 **ÜCRETSİZ** - Ücret alınmaz |
+| **Microsoft Entra ID Belirteç İstekleri** | 🆓 **ÜCRETSİZ** - Dahildir |
+| **Key Vault İşlemleri** | $10.000 işlem başına 0,03 |
+| **Key Vault gizli bilgilerinin depolanması** | Güncel fiyatları kontrol edin; gizli bilgi başına aylık depolama ücreti olduğunu varsaymayın |
 
-**Yönetilen kimlik paradan tasarruf sağlar:**
-- ✅ Hizmetler arası kimlik doğrulama için Key Vault işlemlerini ortadan kaldırarak
-- ✅ Güvenlik olaylarını azaltarak (sızdırılmış kimlik bilgisi olmaz)
-- ✅ Operasyonel yükü azaltarak (manuel döndürme yok)
+**Yönetilen kimlik şu yollarla tasarruf sağlar::**
+- ✅ Hizmetler arası kimlik doğrulama için Key Vault işlemlerini ortadan kaldırır
+- ✅ Güvenlik olaylarını azaltır (kimlik bilgileri sızmaz)
+- ✅ Operasyonel yükü azaltır (elle döndürme gerekmez)
 
-**Örnek Maliyet Karşılaştırması (aylık):**
-
-| Scenario | Connection Strings | Managed Identity | Savings |
-|----------|-------------------|-----------------|---------|
-| Small app (1M requests) | ~$50 (Key Vault + ops) | ~$0 | $50/month |
-| Medium app (10M requests) | ~$200 | ~$0 | $200/month |
-| Large app (100M requests) | ~$1,500 | ~$0 | $1,500/month |
+Uygulama isteklerinin sayısı Key Vault işlem sayısına eşit değildir: gizli bilgileri okuma maliyetlerini önbelleğe alma ve döndürme yöntemleri belirler. Kimlik kullanımı işlem/ve depolama ücretlerini ortadan kaldırmaz. Şu kaynağı kontrol edin: [Key Vault fiyatlandırması](https://azure.microsoft.com/pricing/details/key-vault/) Aylık tasarrufu yalnızca istek sayılarına bakarak tahmin etmek yerine bölgeniz için Azure Fiyatlandırma Hesaplayıcısı'nı kullanın.
 
 ---
 
 ## Daha Fazla Bilgi
 
-### Resmi Dokümantasyon
-- [Azure Managed Identity](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
+### Resmî Belgeler
+- [Azure Yönetilen Kimlik](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
 - [Azure RBAC](https://learn.microsoft.com/azure/role-based-access-control/overview)
 - [Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview)
 - [DefaultAzureCredential](https://learn.microsoft.com/dotnet/api/azure.identity.defaultazurecredential)
 
-### SDK Dokümantasyonu
+### SDK Belgeleri
 - [@azure/identity (Node.js)](https://www.npmjs.com/package/@azure/identity)
 - [Azure.Identity (C#)](https://www.nuget.org/packages/Azure.Identity/)
 - [azure-identity (Python)](https://pypi.org/project/azure-identity/)
 
 ### Bu Kurstaki Sonraki Adımlar
-- ← Önceki: [Configuration Management](configuration.md)
-- → Sonraki: [First Project](first-project.md)
-- 🏠 [Course Home](../../README.md)
+- ← Önceki: [Yapılandırma Yönetimi](configuration.md)
+- → Sonraki: [Kod Olarak Altyapı](../chapter-04-infrastructure/README.md)
+- 🏠 [Kurs Ana Sayfası](../../README.md)
 
 ### İlgili Örnekler
-- [Microsoft Foundry Models Chat Example](../../../../examples/azure-openai-chat) - Microsoft Foundry Models için yönetilen kimlik kullanır
-- [Microservices Example](../../../../examples/microservices) - Çoklu servis kimlik doğrulama desenleri
+- [Microsoft Foundry Models Sohbet Örneği](../../../../examples/azure-openai-chat) - Microsoft Foundry Models için yönetilen kimlik kullanır
+- [Mikro hizmetler örneği](../../../../examples/microservices) - Çok hizmetli kimlik doğrulama modelleri
 
 ---
 
 ## Özet
 
-**Şunları öğrendiniz:**
-- ✅ Üç kimlik doğrulama deseni (connection strings, Key Vault, yönetilen kimlik)
-- ✅ AZD'de yönetilen kimliği etkinleştirme ve yapılandırma
-- ✅ Azure hizmetleri için RBAC rol atamaları
-- ✅ Üçüncü taraf sırları için Key Vault entegrasyonu
-- ✅ Kullanıcı atanmış vs sistem atanmış kimlikler
-- ✅ Güvenlik en iyi uygulamaları ve sorun giderme
+**Şunları öğrendiniz::**
+- ✅ Üç kimlik doğrulama modeli (bağlantı dizeleri, Key Vault, yönetilen kimlik)
+- ✅ AZD'de yönetilen kimliğin nasıl etkinleştirilip yapılandırılacağını
+- ✅ Azure hizmetleri için RBAC rol atamalarını
+- ✅ Üçüncü taraf gizli bilgileri için Key Vault tümleştirmesini
+- ✅ Kullanıcı tarafından atanan ve sistem tarafından atanan kimlikler arasındaki farkı
+- ✅ Güvenlik için en iyi uygulamaları ve sorun gidermeyi
 
 **Önemli Noktalar:**
-1. **Üretimde her zaman yönetilen kimlik kullanın** - Sıfır sır, otomatik döndürme
-2. **En düşük ayrıcalıkla RBAC rolleri kullanın** - Yalnızca gerekli izinleri verin
-3. **Üçüncü taraf anahtarlarını Key Vault'ta saklayın** - Merkezi sır yönetimi
-4. **Her ortam için ayrı kimlikler kullanın** - Geliştirme, test, üretim izolasyonu
-5. **Denetim günlüklemesini etkinleştirin** - Kimin neye eriştiğini izleyin
+1. **Üretimde her zaman yönetilen kimlik kullanın** - Sıfır gizli bilgi, otomatik döndürme
+2. **En az ayrıcalık ilkesine uygun RBAC rolleri kullanın** - Yalnızca gerekli izinleri verin
+3. **Üçüncü taraf anahtarlarını Key Vault'ta depolayın** - Merkezî gizli bilgi yönetimi
+4. **Her ortam için ayrı kimlikler kullanın** - Geliştirme, hazırlık ve üretim ortamlarını yalıtın
+5. **Denetim günlüğünü etkinleştirin** - Kimin neye eriştiğini izleyin
 
 **Sonraki Adımlar:**
-1. Yukarıdaki pratik egzersizleri tamamlayın
-2. Mevcut bir uygulamayı connection string'lerden yönetilen kimliğe taşıyın
-3. Güvenlik ile ilk günden itibaren bir AZD projesi oluşturun: [First Project](first-project.md)
+1. Yukarıdaki uygulamalı alıştırmaları tamamlayın
+2. Mevcut bir uygulamayı bağlantı dizelerinden yönetilen kimliğe geçirin
+3. Başlangıç düzeyindeki dağıtım akışını yeniden gözden geçirin: [İlk Proje](../chapter-01-foundation/first-project.md)
 
 ---
 

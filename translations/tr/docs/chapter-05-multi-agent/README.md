@@ -1,22 +1,22 @@
-# Bölüm 5: Çoklu Ajanlı Yapay Zeka Çözümleri
+# Bölüm 5: Çoklu Aracılı Yapay Zekâ Çözümleri
 
-**📚 Kurs**: [Yeni Başlayanlar için AZD](../../README.md) | **⏱️ Süre**: 2-3 saat | **⭐ Zorluk**: İleri Seviye
+**📚 Kurs**: [Yeni Başlayanlar İçin AZD](../../README.md) | **⏱️ Süre**: 2-3 saat | **⭐ Karmaşıklık**: İleri düzey
 
 ---
 
 ## Genel Bakış
 
-Bu bölüm, karmaşık senaryolar için gelişmiş çoklu ajan mimarisi desenlerini, ajan orkestrasyonunu ve üretime hazır yapay zeka dağıtımlarını kapsar.
+Bu bölümde ileri düzey çoklu aracı mimari kalıpları, aracı orkestrasyonu ve karmaşık senaryolar için üretime hazır yapay zekâ dağıtımları ele alınmaktadır.
 
-> Temmuz 2026'da `azd 1.27.1` ile doğrulanmıştır.
+> Komut yönergeleri yayımlanan `azd 1.37.2` başvuruya göre gözden geçirilmiştir. Bulut dağıtımları gerçekleştirilmemiştir.
 
 ## Öğrenme Hedefleri
 
-Bu bölümü tamamlayarak:
-- Çoklu ajan mimarisi desenlerini anlayacaksınız
-- Koordine edilmiş yapay zeka ajan sistemleri dağıtacaksınız
-- Ajanlar arası iletişim uygulayacaksınız
-- Üretime hazır çoklu ajan çözümleri oluşturacaksınız
+Bu bölümü tamamladığınızda:
+- Çoklu aracı mimari kalıplarını anlayacaksınız
+- Koordineli yapay zekâ aracı sistemlerini dağıtacaksınız
+- Araçlar arası iletişimi uygulayacaksınız
+- Üretime hazır çoklu aracı çözümleri oluşturacaksınız
 
 ---
 
@@ -24,76 +24,78 @@ Bu bölümü tamamlayarak:
 
 | # | Ders | Açıklama | Süre |
 |---|--------|-------------|------|
-| 1 | [Çoklu Ajan Temelleri](multi-agent-basics.md) | Pratik: `azd up` ile çalışan çoklu ajan uygulaması dağıtımı | 45 dk |
-| 2 | [Koordinasyon Desenleri](../chapter-06-pre-deployment/coordination-patterns.md) | Ajan orkestrasyon stratejileri (Bölüm 6'da devam eder) | 30 dk |
-| 3 | [ARM Şablonu Dağıtımı](../../examples/retail-multiagent-arm-template/README.md) | Tek tıkla dağıtım örneği | 30 dk |
+| 1 | [Çoklu Aracı Temelleri](multi-agent-basics.md) | Uygulamalı: çalışan bir çoklu aracı uygulamasını dağıtın `azd up` | 45 dk |
+| 2 | [Koordinasyon Kalıpları](../chapter-06-pre-deployment/coordination-patterns.md) | Aracı orkestrasyon stratejileri (6. Bölümde devam ediyor) | 30 dk |
+| 3 | [ARM Şablonu Dağıtımı](../../examples/retail-multiagent-arm-template/README.md) | Tek tıklamayla dağıtım örneği | 30 dk |
 
-> **Ders 1 ile başlayın.** Bu bölümde tamamen pratik ve dağıtılabilir tek derstir. Ders 2 Bölüm 6'da yer alır (ön dağıtım planlamasıyla paylaşımlıdır) ve [Perakende Çoklu Ajan Çözümü](../../examples/retail-scenario.md) bir mimari taslaktır—bir tasarım referansı olup tek komutluk şablon değildir.
+> **1. Dersle Başlayın.** Bu bölümdeki dağıtılabilir ve tamamen uygulamalı tek derstir. 2. Ders 6. Bölümde yer alır (dağıtım öncesi planlamada ortak olarak ele alınır)ve [Perakende Çoklu Aracı Çözümü](../../examples/retail-scenario.md) bir mimari taslağıdır; tek komutla çalışan bir şablon değil, tasarım başvurusudur.
 
 ---
 
 ## 🚀 Hızlı Başlangıç
 
 ```bash
-# Seçenek 1: Bir şablondan dağıtım yap
-azd init --template agent-openai-python-prompty
+# Option 1: Deploy the multi-agent template used in Lesson 1
+azd init --template Azure-Samples/contoso-creative-writer .
 azd up
 
-# Seçenek 2: Bir ajan manifestosundan dağıtım yap (azure.ai.agents uzantısı gerektirir)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Option 2: Initialize a Foundry agent interactively with the GA bundle
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> **Hangi yaklaşım?** Çalışan bir örnekten başlamak için `azd init --template` kullanın. Kendi ajan manifestonuz olduğunda `azd ai agent init` komutunu kullanın. Tüm ayrıntılar için [AZD AI CLI referansı](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) sayfasına bakın.
+> **Hangi yaklaşım?** çalışan bir örnekle başlamak için kullanın. Etkileşimli olarak `azd init --template` kullanın ya da güncel bir aracı projesini benimsemek için `azd ai agent init` kullanın. Sürüm gereksinimleri ve değerlendirme geçişi için `azd ai agent init --template <path-to-azure.yaml>` sayfasına bakın. [AZD AI CLI başvuru kılavuzu](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) .
+
+Bu alternatifleri ayrı ve boş klasörlerde çalıştırın. GA Foundry iş akışı için `azd >= 1.37.0`gerekir; etkileşimli akışı, koordinasyon dersindeki özel Service Bus işlem hattını oluşturmaz. Yerel test, kod dağıtımı ve yeni ya da yeniden kullanılan projelerin temizlenmesi için [barındırılan aracı adım adım kılavuzunu izleyin](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Çoklu Ajan Mimarisi
+## 🤖 Çoklu Aracı Mimarisi
 
 ```mermaid
 graph TD
-    Orchestrator[Orkestratör Ajan<br/>İstekleri yönlendirir, iş akışını yönetir] --> Customer[Müşteri Ajan<br/>Kullanıcı sorguları, tercihler]
-    Orchestrator --> Inventory[Envanter Ajan<br/>Stok seviyeleri, siparişler]
+    Orchestrator[Orchestrator Agent<br/>Routes requests, manages workflow] --> Customer[Customer Agent<br/>User queries, preferences]
+    Orchestrator --> Inventory[Inventory Agent<br/>Stock levels, orders]
 ```
 
 ---
 
-## 🎯 Öne Çıkan Çözüm: Perakende Çoklu Ajan
+## 🎯 Öne Çıkan Çözüm: Perakende Çoklu Aracı
 
-[Perakende Çoklu Ajan Çözümü](../../examples/retail-scenario.md) şunları gösterir:
+Bu çözüm [Perakende Çoklu Aracı Çözümü](../../examples/retail-scenario.md) şunları gösterir:
 
-- **Müşteri Ajanı**: Kullanıcı etkileşimlerini ve tercihlerimizi yönetir
-- **Envanter Ajanı**: Stok ve sipariş işlemlerini yönetir
-- **Orkestratör**: Ajanlar arasında koordinasyon sağlar
-- **Paylaşılan Bellek**: Ajanlar arası bağlam yönetimi
+- **Müşteri Aracısı**: Kullanıcı etkileşimlerini ve tercihlerini yönetir
+- **Envanter Aracısı**: Stok ve sipariş işlemlerini yönetir
+- **Orkestratör**: Araçlar arasındaki koordinasyonu sağlar
+- **Paylaşılan Bellek**: Araçlar arası bağlam yönetimi
 
 ### Kullanılan Hizmetler
 
 | Hizmet | Amaç |
 |---------|---------|
 | Microsoft Foundry Modelleri | Dil anlama |
-| Azure AI Arama | Ürün kataloğu |
-| Cosmos DB | Ajan durumu ve belleği |
-| Container Apps | Ajan barındırma |
+| Azure AI Search | Ürün kataloğu |
+| Cosmos DB | Aracı durumu ve belleği |
+| Container Apps | Aracı barındırma |
 | Application Insights | İzleme |
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Gezinme
 
 | Yön | Bölüm |
 |-----------|---------|
 | **Önceki** | [Bölüm 4: Altyapı](../chapter-04-infrastructure/README.md) |
-| **Sonraki** | [Bölüm 6: Ön Dağıtım](../chapter-06-pre-deployment/README.md) |
+| **Sonraki** | [Bölüm 6: Dağıtım Öncesi](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 İlgili Kaynaklar
 
-- [Yapay Zeka Ajanları Kılavuzu](../chapter-02-ai-development/agents.md)
-- [Üretim Yapay Zeka Uygulamaları](../chapter-08-production/production-ai-practices.md)
-- [Yapay Zeka Sorun Giderme](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Yapay Zekâ Aracıları Kılavuzu](../chapter-02-ai-development/agents.md)
+- [Üretim Yapay Zekâsı Uygulamaları](../chapter-08-production/production-ai-practices.md)
+- [Yapay Zekâ Sorunlarını Giderme](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

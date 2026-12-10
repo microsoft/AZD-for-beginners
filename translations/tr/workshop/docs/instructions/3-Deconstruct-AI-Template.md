@@ -1,6 +1,7 @@
-# 3. Bir Şablonu Parçalarına Ayırma
+# 3. Bir Şablonu Parçalara Ayırma
 
-!!! tip "BU MODÜLÜN SONUNDA ŞUNLARI YAPABİLİRSİNİZ"
+> [!TIP]
+> **Bu Modülün Sonunda Şunları Yapabileceksiniz:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points
@@ -9,18 +10,18 @@
 
 ---
 
-## 1. GitHub Copilot'u Etkinleştirin
+## 1. GitHub Copilot'ı etkinleştirme
 
-Başlatılan AI örneğini VS Code'da açın ve [GitHub Copilot](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) etkinleştirin. Uygun bir plana sahip bir hesapla oturum açın; kullanım sınırları değişir. Copilot'tan değişiklikleri yetkilendirmeden önce depoyu açıklamasını isteyin.
+VS Code'da başlatılmış AI örneğini açın ve [GitHub Copilot'ı](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode). Uygun bir plana sahip bir hesapla oturum açın; kullanım sınırları değişiklik gösterir. Değişikliklere izin vermeden önce Copilot'tan depoyu açıklamasını isteyin.
 
 ### İsteğe bağlı MCP sunucuları
 
 Bu hizmetler ek araçlar sağlayabilir:
 
-- [Azure MCP Sunucusu](https://learn.microsoft.com/azure/developer/azure-mcp-server/overview)
-- [Microsoft Learn MCP Sunucusu](https://learn.microsoft.com/training/support/mcp)
+- [Azure MCP Server](https://learn.microsoft.com/azure/developer/azure-mcp-server/overview)
+- [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp)
 
-VS Code'da, [MCP yapılandırma rehberi](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) gözden geçirin ve gerekirse `.vscode/mcp.json` oluşturun:
+VS Code'da [MCP yapılandırma kılavuzunu](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) gözden geçirin ve `.vscode/mcp.json` gerekirse oluşturun:
 
 ```json
 {
@@ -38,31 +39,31 @@ VS Code'da, [MCP yapılandırma rehberi](https://code.visualstudio.com/docs/copi
 }
 ```
 
-`npx` komutu desteklenen bir Node.js/npm kurulumu gerektirir ve çalıştırılabilir kod indirir. Paketi inceleyin ve tekrarlanabilir bir ekip kurulumu için onaylanmış bir sürüme sabitleyin. Sunucuları VS Code'un MCP kontrollerini kullanarak başlatın ve mevcut araçlarını inceleyin; isimler sürümler arasında değişebilir.
+Bu `npx` komutu, desteklenen bir Node.js/npm kurulumu gerektirir ve yürütülebilir kod indirir. Paketi gözden geçirin ve ekibiniz için tekrarlanabilir bir kurulum sağlamak üzere onaylanmış bir sürümü sabitleyin. Sunucuları VS Code'un MCP denetimlerini kullanarak başlatın ve kullanılabilir araçlarını inceleyin; adlar sürümler arasında değişebilir.
 
-**Kimlik doğrulama ayrıdır.** AZD için `azd auth login` kullanın. Azure MCP'nin belgelenmiş kimlik doğrulama akışını araçları için takip edin; yalnızca AZD oturumu MCP oturumu oluşturmaz. Bir egzersiz veya kanca Azure CLI çağırdığında `az login` ayrı kullanılır.
+**Kimlik doğrulama ayrı bir konudur.** AZD için `azd auth login` kullanın. Araçları için Azure MCP'nin belgelenmiş kimlik doğrulama akışını izleyin; yalnızca AZD'de oturum açmak bir MCP oturumu oluşturmaz. Bir alıştırma veya kanca Azure CLI'yi çağırdığında ayrıca `az login` kullanın.
 
-Yalnızca okuma amaçlı istemleri deneyin:
+Salt okunur istemleri deneyin:
 
-1. “Microsoft Learn MCP'yi kullanarak Azure Developer CLI yapılandırma belgelerini bulun.”
-2. “Bu deponun `azure.yaml`'unu açıklayın; her kancayı uygulayan dosyaları belirtin.”
-3. “Mevcut Azure MCP araçlarını kullanarak konuşlandırılmış kaynaklarımı listeleyin, herhangi bir şeyi değiştirmeden.”
+1. “Azure Developer CLI yapılandırma belgelerini bulmak için Microsoft Learn MCP'yi kullan.”
+2. “Bu deponun `azure.yaml`bölümünü açıkla; her kancayı uygulayan dosyalara atıfta bulun.”
+3. “Kullanılabilir Azure MCP araçlarını kullanarak hiçbir şeyi değiştirmeden dağıtılmış kaynaklarımı listele.”
 
-Seçili kiracı/abonelik ve önerilen her araç çağrısını kontrol edin. Mimarinin keşfi amacıyla kaynak oluşturma, silme veya erişim değişikliği onaylamayın.
+Seçili kiracıyı/aboneliği ve önerilen her araç çağrısını denetleyin. Mimariyi keşfetmek için kaynak oluşturma, silme veya erişim değişikliklerini onaylamayın.
 
-## 2. Mimarini Anlayın
+## 2. Mimarinin anlaşılması
 
-Örnek, Azure Container Apps içinde Python FastAPI arka ucu ve React/TypeScript ön ucu barındırır. Arka uç, Microsoft Foundry projesinde bir ajanla iletişim kurar. Alma ve gözlemlenebilirlik etkinleştirilmiş şablon özellikleri ve başarılı kurulumla ilgilidir; uygulamanın dağıtılması bunu garanti etmez.
+Örnek, Azure Container Apps'te bir Python FastAPI arka ucu ve bir React/TypeScript ön ucu barındırır. Arka uç, bir Microsoft Foundry projesindeki aracıyla iletişim kurar. Bilgi getirme ve gözlemlenebilirlik, etkinleştirilen şablon özelliklerine ve kurulumun başarılı olmasına bağlıdır; yalnızca uygulama dağıtıldı diye bunların çalışacağı garanti edilmez.
 
-![Anlatımlı mimari](../../../../../translated_images/tr/architecture.8cec470ec15c65c7.webp)
+![Örnek mimari](../../../../../translated_images/tr/architecture.8cec470ec15c65c7.webp)
 
-Bu diyagramı [güncel yukarı akış dağıtım kılavuzu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md) ve gerçek kaynaklarınızla karşılaştırın. Yapılandırılmış model konuşlandırması, ajan araçları, yönetilen kimlik, rol atamaları ve isteğe bağlı AI Search/Uygulama İçgörü kaynaklarını kontrol edin.
+Bu diyagramı [güncel upstream dağıtım kılavuzuyla](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md) ve gerçek kaynaklarınızla karşılaştırın. Yapılandırılmış model dağıtımını, aracı araçlarını, yönetilen kimliği, rol atamalarını ve isteğe bağlı AI Search/Application Insights kaynaklarını denetleyin.
 
-**Egzersiz:** Copilot'tan, ön uçtan API'ye ve ordan Foundry’e bir sohbet isteğini dosya ve fonksiyon referanslarıyla izleyip anlatmasını isteyin. Bu referansları açın ve açıklamayı doğrulayın. Yalnızca diyagramdan uygulanan kimlik doğrulama, yönlendirme veya yetkilendirme çıkarımı yapmayın.
+**Alıştırma:** Copilot'tan bir sohbet isteğini dosya ve işlev referanslarıyla birlikte ön uçtan API üzerinden Foundry'ye kadar izlemesini isteyin. Bu referansları açın ve açıklamayı doğrulayın. Yalnızca bir diyagrama bakarak kimlik doğrulamanın, yönlendirmenin veya yetkilendirmenin uygulandığı sonucuna varmayın.
 
 ## 3. Depo yapısı
 
-Aşağıdaki seçili yollar 4 Kasım 2026 tarihinde örnekle kontrol edilmiştir. Başlatılan revizyonunuz gerçek kaynaktır:
+Aşağıdaki seçili yollar, 4 Kasım 2026'da örneğe göre denetlenmiştir. Başlattığınız sürüm asıl başvuru kaynağınızdır:
 
 ```text
 get-started-with-ai-agents/
@@ -106,24 +107,24 @@ get-started-with-ai-agents/
 
 ### Altyapı ve yapılandırma
 
-`infra/main.bicep` kaynakları düzenler; `main.parameters.json` şablon girişlerini AZD ortam değerlerine bağlar. `azure.yaml` uygulama hizmetini ve yaşam döngüsü kancalarını seçer. `USE_AZURE_AI_SEARCH_SERVICE` gibi bir girişi bu dosyalar üzerinden izleyerek aslında neyin değiştiğini bulun.
+`infra/main.bicep` kaynakları düzenler; `main.parameters.json` şablon girdilerini AZD ortam değerlerine bağlar. `azure.yaml` uygulama hizmetini ve yaşam döngüsü kancalarını seçer. Gerçekte neyin değiştiğini bulmak için `USE_AZURE_AI_SEARCH_SERVICE` gibi bir girdiyi bu dosyalarda izleyin.
 
 ### Uygulama ve kimlik
 
-`src/api/` ve `src/frontend/` dosyalarını birlikte okuyun. Ajanın nerede oluşturulduğunu veya alındığını, talimatların/araçların nerede yapılandırıldığını ve her Azure çağrısında hangi kimliğin kullanıldığını belirleyin. `src/files/` altındaki örnek dosyalar gösterim verileridir, üretim kataloğu veya yetkilendirme modeli değildir.
+Şunları `src/api/` ve `src/frontend/` birlikte okuyun. Aracının nerede oluşturulduğunu veya alındığını, yönergelerin nerede yapılandırıldığını,/araçların nerede yapılandırıldığını ve her Azure çağrısında hangi kimliğin kullanıldığını belirleyin. Şu konumun altındaki örnek dosyalar `src/files/` üretim kataloğu veya yetkilendirme modeli değil, gösterim amaçlı verilerdir.
 
 ### Testler ve gözlemlenebilirlik
 
-Mevcut değerlendirme ve kırmızı takım giriş noktaları `tests/` altında; daha eski `evals/` ve `airedteaming/` dizin referansları bu örnek için geçersizdir. Bulut testlerini çalıştırmadan önce ön koşullar ve maliyetler için `docs/observability.md` okunmalıdır. Bu Python testleri isteğe bağlı `azure.ai.evaluations` AZD uzantısından ayrıdır.
+Güncel değerlendirme ve kırmızı takım testlerinin giriş noktaları şurada bulunur: `tests/`; daha önceki `evals/` ve `airedteaming/` dizin başvuruları bu örnek için geçersizdir. Bulut testlerini çalıştırmadan önce ön koşullar ve maliyetler için `docs/observability.md` dosyasını okuyun. Bu Python testleri, isteğe bağlı `azure.ai.evaluations` AZD uzantısından ayrıdır.
 
-## 4. Bulgularınızı Doğrulayın
+## 4. Bulgularınızı doğrulayın
 
-- Bir örnek soru için API yolu, ajan etkileşimi ve alma kodunu tanımlayın.
-- Foundry'e hangi kimliğin eriştiğini ve hangi yapılandırmanın uç noktasını seçtiğini açıklayın.
-- Gerçek pre-up ve post-deploy betiklerini ve hata işleme davranışlarını bulun.
-- Dağıtımınızda eksik olan herhangi bir bağımlılık veya isteğe bağlı özelliği listeleyin.
+- Bir örnek soru için API yolunu, aracı etkileşimini ve bilgi getirme kodunu belirleyin.
+- Foundry'ye hangi kimliğin eriştiğini ve uç noktasını hangi yapılandırmanın seçtiğini açıklayın.
+- Gerçek pre-up ve post-deploy betiklerini ve bunların hata işleme davranışını bulun.
+- Dağıtımınızda bulunmayan bağımlılıkları veya isteğe bağlı özellikleri listeleyin.
 
-Devam etmek için [Bir Şablonu Yapılandırın](4-Configure-AI-Template.md).
+Şununla devam edin: [Bir Şablonu Yapılandırma](4-Configure-AI-Template.md).
 
 ---
 

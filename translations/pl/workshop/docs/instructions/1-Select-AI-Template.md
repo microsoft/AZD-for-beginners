@@ -1,6 +1,7 @@
 # 1. Wybierz szablon
 
-!!! tip "NA KOŃCU TEGO MODUŁU BĘDZIESZ W STANIE"
+> [!TIP]
+> **Po ukończeniu tego modułu będziesz umieć:**
 
     - [ ] Describe what AZD templates are
     - [ ] Discover and use AZD templates for AI
@@ -9,35 +10,35 @@
 
 ---
 
-## 1. Analogią jest budowniczy
+## 1. Analogia do budowy domu
 
-Zbudowanie nowoczesnej aplikacji AI gotowej na potrzeby przedsiębiorstwa _od zera_ może być przytłaczające. To trochę jak budowanie własnego nowego domu, cegła po cegle. Tak, można to zrobić! Ale to nie jest najbardziej efektywny sposób, by osiągnąć pożądany efekt końcowy!
+Tworzenie nowoczesnej aplikacji AI gotowej do wdrożenia w przedsiębiorstwie _od podstaw_ może być przytłaczające. To trochę tak, jakby samodzielnie budować nowy dom, cegła po cegle. Tak, da się to zrobić! Ale nie jest to najskuteczniejszy sposób na osiągnięcie pożądanego efektu! 
 
-Zamiast tego często zaczynamy od istniejącego _planu projektowego_ i współpracujemy z architektem, aby dostosować go do naszych osobistych wymagań. I właśnie takie podejście powinno się zastosować przy budowaniu inteligentnych aplikacji. Najpierw znajdź dobrą architekturę projektową, która pasuje do Twojego obszaru problemów. Potem współpracuj z architektem rozwiązań, aby dostosować i rozwinąć rozwiązanie pod Twoje konkretne scenariusze.
+Zamiast tego często zaczynamy od istniejącego _projektu_, , a następnie współpracujemy z architektem, aby dostosować go do naszych wymagań. I właśnie takie podejście należy zastosować przy tworzeniu inteligentnych aplikacji. Najpierw znajdź architekturę odpowiednią dla danego problemu. Następnie współpracuj z architektem rozwiązań, aby dostosować i opracować rozwiązanie dla konkretnego scenariusza.
 
-Ale gdzie możemy znaleźć te plany projektowe? I jak znaleźć architekta, który chętnie nauczy nas, jak samodzielnie dostosować i wdrożyć te plany? W tym warsztacie odpowiadamy na te pytania, przedstawiając Ci trzy technologie:
+Ale gdzie znaleźć takie projekty? I jak znaleźć architekta, który nauczy nas samodzielnie dostosowywać i wdrażać te projekty? Podczas tych warsztatów odpowiemy na te pytania, przedstawiając trzy technologie:
 
-1. [Azure Developer CLI](https://aka.ms/azd) – narzędzie open-source, które przyspiesza ścieżkę dewelopera od lokalnego tworzenia (build) do wdrożenia w chmurze (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) – standaryzowane publiczne repozytoria zawierające przykładowy kod, infrastrukturę i pliki konfiguracyjne do wdrażania architektury rozwiązania AI.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) – agent kodujący oparty na wiedzy o Azure, który może nas prowadzić w nawigacji po bazie kodu i wprowadzaniu zmian – używając naturalnego języka.
+1. [Azure Developer CLI](https://aka.ms/azd) — narzędzie open source, które przyspiesza drogę dewelopera od lokalnego tworzenia (kompilacji) do wdrożenia w chmurze (publikacji).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) — ustandaryzowane repozytoria open source zawierające przykładowy kod, pliki infrastruktury i konfiguracji potrzebne do wdrożenia architektury rozwiązania.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) — agent programistyczny oparty na wiedzy o platformie Azure, który może pomóc w poruszaniu się po bazie kodu i wprowadzaniu zmian za pomocą języka naturalnego.
 
-Mając te narzędzia w rękach, możemy teraz _odkrywać_ właściwy szablon, _wdrażać_ go, aby zweryfikować, czy działa, oraz _dostosowywać_ go do naszych specyficznych scenariuszy. Zagłębmy się i nauczmy, jak one działają.
+Mając te narzędzia, możemy teraz _znaleźć_ odpowiedni szablon, _wdrożyć_ go, aby sprawdzić, czy działa, i _dostosować_ go do konkretnych scenariuszy. Zaczynajmy i poznajmy działanie tych narzędzi.
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-Narzędzie wiersza poleceń [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (lub `azd`) jest otwartoźródłowym narzędziem, które może przyspieszyć twoją podróż od kodu do chmury dzięki zestawowi przyjaznych dla programistów poleceń działających spójnie zarówno w twoim IDE (środowisko programistyczne), jak i w środowiskach CI/CD (devops).
+Narzędzie [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (lub `azd`) jest narzędziem wiersza poleceń typu open source, które może przyspieszyć przejście od kodu do chmury dzięki zestawowi przyjaznych dla deweloperów poleceń, działających w spójny sposób w różnych środowiskach IDE, (programistycznych) i CI/CD (DevOps) .
 
-Dzięki `azd` Twoja podróż wdrożeniowa może być tak prosta jak:
+Dzięki `azd`, proces wdrażania może być tak prosty jak:
 
-- `azd init` - Inicjuje nowy projekt AI na podstawie istniejącego szablonu AZD.
-- `azd up` - Przygotowuje infrastrukturę i wdraża aplikację w jednym kroku.
-- `azd monitor` - Uzyskaj monitorowanie i diagnostykę w czasie rzeczywistym dla wdrożonej aplikacji.
-- `azd pipeline config` - Skonfiguruj potoki CI/CD, aby zautomatyzować wdrażanie w Azure.
+- `azd init` — inicjowanie nowego projektu AI na podstawie istniejącego szablonu AZD.
+- `azd up` — aprowizowanie infrastruktury i wdrażanie aplikacji w jednym kroku.
+- `azd monitor` — uzyskiwanie monitorowania i diagnostyki wdrożonej aplikacji w czasie rzeczywistym.
+- `azd pipeline config` — konfigurowanie potoków CI/CD w celu automatyzacji wdrożeń na platformie Azure.
 
-**🎯 | ĆWICZENIE**: <br/> Zapoznaj się teraz z narzędziem wiersza poleceń `azd` w swoim aktualnym środowisku warsztatowym. Może to być GitHub Codespaces, kontener deweloperski lub lokalna kopia z zainstalowanymi wymaganiami wstępnymi. Zacznij od wpisania tego polecenia, aby zobaczyć, co narzędzie potrafi:
+**🎯 | ĆWICZENIE**: <br/> Poznaj teraz `azd` narzędzie wiersza poleceń w swoim środowisku warsztatowym. Może to być GitHub Codespaces, kontener deweloperski lub lokalna kopia repozytorium z zainstalowanymi wymaganymi składnikami. Zacznij od wpisania tego polecenia, aby sprawdzić, co potrafi to narzędzie:
 
 ```bash title="" linenums="0"
 azd help
@@ -49,54 +50,54 @@ azd help
 
 ## 3. Szablon AZD
 
-Aby `azd` mógł to osiągnąć, musi znać infrastrukturę do wdrożenia, ustawienia konfiguracji do wymuszenia oraz aplikację do wdrożenia. W tym miejscu wchodzą [szablony AZD](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp). 
+Aby `azd` osiągnąć ten cel, narzędzie musi znać infrastrukturę do aprowizowania, ustawienia konfiguracji do zastosowania oraz aplikację do wdrożenia. Właśnie w tym pomagają [szablony AZD](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) . 
 
-Szablony AZD to repozytoria open-source łączące przykładowy kod z plikami infrastruktury i konfiguracji wymaganymi do wdrożenia architektury rozwiązania.
-Stosując podejście _Infrastructure-as-Code_ (IaC), pozwalają na wersjonowanie definicji zasobów szablonów i ustawień konfiguracji (tak jak kodu źródłowego aplikacji) - tworząc wielokrotnego użytku i spójne procesy pracy wśród użytkowników tego projektu.
+Szablony AZD to repozytoria open source łączące przykładowy kod z plikami infrastruktury i konfiguracji wymaganymi do wdrożenia architektury rozwiązania.
+Dzięki podejściu _Infrastruktura jako kod_ (IaC) umożliwiają kontrolowanie wersji definicji zasobów szablonu i ustawień konfiguracji (tak jak kodu źródłowego aplikacji) — tworząc wielokrotnego użytku i spójne przepływy pracy dla użytkowników danego projektu.
 
-Tworząc lub ponownie używając szablon AZD dla _twojego_ scenariusza, rozważ następujące pytania:
+Podczas tworzenia szablonu AZD lub ponownego używania go w _swoim_ scenariuszu, rozważ następujące pytania:
 
-1. Co tworzysz? → Czy istnieje szablon, który zawiera kod startowy dla tego scenariusza?
-1. Jak jest zaprojektowane twoje rozwiązanie? → Czy jest szablon zawierający potrzebne zasoby?
-1. Jak jest wdrażane twoje rozwiązanie? → Pomyśl o `azd deploy` z hakami przed/po przetwarzaniu!
-1. Jak możesz je dalej zoptymalizować? → Pomyśl o wbudowanym monitoringu i automatyzacji potoków!
+1. Co tworzysz? → Czy istnieje szablon zawierający kod początkowy dla takiego scenariusza?
+1. Jak zaprojektowano Twoje rozwiązanie? → Czy istnieje szablon zawierający niezbędne zasoby?
+1. Jak wdrażasz swoje rozwiązanie? → Pomyśl o `azd deploy` przed/i powdrożeniowych hakach!
+1. Jak możesz je dodatkowo zoptymalizować? → Pomyśl o wbudowanym monitorowaniu i potokach automatyzacji!
 
 **🎯 | ĆWICZENIE**: <br/> 
-Odwiedź galerię [Awesome AZD](https://azure.github.io/awesome-azd/) i użyj filtrów, aby przeglądać ponad 250 dostępnych szablonów. Sprawdź, czy znajdziesz taki, który odpowiada _twoim_ wymaganiom scenariusza.
+Odwiedź [galerię Awesome AZD](https://azure.github.io/awesome-azd/) i użyj filtrów, aby przejrzeć ponad 250 dostępnych szablonów. Sprawdź, czy znajdziesz taki, który odpowiada _Twoim_ wymaganiom dotyczącym scenariusza.
 
 ![Code](../../../../../translated_images/pl/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. Szablony Aplikacji AI
+## 4. Szablony aplikacji AI
 
-Dla aplikacji wspieranych sztuczną inteligencją Microsoft udostępnia specjalistyczne szablony zawierające **Microsoft Foundry** i **Foundry Agents**. Szablony te przyspieszają tworzenie inteligentnych, gotowych do produkcji aplikacji.
+W przypadku aplikacji opartych na AI firma Microsoft udostępnia wyspecjalizowane szablony wykorzystujące **Microsoft Foundry** i **Foundry Agents**. Szablony te przyspieszają tworzenie inteligentnych aplikacji gotowych do wdrożenia w środowisku produkcyjnym.
 
 ### Szablony Microsoft Foundry i Foundry Agents
 
-Wybierz szablon poniżej, aby go wdrożyć. Każdy szablon jest dostępny w [Awesome AZD](https://azure.github.io/awesome-azd/) i można go zainicjalizować jednym poleceniem.
+Wybierz poniżej szablon do wdrożenia. Każdy szablon jest dostępny w [Awesome AZD](https://azure.github.io/awesome-azd/) i można go zainicjować za pomocą jednego polecenia.
 
 | Szablon | Opis | Polecenie wdrożenia |
-|--------|-------|--------------------|
+|----------|-------------|----------------|
 | **[Czat AI z RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Aplikacja czatu oparta na wyszukiwaniu | `azd init -t Azure-Samples/azure-search-openai-demo .` |
-| **[Rozpocznij pracę z agentami AI](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Aplikacja czatu wspierana przez agenta; używana w całym tym warsztacie | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
-| **[Rozpocznij pracę z czatem AI](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Startowa aplikacja czatu AI | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+| **[Rozpocznij pracę z agentami AI](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Aplikacja czatu oparta na agentach; używana podczas tych warsztatów | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Rozpocznij pracę z czatem AI](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Podstawowa aplikacja czatu AI | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
 
-To są alternatywy: zainicjuj **jeden** szablon w jego własnym pustym katalogu. Końcowy `.` wybiera ten katalog; pominięcie go w obecnych wersjach AZD tworzy podkatalog o nazwie szablonu. Inicjalizacja pobiera projekt; `azd up` wykonuje rozliczalne wdrożenie po przejrzeniu wymagań wstępnych, zasobów, wsparcia regionu i limitów.
+To alternatywne rozwiązania: zainicjuj **jeden** szablon w osobnym, pustym katalogu. Końcowy `.` wskazuje ten katalog; pominięcie go w obecnych wersjach AZD powoduje utworzenie podkatalogu o nazwie szablonu. Inicjalizacja pobiera projekt; `azd up` wykonuje płatne wdrożenie po sprawdzeniu wymagań wstępnych, zasobów, dostępności w regionie i limitu przydziału.
 
 ### Szybki start
 
-1. **Przeglądaj szablony**: Odwiedź [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) i filtruj według `AI`, `Agents` lub `Microsoft Foundry`
-2. **Wybierz swój szablon**: Wybierz taki, który odpowiada Twojemu przypadkowi użycia
+1. **Przeglądaj szablony**: Odwiedź [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) i filtruj według `AI`, `Agents`, lub `Microsoft Foundry`
+2. **Wybierz szablon**: Wybierz szablon dopasowany do swojego zastosowania
 3. **Zainicjuj**: Uruchom polecenie `azd init` dla wybranego szablonu
-4. **Wdróż**: Uruchom `azd up`, aby przygotować i wdrożyć
+4. **Wdróż**: Uruchom `azd up` aby aprowizować zasoby i wdrożyć aplikację
 
 **🎯 | ĆWICZENIE**: <br/>
-Wybierz jeden z powyższych szablonów na podstawie swojego scenariusza:
+Wybierz jeden z powyższych szablonów, zależnie od swojego scenariusza:
 
-- **Kontynuujesz ten warsztat?** → Wybierz **Rozpocznij pracę z agentami AI**
-- **Budujesz czat oparty na wyszukiwaniu?** → Poznaj osobno **AI Chat z RAG**
-- **Potrzebujesz innej architektury?** → Przeszukaj galerię i zweryfikuj aktualne repozytorium, status implementacji i wymagania wstępne
+- **Kontynuujesz te warsztaty?** → Wybierz **Rozpocznij pracę z agentami AI**
+- **Tworzysz czat oparty na wyszukiwaniu?** → Poznaj **Czat AI z RAG** osobno
+- **Potrzebujesz innej architektury?** → Przeszukaj galerię i sprawdź rzeczywiste repozytorium, stan implementacji oraz wymagania wstępne
 
 ```bash title="Initialize the workshop template in an empty directory" linenums="0"
 azd init -t Azure-Samples/get-started-with-ai-agents .
@@ -104,8 +105,9 @@ azd auth login
 azd up
 ```
 
-!!! info "Poznaj więcej szablonów"
-    Galeria [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) zawiera ponad 250 szablonów. Użyj filtrów, aby znaleźć szablony odpowiadające Twoim konkretnym wymaganiom dotyczącym języka, frameworka i usług Azure.
+> [!NOTE]
+> **Poznaj więcej szablonów**
+> Galeria [Awesome AZD](https://azure.github.io/awesome-azd/) zawiera ponad 250 szablonów. Użyj filtrów, aby znaleźć szablony spełniające konkretne wymagania dotyczące języka, struktury i usług platformy Azure.
 
 ---
 

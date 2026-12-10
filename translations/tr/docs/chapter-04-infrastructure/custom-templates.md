@@ -1,67 +1,67 @@
 # Kendi azd Şablonunuzu Oluşturma
 
-**Bölüm Gezinme:**
-- **📚 Kurs Ana Sayfası**: [Başlangıç Seviyesi AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 4 - Altyapı Kod Olarak ve Dağıtım
+**Bölüm Gezintisi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar için AZD](../../README.md)
+- **📖 Mevcut Bölüm**: Bölüm 4 - Kod Olarak Altyapı ve Dağıtım
 - **⬅️ Önceki**: [Dağıtım Kılavuzu](deployment-guide.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 5: Çoklu Ajan Çözümleri](../chapter-05-multi-agent/README.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 5: Çoklu Aracı Çözümleri](../chapter-05-multi-agent/README.md)
 
-> Temmuz 2026'da `azd 1.27.1` sürümü ile doğrulanmıştır.
+> Şu tarihe göre gözden geçirildi: `azd 1.37.2` (Kasım 2026). Bu, **eksik dosyalar içeren bir oluşturma anlatımıdır**, eksiksiz bir şablon değildir: uygulama kodunu ve `modules/web.bicep` ortamı, kayıt defterini, Container App'i ve çıktılarıyla birlikte sağlamanız gerekir. Bu incelemede Azure sağlama işlemi yürütülmemiştir.
 
 ## Giriş
 
-Şimdiye kadar `azd init --template <isim>` ile şablonları *tüketiyordunuz*. Ancak ekibinizin beğendiği bir proje düzeniniz olduğunda — örneğin, Cosmos DB ve doğru izleme ile bir Container Uygulaması — bunu kendi tekrar kullanılabilir şablonunuza dönüştürmek isteyeceksiniz. Bir şablon, azd'nin nasıl okuyacağını bildiği öngörülebilir yapıya sahip bir Git deposundan başka bir şey değildir. Bu ders size sıfırdan bir şablon oluşturmayı, test etmeyi ve (isteğe bağlı olarak) topluluk galerisine yayınlamayı gösterecek.
+Şimdiye kadar *kullandınız* şablonları `azd init --template <name>`. Ancak ekibinizin beğendiği bir proje düzenine (örneğin Cosmos DB ve doğru izleme ayarlarına sahip bir Container App) ulaştığınızda bunu kendi yeniden kullanılabilir şablonunuza dönüştürmek isteyeceksiniz. Şablon, azd'nin nasıl okuyacağını bildiği öngörülebilir bir yapıya sahip Git deposundan ibarettir. Bu ders, sıfırdan nasıl oluşturacağınızı, test edeceğinizi ve (isteğe bağlı olarak) topluluk galerisine yayımlayacağınızı gösterir.
 
 ## Öğrenme Hedefleri
 
-Bu dersin sonunda:
-- Bir klasörün "azd şablonu" yapan unsurları anlayacaksınız
-- Gerekli dosya ve klasör düzenini bileceksiniz
-- Başkalarının yeniden kullanabileceği bir `azure.yaml` ve `infra/` ekleyeceksiniz
-- Şablonunuzu paylaşmadan önce yerel olarak test edeceksiniz
-- Yayınlayacak ve (isteğe bağlı olarak) Awesome AZD'ye göndereceksiniz
+Bu dersin sonunda şunları yapabileceksiniz:
+- Bir klasörü "azd şablonu" yapan şeyin ne olduğunu anlayın
+- Gerekli dosyaları ve klasör düzenini bilin
+- Bir `azure.yaml` ve `infra/` başkalarının yeniden kullanabileceği bir
+- Şablonunuzu paylaşmadan önce yerel olarak test edin
+- Yayımlayın ve (isteğe bağlı olarak) Awesome AZD'ye gönderin
 
-## Öğrenme Sonuçları
+## Öğrenme Çıktıları
 
-Bu dersi tamamladıktan sonra:
-- Yeni bir şablon deposu oluşturabileceksiniz
-- Altyapıyı herhangi bir abonelikte çalışacak şekilde parametreleyebileceksiniz
-- `azd init` ve `azd up` ile bir şablonu doğrulayabileceksiniz
-- Topluluk galerisi için gereken meta verileri ekleyebileceksiniz
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
+- Yeni bir şablon deposu iskeleti oluşturmak
+- Herhangi bir abonelikte çalışması için altyapıyı parametreleştirmek
+- Bir şablonu `azd init` ve `azd up`
+- Topluluk galerisinin gerektirdiği meta verileri eklemek
 
 ---
 
-## Şablon Aslında Nedir?
+## Şablon Gerçekte Nedir?
 
-Bir azd şablonu, en azından içerdiği **bir Git deposudur**:
+Bir azd şablonu, **bir Git deposudur** en azından şunları içeren:
 
 | Dosya / klasör | Amaç | Gerekli mi? |
 |---------------|---------|-----------|
-| `azure.yaml` | Hizmetleri, ana bilgisayarları ve altyapı sağlayıcısını tanımlar | ✅ Evet |
-| `infra/` | Kaynakları sağlayan Bicep, Terraform veya Pulumi | ✅ Evet |
-| `src/` (veya kodunuz) | azd'nin dağıttığı uygulama kodu | ✅ Evet |
-| `README.md` | Şablonun nasıl kullanılacağını açıklar | ✅ Kuvvetle önerilir |
-| `.azdo/` veya `.github/` | CI/CD boru hattı tanımları | Opsiyonel |
-| `.devcontainer/` | Tekrarlanabilir geliştirme ortamı | Opsiyonel |
-| `azure.yaml` `metadata` | Galeri + telemetri bilgisi | Opsiyonel (yayınlamak için gerekli) |
+| `azure.yaml` | Hizmetleri, barındırma ortamlarını ve altyapı sağlayıcısını açıklar | ✅ Evet |
+| `infra/` | Bicep veya Terraform sağlama tanımları | Bu açık IaC örneği için gereklidir; oluşturulan altyapı kullanan projeler bunu atlayabilir |
+| `src/` (veya kodunuz) | azd'nin dağıttığı uygulama kodu | Kaynak tabanlı hizmetler için gereklidir; tüm şablonlarda uygulama kodu bulunmaz |
+| `README.md` | Şablonun nasıl kullanılacağı | ✅ Kesinlikle önerilir |
+| `.azdo/` veya `.github/` | CI/CD işlem hattı tanımları | İsteğe bağlı |
+| `.devcontainer/` | Yeniden üretilebilir geliştirme ortamı | İsteğe bağlı |
+| `azure.yaml` `metadata` | Şablon kimliği/telemetri bilgisi | Önerilir; Git deposu yayımlamak için gerekli değildir |
 
-Burada sihir yok: `azd init --template siz/sizin-depo` komutunu çalıştırdığınızda, azd repo'yu klonlar ve `azure.yaml` dosyasını okur.
+Burada sihirli bir şey yok: `azd init --template you/your-repo`çalıştırdığınızda, azd depoyu klonlar ve şunu okur: `azure.yaml`.
 
 ---
 
-## Adım 1: Depo Yapısını Oluşturun
+## Adım 1: Depoyu İskelet Olarak Oluşturun
 
-Klasör yapısını elle oluşturabilir veya minimal bir şablondan başlayıp düzenleyebilirsiniz:
+Klasör yapısını elle oluşturun veya minimal bir şablonla başlayıp düzenleyin:
 
 ```bash
 mkdir my-azd-template && cd my-azd-template
 git init
 
-# Standart düzeni oluştur
+# Create the standard layout
 mkdir -p src infra
 ```
 
-Tipik tamamlama düzeni şu şekildedir:
+Tipik bir tamamlanmış düzen şöyle görünür:
 
 ```
 my-azd-template/
@@ -81,9 +81,9 @@ my-azd-template/
 
 ---
 
-## Adım 2: `azure.yaml` Dosyasını Yazın
+## Adım 2: Yazın `azure.yaml`
 
-Bu, şablonun kalbidir. azd'ye ne dağıtacağını ve nasıl yapacağını söyler:
+Bu, şablonun temelidir. azd'ye neyi ve nasıl dağıtacağını söyler:
 
 ```yaml
 # azure.yaml
@@ -92,7 +92,7 @@ name: my-azd-template
 metadata:
   template: my-azd-template@1.0.0   # name@version — used by the gallery and telemetry
 infra:
-  provider: bicep                   # or "terraform" / "pulumi"
+  provider: bicep                   # built-in alternative: terraform
   path: infra
 services:
   web:
@@ -101,21 +101,21 @@ services:
     host: containerapp              # appservice | containerapp | function | aks | staticwebapp
 ```
 
-> `metadata.template` alanı, galeri telemetrisi tarafından kullanım sayısını saymak için kullanılır. `adı@versiyon` biçimini kullanın.
+> Bu `metadata.template` alanı, galeri telemetrisinin kullanım sayısını belirlemek için kullandığı alandır. Şu `name@version` adlandırma kuralını kullanın.
 
 ---
 
-## Adım 3: Altyapıyı Parametreleyin
+## Adım 3: Altyapıyı Parametreleştirin
 
-Tek bir önemli kural vardır: **asla isimleri, bölgeleri veya aboneliğe özgü değerleri sert kodlamayın.** Parametreleri ve kaynak token desenini kullanın ki aynı şablon herkesin aboneliğinde çalışsın.
+Bir *yeniden kullanılabilir* şablon için en önemli kural: **adları, bölgeleri veya aboneliğe özgü değerleri asla sabit kodlamayın.** Aynı şablonun herkesin aboneliğinde çalışması için parametreleri ve kaynak belirteci desenini kullanın.
 
 ```bicep
 // infra/main.bicep
-targetScope = 'resourceGroup'
+targetScope = 'subscription'
 
 @minLength(1)
 @description('Primary location for all resources')
-param location string = resourceGroup().location
+param location string
 
 @minLength(1)
 @maxLength(64)
@@ -126,8 +126,15 @@ param environmentName string
 var resourceToken = uniqueString(subscription().id, environmentName, location)
 var tags = { 'azd-env-name': environmentName }
 
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+  name: 'rg-${environmentName}'
+  location: location
+  tags: tags
+}
+
 module web 'modules/web.bicep' = {
   name: 'web'
+  scope: rg
   params: {
     name: 'app-${resourceToken}'
     location: location
@@ -138,15 +145,18 @@ module web 'modules/web.bicep' = {
 output SERVICE_WEB_ENDPOINT_URL string = web.outputs.uri
 ```
 
-Bu şablon dostu yapan iki şey vardır:
+Bu şablonu kullanışlı kılan iki şey vardır:
 
 1. **`azd-env-name` etiketi** — azd bunu ortam başına kaynakları izlemek ve temizlemek için kullanır.
-2. **`uniqueString(...)` kaynak tokenı** — isim çakışması olmaması için stabil, küresel benzersiz bir sonek üretir.
+2. **`uniqueString(...)` kaynak belirteci** — çakışmaları azaltmak için kararlı bir karma soneki üretir; genel benzersizliği garanti etmez.
 
-Azd'nin ortamdan yerleştirdiği değerleri okuyacak eşleşen bir parametre dosyası sağlayın:
+Eksik olan `modules/web.bicep` şunları kabul etmeli `name`, `location`ve `tags`Container Apps ortamını, kayıt defterini ve uygulamayı sağlamalı; uygulamayı/ile etiketlemeli ve `azd-service-name: web`çıktısını dışa aktarmalı `uri`. Ayrıca seçilen derleme/dağıtım akışının gerektirdiği kayıt defteri değerlerini sunmalıdır (örneğin `AZURE_CONTAINER_REGISTRY_ENDPOINT` kök modülden). Tek başına bir uç nokta çıktısı, hizmet keşfini, uygulama ayarlarını veya kayıt defteri kimlik doğrulamasını bağlamaz.
+
+Ortamdan azd'nin eklediği değerleri okuyan eşleşen bir parametreler dosyası sağlayın:
+
+Aşağıdakini şu adla kaydedin `infra/main.parameters.json`:
 
 ```json
-// infra/main.parameters.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -157,103 +167,107 @@ Azd'nin ortamdan yerleştirdiği değerleri okuyacak eşleşen bir parametre dos
 }
 ```
 
-azd, mevcut ortamdan `${AZURE_ENV_NAME}` ve `${AZURE_LOCATION}` ifadelerini otomatik olarak değiştirir.
+azd otomatik olarak `${AZURE_ENV_NAME}` ve `${AZURE_LOCATION}` değerlerini geçerli ortamdan yerine koyar.
 
 ---
 
-## Adım 4: Şablonunuzu Yerelde Test Edin
+## Adım 4: Şablonunuzu Yerel Olarak Test Edin
 
-Paylaşmadan önce, şablonun temiz bir durumdan çalıştığını kanıtlayın.
+Paylaşmadan önce şablonun temiz bir başlangıç durumunda çalıştığını doğrulayın.
 
-**Yerel klasörden test edin** (Git push gerekmez):
+**Yerel klasörden test edin** (Git'e göndermek gerekmez):
 
 ```bash
-# Boş bir dizinden, yerel şablon yolunuzu kullanarak başlatın
+# From an empty directory, initialize using your local template path
 mkdir /tmp/test-run && cd /tmp/test-run
-azd init --template /path/to/my-azd-template
+azd init --template /path/to/my-azd-template .
 
-# Sağlama + uçtan uca dağıtım
+# Provision + deploy end to end
 azd auth login
 azd up
 ```
 
-**Sonra kapatma testini yapın**—iyi bir şablon tamamen temizlemelidir:
+**Ardından kaldırma işlemini test edin**—iyi bir şablon her şeyi tamamen temizler:
 
 ```bash
 azd down --force --purge
 ```
 
-Eğer `azd down` kaynakları bırakıyorsa, muhtemelen bir kaynağa `azd-env-name` etiketini koymayı unutmuşsunuzdur.
+Eğer `azd down` kaynak bırakıyorsa, ortam/kaynak grubu keşfini, harici/paylaşılan kaynakları, izinleri, kilitleri ve silinme korumasını kontrol edin. `--purge` yerel `.azure/` durumu silmez.
 
-> **İpucu:** önce `azd provision --preview` komutunu çalıştırın. Bu, kaynak oluşturulmadan önce ne olacağını simüle eder ve şablon hatalarını gösterir.
+> **İpucu:** eksik tüm dosyaları sağladıktan sonra önce `azd provision --preview` çalıştırın. Önizlemeden önce kancaları inceleyin; yan etkilere yol açan komutları yürütebilirler. Önizleme bir fiyat tahmini veya sağlamanın başarılı olacağının garantisi değildir.
 
 ---
 
-## Adım 5: Şablonu Yayınlayın
+## Adım 5: Şablonu Yayımlayın
 
-Depoyu GitHub'a gönderin (başkalarının kullanmasını istiyorsanız genel yapın):
+Depoyu GitHub'a gönderin (başkalarının kullanmasını istiyorsanız herkese açık):
 
 ```bash
+# Return to the SOURCE template folder, not /tmp/test-run.
+# Review .gitignore and staged content; never commit .azure/ or secrets.
+git add azure.yaml infra src README.md .gitignore
+git commit -m "Add reusable azd template"
 gh repo create my-azd-template --public --source=. --push
 ```
 
-Artık herkes kullanabilir:
+Artık herkes bunu kullanabilir:
 
 ```bash
-azd init --template your-github-username/my-azd-template
+azd init --template your-github-username/my-azd-template .
 ```
 
 ---
 
-## Adım 6 (İsteğe Bağlı): Awesome AZD'ye Gönderin
+## Adım 6 (İsteğe bağlı): Awesome AZD'ye gönderin
 
-[Awesome AZD galerisi](https://azure.github.io/awesome-azd/) topluluk şablonlarını listeler. Listelenmek için deponuzun şunları içermesi gerekir:
+Şu [Awesome AZD galerisi](https://azure.github.io/awesome-azd/) topluluk şablonlarını listeler. Listelenmek için deponuzda şunlar bulunmalıdır:
 
-- ✅ Ön koşullar, mimari diyagram ve maliyet notları bulunan net bir `README.md`
-- ✅ `metadata.template` içeren çalışan bir `azure.yaml`
-- ✅ Yeni bir abonelikte temiz çalışan altyapı
+- ✅ Açık ve anlaşılır bir `README.md` önkoşulları, mimari diyagramı ve maliyet notlarıyla
+- ✅ Çalışan bir `azure.yaml` ile `metadata.template`
+- ✅ Yeni bir abonelikte sorunsuz sağlanan altyapı
 - ✅ Bir `LICENSE` dosyası
-- ✅ (Önerilen) Tek tıkla Codespaces için `.devcontainer/`
+- ✅ (Önerilir) Tek tıklamayla Codespaces için bir `.devcontainer/` olmalıdır
 
-Şablonunuzu galerinin veri dosyasına ekleyen bir çekme isteği açarak gönderin, katkı rehberini [Awesome AZD deposunda](https://github.com/Azure/awesome-azd) bulabilirsiniz.
+Şablonunuzu galeri veri dosyasına ekleyen bir çekme isteği açarak gönderin; şu adresteki katkı kılavuzunu izleyin: [Awesome AZD deposu](https://github.com/Azure/awesome-azd).
 
 ---
 
 ## Yaygın Tuzaklar
 
-| Tuzak | Çözüm |
+| Tuzak | Düzeltme |
 |---------|-----|
-| Sert kodlanmış kaynak isimleri | `uniqueString()` kaynak token'ını kullanın |
-| `azd down` kaynak bırakıyor | Her kaynağı (veya kaynak grubunu) `azd-env-name` ile etiketleyin |
-| Şablon size çalışıyor, başkalarına işlemiyor | Abonelik ID'leri, tenant ID'leri ve bölge varsayımlarını kaldırın |
-| Çıktılar uygulamaya bağlanmamış | `SERVICE_<NAME>_ENDPOINT_URL` ve diğer `AZURE_*` çıktıları dışa aktarın |
-| Galeri gönderisi reddedildi | `README.md`, `LICENSE` ve `metadata.template` ekleyin |
+| Sabit kodlanmış kaynak adları | Şunu kullanın: `uniqueString()` kaynak belirtecini |
+| `azd down` kaynak bırakıyor | Her kaynağı etiketleyin (veya kaynak grubunu) ile `azd-env-name` |
+| Şablon sizde çalışıyor, başkalarında çalışmıyor | Abonelik kimliklerini, kiracı kimliklerini ve bölge varsayımlarını kaldırın |
+| Çıktılar uygulamaya bağlanmamış | Eşleştirin `azd-service-name`/`resourceName` dağıtım için ve çıktıları uygulama ayarlarıyla açıkça eşleyin |
+| Galeri gönderimi reddedildi | Şunları ekleyin: `README.md`, `LICENSE`ve `metadata.template` |
 
 ---
 
 ## Özet
 
-- Bir şablon sadece bir Git deposudur, `azure.yaml`, `infra/` ve sizin kodunuz ile birlikte.
-- Her şeyi parametreleyin — isimler, bölgeler ve ID'ler — böylece her yerde çalışır.
-- Kaynakları her zaman `azd-env-name` ile etiketleyin, böylece `azd down` çalışır.
-- Yayınlamadan önce `azd init --template <local-path>` ile yerelde test yapın.
-- Awesome AZD'ye gönderim için meta veriler ve bir README ekleyin.
+- Şablon, şunları içeren bir Git deposundan ibarettir: `azure.yaml`, `infra/`, ve kodunuz.
+- Her yerde çalışması için adları, bölgeleri ve kimlikleri parametreleştirin.
+- Kaynakları daima `azd-env-name` ile etiketleyin; böylece `azd down` çalışır.
+- Yayımlamadan önce yerel olarak `azd init --template <local-path>` ile test edin.
+- Awesome AZD'ye göndermek için meta veriler ve bir README ekleyin.
 
 ---
 
-## 🔗 Gezinme
+## 🔗 Gezinti
 
 | Yön | Kaynak |
 |-----------|----------|
 | **Önceki** | [Dağıtım Kılavuzu](deployment-guide.md) |
-| **Bölüm Ana Sayfası** | [Bölüm 4: Altyapı Kod Olarak](README.md) |
-| **Sonraki Bölüm** | [Bölüm 5: Çoklu Ajan Çözümleri](../chapter-05-multi-agent/README.md) |
+| **Bölüm Ana Sayfası** | [Bölüm 4: Kod Olarak Altyapı](README.md) |
+| **Sonraki Bölüm** | [Bölüm 5: Çoklu Aracı Çözümleri](../chapter-05-multi-agent/README.md) |
 
 ## 📖 İlgili Kaynaklar
 
-- [Kaynak Sağlama](provisioning.md)
+- [Kaynakları Sağlama](provisioning.md)
 - [Awesome AZD Galerisi](https://azure.github.io/awesome-azd/)
-- [Resmi azd şablon dokümanları](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
+- [Resmî azd şablon belgeleri](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
 
 ---
 

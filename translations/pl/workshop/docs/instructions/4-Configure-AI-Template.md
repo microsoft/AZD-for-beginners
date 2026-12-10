@@ -1,6 +1,7 @@
 # 4. Konfiguracja szablonu
 
-!!! tip "PO ZAKOŃCZENIU TEGO MODUŁU BĘDZIESZ W STANIE"
+> [!TIP]
+> **Po ukończeniu tego modułu będziesz w stanie:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Aby wybrać inny model czatu, zaktualizuj kompatybilną **nazwę, wersję, forma
 
 ## 4. Ćwiczenie: włącz opcjonalne wyszukiwanie i śledzenie
 
-!!! warning "Te ustawienia mogą dodać zasoby podlegające opłatom"
+> [!WARNING]
+> **Te ustawienia mogą dodawać zasoby podlegające naliczaniu opłat**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

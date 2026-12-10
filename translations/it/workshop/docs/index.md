@@ -1,77 +1,77 @@
-# AZD per Workshop Sviluppatori AI
+# Workshop AZD per sviluppatori di IA
 
-> Validato con `azd 1.27.1` a luglio 2026.
+> Indicazioni sulle fonti verificate rispetto ad AZD 1.37.2 il 4 novembre 2026. Gli screenshot sono a scopo illustrativo; la disponibilità dei servizi, le etichette del portale e le impostazioni predefinite dei modelli possono cambiare.
 
 > [!IMPORTANT]  
-> **Questo workshop è dotato di una guida che puoi visualizzare nel tuo browser locale. Per iniziare, apri il repo in GitHub Codespaces, in un contenitore dev o in un clone locale con MkDocs installato—poi aspetta finché non vedi un terminale VS Code attivo e digita:**  
-> `mkdocs serve > /dev/null 2>&1 &`  
-> **Dovresti vedere una finestra pop-up per aprire la pagina di anteprima in un browser.**
+> **Questo workshop include una guida che puoi visualizzare in anteprima nel browser locale. Per iniziare, apri il repository in GitHub Codespaces, in un contenitore di sviluppo o in una copia locale con MkDocs installato; poi attendi che nel terminale di VS Code sia attiva una sessione e digita:**  
+> Dalla radice del repository del corso, installa `requirements-dev.txt`e poi esegui `python -m mkdocs serve --config-file workshop/mkdocs.yml` in primo piano.
+> **Dovresti vedere una finestra di dialogo a comparsa che ti invita ad aprire la pagina di anteprima in un browser.**
 
-Benvenuto al workshop pratico per imparare Azure Developer CLI (AZD) con un focus sul deployment di applicazioni AI. Questo workshop ti aiuta a comprendere in modo applicato i template AZD in 3 passi:
+Benvenuti al workshop pratico per imparare Azure Developer CLI (AZD) con particolare attenzione alla distribuzione di applicazioni di IA. Questo workshop ti aiuterà ad acquisire una comprensione pratica dei modelli AZD in 3 passaggi:
 
-1. **Scoperta** - trova il template giusto per te.
-1. **Deployment** - distribuisci e verifica che funzioni
-1. **Personalizzazione** - modifica e iterare per farlo tuo!
+1. **Esplorazione** - trova il modello più adatto a te.
+1. **Distribuzione** - distribuisci e verifica che funzioni
+1. **Personalizzazione** - modifica e itera per renderlo tuo!
 
-Durante il corso di questo workshop, ti verranno presentati anche strumenti core per sviluppatori e workflow, per aiutarti a ottimizzare il tuo percorso di sviluppo end-to-end.
+Durante il workshop, scoprirai anche strumenti e flussi di lavoro fondamentali per gli sviluppatori, che ti aiuteranno a semplificare l'intero percorso di sviluppo.
 
 | | | 
 |:---|:---|
-| **📚 Home del corso**| [AZD Per Principianti](../README.md)|
-| **📖 Documentazione** | [Inizia con i template AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
-| **🛠️Template AI** | [Template Microsoft Foundry](https://ai.azure.com/templates) |
-|**🚀 Passi successivi** | [Accetta la sfida](#workshop-challenge) |
+| **📚 Pagina iniziale del corso**| [AZD per principianti](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md)|
+| **📖 Documentazione** | [Inizia con i modelli di IA](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
+| **🛠Modelli di IA** | [Modelli di Microsoft Foundry](https://ai.azure.com/templates) |
+|**🚀 Prossimi passaggi** | [Mettiti alla prova](instructions/7-Wrap-up.md#4-workshop-challenge) |
 | | |
 
-## Panoramica del Workshop
+## Panoramica del workshop
 
 **Durata:** 3-4 ore  
 **Livello:** Da principiante a intermedio  
-**Prerequisiti:** Familiarità con Azure, concetti AI, VS Code e strumenti da linea di comando.
+**Prerequisiti:** Familiarità con Azure, i concetti di IA, VS Code e gli strumenti da riga di comando.
 
-Questo è un workshop pratico in cui impari facendo. Una volta completati gli esercizi, raccomandiamo di rivedere il curriculum AZD Per Principianti per continuare il tuo percorso di apprendimento su sicurezza e best practice di produttività.
+Questo è un workshop pratico in cui impari facendo. Dopo aver completato gli esercizi, ti consigliamo di consultare il programma AZD per principianti per proseguire il tuo percorso di apprendimento sulle best practice di sicurezza e produttività.
 
 | Tempo| Modulo  | Obiettivo |
 |:---|:---|:---|
-| 15 min | Introduzione | Mettere le basi, comprendere gli obiettivi |
-| 30 min | Seleziona Template AI | Esplora le opzioni e scegli un punto di partenza | 
-| 30 min | Valida Template AI | Distribuisci la soluzione predefinita su Azure |
-| 30 min | Decomponi Template AI | Esplora struttura e configurazione |
-| 30 min | Configura Template AI | Attiva e prova le funzionalità disponibili |
-| 30 min | Personalizza Template AI | Adatta il template alle tue esigenze |
-| 30 min | Termina l'infrastruttura | Pulizia e rilascio risorse |
-| 15 min | Conclusioni e Passi Successivi | Risorse di apprendimento, sfida del workshop |
+| 15 min | Introduzione | Definire il contesto e comprendere gli obiettivi |
+| 30 min | Selezionare un modello di IA | Esplorare le opzioni e scegliere un modello iniziale | 
+| 30 min | Convalidare il modello di IA | Distribuire la soluzione predefinita in Azure |
+| 30 min | Analizzare la struttura del modello di IA | Esplorare la struttura e la configurazione |
+| 30 min | Configurare il modello di IA | Attivare e provare le funzionalità disponibili |
+| 30 min | Personalizzare il modello di IA | Adattare il modello alle proprie esigenze |
+| 30 min | Rimuovere l'infrastruttura | Pulire e rilasciare le risorse |
+| 15 min | Conclusione e prossimi passaggi | Risorse di apprendimento, sfida del workshop |
 | | |
 
-## Cosa Imparerai
+## Cosa imparerai
 
-Considera il Template AZD come un sandbox di apprendimento per esplorare varie capacità e strumenti per uno sviluppo end-to-end su Microsoft Foundry. Al termine di questo workshop, dovresti avere una percezione intuitiva di vari strumenti e concetti in questo contesto.
+Considera il modello AZD come un ambiente di apprendimento in cui esplorare diverse funzionalità e strumenti per lo sviluppo end-to-end su Microsoft Foundry. Al termine di questo workshop, dovresti avere una comprensione intuitiva dei vari strumenti e concetti in questo ambito.
 
 | Concetto  | Obiettivo |
 |:---|:---|
-| **Azure Developer CLI** | Comprendere comandi e flussi di lavoro dello strumento|
-| **Template AZD**| Comprendere struttura progetto e configurazione|
-| **Azure AI Agent**| Provisioning & deployment progetto Microsoft Foundry  |
-| **Azure AI Search**| Abilitare ingegneria del contesto con agenti |
-| **Osservabilità**| Esplorare tracciatura, monitoraggio e valutazioni |
-| **Red Teaming**| Esplorare test avversari e mitigazioni |
+| **Azure Developer CLI** | Comprendere i comandi e i flussi di lavoro dello strumento|
+| **Modelli AZD**| Comprendere la struttura e la configurazione del progetto|
+| **Agente Azure AI**| Effettuare il provisioning e distribuire un progetto Microsoft Foundry  |
+| **Azure AI Search**| Abilitare l'ingegneria del contesto con gli agenti |
+| **Osservabilità**| Esplorare tracce, monitoraggio e valutazioni |
+| **Red teaming**| Esplorare i test avversari e le misure di mitigazione |
 | | |
 
-## Moduli del Workshop
+## Moduli del workshop
 
-Pronto per iniziare? Naviga tra i moduli del workshop:
+Pronto per iniziare? Segui i moduli del workshop:
 
-- [Modulo 1: Seleziona Template AI](instructions/1-Select-AI-Template.md)
-- [Modulo 2: Valida Template AI](instructions/2-Validate-AI-Template.md) 
-- [Modulo 3: Decomponi Template AI](instructions/3-Deconstruct-AI-Template.md)
-- [Modulo 4: Configura Template AI](instructions/4-Configure-AI-Template.md)
-- [Modulo 5: Personalizza Template AI](instructions/5-Customize-AI-Template.md)
-- [Modulo 6: Termina infrastruttura](instructions/6-Teardown-Infrastructure.md)
-- [Modulo 7: Conclusioni e Passi Successivi](instructions/7-Wrap-up.md)
+- [Modulo 1: Selezionare un modello di IA](instructions/1-Select-AI-Template.md)
+- [Modulo 2: Convalidare il modello di IA](instructions/2-Validate-AI-Template.md) 
+- [Modulo 3: Analizzare la struttura del modello di IA](instructions/3-Deconstruct-AI-Template.md)
+- [Modulo 4: Configurare il modello di IA](instructions/4-Configure-AI-Template.md)
+- [Modulo 5: Personalizzare il modello di IA](instructions/5-Customize-AI-Template.md)
+- [Modulo 6: Rimuovere l'infrastruttura](instructions/6-Teardown-Infrastructure.md)
+- [Modulo 7: Conclusione e prossimi passaggi](instructions/7-Wrap-up.md)
 
-## Hai feedback?
+## Hai un feedback?
 
-Pubblica un problema in questo repo (etichettalo `Workshop`) o unisciti a noi su [Discord](https://aka.ms/foundry/discord) e scrivi nel nostro canale `#get-help`
+Apri una segnalazione in questo repository (con il tag `Workshop`) oppure unisciti a noi su [Discord](https://aka.ms/foundry/discord) e scrivi nel nostro `#get-help` canale
 
 ---
 

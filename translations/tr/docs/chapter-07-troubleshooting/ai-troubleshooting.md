@@ -1,64 +1,61 @@
-# AI'ye Özel Sorun Giderme Rehberi
+# Yapay zekâya Özgü Sorun Giderme Kılavuzu
 
-**Bölüm Navigasyonu:**
-- **📚 Dersin Anasayfası**: [AZD Yeni Başlayanlar](../../README.md)
+**Bölüm Gezintisi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
 - **📖 Geçerli Bölüm**: Bölüm 7 - Sorun Giderme ve Hata Ayıklama
-- **⬅️ Önceki**: [Hata Ayıklama Rehberi](debugging.md)
-- **➡️ Sonraki Bölüm**: [Bölüm 8: Üretim ve Kurumsal Kalıplar](../chapter-08-production/production-ai-practices.md)
-- **🤖 İlişkili**: [Bölüm 2: AI-Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **⬅️ Önceki**: [Hata Ayıklama Kılavuzu](debugging.md)
+- **➡️ Sonraki Bölüm**: [Bölüm 8: Üretim ve Kurumsal Uygulama Örüntüleri](../chapter-08-production/production-ai-practices.md)
+- **🤖 İlgili**: [Bölüm 2: Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-Bu kapsamlı sorun giderme rehberi, AZD ile AI çözümleri dağıtırken karşılaşılan yaygın sorunları ele alır ve Azure AI hizmetlerine özgü çözümler ve hata ayıklama teknikleri sunar.
+Bu kapsamlı sorun giderme kılavuzu, AZD ile yapay zekâ çözümleri dağıtırken sık karşılaşılan sorunları ele alır ve Azure AI hizmetlerine özgü çözümler ile hata ayıklama teknikleri sunar.
+
+> **Kapsam:** Komutlarda örnek kaynak adları kullanılır; bunları değiştirin ve doğru aboneliği seçin. Bicep blokları, tek başına dağıtım yapmak için değil, mevcut bir şablona eklenecek parçalar olarak sunulmuştur. Python kod parçacıkları, belirtilen SDK'ları ve uygulama yapılandırmasını gerektirir. Bu inceleme kapsamında canlı bir Azure dağıtımı gerçekleştirilmemiştir.
 
 ## İçindekiler
 
-- [Microsoft Foundry Modeller Hizmet Sorunları](#azure-openai-service-issues)
-- [Azure AI Arama Sorunları](#azure-ai-arama-sorunları)
-- [Container Apps Dağıtım Sorunları](#container-apps-dağıtım-sorunları)
-- [Kimlik Doğrulama ve İzin Hataları](#kimlik-doğrulama-ve-i̇zin-hataları)
-- [Model Dağıtım Hataları](#model-dağıtım-hataları)
-- [Performans ve Ölçeklendirme Sorunları](#performans-ve-ölçeklendirme-sorunları)
-- [Maliyet ve Kota Yönetimi](#maliyet-ve-kota-yönetimi)
-- [Hata Ayıklama Araçları ve Teknikleri](#hata-ayıklama-araçları-ve-teknikleri)
+- [Microsoft Foundry Models Hizmeti Sorunları](#microsoft-foundry-models-service-issues)
+- [Azure AI Search Sorunları](#azure-ai-search-problems)
+- [Container Apps Dağıtım Sorunları](#container-apps-deployment-issues)
+- [Kimlik Doğrulama ve İzin Hataları](#authentication-and-permission-errors)
+- [Model Dağıtım Hataları](#model-deployment-failures)
+- [Performans ve Ölçeklendirme Sorunları](#performance-and-scaling-issues)
+- [Maliyet ve Kota Yönetimi](#cost-and-quota-management)
+- [Hata Ayıklama Araçları ve Teknikleri](#debugging-tools-and-techniques)
 
-## Microsoft Foundry Modeller Hizmet Sorunları
+## Microsoft Foundry Models Hizmeti Sorunları
 
-### Sorun: Bölgedeki OpenAI Hizmeti Kullanılamıyor
+### Sorun: OpenAI Hizmeti Bölgede Kullanılamıyor
 
 **Belirtiler:**
 ```
 Error: The requested resource type is not available in the location 'westus'
 ```
 
-**Nedenleri:**
-- Seçilen bölgede Microsoft Foundry Modelleri mevcut değil
-- Tercih edilen bölgelerde kota tükenmiş
+**Nedenler:**
+- Microsoft Foundry Models seçilen bölgede kullanılamıyor
+- Tercih edilen bölgelerde kota tükendi
 - Bölgesel kapasite kısıtlamaları
 
 **Çözümler:**
 
-1. **Bölge Kullanılabilirliğini Kontrol Edin:**
+1. **Bölge Kullanılabilirliğini Denetleyin:**
 ```bash
-# OpenAI için mevcut bölgeleri listele
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
 2. **AZD Yapılandırmasını Güncelleyin:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
 3. **Alternatif Bölgeler Kullanın:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -77,38 +74,32 @@ Error: Deployment failed due to insufficient quota
 
 **Çözümler:**
 
-1. **Mevcut Kotayı Kontrol Edin:**
+1. **Geçerli Kotayı Denetleyin:**
 ```bash
-# Kota kullanımını kontrol et
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
 2. **Kota Artışı Talep Edin:**
-```bash
-# Kota artışı talebi gönder
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+Etkilenen abonelik, bölge, model ve dağıtım türü için Foundry portalının kota yönetimi iş akışını kullanın. Bkz. [resmî kota kılavuzu](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). VM kotası talebi model kotasını artırmaz.
 
-3. **Model Kapasitesini Optimize Edin:**
+3. **Model Kapasitesini En İyi Duruma Getirin:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
@@ -124,21 +115,16 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 1. **Desteklenen API Sürümünü Kullanın:**
 ```python
-# En son desteklenen sürümü kullan
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
-2. **API Sürümü Uyumluluğunu Kontrol Edin:**
-```bash
-# Desteklenen API sürümlerini listele
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+2. **API Sürümü Uyumluluğunu Denetleyin:**
+Bkz. [Azure OpenAI API yaşam döngüsü başvurusu](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle). ARM kaynak sağlayıcısı API sürümleri **çıkarım veri düzlemi API sürümlerini** listelemez. Yeni v1 istemcileri, tarihli bir/olmadan kullanır `/openai/v1/` sürümünü; `api-version`iki istemci yapılandırmasını birbirine karıştırmayın.
 
-## Azure AI Arama Sorunları
+## Azure AI Search Sorunları
 
-### Sorun: Arama Hizmeti Fiyatlandırma Katmanı Yetersiz
+### Sorun: Search Hizmeti Fiyatlandırma Katmanı Yetersiz
 
 **Belirtiler:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **Çözümler:**
 
-1. **Fiyatlandırma Katmanını Yükseltin:**
+1. **Desteklenen Bir Fiyatlandırma Katmanı Kullanın:**
+
+Anlamsal sıralayıcı Basic veya üzerini gerektirir. Free'den Basic'e geçmek/farklı bir katmana geçmek yeni bir arama hizmeti oluşturmayı ve dizinleri yeniden oluşturmayı gerektirebilir; SKU'yu düzenlemek, yerinde yükseltme yapılacağını garanti etmez.
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **Semantik Aramayı Devre Dışı Bırakın (Geliştirme):**
+2. **Anlamsal Aramayı Devre Dışı Bırakın (Geliştirme):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### Sorun: İndeks Oluşturma Başarısızlıkları
+### Sorun: Dizin Oluşturma Hataları
 
 **Belirtiler:**
 ```
@@ -188,22 +177,23 @@ Error: Cannot create index, insufficient permissions
 
 **Çözümler:**
 
-1. **Arama Hizmeti Anahtarlarını Doğrulayın:**
+1. **Search Hizmeti Anahtarlarını Doğrulayın:**
 ```bash
-# Arama hizmetinin yönetici anahtarını al
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
 ```
 
-2. **İndeks Şemasını Kontrol Edin:**
+2. **Dizin Şemasını Denetleyin:**
 ```python
-# İndeks şemasını doğrula
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -214,13 +204,14 @@ def validate_index_schema(index_definition):
 
 3. **Yönetilen Kimlik Kullanın:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
@@ -228,7 +219,7 @@ resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 
 ## Container Apps Dağıtım Sorunları
 
-### Sorun: Konteyner Derleme Hataları
+### Sorun: Kapsayıcı Derleme Hataları
 
 **Belirtiler:**
 ```
@@ -237,7 +228,7 @@ Error: Failed to build container image
 
 **Çözümler:**
 
-1. **Dockerfile Sözdizimini Kontrol Edin:**
+1. **Dockerfile Sözdizimini Denetleyin:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -261,19 +252,20 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 2. **Bağımlılıkları Doğrulayın:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
-3. **Sağlık Kontrolü Ekleyin:**
+3. **Sağlık Denetimi Ekleyin:**
 ```python
-# main.py - Sağlık kontrolü uç noktası ekle
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### Sorun: Konteyner Uygulama Başlatma Hataları
+### Sorun: Container App Başlatma Hataları
 
 **Belirtiler:**
 ```
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **Model Yüklemeyi Optimize Edin:**
+2. **Model Yüklemesini İyileştirin:**
 ```python
-# Başlangıç süresini azaltmak için modelleri tembel yükleyin
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,15 +336,15 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # AI istemcisini burada başlatın
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Başlangıç
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # Kapatma
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
@@ -357,7 +352,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## Kimlik Doğrulama ve İzin Hataları
 
-### Sorun: Yönetilen Kimlik İzinleri Reddedildi
+### Sorun: Yönetilen Kimlik İzni Reddedildi
 
 **Belirtiler:**
 ```
@@ -368,7 +363,7 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 1. **Rol Atamalarını Doğrulayın:**
 ```bash
-# Mevcut rol atamalarını kontrol et
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
@@ -393,18 +388,22 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 
 3. **Kimlik Doğrulamayı Test Edin:**
 ```python
-# Yönetilen kimlik doğrulamasını test et
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
+
+Belirteç edinilmesi kimlik doğrulamayı kanıtlar; bir modeli çağırma iznini kanıtlamaz. Amaçlanan işlemi ayrıca test edin. Yerel ortamda, `DefaultAzureCredential` geliştirici kimlik bilgileri kullanılabilir; Azure'da amaçlanan yönetilen kimliğin seçildiğini doğrulayın.
 
 ### Sorun: Key Vault Erişimi Reddedildi
 
@@ -416,6 +415,8 @@ Error: The user, group or application does not have secrets get permission
 **Çözümler:**
 
 1. **Key Vault İzinleri Verin:**
+
+Aşağıdaki erişim ilkesi parçasını yalnızca şu yapılandırmaya sahip bir kasa için kullanın: `enableRbacAuthorization: false`. RBAC etkin bir kasa için 2. seçeneği kullanın; erişim ilkesi eklemek, RBAC modunda veri düzlemi erişimi sağlamaz.
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **Erişim Politikaları Yerine RBAC Kullanın:**
+2. **Erişim İlkeleri Yerine RBAC Kullanın:**
+
+Kasada şu yapılandırma bulunmalıdır: `enableRbacAuthorization: true`; izin modellerini değiştirmek için mevcut erişimin planlı biçimde taşınması gerekir.
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -458,70 +461,54 @@ Error: Model version 'gpt-4-32k' is not available
 
 **Çözümler:**
 
-1. **Mevcut Modelleri Kontrol Edin:**
+1. **Kullanılabilir Modelleri Denetleyin:**
 ```bash
-# Kullanılabilir modelleri listele
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **Model Yedekleri Kullanın:**
+2. **Kullanılabilir Bir Modeli Açıkça Seçin:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
 3. **Dağıtımdan Önce Modeli Doğrulayın:**
-```python
-# Dağıtımdan önce model doğrulaması
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
 ## Performans ve Ölçeklendirme Sorunları
 
-### Sorun: Yüksek Gecikmeli Yanıtlar
+### Sorun: Yanıt Gecikmesi Yüksek
 
 **Belirtiler:**
 - Yanıt süreleri > 30 saniye
@@ -530,9 +517,9 @@ async def validate_model_availability(model_name: str, version: str) -> bool:
 
 **Çözümler:**
 
-1. **İstek Zaman Aşımı Uygulayın:**
+1. **İstek Zaman Aşımları Uygulayın:**
 ```python
-# Uygun zaman aşımı sürelerini yapılandırın
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **Yanıt Önbellekleme Ekleyin:**
+2. **Yanıt Önbelleğe Alma Ekleyin:**
 ```python
-# Yanıtlar için Redis önbelleği
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -565,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **Otomatik ölçeklendirmeyi yapılandırın:**
+3. **Otomatik Ölçeklendirmeyi Yapılandırın:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### Sorun: Bellek Yetersizliği (Out of Memory) Hataları
+### Sorun: Bellek Hatası
 
 **Belirtiler:**
 ```
@@ -608,7 +595,7 @@ Error: Container killed due to memory limit exceeded
 
 **Çözümler:**
 
-1. **Bellek Tahsisini Artırın:**
+1. **Bellek Ayırmasını Artırın:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **Bellek Kullanımını Optimize Edin:**
+2. **Bellek Kullanımını İyileştirin:**
 ```python
-# Bellek dostu model yönetimi
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # İşleme başlamadan önce bellek kullanımını kontrol edin
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # Çöp toplama işlemini zorlayın
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # İşlemden sonra temizleyin
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
 ## Maliyet ve Kota Yönetimi
 
-### Sorun: Beklenmeyen Yüksek Maliyetler
+### Sorun: Beklenmedik Yüksek Maliyetler
 
 **Belirtiler:**
 - Azure faturası beklenenden yüksek
-- Token kullanımı tahminleri aşıyor
+- Belirteç kullanımı tahminleri aşıyor
 - Bütçe uyarıları tetiklendi
 
 **Çözümler:**
 
-1. **Maliyet Kontrolleri Uygulayın:**
+1. **Maliyet Denetimleri Uygulayın:**
 ```python
-# Token kullanım takibi
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
-2. **Maliyet Uyarıları Kurun:**
+Bu bellek içi sayaç yalnızca örnek amaçlıdır; aylık harcamayı denetlemez: yeniden başlatıldığında sıfırlanır, çoğaltmalar arasında paylaşılmaz ve kullanımı yalnızca bir çağrıdan sonra denetler. Gerçek bir sınır için kalıcı kayıt, isteklerden önce eşzamanlılığa dayanıklı rezervasyonlar ve aylık sıfırlama ilkesi gerekir. Kapsayıcı bellek ölçümleri cgroup sınırlarını da hesaba katmalıdır; `psutil.virtual_memory()` güvenilir bir kapsayıcı sınırı ölçümü değildir ve çöp toplama bellek sınırını uygulamaz.
+
+2. **Maliyet Uyarıları Ayarlayın:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **Model Seçimini Optimize Edin:**
+Şablonunuzda `budgetStartDate` ve `budgetEndDate` tanımlayın. Bütçeler bildirim gönderir; kaynakları durdurmaz veya kesin bir harcama sınırı koymaz.
+
+3. **Model Seçimini İyileştirin:**
 ```python
-# Maliyet duyarlı model seçimi
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -727,50 +722,62 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
 ### AZD Hata Ayıklama Komutları
 
 ```bash
-# Ayrıntılı günlüklemeyi etkinleştir
+# Enable verbose logging
 azd up --debug
 
-# Dağıtım durumunu kontrol et
+# Check deployment status
 azd show
 
-# Uygulama günlüklerini görüntüle (izleme panosunu açar)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# Canlı metrikleri görüntüle
+# View live metrics
 azd monitor --live
 
-# Ortam değişkenlerini kontrol et
+# Check environment variables
 azd env get-values
 ```
 
-### Teşhis için AZD AI Uzantı Komutları
+### Tanılama için AZD AI Uzantısı Komutları
 
-Eğer ajanları `azd ai agent init` kullanarak dağıttıysanız, bu ek araçlar kullanılabilir:
+Aracıları şu yöntemle dağıttıysanız: `azd ai agent init`, bu ek araçlar kullanılabilir:
 
 ```bash
-# Agents eklentisinin yüklü olduğundan emin olun
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# Bir manifestten bir ajanı yeniden başlatın veya güncelleyin
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# MCP sunucusunu kullanarak yapay zeka araçlarının proje durumunu sorgulamasını sağlayın
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# İnceleme ve denetim için altyapı dosyaları oluşturun
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **İpucu:** IaC'yi diske yazmak için `azd infra generate` komutunu kullanın, böylece hangi kaynakların sağlandığını tam olarak inceleyebilirsiniz. Bu, kaynak yapılandırma sorunlarını hata ayıklarken çok değerlidir. Tam ayrıntılar için [AZD AI CLI başvurusu](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) bölümüne bakın.
+> **İpucu:** Kaynak olarak sağlanan tam kaynakları inceleyebilmek için IaC'yi diske yazmak üzere `azd infra generate` kullanın. Kaynak yapılandırması sorunlarında hata ayıklarken bu çok değerlidir. Tüm ayrıntılar için bkz. [AZD AI CLI başvurusu](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) .
+
+**GA iş akışı tanılaması (2026-11-09):** şunun en az 1.37.0 olduğunu doğrulayın ve `azd version` öğesini inceleyin. Önce temel CLI'yi `azd ext list --installed`veya yükleyicisiyle güncelleyin, ardından paketi `azd update` ile güncelleyin. Yerel hatalarda geçerli uv sürümünü, temel örnek için Python 3.13+ sürümünü, `azd ext upgrade microsoft.foundry`hizmet yapılandırmasındaki değerini ve tarafından kullanılan Azure kimlik bilgilerini `PYTHONNOUSERSITE: "1"` denetleyin. Proje dizinindeki ikinci bir terminalden çağırırken `DefaultAzureCredential`çalışır durumda kalsın. `azd ai agent run` Sağlama işleminin başarılı olması, geliştiricinin veri düzlemine erişimi olduğunu kanıtlamaz. RBAC uyarılarını ve `--local` barındırılan aracı izin matrisini
+
+inceleyin. Zaman aşımı, dağıtımın başarısız olduğunu göstermez: yeniden denemeden önce denenen sürümü ve günlükleri inceleyin. Önceki agents beta.23 sürümleri bu uyarıları ve A2A çıktısını iyileştirmişti; geçmişteki bu düzeltmeler [sürüm notlarında](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)açıklanmıştır; bu beta sürümünü yüklemek zorunlu değildir. [sürüm notları](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes); o beta sürümünü yüklemek zorunlu değildir.
+
+kullanılamıyorsa, `azd ai eval` ayrı olarak yükleyin; GA paketi bunu içermez. Eski bir öğreticideki aracı değerlendirme komutu yalnızca geçiş kılavuzunu gösteriyorsa ayrı `azure.ai.evaluations` iş akışını kullanın. Optimization'ın `azd ai eval` özelliği artık eski değerlendirme dosyalarını kabul etmiyor. Bkz. `--config` değerlendirme geçişi [ve](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) optimizasyon geçişi [.](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
 
 ### Uygulama Hata Ayıklama
 
-1. **Yapılandırılmış Günlükleme:**
+1. **Yapılandırılmış Günlük Kaydı:**
 ```python
 import logging
 import json
 
-# Yapay zeka uygulamaları için yapılandırılmış günlüklemeyi ayarlayın
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,31 +796,35 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **Sağlık Kontrol Uç Noktaları:**
+2. **Sağlık Denetimi Uç Noktaları:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI bağlantısını kontrol et
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # Arama hizmetini kontrol et
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
@@ -853,39 +864,39 @@ def monitor_performance(func):
 
 | Hata Kodu | Açıklama | Çözüm |
 |------------|-------------|----------|
-| 401 | Yetkisiz | API anahtarlarını ve yönetilen kimlik yapılandırmasını kontrol edin |
-| 403 | Erişim Reddedildi | RBAC rol atamalarını doğrulayın |
-| 429 | Oran Sınırı Aşıldı | Üstel geri çekilme ile yeniden deneme mantığı uygulayın |
-| 500 | Dahili Sunucu Hatası | Model dağıtım durumunu ve günlükleri kontrol edin |
+| 401 | Yetkisiz | API anahtarlarını ve yönetilen kimlik yapılandırmasını denetleyin |
+| 403 | Yasaklandı | RBAC rol atamalarını doğrulayın |
+| 429 | Hız Sınırına Ulaşıldı | Üstel geri çekilmeyle yeniden deneme mantığı uygulayın |
+| 500 | İç Sunucu Hatası | Model dağıtım durumunu ve günlükleri denetleyin |
 | 503 | Hizmet Kullanılamıyor | Hizmet durumunu ve bölgesel kullanılabilirliği doğrulayın |
 
 ## Sonraki Adımlar
 
-1. **Gözden Geçirin [AI Model Dağıtım Rehberi](../chapter-02-ai-development/ai-model-deployment.md)** dağıtım en iyi uygulamaları için
-2. **Tamamlayın [Üretim AI Uygulamaları](../chapter-08-production/production-ai-practices.md)** kurumsal hazır çözümler için
-3. **Katılın [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** topluluk desteği için
-4. **Sorun bildirin** [AZD GitHub deposuna](https://github.com/Azure/azure-dev) AZD'ye özgü sorunlar için
+1. **En iyi dağıtım uygulamaları için [Yapay Zekâ Modeli Dağıtım Kılavuzu](../chapter-02-ai-development/ai-model-deployment.md)** kılavuzunu inceleyin
+2. **Kurumsal kullanıma hazır çözümler için [Üretim Yapay Zekâ Uygulamaları](../chapter-08-production/production-ai-practices.md)** kılavuzunu tamamlayın
+3. **Topluluk desteği için [Microsoft Foundry Discord'a](https://aka.ms/foundry/discord)** katılın
+4. **AZD'ye özgü sorunları** için [AZD GitHub deposuna](https://github.com/Azure/azure-dev) bildirin
 
 ## Kaynaklar
 
-- [Microsoft Foundry Modeller Hizmeti Sorun Giderme](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Apps Sorun Giderme](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Arama Sorun Giderme](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Tanılama Aracı Becerisi**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - Editörünüze Azure sorun giderme becerilerini yükleyin: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI kota ve hız sınırlaması sorunlarını giderme](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps sorunlarını giderme](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Search sorunlarını giderme](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure Tanılama Aracısı Becerisi**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - Azure sorun giderme becerilerini düzenleyicinize yükleyin: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Bölüm Navigasyonu:**
-- **📚 Dersin Anasayfası**: [AZD Yeni Başlayanlar](../../README.md)
+**Bölüm Gezintisi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
 - **📖 Geçerli Bölüm**: Bölüm 7 - Sorun Giderme ve Hata Ayıklama
-- **⬅️ Önceki**: [Hata Ayıklama Rehberi](debugging.md)
-- **➡️ Sonraki Bölüm**: [Bölüm 8: Üretim ve Kurumsal Kalıplar](../chapter-08-production/production-ai-practices.md)
-- **🤖 İlişkili**: [Bölüm 2: AI-Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 Referans**: [Azure Developer CLI Sorun Giderme](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+- **⬅️ Önceki**: [Hata Ayıklama Kılavuzu](debugging.md)
+- **➡️ Sonraki Bölüm**: [Bölüm 8: Üretim ve Kurumsal Uygulama Örüntüleri](../chapter-08-production/production-ai-practices.md)
+- **🤖 İlgili**: [Bölüm 2: Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 Başvuru**: [Azure Developer CLI sorunlarını giderme](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Feragatname**:
-Bu belge, yapay zeka çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki sürümü yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi tavsiye edilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumdan sorumlu değiliz.
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
