@@ -29,30 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "zh-MO"
   },
-  "__translation_failures__": {
-    "docs/chapter-01-foundation/bring-your-own-app.md": {
-      "original_hash": "8d15677b11d2b439702213be8565897e",
-      "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
-      "language_code": "zh-MO",
-      "failure_date": "2026-12-10T01:50:25+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'bring-your-own-app.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/container-app/microservices/README.md": {
-      "original_hash": "d20100bdf1a817cbe289a15a97735e7c",
-      "source_file": "examples/container-app/microservices/README.md",
-      "language_code": "zh-MO",
-      "failure_date": "2026-12-10T01:58:44+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T01:15:46+00:00",
@@ -78,8 +54,8 @@
     "language_code": "zh-MO"
   },
   "docs/chapter-01-foundation/bring-your-own-app.md": {
-    "original_hash": "9e541a0194eeaabfd94a03dfe0cd4e3b",
-    "translation_date": "2026-07-14T15:48:33+00:00",
+    "original_hash": "8d15677b11d2b439702213be8565897e",
+    "translation_date": "2026-12-10T16:39:19+00:00",
     "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
     "language_code": "zh-MO"
   },
@@ -276,8 +252,8 @@
     "language_code": "zh-MO"
   },
   "examples/container-app/microservices/README.md": {
-    "original_hash": "4209d183f233fb19516ddb62643ab299",
-    "translation_date": "2026-03-19T01:29:43+00:00",
+    "original_hash": "d20100bdf1a817cbe289a15a97735e7c",
+    "translation_date": "2026-12-10T16:40:08+00:00",
     "source_file": "examples/container-app/microservices/README.md",
     "language_code": "zh-MO"
   },

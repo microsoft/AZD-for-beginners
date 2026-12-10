@@ -29,30 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "zh-TW"
   },
-  "__translation_failures__": {
-    "docs/chapter-01-foundation/bring-your-own-app.md": {
-      "original_hash": "8d15677b11d2b439702213be8565897e",
-      "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
-      "language_code": "zh-TW",
-      "failure_date": "2026-12-10T03:42:29+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'bring-your-own-app.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/agents.md": {
-      "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
-      "source_file": "docs/chapter-02-ai-development/agents.md",
-      "language_code": "zh-TW",
-      "failure_date": "2026-12-10T03:31:04+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'agents.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T03:08:55+00:00",
@@ -78,8 +54,8 @@
     "language_code": "zh-TW"
   },
   "docs/chapter-01-foundation/bring-your-own-app.md": {
-    "original_hash": "9e541a0194eeaabfd94a03dfe0cd4e3b",
-    "translation_date": "2026-07-14T16:47:23+00:00",
+    "original_hash": "8d15677b11d2b439702213be8565897e",
+    "translation_date": "2026-12-10T16:46:02+00:00",
     "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
     "language_code": "zh-TW"
   },
@@ -108,8 +84,8 @@
     "language_code": "zh-TW"
   },
   "docs/chapter-02-ai-development/agents.md": {
-    "original_hash": "d64024d64be3b51476aef26dd13c9f26",
-    "translation_date": "2026-07-14T16:56:14+00:00",
+    "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
+    "translation_date": "2026-12-10T16:45:04+00:00",
     "source_file": "docs/chapter-02-ai-development/agents.md",
     "language_code": "zh-TW"
   },
