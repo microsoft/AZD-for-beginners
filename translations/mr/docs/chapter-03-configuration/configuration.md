@@ -1,118 +1,118 @@
 # कॉन्फिगरेशन मार्गदर्शक
 
 **प्रकरण नेव्हिगेशन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
-- **📖 वर्तमान प्रकरण**: प्रकरण 3 - कॉन्फिगरेशन आणि प्रमाणीकरण
-- **⬅️ मागील**: [Your First Project](first-project.md)
-- **➡️ पुढील**: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md)
-- **🚀 पुढील प्रकरण**: [Chapter 4: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
+- **📚 अभ्यासक्रमाचे मुख्यपृष्ठ**: [नवशिक्यांसाठी AZD](../../README.md)
+- **📖 सध्याचे प्रकरण**: प्रकरण 3 - कॉन्फिगरेशन आणि प्रमाणीकरण
+- **⬅मागील**: [तुमचा पहिला प्रकल्प](../chapter-01-foundation/first-project.md)
+- **➡पुढील**: [डिप्लॉयमेंट मार्गदर्शक](../chapter-04-infrastructure/deployment-guide.md)
+- **🚀 पुढील प्रकरण**: [प्रकरण 4: कोड स्वरूपातील पायाभूत सुविधा](../chapter-04-infrastructure/deployment-guide.md)
 
 ## परिचय
 
-हा सर्वसमावेशक मार्गदर्शक Azure Developer CLI साठी कॉन्फिगरेशनचे सर्व पैलू समाविष्ट करतो ज्यामुळे विकास व वितरण कार्यप्रवाह आदर्श प्रकारे केली जाऊ शकते. आपण कॉन्फिगरेशन श्रेणी, पर्यावरण व्यवस्थापन, प्रमाणीकरण पद्धती आणि प्रगत कॉन्फिगरेशन नमुने शिकाल जे प्रभावी आणि सुरक्षित Azure वितरणांना सक्षम करतात.
+> याच्या आधारे पुनरावलोकन केले: `azd 1.37.2` (नोव्हेंबर 2026). Bash कमांड्ससाठी प्रकल्प आधीच azd सह सुरू केलेला असल्याचे गृहीत धरले आहे. संपूर्ण फाइल म्हणून स्पष्टपणे वर्णन केलेले नसल्यास, YAML/Bicep चे नमुने हे संबंधित प्रकल्प फाइल्समध्ये समाविष्ट करण्यासाठीचे तुकडे आहेत; ते स्वतंत्रपणे चालवता येणारे प्रकल्प नाहीत.
 
-## शिकण्याचे उद्दिष्ट
+या सर्वसमावेशक मार्गदर्शकात विकास आणि डिप्लॉयमेंट कार्यप्रवाह अधिक प्रभावी करण्यासाठी Azure Developer CLI कॉन्फिगर करण्याच्या सर्व पैलूंचा समावेश आहे. तुम्ही कॉन्फिगरेशनची श्रेणीरचना, एन्व्हायर्नमेंट व्यवस्थापन, प्रमाणीकरण पद्धती आणि कार्यक्षम व सुरक्षित Azure डिप्लॉयमेंटसाठी उपयुक्त प्रगत कॉन्फिगरेशन पद्धती शिकाल.
 
-या धड्याच्या शेवटी, आपण:
-- azd कॉन्फिगरेशन श्रेणी मास्टर कराल आणि समजून घ्याल की सेटिंग्ज कशा प्राधान्याने घेतल्या जातात
-- जागतिक आणि प्रकल्प-विशिष्ट सेटिंग्ज प्रभावीपणे कॉन्फिगर कराल
-- वेगवेगळ्या कॉन्फिगरेशनसह अनेक पर्यावरणे व्यवस्थापित कराल
-- सुरक्षित प्रमाणीकरण आणि प्राधिकरण नमुने लागू कराल
-- गुंतागुंतीच्या परिस्थितीसाठी प्रगत कॉन्फिगरेशन नमुने समजून घ्याल
+## शिकण्याची उद्दिष्टे
 
-## शिकण्याचे परिणाम
+हा धडा संपेपर्यंत तुम्ही:
+- azd कॉन्फिगरेशनची श्रेणीरचना आत्मसात कराल आणि सेटिंग्जना प्राधान्य कसे दिले जाते ते समजून घ्याल
+- ग्लोबल आणि प्रकल्प-विशिष्ट सेटिंग्ज प्रभावीपणे कॉन्फिगर कराल
+- वेगवेगळ्या कॉन्फिगरेशनसह अनेक एन्व्हायर्नमेंट व्यवस्थापित कराल
+- सुरक्षित प्रमाणीकरण आणि अधिकृतीकरण पद्धती अंमलात आणाल
+- गुंतागुंतीच्या परिस्थितींसाठी प्रगत कॉन्फिगरेशन पद्धती समजून घ्याल
 
-हा धडा पूर्ण केल्यानंतर, आपण सक्षम असाल:
-- आदर्श विकास कार्यप्रवाहांसाठी azd कॉन्फिगर करणे
-- अनेक वितरण पर्यावरणे सेट अप आणि व्यवस्थापित करणे
-- सुरक्षित कॉन्फिगरेशन व्यवस्थापन प्रथा लागू करणे
-- कॉन्फिगरेशन-संबंधित समस्या सोडवणे
-- विशिष्ट संस्थात्मक गरजांसाठी azd वर्तन सानुकूलित करणे
+## अध्ययन निष्पत्ती
 
-हा सर्वसमावेशक मार्गदर्शक Azure Developer CLI साठी कॉन्फिगरेशनचे सर्व पैलू समाविष्ट करतो ज्यामुळे विकास व वितरण कार्यप्रवाह आदर्श प्रकारे केली जाऊ शकते.
+हा धडा पूर्ण केल्यानंतर तुम्ही पुढील गोष्टी करू शकाल:
+- प्रभावी विकास कार्यप्रवाहांसाठी azd कॉन्फिगर करणे
+- अनेक डिप्लॉयमेंट एन्व्हायर्नमेंट तयार करणे आणि व्यवस्थापित करणे
+- सुरक्षित कॉन्फिगरेशन व्यवस्थापन पद्धती अंमलात आणणे
+- कॉन्फिगरेशनशी संबंधित समस्यांचे निवारण करणे
+- संस्थेच्या विशिष्ट गरजांनुसार azd चे वर्तन बदलणे
 
-## azd प्रकल्पातील AI एजंट समजणे
+या सर्वसमावेशक मार्गदर्शकात विकास आणि डिप्लॉयमेंट कार्यप्रवाह अधिक प्रभावी करण्यासाठी Azure Developer CLI कॉन्फिगर करण्याच्या सर्व पैलूंचा समावेश आहे.
 
-जर आपण AI एजंटसाठी नवीन असाल, तर azd जगात त्यांना सोप्या शब्दांत कसा विचार करायचा ते येथे दिले आहे.
+## azd प्रकल्पातील AI एजंट समजून घेणे
+
+AI एजंट तुमच्यासाठी नवीन असतील, तर azd च्या संदर्भात त्यांच्याबद्दल विचार करण्याचा हा एक सोपा मार्ग आहे.
 
 ### एजंट म्हणजे काय?
 
-एजंट हा सॉफ्टवेयरचा एक भाग आहे जो विनंती प्राप्त करू शकतो, त्यावर विचार करू शकतो आणि क्रिया करू शकतो—साधारणपणे AI मॉडेल कॉल करून, डेटा शोधून किंवा इतर सेवा वापरून. azd प्रकल्पात, एजंट हा फक्त तुमच्या वेब फ्रंटएंड किंवा API बॅकएंडसाठी असलेल्या **सेवे**सारखा आहे.
+एजंट हा सॉफ्टवेअरचा असा भाग आहे जो विनंती स्वीकारू शकतो, तिच्यावर विचार करू शकतो आणि कृती करू शकतो—बहुतेकदा AI मॉडेलला कॉल करून, डेटा शोधून किंवा इतर सेवा वापरून. azd प्रकल्पात एजंट ही तुमच्या वेब फ्रंटएंड किंवा API बॅकएंडप्रमाणेच आणखी एक **सेवा** असते.
 
-### एजंट azd प्रकल्पाच्या रचनेत कसा बसतो
+### azd प्रकल्पाच्या रचनेत एजंट कसे बसतात
 
-एक azd प्रकल्प तीन स्तरांनी बनलेला आहे: **पायाभूत सुविधा**, **कोड** आणि **कॉन्फिगरेशन**. एजंट या स्तरांमध्ये तशीच जोड होते जशी इतर कोणत्याही सेवेची:
+azd प्रकल्प तीन स्तरांनी बनलेला असतो: **पायाभूत सुविधा**, **कोड**, आणि **कॉन्फिगरेशन**. इतर कोणत्याही सेवेप्रमाणेच एजंट या स्तरांशी जोडले जातात:
 
-| स्तर | पारंपारिक अ‍ॅपसाठी काय करतो | एजंटसाठी काय करतो |
-|-------|-----------------------------|--------------------|
-| **पायाभूत सुविधा** (`infra/`) | वेब अ‍ॅप आणि डेटाबेस तयार करतो | AI मॉडेल एंडपॉईंट, शोध निर्देशांक किंवा एजंट होस्ट तयार करतो |
-| **कोड** (`src/`) | तुमचा फ्रंटएंड आणि API स्रोत कोड ठेवतो | तुमचा एजंट लॉजिक आणि प्रॉम्प्ट व्याख्याने ठेवतो |
-| **कॉन्फिगरेशन** (`azure.yaml`) | तुमच्या सेवा आणि त्यांचे होस्टिंग लक्ष्य सूचीबद्ध करतो | तुमचा एजंट सेवा म्हणून सूचीबद्ध करतो, त्याचा कोड आणि होस्ट दर्शवितो |
+| स्तर | पारंपरिक अॅपसाठी काय करतो | एजंटसाठी काय करतो |
+|-------|-------------------------------------|---------------------------|
+| **पायाभूत सुविधा** (`infra/`) | वेब अॅप आणि डेटाबेस उपलब्ध करतो | AI मॉडेल एंडपॉइंट, शोध अनुक्रमणिका किंवा एजंट होस्ट उपलब्ध करतो |
+| **कोड** (`src/`) | तुमच्या फ्रंटएंड आणि API चा सोर्स कोड असतो | तुमच्या एजंटचे लॉजिक आणि प्रॉम्प्ट व्याख्या असतात |
+| **कॉन्फिगरेशन** (`azure.yaml`) | तुमच्या सेवा आणि त्यांची होस्टिंग ठिकाणे सूचीबद्ध करतो | तुमचा एजंट सेवा म्हणून सूचीबद्ध करून त्याचा कोड आणि होस्ट दर्शवतो |
 
-### `azure.yaml` ची भूमिका
+### याची भूमिका: `azure.yaml`
 
-आपल्याला आत्ता सिंटॅक्स लक्षात ठेवण्याची गरज नाही. संकल्पनात्मकदृष्ट्या, `azure.yaml` ही फाइल आहे जिथे आपण azd ला सांगता: *"हे माझ्या अनुप्रयोगातील सेवांचा भाग आहे आणि कोड कुठे आहे."*
+आत्ता सिंटॅक्स पाठ करण्याची गरज नाही. संकल्पनात्मकदृष्ट्या, `azure.yaml` ही अशी फाइल आहे ज्यात तुम्ही azd ला सांगता: *"माझे अॅप्लिकेशन या सेवांनी बनलेले आहे आणि त्यांचा कोड येथे सापडेल."*
 
-आपल्या प्रकल्पात एखादा AI एजंट समाविष्ट असल्यास, `azure.yaml` फक्त त्या एजंटला सेवा म्हणून सूचीबद्ध करतो. azd नंतर योग्य पायाभूत सुविधा (जसे Microsoft Foundry Models एंडपॉईंट किंवा एजंट होस्ट करण्यासाठी Container App) तयार करतो आणि तुमचा एजंट कोड तशाप्रकारे वितरित करतो—जसे तो वेब अ‍ॅप किंवा API साठी करतो.
+तुमच्या प्रकल्पात AI एजंट असल्यास, `azure.yaml` त्याला फक्त सेवांपैकी एक म्हणून सूचीबद्ध करते. त्यानंतर azd योग्य पायाभूत सुविधा उपलब्ध करतो (उदाहरणार्थ Microsoft Foundry Models एंडपॉइंट किंवा एजंट होस्ट करण्यासाठी Container App) आणि तुमचा एजंट कोड डिप्लॉय करतो—अगदी वेब अॅप किंवा API प्रमाणेच.
 
-याचा अर्थ काहीही मूलतः नवीन शिकण्यासारखे नाही. जर तुम्हाला azd कसे वेब सेवा व्यवस्थापित करते हे समजले, तर तुम्हाला एजंट कसे व्यवस्थापित करतो हे आधीच समजले आहे.
+याचा अर्थ मूलभूत पातळीवर नवीन असे काही शिकण्याची गरज नाही. azd वेब सेवा कशी व्यवस्थापित करतो हे समजत असल्यास, तो एजंट कसा व्यवस्थापित करतो हेही तुम्हाला आधीच समजते.
 
-## कॉन्फिगरेशन श्रेणी
+## कॉन्फिगरेशनची श्रेणीरचना
 
-azd एक श्रेणीबद्ध कॉन्फिगरेशन प्रणाली वापरतो:
-1. **कमांड-लाइन फ्लॅग्स** (सर्वात उच्च प्राधान्य)
-2. **पर्यावरण चल**
-3. **स्थानिक प्रकल्प कॉन्फिगरेशन** (`.azd/config.json`)
-4. **जागतिक वापरकर्ता कॉन्फिगरेशन** (`~/.azd/config.json`)
-5. **डिफॉल्ट मूल्ये** (सर्वात कमी प्राधान्य)
+azd मध्ये कॉन्फिगरेशनसाठी स्वतंत्र ठिकाणे आहेत; एकच सार्वत्रिक स्तर नाही:
+- **ग्लोबल वापरकर्ता प्राधान्ये**: `~/.azd/config.json`, यांच्याद्वारे व्यवस्थापित: `azd config`.
+- **प्रकल्पाची व्याख्या**: `azure.yaml` सेवा, पायाभूत सुविधा आणि हुक्स निर्दिष्ट करते.
+- **स्थानिक एन्व्हायर्नमेंट निवड**: `.azure/config.json`.
+- **प्रत्येक एन्व्हायर्नमेंटची मूल्ये**: `.azure/<name>/.env`, यांच्याद्वारे व्यवस्थापित: `azd env`; अतिरिक्त सेटिंग्ज त्या एन्व्हायर्नमेंटच्या येथे असतात: `config.json`.
+- **फ्लॅग आणि प्रक्रिया व्हेरिएबल्स**: केवळ विशिष्ट कमांड/प्रदाता समर्थित करत असलेल्या सेटिंग्जना अधिलिखित करतात.
 
-## जागतिक कॉन्फिगरेशन
+कोणतेही मनमानी `azd env set` मूल्य आपोआप पायाभूत सुविधेचा पॅरामीटर किंवा डिप्लॉय केलेल्या अॅप्लिकेशनची सेटिंग बनत नाही. पॅरामीटर फाइलमध्ये, समर्थित सेवा कॉन्फिगरेशनमध्ये किंवा हुकमध्ये त्याचा स्पष्ट संदर्भ द्या.
 
-### जागतिक डीफॉल्ट सेटिंग्ज
+## ग्लोबल कॉन्फिगरेशन
+
+### ग्लोबल डीफॉल्ट सेट करणे
 ```bash
-# डीफॉल्ट सदस्यता सेट करा
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# डीफॉल्ट स्थान सेट करा
+# Set default location
 azd config set defaults.location "eastus2"
 
-# डीफॉल्ट संसाधन गटाचे नामकरण परंपरा सेट करा
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# सर्व जागतिक कॉन्फिगरेशन पहा
+# View all global configuration
 azd config show
 
-# कॉन्फिगरेशन काढा
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### सामान्य जागतिक सेटिंग्ज
+### सामान्य ग्लोबल सेटिंग्ज
 ```bash
-# विकास प्राधान्ये
-azd config set alpha.enable true                    # अल्फा वैशिष्ट्ये सक्षम करा
-azd config set telemetry.enabled false             # टेलिमेट्री अक्षम करा
-azd config set output.format json                  # आउटपुट फॉरमॅट सेट करा
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# सुरक्षितता सेटिंग्ज
-azd config set auth.useAzureCliCredential true     # प्रमाणीकरणासाठी Azure CLI वापरा
-azd config set tls.insecure false                  # TLS पडताळणी लागू करा
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# कार्यक्षमता ट्यूनिंग
-azd config set provision.parallelism 5             # समांतर संसाधन निर्मिती
-azd config set deploy.timeout 30m                  # वितरण वेळमर्यादा
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ प्रकल्प कॉन्फिगरेशन
 
-### azure.yaml संरचना
-`azure.yaml` फाइल तुमच्या azd प्रकल्पाचा मुख्य भाग आहे:
+### azure.yaml ची रचना
+ही `azure.yaml` फाइल तुमच्या azd प्रकल्पाचा केंद्रबिंदू आहे:
 
 ```yaml
 # Minimum configuration
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,6 +173,8 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
+हे **प्रकल्प व्याख्येचे उदाहरण**, आहे, पुरवलेला स्टार्टर नाही. ते चालवण्यापूर्वी संदर्भ दिलेल्या सोर्स डिरेक्टरी, हुक स्क्रिप्ट्स, पॅकेज स्क्रिप्ट्स आणि जुळणाऱ्या `infra/main.bicep`/`main.parameters.json` तयार करा. डेटाबेस पायाभूत सुविधांमध्ये असतात; `postgres` हा अंगभूत सेवा होस्ट नाही. पायाभूत सुविधांचे पॅरामीटर्स प्रदात्याच्या पॅरामीटर फाइलमध्ये जातात, यात नाही: `infra.parameters`.
+
 ### सेवा कॉन्फिगरेशन पर्याय
 
 #### होस्ट प्रकार
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### भाषा विशिष्ट सेटिंग्ज
+#### भाषा-विशिष्ट बिल्ड हुक्स
+
+पुढील सेवा तुकडे हुक्सचे उदाहरण दाखवतात; ते प्रत्येक सेवेच्या प्रत्यक्ष `project` आणि `host`. `buildCommand` आणि `startCommand` हे सर्वसाधारण azd सेवा गुणधर्म नाहीत. स्टार्टअप अॅप्लिकेशन, Dockerfile किंवा होस्टच्या पायाभूत सुविधांमध्ये कॉन्फिगर करा.
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
-## 🌟 पर्यावरण व्यवस्थापन
+## 🌟 एन्व्हायर्नमेंट व्यवस्थापन
 
-### पर्यावरण तयार करणे
+### एन्व्हायर्नमेंट तयार करणे
 ```bash
-# नवीन पर्यावरण तयार करा
+# Create a new environment
 azd env new development
 
-# विशिष्ट स्थानासह तयार करा
+# Create with specific location
 azd env new staging --location "westus2"
 
-# टेम्प्लेटमधून तयार करा
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
-### पर्यावरण कॉन्फिगरेशन
-प्रत्येक पर्यावरणाची स्वतःची कॉन्फिगरेशन `.azure/<env-name>/config.json` मध्ये असते:
+### एन्व्हायर्नमेंट कॉन्फिगरेशन
+एन्व्हायर्नमेंटची मुख्य मूल्ये येथे असतात: `.azure/<env-name>/.env`, ज्यात यांचा समावेश आहे: `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`, आणि `AZURE_LOCATION`. अतिरिक्त एन्व्हायर्नमेंट JSON सेटिंग्जसाठी वापरा: `azd env config get/set` . पुढील JSON हे **संकल्पनात्मक अॅप्लिकेशन स्थितीचे उदाहरण**, आहे, azd कॉन्फिगरेशन स्कीमा नाही; ते azd च्या फाइल्समध्ये कॉपी करू नका:
 
 ```json
 {
@@ -263,130 +264,134 @@ azd env new production --subscription "prod-sub-id" --location "eastus"
 }
 ```
 
-### पर्यावरणीय चल
+### एन्व्हायर्नमेंट व्हेरिएबल्स
+
+**केवळ साध्या मजकुरातील प्रात्यक्षिक.** सामान्य `azd env set` मूल्ये येथे लिहिली जातात: `.azure/<name>/.env` आणि वाचन कमांड्सद्वारे प्रदर्शित होऊ शकतात. उदाहरणातील API की खरे क्रेडेन्शियल म्हणून वापरू नका. सीक्रेटसाठी वापरा: `azd env set-secret` आणि रनटाइमवर स्पष्ट जोडणी करा.
+
 ```bash
-# पर्यावरण-विशिष्ट चल सेट करा
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# पर्यावरण चल पहा
+# View environment variables
 azd env get-values
 
-# अपेक्षित आउटपुट:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# पर्यावरण चल काढा
+# Remove environment variable
 azd env unset DEBUG
 
-# काढल्याची खात्री करा
+# Verify removal
 azd env get-values | grep DEBUG
-# (काहीही परत करू नये)
+# (should return nothing)
 ```
 
-### पर्यावरण टेम्पलेट्स
-सुसंगत पर्यावरण सेटअपसाठी `.azure/env.template` तयार करा:
+### एन्व्हायर्नमेंट टेम्पलेट्स
+सुसंगत सेटअपसाठी प्रकल्पाच्या रूटमध्ये एक **गोपनीय माहिती नसलेली, स्वतः देखभाल केलेली** `.env.example` तयार करा. azd या नावाची फाइल आपोआप लोड करत नाही: `env.template`:
 ```bash
-# आवश्यक व्हेरिएबल्स
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# अर्ज सेटिंग्ज
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# ऐच्छिक विकास सेटिंग्ज
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### संघात पर्यावरणे सामायिकरण
+### टीममध्ये एन्व्हायर्नमेंट शेअर करणे
 
-जेव्हा एकापेक्षा जास्त व्यक्ती प्रकल्पावर काम करतात, तेव्हा तुम्हाला सहमत व्हावे लागते की **काय रीपो सोबत प्रवास करते आणि काय स्थानिक राहते**. azd प्रत्येक पर्यावरण `.azure/` फोल्डरखाली ठेवतो, आणि त्याचा सगळा भाग कमिट केला जाऊ नये.
+एकापेक्षा जास्त व्यक्ती प्रकल्पावर काम करत असताना, तुम्हाला यावर सहमती करावी लागते: **रेपॉजिटरीसोबत काय जाईल आणि स्थानिक पातळीवर काय राहील**. azd प्रत्येक एन्व्हायर्नमेंट एका `.azure/` फोल्डरमध्ये ठेवतो आणि त्यातील सर्व काही कमिट करू नये.
 
-**`.azure/` मध्ये काय आहे:**
+**यामध्ये काय आहे: `.azure/`:**
 
 ```
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**गिटइनोर काय करावे.** azd ची डीफॉल्ट `.gitignore` आधीच `.azure/` वगळते. तसेच ठेवा—`.env` फाइल्समध्ये गुपिते असू शकतात, आणि संसाधन आयडी कोणाने तयार केला त्याप्रमाणे असतात. प्रत्येक सहकारी स्वतःचे **स्थानिक** पर्यावरण तयार करतो:
+**gitignore मध्ये काय ठेवावे.** azd चे डीफॉल्ट `.gitignore` आधीच हे वगळते: `.azure/`. तसेच ठेवा— `.env` फाइल्समध्ये सीक्रेट असू शकतात आणि रिसोर्स ID ते उपलब्ध करणाऱ्या व्यक्तीपुरते विशिष्ट असतात. प्रत्येक सहकारी स्थानिक पातळीवर **स्वतःचे** एन्व्हायर्नमेंट तयार करतो:
 
 ```bash
-# प्रत्येक विकसक त्यांचा स्वतःचा स्वतंत्र पर्यावरण मिळवण्यासाठी हे एकदा चालवतो
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**पर्यावरणांमध्ये स्विच करणे.** अनेक पर्यावरणे व्यवस्थापित करणारा विकसक आदेश चालवण्यापूर्वी सक्रिय पर्यावरण निवडतो:
+**एन्व्हायर्नमेंट दरम्यान स्विच करणे.** अनेक एन्व्हायर्नमेंट व्यवस्थापित करणारा डेव्हलपर कमांड्स चालवण्यापूर्वी सक्रिय एन्व्हायर्नमेंट निवडतो:
 
 ```bash
-azd env list                 # सर्व स्थानिक वातावरण आणि कोणते डिफॉल्ट आहे ते पाहा
-azd env select staging       # 'staging' हे सक्रिय वातावरण बनवा
-azd env get-values           # आपण योग्य कडे निर्देशित आहात का हे पडताळा
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**टीमसाठी गैर-गुप्त डीफॉल्ट पुरवणे.** टेम्पलेट (जसे वरील `.azure/env.template`) कमिट करा ज्यामुळे प्रत्येकजण जाणून घेऊ शकेल कोणते चल सेट करायचे—पण कधीही पूर्ण मूल्ये कमिट करू नका. नवीन सहकारी टेम्पलेट कॉपी करतात आणि स्वतःची माहिती भरतात.
+**टीमला गोपनीय माहिती नसलेली डीफॉल्ट मूल्ये देणे.** हे कमिट करा: `.env.example` वगळलेल्या या डिरेक्टरीबाहेर: `.azure/` . नवीन सहकारी ती स्थानिक वगळलेल्या फाइलमध्ये कॉपी करतात, मूल्ये भरतात आणि याच्या मदतीने स्पष्टपणे इम्पोर्ट करतात: `azd env set --file <local-file>`. कार्यरत एन्व्हायर्नमेंटवर रिकामे प्लेसहोल्डर कधीही इम्पोर्ट करू नका.
 
-**CI/CD मध्ये पर्यावरणे.** पाइपलाईन तुमचा स्थानिक `.azure/` फोल्डर वाचत नाही. त्याऐवजी, पर्यावरण मूल्ये पाइपलाईन चल/गुपित म्हणून द्या, आणि azd ती प्रक्रियेच्या पर्यावरणात वाचतो:
+**CI मधील एन्व्हायर्नमेंट/CD.** पाइपलाइन तुमचा स्थानिक `.azure/` फोल्डर वाचत नाहीत. त्याऐवजी एन्व्हायर्नमेंटची मूल्ये पाइपलाइन व्हेरिएबल्स/सीक्रेट म्हणून द्या आणि azd ती प्रक्रियेच्या एन्व्हायर्नमेंटमधून वाचतो:
 
 ```bash
-# CI मध्ये, azd हे .azure/ मधून नाही तर पर्यावरणातून वाचते.
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **नियम:** पायाभूत सुविधा कोड (`infra/`, `azure.yaml`) Git मध्ये सामायिक केला जातो; पर्यावरण *स्थिती आणि गुपिते* (`.azure/`) विकसक आणि पाइपलाईन नुसार वेगळे असतात. `azd pipeline config` तुमच्यासाठी पाइपलाईन चल पूर्वनिर्धारित करते.
+> **साधारण नियम:** पायाभूत सुविधांचा कोड (`infra/`, `azure.yaml`) Git मध्ये शेअर केला जातो; एन्व्हायर्नमेंटची *स्थिती आणि सीक्रेट* (`.azure/`) प्रत्येक डेव्हलपर आणि पाइपलाइनसाठी स्वतंत्र असतात. `azd pipeline config` तुमच्यासाठी पाइपलाइन व्हेरिएबल्स आपोआप सेट करते.
 
 ## 🔐 प्रमाणीकरण कॉन्फिगरेशन
 
-### Azure CLI समाकालीनरण
+### Azure CLI एकत्रीकरण
 ```bash
-# Azure CLI क्रेडेन्शियल्स वापरा (मूलभूत)
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# विशिष्ट टेनंटसह लॉगिन करा
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# मूलभूत सदस्यत्व सेट करा
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### सेवा प्रमाणीकरण
-CI/CD पाइपलाईन्ससाठी:
+### Service Principal प्रमाणीकरण
+CI/CD पाइपलाइनसाठी:
 ```bash
-# पर्यावरण व्हेरिएबल्स सेट करा
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# किंवा थेट संरचीत करा
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
-### व्यवस्थापित ओळख
-Azure-होस्ट केलेल्या पर्यावरणांसाठी:
+### Managed Identity
+Azure वर होस्ट केलेल्या एन्व्हायर्नमेंटसाठी:
 ```bash
-# व्यवस्थापित ओळख प्रमाणीकरण सक्षम करा
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
 ## 🏗️ पायाभूत सुविधा कॉन्फिगरेशन
 
-### बाइसप पॅरामीटर्स
-`infra/main.parameters.json` मध्ये पायाभूत सुविधा पॅरामीटर्स कॉन्फिगर करा:
+### Bicep पॅरामीटर्स
+पायाभूत सुविधांचे पॅरामीटर्स येथे कॉन्फिगर करा: `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -409,15 +414,16 @@ azd config set auth.msiClientId "your-managed-identity-client-id"
 ```
 
 ### Terraform कॉन्फिगरेशन
-Terraform प्रकल्पांसाठी `infra/terraform.tfvars` मध्ये कॉन्फिगर करा:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+Terraform प्रकल्पांसाठी azd यातील प्लेसहोल्डर बदलतो: `infra/main.tfvars.json`. ही नावे घोषित केलेल्या Terraform इनपुट व्हेरिएबल्सशी जुळली पाहिजेत:
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
-## 🚀 वितरण कॉन्फिगरेशन
+## 🚀 डिप्लॉयमेंट कॉन्फिगरेशन
 
 ### बिल्ड कॉन्फिगरेशन
 ```yaml
@@ -425,75 +431,71 @@ database_sku = "GP_Gen5_2"
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
-### डॉकर कॉन्फिगरेशन
+### Docker कॉन्फिगरेशन
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-उदा. `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+पथ सेवा प्रकल्पाच्या सापेक्ष आहेत. Dockerfile ने वापरात असलेली कोणतीही `ARG` मूल्ये घोषित केली पाहिजेत. मल्टी-स्टेज बिल्डसाठी डिप्लॉय करण्यायोग्य टप्पा शेवटी ठेवा किंवा कस्टम पॅकेजिंग कार्यप्रवाह वापरा; `docker.target` हा पुनरावलोकन केलेल्या स्कीमामध्ये समर्थित गुणधर्म नाही.
 
 ## 🔧 प्रगत कॉन्फिगरेशन
 
-### सानुकूल संसाधन नावे
-```bash
-# नामकरण परंपरा सेट करा
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
+### कस्टम रिसोर्स नामकरण
+```yaml
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
+
+प्रत्यक्ष रिसोर्स नावे Bicep/Terraform मध्ये परिभाषित करा आणि रिसोर्स ग्रुपची निर्मिती या सेटिंगशी सुसंगत ठेवा. सर्वसाधारण `naming.storageAccount` किंवा `naming.keyVault` कॉन्फिगरेशन की उपलब्ध नाहीत.
 
 ### नेटवर्क कॉन्फिगरेशन
-```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
 
-### देखरेख कॉन्फिगरेशन
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
-```
+या **उदाहरणादाखल पॅरामीटर नोंदी** यामध्ये समाविष्ट करा: `infra/main.parameters.json` येथे: `parameters`, आणि संबंधित पॅरामीटर्स Bicep मध्ये घोषित करून वापरा. या नोंदी स्वतःहून काही करत नाहीत.
 
-## 🎯 पर्यावरण-विशिष्ट कॉन्फिगरेशन
+### मॉनिटरिंग कॉन्फिगरेशन
+Application Insights आणि Log Analytics Bicep/Terraform मध्ये उपलब्ध करा आणि तुमच्या SDK मध्ये अॅप्लिकेशन टेलिमेट्री कॉन्फिगर करा. या रिसोर्सची निर्मिती करणारा सर्वसाधारण उच्च-स्तरीय `monitoring` ब्लॉक यामध्ये नाही: `azure.yaml` . पहा: [मॉनिटरिंग पायाभूत सुविधा](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
 
-### विकास पर्यावरण
+## 🎯 एन्व्हायर्नमेंट-विशिष्ट कॉन्फिगरेशन
+
+### विकास एन्व्हायर्नमेंट
 ```bash
 # .azure/development/.env
 DEBUG=true
@@ -502,7 +504,7 @@ ENABLE_HOT_RELOAD=true
 MOCK_EXTERNAL_APIS=true
 ```
 
-### स्टेजिंग पर्यावरण
+### स्टेजिंग एन्व्हायर्नमेंट
 ```bash
 # .azure/staging/.env
 DEBUG=false
@@ -511,7 +513,7 @@ ENABLE_MONITORING=true
 USE_PRODUCTION_APIS=true
 ```
 
-### प्रॉडक्शन पर्यावरण
+### प्रॉडक्शन एन्व्हायर्नमेंट
 ```bash
 # .azure/production/.env
 DEBUG=false
@@ -520,22 +522,23 @@ ENABLE_MONITORING=true
 ENABLE_SECURITY_HEADERS=true
 ```
 
-## 🔍 कॉन्फिगरेशन चाचणी
+## 🔍 कॉन्फिगरेशन पडताळणी
 
-### कॉन्फिगरेशन पडताळणी
+### कॉन्फिगरेशन पडताळा
 ```bash
-# कॉन्फिगरेशन_Syntax तपासा
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# टेस्ट पर्यावरणीय चल तपासा
+# Test environment variables
 azd env get-values
 
-# इन्फ्रास्ट्रक्चर वैधता तपासा
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
 ### कॉन्फिगरेशन स्क्रिप्ट्स
-`script/` मध्ये पडताळणी स्क्रिप्ट्स तयार करा:
+पडताळणी स्क्रिप्ट्स येथे तयार करा: `scripts/`:
 
 ```bash
 #!/bin/bash
@@ -543,15 +546,15 @@ azd provision --dry-run
 
 echo "Validating configuration..."
 
-# आवश्यक पर्यावरण चल तपासा
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# azure.yaml चे व्याकरण तपासा
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
@@ -560,22 +563,26 @@ echo "Configuration validation passed!"
 
 ## 🎓 सर्वोत्तम पद्धती
 
-### 1. पर्यावरणीय चल वापरा
+### 1. एन्व्हायर्नमेंट व्हेरिएबल्स वापरा
 ```yaml
 # Good: Use environment variables
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+संवेदनशील मूल्ये थेट कोडमध्ये लिहिणे टाळा (स्वतंत्र उदाहरणात्मक कॉन्फिगरेशन; त्याच फाइलमधील दुसरी `database` की नाही):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
 ```
 
-### 2. कॉन्फिगरेशन फाइल्स आयोजित करा
+### 2. कॉन्फिगरेशन फाइल्स व्यवस्थित ठेवा
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -587,16 +594,16 @@ database:
     └── .env                # Production environment variables
 ```
 
-### 3. आवृत्ती नियंत्रण विचार
+### 3. आवृत्ती नियंत्रणासाठी विचारात घेण्याच्या बाबी
 ```bash
 # .gitignore
-.azure/*/config.json         # पर्यावरण कॉन्फिगरेशन (संसाधन आयडीज समाविष्ट असू शकतात)
-.azure/*/.env               # पर्यावरण चल (मद्यांत रहस्ये असू शकतात)
-.env                        # स्थानिक पर्यावरण फाईल
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
 ### 4. कॉन्फिगरेशन दस्तऐवजीकरण
-तुमच्या कॉन्फिगरेशनचा दस्तऐवज `CONFIG.md` मध्ये करा:
+तुमच्या कॉन्फिगरेशनचे दस्तऐवजीकरण येथे करा: `CONFIG.md`:
 ```markdown
 # Configuration Guide
 
@@ -611,88 +618,87 @@ database:
 - Production: Uses production database, error logging only
 ```
 
-## 🎯 प्रात्यक्षिक सराव व्यायाम
+## 🎯 प्रत्यक्ष सरावाचे व्यायाम
 
-### सराव 1: बहु-पर्यावरण कॉन्फिगरेशन (15 मिनिटे)
+### व्यायाम 1: अनेक एन्व्हायर्नमेंटचे कॉन्फिगरेशन (15 मिनिटे)
 
-**ध्येय:** तीन वेगळ्या सेटिंग्जसह पर्यावरण तयार आणि कॉन्फिगर करा
+**उद्दिष्ट**: वेगवेगळ्या मूल्यांसह तीन स्थानिक एन्व्हायर्नमेंट तयार आणि कॉन्फिगर करा. आधीच सुरू केलेल्या प्रकल्पात सुरुवात करा; ही नावे आधीपासून असल्यास न वापरलेली नावे वापरा. तुमचे टेम्पलेट ही अॅप्लिकेशन-विशिष्ट मूल्ये वापरेपर्यंत ती टेलिमेट्री/रनटाइम सेटिंग्ज बदलत नाहीत.
 
 ```bash
-# विकास वातावरण तयार करा
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# स्टेजिंग वातावरण तयार करा
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# उत्पादन वातावरण तयार करा
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# प्रत्येक वातावरणाची पडताळणी करा
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
-**यशस्वी निकष:**
-- [ ] यशस्वीपणे तीन पर्यावरण तयार केले
-- [ ] प्रत्येक पर्यावरणाची वेगळी कॉन्फिगरेशन आहे
-- [ ] त्रुटीविनाशिवाय पर्यावरणांमध्ये स्विच करू शकता
-- [ ] `azd env list` सर्व तीन पर्यावरणे दाखवते
+**यशाचे निकष:**
+- [ ] तीन एन्व्हायर्नमेंट यशस्वीपणे तयार झाली
+- [ ] प्रत्येक एन्व्हायर्नमेंटचे कॉन्फिगरेशन वेगळे आहे
+- [ ] त्रुटींशिवाय एन्व्हायर्नमेंट दरम्यान स्विच करता येते
+- [ ] `azd env list` तिन्ही एन्व्हायर्नमेंट दाखवते
 
-### सराव 2: गुप्त व्यवस्थापन (10 मिनिटे)
+### व्यायाम 2: Key Vault सीक्रेट संदर्भ (10-20 मिनिटे)
 
-**ध्येय:** संवेदनशील डेटा सुरक्षित कॉन्फिगरेशनचा सराव करा
+**उद्दिष्ट**: साध्या मजकुराऐवजी Key Vault संदर्भ साठवा. **सुरुवातीची स्थिती:** सुरू केलेले एन्व्हायर्नमेंट, Azure साइन-इन आणि चाचणी सीक्रेट तयार करण्याची/वाचण्याची परवानगी असलेला Key Vault प्रवेश. Vault ऑपरेशन्ससाठी शुल्क लागू शकते.
 
 ```bash
-# गुपिते सेट करा (आउटपुटमध्ये दाखवली जात नाहीत)
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# गुपित नसलेला कॉन्फिग सेट करा
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# पर्यावरण पाहा (गुपिते लपवलेली असावीत)
-azd env get-values
-
-# गुपिते साठवलेली आहेत का तपासा
-azd env get DB_PASSWORD  # खरी किंमत दाखवायला हवी
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
-**यशस्वी निकष:**
-- [ ] गुपिते टर्मिनलमध्ये न दाखवता संग्रहित केली
-- [ ] `azd env get-values` मध्ये गुपिते लपवलेली आहेत
-- [ ] वैयक्तिक `azd env get <SECRET_NAME>` खरी किंमत प्राप्त करते
+**यशाचे निकष:**
+- [ ] परस्परसंवादी कमांड निवडलेला vault आणि सीक्रेट संदर्भ दाखवते
+- [ ] स्थानिक `.env` मध्ये चाचणी सीक्रेटऐवजी संदर्भ आहे
+- [ ] रनटाइम ओळख/RBAC आणि वापर अजूनही कॉन्फिगर करणे आवश्यक आहे हे स्पष्ट करता येते
 
-## पुढील पाऊले
+**सामान्य समस्या:** 403 त्रुटीसाठी vault ची योग्य डेटा-प्लेन भूमिका आणि बदल लागू होण्यासाठी वेळ आवश्यक असतो; `azd env set ... --secret` ही वैध कमांड नाही. सामान्य `get-values`/`get-value` आउटपुटमधील संवेदनशील माहिती लपवली असेल असे गृहीत धरू नका. प्रशिक्षणासाठीचा संदर्भ याने काढा: `azd env unset TRAINING_API_KEY`; यामुळे vault मधील सीक्रेट हटत नाही. ते तुम्ही तयार केले असल्यास स्वतंत्रपणे हटवले पाहिजे.
 
-- [Your First Project](first-project.md) - प्रत्यक्षात कॉन्फिगरेशन लागू करा
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - वितरणासाठी कॉन्फिगरेशन वापरा
-- [Provisioning Resources](../chapter-04-infrastructure/provisioning.md) - उत्पादनासाठी तयार कॉन्फिगरेशन
+## पुढील पावले
+
+- [तुमचा पहिला प्रकल्प](../chapter-01-foundation/first-project.md) - कॉन्फिगरेशन प्रत्यक्षात वापरा
+- [डिप्लॉयमेंट मार्गदर्शक](../chapter-04-infrastructure/deployment-guide.md) - डिप्लॉयमेंटसाठी कॉन्फिगरेशन वापरा
+- [रिसोर्स उपलब्ध करणे](../chapter-04-infrastructure/provisioning.md) - प्रॉडक्शनसाठी तयार कॉन्फिगरेशन
 
 ## संदर्भ
 
 - [azd कॉन्फिगरेशन संदर्भ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml स्कीमा](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [पर्यावरणीय चल](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [azure.yaml स्कीमा](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [एन्व्हायर्नमेंट व्हेरिएबल्स](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
 **प्रकरण नेव्हिगेशन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
-- **📖 वर्तमान प्रकरण**: प्रकरण 3 - कॉन्फिगरेशन आणि प्रमाणीकरण
-- **⬅️ मागील**: [Your First Project](first-project.md)
-- **➡️ पुढील प्रकरण**: [Chapter 4: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
-- **पुढील धडा**: [Your First Project](first-project.md)
+- **📚 अभ्यासक्रमाचे मुख्यपृष्ठ**: [नवशिक्यांसाठी AZD](../../README.md)
+- **📖 सध्याचा अध्याय**: अध्याय 3 - कॉन्फिगरेशन आणि प्रमाणीकरण
+- **⬅️ मागील**: [तुमचा पहिला प्रकल्प](../chapter-01-foundation/first-project.md)
+- **➡️ पुढील अध्याय**: [अध्याय 4: कोड म्हणून पायाभूत सुविधा](../chapter-04-infrastructure/deployment-guide.md)
+- **पुढील धडा**: [प्रमाणीकरण आणि सुरक्षा](authsecurity.md)
 
 ---
 

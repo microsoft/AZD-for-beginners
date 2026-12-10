@@ -1,68 +1,70 @@
-# स्थापना र सेटअप गाइड
+# स्थापना र सेटअप मार्गदर्शिका
 
 **अध्याय नेभिगेसन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
-- **📖 हालको अध्याय**: अध्याय १ - आधार र छिटो सुरु
-- **⬅️ अघिल्लो**: [AZD Basics](azd-basics.md)
-- **➡️ अर्को**: [Your First Project](first-project.md)
-- **🚀 अर्को अध्याय**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 पाठ्यक्रमको मुख्य पृष्ठ**: [सुरुआतीहरूका लागि AZD](../../README.md)
+- **📖 हालको अध्याय**: अध्याय १ - आधारभूत कुरा र द्रुत सुरुवात
+- **⬅️ अघिल्लो**: [AZD का आधारभूत कुरा](azd-basics.md)
+- **➡️ अर्को**: [तपाईंको पहिलो परियोजना](first-project.md)
+- **🚀 अर्को अध्याय**: [अध्याय २: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## परिचय
 
-यो व्यापक गाइडले तपाईंलाई Azure Developer CLI (azd) लाई तपाईंको प्रणालीमा स्थापना र कन्फिगर गर्ने तरिका सिकाउने छ। तपाईंले विभिन्न अपरेटिङ सिस्टमहरूको लागि विभिन्न स्थापना विधिहरू, प्रमाणिकरण सेटअप, र Azure डिप्लोयमेन्टहरूको लागि विकास वातावरणको प्रारम्भिक कन्फिगरेसन सिक्नुहुनेछ।
+यो विस्तृत मार्गदर्शिकाले तपाईंलाई Azure Developer CLI स्थापना र कन्फिगर गर्न सिकाउनेछ (azd) तपाईंको प्रणालीमा। तपाईंले विभिन्न अपरेटिङ सिस्टमका लागि स्थापना गर्ने धेरै तरिका, प्रमाणीकरण सेटअप, र Azure मा डिप्लोय गर्न आफ्नो विकास वातावरण तयार पार्ने प्रारम्भिक कन्फिगरेसन सिक्नुहुनेछ।
 
-## सिकाइ लक्ष्यहरू
+## सिकाइका लक्ष्यहरू
 
-यस पाठ अन्त्यसम्म, तपाईंले:
-- आफ्नो अपरेटिङ सिस्टममा Azure Developer CLI सफलतापूर्वक स्थापना गर्ने
-- Azure सँग प्रमाणिकरण गर्नका लागि विभिन्न विधिहरू प्रयोग गर्ने
-- आवश्यक पूर्वशर्तहरू सहित आफ्नो विकास वातावरण सेटअप गर्ने
-- विभिन्न स्थापना विकल्पहरू र तिनीहरूलाई कहिले प्रयोग गर्ने बुझ्ने
-- सामान्य स्थापना र सेटअप समस्याहरू समाधान गर्ने
+यो पाठको अन्त्यसम्ममा तपाईंले:
+- आफ्नो अपरेटिङ सिस्टममा Azure Developer CLI सफलतापूर्वक स्थापना गर्न
+- विभिन्न विधि प्रयोग गरेर Azure प्रमाणीकरण कन्फिगर गर्न
+- आवश्यक पूर्वापेक्षासहित आफ्नो विकास वातावरण सेटअप गर्न
+- स्थापनाका विभिन्न विकल्प र प्रत्येक कहिले प्रयोग गर्ने भन्ने बुझ्न
+- स्थापना र सेटअपका सामान्य समस्याहरू समाधान गर्न
 
-## सिकाइ परिणामहरू
+## सिकाइका उपलब्धिहरू
 
-यस पाठ पूरा पछि, तपाईं सक्षम हुनुहुनेछ:
-- तपाईंको प्लेटफर्मको लागि उपयुक्त विधि प्रयोग गरी azd स्थापना गर्ने
-- azd auth login प्रयोग गरेर Azure सँग प्रमाणिकरण गर्ने
-- आफ्नो स्थापना जाँच्ने र आधारभूत azd आदेशहरू परीक्षण गर्ने
-- अष्टतम azd प्रयोगका लागि विकास वातावरण कन्फिगर गर्ने
-- सामान्य स्थापना समस्याहरू स्वतन्त्र रूपमा समाधान गर्ने
+यो पाठ पूरा गरेपछि तपाईं सक्षम हुनुहुनेछ:
+- आफ्नो प्लेटफर्मका लागि उपयुक्त विधि प्रयोग गरी azd स्थापना गर्न
+- azd auth login प्रयोग गरेर Azure मा प्रमाणीकरण गर्न
+- आफ्नो स्थापना जाँच्न र आधारभूत azd आदेशहरू परीक्षण गर्न
+- उत्तम azd प्रयोगका लागि आफ्नो विकास वातावरण कन्फिगर गर्न
+- स्थापना सम्बन्धी सामान्य समस्या आफैँ समाधान गर्न
 
-यो गाइडले तपाईंलाई Azure Developer CLI तपाईंको प्रणालीमा कसरी स्थापना गर्ने र कन्फिगर गर्नेमा मद्दत गर्नेछ, तपाईंको अपरेटिङ सिस्टम वा विकास वातावरण जे भएपनि।
+तपाईंको अपरेटिङ सिस्टम वा विकास वातावरण जेसुकै भए पनि, यो मार्गदर्शिकाले तपाईंलाई आफ्नो प्रणालीमा Azure Developer CLI स्थापना र कन्फिगर गर्न मद्दत गर्नेछ।
 
-## पूर्वशर्तहरू
+## पूर्वापेक्षाहरू
 
-azd स्थापना गर्नु अघि, सुनिश्चित गर्नुहोस् कि तपाईं संग:
-- **Azure सब्स्क्रिप्सन** - [निःशुल्क खाता सिर्जना गर्नुहोस्](https://azure.microsoft.com/free/)
-- **Azure CLI** - प्रमाणिकरण र स्रोत व्यवस्थापनका लागि
-- **Git** - टेम्प्लेट क्लोनिङ र भर्सन कन्ट्रोलका लागि
-- **Docker** (वैकल्पिक) - कन्टेनराइज्ड एप्लिकेशनहरूको लागि
+azd स्थापना गर्नुअघि, तपाईंसँग यी कुरा भएको सुनिश्चित गर्नुहोस्:
+- **Azure सदस्यता** - [निःशुल्क खाता सिर्जना गर्नुहोस्](https://azure.microsoft.com/free/)
+- **Azure CLI** (वैकल्पिक) - स्पष्ट रूपमा चलाइने उदाहरणहरूका लागि `az`; azd ले छुट्टै प्रमाणीकरण गर्छ
+- **Git** - टेम्प्लेट क्लोन गर्न र संस्करण नियन्त्रणका लागि
+- **Docker** (वैकल्पिक) - कन्टेनरमा राखिएका अनुप्रयोगहरूका लागि
+
+**अध्याय २ को Foundry GA मार्ग:** AZD **1.37.0 वा पछिल्लो संस्करण**, बन्डल स्थापना गर्न `azd ext install microsoft.foundry`प्रयोग गर्नुहोस्, र Python **3.13+** तथा हालको **uv** होस्ट गरिएको एजेन्ट नमुनाका लागि प्रयोग गर्नुहोस्। यसको कोड-डिप्लोयमेन्ट मोडले टाढाबाट बिल्ड गर्ने भएकाले स्थानीय Docker बिल्ड आवश्यक पर्दैन। Foundry अनुमतिहरू, क्षेत्रमा मोडेल उपलब्धता, र कोटा भने आवश्यक छन्; हेर्नुहोस् [होस्ट गरिएको एजेन्ट सेटअप](../chapter-02-ai-development/microsoft-foundry-integration.md#1-prepare-and-initialize).
 
 ## स्थापना विधिहरू
 
-### विन्डोज
+### Windows
 
-#### विकल्प १: विन्डोज प्याकेज म्यानेजर (सिफारिस गरिएको)
+#### विकल्प १: Windows Package Manager (सिफारिस गरिएको)
 ```cmd
 winget install microsoft.azd
 ```
 
-#### विकल्प २: PowerShell इन्स्टल स्क्रिप्ट
+#### विकल्प २: PowerShell स्थापना स्क्रिप्ट
 ```powershell
-# जब winget उपलब्ध नभएको बेला उपयोगी हुन्छ
+# Useful when winget is unavailable
 powershell -ex AllSigned -c "Invoke-RestMethod 'https://aka.ms/install-azd.ps1' | Invoke-Expression"
 ```
 
-#### विकल्प ३: चकलेटि
+#### विकल्प ३: Chocolatey
 ```cmd
 choco install azd
 ```
 
 #### विकल्प ४: म्यानुअल स्थापना
-1. [GitHub](https://github.com/Azure/azure-dev/releases) बाट पछिल्लो रिलीज डाउनलोड गर्नुहोस्
-2. `C:\Program Files\azd\` मा एक्स्ट्र्याक्ट गर्नुहोस्
-3. PATH वातावरण भेरिएबलमा थप्नुहोस्
+1. नवीनतम रिलिज यहाँबाट डाउनलोड गर्नुहोस् [GitHub](https://github.com/Azure/azure-dev/releases)
+2. यहाँ निकाल्नुहोस् `C:\Program Files\azd\`
+3. PATH वातावरण चरमा थप्नुहोस्
 
 ### macOS
 
@@ -72,65 +74,64 @@ brew tap azure/azd
 brew install azd
 ```
 
-#### विकल्प २: इन्स्टल स्क्रिप्ट
+#### विकल्प २: स्थापना स्क्रिप्ट
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
 #### विकल्प ३: म्यानुअल स्थापना
-```bash
-# डाउनलोड र स्थापन गर्नुहोस्
-curl -fsSL https://aka.ms/install-azd.sh | bash -s -- --base-url https://github.com/Azure/azure-dev/releases/latest/download --verbose
-```
+आफ्नो macOS आर्किटेक्चरका लागि अभिलेख यहाँबाट डाउनलोड गर्नुहोस् [रिलिजका सम्पत्तिहरू](https://github.com/Azure/azure-dev/releases)बाट निकाल्नुहोस्, र `azd` बाइनरीलाई आफ्नो `PATH`.
 
 ### Linux
 
-#### विकल्प १: इन्स्टल स्क्रिप्ट (सिफारिस गरिएको)
+#### विकल्प १: स्थापना स्क्रिप्ट (सिफारिस गरिएको)
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-#### विकल्प २: प्याकेज म्यानेजरहरू
+#### विकल्प २: प्याकेज प्रबन्धकहरू
 
-**रिलिज एस्सेटहरूबाट म्यानुअल स्थापना:**
+**रिलिजका सम्पत्तिहरूबाट म्यानुअल स्थापना:**
 ```bash
-# तपाईँको Linux आर्किटेक्चरको लागि सबैभन्दा नयाँ आर्काइभबाट डाउनलोड गर्नुहोस्:
+# Download the latest archive for your Linux architecture from:
 # https://github.com/Azure/azure-dev/releases
-# त्यसपछि यसलाई निकाल्नुहोस् र azd बायनरीलाई तपाईंको PATH मा थप्नुहोस्।
+# Then extract it and add the azd binary to your PATH.
 ```
 
 ### GitHub Codespaces
 
-केही Codespaces र देव कन्टेनर वातावरणहरूमा पहिले नै `azd` समावेश हुन्छ, तर तपाईंले यसलाई यकिन गर्नुपर्छ:
+केही Codespaces र dev container वातावरणमा पहिले नै `azd`समावेश हुन सक्छ, तर त्यसै छ भनेर मान्नुको सट्टा जाँच गर्नुहोस्:
 
 ```bash
 azd version
 ```
 
-`azd` नभए, वातावरणको लागि मानक स्क्रिप्ट प्रयोग गरी स्थापना गर्नुहोस्।
+यदि `azd` उपलब्ध छैन भने, वातावरणका लागि मानक स्क्रिप्ट प्रयोग गरेर स्थापना गर्नुहोस्।
 
 ### Docker
 
 ```bash
-# कन्टेनरमा azd चलाउनुहोस्
-docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest
+# Run azd in a container
+docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest
 
-# सजिलो प्रयोगको लागि एक उपनाम सिर्जना गर्नुहोस्
-alias azd='docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
+# Create an alias for easier use
+alias azd='docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
 ```
 
-## ✅ स्थापना जाँच
+यो अस्थायी कन्टेनरले पटक-पटक चलाउँदा लगइन अवस्था सुरक्षित राख्दैन। बारम्बार डिप्लोय गर्ने हो भने, [dev container सेटअप](dev-containers.md)प्रयोग गर्नुहोस्; कन्टेनर बिल्ड गर्न कन्टेनरभित्रबाट पहुँच गर्न सकिने Docker डेमन पनि आवश्यक हुन्छ।
 
-स्थापना पछि, azd सहि छ कि छैन भनेर जाँच गर्नुहोस्:
+## ✅ स्थापना जाँच गर्नुहोस्
+
+स्थापना गरेपछि, azd ठीकसँग काम गरिरहेको छ कि छैन जाँच गर्नुहोस्:
 
 ```bash
-# संस्करण जाँच गर्नुहोस्
+# Check version
 azd version
 
-# मद्दत हेर्नुहोस्
+# View help
 azd --help
 
-# उपलब्ध ढाँचाहरूको सूची बनाउनुहोस्
+# List available templates
 azd template list
 ```
 
@@ -139,72 +140,72 @@ azd template list
 azd version 1.x.x (commit xxxxxx)
 ```
 
-**टिप्पणी**: वास्तविक संस्करण संख्या फरक पर्न सक्छ। पछिल्लो संस्करण हेर्नुहोस् [Azure Developer CLI releases](https://github.com/Azure/azure-dev/releases)।
+**ध्यान दिनुहोस्**: वास्तविक संस्करण नम्बर फरक हुन सक्छ। नवीनतम संस्करणका लागि हेर्नुहोस् [Azure Developer CLI रिलिजहरू](https://github.com/Azure/azure-dev/releases) .
 
-**✅ स्थापना सफलता सूची:**
-- [ ] `azd version` ले त्रुटि बिना संस्करण संख्या देखाउँछ
-- [ ] `azd --help` ले आदेश कागजात देखाउँछ
-- [ ] `azd template list` ले उपलब्ध टेम्प्लेटहरू देखाउँछ
-- [ ] तपाईंले परीक्षण डाइरектरी सिर्जना गर्न र `azd init` सफलतापूर्वक चलाउन सक्नुहुन्छ
+**✅ स्थापना सफलताको जाँचसूची:**
+- [ ] `azd version` त्रुटिबिना संस्करण नम्बर देखाउँछ
+- [ ] `azd --help` आदेशसम्बन्धी दस्तावेज देखाउँछ
+- [ ] `azd template list` उपलब्ध टेम्प्लेटहरू देखाउँछ
+- [ ] तपाईं परीक्षण डाइरेक्टरी सिर्जना गरेर यो आदेश चलाउन सक्नुहुन्छ `azd init` सफलतापूर्वक
 
-**यदि सबै परीक्षणहरू पास भए, तपाईं तयार हुनुहुन्छ [Your First Project](first-project.md) मा अगाडि बढ़्न!**
+**सबै जाँच सफल भएमा, अब अघि बढ्न तयार हुनुहुन्छ [तपाईंको पहिलो परियोजना](first-project.md)!**
 
-## प्रमाणिकरण सेटअप
+## प्रमाणीकरण सेटअप
 
-### सिफारिस गरिएको शुरुआती सेटअप
+### सुरुआतीहरूका लागि सिफारिस गरिएको सेटअप
 
-AZD-प्रथम वर्कफ्लोको लागि, `azd auth login` सँग साइन इन गर्नुहोस्।
+AZD-केन्द्रित कार्यप्रवाहका लागि, यसबाट साइन इन गर्नुहोस् `azd auth login`.
 
 ```bash
-# azd up जस्ता AZD आदेशहरूको लागि आवश्यक
+# Required for AZD commands such as azd up
 azd auth login
 
-# AZD प्रमाणीकरण स्थिति पुष्टि गर्नुहोस्
+# Verify AZD authentication status
 azd auth login --check-status
 ```
 
-कोर्समा `az` आदेशहरू आफैं चलाउने योजना भए मात्र Azure CLI साइन-इन प्रयोग गर्नुहोस्।
+पाठ्यक्रमका क्रममा आफैँ `az` आदेशहरू चलाउने योजना भएमा मात्र Azure CLI साइन-इन प्रयोग गर्नुहोस्।
 
-### Azure CLI प्रमाणिकरण (वैकल्पिक)
+### Azure CLI प्रमाणीकरण (वैकल्पिक)
 ```bash
-# Azure CLI स्थापना गर्नुहोस् यदि पहिले नै स्थापना गरिएको छैन भने
-# विन्डोज: winget install Microsoft.AzureCLI
+# Install Azure CLI if not already installed
+# Windows: winget install Microsoft.AzureCLI
 # macOS: brew install azure-cli
-# Linux: तपाईंको वितरणको लागि Azure CLI स्थापना कागजातहरू हेर्नुहोस्
+# Linux: see the Azure CLI install docs for your distribution
 
-# Azure मा लगइन गर्नुहोस्
+# Login to Azure
 az login
 
-# प्रमाणिकरण पुष्टि गर्नुहोस्
+# Verify authentication
 az account show
 ```
 
 ### कुन साइन-इन प्रवाह प्रयोग गर्ने?
 
-- तपाईं AZD सुरुवाती मार्ग पछ्याउँदै हुनुहुन्छ र मुख्य रूपमा `azd` आदेशहरू चलाउने हो भने `azd auth login` प्रयोग गर्नुहोस्।
-- Azure CLI आदेशहरू (जस्तै `az account show`) वा स्रोतहरू प्रत्यक्ष निरीक्षण गर्न चाहनुहुन्छ भने पनि `az login` प्रयोग गर्नुहोस्।
-- यदि कुनै अभ्यासमा दुबै `azd` र `az` आदेशहरू छन् भने, सुरुमा दुवै साइन-इन आदेशहरु चलाउनुहोस्।
+- प्रयोग गर्नुहोस् `azd auth login` यदि तपाईं सुरुआती AZD मार्ग पछ्याउँदै हुनुहुन्छ र मुख्यतः `azd` आदेशहरू चलाउँदै हुनुहुन्छ भने।
+- त्यसैगरी `az login` पनि प्रयोग गर्नुहोस्, यदि तपाईं Azure CLI का आदेशहरू जस्तै `az account show` चलाउन वा स्रोतहरू प्रत्यक्ष निरीक्षण गर्न चाहनुहुन्छ भने।
+- यदि कुनै अभ्यासमा दुवै `azd` र `az` आदेश समावेश छन् भने, सुरुमा दुवै साइन-इन आदेश एकपटक चलाउनुहोस्।
 
-### डिभाइस कोड प्रमाणिकरण
-यदि तपाईं हेडलेस सिस्टममा हुनुहुन्छ वा ब्राउजर समस्या छ भने:
+### उपकरण कोड प्रमाणीकरण
+यदि तपाईं हेडलेस प्रणालीमा हुनुहुन्छ वा ब्राउजरमा समस्या आइरहेको छ भने:
 ```bash
 azd auth login --use-device-code
 ```
 
 ### सेवा प्रिन्सिपल (CI/CD)
-स्वचालित वातावरणहरूका लागि:
+स्वचालित वातावरणका लागि:
 ```bash
 azd auth login \
-  --client-id <client-id> \
-  --client-secret <client-secret> \
-  --tenant-id <tenant-id>
+  --client-id "<client-id>" \
+  --client-secret "<client-secret>" \
+  --tenant-id "<tenant-id>"
 ```
 
-### आफ्नो पूर्ण सेटअप मान्य गर्नुहोस्
+### आफ्नो पूर्ण सेटअप प्रमाणित गर्नुहोस्
 
-यदि तपाईं अध्याय १ सुरु गर्नुअघि छिटो तयारी जाँच गर्न चाहनुहुन्छ भने:
+अध्याय १ सुरु गर्नुअघि छिटो तयारी जाँच गर्न चाहनुहुन्छ भने:
 
-**विन्डोज:**
+**Windows:**
 ```powershell
 .\validate-setup.ps1
 ```
@@ -216,28 +217,27 @@ bash ./validate-setup.sh
 
 ## कन्फिगरेसन
 
-### ग्लोबल कन्फिगरेसन
+### विश्वव्यापी कन्फिगरेसन
 ```bash
-# पूर्वनिर्धारित सदस्यता सेट गर्नुहोस्
-azd config set defaults.subscription <subscription-id>
+# Set default subscription
+azd config set defaults.subscription "<subscription-id>"
 
-# पूर्वनिर्धारित स्थान सेट गर्नुहोस्
+# Set default location
 azd config set defaults.location eastus2
 
-# सबै कन्फिगरेसनहरू हेर्नुहोस्
+# View all configuration
 azd config show
 ```
 
-### वातावरण भेरिएबलहरू
-आफ्नो शेल प्रोफाइल (`.bashrc`, `.zshrc`, `.profile`) मा थप्नुहोस्:
+### वातावरण चरहरू
+आफ्नो शेल प्रोफाइलमा थप्नुहोस् (`.bashrc`, `.zshrc`, `.profile`):
 ```bash
-# Azure कन्फिगरेसन
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 
-# azd कन्फिगरेसन
-export AZD_ALPHA_ENABLE_APPSERVICE_REMOTE_DEBUGGING=true
-export AZD_DEBUG=true  # डिबग लगिङ सक्षम पार्नुहोस्
+# Enable diagnostics per command rather than relying on undocumented variables
+azd version --debug
 ```
 
 ## IDE एकीकरण
@@ -245,18 +245,18 @@ export AZD_DEBUG=true  # डिबग लगिङ सक्षम पार्�
 ### Visual Studio Code
 Azure Developer CLI एक्सटेन्सन स्थापना गर्नुहोस्:
 1. VS Code खोल्नुहोस्
-2. एक्सटेन्सनहरूमा जानुहोस् (Ctrl+Shift+X)
+2. Extensions मा जानुहोस् (Ctrl+Shift+X)
 3. "Azure Developer CLI" खोज्नुहोस्
 4. एक्सटेन्सन स्थापना गर्नुहोस्
 
-फिचरहरू:
+सुविधाहरू:
 - azure.yaml का लागि IntelliSense
-- इन्टिग्रेटेड टर्मिनल आदेशहरू
-- टेम्प्लेट ब्राउजिङ
+- एकीकृत टर्मिनल आदेशहरू
+- टेम्प्लेट ब्राउज गर्ने सुविधा
 - डिप्लोयमेन्ट अनुगमन
 
 ### GitHub Codespaces
-`.devcontainer/devcontainer.json` सिर्जना गर्नुहोस्:
+एउटा सिर्जना गर्नुहोस् `.devcontainer/devcontainer.json`:
 ```json
 {
   "name": "Azure Developer CLI",
@@ -271,22 +271,22 @@ Azure Developer CLI एक्सटेन्सन स्थापना गर�
 ### IntelliJ/JetBrains
 1. Azure प्लगइन स्थापना गर्नुहोस्
 2. Azure प्रमाणपत्रहरू कन्फिगर गर्नुहोस्
-3. azd आदेशहरूको लागि इन्टिग्रेटेड टर्मिनल प्रयोग गर्नुहोस्
+3. azd आदेशहरूका लागि एकीकृत टर्मिनल प्रयोग गर्नुहोस्
 
-## 🐛 स्थापना समस्याहरू समाधान
+## 🐛 स्थापना समस्या समाधान
 
 ### सामान्य समस्याहरू
 
-#### अनुमति अस्वीकृत (विन्डोज)
+#### अनुमति अस्वीकृत (Windows)
 ```powershell
-# पावरशेललाई प्रशासकको रूपमा चलाउनुहोस्
+# Run PowerShell as Administrator
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-#### PATH समस्याहरू
-म्यानुअल रूपमा azd लाई PATH मा थप्नुहोस्:
+#### PATH सम्बन्धी समस्या
+azd लाई आफ्नो PATH मा म्यानुअल रूपमा थप्नुहोस्:
 
-**विन्डोज:**
+**Windows:**
 ```cmd
 setx PATH "%PATH%;C:\Program Files\azd\"
 ```
@@ -297,51 +297,48 @@ echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-#### नेटवर्क/प्रोक्सी समस्याहरू
+#### नेटवर्क/प्रोक्सी सम्बन्धी समस्या
 ```bash
-# प्रोक्सी कन्फिगर गर्नुहोस्
-azd config set http.proxy http://proxy:8080
-azd config set https.proxy https://proxy:8080
-
-# SSL प्रमाणीकरण छोड्नुहोस् (उत्पादनका लागि सिफारिस गरिंदैन)
-azd config set http.insecure true
+# Configure standard proxy environment variables for the current Bash session
+export HTTP_PROXY="http://proxy:8080"
+export HTTPS_PROXY="http://proxy:8080"
+# Use your organization's trusted CA configuration; do not disable TLS validation.
 ```
 
-#### संस्करण द्वन्द्वहरू
+#### संस्करण द्वन्द्व
 ```bash
-# पुराना स्थापना हटाउनुहोस्
-# विन्डोज: winget uninstall microsoft.azd
-# म्याकओएस: brew uninstall azd
-# लिनक्स: पुनः स्थापना गर्नु अघि पुरानो azd बाइनरी वा सिम्लिंक हटाउनुहोस्
+# Remove old installations
+# Windows: winget uninstall microsoft.azd
+# macOS: brew uninstall azd
+# Linux: remove the previous azd binary or symlink before reinstalling
 
-# कन्फिगरेसन सफा गर्नुहोस्
+# Clean configuration
 rm -rf ~/.azd
 ```
 
-### थप सहायता कसरी पाउने
+### थप सहयोग प्राप्त गर्नुहोस्
 ```bash
-# डिबग लगिङ सक्षम गर्नुहोस्
-export AZD_DEBUG=true
-azd <command> --debug
+# Enable debug logging
+azd show --debug
 
-# वर्तमान कन्फिगरेसन हेर्नुहोस्
+# View current configuration
 azd config show
 
-# वर्तमान डिप्लोयमेन्ट स्थिति हेर्नुहोस्
+# View current deployment status
 azd show
 ```
 
-## azd अपडेट गर्नुहोस्
+## azd अद्यावधिक गर्दै
 
-### अपडेट जाँच
-azd नयाँ रिलीज उपलब्ध हुँदा चेतावनी दिन्छ, र तपाईं आफ्नो हालको बिल्ड यस्ता कमाण्डले पुष्टि गर्न सक्नुहुन्छ:
+### अद्यावधिक जाँच
+नयाँ रिलिज उपलब्ध हुँदा azd ले चेतावनी दिन्छ, र तपाईं आफ्नो हालको बिल्ड यसरी पुष्टि गर्न सक्नुहुन्छ:
 ```bash
 azd version
 ```
 
-### म्यानुअल अपडेटहरू
+### म्यानुअल अद्यावधिकहरू
 
-**विन्डोज (winget):**
+**Windows (winget):**
 ```cmd
 winget upgrade microsoft.azd
 ```
@@ -356,102 +353,104 @@ brew upgrade azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-## 💡 प्रायः सोधिने प्रश्नहरू
+## 💡 बारम्बार सोधिने प्रश्नहरू
 
 <details>
-<summary><strong>azd र az CLI बिच के फरक छ?</strong></summary>
+<summary><strong>azd र az CLI बीच के भिन्नता छ?</strong></summary>
 
-**Azure CLI (az)**: व्यक्तिगत Azure स्रोतहरू व्यवस्थापन गर्ने लो-लेवल उपकरण
+**Azure CLI (az)**: व्यक्तिगत Azure स्रोतहरू व्यवस्थापन गर्ने निम्न-स्तरीय उपकरण
 - `az webapp create`, `az storage account create`
-- एकचोटि एक स्रोत
-- पूर्वाधार व्यवस्थापन केन्द्रित
+- एकपटकमा एउटा स्रोत
+- पूर्वाधार व्यवस्थापनमा केन्द्रित
 
-**Azure Developer CLI (azd)**: सम्पूर्ण एप्लिकेशन डिप्लोयमेन्टका लागि उच्च-स्तर उपकरण
-- `azd up` ले सम्पूर्ण एप सबै स्रोतहरूको साथ डिप्लोय गर्छ
-- टेम्प्लेट-आधारित वर्कफ्लोहरू
-- विकासकर्ता उत्पादकत्व केन्द्रित
+**Azure Developer CLI (azd)**: सम्पूर्ण अनुप्रयोग डिप्लोयमेन्टका लागि उच्च-स्तरीय उपकरण
+- `azd up` सबै स्रोतसहित पूरै अनुप्रयोग डिप्लोय गर्छ
+- टेम्प्लेटमा आधारित कार्यप्रवाहहरू
+- विकासकर्ताको उत्पादकत्वमा केन्द्रित
 
-**तपाईंलाई दुबै चाहिन्छ**: azd ले प्रमाणिकरणका लागि az CLI प्रयोग गर्छ
+**यी स्वतन्त्र रूपमा काम गर्छन्**: azd ले पूर्वनिर्धारित रूपमा आफ्नै प्रमाणीकरण प्रयोग गर्छ। Azure CLI स्थापना गरेर साइन इन गर्नुहोस्, केवल `az` आदेशहरूका लागि, वा स्पष्ट रूपमा `azd config set auth.useAzCliAuth true`.
 </details>
 
 <details>
-<summary><strong>के म विद्यमान Azure स्रोतहरूसँग azd प्रयोग गर्न सक्छु?</strong></summary>
+<summary><strong>अवस्थित Azure स्रोतहरूसँग azd प्रयोग गर्न सक्छु?</strong></summary>
 
-हो! तपाईं सक्नुहुन्छ:
-1. विद्यमान स्रोतहरूलाई azd वातावरणहरूमा आयात गर्न
-2. आफ्नो Bicep टेम्प्लेटमा विद्यमान स्रोतहरू सन्दर्भ गर्न
-3. नयाँ डिप्लोयमेन्टका लागि azd प्रयोग गर्न विद्यमान पूर्वाधारसँगै
+सक्नुहुन्छ! तपाईंले:
+1. अवस्थित स्रोतहरू azd वातावरणमा आयात गर्न
+2. आफ्ना Bicep टेम्प्लेटमा अवस्थित स्रोतहरू सन्दर्भ गर्न
+3. अवस्थित पूर्वाधारसँगै नयाँ डिप्लोयमेन्टका लागि azd प्रयोग गर्न
 
-विस्तृत जानकारीका लागि [Configuration Guide](configuration.md) हेर्नुहोस्।
+विवरणका लागि हेर्नुहोस् [कन्फिगरेसन मार्गदर्शिका](../chapter-03-configuration/configuration.md) .
 </details>
 
 <details>
-<summary><strong>के azd Azure Government वा Azure China सँग काम गर्छ?</strong></summary>
+<summary><strong>Azure Government वा Azure China सँग azd काम गर्छ?</strong></summary>
 
-हो, क्लाउड कन्फिगर गर्नुहोस्:
+गर्छ, क्लाउड यसरी कन्फिगर गर्नुहोस्:
 ```bash
-# अज्योर सरकार
-az cloud set --name AzureUSGovernment
-az login
+# Azure Government (azd)
+azd config set cloud.name AzureUSGovernment
+azd auth login
 
-# अज्योर चीन
-az cloud set --name AzureChinaCloud
-az login
+# Azure China (alternative)
+azd config set cloud.name AzureChinaCloud
+azd auth login
 ```
+
+यदि तपाईं Azure CLI पनि प्रयोग गर्नुहुन्छ भने, `az cloud set --name ...` छुट्टै कन्फिगर गर्नुहोस्। टेम्प्लेट सेवाहरू र मोडेलको उपलब्धता क्लाउडअनुसार फरक हुन्छ।
 </details>
 
 <details>
-<summary><strong>के म CI/CD पाइपलाइनहरूमा azd प्रयोग गर्न सक्छु?</strong></summary>
+<summary><strong>CI/CD पाइपलाइनमा azd प्रयोग गर्न सक्छु?</strong></summary>
 
-पक्कै पनि! azd स्वचालित कार्यका लागि डिजाइन गरिएको:
+अवश्य! azd स्वचालनका लागि बनाइएको हो:
 - GitHub Actions एकीकरण
 - Azure DevOps समर्थन
-- सेवा प्रिन्सिपल प्रमाणिकरण
-- गैर-इंटरएक्टिभ मोड
+- सेवा प्रिन्सिपल प्रमाणीकरण
+- अन्तरक्रियारहित मोड
 
-CI/CD ढाँचाहरूका लागि [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) हेर्नुहोस्।
+हेर्नुहोस् [डिप्लोयमेन्ट मार्गदर्शिका](../chapter-04-infrastructure/deployment-guide.md) CI/CD का ढाँचाहरूका लागि।
 </details>
 
 <details>
-<summary><strong>azd को लागत कति छ?</strong></summary>
+<summary><strong>azd प्रयोग गर्दा कति खर्च लाग्छ?</strong></summary>
 
-azd आफैंमा **पूर्ण रूपमा निःशुल्क** र ओपन-सोर्स हो। तपाईंले मात्र तिर्नु हुन्छ:
-- तपाईंले डिप्लोय गर्ने Azure स्रोतहरू
-- Azure उपभोग लागतहरू (कम्प्युट, भण्डारण, आदि)
+azd आफैँ **पूर्ण रूपमा निःशुल्क** र खुला स्रोत हो। तपाईंले तिर्नुपर्ने भनेको:
+- डिप्लोय गर्ने Azure स्रोतहरू
+- Azure प्रयोग शुल्कहरू (कम्प्युट, भण्डारण आदि)
 
-`azd provision --preview` प्रयोग गरेर डिप्लोयमेन्ट अघि लागत अनुमान गर्नुहोस्।
+प्रस्तावित स्रोतहरू निरीक्षण गर्न `azd provision --preview` प्रयोग गर्नुहोस्, त्यसपछि तिनको लागत अनुमान गर्नुहोस् [Azure मूल्य निर्धारण क्याल्कुलेटर](https://azure.microsoft.com/pricing/calculator/)। पूर्वावलोकनले मूल्य गणना गर्दैन।
 </details>
 
-## अर्को चरणहरू
+## अर्का कदमहरू
 
-1. **प्रमाणिकरण पूरा गर्नुहोस्**: सुनिश्चित गर्नुहोस् तपाईंले Azure सब्स्क्रिप्सन पहुँच गर्न सक्नुहुन्छ
-2. **पहिलो डिप्लोयमेन्ट प्रयास गर्नुहोस्**: [First Project Guide](first-project.md) पछ्याउनुहोस्
-3. **टेम्प्लेट अन्वेषण गर्नुहोस्**: `azd template list` मार्फत उपलब्ध टेम्प्लेटहरू ब्राउज गर्नुहोस्
-4. **IDE कन्फिगर गर्नुहोस्**: आफ्नो विकास वातावरण सेटअप गर्नुहोस्
+1. **प्रमाणीकरण पूरा गर्नुहोस्**: आफ्नो Azure सदस्यतामा पहुँच गर्न सक्ने सुनिश्चित गर्नुहोस्
+2. **आफ्नो पहिलो डिप्लोयमेन्ट प्रयास गर्नुहोस्**: पछ्याउनुहोस् [पहिलो परियोजना मार्गदर्शिका](first-project.md)
+3. **टेम्प्लेटहरू अन्वेषण गर्नुहोस्**: यसबाट उपलब्ध टेम्प्लेटहरू ब्राउज गर्नुहोस् `azd template list`
+4. **आफ्नो IDE कन्फिगर गर्नुहोस्**: आफ्नो विकास वातावरण सेटअप गर्नुहोस्
 
-## समर्थन
+## सहयोग
 
-यदि तपाईं समस्यामा हुनुहुन्छ:
-- [अधिकृत कागजात](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+समस्या आएमा:
+- [आधिकारिक दस्तावेज](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [समस्या रिपोर्ट गर्नुहोस्](https://github.com/Azure/azure-dev/issues)
-- [समुदाय छलफलहरू](https://github.com/Azure/azure-dev/discussions)
-- [Azure समर्थन](https://azure.microsoft.com/support/)
-- [**Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) - `npx skills add microsoft/github-copilot-for-azure` प्रयोग गरी तपाईंको सम्पादकमा सीधा Azure कमाण्ड मार्गदर्शन प्राप्त गर्नुहोस्
+- [समुदायका छलफलहरू](https://github.com/Azure/azure-dev/discussions)
+- [Azure सहयोग](https://azure.microsoft.com/support/)
+- [**Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) - आफ्नो सम्पादकमा सिधै Azure आदेशसम्बन्धी मार्गदर्शन पाउनुहोस् `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
 **अध्याय नेभिगेसन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
-- **📖 हालको अध्याय**: अध्याय १ - आधार र छिटो सुरु
-- **⬅️ अघिल्लो**: [AZD Basics](azd-basics.md) 
-- **➡️ अर्को**: [Your First Project](first-project.md)
-- **🚀 अर्को अध्याय**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 पाठ्यक्रमको मुख्य पृष्ठ**: [सुरुआतीहरूका लागि AZD](../../README.md)
+- **📖 हालको अध्याय**: अध्याय १ - आधारभूत कुरा र द्रुत सुरुवात
+- **⬅️ अघिल्लो**: [AZD का आधारभूत कुरा](azd-basics.md) 
+- **➡️ अर्को**: [तपाईंको पहिलो परियोजना](first-project.md)
+- **🚀 अर्को अध्याय**: [अध्याय २: AI-प्रथम विकास](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-**✅ स्थापना पूरा भयो!** अब [Your First Project](first-project.md) मा azd सँग विकास सुरु गर्न जारी राख्नुहोस्।
+**✅ स्थापना पूरा भयो!** अगाडि बढ्नुहोस् [तपाईंको पहिलो परियोजना](first-project.md) azd प्रयोग गरेर निर्माण सुरु गर्नका लागि।
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**अस्वीकरण**:  
-यो दस्तावेज AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरी अनुवाद गरिएको हो। हामी शुद्धताको लागि प्रयासरत छौं भने पनि, कृपया जानकार रहनुहोस् कि स्वचालित अनुवादमा त्रुटिहरु वा गलतिहरु हुन सक्दछन्। मूल भाषामा रहेको दस्तावेजलाई आधिकारिक स्रोत रूपमा विचार गर्नुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा व्याख्याका लागि हामी जिम्मेवार छैनौं।
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
