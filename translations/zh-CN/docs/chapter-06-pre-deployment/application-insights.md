@@ -1,32 +1,32 @@
-# Application Insights 与 AZD 集成
+# 将 Application Insights 集成到 AZD
 
-⏱️ <strong>预计时间</strong>：40-50 分钟 | 💰 <strong>成本影响</strong>：约 $5-15/月 | ⭐ <strong>复杂度</strong>：中等
+⏱️ <strong>预计时间</strong>: 40-50 分钟 | 💰 <strong>费用影响</strong>: ~$5-15/月 | ⭐ <strong>复杂度</strong>: 中级
 
-**📚 学习路径：**
-- ← 上一课: [预部署检查](preflight-checks.md) - 部署前验证
-- 🎯 <strong>您现在的位置</strong>：Application Insights 集成（监控、遥测、调试）
-- → 下一课: [部署指南](../chapter-04-infrastructure/deployment-guide.md) - 部署到 Azure
-- 🏠 [课程首页](../../README.md)
+**📚 学习路径:**
+- ← 上一篇： [部署前检查](preflight-checks.md) - 部署前验证
+- 🎯 <strong>你当前所在位置</strong>: Application Insights 集成 (监控、遥测、调试)
+- → 下一篇： [部署指南](../chapter-04-infrastructure/deployment-guide.md) - 部署到 Azure
+- 🏠 [课程主页](../../README.md)
 
 ---
 
-## 你将学到
+## 你将学到什么
 
-通过完成本课，你将：
-- 将 **Application Insights** 自动集成到 AZD 项目中
-- 为微服务配置 <strong>分布式追踪</strong>
-- 实现 <strong>自定义遥测</strong>（指标、事件、依赖）
-- 设置 **实时指标 (Live Metrics)** 以进行实时监控
-- 从 AZD 部署创建 <strong>告警和仪表板</strong>
-- 使用 <strong>遥测查询</strong> 调试生产问题
+完成本课后，你将能够：
+- 在 AZD 基础设施中声明 **Application Insights** 并配置 SDK 检测
+- 为微服务配置 <strong>分布式跟踪</strong> 功能
+- 实现 <strong>自定义遥测</strong> (指标、事件、依赖项)
+- 设置 <strong>实时指标</strong> 以进行实时监控
+- 创建 <strong>警报和仪表板</strong> 并从 AZD 部署中获取数据
+- 使用遥测查询调试 <strong>生产问题</strong>
 - 优化 <strong>成本和采样</strong> 策略
-- 监控 **AI/LLM 应用**（令牌、延迟、成本）
+- 监控 **AI/LLM 应用** (令牌、延迟、成本)
 
-## 为什么在 AZD 中使用 Application Insights 很重要
+## 为什么要将 Application Insights 与 AZD 集成
 
 ### 挑战：生产环境可观测性
 
-**没有 Application Insights：**
+**没有 Application Insights 时:**
 ```
 ❌ No visibility into production behavior
 ❌ Manual log aggregation across services
@@ -36,7 +36,7 @@
 ❌ Unknown failure rates and bottlenecks
 ```
 
-**使用 Application Insights + AZD：**
+**使用 Application Insights + AZD 时:**
 ```
 ✅ Automatic telemetry collection
 ✅ Centralized logs from all services
@@ -44,37 +44,37 @@
 ✅ End-to-end request tracing
 ✅ Performance metrics and insights
 ✅ Real-time dashboards
-✅ AZD provisions everything automatically
+✅ AZD provisions the monitoring declared in your templates
 ```
 
-<strong>类比</strong>：Application Insights 就像为你的应用配备了“黑匣子”飞行记录仪 + 驾驶舱仪表板。你可以实时看到发生的一切，并能回放任何事件。
+<strong>类比</strong>: Application Insights 就像应用程序的“黑匣子”飞行记录仪和驾驶舱仪表板。你可以实时查看正在发生的一切，并重现任何事故。
 
 ---
 
-## 架构概览
+## 架构概述
 
 ### AZD 架构中的 Application Insights
 
 ```mermaid
 graph TB
-    User[用户/客户端]
-    App1[容器应用 1<br/>API 网关]
-    App2[容器应用 2<br/>产品服务]
-    App3[容器应用 3<br/>订单服务]
+    User[User/Client]
+    App1[Container App 1<br/>API Gateway]
+    App2[Container App 2<br/>Product Service]
+    App3[Container App 3<br/>Order Service]
     
-    AppInsights[应用程序洞察<br/>遥测中心]
-    LogAnalytics[(日志分析<br/>工作区)]
+    AppInsights[Application Insights<br/>Telemetry Hub]
+    LogAnalytics[(Log Analytics<br/>Workspace)]
     
-    Portal[Azure 门户<br/>仪表板和警报]
-    Query[Kusto 查询<br/>自定义分析]
+    Portal[Azure Portal<br/>Dashboards & Alerts]
+    Query[Kusto Queries<br/>Custom Analysis]
     
     User --> App1
     App1 --> App2
     App2 --> App3
     
-    App1 -.->|自动化检测| AppInsights
-    App2 -.->|自动化检测| AppInsights
-    App3 -.->|自动化检测| AppInsights
+    App1 -.->|Auto-instrumentation| AppInsights
+    App2 -.->|Auto-instrumentation| AppInsights
+    App3 -.->|Auto-instrumentation| AppInsights
     
     AppInsights --> LogAnalytics
     LogAnalytics --> Portal
@@ -83,32 +83,35 @@ graph TB
     style AppInsights fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style LogAnalytics fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
+
 ### 自动监控的内容
 
-| 遥测类型 | 捕获内容 | 使用场景 |
+支持的自动检测会捕获请求和/已检测库的依赖项。自定义事件和指标需要应用程序代码；可用性测试必须单独配置。仅仅因为资源存在，并不意味着它会收集下面列出的所有数据。
+
+| 遥测类型 | 捕获的内容 | 使用场景 |
 |----------------|------------------|----------|
-| <strong>请求</strong> | HTTP 请求、状态码、持续时间 | API 性能监控 |
-| <strong>依赖</strong> | 外部调用（数据库、API、存储） | 识别瓶颈 |
-| <strong>异常</strong> | 未处理的错误及堆栈跟踪 | 调试故障 |
-| <strong>自定义事件</strong> | 业务事件（注册、购买） | 分析与漏斗 |
+| <strong>请求</strong> | HTTP 请求、状态代码、持续时间 | API 性能监控 |
+| <strong>依赖项</strong> | 外部调用 (数据库、API、存储) | 识别瓶颈 |
+| <strong>异常</strong> | 包含堆栈跟踪的未处理错误 | 调试故障 |
+| <strong>自定义事件</strong> | 业务事件 (注册、购买) | 分析和转化漏斗 |
 | <strong>指标</strong> | 性能计数器、自定义指标 | 容量规划 |
-| <strong>跟踪</strong> | 带严重级别的日志消息 | 调试和审计 |
+| <strong>跟踪</strong> | 包含严重性级别的日志消息 | 调试和审计 |
 | <strong>可用性</strong> | 正常运行时间和响应时间测试 | SLA 监控 |
 
 ---
 
-## 前置条件
+## 先决条件
 
-### 所需工具
+### 必需工具
 
 ```bash
-# 验证 Azure Developer CLI
+# Verify Azure Developer CLI
 azd version
-# ✅ 预期：azd 版本 1.0.0 或更高
+# Command reference baseline: azd 1.37.2
 
-# 验证 Azure CLI
+# Verify Azure CLI
 az --version
-# ✅ 预期：azure-cli 2.50.0 或更高
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
 ### Azure 要求
@@ -120,10 +123,10 @@ az --version
   - Container Apps
   - 资源组
 
-### 知识前提
+### 知识先决条件
 
 你应已完成：
-- [AZD 基础](../chapter-01-foundation/azd-basics.md) - AZD 核心概念
+- [AZD 基础知识](../chapter-01-foundation/azd-basics.md) - AZD 核心概念
 - [配置](../chapter-03-configuration/configuration.md) - 环境设置
 - [第一个项目](../chapter-01-foundation/first-project.md) - 基本部署
 
@@ -131,9 +134,11 @@ az --version
 
 ## 课程 1：使用 AZD 自动配置 Application Insights
 
-### AZD 如何配置 Application Insights
+### AZD 如何预配 Application Insights
 
-当你部署时，AZD 会自动创建并配置 Application Insights。让我们看看它是如何工作的。
+只有在项目的基础设施中声明了 Application Insights 时，AZD 才会进行预配 <strong>单独使用这一项</strong>. `azure.yaml` 并不会创建监控资源，也不会检测应用程序代码。
+
+> **示例范围:** 本课包含集成片段，而不是本代码库中的完整 `monitored-app` 项目。部署前，请提供主模板和参数映射、Container Apps 环境、注册表/映像和标识配置、Dockerfile 以及服务标记。后续课程会展示其他/扩展片段；这些片段不能原样全部粘贴到一起。请从可运行的 [微服务示例](../../../../examples/microservices) 开始（如果你需要可运行的基线）。
 
 ### 项目结构
 
@@ -154,9 +159,9 @@ monitored-app/
 
 ---
 
-### 步骤 1：配置 AZD（azure.yaml）
+### 步骤 1：配置 AZD (azure.yaml)
 
-**文件：`azure.yaml`**
+**文件： `azure.yaml`**
 
 ```yaml
 name: monitored-app
@@ -169,16 +174,16 @@ services:
     language: python
     host: containerapp
 
-# AZD automatically provisions monitoring!
+# Monitoring must be declared in infra/ and enabled in application code.
 ```
 
-**就是这样！** AZD 将默认创建 Application Insights。对于基本监控无需额外配置。
+此处声明了可部署的服务。以下 Bicep 和 SDK 配置提供监控功能；azd 不会隐式添加这些配置。
 
 ---
 
-### 步骤 2：监控基础设施（Bicep）
+### 步骤 2：监控基础设施 (Bicep)
 
-**文件：`infra/core/monitoring.bicep`**
+**文件： `infra/core/monitoring.bicep`**
 
 ```bicep
 param logAnalyticsName string
@@ -223,19 +228,21 @@ output logAnalyticsWorkspaceName string = logAnalytics.name
 output applicationInsightsConnectionString string = applicationInsights.properties.ConnectionString
 output applicationInsightsInstrumentationKey string = applicationInsights.properties.InstrumentationKey
 output applicationInsightsName string = applicationInsights.name
+output applicationInsightsId string = applicationInsights.id
 ```
 
 ---
 
-### 步骤 3：将容器应用连接到 Application Insights
+### 步骤 3：将 Container App 连接到 Application Insights
 
-**文件：`infra/app/api.bicep`**
+**文件： `infra/app/api.bicep`**
 
 ```bicep
 param name string
 param location string
 param tags object = {}
-param containerAppsEnvironmentName string
+param containerAppsEnvironmentId string
+param containerImage string
 param applicationInsightsConnectionString string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -243,6 +250,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   location: location
   tags: tags
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -259,7 +267,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Supply an accessible image and registry authentication
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -285,35 +293,29 @@ output uri string = 'https://${containerApp.properties.configuration.ingress.fqd
 
 ---
 
-### 步骤 4：带遥测的应用代码
+### 步骤 4：使用遥测的应用程序代码
 
-**文件：`src/app.py`**
+**文件： `src/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.ext.flask.flask_middleware import FlaskMiddleware
-from opencensus.trace.samplers import ProbabilitySampler
+from azure.monitor.opentelemetry import configure_azure_monitor
 import logging
 import os
 
 app = Flask(__name__)
 
-# 获取 Application Insights 连接字符串
+# Get Application Insights connection string
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
 if connection_string:
-    # 配置分布式追踪
-    middleware = FlaskMiddleware(
-        app,
-        exporter=AzureExporter(connection_string=connection_string),
-        sampler=ProbabilitySampler(rate=1.0)  # 开发环境 100% 采样
+    # Azure Monitor OpenTelemetry instruments supported libraries, including Flask.
+    configure_azure_monitor(
+        connection_string=connection_string,
+        logger_name=__name__,
+        enable_live_metrics=True
     )
-    
-    # 配置日志记录
     logger = logging.getLogger(__name__)
-    logger.addHandler(AzureLogHandler(connection_string=connection_string))
     logger.setLevel(logging.INFO)
     
     print("✅ Application Insights enabled")
@@ -325,13 +327,13 @@ else:
 @app.route('/health')
 def health():
     logger.info('Health check endpoint called')
-    return jsonify({'status': 'healthy', 'monitoring': 'enabled'})
+    return jsonify({'status': 'healthy', 'monitoring': 'enabled' if connection_string else 'disabled'})
 
 @app.route('/api/products')
 def get_products():
     logger.info('Fetching products')
     
-    # 模拟数据库调用 (会被自动跟踪为依赖)
+    # In-memory fixture: this is not a database dependency call.
     products = [
         {'id': 1, 'name': 'Laptop', 'price': 999.99},
         {'id': 2, 'name': 'Mouse', 'price': 29.99},
@@ -356,7 +358,7 @@ def slow_endpoint():
     """Test performance tracking"""
     import time
     logger.info('Slow endpoint called')
-    time.sleep(3)  # 模拟耗时操作
+    time.sleep(3)  # Simulate slow operation
     logger.warning('Endpoint took 3 seconds to respond')
     return jsonify({'message': 'Slow operation completed'})
 
@@ -364,37 +366,37 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
 ```
 
-**文件：`src/requirements.txt`**
+**文件： `src/requirements.txt`**
 
 ```txt
-Flask==3.0.0
-opencensus-ext-azure==1.1.13
-opencensus-ext-flask==0.8.1
-gunicorn==21.2.0
+Flask
+azure-monitor-opentelemetry
+gunicorn
+requests
+openai
 ```
+
+在项目中解析这些依赖项，将它们一并测试，并锁定最终版本。新项目应使用 Azure Monitor OpenTelemetry，而不是已弃用的 OpenCensus Python 导出器。
 
 ---
 
 ### 步骤 5：部署并验证
 
 ```bash
-# 初始化 AZD
-azd init
-
-# 部署 (会自动配置 Application Insights)
+# Deploy only after completing and wiring the infrastructure fragments above
 azd up
 
-# 获取应用 URL
-APP_URL=$(azd env get-values | grep API_URL | cut -d '=' -f2 | tr -d '"')
+# Get app URL
+APP_URL=$(azd env get-value API_URL) # Requires this output in main.bicep
 
-# 生成遥测
+# Generate telemetry
 curl $APP_URL/health
 curl $APP_URL/api/products
 curl $APP_URL/api/error-test
 curl $APP_URL/api/slow
 ```
 
-**✅ 预计输出：**
+**✅ 预期输出:**
 ```json
 {
   "status": "healthy",
@@ -404,13 +406,13 @@ curl $APP_URL/api/slow
 
 ---
 
-### 步骤 6：在 Azure 门户查看遥测
+### 步骤 6：在 Azure 门户中查看遥测数据
 
 ```bash
-# 获取 Application Insights 的详细信息
+# Get Application Insights details
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# 在 Azure 门户中打开
+# Open in Azure Portal
 az monitor app-insights component show \
   --app $(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"') \
   --resource-group $(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"') \
@@ -419,32 +421,27 @@ az monitor app-insights component show \
 
 **导航到 Azure 门户 → Application Insights → 事务搜索**
 
-你应该会看到：
-- ✅ 带状态码的 HTTP 请求
-- ✅ 请求持续时间（`/api/slow` 超过 3 秒）
-- ✅ 来自 `/api/error-test` 的异常详情
+你应该能看到：
+- ✅ 带状态代码的 HTTP 请求
+- ✅ 请求持续时间 (对于 `/api/slow`)
+- ✅ 来自以下项的异常详细信息： `/api/error-test`
 - ✅ 自定义日志消息
 
 ---
 
-## 课程 2：自定义遥测与事件
+## 课程 2：自定义遥测和事件
 
 ### 跟踪业务事件
 
 让我们为关键业务事件添加自定义遥测。
 
-**文件：`src/telemetry.py`**
+**文件： `src/telemetry.py`**
 
 ```python
-from opencensus.ext.azure import metrics_exporter
-from opencensus.stats import aggregation as aggregation_module
-from opencensus.stats import measure as measure_module
-from opencensus.stats import stats as stats_module
-from opencensus.stats import view as view_module
-from opencensus.tags import tag_map as tag_map_module
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import tracer as tracer_module
+from contextlib import contextmanager
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import metrics, trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
@@ -454,31 +451,19 @@ class TelemetryClient:
     def __init__(self, connection_string=None):
         self.connection_string = connection_string or os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
         
-        if not self.connection_string:
-            print("⚠️ Application Insights connection string not found")
-            return
-        
-        # 设置日志记录器
+        # Configure once per process. If app.py already calls this, keep only
+        # one configure_azure_monitor call and use logger_name='telemetry'.
+        if self.connection_string:
+            configure_azure_monitor(
+                connection_string=self.connection_string,
+                logger_name=__name__,
+                enable_live_metrics=True
+            )
         self.logger = logging.getLogger(__name__)
-        self.logger.addHandler(AzureLogHandler(connection_string=self.connection_string))
         self.logger.setLevel(logging.INFO)
-        
-        # 设置指标导出器
-        self.stats = stats_module.stats
-        self.view_manager = self.stats.view_manager
-        self.stats_recorder = self.stats.stats_recorder
-        
-        exporter = metrics_exporter.new_metrics_exporter(
-            connection_string=self.connection_string
-        )
-        self.view_manager.register_exporter(exporter)
-        
-        # 设置追踪器
-        self.tracer = tracer_module.Tracer(
-            exporter=AzureExporter(connection_string=self.connection_string)
-        )
-        
-        print("✅ Custom telemetry client initialized")
+        self.tracer = trace.get_tracer(__name__)
+        self.meter = metrics.get_meter(__name__)
+        self.instruments = {}
     
     def track_event(self, event_name: str, properties: dict = None):
         """Track custom business event"""
@@ -486,59 +471,56 @@ class TelemetryClient:
         self.logger.info(
             f"CustomEvent: {event_name}",
             extra={
-                'custom_dimensions': {
+                # OTel log attributes become customDimensions in App Insights.
                     'event_name': event_name,
                     **properties
-                }
             }
         )
     
     def track_metric(self, metric_name: str, value: float, properties: dict = None):
         """Track custom metric"""
         properties = properties or {}
-        self.logger.info(
-            f"CustomMetric: {metric_name} = {value}",
-            extra={
-                'custom_dimensions': {
-                    'metric_name': metric_name,
-                    'value': value,
-                    **properties
-                }
-            }
-        )
+        if metric_name not in self.instruments:
+            self.instruments[metric_name] = self.meter.create_histogram(metric_name)
+        self.instruments[metric_name].record(value, attributes=properties)
     
-    def track_dependency(self, name: str, dependency_type: str, duration: float, success: bool):
-        """Track external dependency call"""
-        with self.tracer.span(name=name) as span:
-            span.add_attribute('dependency.type', dependency_type)
-            span.add_attribute('duration', duration)
-            span.add_attribute('success', success)
+    @contextmanager
+    def track_dependency(self, name: str):
+        """Time the real operation inside a client span; exceptions mark failure."""
+        with self.tracer.start_as_current_span(name, kind=SpanKind.CLIENT) as span:
+            yield span
 
-# 全局遥测客户端
+# Global telemetry client
 telemetry = TelemetryClient()
 ```
 
-### 使用自定义事件更新应用
+### 使用自定义事件更新应用程序
 
-**文件：`src/app.py`（增强版）**
+**文件： `src/app.py` (增强版)**
+
+将这些路由添加到现有 Flask 应用程序中；保留之前的健康检查/测试路由。下面的简化代码块展示了一个独立的应用程序，以便说明。遥测初始化现在位于 `telemetry.py`中——请勿重复初始化导出器。
 
 ```python
 from flask import Flask, request, jsonify
 from telemetry import telemetry
 import time
 import random
+import os
 
 app = Flask(__name__)
 
 @app.route('/api/purchase', methods=['POST'])
 def purchase():
     """Track purchase event with custom telemetry"""
-    data = request.json
+    data = request.get_json(silent=True) or {}
     product_id = data.get('product_id')
     quantity = data.get('quantity', 1)
     price = data.get('price', 0)
+    if not isinstance(quantity, int) or quantity < 1 or \
+       not isinstance(price, (int, float)) or price < 0:
+        return jsonify({'error': 'quantity and price must be non-negative numbers; quantity >= 1'}), 400
     
-    # 跟踪业务事件
+    # Track business event
     telemetry.track_event('Purchase', {
         'product_id': product_id,
         'quantity': quantity,
@@ -546,7 +528,7 @@ def purchase():
         'user_id': request.headers.get('X-User-Id', 'anonymous')
     })
     
-    # 跟踪收入指标
+    # Track revenue metric
     telemetry.track_metric('Revenue', price * quantity, {
         'product_id': product_id,
         'currency': 'USD'
@@ -565,19 +547,19 @@ def search():
     
     start_time = time.time()
     
-    # 模拟搜索（在真实场景中会是数据库查询）
+    # Simulate search (would be real database query)
     results = [{'id': 1, 'name': f'Result for {query}'}]
     
-    duration = (time.time() - start_time) * 1000  # 转换为毫秒
+    duration = (time.time() - start_time) * 1000  # Convert to ms
     
-    # 跟踪搜索事件
+    # Track search event
     telemetry.track_event('Search', {
         'query': query,
         'results_count': len(results),
         'duration_ms': duration
     })
     
-    # 跟踪搜索性能指标
+    # Track search performance metric
     telemetry.track_metric('SearchDuration', duration, {
         'query_length': len(query)
     })
@@ -589,26 +571,14 @@ def external_call():
     """Track external API dependency"""
     import requests
     
-    start_time = time.time()
-    success = True
-    
     try:
-        # 模拟外部 API 调用
-        response = requests.get('https://api.example.com/data', timeout=5)
-        result = response.json()
+        # Set an actual test endpoint; api.example.com is not a working API.
+        with telemetry.track_dependency('ExternalAPI'):
+            response = requests.get(os.environ['EXTERNAL_API_URL'], timeout=5)
+            response.raise_for_status()
+            result = response.json()
     except Exception as e:
-        success = False
-        result = {'error': str(e)}
-    
-    duration = (time.time() - start_time) * 1000
-    
-    # 跟踪依赖项
-    telemetry.track_dependency(
-        name='ExternalAPI',
-        dependency_type='HTTP',
-        duration=duration,
-        success=success
-    )
+        return jsonify({'error': 'External dependency failed'}), 502
     
     return jsonify(result)
 
@@ -619,20 +589,20 @@ if __name__ == '__main__':
 ### 测试自定义遥测
 
 ```bash
-# 跟踪购买事件
+# Track purchase event
 curl -X POST $APP_URL/api/purchase \
   -H "Content-Type: application/json" \
   -H "X-User-Id: user123" \
   -d '{"product_id": 1, "quantity": 2, "price": 29.99}'
 
-# 跟踪搜索事件
+# Track search event
 curl "$APP_URL/api/search?q=laptop"
 
-# 跟踪外部依赖
+# Track external dependency
 curl $APP_URL/api/external-call
 ```
 
-**在 Azure 门户查看：**
+**在 Azure 门户中查看:**
 
 导航到 Application Insights → 日志，然后运行：
 
@@ -647,10 +617,10 @@ traces
     user_id = tostring(customDimensions.user_id)
 | order by timestamp desc
 
-// View revenue metrics
+// Revenue recorded in Purchase events (not a billing ledger)
 traces
-| where customDimensions.metric_name == "Revenue"
-| summarize TotalRevenue = sum(todouble(customDimensions.value)) by bin(timestamp, 1h)
+| where customDimensions.event_name == "Purchase"
+| summarize TotalRevenue = sum(todouble(customDimensions.total_amount)) by bin(timestamp, 1h)
 | render timechart
 
 // View search performance
@@ -665,13 +635,13 @@ traces
 
 ---
 
-## 课程 3：微服务的分布式追踪
+## 课程 3：微服务的分布式跟踪
 
-### 启用跨服务追踪
+### 启用跨服务跟踪
 
-对于微服务，Application Insights 会自动将跨服务请求关联起来。
+使用兼容的检测功能和 W3C 跟踪上下文传播时，Application Insights 会关联跨服务的请求。仅共享连接字符串并不能建立父子跨度。以下架构片段引用了你需要实现的模块。
 
-**文件：`infra/main.bicep`**
+**文件： `infra/main.bicep`**
 
 ```bicep
 targetScope = 'subscription'
@@ -744,35 +714,36 @@ output GATEWAY_URL string = apiGateway.outputs.uri
 ```mermaid
 sequenceDiagram
     participant User
-    participant Gateway as API 网关<br/>(跟踪 ID: abc123)
-    participant Product as 产品服务<br/>(父 ID: abc123)
-    participant Order as 订单服务<br/>(父 ID: abc123)
-    participant AppInsights as 应用洞察
+    participant Gateway as API Gateway<br/>(Trace ID: abc123)
+    participant Product as Product Service<br/>(Parent ID: abc123)
+    participant Order as Order Service<br/>(Parent ID: abc123)
+    participant AppInsights as Application Insights
     
     User->>Gateway: POST /api/checkout
-    Note over Gateway: 开始跟踪: abc123
-    Gateway->>AppInsights: 记录请求 (跟踪 ID: abc123)
+    Note over Gateway: Start Trace: abc123
+    Gateway->>AppInsights: Log request (Trace ID: abc123)
     
     Gateway->>Product: GET /products/123
-    Note over Product: 父 ID: abc123
-    Product->>AppInsights: 记录依赖调用
-    Product-->>Gateway: 产品详情
+    Note over Product: Parent ID: abc123
+    Product->>AppInsights: Log dependency call
+    Product-->>Gateway: Product details
     
     Gateway->>Order: POST /orders
-    Note over Order: 父 ID: abc123
-    Order->>AppInsights: 记录依赖调用
-    Order-->>Gateway: 订单已创建
+    Note over Order: Parent ID: abc123
+    Order->>AppInsights: Log dependency call
+    Order-->>Gateway: Order created
     
-    Gateway-->>User: 结账完成
-    Gateway->>AppInsights: 记录响应 (耗时: 450ms)
+    Gateway-->>User: Checkout complete
+    Gateway->>AppInsights: Log response (Duration: 450ms)
     
-    Note over AppInsights: 按跟踪 ID 进行关联
+    Note over AppInsights: Correlation by Trace ID
 ```
-**查询端到端追踪：**
+
+**查询端到端跟踪:**
 
 ```kusto
 // Find complete request flow
-let traceId = "abc123...";  // Get from response header
+let traceId = "abc123...";  // Copy operation_Id from a request in Application Insights
 dependencies
 | union requests
 | where operation_Id == traceId
@@ -788,65 +759,65 @@ dependencies
 
 ---
 
-## 课程 4：实时指标与实时监控
+## 课程 4：实时指标和实时监控
 
-### 启用 Live Metrics 流
+### 启用实时指标流
 
-Live Metrics 提供低于 1 秒延迟的实时遥测。
+在 SDK 支持并启用的情况下，实时指标可提供近乎实时的遥测数据。它并非延迟 SLA。上面的 Python OpenTelemetry 设置通过以下配置启用该功能： `enable_live_metrics=True`.
 
-**访问 Live Metrics：**
+**访问实时指标:**
 
 ```bash
-# 获取 Application Insights 资源
+# Get Application Insights resource
 APPI_NAME=$(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"')
 
-# 获取资源组
+# Get resource group
 RG_NAME=$(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"')
 
 echo "Navigate to: Azure Portal → Resource Groups → $RG_NAME → $APPI_NAME → Live Metrics"
 ```
 
-**实时看到的内容：**
-- ✅ 传入请求速率（请求/秒）
-- ✅ 发出的依赖调用
-- ✅ 异常计数
+**实时查看的内容:**
+- ✅ 传入请求速率 (请求数/秒)
+- ✅ 传出的依赖项调用
+- ✅ 异常数
 - ✅ CPU 和内存使用情况
-- ✅ 活跃服务器数量
-- ✅ 采样遥测
+- ✅ 活动服务器数
+- ✅ 示例遥测
 
-### 生成负载以进行测试
+### 生成测试负载
 
 ```bash
-# 生成负载以查看实时指标
+# Generate load to see live metrics
 for i in {1..100}; do
-  curl $APP_URL/api/products &
-  curl $APP_URL/api/search?q=test$i &
+  curl --silent --max-time 10 "$APP_URL/api/products"
+  curl --silent --max-time 10 "$APP_URL/api/search?q=test$i"
 done
 
-# 在 Azure 门户中查看实时指标
-# 您应该会看到请求速率激增
+# Watch live metrics in Azure Portal
+# You should see request rate spike
 ```
 
 ---
 
 ## 实践练习
 
-### 练习 1：设置告警 ⭐⭐（中等）
+### 练习 1：设置警报 ⭐⭐ (中级)
 
-<strong>目标</strong>：为高错误率和慢响应创建告警。
+<strong>目标</strong>: 为高错误率和缓慢响应创建警报。
 
-**步骤：**
+**步骤:**
 
-1. **为错误率创建告警：**
+1. **为错误率创建警报:**
 
 ```bash
-# 获取 Application Insights 资源 ID
+# Get Application Insights resource ID
 APPI_ID=$(az monitor app-insights component show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
   --query "id" -o tsv)
 
-# 为失败的请求创建指标警报
+# Create metric alert for failed requests
 az monitor metrics alert create \
   --name "High-Error-Rate" \
   --resource-group $RG_NAME \
@@ -854,10 +825,10 @@ az monitor metrics alert create \
   --condition "count requests/failed > 10" \
   --window-size 5m \
   --evaluation-frequency 1m \
-  --description "Alert when error rate exceeds 10 per 5 minutes"
+  --description "Alert when failed request count exceeds 10 per 5 minutes"
 ```
 
-2. **为慢响应创建告警：**
+2. **为缓慢响应创建警报:**
 
 ```bash
 az monitor metrics alert create \
@@ -870,9 +841,9 @@ az monitor metrics alert create \
   --description "Alert when average response time exceeds 3 seconds"
 ```
 
-3. **通过 Bicep 创建告警（AZD 推荐）：**
+3. **通过 Bicep 创建警报 (AZD 推荐方式):**
 
-**文件：`infra/core/alerts.bicep`**
+**文件： `infra/core/alerts.bicep`**
 
 ```bicep
 param applicationInsightsId string
@@ -944,57 +915,57 @@ output errorAlertId string = errorRateAlert.id
 output slowResponseAlertId string = slowResponseAlert.id
 ```
 
-4. **测试告警：**
+4. **测试警报:**
 
 ```bash
-# 生成错误
+# Generate errors
 for i in {1..20}; do
   curl $APP_URL/api/error-test
 done
 
-# 产生较慢的响应
+# Generate slow responses
 for i in {1..10}; do
   curl $APP_URL/api/slow
 done
 
-# 检查警报状态（等待5-10分钟）
+# Check rule configuration (not fired/resolved alert-instance history)
 az monitor metrics alert list \
   --resource-group $RG_NAME \
-  --query "[].{Name:name, Enabled:enabled, State:properties.enabled}" \
+  --query "[].{Name:name, Enabled:enabled}" \
   --output table
 ```
 
-**✅ 成功标准：**
-- ✅ 成功创建告警
-- ✅ 超过阈值时触发告警
-- ✅ 可以在 Azure 门户查看告警历史
-- ✅ 与 AZD 部署集成
+**✅ 成功标准:**
+- ✅ 成功创建警报
+- ✅ 超过阈值时触发警报
+- ✅ 可在 Azure 门户中查看警报历史记录
+- ✅ 已与 AZD 部署集成
 
-<strong>时间</strong>：20-25 分钟
+<strong>时间</strong>: 20-25 分钟
 
 ---
 
-### 练习 2：创建自定义仪表板 ⭐⭐（中等）
+### 练习 2：创建自定义仪表板 ⭐⭐ (中级)
 
-<strong>目标</strong>：构建显示关键应用指标的仪表板。
+<strong>目标</strong>: 构建一个显示关键应用程序指标的仪表板。
 
-**步骤：**
+**步骤:**
 
-1. **通过 Azure 门户创建仪表板：**
+1. **通过 Azure 门户创建仪表板:**
 
 导航到：Azure 门户 → 仪表板 → 新建仪表板
 
-2. **添加关键指标的图表：**
+2. **添加关键指标磁贴:**
 
-- 请求数（过去 24 小时）
+- 请求数 (过去 24 小时)
 - 平均响应时间
 - 错误率
-- 响应最慢的前 5 个操作
+- 最慢的前 5 个操作
 - 用户的地理分布
 
-3. **通过 Bicep 创建仪表板：**
+3. **通过 Bicep 创建仪表板:**
 
-**文件：`infra/core/dashboard.bicep`**
+**文件： `infra/core/dashboard.bicep`**
 
 ```bicep
 param dashboardName string
@@ -1011,7 +982,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
         parts: [
           // Request count
           {
-            position: { x: 0, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 0
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1032,7 +1008,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
           }
           // Error rate
           {
-            position: { x: 6, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 6
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1063,10 +1044,10 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
 output dashboardId string = dashboard.id
 ```
 
-4. **部署仪表板：**
+4. **部署仪表板:**
 
-```bash
-# 添加到 main.bicep
+```bicep
+// Add to a subscription-scoped main.bicep with rg and monitoring declared
 module dashboard './core/dashboard.bicep' = {
   name: 'dashboard'
   scope: rg
@@ -1076,30 +1057,32 @@ module dashboard './core/dashboard.bicep' = {
     location: location
   }
 }
+```
 
-# 部署
+```bash
+# Deploy
 azd up
 ```
 
-**✅ 成功标准：**
+**✅ 成功标准:**
 - ✅ 仪表板显示关键指标
-- ✅ 可以固定到 Azure 门户首页
+- ✅ 可固定到 Azure 门户主页
 - ✅ 实时更新
 - ✅ 可通过 AZD 部署
 
-<strong>时间</strong>：25-30 分钟
+<strong>时间</strong>: 25-30 分钟
 
 ---
 
-### 练习 3：监控 AI/LLM 应用 ⭐⭐⭐（高级）
+### 练习 3：监控 AI/LLM 应用 ⭐⭐⭐ (高级)
 
-<strong>目标</strong>：跟踪 Microsoft Foundry Models 的使用情况（令牌、成本、延迟）。
+<strong>目标</strong>: 跟踪 Microsoft Foundry Models 的使用情况 (令牌、成本、延迟).
 
-**步骤：**
+**步骤:**
 
-1. **创建 AI 监控包装器：**
+1. **创建 AI 监控包装器:**
 
-**文件：`src/ai_telemetry.py`**
+**文件： `src/ai_telemetry.py`**
 
 ```python
 from telemetry import telemetry
@@ -1109,39 +1092,43 @@ import time
 class MonitoredAzureOpenAI:
     """Microsoft Foundry Models client with automatic telemetry"""
     
-    def __init__(self, api_key, endpoint, api_version="2024-02-01"):
+    def __init__(self, api_key, endpoint, input_usd_per_million,
+                 output_usd_per_million, api_version="2024-10-21"):
         self.client = AzureOpenAI(
             api_key=api_key,
             api_version=api_version,
             azure_endpoint=endpoint
         )
+        self.input_rate = input_usd_per_million
+        self.output_rate = output_usd_per_million
     
     def chat_completion(self, model: str, messages: list, **kwargs):
         """Track chat completion with telemetry"""
         start_time = time.time()
         
         try:
-            # 调用 Microsoft Foundry 模型
+            # Call Microsoft Foundry Models
             response = self.client.chat.completions.create(
                 model=model,
                 messages=messages,
                 **kwargs
             )
             
-            duration = (time.time() - start_time) * 1000  # 毫秒
+            duration = (time.time() - start_time) * 1000  # ms
             
-            # 提取使用量
+            # Extract usage
             usage = response.usage
             prompt_tokens = usage.prompt_tokens
             completion_tokens = usage.completion_tokens
             total_tokens = usage.total_tokens
             
-            # 计算成本 (gpt-4.1 定价)
-            prompt_cost = (prompt_tokens / 1000) * 0.03  # $0.03 每 1K 令牌
-            completion_cost = (completion_tokens / 1000) * 0.06  # $0.06 每 1K 令牌
+            # Approximation: supply actual deployment/region/contract rates.
+            # Cached input, batch, provisioned and other charges need separate accounting.
+            prompt_cost = (prompt_tokens / 1_000_000) * self.input_rate
+            completion_cost = (completion_tokens / 1_000_000) * self.output_rate
             total_cost = prompt_cost + completion_cost
             
-            # 跟踪自定义事件
+            # Track custom event
             telemetry.track_event('OpenAI_Request', {
                 'model': model,
                 'prompt_tokens': prompt_tokens,
@@ -1152,7 +1139,7 @@ class MonitoredAzureOpenAI:
                 'success': True
             })
             
-            # 跟踪指标
+            # Track metrics
             telemetry.track_metric('OpenAI_Tokens', total_tokens, {
                 'model': model,
                 'type': 'total'
@@ -1182,7 +1169,7 @@ class MonitoredAzureOpenAI:
             raise
 ```
 
-2. **使用受监控的客户端：**
+2. **使用受监控的客户端:**
 
 ```python
 from flask import Flask, request, jsonify
@@ -1191,10 +1178,12 @@ import os
 
 app = Flask(__name__)
 
-# 初始化受监控的 OpenAI 客户端
+# Initialize monitored OpenAI client
 openai_client = MonitoredAzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
+    endpoint=os.environ['AZURE_OPENAI_ENDPOINT'],
+    input_usd_per_million=float(os.environ['INPUT_USD_PER_MILLION']),
+    output_usd_per_million=float(os.environ['OUTPUT_USD_PER_MILLION'])
 )
 
 @app.route('/api/chat', methods=['POST'])
@@ -1202,9 +1191,9 @@ def chat():
     data = request.json
     user_message = data.get('message')
     
-    # 使用自动监控进行调用
+    # Call with automatic monitoring
     response = openai_client.chat_completion(
-        model='gpt-4.1',
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'], # Deployment name, not catalog ID
         messages=[
             {'role': 'user', 'content': user_message}
         ]
@@ -1216,13 +1205,13 @@ def chat():
     })
 ```
 
-3. **查询 AI 指标：**
+3. **查询 AI 指标:**
 
 ```kusto
 // Total AI spend over time
 traces
 | where customDimensions.event_name == "OpenAI_Request"
-| where customDimensions.success == "True"
+| where tobool(customDimensions.success) == true
 | summarize TotalCost = sum(todouble(customDimensions.cost_usd)) by bin(timestamp, 1h)
 | render timechart
 
@@ -1250,13 +1239,13 @@ traces
     AvgCostPerRequest = avg(Cost)
 ```
 
-**✅ 成功标准：**
-- ✅ 每次 OpenAI 调用均自动跟踪
-- ✅ 令牌使用和成本可见
-- ✅ 延迟已监控
-- ✅ 可以设置预算告警
+**✅ 成功标准:**
+- ✅ 自动跟踪每次 OpenAI 调用
+- ✅ 可查看令牌用量和成本
+- ✅ 监控延迟
+- ✅ 可设置预算警报
 
-<strong>时间</strong>：35-45 分钟
+<strong>时间</strong>: 35-45 分钟
 
 ---
 
@@ -1264,32 +1253,19 @@ traces
 
 ### 采样策略
 
-通过对遥测进行采样来控制成本：
+通过对遥测数据进行采样来控制成本：
 
 ```python
-from opencensus.trace.samplers import ProbabilitySampler
+import os
 
-# 开发：100% 采样
-sampler = ProbabilitySampler(rate=1.0)
-
-# 生产：10% 采样（将成本降低90%）
-sampler = ProbabilitySampler(rate=0.1)
-
-# 自适应采样（自动调整）
-from opencensus.trace.samplers import AdaptiveSampler
-sampler = AdaptiveSampler()
+# Configure before the one configure_azure_monitor() call in your process.
+os.environ["OTEL_TRACES_SAMPLER"] = "microsoft.fixed_percentage"
+os.environ["OTEL_TRACES_SAMPLER_ARG"] = "0.1" # 10% trace sampling
 ```
 
-**在 Bicep 中：**
+跟踪采样不会将所有遥测类别的数据量都减少 90%。指标和单独发出的日志需要各自进行流量控制。应根据可观测性需求选择采样率，而不是一概禁止在生产环境中使用。
 
-```bicep
-resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: applicationInsightsName
-  properties: {
-    SamplingPercentage: 10  // 10% sampling
-  }
-}
-```
+明确设置 SDK 采样；组件的 `SamplingPercentage` 属性不能替代对 Python OpenTelemetry 采样器的配置。
 
 ### 数据保留
 
@@ -1305,38 +1281,38 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 
 ### 每月费用估算
 
-| 数据量 | 保留期 | 每月费用 |
+| 数据量 | 保留期限 | 每月费用 |
 |-------------|-----------|--------------|
-| 1 GB/月 | 30 天 | 约 $2-5 |
-| 5 GB/月 | 30 天 | 约 $10-15 |
-| 10 GB/月 | 90 天 | 约 $25-40 |
-| 50 GB/月 | 90 天 | 约 $100-150 |
+| 1 GB/月 | 30 天 | ~$2-5 |
+| 5 GB/月 | 30 天 | ~$10-15 |
+| 10 GB/月 | 90 天 | ~$25-40 |
+| 50 GB/月 | 90 天 | ~$100-150 |
 
-<strong>免费额度</strong>：包含 5 GB/月
+这些数字仅供参考，并非报价。请根据所在区域和协议核实数据引入、保留、警报和测试的定价；免费额度由多个资源共享，/并根据 Azure Monitor 定价范围适用，并非每个 Application Insights 资源都保证拥有免费的 SKU。
 
 ---
 
-## 知识检查点
+## 知识检查
 
 ### 1. 基本集成 ✓
 
-测试你的理解：
+测试你对内容的理解：
 
-- [ ] **Q1**：AZD 如何配置 Application Insights？
-  - **A**：通过 `infra/core/monitoring.bicep` 中的 Bicep 模板自动创建
+- [ ] **问题 1**: AZD 如何预配 Application Insights？
+  - <strong>答案</strong>: 它会部署项目的 Bicep/或 Terraform 模板中明确声明的监控资源。
 
-- [ ] **Q2**：哪个环境变量启用 Application Insights？
-  - **A**：`APPLICATIONINSIGHTS_CONNECTION_STRING`
+- [ ] **问题 2**: 哪个环境变量可启用 Application Insights？
+  - <strong>答案</strong>: `APPLICATIONINSIGHTS_CONNECTION_STRING`
 
-- [ ] **Q3**：主要的三种遥测类型是什么？
-  - **A**：请求（HTTP 调用）、依赖（外部调用）、异常（错误）
+- [ ] **问题 3**: 三种主要遥测类型是什么？
+  - <strong>答案</strong>: 请求 (HTTP 调用)、依赖项 (外部调用)、异常 (错误)
 
-**动手验证：**
+**动手验证:**
 ```bash
-# 检查是否已配置 Application Insights
+# Check if Application Insights is configured
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# 验证遥测数据是否正常传输
+# Verify telemetry is flowing
 az monitor app-insights metrics show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
@@ -1347,18 +1323,18 @@ az monitor app-insights metrics show \
 
 ### 2. 自定义遥测 ✓
 
-测试你的理解：
+测试你对内容的理解：
 
-- [ ] **Q1**：如何跟踪自定义业务事件？
-  - **A**：使用带有 `custom_dimensions` 的日志记录器或 `TelemetryClient.track_event()`
+- [ ] **问题 1**: 如何跟踪自定义业务事件？
+  - <strong>答案</strong>: 本课的包装器会写入结构化 OTel 日志，并包含 `event_name` 属性，可通过 `traces`查询；这些日志不会自动 `customEvents`.
 
-- [ ] **Q2**：事件和指标之间有什么区别？
-  - **A**：事件是离散发生的事件，指标是数值测量
+- [ ] **问题 2**: 事件和指标有什么区别？
+  - <strong>答案</strong>: 事件是离散发生的情况，指标是数值测量结果
 
-- [ ] **Q3**：如何在服务之间关联遥测？
-  - **A**：Application Insights 会自动使用 `operation_Id` 进行关联
+- [ ] **问题 3**: 如何关联跨服务的遥测数据？
+  - <strong>答案</strong>: Application Insights 会自动使用 `operation_Id` 进行关联
 
-**动手验证：**
+**动手验证:**
 ```kusto
 // Verify custom events
 traces
@@ -1368,110 +1344,106 @@ traces
 
 ---
 
-### 3. 生产监控 ✓
+### 3. 生产环境监控 ✓
 
-测试你的理解：
+测试你对内容的理解：
 
-- [ ] **Q1**：什么是采样，为什么使用它？
-  - **A**：采样通过仅捕获部分遥测来减少数据量（和成本）
+- [ ] **问题 1**: 什么是采样，为什么要使用它？
+  - <strong>答案</strong>: 采样可减少数据量 (和成本) 方法是仅捕获一定比例的遥测数据
 
-- [ ] **Q2**：如何设置告警？
-  - **A**：基于 Application Insights 指标，在 Bicep 或 Azure 门户中使用度量告警
+- [ ] **问题 2**: 如何设置警报？
+  - <strong>答案</strong>: 使用 Bicep 或 Azure 门户，根据 Application Insights 指标设置指标警报
 
-- [ ] **Q3**：Log Analytics 和 Application Insights 有何不同？
-  - **A**：Application Insights 将数据存储在 Log Analytics 工作区；App Insights 提供特定于应用的视图
+- [ ] **问题 3**: Log Analytics 和 Application Insights 有什么区别？
+  - <strong>答案</strong>: Application Insights 将数据存储在 Log Analytics 工作区中；App Insights 提供应用程序专用视图
 
-**动手验证：**
+**动手验证:**
 ```bash
-# 检查采样配置
-az monitor app-insights component show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --query "properties.SamplingPercentage"
+# Check the sampler configured for the running application, not only the ARM component.
+az containerapp show --name "$APP_NAME" --resource-group "$RG_NAME" \
+  --query "properties.template.containers[].env[?starts_with(name, 'OTEL_TRACES_SAMPLER')]"
 ```
 
 ---
 
 ## 最佳实践
 
-### ✅ 建议：
+### ✅ 应该：
 
-1. **使用关联 ID（correlation IDs）**
+1. **使用关联 ID**
    ```python
    logger.info('Processing order', extra={
-       'custom_dimensions': {
            'order_id': order_id,
            'user_id': user_id
-       }
    })
    ```
 
-2. <strong>为关键指标设置告警</strong>
+2. <strong>为关键指标设置警报</strong>
    ```bicep
    // Error rate, slow responses, availability
    ```
 
-3. <strong>使用结构化日志</strong>
+3. <strong>使用结构化日志记录</strong>
    ```python
-   # ✅ 良好：结构化
-   logger.info('User signup', extra={'custom_dimensions': {'user_id': 123}})
+   # ✅ GOOD: Structured
+   logger.info('User signup', extra={'user_id': 'pseudonymous-id'})
    
-   # ❌ 不良：非结构化
+   # ❌ BAD: Unstructured
    logger.info(f'User 123 signed up')
    ```
 
-4. <strong>监控依赖</strong>
+4. <strong>监控依赖项</strong>
    ```python
-   # 自动跟踪数据库调用、HTTP 请求等。
+   # Automatically track database calls, HTTP requests, etc.
    ```
 
-5. **在部署期间使用 Live Metrics**
+5. <strong>在部署期间使用实时指标</strong>
 
 ### ❌ 不要：
 
 1. <strong>不要记录敏感数据</strong>
    ```python
-   # ❌ 错误
+   # ❌ BAD
    logger.info(f'Login: {username}:{password}')
    
-   # ✅ 正确
-   logger.info('Login attempt', extra={'custom_dimensions': {'username': username}})
+   # ✅ GOOD
+   logger.info('Login attempt', extra={'result': 'failed'})
    ```
 
-2. **在生产中不要使用 100% 采样**
+2. <strong>不要在未衡量数据量和诊断需求的情况下选择采样率</strong>
    ```python
-   # ❌ 昂贵
-   sampler = ProbabilitySampler(rate=1.0)
+   # ❌ Expensive
+   # 100% traces may be appropriate for a small workload or investigation.
    
-   # ✅ 性价比高
-   sampler = ProbabilitySampler(rate=0.1)
+   # ✅ Cost-effective
+   # A lower trace rate reduces visibility; validate coverage before enabling.
    ```
 
 3. <strong>不要忽略死信队列</strong>
 
-4. <strong>不要忘记设置数据保留限制</strong>
+4. <strong>不要忘记设置数据保留期限</strong>
 
 ---
 
 ## 故障排除
 
-### 问题：没有遥测出现
+### 问题：未显示任何遥测数据
 
-**诊断：**
+**诊断:**
 ```bash
-# 检查连接字符串是否已设置
+# Check connection string is set
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# 通过 Azure Monitor 检查应用程序日志
+# Check application logs via Azure Monitor
 azd monitor --logs
 
-# 或者使用用于 Container Apps 的 Azure CLI：
+# Or use Azure CLI for Container Apps:
 az containerapp logs show --name $APP_NAME --resource-group $RG_NAME --tail 50
 ```
 
-**解决方案：**
+**解决方案:**
 ```bash
-# 在容器应用中验证连接字符串
+# Verify connection string in Container App
 az containerapp show \
   --name $APP_NAME \
   --resource-group $RG_NAME \
@@ -1481,71 +1453,70 @@ az containerapp show \
 
 ---
 
-### 问题：高成本
+### 问题：成本过高
 
-**诊断：**
+**诊断:**
 ```bash
-# 检查数据摄取
-az monitor app-insights metrics show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --metric "availabilityResults/count"
+# Query ingestion volume in the linked Log Analytics workspace.
+# WORKSPACE_ID is the workspace customer ID (GUID), not its ARM resource ID.
+az monitor log-analytics query --workspace "$WORKSPACE_ID" \
+  --analytics-query "Usage | where TimeGenerated > ago(30d) | where IsBillable == true | summarize IngestedMB=sum(Quantity) by DataType"
 ```
 
-**解决方案：**
+**解决方案:**
 - 降低采样率
-- 缩短保留期
-- 移除冗长日志
+- 缩短保留期限
+- 移除详细日志
 
 ---
 
-## 深入了解
+## 了解更多
 
 ### 官方文档
-- [Application Insights 概览](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [适用于 Python 的 Application Insights](https://learn.microsoft.com/azure/azure-monitor/app/opencensus-python)
+- [Application Insights 概述](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
+- [Azure Monitor OpenTelemetry 设置](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
 - [Kusto 查询语言](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
 - [AZD 监控](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
 
-### 本课程的下一步
-- ← 上一课: [预部署检查](preflight-checks.md)
-- → 下一课: [部署指南](../chapter-04-infrastructure/deployment-guide.md)
-- 🏠 [课程首页](../../README.md)
+### 本课程后续步骤
+- ← 上一篇： [预检检查](preflight-checks.md)
+- → 下一篇： [部署指南](../chapter-04-infrastructure/deployment-guide.md)
+- 🏠 [课程主页](../../README.md)
 
 ### 相关示例
-- [Microsoft Foundry Models 示例](../../../../examples/azure-openai-chat) - AI 遥测
+- [Microsoft Foundry 模型示例](../../../../examples/azure-openai-chat) - AI 遥测
 - [微服务示例](../../../../examples/microservices) - 分布式追踪
 
 ---
 
 ## 总结
 
-**你已学到：**
-- ✅ 使用 AZD 自动配置 Application Insights
-- ✅ 自定义遥测（事件、指标、依赖）
+**你已学会:**
+- ✅ 使用 AZD 自动预配 Application Insights
+- ✅ 自定义遥测 (事件、指标、依赖项)
 - ✅ 跨微服务的分布式追踪
-- ✅ Live Metrics 和实时监控
-- ✅ 告警和仪表板
+- ✅ 实时指标和实时监控
+- ✅ 警报和仪表板
 - ✅ AI/LLM 应用监控
 - ✅ 成本优化策略
 
-**关键要点：**
-1. **AZD 自动配置监控** - 无需手动设置
-2. <strong>使用结构化日志</strong> - 便于查询
-3. <strong>跟踪业务事件</strong> - 不仅限于技术指标
-4. **监控 AI 成本** - 跟踪 tokens 和支出
-5. <strong>设置警报</strong> - 主动而非被动
-6. <strong>优化成本</strong> - 使用采样和保留限制
+**主要要点:**
+1. <strong>明确声明监控配置</strong> - AZD 部署模板；SDK 检测会发送遥测数据
+2. <strong>使用结构化日志记录</strong> - 让查询更加轻松
+3. <strong>跟踪业务事件</strong> - 不仅仅是技术指标
+4. **监控 AI 成本** - 跟踪令牌用量和支出
+5. <strong>设置警报</strong> - 主动应对，而非被动响应
+6. <strong>优化成本</strong> - 使用采样和保留期限限制
 
-**下一步：**
+**后续步骤:**
 1. 完成实践练习
-2. 将 Application Insights 添加到你的 AZD 项目中
-3. 为你的团队创建自定义仪表板
-4. 学习 [部署指南](../chapter-04-infrastructure/deployment-guide.md)
+2. 将 Application Insights 添加到 AZD 项目
+3. 为团队创建自定义仪表板
+4. 了解 [部署指南](../chapter-04-infrastructure/deployment-guide.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**:
-本文件使用 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力追求准确性，但请注意自动翻译可能包含错误或不准确之处。原始文档的原始语言版本应被视为权威来源。对于重要信息，建议采用专业人工翻译。我们不对因使用此翻译而产生的任何误解或错误解释承担责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

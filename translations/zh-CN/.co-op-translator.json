@@ -29,52 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "zh-CN"
   },
-  "__translation_failures__": {
-    "docs/chapter-06-pre-deployment/application-insights.md": {
-      "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
-      "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
-      "language_code": "zh-CN",
-      "failure_date": "2026-12-10T00:48:52+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'application-insights.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/bring-your-own-app.md": {
-      "original_hash": "8d15677b11d2b439702213be8565897e",
-      "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
-      "language_code": "zh-CN",
-      "failure_date": "2026-12-10T00:53:20+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'bring-your-own-app.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/1-Select-AI-Template.md": {
-      "original_hash": "f20b004501b01555b17f29e9efa804c6",
-      "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
-      "language_code": "zh-CN",
-      "failure_date": "2026-12-10T00:55:56+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of '1-Select-AI-Template.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/azure-openai-chat/README.md": {
-      "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
-      "source_file": "examples/azure-openai-chat/README.md",
-      "language_code": "zh-CN",
-      "failure_date": "2026-12-10T01:00:06+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T00:25:01+00:00",
@@ -100,8 +54,8 @@
     "language_code": "zh-CN"
   },
   "docs/chapter-01-foundation/bring-your-own-app.md": {
-    "original_hash": "9e541a0194eeaabfd94a03dfe0cd4e3b",
-    "translation_date": "2026-07-14T06:26:16+00:00",
+    "original_hash": "8d15677b11d2b439702213be8565897e",
+    "translation_date": "2026-12-10T16:12:46+00:00",
     "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
     "language_code": "zh-CN"
   },
@@ -214,8 +168,8 @@
     "language_code": "zh-CN"
   },
   "docs/chapter-06-pre-deployment/application-insights.md": {
-    "original_hash": "67b417ea3f08a7b67f364a3ebba364a0",
-    "translation_date": "2026-03-21T02:49:15+00:00",
+    "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
+    "translation_date": "2026-12-10T16:11:51+00:00",
     "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
     "language_code": "zh-CN"
   },
@@ -286,8 +240,8 @@
     "language_code": "zh-CN"
   },
   "examples/azure-openai-chat/README.md": {
-    "original_hash": "c7a1d4eec3c9509b19f9a64a78183242",
-    "translation_date": "2026-06-19T19:26:02+00:00",
+    "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
+    "translation_date": "2026-12-10T16:13:35+00:00",
     "source_file": "examples/azure-openai-chat/README.md",
     "language_code": "zh-CN"
   },
@@ -376,8 +330,8 @@
     "language_code": "zh-CN"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "aae1218e5db7f2e2325b0e7cbbd6528f",
-    "translation_date": "2026-04-02T01:55:20+00:00",
+    "original_hash": "f20b004501b01555b17f29e9efa804c6",
+    "translation_date": "2026-12-10T16:13:11+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "zh-CN"
   },

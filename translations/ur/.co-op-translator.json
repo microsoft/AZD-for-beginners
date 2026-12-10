@@ -29,30 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "ur"
   },
-  "__translation_failures__": {
-    "docs/chapter-08-production/production-ai-practices.md": {
-      "original_hash": "9fbedacd6668e71b42c90685832ae72c",
-      "source_file": "docs/chapter-08-production/production-ai-practices.md",
-      "language_code": "ur",
-      "failure_date": "2026-12-09T23:52:10+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'production-ai-practices.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'production-ai-practices.md' could not rebuild the protected Markdown layout: Response contained an ambiguous extra JSON value.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-      "original_hash": "e08e96e19b5b229864c77cc69b608210",
-      "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
-      "language_code": "ur",
-      "failure_date": "2026-12-10T00:03:37+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'coordination-patterns.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-09T23:43:49+00:00",
@@ -204,8 +180,8 @@
     "language_code": "ur"
   },
   "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-    "original_hash": "87ca8d91addd89ee6757d3c2f5439618",
-    "translation_date": "2026-03-21T01:07:42+00:00",
+    "original_hash": "e08e96e19b5b229864c77cc69b608210",
+    "translation_date": "2026-12-10T16:11:04+00:00",
     "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
     "language_code": "ur"
   },
@@ -252,8 +228,8 @@
     "language_code": "ur"
   },
   "docs/chapter-08-production/production-ai-practices.md": {
-    "original_hash": "fff54557a5adf5d227f16a0ee3bd574c",
-    "translation_date": "2026-06-19T18:33:13+00:00",
+    "original_hash": "9fbedacd6668e71b42c90685832ae72c",
+    "translation_date": "2026-12-10T16:09:10+00:00",
     "source_file": "docs/chapter-08-production/production-ai-practices.md",
     "language_code": "ur"
   },
