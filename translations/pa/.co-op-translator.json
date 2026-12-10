@@ -29,30 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "pa"
   },
-  "__translation_failures__": {
-    "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-      "original_hash": "e08e96e19b5b229864c77cc69b608210",
-      "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
-      "language_code": "pa",
-      "failure_date": "2026-12-10T13:36:12+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'coordination-patterns.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/4-Configure-AI-Template.md": {
-      "original_hash": "0a7300cae9a93a40e4836af62f277bff",
-      "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
-      "language_code": "pa",
-      "failure_date": "2026-12-10T13:48:31+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of '4-Configure-AI-Template.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T13:02:54+00:00",
@@ -204,8 +180,8 @@
     "language_code": "pa"
   },
   "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-    "original_hash": "87ca8d91addd89ee6757d3c2f5439618",
-    "translation_date": "2026-03-20T05:18:18+00:00",
+    "original_hash": "e08e96e19b5b229864c77cc69b608210",
+    "translation_date": "2026-12-10T22:55:46+00:00",
     "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
     "language_code": "pa"
   },
@@ -372,8 +348,8 @@
     "language_code": "pa"
   },
   "workshop/docs/instructions/4-Configure-AI-Template.md": {
-    "original_hash": "66795bd9eaabc98f7e1d016dcc042091",
-    "translation_date": "2026-03-20T03:58:15+00:00",
+    "original_hash": "0a7300cae9a93a40e4836af62f277bff",
+    "translation_date": "2026-12-10T22:56:21+00:00",
     "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
     "language_code": "pa"
   },
