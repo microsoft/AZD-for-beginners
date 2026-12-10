@@ -1,135 +1,140 @@
-# တပ်ဆင်ခြင်းလမ်းညွှန် - AZD တပ်ဆင်မှုများကို ကျွမ်းကျင်စွာ သင်ကြားရန်
+# Deployment Guide - AZD Deployments ကို ကျွမ်းကျင်စွာ အသုံးပြုခြင်း
 
-**အခန်း လမ်းညွှန်:**
-- **📚 သင်တန်း မူလစာမျက်နှာ**: [AZD For Beginners](../../README.md)
-- **📖 ယခု အခန်း**: အခန်း 4 - ကုဒ်ဖြင့် အင်ဖရားစထရပ်ချာ (Infrastructure) နှင့် တပ်ဆင်ခြင်း
-- **⬅️ ယခင် အခန်း**: [အခန်း 3: ဖွဲ့စည်းခြင်း](../chapter-03-configuration/configuration.md)
-- **➡️ နောက်တစ်ခု**: [အရင်းအမြစ်များ တပ်ဆင်ခြင်း](provisioning.md)
-- **🧩 ဒီအခန်းထဲတွင်လည်း**: [ကိုယ်ပိုင် နမူနာ သင်္ချာရေးခြင်း](custom-templates.md)
-- **🚀 နောက် အခန်း**: [အခန်း 5: Multi-Agent AI ဖြေရှင်းနည်းများ](../../examples/retail-scenario.md)
+**အခန်းများ လမ်းညွှန်:**
+- **📚 သင်တန်း ပင်မစာမျက်နှာ**: [စတင်သူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၄ - Infrastructure as Code နှင့် Deployment
+- **⬅ယခင်အခန်း**: [အခန်း ၃: Configuration](../chapter-03-configuration/configuration.md)
+- **➡နောက်အခန်း**: [အရင်းအမြစ်များ စီမံပံ့ပိုးခြင်း](provisioning.md)
+- **🧩 ဤအခန်းတွင်လည်း ပါဝင်သည်**: [ကိုယ်ပိုင် Template ရေးသားခြင်း](custom-templates.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၅: Multi-Agent AI Solutions](../../examples/retail-scenario.md)
 
 ## နိဒါန်း
 
-ဤလမ်းညွှန်လက်စွဲသည် Azure Developer CLI ကို အသုံးပြုပြီး အက်ပလီကေးရှင်းများကို တပ်ဆင်ရာတွင် လိုအပ်သည့် အချက်အလက်များအားလုံးကို ဖော်ပြထားပါသည်။ အခြေခံ တစ်ကြိမ်သတ်မှတ်ချက် တပ်ဆင်ခြင်းများမှ စ၍ ချိတ်ဆက်ထားသော custom hooks များ၊ မကြာခဏ ရှိသော အလွှာများ (multiple environments) နှင့် CI/CD ပေါင်းစည်းမှုများပါဝင်သည့် ထုတ်လုပ်မှုကြီးမြတ်သော ပြဿနာလမ်းကြောင်းများအထိ အပြည့်အစုံ ကိုလေ့လာနိုင်မည်ဖြစ်သည်။ လက်တွေ့ နမူနာများနှင့် အကောင်းဆုံး အကျင့်များဖြင့် တပ်ဆင်မှု အသီးသီး၏ ဘဝစက်ဝန်းကို ကျွမ်းကျင်စွာ သတိထားနိုင်ပါလိမ့်မည်။
+> ပြန်လည်သုံးသပ်ထားသည့်နေ့ `azd 1.37.2` (နိုဝင်ဘာ ၂၀၂၆)။ Command များတွင် Bash ကို အသုံးပြုထားပြီး JSON ဥပမာများတွင် `jq`ကို လိုအပ်သည်။ အတိအလင်း စတင်ပြင်ဆင်ထားသည့် todo လေ့ကျင့်ခန်းမှအပ၊ အဆင့်မြင့်ဥပမာများသည် **ပေါင်းစည်းရေး အစိတ်အပိုင်းများ**: ဖြစ်သောကြောင့် သင့်ကိုယ်ပိုင် source၊ infrastructure၊ စမ်းသပ်မှုများနှင့် script များကို ထည့်ပေးရပါမည်။ ဤသုံးသပ်မှုတွင် Azure deployment များကို လုပ်ဆောင်ခဲ့ခြင်း မရှိပါ။
 
-## သင်ယူရမည့် ရည်မှန်းချက်များ
+ဤပြည့်စုံသောလမ်းညွှန်တွင် Azure Developer CLI ကို အသုံးပြု၍ application များကို deploy လုပ်ရာတွင် သိထားရန်လိုအပ်သမျှ—အခြေခံ single-command deployment များမှ custom hook များ၊ environment အများအပြားနှင့် CI/CD ပေါင်းစည်းမှုပါဝင်သည့် အဆင့်မြင့် production အခြေအနေများအထိ—ကို ဖော်ပြထားသည်။ လက်တွေ့ဥပမာများနှင့် အကောင်းဆုံးလုပ်ထုံးလုပ်နည်းများဖြင့် deployment lifecycle တစ်ခုလုံးကို ကျွမ်းကျင်အောင် လေ့လာပါ။
 
-ဤလမ်းညွှန်ကို ပြီးမြောက်သည်နှင့် သင်သည်-
-- Azure Developer CLI ၏ တပ်ဆင်မှုညွှန်ကြားချက်များနှင့် လုပ်ငန်းစဉ်များအား လက်ကျွမ်းလိမ့်မည်
-- ပရိုဗျာရှင်း (provisioning) မှ စ၍ ကြည့်ရှုခြင်း (monitoring) အထိ တပ်ဆင်မှု ဘဝစက်ဝန်းအား နားလည်လိမ့်မည်
-- အကြို/အကြောင်းဖြစ်သော custom deployment hooks များကို အလိုအလျောက် စီမံရေးဆွဲနိုင်မည်
-- ပတ်၀န်းကျင် အမျိုးမျိုးအတွက် ပတ်၀န်းကျင်ဆိုင်ရာ ပါရာမီတာများဖြင့် ပြင်ဆင်နိုင်မည်
-- blue-green နှင့် canary တို့ကဲ့သို့ တပ်ဆင်မှု အသွင်အပြင်များကို အဆင့်မြင့် စီမံနိုင်မည်
-- azd တပ်ဆင်မှုများကို CI/CD ပိုင်းနှင့် DevOps လုပ်ငန်းစဉ်များထဲသို့ ပေါင်းစည်းနိုင်မည်
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-## သင်ယူပြီးရလဒ်များ
+ဤလမ်းညွှန်ကို ပြီးမြောက်သည့်အခါ သင်သည်—
+- Azure Developer CLI deployment command များနှင့် workflow အားလုံးကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်မည်
+- အရင်းအမြစ်များ စီမံပံ့ပိုးခြင်းမှ စောင့်ကြည့်ခြင်းအထိ deployment lifecycle တစ်ခုလုံးကို နားလည်မည်
+- deployment မတိုင်မီနှင့် ပြီးနောက် အလိုအလျောက်လုပ်ဆောင်ရန် custom deployment hook များကို အကောင်အထည်ဖော်မည်
+- environment အလိုက် သတ်မှတ်ချက်များဖြင့် environment အများအပြားကို စီစဉ်သတ်မှတ်မည်
+- blue-green နှင့် canary deployment များအပါအဝင် အဆင့်မြင့် deployment နည်းဗျူဟာများကို ပြင်ဆင်မည်
+- azd deployment များကို CI/CD pipeline များနှင့် DevOps workflow များတွင် ပေါင်းစည်းမည်
 
-ပြီးမြောက်သည်နှင့် သင်သည်-
-- azd တပ်ဆင်မှု လုပ်ငန်းစဉ်များအားလုံးကို တစ်ကိုယ်တော် ဆောင်ရွက်ပြီး ပြဿနာရှာဖွေရန် အတတ်နိုင်ဆုံးဖြစ်သွားမည်
-- hooks ကို အသုံးပြု၍ ကိုယ်ပိုင် တပ်ဆင်မှု အလိုအလျောက် စနစ်ရေးဆွဲနိုင်မည်
-- လုံခြုံရေးနှင့် ကြည့်ရှုရေးစောင့်ကြည့်မှုနှင့်အတူ ထုတ်လုပ်ရေးအဆင်သင့် တပ်ဆင်မှုများကို ပြင်ဆင်နိုင်မည်
-- မျိုးစုံ ပတ်၀န်းကျင်များစီစဉ်ရန် အဆင်ပြေစွာ စီမံနိုင်မည်
-- တပ်ဆင်မှု လုပ်ငန်းစဉ်ကို တိုးတက်အောင် ပြုပြင်၍ ပြန်လည်ယူဆောင်ရေး ပုံစံများကို တာဝန်ယူဆောင်ရွက်နိုင်မည်
-- azd တပ်ဆင်မှုများကို စီးပွားရေး DevOps လေ့လာမှုများထဲသို့ ပေါင်းစည်းနိုင်မည်
+## သင်ယူမှု ရလဒ်များ
 
-## တပ်ဆင်မှု အနှစ်ချုပ်
+သင်တန်းပြီးဆုံးချိန်တွင် သင်သည်—
+- azd deployment workflow အားလုံးကို ကိုယ်တိုင်လုပ်ဆောင်ပြီး ပြဿနာဖြေရှင်းနိုင်မည်
+- hook များကို အသုံးပြု၍ custom deployment automation ကို ဒီဇိုင်းရေးဆွဲပြီး အကောင်အထည်ဖော်နိုင်မည်
+- သင့်လျော်သော security နှင့် monitoring ပါဝင်သည့် production အတွက် အသင့်ဖြစ်သော deployment များကို စီစဉ်နိုင်မည်
+- ရှုပ်ထွေးသော environment အများအပြားပါဝင်သည့် deployment အခြေအနေများကို စီမံနိုင်မည်
+- deployment စွမ်းဆောင်ရည်ကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ပြီး rollback နည်းဗျူဟာများကို အကောင်အထည်ဖော်နိုင်မည်
+- azd deployment များကို လုပ်ငန်းအဆင့် DevOps လုပ်ထုံးလုပ်နည်းများတွင် ပေါင်းစည်းနိုင်မည်
 
-Azure Developer CLI သည် အတော်များသော တပ်ဆင်မှု အမိန့်များကို ပေးသည်-
-- `azd up` - ပြည့်စုံသော လုပ်ငန်းစဉ် (provision + deploy)
-- `azd provision` - Azure အရင်းအမြစ်များကိုသာ ဖန်တီး/အသစ်ပြောင်းရန်
-- `azd deploy` - အက်ပလီကေးရှင်းကုဒ်ကိုသာ တပ်ဆင်ရန်
-- `azd package` - အက်ပလီကေးရှင်းများကို ဆောက်လုပ်ပြီး package ပြုလုပ်ရန်
+## Deployment အကျဉ်းချုပ်
 
-## အခြေခံ တပ်ဆင်မှု လုပ်ငန်းစဉ်များ
+Azure Developer CLI တွင် deployment command အမျိုးမျိုး ပါဝင်သည်—
+- `azd up` - လုပ်ငန်းစဉ်အပြည့်အစုံ (provision + deploy)
+- `azd provision` - ဖန်တီးခြင်း/Azure အရင်းအမြစ်များကိုသာ အပ်ဒိတ်လုပ်ခြင်း
+- `azd deploy` - Application code ကိုသာ deploy လုပ်ခြင်း
+- `azd package` - Application များကို build လုပ်ပြီး package ပြုလုပ်ခြင်း
 
-### ပြည့်စုံတပ်ဆင်မှု (azd up)
-စတင်သောပရောဂျက်များအတွက် အများအားဖြင့် အသုံးများသော လုပ်ငန်းစဉ်-
+## အခြေခံ Deployment Workflow များ
+
+### Deployment အပြည့်အစုံ (azd up)
+Project အသစ်များအတွက် အသုံးအများဆုံး workflow—
 ```bash
-# အစပြုမှစ၍ အားလုံးကို ဖြန့်ချိပါ
+# Deploy everything from scratch
 azd up
 
-# သတ်မှတ်ထားသော ပတ်ဝန်းကျင်ဖြင့် ဖြန့်ချိပါ
+# Deploy with specific environment
 azd up --environment production
 
-# စိတ်ကြိုက် ပါရာမီတာများဖြင့် ဖြန့်ချိပါ
-azd up --parameter location=westus2 --parameter sku=P1v2
+# Configure a location for the selected environment before first provisioning
+azd env set AZURE_LOCATION westus2
+# SKU changes must be wired into your template's parameter file/Bicep.
+azd up
 ```
 
-### အင်ဖရားစထရပ်ချာ-만်သာ တပ်ဆင်မှု
-Azure အရင်းအမြစ်များကိုသာ update လုပ်ချင်သောအခါ-
+### Infrastructure သာ Deployment လုပ်ခြင်း
+Azure အရင်းအမြစ်များကိုသာ အပ်ဒိတ်လုပ်ရန် လိုအပ်သည့်အခါ—
 ```bash
-# အခြေခံအဆောက်အအုံကို ဖန်တီး/အပ်ဒိတ်လုပ်ခြင်း
+# Provision/update infrastructure
 azd provision
 
-# ပြောင်းလဲမှုများကို ကြိုကြည့်ရန် dry-run ဖြင့် ဖန်တီးခြင်း
+# Provision with dry-run to preview changes
 azd provision --preview
 
-# တိကျသော ဝန်ဆောင်မှုများကို ပေးသွင်းခြင်း
-azd provision --service database
+# Provisioning applies infrastructure, not an azure.yaml service selection.
+# In a configured layered project, use: azd provision <layer-name>
 ```
 
-### ကုဒ်-만်သာ တပ်ဆင်မှု
-အက်ပလီကေးရှင်းကို အမြန်ပြောင်းလဲချင်သောအခါ-
+### Code သာ Deployment လုပ်ခြင်း
+Application ကို လျင်မြန်စွာ အပ်ဒိတ်လုပ်ရန်—
 ```bash
-# ဝန်ဆောင်မှုအားလုံးကို တင်သွင်းပါ
+# Deploy all services
 azd deploy
 
-# မျှော်မှန်းထားသော အထွက်:
-# ဝန်ဆောင်မှုများကို တင်သွင်းနေပါသည် (azd deploy)
-# - web: တင်သွင်းနေပါသည်... ပြီးပါပြီ
-# - api: တင်သွင်းနေပါသည်... ပြီးပါပြီ
-# အောင်မြင်ပါသည်: သင်၏ တင်သွင်းမှုကို 2 မိနစ် 15 စက္ကန့်အတွင်း ပြီးစီးခဲ့သည်
+# Expected output:
+# Deploying services (azd deploy)
+# - web: Deploying... Done
+# - api: Deploying... Done
+# SUCCESS: Your deployment completed in 2 minutes 15 seconds
 
-# သီးသန့် ဝန်ဆောင်မှုကို တင်သွင်းပါ
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# စိတ်ကြိုက် build ပါရာမီတာများနှင့် တင်သွင်းပါ
-azd deploy --service api --build-arg NODE_ENV=production
+# Docker build arguments belong in azure.yaml: services.api.docker.buildArgs
+# They are not an azd deploy --build-arg flag.
 
-# တင်သွင်းမှုကို အတည်ပြုပါ
+# Verify deployment
 azd show --output json | jq '.services'
 ```
 
-### ✅ တပ်ဆင်မှု အောင်မြင်မှု စစ်ဆေးခြင်း
+### ✅ Deployment အတည်ပြုခြင်း
 
-တပ်ဆင်မှုတိုင်းပြီးစီးသွားပြီးနောက် အောင်မြင်ကြောင်း စစ်ဆေးပါ-
+Deployment လုပ်ပြီးတိုင်း အောင်မြင်မှုရှိမရှိ အတည်ပြုပါ—
 
 ```bash
-# အားလုံးသော ဝန်ဆောင်မှုများ ပြေးနေကြောင်း စစ်ဆေးပါ
+# Inspect configured service targets and ingress URLs (not a health check)
 azd show
 
-# health endpoint များကို စမ်းသပ်ပါ
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Test health endpoints
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
-curl -f "$WEB_URL/health" || echo "❌ Web health check failed"
-curl -f "$API_URL/health" || echo "❌ API health check failed"
+curl -f "$WEB_URL" || { echo "❌ Web request failed"; exit 1; }
+# For the todo-nodejs-mongo template, /lists exists; /health does not.
+curl -f "$API_URL/lists" || { echo "❌ API request failed"; exit 1; }
 
-# အမှားများကို စောင့်ကြည့်ပါ (ပုံမှန်အားဖြင့် ဘရောက်ဇာတွငျ့ ဖွင့်မည်)
+# Monitor for errors (opens in browser by default)
 azd monitor --logs
 ```
 
-**အောင်မြင်မှု ချက်များ:**
-- ✅ ၀န်ဆောင်မှုများအားလုံးတွင် "Running" အခြေအနေကို ပြသည်
-- ✅ Health endpoints များသည် HTTP 200 ပြန်လည်ပေးပို့သည်
-- ✅ မကြာသေးမီ ၅ မိနစ်အတွင်း အမှားလော့ဂ် မရှိ
-- ✅ အက်ပလီကေးရှင်းသည် စမ်းသပ် တောင်းဆိုမှုများကို ဖြေကြားသည်
+**အောင်မြင်မှု သတ်မှတ်ချက်များ:**
+- ✅ `azd show` မျှော်မှန်းထားသည့် service ရည်မှန်းချက်/URL များကို မှန်ကန်စွာ ဖြေရှင်းပေးသည်
+- ✅ အမှန်တကယ် application route များသို့ ပေးပို့သော request များက မျှော်မှန်းထားသည့် status နှင့် body ကို ပြန်ပေးသည်
+- ✅ ပြီးခဲ့သည့် ၅ မိနစ်အတွင်း error log မရှိပါ
+- ✅ Application သည် စမ်းသပ်ရန်ပေးပို့သော request များကို တုံ့ပြန်သည်
 
-## 🏗️ တပ်ဆင်မှု လုပ်ငန်းစဉ်ကို နားလည်ခြင်း
+## 🏗️ Deployment လုပ်ငန်းစဉ်ကို နားလည်ခြင်း
 
-### hooks မသိသေးပါသလား? ဒီနေရာမှ စပါ
+### Hook များကို ယခုမှ စလေ့လာမည်လား။ ဤနေရာမှ စတင်ပါ
 
-**hook** သည် azd မှ တပ်ဆင်မှု လုပ်ငန်းစဉ်အတွင်း လူတစ်ယောက်လက်လှမ်းမောက်သော အချိန်တစ်ခုတွင် အလိုအလျောက် လုပ်ဆောင်သည့် command ဖြစ်သည်—provision မတိုင်မီ၊ provision ပြီးနောက်၊ ကုဒ်တပ်ဆင်မီ သို့မဟုတ် ပြီးနောက် တို့တွင် ဖြစ်နိုင်သည်။ ၎င်းများက တပ်ဆင်မှုတွင် အမြဲလိုအပ်သော သေးငယ်သော အလုပ်များကို အလိုအလျောက် လုပ်ဆောင်ပေးနိုင်သည်။ ဥပမာ - ဒေတာဘေ့စ် အစေ့ထည့်ခြင်း၊ migrations chạyရန်, asset များ ဆောက်ရန်၊ သက်ဆိုင်ရာ လက်ရှိ အက်ပလီကေးရှင်းကို smoke-test ပြုလုပ်ရန် စသဖြင့်။
+တစ်ခု **hook** ဆိုသည်မှာ deploy လုပ်ငန်းစဉ်၏ သတ်မှတ်ထားသော အချိန်—provisioning မတိုင်မီ သို့မဟုတ် ပြီးနောက်၊ သင့် code ကို deploy မလုပ်မီ သို့မဟုတ် လုပ်ပြီးနောက်—တွင် azd က အလိုအလျောက် လုပ်ဆောင်ပေးသော command တစ်ခုဖြစ်သည်။ ၎င်းတို့သည် database ထဲသို့ အချက်အလက်ထည့်ခြင်း၊ migration လုပ်ခြင်း၊ asset များ build လုပ်ခြင်း သို့မဟုတ် live app ကို smoke-test လုပ်ခြင်းကဲ့သို့ deployment တစ်ခုနှင့် အမြဲတွဲပါလာသည့် အလုပ်ငယ်များကို အလိုအလျောက်လုပ်ဆောင်နိုင်စေသည်။
 
-| Hook | Runs… | Common use |
+| Hook | လုပ်ဆောင်သည့်အချိန်… | အများဆုံးအသုံးပြုသည့်အရာ |
 |------|-------|------------|
-| `preprovision` | အရင်းအမြစ်များ ဖန်တီးခြင်းမတိုင်မီ | မတိုင်မီ လိုအပ်ချက်များ စစ်ဆေးခြင်း၊ registry ထဲသို့ log in ဝင်ခြင်း |
-| `postprovision` | အရင်းအမြစ်များ ရှိပြီးနောက် | အရင်းအမြစ်များကို ဖော်ပြချက်ပေးခြင်း၊ ဒေတာဘေ့စ် ကို စီစဉ်ခြင်း |
-| `predeploy` | ကုဒ် တပ်ဆင်ခြင်းမတိုင်မီ | Front-end asset များ ဆောက်လုပ်ခြင်း၊ unit tests များ chạy |
-| `postdeploy` | ကုဒ် တပ်ဆင်ပြီးနောက် | DB migrations chạy၊ endpoint ကို smoke-test ပြုလုပ်ခြင်း |
+| `preprovision` | အရင်းအမြစ်များ မဖန်တီးမီ | ကြိုတင်လိုအပ်ချက်များကို စစ်ဆေးခြင်း၊ registry သို့ login ဝင်ခြင်း |
+| `postprovision` | အရင်းအမြစ်များ ရှိလာပြီးနောက် | အရင်းအမြစ်များကို စီစဉ်သတ်မှတ်ခြင်း၊ database ကို ပြင်ဆင်ခြင်း |
+| `predeploy` | Code ကို deploy မလုပ်မီ | front-end asset များ build လုပ်ခြင်း၊ unit test များ လုပ်ဆောင်ခြင်း |
+| `postdeploy` | Code အသုံးပြုနိုင်ပြီးနောက် | DB migration လုပ်ခြင်း၊ endpoint ကို smoke-test လုပ်ခြင်း |
 
-Hooks များသည် သင့် `azure.yaml` အတွင်း တည်ရှိကြသည်။ အောက်တွင် အနည်းဆုံး ဥပမာတစ်ခု ရှိသည်—တပ်ဆင်မှုပြီးဆုံးချိန်တွင် မက်ဆေ့ချ်ကိုသာ ပုံနှိပ်ပေးသည်-
+Hook များကို သင့် `azure.yaml`တွင် ထည့်သွင်းထားသည်။ ဤသည်မှာ အရိုးရှင်းဆုံး ဥပမာဖြစ်ပြီး deployment ပြီးနောက် စာတိုတစ်ခုကိုသာ ပြသသည်—
 
 ```yaml
 # azure.yaml
@@ -139,15 +144,15 @@ hooks:
     run: echo "Deployment finished! 🎉"
 ```
 
-ဒါပေမယ့် သက်မှတ်ထားသောအချိန်တွင် `azd up` ပြန် run လုပ်သော အခါ၌ မက်ဆေ့ချ်ကို အလိုအလျောက် ပုံနှိပ်ပေးမည်။ အပြည့်အစုံတပ်ဆင်မှုမလိုဘဲ hook တစ်ခုကို သီးသန့်ထဲတွင်လည်း run မည်ဆိုလျှင် စမ်းသပ်ရန် သင့်တော်သည်-
+ဒါပါပဲ—နောက်တစ်ကြိမ် `azd up`ကို run လုပ်သည့်အခါ စာတိုကို အလိုအလျောက် ပြသမည်။ စမ်းသပ်ရန်အတွက် deploy အပြည့်အစုံ မလုပ်ဘဲ hook တစ်ခုတည်းကိုလည်း run လုပ်နိုင်သည်—
 
 ```bash
 azd hooks run postdeploy
 ```
 
-အောက်ဖော်ပြပါ အဆင့်များတွင် အမှန်တကယ် အသုံးဝင်သော hooks များ (migrations, tests, validation) ကို အဆင့်အလိုက် ပြထားသည်။
+အောက်ပါအဆင့်များတွင် လက်တွေ့အသုံးပြုသည့် hook များကို ပြထားသည် (migration၊ စမ်းသပ်မှု၊ အတည်ပြုမှု) တို့ကို အဆင့်တစ်ခုစီအတွက် ဖော်ပြထားသည်။
 
-### အဆင့် 1: Pre-Provision Hooks
+### အဆင့် ၁: Pre-Provision Hook များ
 ```yaml
 # azure.yaml
 hooks:
@@ -161,13 +166,13 @@ hooks:
       ./scripts/setup-secrets.sh
 ```
 
-### အဆင့် 2: အင်ဖရားစထရပ်ချာ ဖန်တီးခြင်း
-- Infrastructure templates များ(Bicep/Terraform) ကို ဖတ်သည်
-- Azure အရင်းအမြစ်များကို ဖန်တီး သို့မဟုတ် update လုပ်သည်
-- ကွန်ယက်နှင့် လုံခြုံရေးကို ဖော်ပြသည်
-- ကြည့်ရှုခြင်းနှင့် လော့ဂ်ဖိုင်များကို စီစဉ်သည်
+### အဆင့် ၂: Infrastructure Provisioning
+- Infrastructure template များကို ဖတ်ယူသည် (Bicep/Terraform)
+- Azure အရင်းအမြစ်များကို ဖန်တီးခြင်း သို့မဟုတ် အပ်ဒိတ်လုပ်ခြင်း
+- networking နှင့် security ကို စီစဉ်သတ်မှတ်ခြင်း
+- monitoring နှင့် logging ကို ပြင်ဆင်ခြင်း
 
-### အဆင့် 3: Post-Provision Hooks
+### အဆင့် ၃: Post-Provision Hook များ
 ```yaml
 hooks:
   postprovision:
@@ -180,12 +185,12 @@ hooks:
       ./scripts/configure-app-settings.ps1
 ```
 
-### အဆင့် 4: အက်ပလီကေးရှင်း ပက်ကေ့ဂ်လုပ်ခြင်း
-- အက်ပလီကေးရှင်းကုဒ်ကို ဆောက်လုပ်သည်
-- တပ်ဆင်ရေး အရာဝတ္ထုများ (deployment artifacts) ကို ဖန်တီးသည်
-- ပလက်ဖောင်းပေါ် မူတည်၍ package ပြုလုပ်သည် (containers, ZIP ဖိုင်များ, စသည်)
+### အဆင့် ၄: Application Packaging
+- Application code ကို build လုပ်ခြင်း
+- deployment artifact များ ဖန်တီးခြင်း
+- ပစ်မှတ် platform အတွက် package ပြုလုပ်ခြင်း (container၊ ZIP file စသည်တို့)
 
-### အဆင့် 5: Pre-Deploy Hooks
+### အဆင့် ၅: Pre-Deploy Hook များ
 ```yaml
 hooks:
   predeploy:
@@ -198,12 +203,12 @@ hooks:
       npm run db:migrate
 ```
 
-### အဆင့် 6: အက်ပလီကေးရှင်း တပ်ဆင်ခြင်း
-- package ပြုလုပ်ထားသော အက်ပလီကေးရှင်းများကို Azure ၀န်ဆောင်မှုများသို့ တပ်ဆင်သည်
-- config သတ်မှတ်ချက်များကို အပ်ဒိတ်လုပ်သည်
-- ၀န်ဆောင်မှုများကို စတင်/ပြန်စတင် ရန်
+### အဆင့် ၆: Application Deployment
+- package ပြုလုပ်ထားသော application များကို Azure service များသို့ deploy လုပ်ခြင်း
+- configuration setting များကို အပ်ဒိတ်လုပ်ခြင်း
+- service များကို စတင်ခြင်း/သို့မဟုတ် ပြန်လည်စတင်ခြင်း
 
-### အဆင့် 7: Post-Deploy Hooks
+### အဆင့် ၇: Post-Deploy Hook များ
 ```yaml
 hooks:
   postdeploy:
@@ -213,14 +218,14 @@ hooks:
       npm run test:integration
       
       echo "Warming up applications..."
-      curl https://${WEB_URL}/health
+      curl --fail "$WEB_URL/health"
 ```
 
-### Hook အမှားများ ကို မည်သို့ ကိုင်တွယ်မလဲ
+### Hook အမှားများကို ကိုင်တွယ်ခြင်း
 
-ပုံမှန်အားဖြင့်၊ **hook command တစ်ခုသည် non-zero exit code ဖြင့် ထွက်မည်ဆိုလျှင် azd သည် လုပ်ငန်းစဉ်အားလုံးကို ရပ်စဲသည်။** ၎င်းသည် များသောအားဖြင့် သင်လိုချင်သည့် အပြုအမူဖြစ်သည်—migrations လက်မအောင်မြင်ပါက တပ်ဆင်မှုကို ရပ်တန့်သင့်သည်၊ မတရားသော အက်ပလီကေးရှင်းကို ဖြန့်ချိရင် မမွန်ပါ။ သို့သော် ဒီလိုဆို hooks များကို ဂရုစိုက်ရေးပါ။
+ပုံမှန်အားဖြင့် **hook command တစ်ခုက သုညမဟုတ်သော code ဖြင့် ထွက်ပါက azd သည် လုပ်ဆောင်မှုတစ်ခုလုံးကို ရပ်တန့်သည်.** ဤသည်မှာ အများအားဖြင့် သင်လိုချင်သည့်အရာဖြစ်သည်—migration မအောင်မြင်ပါက ပျက်နေသော app ကို တင်ပို့မည့်အစား deploy ကို ရပ်တန့်သင့်သည်။ သို့သော် hook များကို သတိထားရေးသားရန် လိုအပ်သည်။
 
-**1. မအောင်မြင်မှုများကို ကြေငြာပြီး ရေရှည် စီမံပါ။** Hook သည် ၎င်း၏ နောက်ဆုံး command မှ non-zero exit code ပြန်ပေးပါက fail သွားသည်။ shell script များတွင် `set -e` ထည့်ပါ၊ ထို့ဖြင့် hook သည် ပထမဆုံး မအောင်မြင်သည့် command တွင် ရပ်တန့်မည်၊ တောက်လျှောက် ဆက်လက်မလုပ်ပါ။
+**၁။ မအောင်မြင်မှုကို ထင်ရှားစွာ၊ ရည်ရွယ်ချက်ရှိရှိ ဖော်ပြပါ.** နောက်ဆုံး command က သုညမဟုတ်သော exit code ကို ပြန်ပေးသည့်အခါ hook တစ်ခု မအောင်မြင်ပါ။ Shell script များတွင် `set -e` ကို ထည့်သုံးခြင်းဖြင့် ပထမဆုံး command မအောင်မြင်သည်နှင့် ရပ်တန့်စေပြီး တိတ်တဆိတ် ဆက်မလုပ်တော့ပါ—
 
 ```yaml
 hooks:
@@ -232,24 +237,24 @@ hooks:
       npm run db:migrate
 ```
 
-**2. azd ကို ရပ်တန့်ခြင်းမရှိဘဲ hook တစ်ခုက အမှား ဖြစ်ခြင်း ခွင့်ပြုပါ။** အရေးကြီးမဟုတ်သော အဆင့်များ (optional cache warm-up, best-effort notification) အတွက် `continueOnError: true` ကို သတ်မှတ်ပါ။ azd သည် အမှားကို မှတ်တမ်းတင်ပေးသော်လည်း ဆက်လက်လုပ်ဆောင်မည်-
+**၂။ azd ကို မရပ်တန့်စေဘဲ hook မအောင်မြင်နိုင်အောင် ခွင့်ပြုပါ.** အရေးမကြီးသော အဆင့်များအတွက် (ဥပမာ cache ကို ရွေးချယ်အပူပေးခြင်း၊ အတတ်နိုင်ဆုံး အသိပေးချက်ပို့ခြင်း)အတွက် `continueOnError: true`ကို သတ်မှတ်ပါ။ azd သည် မအောင်မြင်မှုကို log လုပ်သော်လည်း ဆက်လက်လုပ်ဆောင်သည်—
 
 ```yaml
 hooks:
   postdeploy:
     shell: sh
     continueOnError: true         # a failure here won't fail 'azd up'
-    run: curl -f https://${WEB_URL}/warmup || echo "Warm-up skipped"
+    run: curl -f "$WEB_URL/warmup"
 ```
 
-**3. ပြီးပြည့်စုံ run မလုပ်ခင် hook များကို သီးခြား စမ်းသပ်ပါ။** hook ကို debug ဖို့ `azd up` run မလုပ်ဘဲ သီးခြား run လို့ ရသည်၊ ထိုနည်းဖြင့် အချိန်တိုအတွင်း iteration လုပ်လို့လွယ်ကူသည်-
+**၃။ အပြည့်အစုံ မလုပ်ဆောင်မီ hook များကို သီးခြားစမ်းသပ်ပါ.** hook တစ်ခုကို ပြဿနာရှာရန် `azd up` ကို run လုပ်စရာမလိုပါ—၎င်းကို သီးခြား run လုပ်ပြီး လျင်မြန်စွာ ပြင်ဆင်စမ်းသပ်ပါ—
 
 ```bash
-azd hooks run predeploy          # predeploy hook ကိုသာ လည်ပတ်သည်
+azd hooks run predeploy          # runs the matching project/service hooks
 azd hooks run postdeploy --service api
 ```
 
-**4. OS အလိုက် shell များကို သတိထားပါ။** `shell: pwsh` ကို အသုံးပြုထားသော hook တစ်ခုသည် PowerShell ကို ထည့်ထားသည့် စက်ပစ္စည်းပေါ်တွင်သာ ဖတ်နိုင်သည် (CI agent များပါဝင်သည်။) ပိုမိုကျယ်ပြန့်သော portability အတွက် `shell: sh` ကို အသုံးပြုပါ၊ သို့မဟုတ် `windows` နှင့် `posix` အမျိုးအစား နှစ်မျိုးကို ပံ့ပိုးပါ။
+**၄။ OS အလိုက် ကွဲပြားသော shell များကို သတိပြုပါ.** အသုံးပြုသော hook တစ်ခုသည် `shell: pwsh` ၎င်းကို run လုပ်မည့်စက်တွင် PowerShell ထည့်သွင်းထားရန် လိုအပ်သည် (CI agent များအပါအဝင်)။ အကျယ်ပြန့်ဆုံး တွဲဖက်အသုံးပြုနိုင်မှုအတွက် `shell: sh` ကို အသုံးပြုပါ၊ သို့မဟုတ် `windows` နှင့် `posix` ပုံစံနှစ်မျိုးလုံးကို ပံ့ပိုးပါ—
 
 ```yaml
 hooks:
@@ -262,63 +267,63 @@ hooks:
       run: ./scripts/setup.ps1
 ```
 
-> **အမှားရှာဖွေရေး အကြံပြုချက်:** hook command line ပြည့်စုံနှင့် ထုတ်လွှင့်ချက်အားလုံးကို ကြည့်ရန် `--debug` ဖြင့် မည်သည့် azd command ကိုမဆို run ပါ။ ဒါက hook သည် ဒေသတွင် အလုပ်လုပ်သော်လည်း CI တွင် မအောင်မြင်သည့် အခါ အတော်အသင့် အရေးကြီးသည်။
+> **ပြဿနာရှာဖွေရေး အကြံပြုချက်:** မည်သည့် azd command ကိုမဆို `--debug` ဖြင့် run လုပ်ပါက hook command အပြည့်အစုံနှင့် ၎င်း၏ output အားလုံးကို မြင်ရမည်—local တွင် အလုပ်လုပ်သော်လည်း CI တွင် မအောင်မြင်သော hook ကို ရှာဖွေရာတွင် အလွန်အသုံးဝင်သည်။
 
-## 🎛️ တပ်ဆင်မှု ဖွဲ့စည်းမှုများ
+## 🎛️ Deployment Configuration
 
-### ၀န်ဆောင်မှုအလိုက် တပ်ဆင်မှု သတ်မှတ်ချက်များ
+### Service အလိုက် Deployment Setting များ
 ```yaml
 # azure.yaml
 services:
   web:
     project: ./src/web
     host: staticwebapp
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    dist: dist
     
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
     env:
-      - name: NODE_ENV
-        value: production
-      - name: API_VERSION
-        value: "1.0.0"
+      NODE_ENV: production
+      API_VERSION: "1.0.0"
         
   worker:
     project: ./src/worker
     host: function
-    runtime: node
-    buildCommand: npm install --production
+    language: js
 ```
 
-### ပတ်ဝန်းကျင် အလိုက် ပြင်ဆင်ချက်များ
+### Environment အလိုက် Configuration များ
+
+ဤအရာများသည် ဒေသတွင်းရှိ azd value များသာဖြစ်သည်။ Infrastructure/နှင့် runtime configuration သို့ အတိအလင်း ချိတ်ဆက်သတ်မှတ်ပါ။ `NODE_ENV` ပုံမှန်အားဖြင့် `production` staging deployment အပါအဝင် deploy လုပ်ထားသော Node app အတွက် ဖြစ်သည်။ deployment အဆင့်များကို ခွဲခြားရန် app သီးသန့် variable တစ်ခုကို အသုံးပြုပါ။
+
 ```bash
-# ဖွံ့ဖြိုးရေး ပတ်ဝန်းကျင်
+# Development environment
 azd env set NODE_ENV development
 azd env set DEBUG true
 azd env set LOG_LEVEL debug
 
-# စမ်းသပ် ပတ်ဝန်းကျင်
+# Staging environment
 azd env new staging
-azd env set NODE_ENV staging
+azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL info
 
-# ထုတ်လုပ်ရေး ပတ်ဝန်းကျင်
+# Production environment
 azd env new production
 azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL error
 ```
 
-## 🔧 အဆင့်မြင့် တပ်ဆင်မှု နယ်ပယ်များ
+## 🔧 အဆင့်မြင့် Deployment အခြေအနေများ
 
-### မျိုးစုံ ၀န်ဆောင်မှု အက်ပလီကေးရှင်းများ
+### Service အများအပြားပါဝင်သော Application များ
 ```yaml
 # Complex application with multiple services
 services:
@@ -354,52 +359,53 @@ services:
     host: function
 ```
 
-### Blue-Green တပ်ဆင်မှုများ
+### Blue-Green Deployment များ
+
+**လုပ်ငန်းဆောင်ရွက်မှုကို ရှင်းပြသည့် နမူနာ:** environment နှစ်ခုလုံး၊ မျှဝေသုံးစွဲသော traffic-routing အလွှာနှင့် အောက်ပါ script နှစ်ခုကို သင်ကိုယ်တိုင် ပံ့ပိုးရပါမည်။ azd သည် traffic ကို အလိုအလျောက် ပြောင်းလဲပေးခြင်း သို့မဟုတ် rollback လုပ်ရန် အဆင်သင့်ဖြစ်မဖြစ် အတည်ပြုပေးခြင်း မရှိပါ။ စမ်းသပ်မှုအောင်မြင်ပြီး rollback မလိုတော့သည်အထိ green ကို ထိန်းထားပါ။
+
 ```bash
-# အပြာရောင် ပတ်ဝန်းကျင်ကို ဖန်တီးပါ
+# Create blue environment
 azd env new production-blue
 azd up --environment production-blue
 
-# အပြာရောင် ပတ်ဝန်းကျင်ကို စမ်းသပ်ပါ
+# Test blue environment
 ./scripts/test-environment.sh production-blue
 
-# လည်ပတ်မှုကို အပြာသို့ ဦးတည်ပြောင်းပါ (DNS/Load Balancer ကို လက်ဖြင့် အပ်ဒိတ်လုပ်ရန်)
+# Switch traffic to blue (manual DNS/load balancer update)
 ./scripts/switch-traffic.sh production-blue
 
-# အစိမ်းရောင် ပတ်ဝန်းကျင်ကို ရှင်းလင်းပါ
+# Clean up green environment
 azd env select production-green
 azd down --force
 ```
 
-### Canary တပ်ဆင်မှုများ
-```yaml
-# azure.yaml - Configure traffic splitting
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    trafficSplit:
-      - revision: stable
-        percentage: 90
-      - revision: canary
-        percentage: 10
+### Canary Deployment များ
+```bash
+# Requires an existing Container App in multiple-revision mode and two
+# ready revisions. Replace placeholders with actual revision names.
+az containerapp ingress traffic set \
+  --name "<app-name>" --resource-group "<rg-name>" \
+  --revision-weight "<stable-revision>=90" "<canary-revision>=10"
 ```
 
-### အဆင့်လိုက် တပ်ဆင်မှုများ
+Traffic ခွဲဝေသတ်မှတ်ခြင်းသည် Container Apps configuration (Bicep သို့မဟုတ် Azure CLI)တွင် ပါဝင်ပြီး `azure.yaml` `trafficSplit` property မဟုတ်ပါ။ Preview/provisioning နှင့် နောက်ပိုင်း deploy များတွင် သင်ရွေးချယ်ထားသော revision mode နှင့် routing rule များကို ထိန်းသိမ်းထားရမည်။
+
+### အဆင့်လိုက် Deployment များ
 ```bash
 #!/bin/bash
 # deploy-staged.sh
+set -e
 
 echo "Deploying to development..."
 azd env select dev
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running dev tests..."
 ./scripts/test-environment.sh dev
 
 echo "Deploying to staging..."
 azd env select staging
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running staging tests..."
 ./scripts/test-environment.sh staging
@@ -409,43 +415,38 @@ read -p "Deploy to production? (y/N): " confirm
 if [[ $confirm == [yY] ]]; then
     echo "Deploying to production..."
     azd env select production
-    azd up --confirm-with-no-prompt
+    azd up --no-prompt
     
     echo "Running production smoke tests..."
     ./scripts/test-environment.sh production
 fi
 ```
 
-## 🐳 ကွန်တိန်နာ တပ်ဆင်မှုများ
+## 🐳 Container Deployment များ
 
-### Container App တပ်ဆင်မှုများ
+### Container App Deployment များ
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        BUILD_VERSION: ${BUILD_VERSION}
-        NODE_ENV: production
+        - BUILD_VERSION=${BUILD_VERSION}
+        - NODE_ENV=production
     env:
-      - name: DATABASE_URL
-        value: ${DATABASE_URL}
-    secrets:
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-    scale:
-      minReplicas: 1
-      maxReplicas: 10
+      NODE_ENV: production
 ```
 
-### Multi-Stage Dockerfile အထူးပြုပြင်မှု
+runtime secret များကို `configuration.secrets`/`secretRef` (သို့မဟုတ် Key Vault reference များဖြင့်) ပြင်ဆင်သတ်မှတ်ပြီး Container App infrastructure တွင် `template.scale` ကို အသုံးပြုကာ scaling ကို စီစဉ်ပါ။ Service-level `secrets` သို့မဟုတ် `scale` property များကို `azure.yaml`.
+
+### တွင် မိမိစိတ်ကြိုက် ထည့်မသတ်မှတ်ပါနှင့်
 ```dockerfile
 # Dockerfile
-FROM node:18-alpine AS base
+FROM node:22-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 
@@ -455,11 +456,12 @@ COPY . .
 CMD ["npm", "run", "dev"]
 
 FROM base AS build
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npm run build
+RUN npm prune --omit=dev
 
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
@@ -468,79 +470,91 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-## ⚡ ဖျော်ဖြေရေး အကောင်အထည်ဖော်မှု တိုးတက်စေခြင်း
+## ⚡ စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
 
-### ၀န်ဆောင်မှုအလိုက် တပ်ဆင်မှုများ
+### Service အလိုက် Deployment များ
 ```bash
-# ပိုမိုလျင်မြန်စွာ ပြန်လည်ပြင်ဆင်စမ်းသပ်နိုင်ရန် ဝန်ဆောင်မှုတစ်ခုကို တပ်ဆင်ပါ
-azd deploy --service web
-azd deploy --service api
+# Deploy a specific service for faster iteration
+azd deploy web
+azd deploy api
 
-# ဝန်ဆောင်မှုအားလုံးကို တပ်ဆင်ပါ
+# Deploy all services
 azd deploy
 ```
 
-### Build Caching
+### Build Cache အသုံးပြုခြင်း
 ```yaml
-# azure.yaml - Configure build commands
+# azure.yaml fragment - assumes package.json has a build script
 services:
   web:
     project: ./src/web
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    host: appservice
+    dist: dist
 ```
 
-### ကုဒ် တပ်ဆင်မှုများကို ထိရောက်စေခြင်း
+ပုံမှန် Node workflow သည် package script များကို အသုံးပြုပြီး service `prepackage` hook များက လိုအပ်သော အဆင့်များကို ထပ်ထည့်နိုင်သည်။ Docker layer caching သည် service build command သတ်မှတ်ခြင်းနှင့် သီးခြားဖြစ်သည်။
+
+### Code Deployment များကို ထိရောက်စေခြင်း
 ```bash
-# ကုဒ်သာပြောင်းလဲမှုများအတွက် azd up မဟုတ်၊ azd deploy ကို အသုံးပြုပါ
-# ဤသည်သည် အခြေခံအဆောက်အအုံ ချမှတ်ခြင်းကို ကျော်လွှားပြီး ပိုမိုမြန်ဆန်သည်
+# Use azd deploy (not azd up) for code-only changes
+# This skips infrastructure provisioning and is much faster
 azd deploy
 
-# အမြန်ဆုံး ထပ်ခေါ်ပြင်ဆင်ရန် သီးခြား ဝန်ဆောင်မှုကို တင်ပို့ပါ
-azd deploy --service api
+# Deploy specific service for fastest iteration
+azd deploy api
 ```
 
-## 🔍 တပ်ဆင်မှု ကြည့်ရှုခြင်း
+## 🔍 Deployment ကို စောင့်ကြည့်ခြင်း
 
-### တကယ်တိုင် အချိန်ဖြင့် တပ်ဆင်မှု ကြည့်ရှုခြင်း
+### Deployment ကို အချိန်နှင့်တစ်ပြေးညီ စောင့်ကြည့်ခြင်း
 ```bash
-# အချိန်နှင့်တပြေးညီ အက်ပလီကေးရှင်းကို စောင့်ကြည့်ပါ
+# Monitor application in real-time
 azd monitor --live
 
-# အက်ပလီကေးရှင်းလော့ဂ်များကို ကြည့်ပါ
+# View application logs
 azd monitor --logs
 
-# တပ်ဆင်မှုအခြေအနေကို စစ်ဆေးပါ
+# Check deployment status
 azd show
 ```
 
-### Health Checks
-```yaml
-# azure.yaml - Configure health checks
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    healthCheck:
-      path: /health
-      interval: 30s
-      timeout: 10s
-      retries: 3
+### Health Check များ
+```bicep
+// Partial Container App container definition:
+// merge into properties.template.containers[] in your Bicep resource.
+probes: [
+  {
+    type: 'Readiness'
+    httpGet: {
+      path: '/health'
+      port: 3000
+      scheme: 'HTTP'
+    }
+    initialDelaySeconds: 10
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  }
+]
 ```
 
-### တပ်ဆင်မှုပြီးနောက် အတည်ပြုခြင်း
+သင့် app တွင် `/health`ကို အကောင်အထည်ဖော်ထားရမည်။ azd က ၎င်းကို အလိုအလျောက် ပံ့ပိုးပေးခြင်း မရှိပါ။ ယေဘုယျသုံးနိုင်သော `azure.yaml` `healthCheck` service property မရှိပါ။
+
+### Deployment ပြီးနောက် အတည်ပြုခြင်း
 ```bash
 #!/bin/bash
 # scripts/validate-deployment.sh
+set -e
 
 echo "Validating deployment..."
 
-# လျှောက်လွှာ၏ ကျန်းမာရေးကို စစ်ဆေးပါ
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Check application health
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
 echo "Testing web application..."
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Web application is healthy"
 else
     echo "❌ Web application health check failed"
@@ -548,7 +562,7 @@ else
 fi
 
 echo "Testing API..."
-if curl -f "$API_URL/health"; then
+if curl -f "$API_URL/lists"; then
     echo "✅ API is healthy"
 else
     echo "❌ API health check failed"
@@ -561,82 +575,52 @@ npm run test:integration
 echo "✅ Deployment validation completed successfully"
 ```
 
-## 🔐 လုံခြုံရေး စဉ်းစားချက်များ
+## 🔐 Security ဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ
 
-### Secrets စီမံခန့်ခွဲမှု
+### Secret များကို စီမံခန့်ခွဲခြင်း
 ```bash
-# လျှို့ဝှက်ချက်များကို လုံခြုံစိတ်ချစွာ သိမ်းဆည်းပါ
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set JWT_SECRET "$(openssl rand -base64 64)" --secret
-azd env set API_KEY "your-api-key" --secret
-
-# azure.yaml တွင် လျှို့ဝှက်ချက်များကို ကိုးကားပါ
+# Interactive Key Vault reference setup; requires appropriate vault permissions
+azd env set-secret DATABASE_PASSWORD
+azd env set-secret JWT_SECRET
+azd env set-secret API_KEY
 ```
 
-```yaml
-services:
-  api:
-    secrets:
-      - name: database-password
-        value: ${DATABASE_PASSWORD}
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-```
+`azd env set ... --secret` သည် မမှန်ကန်ပါ။ ပုံမှန် environment value များကို local တွင် plaintext အဖြစ် သိမ်းဆည်းသည်။ read command များက ၎င်းတို့ကို ဖုံးကွယ်ပေးမည်ဟု မယူဆပါနှင့်။ အထက်ပါ command များသည် Key Vault reference များကို သိမ်းဆည်းပေးသော်လည်း သင့် infrastructure/application က secret များကို ဆက်လက်အသုံးပြုရပြီး runtime identity ကိုလည်း ဝင်ရောက်ခွင့်ပေးရမည်။
 
-### ကွန်ယက် လုံခြုံရေး
-```yaml
-# azure.yaml - Configure network security
-infra:
-  parameters:
-    enablePrivateEndpoints: true
-    allowedIPs:
-      - "203.0.113.0/24"  # Office IP range
-      - "198.51.100.0/24" # VPN IP range
-```
+### Network Security
+Bicep တွင် network parameter များကို သတ်မှတ်အသုံးပြုပြီး `infra/main.parameters.json`တွင် ချိတ်ဆက်သတ်မှတ်ပါ။ ယေဘုယျသုံးနိုင်သော `infra.parameters` overlay သည် `azure.yaml`တွင် မရှိပါ။ ဥပမာစာရွက်စာတမ်းတွင် သုံးထားသော range `203.0.113.0/24` နှင့် `198.51.100.0/24` တို့သည် အမှန်တကယ် office/VPN network များ မဟုတ်ပါ။ ခွင့်ပြုထားသော network range များဖြင့် အစားထိုးပါ။
 
-### Identity နှင့် Access စီမံခန့်ခွဲမှု
-```yaml
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    identity:
-      type: systemAssigned
-    keyVault:
-      - name: app-secrets
-        secrets:
-          - database-connection
-          - external-api-key
-```
+### Identity နှင့် Access Management
+Container App ၏ `identity` ကို Bicep တွင် ဖွင့်ပြီး vault scope တွင် လိုအပ်သော Key Vault data-plane role ကို သတ်မှတ်ပါ။ ထို resource တွင် အမည်သတ်မှတ်ထားသော Key Vault-backed secret များနှင့် runtime reference များကို ပြင်ဆင်ပါ။ `identity` နှင့် `keyVault` တို့သည် ယေဘုယျ azd service property များ မဟုတ်ပါ။ ကြည့်ရန် [Authentication နှင့် Managed Identity](../chapter-03-configuration/authsecurity.md).
 
-## 🚨 ပြန်လည်ယူဆောင်ရေး မဟာဗျူဟာများ
+## 🚨 Rollback နည်းဗျူဟာများ
 
-### အမြန် ပြန်လည်ယူဆောင်ခြင်း
+### လျင်မြန်စွာ Rollback လုပ်ခြင်း
 ```bash
-# AZD တွင် အလိုအလျောက် rollback မရှိပါ။ အကြံပြုနည်းလမ်းများ:
+# AZD doesn't have built-in rollback. Recommended approaches:
 
-# Option 1: Git မှ ထပ်မံတင်သွင်းခြင်း (အကြံပြု)
-git revert HEAD  # ပြဿနာဖြစ်သော commit ကို ပြန်လှန်ပါ။
+# Option 1: Redeploy from Git (recommended)
+git revert HEAD  # Revert the problematic commit
 git push
 azd deploy
 
-# Option 2: သတ်မှတ် commit ကို ထပ်မံတင်သွင်းခြင်း
-git checkout <previous-commit-hash>
+# Option 2: Redeploy specific commit
+git checkout "<previous-commit-hash>"
 azd deploy
 git checkout main
 ```
 
-### အင်ဖရားစထရပ်ခ်ာ ပြန်လည်ယူဆောင်ခြင်း
+### Infrastructure ကို Rollback လုပ်ခြင်း
 ```bash
-# အသုံးချမတိုင်ခင် အခြေခံအဆောက်အအုံ ပြောင်းလဲမှုများကို ကြိုကြည့်ပါ
+# Preview infrastructure changes before applying
 azd provision --preview
 
-# အခြေခံအဆောက်အအုံ ပြန်လှန်ရန် ဗားရှင်းထိန်းချုပ်မှုကို အသုံးပြုပါ:
-git revert HEAD  # အခြေခံအဆောက်အအုံ ပြောင်းလဲမှုများကို မူလအခြေအနေသို့ ပြန်လှန်ပါ
-azd provision    # ယခင် အခြေခံအဆောက်အအုံ အခြေအနေကို အသုံးချပါ
+# For infrastructure rollback, use version control:
+git revert HEAD  # Revert infrastructure changes
+azd provision    # Apply previous infrastructure state
 ```
 
-### ဒေတာဘေ့စ် Migration ပြန်လည်ယူဆောင်ခြင်း
+### Database Migration ကို Rollback လုပ်ခြင်း
 ```bash
 #!/bin/bash
 # scripts/rollback-database.sh
@@ -650,21 +634,21 @@ npm run db:validate
 echo "Database rollback completed"
 ```
 
-## 📊 တပ်ဆင်မှု Metrics
+## 📊 Deployment အချက်အလက်များ
 
-### တပ်ဆင်မှု တန်ဖိုးစစ်ဆေးမှု ကို တစ်ဆင့်တက် ကောက်ယူခြင်း
+### Deployment စွမ်းဆောင်ရည်ကို မှတ်တမ်းတင်ခြင်း
 ```bash
-# လက်ရှိ တပ်ဆင်မှု အခြေအနေကို ကြည့်ရန်
+# View current deployment status
 azd show
 
-# Application Insights ဖြင့် အပလီကေးရှင်းကို စောင့်ကြည့်ရန်
+# Monitor application with Application Insights
 azd monitor --overview
 
-# တိုက်ရပ် မီထရစ်များကို ကြည့်ရန်
+# View live metrics
 azd monitor --live
 ```
 
-### ကိုယ်ပိုင် Metrics စုဆောင်းခြင်း
+### စိတ်ကြိုက် Metric များ စုဆောင်းခြင်း
 ```yaml
 # azure.yaml - Configure custom metrics
 hooks:
@@ -681,32 +665,32 @@ hooks:
         -d "{\"timestamp\": $DEPLOY_TIME, \"service_count\": $SERVICE_COUNT}"
 ```
 
-## 🎯 အကောင်းဆုံး အကျင့်များ
+## 🎯 အကောင်းဆုံးလုပ်ထုံးလုပ်နည်းများ
 
-### 1. ပတ်ဝန်းကျင် တင်းကျပ်မှု
+### ၁။ Environment များ တစ်သမတ်တည်းဖြစ်စေခြင်း
 ```bash
-# နာမည်ပေးရာတွင် စနစ်တကျ တစ်ပုံတည်း အသုံးပြုပါ
+# Use consistent naming
 azd env new dev-$(whoami)
 azd env new staging-$(git rev-parse --short HEAD)
 azd env new production-v1
 
-# ပတ်ဝန်းကျင်များ၏ တန်းတူဖြစ်မှုကို ထိန်းသိမ်းပါ
+# Maintain environment parity
 ./scripts/sync-environments.sh
 ```
 
-### 2. အင်ဖရားစထရက်ချာ အတည်မပြုခြင်း
+### ၂။ Infrastructure ကို အတည်ပြုခြင်း
 ```bash
-# တပ်ဆင်မီ အင်ဖရာပြုပြင်ပြောင်းလဲမှုများကို ကြိုကြည့်ပါ
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# ARM/Bicep linting ကို အသုံးပြုပါ
+# Use ARM/Bicep linting
 az bicep lint --file infra/main.bicep
 
-# Bicep သဒ္ဒါကို စစ်ဆေး၍ အတည်ပြုပါ
+# Validate Bicep syntax
 az bicep build --file infra/main.bicep
 ```
 
-### 3. စမ်းသပ်မှု ပေါင်းစည်းမှု
+### ၃။ စမ်းသပ်မှု ပေါင်းစည်းခြင်း
 ```yaml
 hooks:
   predeploy:
@@ -735,74 +719,80 @@ hooks:
       npm run test:smoke
 ```
 
-### 4. စာတမ်းရေးခြင်းနှင့် လော့ဂ်တင်ခြင်း
+### ၄။ စာရွက်စာတမ်းနှင့် Logging
 ```bash
-# ဖြန့်ချိခြင်း လုပ်ထုံးလုပ်နည်းများကို မှတ်တမ်းတင်ပါ
+# Document deployment procedures
 echo "# Deployment Log - $(date)" >> DEPLOYMENT.md
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)" >> DEPLOYMENT.md
 echo "Services deployed: $(azd show --output json | jq -r '.services | keys | join(", ")')" >> DEPLOYMENT.md
 ```
 
-## နောက်ဆက်တွဲ အဆင့်များ
+## နောက်တစ်ဆင့်များ
 
-- [အရင်းအမြစ်များ တပ်ဆင်ခြင်း](provisioning.md) - အင်ဖရားစထရပ်ခ်ာ စီမံခန့်ခွဲမှုကို နက်နက်ရှိုင်းရှိုင်း လေ့လာရန်
-- [တပ်ဆင်မှုမပြုလုပ်မီ စီမံကိန်းဆွဲခြင်း](../chapter-06-pre-deployment/capacity-planning.md) - သင့်တပ်ဆင်မှု မဟာဗျူဟာကို စီစဉ်ရန်
-- [ပုံမှန် ပြဿနာများ](../chapter-07-troubleshooting/common-issues.md) - တပ်ဆင်မှု ပြဿနာများကို ဖြေရှင်းရန်
-- [အကောင်းဆုံး အကျင့်များ](../chapter-07-troubleshooting/debugging.md) - ထုတ်လုပ်မှုအဆင်သင့် တပ်ဆင်မှု မဟာဗျူဟာများ
+- [အရင်းအမြစ်များ စီမံပံ့ပိုးခြင်း](provisioning.md) - Infrastructure စီမံခန့်ခွဲမှုကို အသေးစိတ်လေ့လာပါ
+- [Deployment မတိုင်မီ စီစဉ်ခြင်း](../chapter-06-pre-deployment/capacity-planning.md) - သင့် deployment နည်းဗျူဟာကို စီစဉ်ပါ
+- [အဖြစ်များသော ပြဿနာများ](../chapter-07-troubleshooting/common-issues.md) - Deployment ပြဿနာများကို ဖြေရှင်းပါ
+- [အကောင်းဆုံးလုပ်ထုံးလုပ်နည်းများ](../chapter-07-troubleshooting/debugging.md) - Production အတွက် အသင့်ဖြစ်သော deployment နည်းဗျူဟာများ
 
-## 🎯 လက်တွေ့ တပ်ဆင်မှု လေ့ကျင့်ခန်းများ
+## 🎯 လက်တွေ့ Deployment လေ့ကျင့်ခန်းများ
 
-### လေ့ကျင့်ခန်း 1: အပိုင်းပိုင်း တပ်ဆင်မှု လုပ်ငန်းစဉ် (20 မိနစ်)
-**ရည်မှန်းချက်**: ပြည့်စုံတပ်ဆင်မှုနှင့် အပိုင်းပိုင်း တပ်ဆင်မှု အကြား ကွာခြားချက်ကို ကျွမ်းကျင်ရန်
+### လေ့ကျင့်ခန်း ၁: အဆင့်လိုက် Deployment Workflow (မိနစ် ၂၀)
+**ရည်မှန်းချက်**: အပြည့်အစုံနှင့် အဆင့်လိုက် deployment များ၏ ကွာခြားချက်ကို ကျွမ်းကျင်စွာ နားလည်ရန်
+
+**စတင်ရန် လိုအပ်ချက်များ:** Bash၊ Node.js 22၊ Git၊ azd sign-in နှင့် deployment ခွင့်ပြုချက်ရှိသော Azure subscription တစ်ခု။ Directory အသစ်တစ်ခုတွင် လုပ်ဆောင်ပါ။ ငွေကောက်ခံနိုင်သော App Service/နှင့် Cosmos DB အရင်းအမြစ်များကို မျှော်မှန်းထားပါ။ ကြာချိန်သည် region နှင့် template ပေါ်မူတည်သည်။
 
 ```bash
-# အစပိုင်း စတင် တပ်ဆင်ခြင်း
+# Initial deployment
 mkdir deployment-practice && cd deployment-practice
-azd init --template todo-nodejs-mongo
-azd up
+azd init --template todo-nodejs-mongo .
+time azd up
 
-# အစပိုင်း တပ်ဆင်မှု အချိန်ကို မှတ်တမ်းတင်ပါ
+# Record initial deployment time
 echo "Full deployment: $(date)" > deployment-log.txt
 
-# ကုဒ်ကို ပြောင်းလဲပါ
-echo "// Updated $(date)" >> src/api/src/server.js
+# Make a code change
+echo "// Updated $(date)" >> src/api/src/index.ts
 
-# ကုဒ်ပဲ တင်ပို့ပါ (လျင်မြန်)
+# Deploy only code (fast)
 time azd deploy
 echo "Code-only deployment: $(date)" >> deployment-log.txt
 
-# အချိန်များကို နှိုင်းယှဉ်ပါ
+# Compare times
 cat deployment-log.txt
 
-# ရှင်းလင်းပါ
+# Clean up
 azd down --force --purge
 ```
 
-**အောင်မြင်မှုပေါင်းကောက်ချက်များ:**
-- [ ] ပြည့်စုံတပ်ဆင်မှုတွင် 5-15 မိနစ် ကြာမြင့်တယ်
-- [ ] ကုဒ်-만်သာ တပ်ဆင်မှုတွင် 2-5 မိနစ် ကြာမြင့်တယ်
-- [ ] ကုဒ်ပြောင်းလဲမှုများသည် တပ်ဆင်ထားသော အက်ပလီကေးရှင်းတွင် ပြသနာမရှိ ပြောင်းလဲသည်
-- [ ] `azd deploy` ပြုလုပ်ပြီးနောက် အင်ဖရားစထရပ်ခ်ာ မပြောင်းလဲပါ
+**အောင်မြင်မှု သတ်မှတ်ချက်များ:**
+- [ ] command နှစ်ခုစလုံးအတွက် ကြာချိန်ကို မှတ်တမ်းတင်ပါ (ကြာချိန်ကို အာမခံ၍ မရပါ)
+- [ ] command နှစ်ခုစလုံး အောင်မြင်စွာ ပြီးဆုံးသည်
+- [ ] API သည် ပုံမှန်အလုပ်လုပ်နေဆဲဖြစ်သည်။ comment သာပြောင်းလဲခြင်းသည် UI တွင် မြင်သာသော ပြောင်းလဲမှု မဟုတ်ပါ
+- [ ] ပြီးနောက် infrastructure မပြောင်းလဲပါ `azd deploy`
 
-**သင်ယူရလဒ်**: `azd deploy` သည် ကုဒ်ပြောင်းလဲမှုများအတွက် `azd up` ထက် 50-70% မြန်သည်
+**သင်ယူမှု ရလဒ်**: `azd deploy` သည် infrastructure provisioning ကို ကျော်သွားသည်။ သတ်မှတ်ထားသော ရာခိုင်နှုန်းအတိုင်း ပိုမိုမြန်မည်ဟု မယူဆဘဲ တိုင်းတာထားသော ကြာချိန်များကို နှိုင်းယှဉ်ပါ။
 
-### လေ့ကျင့်ခန်း 2: ကိုယ်ပိုင် တပ်ဆင်မှု Hooks များ (30 မိနစ်)
-**ရည်မှန်းချက်**: အကြိုနှင့် အကြောင်းပြီးနောက် တပ်ဆင်မှု အလိုအလျောက် စနစ်များကို တည်ဆောက်ခြင်း
+### လေ့ကျင့်ခန်း ၂: Custom Deployment Hook များ (မိနစ် ၃၀)
+**ရည်မှန်းချက်**: deployment မတိုင်မီနှင့် ပြီးနောက် အလိုအလျောက်လုပ်ဆောင်မှုကို အကောင်အထည်ဖော်ရန်
+
+**စတင်ရန် လိုအပ်ချက်များ:** စတင်ပြင်ဆင်ပြီးသော `deployment-practice` အထက်ပါ project။ ၎င်းကို ရှင်းလင်းဖယ်ရှားပြီးပါက code-only deployment ကို မစမ်းသပ်မီ `azd up` ကို ထပ်မံလုပ်ဆောင်ပါ။ အောက်ပါ validation တွင် မရှိသော root `test:unit` script ကို မသုံးဘဲ API ၏ အမှန်တကယ် build script ကို အသုံးပြုသည်။ Template ၏ API test များအတွက် database အသုံးပြုခွင့်ကို ပြင်ဆင်ထားရန် လိုအပ်ပြီး ၎င်းတို့သည် သီးခြား unit test များ မဟုတ်ပါ။
 
 ```bash
-# Deploy မတိုင်ခင် အတည်ပြု စစ်ဆေးရေး script တစ်ခု ဖန်တီးပါ
+# Create pre-deploy validation script
 mkdir -p scripts
 cat > scripts/pre-deploy-check.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "⚠️ Running pre-deployment checks..."
 
-# စမ်းသပ်မှုများ အောင်မြင်ကြောင်း စစ်ဆေးပါ
-if ! npm run test:unit; then
-    echo "❌ Tests failed! Aborting deployment."
+# Install API dependencies and check its actual lint/TypeScript build
+npm --prefix src/api ci
+if ! npm --prefix src/api run build; then
+    echo "❌ Build validation failed! Aborting deployment."
     exit 1
 fi
 
-# commit မလုပ်ရသေးသည့် ပြောင်းလဲမှုများ ရှိမရှိ စစ်ဆေးပါ
+# Check for uncommitted changes
 if [[ -n $(git status -s) ]]; then
     echo "⚠️ Warning: Uncommitted changes detected"
 fi
@@ -812,14 +802,15 @@ EOF
 
 chmod +x scripts/pre-deploy-check.sh
 
-# Deploy ပြီးနောက် smoke test တစ်ခု ဖန်တီးပါ
+# Create post-deploy smoke test
 cat > scripts/post-deploy-test.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "💨 Running smoke tests..."
 
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
 
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Health check passed!"
 else
     echo "❌ Health check failed!"
@@ -831,8 +822,11 @@ EOF
 
 chmod +x scripts/post-deploy-test.sh
 
-# azure.yaml ဖိုင်ထဲသို့ hooks များ ထည့်ပါ
-cat >> azure.yaml << 'EOF'
+# Merge the following into the EXISTING azure.yaml using your editor.
+# If hooks already exists, merge its children; never append a duplicate YAML key.
+```
+
+```yaml
 
 hooks:
   predeploy:
@@ -842,23 +836,26 @@ hooks:
   postdeploy:
     shell: sh
     run: ./scripts/post-deploy-test.sh
-EOF
+```
 
-# hooks အသုံးပြု၍ deployment ကို စမ်းသပ်ပါ
+```bash
+# Test deployment with hooks
 azd deploy
 ```
 
-**အောင်မြင်မှုပေါင်းကောက်ချက်များ:**
-- [ ] Pre-deploy script သည် တပ်ဆင်မှုမပြုမီ အလုပ်လုပ်သည်
-- [ ] စမ်းသပ်မှု မအောင်မြင်ပါက တပ်ဆင်မှု ပယ်ဖျက်သည်
-- [ ] Post-deploy smoke test သည် အခြေအနေကို အတည်ပြုသည်
-- [ ] Hooks များသည် မှန်ကန်သော အ순ာတွင် အကောင်အထည်ဖော်သည်
+**အောင်မြင်မှု သတ်မှတ်ချက်များ:**
+- [ ] Pre-deploy script သည် deployment မတိုင်မီ အလုပ်လုပ်သည်
+- [ ] Build validation မအောင်မြင်ပါက deployment ရပ်တန့်သည်
+- [ ] Post-deploy smoke test သည် health ကို အတည်ပြုသည်
+- [ ] Hook များသည် မှန်ကန်သော အစီအစဉ်အတိုင်း အလုပ်လုပ်သည်
 
-### လေ့ကျင့်ခန်း 3: မျိုးစုံ ပတ်ဝန်းကျင် တပ်ဆင်မှု မဟာဗျူဟာ (45 မိနစ်)
-**ရည်မှန်းချက်**: အဆင့်လိုက် တပ်ဆင်မှု လုပ်ငန်းစဉ် (dev → staging → production) ကို တည်ဆောက်ခြင်း
+### လေ့ကျင့်ခန်း ၃: Environment အများအပြားအတွက် Deployment နည်းဗျူဟာ (မိနစ် ၄၅)
+**ရည်မှန်းချက်**: အဆင့်လိုက် deployment workflow ကို အကောင်အထည်ဖော်ရန် (dev → staging → production)
+
+**စတင်ရန်အခြေအနေ:** အစပြုသတ်မှတ်ပြီးသား todo ပရောဂျက်တစ်ခုတည်းကို `jq`. အောက်ပါ environment များကို အမှန်တကယ် subscription/တည်နေရာတန်ဖိုးများ (သို့မဟုတ် သတ်မှတ်ပါ `AZURE_SUBSCRIPTION_ID`/`AZURE_LOCATION` တစ်ခုစီတွင်) **မတိုင်မီ** no-prompt workflow ကို လုပ်ဆောင်ပါ။ ပျောက်ဆုံးနေသောတန်ဖိုးများကို ကိုယ်တိုင်ဖြည့်သွင်းမည့်အစား ၎င်းသည် ရည်ရွယ်ချက်ရှိရှိ မအောင်မြင်စေပါသည်။ အမှန်တကယ် production subscription မဟုတ်ဘဲ စွန့်ပစ်အသုံးပြုနိုင်သော လေ့ကျင့်ရေး environment များကိုသာ အသုံးပြုပါ။
 
 ```bash
-# တပ်ဆင်ရေး script တစ်ခု ဖန်တီးရန်
+# Create deployment script
 cat > deploy-staged.sh << 'EOF'
 #!/bin/bash
 set -e
@@ -866,25 +863,25 @@ set -e
 echo "🚀 Staged Deployment Workflow"
 echo "=============================="
 
-# အဆင့် ၁: dev ပတ်ဝန်းကျင်သို့ တပ်ဆင်ပါ
+# Step 1: Deploy to dev
 echo "
 🛠️ Step 1: Deploying to development..."
 azd env select dev
 azd up --no-prompt
 
 echo "Running dev tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# အဆင့် ၂: staging ပတ်ဝန်းကျင်သို့ တပ်ဆင်ပါ
+# Step 2: Deploy to staging
 echo "
 🔍 Step 2: Deploying to staging..."
 azd env select staging
 azd up --no-prompt
 
 echo "Running staging tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# အဆင့် ၃: production အတွက် လက်ဖြင့် အတည်ပြုပါ
+# Step 3: Manual approval for production
 echo "
 ✅ Dev and staging deployments successful!"
 read -p "Deploy to production? (yes/no): " confirm
@@ -896,7 +893,7 @@ if [[ $confirm == "yes" ]]; then
     azd up --no-prompt
     
     echo "Running production smoke tests..."
-    curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+    curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
     
     echo "
 ✅ Production deployment completed!"
@@ -907,74 +904,90 @@ EOF
 
 chmod +x deploy-staged.sh
 
-# ပတ်ဝန်းကျင်များ ဖန်တီးပါ
-azd env new dev
-azd env new staging
-azd env new production
+# Create environments
+# Reuse existing dev if you completed Exercise 1; create unused environments
+azd env select dev
+azd env new staging --subscription "<subscription-id>" --location eastus2
+azd env new production --subscription "<subscription-id>" --location eastus2
 
-# အဆင့်လိုက် တပ်ဆင်မှု လည်ပတ်ပါ
+# Run staged deployment
 ./deploy-staged.sh
+
+# After verification, delete each disposable deployment (review prompts)
+azd down --environment dev
+azd down --environment staging
+azd down --environment production
 ```
 
-**အောင်မြင်မှုပေါင်းကောက်ချက်များ:**
-- [ ] Dev ပတ်ဝန်းကျင် အောင်မြင်စွာ တပ်ဆင်နိုင်သည်
-- [ ] Staging ပတ်ဝန်းကျင် အောင်မြင်စွာ တပ်ဆင်နိုင်သည်
-- [ ] ထုတ်လုပ်ရေးအတွက် လက်မှတ်လက်ခံခြင်း လိုအပ်သည်
-- [ ] ပတ်ဝန်းကျင်အားလုံးတွင် ရှိသည့် health checks များ အလုပ်လုပ်သည်
-- [ ] လိုအပ်ပါက ပြန်လည်ယူဆောင်နိုင်သည်
+**အောင်မြင်မှု စံသတ်မှတ်ချက်များ:**
+- [ ] Dev environment ကို အောင်မြင်စွာ deploy လုပ်နိုင်သည်
+- [ ] Staging environment ကို အောင်မြင်စွာ deploy လုပ်နိုင်သည်
+- [ ] Production အတွက် ကိုယ်တိုင်အတည်ပြုချက် လိုအပ်သည်
+- [ ] Environment အားလုံးတွင် အလုပ်လုပ်သော health check များ ရှိသည်
+- [ ] လိုအပ်ပါက ယခင်အခြေအနေသို့ ပြန်လှည့်နိုင်သည်
 
-### လေ့ကျင့်ခန်း 4: ပြန်လည်ယူဆောင်ရေး မဟာဗျူဟာ (25 မိနစ်)
-**ရည်မှန်းချက်**: Git ကို အသုံးပြု၍ တပ်ဆင်မှု ပြန်လည်ယူဆောင်ရေးကို တည်ဆောက်ပြီး စမ်းသပ်ခြင်း
+### လေ့ကျင့်ခန်း ၄: Rollback မဟာဗျူဟာ (၂၅ မိနစ်)
+**ရည်မှန်းချက်**: Git ကို အသုံးပြု၍ deployment rollback ကို အကောင်အထည်ဖော်ပြီး စမ်းသပ်ရန်
+
+**စတင်ရန်အခြေအနေ:** အခြေခံ source code အားလုံးကို commit လုပ်ထားပြီး၊ Git working tree သန့်ရှင်းကာ၊ စွန့်ပစ်အသုံးပြုနိုင်သော သတ်မှတ်ပြင်ဆင်ပြီးသား environment တစ်ခုရှိသည့် todo template ၏ သီးခြားလေ့ကျင့်ရေး checkout တစ်ခု။ အမှန်တကယ် production ပရောဂျက်တွင် ရည်ရွယ်ချက်ရှိရှိ ချို့ယွင်းမှုများကို မည်သည့်အခါမျှ မဖန်တီးပါနှင့်။ `APP_VERSION` အောက်ပါအရာသည် app ထဲသို့ ကိုယ်တိုင်ချိတ်ဆက်မထားပါက မှတ်တမ်းတင်ခြင်းသက်သက်သာ ဖြစ်သည်။
 
 ```bash
-# v1 ကို တင်သွင်းခြင်း
+# Deploy v1
 azd env set APP_VERSION "1.0.0"
 azd up
 
-# v1 commit hash ကို သိမ်းဆည်းခြင်း
+# Save v1 commit hash
 V1_COMMIT=$(git rev-parse HEAD)
 echo "v1 commit: $V1_COMMIT"
 
-# ပျက်စီးစေသော ပြောင်းလဲမှုပါသော v2 ကို တင်သွင်းခြင်း
-echo "throw new Error('Intentional break')" >> src/api/src/server.js
-git add . && git commit -m "v2 with intentional break"
+# Deploy v2 with breaking change
+echo "throw new Error('Intentional break');" >> src/api/src/index.ts
+git add src/api/src/index.ts
+git commit -m "v2 with intentional break"
 azd env set APP_VERSION "2.0.0"
-azd deploy
+DEPLOY_FAILED=false
+azd deploy api || DEPLOY_FAILED=true
 
-# ပျက်ကွက်မှုကို တွေ့ရှိပြီး ပြန်လှည့်ခြင်း
-if ! curl -f $(azd show --output json | jq -r '.services.api.endpoint')/health; then
+# Detect failure and rollback
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+if [ "$DEPLOY_FAILED" = true ] || ! curl -f "$API_URL/lists"; then
     echo "❌ v2 deployment failed! Rolling back..."
     
-    # git ကို အသုံးပြု၍ ပြန်လှည့်ခြင်း
+    # Rollback using git
     git revert HEAD --no-edit
     
-    # ပတ်ဝန်းကျင်ကို ပြန်လှည့်ခြင်း
+    # Rollback environment
     azd env set APP_VERSION "1.0.0"
     
-    # v1 ကို ပြန်တင်သွင်းခြင်း
-    azd deploy
+    # Redeploy v1
+    azd deploy api
+    curl --fail "$API_URL/lists"
     
     echo "✅ Rolled back to v1.0.0"
 fi
+
+# Clean up the disposable deployment when finished
+azd down
 ```
 
-**အောင်မြင်မှုပေါင်းကောက်ချက်များ:**
-- [ ] တပ်ဆင်မှု အရှုံးများကို ရှာဖွေတတ်သည်
-- [ ] Rollback script ကို အလိုအလျောက် ဖော်ဆောင်နိုင်သည်
-- [ ] အသစ်ပြန်လည်တည်ဆောက်မှုအခြေအနေနှင့် ပြန်ရောက်လာနိုင်သည်
-- [ ] ပြန်လည်ယူဆောင်ပြီးနောက် health checks များ ဖြတ်ကျော်တတ်သည်
+**အောင်မြင်မှု စံသတ်မှတ်ချက်များ:**
+- [ ] deployment မအောင်မြင်မှုများကို သိရှိနိုင်သည်
+- [ ] Rollback script သည် အလိုအလျောက် လုပ်ဆောင်သည်
+- [ ] အက်ပလီကေးရှင်းသည် အလုပ်လုပ်နေသောအခြေအနေသို့ ပြန်ရောက်သည်
+- [ ] Rollback ပြီးနောက် health check များ အောင်မြင်သည်
 
-## 📊 တပ်ဆင်မှု Metrics အကောက်ခွဲခြင်း
+## 📊 Deployment မက်ထရစ်များကို ခြေရာခံခြင်း
 
-### သင့်တပ်ဆင်မှု လုပ်ငန်းစဉ် တန်ဖိုးကို ချက်ချင်း အလိုအလျောက် တွက်ချက်ပါ
+### သင်၏ Deployment စွမ်းဆောင်ရည်ကို ခြေရာခံပါ
 
 ```bash
-# deployment မက်ထရစ်များစုဆောင်းရန် script တစ်ခု ဖန်တီးပါ
+# Create deployment metrics script
 cat > track-deployment.sh << 'EOF'
 #!/bin/bash
 START_TIME=$(date +%s)
 
 azd deploy "$@"
+DEPLOY_STATUS=$?
 
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
@@ -986,37 +999,38 @@ echo "Timestamp: $(date)"
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)"
 echo "Services: $(azd show --output json | jq -r '.services | keys | join(", ")')"
 
-# ဖိုင်ထဲသို့ မှတ်တမ်းတင်ပါ
-echo "$(date +%Y-%m-%d,%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+# Log to file
+echo "$(date +%Y-%m-%dT%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+exit "$DEPLOY_STATUS"
 EOF
 
 chmod +x track-deployment.sh
 
-# အသုံးပြုပါ
+# Use it
 ./track-deployment.sh
 ```
 
-**သင့် metrics များကို ချက်ချင်း ပေါင်းစပ်သုံးသပ်ပါ:**
+**သင်၏ မက်ထရစ်များကို ဆန်းစစ်ပါ:**
 ```bash
-# ထုတ်လွှင့်မှုမှတ်တမ်း ကြည့်ရန်
+# View deployment history
 cat deployment-metrics.csv
 
-# ပျမ်းမျှ ထုတ်လွှင့်ချိန်ကို တွက်ချက်ရန်
+# Calculate average deployment time
 awk -F',' '{sum+=$2; count++} END {print "Average: " sum/count "s"}' deployment-metrics.csv
 ```
 
-## အပိုဆောင်း ရင်းမြစ်များ
+## ထပ်ဆောင်းရင်းမြစ်များ
 
-- [Azure Developer CLI Deployment Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Azure Developer CLI Deployment ကိုးကားချက်](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
 - [Azure App Service Deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
 - [Azure Container Apps Deployment](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
 - [Azure Functions Deployment](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
 
 ---
 
-**လမ်းကြောင်း ကိုယ်တက်ရောက်ရန်**
-- **ယခင် သင်ခန်းစာ**: [သင့်ရဲ့ ပထမဆုံး ပရောဂျက်](../chapter-01-foundation/first-project.md)
-- **နောက် သင်ခန်းစာ**: [အရင်းအမြစ်များ တပ်ဆင်ခြင်း](provisioning.md)
+**လမ်းညွှန်မှု**
+- **ယခင်သင်ခန်းစာ**: [သင်၏ ပထမဆုံးပရောဂျက်](../chapter-01-foundation/first-project.md)
+- **နောက်သင်ခန်းစာ**: [ရင်းမြစ်များ စီမံပေးခြင်း](provisioning.md)
 
 ---
 

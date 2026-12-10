@@ -29,107 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "my"
   },
-  "__translation_failures__": {
-    "docs/chapter-06-pre-deployment/application-insights.md": {
-      "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
-      "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:31:17+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'application-insights.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-07-troubleshooting/ai-troubleshooting.md": {
-      "original_hash": "0bb7e3e034048c280837e12e66840af2",
-      "source_file": "docs/chapter-07-troubleshooting/ai-troubleshooting.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:22:05+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'ai-troubleshooting.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/installation.md": {
-      "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
-      "source_file": "docs/chapter-01-foundation/installation.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:38:05+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'installation.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/ai-model-deployment.md": {
-      "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
-      "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:28:59+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'ai-model-deployment.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-      "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
-      "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:27:21+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'microsoft-foundry-integration.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-04-infrastructure/deployment-guide.md": {
-      "original_hash": "cd62de73e7727b070a01f797227101e3",
-      "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:18:29+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'deployment-guide.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/1-Select-AI-Template.md": {
-      "original_hash": "f20b004501b01555b17f29e9efa804c6",
-      "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:42:27+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of '1-Select-AI-Template.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/container-app/README.md": {
-      "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
-      "source_file": "examples/container-app/README.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:44:58+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "examples/azure-openai-chat/README.md": {
-      "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
-      "source_file": "examples/azure-openai-chat/README.md",
-      "language_code": "my",
-      "failure_date": "2026-12-10T11:49:18+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T10:57:18+00:00",
@@ -173,8 +72,8 @@
     "language_code": "my"
   },
   "docs/chapter-01-foundation/installation.md": {
-    "original_hash": "fae2b628a15559c6ac4578f2fe89f3da",
-    "translation_date": "2026-04-01T10:43:54+00:00",
+    "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
+    "translation_date": "2026-12-10T16:32:27+00:00",
     "source_file": "docs/chapter-01-foundation/installation.md",
     "language_code": "my"
   },
@@ -191,8 +90,8 @@
     "language_code": "my"
   },
   "docs/chapter-02-ai-development/ai-model-deployment.md": {
-    "original_hash": "eec217895ec6823988f8fa05b2131c20",
-    "translation_date": "2026-07-14T12:46:08+00:00",
+    "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
+    "translation_date": "2026-12-10T16:29:03+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
     "language_code": "my"
   },
@@ -203,8 +102,8 @@
     "language_code": "my"
   },
   "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-    "original_hash": "587493753592edf28d4ae3751060c7a6",
-    "translation_date": "2026-07-14T12:42:09+00:00",
+    "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
+    "translation_date": "2026-12-10T16:27:42+00:00",
     "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
     "language_code": "my"
   },
@@ -239,8 +138,8 @@
     "language_code": "my"
   },
   "docs/chapter-04-infrastructure/deployment-guide.md": {
-    "original_hash": "b510c2b9c39b4c19ed19ed0e48cd2b49",
-    "translation_date": "2026-06-18T22:50:41+00:00",
+    "original_hash": "cd62de73e7727b070a01f797227101e3",
+    "translation_date": "2026-12-10T16:22:04+00:00",
     "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
     "language_code": "my"
   },
@@ -269,8 +168,8 @@
     "language_code": "my"
   },
   "docs/chapter-06-pre-deployment/application-insights.md": {
-    "original_hash": "67b417ea3f08a7b67f364a3ebba364a0",
-    "translation_date": "2026-03-18T10:55:34+00:00",
+    "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
+    "translation_date": "2026-12-10T16:31:03+00:00",
     "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
     "language_code": "my"
   },
@@ -305,8 +204,8 @@
     "language_code": "my"
   },
   "docs/chapter-07-troubleshooting/ai-troubleshooting.md": {
-    "original_hash": "edfadec08b7c72dfa46edaec6fe0c4c6",
-    "translation_date": "2026-04-01T11:33:50+00:00",
+    "original_hash": "0bb7e3e034048c280837e12e66840af2",
+    "translation_date": "2026-12-10T16:23:31+00:00",
     "source_file": "docs/chapter-07-troubleshooting/ai-troubleshooting.md",
     "language_code": "my"
   },
@@ -341,14 +240,14 @@
     "language_code": "my"
   },
   "examples/azure-openai-chat/README.md": {
-    "original_hash": "c7a1d4eec3c9509b19f9a64a78183242",
-    "translation_date": "2026-06-18T22:05:13+00:00",
+    "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
+    "translation_date": "2026-12-10T16:35:34+00:00",
     "source_file": "examples/azure-openai-chat/README.md",
     "language_code": "my"
   },
   "examples/container-app/README.md": {
-    "original_hash": "d85519c1f0a653c1d0c25030dbbcf655",
-    "translation_date": "2026-04-01T09:39:35+00:00",
+    "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
+    "translation_date": "2026-12-10T16:34:30+00:00",
     "source_file": "examples/container-app/README.md",
     "language_code": "my"
   },
@@ -431,8 +330,8 @@
     "language_code": "my"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "aae1218e5db7f2e2325b0e7cbbd6528f",
-    "translation_date": "2026-04-01T09:30:31+00:00",
+    "original_hash": "f20b004501b01555b17f29e9efa804c6",
+    "translation_date": "2026-12-10T16:33:27+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "my"
   },

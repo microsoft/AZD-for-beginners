@@ -1,583 +1,216 @@
-# Microsoft Foundry Models Chat Application
+# Azure OpenAI Chat — စက်တွင်း CLI နှင့် AZD အခြေခံအဆောက်အအုံ
 
-**သင်ယူရေးလမ်းကြောင်း:** အလယ်တန်း ⭐⭐ | **အချိန်:** 35-45 မိနစ် | **ကုန်ကျစရိတ်:** $50-200/month
+**အဆင့်:** အလယ်အလတ် · **ကြာချိန်:** စတင်ပြင်ဆင်ချိန်အပါအဝင် ၃၅–၆၀ မိနစ်
 
-Azure Developer CLI (azd) ကို အသုံးပြုပြီး တပ်ဆင်ထားသည့် Microsoft Foundry Models အပြည့်အစုံ ပါဝင်သော စကားပြော အက်ပလီကေးရှင်း တစ်ခု။ ဤနမူနာတွင် gpt-4.1 မော်ဒယ် တပ်ဆင်မှု၊ API လုံခြုံစေရေးနှင့် ရိုးရှင်းသော စကားပြော မျက်နှာပြင်ကို ဖော်ပြထားသည်။
+ဤနမူနာသည် **Azure OpenAI resource နှင့် Key Vault**, ကို စီစဉ်ပေးပြီးနောက်
+အပြန်အလှန်အသုံးပြုနိုင်သော Python chat CLI **ကို သင့်စက်တွင်**. အသုံးပြုသည်။ ဝဘ်အက်ပ်တစ်ခုကို လက်ခံဝန်ဆောင်မှုပေးခြင်း မရှိပါ
+သို့မဟုတ် Container App ကိုလည်း မဖန်တီးပါ။ ပုံမှန်မော်ဒယ်မှာ `gpt-4.1`၊ ဗားရှင်း `2025-04-14`၊ နှင့်
+`GlobalStandard` ဖြန့်ကျက်မှုစွမ်းရည် 20 ကို အသုံးပြုသည်။ Provisioning မလုပ်မီ
+သင်ရွေးချယ်ထားသော ဒေသရှိ လက်ရှိရရှိနိုင်မှုနှင့် quota ကို စစ်ဆေးပါ။ မော်ဒယ်သက်တမ်းဆိုင်ရာ ရက်စွဲများ ပြောင်းလဲနိုင်သည်။
 
-## 🎯 သင်ဘာတွေကို သင်ယူမလဲ
+## သင်ယူရမည့် ရည်မှန်းချက်များ
 
-- gpt-4.1 မော်ဒယ်ဖြင့် Microsoft Foundry Models Service ကို တပ်ဆင်နည်း  
-- Key Vault ဖြင့် OpenAI API ကီးများကို လုံခြုံစေခြင်း  
-- Python ဖြင့် ရိုးရှင်းသော စကားပြော အင်တာဖေ့စ် ဖန်တီးခြင်း  
-- တိုကင် အသုံးပြုမှုနှင့် ကုန်ကျစရိတ် များကို ထိန်းသိမ်းစောင့်ကြည့်ခြင်း  
-- အမြန်နှုန်း ကန့်သတ်ခြင်းနှင့် အမှား ကိုင်တွယ်ခြင်း အကောင်အထည်ဖော်ခြင်း
-
-## 📦 ပါဝင်သည့်အရာများ
-
-✅ **Microsoft Foundry Models Service** - gpt-4.1 မော်ဒယ် တပ်ဆင်မှု  
-✅ **Python Chat App** - ရိုးရှင်းသော command-line စကားပြော မျက်နှာပြင်  
-✅ **Key Vault Integration** - API key များ လုံခြုံစွာ သိမ်းဆည်းခြင်း  
-✅ **ARM Templates** - Infrastructure as Code အပြည့်အစုံ  
-✅ **Cost Monitoring** - တိုကင် အသုံးပြုမှု ခြေရာခံမှု  
-✅ **Rate Limiting** - ကိုတာ ကုန်ပျက်ခြင်း ကာကွယ်မှု  
-
-## Architecture
+- Bicep နှင့် azd ကို အသုံးပြုပြီး မော်ဒယ်အခြေခံအဆောက်အအုံကို provisioning လုပ်ပါ။
+- API key ကို deployment outputs ထဲတွင် မထည့်ဘဲ Key Vault မှ ရယူပါ။
+- Chat Completions တောင်းဆိုချက်များ ပေးပို့ပြီး စကားဝိုင်းမှတ်တမ်းကို ထိန်းသိမ်းပါ။
+- တိုကင်အရေအတွက်နှင့် ကုန်ကျစရိတ်ခန့်မှန်းချက်များ၏ ကန့်သတ်ချက်များကို နားလည်ပါ။
 
 ```mermaid
-graph TD
-    App[Python စကားပြော အက်ပလီကေးရှင်း<br/>ဒေသတွင်း/တိမ် (Cloud)<br/>ကွန်မန့္လိုင်း အင်တာဖေ့စ်<br/>စကားပြော မှတ်တမ်း<br/>တိုကင် အသုံးပြုမှု စောင့်ကြည့်ခြင်း] -- "HTTPS (API သော့)" --> Foundry[Microsoft Foundry မော်ဒယ် ဝန်ဆောင်မှု<br/>gpt-4.1 မော်ဒယ်<br/>မိနစ်လျှင် 20K တိုကင် စွမ်းရည်<br/>ဒေသပေါင်းများစွာတွင် ဖေလ်အော့ဗာ]
-    Foundry --> KV[Azure Key Vault<br/>OpenAI API သော့<br/>Endpoint URL]
-    Foundry -. Managed Identity .-> KV
+flowchart LR
+    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
+    Deploy --> KV[Key Vault stores endpoint + API key]
+    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
+    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
 ```
 
-## Prerequisites
+ဤနမူနာတွင် managed identity runtime ပေါင်းစည်းမှု၊ ဒေသများစွာအကြား failover၊ စိတ်ကြိုက်
+နှုန်းကန့်သတ်စနစ်၊ streaming mode သို့မဟုတ် လက်ခံဝန်ဆောင်မှုပေးထားသော compute မပါဝင်ပါ။ OpenAI SDK သည် ပြန်လည်ကြိုးစားနိုင်သော အမှားများအတွက်
+အများဆုံး နှစ်ကြိမ်အထိ ပြန်လည်ကြိုးစားသည်။ ကျန်ရှိနေသော အမှားများကို CLI က ဖော်ပြသည်။
 
-### လိုအပ်ချက်များ
+## လိုအပ်ချက်များ
 
-- **Azure Developer CLI (azd)** - [တပ်ဆင်ခြင်း လမ်းညွှန်](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-- **Azure subscription** နှင့် OpenAI ဝင်ခွင့် - [ခွင့်ပြုချက် တောင်းခံရန်](https://aka.ms/oai/access)
-- **Python 3.9+** - [Python ထည့်သွင်းရန်](https://www.python.org/downloads/)
-
-### လိုအပ်ချက်များကို စစ်ဆေးရန်
+- လက်ရှိတည်ငြိမ်သော [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (ပြန်လည်သုံးသပ်ချိန်တွင် ထုတ်ဝေထားသည့် ဗားရှင်း: 1.37.2).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.10+** (3.11 ကို အကြံပြုသည်) နှင့် virtual environment တစ်ခု။
+- Cognitive Services နှင့် Key Vault
+  ရင်းမြစ်များ ဖန်တီးရန်၊ မော်ဒယ်များ ဖြန့်ကျက်ရန်နှင့် vault ၏ လျှို့ဝှက်ချက်များကို ဖတ်ရန် ခွင့်ပြုချက်ရှိသော Azure subscription တစ်ခု
+- ဒေသအလိုက် ရရှိနိုင်မှုနှင့် `GlobalStandard` quota ကို `gpt-4.1`။ ဝင်ရောက်အသုံးပြုခွင့် လိုအပ်ချက်များ
+  သည် subscription နှင့် feature ပေါ်မူတည်သည်။ အတည်ပြုချက်ရမည့် အချိန်ကာလကို အာမခံမထားပါ။
 
 ```bash
-# azd ဗားရှင်းကို စစ်ဆေးပါ (1.5.0 သို့မဟုတ် အထက်လိုအပ်ပါသည်)
 azd version
-
-# Azure လော့ဂ်အင်ကို အတည်ပြုပါ
+az version
+python --version
 azd auth login
-
-# Python ဗားရှင်းကို စစ်ဆေးပါ
-python --version  # သို့မဟုတ် python3 --version
-
-# OpenAI ဝင်ရောက်ခွင့်ကို အတည်ပြုပါ (Azure Portal ထဲတွင် စစ်ဆေးပါ)
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --location eastus
+az login
 ```
 
-> **⚠️ အရေးကြီး:** Microsoft Foundry Models သည် လျှောက်လွှာ အတည်ပြုချက် လိုအပ်ပါသည်။ သင် မကြာသေးကာ လျှောက်ထားထားခြင်း မရှိပါက [aka.ms/oai/access](https://aka.ms/oai/access) သို့ သွားပါ။ အတည်ပြုချက်သည် ပုံမှန်အားဖြင့် 1-2 လုပ်ငန်းနေ့ လက်ခံရပါသည်။
+ဤအရာများသည် သီးခြား authentication session များဖြစ်သည်။ အောက်ပါ command များ မလုပ်ဆောင်မီ tool နှစ်ခုစလုံးတွင်
+တူညီသော subscription ကို ရွေးချယ်ပါ။
 
-## ⏱️ တပ်ဆင်မှု အချိန်ဇယား
+## အမြန်စတင်ရန် (Bash)
 
-| အဆင့် | ကြာမြင့်ချိန် | ဖြစ်ပျက်သော အရာ |
-|-------|----------|--------------|
-| လိုအပ်ချက် စစ်ဆေးခြင်း | 2-3 minutes | OpenAI ခွင့်ပြုချက် ရရှိမှုကို စစ်ဆေးသည် |
-| အခြေခံ အဆောက်အအုံ တပ်ဆင်ခြင်း | 8-12 minutes | OpenAI, Key Vault, မော်ဒယ် တပ်ဆင်မှုများ ဖန်တီးသည် |
-| အက်ပလီကေးရှင်း ပြင်ဆင်ခြင်း | 2-3 minutes | ပတ်ဝန်းကျင်နှင့် သက်ဆိုင်ရာ အခြေနေများ သတ်မှတ်သည် |
-| **စုစုပေါင်း** | **12-18 minutes** | gpt-4.1 နှင့် စကားပြောရန် အသင့်ရှိသည် |
-
-**မှတ်ချက်:** OpenAI ကို ပထမဆုံး တပ်ဆင်သောအခါ မော်ဒယ် ပုံသဏ္ဍာန်ပြုလုပ်ခြင်းကြောင့် ပိုပြီး ကြာနိုင်သည်။
-
-## လျင်မြန်စတင်ခြင်း
+repository ၏ root မှ လုပ်ဆောင်ပါ။
 
 ```bash
-# ဥပမာကို သွားပါ
 cd examples/azure-openai-chat
-
-# ပတ်ဝန်းကျင်ကို စတင်စီမံပါ
 azd env new myopenai
-
-# အားလုံးကို တပ်ဆင်ပါ (အခြေခံအဆောက်အအုံနှင့် ဖွဲ့စည်းမှုပြင်ဆင်မှုများ)
-azd up
-# သင့်အား အောက်ပါအချက်များကို မေးမည်:
-# 1. Azure subscription ကို ရွေးပါ
-# 2. OpenAI ရရှိနိုင်သော တည်နေရာကို ရွေးပါ (ဥပမာ၊ eastus, eastus2, westus)
-# 3. တပ်ဆင်မှုအတွက် 12-18 မိနစ် စောင့်ပါ
-
-# Python အတွက် လိုအပ်သော library များကို ထည့်သွင်းပါ
-pip install -r requirements.txt
-
-# စကားပြောစတင်ပါ!
-python chat.py
+azd provision
 ```
 
-**မျှော်လင့်ထားသော ထွက်လာမည့် အချက်အလက်:**
-```
-🤖 Microsoft Foundry Models Chat Application
-Connected to: gpt-4.1 (eastus)
-Type your message (or 'quit' to exit)
+ပံ့ပိုးပေးထားသော ဒေသတစ်ခုကို ရွေးပါ။ Provisioning လုပ်သည့်အခါ resource group၊ OpenAI account၊
+မော်ဒယ် deployment၊ Key Vault နှင့် `openai-endpoint`/`openai-api-key` လျှို့ဝှက်ချက်များကို ဖန်တီးမည်။
+တွင် **ဖြန့်ကျက်ရန် service များ** မရှိပါ `azure.yaml`.
 
-You: Hello! Tell me about Microsoft Foundry Models.
-Assistant: Microsoft Foundry Models Service provides REST API access to OpenAI's powerful language models including gpt-4.1, GPT-3.5-Turbo, and Embeddings...
-
-[Tokens used: 145 | Estimated cost: $0.0044]
-```
-
-## ✅ တပ်ဆင်မှု စစ်ဆေးရန်
-
-### အဆင့် 1: Azure အရင်းအမြစ်များ စစ်ဆေးရန်
+လျှို့ဝှက်မဟုတ်သော output များကို ဖတ်ပြီး လျှို့ဝှက်ချက်ကို လက်ရှိ shell ထဲသို့ ရယူပါ။
 
 ```bash
-# တပ်ဆင်ပြီးသော အရင်းအမြစ်များကို ကြည့်ရှုပါ
-azd show
-
-# မျှော်လင့်ထားသော ထွက်ရှိမှုမှာ ပြသသည်:
-# - OpenAI ဝန်ဆောင်မှု: (အရင်းအမြစ်အမည်)
-# - Key Vault: (အရင်းအမြစ်အမည်)
-# - တပ်ဆင်မှု: gpt-4.1
-# - တည်နေရာ: eastus (သို့မဟုတ် သင့်ရွေးချယ်ထားသော ဒေသ)
-```
-
-### အဆင့် 2: OpenAI API စမ်းသပ်ခြင်း
-
-```bash
-# OpenAI endpoint နှင့် key ကို ရယူပါ
-OPENAI_ENDPOINT=$(azd env get-value AZURE_OPENAI_ENDPOINT)
-OPENAI_KEY=$(azd env get-value AZURE_OPENAI_API_KEY)
-
-# API ခေါ်ဆိုမှုကို စမ်းသပ်ပါ
-curl "$OPENAI_ENDPOINT/openai/deployments/gpt-4.1/chat/completions?api-version=2024-08-01-preview" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $OPENAI_KEY" \
-  -d '{
-    "messages": [{"role": "user", "content": "Say hello!"}],
-    "max_tokens": 50
-  }'
-```
-
-**မျှော်လင့်ထားသော တုံ့ပြန်ချက်:**
-```json
-{
-  "choices": [
-    {
-      "message": {
-        "role": "assistant",
-        "content": "Hello! How can I assist you today?"
-      }
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 8,
-    "completion_tokens": 9,
-    "total_tokens": 17
-  }
-}
-```
-
-### အဆင့် 3: Key Vault သို့ ဝင်ရောက်ခွင့် စစ်ဆေးမှု
-
-```bash
-# Key Vault ထဲရှိ လျှို့ဝှက်ချက်များကို စာရင်းပြရန်
-KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
-
-az keyvault secret list \
-  --vault-name $KV_NAME \
-  --query "[].name" \
-  --output table
-```
-
-**မျှော်လင့်ထားသော လျှို့ဝှက်ချက်များ:**
-- `openai-api-key`
-- `openai-endpoint`
-
-**အောင်မြင်မှု ချက်များ:**
-- ✅ OpenAI service ကို gpt-4.1 နှင့် တပ်ဆင်ထားသည်  
-- ✅ API ခေါ်ဆိုမှုက မှန်ကန်သော completion ကို 반환သည်  
-- ✅ တွေ့ရှိသော လျှို့ဝှက်ချက်များကို Key Vault တွင် သိုလှောင်ထားသည်  
-- ✅ တိုကင် အသုံးပြုမှု ခန့်မှန်းခြေ ချိန်ဆမှတ် ထားရှိသည်
-
-## ပရောဂျက် ဖွဲ့စည်းမှု
-
-```
-azure-openai-chat/
-├── README.md                   ✅ This guide
-├── azure.yaml                  ✅ AZD configuration
-├── infra/                      ✅ Infrastructure as Code
-│   ├── main.bicep             ✅ Main Bicep template
-│   ├── main.parameters.json   ✅ Parameters
-│   └── openai.bicep           ✅ OpenAI resource definition
-├── src/                        ✅ Application code
-│   ├── chat.py                ✅ Chat interface
-│   ├── config.py              ✅ Configuration loader
-│   └── requirements.txt       ✅ Python dependencies
-└── .gitignore                  ✅ Git ignore rules
-```
-
-## အက်ပလီကေးရှင်း အင်္ဂါရပ်များ
-
-### စကားပြော မျက်နှာပြင် (`chat.py`)
-
-ဒီ စကားပြော အက်ပလီကေးရှင်းတွင် ပါဝင်သည့် အချက်များ:
-
-- **စကားပြော မှတ်တမ်း** - အကြောင်းအရာ ဆက်လက်ထားရှိသည်  
-- **တိုကင် အရေအတွက် သတ်မှတ်ခြင်း** - အသုံးပြုမှုနှုန်းကို ချိန်ချက်ပါတယ်  
-- **အမှား ကိုင်တွယ်ခြင်း** - rate limit နှင့် API အမှားများကို ပျက်ကွက်မဖြစ်စေစွာ ကိုင်တွယ်သည်  
-- **ကုန်ကျစရိတ် ခန့်မှန်းခြင်း** - မက်ဆေ့ခ်် တစ်စုံချင်းအလိုက် တိုက်ရိုက် ကုန်ကျစရိတ် တွက်ချက်ခြင်း  
-- **တစီးတစုံ စီးဆင်းတုံ့ပြန်မှု ထောက်ပံ့မှု** - ရွေးချယ်၍ စီးဆင်းဖလှယ်နိုင်သည်
-
-### အမိန့်များ
-
-စကားပြောစဉ် အောက်ပါအရာများ ကို အသုံးပြုနိုင်သည် -
-- `quit` or `exit` - အစည်းအဝေး အပြီးသတ်ရန်  
-- `clear` - စကားပြော မှတ်တမ်းများ ဖယ်ရှားရန်  
-- `tokens` - စုစုပေါင်း တိုကင်အသုံးပြုမှု ပြရန်  
-- `cost` - ခန့်မှန်းထားသော စုစုပေါင်း ကုန်ကျစရိတ် ပြရန်
-
-### ဖွဲ့စည်းမှု (`config.py`)
-
-ပတ်ဝန်းကျင် ဗေလျာများ (environment variables) မှ ဖွဲ့စည်းမှုများကို โหลดသည်။
-```python
-AZURE_OPENAI_ENDPOINT  # Key Vault မှ
-AZURE_OPENAI_API_KEY   # Key Vault မှ
-AZURE_OPENAI_MODEL     # ပုံမှန်: gpt-4.1
-AZURE_OPENAI_MAX_TOKENS # ပုံမှန်: 800
-```
-
-## အသုံးပြု နမူနာများ
-
-### ပင်မ စကားပြော
-
-```bash
-python chat.py
-```
-
-### အသုံးပြုသူ သတ်မှတ် မော်ဒယ်ဖြင့် စကားပြော
-
-```bash
-export AZURE_OPENAI_MODEL=gpt-35-turbo
-python chat.py
-```
-
-### စီးဆင်းမှုဖြင့် စကားပြော
-
-```bash
-python chat.py --stream
-```
-
-### နမူနာ စကားလုံးလက်မှတ်
-
-```
-You: Explain Microsoft Foundry Models Service in 3 sentences.
-Assistant: Microsoft Foundry Models Service is Microsoft Azure's cloud platform offering 
-that provides access to OpenAI's powerful language models. It enables developers 
-to integrate capabilities like gpt-4.1 into their applications with enterprise-grade 
-security and compliance. The service includes features for content filtering, 
-abuse monitoring, and responsible AI practices.
-
-[Tokens used: 89 | Estimated cost: $0.0027]
-
-You: What models are available?
-Assistant: Microsoft Foundry Models Service offers several model families including gpt-4.1 
-(most capable), GPT-3.5-Turbo (faster and cost-effective), and Embeddings models 
-for vector search. Each model has different capabilities, pricing, and token limits.
-
-[Tokens used: 67 | Estimated cost: $0.0020]
-
-Total session: 156 tokens | $0.0047
-```
-
-## ကုန်ကျစရိတ် ကိုင်တွယ်မှု
-
-### တိုကင် စျေးနှုန်း (gpt-4.1)
-
-| မော်ဒယ် | အင်ပွတ် (1K တိုကင်နှုန်းဖြင့်) | ထွက် (1K တိုကင်နှုန်းဖြင့်) |
-|-------|----------------------|------------------------|
-| gpt-4.1 | $0.03 | $0.06 |
-| GPT-3.5-Turbo | $0.0015 | $0.002 |
-
-### ခန့်မှန်းထားသော လစဉ် ကုန်ကျစရိတ်
-
-အသုံးပြုမူ အခြေအ နေများအပေါ် မူတည်၍ -
-
-| အသုံးပြုမှု အဆင့် | မက်ဆေ့ခ််များ/နေ့ | တိုကင်များ/နေ့ | လစဉ် ကုန်ကျစရိတ် |
-|-------------|--------------|------------|--------------|
-| **Light** | 20 messages | 3,000 tokens | $3-5 |
-| **Moderate** | 100 messages | 15,000 tokens | $15-25 |
-| **Heavy** | 500 messages | 75,000 tokens | $75-125 |
-
-**အခြေခံ အင်ဖရာစထရပ် ကုန်ကျစရိတ်:** $1-2/month (Key Vault + minimal compute)
-
-### ကုန်ကျစရိတ် ထိရောက်စေမည့် အကြံပြုချက်များ
-
-```bash
-# 1. ပိုမိုရိုးရှင်းသော အလုပ်များအတွက် GPT-3.5-Turbo ကို အသုံးပြုပါ (20 ဆ ပိုသက်သာသည်)
-export AZURE_OPENAI_MODEL=gpt-35-turbo
-
-# 2. ပိုတိုသော တုံ့ပြန်ချက်များအတွက် အမြင့် token အရေအတွက်ကို လျော့ချပါ
-export AZURE_OPENAI_MAX_TOKENS=400
-
-# 3. token အသုံးပြုမှုကို စောင့်ကြည့်ပါ
-python chat.py --show-tokens
-
-# 4. ဘတ်ဂျက် အသိပေးချက်များကို သတ်မှတ်ပါ
-az consumption budget create \
-  --budget-name "openai-budget" \
-  --amount 50 \
-  --time-grain Monthly
-```
-
-## စောင့်ကြည့်ခြင်း
-
-### တိုကင် အသုံးပြုမှု ကြည့်ရန်
-
-```bash
-# Azure Portal တွင်:
-# OpenAI အရင်းအမြစ် → မက်ထရစ်များ → "Token Transaction" ကိုရွေးပါ
-
-# သို့မဟုတ် Azure CLI ဖြင့်:
-az monitor metrics list \
-  --resource $(azd env get-value AZURE_OPENAI_RESOURCE_ID) \
-  --metric "TokenTransaction" \
-  --start-time $(date -u -d '1 hour ago' '+%Y-%m-%dT%H:%M:%S') \
-  --interval PT1M
-```
-
-### API မှတ်တမ်းများ ကြည့်ရန်
-
-```bash
-# အမှားရှာဖွေမှု လော့ဂ်များ စီးဆင်းခြင်း
-az monitor diagnostic-settings create \
-  --resource $(azd env get-value AZURE_OPENAI_RESOURCE_ID) \
-  --name openai-logs \
-  --logs '[{"category": "Audit", "enabled": true}]' \
-  --workspace $(azd env get-value LOG_ANALYTICS_WORKSPACE_ID)
-
-# မေးမြန်းမှု လော့ဂ်များ
-az monitor log-analytics query \
-  --workspace $(azd env get-value LOG_ANALYTICS_WORKSPACE_ID) \
-  --analytics-query "AzureDiagnostics | where Category == 'Audit' | top 10 by TimeGenerated"
-```
-
-## ပြဿနာဖြေရှင်းခြင်း
-
-### ပြဿနာ: "Access Denied" အမှား
-
-**လက္ခဏာများ:** API ခေါ်ဆိုမှု အတွင်း 403 Forbidden ပြန်လာသည်
-
-**ဖြေရှင်းချက်များ:**
-```bash
-# 1. OpenAI အသုံးခွင့် အတည်ပြုထားသည်ကို စစ်ဆေးပါ
-az cognitiveservices account show \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP)
-
-# 2. API key သည် မှန်ကန်ကြောင်း စစ်ဆေးပါ
-azd env get-value AZURE_OPENAI_API_KEY
-
-# 3. endpoint URL ပုံစံကို အတည်ပြုပါ
-azd env get-value AZURE_OPENAI_ENDPOINT
-# အောက်ပါပုံစံဖြစ်ရမည်: https://[name].openai.azure.com/
-```
-
-### ပြဿနာ: "Rate Limit Exceeded"
-
-**လက္ခဏာများ:** 429 Too Many Requests ပြန်လာသည်
-
-**ဖြေရှင်းချက်များ:**
-```bash
-# ၁။ လက်ရှိ သတ်မှတ်ပမာဏ (quota) ကို စစ်ဆေးပါ
-az cognitiveservices account deployment show \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --deployment-name gpt-4.1
-
-# ၂။ (လိုအပ်ပါက) သတ်မှတ်ပမာဏ (quota) တိုးမြှင့်ရန် တောင်းဆိုပါ
-# Azure Portal → OpenAI အရင်းအမြစ် → ပမာဏများ (Quotas) → တိုးမြှင့်ရန် တောင်းဆိုပါ
-
-# ၃။ retry logic ကို အကောင်အထည်ဖော်ပါ (chat.py တွင် ရှိပြီး)
-# အပလီကေးရှင်းသည် အလိုအလျောက် exponential backoff ဖြင့် ထပ်မံကြိုးစားလျက်ရှိသည်
-```
-
-### ပြဿနာ: "Model Not Found"
-
-**လက္ခဏာများ:** deployment အတွက် 404 error ဖြစ်ပေါ်သည်
-
-**ဖြေရှင်းချက်များ:**
-```bash
-# 1. ရနိုင်သော တပ်ဆင်ထားမှုများကို စာရင်းပြပါ
-az cognitiveservices account deployment list \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP)
-
-# 2. ပတ်ဝန်းကျင်တွင် မော်ဒယ်နာမည်ကို အတည်ပြုပါ
-echo $AZURE_OPENAI_MODEL
-
-# 3. မှန်ကန်သော တပ်ဆင်မှုအမည်သို့ အပ်ဒိတ်လုပ်ပါ
-export AZURE_OPENAI_MODEL=gpt-4.1  # သို့မဟုတ် gpt-35-turbo
-```
-
-### ပြဿနာ: Latency အမြင့်
-
-**လက္ခဏာများ:** တုံ့ပြန်ချိန် နည်းနည်း နှိုး (>5 seconds)
-
-**ဖြေရှင်းချက်များ:**
-```bash
-# ၁။ ဒေသဆိုင်ရာ တုံ့ပြန်ချိန်ကို စစ်ဆေးပါ
-# အသုံးပြုသူများနီးဆုံးရှိသော ဒေသသို့ ဖြန့်ချိပါ
-
-# ၂။ တုံ့ပြန်ချက်များကို ပိုမိုမြန်စေရန် max_tokens ကို လျှော့ချပါ
-export AZURE_OPENAI_MAX_TOKENS=400
-
-# ၃။ ပိုကောင်းသော အသုံးပြုသူ အတွေ့အကြုံအတွက် streaming ကို အသုံးပြုပါ
-python chat.py --stream
-```
-
-## လုံခြုံရေး အကောင်းဆုံး လက်တွေ့များ
-
-### 1. API Key များကို ကာကွယ်ပါ
-
-```bash
-# သော့များကို source control ထဲသို့ မတင်ပါနှင့်
-# Key Vault ကို အသုံးပြုပါ (အရင်က ဖွဲ့စည်းထားပြီး ဖြစ်သည်)
-
-# သော့များကို ပုံမှန်အားဖြင့် လှည့်ပြောင်းပါ
-az cognitiveservices account keys regenerate \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --key-name key1
-```
-
-### 2. အကြောင်းအရာ စစ်ထုတ်ခြင်း ထည့်ပါ
-
-```python
-# Microsoft Foundry Models တွင် ထည့်သွင်းထားသော အကြောင်းအရာ စစ်ထုတ်ခြင်း ပါဝင်သည်
-# Azure Portal တွင် ပြင်ဆင်ရန်:
-# OpenAI အရင်းအမြစ် → အကြောင်းအရာ စစ်ထုတ်များ → စိတ်ကြိုက် စစ်ထုတ်ကိရိယာ ဖန်တီးရန်
-
-# အမျိုးအစားများ: မုန်းတီးမှု, လိင်ဆိုင်ရာ, အကြမ်းဖက်မှု, ကိုယ်ကို ထိခိုက်စေခြင်း
-# အဆင့်များ: နိမ့်, အလတ်, မြင့် စစ်ထုတ်မှု
-```
-
-### 3. Managed Identity အသုံးပြုပါ (ထုတ်လုပ်မှုတွင်)
-
-```bash
-# ထုတ်လုပ်ရေး တင်သွင်းမှုများတွင် managed identity ကို အသုံးပြုပါ
-# API keys များကို မသုံးဘဲ (app ကို Azure ပေါ်တွင် host လုပ်ထားရမည်)
-
-# infra/openai.bicep ကို အောက်ပါအတိုင်း ပြင်ဆင်ပါ:
-# identity: { type: 'SystemAssigned' }
-```
-
-## ဖွံ့ဖြိုးရေး
-
-### ကိုယ်ပိုင်စက်တွင် ပြေးရန်
-
-```bash
-# လိုအပ်သော မူတည်မှုများကို တပ်ဆင်ပါ
-pip install -r src/requirements.txt
-
-# ပတ်ဝန်းကျင် အလျော့ပြောင်းတန်ဖိုးများကို သတ်မှတ်ပါ
-export AZURE_OPENAI_ENDPOINT="https://[name].openai.azure.com/"
-export AZURE_OPENAI_API_KEY="your-api-key"
-export AZURE_OPENAI_MODEL="gpt-4.1"
-
-# အပလီကေးရှင်းကို လည်ပတ်ပါ
+export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
+export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
+KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
+export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
+  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-### စမ်းသပ်ချက်များ ပြေးရန်
+PowerShell တွင် အသက်သွင်းရန် `.\.venv\Scripts\Activate.ps1` ကို အသုံးပြုပြီး environment
+variable များကို `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
+(နှင့် အလားတူ သတ်မှတ်ပါ။ မော်ဒယ်)ကိုလည်း သတ်မှတ်ပါ။ API key ကို ရယူရန်
+`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
+ကို `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` အရင် သတ်မှတ်ပါ။
 
-```bash
-# စမ်းသပ်ရာတွင် လိုအပ်သော dependency များကို တပ်ဆင်ပါ
-pip install pytest pytest-cov
+API key ကို မျက်နှာပြင်ပေါ်တွင် မပြပါနှင့်၊ commit မလုပ်ပါနှင့်၊ issue report ထဲသို့လည်း မကူးထည့်ပါနှင့်။ CLI သည် process
+environment variable များကို ဖတ်ပြီး **မ** Key Vault လျှို့ဝှက်ချက်များကို ရယူခြင်း သို့မဟုတ် `.env` ဖိုင်များကို ဖတ်ခြင်း မလုပ်ပါ။
+`config.py` စတင်ချိန်တွင် endpoint၊ တိုကင်ကန့်သတ်ချက်နှင့် temperature ကို စစ်ဆေးသည်။
 
-# စမ်းသပ်မှုများကို ဆောင်ရွက်ပါ
-pytest tests/ -v
+မျှော်မှန်းရလဒ် (အကြောင်းအရာနှင့် အသုံးပြုမှုသည် ကွဲပြားနိုင်သည်):
 
-# ကုဒ်ဖုံးလွှမ်းမှုဖြင့်
-pytest tests/ --cov=src --cov-report=html
+```text
+Azure OpenAI Chat Application
+Model: gpt-4.1
+...
+You: Say hello in one sentence.
+Assistant: Hello! How can I help you today?
+[Tokens: ... | Cost: $...]
 ```
 
-### မော်ဒယ် တပ်ဆင်မှု ကို အပ်ဒိတ်လုပ်ရန်
+Command များ: `stats` စုစုပေါင်းကို ပြသသည်၊ `clear` စကားဝိုင်းမှတ်တမ်းကို ရှင်းလင်းပြီး
+`quit`/`exit` session ကို အဆုံးသတ်သည်။ `--stream`, `--show-tokens`, `tokens`,
+သို့မဟုတ် `cost` command များ မရှိပါ။
+
+## Deployment ကို စစ်ဆေးပါ
+
+အထက်တွင် ဖော်ပြထားသည့် shell variable များကို တင်သွင်းပြီးနောက်-
 
 ```bash
-# မတူသော မော်ဒယ်ဗားရှင်းကို တပ်ဆင်ပါ
-az cognitiveservices account deployment create \
-  --name $(azd env get-value AZURE_OPENAI_NAME) \
-  --resource-group $(azd env get-value AZURE_RESOURCE_GROUP) \
-  --deployment-name gpt-35-turbo \
-  --model-name gpt-35-turbo \
-  --model-version "0613" \
-  --model-format OpenAI \
-  --sku-capacity 20 \
-  --sku-name "Standard"
+curl --fail-with-body \
+  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
+  -H "Content-Type: application/json" \
+  -H "api-key: $AZURE_OPENAI_API_KEY" \
+  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
+
+az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
 ```
 
-## ရှင်းလင်းခြင်း
+အောင်မြင်ပါက API သည် HTTP 200 ဖြင့် `choices[0].message.content` နှင့် `usage`;
+vault တွင် `openai-api-key` နှင့် `openai-endpoint`တို့ကို ဖော်ပြရမည်။ ARM deployment အောင်မြင်ရုံဖြင့်
+inference အလုပ်လုပ်ကြောင်း အတည်ပြုနိုင်ခြင်း မရှိပါ။
+
+## ဖိုင်များနှင့် ဖွဲ့စည်းပုံ
+
+```text
+azure.yaml                         # Infrastructure-only AZD project
+infra/main.bicep                   # Subscription deployment
+infra/main.parameters.json         # Environment, location, principal ID
+infra/resources/openai.bicep       # Account + model
+infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
+infra/resources/secrets.bicep      # Writes secrets, no key output
+src/chat.py                        # Interactive CLI
+src/config.py                      # Environment validation
+src/requirements.txt               # Python packages
+```
+
+Provision လုပ်ထားသော မော်ဒယ်/ဗားရှင်းနှင့်/စွမ်းရည်ကို ပြောင်းလဲရန်၊ ပုံမှန်တန်ဖိုးများကို
+`infra/main.bicep` တွင် ပြင်ဆင်ပြီး `azd provision`ကို လုပ်ဆောင်ပါ။ `AZURE_OPENAI_MODEL` သင့်
+shell တွင် သတ်မှတ်ခြင်းသည် **ရှိပြီးသား deployment အမည်ကိုသာ**; ရွေးချယ်ပေးသည်။ အခြားမော်ဒယ်တစ်ခုကို ဖြန့်ကျက်ပေးခြင်း မဟုတ်ပါ။
+
+| Runtime variable | ပုံမှန်တန်ဖိုး / ရင်းမြစ် |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | လိုအပ်သည်။ azd ၏ လျှို့ဝှက်မဟုတ်သော output |
+| `AZURE_OPENAI_API_KEY` | လိုအပ်သည်။ Key Vault မှ ရယူပါ |
+| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure deployment အမည် |
+| `AZURE_OPENAI_MAX_TOKENS` | 800 (စစ်ဆေးမှုအပိုင်းအခြား 1–4096) |
+| `AZURE_OPENAI_TEMPERATURE` | 0.7 (အပိုင်းအခြား 0–2) |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; ဥပမာအနေဖြင့် မသိမ်းဆည်းထားသော input နှုန်း |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; ဥပမာအနေဖြင့် output နှုန်း |
+
+## ကုန်ကျစရိတ်နှင့် လုံခြုံရေးဆိုင်ရာ ကန့်သတ်ချက်များ
+
+ကုန်ကျစရိတ်ပြသချက်သည် **ခန့်မှန်းချက်**, သာဖြစ်ပြီး Azure billing မဟုတ်ပါ။ API တိုကင်
+အသုံးပြုမှုကို သတ်မှတ်ထားသော နှုန်းများဖြင့် မြှောက်တွက်ပြီး cached input လျှော့စျေးများ၊
+ဒေသအလိုက်/SKU ကွာခြားမှုများ၊ အခွန်များ၊ ဈေးနှုန်းပြောင်းလဲမှုများ သို့မဟုတ် မအောင်မြင်ဘဲ/ပြန်လည်ကြိုးစားခဲ့သော ခေါ်ဆိုမှုများကို ထည့်သွင်းတွက်ချက်ခြင်း မရှိပါ။
+အခြားမော်ဒယ် သို့မဟုတ် SKU ကို အသုံးပြုသည့်အခါ **နှုန်းနှစ်ခုစလုံးကို** အစားထိုးသတ်မှတ်ပြီး လက်ရှိ
+[Azure OpenAI ဈေးနှုန်းများ](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+ကို စစ်ဆေးပါ။ ဥပမာအနေဖြင့် တောင်းဆိုချက် ၁၀၀ ခုစီတွင် cache မထားသော input တိုကင် ၅၀၀ နှင့် output တိုကင် ၂၀၀ ကို အသုံးပြုလျှင်
+ပုံမှန်နှုန်းများအရ ကုန်ကျစရိတ်မှာ `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
+Key Vault လုပ်ဆောင်ချက်များနှင့်/သိုလှောင်မှုအတွက် သီးခြားကျသင့်ငွေများရှိသည်။ ပုံသေ $50/လစဉ်
+ကြေးမရှိသလို၊ ဤ template တွင် လက်ခံဝန်ဆောင်မှုပေးထားသော compute လည်း မရှိပါ။
+
+Vault သည် deployment ပြုလုပ်သူ principal အတွက် access policy ကို အသုံးပြုသည်။ ၎င်းသည် RBAC သို့မဟုတ်
+managed identity အက်ပ်လီကေးရှင်း ဥပမာ မဟုတ်ပါ။ သင်ကြားရေးအတွက် public endpoint များနှင့် API key authentication ကို
+အသုံးပြုထားသည်။ ခွင့်ပြုချက်များကို ကန့်သတ်ပြီး ထုတ်လုပ်ရေးအတွက် ပြင်ဆင်အသုံးပြုမီ သင့်လျော်သော identity/နှင့် ကွန်ရက်
+ထိန်းချုပ်မှုများကို ထည့်သွင်းပါ။
+
+## လက်တွေ့လေ့ကျင့်ခန်းများ
+
+### ၁။ Context ကို စစ်ဆေးပြီး ပြန်စပါ
+
+**CLI ကို:** စတင်အသုံးပြုပါ။ **ရည်မှန်းချက်:** မှတ်တမ်းကို လေ့လာပါ။
+“cedar ဆိုတဲ့ စကားလုံးကို မှတ်ထားပါ” ဟု ပြောပြီးနောက် “ဘယ်စကားလုံးကို မှတ်ခိုင်းခဲ့တာလဲ” ဟု မေးပါ။
+ကို လုပ်ဆောင်ပါ `stats`; အောင်မြင်သော အလှည့်နှစ်ခုတွင် အပြန်အလှန်ပေးပို့ထားသော မက်ဆေ့ချ်နှစ်ခုအဖြစ် ရေတွက်သင့်သည်။
+ကို လုပ်ဆောင်ပြီး `clear` နှင့် `stats`ကိုလည်း လုပ်ဆောင်ပါ။ အပြန်အလှန်ပေးပို့ထားသော မက်ဆေ့ချ်အရေအတွက်သည် သုညဖြစ်သင့်ပြီး (တိုကင်စုစုပေါင်းမှာ).
+မော်ဒယ်၏ တိကျသော စကားအသုံးအနှုန်းသည် အမြဲတူညီမည် မဟုတ်ပါ။
+
+### ၂။ တုံ့ပြန်မှုကန့်သတ်ချက်ကို ပြောင်းပါ
+
+**CLI ကို ပိတ်ပါ၊ တူညီသော shell ကို ဆက်လက်အသုံးပြုပါ။:** CLI မှ ထွက်ပါ။
+ကို လုပ်ဆောင်ပြီး `export AZURE_OPENAI_MAX_TOKENS=100`ကို ပြန်စကာ `python src/chat.py`ကို တောင်းဆိုပါ။
+azd အကြောင်း အတိုချုံး ရှင်းပြချက်တစ်ခု မေးပါ။ Banner တွင် 100 ဟု ပြထားကြောင်း စစ်ဆေးပါ။
+ဖြစ်အောင် ပြန်ထားပါ။ `unset AZURE_OPENAI_MAX_TOKENS`တုံ့ပြန်မှုကန့်သတ်ချက်ကို လျှော့ခြင်းသည်
+ပေးပို့ပြီးသား မှတ်တမ်းတိုကင်များကို လျှော့ချပေးမည် မဟုတ်ပါ။
+
+### အဖြစ်များသော ပြဿနာများ
+
+- **Environment variable များ မရှိခြင်း:** provisioning လုပ်ခြင်းသည် shell တန်ဖိုးများကို export မလုပ်ပေးပါ။
+  export အဆင့်များကို ထပ်လုပ်ပါ။ Terminal အသစ်တစ်ခုတွင်လည်း ထပ်မံသတ်မှတ်ရမည်။
+- **Key Vault ကို ဖတ်ရာတွင် 403 အမှား:** Azure CLI ၏ subscription ကို စစ်ဆေးပါ၊/login ဝင်ထားကြောင်းနှင့် principal ကိုလည်း
+  vault access policy ထဲတွင် ထည့်ထားကြောင်း စစ်ဆေးပါ။ Policy ပြောင်းလဲမှုများ အသက်ဝင်ရန် အချိန်ယူနိုင်သည်။
+- **Inference တွင် 404 အမှား:** deployment အမည်၊ endpoint နှင့် deployment အခြေအနေကို စစ်ဆေးပါ။
+- **Inference တွင် 429 အမှား:** နှုန်းကန့်သတ်ချက် ပြန်လည်သတ်မှတ်သည်အထိ စောင့်ပါ။ ဒေသဆိုင်ရာ မော်ဒယ် quota ကို စစ်ဆေးပါ။
+  CLI သည် မအောင်မြင်သော အလှည့်များကို မှတ်တမ်းမှ ဖယ်ရှားပေးသဖြင့် ပြန်ကြိုးစားရာတွင် ၎င်းတို့ကို ထပ်မပွားစေပါ။
+- **Context အရှည်:** ဤနမူနာသည် ရှည်လျားသော စကားဝိုင်းများကို အတိုချုံ့မပေးပါ။ အသုံးပြုရန် `clear`.
+- **မော်ဒယ် မရရှိနိုင်ခြင်း/သက်တမ်းကုန်သွားခြင်း:** လက်ရှိမော်ဒယ်ရရှိနိုင်မှုကို စစ်ဆေးပြီး
+  မော်ဒယ်/ဗားရှင်းနှင့်/SKU ကို အတူတကွ ပြင်ဆင်ပါ။ API ဗားရှင်းနှင့် မော်ဒယ်ဗားရှင်းသည် မတူညီသော သတ်မှတ်ချက်များဖြစ်သည်။
+
+## ရှင်းလင်းခြင်းနှင့် နောက်တစ်ဆင့်များ
 
 ```bash
-# Azure အရင်းအမြစ်အားလုံးကို ဖျက်ပါ
-azd down --force --purge
-
-# အောက်ပါ အရာများကို ဖယ်ရှားမည်:
-# - OpenAI ဝန်ဆောင်မှု
-# - Key Vault (90-ရက် နူးညံ့စွာ ဖျက်ခြင်းဖြင့်)
-# - အရင်းအမြစ်အုပ်စု
-# - အားလုံးသော တပ်ဆင်မှုများနှင့် ဖွဲ့စည်းချက်များ
+azd down
+unset AZURE_OPENAI_API_KEY
 ```
 
-## နောက်ထပ် အဆင့်များ
+Key Vault ၏ soft-delete ထိန်းသိမ်းကာလမှာ ခုနစ်ရက်ဖြစ်သည်။ Purge လုပ်ရန် သီးခြားခွင့်ပြုချက် လိုအပ်သည်။
+Commit လုပ်ထားသော စမ်းသပ်မှုအစုံ မရှိပါ။ မရှိသော `pytest tests/` command ကို မလုပ်ဆောင်ပါနှင့်။
+ကုဒ်ကို တိုးချဲ့ခြင်းမပြုမီ mocked API စမ်းသပ်မှုများ ထည့်ပါ။
 
-### ဒီ နမူနာကို တိုးချဲ့ရန်
-
-1. **ဝက်ဘ် အင်တာဖေ့စ် ထည့်သွင်းရန်** - React/Vue frontend တည်ဆောက်ပါ  
-   ```bash
-   # azure.yaml ဖိုင်ထဲသို့ frontend ဝန်ဆောင်မှုကို ထည့်ပါ
-   # Azure Static Web Apps သို့ တင်ပါ
-   ```
-
-2. **RAG ကို အကောင်အထည်ဖော်ရန်** - Azure AI Search ဖြင့် စာရွက်စာတမ်း ရှာဖွေရေး ထည့်သွင်းပါ  
-   ```python
-   # Azure AI Search ကို ပေါင်းစည်းပါ
-   # စာရွက်စာတမ်းများကို တင်ပြီး ဗက်တာ အင်ဒက်စ် ဖန်တီးပါ
-   ```
-
-3. **Function Calling ထည့်သွင်းရန်** - ကိရိယာ အသုံးပြုမှု ဖွင့်ပါ  
-   ```python
-   # chat.py ဖိုင်အတွင်း function များကို သတ်မှတ်ပါ
-   # gpt-4.1 ကို ပြင်ပ API များခေါ်ခိုင်းပါ
-   ```
-
-4. **မော်ဒယ် မျိုးစုံ ထောက်ပံ့မှု** - မော်ဒယ် မျိုးစုံ တပ်ဆင်ပါ  
-   ```bash
-   # gpt-35-turbo နှင့် embeddings မော်ဒယ်များ ထည့်ပါ
-   # မော်ဒယ် routing လိုဂစ်ကို အကောင်အထည်ဖော်ပါ
-   ```
-
-### ဆက်စပ် နမူနာများ
-
-- **[Retail Multi-Agent](../retail-scenario.md)** - တိုးတက်သော multi-agent ဖွဲ့စည်းပုံ  
-- **[Database App](../../../../examples/database-app)** - အမြဲတမ်း သိမ်းဆည်းမှု ထည့်သွင်းရန်  
-- **[Container Apps](../../../../examples/container-app)** - ကွန်တိန်နာ အဖြစ် စေဝန်တင်ရန်
-
-### သင်ယူရေး အရင်းအမြစ်များ
-
-- 📚 [AZD For Beginners Course](../../README.md) - သင်တန်း မူလစာမျက်နှာ  
-- 📚 [Microsoft Foundry Models Documentation](https://learn.microsoft.com/azure/ai-services/openai/) - တရားဝင် လမ်းပြစာတမ်းများ  
-- 📚 [OpenAI API Reference](https://platform.openai.com/docs/api-reference) - API အသေးစိတ် ရှင်းလင်းချက်  
-- 📚 [Responsible AI](https://www.microsoft.com/ai/responsible-ai) - ကျင့်ဝတ်နှင့် လုံခြုံရေး လမ်းညွှန်ချက်များ
-
-## အပိုဆောင်း အရင်းအမြစ်များ
-
-### စာတမ်းများ
-- **[Microsoft Foundry Models Service](https://learn.microsoft.com/azure/ai-services/openai/)** - လမ်းညွှန် အပြည့်အစုံ  
-- **[gpt-4.1 Models](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)** - မော်ဒယ် အင်္ဂါရပ်များ  
-- **[Content Filtering](https://learn.microsoft.com/azure/ai-services/openai/concepts/content-filter)** - စာ contenidos လုံခြုံရေး လုပ်ဆောင်ချက်များ  
-- **[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)** - azd ကိုးကားစာမျက်နှာ
-
-### သင်ခန်းစာများ
-- **[OpenAI Quickstart](https://learn.microsoft.com/azure/ai-services/openai/quickstart)** - ပထမဆုံး တပ်ဆင်ခြင်း  
-- **[Chat Completions](https://learn.microsoft.com/azure/ai-services/openai/how-to/chatgpt)** - စကားပြော အက်ပလီကေးရှင်း ဖန်တီးခြင်း  
-- **[Function Calling](https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling)** - မြင့်မားသော လက္ခဏာများ
-
-### ကိရိယာများ
-- **[Microsoft Foundry Models Studio](https://oai.azure.com/)** - ဝက်ဘ် အခြေခံ ကြမ်းပြင်  
-- **[Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)** - မေးခွန်းရေးခြင်း အကောင်းမြင်နည်းများ  
-- **[Token Calculator](https://platform.openai.com/tokenizer)** - တိုကင် အသုံးပြုမှု ခန့်မှန်းရန်
-
-### အသိုင်းအဝိုင်း
-- **[Azure AI Discord](https://discord.gg/azure)** - အသိုင်းအဝိုင်း မှ အကူအညီရယူရန်  
-- **[GitHub Discussions](https://github.com/Azure-Samples/openai/discussions)** - မေးမြန်းရန် နှင့် ဆွေးနွေးရန်  
-- **[Azure Blog](https://azure.microsoft.com/blog/tag/azure-openai-service/)** - နောက်ဆုံး အချက်အလက်များ
-
----
-
-**🎉 အောင်မြင်ပါပြီ!** သင် Microsoft Foundry Models ကို တပ်ဆင်ပြီး လည်ပတ်နိုင်သော စကားပြော အက်ပလီကေးရှင်း တည်ဆောက်နိုင်ခဲ့ပါပြီ။ gpt-4.1 ၏ စွမ်းရည်များကို သွားလေ့လာပြီး မတူညီသော prompt များနှင့် အသုံးအနှုန်းများကို စမ်းသပ်ကြည့်ပါ။
-
-**မေးခွန်းများရှိပါသလား?** [Open an issue](https://github.com/microsoft/AZD-for-beginners/issues) သို့ မေးမြန်းရန် သို့မဟုတ် [FAQ](../../resources/faq.md) ကို စစ်ဆေးပါ။
-
-**ကုန်ကျစရိတ် သတိပေးချက်:** စမ်းသပ်မှု ပြီးပါက `azd down` ကို အလုပ်လုပ်စေရန် မမေ့ပါနဲ ့ ဆက်လက် ကြေးပေးမှု မဖြစ်အောင်(ရေတွက်ချက် ~ $50-100/month အတွက် အလှည့်အပြောင်း အသုံးပြုမှု)။
+[Container နမူနာများ](../../../../examples/container-app) · [Retail architecture blueprint](../retail-scenario.md) ·
+[သင်တန်း ပင်မစာမျက်နှာ](../../README.md) · [ပြဿနာတစ်ခု တင်ပြရန်](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

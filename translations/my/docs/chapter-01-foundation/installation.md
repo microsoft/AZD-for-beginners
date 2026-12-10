@@ -1,209 +1,209 @@
-# တပ်ဆင်ခြင်း နှင့် စတင်ပြင်ဆင်မှု လမ်းညွှန်
+# တပ်ဆင်ခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း လမ်းညွှန်
 
-**အခန်း သွားလာခြင်း:**
-- **📚 Course Home**: [AZD စတင်သူများအတွက်](../../README.md)
-- **📖 Current Chapter**: အခန်း 1 - အခြေခံနှင့် အလျင်အမြန် စတင်ခြင်း
-- **⬅️ Previous**: [AZD အခြေခံများ](azd-basics.md)
-- **➡️ Next**: [သင့် ပထမ ပရောဂျက်](first-project.md)
-- **🚀 Next Chapter**: [အခန်း 2: AI ဦးစားပေး ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းသို့ သွားရန်:**
+- **📚 သင်ခန်းစာ ပင်မစာမျက်နှာ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံများနှင့် အမြန်စတင်ခြင်း
+- **⬅️ ယခင်**: [AZD အခြေခံများ](azd-basics.md)
+- **➡️ နောက်တစ်ခု**: [သင်၏ ပထမဆုံး ပရောဂျက်](first-project.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးတည်ဆောက်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## မိတ်ဆက်
 
-ဤ စုံလင်သည့် လမ်းညွှန်စာတမ်းသည် သင့် စနစ်ပေါ်တွင် Azure Developer CLI (azd) ကို တပ်ဆင်နှင့် လိုက်ဖက်အောင် ပြင်ဆင်ပေးစေရန် လမ်းလျှောက်ပေးပါမည်။ လုပ်ငန်းစနစ်အမျိုးမျိုးအတွက် တပ်ဆင်ခြင်းနည်းလမ်းများ၊ အတည်ပြုရေး setup နှင့် Azure သို့ ဖြန့်ချိရန် သင့် ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်ကို ကြိုတင်ပြင်ဆင်ရန် လိုအပ်သော မူပိုင်ဖိုင်များကို သင်ယူသွားရပါမည်။
+ဤပြည့်စုံသောလမ်းညွှန်တွင် Azure Developer CLI ကို တပ်ဆင်ပြီး စနစ်ထည့်သွင်းနည်းကို လမ်းညွှန်ပေးပါမည် (azd) ကို သင့်စနစ်တွင် တပ်ဆင်ပုံကို လေ့လာရပါမည်။ မတူညီသော လည်ပတ်မှုစနစ်များအတွက် တပ်ဆင်နည်းအမျိုးမျိုး၊ အထောက်အထားစိစစ်မှု စနစ်ထည့်သွင်းခြင်းနှင့် Azure သို့ ဖြန့်ချိရန်အတွက် ဖွံ့ဖြိုးတည်ဆောက်မှုပတ်ဝန်းကျင်ကို ပြင်ဆင်ပေးမည့် ကနဦးစနစ်ထည့်သွင်းမှုတို့ကို သင်လေ့လာရပါမည်။
 
-## သင်ယူရမည့် ရည်မှန်းချက်များ
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-သင်သည် သင်ခန်းစာ အဆုံးတွင်:
-- သင့် လုပ်ငန်းစနစ်ပေါ်တွင် Azure Developer CLI ကို အောင်မြင်စွာ တပ်ဆင်နိုင်မည်
-- Azure နှင့် ချိတ်ဆက်ရန် အတည်ပြုရေးကို နည်းလမ်းအမျိုးမျိုးဖြင့် ပြင်ဆင်နိုင်မည်
-- လိုအပ်သော ကြိုတင်လိုအပ်ချက်များနှင့်အတူ သင့် ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်ကို ပြင်ဆင်တပ်ဆင်နိုင်မည်
-- တပ်ဆင်ခြင်းရွေးချယ်စရာ မျိုးစုံကို နားလည်ပြီး မည့်အခါ ဘယ်နည်းကို အသုံးပြုရမည်ကို သိရှိမည်
-- ပေါ်တတ်သော တပ်ဆင်ခြင်းနှင့် စတင်ပြင်ဆင်မှုဆိုင်ရာ အခက်အခဲများကို ဖြေရှင်းနိုင်မည်
+ဤသင်ခန်းစာအဆုံးတွင် သင်သည် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်ပါမည်-
+- သင့်လည်ပတ်မှုစနစ်တွင် Azure Developer CLI ကို အောင်မြင်စွာ တပ်ဆင်နိုင်ခြင်း
+- နည်းလမ်းအမျိုးမျိုးကို အသုံးပြုပြီး Azure နှင့် အထောက်အထားစိစစ်မှုကို စနစ်ထည့်သွင်းနိုင်ခြင်း
+- လိုအပ်သော ကြိုတင်လိုအပ်ချက်များဖြင့် ဖွံ့ဖြိုးတည်ဆောက်မှုပတ်ဝန်းကျင်ကို ပြင်ဆင်နိုင်ခြင်း
+- မတူညီသော တပ်ဆင်မှုရွေးချယ်စရာများနှင့် တစ်ခုချင်းစီကို အသုံးပြုရမည့်အချိန်ကို နားလည်ခြင်း
+- အဖြစ်များသော တပ်ဆင်မှုနှင့် စနစ်ထည့်သွင်းမှု ပြဿနာများကို ဖြေရှင်းနိုင်ခြင်း
 
-## သင်ယူပြီးရရှိမည့် ထွက်ရှိချက်များ
+## သင်ယူမှု ရလဒ်များ
 
-ဤ သင်ခန်းစာပြီးဆုံးပါက သင်သည်
-- သင့် ပလက်ဖောင်းအတွက် သင့်တော်သည့် နည်းလမ်းဖြင့် azd ကို တပ်ဆင်နိုင်မည်
-- azd auth login ကို အသုံးပြု၍ Azure တွင် အတည်ပြုနိုင်မည်
-- သင့်တပ်ဆင်မှုကို အတည်ပြု၍ အခြေခံ azd အမိန့်များကို စမ်းသပ်နိုင်မည်
-- azd အကောင်းဆုံး အသုံးချမှုအတွက် သင့် ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်ကို ဆက်တင်နိုင်မည်
-- ပေါ်တတ်သော တပ်ဆင်မှု ပြဿနာများကို ကိုယ်တိုင် ဖြေရှင်းနိုင်မည်
+ဤသင်ခန်းစာပြီးဆုံးပြီးနောက် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်ပါမည်-
+- သင့်ပလက်ဖောင်းအတွက် သင့်လျော်သောနည်းလမ်းဖြင့် azd ကို တပ်ဆင်နိုင်ခြင်း
+- azd auth login ကို အသုံးပြုပြီး Azure သို့ အထောက်အထားစိစစ်ဝင်ရောက်နိုင်ခြင်း
+- တပ်ဆင်မှုကို အတည်ပြုပြီး အခြေခံ azd ညွှန်ကြားချက်များကို စမ်းသပ်နိုင်ခြင်း
+- azd ကို အကောင်းဆုံးအသုံးပြုနိုင်ရန် ဖွံ့ဖြိုးတည်ဆောက်မှုပတ်ဝန်းကျင်ကို စနစ်ထည့်သွင်းနိုင်ခြင်း
+- အဖြစ်များသော တပ်ဆင်မှုပြဿနာများကို ကိုယ်တိုင်ဖြေရှင်းနိုင်ခြင်း
 
-ဤ လမ်းညွှန်သည် သင့် လုပ်ငန်းစနစ် သို့မဟုတ် ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင် မည်သို့ ဖြစ်ဖြစ် Azure Developer CLI ကို တပ်ဆင်နှင့် ပြင်ဆင်ရန် ကူညီပေးပါမည်။
+ဤလမ်းညွှန်သည် သင့်လည်ပတ်မှုစနစ် သို့မဟုတ် ဖွံ့ဖြိုးတည်ဆောက်မှုပတ်ဝန်းကျင် မည်သို့ပင်ဖြစ်စေ Azure Developer CLI ကို သင့်စနစ်တွင် တပ်ဆင်ပြီး စနစ်ထည့်သွင်းရန် ကူညီပေးပါမည်။
 
 ## ကြိုတင်လိုအပ်ချက်များ
 
-azd ကို တပ်ဆင်မှီ မတိုင်မီ အောက်ပါအရာများ ရှိကြောင်း သေချာပါစေ။
-- **Azure subscription** - [အခမဲ့ အကောင့် ဖန်တီးရန်](https://azure.microsoft.com/free/)
-- **Azure CLI** - အတည်ပြုရေးနှင့် အရင်းအမြစ် စီမံခန့်ခွဲမှုအတွက်
-- **Git** - စံနမူနာများ ကူးယူရန်နှင့် ဗားရှင်း ထိန်းချုပ်မှုအတွက်
-- **Docker** (optional) - ကွန်တိန်နာပိုင်ဆိုင်သော အက်ပလီကေးရှင်းများအတွက်
+azd ကို မတပ်ဆင်မီ အောက်ပါတို့ရှိကြောင်း သေချာပါစေ-
+- **Azure စာရင်းသွင်းမှု** - [အခမဲ့အကောင့်တစ်ခု ဖန်တီးရန်](https://azure.microsoft.com/free/)
+- **Azure CLI** (ရွေးချယ်နိုင်သည်) - အတိအလင်း အသုံးပြုထားသော နမူနာများအတွက် `az`; azd သည် သီးခြားစီ အထောက်အထားစိစစ်သည်
+- **Git** - နမူနာပုံစံများကို ကူးယူခြင်းနှင့် ဗားရှင်းထိန်းချုပ်ခြင်းအတွက်
+- **Docker** (ရွေးချယ်နိုင်သည်) - ကွန်တိန်နာအတွင်း အသုံးပြုသည့် အက်ပ်များအတွက်
 
-## တပ်ဆင်မှု နည်းလမ်းများ
+**အခန်း ၂ Foundry GA လမ်းကြောင်း:** AZD ကို အသုံးပြုပါ **1.37.0 နှင့်အထက်**, အစုအဝေးကို တပ်ဆင်ပါ `azd ext install microsoft.foundry`၊ Python ကိုလည်း အသုံးပြုပါ **3.13+** နှင့် လက်ရှိ **uv** ကို hosted-agent နမူနာအတွက် အသုံးပြုပါ။ ၎င်း၏ code-deployment မုဒ်သည် အဝေးမှ တည်ဆောက်သောကြောင့် စက်တွင်း Docker build မလိုအပ်ပါ။ Foundry ခွင့်ပြုချက်များ၊ ဒေသအလိုက် မော်ဒယ်ရရှိနိုင်မှုနှင့် quota တို့ လိုအပ်နေဆဲဖြစ်သည်။ အသေးစိတ်ကို ကြည့်ရန် [hosted-agent စနစ်ထည့်သွင်းမှု](../chapter-02-ai-development/microsoft-foundry-integration.md#1-prepare-and-initialize).
+
+## တပ်ဆင်နည်းများ
 
 ### Windows
 
-#### Option 1: Windows Package Manager (အကြံပြု)
+#### ရွေးချယ်စရာ ၁: Windows Package Manager (အကြံပြုထားသည်)
 ```cmd
 winget install microsoft.azd
 ```
 
-#### Option 2: PowerShell Install Script
+#### ရွေးချယ်စရာ ၂: PowerShell တပ်ဆင်မှု Script
 ```powershell
-# winget မရနိုင်သောအချိန်တွင် အသုံးဝင်သည်
+# Useful when winget is unavailable
 powershell -ex AllSigned -c "Invoke-RestMethod 'https://aka.ms/install-azd.ps1' | Invoke-Expression"
 ```
 
-#### Option 3: Chocolatey
+#### ရွေးချယ်စရာ ၃: Chocolatey
 ```cmd
 choco install azd
 ```
 
-#### Option 4: Manual Installation
-1. [GitHub](https://github.com/Azure/azure-dev/releases) မှ နောက်ဆုံးထုတ်ဝေမှုကို ဒေါင်းလုဒ်ပါ
-2. `C:\Program Files\azd\` သို့ ဖွင့်ထုတ်ပါ
-3. PATH environment variable ထဲသို့ ထည့်ပါ
+#### ရွေးချယ်စရာ ၄: ကိုယ်တိုင်တပ်ဆင်ခြင်း
+1. နောက်ဆုံးထွက်ဗားရှင်းကို ဤနေရာမှ ဒေါင်းလုဒ်လုပ်ပါ [GitHub](https://github.com/Azure/azure-dev/releases)
+2. ဤနေရာသို့ ဖြည်ချပါ `C:\Program Files\azd\`
+3. PATH ပတ်ဝန်းကျင်ပြောင်းလဲမှုတွင် ထည့်ပါ
 
 ### macOS
 
-#### Option 1: Homebrew (အကြံပြု)
+#### ရွေးချယ်စရာ ၁: Homebrew (အကြံပြုထားသည်)
 ```bash
 brew tap azure/azd
 brew install azd
 ```
 
-#### Option 2: Install Script
+#### ရွေးချယ်စရာ ၂: တပ်ဆင်မှု Script
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-#### Option 3: Manual Installation
-```bash
-# ဒေါင်းလုဒ်လုပ်၍ ထည့်သွင်းပါ
-curl -fsSL https://aka.ms/install-azd.sh | bash -s -- --base-url https://github.com/Azure/azure-dev/releases/latest/download --verbose
-```
+#### ရွေးချယ်စရာ ၃: ကိုယ်တိုင်တပ်ဆင်ခြင်း
+သင့် macOS တည်ဆောက်ပုံအတွက် archive ကို ဒေါင်းလုဒ်လုပ်ပါ [ထုတ်ဝေမှုဖိုင်များ](https://github.com/Azure/azure-dev/releases)၊ ၎င်းကို ဖြည်ချပြီး `azd` binary ကို သင့် `PATH`.
 
 ### Linux
 
-#### Option 1: Install Script (အကြံပြု)
+#### ရွေးချယ်စရာ ၁: တပ်ဆင်မှု Script (အကြံပြုထားသည်)
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-#### Option 2: Package Managers
+#### ရွေးချယ်စရာ ၂: Package Manager များ
 
-**Manual installation from release assets:**
+**ထုတ်ဝေမှုဖိုင်များမှ ကိုယ်တိုင်တပ်ဆင်ခြင်း:**
 ```bash
-# သင့် Linux ဆောက်ပုံ (architecture) အတွက် နောက်ဆုံးထွက် archive ကို အောက်ပါနေရာမှ ဒေါင်းလုတ်ဆွဲပါ:
+# Download the latest archive for your Linux architecture from:
 # https://github.com/Azure/azure-dev/releases
-# အဲဒီဖိုင်ကို ရှင်းထုတ်၍ azd ဘိုင်နရီကို သင့် PATH ထဲသို့ ထည့်ပါ။
+# Then extract it and add the azd binary to your PATH.
 ```
 
 ### GitHub Codespaces
 
-Codespaces အချို့နှင့် dev container ပတ်ဝန်းကျင်များတွင် `azd` ကို များပြားစွာ ထည့်သွင်းထားပြီး ဖြစ်နိုင်သော်လည်း ယူဆမထားဘဲ စစ်ဆေးသင့်သည်။
+Codespaces နှင့် dev container ပတ်ဝန်းကျင်အချို့တွင် `azd`ပါဝင်ပြီးသားဖြစ်နိုင်သော်လည်း ထင်မြင်ယူဆမထားဘဲ စစ်ဆေးသင့်သည်-
 
 ```bash
 azd version
 ```
 
-`azd` မရှိပါက ပတ်ဝန်းကျင်အတွက် စံမှတ်ထားသော စာရင်းကို အသုံးပြုပြီး တပ်ဆင်ပါ။
+မရှိပါက `azd` ပတ်ဝန်းကျင်အတွက် ပုံမှန် script ကို အသုံးပြုပြီး တပ်ဆင်ပါ။
 
 ### Docker
 
 ```bash
-# azd ကို ကွန်တိနာထဲတွင် ပြေးပါ
-docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest
+# Run azd in a container
+docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest
 
-# အသုံးပြုရပိုလွယ်အောင် alias တစ်ခု ဖန်တီးပါ
-alias azd='docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
+# Create an alias for easier use
+alias azd='docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
 ```
 
-## ✅ တပ်ဆင်မှု အတည်ပြုခြင်း
+ဤယာယီကွန်တိန်နာသည် လုပ်ဆောင်မှုတစ်ကြိမ်နှင့်တစ်ကြိမ်အကြား ဝင်ရောက်ထားမှုအခြေအနေကို မထိန်းသိမ်းပါ။ ထပ်ခါတလဲလဲ ဖြန့်ချိရန် [dev container စနစ်ထည့်သွင်းမှု](dev-containers.md)ကို အသုံးပြုပါ။ ကွန်တိန်နာတည်ဆောက်မှုများအတွက်လည်း ကွန်တိန်နာအတွင်းမှ အသုံးပြုနိုင်သော Docker daemon လိုအပ်သည်။
 
-တပ်ဆင်ပြီးနောက် azd သည် မှန်ကန်စွာ အလုပ်လုပ်နေသည်ကို အတည်ပြုပါ။
+## ✅ တပ်ဆင်မှုကို အတည်ပြုပါ
+
+တပ်ဆင်ပြီးနောက် azd မှန်ကန်စွာ အလုပ်လုပ်ကြောင်း အတည်ပြုပါ-
 
 ```bash
-# ဗားရှင်းကိုစစ်ဆေးပါ
+# Check version
 azd version
 
-# အကူအညီကိုကြည့်ပါ
+# View help
 azd --help
 
-# အသုံးပြုနိုင်သည့်ပုံစံများကိုစာရင်းပြပါ
+# List available templates
 azd template list
 ```
 
-မျှော်မှန်း ထွက်လာမှု:
+မျှော်မှန်းထားသော ရလဒ်-
 ```
 azd version 1.x.x (commit xxxxxx)
 ```
 
-**မှတ်ချက်**: ဤနေရာတွင် ကိုင်တွယ်ထားသော ဗားရှင်းနံပါတ်သည် ကွဲပြားနိုင်သည်။ နောက်ဆုံးဗားရှင်းအတွက် [Azure Developer CLI releases](https://github.com/Azure/azure-dev/releases) ကို စစ်ဆေးပါ။
+**မှတ်ချက်**: အမှန်တကယ် ဗားရှင်းနံပါတ်မှာ ကွဲပြားနိုင်သည်။ နောက်ဆုံးထွက်ဗားရှင်းကို စစ်ဆေးရန် [Azure Developer CLI ထုတ်ဝေမှုများ](https://github.com/Azure/azure-dev/releases) ကို ကြည့်ပါ။
 
-**✅ တပ်ဆင်မှု အောင်မြင်မှု စစ်တမ်းစာရင်း:**
-- [ ] `azd version` တွင် အမှားမရှိပဲ ဗားရှင်းနံပါတ်ကို ပြပါ
-- [ ] `azd --help` တွင် အမိန့်စာရွက်စာတမ်းများကို ပြပါ
-- [ ] `azd template list` တွင် ရရှိနိုင်သော စံနမူနာများကို ပြပါ
-- [ ] စမ်းသပ်ရန် ဖိုလ်ဒါတစ်ခု ဖန်တီးပြီး `azd init` ကို အောင်မြင်စွာ ပြုလုပ်နိုင်ပါသည်
+**✅ တပ်ဆင်မှု အောင်မြင်ကြောင်း စစ်ဆေးရန် စာရင်း:**
+- [ ] `azd version` အမှားမရှိဘဲ ဗားရှင်းနံပါတ်ကို ပြသသည်
+- [ ] `azd --help` ညွှန်ကြားချက်ဆိုင်ရာ စာရွက်စာတမ်းကို ပြသသည်
+- [ ] `azd template list` ရရှိနိုင်သော နမူနာပုံစံများကို ပြသသည်
+- [ ] စမ်းသပ်ရန် လမ်းညွှန်တစ်ခု ဖန်တီးပြီး `azd init` အောင်မြင်စွာ လုပ်ဆောင်နိုင်သည်
 
-**အားလုံး စစ်ဆေးမှုများ ဖြတ်ကျော်ပါက၊ [သင့် ပထမ ပရောဂျက်](first-project.md) သို့ ဆက်လက် ရောက်ရှိနိုင်ပါပြီ!**
+**စစ်ဆေးမှုအားလုံး အောင်မြင်ပါက [သင်၏ ပထမဆုံး ပရောဂျက်](first-project.md)!**
 
-## အတည်ပြုရေး ပြင်ဆင်ခြင်း
+## သို့ ဆက်လက်သွားရန် အသင့်ဖြစ်ပါပြီ
 
-### စတင်သူများအတွက် အကြံပြု ပြင်ဆင်ချက်
+### စတင်လေ့လာသူများအတွက် အကြံပြုထားသော စနစ်ထည့်သွင်းမှု
 
-AZD-ပထမ လုပ်ငန်းစဉ်များအတွက် `azd auth login` ဖြင့် သွားရောက်サိုင်မာင်းပါ။
+AZD ကို ဦးစားပေးသော လုပ်ငန်းစဉ်များအတွက် `azd auth login`.
 
 ```bash
-# azd up ကဲ့သို့သော AZD အမိန့်များအတွက် လိုအပ်သည်
+# Required for AZD commands such as azd up
 azd auth login
 
-# AZD အတည်ပြုမှု အခြေအနေကို စစ်ဆေးပါ
+# Verify AZD authentication status
 azd auth login --check-status
 ```
 
-သင် သင်တန်းအတွင်း `az` အမိန့်များကို ကိုယ်တိုင် ပြေးရမည့် အစီအစဉ်ရှိပါကသာ Azure CLI ဖြင့် サိုင်င်းလုပ်ပါ။
+သင်တန်းအတွင်း `az` ညွှန်ကြားချက်များကို ကိုယ်တိုင်လုပ်ဆောင်မည်ဆိုမှသာ Azure CLI ဖြင့် ဝင်ရောက်ပါ။
 
-### Azure CLI Authentication (ရွေးခွင့်)
-
+### Azure CLI အထောက်အထားစိစစ်ခြင်း (ရွေးချယ်နိုင်သည်)
 ```bash
-# Azure CLI ကို မထည့်ထားသေးလျှင် တပ်ဆင်ပါ
+# Install Azure CLI if not already installed
 # Windows: winget install Microsoft.AzureCLI
 # macOS: brew install azure-cli
-# Linux: သင့် ဖြန့်ချိပုံအတွက် Azure CLI တပ်ဆင်ရန် လမ်းညွှန်စာတမ်းကို ကြည့်ပါ
+# Linux: see the Azure CLI install docs for your distribution
 
-# Azure သို့ လော့ဂ်အင် ဝင်ပါ
+# Login to Azure
 az login
 
-# အကောင့်အတည်ပြုမှုကို စစ်ဆေးပါ
+# Verify authentication
 az account show
 ```
 
-### ဘယ် Sign-In Flow ကို အသုံးပြုသင့်သလဲ?
+### ဘယ်လို ဝင်ရောက်မှုနည်းလမ်းကို သုံးသင့်သလဲ။
 
-- သင်သည် AZD စတင်သူ လမ်းကြောင်းအတိုင်း လိုက်နာ၍ အဓိကအားဖြင့် `azd` အမိန့်များကို အသုံးပြုလျှင် `azd auth login` ကို အသုံးပြုပါ။
-- `az account show` ကဲ့သို့ Azure CLI အမိန့်များကို ကိုယ်တိုင် ပြေးလိုပါက `az login` ကိုလည်း အသုံးပြုပါ။
-- လေ့ကျင့်ခန်းတစ်ခု၌ `azd` နှင့် `az` အမိန့်များ နှစ်သပ်ပါက စတင်ချိန်တွင် နှစ်ခုစလုံး サိုင်င်းလုပ်ပါ။
+- အသုံးပြုပါ `azd auth login` စတင်လေ့လာသူများအတွက် AZD လမ်းကြောင်းအတိုင်း လိုက်လျှောက်ပြီး အဓိကအားဖြင့် `azd` ညွှန်ကြားချက်များကို လုပ်ဆောင်မည်ဆိုပါက။
+- ထို့အပြင် `az login` သို့မဟုတ် အရင်းအမြစ်များကို တိုက်ရိုက်စစ်ဆေးခြင်းကဲ့သို့သော Azure CLI ညွှန်ကြားချက်များကို လုပ်ဆောင်လိုပါကလည်း `az account show` ကို အသုံးပြုပါ။
+- လေ့ကျင့်ခန်းတစ်ခုတွင် `azd` နှင့် `az` ညွှန်ကြားချက်များ နှစ်မျိုးလုံး ပါဝင်ပါက စတင်ချိန်တွင် ဝင်ရောက်မှုညွှန်ကြားချက်နှစ်ခုလုံးကို တစ်ကြိမ်စီ လုပ်ဆောင်ပါ။
 
-### Device Code Authentication
-headless စနစ်တွင် သို့မဟုတ် ဘရောက်ဇာ ပြဿနာများ ရှိပါက:
+### စက်ပစ္စည်းကုဒ်ဖြင့် အထောက်အထားစိစစ်ခြင်း
+ဘရောက်ဇာမရှိသောစနစ်ကို အသုံးပြုနေပါက သို့မဟုတ် ဘရောက်ဇာပြဿနာများရှိပါက-
 ```bash
 azd auth login --use-device-code
 ```
 
 ### Service Principal (CI/CD)
-အလိုအလျောက်ပြုလုပ်သော ပတ်ဝန်းကျင်များအတွက်:
+အလိုအလျောက်လုပ်ဆောင်သော ပတ်ဝန်းကျင်များအတွက်-
 ```bash
 azd auth login \
-  --client-id <client-id> \
-  --client-secret <client-secret> \
-  --tenant-id <tenant-id>
+  --client-id "<client-id>" \
+  --client-secret "<client-secret>" \
+  --tenant-id "<tenant-id>"
 ```
 
-### သင့် ပြင်ဆင်မှု အားလုံးကို အတည်ပြုပါ
+### စနစ်ထည့်သွင်းမှု အပြည့်အစုံကို အတည်ပြုပါ
 
-အခန်း ၁ စတင်ရန်မစတင်မီ တိုက်ရိုက် စစ်ဆေးလိုပါက -
+အခန်း ၁ ကို မစတင်မီ အဆင်သင့်ဖြစ်မှုကို အမြန်စစ်ဆေးလိုပါက-
 
 **Windows:**
 ```powershell
@@ -217,47 +217,46 @@ bash ./validate-setup.sh
 
 ## ဖွဲ့စည်းမှု
 
-### Global Configuration
+### ကမ္ဘာလုံးဆိုင်ရာ ဖွဲ့စည်းမှု
 ```bash
-# ပုံမှန် စာရင်းသွင်းမှုကို သတ်မှတ်ပါ
-azd config set defaults.subscription <subscription-id>
+# Set default subscription
+azd config set defaults.subscription "<subscription-id>"
 
-# ပုံမှန် တည်နေရာကို သတ်မှတ်ပါ
+# Set default location
 azd config set defaults.location eastus2
 
-# ဆက်တင်များအားလုံးကို ကြည့်ပါ
+# View all configuration
 azd config show
 ```
 
-### ပတ်ဝန်းကျင် သတ်မှတ်ချက်များ
-သင့် shell profile (`.bashrc`, `.zshrc`, `.profile`) ထဲသို့ ထည့်ပါ:
+### ပတ်ဝန်းကျင်ပြောင်းလဲမှုများ
+သင့် shell ပရိုဖိုင်တွင် ထည့်ပါ (`.bashrc`, `.zshrc`, `.profile`):
 ```bash
-# Azure ဆက်တင်
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 
-# azd ဆက်တင်
-export AZD_ALPHA_ENABLE_APPSERVICE_REMOTE_DEBUGGING=true
-export AZD_DEBUG=true  # အမှားရှာဖွေရေးမှတ်တမ်းများကို ဖွင့်ပါ
+# Enable diagnostics per command rather than relying on undocumented variables
+azd version --debug
 ```
 
-## IDE ပေါင်းစည်းမှု
+## IDE နှင့် ပေါင်းစည်းခြင်း
 
 ### Visual Studio Code
-Azure Developer CLI extension ကို တပ်ဆင်ပါ:
+Azure Developer CLI extension ကို တပ်ဆင်ပါ-
 1. VS Code ကို ဖွင့်ပါ
 2. Extensions သို့ သွားပါ (Ctrl+Shift+X)
-3. "Azure Developer CLI" ကို ရှာဖွေပါ
-4. extension ကို ထည့်ပါ
+3. "Azure Developer CLI" ကို ရှာပါ
+4. extension ကို တပ်ဆင်ပါ
 
-အင်္ဂါရပ်များ:
+လုပ်ဆောင်ချက်များ-
 - azure.yaml အတွက် IntelliSense
-- ပေါင်းစည်းထားသော terminal အမိန့်များ
-- စံနမူနာ ရှာဖွေရေး
-- တင်ပို့မှု စောင့်ကြပ်မှု
+- ပေါင်းစပ်ထားသော terminal ညွှန်ကြားချက်များ
+- နမူနာပုံစံများကို ရှာဖွေခြင်း
+- ဖြန့်ချိမှုကို စောင့်ကြည့်ခြင်း
 
 ### GitHub Codespaces
-`.devcontainer/devcontainer.json` ဖိုင်ကို ဖန်တီးပါ:
+ဖန်တီးပါ `.devcontainer/devcontainer.json`:
 ```json
 {
   "name": "Azure Developer CLI",
@@ -270,22 +269,22 @@ Azure Developer CLI extension ကို တပ်ဆင်ပါ:
 ```
 
 ### IntelliJ/JetBrains
-1. Azure plugin ကို ထည့်ပါ
-2. Azure အတည်ပြုချက်များကို ဆက်တင်ပါ
-3. azd အမိန့်များအတွက် ပေါင်းစည်းထားသော terminal ကို အသုံးပြုပါ
+1. Azure plugin ကို တပ်ဆင်ပါ
+2. Azure အထောက်အထားများကို စနစ်ထည့်သွင်းပါ
+3. azd ညွှန်ကြားချက်များအတွက် ပေါင်းစပ်ထားသော terminal ကို အသုံးပြုပါ
 
-## 🐛 တပ်ဆင်မှု ပြဿနာ ရှာဖွေ ဖြေရှင်းခြင်း
+## 🐛 တပ်ဆင်မှု ပြဿနာဖြေရှင်းခြင်း
 
-### အများကြုံ ဖြစ်ပေါ်တတ်သော ပြဿနာများ
+### အဖြစ်များသော ပြဿနာများ
 
-#### Permission Denied (Windows)
+#### ခွင့်ပြုချက်မရှိပါ (Windows)
 ```powershell
-# PowerShell ကို အုပ်ချုပ်သူ အဖြစ် ဖွင့်၍ လည်ပတ်ပါ
+# Run PowerShell as Administrator
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 #### PATH ပြဿနာများ
-လက်ကိုဖြင့် azd ကို PATH ထဲသို့ ထည့်ပါ။
+azd ကို သင့် PATH တွင် ကိုယ်တိုင်ထည့်ပါ-
 
 **Windows:**
 ```cmd
@@ -298,49 +297,46 @@ echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-#### Network/Proxy ပြဿနာများ
+#### ကွန်ရက်/Proxy ပြဿနာများ
 ```bash
-# Proxy ကို ပြင်ဆင်ပါ
-azd config set http.proxy http://proxy:8080
-azd config set https.proxy https://proxy:8080
-
-# SSL အတည်ပြုမှုကို ကျော်လွှားပါ (ထုတ်လုပ်မှုအတွက် မအကြံပြုပါ)
-azd config set http.insecure true
+# Configure standard proxy environment variables for the current Bash session
+export HTTP_PROXY="http://proxy:8080"
+export HTTPS_PROXY="http://proxy:8080"
+# Use your organization's trusted CA configuration; do not disable TLS validation.
 ```
 
-#### ဗားရှင်းနှိုင်းယှဉ်မှု ပြဿနာများ
+#### ဗားရှင်း ကွဲလွဲမှုများ
 ```bash
-# အဟောင်း ထည့်သွင်းမှုများကို ဖယ်ရှားပါ
+# Remove old installations
 # Windows: winget uninstall microsoft.azd
 # macOS: brew uninstall azd
-# Linux: ထပ်မံထည့်သွင်းမီ အရင် azd ဘိုင်နရီ သို့မဟုတ် symlink ကို ဖယ်ရှားပါ
+# Linux: remove the previous azd binary or symlink before reinstalling
 
-# ဆက်တင်များကို သန့်ရှင်းပါ
+# Clean configuration
 rm -rf ~/.azd
 ```
 
-### အထက်ပို အကူအညီ ရယူခြင်း
+### အကူအညီ ထပ်မံရယူရန်
 ```bash
-# ဒီဘတ် (debug) မှတ်တမ်းရေးခြင်းကို ဖွင့်ပါ
-export AZD_DEBUG=true
-azd <command> --debug
+# Enable debug logging
+azd show --debug
 
-# လက်ရှိ ဆက်တင်များကို ကြည့်ပါ
+# View current configuration
 azd config show
 
-# လက်ရှိ တပ်ဆင်ထားမှု အခြေအနေကို ကြည့်ပါ
+# View current deployment status
 azd show
 ```
 
 ## azd ကို အပ်ဒိတ်လုပ်ခြင်း
 
-### အပ်ဒိတ် စစ်ဆေးခြင်း
-azd သည် မကြာခဏ ဗားရှင်းအသစ် ရရှိသည့်အခါ သတိပေးပါသည်၊ သင်၏ လက်ရှိ build ကို စစ်ဆေးရန်:
+### အပ်ဒိတ် ရှိမရှိ စစ်ဆေးခြင်း
+ဗားရှင်းအသစ်ထွက်လာသည့်အခါ azd က သတိပေးမည်ဖြစ်ပြီး လက်ရှိ build ကို အောက်ပါအတိုင်း အတည်ပြုနိုင်သည်-
 ```bash
 azd version
 ```
 
-### လက်လှမ်းမီ အပ်ဒိတ်များ
+### ကိုယ်တိုင် အပ်ဒိတ်လုပ်ခြင်း
 
 **Windows (winget):**
 ```cmd
@@ -357,102 +353,104 @@ brew upgrade azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-## 💡 မကြာခဏမေးလေ့ရှိသော မေးခွန်းများ
+## 💡 မကြာခဏ မေးလေ့ရှိသော မေးခွန်းများ
 
 <details>
-<summary><strong>azd နှင့် az CLI တို့ ကြားက မတူညီချက် ဘာလဲ?</strong></summary>
+<summary><strong>azd နှင့် az CLI ကွာခြားချက်က ဘာလဲ။</strong></summary>
 
-**Azure CLI (az)**: တစ်ခုချင်းစီ Azure အရင်းအမြစ်များကို စီမံခန့်ခွဲရန် နှုန်းကျဉ်းသော ကိရိယာ
+**Azure CLI (az)**: Azure အရင်းအမြစ်တစ်ခုချင်းစီကို စီမံခန့်ခွဲရန် အဆင့်နိမ့်ကိရိယာ
 - `az webapp create`, `az storage account create`
-- တစ်ခုချင်း အရင်းအမြစ်အလိုက်လုပ်ဆောင်သည်
-- အဆောက်အအုံ စီမံခန့်ခွဲမှု အာရုံစိုက်မှုရှိသည်
+- တစ်ကြိမ်လျှင် အရင်းအမြစ်တစ်ခု
+- အခြေခံအဆောက်အအုံ စီမံခန့်ခွဲမှုကို အဓိကထားသည်
 
-**Azure Developer CLI (azd)**: အက်ပလီကေးရှင်းအပြည့်အစုံ ဖြန့်ချိရန် အဆင့်မြင့်ကိရိယာ
-- `azd up` သည် အားလုံးသော အရင်းအမြစ်များနှင့် အက်ပလီကေးရှင်းကို တစ်ပြိုင်နက် ဖြန့်ချိပေးသည်
-- စံနမူနာ အခြေခံ လမ်းကြောင်းများကို အသုံးပြုသည်
-- ဖွံ့ဖြိုးရေးသူ ထုတ်လုပ်မှုမြှင့်တင်ရေး အာရုံစိုက်သည်
+**Azure Developer CLI (azd)**: အက်ပ်တစ်ခုလုံးကို ဖြန့်ချိရန် အဆင့်မြင့်ကိရိယာ
+- `azd up` အရင်းအမြစ်အားလုံးနှင့်တကွ အက်ပ်တစ်ခုလုံးကို ဖြန့်ချိသည်
+- နမူနာပုံစံအခြေပြု လုပ်ငန်းစဉ်များ
+- ဖွံ့ဖြိုးတည်ဆောက်သူ၏ စွမ်းဆောင်ရည်ကို အဓိကထားသည်
 
-**နှစ်ခုလုံး လိုအပ်သည်**: azd သည် အတည်ပြုရေးအတွက် az CLI ကို အသုံးပြုသည်
+**၎င်းတို့သည် သီးခြားစီဖြစ်သည်**: azd သည် ပုံမှန်အားဖြင့် ၎င်း၏ကိုယ်ပိုင် အထောက်အထားစိစစ်မှုကို အသုံးပြုသည်။ `az` ညွှန်ကြားချက်များအတွက်သာ Azure CLI ကို တပ်ဆင်ပြီး ဝင်ရောက်ပါ၊ သို့မဟုတ် အတိအလင်း ရွေးချယ်အသုံးပြုပါ `azd config set auth.useAzCliAuth true`.
 </details>
 
 <details>
-<summary><strong>ကျွန်ုပ်တို့၏ ရှိပြီးသား Azure အရင်းအမြစ်များနှင့် azd ကို အသုံးပြုနိုင်ပါသလား?</strong></summary>
+<summary><strong>ရှိပြီးသား Azure အရင်းအမြစ်များနှင့်အတူ azd ကို သုံးနိုင်သလား။</strong></summary>
 
-ဟုတ်ပါသည်! သင့်လက်ရှိ အရင်းအမြစ်များနှင့်အတူ:
-1. ရှိပြီးသား အရင်းအမြစ်များကို azd environment များထဲသို့ Import လုပ်နိုင်သည်
-2. ရှိပြီးသား အရင်းအမြစ်များကို သင့် Bicep စံနမူနာများတွင် ကိုးကားနိုင်သည်
-3. azd ကို အသုံးပြု၍ အသစ်တင်ဆောက်မှုများကို ရှိပြီးသား အဆောက်အအုံနှင့် ပြန်လည်ပေါင်းစည်းနိုင်သည်
+ရပါတယ်! အောက်ပါတို့ကို လုပ်ဆောင်နိုင်သည်-
+1. ရှိပြီးသား အရင်းအမြစ်များကို azd ပတ်ဝန်းကျင်များထဲသို့ ထည့်သွင်းခြင်း
+2. သင့် Bicep နမူနာပုံစံများတွင် ရှိပြီးသား အရင်းအမြစ်များကို ရည်ညွှန်းအသုံးပြုခြင်း
+3. ရှိပြီးသား အခြေခံအဆောက်အအုံနှင့်အတူ ဖြန့်ချိမှုအသစ်များအတွက် azd ကို အသုံးပြုခြင်း
 
-အသေးစိတ်အချက်အလက်များအတွက် [Configuration Guide](configuration.md) ကို ကြည့်ပါ။
+အသေးစိတ်ကို ကြည့်ရန် [ဖွဲ့စည်းမှု လမ်းညွှန်](../chapter-03-configuration/configuration.md) ကို ကြည့်ပါ။
 </details>
 
 <details>
-<summary><strong>azd သည် Azure Government သို့မဟုတ် Azure China နှင့် အလုပ်လုပ်နိုင်သလား?</strong></summary>
+<summary><strong>Azure Government သို့မဟုတ် Azure China တွင် azd အလုပ်လုပ်သလား။</strong></summary>
 
-ဟုတ်ပါတယ်၊ cloud ကို သတ်မှတ် (configure) လုပ်ပါ:
+အလုပ်လုပ်သည်၊ cloud ကို စနစ်ထည့်သွင်းပါ-
 ```bash
-# အေဇာ အစိုးရ
-az cloud set --name AzureUSGovernment
-az login
+# Azure Government (azd)
+azd config set cloud.name AzureUSGovernment
+azd auth login
 
-# အေဇာ တရုတ်
-az cloud set --name AzureChinaCloud
-az login
+# Azure China (alternative)
+azd config set cloud.name AzureChinaCloud
+azd auth login
 ```
+
+Azure CLI ကိုလည်း အသုံးပြုပါက `az cloud set --name ...` ကို သီးခြားစီ စနစ်ထည့်သွင်းပါ။ နမူနာပုံစံဝန်ဆောင်မှုများနှင့် မော်ဒယ်ရရှိနိုင်မှုသည် cloud အလိုက် ကွဲပြားသည်။
 </details>
 
 <details>
-<summary><strong>azd ကို CI/CD pipeline များတွင် အသုံးပြုနိုင်ပါသလား?</strong></summary>
+<summary><strong>CI/CD pipeline များတွင် azd ကို အသုံးပြုနိုင်သလား။</strong></summary>
 
-အပြည့်အဝ ရနိုင်ပါသည်! azd သည် အလိုအလျောက်လုပ်ငန်းအတွက် ဒီဇိုင်းပြုလုပ်ထားသည်။
-- GitHub Actions ပေါင်းစည်းမှု
-- Azure DevOps ထောက်ခံမှု
-- Service principal အတည်ပြုရေး
-- Non-interactive mode
+အမှန်ပင် အသုံးပြုနိုင်သည်! azd ကို အလိုအလျောက်လုပ်ဆောင်မှုအတွက် ဒီဇိုင်းထုတ်ထားသည်-
+- GitHub Actions နှင့် ပေါင်းစည်းနိုင်ခြင်း
+- Azure DevOps ကို ပံ့ပိုးခြင်း
+- Service principal ဖြင့် အထောက်အထားစိစစ်ခြင်း
+- အသုံးပြုသူနှင့် အပြန်အလှန်တုံ့ပြန်မှုမလိုသော မုဒ်
 
-CI/CD ပုံစံအတွက် အသေးစိတ်ကို ရှာရန် [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) ကို ကြည့်ပါ။
+ကြည့်ရန် [ဖြန့်ချိမှု လမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md) CI/CD ပုံစံများအတွက်။
 </details>
 
 <details>
-<summary><strong>azd အသုံးပြုရန် ကုန်ကျစရိတ် ဘယ်လောက်ပါသလဲ?</strong></summary>
+<summary><strong>azd ကို အသုံးပြုရန် ကုန်ကျစရိတ် ဘယ်လောက်ရှိသလဲ။</strong></summary>
 
-azd ကိုယ်တိုင်မှာ **အပြစ်မရှိ၊ အခမဲ့** ဖြစ်ပြီး open-source ဖြစ်ပါသည်။ သင်ပေးချေရမည့် အရာများမှာ -
-- သင် တင်သွင်းသည့် Azure အရင်းအမြစ်များအတွက် ကုန်ကျစရိတ်
-- Azure အသုံးပြုမှု ကုန်ကျစရိတ်များ (compute, storage စသည်)
+azd ကိုယ်တိုင်က **လုံးဝ အခမဲ့** ဖြစ်ပြီး open-source ဖြစ်သည်။ သင်ပေးချေရမည့်အရာများမှာ-
+- သင် ဖြန့်ချိသော Azure အရင်းအမြစ်များ
+- Azure အသုံးပြုမှု ကုန်ကျစရိတ်များ (ကွန်ပျူတာအသုံးပြုမှု၊ သိုလှောင်မှု စသည်တို့)
 
-deployment မပြုလုပ်မီ ကုန်ကျစရိတ် ခန့်မှန်းရန် `azd provision --preview` ကို အသုံးပြုပါ။
+အသုံးပြုပါ `azd provision --preview` အဆိုပြုထားသော အရင်းအမြစ်များကို စစ်ဆေးရန်၊ ထို့နောက် ၎င်းတို့၏ ကုန်ကျစရိတ်ကို [Azure ဈေးနှုန်းတွက်ချက်စက်](https://azure.microsoft.com/pricing/calculator/)ဖြင့် ခန့်မှန်းပါ။ အစမ်းကြည့်ရှုမှုတွင် ဈေးနှုန်းကို မတွက်ချက်ပါ။
 </details>
 
-## နောက်တစ်ဆင့်များ
+## နောက်တစ်ဆင့်များ
 
-1. **အတည်ပြုရေး ပြီးဆောင်ရွက်ပါ**: သင့် Azure subscription သို့ ဝင်ရောက်နိုင်မှု ရှိကြောင်း သေချာပါစေ
-2. **သင့် ပထမ ပရောဂျက်ကို စမ်းသပ်ပါ**: [ပထမ ပရောဂျက် လမ်းညွှန်](first-project.md) ကို လိုက်နာပါ
-3. **စံနမူနာများကို စူးစမ်းပါ**: `azd template list` ဖြင့် ရှာဖွေကြည့်ပါ
-4. **IDE ကို ပြင်ဆင်ပါ**: သင့် ဖွံ့ဖြိုးရေး ပတ်ဝန်းကျင်ကို ဆက်တင်ပါ
+1. **အထောက်အထားစိစစ်မှုကို ပြီးမြောက်အောင်လုပ်ပါ**: သင့် Azure စာရင်းသွင်းမှုကို ဝင်ရောက်အသုံးပြုနိုင်ကြောင်း သေချာပါစေ
+2. **သင်၏ ပထမဆုံး ဖြန့်ချိမှုကို စမ်းကြည့်ပါ**: ဤလမ်းညွှန်အတိုင်း လိုက်လုပ်ပါ [ပထမဆုံး ပရောဂျက် လမ်းညွှန်](first-project.md)
+3. **နမူနာပုံစံများကို စူးစမ်းလေ့လာပါ**: အောက်ပါတို့ဖြင့် ရရှိနိုင်သော နမူနာပုံစံများကို ရှာဖွေပါ `azd template list`
+4. **သင့် IDE ကို စနစ်ထည့်သွင်းပါ**: သင့်ဖွံ့ဖြိုးတည်ဆောက်မှုပတ်ဝန်းကျင်ကို ပြင်ဆင်ပါ
 
-## ထောက်ခံမှု
+## အကူအညီ
 
-ပြဿနာများ ကြုံတွေ့ပါက -
-- [Official Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Report Issues](https://github.com/Azure/azure-dev/issues)
-- [Community Discussions](https://github.com/Azure/azure-dev/discussions)
-- [Azure Support](https://azure.microsoft.com/support/)
-- [**Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) - သင့် အယ်ဒီတာတွင် တိုက်ရိုက် Azure အမိန့်လမ်းညွှန်ချက်များ ရရန် `npx skills add microsoft/github-copilot-for-azure` ကို အသုံးပြုပါ
+ပြဿနာများ ကြုံတွေ့ပါက-
+- [တရားဝင် စာရွက်စာတမ်းများ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [ပြဿနာများကို တင်ပြရန်](https://github.com/Azure/azure-dev/issues)
+- [အသိုင်းအဝိုင်း ဆွေးနွေးမှုများ](https://github.com/Azure/azure-dev/discussions)
+- [Azure ပံ့ပိုးမှု](https://azure.microsoft.com/support/)
+- [**Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) - သင့်တည်းဖြတ်ကိရိယာအတွင်း Azure ညွှန်ကြားချက်ဆိုင်ရာ လမ်းညွှန်ချက်များကို တိုက်ရိုက်ရယူပါ `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**အခန်း သွားလာခြင်း:**
-- **📚 Course Home**: [AZD စတင်သူများအတွက်](../../README.md)
-- **📖 Current Chapter**: အခန်း 1 - အခြေခံနှင့် အလျင်အမြန် စတင်ခြင်း
-- **⬅️ Previous**: [AZD အခြေခံများ](azd-basics.md) 
-- **➡️ Next**: [သင့် ပထမ ပရောဂျက်](first-project.md)
-- **🚀 Next Chapter**: [အခန်း 2: AI ဦးစားပေး ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းသို့ သွားရန်:**
+- **📚 သင်ခန်းစာ ပင်မစာမျက်နှာ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံများနှင့် အမြန်စတင်ခြင်း
+- **⬅️ ယခင်**: [AZD အခြေခံများ](azd-basics.md) 
+- **➡️ နောက်တစ်ခု**: [သင်၏ ပထမဆုံး ပရောဂျက်](first-project.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးတည်ဆောက်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-**✅ တပ်ဆင်မှု အပြီးမြောက်ပါပြီ!** azd နဲ့ တည်ဆောက်မှု စတင်ရန် [သင့် ပထမ ပရောဂျက်](first-project.md) သို့ ဆက်လက်သွားပါ။
+**✅ တပ်ဆင်မှု ပြီးပါပြီ!** ဆက်သွားရန် [သင်၏ ပထမဆုံး ပရောဂျက်](first-project.md) ကိုသွားပြီး azd ဖြင့် စတင်တည်ဆောက်ပါ။
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-ဤစာရွက်ကို AI ဘာသာပြန်မှု ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းပေမယ့် အလိုအလျောက် ဘာသာပြန်ချက်များတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်ကြောင်း သတိပြုပါ။ မူလစာရွက်ကို မူလဘာသာဖြင့် ဖတ်ရှုခြင်းကို သီးသန့် အာဏာရှိသော အရင်းအမြစ်အဖြစ် ယူဆသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူ့ဘာသာပြန်ကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုသည့်အတွက် ဖြစ်ပေါ်လာသည့် နားမလည်မှုများ သို့မဟုတ် အဓိပ္ပာယ်မှားဖတ်ခြင်းများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မရှိပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
