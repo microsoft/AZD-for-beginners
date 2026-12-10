@@ -1,6 +1,7 @@
-# 7. Concluzii și Pașii Următori
+# 7. Recapitulare și pașii următori
 
-!!! tip "PRINCIPALELE MESAJE DE RETINUT SUNT"
+> [!TIP]
+> **IDEILE PRINCIPALE DE REȚINUT SUNT**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,98 +10,98 @@
 
 ---
 
-## 1. Ce Ai Realizat
+## 1. Ce ați realizat
 
-Felicitări! În acest atelier, ai reușit cu succes să:
+Felicitări! În acest atelier, ați reușit să:
 
 | Modul | Realizare |
 |:---|:---|
-| **Modulul 1** | Ai descoperit Azure Developer CLI și ai selectat un șablon AI |
-| **Modulul 2** | Ai implementat și validat o soluție completă pentru agenți AI |
-| **Modulul 3** | Ai deconstruit șablonul pentru a-i înțelege arhitectura |
-| **Modulul 4** | Ai explorat configurarea `azure.yaml` și ciclul de viață al cârligelor |
-| **Modulul 5** | Ai personalizat șablonul pentru propriul scenariu |
-| **Modulul 6** | Ai demontat în siguranță infrastructura și ai gestionat resursele |
+| **Modulul 1** | Ați descoperit Azure Developer CLI și ați ales un șablon AI |
+| **Modulul 2** | Ați implementat și validat o soluție completă cu agenți AI |
+| **Modulul 3** | Ați analizat structura șablonului pentru a-i înțelege arhitectura |
+| **Modulul 4** | Ați explorat configurația `azure.yaml` și cârligele ciclului de viață |
+| **Modulul 5** | Ați adaptat șablonul pentru propriul scenariu |
+| **Modulul 6** | Ați eliminat în siguranță infrastructura și ați gestionat resursele |
 
 ---
 
-## 2. Concepte Cheie Stăpânite
+## 2. Concepte-cheie însușite
 
 ### Azure Developer CLI (azd)
-- `azd init` - Inițializează proiecte din șabloane
-- `azd up` - Provisionare și implementare într-o singură comandă
-- `azd env` - Gestionează variabile de mediu
-- `azd down` - Curăță resursele în siguranță
+- `azd init` - Inițializați proiecte din șabloane
+- `azd up` - Furnizați resursele și implementați cu o singură comandă
+- `azd env` - Gestionați variabilele de mediu
+- `azd down` - Curățați resursele în siguranță
 
-### Structura Șablonului AZD
-- `azure.yaml` - Configurare și cârlige pentru implementare
-- `infra/` - Infrastructură ca cod Bicep
+### Structura șabloanelor AZD
+- `azure.yaml` - Configurare și cârlige de implementare
+- `infra/` - Infrastructură ca cod cu Bicep
 - `src/` - Codul sursă al aplicației
 - `scripts/` - Scripturi de automatizare și configurare
 
 ### Capacitățile Microsoft Foundry
 - Serviciul AI Agent pentru asistenți inteligenți
-- Căutare în fișiere și Azure AI Search pentru extragerea cunoștințelor
-- Tracing, monitorizare și evaluare încorporate
+- File Search și Azure AI Search pentru regăsirea informațiilor
+- Urmărire, monitorizare și evaluare încorporate
 - Red teaming pentru validarea siguranței AI
 
 ---
 
-## 3. Continuă-ți Călătoria de Învățare
+## 3. Continuați-vă parcursul de învățare
 
-### Pașii Recomandați Următori
+### Pașii următori recomandați
 
-| Cale | Resursă | Timp |
+| Parcurs | Resursă | Durată |
 |:---|:---|:---|
-| **Finalizează Cursul** | [Curriculum AZD pentru Începători](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Auto-ritm |
-| **Încearcă Alt Șablon** | [Șabloane Microsoft Foundry](https://ai.azure.com/templates) | 1-2 ore |
-| **Explorare Detaliată** | [Documentația Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Continuă |
-| **Comunitate** | [Azure Discord](https://aka.ms/foundry/discord) | Alătură-te azi! |
+| **Curs complet** | [Programa AZD pentru începători](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | În ritm propriu |
+| **Încercați un alt șablon** | [Șabloane Microsoft Foundry](https://ai.azure.com/templates) | 1-2 ore |
+| **Aprofundare** | [Documentația Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Continuu |
+| **Comunitate** | [Discord Azure](https://aka.ms/foundry/discord) | Alăturați-vă astăzi! |
 
-### Șabloane Sugestionate de Încercat Următorul
+### Șabloane sugerate pentru a le încerca în continuare
 
-1. **[Începe cu AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Chat de bază cu datele tale
+1. **[Începeți cu AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Chat de bază cu datele dvs.
 2. **[Demonstrație Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Modele RAG avansate
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Scenarii de retail pentru întreprinderi
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Scenarii pentru comerțul cu amănuntul la nivel de întreprindere
 
 ---
 
-## 4. Provocarea Atelierului
+## 4. Provocarea atelierului
 
-Ești gata să îți testezi abilitățile? Încearcă aceste provocări:
+Sunteți gata să vă testați abilitățile? Încercați aceste provocări:
 
 | Provocare | Descriere | Dificultate |
 |:---|:---|:---|
-| **1. Scenariu Multi-Agent** | Implementarea și personalizarea pentru o industrie diferită (ex. sănătate, finanțe) | ⭐⭐ |
-| **2. Bază de Cunoștințe Personalizată** | Adăugă propriile fișiere de date și creează un index de căutare personalizat | ⭐⭐⭐ |
-| **3. Implementare în Producție** | Configurează CI/CD cu GitHub Actions folosind `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Scenariu cu mai mulți agenți** | Implementați și adaptați pentru o altă industrie (de exemplu, sănătate, finanțe) | ⭐⭐ |
+| **2. Bază de cunoștințe personalizată** | Adăugați propriile fișiere de date și creați un index de căutare personalizat | ⭐⭐⭐ |
+| **3. Implementare în producție** | Configurați CI/CD cu GitHub Actions folosind `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Oferă-ne Feedback-ul Tău
+## 5. Împărtășiți-vă feedbackul
 
-Feedback-ul tău ne ajută să îmbunătățim acest atelier!
+Feedbackul dvs. ne ajută să îmbunătățim acest atelier!
 
-- **Probleme GitHub**: [Trimite feedback](https://github.com/microsoft/azd-for-beginners/issues) - etichetează cu `Workshop`
-- **Discord**: Alătură-te [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - postează în `#get-help`
-- **Contribuții**: Ajută la îmbunătățirea atelierului prin trimiterea cererilor de pull!
+- **Probleme GitHub**: [Trimiteți feedback](https://github.com/microsoft/azd-for-beginners/issues) - adăugați eticheta `Workshop`
+- **Discord**: Alăturați-vă [Discordului Microsoft Foundry](https://aka.ms/foundry/discord) - postați în `#get-help`
+- **Contribuții**: Ajutați la îmbunătățirea atelierului trimițând pull requesturi!
 
 ---
 
-## Mulțumim! 🎉
+## Vă mulțumim! 🎉
 
-Mulțumim pentru participarea la Atelierul AZD pentru Dezvoltatori AI. Sperăm că această experiență ți-a oferit abilitățile și încrederea necesare pentru a construi și implementa aplicații AI pe Azure.
+Vă mulțumim că ați finalizat Atelierul AZD pentru dezvoltatorii AI. Sperăm că această experiență v-a oferit abilitățile și încrederea necesare pentru a crea și implementa aplicații AI pe Azure.
 
-**Continuă să construiești, continuă să înveți și bun venit în comunitatea dezvoltatorilor Azure AI!**
+**Continuați să construiți, să învățați și bine ați venit în comunitatea dezvoltatorilor Azure AI!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Pagina cursului** | [AZD pentru Începători](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 Documentație** | [Documentație Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **📚 Pagina principală a cursului** | [AZD pentru începători](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Documentație** | [Documentația Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
 | **🛠️ Șabloane AI** | [Șabloane Microsoft Foundry](https://ai.azure.com/templates) |
-| **💬 Comunitate** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **💬 Comunitate** | [Discord Azure](https://aka.ms/foundry/discord) |
 
 ---
 

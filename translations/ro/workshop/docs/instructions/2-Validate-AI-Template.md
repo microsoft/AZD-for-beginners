@@ -1,8 +1,9 @@
-# 2. Validarea unui șablon
+# 2. Validați un șablon
 
-> Ghidul sursă revizuit conform AZD 1.37.2 și eșantionului curent la 4 noiembrie 2026. Capturile de ecran sunt ilustrative; navigarea în portal, setările implicite ale șablonului și disponibilitatea serviciului se pot schimba. Această revizuire nu a efectuat o implementare live în Azure.
+> Ghidul sursă a fost verificat în raport cu AZD 1.37.2 și exemplul actual la 4 noiembrie 2026. Capturile de ecran au scop ilustrativ; navigarea în portal, valorile implicite ale șablonului și disponibilitatea serviciilor se pot schimba. Această verificare nu a efectuat o implementare Azure în timp real.
 
-!!! tip "LA FINALUL ACESTUI MODUL VEI FI CAPABIL SĂ"
+> [!TIP]
+> **La finalul acestui modul, veți putea:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment
@@ -11,53 +12,53 @@
 
 ---
 
-## 1. Verifică prerechizitele
+## 1. Verificați cerințele preliminare
 
-Interfața de linie de comandă [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) gestionează implementarea aplicațiilor folosind configurația, infrastructura și codul din șablon. Verifică versiunea instalată:
+[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) gestionează implementarea aplicațiilor folosind configurația, infrastructura și codul șablonului. Verificați versiunea instalată:
 
 ```bash
 azd version
 ```
 
-Folosește [instrucțiunile actuale de instalare/actualizare](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), dacă este necesar. Exemplul revizuit declară AZD `>=1.14.0`, dar se recomandă o versiune curentă acceptată. Extensiile opționale AI au cerințe separate de versiune; fluxul de lucru normal `azd up` din acest exemplu nu necesită extensia pentru agenți.
+Dacă este necesar, folosiți [instrucțiunile actuale de instalare/actualizare](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd). Exemplul verificat declară AZD `>=1.14.0`, dar se recomandă o versiune acceptată actuală. Extensiile opționale de inteligență artificială au cerințe de versiune separate; fluxul normal `azd up` al acestui exemplu nu necesită extensia agents.
 
-Înainte de aprovizionare, citește [configurarea contului Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) și [ghidul de implementare](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md) din exemplu. Confirmă abonamentul, permisiunile, disponibilitatea modelului, cota regională și taxele estimate. Un cont gratuit Azure nu garantează acces sau utilizare gratuită pentru fiecare serviciu necesar.
+Înainte de a furniza resurse, citiți [configurarea contului Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) și [ghidul de implementare](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md) al exemplului. Confirmați abonamentul, permisiunile, disponibilitatea modelului, cota regională și costurile estimate. Un cont Azure gratuit nu garantează accesul sau utilizarea gratuită a fiecărui serviciu necesar.
 
-## 2. Deschide exemplul selectat
+## 2. Deschideți exemplul selectat
 
-Folosește depozitul [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) inițializat în Modulul 1. Dacă nu l-ai inițializat, alege una dintre aceste alternative:
+Folosiți depozitul [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) inițializat în Modulul 1. Dacă nu l-ați inițializat, alegeți una dintre aceste alternative:
 
-- Deschide un [Codespace pentru exemplu](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
-- Clonează exemplul și urmează instrucțiunile pentru configurarea locală/dev-container.
-- Într-un **director gol**, execută:
+- Deschideți un [Codespace pentru exemplu](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Clonați exemplul și urmați instrucțiunile de configurare locală/într-un container de dezvoltare.
+- Într-un **director gol**, rulați:
 
 ```bash
 azd init --template Azure-Samples/get-started-with-ai-agents .
 ```
 
-Nu inițializa un al doilea șablon peste un proiect existent. Execută comenzile următoare din rădăcina exemplului care conține `azure.yaml`, nu din rădăcina depozitului cursului.
+Nu inițializați un al doilea șablon peste un proiect existent. Rulați comenzile următoare din rădăcina exemplului, care conține `azure.yaml`, nu din rădăcina depozitului cursului.
 
-Exemplul găzduiește o aplicație de chat cu agenți în Container Apps și aprovizionarea resurselor Foundry suport. Revizuiește arhitectura curentă și serviciile opționale, în loc să tratezi o captură de ecran veche ca inventarul exact al resurselor.
+Exemplul găzduiește o aplicație de chat susținută de un agent în Container Apps și furnizează resurse Foundry auxiliare. Consultați arhitectura actuală și serviciile opționale, în loc să considerați o captură de ecran veche drept inventarul exact al resurselor.
 
 ![Arhitectură ilustrativă](../../../../../translated_images/ro/architecture.8cec470ec15c65c7.webp)
 
-## 3. Implementați intenționat
+## 3. Implementați în mod intenționat
 
 ```bash
 azd auth login
 azd up
 ```
 
-Revizuiți prompturile:
+Examinați solicitările:
 
 1. Alegeți un nume unic pentru mediul AZD.
-2. Selectați abonamentul dorit, nu pur și simplu pe cel oferit primul.
-3. Selectați o regiune suportată de modelul/versiunea/SKU-ul necesar și de cota dumneavoastră.
-4. Citiți rezultatul aprovizionării, implementării și post-implementării hook.
+2. Selectați abonamentul dorit, nu pur și simplu primul abonament oferit.
+3. Selectați o regiune acceptată de modelul/versiunea/SKU-ul necesar și de cota dvs.
+4. Citiți rezultatul furnizării, al implementării și al hook-urilor de după implementare.
 
-Valorile implicite revizuite includ `gpt-5-mini`, versiunea `2025-08-07` și `GlobalStandard`. Verificați șablonul inițializat și [combinațiile de model/regiune suportate](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Nicio regiune nu este garantată universal să funcționeze.
+Valorile implicite verificate includ `gpt-5-mini`, versiunea `2025-08-07` și `GlobalStandard`. Verificați șablonul inițializat și [combinațiile acceptate de model/regiune](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Nu există nicio regiune despre care să se garanteze în mod universal că va funcționa.
 
-Durata implementării variază. Dacă aprovizionarea eșuează, păstrați eroarea și remediați cauza înainte de a încerca din nou. Nu ștergeți implementarea sau nu eliminați permanent resursele ca pas generic de depanare.
+Durata implementării variază. Dacă furnizarea eșuează, păstrați eroarea și remediați-i cauza înainte de a încerca din nou. Nu ștergeți implementarea și nu eliminați definitiv resursele ca pas generic de depanare.
 
 ## 4. Validați aplicația
 
@@ -65,52 +66,52 @@ Durata implementării variază. Dacă aprovizionarea eșuează, păstrați eroar
 azd show
 ```
 
-Deschideți punctul final pentru `api_and_frontend` sau găsiți Container App în grupul de resurse al implementării, în [portalul Azure](https://portal.azure.com/). Urmați instrucțiunile de acces/autentificare din exemplu dacă este necesară autentificarea; nu dezactivați autentificarea pentru a trece un test simplu.
+Deschideți punctul final pentru `api_and_frontend` sau găsiți Container App în grupul de resurse al implementării în [portalul Azure](https://portal.azure.com/). Dacă este necesară autentificarea, urmați instrucțiunile exemplului privind accesul/autentificarea; nu dezactivați autentificarea pentru a trece un test simplu.
 
 ![Ecran ilustrativ al aplicației](../../../../../translated_images/ro/03-test-application.471910da12c3038e.webp)
 
-Încercați câteva [întrebări exemplu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
+Încercați câteva [întrebări de exemplu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-- O întrebare generală factuala.
-- O întrebare al cărei răspuns ar trebui să fie prezent în documentele încărcate în exemplar.
-- O întrebare la care nu se poate răspunde din acele documente.
+- O întrebare generală, factuală.
+- O întrebare al cărei răspuns ar trebui să se găsească în documentele încărcate pentru exemplu.
+- O întrebare la care nu se poate răspunde pe baza acelor documente.
 
-Verificați dacă interfața utilizatorului se încarcă, API-ul răspunde, recuperarea folosește datele așteptate, citările corespund conținutului sursă și întrebările neacceptate sunt gestionate corespunzător. Un mesaj `azd up` reușit singur nu stabilește aceste rezultate.
+Verificați dacă interfața de utilizator se încarcă, API-ul răspunde, regăsirea folosește datele așteptate, citările corespund conținutului sursei și întrebările fără răspuns sunt gestionate corespunzător. Un mesaj `azd up` de succes nu este suficient pentru a confirma aceste rezultate.
 
 ## 5. Inspectați agentul implementat
 
-Deschideți proiectul în [portalul Foundry](https://ai.azure.com/). În fluxul portalului revizuit, selectați **Build**, apoi **Agents**, și localizați agentul creat de exemplu. Etichetele de navigare pot varia.
+Deschideți proiectul în [portalul Foundry](https://ai.azure.com/). În fluxul portalului verificat, selectați **Build**, apoi **Agents** și găsiți agentul creat de exemplu. Etichetele de navigare se pot schimba.
 
-Notați:
+Înregistrați:
 
 - Numele și versiunea agentului.
-- Modelul de implementare configurat.
-- Instrucțiunile reale și uneltele activate.
-- Care fișiere sau indexuri de căutare sunt conectate și dacă configurarea s-a finalizat cu succes.
+- Implementarea modelului configurată pentru acesta.
+- Instrucțiunile efective și instrumentele activate.
+- Fișierele sau indexul de căutare conectate și dacă configurarea s-a finalizat cu succes.
 
-Exemplul revizuit folosește un identificator de agent în forma `agent_name:agent_version` pentru testele de evaluare. Nu copiați un identificator clasic de agent/thread dintr-o captură veche într-un flux API mai nou.
+Exemplul verificat folosește un identificator de agent în formatul `agent_name:agent_version` pentru testele de evaluare. Nu copiați un identificator clasic de agent/flux de conversație dintr-o captură de ecran veche într-un flux de lucru API mai nou.
 
-Comparați documentele încărcate cu `src/files/` în revizia inițializată. Capturile anterioare arătau 32 de fișiere; acest număr nu este o valoare implicită garantată. Verificați orice răspuns referitor la clienții/produsele din exemplu față de datele sintetice reale sursă și nu încărcați date reale ale clienților pentru acest exercițiu.
+Comparați documentele încărcate cu `src/files/` în versiunea inițializată. Capturile de ecran anterioare arătau 32 de fișiere; numărul respectiv nu este o valoare implicită actuală garantată. Verificați orice răspuns despre clienții/produsele din exemplu în raport cu datele-sursă sintetice reale și nu încărcați date reale despre clienți pentru acest exercițiu.
 
-## 6. Comparați cu playground-ul
+## 6. Comparați cu mediul de testare
 
-Deschideți playground-ul agentului selectat în Foundry și puneți aceeași întrebare de recuperare. Comparați versiunea agentului configurat, uneltele, citările și calitatea răspunsului cu aplicația implementată.
+Deschideți mediul de testare al agentului selectat în Foundry și puneți aceeași întrebare despre regăsire. Comparați versiunea configurată a agentului, instrumentele, citările și calitatea răspunsului cu cele ale aplicației implementate.
 
-Răspunsurile sunt probabilistice; potrivirea cuvânt cu cuvânt nu este criteriul. Dacă rezultatele diferă substanțial, verificați dacă aplicația și playground-ul țintesc același proiect, agent/versiune și sursă de cunoștințe.
+Răspunsurile sunt probabilistice; potrivirea cuvânt cu cuvânt nu este criteriul. Dacă rezultatele diferă semnificativ, verificați dacă aplicația și mediul de testare vizează același proiect, agent/versiune și sursă de cunoștințe.
 
-## 7. Verificați cerințele de observabilitate
+## 7. Verificați cerințele preliminare pentru observabilitate
 
-Ghidul de [observabilitate](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) al exemplului este sursa de adevăr pentru configurarea trasabilității, evaluării și red-teaming.
+[Ghidul de observabilitate](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) al exemplului este sursa de referință pentru configurarea urmăririi, evaluării și testării red-team.
 
-În setările implicite ale infrastructurii revizuite, Application Insights este activat, dar **trasabilitatea clientului este dezactivată** (`ENABLE_AZURE_MONITOR_TRACING=false`). Crearea unei resurse de monitorizare nu dovedește că aplicația exportă trasabilitate. Modulul 5 tratează activarea trasabilității și generarea unei cereri de test.
+În valorile implicite ale infrastructurii verificate, Application Insights este activat, dar **urmărirea clientului este dezactivată** (`ENABLE_AZURE_MONITOR_TRACING=false`). Crearea unei resurse de monitorizare nu dovedește că aplicația exportă urme. Modulul 5 explică activarea urmăririi și generarea unei solicitări de test.
 
-Folosește jurnalele aplicației din Container App pentru a investiga erorile de pornire/API. În Foundry, inspectează vizualizările disponibile ale agentului pentru trasabilitate și monitorizare. Intrările de evaluare necesită configurația relevantă, evaluatori/regiune suportată și cereri reale; acestea nu sunt garantate să apară automat la fiecare execuție.
+Folosiți jurnalele aplicației din Container App pentru a investiga erorile de pornire/API. În Foundry, inspectați vizualizările disponibile pentru urmărirea și monitorizarea agentului. Înregistrările de evaluare necesită configurația relevantă, evaluatoare/regiuni acceptate și solicitări efective; nu se garantează că vor apărea automat la fiecare rulare.
 
-Lasă capturarea conținutului prompt/răspuns dezactivată, cu excepția cazului în care cerințele privind confidențialitatea, păstrarea, accesul și redactarea au fost revizuite.
+Lăsați captura conținutului solicitărilor/răspunsurilor dezactivată, cu excepția cazului în care au fost analizate cerințele privind confidențialitatea, păstrarea, accesul și redactarea.
 
-## 8. Înțelegerea valorilor mediului
+## 8. Înțelegeți valorile de mediu
 
-AZD stochează mediul selectat sub `.azure/<environment-name>/`. Intrările persistente și rezultatele implementării pot fi citite cu:
+AZD stochează mediul selectat în `.azure/<environment-name>/`. Intrările persistente și rezultatele implementării pot fi citite cu:
 
 ```bash
 azd env list
@@ -118,13 +119,13 @@ azd env get-value AZURE_ENV_NAME
 azd env get-value AZURE_LOCATION
 ```
 
-`azd env get-values` listează toate valorile, care pot include configurații sensibile. Nu lipi această ieșire în probleme sau jurnale publice.
+`azd env get-values` enumeră toate valorile, care pot include configurații sensibile. Nu lipiți rezultatul în probleme sau jurnale publice.
 
-AZD folosește mediul selectat când rulează comenzile/cârligele sale, în timp ce variabilele de mediu ale procesului pot influența și ele comenzile și șabloanele. Acest lucru **nu** exportă valorile în shell-ul părinte sau în fiecare proces Python pornit independent. Urmează instrucțiunile de [dezvoltare locală](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md) din exemplu.
+AZD folosește mediul selectat atunci când rulează comenzile/hook-urile sale, în timp ce variabilele de mediu ale procesului pot influența, de asemenea, comenzile și șabloanele. Aceasta **nu** exportă valorile în shell-ul părinte sau în fiecare proces Python pornit independent. Urmați [instrucțiunile de dezvoltare locală](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md) ale exemplului.
 
-Valorile implicite ale șablonului pot fi aplicate în `infra/main.parameters.json` fără a apărea ca valori locale explicite. Setarea unei variabile arbitrare nu schimbă infrastructura decât dacă șablonul o consumă.
+Valorile implicite ale șablonului pot fi aplicate în `infra/main.parameters.json` fără să apară ca valori locale explicite. Setarea unei variabile arbitrare nu modifică infrastructura decât dacă șablonul o utilizează.
 
-De exemplu, pentru a selecta explicit valorile implicite ale modelului revizuit:
+De exemplu, pentru a selecta explicit valorile implicite verificate pentru model:
 
 ```bash
 azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
@@ -134,19 +135,19 @@ azd provision --preview
 azd up
 ```
 
-Revizuiți mai întâi compatibilitatea, capacitatea, disponibilitatea și modificările planificate. Actualizările infrastructurii necesită aprovizionare; `azd deploy` singur nu este suficient. Modificările modelelor suportate, în mod normal, nu necesită demontarea întregii aplicații.
+Verificați mai întâi compatibilitatea, capacitatea, disponibilitatea și modificările planificate. Actualizările infrastructurii necesită furnizare; numai `azd deploy` nu este suficient. Schimbările la modele acceptate nu necesită, de regulă, eliminarea întregii aplicații.
 
-`azd env refresh` recuperează rezultatele implementării pentru un mediu accesibil; nu reconstruiește toate intrările personalizate, nu sincronizează secretele și nu înlocuiește managementul configurației.
+`azd env refresh` preia rezultatele implementării pentru un mediu accesibil; nu reconstruiește toate intrările personalizate, nu sincronizează secretele și nu înlocuiește gestionarea configurației.
 
-## 9. Înregistrați-vă linia de bază
+## 9. Înregistrați configurația de referință
 
-- [ ] Mediu corect, abonament, regiune și model verificate.
-- [ ] Aprovizionare, implementare și hook-uri de configurare necesare finalizate fără erori nerezolvate.
-- [ ] Accesul la aplicație, chat, recuperarea și citările verificate.
-- [ ] Agent/versiune și sursa de cunoștințe identificate.
-- [ ] Prerogativele de observabilitate și orice blocaje rămase documentate.
+- [ ] Mediul, abonamentul, regiunea și modelul corecte au fost verificate.
+- [ ] Furnizarea, implementarea și hook-urile necesare de configurare s-au finalizat fără erori nerezolvate.
+- [ ] Accesul la aplicație, chatul, regăsirea și citările au fost verificate.
+- [ ] Agentul/versiunea și sursa de cunoștințe au fost identificate.
+- [ ] Cerințele preliminare pentru observabilitate și eventualele blocaje rămase au fost documentate.
 
-Continuați către [Deconstruirea unui Șablon](3-Deconstruct-AI-Template.md).
+Continuați cu [Deconstruiți un șablon](3-Deconstruct-AI-Template.md).
 
 ---
 

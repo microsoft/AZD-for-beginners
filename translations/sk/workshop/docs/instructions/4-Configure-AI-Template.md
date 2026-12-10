@@ -1,6 +1,7 @@
 # 4. Nakonfigurujte šablónu
 
-!!! tip "NA KONCI TOHTO MODULU BUDETE SCHOPNÍ"
+> [!TIP]
+> **Na konci tohto modulu budete vedieť:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Ak chcete vybrať iný chatovací model, aktualizujte jeho kompatibilné **meno,
 
 ## 4. Laboratórium: povolenie voliteľného vyhľadávania a sledovania
 
-!!! warning "Tieto nastavenia môžu pridať fakturovateľné zdroje"
+> [!WARNING]
+> **Tieto nastavenia môžu pridať zdroje, za ktoré sa účtuje poplatok**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

@@ -1,6 +1,7 @@
 # 5. Prispôsobenie šablóny
 
-!!! tip "NA KONCI TOHTO MODULU BUDETE SCHOPNÍ"
+[!TIP]
+> **NA KONCI TOHTO MODULU BUDETE VEDIEŤ:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,17 +11,17 @@
 
 ---
 
-## 5.1 Stanovenie východiskového bodu
+## 5.1 Stanovenie základnej úrovne
 
-Použite inicializované úložisko [Začíname s AI agentmi](https://github.com/Azure-Samples/get-started-with-ai-agents) z predchádzajúcich modulov. Pred zmenou čohokoľvek si zaznamenajte revíziu šablóny, verziu AZD, vybrané prostredie, nasadenie modelu a pracovné ukážkové otázky.
+Použite inicializované úložisko [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) z predchádzajúcich modulov. Pred vykonaním akýchkoľvek zmien zaznamenajte revíziu šablóny, verziu AZD, vybraté prostredie, nasadenie modelu a funkčné vzorové otázky.
 
-Ukážka implementuje aplikáciu konverzačného agenta. NEPRERASTIE na maloobchodný systém dvoch agentov len nastavením premenných prostredia alebo uložením ďalších inštrukčných súborov. Extra agenti, spracovanie nástrojov, smerovanie, autorizácia a prístup k údajom vyžadujú aplikačný kód.
+Vzorová aplikácia implementuje chatovaciu aplikáciu podporovanú agentom. Nestane sa z nej systém maloobchodného predaja s dvoma agentmi len nastavením premenných prostredia alebo uložením ďalších súborov s pokynmi. Ďalší agenti, obslužné rutiny nástrojov, smerovanie, autorizácia a prístup k údajom vyžadujú aplikačný kód.
 
-Prezrite si inštrukcie a nástroje aktuálne nasadeného agenta vo Foundry. Otestujte jednu faktickú otázku, jednu otázku vyhľadávania a jednu otázku, na ktorú ukážkové dáta nevedia odpovedať. Overte citácie voči skutočným zdrojovým dokumentom namiesto toho, aby ste predpokladali, že plynulá odpoveď je správna.
+Vo Foundry skontrolujte pokyny a nástroje aktuálne nasadeného agenta. Otestujte jednu faktickú otázku, jednu otázku vyžadujúcu vyhľadávanie a jednu otázku, na ktorú vzorové údaje nedokážu odpovedať. Citácie overte podľa skutočných zdrojových dokumentov a nepredpokladajte, že plynulá odpoveď je správna.
 
-## 5.2 Prispôsobenie vyhľadávania poznatkov
+## 5.2 Prispôsobenie vyhľadávania v znalostnej báze
 
-Šablóna podporuje vyhľadávanie založené na súboroch a voliteľnú integráciu Azure AI Search. Postupujte podľa [aktuálneho návodu AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) pre indexovanie a konfiguráciu nástrojov.
+Šablóna podporuje vyhľadávanie na základe súborov a voliteľnú integráciu so službou Azure AI Search. Pri indexovaní a konfigurácii nástrojov postupujte podľa [aktuálnej príručky k AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md).
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,103 +30,105 @@ azd provision --preview
 azd up
 ```
 
-Povoľovanie služby je iba jedna časť vyhľadávania. Pred nahraním vlastných údajov:
+Povolenie služby je len jednou súčasťou vyhľadávania. Pred nahraním vlastných údajov:
 
-1. Overte, že máte povolenie používať dokumenty a odstráňte citlivé informácie.
-2. Vyberte model vkladania podporovaný vo vašom regióne a nastavte jeho kompatibilnú verziu, typ nasadenia a dimenzie vektorov.
-3. Vytvorte/naplňte index podľa dokumentovaného postupu ukážky.
-4. Nakonfigurujte vyhľadávací nástroj agenta tak, aby používal tento index.
-5. Otestujte vyhľadávanie, citácie, autorizáciu a správanie, keď neexistuje žiadny relevantný dokument.
+1. Potvrďte, že máte povolenie používať dokumenty, a odstráňte citlivé informácie.
+2. Vyberte model vkladania podporovaný vo vašej oblasti a nastavte jeho kompatibilnú verziu, typ nasadenia a rozmery vektorov.
+3. Vytvorte/naplňte index podľa zdokumentovaného postupu vzorovej aplikácie.
+4. Nakonfigurujte nástroj na vyhľadávanie agenta tak, aby používal daný index.
+5. Otestujte vyhľadávanie, citácie, autorizáciu a správanie v prípade, že neexistuje žiadny relevantný dokument.
 
-Neprepínajte z `text-embedding-3-small` na iný model vkladania bez overenia rozmerov a podľa potreby znovuvytvorenia alebo preindexovania vektorov. Názov ako `retail-products` nie je implementovaný katalóg ani politika prístupu.
+Neprechádzajte z `text-embedding-3-small` na iný model vkladania bez kontroly rozmerov a podľa potreby opätovného vytvorenia/opätovného indexovania vektorov. Názov ako `retail-products` nepredstavuje implementovaný katalóg ani zásady riadenia prístupu.
 
-## 5.3 Sledovanie a monitorovanie
+## 5.3 Trasovanie a monitorovanie
 
-Postupujte podľa [návodu na pozorovateľnosť vzorky](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Uistite sa, že požadovaný zdroj Application Insights a spojenie už existujú; ak meníte nastavenia infraštruktúry, použite `azd up`.
+Postupujte podľa [príručky vzorovej aplikácie k pozorovateľnosti](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Overte, či už existuje požadovaný prostriedok Application Insights a pripojenie; ak meníte nastavenia infraštruktúry, použite `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Pošlite testovaciu požiadavku, potom si prezrite aplikačné logy Container App a zobrazenie sledovania agenta vo Foundry. Skontrolujte latenciu, volania nástrojov, chyby a koreláciu medzi požiadavkou a sledovaním. Nepredpokladajte, že telemetria je pripojená len preto, že nasadenie bolo úspešné.
+Odošlite testovaciu požiadavku a potom skontrolujte aplikačné protokoly aplikácie Container App a zobrazenie trasovania agenta vo Foundry. Skontrolujte latenciu, volania nástrojov, chyby a koreláciu medzi požiadavkou a trasovaním. Nepredpokladajte, že telemetria je prepojená len preto, že nasadenie prebehlo úspešne.
 
-Nechajte `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` vypnuté, pokiaľ ste explicitne nepreskúmali súhlas, redakciu, uchovávanie a kontrolu prístupu. Sledovania môžu obsahovať citlivé argumenty nástrojov alebo obsah dokumentov, aj keď obyčajné aplikačné logy vyzerajú neškodne.
+Ponechajte `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` vypnuté, pokiaľ ste výslovne neskontrolovali súhlas, redakciu údajov, uchovávanie a riadenie prístupu. Trasovania môžu obsahovať citlivé argumenty nástrojov alebo obsah dokumentov, aj keď bežné aplikačné protokoly vyzerajú neškodne.
 
-## 5.4 Hodnotenie agenta
+## 5.4 Vyhodnocovanie agenta
 
-Vstupný bod hodnotenia vzorky je teraz [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), nie adresár `evals/`. Z koreňového adresára vzorky použite Python prostredie spĺňajúce dokumentované požiadavky:
+Vstupným bodom na vyhodnocovanie vzorovej aplikácie je teraz [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), nie adresár `evals/`. V koreňovom adresári vzorovej aplikácie použite prostredie Python, ktoré spĺňa zdokumentované požiadavky:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Pred spustením dokončite [požiadavky hodnotenia](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testy načítajú konfiguráciu z vybraného `.azure/<environment>/.env`; overte, že je vybrané požadované prostredie. Dôležité vstupy zahŕňajú:
+Pred spustením splňte [požiadavky na vyhodnocovanie](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testy načítavajú konfiguráciu z vybratého `.azure/<environment>/.env`; potvrďte, že je vybraté zamýšľané prostredie. Medzi dôležité vstupy patria:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, použitý vo formáte požadovanom aktuálnou ukážkou (recenzovaná verzia používa `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, používaný ako nasadenie súdneho modelu
+- `AZURE_EXISTING_AGENT_ID`, v požadovanom formáte aktuálnej vzorovej aplikácie (kontrolovaná verzia používa `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, používaný ako nasadenie modelu posudzovateľa
 
-Prezrite si testy, aby ste porozumeli voľbe hodnotiteľa, prahom, potrebným rolám a nákladom na model. Dokončené spustenie nie je automaticky úspešným kvalitatívnym filtrom; prezrite si skóre, neúspešné/chybné prípady a prepojené výsledky vo Foundry.
+Prezrite si testy, aby ste porozumeli výberu vyhodnocovača, prahovým hodnotám, požadovaným rolám a nákladom na modely. Dokončený beh automaticky neznamená, že kontrola kvality prešla; skontrolujte skóre, neúspešné/chybové prípady a prepojené výsledky vo Foundry.
 
-### Rozšírenie samostatného hodnotenia AZD
+### Samostatné rozšírenie AZD evaluations
 
-Python test vyššie je **workflow špecifický pre vzorku**. Voliteľné rozšírenie `azure.ai.evaluations` je iný workflow, s vlastnou konfiguráciou `evals/azure.eval.yaml`. Inštaluje sa samostatne, nie je súčasťou všeobecne dostupného balíka `microsoft.foundry` 1.0:
+Vyššie uvedený test v jazyku Python je **pracovný postup špecifický pre vzorovú aplikáciu**. Voliteľné rozšírenie `azure.ai.evaluations` predstavuje odlišný pracovný postup s vlastnou konfiguráciou `evals/azure.eval.yaml`. Inštaluje sa samostatne a nie je súčasťou všeobecne dostupného balíka `microsoft.foundry` 1.0:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Pre kompletné nastavenie rozšírenia pozrite [workflow hodnotenia a migráciu](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Od beta.22 rozšírenia agentov nepoužívajte odstránené príkazy `azd ai agent eval`. Inštalácia rozšírenia hodnotení neupravuje Python testy vzorky ani automaticky nevytvára konfiguráciu hodnotenia.
+Kompletné nastavenie rozšírenia nájdete v časti [pracovné postupy vyhodnocovania a migrácia](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Od verzie agents extension beta.22 nepoužívajte odstránené príkazy `azd ai agent eval`. Inštaláciou rozšírenia evaluations sa testy vzorovej aplikácie v jazyku Python nekonvertujú a automaticky sa nevytvorí konfigurácia vyhodnocovania.
 
-Pre samostatné **cvičenie hosteného agenta GA** použite prázdnu zložku mimo ukážok tohto workshopu a postupujte podľa [návodu Foundry z lokálu do cloudu](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Používa AZD 1.37.0+, balík `microsoft.foundry`, Python 3.13+ a aktuálny uv. Preskúmate `azure.yaml`, testujete lokálne s Agent Inspector, nasadíte kód pre vzdialenú zostavu Foundry a vygenerujete/preskúmate dataset a klasifikáciu pred konfigurovaním `azd ai eval init --name quality`. Nenahrádzajte testy tejto vzorky ani nepredpokladajte, že inštalácia balíka zmení jeho hostingový model.
+Pre samostatné **cvičenie s agentom hostovaným vo verzii GA** použite prázdny priečinok mimo vzorovej aplikácie tohto workshopu a postupujte podľa [postupu Foundry od lokálneho prostredia ku cloudu](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Vyžaduje AZD 1.37.0+, balík `microsoft.foundry`, Python 3.13+ a aktuálnu verziu uv. Prezriete si `azure.yaml`, vykonáte lokálne testovanie pomocou Agent Inspector, nasadíte zdrojový kód na vzdialené zostavenie vo Foundry a vygenerujete/skontrolujete množinu údajov a rubriku pred konfiguráciou `azd ai eval init --name quality`. Nenahrádzajte tým testy tejto vzorovej aplikácie a nepredpokladajte, že inštalácia balíka zmení jej model hostovania.
 
-## 5.5 Red teaming AI a kontinuálne hodnotenie
+## 5.5 Red teaming AI a priebežné vyhodnocovanie
 
-Aktuálna vzorka poskytuje [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Dokončite jej požiadavky a preštudujte zamýšľaný cieľ a náklady pred spustením:
+Aktuálna vzorová aplikácia poskytuje [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Pred spustením splňte požiadavky a skontrolujte zamýšľaný cieľ a náklady:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Použite autorizované testovacie nasadenie a syntetické dáta. Prezrite generované útoky a výsledky; toto skenovanie nepreukazuje, že aplikácia je bezpečná alebo v súlade.
+Použite autorizované testovacie nasadenie a syntetické údaje. Skontrolujte vygenerované útoky a výsledky; toto skenovanie nepotvrdzuje, že aplikácia je zabezpečená alebo v súlade s predpismi.
 
-Sprievodca [pozorovateľnosťou](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) tiež popisuje kontinuálne hodnotenie konfigurované pri spustení kontajnera. Vyhodnocuje skutočné interakcie používateľov, nie generovaný testovací prenos, a podpora vyhodnocovateľa sa líši podľa regiónu. Žiadne interakcie znamenajú žiadne záznamy o hodnotení. Overte nainštalovanú vzorovú verziu a konfiguráciu vyhodnocovateľa namiesto toho, aby ste predpokladali, že každé nasadenie má rovnaké predvolené nastavenia.
+[Príručka k pozorovateľnosti](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) opisuje aj priebežné vyhodnocovanie nakonfigurované pri spustení kontajnera. Vyhodnocujú sa skutočné interakcie používateľov, nie generovaná testovacia prevádzka, a podpora vyhodnocovačov sa líši podľa oblasti. Bez interakcií sa nevytvoria žiadne záznamy vyhodnocovania. Overte verziu nainštalovanej vzorovej aplikácie a konfiguráciu vyhodnocovača namiesto predpokladu, že každé nasadenie má rovnaké predvolené nastavenia.
 
-Autentifikácia je oddelená od hodnotenia. Postupujte podľa zdokumentovaného nastavenia identity/prístupu vo vzore. Neexistuje zdokumentovaný „fallback základnej autentifikácie“ na ochranu verejného koncového bodu.
+Autentifikácia je oddelená od vyhodnocovania. Postupujte podľa zdokumentovaného nastavenia identity/prístupu vo vzorovej aplikácii. Nie je zdokumentovaný žiadny „záložný mechanizmus základnej autentifikácie“, na ktorý by ste sa mohli spoľahnúť pri ochrane verejne dostupného koncového bodu.
 
-## 5.6 Dizajnové cvičenie: prispôsobenie maloobchodu
+## 5.6 Návrhové cvičenie: prispôsobenie pre maloobchod
 
-!!! warning "Dizajnové cvičenie, nie hotové nasadenie"
+> [!WARNING]
+> **Návrhové cvičenie, nie dokončené nasadenie**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Napíšte krátky plán riešiaci:
+Napíšte krátky plán, v ktorom sa vyjadríte k týmto bodom:
 
-| Oblasť | Rozhodnutie a zhromaždené dôkazy |
+| Oblasť | Rozhodnutie a dôkazy, ktoré treba zhromaždiť |
 |------|----------------------------------|
-| Zodpovednosti agenta | Začnite s jedným agentom alebo zdôvodnite samostatných agentov Shopper a Loyalty a logiku smerovania |
-| Dáta | Definujte syntetický katalóg/dáta odmien a vlastníctvo aktualizácií |
-| Nástroje | Najprv implementujte iba obsluhu na čítanie; špecifikujte autorizáciu a validáciu pre akékoľvek zápisy |
-| Modely | Vyberte dostupné kombinácie modelu/verzie/SKU a overte kvótu; vyhnite sa nasadeniu nepoužitých modelov |
-| Vyhľadávanie | Definujte indexovanie, rozmery vkladov, citácie a prístupové kontroly na úrovni dokumentov |
-| Hodnotenie | Pridajte prípady očakávanej odpovede, nepodporovanej otázky, použitia nástroja a bezpečnosti s explicitnými prahmi |
-| Prevádzka | Definujte telemetriu, rozpočty latencie/chýb, limity nákladov a vlastníctvo čistenia |
+| Zodpovednosti agentov | Začnite s jedným agentom alebo zdôvodnite oddelených agentov Shopper a Loyalty a logiku smerovania |
+| Údaje | Definujte syntetický katalóg/množinu údajov o odmenách a určte, kto zodpovedá za aktualizácie |
+| Nástroje | Najskôr implementujte obslužné rutiny iba na čítanie; pri každom zápise určte autorizáciu a validáciu |
+| Modely | Vyberte dostupné kombinácie modelu/verzie/SKU a overte kvótu; nevyužívané modely neuvádzajte do prevádzky |
+| Vyhľadávanie | Definujte indexovanie, rozmery vkladania, citácie a riadenie prístupu na úrovni dokumentov |
+| Vyhodnocovanie | Pridajte prípady očakávaných odpovedí, nepodporovaných otázok, používania nástrojov a bezpečnosti s výslovne stanovenými prahovými hodnotami |
+| Prevádzka | Definujte telemetriu, rozpočty na latenciu/chyby, nákladové limity a zodpovednosť za vyčistenie |
 
-Uloženie `custom-agents/shopper-agent-instructions.md` nezpôsobí jeho načítanie vo vzorovom príklade. Nájdite aplikačný kód, ktorý vytvára/aktualizuje agenta, pripojte tam svoje prekontrolované inštrukcie a pred testovaním overte výslednú verziu agenta. Inštrukcie nemôžu udeliť prístup k dátam alebo nástrojom, ktoré ste neimplementovali.
+Uložením súboru `custom-agents/shopper-agent-instructions.md` sa vzorová aplikácia nenastaví tak, aby ho načítala. Nájdite aplikačný kód, ktorý vytvára/aktualizuje agenta, pripojte k nemu skontrolované pokyny a pred testovaním overte výslednú verziu agenta. Pokyny nemôžu udeliť prístup k údajom ani nástrojom, ktoré ste neimplementovali.
 
-Aplikujte jednu zmenu naraz, znovu nasadte dotknuté komponenty a opakovane spustite svoje základné otázky a hodnotenia. Uchovajte funkčnú revíziu na porovnanie. Pre inšpiráciu architektúry pozrite [retail blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), ktorý tiež nie je kompletnou maloobchodnou aplikáciou.
+Vždy vykonajte jednu zmenu, znova nasaďte dotknuté komponenty a opätovne spustite základné otázky a vyhodnocovania. Zachovajte funkčnú revíziu na porovnanie. Inšpiráciu pre architektúru nájdete v [maloobchodnom pláne](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), ktorý tiež nie je kompletnou maloobchodnou aplikáciou.
 
-!!! quote "NA KONCI TOHTO LABÁKU BY STE MALI MAŤ"
+> [!NOTE]
+> **NA KONCI TOHTO LABORATÓRNEHO CVIČENIA BY STE MALI MAŤ**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Pokračujte na [Demontáž infraštruktúry](6-Teardown-Infrastructure.md).
+Pokračujte na stránku [Vyradenie infraštruktúry](6-Teardown-Infrastructure.md).
 
 ---
 

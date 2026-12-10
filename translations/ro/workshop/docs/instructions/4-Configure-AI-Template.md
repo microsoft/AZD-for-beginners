@@ -1,6 +1,7 @@
 # 4. Configurează un Șablon
 
-!!! tip "LA FINALUL ACESTUI MODUL VEI FI CAPABIL SĂ"
+> [!TIP]
+> **La finalul acestui modul, veți putea:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Pentru a selecta un model de chat diferit, actualizează împreună **numele com
 
 ## 4. Laborator: activează căutarea și trasarea opțională
 
-!!! warning "Aceste setări pot adăuga resurse care vor fi facturate"
+> [!WARNING]
+> **Aceste setări pot adăuga resurse facturabile**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

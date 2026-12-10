@@ -1,6 +1,7 @@
 # 3. Деконструиране на шаблон
 
-!!! tip "КЪМ КРАЯ НА ТОЗИ МОДУЛ ЩЕ МОЖЕТЕ ДА"
+> [!TIP]
+> **До края на този модул ще можете да:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points
