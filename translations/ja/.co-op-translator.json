@@ -6,14 +6,14 @@
     "language_code": "ja"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "b1093f812f388f03943466e2e8f16d9b",
-    "translation_date": "2026-02-08T16:18:53+00:00",
+    "original_hash": "47aa6d19c47fcb6e5ed975fb3b3ef5bb",
+    "translation_date": "2026-12-10T04:09:36+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "ja"
   },
   "README.md": {
-    "original_hash": "de39d21c7bbb6bd8790f999b35c9903b",
-    "translation_date": "2026-07-13T22:30:20+00:00",
+    "original_hash": "7d76d299c366c5dc2fda84482bcaab5b",
+    "translation_date": "2026-12-10T03:58:51+00:00",
     "source_file": "README.md",
     "language_code": "ja"
   },
@@ -30,461 +30,65 @@
     "language_code": "ja"
   },
   "__translation_failures__": {
-    "README.md": {
-      "original_hash": "7d76d299c366c5dc2fda84482bcaab5b",
-      "source_file": "README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:06:12+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "changelog.md": {
-      "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
-      "source_file": "changelog.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:10:08+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1 of 'changelog.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "CONTRIBUTING.md": {
-      "original_hash": "47aa6d19c47fcb6e5ed975fb3b3ef5bb",
-      "source_file": "CONTRIBUTING.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:11:12+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1 of 'CONTRIBUTING.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "resources/faq.md": {
-      "original_hash": "1f8cb1cf82acc313df97672ab50bda52",
-      "source_file": "resources/faq.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:15:34+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'faq.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "resources/study-guide.md": {
-      "original_hash": "01c1623df4017722e09e7293cf75a45c",
-      "source_file": "resources/study-guide.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:18:18+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 3.2.1.1 of 'study-guide.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "resources/cheat-sheet.md": {
-      "original_hash": "48c1c3c2e2e9d6cd67232d606634a40b",
-      "source_file": "resources/cheat-sheet.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:21:40+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'cheat-sheet.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "examples/README.md": {
-      "original_hash": "55ebabb511ae0cd2fb23c899b4dc8839",
-      "source_file": "examples/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:24:53+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "examples/retail-scenario.md": {
-      "original_hash": "27369f6dd209756c431fe90643aec680",
-      "source_file": "examples/retail-scenario.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:30:53+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.1.2.1.1 of 'retail-scenario.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-08-production/production-ai-practices.md": {
-      "original_hash": "9fbedacd6668e71b42c90685832ae72c",
-      "source_file": "docs/chapter-08-production/production-ai-practices.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:37:07+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 2.2.1.1.1.1.1.1 of 'production-ai-practices.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-03-configuration/authsecurity.md": {
-      "original_hash": "ad161796874379c68557a1af62614191",
-      "source_file": "docs/chapter-03-configuration/authsecurity.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:41:29+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'authsecurity.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-03-configuration/configuration.md": {
-      "original_hash": "0f149d295e8d48938b1b8ff712ea0bf9",
-      "source_file": "docs/chapter-03-configuration/configuration.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:45:51+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'configuration.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-04-infrastructure/provisioning.md": {
-      "original_hash": "739307a27421be2830b2d8f4cabf5751",
-      "source_file": "docs/chapter-04-infrastructure/provisioning.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:50:08+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'provisioning.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-04-infrastructure/deployment-guide.md": {
-      "original_hash": "cd62de73e7727b070a01f797227101e3",
-      "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:54:28+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'deployment-guide.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
     "docs/chapter-04-infrastructure/custom-templates.md": {
       "original_hash": "f82036ba18ad64cd0d486442b5e8e960",
       "source_file": "docs/chapter-04-infrastructure/custom-templates.md",
       "language_code": "ja",
-      "failure_date": "2026-12-04T05:57:31+00:00",
+      "failure_date": "2026-12-10T04:36:00+00:00",
       "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'custom-templates.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-05-multi-agent/README.md": {
-      "original_hash": "5bbef9555e34f6ebdc22ea9a3e666f32",
-      "source_file": "docs/chapter-05-multi-agent/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T05:59:22+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.1.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-05-multi-agent/multi-agent-basics.md": {
-      "original_hash": "df4c2763597c44723e5e646dcac629ca",
-      "source_file": "docs/chapter-05-multi-agent/multi-agent-basics.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:03:04+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'multi-agent-basics.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-07-troubleshooting/common-issues.md": {
-      "original_hash": "d8cdb3ea7994b7da1f9ac0e5b2fbf473",
-      "source_file": "docs/chapter-07-troubleshooting/common-issues.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:05:54+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'common-issues.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-07-troubleshooting/ai-troubleshooting.md": {
-      "original_hash": "0bb7e3e034048c280837e12e66840af2",
-      "source_file": "docs/chapter-07-troubleshooting/ai-troubleshooting.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:10:27+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'ai-troubleshooting.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/ai-workshop-lab.md": {
-      "original_hash": "b3775cedae34d50c9d3718b9d1e7fa8a",
-      "source_file": "docs/chapter-02-ai-development/ai-workshop-lab.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:17:39+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'ai-workshop-lab.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/agents.md": {
-      "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
-      "source_file": "docs/chapter-02-ai-development/agents.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:24:22+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.2.2.1.1.1.1 of 'agents.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-      "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
-      "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:29:41+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'microsoft-foundry-integration.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/ai-model-deployment.md": {
-      "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
-      "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:34:53+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'ai-model-deployment.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-06-pre-deployment/preflight-checks.md": {
-      "original_hash": "293537365ec4b386ecdf20c381365d0c",
-      "source_file": "docs/chapter-06-pre-deployment/preflight-checks.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:40:22+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'preflight-checks.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-06-pre-deployment/application-insights.md": {
-      "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
-      "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:47:14+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1.1 of 'application-insights.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-      "original_hash": "e08e96e19b5b229864c77cc69b608210",
-      "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:54:26+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'coordination-patterns.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/azd-basics.md": {
-      "original_hash": "edf4e3abc9f981212b54ebab3f416e44",
-      "source_file": "docs/chapter-01-foundation/azd-basics.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:02:23+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'azd-basics.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/first-project.md": {
-      "original_hash": "a02b512d16367f948363b2cd4d0512f0",
-      "source_file": "docs/chapter-01-foundation/first-project.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:10:14+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.1.1.1.1.1 of 'first-project.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/dev-containers.md": {
-      "original_hash": "39ed05544aa414353f6c5abb07e40a9d",
-      "source_file": "docs/chapter-01-foundation/dev-containers.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:14:07+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'dev-containers.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/bring-your-own-app.md": {
-      "original_hash": "8d15677b11d2b439702213be8565897e",
-      "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:20:01+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1.1.1 of 'bring-your-own-app.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/installation.md": {
-      "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
-      "source_file": "docs/chapter-01-foundation/installation.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:25:18+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.1.1.2.1.1.1.1 of 'installation.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'custom-templates.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'custom-templates.md' could not rebuild the protected Markdown layout: Prose fragment 139 was empty or not a string.",
+      "translator_version": "0.24.3",
       "failure_policy_version": 1
     },
     "workshop/docs/index.md": {
       "original_hash": "a1cbc39623d29f76aefe40099c5c890e",
       "source_file": "workshop/docs/index.md",
       "language_code": "ja",
-      "failure_date": "2026-12-04T07:26:44+00:00",
+      "failure_date": "2026-12-10T05:00:48+00:00",
       "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2 of 'index.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/2-Validate-AI-Template.md": {
-      "original_hash": "08d94072fd61ef49bd86481689cb0484",
-      "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:31:45+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '2-Validate-AI-Template.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/4-Configure-AI-Template.md": {
-      "original_hash": "3e735428a799a6f640ebdcc104fc6c21",
-      "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:36:07+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '4-Configure-AI-Template.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/1-Select-AI-Template.md": {
-      "original_hash": "cb2d2ea3d9bc193741d132adea22d503",
-      "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:40:27+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '1-Select-AI-Template.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'index.md'.",
+      "translator_version": "0.24.3",
       "failure_policy_version": 1
     },
     "workshop/docs/instructions/5-Customize-AI-Template.md": {
-      "original_hash": "410e2d90e99dd859ab507e0b479a5224",
+      "original_hash": "f69fee352c338ad5d49112408910a0a1",
       "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
       "language_code": "ja",
-      "failure_date": "2026-12-04T07:44:46+00:00",
+      "failure_date": "2026-12-10T05:05:46+00:00",
       "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '5-Customize-AI-Template.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of '5-Customize-AI-Template.md'.",
+      "translator_version": "0.24.3",
       "failure_policy_version": 1
     },
     "examples/container-app/README.md": {
       "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
       "source_file": "examples/container-app/README.md",
       "language_code": "ja",
-      "failure_date": "2026-12-04T07:49:52+00:00",
+      "failure_date": "2026-12-10T05:06:54+00:00",
       "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.2.2.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "examples/retail-multiagent-arm-template/README.md": {
-      "original_hash": "80936e5750a2fff54e85231c0053f6ff",
-      "source_file": "examples/retail-multiagent-arm-template/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T07:55:11+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "examples/database-app/README.md": {
-      "original_hash": "6e4a05002613f86826171566f2b9a78f",
-      "source_file": "examples/database-app/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T08:00:11+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
       "failure_policy_version": 1
     },
     "examples/azure-openai-chat/README.md": {
       "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
       "source_file": "examples/azure-openai-chat/README.md",
       "language_code": "ja",
-      "failure_date": "2026-12-04T08:04:48+00:00",
+      "failure_date": "2026-12-10T05:10:50+00:00",
       "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.2.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "examples/container-app/microservices/README.md": {
-      "original_hash": "d20100bdf1a817cbe289a15a97735e7c",
-      "source_file": "examples/container-app/microservices/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T08:13:26+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.2.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/README.md": {
-      "original_hash": "1fd1cacdbeb46c66a77669e2bf598ec3",
-      "source_file": "docs/chapter-02-ai-development/README.md",
-      "language_code": "ja",
-      "failure_date": "2026-12-04T06:12:48+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
+      "translator_version": "0.24.3",
       "failure_policy_version": 1
     }
   },
   "changelog.md": {
-    "original_hash": "460aa99fe12308b419fe320188a81702",
-    "translation_date": "2026-07-13T22:36:28+00:00",
+    "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
+    "translation_date": "2026-12-10T04:09:14+00:00",
     "source_file": "changelog.md",
     "language_code": "ja"
   },
@@ -501,62 +105,62 @@
     "language_code": "ja"
   },
   "docs/chapter-01-foundation/azd-basics.md": {
-    "original_hash": "0fc7e6760b9baaa8e3f77c3df44bd539",
-    "translation_date": "2026-06-18T17:49:52+00:00",
+    "original_hash": "edf4e3abc9f981212b54ebab3f416e44",
+    "translation_date": "2026-12-10T04:56:06+00:00",
     "source_file": "docs/chapter-01-foundation/azd-basics.md",
     "language_code": "ja"
   },
   "docs/chapter-01-foundation/bring-your-own-app.md": {
-    "original_hash": "9e541a0194eeaabfd94a03dfe0cd4e3b",
-    "translation_date": "2026-07-13T22:40:24+00:00",
+    "original_hash": "8d15677b11d2b439702213be8565897e",
+    "translation_date": "2026-12-10T04:58:57+00:00",
     "source_file": "docs/chapter-01-foundation/bring-your-own-app.md",
     "language_code": "ja"
   },
   "docs/chapter-01-foundation/dev-containers.md": {
-    "original_hash": "28531c5f61c99b03433f5f38c2627559",
-    "translation_date": "2026-07-13T22:39:53+00:00",
+    "original_hash": "39ed05544aa414353f6c5abb07e40a9d",
+    "translation_date": "2026-12-10T04:58:06+00:00",
     "source_file": "docs/chapter-01-foundation/dev-containers.md",
     "language_code": "ja"
   },
   "docs/chapter-01-foundation/first-project.md": {
-    "original_hash": "bb756ca0754c1bf256c6651e59c17750",
-    "translation_date": "2026-06-18T17:41:07+00:00",
+    "original_hash": "a02b512d16367f948363b2cd4d0512f0",
+    "translation_date": "2026-12-10T04:57:45+00:00",
     "source_file": "docs/chapter-01-foundation/first-project.md",
     "language_code": "ja"
   },
   "docs/chapter-01-foundation/installation.md": {
-    "original_hash": "fae2b628a15559c6ac4578f2fe89f3da",
-    "translation_date": "2026-04-03T14:39:07+00:00",
+    "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
+    "translation_date": "2026-12-10T05:00:10+00:00",
     "source_file": "docs/chapter-01-foundation/installation.md",
     "language_code": "ja"
   },
   "docs/chapter-02-ai-development/README.md": {
-    "original_hash": "fb9c8fc4d431094e94dc64d9bec2fe83",
-    "translation_date": "2026-11-10T10:14:15+00:00",
+    "original_hash": "1fd1cacdbeb46c66a77669e2bf598ec3",
+    "translation_date": "2026-12-10T04:40:16+00:00",
     "source_file": "docs/chapter-02-ai-development/README.md",
     "language_code": "ja"
   },
   "docs/chapter-02-ai-development/agents.md": {
-    "original_hash": "d64024d64be3b51476aef26dd13c9f26",
-    "translation_date": "2026-07-13T22:47:21+00:00",
+    "original_hash": "aef0453a1d0a794503f7712a90e6ab47",
+    "translation_date": "2026-12-10T04:44:31+00:00",
     "source_file": "docs/chapter-02-ai-development/agents.md",
     "language_code": "ja"
   },
   "docs/chapter-02-ai-development/ai-model-deployment.md": {
-    "original_hash": "eec217895ec6823988f8fa05b2131c20",
-    "translation_date": "2026-07-13T22:45:50+00:00",
+    "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
+    "translation_date": "2026-12-10T04:48:28+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
     "language_code": "ja"
   },
   "docs/chapter-02-ai-development/ai-workshop-lab.md": {
-    "original_hash": "f097a565d64af925a880366c81ceeb94",
-    "translation_date": "2026-07-13T22:44:42+00:00",
+    "original_hash": "b3775cedae34d50c9d3718b9d1e7fa8a",
+    "translation_date": "2026-12-10T04:42:36+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-workshop-lab.md",
     "language_code": "ja"
   },
   "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-    "original_hash": "587493753592edf28d4ae3751060c7a6",
-    "translation_date": "2026-07-13T22:43:12+00:00",
+    "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
+    "translation_date": "2026-12-10T04:47:11+00:00",
     "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
     "language_code": "ja"
   },
@@ -567,14 +171,14 @@
     "language_code": "ja"
   },
   "docs/chapter-03-configuration/authsecurity.md": {
-    "original_hash": "adc7a316de5dbc24ba740acb0c177e68",
-    "translation_date": "2026-06-18T18:17:41+00:00",
+    "original_hash": "ad161796874379c68557a1af62614191",
+    "translation_date": "2026-12-10T04:28:10+00:00",
     "source_file": "docs/chapter-03-configuration/authsecurity.md",
     "language_code": "ja"
   },
   "docs/chapter-03-configuration/configuration.md": {
-    "original_hash": "6d290b5905bed6005e18966e966ef40f",
-    "translation_date": "2026-06-18T18:21:25+00:00",
+    "original_hash": "0f149d295e8d48938b1b8ff712ea0bf9",
+    "translation_date": "2026-12-10T04:29:50+00:00",
     "source_file": "docs/chapter-03-configuration/configuration.md",
     "language_code": "ja"
   },
@@ -591,26 +195,26 @@
     "language_code": "ja"
   },
   "docs/chapter-04-infrastructure/deployment-guide.md": {
-    "original_hash": "b510c2b9c39b4c19ed19ed0e48cd2b49",
-    "translation_date": "2026-06-18T17:54:22+00:00",
+    "original_hash": "cd62de73e7727b070a01f797227101e3",
+    "translation_date": "2026-12-10T04:34:32+00:00",
     "source_file": "docs/chapter-04-infrastructure/deployment-guide.md",
     "language_code": "ja"
   },
   "docs/chapter-04-infrastructure/provisioning.md": {
-    "original_hash": "84e8cdc5911262642042522e10112eda",
-    "translation_date": "2026-06-18T17:56:10+00:00",
+    "original_hash": "739307a27421be2830b2d8f4cabf5751",
+    "translation_date": "2026-12-10T04:31:40+00:00",
     "source_file": "docs/chapter-04-infrastructure/provisioning.md",
     "language_code": "ja"
   },
   "docs/chapter-05-multi-agent/README.md": {
-    "original_hash": "85a78b167c21ce7eefb578ec12fccccd",
-    "translation_date": "2026-07-13T22:37:54+00:00",
+    "original_hash": "5bbef9555e34f6ebdc22ea9a3e666f32",
+    "translation_date": "2026-12-10T04:36:17+00:00",
     "source_file": "docs/chapter-05-multi-agent/README.md",
     "language_code": "ja"
   },
   "docs/chapter-05-multi-agent/multi-agent-basics.md": {
-    "original_hash": "95bdd9e25bd394ab3d75b109c1963d1d",
-    "translation_date": "2026-07-13T22:38:43+00:00",
+    "original_hash": "df4c2763597c44723e5e646dcac629ca",
+    "translation_date": "2026-12-10T04:37:53+00:00",
     "source_file": "docs/chapter-05-multi-agent/multi-agent-basics.md",
     "language_code": "ja"
   },
@@ -621,8 +225,8 @@
     "language_code": "ja"
   },
   "docs/chapter-06-pre-deployment/application-insights.md": {
-    "original_hash": "67b417ea3f08a7b67f364a3ebba364a0",
-    "translation_date": "2026-03-18T19:44:11+00:00",
+    "original_hash": "64fb0e9c4eea30b05ef93316731c32da",
+    "translation_date": "2026-12-10T04:50:49+00:00",
     "source_file": "docs/chapter-06-pre-deployment/application-insights.md",
     "language_code": "ja"
   },
@@ -633,14 +237,14 @@
     "language_code": "ja"
   },
   "docs/chapter-06-pre-deployment/coordination-patterns.md": {
-    "original_hash": "87ca8d91addd89ee6757d3c2f5439618",
-    "translation_date": "2026-03-18T19:37:58+00:00",
+    "original_hash": "e08e96e19b5b229864c77cc69b608210",
+    "translation_date": "2026-12-10T04:52:54+00:00",
     "source_file": "docs/chapter-06-pre-deployment/coordination-patterns.md",
     "language_code": "ja"
   },
   "docs/chapter-06-pre-deployment/preflight-checks.md": {
-    "original_hash": "62a54f345cbca600fb5d830f53cfbcc7",
-    "translation_date": "2026-04-03T14:14:30+00:00",
+    "original_hash": "293537365ec4b386ecdf20c381365d0c",
+    "translation_date": "2026-12-10T04:49:41+00:00",
     "source_file": "docs/chapter-06-pre-deployment/preflight-checks.md",
     "language_code": "ja"
   },
@@ -657,14 +261,14 @@
     "language_code": "ja"
   },
   "docs/chapter-07-troubleshooting/ai-troubleshooting.md": {
-    "original_hash": "edfadec08b7c72dfa46edaec6fe0c4c6",
-    "translation_date": "2026-04-03T15:09:41+00:00",
+    "original_hash": "0bb7e3e034048c280837e12e66840af2",
+    "translation_date": "2026-12-10T04:39:55+00:00",
     "source_file": "docs/chapter-07-troubleshooting/ai-troubleshooting.md",
     "language_code": "ja"
   },
   "docs/chapter-07-troubleshooting/common-issues.md": {
-    "original_hash": "394d8f06b522e7fd90f097e4f8badd66",
-    "translation_date": "2026-04-03T15:08:07+00:00",
+    "original_hash": "d8cdb3ea7994b7da1f9ac0e5b2fbf473",
+    "translation_date": "2026-12-10T04:38:25+00:00",
     "source_file": "docs/chapter-07-troubleshooting/common-issues.md",
     "language_code": "ja"
   },
@@ -681,14 +285,14 @@
     "language_code": "ja"
   },
   "docs/chapter-08-production/production-ai-practices.md": {
-    "original_hash": "fff54557a5adf5d227f16a0ee3bd574c",
-    "translation_date": "2026-06-18T17:34:27+00:00",
+    "original_hash": "9fbedacd6668e71b42c90685832ae72c",
+    "translation_date": "2026-12-10T04:25:04+00:00",
     "source_file": "docs/chapter-08-production/production-ai-practices.md",
     "language_code": "ja"
   },
   "examples/README.md": {
-    "original_hash": "974adee88a48a93b3ee18eafea0da113",
-    "translation_date": "2026-06-18T16:54:44+00:00",
+    "original_hash": "55ebabb511ae0cd2fb23c899b4dc8839",
+    "translation_date": "2026-12-10T04:17:04+00:00",
     "source_file": "examples/README.md",
     "language_code": "ja"
   },
@@ -705,8 +309,8 @@
     "language_code": "ja"
   },
   "examples/container-app/microservices/README.md": {
-    "original_hash": "4209d183f233fb19516ddb62643ab299",
-    "translation_date": "2026-03-18T19:11:01+00:00",
+    "original_hash": "d20100bdf1a817cbe289a15a97735e7c",
+    "translation_date": "2026-12-10T05:12:00+00:00",
     "source_file": "examples/container-app/microservices/README.md",
     "language_code": "ja"
   },
@@ -717,8 +321,8 @@
     "language_code": "ja"
   },
   "examples/database-app/README.md": {
-    "original_hash": "abfa2c6c3930424edaaa4cce64941134",
-    "translation_date": "2026-06-18T17:14:53+00:00",
+    "original_hash": "6e4a05002613f86826171566f2b9a78f",
+    "translation_date": "2026-12-10T05:09:31+00:00",
     "source_file": "examples/database-app/README.md",
     "language_code": "ja"
   },
@@ -729,26 +333,26 @@
     "language_code": "ja"
   },
   "examples/retail-multiagent-arm-template/README.md": {
-    "original_hash": "f2eb4b1aaa288b17b3337110076552ad",
-    "translation_date": "2026-03-18T18:46:31+00:00",
+    "original_hash": "80936e5750a2fff54e85231c0053f6ff",
+    "translation_date": "2026-12-10T05:08:15+00:00",
     "source_file": "examples/retail-multiagent-arm-template/README.md",
     "language_code": "ja"
   },
   "examples/retail-scenario.md": {
-    "original_hash": "31e5bb316faae7444621e0ff69117a76",
-    "translation_date": "2026-06-18T17:01:11+00:00",
+    "original_hash": "27369f6dd209756c431fe90643aec680",
+    "translation_date": "2026-12-10T04:18:50+00:00",
     "source_file": "examples/retail-scenario.md",
     "language_code": "ja"
   },
   "resources/cheat-sheet.md": {
-    "original_hash": "d1dd0956b291e04414a697326ae23978",
-    "translation_date": "2026-06-18T17:08:07+00:00",
+    "original_hash": "48c1c3c2e2e9d6cd67232d606634a40b",
+    "translation_date": "2026-12-10T04:16:06+00:00",
     "source_file": "resources/cheat-sheet.md",
     "language_code": "ja"
   },
   "resources/faq.md": {
-    "original_hash": "157fc29d4908b0723bb9264765a71187",
-    "translation_date": "2026-02-08T13:58:20+00:00",
+    "original_hash": "1f8cb1cf82acc313df97672ab50bda52",
+    "translation_date": "2026-12-10T04:12:45+00:00",
     "source_file": "resources/faq.md",
     "language_code": "ja"
   },
@@ -759,8 +363,8 @@
     "language_code": "ja"
   },
   "resources/study-guide.md": {
-    "original_hash": "ee5a79cbb3eff899fbb9761182ec2b5a",
-    "translation_date": "2026-03-18T17:58:37+00:00",
+    "original_hash": "01c1623df4017722e09e7293cf75a45c",
+    "translation_date": "2026-12-10T04:15:02+00:00",
     "source_file": "resources/study-guide.md",
     "language_code": "ja"
   },
@@ -783,26 +387,26 @@
     "language_code": "ja"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "aae1218e5db7f2e2325b0e7cbbd6528f",
-    "translation_date": "2026-04-03T13:20:16+00:00",
+    "original_hash": "f20b004501b01555b17f29e9efa804c6",
+    "translation_date": "2026-12-10T05:04:31+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "ja"
   },
   "workshop/docs/instructions/2-Validate-AI-Template.md": {
-    "original_hash": "979324fb4ae43facc08b21f6e1a8efbb",
-    "translation_date": "2026-07-13T22:37:36+00:00",
+    "original_hash": "2cc4a4384ba19a19b1ba9a95b63745cc",
+    "translation_date": "2026-12-10T05:02:25+00:00",
     "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
     "language_code": "ja"
   },
   "workshop/docs/instructions/3-Deconstruct-AI-Template.md": {
-    "original_hash": "4cd857b094d9c67f2ec442e741880fcf",
-    "translation_date": "2026-11-10T11:20:17+00:00",
+    "original_hash": "21fe23b8de674098843df9b0164f9bdd",
+    "translation_date": "2026-12-10T05:05:49+00:00",
     "source_file": "workshop/docs/instructions/3-Deconstruct-AI-Template.md",
     "language_code": "ja"
   },
   "workshop/docs/instructions/4-Configure-AI-Template.md": {
-    "original_hash": "66795bd9eaabc98f7e1d016dcc042091",
-    "translation_date": "2026-03-18T18:25:26+00:00",
+    "original_hash": "0a7300cae9a93a40e4836af62f277bff",
+    "translation_date": "2026-12-10T05:03:29+00:00",
     "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
     "language_code": "ja"
   },
@@ -813,14 +417,14 @@
     "language_code": "ja"
   },
   "workshop/docs/instructions/6-Teardown-Infrastructure.md": {
-    "original_hash": "f2aa918226e9dbeb7b96ebd4f013247f",
-    "translation_date": "2026-11-19T16:40:18+00:00",
+    "original_hash": "b57566ff4c0aa41b71466064ed131d1c",
+    "translation_date": "2026-12-10T05:05:59+00:00",
     "source_file": "workshop/docs/instructions/6-Teardown-Infrastructure.md",
     "language_code": "ja"
   },
   "workshop/docs/instructions/7-Wrap-up.md": {
-    "original_hash": "df42692b5f631b684ee50df9016cd97f",
-    "translation_date": "2026-11-10T11:12:26+00:00",
+    "original_hash": "22f0fbf7858d34354c39f82f1244a388",
+    "translation_date": "2026-12-10T05:02:42+00:00",
     "source_file": "workshop/docs/instructions/7-Wrap-up.md",
     "language_code": "ja"
   }

@@ -1,50 +1,54 @@
-# Microsoft Foundry와 AZD 통합
+# AZD와 Microsoft Foundry 통합
 
-**챕터 내비게이션:**
-- **📚 코스 홈**: [AZD 초보자 가이드](../../README.md)
-- **📖 현재 챕터**: 챕터 2 - AI-퍼스트 개발
-- **⬅️ 이전 챕터**: [챕터 1: 당신의 첫 프로젝트](../chapter-01-foundation/first-project.md)
-- **➡️ 다음**: [AI 모델 배포](ai-model-deployment.md)
+**챕터 탐색:**
+- **📚 강좌 홈**: [초보자를 위한 AZD](../../README.md)
+- **📖 현재 챕터**: 챕터 2 - AI 우선 개발
+- **⬅️ 이전 챕터**: [챕터 1: 첫 프로젝트](../chapter-01-foundation/first-project.md)
+- **➡️ 다음**: [AI 에이전트](agents.md)
 - **🚀 다음 챕터**: [챕터 3: 구성](../chapter-03-configuration/configuration.md)
 
 ## 개요
 
-이 가이드는 Microsoft Foundry 서비스와 Azure Developer CLI (AZD)를 통합하여 AI 애플리케이션 배포를 간소화하는 방법을 보여줍니다. Microsoft Foundry는 AI 애플리케이션을 구축, 배포, 관리하기 위한 종합 플랫폼을 제공하며, AZD는 인프라와 배포 과정을 단순화합니다.
+이 가이드에서는 Azure Developer CLI (AZD) 를 사용해 Microsoft Foundry 서비스를 통합하여 AI 애플리케이션을 간편하게 배포하는 방법을 보여 줍니다. Microsoft Foundry는 AI 애플리케이션을 빌드, 배포 및 관리하기 위한 포괄적인 플랫폼을 제공하며, AZD는 인프라 및 배포 프로세스를 간소화합니다.
 
 ## Microsoft Foundry란?
 
-Microsoft Foundry는 AI 개발을 위한 Microsoft의 통합 플랫폼으로 다음을 포함합니다:
+Microsoft Foundry는 다음 기능을 포함하는 Microsoft의 통합 AI 개발 플랫폼입니다.
 
-- **모델 카탈로그**: 최첨단 AI 모델에 대한 접근
-- **프롬프트 플로우**: AI 워크플로우 시각적 디자이너
+- **모델 카탈로그**: 최첨단 AI 모델에 액세스
+- **Prompt Flow**: AI 워크플로를 위한 시각적 디자이너
 - **Microsoft Foundry 포털**: AI 애플리케이션을 위한 통합 개발 환경
 - **배포 옵션**: 다양한 호스팅 및 확장 옵션
-- **안전 및 보안**: 내장된 책임 있는 AI 기능
+- **안전 및 보안**: 내장된 책임감 있는 AI 기능
 
-## AZD + Microsoft Foundry: 더 나은 시너지
+## AZD + Microsoft Foundry: 함께할 때 더 강력합니다
 
-| 기능 | Microsoft Foundry | AZD 통합 혜택 |
+| 기능 | Microsoft Foundry | AZD 통합의 이점 |
 |---------|-----------------|------------------------|
-| **모델 배포** | 수동 포털 배포 | 자동화되고 반복 가능한 배포 |
-| <strong>인프라</strong> | 클릭형 프로비저닝 | 인프라 코드화 (Bicep) |
-| **환경 관리** | 단일 환경 중심 | 다중 환경 (개발/스테이징/운영) |
-| **CI/CD 통합** | 제한적 | 네이티브 GitHub Actions 지원 |
+| **모델 배포** | 포털에서 수동 배포 | 자동화되고 반복 가능한 배포 |
+| <strong>인프라</strong> | 프로젝트 및 리소스 구성 | 다음에서 시작 `azure.yaml`; 필요하면 Bicep 또는 Terraform으로 내보내기 |
+| **환경 관리** | 단일 환경 중심 | 다중 환경 (개발/스테이징/프로덕션) |
+| **CI/CD 통합** | 배포 및 평가 서비스 | GitHub Actions 또는 Azure DevOps에서 구성 재사용 |
 | **비용 관리** | 기본 모니터링 | 환경별 비용 최적화 |
 
-## 사전 준비사항
+## 사전 요구 사항
 
-- 적절한 권한이 부여된 Azure 구독
-- Azure Developer CLI 설치
-- Microsoft Foundry Models 서비스 접근
-- Microsoft Foundry 기본 이해
+- 적절한 권한이 있는 Azure 구독
+- GA Foundry 워크플로를 위한 Azure Developer CLI 1.37.0 이상
+- Microsoft Foundry Models 서비스에 대한 액세스
+- Microsoft Foundry에 대한 기본적인 이해
 
-> **현재 AZD 기준:** 이 예제들은 `azd` `1.27.1` 버전을 기준으로 검토되었습니다. AI 에이전트 워크플로우에는 최신 프리뷰 확장 버전을 사용하며, 시작 전에 설치된 버전을 확인하세요.
+> **Foundry GA 업데이트 (2026-11-09):** 해당 `microsoft.foundry` 확장 번들이 1.0 버전에 도달하고 정식 출시된 날짜는 [2026년 11월 5일](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)입니다. 아래 안내는 해당 발표와 링크된 Microsoft Learn 빠른 시작을 따릅니다. 이는 문서 검토이며, 실제 배포를 검증한 것은 아닙니다. 선택적 미리 보기 기능과 별도로 출시되는 확장은 각각의 출시 상태를 유지합니다.
+
+**학습 목표:** GA 번들을 설치하고, 에이전트의 `azure.yaml`를 검토하고, 로컬 및 배포된 응답을 비교하고, 평가, CI/CD 및 정리 작업의 범위를 설명합니다. 에이전트 배포를 단계별로 알아보려면 [호스팅 에이전트 안내](#hosted-agent-walkthrough-ga)를 참조하세요. 아래 리소스 조각에서는 다른 통합 패턴을 다룹니다.
 
 ## 핵심 통합 패턴
 
+**예제의 범위:** 아래 Bicep은 예시용 리소스 조각이며, 완전한 배포 가능 템플릿이 아닙니다. 이를 포함하는 템플릿에서 이름, `location`참조된 리소스, ID, 출력 및 애플리케이션 호스팅을 정의해야 합니다. 실행 가능한 시작점으로는 링크된 샘플을 사용하세요. Bash 예제의 경우 `azd auth login`.
+
 ### 패턴 1: Microsoft Foundry Models 통합
 
-**사용 사례**: Microsoft Foundry Models 모델로 채팅 애플리케이션 배포
+**사용 사례**: Microsoft Foundry의 Azure OpenAI 모델을 사용하는 채팅 애플리케이션 배포
 
 ```yaml
 # azure.yaml
@@ -54,8 +58,7 @@ services:
     project: ./api
     host: containerapp
     env:
-      - AZURE_OPENAI_ENDPOINT
-      - AZURE_OPENAI_API_KEY
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
 **인프라 (main.bicep):**
@@ -70,7 +73,7 @@ resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
   properties: {
     customSubDomainName: openAIAccountName
-    disableLocalAuth: false
+    disableLocalAuth: true
   }
 }
 
@@ -82,19 +85,21 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 30
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 30 // 30,000 TPM for this text-model deployment type
   }
 }
 ```
 
-### 패턴 2: AI 검색 + RAG 통합
+호출자에게는 연결된 관리 ID와 계정 범위의 `Cognitive Services OpenAI User` 가 필요합니다. 키를 사용하지 않도록 설정해도 액세스 권한이 부여되지는 않습니다. 배포 전에 지역/모델/SKU 사용 가능 여부와 할당량을 확인하세요.
 
-**사용 사례**: 검색 강화 생성(RAG) 애플리케이션 배포
+### 패턴 2: AI Search + RAG 통합
+
+**사용 사례**: 검색 증강 생성 (RAG) 애플리케이션 배포
 
 ```bicep
 // Azure AI Search
@@ -111,20 +116,13 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   }
 }
 
-// Connect Search with OpenAI
-resource searchConnection 'Microsoft.Search/searchServices/dataConnections@2023-11-01' = {
-  parent: searchService
-  name: 'openai-connection'
-  properties: {
-    targetResourceId: openAIAccount.id
-    authenticationMethod: 'managedIdentity'
-  }
-}
 ```
 
-### 패턴 3: 문서 인텔리전스 통합
+이 통합에는 `Microsoft.Search/searchServices/dataConnections` ARM 리소스가 없습니다. 지원되는 Search 데이터 평면 API를 통해 Search 인덱스, 데이터 원본, 인덱서/스킬셋 또는 벡터라이저를 구성하세요. Search에서 임베딩 모델을 호출하는 경우 관리 ID를 사용하도록 설정하고, 관련 모델 역할을 부여한 다음, 임베딩 스킬을 구성하세요./벡터라이저는 [통합 벡터화](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
 
-**사용 사례**: 문서 처리 및 분석 워크플로우
+### 를 참조하세요.
+
+**패턴 3: Document Intelligence 통합**: 사용 사례
 
 ```bicep
 // Document Intelligence service
@@ -155,35 +153,39 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 }
 ```
 
-## 🔧 구성 패턴
+## 문서 처리 및 분석 워크플로
 
-### 환경 변수 설정
+### 🔧 구성 패턴
 
-**운영 구성:**
+와 같이 문서화된 AZD 설정을 제외하면, 여기에 나오는 설정 이름은 `AZURE_LOCATION`모두 **사용자 지정 템플릿 입력 이름**. 입니다. 템플릿/애플리케이션에서 매개 변수 및 호스트 환경 매핑을 통해 이를 사용하는 경우가 아니면 아무런 효과가 없습니다. `azure-search-openai-demo`의 경우 실제 이름인 `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` 및 `AZURE_SEARCH_SERVICE_SKU` 을 대신 사용하세요. 모델 용량은 계정 SKU가 아닙니다.
+
+**프로덕션 구성:**
 ```bash
-# 핵심 AI 서비스
+# Core AI services
 azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
 azd env set AZURE_SEARCH_ENDPOINT "https://your-search.search.windows.net"
 azd env set AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT "https://your-formrec.cognitiveservices.azure.com/"
 
-# 모델 구성
+# Model configurations
 azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
 azd env set AZURE_OPENAI_EMBEDDING_MODEL "text-embedding-3-large"
 
-# 성능 설정
+# Performance settings
 azd env set AZURE_OPENAI_CAPACITY 30
 azd env set AZURE_SEARCH_SKU "standard"
 ```
 
 **개발 구성:**
 ```bash
-# 개발을 위한 비용 최적화 설정
+# Cost-optimized settings for development
 azd env set AZURE_OPENAI_CAPACITY 10
 azd env set AZURE_SEARCH_SKU "basic"
-azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # 무료 등급
+azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # Free tier
 ```
 
-### Key Vault를 이용한 보안 구성
+### Key Vault를 사용한 보안 구성
+
+로컬 키 인증을 사용하지 않도록 설정하고 Entra ID를 사용하는 것이 좋습니다. 다음은 **레거시 키 인증 대안** 으로, 키를 사용하는 애플리케이션을 위한 방법일 뿐입니다. 이 방법을 사용하려면 키 인증이 사용 설정된 계정, 호스트에 연결된 애플리케이션 ID, 정상 작동하는 Key Vault 액세스 및/네트워킹이 필요합니다. 키 검색과 `disableLocalAuth: true` 를 함께 사용하면서 키 기반 호출도 작동할 것으로 기대하지 마세요.
 
 ```bicep
 // Key Vault for secrets
@@ -192,6 +194,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   location: location
   properties: {
     tenantId: tenant().tenantId
+    enableRbacAuthorization: false // This fragment deliberately uses access policies
     sku: {
       family: 'A'
       name: 'standard'
@@ -218,71 +221,157 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-## 배포 워크플로우
+## 배포 워크플로
 
-### Foundry를 위한 AZD 확장
+### Foundry용 AZD 확장
 
-AZD는 Microsoft Foundry 서비스 작업을 위한 AI 특화 기능을 추가하는 확장을 제공합니다:
+GA 워크플로에서는 핵심 확장을 하나씩 조합하는 대신 `microsoft.foundry` 번들을 설치하세요.
 
 ```bash
-# Foundry 에이전트 확장 프로그램을 설치합니다
-azd extension install azure.ai.agents
+# Check the core CLI, then sign in and install the GA bundle
+azd version
+azd auth login
+azd ext install microsoft.foundry
 
-# 세부 조정 확장 프로그램을 설치합니다
-azd extension install azure.ai.finetune
-
-# 사용자 정의 모델 확장 프로그램을 설치합니다
-azd extension install azure.ai.models
-
-# 설치된 확장 프로그램 목록을 표시합니다
-azd extension list --installed
-
-# 현재 설치된 에이전트 확장 프로그램 버전을 확인합니다
-azd extension show azure.ai.agents
+# Verify installation and update the bundle when needed
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-AI 확장은 아직 프리뷰 단계로 빠르게 진화 중입니다. 명령이 예제와 다르게 동작하면, 프로젝트 문제 해결 전에 관련 확장을 업그레이드하세요.
+번들은 agents, connections, inspector, projects, routines, skills 및 toolboxes를 설치합니다. 하지만 `microsoft.foundry` 명령 그룹은 추가하지 않습니다. 필요한 경우 평가, 데이터 세트, 미세 조정 및 사용자 지정 모델을 별도로 설치하세요. 자세한 내용은 [확장 패키징 참조](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions).
 
-### `azd ai`를 활용한 에이전트 퍼스트 배포
+### 호스팅 에이전트 안내 (GA)
 
-에이전트 매니페스트가 있다면 `azd ai agent init`을 사용해 Foundry Agent Service와 연결된 프로젝트를 스캐폴딩하세요:
+이 **호스팅 에이전트는** Foundry에서 관리하는 컴퓨팅 환경에서 에이전트 코드를 실행합니다. 이 실습에서는 다른 단원의 클래식 Agent Service SDK 조각이 아니라, 업스트림의 기본 Python Agent Framework Responses API 샘플을 사용합니다.
+
+#### 1. 준비 및 초기화
+
+이 강좌 체크아웃 디렉터리 외부의 빈 디렉터리를 사용하세요. Python 3.13 이상과 최신 [uv 버전](https://docs.astral.sh/uv/getting-started/installation/)을 설치하세요. 독립형 uv 설치의 경우 `uv self update`를 사용할 수 있습니다. 프로비저닝하기 전에 구독과 지역에서 [호스팅 에이전트 권한](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)및 모델 사용 가능 여부와 할당량을 확인하세요. Azure 리소스와 로컬 모델 호출에는 요금이 부과됩니다.
+
+위의 `azd auth login` 설치 및 번들 설치를 완료하세요. 로컬 샘플 코드는 `DefaultAzureCredential`을 사용합니다. Azure CLI 자격 증명을 사용할 경우 `az login` 을 사용해 AZD와 동일한 계정 및 테넌트로 로그인하세요. AZD 로그인만으로는 Azure CLI에 로그인되지 않습니다.
+
+Bash 또는 PowerShell에서 다음 한 줄 명령을 실행하세요.
+
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
+```
+
+새 Foundry 프로젝트 또는 기존 프로젝트와 사용할 구독 및 지역을 선택하세요. 모델 배포를 재사용하려면 초기화 명령에 `--model-deployment <existing-deployment-name>` 을 추가하고 **실행하기 전에**, 기존 프로젝트를 선택하세요. 이후 명령은 생성된 `azure.yaml` 가 들어 있는 디렉터리에서 실행하세요.
+
+#### 2. 배포 정의 검토
+
+을 열고 `azure.yaml` 에서 다음 설정을 찾으세요. [업스트림 샘플](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml):
+
+| 설정 | 확인할 내용 |
+|---------|---------------|
+| `host: azure.ai.project` 및 `deployments` | 사용할 Foundry 프로젝트와 모델 이름, 버전, 배포 SKU 및 용량 |
+| `host: azure.ai.agent` 및 `project` | 호스팅 에이전트와 소스가 들어 있는 디렉터리 |
+| `codeConfiguration` | Python 런타임 및 진입점. 검토한 샘플에서는 `python_3_13` 및 `main.py` |
+| `uses` | Foundry 프로젝트 서비스에 대한 종속성 |
+| `container.resources` | 코드는 원격으로 빌드되지만 CPU 및 메모리 할당량 |
+| `env` | 모델 배포 매핑 및 `PYTHONNOUSERSITE: "1"` 사용자 사이트 패키지 로드를 사용하지 않도록 설정하는 항목 |
+| `infra.provider` | `microsoft.foundry`. 필요한 인프라를 생성합니다. |
+
+검토한 `azure.yaml` 와 에이전트 코드를 함께 커밋하세요. 시작할 때는 직접 작성한 인프라가 필요하지 않습니다. 편집 가능한 프로비저닝 파일이 필요하면 [인프라 내보내기](https://learn.microsoft.com/azure/foundry/agents/concepts/cli-infrastructure) 를 따라 Bicep 또는 Terraform을 사용하고 `azd provision`를 계속 사용하세요. 자격 증명이나 `.azure/` 환경 상태는 커밋하지 마세요.
+
+#### 3. 프로비저닝 및 로컬 테스트
 
 ```bash
-# 에이전트 매니페스트에서 초기화
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+azd provision
+azd ai agent run
+```
 
-# Azure에 배포
+프로비저닝 시 재사용하는 프로젝트에서도 누락된 모델 배포를 **만들 수 있습니다.**. 모델 프롬프트를 검토하고 Global Standard 또는 Data Zone Standard와 같이 사용 가능한 온라인 배포 유형을 선택하세요. 할당량과 지역 지원 여부는 다를 수 있습니다.
+
+로컬 실행은 종속성을 준비하고 **Agent Inspector**, 를 엽니다. 여기에서 요청, 응답 및 도구/모델 활동을 확인할 수 있습니다. Inspector를 계속 실행하고 같은 프로젝트 디렉터리의 두 번째 터미널을 여세요.
+
+```bash
+azd ai agent invoke --local "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+**확인 사항:** 관련성 있는 응답을 받았고 연결된 로컬 활동을 확인할 수 있는지 확인하세요. 로컬 실행도 여전히 Azure 모델 배포를 호출합니다. 오프라인 테스트나 무료 테스트가 아닙니다. 합성 프롬프트를 사용하고 Inspector 출력에 비밀 정보나 민감한 데이터를 노출하지 마세요.
+
+#### 4. 배포 및 비교
+
+로컬 실행이 끝나면 Ctrl+C를 눌러 중지하세요. 원격 호출 전에 프로젝트의 [Application Insights 연결 및 추적 읽기 액세스](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources#connect-application-insights-for-agent-tracing).
+
+```bash
+azd deploy
+azd ai agent invoke "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+를 구성하거나 확인하세요. 코드 배포 모드에서는 AZD가 소스를 업로드해 원격 Foundry 빌드를 수행합니다. 이 경로에는 로컬 컨테이너 빌드가 필요하지 않습니다. 배포 출력에 플레이그라운드와 엔드포인트 링크가 제공됩니다. 배포된 에이전트의 응답과 클라우드 추적을 확인하세요. 로컬 Inspector 이벤트만으로는 클라우드 추적이 작동한다는 것을 입증할 수 없습니다.
+
+이후 변경 시에는 `azd deploy --preview`를 사용해 지원되는 호스팅 에이전트 구성을 검토하세요. `azd ai agent monitor --follow`로 로그를 스트리밍하거나 `azd ai agent doctor`로 설정 및 액세스 문제를 진단할 수 있습니다. 배포 미리 보기는 완전한 인프라 또는 보안 검토가 아닙니다.
+
+#### 5. 반복 가능한 품질 검사 추가
+
+별도로 출시된 평가 확장을 설치한 후 초안 테스트 자산을 생성하세요.
+
+```bash
+azd ext install azure.ai.evaluations
+azd ai eval generate
+```
+
+에이전트의 의도된 동작을 설명하고 **데이터 세트 및 평가기**, 를 선택한 다음 **을 설정하세요.**. 평가를 구성하기 전에 지원되지 않는 질문 사례를 포함해 생성된 사례와 채점 기준을 검토하고 수정하세요.
+
+```bash
+azd ai eval init --name quality
+```
+
+검토한 데이터 세트와 채점 기준을 선택하고 심사 모델 배포를 확인하세요. `evals/azure.eval.yaml` 및 `azure.yaml`에 있는 평가 서비스 참조를 확인한 다음, 자산을 등록하고 실행하세요.
+
+```bash
 azd up
+azd ai eval run start --eval quality
 ```
 
-최근 `azure.ai.agents` 프리뷰 릴리스에는 `azd ai agent init`의 템플릿 기반 초기화 기능도 추가되었습니다. 최신 에이전트 샘플을 따를 경우 설치된 버전의 확장 도움말로 정확한 플래그를 확인하세요.
+점수와 실패하거나 오류가 발생한 사례를 확인하세요. 평가가 완료되었다고 해서 품질 검사를 통과한 것은 아닙니다. 생성과 채점에도 모델 요금이 부과됩니다. 팀원들이 변경 사항을 비교할 수 있도록 비밀이 아닌 구성, 데이터 세트 및 채점 기준을 커밋하세요. `azd ai agent optimize` 은 호환되는 평가를 기준으로 재사용할 수 있지만, 후보를 검토한 후 명시적으로 배포하세요. 자세한 내용은 [품질 게이트 및 마이그레이션](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) 을 참조하세요. 이는 이전 프로젝트와 CI에 적용됩니다.
 
-전체 명령 참고 및 플래그는 [AZD AI CLI 명령](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)을 참고하세요.
+#### 6. CI/CD에서 워크플로 재사용
+
+이 성공적으로 완료된 후 `azd up`을 실행하고 생성된 GitHub Actions 또는 Azure DevOps 워크플로를 검토하세요. 실행기에는 `azd pipeline config` 를 설치하고 평가를 실행하는 경우 `microsoft.foundry` 도 설치하세요. 생성된 체크아웃, 로그인 및 환경 설정을 유지하세요. 설치만으로는 파이프라인이 인증되지 않습니다. `azure.ai.evaluations` 를 실행하세요.
+
+각 단계마다 별도의 AZD 환경을 사용하고, 파이프라인 ID에 필요한 리소스 및 Foundry 권한을 부여하세요. 자격 증명은 파이프라인 비밀에 보관하거나 페더레이션 ID를 사용하세요. 평가 자산을 커밋하고 ID가 참조된 데이터 세트 및/평가기에 액세스할 수 있는지 확인하세요. 자세한 내용은 [강좌 파이프라인 예제](../chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration) 및 [Foundry CI/CD 가이드](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli).
+
+#### 7. 신중하게 정리
+
+이 환경에서 만든 **새 프로젝트의 경우**, 에서 나열한 리소스를 검토한 `azd down` 다음 확인하세요. 리소스 그룹과 그 안의 모든 항목이 삭제됩니다.
+
+기존 **프로젝트의 경우**, `azd down` 를 실행해도 프로젝트, 호스팅 에이전트 및 기타 리소스는 그대로 유지됩니다. 원하지 않는 리소스 중 본인이 소유한 것만 [빠른 시작의 정리 안내](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources)에 따라 제거하세요. 실습 하나를 정리하려고 공유 리소스 그룹을 삭제하지 마세요.
+
+**완료 확인:** 로컬 및 클라우드 동작을 제어하는 설정을 설명하고, 로컬 및 배포된 응답을 보여 주고, 평가 결과를 검토하고, 정리 후 어떤 리소스가 남는지 확인하세요.
+
+### 선택 사항: Microsoft Foundry Skill로 스캐폴딩
+
+를 설치한 다음 별도의 빈 폴더를 여세요. 코딩 에이전트 호스트에 [Microsoft Foundry Skill](https://learn.microsoft.com/azure/foundry/how-to/develop/use-microsoft-foundry-skill) 기본 Python Agent Framework Responses API 샘플을 코드 배포 모드로 스캐폴딩하고, 생성된 `azure.yaml`를 설명한 뒤 구독, 지역, 프로젝트 및 모델 배포를 제안하도록 요청하세요. Azure 리소스를 만들기 **전에 승인을 요청하고, 로컬 테스트를 실행한 후 배포 직전에 멈추도록 하세요.**, 출력을 검토하고 준비가 된 경우에만 위의 배포 단계를 계속 진행하세요.
+
+기존 프로젝트에서는 `--template`/`-t`가 더 이상 사용되지 않는 `--manifest`/`-m` 표기를 대체합니다. 플래그를 변경해도 레거시 매니페스트나 중첩된 에이전트 구성은 마이그레이션되지 않습니다. [AI CLI 참조](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init)를 확인하세요.
 
 ### 단일 명령 배포
 
 ```bash
-# 한 번의 명령으로 모두 배포하기
+# Deploy everything with one command
 azd up
 
-# 또는 점진적으로 배포하기
-azd provision  # 인프라만
-azd deploy     # 애플리케이션만
+# Or deploy incrementally
+azd provision  # Infrastructure only
+azd deploy     # Application only
 
-# azd 1.23.11 이상에서 장시간 실행되는 AI 앱 배포용
+# For long-running AI app deployments in azd 1.23.11+
 azd deploy --timeout 1800
 ```
 
 ### 환경별 배포
 
 ```bash
-# 개발 환경
+# Development environment
 azd env new development
 azd env set AZURE_LOCATION eastus
 azd env set ENVIRONMENT_TYPE dev
 azd up
 
-# 운영 환경
+# Production environment
 azd env new production
 azd env set AZURE_LOCATION westus2
 azd env set ENVIRONMENT_TYPE prod
@@ -307,34 +396,30 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 }
 
 // Custom metrics for AI operations
-resource customMetrics 'Microsoft.Insights/components/analyticsItems@2015-05-01' = {
-  parent: applicationInsights
-  name: 'AI-Metrics'
-  properties: {
-    name: 'AI Operations Metrics'
-    content: '''
-      requests
-      | where name contains "openai"
-      | summarize 
-          RequestCount = count(),
-          AvgDuration = avg(duration),
-          SuccessRate = countif(success == true) * 100.0 / count()
-      by bin(timestamp, 5m)
-    '''
-  }
-}
+```
+
+이 작업은 원격 분석 계측이 아니라 Insights 리소스를 프로비저닝합니다. 앱에서 아웃바운드 모델 호출 스팬을 내보내면 Application Insights Logs에서 다음 예시 쿼리를 실행하세요(필터를 실제 스팬 이름에 맞게 조정).
+
+```kusto
+dependencies
+| where target contains "openai"
+| summarize RequestCount = count(), AvgDuration = avg(duration),
+    SuccessRate = countif(success == true) * 100.0 / count()
+  by bin(timestamp, 5m)
 ```
 
 ### 비용 모니터링
 
 ```bicep
+// Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
+param budgetStartDate string
+
 // Budget alert for AI services
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-services-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 500
@@ -353,9 +438,11 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-## 🔐 보안 최선 실천법
+실제 수신자를 사용하고 청구 범위 권한을 확인하세요. 예산은 알림을 보내지만 지출 한도는 아닙니다.
 
-### 관리형 ID 구성
+## 🔐 보안 모범 사례
+
+### 관리 ID 구성
 
 ```bicep
 // Managed identity for the web application
@@ -377,6 +464,8 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 ```
 
 ### 네트워크 보안
+
+이 엔드포인트 조각에는 프라이빗 DNS 영역/그룹, VNet 링크, 애플리케이션 VNet 연결, 명시적인 공용 액세스 정책도 필요합니다. 프라이빗 엔드포인트만 만드는 것으로 공용 액세스가 비활성화되지는 않습니다.
 
 ```bicep
 // Private endpoints for AI services
@@ -411,12 +500,12 @@ services:
     project: ./api
     host: containerapp
     env:
-      - REDIS_CONNECTION_STRING
-      - CACHE_TTL=3600
+      REDIS_CONNECTION_STRING: ${REDIS_CONNECTION_STRING}
+      CACHE_TTL: "3600"
 ```
 
 ```bicep
-// Redis cache for AI responses
+// Existing Azure Cache for Redis example; use Azure Managed Redis for new designs.
 resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
   name: redisCacheName
   location: location
@@ -432,7 +521,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 }
 ```
 
-### 자동 확장 구성
+Azure Cache for Redis Basic/Standard/Premium은 [서비스 종료 경로](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq)에 있습니다. 새 배포에는 Azure Managed Redis를 사용하고 최신 템플릿/인증 지침을 따르세요. 캐시된 AI 응답의 범위를 권한, 모델/지침 및 데이터 버전별로 지정하고 만료 시간을 설정하세요. 쿼리 텍스트만으로 비공개 응답을 공유하지 마세요.
+
+### 자동 크기 조정 구성
+
+**부분 리소스:** 이 크기 조정/수신 설정을 관리형 환경, 컨테이너 이미지, 리소스 한도가 포함된 완전한 Container App에 병합하세요. 복제본을 늘려도 모델 할당량은 증가하지 않습니다.
 
 ```bicep
 // Container App with auto-scaling
@@ -466,245 +559,236 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-## 흔한 문제 해결
+## 일반적인 문제 해결
 
-### 문제 1: OpenAI 쿼터 초과
+### 문제 1: OpenAI 할당량 초과
 
 **증상:**
-- 배포가 쿼터 오류로 실패함
-- 애플리케이션 로그에 429 오류 다수
+- 할당량 오류로 배포 실패
+- 애플리케이션 로그에 429 오류 표시
 
-**해결책:**
+**해결 방법:**
 ```bash
-# 현재 할당량 사용량 확인
+# Check current quota usage
 az cognitiveservices usage list --location eastus
 
-# 다른 지역 시도
+# Try a different region in a NEW disposable environment, not by moving resources
+azd env new quota-region-test
 azd env set AZURE_LOCATION westus2
 azd up
 
-# 용량을 일시적으로 줄이기
+# Alternative: select the ORIGINAL environment before reducing its capacity
+# azd env select <original-environment>
 azd env set AZURE_OPENAI_CAPACITY 10
-azd deploy
+azd provision
 ```
+
+위의 용량 변수는 이를 사용하도록 연결된 사용자 지정 템플릿에만 적용됩니다. RAG 샘플에는 `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`를 사용하세요. 기존 리소스를 그대로 다른 지역으로 이동하기 위해 `AZURE_LOCATION`를 변경하지 마세요. 새 지역에는 별도의 환경을 만들고 마이그레이션/정리 계획을 세우세요.
 
 ### 문제 2: 인증 실패
 
 **증상:**
-- AI 서비스 호출 시 401/403 오류
-- "권한 거부됨" 메시지
+- AI 서비스를 호출할 때 401/403 오류
+- "액세스 거부" 메시지
 
-**해결책:**
+**해결 방법:**
 ```bash
-# 역할 할당 확인
+# Verify role assignments
 az role assignment list --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 
-# 관리 ID 구성 확인
-az webapp identity show --name YOUR_APP --resource-group YOUR_RG
+# Check managed identity configuration
+az containerapp identity show --name YOUR_APP --resource-group YOUR_RG
 
-# 키 볼트 접근 권한 검증
-az keyvault secret show --vault-name YOUR_KV --name openai-api-key
+# Validate Key Vault access
+az keyvault secret show --vault-name YOUR_KV --name openai-api-key --query id -o tsv
 ```
 
 ### 문제 3: 모델 배포 문제
 
 **증상:**
-- 배포에 모델이 없거나
-- 특정 모델 버전 실패
+- 배포에서 모델을 사용할 수 없음
+- 특정 모델 버전에서 오류 발생
 
-**해결책:**
+**해결 방법:**
 ```bash
-# 지역별 사용 가능한 모델 목록
+# List available models by region
 az cognitiveservices model list --location eastus
 
-# 비셉 템플릿에서 모델 버전 업데이트
-# 모델 용량 요구 사항 확인
+# Update model version in bicep template
+# Check model capacity requirements
 ```
 
-## 예제 템플릿
+## 템플릿 예제
 
-### RAG 챗 애플리케이션 (Python)
+다음은 순차적으로 실행하는 명령이 아니라 대안입니다. 각 템플릿은 별도의 빈 디렉터리에서 시작하세요. 명시적인 `.` 대상은 현재 디렉터리에서 초기화가 이루어지도록 합니다. 그렇지 않으면 최신 AZD가 템플릿 이름의 하위 디렉터리를 만들 수 있지만 셸의 작업 디렉터리는 변경되지 않습니다.
 
-<strong>저장소</strong>: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
+### RAG 채팅 애플리케이션(Python)
+
+<strong>리포지토리</strong>: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
 
 <strong>서비스</strong>: Azure OpenAI + Azure AI Search + Azure Container Apps + Azure Blob Storage
 
-<strong>설명</strong>: 가장 인기 있는 Azure AI 샘플 — 자체 문서 위에서 질문할 수 있는 프로덕션 준비된 RAG 챗 앱입니다. GPT-4.1-mini를 채팅에 사용하고, text-embedding-3-large를 임베딩에, Azure AI Search를 검색에 활용합니다. 멀티모달 문서, 음성 입출력, Microsoft Entra 인증, Application Insights 추적 지원.
+<strong>설명</strong>: Azure AI Search 검색 기능을 사용해 문서에 대한 질문에 답변하는 RAG 채팅 참조 애플리케이션입니다. 사용하기 전에 현재 샘플에서 지원하는 모델, 선택적 기능, 비용 지침 및 프로덕션 강화 방법을 검토하세요. 샘플을 배포한다고 해서 애플리케이션이 프로덕션 준비를 마치는 것은 아닙니다.
 
 **빠른 시작**:
 ```bash
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 azd up
 ```
 
-### RAG 챗 애플리케이션 (.NET)
+### RAG 채팅 애플리케이션(.NET)
 
-<strong>저장소</strong>: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
+<strong>리포지토리</strong>: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
 
 <strong>서비스</strong>: Azure OpenAI + Azure AI Search + Azure Container Apps + Semantic Kernel
 
-<strong>설명</strong>: Python RAG 챗 샘플의 .NET/C# 버전입니다. ASP.NET Core Minimal API와 Blazor WebAssembly 프론트엔드로 구축되었습니다. 음성 채팅, GPT-4o-mini 비전 지원, 그리고 .NET MAUI Blazor 하이브리드 데스크톱/모바일 클라이언트 포함.
+<strong>설명</strong>: Python RAG 채팅 샘플의 .NET/C# 버전입니다. ASP.NET Core Minimal API와 Blazor WebAssembly 프런트엔드로 구축되었습니다. 음성 채팅, GPT-4o-mini 비전 지원, 함께 사용할 수 있는 .NET MAUI Blazor Hybrid 데스크톱/모바일 클라이언트가 포함되어 있습니다.
 
 **빠른 시작**:
 ```bash
-azd init --template azure-search-openai-demo-csharp
+azd init --template azure-search-openai-demo-csharp .
 azd up
 ```
 
-### RAG 챗 애플리케이션 (Java)
+### RAG 채팅 애플리케이션(Java)
 
-<strong>저장소</strong>: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
+<strong>리포지토리</strong>: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
 
 <strong>서비스</strong>: Azure OpenAI + Azure AI Search + Azure Container Apps / AKS + Langchain4J + Azure Cosmos DB
 
-<strong>설명</strong>: AI 오케스트레이션을 위한 Langchain4J를 사용하는 Java 버전 RAG 챗 샘플입니다. 마이크로서비스 이벤트 기반 아키텍처, 다중 검색 전략(텍스트, 벡터, 하이브리드), Azure 문서 인텔리전스로 문서 업로드, Azure Container Apps 또는 Azure Kubernetes Service 배포 지원.
+<strong>설명</strong>: AI 오케스트레이션에 Langchain4J를 사용하는 RAG 채팅 샘플의 Java 버전입니다. 마이크로서비스 이벤트 기반 아키텍처, 여러 검색 전략(텍스트, 벡터, 하이브리드), Azure Document Intelligence를 사용한 문서 업로드, Azure Container Apps 또는 Azure Kubernetes Service 배포를 지원합니다.
 
 **빠른 시작**:
 ```bash
-azd init --template azure-search-openai-demo-java
+azd init --template azure-search-openai-demo-java .
 azd up
 ```
 
-### Microsoft Foundry를 이용한 엔터프라이즈 리테일 코파일럿
+### Microsoft Foundry를 사용하는 엔터프라이즈 소매 코파일럿
 
-<strong>저장소</strong>: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
+<strong>리포지토리</strong>: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
 
 <strong>서비스</strong>: Azure OpenAI + Microsoft Foundry + Prompty + Azure AI Search + Azure Container Apps + Azure Cosmos DB
 
-<strong>설명</strong>: Microsoft Foundry와 Prompty를 이용한 엔드투엔드 리테일 RAG 코파일럿. 제품 카탈로그 및 고객 주문 데이터를 기반으로 응답하는 Contoso Outdoor 소매상 챗봇입니다. 완전한 GenAIOps 워크플로우 시연 — Prompty로 프로토타입, AI 지원 평가자와 평가, AZD를 통한 컨테이너 앱 배포.
+<strong>설명</strong>: Microsoft Foundry와 Prompty를 사용하는 엔드투엔드 소매 RAG 코파일럿입니다. 제품 카탈로그 및 고객 주문 데이터를 기반으로 답변하는 Contoso Outdoor 소매업체 챗봇입니다. 전체 GenAIOps 워크플로를 보여 줍니다. Prompty로 프로토타입을 만들고, AI 지원 평가기로 평가한 다음, AZD를 통해 Container Apps에 배포합니다.
 
 **빠른 시작**:
 ```bash
-azd init --template contoso-chat
+azd init --template contoso-chat .
 azd up
 ```
 
 ### 창작 글쓰기 멀티 에이전트 애플리케이션
 
-<strong>저장소</strong>: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
+<strong>리포지토리</strong>: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
 
 <strong>서비스</strong>: Azure OpenAI + Azure AI Agent Service + Bing Grounding + Azure AI Search + Azure Container Apps
 
-<strong>설명</strong>: Prompty와 함께 AI 에이전트 오케스트레이션을 시연하는 멀티 에이전트 샘플입니다. 연구 에이전트(Bing Grounding in Azure AI Agent Service), 제품 에이전트 (Azure AI Search), 작가 에이전트, 편집 에이전트를 포함하여 협력적으로 잘 조사된 기사를 작성합니다. GitHub Actions에서 평가를 포함한 CI/CD 포함.
+<strong>설명</strong>: Prompty를 사용한 AI 에이전트 오케스트레이션을 보여 주는 멀티 에이전트 샘플입니다. 조사 에이전트(Azure AI Agent Service의 Bing Grounding), 제품 에이전트(Azure AI Search), 작성 에이전트 및 편집 에이전트가 협업해 충분한 조사를 거친 기사를 작성합니다. GitHub Actions의 평가 기능을 포함한 CI/CD가 포함되어 있습니다.
 
 **빠른 시작**:
 ```bash
-azd init --template contoso-creative-writer
+azd init --template contoso-creative-writer .
 azd up
 ```
 
-### 서버리스 RAG 챗 (JavaScript/TypeScript)
+### 서버리스 RAG 채팅(JavaScript/TypeScript)
 
-<strong>저장소</strong>: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
+<strong>리포지토리</strong>: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
 
-<strong>서비스</strong>: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB for NoSQL + LangChain.js
+<strong>서비스</strong>: Azure OpenAI + Azure Functions + Azure Static Web Apps + NoSQL용 Azure Cosmos DB + LangChain.js
 
-<strong>설명</strong>: API에 Azure Functions, 호스팅에 Azure Static Web Apps를 사용하는 완전 서버리스 RAG 챗봇입니다. 벡터 스토어 및 채팅 기록 데이터베이스로 Azure Cosmos DB 사용. Ollama를 통한 로컬 개발 및 무상 테스트 지원.
+<strong>설명</strong>: API에는 Azure Functions를, 호스팅에는 Azure Static Web Apps를 사용하는 LangChain.js 기반의 완전한 서버리스 RAG 챗봇입니다. Azure Cosmos DB를 벡터 저장소와 채팅 기록 데이터베이스로 모두 사용합니다. 비용 없이 테스트할 수 있도록 Ollama를 사용한 로컬 개발을 지원합니다.
 
 **빠른 시작**:
 ```bash
-azd init --template serverless-chat-langchainjs
+azd init --template serverless-chat-langchainjs .
 azd up
 ```
 
-### 데이터와의 채팅 솔루션 가속기
+### 데이터 기반 채팅 솔루션 액셀러레이터
 
-<strong>저장소</strong>: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
+<strong>리포지토리</strong>: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
 
-<strong>서비스</strong>: Azure OpenAI + Azure AI Search + Azure App Service + Azure Document Intelligence + Azure Functions + Azure Cosmos DB / PostgreSQL
+<strong>서비스</strong>: Microsoft Foundry + Azure Container Apps(웹/API/수집) + Cosmos DB를 사용하는 Azure AI Search 또는 pgvector를 사용하는 PostgreSQL
 
-<strong>설명</strong>: 문서 업로드 및 관리를 위한 관리자 포털, 여러 오케스트레이터 선택 기능 (Semantic Kernel, LangChain, Prompt Flow), 음성-텍스트 변환, Microsoft Teams 통합, PostgreSQL 또는 Cosmos DB 백엔드 선택 기능을 갖춘 엔터프라이즈급 RAG 솔루션 가속기입니다. 생산용 RAG 시나리오를 위한 맞춤형 시작점으로 설계됨.
+<strong>설명</strong>: 인용이 포함된 문서 기반 채팅 액셀러레이터입니다. 현재 샘플은 Container Apps에서 React 프런트엔드, FastAPI 백엔드 및 Functions 수집 작업자를 호스팅합니다. 오케스트레이터 옵션으로 Agent Framework와 LangGraph를 사용할 수 있습니다. 데이터베이스/검색 옵션은 배포 시 선택합니다. 이는 시작점이지 바로 사용할 수 있는 프로덕션 시스템이 아닙니다. 이전 App Service, Semantic Kernel 또는 Prompt Flow 버전이 현재 기본값을 설명한다고 가정하지 마세요.
 
 **빠른 시작**:
 ```bash
-azd init --template chat-with-your-data-solution-accelerator
+azd init --template chat-with-your-data-solution-accelerator .
 azd up
 ```
 
 ### AI 여행 에이전트 — 멀티 에이전트 MCP 오케스트레이션
 
-<strong>저장소</strong>: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
+<strong>리포지토리</strong>: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
 
-<strong>서비스</strong>: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP 서버 (.NET, Python, Java, TypeScript)
+<strong>서비스</strong>: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP 서버(.NET, Python, Java, TypeScript)
 
-<strong>설명</strong>: 세 가지 프레임워크(LangChain.js, LlamaIndex.TS, Microsoft Agent Framework)를 사용하는 멀티 에이전트 AI 오케스트레이션 참조 애플리케이션입니다. 네 가지 언어로 된 MCP(모델 컨텍스트 프로토콜) 서버를 무서버 Azure Container Apps로 배포하며 OpenTelemetry 모니터링을 제공합니다.
-
-**빠른 시작**:
-```bash
-azd init --template azure-ai-travel-agents
-azd up
-```
-
-### Azure AI 스타터
-
-<strong>저장소</strong>: [azd-ai-starter](https://github.com/Azure/azd-ai-starter)
-
-<strong>서비스</strong>: Azure AI 서비스 + Azure OpenAI
-
-<strong>설명</strong>: 구성된 머신러닝 모델과 함께 Azure AI 서비스를 배포하는 최소 Bicep 템플릿입니다. 전체 애플리케이션 스택 없이 Azure AI 인프라만 빠르게 프로비저닝할 때 적합한 가벼운 시작점입니다.
+<strong>설명</strong>: 세 가지 프레임워크(LangChain.js, LlamaIndex.TS 및 Microsoft Agent Framework)를 사용한 멀티 에이전트 AI 오케스트레이션 참조 애플리케이션입니다. OpenTelemetry 모니터링과 함께 서버리스 Azure Container Apps로 배포되는 네 가지 언어의 MCP(Model Context Protocol) 서버가 포함되어 있습니다.
 
 **빠른 시작**:
 ```bash
-azd init --template azd-ai-starter
+azd init --template azure-ai-travel-agents .
 azd up
 ```
 
-> **더 많은 템플릿 보기**: [Awesome AZD AI 템플릿 갤러리](https://azure.github.io/awesome-azd/?tags=ai)에서 80개 이상의 언어 및 시나리오별 AI 특화 AZD 템플릿을 확인하세요.
+> **더 많은 템플릿 둘러보기**: 현재 사용 가능한 언어 및 시나리오별 템플릿은 [Awesome AZD AI Template Gallery](https://azure.github.io/awesome-azd/?tags=ai)에서 확인하세요. 링크된 각 예제는 이 과정에서 제공하는 로컬 예제가 아니라 외부 리포지토리입니다. 배포 전에 최신 사전 요구 사항 및 프로덕션 지침을 확인하세요.
 
 ## 다음 단계
 
-1. **예제 사용해보기**: 사용 사례에 맞는 사전 구축된 템플릿으로 시작
-2. **필요에 맞게 커스터마이즈**: 인프라 및 애플리케이션 코드 수정
-3. **모니터링 추가**: 포괄적인 관찰 가능성 구현
-4. **비용 최적화**: 예산에 맞게 구성 미세 조정
-5. **배포 보안 강화**: 엔터프라이즈 보안 패턴 적용
-6. **운영 환경 확장**: 다중 지역 및 고가용성 기능 추가
+1. **예제 사용해 보기**: 사용 사례에 맞는 사전 제작 템플릿으로 시작합니다
+2. **필요에 맞게 사용자 지정하기**: 인프라와 애플리케이션 코드를 수정합니다
+3. **모니터링 추가하기**: 포괄적인 관찰 가능성을 구현합니다
+4. **비용 최적화하기**: 예산에 맞게 구성을 세밀하게 조정합니다
+5. **배포 보안 강화하기**: 엔터프라이즈 보안 패턴을 구현합니다
+6. **프로덕션 규모로 확장하기**: 다중 지역 및 고가용성 기능을 추가합니다
 
 ## 🎯 실습 과제
 
-### 과제 1: Microsoft Foundry Models 채팅 앱 배포 (30분)
-<strong>목표</strong>: 프로덕션 준비된 AI 채팅 애플리케이션 배포 및 테스트
+### 과제 1: Microsoft Foundry Models 채팅 앱 배포(30분)
+<strong>목표</strong>: AI 채팅 참조 애플리케이션을 배포하고 테스트합니다
 
 ```bash
-# 템플릿 초기화
+# Initialize template
 mkdir ai-chat-demo && cd ai-chat-demo
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 
-# 환경 변수 설정
+# Set environment variables
 azd env set AZURE_LOCATION eastus2
-azd env set AZURE_OPENAI_CAPACITY 30
+azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 30
 
-# 배포
+# Deploy
 azd up
 
-# 애플리케이션 테스트
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-echo "Chat app: $WEB_URL"
+# Test the application
+azd show
+# Open the web endpoint shown; do not assume a service name/JSON shape.
 
-# AI 운영 모니터링
+# Monitor AI operations
 azd monitor
 
-# 정리
-azd down --force --purge
+# Review the listed resources and confirm cleanup
+azd down
 ```
 
 **성공 기준:**
-- [ ] 쿼터 오류 없이 배포 완료
-- [ ] 브라우저에서 채팅 인터페이스 접속 가능
-- [ ] 질문하고 AI 기반 응답 받기 가능
-- [ ] Application Insights에서 텔레메트리 데이터 확인
-- [ ] 리소스 성공적으로 정리됨
+- [ ] 할당량 오류 없이 배포 완료
+- [ ] 브라우저에서 채팅 인터페이스에 액세스 가능
+- [ ] 질문하고 AI 기반 응답을 받을 수 있음
+- [ ] Application Insights에 원격 분석 데이터가 표시됨
+- [ ] 리소스를 성공적으로 정리함
 
-**예상 비용**: 30분 테스트 기준 $5-10
+**비용:** 배포 전에 샘플의 최신 비용 가이드와 선택한 SKU를 확인하세요. 리소스를 삭제할 때까지 요금이 계속 청구되며, 모든 구성에 적용되는 고정된 30분 예상 비용은 없습니다.
 
-### 과제 2: 다중 모델 배포 구성 (45분)
-<strong>목표</strong>: 다양한 구성으로 여러 AI 모델 배포
+### 과제 2: 다중 모델 배포 구성(45분)
+<strong>목표</strong>: 서로 다른 구성으로 여러 AI 모델을 배포합니다
 
-```bash
-# 사용자 지정 Bicep 구성 생성
-cat > infra/ai-models.bicep << 'EOF'
+**시작 지점:** 기존 Azure OpenAI 계정과 이 파일을 호출할 수 있는 AZD 리소스 그룹 모듈입니다. 편집기를 사용해 다음 내용으로 `infra/ai-models.bicep`를 만드세요. `infra/` 아래에 있다는 이유만으로 자동 배포되지는 않습니다.
+
+```bicep
 param openAiAccountName string
-param location string
 
 resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' existing = {
   name: openAiAccountName
@@ -718,12 +802,12 @@ resource gpt4omini 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 30
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 30
   }
 }
 
@@ -737,39 +821,53 @@ resource embedding 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
       name: 'text-embedding-3-large'
       version: '1'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 50
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 50
   }
   dependsOn: [gpt4omini]
 }
-EOF
+```
 
-# 배포 및 확인
+계정을 소유하는 리소스 그룹 범위 모듈에서 모듈 호출을 추가합니다(기호 이름을 실제 계정에 맞게 조정).
+
+```bicep
+module additionalModels 'ai-models.bicep' = {
+  name: 'additional-models'
+  params: {
+    openAiAccountName: openAIAccount.name
+  }
+}
+```
+
+두 모듈 모두에 동일한 배포를 선언하지 마세요. AZD 진입점이 구독 범위라면 리소스 그룹 범위의 하위 모듈에서 이를 호출하고 상대 경로를 조정하세요. 해당 컨테이닝 모듈을 `az bicep build --file <path-to-containing-module>`로 빌드한 다음:
+
+```bash
 azd provision
-azd show
+az cognitiveservices account deployment list \
+  --name YOUR_OPENAI_ACCOUNT --resource-group YOUR_RG \
+  --query "[].{deployment:name,model:properties.model.name,version:properties.model.version,capacity:sku.capacity}" -o table
 ```
 
 **성공 기준:**
-- [ ] 여러 모델 성공적으로 배포됨
-- [ ] 다양한 용량 설정 적용됨
-- [ ] API를 통한 모델 접근 가능
+- [ ] 여러 모델이 성공적으로 배포됨
+- [ ] 서로 다른 용량 설정이 적용됨
+- [ ] API를 통해 모델에 액세스 가능
 - [ ] 애플리케이션에서 두 모델 모두 호출 가능
 
-### 과제 3: 비용 모니터링 구현 (20분)
-<strong>목표</strong>: 예산 알림 및 비용 추적 설정
+### 과제 3: 비용 모니터링 구현(20분)
+<strong>목표</strong>: 예산 알림 및 비용 추적을 설정합니다
 
-```bash
-# Bicep에 예산 경고 추가
-cat >> infra/main.bicep << 'EOF'
+**시작 지점:** 위의 예산 패턴과 리소스 그룹 범위 인프라 모듈입니다. 편집기를 사용해 이 리소스를 추가하고 매개 변수 매핑에서 `budgetStartDate`를 전달하세요(이미 선언된 매개 변수라면 중복 선언하지 마세요). 수신자를 바꾸고 예산 쓰기 권한이 있는지 확인하세요.
 
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+```bicep
+param budgetStartDate string
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-monthly-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2025-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 200
@@ -790,106 +888,110 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
     }
   }
 }
-EOF
-
-# 예산 경고 배포
-azd provision
-
-# 현재 비용 확인
-az consumption usage list --start-date $(date -d '7 days ago' +%Y-%m-%d) --end-date $(date +%Y-%m-%d)
 ```
 
+```bash
+# Deploy budget alert
+azd provision
+
+# Verify the budget at its resource-group scope
+az rest --method get \
+  --url "https://management.azure.com/subscriptions/YOUR_SUB/resourceGroups/YOUR_RG/providers/Microsoft.Consumption/budgets/ai-monthly-budget?api-version=2024-08-01"
+```
+
+예상 결과: 응답에 `amount: 200`, 두 임계값 및 수신자가 포함됩니다. 실제 요금은 포털의 Cost Management에서 확인하세요. 비용 데이터는 지연되어 표시되며 짧은 실습 중에는 알림이 발생하지 않을 수 있습니다.
+
 **성공 기준:**
-- [ ] Azure에서 예산 알림 생성됨
-- [ ] 이메일 알림 구성됨
-- [ ] Azure 포털에서 비용 데이터 확인 가능
-- [ ] 예산 임계값 적절히 설정됨
+- [ ] Azure에 예산 알림이 생성됨
+- [ ] 이메일 알림이 구성됨
+- [ ] Azure Portal에서 비용 데이터를 볼 수 있음
+- [ ] 예산 임계값이 적절하게 설정됨
 
 ## 💡 자주 묻는 질문
 
 <details>
-<summary><strong>개발 중 Microsoft Foundry Models 비용을 어떻게 줄이나요?</strong></summary>
+<summary><strong>개발 중 Microsoft Foundry Models 비용을 줄이려면 어떻게 해야 하나요?</strong></summary>
 
-1. **무료 레벨 사용**: Microsoft Foundry Models는 월 50,000 토큰을 무료로 제공합니다
-2. **용량 줄이기**: 개발 시 30+ 대신 10 TPM으로 용량 설정
-3. **azd down 사용**: 개발하지 않을 때 리소스 할당 해제
-4. **응답 캐시**: 반복 쿼리에 Redis 캐시 구현
-5. **프롬프트 엔지니어링 활용**: 효율적인 프롬프트로 토큰 사용 줄이기
-
+1. **가격 확인**: Azure OpenAI 모델에는 매월 50,000토큰을 무료로 제공하는 보편적인 무료 사용량이 없습니다
+2. **용량 적정화**: 이러한 Standard 텍스트 모델에서 용량 `10`는 일반적으로 10 TPM이 아니라 10,000 TPM을 나타냅니다. 이 속도 제한을 낮춰도 토큰당 가격은 줄어들지 않습니다
+3. **azd down 사용**: 개발에 사용하지 않을 때 임시 리소스를 삭제합니다(이는 할당 해제가 아닙니다)
+4. **응답 캐시**: 반복되는 쿼리에 Redis 캐시를 구현합니다
+5. **프롬프트 엔지니어링 사용**: 효율적인 프롬프트로 토큰 사용량을 줄입니다
 
 ```bash
-# 개발 구성
-azd env set AZURE_OPENAI_CAPACITY 10
-azd env set ENABLE_RESPONSE_CACHE true
+# Development configuration
+azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 10
+azd provision
+# Caching requires application code and infrastructure; no universal AZD toggle.
 ```
 </details>
 
 <details>
-<summary><strong>Microsoft Foundry 모델과 OpenAI API의 차이점은 무엇인가요?</strong></summary>
+<summary><strong>Microsoft Foundry Models와 OpenAI API의 차이점은 무엇인가요?</strong></summary>
 
-**Microsoft Foundry 모델**:
-- 기업 보안 및 규정 준수
+**Microsoft Foundry Models**:
+- 엔터프라이즈 보안 및 규정 준수
 - 프라이빗 네트워크 통합
 - SLA 보장
-- 관리형 ID 인증
-- 더 높은 할당량 가능
+- 관리 ID 인증
+- 더 높은 할당량 사용 가능
 
-**OpenAI API**:
-- 최신 모델에 더 빠른 접근
-- 간단한 설정
-- 더 낮은 진입 장벽
-- 공용 인터넷 전용
+**OpenAI API**: 자체 모델 가용성, 가격, 인증 및 엔터프라이즈 연결 옵션을 갖춘 별도의 공급자/API 서비스입니다. 공용 인터넷만 사용하거나 항상 모델을 가장 먼저 제공한다고 가정하지 말고 최신 서비스를 비교하세요.
 
-프로덕션 앱에서는 <strong>Microsoft Foundry 모델을 권장</strong>합니다.
+조직의 요구 사항에 따라 선택하세요. 이 과정의 Azure 전용 관리 ID 및 프라이빗 링크 예제는 Azure 호스팅 서비스에 적용되며 Foundry 카탈로그의 모든 모델/공급자에 적용되는 것은 아닙니다.
 </details>
 
 <details>
-<summary><strong>Microsoft Foundry 모델 할당량 초과 오류는 어떻게 처리하나요?</strong></summary>
+<summary><strong>Microsoft Foundry Models 할당량 초과 오류는 어떻게 처리하나요?</strong></summary>
 
 ```bash
-# 현재 할당량 확인
+# Check current quota
 az cognitiveservices usage list --location eastus2
 
-# 다른 지역 시도
+# Try different region
+azd env new quota-region-test
 azd env set AZURE_LOCATION westus2
 azd up
 
-# 용량 일시적으로 줄이기
+# Alternative: select the original environment before reducing capacity
+# azd env select <original-environment>
 azd env set AZURE_OPENAI_CAPACITY 10
 azd provision
 
-# 할당량 증가 요청
-# Azure 포털 > 할당량 > 증가 요청으로 이동
+# Request quota increase
+# Go to Azure Portal > Quotas > Request increase
 ```
 </details>
 
 <details>
-<summary><strong>Microsoft Foundry 모델에 내 데이터를 사용할 수 있나요?</strong></summary>
+<summary><strong>Microsoft Foundry Models에서 자체 데이터를 사용할 수 있나요?</strong></summary>
 
-네! RAG(검색 보강 생성)을 위해 <strong>Azure AI Search</strong>를 사용하세요:
+네! RAG(검색 증강 생성)에는 <strong>Azure AI Search</strong>를 사용하세요.
 
 ```yaml
 # azure.yaml
 services:
   ai:
+    project: ./api
+    host: containerapp
     env:
-      - AZURE_SEARCH_ENDPOINT
-      - AZURE_SEARCH_INDEX
-      - AZURE_OPENAI_ENDPOINT
+      AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT}
+      AZURE_SEARCH_INDEX: ${AZURE_SEARCH_INDEX}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
 [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) 템플릿을 참조하세요.
 </details>
 
-<details>
+
 <summary><strong>AI 모델 엔드포인트를 어떻게 보호하나요?</strong></summary>
 
 **모범 사례**:
-1. 관리형 ID 사용 (API 키 없음)
-2. 프라이빗 엔드포인트 활성화
+1. 관리 ID 사용(API 키 사용 안 함)
+2. 프라이빗 엔드포인트 사용
 3. 네트워크 보안 그룹 구성
 4. 속도 제한 구현
-5. 비밀 관리를 위해 Azure Key Vault 사용
+5. 비밀 정보에 Azure Key Vault 사용
 
 ```bicep
 // Managed Identity authentication
@@ -914,18 +1016,18 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 - **Microsoft Foundry Discord**: [#Azure 채널](https://discord.gg/microsoft-azure)
 - **AZD GitHub**: [이슈 및 토론](https://github.com/Azure/azure-dev)
 - **Microsoft Learn**: [공식 문서](https://learn.microsoft.com/azure/ai-studio/)
-- **에이전트 스킬**: [skills.sh의 Microsoft Foundry 스킬](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - 편집기에 `npx skills add microsoft/github-copilot-for-azure`로 Azure + Foundry 에이전트 스킬 설치
+- **Agent Skills**: [skills.sh의 Microsoft Foundry 스킬](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - `npx skills add microsoft/github-copilot-for-azure`을 사용해 편집기에서 Azure + Foundry 에이전트 스킬 설치
 
 ---
 
-**챕터 내비게이션:**
-- **📚 강좌 홈**: [AZD 초보자용](../../README.md)
-- **📖 현재 챕터**: 챕터 2 - AI 우선 개발
-- **⬅️ 이전 챕터**: [챕터 1: 첫 프로젝트](../chapter-01-foundation/first-project.md)
-- **➡️ 다음**: [AI 모델 배포](ai-model-deployment.md)
-- **🚀 다음 챕터**: [챕터 3: 구성](../chapter-03-configuration/configuration.md)
+**챕터 탐색:**
+- **📚 과정 홈**: [초보자를 위한 AZD](../../README.md)
+- **📖 현재 챕터**: 2장 - AI 우선 개발
+- **⬅️ 이전 챕터**: [1장: 첫 프로젝트](../chapter-01-foundation/first-project.md)
+- **➡️ 다음**: [AI 에이전트](agents.md)
+- **🚀 다음 챕터**: [3장: 구성](../chapter-03-configuration/configuration.md)
 
-**도움이 필요하신가요?** 커뮤니티 토론에 참여하거나 저장소에 이슈를 올리세요. Azure AI + AZD 커뮤니티가 여러분의 성공을 돕겠습니다!
+**도움이 필요하신가요?** 커뮤니티 토론에 참여하거나 저장소에 이슈를 등록하세요. Azure AI + AZD 커뮤니티가 여러분의 성공을 도와드립니다!
 
 ---
 

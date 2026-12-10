@@ -1,6 +1,7 @@
 # 3. 템플릿 분석하기
 
-!!! tip "이 모듈을 완료하면 다음을 수행할 수 있습니다"
+> [!TIP]
+> **이 모듈을 마치면 다음을 할 수 있습니다:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

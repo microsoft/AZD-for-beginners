@@ -1,44 +1,44 @@
-# 1. テンプレートを選択
+# 1. テンプレートを選択する
 
-> [!TIP] 
-> **このモジュールの終了時には次のことができるようになります**
+> [!TIP]
+> **このモジュールの終わりまでに、次のことができるようになります:**
 
-    - [ ] AZD テンプレートとは何かを説明する
-    - [ ] AI 向けの AZD テンプレートを発見して使用する
-    - [ ] AI Agents テンプレートの使い方を習得する
-    - [ ] **ラボ 1:** Codespaces または開発コンテナでの AZD クイックスタート
+    - [ ] Describe what AZD templates are
+    - [ ] Discover and use AZD templates for AI
+    - [ ] Get started with the AI Agents template
+    - [ ] **Lab 1:** AZD Quickstart in Codespaces or a dev container
 
 ---
 
-## 1. 建築業者に例えるなら
+## 1. 建築にたとえると
 
-ゼロから最新のエンタープライズ対応の AI アプリケーションを構築するのは困難です。これは、新しい家を自分で一つ一つレンガを積んで建てるようなものです。確かに可能ですが、望む成果を得る最も効率的な方法ではありません！
+最新のエンタープライズ対応AIアプリケーションを構築すること _ゼロから_ は大変な作業です。新しい家を自分ひとりで、レンガを一つずつ積み上げて建てるようなものです。もちろん、実現はできます! しかし、望む最終結果を得るための最も効果的な方法ではありません! 
 
-代わりに、既存の「設計図」を使い、建築家と協力して個別の要求に合わせてカスタマイズすることがよくあります。これが知能化されたアプリケーションを構築する際の正しいアプローチです。まず、問題領域に適した良い設計アーキテクチャを見つけます。次にソリューションアーキテクトと協力して、そのシナリオに合わせてソリューションをカスタマイズし開発します。
+その代わりに、既存の _設計図_, を使い、建築家と協力して自分たちの要件に合わせてカスタマイズすることがよくあります。インテリジェントなアプリケーションを構築する際も、まさにこの方法を取ります。まず、解決したい問題に合った優れた設計アーキテクチャを見つけます。次に、ソリューションアーキテクトと協力して、特定のシナリオに合わせてソリューションをカスタマイズし、開発します。
 
-では、これらの設計図はどこで見つければよいのでしょうか？ また、これらの設計図を自分でカスタマイズしてデプロイする方法を教えてくれるアーキテクトはどこにいるのでしょうか？ このワークショップでは、次の三つの技術を紹介することでこれらの質問に答えます。
+では、こうした設計図はどこで見つけられるでしょうか。また、設計図を自分たちでカスタマイズしてデプロイする方法を教えてくれるアーキテクトは、どうすれば見つかるでしょうか。このワークショップでは、次の3つのテクノロジーを紹介しながら、これらの疑問にお答えします。
 
-1. [Azure Developer CLI](https://aka.ms/azd) - ローカル開発（ビルド）からクラウドデプロイ（シップ）への開発者の道のりを加速するオープンソースツール。
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - AI ソリューションアーキテクチャをデプロイするためのサンプルコード、インフラ、および構成ファイルを含む標準化されたオープンソースリポジトリ。
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - Azure の知識に基づいてコードベースのナビゲーションや変更方法を自然言語で案内してくれるコーディングエージェント。
+1. [Azure Developer CLI](https://aka.ms/azd) —ローカルでの開発から (ビルド) クラウドへのデプロイまでの開発者のプロセスを加速するオープンソースツール (リリース).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) AIソリューションアーキテクチャのデプロイに必要なサンプルコード、インフラストラクチャ、構成ファイルを含む、標準化されたオープンソースリポジトリ。
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) Azureに関する知識を基盤とするコーディングエージェント。自然言語を使って、コードベースの把握や変更を支援します。
 
-これらのツールを活用することで、適切なテンプレートを「発見」し、それを「デプロイ」して動作確認を行い、特定のシナリオに合わせて「カスタマイズ」できるようになります。さっそくそれらの使い方を学んでいきましょう。
+これらのツールを使えば、 _見つけた_ 適切なテンプレートを _デプロイして_ 動作することを確認し、 _カスタマイズして_ 特定のシナリオに合わせることができます。それでは、これらの仕組みを詳しく見ていきましょう。
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)（別名 `azd`）は、オープンソースのコマンドラインツールです。開発者に優しい一連のコマンドを備えており、IDE（開発環境）から CI/CD（DevOps 環境）まで一貫して利用できるため、コードをクラウドへデプロイするまでのプロセスを迅速化できます。
+この [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (（別名 `azd`) は、IDE、 (開発) やCI/CD (DevOps) 環境を問わず一貫して使える、開発者に使いやすい一連のコマンドで、コードからクラウドまでのプロセスを加速できるオープンソースのコマンドラインツールです。
 
-`azd` を使うと、デプロイの流れは次のようにシンプルになります:
+これを使えば `azd`、デプロイのプロセスは次のように簡単になります。
 
-- `azd init` - 既存の AZD テンプレートから新しい AI プロジェクトを初期化します。
-- `azd up` - インフラをプロビジョニングしてアプリケーションを一度にデプロイします。
-- `azd monitor` - デプロイ済みアプリケーションのリアルタイム監視と診断を取得します。
-- `azd pipeline config` - Azure へのデプロイを自動化する CI/CD パイプラインを設定します。
+- `azd init` 既存のAZDテンプレートから新しいAIプロジェクトを初期化します。
+- `azd up` インフラストラクチャをプロビジョニングし、アプリケーションを一度の操作でデプロイします。
+- `azd monitor` デプロイしたアプリケーションの監視と診断をリアルタイムで行います。
+- `azd pipeline config` CI/CDパイプラインを設定し、Azureへのデプロイを自動化します。
 
-**🎯 | 演習**: <br/> 現在のワークショップ環境で `azd` コマンドラインツールを探索してください。これは GitHub Codespaces、開発コンテナ、または前提条件をインストールしたローカルクローンで行えます。ツールが何をできるかを見るには、まず次のコマンドを入力してみてください:
+**🎯 | 演習**: <br/> 現在のワークショップ環境で `azd` コマンドラインツールを試してみましょう。環境としては、GitHub Codespaces、開発コンテナー、または前提条件をインストール済みのローカルクローンを使用できます。まず、次のコマンドを入力して、このツールでできることを確認してください。
 
 ```bash title="" linenums="0"
 azd help
@@ -50,72 +50,68 @@ azd help
 
 ## 3. AZDテンプレート
 
-`azd` がこれを実現するためには、プロビジョニングするインフラ、適用すべき構成設定、そしてデプロイするアプリケーションを知る必要があります。ここで [AZD templates](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) の出番です。 
+これを `azd` 実現するには、プロビジョニングするインフラストラクチャ、適用する構成設定、デプロイするアプリケーションを知る必要があります。そこで [AZDテンプレート](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) の出番です。 
 
-AZD テンプレートは、サンプルコードとソリューションアーキテクチャをデプロイするために必要なインフラと構成ファイルを組み合わせたオープンソースのリポジトリです。
-「Infrastructure-as-Code」（IaC）アプローチを使用することで、テンプレートのリソース定義と構成設定をアプリのソースコードと同様にバージョン管理し、当該プロジェクトのユーザー間で再利用可能で一貫したワークフローを作成できます。
+AZDテンプレートは、ソリューションアーキテクチャのデプロイに必要なサンプルコード、インフラストラクチャ、構成ファイルをまとめたオープンソースリポジトリです。
+テンプレートでは、 _Infrastructure-as-Code_ (（IaC）) のアプローチを採用することで、テンプレートのリソース定義や構成設定を、 (アプリケーションのソースコードと同じように) バージョン管理できます。これにより、プロジェクトの利用者間で再利用可能かつ一貫性のあるワークフローを実現できます。
 
-自分のシナリオ向けに AZD テンプレートを作成または再利用する際には、次の質問を検討してください:
+独自のシナリオ向けにAZDテンプレートを作成または再利用する際は、 _自分の_ 状況に応じて、次の点を検討してください。
 
-1. 何を構築していますか？ → そのシナリオ向けのスターターコードを持つテンプレートはありますか？
-1. ソリューションはどのように設計されていますか？ → 必要なリソースを持つテンプレートはありますか？
-1. ソリューションはどのようにデプロイされますか？ → `azd deploy` を事前/事後処理フックとともに考えてみてください！
-1. どうすればさらに最適化できますか？ → 組み込みの監視や自動化パイプラインを検討してください！
+1. 何を構築しますか？→そのシナリオ向けのスターターコードを含むテンプレートはありますか？
+1. ソリューションのアーキテクチャはどうなっていますか？→必要なリソースを含むテンプレートはありますか？
+1. ソリューションをどのようにデプロイしますか？→ `azd deploy` 前処理や/後処理のフックを検討しましょう!
+1. さらに最適化するには？→組み込みの監視機能や自動化パイプラインを検討しましょう!
 
 **🎯 | 演習**: <br/> 
-[Awesome AZD](https://azure.github.io/awesome-azd/) ギャラリーを訪れてフィルターを使い、現在利用可能な 250+ のテンプレートを探索してください。自分のシナリオ要件に合致するものが見つかるか確認してみましょう。
+「 [Awesome AZD](https://azure.github.io/awesome-azd/) ギャラリーにアクセスし、フィルターを使って現在利用可能な250以上のテンプレートを調べましょう。 _自分の_ シナリオ要件に合うものを見つけられるか確認してください。
 
 ![コード](../../../../../translated_images/ja/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. AIアプリテンプレート
+## 4. AIアプリのテンプレート
 
-AI 搭載アプリケーション向けに、Microsoft は **Microsoft Foundry** と **Foundry Agents** を特徴とする専門のテンプレートを提供しています。これらのテンプレートは、インテリジェントで本番対応のアプリケーションを構築するまでの道のりを加速します。
+AIを活用したアプリケーション向けに、Microsoftは **Microsoft Foundry** と **Foundry Agents**. を備えた専用テンプレートを提供しています。これらのテンプレートを使えば、インテリジェントで本番環境に対応したアプリケーションをすばやく構築できます。
 
-### Microsoft Foundry および Foundry Agents テンプレート
+### Microsoft FoundryとFoundry Agentsのテンプレート
 
-以下からテンプレートを選んでデプロイしてください。各テンプレートは [Awesome AZD](https://azure.github.io/awesome-azd/) に掲載されており、単一のコマンドで初期化できます。
+以下からテンプレートを選んでデプロイしてください。各テンプレートは [Awesome AZD](https://azure.github.io/awesome-azd/) で利用でき、1つのコマンドで初期化できます。
 
 | テンプレート | 説明 | デプロイコマンド |
 |----------|-------------|----------------|
-| **[AI Chat with RAG](https://azure.github.io/awesome-azd/?tags=ai&tags=rag)** | Microsoft Foundry を使用した Retrieval Augmented Generation によるチャットアプリケーション | `azd init -t azure-samples/azure-search-openai-demo` |
-| **[Foundry Agent Service Starter](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | 自律的なタスク実行のための Foundry Agents を使用して AI エージェントを構築する | `azd init -t azure-samples/foundry-agent-service-starter` |
-| **[Multi-Agent Orchestration](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | 複雑なワークフローのために複数の Foundry Agents を調整する | `azd init -t azure-samples/multi-agent-orchestration` |
-| **[AI Document Intelligence](https://azure.github.io/awesome-azd/?tags=ai&tags=document)** | Microsoft Foundry モデルでドキュメントを抽出・解析する | `azd init -t azure-samples/ai-document-processing` |
-| **[Conversational AI Bot](https://azure.github.io/awesome-azd/?tags=ai&tags=bot)** | Microsoft Foundry 統合によるインテリジェントなチャットボットを構築する | `azd init -t azure-samples/ai-chat-protocol` |
-| **[AI Image Generation](https://azure.github.io/awesome-azd/?tags=ai&tags=dalle)** | Microsoft Foundry 経由で DALL-E を使用して画像を生成する | `azd init -t azure-samples/ai-image-generation` |
-| **[Semantic Kernel Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=semantic-kernel)** | Foundry Agents と組み合わせた Semantic Kernel を使用する AI エージェント | `azd init -t azure-samples/semantic-kernel-agent` |
-| **[AutoGen Multi-Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=autogen)** | AutoGen フレームワークを使用したマルチエージェントシステム | `azd init -t azure-samples/autogen-multi-agent` |
+| **[RAGを使ったAIチャット](https://github.com/Azure-Samples/azure-search-openai-demo)** | 検索結果に基づくチャットアプリケーション | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[AIエージェントを始める](https://github.com/Azure-Samples/get-started-with-ai-agents)** | エージェントを活用したチャットアプリケーション。このワークショップで使用します | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[AIチャットを始める](https://github.com/Azure-Samples/get-started-with-ai-chat)** | スターター向けAIチャットアプリケーション | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+
+これらは選択肢です。それぞれ **1つの** テンプレートを、独立した空のディレクトリに初期化してください。末尾の `.` はそのディレクトリを指定します。省略すると、現在のAZDバージョンではテンプレート名のサブディレクトリが作成されます。初期化するとプロジェクトがダウンロードされます。 `azd up` は、前提条件、リソース、リージョンのサポート、クォータを確認した後に実行される、課金対象のデプロイです。
 
 ### クイックスタート
 
-1. <strong>テンプレートを閲覧</strong>: [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) を訪れ、`AI`、`Agents`、または `Microsoft Foundry` でフィルターします
-2. <strong>テンプレートを選択</strong>: ユースケースに合ったものを選びます
-3. <strong>初期化</strong>: 選んだテンプレートに対して `azd init` コマンドを実行します
-4. <strong>デプロイ</strong>: `azd up` を実行してプロビジョニングとデプロイを行います
+1. <strong>テンプレートを探す</strong>: アクセスして、 [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) で絞り込む `AI`, `Agents`または `Microsoft Foundry`
+2. <strong>テンプレートを選ぶ</strong>: ユースケースに合うものを選びます
+3. <strong>初期化する</strong>: 選択したテンプレートの `azd init` コマンドを実行します
+4. <strong>デプロイする</strong>: を実行して `azd up` プロビジョニングとデプロイを行います
 
 **🎯 | 演習**: <br/>
-上記のテンプレートの中から、自分のシナリオに基づいて一つ選んでください:
+シナリオに基づいて、上記のテンプレートから1つ選んでください。
 
-- **Building a chatbot?** → **AI Chat with RAG** または **Conversational AI Bot** から開始
-- **Need autonomous agents?** → **Foundry Agent Service Starter** または **Multi-Agent Orchestration** を試す
-- **Processing documents?** → **AI Document Intelligence** を使用
-- **Want AI coding assistance?** → **Semantic Kernel Agent** または **AutoGen Multi-Agent** を検討
+- **このワークショップを続ける場合?** → **Get Started with AI Agents**
+- **検索結果に基づくチャットを構築する場合?** → **AI Chat with RAG** を別途確認してください
+- **別のアーキテクチャが必要な場合?** →ギャラリーを検索し、実際のリポジトリ、実装状況、前提条件を確認してください
 
-```bash title="Example: Deploy the AI Chat with RAG template" linenums="0"
-azd init -t azure-samples/azure-search-openai-demo
+```bash title="Initialize the workshop template in an empty directory" linenums="0"
+azd init -t Azure-Samples/get-started-with-ai-agents .
+azd auth login
 azd up
 ```
 
 > [!NOTE]
-> **他のテンプレートを探す**
-> 
-> [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) には、250 以上のテンプレートが用意されています。フィルター機能を利用して、言語、フレームワーク、Azure サービスといった特定の要件に合致するテンプレートを探すことができます。
+> <strong>ほかのテンプレートを探す</strong>
+> 「 [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) には250以上のテンプレートがあります。フィルターを使って、言語、フレームワーク、Azureサービスなど、特定の要件に合うテンプレートを見つけてください。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-本ドキュメントはAI翻訳サービス[Co‑op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性の確保に努めていますが、自動翻訳には誤りや不正確さが含まれる可能性があることにご留意ください。原文（原言語での文書）を権威ある出典として扱ってください。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤訳について、当社は一切の責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

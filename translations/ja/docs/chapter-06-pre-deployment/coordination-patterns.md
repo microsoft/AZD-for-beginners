@@ -1,112 +1,113 @@
-# マルチエージェント調整パターン
+# マルチエージェントの協調パターン
 
-⏱️ <strong>推定所要時間</strong>: 60〜75 分 | 💰 <strong>推定コスト</strong>: 約$100-300/月 | ⭐ <strong>複雑さ</strong>: 上級
+⏱️ <strong>所要時間</strong>: 読了まで60～75分、実装には数時間 | 💰 <strong>推定費用</strong>: ワークロードによって異なる | ⭐ <strong>難易度</strong>: 上級
 
-**📚 学習パス:**
-- ← 前へ: [キャパシティプランニング](capacity-planning.md) - リソースのサイズ見積もりとスケーリング戦略
-- 🎯 <strong>現在位置</strong>: マルチエージェント調整パターン（オーケストレーション、通信、状態管理）
-- → 次へ: [SKU 選定](sku-selection.md) - 適切な Azure サービスの選択
+**📚 学習の流れ:**
+- ← 前へ： [キャパシティプランニング](capacity-planning.md) - リソースのサイジングとスケーリング戦略
+- 🎯 <strong>現在の学習項目</strong>: マルチエージェントの協調パターン (オーケストレーション、通信、状態管理)
+- 次へ： [SKUの選択](sku-selection.md) - 適切なAzureサービスの選択
 - 🏠 [コースホーム](../../README.md)
 
 ---
 
-## このレッスンで学ぶこと
+## 学習内容
 
-このレッスンを完了すると、以下ができるようになります:
-- マルチエージェントアーキテクチャのパターンと適用時期を理解する
-- オーケストレーションパターン（集中型、分散型、階層型）を実装する
-- エージェント間の通信戦略（同期、非同期、イベント駆動）を設計する
-- 分散エージェント間で共有状態を管理する
-- AZD を使って Azure 上にマルチエージェントシステムをデプロイする
-- 実世界の AI シナリオに調整パターンを適用する
-- 分散エージェントシステムを監視およびデバッグする
+このレッスンを完了すると、次のことができるようになります。
+- 理解する <strong>マルチエージェントアーキテクチャ</strong> のパターンと使いどころ
+- 実装する <strong>オーケストレーションパターン</strong> (集中型、分散型、階層型)
+- 設計する <strong>エージェント間通信</strong> 戦略 (同期型、非同期型、イベント駆動型)
+- 管理する <strong>共有状態</strong> 分散エージェント間の
+- デプロイする <strong>マルチエージェントシステム</strong> AZDを使用してAzureに
+- 適用する <strong>協調パターン</strong> 実際のAIシナリオに
+- 分散エージェントシステムを監視し、デバッグする
 
-## なぜマルチエージェントの調整が重要か
+## マルチエージェントの協調が重要な理由
 
-### 進化：シングルエージェントからマルチエージェントへ
+### 進化：単一エージェントからマルチエージェントへ
 
-**シングルエージェント（単純）:**
+**単一エージェント (シンプル):**
 ```
 User → Agent → Response
 ```
-- ✅ 理解と実装が容易
-- ✅ 単純なタスクでは高速
-- ❌ 単一モデルの能力に制約される
+- ✅ 理解や実装が簡単
+- ✅ 単純なタスクなら高速
+- ❌ 単一モデルの能力に制限される
 - ❌ 複雑なタスクを並列化できない
-- ❌ 専門化がない
+- ❌ 専門化できない
 
-**マルチエージェントシステム（高度）:**
+**マルチエージェントシステム (高度):**
 ```mermaid
 graph TD
-    Orchestrator[オーケストレーター] --> Agent1[エージェント1<br/>計画]
-    Orchestrator --> Agent2[エージェント2<br/>コード]
-    Orchestrator --> Agent3[エージェント3<br/>レビュー]
+    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>Plan]
+    Orchestrator --> Agent2[Agent2<br/>Code]
+    Orchestrator --> Agent3[Agent3<br/>Review]
 ```
 - ✅ 特定のタスクに特化したエージェント
-- ✅ スピードのための並列実行
-- ✅ モジュール化され保守しやすい
-- ✅ 複雑なワークフローに強い
-- ⚠️ 調整ロジックが必要
+- ✅ 並列実行による高速化
+- ✅ モジュール化され、保守しやすい
+- ✅ 複雑なワークフローにより適している
+- ⚠️ 協調ロジックが必要
 
-<strong>例え</strong>: シングルエージェントは一人の人がすべての作業を行うようなものです。マルチエージェントは研究者、コーダー、レビュアー、ライターなど各メンバーが専門技能を持ち協力するチームのようなものです。
+<strong>たとえ</strong>: 単一エージェントは、すべての作業を一人でこなす人のようなものです。マルチエージェントは、それぞれが専門スキルを持つメンバーで構成されたチームのようなものです (研究者、コーダー、レビュアー、ライターが) 協力して作業します。
 
 ---
 
-## コア調整パターン
+## 主要な協調パターン
 
-### パターン 1: 逐次調整（責任の連鎖）
+### パターン1：逐次協調 (責任連鎖)
 
-<strong>使用場面</strong>: タスクは特定の順序で完了する必要があり、各エージェントは前の出力に基づく。
+<strong>使用する場面</strong>: 各エージェントが前の出力を基に作業し、タスクを特定の順序で完了する必要がある場合。
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Orchestrator
-    participant Agent1 as リサーチエージェント
-    participant Agent2 as ライターエージェント
-    participant Agent3 as 編集エージェント
+    participant Agent1 as Research Agent
+    participant Agent2 as Writer Agent
+    participant Agent3 as Editor Agent
     
-    User->>Orchestrator: "AIについての記事を書いて"
-    Orchestrator->>Agent1: トピックを調査する
-    Agent1-->>Orchestrator: 調査結果
-    Orchestrator->>Agent2: 下書きを作成（調査を使用）
-    Agent2-->>Orchestrator: 記事の草稿
-    Orchestrator->>Agent3: 編集して改善する
-    Agent3-->>Orchestrator: 最終版の記事
-    Orchestrator-->>User: 校正済みの記事
+    User->>Orchestrator: "Write article about AI"
+    Orchestrator->>Agent1: Research topic
+    Agent1-->>Orchestrator: Research results
+    Orchestrator->>Agent2: Write draft (using research)
+    Agent2-->>Orchestrator: Draft article
+    Orchestrator->>Agent3: Edit and improve
+    Agent3-->>Orchestrator: Final article
+    Orchestrator-->>User: Polished article
     
-    Note over User,Agent3: 逐次実行: 各ステップは前のステップを待つ
+    Note over User,Agent3: Sequential: Each step waits for previous
 ```
-**利点:**
+
+**メリット:**
 - ✅ データフローが明確
 - ✅ デバッグが容易
 - ✅ 実行順序が予測可能
 
-**制限:**
-- ❌ 遅い（並列化なし）
-- ❌ 1つの失敗がチェーン全体を停止させる
-- ❌ 相互依存タスクには不向き
+**制約:**
+- ❌ 低速 (並列処理なし)
+- ❌ 1つの障害で連鎖全体が停止する
+- ❌ 相互依存するタスクを処理できない
 
-**利用例:**
-- コンテンツ作成パイプライン（調査 → 執筆 → 編集 → 公開）
-- コード生成（計画 → 実装 → テスト → デプロイ）
-- レポート生成（データ収集 → 分析 → 可視化 → 要約）
+**使用例:**
+- コンテンツ作成パイプライン (調査 → 執筆 → 編集 → 公開)
+- コード生成 (計画 → 実装 → テスト → デプロイ)
+- レポート生成 (データ収集 → 分析 → 可視化 → 要約)
 
 ---
 
-### パターン 2: 並列調整（ファンアウト/ファンイン）
+### パターン2：並列協調 (ファンアウト/ファンイン)
 
-<strong>使用場面</strong>: 独立したタスクは同時に実行でき、結果を最後に結合する。
+<strong>使用する場面</strong>: 独立したタスクを同時に実行でき、最後に結果をまとめる場合。
 
 ```mermaid
 graph TB
-    User[ユーザーのリクエスト]
-    Orchestrator[オーケストレーター]
-    Agent1[分析エージェント]
-    Agent2[調査エージェント]
-    Agent3[データエージェント]
-    Aggregator[結果集約]
-    Response[統合応答]
+    User[User Request]
+    Orchestrator[Orchestrator]
+    Agent1[Analysis Agent]
+    Agent2[Research Agent]
+    Agent3[Data Agent]
+    Aggregator[Result Aggregator]
+    Response[Combined Response]
     
     User --> Orchestrator
     Orchestrator --> Agent1
@@ -120,36 +121,37 @@ graph TB
     style Orchestrator fill:#2196F3,stroke:#1976D2,stroke-width:3px,color:#fff
     style Aggregator fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**利点:**
-- ✅ 高速（並列実行）
-- ✅ フォールトトレラント（部分的な結果を許容）
-- ✅ 水平方向にスケール可能
 
-**制限:**
-- ⚠️ 結果が順不同で到着する可能性がある
+**メリット:**
+- ✅ 高速 (並列実行)
+- ✅ 耐障害性 (部分的な結果を許容できる)
+- ✅ 水平方向にスケーリング可能
+
+**制約:**
+- ⚠️ 結果の到着順が前後する場合がある
 - ⚠️ 集約ロジックが必要
 - ⚠️ 状態管理が複雑
 
-**利用例:**
-- 複数ソースからのデータ収集（API + データベース + ウェブスクレイピング）
-- 競合分析（複数モデルが解を生成し、最良を選択）
-- 翻訳サービス（複数言語への同時翻訳）
+**使用例:**
+- 複数の情報源からのデータ収集 (API + データベース + Webスクレイピング)
+- 競合分析 (複数のモデルで解決策を生成し、最適なものを選択)
+- 翻訳サービス (複数の言語に同時に翻訳)
 
 ---
 
-### パターン 3: 階層型調整（マネージャー-ワーカー）
+### パターン3：階層型協調 (マネージャー・ワーカー)
 
-<strong>使用場面</strong>: サブタスクを含む複雑なワークフローで、委任が必要な場合。
+<strong>使用する場面</strong>: サブタスクを含む複雑なワークフローで、作業の委任が必要な場合。
 
 ```mermaid
 graph TB
-    Master[マスターオーケストレーター]
-    Manager1[研究マネージャー]
-    Manager2[コンテンツマネージャー]
-    W1[Webスクレイパー]
-    W2[論文アナライザー]
-    W3[ライター]
-    W4[編集者]
+    Master[Master Orchestrator]
+    Manager1[Research Manager]
+    Manager2[Content Manager]
+    W1[Web Scraper]
+    W2[Paper Analyzer]
+    W3[Writer]
+    W4[Editor]
     
     Master --> Manager1
     Master --> Manager2
@@ -162,75 +164,77 @@ graph TB
     style Manager1 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style Manager2 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
 ```
-**利点:**
-- ✅ 複雑なワークフローを処理できる
-- ✅ モジュール化され保守しやすい
+
+**メリット:**
+- ✅ 複雑なワークフローに対応
+- ✅ モジュール化され、保守しやすい
 - ✅ 責任範囲が明確
 
-**制限:**
+**制約:**
 - ⚠️ アーキテクチャがより複雑
-- ⚠️ レイテンシが高くなりがち（複数の調整レイヤー）
-- ⚠️ 洗練されたオーケストレーションが必要
+- ⚠️ レイテンシが増加 (複数の協調レイヤー)
+- ⚠️ 高度なオーケストレーションが必要
 
-**利用例:**
-- 企業向け文書処理（分類 → ルーティング → 処理 → アーカイブ）
-- 多段階データパイプライン（取り込み → クレンジング → 変換 → 分析 → レポート）
-- 複雑な自動化ワークフロー（計画 → リソース配分 → 実行 → 監視）
+**使用例:**
+- エンタープライズ文書処理 (分類 → ルーティング → 処理 → アーカイブ)
+- 多段階データパイプライン (取り込み → クレンジング → 変換 → 分析 → レポート)
+- 複雑な自動化ワークフロー (計画 → リソース割り当て → 実行 → 監視)
 
 ---
 
-### パターン 4: イベント駆動型調整（パブリッシュ-サブスクライブ）
+### パターン4：イベント駆動型協調 (パブリッシュ／サブスクライブ)
 
-<strong>使用場面</strong>: エージェントがイベントに反応する必要があり、疎結合が望ましい場合。
+<strong>使用する場面</strong>: エージェントがイベントに応じて動作する必要があり、疎結合が望ましい場合。
 
 ```mermaid
 sequenceDiagram
-    participant Agent1 as データコレクター
-    participant EventBus as Azure サービスバス
-    participant Agent2 as アナライザー
-    participant Agent3 as 通知者
-    participant Agent4 as アーカイバー
+    participant Agent1 as Data Collector
+    participant EventBus as Azure Service Bus
+    participant Agent2 as Analyzer
+    participant Agent3 as Notifier
+    participant Agent4 as Archiver
     
-    Agent1->>EventBus: 発行 "データ受信" イベント
-    EventBus->>Agent2: 購読: データを解析
-    EventBus->>Agent3: 購読: 通知を送信
-    EventBus->>Agent4: 購読: データをアーカイブ
+    Agent1->>EventBus: Publish "DataReceived" event
+    EventBus->>Agent2: Subscribe: Analyze data
+    EventBus->>Agent3: Subscribe: Send notification
+    EventBus->>Agent4: Subscribe: Archive data
     
-    Note over Agent1,Agent4: すべての購読者は独立して処理されます
+    Note over Agent1,Agent4: All subscribers process independently
     
-    Agent2->>EventBus: 発行 "解析完了" イベント
-    EventBus->>Agent3: 購読: 解析レポートを送信
+    Agent2->>EventBus: Publish "AnalysisComplete" event
+    EventBus->>Agent3: Subscribe: Send analysis report
 ```
-**利点:**
+
+**メリット:**
 - ✅ エージェント間の疎結合
-- ✅ 新しいエージェントの追加が容易（サブスクライブするだけ）
-- ✅ 非同期処理が容易
-- ✅ レジリエント（メッセージ永続化）
+- ✅ 新しいエージェントを簡単に追加できる (サブスクライブするだけ)
+- ✅ 非同期処理
+- ✅ 回復性 (メッセージの永続化)
 
-**制限:**
-- ⚠️ 最終的整合性
+**制約:**
+- ⚠️ 結果整合性
 - ⚠️ デバッグが複雑
-- ⚠️ メッセージの順序問題
+- ⚠️ メッセージ順序の課題
 
-**利用例:**
-- リアルタイム監視システム（アラート、ダッシュボード、ログ）
-- マルチチャネル通知（メール、SMS、プッシュ、Slack）
-- データ処理パイプライン（同じデータを複数のコンシューマが消費）
+**使用例:**
+- リアルタイム監視システム (アラート、ダッシュボード、ログ)
+- マルチチャネル通知 (メール、SMS、プッシュ通知、Slack)
+- データ処理パイプライン (同じデータを複数のコンシューマーが処理)
 
 ---
 
-### パターン 5: コンセンサスベースの調整（投票/定足数）
+### パターン5：合意形成型協調 (投票/クォーラム)
 
-<strong>使用場面</strong>: 進行前に複数のエージェントから合意が必要な場合。
+<strong>使用する場面</strong>: 処理を進める前に複数のエージェントの合意が必要な場合。
 
 ```mermaid
 graph TB
-    Input[入力タスク]
-    Agent1[エージェント 1: gpt-4.1]
-    Agent2[エージェント 2: Claude]
-    Agent3[エージェント 3: Gemini]
-    Voter[合意投票者]
-    Output[合意された出力]
+    Input[Input Task]
+    Agent1[Agent 1: gpt-4.1]
+    Agent2[Agent 2: Claude]
+    Agent3[Agent 3: Gemini]
+    Voter[Consensus Voter]
+    Output[Agreed Output]
     
     Input --> Agent1
     Input --> Agent2
@@ -242,42 +246,43 @@ graph TB
     
     style Voter fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
 ```
-**利点:**
-- ✅ 精度が向上（複数の意見）
-- ✅ フォールトトレラント（少数の故障を許容）
-- ✅ 品質保証が組み込まれている
 
-**制限:**
-- ❌ コストが高い（複数のモデル呼び出し）
-- ❌ 遅い（全エージェントの応答を待つ）
-- ⚠️ 競合解決が必要
+**メリット:**
+- ✅ 精度の向上 (複数の意見)
+- ✅ 耐障害性 (少数の障害は許容可能)
+- ✅ 品質保証を組み込み済み
 
-**利用例:**
-- コンテンツモデレーション（複数モデルによるレビュー）
-- コードレビュー（複数のリンター/アナライザー）
-- 医療診断（複数の AI モデル、専門家の検証）
+**制約:**
+- ❌ コストが高い (複数回のモデル呼び出し)
+- ❌ 低速 (すべてのエージェントを待つ)
+- ⚠️ 意見の不一致への対処が必要
+
+**使用例:**
+- コンテンツモデレーション (複数のモデルでコンテンツをレビュー)
+- コードレビュー (複数のリンター/静的解析ツール)
+- 医療診断 (複数のAIモデルと専門家による検証)
 
 ---
 
-## アーキテクチャ概要
+## アーキテクチャの概要
 
-### Azure 上の完全なマルチエージェントシステム
+### Azure上の完全なマルチエージェントシステム
 
 ```mermaid
 graph TB
-    User[ユーザー/API クライアント]
-    APIM[Azure API 管理]
-    Orchestrator[オーケストレーター サービス<br/>コンテナ アプリ]
-    ServiceBus[Azure Service Bus<br/>イベント ハブ]
+    User[User/API Client]
+    APIM[Azure API Management]
+    Orchestrator[Orchestrator Service<br/>Container App]
+    ServiceBus[Azure Service Bus<br/>Queues / Topics]
     
-    Agent1[リサーチ エージェント<br/>コンテナ アプリ]
-    Agent2[ライター エージェント<br/>コンテナ アプリ]
-    Agent3[アナリスト エージェント<br/>コンテナ アプリ]
-    Agent4[レビュアー エージェント<br/>コンテナ アプリ]
+    Agent1[Research Agent<br/>Container App]
+    Agent2[Writer Agent<br/>Container App]
+    Agent3[Analyst Agent<br/>Container App]
+    Agent4[Reviewer Agent<br/>Container App]
     
-    CosmosDB[(Cosmos DB<br/>共有状態)]
-    Storage[Azure Storage<br/>アーティファクト]
-    AppInsights[Application Insights<br/>監視]
+    CosmosDB[(Cosmos DB<br/>Shared State)]
+    Storage[Azure Storage<br/>Artifacts]
+    AppInsights[Application Insights<br/>Monitoring]
     
     User --> APIM
     APIM --> Orchestrator
@@ -308,17 +313,20 @@ graph TB
     style ServiceBus fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style CosmosDB fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
+
 **主要コンポーネント:**
 
-| Component | Purpose | Azure Service |
+| コンポーネント | 目的 | Azureサービス |
 |-----------|---------|---------------|
-| **API Gateway** | エントリーポイント、レート制限、認証 | API Management |
-| **Orchestrator** | エージェントワークフローを調整 | Container Apps |
-| **Message Queue** | 非同期通信 | Service Bus / Event Hubs |
-| **Agents** | 専門の AI ワーカー | Container Apps / Functions |
-| **State Store** | 共有状態、タスク追跡 | Cosmos DB |
-| **Artifact Storage** | ドキュメント、結果、ログ | Blob Storage |
-| **Monitoring** | 分散トレーシング、ログ | Application Insights |
+| **APIゲートウェイ** | エントリポイント、レート制限、認証 | API Management |
+| <strong>オーケストレーター</strong> | エージェントのワークフローを調整 | Container Apps |
+| <strong>メッセージキュー</strong> | 非同期通信 | Service Bus / Event Hubs |
+| <strong>エージェント</strong> | 専門化されたAIワーカー | Container Apps / Functions |
+| <strong>状態ストア</strong> | 共有状態、タスク追跡 | Cosmos DB |
+| <strong>成果物ストレージ</strong> | ドキュメント、結果、ログ | Blob Storage |
+| <strong>監視</strong> | 分散トレース、ログ | Application Insights |
+
+Service Busのキュー、/トピック、Event Hubsはそれぞれ異なる配信方式と/利用モデルを持つ別々のサービスです。Event Hubsは、以下のService Busワーカーコードの代替としてそのまま使えるものではありません。並列処理、永続化されたメッセージ、モデル投票だけでは、耐障害性や精度の向上は保証されません。
 
 ---
 
@@ -327,39 +335,45 @@ graph TB
 ### 必要なツール
 
 ```bash
-# Azure Developer CLI を確認してください
+# Verify Azure Developer CLI
 azd version
-# ✅ 期待されるバージョン: azd 1.0.0 以上
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI を確認してください
+# Verify Azure CLI
 az --version
-# ✅ 期待されるバージョン: azure-cli 2.50.0 以上
+# ✅ Expected: azure-cli 2.50.0 or higher
 
-# Docker（ローカルテスト用）を確認してください
+# Verify Docker (for local testing)
 docker --version
-# ✅ 期待されるバージョン: Docker のバージョン 20.10 以上
+# ✅ Expected: Docker version 20.10 or higher
 ```
 
-### Azure の要件
+### Azureの要件
 
-- 有効な Azure サブスクリプション
-- 次の作成権限:
+- 有効なAzureサブスクリプション
+- 次のリソースを作成する権限：
   - Container Apps
-  - Service Bus namespaces
-  - Cosmos DB accounts
-  - Storage accounts
+  - Service Bus名前空間
+  - Cosmos DBアカウント
+  - ストレージアカウント
   - Application Insights
 
-### 知識の前提条件
+### 必要な知識
 
-以下を完了していること:
-- [Configuration Management](../chapter-03-configuration/configuration.md)
-- [Authentication & Security](../chapter-03-configuration/authsecurity.md)
-- [Microservices Example](../../../../examples/microservices)
+次の項目を完了している必要があります：
+- [構成管理](../chapter-03-configuration/configuration.md)
+- [認証とセキュリティ](../chapter-03-configuration/authsecurity.md)
+- [マイクロサービスの例](../../../../examples/microservices)
 
 ---
 
 ## 実装ガイド
+
+> **デプロイ可能なラボではなく、設計の断片:** プロジェクトツリーと `File:` 以下のラベルは、自分のプロジェクトで作成するファイルを示しています。このリポジトリには、完全な `multi-agent-system` アプリケーションは含まれていません。不足しているものには、main、/パラメータテンプレート、Container Apps環境、/レジストリ、Dockerfileと依存関係ロックファイル、Cosmosデータベースの/コンテナー設定、モデルのデプロイ、ID/ロールの構成、スケーリング規則、並列ワーカー用/キューなどがあります。これらのファイルが `azd init` 生成されることや、スニペットを変更せずに `azd up` デプロイできることを期待しないでください。実行可能な出発点として、 [マルチエージェントの基礎](../chapter-05-multi-agent/multi-agent-basics.md).
+
+**実行環境の前提:** Python 3.10以降、 `azure-servicebus`, `azure-cosmos`, `openai`、Flask、および (監視用) `azure-monitor-opentelemetry`を各サービスイメージのPythonインポートパスに含めてください。Cosmosの `shared` コンテナーは、パーティションキー `agent-state/tasks` を使ってあらかじめ作成しておく必要があります。キーを使った接続は、これらの断片を簡潔にするためのものであり、本番環境で推奨する方法ではありません。Service Busでは、適切な範囲に限定した `/id`、Cosmos、/OpenAIのデータプレーンロールを持つマネージドIDを優先してください。キーを出力やログに含めないでください。/OpenAIのデータプレーンロールを使ってください。キーを出力やログに含めないでください。
+
+Service Busのメッセージ配信は **少なくとも1回**. タスクとステップごとに冪等性を永続化し、 <strong>状態には</strong>, 楽観的同時実行制御を使用してください。 (ETag) を使って状態を読み取り、/変更して/書き戻し、長時間の処理中はメッセージロックを更新します。以下の簡易状態マネージャーは逐次処理専用で、本番環境向けのこれらの保証は実装していません。
 
 ### プロジェクト構成
 
@@ -393,15 +407,15 @@ multi-agent-system/
 
 ---
 
-## レッスン 1: 逐次調整パターン
+## レッスン1：逐次協調パターン
 
-### 実装: コンテンツ作成パイプライン
+### 実装：コンテンツ作成パイプライン
 
-逐次パイプラインを構築します: 調査 → 執筆 → 編集 → 公開
+逐次パイプラインを設計します。調査 → 執筆 → 編集。公開はこの例の対象外です。
 
-### 1. AZD 設定
+### 1. AZDの構成
 
-**ファイル: `azure.yaml`**
+**ファイル： `azure.yaml`**
 
 ```yaml
 name: content-pipeline
@@ -430,9 +444,9 @@ services:
     host: containerapp
 ```
 
-### 2. インフラ: 調整用の Service Bus
+### 2. インフラストラクチャ：協調用Service Bus
 
-**ファイル: `infra/core/servicebus.bicep`**
+**ファイル： `infra/core/servicebus.bicep`**
 
 ```bicep
 param name string
@@ -484,16 +498,17 @@ resource editorQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'
 }
 
 output namespace string = serviceBusNamespace.name
-output connectionString string = listKeys('${serviceBusNamespace.id}/AuthorizationRules/RootManageSharedAccessKey', serviceBusNamespace.apiVersion).primaryConnectionString
+// Do not output RootManageSharedAccessKey. Resolve scoped credentials
+// securely or use managed identity in the application and scale rules.
 ```
 
 ### 3. 共有状態マネージャー
 
-**ファイル: `src/shared/state_manager.py`**
+**ファイル： `src/shared/state_manager.py`**
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 class StateManager:
@@ -514,7 +529,7 @@ class StateManager:
             'type': task_type,
             'status': 'pending',
             'input': input_data,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'steps': []
         }
         self.container.create_item(task)
@@ -526,7 +541,7 @@ class StateManager:
         
         task['steps'].append({
             'name': step_name,
-            'completed_at': datetime.utcnow().isoformat(),
+            'completed_at': datetime.now(timezone.utc).isoformat(),
             'result': result
         })
         
@@ -538,7 +553,7 @@ class StateManager:
         task = self.container.read_item(task_id, partition_key=task_id)
         task['status'] = 'completed'
         task['result'] = final_result
-        task['completed_at'] = datetime.utcnow().isoformat()
+        task['completed_at'] = datetime.now(timezone.utc).isoformat()
         self.container.replace_item(task_id, task)
         return task
     
@@ -549,7 +564,7 @@ class StateManager:
 
 ### 4. オーケストレーターサービス
 
-**ファイル: `src/orchestrator/app.py`**
+**ファイル： `src/orchestrator/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
@@ -562,7 +577,7 @@ from shared.state_manager import StateManager
 app = Flask(__name__)
 state_manager = StateManager()
 
-# Service Bus への接続
+# Service Bus connection
 servicebus_connection_str = os.environ['SERVICEBUS_CONNECTION_STRING']
 servicebus_client = ServiceBusClient.from_connection_string(servicebus_connection_str)
 
@@ -573,15 +588,15 @@ def health():
 @app.route('/create-content', methods=['POST'])
 def create_content():
     """
-    Sequential workflow: Research → Write → Edit → Publish
+    Sequential workflow: Research → Write → Edit (returns a draft; no publishing)
     """
-    data = request.json
+    data = request.get_json(silent=True) or {}
     topic = data.get('topic')
     
     if not topic:
         return jsonify({'error': 'Topic required'}), 400
     
-    # ステートストアにタスクを作成する
+    # Create task in state store
     task_id = str(uuid.uuid4())
     task = state_manager.create_task(
         task_id=task_id,
@@ -589,13 +604,13 @@ def create_content():
         input_data={'topic': topic}
     )
     
-    # リサーチエージェントにメッセージを送信する（最初のステップ）
+    # Send message to research agent (first step)
     sender = servicebus_client.get_queue_sender('research-tasks')
     message = ServiceBusMessage(
         body=json.dumps({
             'task_id': task_id,
             'topic': topic,
-            'next_queue': 'writer-tasks'  # 結果の送信先
+            'next_queue': 'writer-tasks'  # Where to send results
         }),
         content_type='application/json'
     )
@@ -607,7 +622,7 @@ def create_content():
         'task_id': task_id,
         'status': 'started',
         'workflow': 'sequential',
-        'steps': ['research', 'write', 'edit', 'publish'],
+        'steps': ['research', 'write', 'edit'],
         'message': 'Content creation pipeline initiated'
     }), 202
 
@@ -626,7 +641,7 @@ if __name__ == '__main__':
 
 ### 5. リサーチエージェント
 
-**ファイル: `src/agents/research/app.py`**
+**ファイル： `src/agents/research/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
@@ -636,7 +651,7 @@ import os
 import time
 from shared.state_manager import StateManager
 
-# クライアントを初期化する
+# Initialize clients
 state_manager = StateManager()
 servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
@@ -644,7 +659,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -656,9 +671,9 @@ def process_research_task(message_data):
     
     print(f"🔬 Researching: {topic}")
     
-    # 研究のために Microsoft Foundry モデルを呼び出す
+    # Call Microsoft Foundry Models for research
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a research assistant. Provide comprehensive research on the given topic."},
             {"role": "user", "content": f"Research this topic thoroughly: {topic}"}
@@ -668,14 +683,14 @@ def process_research_task(message_data):
     
     research_results = response.choices[0].message.content
     
-    # 状態を更新する
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='research',
         result={'research': research_results}
     )
     
-    # 次のエージェント (ライター) に送る
+    # Send to next agent (writer)
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -716,7 +731,7 @@ if __name__ == '__main__':
 
 ### 6. ライターエージェント
 
-**ファイル: `src/agents/writer/app.py`**
+**ファイル： `src/agents/writer/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
@@ -732,7 +747,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -745,9 +760,9 @@ def process_writing_task(message_data):
     
     print(f"✍️ Writing article: {topic}")
     
-    # Microsoft Foundry Models を呼び出して記事を書く
+    # Call Microsoft Foundry Models to write article
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a professional writer. Write engaging, well-structured articles."},
             {"role": "user", "content": f"Based on this research:\n\n{research}\n\nWrite a comprehensive article about: {topic}"}
@@ -757,14 +772,14 @@ def process_writing_task(message_data):
     
     article_draft = response.choices[0].message.content
     
-    # 状態を更新する
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='writing',
         result={'draft': article_draft}
     )
     
-    # 編集者に送る
+    # Send to editor
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -802,9 +817,9 @@ if __name__ == '__main__':
     main()
 ```
 
-### 7. エディターエージェント
+### 7. 編集エージェント
 
-**ファイル: `src/agents/editor/app.py`**
+**ファイル： `src/agents/editor/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient
@@ -820,7 +835,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -832,9 +847,9 @@ def process_editing_task(message_data):
     
     print(f"📝 Editing article: {topic}")
     
-    # 編集するために Microsoft Foundry Models を呼び出す
+    # Call Microsoft Foundry Models to edit
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are an expert editor. Improve grammar, clarity, and structure."},
             {"role": "user", "content": f"Edit and improve this article:\n\n{draft}"}
@@ -844,7 +859,7 @@ def process_editing_task(message_data):
     
     final_article = response.choices[0].message.content
     
-    # タスクを完了としてマークする
+    # Mark task as complete
     state_manager.complete_task(
         task_id=task_id,
         final_result={
@@ -880,47 +895,48 @@ if __name__ == '__main__':
 
 ### 8. デプロイとテスト
 
+これらのコマンドを実行できるのは、 **不足しているプロジェクトファイルを実装した後に限られます。**. Foundryエージェントの対話型初期化は別のワークフローです。このService Bus設計は生成されません。
+
 ```bash
-# オプションA: テンプレートベースのデプロイ
-azd init
+# In your completed custom project
 azd up
 
-# オプションB: エージェントマニフェストによるデプロイ (拡張が必要)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Alternative in a SEPARATE empty folder (GA bundle workflow requires azd >= 1.37.0)
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> すべての `azd ai` フラグとオプションについては [AZD AI CLI Commands](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) を参照してください。
+> 「 [AZD AI CLIコマンド](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 」ですべての `azd ai` フラグとオプションを確認してください。
 
 ```bash
-# オーケストレーターのURLを取得する
+# Get orchestrator URL
 ORCHESTRATOR_URL=$(azd env get-values | grep ORCHESTRATOR_URL | cut -d '=' -f2 | tr -d '"')
 
-# コンテンツを作成する
+# Create content
 curl -X POST $ORCHESTRATOR_URL/create-content \
   -H "Content-Type: application/json" \
   -d '{"topic": "The Future of AI in Healthcare"}'
 ```
 
-**✅ 期待される出力:**
+**✅ 想定される出力:**
 ```json
 {
   "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "status": "started",
   "workflow": "sequential",
-  "steps": ["research", "write", "edit", "publish"],
+  "steps": ["research", "write", "edit"],
   "message": "Content creation pipeline initiated"
 }
 ```
 
-**タスク進捗を確認:**
+**タスクの進行状況を確認:**
 ```bash
 TASK_ID="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ 期待される出力（完了）:**
+**✅ 想定される出力 (完了):**
 ```json
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -948,15 +964,15 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## レッスン 2: 並列調整パターン
+## レッスン2：並列協調パターン
 
-### 実装: マルチソース調査アグリゲーター
+### 実装：複数ソースのリサーチ集約
 
-複数のソースから同時に情報を収集する並列システムを構築します。
+複数の情報源から同時に情報を収集する並列システムを構築します。
 
 ### 並列オーケストレーター
 
-**ファイル: `src/orchestrator/parallel_workflow.py`**
+**ファイル： `src/orchestrator/parallel_workflow.py`**
 
 ```python
 from flask import Flask, request, jsonify
@@ -991,7 +1007,7 @@ def research_parallel():
         }
     )
     
-    # ファンアウト: すべてのエージェントに同時に送信
+    # Fan-out: publish sequentially; workers may process concurrently.
     agents = [
         ('web-research-queue', 'web'),
         ('academic-research-queue', 'academic'),
@@ -1028,7 +1044,7 @@ if __name__ == '__main__':
 
 ### 集約ロジック
 
-**ファイル: `src/agents/aggregator/app.py`**
+**ファイル： `src/agents/aggregator/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient
@@ -1042,9 +1058,10 @@ servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
 )
 
-# タスクごとの結果を追跡する
-task_results = defaultdict(list)
-expected_agents = 4  # ウェブ、学術、ニュース、ソーシャル
+# Single-process demo only: not durable or shared across replicas.
+# Production: use durable unique (task_id, agent_type) result records.
+task_results = defaultdict(dict)
+expected_agents = 4  # web, academic, news, social
 
 def process_result(message_data):
     """Aggregate results from parallel agents"""
@@ -1052,29 +1069,29 @@ def process_result(message_data):
     agent_type = message_data['agent_type']
     result = message_data['result']
     
-    # 結果を保存する
-    task_results[task_id].append({
+    # Store result
+    task_results[task_id][agent_type] = {
         'agent': agent_type,
         'data': result
-    })
+    }
     
     print(f"📊 Received result from {agent_type} agent ({len(task_results[task_id])}/{expected_agents})")
     
-    # すべてのエージェントが完了したか確認する（ファンイン）
+    # Check if all agents completed (fan-in)
     if len(task_results[task_id]) == expected_agents:
         print(f"✅ All agents completed for task {task_id}. Aggregating...")
         
-        # 結果を結合する
+        # Combine results
         aggregated = {
             'query': message_data['query'],
-            'sources': task_results[task_id],
-            'summary': generate_summary(task_results[task_id])
+            'sources': list(task_results[task_id].values()),
+            'summary': generate_summary(list(task_results[task_id].values()))
         }
         
-        # 完了としてマークする
+        # Mark complete
         state_manager.complete_task(task_id, aggregated)
         
-        # クリーンアップする
+        # Clean up
         del task_results[task_id]
         
         print(f"✅ Aggregation complete for task {task_id}")
@@ -1106,129 +1123,94 @@ if __name__ == '__main__':
     main()
 ```
 
-**並列パターンの利点:**
-- ⚡ **4x 高速**（エージェントが同時に実行）
-- 🔄 <strong>フォールトトレラント</strong>（部分的な結果を許容）
-- 📈 <strong>スケーラブル</strong>（エージェントを簡単に追加）
+**並列パターンのメリット:**
+- ⚡ <strong>レイテンシを短縮できる可能性</strong> (最も遅いワーカーの処理時間に、協調のオーバーヘッドを加えた時間が上限)
+- 🔄 <strong>部分的な結果に対応可能</strong> 明示的な期限と障害時の方針が必要 (基本的な集約処理には実装されていません)
+- 📈 <strong>スケーラブル</strong> (エージェントを簡単に追加可能)
 
 ---
 
 ## 実践演習
 
-### 演習 1: タイムアウト処理を追加 ⭐⭐（中級）
+### 演習1：タイムアウト処理の追加 ⭐⭐ (中級)
 
-<strong>目的</strong>: 集約器が遅いエージェントを永遠に待たないようにタイムアウトロジックを実装する。
+<strong>目標</strong>: 集約処理が遅いエージェントを無期限に待たないよう、タイムアウトロジックを実装します。
+
+**開始点:** キューワーカーに組み込む前に、このローカルの期限シミュレーションを実行してください。別のメッセージが到着したときにしか確認されないタイムアウトは、不足しているワーカーから何も送られてこなければ発生しません。
 
 <strong>手順</strong>:
 
-1. **集約器にタイムアウト追跡を追加:**
+1. **集約処理にタイムアウト追跡を追加:**
 
 ```python
-from datetime import datetime, timedelta
+import asyncio
 
-task_timeouts = {}  # task_id を expiration_time に対応付ける
+async def simulated_agent(name, delay):
+    await asyncio.sleep(delay)
+    return {'agent': name, 'result': 'done'}
 
-def process_result(message_data):
-    task_id = message_data['task_id']
-    
-    # 最初の結果にタイムアウトを設定する
-    if task_id not in task_timeouts:
-        task_timeouts[task_id] = datetime.utcnow() + timedelta(seconds=30)
-    
-    task_results[task_id].append({
-        'agent': message_data['agent_type'],
-        'data': message_data['result']
-    })
-    
-    # 完了しているか、またはタイムアウトしたかを確認する
-    if len(task_results[task_id]) == expected_agents or \
-       datetime.utcnow() > task_timeouts[task_id]:
-        
-        print(f"📊 Aggregating with {len(task_results[task_id])}/{expected_agents} results")
-        
-        aggregated = {
-            'query': message_data['query'],
-            'sources': task_results[task_id],
-            'completed_agents': len(task_results[task_id]),
-            'timed_out': len(task_results[task_id]) < expected_agents
-        }
-        
-        state_manager.complete_task(task_id, aggregated)
-        
-        # クリーンアップ
-        del task_results[task_id]
-        del task_timeouts[task_id]
+async def main():
+    tasks = [asyncio.create_task(simulated_agent(name, delay))
+             for name, delay in [('web', 0.1), ('academic', 0.2),
+                                 ('news', 0.3), ('social', 3)]]
+    done, pending = await asyncio.wait(tasks, timeout=1)
+    results = [task.result() for task in done]
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print({'completed_agents': len(results), 'timed_out': bool(pending)})
+    assert len(results) == 3 and pending
+
+asyncio.run(main())
 ```
 
-2. **人工的な遅延でテスト:**
+2. **想定される出力:**
 
-```python
-# あるエージェントに遅延を追加して、処理が遅いことをシミュレートする
-import time
-time.sleep(35)  # 30秒のタイムアウトを超える
+```text
+{'completed_agents': 3, 'timed_out': True}
 ```
 
-3. **デプロイして検証:**
+3. **キューシステムへの統合 (設計タスク):** タスク作成時にディスパッチ期限と対象エージェントを永続化し、結果の受信とは独立した定期的な期限チェックを実行して、部分的な結果をアトミックに確定します。確定済みタスクに対する遅延メッセージや/重複メッセージは無視してください。ローカルのタイムアウトではリモートワーカーはキャンセルされません。
+
+実装済みの自分のプロジェクトのみ対象：
 
 ```bash
 azd deploy aggregator
 
-# タスクを送信
+# Submit task
 curl -X POST $ORCHESTRATOR_URL/research-parallel \
   -H "Content-Type: application/json" \
   -d '{"query": "AI safety research"}'
 
-# 30秒後に結果を確認する
+# Check results after 30 seconds
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
 **✅ 成功基準:**
-- ✅ エージェントが未完でも30秒後にタスクが完了する
-- ✅ レスポンスに部分的な結果を示す（"timed_out": true）
-- ✅ 利用可能な結果が返される（4つ中3つのエージェント）
+- ✅ エージェントが未完了でも、ローカルテストが1秒の期限後に終了する
+- ✅ 応答に部分的な結果が示される (`"timed_out": true`)
+- ✅ 利用可能な結果が返される (4つのエージェントのうち3つ)
 
-<strong>所要時間</strong>: 20-25 分
+<strong>所要時間</strong>: 20～25分
 
 ---
 
-### 演習 2: リトライロジックの実装 ⭐⭐⭐（上級）
+### 演習2：再試行ロジックの実装 ⭐⭐⭐ (上級)
 
-<strong>目的</strong>: 失敗したエージェントタスクを自動的にリトライしてから諦める。
+<strong>目標</strong>: 失敗したエージェントタスクを、処理を断念する前に自動で再試行します。
 
 <strong>手順</strong>:
 
-1. **オーケストレーターにリトライ追跡を追加:**
+1. **独自の再試行カウンターを使って再エンキューするのではなく、Service Busの配信回数を使用する:**
 
 ```python
-from dataclasses import dataclass
-from typing import Dict
-
-@dataclass
-class RetryConfig:
-    max_retries: int = 3
-    backoff_seconds: int = 5
-
-retry_counts: Dict[str, int] = {}  # message_id は retry_count に対応する
-
-def send_with_retry(queue_name: str, message_data: dict, retry_config: RetryConfig):
-    """Send message with retry metadata"""
-    message_id = message_data.get('message_id', str(uuid.uuid4()))
-    message_data['message_id'] = message_id
-    message_data['retry_count'] = retry_counts.get(message_id, 0)
-    message_data['max_retries'] = retry_config.max_retries
-    
-    sender = servicebus_client.get_queue_sender(queue_name)
-    message = ServiceBusMessage(
-        body=json.dumps(message_data),
-        content_type='application/json',
-        message_id=message_id
-    )
-    
-    with sender:
-        sender.send_messages(message)
+import json
+import time
+# Integration fragment: use a live peek-lock ServiceBusReceiver.
+# Set queue maxDeliveryCount to 4 for one attempt + up to three retries.
 ```
 
-2. **エージェントにリトライハンドラを追加:**
+2. **エージェントに再試行ハンドラーを追加:**
 
 ```python
 def process_with_retry(message, receiver, process_func):
@@ -1236,31 +1218,21 @@ def process_with_retry(message, receiver, process_func):
     try:
         message_data = json.loads(str(message))
         
-        # メッセージを処理する
+        # Process the message
         process_func(message_data)
         
-        # 成功 - 完了
+        # Success - complete
         receiver.complete_message(message)
         
     except Exception as e:
-        message_id = message.message_id
-        retry_count = message_data.get('retry_count', 0)
-        max_retries = message_data.get('max_retries', 3)
-        
-        if retry_count < max_retries:
-            # 再試行: 放棄してカウントを増やし、再キューに入れる
-            print(f"⚠️ Retry {retry_count + 1}/{max_retries} for message {message_id}")
-            
-            message_data['retry_count'] = retry_count + 1
-            
-            # 遅延付きで同じキューに戻す
-            time.sleep(5 * (retry_count + 1))  # 指数的バックオフ
-            send_with_retry(queue_name, message_data, RetryConfig())
-            
-            receiver.complete_message(message)  # 元のメッセージを削除する
+        if message.delivery_count < 4:
+            # Bounded exponential delay: 5s, 10s, 20s.
+            # Renew the lock if processing + waiting can exceed its duration.
+            time.sleep(5 * 2 ** (message.delivery_count - 1))
+            receiver.abandon_message(message)
         else:
-            # 最大再試行回数を超過 - デッドレターキューに移動
-            print(f"❌ Max retries exceeded for message {message_id}")
+            # Max retries exceeded - move to dead letter queue
+            print(f"❌ Max attempts exceeded for message {message.message_id}")
             receiver.dead_letter_message(
                 message,
                 reason="MaxRetriesExceeded",
@@ -1268,13 +1240,13 @@ def process_with_retry(message, receiver, process_func):
             )
 ```
 
-3. **デッドレターキューを監視:**
+3. **配信不能キューを監視:**
 
 ```python
 def monitor_dead_letters():
     """Check dead letter queue for failed messages"""
     receiver = servicebus_client.get_queue_receiver(
-        'research-queue',
+        'research-tasks',
         sub_queue='deadletter'
     )
     
@@ -1287,18 +1259,18 @@ def monitor_dead_letters():
 ```
 
 **✅ 成功基準:**
-- ✅ 失敗タスクが自動的にリトライされる（最大3回）
-- ✅ リトライ間に指数バックオフ（5s、10s、15s）
-- ✅ 最大リトライ後、メッセージはデッドレターキューへ移る
-- ✅ デッドレターキューを監視してリプレイできる
+- ✅ 失敗したタスクが自動で再試行される (最大3回)
+- ✅ 再試行の間隔が指数バックオフになる (5秒、10秒、20秒)。必要に応じてメッセージロックを更新すること
+- ✅ 最大再試行回数に達すると、メッセージが配信不能キューに送られる
+- ✅ 配信不能メッセージを調査できる。再生には、別途、冪等性を備えた復旧ワークフローが必要
 
-<strong>所要時間</strong>: 30-40 分
+<strong>所要時間</strong>: 30～40分
 
 ---
 
-### 演習 3: サーキットブレーカーを実装 ⭐⭐⭐（上級）
+### 演習3：サーキットブレーカーの実装 ⭐⭐⭐ (上級)
 
-<strong>目的</strong>: 故障が連鎖しないよう、故障中のエージェントへのリクエストを停止する。
+<strong>目標</strong>: 障害が発生しているエージェントへのリクエストを停止し、障害の連鎖を防ぎます。
 
 <strong>手順</strong>:
 
@@ -1306,12 +1278,12 @@ def monitor_dead_letters():
 
 ```python
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 class CircuitState(Enum):
-    CLOSED = "closed"      # 通常動作
-    OPEN = "open"          # 失敗中、リクエストを拒否する
-    HALF_OPEN = "half_open"  # 回復しているかをテスト中
+    CLOSED = "closed"      # Normal operation
+    OPEN = "open"          # Failing, reject requests
+    HALF_OPEN = "half_open"  # Testing if recovered
 
 class CircuitBreaker:
     def __init__(self, failure_threshold=5, timeout_seconds=60):
@@ -1324,8 +1296,8 @@ class CircuitBreaker:
     def call(self, func):
         """Execute function with circuit breaker protection"""
         if self.state == CircuitState.OPEN:
-            # タイムアウトが経過したか確認する
-            if datetime.utcnow() - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
+            # Check if timeout expired
+            if datetime.now(timezone.utc) - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
                 self.state = CircuitState.HALF_OPEN
                 print("🔄 Circuit breaker: HALF_OPEN (testing)")
             else:
@@ -1334,7 +1306,8 @@ class CircuitBreaker:
         try:
             result = func()
             
-            # 成功
+            # Success
+            self.failure_count = 0 # Count consecutive failures only
             if self.state == CircuitState.HALF_OPEN:
                 self.state = CircuitState.CLOSED
                 self.failure_count = 0
@@ -1344,19 +1317,19 @@ class CircuitBreaker:
             
         except Exception as e:
             self.failure_count += 1
-            self.last_failure_time = datetime.utcnow()
+            self.last_failure_time = datetime.now(timezone.utc)
             
             if self.failure_count >= self.failure_threshold:
                 self.state = CircuitState.OPEN
                 print(f"🔴 Circuit breaker: OPEN (too many failures)")
             
-            raise e
+            raise
 ```
 
 2. **エージェント呼び出しに適用:**
 
 ```python
-# オーケストレーター内で
+# In orchestrator
 agent_circuits = {
     'web': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
     'academic': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
@@ -1372,89 +1345,89 @@ def send_to_agent(agent_type, message_data):
         circuit.call(lambda: send_message(agent_type, message_data))
     except Exception as e:
         print(f"⚠️ Skipping {agent_type} agent: {e}")
-        # 他のエージェントで続行する
+        # Continue with other agents
 ```
 
-3. **サーキットブレーカーをテスト:**
+このサーキットブレーカーが保護するのは<strong>送信操作</strong>であり、リモートワーカーによる完了ではありません。メッセージのキューへの登録に成功しても、エージェントが稼働中かどうかは分かりません。`send_message` はアプリケーションの送信関数です。実行サーキットブレーカーでは、観測されたタスクの失敗やタイムアウトを永続的なコーディネーターに渡してください。このインメモリクラスは単一スレッドのデモであり、分散型サーキットブレーカーではありません。
 
-```bash
-# 繰り返しの失敗をシミュレートする（1つのエージェントを停止する）
-az containerapp stop --name web-research-agent --resource-group rg-agents
+3. **サーキットブレーカーをローカルでテストする:**
 
-# 複数のリクエストを送信する
-for i in {1..10}; do
-  curl -X POST $ORCHESTRATOR_URL/research-parallel \
-    -H "Content-Type: application/json" \
-    -d '{"query": "test query '$i'"}'
-  sleep 2
-done
-
-# ログを確認する - 5回の失敗後にサーキットブレーカーがオープンになるのが確認できるはず
-# コンテナアプリのログには Azure CLI を使用する:
-az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 50
+```python
+# Run after the class definition; no Azure changes required.
+circuit = CircuitBreaker(failure_threshold=5, timeout_seconds=0)
+def fail():
+    raise RuntimeError("simulated failure")
+for _ in range(5):
+    try:
+        circuit.call(fail)
+    except RuntimeError:
+        pass
+assert circuit.state == CircuitState.OPEN
+assert circuit.call(lambda: "recovered") == "recovered"
+assert circuit.state == CircuitState.CLOSED
+print("Circuit breaker recovery verified")
 ```
 
 **✅ 成功基準:**
-- ✅ 5回の失敗後、サーキットがオープン（リクエストを拒否）
-- ✅ 60秒後、サーキットはハーフオープン（回復をテスト）
-- ✅ 他のエージェントは通常通り動作し続ける
-- ✅ エージェントが回復すると自動的にサーキットがクローズする
+- ✅ 5回失敗すると、サーキットが開く（リクエストを拒否する）
+- ✅ 60秒後、サーキットが半開状態になる（復旧をテストする）
+- ✅ 他のエージェントは通常どおり処理を続ける
+- ✅ エージェントの復旧時にサーキットが自動的に閉じる
 
-<strong>所要時間</strong>: 40-50 分
+<strong>所要時間</strong>: 40～50分
 
 ---
 
 ## 監視とデバッグ
 
-### Application Insights を使った分散トレーシング
+### Application Insights による分散トレース
 
 **ファイル: `src/shared/tracing.py`**
 
 ```python
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import config_integration
-from opencensus.trace.tracer import Tracer
-from opencensus.trace.samplers import AlwaysOnSampler
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
-# トレーシングを構成する
-config_integration.trace_integrations(['requests', 'logging'])
-
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
-# トレーサーを作成する
-tracer = Tracer(
-    exporter=AzureExporter(connection_string=connection_string),
-    sampler=AlwaysOnSampler()
-)
+# Configure once per process. Message send/receive trace-context propagation
+# and agent attributes on exceptions need explicit instrumentation.
+if connection_string:
+    configure_azure_monitor(connection_string=connection_string, logger_name=__name__)
+tracer = trace.get_tracer(__name__)
 
-# ロギングを構成する
+# Configure logging
 logger = logging.getLogger(__name__)
-logger.addHandler(AzureLogHandler(connection_string=connection_string))
 logger.setLevel(logging.INFO)
 
-def trace_agent_call(agent_name, task_id, operation):
+def trace_agent_call(agent_name, task_id, operation_name, operation):
     """Trace agent operations"""
-    with tracer.span(name=f'{agent_name}.{operation}') as span:
-        span.add_attribute('agent', agent_name)
-        span.add_attribute('task_id', task_id)
-        span.add_attribute('operation', operation)
+    with tracer.start_as_current_span(f'agent.{agent_name}.{operation_name}', kind=SpanKind.CLIENT) as span:
+        span.set_attribute('agent', agent_name)
+        span.set_attribute('task_id', task_id)
+        span.set_attribute('operation', operation_name)
         
         try:
             result = operation()
-            span.add_attribute('status', 'success')
+            span.set_attribute('status', 'success')
+            logger.info('Agent operation completed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             return result
         except Exception as e:
-            span.add_attribute('status', 'error')
-            span.add_attribute('error', str(e))
+            span.set_attribute('status', 'error')
+            logger.exception('Agent operation failed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             raise
 ```
 
 ### Application Insights クエリ
 
-**マルチエージェントワークフローを追跡:**
+**マルチエージェントのワークフローを追跡する:**
 
 ```kusto
 // Trace complete workflow for a task
@@ -1464,7 +1437,7 @@ traces
 | order by timestamp asc
 ```
 
-**エージェントのパフォーマンス比較:**
+**エージェントのパフォーマンスを比較する:**
 
 ```kusto
 // Compare agent execution times
@@ -1478,7 +1451,7 @@ dependencies
 | order by avg_duration desc
 ```
 
-**障害分析:**
+**障害を分析する:**
 
 ```kusto
 // Find which agents fail most
@@ -1495,22 +1468,24 @@ exceptions
 
 ## コスト分析
 
-### マルチエージェントシステムのコスト（推定・月額）
+### マルチエージェントシステムのコスト（月次見積もり）
 
-| Component | Configuration | Cost |
+参考用の計画数値であり、見積もりではありません。以下の合計は **$240-565/月** です。現在のリージョン別料金、レプリカの稼働時間とアイドル時間、入力/出力トークンの構成、ストレージ、テレメトリを確認してください。サーバーレスにはプロビジョニング済みスループットの最低料金はありませんが、リクエストとストレージには引き続き料金が発生します。
+
+| コンポーネント | 構成 | コスト |
 |-----------|--------------|------|
-| **Orchestrator** | 1 Container App (1 vCPU, 2GB) | $30-50 |
-| **4 Agents** | 4 Container Apps (0.5 vCPU, 1GB each) | $60-120 |
-| **Service Bus** | Standard tier, 10M messages | $10-20 |
-| **Cosmos DB** | Serverless, 5GB storage, 1M RUs | $25-50 |
-| **Blob Storage** | 10GB storage, 100K operations | $5-10 |
-| **Application Insights** | 5GB ingestion | $10-15 |
-| **Microsoft Foundry Models** | gpt-4.1, 10M tokens | $100-300 |
-| **Total** | | **$240-565/month** |
+| <strong>オーケストレーター</strong> | 1 Container App (1 vCPU、2GB) | $30-50 |
+| **4つのエージェント** | 4 Container Apps (各0.5 vCPU、1GB) | $60-120 |
+| **Service Bus** | Standard レベル、1,000万メッセージ | $10-20 |
+| **Cosmos DB** | サーバーレス、5GB ストレージ、100万 RU | $25-50 |
+| **Blob Storage** | 10GB ストレージ、10万オペレーション | $5-10 |
+| **Application Insights** | 5GB の取り込み | $10-15 |
+| **Microsoft Foundry モデル** | gpt-4.1、1,000万トークン | $100-300 |
+| <strong>合計</strong> | | **$240-565/月** |
 
-### コスト最適化戦略
+### コスト最適化の戦略
 
-1. **可能な限りサーバーレスを使用する:**
+1. **可能な場合はサーバーレスを使用する:**
    ```bicep
    // Cosmos DB serverless (no minimum cost)
    properties: {
@@ -1519,23 +1494,23 @@ exceptions
    }
    ```
 
-2. **アイドル時にエージェントをゼロスケールにする:**
+2. **アイドル時はエージェントをゼロにスケールする:**
    ```bicep
    scale: {
-     minReplicas: 0  // Scale to zero when no messages
+     minReplicas: 0  // Requires a Service Bus/KEDA scale rule to wake workers
      maxReplicas: 10
    }
    ```
 
-3. **Service Bus のバッチ処理を活用する:**
+3. **Service Bus ではバッチ処理を使用する:**
    ```python
-   # メッセージをバッチで送信する（安くなる）
+   # Send messages in batches (cheaper)
    sender.send_messages([message1, message2, message3])
    ```
 
 4. **頻繁に使用する結果をキャッシュする:**
    ```python
-   # Azure Cache for Redis を使用する
+   # Use Azure Cache for Redis
    if cache.exists(query_hash):
        return cache.get(query_hash)
    ```
@@ -1544,16 +1519,13 @@ exceptions
 
 ## ベストプラクティス
 
-### ✅ 実施すべきこと:
+### ✅ 推奨事項:
 
-1. <strong>冪等性のある操作を使用する</strong>
+1. <strong>冪等な操作を使用する</strong>
    ```python
-   # エージェントは同じメッセージを複数回安全に処理できます
+   # Pseudocode: implement a durable, atomic per-step deduplication claim.
    def process_task(task_id):
-       if state_manager.task_exists(task_id):
-           print(f"Task {task_id} already processed, skipping")
-           return
-       # タスクを処理中...
+       raise NotImplementedError("Claim (task_id, step) atomically, execute, persist outcome")
    ```
 
 2. <strong>包括的なログ記録を実装する</strong>
@@ -1563,75 +1535,76 @@ exceptions
 
 3. **相関 ID を使用する**
    ```python
-   # task_id をワークフロー全体に渡す
+   # Pass task_id through entire workflow
    message_data = {
-       'task_id': task_id,  # 相関ID
+       'task_id': task_id,  # Correlation ID
        'timestamp': datetime.utcnow().isoformat()
    }
    ```
 
-4. **メッセージの TTL（time-to-live）を設定する**
+4. **メッセージ TTL（有効期間）を設定する**
    ```bicep
    properties: {
      defaultMessageTimeToLive: 'PT1H'  // 1 hour max
    }
    ```
 
-5. <strong>デッドレターキューを監視する</strong>
+5. <strong>配信不能メッセージキューを監視する</strong>
    ```python
-   # 失敗したメッセージの定期的な監視
+   # Regular monitoring of failed messages
    monitor_dead_letters()
    ```
 
-### ❌ 実施してはいけないこと:
+### ❌ 禁止事項:
 
 1. <strong>循環依存を作成しない</strong>
    ```python
-   # ❌ 悪い: エージェントA → エージェントB → エージェントA（無限ループ）
-   # ✅ 良い: 明確な有向非巡回グラフ（DAG）を定義する
+   # ❌ BAD: Agent A → Agent B → Agent A (infinite loop)
+   # ✅ GOOD: Define clear directed acyclic graph (DAG)
    ```
 
-2. <strong>エージェントスレッドをブロックしない</strong>
+2. <strong>エージェントのスレッドをブロックしない</strong>
    ```python
-   # ❌ 悪い: 同期的な待機
+   # ❌ BAD: Synchronous wait
    while not task_complete:
        time.sleep(1)
    
-   # ✅ 良い: メッセージキューのコールバックを使用する
+   # ✅ GOOD: Use message queue callbacks
    ```
 
 3. <strong>部分的な失敗を無視しない</strong>
    ```python
-   # ❌ 悪い: 1つのエージェントが失敗したらワークフロー全体を失敗させる
-   # ✅ 良い: エラーを示す指標を付けて部分的な結果を返す
+   # ❌ BAD: Fail entire workflow if one agent fails
+   # ✅ GOOD: Return partial results with error indicators
    ```
 
 4. <strong>無限リトライを使用しない</strong>
    ```python
-   # ❌ 悪い: 無限に再試行する
-   # ✅ 良い: max_retries = 3、その後デッドレターに送る
+   # ❌ BAD: retry forever
+   # ✅ GOOD: max_retries = 3, then dead letter
    ```
 
 ---
 
 ## トラブルシューティングガイド
 
-### Problem: メッセージがキューに滞留している
+### 問題: キュー内でメッセージが滞留する
 
 **症状:**
-- メッセージがキューに溜まる
-- エージェントが処理していない
-- タスクのステータスが "pending" のまま
+- キューにメッセージが蓄積する
+- エージェントが処理しない
+- タスクの状態が「pending」のままになる
 
 **診断:**
 ```bash
-# キューの深さを確認する
+# Check queue depth
 az servicebus queue show \
+  --resource-group "$RG_NAME" \
   --namespace-name mybus \
   --name research-tasks \
   --query "countDetails"
 
-# Azure CLI を使用してエージェントのログを確認する
+# Check agent logs using Azure CLI
 az containerapp logs show --name research-agent --resource-group $RG_NAME --tail 50
 ```
 
@@ -1640,14 +1613,16 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 1. **エージェントのレプリカ数を増やす:**
    ```bash
    az containerapp update \
+     --resource-group "$RG_NAME" \
      --name research-agent \
      --min-replicas 3 \
      --max-replicas 10
    ```
 
-2. **デッドレターキューを確認する:**
+2. **配信不能メッセージキューを確認する:**
    ```bash
    az servicebus queue show \
+     --resource-group "$RG_NAME" \
      --namespace-name mybus \
      --name research-tasks \
      --query "countDetails.deadLetterMessageCount"
@@ -1655,36 +1630,36 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 
 ---
 
-### Problem: タスクがタイムアウトする/完了しない
+### 問題: タスクがタイムアウトする/完了しない
 
 **症状:**
-- タスクのステータスが "in_progress" のまま
+- タスクの状態が「in_progress」のままになる
 - 一部のエージェントは完了するが、他は完了しない
 - エラーメッセージがない
 
 **診断:**
 ```bash
-# タスクの状態を確認する
+# Check task state
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 
-# Application Insights を確認する
-# クエリを実行: traces | where customDimensions.task_id == "..."
+# Check Application Insights
+# Run query: traces | where customDimensions.task_id == "..."
 ```
 
 **解決策:**
 
-1. **アグリゲーターでタイムアウトを実装する (演習 1)**
+1. **アグリゲーターにタイムアウトを実装する（演習 1）**
 
 2. **Azure Monitor を使用してエージェントの障害を確認する:**
    ```bash
-   # azd monitor を使ってログを表示する
+   # View logs via azd monitor
    azd monitor --logs
    
-   # または Azure CLI を使って特定のコンテナー アプリのログを確認する
+   # Or use Azure CLI to check specific container app logs
    az containerapp logs show --name <agent-name> --resource-group $RG_NAME --follow | grep "ERROR\|FAIL"
    ```
 
-3. **すべてのエージェントが稼働していることを確認する:**
+3. **すべてのエージェントが実行中であることを確認する:**
    ```bash
    az containerapp list \
      --resource-group rg-agents \
@@ -1693,50 +1668,50 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## 詳細
+## 詳細情報
 
 ### 公式ドキュメント
 - [Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview)
 - [Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/introduction)
 - [Container Apps DAPR](https://learn.microsoft.com/azure/container-apps/dapr-overview)
-- [マルチエージェント設計パターン](https://learn.microsoft.com/azure/architecture/guide/ai/multi-agent-systems)
+- [AI エージェントのオーケストレーションパターン](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 
 ### このコースの次のステップ
-- ← 前へ: [容量計画](capacity-planning.md)
-- → 次へ: [SKU 選択](sku-selection.md)
-- 🏠 [コースホーム](../../README.md)
+- ← 前へ: [キャパシティ プランニング](capacity-planning.md)
+- → 次へ: [SKU の選択](sku-selection.md)
+- 🏠 [コースのホーム](../../README.md)
 
 ### 関連する例
-- [マイクロサービスの例](../../../../examples/microservices) - サービス間通信パターン
-- [Microsoft Foundry Models の例](../../../../examples/azure-openai-chat) - AI 統合
+- [マイクロサービスの例](../../../../examples/microservices) - サービス通信パターン
+- [Microsoft Foundry モデルの例](../../../../examples/azure-openai-chat) - AI 統合
 
 ---
 
 ## まとめ
 
 **学んだこと:**
-- ✅ 5つのコーディネーションパターン（順次、並列、階層型、イベント駆動、コンセンサス）
-- ✅ Azure上のマルチエージェントアーキテクチャ（Service Bus、Cosmos DB、Container Apps）
+- ✅ 5つの調整パターン（逐次、並列、階層型、イベント駆動型、コンセンサス）
+- ✅ Azure 上のマルチエージェントアーキテクチャ（Service Bus、Cosmos DB、Container Apps）
 - ✅ 分散エージェント間の状態管理
-- ✅ タイムアウト処理、リトライ、およびサーキットブレーカー
+- ✅ タイムアウト処理、リトライ、サーキットブレーカー
 - ✅ 分散システムの監視とデバッグ
-- ✅ コスト最適化戦略
+- ✅ コスト最適化の戦略
 
 **重要なポイント:**
-1. <strong>適切なパターンを選ぶ</strong> - 順序が重要なワークフローには順次、速度が求められる場合は並列、柔軟性が必要な場合はイベント駆動
+1. <strong>適切なパターンを選ぶ</strong> - 順序が重要なワークフローには逐次、速度重視には並列、柔軟性重視にはイベント駆動型
 2. <strong>状態を慎重に管理する</strong> - 共有状態には Cosmos DB などを使用する
-3. <strong>障害を適切に処理する</strong> - タイムアウト、リトライ、サーキットブレーカー、デッドレターキュー
-4. <strong>すべてを監視する</strong> - 分散トレーシングはデバッグに不可欠
-5. <strong>コストを最適化する</strong> - ゼロへのスケール、サーバーレスの活用、キャッシュの実装
+3. <strong>障害に適切に対処する</strong> - タイムアウト、リトライ、サーキットブレーカー、配信不能メッセージキュー
+4. <strong>すべてを監視する</strong> - 分散トレースはデバッグに不可欠
+5. <strong>コストを最適化する</strong> - ゼロにスケールし、サーバーレスを使用し、キャッシュを実装する
 
 **次のステップ:**
 1. 実践演習を完了する
-2. 自分のユースケース向けにマルチエージェントシステムを構築する
-3. パフォーマンスとコストを最適化するために [SKU 選択](sku-selection.md) を学ぶ
+2. ユースケースに合わせてマルチエージェントシステムを構築する
+3. パフォーマンスとコストを最適化するために [SKU の選択](sku-selection.md) を学ぶ
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-本書類はAI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性を期しておりますが、自動翻訳には誤りや不正確さが含まれる可能性があることにご注意ください。原文（原言語の文書）を権威ある出典として参照してください。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因するいかなる誤解や誤訳についても、当社は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

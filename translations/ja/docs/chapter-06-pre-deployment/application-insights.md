@@ -1,30 +1,30 @@
-# Application Insights と AZD の統合
+# AZD と Application Insights の統合
 
-⏱️ <strong>所要時間の目安</strong>: 40-50 分 | 💰 <strong>コスト影響</strong>: 約 $5-15/月 | ⭐ <strong>難易度</strong>: 中級
+⏱️ <strong>推定時間</strong>: 40-50 分 | 💰 <strong>コストへの影響</strong>: 約 $5-15/月 | ⭐ <strong>複雑さ</strong>: 中級
 
-**📚 学習の流れ:**
+**📚 学習パス:**
 - ← 前へ: [事前チェック](preflight-checks.md) - デプロイ前の検証
-- 🎯 <strong>現在地</strong>: Application Insights 統合（監視、テレメトリ、デバッグ）
-- → 次へ: [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - Azure へのデプロイ
-- 🏠 [コースホーム](../../README.md)
+- 🎯 <strong>現在の位置</strong>: Application Insights の統合 (監視、テレメトリ、デバッグ)
+- → 次へ: [デプロイ ガイド](../chapter-04-infrastructure/deployment-guide.md) - Azure にデプロイ
+- 🏠 [コース ホーム](../../README.md)
 
 ---
 
-## このレッスンで学ぶこと
+## 学習内容
 
-このレッスンを修了すると、以下ができるようになります:
-- AZD プロジェクトに **Application Insights** を自動的に統合する
-- マイクロサービス向けの <strong>分散トレーシング</strong> を設定する
-- <strong>カスタムテレメトリ</strong>（メトリック、イベント、依存関係）を実装する
-- リアルタイム監視のための <strong>ライブメトリクス</strong> を設定する
+このレッスンを完了すると、次のことができるようになります。
+- AZD インフラストラクチャで **Application Insights** を宣言し、SDK のインストルメンテーションを構成する
+- マイクロサービスの <strong>分散トレース</strong> を構成する
+- **カスタム テレメトリ** (メトリック、イベント、依存関係) を実装する
+- リアルタイム監視用の **ライブ メトリック** を設定する
 - AZD デプロイから <strong>アラートとダッシュボード</strong> を作成する
-- **テレメトリ クエリ** で本番の問題をデバッグする
-- <strong>コストとサンプリング</strong> 戦略を最適化する
-- **AI/LLM アプリケーション**（トークン、レイテンシ、コスト）を監視する
+- **テレメトリ クエリ** を使って本番環境の問題をデバッグする
+- <strong>コストとサンプリング</strong> の戦略を最適化する
+- **AI/LLM アプリケーション** (トークン、レイテンシ、コスト) を監視する
 
-## なぜ AZD と Application Insights が重要か
+## AZD で Application Insights を使う重要性
 
-### 課題: 本番での可観測性
+### 課題: 本番環境の可観測性
 
 **Application Insights がない場合:**
 ```
@@ -36,7 +36,7 @@
 ❌ Unknown failure rates and bottlenecks
 ```
 
-**Application Insights + AZD を使う場合:**
+**Application Insights + AZD がある場合:**
 ```
 ✅ Automatic telemetry collection
 ✅ Centralized logs from all services
@@ -44,37 +44,37 @@
 ✅ End-to-end request tracing
 ✅ Performance metrics and insights
 ✅ Real-time dashboards
-✅ AZD provisions everything automatically
+✅ AZD provisions the monitoring declared in your templates
 ```
 
-<strong>例え</strong>: Application Insights はアプリケーション用の「ブラックボックス」フライトレコーダーとコックピットのダッシュボードを同時に持つようなものです。リアルタイムで起きていることをすべて確認でき、あらゆるインシデントを再生できます。
+<strong>たとえ</strong>: Application Insights は、アプリケーション用の「ブラックボックス」フライト レコーダーとコックピット ダッシュボードを備えるようなものです。リアルタイムで起きていることをすべて確認でき、発生したインシデントを再現できます。
 
 ---
 
-## アーキテクチャ概要
+## アーキテクチャの概要
 
 ### AZD アーキテクチャにおける Application Insights
 
 ```mermaid
 graph TB
-    User[ユーザー/クライアント]
-    App1[コンテナ アプリ 1<br/>API ゲートウェイ]
-    App2[コンテナ アプリ 2<br/>製品サービス]
-    App3[コンテナ アプリ 3<br/>注文サービス]
+    User[User/Client]
+    App1[Container App 1<br/>API Gateway]
+    App2[Container App 2<br/>Product Service]
+    App3[Container App 3<br/>Order Service]
     
-    AppInsights[アプリケーション インサイト<br/>テレメトリ ハブ]
-    LogAnalytics[(ログ分析<br/>ワークスペース)]
+    AppInsights[Application Insights<br/>Telemetry Hub]
+    LogAnalytics[(Log Analytics<br/>Workspace)]
     
-    Portal[Azure ポータル<br/>ダッシュボード & アラート]
-    Query[Kusto クエリ<br/>カスタム分析]
+    Portal[Azure Portal<br/>Dashboards & Alerts]
+    Query[Kusto Queries<br/>Custom Analysis]
     
     User --> App1
     App1 --> App2
     App2 --> App3
     
-    App1 -.->|自動インストルメンテーション| AppInsights
-    App2 -.->|自動インストルメンテーション| AppInsights
-    App3 -.->|自動インストルメンテーション| AppInsights
+    App1 -.->|Auto-instrumentation| AppInsights
+    App2 -.->|Auto-instrumentation| AppInsights
+    App3 -.->|Auto-instrumentation| AppInsights
     
     AppInsights --> LogAnalytics
     LogAnalytics --> Portal
@@ -83,59 +83,64 @@ graph TB
     style AppInsights fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style LogAnalytics fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-### 自動的に監視されるもの
 
-| テレメトリ種別 | 取得内容 | 用途 |
+### 自動的に監視される内容
+
+サポートされている自動インストルメンテーションでは、インストルメント化されたライブラリのリクエストと依存関係がキャプチャされます。カスタム イベントとメトリックにはアプリケーション コードが必要です。また、可用性テストは別途構成する必要があります。リソースが存在するだけで、以下のすべての行が収集されるわけではありません。
+
+| テレメトリの種類 | キャプチャする内容 | ユース ケース |
 |----------------|------------------|----------|
-| <strong>リクエスト</strong> | HTTPリクエスト、ステータスコード、所要時間 | API のパフォーマンス監視 |
-| <strong>依存関係</strong> | 外部呼び出し（DB、API、ストレージ） | ボトルネックの特定 |
-| <strong>例外</strong> | スタックトレースを含む未処理のエラー | 障害のデバッグ |
-| <strong>カスタムイベント</strong> | ビジネスイベント（サインアップ、購入） | 分析やファネル |
-| <strong>メトリック</strong> | パフォーマンスカウンタ、カスタムメトリック | 容量計画 |
-| <strong>トレース</strong> | 重大度付きのログメッセージ | デバッグと監査 |
+| <strong>リクエスト</strong> | HTTP リクエスト、状態コード、所要時間 | API パフォーマンスの監視 |
+| <strong>依存関係</strong> | 外部呼び出し (DB、API、ストレージ) | ボトルネックの特定 |
+| <strong>例外</strong> | スタック トレースを含む未処理エラー | 障害のデバッグ |
+| **カスタム イベント** | ビジネス イベント (サインアップ、購入) | 分析とファネル |
+| <strong>メトリック</strong> | パフォーマンス カウンター、カスタム メトリック | 容量計画 |
+| <strong>トレース</strong> | 重大度を含むログ メッセージ | デバッグと監査 |
 | <strong>可用性</strong> | 稼働時間と応答時間のテスト | SLA の監視 |
 
 ---
 
 ## 前提条件
 
-### 必要なツール
+### 必須ツール
 
 ```bash
-# Azure Developer CLI の確認
+# Verify Azure Developer CLI
 azd version
-# ✅ 期待される: azd バージョン 1.0.0 以上
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI の確認
+# Verify Azure CLI
 az --version
-# ✅ 期待される: azure-cli バージョン 2.50.0 以上
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
 ### Azure の要件
 
 - 有効な Azure サブスクリプション
-- 作成権限:
+- 次のリソースを作成する権限:
   - Application Insights リソース
   - Log Analytics ワークスペース
   - Container Apps
-  - リソースグループ
+  - リソース グループ
 
-### 知識の前提
+### 必要な知識
 
-以下を完了していることが望ましい:
-- [AZD Basics](../chapter-01-foundation/azd-basics.md) - AZD の基本概念
-- [Configuration](../chapter-03-configuration/configuration.md) - 環境設定
-- [First Project](../chapter-01-foundation/first-project.md) - 基本的なデプロイ
+次の内容を完了している必要があります。
+- [AZD の基礎](../chapter-01-foundation/azd-basics.md) - AZD の主要な概念
+- [構成](../chapter-03-configuration/configuration.md) - 環境のセットアップ
+- [最初のプロジェクト](../chapter-01-foundation/first-project.md) - 基本的なデプロイ
 
 ---
 
-## レッスン 1: AZD による自動的な Application Insights
+## レッスン 1: AZD による Application Insights の自動設定
 
-### AZD が Application Insights をプロビジョニングする方法
+### AZD による Application Insights のプロビジョニング方法
 
-AZD はデプロイ時に自動的に Application Insights を作成して設定します。仕組みを見てみましょう。
+AZD が Application Insights をプロビジョニングするのは、<strong>プロジェクトのインフラストラクチャで宣言されている場合に限ります</strong>。`azure.yaml` だけでは、監視リソースは作成されず、アプリケーション コードのインストルメンテーションも行われません。
 
-### プロジェクト構成
+> **例の範囲:** このレッスンには統合の断片が含まれていますが、このリポジトリ内の完全な `monitored-app` プロジェクトではありません。デプロイするには、メイン テンプレートとパラメーター マッピング、Container Apps 環境、レジストリ/イメージと ID の構成、Dockerfile、サービス タグを用意してください。後続のレッスンで示すのは代替または拡張の断片であり、すべてを変更せずに貼り合わせられるファイルではありません。実行可能な基準が必要な場合は、まず[マイクロサービスの例](../../../../examples/microservices)を使用してください。
+
+### プロジェクト構造
 
 ```
 monitored-app/
@@ -154,7 +159,7 @@ monitored-app/
 
 ---
 
-### ステップ 1: AZD の設定（azure.yaml）
+### 手順 1: AZD の構成 (azure.yaml)
 
 **ファイル: `azure.yaml`**
 
@@ -169,14 +174,14 @@ services:
     language: python
     host: containerapp
 
-# AZD automatically provisions monitoring!
+# Monitoring must be declared in infra/ and enabled in application code.
 ```
 
-**以上です！** 基本的な監視のために、AZD はデフォルトで Application Insights を作成します。追加設定は不要です。
+これにより、デプロイ可能なサービスを宣言します。次の Bicep と SDK の構成で監視を設定します。azd がこれらを暗黙的に追加することはありません。
 
 ---
 
-### ステップ 2: 監視インフラ（Bicep）
+### 手順 2: 監視インフラストラクチャ (Bicep)
 
 **ファイル: `infra/core/monitoring.bicep`**
 
@@ -223,11 +228,12 @@ output logAnalyticsWorkspaceName string = logAnalytics.name
 output applicationInsightsConnectionString string = applicationInsights.properties.ConnectionString
 output applicationInsightsInstrumentationKey string = applicationInsights.properties.InstrumentationKey
 output applicationInsightsName string = applicationInsights.name
+output applicationInsightsId string = applicationInsights.id
 ```
 
 ---
 
-### ステップ 3: コンテナアプリを Application Insights に接続
+### 手順 3: Container App を Application Insights に接続する
 
 **ファイル: `infra/app/api.bicep`**
 
@@ -235,7 +241,8 @@ output applicationInsightsName string = applicationInsights.name
 param name string
 param location string
 param tags object = {}
-param containerAppsEnvironmentName string
+param containerAppsEnvironmentId string
+param containerImage string
 param applicationInsightsConnectionString string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -243,6 +250,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   location: location
   tags: tags
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -259,7 +267,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Supply an accessible image and registry authentication
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -285,35 +293,29 @@ output uri string = 'https://${containerApp.properties.configuration.ingress.fqd
 
 ---
 
-### ステップ 4: テレメトリを使ったアプリケーションコード
+### 手順 4: テレメトリを含むアプリケーション コード
 
 **ファイル: `src/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.ext.flask.flask_middleware import FlaskMiddleware
-from opencensus.trace.samplers import ProbabilitySampler
+from azure.monitor.opentelemetry import configure_azure_monitor
 import logging
 import os
 
 app = Flask(__name__)
 
-# Application Insights の接続文字列を取得する
+# Get Application Insights connection string
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
 if connection_string:
-    # 分散トレーシングを構成する
-    middleware = FlaskMiddleware(
-        app,
-        exporter=AzureExporter(connection_string=connection_string),
-        sampler=ProbabilitySampler(rate=1.0)  # 開発環境では100%サンプリング
+    # Azure Monitor OpenTelemetry instruments supported libraries, including Flask.
+    configure_azure_monitor(
+        connection_string=connection_string,
+        logger_name=__name__,
+        enable_live_metrics=True
     )
-    
-    # ロギングを構成する
     logger = logging.getLogger(__name__)
-    logger.addHandler(AzureLogHandler(connection_string=connection_string))
     logger.setLevel(logging.INFO)
     
     print("✅ Application Insights enabled")
@@ -325,13 +327,13 @@ else:
 @app.route('/health')
 def health():
     logger.info('Health check endpoint called')
-    return jsonify({'status': 'healthy', 'monitoring': 'enabled'})
+    return jsonify({'status': 'healthy', 'monitoring': 'enabled' if connection_string else 'disabled'})
 
 @app.route('/api/products')
 def get_products():
     logger.info('Fetching products')
     
-    # データベース呼び出しをシミュレートする（依存関係として自動的に追跡される）
+    # In-memory fixture: this is not a database dependency call.
     products = [
         {'id': 1, 'name': 'Laptop', 'price': 999.99},
         {'id': 2, 'name': 'Mouse', 'price': 29.99},
@@ -356,7 +358,7 @@ def slow_endpoint():
     """Test performance tracking"""
     import time
     logger.info('Slow endpoint called')
-    time.sleep(3)  # 遅い処理をシミュレートする
+    time.sleep(3)  # Simulate slow operation
     logger.warning('Endpoint took 3 seconds to respond')
     return jsonify({'message': 'Slow operation completed'})
 
@@ -367,27 +369,27 @@ if __name__ == '__main__':
 **ファイル: `src/requirements.txt`**
 
 ```txt
-Flask==3.0.0
-opencensus-ext-azure==1.1.13
-opencensus-ext-flask==0.8.1
-gunicorn==21.2.0
+Flask
+azure-monitor-opentelemetry
+gunicorn
+requests
+openai
 ```
+
+プロジェクトでこれらの依存関係を解決し、組み合わせてテストしてから、結果のバージョンを固定してください。新しいプロジェクトでは、廃止された OpenCensus Python エクスポーターではなく、Azure Monitor OpenTelemetry を使用してください。
 
 ---
 
-### ステップ 5: デプロイと検証
+### 手順 5: デプロイして確認する
 
 ```bash
-# AZD を初期化する
-azd init
-
-# デプロイ（Application Insights を自動的にプロビジョニングします）
+# Deploy only after completing and wiring the infrastructure fragments above
 azd up
 
-# アプリの URL を取得
-APP_URL=$(azd env get-values | grep API_URL | cut -d '=' -f2 | tr -d '"')
+# Get app URL
+APP_URL=$(azd env get-value API_URL) # Requires this output in main.bicep
 
-# テレメトリを生成
+# Generate telemetry
 curl $APP_URL/health
 curl $APP_URL/api/products
 curl $APP_URL/api/error-test
@@ -404,47 +406,42 @@ curl $APP_URL/api/slow
 
 ---
 
-### ステップ 6: Azure ポータルでテレメトリを表示
+### 手順 6: Azure Portal でテレメトリを表示する
 
 ```bash
-# Application Insights の詳細を取得する
+# Get Application Insights details
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure ポータルで開く
+# Open in Azure Portal
 az monitor app-insights component show \
   --app $(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"') \
   --resource-group $(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"') \
   --query "appId" -o tsv
 ```
 
-**Azure ポータル → Application Insights → Transaction Search に移動**
+**Azure Portal → Application Insights → トランザクション検索に移動**
 
-以下が確認できるはずです:
-- ✅ ステータスコード付きの HTTP リクエスト
-- ✅ `/api/slow` のリクエスト所要時間（3秒以上）
-- ✅ `/api/error-test` からの例外詳細
-- ✅ カスタムログメッセージ
+次の内容が表示されます。
+- ✅ 状態コードを含む HTTP リクエスト
+- ✅ リクエスト所要時間 (`/api/slow` の場合は 3 秒以上)
+- ✅ `/api/error-test` の例外の詳細
+- ✅ カスタム ログ メッセージ
 
 ---
 
-## レッスン 2: カスタムテレメトリとイベント
+## レッスン 2: カスタム テレメトリとイベント
 
-### ビジネスイベントの追跡
+### ビジネス イベントを追跡する
 
-ビジネス上重要なイベントのためにカスタムテレメトリを追加しましょう。
+ビジネス上重要なイベント用にカスタム テレメトリを追加しましょう。
 
 **ファイル: `src/telemetry.py`**
 
 ```python
-from opencensus.ext.azure import metrics_exporter
-from opencensus.stats import aggregation as aggregation_module
-from opencensus.stats import measure as measure_module
-from opencensus.stats import stats as stats_module
-from opencensus.stats import view as view_module
-from opencensus.tags import tag_map as tag_map_module
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import tracer as tracer_module
+from contextlib import contextmanager
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import metrics, trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
@@ -454,31 +451,19 @@ class TelemetryClient:
     def __init__(self, connection_string=None):
         self.connection_string = connection_string or os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
         
-        if not self.connection_string:
-            print("⚠️ Application Insights connection string not found")
-            return
-        
-        # ロガーの設定
+        # Configure once per process. If app.py already calls this, keep only
+        # one configure_azure_monitor call and use logger_name='telemetry'.
+        if self.connection_string:
+            configure_azure_monitor(
+                connection_string=self.connection_string,
+                logger_name=__name__,
+                enable_live_metrics=True
+            )
         self.logger = logging.getLogger(__name__)
-        self.logger.addHandler(AzureLogHandler(connection_string=self.connection_string))
         self.logger.setLevel(logging.INFO)
-        
-        # メトリクスエクスポーターの設定
-        self.stats = stats_module.stats
-        self.view_manager = self.stats.view_manager
-        self.stats_recorder = self.stats.stats_recorder
-        
-        exporter = metrics_exporter.new_metrics_exporter(
-            connection_string=self.connection_string
-        )
-        self.view_manager.register_exporter(exporter)
-        
-        # トレーサーの設定
-        self.tracer = tracer_module.Tracer(
-            exporter=AzureExporter(connection_string=self.connection_string)
-        )
-        
-        print("✅ Custom telemetry client initialized")
+        self.tracer = trace.get_tracer(__name__)
+        self.meter = metrics.get_meter(__name__)
+        self.instruments = {}
     
     def track_event(self, event_name: str, properties: dict = None):
         """Track custom business event"""
@@ -486,59 +471,56 @@ class TelemetryClient:
         self.logger.info(
             f"CustomEvent: {event_name}",
             extra={
-                'custom_dimensions': {
+                # OTel log attributes become customDimensions in App Insights.
                     'event_name': event_name,
                     **properties
-                }
             }
         )
     
     def track_metric(self, metric_name: str, value: float, properties: dict = None):
         """Track custom metric"""
         properties = properties or {}
-        self.logger.info(
-            f"CustomMetric: {metric_name} = {value}",
-            extra={
-                'custom_dimensions': {
-                    'metric_name': metric_name,
-                    'value': value,
-                    **properties
-                }
-            }
-        )
+        if metric_name not in self.instruments:
+            self.instruments[metric_name] = self.meter.create_histogram(metric_name)
+        self.instruments[metric_name].record(value, attributes=properties)
     
-    def track_dependency(self, name: str, dependency_type: str, duration: float, success: bool):
-        """Track external dependency call"""
-        with self.tracer.span(name=name) as span:
-            span.add_attribute('dependency.type', dependency_type)
-            span.add_attribute('duration', duration)
-            span.add_attribute('success', success)
+    @contextmanager
+    def track_dependency(self, name: str):
+        """Time the real operation inside a client span; exceptions mark failure."""
+        with self.tracer.start_as_current_span(name, kind=SpanKind.CLIENT) as span:
+            yield span
 
-# グローバルなテレメトリクライアント
+# Global telemetry client
 telemetry = TelemetryClient()
 ```
 
-### カスタムイベントでアプリを更新
+### カスタム イベントでアプリケーションを更新する
 
-**ファイル: `src/app.py`（拡張版）**
+**ファイル: `src/app.py` (拡張版)**
+
+これらのルートを既存の Flask アプリケーションに追加し、先ほどのヘルス/テスト用ルートはそのまま残してください。以下の短縮したブロックでは、わかりやすさのために別のアプリを示しています。テレメトリの初期化は `telemetry.py` に置かれています。エクスポーターを二重に初期化しないでください。
 
 ```python
 from flask import Flask, request, jsonify
 from telemetry import telemetry
 import time
 import random
+import os
 
 app = Flask(__name__)
 
 @app.route('/api/purchase', methods=['POST'])
 def purchase():
     """Track purchase event with custom telemetry"""
-    data = request.json
+    data = request.get_json(silent=True) or {}
     product_id = data.get('product_id')
     quantity = data.get('quantity', 1)
     price = data.get('price', 0)
+    if not isinstance(quantity, int) or quantity < 1 or \
+       not isinstance(price, (int, float)) or price < 0:
+        return jsonify({'error': 'quantity and price must be non-negative numbers; quantity >= 1'}), 400
     
-    # ビジネスイベントを追跡する
+    # Track business event
     telemetry.track_event('Purchase', {
         'product_id': product_id,
         'quantity': quantity,
@@ -546,7 +528,7 @@ def purchase():
         'user_id': request.headers.get('X-User-Id', 'anonymous')
     })
     
-    # 収益指標を追跡する
+    # Track revenue metric
     telemetry.track_metric('Revenue', price * quantity, {
         'product_id': product_id,
         'currency': 'USD'
@@ -565,19 +547,19 @@ def search():
     
     start_time = time.time()
     
-    # 検索をシミュレートする（実際はデータベースクエリになる）
+    # Simulate search (would be real database query)
     results = [{'id': 1, 'name': f'Result for {query}'}]
     
-    duration = (time.time() - start_time) * 1000  # ミリ秒に変換する
+    duration = (time.time() - start_time) * 1000  # Convert to ms
     
-    # 検索イベントを追跡する
+    # Track search event
     telemetry.track_event('Search', {
         'query': query,
         'results_count': len(results),
         'duration_ms': duration
     })
     
-    # 検索パフォーマンス指標を追跡する
+    # Track search performance metric
     telemetry.track_metric('SearchDuration', duration, {
         'query_length': len(query)
     })
@@ -589,26 +571,14 @@ def external_call():
     """Track external API dependency"""
     import requests
     
-    start_time = time.time()
-    success = True
-    
     try:
-        # 外部API呼び出しをシミュレートする
-        response = requests.get('https://api.example.com/data', timeout=5)
-        result = response.json()
+        # Set an actual test endpoint; api.example.com is not a working API.
+        with telemetry.track_dependency('ExternalAPI'):
+            response = requests.get(os.environ['EXTERNAL_API_URL'], timeout=5)
+            response.raise_for_status()
+            result = response.json()
     except Exception as e:
-        success = False
-        result = {'error': str(e)}
-    
-    duration = (time.time() - start_time) * 1000
-    
-    # 依存関係を追跡する
-    telemetry.track_dependency(
-        name='ExternalAPI',
-        dependency_type='HTTP',
-        duration=duration,
-        success=success
-    )
+        return jsonify({'error': 'External dependency failed'}), 502
     
     return jsonify(result)
 
@@ -616,25 +586,25 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
 ```
 
-### カスタムテレメトリのテスト
+### カスタム テレメトリをテストする
 
 ```bash
-# 購入イベントを追跡する
+# Track purchase event
 curl -X POST $APP_URL/api/purchase \
   -H "Content-Type: application/json" \
   -H "X-User-Id: user123" \
   -d '{"product_id": 1, "quantity": 2, "price": 29.99}'
 
-# 検索イベントを追跡する
+# Track search event
 curl "$APP_URL/api/search?q=laptop"
 
-# 外部依存関係を追跡する
+# Track external dependency
 curl $APP_URL/api/external-call
 ```
 
-**Azure ポータルで表示:**
+**Azure Portal で表示する:**
 
-Application Insights → Logs に移動し、次を実行:
+Application Insights → ログに移動して、次を実行します。
 
 ```kusto
 // View purchase events
@@ -647,10 +617,10 @@ traces
     user_id = tostring(customDimensions.user_id)
 | order by timestamp desc
 
-// View revenue metrics
+// Revenue recorded in Purchase events (not a billing ledger)
 traces
-| where customDimensions.metric_name == "Revenue"
-| summarize TotalRevenue = sum(todouble(customDimensions.value)) by bin(timestamp, 1h)
+| where customDimensions.event_name == "Purchase"
+| summarize TotalRevenue = sum(todouble(customDimensions.total_amount)) by bin(timestamp, 1h)
 | render timechart
 
 // View search performance
@@ -665,11 +635,11 @@ traces
 
 ---
 
-## レッスン 3: マイクロサービスの分散トレーシング
+## レッスン 3: マイクロサービスの分散トレース
 
-### クロスサービストレーシングを有効にする
+### サービス間トレースを有効にする
 
-マイクロサービス向けに、Application Insights はサービス間のリクエストを自動的に相関付けします。
+互換性のあるインストルメンテーションと W3C トレース コンテキストの伝播を使用すると、Application Insights はサービス間のリクエストを関連付けます。接続文字列を共有するだけでは、親子スパンは確立されません。以下のアーキテクチャの断片では、実装が必要なモジュールを参照しています。
 
 **ファイル: `infra/main.bicep`**
 
@@ -739,40 +709,41 @@ output APPLICATIONINSIGHTS_CONNECTION_STRING string = monitoring.outputs.applica
 output GATEWAY_URL string = apiGateway.outputs.uri
 ```
 
-### エンドツーエンドのトランザクションを表示
+### エンドツーエンドのトランザクションを表示する
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Gateway as API ゲートウェイ<br/>(トレースID: abc123)
-    participant Product as プロダクトサービス<br/>(親ID: abc123)
-    participant Order as 注文サービス<br/>(親ID: abc123)
-    participant AppInsights as アプリケーション インサイト
+    participant Gateway as API Gateway<br/>(Trace ID: abc123)
+    participant Product as Product Service<br/>(Parent ID: abc123)
+    participant Order as Order Service<br/>(Parent ID: abc123)
+    participant AppInsights as Application Insights
     
     User->>Gateway: POST /api/checkout
-    Note over Gateway: トレース開始: abc123
-    Gateway->>AppInsights: リクエストをログ (トレースID: abc123)
+    Note over Gateway: Start Trace: abc123
+    Gateway->>AppInsights: Log request (Trace ID: abc123)
     
     Gateway->>Product: GET /products/123
-    Note over Product: 親ID: abc123
-    Product->>AppInsights: 依存関係の呼び出しをログ
-    Product-->>Gateway: 製品の詳細
+    Note over Product: Parent ID: abc123
+    Product->>AppInsights: Log dependency call
+    Product-->>Gateway: Product details
     
     Gateway->>Order: POST /orders
-    Note over Order: 親ID: abc123
-    Order->>AppInsights: 依存関係の呼び出しをログ
-    Order-->>Gateway: 注文作成済み
+    Note over Order: Parent ID: abc123
+    Order->>AppInsights: Log dependency call
+    Order-->>Gateway: Order created
     
-    Gateway-->>User: チェックアウト完了
-    Gateway->>AppInsights: レスポンスをログ (所要時間: 450ms)
+    Gateway-->>User: Checkout complete
+    Gateway->>AppInsights: Log response (Duration: 450ms)
     
-    Note over AppInsights: トレースIDによる相関
+    Note over AppInsights: Correlation by Trace ID
 ```
-**エンドツーエンドのトレースをクエリ:**
+
+**エンドツーエンド トレースのクエリ:**
 
 ```kusto
 // Find complete request flow
-let traceId = "abc123...";  // Get from response header
+let traceId = "abc123...";  // Copy operation_Id from a request in Application Insights
 dependencies
 | union requests
 | where operation_Id == traceId
@@ -788,65 +759,65 @@ dependencies
 
 ---
 
-## レッスン 4: ライブメトリクスとリアルタイム監視
+## レッスン 4: ライブ メトリックとリアルタイム監視
 
-### ライブメトリクスストリームを有効にする
+### ライブ メトリック ストリームを有効にする
 
-ライブメトリクスは <1 秒のレイテンシでリアルタイムのテレメトリを提供します。
+ライブ メトリックは、SDK でサポートされ有効になっている場合に、ほぼリアルタイムのテレメトリを提供します。レイテンシの SLA ではありません。上記の Python OpenTelemetry の設定では、`enable_live_metrics=True` を使用してオプトインしています。
 
-**ライブメトリクスへのアクセス:**
+**ライブ メトリックにアクセスする:**
 
 ```bash
-# Application Insights リソースを取得する
+# Get Application Insights resource
 APPI_NAME=$(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"')
 
-# リソース グループを取得する
+# Get resource group
 RG_NAME=$(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"')
 
 echo "Navigate to: Azure Portal → Resource Groups → $RG_NAME → $APPI_NAME → Live Metrics"
 ```
 
-**リアルタイムで見えるもの:**
-- ✅ 受信リクエストレート（リクエスト/秒）
-- ✅ 送信依存呼び出し
+**リアルタイムで確認できる内容:**
+- ✅ 受信リクエスト率 (リクエスト/秒)
+- ✅ 送信依存関係呼び出し
 - ✅ 例外数
-- ✅ CPU とメモリ使用率
+- ✅ CPU とメモリの使用状況
 - ✅ アクティブなサーバー数
-- ✅ サンプルテレメトリ
+- ✅ サンプル テレメトリ
 
 ### テスト用の負荷を生成する
 
 ```bash
-# ライブ メトリックを確認するために負荷を発生させる
+# Generate load to see live metrics
 for i in {1..100}; do
-  curl $APP_URL/api/products &
-  curl $APP_URL/api/search?q=test$i &
+  curl --silent --max-time 10 "$APP_URL/api/products"
+  curl --silent --max-time 10 "$APP_URL/api/search?q=test$i"
 done
 
-# Azure ポータルでライブ メトリックを監視する
-# リクエスト レートのスパイクが見られるはずです
+# Watch live metrics in Azure Portal
+# You should see request rate spike
 ```
 
 ---
 
 ## 実践演習
 
-### 演習 1: アラートの設定 ⭐⭐ (中)
+### 演習 1: アラートを設定する ⭐⭐ (中級)
 
-<strong>目的</strong>: エラー率と遅い応答に対するアラートを作成する。
+<strong>目標</strong>: 高いエラー率や応答の遅さに対するアラートを作成する。
 
 **手順:**
 
-1. **エラー率のアラートを作成:**
+1. **エラー率のアラートを作成する:**
 
 ```bash
-# Application Insights のリソース ID を取得する
+# Get Application Insights resource ID
 APPI_ID=$(az monitor app-insights component show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
   --query "id" -o tsv)
 
-# 失敗したリクエストのメトリックアラートを作成する
+# Create metric alert for failed requests
 az monitor metrics alert create \
   --name "High-Error-Rate" \
   --resource-group $RG_NAME \
@@ -854,10 +825,10 @@ az monitor metrics alert create \
   --condition "count requests/failed > 10" \
   --window-size 5m \
   --evaluation-frequency 1m \
-  --description "Alert when error rate exceeds 10 per 5 minutes"
+  --description "Alert when failed request count exceeds 10 per 5 minutes"
 ```
 
-2. **遅い応答のアラートを作成:**
+2. **応答の遅さに対するアラートを作成する:**
 
 ```bash
 az monitor metrics alert create \
@@ -870,7 +841,7 @@ az monitor metrics alert create \
   --description "Alert when average response time exceeds 3 seconds"
 ```
 
-3. **Bicep を使ってアラートを作成（AZD 推奨）:**
+3. **Bicep でアラートを作成する (AZD では推奨):**
 
 **ファイル: `infra/core/alerts.bicep`**
 
@@ -944,55 +915,55 @@ output errorAlertId string = errorRateAlert.id
 output slowResponseAlertId string = slowResponseAlert.id
 ```
 
-4. **アラートをテスト:**
+4. **アラートをテストする:**
 
 ```bash
-# エラーを発生させる
+# Generate errors
 for i in {1..20}; do
   curl $APP_URL/api/error-test
 done
 
-# 遅い応答を生成する
+# Generate slow responses
 for i in {1..10}; do
   curl $APP_URL/api/slow
 done
 
-# アラートの状態を確認する（5～10分待つ）
+# Check rule configuration (not fired/resolved alert-instance history)
 az monitor metrics alert list \
   --resource-group $RG_NAME \
-  --query "[].{Name:name, Enabled:enabled, State:properties.enabled}" \
+  --query "[].{Name:name, Enabled:enabled}" \
   --output table
 ```
 
-**✅ 成功条件:**
-- ✅ アラートが正常に作成されている
-- ✅ 閾値超過時にアラートが発火する
-- ✅ Azure ポータルでアラート履歴が確認できる
-- ✅ AZD デプロイに統合されている
+**✅ 成功基準:**
+- ✅ アラートが正常に作成される
+- ✅ しきい値を超えるとアラートが発報される
+- ✅ Azure Portal でアラート履歴を表示できる
+- ✅ AZD デプロイと統合されている
 
 <strong>所要時間</strong>: 20-25 分
 
 ---
 
-### 演習 2: カスタムダッシュボードの作成 ⭐⭐ (中)
+### 演習 2: カスタム ダッシュボードを作成する ⭐⭐ (中級)
 
-<strong>目的</strong>: 主要なアプリケーションメトリクスを表示するダッシュボードを構築する。
+<strong>目標</strong>: 主要なアプリケーション メトリックを表示するダッシュボードを構築する。
 
 **手順:**
 
-1. **Azure ポータルでダッシュボードを作成:**
+1. **Azure Portal でダッシュボードを作成する:**
 
-Azure ポータル → Dashboards → New Dashboard に移動
+次の場所に移動します: Azure Portal → ダッシュボード → 新しいダッシュボード
 
-2. **主要メトリクス用のタイルを追加:**
+2. **主要なメトリックのタイルを追加する:**
 
-- リクエスト数（過去24時間）
+- リクエスト数 (過去 24 時間)
 - 平均応答時間
 - エラー率
-- 上位5つの最遅操作
-- ユーザーの地域分布
+- 最も遅い上位 5 件の操作
+- ユーザーの地理的分布
 
-3. **Bicep でダッシュボードを作成:**
+3. **Bicep でダッシュボードを作成する:**
 
 **ファイル: `infra/core/dashboard.bicep`**
 
@@ -1011,7 +982,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
         parts: [
           // Request count
           {
-            position: { x: 0, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 0
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1032,7 +1008,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
           }
           // Error rate
           {
-            position: { x: 6, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 6
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1063,10 +1044,10 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
 output dashboardId string = dashboard.id
 ```
 
-4. **ダッシュボードをデプロイ:**
+4. **ダッシュボードをデプロイする:**
 
-```bash
-# main.bicep に追加
+```bicep
+// Add to a subscription-scoped main.bicep with rg and monitoring declared
 module dashboard './core/dashboard.bicep' = {
   name: 'dashboard'
   scope: rg
@@ -1076,28 +1057,30 @@ module dashboard './core/dashboard.bicep' = {
     location: location
   }
 }
+```
 
-# デプロイ
+```bash
+# Deploy
 azd up
 ```
 
-**✅ 成功条件:**
-- ✅ ダッシュボードに主要メトリクスが表示される
-- ✅ Azure ポータルのホームにピン留めできる
+**✅ 成功基準:**
+- ✅ ダッシュボードに主要なメトリックが表示される
+- ✅ Azure Portal のホームにピン留めできる
 - ✅ リアルタイムで更新される
-- ✅ AZD 経由でデプロイ可能
+- ✅ AZD でデプロイできる
 
 <strong>所要時間</strong>: 25-30 分
 
 ---
 
-### 演習 3: AI/LLM アプリケーションの監視 ⭐⭐⭐ (上級)
+### 演習 3: AI/LLM アプリケーションを監視する ⭐⭐⭐ (上級)
 
-<strong>目的</strong>: Microsoft Foundry Models の使用状況（トークン、コスト、レイテンシ）を追跡する。
+<strong>目標</strong>: Microsoft Foundry Models の使用状況 (トークン、コスト、レイテンシ) を追跡する。
 
 **手順:**
 
-1. **AI 監視ラッパーを作成:**
+1. **AI 監視ラッパーを作成する:**
 
 **ファイル: `src/ai_telemetry.py`**
 
@@ -1109,19 +1092,22 @@ import time
 class MonitoredAzureOpenAI:
     """Microsoft Foundry Models client with automatic telemetry"""
     
-    def __init__(self, api_key, endpoint, api_version="2024-02-01"):
+    def __init__(self, api_key, endpoint, input_usd_per_million,
+                 output_usd_per_million, api_version="2024-10-21"):
         self.client = AzureOpenAI(
             api_key=api_key,
             api_version=api_version,
             azure_endpoint=endpoint
         )
+        self.input_rate = input_usd_per_million
+        self.output_rate = output_usd_per_million
     
     def chat_completion(self, model: str, messages: list, **kwargs):
         """Track chat completion with telemetry"""
         start_time = time.time()
         
         try:
-            # Microsoft Foundry モデルを呼び出す
+            # Call Microsoft Foundry Models
             response = self.client.chat.completions.create(
                 model=model,
                 messages=messages,
@@ -1130,18 +1116,19 @@ class MonitoredAzureOpenAI:
             
             duration = (time.time() - start_time) * 1000  # ms
             
-            # 使用量を抽出する
+            # Extract usage
             usage = response.usage
             prompt_tokens = usage.prompt_tokens
             completion_tokens = usage.completion_tokens
             total_tokens = usage.total_tokens
             
-            # コストを計算する（gpt-4.1の価格）
-            prompt_cost = (prompt_tokens / 1000) * 0.03  # $0.03（1Kトークンあたり）
-            completion_cost = (completion_tokens / 1000) * 0.06  # $0.06（1Kトークンあたり）
+            # Approximation: supply actual deployment/region/contract rates.
+            # Cached input, batch, provisioned and other charges need separate accounting.
+            prompt_cost = (prompt_tokens / 1_000_000) * self.input_rate
+            completion_cost = (completion_tokens / 1_000_000) * self.output_rate
             total_cost = prompt_cost + completion_cost
             
-            # カスタムイベントを追跡する
+            # Track custom event
             telemetry.track_event('OpenAI_Request', {
                 'model': model,
                 'prompt_tokens': prompt_tokens,
@@ -1152,7 +1139,7 @@ class MonitoredAzureOpenAI:
                 'success': True
             })
             
-            # メトリクスを追跡する
+            # Track metrics
             telemetry.track_metric('OpenAI_Tokens', total_tokens, {
                 'model': model,
                 'type': 'total'
@@ -1182,7 +1169,7 @@ class MonitoredAzureOpenAI:
             raise
 ```
 
-2. **監視付きクライアントを使用:**
+2. **監視対象のクライアントを使用する:**
 
 ```python
 from flask import Flask, request, jsonify
@@ -1191,10 +1178,12 @@ import os
 
 app = Flask(__name__)
 
-# 監視付きの OpenAI クライアントを初期化する
+# Initialize monitored OpenAI client
 openai_client = MonitoredAzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
+    endpoint=os.environ['AZURE_OPENAI_ENDPOINT'],
+    input_usd_per_million=float(os.environ['INPUT_USD_PER_MILLION']),
+    output_usd_per_million=float(os.environ['OUTPUT_USD_PER_MILLION'])
 )
 
 @app.route('/api/chat', methods=['POST'])
@@ -1202,9 +1191,9 @@ def chat():
     data = request.json
     user_message = data.get('message')
     
-    # 自動監視で呼び出す
+    # Call with automatic monitoring
     response = openai_client.chat_completion(
-        model='gpt-4.1',
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'], # Deployment name, not catalog ID
         messages=[
             {'role': 'user', 'content': user_message}
         ]
@@ -1216,13 +1205,13 @@ def chat():
     })
 ```
 
-3. **AI メトリクスをクエリ:**
+3. **AI メトリックをクエリする:**
 
 ```kusto
 // Total AI spend over time
 traces
 | where customDimensions.event_name == "OpenAI_Request"
-| where customDimensions.success == "True"
+| where tobool(customDimensions.success) == true
 | summarize TotalCost = sum(todouble(customDimensions.cost_usd)) by bin(timestamp, 1h)
 | render timechart
 
@@ -1250,48 +1239,35 @@ traces
     AvgCostPerRequest = avg(Cost)
 ```
 
-**✅ 成功条件:**
-- ✅ すべての OpenAI 呼び出しが自動的にトラッキングされる
-- ✅ トークン使用量とコストが可視化される
+**✅ 成功基準:**
+- ✅ すべての OpenAI 呼び出しが自動的に追跡される
+- ✅ トークン使用量とコストを確認できる
 - ✅ レイテンシが監視される
-- ✅ 予算アラートが設定できる
+- ✅ 予算アラートを設定できる
 
 <strong>所要時間</strong>: 35-45 分
 
 ---
 
-## コスト最適化
+## コストの最適化
 
 ### サンプリング戦略
 
-テレメトリをサンプリングしてコストを制御します:
+テレメトリをサンプリングしてコストを抑えます。
 
 ```python
-from opencensus.trace.samplers import ProbabilitySampler
+import os
 
-# 開発環境: 100% サンプリング
-sampler = ProbabilitySampler(rate=1.0)
-
-# 本番環境: 10% サンプリング (コストを90%削減)
-sampler = ProbabilitySampler(rate=0.1)
-
-# 適応サンプリング (自動で調整)
-from opencensus.trace.samplers import AdaptiveSampler
-sampler = AdaptiveSampler()
+# Configure before the one configure_azure_monitor() call in your process.
+os.environ["OTEL_TRACES_SAMPLER"] = "microsoft.fixed_percentage"
+os.environ["OTEL_TRACES_SAMPLER_ARG"] = "0.1" # 10% trace sampling
 ```
 
-**Bicep では:**
+トレースのサンプリングによって、すべてのテレメトリ カテゴリが 90% 削減されるわけではありません。メトリックと個別に出力されるログには、それぞれ独自のボリューム制御が必要です。一律に本番環境で禁止するのではなく、可観測性の要件に応じてサンプリング率を選択してください。
 
-```bicep
-resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: applicationInsightsName
-  properties: {
-    SamplingPercentage: 10  // 10% sampling
-  }
-}
-```
+SDK のサンプリングを明示的に設定してください。コンポーネントの `SamplingPercentage` プロパティは、Python OpenTelemetry サンプラーの構成の代わりにはなりません。
 
-### データ保持
+### データ保持期間
 
 ```bicep
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
@@ -1303,40 +1279,40 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 ```
 
-### 月次コスト見積もり
+### 月間コストの見積もり
 
 | データ量 | 保持期間 | 月額コスト |
 |-------------|-----------|--------------|
-| 1 GB/月 | 30日 | 約 $2-5 |
-| 5 GB/月 | 30日 | 約 $10-15 |
-| 10 GB/月 | 90日 | 約 $25-40 |
-| 50 GB/月 | 90日 | 約 $100-150 |
+| 1 GB/月 | 30 日 | 約 $2-5 |
+| 5 GB/月 | 30 日 | 約 $10-15 |
+| 10 GB/月 | 90 日 | 約 $25-40 |
+| 50 GB/月 | 90 日 | 約 $100-150 |
 
-<strong>無料枠</strong>: 5 GB/月 が含まれます
+これらの数値は参考値であり、見積もり価格ではありません。取り込み、保持、アラート、テストの料金は、お住まいの地域と契約内容で確認してください。無料枠は Azure Monitor の料金体系に従って共有または適用範囲が定められており、Application Insights リソースごとに無料 SKU が保証されているわけではありません。
 
 ---
 
-## 知識チェックポイント
+## 理解度チェック
 
 ### 1. 基本的な統合 ✓
 
-理解度をテスト:
+理解度を確認しましょう。
 
-- [ ] **Q1**: AZD はどうやって Application Insights をプロビジョニングしますか？
-  - **A**: `infra/core/monitoring.bicep` の Bicep テンプレートを通じて自動的に行われます
+- [ ] **Q1**: AZD はどのように Application Insights をプロビジョニングしますか?
+  - **A**: プロジェクトの Bicep/Terraform テンプレートで明示的に宣言された監視リソースをデプロイします。
 
-- [ ] **Q2**: Application Insights を有効にする環境変数は何ですか？
+- [ ] **Q2**: Application Insights を有効にする環境変数は何ですか?
   - **A**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
 
-- [ ] **Q3**: 主要なテレメトリの種類は何ですか？
-  - **A**: リクエスト（HTTP 呼び出し）、依存関係（外部呼び出し）、例外（エラー）
+- [ ] **Q3**: 主なテレメトリの種類を 3 つ挙げてください。
+  - **A**: リクエスト (HTTP 呼び出し)、依存関係 (外部呼び出し)、例外 (エラー)
 
-**ハンズオン検証:**
+**実践的な確認:**
 ```bash
-# Application Insights が構成されているか確認する
+# Check if Application Insights is configured
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# テレメトリが送信されていることを確認する
+# Verify telemetry is flowing
 az monitor app-insights metrics show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
@@ -1345,20 +1321,20 @@ az monitor app-insights metrics show \
 
 ---
 
-### 2. カスタムテレメトリ ✓
+### 2. カスタム テレメトリ ✓
 
-理解度をテスト:
+理解度を確認しましょう。
 
-- [ ] **Q1**: カスタムビジネスイベントはどう追跡しますか？
-  - **A**: `custom_dimensions` を使ったロガーや `TelemetryClient.track_event()` を使用する
+- [ ] **Q1**: カスタム ビジネス イベントを追跡するにはどうすればよいですか?
+  - **A**: このレッスンのラッパーは `event_name` 属性を含む構造化 OTel ログを書き込みます。これらは `traces` でクエリできますが、自動的に `customEvents` になるわけではありません。
 
-- [ ] **Q2**: イベントとメトリックの違いは何ですか？
-  - **A**: イベントは離散的な発生事象、メトリックは数値的な測定値
+- [ ] **Q2**: イベントとメトリックの違いは何ですか?
+  - **A**: イベントは個別に発生する事象で、メトリックは数値による測定値です
 
-- [ ] **Q3**: サービス間でテレメトリを相関させるには？
-  - **A**: Application Insights は自動的に `operation_Id` を使って相関します
+- [ ] **Q3**: サービス間でテレメトリを関連付けるにはどうすればよいですか?
+  - **A**: Application Insights は `operation_Id` を自動的に使用して関連付けます
 
-**ハンズオン検証:**
+**実践的な確認:**
 ```kusto
 // Verify custom events
 traces
@@ -1368,88 +1344,84 @@ traces
 
 ---
 
-### 3. 本番監視 ✓
+### 3. 本番環境の監視 ✓
 
-理解度をテスト:
+理解度を確認しましょう。
 
-- [ ] **Q1**: サンプリングとは何で、なぜ使いますか？
-  - **A**: サンプリングはテレメトリ量（とコスト）を削減するために、一定割合のデータのみをキャプチャすることです
+- [ ] **Q1**: サンプリングとは何ですか? また、なぜ使用するのですか?
+  - **A**: サンプリングは、テレメトリの一部のみをキャプチャすることでデータ量 (およびコスト) を削減します
 
-- [ ] **Q2**: アラートはどう設定しますか？
-  - **A**: Application Insights のメトリックに基づき、Bicep または Azure ポータルでメトリックアラートを使います
+- [ ] **Q2**: アラートはどのように設定しますか?
+  - **A**: Application Insights のメトリックに基づいて、Bicep または Azure Portal でメトリック アラートを使用します
 
-- [ ] **Q3**: Log Analytics と Application Insights の違いは何ですか？
-  - **A**: Application Insights は Log Analytics ワークスペースにデータを格納し、アプリケーション固有のビューを提供します
+- [ ] **Q3**: Log Analytics と Application Insights の違いは何ですか?
+  - **A**: Application Insights は Log Analytics ワークスペースにデータを保存し、App Insights はアプリケーション固有のビューを提供します
 
-**ハンズオン検証:**
+**実践的な確認:**
 ```bash
-# サンプリング設定を確認する
-az monitor app-insights component show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --query "properties.SamplingPercentage"
+# Check the sampler configured for the running application, not only the ARM component.
+az containerapp show --name "$APP_NAME" --resource-group "$RG_NAME" \
+  --query "properties.template.containers[].env[?starts_with(name, 'OTEL_TRACES_SAMPLER')]"
 ```
 
 ---
 
-## ベストプラクティス
+## ベスト プラクティス
 
-### ✅ 実施すべきこと:
+### ✅ 実施すること:
 
 1. **相関 ID を使用する**
    ```python
    logger.info('Processing order', extra={
-       'custom_dimensions': {
            'order_id': order_id,
            'user_id': user_id
-       }
    })
    ```
 
-2. <strong>重要なメトリクスに対するアラートを設定する</strong>
+2. <strong>重要なメトリックのアラートを設定する</strong>
    ```bicep
    // Error rate, slow responses, availability
    ```
 
 3. <strong>構造化ログを使用する</strong>
    ```python
-   # ✅ 良い: 構造化されている
-   logger.info('User signup', extra={'custom_dimensions': {'user_id': 123}})
+   # ✅ GOOD: Structured
+   logger.info('User signup', extra={'user_id': 'pseudonymous-id'})
    
-   # ❌ 悪い: 構造化されていない
+   # ❌ BAD: Unstructured
    logger.info(f'User 123 signed up')
    ```
 
 4. <strong>依存関係を監視する</strong>
    ```python
-   # データベース呼び出し、HTTPリクエストなどを自動的に追跡します。
+   # Automatically track database calls, HTTP requests, etc.
    ```
 
-5. **デプロイ中は Live Metrics を使用する**
+5. **デプロイ中にライブ メトリックを使用する**
 
-### ❌ やってはいけないこと:
+### ❌ 避けること:
 
 1. <strong>機密データをログに記録しない</strong>
    ```python
-   # ❌ 悪い
+   # ❌ BAD
    logger.info(f'Login: {username}:{password}')
    
-   # ✅ 良い
-   logger.info('Login attempt', extra={'custom_dimensions': {'username': username}})
+   # ✅ GOOD
+   logger.info('Login attempt', extra={'result': 'failed'})
    ```
 
-2. **本番で 100% サンプリングを使わない**
+2. <strong>データ量と診断のニーズを測定せずにサンプリングを選択しない</strong>
    ```python
-   # ❌ 高価
-   sampler = ProbabilitySampler(rate=1.0)
+   # ❌ Expensive
+   # 100% traces may be appropriate for a small workload or investigation.
    
-   # ✅ 費用対効果が高い
-   sampler = ProbabilitySampler(rate=0.1)
+   # ✅ Cost-effective
+   # A lower trace rate reduces visibility; validate coverage before enabling.
    ```
 
 3. <strong>デッドレターキューを無視しない</strong>
 
-4. <strong>データ保持期間の上限設定を忘れない</strong>
+4. <strong>データ保持期間の上限を設定し忘れない</strong>
 
 ---
 
@@ -1459,19 +1431,19 @@ az monitor app-insights component show \
 
 **診断:**
 ```bash
-# 接続文字列が設定されていることを確認してください
+# Check connection string is set
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure Monitor でアプリケーションのログを確認してください
+# Check application logs via Azure Monitor
 azd monitor --logs
 
-# または Container Apps 用の Azure CLI を使用する:
+# Or use Azure CLI for Container Apps:
 az containerapp logs show --name $APP_NAME --resource-group $RG_NAME --tail 50
 ```
 
 **解決策:**
 ```bash
-# コンテナ アプリの接続文字列を確認してください
+# Verify connection string in Container App
 az containerapp show \
   --name $APP_NAME \
   --resource-group $RG_NAME \
@@ -1485,68 +1457,66 @@ az containerapp show \
 
 **診断:**
 ```bash
-# データの取り込みを確認する
-az monitor app-insights metrics show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --metric "availabilityResults/count"
+# Query ingestion volume in the linked Log Analytics workspace.
+# WORKSPACE_ID is the workspace customer ID (GUID), not its ARM resource ID.
+az monitor log-analytics query --workspace "$WORKSPACE_ID" \
+  --analytics-query "Usage | where TimeGenerated > ago(30d) | where IsBillable == true | summarize IngestedMB=sum(Quantity) by DataType"
 ```
 
 **解決策:**
 - サンプリング率を下げる
-- 保持期間を短くする
-- 冗長なログ出力を削除する
+- 保持期間を短縮する
+- 詳細すぎるログ記録を削除する
 
 ---
 
-## もっと学ぶ
+## 詳細情報
 
 ### 公式ドキュメント
-- [Application Insights Overview](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [Application Insights for Python](https://learn.microsoft.com/azure/azure-monitor/app/opencensus-python)
-- [Kusto Query Language](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
-- [AZD Monitoring](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
+- [Application Insights の概要](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
+- [Azure Monitor OpenTelemetry のセットアップ](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+- [Kusto クエリ言語](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
+- [AZD の監視](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
 
 ### このコースの次のステップ
 - ← 前へ: [事前チェック](preflight-checks.md)
 - → 次へ: [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md)
-- 🏠 [コースホーム](../../README.md)
+- 🏠 [コースのホーム](../../README.md)
 
 ### 関連する例
-- [Microsoft Foundry Models Example](../../../../examples/azure-openai-chat) - AI テレメトリ
-- [Microservices Example](../../../../examples/microservices) - 分散トレーシング
+- [Microsoft Foundry モデルの例](../../../../examples/azure-openai-chat) - AI テレメトリ
+- [マイクロサービスの例](../../../../examples/microservices) - 分散トレース
 
 ---
 
 ## まとめ
 
 **学んだこと:**
-- ✅ AZD による自動的な Application Insights のプロビジョニング
-- ✅ カスタムテレメトリ（イベント、メトリック、依存関係）
-- ✅ マイクロサービス間の分散トレーシング
-- ✅ ライブメトリクスとリアルタイム監視
+- ✅ AZD による Application Insights の自動プロビジョニング
+- ✅ カスタムテレメトリ (イベント、メトリック、依存関係)
+- ✅ マイクロサービス間の分散トレース
+- ✅ ライブメトリックとリアルタイム監視
 - ✅ アラートとダッシュボード
 - ✅ AI/LLM アプリケーションの監視
 - ✅ コスト最適化戦略
 
 **重要なポイント:**
-
-1. **AZD は監視を自動的にプロビジョニングします** - 手動のセットアップ不要
-2. <strong>構造化ログを使用する</strong> - クエリが簡単になる
-3. <strong>ビジネスイベントを追跡する</strong> - 技術的なメトリクスだけでなく
-4. **AI コストを監視する** - トークンと支出を追跡する
-5. <strong>アラートを設定する</strong> - 受動的ではなく能動的に
-6. <strong>コストを最適化する</strong> - サンプリングと保持制限を使用する
+1. <strong>監視を明示的に宣言する</strong> - AZD はテンプレートをデプロイし、SDK の計装がテレメトリを送信する
+2. <strong>構造化ログを使用する</strong> - クエリが容易になる
+3. <strong>ビジネスイベントを追跡する</strong> - 技術的なメトリックだけにとどめない
+4. **AI のコストを監視する** - トークン数と支出を追跡する
+5. <strong>アラートを設定する</strong> - 事後対応ではなく、先回りして対応する
+6. <strong>コストを最適化する</strong> - サンプリングと保持期間の上限を使用する
 
 **次のステップ:**
 1. 実践演習を完了する
 2. AZD プロジェクトに Application Insights を追加する
-3. チーム向けのカスタムダッシュボードを作成する
-4. 学ぶ [デプロイ ガイド](../chapter-04-infrastructure/deployment-guide.md)
+3. チーム用のカスタムダッシュボードを作成する
+4. [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md)を学ぶ
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-本書類は AI 翻訳サービス [Co-op トランスレーター](https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性を期して努力していますが、自動翻訳には誤りや不正確な点が含まれる可能性があることにご注意ください。原文（元の言語での文書）が権威ある情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や誤訳についても、当方は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

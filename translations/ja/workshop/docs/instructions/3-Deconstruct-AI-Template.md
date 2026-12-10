@@ -1,6 +1,7 @@
 # 3. テンプレートの解析
 
-!!! tip "このモジュールの最後には、あなたは以下ができるようになります"
+> [!TIP]
+> **このモジュールを修了すると、次のことができるようになります:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

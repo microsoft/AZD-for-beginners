@@ -1,74 +1,57 @@
 # Azure Developer CLI を使った AI モデルのデプロイ
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [初心者向けAZD](../../README.md)
-- **📖 現在の章**: 第2章 - AIファースト開発
-- **⬅️ 前へ**: [Microsoft Foundry 統合](microsoft-foundry-integration.md)
-- **➡️ 次へ**: [AIワークショップ・ラボ](ai-workshop-lab.md)
-- **🚀 次の章**: [第3章: 設定](../chapter-03-configuration/configuration.md)
+- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📖 現在の章**: 第2章 - AI ファースト開発
+- **⬅️ 前へ**: [AI エージェント](agents.md)
+- **➡️ 次へ**: [AI ワークショップラボ](ai-workshop-lab.md)
+- **🚀 次の章**: [第3章：構成](../chapter-03-configuration/configuration.md)
 
-このガイドは、モデル選択から本番展開パターンに至るまで、AZD テンプレートを用いた AI モデルのデプロイに関する包括的な手順を提供します。
+このガイドでは、モデルの選択から本番環境へのデプロイパターンまで、AZD テンプレートを使って AI モデルをデプロイするための手順を包括的に説明します。
 
-> **検証ノート（2026-07-13）：** 本ガイドの AZD ワークフローは `azd` `1.27.1` で確認されています。デフォルトのサービス展開ウィンドウを超える AI 展開では、現行の AZD リリースが `azd deploy --timeout <seconds>` をサポートしています。
+> **リリースレビュー (2026-11-04):** 関連する CLI の変更は、次の内容と照らし合わせて確認しました `azd` `1.37.2`。モデルの可用性、バージョン、クォータは、引き続きリージョンとサブスクリプションに依存します。 `azd deploy --timeout <seconds>` はサービスのデプロイ期間を制御するものであり、エージェントの有効化を保証するものではありません。 [最新のリリースノートと AI 移行ガイダンス](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
 ## 目次
 
-- [モデル選択戦略](#モデル選択戦略)
-- [AIモデルのAZD設定](#aiモデルのazd設定)
-- [デプロイパターン](#デプロイパターン)
-- [モデル管理](#モデル管理)
-- [本番運用上の考慮点](#本番運用上の考慮点)
-- [監視と可観測性](#監視と可観測性)
+- [モデル選択の戦略](#model-selection-strategy)
+- [AI モデル向け AZD の構成](#azd-configuration-for-ai-models)
+- [デプロイパターン](#deployment-patterns)
+- [モデル管理](#model-management)
+- [本番環境での考慮事項](#production-considerations)
+- [監視と可観測性](#monitoring-and-observability)
 
-## モデル選択戦略
+## モデル選択の戦略
 
-### Microsoft Foundry モデル群
+### Microsoft Foundry の Azure OpenAI モデル
 
-ユースケースに応じて適切なモデルを選択してください：
+ユースケースに適したモデルを選択します。
 
-```yaml
-# azure.yaml - Model configuration
-services:
-  ai-service:
-    project: ./infra
-    host: containerapp
-    config:
-      AZURE_OPENAI_MODELS: |
-        [
-          {
-            "name": "gpt-4.1-mini",
-            "version": "2024-07-18",
-            "deployment": "gpt-4.1-mini",
-            "capacity": 10,
-            "format": "OpenAI"
-          },
-          {
-            "name": "text-embedding-3-large",
-            "version": "1",
-            "deployment": "text-embedding-3-large", 
-            "capacity": 30,
-            "format": "OpenAI"
-          }
-        ]
-```
+モデルのデプロイは Bicep で宣言します (以下)。任意の `services.*.config.AZURE_OPENAI_MODELS` 設定ではありません。AZD はこのような設定をモデルリソースのリストとして解釈しません。サービスの `project` はアプリケーションのソースを指し、 `infra/` ディレクトリを指すものではありません。
 
-### モデル容量計画
+この例では、公開済みの `gpt-4.1-mini` バージョン **`2025-04-14`** と埋め込みモデルのバージョン **`1`**. プロビジョニングの前に、モデルのバージョンとデプロイ SKU が対象リージョンと/アカウントでサポートされていることを確認してください。
 
-| モデルタイプ | ユースケース | 推奨容量 | コスト考慮点 |
+### モデルのキャパシティ計画
+
+| モデルの種類 | ユースケース | トークン需要の例 | コストに関する考慮事項 |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | チャット、Q&A | 10-50 TPM | ほとんどのワークロードでコスト効率的 |
-| gpt-4.1 | 複雑な推論 | 20-100 TPM | 高コスト、プレミアム機能に使用 |
-| text-embedding-3-large | 検索、RAG | 30-120 TPM | セマンティック検索と検索で強力なデフォルト選択肢 |
-| Whisper | 音声認識 | 10-50 TPM | オーディオ処理ワークロード向け |
+| gpt-4.1-mini | チャット、Q&A | 10,000～50,000 TPM | ワークロードのコストと品質をベンチマークで評価する |
+| gpt-4.1 | 複雑なタスク | 20,000～100,000 TPM | トークンコストに見合う品質向上があるか評価する |
+| text-embedding-3-large | 検索、RAG | 30,000～120,000 TPM | クエリのトラフィックだけでなく、データ取り込みも考慮する |
+| Whisper | 音声からテキストへの変換 | 音声の長さとリクエスト制限に基づいて計画する | テキストモデルの TPM キャパシティ計算式を適用しない |
 
-## AIモデルのAZD設定
+TPM は 1 分あたりのトークン数を意味します。これらの Standard テキストデプロイでは、ARM の `sku.capacity` 単位は **1,000 TPM**, 個々の TPM 容量ではなく、 (容量 `10` は 10,000 TPM を意味します)。RPM と TPM の比率はモデルや/デプロイの種類によって異なります。両方の制限を [クォータのドキュメント](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic)で確認してください。これらの範囲は例であり、キャパシティの推奨値ではありません。
 
-### Bicep テンプレート設定
+## AI モデル向け AZD の構成
 
-Bicep テンプレートを通じてモデルデプロイを作成します：
+### Bicep テンプレートの構成
+
+Bicep テンプレートを使ってモデルのデプロイを作成します。
 
 ```bicep
 // infra/main.bicep
+param openAiAccountName string
+param location string = resourceGroup().location
+
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
@@ -76,7 +59,7 @@ param openAiModelDeployments array = [
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
     sku: {
       name: 'Standard'
@@ -103,6 +86,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   kind: 'OpenAI'
   properties: {
     customSubDomainName: openAiAccountName
+    disableLocalAuth: true
     networkAcls: {
       defaultAction: 'Allow'
     }
@@ -124,21 +108,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
+これはリソースグループをスコープとする <strong>開発インフラストラクチャの例</strong>, であり、完全な AZD アプリケーションテンプレートではありません。このアカウントではパブリックネットワークアクセスが許可され、呼び出し元には Entra ID の/RBAC 認証 (`Cognitive Services OpenAI User` が必要です)。本番環境では、第8章で説明するプライベートエンドポイント、DNS、アプリケーション接続が必要です。また、AZD にはメインテンプレートの/パラメーターのマッピングとアプリケーションホストのリソースも必要です。完全なデプロイには、動作するサンプルを使用してください。
+
 ### 環境変数
 
-アプリケーション環境を設定します：
+アプリケーション環境を構成します。
 
 ```bash
-# .env の設定
+# .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
 AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
+これらはアプリケーションで定義する名前です。ホストの構成に組み込んでください。以下のヘルスチェックで使用する Azure OpenAI v1 エンドポイントでは、日付付きの `api-version` クエリパラメーターは不要です。以前の `AzureOpenAI` クライアントでは必要になるため、アプリケーションで使う API 世代に従ってください。
+
 ## デプロイパターン
 
-### パターン1：単一リージョン展開
+### パターン1：単一リージョンへのデプロイ
 
 ```yaml
 # azure.yaml - Single region
@@ -146,20 +133,21 @@ services:
   ai-app:
     project: ./src
     host: containerapp
-    config:
+    env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
       AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
 ```
 
-最適用途：
-- 開発およびテスト
+最適な用途：
+- 開発とテスト
 - 単一市場向けアプリケーション
-- コスト最適化
+- コストの最適化
 
-### パターン2：マルチリージョン展開
+### パターン2：複数リージョンへのデプロイ
 
 ```bicep
-// Multi-region deployment
+// Illustrative fragment: extend the complete account declaration above.
+// Each region must support the selected model/SKU and have quota.
 param regions array = ['eastus2', 'westus2', 'francecentral']
 
 resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [for region in regions: {
@@ -169,14 +157,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-最適用途：
+省略されているアカウントのプロパティ/では SKU の指定が必要です。この断片は、そのままではデプロイできません。各アカウントにモデルをデプロイし、ルーティング、/フェールオーバー、データ所在地の制御は別途実装してください。
+
+最適な用途：
 - グローバルアプリケーション
-- 高可用性要件
+- 高可用性の要件
 - 負荷分散
 
-### パターン3：ハイブリッド展開
+### パターン3：ハイブリッドデプロイ
 
-Microsoft Foundry モデルと他の AI サービスを組み合わせます：
+Microsoft Foundry Models と他の AI サービスを組み合わせます。
+
+以下の断片では、名前と `location` が、含まれるテンプレート内で指定されていることを前提としています。
 
 ```bicep
 // Hybrid AI services
@@ -209,14 +201,14 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### バージョン管理
 
-AZD 設定内でモデルバージョンを追跡します：
+アプリケーションの構成または IaC でモデルのバージョンを管理します。この JSON は、 <strong>アプリケーションで定義する例</strong>, であり、組み込みの AZD モデルスキーマではありません。フォールバックは明示的に実装してデプロイする必要があります。
 
 ```json
 {
   "models": {
     "chat": {
       "name": "gpt-4.1-mini",
-      "version": "2024-07-18",
+      "version": "2025-04-14",
       "fallback": "gpt-4.1"
     },
     "embedding": {
@@ -227,27 +219,27 @@ AZD 設定内でモデルバージョンを追跡します：
 }
 ```
 
-### モデル更新
+### モデルの更新
 
-モデル更新に AZD フックを使います：
+AZD フックを使って読み取り専用の可用性チェックを行い、その後 IaC を更新してプロビジョニングします。
 
 ```bash
 #!/bin/bash
-# hooks/predeploy.sh
+# Illustrative hooks/check-model.sh (requires Azure CLI login and these variables)
 
 echo "Checking model availability..."
 az cognitiveservices account list-models \
-  --name $AZURE_OPENAI_ACCOUNT_NAME \
-  --resource-group $AZURE_RESOURCE_GROUP \
+  --name "$AZURE_OPENAI_ACCOUNT_NAME" \
+  --resource-group "$AZURE_RESOURCE_GROUP" \
   --query "[?name=='gpt-4.1-mini']"
 
-# デプロイがデフォルトのタイムアウト時間を超える場合
-azd deploy --timeout 1800
 ```
+
+実行する `azd up` <strong>フックの外で</strong> 変更したモデルインフラストラクチャを適用してコードをデプロイします。 `azd deploy` を `predeploy` フックから呼び出さないでください。同じフックが再帰的に起動します。 `azd deploy --timeout 1800` はアプリケーションのデプロイタイムアウトを延長するものであり、Bicep リソースは更新しません。
 
 ### A/B テスト
 
-複数モデルバージョンをデプロイします：
+次のリソース例では、デプロイ名とキャパシティを選択しますが、作成するのは **1つの** デプロイであり、A/B テストではありません。実際に実験を行うには、異なる2つのデプロイリソースをプロビジョニングし、リクエストの一定割合をそれぞれにルーティングして、品質、レイテンシ、コストを比較します。次の値は `openAi` アカウントの例にあるものを前提とします。
 
 ```bicep
 param enableABTesting bool = false
@@ -259,7 +251,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
@@ -269,14 +261,15 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 }
 ```
 
-## 本番運用上の考慮点
+## 本番環境での考慮事項
 
-### 容量計画
+### キャパシティ計画
 
-使用パターンに基づく必要容量を計算します：
+使用パターンに基づいて必要なキャパシティを計算します。
 
 ```python
-# 容量計算の例
+# Capacity calculation example
+import math
 def calculate_required_capacity(
     requests_per_minute: int,
     avg_prompt_tokens: int,
@@ -286,9 +279,9 @@ def calculate_required_capacity(
     """Calculate required TPM capacity."""
     total_tokens_per_request = avg_prompt_tokens + avg_completion_tokens
     total_tpm = requests_per_minute * total_tokens_per_request
-    return int(total_tpm * (1 + safety_margin))
+    return math.ceil(total_tpm * (1 + safety_margin))
 
-# 使用例
+# Example usage
 required_capacity = calculate_required_capacity(
     requests_per_minute=10,
     avg_prompt_tokens=500,
@@ -298,9 +291,13 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-### オートスケール設定
+予想される出力： `Required capacity: 9100 TPM`。1,000 TPM 単位のキャパシティでは、少なくとも `10`に切り上げてから、モデル固有の RPM とサービスのレート制限推定を確認します (（要求された出力予算を含む）)。このトークン需要の推定値は、スロットリングが発生しないことを保証するものではありません。
 
-コンテナーアプリ向けのオートスケールを設定します：
+### 自動スケーリングの構成
+
+Container Apps の自動スケーリングを構成します。
+
+**部分的なリソース定義です。:** これらの `template.scale` 設定を、場所、マネージド環境、コンテナーイメージ、リソース、イングレスを含む完全な Container App にマージしてください。レプリカをスケーリングしても、モデルのクォータは増加しません。
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -336,20 +333,23 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### コスト最適化
+### コストの最適化
 
-コスト制御を実装します：
+コスト管理を実装します。
+
+**予算リソースの例です。:** を定義します `budgetStartDate` （UTC での当月初日） (例として `2026-11-01T00:00:00Z` このレビュー向けの値を使用しています)。開始日はサービスの現在の日付制約を満たす必要があります。予算アラートは遅延した請求データに基づいて通知するものであり、支出を停止するものではありません。
 
 ```bicep
+param budgetStartDate string
+
 @description('Enable cost management alerts')
 param enableCostAlerts bool = true
 
-resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCostAlerts) {
+resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCostAlerts) {
   name: 'ai-budget-alert'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 1000
@@ -370,9 +370,9 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCost
 
 ## 監視と可観測性
 
-### Application Insights 統合
+### Application Insights との統合
 
-AI ワークロードの監視を設定します：
+AI ワークロードの監視を構成します。
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -385,74 +385,45 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-// Custom metrics for AI models
-resource aiMetrics 'Microsoft.Insights/components/analyticsItems@2020-02-02' = {
-  parent: applicationInsights
-  name: 'ai-model-metrics'
-  properties: {
-    content: '''
-      customEvents
-      | where name == "AI_Model_Request"
-      | extend model = tostring(customDimensions.model)
-      | extend tokens = toint(customDimensions.tokens)
-      | extend latency = toint(customDimensions.latency_ms)
-      | summarize 
-          requests = count(),
-          avg_tokens = avg(tokens),
-          avg_latency = avg(latency)
-        by model, bin(timestamp, 5m)
-    '''
-    type: 'query'
-    scope: 'shared'
-  }
-}
 ```
+
+このリソース断片では `applicationInsightsName`, `location`と既存の `logAnalyticsWorkspace`が指定されていることを前提としています。監視機能はプロビジョニングしますが、アプリケーションのインストルメント化やカスタムメトリックの作成は行いません。
 
 ### カスタムメトリック
 
-AI固有のメトリックを追跡します：
+AI 固有のメトリックを追跡します。
+
+サポートされている [Azure Monitor OpenTelemetry ディストリビューション](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)を使用し、従来の `applicationinsights` Python SDK は使用しないでください。 `azure-monitor-opentelemetry`をインストールし、 `APPLICATIONINSIGHTS_CONNECTION_STRING`を構成して、起動時に一度だけ初期化します。
 
 ```python
-# AIモデルのカスタムテレメトリ
-import logging
-from applicationinsights import TelemetryClient
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
 
-class AITelemetry:
-    def __init__(self, instrumentation_key: str):
-        self.client = TelemetryClient(instrumentation_key)
-    
-    def track_model_request(self, model: str, tokens: int, latency_ms: int, success: bool):
-        """Track AI model request metrics."""
-        self.client.track_event(
-            'AI_Model_Request',
-            {
-                'model': model,
-                'tokens': str(tokens),
-                'latency_ms': str(latency_ms),
-                'success': str(success)
-            }
-        )
-        
-    def track_model_error(self, model: str, error_type: str, error_message: str):
-        """Track AI model errors."""
-        self.client.track_exception(
-            type=error_type,
-            value=error_message,
-            properties={
-                'model': model,
-                'component': 'ai_model'
-            }
-        )
+configure_azure_monitor()
+tracer = trace.get_tracer(__name__)
+
+def record_request(model: str, tokens: int, latency_ms: int, success: bool):
+    with tracer.start_as_current_span("AI_Model_Request") as span:
+        span.set_attribute("ai.model", model)
+        span.set_attribute("ai.tokens", tokens)
+        span.set_attribute("ai.latency_ms", latency_ms)
+        span.set_attribute("ai.success", success)
 ```
+
+これは属性の出力例であり、実際のモデル呼び出しのインストルメント化ではありません。実際のリクエストをスパンでラップして処理時間を測定し、 `dependencies`/`traces` を Application Insights で確認してください。機密データを含むプロンプト、応答、キー、未加工の例外メッセージは送信しないでください。
 
 ### ヘルスチェック
 
-AI サービスのヘルス監視を実装します：
+AI サービスの正常性監視を実装します。
+
+をインストールし、 `fastapi`, `uvicorn`, `httpx`と `azure-identity`を設定します。エンドポイントには/上記のデプロイ変数を設定し、呼び出し元に `Cognitive Services OpenAI User`を付与します。この <strong>準備完了プローブ</strong> は Entra ID を使用して Azure OpenAI v1 データプレーンにアクセスし、課金対象のモデル呼び出しを行います。 `uvicorn health:app` として保存した後、 `health.py`で実行してください。軽量なライブネスチェックは別途用意し、準備完了状態の結果をレート制限付きで/キャッシュしてください。アクセス制御なしにこのルートをパブリックに公開しないでください。
 
 ```python
-# ヘルスチェックエンドポイント
+# health.py
+import os
 from fastapi import FastAPI, HTTPException
 import httpx
+from azure.identity.aio import DefaultAzureCredential
 
 app = FastAPI()
 
@@ -460,44 +431,50 @@ app = FastAPI()
 async def check_ai_models():
     """Check AI model availability."""
     try:
-        # OpenAI接続のテスト
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/deployments",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
+        async with DefaultAzureCredential() as credential:
+            token = await credential.get_token("https://ai.azure.com/.default")
+        endpoint = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/")
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(
+                f"{endpoint}/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {token.token}"},
+                json={
+                    "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
+                    "messages": [{"role": "user", "content": "Reply OK."}],
+                    "max_completion_tokens": 8,
+                },
             )
-            
-        if response.status_code == 200:
-            return {"status": "healthy", "models": response.json()}
-        else:
-            raise HTTPException(status_code=503, detail="AI models unavailable")
-            
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Health check failed: {str(e)}")
+        response.raise_for_status()
+        return {"status": "healthy"}
+    except Exception:
+        # Record sanitized internal diagnostics, not service responses/tokens.
+        raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
+
+想定される結果： `GET /health/ai-models` は、構成済みのチャットデプロイが利用可能な場合に `200 {"status":"healthy"}` を返し、 `503` 上流の詳細情報は開示しません。デプロイの一覧表示は管理プレーンの操作であり、有効なデータプレーンのヘルスプローブではありません。
 
 ## 次のステップ
 
-1. **サービス統合パターンのために [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md) を確認する**
-2. **実践経験のために [AI Workshop Lab](ai-workshop-lab.md) を完了する**
-3. **企業向け展開のために [Production AI Practices](production-ai-practices.md) を実装する**
-4. **一般的な問題のために [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md) を参照する**
+1. **次のガイドを確認してください： [Microsoft Foundry 統合ガイド](microsoft-foundry-integration.md)** サービス統合パターンを確認できます
+2. **次のラボを完了してください： [AI ワークショップラボ](ai-workshop-lab.md)** 実践的な経験を積めます
+3. **次を実装してください： [本番環境向け AI プラクティス](../chapter-08-production/production-ai-practices.md)** エンタープライズへのデプロイに備えられます
+4. **次のガイドをご覧ください： [AI トラブルシューティングガイド](../chapter-07-troubleshooting/ai-troubleshooting.md)** 一般的な問題を確認できます
 
-## 参考資料
+## リソース
 
-- [Microsoft Foundry Models モデルの可用性](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI ドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Microsoft Foundry Models のモデル可用性](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Azure Developer CLI のドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
 - [Container Apps のスケーリング](https://learn.microsoft.com/azure/container-apps/scale-app)
 - [AI モデルのコスト最適化](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [初心者向けAZD](../../README.md)
-- **📖 現在の章**: 第2章 - AIファースト開発
-- **⬅️ 前へ**: [Microsoft Foundry 統合](microsoft-foundry-integration.md)
-- **➡️ 次へ**: [AIワークショップ・ラボ](ai-workshop-lab.md)
-- **🚀 次の章**: [第3章: 設定](../chapter-03-configuration/configuration.md)
+- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📖 現在の章**: 第2章 - AI ファースト開発
+- **⬅️ 前へ**: [AI エージェント](agents.md)
+- **➡️ 次へ**: [AI ワークショップラボ](ai-workshop-lab.md)
+- **🚀 次の章**: [第3章：構成](../chapter-03-configuration/configuration.md)
 
 ---
 

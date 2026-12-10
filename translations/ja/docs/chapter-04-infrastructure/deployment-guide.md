@@ -1,135 +1,140 @@
-# デプロイガイド - AZD デプロイの習得
+# デプロイガイド - AZDデプロイをマスターする
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD入門](../../README.md)
-- **📖 現在の章**: 第4章 - Infrastructure as Code（IaC）とデプロイメント
-- **⬅️ 前の章**: [第3章: 構成（Configuration）](../chapter-03-configuration/configuration.md)
+- **📚 コースホーム**: [初心者のためのAZD](../../README.md)
+- **📖 現在の章**: 第4章 - Infrastructure as Codeとデプロイ
+- **⬅️ 前の章**: [第3章：構成](../chapter-03-configuration/configuration.md)
 - **➡️ 次へ**: [リソースのプロビジョニング](provisioning.md)
-- **🧩 この章の他のトピック**: [独自のテンプレートを作成する](custom-templates.md)
-- **🚀 次の章**: [第5章: マルチエージェントAIソリューション](../../examples/retail-scenario.md)
+- **🧩 この章の他の内容**: [独自のテンプレートの作成](custom-templates.md)
+- **🚀 次の章**: [第5章：マルチエージェントAIソリューション](../../examples/retail-scenario.md)
 
 ## はじめに
 
-この総合ガイドでは、Azure Developer CLI を使用したアプリケーションのデプロイに関して、単純なワンコマンドデプロイからカスタムフック、複数環境、CI/CD 統合を伴う本番シナリオまで、必要なすべてを取り扱います。実践的な例とベストプラクティスでデプロイライフサイクルを習得しましょう。
+> 次のバージョンに照らしてレビュー済み： `azd 1.37.2` (2026年11月)。コマンドにはBashを使用し、JSONの例には次のツールが必要です： `jq`。明示的に初期化するtodo演習を除き、高度な例は <strong>統合用の断片</strong>: です。ソース、インフラ、テスト、スクリプトは各自で用意してください。このレビューではAzureへのデプロイは実行していません。
+
+この包括的なガイドでは、Azure Developer CLIを使ったアプリケーションのデプロイについて、基本的な単一コマンドでのデプロイから、カスタムフック、複数環境、CI/CD統合を伴う高度な本番シナリオまで、必要な知識を網羅します。実践的な例とベストプラクティスを通じて、デプロイのライフサイクル全体を習得しましょう。
 
 ## 学習目標
 
-このガイドを完了すると、以下を達成できます:
-- Azure Developer CLI のすべてのデプロイコマンドとワークフローを習得する
-- プロビジョニングからモニタリングまでの完全なデプロイライフサイクルを理解する
-- デプロイ前後の自動化のためのカスタムフックを実装する
-- 環境固有のパラメータを用いた複数環境の構成を行う
-- ブルーグリーンやカナリアなどの高度なデプロイ戦略を設定する
-- azd デプロイを CI/CD パイプラインや DevOps ワークフローに統合する
+このガイドを修了すると、次のことを学べます：
+- Azure Developer CLIのすべてのデプロイコマンドとワークフローを習得する
+- プロビジョニングから監視まで、デプロイのライフサイクル全体を理解する
+- デプロイ前後の自動化のためにカスタムデプロイフックを実装する
+- 環境固有のパラメーターを使って複数の環境を構成する
+- ブルーグリーンデプロイやカナリアデプロイなど、高度なデプロイ戦略を設定する
+- azdのデプロイをCI/CDパイプラインやDevOpsワークフローと統合する
 
 ## 学習成果
 
-完了後、以下ができるようになります:
-- すべての `azd` デプロイワークフローを単独で実行およびトラブルシュートする
-- フックを用いたカスタムデプロイ自動化を設計・実装する
-- 適切なセキュリティとモニタリングを備えた本番対応デプロイを構成する
-- 複雑なマルチ環境デプロイシナリオを管理する
-- デプロイパフォーマンスを最適化し、ロールバック戦略を実装する
-- `azd` デプロイをエンタープライズの DevOps 実践に統合する
+修了後は、次のことができるようになります：
+- すべてのazdデプロイワークフローを独力で実行し、トラブルシューティングする
+- フックを使ったカスタムデプロイ自動化を設計・実装する
+- 適切なセキュリティと監視を備えた本番対応のデプロイを構成する
+- 複雑なマルチ環境のデプロイシナリオを管理する
+- デプロイのパフォーマンスを最適化し、ロールバック戦略を実装する
+- azdのデプロイを企業のDevOpsプラクティスに統合する
 
 ## デプロイの概要
 
-Azure Developer CLI はいくつかのデプロイコマンドを提供します:
-- `azd up` - 完全ワークフロー（プロビジョン + デプロイ）
-- `azd provision` - Azure リソースの作成/更新のみ
+Azure Developer CLIには、いくつかのデプロイコマンドがあります：
+- `azd up` - 完全なワークフロー (プロビジョニング＋デプロイ)
+- `azd provision` - Azureリソースの作成/更新のみ
 - `azd deploy` - アプリケーションコードのデプロイのみ
 - `azd package` - アプリケーションのビルドとパッケージ化
 
 ## 基本的なデプロイワークフロー
 
-### デプロイの完了 (azd up)
-新規プロジェクトで最も一般的なワークフロー:
+### 完全なデプロイ (azd up)
+新規プロジェクトで最も一般的なワークフロー：
 ```bash
-# すべてを最初からデプロイする
+# Deploy everything from scratch
 azd up
 
-# 特定の環境でデプロイする
+# Deploy with specific environment
 azd up --environment production
 
-# カスタムパラメータでデプロイする
-azd up --parameter location=westus2 --parameter sku=P1v2
+# Configure a location for the selected environment before first provisioning
+azd env set AZURE_LOCATION westus2
+# SKU changes must be wired into your template's parameter file/Bicep.
+azd up
 ```
 
-### インフラストラクチャのみのデプロイ
-Azure リソースだけを更新する必要がある場合:
+### インフラのみのデプロイ
+Azureリソースだけを更新する場合：
 ```bash
-# インフラをプロビジョニング/更新する
+# Provision/update infrastructure
 azd provision
 
-# 変更をプレビューするためにドライランでプロビジョニングする
+# Provision with dry-run to preview changes
 azd provision --preview
 
-# 特定のサービスをプロビジョニングする
-azd provision --service database
+# Provisioning applies infrastructure, not an azure.yaml service selection.
+# In a configured layered project, use: azd provision <layer-name>
 ```
 
 ### コードのみのデプロイ
-アプリケーションの素早い更新の場合:
+アプリケーションを素早く更新する場合：
 ```bash
-# すべてのサービスをデプロイする
+# Deploy all services
 azd deploy
 
-# 期待される出力:
-# サービスをデプロイしています (azd deploy)
-# - web: デプロイ中... 完了
-# - api: デプロイ中... 完了
-# 成功: デプロイは2分15秒で完了しました
+# Expected output:
+# Deploying services (azd deploy)
+# - web: Deploying... Done
+# - api: Deploying... Done
+# SUCCESS: Your deployment completed in 2 minutes 15 seconds
 
-# 特定のサービスをデプロイする
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# カスタムビルド引数でデプロイする
-azd deploy --service api --build-arg NODE_ENV=production
+# Docker build arguments belong in azure.yaml: services.api.docker.buildArgs
+# They are not an azd deploy --build-arg flag.
 
-# デプロイを検証する
+# Verify deployment
 azd show --output json | jq '.services'
 ```
 
 ### ✅ デプロイの検証
 
-デプロイ後は必ず成功を確認してください:
+デプロイ後は必ず成功を確認します：
 
 ```bash
-# すべてのサービスが稼働していることを確認する
+# Inspect configured service targets and ingress URLs (not a health check)
 azd show
 
-# ヘルスエンドポイントをテストする
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Test health endpoints
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
-curl -f "$WEB_URL/health" || echo "❌ Web health check failed"
-curl -f "$API_URL/health" || echo "❌ API health check failed"
+curl -f "$WEB_URL" || { echo "❌ Web request failed"; exit 1; }
+# For the todo-nodejs-mongo template, /lists exists; /health does not.
+curl -f "$API_URL/lists" || { echo "❌ API request failed"; exit 1; }
 
-# エラーを監視する（既定ではブラウザで開く）
+# Monitor for errors (opens in browser by default)
 azd monitor --logs
 ```
 
-**成功基準：**
-- ✅ すべてのサービスが「Running」ステータスを示している
-- ✅ ヘルスエンドポイントが HTTP 200 を返す
+**成功条件:**
+- ✅ `azd show` が想定されるサービスのターゲット/URLを解決する
+- ✅ 実際のアプリケーションルートへのリクエストが、期待されるステータスと本文を返す
 - ✅ 過去5分間にエラーログがない
 - ✅ アプリケーションがテストリクエストに応答する
 
-## 🏗️ デプロイプロセスの理解
+## 🏗️ デプロイプロセスを理解する
 
-### フックが初めてですか？ここから始めましょう
+### フックが初めての方はこちら
 
-<strong>フック</strong>は、azd がデプロイ処理の特定のタイミング（プロビジョニングの前後、コードデプロイの前後など）で自動的に実行するコマンドです。フックを使うことで、デプロイに常につきまとう小さな作業を自動化できます：データベースのシード、マイグレーションの実行、アセットのビルド、ライブアプリのスモークテストなど。
+次の <strong>フック</strong> は、プロビジョニングやコードのデプロイの前後など、デプロイプロセスの特定のタイミングでazdが自動実行するコマンドです。データベースへの初期データ投入、マイグレーションの実行、アセットのビルド、稼働中のアプリのスモークテストなど、デプロイに伴う細かな作業を自動化できます。
 
-| フック | 実行内容… | 一般的な用途 |
+| フック | 実行タイミング | 主な用途 |
 |------|-------|------------|
-| `preprovision` | プロビジョン前に実行される | 前提条件の検証、レジストリへのログイン |
-| `postprovision` | リソース作成後に実行される | リソースの構成、データベースの設定 |
-| `predeploy` | コードデプロイ前に実行される | フロントエンド資産のビルド、ユニットテストの実行 |
-| `postdeploy` | コード公開後に実行される | DB マイグレーションの実行、エンドポイントのスモークテスト |
+| `preprovision` | リソースの作成前 | 前提条件の検証、レジストリへのログイン |
+| `postprovision` | リソースの作成後 | リソースの構成、データベースのセットアップ |
+| `predeploy` | コードのデプロイ前 | フロントエンドアセットのビルド、単体テストの実行 |
+| `postdeploy` | コードの稼働開始後 | DBマイグレーションの実行、エンドポイントのスモークテスト |
 
-フックはあなたの `azure.yaml` に記述します。以下は最小の例で、デプロイ後にメッセージを表示するだけです:
+フックは次のファイルに記述します： `azure.yaml`。以下はデプロイ後にメッセージを表示するだけの、最小限の例です：
 
 ```yaml
 # azure.yaml
@@ -139,15 +144,15 @@ hooks:
     run: echo "Deployment finished! 🎉"
 ```
 
-以上です—次回 `azd up` を実行すると、そのメッセージが自動的に表示されます。フルデプロイを行わずにフック単体で実行することもでき、テストに便利です:
+これだけです。次回、次のコマンドを実行すると `azd up`、メッセージが自動的に表示されます。また、フックを完全なデプロイなしで単独実行することもでき、テストに便利です：
 
 ```bash
 azd hooks run postdeploy
 ```
 
-以下のフェーズには、各段階での実際のフック（マイグレーション、テスト、バリデーション）を示しています。
+以下のフェーズでは、各段階で使う実用的なフック (マイグレーション、テスト、検証) を紹介します。
 
-### フェーズ 1: Pre-Provision フック
+### フェーズ1：プロビジョニング前のフック
 ```yaml
 # azure.yaml
 hooks:
@@ -161,13 +166,13 @@ hooks:
       ./scripts/setup-secrets.sh
 ```
 
-### フェーズ 2: インフラのプロビジョニング
-- インフラテンプレート（Bicep/Terraform）を読み込む
-- Azure リソースを作成または更新する
-- ネットワーキングとセキュリティを構成する
-- モニタリングとログの設定を行う
+### フェーズ2：インフラのプロビジョニング
+- インフラテンプレートを読み込む (Bicep/Terraform)
+- Azureリソースを作成または更新する
+- ネットワークとセキュリティを構成する
+- 監視とログ記録を設定する
 
-### フェーズ 3: Post-Provision フック
+### フェーズ3：プロビジョニング後のフック
 ```yaml
 hooks:
   postprovision:
@@ -180,12 +185,12 @@ hooks:
       ./scripts/configure-app-settings.ps1
 ```
 
-### フェーズ 4: アプリケーションのパッケージ化
+### フェーズ4：アプリケーションのパッケージ化
 - アプリケーションコードをビルドする
-- デプロイ用アーティファクトを作成する
-- 対象プラットフォーム向けにパッケージ化する（コンテナ、ZIP など）
+- デプロイ成果物を作成する
+- 対象プラットフォーム向けにパッケージ化する (コンテナー、ZIPファイルなど)
 
-### フェーズ 5: Pre-Deploy フック
+### フェーズ5：デプロイ前のフック
 ```yaml
 hooks:
   predeploy:
@@ -198,12 +203,12 @@ hooks:
       npm run db:migrate
 ```
 
-### フェーズ 6: アプリケーションのデプロイ
-- パッケージ化されたアプリケーションを Azure サービスにデプロイする
-- 設定を更新する
+### フェーズ6：アプリケーションのデプロイ
+- パッケージ化されたアプリケーションをAzureサービスにデプロイする
+- 構成設定を更新する
 - サービスを開始/再起動する
 
-### フェーズ 7: Post-Deploy フック
+### フェーズ7：デプロイ後のフック
 ```yaml
 hooks:
   postdeploy:
@@ -213,14 +218,14 @@ hooks:
       npm run test:integration
       
       echo "Warming up applications..."
-      curl https://${WEB_URL}/health
+      curl --fail "$WEB_URL/health"
 ```
 
 ### フックエラーの処理
 
-デフォルトでは、<strong>フックコマンドが非ゼロコードで終了すると、azd は全体の操作を停止します。</strong>これは通常望ましい挙動です—失敗したマイグレーションは壊れたアプリを出荷するよりもデプロイを止めるべきです。ただし、フックは慎重に記述する必要があります。
+デフォルトでは、 **フックコマンドがゼロ以外のコードで終了すると、azdは操作全体を停止します.** 通常はこれが望ましい動作です。マイグレーションが失敗した場合、壊れたアプリを公開せずにデプロイを停止すべきです。そのため、フックは慎重に記述する必要があります。
 
-**1. 失敗を明確かつ意図的にする。** フックは最後のコマンドが非ゼロ終了コードを返すと失敗します。シェルスクリプトでは `set -e` を追加して、最初の失敗でフックが停止するようにしてください（継続して静かに進行するのを防ぐ）:
+**1. 失敗を明確かつ意図的に扱う.** フックの最後のコマンドがゼロ以外の終了コードを返すと、フックは失敗します。シェルスクリプトに次を追加すると、 `set -e` フックはエラーを無視して続行せず、最初に失敗したコマンドで停止します：
 
 ```yaml
 hooks:
@@ -232,24 +237,24 @@ hooks:
       npm run db:migrate
 ```
 
-**2. azd を停止させずにフックの失敗を許容する。** 重要度の低いステップ（任意のキャッシュウォームアップ、ベストエフォートの通知など）には `continueOnError: true` を設定します。azd は失敗をログに残しますが処理を続行します:
+**2. azdを停止せずにフックの失敗を許容する.** 重要度の低い処理 (任意のキャッシュウォームアップや、可能な範囲で行う通知)では、次を設定します： `continueOnError: true`。azdは失敗をログに記録しますが、処理を続行します：
 
 ```yaml
 hooks:
   postdeploy:
     shell: sh
     continueOnError: true         # a failure here won't fail 'azd up'
-    run: curl -f https://${WEB_URL}/warmup || echo "Warm-up skipped"
+    run: curl -f "$WEB_URL/warmup"
 ```
 
-**3. フル実行の前にフックを単独でテストする。** デバッグのために `azd up` を実行する必要はありません—フックを単体で実行して迅速に反復できます:
+**3. 完全な実行前にフックを単独でテストする.** フックのデバッグに次のコマンドを実行する必要はありません： `azd up` 。単独で実行して素早く修正を繰り返せます：
 
 ```bash
-azd hooks run predeploy          # predeploy フックだけを実行します
+azd hooks run predeploy          # runs the matching project/service hooks
 azd hooks run postdeploy --service api
 ```
 
-**4. OS 固有のシェルに注意する。** `shell: pwsh` を使用するフックは、実行マシン（CI エージェント含む）に PowerShell がインストールされている必要があります。最も広い互換性を得るには `shell: sh` を使用するか、`windows` と `posix` の両方のバリアントを用意してください:
+**4. OS固有のシェルに注意する.** 次を使用するフックは、 `shell: pwsh` 実行するマシンにPowerShellがインストールされている必要があります (CIエージェントを含む)。移植性を最大限に高めるには次を使うか、 `shell: sh` 両方のバージョンを用意します： `windows` と `posix` ：
 
 ```yaml
 hooks:
@@ -262,9 +267,9 @@ hooks:
       run: ./scripts/setup.ps1
 ```
 
-> **デバッグのコツ:** フックがローカルで動作するのに CI で失敗する場合、任意の azd コマンドを `--debug` 付きで実行すると、正確なフックのコマンドラインとその完全な出力が確認でき、非常に有用です。
+> **デバッグのヒント:** 任意のazdコマンドに次のオプションを付けて実行すると、 `--debug` フックの正確なコマンドラインと完全な出力を確認できます。フックがローカルでは動作するのにCIでは失敗する場合に非常に役立ちます。
 
-## 🎛️ デプロイ構成
+## 🎛️ デプロイの構成
 
 ### サービス固有のデプロイ設定
 ```yaml
@@ -273,43 +278,43 @@ services:
   web:
     project: ./src/web
     host: staticwebapp
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    dist: dist
     
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
     env:
-      - name: NODE_ENV
-        value: production
-      - name: API_VERSION
-        value: "1.0.0"
+      NODE_ENV: production
+      API_VERSION: "1.0.0"
         
   worker:
     project: ./src/worker
     host: function
-    runtime: node
-    buildCommand: npm install --production
+    language: js
 ```
 
 ### 環境固有の構成
+
+これらはローカルのazd値にすぎません。インフラ/実行時の構成に明示的にマッピングしてください。 `NODE_ENV` は通常、次の値です： `production` 。これはステージングへのデプロイを含む、デプロイ済みのNodeアプリに適用されます。デプロイステージの区別には、別のアプリ固有変数を使用してください。
+
 ```bash
-# 開発環境
+# Development environment
 azd env set NODE_ENV development
 azd env set DEBUG true
 azd env set LOG_LEVEL debug
 
-# ステージング環境
+# Staging environment
 azd env new staging
-azd env set NODE_ENV staging
+azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL info
 
-# 本番環境
+# Production environment
 azd env new production
 azd env set NODE_ENV production
 azd env set DEBUG false
@@ -354,52 +359,53 @@ services:
     host: function
 ```
 
-### ブルーグリーンデプロイメント
+### ブルーグリーンデプロイ
+
+**運用イメージの例:** 両方の環境、共有のトラフィックルーティング層、および以下の2つのスクリプトを自分で用意する必要があります。azdはトラフィックの切り替えやロールバックの準備状況の検証を自動では行いません。blueがテストに合格し、ロールバックが不要になるまでgreenを維持してください。
+
 ```bash
-# ブルー環境を作成する
+# Create blue environment
 azd env new production-blue
 azd up --environment production-blue
 
-# ブルー環境をテストする
+# Test blue environment
 ./scripts/test-environment.sh production-blue
 
-# トラフィックをブルーに切り替える（DNS/ロードバランサーを手動で更新）
+# Switch traffic to blue (manual DNS/load balancer update)
 ./scripts/switch-traffic.sh production-blue
 
-# グリーン環境をクリーンアップする
+# Clean up green environment
 azd env select production-green
 azd down --force
 ```
 
-### カナリアデプロイメント
-```yaml
-# azure.yaml - Configure traffic splitting
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    trafficSplit:
-      - revision: stable
-        percentage: 90
-      - revision: canary
-        percentage: 10
+### カナリアデプロイ
+```bash
+# Requires an existing Container App in multiple-revision mode and two
+# ready revisions. Replace placeholders with actual revision names.
+az containerapp ingress traffic set \
+  --name "<app-name>" --resource-group "<rg-name>" \
+  --revision-weight "<stable-revision>=90" "<canary-revision>=10"
 ```
 
-### ステージドデプロイメント
+トラフィックの分割はContainer Appsの構成 (BicepまたはAzure CLI)で行うもので、次の `azure.yaml` `trafficSplit` プロパティではありません。プレビュー/プロビジョニングとその後のデプロイでは、選択したリビジョンモードとルーティングルールを維持する必要があります。
+
+### 段階的デプロイ
 ```bash
 #!/bin/bash
 # deploy-staged.sh
+set -e
 
 echo "Deploying to development..."
 azd env select dev
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running dev tests..."
 ./scripts/test-environment.sh dev
 
 echo "Deploying to staging..."
 azd env select staging
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running staging tests..."
 ./scripts/test-environment.sh staging
@@ -409,43 +415,38 @@ read -p "Deploy to production? (y/N): " confirm
 if [[ $confirm == [yY] ]]; then
     echo "Deploying to production..."
     azd env select production
-    azd up --confirm-with-no-prompt
+    azd up --no-prompt
     
     echo "Running production smoke tests..."
     ./scripts/test-environment.sh production
 fi
 ```
 
-## 🐳 コンテナデプロイ
+## 🐳 コンテナーのデプロイ
 
-### Container App のデプロイ
+### Container Appのデプロイ
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        BUILD_VERSION: ${BUILD_VERSION}
-        NODE_ENV: production
+        - BUILD_VERSION=${BUILD_VERSION}
+        - NODE_ENV=production
     env:
-      - name: DATABASE_URL
-        value: ${DATABASE_URL}
-    secrets:
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-    scale:
-      minReplicas: 1
-      maxReplicas: 10
+      NODE_ENV: production
 ```
 
-### マルチステージ Dockerfile の最適化
+実行時のシークレットは次を使って構成し、 `configuration.secrets`/`secretRef` (またはKey Vault参照) スケーリングはContainer Appインフラ内で次を使って構成します： `template.scale` 。サービスレベルの次のプロパティを勝手に作成してはなりません： `secrets` または `scale` 。対象ファイル： `azure.yaml`.
+
+### マルチステージDockerfileの最適化
 ```dockerfile
 # Dockerfile
-FROM node:18-alpine AS base
+FROM node:22-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 
@@ -455,11 +456,12 @@ COPY . .
 CMD ["npm", "run", "dev"]
 
 FROM base AS build
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npm run build
+RUN npm prune --omit=dev
 
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
@@ -468,79 +470,91 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-## ⚡ パフォーマンス最適化
+## ⚡ パフォーマンスの最適化
 
 ### サービス固有のデプロイ
 ```bash
-# 迅速な反復のために特定のサービスをデプロイする
-azd deploy --service web
-azd deploy --service api
+# Deploy a specific service for faster iteration
+azd deploy web
+azd deploy api
 
-# すべてのサービスをデプロイする
+# Deploy all services
 azd deploy
 ```
 
 ### ビルドキャッシュ
 ```yaml
-# azure.yaml - Configure build commands
+# azure.yaml fragment - assumes package.json has a build script
 services:
   web:
     project: ./src/web
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    host: appservice
+    dist: dist
 ```
 
-### 効率的なコードデプロイ
+標準のNodeワークフローはパッケージスクリプトを使用します。サービスの `prepackage` フックで必要なステップを追加できます。Dockerレイヤーのキャッシュは、サービスのビルドコマンドの定義とは別です。
+
+### 効率的なコードのデプロイ
 ```bash
-# コードのみの変更には azd up ではなく azd deploy を使用してください
-# これによりインフラのプロビジョニングがスキップされ、はるかに高速になります
+# Use azd deploy (not azd up) for code-only changes
+# This skips infrastructure provisioning and is much faster
 azd deploy
 
-# 反復を最速にするには、特定のサービスのみをデプロイしてください
-azd deploy --service api
+# Deploy specific service for fastest iteration
+azd deploy api
 ```
 
-## 🔍 デプロイモニタリング
+## 🔍 デプロイの監視
 
-### リアルタイムデプロイ監視
+### リアルタイムのデプロイ監視
 ```bash
-# アプリケーションをリアルタイムで監視する
+# Monitor application in real-time
 azd monitor --live
 
-# アプリケーションのログを表示する
+# View application logs
 azd monitor --logs
 
-# デプロイ状況を確認する
+# Check deployment status
 azd show
 ```
 
 ### ヘルスチェック
-```yaml
-# azure.yaml - Configure health checks
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    healthCheck:
-      path: /health
-      interval: 30s
-      timeout: 10s
-      retries: 3
+```bicep
+// Partial Container App container definition:
+// merge into properties.template.containers[] in your Bicep resource.
+probes: [
+  {
+    type: 'Readiness'
+    httpGet: {
+      path: '/health'
+      port: 3000
+      scheme: 'HTTP'
+    }
+    initialDelaySeconds: 10
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  }
+]
 ```
+
+アプリは次を実装する必要があります： `/health`。これはazdによって自動的に提供されるものではありません。汎用の次の `azure.yaml` `healthCheck` サービスプロパティは存在しません。
 
 ### デプロイ後の検証
 ```bash
 #!/bin/bash
 # scripts/validate-deployment.sh
+set -e
 
 echo "Validating deployment..."
 
-# アプリケーションの正常性を確認する
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Check application health
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
 echo "Testing web application..."
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Web application is healthy"
 else
     echo "❌ Web application health check failed"
@@ -548,7 +562,7 @@ else
 fi
 
 echo "Testing API..."
-if curl -f "$API_URL/health"; then
+if curl -f "$API_URL/lists"; then
     echo "✅ API is healthy"
 else
     echo "❌ API health check failed"
@@ -561,85 +575,55 @@ npm run test:integration
 echo "✅ Deployment validation completed successfully"
 ```
 
-## 🔐 セキュリティに関する考慮事項
+## 🔐 セキュリティ上の考慮事項
 
 ### シークレット管理
 ```bash
-# シークレットを安全に保存する
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set JWT_SECRET "$(openssl rand -base64 64)" --secret
-azd env set API_KEY "your-api-key" --secret
-
-# azure.yaml内のシークレットを参照する
+# Interactive Key Vault reference setup; requires appropriate vault permissions
+azd env set-secret DATABASE_PASSWORD
+azd env set-secret JWT_SECRET
+azd env set-secret API_KEY
 ```
 
-```yaml
-services:
-  api:
-    secrets:
-      - name: database-password
-        value: ${DATABASE_PASSWORD}
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-```
+`azd env set ... --secret` は無効です。通常の環境値はローカルに平文で保存されるため、読み取りコマンドがそれらをマスクするとは限りません。上記のコマンドはKey Vault参照を保存しますが、インフラ/アプリケーション側でシークレットを利用し、実行時IDにアクセス権を付与する必要があります。
 
 ### ネットワークセキュリティ
-```yaml
-# azure.yaml - Configure network security
-infra:
-  parameters:
-    enablePrivateEndpoints: true
-    allowedIPs:
-      - "203.0.113.0/24"  # Office IP range
-      - "198.51.100.0/24" # VPN IP range
-```
+Bicepでネットワークパラメーターを宣言して使用し、次のファイルでマッピングします： `infra/main.parameters.json`。汎用の `infra.parameters` オーバーレイは、次のファイルには存在しません： `azure.yaml`。ドキュメント用のアドレス範囲の例である `203.0.113.0/24` と `198.51.100.0/24` は実際のオフィス/VPNネットワークではありません。承認済みのネットワーク範囲に置き換えてください。
 
-### アイデンティティとアクセス管理
-```yaml
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    identity:
-      type: systemAssigned
-    keyVault:
-      - name: app-secrets
-        secrets:
-          - database-connection
-          - external-api-key
-```
+### IDとアクセス管理
+Container Appの次の設定をBicepで有効にし、 `identity` 必要なKey Vaultデータプレーンロールをコンテナーのスコープで割り当てます。そのリソースで、名前付きのKey Vaultを利用したシークレットと実行時参照を構成してください。 `identity` と `keyVault` は汎用のazdサービスプロパティではありません。次を参照してください： [認証とマネージドID](../chapter-03-configuration/authsecurity.md).
 
 ## 🚨 ロールバック戦略
 
-### クイックロールバック
+### 迅速なロールバック
 ```bash
-# AZDには組み込みのロールバック機能がありません。推奨される方法:
+# AZD doesn't have built-in rollback. Recommended approaches:
 
-# オプション1: Gitから再デプロイ（推奨）
-git revert HEAD  # 問題のあるコミットを元に戻す
+# Option 1: Redeploy from Git (recommended)
+git revert HEAD  # Revert the problematic commit
 git push
 azd deploy
 
-# オプション2: 特定のコミットを再デプロイする
-git checkout <previous-commit-hash>
+# Option 2: Redeploy specific commit
+git checkout "<previous-commit-hash>"
 azd deploy
 git checkout main
 ```
 
 ### インフラのロールバック
 ```bash
-# 適用前にインフラの変更をプレビューする
+# Preview infrastructure changes before applying
 azd provision --preview
 
-# インフラのロールバックにはバージョン管理を使用する:
-git revert HEAD  # インフラの変更を元に戻す
-azd provision    # 以前のインフラ状態を適用する
+# For infrastructure rollback, use version control:
+git revert HEAD  # Revert infrastructure changes
+azd provision    # Apply previous infrastructure state
 ```
 
 ### データベースマイグレーションのロールバック
 ```bash
 #!/bin/bash
-# scripts/データベースのロールバック.sh
+# scripts/rollback-database.sh
 
 echo "Rolling back database migrations..."
 npm run db:rollback
@@ -650,17 +634,17 @@ npm run db:validate
 echo "Database rollback completed"
 ```
 
-## 📊 デプロイ指標
+## 📊 デプロイメトリクス
 
 ### デプロイパフォーマンスの追跡
 ```bash
-# 現在のデプロイ状況を表示
+# View current deployment status
 azd show
 
-# Application Insightsでアプリケーションを監視する
+# Monitor application with Application Insights
 azd monitor --overview
 
-# ライブメトリクスを表示
+# View live metrics
 azd monitor --live
 ```
 
@@ -685,28 +669,28 @@ hooks:
 
 ### 1. 環境の一貫性
 ```bash
-# 命名を一貫させる
+# Use consistent naming
 azd env new dev-$(whoami)
 azd env new staging-$(git rev-parse --short HEAD)
 azd env new production-v1
 
-# 環境の整合性を維持する
+# Maintain environment parity
 ./scripts/sync-environments.sh
 ```
 
 ### 2. インフラの検証
 ```bash
-# 展開前にインフラの変更をプレビューする
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# ARM/Bicep のリンティングを使用する
+# Use ARM/Bicep linting
 az bicep lint --file infra/main.bicep
 
-# Bicep の構文を検証する
+# Validate Bicep syntax
 az bicep build --file infra/main.bicep
 ```
 
-### 3. テストとの統合
+### 3. テストの統合
 ```yaml
 hooks:
   predeploy:
@@ -735,9 +719,9 @@ hooks:
       npm run test:smoke
 ```
 
-### 4. ドキュメントとログ
+### 4. ドキュメントとログ記録
 ```bash
-# デプロイ手順を文書化する
+# Document deployment procedures
 echo "# Deployment Log - $(date)" >> DEPLOYMENT.md
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)" >> DEPLOYMENT.md
 echo "Services deployed: $(azd show --output json | jq -r '.services | keys | join(", ")')" >> DEPLOYMENT.md
@@ -745,64 +729,70 @@ echo "Services deployed: $(azd show --output json | jq -r '.services | keys | jo
 
 ## 次のステップ
 
-- [リソースのプロビジョニング](provisioning.md) - インフラ管理の詳細解説
-- [導入前計画](../chapter-06-pre-deployment/capacity-planning.md) - デプロイ戦略の計画
-- [よくある問題](../chapter-07-troubleshooting/common-issues.md) - デプロイの問題解決
-- [ベストプラクティス](../chapter-07-troubleshooting/debugging.md) - 本番対応のデプロイ戦略
+- [リソースのプロビジョニング](provisioning.md) - インフラ管理を深く学ぶ
+- [デプロイ前の計画](../chapter-06-pre-deployment/capacity-planning.md) - デプロイ戦略を計画する
+- [よくある問題](../chapter-07-troubleshooting/common-issues.md) - デプロイの問題を解決する
+- [ベストプラクティス](../chapter-07-troubleshooting/debugging.md) - 本番環境に対応したデプロイ戦略
 
-## 🎯 ハンズオンデプロイ演習
+## 🎯 デプロイのハンズオン演習
 
-### 演習 1: インクリメンタルデプロイワークフロー（20 分）
-**ゴール**: フルデプロイとインクリメンタルデプロイの違いを習得する
+### 演習1：増分デプロイワークフロー (20分)
+<strong>目標</strong>: 完全デプロイと増分デプロイの違いを習得する
+
+**開始条件:** Bash、Node.js 22、Git、azdへのサインイン、およびデプロイ権限を持つAzureサブスクリプション。新しいディレクトリで実行してください。課金対象のApp Service/Cosmos DBリソースが作成されます。所要時間はリージョンとテンプレートによって異なります。
 
 ```bash
-# 初期デプロイ
+# Initial deployment
 mkdir deployment-practice && cd deployment-practice
-azd init --template todo-nodejs-mongo
-azd up
+azd init --template todo-nodejs-mongo .
+time azd up
 
-# 初期デプロイの時刻を記録する
+# Record initial deployment time
 echo "Full deployment: $(date)" > deployment-log.txt
 
-# コードに変更を加える
-echo "// Updated $(date)" >> src/api/src/server.js
+# Make a code change
+echo "// Updated $(date)" >> src/api/src/index.ts
 
-# コードのみをデプロイする（高速）
+# Deploy only code (fast)
 time azd deploy
 echo "Code-only deployment: $(date)" >> deployment-log.txt
 
-# 時間を比較する
+# Compare times
 cat deployment-log.txt
 
-# クリーンアップする
+# Clean up
 azd down --force --purge
 ```
 
-**成功基準：**
-- [ ] フルデプロイが 5-15 分で完了する
-- [ ] コードのみのデプロイが 2-5 分で完了する
-- [ ] デプロイされたアプリにコード変更が反映される
-- [ ] `azd deploy` 後もインフラは変更されない
+**成功条件:**
+- [ ] 両方のコマンドの経過時間を記録する (所要時間は保証されません)
+- [ ] 両方のコマンドが正常に完了する
+- [ ] APIが正常に機能し続ける。コメントのみの編集はUI上の変更としては見えない
+- [ ] 次の実行後にインフラが変更されていない： `azd deploy`
 
-学習成果：コード変更では `azd deploy` は `azd up` より 50-70% 速い
+<strong>学習成果</strong>: `azd deploy` はインフラのプロビジョニングをスキップします。一定の割合で高速化すると決めつけず、実測時間を比較してください。
 
-### 演習 2: カスタムデプロイフック（30 分）
-**ゴール**: デプロイ前後の自動化を実装する
+### 演習2：カスタムデプロイフック (30分)
+<strong>目標</strong>: デプロイ前後の自動化を実装する
+
+**開始条件:** 上記で初期化した `deployment-practice` プロジェクト。クリーンアップ済みの場合は、コードのみのデプロイをテストする前に次を再度実行してください： `azd up` 。以下の検証では、存在しないルートの `test:unit` スクリプトではなく、APIの実際のビルドスクリプトを使用します。テンプレートのAPIテストには構成済みのデータベースアクセスが必要で、独立した単体テストではありません。
 
 ```bash
-# デプロイ前の検証スクリプトを作成する
+# Create pre-deploy validation script
 mkdir -p scripts
 cat > scripts/pre-deploy-check.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "⚠️ Running pre-deployment checks..."
 
-# テストが通るか確認する
-if ! npm run test:unit; then
-    echo "❌ Tests failed! Aborting deployment."
+# Install API dependencies and check its actual lint/TypeScript build
+npm --prefix src/api ci
+if ! npm --prefix src/api run build; then
+    echo "❌ Build validation failed! Aborting deployment."
     exit 1
 fi
 
-# コミットされていない変更がないか確認する
+# Check for uncommitted changes
 if [[ -n $(git status -s) ]]; then
     echo "⚠️ Warning: Uncommitted changes detected"
 fi
@@ -812,14 +802,15 @@ EOF
 
 chmod +x scripts/pre-deploy-check.sh
 
-# デプロイ後のスモークテストを作成する
+# Create post-deploy smoke test
 cat > scripts/post-deploy-test.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "💨 Running smoke tests..."
 
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
 
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Health check passed!"
 else
     echo "❌ Health check failed!"
@@ -831,8 +822,11 @@ EOF
 
 chmod +x scripts/post-deploy-test.sh
 
-# azure.yamlにフックを追加する
-cat >> azure.yaml << 'EOF'
+# Merge the following into the EXISTING azure.yaml using your editor.
+# If hooks already exists, merge its children; never append a duplicate YAML key.
+```
+
+```yaml
 
 hooks:
   predeploy:
@@ -842,23 +836,26 @@ hooks:
   postdeploy:
     shell: sh
     run: ./scripts/post-deploy-test.sh
-EOF
+```
 
-# フック付きでデプロイをテストする
+```bash
+# Test deployment with hooks
 azd deploy
 ```
 
-**成功基準：**
-- [ ] デプロイスクリプトがデプロイ前に実行される
-- [ ] テストが失敗した場合デプロイが中止される
-- [ ] デプロイ後のスモークテストでヘルスが検証される
+**成功条件:**
+- [ ] デプロイ前スクリプトがデプロイより先に実行される
+- [ ] ビルドの検証に失敗するとデプロイが中止される
+- [ ] デプロイ後のスモークテストで正常性が検証される
 - [ ] フックが正しい順序で実行される
 
-### 演習 3: マルチ環境デプロイ戦略（45 分）
-**ゴール**: ステージドデプロイワークフロー（dev → staging → production）を実装する
+### 演習3：マルチ環境デプロイ戦略 (45分)
+<strong>目標</strong>: 段階的デプロイワークフローを実装する (dev → staging → production)
+
+**開始地点:** 以下を備えた、初期化済みの同じ todo プロジェクト `jq`。以下の環境を、実際のサブスクリプション/とロケーションの値を使って作成します (または `AZURE_SUBSCRIPTION_ID`/`AZURE_LOCATION` それぞれに設定します) <strong>前に</strong> プロンプトなしのワークフローを実行します。不足している値を推測して補うのではなく、意図的に失敗します。実際の本番サブスクリプションではなく、使い捨てのトレーニング環境のみを使用してください。
 
 ```bash
-# デプロイ用スクリプトを作成する
+# Create deployment script
 cat > deploy-staged.sh << 'EOF'
 #!/bin/bash
 set -e
@@ -866,25 +863,25 @@ set -e
 echo "🚀 Staged Deployment Workflow"
 echo "=============================="
 
-# ステップ1: 開発環境にデプロイする
+# Step 1: Deploy to dev
 echo "
 🛠️ Step 1: Deploying to development..."
 azd env select dev
 azd up --no-prompt
 
 echo "Running dev tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# ステップ2: ステージング環境にデプロイする
+# Step 2: Deploy to staging
 echo "
 🔍 Step 2: Deploying to staging..."
 azd env select staging
 azd up --no-prompt
 
 echo "Running staging tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# ステップ3: 本番環境への手動承認
+# Step 3: Manual approval for production
 echo "
 ✅ Dev and staging deployments successful!"
 read -p "Deploy to production? (yes/no): " confirm
@@ -896,7 +893,7 @@ if [[ $confirm == "yes" ]]; then
     azd up --no-prompt
     
     echo "Running production smoke tests..."
-    curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+    curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
     
     echo "
 ✅ Production deployment completed!"
@@ -907,74 +904,90 @@ EOF
 
 chmod +x deploy-staged.sh
 
-# 環境を作成する
-azd env new dev
-azd env new staging
-azd env new production
+# Create environments
+# Reuse existing dev if you completed Exercise 1; create unused environments
+azd env select dev
+azd env new staging --subscription "<subscription-id>" --location eastus2
+azd env new production --subscription "<subscription-id>" --location eastus2
 
-# 段階的なデプロイを実行する
+# Run staged deployment
 ./deploy-staged.sh
+
+# After verification, delete each disposable deployment (review prompts)
+azd down --environment dev
+azd down --environment staging
+azd down --environment production
 ```
 
-**成功基準：**
-- [ ] Dev 環境が正常にデプロイされる
-- [ ] Staging 環境が正常にデプロイされる
-- [ ] Production には手動承認が必要である
-- [ ] すべての環境でヘルスチェックが動作している
+**成功基準:**
+- [ ] 開発環境のデプロイが正常に完了する
+- [ ] ステージング環境のデプロイが正常に完了する
+- [ ] 本番環境で手動承認が必要である
+- [ ] すべての環境でヘルスチェックが機能する
 - [ ] 必要に応じてロールバックできる
 
-### 演習 4: ロールバック戦略（25 分）
-**ゴール**: Git を使ったデプロイのロールバックを実装・テストする
+### 演習 4：ロールバック戦略 (25 分)
+<strong>目標</strong>: Git を使ったデプロイのロールバックを実装し、テストする
+
+**開始地点:** todo テンプレートの分離されたトレーニング用チェックアウトで、ベースラインのソースがすべてコミット済み、Git 作業ツリーがクリーンで、使い捨ての環境が設定済みのもの。実際の本番プロジェクトで意図的な障害を起こしてはいけません。 `APP_VERSION` 以下は、アプリに明示的に組み込まない限り、記録用にすぎません。
 
 ```bash
-# v1 をデプロイ
+# Deploy v1
 azd env set APP_VERSION "1.0.0"
 azd up
 
-# v1 のコミットハッシュを保存
+# Save v1 commit hash
 V1_COMMIT=$(git rev-parse HEAD)
 echo "v1 commit: $V1_COMMIT"
 
-# 破壊的変更を含む v2 をデプロイ
-echo "throw new Error('Intentional break')" >> src/api/src/server.js
-git add . && git commit -m "v2 with intentional break"
+# Deploy v2 with breaking change
+echo "throw new Error('Intentional break');" >> src/api/src/index.ts
+git add src/api/src/index.ts
+git commit -m "v2 with intentional break"
 azd env set APP_VERSION "2.0.0"
-azd deploy
+DEPLOY_FAILED=false
+azd deploy api || DEPLOY_FAILED=true
 
-# 障害を検出してロールバックする
-if ! curl -f $(azd show --output json | jq -r '.services.api.endpoint')/health; then
+# Detect failure and rollback
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+if [ "$DEPLOY_FAILED" = true ] || ! curl -f "$API_URL/lists"; then
     echo "❌ v2 deployment failed! Rolling back..."
     
-    # git を使ってロールバックする
+    # Rollback using git
     git revert HEAD --no-edit
     
-    # 環境をロールバックする
+    # Rollback environment
     azd env set APP_VERSION "1.0.0"
     
-    # v1 を再デプロイ
-    azd deploy
+    # Redeploy v1
+    azd deploy api
+    curl --fail "$API_URL/lists"
     
     echo "✅ Rolled back to v1.0.0"
 fi
+
+# Clean up the disposable deployment when finished
+azd down
 ```
 
-**成功基準：**
-- [ ] デプロイ失敗を検出できる
-- [ ] ロールバックスクリプトが自動実行される
+**成功基準:**
+- [ ] デプロイの失敗を検出できる
+- [ ] ロールバックスクリプトが自動的に実行される
 - [ ] アプリケーションが正常な状態に戻る
-- [ ] ロールバック後にヘルスチェックが通る
+- [ ] ロールバック後にヘルスチェックが成功する
 
 ## 📊 デプロイ指標の追跡
 
-### デプロイパフォーマンスを追跡する
+### デプロイのパフォーマンスを追跡する
 
 ```bash
-# デプロイ用のメトリクススクリプトを作成する
+# Create deployment metrics script
 cat > track-deployment.sh << 'EOF'
 #!/bin/bash
 START_TIME=$(date +%s)
 
 azd deploy "$@"
+DEPLOY_STATUS=$?
 
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
@@ -986,37 +999,38 @@ echo "Timestamp: $(date)"
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)"
 echo "Services: $(azd show --output json | jq -r '.services | keys | join(", ")')"
 
-# ファイルにログを出力する
-echo "$(date +%Y-%m-%d,%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+# Log to file
+echo "$(date +%Y-%m-%dT%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+exit "$DEPLOY_STATUS"
 EOF
 
 chmod +x track-deployment.sh
 
-# それを使う
+# Use it
 ./track-deployment.sh
 ```
 
-**メトリクスを分析する:**
+**指標を分析する:**
 ```bash
-# デプロイ履歴を表示
+# View deployment history
 cat deployment-metrics.csv
 
-# 平均デプロイ時間を計算する
+# Calculate average deployment time
 awk -F',' '{sum+=$2; count++} END {print "Average: " sum/count "s"}' deployment-metrics.csv
 ```
 
-## 追加リソース
+## その他のリソース
 
-- [Azure Developer CLI Deployment Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [Azure App Service Deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
-- [Azure Container Apps Deployment](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
-- [Azure Functions Deployment](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
+- [Azure Developer CLI のデプロイ リファレンス](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Azure App Service のデプロイ](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
+- [Azure Container Apps のデプロイ](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
+- [Azure Functions のデプロイ](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
 
 ---
 
-**ナビゲーション**
-- **前のレッスン**: [最初のプロジェクト](../chapter-01-foundation/first-project.md)
-- **次のレッスン**: [リソースのプロビジョニング](provisioning.md)
+<strong>ナビゲーション</strong>
+- <strong>前のレッスン</strong>: [最初のプロジェクト](../chapter-01-foundation/first-project.md)
+- <strong>次のレッスン</strong>: [リソースのプロビジョニング](provisioning.md)
 
 ---
 

@@ -1,74 +1,57 @@
-# Azure Developer CLI के साथ AI मॉडल तैनाती
+# Azure Developer CLI के साथ AI मॉडल परिनियोजन
 
 **अध्याय नेविगेशन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
+- **📚 कोर्स का मुखपृष्ठ**: [शुरुआती लोगों के लिए AZD](../../README.md)
 - **📖 वर्तमान अध्याय**: अध्याय 2 - AI-प्रथम विकास
-- **⬅️ पिछला**: [Microsoft Foundry Integration](microsoft-foundry-integration.md)
-- **➡️ अगला**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 अगला अध्याय**: [अध्याय 3: विन्यास](../chapter-03-configuration/configuration.md)
+- **⬅पिछला**: [AI एजेंट](agents.md)
+- **➡अगला**: [AI वर्कशॉप लैब](ai-workshop-lab.md)
+- **🚀 अगला अध्याय**: [अध्याय 3: कॉन्फ़िगरेशन](../chapter-03-configuration/configuration.md)
 
-यह गाइड AZD टेम्प्लेट्स का उपयोग करके AI मॉडलों को तैनात करने के लिए संपूर्ण निर्देश प्रदान करता है, जिसमें मॉडल चयन से लेकर उत्पादन तैनाती पैटर्न तक सब कुछ शामिल है।
+यह मार्गदर्शिका AZD टेम्पलेट का उपयोग करके AI मॉडल परिनियोजित करने के व्यापक निर्देश देती है। इसमें मॉडल चुनने से लेकर प्रोडक्शन परिनियोजन के तरीकों तक सब कुछ शामिल है।
 
-> **सत्यापन नोट (2026-07-13):** इस गाइड में AZD वर्कफ़्लो को `azd` `1.27.1` के खिलाफ जांचा गया था। उन AI तैनातियों के लिए जो डिफ़ॉल्ट सेवा तैनाती विंडो से अधिक समय लेती हैं, वर्तमान AZD रिलीज़ `azd deploy --timeout <seconds>` का समर्थन करते हैं।
+> **रिलीज़ समीक्षा (2026-11-04):** संबंधित CLI बदलावों की समीक्षा इनके आधार पर की गई: `azd` `1.37.2`; मॉडल की उपलब्धता, संस्करण और कोटा क्षेत्र तथा सदस्यता पर निर्भर रहते हैं। `azd deploy --timeout <seconds>` सेवा परिनियोजन की अवधि नियंत्रित करता है, एजेंट के सक्रिय होने की गारंटी नहीं देता। देखें [वर्तमान रिलीज़ नोट्स और AI माइग्रेशन मार्गदर्शन](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
 ## विषय-सूची
 
-- [मॉडल चयन रणनीति](#मॉडल-चयन-रणनीति)
-- [AI मॉडलों के लिए AZD विन्यास](#ai-मॉडलों-के-लिए-azd-विन्यास)
-- [तैनाती पैटर्न](#तैनाती-पैटर्न)
-- [मॉडल प्रबंधन](#मॉडल-प्रबंधन)
-- [उत्पादन विचार](#उत्पादन-विचार)
-- [मॉनिटरिंग और निरीक्षण](#मॉनिटरिंग-और-निरीक्षण)
+- [मॉडल चयन रणनीति](#model-selection-strategy)
+- [AI मॉडल के लिए AZD कॉन्फ़िगरेशन](#azd-configuration-for-ai-models)
+- [परिनियोजन के तरीके](#deployment-patterns)
+- [मॉडल प्रबंधन](#model-management)
+- [प्रोडक्शन संबंधी विचार](#production-considerations)
+- [निगरानी और अवलोकनीयता](#monitoring-and-observability)
 
 ## मॉडल चयन रणनीति
 
-### Microsoft Foundry मॉडल मॉडल
+### Microsoft Foundry में Azure OpenAI मॉडल
 
 अपने उपयोग के मामले के लिए सही मॉडल चुनें:
 
-```yaml
-# azure.yaml - Model configuration
-services:
-  ai-service:
-    project: ./infra
-    host: containerapp
-    config:
-      AZURE_OPENAI_MODELS: |
-        [
-          {
-            "name": "gpt-4.1-mini",
-            "version": "2024-07-18",
-            "deployment": "gpt-4.1-mini",
-            "capacity": 10,
-            "format": "OpenAI"
-          },
-          {
-            "name": "text-embedding-3-large",
-            "version": "1",
-            "deployment": "text-embedding-3-large", 
-            "capacity": 30,
-            "format": "OpenAI"
-          }
-        ]
-```
+Bicep में मॉडल परिनियोजन घोषित करें (नीचे)के बजाय, मनमानी `services.*.config.AZURE_OPENAI_MODELS` सेटिंग में नहीं। AZD ऐसी सेटिंग को मॉडल संसाधनों की सूची के रूप में नहीं समझता। किसी सेवा का `project` एप्लिकेशन के स्रोत की ओर संकेत करता है, उसके `infra/` डायरेक्टरी की ओर नहीं।
 
-### मॉडल क्षमता योजना
+उदाहरणों में प्रकाशित `gpt-4.1-mini` संस्करण **`2025-04-14`** और एम्बेडिंग संस्करण **`1`**. प्रावधान करने से पहले पुष्टि करें कि आपके लक्षित क्षेत्र/के खाते में मॉडल संस्करण और परिनियोजन SKU समर्थित हैं।
 
-| मॉडल प्रकार | उपयोग मामला | अनुशंसित क्षमता | लागत विचार |
+### मॉडल क्षमता की योजना
+
+| मॉडल का प्रकार | उपयोग का मामला | टोकन की अनुमानित मांग | लागत संबंधी विचार |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | चैट, प्रश्नोत्तर | 10-50 TPM | अधिकांश वर्कलोड्स के लिए किफायती |
-| gpt-4.1 | जटिल तर्क | 20-100 TPM | उच्च लागत, प्रीमियम फ़ीचर्स के लिए उपयोग करें |
-| text-embedding-3-large | सर्च, RAG | 30-120 TPM | सेमांटिक सर्च और पुनःप्राप्ति के लिए मजबूत डिफ़ॉल्ट विकल्प |
-| Whisper | भाषण से पाठ | 10-50 TPM | ऑडियो प्रोसेसिंग वर्कलोड्स के लिए |
+| gpt-4.1-mini | चैट, प्रश्नोत्तर | 10,000-50,000 TPM | अपने कार्यभार के लिए लागत और गुणवत्ता का मूल्यांकन करें |
+| gpt-4.1 | जटिल कार्य | 20,000-100,000 TPM | टोकन लागत की तुलना में गुणवत्ता में सुधार का मूल्यांकन करें |
+| text-embedding-3-large | खोज, RAG | 30,000-120,000 TPM | डेटा अंतर्ग्रहण के साथ-साथ क्वेरी ट्रैफ़िक का भी हिसाब रखें |
+| Whisper | वाक्-से-पाठ | ऑडियो अवधि और अनुरोध सीमाओं के आधार पर योजना बनाएँ | पाठ-मॉडल का TPM क्षमता सूत्र लागू न करें |
 
-## AI मॉडलों के लिए AZD विन्यास
+TPM का अर्थ है प्रति मिनट टोकन। इन Standard पाठ परिनियोजनों के लिए, ARM `sku.capacity` में **1,000-TPM इकाइयों**, अलग-अलग TPM के बजाय (क्षमता `10` का अर्थ 10,000 TPM है). RPM-से-TPM अनुपात मॉडल के अनुसार बदलते हैं/और परिनियोजन प्रकार; दोनों सीमाओं की पुष्टि करें [कोटा दस्तावेज़](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic)में। ये सीमाएँ केवल उदाहरण हैं, क्षमता निर्धारण की सिफ़ारिशें नहीं।
 
-### बाइसप टेम्प्लेट विन्यास
+## AI मॉडल के लिए AZD कॉन्फ़िगरेशन
 
-बाइसप टेम्प्लेट्स के माध्यम से मॉडल तैनाती बनाएँ:
+### Bicep टेम्पलेट कॉन्फ़िगरेशन
+
+Bicep टेम्पलेट के ज़रिए मॉडल परिनियोजन बनाएँ:
 
 ```bicep
 // infra/main.bicep
+param openAiAccountName string
+param location string = resourceGroup().location
+
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
@@ -76,7 +59,7 @@ param openAiModelDeployments array = [
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
     sku: {
       name: 'Standard'
@@ -103,6 +86,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   kind: 'OpenAI'
   properties: {
     customSubDomainName: openAiAccountName
+    disableLocalAuth: true
     networkAcls: {
       defaultAction: 'Allow'
     }
@@ -124,21 +108,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
+यह संसाधन-समूह के दायरे वाला **विकास इन्फ्रास्ट्रक्चर का उदाहरण है**, पूरा AZD एप्लिकेशन टेम्पलेट नहीं। यह खाता सार्वजनिक नेटवर्क पहुँच की अनुमति देता है और कॉल करने वालों के लिए Entra ID/RBAC प्रमाणीकरण (`Cognitive Services OpenAI User` अनिवार्य करता है). प्रोडक्शन के लिए अध्याय 8 में बताए गए निजी एंडपॉइंट, DNS और एप्लिकेशन कनेक्टिविटी की ज़रूरत है। AZD को एक मुख्य टेम्पलेट/में पैरामीटर मैपिंग और एप्लिकेशन-होस्ट संसाधन भी चाहिए; पूर्ण परिनियोजन के लिए काम करने वाले नमूने का उपयोग करें।
+
 ### पर्यावरण चर
 
-अपने एप्लिकेशन पर्यावरण को कॉन्फ़िगर करें:
+अपने एप्लिकेशन का परिवेश कॉन्फ़िगर करें:
 
 ```bash
-# .env कॉन्फ़िगरेशन
+# .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
 AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-## तैनाती पैटर्न
+ये एप्लिकेशन द्वारा परिभाषित नाम हैं; इन्हें अपने होस्ट कॉन्फ़िगरेशन से जोड़ें। नीचे स्वास्थ्य जाँच में इस्तेमाल किए गए Azure OpenAI v1 एंडपॉइंट को दिनांकित `api-version` क्वेरी पैरामीटर की ज़रूरत नहीं होती; पुराने `AzureOpenAI` क्लाइंट को इसकी ज़रूरत होती है, इसलिए अपने एप्लिकेशन में इस्तेमाल किए गए API संस्करण के अनुसार चलें।
 
-### पैटर्न 1: एकल-क्षेत्र तैनाती
+## परिनियोजन के तरीके
+
+### तरीका 1: एकल-क्षेत्र परिनियोजन
 
 ```yaml
 # azure.yaml - Single region
@@ -146,20 +133,21 @@ services:
   ai-app:
     project: ./src
     host: containerapp
-    config:
+    env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
       AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
 ```
 
-सबसे अच्छा है:
-- विकास और परीक्षण के लिए
-- एकल-मार्केट एप्लिकेशन
+इनके लिए उपयुक्त:
+- विकास और परीक्षण
+- एकल-बाज़ार वाले एप्लिकेशन
 - लागत अनुकूलन
 
-### पैटर्न 2: बहु-क्षेत्र तैनाती
+### तरीका 2: बहु-क्षेत्र परिनियोजन
 
 ```bicep
-// Multi-region deployment
+// Illustrative fragment: extend the complete account declaration above.
+// Each region must support the selected model/SKU and have quota.
 param regions array = ['eastus2', 'westus2', 'francecentral']
 
 resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [for region in regions: {
@@ -169,14 +157,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-सबसे अच्छा है:
+छोड़े गए खाते के गुण/में SKU देना ज़रूरी है; इस अंश को जैसा लिखा है, वैसा परिनियोजित नहीं किया जा सकता। हर खाते में मॉडल परिनियोजित करें और अलग से रूटिंग लागू करें/फ़ेलओवर और डेटा-निवास नियंत्रण।
+
+इनके लिए उपयुक्त:
 - वैश्विक एप्लिकेशन
-- उच्च उपलब्धता आवश्यकताएँ
+- उच्च उपलब्धता की आवश्यकताएँ
 - लोड वितरण
 
-### पैटर्न 3: संकर तैनाती
+### तरीका 3: हाइब्रिड परिनियोजन
 
-Microsoft Foundry मॉडल्स को अन्य AI सेवाओं के साथ संयोजित करें:
+Microsoft Foundry Models को अन्य AI सेवाओं के साथ मिलाएँ:
+
+निम्नलिखित अंश मानते हैं कि नाम और `location` को शामिल करने वाले टेम्पलेट में उपलब्ध कराया गया है।
 
 ```bicep
 // Hybrid AI services
@@ -209,14 +201,14 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### संस्करण नियंत्रण
 
-अपने AZD विन्यास में मॉडल संस्करण ट्रैक करें:
+अपने एप्लिकेशन के कॉन्फ़िगरेशन या IaC में मॉडल संस्करणों का रिकॉर्ड रखें। यह JSON एक **एप्लिकेशन द्वारा परिभाषित उदाहरण है**, यह AZD का अंतर्निहित मॉडल स्कीमा नहीं है; फ़ॉलबैक को स्पष्ट रूप से लागू और परिनियोजित करना होगा:
 
 ```json
 {
   "models": {
     "chat": {
       "name": "gpt-4.1-mini",
-      "version": "2024-07-18",
+      "version": "2025-04-14",
       "fallback": "gpt-4.1"
     },
     "embedding": {
@@ -227,27 +219,27 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### मॉडल अपडेट्स
+### मॉडल अपडेट
 
-मॉडल अपडेट के लिए AZD हुक्स का उपयोग करें:
+केवल-पठन उपलब्धता जाँच के लिए AZD हुक का उपयोग करें, फिर IaC अपडेट करके उसका प्रावधान करें:
 
 ```bash
 #!/bin/bash
-# hooks/predeploy.sh
+# Illustrative hooks/check-model.sh (requires Azure CLI login and these variables)
 
 echo "Checking model availability..."
 az cognitiveservices account list-models \
-  --name $AZURE_OPENAI_ACCOUNT_NAME \
-  --resource-group $AZURE_RESOURCE_GROUP \
+  --name "$AZURE_OPENAI_ACCOUNT_NAME" \
+  --resource-group "$AZURE_RESOURCE_GROUP" \
   --query "[?name=='gpt-4.1-mini']"
 
-# यदि तैनाती में डिफ़ॉल्ट टाइमआउट से अधिक समय लगता है
-azd deploy --timeout 1800
 ```
 
-### ए/बी परीक्षण
+चलाएँ `azd up` **हुक के बाहर** बदले हुए मॉडल इन्फ्रास्ट्रक्चर को लागू करने और कोड परिनियोजित करने के लिए। कभी भी हुक के भीतर से `azd deploy` को कॉल न करें: इससे `predeploy` वही हुक बार-बार ट्रिगर होता है। `azd deploy --timeout 1800` एप्लिकेशन परिनियोजन का टाइमआउट बढ़ाता है; यह Bicep संसाधनों को अपडेट नहीं करता।
 
-कई मॉडल संस्करणों को तैनात करें:
+### A/B परीक्षण
+
+नीचे दिया गया उदाहरणात्मक संसाधन परिनियोजन नाम और क्षमता चुनता है; यह **एक** परिनियोजन बनाता है, A/B परीक्षण नहीं। वास्तविक प्रयोग के लिए, दो अलग-अलग परिनियोजन संसाधनों का प्रावधान करें, अनुरोधों का नियंत्रित अंश हर एक की ओर भेजें और गुणवत्ता, विलंबता तथा लागत की तुलना करें। यह मानता है कि `openAi` खाते के उदाहरण से उपलब्ध है:
 
 ```bicep
 param enableABTesting bool = false
@@ -259,7 +251,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
@@ -269,14 +261,15 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 }
 ```
 
-## उत्पादन विचार
+## प्रोडक्शन संबंधी विचार
 
-### क्षमता योजना
+### क्षमता की योजना
 
-उपयोग पैटर्न के आधार पर आवश्यक क्षमता की गणना करें:
+उपयोग के तरीकों के आधार पर आवश्यक क्षमता की गणना करें:
 
 ```python
-# क्षमता गणना उदाहरण
+# Capacity calculation example
+import math
 def calculate_required_capacity(
     requests_per_minute: int,
     avg_prompt_tokens: int,
@@ -286,9 +279,9 @@ def calculate_required_capacity(
     """Calculate required TPM capacity."""
     total_tokens_per_request = avg_prompt_tokens + avg_completion_tokens
     total_tpm = requests_per_minute * total_tokens_per_request
-    return int(total_tpm * (1 + safety_margin))
+    return math.ceil(total_tpm * (1 + safety_margin))
 
-# उदाहरण उपयोग
+# Example usage
 required_capacity = calculate_required_capacity(
     requests_per_minute=10,
     avg_prompt_tokens=500,
@@ -298,9 +291,13 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-### ऑटो-स्केलिंग विन्यास
+अपेक्षित आउटपुट: `Required capacity: 9100 TPM`. 1,000-TPM क्षमता इकाइयों के साथ, संख्या को ऊपर की ओर पूर्णांकित करके कम-से-कम `10`तक करें, फिर मॉडल-विशिष्ट RPM और सेवा की दर-सीमा का अनुमान जाँचें (जिसमें अनुरोधित आउटपुट बजट शामिल है). टोकन-मांग का यह अनुमान थ्रॉटलिंग से बचने की गारंटी नहीं देता।
 
-कंटेनर एप्स के लिए ऑटो-स्केलिंग कॉन्फ़िगर करें:
+### ऑटो-स्केलिंग कॉन्फ़िगरेशन
+
+Container Apps के लिए ऑटो-स्केलिंग कॉन्फ़िगर करें:
+
+**आंशिक संसाधन:** इन `template.scale` सेटिंग को स्थान, प्रबंधित परिवेश, कंटेनर इमेज, संसाधनों और इनग्रेस वाले पूर्ण Container App में मिलाएँ। रेप्लिका को स्केल करने से मॉडल कोटा नहीं बढ़ता।
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -340,16 +337,19 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 लागत नियंत्रण लागू करें:
 
+**उदाहरणात्मक बजट संसाधन:** को परिभाषित करें `budgetStartDate` मौजूदा महीने के पहले दिन (UTC) के रूप में (उदाहरण के लिए `2026-11-01T00:00:00Z` इस समीक्षा के लिए), और संपर्क पता बदलें। आरंभ तिथि को सेवा की मौजूदा तारीख़ संबंधी शर्तें पूरी करनी होंगी। बजट देरी से मिलने वाले बिलिंग डेटा पर अलर्ट देते हैं; वे खर्च रोकते नहीं हैं।
+
 ```bicep
+param budgetStartDate string
+
 @description('Enable cost management alerts')
 param enableCostAlerts bool = true
 
-resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCostAlerts) {
+resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCostAlerts) {
   name: 'ai-budget-alert'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 1000
@@ -368,11 +368,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCost
 }
 ```
 
-## मॉनिटरिंग और निरीक्षण
+## निगरानी और अवलोकनीयता
 
-### एप्लिकेशन इंसाइट्स इंटीग्रेशन
+### Application Insights एकीकरण
 
-AI वर्कलोड्स के लिए मॉनिटरिंग कॉन्फ़िगर करें:
+AI कार्यभार के लिए निगरानी कॉन्फ़िगर करें:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -385,74 +385,45 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-// Custom metrics for AI models
-resource aiMetrics 'Microsoft.Insights/components/analyticsItems@2020-02-02' = {
-  parent: applicationInsights
-  name: 'ai-model-metrics'
-  properties: {
-    content: '''
-      customEvents
-      | where name == "AI_Model_Request"
-      | extend model = tostring(customDimensions.model)
-      | extend tokens = toint(customDimensions.tokens)
-      | extend latency = toint(customDimensions.latency_ms)
-      | summarize 
-          requests = count(),
-          avg_tokens = avg(tokens),
-          avg_latency = avg(latency)
-        by model, bin(timestamp, 5m)
-    '''
-    type: 'query'
-    scope: 'shared'
-  }
-}
 ```
 
-### कस्टम मेट्रिक्स
+संसाधन अंश यह मानता है कि `applicationInsightsName`, `location`मौजूद है, और एक `logAnalyticsWorkspace`भी पहले से मौजूद है। यह निगरानी का प्रावधान करता है, लेकिन ऐप को इंस्ट्रूमेंट नहीं करता और न ही कस्टम मेट्रिक बनाता है।
 
-AI-विशिष्ट मेट्रिक्स ट्रैक करें:
+### कस्टम मेट्रिक
+
+AI-विशिष्ट मेट्रिक ट्रैक करें:
+
+समर्थित [Azure Monitor OpenTelemetry वितरण](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)का उपयोग करें, पुराने `applicationinsights` Python SDK का नहीं। इंस्टॉल करें `azure-monitor-opentelemetry`, कॉन्फ़िगर करें `APPLICATIONINSIGHTS_CONNECTION_STRING`, और स्टार्टअप के दौरान एक बार शुरू करें:
 
 ```python
-# एआई मॉडलों के लिए कस्टम टेलीमेट्री
-import logging
-from applicationinsights import TelemetryClient
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
 
-class AITelemetry:
-    def __init__(self, instrumentation_key: str):
-        self.client = TelemetryClient(instrumentation_key)
-    
-    def track_model_request(self, model: str, tokens: int, latency_ms: int, success: bool):
-        """Track AI model request metrics."""
-        self.client.track_event(
-            'AI_Model_Request',
-            {
-                'model': model,
-                'tokens': str(tokens),
-                'latency_ms': str(latency_ms),
-                'success': str(success)
-            }
-        )
-        
-    def track_model_error(self, model: str, error_type: str, error_message: str):
-        """Track AI model errors."""
-        self.client.track_exception(
-            type=error_type,
-            value=error_message,
-            properties={
-                'model': model,
-                'component': 'ai_model'
-            }
-        )
+configure_azure_monitor()
+tracer = trace.get_tracer(__name__)
+
+def record_request(model: str, tokens: int, latency_ms: int, success: bool):
+    with tracer.start_as_current_span("AI_Model_Request") as span:
+        span.set_attribute("ai.model", model)
+        span.set_attribute("ai.tokens", tokens)
+        span.set_attribute("ai.latency_ms", latency_ms)
+        span.set_attribute("ai.success", success)
 ```
 
-### स्वास्थ्य जांच
+यह एट्रिब्यूट भेजने का उदाहरण है, वास्तविक मॉडल-कॉल इंस्ट्रूमेंटेशन का नहीं। अवधि मापने के लिए वास्तविक अनुरोध को एक span में लपेटें; Application Insights में `dependencies`/`traces` की जाँच करें। प्रॉम्प्ट, जवाब, कुंजियाँ या संवेदनशील डेटा वाले कच्चे अपवाद संदेश न भेजें।
 
-AI सेवा स्वास्थ्य मॉनिटरिंग लागू करें:
+### स्वास्थ्य जाँच
+
+AI सेवा की स्वास्थ्य निगरानी लागू करें:
+
+इंस्टॉल करें `fastapi`, `uvicorn`, `httpx`, और `azure-identity`. ऊपर दिए गए परिनियोजन चर में एंडपॉइंट सेट करें/और कॉल करने वाले को `Cognitive Services OpenAI User`अनुमति दें। यह **तत्परता जाँच** Entra ID के साथ Azure OpenAI v1 डेटा प्लेन का उपयोग करती है; इससे बिल योग्य मॉडल कॉल होता है। इसे चलाएँ `uvicorn health:app` इसे इस नाम से सहेजने के बाद `health.py`. एक अलग हल्की लिवनेस जाँच का उपयोग करें, दर-सीमा लगाएँ/तत्परता के परिणाम कैश करें, और पहुँच नियंत्रणों के बिना इस रूट को सार्वजनिक रूप से उपलब्ध न कराएँ।
 
 ```python
-# स्वास्थ्य जांच एंडपॉइंट्स
+# health.py
+import os
 from fastapi import FastAPI, HTTPException
 import httpx
+from azure.identity.aio import DefaultAzureCredential
 
 app = FastAPI()
 
@@ -460,32 +431,38 @@ app = FastAPI()
 async def check_ai_models():
     """Check AI model availability."""
     try:
-        # OpenAI कनेक्शन का परीक्षण करें
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/deployments",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
+        async with DefaultAzureCredential() as credential:
+            token = await credential.get_token("https://ai.azure.com/.default")
+        endpoint = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/")
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(
+                f"{endpoint}/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {token.token}"},
+                json={
+                    "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
+                    "messages": [{"role": "user", "content": "Reply OK."}],
+                    "max_completion_tokens": 8,
+                },
             )
-            
-        if response.status_code == 200:
-            return {"status": "healthy", "models": response.json()}
-        else:
-            raise HTTPException(status_code=503, detail="AI models unavailable")
-            
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Health check failed: {str(e)}")
+        response.raise_for_status()
+        return {"status": "healthy"}
+    except Exception:
+        # Record sanitized internal diagnostics, not service responses/tokens.
+        raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-## अगले कदम
+अपेक्षित परिणाम: `GET /health/ai-models` यह लौटाता है `200 {"status":"healthy"}` जब कॉन्फ़िगर किया गया चैट परिनियोजन काम करने योग्य हो, या `503` अपस्ट्रीम की जानकारी उजागर किए बिना। परिनियोजन सूचीबद्ध करना मैनेजमेंट प्लेन का ऑपरेशन है और डेटा प्लेन की मान्य स्वास्थ्य जाँच नहीं है।
 
-1. **[Microsoft Foundry Integration Guide](microsoft-foundry-integration.md)** में सेवा एकीकरण पैटर्न की समीक्षा करें
-2. **हाथ-से-अनुभव के लिए [AI Workshop Lab](ai-workshop-lab.md)** पूरा करें
-3. **एंटरप्राइज़ तैनातियों के लिए [Production AI Practices](production-ai-practices.md)** लागू करें
-4. **सामान्य समस्याओं के लिए [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md)** तलाशें
+## अगले चरण
+
+1. **देखें [Microsoft Foundry एकीकरण मार्गदर्शिका](microsoft-foundry-integration.md)** सेवा एकीकरण के तरीकों के लिए
+2. **पूरा करें [AI वर्कशॉप लैब](ai-workshop-lab.md)** व्यावहारिक अनुभव के लिए
+3. **लागू करें [प्रोडक्शन AI के तरीके](../chapter-08-production/production-ai-practices.md)** एंटरप्राइज़ परिनियोजन के लिए
+4. **देखें [AI समस्या-निवारण मार्गदर्शिका](../chapter-07-troubleshooting/ai-troubleshooting.md)** आम समस्याओं के लिए
 
 ## संसाधन
 
-- [Microsoft Foundry Models मॉडल उपलब्धता](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Microsoft Foundry Models की मॉडल उपलब्धता](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [Azure Developer CLI दस्तावेज़](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
 - [Container Apps स्केलिंग](https://learn.microsoft.com/azure/container-apps/scale-app)
 - [AI मॉडल लागत अनुकूलन](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
@@ -493,11 +470,11 @@ async def check_ai_models():
 ---
 
 **अध्याय नेविगेशन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
+- **📚 कोर्स का मुखपृष्ठ**: [शुरुआती लोगों के लिए AZD](../../README.md)
 - **📖 वर्तमान अध्याय**: अध्याय 2 - AI-प्रथम विकास
-- **⬅️ पिछला**: [Microsoft Foundry Integration](microsoft-foundry-integration.md)
-- **➡️ अगला**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 अगला अध्याय**: [अध्याय 3: विन्यास](../chapter-03-configuration/configuration.md)
+- **⬅पिछला**: [AI एजेंट](agents.md)
+- **➡अगला**: [AI वर्कशॉप लैब](ai-workshop-lab.md)
+- **🚀 अगला अध्याय**: [अध्याय 3: कॉन्फ़िगरेशन](../chapter-03-configuration/configuration.md)
 
 ---
 

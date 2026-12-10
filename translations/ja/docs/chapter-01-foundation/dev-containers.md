@@ -1,46 +1,46 @@
-# azd の Dev Containers と GitHub Codespaces
+# azd 向け Dev Containers と GitHub Codespaces
 
-**章のナビゲーション：**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+**章のナビゲーション:**
+- **📚 コースのホーム**: [AZD For Beginners](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 次の章**: [第2章：AIファースト開発](../chapter-02-ai-development/README.md)
+- **🚀 次の章**: [第2章: AI ファースト開発](../chapter-02-ai-development/README.md)
 
-> 2026年7月、`azd 1.27.1`で検証済み。
+> コマンドと構成のレビュー対象: `azd 1.37.2`（2026年11月）。このレビューの一環として、コンテナーのビルドと Azure へのデプロイは実行していません。
 
 ## はじめに
 
-azd、適切な言語ランタイム、Docker、Azure CLI をすべてのマシンにインストールするのは手間であり、「自分のマシンでは動くのに他の人で動かない」というチュートリアルが失敗する最大の理由です。**dev container** は、この問題をリポジトリ内のファイルでツールチェーン全体を定義することで解決します。VS CodeやGitHub Codespacesでプロジェクトを開く人は誰でも、azdがすでにインストールされた全く同じ環境を得られます。このレッスンでは、それを追加する方法をお見せします。
+すべてのマシンに azd、適切な言語ランタイム、Docker、Azure CLI をインストールするのは手間がかかります。そして、チュートリアルが「自分のマシンでは動く」のに他の人には失敗する最大の原因です。<strong>開発コンテナー</strong>は、ツールチェーン全体をファイルに記述することでこの問題を解決します。VS Code または GitHub Codespaces でプロジェクトを開いた人は誰でも、azd がインストール済みの、まったく同じ環境を利用できます。このレッスンでは、その追加方法を説明します。
 
 ## 学習目標
 
-このレッスンの終わりには、
-- dev containerとは何か、azdのためにどのように役立つか理解する
+このレッスンを終えると、次のことができるようになります。
+- 開発コンテナーとは何か、また azd でどのように役立つかを理解する
 - プロジェクトに最小限の `.devcontainer/devcontainer.json` を追加する
-- Dev Container *features* を使って azd、Azure CLI、Docker を含める
-- GitHub CodespacesやVS Codeでプロジェクトを開く
+- Dev Container の *features* を通じて azd、Azure CLI、Docker を含める
+- GitHub Codespaces または VS Code でプロジェクトを開く
 
-## 学習到達点
+## 学習成果
 
-レッスン修了後には、
-- azd プロジェクト用の `devcontainer.json` を作成できる
-- 手動でインストールせずに azd と Azure ツールを追加できる
-- コンテナやCodespace内から `azd up` を実行できる
+このレッスンを完了すると、次のことができるようになります。
+- azd プロジェクト用の `devcontainer.json` を作成する
+- 手動でインストールせずに azd と Azure ツールを追加する
+- コンテナーまたは Codespace 内から `azd up` を実行する
 
 ---
 
-## Dev Containerとは？
+## Dev Container とは？
 
-Dev containerとは、リポジトリの `.devcontainer/devcontainer.json` ファイルで定義する Docker ベースの開発環境のことです。プロジェクトを開くと：
+開発コンテナーは、リポジトリ内の `.devcontainer/devcontainer.json` ファイルで定義される、Docker ベースの開発環境です。プロジェクトを開くと、次のようになります。
 
-- **VS Code**（Dev Containers拡張機能あり）がコンテナをビルドしてアタッチします。
-- **GitHub Codespaces** が同じコンテナをクラウド上でビルドし、ブラウザベースのエディターを提供します。
+- **VS Code**（Dev Containers 拡張機能を使用）はコンテナーをビルドし、そこに接続します。
+- **GitHub Codespaces** はクラウドで同じコンテナーをビルドし、ブラウザーベースのエディターを提供します。
 
-どちらの場合も、全参加者がまったく同じツールを使い、"azdをインストールした？" といったトラブルシューティングが不要になります。
+どちらの場合も、すべてのコントリビューターが同一のツールを利用できるため、「azd をインストールした？」というトラブルシューティングは不要です。
 
 ```mermaid
 graph LR
-    Repo[あなたのリポジトリ<br/>+ devcontainer.json] --> VSCode[VS Code<br/>開発コンテナ]
+    Repo[Your Repo<br/>+ devcontainer.json] --> VSCode[VS Code<br/>Dev Containers]
     Repo --> Codespaces[GitHub<br/>Codespaces]
     VSCode --> Env[Identical environment:<br/>azd + az + Docker]
     Codespaces --> Env
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## ステップ1: devcontainer ファイルを作成する
+## 手順 1: devcontainer ファイルを作成する
 
-プロジェクトのルートに `.devcontainer/devcontainer.json` を作成します：
+プロジェクトのルートに `.devcontainer/devcontainer.json` を作成します。
 
 ```json
 {
@@ -58,7 +58,7 @@ graph LR
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:latest": {},
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,23 @@ graph LR
 }
 ```
 
-各部分の役割：
+各項目の役割:
 
-| キー | 役割 |
+| キー | 目的 |
 |-----|---------|
-| `image` | コンテナのベースOS |
-| `features` | 事前構築済みインストーラー—ここではAzure CLI、**azd**、Docker、Node.js |
-| `customizations.vscode.extensions` | azd と Bicep の VS Code 拡張機能自動インストール |
-| `forwardPorts` | アプリのポートをブラウザに公開 |
-| `postCreateCommand` | コンテナがビルドされた後に一度だけ実行されるコマンド（ここでは簡単な動作確認） |
+| `image` | コンテナーのベース OS |
+| `features` | 事前構築済みのインストーラー（ここでは Azure CLI、**azd**、Docker、Node.js） |
+| `customizations.vscode.extensions` | azd と Bicep の VS Code 拡張機能を自動インストールする |
+| `forwardPorts` | アプリのポートをブラウザーに公開する |
+| `postCreateCommand` | コンテナーのビルド後に一度実行する（ここでは健全性チェック） |
 
-> `ghcr.io/azure/azure-dev/azd:latest` featureはコンテナ内でazdを入手する公式な方法です。再現性が必要な場合は特定のバージョン（例：`azd:1.27.1`）で固定してください。
+> feature のバージョン（`azd:0`）とインストールされる CLI のバージョンは異なります。CLI のバージョンを固定するには、feature の `version` オプションを `"1.37.2"` に設定してください。CLI のバージョンを feature のタグとして使用しないでください。
 
 ---
 
-## ステップ2: アプリの言語に合わせてFeatureを変更
+## 手順 2: feature をアプリの言語に合わせる
 
-アプリの言語に合わせて `node` feature を置き換えます：
+`node` feature を、アプリで使用するものに置き換えます。
 
 ```jsonc
 // Python project
@@ -107,54 +107,54 @@ graph LR
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-`host` が `containerapp`、`aks`、あるいはコンテナイメージをビルドするものの場合は `docker-in-docker` を残します—azdはイメージのビルド・プッシュにDockerが必要です。
+イメージをローカルでビルドする場合は `docker-in-docker` を残します。リモート ACR ビルドの構成（`docker.remoteBuild: true`）も代替手段です。ホストの種類だけで常にローカル Docker が必要になるわけではありません。
 
 ---
 
-## ステップ3: 開く
+## 手順 3: 開く
 
-**VS Codeで：**
+**VS Code の場合:**
 1. **Dev Containers** 拡張機能をインストールします。
 2. プロジェクトフォルダーを開きます。
-3. プロンプトが出たら **Reopen in Container** をクリックするか、 *Dev Containers: Reopen in Container* を実行します。
+3. メッセージが表示されたら **Reopen in Container** をクリックします（または *Dev Containers: Reopen in Container* を実行します）。
 
-**GitHub Codespacesで：**
-1. リポジトリをGitHubにプッシュします。
+**GitHub Codespaces の場合:**
+1. リポジトリを GitHub にプッシュします。
 2. **Code → Codespaces → Create codespace on main** をクリックします。
-3. コンテナのビルドが完了するまで待ちます — ターミナルにazdが準備されています。
+3. コンテナーがビルドされるまで待ちます。ターミナルですぐに azd を使えます。
 
 ---
 
-## ステップ4: コンテナ内からデプロイする
+## 手順 4: コンテナー内からデプロイする
 
-このコンテナにはazdがプリインストールされているため、通常のワークフローがそのまま使えます：
+コンテナーには azd がプリインストールされているため、通常のワークフローをそのまま使えます。
 
 ```bash
-azd auth login --use-device-code   # Codespaces内でデバイスコードは便利です
+azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **なぜ `--use-device-code`？** リモートコンテナやCodespaceではローカルブラウザがなくリダイレクトできないため、device-codeログインが確実な方法です。ブラウザのタブにコードを貼り付けてサインインを完了します。
+> **`--use-device-code` を使う理由:** リモートコンテナーや Codespace にはリダイレクト先となるローカルブラウザーがないため、デバイスコードでのログインが確実な方法です。サインインを完了するには、コードをブラウザーのタブに貼り付けます。
 
 ---
 
-## よくある落とし穴
+## よくある問題
 
-| 落とし穴 | 解決策 |
+| 問題 | 解決方法 |
 |---------|-----|
-| `azd up` がイメージをビルドできない | `docker-in-docker` feature を追加する |
-| Codespacesでブラウザログインが固まる | `azd auth login --use-device-code` を使う |
-| チームメンバー間でツールが異なる | featureのバージョンを固定する（例：`azd:1.27.1`） |
-| ブラウザでアプリにアクセスできない | 使用するポートを `forwardPorts` に追加する |
+| `azd up` でイメージをビルドできない | `docker-in-docker` feature を追加する |
+| Codespaces でブラウザーのログインが停止する | `azd auth login --use-device-code` を使う |
+| チームメイト間でツールが異なる | azd feature の `version` オプションで CLI のバージョンを固定し、言語ランタイムのバージョンも固定する |
+| ブラウザーからアプリにアクセスできない | `forwardPorts` にポートを追加する |
 
 ---
 
 ## まとめ
 
-- dev containerはあなたのazdツールチェーンを誰にとっても再現可能にします。
-- Dev Container *features* を使って azd、Azure CLI、Docker を追加します。
-- アプリの言語featureに合わせ、コンテナホストの場合は `docker-in-docker` を維持します。
-- Codespaces内で動かすときは device-code ログインを使います。
+- 開発コンテナーを使うと、azd のツールチェーンを全員が再現できるようになります。
+- Dev Container の *features* を通じて azd、Azure CLI、Docker を追加します。
+- 言語の feature をアプリに合わせ、コンテナーホストには `docker-in-docker` を残します。
+- Codespaces 内で実行する場合は、デバイスコードでログインします。
 
 ---
 
@@ -163,14 +163,14 @@ azd up
 | 方向 | リソース |
 |-----------|----------|
 | <strong>前へ</strong> | [Bring Your Own App](bring-your-own-app.md) |
-| <strong>章ホーム</strong> | [第1章: 基礎とクイックスタート](README.md) |
-| <strong>次章</strong> | [第2章：AIファースト開発](../chapter-02-ai-development/README.md) |
+| <strong>章のホーム</strong> | [第1章: 基礎とクイックスタート](README.md) |
+| <strong>次の章</strong> | [第2章: AI ファースト開発](../chapter-02-ai-development/README.md) |
 
-## 📖 関連資料
+## 📖 関連リソース
 
 - [インストールとセットアップ](installation.md)
-- [コマンドチートシート](../../resources/cheat-sheet.md)
-- [公式 Dev Containers 仕様](https://containers.dev/)
+- [コマンド早見表](../../resources/cheat-sheet.md)
+- [Dev Containers 公式仕様](https://containers.dev/)
 - [azd Dev Container feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---

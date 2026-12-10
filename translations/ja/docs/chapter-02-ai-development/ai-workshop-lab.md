@@ -1,30 +1,30 @@
-# AI ワークショップラボ: AI ソリューションを AZD でデプロイ可能にする
+# AI Workshop Lab: AI ソリューションを AZD でデプロイ可能にする
 
-**章のナビゲーション:**
-- **📚 コースホーム**: [初心者向けAZD](../../README.md)
-- **📖 現在の章**: 第2章 - AIファースト開発
-- **⬅️ 前へ**: [AIモデルのデプロイ](ai-model-deployment.md)
-- **➡️ 次へ**: [本番AIベストプラクティス](production-ai-practices.md)
+**章ナビゲーション:**
+- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📖 現在の章**: 第2章 - AI ファースト開発
+- **⬅️ 前へ**: [AI モデルのデプロイ](ai-model-deployment.md)
+- **➡️ 次へ**: [本番環境向け AI のベストプラクティス](../chapter-08-production/production-ai-practices.md)
 - **🚀 次の章**: [第3章: 構成](../chapter-03-configuration/configuration.md)
 
-## ワークショップ概要
+## ワークショップの概要
 
-このハンズオンラボでは、既存のAIテンプレートを使用し、Azure Developer CLI（AZD）を使ったデプロイ手順を開発者が学べます。Microsoft Foundryサービスを使った本番AIデプロイの重要なパターンを習得します。
+このハンズオンラボでは、既存の AI テンプレートを Azure Developer CLI を使ってデプロイする手順を開発者向けに解説します (AZD)。Microsoft Foundry サービスを使用した本番環境向け AI デプロイに欠かせないパターンを学びます。
 
-> **検証ノート（2026-07-13）:** 本ワークショップは `azd` `1.27.1` で検証済みです。ローカルのインストールが古い場合は、認証、テンプレートおよびデプロイのワークフローを下記と一致させるために先にAZDをアップデートしてください。
+> **リリースレビュー (2026-11-04):** AZD コマンドの説明とサンプル構成名を、 `azd` `1.37.2` リリースおよびリンク先サンプルの現在の構成に照らして確認しました。これはドキュメントのレビューであり、実際のデプロイ検証ではありません。RAG ラボではエージェント拡張機能は必要ありません。エージェントの評価には、別途用意されている `azure.ai.evaluations` 拡張機能と [現在の評価ワークフロー](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks)を使用してください。従来のエージェント評価コマンドは使用しないでください。
 
-**所要時間:** 2〜3時間  
+**所要時間:** 2～3 時間  
 **レベル:** 中級  
-**前提条件:** 基本的なAzure知識、AI/MLの概念理解
+**前提条件:** Azure の基礎知識、AI の知識/ML の概念
 
 ## 🎓 学習目標
 
-このワークショップ終了時には以下ができるようになります:
-- ✅ 既存AIアプリをAZDテンプレート利用に変換する
-- ✅ Microsoft FoundryサービスをAZDで構成する
-- ✅ AIサービス向けの安全な資格情報管理を実装する
-- ✅ 監視を備えた本番対応AIアプリをデプロイする
-- ✅ 一般的なAIデプロイ問題をトラブルシュートする
+このワークショップを終えると、次のことができるようになります。
+- ✅ 既存の AI AZD テンプレートを調べ、自分のアプリケーションを変換する計画を立てる
+- ✅ AZD で Microsoft Foundry サービスを構成する
+- ✅ AI サービス向けの安全な認証情報管理を実装する
+- ✅ 監視機能を備えた AI リファレンスアプリケーションをデプロイする
+- ✅ よくある AI デプロイの問題をトラブルシューティングする
 
 ## 前提条件
 
@@ -32,50 +32,52 @@
 - [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) インストール済み
 - [Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli) インストール済み
 - [Git](https://git-scm.com/) インストール済み
-- コードエディター（VS Code推奨）
+- コードエディター (VS Code を推奨)
 
-### Azureリソース
-- コントリビューターアクセス権を持つAzureサブスクリプション
-- Microsoft Foundry Modelsサービスへのアクセス（またはアクセス権申請可能）
-- リソースグループ作成権限
+これらのコマンドブロックでは Bash 構文を使用します (行継続を含みます。 `grep`)。Windows では Git Bash/または WSL を使用するか、PowerShell 用に書き換えてください。また、サンプルの [ローカル環境のセットアップ](https://github.com/Azure-Samples/azure-search-openai-demo#local-environment).
 
-### 知識の前提
-- Azureサービスの基本理解
-- コマンドライン操作に慣れていること
-- 基本的なAI/ML概念（API、モデル、プロンプト）
+### に記載されている言語、パッケージマネージャー、コンテナツールもインストールしてください。
+- Azure リソース (リソースのプロビジョニングとロール割り当てを行う権限のある Azure サブスクリプション)
+- Microsoft Foundry Models サービスへのアクセス (またはアクセスを申請できること)
+- リソースグループを作成する権限
 
-## ラボセットアップ
+### 必要な知識
+- Azure サービスの基礎知識
+- コマンドラインインターフェイスの使用経験
+- AI と/ML の基礎知識 (API、モデル、プロンプト)
 
-### ステップ1: 環境準備
+## ラボのセットアップ
 
-1. **ツールのインストール確認：**
+### ステップ 1: 環境の準備
+
+1. **ツールがインストールされていることを確認する:**
 ```bash
-# AZDのインストールを確認してください
+# Check AZD installation
 azd version
 
-# Azure CLIを確認してください
+# Check Azure CLI
 az --version
 
-# AZDのワークフローのためにAzureにログインしてください
+# Login to Azure for AZD workflows
 azd auth login
 
-# 診断中にazコマンドを実行する予定がある場合にのみAzure CLIにログインしてください
+# Login to Azure CLI only if you plan to run az commands during diagnostics
 az login
 ```
 
-複数テナントを跨いだ作業やサブスクリプションが自動検出されない場合は、`azd auth login --tenant-id <tenant-id>` を再実行してください。
+複数のテナントを利用している場合や、サブスクリプションが自動検出されない場合は、次のコマンドを再実行してください: `azd auth login --tenant-id <tenant-id>`.
 
-2. **ワークショップリポジトリをクローン：**
+2. **ワークショップのリポジトリをクローンする:**
 ```bash
 git clone https://github.com/Azure-Samples/azure-search-openai-demo
 cd azure-search-openai-demo
 ```
 
-## モジュール1: AIアプリのためのAZD構造の理解
+## モジュール 1: AI アプリケーション向け AZD 構造を理解する
 
-### AI向けAZDテンプレートの構成
+### AI 対応 AZD テンプレートの構成
 
-AI対応AZDテンプレートのキーとなるファイルを確認しましょう：
+AI 対応 AZD テンプレートの主要なファイルを確認します。
 
 ```
 azure-search-openai-demo/
@@ -83,137 +85,139 @@ azure-search-openai-demo/
 ├── infra/                   # Infrastructure as Code
 │   ├── main.bicep          # Main infrastructure template
 │   ├── main.parameters.json # Environment parameters
-│   └── modules/            # Reusable Bicep modules
-│       ├── openai.bicep    # Microsoft Foundry Models configuration
-│       ├── search.bicep    # Azure AI Search setup
-│       └── webapp.bicep    # Web app configuration
-├── app/                    # Application code
+│   ├── core/               # Shared infrastructure modules
+│   └── app/                # Application-specific infrastructure
+├── app/                    # Backend, frontend, and optional ingestion functions
 ├── scripts/               # Deployment scripts
 └── .azure/               # AZD environment files
 ```
 
-### **ラボ演習 1.1: 構成を探る**
+チェックアウトしたサンプルは変更される場合があります。 `.azure/` は環境の初期化後に表示されるもので、新規クローン時に必ず存在するとは限りません。この模式図に合わせて不足するディレクトリを作成するのではなく、実際にチェックアウトした内容を確認してください。
 
-1. **azure.yamlファイルを検査：**
+### **ラボ演習 1.1: 構成を確認する**
+
+1. **azure.yaml ファイルを確認する:**
 ```bash
 cat azure.yaml
 ```
 
-**確認ポイント:**
-- AIコンポーネントのサービス定義
+**確認するポイント:**
+- AI コンポーネントのサービス定義
 - 環境変数のマッピング
-- ホスト構成
+- ホストの構成
 
-2. **main.bicepインフラ構成をレビュー：**
+2. **main.bicep のインフラストラクチャを確認する:**
 ```bash
 cat infra/main.bicep
 ```
 
-**識別すべきAIパターン:**
-- Microsoft Foundry Modelsのサービスプロビジョニング
-- Azure AI Search連携
-- セキュアなキー管理
-- ネットワークセキュリティ構成
+**特定する主な AI パターン:**
+- Microsoft Foundry Models サービスのプロビジョニング
+- Azure AI Search との統合
+- 安全なキー管理
+- ネットワークセキュリティの構成
 
-### **ディスカッションポイント：** なぜこれらのパターンがAIに重要か
+### **ディスカッションのポイント:** これらのパターンが AI で重要な理由
 
-- <strong>サービス依存関係</strong>: AIアプリは複数の連携サービスを必要とすることが多い
-- <strong>セキュリティ</strong>: APIキーとエンドポイントは安全に管理する必要がある
-- <strong>スケーラビリティ</strong>: AIのワークロードには独特のスケール要件がある
-- <strong>コスト管理</strong>: 不適切な設定だとAIサービスが高額になる可能性がある
+- <strong>サービスの依存関係</strong>: AI アプリでは、複数のサービスを連携させる必要があることがよくあります
+- <strong>セキュリティ</strong>: API キーとエンドポイントを安全に管理する必要があります
+- <strong>スケーラビリティ</strong>: AI ワークロードには固有のスケーリング要件があります
+- <strong>コスト管理</strong>: AI サービスは、適切に構成しないと高額になることがあります
 
-## モジュール2: 最初のAIアプリをデプロイ
+## モジュール 2: 最初の AI アプリケーションをデプロイする
 
-### ステップ2.1: 環境の初期化
+### ステップ 2.1: 環境を初期化する
 
-1. **新しいAZD環境を作成：**
+1. **新しい AZD 環境を作成する:**
 ```bash
 azd env new myai-workshop
 ```
 
-2. **必要なパラメーターを設定：**
+2. **必須パラメーターを設定する:**
 ```bash
-# お好みのAzureリージョンを設定します
+# Set your preferred Azure region
 azd env set AZURE_LOCATION eastus
 
-# オプション: 特定のOpenAIモデルを設定します
-azd env set AZURE_OPENAI_MODEL gpt-4.1-mini
+# Optional: select a chat model supported by your region and quota
+azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1-mini
 ```
 
-### ステップ2.2: インフラとアプリのデプロイ
+### ステップ 2.2: インフラストラクチャとアプリケーションをデプロイする
 
-1. **AZDでデプロイ：**
+1. **AZD でデプロイする:**
 ```bash
 azd up
 ```
 
-**`azd up` 時の処理内容:**
-- ✅ Microsoft Foundry Modelsのサービスをプロビジョニング
-- ✅ Azure AI Searchサービスを作成
-- ✅ Webアプリ用App Serviceをセットアップ
-- ✅ ネットワークとセキュリティを構成
-- ✅ アプリケーションコードをデプロイ
-- ✅ 監視とログを設定
+**デプロイ中に実行される処理 `azd up`:**
+- ✅ Microsoft Foundry Models サービスをプロビジョニングする
+- ✅ Azure AI Search サービスを作成する
+- ✅ バックエンドと同梱のフロントエンド用に Azure Container Apps をセットアップする (現在のサンプルの既定値)
+- ✅ ネットワークとセキュリティを構成する
+- ✅ アプリケーションコードをデプロイする
+- ✅ 監視とログ記録をセットアップする
 
-2. <strong>デプロイ状況を監視</strong>し、作成されるリソースを確認しましょう。
+2. <strong>デプロイの進行状況を監視する</strong> 作成されるリソースを記録してください。
 
-### ステップ2.3: デプロイの検証
+### ステップ 2.3: デプロイを確認する
 
-1. **デプロイ済みリソースを確認：**
+1. **デプロイされたリソースを確認する:**
 ```bash
 azd show
 ```
 
-2. **デプロイ済みアプリを開く：**
+2. **デプロイされたアプリケーションを開く:**
 ```bash
 azd show
 ```
 
-`azd show` 出力に表示されるWebエンドポイントを開く。
+に表示された Web エンドポイントを開きます `azd show` 出力。
 
-3. **AI機能をテスト：**
-  - Webアプリにアクセス
-  - サンプルクエリを試す
-  - AI応答が正常に動作するか確認
+3. **AI の機能をテストする:**
+   - Web アプリケーションに移動する
+   - サンプルのクエリを試す
+   - AI の応答が正常に動作することを確認する
 
-### **ラボ演習 2.1: トラブルシューティング練習**
+### **ラボ演習 2.1: トラブルシューティングの練習**
 
-<strong>シナリオ</strong>: デプロイは成功したがAIが応答しない場合。
+<strong>シナリオ</strong>: デプロイは成功しましたが、AI が応答しません。
 
-**よくある問題チェックリスト:**
-1. **OpenAI APIキー**: 正しく設定されているか確認
-2. <strong>モデルの利用可能性</strong>: 地域がモデルに対応しているか確認
-3. <strong>ネットワーク接続</strong>: サービス間の通信が可能か確認
-4. **RBAC権限**: アプリがOpenAIへアクセスできるか確認
+**確認する一般的な問題:**
+1. <strong>認証</strong>: マネージド ID とロールの割り当てを確認してください。API キーを確認するのは、キーによる認証を意図的に有効にした場合のみです
+2. <strong>モデルの利用可能性</strong>: お使いのリージョンがそのモデルに対応しているか確認してください
+3. <strong>ネットワーク接続</strong>: サービス間で通信できることを確認してください
+4. **RBAC のアクセス許可**: アプリが OpenAI にアクセスできることを確認してください
 
-**デバッグコマンド:**
+**デバッグ用コマンド:**
 ```bash
-# 環境変数を確認する
+# Check environment variables
 azd env get-values
 
-# デプロイメントログを表示する
-az webapp log tail --name YOUR_APP_NAME --resource-group YOUR_RG
+# Open the selected environment's logging view
+azd monitor --logs
 
-# OpenAIのデプロイメント状況を確認する
+# Check OpenAI deployment status
 az cognitiveservices account deployment list --name YOUR_OPENAI_NAME --resource-group YOUR_RG
 ```
 
-## モジュール3: ニーズに応じたAIアプリのカスタマイズ
+## モジュール 3: AI アプリケーションをニーズに合わせてカスタマイズする
 
-### ステップ3.1: AI構成の修正
+### ステップ 3.1: AI の構成を変更する
 
-1. **OpenAIモデルの更新:**
+1. **OpenAI モデルを更新する:**
 ```bash
-# 別のモデルに変更する（お使いの地域で利用可能な場合）
-azd env set AZURE_OPENAI_MODEL gpt-4.1
+# Change to a different model (if available in your region)
+azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1
 
-# 新しい構成で再デプロイする
-azd deploy
+# Apply the model infrastructure change, then deploy the application
+azd up
 ```
 
-2. **追加AIサービスの追加:**
+2. **AI サービスを追加する:**
 
-`infra/main.bicep` を編集して Document Intelligence を追加:
+を編集して `infra/main.bicep` Document Intelligence を追加します。
+
+以下は説明用の断片であり、完全なテンプレートではありません。サンプルにはすでにドキュメント処理サービスがプロビジョニングされている場合があります。重複するリソースを追加する前に、現在のインフラストラクチャを確認してください。カスタムの追加には、出力、ID、アプリケーション構成の接続が必要です。
 
 ```bicep
 // Add to main.bicep
@@ -230,64 +234,68 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### ステップ3.2: 環境別構成
+### ステップ 3.2: 環境ごとの構成
 
-<strong>ベストプラクティス</strong>: 開発環境と本番環境で異なる構成を使う。
+<strong>ベストプラクティス</strong>: 開発環境と本番環境で異なる構成を使用します。
 
-1. **本番環境を作成:**
+1. **本番環境を作成する:**
 ```bash
 azd env new myai-production
 ```
 
-2. **本番専用パラメーター設定:**
+2. **本番環境固有のパラメーターを設定する:**
 ```bash
-# 本番環境では通常より多くのSKUを使用します
-azd env set AZURE_OPENAI_SKU S0
-azd env set AZURE_SEARCH_SKU standard
+# Use the sample's actual Search SKU parameter
+azd env set AZURE_SEARCH_SERVICE_SKU standard
 
-# 追加のセキュリティ機能を有効にする
-azd env set ENABLE_PRIVATE_ENDPOINTS true
+# Enable private endpoints using the sample's parameter
+azd env set AZURE_USE_PRIVATE_ENDPOINT true
 ```
 
-### **ラボ演習 3.1: コスト最適化**
+これらの名前はサンプルの [main.parameters.json](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/infra/main.parameters.json). `azd env set` には値が保存されますが、任意の変数を設定するだけでは有効になりません。テンプレート側でその値を使用する必要があります。サンプルの [ネットワーク分離ガイド](https://github.com/Azure-Samples/azure-search-openai-demo/blob/main/docs/deploy_private.md) を確認してからパブリックアクセスを無効にし、インフラストラクチャの変更には `azd up` を使用してください。OpenAI SKU `S0` だけではモデルのスループットは決まりません。モデルのデプロイの種類と容量も影響します。
 
-<strong>チャレンジ</strong>: コスト効果の高い開発用構成に設定しよう。
+### **ラボ演習 3.1: コストの最適化**
+
+<strong>課題</strong>: 開発環境でコストを抑えられるようにテンプレートを構成します。
 
 **タスク:**
-1. 無料/基本ティアで設定できるSKUを特定
-2. 最小コストの環境変数を設定
-3. デプロイして本番構成とコスト比較
+1. 使い捨てのワークショップ環境を選択します: `azd env select myai-workshop`.
+2. 現在の Search SKU とモデル容量を `infra/main.parameters.json` および選択した環境から記録します。
+3. モデルの/リージョンクォータを確認したうえで、以下のサポート対象の入力値を使用します:
+   ```bash
+   azd env set AZURE_SEARCH_SERVICE_SKU basic
+   azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 10
+   azd up
+   ```
+4. ポータルで Search SKU とデプロイ容量を確認し、料金計算ツールで差額を見積もります。課金データがすぐに更新されることは期待しないでください。
 
-**解決のヒント:**
-- 可能な場合はAzure AI ServicesにF0（無料）ティアを使う
-- 開発用のSearch ServiceはBasicティアを使う
-- Functionsは消費プランを検討する
+**成功条件:** Search が Basic を使用し、チャットデプロイが要求されたサポート対象の容量を使用し、アプリが引き続きサンプルの質問に回答できること。容量は `10` トークン価格の割引ではなく、レート制限の割り当てです。Search のレベル変更は制限されている場合や、リソースの再作成が必要な場合があります。本番リソースでは試さないでください。F0 はサービス固有であり、Azure OpenAI のモデル SKU ではありません。
 
-## モジュール4: セキュリティと本番ベストプラクティス
+## モジュール 4: セキュリティと本番環境向けのベストプラクティス
 
-### ステップ4.1: 安全な資格情報管理
+### ステップ 4.1: 認証情報を安全に管理する
 
-<strong>現状の課題</strong>: 多くのAIアプリはAPIキーをハードコードまたは非セキュアに保存している。
+<strong>現在の課題</strong>: 多くの AI アプリは API キーをコードに直接記述したり、安全でないストレージを使用したりしています。
 
-**AZDの解決策**: マネージドIDとKey Vaultの統合利用。
+**AZD のソリューション**: マネージド ID と Key Vault の統合。
 
-1. **テンプレートのセキュリティ構成を確認:**
+1. **テンプレートのセキュリティ構成を確認する:**
 ```bash
-# キーボルトとマネージドIDの設定を探す
+# Look for Key Vault and Managed Identity configuration
 grep -r "keyVault\|managedIdentity" infra/
 ```
 
-2. **マネージドIDの動作確認:**
+2. **マネージド ID が機能していることを確認する:**
 ```bash
-# Webアプリに正しいID構成があるかどうかを確認する
-az webapp identity show --name YOUR_APP_NAME --resource-group YOUR_RG
+# For the sample's default Container Apps host
+az containerapp identity show --name YOUR_CONTAINER_APP_NAME --resource-group YOUR_RG
 ```
 
-### ステップ4.2: ネットワークセキュリティ
+### ステップ 4.2: ネットワークセキュリティ
 
-1. <strong>プライベートエンドポイントを有効化</strong>（未設定の場合）:
+1. **プライベート エンドポイントを有効にする** サンプルでサポートされているネットワーク構成を使用します (まだ構成されていない場合).
 
-bicepテンプレートに次を追加:
+独自のテンプレート向けに、以下の説明用断片では OpenAI エンドポイントの接続を示しています。VNet、プライベート DNS の構成、アプリケーションの接続性も必要です。プライベート エンドポイント用モジュールがすでに含まれているサンプルに、そのまま貼り付けないでください。
 ```bicep
 // Private endpoint for OpenAI
 resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
@@ -310,85 +318,73 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-### ステップ4.3: 監視と可観測性
+### ステップ 4.3: 監視と可観測性
 
-1. **Application Insights を構成:**
+1. **Application Insights を構成する:**
 ```bash
-# Application Insightsは自動的に構成されるべきです
-# 設定を確認してください:
-az monitor app-insights component show --app YOUR_APP_NAME --resource-group YOUR_RG
+# Application Insights should be automatically configured
+# Check the configuration:
+az monitor app-insights component show --app YOUR_APP_INSIGHTS_NAME --resource-group YOUR_RG
 ```
 
-2. **AI特有の監視を設定:**
-
-AI操作用のカスタムメトリックを追加:
-```bicep
-// In your web app configuration
-resource webApp 'Microsoft.Web/sites@2023-01-01' = {
-  properties: {
-    siteConfig: {
-      appSettings: [
-        {
-          name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
-          value: applicationInsights.properties.ConnectionString
-        }
-        {
-          name: 'OPENAI_MONITOR_ENABLED'
-          value: 'true'
-        }
-      ]
-    }
-  }
-}
+2. **サンプルの Application Insights 統合を有効にする:**
+```bash
+azd env set AZURE_USE_APPLICATION_INSIGHTS true
+azd up
+azd monitor --overview
 ```
+
+サンプルの計測機能はテレメトリを出力しますが、任意の `OPENAI_MONITOR_ENABLED` 設定によって AI メトリックが有効になるわけではありません。トレースでモデル呼び出し、レイテンシ、失敗、トークン使用量を確認し、機密性の高いプロンプトや応答は記録しないようにしてください。
 
 ### **ラボ演習 4.1: セキュリティ監査**
 
-<strong>タスク</strong>: デプロイにセキュリティのベストプラクティスが実装されているかレビューする。
+<strong>タスク</strong>: デプロイがセキュリティのベストプラクティスに従っているか確認します。
 
 **チェックリスト:**
-- [ ] コードや設定にハードコードされた秘密情報なし
-- [ ] サービス間認証にマネージドIDを使用
-- [ ] Key Vaultに機密設定を保管
-- [ ] ネットワークアクセスが適切に制限されている
-- [ ] 監視とログが有効
+- [ ] コードや構成にシークレットを直接記述していない
+- [ ] サービス間認証にマネージド ID を使用している
+- [ ] Key Vault に機密性の高い構成を保存している
+- [ ] ネットワークアクセスを適切に制限している
+- [ ] 監視とログ記録を有効にしている
 
-## モジュール5: 自分のAIアプリを変換する
+## モジュール 5: 独自の AI アプリケーションを変換する
 
-### ステップ5.1: 評価ワークシート
+### ステップ 5.1: 評価ワークシート
 
-**アプリ変換前に次を回答:**
+<strong>アプリを変換する前に</strong>, 次の質問に答えてください。
 
-1. **アプリケーションアーキテクチャ:**
-  - アプリはどんなAIサービスを使うか？
-  - 必要な計算リソースは？
-  - データベースは必要か？
-  - サービス間の依存関係は？
+1. **アプリケーションのアーキテクチャ:**
+   - アプリではどの AI サービスを使用しますか?
+   - どのようなコンピューティングリソースが必要ですか?
+   - データベースは必要ですか?
+   - サービス間にはどのような依存関係がありますか?
 
 2. **セキュリティ要件:**
-  - どんな機密データを扱うか？
-  - 準拠すべき規制は？
-  - プライベートネットワークは必要か？
+   - アプリはどのような機密データを扱いますか?
+   - どのようなコンプライアンス要件がありますか?
+   - プライベートネットワークが必要ですか?
 
 3. **スケーリング要件:**
-  - 想定負荷は？
-  - 自動スケールは必要か？
-  - 地域別要件は？
+   - 想定される負荷はどの程度ですか?
+   - 自動スケーリングが必要ですか?
+   - リージョンに関する要件はありますか?
 
-### ステップ5.2: AZDテンプレートを作成
+### ステップ 5.2: AZD テンプレートを作成する
 
-**このパターンに従ってアプリを変換:**
+**このパターンに従ってアプリを変換します:**
 
-1. **基本構造を作成:**
+**ひな型のみ:** このセクションでは、API、/Web アプリケーションのソース、ホストのインフラストラクチャ、モデルのデプロイ、ID、/RBAC、または完成済みのものは提供しません `main.parameters.json`。このリソースグループ スコープの Bicep はモジュール構成を示しています。一般的な AZD のサブスクリプション スコープのエントリポイントでは、リソースグループを作成し、そのスコープでこのモジュールを呼び出す必要があります。 `azd up` これらの断片をコピーしただけで完全なアプリがデプロイされると期待しないでください。すぐに実行できるベースラインとして、モジュール 1 の RAG テンプレートを引き続き使用してください。
+
+1. **基本構造を作成する:**
 ```bash
 mkdir my-ai-app-azd
 cd my-ai-app-azd
 
-# AZDテンプレートを初期化します
-azd init --template minimal
+# Initialize AZD template
+azd init --template minimal .
 ```
 
-2. **azure.yamlを作成:**
+2. **azure.yaml を作成する:**
 ```yaml
 # Metadata
 name: my-ai-app
@@ -411,7 +407,7 @@ hooks:
     run: echo "Preparing AI models..."
 ```
 
-3. **インフラテンプレートを作成:**
+3. **インフラストラクチャのテンプレートを作成する:**
 
 **infra/main.bicep** - メインテンプレート:
 ```bicep
@@ -431,7 +427,7 @@ module openAI 'modules/openai.bicep' = {
 }
 ```
 
-**infra/modules/openai.bicep** - OpenAIモジュール:
+**infra/modules/openai.bicep** - OpenAI モジュール:
 ```bicep
 @description('Name of the OpenAI service')
 param name string
@@ -448,6 +444,7 @@ resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
   properties: {
     customSubDomainName: name
+    disableLocalAuth: true
   }
 }
 
@@ -455,229 +452,240 @@ output endpoint string = openAIAccount.properties.endpoint
 output name string = openAIAccount.name
 ```
 
-### **ラボ演習 5.1: テンプレート作成チャレンジ**
+### **ラボ演習 5.1: テンプレート作成の課題**
 
-<strong>チャレンジ</strong>: ドキュメント処理AIアプリ向けのAZDテンプレートを作成しよう。
+<strong>課題</strong>: ドキュメント処理 AI アプリ向けの AZD テンプレートを作成します。
 
 **要件:**
-- コンテンツ解析用のMicrosoft Foundry Models
-- OCR用のDocument Intelligence
-- ドキュメントアップロード用ストレージアカウント
-- 処理ロジック用Function App
-- ユーザーインターフェース用Webアプリ
+- コンテンツ分析に Microsoft Foundry Models を使用する
+- OCR に Document Intelligence を使用する
+- ドキュメントのアップロード用に Storage Account を使用する
+- 処理ロジックに Function App を使用する
+- ユーザーインターフェイス用の Web アプリ
 
-**ボーナスポイント:**
-- 適切なエラーハンドリングを追加
+**加点項目:**
+- 適切なエラー処理を追加する
 - コスト見積もりを含める
-- 監視ダッシュボードをセットアップ
+- 監視ダッシュボードをセットアップする
 
-## モジュール6: よくある問題のトラブルシューティング
+## モジュール 6: よくある問題のトラブルシューティング
 
-### 一般的なデプロイ問題
+### よくあるデプロイの問題
 
-#### 問題1: OpenAIサービスのクォータ超過
-**症状:** クォータエラーでデプロイ失敗
+#### 問題 1: OpenAI サービスのクォータ超過
+**症状:** クォータエラーでデプロイが失敗する
 **解決策:**
 ```bash
-# 現在のクォータを確認する
+# Check current quotas
 az cognitiveservices usage list --location eastus
 
-# クォータの増加をリクエストするか、別のリージョンを試す
+# Request quota increase, OR try a new disposable environment in another region.
+# Azure resources cannot be relocated merely by changing AZURE_LOCATION.
+azd env new myai-quota-test
 azd env set AZURE_LOCATION westus2
 azd up
 ```
 
-#### 問題2: モデルが地域で利用できない
-**症状:** AI応答失敗またはモデルデプロイエラー
+#### 問題 2: リージョンでモデルを利用できない
+**症状:** AI の応答に失敗する、またはモデルのデプロイでエラーが発生する
 **解決策:**
 ```bash
-# 地域ごとのモデルの利用可能性を確認する
+# Check model availability by region
 az cognitiveservices model list --location eastus
 
-# 利用可能なモデルに更新する
-azd env set AZURE_OPENAI_MODEL gpt-4.1-mini
-azd deploy
+# Update to available model
+azd env set AZURE_OPENAI_CHATGPT_MODEL gpt-4.1-mini
+azd up
 ```
 
-#### 問題3: 権限関連の問題
-**症状:** AIサービス呼び出し時に403 Forbiddenエラー
+#### 問題 3: アクセス許可の問題
+**症状:** AI サービスの呼び出し時に 403 Forbidden エラーが発生する
 **解決策:**
 ```bash
-# ロールの割り当てを確認する
+# Check role assignments
 az role assignment list --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 
-# 失われたロールを追加する
+# Add missing roles
 az role assignment create \
   --assignee YOUR_PRINCIPAL_ID \
   --role "Cognitive Services OpenAI User" \
   --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 ```
 
-### パフォーマンス問題
+### パフォーマンスの問題
 
-#### 問題4: AI応答が遅い
+#### 問題 4: AI の応答が遅い
 **調査手順:**
-1. Application Insightsでパフォーマンス指標を確認
-2. AzureポータルのOpenAIサービス指標をレビュー
-3. ネットワーク接続と遅延を確認
+1. Application Insights でパフォーマンスメトリックを確認する
+2. Azure ポータルで OpenAI サービスのメトリックを確認する
+3. ネットワーク接続とレイテンシを確認する
 
 **解決策:**
-- よくあるクエリをキャッシュする
-- ユースケースに合ったOpenAIモデルを選ぶ
-- 高負荷時に読み取りレプリカを検討
+- よくあるクエリにキャッシュを実装する
+- ユースケースに適した OpenAI モデルを使用する
+- モデルの RPM を確認してからアプリケーションのレプリカをスケーリングする/TPM の制限。Azure OpenAI のデプロイには、データベースのような汎用的な「読み取りレプリカ」設定はありません
 
-### **ラボ演習 6.1: デバッグチャレンジ**
+### **ラボ演習 6.1: デバッグの課題**
 
-<strong>シナリオ</strong>: デプロイ成功だがアプリケーションが500エラーを返す。
+<strong>シナリオ</strong>: デプロイは成功しましたが、アプリケーションが 500 エラーを返します。
 
 **デバッグタスク:**
-1. アプリケーションログを確認
-2. サービス接続を確認
-3. 認証をテスト
-4. 設定をレビュー
+1. アプリケーションログを確認する
+2. サービスへの接続を確認する
+3. 認証をテストする
+4. 構成を確認する
 
-**使用ツール:**
-- `azd show` でデプロイ概要確認
-- Azureポータルでサービスログ詳細確認
-- Application Insightsでアプリテレメトリ確認
+**使用するツール:**
+- `azd show` デプロイの概要
+- 詳細なサービスログを確認する Azure ポータル
+- アプリケーションのテレメトリを確認する Application Insights
 
-## モジュール7: 監視と最適化
+## モジュール 7: 監視と最適化
 
-### ステップ7.1: 包括的な監視をセットアップ
+### ステップ 7.1: 包括的な監視を設定する
 
-1. **カスタムダッシュボードを作成:**
+1. **カスタム ダッシュボードを作成する:**
 
-Azureポータルで以下を含むダッシュボードを作成:
-- OpenAIリクエスト数と遅延
-- アプリエラー率
-- リソース利用率
+Azure ポータルに移動し、次の項目を含むダッシュボードを作成します:
+- OpenAI のリクエスト数とレイテンシ
+- アプリケーションのエラー率
+- リソース使用率
 - コスト追跡
 
-2. **アラートを設定:**
+2. **アラートを設定する:**
 ```bash
-# 高いエラー率の警告
+# Failed-request count on the Application Insights component (not a percentage)
 az monitor metrics alert create \
-  --name "AI-App-High-Error-Rate" \
+  --name "AI-App-Failed-Requests" \
   --resource-group YOUR_RG \
-  --target-resource-id YOUR_APP_ID \
-  --condition "avg Http5xx greater than 10" \
-  --description "Alert when error rate is high"
+  --scopes YOUR_APPLICATION_INSIGHTS_RESOURCE_ID \
+  --condition "count requests/failed > 10" \
+  --window-size 5m \
+  --evaluation-frequency 1m \
+  --description "More than 10 failed requests in five minutes"
 ```
 
-### ステップ7.2: コスト最適化
+コンポーネントがリクエストのテレメトリを出力することを確認し、通知が必要な場合はアクション グループを追加します。このメトリックはカウントであり、失敗率ではありません。率に基づくアラートには、適切なクエリと分母が必要です。
 
-1. **現在のコストを分析:**
+### ステップ 7.2: コストの最適化
+
+1. **現在のコストを分析する:**
 ```bash
-# Azure CLI を使用してコストデータを取得する
-az consumption usage list --start-date 2024-01-01 --end-date 2024-01-31
+# Set a recent reporting window supported by your billing account.
+az consumption usage list --start-date YYYY-MM-DD --end-date YYYY-MM-DD
 ```
 
-2. **コスト制御を実施:**
-- 予算アラートを設定
-- オートスケーリングポリシーを使う
-- リクエストキャッシュを導入
-- OpenAIのトークン使用量を監視
+日付のプレースホルダーを置き換えてください。Consumption API のサポートは請求契約によって異なります。使用状況の詳細を利用できない場合は、ポータルの Cost Management を使用してください。コストのデータ反映には遅延があり、リアルタイムのテスト判定基準にはなりません。
 
-### **ラボ演習 7.1: パフォーマンス最適化**
+2. **コスト管理を実装する:**
+- 予算アラートを設定する
+- 自動スケーリング ポリシーを使用する
+- リクエスト キャッシュを実装する
+- OpenAI のトークン使用量を監視する
 
-<strong>タスク</strong>: AIアプリのパフォーマンスとコストを最適化せよ。
+### **ラボ演習 7.1: パフォーマンスの最適化**
 
-**改善目標:**
-- 平均応答時間を20%短縮
-- 月額コストを15%削減
-- 99.9%の稼働率を維持
+<strong>タスク</strong>: AI アプリケーションのパフォーマンスとコストの両方を最適化します。
 
-**試すべき戦略:**
-- 応答キャッシュを導入
-- トークン効率を考慮したプロンプト最適化
-- 適切な計算SKUを選ぶ
-- 適切なオートスケール設定
+**改善する指標:**
+- 平均応答時間を 20% 短縮する
+- 月額コストを 15% 削減する
+- 99.9% の可用性 SLO と測定期間を定義する（短時間のラボでは月間稼働率を実証できません）
 
-## 最終チャレンジ: エンドツーエンド実装
+**試す戦略:**
+- 応答キャッシュを実装する
+- トークン効率を高めるようプロンプトを最適化する
+- 適切なコンピューティング SKU を使用する
+- 適切な自動スケーリングを設定する
 
-### チャレンジシナリオ
+## 最終課題: エンドツーエンドの実装
 
-本番対応のAI搭載カスタマーサービスチャットボットを以下の要件で作成せよ:
+### 課題のシナリオ
+
+これは<strong>任意のアーキテクチャ/設計課題</strong>であり、提供されている実行可能な演習や本番環境向けの認定ではありません。AI を活用したカスタマー サービス チャットボットを提案し、さらに実装と証拠が必要な要件を文書化します:
 
 **機能要件:**
-- 顧客対応用のWebインターフェース
-- Microsoft Foundry Modelsを利用した応答生成
-- Azure AI Searchを使った文書検索機能
-- 既存顧客データベースとの連携
-- 多言語対応
+- 顧客とのやり取りのための Web インターフェイス
+- 応答のための Microsoft Foundry Models との統合
+- Azure AI Search を使用したドキュメント検索機能
+- 既存の顧客データベースとの統合
+- 多言語サポート
 
 **非機能要件:**
-- 同時1000ユーザー対応
-- 99.9%の稼働率SLA
-- SOC 2コンプライアンス対応
-- 月額500ドル以内のコスト
-- 複数環境（開発、ステージング、本番）にデプロイ
+- 1000 人の同時ユーザーに対応する
+- 99.9% の稼働時間 SLA
+- SOC 2 への準拠
+- 月額 500 ドル未満のコスト
+- 複数の環境 (dev、staging、prod) にデプロイする
 
-### 実装ステップ
+これらは仮定上のステークホルダー制約であり、すべての結果が同時に保証されるわけではありません。コストを見積もる前に、リクエスト レート、プロンプト/出力のサイズ、セッション時間を定義してください。1,000 人の同時ユーザーという条件だけではワークロードは定まらず、500 ドルの予算が実現可能であることも証明されません。SOC 2 は組織の監査結果であり、AZD テンプレートで有効にできるスイッチではありません。トレードオフを明らかにし、実現不可能な制約は証拠を示して退けてください。
 
-1. <strong>アーキテクチャ設計</strong>
-2. **AZDテンプレート作成**
-3. <strong>セキュリティ対策実装</strong>
-4. <strong>監視とアラート設定</strong>
-5. <strong>デプロイパイプライン作成</strong>
-6. <strong>ソリューション文書化</strong>
+### 実装手順
+
+1. <strong>アーキテクチャを設計する</strong>
+2. **AZD テンプレートを作成する**
+3. <strong>セキュリティ対策を実装する</strong>
+4. <strong>監視とアラートを設定する</strong>
+5. **デプロイ パイプラインを作成する**
+6. <strong>ソリューションを文書化する</strong>
 
 ### 評価基準
 
-- ✅ <strong>機能性</strong>: 要件を全て満たしているか？
-- ✅ <strong>セキュリティ</strong>: ベストプラクティスが実装されているか？
-- ✅ <strong>スケーラビリティ</strong>: 負荷に耐えられるか？
-- ✅ <strong>保守性</strong>: コードおよびインフラが整理されているか？
-- ✅ <strong>コスト</strong>: 予算内に収まっているか？
+- ✅ <strong>機能</strong>: 実装された機能が実証され、残るギャップが明示されていますか?
+- ✅ <strong>セキュリティ</strong>: ベスト プラクティスが実装されていますか?
+- ✅ <strong>スケーラビリティ</strong>: 負荷に対応できますか?
+- ✅ <strong>保守性</strong>: コードとインフラストラクチャは適切に整理されていますか?
+- ✅ <strong>コスト</strong>: 予算内に収まっていますか?
 
-## 追加リソース
+## その他のリソース
 
-### Microsoft公式ドキュメント
-- [Azure Developer CLI ドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Microsoft Foundry Modelsサービスドキュメント](https://learn.microsoft.com/azure/cognitive-services/openai/)
-- [Microsoft Foundry ドキュメント](https://learn.microsoft.com/azure/ai-studio/)
+### Microsoft のドキュメント
+- [Azure Developer CLI のドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Microsoft Foundry Models サービスのドキュメント](https://learn.microsoft.com/azure/cognitive-services/openai/)
+- [Microsoft Foundry のドキュメント](https://learn.microsoft.com/azure/ai-studio/)
 
-### サンプルテンプレート
-- [Microsoft Foundry Models チャットアプリ](https://github.com/Azure-Samples/azure-search-openai-demo)
-- [OpenAI チャットアプリクイックスタート](https://github.com/Azure-Samples/openai-chat-app-quickstart)
-
+### サンプル テンプレート
+- [Microsoft Foundry Models チャット アプリ](https://github.com/Azure-Samples/azure-search-openai-demo)
+- [OpenAI チャット アプリのクイックスタート](https://github.com/Azure-Samples/openai-chat-app-quickstart)
 - [Contoso Chat](https://github.com/Azure-Samples/contoso-chat)
 
-### コミュニティリソース
+### コミュニティ リソース
 - [Microsoft Foundry Discord](https://discord.gg/microsoft-azure)
 - [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Awesome AZD Templates](https://azure.github.io/awesome-azd/)
+- [優れた AZD テンプレート集](https://azure.github.io/awesome-azd/)
 
-## 🎓 修了証明書
+## 🎓 完了チェックポイント
 
-おめでとうございます！AI ワークショップラボを修了しました。これで以下のことができるはずです：
+おめでとうございます! AI ワークショップ ラボを完了しました。これで、次のことができるようになりました:
 
-- ✅ 既存のAIアプリケーションをAZDテンプレートに変換する
-- ✅ 本番環境対応のAIアプリケーションをデプロイする
-- ✅ AIワークロードのセキュリティベストプラクティスを実装する
-- ✅ AIアプリケーションのパフォーマンスを監視し最適化する
-- ✅ 一般的なデプロイメントの問題をトラブルシュートする
+- ✅ 既存の AI アプリケーションを AZD テンプレートに適合させる方法を説明する
+- ✅ AI リファレンス アプリケーションをデプロイしてテストする
+- ✅ AI ワークロードにセキュリティのベスト プラクティスを実装する
+- ✅ AI アプリケーションのパフォーマンスを監視して最適化する
+- ✅ 一般的なデプロイの問題をトラブルシューティングする
+
+**クリーンアップ:** `azd env list` を実行し、このラボで作成した破棄可能な各環境 (`myai-workshop` と、デプロイした場合は `myai-production`/`myai-quota-test`) を選択して、それぞれで `azd down` を実行します。削除計画を確認してください。環境のローカル構成を削除しただけでは、Azure リソースは削除されません。ソフト削除されたリソースの削除は取り消せないため、理解していない場合は `--purge` を使用しないでください。
 
 ### 次のステップ
-1. これらのパターンを自分自身のAIプロジェクトに適用する
+1. これらのパターンを独自の AI プロジェクトに適用する
 2. テンプレートをコミュニティに還元する
-3. 継続的なサポートのためにMicrosoft Foundry Discordに参加する
-4. マルチリージョンデプロイなどの高度なトピックを探求する
+3. 継続的なサポートを受けるために Microsoft Foundry Discord に参加する
+4. マルチリージョン デプロイなどの高度なトピックを調べる
 
 ---
 
-<strong>ワークショップのフィードバック</strong>：ご自身の体験を[Microsoft Foundry Discord #Azure チャンネル](https://discord.gg/microsoft-azure)で共有し、このワークショップの改善にご協力ください。
+<strong>ワークショップへのフィードバック</strong>: [Microsoft Foundry Discord #Azure channel](https://discord.gg/microsoft-azure) で体験を共有し、このワークショップの改善にご協力ください。
 
 ---
 
-**章のナビゲーション：**
-- **📚 コースホーム**： [初心者向けAZD](../../README.md)
-- **📖 現在の章**： 第2章 - AIファースト開発
-- **⬅️ 前へ**：[AIモデルのデプロイ](ai-model-deployment.md)
-- **➡️ 次へ**：[本番AIベストプラクティス](production-ai-practices.md)
-- **🚀 次の章**：[第3章: 設定](../chapter-03-configuration/configuration.md)
+**章のナビゲーション:**
+- **📚 コース ホーム**: [AZD 初心者向け](../../README.md)
+- **📖 現在の章**: 第 2 章 - AI ファースト開発
+- **⬅️ 前へ**: [AI モデルのデプロイ](ai-model-deployment.md)
+- **➡️ 次へ**: [本番環境の AI ベスト プラクティス](../chapter-08-production/production-ai-practices.md)
+- **🚀 次の章**: [第 3 章: 構成](../chapter-03-configuration/configuration.md)
 
-**お困りですか？** AZDやAIデプロイに関するサポートやディスカッションのためにコミュニティに参加してください。
+**お困りですか?** AZD と AI のデプロイに関するサポートやディスカッションのために、コミュニティに参加してください。
 
 ---
 

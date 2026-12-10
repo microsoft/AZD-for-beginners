@@ -1,22 +1,22 @@
-# 第5章：マルチエージェントAIソリューション
+# 第5章: マルチエージェント AI ソリューション
 
-**📚 コース**: [AZD For Beginners](../../README.md) | **⏱️ 所要時間**: 2～3時間 | **⭐ 難易度**: 上級
+**📚 コース**: [初心者向け AZD](../../README.md) | **⏱️ 所要時間**: 2-3 時間 | **⭐ 難易度**: 上級
 
 ---
 
 ## 概要
 
-この章では、高度なマルチエージェントアーキテクチャパターン、エージェントのオーケストレーション、複雑なシナリオにおけるプロダクション準備済みのAI展開について扱います。
+この章では、複雑なシナリオに対応する高度なマルチエージェント アーキテクチャ パターン、エージェントのオーケストレーション、そして本番環境に対応した AI デプロイについて説明します。
 
-> 2026年7月に `azd 1.27.1` で検証済み。
+> コマンドに関するガイダンスは、リリース済みの `azd 1.37.2` リファレンスに照らして確認済みです。クラウドへのデプロイは実行していません。
 
 ## 学習目標
 
-この章を修了することで、以下を習得できます：
-- マルチエージェントアーキテクチャパターンの理解
-- 連携したAIエージェントシステムのデプロイ
-- エージェント間通信の実装
-- プロダクション準備済みマルチエージェントソリューションの構築
+この章を修了すると、次のことができるようになります。
+- マルチエージェント アーキテクチャ パターンを理解する
+- 連携する AI エージェント システムをデプロイする
+- エージェント間通信を実装する
+- 本番環境に対応したマルチエージェント ソリューションを構築する
 
 ---
 
@@ -24,59 +24,61 @@
 
 | # | レッスン | 説明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [マルチエージェント基礎](multi-agent-basics.md) | 実践： `azd up` で動作するマルチエージェントアプリを展開 | 45分 |
-| 2 | [コーディネーションパターン](../chapter-06-pre-deployment/coordination-patterns.md) | エージェントのオーケストレーション戦略（第6章で継続） | 30分 |
-| 3 | [ARMテンプレートデプロイメント](../../examples/retail-multiagent-arm-template/README.md) | ワンクリック展開例 | 30分 |
+| 1 | [マルチエージェントの基礎](multi-agent-basics.md) | 実践: `azd up` を使って動作するマルチエージェント アプリをデプロイ | 45 分 |
+| 2 | [調整パターン](../chapter-06-pre-deployment/coordination-patterns.md) | エージェントのオーケストレーション戦略（第6章に続く） | 30 分 |
+| 3 | [ARM テンプレートのデプロイ](../../examples/retail-multiagent-arm-template/README.md) | ワンクリック デプロイの例 | 30 分 |
 
-> **まずレッスン1から始めましょう。** この章で唯一完全にハンズオンの展開可能なレッスンです。レッスン2は第6章にあり（プレデプロイメント計画と共有）、[Retail Multi-Agent Solution](../../examples/retail-scenario.md) はアーキテクチャの設計図であり、コマンド1つのテンプレートではありません。
+> **レッスン 1 から始めましょう。** この章で、完全に実践的でデプロイ可能なレッスンはこれだけです。レッスン 2 は第6章にあります（デプロイ前の計画と共通です）。また、[小売業向けマルチエージェント ソリューション](../../examples/retail-scenario.md)はアーキテクチャの青写真であり、設計の参考資料であって、1つのコマンドで使えるテンプレートではありません。
 
 ---
 
-## 🚀 クイックスタート
+## 🚀 クイック スタート
 
 ```bash
-# オプション1: テンプレートからデプロイ
-azd init --template agent-openai-python-prompty
+# Option 1: Deploy the multi-agent template used in Lesson 1
+azd init --template Azure-Samples/contoso-creative-writer .
 azd up
 
-# オプション2: エージェントマニフェストからデプロイ（azure.ai.agents拡張機能が必要）
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Option 2: Initialize a Foundry agent interactively with the GA bundle
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> **どのアプローチを使う？** 動作するサンプルから始める場合は `azd init --template` を使います。自分のエージェントマニフェストがある場合は `azd ai agent init` を使用してください。詳細は [AZD AI CLIリファレンス](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) を参照してください。
+> **どの方法を選ぶべきですか？** 動作するサンプルから始めるには `azd init --template` を使用します。対話形式で進めるには `azd ai agent init` を、既存のエージェント プロジェクトを利用するには `azd ai agent init --template <path-to-azure.yaml>` を使用します。バージョン要件と評価版からの移行については、[AZD AI CLI リファレンス](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)を参照してください。
+
+これらの方法は、それぞれ別の空のフォルダーで実行してください。GA Foundry ワークフローには `azd >= 1.37.0` が必要です。対話型フローでは、調整レッスンで使用するカスタム Service Bus パイプラインは生成されません。ローカル テスト、コードのデプロイ、新規プロジェクトと再利用プロジェクトのクリーンアップについては、[ホステッド エージェントの手順](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)に従ってください。
 
 ---
 
-## 🤖 マルチエージェントアーキテクチャ
+## 🤖 マルチエージェント アーキテクチャ
 
 ```mermaid
 graph TD
-    Orchestrator[オーケストレーターエージェント<br/>リクエストをルーティングし、ワークフローを管理] --> Customer[カスタマーエージェント<br/>ユーザーの問い合わせ、好み]
-    Orchestrator --> Inventory[在庫エージェント<br/>在庫レベル、注文]
+    Orchestrator[Orchestrator Agent<br/>Routes requests, manages workflow] --> Customer[Customer Agent<br/>User queries, preferences]
+    Orchestrator --> Inventory[Inventory Agent<br/>Stock levels, orders]
 ```
 
 ---
 
-## 🎯 注目ソリューション：Retail Multi-Agent
+## 🎯 注目のソリューション: 小売業向けマルチエージェント
 
-[Retail Multi-Agent Solution](../../examples/retail-scenario.md) は以下を示しています：
+[小売業向けマルチエージェント ソリューション](../../examples/retail-scenario.md)では、次の機能を紹介しています。
 
-- <strong>カスタマーエージェント</strong>：ユーザーとの対話と好みを管理
-- <strong>インベントリエージェント</strong>：在庫と注文処理を管理
-- <strong>オーケストレーター</strong>：エージェント間の調整
-- <strong>共有メモリ</strong>：エージェント間のコンテキスト管理
+- **カスタマー エージェント**: ユーザーとのやり取りや好みに対応
+- <strong>在庫エージェント</strong>: 在庫と注文処理を管理
+- <strong>オーケストレーター</strong>: エージェント間の連携を調整
+- <strong>共有メモリ</strong>: エージェント間のコンテキストを管理
 
-### 使用サービス
+### 使用するサービス
 
 | サービス | 目的 |
 |---------|---------|
 | Microsoft Foundry Models | 言語理解 |
 | Azure AI Search | 製品カタログ |
 | Cosmos DB | エージェントの状態とメモリ |
-| Container Apps | エージェントホスティング |
-| Application Insights | モニタリング |
+| Container Apps | エージェントのホスティング |
+| Application Insights | 監視 |
 
 ---
 
@@ -84,16 +86,16 @@ graph TD
 
 | 方向 | 章 |
 |-----------|---------|
-| <strong>前へ</strong> | [第4章：インフラストラクチャ](../chapter-04-infrastructure/README.md) |
-| <strong>次へ</strong> | [第6章：プレデプロイメント](../chapter-06-pre-deployment/README.md) |
+| <strong>前へ</strong> | [第4章: インフラストラクチャ](../chapter-04-infrastructure/README.md) |
+| <strong>次へ</strong> | [第6章: デプロイ前](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 関連リソース
 
-- [AIエージェントガイド](../chapter-02-ai-development/agents.md)
-- [プロダクションAIプラクティス](../chapter-08-production/production-ai-practices.md)
-- [AIトラブルシューティング](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [AI エージェント ガイド](../chapter-02-ai-development/agents.md)
+- [本番環境向け AI のプラクティス](../chapter-08-production/production-ai-practices.md)
+- [AI のトラブルシューティング](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 
