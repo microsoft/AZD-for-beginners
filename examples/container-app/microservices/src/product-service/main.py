@@ -1,19 +1,23 @@
 import os
 import logging
-from datetime import datetime
-from flask import Flask, jsonify, request
-from opencensus.ext.azure.log_exporter import AzureLogHandler
+from datetime import datetime, timezone
+from microsoft.opentelemetry import use_microsoft_opentelemetry
 from werkzeug.exceptions import HTTPException
-
-app = Flask(__name__)
 
 # Configure logging
 logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 if os.getenv('APPLICATIONINSIGHTS_CONNECTION_STRING'):
-    logger.addHandler(AzureLogHandler(
-        connection_string=os.getenv('APPLICATIONINSIGHTS_CONNECTION_STRING')
-    ))
+    use_microsoft_opentelemetry(
+        enable_azure_monitor=True,
+        logger_name=__name__,
+    )
 logger.setLevel(logging.INFO)
+
+# The instrumentor replaces flask.Flask, so import its class after setup.
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
 
 # In-memory product store (for simplicity)
 products = [
@@ -39,7 +43,7 @@ def health():
     return jsonify({
         'status': 'healthy',
         'service': 'product-service',
-        'timestamp': datetime.utcnow().isoformat()
+        'timestamp': datetime.now(timezone.utc).isoformat()
     }), 200
 
 @app.route('/', methods=['GET'])
@@ -77,11 +81,8 @@ def get_product(product_id):
 def handle_error(error):
     if isinstance(error, HTTPException):
         return jsonify({'error': error.description}), error.code
-    logger.error(f"Unhandled error: {str(error)}")
-    return jsonify({
-        'error': 'Internal server error',
-        'message': str(error)
-    }), 500
+    logger.exception("Unhandled error")
+    return jsonify({'error': 'Internal server error'}), 500
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8000))

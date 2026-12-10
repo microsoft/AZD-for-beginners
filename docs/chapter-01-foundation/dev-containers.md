@@ -58,7 +58,7 @@ Create `.devcontainer/devcontainer.json` in the root of your project:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -85,7 +85,11 @@ What each part does:
 | `forwardPorts` | Exposes your app's port to your browser |
 | `postCreateCommand` | Runs once after the container is built (here, a sanity check) |
 
-> The feature version (`azd:0`) and the installed CLI version are different. Set the feature's `version` option to `"1.37.2"` to pin the CLI; do not use a CLI version as the feature tag.
+> The feature version (`azd:0`) and the installed CLI version are different. Set the feature's `version` option to `"1.40.2"` to pin the CLI; do not use a CLI version as the feature tag. This pin was refreshed on December 10, 2026; the November review above remains historical.
+
+The course repository uses the published Python 3.15/Debian Trixie development
+image and Node.js 26 LTS. The application images were exercised separately;
+this does not certify a complete Codespaces or Dev Containers feature build.
 
 ---
 

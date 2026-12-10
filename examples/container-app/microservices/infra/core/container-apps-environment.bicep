@@ -3,11 +3,11 @@ param location string
 param tags object = {}
 param logAnalyticsWorkspaceName string
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' existing = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2026-03-01' existing = {
   name: logAnalyticsWorkspaceName
 }
 
-resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2023-05-01' = {
+resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2026-07-01' = {
   name: name
   location: location
   tags: tags
@@ -24,7 +24,7 @@ resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2023-05-01'
 
 // Container Registry
 var containerRegistryName = 'cr${uniqueString(resourceGroup().id)}'
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-01-01-preview' = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2026-11-01' = {
   name: containerRegistryName
   location: location
   tags: tags
@@ -32,7 +32,8 @@ resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-01-01-pr
     name: 'Basic'
   }
   properties: {
-    adminUserEnabled: true
+    adminUserEnabled: false
+    roleAssignmentMode: 'LegacyRegistryPermissions'
     publicNetworkAccess: 'Enabled'
   }
 }

@@ -1,11 +1,15 @@
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+ARG PYTHON_PACKAGE_INDEX=https://pypi.org/simple
+RUN pip install --no-cache-dir --index-url "$PYTHON_PACKAGE_INDEX" -r requirements.txt
 
-COPY . .
+COPY main.py .
+
+RUN useradd --create-home appuser
+USER appuser
 
 EXPOSE 8000
 

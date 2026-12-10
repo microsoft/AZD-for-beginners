@@ -1,205 +1,122 @@
 #!/usr/bin/env python3
-"""
-Simple Azure OpenAI Chat Application
-Demonstrates Azure OpenAI integration with conversation history and cost estimates.
-"""
+"""Passwordless Azure OpenAI v1 chat with local conversation history."""
 
-import os
 import sys
-from typing import List, Dict
+
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import OpenAI, OpenAIError
+
 from config import Config
 
-try:
-    from openai import AzureOpenAI
-    from openai import OpenAIError
-except ImportError:
-    print("Error: Required package 'openai' not found.")
-    print("Install it with: pip install openai")
-    sys.exit(1)
-
-# Configuration
-AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
-AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
-AZURE_OPENAI_MODEL = os.getenv("AZURE_OPENAI_MODEL", "gpt-4.1")
-
-# Illustrative non-cached gpt-4.1 Global Standard rates (USD per 1K tokens).
-# Override BOTH rates for another model/SKU; these are estimates, not billing data.
 
 class ChatSession:
-    """Manages a chat session with Azure OpenAI"""
-    
-    def __init__(self):
+    def __init__(self, client: OpenAI | None = None):
         self.config = Config()
         valid, error = self.config.validate()
         if not valid:
-            raise ValueError(f"{error}. Follow the README to load the endpoint and Key Vault secret.")
-        self.input_price = float(os.getenv("AZURE_OPENAI_INPUT_PRICE_PER_1K", "0.002"))
-        self.output_price = float(os.getenv("AZURE_OPENAI_OUTPUT_PRICE_PER_1K", "0.008"))
-        if self.input_price < 0 or self.output_price < 0:
-            raise ValueError("Token price estimates must be non-negative")
-        
-        self.client = AzureOpenAI(
-            azure_endpoint=AZURE_OPENAI_ENDPOINT,
-            api_key=AZURE_OPENAI_API_KEY,
-            api_version="2024-10-21",
-            timeout=60.0,
-            max_retries=2
-        )
-        
-        self.model = AZURE_OPENAI_MODEL
-        self.messages: List[Dict[str, str]] = []
+            raise ValueError(error)
+        self.credential = None
+        if client is None:
+            self.credential = DefaultAzureCredential()
+            token_provider = get_bearer_token_provider(
+                self.credential, "https://ai.azure.com/.default"
+            )
+            client = OpenAI(
+                base_url=f"{self.config.openai_endpoint}/openai/v1/",
+                api_key=token_provider,
+                timeout=60.0,
+                max_retries=2,
+            )
+        self.client = client
+        self.messages = []
         self.total_tokens = 0
-        self.total_cost = 0.0
-        
-        # System message
-        self.messages.append({
-            "role": "system",
-            "content": "You are a helpful AI assistant. Provide clear, concise, and accurate responses."
-        })
-    
-    def chat(self, user_message: str) -> tuple[str, int, float]:
-        """
-        Send a message and get response
-        Returns: (response_text, tokens_used, estimated_cost)
-        """
-        # Add user message
-        self.messages.append({
-            "role": "user",
-            "content": user_message
-        })
-        
-        try:
-            # Call Azure OpenAI
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=self.messages,
-                max_tokens=self.config.max_tokens,
-                temperature=self.config.temperature
-            )
-            
-            # Extract response
-            assistant_message = response.choices[0].message.content or "[No text returned; check content filtering.]"
-            
-            # Add to conversation history
-            self.messages.append({
-                "role": "assistant",
-                "content": assistant_message
-            })
-            
-            # Calculate tokens and cost
-            prompt_tokens = response.usage.prompt_tokens
-            completion_tokens = response.usage.completion_tokens
-            total_tokens = response.usage.total_tokens
-            
-            cost = (
-                (prompt_tokens / 1000) * self.input_price +
-                (completion_tokens / 1000) * self.output_price
-            )
-            
-            self.total_tokens += total_tokens
-            self.total_cost += cost
-            
-            return assistant_message, total_tokens, cost
-            
-        except OpenAIError as e:
-            # Do not keep a failed user turn in the next request's context.
-            self.messages.pop()
-            if "429" in str(e):
-                return (
-                    "⚠️ Rate limit exceeded. Please wait a moment and try again.",
-                    0,
-                    0.0
-                )
-            elif "404" in str(e):
-                return (
-                    f"⚠️ Model '{self.model}' not found. Check deployment name.",
-                    0,
-                    0.0
-                )
-            else:
-                return f"⚠️ Error: {str(e)}", 0, 0.0
-        
-    def clear_history(self):
-        """Clear conversation history (keeps system message)"""
-        self.messages = [self.messages[0]]  # Keep system message
-        print("✓ Conversation history cleared")
-    
-    def show_stats(self):
-        """Display session statistics"""
-        print(f"\n📊 Session Statistics:")
-        print(f"   Total tokens used: {self.total_tokens:,}")
-        print(f"   Estimated total cost: ${self.total_cost:.4f}")
-        print(f"   Messages exchanged: {(len(self.messages) - 1) // 2}")
+        self.total_cost = 0.0 if self.config.input_price is not None else None
 
-def print_banner(session):
-    """Print application banner"""
-    print("=" * 60)
-    print("🤖 Azure OpenAI Chat Application")
-    print("=" * 60)
-    print(f"Model: {AZURE_OPENAI_MODEL}")
-    print(f"Endpoint: {AZURE_OPENAI_ENDPOINT}")
-    print(f"Max tokens: {session.config.max_tokens}")
-    print("\nCommands:")
-    print("  quit/exit - End session")
-    print("  clear     - Clear conversation history")
-    print("  stats     - Show token usage statistics")
-    print("=" * 60)
-    print()
+    def chat(self, user_message: str) -> tuple[str, int, float | None]:
+        pending = {"role": "user", "content": user_message}
+        try:
+            response = self.client.responses.create(
+                model=self.config.openai_model,
+                instructions="Provide clear, concise, and accurate responses.",
+                input=[*self.messages, pending],
+                max_output_tokens=self.config.max_tokens,
+                store=False,
+            )
+        except OpenAIError as error:
+            status = getattr(error, "status_code", None)
+            if status == 429:
+                message = "Rate limit exceeded. Wait and try again."
+            elif status == 404:
+                message = "Deployment not found. Check AZURE_OPENAI_MODEL."
+            else:
+                message = "Inference failed. Check sign-in, permissions, endpoint, and deployment."
+            return f"Error: {message}", 0, None
+        if response.status != "completed" or not response.output_text or response.usage is None:
+            raise RuntimeError("The model did not return a completed text response with usage; increase the token limit or check content filtering")
+        cost = None
+        if self.config.input_price is not None:
+            cost = (
+                response.usage.input_tokens * self.config.input_price
+                + response.usage.output_tokens * self.config.output_price
+            ) / 1000
+            self.total_cost += cost
+        self.messages.extend([
+            pending, {"role": "assistant", "content": response.output_text}
+        ])
+        self.total_tokens += response.usage.total_tokens
+        return response.output_text, response.usage.total_tokens, cost
+
+    def clear_history(self):
+        self.messages.clear()
+        print("Conversation history cleared")
+
+    def show_stats(self):
+        print(f"Total tokens: {self.total_tokens:,}")
+        cost = f"${self.total_cost:.4f}" if self.total_cost is not None else "not configured"
+        print(f"Estimated cost: {cost}")
+        print(f"Messages exchanged: {len(self.messages) // 2}")
+
+    def close(self):
+        self.client.close()
+        if self.credential is not None:
+            self.credential.close()
+
 
 def main():
-    """Main chat loop"""
-    # Redirected Windows output otherwise defaults to a code page without emoji.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    session = None
     try:
-        # Initialize session
         session = ChatSession()
-        print_banner(session)
-        
-        # Chat loop
+        print("Azure OpenAI Chat Application")
+        print(f"Model: {session.config.openai_model}")
+        print(f"Max output tokens: {session.config.max_tokens}")
+        print("Commands: stats, clear, quit/exit")
         while True:
             try:
-                # Get user input
-                user_input = input("\n\033[1;34mYou:\033[0m ").strip()
-                
-                if not user_input:
-                    continue
-                
-                # Handle commands
-                if user_input.lower() in ["quit", "exit"]:
-                    session.show_stats()
-                    print("\n👋 Goodbye!")
-                    break
-                
-                elif user_input.lower() == "clear":
-                    session.clear_history()
-                    continue
-                
-                elif user_input.lower() == "stats":
-                    session.show_stats()
-                    continue
-                
-                # Get response
-                print("\n\033[1;32mAssistant:\033[0m ", end="", flush=True)
-                response, tokens, cost = session.chat(user_input)
-                
-                print(response)
-                print(f"\n\033[90m[Tokens: {tokens} | Cost: ${cost:.4f}]\033[0m")
-                
-            except KeyboardInterrupt:
-                print("\n\n⚠️ Interrupted. Type 'quit' to exit gracefully.")
-                continue
-            
-            except EOFError:
+                text = input("\nYou: ").strip()
+            except (EOFError, KeyboardInterrupt):
                 break
-    
-    except ValueError as e:
-        print(f"\n❌ Configuration Error:\n{e}")
-        sys.exit(1)
-    
-    except Exception as e:
-        print(f"\n❌ Fatal Error: {e}")
-        sys.exit(1)
+            if text.lower() in ("quit", "exit"):
+                break
+            if text.lower() == "clear":
+                session.clear_history()
+            elif text.lower() == "stats":
+                session.show_stats()
+            elif text:
+                response, tokens, cost = session.chat(text)
+                print(f"Assistant: {response}")
+                estimate = f"${cost:.4f}" if cost is not None else "not configured"
+                print(f"[Tokens: {tokens} | Estimated cost: {estimate}]")
+        session.show_stats()
+    except (ValueError, RuntimeError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    finally:
+        if session is not None:
+            session.close()
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

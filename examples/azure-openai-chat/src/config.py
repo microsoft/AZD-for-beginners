@@ -1,42 +1,33 @@
-"""
-Configuration loader for Azure OpenAI Chat Application
-"""
+"""Environment configuration for the passwordless chat sample."""
 
+import math
 import os
-from typing import Optional
+from urllib.parse import urlsplit
+
 
 class Config:
-    """Application configuration"""
-    
     def __init__(self):
-        self.openai_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-        self.openai_api_key = os.getenv("AZURE_OPENAI_API_KEY")
-        self.openai_model = os.getenv("AZURE_OPENAI_MODEL", "gpt-4.1")
-        self.max_tokens = int(os.getenv("AZURE_OPENAI_MAX_TOKENS", "800"))
-        self.temperature = float(os.getenv("AZURE_OPENAI_TEMPERATURE", "0.7"))
-    
-    def validate(self) -> tuple[bool, Optional[str]]:
-        """Validate configuration"""
-        if not self.openai_endpoint:
-            return False, "AZURE_OPENAI_ENDPOINT not set"
-        
-        if not self.openai_api_key:
-            return False, "AZURE_OPENAI_API_KEY not set"
-        
-        if not self.openai_endpoint.startswith("https://"):
-            return False, "AZURE_OPENAI_ENDPOINT must start with https://"
-        
-        if self.max_tokens < 1 or self.max_tokens > 4096:
-            return False, "max_tokens must be between 1 and 4096"
-        
-        if self.temperature < 0 or self.temperature > 2:
-            return False, "temperature must be between 0 and 2"
-        
+        self.openai_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
+        self.openai_model = os.getenv("AZURE_OPENAI_MODEL", "gpt-6.1-sol")
+        self.max_tokens = int(os.getenv("AZURE_OPENAI_MAX_TOKENS", "4096"))
+        input_price = os.getenv("AZURE_OPENAI_INPUT_PRICE_PER_1K")
+        output_price = os.getenv("AZURE_OPENAI_OUTPUT_PRICE_PER_1K")
+        if (input_price is None) != (output_price is None):
+            raise ValueError("Set both token prices or neither")
+        self.input_price = float(input_price) if input_price is not None else None
+        self.output_price = float(output_price) if output_price is not None else None
+
+    def validate(self) -> tuple[bool, str | None]:
+        endpoint = urlsplit(self.openai_endpoint)
+        if (endpoint.scheme != "https" or not endpoint.hostname
+                or endpoint.username or endpoint.password or endpoint.query
+                or endpoint.fragment or endpoint.path not in ("", "/")):
+            return False, "AZURE_OPENAI_ENDPOINT must be an HTTPS resource endpoint without a path or credentials"
+        if not self.openai_model.strip():
+            return False, "AZURE_OPENAI_MODEL must name an existing deployment"
+        if not 1 <= self.max_tokens <= 32768:
+            return False, "max_tokens must be between 1 and 32768"
+        for price in (self.input_price, self.output_price):
+            if price is not None and (not math.isfinite(price) or price < 0):
+                return False, "Token prices must be finite and non-negative"
         return True, None
-    
-    def __repr__(self):
-        return (
-            f"Config(endpoint={self.openai_endpoint}, "
-            f"model={self.openai_model}, "
-            f"max_tokens={self.max_tokens})"
-        )

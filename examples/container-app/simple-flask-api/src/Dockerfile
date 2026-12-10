@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 # Set working directory
 WORKDIR /app
@@ -7,10 +7,14 @@ WORKDIR /app
 COPY requirements.txt .
 
 # Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+ARG PYTHON_PACKAGE_INDEX=https://pypi.org/simple
+RUN pip install --no-cache-dir --index-url "$PYTHON_PACKAGE_INDEX" -r requirements.txt
 
 # Copy application code
 COPY app.py .
+
+RUN useradd --create-home appuser
+USER appuser
 
 # Expose port
 EXPOSE 8000

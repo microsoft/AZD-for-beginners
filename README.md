@@ -39,6 +39,15 @@
 
 ## 🆕 What's New in azd Today
 
+> **Sample validation baseline (2026-12-10):** The latest stable core release is
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> This release changes environment substitution to preserve quotes, backslashes,
+> and newlines in Bicep/Terraform parameters. Existing pipelines should rerun
+> `azd pipeline config` and review the generated changes. The new
+> `azd infra generate` extension-provider support remains **preview**.
+> See the [sample validation record](examples/VALIDATION.md) for what has actually
+> been checked; a release review is not proof of a successful cloud deployment.
+
 > 📌 **Foundry GA update (2026-11-09):** The **`microsoft.foundry` 1.0 bundle is generally available**, announced on [November 5, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Use **`azd >= 1.37.0`** and install it with `azd ext install microsoft.foundry`. Follow the [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) for setup, local testing, and deployment. This update is based on published guidance, not a live Azure deployment; bundle GA does not make every optional feature, extension, or SDK generally available.
 
 Azure Developer CLI supports many application types, including web apps, APIs, and AI agents, through supported hosts, templates, and extensions.
@@ -193,20 +202,26 @@ If you are not sure which one you need, follow the full setup flow in [Installat
 ### Step 3: Deploy Your First App
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 That's it!** Your app is now live on Azure.
+Expected: HTTP 200 with `"status": "healthy"`. A deployment completion message
+alone is not proof that the application works. The older `todo-nodejs-mongo`
+template is archived; use the maintained local sample for this quick start.
 
 ### Clean Up (Don't Forget!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
 
 ---
@@ -325,8 +340,8 @@ Each chapter has a dedicated README with learning objectives, quick starts, and 
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
@@ -336,11 +351,11 @@ azd up
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
 **📊 Time Investment:** 30-45 minutes  
@@ -695,7 +710,14 @@ Beyond the basics, AZD provides powerful features for production deployments:
 | [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Chapter 5 | ⭐⭐⭐⭐ | Proposed architecture and infrastructure scaffold; application implementation required | **Local blueprint** |
 
 ### Featured: Complete Learning Scenarios
-**Production-ready application templates mapped to learning chapters**
+**Learning templates mapped to chapters; verify each upstream project's status**
+
+The `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, and `contoso-chat` repositories were **archived**
+when checked on December 10, 2026. Their links below are historical references,
+not maintained deployment recommendations. Use the
+[local applications](examples/README.md) or an active template whose prerequisites
+you have reviewed. No external template is certified production-ready here.
 
 | Template | Learning Chapter | Complexity | Key Learning |
 |----------|------------------|------------|--------------|
@@ -727,7 +749,7 @@ Beyond the basics, AZD provides powerful features for production deployments:
   - Monitoring, security, and cost optimization guidance
 
 #### External Examples - Simple Applications (Chapters 1-2)
-**Clone these Azure Samples repositories to get started:**
+**Historical references and an active container example (check status before use):**
 - [Simple Web App - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Basic deployment patterns
 - [Static Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Static content deployment
 - [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API deployment
