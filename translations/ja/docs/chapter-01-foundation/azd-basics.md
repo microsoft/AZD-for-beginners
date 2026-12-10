@@ -878,7 +878,7 @@ azd init --template template1
 
 ## その他のリソース
 
-- [Azure Developer CLI Overview](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure 開発者 CLI の概要](https://learn.microsoft.com/ja-jp/azure/developer/azure-developer-cli/)
 - [Template Gallery](https://azure.github.io/awesome-azd/)
 - [Community Samples](https://github.com/Azure-Samples)
 
@@ -978,7 +978,7 @@ azd up
 
 ### トラブルシューティングに関する質問
 
-**Q: "azd up" failed halfway. What do I do?**
+**Q: "azd up" が途中で失敗しました。私は何をしますか？**
 
 A: エラーを確認して修正し、再試行してください：
 
@@ -1180,7 +1180,7 @@ azd env list
 2. **GitHub Issues:** https://github.com/Azure/azure-dev/issues
 3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli チャンネル
 4. **Stack Overflow:** タグ `azure-developer-cli`
-5. **本コース:** [Troubleshooting Guide](../chapter-07-troubleshooting/common-issues.md)
+5. **本コース:** [トラブルシューティングガイド](../chapter-07-troubleshooting/common-issues.md)
 
 **プロのコツ：** 問い合わせ前に次を実行してください：
 ```bash
