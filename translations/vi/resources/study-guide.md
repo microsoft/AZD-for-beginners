@@ -1,309 +1,315 @@
-# Hướng Dẫn Học - Mục Tiêu Học Tập Toàn Diện
+# Cẩm nang học tập - Mục tiêu học tập toàn diện
 
-**Điều Hướng Lộ Trình Học**
-- **📚 Trang Khóa Học**: [AZD Cho Người Mới Bắt Đầu](../README.md)
-- **📖 Bắt Đầu Học**: [Chương 1: Nền Tảng & Bắt Đầu Nhanh](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Theo Dõi Tiến Độ**: [Hoàn Thành Khóa Học](../README.md#-course-completion--certification)
+**Điều hướng lộ trình học tập**
+- **📚 Trang chủ khóa học**: [AZD cho người mới bắt đầu](../README.md)
+- **📖 Bắt đầu học**: [Chương 1: Nền tảng & Bắt đầu nhanh](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Theo dõi tiến độ**: [Hoàn thành khóa học](../README.md#-course-completion--certification)
 
-## Giới Thiệu
+## Giới thiệu
 
-Hướng dẫn học toàn diện này cung cấp các mục tiêu học tập có cấu trúc, khái niệm chính, bài tập thực hành và tài liệu đánh giá để giúp bạn nắm vững Azure Developer CLI (azd). Sử dụng hướng dẫn này để theo dõi tiến độ và đảm bảo bạn đã phủ hết các chủ đề thiết yếu.
+Cẩm nang học tập toàn diện này cung cấp các mục tiêu học tập có cấu trúc, khái niệm chính, bài tập thực hành và tài liệu đánh giá để giúp bạn thành thạo Azure Developer CLI (azd). Hãy dùng cẩm nang này để theo dõi tiến độ và đảm bảo bạn đã học hết các chủ đề thiết yếu.
 
-## Mục Tiêu Học Tập
+## Mục tiêu học tập
 
-Khi hoàn thành hướng dẫn này, bạn sẽ:
-- Làm chủ tất cả các khái niệm cơ bản và nâng cao của Azure Developer CLI
-- Phát triển kỹ năng thực tế trong triển khai và quản lý ứng dụng trên Azure
-- Xây dựng sự tự tin trong khắc phục sự cố và tối ưu hóa triển khai
-- Hiểu các thực hành triển khai sẵn sàng cho sản xuất và các cân nhắc về bảo mật
+Sau khi hoàn thành cẩm nang học tập này, bạn sẽ có thể:
+- Thành thạo mọi khái niệm cơ bản và nâng cao của Azure Developer CLI
+- Phát triển kỹ năng thực tế trong triển khai và quản lý ứng dụng Azure
+- Tự tin khắc phục sự cố và tối ưu hóa các lần triển khai
+- Hiểu các phương pháp triển khai sẵn sàng cho môi trường production và các cân nhắc về bảo mật
 
-## Kết Quả Học Tập
+## Kết quả học tập
 
-Sau khi hoàn thành tất cả các phần của hướng dẫn này, bạn sẽ có thể:
+Sau khi hoàn thành tất cả các phần của cẩm nang học tập này, bạn sẽ có thể:
 - Thiết kế, triển khai và quản lý kiến trúc ứng dụng hoàn chỉnh bằng azd
-- Triển khai các chiến lược giám sát, bảo mật và tối ưu chi phí toàn diện
-- Khắc phục các sự cố triển khai phức tạp một cách độc lập
-- Tạo các mẫu tùy chỉnh và đóng góp cho cộng đồng azd
+- Triển khai các chiến lược toàn diện về giám sát, bảo mật và tối ưu hóa chi phí
+- Tự khắc phục các sự cố triển khai phức tạp
+- Tạo mẫu tùy chỉnh và đóng góp cho cộng đồng azd
 
-## Cấu Trúc Học 8 Chương
+## Cấu trúc học tập gồm 8 chương
 
-### Chương 1: Nền Tảng & Bắt Đầu Nhanh (Tuần 1)
-**Thời lượng**: 30-45 phút | **Mức độ phức tạp**: ⭐
+### Chương 1: Nền tảng & Bắt đầu nhanh (Tuần 1)
+**Thời lượng**: 30-45 phút | **Độ phức tạp**: ⭐
 
 #### Mục tiêu học tập
 - Hiểu các khái niệm cốt lõi và thuật ngữ của Azure Developer CLI
-- Cài đặt và cấu hình AZD trên nền tảng phát triển của bạn thành công
-- Triển khai ứng dụng đầu tiên sử dụng một mẫu có sẵn
-- Điều hướng giao diện dòng lệnh AZD hiệu quả
+- Cài đặt và cấu hình AZD thành công trên nền tảng phát triển của bạn
+- Triển khai ứng dụng đầu tiên bằng một mẫu có sẵn
+- Sử dụng hiệu quả giao diện dòng lệnh AZD
 
-#### Các khái niệm chính cần nắm
-- Cấu trúc dự án AZD và các thành phần (azure.yaml, infra/, src/)
+#### Các khái niệm chính cần nắm vững
+- Cấu trúc và thành phần dự án AZD (azure.yaml, infra/, src/)
 - Quy trình triển khai dựa trên mẫu
-- Những điều cơ bản về cấu hình môi trường
-- Quản lý nhóm tài nguyên và đăng ký (subscription)
+- Kiến thức cơ bản về cấu hình môi trường
+- Quản lý nhóm tài nguyên và gói đăng ký
 
 #### Bài tập thực hành
 1. **Xác minh cài đặt**: Cài đặt AZD và xác minh bằng `azd version`
-2. **Triển khai đầu tiên**: Triển khai mẫu todo-nodejs-mongo thành công
-3. **Cấu hình môi trường**: Cấu hình các biến môi trường đầu tiên của bạn
-4. **Khám phá tài nguyên**: Điều hướng các tài nguyên đã triển khai trên Azure Portal
+2. **Triển khai đầu tiên**: Triển khai thành công mẫu todo-nodejs-mongo
+3. **Thiết lập môi trường**: Cấu hình các biến môi trường đầu tiên
+4. **Khám phá tài nguyên**: Điều hướng đến các tài nguyên đã triển khai trong Azure Portal
 
 #### Câu hỏi đánh giá
-- Những thành phần cốt lõi của một dự án AZD là gì?
-- Làm thế nào để bạn khởi tạo một dự án mới từ một mẫu?
-- Sự khác biệt giữa `azd up` và `azd deploy` là gì?
-- Làm thế nào để quản lý nhiều môi trường với AZD?
+- Các thành phần cốt lõi của dự án AZD là gì?
+- Làm thế nào để khởi tạo dự án mới từ một mẫu?
+- Sự khác nhau giữa `azd up` và `azd deploy`?
+- Làm thế nào để quản lý nhiều môi trường bằng AZD?
 
 ---
 
-### Chương 2: Phát Triển Ưu Tiên AI (Tuần 2)
-**Thời lượng**: 1-2 giờ | **Mức độ phức tạp**: ⭐⭐
+### Chương 2: Phát triển ưu tiên AI (Tuần 2)
+**Thời lượng**: 4-5 giờ, bao gồm cả hội thảo thực hành | **Độ phức tạp**: ⭐⭐
 
 #### Mục tiêu học tập
-- Tích hợp dịch vụ Microsoft Foundry với quy trình AZD
-- Triển khai và cấu hình các ứng dụng hỗ trợ AI
-- Hiểu các mẫu triển khai RAG (Tạo sinh được tăng cường bằng truy xuất)
-- Quản lý triển khai mô hình AI và khả năng mở rộng
+- Tích hợp dịch vụ Microsoft Foundry vào quy trình làm việc AZD
+- Sử dụng gói `microsoft.foundry` GA với AZD 1.37.0+ để phát triển tác tử được lưu trữ
+- Triển khai và cấu hình ứng dụng hỗ trợ AI
+- Hiểu về RAG (Tạo sinh tăng cường truy xuất) và các mẫu triển khai
+- Quản lý việc triển khai và mở rộng quy mô mô hình AI
 
-#### Các khái niệm chính cần nắm
+#### Các khái niệm chính cần nắm vững
 - Tích hợp dịch vụ Microsoft Foundry Models và quản lý API
 - Cấu hình AI Search và lập chỉ mục vector
-- Chiến lược triển khai mô hình và lập kế hoạch năng lực
-- Giám sát ứng dụng AI và tối ưu hiệu suất
+- Chiến lược triển khai mô hình và hoạch định dung lượng
+- Giám sát ứng dụng AI và tối ưu hóa hiệu năng
+- Local Agent Inspector so với dấu vết trên đám mây, triển khai mã nguồn và tài sản đánh giá trong hệ thống quản lý phiên bản
 
 #### Bài tập thực hành
-1. **Triển khai AI Chat**: Triển khai mẫu azure-search-openai-demo
+1. **Triển khai trò chuyện AI**: Triển khai mẫu azure-search-openai-demo
 2. **Triển khai RAG**: Cấu hình lập chỉ mục và truy xuất tài liệu
 3. **Cấu hình mô hình**: Thiết lập nhiều mô hình AI với các mục đích khác nhau
 4. **Giám sát AI**: Triển khai Application Insights cho khối lượng công việc AI
+5. **Tác tử được lưu trữ GA**: Làm theo [hướng dẫn về tác tử được lưu trữ](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); so sánh phản hồi cục bộ và trên đám mây, xem kết quả đánh giá và xác minh quyền sở hữu việc dọn dẹp
 
 #### Câu hỏi đánh giá
-- Làm thế nào để cấu hình dịch vụ Microsoft Foundry Models trong một mẫu AZD?
-- Những thành phần chính của kiến trúc RAG là gì?
-- Làm thế nào để quản lý năng lực và khả năng mở rộng của mô hình AI?
-- Những chỉ số giám sát nào quan trọng cho các ứng dụng AI?
+- Làm thế nào để cấu hình dịch vụ Microsoft Foundry Models trong mẫu AZD?
+- Các thành phần chính của kiến trúc RAG là gì?
+- Làm thế nào để quản lý dung lượng và khả năng mở rộng của mô hình AI?
+- Những chỉ số giám sát nào quan trọng đối với ứng dụng AI?
+- Những tiện ích mở rộng nào được bao gồm trong `microsoft.foundry`, và tại sao các đánh giá được cài đặt riêng?
+- Vì sao các bài kiểm thử tác tử cục bộ vẫn phát sinh chi phí sử dụng mô hình Azure?
+- Điều gì sẽ `azd down` còn lại khi bạn sử dụng lại một dự án Foundry hiện có?
 
 ---
 
-### Chương 3: Cấu Hình & Xác Thực (Tuần 3)
-**Thời lượng**: 45-60 phút | **Mức độ phức tạp**: ⭐⭐
+### Chương 3: Cấu hình & Xác thực (Tuần 3)
+**Thời lượng**: 45-60 phút | **Độ phức tạp**: ⭐⭐
 
 #### Mục tiêu học tập
 - Nắm vững chiến lược cấu hình và quản lý môi trường
-- Triển khai các mẫu xác thực an toàn và Managed Identity
-- Tổ chức tài nguyên với quy ước đặt tên hợp lý
+- Triển khai các mẫu xác thực an toàn và danh tính được quản lý
+- Tổ chức tài nguyên theo quy ước đặt tên phù hợp
 - Cấu hình triển khai đa môi trường (dev, staging, prod)
 
-#### Các khái niệm chính cần nắm
-- Phân cấp môi trường và thứ tự ưu tiên cấu hình
-- Xác thực bằng Managed Identity và service principal
+#### Các khái niệm chính cần nắm vững
+- Thứ bậc môi trường và mức độ ưu tiên cấu hình
+- Xác thực bằng danh tính được quản lý và service principal
 - Tích hợp Key Vault để quản lý bí mật
 - Quản lý tham số theo từng môi trường
 
 #### Bài tập thực hành
 1. **Thiết lập đa môi trường**: Cấu hình môi trường dev, staging và prod
-2. **Cấu hình bảo mật**: Triển khai xác thực bằng Managed Identity
-3. **Quản lý bí mật**: Tích hợp Azure Key Vault cho dữ liệu nhạy cảm
-4. **Quản lý tham số**: Tạo các cấu hình theo môi trường
+2. **Cấu hình bảo mật**: Triển khai xác thực bằng danh tính được quản lý
+3. **Quản lý bí mật**: Tích hợp Azure Key Vault để lưu trữ dữ liệu nhạy cảm
+4. **Quản lý tham số**: Tạo cấu hình riêng cho từng môi trường
 
 #### Câu hỏi đánh giá
-- Làm thế nào để bạn cấu hình các môi trường khác nhau với AZD?
-- Lợi ích của việc sử dụng Managed Identity so với service principals là gì?
-- Làm thế nào để quản lý bí mật ứng dụng một cách an toàn?
-- Thứ tự ưu tiên cấu hình trong AZD là gì?
+- Làm thế nào để cấu hình các môi trường khác nhau bằng AZD?
+- Lợi ích của việc dùng danh tính được quản lý thay vì service principal là gì?
+- Làm thế nào để quản lý bí mật của ứng dụng một cách an toàn?
+- Thứ bậc cấu hình trong AZD là gì?
 
 ---
 
-### Chương 4: Cơ Sở Hạ Tầng như Mã & Triển Khai (Tuần 4-5)
-**Thời lượng**: 1-1.5 giờ | **Mức độ phức tạp**: ⭐⭐⭐
+### Chương 4: Cơ sở hạ tầng dưới dạng mã & Triển khai (Tuần 4-5)
+**Thời lượng**: 1-1,5 giờ | **Độ phức tạp**: ⭐⭐⭐
 
 #### Mục tiêu học tập
-- Tạo và tùy chỉnh các mẫu hạ tầng Bicep
+- Tạo và tùy chỉnh mẫu cơ sở hạ tầng Bicep
 - Triển khai các mẫu và quy trình triển khai nâng cao
-- Hiểu chiến lược cung cấp tài nguyên
-- Thiết kế kiến trúc nhiều dịch vụ có khả năng mở rộng
+- Hiểu các chiến lược cung cấp tài nguyên
+- Thiết kế kiến trúc đa dịch vụ có khả năng mở rộng
 
-- Triển khai ứng dụng container hóa bằng Azure Container Apps và AZD
+- Triển khai ứng dụng được đóng gói trong container bằng Azure Container Apps và AZD
 
 
-#### Các khái niệm chính cần nắm
-- Cấu trúc mẫu Bicep và các thực hành tốt nhất
-- Phụ thuộc tài nguyên và thứ tự triển khai
+#### Các khái niệm chính cần nắm vững
+- Cấu trúc mẫu Bicep và các phương pháp hay nhất
+- Phụ thuộc giữa các tài nguyên và thứ tự triển khai
 - Tệp tham số và tính mô-đun của mẫu
 - Hook tùy chỉnh và tự động hóa triển khai
-- Các mẫu triển khai container app (bắt đầu nhanh, sản xuất, microservices)
+- Các mẫu triển khai ứng dụng container (bắt đầu nhanh, production, microservices)
 
 #### Bài tập thực hành
-1. **Tạo mẫu tùy chỉnh**: Xây dựng mẫu ứng dụng nhiều dịch vụ
-2. **Thành thạo Bicep**: Tạo các thành phần hạ tầng mô-đun, có thể tái sử dụng
-3. **Tự động hóa triển khai**: Triển khai pre/post deployment hooks
+1. **Tạo mẫu tùy chỉnh**: Xây dựng mẫu ứng dụng đa dịch vụ
+2. **Thành thạo Bicep**: Tạo các thành phần cơ sở hạ tầng dạng mô-đun, có thể tái sử dụng
+3. **Tự động hóa triển khai**: Triển khai hook trước/và sau khi triển khai
 4. **Thiết kế kiến trúc**: Triển khai kiến trúc microservices phức tạp
-5. **Triển khai Container App**: Triển khai [Simple Flask API](../../../examples/container-app/simple-flask-api) và [Kiến trúc Microservices](../../../examples/container-app/microservices) ví dụ bằng AZD
+5. **Triển khai ứng dụng container**: Triển khai [API Flask đơn giản](../../../examples/container-app/simple-flask-api) và [Kiến trúc Microservices](../../../examples/container-app/microservices) các ví dụ bằng AZD
 
 #### Câu hỏi đánh giá
-- Làm thế nào để tạo các mẫu Bicep tùy chỉnh cho AZD?
-- Các thực hành tốt nhất khi tổ chức mã hạ tầng là gì?
-- Làm thế nào để xử lý phụ thuộc tài nguyên trong các mẫu?
+- Làm thế nào để tạo mẫu Bicep tùy chỉnh cho AZD?
+- Các phương pháp hay nhất để tổ chức mã cơ sở hạ tầng là gì?
+- Làm thế nào để xử lý phụ thuộc giữa các tài nguyên trong mẫu?
 - Những mẫu triển khai nào hỗ trợ cập nhật không gián đoạn?
 
 ---
 
-### Chương 5: Giải Pháp AI Đa Tác Nhân (Tuần 6-7)
-**Thời lượng**: 2-3 giờ | **Mức độ phức tạp**: ⭐⭐⭐⭐
+### Chương 5: Giải pháp AI đa tác tử (Tuần 6-7)
+**Thời lượng**: 2-3 giờ | **Độ phức tạp**: ⭐⭐⭐⭐
 
 #### Mục tiêu học tập
-- Thiết kế và triển khai kiến trúc AI đa tác nhân
-- Điều phối phối hợp và giao tiếp giữa các tác nhân
-- Triển khai các giải pháp AI sẵn sàng cho sản xuất với giám sát
-- Hiểu chuyên môn hóa tác nhân và các mẫu luồng công việc
-- Tích hợp microservices container hóa như một phần của giải pháp đa tác nhân
+- Thiết kế và triển khai kiến trúc AI đa tác tử
+- Điều phối sự cộng tác và giao tiếp giữa các tác tử
+- Triển khai giải pháp AI sẵn sàng cho production với khả năng giám sát
+- Hiểu các mô hình chuyên biệt hóa tác tử và quy trình làm việc
+- Tích hợp microservice được đóng gói trong container như một phần của giải pháp đa tác tử
 
-#### Các khái niệm chính cần nắm
-- Mẫu kiến trúc đa tác nhân và nguyên tắc thiết kế
-- Giao thức giao tiếp giữa các tác nhân và luồng dữ liệu
-- Chiến lược cân bằng tải và mở rộng cho các tác nhân AI
-- Giám sát sản xuất cho hệ thống đa tác nhân
-- Giao tiếp dịch vụ-đến-dịch vụ trong môi trường container hóa
+#### Các khái niệm chính cần nắm vững
+- Các mẫu kiến trúc đa tác tử và nguyên tắc thiết kế
+- Giao thức giao tiếp giữa tác tử và luồng dữ liệu
+- Cân bằng tải và chiến lược mở rộng quy mô cho tác tử AI
+- Giám sát hệ thống đa tác tử trong môi trường production
+- Giao tiếp giữa các dịch vụ trong môi trường container hóa
 
 #### Bài tập thực hành
-1. **Triển khai giải pháp bán lẻ**: Triển khai kịch bản bán lẻ đa tác nhân hoàn chỉnh
-2. **Tùy chỉnh tác nhân**: Thay đổi hành vi của tác nhân Khách hàng và Tồn kho
-3. **Mở rộng kiến trúc**: Triển khai cân bằng tải và tự động mở rộng
-4. **Giám sát sản xuất**: Thiết lập giám sát và cảnh báo toàn diện
-5. **Tích hợp Microservices**: Mở rộng ví dụ [Kiến trúc Microservices](../../../examples/container-app/microservices) để hỗ trợ luồng công việc dựa trên tác nhân
+1. **Đánh giá kiến trúc bán lẻ**: Phân tích bản thiết kế bán lẻ và xác định những thành phần ứng dụng nào cần được triển khai trước khi triển khai hệ thống
+2. **Tùy chỉnh tác tử**: Điều chỉnh hành vi của tác tử Customer và Inventory
+3. **Mở rộng quy mô kiến trúc**: Triển khai cân bằng tải và tự động mở rộng quy mô
+4. **Giám sát production**: Thiết lập khả năng giám sát và cảnh báo toàn diện
+5. **Tích hợp microservices**: Mở rộng ví dụ [Kiến trúc Microservices](../../../examples/container-app/microservices) để hỗ trợ quy trình làm việc dựa trên tác tử
 
 #### Câu hỏi đánh giá
-- Làm thế nào để thiết kế các mẫu giao tiếp đa tác nhân hiệu quả?
-- Những cân nhắc chính khi mở rộng khối lượng công việc của tác nhân AI là gì?
-- Làm thế nào để giám sát và gỡ lỗi hệ thống AI đa tác nhân?
-- Những mẫu sản xuất nào đảm bảo độ tin cậy cho các tác nhân AI?
+- Làm thế nào để thiết kế các mẫu giao tiếp đa tác tử hiệu quả?
+- Những cân nhắc chính khi mở rộng quy mô khối lượng công việc của tác tử AI là gì?
+- Làm thế nào để giám sát và gỡ lỗi hệ thống AI đa tác tử?
+- Những mẫu production nào đảm bảo độ tin cậy cho tác tử AI?
 
 ---
 
-### Chương 6: Xác Thực & Lập Kế Hoạch Trước Triển Khai (Tuần 8)
-**Thời lượng**: 1 giờ | **Mức độ phức tạp**: ⭐⭐
+### Chương 6: Xác thực & Lập kế hoạch trước khi triển khai (Tuần 8)
+**Thời lượng**: 1 giờ | **Độ phức tạp**: ⭐⭐
 
 #### Mục tiêu học tập
-- Thực hiện lập kế hoạch công suất và xác thực tài nguyên toàn diện
+- Thực hiện hoạch định dung lượng và xác thực tài nguyên toàn diện
 - Chọn SKU Azure tối ưu để tiết kiệm chi phí
-- Triển khai các kiểm tra tự động trước khi triển khai và xác thực
-- Lập kế hoạch triển khai với chiến lược tối ưu chi phí
+- Triển khai các bước kiểm tra và xác thực tự động trước khi chạy
+- Lập kế hoạch triển khai với chiến lược tối ưu hóa chi phí
 
-#### Các khái niệm chính cần nắm
-- Hạn mức tài nguyên Azure và giới hạn năng lực
-- Tiêu chí lựa chọn SKU và tối ưu hóa chi phí
-- Kịch bản xác thực tự động và kiểm thử
+#### Các khái niệm chính cần nắm vững
+- Hạn ngạch tài nguyên Azure và giới hạn dung lượng
+- Tiêu chí chọn SKU và tối ưu hóa chi phí
+- Tập lệnh xác thực và kiểm thử tự động
 - Lập kế hoạch triển khai và đánh giá rủi ro
 
 #### Bài tập thực hành
-1. **Phân tích công suất**: Phân tích yêu cầu tài nguyên cho ứng dụng của bạn
-2. **Tối ưu SKU**: So sánh và chọn các cấp dịch vụ tiết kiệm chi phí
-3. **Tự động hóa xác thực**: Triển khai tập lệnh kiểm tra trước triển khai
-4. **Lập kế hoạch chi phí**: Tạo ước tính chi phí triển khai và ngân sách
+1. **Phân tích dung lượng**: Phân tích yêu cầu tài nguyên cho ứng dụng của bạn
+2. **Tối ưu hóa SKU**: So sánh và chọn các cấp dịch vụ tiết kiệm chi phí
+3. **Tự động hóa xác thực**: Triển khai tập lệnh kiểm tra trước khi triển khai
+4. **Lập kế hoạch chi phí**: Lập dự toán chi phí và ngân sách triển khai
 
 #### Câu hỏi đánh giá
-- Làm thế nào để xác thực công suất Azure trước khi triển khai?
+- Làm thế nào để xác thực dung lượng Azure trước khi triển khai?
 - Những yếu tố nào ảnh hưởng đến quyết định chọn SKU?
-- Làm thế nào để tự động hóa xác thực trước triển khai?
-- Những chiến lược nào giúp tối ưu chi phí triển khai?
+- Làm thế nào để tự động hóa việc xác thực trước khi triển khai?
+- Những chiến lược nào giúp tối ưu hóa chi phí triển khai?
 
 ---
 
-### Chương 7: Xử Lý Sự Cố & Gỡ Lỗi (Tuần 9)
-**Thời lượng**: 1-1.5 giờ | **Mức độ phức tạp**: ⭐⭐
+### Chương 7: Khắc phục sự cố & Gỡ lỗi (Tuần 9)
+**Thời lượng**: 1-1,5 giờ | **Độ phức tạp**: ⭐⭐
 
 #### Mục tiêu học tập
-- Phát triển các phương pháp gỡ lỗi có hệ thống cho các triển khai AZD
-- Giải quyết các vấn đề triển khai và cấu hình thường gặp
-- Gỡ lỗi các vấn đề đặc thù AI và hiệu suất
-- Triển khai giám sát và cảnh báo để phát hiện vấn đề chủ động
+- Phát triển phương pháp gỡ lỗi có hệ thống cho các lần triển khai AZD
+- Khắc phục các sự cố triển khai và cấu hình thường gặp
+- Gỡ lỗi các vấn đề đặc thù của AI và sự cố hiệu năng
+- Triển khai giám sát và cảnh báo để chủ động phát hiện sự cố
 
-#### Các khái niệm chính cần nắm
-- Kỹ thuật chẩn đoán và chiến lược ghi log
-- Các mẫu lỗi thường gặp và giải pháp của chúng
-- Giám sát hiệu suất và tối ưu hoá
-- Quy trình phản ứng sự cố và khôi phục
+#### Các khái niệm chính cần nắm vững
+- Kỹ thuật chẩn đoán và chiến lược ghi nhật ký
+- Các kiểu lỗi thường gặp và cách khắc phục
+- Giám sát và tối ưu hóa hiệu năng
+- Quy trình ứng phó sự cố và khôi phục
 
 #### Bài tập thực hành
-1. **Kỹ năng chẩn đoán**: Thực hành với các triển khai bị hỏng có chủ ý
-2. **Phân tích log**: Sử dụng Azure Monitor và Application Insights hiệu quả
-3. **Tối ưu hiệu suất**: Tối ưu các ứng dụng có hiệu suất chậm
+1. **Kỹ năng chẩn đoán**: Thực hành với các lần triển khai được cố ý làm hỏng
+2. **Phân tích nhật ký**: Sử dụng Azure Monitor và Application Insights hiệu quả
+3. **Điều chỉnh hiệu năng**: Tối ưu hóa các ứng dụng hoạt động chậm
 4. **Quy trình khôi phục**: Triển khai sao lưu và khôi phục sau thảm họa
 
 #### Câu hỏi đánh giá
-- Những lỗi triển khai AZD phổ biến nhất là gì?
-- Làm thế nào để gỡ lỗi các vấn đề xác thực và quyền hạn?
-- Những chiến lược giám sát nào giúp ngăn ngừa sự cố sản xuất?
-- Làm thế nào để tối ưu hiệu suất ứng dụng trên Azure?
+- Những lỗi triển khai AZD thường gặp nhất là gì?
+- Làm thế nào để gỡ lỗi các vấn đề xác thực và quyền?
+- Những chiến lược giám sát nào giúp ngăn ngừa sự cố production?
+- Làm thế nào để tối ưu hóa hiệu năng ứng dụng trong Azure?
 
 ---
 
-### Chương 8: Mẫu cho Sản Xuất & Doanh Nghiệp (Tuần 10-11)
-**Thời lượng**: 2-3 giờ | **Mức độ phức tạp**: ⭐⭐⭐⭐
+### Chương 8: Mẫu Production & Doanh nghiệp (Tuần 10-11)
+**Thời lượng**: 2-3 giờ | **Độ phức tạp**: ⭐⭐⭐⭐
 
 #### Mục tiêu học tập
-- Triển khai các chiến lược triển khai cấp doanh nghiệp
-- Thiết kế các mẫu bảo mật và khung tuân thủ
-- Thiết lập giám sát, quản trị và quản lý chi phí
-- Tạo các pipeline CI/CD có khả năng mở rộng với tích hợp AZD
-- Áp dụng các thực hành tốt nhất cho triển khai container app sản xuất (bảo mật, giám sát, chi phí, CI/CD)
+- Triển khai chiến lược triển khai cấp doanh nghiệp
+- Thiết kế mẫu bảo mật và khung tuân thủ
+- Thiết lập hoạt động giám sát, quản trị và quản lý chi phí
+- Tạo các quy trình CI/CD có tích hợp AZD và khả năng mở rộng
+- Áp dụng các phương pháp hay nhất để triển khai ứng dụng container trong môi trường production (bảo mật, giám sát, chi phí, CI/CD)
 
-#### Các khái niệm chính cần nắm
-- Yêu cầu bảo mật doanh nghiệp và tuân thủ
+#### Các khái niệm chính cần nắm vững
+- Yêu cầu về bảo mật và tuân thủ cấp doanh nghiệp
 - Khung quản trị và triển khai chính sách
 - Giám sát nâng cao và quản lý chi phí
-- Tích hợp CI/CD và pipeline triển khai tự động
-- Chiến lược blue-green và canary cho khối lượng công việc container hóa
+- CI/Tích hợp CD và quy trình triển khai tự động
+- Chiến lược triển khai xanh-lam và canary cho khối lượng công việc được container hóa
 
 #### Bài tập thực hành
 1. **Bảo mật doanh nghiệp**: Triển khai các mẫu bảo mật toàn diện
 2. **Khung quản trị**: Thiết lập Azure Policy và quản lý tài nguyên
-3. **Giám sát nâng cao**: Tạo dashboard và cảnh báo tự động
-4. **Tích hợp CI/CD**: Xây dựng pipeline triển khai tự động
-5. **Container Apps cho sản xuất**: Áp dụng bảo mật, giám sát và tối ưu chi phí cho ví dụ [Kiến trúc Microservices](../../../examples/container-app/microservices)
+3. **Giám sát nâng cao**: Tạo bảng thông tin và cảnh báo tự động
+4. **CI/Tích hợp CD**: Xây dựng quy trình triển khai tự động
+5. **Container Apps trong môi trường production**: Áp dụng bảo mật, giám sát và tối ưu hóa chi phí cho [Kiến trúc Microservices](../../../examples/container-app/microservices) ví dụ
 
 #### Câu hỏi đánh giá
-- Làm thế nào để triển khai bảo mật cấp doanh nghiệp trong các triển khai AZD?
+- Làm thế nào để triển khai bảo mật doanh nghiệp trong các lần triển khai AZD?
 - Những mẫu quản trị nào đảm bảo tuân thủ và kiểm soát chi phí?
-- Làm thế nào để thiết kế giám sát có khả năng mở rộng cho hệ thống sản xuất?
-- Những mẫu CI/CD nào hoạt động tốt nhất với quy trình AZD?
+- Làm thế nào để thiết kế hoạt động giám sát có khả năng mở rộng cho các hệ thống production?
+- Những mẫu CI/CD nào hoạt động hiệu quả nhất với quy trình AZD?
 
 #### Mục tiêu học tập
-- Hiểu các nguyên tắc cơ bản và khái niệm cốt lõi của Azure Developer CLI
-- Cài đặt và cấu hình azd trên môi trường phát triển của bạn thành công
-- Hoàn thành triển khai đầu tiên bằng một mẫu có sẵn
+- Hiểu các kiến thức nền tảng và khái niệm cốt lõi của Azure Developer CLI
+- Cài đặt và cấu hình azd thành công trong môi trường phát triển của bạn
+- Hoàn thành lần triển khai đầu tiên bằng một mẫu có sẵn
 - Điều hướng cấu trúc dự án azd và hiểu các thành phần chính
 
-#### Các khái niệm chính cần nắm
+#### Các khái niệm chính cần nắm vững
 - Mẫu, môi trường và dịch vụ
 - Cấu trúc cấu hình azure.yaml
 - Các lệnh azd cơ bản (init, up, down, deploy)
-- Nguyên tắc Infrastructure as Code
-- Xác thực và ủy quyền trên Azure
+- Nguyên tắc Cơ sở hạ tầng dưới dạng mã
+- Xác thực và ủy quyền Azure
 
-#### Bài tập Thực hành
+#### Bài tập thực hành
 
-**Exercise 1.1: Installation and Setup**
-```bash
-# Hoàn thành các nhiệm vụ sau:
+**Bài tập 1.1: Cài đặt và thiết lập**
+```text
+# Complete these tasks:
 1. Install azd using your preferred method
-2. Install Azure CLI and authenticate
+2. Install Azure CLI only for exercises or template hooks that explicitly use `az`; authenticate AZD independently
 3. Verify installation with: azd version
 4. Test connectivity with: azd auth login
 5. Explore available templates: azd template list
 ```
 
-**Exercise 1.2: First Deployment**
-```bash
-# Triển khai một ứng dụng web đơn giản:
-1. Initialize project: azd init --template todo-nodejs-mongo
+**Bài tập 1.2: Triển khai đầu tiên**
+```text
+# Deploy a simple web application:
+1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
 2. Review project structure and configuration files
 3. Deploy to Azure: azd up
 4. Test the deployed application
 5. Clean up resources: azd down
 ```
 
-**Exercise 1.3: Project Structure Analysis**
+**Bài tập 1.3: Phân tích cấu trúc dự án**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -312,18 +318,18 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Câu hỏi Tự đánh giá
-1. What are the three core concepts of azd architecture?
-2. What is the purpose of the azure.yaml file?
-3. How do environments help manage different deployment targets?
-4. What authentication methods can be used with azd?
-5. What happens when you run `azd up` for the first time?
+#### Câu hỏi tự đánh giá
+1. Ba khái niệm cốt lõi trong kiến trúc azd là gì?
+2. Mục đích của tệp azure.yaml là gì?
+3. Môi trường giúp quản lý các đích triển khai khác nhau như thế nào?
+4. Có thể sử dụng những phương thức xác thực nào với azd?
+5. Điều gì xảy ra khi bạn chạy `azd up` lần đầu tiên?
 
 ---
 
-## Khung Theo Dõi Tiến Độ và Đánh Giá
-```bash
-# Tạo và cấu hình nhiều môi trường:
+## Theo dõi tiến độ và khung đánh giá
+```text
+# Create and configure multiple environments:
 1. Create development environment: azd env new development
 2. Create staging environment: azd env new staging
 3. Create production environment: azd env new production
@@ -331,8 +337,8 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Exercise 2.2: Advanced Configuration**
-```yaml
+**Bài tập 2.2: Cấu hình nâng cao**
+```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
 2. Pre and post deployment hooks
@@ -340,41 +346,41 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Exercise 2.3: Security Configuration**
-```bash
-# Thực hiện các thực hành tốt nhất về bảo mật:
+**Bài tập 2.3: Cấu hình bảo mật**
+```text
+# Implement security best practices:
 1. Configure managed identity for service authentication
 2. Set up Azure Key Vault for secrets management
 3. Implement least-privilege access controls
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Câu hỏi Tự đánh giá
-1. How does azd handle environment variable precedence?
-2. What are deployment hooks and when should you use them?
-3. How do you configure different SKUs for different environments?
-4. What are the security implications of different authentication methods?
-5. How do you manage secrets and sensitive configuration data?
+#### Câu hỏi tự đánh giá
+1. azd xử lý mức độ ưu tiên của biến môi trường như thế nào?
+2. Hook triển khai là gì và khi nào nên sử dụng chúng?
+3. Làm thế nào để cấu hình các SKU khác nhau cho từng môi trường?
+4. Những hệ quả về bảo mật của các phương thức xác thực khác nhau là gì?
+5. Làm thế nào để quản lý bí mật và dữ liệu cấu hình nhạy cảm?
 
-### Module 3: Triển Khai và Cung Cấp Tài Nguyên (Tuần 4)
+### Mô-đun 3: Triển khai và cung cấp tài nguyên (Tuần 4)
 
 #### Mục tiêu học tập
-- Thành thạo các luồng triển khai và các thực hành tốt nhất
-- Hiểu Infrastructure as Code với các mẫu Bicep
-- Triển khai các kiến trúc đa dịch vụ phức tạp
-- Tối ưu hóa hiệu suất và độ tin cậy triển khai
+- Nắm vững quy trình triển khai và các phương pháp hay nhất
+- Hiểu Cơ sở hạ tầng dưới dạng mã với mẫu Bicep
+- Triển khai kiến trúc đa dịch vụ phức tạp
+- Tối ưu hóa hiệu năng và độ tin cậy khi triển khai
 
-#### Các khái niệm chính cần nắm
-- Cấu trúc mẫu Bicep và modules
-- Phụ thuộc tài nguyên và thứ tự
-- Chiến lược triển khai (blue-green, rolling updates)
-- Triển khai đa khu vực
-- Migrations cơ sở dữ liệu và quản lý dữ liệu
+#### Các khái niệm chính cần nắm vững
+- Cấu trúc và mô-đun của mẫu Bicep
+- Phụ thuộc giữa các tài nguyên và thứ tự triển khai
+- Chiến lược triển khai (xanh-lam, cập nhật luân phiên)
+- Triển khai đa vùng
+- Di chuyển cơ sở dữ liệu và quản lý dữ liệu
 
-#### Bài tập Thực hành
+#### Bài tập thực hành
 
-**Exercise 3.1: Custom Infrastructure**
-```bicep
+**Bài tập 3.1: Hạ tầng tùy chỉnh**
+```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
 2. Database with backup and high availability
@@ -383,9 +389,9 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Exercise 3.2: Multi-Service Application**
-```bash
-# Triển khai kiến trúc microservices:
+**Bài tập 3.2: Ứng dụng đa dịch vụ**
+```text
+# Deploy a microservices architecture:
 1. Frontend web application
 2. Backend API service
 3. Database service
@@ -393,9 +399,9 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Exercise 3.3: Database Integration**
-```bash
-# Thực hiện các mẫu triển khai cơ sở dữ liệu:
+**Bài tập 3.3: Tích hợp cơ sở dữ liệu**
+```text
+# Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
 2. Implement schema migrations
 3. Configure backup and recovery procedures
@@ -403,31 +409,33 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Câu hỏi Tự đánh giá
-1. What are the advantages of using Bicep over ARM templates?
-2. How do you handle database migrations in azd deployments?
-3. What strategies exist for zero-downtime deployments?
-4. How do you manage dependencies between services?
-5. What are the considerations for multi-region deployments?
+#### Câu hỏi tự đánh giá
+1. Việc sử dụng Bicep thay cho mẫu ARM có những ưu điểm gì?
+2. Bạn xử lý việc di chuyển cơ sở dữ liệu trong các đợt triển khai azd như thế nào?
+3. Có những chiến lược nào để triển khai không gây gián đoạn?
+4. Bạn quản lý các phần phụ thuộc giữa các dịch vụ như thế nào?
+5. Cần cân nhắc những gì khi triển khai đa khu vực?
 
-### Module 4: Xác Thực Trước Triển Khai (Tuần 5)
-- Thực hiện kiểm tra toàn diện trước khi triển khai
-- Nắm vững lập kế hoạch công suất và xác thực tài nguyên
-- Hiểu lựa chọn SKU và tối ưu chi phí
-- Xây dựng pipeline xác thực tự động
+### Mô-đun 4: Xác thực trước khi triển khai (Tuần 5)
 
-#### Các Khái Niệm Chính Cần Nắm
-- Hạn mức và quota tài nguyên Azure
-- Tiêu chí lựa chọn SKU và ảnh hưởng chi phí
-- Script và công cụ xác thực tự động
-- Phương pháp lập kế hoạch công suất
-- Kiểm thử hiệu năng và tối ưu hóa
+#### Mục tiêu học tập
+- Thực hiện các bước kiểm tra toàn diện trước khi triển khai
+- Nắm vững việc lập kế hoạch dung lượng và xác thực tài nguyên
+- Hiểu cách chọn SKU và tối ưu hóa chi phí
+- Xây dựng các quy trình xác thực tự động
 
-#### Bài Tập Thực Hành
+#### Các khái niệm chính cần nắm vững
+- Hạn mức và giới hạn tài nguyên Azure
+- Tiêu chí chọn SKU và tác động đến chi phí
+- Các tập lệnh và công cụ xác thực tự động
+- Phương pháp lập kế hoạch dung lượng
+- Kiểm thử và tối ưu hóa hiệu suất
 
-**Bài tập 4.1: Lập kế hoạch công suất**
-```bash
-# Thực hiện xác thực dung lượng:
+#### Bài tập thực hành
+
+**Bài tập 4.1: Lập kế hoạch dung lượng**
+```text
+# Implement capacity validation:
 1. Create scripts to check Azure quotas
 2. Validate service availability in target regions
 3. Estimate resource costs for different SKUs
@@ -435,9 +443,9 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Bài tập 4.2: Xác thực trước khi bay**
-```powershell
-# Xây dựng quy trình kiểm tra toàn diện:
+**Bài tập 4.2: Xác thực trước khi triển khai**
+```text
+# Build comprehensive validation pipeline:
 1. Authentication and permissions validation
 2. Template syntax and parameter validation
 3. Resource naming and availability checks
@@ -445,9 +453,9 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**Bài tập 4.3: Tối ưu SKU**
-```bash
-# Tối ưu hóa cấu hình dịch vụ:
+**Bài tập 4.3: Tối ưu hóa SKU**
+```text
+# Optimize service configurations:
 1. Compare performance characteristics of different SKUs
 2. Implement cost-effective development configurations
 3. Design high-performance production configurations
@@ -455,33 +463,33 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Câu hỏi Tự Đánh Giá
-1. Những yếu tố nào nên ảnh hưởng đến quyết định lựa chọn SKU?
-2. Làm thế nào để bạn xác thực khả năng sẵn sàng tài nguyên Azure trước khi triển khai?
-3. Những thành phần chính của hệ thống kiểm tra trước khi bay là gì?
-4. Làm thế nào để ước tính và kiểm soát chi phí triển khai?
-5. Những gì cần giám sát để lập kế hoạch công suất?
+#### Câu hỏi tự đánh giá
+1. Những yếu tố nào nên ảnh hưởng đến quyết định chọn SKU?
+2. Bạn xác thực khả năng cung cấp tài nguyên Azure trước khi triển khai như thế nào?
+3. Các thành phần chính của hệ thống kiểm tra trước khi triển khai là gì?
+4. Bạn ước tính và kiểm soát chi phí triển khai như thế nào?
+5. Cần có những hoạt động giám sát nào để lập kế hoạch dung lượng?
 
-### Module 5: Khắc phục sự cố và Gỡ lỗi (Tuần 6)
+### Mô-đun 5: Khắc phục sự cố và gỡ lỗi (Tuần 6)
 
 #### Mục tiêu học tập
 - Nắm vững các phương pháp khắc phục sự cố có hệ thống
-- Phát triển chuyên môn trong gỡ lỗi các vấn đề triển khai phức tạp
-- Triển khai giám sát và cảnh báo toàn diện
-- Xây dựng quy trình phản ứng sự cố và phục hồi
+- Phát triển chuyên môn trong việc gỡ lỗi các vấn đề triển khai phức tạp
+- Triển khai hoạt động giám sát và cảnh báo toàn diện
+- Xây dựng quy trình ứng phó sự cố và khôi phục
 
-#### Các Khái Niệm Chính Cần Nắm
-- Các mẫu lỗi triển khai phổ biến
-- Kỹ thuật phân tích và tương quan log
-- Giám sát hiệu năng và tối ưu hóa
-- Phát hiện và phản ứng sự cố bảo mật
-- Khôi phục thảm họa và kế hoạch liên tục hoạt động kinh doanh
+#### Các khái niệm chính cần nắm vững
+- Các dạng lỗi triển khai thường gặp
+- Kỹ thuật phân tích và tương quan nhật ký
+- Giám sát và tối ưu hóa hiệu suất
+- Phát hiện và ứng phó sự cố bảo mật
+- Khôi phục sau thảm họa và duy trì hoạt động kinh doanh
 
-#### Bài Tập Thực Hành
+#### Bài tập thực hành
 
-**Bài tập 5.1: Tình huống khắc phục sự cố**
-```bash
-# Thực hành giải quyết các vấn đề thường gặp:
+**Bài tập 5.1: Các tình huống khắc phục sự cố**
+```text
+# Practice resolving common issues:
 1. Authentication and authorization failures
 2. Resource provisioning conflicts
 3. Application startup and runtime errors
@@ -490,8 +498,8 @@ Analyze the following components:
 ```
 
 **Bài tập 5.2: Triển khai giám sát**
-```bash
-# Thiết lập giám sát toàn diện:
+```text
+# Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
 2. Infrastructure monitoring with Azure Monitor
 3. Custom dashboards and alerting rules
@@ -499,9 +507,9 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Bài tập 5.3: Phản ứng sự cố**
-```bash
-# Xây dựng quy trình ứng phó sự cố:
+**Bài tập 5.3: Ứng phó sự cố**
+```text
+# Build incident response procedures:
 1. Create runbooks for common problems
 2. Implement automated recovery procedures
 3. Set up notification and escalation workflows
@@ -509,32 +517,32 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Câu hỏi Tự Đánh Giá
-1. Tiếp cận có hệ thống để khắc phục sự cố các triển khai azd là gì?
-2. Làm thế nào để bạn tương quan log giữa nhiều dịch vụ và tài nguyên?
-3. Những chỉ số giám sát nào là quan trọng nhất để phát hiện sớm vấn đề?
-4. Làm thế nào để triển khai các thủ tục khôi phục thảm họa hiệu quả?
-5. Những thành phần chính của kế hoạch phản ứng sự cố là gì?
+#### Câu hỏi tự đánh giá
+1. Phương pháp có hệ thống để khắc phục sự cố khi triển khai azd là gì?
+2. Bạn tương quan nhật ký giữa nhiều dịch vụ và tài nguyên như thế nào?
+3. Những chỉ số giám sát nào quan trọng nhất để phát hiện sớm sự cố?
+4. Bạn triển khai quy trình khôi phục sau thảm họa hiệu quả như thế nào?
+5. Các thành phần chính của kế hoạch ứng phó sự cố là gì?
 
-### Module 6: Các chủ đề nâng cao và Thực hành tốt nhất (Tuần 7-8)
+### Mô-đun 6: Chủ đề nâng cao và phương pháp hay nhất (Tuần 7-8)
 
 #### Mục tiêu học tập
 - Triển khai các mẫu triển khai cấp doanh nghiệp
 - Nắm vững tích hợp CI/CD và tự động hóa
 - Phát triển mẫu tùy chỉnh và đóng góp cho cộng đồng
-- Hiểu các yêu cầu bảo mật và tuân thủ nâng cao
+- Hiểu các yêu cầu nâng cao về bảo mật và tuân thủ
 
-#### Các Khái Niệm Chính Cần Nắm
-- Mẫu tích hợp pipeline CI/CD
+#### Các khái niệm chính cần nắm vững
+- Tích hợp quy trình CI/CD và các mẫu tự động hóa
 - Phát triển và phân phối mẫu tùy chỉnh
-- Quản trị doanh nghiệp và tuân thủ
+- Quản trị và tuân thủ cấp doanh nghiệp
 - Cấu hình mạng và bảo mật nâng cao
-- Tối ưu hóa hiệu năng và quản lý chi phí
+- Tối ưu hóa hiệu suất và quản lý chi phí
 
-#### Bài Tập Thực Hành
+#### Bài tập thực hành
 
 **Bài tập 6.1: Tích hợp CI/CD**
-```yaml
+```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
 2. Azure DevOps pipeline integration
@@ -544,8 +552,8 @@ Analyze the following components:
 ```
 
 **Bài tập 6.2: Phát triển mẫu tùy chỉnh**
-```bash
-# Tạo và xuất bản mẫu tùy chỉnh:
+```text
+# Create and publish custom templates:
 1. Design template for your organization's architecture
 2. Implement parameterization and customization options
 3. Add comprehensive documentation and examples
@@ -553,9 +561,9 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Bài tập 6.3: Triển khai doanh nghiệp**
-```bash
-# Triển khai các tính năng cấp doanh nghiệp:
+**Bài tập 6.3: Triển khai cấp doanh nghiệp**
+```text
+# Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
 2. Centralized logging and monitoring
 3. Compliance and governance controls
@@ -563,299 +571,299 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Câu hỏi Tự Đánh Giá
-1. Làm thế nào để tích hợp azd vào workflow CI/CD hiện có?
-2. Những cân nhắc chính khi phát triển mẫu tùy chỉnh là gì?
-3. Làm thế nào để triển khai quản trị và tuân thủ trong các triển khai azd?
-4. Những thực hành tốt nhất cho triển khai quy mô doanh nghiệp là gì?
-5. Làm thế nào để đóng góp hiệu quả cho cộng đồng azd?
+#### Câu hỏi tự đánh giá
+1. Bạn tích hợp azd vào các quy trình CI/CD hiện có như thế nào?
+2. Những điều gì cần cân nhắc khi phát triển mẫu tùy chỉnh?
+3. Bạn triển khai quản trị và tuân thủ trong các đợt triển khai azd như thế nào?
+4. Các phương pháp hay nhất cho triển khai quy mô doanh nghiệp là gì?
+5. Bạn đóng góp hiệu quả cho cộng đồng azd như thế nào?
 
-## Dự án Thực tế
+## Dự án thực hành
 
-### Dự án 1: Website Hồ sơ cá nhân
+### Dự án 1: Trang web hồ sơ cá nhân
 **Độ phức tạp**: Người mới bắt đầu  
 **Thời lượng**: 1-2 tuần
 
-Xây dựng và triển khai website hồ sơ cá nhân sử dụng:
-- Lưu trữ website tĩnh trên Azure Storage
+Xây dựng và triển khai trang web hồ sơ cá nhân bằng cách sử dụng:
+- Lưu trữ trang web tĩnh trên Azure Storage
 - Cấu hình tên miền tùy chỉnh
-- Tích hợp CDN để tối ưu hiệu năng toàn cầu
-- Pipeline triển khai tự động
+- Tích hợp CDN để cải thiện hiệu suất toàn cầu
+- Quy trình triển khai tự động
 
-**Kết quả bàn giao**:
-- Website hoạt động triển khai trên Azure
-- Mẫu azd tùy chỉnh cho triển khai portfolio
-- Tài liệu quy trình triển khai
-- Phân tích chi phí và đề xuất tối ưu
+**Sản phẩm bàn giao**:
+- Trang web hoạt động được triển khai trên Azure
+- Mẫu azd tùy chỉnh cho việc triển khai trang hồ sơ
+- Tài liệu về quy trình triển khai
+- Phân tích chi phí và đề xuất tối ưu hóa
 
-### Dự án 2: Ứng dụng Quản lý Công việc
+### Dự án 2: Ứng dụng quản lý công việc
 **Độ phức tạp**: Trung cấp  
 **Thời lượng**: 2-3 tuần
 
-Tạo một ứng dụng full-stack quản lý công việc bao gồm:
-- Frontend React triển khai lên App Service
+Tạo ứng dụng quản lý công việc full-stack với:
+- Giao diện React được triển khai lên App Service
 - Backend API Node.js có xác thực
-- Cơ sở dữ liệu PostgreSQL có migration
+- Cơ sở dữ liệu PostgreSQL có các tập lệnh di chuyển
 - Giám sát bằng Application Insights
 
-**Kết quả bàn giao**:
-- Ứng dụng hoàn chỉnh với xác thực người dùng
-- Sơ đồ cơ sở dữ liệu và script migration
-- Dashboard giám sát và quy tắc cảnh báo
+**Sản phẩm bàn giao**:
+- Ứng dụng hoàn chỉnh có xác thực người dùng
+- Lược đồ cơ sở dữ liệu và tập lệnh di chuyển
+- Bảng điều khiển giám sát và quy tắc cảnh báo
 - Cấu hình triển khai đa môi trường
 
-### Dự án 3: Nền tảng Thương mại điện tử Microservices
+### Dự án 3: Nền tảng thương mại điện tử vi dịch vụ
 **Độ phức tạp**: Nâng cao  
 **Thời lượng**: 4-6 tuần
 
-Thiết kế và triển khai nền tảng thương mại điện tử dựa trên microservices:
-- Nhiều dịch vụ API (catalog, orders, payments, users)
-- Tích hợp hàng đợi tin nhắn với Service Bus
-- Redis cache để tối ưu hiệu năng
-- Ghi log và giám sát toàn diện
+Thiết kế và triển khai nền tảng thương mại điện tử dựa trên vi dịch vụ:
+- Nhiều dịch vụ API (danh mục, đơn hàng, thanh toán, người dùng)
+- Tích hợp hàng đợi thông báo với Service Bus
+- Bộ nhớ đệm Redis để tối ưu hóa hiệu suất
+- Ghi nhật ký và giám sát toàn diện
 
-**Ví dụ Tham khảo**: Xem [Kiến trúc Microservices](../../../examples/container-app/microservices) cho mẫu sẵn sàng sản xuất và hướng dẫn triển khai
+**Ví dụ tham khảo**: Xem [Kiến trúc vi dịch vụ](../../../examples/container-app/microservices) để xem mẫu học tập gồm hai dịch vụ và hướng dẫn triển khai. Hàng đợi, lưu trữ dữ liệu, xác thực, xử lý thanh toán và hoàn thiện cho môi trường sản xuất là những phần việc riêng của dự án.
 
-**Kết quả bàn giao**:
-- Kiến trúc microservices hoàn chỉnh
-- Mẫu giao tiếp giữa các dịch vụ
-- Kiểm thử hiệu năng và tối ưu hóa
-- Triển khai bảo mật sẵn sàng cho sản xuất
+**Sản phẩm bàn giao**:
+- Kiến trúc vi dịch vụ hoàn chỉnh
+- Các mẫu giao tiếp giữa các dịch vụ
+- Kiểm thử và tối ưu hóa hiệu suất
+- Triển khai bảo mật sẵn sàng cho môi trường sản xuất
 
-## Đánh giá và Chứng nhận
+## Đánh giá và chứng nhận
 
-### Kiểm tra Kiến thức
+### Bài kiểm tra kiến thức
 
-Hoàn thành các bài kiểm tra này sau mỗi module:
+Hoàn thành các bài đánh giá này sau mỗi mô-đun:
 
-**Bài kiểm tra Module 1**: Khái niệm cơ bản và cài đặt
-- Câu hỏi trắc nghiệm về các khái niệm lõi
-- Nhiệm vụ cài đặt và cấu hình thực hành
+**Bài đánh giá Mô-đun 1**: Các khái niệm cơ bản và cài đặt
+- Câu hỏi trắc nghiệm về các khái niệm cốt lõi
+- Bài tập thực hành cài đặt và cấu hình
 - Bài tập triển khai đơn giản
 
-**Bài kiểm tra Module 2**: Cấu hình và môi trường
-- Tình huống quản lý môi trường
-- Bài tập khắc phục cấu hình
+**Bài đánh giá Mô-đun 2**: Cấu hình và môi trường
+- Các tình huống quản lý môi trường
+- Bài tập khắc phục sự cố cấu hình
 - Triển khai cấu hình bảo mật
 
-**Bài kiểm tra Module 3**: Triển khai và cung cấp
+**Bài đánh giá Mô-đun 3**: Triển khai và cấp phát tài nguyên
 - Thử thách thiết kế hạ tầng
-- Tình huống triển khai đa dịch vụ
-- Bài tập tối ưu hiệu năng
+- Các tình huống triển khai đa dịch vụ
+- Bài tập tối ưu hóa hiệu suất
 
-**Bài kiểm tra Module 4**: Xác thực trước khi triển khai
-- Case study lập kế hoạch công suất
-- Tình huống tối ưu chi phí
-- Triển khai pipeline xác thực
+**Bài đánh giá Mô-đun 4**: Xác thực trước khi triển khai
+- Nghiên cứu tình huống lập kế hoạch dung lượng
+- Các tình huống tối ưu hóa chi phí
+- Triển khai quy trình xác thực
 
-**Bài kiểm tra Module 5**: Khắc phục sự cố và gỡ lỗi
+**Bài đánh giá Mô-đun 5**: Khắc phục sự cố và gỡ lỗi
 - Bài tập chẩn đoán vấn đề
-- Nhiệm vụ triển khai giám sát
-- Mô phỏng phản ứng sự cố
+- Bài tập triển khai giám sát
+- Mô phỏng ứng phó sự cố
 
-**Bài kiểm tra Module 6**: Chủ đề nâng cao
-- Thiết kế pipeline CI/CD
+**Bài đánh giá Mô-đun 6**: Chủ đề nâng cao
+- CI/Thiết kế quy trình CD
 - Phát triển mẫu tùy chỉnh
-- Tình huống kiến trúc doanh nghiệp
+- Các tình huống kiến trúc doanh nghiệp
 
-### Dự án Tốt nghiệp Cuối khóa
+### Dự án tổng kết cuối khóa
 
-Thiết kế và triển khai một giải pháp hoàn chỉnh thể hiện sự thuần thục tất cả các khái niệm:
+Thiết kế và triển khai một giải pháp hoàn chỉnh thể hiện sự thành thạo tất cả các khái niệm:
 
 **Yêu cầu**:
-- Kiến trúc ứng dụng đa tầng
+- Kiến trúc ứng dụng nhiều tầng
 - Nhiều môi trường triển khai
 - Giám sát và cảnh báo toàn diện
 - Triển khai bảo mật và tuân thủ
-- Tối ưu chi phí và điều chỉnh hiệu năng
-- Tài liệu hoàn chỉnh và runbook
+- Tối ưu hóa chi phí và tinh chỉnh hiệu suất
+- Tài liệu và hướng dẫn vận hành đầy đủ
 
 **Tiêu chí đánh giá**:
 - Chất lượng triển khai kỹ thuật
-- Độ hoàn chỉnh của tài liệu
-- Tuân thủ bảo mật và thực hành tốt nhất
-- Tối ưu hóa hiệu năng và chi phí
-- Hiệu quả trong khắc phục sự cố và giám sát
+- Mức độ đầy đủ của tài liệu
+- Tuân thủ bảo mật và các phương pháp hay nhất
+- Tối ưu hóa hiệu suất và chi phí
+- Hiệu quả khắc phục sự cố và giám sát
 
-## Tài nguyên và Tham khảo học tập
+## Tài nguyên học tập và tài liệu tham khảo
 
 ### Tài liệu chính thức
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Tài liệu Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Tài liệu Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Trung tâm kiến trúc Azure](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### Tài nguyên cộng đồng
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+- [Thư viện mẫu AZD](https://azure.github.io/awesome-azd/)
+- [Tổ chức GitHub Azure-Samples](https://github.com/Azure-Samples)
+- [Kho lưu trữ GitHub Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Môi trường thực hành
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+- [Tài khoản Azure miễn phí](https://azure.microsoft.com/free/)
+- [Gói miễn phí Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Công cụ bổ sung
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Gói tiện ích Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Khuyến nghị Lịch học
+## Đề xuất lịch học
 
-### Học Toàn thời gian (8 tuần)
-- **Tuần 1-2**: Modules 1-2 (Bắt đầu, Cấu hình)
-- **Tuần 3-4**: Modules 3-4 (Triển khai, Trước khi triển khai)
-- **Tuần 5-6**: Modules 5-6 (Khắc phục sự cố, Chủ đề nâng cao)
-- **Tuần 7-8**: Dự án thực tế và Bài kiểm tra cuối
+### Học toàn thời gian (8 tuần)
+- **Tuần 1-2**: Mô-đun 1-2 (Bắt đầu, cấu hình)
+- **Tuần 3-4**: Mô-đun 3-4 (Triển khai, xác thực trước khi triển khai)
+- **Tuần 5-6**: Mô-đun 5-6 (Khắc phục sự cố, chủ đề nâng cao)
+- **Tuần 7-8**: Dự án thực hành và đánh giá cuối khóa
 
-### Học Bán thời gian (16 tuần)
-- **Tuần 1-4**: Module 1 (Bắt đầu)
-- **Tuần 5-7**: Module 2 (Cấu hình và Môi trường)
-- **Tuần 8-10**: Module 3 (Triển khai và Cung cấp)
-- **Tuần 11-12**: Module 4 (Xác thực trước khi triển khai)
-- **Tuần 13-14**: Module 5 (Khắc phục sự cố và Gỡ lỗi)
-- **Tuần 15-16**: Module 6 (Chủ đề nâng cao và Đánh giá)
+### Học bán thời gian (16 tuần)
+- **Tuần 1-4**: Mô-đun 1 (Bắt đầu)
+- **Tuần 5-7**: Mô-đun 2 (Cấu hình và môi trường)
+- **Tuần 8-10**: Mô-đun 3 (Triển khai và cấp phát tài nguyên)
+- **Tuần 11-12**: Mô-đun 4 (Xác thực trước khi triển khai)
+- **Tuần 13-14**: Mô-đun 5 (Khắc phục sự cố và gỡ lỗi)
+- **Tuần 15-16**: Mô-đun 6 (Chủ đề nâng cao và đánh giá)
 
 ---
 
-## Khung Theo dõi Tiến độ và Đánh giá
+## Theo dõi tiến độ và khung đánh giá
 
-### Danh sách Kiểm tra Hoàn thành Chương
+### Danh sách kiểm tra hoàn thành chương
 
-Theo dõi tiến độ qua từng chương với các kết quả đo lường được:
+Theo dõi tiến độ qua từng chương bằng các kết quả có thể đo lường sau:
 
-#### 📚 Chapter 1: Foundation & Quick Start
-- [ ] **Installation Complete**: AZD installed and verified on your platform
-- [ ] **First Deployment**: Successfully deployed todo-nodejs-mongo template
-- [ ] **Environment Setup**: Configured first environment variables
-- [ ] **Resource Navigation**: Explored deployed resources in Azure Portal
-- [ ] **Command Mastery**: Comfortable with basic AZD commands
+#### 📚 Chương 1: Nền tảng và bắt đầu nhanh
+- [ ] **Hoàn tất cài đặt**: Đã cài đặt và xác minh AZD trên nền tảng của bạn
+- [ ] **Triển khai đầu tiên**: Triển khai thành công mẫu todo-nodejs-mongo
+- [ ] **Thiết lập môi trường**: Đã cấu hình các biến môi trường đầu tiên
+- [ ] **Khám phá tài nguyên**: Đã khám phá các tài nguyên được triển khai trong Azure Portal
+- [ ] **Thành thạo lệnh**: Sử dụng thành thạo các lệnh AZD cơ bản
 
-#### 🤖 Chapter 2: AI-First Development  
-- [ ] **AI Template Deployment**: Deployed azure-search-openai-demo successfully
-- [ ] **RAG Implementation**: Configured document indexing and retrieval
-- [ ] **Model Configuration**: Set up multiple AI models with different purposes
-- [ ] **AI Monitoring**: Implemented Application Insights for AI workloads
-- [ ] **Performance Optimization**: Tuned AI application performance
+#### 🤖 Chương 2: Phát triển ưu tiên AI  
+- [ ] **Triển khai mẫu AI**: Triển khai thành công azure-search-openai-demo
+- [ ] **Triển khai RAG**: Đã cấu hình lập chỉ mục và truy xuất tài liệu
+- [ ] **Cấu hình mô hình**: Thiết lập nhiều mô hình AI cho các mục đích khác nhau
+- [ ] **Giám sát AI**: Đã triển khai Application Insights cho khối lượng công việc AI
+- [ ] **Tối ưu hóa hiệu suất**: Đã tinh chỉnh hiệu suất ứng dụng AI
 
-#### ⚙️ Chapter 3: Configuration & Authentication
-- [ ] **Multi-Environment Setup**: Configured dev, staging, and prod environments
-- [ ] **Security Implementation**: Set up managed identity authentication
-- [ ] **Secrets Management**: Integrated Azure Key Vault for sensitive data
-- [ ] **Parameter Management**: Created environment-specific configurations
-- [ ] **Authentication Mastery**: Implemented secure access patterns
+#### ⚙️ Chương 3: Cấu hình và xác thực
+- [ ] **Thiết lập đa môi trường**: Đã cấu hình môi trường dev, staging và prod
+- [ ] **Triển khai bảo mật**: Đã thiết lập xác thực bằng danh tính được quản lý
+- [ ] **Quản lý bí mật**: Đã tích hợp Azure Key Vault để lưu trữ dữ liệu nhạy cảm
+- [ ] **Quản lý tham số**: Đã tạo cấu hình riêng cho từng môi trường
+- [ ] **Thành thạo xác thực**: Đã triển khai các mẫu truy cập an toàn
 
-#### 🏗️ Chapter 4: Infrastructure as Code & Deployment
-- [ ] **Custom Template Creation**: Built a multi-service application template
-- [ ] **Bicep Mastery**: Created modular, reusable infrastructure components
-- [ ] **Deployment Automation**: Implemented pre/post deployment hooks
-- [ ] **Architecture Design**: Deployed complex microservices architecture
-- [ ] **Template Optimization**: Optimized templates for performance and cost
+#### 🏗️ Chương 4: Cơ sở hạ tầng dưới dạng mã và triển khai
+- [ ] **Tạo mẫu tùy chỉnh**: Đã xây dựng mẫu ứng dụng đa dịch vụ
+- [ ] **Thành thạo Bicep**: Đã tạo các thành phần hạ tầng theo mô-đun, có thể tái sử dụng
+- [ ] **Tự động hóa triển khai**: Đã triển khai các hook trước/và sau khi triển khai
+- [ ] **Thiết kế kiến trúc**: Đã triển khai kiến trúc vi dịch vụ phức tạp
+- [ ] **Tối ưu hóa mẫu**: Đã tối ưu hóa mẫu để cải thiện hiệu suất và chi phí
 
-#### 🎯 Chapter 5: Multi-Agent AI Solutions
-- [ ] **Retail Solution Deployment**: Deployed complete multi-agent retail scenario
-- [ ] **Agent Customization**: Modified Customer and Inventory agent behaviors
-- [ ] **Architecture Scaling**: Implemented load balancing and auto-scaling
-- [ ] **Production Monitoring**: Set up comprehensive monitoring and alerting
-- [ ] **Performance Tuning**: Optimized multi-agent system performance
+#### 🎯 Chương 5: Giải pháp AI đa tác tử
+- [ ] **Đánh giá kiến trúc bán lẻ**: Đã xác định các thành phần ứng dụng còn thiếu và lập kế hoạch triển khai, xác thực chúng
+- [ ] **Tùy chỉnh tác tử**: Đã sửa đổi hành vi của tác tử Customer và Inventory
+- [ ] **Mở rộng kiến trúc**: Đã triển khai cân bằng tải và tự động mở rộng
+- [ ] **Giám sát môi trường sản xuất**: Đã thiết lập hoạt động giám sát và cảnh báo toàn diện
+- [ ] **Tinh chỉnh hiệu suất**: Đã tối ưu hóa hiệu suất hệ thống đa tác tử
 
-#### 🔍 Chapter 6: Pre-Deployment Validation & Planning
-- [ ] **Capacity Analysis**: Analyzed resource requirements for applications
-- [ ] **SKU Optimization**: Selected cost-effective service tiers
-- [ ] **Validation Automation**: Implemented pre-deployment check scripts
-- [ ] **Cost Planning**: Created deployment cost estimates and budgets
-- [ ] **Risk Assessment**: Identified and mitigated deployment risks
+#### 🔍 Chương 6: Xác thực và lập kế hoạch trước khi triển khai
+- [ ] **Phân tích dung lượng**: Đã phân tích yêu cầu tài nguyên của các ứng dụng
+- [ ] **Tối ưu hóa SKU**: Đã chọn các bậc dịch vụ tiết kiệm chi phí
+- [ ] **Tự động hóa xác thực**: Đã triển khai các tập lệnh kiểm tra trước khi triển khai
+- [ ] **Lập kế hoạch chi phí**: Đã lập dự toán chi phí triển khai và ngân sách
+- [ ] **Đánh giá rủi ro**: Đã xác định và giảm thiểu rủi ro triển khai
 
-#### 🚨 Chapter 7: Troubleshooting & Debugging
-- [ ] **Diagnostic Skills**: Successfully debugged intentionally broken deployments
-- [ ] **Log Analysis**: Used Azure Monitor and Application Insights effectively
-- [ ] **Performance Tuning**: Optimized slow-performing applications
-- [ ] **Recovery Procedures**: Implemented backup and disaster recovery
-- [ ] **Monitoring Setup**: Created proactive monitoring and alerting
+#### 🚨 Chương 7: Khắc phục sự cố và gỡ lỗi
+- [ ] **Kỹ năng chẩn đoán**: Đã gỡ lỗi thành công các đợt triển khai được cố ý cấu hình sai
+- [ ] **Phân tích nhật ký**: Đã sử dụng Azure Monitor và Application Insights hiệu quả
+- [ ] **Tinh chỉnh hiệu suất**: Đã tối ưu hóa các ứng dụng hoạt động chậm
+- [ ] **Quy trình khôi phục**: Đã triển khai sao lưu và khôi phục sau thảm họa
+- [ ] **Thiết lập giám sát**: Đã tạo hoạt động giám sát và cảnh báo chủ động
 
-#### 🏢 Chapter 8: Production & Enterprise Patterns
-- [ ] **Enterprise Security**: Implemented comprehensive security patterns
-- [ ] **Governance Framework**: Set up Azure Policy and resource management
-- [ ] **Advanced Monitoring**: Created dashboards and automated alerting
-- [ ] **CI/CD Integration**: Built automated deployment pipelines
-- [ ] **Compliance Implementation**: Met enterprise compliance requirements
+#### 🏢 Chương 8: Các mẫu cho môi trường sản xuất và doanh nghiệp
+- [ ] **Bảo mật doanh nghiệp**: Đã triển khai các mẫu bảo mật toàn diện
+- [ ] **Khung quản trị**: Đã thiết lập Azure Policy và quản lý tài nguyên
+- [ ] **Giám sát nâng cao**: Đã tạo bảng điều khiển và cảnh báo tự động
+- [ ] **Tích hợp CI/CD**: Đã xây dựng các quy trình triển khai tự động
+- [ ] **Triển khai tuân thủ**: Đã đáp ứng các yêu cầu tuân thủ của doanh nghiệp
 
-### Lộ trình học và Cột mốc
+### Lộ trình học tập và các cột mốc
 
 #### Tuần 1-2: Xây dựng nền tảng
 - **Cột mốc**: Triển khai ứng dụng AI đầu tiên bằng AZD
-- **Xác thực**: Ứng dụng hoạt động có thể truy cập qua URL công khai
+- **Xác thực**: Ứng dụng hoạt động và có thể truy cập qua URL công khai
 - **Kỹ năng**: Quy trình AZD cơ bản và tích hợp dịch vụ AI
 
 #### Tuần 3-4: Thành thạo cấu hình
-- **Cột mốc**: Triển khai đa môi trường với xác thực bảo mật
-- **Xác thực**: Cùng ứng dụng triển khai trên dev/staging/prod
+- **Cột mốc**: Triển khai đa môi trường với xác thực an toàn
+- **Xác thực**: Cùng một ứng dụng được triển khai lên dev/staging/prod
 - **Kỹ năng**: Quản lý môi trường và triển khai bảo mật
 
-#### Tuần 5-6: Chuyên môn hạ tầng
+#### Tuần 5-6: Chuyên môn về hạ tầng
 - **Cột mốc**: Mẫu tùy chỉnh cho ứng dụng đa dịch vụ phức tạp
-- **Xác thực**: Mẫu có thể tái sử dụng triển khai bởi thành viên khác
+- **Xác thực**: Một thành viên khác trong nhóm đã triển khai mẫu có thể tái sử dụng
 - **Kỹ năng**: Thành thạo Bicep và tự động hóa hạ tầng
 
 #### Tuần 7-8: Triển khai AI nâng cao
-- **Cột mốc**: Giải pháp multi-agent AI sẵn sàng cho sản xuất
-- **Xác thực**: Hệ thống xử lý tải thực tế với giám sát
-- **Kỹ năng**: Điều phối multi-agent và tối ưu hiệu năng
+- **Cột mốc**: Giải pháp AI đa tác tử sẵn sàng cho môi trường sản xuất
+- **Xác thực**: Hệ thống xử lý được tải thực tế và có giám sát
+- **Kỹ năng**: Điều phối đa tác tử và tối ưu hóa hiệu suất
 
-#### Tuần 9-10: Chuẩn bị lên sản xuất
-- **Cột mốc**: Triển khai cấp doanh nghiệp với tuân thủ đầy đủ
-- **Xác thực**: Qua kiểm duyệt bảo mật và kiểm toán tối ưu chi phí
+#### Tuần 9-10: Sẵn sàng cho môi trường sản xuất
+- **Cột mốc**: Triển khai cấp doanh nghiệp với đầy đủ yêu cầu tuân thủ
+- **Xác thực**: Đạt yêu cầu đánh giá bảo mật và kiểm toán tối ưu hóa chi phí
 - **Kỹ năng**: Quản trị, giám sát và tích hợp CI/CD
 
-### Đánh giá và Chứng nhận
+### Đánh giá và chứng nhận
 
 #### Phương pháp xác thực kiến thức
-1. **Triển khai thực tế**: Ứng dụng hoạt động cho mỗi chương
-2. **Code Review**: Đánh giá chất lượng mẫu và cấu hình
-3. **Giải quyết vấn đề**: Tình huống khắc phục sự cố và giải pháp
-4. **Dạy đồng nghiệp**: Giải thích khái niệm cho người học khác
-5. **Đóng góp cộng đồng**: Chia sẻ mẫu hoặc cải tiến
+1. **Triển khai thực tiễn**: Ứng dụng hoạt động cho từng chương
+2. **Đánh giá mã**: Đánh giá chất lượng mẫu và cấu hình
+3. **Giải quyết vấn đề**: Các tình huống khắc phục sự cố và giải pháp
+4. **Hướng dẫn đồng học**: Giải thích các khái niệm cho những người học khác
+5. **Đóng góp cho cộng đồng**: Chia sẻ mẫu hoặc cải tiến
 
-#### Kết quả phát triển nghề nghiệp
-- **Dự án trong hồ sơ**: 8 bản triển khai sẵn sàng cho sản xuất
-- **Kỹ năng kỹ thuật**: Chuyên môn triển khai AZD và AI theo tiêu chuẩn ngành
-- **Khả năng giải quyết vấn đề**: Khả năng tự xử lý sự cố và tối ưu hóa
-- **Sự công nhận cộng đồng**: Tham gia tích cực trong cộng đồng nhà phát triển Azure
-- **Thăng tiến nghề nghiệp**: Kỹ năng áp dụng trực tiếp cho các vai trò về điện toán đám mây và AI
+#### Kết quả phát triển chuyên môn
+- **Dự án hồ sơ năng lực**: Triển khai để học tập và bài tập về kiến trúc; để sẵn sàng cho môi trường sản xuất cần có quá trình triển khai và đánh giá riêng
+- **Kỹ năng kỹ thuật**: Chuyên môn về AZD và triển khai AI theo tiêu chuẩn ngành
+- **Khả năng giải quyết vấn đề**: Tự khắc phục sự cố và tối ưu hóa
+- **Sự ghi nhận của cộng đồng**: Tham gia tích cực vào cộng đồng nhà phát triển Azure
+- **Thăng tiến sự nghiệp**: Các kỹ năng có thể áp dụng trực tiếp vào những vai trò về đám mây và AI
 
-#### Các chỉ số thành công
-- **Tỷ lệ triển khai thành công**: >95% bản triển khai thành công
-- **Thời gian xử lý sự cố**: <30 phút cho các vấn đề thường gặp
-- **Tối ưu hóa hiệu năng**: Cải thiện rõ rệt về chi phí và hiệu suất
-- **Tuân thủ bảo mật**: Tất cả các triển khai đáp ứng tiêu chuẩn bảo mật doanh nghiệp
+#### Chỉ số thành công
+- **Tỷ lệ triển khai thành công**: >95% số lần triển khai thành công
+- **Thời gian khắc phục sự cố**: <30 phút cho các vấn đề thường gặp
+- **Tối ưu hóa hiệu suất**: Những cải thiện có thể chứng minh về chi phí và hiệu suất
+- **Đánh giá bảo mật**: Ghi lại các biện pháp kiểm soát và những thiếu sót còn lại so với yêu cầu của tổ chức bạn; hoàn thành khóa học không đồng nghĩa với việc được chứng nhận tuân thủ
 - **Chuyển giao kiến thức**: Khả năng hướng dẫn các nhà phát triển khác
 
-### Học tập liên tục và tham gia cộng đồng
+### Học tập liên tục và gắn kết với cộng đồng
 
 #### Luôn cập nhật
-- **Cập nhật Azure**: Theo dõi ghi chú phát hành của Azure Developer CLI
+- **Cập nhật Azure**: Theo dõi ghi chú phát hành Azure Developer CLI
 - **Sự kiện cộng đồng**: Tham gia các sự kiện dành cho nhà phát triển Azure và AI
-- **Tài liệu**: Đóng góp vào tài liệu và ví dụ cho cộng đồng
-- **Vòng phản hồi**: Cung cấp phản hồi về nội dung khóa học và các dịch vụ Azure
+- **Tài liệu**: Đóng góp cho tài liệu và ví dụ của cộng đồng
+- **Vòng phản hồi**: Gửi phản hồi về nội dung khóa học và các dịch vụ Azure
 
-#### Phát triển nghề nghiệp
-- **Mạng lưới chuyên nghiệp**: Kết nối với các chuyên gia Azure và AI
-- **Cơ hội thuyết trình**: Trình bày những điều đã học tại các hội nghị hoặc buổi gặp gỡ
-- **Đóng góp mã nguồn mở**: Đóng góp vào các mẫu và công cụ AZD
-- **Cố vấn**: Hướng dẫn các nhà phát triển khác trong hành trình học AZD của họ
+#### Phát triển sự nghiệp
+- **Mạng lưới chuyên môn**: Kết nối với các chuyên gia Azure và AI
+- **Cơ hội diễn thuyết**: Trình bày những điều đã học tại các hội nghị hoặc buổi gặp mặt
+- **Đóng góp cho mã nguồn mở**: Đóng góp cho các mẫu và công cụ AZD
+- **Cố vấn**: Hướng dẫn các nhà phát triển khác trên hành trình tìm hiểu AZD
 
 ---
 
 **Điều hướng chương:**
-- **📚 Trang khóa học**: [AZD cho Người Mới Bắt Đầu](../README.md)
-- **📖 Bắt đầu học**: [Chương 1: Nền tảng & Bắt đầu nhanh](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Theo dõi tiến trình**: Theo dõi tiến bộ của bạn thông qua hệ thống học 8 chương toàn diện
-- **🤝 Cộng đồng**: [Azure Discord](https://discord.gg/microsoft-azure) để hỗ trợ và thảo luận
+- **📚 Trang chủ khóa học**: [AZD cho người mới bắt đầu](../README.md)
+- **📖 Bắt đầu học**: [Chương 1: Nền tảng và bắt đầu nhanh](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Theo dõi tiến độ**: Theo dõi tiến trình của bạn trong hệ thống học tập toàn diện gồm 8 chương
+- **🤝 Cộng đồng**: [Discord Azure](https://discord.gg/microsoft-azure) để được hỗ trợ và thảo luận
 
-**Theo dõi tiến trình học**: Sử dụng hướng dẫn có cấu trúc này để thành thạo Azure Developer CLI thông qua học tập theo lộ trình, thực hành thiết thực với kết quả có thể đo lường và lợi ích phát triển nghề nghiệp.
+**Theo dõi tiến độ học tập**: Sử dụng hướng dẫn có cấu trúc này để thành thạo Azure Developer CLI thông qua quá trình học tập thực tiễn, tăng dần với các kết quả có thể đo lường và lợi ích cho sự phát triển chuyên môn.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Miễn trừ trách nhiệm**:
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi nỗ lực để đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc thiếu chính xác. Văn bản gốc bằng ngôn ngữ gốc nên được coi là nguồn chính thức. Đối với những thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp do con người thực hiện. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

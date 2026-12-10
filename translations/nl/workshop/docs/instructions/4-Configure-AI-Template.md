@@ -1,6 +1,7 @@
 # 4. Configureer een sjabloon
 
-!!! tip "AAN HET EINDE VAN DEZE MODULE KUNT U"
+> [!TIP]
+> **Na afloop van deze module kun je:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Om een ander chatmodel te selecteren, werk de compatibele **naam, versie, formaa
 
 ## 4. Lab: schakel optionele zoek- en tracering in
 
-!!! warning "Deze instellingen kunnen kostenveroorzakende resources toevoegen"
+> [!WARNING]
+> **Deze instellingen kunnen resources toevoegen waarvoor kosten in rekening worden gebracht**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

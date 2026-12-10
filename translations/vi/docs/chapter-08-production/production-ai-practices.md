@@ -1,27 +1,27 @@
-# Thực hành tốt nhất cho Khối lượng công việc AI trong Sản xuất với AZD
+# Các phương pháp hay nhất cho khối lượng công việc AI trong môi trường production với AZD
 
 **Điều hướng chương:**
-- **📚 Trang khóa học**: [AZD For Beginners](../../README.md)
-- **📖 Chương hiện tại**: Chương 8 - Mẫu sản xuất & Doanh nghiệp
-- **⬅️ Chương trước**: [Chương 7: Xử lý sự cố](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Liên quan**: [AI Workshop Lab](../chapter-02-ai-development/ai-workshop-lab.md)
-- **🎯 Hoàn thành khóa học**: [AZD For Beginners](../../README.md)
+- **📚 Trang chủ khóa học**: [AZD dành cho người mới bắt đầu](../../README.md)
+- **📖 Chương hiện tại**: Chương 8 - Các mẫu production và doanh nghiệp
+- **⬅️ Chương trước**: [Chương 7: Khắc phục sự cố](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ Cũng liên quan**: [Phòng thực hành AI](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Hoàn thành khóa học**: [AZD dành cho người mới bắt đầu](../../README.md)
 
 ## Tổng quan
 
-Hướng dẫn này giải thích các mẫu thiết kế AI trong sản xuất sử dụng Azure Developer CLI (AZD). Đây là tài liệu tham khảo thiết kế, không phải ứng dụng có thể triển khai hoặc chứng nhận sản xuất.
+Hướng dẫn này giải thích các mẫu thiết kế AI cho môi trường production bằng Azure Developer CLI (AZD). Đây là tài liệu tham khảo về thiết kế, không phải ứng dụng có thể triển khai hay chứng nhận production.
 
-**Ranh giới ví dụ:** Trừ khi mô tả rõ là hoàn chỉnh, các đoạn Bicep giả định có các tham số và tài nguyên được tham chiếu từ mẫu chứa. Chúng không bao gồm hình ảnh/plan máy chủ, danh tính, phân quyền, DNS, đầu ra, và các tích hợp cần thiết khác. Các đường dẫn dịch vụ YAML và script hook/kiểm thử là các tệp minh họa để bạn tạo trong **ứng dụng riêng của bạn**; chúng không được cung cấp trong khóa học này. Sử dụng mẫu AZD hoạt động làm cơ sở, biên dịch cơ sở hạ tầng hoàn chỉnh và kiểm thử trong môi trường cách ly trước khi triển khai sản xuất.
+**Giới hạn của ví dụ:** Trừ khi được mô tả rõ là hoàn chỉnh, các đoạn Bicep giả định có các tham số và tài nguyên được tham chiếu từ một mẫu bao quanh. Chúng lược bỏ hình ảnh máy chủ/gói dịch vụ, danh tính, phân công vai trò, DNS, đầu ra và các tích hợp bắt buộc khác. Các đường dẫn dịch vụ YAML và hook/tập lệnh kiểm thử chỉ là các tệp minh họa cần tạo trong **ứng dụng của riêng bạn**; chúng không được khóa học này cung cấp. Hãy dùng một mẫu AZD đang hoạt động làm cơ sở, biên dịch toàn bộ cơ sở hạ tầng và kiểm thử trong môi trường cô lập trước khi đưa vào production.
 
-## Những thách thức chính được giải quyết
+## Các thách thức chính được giải quyết
 
-Các mối quan tâm phổ biến trong sản xuất bao gồm triển khai đa dịch vụ, quản lý danh tính và bí mật, mở rộng quy mô, kiểm soát chi phí, và giám sát. Không có tuyên bố về mức độ phổ biến được đo lường tại đây.
+Những mối quan tâm phổ biến trong môi trường production bao gồm triển khai nhiều dịch vụ, quản lý danh tính và bí mật, mở rộng quy mô, kiểm soát chi phí và giám sát. Ở đây không đưa ra tuyên bố nào về mức độ phổ biến đã được đo lường.
 
-## Mẫu kiến trúc cho AI trong sản xuất
+## Các mẫu kiến trúc cho AI trong môi trường production
 
-### Mẫu 1: Kiến trúc AI Microservices
+### Mẫu 1: Kiến trúc AI vi dịch vụ
 
-**Khi sử dụng**: Ứng dụng AI phức tạp với nhiều tính năng
+**Nên dùng khi**: Các ứng dụng AI phức tạp với nhiều chức năng
 
 ```mermaid
 graph TD
@@ -57,9 +57,9 @@ services:
     host: containerapp
 ```
 
-### Mẫu 2: Xử lý AI theo sự kiện
+### Mẫu 2: Xử lý AI hướng sự kiện
 
-**Khi sử dụng**: Xử lý theo lô, phân tích tài liệu, quy trình bất đồng bộ
+**Nên dùng khi**: Xử lý hàng loạt, phân tích tài liệu, quy trình bất đồng bộ
 
 ```bicep
 // Event Hub for AI processing pipeline
@@ -106,48 +106,48 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
 }
 ```
 
-Điều này tạo các đoạn namespace, không phải hubs, queues, subscriptions hoặc trigger Function. Một Function có thể chạy còn cần kế hoạch hosting, cấu hình runtime/storage, danh tính đính kèm, RBAC và truy cập mạng. Tham chiếu Key Vault cần có quyền đọc bí mật; chỉ một URL endpoint không phải là thông tin xác thực.
+Phần này tạo ra các đoạn namespace, chứ không tạo hub, hàng đợi, subscription hay trình kích hoạt Function. Một Function có thể chạy được cũng cần gói dịch vụ lưu trữ, cấu hình runtime/lưu trữ, danh tính được gắn vào, RBAC và quyền truy cập mạng. Tham chiếu Key Vault cần có quyền đọc bí mật; bản thân URL điểm cuối không phải thông tin xác thực.
 
-## Suy nghĩ về sức khỏe của tác nhân AI
+## Tìm hiểu về tình trạng hoạt động của tác tử AI
 
-Khi một ứng dụng web truyền thống hỏng, các triệu chứng rất quen thuộc: trang không tải, API trả lỗi, hoặc triển khai thất bại. Ứng dụng AI cũng có thể hỏng theo những cách đó—nhưng còn có thể hành xử sai lệch một cách tinh vi hơn mà không gây lỗi rõ ràng.
+Khi một ứng dụng web truyền thống gặp sự cố, các triệu chứng thường rất quen thuộc: trang không tải được, API trả về lỗi hoặc triển khai thất bại. Ứng dụng hỗ trợ AI cũng có thể gặp tất cả những vấn đề đó—nhưng chúng còn có thể hoạt động sai theo những cách tinh vi hơn mà không tạo ra thông báo lỗi rõ ràng.
 
-Phần này giúp bạn xây dựng mô hình suy nghĩ để giám sát khối lượng công việc AI nhằm biết nơi cần kiểm tra khi mọi thứ có dấu hiệu không ổn.
+Phần này giúp bạn xây dựng mô hình tư duy để giám sát khối lượng công việc AI, nhờ đó biết cần kiểm tra ở đâu khi mọi thứ có vẻ không ổn.
 
-### Sức khỏe tác nhân khác với sức khỏe ứng dụng truyền thống thế nào
+### Tình trạng hoạt động của tác tử khác với ứng dụng truyền thống như thế nào
 
-Ứng dụng truyền thống cũng có thể có lỗi chính xác tinh tế. Một tác nhân AI thêm chất lượng phản hồi không xác định vào các mối quan tâm về tính khả dụng và chính xác. Hãy nghĩ về sức khỏe tác nhân theo hai lớp:
+Ứng dụng truyền thống cũng có thể gặp lỗi tính đúng đắn khó phát hiện. Tác tử AI bổ sung chất lượng phản hồi không xác định bên cạnh các vấn đề thường thấy về tính sẵn sàng và tính đúng đắn. Hãy xem tình trạng hoạt động của tác tử qua hai lớp:
 
-| Lớp | Cái cần theo dõi | Nơi cần xem |
+| Lớp | Nội dung cần theo dõi | Nơi cần kiểm tra |
 |-------|--------------|---------------|
-| **Sức khỏe hạ tầng** | Dịch vụ có đang chạy không? Tài nguyên có được cấp phát? Các endpoint có thể kết nối không? | `azd monitor`, trạng thái tài nguyên Azure Portal, log container/app |
-| **Sức khỏe hành vi** | Tác nhân có phản hồi chính xác không? Phản hồi có kịp thời không? Mô hình có được gọi đúng không? | Traces Application Insights, chỉ số độ trễ gọi mô hình, log chất lượng phản hồi |
+| **Tình trạng hạ tầng** | Dịch vụ có đang chạy không? Tài nguyên đã được cấp phát chưa? Có thể truy cập các điểm cuối không? | `azd monitor`, tình trạng tài nguyên trên Azure Portal, nhật ký vùng chứa/nhật ký ứng dụng |
+| **Tình trạng hành vi** | Tác tử có phản hồi chính xác không? Phản hồi có kịp thời không? Mô hình có được gọi đúng cách không? | dấu vết Application Insights, chỉ số độ trễ lệnh gọi mô hình, nhật ký chất lượng phản hồi |
 
-Sức khỏe hạ tầng thì quen thuộc—giống như với bất kỳ ứng dụng azd nào. Sức khỏe hành vi là lớp mới mà khối lượng công việc AI giới thiệu.
+Tình trạng hạ tầng đã quen thuộc—nó giống nhau với mọi ứng dụng azd. Tình trạng hành vi là lớp mới mà khối lượng công việc AI bổ sung.
 
-### Nơi cần quan sát khi ứng dụng AI không hoạt động như mong đợi
+### Cần kiểm tra ở đâu khi ứng dụng AI không hoạt động như mong đợi
 
-Nếu ứng dụng AI của bạn không cho kết quả như kỳ vọng, đây là checklist khái niệm:
+Nếu ứng dụng AI không tạo ra kết quả như mong đợi, đây là danh sách kiểm tra mang tính khái niệm:
 
-1. **Bắt đầu từ những điều cơ bản.** Ứng dụng có đang chạy không? Nó có thể kết nối tới các phụ thuộc không? Kiểm tra `azd monitor` và trạng thái tài nguyên như với bất kỳ ứng dụng nào.
-2. **Kiểm tra kết nối mô hình.** Ứng dụng của bạn có gọi thành công mô hình AI không? Các cuộc gọi mô hình bị lỗi hoặc timeout là nguyên nhân phổ biến nhất gây ra sự cố ứng dụng AI và sẽ xuất hiện trong log ứng dụng.
-3. **Kiểm tra đầu vào và định hướng an toàn.** Câu trả lời sai có thể do truy xuất, hướng dẫn, giới hạn mô hình hoặc thực thi công cụ. Sử dụng dữ liệu chẩn đoán được kiểm soát truy cập và đã ẩn thông tin riêng biệt; không bật ghi log prompt/phản hồi tùy tiện trong môi trường sản xuất.
-4. **Xem xét độ trễ phản hồi.** Các cuộc gọi mô hình AI thường chậm hơn các cuộc gọi API thông thường. Nếu ứng dụng cảm thấy chậm, hãy kiểm tra xem thời gian phản hồi mô hình có tăng không—điều này có thể cho thấy giới hạn throttling, hạn mức năng lực, hoặc tắc nghẽn cấp vùng.
-5. **Quan sát dấu hiệu chi phí.** Tăng đột ngột trong sử dụng token hoặc cuộc gọi API có thể chỉ ra vòng lặp, prompt cấu hình sai, hoặc thử lại quá nhiều.
+1. **Bắt đầu với những điều cơ bản.** Ứng dụng có đang chạy không? Ứng dụng có thể kết nối với các phần phụ thuộc không? Kiểm tra `azd monitor` và tình trạng tài nguyên như với bất kỳ ứng dụng nào.
+2. **Kiểm tra kết nối với mô hình.** Ứng dụng của bạn có gọi mô hình AI thành công không? Lệnh gọi mô hình thất bại hoặc hết thời gian chờ là nguyên nhân phổ biến nhất gây ra sự cố ứng dụng AI và sẽ xuất hiện trong nhật ký ứng dụng.
+3. **Kiểm tra đầu vào và dữ liệu nền một cách an toàn.** Câu trả lời sai có thể do truy xuất, hướng dẫn, giới hạn của mô hình hoặc việc thực thi công cụ. Hãy dùng dữ liệu chẩn đoán đã được kiểm soát quyền truy cập và ẩn thông tin nhạy cảm; không bật ghi nhật ký không giới hạn cho lời nhắc/và phản hồi trong môi trường production.
+4. **Xem xét độ trễ phản hồi.** Lệnh gọi mô hình AI chậm hơn các lệnh gọi API thông thường. Nếu ứng dụng có vẻ chậm, hãy kiểm tra xem thời gian phản hồi của mô hình có tăng lên không—điều này có thể cho thấy bị giới hạn tốc độ, giới hạn dung lượng hoặc tắc nghẽn ở cấp khu vực.
+5. **Theo dõi các dấu hiệu về chi phí.** Mức sử dụng token hoặc số lệnh gọi API tăng đột biến ngoài dự kiến có thể là dấu hiệu của vòng lặp, lời nhắc cấu hình sai hoặc số lần thử lại quá nhiều.
 
-Bạn không cần thành thạo công cụ quan sát ngay lập tức. Điều cần nhớ là ứng dụng AI có lớp hành vi bổ sung cần giám sát, và tính năng giám sát tích hợp của azd (`azd monitor`) cung cấp điểm bắt đầu để điều tra hai lớp đó.
+Bạn chưa cần thành thạo các công cụ quan sát ngay. Điều quan trọng là ứng dụng AI có thêm một lớp hành vi cần giám sát, và chức năng giám sát tích hợp của azd (`azd monitor`) giúp bạn bắt đầu điều tra cả hai lớp.
 
 ---
 
-## Thực hành bảo mật tốt nhất
+## Các phương pháp hay nhất về bảo mật
 
-### 1. Mô hình bảo mật Không tin cậy
+### 1. Mô hình bảo mật Zero Trust
 
 **Chiến lược triển khai**:
-- Không có giao tiếp dịch vụ tới dịch vụ nếu không xác thực
-- Tất cả các cuộc gọi API sử dụng danh tính được quản lý
-- Cô lập mạng với các endpoint riêng tư
-- Kiểm soát truy cập với quyền ít nhất cần thiết
+- Không giao tiếp giữa các dịch vụ nếu không xác thực
+- Mọi lệnh gọi API đều sử dụng danh tính được quản lý
+- Cô lập mạng bằng điểm cuối riêng tư
+- Kiểm soát quyền truy cập theo nguyên tắc đặc quyền tối thiểu
 
 ```bicep
 // Managed Identity for each service
@@ -203,11 +203,11 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-Gán danh tính runtime `Key Vault Secrets User` tại phạm vi phù hợp và đính kèm vào host; `enableRbacAuthorization` một mình không cấp quyền truy cập. Ưu tiên xác thực danh tính được quản lý OpenAI với `disableLocalAuth: true`. Bí mật khóa tùy chọn chỉ có ý nghĩa với tài khoản được bật khóa một cách chủ ý, và chủ thể cấp quyền cũng cần có quyền ghi bí mật.
+Gán danh tính runtime `Key Vault Secrets User` ở phạm vi phù hợp và gắn danh tính đó vào máy chủ; `enableRbacAuthorization` riêng lẻ không cấp quyền truy cập nào. Ưu tiên xác thực OpenAI bằng danh tính được quản lý với `disableLocalAuth: true`. Bí mật khóa tùy chọn chỉ phù hợp với tài khoản được chủ ý bật khóa, và danh tính cấp phát cũng cần có quyền ghi bí mật.
 
 ### 3. Bảo mật mạng
 
-**Cấu hình Endpoint riêng tư**:
+**Cấu hình điểm cuối riêng tư**:
 
 ```bicep
 // Virtual Network for AI services
@@ -265,9 +265,9 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-Các endpoint riêng tư cũng yêu cầu nhóm vùng DNS riêng/VNet links và tích hợp VNet ứng dụng. Chúng không tự động chặn truy cập công cộng: cần tắt truy cập mạng công cộng của tài khoản AI một cách rõ ràng sau khi xác thực kết nối riêng và truy cập triển khai.
+Điểm cuối riêng tư cũng cần nhóm vùng DNS riêng tư/liên kết VNet và tích hợp VNet cho ứng dụng. Chúng không tự động chặn quyền truy cập công khai: hãy tắt rõ ràng quyền truy cập mạng công khai của tài khoản AI sau khi xác thực kết nối riêng tư và quyền truy cập triển khai.
 
-## Hiệu năng và Mở rộng
+## Hiệu năng và khả năng mở rộng
 
 ### 1. Chiến lược tự động mở rộng
 
@@ -317,7 +317,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 ### 2. Chiến lược bộ nhớ đệm
 
-**Redis Cache cho phản hồi AI**:
+**Bộ nhớ đệm Redis cho phản hồi AI**:
 
 ```bicep
 // Legacy Azure Cache for Redis example (not recommended for new deployments)
@@ -344,7 +344,7 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 var cacheConnectionString = '${redisCache.properties.hostName}:6380,password=${redisCache.listKeys().primaryKey},ssl=True,abortConnect=False'
 ```
 
-Azure Cache cho Redis Basic/Standard/Premium đang trên [đường hướng nghỉ hưu](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Sử dụng Azure Managed Redis cho thiết kế mới và cấu hình SKU, danh tính, TLS được tài liệu hóa, thay vì sao chép tài nguyên cũ này vào hệ thống sản xuất mới. Dòng chuỗi kết nối là placeholder không chức năng, không phải thông tin xác thực. Phân vùng khóa cache theo ủy quyền, mô hình/hướng dẫn, và phiên bản truy xuất, kèm hết hạn; cache chỉ truy vấn chia sẻ có thể lộ dữ liệu người dùng khác.
+Azure Cache for Redis Basic/Standard/Premium đang trên lộ trình [ngừng cung cấp](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Với thiết kế mới, hãy dùng Azure Managed Redis và cấu hình SKU, danh tính, TLS theo tài liệu, thay vì sao chép tài nguyên cũ này vào hệ thống production mới. Dòng chuỗi kết nối là chỗ giữ chỗ không hoạt động, không phải thông tin xác thực. Phân vùng khóa bộ nhớ đệm theo quyền truy cập, mô hình/hướng dẫn và phiên bản truy xuất, đồng thời đặt thời hạn hết hạn; bộ nhớ đệm chỉ dùng truy vấn chung có thể làm lộ dữ liệu của người dùng khác.
 
 ### 3. Cân bằng tải và quản lý lưu lượng
 
@@ -384,15 +384,15 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
-Đây là tài nguyên gateway một phần: triển khai thực cũng cần subnet/IP gateway, IP và cổng frontend, trình nghe/chứng chỉ TLS, cấu hình HTTP backend/cảnh báo, quy tắc định tuyến và ưu tiên, và chính sách WAF đã được xem xét. Hostname/SNI và xác thực TLS phải khớp backend Container App.
+Đây là tài nguyên gateway chưa hoàn chỉnh: một triển khai thực tế cũng cần mạng con gateway/cấu hình IP, IP và cổng giao diện người dùng, trình nghe TLS/chứng chỉ, cài đặt HTTP cho back-end/probe, quy tắc định tuyến và mức ưu tiên, cùng chính sách WAF đã được đánh giá. Tên máy chủ TLS/SNI và xác thực phải khớp với back-end Container App.
 
-## 💰 Tối ưu chi phí
+## 💰 Tối ưu hóa chi phí
 
-### 1. Phân bổ tài nguyên phù hợp
+### 1. Định cỡ tài nguyên phù hợp
 
-**Cấu hình theo môi trường cụ thể**:
+**Cấu hình theo từng môi trường**:
 
-Những tên này là **đầu vào mẫu tùy chỉnh minh họa**, không phải cài đặt AZD tự động. Ánh xạ từng cái vào `infra/main.parameters.json`/Bicep và cấu hình host trước. Ví dụ, mẫu RAG sử dụng `AZURE_SEARCH_SERVICE_SKU` và `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`, không phải tên chung dưới đây. Cấp phát bộ nhớ Container Apps với đơn vị được hỗ trợ như `1Gi` trong tài nguyên thực tế. Áp dụng thay đổi hạ tầng với `azd up` hoặc `azd provision`; `azd deploy` một mình không áp dụng thay đổi Bicep.
+Các tên này là **đầu vào minh họa cho mẫu tùy chỉnh**, không phải cài đặt AZD tự động. Trước tiên, hãy ánh xạ từng giá trị vào `infra/main.parameters.json`/Bicep và cấu hình máy chủ. Ví dụ, mẫu RAG sử dụng `AZURE_SEARCH_SERVICE_SKU` và `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`, chứ không dùng các tên chung bên dưới. Đặt bộ nhớ Container Apps bằng đơn vị được hỗ trợ như `1Gi` trong tài nguyên thực tế. Áp dụng các thay đổi hạ tầng bằng `azd up` hoặc `azd provision`; `azd deploy` tự nó không áp dụng các thay đổi Bicep.
 
 ```bash
 # Development environment
@@ -455,13 +455,13 @@ resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
 }
 ```
 
-Thay thế người nhận mẫu và kiểm tra phạm vi/quyền. Cảnh báo ngân sách sử dụng dữ liệu thanh toán trễ và không giới hạn chi tiêu.
+Thay người nhận ví dụ và kiểm tra quyền/phạm vi. Cảnh báo ngân sách sử dụng dữ liệu thanh toán có độ trễ và không áp đặt giới hạn chi tiêu.
 
-### 3. Tối ưu sử dụng token
+### 3. Tối ưu hóa mức sử dụng token
 
 **Quản lý chi phí OpenAI**:
 
-Đây chỉ là heuristics dựa trên ký tự cho bản xem trước UI, **không phải** trình xác thực giới hạn token mô hình. Code sản xuất phải sử dụng bộ chia token phù hợp với mô hình triển khai và tính đến hướng dẫn hệ thống, schema công cụ, lịch sử, và ngân sách đầu ra. Từ chối tin nhắn người dùng quá lớn thay vì cắt ngầm.
+Đây chỉ là phương pháp phỏng đoán dựa trên ký tự dành cho bản xem trước giao diện người dùng, **không phải** trình xác thực giới hạn token của mô hình. Mã production phải dùng bộ tách token phù hợp với mô hình được triển khai, đồng thời tính đến hướng dẫn hệ thống, lược đồ công cụ, lịch sử và ngân sách đầu ra. Hãy từ chối thông báo người dùng quá dài thay vì âm thầm cắt bớt.
 
 ```typescript
 // Application-level token optimization
@@ -495,9 +495,9 @@ class TokenOptimizer {
 }
 ```
 
-## Giám sát và Quan sát
+## Giám sát và khả năng quan sát
 
-### 1. Application Insights Toàn diện
+### 1. Application Insights toàn diện
 
 ```bicep
 // Application Insights with advanced features
@@ -542,7 +542,7 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 2. Giám sát riêng cho AI
+### 2. Giám sát dành riêng cho AI
 
 **Bảng điều khiển tùy chỉnh cho chỉ số AI**:
 
@@ -572,9 +572,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-JSON này là bản phác thảo do ứng dụng định nghĩa, không phải schema dashboard Azure portal có thể nhập. Các truy vấn token/chi phí yêu cầu ứng dụng của bạn phát ra chính xác các chỉ số tùy chỉnh đó; chúng không được tạo bởi AZD. Điều chỉnh bộ lọc phụ thuộc theo tên endpoint/span mô hình thực tế của bạn.
+JSON này là bản phác thảo do ứng dụng định nghĩa, không phải lược đồ bảng điều khiển Azure Portal có thể nhập. Các truy vấn chi phí token/yêu cầu ứng dụng của bạn phát ra chính xác các chỉ số tùy chỉnh đó; AZD không tạo ra chúng. Điều chỉnh bộ lọc dependency cho điểm cuối mô hình thực tế của bạn/tên span.
 
-### 3. Kiểm tra sức khỏe và giám sát thời gian hoạt động
+### 3. Kiểm tra tình trạng và giám sát thời gian hoạt động
 
 ```bicep
 // Application Insights availability tests
@@ -615,11 +615,11 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
 }
 ```
 
-## Khôi phục thảm họa và Độ khả dụng cao
+## Khôi phục sau thảm họa và tính sẵn sàng cao
 
-Kiểm thử trước đó giả định đã có App Service `webApp` và tài nguyên Application Insights. Các bài test khả dụng tiêu chuẩn có tính phí và cần endpoint có thể truy cập; app chỉ riêng tư cần thiết kế giám sát riêng tư phù hợp. Kiểm thử ping URL đã lỗi thời; dùng [các bài test khả dụng tiêu chuẩn](https://learn.microsoft.com/azure/azure-monitor/app/availability).
+Bài kiểm tra trước đó giả định đã có tài nguyên App Service `webApp` và Application Insights. Các bài kiểm tra tính sẵn sàng tiêu chuẩn có tính phí và yêu cầu điểm cuối có thể truy cập; ứng dụng chỉ dùng mạng riêng cần thiết kế giám sát riêng phù hợp. Kiểm tra ping URL đã lỗi thời; hãy dùng [các bài kiểm tra tính sẵn sàng tiêu chuẩn](https://learn.microsoft.com/azure/azure-monitor/app/availability).
 
-### 1. Triển khai đa vùng
+### 1. Triển khai đa khu vực
 
 ```yaml
 # azure.yaml - Multi-region configuration
@@ -681,9 +681,9 @@ resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = 
 }
 ```
 
-Biến môi trường không chọn vị trí tài nguyên. IaC phải cấp phát host vùng riêng biệt và liên kết mỗi dịch vụ với thẻ `resourceName` hoặc `azd-service-name`. Ví dụ Traffic Manager là **topology App Service riêng biệt** (`primaryAppService`/`secondaryAppService`), không phải định tuyến cho khai báo Container Apps. Container Apps cần endpoint bên ngoài/cửa trước được cấu hình phù hợp, định tuyến TLS/tên miền tùy chỉnh, và các probe kiểm tra sức khỏe.
+Biến môi trường không chọn vị trí tài nguyên. IaC phải cấp phát máy chủ riêng biệt ở từng khu vực và liên kết từng dịch vụ bằng `resourceName` hoặc `azd-service-name` thẻ. Ví dụ Traffic Manager là một **mô hình cấu trúc App Service riêng biệt** (`primaryAppService`/`secondaryAppService`), không phải định tuyến cho các khai báo Container Apps. Container Apps cần một điểm cuối bên ngoài được cấu hình phù hợp/front door, TLS/định tuyến tên miền tùy chỉnh và probe tình trạng.
 
-### 2. Sao lưu và phục hồi dữ liệu
+### 2. Sao lưu và khôi phục dữ liệu
 
 ```bicep
 // Backup configuration for critical data
@@ -705,11 +705,11 @@ resource backupVault 'Microsoft.DataProtection/backupVaults@2023-05-01' = {
 
 ```
 
-Vault một mình không sao lưu gì. Cấu hình **chính sách và instance sao lưu được hỗ trợ theo khối lượng công việc**, quyền nguồn, lưu giữ, và kiểm thử khôi phục bằng [bảng hỗ trợ Azure Backup](https://learn.microsoft.com/azure/backup/backup-support-matrix). Không có chính sách Azure Backup chung cho triển khai mô hình Azure OpenAI được lưu trữ. Giữ định nghĩa triển khai hạ tầng/mô hình trong kiểm soát nguồn; bảo vệ tài liệu tải lên, dữ liệu ứng dụng, và artifacts tinh chỉnh bằng tính năng sao lưu/xuất được hỗ trợ của mỗi dịch vụ nền tảng. Định nghĩa và kiểm thử RPO/RTO rõ ràng.
+Chỉ riêng vault không sao lưu được gì. Hãy cấu hình **chính sách được hỗ trợ phù hợp với khối lượng công việc và một phiên bản sao lưu**, quyền truy cập nguồn, thời gian lưu giữ và các bài kiểm tra khôi phục bằng cách sử dụng [ma trận hỗ trợ Azure Backup](https://learn.microsoft.com/azure/backup/backup-support-matrix). Không có chính sách Azure Backup chung cho các triển khai mô hình Azure OpenAI được lưu trữ. Hãy giữ các định nghĩa hạ tầng/và triển khai mô hình trong hệ thống quản lý mã nguồn; bảo vệ tài liệu đã tải lên, dữ liệu ứng dụng và cấu phần tinh chỉnh bằng các tính năng sao lưu được dịch vụ lưu trữ tương ứng hỗ trợ/và xuất dữ liệu. Xác định và kiểm thử RPO/và RTO một cách rõ ràng.
 
-## Tích hợp DevOps và CI/CD
+## Tích hợp DevOps/và CI/CD
 
-### 1. Workflow GitHub Actions
+### 1. Quy trình GitHub Actions
 
 ```yaml
 # .github/workflows/deploy-ai-app.yml
@@ -747,9 +747,9 @@ jobs:
 
 ```
 
-Đây là **phần chỉ kiểm thử** của workflow và giả định bạn đã tạo `requirements.txt`, `tests/`, và hai script an toàn. Thêm các job cấp phép OIDC xác thực/triển khai từ [Cấu hình Pipeline CI/CD](#cicd-pipeline-configuration), với `needs: test`, kích hoạt push/manual đáng tin cậy, và môi trường GitHub được bảo vệ. Không triển khai mã pull-request không tin cậy với thông tin xác thực đám mây. Runner mới không có môi trường AZD địa phương được chọn; cung cấp tham số môi trường/đăng ký/vị trí và dùng `azd auth login`, không chỉ `azure/login`.
+Đây là **phần chỉ dành cho kiểm thử** của một quy trình và giả định bạn đã tạo `requirements.txt`, `tests/`, cùng hai tập lệnh an toàn. Bổ sung các công việc cấp phát/và triển khai có xác thực OIDC từ [CI/cấu hình quy trình CD](#cicd-pipeline-configuration), với `needs: test`, trình kích hoạt push đáng tin cậy/trình kích hoạt thủ công và các môi trường GitHub được bảo vệ. Không triển khai mã từ pull request không đáng tin cậy bằng thông tin xác thực đám mây. Runner mới không có môi trường AZD cục bộ được chọn; hãy cung cấp đầu vào môi trường/subscription/và vị trí, đồng thời dùng `azd auth login`, không chỉ `azure/login`.
 
-### 2. Xác thực hạ tầng
+### 2. Xác thực cơ sở hạ tầng
 
 ```bash
 # scripts/validate_infrastructure.sh
@@ -789,76 +789,76 @@ fi
 echo "Infrastructure validation completed successfully!"
 ```
 
-Mong đợi: trả về 0 và thông báo hoàn thành chỉ khi tất cả loại dữ liệu mong đợi tồn tại và triển khai mô hình được đặt tên được cấp phát. Điều này kiểm tra trạng thái kho/triển khai, **không phải** sức khỏe tài nguyên, topology chính xác, RBAC, khả năng truy cập mạng, hoặc hành vi mô hình. Điều chỉnh loại mong đợi theo kiến trúc của bạn, rồi thực hiện kiểm thử sẵn sàng ứng dụng riêng được xác thực.
+Kết quả mong đợi: mã thoát bằng 0 và thông báo hoàn tất chỉ xuất hiện khi mọi loại dự kiến đều tồn tại và triển khai mô hình được chỉ định đã được cấp phát. Phần này kiểm tra danh mục/trạng thái cấp phát, **chứ không kiểm tra** tình trạng tài nguyên, cấu trúc liên kết chính xác, RBAC, khả năng truy cập mạng hay hành vi mô hình. Điều chỉnh các loại tài nguyên dự kiến cho phù hợp với kiến trúc, sau đó thực hiện một bài kiểm tra mức độ sẵn sàng riêng của ứng dụng có xác thực.
 
-## Checklist sẵn sàng sản xuất
+## Danh sách kiểm tra mức độ sẵn sàng production
 
 ### Bảo mật ✅
-- [ ] Tất cả dịch vụ sử dụng danh tính được quản lý
-- [ ] Bí mật lưu trong Key Vault
-- [ ] Cấu hình endpoints riêng tư
-- [ ] Triển khai nhóm bảo mật mạng
-- [ ] RBAC với quyền tối thiểu
-- [ ] Bật WAF trên các endpoint công cộng
+- [ ] Mọi dịch vụ đều dùng danh tính được quản lý
+- [ ] Bí mật được lưu trong Key Vault
+- [ ] Đã cấu hình điểm cuối riêng tư
+- [ ] Đã triển khai nhóm bảo mật mạng
+- [ ] RBAC với quyền tối thiểu cần thiết
+- [ ] Đã bật WAF trên các điểm cuối công khai
 
 ### Hiệu năng ✅
-- [ ] Cấu hình tự động mở rộng
-- [ ] Triển khai bộ nhớ đệm
-- [ ] Thiết lập cân bằng tải
+- [ ] Đã cấu hình tự động mở rộng
+- [ ] Đã triển khai bộ nhớ đệm
+- [ ] Đã thiết lập cân bằng tải
 - [ ] CDN cho nội dung tĩnh
-- [ ] Pooling kết nối cơ sở dữ liệu
-- [ ] Tối ưu sử dụng token
+- [ ] Gộp kết nối cơ sở dữ liệu
+- [ ] Tối ưu hóa mức sử dụng token
 
 ### Giám sát ✅
-- [ ] Cấu hình Application Insights
-- [ ] Định nghĩa chỉ số tùy chỉnh
-- [ ] Thiết lập quy tắc cảnh báo
-- [ ] Tạo bảng điều khiển
-- [ ] Triển khai kiểm tra sức khỏe
-- [ ] Chính sách lưu giữ log
+- [ ] Đã cấu hình Application Insights
+- [ ] Đã xác định các chỉ số tùy chỉnh
+- [ ] Đã thiết lập quy tắc cảnh báo
+- [ ] Đã tạo bảng điều khiển
+- [ ] Đã triển khai kiểm tra tình trạng
+- [ ] Chính sách lưu giữ nhật ký
 
 ### Độ tin cậy ✅
-- [ ] Triển khai đa vùng
-- [ ] Kế hoạch sao lưu và phục hồi
-- [ ] Triển khai bộ ngắt mạch
-- [ ] Cấu hình chính sách thử lại
-- [ ] Giảm tải mềm mại
-- [ ] Endpoint kiểm tra sức khỏe
+- [ ] Triển khai đa khu vực
+- [ ] Kế hoạch sao lưu và khôi phục
+- [ ] Đã triển khai cầu dao ngắt mạch
+- [ ] Đã cấu hình chính sách thử lại
+- [ ] Suy giảm dịch vụ một cách có kiểm soát
+- [ ] Các điểm cuối kiểm tra tình trạng
 
 ### Quản lý chi phí ✅
-- [ ] Cấu hình cảnh báo ngân sách
-- [ ] Phân bổ tài nguyên phù hợp
-- [ ] Áp dụng chiết khấu dev/test
-- [ ] Mua instances đặt trước
+- [ ] Đã cấu hình cảnh báo ngân sách
+- [ ] Định cỡ tài nguyên phù hợp
+- [ ] Đã áp dụng ưu đãi cho môi trường phát triển/và kiểm thử
+- [ ] Đã mua phiên bản dành riêng
 - [ ] Bảng điều khiển giám sát chi phí
-- [ ] Xem xét chi phí định kỳ
+- [ ] Đánh giá chi phí định kỳ
 
 ### Tuân thủ ✅
-- [ ] Đáp ứng yêu cầu cư trú dữ liệu
-- [ ] Bật ghi log kiểm toán
-- [ ] Áp dụng chính sách tuân thủ
-- [ ] Triển khai chuẩn bảo mật
-- [ ] Đánh giá an ninh định kỳ
+- [ ] Đáp ứng yêu cầu về vị trí lưu trữ dữ liệu
+- [ ] Đã bật ghi nhật ký kiểm toán
+- [ ] Đã áp dụng chính sách tuân thủ
+- [ ] Đã triển khai các cấu hình bảo mật cơ sở
+- [ ] Đánh giá bảo mật định kỳ
 - [ ] Kế hoạch ứng phó sự cố
 
-## Chuẩn đoán hiệu năng
+## Chuẩn hiệu năng
 
-### Mục tiêu minh họa sản xuất
+### Các mục tiêu production mang tính minh họa
 
-Đây là các SLO ví dụ để thương lượng và thử tải, không phải chuẩn đoán hay đảm bảo đo được. Độ trễ phản hồi phụ thuộc vào mô hình/độ dài đầu ra; chi tiêu token hàng tháng phụ thuộc vào lưu lượng và giá cả, không chỉ số lượng token.
+Đây là các SLO ví dụ cần thỏa thuận và kiểm thử tải, không phải chuẩn hiệu năng đã đo lường hay cam kết. Độ trễ phản hồi phụ thuộc vào mô hình/và độ dài đầu ra; chi phí token hằng tháng phụ thuộc vào lưu lượng và giá, chứ không chỉ số lượng token.
 
 | Chỉ số | Mục tiêu | Giám sát |
 |--------|--------|------------|
 | **Thời gian phản hồi** | < 2 giây | Application Insights |
-| **Khả dụng** | 99,9% | Giám sát thời gian hoạt động |
-| **Tỷ lệ lỗi** | < 0,1% | Log ứng dụng |
-| **Chi tiêu mô hình** | < 500 USD/tháng (ngân sách ví dụ) | Quản lý chi phí |
-| **Người dùng đồng thời** | 1000+ | Kiểm thử tải |
-| **Thời gian khôi phục** | < 1 giờ | Kiểm tra khôi phục thảm họa |
+| **Tính sẵn sàng** | 99.9% | Giám sát thời gian hoạt động |
+| **Tỷ lệ lỗi** | < 0.1% | Nhật ký ứng dụng |
+| **Chi phí mô hình** | < $500/tháng (ngân sách ví dụ) | Quản lý chi phí |
+| **Người dùng đồng thời** | 1000+ | 1000+ |
+| **Thời gian khôi phục** | < 1 giờ | Kiểm thử khôi phục sau thảm họa |
 
-### Kiểm tra tải
+### Kiểm thử tải
 
-Dưới đây là phác thảo giao diện cho một kịch bản kiểm tra tải **bạn phải triển khai**; kho lưu trữ này không cung cấp `scripts/load_test.py`. Định nghĩa các tải trọng yêu cầu, xác thực, khối lượng công việc đại diện, các khẳng định độ trễ/tỷ lệ lỗi phần trăm, và giới hạn chi tiêu trong công cụ kiểm tra tải bạn chọn trước khi chạy:
+Sau đây là bản phác thảo giao diện cho tập lệnh kiểm thử tải **bạn phải triển khai**; kho lưu trữ này không cung cấp `scripts/load_test.py`. Hãy xác định payload yêu cầu, xác thực, khối lượng công việc đại diện, độ trễ phân vị/các xác nhận lỗi và giới hạn chi tiêu trong công cụ kiểm thử tải bạn chọn trước khi chạy:
 
 ```bash
 # Load testing script for AI applications
@@ -869,46 +869,46 @@ python scripts/load_test.py \
   --ramp-up 60
 ```
 
-## 🤝 Thực hành tốt nhất của cộng đồng
+## 🤝 Các phương pháp hay nhất của cộng đồng
 
-Dựa trên phản hồi của cộng đồng Microsoft Foundry Discord:
+Dựa trên phản hồi từ cộng đồng Microsoft Foundry Discord:
 
-### Các khuyến nghị hàng đầu từ cộng đồng:
+### Các đề xuất hàng đầu từ cộng đồng:
 
-1. **Bắt đầu nhỏ, mở rộng dần**: Bắt đầu với các SKU cơ bản và mở rộng dựa trên sử dụng thực tế
-2. **Giám sát mọi thứ**: Thiết lập giám sát toàn diện ngay từ ngày đầu
-3. **Tự động hóa bảo mật**: Sử dụng hạ tầng dưới dạng mã để đảm bảo bảo mật nhất quán
-4. **Kiểm tra kỹ lưỡng**: Bao gồm kiểm tra AI cụ thể trong pipeline của bạn
-5. **Lập kế hoạch chi phí**: Giám sát việc sử dụng token và thiết lập cảnh báo ngân sách sớm
+1. **Bắt đầu nhỏ, mở rộng dần**: Bắt đầu với các SKU cơ bản rồi mở rộng dựa trên mức sử dụng thực tế
+2. **Giám sát mọi thứ**: Thiết lập giám sát toàn diện ngay từ ngày đầu tiên
+3. **Tự động hóa bảo mật**: Sử dụng cơ sở hạ tầng dưới dạng mã để bảo đảm bảo mật nhất quán
+4. **Kiểm thử kỹ lưỡng**: Đưa kiểm thử dành riêng cho AI vào quy trình của bạn
+5. **Lập kế hoạch chi phí**: Theo dõi mức sử dụng token và sớm thiết lập cảnh báo ngân sách
 
-### Những sai lầm thường gặp cần tránh:
+### Các lỗi thường gặp cần tránh:
 
-- ❌ Mã hóa cứng khóa API trong mã
+- ❌ Ghi cứng khóa API trong mã
 - ❌ Không thiết lập giám sát phù hợp
-- ❌ Bỏ qua tối ưu hóa chi phí
-- ❌ Không kiểm tra các tình huống thất bại
-- ❌ Triển khai mà không kiểm tra sức khỏe
+- ❌ Bỏ qua việc tối ưu hóa chi phí
+- ❌ Không kiểm thử các tình huống lỗi
+- ❌ Triển khai mà không có kiểm tra tình trạng hoạt động
 
-## Các lệnh và tiện ích mở rộng AZD AI CLI
+## Lệnh và tiện ích mở rộng AZD AI CLI
 
-AZD bao gồm một bộ lệnh và tiện ích mở rộng AI dành riêng đang phát triển giúp tối ưu hóa các luồng công việc AI sản xuất. Các công cụ này kết nối sự phát triển cục bộ và triển khai sản xuất cho các tải công việc AI.
+AZD có một bộ lệnh và tiện ích mở rộng dành riêng cho AI ngày càng phát triển, giúp đơn giản hóa quy trình làm việc AI trong môi trường sản xuất. Các công cụ này kết nối khoảng cách giữa phát triển cục bộ và triển khai sản xuất cho khối lượng công việc AI.
 
-> **Đánh giá phát hành (2026-11-04):** Hướng dẫn CLI dưới đây đã được kiểm tra với các phiên bản đã phát hành của `azd` **1.37.2**, `azure.ai.agents` **1.0.0-beta.23**, và `azure.ai.evaluations` **1.0.0-beta.2**. Agents beta.23 yêu cầu `azd >= 1.37.0`; evaluations beta.2 yêu cầu `azd >= 1.33.0`. Sử dụng ít nhất 1.37.0 cho quy trình làm việc kết hợp. Đây là đánh giá tài liệu/nguồn, không phải xác thực triển khai trực tiếp trên Azure.
+> **Cập nhật Foundry GA (2026-11-09):** Gói `microsoft.foundry` đã đạt **1.0 / tính khả dụng chung** vào ngày [5 tháng 11 năm 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Hãy dùng **`azd >= 1.37.0`** cho quy trình làm việc này. Bản đánh giá trước đó về `azd 1.37.2`, agents beta.23 và evaluations beta.2 được giữ lại bên dưới làm lịch sử di chuyển, không phải phiên bản gói hiện tại. Đây là tài liệu/đánh giá nguồn, không phải xác thực triển khai trực tiếp hay tuyên bố rằng mọi tiện ích mở rộng tùy chọn, API hoặc tính năng xem trước đều đã đạt GA.
 
-### Tiện ích mở rộng AZD cho AI
+### Tiện ích mở rộng AZD dành cho AI
 
-AZD sử dụng hệ thống tiện ích mở rộng để thêm các khả năng AI cụ thể. Cài đặt và quản lý tiện ích mở rộng bằng:
+AZD sử dụng hệ thống tiện ích mở rộng để bổ sung các khả năng dành riêng cho AI. Cài đặt và quản lý tiện ích mở rộng bằng:
 
 ```bash
 # List all available extensions (including AI)
 azd extension list
 
-# Inspect installed extension details
+# Inspect installed versions
 azd version
-azd extension show azure.ai.agents
+azd ext list --installed
 
-# Install the Foundry agents extension
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle
+azd ext install microsoft.foundry
 
 # Install the separate Foundry evaluations extension
 azd extension install azure.ai.evaluations
@@ -919,51 +919,61 @@ azd extension install azure.ai.finetune
 # Install the custom models extension
 azd extension install azure.ai.models
 
-# Upgrade all installed extensions
-azd extension upgrade --all
+# Upgrade the Foundry bundle
+azd ext upgrade microsoft.foundry
 ```
 
-**Các tiện ích mở rộng AI có sẵn:**
+**Các tiện ích mở rộng AI hiện có:**
 
 | Tiện ích mở rộng | Mục đích | Trạng thái |
 |-----------|---------|--------|
-| `azure.ai.agents` | Quản lý dịch vụ Foundry Agent | Xem trước |
-| `azure.ai.evaluations` | Bộ dữ liệu đánh giá, người đánh giá, nhóm đánh giá và các lần chạy | Xem trước |
-| `azure.ai.skills` | Kỹ năng agent có thể tái sử dụng | Xem trước |
-| `azure.ai.connections` | Kết nối Foundry (nguồn dữ liệu, công cụ) | Xem trước |
-| `azure.ai.finetune` | Tinh chỉnh mô hình Foundry | Xem trước |
-| `azure.ai.models` | Mô hình tùy chỉnh Foundry | Xem trước |
-| `azure.coding-agent` | Cấu hình agent viết mã | Có sẵn |
+| `microsoft.foundry` | Gói meta cài đặt bảy tiện ích mở rộng cốt lõi bên dưới; không có nhóm lệnh riêng | Gói GA 1.0 |
+| `azure.ai.agents` | `azd ai agent`: thiết lập agent, thực thi cục bộ và vận hành | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.connections` | `azd ai connection`: kết nối dự án | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.inspector` | `azd ai inspector`: giao diện Agent Inspector cục bộ | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.projects` | `azd ai project`: tài nguyên dự án và triển khai mô hình | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.routines` | `azd ai routine`: lịch và trình kích hoạt | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.skills` | `azd ai skill`: hướng dẫn hành vi có thể tái sử dụng | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.toolboxes` | `azd ai toolbox`: bộ công cụ có phiên bản | Được bao gồm; có phiên bản độc lập |
+| `azure.ai.evaluations` | Tập dữ liệu đánh giá, bộ đánh giá, nhóm đánh giá và lượt chạy | Cài đặt riêng/bản phát hành |
+| `azure.ai.dataset` | Đăng ký và quản lý phiên bản tập dữ liệu | Cài đặt riêng/bản phát hành |
+| `azure.ai.finetune` | Tinh chỉnh mô hình Foundry | Cài đặt riêng/bản phát hành |
+| `azure.ai.models` | Mô hình tùy chỉnh Foundry | Cài đặt riêng/bản phát hành |
 
-> Chạy `azd extension list --installed` và `azd extension show azure.ai.evaluations` để kiểm tra các phiên bản đã cài đặt. Nâng cấp CLI lõi trước bằng cách sử dụng [hướng dẫn cài đặt/cập nhật](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) (đối với cài đặt Windows winget: `winget upgrade Microsoft.Azd`), sau đó chạy `azd extension upgrade --all`. Không có lệnh lõi `azd upgrade`. Xem xét các thay đổi phá vỡ trước khi nâng cấp tự động hóa trong sản xuất; đừng cho rằng việc nâng cấp tiện ích mở rộng giữ nguyên định dạng lệnh hoặc cấu hình cũ.
+Cài đặt `azure.ai.agents` riêng lẻ vẫn được hỗ trợ và sẽ cài đặt các phần phụ thuộc; gói là lựa chọn mặc định của khóa học cho quy trình GA. GA của gói không phải là bảo đảm chung về trạng thái phát hành cho các tính năng tùy chọn của những thành phần bên trong. Xem [đóng gói và xác minh tiện ích mở rộng](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions) và kiểm tra trợ giúp lệnh đã cài đặt trước khi sử dụng.
 
-### Thay đổi và sửa lỗi phát hành gần đây
+> Trước tiên, nâng cấp CLI cốt lõi bằng `azd update` hoặc phương thức [cài đặt/cập nhật](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), sau đó chạy `azd ext upgrade microsoft.foundry`. Khi cần, hãy cập nhật riêng các tiện ích mở rộng evaluations đã cài đặt bằng `azd ext upgrade azure.ai.evaluations`. Không có lệnh `azd upgrade` cốt lõi. Ghi lại và xem xét các tiện ích mở rộng có phiên bản độc lập trong tự động hóa sản xuất; nâng cấp không tự động di chuyển cấu hình cũ.
 
-| Phát hành | Thay đổi cho khóa học này |
+### Các thay đổi và bản sửa lỗi gần đây
+
+| Bản phát hành | Thay đổi có ý nghĩa gì đối với khóa học này |
 |---------|------------------------------|
-| `azd 1.37.0` | Thêm API triển khai xem trước ổn định và sửa lỗi ghi đè các thiết lập `azure.yaml` không liên quan khi chỉnh sửa tiện ích mở rộng. |
-| `azd 1.37.1` | Sửa lỗi truyền Ctrl+C qua các tiện ích mở rộng và phân biệt hủy/bỏ thời gian chờ với lỗi chung. |
-| `azd 1.37.2` | Cải thiện xác thực cung cấp: cảnh báo quan trọng mặc định là **Không**, thất bại mà không cần xác nhận trong các lần chạy không giám sát, và hủy bỏ bỏ qua các hook sau cung cấp. Đồng thời sửa lỗi giá trị môi trường chưa được giải quyết trong danh sách chối từ Deployment Stacks khi tính năng alpha đó được bật. |
-| Agents `beta.22` | Di chuyển đánh giá sang `azd ai eval`, thay đổi tối ưu hóa sang API GA v1, yêu cầu `toolboxes` số nhiều, và tách quản lý harness, giọng nói, và đăng ký xem trước chạy dài. Sửa lỗi chọn mô hình theo môi trường và xác thực toolbox. |
-| Agents `beta.23` | Hiển thị `init --harness`; sửa lỗi đầu ra câu trả lời A2A 0.3, đường dẫn/module prompt-agent không hợp lệ qua các lớp hạ tầng, chẩn đoán hết thời gian kích hoạt, và cảnh báo RBAC nhà phát triển còn giữ lại. |
-| Evaluations `beta.2` | Yêu cầu cấu hình đánh giá kiểu camelCase, thêm soạn đoạn hội thoại tĩnh/mô phỏng và nguồn tệp cục bộ rõ ràng, và sửa lỗi xử lý định danh/phiên bản bộ dữ liệu, đếm cổng chất lượng, và chẩn đoán lần chạy thất bại. |
+| `microsoft.foundry` GA 1.0 (2026-11-05) | Mặc định dùng gói gồm bảy tiện ích mở rộng, giữ lại các thiết lập triển khai agent/trong `azure.yaml`, kiểm thử cục bộ bằng Agent Inspector và tải mã lên để Foundry dựng từ xa. Cài đặt evaluations riêng và cài đặt lại các tiện ích mở rộng cần thiết trên trình chạy CI. |
+| `azd 1.37.0` | Bổ sung API xem trước triển khai ổn định và sửa lỗi chỉnh sửa tiện ích mở rộng ghi đè các `azure.yaml` thiết lập không liên quan. |
+| `azd 1.37.1` | Sửa lỗi truyền Ctrl+C qua các tiện ích mở rộng và phân biệt thao tác hủy với/hết thời gian chờ và lỗi chung. |
+| `azd 1.37.2` | Cải thiện xác thực cấp phát: cảnh báo nghiêm trọng mặc định là **Không**, thất bại nếu không có xác nhận trong các lần chạy không giám sát, và thao tác hủy bỏ qua các hook sau cấp phát. Đồng thời sửa các giá trị môi trường chưa được phân giải trong danh sách từ chối Deployment Stacks khi bật tính năng alpha đó. |
+| Agents `beta.22` | Di chuyển evaluation sang `azd ai eval`, chuyển tối ưu hóa sang API GA v1, yêu cầu `toolboxes`dạng số nhiều và tách các tùy chọn tham gia xem trước cho managed-harness, voice và tác vụ chạy lâu. Sửa lỗi chọn mô hình theo môi trường và xác thực toolbox. |
+| Agents `beta.23` | Cung cấp `init --harness`; sửa lỗi đầu ra câu trả lời A2A 0.3, đường dẫn prompt-agent không hợp lệ/các mô-đun giữa những lớp cơ sở hạ tầng, chẩn đoán thời gian chờ kích hoạt và cảnh báo RBAC dành cho nhà phát triển được giữ lại. |
+| Evaluations `beta.2` | Yêu cầu cấu hình evaluation theo camelCase, bổ sung cách soạn hội thoại mô phỏng/tĩnh và nguồn tệp cục bộ được chỉ định rõ ràng; đồng thời sửa lỗi nhận dạng tập dữ liệu/xử lý phiên bản, số lượng cổng chất lượng và chẩn đoán lượt chạy thất bại. |
 
-Thời gian kích hoạt agent kết thúc không chứng tỏ triển khai thất bại: kiểm tra phiên bản thử và trạng thái của nó trước khi thử lại. Cảnh báo RBAC nhà phát triển có thể tồn tại ngay cả khi cung cấp thành công; giải quyết quyền truy cập thiếu trước khi gọi với tư cách nhà phát triển đó.
+Thời gian chờ kích hoạt agent **không** chứng minh rằng triển khai thất bại: hãy kiểm tra phiên bản đã thử triển khai và trạng thái của phiên bản đó trước khi thử lại. Cảnh báo RBAC dành cho nhà phát triển có thể vẫn còn dù cấp phát thành công; hãy khắc phục quyền truy cập còn thiếu trước khi gọi với tư cách nhà phát triển đó.
 
-Nguồn: [phát hành AZD](https://github.com/Azure/azure-dev/releases), [phát hành agents beta.23](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [di cư agents beta.22](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22), và [phát hành evaluations beta.2](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
+Các hàng beta ở trên mô tả những bản sửa lỗi và ranh giới di chuyển trước đây, không phải yêu cầu ghim các dự án mới vào những phiên bản đó.
 
-**`skills` và `connections` là những tiện ích mở rộng mới hơn là gì?**
+Nguồn: [Thông báo Foundry GA](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/), [Các bản phát hành AZD](https://github.com/Azure/azure-dev/releases), [Bản phát hành agents beta.23](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [Di chuyển agents beta.22](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22), và [Bản phát hành evaluations beta.2](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
 
-Hai tiện ích mở rộng xem trước xuất hiện cùng với công cụ agent và đáng để hiểu ngay cả khi bạn là người mới:
+**Các tiện ích mở rộng `skills` và `connections` được đóng gói là gì?**
 
-- **`azure.ai.skills`** — Một **kỹ năng** là một khả năng có thể tái sử dụng (một công cụ hoặc hành vi đóng gói) bạn có thể gắn vào một hoặc nhiều agent thay vì phải triển khai lại mỗi lần. Hãy coi nó như một khối xây dựng chia sẻ: định nghĩa một kỹ năng "tìm kiếm tài liệu" hoặc "tra cứu đơn hàng" một lần, rồi tái sử dụng nó qua các agent. Điều này giữ cho hệ thống đa agent (Chương 5) nhất quán và tránh sao chép-dán.
-- **`azure.ai.connections`** — Một **kết nối** là một liên kết được quản lý từ dự án Foundry của bạn tới nguồn tài nguyên bên ngoài mà các agent cần—một nguồn dữ liệu (như Azure AI Search), một đầu nối công cụ, hoặc dịch vụ khác. Kết nối tập trung *nơi* và *cách* agent truy cập dữ liệu, vì vậy thông tin xác thực và các đầu nối nằm ở một nơi được quản lý thay vì rải rác qua mã.
+Các tiện ích này được cài đặt cùng gói cốt lõi nhưng phục vụ những mục đích khác nhau:
 
-Bạn không cần những thứ này để triển khai agent đầu tiên—hãy dùng `azure.ai.agents` trong quá trình học. Hãy dùng `skills` khi bạn thấy mình đang sao chép cùng một công cụ qua nhiều agent, và `connections` khi nhiều agent dùng chung nguồn dữ liệu.
+- **`azure.ai.skills`** — Một **kỹ năng** đóng gói các hướng dẫn hành vi có thể tái sử dụng cho agent. Chia sẻ hướng dẫn đã được xem xét giữa các agent thay vì sao chép chúng. Bản thân kỹ năng không triển khai công cụ hay cấp quyền truy cập dữ liệu; hãy dùng toolbox và mã ứng dụng để thực thi công cụ.
+- **`azure.ai.connections`** — Một **kết nối** là liên kết được quản lý từ dự án Foundry đến tài nguyên bên ngoài mà agent cần—chẳng hạn như nguồn dữ liệu (như Azure AI Search), điểm cuối công cụ hoặc dịch vụ khác. Kết nối tập trung hóa *nơi* và *cách* agent truy cập dữ liệu, nhờ đó thông tin xác thực và điểm cuối được quản lý tập trung thay vì phân tán trong mã.
 
-### Khởi tạo dự án agent với `azd ai agent init`
+Bạn không cần cấu hình mọi khả năng trong gói để triển khai agent đầu tiên. Hãy dùng kỹ năng khi các agent chia sẻ hướng dẫn hành vi và dùng kết nối khi chúng chia sẻ tài nguyên bên ngoài.
 
-Lệnh `azd ai agent init` tạo khung một dự án agent Microsoft Foundry. Sử dụng mẫu dự án `azure.yaml` hiện tại, không dùng lệnh tạo ngầm định manifest agent cũ:
+### Khởi tạo dự án Agent bằng `azd ai agent init`
+
+Lệnh `azd ai agent init` tạo bộ khung cho một dự án agent Microsoft Foundry. Để xem ví dụ triển khai mã có thể chạy được với Python 3.13+ và uv hiện hành, hãy làm theo [hướng dẫn về hosted agent GA](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Thay vào đó, các lệnh bên dưới minh họa cách áp dụng **của riêng bạn** mẫu dự án `azure.yaml` hiện hành; mẫu cục bộ được nêu tên không có trong khóa học này:
 
 ```bash
 # Initialize a new agent project from a local project template
@@ -980,36 +990,44 @@ azd ai agent init --template ./templates/support-agent/azure.yaml --src ./agents
 
 | Cờ | Mô tả |
 |------|-------------|
-| `-t, --template` | Đường dẫn hoặc URI GitHub được hỗ trợ tới tài liệu dự án `azure.yaml` |
-| `-p, --project-id` | ID Dự án Microsoft Foundry hiện có cho môi trường azd của bạn |
-| `-s, --src` | Thư mục nguồn cho agent tạo ra, hoặc thư mục đích khi nhận dự án |
-| `--kind` | Khởi tạo một agent `hosted`, `prompt`, hoặc xem trước `prompt-voice` |
-| `--harness` | Công cụ thực thi tùy chọn cho `--kind prompt`; yêu cầu đăng ký xem trước của nó |
-| `-e, --environment` | Môi trường azd để sử dụng |
+| `-t, --template` | Đường dẫn hoặc URI GitHub được hỗ trợ tới một `azure.yaml` tài liệu dự án |
+| `-p, --project-id` | ID dự án Microsoft Foundry hiện có cho môi trường azd của bạn |
+| `-s, --src` | Thư mục nguồn cho các agent được tạo, hoặc thư mục đích khi áp dụng một dự án |
+| `--deploy-mode code` | Tải mã nguồn lên để Foundry dựng từ xa thay vì dựng bộ chứa cục bộ |
+| `--model-deployment` | Dùng lại một triển khai mô hình hiện có có tên khi khởi tạo |
+| `--kind` | Khởi tạo một `hosted`, `prompt`, hoặc bản xem trước `prompt-voice` agent |
+| `--harness` | Bộ thực thi tùy chọn cho `--kind prompt`; cần bật tùy chọn tham gia xem trước tương ứng |
+| `-e, --environment` | Môi trường azd cần sử dụng |
 
-`--manifest`/`-m` là bí danh đã lỗi thời cho `--template`/`-t`; đổi tên cờ không chuyển manifest cũ thành tài liệu dự án hiện tại. `--host containerapp` không phải cờ agent-init hiện tại. Với ứng dụng Container Apps thông thường, dùng `azd init --template` với mẫu khai báo `host: containerapp`.
+`--manifest`/`-m` là bí danh đã lỗi thời của `--template`/`-t`; đổi tên cờ không chuyển đổi tệp kê khai cũ thành tài liệu dự án hiện hành. `--host containerapp` không phải là cờ hiện hành của agent-init. Với ứng dụng Container Apps thông thường, hãy dùng `azd init --template` với mẫu khai báo `host: containerapp`.
 
-Với dự án hiện có chỉ có đúng một dịch vụ `azure.ai.project`, `azd ai agent add support-agent --file ./agents/support-agent.yaml` thêm hoặc cập nhật định nghĩa agent trực tiếp mà không cung cấp hoặc triển khai. Các lệnh runtime từ chối các định nghĩa `agent.yaml`/AgentManifest ẩn cũ và các định nghĩa dịch vụ `config:` lồng nhau; di chuyển chúng sang dịch vụ `azure.ai.agent` hiện tại. Khi init in ra bước tiếp theo `cd`, hãy chạy nó trước `azd up`: lệnh init không thay đổi thư mục shell của bạn.
+Với một dự án hiện có có chính xác một `azure.ai.project` dịch vụ, `azd ai agent add support-agent --file ./agents/support-agent.yaml` thêm hoặc cập nhật định nghĩa agent trực tiếp mà không cấp phát hay triển khai. Các lệnh runtime từ chối định nghĩa ngầm kiểu cũ `agent.yaml`/AgentManifest và service lồng nhau; hãy di chuyển chúng sang một `config:` dịch vụ hiện hành. Khi init in ra một `azure.ai.agent` bước tiếp theo, hãy chạy bước đó trước khi `cd` : init không thay đổi thư mục shell của bạn. `azd up`trong shell.
 
-**Mẹo sản xuất**: Dùng `--project-id` để kết nối trực tiếp tới dự án Foundry hiện có, giữ mã agent và tài nguyên đám mây của bạn được liên kết ngay từ đầu.
+**Mẹo dành cho môi trường sản xuất**: Dùng `--project-id` để kết nối trực tiếp với một dự án Foundry hiện có, liên kết mã agent và tài nguyên đám mây ngay từ đầu.
 
-#### Các tính năng xem trước tùy chọn
+#### Tính năng xem trước tùy chọn
 
-Quản lý harness, giọng nói, và gọi chạy dài được tắt riêng biệt theo mặc định. Chỉ bật chuyển đổi cho tính năng bạn cần trong **môi trường tiến trình shell/CI**, không dùng `azd env set`:
+Managed harness, voice và lệnh gọi chạy lâu đều bị tắt riêng theo mặc định. Chỉ đặt công tắc tương ứng với tính năng bạn cần trong **shell/môi trường của tiến trình CI**, chứ không phải bằng `azd env set`:
 
 | Tính năng | Biến môi trường tiến trình |
 |---------|------------------------------|
-| Quản lý harness (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
-| Giọng nói (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
-| Gọi chạy dài | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
+| Managed harness (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
+| Voice (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
+| Lệnh gọi chạy lâu | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
 
-Ví dụ, dùng `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` trong Bash hoặc `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` trong PowerShell trước khi chạy lệnh tương ứng. Một chuyển đổi không bật các chuyển đổi khác. Xem [README agents phát hành](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) cho tất cả các chuyển đổi xem trước và hạn chế.
+Ví dụ, dùng `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` trong Bash hoặc `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` trong PowerShell trước khi chạy lệnh tương ứng. Một công tắc không bật các tính năng khác. Xem [README agents đã phát hành](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) để biết tất cả công tắc xem trước và giới hạn.
 
 ### Quản lý vòng đời Agent
 
-Dùng `azure.ai.agents` để thử nghiệm, kiểm tra, tối ưu, và ngừng hoạt động agent, và tiện ích mở rộng riêng `azure.ai.evaluations` để đo chất lượng:
+Tiện ích mở rộng `azure.ai.agents` trong gói hỗ trợ kiểm thử cục bộ và vận hành agent đã triển khai. Cài đặt `azure.ai.evaluations` riêng để đo lường chất lượng:
 
 ```bash
+# Start the local agent and Agent Inspector (leave running)
+azd ai agent run
+
+# From a second terminal in the project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
 # Invoke a deployed agent and view server response timing
 # (total latency and time to first byte)
 azd ai agent invoke
@@ -1028,37 +1046,40 @@ azd ai agent delete --force
 
 **Tổng quan vòng đời:**
 
-| Giai đoạn | Lệnh | Sử dụng sản xuất |
+| Giai đoạn | Lệnh | Mục đích trong sản xuất |
 |-------|---------|----------------|
-| Thử nghiệm | `azd ai agent invoke` | Xác thực phản hồi và đo độ trễ trước khi phát hành |
-| Kiểm tra | `azd ai agent endpoint show` | Xem xét xác thực/cấu hình endpoint; phát hiện thay đổi phá vỡ sớm |
-| Đo lường | `azd ai eval init`, `generate`, `run start` | Định nghĩa, triển khai, và thực thi các đánh giá có thể lặp lại |
-| Cải tiến | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Tái sử dụng đánh giá tương thích để tối ưu hóa agent |
-| Khôi phục | `azd ai agent code download` | Lấy lại nguồn triển khai chính xác để kiểm tra/lùi lại |
-| Ngừng hoạt động | `azd ai agent delete --force` | Gỡ bỏ agent và các phiên bản sạch sẽ |
+| Kiểm thử cục bộ | `azd ai agent run`, sau đó `azd ai agent invoke --local "Test prompt"` | Kiểm tra yêu cầu và phản hồi trước khi triển khai; các lệnh gọi mô hình Azure vẫn phát sinh chi phí |
+| Triển khai | `azd deploy` | Ở chế độ mã, dựng mã nguồn đã tải lên từ xa trong Foundry |
+| Kiểm thử | `azd ai agent invoke` | Xác thực phản hồi và đo độ trễ trước khi phát hành |
+| Chẩn đoán | `azd ai agent doctor`, `azd ai agent monitor --follow` | Kiểm tra thiết lập/quyền và truyền luồng nhật ký agent |
+| Kiểm tra | `azd ai agent endpoint show` | Xem lại xác thực điểm cuối/cấu hình; phát hiện sớm các thay đổi có thể gây lỗi |
+| Đo lường | `azd ai eval init`, `generate`, `run start` | Xác định, triển khai và chạy các đánh giá có thể lặp lại |
+| Cải thiện | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Dùng lại một evaluation tương thích để tối ưu hóa agent |
+| Khôi phục | `azd ai agent code download` | Truy xuất chính xác mã nguồn đã triển khai để kiểm tra/và khôi phục phiên bản trước |
+| Ngừng hoạt động | `azd ai agent delete --force` | Dọn dẹp agent và các phiên bản của agent |
 
-> Đây là các lệnh xem trước và có thể thay đổi giữa các phiên bản tiện ích mở rộng. Chạy `azd ai agent --help` để xem các lệnh con chính xác có trong phiên bản đã cài.
+> Chạy `azd ai agent --help` để kiểm tra các lệnh trong phiên bản đã cài đặt. Gói đã đạt GA; các tính năng xem trước có cổng kiểm soát độc lập vẫn cần được chủ động bật. Trước khi dọn dẹp, hãy phân biệt việc xóa agent với việc xóa dự án: `azd down` xóa nhóm tài nguyên của dự án mới tạo nhưng giữ nguyên tài nguyên của dự án được dùng lại. Làm theo [hướng dẫn dọn dẹp](../chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately).
 
-`endpoint show` hỗ trợ các agent hosted, prompt, và voice, nhưng cập nhật endpoint chỉ dành cho hosted; agent workflow không được hỗ trợ. Tải mã xuống và ví dụ ngừng hosted agent không phải thao tác chung cho mọi loại agent.
+`endpoint show` hỗ trợ hosted, prompt và voice agent, nhưng chỉ cập nhật điểm cuối cho hosted agent; workflow agent không được hỗ trợ. Tải mã xuống và ví dụ ngừng hoạt động hosted agent ở trên không phải là thao tác chung cho mọi loại agent.
 
-#### Di cư đánh giá và kiểm tra chất lượng
+#### Di chuyển Evaluation và kiểm tra chất lượng
 
-Bắt đầu với agents **1.0.0-beta.22 (2026-10-23)**, các lệnh `azd ai agent eval` cũ cung cấp hướng dẫn di cư thay vì quy trình đánh giá trước đây. Đừng sao chép ví dụ `eval generate --dataset ...` cũ: đánh giá hiện ở dưới **`azd ai eval`**.
+Bắt đầu từ agents **1.0.0-beta.22 (2026-10-23)**, các lệnh `azd ai agent eval` cũ cung cấp hướng dẫn di chuyển thay cho quy trình evaluation trước đây. Đừng sao chép các ví dụ `eval generate --dataset ...` cũ: evaluation hiện nằm dưới **`azd ai eval`**.
 
-Trong dự án agent đã khởi tạo, xác thực với `azd auth login`, xác nhận môi trường/dự án Foundry đã chọn, và cài đặt `azure.ai.evaluations`. Cần triển khai mô hình judge để chấm điểm dựa trên mô hình; tạo và mô phỏng hội thoại có thể cần lựa chọn mô hình riêng và phát sinh thêm phí.
+Trong một dự án agent đã khởi tạo, hãy xác thực bằng `azd auth login`, xác nhận môi trường được chọn/dự án Foundry rồi cài đặt `azure.ai.evaluations`. Cần có một lượt triển khai mô hình giám khảo để chấm điểm dựa trên mô hình; việc tạo dữ liệu và mô phỏng hội thoại có thể cần lựa chọn mô hình riêng và phát sinh thêm chi phí.
 
 ```bash
-# Scaffold evals/ and wire an azure.ai.eval service into azure.yaml
-azd ai eval init
-
-# Optionally synthesize a rubric and dataset from the agent
+# Generate a draft rubric and dataset from the deployed agent
 azd ai eval generate
+
+# After reviewing the assets, configure a named evaluation
+azd ai eval init --name quality
 
 # Review generated files, then register datasets, evaluators, and eval groups
 azd up
 
 # Start an evaluation and wait for its results
-azd ai eval run start --wait
+azd ai eval run start --eval quality --wait
 
 # Inspect runs and available test-case output
 azd ai eval run list
@@ -1066,45 +1087,45 @@ azd ai eval run show <run-id>
 azd ai eval run output list <run-id>
 ```
 
-Theo dõi các lựa chọn tương tác và các bước tiếp theo được in ra thay vì giả định tài nguyên tạo ra đã được đăng ký. Cấu hình đánh giá thường nằm trong `evals/azure.eval.yaml`, được tham chiếu bởi dịch vụ `azure.ai.eval` trong `azure.yaml`. Các khóa là **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`); khóa cấu hình snake_case cũ bị từ chối. Đường dẫn trong cấu hình tham chiếu giải quyết theo tương đối với tệp đó, không phải thư mục gốc kho lưu trữ.
+Với ví dụ trong thông báo GA, hãy chọn **Bộ dữ liệu và bộ đánh giá** và **Lượt** trong quá trình tạo, sau đó chọn những tài sản đã được rà soát đó cùng một mô hình giám khảo trong lúc khởi tạo. Hãy làm theo các bước tiếp theo được in ra thay vì cho rằng tài sản đã tạo được đăng ký sẵn. Bạn cũng có thể khởi tạo với bộ dữ liệu đã được rà soát hiện có/rubric mà không tạo dữ liệu mới. Cấu hình đánh giá thường nằm trong `evals/azure.eval.yaml`, được tham chiếu bởi `azure.ai.eval` dịch vụ trong `azure.yaml`. Các khóa dùng **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`); các khóa cấu hình snake_case cũ sẽ bị từ chối. Đường dẫn bên trong cấu hình được tham chiếu được phân giải tương đối với tệp đó, không phải thư mục gốc của kho lưu trữ.
 
-Với đánh giá hội thoại, chọn **static** để chấm điểm bản ghi đã hoàn thành mà không kích hoạt agent, hoặc **simulation** để tạo hội thoại từ các kịch bản mẫu. Mô phỏng cần mục tiêu agent, mô hình simulator, và lựa chọn mô hình judge riêng biệt. Với lệnh chạy không giám sát, cung cấp các tham số được liệt kê bởi `azd ai eval init --help` và `azd ai eval generate --help`; đừng cho rằng mô hình tạo cũng chính là judge hoặc simulator.
+Đối với đánh giá hội thoại, hãy chọn **tĩnh** để chấm điểm các bản ghi hội thoại đã hoàn tất mà không gọi agent, hoặc **mô phỏng** để tạo hội thoại từ các hạt giống tình huống. Mô phỏng cần có một đích agent, một mô hình mô phỏng và một lựa chọn mô hình giám khảo riêng. Với các lệnh chạy không cần giám sát, hãy cung cấp những đầu vào được liệt kê bởi `azd ai eval init --help` và `azd ai eval generate --help`; đừng cho rằng mô hình tạo dữ liệu cũng là mô hình giám khảo hoặc mô hình mô phỏng.
 
-Với CI, cấu hình chính sách chất lượng rõ ràng bằng `azd ai eval run start --help` (`--fail-on`) và xử lý mã thoát host khác 0 như thất bại. Một lần chạy hoàn thành không tự động là vượt qua chất lượng. Xem xét các hàng lỗi/lỗi và chẩn đoán; thiếu hoặc số lượng kết quả không nhất quán không phải bằng chứng thành công. Các bộ dữ liệu đã đăng ký giữ danh tính/phiên bản dịch vụ; `--max-samples` không thể tạo tập con từ bộ dữ liệu đã đăng ký. Công bố bộ dữ liệu nhỏ hơn có chủ ý, hoặc dùng nguồn tệp cục bộ được hỗ trợ.
+Đối với CI, hãy định cấu hình chính sách chất lượng tường minh bằng `azd ai eval run start --help` (`--fail-on`) và xem mã thoát khác 0 của máy chủ là lỗi. Một lượt chạy hoàn tất không đồng nghĩa với việc đạt yêu cầu chất lượng. Hãy xem xét các hàng/bị lỗi và chẩn đoán; số lượng kết quả bị thiếu hoặc không nhất quán không phải là bằng chứng thành công. Bộ dữ liệu đã đăng ký giữ nguyên danh tính dịch vụ và/phiên bản; `--max-samples` không thể tạo tập con từ bộ dữ liệu đã đăng ký. Hãy chủ động phát hành một bộ dữ liệu nhỏ hơn hoặc dùng nguồn tệp cục bộ được hỗ trợ.
 
 ```bash
 # Example CI policy: at least 90% of all test cases must pass
-azd ai eval run start --wait --fail-on "pass-rate=0.9"
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-Cổng tỷ lệ vượt qua sử dụng số test case đã qua chia cho tổng số test case; các hàng thất bại, lỗi, bỏ qua và không vượt qua được tính vào. Đừng kết hợp cổng với `--no-wait`, lệnh đó trả về trước khi có phán quyết.
+Cổng tỷ lệ đạt sử dụng số trường hợp kiểm thử đạt chia cho tổng số trường hợp kiểm thử; các hàng không đạt, bị lỗi, bị bỏ qua và không đạt theo cách khác đều được tính là không đạt. Đừng kết hợp cổng này với `--no-wait`, lệnh này trả về trước khi có kết quả đánh giá.
 
-#### Di cư cấu hình tối ưu hóa
+#### Di chuyển cấu hình tối ưu hóa
 
-Tối ưu giờ sử dụng API GA v1. Để tái sử dụng một đánh giá **cấp lượt, có dữ liệu bộ** tương thích từ quy trình mới:
+Tính năng tối ưu hóa hiện sử dụng API GA v1. Để sử dụng lại một lượt đánh giá tương thích **dựa trên bộ dữ liệu ở cấp lượt** từ quy trình mới:
 
 ```bash
 # Replace placeholders with the evaluation name and optimizer model deployment
 azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
 ```
 
-`--eval` chọn một đánh giá; `--eval-config` chọn tệp cấu hình của nó (bao gồm các định nghĩa dựa trên tệp). `--config` thay vào đó nhận một **yêu cầu API tối ưu hóa độc lập** dưới dạng YAML hoặc JSON. Không truyền `eval.yaml` agent cũ hoặc `azure.eval.yaml` mới cho `--config`, và không kết hợp `--config` với `--eval`/`--eval-config`. Đánh giá dựa trên hội thoại, trace hoặc mô phỏng không thể thay thế bằng phím tắt tối ưu hóa dựa trên tập dữ liệu; hãy sử dụng định dạng yêu cầu tối ưu hóa được hỗ trợ cho những tình huống đó. Xem xét các lựa chọn trước khi áp dụng hoặc triển khai chúng.
+`--eval` chọn một lượt đánh giá; `--eval-config` chọn tệp cấu hình của lượt đánh giá đó (bao gồm các định nghĩa dựa trên tệp). `--config` thay vào đó, hãy dùng một **yêu cầu API tối ưu hóa độc lập** ở định dạng YAML hoặc JSON. Đừng truyền một agent cũ `eval.yaml` hoặc `azure.eval.yaml` mới `--config`cho `--config` cùng với `--eval`/`--eval-config`. Các lượt đánh giá hội thoại, dựa trên trace hoặc mô phỏng không thể thay thế cho lối tắt tối ưu hóa dựa trên bộ dữ liệu; hãy dùng định dạng yêu cầu tối ưu hóa được hỗ trợ cho những tình huống đó. Hãy xem xét các ứng viên trước khi áp dụng hoặc triển khai chúng.
 
-Xem [tham chiếu đánh giá cho bản phát hành đã được xem xét](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) và [nguồn lệnh tối ưu hóa cho bản phát hành đã được xem xét](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) để biết các tùy chọn chính xác.
+Xem [tài liệu tham khảo về các lượt đánh giá trong bản phát hành đã được rà soát](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) và [mã nguồn lệnh tối ưu hóa trong bản phát hành đã được rà soát](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) để biết chính xác các tùy chọn.
 
-#### Xem trước Triển khai Agent Hosted chỉ đọc
+#### Bản xem trước triển khai agent được lưu trữ chỉ đọc
 
-Đối với một môi trường đã liên kết Foundry với dịch vụ `azure.ai.agent` thống nhất của `kind: hosted`, so sánh cấu hình được hỗ trợ trước khi triển khai:
+Đối với môi trường hiện có được liên kết với Foundry, có một `azure.ai.agent` dịch vụ hợp nhất với `kind: hosted`, hãy so sánh cấu hình được hỗ trợ trước khi triển khai:
 
 ```bash
 azd deploy <service-name> --preview --no-prompt
 ```
 
-Xem trước này không triển khai agent. Đây không phải là sự khác biệt hoàn chỉnh về cơ sở hạ tầng/bảo mật: agent prompt/voice/workflow, bố cục cấu hình kế thừa và một số cài đặt hosted nằm ngoài phạm vi của nó. Kết quả `unknown` không phải là sự chấp thuận để triển khai. Không có lệnh `azd ai agent deploy` hay agent `--dry-run` độc lập; hãy sử dụng quy trình triển khai cốt lõi.
+Bản xem trước này không triển khai agent. Đây không phải là bản so sánh đầy đủ về cơ sở hạ tầng và/bảo mật: prompt/giọng nói/các agent quy trình, bố cục cấu hình cũ và một số thiết lập được lưu trữ nằm ngoài phạm vi. Kết quả `unknown` không đồng nghĩa với việc được phê duyệt triển khai. Không có lệnh `azd ai agent deploy` độc lập hoặc lệnh agent `--dry-run` ; hãy dùng quy trình triển khai cốt lõi.
 
-### Giao thức Ngữ cảnh Mô hình (MCP) với `azd mcp`
+### Model Context Protocol (MCP) với `azd mcp`
 
-AZD bao gồm hỗ trợ máy chủ MCP tích hợp sẵn (Alpha), cho phép các agent AI và công cụ tương tác với các tài nguyên Azure của bạn qua một giao thức chuẩn hóa:
+AZD có hỗ trợ tích hợp sẵn cho máy chủ MCP (Alpha), cho phép các agent AI và công cụ tương tác với tài nguyên Azure của bạn thông qua một giao thức được chuẩn hóa:
 
 ```bash
 # Start the MCP server for your project
@@ -1114,30 +1135,30 @@ azd mcp start
 azd copilot consent list
 ```
 
-Máy chủ MCP công khai ngữ cảnh dự án azd của bạn—môi trường, dịch vụ và tài nguyên Azure—cho các công cụ phát triển được hỗ trợ bởi AI. Điều này cho phép:
+Máy chủ MCP cung cấp ngữ cảnh dự án azd của bạn—môi trường, dịch vụ và tài nguyên Azure—cho các công cụ phát triển ứng dụng AI. Điều này cho phép:
 
-- **Triển khai hỗ trợ AI**: Cho phép các agent mã hóa truy vấn trạng thái dự án và kích hoạt triển khai
-- **Khám phá tài nguyên**: Công cụ AI có thể phát hiện các tài nguyên Azure mà dự án sử dụng
-- **Quản lý môi trường**: Các agent có thể chuyển đổi giữa môi trường phát triển/thử nghiệm/sản xuất
+- **Triển khai có hỗ trợ AI**: Cho phép các agent lập trình truy vấn trạng thái dự án và kích hoạt triển khai
+- **Khám phá tài nguyên**: Các công cụ AI có thể khám phá những tài nguyên Azure mà dự án của bạn sử dụng
+- **Quản lý môi trường**: Các agent có thể chuyển đổi giữa môi trường dev/staging/và production
 
-### Tạo Cơ sở Hạ tầng với `azd infra generate`
+### Tạo cơ sở hạ tầng bằng `azd infra generate`
 
-Đối với khối lượng công việc AI sản xuất, bạn có thể tạo và tùy chỉnh Infrastructure as Code thay vì dựa vào cung cấp tự động:
+Đối với khối lượng công việc AI trong môi trường production, bạn có thể tạo và tùy chỉnh Cơ sở hạ tầng dưới dạng mã thay vì dựa vào việc cấp phát tự động:
 
 ```bash
 # Generate supported infrastructure for this project type
 azd infra generate
 ```
 
-Hỗ trợ phụ thuộc vào dự án/host và các nhà cung cấp đã cài đặt; đây không phải là lệnh kỹ thuật ngược chung cho các tài nguyên Azure tùy ý hoặc một lời hứa tạo cả Bicep và Terraform. Chạy `azd infra generate --help` và kiểm tra định dạng được tạo. Ở những nơi được hỗ trợ, ghi IaC ra đĩa cho phép bạn:
-- Xem xét và kiểm toán cơ sở hạ tầng trước khi triển khai
-- Thêm chính sách bảo mật tùy chỉnh (quy tắc mạng, điểm cuối riêng tư)
-- Tích hợp với quy trình xem xét IaC hiện có
-- Kiểm soát phiên bản các thay đổi cơ sở hạ tầng riêng biệt với mã ứng dụng
+Mức hỗ trợ phụ thuộc vào máy chủ/dự án và các nhà cung cấp đã cài đặt; đây không phải là lệnh đảo ngược tổng quát để phân tích bất kỳ tài nguyên Azure nào hoặc cam kết tạo cả Bicep lẫn Terraform. Hãy chạy `azd infra generate --help` và kiểm tra định dạng được tạo. Khi được hỗ trợ, việc ghi IaC ra đĩa cho phép bạn:
+- Rà soát và kiểm tra cơ sở hạ tầng trước khi triển khai
+- Thêm chính sách bảo mật tùy chỉnh (quy tắc mạng, điểm cuối riêng)
+- Tích hợp với các quy trình rà soát IaC hiện có
+- Quản lý phiên bản các thay đổi cơ sở hạ tầng riêng biệt với mã ứng dụng
 
-### Hooks Chu kỳ Sản xuất
+### Hook trong vòng đời production
 
-AZD hooks cho phép bạn chèn logic tùy chỉnh ở mọi giai đoạn của chu kỳ triển khai—quan trọng cho các quy trình AI sản xuất:
+Hook của AZD cho phép bạn chèn logic tùy chỉnh vào mọi giai đoạn của vòng đời triển khai—điều tối quan trọng đối với quy trình AI production:
 
 ```yaml
 # azure.yaml - Production hooks example
@@ -1170,18 +1191,18 @@ services:
 azd hooks run predeploy
 ```
 
-**Các hook sản xuất được khuyên dùng cho khối lượng công việc AI:**
+**Các hook production được khuyến nghị cho khối lượng công việc AI:**
 
 | Hook | Trường hợp sử dụng |
 |------|----------|
-| `preprovision` | Xác thực hạn ngạch đăng ký cho dung lượng mô hình AI |
-| `postprovision` | Kiểm tra kết nối riêng tư và các đầu ra tài nguyên cần thiết |
-| `predeploy` | Chạy các bài kiểm tra an toàn AI, xác thực mẫu prompt |
-| `postdeploy` | Kiểm tra phản hồi agent sơ bộ, xác thực kết nối mô hình |
+| `preprovision` | Xác thực hạn mức thuê bao cho dung lượng mô hình AI |
+| `postprovision` | Xác minh kết nối riêng và đầu ra tài nguyên bắt buộc |
+| `predeploy` | Chạy kiểm thử an toàn AI, xác thực mẫu prompt |
+| `postdeploy` | Kiểm thử phản hồi agent, xác minh kết nối mô hình |
 
-### Cấu hình Pipeline CI/CD
+### Cấu hình quy trình/CI/CD
 
-Sử dụng `azd pipeline config` để kết nối dự án của bạn với GitHub Actions hoặc Azure Pipelines với xác thực Azure an toàn:
+Trước tiên, hãy xác thực dự án cục bộ và hoàn tất thành công một lượt chạy `azd up`. Sau đó dùng `azd pipeline config` để kết nối dự án với GitHub Actions hoặc Azure Pipelines bằng xác thực Azure an toàn:
 
 ```bash
 # Configure CI/CD pipeline (interactive)
@@ -1192,16 +1213,16 @@ azd pipeline config --provider github
 ```
 
 Lệnh này:
-- Tạo hoặc cấu hình danh tính pipeline; xem lại phạm vi vai trò/quyền của nó thay vì giả định quyền ít nhất
-- Cấu hình chứng chỉ liên kết (không lưu trữ bí mật)
-- Tạo hoặc cập nhật tệp định nghĩa pipeline của bạn
-- Thiết lập các biến môi trường cần thiết trong hệ thống CI/CD của bạn
+- Tạo hoặc cấu hình danh tính quy trình; hãy rà soát phạm vi vai trò/và quyền thay vì cho rằng chúng tuân theo nguyên tắc đặc quyền tối thiểu
+- Cấu hình thông tin xác thực liên kết (không lưu bí mật)
+- Tạo hoặc cập nhật tệp định nghĩa quy trình
+- Đặt các biến môi trường cần thiết trong hệ thống/CI/CD của bạn
 
-#### Hướng dẫn từng bước: pipeline GitHub Actions đầu tiên của bạn
+#### Từng bước: quy trình GitHub Actions đầu tiên của bạn
 
-Dưới đây là hướng dẫn đầy đủ từ một dự án azd hoạt động đến triển khai tự động trên mỗi lần đẩy code.
+Dưới đây là hướng dẫn đầy đủ từ một dự án azd đang hoạt động đến triển khai tự động mỗi khi có lần đẩy mã.
 
-**1. Đảm bảo dự án của bạn đã lên GitHub**
+**1. Đảm bảo dự án của bạn nằm trên GitHub**
 
 ```bash
 git init
@@ -1210,21 +1231,21 @@ git commit -m "Initial azd project"
 gh repo create my-ai-app --private --source=. --push
 ```
 
-**2. Chạy cấu hình pipeline**
+**2. Chạy cấu hình quy trình**
 
 ```bash
 azd pipeline config --provider github
 ```
 
-azd sẽ tương tác:
-- Hỏi bạn chọn đăng ký Azure và môi trường mục tiêu nào
-- Tạo một **đăng ký ứng dụng + service principal** Entra cho pipeline
-- Thiết lập **chứng chỉ liên kết (OIDC)**—để GitHub xác thực với Azure bằng token ngắn hạn và **không lưu trữ bí mật**
-- Đẩy các **biến** cần thiết vào repo GitHub của bạn (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
+azd sẽ tương tác với bạn để:
+- Hỏi bạn muốn nhắm đến thuê bao Azure và môi trường nào
+- Tạo một **đăng ký ứng dụng + service principal Entra** cho quy trình
+- Thiết lập **thông tin xác thực liên kết (OIDC)**—để GitHub xác thực với Azure bằng token ngắn hạn và **không lưu trữ bí mật**
+- Đẩy các **biến** bắt buộc lên repo GitHub của bạn (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
 
-**3. Hiểu quy trình làm việc được tạo**
+**3. Tìm hiểu quy trình làm việc được tạo**
 
-Đối với mẫu được hỗ trợ, cấu hình/xem xét `.github/workflows/azure-dev.yml`. Các phần chính trông như thế này (mẫu phải cung cấp chuỗi công cụ app và tham số môi trường):
+Đối với một mẫu được hỗ trợ, hãy cấu hình và/rà soát `.github/workflows/azure-dev.yml`. Ví dụ Foundry sau đây giữ lại các thiết lập checkout, đăng nhập OIDC và môi trường đích, đồng thời cài đặt gói GA cùng tính năng đánh giá trên runner. Bổ sung yêu cầu về bộ công cụ và nhà cung cấp cơ sở hạ tầng của ứng dụng; với Terraform, giữ lại các bước thiết lập, trạng thái từ xa và xác thực được tạo. Chọn và ghim phiên bản AZD đã được rà soát, từ 1.37.0 trở lên; đoạn trích này dùng phiên bản tối thiểu trong thông báo.
 
 ```yaml
 # .github/workflows/azure-dev.yml
@@ -1236,6 +1257,10 @@ on:
 permissions:
   id-token: write           # required for OIDC federated login
   contents: read
+
+concurrency:
+  group: foundry-production-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -1250,15 +1275,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install azd
         uses: Azure/setup-azd@v2
+        with:
+          version: 1.37.0
+      - name: Install Foundry extensions
+        run: azd ext install microsoft.foundry azure.ai.evaluations
       - name: Log in with OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider "github" --tenant-id "$AZURE_TENANT_ID"
       - name: Provision infrastructure
         run: azd provision --no-prompt
       - name: Deploy application
         run: azd deploy --no-prompt
+      - name: Evaluate deployed agent
+        run: azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-**4. Xác minh nó hoạt động**
+Bước đánh giá yêu cầu một tệp `evals/azure.eval.yaml`được commit, tham chiếu dịch vụ trong `azure.yaml`, các tài sản kiểm thử không chứa bí mật đã được rà soát và quyền truy cập của quy trình vào bộ dữ liệu, bộ đánh giá và lượt triển khai mô hình được tham chiếu. Hãy cấu hình lượt `quality` đánh giá trước khi bật bước này; nếu dự án không sử dụng tính năng đánh giá, hãy bỏ cả bước này lẫn phần cài đặt tính năng đó. Chỉ riêng việc chạy hoàn tất không tạo thành cổng chất lượng: ví dụ này yêu cầu ít nhất 90% tổng số trường hợp phải đạt.
+
+Dùng một môi trường AZD riêng và các phê duyệt phù hợp cho từng giai đoạn. Nhóm đồng thời hóa chỉ tuần tự hóa quy trình này, không bao gồm các công cụ hoặc kho lưu trữ khác đang cập nhật cùng agent. Cấp cho danh tính quy trình các quyền Foundry và quyền tài nguyên cần thiết; lưu mọi thông tin xác thực thời gian chạy cần dùng trong secrets, không phải trong cấu hình được commit. Xem [hướng dẫn CI Foundry đầy đủ/CD](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli) để biết các yêu cầu cụ thể theo nhà cung cấp.
+
+**4. Xác minh hoạt động**
 
 ```bash
 # Push a change to trigger the pipeline
@@ -1266,13 +1301,13 @@ git commit -am "Trigger pipeline" --allow-empty
 git push
 ```
 
-Mở tab **Actions** trong repo GitHub của bạn và theo dõi quy trình chạy `azd provision` và `azd deploy` tự động.
+Mở tab **Actions** trong repo GitHub của bạn và theo dõi lượt chạy quy trình `azd provision` và `azd deploy` một cách tự động.
 
-> **Tại sao chứng chỉ liên kết quan trọng:** các pipeline cũ lưu bí mật client trong GitHub. Chứng chỉ liên kết OIDC loại bỏ hoàn toàn bí mật đó—GitHub yêu cầu token ngắn hạn thời gian chạy, an toàn hơn và không cần xoay vòng hay rò rỉ. Đây là mặc định `azd pipeline config` thiết lập.
+> **Vì sao thông tin xác thực liên kết lại quan trọng:** các quy trình cũ lưu client secret trong GitHub. Thông tin xác thực liên kết OIDC loại bỏ hoàn toàn bí mật đó—GitHub yêu cầu một token ngắn hạn khi chạy, an toàn hơn và không cần xoay vòng hay lo bị rò rỉ. Đây là thiết lập mặc định mà `azd pipeline config` cấu hình.
 
-> **Bí mật vs. biến:** các định danh không nhạy cảm (`AZURE_CLIENT_ID`, v.v.) đặt trong **biến** repo. Nếu app của bạn thật sự cần bí mật ở thời điểm build, thêm nó như **secret** GitHub và tham chiếu bằng `${{ secrets.NAME }}`—nhưng ưu tiên Key Vault + managed identity ở thời gian chạy (xem [Chương 3](../chapter-03-configuration/authsecurity.md)).
+> **Secrets và biến:** các mã định danh không nhạy cảm (`AZURE_CLIENT_ID`, v.v.) được đưa vào **biến**. Nếu ứng dụng thực sự cần một bí mật trong lúc build, hãy thêm bí mật đó dưới dạng GitHub **secret** và tham chiếu bằng `${{ secrets.NAME }}`—nhưng nên ưu tiên Key Vault + danh tính được quản lý trong lúc chạy (xem [Chương 3](../chapter-03-configuration/authsecurity.md)).
 
-**Quy trình sản xuất với cấu hình pipeline:**
+**Quy trình production với cấu hình quy trình:**
 
 ```bash
 # 1. Set up production environment
@@ -1285,29 +1320,29 @@ azd pipeline config --provider github
 # 3. Review the generated trigger, provisioning/deployment steps, and approvals
 ```
 
-#### Hướng dẫn từng bước: Azure DevOps Pipelines
+#### Từng bước: Azure DevOps Pipelines
 
-Ưu tiên Azure DevOps hơn GitHub Actions? azd hỗ trợ trực tiếp với nhà cung cấp `azdo`. Quy trình gần giống nhau—azd tạo tệp pipeline, tạo kết nối dịch vụ và nối xác thực.
+Bạn thích Azure DevOps hơn GitHub Actions? azd hỗ trợ sẵn thông qua `azdo` nhà cung cấp. Quy trình gần như giống hệt—azd tạo tệp quy trình, tạo kết nối dịch vụ và thiết lập xác thực.
 
-**1. Đảm bảo bạn có dự án Azure DevOps**
+**1. Đảm bảo bạn có một dự án Azure DevOps**
 
-Bạn cần một tổ chức và dự án tại `https://dev.azure.com/<your-org>`. Tạo Personal Access Token (PAT) với phạm vi **Build (Đọc & thực thi)**, **Code (Đọc & ghi)**, và **Service Connections (Đọc, truy vấn & quản lý)**—azd sẽ hỏi bạn.
+Bạn cần có một tổ chức và một dự án tại `https://dev.azure.com/<your-org>`. Tạo Personal Access Token (PAT) với các phạm vi **Build (Read & execute)**, **Code (Read & write)**, và **Service Connections (Read, query & manage)** —azd sẽ yêu cầu bạn cung cấp token này.
 
-**2. Cấu hình pipeline**
+**2. Cấu hình quy trình**
 
 ```bash
 azd pipeline config --provider azdo
 ```
 
 azd sẽ:
-- Hỏi tổ chức và dự án Azure DevOps của bạn
-- Tạo (hoặc dùng lại) **kết nối dịch vụ** đến Azure bằng service principal
-- Cấu hình **workload identity federation (OIDC)** để không lưu bí mật client
-- Cấu hình định nghĩa pipeline (thường là `.azdo/pipelines/azure-dev.yml`) từ mẫu pipeline dự án
+- Yêu cầu tổ chức và dự án Azure DevOps của bạn
+- Tạo (hoặc dùng lại) một **kết nối dịch vụ** tới Azure bằng service principal
+- Cấu hình **liên kết danh tính khối lượng công việc (OIDC)** để không lưu client secret
+- Cấu hình định nghĩa quy trình (thường `.azdo/pipelines/azure-dev.yml`) từ mẫu quy trình của dự án
 
-**3. Xem lại pipeline được tạo**
+**3. Rà soát quy trình được tạo**
 
-Sử dụng pipeline được tạo của dự án, bao gồm **kết nối dịch vụ Azure và các bước xác thực AZD**. Hướng dẫn chính thức [Azure Pipelines setup guide](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) hiển thị đoạn cài đặt bên dưới; đây chỉ là **cài đặt**, không phải quy trình triển khai chạy có xác thực:
+Dùng quy trình được tạo cho dự án, bao gồm các bước **kết nối dịch vụ Azure và xác thực AZD**. Tài liệu chính thức về [thiết lập Azure Pipelines](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) cung cấp đoạn cài đặt bên dưới; đây chỉ là phần **cài đặt**, , không phải quy trình triển khai có xác thực có thể chạy được:
 
 ```yaml
 # .azdo/pipelines/azure-dev.yml (installer fragment only)
@@ -1322,15 +1357,15 @@ steps:
     displayName: Install azd
 ```
 
-Cài đặt tiện ích mở rộng AZD Azure DevOps nếu task đó không có trong tổ chức của bạn. Không sao chép các bước shell `azd provision`/`azd deploy` thô mà không xác thực: có một kết nối dịch vụ được cấu hình không tự động đăng nhập mọi tiến trình vào AZD. Tuân theo đăng nhập OIDC và bối cảnh tác vụ được ủy quyền theo mẫu tạo, và cung cấp môi trường/đăng ký/vị trí đã chọn.
+Cài tiện ích AZD Azure DevOps nếu tác vụ đó chưa có trong tổ chức của bạn. Đối với các tác vụ Foundry, hãy xác minh AZD 1.37.0+ và cài đặt `microsoft.foundry` trên runner, cùng với `azure.ai.evaluations` khi cần đánh giá. Đừng sao chép các bước `azd provision`/`azd deploy` shell rời rạc mà không có xác thực: việc đã cấu hình kết nối dịch vụ không tự động đăng nhập mọi tiến trình vào AZD. Hãy làm theo đăng nhập OIDC và ngữ cảnh tác vụ được ủy quyền trong mẫu đã tạo, đồng thời cung cấp môi trường đã chọn,/thuê bao/vị trí.
 
-**4. Biến lấy từ đâu**
+**4. Nguồn của các biến**
 
-azd lưu các giá trị môi trường (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) dưới dạng **nhóm biến** trong Azure DevOps để pipeline có thể đọc. Bạn có thể xem và chỉnh sửa tại **Pipelines → Library**.
+azd lưu các giá trị môi trường (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) dưới dạng **nhóm biến** trong Azure DevOps để quy trình có thể đọc. Bạn có thể xem và chỉnh sửa chúng tại **Pipelines → Library**.
 
-> **Lợi ích OIDC tương tự GitHub:** nhà cung cấp `azdo` cũng cấu hình workload identity federation theo mặc định, nên không có bí mật client lưu trong kết nối dịch vụ—Azure DevOps trao đổi token ngắn hạn thời gian chạy. Chỉ truyền `--auth-type client-credentials` nếu tổ chức bạn chưa thể dùng OIDC.
+> **Lợi ích OIDC tương tự GitHub:** nhà cung cấp `azdo` cũng cấu hình liên kết danh tính khối lượng công việc theo mặc định, vì vậy không có client secret nào được lưu trong kết nối dịch vụ—Azure DevOps trao đổi token ngắn hạn khi chạy. Chỉ truyền `--auth-type client-credentials` nếu tổ chức của bạn chưa thể dùng OIDC.
 
-**5. Chạy pipeline**
+**5. Chạy quy trình**
 
 ```bash
 git commit -am "Add Azure DevOps pipeline" --allow-empty
@@ -1339,38 +1374,38 @@ git push
 
 Mở **Pipelines** trong Azure DevOps để theo dõi `azd provision` và `azd deploy` chạy.
 
-### Thêm Thành phần với `azd add`
+### Thêm thành phần bằng `azd add`
 
-Thêm các dịch vụ Azure vào dự án hiện tại từng bước:
+Thêm dần các dịch vụ Azure vào dự án hiện có:
 
 ```bash
 # Add a new service component interactively
 azd add
 ```
 
-Điều này đặc biệt hữu ích để mở rộng các ứng dụng AI sản xuất—for ví dụ, thêm dịch vụ tìm kiếm vector, điểm cuối agent mới, hoặc thành phần giám sát vào triển khai hiện có.
+Điều này đặc biệt hữu ích khi mở rộng các ứng dụng AI production—ví dụ như thêm dịch vụ tìm kiếm vector, điểm cuối agent mới hoặc thành phần giám sát vào một triển khai hiện có.
 
-## Tài nguyên Bổ sung
+## Tài nguyên bổ sung
 
-- **Azure Well-Architected Framework**: [Hướng dẫn khối lượng công việc AI](https://learn.microsoft.com/azure/well-architected/ai/)
+- **Khung kiến trúc Azure Well-Architected**: [Hướng dẫn về khối lượng công việc AI](https://learn.microsoft.com/azure/well-architected/ai/)
 - **Tài liệu Microsoft Foundry**: [Tài liệu chính thức](https://learn.microsoft.com/azure/ai-studio/)
-- **Mẫu Cộng đồng**: [Azure Samples](https://github.com/Azure-Samples)
-- **Cộng đồng Discord**: [kênh #Azure](https://discord.gg/microsoft-azure)
-- **Kỹ năng Agent cho Azure**: [microsoft/github-copilot-for-azure trên skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - Kỹ năng agent tái sử dụng cho AI Azure, Foundry, triển khai, tối ưu chi phí và chẩn đoán. Cài đặt trong trình soạn thảo của bạn:
+- **Mẫu cộng đồng**: [Mẫu Azure](https://github.com/Azure-Samples)
+- **Cộng đồng Discord**: [#kênh Azure](https://discord.gg/microsoft-azure)
+- **Agent Skills cho Azure**: [microsoft/github-copilot-for-azure trên skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - Các kỹ năng agent có thể tái sử dụng cho Azure AI, Foundry, triển khai, tối ưu hóa chi phí và chẩn đoán. Cài đặt trong trình soạn thảo của bạn:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-**Điều hướng Chương:**
-- **📚 Trang Chủ Khóa học**: [AZD Cho Người Mới](../../README.md)
-- **📖 Chương Hiện tại**: Chương 8 - Mẫu Sản xuất & Doanh nghiệp
-- **⬅️ Chương Trước**: [Chương 7: Xử lý sự cố](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Liên quan**: [Phòng Thí Nghiệm AI](../chapter-02-ai-development/ai-workshop-lab.md)
-- **🎯 Khóa học Hoàn thành**: [AZD Cho Người Mới](../../README.md)
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md)
+- **📖 Chương hiện tại**: Chương 8 - Mẫu hình production và doanh nghiệp
+- **⬅️ Chương trước**: [Chương 7: Khắc phục sự cố](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ Cũng liên quan**: [Phòng thực hành AI](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Hoàn thành khóa học**: [AZD dành cho người mới bắt đầu](../../README.md)
 
-**Hãy nhớ**: Khối lượng công việc AI sản xuất cần lập kế hoạch cẩn thận, giám sát và tối ưu liên tục. Bắt đầu với các mẫu này và điều chỉnh theo yêu cầu cụ thể của bạn.
+**Hãy nhớ rằng**: Khối lượng công việc AI trong môi trường sản xuất đòi hỏi phải lập kế hoạch cẩn thận, giám sát và tối ưu hóa liên tục. Hãy bắt đầu với các mẫu này và điều chỉnh cho phù hợp với yêu cầu cụ thể của bạn.
 
 ---
 

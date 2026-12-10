@@ -1,6 +1,7 @@
 # 3. לפרק תבנית
 
-!!! tip "בסוף מודול זה תוכל ל"
+> [!TIP]
+> **בסוף מודול זה תוכלו:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

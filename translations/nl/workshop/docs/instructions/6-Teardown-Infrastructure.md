@@ -1,6 +1,7 @@
-# 6. Infrastructuur Afbreken
+# 6. Infrastructuur afbreken
 
-!!! tip "AAN HET EINDE VAN DEZE MODULE ZUL JE IN STAAT ZIJN OM"
+> [!TIP]
+> **AAN HET EINDE VAN DEZE MODULE KUN JE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Bonus Oefeningen
+## Extra oefeningen
 
-Voordat we het project afbreken, neem een paar minuten om wat open verkenning te doen.
+Neem voordat we het project afbreken een paar minuten de tijd om zelf op ontdekkingstocht te gaan.
 
-!!! info "Probeer Deze Verkenningsvragen"
+> [!NOTE]
+> **Probeer deze verkenningsopdrachten**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Voordat we het project afbreken, neem een paar minuten om wat open verkenning te
 
 ---
 
-## Infra Afbouwen
+## Infrastructuur afbreken
 
-!!! warning "Als je ook de GA hosted-agent oefening hebt voltooid"
+> [!WARNING]
+> **Als je ook de oefening met de door GA gehoste agent hebt voltooid**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Het afbreken van infrastructuur is zo eenvoudig als:
+1. Infrastructuur afbreken is zo eenvoudig als:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Bevestig de geselecteerde omgeving en controleer de te verwijderen resources. Dit verwijdert Azure-resources en kan data vernietigen. Houd de bevestigingsprompt voor deze leerworkflow. Zodra het voltooid is, zie je een vergelijkbare uitvoer als:
+1. Bevestig de geselecteerde omgeving en controleer de resources die worden verwijderd. Hiermee worden Azure-resources verwijderd en kunnen gegevens verloren gaan. Behoud de bevestigingsprompt voor deze leerworkflow. Na afloop zie je uitvoer die lijkt op:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Voordat we het project afbreken, neem een paar minuten om wat open verkenning te
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verifieer de verwijdering in het portaal en controleer op resources buiten de scope van de deployment. Kostenrapportage en quota-updates kunnen vertraging hebben. Lokale `.azure` configuratie blijft behouden tenzij je deze expliciet verwijdert.
+1. Controleer de verwijdering in de portal en controleer op resources buiten het bereik van de implementatie. Kostenrapportage en quota-updates kunnen vertraging oplopen. De lokale `.azure` configuratie blijft behouden, tenzij je deze expliciet verwijdert.
 
-1. `azd down --purge` vraagt daarnaast om permanente verwijdering van ondersteunde soft-verwijderde resources. Gebruik dit alleen wanneer herstel niet nodig is en je de retentie-/verwijder-beschermingsbeleid begrijpt. Het garandeert geen directe vrijgave van quota.
+1. `azd down --purge` verzoekt daarnaast om permanente verwijdering van ondersteunde soft-deleted resources. Gebruik dit alleen als herstel niet nodig is en je de bewaartermijn begrijpt/en het beleid voor purge protection. Dit garandeert niet dat quota onmiddellijk vrijkomen.
 
-1. Voer geen herdeploy uit alleen om cleanup te verifiëren. Een latere bewuste `azd up` kan resources opnieuw aanmaken met de overgebleven lokale inputs en brengt opnieuw kosten met zich mee. Modelupdates gebruiken normaal gesproken ondersteunde provisioningwijzigingen, niet het afbreken.
+1. Voer niet opnieuw een implementatie uit alleen om de opschoning te controleren. Een latere bewuste `azd up` kan resources opnieuw aanmaken met de resterende lokale invoer en brengt opnieuw kosten met zich mee. Modelupdates gebruiken normaal gesproken ondersteunde provisioningwijzigingen, niet het afbreken.
 
 ---
 

@@ -1,118 +1,118 @@
-# Hướng dẫn Cấu hình
+# Hướng dẫn cấu hình
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapter**: Chapter 3 - Configuration & Authentication
-- **⬅️ Previous**: [Your First Project](first-project.md)
-- **➡️ Next**: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md)
-- **🚀 Next Chapter**: [Chapter 4: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD For Beginners](../../README.md)
+- **📖 Chương hiện tại**: Chương 3 - Cấu hình & Xác thực
+- **⬅️ Trước**: [Dự án đầu tiên của bạn](../chapter-01-foundation/first-project.md)
+- **➡️ Tiếp**: [Hướng dẫn triển khai](../chapter-04-infrastructure/deployment-guide.md)
+- **🚀 Chương tiếp theo**: [Chương 4: Cơ sở hạ tầng dưới dạng mã](../chapter-04-infrastructure/deployment-guide.md)
 
 ## Giới thiệu
 
-Hướng dẫn toàn diện này bao quát tất cả các khía cạnh của việc cấu hình Azure Developer CLI để có quy trình phát triển và triển khai tối ưu. Bạn sẽ tìm hiểu về hệ thống phân cấp cấu hình, quản lý môi trường, các phương thức xác thực, và các mẫu cấu hình nâng cao giúp triển khai Azure an toàn và hiệu quả.
+> Được rà soát vào `azd 1.37.2` (tháng 11 năm 2026). Các lệnh Bash giả định dự án azd đã được khởi tạo. Trừ khi được mô tả rõ ràng là một tệp hoàn chỉnh, các/đoạn mã Bicep là những mảnh cần ghép vào các tệp dự án phù hợp, không phải dự án độc lập có thể chạy được.
+
+Hướng dẫn toàn diện này đề cập đến mọi khía cạnh của việc cấu hình Azure Developer CLI để tối ưu quy trình phát triển và triển khai. Bạn sẽ tìm hiểu về thứ bậc cấu hình, quản lý môi trường, phương thức xác thực và các mẫu cấu hình nâng cao giúp triển khai Azure hiệu quả và an toàn.
 
 ## Mục tiêu học tập
 
-Sau bài học này, bạn sẽ:
-- Nắm vững hệ thống phân cấp cấu hình azd và hiểu cách ưu tiên các thiết lập
-- Cấu hình các thiết lập toàn cục và theo dự án một cách hiệu quả
+Sau khi hoàn thành bài học này, bạn sẽ có thể:
+- Thành thạo thứ bậc cấu hình azd và hiểu cách ưu tiên các thiết đặt
+- Cấu hình hiệu quả các thiết đặt toàn cục và thiết đặt riêng cho dự án
 - Quản lý nhiều môi trường với các cấu hình khác nhau
 - Triển khai các mẫu xác thực và ủy quyền an toàn
-- Hiểu các mẫu cấu hình nâng cao cho các kịch bản phức tạp
+- Hiểu các mẫu cấu hình nâng cao cho những tình huống phức tạp
 
 ## Kết quả học tập
 
-Sau khi hoàn thành bài học này, bạn sẽ có khả năng:
-- Cấu hình azd cho các quy trình phát triển tối ưu
+Sau khi hoàn thành bài học này, bạn sẽ có thể:
+- Cấu hình azd để tối ưu quy trình phát triển
 - Thiết lập và quản lý nhiều môi trường triển khai
-- Triển khai các thực hành quản lý cấu hình an toàn
+- Áp dụng các phương pháp quản lý cấu hình an toàn
 - Khắc phục sự cố liên quan đến cấu hình
-- Tùy chỉnh hành vi azd cho các yêu cầu tổ chức cụ thể
+- Tùy chỉnh hành vi của azd cho các yêu cầu cụ thể của tổ chức
 
-Hướng dẫn toàn diện này bao quát tất cả các khía cạnh của việc cấu hình Azure Developer CLI để có quy trình phát triển và triển khai tối ưu.
+Hướng dẫn toàn diện này đề cập đến mọi khía cạnh của việc cấu hình Azure Developer CLI để tối ưu quy trình phát triển và triển khai.
 
-## Hiểu về các tác nhân AI trong dự án azd
+## Tìm hiểu về tác tử AI trong dự án azd
 
-Nếu bạn mới với các tác nhân AI, đây là cách đơn giản để suy nghĩ về chúng trong thế giới azd.
+Nếu bạn chưa quen với tác tử AI, đây là cách đơn giản để hình dung chúng trong thế giới azd.
 
-### Tác nhân là gì?
+### Tác tử là gì?
 
-Tác nhân là một phần mềm có thể nhận yêu cầu, suy luận về nó và thực hiện hành động — thường bằng cách gọi một mô hình AI, tra cứu dữ liệu, hoặc gọi các dịch vụ khác. Trong một dự án azd, một tác nhân chỉ là một **dịch vụ** khác bên cạnh frontend web hoặc backend API của bạn.
+Tác tử là một phần mềm có thể nhận yêu cầu, suy luận về yêu cầu đó và thực hiện hành động—thường bằng cách gọi mô hình AI, tra cứu dữ liệu hoặc gọi các dịch vụ khác. Trong dự án azd, tác tử chỉ là một **dịch vụ** bên cạnh giao diện người dùng web hoặc phần phụ trợ API của bạn.
 
-### Cách tác nhân phù hợp với cấu trúc dự án azd
+### Tác tử phù hợp thế nào với cấu trúc dự án azd
 
-Một dự án azd được tạo thành từ ba tầng: **infrastructure**, **code**, và **configuration**. Tác nhân được tích hợp vào các tầng này giống như bất kỳ dịch vụ nào khác:
+Một dự án azd gồm ba lớp: **cơ sở hạ tầng**, **mã**, và **cấu hình**. Tác tử tích hợp vào các lớp này giống như mọi dịch vụ khác:
 
-| Layer | What It Does for a Traditional App | What It Does for an Agent |
+| Lớp | Chức năng đối với ứng dụng thông thường | Chức năng đối với tác tử |
 |-------|-------------------------------------|---------------------------|
-| **Infrastructure** (`infra/`) | Cung cấp một ứng dụng web và cơ sở dữ liệu | Cung cấp điểm cuối mô hình AI, chỉ mục tìm kiếm, hoặc máy chủ để chạy tác nhân |
-| **Code** (`src/`) | Chứa mã nguồn frontend và API của bạn | Chứa logic tác nhân và định nghĩa lời nhắc |
-| **Configuration** (`azure.yaml`) | Liệt kê các dịch vụ của bạn và nơi lưu trữ của chúng | Liệt kê tác nhân của bạn như một dịch vụ, trỏ đến mã nguồn và nơi lưu trữ của nó |
+| **Cơ sở hạ tầng** (`infra/`) | Cung cấp ứng dụng web và cơ sở dữ liệu | Cung cấp điểm cuối mô hình AI, chỉ mục tìm kiếm hoặc máy chủ lưu trữ tác tử |
+| **Mã** (`src/`) | Chứa mã nguồn giao diện người dùng và API | Chứa logic tác tử và định nghĩa lời nhắc |
+| **Cấu hình** (`azure.yaml`) | Liệt kê các dịch vụ và mục tiêu lưu trữ của chúng | Liệt kê tác tử như một dịch vụ, trỏ đến mã nguồn và nơi lưu trữ của tác tử |
 
 ### Vai trò của `azure.yaml`
 
-Bạn không cần phải ghi nhớ cú pháp ngay bây giờ. Về mặt khái niệm, `azure.yaml` là tệp mà bạn nói với azd: *"Đây là các dịch vụ tạo nên ứng dụng của tôi, và đây là nơi để tìm mã nguồn của chúng."*
+Hiện tại bạn chưa cần ghi nhớ cú pháp. Về mặt khái niệm, `azure.yaml` là tệp nơi bạn cho azd biết: *"Đây là các dịch vụ cấu thành ứng dụng của tôi và đây là nơi tìm mã nguồn của chúng."*
 
-Khi dự án của bạn bao gồm một tác nhân AI, `azure.yaml` đơn giản liệt kê tác nhân đó như một trong các dịch vụ. azd sau đó biết cách cấp phát hạ tầng phù hợp (như một Microsoft Foundry Models endpoint hoặc một Container App để lưu trữ tác nhân) và triển khai mã tác nhân của bạn — giống như với một ứng dụng web hoặc API.
+Khi dự án có tác tử AI, `azure.yaml` chỉ cần liệt kê tác tử đó như một trong các dịch vụ. Sau đó azd biết cần cung cấp cơ sở hạ tầng phù hợp (chẳng hạn như điểm cuối Microsoft Foundry Models hoặc Container App để lưu trữ tác tử) và triển khai mã tác tử—giống như cách triển khai ứng dụng web hoặc API.
 
-Điều này có nghĩa là không có gì cơ bản mới để học. Nếu bạn hiểu cách azd quản lý một dịch vụ web, bạn đã hiểu cách nó quản lý một tác nhân.
+Điều này có nghĩa là bạn không cần học điều gì hoàn toàn mới. Nếu hiểu cách azd quản lý dịch vụ web, bạn đã hiểu cách nó quản lý tác tử.
 
-## Hệ thống phân cấp cấu hình
+## Thứ bậc cấu hình
 
-azd sử dụng hệ thống cấu hình theo phân cấp:
-1. **Command-line flags** (ưu tiên cao nhất)
-2. **Environment variables**
-3. **Local project configuration** (`.azd/config.json`)
-4. **Global user configuration** (`~/.azd/config.json`)
-5. **Default values** (ưu tiên thấp nhất)
+azd có các phạm vi cấu hình riêng biệt, chứ không có một lớp phủ chung cho tất cả:
+- **Tùy chọn người dùng toàn cục**: `~/.azd/config.json`, được quản lý bằng `azd config`.
+- **Định nghĩa dự án**: `azure.yaml` chỉ định dịch vụ, cơ sở hạ tầng và hook.
+- **Lựa chọn môi trường cục bộ**: `.azure/config.json`.
+- **Giá trị theo từng môi trường**: `.azure/<name>/.env`, được quản lý bằng `azd env`; các thiết đặt bổ sung nằm trong `config.json`.
+- **Cờ và biến môi trường của tiến trình**: chỉ ghi đè các thiết đặt được một lệnh cụ thể hỗ trợ/nhà cung cấp.
+
+Một `azd env set` tùy ý không tự động trở thành tham số cơ sở hạ tầng hoặc thiết đặt ứng dụng được triển khai. Hãy tham chiếu rõ ràng đến giá trị đó trong tệp tham số, cấu hình dịch vụ được hỗ trợ hoặc hook.
 
 ## Cấu hình toàn cục
 
 ### Thiết lập giá trị mặc định toàn cục
 ```bash
-# Đặt đăng ký mặc định
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# Đặt vị trí mặc định
+# Set default location
 azd config set defaults.location "eastus2"
 
-# Đặt quy ước đặt tên nhóm tài nguyên mặc định
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# Xem tất cả cấu hình toàn cục
+# View all global configuration
 azd config show
 
-# Xóa một cấu hình
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### Các cài đặt toàn cục thường gặp
+### Các thiết đặt toàn cục phổ biến
 ```bash
-# Tùy chọn phát triển
-azd config set alpha.enable true                    # Bật tính năng alpha
-azd config set telemetry.enabled false             # Vô hiệu hóa thu thập dữ liệu
-azd config set output.format json                  # Đặt định dạng đầu ra
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# Cài đặt bảo mật
-azd config set auth.useAzureCliCredential true     # Sử dụng Azure CLI để xác thực
-azd config set tls.insecure false                  # Bắt buộc xác minh TLS
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# Tối ưu hiệu suất
-azd config set provision.parallelism 5             # Tạo tài nguyên song song
-azd config set deploy.timeout 30m                  # Thời gian chờ triển khai
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ Cấu hình dự án
 
 ### Cấu trúc azure.yaml
-Tệp `azure.yaml` là trung tâm của dự án azd của bạn:
+Tệp `azure.yaml` là trung tâm của dự án azd:
 
 ```yaml
 # Minimum configuration
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,9 +173,11 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
+Đây là ví dụ về **định nghĩa dự án**, chứ không phải mẫu khởi đầu được cung cấp. Hãy tạo các thư mục mã nguồn, tập lệnh hook, tập lệnh gói được tham chiếu và các tệp tương ứng `infra/main.bicep`/`main.parameters.json` trước khi chạy. Cơ sở dữ liệu thuộc về cơ sở hạ tầng; `postgres` không phải máy chủ lưu trữ dịch vụ tích hợp sẵn. Tham số cơ sở hạ tầng phải nằm trong tệp tham số của nhà cung cấp, không phải trong `infra.parameters`.
+
 ### Tùy chọn cấu hình dịch vụ
 
-#### Loại host
+#### Các loại máy chủ lưu trữ
 ```yaml
 services:
   web-static:
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### Cài đặt theo ngôn ngữ
+#### Hook xây dựng theo ngôn ngữ
+
+Các đoạn cấu hình dịch vụ sau đây minh họa hook; hãy ghép chúng với `project` và `host`. `buildCommand` và `startCommand` đúng của từng dịch vụ. Cấu hình cách khởi động trong ứng dụng, Dockerfile hoặc cơ sở hạ tầng máy chủ lưu trữ.
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
 ## 🌟 Quản lý môi trường
 
 ### Tạo môi trường
 ```bash
-# Tạo môi trường mới
+# Create a new environment
 azd env new development
 
-# Tạo với vị trí cụ thể
+# Create with specific location
 azd env new staging --location "westus2"
 
-# Tạo từ mẫu
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### Cấu hình môi trường
-Mỗi môi trường có cấu hình riêng trong `.azure/<env-name>/config.json`:
+Các giá trị môi trường cốt lõi nằm trong `.azure/<env-name>/.env`, bao gồm `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`, và `AZURE_LOCATION`. Dùng `azd env config get/set` cho các thiết đặt JSON môi trường bổ sung. JSON sau đây là **trạng thái ứng dụng mang tính khái niệm**, không phải lược đồ cấu hình azd; đừng sao chép nó vào các tệp của azd:
 
 ```json
 {
@@ -264,129 +265,133 @@ Mỗi môi trường có cấu hình riêng trong `.azure/<env-name>/config.json
 ```
 
 ### Biến môi trường
+
+**Chỉ dùng để minh họa văn bản thuần.** Các giá trị `azd env set` thông thường được ghi vào `.azure/<name>/.env` và có thể được in ra bằng lệnh đọc. Không dùng khóa API ví dụ này làm thông tin xác thực thật. Với bí mật, hãy dùng `azd env set-secret` và thiết lập kết nối trong thời gian chạy một cách rõ ràng.
+
 ```bash
-# Thiết lập các biến theo môi trường
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# Xem các biến môi trường
+# View environment variables
 azd env get-values
 
-# Kết quả mong đợi:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# Xóa biến môi trường
+# Remove environment variable
 azd env unset DEBUG
 
-# Xác minh việc xóa
+# Verify removal
 azd env get-values | grep DEBUG
-# (không nên trả về gì)
+# (should return nothing)
 ```
 
 ### Mẫu môi trường
-Tạo `.azure/env.template` để thiết lập môi trường nhất quán:
+Tạo một tệp **không chứa bí mật, được duy trì thủ công** `.env.example` ở thư mục gốc của dự án để thiết lập nhất quán. azd không tự động tải tệp có tên `env.template`:
 ```bash
-# Biến bắt buộc
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# Cài đặt ứng dụng
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# Cài đặt phát triển tùy chọn
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### Chia sẻ môi trường trong đội
+### Chia sẻ môi trường trong nhóm
 
-Khi nhiều người cùng làm việc trên một dự án, bạn cần thống nhất **những gì đi theo repo và những gì ở lại cục bộ**. azd giữ mỗi môi trường dưới thư mục `.azure/`, và không phải tất cả đều nên được commit.
+Khi có nhiều người cùng làm một dự án, bạn cần thống nhất **nội dung nào được đưa vào kho mã và nội dung nào giữ cục bộ**. azd lưu từng môi trường trong một thư mục `.azure/` và không nên commit toàn bộ nội dung trong đó.
 
-**Có gì trong `.azure/`:**
+**Nội dung trong `.azure/`:**
 
 ```
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**Những gì cần gitignore.** `.gitignore` mặc định của azd đã loại trừ `.azure/`. Giữ nguyên điều đó—các tệp `.env` có thể chứa bí mật, và ID tài nguyên là riêng cho người đã provision chúng. Mỗi thành viên tạo môi trường **riêng** cục bộ:
+**Nội dung cần đưa vào gitignore.** cấu hình mặc định của azd `.gitignore` đã loại trừ `.azure/`. Hãy giữ nguyên như vậy—các tệp `.env` có thể chứa bí mật, còn ID tài nguyên phụ thuộc vào người đã cung cấp chúng. Mỗi thành viên trong nhóm tự tạo **môi trường** của mình trên máy cục bộ:
 
 ```bash
-# Mỗi nhà phát triển chạy cái này một lần để có môi trường cô lập riêng
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**Chuyển đổi giữa các môi trường.** Nhà phát triển quản lý nhiều môi trường sẽ chọn môi trường đang hoạt động trước khi chạy các lệnh:
+**Chuyển đổi giữa các môi trường.** Nhà phát triển quản lý nhiều môi trường cần chọn môi trường đang hoạt động trước khi chạy lệnh:
 
 ```bash
-azd env list                 # xem tất cả các môi trường cục bộ và môi trường nào là mặc định
-azd env select staging       # đặt 'staging' làm môi trường đang hoạt động
-azd env get-values           # xác nhận bạn đang trỏ tới môi trường đúng
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**Cung cấp các giá trị mặc định không bí mật cho nhóm.** Commit một mẫu (như `.azure/env.template` ở trên) để mọi người biết các biến cần thiết—nhưng không bao giờ commit các giá trị đã điền. Thành viên mới sao chép mẫu và điền giá trị của riêng họ.
+**Cung cấp giá trị mặc định không bí mật cho nhóm.** Commit `.env.example` bên ngoài thư mục bị bỏ qua `.azure/` . Thành viên mới sao chép tệp đó vào tệp cục bộ bị bỏ qua, điền các giá trị rồi nhập rõ ràng bằng `azd env set --file <local-file>`. Không bao giờ nhập các giá trị giữ chỗ trống đè lên môi trường đang hoạt động.
 
-**Môi trường trong CI/CD.** Các pipeline không đọc thư mục `.azure/` cục bộ của bạn. Thay vào đó, cung cấp các giá trị môi trường như biến/bí mật của pipeline, và azd đọc chúng từ môi trường tiến trình:
+**Môi trường trong CI/CD.** Các pipeline không đọc thư mục `.azure/` cục bộ của bạn. Thay vào đó, hãy cung cấp giá trị môi trường dưới dạng biến pipeline/và azd sẽ đọc chúng từ môi trường tiến trình:
 
 ```bash
-# Trong CI, azd đọc các giá trị này từ các biến môi trường, chứ không phải từ .azure/
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **Quy tắc chung:** mã hạ tầng (`infra/`, `azure.yaml`) được chia sẻ trên Git; *trạng thái môi trường và bí mật* (`.azure/`) là riêng cho từng nhà phát triển và từng pipeline. `azd pipeline config` sẽ thiết lập các biến pipeline cho bạn tự động.
+> **Nguyên tắc chung:** mã cơ sở hạ tầng (`infra/`, `azure.yaml`) được chia sẻ qua Git; trạng thái *môi trường và bí mật* (`.azure/`) được quản lý riêng theo từng nhà phát triển và pipeline. `azd pipeline config` tự động thiết lập các biến pipeline cho bạn.
 
 ## 🔐 Cấu hình xác thực
 
 ### Tích hợp Azure CLI
 ```bash
-# Sử dụng thông tin đăng nhập Azure CLI (mặc định)
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# Đăng nhập với tenant cụ thể
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# Đặt đăng ký mặc định
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### Xác thực Service Principal
-Cho pipeline CI/CD:
+### Xác thực bằng service principal
+Cho các pipeline CI/CD:
 ```bash
-# Đặt biến môi trường
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# Hoặc cấu hình trực tiếp
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
-### Managed Identity
-Cho các môi trường chạy trên Azure:
+### Danh tính được quản lý
+Cho các môi trường được lưu trữ trên Azure:
 ```bash
-# Bật xác thực danh tính được quản lý
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
-## 🏗️ Cấu hình Hạ tầng
+## 🏗️ Cấu hình cơ sở hạ tầng
 
 ### Tham số Bicep
-Cấu hình tham số hạ tầng trong `infra/main.parameters.json`:
+Cấu hình tham số cơ sở hạ tầng trong `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -409,37 +414,44 @@ Cấu hình tham số hạ tầng trong `infra/main.parameters.json`:
 ```
 
 ### Cấu hình Terraform
-Đối với dự án Terraform, cấu hình trong `infra/terraform.tfvars`:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+Với các dự án Terraform, azd thay thế phần giữ chỗ trong `infra/main.tfvars.json`. Các tên này phải khớp với biến đầu vào Terraform đã khai báo:
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
-## 🚀 Cấu hình Triển khai
+## 🚀 Cấu hình triển khai
 
-### Cấu hình Build
+### Cấu hình bản dựng
 ```yaml
 # In azure.yaml
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
 ### Cấu hình Docker
@@ -449,60 +461,50 @@ services:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-Ví dụ `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+Đường dẫn tính tương đối với dự án dịch vụ. Dockerfile phải khai báo mọi giá trị `ARG` mà nó sử dụng. Với bản dựng nhiều giai đoạn, hãy đặt giai đoạn có thể triển khai ở cuối hoặc dùng quy trình đóng gói tùy chỉnh; `docker.target` không phải thuộc tính được lược đồ đã rà soát hỗ trợ.
 
 ## 🔧 Cấu hình nâng cao
 
 ### Đặt tên tài nguyên tùy chỉnh
-```bash
-# Thiết lập quy ước đặt tên
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
+```yaml
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
+
+Định nghĩa tên tài nguyên thực tế trong Bicep/Terraform và bảo đảm việc tạo nhóm tài nguyên nhất quán với thiết đặt này. Không có khóa cấu hình `naming.storageAccount` hoặc `naming.keyVault` chung nào.
 
 ### Cấu hình mạng
-```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
 
+Ghép các mục tham số **minh họa này** vào `infra/main.parameters.json` trong `parameters`, đồng thời khai báo và sử dụng các tham số tương ứng trong Bicep. Tự chúng không tạo ra tác dụng gì.
+
 ### Cấu hình giám sát
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
-```
+Cung cấp Application Insights và Log Analytics bằng Bicep/Terraform và cấu hình đo lường từ xa của ứng dụng trong SDK. Không có khối cấp cao nhất chung nào `monitoring` trong `azure.yaml` có thể tạo các tài nguyên này. Xem [cơ sở hạ tầng giám sát](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
 
 ## 🎯 Cấu hình theo môi trường
 
-### Môi trường Phát triển
+### Môi trường phát triển
 ```bash
-# .azure/phát triển/.env
+# .azure/development/.env
 DEBUG=true
 LOG_LEVEL=debug
 ENABLE_HOT_RELOAD=true
 MOCK_EXTERNAL_APIS=true
 ```
 
-### Môi trường Staging
+### Môi trường dàn dựng
 ```bash
 # .azure/staging/.env
 DEBUG=false
@@ -511,9 +513,9 @@ ENABLE_MONITORING=true
 USE_PRODUCTION_APIS=true
 ```
 
-### Môi trường Sản xuất
+### Môi trường sản xuất
 ```bash
-# .azure/sản xuất/.env
+# .azure/production/.env
 DEBUG=false
 LOG_LEVEL=error
 ENABLE_MONITORING=true
@@ -524,18 +526,19 @@ ENABLE_SECURITY_HEADERS=true
 
 ### Xác thực cấu hình
 ```bash
-# Kiểm tra cú pháp cấu hình
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# Kiểm tra biến môi trường
+# Test environment variables
 azd env get-values
 
-# Xác minh cơ sở hạ tầng
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
-### Script cấu hình
-Tạo các script xác thực trong `scripts/`:
+### Tập lệnh cấu hình
+Tạo tập lệnh xác thực trong `scripts/`:
 
 ```bash
 #!/bin/bash
@@ -543,39 +546,43 @@ Tạo các script xác thực trong `scripts/`:
 
 echo "Validating configuration..."
 
-# Kiểm tra các biến môi trường bắt buộc
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# Xác thực cú pháp của azure.yaml
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
 echo "Configuration validation passed!"
 ```
 
-## 🎓 Những thực hành tốt nhất
+## 🎓 Thực hành tốt nhất
 
-### 1. Sử dụng biến môi trường
+### 1. Dùng biến môi trường
 ```yaml
 # Good: Use environment variables
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+Tránh mã hóa cứng các giá trị nhạy cảm (cấu hình minh họa riêng biệt, không phải một `database` khóa thứ hai trong cùng tệp):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
 ```
 
-### 2. Tổ chức các tệp cấu hình
+### 2. Sắp xếp tệp cấu hình
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -587,16 +594,16 @@ database:
     └── .env                # Production environment variables
 ```
 
-### 3. Những cân nhắc về quản lý phiên bản
+### 3. Lưu ý về kiểm soát phiên bản
 ```bash
 # .gitignore
-.azure/*/config.json         # Cấu hình môi trường (chứa các ID tài nguyên)
-.azure/*/.env               # Biến môi trường (có thể chứa bí mật)
-.env                        # Tệp môi trường cục bộ
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
-### 4. Tài liệu cấu hình
-Ghi chép cấu hình của bạn trong `CONFIG.md`:
+### 4. Tài liệu hóa cấu hình
+Tài liệu hóa cấu hình trong `CONFIG.md`:
 ```markdown
 # Configuration Guide
 
@@ -615,84 +622,83 @@ Ghi chép cấu hình của bạn trong `CONFIG.md`:
 
 ### Bài tập 1: Cấu hình nhiều môi trường (15 phút)
 
-**Mục tiêu**: Tạo và cấu hình ba môi trường với các cài đặt khác nhau
+**Mục tiêu**: Tạo và cấu hình ba môi trường cục bộ với các giá trị khác nhau. Bắt đầu trong một dự án đã khởi tạo; dùng tên chưa được sử dụng nếu các môi trường này đã tồn tại. Các giá trị dành riêng cho ứng dụng này không làm thay đổi thiết đặt thời gian chạy/đo lường từ xa cho đến khi mẫu của bạn sử dụng chúng.
 
 ```bash
-# Tạo môi trường phát triển
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# Tạo môi trường dàn dựng
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# Tạo môi trường sản xuất
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# Xác minh từng môi trường
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
-**Tiêu chí thành công:**
+**Tiêu chí hoàn thành:**
 - [ ] Tạo thành công ba môi trường
-- [ ] Mỗi môi trường có cấu hình riêng biệt
-- [ ] Có thể chuyển giữa các môi trường mà không lỗi
+- [ ] Mỗi môi trường có cấu hình riêng
+- [ ] Có thể chuyển đổi giữa các môi trường mà không gặp lỗi
 - [ ] `azd env list` hiển thị cả ba môi trường
 
-### Bài tập 2: Quản lý bí mật (10 phút)
+### Bài tập 2: Tham chiếu bí mật Key Vault (10-20 phút)
 
-**Mục tiêu**: Thực hành cấu hình an toàn với dữ liệu nhạy cảm
+**Mục tiêu**: Lưu tham chiếu Key Vault thay vì văn bản thuần. **Điều kiện bắt đầu:** một môi trường đã khởi tạo, đăng nhập Azure và quyền truy cập Key Vault với quyền tạo/và đọc một bí mật giả. Thao tác với kho có thể phát sinh chi phí.
 
 ```bash
-# Thiết lập bí mật (không hiển thị trong đầu ra)
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# Thiết lập cấu hình không bí mật
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# Xem môi trường (các bí mật nên được ẩn)
-azd env get-values
-
-# Xác minh rằng các bí mật đã được lưu trữ
-azd env get DB_PASSWORD  # Nên hiển thị giá trị thực tế
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
-**Tiêu chí thành công:**
-- [ ] Bí mật được lưu trữ mà không hiển thị trên terminal
-- [ ] `azd env get-values` hiển thị các bí mật được che đi
-- [ ] Lệnh `azd env get <SECRET_NAME>` riêng lẻ lấy được giá trị thực tế
+**Tiêu chí hoàn thành:**
+- [ ] Lệnh tương tác báo cáo kho được chọn và tham chiếu bí mật
+- [ ] Tệp cục bộ `.env` chứa tham chiếu thay vì bí mật giả
+- [ ] Có thể giải thích rằng danh tính thời gian chạy/và việc sử dụng RBAC vẫn cần được cấu hình
 
-## Bước tiếp theo
+**Các sự cố thường gặp:** lỗi 403 yêu cầu đúng vai trò mặt phẳng dữ liệu của kho và thời gian để quyền được áp dụng; `azd env set ... --secret` không phải lệnh hợp lệ. Không nên giả định đầu ra thông thường `get-values`/`get-value` đã được che đi. Xóa tham chiếu dùng trong bài tập bằng `azd env unset TRAINING_API_KEY`; thao tác này không xóa bí mật trong kho, bạn cần tự dọn dẹp riêng nếu đã tạo bí mật đó.
 
-- [Your First Project](first-project.md) - Áp dụng cấu hình vào thực tế
-- [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Sử dụng cấu hình cho triển khai
-- [Provisioning Resources](../chapter-04-infrastructure/provisioning.md) - Cấu hình sẵn sàng cho production
+## Các bước tiếp theo
 
-## Tham khảo
+- [Dự án đầu tiên của bạn](../chapter-01-foundation/first-project.md) - Áp dụng cấu hình vào thực tế
+- [Hướng dẫn triển khai](../chapter-04-infrastructure/deployment-guide.md) - Dùng cấu hình để triển khai
+- [Cung cấp tài nguyên](../chapter-04-infrastructure/provisioning.md) - Cấu hình sẵn sàng cho môi trường sản xuất
 
-- [azd Configuration Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml Schema](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [Environment Variables](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+## Tài liệu tham khảo
+
+- [Tài liệu tham khảo về cấu hình azd](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Lược đồ azure.yaml](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [Biến môi trường](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapter**: Chapter 3 - Configuration & Authentication
-- **⬅️ Previous**: [Your First Project](first-project.md)
-- **➡️ Next Chapter**: [Chapter 4: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
-- **Next Lesson**: [Your First Project](first-project.md)
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD dành cho người mới bắt đầu](../../README.md)
+- **📖 Chương hiện tại**: Chương 3 - Cấu hình & Xác thực
+- **⬅️ Trước**: [Dự án đầu tiên của bạn](../chapter-01-foundation/first-project.md)
+- **➡️ Chương tiếp theo**: [Chương 4: Cơ sở hạ tầng dưới dạng mã](../chapter-04-infrastructure/deployment-guide.md)
+- **Bài học tiếp theo**: [Xác thực & Bảo mật](authsecurity.md)
 
 ---
 

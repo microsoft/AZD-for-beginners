@@ -1,6 +1,7 @@
-# 6. פירוק תשתית
+# 6. פירוק התשתית
 
-!!! tip "בסיום מודול זה תוכל ל"
+> [!TIP]
+> **בסוף המודול הזה תוכלו:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## תרגילים בונוס
+## תרגילי בונוס
 
-לפני שאנו פורקים את הפרויקט, הקדש כמה דקות לסקרנות חופשית.
+לפני שנפרק את הפרויקט, הקדישו כמה דקות לחקירה פתוחה.
 
-!!! info "נסה את הגירויים הבאים לחקירה"
+> [!NOTE]
+> **נסו את ההצעות הבאות לחקירה**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@
 
 ---
 
-## פירוק תשתית
+## הסרת הקצאת התשתית
 
-!!! warning "אם גם השלמת את תרגיל ה-GA hosted-agent"
+> [!WARNING]
+> **אם השלמתם גם את התרגיל של סוכן האירוח GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. פירוק התשתית כל כך פשוט:
+1. פירוק התשתית פשוט כמו:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. אשר את הסביבה שנבחרה וסקור את המשאבים שיימחקו. פעולה זו מסירה משאבי Azure ועלולה לגרום לאבדן מידע. שמור על בקשת האישור עבור תהליך הלמידה הזה. לאחר סיום תראה פלט דומה ל:
+1. אשרו שהסביבה שנבחרה נכונה ועיינו במשאבים שיימחקו. פעולה זו מסירה משאבי Azure ועלולה להשמיד נתונים. השאירו את בקשת האישור עבור תהליך הלמידה הזה. בסיום תראו פלט דומה לזה:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. אמת את ההסרה בפורטל ובדוק עבור משאבים מחוץ להיקף ההתקנה. דיווח על עלויות ועדכוני מכסות עלולים לאחר. תצורת `.azure` המקומית נותרת אלא אם תסיר אותה במפורש.
+1. אמתו את המחיקה בפורטל ובדקו אם נותרו משאבים מחוץ להיקף הפריסה. דיווחי עלויות ועדכוני מכסות עשויים להתעכב. התצורה המקומית של `.azure` נשארת אלא אם תסירו אותה במפורש.
 
-1. `azd down --purge` מבקש בנוסף מחיקה קבועה של משאבים שנמחקו רך בתמיכה. השתמש בו רק כשאין צורך בשחזור ואתה מבין מדיניות שימור והגנה על סילוק. זה אינו מבטיח שחרור מיידי של המכסה.
+1. `azd down --purge` מבקש גם מחיקה לצמיתות של משאבים נתמכים שנמחקו באופן רך. השתמשו בו רק כשאין צורך בשחזור וכשאתם מבינים את מדיניות השמירה/ומדיניות ההגנה מפני טיהור. הדבר אינו מבטיח שחרור מיידי של מכסה.
 
-1. אל תפרוס מחדש רק כדי לאמת ניקיון. `azd up` מכוון מאוחר יותר יכול ליצור מחדש משאבים באמצעות הקלטים המקומיים הנותרים ויגרום לחיובים שוב. עדכוני מודל בדרך כלל משתמשים בשינויים בתשתית הנתמכים ולא בפירוק.
+1. אל תפרסו מחדש רק כדי לוודא שהניקוי הושלם. הפעלה מכוונת מאוחרת יותר של `azd up` יכולה ליצור מחדש משאבים באמצעות הקלטים המקומיים שנותרו, ולגרום שוב לחיובים. עדכוני מודל משתמשים בדרך כלל בשינויי הקצאה נתמכים, ולא בפירוק.
 
 ---
 

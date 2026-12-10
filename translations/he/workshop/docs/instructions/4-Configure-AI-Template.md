@@ -1,6 +1,7 @@
 # 4. הגדר תבנית
 
-!!! tip "בסיום המודול הזה תוכל/י"
+> [!TIP]
+> **בסוף מודול זה תוכלו:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. מעבדה: הפעלת חיפוש ואיתור אופציונליים
 
-!!! warning "הגדרות אלו יכולות להוסיף משאבים שחייבים בתשלום"
+> [!WARNING]
+> **הגדרות אלה עשויות להוסיף משאבים כרוכים בתשלום**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

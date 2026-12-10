@@ -2,7 +2,8 @@
 
 > ההדרכה נבדקה לפי AZD 1.37.2 ודוגמת הקוד הנוכחית ב-4 בנובמבר 2026. צילומי המסך הם להמחשה בלבד; הניווט בפורטל, ברירות המחדל של התבנית וזמינות השירות עלולים להשתנות. סקירה זו לא ביצעה פריסה חיה ב-Azure.
 
-!!! tip "בסיום מודול זה תוכל ל"
+> [!TIP]
+> **בסוף המודול הזה תוכלו:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment
