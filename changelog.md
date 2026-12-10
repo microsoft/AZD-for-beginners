@@ -22,6 +22,28 @@ After reviewing changelog entries, you will be able to:
 
 ## Version History
 
+### [Unreleased] - 2026-12-10
+
+#### Sample modernization and verification
+- Recorded azd **1.40.2**, current local application dependencies, and the difference between the current core release and the Foundry bundle's minimum version.
+- Modernized the four local applications and verified their documented Azure-backed behavior: Flask CRUD, gateway/product requests and correlated telemetry, SQL persistence with the correct managed identity, and passwordless chat with conversation history.
+- Corrected retail model/version/SKU defaults and added a synthetic Entra-based inference checker with completed-response, exact-answer, embedding-shape, redirect and private-error safeguards. Eleven retail regressions run without Azure credentials in documentation CI.
+- Built the complete Bookworm dev-container features image and corrected Docker feature, optional Node package installation and Azure CLI packaging problems.
+- Pinned ten external repositories and documented all 20 component outcomes: four images, two C# API compilations and five Java module build/test checks completed; nine units remain blocked.
+
+#### Documentation and learning path
+- Linked the [sample validation record](examples/VALIDATION.md) from the course and chapter entry points, keeping historical chapter reviews separate from newly executed sample checks.
+- Updated the [study guide](resources/study-guide.md) and beginner quick starts to use the maintained Flask sample instead of archived todo templates.
+- Distinguished runnable local applications, retail placeholders, external source builds, model inference and production-readiness work.
+- Documented five separate external deployment plans, synthetic-only inputs, passwordless authentication and explicit cleanup ownership.
+
+#### Limits and privacy
+- Full multi-region retail provisioning remains blocked by service capacity and a service-side provisioning restriction. Successful inventory/embedding inference does not certify the full retail application.
+- Default dev-container post-create encountered public PyPI TLS failures; the explicit certificate-verified mirror path passed. Privileged Docker-in-Docker runtime and interactive Codespaces startup were not tested.
+- External build checks used clean public source, with alternate public package transports labeled explicitly; no external cloud deployments, private data, stored API keys or passwords were used.
+- Public records omit private account/resource identifiers, endpoint values, environment dumps, tokens, model output and vectors. Archived references and older changelog entries remain historical, not current deployment recommendations.
+- Separately approved retail cleanup is in progress, not yet confirmed complete; the dedicated chat Foundry deployment remains retained. No unrelated resource deletion or soft-delete purge was authorized.
+
 ### [v3.25.0] - 2026-11-09
 
 #### Microsoft Foundry extension 1.0 is now generally available

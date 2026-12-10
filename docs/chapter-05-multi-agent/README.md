@@ -6,9 +6,11 @@
 
 ## Overview
 
-This chapter covers advanced multi-agent architecture patterns, agent orchestration, and production-ready AI deployments for complex scenarios.
+This chapter covers advanced multi-agent architecture patterns, agent orchestration, and the design work needed for production deployments.
 
-> Command guidance reviewed against the released `azd 1.37.2` reference. Cloud deployments were not executed.
+> **Review scope:** Chapter command guidance was reviewed against `azd 1.37.2`
+> in November. The [December sample validation](../../examples/VALIDATION.md)
+> uses `azd 1.40.2`; retail model calls do not certify a working multi-agent application.
 
 ## Learning Objectives
 
@@ -16,7 +18,7 @@ By completing this chapter, you will:
 - Understand multi-agent architecture patterns
 - Deploy coordinated AI agent systems
 - Implement agent-to-agent communication
-- Build production-ready multi-agent solutions
+- Identify implementation and operational requirements before production
 
 ---
 
@@ -26,7 +28,7 @@ By completing this chapter, you will:
 |---|--------|-------------|------|
 | 1 | [Multi-Agent Basics](multi-agent-basics.md) | Hands-on: deploy a working multi-agent app with `azd up` | 45 min |
 | 2 | [Coordination Patterns](../chapter-06-pre-deployment/coordination-patterns.md) | Agent orchestration strategies (continues in Chapter 6) | 30 min |
-| 3 | [ARM Template Deployment](../../examples/retail-multiagent-arm-template/README.md) | One-click deployment example | 30 min |
+| 3 | [ARM Template Deployment](../../examples/retail-multiagent-arm-template/README.md) | Infrastructure scaffold and synthetic model checks; no agent application | Plan-dependent |
 
 > **Start with Lesson 1.** It's the only fully hands-on, deployable lesson in this chapter. Lesson 2 lives in Chapter 6 (it's shared with pre-deployment planning), and the [Retail Multi-Agent Solution](../../examples/retail-scenario.md) is an architecture blueprint—a design reference, not a one-command template.
 
@@ -63,7 +65,9 @@ graph TD
 
 ## 🎯 Featured Solution: Retail Multi-Agent
 
-The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demonstrates:
+The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) proposes
+the following architecture; these agents are not implemented by its placeholder
+containers:
 
 - **Customer Agent**: Handles user interactions and preferences
 - **Inventory Agent**: Manages stock and order processing

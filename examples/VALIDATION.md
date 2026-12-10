@@ -116,9 +116,10 @@ was published.
 The dedicated Foundry resources are retained at the user's request and can
 continue to incur charges. Cleanup of all six other test resource groups was
 authorized and submitted. All six original temporary groups are now confirmed
-absent, including the previously pending microservices group. This cleanup does
-not include the new follow-up resources described below, which are retained for
-review. No unrelated resource groups were targeted.
+absent, including the previously pending microservices group. The follow-up
+retail resources were initially retained for review; their separately approved
+cleanup is now in progress, not yet confirmed complete. The dedicated chat
+Foundry resources remain retained. No unrelated resource groups were targeted.
 
 ## Follow-up coverage and safe deployment plans
 
@@ -148,10 +149,16 @@ support must resolve that restriction; changing identities, regions or APIs is
 not a workaround.
 
 At the user's request, both original ARM orchestrations were cancelled and
-confirmed `Canceled`. Completed follow-up resources are retained for review
-and can incur charges; provider work already accepted can still finish.
-New primary/grader account creation and a complete multi-region scaffold are
-**not certified**. The previously retained chat Foundry deployment was untouched.
+confirmed `Canceled`. Completed follow-up resources were initially retained
+for review. The user subsequently approved deletion of only the remaining
+retail validation group and explicitly kept the dedicated chat Foundry group.
+The retail deletion request was accepted and the group reports `Deleting`;
+final absence is not yet confirmed. Remaining resources can incur charges
+until cleanup completes. No soft-deleted items were purged and no additional
+provisioning was attempted.
+
+New primary/grader account creation and a complete multi-region scaffold remain
+**not certified**. The retained chat Foundry deployment was not targeted.
 
 The reusable [synthetic smoke checker](retail-multiagent-arm-template/verify_inference.py)
 requires all four deployments and fails if any is missing. Its response,
@@ -383,7 +390,7 @@ limited to the specifically authorized group, not reused external resources.
 
 The existing link-checker unit suite passes, and the strict MkDocs workshop build
 passes after restoring `requirements-dev.txt` in an isolated environment.
-The final offline English check reports **67 files, 700 local links, zero failures**;
+The final offline English check reports **67 files, 725 local links, zero failures**;
 its 272 external URLs are inventoried, not fetched.
 
 English chapters contain partial Bicep/YAML/Python integration fragments, manual

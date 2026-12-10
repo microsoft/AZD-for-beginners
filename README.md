@@ -48,6 +48,21 @@
 > See the [sample validation record](examples/VALIDATION.md) for what has actually
 > been checked; a release review is not proof of a successful cloud deployment.
 
+### What the December sample checks mean for your learning
+
+Start with the [four local application samples](examples/README.md), which have
+dated Azure-backed verification evidence. Retail inventory and embedding calls
+also passed, but the complete multi-region retail deployment remains blocked;
+its containers are placeholders, not a working multi-agent application.
+
+The full Bookworm [dev-container image](docs/chapter-01-foundation/dev-containers.md)
+builds. Default post-create hit public PyPI TLS failures on the validation network;
+an explicit certificate-verified mirror completed setup. Across ten pinned
+external repositories, 11 of 20 component build/test checks completed and nine
+remain blocked. These results do not certify external Azure deployments.
+Use the [study guide](resources/study-guide.md) for a practice path and the
+[validation record](examples/VALIDATION.md) for exact evidence and limitations.
+
 > 📌 **Foundry GA update (2026-11-09):** The **`microsoft.foundry` 1.0 bundle is generally available**, announced on [November 5, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Use **`azd >= 1.37.0`** and install it with `azd ext install microsoft.foundry`. Follow the [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) for setup, local testing, and deployment. This update is based on published guidance, not a live Azure deployment; bundle GA does not make every optional feature, extension, or SDK generally available.
 
 Azure Developer CLI supports many application types, including web apps, APIs, and AI agents, through supported hosts, templates, and extensions.
@@ -223,6 +238,13 @@ template is archived; use the maintained local sample for this quick start.
 # Review the resources before confirming their removal
 azd down
 ```
+
+Run cleanup from the selected sample directory and review the exact environment
+and resource group before confirming. Verify removal in Azure; a submitted
+deletion is not a completed deletion. Reused Foundry resources and retail ARM
+deployments need their own [cleanup review](examples/README.md#cleanup).
+Keep credentials, private account/resource identifiers, and environment dumps
+out of commits, issues, and pull requests.
 
 ---
 
