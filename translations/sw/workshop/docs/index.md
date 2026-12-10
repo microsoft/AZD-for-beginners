@@ -1,77 +1,77 @@
-# Warsha ya AZD kwa Waendelezaji wa AI
+# Warsha ya AZD kwa Wasanidi Programu wa AI
 
-> Imethibitishwa dhidi ya `azd 1.27.1` mwezi Julai 2026.
+> Mwongozo wa chanzo umekaguliwa kulingana na AZD 1.37.2 mnamo Novemba 4, 2026. Picha za skrini ni mifano tu; upatikanaji wa huduma, lebo za portal na mipangilio chaguomsingi ya violezo inaweza kubadilika.
 
 > [!IMPORTANT]  
-> **Warsha hii ina mwongozo wa warsha ambao unaweza kuutazama awali katika kivinjari chako cha ndani. Ili kuanza, fungua repo katika GitHub Codespaces, kontena la dev, au kloni ya ndani iliyo na MkDocs imewekwa—kisha subiri hadi uone terminal ya VS Code inayotumika na andika:**  
-> `mkdocs serve > /dev/null 2>&1 &`  
-> **Unapaswa kuona dirisha la pop-up la kufungua ukurasa wa awali katika kivinjari.**
+> **Warsha hii ina mwongozo unaokuwezesha kuhakiki warsha hiyo katika kivinjari chako cha ndani. Ili kuanza, fungua repo katika GitHub Codespaces, kontena la dev, au nakala ya ndani iliyo na MkDocs—kisha subiri hadi uone terminali ya VS Code inayotumika na uandike:**  
+> Kutoka kwenye mzizi wa hazina ya kozi, sakinisha `requirements-dev.txt`, kisha endesha `python -m mkdocs serve --config-file workshop/mkdocs.yml` katika mandharinyuma.
+> **Unapaswa kuona kisanduku ibukizi cha mazungumzo kinachokupa fursa ya kufungua ukurasa wa onyesho la kukagua katika kivinjari.**
 
-Karibu kwenye warsha ya vitendo ya kujifunza Azure Developer CLI (AZD) ukiwa na mtazamo wa usambazaji wa programu za AI. Warsha hii inakusaidia kupata uelewa wa vitendo wa templeti za AZD katika hatua 3:
+Karibu kwenye warsha ya vitendo ya kujifunza Azure Developer CLI (AZD) inayolenga usambazaji wa programu za AI. Warsha hii itakusaidia kupata uelewa wa vitendo kuhusu violezo vya AZD katika hatua 3:
 
-1. **Ugunduzi** - pata templeti inayokufaa.
-1. **Usambazaji** - sambaza na thibitisha kuwa inafanya kazi.
-1. **Urekebishaji** - badilisha na rudia ili iwe yako!
+1. **Ugunduzi** - tafuta kiolezo kinachokufaa.
+1. **Usambazaji** - sambaza na uthibitishe kuwa kinafanya kazi
+1. **Kubinafsisha** - rekebisha na boresha ili kiwe chako!
 
-Katika kipindi hiki cha warsha, pia utatambulishwa kwa zana kuu za waendelezaji na mtiririko wa kazi, kusaidia kurahisisha safari yako ya maendeleo kutoka mwanzo hadi mwisho.
+Katika warsha hii, pia utafahamishwa kuhusu zana na taratibu kuu za kazi za wasanidi programu zitakazokusaidia kurahisisha safari yako yote ya uendelezaji, kuanzia mwanzo hadi mwisho.
 
 | | | 
 |:---|:---|
-| **📚 Nyumbani kwa Kozi**| [AZD Kwa Waanzilishi](../README.md)|
-| **📖 Nyaraka** | [Anza na templeti za AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
-| **🛠️Templeti za AI** | [Templeti za Microsoft Foundry](https://ai.azure.com/templates) |
-|**🚀 Hatua Zifuatazo** | [Chukua Changamoto](#workshop-challenge) |
+| **📚 Ukurasa Mkuu wa Kozi**| [AZD kwa Wanaoanza](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md)|
+| **📖 Nyaraka** | [Anza kutumia violezo vya AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
+| **🛠Violezo vya AI** | [Violezo vya Microsoft Foundry](https://ai.azure.com/templates) |
+|**🚀 Hatua Zinazofuata** | [Kubali Changamoto](instructions/7-Wrap-up.md#4-workshop-challenge) |
 | | |
 
 ## Muhtasari wa Warsha
 
-**Muda:** Masaa 3-4  
-**Kiwango:** Maanzilishi hadi wa Kati  
-**Mahitaji ya awali:** Uelewa wa Azure, dhana za AI, VS Code & zana za mstari wa amri.
+**Muda:** Saa 3–4  
+**Kiwango:** Kuanzia anayeanza hadi wa kati  
+**Mahitaji ya Awali:** Uelewa wa Azure, dhana za AI, VS Code na zana za mstari wa amri.
 
-Hii ni warsha ya vitendo ambapo unajifunza kwa kufanya. Mara tu utakaporidhika na mazoezi, tunapendekeza uhakiki mtaala wa AZD Kwa Waanzilishi ili kuendelea na safari yako ya kujifunza kuhusu Usalama na Mazoezi Bora ya Ufanisi.
+Hii ni warsha ya vitendo ambapo utajifunza kwa kufanya. Baada ya kukamilisha mazoezi, tunapendekeza upitie mtaala wa AZD kwa Wanaoanza ili kuendeleza safari yako ya kujifunza mbinu bora za Usalama na Tija.
 
 | Muda| Moduli  | Lengo |
 |:---|:---|:---|
-| Dakika 15 | Utangulizi | Weka muktadha, elewa malengo |
-| Dakika 30 | Chagua Templeti ya AI | Chunguza chaguzi na chagua mwanzo | 
-| Dakika 30 | Thibitisha Templeti ya AI | Sambaza suluhisho ya msingi Azure |
-| Dakika 30 | Gawanya Templeti ya AI | Chunguza muundo na usanidi |
-| Dakika 30 | Sanidi Templeti ya AI | Washa na jaribu sifa zinazopatikana |
-| Dakika 30 | Binafsisha Templeti ya AI | Rekebisha templeti kwa mahitaji yako |
-| Dakika 30 | Futa Miundombinu | Safisha na acha rasilimali |
-| Dakika 15 | Hitimisho & Hatua Zifuatazo | Rasilimali za kujifunza, Changamoto ya Warsha |
+| Dakika 15 | Utangulizi | Weka msingi na uelewe malengo |
+| Dakika 30 | Chagua Kiolezo cha AI | Chunguza chaguo na uchague cha kuanzia | 
+| Dakika 30 | Thibitisha Kiolezo cha AI | Sambaza suluhisho chaguomsingi kwenye Azure |
+| Dakika 30 | Chambua Kiolezo cha AI | Chunguza muundo na usanidi |
+| Dakika 30 | Sanidi Kiolezo cha AI | Washa na ujaribu vipengele vinavyopatikana |
+| Dakika 30 | Binafsisha Kiolezo cha AI | Badilisha kiolezo kulingana na mahitaji yako |
+| Dakika 30 | Ondoa Miundombinu | Safisha na achilia rasilimali |
+| Dakika 15 | Hitimisho na Hatua Zinazofuata | Nyenzo za kujifunzia, changamoto ya warsha |
 | | |
 
-## Utakachojifunza
+## Utajifunza Nini
 
-Fikiria Templeti ya AZD kama sehemu ya mazoezi ya kujifunza kuchunguza uwezo mbalimbali na zana kwa maendeleo kutoka mwanzo hadi mwisho kwenye Microsoft Foundry. Mwisho wa warsha hii, unapaswa kuwa na hisia ya moja kwa moja kuhusu zana na dhana mbalimbali katika muktadha huu.
+Fikiria Kiolezo cha AZD kama mazingira ya kujifunzia ya kuchunguza uwezo na zana mbalimbali za uendelezaji wa mwanzo hadi mwisho kwenye Microsoft Foundry. Kufikia mwisho wa warsha hii, unapaswa kuwa na uelewa wa jumla kuhusu zana na dhana mbalimbali katika muktadha huu.
 
 | Dhana  | Lengo |
 |:---|:---|
-| **Azure Developer CLI** |elewa amri za zana na mtiririko wa kazi|
-| **Templeti za AZD**|elewa muundo wa mradi na usanidi|
+| **Azure Developer CLI** | Elewa amri na taratibu za kazi za zana|
+| **Violezo vya AZD**| Elewa muundo na usanidi wa mradi|
 | **Wakala wa Azure AI**| Toa na sambaza mradi wa Microsoft Foundry  |
-| **Mtafutaji wa Azure AI**| Wezesha uhandisi wa muktadha na mawakala |
-| **Uangalifu**| Chunguza ufuatiliaji, uangalizi na tathmini |
-| **Red Teaming**| Chunguza upimaji wa upinzani na mbinu za kuzuia |
+| **Azure AI Search**| Wezesha uhandisi wa muktadha kwa kutumia mawakala |
+| **Ufuatiliaji**| Chunguza ufuatiliaji wa kina, ufuatiliaji wa utendaji na tathmini |
+| **Jaribio la Timu Nyekundu**| Chunguza majaribio ya mashambulizi na hatua za kuyapunguza |
 | | |
 
 ## Moduli za Warsha
 
-Tayari kuanza? Pitia moduli za warsha:
+Uko tayari kuanza? Tembelea moduli za warsha:
 
-- [Moduli 1: Chagua Templeti ya AI](instructions/1-Select-AI-Template.md)
-- [Moduli 2: Thibitisha Templeti ya AI](instructions/2-Validate-AI-Template.md) 
-- [Moduli 3: Gawanya Templeti ya AI](instructions/3-Deconstruct-AI-Template.md)
-- [Moduli 4: Sanidi Templeti ya AI](instructions/4-Configure-AI-Template.md)
-- [Moduli 5: Binafsisha Templeti ya AI](instructions/5-Customize-AI-Template.md)
-- [Moduli 6: Futa Miundombinu](instructions/6-Teardown-Infrastructure.md)
-- [Moduli 7: Hitimisho & Hatua Zifuatazo](instructions/7-Wrap-up.md)
+- [Moduli ya 1: Chagua Kiolezo cha AI](instructions/1-Select-AI-Template.md)
+- [Moduli ya 2: Thibitisha Kiolezo cha AI](instructions/2-Validate-AI-Template.md) 
+- [Moduli ya 3: Chambua Kiolezo cha AI](instructions/3-Deconstruct-AI-Template.md)
+- [Moduli ya 4: Sanidi Kiolezo cha AI](instructions/4-Configure-AI-Template.md)
+- [Moduli ya 5: Binafsisha Kiolezo cha AI](instructions/5-Customize-AI-Template.md)
+- [Moduli ya 6: Ondoa Miundombinu](instructions/6-Teardown-Infrastructure.md)
+- [Moduli ya 7: Hitimisho na Hatua Zinazofuata](instructions/7-Wrap-up.md)
 
 ## Una maoni?
 
-Tuma tatizo kwenye repo hii (liweke lebo `Workshop`) au jiunge nasi kwenye [Discord](https://aka.ms/foundry/discord) na tuma kwenye kituo chetu cha `#get-help`
+Wasilisha suala katika repo hii (liweke lebo `Workshop`) au jiunge nasi kwenye [Discord](https://aka.ms/foundry/discord) na uchapishe kwenye `#get-help` chaneli yetu
 
 ---
 

@@ -2,7 +2,8 @@
 
 > A forrás útmutatását az AZD 1.37.2 és a jelenlegi minta alapján felülvizsgálták 2026. november 4-én. A képernyőképek szemléltető jellegűek; a portál navigációja, a sablon alapértelmezett beállításai és a szolgáltatások elérhetősége változhat. Ez az áttekintés nem végzett élő Azure telepítést.
 
-!!! tip "A MODUL VÉGÉRE KÉPES LESZ"
+> [!TIP]
+> **A modul végére képes leszel:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

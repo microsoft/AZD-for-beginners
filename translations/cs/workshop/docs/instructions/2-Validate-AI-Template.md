@@ -2,7 +2,8 @@
 
 > Průvodce zdrojem přezkoumán proti AZD 1.37.2 a aktuálnímu vzoru k 4. listopadu 2026. Screenshoty jsou ilustrativní; navigace v portálu, výchozí nastavení šablon a dostupnost služeb se může měnit. Tento přezkum neprovedl nasazení do Azure v reálném čase.
 
-!!! tip "NA KONCI TOHOTO MODULU BUDETE SCHOPNI"
+> [!TIP]
+> **Na konci tohoto modulu budete schopni:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

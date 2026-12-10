@@ -1,6 +1,7 @@
 # 4. Sablon konfigurálása
 
-!!! tip "ENNEK A MODULNAK A VÉGÉRE ENNYIT FOGSZ TUDNI"
+> [!TIP]
+> **A modul végére képes leszel:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Más chat modell kiválasztásához frissítsd annak kompatibilitás szerinti **
 
 ## 4. Labor: opcionális keresés és követés engedélyezése
 
-!!! warning "Ezek a beállítások számlázható erőforrásokat adhatnak hozzá"
+> [!WARNING]
+> **Ezek a beállítások díjköteles erőforrásokat adhatnak hozzá**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 
