@@ -1,44 +1,40 @@
-# AZD ဖြင့် ထုတ်လုပ်ရေး AI အလုပ်များ အတွက် အကောင်းဆုံး လက်တွေ့လမ်းညွှန်များ
+# AZD ဖြင့် ထုတ်လုပ်မှုပတ်ဝန်းကျင်ရှိ AI လုပ်ငန်းများအတွက် အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ
 
-**အခန်း လမ်းညွှန်:**
-- **📚 သင်တန်း မူလစာမျက်နှာ**: [AZD အစပြုသူများအတွက်](../../README.md)
-- **📖 လက်ရှိ အခန်း**: အခန်း 8 - ထုတ်လုပ်ရေးနှင့် စီးပွားရေး ပုံစံများ
-- **⬅️ ယခင် အခန်း**: [အခန်း 7: ပြဿနာရှာဖွေခြင်း](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ ဆက်စပ် အရာများ**: [AI လက်တွေ့ လေ့လာခန်း](ai-workshop-lab.md)
-- **🎯 သင်တန်း ပြီးစီး**: [AZD အစပြုသူများအတွက်](../../README.md)
+**အခန်းများသို့ သွားရန်:**
+- **📚 သင်ခန်းစာ ပင်မစာမျက်နှာ**: [စတင်သူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၈ - ထုတ်လုပ်မှုပတ်ဝန်းကျင်နှင့် လုပ်ငန်းသုံး ပုံစံများ
+- **⬅️ ယခင်အခန်း**: [အခန်း ၇: ပြဿနာဖြေရှင်းခြင်း](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ သက်ဆိုင်ရာ အခြားအကြောင်းအရာ**: [AI အလုပ်ရုံ လက်တွေ့ခန်း](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 သင်တန်းပြီးဆုံးပြီ**: [စတင်သူများအတွက် AZD](../../README.md)
 
-## အကျဉ်းချုံး
+## ခြုံငုံသုံးသပ်ချက်
 
-ဤလမ်းညွှန်သည် Azure Developer CLI (AZD) ကို အသုံးပြု၍ ထုတ်လုပ်ရေးအဆင်သင့် AI အလုပ်များ တင်သွင်းရာတွင် လိုက်နာရမည့် စုံလင်သော အကောင်းဆုံး လမ်းညွှန်ချက်များကို ပေးသည်။ Microsoft Foundry Discord အသိုင်းအဝိုင်းနှင့် အဖြစ်မှန် ဖောက်သည် တင်သွင်းမှုများမှ ရရှိသော အကြံပြုချက်များအပေါ် အခြေခံပြီး၊ ဤလမ်းညွှန်များသည် ထုတ်လုပ်ရေး AI စနစ်များတွင် အများဆုံး ကြုံတွေ့ရသော အခက်အခဲများကို ကိုင်တွယ်ပေးသည်။
+ဤလမ်းညွှန်တွင် Azure Developer CLI (AZD)ကို အသုံးပြုသည့် ထုတ်လုပ်မှုပတ်ဝန်းကျင် AI ဒီဇိုင်းပုံစံများကို ရှင်းပြထားသည်။ ၎င်းသည် ဒီဇိုင်းကို ကိုးကားရန်ဖြစ်ပြီး အသုံးချနိုင်သော အက်ပ်လီကေးရှင်း သို့မဟုတ် ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် အသိအမှတ်ပြုလက်မှတ် မဟုတ်ပါ။
 
-## ဖြေရှင်းပေးသည့် အဓိက အခက်အခဲများ
+**ဥပမာများ၏ ကန့်သတ်ချက်များ:** ပြည့်စုံကြောင်း အတိအလင်းဖော်ပြထားခြင်း မရှိပါက Bicep အပိုင်းအစများသည် ပါဝင်သော template မှ ပေးပို့သည့် parameters များနှင့် ရည်ညွှန်းထားသော resources များကို ယူဆထားသည်။ ၎င်းတို့တွင် host image များ/plans များ၊ identities များ၊ role assignments များ၊ DNS၊ outputs များနှင့် လိုအပ်သော အခြားပေါင်းစည်းမှုများ မပါဝင်ပါ။ YAML service paths နှင့် hook/စမ်းသပ် scripts များသည် ကိုယ်တိုင်ဖန်တီးရမည့် နမူနာဖိုင်များသာဖြစ်ပြီး **သင့်ကိုယ်ပိုင် အက်ပ်လီကေးရှင်းတွင်**; ဤသင်တန်းက ပံ့ပိုးပေးထားခြင်း မရှိပါ။ အလုပ်လုပ်နေသော AZD နမူနာတစ်ခုကို အခြေခံအဖြစ် အသုံးပြုပါ၊ အခြေခံအဆောက်အအုံတစ်ခုလုံးကို compile လုပ်ပါ၊ ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အသုံးမပြုမီ သီးခြားပတ်ဝန်းကျင်၌ စမ်းသပ်ပါ။
 
-အသိုင်းအဝိုင်း ဆန္ဒ မဲပေးမှု ရလဒ်များအရ developer များ ကြုံတွေ့ရသော ထိပ်တန်း ချဉ်းကပ်မှုများမှာ အောက်ပါအတိုင်း ဖြစ်ပါသည်။
+## ဖြေရှင်းပေးမည့် အဓိကစိန်ခေါ်မှုများ
 
-- **45%** က မျိုးစုံ ဝန်ဆောင်မှုများပါသော AI တင်သွင်းမှုများ ဖြေလှည်ရာတွင် အခက်အခဲရှိသည်
-- **38%** က လက်မှတ်များနှင့် စျေးကွက်မှတ်ပုံတင် (credential and secret) စီမံခန့်ခွဲမှု နှင့်ပတ်သက်၍ ပြဿနာရှိသည်  
-- **35%** က ထုတ်လုပ်ရေးအဆင်သင့်ဖြစ်အောင်နှင့် များပြားစွာ တိုးချဲ့နိုင်ရေးကို ခက်ခဲလို့ တွေ့သည်
-- **32%** က ကုန်ကျစရိတ် tối ưu ညွှန်ကြားချက်များလိုအပ်သည်
-- **29%** က မီတာခြင်းနှင့် ပြဿနာရှာဖွေရေးကို တိုးတက်စေရန် လိုအပ်သည်
+ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် ကြုံတွေ့ရလေ့ရှိသော စိုးရိမ်စရာများမှာ ဝန်ဆောင်မှုများစွာကို ဖြန့်ချိခြင်း၊ identity နှင့် secret များကို စီမံခန့်ခွဲခြင်း၊ scaling၊ ကုန်ကျစရိတ်ထိန်းချုပ်မှုများနှင့် စောင့်ကြည့်ခြင်းတို့ဖြစ်သည်။ ဤနေရာတွင် ဖြစ်ပွားမှုအတိုင်းအတာကို တိုင်းတာထားကြောင်း မဆိုလိုပါ။
 
-## ထုတ်လုပ်ရေး AI အတွက် ဆောက်လုပ်ရေး ပုံစံများ
+## ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် ဗိသုကာပုံစံများ
 
-### ပုံစံ 1: မိုက်ခရိုဆာဗစ် (Microservices) AI အဆောက်အအုံ
+### ပုံစံ ၁: Microservices AI ဗိသုကာ
 
-**အသုံးပြုရန်အချိန်**: လုပ်ဆောင်နိုင်စွမ်းများ များစွာ ပါဝင်သည့် ရှုပ်ထွေးသော AI အက်ပ်များ
+**အသုံးပြုရန် သင့်တော်သည့်အခါ**: လုပ်ဆောင်ချက်များစွာပါဝင်သော ရှုပ်ထွေးသည့် AI အက်ပ်လီကေးရှင်းများ
 
 ```mermaid
 graph TD
-    Frontend[ဝဘ် မျက်နှာပြင်] --- Gateway[API ဝင်ပေါက်] --- LB[တင်ပို့ပမာဏ ချိန်ညှိကိရိယာ]
-    Gateway --> Chat[စကားပြော ဝန်ဆောင်မှု]
-    Gateway --> Image[ပုံ ဝန်ဆောင်မှု]
-    Gateway --> Text[စာသား ဝန်ဆောင်မှု]
-    Chat --> OpenAI[Microsoft Foundry မော်ဒယ်များ]
-    Image --> Vision[ကွန်ပျူတာ မြင်ကွင်း]
-    Text --> DocIntel[စာရွက်စာတမ်း ဉာဏ်ရည်]
+    Frontend[Web Frontend] --- Gateway[API Gateway] --- LB[Load Balancer]
+    Gateway --> Chat[Chat Service]
+    Gateway --> Image[Image Service]
+    Gateway --> Text[Text Service]
+    Chat --> OpenAI[Microsoft Foundry Models]
+    Image --> Vision[Computer Vision]
+    Text --> DocIntel[Document Intelligence]
 ```
 
-**AZD အကောင်အထည်ဖော်ခြင်း**:
+**AZD အကောင်အထည်ဖော်မှု**:
 
 ```yaml
 # azure.yaml
@@ -61,13 +57,13 @@ services:
     host: containerapp
 ```
 
-### ပုံစံ 2: ဖြစ်ရပ်-မောင်းနှင်သည့် AI ပြုလုပ်စဉ်
+### ပုံစံ ၂: Event-Driven AI လုပ်ဆောင်မှု
 
-**အသုံးပြုရန်အချိန်**: အစုလိုက် လုပ်ဆောင်ချက်များ (batch processing), စာရွက်စာတမ်း စိစစ်ခြင်း, အဆက်မပြတ် အလုပ်စဉ်များ (async workflows)
+**အသုံးပြုရန် သင့်တော်သည့်အခါ**: အစုလိုက်လုပ်ဆောင်ခြင်း၊ စာရွက်စာတမ်းများကို ဆန်းစစ်ခြင်း၊ အချိန်နှင့်တစ်ပြေးညီ မဟုတ်သော workflow များ
 
 ```bicep
 // Event Hub for AI processing pipeline
-resource eventHub 'Microsoft.EventHub/namespaces@2023-01-01-preview' = {
+resource eventHub 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubNamespaceName
   location: location
   sku: {
@@ -78,7 +74,7 @@ resource eventHub 'Microsoft.EventHub/namespaces@2023-01-01-preview' = {
 }
 
 // Service Bus for reliable message processing
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
   name: serviceBusNamespaceName
   location: location
   sku: {
@@ -110,46 +106,48 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
 }
 ```
 
-## AI ကိုယ်စားလှယ် ကျန်းမာရေးအကြောင်း စဉ်းစားခြင်း
+ဤအရာက namespace အပိုင်းအစများကိုသာ ဖန်တီးပေးပြီး hub များ၊ queue များ၊ subscription များ သို့မဟုတ် Function trigger များကို မဖန်တီးပေးပါ။ အလုပ်လုပ်နိုင်သော Function တစ်ခုတွင် hosting plan၊ runtime/storage configuration၊ ချိတ်ဆက်ထားသော identity၊ RBAC နှင့် network access တို့လည်း လိုအပ်သည်။ Key Vault ရည်ညွှန်းချက်တွင် secret ကို ဖတ်ရန် ခွင့်ပြုချက်လိုအပ်သည်။ endpoint URL ကိုယ်တိုင်က credential မဟုတ်ပါ။
 
-ရိုးရာ ဝက်ဘ်အက်ပ်တစ်ခု ချိုးဖောက်ချိန်တွင် ပြသနာအကြောင်းရင်းများကို မြင်ရသည်—စာမျက်နှာတခု မဖွင့်ခြင်း၊ API တစ်ခု အမှား ပြန်လာခြင်း သို့မဟုတ် deployment တစ်ခု မအောင်မြင်ခြင်း။ AI အားဖြင့် လှုံ့ဆော်ထားသော အက်ပ်များသည် ထိုပုံစံများအားလုံးဖြင့်ချိုးကွဲနိုင်သလို၊ ထင်ရှားသော အမှားစာမက်ဆေ့ခ်ျ မပေါ်ပဲ ပြဿနာဖြစ်ပေါ်နိုင်သော ပုံစံပိုမိုပါရှိသည်။
+## AI Agent ၏ ကျန်းမာရေးအခြေအနေကို စဉ်းစားခြင်း
 
-ဤအပိုင်းသည် AI အလုပ်များကို ကြည့်ရှုစစ်ဆေးရာတွင် မည်နေရာကို ရှာဖွေကြည့်ရမည်ကို သိရှိစေရန် စိတ်ဓာတ် ပုံစံတစ်ခု တည်ဆောက်ရန် ကူညီပေးသည်။
+သမားရိုးကျ web app တစ်ခု ပျက်သွားသောအခါ လက္ခဏာများကို အလွယ်တကူ သိနိုင်သည်- စာမျက်နှာ မတက်ခြင်း၊ API က error ပြန်ပေးခြင်း သို့မဟုတ် deployment မအောင်မြင်ခြင်းတို့ ဖြစ်သည်။ AI စွမ်းအားသုံး အက်ပ်လီကေးရှင်းများတွင်လည်း ထိုပြဿနာများ အားလုံး ဖြစ်နိုင်သော်လည်း သိသာထင်ရှားသော error message များ မပြဘဲ ပိုမိုနူးညံ့သည့် နည်းလမ်းများဖြင့် မှားယွင်းလုပ်ဆောင်နိုင်သည်။
 
-### ကိုယ်စားလှယ် ကျန်းမာရေးသည် ရိုးရာ အက်ပ် ကျန်းမာရေးနှင့် မတူဘယ်လောက်ထိ ကွာဟမှုရှိသနည်း
+ဤအပိုင်းတွင် AI workload များကို စောင့်ကြည့်ရာ၌ ဘယ်နေရာကို စစ်ဆေးရမည်ကို သိစေရန် စိတ်ထဲတွင် ပုံဖော်နိုင်မည့် နားလည်မှုတစ်ခု တည်ဆောက်ပေးထားသည်။
 
-ရိုးရာ အက်ပ်မှာ ဖြစ်တည်နေသည် သို့မဟုတ် မဖြစ်တော့ပါ—ဟုတ်/မဟုတ် လို့ ရှင်းလင်းသည်။ AI ကိုယ်စားလှယ်တစ်ခုကတော့ လုပ်ဆောင်နေသည့်အတိုင်း မြင်နိုင်ဖြစ်ပေမယ့် ရလဒ်များ သာမန်မဖြစ်နိုင်ပါ။ ကိုယ်စားလှယ် ကျန်းမာရေးကို အလွှာ နှစ်ခုအဖြစ် တွေးပါ။
+### Agent ကျန်းမာရေးနှင့် သမားရိုးကျ အက်ပ်ကျန်းမာရေး ကွာခြားပုံ
 
-| အလွှာ | ကြည့်ရန် အရာ | ကြည့်ရမည့် နေရာ |
+သမားရိုးကျ အက်ပ်များတွင်လည်း မှန်ကန်မှုနှင့်ဆိုင်သော သိမ်မွေ့သည့် ချို့ယွင်းချက်များ ရှိနိုင်သည်။ AI agent တစ်ခုတွင် ပုံမှန်ရရှိနိုင်မှုနှင့် မှန်ကန်မှုဆိုင်ရာ စိုးရိမ်ချက်များအပြင် အဖြေများ၏ အရည်အသွေးသည်လည်း ကြိုတင်ခန့်မှန်း၍မရနိုင်ပါ။ Agent ကျန်းမာရေးကို အလွှာနှစ်ခုဖြင့် စဉ်းစားကြည့်ပါ-
+
+| အလွှာ | စောင့်ကြည့်ရမည့်အရာ | စစ်ဆေးရမည့်နေရာ |
 |-------|--------------|---------------|
-| **အဆောက်အအုံ ကျန်းမာရေး** | ဝန်ဆောင်မှုက အလုပ်လုပ်နေပါသလား? အရင်းအမြစ်များ ထောက်ပံ့ထားပါသလား? endpoint များကို ရောက်ရှိနိုင်ပါသလား? | `azd monitor`, Azure Portal ရဲ့ အရင်းအမြစ် ကျန်းမာရေး၊ container/app မှတ်တမ်းများ |
-| **အပြုအမူ ကျန်းမာရေး** | ကိုယ်စားလှယ်သည် မှန်ကန်စွာ တုံ့ပြန်နေပါသလား? တုံ့ပြန်ချိန်များ သေချာရှိပါသလား? မော်ဒယ်ကို မှန်ကန်စွာ ခေါ်ယူနေပါသလား? | Application Insights trace များ၊ model call latency မီထရစ်များ၊ response quality မှတ်တမ်းများ |
+| **အခြေခံအဆောက်အအုံ ကျန်းမာရေး** | ဝန်ဆောင်မှု လည်ပတ်နေသလား။ အရင်းအမြစ်များကို စီစဉ်ပေးထားသလား။ endpoint များကို ချိတ်ဆက်နိုင်သလား။ | `azd monitor`၊ Azure Portal ရှိ resource ကျန်းမာရေးအခြေအနေ၊ container/app မှတ်တမ်းများ |
+| **အပြုအမူဆိုင်ရာ ကျန်းမာရေး** | Agent က တိကျစွာ တုံ့ပြန်သလား။ အဖြေများ အချိန်မီရသလား။ model ကို မှန်ကန်စွာ ခေါ်သုံးနေသလား။ | Application Insights trace များ၊ model ခေါ်ဆိုမှု latency မက်ထရစ်များ၊ အဖြေအရည်အသွေး မှတ်တမ်းများ |
 
-အဆောက်အအုံ ကျန်းမာရေးမှာ သတ်မှတ်ထားသကဲ့သို့ ရိုးရာ ဖြစ်သည်—azd အက်ပ် အားလုံးအတွက် တူညီပါသည်။ အပြုအမူ ကျန်းမာရေးသည် AI အလုပ်များ ကာတွန်းထည့်သွင်းသည့် အသစ်သော အလွှာဖြစ်သည်။
+အခြေခံအဆောက်အအုံ ကျန်းမာရေးကို သိပြီးသားဖြစ်သည်- azd app မည်သည့်အမျိုးအစားတွင်မဆို တူညီသည်။ AI workload များကြောင့် အပြုအမူဆိုင်ရာ ကျန်းမာရေးဆိုသည့် အလွှာသစ်တစ်ခု ထပ်တိုးလာသည်။
 
-### AI အက်ပ်များ မျှော်မှန်းသလို မလုပ်ဆောင်သောအခါ သေချာစို့ ရှာဖွေရမည့် နေရာများ
+### AI App များ မျှော်လင့်ထားသလို မလုပ်ဆောင်သည့်အခါ စစ်ဆေးရမည့်နေရာ
 
-သင့် AI အက်ပ်က မျှော်မှန်းသလို ရလဒ် မထုတ်ပေးပါက၊ အောက်ပါ အတွေးအဆင့်စာရင်းကို ဆောင်ရွက်ပါ။
+သင့် AI အက်ပ်လီကေးရှင်းက မျှော်လင့်ထားသည့်ရလဒ်များ မပေးပါက အယူအဆအရ စစ်ဆေးရန်စာရင်းမှာ အောက်ပါအတိုင်းဖြစ်သည်-
 
-1. **အခြေခံအချက်များဖြင့် စတင်ပါ။** အက်ပ် အလုပ်လုပ်နေပါသလား? မှီခိုရန် ပရိုင်းတူးများကို ရောက်ရှိနိုင်ပါသလား? မည်သည့်အက်ပ်မဆို အတွက် `azd monitor` နှင့် resource health ကို စစ်ဆေးပါ။
-2. **မော်ဒယ် ချိတ်ဆက်မှုကို စစ်ဆေးပါ။** သင့်အက်ပ်က မော်ဒယ်ကို အောင်မြင်စွာ ခေါ်ယူနိုင်ပါသလား? မော်ဒယ်ခေါ်ယူမှု မအောင်မြင်ခြင်း သို့မဟုတ် သတ်မှတ်ချိန် ကျော်လွန်ခေါ်ယူခြင်းများက AI အက်ပ်ပြဿနာများ၏ အများဆုံး အကြောင်းရင်းဖြစ်ပြီး သင်၏ application logs တွင် တွေ့ရပါလိမ့်မည်။
-3. **မော်ဒယ်အတွက် ပေးပို့ထားသော အချက်အလက်ကို ကြည့်ပါ။** AI ရလဒ်များသည် input (prompt နှင့် ရယူထားသော context) ပေါ် မူတည်သည်။ output မှားနေပါက input က ပိုမိုဖြစ်နေသည်။ သင့်အက်ပ်က မော်ဒယ်ထံ သင့်တော်သော ဒေတာကို ပေးပို့ထားသလား စစ်ဆေးပါ။
-4. **တုံ့ပြန်ချိန်ကို ပြန်စစ်ပါ။** မော်ဒယ်ခေါ်ယူမှုများသည် ယေဘုယျ API ခေါ်ယူမှုထက် သေးနည်းပင်နက်ဖြစ်နိုင်သည်။ အက်ပ်က စွန့်ဆိုင်းသလိုခံစားရပါက မော်ဒယ်တုံ့ပြန်ချိန်များ တိုးမြင့်နေပါသလား စစ်ဆေးပါ—ဒါက throttling, စွမ်းရည် ကန့်သတ်ချက်များ သို့မဟုတ် ဒေသအဆင့် ညီဆက်မှု ဒဏ်တွေ ဖြစ်နိုင်သည်။
-5. **ကုန်ကျစရိတ် အချက်အလက်များကို ကြည့်ရှုပါ။** token အသုံးပြုမှု သို့မဟုတ် API ခေါ်ယူမှု များ အောက်မေ့ မထင်မှတ်ထားသော တက်လာမှုများရှိပါက loop တစ်ခု၊ prompt မှားဖွဲ့ထားခြင်း သို့မဟုတ် အလွန်များတဲ့ retry များ ဖြစ်နိုင်သည်။
+1. **အခြေခံအချက်များမှ စတင်ပါ.** အက်ပ် လည်ပတ်နေသလား။ မှီခိုနေသောဝန်ဆောင်မှုများကို ချိတ်ဆက်နိုင်သလား။ အက်ပ်တစ်ခုခုအတွက် စစ်ဆေးသကဲ့သို့ `azd monitor` နှင့် resource ကျန်းမာရေးအခြေအနေကို စစ်ဆေးပါ။
+2. **model ချိတ်ဆက်မှုကို စစ်ဆေးပါ.** သင့်အက်ပ်လီကေးရှင်းက AI model ကို အောင်မြင်စွာ ခေါ်ဆိုနေသလား။ model ခေါ်ဆိုမှု မအောင်မြင်ခြင်း သို့မဟုတ် အချိန်ကုန်ဆုံးခြင်းသည် AI app ပြဿနာများ၏ အဖြစ်အများဆုံး အကြောင်းရင်းဖြစ်ပြီး အက်ပ်လီကေးရှင်းမှတ်တမ်းများတွင် တွေ့ရမည်။
+3. **ထည့်သွင်းချက်နှင့် အချက်အလက်အခြေပြုမှုကို လုံခြုံစွာ စစ်ဆေးပါ.** အဖြေမှားယွင်းမှုသည် retrieval၊ ညွှန်ကြားချက်များ၊ model ၏ ကန့်သတ်ချက်များ သို့မဟုတ် tool လုပ်ဆောင်မှုတို့ကြောင့် ဖြစ်နိုင်သည်။ ဝင်ရောက်ခွင့်ကို ထိန်းချုပ်ထားပြီး အရေးကြီးအချက်အလက်များ ဖယ်ရှားထားသော ရှာဖွေစစ်ဆေးရေးဒေတာကို အသုံးပြုပါ။ ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် ခွဲခြားမှုမရှိဘဲ prompt/နှင့် အဖြေမှတ်တမ်းတင်ခြင်းကို မဖွင့်ပါနှင့်။
+4. **အဖြေပြန်ချိန်ကို စစ်ဆေးပါ.** AI model ခေါ်ဆိုမှုများသည် ပုံမှန် API ခေါ်ဆိုမှုများထက် နှေးသည်။ သင့်အက်ပ် နှေးကွေးနေပါက model အဖြေပြန်ချိန် မြင့်တက်လာသလား စစ်ဆေးပါ- ထိုသို့ဖြစ်ခြင်းသည် throttling၊ စွမ်းဆောင်ရည်ကန့်သတ်ချက်များ သို့မဟုတ် region အဆင့် ကျပ်တည်းမှုကို ညွှန်ပြနိုင်သည်။
+5. **ကုန်ကျစရိတ်ဆိုင်ရာ အချက်ပြမှုများကို စောင့်ကြည့်ပါ.** token အသုံးပြုမှု သို့မဟုတ် API ခေါ်ဆိုမှုများ ရုတ်တရက် မမျှော်လင့်ဘဲ မြင့်တက်ခြင်းသည် loop၊ prompt ကို မှားယွင်းစွာ ပြင်ဆင်ထားခြင်း သို့မဟုတ် အလွန်အကျွံ ပြန်လည်ကြိုးစားခြင်းတို့ကို ညွှန်ပြနိုင်သည်။
 
-သင် observability tooling များကို ချက်ချင်းကျွမ်းကျင်ရန် မလိုအပ်ပါ။ အဓိကယူဆချက်မှာ AI အက်ပ်များသည် ကြည့်နှင့်စောင့်ရှောက်ရန် အပြုအမူ အလွှာ တစ်ခု ထပ်မံ ထည့်သွင်းထားပြီး azd ၏ အတွင်းတွင် ပါဝင်သော မော်နီတာ (`azd monitor`) သည် အဆိုပါ အလွှာ နှစ်ခုလုံးကို စတင် စုံစမ်းရန် အစနေကျကို ပေးသည်။
+စောင့်ကြည့်လေ့လာရေးကိရိယာများကို ချက်ချင်း ကျွမ်းကျင်ရန် မလိုပါ။ အရေးကြီးသည်မှာ AI အက်ပ်လီကေးရှင်းများတွင် စောင့်ကြည့်ရမည့် အပြုအမူဆိုင်ရာ အလွှာတစ်ခု ထပ်ရှိကြောင်းနှင့် azd ၏ ပါဝင်ပြီးသား စောင့်ကြည့်မှုက (`azd monitor`) အလွှာနှစ်ခုစလုံးကို စုံစမ်းစစ်ဆေးရန် အစပြုရာနေရာတစ်ခု ပေးကြောင်း သိထားရန်ဖြစ်သည်။
 
 ---
 
-## လုံခြုံရေး အကောင်းဆုံး လမ်းစဉ်များ
+## လုံခြုံရေးဆိုင်ရာ အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ
 
-### 1. Zero-Trust လုံခြုံရေး မော်ဒယ်
+### ၁။ Zero-Trust လုံခြုံရေးပုံစံ
 
-**လက်တွေ့ကျအောင်ဆောင်ရွက်ခြင်းနည်းလမ်းများ**:
-- မရှိမဖြစ် authentication မပါဘဲ service-to-service ဆက်သွယ်မှု မရှိစေရန်
-- အားလုံးသော API ခေါ်ယူမှုများတွင် managed identities အသုံးပြုရန်
-- private endpoints ဖြင့် ကွန်ယက် ခွဲခြားထားရန်
-- လုံချုပ်ခွင့် (least privilege) အမျိုးအစား အာမခံချက်များ
+**အကောင်အထည်ဖော်ရေး မဟာဗျူဟာ**:
+- စစ်မှန်ကြောင်း အတည်ပြုခြင်းမရှိဘဲ service အချင်းချင်း ဆက်သွယ်မှု မပြုရ
+- API ခေါ်ဆိုမှုအားလုံးတွင် managed identity များကို အသုံးပြုပါ
+- private endpoint များဖြင့် network ကို သီးခြားခွဲထားပါ
+- အနည်းဆုံးလိုအပ်သော ခွင့်ပြုချက်များကိုသာ ပေးပါ
 
 ```bicep
 // Managed Identity for each service
@@ -161,7 +159,7 @@ resource chatServiceIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2
 // Role assignments with minimal permissions
 resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: openAIAccount
-  name: guid(openAIAccount.id, chatServiceIdentity.id, openAIUserRoleDefinitionId)
+  name: guid(openAIAccount.id, chatServiceIdentity.id, '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
     principalId: chatServiceIdentity.properties.principalId
@@ -170,9 +168,9 @@ resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-### 2. လုံခြုံစိတ်ချစေရန် Secret စီမံခန့်ခွဲမှု
+### ၂။ Secret များကို လုံခြုံစွာ စီမံခန့်ခွဲခြင်း
 
-**Key Vault ပေါင်းစည်းခြင်း ပုံစံ**:
+**Key Vault ပေါင်းစည်းမှုပုံစံ**:
 
 ```bicep
 // Key Vault with proper access policies
@@ -183,7 +181,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
     tenantId: tenant().tenantId
     sku: {
       family: 'A'
-      name: 'premium'  // Use premium for production
+      name: 'standard' // Premium is needed for HSM-backed keys, not ordinary secrets
     }
     enableRbacAuthorization: true  // Use RBAC instead of access policies
     enablePurgeProtection: true    // Prevent accidental deletion
@@ -192,7 +190,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   }
 }
 
-// Store all AI service credentials
+// Optional legacy key-auth alternative; omit when using Entra ID.
 resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
   parent: keyVault
   name: 'openai-api-key'
@@ -205,9 +203,11 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-### 3. ကွန်ယက် လုံခြုံရေး
+runtime identity ကို သတ်မှတ်ပါ `Key Vault Secrets User` သင့်လျော်သော scope တွင် သတ်မှတ်ပြီး host နှင့် ချိတ်ဆက်ပါ။ `enableRbacAuthorization` တစ်ခုတည်းဖြင့် ဝင်ရောက်ခွင့် မရပါ။ OpenAI အတွက် managed identity authentication ကို ဦးစားပေးအသုံးပြုပါ၊ `disableLocalAuth: true`နှင့်အတူ။ ရွေးချယ်နိုင်သော key secret သည် key ဖွင့်ထားရန် တမင်ရွေးချယ်ထားသော account အတွက်သာ သင့်တော်ပြီး provisioning principal တွင်လည်း secret ရေးသားခွင့် ရှိရမည်။
 
-**Private Endpoint ဖန်တီးပုံ**:
+### ၃။ Network လုံခြုံရေး
+
+**Private Endpoint ကို ပြင်ဆင်သတ်မှတ်ခြင်း**:
 
 ```bicep
 // Virtual Network for AI services
@@ -265,11 +265,13 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-## စွမ်းဆောင်ရည်နှင့် တိုးချဲ့နိုင်မှု
+Private endpoint များအတွက် private DNS zone group များလည်း လိုအပ်သည်။/VNet link များနှင့် အက်ပ်လီကေးရှင်း၏ VNet ပေါင်းစည်းမှုတို့လည်း လိုအပ်သည်။ ၎င်းတို့က အများပြည်သူသုံး ဝင်ရောက်ခွင့်ကို အလိုအလျောက် ပိတ်မပေးပါ- private ချိတ်ဆက်မှုနှင့် deployment ဝင်ရောက်ခွင့်ကို အတည်ပြုပြီးနောက် AI account ၏ အများပြည်သူသုံး network access ကို ကိုယ်တိုင်ပိတ်ပါ။
 
-### 1. အလိုအလျောက် တိုးချဲ့မှု မဟာဗျူဟာများ
+## စွမ်းဆောင်ရည်နှင့် ချဲ့ထွင်နိုင်မှု
 
-**Container Apps အလိုအလျောက် တိုးချဲ့မှု**:
+### ၁။ အလိုအလျောက် ချဲ့ထွင်ရေး မဟာဗျူဟာများ
+
+**Container Apps ကို အလိုအလျောက် ချဲ့ထွင်ခြင်း**:
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -313,12 +315,12 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-### 2. Cache မဟာဗျူဟာများ
+### ၂။ Cache အသုံးပြုမှု မဟာဗျူဟာများ
 
-**AI တုံ့ပြန်မှုများအတွက် Redis Cache**:
+**AI အဖြေများအတွက် Redis Cache**:
 
 ```bicep
-// Redis Premium for production workloads
+// Legacy Azure Cache for Redis example (not recommended for new deployments)
 resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
   name: redisCacheName
   location: location
@@ -333,8 +335,7 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
     redisConfiguration: {
       'maxmemory-policy': 'allkeys-lru'
     }
-    // Enable clustering for high availability
-    redisVersion: '6.0'
+    // Sharding distributes data; replication/failover provides availability.
     shardCount: 2
   }
 }
@@ -343,9 +344,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 var cacheConnectionString = '${redisCache.properties.hostName}:6380,password=${redisCache.listKeys().primaryKey},ssl=True,abortConnect=False'
 ```
 
-### 3. လုပ်တင်ချိန်ချိန်နှင့် Traffic စီမံခြင်း
+Azure Cache for Redis Basic/Standard/Premium သည် [အနားပေးဖျက်သိမ်းမည့် လမ်းကြောင်းပေါ်တွင် ရှိသည်။](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq)အစား ဒီဇိုင်းအသစ်များတွင် Azure Managed Redis နှင့် ၎င်း၏ မှတ်တမ်းတင်ထားသော SKU၊ identity နှင့် TLS configuration ကို အသုံးပြုပါ။ ဤဟောင်းနွမ်းနေသော resource ကို ကူးယူပြီး ထုတ်လုပ်မှုစနစ်အသစ်တွင် မသုံးပါနှင့်။ connection-string လိုင်းသည် အလုပ်မလုပ်သည့် placeholder သာဖြစ်ပြီး credential မဟုတ်ပါ။ cache key များကို ခွင့်ပြုချက်၊ model/ညွှန်ကြားချက်များနှင့် retrieval ဗားရှင်းအလိုက် ခွဲခြားပြီး သက်တမ်းကုန်ဆုံးချိန် သတ်မှတ်ပါ။ query တစ်ခုတည်းအပေါ် အခြေခံသည့် cache ကို မျှဝေသုံးပါက အခြားအသုံးပြုသူ၏ ဒေတာကို ဖော်ထုတ်မိနိုင်သည်။
 
-**WAF ပါရှိသည့် Application Gateway**:
+### ၃။ Load Balancing နှင့် Traffic စီမံခန့်ခွဲမှု
+
+**WAF ပါဝင်သော Application Gateway**:
 
 ```bicep
 // Application Gateway with Web Application Firewall
@@ -381,14 +384,18 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
-## 💰 ကုန်ကျစရိတ် tối ưu ဆိုင်ရာ
+ဤသည်မှာ gateway resource ၏ တစ်စိတ်တစ်ပိုင်းသာဖြစ်သည်။ တကယ့် deployment တွင် gateway subnet၊/IP configuration၊ frontend IP နှင့် port များ၊ TLS listener များ/certificate များ၊ backend HTTP setting များ/probe များ၊ routing rule နှင့် ဦးစားပေးအစီအစဉ်များ၊ စိစစ်ပြင်ဆင်ထားသော WAF policy တို့လည်း လိုအပ်သည်။ TLS hostname/SNI နှင့် authentication တို့သည် Container App backend နှင့် ကိုက်ညီရမည်။
 
-### 1. အရင်းအမြစ် ကို သင့်တော်စွာ ထားရှိခြင်း (Right-Sizing)
+## 💰 ကုန်ကျစရိတ် ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း
 
-**ပတ်ဝန်းကျင်-သတ်မှတ် ချိန်ညှိချက်များ**:
+### ၁။ Resource အရွယ်အစားကို သင့်တော်အောင် ရွေးချယ်ခြင်း
+
+**ပတ်ဝန်းကျင်အလိုက် သီးခြားပြင်ဆင်သတ်မှတ်မှုများ**:
+
+ဤအမည်များသည် **နမူနာ custom-template input များ**, ဖြစ်ပြီး အလိုအလျောက် AZD setting များ မဟုတ်ပါ။ တစ်ခုချင်းစီကို အရင် `infra/main.parameters.json`/Bicep နှင့် host configuration ထဲသို့ ချိတ်ဆက်သတ်မှတ်ပါ။ ဥပမာ RAG နမူနာတွင် `AZURE_SEARCH_SERVICE_SKU` နှင့် `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`တို့ကို အသုံးပြုပြီး အောက်ပါ ယေဘုယျအမည်များကို မသုံးပါ။ Container Apps memory အတွက် resource တွင် အမှန်တကယ် အသုံးပြုမည့် `1Gi` ကဲ့သို့ ပံ့ပိုးထားသော unit ကို သတ်မှတ်ပါ။ အခြေခံအဆောက်အအုံ ပြောင်းလဲမှုများကို `azd up` သို့မဟုတ် `azd provision`; `azd deploy` တစ်ခုတည်းဖြင့် Bicep ပြောင်းလဲမှုများကို အသုံးချမပေးနိုင်ပါ။
 
 ```bash
-# ဖွံ့ဖြိုးရေး ပတ်ဝန်းကျင်
+# Development environment
 azd env new development
 azd env set AZURE_OPENAI_SKU "S0"
 azd env set AZURE_OPENAI_CAPACITY 10
@@ -396,7 +403,7 @@ azd env set AZURE_SEARCH_SKU "basic"
 azd env set CONTAINER_CPU 0.5
 azd env set CONTAINER_MEMORY 1.0
 
-# ထုတ်လုပ်ရေး ပတ်ဝန်းကျင်
+# Production environment  
 azd env new production
 azd env set AZURE_OPENAI_SKU "S0"
 azd env set AZURE_OPENAI_CAPACITY 100
@@ -405,19 +412,21 @@ azd env set CONTAINER_CPU 2.0
 azd env set CONTAINER_MEMORY 4.0
 ```
 
-### 2. ကုန်ကျစရိတ် မျက်နှာစာနှင့် ငွေကြေး အထိမ်းအမှတ်များ
+### ၂။ ကုန်ကျစရိတ် စောင့်ကြည့်ခြင်းနှင့် ဘတ်ဂျက်များ
 
 ```bicep
+// Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
+param budgetStartDate string
+
 // Cost management and budgets
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
-    amount: 2000  // $2000 monthly budget
+    amount: 2000  // In the billing currency, not necessarily USD
     category: 'Cost'
     notifications: {
       warning: {
@@ -446,38 +455,49 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-### 3. Token အသုံးပြုမှု tối ưu ဖြေရှင်းချက်
+နမူနာလက်ခံသူများကို အစားထိုးပြီး scope/ခွင့်ပြုချက်များကို စစ်ဆေးပါ။ ဘတ်ဂျက်သတိပေးချက်များသည် နောက်ကျမှ ရရှိသော billing ဒေတာကို အသုံးပြုပြီး အသုံးစရိတ်အများဆုံးကန့်သတ်ချက်ကို မချမှတ်ပေးပါ။
+
+### ၃။ Token အသုံးပြုမှုကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
 
 **OpenAI ကုန်ကျစရိတ် စီမံခန့်ခွဲမှု**:
 
+ဤသည်မှာ UI preview အတွက် စာလုံးအရေအတွက်အခြေခံ ခန့်မှန်းနည်းသာဖြစ်ပြီး **မဟုတ်ပါ** model ၏ token-limit ကို စစ်ဆေးပေးသည့် validator မဟုတ်ပါ။ ထုတ်လုပ်မှုပတ်ဝန်းကျင်ရှိ ကုဒ်တွင် အသုံးပြုထားသော model နှင့်ကိုက်ညီသည့် tokenizer ကို သုံးပြီး system ညွှန်ကြားချက်များ၊ tool schema များ၊ မှတ်တမ်းအဟောင်းများနှင့် output အတွက် ခွဲဝေထားသော token ပမာဏတို့ကို ထည့်သွင်းတွက်ချက်ရမည်။ အသုံးပြုသူထည့်သွင်းသည့် မက်ဆေ့ချ် အရွယ်အစားလွန်နေပါက တိတ်တဆိတ် ဖြတ်တောက်မည့်အစား ပယ်ချပါ။
+
 ```typescript
-// အပလီကေးရှင်းအဆင့်တွင် တိုကင်များကို ထိရောက်စွာ တိုးတက်အောင် ပြုလုပ်ခြင်း
+// Application-level token optimization
 class TokenOptimizer {
   private readonly maxTokens = 4000;
   private readonly reserveTokens = 500;
   
   optimizePrompt(userInput: string, context: string): string {
     const availableTokens = this.maxTokens - this.reserveTokens;
-    const estimatedTokens = this.estimateTokens(userInput + context);
+    if (this.estimateTokens(userInput) + 8 >= availableTokens) {
+      throw new Error("User input exceeds the illustrative prompt budget");
+    }
+    const estimatedTokens = this.estimateTokens(userInput + context) + 8;
     
     if (estimatedTokens > availableTokens) {
-      // ဆက်စပ်အကြောင်းအရာကို ဖြတ်တောက်ပါ၊ အသုံးပြုသူ၏ အဝင်ကို မဖြတ်ပါ
-      context = this.truncateContext(context, availableTokens - this.estimateTokens(userInput));
+      // Truncate context, not user input
+      context = this.truncateContext(context, Math.max(0, availableTokens - this.estimateTokens(userInput) - 8));
     }
     
     return `${context}\n\nUser: ${userInput}`;
   }
   
   private estimateTokens(text: string): number {
-    // အကြမ်းဖျင်း ခန့်မှန်းချက်: တိုကင် ၁ ခု ≈ အက္ခရာ ၄ ခု
+    // Rough estimation: 1 token ≈ 4 characters
     return Math.ceil(text.length / 4);
+  }
+
+  private truncateContext(text: string, estimatedBudget: number): string {
+    return text.slice(0, Math.max(0, estimatedBudget) * 4);
   }
 }
 ```
 
-## မော်နီတာနှင့် မြင်သာမှု (Observability)
+## စောင့်ကြည့်ခြင်းနှင့် မြင်သာစေခြင်း
 
-### 1. စုံလင်သော Application Insights
+### ၁။ ပြည့်စုံသော Application Insights
 
 ```bicep
 // Application Insights with advanced features
@@ -488,8 +508,8 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   properties: {
     Application_Type: 'web'
     WorkspaceResourceId: logAnalyticsWorkspace.id
-    SamplingPercentage: 100  // Full sampling for AI apps
-    DisableIpMasking: false  // Enable for security
+    SamplingPercentage: 100  // Ingestion setting; review cost and SDK sampling separately
+    DisableIpMasking: false  // Retain IP masking
   }
 }
 
@@ -498,7 +518,7 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
   name: 'ai-high-error-rate'
   location: 'global'
   properties: {
-    description: 'Alert when AI service error rate is high'
+    description: 'Alert when failed request count exceeds 10 in five minutes'
     severity: 2
     enabled: true
     scopes: [
@@ -522,23 +542,22 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 2. AI-အထူး မော်နီတာ
+### ၂။ AI အတွက် သီးသန့် စောင့်ကြည့်ခြင်း
 
-**AI မီထရစ်များအတွက် အထူး ထိန်းချုပ် အချက်ပြ ပတ်လမ်းများ**:
+**AI မက်ထရစ်များအတွက် စိတ်ကြိုက် Dashboard များ**:
 
 ```json
-// Dashboard configuration for AI workloads
 {
   "dashboard": {
     "name": "AI Application Monitoring",
     "tiles": [
       {
         "name": "OpenAI Request Volume",
-        "query": "requests | where name contains 'openai' | summarize count() by bin(timestamp, 5m)"
+        "query": "dependencies | where target contains 'openai' | summarize count() by bin(timestamp, 5m)"
       },
       {
         "name": "AI Response Latency",
-        "query": "requests | where name contains 'openai' | summarize avg(duration) by bin(timestamp, 5m)"
+        "query": "dependencies | where target contains 'openai' | summarize avg(duration) by bin(timestamp, 5m)"
       },
       {
         "name": "Token Usage",
@@ -553,7 +572,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 3. ကျန်းမာရေး စစ်ဆေးမှုများနှင့် Uptime မျက်နှာစာ
+ဤ JSON သည် အက်ပ်လီကေးရှင်းက သတ်မှတ်ထားသော ပုံကြမ်းသာဖြစ်ပြီး Azure portal ထဲသို့ တင်သွင်းအသုံးပြုနိုင်သည့် dashboard schema မဟုတ်ပါ။ token/ကုန်ကျစရိတ်ဆိုင်ရာ query များအတွက် သင့်အက်ပ်က အတိအကျတူညီသော custom metric များကို ထုတ်ပေးရန် လိုအပ်သည်။ AZD က ၎င်းတို့ကို ဖန်တီးပေးခြင်း မဟုတ်ပါ။ အမှန်တကယ် အသုံးပြုမည့် model endpoint/span အမည်များအလိုက် dependency filter များကို ပြင်ဆင်ပါ။
+
+### ၃။ ကျန်းမာရေးစစ်ဆေးမှုများနှင့် အွန်လိုင်းရှိမှုကို စောင့်ကြည့်ခြင်း
 
 ```bicep
 // Application Insights availability tests
@@ -570,7 +591,7 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
     Enabled: true
     Frequency: 300  // 5 minutes
     Timeout: 120    // 2 minutes
-    Kind: 'ping'
+    Kind: 'standard'
     Locations: [
       {
         Id: 'us-east-2-azr'
@@ -579,52 +600,26 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
         Id: 'us-west-2-azr'
       }
     ]
-    Configuration: {
-      WebTest: '''
-        <WebTest Name="AI Health Check" 
-                 Id="8d2de8d2-a2b0-4c2e-9a0d-8f9c9a0b8c8d" 
-                 Enabled="True" 
-                 CssProjectStructure="" 
-                 CssIteration="" 
-                 Timeout="120" 
-                 WorkItemIds="" 
-                 xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" 
-                 Description="" 
-                 CredentialUserName="" 
-                 CredentialPassword="" 
-                 PreAuthenticate="True" 
-                 Proxy="default" 
-                 StopOnError="False" 
-                 RecordedResultFile="" 
-                 ResultsLocale="">
-          <Items>
-            <Request Method="GET" 
-                     Guid="a5f10126-e4cd-570d-961c-cea43999a200" 
-                     Version="1.1" 
-                     Url="${webApp.properties.defaultHostName}/health" 
-                     ThinkTime="0" 
-                     Timeout="120" 
-                     ParseDependentRequests="True" 
-                     FollowRedirects="True" 
-                     RecordResult="True" 
-                     Cache="False" 
-                     ResponseTimeGoal="0" 
-                     Encoding="utf-8" 
-                     ExpectedHttpStatusCode="200" 
-                     ExpectedResponseUrl="" 
-                     ReportingName="" 
-                     IgnoreHttpStatusCode="False" />
-          </Items>
-        </WebTest>
-      '''
+    Request: {
+      RequestUrl: 'https://${webApp.properties.defaultHostName}/health'
+      HttpVerb: 'GET'
+      FollowRedirects: true
+      ParseDependentRequests: false
+    }
+    ValidationRules: {
+      ExpectedHttpStatusCode: 200
+      SSLCheck: true
+      SSLCertRemainingLifetimeCheck: 7
     }
   }
 }
 ```
 
-## မည်သည့်ဘေးအန္တရာယ်ပျောက်ကင်းရေးနှင့် မြင့်မားသောရနိုင်မှု
+## ဘေးအန္တရာယ်မှ ပြန်လည်ထူထောင်ခြင်းနှင့် အချိန်ပြည့်ရရှိနိုင်မှု
 
-### 1. မျိုးစုံ ဒေသများတွင် တင်သွင်းခြင်း
+အထက်ပါ စမ်းသပ်မှုတွင် ရှိပြီးသား App Service `webApp` နှင့် Application Insights resource များ ရှိသည်ဟု ယူဆထားသည်။ ပုံမှန် availability test များအတွက် ကုန်ကျစရိတ်ရှိပြီး ချိတ်ဆက်နိုင်သော endpoint လိုအပ်သည်။ private-only app များတွင် သင့်လျော်သော private monitoring ဒီဇိုင်း လိုအပ်သည်။ URL ping test များကို ဖျက်သိမ်းရန် စီစဉ်ထားသည်။ ၎င်းတို့အစား [ပုံမှန် availability test များ](https://learn.microsoft.com/azure/azure-monitor/app/availability).
+
+### ၁။ Region များစွာသို့ ဖြန့်ချိခြင်း
 
 ```yaml
 # azure.yaml - Multi-region configuration
@@ -634,16 +629,16 @@ services:
     project: ./api
     host: containerapp
     env:
-      - AZURE_REGION=eastus
+      AZURE_REGION: eastus
   api-secondary:
     project: ./api
     host: containerapp
     env:
-      - AZURE_REGION=westus2
+      AZURE_REGION: westus2
 ```
 
 ```bicep
-// Traffic Manager for global load balancing
+// Separate App Service topology, not the Container Apps declarations above
 resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = {
   name: trafficManagerProfileName
   location: 'global'
@@ -686,7 +681,9 @@ resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = 
 }
 ```
 
-### 2. ဒေတာ ဂိုဒေါင်နှင့် ပြန်လည်ရရှိရေး
+ပတ်ဝန်းကျင် variable များက resource တည်နေရာကို ရွေးချယ်ပေးခြင်း မရှိပါ။ IaC သည် မတူညီသော region များတွင် host များကို သီးခြားစီ ဖန်တီးပြီး service တစ်ခုစီကို `resourceName` သို့မဟုတ် `azd-service-name` tag များဖြင့် ချိတ်ဆက်ပေးရမည်။ Traffic Manager နမူနာသည် Container Apps ကြေညာချက်များအတွက် routing မဟုတ်ဘဲ **သီးခြား App Service topology** (`primaryAppService`/`secondaryAppService`)တစ်ခုဖြစ်သည်။ Container Apps အတွက် သင့်လျော်စွာ ပြင်ဆင်ထားသော ပြင်ပ endpoint/front door၊ TLS/စိတ်ကြိုက် domain routing နှင့် ကျန်းမာရေးစစ်ဆေးသည့် probe များ လိုအပ်သည်။
+
+### ၂။ ဒေတာ အရန်သိမ်းခြင်းနှင့် ပြန်လည်ရယူခြင်း
 
 ```bicep
 // Backup configuration for critical data
@@ -706,40 +703,13 @@ resource backupVault 'Microsoft.DataProtection/backupVaults@2023-05-01' = {
   }
 }
 
-// Backup policy for AI models and data
-resource backupPolicy 'Microsoft.DataProtection/backupVaults/backupPolicies@2023-05-01' = {
-  parent: backupVault
-  name: 'ai-data-backup-policy'
-  properties: {
-    policyRules: [
-      {
-        backupParameters: {
-          backupType: 'Full'
-          objectType: 'AzureBackupParams'
-        }
-        trigger: {
-          schedule: {
-            repeatingTimeIntervals: [
-              'R/2024-01-01T02:00:00+00:00/P1D'  // Daily at 2 AM
-            ]
-          }
-          objectType: 'ScheduleBasedTriggerContext'
-        }
-        dataStore: {
-          datastoreType: 'VaultStore'
-          objectType: 'DataStoreInfoBase'
-        }
-        name: 'BackupDaily'
-        objectType: 'AzureBackupRule'
-      }
-    ]
-  }
-}
 ```
+
+vault တစ်ခုတည်းရှိရုံဖြင့် မည်သည့်အရာကိုမျှ အရန်သိမ်းမပေးပါ။ အောက်ပါတို့ကို အသုံးပြုပြီး **လုပ်ငန်းဝန်အလိုက် ပံ့ပိုးထားသော policy နှင့် backup instance**, မူရင်းအရင်းအမြစ် ခွင့်ပြုချက်များ၊ သိမ်းဆည်းထားမည့်ကာလနှင့် ပြန်လည်ရယူမှု စမ်းသပ်ချက်များကို [Azure Backup ပံ့ပိုးမှုဇယားများ](https://learn.microsoft.com/azure/backup/backup-support-matrix)ဖြင့် ပြင်ဆင်သတ်မှတ်ပါ။ Azure OpenAI တွင် လက်ခံထားသော model deployment များအတွက် ယေဘုယျသုံး Azure Backup policy မရှိပါ။ အခြေခံအဆောက်အအုံနှင့်/model deployment သတ်မှတ်ချက်များကို source control တွင် ထားပါ။ တင်ထားသော စာရွက်စာတမ်းများ၊ အက်ပ်လီကေးရှင်းဒေတာနှင့် fine-tuning အတွက် ဖန်တီးထားသော artifact များကို သက်ဆိုင်ရာ အရန်သိမ်းပေးသည့် service က ပံ့ပိုးထားသော/export လုပ်ဆောင်ချက်များဖြင့် ကာကွယ်ပါ။ RPO/နှင့် RTO ကို ရှင်းလင်းသတ်မှတ်ပြီး စမ်းသပ်ပါ။
 
 ## DevOps နှင့် CI/CD ပေါင်းစည်းမှု
 
-### 1. GitHub Actions အလုပ်စဉ်
+### ၁။ GitHub Actions Workflow
 
 ```yaml
 # .github/workflows/deploy-ai-app.yml
@@ -775,151 +745,123 @@ jobs:
           python scripts/test_ai_safety.py
           python scripts/validate_prompts.py
 
-  deploy-staging:
-    needs: test
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v2
-        
-      - name: Login to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-          
-      - name: Deploy to Staging
-        run: |
-          azd env select staging
-          azd deploy
-
-  deploy-production:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v2
-        
-      - name: Login to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-          
-      - name: Deploy to Production
-        run: |
-          azd env select production
-          azd deploy
-          
-      - name: Run Production Health Checks
-        run: |
-          python scripts/health_check.py --env production
 ```
 
-### 2. အခြေခံအဆောက်အအုံ စစ်ဆေးခြင်း
+ဤသည်မှာ workflow ၏ **စမ်းသပ်မှုအတွက်သာဖြစ်သော အပိုင်း** ဖြစ်ပြီး သင် ဖန်တီးထားပြီးဖြစ်သော `requirements.txt`, `tests/`နှင့် ဘေးကင်းရေး script နှစ်ခု ရှိသည်ဟု ယူဆထားသည်။ OIDC ဖြင့် authentication လုပ်သော provisioning/deployment job များကို [CI/CD Pipeline ဖွဲ့စည်းသတ်မှတ်မှု](#cicd-pipeline-configuration)မှ ထည့်ပါ။ `needs: test`ယုံကြည်စိတ်ချရသော push/နှင့် manual trigger တစ်ခု၊ ကာကွယ်ထားသော GitHub environment များကိုပါ သတ်မှတ်ပါ။ cloud credential များအသုံးပြုပြီး ယုံကြည်မရသော pull request ကုဒ်ကို deployment မလုပ်ပါနှင့်။ အသစ်စတင်ထားသော runner တွင် ရွေးချယ်ထားသည့် local AZD environment မရှိပါ။ environment/နှင့် subscription/တည်နေရာ input များကို ပေးပြီး `azd auth login`ကို အသုံးပြုပါ၊ `azure/login`.
+
+### ၂။ အခြေခံအဆောက်အအုံကို အတည်ပြုခြင်း
 
 ```bash
 # scripts/validate_infrastructure.sh
 #!/bin/bash
+set -euo pipefail
 
 echo "Validating AI infrastructure deployment..."
 
-# လိုအပ်သော ဝန်ဆောင်မှုအားလုံး လည်ပတ်နေကြောင်း စစ်ဆေးပါ
-services=("openai" "search" "storage" "keyvault")
-for service in "${services[@]}"; do
-    echo "Checking $service..."
-    if ! az resource list --resource-type "Microsoft.CognitiveServices/accounts" --query "[?contains(name, '$service')]" -o tsv; then
-        echo "ERROR: $service not found"
+# Requires Azure CLI login and the resource group selected explicitly.
+: "${AZURE_RESOURCE_GROUP:?Set AZURE_RESOURCE_GROUP}"
+: "${AZURE_OPENAI_NAME:?Set AZURE_OPENAI_NAME}"
+: "${AZURE_OPENAI_CHAT_DEPLOYMENT:?Set the actual deployment name}"
+
+# A successful empty list is not proof that resources exist.
+types=("Microsoft.CognitiveServices/accounts" "Microsoft.Search/searchServices"
+       "Microsoft.Storage/storageAccounts" "Microsoft.KeyVault/vaults")
+for resource_type in "${types[@]}"; do
+    count=$(az resource list --resource-group "$AZURE_RESOURCE_GROUP" \
+        --resource-type "$resource_type" --query "length(@)" -o tsv)
+    if [[ "$count" -lt 1 ]]; then
+        echo "ERROR: No $resource_type found in $AZURE_RESOURCE_GROUP"
         exit 1
     fi
 done
 
-# OpenAI မော်ဒယ် တပ်ဆင်မှုများကို အတည်ပြုပါ
+# Validate OpenAI model deployments
 echo "Validating OpenAI model deployments..."
-models=$(az cognitiveservices account deployment list --name $AZURE_OPENAI_NAME --resource-group $AZURE_RESOURCE_GROUP --query "[].name" -o tsv)
-if [[ ! $models == *"gpt-4.1-mini"* ]]; then
-  echo "ERROR: Required model gpt-4.1-mini not deployed"
+state=$(az cognitiveservices account deployment show \
+  --name "$AZURE_OPENAI_NAME" --resource-group "$AZURE_RESOURCE_GROUP" \
+  --deployment-name "$AZURE_OPENAI_CHAT_DEPLOYMENT" \
+  --query "properties.provisioningState" -o tsv)
+if [[ "$state" != "Succeeded" ]]; then
+    echo "ERROR: Required model deployment is not provisioned successfully"
     exit 1
 fi
-
-# AI ဝန်ဆောင်မှု ချိတ်ဆက်နိုင်မှုကို စမ်းသပ်ပါ
-echo "Testing AI service connectivity..."
-python scripts/test_connectivity.py
 
 echo "Infrastructure validation completed successfully!"
 ```
 
-## ထုတ်လုပ်ရေး အဆင်သင့် စစ်ဆေးစာရင်း
+မျှော်မှန်းရလဒ်- လိုအပ်သော type အားလုံး ရှိနေပြီး အမည်ပေးထားသော model deployment ကို စီစဉ်ပြီးဖြစ်မှသာ exit code သုညနှင့် ပြီးဆုံးကြောင်း မက်ဆေ့ချ် ရရှိမည်။ ဤစစ်ဆေးမှုတွင် resource စာရင်း/နှင့် provisioning အခြေအနေတို့ကို စစ်ဆေးသော်လည်း **မဟုတ်ပါ** resource ကျန်းမာရေး၊ topology အတိအကျ၊ RBAC၊ network ချိတ်ဆက်နိုင်မှု သို့မဟုတ် model အပြုအမူကို စစ်ဆေးခြင်း။ မိမိဗိသုကာနှင့် ကိုက်ညီစေရန် မျှော်မှန်းထားသည့် type များကို ပြင်ဆင်ပြီးနောက် authentication ပြုလုပ်ထားသော အက်ပ်အသင့်ဖြစ်မှု စမ်းသပ်ချက်ကို သီးခြားလုပ်ဆောင်ပါ။
+
+## ထုတ်လုပ်မှုပတ်ဝန်းကျင် အဆင်သင့်ဖြစ်မှု စစ်ဆေးရန်စာရင်း
 
 ### လုံခြုံရေး ✅
-- [ ] All services use managed identities
-- [ ] Secrets stored in Key Vault
-- [ ] Private endpoints configured
-- [ ] Network security groups implemented
-- [ ] RBAC with least privilege
-- [ ] WAF enabled on public endpoints
+- [ ] ဝန်ဆောင်မှုအားလုံးတွင် managed identity များ အသုံးပြုထားသည်
+- [ ] Secret များကို Key Vault တွင် သိမ်းဆည်းထားသည်
+- [ ] Private endpoint များကို ပြင်ဆင်သတ်မှတ်ထားသည်
+- [ ] Network security group များကို အကောင်အထည်ဖော်ထားသည်
+- [ ] အနည်းဆုံးလိုအပ်သော ခွင့်ပြုချက်ဖြင့် RBAC သတ်မှတ်ထားသည်
+- [ ] အများပြည်သူသုံး endpoint များတွင် WAF ဖွင့်ထားသည်
 
 ### စွမ်းဆောင်ရည် ✅
-- [ ] Auto-scaling configured
-- [ ] Caching implemented
-- [ ] Load balancing setup
-- [ ] CDN for static content
-- [ ] Database connection pooling
-- [ ] Token usage optimization
+- [ ] အလိုအလျောက် ချဲ့ထွင်မှုကို ပြင်ဆင်သတ်မှတ်ထားသည်
+- [ ] Cache ကို အကောင်အထည်ဖော်ထားသည်
+- [ ] Load balancing ကို စီစဉ်ထားသည်
+- [ ] တည်ငြိမ်သော အကြောင်းအရာများအတွက် CDN အသုံးပြုထားသည်
+- [ ] ဒေတာဘေ့စ်ချိတ်ဆက်မှုများကို စုပေါင်းစီမံထားသည်
+- [ ] Token အသုံးပြုမှုကို အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ထားသည်
 
-### မော်နီတာ ✅
-- [ ] Application Insights configured
-- [ ] Custom metrics defined
-- [ ] Alerting rules setup
-- [ ] Dashboard created
-- [ ] Health checks implemented
-- [ ] Log retention policies
+### စောင့်ကြည့်မှု ✅
+- [ ] Application Insights ကို ပြင်ဆင်သတ်မှတ်ထားသည်
+- [ ] Custom metric များကို သတ်မှတ်ထားသည်
+- [ ] သတိပေးစည်းမျဉ်းများကို စီစဉ်ထားသည်
+- [ ] Dashboard ဖန်တီးထားသည်
+- [ ] ကျန်းမာရေးစစ်ဆေးမှုများကို အကောင်အထည်ဖော်ထားသည်
+- [ ] မှတ်တမ်းများ သိမ်းဆည်းထားမည့်ကာလဆိုင်ရာ policy များ
 
-### ယုံကြည်ရမှု (Reliability) ✅
-- [ ] Multi-region deployment
-- [ ] Backup and recovery plan
-- [ ] Circuit breakers implemented
-- [ ] Retry policies configured
-- [ ] Graceful degradation
-- [ ] Health check endpoints
+### ယုံကြည်စိတ်ချရမှု ✅
+- [ ] Region များစွာသို့ ဖြန့်ချိထားသည်
+- [ ] အရန်သိမ်းခြင်းနှင့် ပြန်လည်ရယူခြင်းအစီအစဉ် ရှိသည်
+- [ ] Circuit breaker များကို အကောင်အထည်ဖော်ထားသည်
+- [ ] ပြန်လည်ကြိုးစားမှု policy များကို ပြင်ဆင်သတ်မှတ်ထားသည်
+- [ ] လုပ်ဆောင်ချက်များကို အဆင့်ဆင့် လျှော့ချလုပ်ဆောင်နိုင်သည်
+- [ ] ကျန်းမာရေးစစ်ဆေးသည့် endpoint များ
 
 ### ကုန်ကျစရိတ် စီမံခန့်ခွဲမှု ✅
-- [ ] Budget alerts configured
-- [ ] Resource right-sizing
-- [ ] Dev/test discounts applied
-- [ ] Reserved instances purchased
-- [ ] Cost monitoring dashboard
-- [ ] Regular cost reviews
+- [ ] ဘတ်ဂျက်သတိပေးချက်များကို ပြင်ဆင်သတ်မှတ်ထားသည်
+- [ ] Resource အရွယ်အစားကို သင့်တော်အောင် ရွေးချယ်ထားသည်
+- [ ] Dev/နှင့် test လျှော့စျေးများကို အသုံးချထားသည်
+- [ ] Reserved instance များ ဝယ်ယူထားသည်
+- [ ] ကုန်ကျစရိတ် စောင့်ကြည့်ရေး dashboard
+- [ ] ကုန်ကျစရိတ်ကို ပုံမှန်ပြန်လည်သုံးသပ်သည်
 
-### ကိုက်ညီမှု (Compliance) ✅
-- [ ] Data residency requirements met
-- [ ] Audit logging enabled
-- [ ] Compliance policies applied
-- [ ] Security baselines implemented
-- [ ] Regular security assessments
-- [ ] Incident response plan
+### စည်းမျဉ်းလိုက်နာမှု ✅
+- [ ] ဒေတာတည်နေရာဆိုင်ရာ လိုအပ်ချက်များကို ဖြည့်ဆည်းထားသည်
+- [ ] Audit မှတ်တမ်းတင်ခြင်းကို ဖွင့်ထားသည်
+- [ ] စည်းမျဉ်းလိုက်နာမှု policy များကို အသုံးချထားသည်
+- [ ] လုံခြုံရေးအခြေခံစံနှုန်းများကို အကောင်အထည်ဖော်ထားသည်
+- [ ] လုံခြုံရေးဆိုင်ရာ အကဲဖြတ်မှုများကို ပုံမှန်ပြုလုပ်သည်
+- [ ] ဖြစ်ရပ်တုံ့ပြန်ရေးအစီအစဉ် ရှိသည်
 
-## စွမ်းဆောင်ရည် စမ်းသပ်ချက်များ
+## စွမ်းဆောင်ရည် စံနှုန်းများ
 
-### ယေဘုယျ ထုတ်လုပ်ရေး မီထရစ်များ
+### ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် နမူနာပစ်မှတ်များ
 
-| မီထရစ် | အလားတူ သတ်မှတ်ချက် | မော်နီတာနေရာ |
+ဤအရာများသည် သဘောတူညှိနှိုင်းပြီး load test လုပ်ရန် နမူနာ SLO များသာဖြစ်ပြီး တိုင်းတာထားသော စံနှုန်း သို့မဟုတ် အာမခံချက် မဟုတ်ပါ။ တုံ့ပြန်ချိန်သည် model/၏ output အရှည်အပေါ် မူတည်ပြီး လစဉ် token အသုံးစရိတ်သည် token အရေအတွက်တစ်ခုတည်းမဟုတ်ဘဲ အသုံးပြုမှုပမာဏနှင့် ဈေးနှုန်းများအပေါ် မူတည်သည်။
+
+| မက်ထရစ် | ပစ်မှတ် | စောင့်ကြည့်ခြင်း |
 |--------|--------|------------|
-| **တုံ့ပြန်ချိန်** | < 2 seconds | Application Insights |
-| **ရရှိနိုင်မှု** | 99.9% | Uptime monitoring |
-| **အမှားနှုန်း** | < 0.1% | Application logs |
-| **Token အသုံးပြုမှု** | < $500/month | Cost management |
-| **တပြိုင်နက် အသုံးပြုသူများ** | 1000+ | Load testing |
-| **ပြန်လည်ရရှိချိန်** | < 1 hour | Disaster recovery tests |
+| **တုံ့ပြန်ချိန်** | < ၂ စက္ကန့် | Application Insights |
+| **ရရှိနိုင်မှု** | 99.9% | အွန်လိုင်းရှိမှု စောင့်ကြည့်ခြင်း |
+| **အမှားဖြစ်နှုန်း** | < 0.1% | အက်ပ်လီကေးရှင်းမှတ်တမ်းများ |
+| **Model အသုံးစရိတ်** | < $500/လ (နမူနာဘတ်ဂျက်) | ကုန်ကျစရိတ် စီမံခန့်ခွဲမှု |
+| **တစ်ပြိုင်နက် အသုံးပြုသူများ** | 1000+ | Load testing |
+| **ပြန်လည်ရယူချိန်** | < ၁ နာရီ | ဘေးအန္တရာယ်မှ ပြန်လည်ရယူခြင်း စမ်းသပ်မှုများ |
 
-### Load Testing
+### ဝန်တင်စမ်းသပ်ခြင်း
+
+အောက်ပါသည် ဝန်တင်စမ်းသပ်မှု script အတွက် interface အကြမ်းဖျင်းဖြစ်သည် **သင်ကိုယ်တိုင် အကောင်အထည်ဖော်ရမည်**; ဤ repository တွင် မပါဝင်ပါ `scripts/load_test.py`. သင်ရွေးချယ်ထားသော ဝန်တင်စမ်းသပ်ကိရိယာတွင် မလုပ်ဆောင်မီ request payload များ၊ authentication၊ ကိုယ်စားပြု workload များ၊ percentile latency/နှင့် error assertion များ၊ အသုံးစရိတ်ကန့်သတ်ချက်တို့ကို သတ်မှတ်ပါ-
 
 ```bash
-# AI အပလီကေးရှင်းများအတွက် ဖိအား (load) စမ်းသပ်ရေး စကရစ်ပ့်
+# Load testing script for AI applications
 python scripts/load_test.py \
   --endpoint https://your-ai-app.azurewebsites.net \
   --concurrent-users 100 \
@@ -927,182 +869,296 @@ python scripts/load_test.py \
   --ramp-up 60
 ```
 
-## 🤝 အသိုင်းအဝိုင်း မှ အကောင်းဆုံး လမ်းများ
+## 🤝 အသိုင်းအဝိုင်း၏ အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ
 
-Microsoft Foundry Discord အသိုင်းအဝိုင်း၏ အကြံပေးချက်များအပေါ် အခြေခံ၍ -
+Microsoft Foundry Discord အသိုင်းအဝိုင်းထံမှ တုံ့ပြန်ချက်များအပေါ် အခြေခံထားသည်-
 
-### အသိုင်းအဝိုင်းမှ ထိပ်တန်း အကြံပြုချက်များ
+### အသိုင်းအဝိုင်းမှ အကြံပြုချက်များ-
 
-1. **သေးစွာ စတင်ပြီး တဖြည်းဖြည်း တိုးချဲ့ပါ။** အခြေခံ SKU များနှင့် စတင်ပြီး အသုံးပြုမှုအပေါ်မူတည်၍ တိုးချဲ့ပါ
-2. **အားလုံးကို မော်နီတာ လုပ်ပါ။** ပထမနေ့စမှ စုံလင်သည့် မော်နီတာအားဖွဲ့စည်းပါ
-3. **လုံခြုံရေးကို အော်တိုမိတ်လုပ်ပါ။** တူညီသော လုံခြုံရေးအချိုးအစားအတွက် infrastructure as code ကို အသုံးပြုပါ
-4. **စမ်းသပ်မှုကို စုံစမ်းပါ။** သင့် pipeline အတွင်း AI-အထူး စမ်းသပ်မှုများ ထည့်ပါ
-5. **ကုန်ကျစရိတ် အတွက် ကြိုတင်အစီအစဉ် ပြုစုပါ။** token အသုံးပြုမှုကို မျက်နှာပြင်တင်စောင့်ကြည့်ပြီး budget alerts များ စတင် ဆောင်ရွက်ပါ
+1. **အနည်းငယ်မှ စတင်၍ တဖြည်းဖြည်း တိုးချဲ့ပါ**: အခြေခံ SKU များဖြင့် စတင်ပြီး အမှန်တကယ်အသုံးပြုမှုအပေါ် မူတည်၍ တိုးချဲ့ပါ
+2. **အရာအားလုံးကို စောင့်ကြည့်ပါ**: ပထမနေ့ကတည်းက ပြည့်စုံသော စောင့်ကြည့်မှုကို စနစ်ထည့်သွင်းပါ
+3. **လုံခြုံရေးကို အလိုအလျောက်လုပ်ဆောင်ပါ**: လုံခြုံရေးကို တစ်သမတ်တည်းဖြစ်စေရန် infrastructure as code ကို အသုံးပြုပါ
+4. **သေချာစွာ စမ်းသပ်ပါ**: သင့် pipeline တွင် AI အထူးပြုစမ်းသပ်မှုများ ထည့်သွင်းပါ
+5. **ကုန်ကျစရိတ်အတွက် ကြိုတင်စီစဉ်ပါ**: token အသုံးပြုမှုကို စောင့်ကြည့်ပြီး ဘတ်ဂျက်သတိပေးချက်များကို စောစီးစွာ သတ်မှတ်ပါ
 
-### ရှောင်ကြဉ်သင့်သော အသားတင် လက်မှတ်များ
+### ရှောင်ရှားရမည့် အဖြစ်များသော အမှားများ-
 
-- ❌ ကုဒ်အတွင်း API keys များကို တိုက်ရိုက် ထည့်သွင်းထားခြင်း
-- ❌ သင့်လျော်သော မော်နီတာ မတပ်ဆင်ခြင်း
-- ❌ ကုန်ကျစရိတ် tối ưu အလေးမထားခြင်း
-- ❌ ကာလရှည် မအောင်မြင်မှု စက်လည်မှု ကို စမ်းသပ်မထားခြင်း
-- ❌ health checks မပါဘဲ တင်သွင်းခြင်း
+- ❌ API key များကို code ထဲတွင် တိုက်ရိုက်ထည့်ခြင်း
+- ❌ သင့်လျော်သော စောင့်ကြည့်မှုကို စနစ်ထည့်သွင်းရန် ပျက်ကွက်ခြင်း
+- ❌ ကုန်ကျစရိတ် ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ခြင်းကို လျစ်လျူရှုခြင်း
+- ❌ ချို့ယွင်းမှုဖြစ်နိုင်သည့် အခြေအနေများကို မစမ်းသပ်ခြင်း
+- ❌ health check များမပါဘဲ deploy လုပ်ခြင်း
 
-## AZD AI CLI ဆုံးဖြတ်ချက်များနှင့် Extension များ
+## AZD AI CLI command များနှင့် extension များ
 
-AZD သည် ထုတ်လုပ်ရေး AI အလုပ်စဉ်များကို ပိုမိုလွယ်ကူစေရန် AI-အထူး command များနှင့် extension များ တိုးချဲ့နေသည်။ ဤကိရိယာများက ဒေသီယဖွံ့ဖြိုးမှုနှင့် ထုတ်လုပ်ရေး deployment များအကြား အပြွန်ကို ဖြည်းဖြည်းချေဖျက်ပေးသည်။
+AZD တွင် ထုတ်လုပ်မှုပတ်ဝန်းကျင်ရှိ AI workflow များကို လွယ်ကူချောမွေ့စေသည့် AI သီးသန့် command များနှင့် extension များ တိုးပွားလာနေသည်။ ဤကိရိယာများသည် AI workload များအတွက် ဒေသတွင်းဖွံ့ဖြိုးရေးနှင့် ထုတ်လုပ်မှုပတ်ဝန်းကျင်သို့ deploy လုပ်ခြင်းကြားရှိ ကွာဟချက်ကို ဖြည့်ဆည်းပေးသည်။
 
-### AI အတွက် AZD Extension များ
+> **Foundry GA အပ်ဒိတ် (2026-11-09):** ဤ `microsoft.foundry` bundle သည် **1.0 / အထွေထွေရရှိနိုင်မှုအဆင့်သို့** တွင် [၂၀၂၆ ခုနှစ်၊ နိုဝင်ဘာ ၅ ရက်](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)တွင် ရောက်ရှိခဲ့သည်။ ဤ workflow အတွက် **`azd >= 1.37.0`** ကို အသုံးပြုပါ။ ယခင် `azd 1.37.2`၊ agents beta.23 နှင့် evaluations beta.2 တို့၏ သုံးသပ်ချက်ကို လက်ရှိ bundle ဗားရှင်းအဖြစ်မဟုတ်ဘဲ migration မှတ်တမ်းအဖြစ် အောက်တွင် ဆက်လက်ဖော်ပြထားသည်။ ဤသည်မှာ documentation/အရင်းအမြစ်များကို သုံးသပ်ခြင်းသာဖြစ်ပြီး၊ တိုက်ရိုက် deployment ကို အတည်ပြုခြင်း သို့မဟုတ် ရွေးချယ်အသုံးပြုနိုင်သည့် extension၊ API သို့မဟုတ် preview feature အားလုံး GA ဖြစ်ပြီဟု ဆိုလိုခြင်းမဟုတ်ပါ။
 
-AZD သည် AI-အထူး စွမ်းရည်များ ထည့်သွင်းရန် extension စနစ်ကို အသုံးပြုသည်။ extension များကို 설치နှင့် စီမံရန်:
+### AI အတွက် AZD extension များ
+
+AI သီးသန့်လုပ်ဆောင်နိုင်စွမ်းများ ထည့်သွင်းရန် AZD သည် extension စနစ်ကို အသုံးပြုသည်။ Extension များကို အောက်ပါအတိုင်း ထည့်သွင်းပြီး စီမံခန့်ခွဲပါ-
 
 ```bash
-# ရနိုင်သည့် တိုးချဲ့မှုများအားလုံးကို စာရင်းပြပါ (AI အပါအဝင်)
+# List all available extensions (including AI)
 azd extension list
 
-# ထည့်သွင်းထားသော တိုးချဲ့မှုများ၏ အသေးစိတ်ကို စစ်ဆေးပါ
-azd extension show azure.ai.agents
+# Inspect installed versions
+azd version
+azd ext list --installed
 
-# Foundry agents တိုးချဲ့မှုကို ထည့်သွင်းပါ
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle
+azd ext install microsoft.foundry
 
-# fine-tuning တိုးချဲ့မှုကို ထည့်သွင်းပါ
+# Install the separate Foundry evaluations extension
+azd extension install azure.ai.evaluations
+
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# စိတ်ကြိုက် မော်ဒယ်များ တိုးချဲ့မှုကို ထည့်သွင်းပါ
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# ထည့်သွင်းထားသော တိုးချဲ့မှုများအားလုံးကို မြှင့်တင်ပါ
-azd extension upgrade --all
+# Upgrade the Foundry bundle
+azd ext upgrade microsoft.foundry
 ```
 
-**ရနိုင်သော AI extension များ:**
+**ရရှိနိုင်သော AI extension များ:**
 
 | Extension | ရည်ရွယ်ချက် | အခြေအနေ |
 |-----------|---------|--------|
-| `azure.ai.agents` | Foundry Agent Service ကို စီမံခန့်ခွဲခြင်း | Preview |
-| `azure.ai.skills` | ပြန်လည်အသုံးပြုနိုင်သော agent skills များ | Preview |
-| `azure.ai.connections` | Foundry connections (ဒေတာရင်းမြစ်များ၊ ကိရိယာများ) | Preview |
-| `azure.ai.finetune` | Foundry မော်ဒယ် fine-tuning | Preview |
-| `azure.ai.models` | Foundry စိတ်ကြိုက် မော်ဒယ်များ | Preview |
-| `azure.coding-agent` | Coding agent ဖန်တီးမှု ထိန်းချုပ်မှု | Available |
+| `microsoft.foundry` | အောက်တွင်ဖော်ပြထားသော အဓိက extension ခုနစ်ခုကို ထည့်သွင်းပေးသည့် meta-package; ကိုယ်ပိုင် command group မရှိ | GA bundle 1.0 |
+| `azure.ai.agents` | `azd ai agent`: agent စနစ်ထည့်သွင်းခြင်း၊ ဒေသတွင်းလုပ်ဆောင်ခြင်းနှင့် လုပ်ငန်းဆောင်ရွက်မှုများ | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.connections` | `azd ai connection`: project ချိတ်ဆက်မှုများ | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.inspector` | `azd ai inspector`: ဒေသတွင်း Agent Inspector UI | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.projects` | `azd ai project`: project အရင်းအမြစ်များနှင့် model deployment များ | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.routines` | `azd ai routine`: အချိန်ဇယားများနှင့် trigger များ | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.skills` | `azd ai skill`: ပြန်လည်အသုံးပြုနိုင်သော အပြုအမူဆိုင်ရာ လမ်းညွှန်ချက်များ | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.toolboxes` | `azd ai toolbox`: ဗားရှင်းသတ်မှတ်ထားသော tool စုစည်းမှုများ | ပါဝင်သည်; သီးခြားဗားရှင်းသတ်မှတ်ထားသည် |
+| `azure.ai.evaluations` | အကဲဖြတ်မှု dataset များ၊ evaluator များ၊ eval group များနှင့် run များ | သီးခြားထည့်သွင်းရမည်/ဖြန့်ချိမှု |
+| `azure.ai.dataset` | Dataset မှတ်ပုံတင်ခြင်းနှင့် ဗားရှင်းသတ်မှတ်ခြင်း | သီးခြားထည့်သွင်းရမည်/ဖြန့်ချိမှု |
+| `azure.ai.finetune` | Foundry model ကို fine-tune လုပ်ခြင်း | သီးခြားထည့်သွင်းရမည်/ဖြန့်ချိမှု |
+| `azure.ai.models` | Foundry custom model များ | သီးခြားထည့်သွင်းရမည်/ဖြန့်ချိမှု |
 
-> `azure.ai.agents` extension သည် လျင်မြန်စွာ တိုးတက်နေပါသည်။ ဤသင်တန်းကို `0.1.40-preview` နောက်ဆုံးပေါ်နှင့် သက်မှတ်ထားပါသည်။ နောက်ဆုံး command အစုကို ယူရန် `azd extension upgrade --all` ကို ဆောင်ရွက်ပြီး သင့်မှာထည့်ထားသော ဗားရှင်းကို အတည်ပြုရန် `azd extension show azure.ai.agents` ကို ဆောင်ရွက်ပါ။
+တစ်ခုချင်းစီ `azure.ai.agents` ကို ထည့်သွင်းခြင်းကို ဆက်လက်ပံ့ပိုးထားပြီး ၎င်းတို့၏ လိုအပ်သော dependency များကိုလည်း ထည့်သွင်းပေးသည်; ဤသင်တန်း၏ GA workflow အတွက် မူလရွေးချယ်စရာမှာ bundle ဖြစ်သည်။ Bundle ၏ GA အခြေအနေသည် ၎င်းတွင်ပါဝင်သည့် အစိတ်အပိုင်းများ၏ ရွေးချယ်နိုင်သော feature များကို အားလုံးဖြန့်ချိပြီးဖြစ်သည်ဟု အာမခံခြင်းမဟုတ်ပါ။ ကြည့်ရန် [extension များ ထုပ်ပိုးခြင်းနှင့် အတည်ပြုခြင်း](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions) နှင့် အသုံးမပြုမီ ထည့်သွင်းထားသော command များ၏ အကူအညီကို စစ်ဆေးပါ။
 
-**`skills` နဲ့ `connections` အကြောင်း အသေးစိတ် ဘာလဲ?**
+> ပထမဆုံး အဓိက CLI ကို `azd update` သို့မဟုတ် သင့်လျော်သော [တပ်ဆင်မှု/အပ်ဒိတ်နည်းလမ်း](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)ဖြင့် အဆင့်မြှင့်ပြီးနောက် `azd ext upgrade microsoft.foundry`ကို လုပ်ဆောင်ပါ။ သီးခြားထည့်သွင်းထားသော evaluations များကို လိုအပ်သလို `azd ext upgrade azure.ai.evaluations`ဖြင့် သီးခြားအပ်ဒိတ်လုပ်ပါ။ အဓိက `azd upgrade` command မရှိပါ။ ထုတ်လုပ်မှုပတ်ဝန်းကျင်ရှိ automation တွင် သီးခြားဗားရှင်းသတ်မှတ်ထားသော extension များကို မှတ်တမ်းတင်ပြီး ပြန်လည်သုံးသပ်ပါ; အဆင့်မြှင့်ခြင်းသည် ယခင် configuration ကို အလိုအလျောက် ပြောင်းရွှေ့ပေးမည်မဟုတ်ပါ။
 
-agent ကိရိယာများနှင့်အတူပေါ်ပေါက်လာသည့် နှစ်ခုသော preview extension များရှိပြီး၊ ကိုယ့်ကိုယ်ကို စတင်လေ့လာနေသူတစ်ဦးအနေဖြင့် တောင်သိသင့်သည်။
+### မကြာသေးမီက ထွက်ရှိမှု အပြောင်းအလဲများနှင့် ပြင်ဆင်ချက်များ
 
-- **`azure.ai.skills`** — “skill” ဆိုသည်မှာ ပြန်လည်အသုံးပြုနိုင်သော စွမ်းရည်တစ်ခုဖြစ်သည် (ထုပ်ပိုးထားသော ကိရိယာ သို့မဟုတ် အပြုအမူ) ကို agent များတွင် ထပ်မံရေးသားခြင်း မဖြစ်စေရန် တစ်ခါတည်း တပ်ဆင်နိုင်သည်။ ဥပမာ "စာရွက်စာတမ်းကို ရှာဖွေပါ" သို့မဟုတ် "မှာယူမှုကို ကြည့်ပါ" ဆိုသည့် skill များကို တစ်ကြိမ် သတ်မှတ်ထားပြီး agent အများသို့ ပြန်လည်အသုံးပြုနိုင်သည်။ ယင်းသည် multi-agent စနစ်များကို (အခန်း 5) တူညီစေပြီး copy-paste ဖြင့် ဖြစ်ပေါ်သော ပြဿနာများကို ရှောင်ရှားစေသည်။
-- **`azure.ai.connections`** — “connection” ဆိုသည်မှာ သင့် Foundry project မှ agent များ လိုအပ်သော ပြင်ပ အရင်းအမြစ်တစ်ခုသို့ စီမံထားသော ချိတ်ဆက်မှုတစ်ခုဖြစ်သည်—ဒေတာရင်းမြစ် (ဥပမာ Azure AI Search), ကိရိယာ endpoint သို့မဟုတ် အခြားဝန်ဆောင်မှုတစ်ခု။ Connections များက agent များ ဘယ်နေရာကနေ ဘယ်လို ဒေတာ ရယူမလဲ ဆိုတာကို စုစည်းပေးသဖြင့် credential များနှင့် endpoint များကို code အတွင်း ပျက်ပြားနေခြင်း မဖြစ်အောင် တစ်နေရာတည်းမှာ အုပ်ချုပ်နိုင်သည်။
+| ထွက်ရှိမှု | ဤသင်တန်းအတွက် ပြောင်းလဲသည့်အချက်များ |
+|---------|------------------------------|
+| `microsoft.foundry` 1.0 GA (2026-11-05) | extension ခုနစ်ခုပါ bundle ကို မူလရွေးချယ်စရာအဖြစ် အသုံးပြုပါ၊ agent/deployment ဆက်တင်များကို `azure.yaml`တွင် ထားပါ၊ Agent Inspector ဖြင့် ဒေသတွင်းစမ်းသပ်ပြီး အဝေးရှိ Foundry build အတွက် code ကို upload လုပ်ပါ။ Evaluations များကို သီးခြားထည့်သွင်းပြီး CI runner များတွင် လိုအပ်သော extension များကို ထပ်မံထည့်သွင်းပါ။ |
+| `azd 1.37.0` | တည်ငြိမ်သော deployment-preview API များကို ထည့်သွင်းပြီး extension ပြင်ဆင်မှုများက သက်ဆိုင်မှုမရှိသော `azure.yaml` ဆက်တင်များကို ပြန်ရေးသည့် ပြဿနာကို ပြင်ဆင်သည်။ |
+| `azd 1.37.1` | extension များတစ်လျှောက် Ctrl+C ကို မှန်ကန်စွာ လက်ဆင့်ကမ်းပေးပြီး ပယ်ဖျက်မှု/ကြောင့် ဖြစ်ပေါ်သော timeout များကို အထွေထွေချို့ယွင်းမှုများနှင့် ခွဲခြားပြသည်။ |
+| `azd 1.37.2` | provisioning အတည်ပြုခြင်းကို ပိုမိုကောင်းမွန်စေသည်- အရေးကြီးသတိပေးချက်များတွင် မူလအားဖြင့် **မလုပ်ပါ**, ဟု သတ်မှတ်ထားပြီး၊ အတည်ပြုချက်မရပါက လူမပါဘဲလုပ်ဆောင်သည့် run များတွင် မအောင်မြင်စေသည်။ ထို့အပြင် ပယ်ဖျက်သည့်အခါ provision ပြီးနောက် hook များကို ကျော်သွားသည်။ Deployment Stacks deny list များတွင် environment တန်ဖိုးများ မဖြေရှင်းနိုင်သည့် alpha feature ဖွင့်ထားစဉ်ဖြစ်ပွားသော ပြဿနာကိုလည်း ပြင်ဆင်သည်။ |
+| Agents `beta.22` | evaluation ကို `azd ai eval`သို့ ပြောင်းရွှေ့ပြီး optimization ကို GA v1 API သို့ ပြောင်းလဲကာ အများကိန်းဖြင့် `toolboxes`လိုအပ်စေသည်။ managed-harness၊ voice နှင့် အချိန်ကြာမြင့်စွာလုပ်ဆောင်သည့် preview opt-in များကိုလည်း သီးခြားခွဲထားသည်။ environment အလိုက် model ရွေးချယ်ခြင်းနှင့် toolbox authentication ဆိုင်ရာ ပြဿနာများကို ပြင်ဆင်သည်။ |
+| Agents `beta.23` | ကို ဖော်ပြပေးသည်; A2A 0.3 answer output၊ မမှန်ကန်သော prompt-agent path `init --harness`များ၊ infrastructure layer များအကြားရှိ module များ၊ activation-timeout ရှာဖွေစစ်ဆေးမှုများနှင့် developer RBAC သတိပေးချက်များကို ဆက်လက်ထိန်းသိမ်းထားသည့် ပြဿနာများကို ပြင်ဆင်သည်။/။ |
+| Evaluations `beta.2` | camelCase evaluation configuration ကို လိုအပ်စေပြီး static/simulated conversation ဖန်တီးခြင်းနှင့် ဒေသတွင်းဖိုင်ကို အတိအလင်း source အဖြစ်သတ်မှတ်ခြင်းတို့ကို ထည့်သွင်းသည်။ ထို့အပြင် dataset identity/ဗားရှင်းကို ကိုင်တွယ်ပုံ၊ quality-gate အရေအတွက်နှင့် မအောင်မြင်သော run များ၏ ရှာဖွေစစ်ဆေးမှုဆိုင်ရာ ပြဿနာများကို ပြင်ဆင်သည်။ |
 
-ပထမ agents များကို တင်သွင်းရန် အတွက် ဤ extension များ မပါဘဲရပါတယ်—သင်လေ့လာစဉ် `azure.ai.agents` အားသာ အသုံးပြုပါ။ agent များအကြား တူညီသော ကိရိယာကို ထပ်ထပ်အသုံးပြုနေပါက `skills` ကို အသုံးပြုရန် စဉ်းစားပါ၊ agent အနည်းငယ်က တူညီသော ဒေတာရင်းမြစ်ကို မျှဝေနေပါက `connections` ကို အသုံးပြုပါ။
+agent activation timeout ဖြစ်ခြင်းသည် deployment မအောင်မြင်ကြောင်း **မ** သက်သေပြပါ။ ထပ်မံကြိုးစားမီ ကြိုးစားခဲ့သည့် ဗားရှင်းနှင့် ၎င်း၏အခြေအနေကို စစ်ဆေးပါ။ provisioning အောင်မြင်သော်လည်း developer RBAC သတိပေးချက်များ ဆက်ရှိနေနိုင်သည်; ထို developer အဖြစ် အသုံးမပြုမီ ပျောက်ဆုံးနေသော access ကို ဖြေရှင်းပါ။
 
-### `azd ai agent init` ဖြင့် Agent ပရောဂျက် စတင်ဖန်တီးခြင်း
+အထက်ပါ beta အတန်းများသည် ယခင်ပြင်ဆင်ချက်များနှင့် migration နယ်နိမိတ်များကို ဖော်ပြခြင်းသာဖြစ်ပြီး၊ project အသစ်များကို ထိုဗားရှင်းများတွင် မဖြစ်မနေ ချိတ်ထားရန်ဆိုလိုခြင်းမဟုတ်ပါ။
 
-`azd ai agent init` command သည် Microsoft Foundry Agent Service နှင့် ပေါင်းစည်းထားသည့် ထုတ်လုပ်ရေးအဆင်သင့် AI agent ပရောဂျက် တစ်ခုကို scaffolding ဖန်တီးပေးသည်။
+ရင်းမြစ်များ- [Foundry GA ကြေညာချက်](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/), [AZD ထွက်ရှိမှုများ](https://github.com/Azure/azure-dev/releases), [agents beta.23 ထွက်ရှိမှု](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [agents beta.22 migration](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22)နှင့် [evaluations beta.2 ထွက်ရှိမှု](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
+
+**bundle တွင် ပါဝင်သော `skills` နှင့် `connections` extension များသည် ဘာတွေလဲ?**
+
+၎င်းတို့ကို အဓိက bundle နှင့်အတူ ထည့်သွင်းထားသော်လည်း ရည်ရွယ်ချက်ချင်း မတူညီပါ-
+
+- **`azure.ai.skills`** — **skill** သည် agent များအတွက် ပြန်လည်အသုံးပြုနိုင်သော အပြုအမူဆိုင်ရာ လမ်းညွှန်ချက်များကို စုစည်းထားသည်။ စစ်ဆေးအတည်ပြုပြီးသော ညွှန်ကြားချက်များကို ကူးယူမည့်အစား agent များအကြား မျှဝေပါ။ skill တစ်ခုတည်းဖြင့် tool ကို အကောင်အထည်ဖော်ပေးခြင်း သို့မဟုတ် ဒေတာအသုံးပြုခွင့်ပေးခြင်း မရှိပါ; tool လုပ်ဆောင်မှုအတွက် toolbox နှင့် application code ကို အသုံးပြုပါ။
+- **`azure.ai.connections`** — **connection** ဆိုသည်မှာ သင့် agent များလိုအပ်သည့် ပြင်ပအရင်းအမြစ်—ဥပမာ ဒေတာရင်းမြစ်တစ်ခု (ဖြစ်သည့် Azure AI Search)၊ tool endpoint သို့မဟုတ် အခြားဝန်ဆောင်မှု—သို့ သင့် Foundry project မှ စီမံခန့်ခွဲထားသော ချိတ်ဆက်မှုဖြစ်သည်။ Connection များက *ဘယ်နေရာမှ* နှင့် *ဘယ်လို* agent များက ဒေတာကို အသုံးပြုသည်ကို တစ်စုတစ်စည်းတည်း စီမံပေးသဖြင့် credential များနှင့် endpoint များကို code အနှံ့ ဖြန့်ထားမည့်အစား စည်းမျဉ်းစည်းကမ်းဖြင့် စီမံနိုင်သော တစ်နေရာတည်းတွင် ထားနိုင်သည်။
+
+သင်၏ ပထမဆုံး agent ကို deploy လုပ်ရန် bundle ပါ စွမ်းရည်အားလုံးကို configure လုပ်ရန် မလိုအပ်ပါ။ agent များအကြား အပြုအမူဆိုင်ရာ လမ်းညွှန်ချက်များ မျှဝေလိုသည့်အခါ skill များကို၊ ပြင်ပအရင်းအမြစ်များ မျှဝေလိုသည့်အခါ connection များကို အသုံးပြုပါ။
+
+### အသုံးပြု၍ Agent Project များ စတင်ပြင်ဆင်ခြင်း `azd ai agent init`
+
+ဤ `azd ai agent init` command သည် Microsoft Foundry agent project အတွက် အခြေခံပုံစံကို ဖန်တီးပေးသည်။ Python 3.13+ နှင့် လက်ရှိ uv ကို အသုံးပြုသည့် လုပ်ဆောင်နိုင်သော code-deployment ဥပမာအတွက် [GA hosted-agent လမ်းညွှန်](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)ကို လိုက်နာပါ။ အောက်ပါ command များသည် ၎င်းအစား **သင့်ကိုယ်ပိုင်** လက်ရှိ `azure.yaml` project template ကို အသုံးပြုခြင်းကို ဥပမာပြထားသည်; အမည်ဖော်ပြထားသော ဒေသတွင်း template ကို ဤသင်တန်းတွင် မပေးထားပါ-
 
 ```bash
-# အေးဂျင့် မက်နီဖက်မှ အေးဂျင့် ပရောဂျက်အသစ်ကို စတင်ဖန်တီးပါ
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize a new agent project from a local project template
+azd ai agent init --template ./templates/support-agent/azure.yaml
 
-# တိကျသော Foundry ပရောဂျက်ကို စတင်ဖန်တီးပြီး ပစ်မှတ်ထားပါ
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Initialize and target a specific Foundry project
+azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <foundry-project-id>
 
-# စိတ်ကြိုက် source ဖိုလ်ဒါကို သတ်မှတ်၍ စတင်ဖန်တီးပါ
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
-
-# Container Apps ကို ဟိုစ် အဖြစ် ပစ်မှတ်ထားပါ
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt the template into a different directory
+azd ai agent init --template ./templates/support-agent/azure.yaml --src ./agents/my-agent
 ```
 
-**အဓိက flag များ:**
+**အရေးကြီးသော flag များ:**
 
-| Flag | ဖေါ်ပြချက် |
+| Flag | ဖော်ပြချက် |
 |------|-------------|
-| `-m, --manifest` | ပရောဂျက်တွင် ထည့်ရန် agent manifest ၏ လမ်းကြောင်း သို့မဟုတ် URI |
-| `-p, --project-id` | သင့် azd ပတ်ဝန်းကျင်အတွက် Microsoft Foundry ရှိပြီးသား Project ID |
-| `-s, --src` | agent ဖော်ပြချက်ကို ဒေါင်းလုဒ်လုပ်ရန် ဒါရိုက်တာရီ (ပုံမှန်အားဖြင့် `src/<agent-id>`) |
-| `--host` | ပုံမှန် host ကို အစားထိုးရန် (ဥပမာ `containerapp`) |
-| `-e, --environment` | အသုံးပြုမည့် azd ပတ်ဝန်းကျင် |
+| `-t, --template` | ဖိုင်လမ်းကြောင်း သို့မဟုတ် ပံ့ပိုးထားသော GitHub URI ဖြစ်ပြီး `azure.yaml` project document တစ်ခုကို ညွှန်ပြသည် |
+| `-p, --project-id` | သင့် azd environment အတွက် ရှိပြီးသား Microsoft Foundry Project ID |
+| `-s, --src` | ဖန်တီးထားသော agent များအတွက် source directory သို့မဟုတ် project ကို အသုံးပြုရန် လက်ခံသည့်အခါ target directory |
+| `--deploy-mode code` | ဒေသတွင်း container တည်ဆောက်မည့်အစား အဝေးရှိ Foundry build အတွက် source ကို upload လုပ်ပါ |
+| `--model-deployment` | စတင်ပြင်ဆင်ချိန်တွင် အမည်ပေးထားသော ရှိပြီးသား model deployment ကို ပြန်လည်အသုံးပြုပါ |
+| `--kind` | အမည်ပေးထားသော `hosted`, `prompt`သို့မဟုတ် preview `prompt-voice` agent တစ်ခုကို စတင်ပြင်ဆင်ပါ |
+| `--harness` | ရွေးချယ်နိုင်သော execution harness for `--kind prompt`; preview opt-in လိုအပ်သည် |
+| `-e, --environment` | အသုံးပြုမည့် azd environment |
 
-**ထုတ်လုပ်ရေး အကြံပေးချက်**: `--project-id` ကိုအသုံးပြု၍ ရှိပြီးသား Foundry project တစ်ခုနှင့် တိုက်ရိုက် ချိတ်ဆက်ပါ၊ သင့် agent ကုဒ်နှင့် ကောင်းကင်အရင်းအမြစ်များကို အစပိုင်းမှတည်းချိတ်ထားပါ။
+`--manifest`/`-m` သည် အသုံးမပြုရန် အကြံပြုထားသော alias ဖြစ်ပြီး `--template`/`-t`နှင့် အစားထိုးထားသည်; flag အမည်ပြောင်းရုံဖြင့် ယခင် manifest ကို လက်ရှိ project document အဖြစ် ပြောင်းမပေးပါ။ `--host containerapp` သည် လက်ရှိ agent-init flag မဟုတ်ပါ။ ပုံမှန် Container Apps application တစ်ခုအတွက် `azd init --template` ကို အသုံးပြုပြီး `host: containerapp`.
 
-### Agent လည်ပတ်မှု အသက်တာ စီမံခြင်း
+ကို ကြေညာထားသော template ကို ရွေးပါ။ `azure.ai.project` service တစ်ခုတည်းသာ အတိအကျပါရှိသည့် project ရှိပြီးသားဖြစ်ပါက `azd ai agent add support-agent --file ./agents/support-agent.yaml` သည် provisioning သို့မဟုတ် deploying မလုပ်ဘဲ တိုက်ရိုက် agent definition တစ်ခုကို ထည့်ပေးခြင်း သို့မဟုတ် အပ်ဒိတ်လုပ်ခြင်းဖြစ်သည်။ Runtime command များသည် ယခင်ပုံစံဖြစ်သော implicit `agent.yaml`/AgentManifest နှင့် nested service `config:` definition များကို လက်မခံပါ; ၎င်းတို့ကို လက်ရှိ `azure.ai.agent` service သို့ ပြောင်းရွှေ့ပါ။ init က `cd` နောက်တစ်ဆင့်ကို ပြသလျှင် `azd up`မလုပ်မီ ၎င်းကို လုပ်ဆောင်ပါ- init သည် သင့် shell ၏ လက်ရှိ directory ကို မပြောင်းပါ။
 
-`init` အပြင် `azure.ai.agents` extension သည် hosted agent တစ်ရပ်၏ အသက်တာ စပစ္စည်းအတွက် စမ်းသပ်ခြင်း၊ အကဲဖြတ်ခြင်း၊ ညှိနှိုင်းခြင်း နှင့် ပင်ပန်းမီသည့်အချိန်တွင် ပယ်ချခြင်း အပါအဝင် command များ နှင့် ပံ့ပိုးမှု ပေးသည်။
+**ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် အကြံပြုချက်**: ကို အသုံးပြုပါ `--project-id` သင့် agent code နှင့် cloud အရင်းအမြစ်များကို အစကတည်းက ချိတ်ဆက်ထားစေရန် ရှိပြီးသား Foundry project သို့ တိုက်ရိုက်ချိတ်ဆက်ပါ။
+
+#### ရွေးချယ်နိုင်သော Preview Feature များ
+
+Managed harness၊ voice နှင့် ကြာရှည်လုပ်ဆောင်သည့် invocation တို့ကို မူလအားဖြင့် သီးခြားစီ ပိတ်ထားသည်။ လိုအပ်သည့် feature အတွက် သက်ဆိုင်ရာ switch ကိုသာ **shell/CI process ပတ်ဝန်းကျင်တွင်**, နှင့်အတူ မသတ်မှတ်ဘဲ `azd env set`:
+
+| Feature | Process ပတ်ဝန်းကျင် variable |
+|---------|------------------------------|
+| Managed harness (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
+| Voice (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
+| ကြာရှည်လုပ်ဆောင်သည့် invocation | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
+
+ဥပမာအားဖြင့် သက်ဆိုင်ရာ command ကို မလုပ်ဆောင်မီ Bash တွင် `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` သို့မဟုတ် PowerShell တွင် `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` ကို အသုံးပြုပါ။ Switch တစ်ခုဖွင့်ခြင်းသည် အခြား switch များကို ဖွင့်ပေးခြင်းမဟုတ်ပါ။ Preview switch များနှင့် ကန့်သတ်ချက်အားလုံးအတွက် [ထွက်ရှိထားသော agents README](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) ကို ကြည့်ပါ။
+
+### Agent Lifecycle ကို စီမံခန့်ခွဲခြင်း
+
+bundle ရှိ `azure.ai.agents` extension သည် ဒေသတွင်းစမ်းသပ်မှုနှင့် deploy လုပ်ထားသော agent များ၏ လုပ်ငန်းဆောင်ရွက်မှုများကို ပံ့ပိုးပေးသည်။ အရည်အသွေးတိုင်းတာရန် `azure.ai.evaluations` ကို သီးခြားထည့်သွင်းပါ-
 
 ```bash
-# တပ်ဆင်ပြီးသား အေဂျင့်ကို ခေါ်ယူပြီး ဆာဗာ၏ တုံ့ပြန်ချိန်ကို ကြည့်ရှုပါ
-# (စုစုပေါင်း နောက်ကျချိန်နှင့် ပထမ ဘိုက်ရသည့် အချိန်)
+# Start the local agent and Agent Inspector (leave running)
+azd ai agent run
+
+# From a second terminal in the project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Invoke a deployed agent and view server response timing
+# (total latency and time to first byte)
 azd ai agent invoke
 
-# ပြောင်းလဲမီ လက်ရှိ endpoint သတ်မှတ်ချက်ကို ပြပါ
+# Show the live endpoint configuration before changing it
 azd ai agent endpoint show
 
-# အေဂျင့်အတွက် အကဲဖြတ် ဒေတာစုကို ဖန်တီးပါ
-azd ai agent eval generate --dataset ./eval/dataset.jsonl
-
-# သင်၏ အကဲဖြတ်ဒေတာအပေါ် အခြေခံ၍ အေဂျင့် ညွှန်ကြားချက်များကို အကောင်းဆုံးချိန်ညှိပါ
-# (agent project မှာ optimization_model တစ်ခု လိုအပ်သည်)
-azd ai agent optimize
-
-# ကုဒ်အခြေပြု ဟိုစ့်ထားသော အေဂျင့်၏ တပ်ဆင်ပြီးသား မူရင်းကို ဒေါင်းလုတ်ဆွဲပါ
-# (SHA-256 အတည်ပြုမှုနှင့်)
+# Download the deployed source of a code-based hosted agent
+# (with SHA-256 verification)
 azd ai agent code download
 
-# ဟိုစ့်ထားသော အေဂျင့်နှင့် ၎င်း၏ ဗားရှင်းများအားလုံးကို ဖျက်ပါ
-# (--force သည် လက်ရှိ ဖွင့်ထားသော session များကို ပိတ်ပစ်သည်)
+# Delete a hosted agent and all of its versions
+# (--force terminates active sessions)
 azd ai agent delete --force
 ```
 
-**အသက်တာလမ်းကြောင်း အကျဉ်းချုပ်:**
+**Lifecycle အကျဉ်းချုပ်:**
 
-| အဆင့် | Command | ထုတ်လုပ်ရေး အသုံးအရှိဆုံး |
+| အဆင့် | Command | ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အသုံးပြုပုံ |
 |-------|---------|----------------|
-| စမ်းသပ် | `azd ai agent invoke` | ထုတ်ဝေမှုမပြုမီ တုံ့ပြန်ချက်များကို စစ်ဆေး၍ latency ကို တိုင်းတာပါ |
-| စစ်ဆေး | `azd ai agent endpoint show` | endpoint auth/config ကို ပြန်ကြည့်ပါ; ချိုးကွဲမှုများကို အစောပိုင်း တွေ့ရှိနိုင်စေပါ |
-| တိုင်းတာ | `azd ai agent eval generate` | အမှန်တကယ် trace များမှ ပြန်လည်အသုံးချနိုင်သော အကဲဖြတ် စာရင်း တည်ဆောက်ပါ |
-| တိုးတက် | `azd ai agent optimize` | တိုင်းတာထားသော အရည်အသွေးအပေါ် instruction များကို ညှိနှိုင်းပါ |
-| ပြန်လည်ရယူ | `azd ai agent code download` | အတိအကျ deployment ထဲမှ source ကို audit/rollback အတွက် ရယူပါ |
-| ဖျက်သိမ်း | `azd ai agent delete --force` | agent နှင့် ၎င်း၏ ဗားရှင်းများကို သန့်ရှင်းစွာ ဖျက်ပေးပါ |
+| ဒေသတွင်းစမ်းသပ်မှု | `azd ai agent run`, ထို့နောက် `azd ai agent invoke --local "Test prompt"` | deployment မလုပ်မီ request နှင့် response များကို စစ်ဆေးပါ; Azure model ခေါ်ဆိုမှုများအတွက် ကုန်ကျစရိတ် ဆက်လက်ကျသင့်သည် |
+| Deploy လုပ်ရန် | `azd deploy` | code mode တွင် upload လုပ်ထားသော source ကို Foundry ၌ အဝေးမှ build လုပ်ပါ |
+| စမ်းသပ်ရန် | `azd ai agent invoke` | မထုတ်ပြန်မီ response များကို အတည်ပြုပြီး latency ကို တိုင်းတာပါ |
+| ရှာဖွေစစ်ဆေးရန် | `azd ai agent doctor`, `azd ai agent monitor --follow` | စနစ်ထည့်သွင်းမှု/ခွင့်ပြုချက်များကို စစ်ဆေးပြီး agent log များကို stream လုပ်ပါ |
+| စစ်ဆေးရန် | `azd ai agent endpoint show` | endpoint authentication ကို ပြန်လည်သုံးသပ်ပါ/config; မကိုက်ညီမှုများကို စောစီးစွာ တွေ့ရှိပါ |
+| တိုင်းတာရန် | `azd ai eval init`, `generate`, `run start` | ပြန်လည်လုပ်ဆောင်နိုင်သော evaluation များကို သတ်မှတ်၊ deploy နှင့် လုပ်ဆောင်ပါ |
+| တိုးတက်ကောင်းမွန်စေရန် | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | agent ကို ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ရန် ကိုက်ညီသည့် evaluation ကို ပြန်လည်အသုံးပြုပါ |
+| ပြန်လည်ရယူရန် | `azd ai agent code download` | စာရင်းစစ်ရန်အတွက် deploy လုပ်ထားသော source အတိအကျကို ပြန်ရယူပါ/rollback |
+| အနားပေးရန် | `azd ai agent delete --force` | agent တစ်ခုနှင့် ၎င်း၏ဗားရှင်းများကို စနစ်တကျ ဖယ်ရှားပါ |
 
-> ဤသည်တို့သည် preview commands ဖြစ်ပြီး extension ဗားရှင်းများ အလိုက် ပြောင်းလဲနိုင်သည်။ သင့်ထည့်ထားသော ဗားရှင်းအတွက် ရရှိနိုင်သော subcommands များကို ကြည့်ရန် `azd ai agent --help` ကို လည်ပတ်ပါ။
+> သင့်ထည့်သွင်းထားသော ဗားရှင်းရှိ command များကို စစ်ဆေးရန် `azd ai agent --help` ကို လုပ်ဆောင်ပါ။ Bundle သည် GA ဖြစ်သော်လည်း သီးခြားကန့်သတ်ထားသော preview feature များကို ဖွင့်ရန် opt-in လုပ်ရသေးသည်။ ရှင်းလင်းဖယ်ရှားမလုပ်မီ agent ဖျက်ခြင်းနှင့် project ဖျက်ခြင်းကို ခွဲခြားသိပါ- `azd down` သည် အသစ်ဖန်တီးထားသော project ၏ resource group ကို ဖျက်သော်လည်း ပြန်လည်အသုံးပြုထားသော project ၏ resource များကို မဖျက်ပါ။ [ရှင်းလင်းဖယ်ရှားရန် လမ်းညွှန်ချက်](../chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately).
 
-### Model Context Protocol (MCP) နှင့် `azd mcp`
-AZD includes built-in MCP server support (Alpha), enabling AI agents and tools to interact with your Azure resources through a standardized protocol:
+`endpoint show` သည် hosted၊ prompt နှင့် voice agent များကို ပံ့ပိုးသော်လည်း endpoint အပ်ဒိတ်များကို hosted agent များအတွက်သာ ပံ့ပိုးသည်; workflow agent များကို မပံ့ပိုးပါ။ အထက်ပါ code download နှင့် hosted-agent အနားပေးခြင်းဥပမာများသည် agent အမျိုးအစားတိုင်းအတွက် ယေဘုယျလုပ်ဆောင်ချက်များ မဟုတ်ပါ။
+
+#### Evaluation Migration နှင့် အရည်အသွေးစစ်ဆေးမှုများ
+
+agents **1.0.0-beta.22 (2026-10-23)**, ယခင် `azd ai agent eval` command များသည် ယခင် evaluation workflow အစား migration လမ်းညွှန်ချက်များကို ပေးသည်။ ယခင် `eval generate --dataset ...` ဥပမာများကို ကူးယူမသုံးပါနှင့်- evaluation ကို ယခုတွင် **`azd ai eval`**.
+
+အစပြုပြီးသော agent ပရောဂျက်တစ်ခုတွင်၊ ဤအရာဖြင့် အထောက်အထားစစ်ဆေးပါ `azd auth login`၊ ရွေးချယ်ထားသော ပတ်ဝန်းကျင်/Foundry ပရောဂျက်ကို အတည်ပြုပြီး ဤအရာကို ထည့်သွင်းပါ `azure.ai.evaluations`။ မော်ဒယ်အခြေပြု အမှတ်ပေးရန် judge model deployment လိုအပ်သည်။ ထုတ်လုပ်ခြင်းနှင့် စကားပြောဆိုမှု ပုံတူဖန်တီးခြင်းတို့အတွက်လည်း သီးခြားမော်ဒယ်များ ရွေးချယ်ရနိုင်ပြီး အပိုကုန်ကျစရိတ်များ ကျနိုင်သည်။
 
 ```bash
-# သင့်ပရိုဂျက်အတွက် MCP ဆာဗာကို စတင်ပါ
+# Generate a draft rubric and dataset from the deployed agent
+azd ai eval generate
+
+# After reviewing the assets, configure a named evaluation
+azd ai eval init --name quality
+
+# Review generated files, then register datasets, evaluators, and eval groups
+azd up
+
+# Start an evaluation and wait for its results
+azd ai eval run start --eval quality --wait
+
+# Inspect runs and available test-case output
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+```
+
+GA ကြေညာချက်၏ ဥပမာအတွက်၊ ထုတ်လုပ်စဉ်တွင် **Dataset and evaluator** နှင့် **Turn** ကို ရွေးချယ်ပြီး အစပြုချိန်တွင် စစ်ဆေးပြီးသော ထိုအရာများနှင့် judge model ကို ရွေးချယ်ပါ။ ထုတ်လုပ်ထားသောအရာများ မှတ်ပုံတင်ပြီးဖြစ်သည်ဟု မယူဆဘဲ ပြသထားသော နောက်အဆင့်များကို လိုက်နာပါ။ ဒေတာအသစ်မထုတ်ဘဲ ရှိပြီးသား စစ်ဆေးထားသော dataset/rubric ကို အသုံးပြုပြီးလည်း အစပြုနိုင်သည်။ အကဲဖြတ်မှု configuration သည် ပုံမှန်အားဖြင့် ဤနေရာတွင် ရှိပြီး `evals/azure.eval.yaml`၊ ၎င်းကို `azure.ai.eval` အတွင်းရှိ service က ကိုးကားသည် `azure.yaml`။ Key များသည် **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`)ဖြစ်ပြီး၊ ယခင် snake_case configuration key များကို လက်မခံပါ။ ကိုးကားထားသော configuration အတွင်းရှိ path များကို repository root အပေါ်မဟုတ်ဘဲ ထိုဖိုင်အပေါ် အခြေခံ၍ ဖြေရှင်းသည်။
+
+စကားပြောဆိုမှု အကဲဖြတ်ချက်များအတွက် agent ကို မခေါ်ဘဲ ပြီးစီးထားသော transcript များကို အမှတ်ပေးရန် **static** ကို ရွေးချယ်ပါ၊ သို့မဟုတ် scenario seed များမှ စကားပြောဆိုမှုများ ထုတ်လုပ်ရန် **simulation** ကို ရွေးချယ်ပါ။ Simulation အတွက် agent target၊ simulator model နှင့် သီးခြား judge-model ရွေးချယ်မှု လိုအပ်သည်။ လူကြီးကြပ်မှုမရှိဘဲ လုပ်ဆောင်သော command များအတွက် ဤအရာက ဖော်ပြထားသော input များကို ပေးပါ `azd ai eval init --help` နှင့် `azd ai eval generate --help`။ ထုတ်လုပ်ရေးမော်ဒယ်သည် judge သို့မဟုတ် simulator လည်းဖြစ်သည်ဟု မယူဆပါနှင့်။
+
+CI အတွက် ဤအရာကို အသုံးပြု၍ တိကျသော အရည်အသွေးမူဝါဒကို ပြင်ဆင်ပါ `azd ai eval run start --help` (`--fail-on`) ၊ host exit တန်ဖိုး သုညမဟုတ်ပါက မအောင်မြင်ဟု သတ်မှတ်ပါ။ လုပ်ဆောင်မှု ပြီးဆုံးခြင်းသည် အရည်အသွေးစစ်ဆေးမှု အလိုအလျောက် အောင်မြင်ခြင်းမဟုတ်ပါ။ မအောင်မြင်သော/အမှားဖြစ်သော အတန်းများနှင့် ရောဂါရှာဖွေရေးအချက်အလက်များကို စစ်ဆေးပါ။ ရလဒ်အရေအတွက် ပျောက်နေခြင်း သို့မဟုတ် မကိုက်ညီခြင်းသည် အောင်မြင်ကြောင်း အထောက်အထားမဟုတ်ပါ။ မှတ်ပုံတင်ထားသော dataset များသည် ၎င်းတို့၏ service identity/version ကို ထိန်းသိမ်းထားသည်။ `--max-samples` သည် မှတ်ပုံတင်ထားသော dataset ကို အစိတ်အပိုင်းခွဲ၍ မရပါ။ ပိုသေးသော dataset ကို ရည်ရွယ်ချက်ရှိရှိ ထုတ်ဝေပါ၊ သို့မဟုတ် ပံ့ပိုးထားသော local-file source ကို အသုံးပြုပါ။
+
+```bash
+# Example CI policy: at least 90% of all test cases must pass
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+အောင်မြင်မှုနှုန်း gate သည် အောင်မြင်သော test case အရေအတွက်ကို စုစုပေါင်း test case အရေအတွက်ဖြင့် စား၍ တွက်ချက်သည်။ မအောင်မြင်သော၊ အမှားဖြစ်သော၊ ကျော်သွားသောနှင့် အခြားအကြောင်းများကြောင့် မအောင်မြင်သော အတန်းများသည် နှုန်းကို လျော့နည်းစေသည်။ Gate ကို ဤအရာနှင့် တွဲမသုံးပါနှင့် `--no-wait`၊ ၎င်းသည် ဆုံးဖြတ်ချက် မရရှိမီ ပြန်ထွက်သွားသောကြောင့်ဖြစ်သည်။
+
+#### Optimization Configuration ပြောင်းရွှေ့ခြင်း
+
+Optimization သည် ယခု GA v1 API ကို အသုံးပြုသည်။ Workflow အသစ်မှ တွဲဖက်အသုံးပြုနိုင်သော **turn-level၊ dataset အခြေပြု** အကဲဖြတ်ချက်ကို ပြန်လည်အသုံးပြုရန်-
+
+```bash
+# Replace placeholders with the evaluation name and optimizer model deployment
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+`--eval` သည် အကဲဖြတ်ချက်ကို ရွေးချယ်ပြီး `--eval-config` သည် ၎င်း၏ configuration ဖိုင်ကို ရွေးချယ်သည် (ဖိုင်အခြေပြု သတ်မှတ်ချက်များအပါအဝင်). `--config` ကမူ **သီးခြား optimization API request** ကို YAML သို့မဟုတ် JSON ပုံစံဖြင့် လက်ခံသည်။ Agent အဟောင်း၏ `eval.yaml` သို့မဟုတ် အသစ်ဖြစ်သော `azure.eval.yaml` ကို ဤအရာသို့ မပေးပို့ပါနှင့် `--config`၊ ထို့ပြင် ဤအရာကို `--config` ဤအရာနှင့် မတွဲပါနှင့် `--eval`/`--eval-config`။ စကားပြောဆိုမှု၊ trace အခြေပြု သို့မဟုတ် simulation အကဲဖြတ်ချက်များကို dataset အခြေပြု optimization ဖြတ်လမ်းနှင့် အပြန်အလှန် အစားထိုး၍ မရပါ။ ထိုအခြေအနေများအတွက် ပံ့ပိုးထားသော optimization request ပုံစံကို အသုံးပြုပါ။ Candidate များကို အသုံးချခြင်း သို့မဟုတ် deploy မလုပ်မီ စစ်ဆေးပါ။
+
+ရွေးချယ်စရာအတိအကျများအတွက် [စစ်ဆေးထားသော release ၏ evaluations အကိုးအကား](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) နှင့် [စစ်ဆေးထားသော release ၏ optimization command အရင်းအမြစ်](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) ကို ကြည့်ပါ။
+
+#### ဖတ်ရှုရန်သာဖြစ်သော Hosted-Agent Deployment အစမ်းကြည့်ရှုမှု
+
+ပေါင်းစည်းထားသော `azure.ai.agent` service သည် `kind: hosted`ဖြစ်သည့် လက်ရှိ Foundry နှင့် ချိတ်ဆက်ထားသော ပတ်ဝန်းကျင်တစ်ခုအတွက် deploy မလုပ်မီ ပံ့ပိုးထားသော configuration ကို နှိုင်းယှဉ်ပါ-
+
+```bash
+azd deploy <service-name> --preview --no-prompt
+```
+
+ဤအစမ်းကြည့်ရှုမှုသည် agent ကို deploy မလုပ်ပါ။ ပြည့်စုံသော infrastructure/လုံခြုံရေး ကွာခြားချက် နှိုင်းယှဉ်မှုလည်း မဟုတ်ပါ။ Prompt/voice/workflow agent များ၊ အဟောင်း configuration layout များနှင့် hosted setting အချို့သည် ၎င်း၏ နယ်ပယ်ပြင်ပတွင် ရှိသည်။ `unknown` ရလဒ်သည် deploy လုပ်ရန် ခွင့်ပြုချက်မဟုတ်ပါ။ သီးခြား `azd ai agent deploy` သို့မဟုတ် agent `--dry-run` command မရှိပါ။ အဓိက deployment workflow ကို အသုံးပြုပါ။
+
+### Model Context Protocol (MCP) နှင့် `azd mcp`
+
+AZD တွင် MCP server ပံ့ပိုးမှု ပါဝင်ပြီး (Alpha)၊ AI agent များနှင့် tool များက စံသတ်မှတ်ထားသော protocol ဖြင့် သင်၏ Azure resource များနှင့် အပြန်အလှန်လုပ်ဆောင်နိုင်စေသည်-
+
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# ကိရိယာများကို ဖော်ဆောင်ရန် Copilot သဘောတူမှုဆိုင်ရာ လက်ရှိ စည်းမျဉ်းများကို ပြန်လည်သုံးသပ်ပါ
+# Review current Copilot consent rules for tool execution
 azd copilot consent list
 ```
 
-The MCP server exposes your azd project context—environments, services, and Azure resources—to AI-powered development tools. This enables:
+MCP server သည် သင်၏ azd ပရောဂျက်အကြောင်းအရာဖြစ်သော ပတ်ဝန်းကျင်များ၊ service များနှင့် Azure resource များကို AI အသုံးပြု ဖွံ့ဖြိုးရေး tool များထံ ဖော်ပြပေးသည်။ ၎င်းက အောက်ပါတို့ကို လုပ်ဆောင်နိုင်စေသည်-
 
-- **AI-assisted deployment**: ကုဒ်ရေးတဲ့ agent တွေကို သင်၏ project အခြေအနေကို မေးမြန်းခိုင်းပြီး deployment များကို စတင်ခိုင်းနိုင်စေခြင်း
-- **Resource discovery**: AI tools များသည် သင်၏ project သုံးနေသော Azure resource များကို တွေ့ရှိနိုင်စေခြင်း
-- **Environment management**: agent များက dev/staging/production environment များကို ပြောင်းရွှေ့နိုင်စေခြင်း
+- **AI အကူအညီဖြင့် deployment**: Coding agent များကို ပရောဂျက်အခြေအနေ စုံစမ်းစေပြီး deployment များ စတင်စေပါ
+- **Resource ရှာဖွေခြင်း**: AI tool များက သင့်ပရောဂျက် အသုံးပြုသော Azure resource များကို ရှာဖွေနိုင်သည်
+- **ပတ်ဝန်းကျင် စီမံခန့်ခွဲမှု**: Agent များသည် dev/staging/production ပတ်ဝန်းကျင်များအကြား ပြောင်းလဲနိုင်သည်
 
-### Infrastructure Generation with `azd infra generate`
+### Infrastructure ထုတ်လုပ်ခြင်း `azd infra generate`
 
-For production AI workloads, you can generate and customize Infrastructure as Code rather than relying on automatic provisioning:
+Production AI workload များအတွက် အလိုအလျောက် provisioning ကိုသာ အားကိုးမည့်အစား Infrastructure as Code ကို ထုတ်လုပ်ပြီး စိတ်ကြိုက်ပြင်ဆင်နိုင်သည်-
 
 ```bash
-# သင့်ပရောဂျက် သတ်မှတ်ချက်မှ Bicep/Terraform ဖိုင်များကို ဖန်တီးပါ
+# Generate supported infrastructure for this project type
 azd infra generate
 ```
 
-This writes IaC to disk so you can:
-- Review and audit infrastructure before deploying
-- Add custom security policies (network rules, private endpoints)
-- Integrate with existing IaC review processes
-- Version control infrastructure changes separately from application code
+ပံ့ပိုးမှုသည် ပရောဂျက်/host နှင့် ထည့်သွင်းထားသော provider များအပေါ် မူတည်သည်။ ၎င်းသည် မည်သည့် Azure resource ကိုမဆို reverse-engineering လုပ်ရန် ယေဘုယျ command မဟုတ်သလို Bicep နှင့် Terraform နှစ်မျိုးလုံး ထုတ်လုပ်ပေးမည်ဟုလည်း အာမမခံပါ။ ဤအရာကို လုပ်ဆောင်ပြီး `azd infra generate --help` ထုတ်လုပ်ထားသော ပုံစံကို စစ်ဆေးပါ။ ပံ့ပိုးထားသည့်နေရာတွင် IaC ကို disk သို့ ရေးသားခြင်းဖြင့် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်သည်-
+- Deploy မလုပ်မီ infrastructure ကို ပြန်လည်သုံးသပ်ပြီး စာရင်းစစ်ဆေးခြင်း
+- စိတ်ကြိုက် လုံခြုံရေးမူဝါဒများ ထည့်သွင်းခြင်း (network rule များ၊ private endpoint များ)
+- ရှိပြီးသား IaC ပြန်လည်သုံးသပ်မှု လုပ်ငန်းစဉ်များနှင့် ပေါင်းစည်းခြင်း
+- Infrastructure ပြောင်းလဲမှုများကို application code နှင့် သီးခြား version control လုပ်ခြင်း
 
-### Production Lifecycle Hooks
+### Production Lifecycle Hook များ
 
-AZD hooks let you inject custom logic at every stage of the deployment lifecycle—critical for production AI workflows:
+AZD hook များဖြင့် deployment lifecycle ၏ အဆင့်တိုင်းတွင် စိတ်ကြိုက် logic ထည့်သွင်းနိုင်သည်။ ၎င်းသည် production AI workflow များအတွက် အရေးကြီးသည်-
 
 ```yaml
 # azure.yaml - Production hooks example
@@ -1113,7 +1169,7 @@ hooks:
     run: scripts/validate-quotas.sh    # Check AI model quota before provisioning
   postprovision:
     shell: sh
-    run: scripts/configure-networking.sh  # Set up private endpoints
+    run: scripts/verify-networking.sh  # Verify IaC-provisioned private connectivity
   predeploy:
     shell: sh
     run: scripts/run-ai-safety-tests.sh  # Run prompt safety checks
@@ -1131,42 +1187,42 @@ services:
 ```
 
 ```bash
-# ဖွံ့ဖြိုးရေးအချိန်တွင် သတ်မှတ်ထားသော hook တစ်ခုကို လက်ဖြင့် လည်ပတ်ပါ။
+# Run a specific hook manually during development
 azd hooks run predeploy
 ```
 
-**Recommended production hooks for AI workloads:**
+**AI workload များအတွက် အကြံပြုထားသော production hook များ:**
 
-| Hook | အသုံးပြုမှု |
+| Hook | အသုံးပြုပုံ |
 |------|----------|
-| `preprovision` | AI မော်ဒယ်စွမ်းရည်အတွက် subscription quota များကို စစ်ဆေးသတ်မှတ်ခြင်း |
-| `postprovision` | private endpoint များကို ဖွဲ့စည်းခြင်း၊ မော်ဒယ် weight များကို တင်သွင်းခြင်း |
-| `predeploy` | AI safety စမ်းသပ်မှုများကို ဆောင်ရွက်ခြင်း၊ prompt template များကို သက်မှတ်ခြင်း |
-| `postdeploy` | agent တုံ့ပြန်ချက်များကို smoke test လုပ်ခြင်း၊ မော်ဒယ် ချိတ်ဆက်မှုကို အတည်ပြုခြင်း |
+| `preprovision` | AI model capacity အတွက် subscription quota များကို စစ်ဆေးပါ |
+| `postprovision` | Private connectivity နှင့် လိုအပ်သော resource output များကို အတည်ပြုပါ |
+| `predeploy` | AI လုံခြုံရေးစမ်းသပ်မှုများ လုပ်ဆောင်ပြီး prompt template များကို စစ်ဆေးပါ |
+| `postdeploy` | Agent တုံ့ပြန်မှုများကို အခြေခံစမ်းသပ်ပြီး model connectivity ကို အတည်ပြုပါ |
 
 ### CI/CD Pipeline Configuration
 
-Use `azd pipeline config` to connect your project to GitHub Actions or Azure Pipelines with secure Azure authentication:
+ပထမဦးစွာ ပရောဂျက်ကို local တွင် စစ်ဆေးပြီး အောင်မြင်သော `azd up`ကို ပြီးဆုံးအောင် လုပ်ပါ။ ထို့နောက် `azd pipeline config` ကို အသုံးပြု၍ လုံခြုံသော Azure အထောက်အထားစစ်ဆေးမှုဖြင့် GitHub Actions သို့မဟုတ် Azure Pipelines နှင့် ချိတ်ဆက်ပါ-
 
 ```bash
-# CI/CD ပိုင်းလိုင်းကို အပြန်အလှန် မေးမြန်း၍ ဖွဲ့စည်းပါ
+# Configure CI/CD pipeline (interactive)
 azd pipeline config
 
-# သတ်မှတ်ထားသည့် ပံ့ပိုးသူနှင့် ဖွဲ့စည်းပါ
+# Configure with a specific provider
 azd pipeline config --provider github
 ```
 
-This command:
-- Creates a service principal with least-privilege access
-- Configures federated credentials (no stored secrets)
-- Generates or updates your pipeline definition file
-- Sets required environment variables in your CI/CD system
+ဤ command သည်-
+- Pipeline identity ကို ဖန်တီးခြင်း သို့မဟုတ် ပြင်ဆင်ခြင်း လုပ်သည်။ အနည်းဆုံးခွင့်ပြုချက်သာ ရှိသည်ဟု မယူဆဘဲ ထုတ်လုပ်ထားသော role scope/ခွင့်ပြုချက်များကို စစ်ဆေးပါ
+- Federated credential များကို ပြင်ဆင်သည် (သိမ်းဆည်းထားသော secret မရှိပါ)
+- သင့် pipeline definition ဖိုင်ကို ထုတ်လုပ်သည် သို့မဟုတ် အပ်ဒိတ်လုပ်သည်
+- သင့် CI/CD စနစ်တွင် လိုအပ်သော environment variable များကို သတ်မှတ်သည်
 
-#### Step-by-step: your first GitHub Actions pipeline
+#### အဆင့်ဆင့်လမ်းညွှန်- သင်၏ ပထမဆုံး GitHub Actions pipeline
 
-Here's the full walkthrough from a working azd project to automated deployments on every push.
+အလုပ်လုပ်နေသော azd ပရောဂျက်မှ push တိုင်းတွင် အလိုအလျောက် deploy လုပ်နိုင်သည်အထိ လမ်းညွှန်ချက်အပြည့်အစုံမှာ အောက်ပါအတိုင်းဖြစ်သည်။
 
-**1. Make sure your project is on GitHub**
+**1. သင့်ပရောဂျက်သည် GitHub တွင် ရှိကြောင်း သေချာစေပါ**
 
 ```bash
 git init
@@ -1175,21 +1231,21 @@ git commit -m "Initial azd project"
 gh repo create my-ai-app --private --source=. --push
 ```
 
-**2. Run pipeline config**
+**2. Pipeline config ကို လုပ်ဆောင်ပါ**
 
 ```bash
 azd pipeline config --provider github
 ```
 
-azd will, interactively:
-- Ask which Azure subscription and environment to target
-- Create an Entra **app registration + service principal** for the pipeline
-- Set up **federated credentials (OIDC)**—so GitHub authenticates to Azure with short-lived tokens and **no secrets are stored**
-- Push the required **variables** to your GitHub repo (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
+azd သည် အပြန်အလှန်မေးမြန်း၍ အောက်ပါတို့ကို လုပ်ဆောင်မည်-
+- အသုံးပြုမည့် Azure subscription နှင့် ပတ်ဝန်းကျင်ကို မေးမြန်းမည်
+- Pipeline အတွက် Entra **app registration နှင့် service principal** ကို ဖန်တီးမည်
+- အောက်ပါတို့ကို ပြင်ဆင်မည်- **federated credential များ (OIDC)**—ထို့ကြောင့် GitHub သည် သက်တမ်းတို token များဖြင့် Azure တွင် အထောက်အထားစစ်ဆေးပြီး **secret များကို သိမ်းဆည်းထားရန် မလိုပါ**
+- လိုအပ်သော **variable များ** ကို သင်၏ GitHub repo သို့ push လုပ်မည် (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
 
-**3. Understand the generated workflow**
+**3. ထုတ်လုပ်ထားသော workflow ကို နားလည်ပါ**
 
-azd adds `.github/workflows/azure-dev.yml`. The key parts look like this:
+ပံ့ပိုးထားသော template တစ်ခုအတွက် ဤအရာကို ပြင်ဆင်ပါ/စစ်ဆေးပါ `.github/workflows/azure-dev.yml`။ အောက်ပါ Foundry ဥပမာတွင် checkout၊ OIDC sign-in နှင့် target environment setting များကို ဆက်လက်ထားရှိပြီး runner တွင် GA bundle နှင့် evaluations ကို ထည့်သွင်းသည်။ သင့် app ၏ toolchain နှင့် infrastructure provider လိုအပ်ချက်များကို ထည့်ပါ။ Terraform အတွက် ထုတ်လုပ်ထားသော setup၊ remote-state နှင့် authentication အဆင့်များကို ဆက်လက်ထားရှိပါ။ စစ်ဆေးထားသော AZD version 1.37.0 သို့မဟုတ် ထို့ထက်မြင့်သည့် version ကို ရွေးချယ်၍ သတ်မှတ်ထားပါ။ ဤကောက်နုတ်ချက်တွင် ကြေညာချက်၏ အနိမ့်ဆုံး version ကို သုံးထားသည်။
 
 ```yaml
 # .github/workflows/azure-dev.yml
@@ -1201,6 +1257,10 @@ on:
 permissions:
   id-token: write           # required for OIDC federated login
   contents: read
+
+concurrency:
+  group: foundry-production-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -1215,67 +1275,77 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install azd
         uses: Azure/setup-azd@v2
+        with:
+          version: 1.37.0
+      - name: Install Foundry extensions
+        run: azd ext install microsoft.foundry azure.ai.evaluations
       - name: Log in with OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider "github" --tenant-id "$AZURE_TENANT_ID"
       - name: Provision infrastructure
         run: azd provision --no-prompt
       - name: Deploy application
         run: azd deploy --no-prompt
+      - name: Evaluate deployed agent
+        run: azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-**4. Verify it works**
+Evaluation အဆင့်အတွက် commit လုပ်ထားသော `evals/azure.eval.yaml`၊ ဤနေရာရှိ ၎င်း၏ service reference `azure.yaml`၊ စစ်ဆေးထားသော secret မပါသည့် test asset များနှင့် ကိုးကားထားသော dataset၊ evaluator၊ model deployment များကို pipeline က အသုံးပြုခွင့် လိုအပ်သည်။ ဤအဆင့်ကို မဖွင့်မီ `quality` evaluation ကို ပြင်ဆင်ပါ။ သင့်ပရောဂျက်တွင် ၎င်းကို မသုံးပါက အဆင့်နှင့် evaluations ထည့်သွင်းမှု နှစ်ခုလုံးကို ချန်လှပ်ပါ။ လုပ်ဆောင်မှု ပြီးဆုံးခြင်းတစ်ခုတည်းသည် quality gate မဟုတ်ပါ။ ဤဥပမာတွင် case အားလုံး၏ အနည်းဆုံး ၉၀% အောင်မြင်ရန် လိုအပ်သည်။
+
+အဆင့်တစ်ခုစီအတွက် သီးခြား AZD environment နှင့် သင့်လျော်သော အတည်ပြုချက်များကို အသုံးပြုပါ။ Concurrency group သည် ဤ workflow ကိုသာ တစ်ကြိမ်လျှင် တစ်ခုစီ လုပ်ဆောင်စေပြီး agent တစ်ခုတည်းကို အပ်ဒိတ်လုပ်နေသော အခြား tool များ သို့မဟုတ် repository များကို မထိန်းချုပ်ပါ။ လိုအပ်သော resource နှင့် Foundry ခွင့်ပြုချက်များကို pipeline identity အား ပေးပြီး runtime credential များကို commit လုပ်ထားသော configuration တွင် မဟုတ်ဘဲ secret များတွင် သိမ်းပါ။ Provider အလိုက် လိုအပ်ချက်များအတွက် [Foundry CI/CD လမ်းညွှန်အပြည့်အစုံ](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli) ကို ကြည့်ပါ။
+
+**4. အလုပ်လုပ်ကြောင်း အတည်ပြုပါ**
 
 ```bash
-# လုပ်ငန်းစဉ်ကို လှုံ့ဆော်ရန် ပြောင်းလဲမှုတစ်ခုကို တင်ပို့ပါ
+# Push a change to trigger the pipeline
 git commit -am "Trigger pipeline" --allow-empty
 git push
 ```
 
-Open the **Actions** tab in your GitHub repo and watch the workflow run `azd provision` and `azd deploy` automatically.
+သင်၏ GitHub repo ရှိ **Actions** tab ကို ဖွင့်ပြီး workflow က ဤအရာများကို `azd provision` နှင့် `azd deploy` အလိုအလျောက် လုပ်ဆောင်နေသည်ကို ကြည့်ပါ။
 
-> **Why federated credentials matter:** older pipelines stored a client secret in GitHub. OIDC federated credentials remove that secret entirely—GitHub requests a short-lived token at runtime, which is both more secure and nothing to rotate or leak. This is the default `azd pipeline config` sets up.
+> **Federated credential များ၏ အရေးပါမှု:** ယခင် pipeline များသည် client secret ကို GitHub တွင် သိမ်းဆည်းခဲ့သည်။ OIDC federated credential များက ထို secret ကို လုံးဝ ဖယ်ရှားပေးသည်။ GitHub သည် runtime တွင် သက်တမ်းတို token တစ်ခု တောင်းယူသောကြောင့် ပိုမိုလုံခြုံပြီး ပြောင်းလဲရန် သို့မဟုတ် ပေါက်ကြားရန် secret မရှိတော့ပါ။ ၎င်းသည် မူရင်းအတိုင်း `azd pipeline config` က ပြင်ဆင်ပေးသည့်အရာ ဖြစ်သည်။
 
-> **Secrets vs. variables:** non-sensitive identifiers (`AZURE_CLIENT_ID`, etc.) go in repo **variables**. If your app genuinely needs a secret at build time, add it as a GitHub **secret** and reference it with `${{ secrets.NAME }}`—but prefer Key Vault + managed identity at runtime (see [အပိုင်း 3](../chapter-03-configuration/authsecurity.md)).
+> **Secret များနှင့် variable များ:** အရေးမကြီးသော identifier များ (`AZURE_CLIENT_ID`၊ စသည်) ကို repo ၏ **variable များ**. တွင် ထည့်ပါ။ သင့် app သည် build အချိန်တွင် secret အမှန်တကယ် လိုအပ်ပါက ၎င်းကို GitHub **secret** အဖြစ် ထည့်ပြီး ဤအရာဖြင့် ကိုးကားပါ `${{ secrets.NAME }}`။ သို့သော် runtime တွင် Key Vault နှင့် managed identity ကို ဦးစားပေးပါ (ကြည့်ရန် [အခန်း ၃](../chapter-03-configuration/authsecurity.md)).
 
-**Production workflow with pipeline config:**
+**Pipeline config ပါသော production workflow:**
 
 ```bash
-# ၁။ ထုတ်လုပ်ရေးပတ်ဝန်းကျင်ကို ပြင်ဆင်ပါ
+# 1. Set up production environment
 azd env new production
 azd env set AZURE_OPENAI_CAPACITY 100
 
-# ၂။ pipeline ကို ပြင်ဆင်ပါ
+# 2. Configure the pipeline
 azd pipeline config --provider github
 
-# ၃။ main သို့ ကုဒ် push တစ်ကြိမ်ချင်းစီတိုင်း pipeline သည် azd deploy ကို အလိုအလျောက် ဆောင်ရွက်သည်
+# 3. Review the generated trigger, provisioning/deployment steps, and approvals
 ```
 
-#### Step-by-step: Azure DevOps Pipelines
+#### အဆင့်ဆင့်လမ်းညွှန်- Azure DevOps Pipelines
 
-Prefer Azure DevOps over GitHub Actions? azd supports it natively with the `azdo` provider. The flow is nearly identical—azd generates the pipeline file, creates a service connection, and wires up authentication.
+GitHub Actions အစား Azure DevOps ကို ပိုနှစ်သက်ပါသလား။ azd သည် ဤ `azdo` provider ဖြင့် မူလပံ့ပိုးထားသည်။ လုပ်ငန်းစဉ်မှာ အတော်တူညီသည်။ azd သည် pipeline ဖိုင်ကို ထုတ်လုပ်ခြင်း၊ service connection ဖန်တီးခြင်းနှင့် authentication ချိတ်ဆက်ခြင်းတို့ကို လုပ်ဆောင်သည်။
 
-**1. Make sure you have an Azure DevOps project**
+**1. Azure DevOps ပရောဂျက်တစ်ခု ရှိကြောင်း သေချာစေပါ**
 
-You need an organization and a project at `https://dev.azure.com/<your-org>`. Generate a Personal Access Token (PAT) with **Build (Read & execute)**, **Code (Read & write)**, and **Service Connections (Read, query & manage)** scopes—azd will prompt you for it.
+ဤနေရာတွင် organization နှင့် project တစ်ခု လိုအပ်သည် `https://dev.azure.com/<your-org>`။ Personal Access Token တစ်ခု ထုတ်လုပ်ပါ (PAT) အောက်ပါ scope များပါဝင်စေပါ- **Build (Read & execute)**, **Code (Read & write)**, နှင့် **Service Connections (Read, query & manage)** ။ azd က ၎င်းကို တောင်းခံပါမည်။
 
-**2. Configure the pipeline**
+**2. Pipeline ကို ပြင်ဆင်ပါ**
 
 ```bash
 azd pipeline config --provider azdo
 ```
 
-azd will:
-- Ask for your Azure DevOps organization and project
-- Create (or reuse) a **service connection** to Azure using a service principal
-- Configure **workload identity federation (OIDC)** so no client secret is stored
-- Commit an `azure-dev.yml` pipeline definition to your repo
+azd သည် အောက်ပါတို့ကို လုပ်ဆောင်မည်-
+- သင်၏ Azure DevOps organization နှင့် project ကို မေးမြန်းမည်
+- ဖန်တီးမည် (သို့မဟုတ် ပြန်သုံးမည်) Azure သို့ service principal ဖြင့် ချိတ်ဆက်သော **service connection** တစ်ခုကို
+- ပြင်ဆင်မည် **workload identity federation (OIDC)** ကို ပြင်ဆင်၍ client secret သိမ်းဆည်းရန် မလိုအပ်စေပါ
+- Pipeline definition ကို ပြင်ဆင်မည် (ပုံမှန်အားဖြင့် `.azdo/pipelines/azure-dev.yml`) ပရောဂျက်၏ pipeline template မှ
 
-**3. Review the generated `azure-dev.yml`**
+**3. ထုတ်လုပ်ထားသော pipeline ကို စစ်ဆေးပါ**
 
-azd writes a pipeline that provisions and deploys on every push to `main`:
+ပရောဂျက်က ထုတ်လုပ်ထားသော pipeline ကို အသုံးပြုပါ။ ၎င်းတွင် **Azure service connection နှင့် AZD authentication အဆင့်များ**. ပါဝင်သည်။ တရားဝင် [Azure Pipelines setup လမ်းညွှန်](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) တွင် အောက်ပါ installer အပိုင်းအစကို ဖော်ပြထားသည်။ ၎င်းသည် **ထည့်သွင်းခြင်းသာ**, ဖြစ်ပြီး အထောက်အထားစစ်ဆေးထားသော deployment workflow အဖြစ် လုပ်ဆောင်၍ မရပါ-
 
 ```yaml
-# azure-dev.yml
+# .azdo/pipelines/azure-dev.yml (installer fragment only)
 trigger:
   - main
 
@@ -1283,71 +1353,59 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-  - task: setup-azd@1
+  - task: setup-azd@0
     displayName: Install azd
-
-  - script: azd provision --no-prompt
-    displayName: Provision Infrastructure
-    env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
-      AZURE_ENV_NAME: $(AZURE_ENV_NAME)
-      AZURE_LOCATION: $(AZURE_LOCATION)
-
-  - script: azd deploy --no-prompt
-    displayName: Deploy Application
-    env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
-      AZURE_ENV_NAME: $(AZURE_ENV_NAME)
-      AZURE_LOCATION: $(AZURE_LOCATION)
 ```
 
-**4. Where the variables come from**
+သင့် organization တွင် ထို task မရရှိပါက AZD Azure DevOps extension ကို ထည့်သွင်းပါ။ Foundry job များအတွက် AZD 1.37.0+ ရှိကြောင်း အတည်ပြုပြီး runner တွင် ဤအရာကို ထည့်သွင်းပါ `microsoft.foundry` ၊ ထို့ပြင် evaluation လိုအပ်ပါက `azure.ai.evaluations` ကိုလည်း ထည့်သွင်းပါ။ Authentication မပါသော `azd provision`/`azd deploy` shell အဆင့်များကို သီးသန့်ကူးယူ၍ မသုံးပါနှင့်။ Service connection ပြင်ဆင်ထားခြင်းသည် process တိုင်းကို AZD သို့ အလိုအလျောက် login ဝင်စေခြင်း မဟုတ်ပါ။ ထုတ်လုပ်ထားသော template ၏ OIDC login နှင့် ခွင့်ပြုထားသော task context ကို လိုက်နာပြီး ရွေးချယ်ထားသော environment/subscription/location ကို ပေးပါ။
 
-azd stores the environment values (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) as a **variable group** in Azure DevOps so the pipeline can read them. You can view and edit them under **Pipelines → Library**.
+**4. Variable များ၏ အရင်းအမြစ်**
 
-> **Same OIDC benefit as GitHub:** the `azdo` provider also configures workload identity federation by default, so there's no client secret stored in the service connection—Azure DevOps exchanges a short-lived token at runtime. Pass `--auth-type client-credentials` only if your organization can't use OIDC yet.
+azd သည် environment value များကို (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) Azure DevOps တွင် **variable group** အဖြစ် သိမ်းဆည်းပေးသဖြင့် pipeline က ဖတ်ရှုနိုင်သည်။ ၎င်းတို့ကို ဤနေရာတွင် ကြည့်ရှု၍ ပြင်ဆင်နိုင်သည်- **Pipelines → Library**.
 
-**5. Run it**
+> **GitHub နှင့် တူညီသော OIDC အကျိုးကျေးဇူး:** ဤ `azdo` provider သည်လည်း workload identity federation ကို မူရင်းအတိုင်း ပြင်ဆင်ပေးသဖြင့် service connection တွင် client secret သိမ်းဆည်းထားခြင်း မရှိပါ။ Azure DevOps သည် runtime တွင် သက်တမ်းတို token ကို လဲလှယ်အသုံးပြုသည်။ ဤအရာကို ပေးပါ `--auth-type client-credentials` သင့် organization သည် OIDC ကို မသုံးနိုင်သေးမှသာ။
+
+**5. လုပ်ဆောင်ပါ**
 
 ```bash
 git commit -am "Add Azure DevOps pipeline" --allow-empty
 git push
 ```
 
-Open **Pipelines** in Azure DevOps to watch `azd provision` and `azd deploy` run.
+Azure DevOps တွင် **Pipelines** ကို ဖွင့်ပြီး ဤအရာများ `azd provision` နှင့် `azd deploy` လုပ်ဆောင်နေသည်ကို ကြည့်ပါ။
 
-### Adding Components with `azd add`
+### Component များ ထည့်သွင်းခြင်း `azd add`
 
-Incrementally add Azure services to an existing project:
+ရှိပြီးသား ပရောဂျက်တစ်ခုသို့ Azure service များကို တဖြည်းဖြည်း ထည့်သွင်းပါ-
 
 ```bash
-# အပြန်အလှန်နည်းဖြင့် ဝန်ဆောင်မှု အစိတ်အပိုင်း အသစ်ကို ထည့်ပါ
+# Add a new service component interactively
 azd add
 ```
 
-This is particularly useful for expanding production AI applications—for example, adding a vector search service, a new agent endpoint, or a monitoring component to an existing deployment.
+၎င်းသည် production AI application များကို တိုးချဲ့ရာတွင် အထူးအသုံးဝင်သည်။ ဥပမာ ရှိပြီးသား deployment တစ်ခုသို့ vector search service၊ agent endpoint အသစ် သို့မဟုတ် monitoring component တစ်ခု ထည့်သွင်းနိုင်သည်။
 
-## Additional Resources
+## အပိုအရင်းအမြစ်များ
 
-- **Azure Well-Architected Framework**: [AI workload guidance](https://learn.microsoft.com/azure/well-architected/ai/)
-- **Microsoft Foundry Documentation**: [Official docs](https://learn.microsoft.com/azure/ai-studio/)
-- **Community Templates**: [Azure Samples](https://github.com/Azure-Samples)
+- **Azure Well-Architected Framework**: [AI workload လမ်းညွှန်ချက်](https://learn.microsoft.com/azure/well-architected/ai/)
+- **Microsoft Foundry စာတမ်းများ**: [တရားဝင်စာတမ်းများ](https://learn.microsoft.com/azure/ai-studio/)
+- **Community Template များ**: [Azure Samples](https://github.com/Azure-Samples)
 - **Discord Community**: [#Azure channel](https://discord.gg/microsoft-azure)
-- **Agent Skills for Azure**: [microsoft/github-copilot-for-azure on skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - Azure AI, Foundry, deployment, cost optimization, နှင့် diagnostics အတွက် 37 ခုသော ဖွင့်လှစ် agent skill များ။ သင်၏ editor တွင် တပ်ဆင်ပါ:
+- **Azure အတွက် Agent Skill များ**: [microsoft/skills.sh ရှိ github-copilot-for-azure](https://skills.sh/microsoft/github-copilot-for-azure) - Azure AI၊ Foundry၊ deployment၊ ကုန်ကျစရိတ် ပိုမိုသက်သာစေရေးနှင့် ရောဂါရှာဖွေရေးအတွက် ပြန်လည်အသုံးပြုနိုင်သော agent skill များ။ သင့် editor တွင် ထည့်သွင်းပါ-
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapter**: Chapter 8 - Production & Enterprise Patterns
-- **⬅️ Previous Chapter**: [အပိုင်း 7: Troubleshooting](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Also Related**: [AI Workshop Lab](ai-workshop-lab.md)
-- **� Course Complete**: [AZD For Beginners](../../README.md)
+**အခန်းများသို့ သွားရန်:**
+- **📚 သင်တန်း ပင်မစာမျက်နှာ**: [AZD For Beginners](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၈ - Production နှင့် Enterprise ပုံစံများ
+- **⬅️ ယခင်အခန်း**: [အခန်း ၇: ပြဿနာဖြေရှင်းခြင်း](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ ဆက်စပ်အကြောင်းအရာ**: [AI အလုပ်ရုံဓာတ်ခွဲခန်း](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 သင်တန်းပြီးဆုံးပါပြီ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
 
-**Remember**: Production AI workloads require careful planning, monitoring, and continuous optimization. Start with these patterns and adapt them to your specific requirements.
+**သတိရပါ**: ထုတ်လုပ်ရေး AI အလုပ်များအတွက် သေချာစွာစီစဉ်ခြင်း၊ စောင့်ကြည့်ခြင်းနှင့် စဉ်ဆက်မပြတ် ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ခြင်းတို့ လိုအပ်ပါသည်။ ဤပုံစံများဖြင့် စတင်ပြီး သင်၏ သီးခြားလိုအပ်ချက်များနှင့် ကိုက်ညီအောင် ပြင်ဆင်အသုံးပြုပါ။
 
 ---
 

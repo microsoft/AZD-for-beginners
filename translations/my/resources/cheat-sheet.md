@@ -1,634 +1,690 @@
-# Command Cheat Sheet - အရေးပါတဲ့ AZD အမိန့်များ
+# Command Cheat Sheet - မရှိမဖြစ် AZD Commands များ
 
-**အခန်းအားလုံးအတွက် အမြန် ရည်ညွှန်းစာရင်း**
-- **📚 Course Home**: [AZD For Beginners](../README.md)
-- **📖 Quick Start**: [အခန်း ၁: အခြေခံနှင့် အစပိုင်း လျင်မြန်စတင်ခြင်း](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI Commands**: [အခန်း ၂: AI-ဦးစားပေး ဖွံ့ဖြိုးရေး (AI ဖွံ့ဖြိုးရေးသူများအတွက် အကြံပြု)](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 Advanced**: [အခန်း ၄: Infrastructure as Code (တည်ဆောက်မှုကို ကုဒ်ဖြင့် စီမံခြင်း)](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**အခန်းအားလုံးအတွက် အမြန်ကိုးကားရန်**
+- **📚 သင်တန်း ပင်မစာမျက်နှာ**: [စတင်သူများအတွက် AZD](../README.md)
+- **📖 အမြန်စတင်ရန်**: [အခန်း ၁: အခြေခံနှင့် အမြန်စတင်ခြင်း](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI Commands များ**: [အခန်း ၂: AI ကိုဦးစားပေးသော ဖွံ့ဖြိုးရေး](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 အဆင့်မြင့်**: [အခန်း ၄: Infrastructure as Code](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
-## နိဒါန်း
+## မိတ်ဆက်
 
-ဤ ကမ်းမန်သည် Azure Developer CLI အများဆုံး အသုံးပြုသော အမိန့်များကို အမျိုးအစားများအလိုက် ကိရိယာပုံစံဖြင့်၊ အသုံးကျသော ဥပမာများနှင့် အတူ တိတိကျကျ ရရှိရန် ဖန်တီးထားသည်။ azd ပရောဂျက်များနှင့် ဖွံ့ဖြိုးရေး, ပြဿနာရှာဖွေရေး၊ နေ့စဉ် လုပ်ငန်းများအတွက် အမြန် ရှာဖွေရန် အထူးသင့်တော်သည်။
+ဤပြည့်စုံသော အမြန်ကိုးကားလမ်းညွှန်တွင် အသုံးများဆုံး Azure Developer CLI commands များကို အမျိုးအစားအလိုက် လက်တွေ့ဥပမာများနှင့်အတူ စုစည်းဖော်ပြထားသည်။ azd ပရောဂျက်များဖြင့် ဖွံ့ဖြိုးရေးလုပ်ဆောင်ခြင်း၊ ပြဿနာဖြေရှင်းခြင်းနှင့် နေ့စဉ်လုပ်ငန်းဆောင်တာများ ပြုလုပ်ရာတွင် အမြန်ရှာဖွေကိုးကားရန် အထူးသင့်လျော်သည်။
 
-## သင်ယူလိုသည့် ရည်မှန်းချက်များ
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-ဤ ကမ်းမန်ကို အသုံးပြုခြင်းဖြင့် သင်သည် -
-- အရေးပါတဲ့ Azure Developer CLI အမိန့်များနှင့် စိန်ခေါ်ရေးရာ စာလုံးများကို အမြန်ရယူနိုင်မည်
-- အမိန့်များကို လုပ်ငန်းဆိုင်ရာ ဌာနခွဲအလိုက်နားလည်နိုင်မည်
-- ပုံမှန် ဖွံ့ဖြိုးရေးနှင့် တင်သွင်းမှုအခြေအနေများအတွက် အသုံးဝင် ဥပမာများကို ရည်ညွှန်းနိုင်မည်
-- ပြဿနာရှာဖွေရေးအတွက် အမြန် ဖြေရှင်းရန် အမိန့်များကို အသုံးပြုနိုင်မည်
-- အဆင့်မြင့် ဆက်တင်များနှင့် စိတ်ကြိုက် ပြင်ဆင်မှုများကို ထိရောက်စွာ ရှာဖွေနိုင်မည်
-- ပတ်ဝန်းကျင် စီမံခန့်ခွဲမှုနှင့် မျိုးစုံ ပတ်ဝန်းကျင် လုပ်ငန်းစဉ်များကို တိတိကျကျ စီမံနိုင်မည်
+ဤအမြန်ကိုးကားလမ်းညွှန်ကို အသုံးပြုခြင်းဖြင့် သင်သည်—
+- မရှိမဖြစ် Azure Developer CLI commands များနှင့် syntax ကို ချက်ချင်းရယူနိုင်မည်
+- လုပ်ဆောင်ချက်အမျိုးအစားများနှင့် အသုံးပြုမှုအခြေအနေများအလိုက် command များ စုစည်းထားပုံကို နားလည်မည်
+- အသုံးများသော ဖွံ့ဖြိုးရေးနှင့် deployment အခြေအနေများအတွက် လက်တွေ့ဥပမာများကို ကိုးကားနိုင်မည်
+- ပြဿနာများကို အမြန်ဖြေရှင်းရန် troubleshooting commands များကို အသုံးပြုနိုင်မည်
+- အဆင့်မြင့် configuration နှင့် စိတ်ကြိုက်ပြင်ဆင်နိုင်သည့် ရွေးချယ်စရာများကို ထိရောက်စွာ ရှာဖွေနိုင်မည်
+- ပတ်ဝန်းကျင်စီမံခန့်ခွဲမှုနှင့် ပတ်ဝန်းကျင်မျိုးစုံလုပ်ငန်းစဉ်ဆိုင်ရာ commands များကို ရှာဖွေနိုင်မည်
 
-## သင်ယူပြီးရလဒ်များ
+## သင်ယူမှု ရလဒ်များ
 
-ဒီ ကမ်းမန်ကို အနှိပ်အတွဲ အသုံးပြုလျှင် သင်သည် -
-- azd အမိန့်များကို အပြည့်အစုံ စာရွက်ကို မကိုးပဲ ယုံကြည်စွာ အကောင်အထည်ဖော်နိုင်မည်
-- သင့်တင်သွင်းမှုများနှင့် ပတ်သက်သည့် ပုံမှန်ပြဿနာများကို သင့်တော်သော ရှာဖွေသိရှိရေး အမိန့်များဖြင့် အမြန်ဖြေရှင်းနိုင်မည်
-- မျိုးစုံ ပတ်ဝန်းကျင်များနှင့် တင်သွင်းမှု အခြေအနေများကို ထိရောက်စွာ စီမံနိုင်မည်
-- လိုအပ်သလို azd ၏ အဆင့်မြင့် ဖျော်ဖြေမှုများနှင့် ဆက်တင်များကို အကောင်အထည်ဖော်နိုင်မည်
-- တင်သွင်းမှုပြဿနာများကို စနစ်တကျ အမိန့်စဉ်များဖြင့် ပြန်လည်စစ်ဆေး၍ ဖြေရှင်းနိုင်မည်
-- azd ၏ shortcut များနှင့် option များကို အသုံးချကာ လုပ်ငန်းစဉ်များကို ထိရောက်စွာ တိုးတက်စေနိုင်မည်
+ဤအမြန်ကိုးကားလမ်းညွှန်ကို ပုံမှန်ကိုးကားအသုံးပြုပါက သင်သည်—
+- စာရွက်စာတမ်းအပြည့်အစုံကို ပြန်မကြည့်ဘဲ azd commands များကို ယုံကြည်စိတ်ချစွာ လုပ်ဆောင်နိုင်မည်
+- သင့်လျော်သော စစ်ဆေးရေး commands များဖြင့် အဖြစ်များသော ပြဿနာများကို အမြန်ဖြေရှင်းနိုင်မည်
+- ပတ်ဝန်းကျင်များစွာနှင့် deployment အခြေအနေများကို ထိရောက်စွာ စီမံခန့်ခွဲနိုင်မည်
+- လိုအပ်သလို azd ၏ အဆင့်မြင့်လုပ်ဆောင်ချက်များနှင့် configuration ရွေးချယ်စရာများကို အသုံးချနိုင်မည်
+- စနစ်တကျ command အစီအစဉ်များကို အသုံးပြု၍ deployment ပြဿနာများကို ဖြေရှင်းနိုင်မည်
+- azd ၏ ဖြတ်လမ်းများနှင့် ရွေးချယ်စရာများကို ထိရောက်စွာအသုံးပြုခြင်းဖြင့် လုပ်ငန်းစဉ်များကို ပိုမိုကောင်းမွန်အောင် ပြုလုပ်နိုင်မည်
 
-## စတင်အသုံးပြုရန် အမိန့်များ
+## စတင်အသုံးပြုရန် Commands များ
 
-### အတည်ပြုခြင်း
+### အထောက်အထားစိစစ်ခြင်း
 ```bash
-# AZD ဖြင့် Azure သို့ လော့ဂ်အင် ဝင်ပါ
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLI သို့ လော့ဂ်အင် ဝင်ပါ (AZD သည် အောက်ပိုင်းတွင် ဤကို အသုံးပြုသည်)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# လက်ရှိ အကောင့်ကို စစ်ဆေးပါ
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# ပုံမှန် subscription ကို သတ်မှတ်ပါ
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZD မှ ထွက်ပါ
+# Logout from AZD
 azd auth logout
 
-# Azure CLI မှ ထွက်ပါ
+# Logout from Azure CLI
 az logout
 ```
 
-### ပရောဂျက် စတင်ခြင်း
+### ပရောဂျက် စတင်ပြင်ဆင်ခြင်း
 ```bash
-# ရနိုင်သော နမူနာများကို ကြည့်ရှုပါ
+# Browse available templates
 azd template list
 
-# နမူနာမှ စတင်တည်ဆောက်ပါ
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# လက်ရှိ ဖိုလ်ဒါတွင် စတင်တည်ဆောက်ပါ
+# Initialize in current directory
 azd init .
 
-# စိတ်ကြိုက် အမည်ဖြင့် စတင်တည်ဆောက်ပါ
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## အဓိက တင်သွင်းခြင်း အမိန့်များ
+## အဓိက Deployment Commands များ
 
-### အပြည့်အစုံ တင်သွင်း လုပ်ငန်းစဉ်
+### Deployment လုပ်ငန်းစဉ် အပြည့်အစုံ
 ```bash
-# အားလုံးကို အရင်းအမြစ်ထောက်ပံ့ခြင်းနှင့် ဖြန့်ချိခြင်း
+# Deploy everything (provision + deploy)
 azd up
 
-# အတည်ပြုမေးခွန်းများကို ပိတ်ထား၍ ဖြန့်ချိခြင်း
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# တိကျသော ပတ်ဝန်းကျင်သို့ ဖြန့်ချိခြင်း
+# Deploy to specific environment
 azd up --environment production
 
-# စိတ်ကြိုက် ပါရာမီတာများဖြင့် ဖြန့်ချိခြင်း
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
 ### Infrastructure သီးသန့်
 ```bash
-# Azure အရင်းအမြစ်များကို တည်ဆောက်ခြင်း
+# Provision Azure resources
 azd provision
 
-# 🧪 အဆောက်အအုံပြောင်းလဲမှုများကို ကြိုတင်ကြည့်ရှုခြင်း
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# အရင်းအမြစ်တွေကို ဘယ်ဟာတွေ ဖန်တီးမယ်/ပြင်မယ်/ဖျက်မယ်ဆိုတာကို မလုပ်မီ (dry-run) ကြည့်မြင်နိုင်သော မြင်ကွင်းကို ပြသသည်
-# 'terraform plan' သို့ 'bicep what-if' ကဲ့သို့ ဆင်တူပြီး — လည်ပတ်ရုံဖြင့် ဘေးကင်းကာ ပြောင်းလဲမှုများ မဖြစ်ပျက်ပါ
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### အက်ပလီကေးရှင်း သီးသန့်
+### Application သီးသန့်
 ```bash
-# အပလီကေးရှင်းကုဒ်ကို ဖြန့်ချိပါ
+# Deploy application code
 azd deploy
 
-# သီးသန့် ဝန်ဆောင်မှုတစ်ခုကို ဖြန့်ချိပါ
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# ဝန်ဆောင်မှုအားလုံးကို ဖြန့်ချိပါ
+# Deploy all services
 azd deploy --all
 ```
 
-### တည်ဆောက်ခြင်းနှင့် ပက်ကေ့ချ်
+### တည်ဆောက်ခြင်းနှင့် Package ပြုလုပ်ခြင်း
 ```bash
-# အက်ပလီကေးရှင်း၏ လိုအပ်ချက်များကို ပြန်လည်ဒေါင်းလုတ်ခြင်း
+# Restore (download) application dependencies
 azd restore
 
-# သတ်မှတ်ထားသော ဆာဗစ်တစ်ခုကို ပြန်လည်ရယူခြင်း
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# တပ်ဆင်ခြင်း မလုပ်ဘဲ တပ်ဆင်နိုင်သော ဖိုင်တစ်ခုကို တည်ဆောက်ခြင်း
+# Build a deployable artifact without deploying
 azd package
 
-# သတ်မှတ်ထားသော ဆာဗစ်ကို တည်ဆောက်ခြင်း
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** သည် သင့်အက်ပလီကေးရှင်း၏ မူလစာရင်းပစ္စည်းများကို (npm, pip, NuGet, Maven, အစရှိသည့်) ဒေါင်းလုတ်ချသည်။ ၎င်းကို `azd package` နှင့် `azd deploy` အတွင်း အလိုအလျောက် ပြုလုပ်သဖြင့် သင့်အား မကြာခဏ တိုက်ရိုက် ခေါ်ယူရန် မလိုပါ—CI cache ကို ကြိုအပူပေးရန် သို့မဟုတ် အော့ဖ်လိုင်းတွင် အလုပ်လုပ်ရန် ကြိုတင် ထပ်မံဒေါင်းလုပ်ချင်သောအခါ အသုံးပြုပါ။
+> **`azd restore`** သင့်အက်ပ်၏ မှီခိုမှုများကို ဒေါင်းလုဒ်လုပ်သည် (npm, pip, NuGet, Maven စသည်တို့). ၎င်းသည် အလိုအလျောက် လုပ်ဆောင်သည် `azd package` နှင့် `azd deploy`အတွင်း၊ ထို့ကြောင့် ၎င်းကို တိုက်ရိုက်ခေါ်သုံးရခဲသည်—မှီခိုမှုများကို ကြိုတင်ရယူရန် ၎င်းကို ကိုယ်တိုင်လုပ်ဆောင်ပါ (ဥပမာ၊ CI cache ကို ကြိုတင်ဖြည့်ရန် သို့မဟုတ် နောက်ပိုင်းတွင် အင်တာနက်မရှိဘဲ အလုပ်လုပ်ရန်).
 
-> **`azd package`** သည် Azure သို့ push မလုပ်ဘဲ တင်သွင်းနိုင်သည့် အရာကို (container image သို့မဟုတ် zip) တည်ဆောက်သည်။ တည်ဆောက်မှု အောင်မြင်မည်ကို စစ်ဆေးရန်၊ ထွက်ပစ္စည်းကို ကြည့်ရှုရန် သို့မဟုတ် နောက်တစ်ဆင့်လုပ်ငန်းစဉ်မှ တင်သွင်းရန် artifact တစ်ခု ထုတ်ရန် အသုံးပြုပါ။ `azd deploy` သည် အလိုအလျောက် package လုပ်ပေးသဖြင့်၊ တင်သွင်းခြင်းမပြုဘဲ artifact လိုချင်ပါကသာ `azd package` ကို အသုံးပြုပါ။
+> **`azd package`** အက်ပ်ဝန်ဆောင်မှုကို deploy မလုပ်ဘဲ deploy လုပ်ရန်အသင့်ဖြစ်သော artifact ကို ပြင်ဆင်ပေးသည်။ ၎င်း၏အပြုအမူသည် အသုံးပြုသည့် language နှင့် host ပေါ်မူတည်သည်။ Container ကို package ပြုလုပ်ရာတွင် Azure remote builds ကို အသုံးပြုပြီး image များကို registry သို့ publish လုပ်နိုင်သောကြောင့် Azure နှင့်ချိတ်ဆက်မှုမရှိဘဲ လုပ်ဆောင်နိုင်သည်၊ သို့မဟုတ် Azure တွင် write လုပ်ဆောင်မှုမရှိဟု အာမခံ၍မရပါ။ `azd deploy` အလိုအလျောက် package ပြုလုပ်နိုင်သည်။ Artifact တစ်ခုလိုအပ်သည့်အခါ သို့မဟုတ် build ကို စစ်ဆေးလိုသည့်အခါ သီးခြား package အဆင့်ကို အသုံးပြုပါ။
 
 
 ## 🌍 ပတ်ဝန်းကျင် စီမံခန့်ခွဲမှု
 
-### ပတ်ဝန်းကျင် လုပ်ငန်းဆောင်တာများ
+### ပတ်ဝန်းကျင် လုပ်ဆောင်ချက်များ
 ```bash
-# ပတ်ဝန်းကျင်အားလုံးကို စာရင်းပြပါ
+# List all environments
 azd env list
 
-# ပတ်ဝန်းကျင်အသစ်တစ်ခု ဖန်တီးပါ
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# ပတ်ဝန်းကျင်ကို ရွေးချယ်ပါ
+# Select environment
 azd env select production
 
-# အသုံးပြုနိုင်သော ပတ်ဝန်းကျင်များကို ပြပါ
+# Show available environments
 azd env list
 
-# ပတ်ဝန်းကျင်အခြေအနေကို ပြန်လည်အပ်ဒိတ်လုပ်ပါ
+# Refresh environment state
 azd env refresh
 ```
 
-### ပတ်ဝန်းကျင် အပြောင်းအလဲများ
+### ပတ်ဝန်းကျင် Variables များ
 ```bash
-# ပတ်ဝန်းကျင်အပြောင်းအလဲကို သတ်မှတ်ပါ
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# ပတ်ဝန်းကျင်အပြောင်းအလဲကို ရယူပါ
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# ပတ်ဝန်းကျင်အပြောင်းအလဲများအားလုံးကို စာရင်းပြပါ
+# List all environment variables
 azd env get-values
 
-# ပတ်ဝန်းကျင်အပြောင်းအလဲကို ဖယ်ရှားပါ
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ ဖော်ပြချက် အမိန့်များ
+ပတ်ဝန်းကျင်ဖိုင်များတွင် ဖတ်ရှုနိုင်သော plain text များ ပါဝင်သည်။ ၎င်းတို့ကို `azd env set` လျှို့ဝှက်ချက်များ သိမ်းဆည်းရာအဖြစ် မယူဆပါနှင့်။ လိုအပ်သလို Key Vault references သို့မဟုတ် managed identity ကို အသုံးပြုပါ။
 
-### ကမ္ဘာလုံးဆိုင်ရာ ဖော်ပြချက်
+## ⚙️ Configuration Commands များ
+
+### Global Configuration
 ```bash
-# ဖွဲ့စည်းမှုအားလုံးကို စာရင်းပြပါ
+# List all configuration
 azd config show
 
-# စနစ်လုံးဆိုင်ရာ ပုံမှန်တန်ဖိုးများ သတ်မှတ်ပါ
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# ဖွဲ့စည်းမှုကို ဖယ်ရှားပါ
+# Remove configuration
 azd config unset defaults.location
 
-# ဖွဲ့စည်းမှုအားလုံးကို ပြန်စက်တင်ပါ
+# Reset all configuration
 azd config reset
 ```
 
-### ပရောဂျက် ဖော်ပြချက်
+### ပရောဂျက် Configuration
 ```bash
-# azure.yaml ကို စစ်ဆေးပါ
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# ပရောဂျက် အချက်အလက် ပြပါ
+# Show project information
 azd show
 
-# ဝန်ဆောင်မှု endpoints များကို ရယူပါ
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 အခြေအနေ စောင့်ကြည့်ခြင်းနှင့် တာဝန်စစ်ဆေးမှု
+## 📊 စောင့်ကြည့်ခြင်းနှင့် ရောဂါရှာဖွေခြင်း
 
-### စောင့်ကြည့် ဒက်ရှ်ဘုတ်
+### စောင့်ကြည့်မှု Dashboard
 ```bash
-# Azure portal ၏ မော်နီတာဒက်ရှ်ဘုတ်ကို ဖွင့်ပါ
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights ၏ Live Metrics ကို ဖွင့်ပါ
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights ၏ Logs ဘလိတ်ကို ဖွင့်ပါ
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights ၏ အနှစ်ချုပ်ကို ဖွင့်ပါ
+# Open Application Insights overview
 azd monitor --overview
 ```
 
-### ကွန်တိနာ မှတ်တမ်းများ ကြည့်ရှုခြင်း
+Application Insights ကို template တွင် ပြင်ဆင်သတ်မှတ်ထားရမည်။ AZD ၏ Live Metrics ရွေးချယ်စရာကို Python အက်ပ်များအတွက် လက်ရှိ မပံ့ပိုးသေးပါ။ ၎င်းအစား overview၊ logs သို့မဟုတ် နမူနာတွင် မှတ်တမ်းတင်ဖော်ပြထားသော tracing လုပ်ငန်းစဉ်ကို အသုံးပြုပါ။
+
+### Container Logs များကို ကြည့်ရှုခြင်း
 ```bash
-# Azure CLI မှတဆင့် Container Apps အတွက် လော့ဂ်များကို ကြည့်ရန်
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# လော့ဂ်များကို အချိန်နှင့်တပြေးညီ လိုက်နာကြည့်ရန်
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure Portal မှ လော့ဂ်များကို ကြည့်ရန်
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### မှတ်တမ်း သုံးသပ်မှု မေးခွန်းများ
+### Log Analytics Queries များ
 ```bash
-# Azure Portal မှ Log Analytics သို့ ဝင်ရောက်အသုံးပြုပါ
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI အသုံးပြုပြီး log များကို မေးမြန်းပါ
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ ထိန်းသိမ်းမှုပြုရန် အမိန့်များ
+## 🛠️ ထိန်းသိမ်းပြုပြင်ရေး Commands များ
 
-### သန့်ရှင်းရေး
+### ရှင်းလင်းခြင်း
 ```bash
-# Azure အရင်းအမြစ်အားလုံးကို ဖယ်ရှားပါ
+# Remove all Azure resources
 azd down
 
-# အတည်ပြုချက်မမေးဘဲ အကြမ်းဖျက်ပစ်ပါ
+# Force delete without confirmation
 azd down --force
 
-# soft-delete ဖြင့် ဖျက်ထားသော အရင်းအမြစ်များကို လုံးဝ ဖျက်ပစ်ပါ
+# Purge soft-deleted resources
 azd down --purge
 
-# သန့်ရှင်းရေး ပြီးစီး
+# Complete cleanup
 azd down --force --purge
 ```
 
 ### အပ်ဒိတ်များ
 ```bash
-# azd အပ်ဒိတ်များကို စစ်ဆေးပါ
+# Check for azd updates
 azd version
 
-# လက်ရှိ ဗားရှင်းကို ရယူပါ
+# Get current version
 azd version
 
-# လက်ရှိ ဖွဲ့စည်းမှုကို ကြည့်ပါ
+# View current configuration
 azd config show
 ```
 
-## 🔧 အဆင့်မြင့် အမိန့်များ
+## 🔧 အဆင့်မြင့် Commands များ
 
 ### Pipeline နှင့် CI/CD
 ```bash
-# GitHub Actions ကို ပြင်ဆင်ပါ
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOps ကို ပြင်ဆင်ပါ
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# pipeline ဆက်တင်များကို ပြပါ
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### အင်ဖရာစထ်ရာ စီမံခန့်ခွဲမှု
+### Infrastructure စီမံခန့်ခွဲမှု
 ```bash
-# အင်ဖရာစထရပ်ချာ တမ်းပလိတ်များ ဖန်တီးပါ
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 အင်ဖရာစထရပ်ချာ ကြိုကြည့်ခြင်းနှင့် စီမံကိန်းရေးဆွဲခြင်း
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# တပ်ဆင်ခြင်းမရှိဘဲ အင်ဖရာစထရပ်ချာ ပေးပို့မှုကို အတုကဲ့သို့ ပြသသည်
-# Bicep/Terraform တမ်းပလိတ်များကို ခွဲခြမ်းစိစစ်ပြီး ပြသည်:
-# - ထည့်ရန် အရင်းအမြစ်များ (အစိမ်း +)
-# - ပြင်ဆင်ရန် အရင်းအမြစ်များ (အဝါ ~)
-# - ဖျက်ရန် အရင်းအမြစ်များ (နီ -)
-# လုံခြုံစိတ်ချစွာ လည်ပတ်နိုင်သည် - Azure ပတ်ဝန်းကျင်တွင် တကယ်တမ်း ပြောင်းလဲမှု မဖြစ်ပေါ်ပါ
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml မှ အင်ဖရာစထရပ်ချာ ဖန်တီးသည်
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
-### ပရောဂျက် သတင်းအချက်အလက်
+### ပရောဂျက် အချက်အလက်
 ```bash
-# ပရောဂျက် အခြေအနေ နှင့် endpoint များကို ပြပါ
+# Show project status and endpoints
 azd show
 
-# JSON အနေဖြင့် ပရောဂျက် အချက်အလက်အသေးစိတ်ကို ပြပါ
+# Show detailed project info as JSON
 azd show --output json
 
-# ဝန်ဆောင်မှု endpoint များကို ရယူပါ
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI နှင့် တိုးချဲ့မှု အမိန့်များ
+## 🤖 AI နှင့် Extensions Commands များ
 
-### AZD တိုးချဲ့မှုများ
+### AZD Extensions များ
+
+Foundry GA ကိုးကားချက်ကို 2026-11-09 တွင် အပ်ဒိတ်လုပ်ထားသည်: `microsoft.foundry` 2026-11-05 တွင် ကြေညာခဲ့သော [2026 ခုနှစ်၊ နိုဝင်ဘာလ ၅ ရက်](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)။ အသုံးပြုပါ `azd >= 1.37.0`; အစိတ်အပိုင်းများ၏ version များကို သီးခြားစီ သတ်မှတ်ထားပြီး စိတ်ကြိုက်အသုံးပြုနိုင်သော preview လုပ်ဆောင်ချက်များသည် ၎င်းတို့၏ကိုယ်ပိုင်အခြေအနေကို ဆက်လက်ထိန်းသိမ်းထားသည်။
+
 ```bash
-# ရနိုင်သော တိုးချဲ့မှုများအားလုံးကို စာရင်းပြပါ (AI အပါအဝင်)
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry agents တိုးချဲ့မှုကို တပ်ဆင်ပါ
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# Agent skills တိုးချဲ့မှုကို တပ်ဆင်ပါ (ကြိုကြည့်)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry connections တိုးချဲ့မှုကို တပ်ဆင်ပါ (ကြိုကြည့်)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# Fine-tuning တိုးချဲ့မှုကို တပ်ဆင်ပါ
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# စိတ်ကြိုက် မော်ဒယ်များ တိုးချဲ့မှုကို တပ်ဆင်ပါ
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# တပ်ဆင်ပြီးသား တိုးချဲ့မှုများအားလုံးကို အဆင့်မြှင့်တင်ပါ
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI Agent အမိန့်များ
+ဤ bundle တွင် evaluations၊ datasets၊ fine-tuning သို့မဟုတ် custom models များ မပါဝင်ပါ။ အဓိက extension တစ်ခုချင်းစီကို သီးခြားထည့်သွင်းခြင်းကို ဆက်လက်ပံ့ပိုးထားသည်။ [GA hosted-agent လမ်းညွှန်](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) တွင် Python 3.13+၊ လက်ရှိ uv၊ permissions နှင့် model quota များပါဝင်သည့် လုပ်ဆောင်နိုင်သော နမူနာကို ကြည့်ပါ။
+
+### AI Agent Commands များ
 ```bash
-# manifest ဖိုင်မှ အေဂျင့် ပရောဂျက်ကို စတင်ဖန်တီးပါ
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# တိကျသော Foundry ပရောဂျက်ကို ရည်ညွှန်းပါ
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# အေဂျင့် ရင်းမြစ် ဖိုလ်ဒါကို သတ်မှတ်ပါ
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# ဟိုစ့်တင်မည့် တည်နေရာကို ရွေးချယ်ပါ
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# တပ်ဆင်ပြီးသား အေဂျင့်ကို စမ်းသပ်ပါ (latency နှင့် time-to-first-byte ကို ပရင့်ထုတ်ပြပါ)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# လက်ရှိ live endpoint ၏ ဖန်တီးထားမှုကို ပြပါ
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# အကဲဖြတ်ရေး ဒေတာစုတစ်ခုကို ဖန်တီးပြီး ထို့နောက် အေဂျင့်ကို တိုးတက်အောင် မြှင့်တင်ပါ
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# ကုဒ်အခြေပြု ဟိုစ့်တင်ထားသော အေဂျင့်၏ တပ်ဆင်ထားသော ရင်းမြစ်ကို ဒေါင်းလုတ်ဆွဲပါ
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# ဟိုစ့်တင်ထားသော အေဂျင့်နှင့် ၎င်း၏ ဗားရှင်းအားလုံးကို ဖျက်ပါ (--force သည် လက်ရှိ အလုပ်လုပ်နေသော session များကို ပြီးဆုံးစေသည်)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
+`--template`/`-t` ယခုအစား အသုံးပြုသည် `--manifest`/`-m` deprecated လုပ်ထားသော စာလုံးပေါင်းပုံစံ။ ရှေးဟောင်း manifests များကို ပြောင်းရွှေ့ပြင်ဆင်ရန် လိုအပ်သည်။ လက်ရှိတွင် agent-init `--host containerapp` ရွေးချယ်စရာ မရှိပါ။ Managed-harness၊ voice နှင့် long-running preview များအတွက် shell/နှင့် CI ပတ်ဝန်းကျင် opt-in များကို သီးခြားလိုအပ်သည်။ ကြည့်ရန် [AI CLI ကိုးကားလမ်းညွှန်](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+Local စမ်းသပ်မှုတွင်လည်း Azure model deployments များကို အသုံးပြုရပြီး ကုန်ကျစရိတ်ရှိသည်။ ရှင်းလင်းရန်၊ `azd down` အသစ်ဖန်တီးထားသော Foundry ပရောဂျက်၏ resource group ကို ဖျက်ပေးသော်လည်း ပြန်လည်အသုံးပြုထားသော ပရောဂျက်၏ resources များကို မဖျက်ဘဲ ချန်ထားသည်။ သင်ပိုင်ဆိုင်သော မလိုအပ်သည့် resources များကိုသာ သီးခြားဖယ်ရှားပါ။
+
+### AI အကဲဖြတ်ခြင်းနှင့် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
+```bash
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22 တွင် ရှေးဟောင်း evaluation commands များကို အစားထိုးပြီး `azd ai eval` ကို အသုံးပြုသည် `azure.ai.evaluations`။ Evaluation configuration အသစ်တွင် camelCase keys များကို အသုံးပြုသည်။ Optimization `--config` သည် သီးခြား optimization API request တစ်ခုကို လက်ခံသည်၊ **မဟုတ်** ရှေးဟောင်း `eval.yaml` သို့မဟုတ် အသစ် `azure.eval.yaml`; evaluation ကို ပြန်လည်အသုံးပြုရန် အသုံးပြုပါ `--eval`/`--eval-config` ။ ကြည့်ရန် [evaluation ပြင်ဆင်သတ်မှတ်ခြင်း](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) နှင့် [optimization သို့ ပြောင်းရွှေ့ခြင်း](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+Runner fragment သည် လုပ်ငန်းစဉ်အပြည့်အစုံ မဟုတ်ပါ။ ပြန်လည်သုံးသပ်ပြီးသော evaluation configuration နှင့် လျှို့ဝှက်မဟုတ်သော assets များကို commit လုပ်ပါ။ dataset/evaluator/နှင့် model အသုံးပြုခွင့်ပေးပြီး အဆင့်တစ်ခုစီအတွက် သီးခြား environment ကို အသုံးပြုပါ။ ကြည့်ရန် [အထောက်အထားစိစစ်ထားသော CI/CD နမူနာ](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
 ### MCP Server (Alpha)
 ```bash
-# သင်၏ပရောဂျက်အတွက် MCP ဆာဗာကို စတင်ပါ
+# Start the MCP server for your project
 azd mcp start
 
-# MCP လည်ပတ်မှုများအတွက် ကိရိယာ အသုံးပြုခွင့် သဘောတူညီမှုကို စီမံပါ
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### အင်ဖရာစထ်ရာ ထုတ်လုပ်ခြင်း
+### Infrastructure ဖန်တီးခြင်း
 ```bash
-# သင့် ပရောဂျက် သတ်မှတ်ချက်မှ IaC ဖိုင်များ ဖန်တီးပါ
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yaml မှ အင်ဖရာစထရပ်ချာကို စုပေါင်းဖန်တီးပါ
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
 
-## 🎯 အမြန် လုပ်ငန်းစဉ်များ
+## 🎯 အမြန်လုပ်ငန်းစဉ်များ
 
-### ဖွံ့ဖြိုးရေး လုပ်စဉ်
+### ဖွံ့ဖြိုးရေး လုပ်ငန်းစဉ်
 ```bash
-# ပရောဂျက်အသစ်စတင်ပါ
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်သို့ တပ်ဆင်ပါ
+# Deploy to development
 azd env new dev
 azd up
 
-# ပြင်ဆင်ချက်များပြုလုပ်ပြီး ထပ်မံတပ်ဆင်ပါ
+# Make changes and redeploy
 azd deploy
 
-# စောင့်ကြည့် ဒက်ရှ်ဘုတ်ကို ဖွင့်ပါ
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### ပတ်ဝန်းကျင် မျိုးစုံ လုပ်ငန်းစဉ်
+### ပတ်ဝန်းကျင်မျိုးစုံ လုပ်ငန်းစဉ်
 ```bash
-# ပတ်ဝန်းကျင်များကို ပြင်ဆင်ပါ
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# dev သို့ ဖြန့်ချိပါ
+# Deploy to dev
 azd env select dev
 azd up
 
-# စမ်းသပ်ပြီး staging သို့ မြှင့်တင်ပါ
+# Test and promote to staging
 azd env select staging
 azd up
 
-# production သို့ ဖြန့်ချိပါ
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### ပြဿနာဖြေရှင်း လုပ်ငန်းစဉ်
+### ပြဿနာဖြေရှင်းရေး လုပ်ငန်းစဉ်
 ```bash
-# debug မုဒ်ကို ဖွင့်ပါ
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# တပ်ဆင်မှု အခြေအနေကို စစ်ဆေးပါ
-azd show
-
-# ချိန်ညှိချက်များကို အတည်ပြုပါ
+# Validate configuration
 azd config show
 
-# မှတ်တမ်းများအတွက် စောင့်ကြပ်မှု ဒက်ရှ်ဘုတ်ကို ဖွင့်ပါ
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# အရင်းအမြစ် အခြေအနေကို စစ်ဆေးပါ
+# Check resource status
 azd show --output json
 ```
 
-## 🔍 အမှားရှာဖွေရေး အမိန့်များ
+## 🔍 အမှားရှာဖွေခြင်း Commands များ
 
 ### အမှားရှာဖွေရေး အချက်အလက်
 ```bash
-# အမှားရှာဖွေရေး အထွက်ကို ဖွင့်ပါ
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# ပိုသန့်ရှင်းသော အထွက်ရရန် တယ်လီမက်ထရီကို ပိတ်ပါ
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# လက်ရှိ ဖွဲ့စည်းမှုကို စစ်ဆေးပါ
+# Check current configuration
 azd config show
 
-# အတည်ပြုမှုအခြေအနေကို စစ်ဆေးပါ
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
-### သင်္ချာစမ်း စံနမူနာ အမှားရှာဖွေခြင်း
+### Template အမှားရှာဖွေခြင်း
 ```bash
-# အသေးစိတ်အချက်အလက်များနှင့် အသုံးပြုနိုင်သော တမ်းပလိတ်များကို စာရင်းပြပါ
+# List available templates with details
 azd template list --output json
 
-# တမ်းပလိတ်၏ အချက်အလက်များကို ပြပါ
+# Show template information
 azd template show <template-name>
 
-# init မလုပ်ခင် တမ်းပလိတ်ကို စစ်ဆေးပါ
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 ဖိုင်နှင့် ဖိုလ်ဒါ အမိန့်များ
+## 📁 ဖိုင်နှင့် လမ်းညွှန် Commands များ
 
 ### ပရောဂျက် ဖွဲ့စည်းပုံ
 ```bash
-# လက်ရှိ ဖိုလ်ဒါ ဖွဲ့စည်းမှုကို ပြပါ
+# Show current directory structure
 tree /f  # Windows
 find . -type f  # Linux/macOS
 
-# azd ပရောဂျက်၏ မူလ ဖိုလ်ဒါသို့ သွားပါ
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd သတ်မှတ်ချက် ဖိုလ်ဒါကို ပြပါ
-echo $AZD_CONFIG_DIR  # ပုံမှန်အားဖြင့် ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 ထွက်ပေါက် ဖော်မတ်ပုံစံ
+## 🎨 Output ပုံစံချခြင်း
 
-### JSON ထွက်ဖော်မတ်
+### JSON Output
 ```bash
-# စကရစ်များအတွက် JSON အထွက်ရယူပါ
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jq ဖြင့် ခွဲထုတ်ပါ
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### ဇယား ပုံစံ ထွက်ပေါက်
+### Table Output
 ```bash
-# ဇယားအဖြစ် ဖော်စည်းပါ
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# ဖြန့်ချိထားသော ဝန်ဆောင်မှုများကို ကြည့်ပါ
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 ပုံမှန် အမိန့် တွဲဖက်အသုံးပြုမှုများ
+## 🔧 အသုံးများသော Command ပေါင်းစပ်မှုများ
 
-### ကျန်းမာရေး စစ်ဆေးရေး Script
+### အခြေအနေစစ်ဆေးရေး Script
 ```bash
 #!/bin/bash
-# အမြန် ကျန်းမာရေး စစ်ဆေးခြင်း
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### တင်သွင်းမှု အတည်ပြုခြင်း
+### Deployment အတည်ပြုစစ်ဆေးခြင်း
 ```bash
 #!/bin/bash
-# တပ်ဆင်မပြုမီ အတည်ပြုစစ်ဆေးခြင်း
+# Pre-deployment validation
 azd show
-azd provision --preview  # တပ်ဆင်မပြုမီ ပြောင်းလဲချက်များကို ကြိုတင်ကြည့်ရှုပါ
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### ပတ်ဝန်းကျင် နှိုင်းယှဉ်ခြင်း
+### ပတ်ဝန်းကျင်များကို နှိုင်းယှဉ်ခြင်း
 ```bash
 #!/bin/bash
-# ပတ်ဝန်းကျင်များကို နှိုင်းယှဉ်ပါ
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### အရင်းအမြစ် သန့်ရှင်းရေး Script
+### Resource ရှင်းလင်းရေး Script
 ```bash
 #!/bin/bash
-# အဟောင်းပတ်ဝန်းကျင်များကို ရှင်းလင်းပါ
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
-## 📝 ပတ်ဝန်းကျင် အပြောင်းအလဲများ
+## 📝 ပတ်ဝန်းကျင် Variables များ
 
-### ပုံမှန် ပတ်ဝန်းကျင် အပြောင်းအလဲများ
+### အသုံးများသော ပတ်ဝန်းကျင် Variables များ
 ```bash
-# Azure ဆက်တင်
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD ဆက်တင်
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# အပလီကေးရှင်း ဆက်တင်
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 အရေးပေါ် အမိန့်များ
+## 🚨 အရေးပေါ် Commands များ
 
-### အမြန် ပြင်ဆင်မှုများ
+### အမြန်ပြင်ဆင်မှုများ
 ```bash
-# အတည်ပြုချက်ကို ပြန်လည်သတ်မှတ်ပါ
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# ပတ်ဝန်းကျင်ကို အတင်းအကျပ်ဖြင့် ပြန်လည်အသစ်လုပ်ပါ
+# Force refresh environment
 azd env refresh
 
-# ဝန်ဆောင်မှုအားလုံးကို ပြန်လည်တင်သွင်းပါ
+# Redeploy all services
 azd deploy
 
-# တင်သွင်းမှုအခြေအနေကို စစ်ဆေးပါ
+# Check deployment status
 azd show --output json
 ```
 
-### ပြန်လည်ထူထောင်ရေး အမိန့်များ
+### ပြန်လည်ရယူရေး Commands များ
 ```bash
-# တပ်ဆင်မှု မအောင်မြင်ခဲ့လျှင် ပြန်လည်နိုင်ရန် - သန့်ရှင်းပြီး ပြန်လည်တပ်ဆင်ပါ
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# အောက်ခံအဆောက်အအုံကိုသာ ပြန်လည်ထောက်ပံ့ပါ
+# Reprovision infrastructure only
 azd provision
 
-# အက်ပလီကေးရှင်းကိုသာ ပြန်လည်တပ်ဆင်ပါ
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 ကျွမ်းကျင်သူ အကြံပြုချက်များ
+## 💡 အသုံးဝင်သော အကြံပြုချက်များ
 
-### လျင်မြန်သည့် ကုန်လမ်းအတွက် အတိုကောက်များ
+### လုပ်ငန်းစဉ် ပိုမြန်စေမည့် Aliases များ
 ```bash
-# သင့် .bashrc သို့မဟုတ် .zshrc တွင် ထည့်ပါ
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### လုပ်ဆောင်ချက် အတိုကောက်များ
+### Function ဖြတ်လမ်းများ
 ```bash
-# ပတ်ဝန်းကျင်ကို အမြန်ပြောင်းနိုင်ခြင်း
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# စောင့်ကြည့်မှုပါရှိပြီး အမြန် ဖြန့်ချိခြင်း
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# ပတ်ဝန်းကျင် အခြေအနေ
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -637,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 အကူအညီနှင့် စာတမ်းအကြောင်း
+## 📖 အကူအညီနှင့် စာရွက်စာတမ်းများ
 
 ### အကူအညီ ရယူခြင်း
 ```bash
-# အထွေထွေ အကူအညီ
+# General help
 azd --help
 azd help
 
-# အမိန့်အလိုက် အကူအညီ
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# ဗားရှင်းနှင့် တည်ဆောက်မှု အချက်အလတ်များကို ပြပါ
+# Show version and build info
 azd version
 azd version --output json
 ```
 
-### စာတမ်း လင့်ခ်များ
+### စာရွက်စာတမ်း လင့်ခ်များ
 ```bash
-# ဘရောက်ဇာ၌ လက်စွဲစာတမ်းကို ဖွင့်ပါ
+# Open documentation in browser
 azd docs
 
-# ပုံစံ လက်စွဲစာတမ်းကို ပြပါ
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**အကြံပြုချက်**: ဤ ကမ်းမန်ကို bookmark ထားပြီး `Ctrl+F` ကို အသုံးပြု၍ မလိုအပ်သော အမိန့်များကို မျက်နှာမချင်း သိရှိရှာဖွေနိုင်ပါသည်။
+**အကြံပြုချက်**: ဤအမြန်ကိုးကားလမ်းညွှန်ကို Bookmark လုပ်ထားပြီး `Ctrl+F` လိုအပ်သော commands များကို အမြန်ရှာဖွေရန် အသုံးပြုပါ!
 
 ---
 
-**Navigation**
-- **Previous Lesson**: [Preflight Checks](../docs/pre-deployment/preflight-checks.md)
-- **Next Lesson**: [ဝေါဟာရ (Glossary)](glossary.md)
+**လမ်းညွှန်**
+- **ယခင်သင်ခန်းစာ**: [ကြိုတင်စစ်ဆေးမှုများ](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **နောက်သင်ခန်းစာ**: [ဝေါဟာရစာရင်း](glossary.md)
 
 ---
 
-> **💡 ကိုယ့် editor ထဲမှာ Azure command အကူအညီလိုချင်ပါသလား?** Install [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) with `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, တင်သွင်းခြင်း, diagnostics နှင့် အခြား အရာများအတွက် 37 ခု의 skills ပါဝင်သည်။
+> **💡 သင့် editor ထဲတွင် Azure commands များအတွက် အကူအညီ လိုပါသလား?** ထည့်သွင်းပါ [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) ကို `npx skills add microsoft/github-copilot-for-azure` ဖြင့် — AI၊ Foundry၊ deployment၊ diagnostics နှင့် အခြားအရာများအတွက် skills ၃၇ ခု။
 
 ---
 

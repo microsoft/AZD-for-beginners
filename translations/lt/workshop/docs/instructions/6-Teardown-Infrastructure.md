@@ -1,6 +1,7 @@
-# 6. Infrastruktūros naikimas
+# 6. Infrastruktūros išardymas
 
-!!! tip "ŠIO MODULIO PABAIGOJE SUKURSITE SU ŠIAIS ĮGŪDŽIAIS"
+> [!TIP]
+> **BAIGĘ ŠĮ MODULĮ GALĖSITE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Papildomi pratimai
+## Papildomos užduotys
 
-Prieš naikindami projektą, skirkite kelias minutes atvirajai tyrinėjimui.
+Prieš išardydami projektą, skirkite kelias minutes laisvai tyrinėti.
 
-!!! info "Išbandykite šiuos tyrinėjimo nurodymus"
+> [!NOTE]
+> **Išbandykite šiuos tyrinėjimo pasiūlymus**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Prieš naikindami projektą, skirkite kelias minutes atvirajai tyrinėjimui.
 
 ---
 
-## Infrastruktūros atšaukimas
+## Infrastruktūros panaikinimas
 
-!!! warning "Jei taip pat atlikote GA talpinamo agento pratimą"
+> [!WARNING]
+> **Jei taip pat atlikote GA priglobto agento užduotį**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Infrastruktūros naikinimas yra toks paprastas:
+1. Infrastruktūrą panaikinti taip paprasta:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Patvirtinkite pasirinktą aplinką ir peržiūrėkite naikintinus išteklius. Tai pašalina „Azure“ išteklius ir gali sunaikinti duomenis. Laikykitės patvirtinimo užklausos šiam mokymosi procesui. Baigus, pamatysite panašų išvesties rezultatą:
+1. Patvirtinkite pasirinktą aplinką ir peržiūrėkite ištrinamus išteklius. Taip pašalinami „Azure“ ištekliai ir gali būti sunaikinti duomenys. Šioje mokymosi eigoje palikite patvirtinimo raginimą. Baigę matysite panašią išvestį:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Prieš naikindami projektą, skirkite kelias minutes atvirajai tyrinėjimui.
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Patikrinkite naikinimą portale ir ieškokite išteklių už diegimo ribų. Sąnaudų ataskaita ir kvotų atnaujinimas gali vėluoti. Vietinė `.azure` konfigūracija išlieka, nebent ją išimtai pašalinsite.
+1. Patikrinkite, ar ištekliai ištrinti, portale ir ar nėra išteklių, nepatenkančių į diegimo apimtį. Išlaidų ataskaitos ir kvotų atnaujinimai gali vėluoti. Vietinė `.azure` konfigūracija lieka, nebent ją pašalinsite aiškiai.
 
-1. `azd down --purge` taip pat prašo nuolatinio palaikomų minkštai ištrintų išteklių naikinimo. Naudokite tik tada, kai atkūrimas nereikalingas ir suprantate saugojimo/valymo apsaugos taisykles. Tai negarantuoja kvotų išleidimo iš karto.
+1. `azd down --purge` taip pat pateikia nuolatinio palaikomų išteklių, pažymėtų kaip ištrinti, ištrynimo užklausą. Naudokite šią parinktį tik tada, kai atkūrimo nereikia ir suprantate saugojimo / galutinio ištrynimo apsaugos strategijas. Ji negarantuoja, kad kvota bus atlaisvinta iš karto.
 
-1. Nenaudokite pakartotinai diegti tik norint patikrinti valymą. Vėliau tyčinis `azd up` gali atkurti išteklius naudodamas likusius vietinius įvesties duomenis ir vėl suskaičiuoja mokesčius. Modelio atnaujinimams paprastai naudojami palaikomi aprovizavimo pakeitimai, o ne naikinimas.
+1. Nediekite iš naujo vien tam, kad patikrintumėte, ar išvalyta. Vėliau sąmoningai paleidus `azd up` ištekliai gali būti sukurti iš naujo naudojant likusius vietinius įvesties duomenis, o už juos vėl bus skaičiuojamas mokestis. Modelių naujinimai paprastai atliekami naudojant palaikomus parengimo pakeitimus, o ne išardant infrastruktūrą.
 
 ---
 

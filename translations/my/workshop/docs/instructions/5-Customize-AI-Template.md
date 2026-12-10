@@ -1,468 +1,138 @@
-# 5. Customize a Template
+# 5. Template ကို စိတ်ကြိုက်ပြင်ဆင်ခြင်း
 
-!!! tip "ဤမော်ဂျူးလ်၏အဆုံးတွင် သင်လုပ်နိုင်မည့်အရာများ"
+[!TIP]
+> **ဤမော်ဂျူးအဆုံးတွင် သင်လုပ်ဆောင်နိုင်မည့်အရာများ-**
 
-    - [ ] အလိုအလျောက် AI Agent စွမ်းရည်ပုံစံများကို စူးစမ်းလေ့လာပြီးပြီ
-    - [ ] ကိုယ့်အပေါ်၌ index တစ်ခုဖြင့် AI Search ထည့်သွင်းပြီးပြီ
-    - [ ] Tracing မီထရစ်များကို ဖွင့်လှစ်၍ ကောက်ချက်ချပြီးပြီ
-    - [ ] အကဲဖြတ်ပြေးဆွဲမှုကို အကောင်အထည်ဖော်ပြီးပြီ
-    - [ ] red-teaming စကန်းကို ဖမ်းဆီးပြီးပြီ
-    - [ ] **Lab 5: ပြင်ဆင်ရေးအစီအစဉ်တစ်ခု ဖန်တီးပြီးပြီ** 
-
----
-
-## 5.1 AI Agent Capabilities
-
-!!! success "ဒီဟာကို Lab 01 မှာ ပြီးမြောက်ထားပါပြီ"
-
-- **File Search**: OpenAI ၏ အတွင်းတပ်ဆင်ထားသော ဖိုင်ရှာရေး ကို သိမ်းဆည်းအသုံးပြုခြင်း
-- **Citations**: တုံ့ပြန်ချက်များတွင် အရင်းအမြစ်ကို အလိုအလျောက် ဖော်ပြပေးခြင်း
-- **Customizable Instructions**: agent ၏ အပြုအမူနှင့် ကိုယ်ရည်ကိုယ်သွေးကို ပြင်ဆင်နိုင်ခြင်း
-- **Tool Integration**: စိတ်ကြိုက် လုပ်ဆောင်ချက်များအတွက် တိုးချဲ့နိုင်သော tool စနစ်
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 Knowledge Retrieval Options
+## 5.1 အခြေခံအခြေအနေတစ်ခု သတ်မှတ်ပါ
 
-!!! task "ဤကိုပြီးစေရန် ပြင်ဆင်မှုများ ပြုလုပ်ပြီး ထပ်မံ deploy လုပ်ရန်လိုအပ်သည်"    
-    
-    ```bash title=""
-    # ပတ်ဝန်းကျင် environment များကို သတ်မှတ်ပါ
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+ယခင်မော်ဂျူးများမှ စတင်ပြင်ဆင်ထားသော [AI Agents ကို စတင်အသုံးပြုခြင်း](https://github.com/Azure-Samples/get-started-with-ai-agents) repository ကို အသုံးပြုပါ။ မည်သည့်အရာကိုမျှ မပြောင်းလဲမီ template revision၊ AZD ဗားရှင်း၊ ရွေးချယ်ထားသော environment၊ model deployment နှင့် အလုပ်လုပ်နေသော နမူနာမေးခွန်းများကို မှတ်တမ်းတင်ပါ။
 
-    # ဒေတာတွေကိုတင်/upload လုပ်ပြီး index ကို ဖန်တီးပါ
+ဤနမူနာသည် agent ဖြင့် လုပ်ဆောင်သော chat application တစ်ခုကို အကောင်အထည်ဖော်ထားသည်။ Environment variable များ သတ်မှတ်ခြင်း သို့မဟုတ် နောက်ထပ် instruction ဖိုင်များ သိမ်းဆည်းခြင်းဖြင့်သာ ၎င်းသည် agent နှစ်ခုပါ retail စနစ်တစ်ခုအဖြစ် **ပြောင်းလဲမသွားပါ**။ အပို agent များ၊ tool handler များ၊ routing၊ authorization နှင့် data access တို့အတွက် application code လိုအပ်သည်။
 
-    ```
+လက်ရှိ deploy လုပ်ထားသော agent ၏ instruction များနှင့် tool များကို Foundry တွင် စစ်ဆေးပါ။ အချက်အလက်အခြေပြုမေးခွန်းတစ်ခု၊ ရှာဖွေထုတ်ယူမှုဆိုင်ရာမေးခွန်းတစ်ခုနှင့် နမူနာဒေတာဖြင့် ဖြေမရနိုင်သောမေးခွန်းတစ်ခုကို စမ်းသပ်ပါ။ ချောမွေ့စွာဖြေဆိုထားသည့်အဖြေ မှန်ကန်သည်ဟု မယူဆဘဲ ကိုးကားချက်များကို အမှန်တကယ်ရင်းမြစ်စာရွက်စာတမ်းများနှင့် တိုက်ဆိုင်စစ်ဆေးပါ။
 
----
+## 5.2 အသိပညာရှာဖွေထုတ်ယူမှုကို စိတ်ကြိုက်ပြင်ဆင်ပါ
 
-**OpenAI File Search (Default):**
+Template သည် ဖိုင်အခြေပြု ရှာဖွေထုတ်ယူမှုနှင့် ရွေးချယ်နိုင်သော Azure AI Search ပေါင်းစည်းမှုကို ပံ့ပိုးပေးသည်။ အညွှန်းတည်ဆောက်ခြင်းနှင့် tool ပြင်ဆင်သတ်မှတ်ခြင်းအတွက် [လက်ရှိ AI Search လမ်းညွှန်](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) ကို လိုက်နာပါ။
 
-- Foundry Agents ထဲတွင် အတွင်းထည့်ထားသည်
-- စာရွက်စာတမ်းများကို အလိုအလျောက် ဆက်စပ်လုပ်ထုတ်ခြင်းနှင့် index ပြုစုခြင်း
-- ထပ်ဆောင်း ပတ်သက်သော ဖော်ပြချက်များမလိုအပ်
-
-**Azure AI Search (Optional):**
-
-- Hybrid semantic နှင့် vector search
-- စိတ်ကြိုက် index စီမံခန့်ခွဲမှု
-- အဆင့်မြင့် ရှာဖွေရေး စွမ်းရည်များ
-- `USE_AZURE_AI_SEARCH_SERVICE=true` သတ်မှတ်ရန် လိုအပ်သည်
-
----
-
-## 5.3 [Tracing နှင့် စောင့်ကြည့်မှု](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "ဤကိုပြီးစေရန် ပြင်ဆင်မှုများ ပြုလုပ်ပြီး ထပ်မံ deploy လုပ်ရန်လိုအပ်သည်"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**Tracing:**
-
-- OpenTelemetry ပေါင်းစည်းမှု
-- မေးမြန်းမှု/တုံ့ပြန်မှု လိုက်လံခြင်း
-- ဆောင်ရွက်မှု မီထရစ်များ
-- Microsoft Foundry ပေါ်တွင် တွေ့ရှိနိုင်သည်
-
-**Logging:**
-
-- Container Apps တွင် အပ်လိုအပ်သော application logs
-- correlation ID များနှင့် အဖွဲ့ပြီး စနစ်တကျ logging
-- အချိန်နောက်ခံနှင့် အတိတ်မှတ်တမ်း log ကြည့်ရှုနိုင်ခြင်း
-
----
-
-## 5.4 [Agent Evaluation](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**Local Evaluation:**
-
-- သတ်မှတ်အရည်အသွေး အကဲဖြတ်ရန် အတွင်းပါတဲ့ evaluator များ
-- စိတ်တိုင်းမကျသော အကဲဖြတ်ရေး scripts များ
-- စွမ်းဆောင်ရည် အခြေခံ စမ်းသပ်ချက်များ
-
-**Continuous Monitoring:**
-
-- လက်ရှိ အပြန်အလှန်များကို အလိုအလျောက် အကဲဖြတ်ခြင်း
-- အရည်အသွေး မီထရစ်များကို ချုံ့ချုံ့ကြည့်ခြင်း
-- စွမ်းဆောင်ရည် regressions တွေကို ရှာဖွေရန်
-
-**CI/CD Integration:**
-
-- GitHub Actions workflow
-- အလိုအလျောက် စမ်းသပ်ခြင်းနှင့် အကဲဖြတ်ခြင်း
-- စာရင်းအင်းဆိုင်ရာ နှိုင်းယှဉ် စမ်းသပ်မှု
-
----
-
-## 5.5 [AI Red Teaming Agent](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI Red Teaming:**
-
-- အလိုအလျောက် လုံခြုံရေး စကန်းလုပ်ခြင်း
-- AI စနစ်များအတွက် အန္တရာယ် ခန့်မှန်းချက်
-- အမျိုးမျိုးသော အစုအဝေးများတွင် ဘေးကင်းရေးအကဲဖြတ်ခြင်း
-
-**Authentication:**
-
-- Azure ဝန်ဆောင်မှုများအတွက် Managed Identity
-- ရွေးချယ်ချက်အနေဖြင့် Azure App Service authentication
-- ဖွံ့ဖြိုးရေးအတွက် basic auth fallback
-
-!!! quote "ဤ Lab ၏အဆုံးတွင် သင်တွင် ရှိသင့်သည်များ"
-    - [ ] သင်၏ အခြေအနေ 요구ments များကို သတ်မှတ်ထားသည်
-    - [ ] ပတ်ဝန်းကျင် variables (config) များကို စိတ်ကြိုက် ပြင်ဆင်ထားသည်
-    - [ ] agent အတွက် အသိပညာ အညွှန်းများ (task) ကို စိတ်ကြိုက် ပြင်ဆင်ထားသည်
-    - [ ] စိတ်ကြိုက် template ကို deploy လုပ်ပြီးပြီ (app)
-    - [ ] deploy ပြီးနောက် လုပ်ဆောင်ရန် အလုပ်များ (manual) ကို ပြီးမြောက်အောင်လုပ်ထားသည်
-    - [ ] စမ်းသပ်အကဲဖြတ်မှု တစ်ခု ပြေးဆောင်ထားသည်
-
-This example demonstrates customizing the template for an enterprise retail use case with two specialized agents and multiple model deployments.
-
----
-
-## 5.6 Customize It For You!
-
-### 5.6.1. Scenario Requirements
-
-#### **Agent Deployments:** 
-
-   - Shopper Agent: ဖောက်သည်များကို ထုတ်ကုန် ရှာဖွေခြင်းနှင့် နှိုင်းယှဉ်နိုင်ရန် ရှ่วยပါသည်
-   - Loyalty Agent: ဖောက်သည်များ၏ reward များနှင့် promotion များကို ကူညီ စီမံဆောင်ရွက်ပေးသည်
-
-#### **Model Deployments:**
-
-   - `gpt-4.1`: အဓိက chat မော်ဒယ်
-   - `o3`: ခက်ခဲသော မေးခွန်းများအတွက် သွေးပြင်းစိတ်ရှာ ဖော်ထုတ်ဆောင်ရွက်ရန် reasoning မော်ဒယ်
-   - `gpt-4.1-nano`: ရိုးရှင်းသော အပြန်အလှန်များအတွက် အလေးချိန်နည်း မော်ဒယ်
-   - `text-embedding-3-large`: ရှာဖွေရေးအတွက် အရည်အသွေးမြင့် embeddings
-
-#### **Features:**
-
-   - Tracing နှင့် စောင့်ကြည့်မှု ဖွင့်ထားသည်
-   - ထုတ်ကုန် catalog အတွက် AI Search
-   - အရည်အသွေး သေချာစေရေးအတွက် အကဲဖြတ်ရေး ဖရိမ်ဝေါ့ခ်
-   - လုံခြုံရေး အတည်ပြုရန် red teaming
-
----
-
-### 5.6.2 Scenario Implementation
-
-
-#### 5.6.2.1. Pre-Deployment Config
-
-Create a setup script (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# ပတ်ဝန်းကျင်အမည်ကို သတ်မှတ်ပါ
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# ဒေသကို ဆက်တင်ပါ (မော်ဒယ် ရရှိနိုင်မှုအပေါ် မူတည်၍ ရွေးပါ)
-azd env set AZURE_LOCATION "eastus2"
-
-# ရွေးချယ်နိုင်သည့် ဝန်ဆောင်မှုအားလုံးကို ဖွင့်ပါ
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# အဓိက chat မော်ဒယ်ကို ဆက်တင်ပါ (gpt-4.1 ကို gpt-4.1 အနီးဆုံး ရနိုင်သည့် မော်ဒယ်အဖြစ် သတ်မှတ်ထားသည်)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# တိုးတက်သော ရှာဖွေရေးအတွက် embedding မော်ဒယ်ကို ဆက်တင်ပါ
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# အေးဂျင့်အမည်ကို သတ်မှတ်ပါ (ပထမအေးဂျင့်ကို ဖန်တီးမည်)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# ရှာဖွေရေး အင်ဒက်စ်ကို ဆက်တင်ပါ
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: Agent Instructions
-
-Create `custom-agents/shopper-agent-instructions.md`:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-Create `custom-agents/loyalty-agent-instructions.md`:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: Deployment Script
-
-Create `deploy-retail.sh`:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# လိုအပ်ချက်များကို အတည်ပြုပါ
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# ပတ်ဝန်းကျင်ကို ပြင်ဆင်ပါ
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# ရွေးချယ်ထားသော ဒေသတွင် ကွိုတာကို စစ်ဆေးပါ
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# အဆောက်အဦဖွဲ့စည်းမှုနှင့် အက်ပလီကေးရှင်းကို တင်သွင်းပါ
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# တပ်ဆင်မှု၏ အထွက်များကို ဖမ်းယူပါ
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# ဝက်ဘ်အက်ပလီကေးရှင်း၏ URL ကို ရယူပါ
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+ဝန်ဆောင်မှုကို ဖွင့်ခြင်းသည် ရှာဖွေထုတ်ယူမှုလုပ်ငန်းစဉ်၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။ သင့်ကိုယ်ပိုင်ဒေတာကို မတင်မီ-
 
-#### 5.6.2.4: Post-Deployment Config
+1. စာရွက်စာတမ်းများကို အသုံးပြုခွင့်ရှိကြောင်း အတည်ပြုပြီး အရေးကြီးသောအချက်အလက်များကို ဖယ်ရှားပါ။
+2. သင့်ဒေသတွင် ပံ့ပိုးပေးထားသော embedding model တစ်ခုကို ရွေးချယ်ပြီး ၎င်းနှင့် ကိုက်ညီသော ဗားရှင်း၊ deployment အမျိုးအစားနှင့် vector dimension များကို သတ်မှတ်ပါ။
+3. နမူနာတွင် မှတ်တမ်းတင်ထားသော လုပ်ငန်းစဉ်ကို အသုံးပြု၍ index ကို ဖန်တီး/ဖြည့်သွင်းပါ။
+4. ထို index ကို အသုံးပြုရန် agent ၏ retrieval tool ကို ပြင်ဆင်သတ်မှတ်ပါ။
+5. သက်ဆိုင်ရာစာရွက်စာတမ်း မရှိသည့်အခါ ရှာဖွေထုတ်ယူမှု၊ ကိုးကားချက်များ၊ authorization နှင့် လုပ်ဆောင်ပုံတို့ကို စမ်းသပ်ပါ။
 
-Create `configure-retail-agents.sh`:
+Dimension များကို စစ်ဆေးပြီး လိုအပ်သလို vector များကို ပြန်လည်တည်ဆောက်/ပြန်လည်အညွှန်းတင်ခြင်းမပြုဘဲ `text-embedding-3-small` မှ အခြား embedding model သို့ မပြောင်းပါနှင့်။ `retail-products` ကဲ့သို့သော အမည်တစ်ခုသည် အကောင်အထည်ဖော်ပြီးသော catalog သို့မဟုတ် access-control မူဝါဒ မဟုတ်ပါ။
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 Tracing နှင့် စောင့်ကြည့်ခြင်း
 
-echo "🔧 Configuring retail agents..."
+[နမူနာ၏ observability လမ်းညွှန်](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring) ကို လိုက်နာပါ။ လိုအပ်သော Application Insights resource နှင့် connection ရှိပြီးဖြစ်ကြောင်း သေချာစေပါ။ အခြေခံအဆောက်အအုံဆိုင်ရာ setting များကို ပြောင်းလဲပါက `azd up` ကို အသုံးပြုပါ။
 
-# တပ်ဆင်မှု အချက်အလက်များကို ရယူပါ
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# လက်ဖြင့် ဖွဲ့စည်းခြင်းအတွက် လမ်းညွှန်ချက်များ
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: Testing and Validation
+စမ်းသပ်တောင်းဆိုမှုတစ်ခု ပေးပို့ပြီးနောက် Container App ၏ application log များနှင့် Foundry ရှိ agent ၏ tracing view ကို စစ်ဆေးပါ။ တောင်းဆိုမှုနှင့် trace တို့အကြား latency၊ tool ခေါ်ယူမှုများ၊ အမှားများနှင့် ဆက်စပ်မှုကို စစ်ဆေးပါ။ Deployment အောင်မြင်ရုံဖြင့် telemetry ချိတ်ဆက်ပြီးဖြစ်သည်ဟု မယူဆပါနှင့်။
 
-Create `test-retail-deployment.sh`:
+သဘောတူညီမှု၊ အချက်အလက်ဖုံးကွယ်မှု၊ ထိန်းသိမ်းထားသည့်ကာလနှင့် access control များကို အတိအလင်း ပြန်လည်သုံးသပ်ထားခြင်း မရှိပါက `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` ကို ပိတ်ထားပါ။ သာမန် application log များတွင် အန္တရာယ်မရှိသလို ထင်ရသော်လည်း trace များတွင် အရေးကြီးသော tool argument များ သို့မဟုတ် စာရွက်စာတမ်းအကြောင်းအရာများ ပါဝင်နိုင်သည်။
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 Agent အကဲဖြတ်ခြင်း
 
-echo "🧪 Testing retail deployment..."
+နမူနာ၏ အကဲဖြတ်မှု စတင်ရာနေရာသည် ယခု [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py) ဖြစ်ပြီး `evals/` directory မဟုတ်ပါ။ နမူနာ၏ root မှ မှတ်တမ်းတင်ထားသော လိုအပ်ချက်များနှင့် ကိုက်ညီသော Python environment ကို အသုံးပြုပါ-
 
-# ပတ်ဝန်းကျင် အပြောင်းအလဲများ (environment variables) သတ်မှတ်ထားကြောင်း စစ်ဆေးပါ
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# ဝဘ် အက်ပလီကေးရှင်း ရရှိနိုင်မှုကို စမ်းသပ်ပါ
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# သတ်မှတ်ထားပါက အကဲဖြတ်မှုကို ဆောင်ရွက်ပါ
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+မလုပ်ဆောင်မီ [အကဲဖြတ်မှုအတွက် ကြိုတင်လိုအပ်ချက်များ](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) ကို ပြည့်စုံအောင်လုပ်ပါ။ စမ်းသပ်မှုများသည် ရွေးချယ်ထားသော `.azure/<environment>/.env` မှ configuration ကို ဖတ်ယူသည်။ ရည်ရွယ်ထားသော environment ကို ရွေးချယ်ထားကြောင်း အတည်ပြုပါ။ အရေးကြီးသော ထည့်သွင်းချက်များမှာ-
 
-### 5.6.4 Expected Outcomes
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`၊ လက်ရှိနမူနာက သတ်မှတ်ထားသော format ကို အသုံးပြုပါ (ပြန်လည်သုံးသပ်ထားသော ဗားရှင်းတွင် `agent_name:agent_version` ကို အသုံးပြုသည်)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`၊ judge-model deployment အဖြစ် အသုံးပြုသည်
 
-After following this implementation guide, you will have:
+Evaluator ရွေးချယ်မှု၊ threshold များ၊ လိုအပ်သော role များနှင့် model ကုန်ကျစရိတ်များကို နားလည်ရန် စမ်းသပ်မှုများကို စစ်ဆေးပါ။ လုပ်ဆောင်မှု ပြီးဆုံးသွားခြင်းသည် အရည်အသွေးစံနှုန်းကို အလိုအလျောက် အောင်မြင်သည်ဟု မဆိုလိုပါ။ ရမှတ်များ၊ မအောင်မြင်/အမှားဖြစ်သော စမ်းသပ်မှုများနှင့် ချိတ်ဆက်ထားသော Foundry ရလဒ်များကို စစ်ဆေးပါ။
 
-1. **Deployed Infrastructure:**
+### သီးခြား AZD အကဲဖြတ်မှု extension
 
-      - Microsoft Foundry project နှင့် model deployments များ
-      - Web application ကို ဟိုစ့်ထားသည့် Container Apps များ
-      - ထုတ်ကုန် catalog အတွက် AI Search ဝန်ဆောင်မှု
-      - မော်နီတာရေးအတွက် Application Insights
+အထက်ပါ Python စမ်းသပ်မှုသည် **နမူနာအတွက် သီးသန့်လုပ်ငန်းစဉ်** ဖြစ်သည်။ ရွေးချယ်နိုင်သော `azure.ai.evaluations` extension သည် ၎င်း၏ကိုယ်ပိုင် `evals/azure.eval.yaml` configuration ပါဝင်သည့် အခြားလုပ်ငန်းစဉ်တစ်ခု ဖြစ်သည်။ ၎င်းကို သီးခြားစီ ထည့်သွင်းရပြီး ယေဘုယျအသုံးပြုနိုင်သော `microsoft.foundry` 1.0 bundle တွင် မပါဝင်ပါ-
 
-2. **Initial Agent:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - အခြေခံ အညွှန်းများဖြင့် ပြုစုထားသော Shopper Agent
-      - File search စွမ်းရည် ဖွင့်ထားသည်
-      - Tracing နှင့် မော်နီတာရေး စနစ်များ ဖွင့်ထားသည်
+Extension ကို အပြည့်အစုံပြင်ဆင်သတ်မှတ်ရန် [အကဲဖြတ်မှုလုပ်ငန်းစဉ်များနှင့် ပြောင်းရွှေ့ခြင်း](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md) ကို ကြည့်ပါ။ agents extension beta.22 မှစ၍ ဖယ်ရှားထားသော `azd ai agent eval` command များကို မသုံးပါနှင့်။ အကဲဖြတ်မှု extension ကို ထည့်သွင်းခြင်းဖြင့် နမူနာ၏ Python စမ်းသပ်မှုများကို ပြောင်းလဲပေးခြင်း သို့မဟုတ် အကဲဖြတ်မှု configuration တစ်ခုကို အလိုအလျောက် ဖန်တီးပေးခြင်း မရှိပါ။
 
-3. **Ready for Customization:**
+သီးခြား **GA hosted-agent လေ့ကျင့်ခန်း** အတွက် ဤအလုပ်ရုံ၏နမူနာမှ အပြင်ရှိ အလွတ်ဖိုလ်ဒါတစ်ခုကို အသုံးပြုပြီး [Foundry local-to-cloud လမ်းညွှန်](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ကို လိုက်နာပါ။ ၎င်းတွင် AZD 1.37.0 နှင့်အထက်၊ `microsoft.foundry` bundle၊ Python 3.13 နှင့်အထက်၊ လက်ရှိ uv တို့ကို အသုံးပြုသည်။ `azure.yaml` ကို စစ်ဆေးခြင်း၊ Agent Inspector ဖြင့် ဒေသတွင်းစမ်းသပ်ခြင်း၊ Foundry တွင် အဝေးမှ build လုပ်ရန် source ကို deploy လုပ်ခြင်း၊ ထို့နောက် `azd ai eval init --name quality` ကို ပြင်ဆင်သတ်မှတ်မီ dataset နှင့် rubric တစ်ခုကို ဖန်တီး/ပြန်လည်သုံးသပ်ခြင်းတို့ကို လုပ်ဆောင်ရမည်။ ဤနမူနာ၏ စမ်းသပ်မှုများကို အစားမထိုးပါနှင့်၊ bundle ကို ထည့်သွင်းခြင်းဖြင့် ၎င်း၏ hosting model ပြောင်းလဲသွားသည်ဟုလည်း မယူဆပါနှင့်။
 
-      - Loyalty Agent ထည့်သွင်းနိုင်ရန် ဖရိမ်ဝေါ့ခ်
-      - စိတ်ကြိုက် အညွှန်း ဗဟိုပုံစံများ
-      - စမ်းသပ်ခြင်းနှင့် အတည်ပြုရေး scripts များ
-      - မော်နီတာနှင့် အကဲဖြတ်ရေး ချိတ်ဆက်မှုများ
+## 5.5 AI red teaming နှင့် စဉ်ဆက်မပြတ် အကဲဖြတ်ခြင်း
 
-4. **Production Readiness:**
+လက်ရှိနမူနာတွင် [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py) ကို ပံ့ပိုးထားသည်။ လုပ်ဆောင်မီ ၎င်း၏ ကြိုတင်လိုအပ်ချက်များကို ပြည့်စုံအောင်လုပ်ပြီး ရည်ရွယ်ထားသော target နှင့် ကုန်ကျစရိတ်များကို ပြန်လည်သုံးသပ်ပါ-
 
-      - red teaming ဖြင့် လုံခြုံရေး စစ်ဆေးခြင်း
-      - စွမ်းဆောင်ရည် မော်နီတာရေး
-      - အရည်အသွေး အကဲဖြတ်ရေး ဖရိမ်ဝေါ့ခ်
-      - များပြားစွာတိုးချဲ့နိုင်သော အဆောက်အအုံ
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-This example demonstrates how the AZD template can be extended and customized for specific enterprise scenarios while maintaining best practices for security, monitoring, and scalability.
+ခွင့်ပြုချက်ရထားသော စမ်းသပ် deployment နှင့် ဖန်တီးထားသော စမ်းသပ်ဒေတာကို အသုံးပြုပါ။ ဖန်တီးထားသော တိုက်ခိုက်မှုများနှင့် ရလဒ်များကို ပြန်လည်သုံးသပ်ပါ။ ဤစကင်ဖတ်မှုတစ်ခုတည်းဖြင့် application တစ်ခုသည် လုံခြုံသည် သို့မဟုတ် စည်းမျဉ်းနှင့်ကိုက်ညီသည်ဟု အတည်မပြုနိုင်ပါ။
+
+[Observability လမ်းညွှန်](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) တွင် container စတင်ချိန်၌ ပြင်ဆင်သတ်မှတ်သော စဉ်ဆက်မပြတ်အကဲဖြတ်မှုအကြောင်းလည်း ဖော်ပြထားသည်။ ၎င်းသည် ဖန်တီးထားသော စမ်းသပ်အသွားအလာမဟုတ်ဘဲ အမှန်တကယ်အသုံးပြုသူ အပြန်အလှန်လုပ်ဆောင်မှုများကို အကဲဖြတ်ပြီး evaluator ပံ့ပိုးမှုသည် ဒေသအလိုက် ကွဲပြားသည်။ အပြန်အလှန်လုပ်ဆောင်မှုမရှိပါက အကဲဖြတ်မှုမှတ်တမ်းများလည်း မရှိပါ။ Deployment တိုင်းတွင် တူညီသော default များရှိသည်ဟု မယူဆဘဲ ထည့်သွင်းထားသော နမူနာဗားရှင်းနှင့် evaluator configuration ကို အတည်ပြုပါ။
+
+Authentication သည် အကဲဖြတ်မှုနှင့် သီးခြားစီဖြစ်သည်။ နမူနာတွင် မှတ်တမ်းတင်ထားသော identity/access ပြင်ဆင်သတ်မှတ်မှုကို လိုက်နာပါ။ Public endpoint ကို ကာကွယ်ရန် အားကိုးနိုင်သည့် မှတ်တမ်းတင်ထားသော “basic auth fallback” မရှိပါ။
+
+## 5.6 ဒီဇိုင်းလေ့ကျင့်ခန်း- လက်လီရောင်းချမှုကို စိတ်ကြိုက်ပြင်ဆင်ခြင်း
+
+> [!WARNING]
+> **ဒီဇိုင်းလေ့ကျင့်ခန်းသာဖြစ်ပြီး deployment ပြီးစီးထားခြင်း မဟုတ်ပါ**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+အောက်ပါတို့ကို ဖြေရှင်းထားသော အစီအစဉ်တိုတစ်ခု ရေးပါ-
+
+| ကဏ္ဍ | ဆုံးဖြတ်ချက်နှင့် စုဆောင်းရမည့် အထောက်အထား |
+|------|----------------------------------|
+| Agent တာဝန်များ | Agent တစ်ခုဖြင့် စတင်ပါ၊ သို့မဟုတ် Shopper နှင့် Loyalty agent များကို သီးခြားထားရန်နှင့် routing logic သုံးရန် အကြောင်းပြချက်ပေးပါ |
+| ဒေတာ | ဖန်တီးထားသော catalog/rewards dataset နှင့် အပ်ဒိတ်များကို မည်သူပိုင်ဆိုင်ကြောင်း သတ်မှတ်ပါ |
+| Tool များ | ပထမဦးစွာ ဖတ်ရှုရန်သာ handler များကို အကောင်အထည်ဖော်ပါ။ မည်သည့်ရေးသားမှုအတွက်မဆို authorization နှင့် validation ကို သတ်မှတ်ပါ |
+| Model များ | ရရှိနိုင်သော model/ဗားရှင်း/SKU ပေါင်းစပ်မှုများကို ရွေးချယ်ပြီး quota ကို အတည်ပြုပါ။ အသုံးမပြုသော model များကို provision လုပ်ခြင်းမှ ရှောင်ကြဉ်ပါ |
+| ရှာဖွေထုတ်ယူမှု | အညွှန်းတင်ခြင်း၊ embedding dimension များ၊ ကိုးကားချက်များနှင့် စာရွက်စာတမ်းအဆင့် access control များကို သတ်မှတ်ပါ |
+| အကဲဖြတ်မှု | မျှော်မှန်းထားသောအဖြေ၊ ပံ့ပိုးချက်မရှိသောမေးခွန်း၊ tool အသုံးပြုမှုနှင့် ဘေးကင်းရေးဆိုင်ရာ ကိစ္စရပ်များကို တိကျသော threshold များဖြင့် ထည့်သွင်းပါ |
+| လုပ်ငန်းဆောင်ရွက်မှု | Telemetry၊ latency/error ဘတ်ဂျက်၊ ကုန်ကျစရိတ်ကန့်သတ်ချက်များနှင့် ဖယ်ရှားရှင်းလင်းမှု တာဝန်ရှိသူကို သတ်မှတ်ပါ |
+
+`custom-agents/shopper-agent-instructions.md` ကို သိမ်းဆည်းခြင်းဖြင့် နမူနာက ၎င်းကို ဖတ်ယူအသုံးပြုမည် မဟုတ်ပါ။ Agent ကို ဖန်တီး/အပ်ဒိတ်လုပ်သည့် application code ကို ရှာဖွေပြီး သင်ပြန်လည်သုံးသပ်ထားသော instruction များကို ထိုနေရာတွင် ချိတ်ဆက်ပါ။ ထို့နောက် စမ်းသပ်မီ ရရှိလာသော agent ဗားရှင်းကို အတည်ပြုပါ။ သင်အကောင်အထည်မဖော်ထားသော ဒေတာ သို့မဟုတ် tool များသို့ ဝင်ရောက်ခွင့်ကို instruction များက ခွင့်ပြုမပေးနိုင်ပါ။
+
+တစ်ကြိမ်လျှင် ပြောင်းလဲမှုတစ်ခုစီကို အသုံးချပါ၊ သက်ရောက်မှုရှိသော အစိတ်အပိုင်းများကို ပြန်လည် deploy လုပ်ပါ၊ ထို့နောက် အခြေခံမေးခွန်းများနှင့် အကဲဖြတ်မှုများကို ပြန်လည်လုပ်ဆောင်ပါ။ နှိုင်းယှဉ်နိုင်ရန် အလုပ်လုပ်နေသော revision တစ်ခုကို ထိန်းသိမ်းထားပါ။ ဗိသုကာပုံစံအတွက် [လက်လီရောင်းချမှု blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md) ကို ကြည့်ပါ။ ၎င်းသည်လည်း ပြီးပြည့်စုံသော လက်လီ application မဟုတ်ပါ။
+
+> [!NOTE]
+> **ဤလက်တွေ့ခန်းအဆုံးတွင် သင့်တွင် ရှိသင့်သည့်အရာများ**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+[အခြေခံအဆောက်အအုံကို ဖျက်သိမ်းခြင်း](6-Teardown-Infrastructure.md) သို့ ဆက်လက်သွားပါ။
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားသော်လည်း အလိုအလျောက် ဘာသာပြန်ချက်များတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုရန် လိုအပ်ပါသည်။ မူလ စာရွက်စာတမ်းကို ထုတ်ဖော်ခဲ့သော မူလဘာသာစကားဖြင့်သာ ထားရှိသင့်ပြီး အဲဒါကို အဓိက အာဏာရှိ မူရင်းအရင်းအမြစ်အဖြစ် ယူဆရပါမည်။ အရေးကြီးသော အချက်အလက်များအတွက် ကိုယ်စားလှယ် လူ့ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို ညှိနှိုင်းအသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာနိုင်သည့် နားမလည်မှုများ သို့မဟုတ် မှားယွင်းဖော်ပြမှုများအပေါ် ကျွန်ုပ်တို့ တာဝန်မယူပါကြောင်း အသိပေးပါသည်။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

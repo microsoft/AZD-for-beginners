@@ -1,6 +1,7 @@
 # 3. Розібрати шаблон
 
-!!! tip "НА КІНЕЦЬ ЦЬОГО МОДУЛЮ ВИ ЗМОЖЕТЕ"
+> [!TIP]
+> **Після завершення цього модуля ви зможете:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

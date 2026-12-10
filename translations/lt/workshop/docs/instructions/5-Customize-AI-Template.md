@@ -1,470 +1,138 @@
-# 5. Tinkinkite šabloną
+# 5. Šablono tinkinimas
 
-!!! tip "ŠIO MODULIO PABAIGOJE GALĖSITE"
+[!TIP]
+> **BAIGĘ ŠĮ MODULĮ GALĖSITE:**
 
-    - [ ] Išnagrinėjote numatytąsias AI agentų galimybes
-    - [ ] Pridėjote AI paiešką su savo indeksu
-    - [ ] Aktyvavote ir analizavote Tracing metrikas
-    - [ ] Atlikote vertinimo vykdymą
-    - [ ] Atlikote red-teaming nuskaitymą
-    - [ ] **Laboratorija 5: Parengėte pritaikymo planą** 
-
----
-
-## 5.1 AI agentų galimybės
-
-!!! success "Tai atlikome laboratorijoje 01"
-
-- **Failų paieška**: OpenAI įmontuota failų paieška žinių gavimui
-- **Citavimas**: Automatinis šaltinių nurodymas atsakymuose
-- **Pritaikomos instrukcijos**: Keiskite agente elgesį ir asmenybę
-- **Įrankių integracija**: Išplečiama įrankių sistema pritaikytoms funkcijoms
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 Žinių gavimo parinktys
+## 5.1 Pradinės būsenos nustatymas
 
-!!! task "Norint užbaigti, turime atlikti pakeitimus ir iš naujo diegti"    
-    
-    ```bash title=""
-    # Set environment variables
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+Naudokite ankstesniuose moduliuose inicializuotą saugyklą [Darbo su DI agentais pradžia](https://github.com/Azure-Samples/get-started-with-ai-agents). Prieš ką nors keisdami, užregistruokite šablono reviziją, AZD versiją, pasirinktą aplinką, modelio diegimą ir pavyzdinius klausimus, kuriuos veikia programa.
 
-    # Upload data and create my index
+Pavyzdyje įgyvendinta pokalbių programa, pagrįsta agentu. Vien nustatant aplinkos kintamuosius ar įrašant papildomus instrukcijų failus, ji **netampa** mažmeninės prekybos sistema su dviem agentais. Papildomiems agentams, įrankių apdorojimo programoms, maršrutizavimui, autorizavimui ir prieigai prie duomenų reikia programos kodo.
 
-    ```
+Patikrinkite šiuo metu įdiegto agento instrukcijas ir įrankius sistemoje „Foundry“. Išbandykite vieną faktinį klausimą, vieną informacijos gavimo klausimą ir vieną klausimą, į kurį pavyzdžio duomenimis atsakyti negalima. Patikrinkite citatas pagal tikruosius šaltinio dokumentus, o ne manykite, kad sklandus atsakymas yra teisingas.
 
----
+## 5.2 Žinių gavimo tinkinimas
 
-**OpenAI failų paieška (numatytoji):**
+Šablonas palaiko gavimą iš failų ir pasirinktinę integraciją su „Azure AI Search“. Vadovaukitės [dabartiniu „AI Search“ vadovu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md), kuriame aprašomas indeksavimas ir įrankių konfigūravimas.
 
-- Įmontuota Foundry agentuose
-- Automatinis dokumentų apdorojimas ir indeksavimas
-- Nereikia papildomos konfigūracijos
-
-**Azure AI Search (pasirenkama):**
-
-- Hibridinė semantinė ir vektorinė paieška
-- Individualus indekso valdymas
-- Išplėstinės paieškos galimybės
-- Reikalauja `USE_AZURE_AI_SEARCH_SERVICE=true`
-
----
-
-## 5.3 [Sekimas ir stebėsena](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "Norint užbaigti, turime atlikti pakeitimus ir iš naujo diegti"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**Sekimas:**
-
-- OpenTelemetry integracija
-- Užklausų/atsakymų sekimas
-- Našumo metrikos
-- Prieinama Microsoft Foundry portale
-
-**Žurnalavimas:**
-
-- Programos žurnalai Container Apps
-- Struktūruotas žurnalas su koreliacijos ID
-- Realaus laiko ir istorinė žurnalų peržiūra
-
----
-
-## 5.4 [Agentų vertinimas](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**Vietinis vertinimas:**
-
-- Įmontuoti vertintojai kokybės įvertinimui
-- Tinkinti vertinimo skriptai
-- Našumo etalonavimas
-
-**Nuolatinė stebėsena:**
-
-- Automatinis tiesioginių sąveikų vertinimas
-- Kokybės metrikų sekimas
-- Našumo regresijos aptikimas
-
-**CI/CD integracija:**
-
-- GitHub Actions darbo eiga
-- Automatizuotas testavimas ir vertinimas
-- Statistiniai palyginamieji testai
-
----
-
-## 5.5 [AI Red Teaming agentas](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI Red Teaming:**
-
-- Automatizuotas saugumo skenavimas
-- Rizikos vertinimas AI sistemoms
-- Saugumo vertinimas keliomis kategorijomis
-
-**Autentifikacija:**
-
-- Valdoma tapatybė (Managed Identity) Azure paslaugoms
-- Pasirenkama Azure App Service autentifikacija
-- Basic auth kaip atsarginė galimybė vystymui
-
-
-
-!!! quote "LABORATORIJOS PABAIGOJE TURĖTUMĖTE"
-    - [ ] Nustatėte savo scenarijaus reikalavimus
-    - [ ] Pritaikėte aplinkos kintamuosius (konfigūracija)
-    - [ ] Pritaikėte agentų instrukcijas (užduotis)
-    - [ ] Išdiegėte pritaikytą šabloną (programa)
-    - [ ] Atlikote poįdiegimo užduotis (rankiniu būdu)
-    - [ ] Paleidote testinį vertinimą
-
-This example demonstrates customizing the template for an enterprise retail use case with two specialized agents and multiple model deployments.
-
----
-
-## 5.6 Pritaikykite tai sau!
-
-### 5.6.1. Scenarijaus reikalavimai
-
-#### **Agentų diegimai:** 
-
-   - Pirkėjo agentas: Padeda klientams rasti ir palyginti produktus
-   - Lojalumo agentas: Valdo klientų atlygius ir akcijas
-
-#### **Modelių diegimai:**
-
-   - `gpt-4.1`: Pagrindinis pokalbių modelis
-   - `o3`: Samprotavimo modelis sudėtingoms užklausoms
-   - `gpt-4.1-nano`: Lengvas modelis paprastoms sąveikoms
-   - `text-embedding-3-large`: Aukštos kokybės embedding'ai paieškai
-
-#### **Funkcijos:**
-
-   - Sekimas (Tracing) ir stebėsena įjungti
-   - AI paieška produktų katalogui
-   - Vertinimo sistema kokybės užtikrinimui
-   - Red teaming saugumo patikrai
-
----
-
-### 5.6.2 Scenarijaus įgyvendinimas
-
-
-#### 5.6.2.1. Priešdiegiminė konfigūracija
-
-Sukurkite nustatymo skriptą (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# Nustatyti aplinkos pavadinimą
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# Konfigūruoti regioną (pasirinkite pagal modelio prieinamumą)
-azd env set AZURE_LOCATION "eastus2"
-
-# Įjungti visas pasirenkamas paslaugas
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# Konfigūruoti pagrindinį pokalbio modelį (gpt-4.1 kaip artimiausias prieinamas gpt-4.1)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# Konfigūruoti įterpimo modelį geresnei paieškai
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# Nustatyti agento vardą (sukurs pirmą agentą)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# Konfigūruoti paieškos indeksą
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: Agentų instrukcijos
-
-Sukurkite `custom-agents/shopper-agent-instructions.md`:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-Sukurkite `custom-agents/loyalty-agent-instructions.md`:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: Diegimo skriptas
-
-Sukurkite `deploy-retail.sh`:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# Patikrinti išankstinius reikalavimus
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# Paruošti aplinką
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# Patikrinti kvotą pasirinktoje regione
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# Diegti infrastruktūrą ir programą
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# Užfiksuoti diegimo išvestis
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# Gauti žiniatinklio programos URL
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+Paslaugos įjungimas tėra viena informacijos gavimo dalis. Prieš įkeldami savo duomenis:
 
-#### 5.6.2.4: Po diegimo konfigūracija
+1. Patvirtinkite, kad turite teisę naudoti dokumentus, ir pašalinkite slaptą informaciją.
+2. Pasirinkite jūsų regione palaikomą įterpimų modelį ir nustatykite su juo suderinamą versiją, diegimo tipą bei vektorių matmenis.
+3. Sukurkite / užpildykite indeksą pagal dokumentuotą pavyzdyje aprašytą procesą.
+4. Sukonfigūruokite agento gavimo įrankį naudoti tą indeksą.
+5. Išbandykite informacijos gavimą, citatas, autorizavimą ir veikimą, kai nėra susijusio dokumento.
 
-Sukurkite `configure-retail-agents.sh`:
+Nepereikite nuo `text-embedding-3-small` prie kito įterpimų modelio nepatikrinę matmenų ir, jei reikia, neatkūrę / neperindeksavę vektorių. Toks pavadinimas kaip `retail-products` nėra įgyvendintas katalogas ar prieigos kontrolės politika.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 Sekimas ir stebėsena
 
-echo "🔧 Configuring retail agents..."
+Vadovaukitės [pavyzdžio stebimumo vadovu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Įsitikinkite, kad reikiamas „Application Insights“ išteklius ir ryšys jau sukurti; keisdami infrastruktūros parametrus naudokite `azd up`.
 
-# Gauti diegimo informaciją
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# Instrukcijos rankiniam konfigūravimui
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: Testavimas ir patvirtinimas
+Išsiųskite bandomąją užklausą, tada patikrinkite „Container App“ taikomosios programos žurnalus ir agento sekimo rodinį sistemoje „Foundry“. Patikrinkite delsą, įrankių iškvietimus, klaidas ir užklausos bei sekimo sąsają. Nemanykite, kad telemetrija prijungta vien todėl, kad diegimas pavyko.
 
-Sukurkite `test-retail-deployment.sh`:
+Palikite `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` išjungtą, nebent aiškiai peržiūrėjote sutikimą, duomenų redagavimą, saugojimo laikotarpį ir prieigos valdiklius. Sekimo duomenyse gali būti slaptų įrankių argumentų arba dokumentų turinio, net jei įprasti taikomosios programos žurnalai atrodo nepavojingi.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 Agentų vertinimas
 
-echo "🧪 Testing retail deployment..."
+Dabar pavyzdžio vertinimo pradžios taškas yra [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), o ne `evals/` katalogas. Pavyzdžio šakniniame kataloge naudokite dokumentuotus reikalavimus atitinkančią „Python“ aplinką:
 
-# Patikrinkite, ar aplinkos kintamieji yra nustatyti
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# Patikrinkite žiniatinklio programos prieinamumą
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# Vykdykite vertinimą, jei sukonfigūruota
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+Prieš paleisdami įvykdykite [vertinimo išankstines sąlygas](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testai įkelia konfigūraciją iš pasirinktos `.azure/<environment>/.env`; patvirtinkite, kad pasirinkta norima aplinka. Svarbūs įvesties duomenys:
 
-### 5.6.4 Tikėtini rezultatai
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`, naudojant dabartiniam pavyzdžiui reikalingą formatą (peržiūrėtoje versijoje naudojamas `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, naudojamas kaip vertinimo modelio diegimas
 
-Laikydamiesi šio diegimo vadovo, jūs turėsite:
+Peržiūrėkite testus, kad suprastumėte vertintojo pasirinkimą, slenksčius, reikiamus vaidmenis ir modelių sąnaudas. Sėkmingai užbaigtas paleidimas savaime nereiškia, kad kokybės patikra išlaikyta; patikrinkite įverčius, nepavykusius / klaidingus atvejus ir susietus „Foundry“ rezultatus.
 
-1. **Išdiegta infrastruktūra:**
+### Atskiras AZD vertinimų plėtinys
 
-      - Microsoft Foundry projektas su modelių diegimais
-      - Container Apps, talpinantis žiniatinklio programą
-      - AI Search paslauga produktų katalogui
-      - Application Insights stebėsenai
+Pirmiau aprašytas „Python“ testas yra **konkrečiam pavyzdžiui skirtas darbo procesas**. Pasirinktinis `azure.ai.evaluations` plėtinys yra kitas darbo procesas, turintis atskirą `evals/azure.eval.yaml` konfigūraciją. Jis įdiegiamas atskirai ir nėra įtrauktas į visuotinai prieinamą `microsoft.foundry` 1.0 paketą:
 
-2. **Pradinis agentas:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - Pirkėjo agentas sukonfigūruotas su pagrindinėmis instrukcijomis
-      - Įjungta failų paieškos galimybė
-      - Sekimas (Tracing) ir stebėsena sukonfigūruoti
+Išsamią informaciją apie plėtinio konfigūravimą rasite [vertinimo darbo procesų ir perkėlimo vadove](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Nuo „agents“ plėtinio beta.22 versijos nenaudokite pašalintų komandų `azd ai agent eval`. Įdiegus vertinimų plėtinį, pavyzdžio „Python“ testai nekeičiami ir vertinimo konfigūracija automatiškai nesukuriama.
 
-3. **Pasiruošta pritaikymui:**
+Atskirai atliekamai **GA priglobto agento užduočiai** naudokite tuščią aplanką už šio praktinio darbo pavyzdžio ribų ir vadovaukitės [„Foundry“ vadovu, kaip pereiti nuo vietinės aplinkos prie debesijos](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Tam reikia AZD 1.37.0 ar naujesnės versijos, `microsoft.foundry` paketo, „Python“ 3.13 ar naujesnės versijos ir dabartinės „uv“ versijos. Peržiūrėsite `azure.yaml`, testuosite vietoje naudodami „Agent Inspector“, įdiegsite šaltinio kodą nuotoliniam „Foundry“ komponavimui ir sugeneruosite / peržiūrėsite duomenų rinkinį bei vertinimo kriterijus prieš konfigūruodami `azd ai eval init --name quality`. Nepakeiskite šio pavyzdžio testų ir nemanykite, kad įdiegus paketą pasikeis jo prieglobos modelis.
 
-      - Sistema Lojalumo agento pridėjimui
-      - Pritaikytų instrukcijų šablonai
-      - Testavimo ir patikros skriptai
-      - Stebėsenos ir vertinimo nustatymai
+## 5.5 DI atsparumo testavimas ir nuolatinis vertinimas
 
-4. **Parengta gamybai:**
+Dabartiniame pavyzdyje pateiktas [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Prieš paleisdami įvykdykite jo išankstines sąlygas ir peržiūrėkite numatytą tikslą bei sąnaudas:
 
-      - Saugumo skenavimas su red teaming
-      - Veikimo stebėsena
-      - Kokybės vertinimo sistema
-      - Išplečiama architektūra
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-Šis pavyzdys parodo, kaip AZD šabloną galima išplėsti ir pritaikyti konkretiems įmonių scenarijams, tuo pačiu išlaikant geriausias saugumo, stebėsenos ir skalavimo praktikas.
+Naudokite testavimui skirtą autorizuotą diegimą ir sintetinius duomenis. Peržiūrėkite sugeneruotas atakas ir rezultatus; šis patikrinimas neįrodo, kad taikomoji programa yra saugi ar atitinka reikalavimus.
+
+[Stebimumo vadove](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) taip pat aprašomas nuolatinis vertinimas, konfigūruojamas paleidžiant konteinerį. Vertinamos tikros naudotojų sąveikos, o ne sugeneruotas bandomasis srautas; vertintojų prieinamumas priklauso nuo regiono. Jei sąveikų nėra, vertinimo įrašų nebus. Patikrinkite įdiegtą pavyzdžio versiją ir vertintojo konfigūraciją, užuot manę, kad visuose diegimuose naudojami tie patys numatytieji parametrai.
+
+Autentifikavimas yra atskirtas nuo vertinimo. Vadovaukitės dokumentuotomis pavyzdžio tapatybės ir prieigos sąrankos instrukcijomis. Nėra dokumentuoto „pagrindinio autentifikavimo atsarginio varianto“, kuriuo būtų galima pasikliauti apsaugant viešą galinį punktą.
+
+## 5.6 Projektavimo užduotis: mažmeninės prekybos pritaikymas
+
+> [!WARNING]
+> **Projektavimo užduotis, o ne užbaigtas diegimas**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+Parenkite trumpą planą, kuriame aptarkite:
+
+| Sritis | Sprendimas ir rinktini įrodymai |
+|------|----------------------------------|
+| Agentų atsakomybės | Pradėkite nuo vieno agento arba pagrįskite atskirų „Shopper“ ir „Loyalty“ agentų bei maršrutizavimo logikos naudojimą |
+| Duomenys | Apibrėžkite sintetinį katalogo / apdovanojimų duomenų rinkinį ir atsakomybę už jo atnaujinimą |
+| Įrankiai | Pirmiausia įgyvendinkite tik skaitymo apdorojimo programas; nurodykite autorizavimą ir tikrinimą atliekant bet kokius įrašymo veiksmus |
+| Modeliai | Pasirinkite prieinamus modelių / versijų / SKU derinius ir patikrinkite kvotą; venkite parengti naudoti modelius, kurių nereikia |
+| Informacijos gavimas | Apibrėžkite indeksavimą, įterpimų matmenis, citatas ir dokumentų lygmens prieigos valdiklius |
+| Vertinimas | Įtraukite tikėtino atsakymo, nepalaikomų klausimų, įrankių naudojimo ir saugos atvejus su aiškiais slenksčiais |
+| Operacijos | Apibrėžkite telemetriją, delsos / klaidų biudžetus, sąnaudų ribas ir atsakomybę už išteklių išvalymą |
+
+Įrašius `custom-agents/shopper-agent-instructions.md` pavyzdys jo neįkels. Raskite programos kodą, kuris sukuria / atnaujina agentą, prijunkite jame peržiūrėtas instrukcijas ir prieš testuodami patikrinkite gautą agento versiją. Instrukcijos negali suteikti prieigos prie duomenų ar įrankių, kurių neįgyvendinote.
+
+Vienu metu atlikite po vieną pakeitimą, iš naujo įdiekite paveiktus komponentus ir pakartokite bazinius klausimus bei vertinimus. Palyginimui išsaugokite veikiančią reviziją. Architektūros idėjų rasite [mažmeninės prekybos gairėse](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), kurios taip pat nėra išbaigta mažmeninės prekybos programa.
+
+> [!NOTE]
+> **BAIGĘ ŠĮ PRAKTINĮ DARBĄ TURĖTUMĖTE TURĖTI**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+Pereikite prie [Infrastruktūros išteklių pašalinimo](6-Teardown-Infrastructure.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalų dokumentą jo gimtąja kalba reikėtų laikyti autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojamas profesionalus žmogaus vertimas. Mes neatsakome už jokius nesusipratimus ar neteisingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

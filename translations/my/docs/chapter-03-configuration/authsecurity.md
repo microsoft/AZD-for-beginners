@@ -1,191 +1,195 @@
-# Authentication Patterns and Managed Identity
+# အထောက်အထားစိစစ်မှုပုံစံများနှင့် စီမံခန့်ခွဲထားသော အထောက်အထား
 
-⏱️ **ခန့်မှန်းချိန်**: 45-60 မိနစ် | 💰 **ကုန်ကျစရိတ်သက်ရောက်မှု**: အခမဲ့ (အပိုကြေးမရှိ) | ⭐ **ခက်ခဲမှု**: အလယ်အလတ်
+⏱️ **ခန့်မှန်းကြာချိန်**: ဖတ်ရှုရန် ၄၅–၆၀ မိနစ်၊ လေ့ကျင့်ခန်းများ ပေါင်းစည်းရန် အချိန်ပိုထားပါ | 💰 **ကုန်ကျစရိတ်အပေါ် သက်ရောက်မှု**: Identity/RBAC တို့ကို အခမဲ့အသုံးပြုနိုင်သည်။ အသုံးပြုထားသော compute၊ storage နှင့် Key Vault တို့အတွက် ကောက်ခံမည် | ⭐ **ရှုပ်ထွေးမှု**: အလယ်အလတ်
 
-**📚 သင်ယူမှု လမ်းကြောင်း:**
-- ← Previous: [Configuration Management](configuration.md) - environment variables နှင့် secrets မျာျကို စီမံခန့်ခွဲခြင်း
-- 🎯 **ယခု သင်ရှိရာနေရာ**: Authentication & Security (Managed Identity, Key Vault, secure patterns)
-- → Next: [First Project](first-project.md) - သင့်၏ ပထမဆုံး AZD အက်ပလီကေးရှင်းကို တည်ဆောက်ရန်
-- 🏠 [Course Home](../../README.md)
+> ပြန်လည်သုံးသပ်သည့်အချိန် `azd 1.37.2` (၂၀၂၆ နိုဝင်ဘာ)။ ဤသင်ခန်းစာတွင် ပါဝင်သည်မှာ **နမူနာသဘော ပေါင်းစည်းမှုအပိုင်းအစများသာဖြစ်ပြီး ဒေါင်းလုဒ်လုပ်နိုင်သည့် ပြည့်စုံသော `secure-app` template**. ဖော်ပြထားသောဖိုင်များကို ဖန်တီးပါ၊ ကိုက်ညီသည့် အခြေခံအဆောက်အအုံကို ပံ့ပိုးပါ၊ ထို့နောက် deployment မလုပ်မီ placeholder များကို အစားထိုးပါ။ ပြန်လည်သုံးသပ်စဉ် Azure resource များကို provision လုပ်ထားခြင်းမရှိပါ။
+
+**📚 သင်ယူမှုလမ်းကြောင်း:**
+- ← ယခင်သင်ခန်းစာ: [Configuration Management](configuration.md) - ပတ်ဝန်းကျင် variable များနှင့် လျှို့ဝှက်ချက်များကို စီမံခန့်ခွဲခြင်း
+- 🎯 **သင်ရောက်ရှိနေသောနေရာ**: အထောက်အထားစိစစ်ခြင်းနှင့် လုံခြုံရေး (Managed Identity၊ Key Vault၊ လုံခြုံသောနည်းလမ်းများ)
+- → နောက်သင်ခန်းစာ: [Infrastructure as Code](../chapter-04-infrastructure/README.md) - Resource များကို provision လုပ်ပြီး deploy လုပ်ခြင်း
+- 🏠 [သင်တန်းပင်မစာမျက်နှာ](../../README.md)
 
 ---
 
-## သင်ဘာများကို သင်ယူမလဲ
+## သင်ယူရမည့်အရာများ
 
-ဤသင်ခန်းစာကို ပြီးစီးလျှင် သင်သည်:
-- Azure authentication ပုံစံများ (keys, connection strings, managed identity) ကို နားလည်မည်
-- **Managed Identity** ကို passwordless authentication အတွက် အကောင်အထည်ဖော်နိုင်မည်
-- **Azure Key Vault** နှင့် ပေါင်းစည်းကာ secrets များကို လုံခြုံစွာ သိမ်းဆည်းနိုင်မည်
-- AZD deployments များအတွက် **role-based access control (RBAC)** ကို ဖွဲ့စည်းနိုင်မည်
-- Container Apps နှင့် Azure services များတွင် လုံခြုံရေး အကောင်းဆုံး လေ့လာမှုကို အသုံးချနိုင်မည်
-- key-based authentication မှ identity-based authentication သို့ ပြောင်းရွှေ့နိုင်မည်
+ဤသင်ခန်းစာကို ပြီးဆုံးပါက သင်သည်—
+- Azure အထောက်အထားစိစစ်မှုပုံစံများကို နားလည်မည် (key၊ connection string၊ managed identity)
+- အကောင်အထည်ဖော်မည် **Managed Identity** စကားဝှက်မလိုဘဲ အထောက်အထားစိစစ်ရန်
+- လျှို့ဝှက်ချက်များကို လုံခြုံစွာသိမ်းဆည်းမည် **Azure Key Vault** နှင့် ပေါင်းစည်းခြင်း
+- ပြင်ဆင်သတ်မှတ်မည် **အခန်းကဏ္ဍအခြေပြု ဝင်ရောက်ခွင့်ထိန်းချုပ်မှု (RBAC)** AZD deployment များအတွက်
+- Container Apps နှင့် Azure ဝန်ဆောင်မှုများတွင် လုံခြုံရေးအကောင်းဆုံးနည်းလမ်းများကို အသုံးချမည်
+- key အခြေပြုမှ identity အခြေပြု အထောက်အထားစိစစ်မှုသို့ ပြောင်းရွှေ့မည်
 
-## Managed Identity အရေးကြီးခဲ့ရသောအကြောင်း
+## Managed Identity သည် အဘယ်ကြောင့် အရေးကြီးသနည်း
 
-### ပြဿနာ: ရိုးရာ Authentication
+### ပြဿနာ: သမားရိုးကျ အထောက်အထားစိစစ်မှု
 
-**Managed Identity မကြိုတင်ရှိခင်:**
+**Managed Identity မသုံးမီ:**
 ```javascript
-// ❌ လုံခြုံရေးဆိုင်ရာ အန္တရာယ်: ကုဒ်တွင် တိုက်ရိုက် သတ်မှတ်ထားသော လျှို့ဝှက်ချက်များ
+// ❌ SECURITY RISK: Hardcoded secrets in code
 const connectionString = "Server=mydb.database.windows.net;User=admin;Password=P@ssw0rd123";
 const storageKey = "xK7mN9pQ2wR5tY8uI0oP3aS6dF1gH4jK...";
 const cosmosKey = "C2x7B9n4M1p8Q5w3E6r0T2y5U8i1O4p7...";
 ```
 
 **ပြဿနာများ:**
-- 🔴 **Secrets များကုိ ဖိုင်/ကုဒ်/ပတ်ဝန်းကျင် အမျိုးအစားများတွင် ထွက်ပြန့်နေခြင်း**
-- 🔴 **Credential rotation** များသည် ကုဒ်ပြောင်းခြင်းနှင့် ပြန်တင်သွင်းခြင်းများလိုအပ်ခြင်း
-- 🔴 **စာရင်းစစ် အခက်အခဲများ** - ဘယ်သူ ဘယ်အချိန် ဘာကို ဝင်ရောက်ကြည့်ရှုခဲ့သလဲ?
-- 🔴 **ဖျံ့နှံ့မှု** - secrets များ မတူညီသောစနစ်များတွင် ဖြန့်ချိထားခြင်း
-- 🔴 **လိုက်နာမှုဆိုင်ရာ အန္တရာယ်များ** - security audits များတွင် ဆိုင်ရာ မဖြေရှင်းနိုင်မှု
+- 🔴 **လျှို့ဝှက်ချက်များ ပေါက်ကြားခြင်း** code၊ config ဖိုင်များ၊ ပတ်ဝန်းကျင် variable များအတွင်း
+- 🔴 **အထောက်အထားများကို အလှည့်ကျပြောင်းလဲခြင်း** code ပြောင်းလဲပြီး ပြန်လည် deploy လုပ်ရန် လိုအပ်သည်
+- 🔴 **စစ်ဆေးအတည်ပြုရန် ခက်ခဲခြင်း** - ဘယ်သူက ဘာကို ဘယ်အချိန်မှာ ဝင်ရောက်ခဲ့သလဲ။
+- 🔴 **ပြန့်ကျဲနေခြင်း** - လျှို့ဝှက်ချက်များသည် စနစ်အများအပြားတွင် ပြန့်ကျဲနေသည်
+- 🔴 **စည်းမျဉ်းလိုက်နာမှုဆိုင်ရာ အန္တရာယ်များ** - လုံခြုံရေးစစ်ဆေးမှုများ မအောင်မြင်နိုင်ခြင်း
 
-### ဖြေရှင်းချက်: Managed Identity
+### ဖြေရှင်းနည်း: Managed Identity
 
-**Managed Identity ရှိပြီးနောက်:**
+**Managed Identity အသုံးပြုပြီးနောက်:**
 ```javascript
-// ✅ လုံခြုံ: ကုဒ်အတွင်း လျှို့ဝှက်ချက် မရှိ
+// ✅ SECURE: No secrets in code
 const credential = new DefaultAzureCredential();
 const client = new BlobServiceClient(
   "https://mystorageaccount.blob.core.windows.net",
-  credential  // Azure သည် အတည်ပြုမှုကို အလိုအလျောက် ကိုင်တွယ်ပေးသည်
+  credential  // Azure automatically handles authentication
 );
 ```
 
 **အကျိုးကျေးဇူးများ:**
-- ✅ **ကုဒ် သို့မဟုတ် configuration တွင် secret မရှိတော့ခြင်း**
-- ✅ **Automatic rotation** - Azure မှ ကိုင်တွယ်ပေးသည်
-- ✅ **Microsoft Entra ID မှ တိက်သော audit trail** ရရှိခြင်း
-- ✅ **စင်တာလိုက်လုံခြုံရေး** - Azure Portal မှ စီမံနိုင်ခြင်း
-- ✅ **ကိုက်ညီမှု အသင့်** - security စံနှုန်းများကို ဖြည့်ဆည်းထားခြင်း
+- ✅ **code သို့မဟုတ် configuration တွင်** လျှို့ဝှက်ချက်လုံးဝမရှိခြင်း
+- ✅ **အလိုအလျောက် အလှည့်ကျပြောင်းလဲခြင်း** - Azure က ကိုင်တွယ်ပေးသည်
+- ✅ **အပြည့်အစုံ စစ်ဆေးမှတ်တမ်း** Microsoft Entra ID log များတွင်
+- ✅ **ဗဟိုမှ စီမံသော လုံခြုံရေး** - Azure Portal တွင် စီမံခန့်ခွဲပါ
+- ✅ **စည်းမျဉ်းလိုက်နာရန် အသင့်ဖြစ်ခြင်း** - လုံခြုံရေးစံနှုန်းများနှင့် ကိုက်ညီသည်
 
-**နမူနာအဓိပ္ပာယ်**: ရိုးရာ authentication သည် သီးနှံ များစွာကို ကိုင်ဆောင်ထားရသလိုဖြစ်သည်။ Managed Identity သည် သင်၏ ကိုယ်ပိုင် security badge တစ်ခုကဲ့သို့ ဖြစ်ပြီး သင့်သူအဖြစ် အခြားသူများဆီ အသွင်ကူးပြောင်းမှုအရ အလိုအလျောက် လက်ခံခွင့်ပေးသည်— မည်သည့် key မမျှ မရှိတော့၊ ပျောက်ဆုံးခြင်း၊ မိတ္တူအသစ်ဖန်တီးခြင်း သို့မဟုတ် လှည့်ပြောင်းရန် မလိုတော့။
+**ဥပမာနှိုင်းယှဉ်ချက်**: သမားရိုးကျ အထောက်အထားစိစစ်မှုသည် တံခါးတစ်ပေါက်စီအတွက် သော့အများအပြား ဆောင်ထားရသကဲ့သို့ ဖြစ်သည်။ Managed Identity သည် သင်မည်သူဖြစ်သည်ကို အခြေခံပြီး ဝင်ရောက်ခွင့် အလိုအလျောက်ပေးသည့် လုံခြုံရေးကတ်တစ်ခုကဲ့သို့ ဖြစ်သည်—ပျောက်နိုင်၊ မိတ္တူကူးနိုင်၊ သို့မဟုတ် အလှည့်ကျပြောင်းရန်လိုသည့် သော့များ မလိုပါ။
 
 ---
 
-## နောက်ခံဖော်ပြချက် (Architecture Overview)
+## ဗိသုကာဒီဇိုင်း အကျဉ်းချုပ်
 
-### Managed Identity ဖြင့် အတည်ပြုခြင်း အစီးလိုက် စီးဆင်းမှု
+### Managed Identity ဖြင့် အထောက်အထားစိစစ်မှု စီးဆင်းပုံ
 
 ```mermaid
 sequenceDiagram
-    participant App as သင့် အပလီကေးရှင်း<br/>(ကွန်တိန်းနာ အက်ပ်)
-    participant MI as စီမံထားသော Managed Identity<br/>(Microsoft Entra ID)
-    participant KV as သော့အိတ် (Key Vault)
-    participant Storage as Azure သိုလှောင်မှု
-    participant DB as Azure SQL ဒေတာဘေ့စ်
+    participant App as Your Application<br/>(Container App)
+    participant MI as Managed Identity<br/>(Microsoft Entra ID)
+    participant KV as Key Vault
+    participant Storage as Azure Storage
+    participant DB as Azure SQL
     
-    App->>MI: Access token ကို တောင်းယူရန်<br/>(အလိုအလျócr)
-    MI->>MI: အမှတ်အသားကို အတည်ပြုသည်<br/>(စကားဝှက် မလိုအပ်ပါ)
-    MI-->>App: Token ပြန်ပေးပို့သည်<br/>(တစ်နာရီ သက်တမ်းရှိသည်)
+    App->>MI: Request access token<br/>(automatic)
+    MI->>MI: Verify identity<br/>(no password needed)
+    MI-->>App: Return token for requested audience<br/>(lifetime varies)
     
-    App->>KV: လျှို့ဝှက်ချက်ကို ရယူရန်<br/>(token အသုံးပြု၍)
-    KV->>KV: RBAC ခွင့်ပြုချက်များကို စစ်ဆေးသည်
-    KV-->>App: လျှို့ဝှက်တန်ဖိုးကို ပြန်ပေးပို့သည်
+    App->>KV: Get secret<br/>(using token)
+    KV->>KV: Check RBAC permissions
+    KV-->>App: Return secret value
     
-    App->>Storage: blob ကို တင်ပါ<br/>(token အသုံးပြု၍)
-    Storage->>Storage: RBAC ခွင့်ပြုချက်များကို စစ်ဆေးသည်
-    Storage-->>App: အောင်မြင်ပါသည်
+    App->>Storage: Upload blob<br/>(using token)
+    Storage->>Storage: Check RBAC permissions
+    Storage-->>App: Success
     
-    App->>DB: ဒေတာကို မေးမြန်းရန်<br/>(token အသုံးပြု၍)
-    DB->>DB: SQL ခွင့်ပြုချက်များကို စစ်ဆေးသည်
-    DB-->>App: ရလဒ်များကို ပြန်ပေးပို့သည်
+    App->>DB: Query data<br/>(using token)
+    DB->>DB: Check SQL permissions
+    DB-->>App: Return results
     
-    Note over App,DB: အားလုံး အတည်ပြုချက်များကို စကားဝှက်မရှိဘဲ လုပ်ဆောင်သည်!
+    Note over App,DB: Request a separate token for each service audience;<br/>SDK credentials handle caching and renewal
 ```
 
 ### Managed Identity အမျိုးအစားများ
 
 ```mermaid
 graph TB
-    MI[စီမံခန့်ခွဲထားသော အိုင်ဒင်တီ]
-    SystemAssigned[စနစ်မှ ချမှတ်ထားသော အိုင်ဒင်တီ]
-    UserAssigned[အသုံးပြုသူမှ ချမှတ်ထားသော အိုင်ဒင်တီ]
+    MI[Managed Identity]
+    SystemAssigned[System-Assigned Identity]
+    UserAssigned[User-Assigned Identity]
     
     MI --> SystemAssigned
     MI --> UserAssigned
     
-    SystemAssigned --> SA1[အသက်တာကို အရင်းအမြစ်နှင့် ချိတ်ဆက်ထားသည်]
-    SystemAssigned --> SA2[အလိုအလျောက် ဖန်တီး/ဖျက်သည်]
-    SystemAssigned --> SA3[တစ်ခုတည်းသော အရင်းအမြစ်အတွက် အကောင်းဆုံး]
+    SystemAssigned --> SA1[Lifecycle tied to resource]
+    SystemAssigned --> SA2[Automatic creation/deletion]
+    SystemAssigned --> SA3[Best for single resource]
     
-    UserAssigned --> UA1[လွတ်လပ်သော အသက်တာစီမံခန့်ခွဲမှု]
-    UserAssigned --> UA2[လက်ဖြင့် ဖန်တီး/ဖျက်သည်]
-    UserAssigned --> UA3[အရင်းအမြစ်များအကြား မျှဝေသည်]
+    UserAssigned --> UA1[Independent lifecycle]
+    UserAssigned --> UA2[Manual creation/deletion]
+    UserAssigned --> UA3[Shared across resources]
     
     style SystemAssigned fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style UserAssigned fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
 ```
 
-| Feature | System-Assigned | User-Assigned |
+| အင်္ဂါရပ် | System-Assigned | User-Assigned |
 |---------|----------------|---------------|
-| **Lifecycle** | Tied to resource | Independent |
-| **Creation** | Automatic with resource | Manual creation |
-| **Deletion** | Deleted with resource | Persists after resource deletion |
-| **Sharing** | One resource only | Multiple resources |
-| **Use Case** | Simple scenarios | Complex multi-resource scenarios |
-| **AZD Default** | ✅ Recommended | Optional |
+| **သက်တမ်းစက်ဝန်း** | resource နှင့် ချိတ်ဆက်ထားသည် | သီးခြားဖြစ်သည် |
+| **ဖန်တီးခြင်း** | resource နှင့်အတူ အလိုအလျောက် | ကိုယ်တိုင်ဖန်တီးရသည် |
+| **ဖျက်ခြင်း** | resource နှင့်အတူ ဖျက်ပစ်သည် | resource ဖျက်ပြီးနောက်လည်း ဆက်လက်တည်ရှိသည် |
+| **မျှဝေသုံးစွဲခြင်း** | resource တစ်ခုတည်းသာ | resource အများအပြား |
+| **အသုံးပြုမှုအခြေအနေ** | ရိုးရှင်းသောအခြေအနေများ | resource အများအပြားပါဝင်သည့် ရှုပ်ထွေးသောအခြေအနေများ |
+| **Template ရွေးချယ်မှု** | infrastructure တွင် သတ်မှတ်ထားသည် | infrastructure တွင် သတ်မှတ်ထားသည် |
 
 ---
 
-## လိုအပ်ချက်များ (Prerequisites)
+## လိုအပ်ချက်များ
 
 ### လိုအပ်သော ကိရိယာများ
 
-မနေ့က သင်ယူထားခဲ့သည့် သင်ခန်းစာများမှ ဤကိရိယာများ သင်မှာရှိပြီးသားဖြစ်ရမည်။
+ယခင်သင်ခန်းစာများမှ အောက်ပါတို့ကို ထည့်သွင်းထားပြီးဖြစ်ရမည်:
 
 ```bash
-# Azure Developer CLI ကို စစ်ဆေးပါ
+# Verify Azure Developer CLI
 azd version
-# ✅ မျှော်မှန်းချက်: azd ဗားရှင်း 1.0.0 သို့မဟုတ် အထက်
+# ✅ Expected: azd version 1.0.0 or higher
 
-# Azure CLI ကို စစ်ဆေးပါ
+# Verify Azure CLI
 az --version
-# ✅ မျှော်မှန်းချက်: azure-cli ဗားရှင်း 2.50.0 သို့မဟုတ် အထက်
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
 ### Azure လိုအပ်ချက်များ
 
-- အလုပ်လုပ်နိုင်သည့် Azure subscription
-- အောက်ပါ ခွင့်ပြုချက်များရှိရန်:
-  - managed identities များ ဖန်တီးခွင့်
-  - RBAC အခန်းကဏ္ဍများကို သတ်မှတ်ခွင့်
-  - Key Vault resources ဖန်တီးခွင့်
-  - Container Apps ကို deploy လုပ်ခွင့်
+- အသုံးပြုနေသော Azure subscription
+- အောက်ပါတို့အတွက် ခွင့်ပြုချက်များ:
+  - managed identity များ ဖန်တီးရန်
+  - RBAC အခန်းကဏ္ဍများ သတ်မှတ်ရန်
+  - Key Vault resource များ ဖန်တီးရန်
+  - Container Apps ကို deploy လုပ်ရန်
 
-### သိရှိထားရမည့် အခြေခံများ
+### လိုအပ်သော အသိပညာ
 
-သင်သည် အောက်ပါကို ပြီးစီးထားသင့်သည်:
-- [Installation Guide](installation.md) - AZD setup
-- [AZD Basics](azd-basics.md) - အခြေခံ အယူခံများ
-- [Configuration Management](configuration.md) - Environment variables စီမံခန့်ခွဲခြင်း
+အောက်ပါတို့ကို ပြီးစီးထားရမည်:
+- [ထည့်သွင်းမှု လမ်းညွှန်](../chapter-01-foundation/installation.md) - AZD ပြင်ဆင်သတ်မှတ်ခြင်း
+- [AZD အခြေခံများ](../chapter-01-foundation/azd-basics.md) - အဓိကသဘောတရားများ
+- [Configuration Management](configuration.md) - ပတ်ဝန်းကျင် variable များ
 
 ---
 
-## သင်ခန်းစာ 1: Authentication Patterns ကို နားလည်ခြင်း
+## သင်ခန်းစာ ၁: အထောက်အထားစိစစ်မှုပုံစံများကို နားလည်ခြင်း
 
-### ပုံစံ 1: Connection Strings (အဟောင်း - ရှောင်ရှားရန်)
+### ပုံစံ ၁: Connection String များ (အသုံးမပြုတော့သည့် နည်းလမ်း - ရှောင်ကြဉ်ရန်)
 
-**လက်ရှိ အလုပ်လုပ်ပုံ:**
+**အလုပ်လုပ်ပုံ:**
 ```bash
-# ချိတ်ဆက် စာကြောင်းတွင် အတည်ပြုအချက်အလက်များ ပါရှိသည်
+# Connection string contains credentials
 STORAGE_CONNECTION_STRING="DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=xK7mN9pQ2wR5..."
 COSMOS_CONNECTION_STRING="AccountEndpoint=https://myaccount.documents.azure.com:443/;AccountKey=C2x7..."
 SQL_CONNECTION_STRING="Server=myserver.database.windows.net;User=admin;Password=P@ssw0rd..."
 ```
 
 **ပြဿနာများ:**
-- ❌ Secrets များ ပတ်ဝန်းကျင် ဗေရီးဘယ်များတွင် မြင်သာနေသည်
-- ❌ deployment စနစ်များတွင် မှတ်တမ်းတင်ထားမည်
-- ❌ လှည့်ပြောင်းရန် မလွယ်ကူ
-- ❌ ဝင်ရောက်ခွင့် မှတ်တမ်းမရှိ
+- ❌ ပတ်ဝန်းကျင် variable များတွင် လျှို့ဝှက်ချက်များကို မြင်နိုင်ခြင်း
+- ❌ deployment စနစ်များ၏ log များတွင် မှတ်တမ်းတင်ခံရခြင်း
+- ❌ အလှည့်ကျပြောင်းရန် ခက်ခဲခြင်း
+- ❌ ဝင်ရောက်အသုံးပြုမှု စစ်ဆေးမှတ်တမ်း မရှိခြင်း
 
-**အသုံးပြုသင့်သည့်အချိန်:** local development အတွက်သာ၊ production အတွက် မသုံးရ။
+**မည်သည့်အခါ အသုံးပြုမည်:** ပစ်မှတ်ဝန်ဆောင်မှုက key အခြေပြု အထောက်အထားစိစစ်မှုကို လိုအပ်သည့်အခါ။ ပံ့ပိုးထားပါက identity ကို ဦးစားပေးပါ။ မဟုတ်ပါက key များကို လုံခြုံစွာသိမ်းဆည်းပြီး production အပါအဝင် အလှည့်ကျပြောင်းလဲပါ။
 
 ---
 
-### ပုံစံ 2: Key Vault References (ပိုကောင်းသည်)
+### ပုံစံ ၂: Key Vault ကို ကိုးကားခြင်း (ပိုကောင်းသောနည်းလမ်း)
 
-**လုပ်ဆောင်ပုံ:**
+**အလုပ်လုပ်ပုံ:**
+**Bicep အပိုင်းအစများသာ ပါဝင်သည်:** လိုအပ်သော vault field များ၊ Container App identity နှင့် ၎င်း၏ `configuration.secrets` entry တို့ကို ချန်လှပ်ထားသည်။ `secretRef` သည် Container App secret အမည်ကို သတ်မှတ်ပေးသည်၊ ၎င်းသည် **ကိုယ်တိုင်က** Key Vault URI မဟုတ်ပါ။ Key Vault အသုံးပြုရန် အဆိုပါအမည်ရှိ secret ကို အောက်ပါတို့ဖြင့် သတ်မှတ်ရမည် `keyVaultUrl` နှင့် ခွင့်ပြုထားသော `identity`.
+
 ```bicep
 // Store secret in Key Vault
 resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
@@ -205,21 +209,23 @@ env: [
 ```
 
 **အကျိုးကျေးဇူးများ:**
-- ✅ Secrets များကို Key Vault တွင် လုံခြုံစွာ သိမ်းဆည်းသည်
-- ✅ စင်တာလိုက် secret စီမံခန့်ခွဲမှု
-- ✅ ကုဒ် ပြင်ဆင်ရန် မလိုဘဲ rotation ပြုလုပ်နိုင်သည်
+- ✅ လျှို့ဝှက်ချက်များကို Key Vault တွင် လုံခြုံစွာသိမ်းဆည်းထားသည်
+- ✅ လျှို့ဝှက်ချက်များကို ဗဟိုမှ စီမံခန့်ခွဲနိုင်သည်
+- ✅ code မပြောင်းလဲဘဲ အလှည့်ကျပြောင်းလဲနိုင်သည်
 
 **ကန့်သတ်ချက်များ:**
-- ⚠️ အားမနည်းလည်း keys/passwords ကို အသုံးပြုနေရသည်
-- ⚠️ Key Vault ခွင့်များကို စီမံရပါမည်
+- ⚠️ key များကို ဆက်လက်အသုံးပြုနေရဆဲဖြစ်သည်/စကားဝှက်များ
+- ⚠️ Key Vault ဝင်ရောက်ခွင့်ကို စီမံရန် လိုအပ်သည်
 
-**အသုံးပြုသင့်သည့်အချိန်:** connection strings မှ managed identity သို့ ပြောင်းရွှေ့ရာတွင် အလှမ်းအနည်းငယ်အနေဖြင့် သုံးပါ။
+**မည်သည့်အခါ အသုံးပြုမည်:** connection string များမှ managed identity သို့ ကူးပြောင်းရာတွင် ကြားခံအဆင့်အဖြစ်။
 
 ---
 
-### ပုံစံ 3: Managed Identity (အကောင်းဆုံး အကြံပြုသောနည်း)
+### ပုံစံ ၃: Managed Identity (အကောင်းဆုံးနည်းလမ်း)
 
-**လုပ်ဆောင်ပုံ:**
+**အလုပ်လုပ်ပုံ:**
+**Bicep အပိုင်းအစသာ ပါဝင်သည်:** identity block ကို ပြည့်စုံသော Container App ထဲသို့ ပေါင်းစည်းပြီး အောက်ပါတို့ကို ပံ့ပိုးပါ `storageAccount` နှင့် role definition။ role assignment အတွက်လည်း တည်ငြိမ်သော သတ်မှတ်ချက်တစ်ခု လိုအပ်သည် `name`.
+
 ```bicep
 // Enable managed identity
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -231,17 +237,19 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 // Grant permissions
 resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storageAccount.id, containerApp.id, storageBlobDataContributorRole)
   scope: storageAccount
   properties: {
     roleDefinitionId: storageBlobDataContributorRole
     principalId: containerApp.identity.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 ```
 
-**Application code:**
+**အပလီကေးရှင်းကုဒ်:**
 ```javascript
-// လျှို့ဝှက်ချက် မလိုပါ။
+// No secrets needed!
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
 
@@ -253,32 +261,32 @@ const blobServiceClient = new BlobServiceClient(
 ```
 
 **အကျိုးကျေးဇူးများ:**
-- ✅ ကုဒ်/ကွန်ဖိဂျာတွင် secret မရှိခြင်း
-- ✅ အလိုအလျောက် credential rotation
-- ✅ အပြည့်အစုံ audit trail ရရှိခြင်း
-- ✅ RBAC အပေါ် အခြေခံခွင့်များ
-- ✅ ကိုက်ညီမှု အဆင်သင့်
+- ✅ code ထဲတွင် လျှို့ဝှက်ချက် လုံးဝမရှိခြင်း/config
+- ✅ အထောက်အထားများကို အလိုအလျောက် အလှည့်ကျပြောင်းလဲခြင်း
+- ✅ အပြည့်အစုံ စစ်ဆေးမှတ်တမ်း
+- ✅ RBAC အခြေပြု ခွင့်ပြုချက်များ
+- ✅ စည်းမျဉ်းလိုက်နာရန် အသင့်ဖြစ်ခြင်း
 
-**အသုံးပြုသင့်သည့်အချိန်:** production အက်ပလิเคရှင်းများအတွက် အမြဲအသုံးပြုပါ။
+**မည်သည့်အခါ အသုံးပြုမည်:** Microsoft Entra အထောက်အထားစိစစ်မှုကို ပံ့ပိုးသည့် ဝန်ဆောင်မှုများကို အသုံးပြုသည့် Azure-hosted အပလီကေးရှင်းများအတွက် ဦးစားပေးပါ။
 
 ---
 
-### ပုံစံ 4: Service Principals (CI/CD နှင့် Automation အတွက်)
+### ပုံစံ ၄: Service Principal များ (CI/CD နှင့် အလိုအလျောက်လုပ်ဆောင်မှု)
 
-Managed identity သည် Azure အတွင်းတွင် လည်ပတ်နေသည့် resources များအတွက် အကောင်းဆုံးပုံစံဖြစ်သည်။ သို့သော် Azure အပြင်တွင် လည်ပတ်နေသည့် အရာများ—CI/CD pipeline ရှိ build agent များ၊ သို့မဟုတ် interactive login ကို မသုံးနိုင်သည့် laptop ပေါ်ရှိ script များ—အတွက် ဘာလဲဆိုရင် service principal တစ်ခုလိုအပ်သည်။ service principal သည် non-human identity ဖြစ်ပြီး automated process တစ်ခုက အဲဒီ identity ဖြင့် sign in ပြုလုပ်နိုင်သော credential များကို သုံးသည်။
+Azure အတွင်း လည်ပတ်နေသော resource များအတွက် *Managed Identity သည် အကောင်းဆုံးစံနှုန်းဖြစ်သည်*. သို့သော် အောက်ပါကဲ့သို့ **Azure ပြင်ပတွင်** လည်ပတ်နေသောအရာများဖြစ်သည့် CI/CD pipeline ကို build agent ပေါ်တွင် လည်ပတ်ခြင်း၊ သို့မဟုတ် interactive login ကို အသုံးမပြုနိုင်သော သင့် laptop ပေါ်ရှိ script တစ်ခုဆိုလျှင်ကော။ ထိုအခါ **service principal** ကို အသုံးပြုနိုင်သည်။ ၎င်းသည် အလိုအလျောက်လုပ်ဆောင်မှုတစ်ခုက ဝင်ရောက်အသုံးပြုနိုင်သည့် ကိုယ်ပိုင်အထောက်အထားများရှိသော လူမဟုတ်သည့် identity တစ်ခုဖြစ်သည်။
 
-**လုပ်ဆောင်ပုံ:**
+**အလုပ်လုပ်ပုံ:**
 
-resource group အတွင်း scope လျော့ရှင်းစေရန် service principal တစ်ခု ဖန်တီးပါ (least privilege):
+resource group တစ်ခုအတွက် ကန့်သတ်ထားသော service principal တစ်ခု ဖန်တီးပါ (အနည်းဆုံးလိုအပ်သည့် ခွင့်ပြုချက်):
 
 ```bash
 az ad sp create-for-rbac \
   --name "myapp-cicd" \
   --role contributor \
-  --scopes /subscriptions/<sub-id>/resourceGroups/<rg-name>
+  --scopes "/subscriptions/<sub-id>/resourceGroups/<rg-name>"
 ```
 
-ဤသည်သည် client ID, client secret, နှင့် tenant ID ကို အထွက်ထုတ်ပေးမည်။ azd သည် အဆိုပါ credential များဖြင့် non-interactive အနေဖြင့် စိုက်ထုတ်နိုင်သည်။
+ဤလုပ်ဆောင်ချက်သည် client ID၊ client secret နှင့် tenant ID တို့ကို ထုတ်ပေးသည်။ azd သည် ၎င်းတို့ဖြင့် အသုံးပြုသူကိုယ်တိုင် ဝင်ရောက်ခြင်းမပြုဘဲ login လုပ်နိုင်သည်:
 
 ```bash
 azd auth login \
@@ -287,7 +295,7 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-**secret များထက် federated credentials (OIDC) ကို 선호ပါ။** တာရှည်တည်သော client secret အစား၊ federated credential တစ်ခု configure လုပ်ပါက pipeline သည် short-lived token တစ်ခုနှင့် အစားလဲပြောင်းရမည်—လျှို့ဝှက်ချက် မဖောက်ထွင်းနိုင်သလို လှည့်ပြောင်းရန်မလိုပါ။
+**Federated credential များကို ဦးစားပေးပါ (OIDC) ကို secret များထက်.** သက်တမ်းရှည် client secret အစား pipeline က သက်တမ်းတို token ကို လဲလှယ်ရယူနိုင်ရန် federated credential ကို ပြင်ဆင်ပါ—ပေါက်ကြားနိုင်၊ အလှည့်ကျပြောင်းရန်လိုသည့် secret မရှိပါ:
 
 ```bash
 azd auth login \
@@ -296,33 +304,33 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-> `azd pipeline config` သည် ဤကို အလိုအလျောက် သင့်အတွက် ပြင်ဆင်ပေးသည်။ CI/CD လမ်းမြှောက်လမ်းညွှန် များကို [Chapter 8](../chapter-08-production/production-ai-practices.md) တွင် ကြည့်ပါ။
+> `azd pipeline config` ဤအရာကို သင့်အတွက် အလိုအလျောက် ပြင်ဆင်ပေးသည်။ CI/CD လမ်းညွှန်များကို [အခန်း ၈](../chapter-08-production/production-ai-practices.md).
 
 **အကျိုးကျေးဇူးများ:**
-- ✅ Azure အပြင်တွင်လည်း အလုပ်လုပ်နိုင်သည် (build agents, on-prem, အခြား cloud များ)
-- ✅ တစ်ခုတည်းသော resource group အတွင်း scope ပေးထားပြီး တစ်ခုသော role သာပေးနိုင်သည်
-- ✅ Federated (OIDC) မျိုးသည် စာရင်းသွင်းထားသည့် secret မရှိပါ
+- ✅ Azure ပြင်ပတွင် အလုပ်လုပ်သည် (build agent၊ on-premises စနစ်၊ အခြား cloud များ)
+- ✅ role တစ်ခုတည်းဖြင့် resource group တစ်ခုအတွက် ကန့်သတ်နိုင်သည်
+- ✅ Federated (OIDC) နည်းလမ်းတွင် သိမ်းဆည်းထားသော secret မသုံးရ
 
-**ကုန်ကျစရိတ်များ:**
-- ⚠️ Secret-based မျိုးသည် သေချာစွာ သိမ်းဆည်းမှုနှင့် rotation လုပ်ရန် လိုအပ်သည်
-- ⚠️ Secret လွှတ်ပစ်ခံရလျင် SP သည် လုပ်နိုင်သမျှအားလုံးကို လုပ်ဆောင်နိုင်သည်—scope များကို မြှုပ်နှံထားပါ
+**အပေးအယူများ:**
+- ⚠️ secret အခြေပြုနည်းလမ်းအတွက် လုံခြုံစွာသိမ်းဆည်းခြင်းနှင့် အလှည့်ကျပြောင်းလဲခြင်းကို ဂရုစိုက်ရသည်
+- ⚠️ ပေါက်ကြားသွားသော secret ဖြင့် SP လုပ်နိုင်သမျှကို လုပ်နိုင်သည်—scope များကို တင်းကျပ်စွာ ကန့်သတ်ထားပါ
 
-**အသုံးပြုသင့်သည့်အချိန်:** managed identity ကို အသုံးမပြုနိုင်သည့် CI/CD pipelines နှင့် automation များအတွက်။ client secret ထက် **federated/OIDC** မျိုးကို အမြဲ preferr လုပ်ပါ၊ workload သည် Azure အတွင်း လည်ပတ်လျှင် managed identity ကို ပို၍ preferr လုပ်ပါ။
+**မည်သည့်အခါ အသုံးပြုမည်:** CI/managed identity မသုံးနိုင်သော CD pipeline များနှင့် အလိုအလျောက်လုပ်ဆောင်မှုများအတွက်။ အမြဲတမ်း **federated/OIDC** နည်းလမ်းကို client secret ထက် ဦးစားပေးပါ။ workload သည် Azure အတွင်း လည်ပတ်နေသည့်အခါ managed identity ကို ဦးစားပေးပါ။
 
-**credentials များကို လုံခြုံစွာ သိမ်းဆည်းခြင်း:**
-- Secrets များကို jamais commit မပြုပါ—pipeline ၏ secret store ကို အသုံးပြုပါ (GitHub Actions secrets, Azure DevOps variable groups / Key Vault).
-- SP ကို လိုအပ်သည့် အနည်းဆုံး role နှင့် resource group သို့ အကန့်အသတ်ပေးပါ။
-- သက်တမ်းတစ်ခု သတ်မှတ်ပြီး rotate လုပ်ပါ၊ သို့မဟုတ် OIDC ဖြင့် secret ကို လုံးဝ ဖယ်ရှားပါ။
+**အထောက်အထားများကို လုံခြုံစွာသိမ်းဆည်းခြင်း:**
+- secret များကို repository ထဲ ဘယ်တော့မှ commit မလုပ်ပါနှင့်—သင့် pipeline ၏ secret store ကို အသုံးပြုပါ (GitHub Actions secrets၊ Azure DevOps variable group များ / Key Vault).
+- SP ကို လိုအပ်သည့် အငယ်ဆုံး role နှင့် resource group အတွက်သာ ကန့်သတ်ပါ။
+- သက်တမ်းကုန်ဆုံးချိန် သတ်မှတ်ပြီး အလှည့်ကျပြောင်းလဲပါ၊ သို့မဟုတ် OIDC ဖြင့် secret ကို လုံးဝဖယ်ရှားပါ။
 
 ---
 
-## သင်ခန်းစာ 2: AZD ဖြင့် Managed Identity တပ်ဆင်ခြင်း
+## သင်ခန်းစာ ၂: AZD ဖြင့် Managed Identity ကို အကောင်အထည်ဖော်ခြင်း
 
 ### အဆင့်ဆင့် အကောင်အထည်ဖော်ခြင်း
 
-Managed identity ကိုအသုံးပြု၍ Azure Storage နှင့် Key Vault ထိန်းကာ့ရန် secure Container App တစ်ခုတည်ဆောက်ကြမယ်။
+အောက်ပါအပိုင်းအစများသည် Container App ပရောဂျက်တစ်ခုတွင် managed identity ကို မည်သို့ပေါင်းစည်းရမည်ကို ပြသထားသည်။ ၎င်းတို့သည် **ကူးယူပြီး ချက်ချင်းအသုံးပြုနိုင်သော starter မဟုတ်ပါ**: Storage module၊ managed environment အပြည့်အစုံ/registry infrastructure၊ Dockerfile နှင့် parameter ဖိုင်တို့ကို ဤနေရာတွင် အားလုံးထည့်ပေးထားခြင်းမရှိပါ။ အလုပ်လုပ်နေသော Container Apps template တစ်ခုမှ စတင်ပြီး၊ ၎င်း၏ registry configuration နှင့် service tag များကို ထိန်းသိမ်းလျက် ဤနည်းလမ်းများကို ပေါင်းစည်းပါ။
 
-### Project ဖွဲ့စည်းမှု
+### ပရောဂျက်ဖွဲ့စည်းပုံ
 
 ```
 secure-app/
@@ -341,7 +349,7 @@ secure-app/
     └── Dockerfile
 ```
 
-### 1. AZD ကို ဖွဲ့စည်းခြင်း (azure.yaml)
+### ၁။ AZD ကို ပြင်ဆင်သတ်မှတ်ပါ (azure.yaml)
 
 ```yaml
 name: secure-app
@@ -354,18 +362,20 @@ services:
     language: js
     host: containerapp
 
-# Enable managed identity (AZD handles this automatically)
+# Managed identity must be enabled in the infrastructure, not by this YAML.
 ```
 
-### 2. အင်ဖရာစတျတ်ချာ: Managed Identity ကို ဖွင့်ခြင်း
+### ၂။ Infrastructure: Managed Identity ကို ဖွင့်ပါ
 
-**File: `infra/main.bicep`**
+**ဖိုင်: `infra/main.bicep`**
 
 ```bicep
 targetScope = 'subscription'
 
 param environmentName string
 param location string = 'eastus'
+param containerAppsEnvironmentId string
+param containerImage string
 
 var tags = { 'azd-env-name': environmentName }
 
@@ -408,6 +418,8 @@ module containerApp './app/container-app.bicep' = {
     tags: tags
     storageAccountName: storage.outputs.name
     keyVaultName: keyVault.outputs.name
+    containerAppsEnvironmentId: containerAppsEnvironmentId
+    containerImage: containerImage
   }
 }
 
@@ -418,7 +430,8 @@ module storageRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'  // Storage Blob Data Contributor
-    targetResourceId: storage.outputs.id
+    targetResourceType: 'storage'
+    targetResourceName: storage.outputs.name
   }
 }
 
@@ -429,7 +442,8 @@ module kvRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: '4633458b-17de-408a-b874-0445c86b69e6'  // Key Vault Secrets User
-    targetResourceId: keyVault.outputs.id
+    targetResourceType: 'keyvault'
+    targetResourceName: keyVault.outputs.name
   }
 }
 
@@ -439,9 +453,9 @@ output AZURE_KEY_VAULT_NAME string = keyVault.outputs.name
 output APP_URL string = containerApp.outputs.url
 ```
 
-### 3. System-Assigned Identity နဲ့ Container App
+### ၃။ System-Assigned Identity ပါသော Container App
 
-**File: `infra/app/container-app.bicep`**
+**ဖိုင်: `infra/app/container-app.bicep`**
 
 ```bicep
 param name string
@@ -449,15 +463,18 @@ param location string
 param tags object = {}
 param storageAccountName string
 param keyVaultName string
+param containerAppsEnvironmentId string
+param containerImage string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   name: name
   location: location
-  tags: tags
+  tags: union(tags, { 'azd-service-name': 'api' })
   identity: {
     type: 'SystemAssigned'  // 🔑 Enable managed identity
   }
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -468,7 +485,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Must exist; configure registry credentials for private images
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -496,18 +513,28 @@ output id string = containerApp.id
 output url string = 'https://${containerApp.properties.configuration.ingress.fqdn}'
 ```
 
-### 4. RBAC Role Assignment Module
+### ၄။ RBAC Role Assignment Module
 
-**File: `infra/core/role-assignment.bicep`**
+**ဖိုင်: `infra/core/role-assignment.bicep`**
 
 ```bicep
 param principalId string
 param roleDefinitionId string  // Azure built-in role ID
-param targetResourceId string
+@allowed(['storage', 'keyvault'])
+param targetResourceType string
+param targetResourceName string
 
-resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(principalId, roleDefinitionId, targetResourceId)
-  scope: resourceId('Microsoft.Resources/resourceGroups', resourceGroup().name)
+// Typed existing resources give Bicep a valid resource scope, not a string ID.
+resource storageTarget 'Microsoft.Storage/storageAccounts@2023-01-01' existing = {
+  name: targetResourceName
+}
+resource vaultTarget 'Microsoft.KeyVault/vaults@2023-02-01' existing = {
+  name: targetResourceName
+}
+
+resource storageAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'storage') {
+  name: guid(storageTarget.id, principalId, roleDefinitionId)
+  scope: storageTarget
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
     principalId: principalId
@@ -515,12 +542,22 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-output id string = roleAssignment.id
+resource vaultAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'keyvault') {
+  name: guid(vaultTarget.id, principalId, roleDefinitionId)
+  scope: vaultTarget
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
+    principalId: principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+// This module assigns at the target resource scope, not the whole resource group.
 ```
 
-### 5. Managed Identity ပါသော Application Code
+### ၅။ Managed Identity သုံးသော အပလီကေးရှင်းကုဒ်
 
-**File: `src/app.js`**
+**ဖိုင်: `src/app.js`**
 
 ```javascript
 const express = require('express');
@@ -531,29 +568,29 @@ const { SecretClient } = require('@azure/keyvault-secrets');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 🔑 အသုံးပြုခွင့် အချက်အလက်ကို အစပြုပါ (managed identity ဖြင့် အလိုအလျောက် လုပ်ဆောင်ပါသည်)
+// 🔑 Initialize credential (works automatically with managed identity)
 const credential = new DefaultAzureCredential();
 
-// Azure Storage ကို ပြင်ဆင်ခြင်း
+// Azure Storage setup
 const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
 const blobServiceClient = new BlobServiceClient(
   `https://${storageAccountName}.blob.core.windows.net`,
-  credential  // သော့များ မလိုအပ်ပါ!
+  credential  // No keys needed!
 );
 
-// Key Vault ကို ပြင်ဆင်ခြင်း
+// Key Vault setup
 const keyVaultName = process.env.AZURE_KEY_VAULT_NAME;
 const secretClient = new SecretClient(
   `https://${keyVaultName}.vault.azure.net`,
-  credential  // သော့များ မလိုအပ်ပါ!
+  credential  // No keys needed!
 );
 
-// အခြေအနေ စစ်ဆေးခြင်း
+// Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'healthy', authentication: 'managed-identity' });
 });
 
-// ဖိုင်ကို blob storage သို့ တင်ပါ
+// Upload file to blob storage
 app.post('/upload', async (req, res) => {
   try {
     const containerClient = blobServiceClient.getContainerClient('uploads');
@@ -562,7 +599,8 @@ app.post('/upload', async (req, res) => {
     const blobName = `file-${Date.now()}.txt`;
     const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     
-    await blockBlobClient.upload('Hello from managed identity!', 30);
+    const content = 'Hello from managed identity!';
+    await blockBlobClient.upload(content, Buffer.byteLength(content));
     
     res.json({
       success: true,
@@ -575,7 +613,7 @@ app.post('/upload', async (req, res) => {
   }
 });
 
-// Key Vault မှ လျှို့ဝှက်ချက် ရယူပါ
+// Get secret from Key Vault
 app.get('/secret/:name', async (req, res) => {
   try {
     const secretName = req.params.name;
@@ -583,7 +621,7 @@ app.get('/secret/:name', async (req, res) => {
     
     res.json({
       name: secretName,
-      value: secret.value,
+      retrieved: secret.value !== undefined, // Never return the secret value to callers
       message: 'Secret retrieved using managed identity!'
     });
   } catch (error) {
@@ -592,7 +630,7 @@ app.get('/secret/:name', async (req, res) => {
   }
 });
 
-// blob containers များကို စာရင်းထုတ်ပါ (ဖတ်ခွင့်ကို ပြသသည်)
+// List blob containers (demonstrates read access)
 app.get('/containers', async (req, res) => {
   try {
     const containers = [];
@@ -617,7 +655,7 @@ app.listen(PORT, () => {
 });
 ```
 
-**File: `src/package.json`**
+**ဖိုင်: `src/package.json`**
 
 ```json
 {
@@ -635,23 +673,25 @@ app.listen(PORT, () => {
 }
 ```
 
-### 6. Deploy များနှင့် စမ်းသပ်ခြင်း
+### ၆။ Deploy လုပ်ပြီး စမ်းသပ်ပါ
+
+ဤ command များကို **ပြီးဆုံးပြီးမှသာ** မပြည့်စုံသေးသော infrastructure၊ Dockerfile နှင့် ကိုက်ညီသည့် `main.parameters.json` တို့ကို သင့်ပရောဂျက်တွင် ပြည့်စုံအောင်လုပ်ပါ။ azd ကို `azd auth login`ဖြင့် authenticate လုပ်ပါ၊ နောက်ပိုင်း Azure CLI စစ်ဆေးမှုများအတွက် `az login` ဖြင့် သီးခြား sign in လုပ်ပါ။ ဖော်ပြထားသော endpoint များသည် သရုပ်ပြရန်ဖြစ်ပြီး အများပြည်သူထံ ဖွင့်မီ သင့်လျော်သော ဝင်ရောက်ခွင့်ထိန်းချုပ်မှုများ လိုအပ်သည်။
 
 ```bash
-# AZD ပတ်ဝန်းကျင်ကို စတင်ပြင်ဆင်ပါ
+# Initialize AZD environment
 azd init
 
-# အောက်ခံဖွဲ့စည်းပုံနှင့် အပလီကေးရှင်းကို တပ်ဆင်ပါ
+# Deploy infrastructure and application
 azd up
 
-# အက်ပ်၏ URL ကို ရယူပါ
-APP_URL=$(azd env get-values | grep APP_URL | cut -d '=' -f2 | tr -d '"')
+# Get the app URL
+APP_URL=$(azd env get-value APP_URL)
 
-# အခြေအနေ စစ်ဆေးမှုကို စမ်းသပ်ပါ
+# Test health check
 curl $APP_URL/health
 ```
 
-**✅ မျှော်လင့်ထားသည့် ထွက်ရှိမှု:**
+**✅ မျှော်မှန်းရလဒ်:**
 ```json
 {
   "status": "healthy",
@@ -659,12 +699,12 @@ curl $APP_URL/health
 }
 ```
 
-**Blob upload စမ်းသပ်ခြင်း:**
+**blob upload ကို စမ်းသပ်ပါ:**
 ```bash
 curl -X POST $APP_URL/upload
 ```
 
-**✅ မျှော်လင့်ထားသည့် ထွက်ရှိမှု:**
+**✅ မျှော်မှန်းရလဒ်:**
 ```json
 {
   "success": true,
@@ -673,12 +713,12 @@ curl -X POST $APP_URL/upload
 }
 ```
 
-**Container စာရင်း ကြည့်ခြင်း စမ်းသပ်ခြင်း:**
+**container စာရင်းပြခြင်းကို စမ်းသပ်ပါ:**
 ```bash
 curl $APP_URL/containers
 ```
 
-**✅ မျှော်လင့်ထားသည့် ထွက်ရှိမှု:**
+**✅ မျှော်မှန်းရလဒ်:**
 ```json
 {
   "containers": ["uploads"],
@@ -689,46 +729,50 @@ curl $APP_URL/containers
 
 ---
 
-## ပုံမှန် Azure RBAC Roles များ
+## အများသုံး Azure RBAC Role များ
 
-### Managed Identity အတွက် built-in Role IDs
+### Managed Identity အတွက် ပါဝင်ပြီးသား Role ID များ
 
-| Service | Role Name | Role ID | Permissions |
+| ဝန်ဆောင်မှု | Role အမည် | Role ID | ခွင့်ပြုချက်များ |
 |---------|-----------|---------|-------------|
-| **Storage** | Storage Blob Data Reader | `2a2b9908-6b94-4a3d-8e5a-a7d8f8cc8a12` | Read blobs and containers |
-| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | Read, write, delete blobs |
-| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | Read, write, delete queue messages |
-| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | Read secrets |
-| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | Read, write, delete secrets |
-| **Cosmos DB** | Cosmos DB Built-in Data Reader | `00000000-0000-0000-0000-000000000001` | Read Cosmos DB data |
-| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | Read, write Cosmos DB data |
-| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | Manage SQL databases |
-| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | Send, receive, manage messages |
+| **Storage** | Storage Blob Data Reader | `2a2b9908-6ea1-4ae2-8e65-a410df84e7d1` | blob နှင့် container များကို ဖတ်ရန် |
+| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | blob များကို ဖတ်ရန်၊ ရေးရန်၊ ဖျက်ရန် |
+| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | queue များကို ဖတ်ရန်၊ ရေးရန်၊ ဖျက်ရန်/message များ |
+| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | secret များကို ဖတ်ရန် |
+| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | secret များကို ဖတ်ရန်၊ ရေးရန်၊ ဖျက်ရန် |
+| **Cosmos DB** | Cosmos DB Built-in Data Reader | `00000000-0000-0000-0000-000000000001` | Cosmos DB ဒေတာကို ဖတ်ရန် |
+| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | Cosmos DB ဒေတာကို ဖတ်ရန်၊ ရေးရန် |
+| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | database resource များကို စီမံခန့်ခွဲရန်၊ SQL ဒေတာဝင်ရောက်ခွင့် မပေးပါ |
+| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | message များ ပေးပို့ရန်၊ လက်ခံရန်၊ စီမံရန် |
 
-### Role IDs ကို မည်သို့ ရှာမည်နည်း
+### Role ID များကို ရှာဖွေနည်း
+
+အထက်တွင်ဖော်ပြထားသော Cosmos DB for NoSQL ID နှစ်ခုသည် **Cosmos ၏ မူရင်း data-plane role definition များဖြစ်ပြီး**, Azure RBAC subscription role ID များ မဟုတ်ပါ။ ၎င်းတို့ကို အောက်ပါတို့ဖြင့် သတ်မှတ်ပါ `az cosmosdb sql role assignment create` (သို့မဟုတ် `Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments`)မဟုတ်ဘဲ `az role assignment create`။ SQL ဒေတာကို ဝင်ရောက်ရန် Entra database user နှင့် SQL ခွင့်ပြုချက်များ လိုအပ်သည်။
 
 ```bash
-# ဖွဲ့စည်းထည့်သွင်းထားသော ရာထူးများအားလုံးကို စာရင်းပြပါ
+# List all built-in roles
 az role definition list --query "[].{Name:roleName, ID:name}" --output table
 
-# တိကျသော ရာထူးကို ရှာဖွေပါ
+# Search for specific role
 az role definition list --query "[?contains(roleName, 'Storage Blob')].{Name:roleName, ID:name}" --output table
 
-# ရာထူးအသေးစိတ်ကို ရယူပါ
+# Get role details
 az role definition list --name "Storage Blob Data Contributor"
 ```
 
 ---
 
-## လက်တွေ့ လေ့ကျင့်မှုများ
+## လက်တွေ့လေ့ကျင့်ခန်းများ
 
-### လေ့ကျင့်မှု 1: ရှိပြီးသား App အတွက် Managed Identity ကို ဖွင့်ပါ ⭐⭐ (အလယ်အလတ်)
+**လေ့ကျင့်ခန်းသုံးခုစလုံးအတွက် ပေါင်းစည်းမှုဆိုင်ရာ လိုအပ်ချက်များ:** သင့်ပရောဂျက်အတွင်း အလုပ်လုပ်နေသော Container App template၊ ကိုက်ညီသည့် Bicep resource များ၊ Azure CLI/azd ဖြင့် sign-in လုပ်ထားခြင်းနှင့် လိုအပ်သော role များ သတ်မှတ်ပေးခွင့်ရှိခြင်းတို့ လိုအပ်သည်။ ၎င်းတို့သည် လမ်းညွှန်ပါရှိသော ပြင်ဆင်အသုံးချမှုများဖြစ်ပြီး သီးခြားအသုံးပြုနိုင်သော local starter များ မဟုတ်ပါ။ နမူနာ resource အမည်များကို သင် deploy လုပ်ထားသော အမည်များဖြင့် အစားထိုးပါ။
 
-**ရည်ရွယ်ချက်**: ရှိပြီးသား Container App deployment တွင် managed identity ထည့်ပါ
+### လေ့ကျင့်ခန်း ၁: ရှိပြီးသား App အတွက် Managed Identity ဖွင့်ခြင်း ⭐⭐ (အလယ်အလတ်)
 
-**အခြေအနေ**: Connection strings ကို အသုံးပြုနေသော Container App ရှိသည်။ ဤကို managed identity သို့ ပြောင်းလဲပါ။
+**ရည်မှန်းချက်**: ရှိပြီးသား Container App deployment တွင် managed identity ထည့်သွင်းရန်
 
-**အစပိုင်း**: Container App ၏ ဤ configuration:
+**အခြေအနေ**: သင့်တွင် connection string များသုံးနေသော Container App တစ်ခုရှိသည်။ ၎င်းကို managed identity သုံးအောင် ပြောင်းပါ။
+
+**စတင်ရန်အခြေအနေ**: အောက်ပါ configuration ပါသော Container App:
 
 ```bicep
 // ❌ Current: Using connection string
@@ -740,9 +784,9 @@ env: [
 ]
 ```
 
-**ခြေလှမ်းများ**:
+**အဆင့်များ**:
 
-1. **Bicep တွင် managed identity ကို ဖွင့်ပါ:**
+1. **Bicep တွင် managed identity ဖွင့်ပါ:**
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -754,7 +798,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-2. **Storage သို့ ဝင်ရောက်ခွင့်ပေးပါ:**
+2. **Storage ဝင်ရောက်ခွင့် ပေးပါ:**
 
 ```bicep
 // Get storage account reference
@@ -774,7 +818,7 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-3. **Application code ကို ပြင်ဆင်ပါ:**
+3. **အပလီကေးရှင်းကုဒ်ကို အပ်ဒိတ်လုပ်ပါ:**
 
 **မတိုင်မီ (connection string):**
 ```javascript
@@ -785,7 +829,7 @@ const blobServiceClient = BlobServiceClient.fromConnectionString(
 );
 ```
 
-**ပြင်ပြီးနောက် (managed identity):**
+**ပြီးနောက် (managed identity):**
 ```javascript
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
@@ -797,7 +841,7 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-4. **Environment variables များကို အပ်ဒိတ်လုပ်ပါ:**
+4. **ပတ်ဝန်းကျင် variable များကို အပ်ဒိတ်လုပ်ပါ:**
 
 ```bicep
 env: [
@@ -809,54 +853,55 @@ env: [
 ]
 ```
 
-5. **Deploy နှင့် စမ်းသပ်ပါ:**
+5. **Deploy လုပ်ပြီး စမ်းသပ်ပါ:**
 
 ```bash
-# ပြန်တပ်ဆင်ခြင်း
+# Redeploy
 azd up
 
-# အလုပ်လုပ်ဆဲဖြစ်ကြောင်း စမ်းသပ်ပါ
-curl https://myapp.azurecontainerapps.io/upload
+# Test that it still works
+APP_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+curl --fail -X POST "$APP_URL/upload"
 ```
 
-**✅ အောင်မြင်မှု အခြေအထားများ:**
-- ✅ Application ကို error မရှိဘဲ deploy လုပ်နိုင်သည်
-- ✅ Storage operation များ အလုပ်လုပ်သည် (upload, list, download)
-- ✅ Environment variables တွင် connection strings မရှိ
-- ✅ Azure Portal အတွင်း "Identity" blade အောက်တွင် identity တွေကို မြင်နိုင်သည်
+**✅ အောင်မြင်မှု သတ်မှတ်ချက်များ:**
+- ✅ အပလီကေးရှင်းကို အမှားမရှိဘဲ deploy လုပ်နိုင်သည်
+- ✅ Storage လုပ်ဆောင်မှုများ အလုပ်လုပ်သည် (upload၊ စာရင်းပြုစုခြင်း၊ download)
+- ✅ ပတ်ဝန်းကျင် variable များတွင် connection string မရှိပါ
+- ✅ Azure Portal ရှိ "Identity" blade တွင် identity ကို မြင်ရသည်
 
-**ဆင်ခြင်စစ်ဆေးရန်:**
+**အတည်ပြုခြင်း:**
 
 ```bash
-# managed identity ဖွင့်ထားသည်ကို စစ်ဆေးပါ
+# Check managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ မျှော်မှန်း: "SystemAssigned"
+# ✅ Expected: "SystemAssigned"
 
-# role assignment ကို စစ်ဆေးပါ
+# Check role assignment
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv) \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.Storage/storageAccounts/mystorageaccount
-# ✅ မျှော်မှန်း: "Storage Blob Data Contributor" ရာထူးကို ပြထားသည်
+# ✅ Expected: Shows "Storage Blob Data Contributor" role
 ```
 
-**အချိန်**: 20-30 မိနစ်
+**ကြာချိန်**: မိနစ် ၂၀–၃၀
 
 ---
 
-### လေ့ကျင့်မှု 2: Multi-Service Access အတွက် User-Assigned Identity ⭐⭐⭐ (အဆင့်မြင့်)
+### လေ့ကျင့်ခန်း ၂: User-Assigned Identity ဖြင့် ဝန်ဆောင်မှုအများအပြားကို ဝင်ရောက်အသုံးပြုခြင်း ⭐⭐⭐ (အဆင့်မြင့်)
 
-**ရည်ရွယ်ချက်**: အများစုံ Container Apps များ အကြား မျှဝေသုံးနိုင်သော user-assigned identity တစ်ခု ဖန်တီးပါ
+**ရည်မှန်းချက်**: Container App အများအပြားတွင် မျှဝေသုံးစွဲနိုင်သော user-assigned identity တစ်ခု ဖန်တီးရန်
 
-**အခြေအနေ**: Storage account နှင့် Key Vault တူငယ်ကို ဝင်ရောက်ရန် လိုအပ်သည့် microservices 3 ခု ရှိသည်။
+**အခြေအနေ**: သင့်တွင် Storage account တစ်ခုနှင့် Key Vault တစ်ခုကို ဝင်ရောက်အသုံးပြုရန်လိုအပ်သော microservice ၃ ခု ရှိသည်။
 
-**ခြေလှမ်းများ**:
+**အဆင့်များ**:
 
 1. **user-assigned identity ဖန်တီးပါ:**
 
-**File: `infra/core/identity.bicep`**
+**ဖိုင်: `infra/core/identity.bicep`**
 
 ```bicep
 param name string
@@ -874,7 +919,7 @@ output principalId string = userAssignedIdentity.properties.principalId
 output clientId string = userAssignedIdentity.properties.clientId
 ```
 
-2. **user-assigned identity သို့ roles များ သတ်မှတ်ပါ:**
+2. **user-assigned identity အတွက် role များ သတ်မှတ်ပါ:**
 
 ```bicep
 // In main.bicep
@@ -890,7 +935,7 @@ module userIdentity './core/identity.bicep' = {
 
 // Grant Storage access
 resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'storage-contributor')
+  name: guid(storageAccount.id, environmentName, 'storage-contributor')
   scope: storageAccount
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
@@ -901,7 +946,7 @@ resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-
 
 // Grant Key Vault access
 resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'kv-secrets-user')
+  name: guid(keyVault.id, environmentName, 'kv-secrets-user')
   scope: keyVault
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
@@ -911,7 +956,7 @@ resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' =
 }
 ```
 
-3. **အဆိုပါ identity ကို Container Apps အများသို့ သတ်မှတ်ပါ:**
+3. **Container Apps အများအပြားအတွက် identity တစ်ခုတည်း သတ်မှတ်ခြင်း:**
 
 ```bicep
 resource apiGateway 'Microsoft.App/containerApps@2023-05-01' = {
@@ -948,18 +993,22 @@ resource orderService 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-4. **Application code (service များ အားလုံး ဆက်သွယ်အသုံးပြုသည့် အမူအရာ):**
+4. **အက်ပ်ကုဒ် (ဝန်ဆောင်မှုအားလုံးတွင် ပုံစံတူ အသုံးပြုသည်):**
 
 ```javascript
-const { DefaultAzureCredential, ManagedIdentityCredential } = require('@azure/identity');
+const { ManagedIdentityCredential } = require('@azure/identity');
+const { BlobServiceClient } = require('@azure/storage-blob');
 
-// အသုံးပြုသူ-ပေးအပ်ထားသော identity အတွက် client ID ကို သတ်မှတ်ပါ
+// For user-assigned identity, specify the client ID
 const credential = new ManagedIdentityCredential(
-  process.env.AZURE_CLIENT_ID  // အသုံးပြုသူ-ပေးအပ်ထားသော identity ရဲ့ client ID
+  process.env.AZURE_CLIENT_ID  // User-assigned identity client ID
 );
 
-// သို့မဟုတ် DefaultAzureCredential ကို အသုံးပြုပါ (အလိုအလျောက် တွေ့ရှိသည်)
-const credential = new DefaultAzureCredential();
+// Alternative (choose ONE credential declaration):
+// const { DefaultAzureCredential } = require('@azure/identity');
+// const credential = new DefaultAzureCredential({
+//   managedIdentityClientId: process.env.AZURE_CLIENT_ID
+// });
 
 const blobServiceClient = new BlobServiceClient(
   `https://${process.env.STORAGE_ACCOUNT_NAME}.blob.core.windows.net`,
@@ -967,44 +1016,47 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-5. **Deploy နှင့် အတည်ပြုပါ:**
+Container App တစ်ခုချင်းစီ၏ runtime ကို သတ်မှတ်ပါ `AZURE_CLIENT_ID` သို့ `userIdentity.outputs.clientId` နှင့် `STORAGE_ACCOUNT_NAME` Bicep ထဲတွင် သင့် storage အမည်သို့ သတ်မှတ်ပါ။ identity ကိုသာ သတ်မှတ်ခြင်း သို့မဟုတ် `azd env set` ကို လုပ်ဆောင်ခြင်းဖြင့် ဤ runtime တန်ဖိုးများကို ပြင်ဆင်ပြီးသား မဖြစ်ပါ။
+
+5. **Deploy လုပ်ပြီး အတည်ပြုပါ:**
 
 ```bash
 azd up
 
-# ၀န်ဆောင်မှုအားလုံးသည် သိုလှောင်ခွင့်ကို အသုံးပြုနိုင်သည်ကို စမ်းသပ်ပါ။
-curl https://api-gateway.azurecontainerapps.io/upload
-curl https://product-service.azurecontainerapps.io/upload
-curl https://order-service.azurecontainerapps.io/upload
+# Test all services can access storage
+# Replace with the actual ingress URLs reported for your three services
+curl --fail -X POST "$API_GATEWAY_URL/upload"
+curl --fail -X POST "$PRODUCT_SERVICE_URL/upload"
+curl --fail -X POST "$ORDER_SERVICE_URL/upload"
 ```
 
-**✅ အောင်မြင်မှု အခြေအထားများ:**
-- ✅ ၃ ဆာဗစ်များအားလုံး အတွက် တစ်ခုတည်း identity ကို မျှဝေပြီး သုံးနိုင်သည်
-- ✅ အားလုံး Storage နှင့် Key Vault ကို ဝင်ရောက်နိုင်သည်
-- ✅ တစ်စေ့စစ်ဆင်မှုဖျက်ပြီးနောက် တစ်စက်ကိုဖျက်ပစ်လျှင် identity သည် နေရပ်စွာ ကြာရှည်တည်တံ့မည်
-- ✅ စင်တာလိုက် ခွင့်စီမံခန့်ခွဲမှု
+**✅ အောင်မြင်မှု သတ်မှတ်ချက်များ:**
+- ✅ ဝန်ဆောင်မှု ၃ ခုတွင် identity တစ်ခုတည်းကို မျှဝေအသုံးပြုထားသည်
+- ✅ ဝန်ဆောင်မှုအားလုံးသည် Storage နှင့် Key Vault ကို အသုံးပြုနိုင်သည်
+- ✅ ဝန်ဆောင်မှုတစ်ခုကို ဖျက်လိုက်လျှင်လည်း identity သည် ဆက်လက်ရှိနေသည်
+- ✅ ခွင့်ပြုချက်များကို ဗဟိုမှ စီမံနိုင်သည်
 
 **User-Assigned Identity ၏ အကျိုးကျေးဇူးများ:**
-- တစ်ခုတည်း identity ကို စီမံရန်
-- စာရင်းဇယားများအတွက် တည်ငြိမ်သော ခွင့်များ
-- Service ဖျက်ခြင်းဖြင့် identity မဖျက်ပစ်
-- ကာတွန်းများစွာ ပါဝင်သည့် architecture များအတွက် ပို၍ သင့်တော်သည်
+- စီမံရမည့် identity တစ်ခုတည်းသာ ရှိသည်
+- ဝန်ဆောင်မှုများအကြား ခွင့်ပြုချက်များ တစ်သမတ်တည်းရှိသည်
+- ဝန်ဆောင်မှုဖျက်ပြီးနောက်လည်း ဆက်လက်ရှိနေသည်
+- ရှုပ်ထွေးသော ဗိသုကာပုံစံများအတွက် ပိုသင့်လျော်သည်
 
-**အချိန်**: 30-40 မိနစ်
+**ကြာချိန်**: မိနစ် ၃၀-၄၀
 
 ---
 
-### လေ့ကျင့်မှု 3: Key Vault Secret Rotation ကို အကောင်အထည်ဖော်ပါ ⭐⭐⭐ (အဆင့်မြင့်)
+### လေ့ကျင့်ခန်း ၃ - Key Vault လျှို့ဝှက်ချက် အလှည့်ကျပြောင်းလဲခြင်းကို အကောင်အထည်ဖော်ပါ ⭐⭐⭐ (အဆင့်မြင့်)
 
-**ရည်ရွယ်ချက်**: Third-party API keys များကို Key Vault တွင် သိမ်းဆည်းပြီး managed identity ဖြင့် ရယူပါ
+**ရည်မှန်းချက်**: ပြင်ပကုမ္ပဏီ API ကီးများကို Key Vault တွင် သိမ်းဆည်းပြီး managed identity ကို အသုံးပြုကာ ရယူရန်
 
-**အခြေအနေ**: သင့် app သည် OpenAI, Stripe, SendGrid ကဲ့သို့ ပြင်ပ API ကို ခေါ်ဆိုရန် API keys လိုအပ်သည်။
+**အခြေအနေ**: သင့်အက်ပ်သည် ပြင်ပ API တစ်ခုကို ခေါ်ဆိုရန် လိုအပ်သည် (OpenAI၊ Stripe၊ SendGrid) ထို API သည် API ကီးများ လိုအပ်သည်။
 
-**ခြေလှမ်းများ**:
+**အဆင့်များ**:
 
-1. **RBAC အပါအဝင် Key Vault ဖန်တီးပါ:**
+1. **RBAC အသုံးပြု၍ Key Vault ဖန်တီးပါ:**
 
-**File: `infra/core/keyvault.bicep`**
+**ဖိုင် - `infra/core/keyvault.bicep`**
 
 ```bicep
 param name string
@@ -1033,13 +1085,13 @@ output name string = keyVault.name
 output uri string = keyVault.properties.vaultUri
 ```
 
-2. **Key Vault တွင် secrets များ သိမ်းဆည်းပါ:**
+2. **Key Vault တွင် လျှို့ဝှက်ချက်များ သိမ်းဆည်းပါ:**
 
 ```bash
-# Key Vault အမည် ရယူရန်
-KV_NAME=$(azd env get-values | grep AZURE_KEY_VAULT_NAME | cut -d '=' -f2 | tr -d '"')
+# Get Key Vault name
+KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
 
-# တတိယဖက် API သော့များကို သိမ်းဆည်းရန်
+# Store third-party API keys
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
@@ -1056,9 +1108,9 @@ az keyvault secret set \
   --value "SG.xxxxxxxxxxxxx"
 ```
 
-3. **Secrets ရယူရန် application code:**
+3. **လျှို့ဝှက်ချက်များ ရယူရန် အက်ပ်ကုဒ်:**
 
-**File: `src/config.js`**
+**ဖိုင် - `src/config.js`**
 
 ```javascript
 const { DefaultAzureCredential } = require('@azure/identity');
@@ -1075,7 +1127,7 @@ class Config {
   }
 
   async getSecret(secretName) {
-    // ပထမဦးစွာ cache ကို စစ်ဆေးပါ
+    // Check cache first
     if (this.cache[secretName]) {
       return this.cache[secretName];
     }
@@ -1107,9 +1159,11 @@ class Config {
 module.exports = new Config();
 ```
 
-4. **Application တွင် secrets များကို အသုံးပြုပါ:**
+4. **အက်ပ်တွင် လျှို့ဝှက်ချက်များကို အသုံးပြုပါ:**
 
-**File: `src/app.js`**
+**ဖိုင် - `src/app.js`**
+
+ဤ **အစားထိုးထည့်သွင်းမည့် အက်ပ်ကုဒ်အပိုင်း** လိုအပ်သည် `npm install openai`၊ တကယ့် ပြင်ပကုမ္ပဏီကီး၊ အသုံးပြုနိုင်သော မော်ဒယ်တစ်ခုနှင့် သင့်အလုပ်လုပ်နေသော ပရောဂျက်မှ အခြေခံအဆောက်အအုံတို့ လိုအပ်သည်။ ၎င်းသည် Azure OpenAI deployment ကို မဟုတ်ဘဲ OpenAI ကို တိုက်ရိုက်ခေါ်ဆိုသည်။ အောက်ပါ နမူနာကီးများဖြင့် တောင်းဆိုမှုကို ခွင့်ပြုမပေးနိုင်ပါ။
 
 ```javascript
 const express = require('express');
@@ -1118,7 +1172,7 @@ const { OpenAI } = require('openai');
 
 const app = express();
 
-// Key Vault မှ ကီးကို အသုံးပြု၍ OpenAI ကို စတင်သတ်မှတ်ပါ
+// Initialize OpenAI with key from Key Vault
 let openaiClient;
 
 async function initializeServices() {
@@ -1126,9 +1180,6 @@ async function initializeServices() {
   openaiClient = new OpenAI({ apiKey: openaiKey });
   console.log('✅ Services initialized with secrets from Key Vault');
 }
-
-// စတင်သည့်အချိန်တွင် ခေါ်ပါ
-initializeServices().catch(console.error);
 
 app.post('/chat', async (req, res) => {
   try {
@@ -1146,203 +1197,214 @@ app.post('/chat', async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log('Secure API with Key Vault integration running');
+// Start listening only after initialization succeeds.
+initializeServices().then(() => {
+  app.listen(3000, () => console.log('Key Vault demo running'));
+}).catch(error => {
+  console.error('Initialization failed:', error.message);
+  process.exitCode = 1;
 });
 ```
 
-5. **Deploy နှင့် စမ်းသပ်ပါ:**
+5. **Deploy လုပ်ပြီး စမ်းသပ်ပါ:**
 
 ```bash
 azd up
 
-# API ကီးများ အလုပ်လုပ်ကြောင်း စမ်းသပ်ပါ
+# Test that API keys work
 curl -X POST https://myapp.azurecontainerapps.io/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Hello AI"}'
 ```
 
-**✅ အောင်မြင်မှု အခြေအထားများ:**
-- ✅ ကုဒ် သို့မဟုတ် environment variables တွင် API key မပါဝင်ခြင်း
-- ✅ အက်ပလီကေးရှင်းသည် Key Vault မှ key များကို ရယူသည်
-- ✅ Third-party APIs များမှန်ကန်စွာ အလုပ်လုပ်သည်
-- ✅ ကုဒ်မပြောင်းဘဲ keys များကို လွှဲပြောင်းနိုင်သည်
+**✅ အောင်မြင်မှု သတ်မှတ်ချက်များ:**
+- ✅ ကုဒ် သို့မဟုတ် environment variable များတွင် API ကီးများ မရှိပါ
+- ✅ အက်ပ်သည် Key Vault မှ ကီးများကို ရယူသည်
+- ✅ ပြင်ပကုမ္ပဏီ API များ မှန်ကန်စွာ အလုပ်လုပ်သည်
+- ✅ ကုဒ်ပြောင်းလဲစရာမလိုဘဲ ကီးများကို အလှည့်ကျပြောင်းနိုင်သည်
 
-**စ секрет ရှီ:**
+**လျှို့ဝှက်ချက်တစ်ခုကို အလှည့်ကျပြောင်းပါ:**
 
 ```bash
-# Key Vault တွင် လျှို့ဝှက်တန်ဖိုးကို မွမ်းမံပါ
+# Update secret in Key Vault
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
   --value "sk-proj-NEW_KEY_HERE"
 
-# အသစ်သော သော့ကို အသုံးချနိုင်ရန် အက်ပ်ကို ပြန်စတင်ပါ
+# Find the active revision name, then restart it to clear the in-process cache
+az containerapp revision list --name myapp --resource-group rg-myapp --output table
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
-**အချိန်**: 25-35 မိနစ်
+**ကြာချိန်**: မိနစ် ၂၅-၃၅
 
 ---
 
-## အသိစစ်ဆေးချက်
+## အသိပညာ စစ်ဆေးရန်
 
-### 1. Authentication Patterns ✓
+### ၁။ စစ်မှန်ကြောင်းအတည်ပြုမှုပုံစံများ ✓
 
-သင်၏နားလည်မှုကို စမ်းသပ်ပါ:
+သင်နားလည်ထားမှုကို စမ်းသပ်ပါ -
 
-- [ ] **Q1**: အဓိက authentication နည်းလမ်း ၃ မျိုး ဘယ်တွေဖြစ်သနည်း?
-  - **A**: Connection strings (legacy), Key Vault references (transition), Managed Identity (best)
+- [ ] **မေးခွန်း ၁**: အဓိက စစ်မှန်ကြောင်းအတည်ပြုမှုပုံစံ သုံးမျိုးက ဘာတွေလဲ။ 
+  - **အဖြေ**: Connection string များ (ခေတ်ဟောင်း)၊ Key Vault ရည်ညွှန်းချက်များ (အသွင်ကူးပြောင်းမှု)၊ Managed Identity (အကောင်းဆုံး)
 
-- [ ] **Q2**: managed identity သည် connection strings ထက် ဘာကြောင့် ကောင်းသနည်း?
-  - **A**: ကုဒ်အတွင်းတွင် secret မရှိ၊ ကိုယ်တိုင်အလိုအလျောက် rotation ဖြစ်စေသည်၊ အပြည့်အစုံ audit trail ရရှိသည်၊ RBAC ခွင့်ပြုချက်များ
+- [ ] **မေးခွန်း ၂**: Managed identity က connection string များထက် ဘာကြောင့် ပိုကောင်းသလဲ။
+  - **အဖြေ**: ကုဒ်ထဲတွင် လျှို့ဝှက်ချက်မရှိခြင်း၊ အလိုအလျောက် အလှည့်ကျပြောင်းလဲခြင်း၊ စာရင်းစစ်မှတ်တမ်း အပြည့်အစုံနှင့် RBAC ခွင့်ပြုချက်များ
 
-- [ ] **Q3**: resource များအကြား identity ကိုမျှဝေချင်သောအခါ သို့မဟုတ် identity lifecycle သည် resource lifecycle ထက် သက်တမ်းအလွတ်ရှိသည်ဆိုပါက user-assigned identity ကို သုံးမည့်အခါ ကဘယ်လိုလဲ?
-  - **A**: resource များအကြား identity ကို မျှဝေပေးချင်သောအခါ သို့မဟုတ် identity lifecycle ကို resource lifecycle ထက် သက်တမ်းအလွတ်ထားလိုသောအခါ
+- [ ] **မေးခွန်း ၃**: System-assigned အစား user-assigned identity ကို ဘယ်အချိန်တွင် အသုံးပြုမလဲ။
+  - **အဖြေ**: အရင်းအမြစ်များစွာတွင် identity ကို မျှဝေသုံးစွဲသည့်အခါ သို့မဟုတ် identity ၏ သက်တမ်းစက်ဝန်းသည် အရင်းအမြစ်၏ သက်တမ်းစက်ဝန်းနှင့် သီးခြားဖြစ်သည့်အခါ
 
-**လက်တွေ့ စစ်ဆေးရန်:**
+**လက်တွေ့စစ်ဆေးခြင်း:**
 ```bash
-# သင့်အက်ပ်က ဘယ်အမျိုးအစား identity ကို အသုံးပြုနေသည်ကို စစ်ဆေးပါ
+# Check what type of identity your app uses
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
 
-# အဆိုပါ identity အတွက် role ခန့်အပ်ထားမှုများအားလုံးကို စာရင်းပြပါ
+# List all role assignments for the identity
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 ```
 
 ---
 
-### 2. RBAC and Permissions ✓
+### ၂။ RBAC နှင့် ခွင့်ပြုချက်များ ✓
 
-သင်၏နားလည်မှုကို စစ်ဆေးပါ:
+သင်နားလည်ထားမှုကို စမ်းသပ်ပါ -
 
-- [ ] **Q1**: "Storage Blob Data Contributor" အတွက် role ID ဘာလဲ?
-  - **A**: `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
+- [ ] **မေးခွန်း ၁**: "Storage Blob Data Contributor" ၏ role ID က ဘာလဲ။
+  - **အဖြေ**: `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
 
-- [ ] **Q2**: "Key Vault Secrets User" သည် ဘယ်လိုခွင့်ပြုချက်များ ပေးသလဲ?
-  - **A**: secret များကို လက်လှမ်းမီသာ ဖတ်ရှုခွင့်ပေးသည် (ဖန်တီး၊ အပ်ဒိတ် သို့မဟုတ် ဖျက်ရန် မရ)
+- [ ] **မေးခွန်း ၂**: "Key Vault Secrets User" က ဘယ်လိုခွင့်ပြုချက်တွေ ပေးသလဲ။
+  - **အဖြေ**: လျှို့ဝှက်ချက်များကို ဖတ်ရန်သာ အသုံးပြုခွင့် (ဖန်တီးခြင်း၊ အပ်ဒိတ်လုပ်ခြင်း သို့မဟုတ် ဖျက်ခြင်း မပြုနိုင်)
 
-- [ ] **Q3**: Container App ကို Azure SQL သို့ access ပေးရန် ဘယ်လိုလုပ်ရမလဲ?
-  - **A**: "SQL DB Contributor" role ကို သတ်မှတ်ပေးရန် သို့မဟုတ် SQL အတွက် Microsoft Entra ID authentication ကို ဖွဲ့စည်းရန်
+- [ ] **မေးခွန်း ၃**: Container App တစ်ခုကို Azure SQL သို့ ဝင်ရောက်အသုံးပြုခွင့် ဘယ်လိုပေးမလဲ။
+  - **အဖြေ**: Microsoft Entra authentication ကို ပြင်ဆင်ပါ၊ identity ကို database user အဖြစ် ဖန်တီးပါ၊ လိုအပ်သော SQL ခွင့်ပြုချက်များကို ပေးပါ။ "SQL DB Contributor" သည် Azure အရင်းအမြစ်များကိုသာ စီမံခန့်ခွဲပြီး query များကို လုပ်ဆောင်ခွင့် မပေးပါ။
 
-**လက်တွေ့ စစ်ဆေးရန်:**
+**လက်တွေ့စစ်ဆေးခြင်း:**
 ```bash
-# တိကျသော လုပ်ဆောင်ခွင့်ကို ရှာပါ
+# Find specific role
 az role definition list --name "Storage Blob Data Contributor"
 
-# သင့် အမှတ်တံဆိပ်ထံ သတ်မှတ်ထားသော လုပ်ဆောင်ခွင့်များကို စစ်ဆေးပါ
+# Check what roles are assigned to your identity
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID --output table
 ```
 
 ---
 
-### 3. Key Vault Integration ✓
+### ၃။ Key Vault ပေါင်းစည်းအသုံးပြုမှု ✓
 
-သင်၏နားလည်မှုကို စစ်ဆေးပါ:
+သင်နားလည်ထားမှုကို စမ်းသပ်ပါ -
 
-- [ ] **Q1**: access policies များအစား Key Vault အတွက် RBAC ကို ဘယ်လို ဖွင့်မလဲ?
-  - **A**: Bicep တွင် `enableRbacAuthorization: true` ကို သတ်မှတ်ပါ
+- [ ] **မေးခွန်း ၁**: Access policy များအစား Key Vault အတွက် RBAC ကို ဘယ်လိုဖွင့်မလဲ။
+  - **အဖြေ**: Bicep တွင် `enableRbacAuthorization: true` ကို သတ်မှတ်ပါ
 
-- [ ] **Q2**: managed identity authentication ကို ဘယ် Azure SDK လိုင်ဘရေးရီက ကိုင်တွယ်သနည်း?
-  - **A**: `@azure/identity` တွင် `DefaultAzureCredential` class
+- [ ] **မေးခွန်း ၂**: Managed identity authentication ကို ကိုင်တွယ်သည့် Azure SDK library က ဘာလဲ။
+  - **အဖြေ**: `@azure/identity` ကို အသုံးပြု၍ `DefaultAzureCredential` class
 
-- [ ] **Q3**: Key Vault secrets များကို cache ထဲတွင် ဘယ်လောက်ကြာ ရှိနေသနည်း?
-  - **A**: အက်ပလီကေးရှင်းပေါ်မူတည်သည်; သင်၏ကိုယ်ပိုင် caching strategy ကို အကောင်အထည်ဖော်ပါ
+- [ ] **မေးခွန်း ၃**: Key Vault လျှို့ဝှက်ချက်များကို cache ထဲတွင် ဘယ်လောက်ကြာ သိမ်းထားသလဲ။
+  - **အဖြေ**: အက်ပ်အပေါ် မူတည်သည်။ ကိုယ်ပိုင် caching နည်းဗျူဟာကို အကောင်အထည်ဖော်ပါ။
 
-**လက်တွေ့ စစ်ဆေးရန်:**
+**လက်တွေ့စစ်ဆေးခြင်း:**
 ```bash
-# Key Vault ဝင်ရောက်ခွင့်ကို စမ်းသပ်ပါ
+# Test Key Vault access
 az keyvault secret show \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
-  --query "value"
+  --query "{name:name,enabled:attributes.enabled}"
 
-# RBAC ကို ဖွင့်ထားပြီးကြောင်း စစ်ဆေးပါ
+# Check RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ မျှော်မှန်းချက်: မှန်
+# ✅ Expected: true
 ```
 
 ---
 
-## လုံခြုံရေး အကောင်းဆုံး လေ့ကျင့်ချက်များ
+## လုံခြုံရေး အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများ
 
-### ✅ လုပ်ရန်:
+### ✅ လုပ်ဆောင်ရန် -
 
-1. **ထုတ်လုပ်မှုတွင် အမြဲ managed identity ကို သုံးပါ**
+1. **Production တွင် managed identity ကို အမြဲအသုံးပြုပါ**
    ```bicep
    identity: {
      type: 'SystemAssigned'
    }
    ```
 
-2. **least-privilege RBAC role များကို သုံးပါ**
-   - ဖြစ်နိုင်သမျှ "Reader" role များကို သုံးပါ
-   - လိုအပ်မမှုမရှိသည့်အခါ "Owner" သို့မဟုတ် "Contributor" မပေးပါနဲ့
+2. **အနည်းဆုံးလိုအပ်သော အခွင့်အာဏာရှိသည့် RBAC role များကို အသုံးပြုပါ**
+   - ဖြစ်နိုင်သည့်အခါ "Reader" role များကို အသုံးပြုပါ
+   - မလိုအပ်ပါက "Owner" သို့မဟုတ် "Contributor" ကို မသုံးပါနှင့်
 
-3. **Third-party keys များကို Key Vault ထဲသိမ်းဆည်းပါ**
+3. **ပြင်ပကုမ္ပဏီကီးများကို Key Vault တွင် သိမ်းဆည်းပါ**
    ```javascript
    const apiKey = await secretClient.getSecret('ThirdPartyApiKey');
    ```
 
-4. **audit logging ကို ဖွင့်ပါ**
+4. **စာရင်းစစ်မှတ်တမ်းတင်ခြင်းကို ဖွင့်ပါ** (အရင်းအမြစ်၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။ သင့် vault နှင့် workspace ကြေညာချက်များနှင့် ပေါင်းစည်းပါ)
    ```bicep
-   diagnosticSettings: {
-     logs: [{ category: 'AuditEvent', enabled: true }]
+   resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+     name: 'vault-audit'
+     scope: keyVault
+     properties: {
+       workspaceId: logAnalytics.id
+       logs: [{ category: 'AuditEvent', enabled: true }]
+     }
    }
    ```
 
-5. **dev/staging/prod အတွက် သီးခြား identities များကို သုံးပါ**
+5. **dev အတွက် မတူညီသော identity များကို အသုံးပြုပါ/staging/prod**
    ```bash
    azd env new dev
    azd env new staging
    azd env new prod
    ```
 
-6. **secrets များကို ပုံမှန် လွှဲပြောင်းပါ**
-   - Key Vault secrets များတွင် သက်တမ်းကုန်နေ့များ သတ်မှတ်ပါ
-   - Azure Functions ဖြင့် rotation ကို အလိုအလျောက်လုပ်ပါ
+6. **လျှို့ဝှက်ချက်များကို ပုံမှန် အလှည့်ကျပြောင်းပါ**
+   - Key Vault လျှို့ဝှက်ချက်များအတွက် သက်တမ်းကုန်ဆုံးရက် သတ်မှတ်ပါ
+   - Azure Functions ဖြင့် အလှည့်ကျပြောင်းခြင်းကို အလိုအလျောက်လုပ်ပါ
 
-### ❌ မလုပ်ရပါ:
+### ❌ မလုပ်ရန် -
 
-1. **Secrets များကို တိုက်ရိုက် ကုဒ်ထဲတွင် hardcode မလုပ်ပါ**
+1. **လျှို့ဝှက်ချက်များကို ကုဒ်ထဲတွင် တိုက်ရိုက်မထည့်ပါနှင့်**
    ```javascript
-   // ❌ မကောင်း
+   // ❌ BAD
    const apiKey = "sk-proj-xxxxxxxxxxxxx";
    ```
 
-2. **ထုတ်လုပ်မှုတွင် connection strings မသုံးပါ**
+2. **Production တွင် connection string များကို မသုံးပါနှင့်**
    ```javascript
-   // ❌ မကောင်း
+   // ❌ BAD
    BlobServiceClient.fromConnectionString(process.env.STORAGE_CONNECTION_STRING)
    ```
 
-3. **နေရောင်လွန်သော ခွင့်ပြုချက်များ မပေးပါ**
+3. **အလွန်အကျွံ ခွင့်ပြုချက်များ မပေးပါနှင့်**
    ```bicep
    // ❌ BAD - too much access
-   roleDefinitionId: 'Owner'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8e3af657-a8ff-443c-a75c-2fe8c4bcb635')
    
    // ✅ GOOD - least privilege
-   roleDefinitionId: 'Storage Blob Data Reader'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
    ```
 
-4. **Secrets များကို log မထုတ်ပါ**
+4. **လျှို့ဝှက်ချက်များကို မှတ်တမ်းမတင်ပါနှင့်**
    ```javascript
-   // ❌ မကောင်း
+   // ❌ BAD
    console.log('API Key:', apiKey);
    
-   // ✅ ကောင်း
+   // ✅ GOOD
    console.log('API Key retrieved successfully');
    ```
 
-5. **ထုတ်လုပ်မှု identities များကို ပတ်ဝန်းကျင်များကြား မမျှဝေပါ**
+5. **Production identity များကို ပတ်ဝန်းကျင်အမျိုးမျိုးတွင် မျှဝေမသုံးပါနှင့်**
    ```bicep
    // ❌ BAD - same identity for dev and prod
    // ✅ GOOD - separate identities per environment
@@ -1350,9 +1412,9 @@ az keyvault show \
 
 ---
 
-## ပြဿနာရှာဖွေခြင်း လမ်းညွှန်
+## ပြဿနာဖြေရှင်းခြင်း လမ်းညွှန်
 
-### ပြဿနာ: Azure Storage ကို access လုပ်ရာတွင် "Unauthorized" ကြုံတွေ့နေသည်
+### ပြဿနာ - Azure Storage ကို အသုံးပြုရာတွင် "Unauthorized" ဖြစ်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -1360,24 +1422,24 @@ Error: Unauthorized (403)
 AuthorizationPermissionMismatch: This request is not authorized to perform this operation
 ```
 
-**ရှာဖွေမှု အကဲဖြတ်ချက်:**
+**စစ်ဆေးသတ်မှတ်ချက်:**
 
 ```bash
-# Managed identity ဖွင့်ထားခြင်းကို စစ်ဆေးပါ
+# Check if managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ မျှော်မှန်းချက်: "SystemAssigned" သို့မဟုတ် "UserAssigned"
+# ✅ Expected: "SystemAssigned" or "UserAssigned"
 
-# Role assignments များကို စစ်ဆေးပါ
+# Check role assignments
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID
 
-# မျှော်မှန်းချက်: "Storage Blob Data Contributor" သို့မဟုတ် အလားတူ တာဝန်ကို မြင်ရမည်
+# Expected: Should see "Storage Blob Data Contributor" or similar role
 ```
 
-**ဖြေရှင်းချက်များ:**
+**ဖြေရှင်းနည်းများ:**
 
 1. **မှန်ကန်သော RBAC role ကို ပေးပါ:**
 ```bash
@@ -1388,21 +1450,21 @@ az role assignment create \
   --scope $STORAGE_ID
 ```
 
-2. **ပြန်လည် ပြန့်ကျဲမှုကို စောင့်ပါ (5-10 မိနစ်ယူနိုင်သည်):**
+2. **အကျိုးသက်ရောက်လာရန် စောင့်ပါ (၅-၁၀ မိနစ် ကြာနိုင်သည်):**
 ```bash
-# အခန်းကဏ္ဍခန့်အပ်မှု အခြေအနေကို စစ်ဆေးပါ
+# Check role assignment status
 az role assignment list --assignee $PRINCIPAL_ID --scope $STORAGE_ID
 ```
 
-3. **အက်ပလီကေးရှင်းကုဒ်၌ မှန်ကန်သော credential ကို သုံးနေသည်ကို အတည်ပြုပါ:**
+3. **အက်ပ်ကုဒ်တွင် မှန်ကန်သော credential ကို အသုံးပြုထားကြောင်း အတည်ပြုပါ:**
 ```javascript
-// DefaultAzureCredential ကို အသုံးပြုနေသည်ကို သေချာစေပါ။
+// Make sure you're using DefaultAzureCredential
 const credential = new DefaultAzureCredential();
 ```
 
 ---
 
-### ပြဿနာ: Key Vault access ပိတ်သိမ်းခြင်း
+### ပြဿနာ - Key Vault ကို ဝင်ရောက်အသုံးပြုခွင့် ငြင်းပယ်ခံရခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -1410,22 +1472,22 @@ Error: Forbidden (403)
 The user, group or application does not have secrets get permission
 ```
 
-**ရှာဖွေမှု အကဲဖြတ်ချက်:**
+**စစ်ဆေးသတ်မှတ်ချက်:**
 
 ```bash
-# Key Vault RBAC ဖွင့်ထားပြီးဖြစ်ကြောင်း စစ်ဆေးပါ
+# Check Key Vault RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ မျှော်မှန်းချက်: true
+# ✅ Expected: true
 
-# တာဝန်သတ်မှတ်ချက်များကို စစ်ဆေးပါ
+# Check role assignments
 az role assignment list \
   --assignee $PRINCIPAL_ID \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.KeyVault/vaults/$KV_NAME
 ```
 
-**ဖြေရှင်းချက်များ:**
+**ဖြေရှင်းနည်းများ:**
 
 1. **Key Vault တွင် RBAC ကို ဖွင့်ပါ:**
 ```bash
@@ -1445,7 +1507,7 @@ az role assignment create \
 
 ---
 
-### ပြဿနာ: DefaultAzureCredential သည် local တွင် အလုပ်မလုပ်ပါ
+### ပြဿနာ - DefaultAzureCredential သည် စက်တွင်းတွင် အလုပ်မလုပ်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -1453,19 +1515,19 @@ Error: DefaultAzureCredential failed to retrieve a token
 CredentialUnavailableError: No credential available
 ```
 
-**ရှာဖွေမှု အကဲဖြတ်ချက်:**
+**စစ်ဆေးသတ်မှတ်ချက်:**
 
 ```bash
-# သင်ဝင်ထားပြီးလား စစ်ဆေးပါ
+# Check if you're logged in
 az account show
 
-# Azure CLI အတည်ပြုမှုကို စစ်ဆေးပါ
+# Check Azure CLI authentication
 az ad signed-in-user show
 ```
 
-**ဖြေရှင်းချက်များ:**
+**ဖြေရှင်းနည်းများ:**
 
-1. **Azure CLI သို့ login ဝင်ပါ:**
+1. **Azure CLI သို့ ဝင်ရောက်ပါ:**
 ```bash
 az login
 ```
@@ -1475,18 +1537,18 @@ az login
 az account set --subscription "Your Subscription Name"
 ```
 
-3. **local development အတွက် environment variables များကို သုံးပါ:**
+3. **စက်တွင်းဖွံ့ဖြိုးရေးအတွက် environment variable များကို အသုံးပြုပါ:**
 ```bash
 export AZURE_TENANT_ID="your-tenant-id"
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 ```
 
-4. **သို့မဟုတ် local တွင် အခြား credential ကို သုံးပါ:**
+4. **သို့မဟုတ် စက်တွင်းတွင် အခြား credential ကို အသုံးပြုပါ:**
 ```javascript
 const { DefaultAzureCredential, AzureCliCredential } = require('@azure/identity');
 
-// ဒေသတွင်း ဖွံ့ဖြိုးရေးအတွက် AzureCliCredential ကို သုံးပါ
+// Use AzureCliCredential for local dev
 const credential = process.env.NODE_ENV === 'production' 
   ? new DefaultAzureCredential()
   : new AzureCliCredential();
@@ -1494,106 +1556,101 @@ const credential = process.env.NODE_ENV === 'production'
 
 ---
 
-### ပြဿနာ: Role assignment သည် ပြန့်ကျဲရန် ကြာနေသည်
+### ပြဿနာ - Role assignment အကျိုးသက်ရောက်ရန် အချိန်ကြာလွန်းခြင်း
 
 **လက္ခဏာများ:**
-- Role ကို အောင်မြင်စွာ သတ်မှတ်ပြီးသည်
-- ထိုသော်လည်း 403 errors ရှိနေဆဲ
-- ပိတ်ပင်ဖြစ်ခြင်း (တခါတလေ အလုပ်လုပ်တတ်၊ တခါတလေ မလုပ်တတ်)
+- Role ကို အောင်မြင်စွာ သတ်မှတ်ပြီးဖြစ်သည်
+- 403 အမှားများ ဆက်လက်ဖြစ်ပေါ်နေသည်
+- ဝင်ရောက်အသုံးပြုမှု ပြတ်တောင်းပြတ်တောင်း ဖြစ်နေသည် (တစ်ခါတစ်ရံ အလုပ်လုပ်ပြီး တစ်ခါတစ်ရံ မလုပ်ပါ)
 
 **ရှင်းလင်းချက်:**
-Azure RBAC ပြောင်းလဲမှုများသည် အပြည်ပြည်ဆိုင်ရာ စနစ်အားဖြင့် ပြန့်ကျဲရန် 5-10 မိနစ် လိုတတ်သည်။
+Azure RBAC ပြောင်းလဲမှုများသည် ကမ္ဘာတစ်ဝန်း အကျိုးသက်ရောက်ရန် ၅-၁၀ မိနစ် ကြာနိုင်သည်။
 
-**ဖြေရှင်းချက်:**
+**ဖြေရှင်းနည်း:**
 
 ```bash
-# စောင့်ပြီး ပြန်ကြိုးစားပါ
+# Wait and retry
 echo "Waiting for RBAC propagation..."
-sleep 300  # ၅ မိနစ် စောင့်ဆိုင်းပါ
+sleep 300  # Wait 5 minutes
 
-# ဝင်ရောက်နိုင်မှုကို စမ်းသပ်ပါ
-curl https://myapp.azurecontainerapps.io/upload
+# Test access
+curl --fail -X POST "$APP_URL/upload"
 
-# မအောင်မြင်သေးလျှင် အက်ပ်ကို ပြန်စတင်ပါ
+# If still failing, restart the app
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
 ---
 
-## ကုန်ကျစရိတ် စဉ်းစားချက်များ
+## ကုန်ကျစရိတ်ဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ
 
-### Managed Identity ကုန်ကျစရိတ်
+### Managed Identity ကုန်ကျစရိတ်များ
 
-| Resource | Cost |
+| အရင်းအမြစ် | ကုန်ကျစရိတ် |
 |----------|------|
-| **Managed Identity** | 🆓 **FREE** - အခမဲ့ |
-| **RBAC Role Assignments** | 🆓 **FREE** - အခမဲ့ |
-| **Microsoft Entra ID Token Requests** | 🆓 **FREE** - ပါဝင်သည် |
-| **Key Vault Operations** | $0.03 per 10,000 operations |
-| **Key Vault Storage** | $0.024 per secret per month |
+| **Managed Identity** | 🆓 **အခမဲ့** - ကောက်ခံမှုမရှိပါ |
+| **RBAC Role သတ်မှတ်ချက်များ** | 🆓 **အခမဲ့** - ကောက်ခံမှုမရှိပါ |
+| **Microsoft Entra ID Token တောင်းဆိုမှုများ** | 🆓 **အခမဲ့** - ပါဝင်ပြီးဖြစ်သည် |
+| **Key Vault လုပ်ဆောင်ချက်များ** | $လုပ်ဆောင်ချက် ၁၀,၀၀၀ လျှင် ၀.၀၃ ဒေါ်လာ |
+| **Key Vault လျှို့ဝှက်ချက် သိုလှောင်မှု** | လက်ရှိစျေးနှုန်းကို စစ်ဆေးပါ။ လျှို့ဝှက်ချက်တစ်ခုစီအတွက် လစဉ်သိုလှောင်ခ ရှိသည်ဟု မယူဆပါနှင့်။ |
 
-**Managed identity က ငွေချွေတာပေးသည်မှာ:**
-- ✅ Service-to-service auth အတွက် Key Vault operations လျော့နည်းစေခြင်း
-- ✅ security incidents လျော့နည်းစေခြင်း (credentials လွှတ်ပေးမှု မရှိခြင်း)
-- ✅ လက်တွေ့လုပ်ဆောင်မှု အလွယ်တကူ သက်သာစေခြင်း (မန်ယွန်း rotation မလို)
+**Managed identity သည် အောက်ပါနည်းများဖြင့် ငွေကုန်သက်သာစေသည်:**
+- ✅ ဝန်ဆောင်မှုအချင်းချင်း စစ်မှန်ကြောင်းအတည်ပြုရာတွင် Key Vault လုပ်ဆောင်ချက်များကို ဖယ်ရှားပေးခြင်း
+- ✅ လုံခြုံရေးဖြစ်ရပ်များကို လျှော့ချခြင်း (credential များ ပေါက်ကြားမှု မရှိခြင်း)
+- ✅ လုပ်ငန်းဆောင်ရွက်မှုဆိုင်ရာ ဝန်ထုပ်ဝန်ပိုးကို လျှော့ချခြင်း (ကိုယ်တိုင် အလှည့်ကျပြောင်းရန် မလိုခြင်း)
 
-**ဥပမာ ကုန်ကျစရိတ် နှိုင်းယှဉ်မှု (လစဉ်):**
-
-| Scenario | Connection Strings | Managed Identity | Savings |
-|----------|-------------------|-----------------|---------|
-| Small app (1M requests) | ~$50 (Key Vault + ops) | ~$0 | $50/month |
-| Medium app (10M requests) | ~$200 | ~$0 | $200/month |
-| Large app (100M requests) | ~$1,500 | ~$0 | $1,500/month |
+အက်ပ်တောင်းဆိုမှုအရေအတွက်သည် Key Vault လုပ်ဆောင်မှုအရေအတွက်နှင့် မတူပါ။ လျှို့ဝှက်ချက်ဖတ်ရှုမှုကုန်ကျစရိတ်ကို caching နှင့် rotation ပုံစံများက ဆုံးဖြတ်သည်။ Identity သည် compute/နှင့် storage ကောက်ခံမှုများကို မဖယ်ရှားပေးပါ။ လစဉ်သက်သာငွေကို တောင်းဆိုမှုအရေအတွက်တစ်ခုတည်းမှ ခန့်မှန်းမည့်အစား သင့်ဒေသအတွက် [Key Vault စျေးနှုန်း](https://azure.microsoft.com/pricing/details/key-vault/) နှင့် Azure Pricing Calculator ကို စစ်ဆေးပါ။
 
 ---
 
-## နောက်ထပ် သင်ယူရန်
+## ပိုမိုလေ့လာရန်
 
-### အတည်ပြု မှတ်တမ်းများ
+### တရားဝင် စာရွက်စာတမ်းများ
 - [Azure Managed Identity](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
 - [Azure RBAC](https://learn.microsoft.com/azure/role-based-access-control/overview)
 - [Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview)
 - [DefaultAzureCredential](https://learn.microsoft.com/dotnet/api/azure.identity.defaultazurecredential)
 
-### SDK မှတ်တမ်းများ
+### SDK စာရွက်စာတမ်းများ
 - [@azure/identity (Node.js)](https://www.npmjs.com/package/@azure/identity)
 - [Azure.Identity (C#)](https://www.nuget.org/packages/Azure.Identity/)
 - [azure-identity (Python)](https://pypi.org/project/azure-identity/)
 
-### သင်ဤဘာသာရပ်တွင် နောက်ထပ် အဆင့်များ
-- ← မခေါ်မီ: [Configuration Management](configuration.md)
-- → နောက်တစ်ခု: [First Project](first-project.md)
-- 🏠 [Course Home](../../README.md)
+### ဤသင်တန်းတွင် ဆက်လက်လေ့လာရန်
+- ← ယခင် - [ဖွဲ့စည်းပုံ စီမံခန့်ခွဲမှု](configuration.md)
+- → နောက်တစ်ခု - [ကုဒ်ဖြင့် အခြေခံအဆောက်အအုံ စီမံခန့်ခွဲခြင်း](../chapter-04-infrastructure/README.md)
+- 🏠 [သင်တန်း ပင်မစာမျက်နှာ](../../README.md)
 
-### ဆက်စပ် ဥပမာများ
-- [Microsoft Foundry Models Chat Example](../../../../examples/azure-openai-chat) - Microsoft Foundry Models အတွက် managed identity ကို သုံးထားသည်
-- [Microservices Example](../../../../examples/microservices) - မျိုးစုံဝန်ဆောင်မှု authentication နည်းလမ်းများ
+### ဆက်စပ် နမူနာများ
+- [Microsoft Foundry Models Chat နမူနာ](../../../../examples/azure-openai-chat) - Microsoft Foundry Models အတွက် managed identity ကို အသုံးပြုသည်
+- [Microservices နမူနာ](../../../../examples/microservices) - ဝန်ဆောင်မှုများစွာအတွက် စစ်မှန်ကြောင်းအတည်ပြုမှုပုံစံများ
 
 ---
 
 ## အနှစ်ချုပ်
 
-**သင်သည် အောက်ပါများကို သင်ယူနိုင်ခဲ့ပါသည်:**
-- ✅ authentication နည်းလမ်း ၃ မျိုး (connection strings, Key Vault, managed identity)
-- ✅ AZD တွင် managed identity ကို ဖွင့်ခြင်းနှင့် ဖွဲ့စည်းခြင်း
+**သင်လေ့လာခဲ့သည်များ:**
+- ✅ စစ်မှန်ကြောင်းအတည်ပြုမှုပုံစံ သုံးမျိုး (connection string များ၊ Key Vault၊ managed identity)
+- ✅ AZD တွင် managed identity ကို ဖွင့်ပြီး ပြင်ဆင်သတ်မှတ်နည်း
 - ✅ Azure ဝန်ဆောင်မှုများအတွက် RBAC role သတ်မှတ်ချက်များ
-- ✅ third-party secrets များအတွက် Key Vault ပူးတွဲမှု
-- ✅ user-assigned နှင့် system-assigned identities များ၏ ကွာခြားချက်
-- ✅ လုံခြုံရေးအကောင်းဆုံး လေ့ကျင့်မှုများ နှင့် ပြဿနာရှာဖွေခြင်း
+- ✅ ပြင်ပကုမ္ပဏီ လျှို့ဝှက်ချက်များအတွက် Key Vault ပေါင်းစည်းအသုံးပြုမှု
+- ✅ User-assigned နှင့် system-assigned identity များ
+- ✅ လုံခြုံရေး အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများနှင့် ပြဿနာဖြေရှင်းခြင်း
 
-**အဓိကယူဆချက်များ:**
-1. **ထုတ်လုပ်မှုတွင် အမြဲ managed identity ကို သုံးပါ** - Secrets မရှိခြင်း၊ ကိုယ်တိုင် rotation ဖြစ်ခြင်း
-2. **least-privilege RBAC roles ကို အသုံးပြုပါ** - လိုအပ်သလောက်သာ ခွင့်ပေးပါ
-3. **Third-party keys များကို Key Vault တွင် သိမ်းဆည်းပါ** - လျှို့ဝှက်ချက် စီမံခန့်ခွဲမှု ညီညာစေခြင်း
-4. **ပတ်ဝန်းကျင်အလိုက် identity များကို သီးခြားထားပါ** - Dev, staging, prod ခွဲခြားမှု
-5. **audit logging ကို ဖွင့်ပါ** - ဘယ်သူ ဘာကို access လုပ်ခဲ့သည်ကို မှတ်တမ်းတင်ပါ
+**အဓိက မှတ်သားစရာများ:**
+1. **Production တွင် managed identity ကို အမြဲအသုံးပြုပါ** - လျှို့ဝှက်ချက် လုံးဝမရှိခြင်း၊ အလိုအလျောက် အလှည့်ကျပြောင်းလဲခြင်း
+2. **အနည်းဆုံးလိုအပ်သော အခွင့်အာဏာရှိသည့် RBAC role များကို အသုံးပြုပါ** - လိုအပ်သည့် ခွင့်ပြုချက်များကိုသာ ပေးပါ
+3. **ပြင်ပကုမ္ပဏီကီးများကို Key Vault တွင် သိမ်းဆည်းပါ** - လျှို့ဝှက်ချက်စီမံခန့်ခွဲမှုကို ဗဟိုမှ ဆောင်ရွက်ခြင်း
+4. **ပတ်ဝန်းကျင်တစ်ခုစီအတွက် သီးခြား identity များထားပါ** - dev၊ staging၊ prod တို့ကို သီးခြားခွဲထားခြင်း
+5. **စာရင်းစစ်မှတ်တမ်းတင်ခြင်းကို ဖွင့်ပါ** - မည်သူက ဘာကို ဝင်ရောက်ကြည့်ရှုခဲ့ကြောင်း ခြေရာခံခြင်း
 
 **နောက်တစ်ဆင့်များ:**
-1. အထက်ဖော်ပြထားသော လက်တွေ့လေ့ကျင့်ခန်းများကို ဖြည့်စွက်ပြီး ပြီးမြောက်ပါ
-2. ရှိပြီးသား app တစ်ခုကို connection strings ကနေ managed identity သို့ ရွှေ့ပါ
-3. security ကို တနေ့ကစပြီး ထည့်သွင်းထားသည့် ပထမ AZD project ကို တည်ဆောက်ပါ: [First Project](first-project.md)
+1. အထက်ပါ လက်တွေ့လေ့ကျင့်ခန်းများကို ပြီးစီးအောင်လုပ်ပါ
+2. ရှိပြီးသားအက်ပ်ကို connection string များမှ managed identity သို့ ပြောင်းရွှေ့ပါ
+3. အစပြုသူများအတွက် deployment လုပ်ဆောင်ပုံကို ပြန်လည်ကြည့်ရှုပါ - [ပထမဆုံး ပရောဂျက်](../chapter-01-foundation/first-project.md)
 
 ---
 

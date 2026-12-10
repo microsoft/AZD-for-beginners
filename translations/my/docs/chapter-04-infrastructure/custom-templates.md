@@ -1,67 +1,67 @@
-# မိမိကိုယ်ပိုင် azd တမ်းပလိတ်ရေးသားခြင်း
+# ကိုယ်ပိုင် azd Template ရေးသားခြင်း
 
-**အခန်းလမ်းညွှန်:**
-- **📚 မူလ သင်တန်း**: [AZD အခြေစိုက်လမ်းညွှန်](../../README.md)
-- **📖 လက်ရှိအခန်း**: အခန်း ၄ - Infrastructure as Code နှင့် တင်သွင်းခြင်း
-- **⬅️ ယခင်အခန်း**: [Deployment Guide](deployment-guide.md)
-- **🚀 နောက်တစ်ခန်း**: [အခန်း ၅: Multi-Agent Solutions](../chapter-05-multi-agent/README.md)
+**အခန်းအလိုက် လမ်းညွှန်:**
+- **📚 သင်ခန်းစာပင်မစာမျက်နှာ**: [စတင်သူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၄ - Infrastructure as Code နှင့် Deployment
+- **⬅ယခင်**: [Deployment လမ်းညွှန်](deployment-guide.md)
+- **🚀 နောက်တစ်ခု**: [အခန်း ၅: Multi-Agent Solutions](../chapter-05-multi-agent/README.md)
 
-> `azd 1.27.1` ဖြင့် ၂၀၂၆ ခုနှစ် ဇူလိုင်လ တွင် အတည်ပြုထားသည်။
+> ပြန်လည်စစ်ဆေးထားသည့်ရက် `azd 1.37.2` (နိုဝင်ဘာ ၂၀၂၆)။ ဤသည်မှာ **တစ်စိတ်တစ်ပိုင်းဖိုင်များပါဝင်သော ရေးသားနည်းလမ်းညွှန်ဖြစ်ပြီး**, ပြီးပြည့်စုံသော template မဟုတ်ပါ။ Deployment မလုပ်မီ application code နှင့် `modules/web.bicep` ၎င်း၏ environment၊ registry၊ Container App နှင့် outputs များကို သင်ဖြည့်စွက်ပေးရမည်။ ဤသုံးသပ်ချက်တွင် Azure provisioning ကို မလုပ်ဆောင်ခဲ့ပါ။
 
-## နိဒါန်း
+## မိတ်ဆက်
 
-ယခုထိ သင်သည် `azd init --template <name>` ဖြင့် တမ်းပလိတ်များကို *သုံးစွဲ* လုပ်ခဲ့ပါသည်။ သို့သော် သင်၏အသင်းအဖွဲ့မှ ကြိုက်နှစ်သက်သော project အတွင်း အစီအစဉ်ရှိလာပါက—ဥပမာ Container App နှင့် Cosmos DB တစ်ခု၊ ပြီးတော့ မှန်ကန်သောစောင့်ကြည့်မှုပါရှိထာကာ—တမ်းပလိတ်ကို ကိုယ်ပိုင် reusable တူပြုလုပ်လိုပါလိမ့်မည်။ တမ်းပလိတ်ဆိုသည်မှာ Git ဖိုင်သိုလှောင်ရာ repository ဖြစ်ပြီး azd သည် ဖတ်ရှုနိုင်ပုံစံရှိခြင်း ဖြစ်သည်။ ဒီသင်ခန်းစာတွင် မူလကနေ တည်ဆောက်နည်း၊ စမ်းသပ်နည်း နှင့် (လိုအပ်လျှင်) အသိုင်းအဝိုင်းဂရယ်လ်ရီသို့ ထုတ်ဝေခြင်းနည်းကို ပြသပါသည်။
+ယခုအချိန်အထိ သင်သည် *အသုံးပြုခဲ့ပြီး* ပါဝင်သည့် template များကို `azd init --template <name>`။ သို့သော် သင့်အဖွဲ့နှစ်သက်သည့် project ဖွဲ့စည်းပုံ—ဥပမာ Cosmos DB နှင့် သင့်တော်သော monitoring ပါဝင်သည့် Container App—ကို ရရှိလာသည့်အခါ ၎င်းကို ကိုယ်ပိုင်ပြန်လည်အသုံးပြုနိုင်သော template အဖြစ် ပြောင်းလဲလိုမည်ဖြစ်သည်။ Template ဆိုသည်မှာ azd က ဖတ်ရှုနိုင်ရန် ကြိုတင်သတ်မှတ်ထားသော ဖွဲ့စည်းပုံပါဝင်သည့် Git repository တစ်ခုသာဖြစ်သည်။ ဤသင်ခန်းစာတွင် ၎င်းကို အစမှစတင်တည်ဆောက်ခြင်း၊ စမ်းသပ်ခြင်းနှင့် (ဆန္ဒရှိပါက) community gallery တွင် ထုတ်ဝေခြင်းတို့ကို ပြသထားသည်။
 
 ## သင်ယူရမည့် ရည်မှန်းချက်များ
 
-ဒီသင်ခန်းစာပြီးဆုံးသည့်အခါ၊ သင်သည်:
-- folder တစ်ခုကို "azd template" ဖြစ်စေသောအချက်ကို နားလည်ပါမည်
-- လိုအပ်သောဖိုင်များနှင့် folder အစီအစဉ်ကို သိရှိပါမည်
-- အခြားလူများ သုံးနိုင်သော `azure.yaml` နှင့် `infra/` ထည့်ပါမည်
-- မျှဝေရမီ ကိုယ်ပိုင် template ကို ကြိုတင် စမ်းသပ်ပါမည်
-- ထုတ်ဝေခြင်းနှင့် (လိုအပ်လျှင်) Awesome AZD သို့ တင်သွင်းရမည်
+ဤသင်ခန်းစာအပြီးတွင် သင်သည်-
+- မည်သည့်အရာများကြောင့် folder တစ်ခုကို "azd template" ဟု သတ်မှတ်နိုင်ကြောင်း နားလည်မည်
+- လိုအပ်သောဖိုင်များနှင့် folder ဖွဲ့စည်းပုံကို သိရှိမည်
+- ထည့်သွင်းမည် `azure.yaml` နှင့် `infra/` အခြားသူများ ပြန်လည်အသုံးပြုနိုင်မည့်အရာများ
+- မျှဝေခြင်းမပြုမီ သင့် template ကို စက်တွင်းတွင် စမ်းသပ်မည်
+- ထုတ်ဝေပြီး (ဆန္ဒရှိပါက) Awesome AZD သို့ တင်သွင်းမည်
 
-## သင်ခန်းစာပြီးဆုံးသည့် အကျိုးရလဒ်များ
+## သင်ယူမှုရလဒ်များ
 
-ဒီသင်ခန်းစာပြီးဆုံးပြီးနောက် သင့်မှာ:
-- template repository အသစ်တည်ဆောက်နိုင်မည်
-- parameterize လုပ်နိုင်ပြီး subscription မည်သည့်အမျိုးမျိုးတွင်မဆိုအသုံးပြုနိုင်မည်
-- `azd init` နှင့် `azd up` ဖြင့် template ကို စစ်ဆေးနိုင်မည်
-- community gallery ကြီးစွာလိုအပ်သော metadata ထည့်နိုင်မည်
+ဤသင်ခန်းစာကို ပြီးဆုံးပြီးနောက် သင်သည်-
+- template repository အသစ်တစ်ခု၏ အခြေခံဖွဲ့စည်းပုံကို တည်ဆောက်နိုင်မည်
+- မည်သည့် subscription တွင်မဆို အလုပ်လုပ်နိုင်စေရန် infrastructure ကို parameter သတ်မှတ်နိုင်မည်
+- ဖြင့် template တစ်ခုကို အတည်ပြုနိုင်မည် `azd init` နှင့် `azd up`
+- community gallery က လိုအပ်သော metadata ကို ထည့်နိုင်မည်
 
 ---
 
-## တမ်းပလိတ်ဆိုတာ ဘာလဲ?
+## Template ဆိုသည်မှာ အမှန်တကယ် ဘာလဲ။
 
-azd တမ်းပလိတ်ဆိုသည်မှာ **အနည်းဆုံးပါဝင်သင့်သော Git repository** ဖြစ်ပြီး၊
+azd template ဆိုသည်မှာ အနည်းဆုံးအားဖြင့် အောက်ပါအရာများပါဝင်သည့် **Git repository တစ်ခု** ဖြစ်သည်-
 
-| ဖိုင် / folder | ရည်ရွယ်ချက် | လိုအပ်ပါသလား? |
+| ဖိုင် / သို့မဟုတ် folder | ရည်ရွယ်ချက် | မဖြစ်မနေလိုအပ်သလား။ |
 |---------------|---------|-----------|
-| `azure.yaml` | ဆာဗာ၊ ဟောင့်စနစ်နှင့် infrastructure ပေးသူ ဖော်ပြချက် | ✅ လိုအပ်သည် |
-| `infra/` | Bicep, Terraform, သို့မဟုတ် Pulumi ဖြင့် အရင်းအနှီးအရင်းအမြစ်များ တည်ဆောက်ခြင်း | ✅ လိုအပ်သည် |
-| `src/` (သို့မဟုတ် သင်၏ကုဒ်) | azd ဖြင့် တင်သွင်းသည့် application ကုဒ် | ✅ လိုအပ်သည် |
-| `README.md` | template အသုံးပြုပုံ | ✅ အားကောင်းစွာ အကြံပြုသည် |
-| `.azdo/` သို့မဟုတ် `.github/` | CI/CD pipeline ဖော်ပြချက်များ | ရွေးချယ်စရာ |
-| `.devcontainer/` | ပြန်လည်ထုတ်လုပ်နိုင်သော developer ပတ်ဝန်းကျင် | ရွေးချယ်စရာ |
-| `azure.yaml` `metadata` | Gallery + telemetry သတင်းအချက်အလက် | ရွေးချယ်စရာ (ထုတ်ဝေရန် လိုအပ်သည်) |
+| `azure.yaml` | services၊ hosts နှင့် infra provider တို့ကို ဖော်ပြသည် | ✅ ဟုတ်သည် |
+| `infra/` | Bicep သို့မဟုတ် Terraform provisioning သတ်မှတ်ချက်များ | ဤ explicit-IaC ဥပမာအတွက် လိုအပ်သည်။ generated-infrastructure project များတွင် ချန်လှပ်နိုင်သည် |
+| `src/` (သို့မဟုတ် သင့် code) | azd က deploy လုပ်မည့် application code | source-based service များအတွက် လိုအပ်သည်။ template အားလုံးတွင် application code ပါဝင်သည်မဟုတ်ပါ |
+| `README.md` | template ကို အသုံးပြုပုံ | ✅ အထူးအကြံပြုသည် |
+| `.azdo/` သို့မဟုတ် `.github/` | CI/CD pipeline သတ်မှတ်ချက်များ | ရွေးချယ်နိုင်သည် |
+| `.devcontainer/` | ပြန်လည်ဖန်တီးနိုင်သော dev environment | ရွေးချယ်နိုင်သည် |
+| `azure.yaml` `metadata` | Template အထောက်အထား/telemetry အချက်အလက် | အကြံပြုသည်။ Git repository ကို ထုတ်ဝေရန် ၎င်းမလိုအပ်ပါ |
 
-ဘာမှ မဟုတ်ပါ—`azd init --template you/your-repo` ဖြင့် ပြေးခွင့်ပြုသည်မှာ azd သည် repo ကို clone ပြီး `azure.yaml` ဖတ်သည်။
+ဤနေရာတွင် ထူးဆန်းသောအရာ မရှိပါ။ သင် `azd init --template you/your-repo`ကို run လိုက်သောအခါ azd သည် repo ကို clone လုပ်ပြီး `azure.yaml`.
 
 ---
 
-## အဆင့် ၁: Repository ကို Scaffold လုပ်ပါ
+## အဆင့် ၁: Repository အခြေခံဖွဲ့စည်းပုံ တည်ဆောက်ခြင်း
 
-ကိုယ်တိုင် ဖိုင်ဖွဲ့စည်းတည်ဆောက်နိုင်သည်၊ သို့မဟုတ် အနည်းဆုံး template တစ်ခု မှ စတင်ပြီး တည်းဖြတ်နိုင်သည်။
+Folder ဖွဲ့စည်းပုံကို ကိုယ်တိုင်ဖန်တီးပါ၊ သို့မဟုတ် အနည်းဆုံး template တစ်ခုမှ စတင်ပြီး ပြင်ဆင်ပါ-
 
 ```bash
 mkdir my-azd-template && cd my-azd-template
 git init
 
-# စံနမူနာ အစီအစဉ်ကို ဖန်တီးပါ
+# Create the standard layout
 mkdir -p src infra
 ```
 
-ပုံမှန်ပြီးပြည့်စုံသော layout သည် ဒီလိုမျိုး ဖြစ်သည်။
+ပုံမှန်ပြီးစီးထားသော ဖွဲ့စည်းပုံမှာ ဤကဲ့သို့ဖြစ်သည်-
 
 ```
 my-azd-template/
@@ -81,9 +81,9 @@ my-azd-template/
 
 ---
 
-## အဆင့် ၂: `azure.yaml` ကိုရေးပါ
+## အဆင့် ၂: ရေးသားခြင်း `azure.yaml`
 
-ဒါက တမ်းပလိတ်ရဲ့ နှလုံးသားပါ။ azd ကို ဘယ်လို deploy လုပ်မလဲ ပြောပြပါတယ်။
+ဤသည်မှာ template ၏ အဓိကအပိုင်းဖြစ်သည်။ azd ကို မည်သည့်အရာ deploy လုပ်ရမည်၊ မည်သို့လုပ်ရမည်ကို ပြောပြသည်-
 
 ```yaml
 # azure.yaml
@@ -92,7 +92,7 @@ name: my-azd-template
 metadata:
   template: my-azd-template@1.0.0   # name@version — used by the gallery and telemetry
 infra:
-  provider: bicep                   # or "terraform" / "pulumi"
+  provider: bicep                   # built-in alternative: terraform
   path: infra
 services:
   web:
@@ -101,21 +101,21 @@ services:
     host: containerapp              # appservice | containerapp | function | aks | staticwebapp
 ```
 
-> `metadata.template` က gallery telemetry သုံးပြီး အသုံးပြုမှုကို မှတ်ယူတဲ့ field ပါ။ `name@version` စံနှုန်းကို သုံးပါ။
+> အဆိုပါ `metadata.template` field ကို gallery telemetry တွင် အသုံးပြုမှုအရေအတွက်ကို တွက်ချက်ရန် အသုံးပြုသည်။ အောက်ပါ `name@version` စည်းမျဉ်းအတိုင်း အသုံးပြုပါ။
 
 ---
 
-## အဆင့် ၃: Infrastructure ကို Parameterize လုပ်ပါ
+## အဆင့် ၃: Infrastructure အတွက် Parameter သတ်မှတ်ခြင်း
 
-*Re-usable* တမ်းပလိတ်အတွက် အရေးကြီးဆုံး စည်းကမ်းတစ်ခုမှာ: **အမည်များ၊ ဒေသများ၊ subscription ပေါ်မူတည်သောတန်ဖိုးများကို တည်မှတ်ထား၍ မဟုတ်သင့်ပါ။** parameter များကို သုံးပြီး resource token ပုံစံကို အသုံးပြုပါ၊ ထို့ဖြင့် တမ်းပလိတ်ကို subscription မည်သူ့တွင်မဆို အသုံးချနိုင်ပါသည်။
+အရေးအကြီးဆုံးစည်းမျဉ်းမှာ *ပြန်လည်အသုံးပြုနိုင်သော* template တစ်ခုအတွက်- **အမည်များ၊ region များ သို့မဟုတ် subscription တစ်ခုနှင့် သက်ဆိုင်သည့် တန်ဖိုးများကို code ထဲတွင် တိုက်ရိုက်မသတ်မှတ်ပါနှင့်.** မည်သူမဆို၏ subscription တွင် template တစ်ခုတည်း အလုပ်လုပ်နိုင်စေရန် parameter များနှင့် resource token ပုံစံကို အသုံးပြုပါ။
 
 ```bicep
 // infra/main.bicep
-targetScope = 'resourceGroup'
+targetScope = 'subscription'
 
 @minLength(1)
 @description('Primary location for all resources')
-param location string = resourceGroup().location
+param location string
 
 @minLength(1)
 @maxLength(64)
@@ -126,8 +126,15 @@ param environmentName string
 var resourceToken = uniqueString(subscription().id, environmentName, location)
 var tags = { 'azd-env-name': environmentName }
 
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+  name: 'rg-${environmentName}'
+  location: location
+  tags: tags
+}
+
 module web 'modules/web.bicep' = {
   name: 'web'
+  scope: rg
   params: {
     name: 'app-${resourceToken}'
     location: location
@@ -138,15 +145,18 @@ module web 'modules/web.bicep' = {
 output SERVICE_WEB_ENDPOINT_URL string = web.outputs.uri
 ```
 
-ဒီ template-friendly ဖြစ်စေသော အချက် ၂ ခုရှိသည်။
+ဤ template ကို အလွယ်တကူ အသုံးပြုနိုင်စေသည့် အချက်နှစ်ချက်မှာ-
 
-1. **`azd-env-name` tag** — azd သည် environment အလိုက် resource များကို စောင့်ကြည့်ပြီး ရှင်းလင်းပေးရန် သုံးသည်။
-2. **`uniqueString(...)` resource token** — stable ဖြစ်၍ ကမ္ဘာလုံးဆိုင်ရာ တူညီမှုမရှိသော suffix ထုတ်ပေးလိုက်သည်၊ အမည်များ မတူညီစေရန်။
+1. **`azd-env-name` tag** — azd သည် environment တစ်ခုစီအလိုက် resource များကို ခြေရာခံပြီး ရှင်းလင်းရန် ၎င်းကို အသုံးပြုသည်။
+2. **`uniqueString(...)` resource token** — တိုက်ဆိုင်မှုဖြစ်နိုင်ခြေကို လျှော့ချရန် တည်ငြိမ်သော hash suffix တစ်ခု ထုတ်ပေးသည်။ သို့သော် ကမ္ဘာတစ်ဝန်းတွင် ထူးခြားမှုရှိမည်ဟု အာမခံခြင်းမရှိပါ။
 
-azd မှ environment မှ inject ထားသောတန်ဖိုးများကို ဖတ်ရန် ဖော်ပြသည့် parameter ဖိုင်ကို ပေးပါ။
+မပါဝင်သေးသော `modules/web.bicep` သည် အောက်ပါတို့ကို လက်ခံနိုင်ရမည် `name`, `location`၊ နှင့် `tags`Container Apps environment ကို provision လုပ်ရမည်/registry နှင့် app ကို ဖန်တီးကာ app ကို `azd-service-name: web`ဖြင့် tag လုပ်ပြီး `uri`ကို export လုပ်ရမည်။ ရွေးချယ်ထားသော build/နှင့် deploy လုပ်ငန်းစဉ် (ဥပမာ `AZURE_CONTAINER_REGISTRY_ENDPOINT` root module မှ)။ Endpoint output တစ်ခုတည်းဖြင့် service discovery၊ application settings သို့မဟုတ် registry authentication ကို ချိတ်ဆက်ပေးနိုင်မည်မဟုတ်ပါ။
+
+azd က environment မှ ထည့်သွင်းပေးသော တန်ဖိုးများကို ဖတ်ယူသည့် ကိုက်ညီသော parameters ဖိုင်တစ်ခုကို ပေးပါ-
+
+အောက်ပါတို့ကို `infra/main.parameters.json`:
 
 ```json
-// infra/main.parameters.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -157,103 +167,107 @@ azd မှ environment မှ inject ထားသောတန်ဖိုးမ�
 }
 ```
 
-azd သည် လက်ရှိ environment မှ `${AZURE_ENV_NAME}` နှင့် `${AZURE_LOCATION}` ကို အလိုအလျောက် အစားထိုးပေးသည်။
+အမည်ဖြင့် သိမ်းပါ `${AZURE_ENV_NAME}` azd သည် `${AZURE_LOCATION}` နှင့်
 
 ---
 
-## အဆင့် ၄: ကိုယ်ပိုင် template ကို ဒေသတွင်း စမ်းသပ်ပါ
+## တို့ကို လက်ရှိ environment မှ အလိုအလျောက် အစားထိုးထည့်သွင်းပေးမည်။
 
-မျှဝေခြင်းမပြုမီ၊ template သည် သန့်ရှင်းသော နေရာမှ မှန်ကန်စွာ အလုပ်လုပ်သည်ကို အတည်ပြုပါ။
+မျှဝေခြင်းမပြုမီ template သည် အလုပ်လုပ်ကြောင်း အစမှအဆုံး စမ်းသပ်အတည်ပြုပါ။
 
-**ဒေသတွင်း folder မှ စမ်းသပ်ပါ** (Git push မလိုအပ်ပါ):
+**စက်တွင်း folder မှ စမ်းသပ်ခြင်း** (Git သို့ push လုပ်ရန် မလိုပါ):
 
 ```bash
-# အလွတ် ဖိုင်ဧရိယာမှ စတင်၍ သင့်ဒေသခံနမူနာလမ်းကြောင်းကို အသုံးပြု၍ စတင်ပါ
+# From an empty directory, initialize using your local template path
 mkdir /tmp/test-run && cd /tmp/test-run
-azd init --template /path/to/my-azd-template
+azd init --template /path/to/my-azd-template .
 
-# Provision + deploy အဆုံးသတ်အထိ
+# Provision + deploy end to end
 azd auth login
 azd up
 ```
 
-**ထို့နောက် teardown ကို စမ်းသပ်ပါ**—ကောင်းမွန်သော template က ပြီးပြည့်စုံစွာ ရှင်းလင်းပေးပါသည်။
+**ထို့နောက် teardown ကို စမ်းသပ်ပါ**—ကောင်းမွန်သော template တစ်ခုသည် အားလုံးကို အပြီးအပိုင် ရှင်းလင်းပေးနိုင်ရမည်-
 
 ```bash
 azd down --force --purge
 ```
 
-`azd down` မှ resource များ ကျန်ရှိထားပါက resource တစ်ခုတစ်ခု၌ `azd-env-name` tag ဖြတ်ခွဲမထားဖြစ်နိုင်ပါသည်။
+အကယ်၍ `azd down` က အရင်းအမြစ်များကို ချန်ထားခဲ့ပါက environment/resource-group ရှာဖွေမှု၊ ပြင်ပ/မျှဝေထားသော resource များ၊ ခွင့်ပြုချက်များ၊ locks နှင့် purge protection တို့ကို စစ်ဆေးပါ။ `--purge` သည် စက်တွင်းရှိ `.azure/` state ကို မဖျက်ပါ။
 
-> **အကြံပြုချက်:** ပထမဦးဆုံး `azd provision --preview` ကို ပြေးပါ။ ၎င်းသည် what-if လုပ်ပြီး resource မတည်ဆောက်မီ တမ်းပလိတ်မှားချက်များကို ဖော်ပြပါသည်။
+> **အကြံပြုချက်:** ပျောက်နေသောဖိုင်အားလုံးကို ဖြည့်စွက်ပြီးနောက် အရင်ဆုံး `azd provision --preview` ကို run ပါ။ Preview မလုပ်မီ hooks များကို စစ်ဆေးပါ၊ အကြောင်းမှာ ၎င်းတို့သည် ဘေးထွက်သက်ရောက်မှုရှိသော command များကို လုပ်ဆောင်နိုင်သောကြောင့်ဖြစ်သည်။ Preview သည် ကုန်ကျစရိတ်ခန့်မှန်းချက်လည်း မဟုတ်သကဲ့သို့ provisioning အောင်မြင်မည်ဟု အာမခံချက်လည်း မဟုတ်ပါ။
 
 ---
 
-## အဆင့် ၅: တမ်းပလိတ်ကို ထုတ်ဝေပါ
+## အဆင့် ၅: Template ကို ထုတ်ဝေခြင်း
 
-GitHub သို့ repository ကို ရိုက်ထုတ်ပြီး (အခြားလူများသုံးစေလိုပါက public ဖြစ်စေပါ):
+Repository ကို GitHub သို့ push လုပ်ပါ (အခြားသူများ အသုံးပြုစေလိုပါက public လုပ်ပါ):
 
 ```bash
+# Return to the SOURCE template folder, not /tmp/test-run.
+# Review .gitignore and staged content; never commit .azure/ or secrets.
+git add azure.yaml infra src README.md .gitignore
+git commit -m "Add reusable azd template"
 gh repo create my-azd-template --public --source=. --push
 ```
 
-ယခုသူမဆို အသုံးပြုနိုင်ပါပြီ။
+ယခု မည်သူမဆို ၎င်းကို အသုံးပြုနိုင်ပါပြီ-
 
 ```bash
-azd init --template your-github-username/my-azd-template
+azd init --template your-github-username/my-azd-template .
 ```
 
 ---
 
-## အဆင့် ၆ (ရွေးချယ်စရာ): Awesome AZD သို့ တင်သွင်းပါ
+## အဆင့် ၆ (ရွေးချယ်နိုင်သည်): Awesome AZD သို့ တင်သွင်းခြင်း
 
-[Awesome AZD gallery](https://azure.github.io/awesome-azd/) တွင် အသိုင်းအဝိုင်း template များပါရှိသည်။ စာရင်းဝင်ရန် သင့် repo တွင်ရှိသင့်သည်မှာ:
+အဆိုပါ [Awesome AZD gallery](https://azure.github.io/awesome-azd/) တွင် community template များကို စာရင်းပြုစုထားသည်။ စာရင်းဝင်ရန် သင့် repo တွင် အောက်ပါတို့ ပါဝင်သင့်သည်-
 
-- ✅ prerequisites များ၊ ပန်းချီဆွဲထားသောအဆောက်အအုံဇယားနှင့် ကုန်ကျစရိတ်မှတ်စုများ ပါရှိသော သေချာသော `README.md`
-- ✅ `metadata.template` ပါရှိသော လည်ပတ်နေသော `azure.yaml`
-- ✅ subscription အသစ်တင်၍ ရှင်းလင်းခွင့် ရှိသော infrastructure
+- ✅ ရှင်းလင်းပြည့်စုံသော `README.md` လိုအပ်ချက်များ၊ architecture ပုံကြမ်းနှင့် ကုန်ကျစရိတ်ဆိုင်ရာ မှတ်စုများပါဝင်သည့်
+- ✅ အလုပ်လုပ်သော `azure.yaml` နှင့် `metadata.template`
+- ✅ Subscription အသစ်တစ်ခုတွင် ပြဿနာမရှိဘဲ provision လုပ်နိုင်သော infrastructure
 - ✅ `LICENSE` ဖိုင်
-- ✅ (ပံ့ပိုးအကြံပြု) Codespaces တစ်ချက်နှိပ်လဲ ဖွင့်နိုင်သော `.devcontainer/`
+- ✅ (အကြံပြုထားသည်) တစ်ခု `.devcontainer/` တစ်ချက်နှိပ်ရုံဖြင့် Codespaces အသုံးပြုနိုင်ရန်
 
-[Awesome AZD repository](https://github.com/Azure/awesome-azd) တွင် ပါဝင်သည့် လမ်းညွှန်အတိုင်း၊ gallery ၏ data ဖိုင်သို့ သင့် template ထည့်သွင်းသော pull request တစ်ခု ဖွင့်၍ တင်သွင်းပါ။
+ပံ့ပိုးကူညီမှုလမ်းညွှန်အတိုင်း gallery ၏ data ဖိုင်တွင် သင့် template ကို ထည့်သွင်းပေးသည့် pull request တစ်ခု ဖွင့်ခြင်းဖြင့် တင်သွင်းပါ။ [Awesome AZD repository](https://github.com/Azure/awesome-azd).
 
 ---
 
-## ပုံမှန် အမှားများ
+## မကြာခဏကြုံတွေ့ရသော ပြဿနာများ
 
-| အမှား | ဖြေရှင်းနည်း |
+| ပြဿနာ | ဖြေရှင်းနည်း |
 |---------|-----|
-| အမည်များကို တည်မှတ်ထားခြင်း | `uniqueString()` resource token ကိုသုံးပါ |
-| `azd down` ရော၊ resource များ ကျန်သည် | resource တစ်ခုချင်းစီ (သို့) resource group တွင် `azd-env-name` tag ထည့်ပါ |
-| သင်၏ template အလုပ်လုပ်၊ အခြားသူများ သုံးမရ | subscription ID များ၊ tenant ID များ နှင့် ဒေသထင်မှတ်ချက်များ ဖယ်ရှားပါ |
-| output များ app တွင် မချိတ်ဆက်ထားခြင်း | `SERVICE_<NAME>_ENDPOINT_URL` နှင့် အခြား `AZURE_*` output များ ထုတ်ပေးပါ |
-| gallery မှ မလက်ခံခြင်း | `README.md`, `LICENSE`, နှင့် `metadata.template` ထည့်ပါ |
+| Resource အမည်များကို code ထဲတွင် တိုက်ရိုက်သတ်မှတ်ထားခြင်း | အဆိုပါ `uniqueString()` resource token ကို အသုံးပြုပါ |
+| `azd down` သည် resource များကို ချန်ထားခဲ့သည် | resource တိုင်းကို tag လုပ်ပါ (သို့မဟုတ် resource group ကို) ဖြင့် `azd-env-name` |
+| သင့်အတွက် အလုပ်လုပ်သော်လည်း အခြားသူများအတွက် မလုပ်နိုင်သော template | subscription ID၊ tenant ID နှင့် region ဆိုင်ရာ ယူဆချက်များကို ဖယ်ရှားပါ |
+| Output များကို app နှင့် မချိတ်ဆက်ထားခြင်း | ကိုက်ညီအောင်လုပ်ပါ `azd-service-name`/`resourceName` deployment အတွက်၊ ထို့နောက် output များကို app settings သို့ တိတိကျကျ ချိတ်ဆက်ပါ |
+| Gallery သို့ တင်သွင်းမှု ပယ်ချခံရခြင်း | ထည့်ပါ `README.md`, `LICENSE`၊ နှင့် `metadata.template` |
 
 ---
 
 ## အနှစ်ချုပ်
 
-- template ဆိုသည်မှာ `azure.yaml`, `infra/` နှင့် သင်၏ ကုဒ်ပါဝင်သည့် Git repo ဖြစ်သည်။
-- အားလုံးကို parameterize လုပ်ပါ—အမည်များ၊ ဒေသများ၊ နှင့် ID များ—ထို့ကြောင့် ဘယ်နေရာမှာမဆို ပြေးနိုင်သည်။
-- resource များကို `azd-env-name` ဖြင့် အမြဲ tag ပြုလုပ်ပါ၊ ထို့ကြောင့် `azd down` လုပ်ရင် အလုပ်လုပ်မည်။
-- ထုတ်ဝေရင်းမတိုင်မီ `azd init --template <local-path>` ဖြင့် ဒေသတွင်း စမ်းသပ်ပါ။
-- metadata နှင့် README ထည့်၍ Awesome AZD သို့ တင်သွင်းပါ။
+- Template ဆိုသည်မှာ အောက်ပါတို့ပါဝင်သော Git repo တစ်ခုသာဖြစ်သည် `azure.yaml`, `infra/`နှင့် သင့် code တို့ဖြစ်သည်။
+- မည်သည့်နေရာတွင်မဆို အလုပ်လုပ်နိုင်စေရန် အမည်များ၊ region များနှင့် ID များအားလုံးအတွက် parameter သတ်မှတ်ပါ။
+- Resource များကို အမြဲတမ်း `azd-env-name` ဖြင့် tag လုပ်ပါ၊ သို့မှသာ `azd down` အလုပ်လုပ်မည်။
+- မထုတ်ဝေမီ `azd init --template <local-path>` ဖြင့် စက်တွင်းတွင် စမ်းသပ်ပါ။
+- Awesome AZD သို့ တင်သွင်းရန် metadata နှင့် README ကို ထည့်ပါ။
 
 ---
 
-## 🔗 လမ်းညွှန်မှု
+## 🔗 လမ်းညွှန်
 
-| ဦးတည်ရာ | ရင်းမြစ် |
+| ဦးတည်ရာ | အရင်းအမြစ် |
 |-----------|----------|
-| **ယခင်** | [Deployment Guide](deployment-guide.md) |
-| **အခန်းမူလ** | [Chapter 4: Infrastructure as Code](README.md) |
-| **နောက်တစ်ခန်း** | [Chapter 5: Multi-Agent Solutions](../chapter-05-multi-agent/README.md) |
+| **ယခင်** | [Deployment လမ်းညွှန်](deployment-guide.md) |
+| **အခန်းပင်မစာမျက်နှာ** | [အခန်း ၄: Infrastructure as Code](README.md) |
+| **နောက်အခန်း** | [အခန်း ၅: Multi-Agent Solutions](../chapter-05-multi-agent/README.md) |
 
-## 📖 ဆက်စပ်ရင်းမြစ်များ
+## 📖 ဆက်စပ်အရင်းအမြစ်များ
 
-- [Provisioning Resources](provisioning.md)
+- [Resource များ Provision လုပ်ခြင်း](provisioning.md)
 - [Awesome AZD Gallery](https://azure.github.io/awesome-azd/)
-- [Official azd template documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
+- [တရားဝင် azd template စာရွက်စာတမ်း](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
 
 ---
 

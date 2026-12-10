@@ -1,6 +1,7 @@
 # 4. Konfigūruokite Šabloną
 
-!!! tip "MODULIO PABAIGOJE SUKURSITE SU GALIĄ"
+> [!TIP]
+> **Baigę šį modulį, gebėsite:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Norėdami pasirinkti kitą pokalbių modelį, atnaujinkite jo suderinamą **vard
 
 ## 4. Užduotis: įjunkite pasirenkamą paiešką ir sekimą
 
-!!! warning "Šie nustatymai gali pridėti mokamų išteklių"
+> [!WARNING]
+> **Dėl šių nustatymų gali atsirasti apmokestinamų išteklių**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

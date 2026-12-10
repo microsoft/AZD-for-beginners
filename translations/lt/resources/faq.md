@@ -1,102 +1,110 @@
-# Dažniausiai užduodami klausimai (DUK)
+# Dažnai užduodami klausimai (DUK)
 
-**Pagalbos skyrius pagal skyrių**
+**Pagalba pagal skyrius**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../README.md)
-- **🚆 Diegimo problemos**: [1 skyrius: Diegimas ir nustatymas](../docs/chapter-01-foundation/installation.md)
-- **🤖 Dirbtinio intelekto klausimai**: [2 skyrius: AI-pirmas vystymas](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🔧 Gedimų šalinimas**: [7 skyrius: Gedimų šalinimas ir derinimas](../docs/chapter-07-troubleshooting/common-issues.md)
+- **🚆 Diegimo problemos**: [1 skyrius. Diegimas ir sąranka](../docs/chapter-01-foundation/installation.md)
+- **🤖 AI klausimai**: [2 skyrius. AI pirmiausia grindžiamas kūrimas](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🔧 Trikčių šalinimas**: [7 skyrius. Trikčių šalinimas ir derinimas](../docs/chapter-07-troubleshooting/common-issues.md)
 
 ## Įvadas
 
-Ši išsami DUK skiltis pateikia atsakymus į dažniausiai užduodamus klausimus apie Azure Developer CLI (azd) ir Azure diegimą. Raskite greitus sprendimus dažnoms problemoms, supraskite geriausias praktikas ir išsiaiškinkite azd koncepcijas bei darbo eigas.
+Šiame išsamiame DUK pateikiami atsakymai į dažniausiai užduodamus klausimus apie Azure Developer CLI (azd) ir diegimą „Azure“. Čia rasite greitus dažnų problemų sprendimus, sužinosite geriausią praktiką ir geriau suprasite azd sąvokas bei darbo eigas.
 
 ## Mokymosi tikslai
 
-Peržiūrėję šią DUK skiltį, jūs:
-- Rasite greitus atsakymus į dažniausiai užduodamus Azure Developer CLI klausimus ir problemas
-- Suprasite pagrindines sąvokas ir terminus per praktinius klausimų ir atsakymų formatus
-- Turėsite prieigą prie gedimų šalinimo sprendimų dažnoms problemoms ir klaidų scenarijams
-- Išmoksite geriausias praktikas per dažnai užduodamus klausimus apie optimizavimą
-- Atraskite pažangias funkcijas ir galimybes per ekspertų lygio klausimus
-- Norėdami efektyviai naudotis kainų, saugumo ir diegimo strategijų gairėmis
+Peržiūrėję šį DUK, galėsite:
+- Greitai rasti atsakymus į dažnai užduodamus klausimus ir sprendimus, susijusius su Azure Developer CLI
+- Suprasti pagrindines sąvokas ir terminiją, naudodamiesi praktiniu klausimų ir atsakymų formatu
+- Rasti dažnų problemų ir klaidų scenarijų trikčių šalinimo sprendimus
+- Sužinoti geriausią praktiką iš dažnai užduodamų optimizavimo klausimų
+- Susipažinti su išplėstinėmis funkcijomis ir galimybėmis, atsakant į ekspertinio lygio klausimus
+- Efektyviai rasti rekomendacijų dėl išlaidų, saugumo ir diegimo strategijos
 
 ## Mokymosi rezultatai
 
-Reguliariai naudodamiesi šia DUK skiltimi, galėsite:
-- Nepriklausomai išspręsti bendras Azure Developer CLI problemas naudodamiesi pateiktais sprendimais
+Reguliariai naudodamiesi šiuo DUK, galėsite:
+- Savarankiškai spręsti įprastas Azure Developer CLI problemas naudodamiesi pateiktais sprendimais
 - Priimti pagrįstus sprendimus dėl diegimo strategijų ir konfigūracijų
-- Suprasti ryšį tarp azd ir kitų Azure įrankių bei paslaugų
-- Taikyti geriausias praktikas, atsižvelgiant į bendruomenės patirtį ir ekspertų rekomendacijas
+- Suprasti azd ir kitų Azure įrankių bei paslaugų ryšį
+- Taikyti geriausią praktiką, pagrįstą bendruomenės patirtimi ir ekspertų rekomendacijomis
 - Efektyviai šalinti autentifikavimo, diegimo ir konfigūravimo problemas
-- Optimizuoti išlaidas ir našumą naudodami DUK įžvalgas ir rekomendacijas
+- Optimizuoti išlaidas ir našumą, pasinaudodami DUK įžvalgomis ir rekomendacijomis
 
 ## Turinys
 
-- [Pradžia](#getting-started)
+- [Darbo pradžia](#getting-started)
 - [Autentifikavimas ir prieiga](#authentication--access)
 - [Šablonai ir projektai](#templates--projects)
 - [Diegimas ir infrastruktūra](#deployment--infrastructure)
 - [Konfigūracija ir aplinkos](#configuration--environments)
-- [Gedimų šalinimas](#troubleshooting)
-- [Kainos ir sąskaitos](#cost--billing)
-- [Geriausios praktikos](#best-practices)
-- [Pažangios temos](#advanced-topics)
+- [Trikčių šalinimas](#troubleshooting)
+- [Išlaidos ir atsiskaitymas](#cost--billing)
+- [Geriausia praktika](#best-practices)
+- [Išplėstinės temos](#advanced-topics)
 
 ---
 
-## Pradžia
+## Darbo pradžia
 
 ### K: Kas yra Azure Developer CLI (azd)?
-**A**: Azure Developer CLI (azd) yra kūrėjams orientuotas komandų eilutės įrankis, kuris pagreitina laiką nuo programos vietinės kūrimo aplinkos iki Azure. Jis teikia geriausias praktikas per šablonus ir padeda viso diegimo ciklo metu.
+**A**: Azure Developer CLI (azd) yra kūrėjams skirtas komandų eilutės įrankis, padedantis greičiau perkelti programą iš vietinės kūrimo aplinkos į „Azure“. Jame įdiegta geriausia praktika, pateikiama šablonų forma, ir jis padeda valdyti visą diegimo gyvavimo ciklą.
 
-### K: Kuo skiriasi azd nuo Azure CLI?
+### K: Kuo azd skiriasi nuo Azure CLI?
 **A**: 
-- **Azure CLI**: Bendros paskirties įrankis Azure išteklių valdymui
-- **azd**: Kūrėjams skirta priemonė programų diegimo darbo eigoms
-- azd turi savo autentifikavimo ir diegimo darbo eigą; Azure CLI yra atskiras, papildomas įrankis
-- azd apima šablonus, aplinkos valdymą ir diegimo automatizavimą
+- **Azure CLI**: Bendrosios paskirties įrankis „Azure“ ištekliams valdyti
+- **azd**: Kūrėjams skirtas įrankis programų diegimo darbo eigoms
+- azd turi atskirą autentifikavimo ir diegimo darbo eigą; Azure CLI yra atskiras, jį papildantis įrankis
+- azd apima šablonus, aplinkų valdymą ir diegimo automatizavimą
 
-### K: Ar reikia įdiegti Azure CLI, norint naudoti azd?
-**A**: Ne pagrindinei AZD darbo eigai. Autentifikuokitės su `azd auth login`. Įdiekite Azure CLI atskirai, kai šablono kabliukas ar pratimas aiškiai vykdo `az` komandas.
+### K: Ar norint naudoti azd reikia įdiegti Azure CLI?
+**A**: Pagrindinei AZD darbo eigai – ne. Autentifikuokitės naudodami `azd auth login`. Azure CLI įdiekite atskirai, jei šablono kabliukas arba užduotis aiškiai vykdo `az` komandas.
 
 ### K: Kokias programavimo kalbas palaiko azd?
-**A**: azd yra kalboms nepriklausomas. Jis veikia su:
+**A**: azd nepriklauso nuo programavimo kalbos. Jis veikia su:
 - Node.js/JavaScript/TypeScript
 - Python
 - .NET/C#
 - Java
 - Go
 - PHP
-- Statiniais tinklalapiais
+- Statinėmis svetainėmis
 - Konteinerizuotomis programomis
 
-### K: Ar galiu naudoti azd su esamais projektais?
-**A**: Taip! Jūs galite:
-1. Naudoti `azd init`, kad pridėtumėte azd konfigūraciją prie esamų projektų
-2. Pritaikyti esamus projektus, kad atitiktų azd šablono struktūrą
-3. Kurti pasirinktinius šablonus pagal savo esamą architektūrą
+### K: Ar galiu naudoti azd esamuose projektuose?
+**A**: Taip! Galite:
+1. Naudoti `azd init` ir pridėti azd konfigūraciją prie esamų projektų
+2. Pritaikyti esamus projektus prie azd šablono struktūros
+3. Kurti pasirinktinius šablonus pagal esamą architektūrą
+
+### K: Kas pasikeitė „Foundry“ plėtiniui tapus visuotinai prieinamu?
+**A**: `microsoft.foundry` rinkinys pasiekė 1.0 versiją ir tapo visuotinai prieinamas 2026 m. lapkričio 5 d. Naudodami AZD 1.37.0 ar naujesnę versiją, įdiekite septynis pagrindinius plėtinius, skirtus agentams, ryšiams, inspektoriui, projektams, rutinoms, įgūdžiams ir įrankių rinkiniams, naudodami `azd ext install microsoft.foundry`. Tai nėra nauja komandų vardų sritis, o jos komponentai turi nepriklausomas versijas. Vertinimai, duomenų rinkiniai, tikslusis derinimas ir pasirinktiniai modeliai diegiami atskirai; pasirenkamos peržiūros funkcijos netampa visuotinai prieinamos vien dėl to, kad rinkinys tapo visuotinai prieinamas.
+
+[Priglobto agento naudojimo vadove](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) naudojama Python 3.13+ ir naujausia uv versija. `azd ai agent run` atidaro Agent Inspector vietiniame kompiuteryje, tačiau modelio iškvietoms vis tiek naudojamas „Azure“ ir jos yra mokamos. Kodo režimo `azd deploy` įkelia šaltinio kodą nuotoliniam komponavimui, todėl nereikia lokaliai komponuoti konteinerio.
+
+### K: Ar `azd down` pašalina priglobtą agentą iš esamo „Foundry“ projekto?
+**A**: Ne, jei naudojamas esamas projektas, kaip aprašyta priglobto agento greitojoje darbo pradžios instrukcijoje: projektas, priglobtas agentas ir kiti ištekliai paliekami. Nepageidaujamus išteklius pašalinkite atskirai, nešalindami bendrinamų išteklių. Jei aplinka sukūrė naują „Foundry“ projektą, `azd down` panaikina jo išteklių grupę ir viską, kas joje yra. Prieš patvirtindami peržiūrėkite [valymo gaires](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately) ir šalinimo patvirtinimo raginimus.
 
 ---
 
 ## Autentifikavimas ir prieiga
 
-### K: Kaip autentifikuotis Azure naudojant azd?
-**A**: Naudokite `azd auth login`, kuris atvers naršyklės langą Azure autentifikavimui. CI/CD scenarijams naudokite paslaugų principus arba valdomas tapatybes.
+### K: Kaip autentifikuotis „Azure“ naudojant azd?
+**A**: Naudokite `azd auth login` – bus atidarytas naršyklės langas, kuriame galėsite autentifikuotis „Azure“. CI/CD scenarijuose naudokite paslaugų pagrindinius objektus arba valdomas tapatybes.
 
-### K: Ar galiu naudoti azd su keliais Azure prenumeratomis?
-**A**: Taip. Naudokite `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>`, kad nurodytumėte, kurią prenumeratą naudoti kiekvienai aplinkai.
+### K: Ar galiu naudoti azd su keliomis „Azure“ prenumeratomis?
+**A**: Taip. Naudodami `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>` nurodykite, kurią prenumeratą naudoti kiekvienoje aplinkoje.
 
-### K: Kokios teisės reikalingos diegimui naudojant azd?
-**A**: Paprastai jums reikalinga:
-- **Dalyvio (Contributor)** rolė išteklių grupėje arba prenumeratoje
-- **Vartotojo prieigos administratorius (User Access Administrator)**, jei diegiate išteklius, kuriems reikalingi vaidmenų priskyrimai
-- Konkretūs leidimai priklauso nuo šablono ir diegiamų išteklių
+### Kokių teisių reikia norint diegti naudojant azd?
+**A**: Paprastai reikia:
+- **Contributor** vaidmens išteklių grupėje arba prenumeratoje
+- **User Access Administrator**, jei diegiami ištekliai, kuriems reikia priskirti vaidmenis
+- Konkrečios teisės priklauso nuo šablono ir diegiamų išteklių
 
-### K: Ar galiu naudoti azd CI/CD procesuose?
-**A**: Absoliučiai! azd yra sukurtas CI/CD integracijai. Naudokite paslaugų principus autentifikavimui ir nustatykite aplinkos kintamuosius konfigūracijai.
+### K: Ar galiu naudoti azd CI/CD konvejeriuose?
+**A**: Žinoma! azd sukurtas integruoti su CI/CD. Autentifikavimui naudokite paslaugų pagrindinius objektus, o konfigūracijai nustatykite aplinkos kintamuosius.
 
-### K: Kaip valdyti autentifikavimą GitHub Actions?
-**A**: Geriausia naudoti darbo krūvio tapatybės federaciją (OIDC), sukonfigūruotą su `azd pipeline config`. Sugeneruota darbo eiga įdiegia AZD ir autentifikuoja AZD tiesiogiai su federuota tapatybe. `azure/login` žingsnis vienas negali įsteigti AZD prisijungimo. Prisijungimo žingsnis esamoje užduotyje yra:
+### K: Kaip tvarkyti autentifikavimą „GitHub Actions“?
+**A**: Rekomenduojame naudoti darbo krūvio tapatybės federaciją (OIDC), sukonfigūruotą naudojant `azd pipeline config`. Sugeneruota darbo eiga įdiegia AZD ir tiesiogiai autentifikuoja AZD naudodama federuotą tapatybę. Vien `azure/login` veiksmo nepakanka AZD prisijungimui užmegzti. Esamoje užduotyje prisijungimo veiksmas atrodo taip:
 ```yaml
 permissions:
   contents: read
@@ -111,55 +119,55 @@ steps:
       --federated-credential-provider github
 ```
 
-Teikite arba diekite po prisijungimo, su tinkamai sukonfigūruota AZD aplinka, prenumerata ir vieta. Tapatybės federuotas kredencialas turi pasitikėti darbo eigos repozitorija/ref arba GitHub aplinka, o jos Azure vaidmenys turi leisti prašomas operacijas.
+Prisijungę paruoškite išteklius arba diekite, sukonfigūravę numatytą AZD aplinką, prenumeratą ir vietą. Tapatybės federuota kredencialo sąranka turi pasitikėti darbo eigos saugykla / nuoroda arba „GitHub“ aplinka, o jai priskirti „Azure“ vaidmenys turi leisti atlikti prašomas operacijas.
 
 ---
 
 ## Šablonai ir projektai
 
-### K: Kur galiu rasti azd šablonus?
+### K: Kur rasti azd šablonų?
 **A**: 
 - Oficialūs ir bendruomenės šablonai: [Awesome AZD](https://azure.github.io/awesome-azd/)
-- Bendruomenės šablonai: GitHub paieška "azd-template"
-- Naudokite `azd template list`, kad naršytumėte prieinamus šablonus
+- Bendruomenės šablonai: „GitHub“ paieškoje ieškokite „azd-template“
+- Naudokite `azd template list` ir naršykite galimus šablonus
 
-### K: Kaip sukurti pasirinktinius šablonus?
+### K: Kaip sukurti pasirinktinį šabloną?
 **A**: 
-1. Pradėkite nuo esamos šablono struktūros
-2. Modifikuokite `azure.yaml`, infrastruktūros failus ir programos kodą
-3. Atlikite išsamų testavimą su `azd up`
-4. Paskelbkite GitHub su tinkamais žymėjimais
+1. Pradėkite nuo esamo šablono struktūros
+2. Pakeiskite `azure.yaml`, infrastruktūros failus ir programos kodą
+3. Kruopščiai išbandykite naudodami `azd up`
+4. Paskelbkite „GitHub“ su tinkamomis žymomis
 
 ### K: Ar galiu naudoti azd be šablono?
-**A**: Taip, naudokite `azd init` esamame projekte, kad sukurtumėte būtinus konfigūracijos failus. Reikės rankiniu būdu konfigūruoti `azure.yaml` ir infrastruktūros failus.
+**A**: Taip, naudokite `azd init` esamame projekte ir sukurkite reikiamus konfigūracijos failus. `azure.yaml` ir infrastruktūros failus reikės sukonfigūruoti rankiniu būdu.
 
 ### K: Kuo skiriasi oficialūs ir bendruomenės šablonai?
 **A**: 
-- **Oficialūs šablonai**: Prižiūrimi Microsoft, reguliariai atnaujinami, išsami dokumentacija
-- **Bendruomenės šablonai**: Sukurti kūrėjų, gali turėti specializuotų panaudojimo atvejų, skirtinga kokybė ir priežiūra
+- **Oficialūs šablonai**: Prižiūrimi „Microsoft“, reguliariai atnaujinami, su išsamia dokumentacija
+- **Bendruomenės šablonai**: Sukurti kūrėjų, gali būti skirti specializuotiems naudojimo atvejams, jų kokybė ir priežiūra gali skirtis
 
-### K: Kaip atnaujinti šabloną savo projekte?
-**A**: Šablonai nėra automatiškai atnaujinami. Jūs galite:
-1. Rankiniu būdu palyginti ir sujungti pakeitimus iš šablono šaltinio
-2. Pradėti iš naujo su `azd init` naudodami atnaujintą šabloną
-3. Pasirinkti konkrečius patobulinimus iš atnaujintų šablonų
+### K: Kaip atnaujinti šabloną projekte?
+**A**: Šablonai neatnaujinami automatiškai. Galite:
+1. Rankiniu būdu palyginti ir sujungti pakeitimus iš šaltinio šablono
+2. Pradėti iš naujo su `azd init`, naudodami atnaujintą šabloną
+3. Atrinkti konkrečius patobulinimus iš atnaujintų šablonų
 
 ---
 
 ## Diegimas ir infrastruktūra
 
-### K: Kokias Azure paslaugas gali diegti azd?
-**A**: azd gali diegti bet kurią Azure paslaugą per Bicep/ARM šablonus, įskaitant:
-- Programų paslaugas, konteinerių programas, funkcijas
-- Duomenų bazes (SQL, PostgreSQL, Cosmos DB)
-- Saugyklą, raktų saugyklą, programos įžvalgas
+### K: Kokias „Azure“ paslaugas gali diegti azd?
+**A**: azd gali diegti bet kurią „Azure“ paslaugą naudodamas Bicep / ARM šablonus, įskaitant:
+- „App Services“, „Container Apps“, „Functions“
+- Duomenų bazes („SQL“, „PostgreSQL“, „Cosmos DB“)
+- Saugyklą, „Key Vault“, „Application Insights“
 - Tinklų, saugumo ir stebėjimo išteklius
 
 ### K: Ar galiu diegti keliuose regionuose?
-**A**: Taip, sukonfigūruokite kelis regionus savo Bicep šablonuose ir nustatykite vietos parametrą tinkamai kiekvienai aplinkai.
+**A**: Taip, Bicep šablonuose sukonfigūruokite kelis regionus ir kiekvienai aplinkai nustatykite tinkamą vietos parametrą.
 
-### K: Kaip tvarkyti duomenų bazės schemos migracijas?
-**A**: Naudokite diegimo kabliukus `azure.yaml`:
+### K: Kaip tvarkyti duomenų bazės schemos perkėlimus?
+**A**: Naudokite diegimo kabliukus faile `azure.yaml`:
 ```yaml
 hooks:
   postdeploy:
@@ -169,136 +177,136 @@ hooks:
       run: ./scripts/migrate-database.ps1
 ```
 
-### K: Ar galiu diegti tik infrastruktūrą be programų?
-**A**: Taip, naudokite `azd provision`, kad diegtumėte tik infrastruktūros komponentus, apibrėžtus šablonuose.
+### K: Ar galiu diegti tik infrastruktūrą, be programų?
+**A**: Taip, naudokite `azd provision` ir diekite tik šablonuose apibrėžtus infrastruktūros komponentus.
 
-### K: Kaip diegti į esamus Azure išteklius?
-**A**: Taip, kai šablonas tai palaiko. Nurodykite esamus išteklius naudodami Bicep `existing` deklaracijas arba šablono dokumentuotus parametrus esamiems ištekliams ir priskirkite programų paslaugas jiems. Tai neperkelia nuosavybės teisės ir automatiškai nesukuria trūkstamų leidimų. Peržiūrėkite šabloną prieš diegimą.
+### K: Kaip diegti į esamus „Azure“ išteklius?
+**A**: Taip, jei šablonas tai palaiko. Nurodykite esamus išteklius naudodami Bicep `existing` deklaracijas arba dokumentacijoje aprašytus šablono parametrus esamiems ištekliams, o programų paslaugas susiekite su numatytais ištekliais. Tai neperima išteklių nuosavybės ir automatiškai nesukuria trūkstamų teisių. Prieš diegdami peržiūrėkite šabloną.
 
-### K: Ar galiu naudoti Terraform vietoj Bicep?
-**A**: Taip. AZD palaiko Terraform kartu su Bicep. Pasirinkite Terraform pagrindu sukurtą šabloną arba konfigūruokite `infra.provider: terraform` faile `azure.yaml` su tinkamais Terraform failais ir būsenos/backend konfigūracija. Žr. [Terraform darbo eiga](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
+### K: Ar galiu naudoti „Terraform“ vietoj „Bicep“?
+**A**: Taip. AZD palaiko „Terraform“ ir „Bicep“. Pasirinkite „Terraform“ pagrįstą šabloną arba sukonfigūruokite `infra.provider: terraform` faile `azure.yaml`, taip pat tinkamus „Terraform“ failus ir būsenos / foninės tarnybos konfigūraciją. Žr. [„Terraform“ darbo eigą](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
 
 ---
 
 ## Konfigūracija ir aplinkos
 
-### K: Kaip valdyti skirtingas aplinkas (dev, staging, prod)?
-**A**: Sukurkite atskiras aplinkas naudodami `azd env new <environment-name>` ir sukonfigūruokite skirtingus nustatymus kiekvienai:
+### K: Kaip tvarkyti skirtingas aplinkas (kūrimo, parengties, gamybinę)?
+**A**: Sukurkite atskiras aplinkas naudodami `azd env new <environment-name>` ir kiekvienai sukonfigūruokite skirtingus parametrus:
 ```bash
 azd env new development
 azd env new staging  
 azd env new production
 ```
 
-### K: Kur saugomos aplinkos konfigūracijos?
-**A**: `.azure` kataloge jūsų projekto aplanke. Kiekviena aplinka turi savo katalogą su konfigūracijos failais.
+### K: Kur saugomos aplinkų konfigūracijos?
+**A**: Projekto kataloge esančiame aplanke `.azure`. Kiekviena aplinka turi atskirą aplanką su konfigūracijos failais.
 
-### K: Kaip nustatyti aplinkai specifinę konfigūraciją?
-**A**: Naudokite `azd env set`, kad nustatytumėte aplinkos kintamuosius:
+### K: Kaip nustatyti konkrečiai aplinkai skirtą konfigūraciją?
+**A**: Aplinkos kintamuosius sukonfigūruokite naudodami `azd env set`:
 ```bash
 azd env set AZURE_LOCATION eastus
 azd env set DATABASE_TIER Basic
 ```
 
-### K: Ar galiu dalintis aplinkos konfigūracijomis tarp komandos narių?
-**A**: `.azure` katalogas turi jautrią informaciją ir neturėtų būti įtrauktas į versijų valdymą. Vietoj to:
-1. Dokumentuokite reikalingus aplinkos kintamuosius
-2. Naudokite diegimo scenarijus aplinkų paruošimui
-3. Naudokite Azure Key Vault jautrioms konfigūracijoms
+### K: Ar galiu bendrinti aplinkų konfigūracijas su komandos nariais?
+**A**: Aplanke `.azure` yra neskelbtinos informacijos, todėl jo nereikėtų įtraukti į versijų valdymą. Vietoj to:
+1. Dokumentuokite reikiamus aplinkos kintamuosius
+2. Aplinkoms nustatyti naudokite diegimo scenarijus
+3. Neskelbtinai konfigūracijai naudokite „Azure Key Vault“
 
-### K: Kaip perrašyti į šabloną numatytas reikšmes?
+### K: Kaip pakeisti numatytąsias šablono reikšmes?
 **A**: Nustatykite aplinkos kintamuosius, atitinkančius šablono parametrus:
 ```bash
 azd env set AZURE_LOCATION westus2
 azd env set SKU_NAME "B1"
 ```
 
-Tik kintamieji, kuriuos naudoja šablonas, veikia diegimą. `SKU_NAME` aukščiau yra pavyzdys pritaikyto įvesties, o ne universalus AZD nustatymas.
+Diegimui įtakos turi tik šablono naudojami kintamieji. Aukščiau pateiktas `SKU_NAME` yra pasirinktinės įvesties pavyzdys, o ne universalus AZD parametras.
 
 ---
 
-## Gedimų šalinimas
+## Trikčių šalinimas
 
 ### K: Kodėl nepavyksta `azd up`?
-**A**: Dažnos priežastys:
+**A**: Dažniausios priežastys:
 1. **Autentifikavimo problemos**: Vykdykite `azd auth login`
-2. **Nepakankamos teisės**: Patikrinkite savo Azure vaidmenų priskyrimus
-3. **Išteklių pavadinimų konfliktai**: Peržiūrėkite konfliktuojančio išteklio ir šablono pavadinimų įvestis; jei reikia izoliacijos, sukurkite atskirą aplinką su `azd env new`
-4. **Kvotos/kapaciteto problemos**: Patikrinkite regioninį pasiekiamumą
+2. **Nepakankamos teisės**: Patikrinkite „Azure“ vaidmenų priskyrimus
+3. **Išteklių pavadinimų konfliktai**: Peržiūrėkite konfliktuojantį išteklių ir šablono pavadinimų įvestis; jei reikia izoliacijos, sukurkite atskirą aplinką naudodami `azd env new`
+4. **Kvotos / pajėgumo problemos**: Patikrinkite, ar ištekliai pasiekiami regione
 5. **Šablono klaidos**: Patikrinkite Bicep šablonus
 
-### K: Kaip derinti diegimo klaidas?
+### K: Kaip derinti diegimo nesėkmes?
 **A**: 
-1. Naudokite `azd deploy --debug` praplėstam išvedimui
-2. Patikrinkite Azure portal diegimų istoriją
-3. Peržiūrėkite veiklos žurnalą Azure portale
-4. Naudokite `azd show`, kad parodytumėte esamą aplinkos būseną
+1. Išsamiai išveskite informaciją naudodami `azd deploy --debug`
+2. Patikrinkite diegimo retrospektyvą „Azure“ portale
+3. Peržiūrėkite veiklos žurnalą „Azure“ portale
+4. Naudodami `azd show` parodykite dabartinę aplinkos būseną
 
-### K: Kodėl mano aplinkos kintamieji neveikia?
-**A**: Patikrinkite:
+### K: Kodėl neveikia aplinkos kintamieji?
+**A**: Patikrinkite, ar:
 1. Kintamųjų pavadinimai tiksliai atitinka šablono parametrus
-2. Reikšmės tinkamai apgaubtos kabutėmis, jei jose yra tarpų
+2. Reikšmės tinkamai įrašytos kabutėse, jei jose yra tarpų
 3. Pasirinkta aplinka: `azd env select <environment>`
-4. Kintamieji nustatyti teisingoje aplinkoje
+4. Kintamieji nustatyti tinkamoje aplinkoje
 
-### K: Kaip išvalyti nepavykusius diegimus?
+### K: Kaip išvalyti nepavykusių diegimų išteklius?
 **A**: 
 ```bash
 azd down
 ```
-Pirmiausia peržiūrėkite pasirinktą aplinką ir patvirtinkite ištrynimą. Tai ištrina įdiegtus Azure išteklius, bet ne vietinę `.azure` aplinkos konfigūraciją. `--purge` taip pat reikalauja nuolatinio palaikomų minkštai ištrintų išteklių ištrynimo ir gali būti blokuojamas saugojimo/valymo apsaugos; tai nėra įprasta atkūrimo procedūra.
+Pirmiausia peržiūrėkite pasirinktą aplinką ir šalinimo patvirtinimą. Taip panaikinami parengti „Azure“ ištekliai, bet ne vietinė `.azure` aplinkos konfigūracija. `--purge` taip pat pateikia prašymą visam laikui panaikinti palaikomus išteklius, kurie buvo ištrinti su galimybe juos atkurti; šį veiksmą gali blokuoti saugojimo / išvalymo apsauga, todėl tai nėra įprastas atkūrimo veiksmas.
 
-### K: Kodėl mano programa nėra pasiekiama po diegimo?
-**A**: Patikrinkite:
-1. Diegimas sėkmingai užbaigtas
-2. Programa veikia (patikrinkite žurnalus Azure portale)
-3. Tinklo saugumo grupės leidžia srautą
-4. DNS/naudotojų domenai tinkamai sukonfigūruoti
+### K: Kodėl įdiegus programą ji nepasiekiama?
+**A**: Patikrinkite, ar:
+1. Diegimas sėkmingai baigtas
+2. Programa veikia (patikrinkite žurnalus „Azure“ portale)
+3. Tinklo saugos grupės leidžia perduoti srautą
+4. DNS / pasirinktiniai domenai sukonfigūruoti tinkamai
 
 ---
 
-## Kainos ir sąskaitos
+## Išlaidos ir atsiskaitymas
 
-### K: Kiek kainuos azd diegimai?
-**A**: Kaina priklauso nuo:
-- Diegiamų Azure paslaugų
-- Pasirinktų paslaugų lygių/SKU
+### K: Kiek kainuos diegimas naudojant azd?
+**A**: Išlaidos priklauso nuo:
+- Įdiegtų „Azure“ paslaugų
+- Pasirinktų paslaugų pakopų / SKU
 - Regioninių kainų skirtumų
-- Naudojimo įpročių
+- Naudojimo pobūdžio
 
-Naudokite [Azure kainoraštį](https://azure.microsoft.com/pricing/calculator/) kainų įvertinimui.
+Išlaidas preliminariai įvertinkite naudodami [„Azure“ kainų skaičiuoklę](https://azure.microsoft.com/pricing/calculator/).
 
-### K: Kaip valdyti išlaidas azd diegimuose?
+### K: Kaip valdyti azd diegimų išlaidas?
 **A**: 
-1. Naudokite žemesnio lygio SKU kūrimo aplinkoms
-2. Nustatykite Azure biudžetus ir aliarmus
-3. Naudokite `azd down`, kad pašalintumėte išteklius, kai jų nereikia
-4. Pasirinkite tinkamus regionus (kainos priklauso nuo vietos)
-5. Naudokite Azure išlaidų valdymo įrankius
+1. Kūrimo aplinkose naudokite žemesnės pakopos SKU
+2. Nustatykite „Azure“ biudžetus ir įspėjimus
+3. Kai išteklių nebereikia, pašalinkite juos naudodami `azd down`
+4. Pasirinkite tinkamus regionus (išlaidos skiriasi pagal vietovę)
+5. Naudokite „Azure Cost Management“ įrankius
 
-### K: Ar yra nemokamų lygių azd šablonams?
-**A**: Kai kurios paslaugos turi nemokamus SKU ar mėnesinius limitus, priklausomai nuo tinkamumo, hostingo plano, regiono ir prenumeratos ribų. Tai nepadaro viso šablono nemokamu: duomenų bazės, paieška, tinklai, registrai, telemetrija ir modelių inferencija gali būti apmokestinami atskirai. Pasitikrinkite [Azure nemokamų paslaugų sąrašą](https://azure.microsoft.com/free/) ir dabartines kiekvieno išteklio kainas prieš diegdami.
+### K: Ar yra nemokamų azd šablonų parinkčių?
+**A**: Kai kurios paslaugos siūlo nemokamus SKU arba mėnesines nemokamas kvotas, atsižvelgiant į tinkamumo kriterijus, prieglobos planą, regioną ir prenumeratos apribojimus. Dėl to visas šablonas netampa nemokamas: už duomenų bazes, paiešką, tinklą, registrą, telemetriją ir modelių išvadas gali būti taikomi atskiri mokesčiai. Prieš diegdami patikrinkite [„Azure“ nemokamų paslaugų sąrašą](https://azure.microsoft.com/free/) ir dabartines kiekvieno ištekliaus kainas.
 
 ### K: Kaip įvertinti išlaidas prieš diegimą?
 **A**: 
-1. Peržiūrėkite šablono `main.bicep`, kad pamatytumėte sukuriamus išteklius
-2. Naudokite Azure kainoraštį su konkrečiais SKU
-3. Pirmiausia diegkite į kūrimo aplinką, kad stebėtumėte faktines išlaidas
-4. Naudokite Azure išlaidų valdymą detalesnei išlaidų analizei
+1. Peržiūrėkite šablono `main.bicep` ir sužinokite, kokie ištekliai sukuriami
+2. Naudokite „Azure“ kainų skaičiuoklę su konkrečiais SKU
+3. Pirmiausia įdiekite kūrimo aplinkoje ir stebėkite faktines išlaidas
+4. Išsamiai išlaidų analizei naudokite „Azure Cost Management“
 
 ---
 
-## Geriausios praktikos
+## Geriausia praktika
 
-### K: Kokios yra geriausios praktikos azd projekto struktūrai?
+### K: Kokia yra geriausia azd projekto struktūros praktika?
 **A**: 
 1. Laikykite programos kodą atskirai nuo infrastruktūros
-2. Naudokite prasmingus paslaugų pavadinimus `azure.yaml`
-3. Įgyvendinkite tinkamą klaidų tvarkymą statybos skriptuose
-4. Naudokite aplinkai specifinę konfigūraciją
-5. Įtraukite išsamią dokumentaciją
+2. Naudokite prasmingus paslaugų pavadinimus faile `azure.yaml`
+3. Sukūrimo scenarijuose tinkamai apdorokite klaidas
+4. Naudokite konkrečiai aplinkai skirtą konfigūraciją
+5. Pateikite išsamią dokumentaciją
 
-### K: Kaip turėčiau organizuoti kelias paslaugas azd?
+### K: Kaip azd projekte turėčiau tvarkyti kelias paslaugas?
 **A**: Naudokite rekomenduojamą struktūrą:
 ```
 ├── src/
@@ -310,33 +318,33 @@ Naudokite [Azure kainoraštį](https://azure.microsoft.com/pricing/calculator/) 
 └── README.md         # Project documentation
 ```
 
-### K: Ar turėčiau pridėti `.azure` katalogą į versijų valdymą?
-**A**: **Ne!** `.azure` katalogas talpina jautrią informaciją. Pridėkite jį prie `.gitignore`:
+### K: Ar turėčiau įtraukti aplanką `.azure` į versijų valdymą?
+**A**: **Ne!** Aplanke `.azure` yra slaptos informacijos. Įtraukite jį į `.gitignore`:
 ```gitignore
 .azure/
 ```
 
-### K: Kaip tvarkyti slaptus duomenis ir jautrią konfigūraciją?
+### K: Kaip tvarkyti slaptus duomenis ir konfidencialią konfigūraciją?
 **A**: 
-1. Naudokite Azure Key Vault slaptiems duomenims
-2. Nuoroda į Key Vault slaptus duomenis programos konfigūracijoje
-3. Niekada nekelkite slaptų duomenų į versijų valdymą
-4. Naudokite valdomas tapatybes serviso tarpusavio autentifikacijai
+1. Slaptiems duomenims naudokite „Azure Key Vault“
+2. Programos konfigūracijoje nurodykite „Key Vault“ slaptus duomenis
+3. Niekada neįrašykite slaptų duomenų į versijų valdymo sistemą
+4. Paslaugų tarpusavio autentifikavimui naudokite valdomas tapatybes
 
-### K: Koks yra rekomenduojamas CI/CD būdas naudojant azd?
+### K: Koks rekomenduojamas CI/CD naudojimo su azd būdas?
 **A**: 
-1. Naudokite atskiras aplinkas kiekvienam etapui (dev/staging/prod)
-2. Įgyvendinkite automatinius testus prieš diegimą
-3. Autentifikacijai naudokite serviso principus
-4. Laikykite jautrią konfigūraciją pipeline slaptuose/ kintamuosiuose
-5. Įgyvendinkite patvirtinimo vartus produkcijos diegimams
+1. Kiekvienam etapui naudokite atskiras aplinkas (dev/staging/prod)
+2. Prieš diegimą įgyvendinkite automatizuotą testavimą
+3. Autentifikavimui naudokite paslaugų pagrindines tapatybes
+4. Konfidencialią konfigūraciją saugokite dujotiekio paslaptyse / kintamuosiuose
+5. Prieš diegdami į gamybinę aplinką įdiekite patvirtinimo etapus
 
 ---
 
-## Pažengusios Temos
+## Išplėstinės temos
 
-### K: Ar galiu praplėsti azd su pasirinktine funkcionalumu?
-**A**: Taip, per diegimo kablius `azure.yaml`:
+### K: Ar galiu išplėsti azd pritaikytomis funkcijomis?
+**A**: Taip, naudojant diegimo kablius faile `azure.yaml`:
 ```yaml
 hooks:
   predeploy:
@@ -345,64 +353,64 @@ hooks:
     run: ./scripts/custom-config.sh
 ```
 
-### K: Kaip integruoti azd į esamus DevOps procesus?
+### K: Kaip integruoti azd į esamus „DevOps“ procesus?
 **A**: 
-1. Naudokite azd komandas esamuose pipeline skriptuose
-2. Standartizuokite azd šablonus komandose
-3. Integruokite su esama stebėsena ir įspėjimais
-4. Naudokite azd JSON išvestį pipeline integracijai
+1. Naudokite azd komandas esamuose dujotiekio scenarijuose
+2. Komandose standartizuokite azd šablonus
+3. Integruokite su esama stebėjimo ir perspėjimo sistema
+4. Dujotiekio integracijai naudokite azd JSON išvestį
 
-### K: Ar galiu naudoti azd su Azure DevOps?
-**A**: Taip, azd veikia su bet kokia CI/CD sistema. Kurkite Azure DevOps pipelines, naudojančius azd komandas.
+### K: Ar galiu naudoti azd su „Azure DevOps“?
+**A**: Taip, azd veikia su bet kuria CI/CD sistema. Sukurkite „Azure DevOps“ dujotiekius, kuriuose naudojamos azd komandos.
 
-### K: Kaip prisidėti prie azd arba sukurti bendruomenės šablonus?
+### K: Kaip prisidėti prie azd arba kurti bendruomenės šablonus?
 **A**: 
 1. **azd įrankis**: Prisidėkite prie [Azure/azure-dev](https://github.com/Azure/azure-dev)
-2. **Šablonai**: Sekite [Awesome AZD galerijos prisidėjimo nurodymus](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
-3. **Dokumentacija**: Prisidėkite prie dokumentacijos [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
+2. **Šablonai**: Vadovaukitės [„Awesome AZD“ galerijos indėlio instrukcijomis](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
+3. **Dokumentacija**: Prisidėkite prie dokumentacijos adresu [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
 
-### K: Koks yra azd veiklos planas?
-**A**: Patikrinkite [oficialų veiklos planą](https://github.com/Azure/azure-dev/projects), kuriame yra planuojamos funkcijos ir patobulinimai.
+### K: Koks azd veiksmų planas?
+**A**: Planuojamas funkcijas ir patobulinimus rasite [oficialiame veiksmų plane](https://github.com/Azure/azure-dev/projects).
 
 ### K: Kaip pereiti nuo kitų diegimo įrankių prie azd?
 **A**: 
-1. Išanalizuokite esamą diegimo architektūrą
-2. Sukurkite atitinkamus Bicep šablonus
-3. Suconfigūruokite `azure.yaml`, kad atitiktų esamas paslaugas
-4. Kruopščiai išbandykite vystymo aplinkoje
-5. Laipsniškai migruokite aplinkas
+1. Išanalizuokite dabartinę diegimo architektūrą
+2. Sukurkite atitinkamus „Bicep“ šablonus
+3. Sukonfigūruokite `azure.yaml` taip, kad atitiktų dabartines paslaugas
+4. Kruopščiai išbandykite kūrimo aplinkoje
+5. Palaipsniui perkelkite aplinkas
 
 ---
 
 ## Vis dar turite klausimų?
 
-### **Ieškokite Pirmiausia**
-- Patikrinkite [oficialią dokumentaciją](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- Ieškokite [GitHub problemų](https://github.com/Azure/azure-dev/issues) dėl panašių problemų
+### **Pirmiausia ieškokite**
+- Peržiūrėkite [oficialią dokumentaciją](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- Ieškokite panašių problemų [„GitHub“ problemų sąraše](https://github.com/Azure/azure-dev/issues)
 
-### **Gaukite Pagalbą**
-- [GitHub diskusijos](https://github.com/Azure/azure-dev/discussions) - Bendruomenės palaikymas
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-developer-cli) - Techniniai klausimai
-- [Azure Discord](https://discord.gg/azure) - Realaus laiko bendruomenės pokalbiai
+### **Gaukite pagalbos**
+- [„GitHub“ diskusijos](https://github.com/Azure/azure-dev/discussions) - Bendruomenės pagalba
+- [„Stack Overflow“](https://stackoverflow.com/questions/tagged/azure-developer-cli) - Techniniai klausimai
+- [„Azure Discord“](https://discord.gg/azure) - Bendruomenės pokalbiai realiuoju laiku
 
 ### **Praneškite apie problemas**
-- [GitHub problemos](https://github.com/Azure/azure-dev/issues/new) - Klaidų pranešimai ir funkcijų prašymai
-- Pateikite atitinkamus žurnalus, klaidų pranešimus ir atkartojimo veiksmus
+- [„GitHub“ problemų sąrašas](https://github.com/Azure/azure-dev/issues/new) - Pranešimai apie klaidas ir funkcijų užklausos
+- Pateikite susijusius žurnalus, klaidų pranešimus ir veiksmus problemai atkurti
 
-### **Sužinokite Daugiau**
-- [Azure Developer CLI dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure architektūros centras](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure gerai suprojektuota sistema](https://learn.microsoft.com/en-us/azure/well-architected/)
-
----
-
-*Techninis gidas peržiūrėtas: 2026 m. lapkričio 4 d. Debesų pasiekiamumas ir kainos turi būti patikrintos pagal jūsų prenumeratą ir regioną.*
+### **Sužinokite daugiau**
+- [„Azure Developer CLI“ dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [„Azure“ architektūros centras](https://learn.microsoft.com/en-us/azure/architecture/)
+- [„Azure Well-Architected“ sistema](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ---
 
-**Navigacija**
-- **Ankstesnis pamoka**: [Žodynas](glossary.md)
-- **Kitas pamoka**: [Studijų vadovas](study-guide.md)
+*Techninės gairės peržiūrėtos: 2026 m. lapkričio 4 d. Debesijos paslaugų prieinamumą ir kainas būtina patikrinti pagal savo prenumeratą ir regioną.*
+
+---
+
+**Naršymas**
+- **Ankstesnė pamoka**: [Terminų žodynas](glossary.md)
+- **Kita pamoka**: [Mokymosi vadovas](study-guide.md)
 
 ---
 
