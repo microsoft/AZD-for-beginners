@@ -42,7 +42,7 @@ After reviewing changelog entries, you will be able to:
 - Default dev-container post-create encountered public PyPI TLS failures; the explicit certificate-verified mirror path passed. Privileged Docker-in-Docker runtime and interactive Codespaces startup were not tested.
 - External build checks used clean public source, with alternate public package transports labeled explicitly; no external cloud deployments, private data, stored API keys or passwords were used.
 - Public records omit private account/resource identifiers, endpoint values, environment dumps, tokens, model output and vectors. Archived references and older changelog entries remain historical, not current deployment recommendations.
-- Separately approved retail cleanup is in progress, not yet confirmed complete; the dedicated chat Foundry deployment remains retained. No unrelated resource deletion or soft-delete purge was authorized.
+- Separately approved retail cleanup is complete, with resource-group absence explicitly verified. The dedicated chat Foundry group remains present and retained; the original temporary groups and unused fallback group are absent. No deletion was resubmitted and no unrelated resource deletion or soft-delete purge was performed.
 
 ### [v3.25.0] - 2026-11-09
 

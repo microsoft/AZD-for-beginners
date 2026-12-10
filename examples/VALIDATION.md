@@ -118,8 +118,9 @@ continue to incur charges. Cleanup of all six other test resource groups was
 authorized and submitted. All six original temporary groups are now confirmed
 absent, including the previously pending microservices group. The follow-up
 retail resources were initially retained for review; their separately approved
-cleanup is now in progress, not yet confirmed complete. The dedicated chat
-Foundry resources remain retained. No unrelated resource groups were targeted.
+cleanup is now complete and the group's absence has been verified. The unused
+fallback group is also confirmed absent. The dedicated chat Foundry resources
+remain retained. No unrelated resource groups were targeted.
 
 ## Follow-up coverage and safe deployment plans
 
@@ -152,10 +153,12 @@ At the user's request, both original ARM orchestrations were cancelled and
 confirmed `Canceled`. Completed follow-up resources were initially retained
 for review. The user subsequently approved deletion of only the remaining
 retail validation group and explicitly kept the dedicated chat Foundry group.
-The retail deletion request was accepted and the group reports `Deleting`;
-final absence is not yet confirmed. Remaining resources can incur charges
-until cleanup completes. No soft-deleted items were purged and no additional
-provisioning was attempted.
+The retail deletion completed and a subsequent explicit existence check confirms
+the group is absent. The retained Foundry group remains present; all six original
+temporary groups and the unused fallback group were also checked and are absent.
+The final check was read-only: no deletion was resubmitted, no soft-deleted items
+were purged, and no additional provisioning was attempted. Retained Foundry
+resources can still incur charges; billing records for deleted resources can lag.
 
 New primary/grader account creation and a complete multi-region scaffold remain
 **not certified**. The retained chat Foundry deployment was not targeted.
