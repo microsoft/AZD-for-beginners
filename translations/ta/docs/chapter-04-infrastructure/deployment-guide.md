@@ -1,135 +1,140 @@
-# நிறுவல் வழிகாட்டி - AZD நிறுவல்களில் நிபுணத்துவம்
+# Deployment வழிகாட்டி - AZD Deployment-களில் தேர்ச்சி பெறுதல்
 
 **அத்தியாய வழிசெலுத்தல்:**
-- **📚 பாடநெறி முகப்பு**: [AZD தொடக்கத்தினருக்காக](../../README.md)
-- **📖 தற்போதைய அத்தியாயம்**: அத்தியாயம் 4 - Infrastructure as Code மற்றும் நிறுவல்
-- **⬅️ முந்தைய அத்தியாயம்**: [அத்தியாயம் 3: கட்டமைப்பு](../chapter-03-configuration/configuration.md)
-- **➡️ அடுத்தது**: [வளங்கள் உருவாக்குதல்](provisioning.md)
-- **🧩 இதிலும் உள்ளவை**: [உங்கள் சொந்த டெம்ப்ளேட்டை எழுதுதல்](custom-templates.md)
-- **🚀 அடுத்த அத்தியாயம்**: [அத்தியாயம் 5: பல-ஏஜென்ட் செயற்கை நுண்ணறிவு தீர்வுகள்](../../examples/retail-scenario.md)
+- **📚 பாடநெறி முகப்பு**: [தொடக்கநிலையாளர்களுக்கான AZD](../../README.md)
+- **📖 தற்போதைய அத்தியாயம்**: அத்தியாயம் 4 - குறியீடாக உள்கட்டமைப்பு & Deployment
+- **⬅️ முந்தைய அத்தியாயம்**: [அத்தியாயம் 3: உள்ளமைவு](../chapter-03-configuration/configuration.md)
+- **➡️ அடுத்து**: [வளங்களை Provision செய்தல்](provisioning.md)
+- **🧩 இந்த அத்தியாயத்திலும்**: [உங்கள் சொந்த Template-ஐ உருவாக்குதல்](custom-templates.md)
+- **🚀 அடுத்த அத்தியாயம்**: [அத்தியாயம் 5: பல முகவர் AI தீர்வுகள்](../../examples/retail-scenario.md)
 
 ## அறிமுகம்
 
-Azure Developer CLI பயன்படுத்தி செயலிகளைக் கண்காணித்து நிறுவுவதற்கான அடிப்படை ஒரே-கமாண்ட் நிறுவலிலிருந்து கட்டமைக்கப்பட்ட உற்பத்தி சூழ்நிலைகளுக்கு (தனிப்பட்ட ஹுக்-கள், பல சூழல்கள், CI/CD ஒருங்கிணைப்பு மற்றும் மற்றவைகள்) வரை அனைத்தையும் இந்த விரிவான வழிகாட்டி கொண்டு வருகிறது. நடைமுறை எடுத்துக்காட்டுகளும் சிறந்த நடைமுறைகளும் மூலம் முழு நிறுவல் வாழ்க்கைச்சக்கரத்தை நீங்கள் தேர்ச்சி பெறலாம்.
+> மறுபரிசீலனை செய்யப்பட்ட தேதி: `azd 1.37.2` (நவம்பர் 2026). கட்டளைகள் Bash-ஐப் பயன்படுத்துகின்றன; JSON எடுத்துக்காட்டுகளுக்கு `jq`. வெளிப்படையாகத் தொடங்கப்பட்ட todo பயிற்சியைத் தவிர, மேம்பட்ட எடுத்துக்காட்டுகள் **ஒருங்கிணைப்புத் துணுக்குகள்**: உங்கள் சொந்த மூலக் குறியீடு, உள்கட்டமைப்பு, சோதனைகள் மற்றும் scripts-ஐ வழங்க வேண்டும். இந்த மறுபரிசீலனையில் Azure deployment-கள் எதுவும் இயக்கப்படவில்லை.
+
+இந்த விரிவான வழிகாட்டி, Azure Developer CLI-ஐப் பயன்படுத்தி பயன்பாடுகளை deploy செய்வது பற்றி நீங்கள் தெரிந்துகொள்ள வேண்டிய அனைத்தையும் உள்ளடக்குகிறது; ஒற்றைக் கட்டளையிலான அடிப்படை deployment-கள் முதல் தனிப்பயன் hooks, பல சூழல்கள் மற்றும் CI/CD ஒருங்கிணைப்பு கொண்ட மேம்பட்ட உற்பத்திச் சூழல்கள் வரை. நடைமுறை எடுத்துக்காட்டுகள் மற்றும் சிறந்த நடைமுறைகள் மூலம் முழு deployment வாழ்க்கைச் சுழற்சியிலும் தேர்ச்சி பெறுங்கள்.
 
 ## கற்றல் இலக்குகள்
 
-இந்த வழிகாட்டியை முடித்தவுடன், நீங்கள்:
-- Azure Developer CLI அனைத்து நிறுவல் கட்டளைகள் மற்றும் பணிமுறைகளிலும் தேர்ச்சி பெறுவீர்கள்
-- வழங்குதல் முதல் கண்காணிப்புவரை முழு நிறுவல் வாழ்க்கைச் சுழற்சியை புரிந்துகொள்ளலாம்
-- முன் மற்றும் பின்-நிறுவல் ஆட்டோமேஷனுக்காக தனிப்பயன் ஹுக்-களை செயல்படுத்த முடியும்
-- சூழல்-குறிப்பிட்ட பராமீட்டர்களுடன் பல சூழல்களை கட்டமைக்க முடியும்
-- நீலம்-பச்சை மற்றும் கேனரி போன்ற முன்னீட்டத் திட்டங்களை அமைத்தல்
-- azd நிறுவல்களை CI/CD குழாய்களுடன் மற்றும் DevOps பணிமுறைகளுடன் ஒருங்கிணைக்கலாம்
+இந்த வழிகாட்டியை முடிப்பதன் மூலம், நீங்கள்:
+- Azure Developer CLI-இன் அனைத்து deployment கட்டளைகளிலும் பணிப்பாய்வுகளிலும் தேர்ச்சி பெறுவீர்கள்
+- வளங்களை Provision செய்வதிலிருந்து கண்காணிப்பது வரை முழு deployment வாழ்க்கைச் சுழற்சியையும் புரிந்துகொள்வீர்கள்
+- Deployment-க்கு முன் மற்றும் பின் தானியக்கத்திற்கான தனிப்பயன் deployment hooks-ஐச் செயல்படுத்துவீர்கள்
+- சூழலுக்கேற்ப அளவுருக்களுடன் பல சூழல்களை உள்ளமைப்பீர்கள்
+- Blue-green மற்றும் canary deployment-கள் உள்ளிட்ட மேம்பட்ட deployment உத்திகளை அமைப்பீர்கள்
+- azd deployment-களை CI/CD pipeline-கள் மற்றும் DevOps பணிப்பாய்வுகளுடன் ஒருங்கிணைப்பீர்கள்
 
-## கற்றல் முடிவுகள்
+## கற்றல் விளைவுகள்
 
-முடித்த பிறகு, நீங்கள் செய்யக்கூடியவை:
-- அனைத்து azd நிறுவல் பணிமுறைகளையும் தனியாக செயல்படுத்தி பிழைகளை சரி செய்ய முடியும்
-- ஹுக்-களைப் பயன்படுத்தி தனிப்பயன் நிறுவல் ஆட்டோமேஷன்களை வடிவமைத்து செயல்படுத்த முடியும்
-- பாதுகாப்பு மற்றும் கண்காணிப்பு உடன் உற்பத்திக்கு தயாரான நிறுவல்களை கட்டமைக்க முடியும்
-- கடினமான பல-சூழல் நிறுவல் சூழ்நிலைகளை நிர்வகிக்க முடியும்
-- நிறுவல் செயல்திறனுக்கு மேம்பாடு செய்து மீள்பிரதி (rollback) உத்திகளை செயல்படுத்த முடியும்
-- azd நிறுவல்களை நிறுவன DevOps நடைமுறைகளில் ஒருங்கிணைக்க முடியும்
+முடிவில், நீங்கள் பின்வருவனவற்றைச் செய்ய முடியும்:
+- அனைத்து azd deployment பணிப்பாய்வுகளையும் சுயமாக இயக்கி, சிக்கல்களைத் தீர்ப்பீர்கள்
+- Hooks-ஐப் பயன்படுத்தி தனிப்பயன் deployment தானியக்கத்தை வடிவமைத்து செயல்படுத்துவீர்கள்
+- சரியான பாதுகாப்பு மற்றும் கண்காணிப்புடன் உற்பத்திக்குத் தயாரான deployment-களை உள்ளமைப்பீர்கள்
+- சிக்கலான, பல சூழல்களைக் கொண்ட deployment நிலைகளை நிர்வகிப்பீர்கள்
+- Deployment செயல்திறனை மேம்படுத்தி, rollback உத்திகளைச் செயல்படுத்துவீர்கள்
+- azd deployment-களை நிறுவன DevOps நடைமுறைகளில் ஒருங்கிணைப்பீர்கள்
 
-## நிறுவல் கண்ணோட்டம்
+## Deployment கண்ணோட்டம்
 
-Azure Developer CLI பல நிறுவல் கட்டளைகளை வழங்குகிறது:
-- `azd up` - முழு பணிமுறை (provision + deploy)
-- `azd provision` - Azure வளங்களை உருவாக்க/புதுப்பிக்க மட்டும்
-- `azd deploy` - செயலி குறியீட்டை மட்டும் நிறுவுதல்
-- `azd package` - செயலிகளை கட்டமைத்து பாக்கேஜ் செய்தல்
+Azure Developer CLI பல deployment கட்டளைகளை வழங்குகிறது:
+- `azd up` - முழுப் பணிப்பாய்வு (provision + deploy)
+- `azd provision` - உருவாக்குதல்/Azure வளங்களை மட்டும் புதுப்பித்தல்
+- `azd deploy` - பயன்பாட்டுக் குறியீட்டை மட்டும் deploy செய்தல்
+- `azd package` - பயன்பாடுகளை உருவாக்கி தொகுத்தல்
 
-## அடிப்படை நிறுவல் பணிமுறைகள்
+## அடிப்படை Deployment பணிப்பாய்வுகள்
 
-### முழுமையான நிறுவல் (azd up)
-புது திட்டங்களுக்கான பொதுவான பணிமுறை:
+### முழுமையான Deployment (azd up)
+புதிய திட்டங்களுக்கான மிகவும் பொதுவான பணிப்பாய்வு:
 ```bash
-# முதலில் இருந்து அனைத்தையும் நிறுவு
+# Deploy everything from scratch
 azd up
 
-# குறிப்பிட்ட சுற்றுச்சூழலுடன் நிறுவு
+# Deploy with specific environment
 azd up --environment production
 
-# தனிப்பயன் அளவுருக்களுடன் நிறுவு
-azd up --parameter location=westus2 --parameter sku=P1v2
+# Configure a location for the selected environment before first provisioning
+azd env set AZURE_LOCATION westus2
+# SKU changes must be wired into your template's parameter file/Bicep.
+azd up
 ```
 
-### கட்டமைப்பு மட்டுமே நிறுவல்
-நீங்கள் மட்டும் Azure வளங்களை புதுப்பிக்க வேண்டுமானால்:
+### உள்கட்டமைப்பை மட்டும் Deploy செய்தல்
+Azure வளங்களை மட்டும் புதுப்பிக்க வேண்டியிருக்கும் போது:
 ```bash
-# அடிப்படைக் கட்டமைப்பை வழங்குதல்/புதுப்பித்தல்
+# Provision/update infrastructure
 azd provision
 
-# மாற்றங்களை முன்பார்வையிட ட்ரை-ரனுடன் வழங்குதல்
+# Provision with dry-run to preview changes
 azd provision --preview
 
-# குறிப்பிட்ட சேवைகளை வழங்குதல்
-azd provision --service database
+# Provisioning applies infrastructure, not an azure.yaml service selection.
+# In a configured layered project, use: azd provision <layer-name>
 ```
 
-### குறியீடு மட்டும் நிறுவல்
-அறைக்காரமான செயலி புதுப்பிப்புகளுக்கு:
+### குறியீட்டை மட்டும் Deploy செய்தல்
+பயன்பாட்டை விரைவாகப் புதுப்பிக்க:
 ```bash
-# அனைத்து சேவைகளையும் வெளியிடு
+# Deploy all services
 azd deploy
 
-# எதிர்பார்க்கப்படும் வெளியீடு:
-# சேவைகளை வெளியிடுகிறது (azd deploy)
-# - web: வெளியிடப்படுகிறது... முடிந்தது
-# - api: வெளியிடப்படுகிறது... முடிந்தது
-# வெற்றி: உங்கள் வெளியீடு 2 நிமிடம் 15 வினாடிகளில் முடிந்தது
+# Expected output:
+# Deploying services (azd deploy)
+# - web: Deploying... Done
+# - api: Deploying... Done
+# SUCCESS: Your deployment completed in 2 minutes 15 seconds
 
-# குறிப்பிட்ட சேவையை வெளியிடு
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# தனிப்பயன் கட்டுமான அளவுருக்களுடன் வெளியிடு
-azd deploy --service api --build-arg NODE_ENV=production
+# Docker build arguments belong in azure.yaml: services.api.docker.buildArgs
+# They are not an azd deploy --build-arg flag.
 
-# வெளியீட்டை சரிபார்க்கு
+# Verify deployment
 azd show --output json | jq '.services'
 ```
 
-### ✅ நிறுவல் சரிபார்ப்பு
+### ✅ Deployment சரிபார்ப்பு
 
-ஏதாவது நிறுவல் முடிந்தவுடன் வெற்றியை உறுதி செய்யவும்:
+ஒவ்வொரு deployment-க்குப் பிறகும் வெற்றியைச் சரிபார்க்கவும்:
 
 ```bash
-# அனைத்து சேவைகளும் இயங்குகிறதா என்பதை சரிபார்க்கவும்
+# Inspect configured service targets and ingress URLs (not a health check)
 azd show
 
-# ஹெல்த் எண்ட்பாயின்ட்களை சோதிக்கவும்
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Test health endpoints
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
-curl -f "$WEB_URL/health" || echo "❌ Web health check failed"
-curl -f "$API_URL/health" || echo "❌ API health check failed"
+curl -f "$WEB_URL" || { echo "❌ Web request failed"; exit 1; }
+# For the todo-nodejs-mongo template, /lists exists; /health does not.
+curl -f "$API_URL/lists" || { echo "❌ API request failed"; exit 1; }
 
-# பிழைகளுக்காக கண்காணிக்கவும் (இயல்பாக உலாவியில் திறக்கப்படும்)
+# Monitor for errors (opens in browser by default)
 azd monitor --logs
 ```
 
-**வெற்றி அளவுகோல்கள்:**
-- ✅ அனைத்து சேவைகளும் "Running" நிலையை காட்டு
-- ✅ சுகாதார முனைகளில் HTTP 200 திருப்பி வழங்குகிறது
-- ✅ கடந்த 5 நிமிடங்களில் எந்த பிழை பதிவுகளும் இல்லை
-- ✅ செயலி பரிசோதனை கோரிக்கைகளுக்கு பதிலளிக்கிறது
+**வெற்றிக்கான அளவுகோல்கள்:**
+- ✅ `azd show` எதிர்பார்க்கப்படும் சேவை இலக்குகளைத் தருகிறது/URL-கள்
+- ✅ உண்மையான பயன்பாட்டுப் பாதைகளுக்கான கோரிக்கைகள் எதிர்பார்க்கப்படும் நிலை மற்றும் உள்ளடக்கத்தைத் தருகின்றன
+- ✅ கடந்த 5 நிமிடங்களில் பிழைப் பதிவுகள் இல்லை
+- ✅ சோதனைக் கோரிக்கைகளுக்கு பயன்பாடு பதிலளிக்கிறது
 
-## 🏗️ நிறுவல் செயல்முறையைப் புரிந்துகொள்வது
+## 🏗️ Deployment செயல்முறையைப் புரிந்துகொள்வது
 
-### ஹுக்-களுக்கு புதிதா? இங்கே தொடங்குங்கள்
+### Hooks பற்றி புதிதா? இங்கே தொடங்குங்கள்
 
-**ஹுக்** என்பது azd நிறுவல் செயல்முறையில் ஒரு குறிப்பிட்ட தருணத்தில் தானாக இயக்கப்படும் கட்டளை—provisioning க்கு முன் அல்லது பிறகு, உங்கள் குறியீட்டை deploy செய்யும்முன் அல்லது பிறகு. இவை ஒரு நிறுவலின் சுற்றிலும்常செய்யப்படும் சிறு பணிகளைக் தானியங்கமாகச் செய்ய உதவுகின்றன: தரவுத்தள விதைக்கம் (seeding), மைग्रேஷன்கள் இயக்குதல், சொத்து(build) உருவாக்குதல், அல்லது முழு செயலி மீது smoke-test செய்தல்.
+ஒரு **hook** என்பது, deployment செயல்முறையின் குறிப்பிட்ட தருணத்தில்—Provision செய்வதற்கு முன் அல்லது பின், உங்கள் குறியீட்டை deploy செய்வதற்கு முன் அல்லது பின்—azd தானாக இயக்கும் கட்டளை. தரவுத்தளத்தை நிரப்புதல், migrations இயக்குதல், assets உருவாக்குதல் அல்லது நேரடி பயன்பாட்டை விரைவாகச் சோதித்தல் போன்ற deployment-ஐச் சுற்றி எப்போதும் செய்ய வேண்டிய சிறிய பணிகளைத் தானியக்கமாக்க இவை உதவுகின்றன.
 
-| Hook | இயங்கும்… | பொதுவான பயன்பாடு |
+| Hook | இயங்கும் நேரம்… | பொதுவான பயன்பாடு |
 |------|-------|------------|
-| `preprovision` | வளங்கள் உருவாக்கப்படுவதற்கு முன் | முன் நிபந்தனைகளை சரிபார், ஒரு பதிவறையில் உள்நுழைவு செய்யவும் |
-| `postprovision` | வளங்கள் உருவாக்கப்பட்ட பிறகு | வளங்களை வடிவமைத்து, தரவுத்தளத்தை அமைக்கவும் |
-| `predeploy` | குறியீடு வழங்கப்படுவதற்கு முன் | முன்னணி சொத்துகளை கட்டமைக்கவும், யூனிட் சோதனைகள் இயக்கவும் |
-| `postdeploy` | குறியீடு செயல்பாட்டில் வந்த பிறகு | தரவுத்தள மைಗ್ರேஷன்களை இயக்கவும், endpoint-ஐ smoke-test செய்யவும் |
+| `preprovision` | வளங்கள் உருவாக்கப்படுவதற்கு முன் | முன்தேவைகளைச் சரிபார்த்தல், registry-இல் உள்நுழைதல் |
+| `postprovision` | வளங்கள் உருவான பின் | வளங்களை உள்ளமைத்தல், தரவுத்தளத்தை அமைத்தல் |
+| `predeploy` | குறியீடு deploy செய்யப்படுவதற்கு முன் | முன்பக்க assets உருவாக்குதல், unit சோதனைகளை இயக்குதல் |
+| `postdeploy` | குறியீடு நேரலையில் வந்த பின் | DB migrations இயக்குதல், endpoint-ஐ விரைவாகச் சோதித்தல் |
 
-ஹுக்-கள் உங்கள் `azure.yaml`-இல் இருப்பதைக் கவனிக்கவும். சிறிய உதாரணம் கீழே—இது நிறுவலுக்குப் பிறகு ஒரு செய்தியை மட்டுமே அச்சிடுகிறது:
+Hooks இங்கே இருக்கும்: `azure.yaml`. இதோ சாத்தியமான மிகச்சிறிய எடுத்துக்காட்டு—deployment-க்குப் பிறகு ஒரு செய்தியை மட்டும் அச்சிடுகிறது:
 
 ```yaml
 # azure.yaml
@@ -139,15 +144,15 @@ hooks:
     run: echo "Deployment finished! 🎉"
 ```
 
-அதே ஆகிறது—அடுத்த முறை நீங்கள் `azd up` இயக்கும்போது, அந்த செய்தி தானாக அச்சிடப்படும். முழு deploy இல்லாமல் தனியாக ஒரு ஹுக்-ஐ இயக்கலாம், இது சோதனைக்காக சிறந்தது:
+அவ்வளவுதான்—அடுத்த முறை `azd up`இயக்கும்போது, செய்தி தானாக அச்சிடப்படும். முழு deployment இல்லாமலும் தனியாக ஒரு hook-ஐ இயக்கலாம்; சோதனைக்கு இது மிகவும் உதவும்:
 
 ```bash
 azd hooks run postdeploy
 ```
 
-குறைந்தபட்சம் கீழே உள்ள நிலைகள் ஒவ்வொரு நிலையில் நிஜ உலக ஹுக்-களை (மைగ్రேஷன்கள், சோதனைகள், சரிபார்ப்பு) காண்பிக்கின்றன.
+கீழே உள்ள கட்டங்கள், நடைமுறை hook எடுத்துக்காட்டுகளைக் காட்டுகின்றன (migrations, சோதனைகள், சரிபார்ப்பு) ஒவ்வொரு கட்டத்திற்கும்.
 
-### பாகம் 1: முன்-வள அமைப்பு ஹுக்-கள்
+### கட்டம் 1: Provision செய்வதற்கு முந்தைய Hooks
 ```yaml
 # azure.yaml
 hooks:
@@ -161,13 +166,13 @@ hooks:
       ./scripts/setup-secrets.sh
 ```
 
-### பாகம் 2: கட்டமைப்பு வழங்கல்
-- கட்டமைப்பு டெம்ப்ளேட்களை (Bicep/Terraform) வாசிக்கிறது
-- Azure வளங்களை உருவாக்கம் அல்லது புதுப்பிக்கிறது
-- நெட்வொர்க்கிங் மற்றும் பாதுகாப்பை அமைக்கிறது
-- கண்காணிப்பு மற்றும் பதிவேற்றத்தை அமைக்கிறது
+### கட்டம் 2: உள்கட்டமைப்பு Provision செய்தல்
+- உள்கட்டமைப்பு template-களைப் படிக்கிறது (Bicep/Terraform)
+- Azure வளங்களை உருவாக்குகிறது அல்லது புதுப்பிக்கிறது
+- நெட்வொர்க்கிங் மற்றும் பாதுகாப்பை உள்ளமைக்கிறது
+- கண்காணிப்பு மற்றும் பதிவேட்டைப் அமைக்கிறது
 
-### பாகம் 3: பின்னர்-வள அமைப்பு ஹுக்-கள்
+### கட்டம் 3: Provision செய்த பிந்தைய Hooks
 ```yaml
 hooks:
   postprovision:
@@ -180,12 +185,12 @@ hooks:
       ./scripts/configure-app-settings.ps1
 ```
 
-### பாகம் 4: செயலி தொகுப்பு
-- செயலி குறியீட்டை கட்டமைக்கிறது
-- நிறுவல் கலைப்படுத்திகளை உருவாக்குகிறது
-- இலக்கு தளத்திற்கான பாக்கேஜிங் (கன்டெய்னர்கள், ZIP கோப்புகள் மற்றும் பிற) செய்கிறது
+### கட்டம் 4: பயன்பாட்டைத் தொகுத்தல்
+- பயன்பாட்டுக் குறியீட்டை உருவாக்குகிறது
+- Deployment கலைப்பொருட்களை உருவாக்குகிறது
+- இலக்கு தளத்திற்காகத் தொகுக்கிறது (container-கள், ZIP கோப்புகள் போன்றவை.)
 
-### பாகம் 5: முன்-வழங்கல் ஹுக்-கள்
+### கட்டம் 5: Deploy செய்வதற்கு முந்தைய Hooks
 ```yaml
 hooks:
   predeploy:
@@ -198,12 +203,12 @@ hooks:
       npm run db:migrate
 ```
 
-### பாகம் 6: செயலி நிறுவல்
-- பாக்கேஜ் செய்யப்பட்ட செயலிகளை Azure சேவைகளிற்கு நிறுவுகிறது
-- ஒழுங்கமைப்பு அமைப்புகளை புதுப்பிக்கிறது
-- சேவைகளை துவக்க/மீண்டும் துவக்குகிறது
+### கட்டம் 6: பயன்பாட்டை Deploy செய்தல்
+- தொகுக்கப்பட்ட பயன்பாடுகளை Azure சேவைகளில் deploy செய்கிறது
+- உள்ளமைவு அமைப்புகளைப் புதுப்பிக்கிறது
+- தொடங்குகிறது//சேவைகளை மறுதொடக்கம் செய்கிறது
 
-### பாகம் 7: பின்னர்-வழங்கல் ஹுக்-கள்
+### கட்டம் 7: Deploy செய்த பிந்தைய Hooks
 ```yaml
 hooks:
   postdeploy:
@@ -213,14 +218,14 @@ hooks:
       npm run test:integration
       
       echo "Warming up applications..."
-      curl https://${WEB_URL}/health
+      curl --fail "$WEB_URL/health"
 ```
 
-### ஹுக் பிழைகளை கையாளுதல்
+### Hook பிழைகளைக் கையாளுதல்
 
-பொதுவாக, **ஒரு ஹுக் கட்டளை non-zero குறியீட்டுடன் வெளியேறினால், azd முழு செயல்பாட்டை நிறுத்துகிறது.** இது பொதுவாக நீங்கள் எதிர்பார்ப்பதுதான்—ஒரு தோல்வியடைந்த மைగ్రேஷன் deploy-ஐ நிறுத்த வேண்டும், ஒட்டுமொத்த செயலியை உடைத்தவிடக் கூடாது. ஆனால் இதன் பொருள் ஹுக்-கள் கவனமாக எழுதப்பட வேண்டும் என்பதுதான்.
+இயல்பாக, **ஒரு hook கட்டளை பூஜ்ஜியமல்லாத குறியீட்டுடன் முடிந்தால், azd முழுச் செயல்பாட்டையும் நிறுத்திவிடும்.** பொதுவாக இதுவே நீங்கள் விரும்புவது—தோல்வியடைந்த migration, செயலிழந்த பயன்பாட்டை deploy செய்வதற்குப் பதிலாக deployment-ஐ நிறுத்த வேண்டும். ஆனால் hooks-ஐ கவனமாக எழுத வேண்டும் என்பதையும் இது குறிக்கிறது.
 
-**1. தோல்விகளை தெளிவாகவும் நோக்கமிட்டதாகவும் செய்யுங்கள்.** ஒரு ஹுக் அதன் கடைசி கட்டளை non-zero exit code-ஐ திருப்பினால் தோல்வியடைகிறது. ஷெல் ஸ்கிரிப்டுகளில், முதல் தோல்வி கட்டளையில் நிறுத்த `set -e` ஐச் சேர்க்கவும்:
+**1. தோல்விகளை வெளிப்படையாகவும் நோக்கத்துடனும் காட்டுங்கள்.** கடைசி கட்டளை பூஜ்ஜியமல்லாத வெளியேற்றக் குறியீட்டைத் தரும்போது hook தோல்வியடைகிறது. Shell scripts-இல், `set -e` என்பதைச் சேர்க்கவும்; அப்போது அமைதியாகத் தொடராமல், தோல்வியடையும் முதல் கட்டளையிலேயே hook நிற்கும்:
 
 ```yaml
 hooks:
@@ -232,24 +237,24 @@ hooks:
       npm run db:migrate
 ```
 
-**2. azd நிறுத்தாமல் ஹுக் தோல்வி அடைய அனுமதிக்கவும்.** அவசியமற்ற படிகளில் (اختிரச்சென்ற cache warm-up, முயற்சி செய்த அறிவிப்புகள்) `continueOnError: true` அமைக்கவும். azd தோல்வியை பதிவு செய்கிறது ஆனால் முன்னேறுகிறது:
+**2. azd-ஐ நிறுத்தாமல் hook தோல்வியடைய அனுமதியுங்கள்.** முக்கியமற்ற படிகளுக்கு (விருப்பத்தேர்வு cache warm-up அல்லது முடிந்தவரை அனுப்பப்படும் அறிவிப்பு), இதை அமைக்கவும் `continueOnError: true`. azd தோல்வியைப் பதிவு செய்துவிட்டு தொடர்ந்து இயங்கும்:
 
 ```yaml
 hooks:
   postdeploy:
     shell: sh
     continueOnError: true         # a failure here won't fail 'azd up'
-    run: curl -f https://${WEB_URL}/warmup || echo "Warm-up skipped"
+    run: curl -f "$WEB_URL/warmup"
 ```
 
-**3. முழு ஓட்டத்திற்கு முன் ஹுக்-களை தனியாக சோதிக்கவும்.** `azd up` இயக்காமல் ஹுக்-ஐ தனியாக இயக்கி டீபக் செய்யலாம்—சென்றடைந்து விரைவாக மாற்றங்கள் செய்யப்படும்:
+**3. முழு இயக்கத்திற்கு முன் hooks-ஐத் தனித்தனியாகச் சோதியுங்கள்.** Hook-ஐச் சரிசெய்ய `azd up` இயக்க வேண்டியதில்லை—அதைத் தனியாக இயக்கி விரைவாக மாற்றங்களைச் செய்யலாம்:
 
 ```bash
-azd hooks run predeploy          # வெளியீட்டிற்கு முன் ஹுக் மட்டுமே இயங்குகிறது
+azd hooks run predeploy          # runs the matching project/service hooks
 azd hooks run postdeploy --service api
 ```
 
-**4. OS-குறிப்பிட்ட ஷெல்களை கவனிக்கவும்.** `shell: pwsh` பயன்படுத்தும் ஹுக் இயங்க வேண்டுமானால் அதைக் இயக்கும் இயந்திரத்தில் PowerShell நிறுவப்பட்டிருப்பது அவசியம் (CI ஏஜென்ட்-களிலும்). மிகவியலான போர்டபாலிட்டிக்காக `shell: sh` ஐ பயன்படுத்தவும் அல்லது இரு `windows` மற்றும் `posix` பல்வருணங்களை வழங்கவும்:
+**4. OS சார்ந்த shell-களைக் கவனியுங்கள்.** பயன்படுத்தும் hook-க்கு `shell: pwsh` அதை இயக்கும் கணினியில் PowerShell நிறுவப்பட்டிருக்க வேண்டும் (CI agent-கள் உட்பட). பரந்த அளவிலான இணக்கத்தன்மைக்கு `shell: sh` பயன்படுத்தவும் அல்லது இரு `windows` மற்றும் `posix` வகைகளையும் வழங்கவும்:
 
 ```yaml
 hooks:
@@ -262,63 +267,63 @@ hooks:
       run: ./scripts/setup.ps1
 ```
 
-> **டீபக்கிங் குறிப்பு:** எந்த azd கட்டளையையும் `--debug` உடன் இயக்கி சரியான ஹுக் கட்டளை வரிசையை மற்றும் அதன் முழு வெளியீட்டையும் காணுங்கள்—முக்யமாக ஒரு ஹுக் உள்ளகமாகச் சரியாக இருந்தாலும் CI-இல் தோல்வியடையும் போது இது மிகவும் உதவியாக இருக்கும்.
+> **பிழைத்திருத்த உதவிக்குறிப்பு:** எந்த azd கட்டளையையும் இதனுடன் இயக்கவும்: `--debug` ; இதன் மூலம் துல்லியமான hook கட்டளை வரியையும் அதன் முழு வெளியீட்டையும் காணலாம்—உள்ளூரில் வேலைசெய்து CI-இல் தோல்வியடையும் hook-களைச் சரிசெய்ய இது மிகவும் பயனுள்ளது.
 
-## 🎛️ நிறுவல் அமைப்புகள்
+## 🎛️ Deployment உள்ளமைவு
 
-### சேவை-குறிப்பிட்ட நிறுவல் அமைப்புகள்
+### சேவைக்கே உரிய Deployment அமைப்புகள்
 ```yaml
 # azure.yaml
 services:
   web:
     project: ./src/web
     host: staticwebapp
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    dist: dist
     
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
     env:
-      - name: NODE_ENV
-        value: production
-      - name: API_VERSION
-        value: "1.0.0"
+      NODE_ENV: production
+      API_VERSION: "1.0.0"
         
   worker:
     project: ./src/worker
     host: function
-    runtime: node
-    buildCommand: npm install --production
+    language: js
 ```
 
-### சூழல்-குறிப்பிட்ட கொள்கைகள்
+### சூழலுக்கே உரிய உள்ளமைவுகள்
+
+இவை உள்ளூர் azd மதிப்புகள் மட்டுமே. அவற்றை உள்கட்டமைப்பு மற்றும்/இயக்கநேர உள்ளமைவுடன் வெளிப்படையாக இணைக்கவும். `NODE_ENV` பொதுவாக `production` என்பது staging deployment உட்பட deploy செய்யப்பட்ட Node பயன்பாட்டிற்கானது; deployment கட்டங்களை வேறுபடுத்த, தனியான பயன்பாடு சார்ந்த மாறியைப் பயன்படுத்தவும்.
+
 ```bash
-# வளர்ச்சி சூழல்
+# Development environment
 azd env set NODE_ENV development
 azd env set DEBUG true
 azd env set LOG_LEVEL debug
 
-# முன் உற்பத்தி சூழல்
+# Staging environment
 azd env new staging
-azd env set NODE_ENV staging
+azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL info
 
-# உற்பத்தி சூழல்
+# Production environment
 azd env new production
 azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL error
 ```
 
-## 🔧 மேம்பட்ட நிறுவல் சூழ்நிலைகள்
+## 🔧 மேம்பட்ட Deployment நிலைகள்
 
-### பல-சேவை செயலிகள்
+### பல சேவைகளைக் கொண்ட பயன்பாடுகள்
 ```yaml
 # Complex application with multiple services
 services:
@@ -354,52 +359,53 @@ services:
     host: function
 ```
 
-### நீலம்-பச்சை (Blue-Green) நிறுவல்கள்
+### Blue-Green Deployment-கள்
+
+**செயல்பாட்டு வரைபட எடுத்துக்காட்டு:** இரு சூழல்களையும், பகிரப்பட்ட போக்குவரத்து வழிமாற்று அடுக்கையும், கீழே உள்ள இரண்டு scripts-ஐயும் நீங்கள் வழங்க வேண்டும். azd தானாக போக்குவரத்தை மாற்றவோ rollback தயார்நிலையைச் சரிபார்க்கவோ செய்யாது. சோதனையில் green தேர்ச்சி பெற்று rollback தேவைப்படாத வரை blue-ஐ வைத்திருங்கள்.
+
 ```bash
-# நீல சூழலை உருவாக்கவும்
+# Create blue environment
 azd env new production-blue
 azd up --environment production-blue
 
-# நீல சூழலை சோதிக்கவும்
+# Test blue environment
 ./scripts/test-environment.sh production-blue
 
-# போக்குவரத்தினை நீலத்துக்கு மாற்றவும் (கைமுறை DNS/லோடு பாலன்சர் புதுப்பிப்பு)
+# Switch traffic to blue (manual DNS/load balancer update)
 ./scripts/switch-traffic.sh production-blue
 
-# பச்சை சூழலை சுத்தப்படுத்தவும்
+# Clean up green environment
 azd env select production-green
 azd down --force
 ```
 
-### கேனரி நிறுவல்கள்
-```yaml
-# azure.yaml - Configure traffic splitting
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    trafficSplit:
-      - revision: stable
-        percentage: 90
-      - revision: canary
-        percentage: 10
+### Canary Deployment-கள்
+```bash
+# Requires an existing Container App in multiple-revision mode and two
+# ready revisions. Replace placeholders with actual revision names.
+az containerapp ingress traffic set \
+  --name "<app-name>" --resource-group "<rg-name>" \
+  --revision-weight "<stable-revision>=90" "<canary-revision>=10"
 ```
 
-### படி-அடிப்படையிலான வழங்கல்கள்
+போக்குவரத்தைப் பிரிப்பது Container Apps உள்ளமைவின் (Bicep அல்லது Azure CLI)பகுதியாகும்; `azure.yaml` `trafficSplit` அது ஒரு/பண்பு அல்ல. Preview provisioning மற்றும் அதன் பிந்தைய deployment-களில், நீங்கள் தேர்ந்தெடுத்த revision முறை மற்றும் வழிமாற்று விதிகள் மாறாமல் இருப்பதை உறுதிப்படுத்துங்கள்.
+
+### கட்டப்படியான Deployment-கள்
 ```bash
 #!/bin/bash
 # deploy-staged.sh
+set -e
 
 echo "Deploying to development..."
 azd env select dev
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running dev tests..."
 ./scripts/test-environment.sh dev
 
 echo "Deploying to staging..."
 azd env select staging
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running staging tests..."
 ./scripts/test-environment.sh staging
@@ -409,43 +415,38 @@ read -p "Deploy to production? (y/N): " confirm
 if [[ $confirm == [yY] ]]; then
     echo "Deploying to production..."
     azd env select production
-    azd up --confirm-with-no-prompt
+    azd up --no-prompt
     
     echo "Running production smoke tests..."
     ./scripts/test-environment.sh production
 fi
 ```
 
-## 🐳 கன்டெய்னர் நிறுவல்கள்
+## 🐳 Container Deployment-கள்
 
-### Container App நிறுவல்கள்
+### Container App Deployment-கள்
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        BUILD_VERSION: ${BUILD_VERSION}
-        NODE_ENV: production
+        - BUILD_VERSION=${BUILD_VERSION}
+        - NODE_ENV=production
     env:
-      - name: DATABASE_URL
-        value: ${DATABASE_URL}
-    secrets:
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-    scale:
-      minReplicas: 1
-      maxReplicas: 10
+      NODE_ENV: production
 ```
 
-### Multi-Stage Dockerfile செயல்திறன் மேம்பாடு
+இதன் மூலம் இயக்கநேர ரகசியங்களை உள்ளமைக்கவும்: `configuration.secrets`/`secretRef` (அல்லது Key Vault குறிப்புகளைப் பயன்படுத்தவும்) மேலும் இதன் மூலம் அளவிடுதலை அமைக்கவும்: `template.scale` Container App உள்கட்டமைப்பில். சேவை மட்டத்தில் இல்லாத `secrets` அல்லது `scale` பண்புகளை உருவாக்க வேண்டாம் `azure.yaml`.
+
+### பல-கட்ட Dockerfile மேம்படுத்தல்
 ```dockerfile
 # Dockerfile
-FROM node:18-alpine AS base
+FROM node:22-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 
@@ -455,11 +456,12 @@ COPY . .
 CMD ["npm", "run", "dev"]
 
 FROM base AS build
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npm run build
+RUN npm prune --omit=dev
 
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
@@ -468,79 +470,91 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-## ⚡ செயல்திறன் மேம்பாடு
+## ⚡ செயல்திறன் மேம்படுத்தல்
 
-### சேவை-குறிப்பிட்ட நிறுவல்கள்
+### சேவைக்கே உரிய Deployment-கள்
 ```bash
-# விரைவான மறுசுழற்சிகளுக்காக ஒரு குறிப்பிட்ட சேவையை நிறுவு
-azd deploy --service web
-azd deploy --service api
+# Deploy a specific service for faster iteration
+azd deploy web
+azd deploy api
 
-# அனைத்துச் சேவைகளையும் நிறுவு
+# Deploy all services
 azd deploy
 ```
 
-### கட்டுமான கேஷிங்
+### Build Cache செய்தல்
 ```yaml
-# azure.yaml - Configure build commands
+# azure.yaml fragment - assumes package.json has a build script
 services:
   web:
     project: ./src/web
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    host: appservice
+    dist: dist
 ```
 
-### திறமையான குறியீடு நிறுவல்கள்
+நிலையான Node பணிப்பாய்வு package scripts-ஐப் பயன்படுத்துகிறது; சேவை `prepackage` hooks தேவையான படிகளைச் சேர்க்கலாம். Docker layer caching என்பது சேவை build கட்டளையை வரையறுப்பதிலிருந்து தனியானது.
+
+### திறமையான குறியீட்டு Deployment-கள்
 ```bash
-# கோடு மட்டமான மாற்றங்களுக்கு azd up அல்ல, azd deploy ஐப் பயன்படுத்தவும்
-# இது உட்கட்டமைப்பு வழங்கலைத் தவிர்க்கிறது மற்றும் மிகவும் வேகமாகும்
+# Use azd deploy (not azd up) for code-only changes
+# This skips infrastructure provisioning and is much faster
 azd deploy
 
-# மிக வேகமான திருத்தத்திற்காக குறிப்பிட்ட சேவையை வெளியிடவும்
-azd deploy --service api
+# Deploy specific service for fastest iteration
+azd deploy api
 ```
 
-## 🔍 நிறுவல் கண்காணித்தல்
+## 🔍 Deployment கண்காணிப்பு
 
-### நேரடி நிறுவல் கண்காணித்தல்
+### நிகழ்நேர Deployment கண்காணிப்பு
 ```bash
-# பயன்பாட்டை நேரடியாக கண்காணிக்க
+# Monitor application in real-time
 azd monitor --live
 
-# பயன்பாட்டின் பதிவுகளைப் பார்க்க
+# View application logs
 azd monitor --logs
 
-# வினியோகத்தின் நிலையைச் சரிபார்க்க
+# Check deployment status
 azd show
 ```
 
-### ஆரோக்கிய சோதனைகள்
-```yaml
-# azure.yaml - Configure health checks
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    healthCheck:
-      path: /health
-      interval: 30s
-      timeout: 10s
-      retries: 3
+### நலச் சோதனைகள்
+```bicep
+// Partial Container App container definition:
+// merge into properties.template.containers[] in your Bicep resource.
+probes: [
+  {
+    type: 'Readiness'
+    httpGet: {
+      path: '/health'
+      port: 3000
+      scheme: 'HTTP'
+    }
+    initialDelaySeconds: 10
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  }
+]
 ```
 
-### பின்னர்-நிறுவல் சரிபார்ப்பு
+உங்கள் பயன்பாட்டில் இதைச் செயல்படுத்தியிருக்க வேண்டும்: `/health`; azd இதைத் தானாக வழங்காது. பொதுவான `azure.yaml` `healthCheck` சேவைப் பண்பு எதுவும் இல்லை.
+
+### Deployment-க்குப் பிந்தைய சரிபார்ப்பு
 ```bash
 #!/bin/bash
 # scripts/validate-deployment.sh
+set -e
 
 echo "Validating deployment..."
 
-# விண்ணப்பத்தின் உடல்நலத்தைச் சரிபார்க்கவும்
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Check application health
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
 echo "Testing web application..."
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Web application is healthy"
 else
     echo "❌ Web application health check failed"
@@ -548,7 +562,7 @@ else
 fi
 
 echo "Testing API..."
-if curl -f "$API_URL/health"; then
+if curl -f "$API_URL/lists"; then
     echo "✅ API is healthy"
 else
     echo "❌ API health check failed"
@@ -561,82 +575,52 @@ npm run test:integration
 echo "✅ Deployment validation completed successfully"
 ```
 
-## 🔐 பாதுகாப்பு பரிசீலனைகள்
+## 🔐 பாதுகாப்புக் கருத்துகள்
 
-### ரகசிய மேலாண்மை
+### ரகசியங்களை நிர்வகித்தல்
 ```bash
-# ரகசியங்களை பாதுகாப்பாக சேமிக்கவும்
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set JWT_SECRET "$(openssl rand -base64 64)" --secret
-azd env set API_KEY "your-api-key" --secret
-
-# azure.yaml-இல் ரகசியங்களை குறிக்கவும்
+# Interactive Key Vault reference setup; requires appropriate vault permissions
+azd env set-secret DATABASE_PASSWORD
+azd env set-secret JWT_SECRET
+azd env set-secret API_KEY
 ```
 
-```yaml
-services:
-  api:
-    secrets:
-      - name: database-password
-        value: ${DATABASE_PASSWORD}
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-```
+`azd env set ... --secret` என்பது செல்லாதது. வழக்கமான சூழல் மதிப்புகள் உள்ளூரில் சாதாரண உரையாகச் சேமிக்கப்படும்; அவற்றைப் படிக்கும் கட்டளைகள் அவற்றை மறைக்கும் என்று கருத வேண்டாம். மேலுள்ள கட்டளைகள் Key Vault குறிப்புகளைச் சேமிக்கின்றன; இருப்பினும் உங்கள் உள்கட்டமைப்பு/பயன்பாடு அந்த ரகசியங்களைப் பயன்படுத்தவும், இயக்கநேர அடையாளத்திற்கு அணுகல் வழங்கவும் வேண்டும்.
 
 ### நெட்வொர்க் பாதுகாப்பு
-```yaml
-# azure.yaml - Configure network security
-infra:
-  parameters:
-    enablePrivateEndpoints: true
-    allowedIPs:
-      - "203.0.113.0/24"  # Office IP range
-      - "198.51.100.0/24" # VPN IP range
-```
+Bicep-இல் நெட்வொர்க் அளவுருக்களை அறிவித்து பயன்படுத்தவும்; அவற்றை `infra/main.parameters.json`இல் இணைக்கவும். பொதுவான `infra.parameters` overlay எதுவும் இல்லை `azure.yaml`இல். எடுத்துக்காட்டு ஆவண வரம்புகளான `203.0.113.0/24` மற்றும் `198.51.100.0/24` ஆகியவை உண்மையான அலுவலக/VPN நெட்வொர்க்குகள் அல்ல; அங்கீகரிக்கப்பட்ட நெட்வொர்க் வரம்புகளால் அவற்றை மாற்றவும்.
 
 ### அடையாளம் மற்றும் அணுகல் மேலாண்மை
-```yaml
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    identity:
-      type: systemAssigned
-    keyVault:
-      - name: app-secrets
-        secrets:
-          - database-connection
-          - external-api-key
-```
+Container App-இன் `identity` ஐ Bicep-இல் இயக்கி, vault வரம்பில் தேவையான Key Vault தரவு-தளப் பங்கை ஒதுக்கவும். அந்த வளத்தில் பெயரிடப்பட்ட Key Vault-ஆதரவு ரகசியங்களையும் இயக்கநேர குறிப்புகளையும் உள்ளமைக்கவும்; `identity` மற்றும் `keyVault` ஆகியவை பொதுவான azd சேவைப் பண்புகள் அல்ல. இதைப் பார்க்கவும்: [அங்கீகாரம் & நிர்வகிக்கப்படும் அடையாளம்](../chapter-03-configuration/authsecurity.md).
 
-## 🚨 மீள்கட்டமைப்பு யுக்திகள்
+## 🚨 Rollback உத்திகள்
 
-### விரைவு மீள்கட்டமைப்பு
+### விரைவு Rollback
 ```bash
-# AZD-க்கு உள்ளமைக்கப்பட்ட ரோல்பேக் செயல்பாடு இல்லை. பரிந்துரைக்கப்பட்ட அணுகுமுறைகள்:
+# AZD doesn't have built-in rollback. Recommended approaches:
 
-# விருப்பம் 1: Git-இலிருந்து மீண்டும் வெளியிடுதல் (பரிந்துரைக்கப்படுகிறது)
-git revert HEAD  # பிரச்சினை ஏற்படுத்திய commit-ஐ பின்வாங்கவும்
+# Option 1: Redeploy from Git (recommended)
+git revert HEAD  # Revert the problematic commit
 git push
 azd deploy
 
-# விருப்பம் 2: குறிப்பிட்ட commit-ஐ மீண்டும் வெளியிடுதல்
-git checkout <previous-commit-hash>
+# Option 2: Redeploy specific commit
+git checkout "<previous-commit-hash>"
 azd deploy
 git checkout main
 ```
 
-### கட்டமைப்பு மீள்கட்டமைப்பு
+### உள்கட்டமைப்பு Rollback
 ```bash
-# பயன்படுத்து‍தற்கு முன் இன்ஃப்ராஸ்ட்ரக்சர் மாற்றங்களை முன்னோக்காகப் பார்வையிடவும்
+# Preview infrastructure changes before applying
 azd provision --preview
 
-# இன்ஃப்ராஸ்ட்ரக்சர் பின்வாங்குவதற்கு, பதிப்பு கட்டுப்பாட்டை பயன்படுத்தவும்:
-git revert HEAD  # இன்ஃப்ராஸ்ட்ரக்சர் மாற்றங்களை மீட்டமைக்கவும்
-azd provision    # முந்தய இன்ஃப்ராஸ்ட்ரக்சர் நிலையை செயல்படுத்தவும்
+# For infrastructure rollback, use version control:
+git revert HEAD  # Revert infrastructure changes
+azd provision    # Apply previous infrastructure state
 ```
 
-### தரவுத்தள மைഗ്രேஷன் மீள்கட்டமைப்பு
+### தரவுத்தள Migration Rollback
 ```bash
 #!/bin/bash
 # scripts/rollback-database.sh
@@ -650,21 +634,21 @@ npm run db:validate
 echo "Database rollback completed"
 ```
 
-## 📊 நிறுவல் அளவுகோல்கள்
+## 📊 Deployment அளவீடுகள்
 
-### நிறுவல் செயல்திறனைக் கண்காணிக்கவும்
+### Deployment செயல்திறனைக் கண்காணித்தல்
 ```bash
-# தற்போதைய வினியோக நிலையைப் பார்க்க
+# View current deployment status
 azd show
 
-# Application Insights மூலம் பயன்பாட்டை கண்காணிக்க
+# Monitor application with Application Insights
 azd monitor --overview
 
-# நேரடி அளவீடுகளைப் பார்க்க
+# View live metrics
 azd monitor --live
 ```
 
-### தனிப்பயன் அளவுகோல் சேகரிப்பு
+### தனிப்பயன் அளவீடுகள் சேகரிப்பு
 ```yaml
 # azure.yaml - Configure custom metrics
 hooks:
@@ -683,26 +667,26 @@ hooks:
 
 ## 🎯 சிறந்த நடைமுறைகள்
 
-### 1. சூழல் ஒரத்தன்மை
+### 1. சூழல் சீர்மை
 ```bash
-# ஒத்த பெயரிடலை பயன்படுத்தவும்
+# Use consistent naming
 azd env new dev-$(whoami)
 azd env new staging-$(git rev-parse --short HEAD)
 azd env new production-v1
 
-# சுற்றுச்சூழல்களின் சமத்துவத்தை பராமரிக்கவும்
+# Maintain environment parity
 ./scripts/sync-environments.sh
 ```
 
-### 2. கட்டமைப்பு சோதனை
+### 2. உள்கட்டமைப்பு சரிபார்ப்பு
 ```bash
-# வினியோகிப்புக்கு முன் அடிப்படை அமைப்பு மாற்றங்களை முன்னோக்கியுப் பார்க்கவும்
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# ARM/Bicep லின்டிங்கை பயன்படுத்தவும்
+# Use ARM/Bicep linting
 az bicep lint --file infra/main.bicep
 
-# Bicep சின்டாக்ஸைக் சரிபார்க்கவும்
+# Validate Bicep syntax
 az bicep build --file infra/main.bicep
 ```
 
@@ -735,9 +719,9 @@ hooks:
       npm run test:smoke
 ```
 
-### 4. ஆவணமிடுதல் மற்றும் பதிவேற்றம்
+### 4. ஆவணப்படுத்தலும் பதிவேடுகளும்
 ```bash
-# விநியோகச் செயல்முறைகளை ஆவணப்படுத்தவும்
+# Document deployment procedures
 echo "# Deployment Log - $(date)" >> DEPLOYMENT.md
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)" >> DEPLOYMENT.md
 echo "Services deployed: $(azd show --output json | jq -r '.services | keys | join(", ")')" >> DEPLOYMENT.md
@@ -745,64 +729,70 @@ echo "Services deployed: $(azd show --output json | jq -r '.services | keys | jo
 
 ## அடுத்த படிகள்
 
-- [வளங்கள் உருவாக்குதல்](provisioning.md) - கட்டமைப்பு முகாம்படுத்தலின் ஆழமான ஆய்வு
-- [முன்-நிறுவல் திட்டமிடல்](../chapter-06-pre-deployment/capacity-planning.md) - உங்கள் நிறுவல் யோசனையை திட்டமிடுங்கள்
-- [பொதுவான பிரச்சினைகள்](../chapter-07-troubleshooting/common-issues.md) - நிறுவல் பிரச்சினைகளை தீர்க்கவும்
-- [சிறந்த நடைமுறைகள்](../chapter-07-troubleshooting/debugging.md) - உற்பத்திக்கு தயாரான நிறுவல் நடைமுறைகள்
+- [வளங்களை Provision செய்தல்](provisioning.md) - உள்கட்டமைப்பு மேலாண்மையை ஆழமாக அறிதல்
+- [Deployment-க்கு முந்தைய திட்டமிடல்](../chapter-06-pre-deployment/capacity-planning.md) - உங்கள் deployment உத்தியைத் திட்டமிடுங்கள்
+- [பொதுவான சிக்கல்கள்](../chapter-07-troubleshooting/common-issues.md) - Deployment சிக்கல்களைத் தீர்த்தல்
+- [சிறந்த நடைமுறைகள்](../chapter-07-troubleshooting/debugging.md) - உற்பத்திக்குத் தயாரான deployment உத்திகள்
 
-## 🎯 கைமுறை நிறுவல் பயிற்சிகள்
+## 🎯 நேரடி Deployment பயிற்சிகள்
 
-### பயிற்சி 1: படிப்படியாகும் நிறுவல் பணிமுறை (20 நிமிடங்கள்)
-**இலக்கு**: முழு மற்றும் படிப்படியாகும் நிறுவனங்களுக்கிடையிலான வேறுபாட்டை பயிற்றல்
+### பயிற்சி 1: படிப்படியான Deployment பணிப்பாய்வு (20 நிமிடங்கள்)
+**நோக்கம்**: முழுமையான மற்றும் படிப்படியான deployment-களின் வேறுபாட்டில் தேர்ச்சி பெறுதல்
+
+**தொடக்கநிலை:** Bash, Node.js 22, Git, azd உள்நுழைவு மற்றும் deployment அனுமதிகளுடன் கூடிய Azure சந்தா. புதிய கோப்பகத்தில் இயக்கவும்; கட்டணம் விதிக்கப்படும் App Service/மற்றும் Cosmos DB வளங்களை எதிர்பார்க்கவும். நேரம் பகுதி மற்றும் template-ஐப் பொறுத்தது.
 
 ```bash
-# ஆரம்ப வெளியீடு
+# Initial deployment
 mkdir deployment-practice && cd deployment-practice
-azd init --template todo-nodejs-mongo
-azd up
+azd init --template todo-nodejs-mongo .
+time azd up
 
-# ஆரம்ப வெளியீட்டு நேரத்தை பதிவுசெய்
+# Record initial deployment time
 echo "Full deployment: $(date)" > deployment-log.txt
 
-# குறியீட்டில் மாற்றம் செய்
-echo "// Updated $(date)" >> src/api/src/server.js
+# Make a code change
+echo "// Updated $(date)" >> src/api/src/index.ts
 
-# குறியீட்டை மட்டுமே வெளியிடு (விரைவாக)
+# Deploy only code (fast)
 time azd deploy
 echo "Code-only deployment: $(date)" >> deployment-log.txt
 
-# நேரங்களை ஒப்பிடு
+# Compare times
 cat deployment-log.txt
 
-# சுத்தப்படுத்து
+# Clean up
 azd down --force --purge
 ```
 
-**வெற்றி அளவுகோல்கள்:**
-- [ ] முழு நிறுவல் 5-15 நிமிடங்களில் நடைபெற வேண்டும்
-- [ ] குறியீடு-மட்டுமே நிறுவல் 2-5 நிமிடங்களில் நடைபெற வேண்டும்
-- [ ] குறியீட்டு மாற்றங்கள் நிறுவப்பட்ட செயலியில் பிரதிபலிக்கப்பட வேண்டும்
-- [ ] `azd deploy` பின்னர் கட்டமைப்பு மாற்றம் ஏற்பட்டிருக்காது
+**வெற்றிக்கான அளவுகோல்கள்:**
+- [ ] இரு கட்டளைகளுக்கும் எடுத்த நேரத்தைப் பதிவு செய்யுங்கள் (உறுதியான கால அளவு எதுவும் இல்லை)
+- [ ] இரு கட்டளைகளும் வெற்றிகரமாக நிறைவடைகின்றன
+- [ ] API செயல்படுகிறது; கருத்துரை மட்டும் சேர்த்த திருத்தம் UI-இல் தெரியக்கூடிய மாற்றமல்ல
+- [ ] இதற்குப் பிறகு உள்கட்டமைப்பு மாறாமல் உள்ளது: `azd deploy`
 
-**கற்றல் முடிவு**: குறியீடு மாற்றங்களுக்கு `azd deploy` என்பது `azd up`-ஐவிட 50-70% வேகமானது
+**கற்றல் விளைவு**: `azd deploy` உள்கட்டமைப்பு provisioning-ஐத் தவிர்க்கிறது. நிலையான வேக அதிகரிப்பு சதவீதம் என்று கருதாமல், அளந்த நேரங்களை ஒப்பிடுங்கள்.
 
-### பயிற்சி 2: தனிப்பயன் நிறுவல் ஹுக்-கள் (30 நிமிடங்கள்)
-**இலக்கு**: முன் மற்றும் பின்-நிறுவல் ஆட்டோமேஷன்களை செயல்படுத்துதல்
+### பயிற்சி 2: தனிப்பயன் Deployment Hooks (30 நிமிடங்கள்)
+**நோக்கம்**: Deployment-க்கு முந்தைய மற்றும் பிந்தைய தானியக்கத்தைச் செயல்படுத்துதல்
+
+**தொடக்கநிலை:** மேலே தொடங்கப்பட்ட `deployment-practice` திட்டம். அதை நீக்கியிருந்தால், குறியீடு மட்டும் deploy செய்வதைச் சோதிப்பதற்கு முன் மீண்டும் `azd up` இயக்கவும். கீழே உள்ள சரிபார்ப்பு, இல்லாத root `test:unit` script-ஐ அல்ல; API-யின் உண்மையான build script-ஐப் பயன்படுத்துகிறது. Template-இன் API சோதனைகளுக்கு உள்ளமைக்கப்பட்ட தரவுத்தள அணுகல் தேவை; அவை தனிமைப்படுத்தப்பட்ட unit சோதனைகள் அல்ல.
 
 ```bash
-# பதிவேற்றத்திற்கு முன் சரிபார்ப்பு ஸ்கிரிப்டை உருவாக்கவும்
+# Create pre-deploy validation script
 mkdir -p scripts
 cat > scripts/pre-deploy-check.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "⚠️ Running pre-deployment checks..."
 
-# சோதனைகள் வெற்றியாக முடிந்ததா என்பதைச் சரிபார்க்கவும்
-if ! npm run test:unit; then
-    echo "❌ Tests failed! Aborting deployment."
+# Install API dependencies and check its actual lint/TypeScript build
+npm --prefix src/api ci
+if ! npm --prefix src/api run build; then
+    echo "❌ Build validation failed! Aborting deployment."
     exit 1
 fi
 
-# commit செய்யப்படாத மாற்றங்கள் உள்ளதா என்பதைச் சரிபார்க்கவும்
+# Check for uncommitted changes
 if [[ -n $(git status -s) ]]; then
     echo "⚠️ Warning: Uncommitted changes detected"
 fi
@@ -812,14 +802,15 @@ EOF
 
 chmod +x scripts/pre-deploy-check.sh
 
-# பதிவேற்றத்திற்கு பின் ஸ்மோக் பரிசோதனையை உருவாக்கவும்
+# Create post-deploy smoke test
 cat > scripts/post-deploy-test.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "💨 Running smoke tests..."
 
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
 
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Health check passed!"
 else
     echo "❌ Health check failed!"
@@ -831,8 +822,11 @@ EOF
 
 chmod +x scripts/post-deploy-test.sh
 
-# azure.yaml கோப்பில் ஹூக்குகளைச் சேர்க்கவும்
-cat >> azure.yaml << 'EOF'
+# Merge the following into the EXISTING azure.yaml using your editor.
+# If hooks already exists, merge its children; never append a duplicate YAML key.
+```
+
+```yaml
 
 hooks:
   predeploy:
@@ -842,23 +836,26 @@ hooks:
   postdeploy:
     shell: sh
     run: ./scripts/post-deploy-test.sh
-EOF
+```
 
-# ஹூக்குகளுடன் பதிவேற்றத்தை சோதிக்கவும்
+```bash
+# Test deployment with hooks
 azd deploy
 ```
 
-**வெற்றி அளவுகோல்கள்:**
-- [ ] முன்-வழங்கல் ஸ்கிரிப்ட் deployக்கு முன் இயங்க வேண்டும்
-- [ ] சோதனைகள் தோல்வியடைந்தால் நிறுவல் நிறுத்தப்பட வேண்டும்
-- [ ] பின்-வழங்கல் smoke test ஆரோக்கியத்தை சரிபார்க்கும்
-- [ ] ஹுக்-கள் சரியான ஒழுங்கில் இயங்க வேண்டும்
+**வெற்றிக்கான அளவுகோல்கள்:**
+- [ ] Deploy-க்கு முந்தைய script, deployment-க்கு முன் இயங்குகிறது
+- [ ] Build சரிபார்ப்பு தோல்வியடைந்தால் deployment நிறுத்தப்படுகிறது
+- [ ] Deploy-க்குப் பிந்தைய smoke test, நலநிலையைச் சரிபார்க்கிறது
+- [ ] Hooks சரியான வரிசையில் இயங்குகின்றன
 
-### பயிற்சி 3: பல-சூழல் வழங்கல் யுக்தி (45 நிமிடங்கள்)
-**இலக்கு**: படி-அடிப்படையிலான வழங்கல் பணிமுறை செயல்படுத்துதல் (dev → staging → production)
+### பயிற்சி 3: பல சூழல் Deployment உத்தி (45 நிமிடங்கள்)
+**நோக்கம்**: கட்டப்படியான deployment பணிப்பாய்வைச் செயல்படுத்துதல் (dev → staging → production)
+
+**தொடக்க நிலை:** அதே தொடக்கநிலையிலேயே உள்ள todo திட்டத்துடன் `jq`. கீழே உள்ள சூழல்களை உண்மையான subscription/இருப்பிட மதிப்புகளுடன் உருவாக்கவும் (அமைக்கவும் `AZURE_SUBSCRIPTION_ID`/`AZURE_LOCATION` ஒவ்வொன்றிலும்) **முன்** no-prompt பணிச்சூழலைத் தொடங்குவதற்கு. விடுபட்ட மதிப்புகளைத் தானாக உருவாக்குவதற்குப் பதிலாக, இது வேண்டுமென்றே தோல்வியடைகிறது. உண்மையான production subscription-ஐப் பயன்படுத்தாமல், தற்காலிகப் பயிற்சி சூழல்களை மட்டுமே பயன்படுத்தவும்.
 
 ```bash
-# டெப்ளாய்மெண்ட் ஸ்கிரிப்டை உருவாக்கு
+# Create deployment script
 cat > deploy-staged.sh << 'EOF'
 #!/bin/bash
 set -e
@@ -866,25 +863,25 @@ set -e
 echo "🚀 Staged Deployment Workflow"
 echo "=============================="
 
-# படி 1: dev-க்கு டெப்ளாய் செய்
+# Step 1: Deploy to dev
 echo "
 🛠️ Step 1: Deploying to development..."
 azd env select dev
 azd up --no-prompt
 
 echo "Running dev tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# படி 2: staging-க்கு டெப்ளாய் செய்
+# Step 2: Deploy to staging
 echo "
 🔍 Step 2: Deploying to staging..."
 azd env select staging
 azd up --no-prompt
 
 echo "Running staging tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# படி 3: production-க்கான கைமுறை ஒப்புதல்
+# Step 3: Manual approval for production
 echo "
 ✅ Dev and staging deployments successful!"
 read -p "Deploy to production? (yes/no): " confirm
@@ -896,7 +893,7 @@ if [[ $confirm == "yes" ]]; then
     azd up --no-prompt
     
     echo "Running production smoke tests..."
-    curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+    curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
     
     echo "
 ✅ Production deployment completed!"
@@ -907,74 +904,90 @@ EOF
 
 chmod +x deploy-staged.sh
 
-# சூழல்களை உருவாக்கு
-azd env new dev
-azd env new staging
-azd env new production
+# Create environments
+# Reuse existing dev if you completed Exercise 1; create unused environments
+azd env select dev
+azd env new staging --subscription "<subscription-id>" --location eastus2
+azd env new production --subscription "<subscription-id>" --location eastus2
 
-# ஸ்டேஜ் செய்யப்பட்ட டெப்ளாய்மெண்டை இயக்கு
+# Run staged deployment
 ./deploy-staged.sh
+
+# After verification, delete each disposable deployment (review prompts)
+azd down --environment dev
+azd down --environment staging
+azd down --environment production
 ```
 
-**வெற்றி அளவுகோல்கள்:**
-- [ ] Dev சூழல் வெற்றிகரமாக நிறுவப்பட்டது
-- [ ] Staging சூழல் வெற்றிகரமாக நிறுவப்பட்டது
-- [ ] உற்பத்திக்கான மானிய அனுமதி தேவை
-- [ ] அனைத்து சூழல்களுக்கும் வேலை செய்கின்ற ஆரோக்கிய சோதனைகள் இருக்க வேண்டும்
-- [ ] தேவையானால் மீள்பின்னுக்கு திரும்ப முடியும்
+**வெற்றிக்கான அளவுகோல்கள்:**
+- [ ] Dev சூழல் வெற்றிகரமாகப் பயன்படுத்தப்படுகிறது
+- [ ] Staging சூழல் வெற்றிகரமாகப் பயன்படுத்தப்படுகிறது
+- [ ] Production-க்கு கைமுறை ஒப்புதல் தேவை
+- [ ] அனைத்து சூழல்களிலும் செயல்படும் health checks உள்ளன
+- [ ] தேவைப்பட்டால் முந்தைய நிலைக்குத் திரும்ப முடியும்
 
-### பயிற்சி 4: மீள்கட்டமைப்பு யுக்தி (25 நிமிடங்கள்)
-**இலக்கு**: Git பயன்படுத்தி நிறுவல் மீள்கட்டமைப்பை செயல்படுத்தி சோதனை செய்தல்
+### பயிற்சி 4: Rollback உத்தி (25 நிமிடங்கள்)
+**குறிக்கோள்**: Git-ஐப் பயன்படுத்தி deployment rollback-ஐச் செயல்படுத்திச் சோதிக்கவும்
+
+**தொடக்க நிலை:** அடிப்படை மூலக் குறியீடு அனைத்தும் commit செய்யப்பட்டு, Git பணிக் கோப்பு நிலை சுத்தமாகவும், தற்காலிகமாக உள்ளமைக்கப்பட்ட சூழலும் கொண்ட todo template-இன் தனிமைப்படுத்தப்பட்ட பயிற்சி checkout. உண்மையான production திட்டத்தில் வேண்டுமென்றே தோல்விகளை ஏற்படுத்தாதீர்கள். `APP_VERSION` கீழே உள்ளவை, அவற்றை நீங்கள் வெளிப்படையாக app-இல் இணைக்காவிட்டால், பதிவேட்டுப் பராமரிப்புக்காக மட்டுமே.
 
 ```bash
-# v1 ஐ வெளியிடு
+# Deploy v1
 azd env set APP_VERSION "1.0.0"
 azd up
 
-# v1 கமிட் ஹாஷை சேமிக்கவும்
+# Save v1 commit hash
 V1_COMMIT=$(git rev-parse HEAD)
 echo "v1 commit: $V1_COMMIT"
 
-# பின்னிணைப்பு உடைக்கும் மாற்றத்துடன் v2 ஐ வெளியிடு
-echo "throw new Error('Intentional break')" >> src/api/src/server.js
-git add . && git commit -m "v2 with intentional break"
+# Deploy v2 with breaking change
+echo "throw new Error('Intentional break');" >> src/api/src/index.ts
+git add src/api/src/index.ts
+git commit -m "v2 with intentional break"
 azd env set APP_VERSION "2.0.0"
-azd deploy
+DEPLOY_FAILED=false
+azd deploy api || DEPLOY_FAILED=true
 
-# தோல்வியை கண்டறிந்து முந்தைய நிலைக்கு திரும்புக
-if ! curl -f $(azd show --output json | jq -r '.services.api.endpoint')/health; then
+# Detect failure and rollback
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+if [ "$DEPLOY_FAILED" = true ] || ! curl -f "$API_URL/lists"; then
     echo "❌ v2 deployment failed! Rolling back..."
     
-    # git பயன்படுத்தி முந்தைய நிலைக்கு திரும்புக
+    # Rollback using git
     git revert HEAD --no-edit
     
-    # சூழலை முந்தைய நிலையில் திரும்புக
+    # Rollback environment
     azd env set APP_VERSION "1.0.0"
     
-    # v1 ஐ மீண்டும் வெளியிடு
-    azd deploy
+    # Redeploy v1
+    azd deploy api
+    curl --fail "$API_URL/lists"
     
     echo "✅ Rolled back to v1.0.0"
 fi
+
+# Clean up the disposable deployment when finished
+azd down
 ```
 
-**வெற்றி அளவுகோல்கள்:**
-- [ ] நிறுவல் தோல்விகளை கண்டறிய முடியும்
-- [ ] மீள்கட்டமைப்பு ஸ்கிரிப்ட் தானாக இயக்கப்படும்
-- [ ] செயலி செயல்பாடான நிலைக்கு மறு திரும்பும்
-- [ ] மீள்கட்டமைப்பிற்குப் பிறகு ஆரோக்கிய சோதனைகள் பாஸ் ஆகும்
+**வெற்றிக்கான அளவுகோல்கள்:**
+- [ ] deployment தோல்விகளைக் கண்டறிய முடியும்
+- [ ] rollback script தானாக இயங்குகிறது
+- [ ] பயன்பாடு செயல்படும் நிலைக்குத் திரும்புகிறது
+- [ ] rollback-க்குப் பிறகு health checks வெற்றிகரமாகின்றன
 
-## 📊 நிறுவல் அளவுகோல் கண்காணித்தல்
+## 📊 Deployment அளவீடுகளைக் கண்காணித்தல்
 
-### உங்கள் நிறுவல் செயல்திறனை கண்காணிக்கவும்
+### உங்கள் Deployment செயல்திறனைக் கண்காணிக்கவும்
 
 ```bash
-# நிறுவுதல் அளவுகோல்கள் ஸ்கிரிப்டை உருவாக்கவும்
+# Create deployment metrics script
 cat > track-deployment.sh << 'EOF'
 #!/bin/bash
 START_TIME=$(date +%s)
 
 azd deploy "$@"
+DEPLOY_STATUS=$?
 
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
@@ -986,28 +999,29 @@ echo "Timestamp: $(date)"
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)"
 echo "Services: $(azd show --output json | jq -r '.services | keys | join(", ")')"
 
-# கோப்பில் பதிவு செய்யவும்
-echo "$(date +%Y-%m-%d,%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+# Log to file
+echo "$(date +%Y-%m-%dT%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+exit "$DEPLOY_STATUS"
 EOF
 
 chmod +x track-deployment.sh
 
-# இதைப் பயன்படுத்தவும்
+# Use it
 ./track-deployment.sh
 ```
 
-**உங்கள் அளவுகோல்களை பகுப்பாய்வு செய்யுங்கள்:**
+**உங்கள் அளவீடுகளைப் பகுப்பாய்வு செய்யவும்:**
 ```bash
-# வினியோக வரலாற்றை பார்க்கவும்
+# View deployment history
 cat deployment-metrics.csv
 
-# சராசரி வினியோக நேரத்தை கணக்கிடவும்
+# Calculate average deployment time
 awk -F',' '{sum+=$2; count++} END {print "Average: " sum/count "s"}' deployment-metrics.csv
 ```
 
 ## கூடுதல் ஆதாரங்கள்
 
-- [Azure Developer CLI Deployment Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Azure Developer CLI Deployment வழிகாட்டி](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
 - [Azure App Service Deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
 - [Azure Container Apps Deployment](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
 - [Azure Functions Deployment](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
@@ -1016,7 +1030,7 @@ awk -F',' '{sum+=$2; count++} END {print "Average: " sum/count "s"}' deployment-
 
 **வழிசெலுத்தல்**
 - **முந்தைய பாடம்**: [உங்கள் முதல் திட்டம்](../chapter-01-foundation/first-project.md)
-- **அடுத்த பாடம்**: [வளங்கள் உருவாக்குதல்](provisioning.md)
+- **அடுத்த பாடம்**: [வளங்களை வழங்குதல்](provisioning.md)
 
 ---
 

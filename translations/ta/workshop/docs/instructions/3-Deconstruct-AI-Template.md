@@ -1,6 +1,7 @@
 # 3. ஒரு டெம்ப்ளேட்டை உடைக்கவும்
 
-!!! tip "இந்த மாட்யூல் முடிவில் நீங்கள் இந்த பணிகளைக் காணலாம்"
+> [!TIP]
+> **இந்தப் பாடத்தொகுதியின் முடிவில், உங்களால் செய்ய முடியும்:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

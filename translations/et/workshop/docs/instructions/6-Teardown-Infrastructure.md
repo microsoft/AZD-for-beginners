@@ -1,6 +1,7 @@
-# 6. Infrastruktuuri demonteerimine
+# 6. Taristu kasutusest kõrvaldamine
 
-!!! tip "Selle mooduli lõpuks oskad sa"
+> [!TIP]
+> **SELLE MOODULI LÕPUKS OSKAD:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Boonusülesanded
+## Boonusharjutused
 
-Enne projekti demonteerimist võta paar minutit, et teha mõningaid avatud uurimisharjutusi.
+Enne projekti mahavõtmist võta mõni minut aega, et omal käel uurida.
 
-!!! info "Proovi neid uurimissuuniseid"
+> [!NOTE]
+> **Proovi neid uurimisülesandeid**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Enne projekti demonteerimist võta paar minutit, et teha mõningaid avatud uurim
 
 ---
 
-## Infrastruktuuri keelamine
+## Taristu kasutusest kõrvaldamine
 
-!!! warning "Kui sa täitsid ka GA hostitud agendi harjutuse"
+> [!WARNING]
+> **Kui täitsid ka GA hostitud agendi harjutuse**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Infrastruktuuri demonteerimine on sama lihtne kui:
+1. Taristu mahavõtmine on lihtne:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Kinnita valitud keskkond ja vaata üle kustutamist vajavad ressursid. See eemaldab Azure'i ressursid ja võib andmeid hävitada. Hoia selle õppeprotsessi jaoks kinnituskäsk sees. Pärast lõpetamist näed sarnast väljundit:
+1. Kinnita valitud keskkond ja vaata üle kustutatavad ressursid. See eemaldab Azure'i ressursid ja võib andmed hävitada. Jäta kinnitusküsimus selle õppevoo jaoks alles. Kui toiming on lõpetatud, näed järgmiselaadset väljundit:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Enne projekti demonteerimist võta paar minutit, et teha mõningaid avatud uurim
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Kontrolli kustutamist portaalis ja vaata üle ressursid väljaspool juurutuse ulatust. Kuluraportid ja kvota uuendused võivad viibida. Kohalik `.azure` konfiguratsioon jääb alles, kui sa seda teadlikult ei eemalda.
+1. Kontrolli portaalis, kas kustutamine õnnestus, ja otsi ressursse, mis jäävad juurutuse ulatusest välja. Kulude aruandlus ja kvootide uuendamine võivad viibida. Kohalik `.azure` konfiguratsioon jääb alles, kui sa seda sõnaselgelt ei eemalda.
 
-1. `azd down --purge` taotleb lisaks toetatud pehmelt kustutatud ressursside püsivat kustutamist. Kasuta seda ainult siis, kui taastamine ei ole vajalik ja sa mõistad säilitamis- ja puhastuskaitsepoliitikaid. See ei taga kohe kvota vabastamist.
+1. `azd down --purge` taotleb lisaks toetatud pehme kustutamisega kustutatud ressursside jäädavat kustutamist. Kasuta seda ainult siis, kui taastamine pole vajalik ja mõistad säilitamis-/kustutuskaitse poliitikaid. See ei taga kvoodi kohest vabanemist.
 
-1. Ära juuruta uuesti ainult puhastuse kontrollimiseks. Hilisem sihilik `azd up` võib olemasolevaid kohalikke sisendeid kasutades ressursid taastada ning see toob taas kulud kaasa. Mudeli värskendused kasutavad tavaliselt toetatud provisioning`u muutusi, mitte demonteerimist.
+1. Ära juuruta uuesti ainult puhastamise kontrollimiseks. Hilisem tahtlik `azd up` võib allesjäänud kohalike sisendite põhjal ressursid uuesti luua ja sellega taas kulusid tekitada. Mudeli värskendamisel kasutatakse tavaliselt toetatud juurutusmuudatusi, mitte taristu mahavõtmist.
 
 ---
 

@@ -1,22 +1,24 @@
-# Kapitel 2: AI-Esimene Arendus
+# Peatükk 2: tehisintellektikeskne arendus
 
-**📚 Kursus**: [AZD Algajatele](../../README.md) | **⏱️ Kestus**: 4-5 tundi koos töötoaga | **⭐ Tase**: Kesktase
+**📚 Kursus**: [AZD algajatele](../../README.md) | **⏱Kestus**: 4–5 tundi, sealhulgas töötuba | **⭐ Keerukus**: Keskmine
 
 ---
 
 ## Ülevaade
 
-See peatükk keskendub AI-toega rakenduste juurutamisele kasutades Azure Developer CLI-d ja Microsoft Foundry teenuseid. Lihtsatest AI vestlusrakendustest kuni tööriistadega intelligentsete agentideni.
+Selles peatükis keskendutakse tehisintellektil põhinevate rakenduste juurutamisele Azure Developer CLI ja Microsoft Foundry teenuste abil. Alates lihtsatest tehisintellekti vestlusrakendustest kuni tööriistu kasutavate intelligentsete agentideni.
 
-> **Väljalaske ülevaade (2026-11-04):** AI CLI juhised on kontrollitud avaldatud `azd` `1.37.2`, `azure.ai.agents` `1.0.0-beta.23` ja `azure.ai.evaluations` `1.0.0-beta.2` dokumentatsiooni/allika vastu. Kasuta `azd >= 1.37.0` kombineeritud töövoo jaoks. Hinnangud kasutavad nüüd eraldi `azd ai eval` nimeruumi; vt [väljalaske muudatusi ja migratsioonijuhiseid](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). See ei ole reaalajas juurutuse valideerimine.
+> **Foundry üldkättesaadavuse uuendus (2026-11-09):** Kogu `microsoft.foundry` 1.0 komplekt on [üldkättesaadav](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kasuta `azd >= 1.37.0`; hindamised tuleb endiselt eraldi installida. [Majutatud agendi juhend](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) käsitleb kohalikku testimist Agent Inspectoriga ja koodi kaugjuurutamist. See on dokumentatsiooni ülevaatus, mitte juurutuse reaalajas valideerimine; valikulised eelversiooni funktsioonid säilitavad oma staatuse.
 
 ## Õpieesmärgid
 
-Selle peatüki lõpetamisel saad:
-- Juurutada AI rakendusi eelpõhjustatud AZD mallide abil
-- Mõista Microsoft Foundry integreerimist AZD-ga
-- Seadistada ja kohandada AI agente koos tööriistadega
-- Juurutada RAG (otsingupõhine genereerimine) rakendusi
+Selle peatüki läbimise järel oskad:
+- Juurutada tehisintellektirakendusi AZD valmismallide abil
+- Mõista Microsoft Foundry ja AZD integratsiooni
+- Installida üldkättesaadava komplekti ning testida majutatud agenti kohapeal enne selle lähtekoodi Foundrysse juurutamist
+- Tutvuda `azure.yaml`hindamisvaradega ning uue ja taaskasutatava projekti puhastamisega
+- Konfigureerida ja kohandada tööriistadega tehisintellekti agente
+- Juurutada RAG-i (otsinguga täiendatud genereerimise) rakendusi
 
 ---
 
@@ -24,16 +26,18 @@ Selle peatüki lõpetamisel saad:
 
 | # | Õppetund | Kirjeldus | Aeg |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integratsioon](microsoft-foundry-integration.md) | Ühenda AZD Foundry teenustega | 30 min |
-| 2 | [AI Agendi Juhend](agents.md) | Juuruta tööriistadega intelligentsed agendid | 45 min |
-| 3 | [AI Mudeli Juurutamine](ai-model-deployment.md) | Juuruta ja seadista AI mudeleid | 30 min |
-| 4 | [AI Töötuba](ai-workshop-lab.md) | Praktiline: Uuri malli ja planeeri üleminek | 2-3 tundi |
+| 1 | [Microsoft Foundry integratsioon](microsoft-foundry-integration.md) | Üldkättesaadav komplekt, majutatud agendi kohalikust keskkonnast pilve viimise töövoog ja hindamised | 60 min |
+| 2 | [Tehisintellekti agentide juhend](agents.md) | Juuruta tööriistadega intelligentseid agente | 45 min |
+| 3 | [Tehisintellekti mudeli juurutamine](ai-model-deployment.md) | Juuruta ja konfigureeri tehisintellekti mudeleid | 30 min |
+| 4 | [Tehisintellekti töötuba](ai-workshop-lab.md) | Praktiline töö: uuri malli ja kavanda selle teisendamist | 2–3 tundi |
 
 ---
 
-## 🚀 Kiire Algus
+## 🚀 Kiiralustus
 
-Vali üks variant uues tühjas kataloogis. Järgnev `.` initsialiseerib praeguse kataloogi; muidu võib AZD luua alamkataloogi ilma töökataloogi muutmata.
+Vali uues tühjas kataloogis üks võimalus. Lõpus olev `.` initsialiseerib praeguse kataloogi; muul juhul saab AZD luua alamkataloogi, muutmata sinu kesta praegust töökataloogi.
+
+Selle jaoks, et kasutada **üldkättesaadava majutatud agendi koodi juurutamise töövoogu**, alusta [juhendatud läbikäigust](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Selleks on vaja AZD versiooni 1.37.0 või uuemat, ajakohast uvi, Pythonit 3.13 või uuemat, Foundry õigusi ja mudeli kvooti. Allolevad täielikud rakendusemallid on alternatiivid, mitte selle juhendi eeltingimused.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -51,45 +55,45 @@ azd up
 
 ---
 
-## 🤖 Esiletõstetud AI Mallid
+## 🤖 Esiletõstetud tehisintellektimallid
 
 | Mall | Kirjeldus | Teenused |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG vestlus viidetega | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI agent koos tööriistadega | AI Agendi Teenus |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Põhiline AI vestlus | OpenAI + Container Apps |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG-vestlus viidetega | OpenAI + AI Search |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Tööriistadega tehisintellekti agent | AI Agent Service |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Lihtne tehisintellekti vestlus | OpenAI + Container Apps |
 
 ---
 
-## 💰 Kulu Teadlikkus
+## 💰 Kuludega arvestamine
 
-Need on illustratiivsed vahemikud, mitte hinnapakkumised ega limiidid; mudeli liiklus, Search/compute SKUd, regioon ja valikulised funktsioonid võivad neist üle minna. Vaata oma valitud näidise praegust hinnajuhendit enne ressursside loomist.
+Need on näitlikud vahemikud, mitte hinnapakkumised ega ülempiirid; mudeli kasutus, Searchi/arvutusressursside SKU-d, piirkond ja valikulised funktsioonid võivad kulusid suurendada. Enne ressursside loomist vaata üle valitud näidise kehtivad hinnastamisjuhised.
 
-| Keskkond | Hinnanguline kuumakse |
+| Keskkond | Hinnanguline kuukulu |
 |-------------|----------------------|
 | Arendus | $80-150 |
-| Katsetus | $150-300 |
-| Tootmine | $300-3,500+ |
+| Testkeskkond | $150-300 |
+| Tootmiskeskkond | $300-3,500+ |
 
-**Nipp:** Käivita `azd down` pärast testimist kulude vältimiseks.
+**Puhastamine:** Vaata üle `azd down` enne kinnitamist: äsja loodud Foundry projekti korral kustutab see ressursirühma ja kõik selle ressursid. Taaskasutatava Foundry projekti korral jätab see projekti ja agendi ressursid alles; järgi [juhendis toodud puhastamisjuhiseid](microsoft-foundry-integration.md#7-clean-up-deliberately) soovimatute ressursside eraldi eemaldamiseks.
 
 ---
 
-## 🔗 Navigatsioon
+## 🔗 Navigeerimine
 
 | Suund | Peatükk |
 |-----------|---------|
-| **Eelmine** | [Peatükk 1: Alus](../chapter-01-foundation/README.md) |
-| **Järgmine** | [Peatükk 3: Seadistus](../chapter-03-configuration/README.md) |
-| **Hüppa** | [Peatükk 8: Tootmismustrid](../chapter-08-production/README.md) |
+| **Eelmine** | [Peatükk 1: Alused](../chapter-01-foundation/README.md) |
+| **Järgmine** | [Peatükk 3: Konfigureerimine](../chapter-03-configuration/README.md) |
+| **Jäta vahele** | [Peatükk 8: Tootmismustrid](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Seotud Ressursid
+## 📖 Seotud materjalid
 
-- [AI Tõrkeotsing](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Tootmise AI Tavad](../chapter-08-production/production-ai-practices.md)
-- [Rakenduse Insights](../chapter-06-pre-deployment/application-insights.md)
+- [Tehisintellekti tõrkeotsing](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Tehisintellekti kasutamise head tavad tootmiskeskkonnas](../chapter-08-production/production-ai-practices.md)
+- [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
 

@@ -1,27 +1,27 @@
-# Tootmise AI töökoormuse parimad tavad koos AZD-ga
+# Tootmiskeskkonna AI-töökoormuste head tavad AZD-ga
 
-**Peatüki navigeerimine:**
-- **📚 Kursuse avaleht**: [AZD Algajatele](../../README.md)
-- **📖 Praegune peatükk**: Peatükk 8 - Tootmine & Ettevõtte mustrid
-- **⬅️ Eelmine peatükk**: [Peatükk 7: Rikkeotsing](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Ka seotud**: [AI töötuba labor](../chapter-02-ai-development/ai-workshop-lab.md)
-- **🎯 Kursuse lõpetamine**: [AZD Algajatele](../../README.md)
+**Peatükkide navigeerimine:**
+- **📚 Kursuse avaleht**: [AZD algajatele](../../README.md)
+- **📖 Praegune peatükk**: Peatükk 8 – tootmis- ja ettevõttemustrid
+- **⬅️ Eelmine peatükk**: [Peatükk 7: tõrkeotsing](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ Seotud peatükk**: [AI-töötoa labor](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Kursus läbitud**: [AZD algajatele](../../README.md)
 
 ## Ülevaade
 
-See juhend selgitab tootmise AI disainimustreid Azure Developer CLI (AZD) abil. See on disainiviide, mitte otse kasutatav rakendus ega tootmise sertifikaat.
+See juhend selgitab Azure Developer CLI abil loodavate tootmiskeskkonna AI-lahenduste kujundusmustreid (AZD). See on kujundusjuhend, mitte juurutatav rakendus ega tootmiskeskkonna sertifikaat.
 
-**Näite piirid:** Kui pole selgesõnaliselt öeldud, et lõplik, eeldavad Bicepi fragmendid malle sisaldava malli parameetreid ja viidatud ressursse. Need jätavad välja hostipildid / plaanid, identiteedid, rolli määramised, DNS, väljundid ja muu vajaliku integratsiooni. YAML teenuse tee ja hook/test skriptid on illustreerivad failid, mida luua **omaenda rakenduses**; neid see kursus ei paku. Kasutage töötavat AZD näidist baasil, kompileerige kogu infrastruktuur ja testige seda isoleeritud keskkonnas enne tootmisse minekut.
+**Näidete piirangud:** Kui pole sõnaselgelt öeldud, et näide on terviklik, eeldavad Bicepi koodilõigud parameetreid ja viidatud ressursse ümbritsevast mallist. Näidetest on välja jäetud hosti tõmmised/plaanid, identiteedid, rollimäärangud, DNS, väljundid ja muu vajalik integratsioon. YAML-i teenuseteed ja hook-ide/testskriptid on näitlikud failid, mis tuleb luua **oma rakenduses**; neid kursus ei sisalda. Kasuta alusena töötavat AZD näidet, kompileeri kogu taristu ja testi seda enne tootmiskeskkonda viimist isoleeritud keskkonnas.
 
-## Käesolevad peamised väljakutsed
+## Käsitletavad peamised probleemid
 
-Levinud tootmise küsimused hõlmavad mitme teenuse juurutamist, identiteedi ja saladuste haldamist, skaleerimist, kulude kontrolli ja jälgimist. Siin ei väideta mõõdetud esinemissagedust.
+Levinud tootmiskeskkonna murekohad on mitme teenuse juurutamine, identiteedi- ja saladuste haldus, skaleerimine, kulude juhtimine ning seire. Siin ei väideta, kui sageli neid esineb.
 
-## Tootmise AI arhitektuurimustrid
+## Tootmiskeskkonna arhitektuurimustrid AI jaoks
 
-### Muster 1: Mikroteenuste AI arhitektuur
+### Muster 1: mikroteenustel põhinev AI-arhitektuur
 
-**Millal kasutada**: keerulised AI rakendused mitme võimekusega
+**Millal kasutada**: Keerukad, mitme funktsiooniga AI-rakendused
 
 ```mermaid
 graph TD
@@ -34,7 +34,7 @@ graph TD
     Text --> DocIntel[Document Intelligence]
 ```
 
-**AZD rakendus**:
+**AZD juurutamine**:
 
 ```yaml
 # azure.yaml
@@ -57,9 +57,9 @@ services:
     host: containerapp
 ```
 
-### Muster 2: Sündmuspõhine AI töötlemine
+### Muster 2: sündmustepõhine AI-töötlus
 
-**Millal kasutada**: kogumisprotsessid, dokumendianalüüs, asünkroonsed töövood
+**Millal kasutada**: Pakktöötlus, dokumentide analüüs, asünkroonsed töövood
 
 ```bicep
 // Event Hub for AI processing pipeline
@@ -106,48 +106,48 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
 }
 ```
 
-See loob nimi-ruumi fragmente, mitte seotud sõlmi, järjekordi, tellimusi ega Functions käivitaid. Käivitatav Function vajab ka hostimiskava, jooksutamiskeskkonna/salvestuskonfiguratsiooni, ühendatud identiteeti, RBAC-i ja võrguühendust. Key Vault'i viide vajab luba saladuse lugemiseks; otse lõpp-punkti URL ei ole volitus.
+See loob nimeruumide fragmendid, mitte keskused, järjekorrad, tellimused ega Functioni käivitajad. Käivitatav Function vajab ka majutusplaani, käituskeskkonda/salvestusruumi konfiguratsiooni, sellega seotud identiteeti, RBAC-i ja võrgupääsu. Key Vaulti viide vajab saladuse lugemisõigust; lõpp-punkti URL ise pole mandaat.
 
-## Mõtlemine AI Agendi tervise üle
+## AI-agendi seisundi jälgimine
 
-Kui traditsiooniline veebirakendus rikub, on sümptomid tuttavad: lehte ei laadita, API tagastab vea või juurutus ebaõnnestub. AI-põhised rakendused võivad rikkuda samu viise — kuid ka käituda peenemal moel, mis ei tekita ilmseid veateateid.
+Kui tavaline veebirakendus tõrgub, on sümptomid tuttavad: leht ei laadi, API tagastab vea või juurutamine nurjub. AI-põhised rakendused võivad tõrkuda samadel viisidel, kuid neil võib esineda ka peenemaid probleeme, mis ei anna selgeid veateateid.
 
-See jaotis aitab teil luua vaimset mudelit AI töökoormuste jälgimiseks, et teada, kuhu vaadata, kui asjad ei tundu korras.
+See jaotis aitab sul luua AI-töökoormuste seireks mõttemudeli, et teaksid, kust otsida, kui miski ei paista korras olevat.
 
-### Kuidas Agendi tervis erineb traditsioonilise rakenduse tervisest
+### Mille poolest erineb agendi seisundi jälgimine tavapärase rakenduse omast
 
-Traditsioonilised rakendused võivad samuti kogeda peent õigsuse rikkeid. AI agent lisab tavapärasele kättesaadavuse ja õigsuse muredele deterministliku vastuse kvaliteedi. Mõelge agendi tervisele kahel kihil:
+Ka tavarakendustes võib esineda peeneid korrektsusprobleeme. AI-agent lisab tavapärastele kättesaadavuse ja korrektsuse probleemidele vastuste kvaliteedi mittedeterministlikkuse. Käsitle agendi seisundit kahe kihina:
 
-| Kiht | Mida jälgida | Kuhu vaadata |
+| Kiht | Mida jälgida | Kust vaadata |
 |-------|--------------|---------------|
-| **Infrastruktuuri tervis** | Kas teenus töötab? Kas ressursid on ette nähtud? Kas lõpp-punktid on kättesaadavad? | `azd monitor`, Azure Portaali ressursi tervis, konteineri/rakenduse logid |
-| **Käitumise tervis** | Kas agent vastab täpselt? Kas vastused on aegsad? Kas mudelit kutsutakse õigesti? | Application Insights jäljed, mudelikutse latentsusmõõdikud, vastuse kvaliteedi logid |
+| **Taristu seisund** | Kas teenus töötab? Kas ressursid on ette valmistatud? Kas lõpp-punktid on kättesaadavad? | `azd monitor`, Azure Portali ressursi seisund, konteineri/rakenduse logid |
+| **Käitumise seisund** | Kas agent vastab täpselt? Kas vastused saabuvad õigel ajal? Kas mudelit kutsutakse õigesti? | Application Insightsi jäljed, mudelikutse latentsusmõõdikud, vastuste kvaliteedi logid |
 
-Infrastruktuuri tervis on tuttav — see on sama iga azd rakenduse puhul. Käitumise tervis on AI töökoormuste uus kiht.
+Taristu seisund on tuttav – see on sama mis mis tahes azd-rakenduse puhul. Käitumise seisund on uus kiht, mille AI-töökoormused kaasa toovad.
 
-### Kuhu vaadata, kui AI rakendused ei käitu oodatult
+### Kust otsida, kui AI-rakendused ei käitu ootuspäraselt
 
-Kui teie AI rakendus ei tooda oodatud tulemusi, siin on kontseptuaalne kontrollnimekiri:
+Kui sinu AI-rakendus ei anna oodatud tulemusi, kasuta seda mõttelist kontroll-loendit:
 
-1. **Alustage põhitõdedest.** Kas rakendus töötab? Kas pääseb sõltuvusteni? Kontrollige `azd monitor` ja ressursi tervist nagu iga rakenduse puhul.
-2. **Kontrollige mudeli ühendust.** Kas teie rakendus kutsub edukalt AI mudelit? Ebaõnnestunud või aegunud mudelikutsed on kõige sagedasemad AI rakenduse probleemide põhjus ja ilmnevad rakenduse logides.
-3. **Uurige sisendeid ja alustamist turvaliselt.** Valed vastused võivad tuleneda andmete tõmbest, juhistest, mudeli piirangutest või tööriista täitmisest. Kasutage juurdepääsupiiranguga, tsenseeritud diagnostikandmeid; ärge lubage tootmises suvalist promptide/vastuste logimist.
-4. **Vaadake vastuse latentsust.** AI mudelikutsed on aeglasemad kui tavapärased API kutsed. Kui rakendus tundub aeglane, kontrollige, kas mudeli vastuseajad on pikenenud — see võib viidata piirangutele, mahupiiridele või piirkonna tasandi tihedusele.
-5. **Jälgige kulumärke.** Ootamatud tõusud tokeni kasutuses või API kutsudes võivad viidata lõksele, valesti konfigureeritud promptile või liigsetele kordustele.
+1. **Alusta põhitõdedest.** Kas rakendus töötab? Kas see pääseb sõltuvustele ligi? Kontrolli `azd monitor` ja ressursi seisundit nagu mis tahes rakenduse puhul.
+2. **Kontrolli mudeliühendust.** Kas rakendus kutsub AI-mudelit edukalt? Nurjunud või aegunud mudelikutsed on AI-rakenduste probleemide kõige levinum põhjus ja need kajastuvad rakenduse logides.
+3. **Kontrolli sisendeid ja maandamist turvaliselt.** Valed vastused võivad tuleneda otsingust, juhistest, mudeli piirangutest või tööriista käivitamisest. Kasuta juurdepääsuga piiratud ja tundlikust infost puhastatud diagnostikaandmeid; ära luba tootmiskeskkonnas valimatut viipade/ja vastuste logimist.
+4. **Vaata üle vastuste latentsus.** AI-mudeli kutsed on tavapärastest API-kutsetest aeglasemad. Kui rakendus tundub aeglane, kontrolli, kas mudeli vastamisajad on pikenenud – see võib viidata piirangutele, võimsuse puudujäägile või piirkondlikule ülekoormusele.
+5. **Jälgi kulusignaale.** Ootamatult suur tokenikasutus või API-kutsete arv võib viidata tsüklile, valesti seadistatud viibale või liigsetele korduskatsetele.
 
-Te ei pea kohe omandama jälgimistööriistade oskusi. Peamine on mõista, et AI rakendustel on täiendav käitumise kiht jälgimiseks ning azd sisseehitatud jälgimine (`azd monitor`) annab aluse mõlema kihi uurimiseks.
+Sa ei pea kohe vaatlustööriistu põhjalikult tundma õppima. Peamine on see, et AI-rakendustel on jälgimiseks veel üks käitumise kiht ning azd-i sisseehitatud seire (`azd monitor`) annab lähtepunkti mõlema kihi uurimiseks.
 
 ---
 
-## Turvalisuse parimad tavad
+## Turvalisuse head tavad
 
-### 1. Null usalduse turvamudel
+### 1. Null-usaldusel põhinev turvamudel
 
 **Rakendusstrateegia**:
-- Ühtegi teenus-teenuse vahelist suhtlust ilma autentimiseta
-- Kõik API kutsed kasutavad hallatud identiteete
-- Võrgu isolatsioon privaatsete lõpp-punktidega
-- Vähemõiguste ligipääsu kontrollid
+- Teenustevaheline suhtlus toimub ainult autentimisega
+- Kõik API-kutsed kasutavad hallatavaid identiteete
+- Võrgu isoleerimine privaatsete lõpp-punktidega
+- Vähimate õiguste põhimõttel põhinevad juurdepääsukontrollid
 
 ```bicep
 // Managed Identity for each service
@@ -168,9 +168,9 @@ resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-### 2. Turvaline saladuste haldamine
+### 2. Saladuste turvaline haldus
 
-**Key Vault integreerimise muster**:
+**Key Vaulti integratsioonimuster**:
 
 ```bicep
 // Key Vault with proper access policies
@@ -203,9 +203,9 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-Määrake jooksuaegne identiteet `Key Vault Secrets User` sobival ulatusel ja ühendada see hostiga; `enableRbacAuthorization` üksi ei anna ligipääsu. Eelistage OpenAI hallatud identiteedi autentimist koos `disableLocalAuth: true`. Vabatahtlik võti salajane on mõistlik ainult sihilikult võtmega lubatud konto puhul ning juurutuse juurde määratav põhiproovija vajab samuti õigust saladuste kirjutamiseks.
+Määra käituskeskkonna identiteedile `Key Vault Secrets User` sobiv ulatus ja seo see hostiga; `enableRbacAuthorization` üksi ei anna juurdepääsu. Eelista OpenAI autentimist hallatava identiteediga, kasutades `disableLocalAuth: true`. Valikuline võtmesaladus on mõistlik vaid siis, kui konto kasutab teadlikult võtit; ettevalmistusprotsessi identiteedil peab olema ka saladuste kirjutamise õigus.
 
-### 3. Võrgu turvalisus
+### 3. Võrguturve
 
 **Privaatse lõpp-punkti konfiguratsioon**:
 
@@ -265,13 +265,13 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-Privaatsetele lõpp-punktidele on tarvis ka privaatseid DNS tsoonirühmi / VNet linke ja rakenduse VNet integratsiooni. Need ei blokeeri automaatselt avalikku ligipääsu: keelake selgesõnaliselt AI konto avalik võrgupääs pärast privaatse ühenduse ja juurutuse ligipääsu valideerimist.
+Privaatsete lõpp-punktide jaoks on vaja ka privaatseid DNS-i tsoonirühmi/VNeti linke ja rakenduse VNeti integratsiooni. Need ei blokeeri avalikku juurdepääsu automaatselt: pärast privaatühenduse ja juurutuspääsu kontrollimist keela AI-konto avalik võrgupääs selgesõnaliselt.
 
 ## Jõudlus ja skaleerimine
 
 ### 1. Automaatse skaleerimise strateegiad
 
-**Konteinerirakenduste automaatne skaleerimine**:
+**Container Appsi automaatne skaleerimine**:
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -317,7 +317,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 ### 2. Vahemällu salvestamise strateegiad
 
-**Redis vahemälu AI vastustele**:
+**AI-vastuste Redis-vahemälu**:
 
 ```bicep
 // Legacy Azure Cache for Redis example (not recommended for new deployments)
@@ -344,11 +344,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 var cacheConnectionString = '${redisCache.properties.hostName}:6380,password=${redisCache.listKeys().primaryKey},ssl=True,abortConnect=False'
 ```
 
-Azure Cache for Redis Basic/Standard/Premium on [väljasuremise teel](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Uute disainide jaoks kasutage Azure Managed Redis koos dokumenteeritud SKU, identiteedi ja TLS konfiguratsiooniga, mitte ärge kopeerige seda pärandressurssi uude tootmissüsteemi. Ühendusstringi rida on mittetöötav kohatäitja, mitte volitus. Jaga vahemälu võtmeid autoriseerimise, mudeli/juhiste ja päringu versiooni järgi koos aegumisega; jagatud ainult päringute vahemälu võib avalikustada teise kasutaja andmeid.
+Azure Cache for Redis Basic/Standard/Premium on [kasutuselt kõrvaldamise teel](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Uute lahenduste puhul kasuta Azure Managed Redisit ja selle dokumenteeritud SKU-d, identiteedi- ning TLS-konfiguratsiooni, mitte ära kopeeri seda pärandressurssi uude tootmissüsteemi. Ühendusstringi rida on mittetoimiv kohatäitja, mitte mandaat. Jaga vahemälu võtmed autoriseerimise, mudeli/juhiste ja otsinguväljavõtte versiooni järgi ning määra neile aegumine; ainult päringul põhinev ühine vahemälu võib avaldada teise kasutaja andmeid.
 
-### 3. Koormuse tasakaalustamine ja liikluse juhtimine
+### 3. Koormuse tasakaalustamine ja liikluse haldamine
 
-**Rakenduse värav WAF-iga**:
+**Application Gateway koos WAF-iga**:
 
 ```bicep
 // Application Gateway with Web Application Firewall
@@ -384,15 +384,15 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
-See on osaline värava ressurss: tegelik juurutus vajab veel värava alamvõrgu/IP konfiguratsiooni, esikaardi IP sidumisi ja porte, TLS kuulajaid / sertifikaate, tagaotsa HTTP seadeid / probe, marsruutimise reegleid ja prioriteete ning läbivaadatud WAF poliitikat. TLS hostinimi / SNI ja autentimine peavad vastama Kontainerirakenduse tagaosale.
+See on osaline lüüsressurss: tegelik juurutus vajab ka lüüsi alamvõrku/IP-konfiguratsiooni, esiotsa IP-aadresse ja porte, TLS-i kuulareid/sertifikaate, taustserveri HTTP-sätteid/sonde, marsruutimisreegleid ja prioriteete ning üle vaadatud WAF-i poliitikat. TLS-i hostinimi/SNI ja autentimine peavad vastama Container Appsi taustserverile.
 
-## 💰 Kulu optimeerimine
+## 💰 Kulude optimeerimine
 
-### 1. Ressursside õige suuruse määramine
+### 1. Ressursside suuruse sobivaks valimine
 
 **Keskkonnapõhised konfiguratsioonid**:
 
-Need nimed on **illustreerivad kohandatud malli sisendid**, mitte automaatsed AZD seaded. Kaardistage igaüks `infra/main.parameters.json` / Bicep ja hosti konfiguratsiooni esmalt. Näiteks RAG näidis kasutab `AZURE_SEARCH_SERVICE_SKU` ja `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`, mitte allpool olevaid üldnimesid. Määrake konteinerirakenduste mälule toetatud ühik nagu `1Gi` tegelikus ressursis. Rakendage infrastruktuuri muudatused `azd up` või `azd provision` abil; `azd deploy` üksi ei rakenda Bicepi muudatusi.
+Need nimed on **näitlikud kohandatud mallide sisendid**, mitte automaatsed AZD sätted. Seo igaüks neist esmalt `infra/main.parameters.json`/Bicepi ja hosti konfiguratsiooniga. Näiteks kasutab RAG-i näidis `AZURE_SEARCH_SERVICE_SKU` ja `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`, mitte alltoodud üldisi nimesid. Määra Container Appsi mälule toetatud ühik, näiteks `1Gi` tegelikus ressursis. Rakenda taristumuudatused käsuga `azd up` või `azd provision`; `azd deploy` ei rakenda Bicepi muudatusi üksi.
 
 ```bash
 # Development environment
@@ -412,7 +412,7 @@ azd env set CONTAINER_CPU 2.0
 azd env set CONTAINER_MEMORY 4.0
 ```
 
-### 2. Kulude jälgimine ja eelarved
+### 2. Kulude seire ja eelarved
 
 ```bicep
 // Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
@@ -455,13 +455,13 @@ resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
 }
 ```
 
-Asendage näite saajad ja kontrollige ulatust / õigusi. Eelarve hoiatused kasutavad viivitusega arveldusandmeid ega kehtesta kulutuste limiiti.
+Asenda näidisadressaadid ja kontrolli ulatuse/õigusi. Eelarvehoiatused põhinevad viivitusega arveldusandmetel ega kehtesta kululimiiti.
 
-### 3. Tokeni kasutuse optimeerimine
+### 3. Tokenikasutuse optimeerimine
 
-**OpenAI kulu haldamine**:
+**OpenAI kuluhaldus**:
 
-See on UI eelvaate jaoks ainult märgipõhine heuristik, **mitte** mudeli tokeni-piiri valideerija. Tootmiskood peab kasutama mudelile sobivat tokeniseerijat ning arvestama süsteemijuhiste, tööriistade skeemide, ajaloo ja väljundieelarvega. Lükake tagasi ülemõõtu kasutaja sõnum, mitte ärge vaikselt katkestage seda.
+See on üksnes märgipõhine ligikaudne arvutus kasutajaliidese eelvaate jaoks, **mitte** mudeli tokenipiirangu kontrollija. Tootmiskood peab kasutama juurutatud mudelile sobivat tokeniseerijat ning arvestama süsteemijuhiste, tööriistade skeemide, vestlusajaloo ja väljundieelarvega. Liiga suur kasutaja sõnum tuleb tagasi lükata, mitte seda märkamatult kärpida.
 
 ```typescript
 // Application-level token optimization
@@ -495,9 +495,9 @@ class TokenOptimizer {
 }
 ```
 
-## Jälgimine ja nähtavus
+## Seire ja vaadeldavus
 
-### 1. Kõikehõlmav Application Insights
+### 1. Põhjalik Application Insightsi seadistus
 
 ```bicep
 // Application Insights with advanced features
@@ -542,9 +542,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 2. AI-spetsiifiline jälgimine
+### 2. AI-spetsiifiline seire
 
-**Kohandatud juhtpaneelid AI mõõdikute jaoks**:
+**AI-mõõdikute kohandatud armatuurlauad**:
 
 ```json
 {
@@ -572,9 +572,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-See JSON on rakenduse määratud visand, mitte importitav Azure portaali juhis. Tokeni/kulu päringud nõuavad, et teie rakendus väljastaks täpselt need kohandatud mõõdikud; AZD neid ei loo. Kohandage sõltuvuste filtreid vastavalt teie mudeli lõpp-punkti / intervalli nimedele.
+See JSON on rakenduse määratletud eskiis, mitte Azure Portali imporditav armatuurlaua skeem. Tokeni/kulupäringud eeldavad, et rakendus väljastab täpselt need kohandatud mõõdikud; AZD neid ei loo. Kohanda sõltuvuste filtreid vastavalt tegelikule mudeli lõpp-punktile/jälgede nimed.
 
-### 3. Terviseseire ja tööajas jälgimine
+### 3. Tervisekontrollid ja tööaja seire
 
 ```bicep
 // Application Insights availability tests
@@ -615,11 +615,11 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
 }
 ```
 
-## Katastroofi taastamine ja kõrge kättesaadavus
+## Taastamine avariist ja kõrge käideldavus
 
-Eelnev test eeldab olemasolevat App Service `webApp` ja Application Insights ressurssi. Standardseisundi testid on arveldatavad ja vajavad kättesaadavat lõpp-punkti; privaatseid rakendusi peab jälgima sobiva privaatse kavaga. URL ping testid on aegunud; kasutage [standardsed seisundi testid](https://learn.microsoft.com/azure/azure-monitor/app/availability).
+Eelnev test eeldab olemasolevat App Service'i `webApp` ja Application Insightsi ressurssi. Standardsete käideldavustestide eest tuleb maksta ning need nõuavad kättesaadavat lõpp-punkti; ainult privaatvõrgus olevad rakendused vajavad sobivat privaatset seirelahendust. URL-i pingitestid on aegunud; kasuta [standardseid käideldavusteste](https://learn.microsoft.com/azure/azure-monitor/app/availability).
 
-### 1. Mitme piirkonna juurutus
+### 1. Mitme piirkonna juurutamine
 
 ```yaml
 # azure.yaml - Multi-region configuration
@@ -681,7 +681,7 @@ resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = 
 }
 ```
 
-Keskkonnamuutujad ei vali ressursi asukohta. IaC peab ette nägema eri piirkondade hostid ja siduma iga teenuse sobivate `resourceName` või `azd-service-name` siltidega. Traffic Manager näide on **eraldiseisev App Service topoloogia** (`primaryAppService`/`secondaryAppService`), mitte marsruutimine Container Apps deklareerimiste jaoks. Container Apps nõuab sobivalt konfigureeritud väliseid lõpp-punkte/esikõrvaid, TLS / kohandatud domeeni marsruutimist ja tervise teste.
+Keskkonnamuutujad ei vali ressursside asukohti. Taristu koodina peab ette valmistama eraldi hostid eri piirkondades ja siduma iga teenuse kasutades `resourceName` või `azd-service-name` silte. Traffic Manageri näide kujutab endast **eraldi App Service'i topoloogiat** (`primaryAppService`/`secondaryAppService`), mitte Container Appsi deklaratsioonide jaoks mõeldud marsruutimist. Container Apps vajab sobivalt konfigureeritud välist lõpp-punkti/front doori, TLS-i/kohandatud domeeni marsruutimist ja tervisekontrolle.
 
 ### 2. Andmete varundamine ja taastamine
 
@@ -705,11 +705,11 @@ resource backupVault 'Microsoft.DataProtection/backupVaults@2023-05-01' = {
 
 ```
 
-Üksnes vault ei varunda midagi. Konfigureerige **töökoormuspõhine toetatud poliitika ja varundus instants**, allika õigused, säilitamine ja taastamise testid kasutades [Azure varundamise tugematriise](https://learn.microsoft.com/azure/backup/backup-support-matrix). Üldist Azure Backup poliitikat hostitud Azure OpenAI mudelipõhiste juurutuste jaoks ei ole. Hoidke infrastruktuuri / mudeli juurutuse definitsioonid versioonihalduses; kaitske üleslaaditud dokumente, rakenduse andmeid ja peenhäälestuse artefakte iga toetatud varundus / eksport teenuse kaudu. Määrake ja testige RPO/RTO selgelt.
+Võlv ise ei varunda midagi. Konfigureeri **töökoormusele sobiv toetatud poliitika ja varundusinstants**, lähteõigused, säilitusaeg ja taastetestid, kasutades [Azure Backupi tugimaatrikseid](https://learn.microsoft.com/azure/backup/backup-support-matrix). Majutatud Azure OpenAI mudelijuurutuste jaoks pole üldist Azure Backupi poliitikat. Hoia taristu/ja mudelijuurutuste määratlused lähtekoodihoidlas; kaitse üleslaaditud dokumente, rakenduse andmeid ja peenhäälestuse artefakte vastava salvestusteenuse toetatud varundus-/ja ekspordifunktsioonide abil. Määra RPO ja/RTO selgesõnaliselt ning testi neid.
 
-## DevOps ja CI/CD integratsioon
+## DevOpsi ja CI/CD integratsioon
 
-### 1. GitHub Actions töövoog
+### 1. GitHub Actionsi töövoog
 
 ```yaml
 # .github/workflows/deploy-ai-app.yml
@@ -747,9 +747,9 @@ jobs:
 
 ```
 
-See on **ainult testimise osa** töövoost ja eeldab, et olete loonud `requirements.txt`, `tests/` ja kaks turvaskripti. Lisage autentitud OIDC juurutuse / juurutustööd [CI/CD torujuhtme konfiguratsioonist](#cicd-pipeline-configuration), koos `needs: test`, usaldusväärse push/käsitsi käivitusega ja kaitstud GitHub keskkondadega. Ärge juurutage usalduseta tõmbetaotluse koodi koos pilve mandaatidega. Värske käitaja ei oma valitud kohalikku AZD keskkonda; andke keskkonna / tellimuse / asukoha sisendid ja kasutage `azd auth login`, mitte ainult `azure/login`.
+See on töövoo **ainult testimiseks mõeldud osa** ning eeldab, et oled loonud `requirements.txt`, `tests/`ja kaks ohutusskripti. Lisa autentitud OIDC-põhised taristu ettevalmistamise/ja juurutamise tööd, kasutades [CI/CD torujuhtme konfiguratsiooni](#cicd-pipeline-configuration), mis sisaldab `needs: test`, usaldatud tõukesündmust/ja käsitsi käivitamist ning kaitstud GitHubi keskkondi. Ära juuruta pilvemandaatidega usaldamata tõmbetaotluse koodi. Uuel käitustaristul pole valitud kohalikku AZD keskkonda; määra keskkonna/tellimuse/ja asukoha sisendid ning kasuta `azd auth login`, mitte ainult `azure/login`.
 
-### 2. Infrastruktuuri valideerimine
+### 2. Taristu valideerimine
 
 ```bash
 # scripts/validate_infrastructure.sh
@@ -789,76 +789,76 @@ fi
 echo "Infrastructure validation completed successfully!"
 ```
 
-Oodatud: null väljumiskood ja lõpetamissõnum ainult siis, kui kõik oodatud tüübid eksisteerivad ja nimetatud mudeli juurutus on ette nähtud. See kontrollib nimekirja / juurutuse seisundit, **mitte** ressursi tervist, täpset topoloogiat, RBAC-i, võrgu kättesaadavust või mudeli käitumist. Kohandage oodatud tüüpe oma arhitektuurile ja seejärel tehke eraldi autentitud rakenduse valmisoleku test.
+Oodatud tulemus: nullist erinev väljumiskood ja lõpetamisteade ainult siis, kui kõik eeldatud tüübid on olemas ja nimetatud mudelijuurutus on ette valmistatud. See kontrollib ressursside loendit/ettevalmistamise olekut, **mitte** ressursside seisundit, täpset topoloogiat, RBAC-i, võrguühenduvust ega mudeli käitumist. Kohanda eeldatavad tüübid oma arhitektuurile ja tee seejärel eraldi autentitud rakenduse valmisoleku test.
 
-## Tootmisvalmiduse kontrollnimekiri
+## Tootmiskeskkonna valmisoleku kontroll-loend
 
 ### Turvalisus ✅
-- [ ] Kõik teenused kasutavad hallatud identiteete
-- [ ] Saladused hoitakse Key Vault'is
-- [ ] Privaatseid lõpp-punkte on konfigureeritud
-- [ ] Rakendatud võrgu turvagrupid
-- [ ] RBAC vähima tagamisega
-- [ ] WAF lubatud avalikel lõpp-punktidel
+- [ ] Kõik teenused kasutavad hallatavaid identiteete
+- [ ] Saladused on talletatud Key Vaulti
+- [ ] Privaatsed lõpp-punktid on konfigureeritud
+- [ ] Võrguturberühmad on rakendatud
+- [ ] RBAC järgib vähimate õiguste põhimõtet
+- [ ] Avalikes lõpp-punktides on WAF lubatud
 
 ### Jõudlus ✅
-- [ ] Automaatne skaleerimine konfigureeritud
-- [ ] Vahemälu rakendatud
-- [ ] Koormuse tasakaalustamine seadistatud
-- [ ] CDN staatilise sisu jaoks
-- [ ] Andmebaasi ühenduse puhverenimine
-- [ ] Tokeni kasutuse optimeerimine
+- [ ] Automaatne skaleerimine on konfigureeritud
+- [ ] Vahemällu salvestamine on rakendatud
+- [ ] Koormuse tasakaalustamine on seadistatud
+- [ ] Staatilise sisu jaoks on CDN
+- [ ] Andmebaasiühenduste koondamine
+- [ ] Tokenikasutuse optimeerimine
 
-### Jälgimine ✅
-- [ ] Application Insights konfigureeritud
-- [ ] Kohandatud mõõdikud määratletud
-- [ ] Hoiatuste reeglid seadistatud
-- [ ] Juhtpaneel loodud
-- [ ] Terviseseire rakendatud
+### Seire ✅
+- [ ] Application Insights on konfigureeritud
+- [ ] Kohandatud mõõdikud on määratletud
+- [ ] Hoiatusreeglid on seadistatud
+- [ ] Armatuurlaud on loodud
+- [ ] Tervisekontrollid on rakendatud
 - [ ] Logide säilitamise poliitikad
 
-### Usaldusväärsus ✅
+### Töökindlus ✅
 - [ ] Mitme piirkonna juurutus
-- [ ] Varundus- ja taastamisplaan
-- [ ] Pinge katkestajad rakendatud
-- [ ] Korduskatsetuse poliitikad seadistatud
+- [ ] Varundamise ja taastamise plaan
+- [ ] Kaitselülitid on rakendatud
+- [ ] Korduskatsete poliitikad on konfigureeritud
 - [ ] Sujuv degradeerumine
 - [ ] Tervisekontrolli lõpp-punktid
 
-### Kulu haldus ✅
-- [ ] Eelarve hoiatused seadistatud
-- [ ] Ressursside õige suuruse määramine
-- [ ] Dev/test allahindlused rakendatud
-- [ ] Broneeritud instantsid ostetud
-- [ ] Kulude jälgimise juhtpaneel
-- [ ] Regulaarne kulude ülevaatus
+### Kulude haldus ✅
+- [ ] Eelarvehoiatused on konfigureeritud
+- [ ] Ressursside suurus on sobivaks valitud
+- [ ] Dev-/ja testkeskkonna allahindlused on rakendatud
+- [ ] Reserveeritud eksemplarid on ostetud
+- [ ] Kulude seire armatuurlaud
+- [ ] Regulaarsed kulude ülevaatused
 
 ### Vastavus ✅
-- [ ] Andmete paiknemise nõuded täidetud
-- [ ] Audiitlogi sisse lülitatud
-- [ ] Rakendatud vastavuspoliitikad
-- [ ] Rakendatud turvapõhimõtted
-- [ ] Regulaarne turva hindamine
-- [ ] Häire reageerimise plaan
+- [ ] Andmete asukohanõuded on täidetud
+- [ ] Auditeerimislogimine on lubatud
+- [ ] Vastavuspoliitikad on rakendatud
+- [ ] Turvalisuse lähtealused on rakendatud
+- [ ] Regulaarsed turvahindamised
+- [ ] Intsidentidele reageerimise plaan
 
-## Jõudluse võrdlused
+## Jõudluse võrdlusnäitajad
 
-### Illustreerivad tootmise sihid
+### Näidislikud tootmiseesmärgid
 
-Need on näidiskokkulepped ja koormustestid, mitte mõõdetud võrdlused ega garantiid. Vastuse latents sõltub mudeli / väljundi pikkusest; kuu tokeni kulu sõltub liiklusest ja hindadest, mitte pelgalt tokenite arvust.
+Need on näitlikud SLO-d, mille üle tuleb läbi rääkida ja mida koormustestida; need pole mõõdetud võrdlusnäitajad ega garantiid. Vastuse latentsus sõltub mudeli/väljundi pikkusest; igakuine tokenikulu sõltub liiklusest ja hindadest, mitte ainult tokenite arvust.
 
-| Mõõdik | Siht | Jälgimine |
+| Mõõdik | Sihtväärtus | Seire |
 |--------|--------|------------|
-| **Vastuse aeg** | < 2 sekundit | Application Insights |
-| **Kättesaadavus** | 99,9% | Tööaja jälgimine |
-| **Veamäär** | < 0,1% | Rakenduse logid |
-| **Mudeli kulu** | < 500$ kuus (näidis eelarve) | Kulude haldus |
-| **Samasajalised kasutajad** | 1000+ | Koormustestimine |
-| **Taastumisaeg** | < 1 tund | Katastroofitaastamise testid |
+| **Vastamisaeg** | < 2 sekundit | Application Insights |
+| **Käideldavus** | 99.9% | Tööaja seire |
+| **Veamäär** | < 0.1% | Rakenduse logid |
+| **Mudeliga seotud kulu** | < $500/kuu (näidiseelarve) | Kuluhaldus |
+| **Samaaegseid kasutajaid** | 1000+ | Koormustestimine |
+| **Taasteaeg** | < 1 tund | Katastroofitaaste testid |
 
 ### Koormustestimine
 
-Järgmine on koormustestimis skripti liidese pilt, **mille peate ise rakendama**; see hoidla ei paku `scripts/load_test.py`. Määratlege päringu koormused, autentimine, representatiivsed töökoormused, protsentiilide latentsus-/veaväited ja kulupiir oma valitud koormustestimise tööriistas enne selle käivitamist:
+Järgnev on koormustesti skripti liidese visand **peate ise rakendama**; see hoidla ei sisalda `scripts/load_test.py`. Määratlege päringu andmekoormused, autentimine, tüüpilised töökoormused, latentsuse protsentiilid/veakontrollid ja kululimiit valitud koormustesti tööriistas enne selle käivitamist:
 
 ```bash
 # Load testing script for AI applications
@@ -871,44 +871,44 @@ python scripts/load_test.py \
 
 ## 🤝 Kogukonna parimad tavad
 
-Põhineb Microsoft Foundry Discord kogukonna tagasisidel:
+Microsoft Foundry Discordi kogukonna tagasiside põhjal:
 
 ### Kogukonna peamised soovitused:
 
-1. **Alusta väikselt, skaleeri järk-järgult**: Alusta lihtsate SKU-dega ja skaleeri tegeliku kasutuse põhjal
-2. **Jälgi kõike**: Sea üles põhjalik jälgimine esimesest päevast alates
-3. **Automatiseeri turvalisus**: Kasuta infrastruktuuri koodina järjepideva turvalisuse tagamiseks
-4. **Testi põhjalikult**: Lisa oma torujuhtmesse tehisintellekti-spetsiifilised testid
-5. **Plaani kulud**: Jälgi tokenite kasutust ja sea eelarvehoiatused varakult
+1. **Alustage väikselt ja suurendage järk-järgult**: Alustage lihtsate SKU-dega ja suurendage mahtu tegeliku kasutuse põhjal
+2. **Jälgige kõike**: Seadistage põhjalik jälgimine kohe algusest peale
+3. **Automatiseerige turvalisus**: Kasutage järjepideva turvalisuse tagamiseks taristut koodina
+4. **Testige põhjalikult**: Lisage oma konveierisse tehisintellektipõhised testid
+5. **Planeerige kulusid**: Jälgige tokenite kasutust ja seadistage eelarvehoiatused varakult
 
-### Üldised lõksud, mida vältida:
+### Levinud vead, mida vältida:
 
-- ❌ API võtmete kõvakodeerimine koodi
-- ❌ Korraliku jälgimise mitte seadistamine
-- ❌ Kulu optimeerimise ignoreerimine
-- ❌ Ebaõnnestumissündmuste testimata jätmine
-- ❌ Tervisekontrollideta juurutamine
+- ❌ API-võtmete kõvakodeerimine koodi
+- ❌ Nõuetekohase jälgimise seadistamata jätmine
+- ❌ Kulude optimeerimise eiramine
+- ❌ Tõrkeolukordade testimata jätmine
+- ❌ Juurutamine ilma seisundikontrollideta
 
 ## AZD AI CLI käsud ja laiendused
 
-AZD sisaldab kasvavat komplekti tehisintellekti-spetsiifilisi käske ja laiendusi, mis lihtsustavad tootmise AI töövooge. Need tööriistad loovad silla lokaalse arenduse ja AI töökoormuste tootmise juurutamise vahel.
+AZD sisaldab üha kasvavat hulka tehisintellektipõhiseid käske ja laiendusi, mis lihtsustavad tehisintellekti töökoormuste tootmiskeskkonna töövooge. Need tööriistad ühendavad tehisintellekti töökoormuste kohaliku arenduse ja tootmiskeskkonda juurutamise.
 
-> **Väljalaske ülevaade (2026-11-04):** Alljärgnev CLI juhend kontrolliti vastu avaldatud versioonidega `azd` **1.37.2**, `azure.ai.agents` **1.0.0-beta.23** ja `azure.ai.evaluations` **1.0.0-beta.2**. Agentide beta.23 nõuab `azd >= 1.37.0`; hindamised beta.2 nõuavad `azd >= 1.33.0`. Kasutage kombineeritud töövoo jaoks vähemalt versiooni 1.37.0. See on dokumentatsiooni/allika ülevaade, mitte elava Azure'i juurutuse valideerimine.
+> **Foundry üldkättesaadavuse (GA) uuendus (2026-11-09):** komplekt saavutas `microsoft.foundry` versiooni **1.0 / üldkättesaadavuse** kuupäeval [5. novembril 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kasutage selle töövoo jaoks **`azd >= 1.37.0`** Varasem `azd 1.37.2`, agentide beta.23 ja hindamiste beta.2 ülevaade on allpool säilitatud migratsiooniajaloo, mitte praeguse komplekti versioonina. See on dokumentatsiooni/allikate ülevaatus, mitte aktiivse juurutuse valideerimine ega väide, et iga valikuline laiendus, API või eelversiooni funktsioon on üldkättesaadav.
 
-### AZD laiendused AI jaoks
+### AZD tehisintellekti laiendused
 
-AZD kasutab laiendsüsteemi AI-spetsiifiliste võimete lisamiseks. Paigaldage ja haldage laiendusi käsuga:
+AZD kasutab laiendussüsteemi tehisintellektipõhiste võimaluste lisamiseks. Laiendusi saab installida ja hallata järgmiselt:
 
 ```bash
 # List all available extensions (including AI)
 azd extension list
 
-# Inspect installed extension details
+# Inspect installed versions
 azd version
-azd extension show azure.ai.agents
+azd ext list --installed
 
-# Install the Foundry agents extension
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle
+azd ext install microsoft.foundry
 
 # Install the separate Foundry evaluations extension
 azd extension install azure.ai.evaluations
@@ -919,51 +919,61 @@ azd extension install azure.ai.finetune
 # Install the custom models extension
 azd extension install azure.ai.models
 
-# Upgrade all installed extensions
-azd extension upgrade --all
+# Upgrade the Foundry bundle
+azd ext upgrade microsoft.foundry
 ```
 
-**Saadaval AI laiendused:**
+**Saadaolevad tehisintellekti laiendused:**
 
-| Laiendus | Eesmärk | Olemasolek |
-|-----------|---------|-----------|
-| `azure.ai.agents` | Foundry agentide teenuse haldus | Eelvaade |
-| `azure.ai.evaluations` | Hindamise andmekogud, hindajad, hindamise grupid ja jooksud | Eelvaade |
-| `azure.ai.skills` | Taaskasutatavad agendi oskused | Eelvaade |
-| `azure.ai.connections` | Foundry ühendused (andmeallikad, tööriistad) | Eelvaade |
-| `azure.ai.finetune` | Foundry mudelite peenhäälestus | Eelvaade |
-| `azure.ai.models` | Foundry kohandatud mudelid | Eelvaade |
-| `azure.coding-agent` | Kodeeriva agendi konfiguratsioon | Saadaval |
+| Laiendus | Eesmärk | Olek |
+|-----------|---------|--------|
+| `microsoft.foundry` | Metapakett, mis installib allpool loetletud seitse põhilaiendust; sellel pole oma käsurühma | GA komplekt 1.0 |
+| `azure.ai.agents` | `azd ai agent`: agentide seadistamine, kohalik käitamine ja toimingud | Komplektis; versioonihaldus eraldi |
+| `azure.ai.connections` | `azd ai connection`: projektide ühendused | Komplektis; versioonihaldus eraldi |
+| `azure.ai.inspector` | `azd ai inspector`: kohalik Agent Inspectori kasutajaliides | Komplektis; versioonihaldus eraldi |
+| `azure.ai.projects` | `azd ai project`: projekti ressursid ja mudelite juurutused | Komplektis; versioonihaldus eraldi |
+| `azure.ai.routines` | `azd ai routine`: ajakavad ja päästikud | Komplektis; versioonihaldus eraldi |
+| `azure.ai.skills` | `azd ai skill`: korduskasutatavad käitumisjuhised | Komplektis; versioonihaldus eraldi |
+| `azure.ai.toolboxes` | `azd ai toolbox`: versioonitud tööriistakogumid | Komplektis; versioonihaldus eraldi |
+| `azure.ai.evaluations` | Hindamisandmestikud, hindajad, hindamisrühmad ja käivitused | Eraldi installimine/väljalase |
+| `azure.ai.dataset` | Andmestike registreerimine ja versioonimine | Eraldi installimine/väljalase |
+| `azure.ai.finetune` | Foundry mudelite peenhäälestus | Eraldi installimine/väljalase |
+| `azure.ai.models` | Foundry kohandatud mudelid | Eraldi installimine/väljalase |
 
-> Käitage `azd extension list --installed` ja `azd extension show azure.ai.evaluations`, et kontrollida paigaldatud versioone. Uuendage esmalt tuumik CLI vastavalt [paigaldamis/uuendamis juhistele](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) (Windowsi winget paigaldamisel: `winget upgrade Microsoft.Azd`), seejärel käivitage `azd extension upgrade --all`. Tuumikul `azd upgrade` käsku ei ole. Enne tootmise automatiseerimise uuendust vaadake kriitilisi muudatusi üle; ärge eeldage, et laienduse uuendus säilitab vanu käske või konfiguratsiooniformaate.
+Üksikute laienduste installimine `azure.ai.agents` on endiselt toetatud ja installib sõltuvused; kursuse GA-töövoos on vaikimisi kasutusel komplekt. Komplekti GA-olek ei taga kõigi selle komponentide valikuliste funktsioonide väljalaskeolekut. Vt [laienduste pakendamine ja kontrollimine](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions) ning vaadake nende kasutamise eel installitud käskude spikrit.
 
-### Viimased versioonimuudatused ja parandused
+> Uuendage esmalt põhikliit, kasutades käsku `azd update` või sobivat [installi/värskendusmeetodit](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)ja seejärel käivitage `azd ext upgrade microsoft.foundry`Vajaduse korral uuendage eraldi installitud hindamislaiendusi käsuga `azd ext upgrade azure.ai.evaluations`. Põhikliendis puudub käsk `azd upgrade` . Salvestage tootmisautomaatikas eraldi versioonitavad laiendused ja vaadake need üle; uuendamine ei migreeri vana konfiguratsiooni automaatselt.
 
-| Väljalase | Muudatused käesolevas kursuses |
+### Viimased väljalaskemuutused ja parandused
+
+| Väljalase | Mõju sellele kursusele |
 |---------|------------------------------|
-| `azd 1.37.0` | Lisab stabiilsed juurutuse-eelvaate API-d ja parandab laienduse muudatusi, mis kirjutasid ümber mitteseotud `azure.yaml` seaded. |
-| `azd 1.37.1` | Parandab Ctrl+C levikut laiendustes ning eristab katkestusi/aegumisi üldistest ebaõnnestumistest. |
-| `azd 1.37.2` | Parandab juurutuse valideerimist: kriitilised hoiatused on vaikimisi **Ei**, ebaõnnestuvad ilma kinnitamata jooksmisel, ja tühistamine vahele jätab post-provision hooks. Parandab ka lahendamata keskkonnamuutujate väärtused Deployment Stacks keelamisnimekirjas, kui see alfa funktsioon on lubatud. |
-| Agentid `beta.22` | Migreerib hindamise `azd ai eval`, muudab optimeerimise GA v1 API-le, nõuab mitmust `toolboxes` ja eraldab hallatud taristu, hääl- ja pikaajalised eelvaate valikud. Parandab keskkonnaspetsiifilist mudeli valikut ja autentimist tööriistakastis. |
-| Agentid `beta.23` | Avaldab `init --harness`; parandab A2A 0.3 vastuse väljundit, kehtetud prompt-agent teid/mooduleid taristukihtide vahel, aktiveerimise aegumise diagnostikat ja säilitatud arendaja RBAC hoiatuseid. |
-| Hindamised `beta.2` | Nõuab kaamelCase hindamise konfiguratsiooni, lisab staatilise/simuleeritud vestluse loomise ja ekspordib kordumatu kohalikud failiallikad, parandab andmekogu identiteedi/versiooni käsitlemist, kvaliteedimäära loendurit ja nurjunud jooksu diagnostikat. |
+| `microsoft.foundry` GA 1.0 (2026-11-05) | Kasutage vaikimisi seitsme laiendusega komplekti, hoidke agentide/juurutussätteid failis `azure.yaml`, testige kohapeal Agent Inspectoriga ja laadige kood üles Foundry kaugkoostamiseks. Installige hindamislaiendused eraldi ning installige nõutavad laiendused uuesti CI käitusmasinatesse. |
+| `azd 1.37.0` | Lisab stabiilsed juurutuse eelvaate API-d ja parandab laienduste muudatused, mis kirjutasid üle sõltumatud `azure.yaml` sätted. |
+| `azd 1.37.1` | Parandab Ctrl+C signaali edastamist laienduste vahel ning eristab tühistamise/ajalõppudest ja üldistest tõrgetest. |
+| `azd 1.37.2` | Parandab ettevalmistamise valideerimist: kriitiliste hoiatuste vaikeväärtus on **Ei**, ning järelevalveta käivitustes ebaõnnestutakse kinnituseta. Lisaks jäetakse tühistamise korral ettevalmistusjärgsed konksud vahele. Samuti parandatakse Deployment Stacksi keeluloendite lahendamata keskkonnaväärtused, kui see alfafunktsioon on lubatud. |
+| Agendid `beta.22` | Viib hindamise üle versioonile `azd ai eval`, muudab optimeerimise GA v1 API kasutamiseks, nõuab mitmuses vormi `toolboxes`ning eraldab hallatud käitusraamistiku, hääle ja pikaajalise käitamise eelversiooni lubamise. Parandab keskkonnaspetsiifilise mudelivaliku ja tööriistakasti autentimise. |
+| Agendid `beta.23` | Toob kasutusse `init --harness`; parandab A2A 0.3 vastuse väljundi, vigased prompt-agendi teed/taristu kihtide vahel, aktiveerimise ajalõpu diagnostika ja säilitatud arendaja RBAC-hoiatused. |
+| Hindamised `beta.2` | Nõuab hindamiskonfiguratsioonis camelCase'i, lisab staatilise/simuleeritud vestluste koostamise ja selgesõnalised kohalike failide allikad ning parandab andmestiku identiteedi/versioonihalduse, kvaliteedivärava loendused ja nurjunud käivituste diagnostika. |
 
-Agendi aktiveerimise ajapiirang ei tõenda juurutuse ebaõnnestumist: kontrollige katsetatud versiooni ja selle olekut enne uuesti proovimist. Arendaja RBAC hoiatused võivad jääda isegi siis, kui juurutus õnnestub; lahendage puuduv juurdepääs enne, kui käivitate seda arendajat.
+Agendi aktiveerimise ajalõpp ei **tõesta** juurutuse nurjumist: kontrollige enne uuesti proovimist käivitatud versiooni ja selle olekut. Arendaja RBAC-hoiatused võivad jääda alles ka siis, kui ettevalmistamine õnnestub; enne selle arendajana käivitamist lahendage puuduva juurdepääsu probleem.
 
-Allikad: [AZD väljalasked](https://github.com/Azure/azure-dev/releases), [agentide beta.23 väljalase](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [agentide beta.22 migratsioon](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22) ja [hindamiste beta.2 väljalase](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
+Ülaltoodud beetaversioonide read kirjeldavad varasemaid parandusi ja migratsioonipiire, mitte nõuet kinnitada uued projektid nendele versioonidele.
 
-**Mis on uuemad `skills` ja `connections` laiendused?**
+Allikad: [Foundry GA teadaanne](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/), [AZD väljalasked](https://github.com/Azure/azure-dev/releases), [agentide beta.23 väljalase](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [agentide beta.22 migratsioon](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22)ja [hindamiste beta.2 väljalase](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
 
-Kahel eelvaate laiendusel, mis ilmusid koos agentide tööriistadega, on oluline tähendus isegi algajale:
+**komplekti kuuluvad laiendused `skills` ja `connections` laiendused?**
 
-- **`azure.ai.skills`** — **oskuse** all mõeldakse taaskasutatavat võimet (pakitud tööriist või käitumine), mida saab lisada ühele või mitmele agendile selle asemel, et seda iga kord uuesti rakendada. Mõelge sellele kui jagatud ehitusplokile: määratlege "otsing dokumentides" või "tellimuse päring" oskus korra ja taaskasutage seda agentide vahel. See hoiab mitme-agendi süsteemid (5. peatükk) ühtsed ja väldib kopeerimist-kleebimist.
-- **`azure.ai.connections`** — **ühendus** on hallatav link teie Foundry projekti ja välise ressursi vahel, mida agendid vajavad — andmeallikas (nt Azure AI Search), tööriista lõpp-punkt või muu teenus. Ühendused tsentraliseerivad *kus* ja *kuidas* agendid andmetele ligi pääsevad, nii et mandaadid ja lõpp-punktid asuvad ühes hallatud kohas ega ringle koodis segmentidena.
+Need installitakse põhikomplektiga, kuid neil on eri otstarve:
 
-Neid pole vaja oma esimeste agentide juurutamiseks — kasutage õppimiseks `azure.ai.agents`. Võtke `skills` kasutusele, kui avastate, et kordate sama tööriista agentide vahel, ja `connections` siis, kui mitu agenti jagavad sama andmeallikat.
+- **`azure.ai.skills`** — **oskus** sisaldab agentide jaoks korduskasutatavaid käitumisjuhiseid. Jagage kontrollitud juhiseid agentide vahel, selle asemel et neid kopeerida. Oskus ei rakenda ise tööriista ega anna juurdepääsu andmetele; tööriistade käitamiseks kasutage tööriistakaste ja rakenduse koodi.
+- **`azure.ai.connections`** — **ühendus** on hallatud link Foundry projekti ja agentidele vajaliku välise ressursi vahel — näiteks andmeallika (nagu Azure AI Search), tööriista lõpp-punkti või muu teenuse vahel. Ühendused koondavad *kus* ja *kuidas* agendid andmetele juurde pääsevad, nii et mandaadid ja lõpp-punktid asuvad ühes hallatud kohas, mitte laiali koodis.
 
-### Agentprojektide alustamine `azd ai agent init` abil
+Esimese agendi juurutamiseks ei pea te kõiki komplekti võimalusi seadistama. Kasutage oskusi siis, kui agendid jagavad käitumisjuhiseid, ja ühendusi siis, kui nad kasutavad samu väliseid ressursse.
 
-Käsk `azd ai agent init` loob Microsoft Foundry agendi projekti karkassi. Kasutage praegust `azure.yaml` projekti malli, mitte implicitset vananenud agendi manifesti:
+### Agendiprojektide lähtestamine käsuga `azd ai agent init`
+
+Käsk `azd ai agent init` loob Microsoft Foundry agendiprojekti alusstruktuuri. Käivitatava koodijuurutuse näite jaoks, mis kasutab Python 3.13+ ja ajakohast uv-d, järgige [GA-hostitud agendi juhendit](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Allolevad käsud näitavad hoopis, kuidas võtta kasutusele **enda** praegune `azure.yaml` projektimall; kursus ei sisalda nimetatud kohalikku malli:
 
 ```bash
 # Initialize a new agent project from a local project template
@@ -976,40 +986,48 @@ azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <
 azd ai agent init --template ./templates/support-agent/azure.yaml --src ./agents/my-agent
 ```
 
-**Põhivipud:**
+**Olulised lipud:**
 
-| Vipp | Kirjeldus |
-|------|-----------|
-| `-t, --template` | Teekond või toetatud GitHub URI `azure.yaml` projekti dokumenti |
-| `-p, --project-id` | Olemasolev Microsoft Foundry projekti ID teie azd keskkonnale |
-| `-s, --src` | Lähtekaust loodavate agentide jaoks või sihtkaust projekti omandamisel |
-| `--kind` | Alustage `hosted`, `prompt` või eelvaate `prompt-voice` agenti |
-| `--harness` | Valikuline täitmise taristu `--kind prompt` jaoks; nõuab selle eelvaate valikut |
+| Lipp | Kirjeldus |
+|------|-------------|
+| `-t, --template` | Tee või toetatud GitHubi URI, mis viitab `azure.yaml` projekti dokumendile |
+| `-p, --project-id` | Olemasoleva Microsoft Foundry projekti ID teie azd keskkonna jaoks |
+| `-s, --src` | Genereeritud agentide lähtekataloog või projekti kasutuselevõtmisel sihtkataloog |
+| `--deploy-mode code` | Laadib lähtekoodi üles Foundry kaugkoostamiseks kohaliku konteineri koostamise asemel |
+| `--model-deployment` | Kasutab lähtestamisel uuesti nimetatud olemasolevat mudelijuurutust |
+| `--kind` | Lähtesta `hosted`, `prompt`või eelvaateversiooni `prompt-voice` agent |
+| `--harness` | Valikuline käitusraamistik jaoks `--kind prompt`; nõuab selle eelvaate lubamist |
 | `-e, --environment` | Kasutatav azd keskkond |
 
-`--manifest`/`-m` on vananenud alias `--template`/`-t`; vibu ümbernimetamine ei muuda vana manifesti praeguseks projekti dokumendiks. `--host containerapp` ei ole praegune agent-init vipp. Tavalise konteinerirakenduse jaoks kasutage `azd init --template` koos malliga, mis deklariseerib `host: containerapp`.
+`--manifest`/`-m` on käsu `--template`/`-t`aegunud alias; lipu ümbernimetamine ei teisenda vana manifesti ajakohaseks projektidokumendiks. `--host containerapp` ei ole kehtiv agendi lähtestamise lipp. Tavalise Container Appsi rakenduse jaoks kasutage `azd init --template` malliga, mis määratleb `host: containerapp`.
 
-Olemasoleva ühe `azure.ai.project` teenusega projekti jaoks lisab või uuendab `azd ai agent add support-agent --file ./agents/support-agent.yaml` otsest agendi määratlust ilma provisioneerimiseta või juurutamiseta. Käituse käsud keelavad vananenud implicitse `agent.yaml`/AgentManifest ja pesastatud teenuse `config:` määratlused; migreerige need praeguseks `azure.ai.agent` teenuseks. Kui init prindib `cd` järgmise sammu, käivitage see enne `azd up`: init ei muuda teie shelli kataloogi.
+Olemasoleva projektiga, milles on täpselt üks `azure.ai.project` teenus, `azd ai agent add support-agent --file ./agents/support-agent.yaml` lisab või uuendab otsest agendi määratlust, ilma et ressursse ette valmistataks või juurutataks. Käitusaja käsud lükkavad tagasi vanad kaudsed `agent.yaml`/AgentManifesti ja pesastatud teenuse `config:` määratlused; viige need üle ajakohasele `azure.ai.agent` teenusele. Kui init kuvab `cd` järgmise sammu, käivitage see enne käsku `azd up`: init ei muuda teie shelli töökataloogi.
 
-**Tootmise näpunäide**: Kasutage `--project-id`, et otse ühendada olemasoleva Foundry projektiga, hoides agendi koodi ja pilveressursid algusest sidusana.
+**Tootmisnõuanne**: Kasutage käsku `--project-id` otse olemasoleva Foundry projektiga ühenduse loomiseks, et siduda agendi kood ja pilveressursid algusest peale.
 
-#### Valikulised eelvaate funktsioonid
+#### Valikulised eelvaatefunktsioonid
 
-Hallatud taristu, hääl ja pikaajaline kutse on vaikimisi iseseisvalt keelatud. Määrake vajalik funktsiooni lüliti ainult **shell/CI protsessi keskkonnas**, mitte `azd env set` abil:
+Hallatud käitusraamistik, hääl ja pikaajaline käitamine on vaikimisi eraldi välja lülitatud. Määrake ainult vajaliku funktsiooni lüliti **shelli/CI protsessi keskkonnas**, mitte käsuga `azd env set`:
 
 | Funktsioon | Protsessi keskkonnamuutuja |
-|-----------|---------------------------|
-| Hallatud taristu (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
+|---------|------------------------------|
+| Hallatud käitusraamistik (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
 | Hääl (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
-| Pikaajaline kutse | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
+| Pikaajaline käitamine | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
 
-Näiteks kasutage Bashis `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` või PowerShellis `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` enne vastava käsu käivitamist. Üks lüliti ei võimalda teisi. Kõigi eelvaate lülitite ja piirangute kohta vt [avaldatud agentide README-d](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md).
+Näiteks kasutage käsku `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` Bashis või `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` PowerShellis enne vastava käsu käivitamist. Ühe lüliti lubamine ei luba teisi. Kõikide eelvaate lülitite ja piirangute kohta vt [väljalastud agentide README-faili](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) .
 
 ### Agendi elutsükli haldamine
 
-Kasutage `azure.ai.agents` testimiseks, ülevaatamiseks, optimeerimiseks ja agentide pensionile saatmiseks ning eraldi laiendust `azure.ai.evaluations` kvaliteedi mõõtmiseks:
+Komplekti `azure.ai.agents` laiendus toetab kohalikku testimist ja juurutatud agentide toiminguid. Kvaliteedi mõõtmiseks installige `azure.ai.evaluations` eraldi:
 
 ```bash
+# Start the local agent and Agent Inspector (leave running)
+azd ai agent run
+
+# From a second terminal in the project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
 # Invoke a deployed agent and view server response timing
 # (total latency and time to first byte)
 azd ai agent invoke
@@ -1026,39 +1044,42 @@ azd ai agent code download
 azd ai agent delete --force
 ```
 
-**Elutsükkel ülevaates:**
+**Elutsükkel lühidalt:**
 
-| Etapp | Käsk | Tootlik kasutus |
-|-------|------|-----------------|
-| Testimine | `azd ai agent invoke` | Vastuste valideerimine ja latentsuse mõõtmine enne väljalaset |
-| Ülevaatus | `azd ai agent endpoint show` | Endpointi autentimise/konfiguratsiooni ülevaatus; kriitiliste muudatuste varajane tuvastamine |
-| Mõõtmine | `azd ai eval init`, `generate`, `run start` | Korduvate hindamiste määratlemine, juurutamine ja täitmine |
-| Parandamine | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Ühilduva hindamise taaskasutamine agendi optimeerimiseks |
-| Taastamine | `azd ai agent code download` | Juurutatud täpse lähtekoodi tagasitoomine auditi/tagasilükkamise jaoks |
-| Pensionile saatmine | `azd ai agent delete --force` | Agendi ja selle versioonide korralik eemaldamine |
+| Etapp | Käsk | Kasutamine tootmiskeskkonnas |
+|-------|---------|----------------|
+| Kohalik test | `azd ai agent run`, seejärel `azd ai agent invoke --local "Test prompt"` | Kontrollige päringuid ja vastuseid enne juurutamist; Azure'i mudelikutsed on endiselt tasulised |
+| Juuruta | `azd deploy` | Koodirežiimis koostage üles laaditud lähtekood Foundrys kaugteel |
+| Testi | `azd ai agent invoke` | Kontrollige vastuseid ja mõõtke latentsust enne väljalaset |
+| Diagnosti | `azd ai agent doctor`, `azd ai agent monitor --follow` | Kontrollige seadistuse/õigusi ja voogedastage agendi logisid |
+| Kontrolli | `azd ai agent endpoint show` | Vaadake üle lõpp-punkti autentimise/konfiguratsioon; tuvastage varakult ühildumatud muudatused |
+| Mõõda | `azd ai eval init`, `generate`, `run start` | Määratlege, juurutage ja käivitage korduvaid hindamisi |
+| Täiusta | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Kasutage agendi optimeerimiseks ühilduvat hindamist uuesti |
+| Taasta | `azd ai agent code download` | Hankige auditeerimiseks täpselt juurutatud lähtekood/ja tagasipööramine |
+| Eemalda | `azd ai agent delete --force` | Eemaldage agent ja selle versioonid puhtalt |
 
-> Need on eelvaate käsud ja võivad laienduse väljalasete vahel muutuda. Käitage `azd ai agent --help`, et näha täpselt teie paigaldatud versiooni alammenüüsid.
+> Käivitage käsk `azd ai agent --help` oma installitud versiooni käskude vaatamiseks. Komplekt on GA, kuid eraldi lubatavad eelvaatefunktsioonid tuleb endiselt ise sisse lülitada. Enne puhastamist eristage agendi kustutamist projekti kustutamisest: `azd down` kustutab äsja loodud projekti ressursirühma, kuid jätab korduskasutatava projekti ressursid alles. Järgige [puhastamise juhiseid](../chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately).
 
-`endpoint show` toetab hostitud, prompt- ja hääl-agente, kuid endpointi uuendused on ainult hostitud jaoks; töövoo agendid ei ole toetatud. Koodi allalaadimine ja eespool näidatud hostitud agendi pensionile saatmine ei ole üldised toimingud kõigi agentide liikide jaoks.
+`endpoint show` toetab hostitud, prompt- ja häälagente, kuid lõpp-punkti uuendused on saadaval ainult hostitud agentidele; töövooagente ei toetata. Koodi allalaadimine ja ülaltoodud hostitud agendi eemaldamise näide ei kehti üldiste toimingutena igat tüüpi agentidele.
 
-#### Hindamise migreerimine ja kvaliteedikontrollid
+#### Hindamise migratsioon ja kvaliteedikontrollid
 
-Alates agentidest **1.0.0-beta.22 (2026-10-23)** pakuvad pärilikud `azd ai agent eval` käsud migreerimisjuhiseid varasema hindamise töövoo asemel. Ärge kopeerige vanu `eval generate --dataset ...` näiteid: hindamine asub nüüd **`azd ai eval`** all.
+Alates agentide versioonist **1.0.0-beta.22 (2026-10-23)**, vanad `azd ai agent eval` käsud annavad juhiseid migratsiooniks, mitte endise hindamise töövoo kasutamiseks. Ärge kopeerige vanu `eval generate --dataset ...` näiteid: hindamine toimub nüüd jaotises **`azd ai eval`**.
 
-Initsialiseeritud agendi projektis autentige `azd auth login`, kinnitage valitud keskkond/Foundry projekt ja paigaldage `azure.ai.evaluations`. Hinnangu mudeli juurutamine on vajalik mudelipõhiseks hindamiseks; genereerimine ja vestluste simulatsioon võivad vajada oma mudelivalikuid ja tuua lisakulusid.
+Olemasolevas agentiprojektis autentige käsuga `azd auth login`, kinnitage valitud keskkond/Foundry projekt ja installige `azure.ai.evaluations`. Mudelipõhiseks hindamiseks on vaja kohtuniku mudeli juurutust; genereerimiseks ja vestluse simuleerimiseks võib vaja minna eraldi mudelivalikuid ning need võivad kaasa tuua lisakulusid.
 
 ```bash
-# Scaffold evals/ and wire an azure.ai.eval service into azure.yaml
-azd ai eval init
-
-# Optionally synthesize a rubric and dataset from the agent
+# Generate a draft rubric and dataset from the deployed agent
 azd ai eval generate
+
+# After reviewing the assets, configure a named evaluation
+azd ai eval init --name quality
 
 # Review generated files, then register datasets, evaluators, and eval groups
 azd up
 
 # Start an evaluation and wait for its results
-azd ai eval run start --wait
+azd ai eval run start --eval quality --wait
 
 # Inspect runs and available test-case output
 azd ai eval run list
@@ -1066,45 +1087,45 @@ azd ai eval run show <run-id>
 azd ai eval run output list <run-id>
 ```
 
-Järgige interaktiivseid valikuid ja trükitud järgmisi samme, selle asemel et eeldada, et genereeritud ressursid on juba registreeritud. Hindamiskonfiguratsioon elab tavaliselt asukohas `evals/azure.eval.yaml`, mida viitab teenus `azure.ai.eval` failis `azure.yaml`. Võtmed on **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`); vanad snake_case konfiguratsioonivõtmed lükatakse tagasi. Viidatud konfiguratsiooni sisemised teed lahendatakse suhteliselt selle faili suhtes, mitte hoidla juurest.
+GA teadaande näite puhul valige **andmestik ja hindaja** ning **voor** genereerimise ajal, seejärel valige lähtestamisel need üle vaadatud varad ja kohtuniku mudel. Järgige prinditud järgmisi samme, eeldamata, et genereeritud varad on juba registreeritud. Samuti saate lähtestada olemasoleva üle vaadatud andmestiku/hindamisreeglistikuga ilma uusi andmeid genereerimata. Hindamise konfiguratsioon asub tavaliselt failis `evals/azure.eval.yaml`, millele viitab `azure.ai.eval` teenus failis `azure.yaml`. Võtmete nimed on **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`); vanad snake_case konfiguratsioonivõtmed lükatakse tagasi. Viidatud konfiguratsioonifaili sees olevate radade aluseks on see fail, mitte hoidla juurkataloog.
 
-Vestluse hindamiste puhul valige **static**, et hinnata lõpetatud transkripte ilma agendi käivitamiseta, või **simulation**, et genereerida vestlusi stsenaariumi seemnetest. Simulatsioon vajab agendi sihtmärki, simulaatorimudelit ja eraldi kohtuniku mudeli valikut. Järelvalveta käskude puhul saatke sisendid, mida loetleb `azd ai eval init --help` ja `azd ai eval generate --help`; ärge eeldage, et genereerimismudel on ka kohtunik või simulaator.
+Vestluste hindamiseks valige **staatiline** lõpetatud transkriptide hindamiseks agenti käivitamata või **simulatsioon** vestluste genereerimiseks stsenaariumiseemnetest. Simulatsioon vajab agendi sihtmärki, simulaatori mudelit ja eraldi kohtuniku mudeli valikut. Järelevalveta käskude puhul sisestage sisendid, mille loetelu on `azd ai eval init --help` ja `azd ai eval generate --help`; ärge eeldage, et genereerimismudel on ühtlasi kohtuniku või simulaatori mudel.
 
-CI jaoks seadistage ekspilitsiit kvaliteedipoliitika kasutades `azd ai eval run start --help` (`--fail-on`) ja käsitlege mittetühist hosti väljundit ebaõnnestumisena. Lõpetatud jooks ei ole automaatselt kvaliteedipass. Vaadake läbi ebaõnnestunud/vigased read ja diagnostika; puuduvad või vastuolulised tulemuste arvud ei ole eduka tõendiks. Registreeritud andmekogud säilitavad oma teenuse identiteedi/versiooni; `--max-samples` ei saa registreeritud andmekogu alamkogumiks teha. Avaldage väiksem andmekogu teadlikult või kasutage toetatud kohaliku faili allikat.
+CI jaoks määrake selgesõnaline kvaliteedipoliitika, kasutades `azd ai eval run start --help` (`--fail-on`) ning käsitlege nullist erinevat hosti väljumiskoodi tõrkena. Käivituse lõpetamine ei tähenda automaatselt kvaliteedinõuetele vastamist. Vaadake üle nurjunud/tõrkeolekuga read ja diagnostika; puuduvad või vastuolulised tulemuste arvud ei tõenda edukat läbimist. Registreeritud andmestikud säilitavad teenuse identiteedi/versiooni; `--max-samples` ei saa registreeritud andmestikku alamhulgaks jagada. Avaldage väiksem andmestik teadlikult või kasutage toetatud kohalikku failiallikat.
 
 ```bash
 # Example CI policy: at least 90% of all test cases must pass
-azd ai eval run start --wait --fail-on "pass-rate=0.9"
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-Läbipääsu määra värav kasutab läbitud testjuhtumite arvu jagatuna testjuhtumite koguarvuga; ebaõnnestunud, vigastatud, vahele jäetud ja muud mitte-läbitud read lähevad selle vastu. Ära kombineeri väravat koos `--no-wait`, mis tagastab enne kohtuotsuse kättesaadavust.
+Läbimise määra lävend arvutatakse nii, et läbinud testjuhtumid jagatakse testjuhtumite koguarvuga; nurjunud, tõrkeolekuga, vahele jäetud ja muul viisil mitteläbinud read lähevad selle arvestusse. Ärge kombineerige lävendit käsuga `--no-wait`, mis tagastab tulemuse enne otsuse valmimist.
 
-#### Optimeerimiskonfiguratsiooni migratsioon
+#### Optimeerimiskonfiguratsiooni üleviimine
 
-Optimeerimine kasutab nüüd GA v1 API-d. Ühilduva **käigutasandi, andmekogupõhise** hindamise taaskasutamiseks uuest töövoost:
+Optimeerimine kasutab nüüd GA v1 API-t. Ühilduva taaskasutamiseks **voorutaseme, andmestikupõhise** hindamise puhul kasutage uues töövoos järgmist:
 
 ```bash
 # Replace placeholders with the evaluation name and optimizer model deployment
 azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
 ```
 
-`--eval` valib hindamise; `--eval-config` valib selle konfiguratsioonifaili (sealhulgas failipõhised definitsioonid). `--config` võtab selle asemel **iseseisva optimeerimise API päringu** YAML- või JSON-vormingus. Ärge edastage vanale agendile `eval.yaml` ega uuele `azure.eval.yaml` `--config`-le, ning ärge ühendage `--config` koos `--eval`/`--eval-config`-ga. Vestluse, jälje-põhised või simulatsiooni hinnangud ei ole andmekogupõhise optimeerimiskiirtee asendajad; kasutage nende stsenaariumide jaoks toetatud optimeerimispäringu vormingut. Kontrollige kandidaate enne nende rakendamist või juurutamist.
+`--eval` valib hindamise; `--eval-config` valib selle konfiguratsioonifaili (sealhulgas failipõhised määratlused). `--config` kasutab selle asemel **eraldi optimeerimise API päringut** YAML- või JSON-vormingus. Ärge edastage vana agenti `eval.yaml` ega uut `azure.eval.yaml` käsule `--config`ega kombineerige `--config` käsuga `--eval`/`--eval-config`. Vestlus-, jäljepõhised või simulatsioonihindamised ei ühildu andmestikupõhise optimeerimise otseteega; kasutage nende stsenaariumide jaoks toetatud optimeerimispäringu vormingut. Vaadake kandidaadid üle enne nende rakendamist või juurutamist.
 
-Vaadake täpseid valikuid [hinnangute viitest läbi vaadatud versioonile](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) ja [optimeerimise käsu lähtekoodist läbi vaadatud versioonile](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go).
+Vaadake täpsete suvandite kohta [hindamiste viidet üle vaadatud väljalaske jaoks](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) ja [optimeerimiskäsu lähtekoodi üle vaadatud väljalaske jaoks](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) .
 
-#### Ainult lugemisõigusega hostitud agendi juurutuse eelvaade
+#### Kirjutuskaitstud hostitud agendi juurutamise eelvaade
 
-Olemasoleva Foundry-seotud keskkonna jaoks, millel on ühtne `azure.ai.agent` teenus `kind: hosted`, võrrelge toetatud konfiguratsiooni enne juurutamist:
+Olemasoleva Foundryga seotud keskkonna puhul, millel on ühtne `azure.ai.agent` teenus versiooniga `kind: hosted`, võrrelge enne juurutamist toetatud konfiguratsiooni:
 
 ```bash
 azd deploy <service-name> --preview --no-prompt
 ```
 
-See eelvaade ei juuruta agenti. See pole täielik infrastruktuuri/turvaerinevus: käsk-/hääl-/töövooagendid, pärandkonfiguratsiooni paigutused ja mõned hostitud seaded jäävad väljapoole selle ulatust. `unknown` tulemus ei ole luba juurutamiseks. Ei ole iseseisvat `azd ai agent deploy` ega agendi `--dry-run` käsku; kasutage põhijuurutus töövoogu.
+See eelvaade ei juuruta agenti. See ei ole täielik taristu- ega/turbeerinevuste aruanne: viip/hääl/töövooagendid, pärandkonfiguratsioonide paigutused ja mõned hostitud sätted jäävad selle käsitlusalast välja. Tulemusega `unknown` ei kaasne juurutusluba. Eraldi `azd ai agent deploy` ega agendi käsku `--dry-run` pole; kasutage põhilist juurutamise töövoogu.
 
-### Mudeli konteksti protokoll (MCP) koos `azd mcp`
+### Mudelikonteksti protokoll (MCP) koos `azd mcp`
 
-AZD sisaldab sisseehitatud MCP serveri tuge (Alfa), mis võimaldab tehisintellektil põhinevatel agentidel ja tööriistadel suhelda teie Azure ressurssidega läbi standardiseeritud protokolli:
+AZD-l on MCP-serverite tugi sisse ehitatud (Alfa), mis võimaldab tehisintellekti agentidel ja tööriistadel suhelda teie Azure'i ressurssidega standardiseeritud protokolli kaudu:
 
 ```bash
 # Start the MCP server for your project
@@ -1114,30 +1135,30 @@ azd mcp start
 azd copilot consent list
 ```
 
-MCP server avaldab teie azd projekti konteksti — keskkonnad, teenused ja Azure ressursid — AI-põhistele arendustööriistadele. See võimaldab:
+MCP-server avaldab tehisintellektil põhinevatele arendustööriistadele teie azd projekti konteksti – keskkonnad, teenused ja Azure'i ressursid. See võimaldab järgmist:
 
-- **Tehisintellekti abistatud juurutamine**: laske kodeerimisagentidel pärida teie projekti olekut ja käivitada juurutusi
-- **Ressursside avastamine**: AI vahendid saavad leida, milliseid Azure ressursse teie projekt kasutab
-- **Keskkonna haldamine**: agendid saavad vahetada arendus-/test-/tootmiskeskkondade vahel
+- **Tehisintellekti abil juurutamine**: Laske kodeerimisagentidel pärida teie projekti olekut ja käivitada juurutusi
+- **Ressursside avastamine**: Tehisintellekti tööriistad saavad tuvastada, milliseid Azure'i ressursse teie projekt kasutab
+- **Keskkondade haldamine**: Agendid saavad vahetada arendus-,/testimis- ja/tootmiskeskkondade vahel
 
-### Infrastruktuuri genereerimine koos `azd infra generate`
+### Taristu genereerimine käsuga `azd infra generate`
 
-Tootmises tehisintellekti töökoormuste jaoks saate genereerida ja kohandada infrastruktuuri kui koodi asemel automaatse pakkumise:
+Tootmiskeskkonna tehisintellekti töökoormuste puhul saate automaatsele ettevalmistamisele lootmise asemel genereerida ja kohandada taristu koodina:
 
 ```bash
 # Generate supported infrastructure for this project type
 azd infra generate
 ```
 
-Tugi sõltub projektist/hostist ja installitud pakkujatest; see ei ole üldine tagasipööratav käsk suvaliste Azure ressursside jaoks ega lubadus genereerida nii Bicep kui Terraform. Käivitage `azd infra generate --help` ja kontrollige toodetud vormingut. Kus toetatud, lubab IaC kirjutamine kettale:
-- Infrastruktuuri eelvaatamine ja auditeerimine enne juurutamist
-- Lisage kohandatud turvapoliitikad (võrgu reeglid, privaatotsad)
-- Integreerida olemasolevate IaC ülevaate protsessidega
-- Versioonihaldada infrastruktuurimuudatusi eraldi rakenduskoodist
+Tugi sõltub projektist,/hostist ja installitud pakkujatest; see ei ole üldotstarbeline käsk suvaliste Azure'i ressursside pöördprojekteerimiseks ega luba genereerida nii Bicepi kui ka Terraformi. Käivitage `azd infra generate --help` ja kontrollige genereeritud vormingut. Toetatud juhtudel võimaldab taristu koodina kettale kirjutamine järgmist:
+- Vaadata taristu enne juurutamist üle ja auditeerida seda
+- Lisada kohandatud turbepoliitikaid (võrgureegleid ja privaatseid lõpp-punkte)
+- Lõimida olemasolevate taristu koodina ülevaatusprotsessidega
+- Versioonihaldada taristu muudatusi rakenduse koodist eraldi
 
-### Tootmise elutsükli konksud
+### Tootmise elutsükli haagid
 
-AZD konksud võimaldavad teil süstida kohandatud loogikat igas juurutuse elutsükli etapis — oluline tootmises AI töövoogude jaoks:
+AZD haakide abil saate lisada kohandatud loogikat juurutamise elutsükli igas etapis – see on tootmiskeskkonna tehisintellekti töövoogude jaoks hädavajalik:
 
 ```yaml
 # azure.yaml - Production hooks example
@@ -1170,18 +1191,18 @@ services:
 azd hooks run predeploy
 ```
 
-**Soovitatud tootmise konksud AI töökoormustele:**
+**Tootmiskeskkonna tehisintellekti töökoormuste soovitatavad haagid:**
 
-| Konks | Kasutusjuhtum |
+| Haak | Kasutusjuht |
 |------|----------|
-| `preprovision` | Hinnake tellimuse kvote AI mudeli võimsusele |
-| `postprovision` | Kontrollige privaatvõrgu ühenduvust ja vajalikke ressursside väljundeid |
-| `predeploy` | Käitage AI turvateste, valideerige käskmalli põhjad |
-| `postdeploy` | Tunnetestige agendi vastuseid, kontrollige mudeli ühenduvust |
+| `preprovision` | Kontrollida tehisintellekti mudelite mahu jaoks saadaolevaid tellimuse kvoote |
+| `postprovision` | Kontrollida privaatühenduvust ja nõutavaid ressursiväljundeid |
+| `predeploy` | Käivitada tehisintellekti ohutustestid ja valideerida viibamalle |
+| `postdeploy` | Testida agendi vastuseid ja kontrollida mudeli ühenduvust |
 
-### CI/CD torujuhtme konfiguratsioon
+### CI/CD-konveieri konfiguratsioon
 
-Kasutage `azd pipeline config`, et ühendada oma projekt GitHub Actions või Azure Pipelines turvalise Azure autentimisega:
+Esmalt valideerige projekt kohapeal ja viige edukalt lõpule `azd up`. Seejärel kasutage `azd pipeline config` selle ühendamiseks GitHub Actionsi või Azure Pipelinesiga, kasutades Azure'i turvalist autentimist:
 
 ```bash
 # Configure CI/CD pipeline (interactive)
@@ -1192,16 +1213,16 @@ azd pipeline config --provider github
 ```
 
 See käsk:
-- Loob või konfigureerib torujuhtme identiteedi; vaadake selle loodud rolli ulatust/lubasid, ärge eeldage minimaalset privileegi
-- Konfigureerib läbiräägitavad volitused (ei hoita salajasi paroole)
-- Genereerib või uuendab teie torujuhtme definitsiooni faili
-- Seab vajalikud keskkonnamuutujad teie CI/CD süsteemis
+- Loob või konfigureerib konveieri identiteedi; vaadake üle genereeritud rolli ulatus ja/õigused, eeldamata, et õigused on väikseimate vajalike õigustega
+- Konfigureerib federatiivsed identimisteabe mandaadid (salvestatud saladusi pole)
+- Genereerib või uuendab teie konveieri määratlusfaili
+- Määrab teie CI-s vajalikud keskkonnamuutujad/CD-süsteemis
 
-#### Samm-sammult: teie esimene GitHub Actionsi torujuhe
+#### Samm-sammult: teie esimene GitHub Actionsi konveier
 
-Siin on terviklik läbivaatus töökorras azd projektist automaatsete juurutusteni iga pushi korral.
+Siin on täielik juhend toimivast azd projektist kuni iga tõukamise korral automaatselt käivitatavate juurutusteni.
 
-**1. Veenduge, et teie projekt on GitHubis**
+**1. Veenduge, et teie projekt asub GitHubis**
 
 ```bash
 git init
@@ -1210,21 +1231,21 @@ git commit -m "Initial azd project"
 gh repo create my-ai-app --private --source=. --push
 ```
 
-**2. Käivitage torujuhtme konfiguratsioon**
+**2. Käivitage pipeline config**
 
 ```bash
 azd pipeline config --provider github
 ```
 
-azd palub interaktiivselt:
-- Millist Azure tellimust ja keskkonda sihtida
-- Loob Entra **rakenduse registreerimise + teenuskontori** torujuhtmele
-- Seab üles **läbiräägitavate volituste (OIDC)** — nii autentib GitHub Azure'i lühiajaliste tokenitega ja **ei hoita paroole**
-- Loputab nõutud **muutujad** teie GitHubi repo (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
+azd teeb interaktiivselt järgmist:
+- Küsib, millist Azure'i tellimust ja keskkonda sihtida
+- Loob Entra **rakenduse registreeringu ja teenusepõhisuse** konveieri jaoks
+- Seadistab **federatiivsed identimisteabe mandaadid (OIDC)**—nii et GitHub autentib Azure'is lühiajaliste tunnustega ja **saladusi ei salvestata**
+- Lükkab nõutavad **muutujad** teie GitHubi hoidlasse (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
 
-**3. Mõistke genereeritud töövoogu**
+**3. Saage aru genereeritud töövoost**
 
-Toetatud malli korral konfigureerige/vaadake üle `.github/workflows/azure-dev.yml`. Peamised osad näevad välja sellised (mall peab pakkuma rakenduse tööriistakomplekti ja keskkonna parameetrid):
+Toetatud malli puhul seadistage/ülevaatus `.github/workflows/azure-dev.yml`. Järgmine Foundry näide säilitab väljavõtte, OIDC-ga sisselogimise ja sihtkeskkonna sätted ning installib jooksutajasse GA-paketi ja hindamised. Lisage oma rakenduse tööriistaahela ja taristupakkuja nõuded; Terraformi puhul säilitage selle genereeritud seadistus-, kaugoleku- ja autentimissammud. Valige kontrollitud AZD versioon, mis on vähemalt 1.37.0, ja fikseerige see; see väljavõte kasutab teadaandes nimetatud miinimumversiooni.
 
 ```yaml
 # .github/workflows/azure-dev.yml
@@ -1236,6 +1257,10 @@ on:
 permissions:
   id-token: write           # required for OIDC federated login
   contents: read
+
+concurrency:
+  group: foundry-production-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -1250,15 +1275,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install azd
         uses: Azure/setup-azd@v2
+        with:
+          version: 1.37.0
+      - name: Install Foundry extensions
+        run: azd ext install microsoft.foundry azure.ai.evaluations
       - name: Log in with OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider "github" --tenant-id "$AZURE_TENANT_ID"
       - name: Provision infrastructure
         run: azd provision --no-prompt
       - name: Deploy application
         run: azd deploy --no-prompt
+      - name: Evaluate deployed agent
+        run: azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-**4. Kontrollige, et see töötab**
+Hindamissamm nõuab sisse kantud faili `evals/azure.eval.yaml`, selle teenuseviidet failis `azure.yaml`, üle vaadatud mittetundlikke testvarasid ning konveieri juurdepääsu viidatud andmestikele, hindajatele ja mudelijuurutustele. Seadistage `quality` hindamine enne selle sammu lubamist; kui teie projekt seda ei kasuta, jätke nii see samm kui ka hindamiste installimine välja. Ainuüksi käivituse lõpetamine ei ole kvaliteedivärav: see näide nõuab, et vähemalt 90% kõigist juhtudest läbiks.
+
+Kasutage iga etapi jaoks eraldi AZD keskkonda ja asjakohaseid kinnitusi. Konkurentsirühm järjestab ainult selle töövoo, mitte muid tööriistu ega hoidlaid, mis sama agenti uuendavad. Andke konveieri identiteedile vajalikud ressursi- ja Foundry õigused ning salvestage kõik vajalikud käitusaja identimisteabe andmed saladustesse, mitte sisse kantud konfiguratsiooni. Vaadake [Foundry CI täielikku/CD juhendit](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli) pakkuja vajaduspõhiste nõuete kohta.
+
+**4. Kontrollige, kas see töötab**
 
 ```bash
 # Push a change to trigger the pipeline
@@ -1266,13 +1301,13 @@ git commit -am "Trigger pipeline" --allow-empty
 git push
 ```
 
-Avage oma GitHubi repo **Actions** sakk ja jälgige töövoo käivitumist `azd provision` ja `azd deploy` automaatselt.
+Avage oma GitHubi hoidlas vahekaart **Actions** ja jälgige töövoo käivitumist `azd provision` ning `azd deploy` automaatselt.
 
-> **Miks on läbiräägitavad volitused olulised:** vanemad torujuhtmed hoidsid GitHubis kliendi saladust. OIDC läbiräägitavad volitused eemaldavad selle saladuse täielikult — GitHub küsib käitamisel lühiajalist tokenit, mis on turvalisem ja midagi, mida pöörata või lekkida. See on vaikimisi, mille `azd pipeline config` seadistab.
+> **Miks federatiivsed identimisteabe mandaadid on olulised:** Vanemates konveierites salvestati kliendisaladus GitHubi. OIDC federatiivsed identimisteabe mandaadid kõrvaldavad selle saladuse täielikult – GitHub küsib käitusajal lühiajalise loa, mis on nii turvalisem kui ka selline, mida pole vaja vahetada ja mis ei saa lekkida. See on vaikevalik, mille `azd pipeline config` seadistab.
 
-> **Saladused vs muutujad:** mitte-tundlikud identifikaatorid (`AZURE_CLIENT_ID` jms) lähevad repo **muutujatesse**. Kui teie rakendus vajab ehitusajal tõepoolest saladust, lisage see GitHubi **saladusena** ja viidake sellele `${{ secrets.NAME }}`-ga — kuid eelistage Key Vault + hallatud identiteeti käitamisel (vaadake [3. peatükk](../chapter-03-configuration/authsecurity.md)).
+> **Saladused ja muutujad:** Mittetundlikud identifikaatorid (`AZURE_CLIENT_ID`jne) lähevad hoidla **muutujatesse**. Kui teie rakendus vajab koostamise ajal tõepoolest saladust, lisage see GitHubi **saladusena** ja viidake sellele märgendiga `${{ secrets.NAME }}`— käitusajal eelistage siiski Key Vaulti ja hallatavat identiteeti (vt [3. peatükki](../chapter-03-configuration/authsecurity.md)).
 
-**Tootmise töövoog torujuhtme konfiguratsiooniga:**
+**Tootmistöövoog käsuga pipeline config:**
 
 ```bash
 # 1. Set up production environment
@@ -1287,27 +1322,27 @@ azd pipeline config --provider github
 
 #### Samm-sammult: Azure DevOps Pipelines
 
-Eelistate Azure DevOpsit GitHub Actionsi asemel? azd toetab seda natiivsete `azdo` pakkujaga. Töövoog on peaaegu identne — azd genereerib torujuhtme faili, loob teenuse ühenduse ja seob autentimise.
+Kas eelistate GitHub Actionsile Azure DevOpsit? azd toetab seda algupäraselt teenusepakkuja `azdo` abil. Töövoog on peaaegu sama – azd genereerib konveierifaili, loob teenuseühenduse ja seadistab autentimise.
 
-**1. Veenduge, et teil on Azure DevOps projekt**
+**1. Veenduge, et teil on Azure DevOpsi projekt**
 
-Vajate organisatsiooni ja projekti aadressil `https://dev.azure.com/<your-org>`. Genereerige isiklik juurdepääsu token (PAT) koos ulatustega **Build (Lugemine & käivitamine)**, **Code (Lugemine & kirjutamine)** ja **Service Connections (Lugemine, päring & haldamine)** — azd küsib selle teilt.
+Teil on vaja organisatsiooni ja projekti aadressil `https://dev.azure.com/<your-org>`. Looge isiklik pääsutõend (PAT) järgmiste õigustega: **Build (Lugemine ja käivitamine)**, **Code (Lugemine ja kirjutamine)**, ning **Service Connections (Lugemine, päringud ja haldamine)** — azd küsib seda teilt.
 
-**2. Konfigureerige torujuhe**
+**2. Konfigureerige konveier**
 
 ```bash
 azd pipeline config --provider azdo
 ```
 
-azd:
-- Küsib teie Azure DevOps organisatsiooni ja projekti
-- Loob (või taaskasutab) **teenuse ühenduse** Azure'iga teenuskontorit kasutades
-- Konfigureerib **töökoorma identiteedi federatsiooni (OIDC)**, nii et kliendi saladust ei hoita
-- Konfigureerib torujuhtme definitsiooni (tavaliselt `.azdo/pipelines/azure-dev.yml`) projekti torujuhtme mallist
+azd teeb järgmist:
+- Küsib teie Azure DevOpsi organisatsiooni ja projekti
+- Loob (või kasutab uuesti) Azure'i **teenuseühenduse** teenusepõhisuse abil
+- Konfigureerib **töökoormuse identiteedi liitmise (OIDC)** nii et kliendisaladust ei salvestata
+- Konfigureerib konveieri määratluse (tavaliselt `.azdo/pipelines/azure-dev.yml`) projekti konveierimalli põhjal
 
-**3. Vaadake üle loodud torujuhe**
+**3. Vaadake genereeritud konveier üle**
 
-Kasutage projekti loodud torujuhet, sealhulgas selle **Azure teenuse ühendust ja AZD autentimise samme**. Ametlik [Azure Pipelines seadistusjuhend](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) näitab paigaldusfragmenti allpool; see on **ainult paigaldus**, mitte käivitatav autentitud juurutustöövoog:
+Kasutage projekti genereeritud konveierit, sealhulgas selle **Azure'i teenuseühendust ja AZD autentimissamme**. Ametlikus [Azure Pipelinesi seadistusjuhendis](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) on näidatud allolev installeri fragment; see on ainult **installimine**, ega ole käivitatav autentitud juurutamise töövoog:
 
 ```yaml
 # .azdo/pipelines/azure-dev.yml (installer fragment only)
@@ -1322,13 +1357,13 @@ steps:
     displayName: Install azd
 ```
 
-Paigaldage AZD Azure DevOps laiendus, kui seda ülesannet teie organisatsioonis pole. Ärge kopeerige paljalt `azd provision`/`azd deploy` käsurea samme ilma autentimiseta: teenuse ühenduse seadistamine ei logi automaatselt kõiki protsesse AZD-sse sisse. Järgige genereeritud malli OIDC sisselogimist ja autoriseeritud ülesande konteksti ning esitage valitud keskkond/tellimus/asukoht.
+Installige AZD Azure DevOpsi laiendus, kui see ülesanne pole teie organisatsioonis saadaval. Foundry tööde puhul kontrollige, et AZD versioon oleks 1.37.0 või uuem, ning installige jooksutajasse `microsoft.foundry` , lisaks `azure.ai.evaluations` kui hindamised on vajalikud. Ärge kopeerige autentimiseta `azd provision`/`azd deploy` kestasamme: teenuseühenduse seadistamine ei logi automaatselt kõiki protsesse AZD-sse sisse. Järgige genereeritud malli OIDC sisselogimist ja volitatud ülesande konteksti ning sisestage valitud keskkond,/tellimus ja/asukoht.
 
-**4. Kust muutujad pärit on**
+**4. Kust muutujad tulevad**
 
-azd hoiab keskkonna väärtusi (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) kui **muutujate gruppi** Azure DevOpsis, et torujuhe saaks neid lugeda. Neid saab vaadata ja muuta menüüst **Pipelines → Library**.
+azd salvestab keskkonna väärtused (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) Azure DevOpsi **muutujarühma** et konveier saaks neid lugeda. Saate neid vaadata ja muuta jaotises **Pipelines → Library**.
 
-> **Sama OIDC eelis nagu GitHubil:** `azdo` pakkuja konfigureerib vaikimisi ka töökoorma identiteedi federatsiooni, nii et teenuse ühenduses ei ole kliendi saladust — Azure DevOps vahetab käitamise ajal lühiajalise tokeni. Edastage `--auth-type client-credentials` ainult juhul, kui teie organisatsioon ei saa OIDC-d veel kasutada.
+> **Sama OIDC eelis mis GitHubi puhul:** ka `azdo` pakkuja konfigureerib vaikimisi töökoormuse identiteedi liitmise, seega ei salvestata teenuseühendusse kliendisaladust – Azure DevOps vahetab selle käitusajal lühiajalise loa vastu. Edastage `--auth-type client-credentials` ainult juhul, kui teie organisatsioon ei saa veel OIDC-d kasutada.
 
 **5. Käivitage see**
 
@@ -1337,26 +1372,26 @@ git commit -am "Add Azure DevOps pipeline" --allow-empty
 git push
 ```
 
-Avage Azure DevOpsis **Pipelines**, et jälgida `azd provision` ja `azd deploy` käivitumist.
+Avage Azure DevOpsis **Pipelines** ja jälgige `azd provision` käivitumist ning `azd deploy` käivitamist.
 
-### Komponentide lisamine koos `azd add`
+### Komponentide lisamine käsuga `azd add`
 
-Lisage järk-järgult Azure teenuseid olemasolevale projektile:
+Lisage olemasolevale projektile järk-järgult Azure'i teenuseid:
 
 ```bash
 # Add a new service component interactively
 azd add
 ```
 
-See on eriti kasulik tootmise AI rakenduste laiendamiseks – näiteks vektoriotsingu teenuse, uue agendi lõpp-punkti või jälgimiskomponendi lisamiseks olemasolevasse juurutusse.
+See on eriti kasulik tootmiskeskkonna tehisintellektirakenduste laiendamisel – näiteks vektorotsingu teenuse, uue agendi lõpp-punkti või seirekomponendi lisamisel olemasolevale juurutusele.
 
-## Täiendavad ressursid
+## Lisaressursid
 
-- **Azure hästi arhitektuurne raamistik**: [AI töökoormuste juhised](https://learn.microsoft.com/azure/well-architected/ai/)
-- **Microsoft Foundry dokumentatsioon**: [Ametlikud dokumendid](https://learn.microsoft.com/azure/ai-studio/)
-- **Kogukonna mallid**: [Azure näited](https://github.com/Azure-Samples)
-- **Discord kogukond**: [#Azure kanal](https://discord.gg/microsoft-azure)
-- **Azure agentide oskused**: [microsoft/github-copilot-for-azure aadressil skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - Taaskasutatavad agentide oskused Azure AI, Foundry, juurutuse, kulude optimeerimise ja diagnostika jaoks. Paigaldage oma redaktoris:
+- **Azure Well-Architected Framework**: [tehisintellekti töökoormuse juhised](https://learn.microsoft.com/azure/well-architected/ai/)
+- **Microsoft Foundry dokumentatsioon**: [ametlik dokumentatsioon](https://learn.microsoft.com/azure/ai-studio/)
+- **kogukonna mallid**: [Azure'i näidised](https://github.com/Azure-Samples)
+- **Discordi kogukond**: [#Azure'i kanal](https://discord.gg/microsoft-azure)
+- **Agendioskused Azure'i jaoks**: [microsoft/github-copilot-for-azure saidil skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - Taaskasutatavad agendioskused Azure'i tehisintellekti, Foundry, juurutamise, kulude optimeerimise ja diagnostika jaoks. Installige oma redaktorisse:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
@@ -1365,12 +1400,12 @@ See on eriti kasulik tootmise AI rakenduste laiendamiseks – näiteks vektoriot
 
 **Peatüki navigeerimine:**
 - **📚 Kursuse avaleht**: [AZD algajatele](../../README.md)
-- **📖 Praegune peatükk**: Peatükk 8 - Tootmise ja ettevõtte mustrid
-- **⬅️ Eelmise peatüki**: [Peatükk 7: Veaotsing](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Ka seotud**: [AI töötuba Labor](../chapter-02-ai-development/ai-workshop-lab.md)
-- **🎯 Kursus lõpetatud**: [AZD algajatele](../../README.md)
+- **📖 Praegune peatükk**: 8. peatükk – tootmise ja ettevõtte mustrid
+- **⬅️ Eelmine peatükk**: [Peatükk 7: tõrkeotsing](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ Seotud teemad**: [AI Workshop Lab](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Kursus läbitud**: [AZD For Beginners](../../README.md)
 
-**Pea meeles**: tootmise AI töökoormused vajavad hoolikat planeerimist, jälgimist ja pidevat optimeerimist. Alustage neist mustritest ja kohandage neid vastavalt oma konkreetsetele nõuetele.
+**Pea meeles**: Tootmiskeskkonna AI-töökoormused nõuavad hoolikat planeerimist, jälgimist ja pidevat optimeerimist. Alusta nende mustritega ja kohanda neid vastavalt oma vajadustele.
 
 ---
 

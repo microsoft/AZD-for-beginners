@@ -1,634 +1,690 @@
-# கட்டளை சுருக்கம் - அவசியமான AZD கட்டளைகள்
+# கட்டளை ஏமாற்றுத் தாள் - அத்தியாவசிய AZD கட்டளைகள்
 
-**எல்லா அத்தியாயங்களுக்கும் விரைவு குறிப்பு**
-- **📚 பாடநெறி முகப்பு**: [ஆரம்பிகளுக்கான AZD](../README.md)
+**அனைத்து அத்தியாயங்களுக்குமான விரைவு குறிப்பு**
+- **📚 பாடநெறி முகப்பு**: [தொடக்கநிலையாளர்களுக்கான AZD](../README.md)
 - **📖 விரைவு தொடக்கம்**: [அத்தியாயம் 1: அடித்தளம் மற்றும் விரைவு தொடக்கம்](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI கட்டளைகள்**: [அத்தியாயம் 2: AI-முதலான மேம்பாடு](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 மேம்பட்டவை**: [அத்தியாயம் 4: கட்டமைப்பு-ஐ குறியீட்டாக்குதல் (Infrastructure as Code)](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+- **🤖 AI கட்டளைகள்**: [அத்தியாயம் 2: AI-முதன்மை மேம்பாடு](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 மேம்பட்டவை**: [அத்தியாயம் 4: குறியீடாக உள்கட்டமைப்பு](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
 ## அறிமுகம்
 
-இந்த விரிவான சுருக்கம், பிரிவு வகைப்படுத்தப்பட்ட விளக்க உதாரணங்களோடு, மிகவும் பொதுவாகப் பயன்படுத்தப்படும் Azure Developer CLI கட்டளைகளுக்கான விரைவு குறிப்பு வழங்குகிறது. azd திட்டங்களுடன் மேம்பாடு, பிழைதிருத்தம் மற்றும் தினசரி செயல்பாடுகளுக்கான வேலையில் இது சிறந்த உதவியாகும்.
+இந்த விரிவான ஏமாற்றுத் தாள், பொதுவாகப் பயன்படுத்தப்படும் Azure Developer CLI கட்டளைகளை, நடைமுறை எடுத்துக்காட்டுகளுடன் வகைகளாக ஒழுங்குபடுத்தி விரைவாகப் பார்க்க உதவுகிறது. azd திட்டங்களுடன் மேம்பாடு, சிக்கல் தீர்த்தல் மற்றும் அன்றாடச் செயல்பாடுகளின்போது விரைவாகத் தகவல் காண இது மிகவும் பயனுள்ளதாக இருக்கும்.
 
 ## கற்றல் இலக்குகள்
 
-இந்த சுருக்கத்தைப் பயன்படுத்துவதன் மூலம், நீங்கள்:
-- அவசியமான Azure Developer CLI கட்டளைகள் மற்றும் நிரலாக்கச் சொற்றொடர்களுக்கு உடனடி அணுகல் பெறுவீர்கள்
-- செயல்பாட்டு வகைகளாலும் பயன்பாட்டு выпадுகளாலும் கட்டளைகள் எப்படி ஒழுங்குபடுத்தப்பட்டுள்ளன என்பதை புரிந்துகொள்வீர்கள்
-- பொதுவான மேம்பாடு மற்றும் அமர்த்தும் சூழ்நிலைகளுக்கான நடைமுறை உதாரணங்களுக்கு குறிப்பு காண்பீர்கள்
-- விரைவான சிக்கல் தீர்க்கும் கட்டளைகள் மூலம் பிழை தீர்க்கும் வழிகளை அணுகுவீர்கள்
-- மேலதிக கட்டமைப்பு மற்றும் தகுந்த தனிப்பயனாக்குதல் விருப்பங்களை எளிதாகக் கண்டுபிடிப்பீர்கள்
-- சூழல் மேலாண்மை மற்றும் பல-சூழல் பணித்திட்ட வேலைநடைகளுக்கான கட்டளைகளை கண்டுபிடிப்பீர்கள்
+இந்த ஏமாற்றுத் தாளைப் பயன்படுத்துவதன் மூலம், நீங்கள்:
+- அத்தியாவசிய Azure Developer CLI கட்டளைகளையும் தொடரமைப்பையும் உடனடியாக அணுகலாம்
+- செயல்பாட்டு வகைகள் மற்றும் பயன்பாட்டு நிலைகளின் அடிப்படையில் கட்டளைகள் எவ்வாறு ஒழுங்குபடுத்தப்பட்டுள்ளன என்பதைப் புரிந்துகொள்ளலாம்
+- பொதுவான மேம்பாடு மற்றும் வெளியீட்டுச் சூழல்களுக்கான நடைமுறை எடுத்துக்காட்டுகளைப் பார்க்கலாம்
+- சிக்கல்களை விரைவாகத் தீர்க்கும் கட்டளைகளை அணுகலாம்
+- மேம்பட்ட உள்ளமைவு மற்றும் தனிப்பயனாக்க விருப்பங்களைத் திறம்படக் கண்டறியலாம்
+- சூழல் மேலாண்மை மற்றும் பல-சூழல் பணிப்பாய்வுக் கட்டளைகளைக் கண்டறியலாம்
 
-## கற்றல் முடிவுகள்
+## கற்றல் விளைவுகள்
 
-இந்த சுருக்கத்தினை அடிக்கடி அணுகுவதன் மூலம், நீங்கள் இதைச் செய்யக்கூடியார்:
-- முழு ஆவணங்களை அணுகாமல் azd கட்டளைகளை நம்பிக்கையுடன் இயக்க முடியும்
-- பொருத்தமான تشخيص கட்டளைகளைப் பயன்படுத்தி பொதுவான சிக்கல்களை விரைவில் தீர்க்க முடியும்
-- பல சூழல்களை மற்றும் அர்ப்பணிப்பு காட்சிகளை திறமையாக நிர்வகிக்க முடியும்
-- தேவையானபோது azd இன் மேம்பட்ட அம்சங்கள் மற்றும் அமைப்பு விருப்பங்களை பயன்படுத்த முடியும்
-- முறையான கட்டளைக் குறிச் தொடர்களைப் பயன்படுத்தி அமர்த்தும் சிக்கல்களை பிழைதிருத்த முடியும்
-- azd சுருக்கங்கள் மற்றும் விருப்பங்களை பயன் படுத்தி பணிநடை முறைமைகளை சிறப்பிக்க முடியும்
+இந்த ஏமாற்றுத் தாளைத் தொடர்ந்து பயன்படுத்துவதன் மூலம், நீங்கள்:
+- முழு ஆவணத்தையும் பார்க்காமல் azd கட்டளைகளை நம்பிக்கையுடன் இயக்கலாம்
+- பொருத்தமான கண்டறிதல் கட்டளைகளைப் பயன்படுத்தி பொதுவான சிக்கல்களை விரைவாகத் தீர்க்கலாம்
+- பல சூழல்களையும் வெளியீட்டுச் சூழல்களையும் திறம்பட நிர்வகிக்கலாம்
+- தேவைக்கேற்ப மேம்பட்ட azd அம்சங்களையும் உள்ளமைவு விருப்பங்களையும் பயன்படுத்தலாம்
+- முறையான கட்டளைத் தொடர்களைப் பயன்படுத்தி வெளியீட்டுச் சிக்கல்களைத் தீர்க்கலாம்
+- azd குறுக்குவழிகளையும் விருப்பங்களையும் திறம்படப் பயன்படுத்தி பணிப்பாய்வுகளை மேம்படுத்தலாம்
 
-## தொடக்க கட்டளைகள்
+## தொடங்குவதற்கான கட்டளைகள்
 
 ### அங்கீகாரம்
 ```bash
-# AZD மூலம் Azure-க்கு உள்நுழைவு
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLI-க்கு உள்நுழைவு (AZD இதை பின்னணியில் பயன்படுத்துகிறது)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# தற்போதைய கணக்கை சரிபார்க்கவும்
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# இயல்புநிலை சப்ஸ்கிரிப்ஷனை அமைக்கவும்
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZD-இருந்து வெளியேறவும்
+# Logout from AZD
 azd auth logout
 
-# Azure CLI-இருந்து வெளியேறவும்
+# Logout from Azure CLI
 az logout
 ```
 
-### திட்டத்தை தொடக்குதல்
+### திட்டத் தொடக்கம்
 ```bash
-# கிடைக்கக்கூடிய வார்ப்புகளை உலாவவும்
+# Browse available templates
 azd template list
 
-# வார்ப்பிலிருந்து துவக்கவும்
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# தற்போதைய அடைவில் துவக்கவும்
+# Initialize in current directory
 azd init .
 
-# தனிப்பட்ட பெயருடன் துவக்கவும்
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## முக்கிய வழங்கல் கட்டளைகள்
+## முக்கிய வெளியீட்டுக் கட்டளைகள்
 
-### முழுமையான வழங்கல் வேலைநடை
+### முழுமையான வெளியீட்டுப் பணிப்பாய்வு
 ```bash
-# அனைவரையும் வெளியிடவும் (வள ஒதுக்கீடு + வெளியீடு)
+# Deploy everything (provision + deploy)
 azd up
 
-# உறுதிப்படுத்தல் கேள்விகள் நிறுத்தப்பட்ட நிலையில் வெளியிடவும்
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# குறிப்பிட்ட சூழலுக்கு வெளியிடவும்
+# Deploy to specific environment
 azd up --environment production
 
-# தனிப்பயன் அளவுருக்களுடன் வெளியிடவும்
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### கட்டமைப்பு மட்டும்
+### உள்கட்டமைப்பு மட்டும்
 ```bash
-# Azure வளங்களை வழங்குதல்
+# Provision Azure resources
 azd provision
 
-# 🧪 கட்டமைப்பு மாற்றங்களை முன்னோட்டமாக பார்க்க
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# உருவாக்கப்படவிருக்கும்/மாற்றப்படவிருக்கும்/அழிக்கப்படவிருக்கும் வளங்கள் எவ்வாறு இருக்கும் என்பதன் dry-run பார்வையை காண்பிக்கிறது
-# 'terraform plan' அல்லது 'bicep what-if' போன்றது - இயக்குவதற்கு பாதுகாப்பானது, எந்த மாற்றங்களும் பொருந்தப்பட மாட்டாது
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### விண்ணப்பம் மட்டும்
+### பயன்பாடு மட்டும்
 ```bash
-# அப்ளிகேஷன் குறியீட்டை வெளியிடவும்
+# Deploy application code
 azd deploy
 
-# குறிப்பிட்ட சேவையை வெளியிடவும்
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# அனைத்து சேவைகளையும் வெளியிடவும்
+# Deploy all services
 azd deploy --all
 ```
 
-### அமைத்தல் மற்றும் தொகுப்பு
+### உருவாக்கி தொகுப்பாக்குதல்
 ```bash
-# விண்ணப்பத்தின் சார்புகளை மீட்டெடு (பதிவிறக்கம்)
+# Restore (download) application dependencies
 azd restore
 
-# ஒரு குறிப்பிட்ட சேவையை மீட்டெடு
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# நிறுவாமல் ஒரு நிறுவக்கூடிய அர்டிஃபாக்டை உருவாக்கவும்
+# Build a deployable artifact without deploying
 azd package
 
-# குறிப்பிட்ட சேவையை கட்டமைக்கவும்
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** உங்கள் செயலியின் சார்பு தொகுப்புகளை (npm, pip, NuGet, Maven, etc.) பதிவிறக்குகிறது. இது `azd package` மற்றும் `azd deploy` இல் தானாக இயக்கப்படும், ஆகவே நீங்கள் அதனை நேரடியாக அழைக்கும் அவசியம் அரிது—CI கேசை முன்கூட்டியே வெப்பப்படுத்துவதற்கு அல்லது பிறகு ஆஃப்லைனில் பணியாற்றுவதற்காக சார்புகளை முன்-பெறதற்காக இதை கையேடாக இயக்கலாம்.
+> **`azd restore`** உங்கள் பயன்பாட்டின் சார்புநிலைகளைப் பதிவிறக்குகிறது (npm, pip, NuGet, Maven போன்றவை). இது தானாக இயங்கும் நேரங்கள் `azd package` மற்றும் `azd deploy`ஆகவே, இதை நீங்கள் நேரடியாக அரிதாகவே அழைப்பீர்கள்—சார்புநிலைகளை முன்கூட்டியே பெற இதை கைமுறையாக இயக்கவும் (எடுத்துக்காட்டாக, CI தற்காலிக சேமிப்பை முன்கூட்டியே நிரப்ப அல்லது பின்னர் இணையமின்றிப் பணிபுரிய).
 
-> **`azd package`** Azureக்குத் டப்லாய்ஹிடாமல் தளமாறக்கூடிய ஆர்டிஃபாக்டை (ஒரு கன்டெய்னர் படIMAGE அல்லது zip) கட்டமைக்கிறது. கட்டமைப்பு வெற்றி பெறுகிறது என்பதை சரிபார்க்க, வெளியீட்டை பரிசீலிக்க அல்லது பிற செயல்முறை மூலம் பின்னர் அமர்த்தப்பட வேண்டிய ஒரு ஆர்டிஃபாக்டை உருவாக்க இதை தனியாகப் பயன்படுத்துங்கள். `azd deploy` தானாகவே package செய்கிறது, ஆகையால் நீங்கள் டெப்ளோ செய்யாமல் ஆர்டிஃபாக்டை வேண்டுமென்றால் மட்டுமே `azd package` தேவைப்படும்.
+> **`azd package`** பயன்பாட்டுச் சேவையை வெளியிடாமல், வெளியிடத் தயாரான கலைப்பொருளை உருவாக்குகிறது. இதன் செயல்பாடு மொழியையும் ஹோஸ்டையும் பொறுத்தது: கன்டெய்னர் தொகுப்பாக்கத்தில் Azure தொலைநிலை உருவாக்கங்களைப் பயன்படுத்தி, படிமங்களைப் பதிவேட்டில் வெளியிடலாம்; எனவே இது அவசியமாக இணையமற்றதாகவோ Azure-இல் எழுதும் செயல்கள் இல்லாததாகவோ இருக்காது. `azd deploy` தானாகவே தொகுப்பாக்க முடியும்; கலைப்பொருள் அல்லது உருவாக்கச் சரிபார்ப்பு தேவைப்படும்போது தனியான தொகுப்பாக்கப் படியைப் பயன்படுத்தவும்.
 
 
 ## 🌍 சூழல் மேலாண்மை
 
 ### சூழல் செயல்பாடுகள்
 ```bash
-# அனைத்து சூழல்களையும் பட்டியலிடவும்
+# List all environments
 azd env list
 
-# புதிய சூழலை உருவாக்கவும்
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# சூழலை தேர்ந்தெடுக்கவும்
+# Select environment
 azd env select production
 
-# கிடைக்கும் சூழல்களை காட்டவும்
+# Show available environments
 azd env list
 
-# சூழலின் நிலையை புதுப்பிக்கவும்
+# Refresh environment state
 azd env refresh
 ```
 
-### சூழல் மாறிலிகள்
+### சூழல் மாறிகள்
 ```bash
-# சுற்றுச்சூழல் மாறியை அமைக்கவும்
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# சுற்றுச்சூழல் மாறியைப் பெறவும்
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# எல்லா சுற்றுச்சூழல் மாறிகளையும் பட்டியலிடவும்
+# List all environment variables
 azd env get-values
 
-# சுற்றுச்சூழல் மாறியை நீக்கவும்
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ அமைப்பு கட்டளைகள்
+சூழல் கோப்புகள் எளிய உரையாக இருக்கும். இவற்றை `azd env set` ரகசியங்களைச் சேமிக்கும் இடமாகக் கருத வேண்டாம்; பொருத்தமான இடங்களில் Key Vault குறிப்புகள் அல்லது நிர்வகிக்கப்பட்ட அடையாளத்தைப் பயன்படுத்தவும்.
 
-### உலகளாவிய அமைப்பு
+## ⚙️ உள்ளமைவுக் கட்டளைகள்
+
+### உலகளாவிய உள்ளமைவு
 ```bash
-# அனைத்து அமைப்புகளையும் பட்டியலிடு
+# List all configuration
 azd config show
 
-# உலகளாவிய இயல்புகளை அமைக்க
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# அமைப்பை நீக்கு
+# Remove configuration
 azd config unset defaults.location
 
-# அனைத்து அமைப்புகளையும் மீட்டமை
+# Reset all configuration
 azd config reset
 ```
 
-### திட்ட அமைப்புகள்
+### திட்ட உள்ளமைவு
 ```bash
-# azure.yaml-ஐ சரிபார்க்கவும்
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# திட்ட தகவல்களை காட்டவும்
+# Show project information
 azd show
 
-# சேவை எண்ட்பாயின்டுகளைப் பெறவும்
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 மேற்பார்வை மற்றும் பகுப்பாய்வு (Diagnostics)
+## 📊 கண்காணிப்பு மற்றும் கண்டறிதல்
 
-### மேற்பார்வை டாஷ்போர்டு
+### கண்காணிப்புப் பலகை
 ```bash
-# Azure போர்டல் கண்காணிப்பு டாஷ்போர்டை திறக்கவும்
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights நேரடி அளவீடுகளை திறக்கவும்
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights பதிவுகள் பிளேட்டை திறக்கவும்
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights மேலோட்டத்தை திறக்கவும்
+# Open Application Insights overview
 azd monitor --overview
 ```
 
-### கண்டெய்னர் பதிவுகள் பார்க்க
+Application Insights-ஐ வார்ப்புருவில் உள்ளமைத்திருக்க வேண்டும். Python பயன்பாடுகளுக்கு AZD-இன் Live Metrics விருப்பம் தற்போது ஆதரிக்கப்படவில்லை; அதற்குப் பதிலாக மேலோட்டம், பதிவுகள் அல்லது மாதிரியில் ஆவணப்படுத்தப்பட்டுள்ள தடமறிதல் பணிப்பாய்வைப் பயன்படுத்தவும்.
+
+### கன்டெய்னர் பதிவுகளைப் பார்ப்பது
 ```bash
-# Container Apps க்கான Azure CLI வழியாக லோக்களைப் பார்க்க
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# நேரடி முறையில் லோக்களை தொடர்ந்து பார்க்க
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure போர்டல் மூலம் லோக்களைப் பார்க்க
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### பதிவு பகுப்பாய்வு வினவல்கள்
+### Log Analytics வினவல்கள்
 ```bash
-# Azure போர்டல் மூலம் பதிவு பகுப்பாய்வை அணுகவும்
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI பயன்படுத்தி பதிவுகளை விசாரிக்கவும்
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ பராமரிப்பு கட்டளைகள்
+## 🛠️ பராமரிப்புக் கட்டளைகள்
 
-### சுத்தப்படுத்துதல்
+### சுத்தம் செய்தல்
 ```bash
-# எல்லா Azure வளங்களையும் நீக்கவும்
+# Remove all Azure resources
 azd down
 
-# உறுதிப்படுத்தலை கேட்காமல் கட்டாயமாக நீக்கவும்
+# Force delete without confirmation
 azd down --force
 
-# மென்மையாக நீக்கப்பட்ட வளங்களை நிரந்தரமாக அழிக்கவும்
+# Purge soft-deleted resources
 azd down --purge
 
-# முழுமையான சுத்திகரிப்பு
+# Complete cleanup
 azd down --force --purge
 ```
 
 ### புதுப்பிப்புகள்
 ```bash
-# azd இற்கான புதுப்பிப்புகளை சரிபார்
+# Check for azd updates
 azd version
 
-# தற்போதைய பதிப்பைப் பெறு
+# Get current version
 azd version
 
-# தற்போதைய கட்டமைப்பை காண்
+# View current configuration
 azd config show
 ```
 
 ## 🔧 மேம்பட்ட கட்டளைகள்
 
-### பைப்லைன் மற்றும் CI/CD
+### பணிப்பாய்வு மற்றும் CI/CD
 ```bash
-# GitHub Actions ஐ அமைக்கவும்
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOps ஐ அமைக்கவும்
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# பைப்பிளைன் கட்டமைப்பை காட்டு
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### கட்டமைப்பு மேலாண்மை
+### உள்கட்டமைப்பு மேலாண்மை
 ```bash
-# இன்ஃப்ராஸ்ட்ரக்சர் வார்ப்புருக்களை உருவாக்கவும்
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 இன்ஃப்ராஸ்ட்ரக்சர் முன்னோட்டம் மற்றும் திட்டமிடல்
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# பயன்படுத்தாமல் இன்ஃப்ராஸ்ட்ரக்சர் ஒதுக்கீட்டை சிமுலேட் செய்கிறது
-# Bicep/Terraform வார்ப்புருக்களை பகுப்பாய்வு செய்து காட்டுகிறது:
-# - சேர்க்கப்பட வேண்டிய வளங்கள் (பச்சை +)
-# - மாற்றப்பட வேண்டிய வளங்கள் (மஞ்சள் ~)
-# - நீக்கப்பட வேண்டிய வளங்கள் (சிவப்பு -)
-# இயக்குவதற்கு பாதுகாப்பானது - Azure சூழலுக்கு எந்தவொரு உண்மையான மாற்றமும் செய்யப்படாது
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml-இல் இருந்து இன்ஃப்ராஸ்ட்ரக்சரை உருவாக்கவும்
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
-### திட்ட தகவல்
+### திட்டத் தகவல்
 ```bash
-# திட்ட நிலை மற்றும் இடைமுகங்களை காட்டு
+# Show project status and endpoints
 azd show
 
-# விரிவான திட்ட தகவலை JSON வடிவில் காட்டு
+# Show detailed project info as JSON
 azd show --output json
 
-# சேவை இடைமுகங்களைப் பெறுக
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI மற்றும் விரிவாக்கக் கட்டளைகள்
+## 🤖 AI மற்றும் நீட்டிப்புக் கட்டளைகள்
 
-### AZD விரிவாக்கங்கள்
+### AZD நீட்டிப்புகள்
+
+Foundry GA குறிப்பு 2026-11-09 அன்று புதுப்பிக்கப்பட்டது: `microsoft.foundry` 1.0 தொகுப்பு, அறிவிக்கப்பட்டது [நவம்பர் 5, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). இதைப் பயன்படுத்தவும் `azd >= 1.37.0`; கூறுகள் தனித்தனியாகப் பதிப்பிடப்படுகின்றன; விருப்பமான முன்னோட்ட அம்சங்கள் ஒவ்வொன்றும் தங்களுக்குரிய நிலையைத் தக்கவைத்துக் கொள்கின்றன.
+
 ```bash
-# அனைத்து கிடைக்கக்கூடிய நீட்டிப்புகளை (AI உட்பட) பட்டியலிடவும்
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry agents நீட்டிப்பை நிறுவவும்
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# agent skills நீட்டிப்பை (முன்னோட்டம்) நிறுவவும்
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry connections நீட்டிப்பை (முன்னோட்டம்) நிறுவவும்
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# fine-tuning நீட்டிப்பை நிறுவவும்
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# custom models நீட்டிப்பை நிறுவவும்
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# நிறுவப்பட்ட அனைத்து நீட்டிப்புகளையும் மேம்படுத்தவும்
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
+
+இந்தத் தொகுப்பில் மதிப்பீடுகள், தரவுத்தொகுப்புகள், நுணுக்கப் பயிற்சி அல்லது தனிப்பயன் மாதிரிகள் சேர்க்கப்படவில்லை. தனித்தனி அடிப்படை நீட்டிப்புகளை நிறுவுவது தொடர்ந்து ஆதரிக்கப்படுகிறது. பின்வரும் வழிகாட்டியைப் பின்பற்றவும் [GA ஹோஸ்ட் செய்யப்பட்ட முகவர் வழிகாட்டி](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13+, தற்போதைய uv, அனுமதிகள் மற்றும் மாதிரி ஒதுக்கீட்டைக் கொண்டே இயக்கக்கூடிய மாதிரிக்காக.
 
 ### AI முகவர் கட்டளைகள்
 ```bash
-# மாநிபெஸ்டில் இருந்து ஒரு முகவர் திட்டத்தை ஆரம்பிக்கவும்
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# ஒரு குறிப்பிட்ட Foundry திட்டத்தை குறிக்கவும்
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# முகவர் மூல அடைவை குறிப்பிடவும்
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# ஒரு ஹோஸ்டிங் இலக்கை தேர்ந்தெடுக்கவும்
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# பதிவேற்றப்பட்ட முகவரை சோதிக்கவும் (இடைவெளி + முதல் பிட் வரையிலான நேரம் அச்சிடப்படும்)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# நேரடி எண்ட்பாயிண்ட் அமைப்பை காண்பிக்கவும்
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# ஒரு மதிப்பீட்டு தரவுத்தொகுப்பை உருவாக்கி, பின்னர் முகவரை மேம்படுத்தவும்
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# கோடு அடிப்படையிலான ஹோஸ்ட் செய்யப்பட்ட முகவரின் பதிவேற்றப்பட்ட மூலத்தை பதிவிறக்கவும்
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# ஒரு ஹோஸ்ட் செய்யப்பட்ட முகவரையும் அதன் அனைத்து பதிப்புகளையும் நீக்கவும் (--force செயலில் உள்ள அமர்வுகளை முடிக்கிறது)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
-### MCP சர்வர் (ஆல்ஃபா)
+`--template`/`-t` நீக்கப்பட்ட பழைய எழுத்துமுறைக்குப் பதிலாகப் பயன்படுத்தப்படுகிறது `--manifest`/`-m` ; பழைய மேனிஃபெஸ்ட்களுக்கு இடமாற்றம் தேவை. தற்போது agent-init `--host containerapp` விருப்பம் இல்லை. நிர்வகிக்கப்பட்ட harness, குரல் மற்றும் நீண்டநேர முன்னோட்ட அம்சங்களுக்கு தனித்தனி ஷெல்/CI சூழல் ஒப்புதல்கள் தேவை; பார்க்கவும் [AI CLI குறிப்பு](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+உள்ளகச் சோதனைகளிலும் Azure மாதிரி வெளியீடுகள் பயன்படுத்தப்படுவதால் கட்டணங்கள் ஏற்படும். சுத்தம் செய்ய, `azd down` புதிதாக உருவாக்கப்பட்ட Foundry திட்டத்தின் வளக் குழுவை நீக்குகிறது; ஆனால் மீண்டும் பயன்படுத்தப்படும் திட்டத்தின் வளங்களை அப்படியே விட்டுவிடுகிறது. உங்களுக்குச் சொந்தமான தேவையற்ற வளங்களை மட்டும் தனியாக அகற்றவும்.
+
+### AI மதிப்பீடுகள் மற்றும் மேம்படுத்தல்
 ```bash
-# உங்கள் திட்டத்திற்காக MCP சர்வரை தொடங்கவும்
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22, பழைய மதிப்பீட்டுக் கட்டளைகளுக்குப் பதிலாக `azd ai eval` இருந்து `azure.ai.evaluations`பயன்படுத்துகிறது. புதிய மதிப்பீட்டு உள்ளமைவில் camelCase விசைகள் பயன்படுத்தப்படுகின்றன. மேம்படுத்தல் `--config` தனித்த மேம்படுத்தல் API கோரிக்கையை ஏற்கிறது; **அல்ல** பழைய `eval.yaml` அல்லது புதிய `azure.eval.yaml`; மறுபயன்பாட்டு மதிப்பீட்டிற்கு இதைப் பயன்படுத்தவும் `--eval`/`--eval-config` . பார்க்கவும் [மதிப்பீட்டு அமைப்பு](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) மற்றும் [மேம்படுத்தல் இடமாற்றம்](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+இயக்கி பகுதி முழுமையான பணிப்பாய்வு அல்ல. மதிப்பாய்வு செய்யப்பட்ட மதிப்பீட்டு உள்ளமைவையும் ரகசியமற்ற சொத்துகளையும் commit செய்து, தரவுத்தொகுப்புக்கான/மதிப்பீட்டாளர்/மாதிரி அணுகலை வழங்கி, ஒவ்வொரு கட்டத்திற்கும் ஒரு சூழலைப் பயன்படுத்தவும். பார்க்கவும் [அங்கீகரிக்கப்பட்ட CI/CD எடுத்துக்காட்டு](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### MCP சேவையகம் (ஆல்பா)
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# MCP செயல்பாடுகளுக்கான கருவி ஒப்புதல்களை நிர்வகிக்கவும்
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### கட்டமைப்பு உருவாக்கம்
+### உள்கட்டமைப்பு உருவாக்கம்
 ```bash
-# உங்கள் திட்ட வரையறையிலிருந்து IaC கோப்புகளை உருவாக்கவும்
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yaml இலிருந்து கட்டமைப்பை உருவாக்கவும்
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
 
-## 🎯 விரைவு வேலைநடைகள்
+## 🎯 விரைவு பணிப்பாய்வுகள்
 
-### மேம்பாட்டு வேலைநடை
+### மேம்பாட்டுப் பணிப்பாய்வு
 ```bash
-# புதிய திட்டத்தைத் தொடங்கு
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# வளர்ச்சி சூழலுக்கு வெளியிடு
+# Deploy to development
 azd env new dev
 azd up
 
-# மாற்றங்களைச் செய்து மீண்டும் வெளியிடு
+# Make changes and redeploy
 azd deploy
 
-# கண்காணிப்பு டாஷ்போர்டை திற
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### பல-சூழல் வேலைநடை
+### பல-சூழல் பணிப்பாய்வு
 ```bash
-# சூழல்களை அமைக்க
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# dev-க்கு வெளியிடு
+# Deploy to dev
 azd env select dev
 azd up
 
-# சோதனை செய்து staging-க்கு முன்னேற்று
+# Test and promote to staging
 azd env select staging
 azd up
 
-# உற்பத்திக்கு வெளியிடு
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### பிழைத் தீர்வு வேலைநடை
+### சிக்கல் தீர்க்கும் பணிப்பாய்வு
 ```bash
-# டீபக் முறையை செயல்படுத்தவும்
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# வினியோகம் நிலையை சரிபார்க்கவும்
-azd show
-
-# கட்டமைப்பை சரிபார்க்கவும்
+# Validate configuration
 azd config show
 
-# பதிவுகளுக்கான கண்காணிப்பு டாஷ்போர்டை திறக்கவும்
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# வள நிலையை சரிபார்க்கவும்
+# Check resource status
 azd show --output json
 ```
 
-## 🔍 பிழைதிருத்து கட்டளைகள்
+## 🔍 பிழைத்திருத்தக் கட்டளைகள்
 
-### பிழைதிருத்து தகவல்கள்
+### பிழைத்திருத்தத் தகவல்
 ```bash
-# டீபக் வெளியீட்டை செயல்படுத்தவும்
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# வெளியீடு சுத்தமாக இருக்கும் வகையில் டெலிமெட்ரியை முடக்கு
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# தற்போதைய கட்டமைப்பை சரிபார்க்கவும்
+# Check current configuration
 azd config show
 
-# அங்கீகார நிலையை சரிபார்க்கவும்
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
-### வார்ப்புரு பிழைதிருத்தல்
+### வார்ப்புருப் பிழைத்திருத்தம்
 ```bash
-# விரிவான விவரங்களுடன் கிடைக்கும் வார்ப்புருக்களை பட்டியலிடு
+# List available templates with details
 azd template list --output json
 
-# வார்ப்புரு தகவலை காட்டு
+# Show template information
 azd template show <template-name>
 
-# துவக்கத்திற்கு முன் வார்ப்புருவைச் சரிபார்க்கு
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 கோப்பு மற்றும் அடைவு கட்டளைகள்
+## 📁 கோப்பு மற்றும் கோப்பகக் கட்டளைகள்
 
-### திட்ட அமைப்பு
+### திட்டக் கட்டமைப்பு
 ```bash
-# தற்போதைய கோப்பக அமைப்பை காட்டு
-tree /f  # விண்டோஸ்
-find . -type f  # லினக்ஸ்/macOS
+# Show current directory structure
+tree /f  # Windows
+find . -type f  # Linux/macOS
 
-# azd திட்டத்தின் மூல கோப்பகத்திற்கு செல்ல
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd கட்டமைப்பு கோப்பகத்தை காட்டு
-echo $AZD_CONFIG_DIR  # பொதுவாக ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
 ## 🎨 வெளியீட்டு வடிவமைப்பு
 
 ### JSON வெளியீடு
 ```bash
-# ஸ்கிரிப்டிங்கிற்காக JSON வெளியீடு பெறவும்
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jq பயன்படுத்தி பகுப்பாய்வு செய்யவும்
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
 ### அட்டவணை வெளியீடு
 ```bash
-# அட்டவணையாக வடிவமைக்கவும்
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# பதிவேற்றப்பட்ட சேவைகளைப் பார்க்கவும்
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 பொதுவான கட்டளை இணைப்புகள்
+## 🔧 பொதுவான கட்டளைக் கூட்டுகள்
 
-### ஆரோக்கியச் சோதனை ஸ்க்ரிப்ட்
+### நலநிலைச் சரிபார்ப்புச் சிறுநிரல்
 ```bash
 #!/bin/bash
-# விரைவு நலச் சரிபார்ப்பு
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### வழங்கல் செல்லுபடுத்தல்
+### வெளியீட்டுச் சரிபார்ப்பு
 ```bash
 #!/bin/bash
-# வெளியீட்டுக்கு முன் சரிபார்த்தல்
+# Pre-deployment validation
 azd show
-azd provision --preview  # வெளியிடுவதற்கு முன் மாற்றங்களை முன்னோட்டமாக பார்க்கவும்
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
 ### சூழல் ஒப்பீடு
 ```bash
 #!/bin/bash
-# சுற்றுச்சூழல்களை ஒப்பிடு
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### வள சுத்தப்படுத்தல் ஸ்க்ரிப்ட்
+### வளங்களைச் சுத்தம் செய்யும் சிறுநிரல்
 ```bash
 #!/bin/bash
-# பழைய சூழல்களை சுத்தம் செய்யவும்
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
-## 📝 சூழல் மாறிலிகள்
+## 📝 சூழல் மாறிகள்
 
-### பொதுவான சூழல் மாறிலிகள்
+### பொதுவான சூழல் மாறிகள்
 ```bash
-# Azure கட்டமைப்பு
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD கட்டமைப்பு
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# விண்ணப்ப கட்டமைப்பு
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 அவசர கட்டளைகள்
+## 🚨 அவசரக் கட்டளைகள்
 
-### விரைவு சரிசெய்தல்கள்
+### விரைவுத் திருத்தங்கள்
 ```bash
-# அங்கீகாரத்தை மீட்டமைக்கவும்
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# சுற்றுச்சூழலை கட்டாயமாக புதுப்பிக்கவும்
+# Force refresh environment
 azd env refresh
 
-# அனைத்து சேவைகளையும் மீண்டும் நிறுவவும்
+# Redeploy all services
 azd deploy
 
-# பதிவேற்ற நிலையை சரிபார்க்கவும்
+# Check deployment status
 azd show --output json
 ```
 
-### மீட்பு கட்டளைகள்
+### மீட்புக் கட்டளைகள்
 ```bash
-# தோல்வியுற்ற நிறுவலிலிருந்து மீட்பு - சுத்தம் செய்து மீண்டும் நிறுவவும்
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# அடிப்படை அமைப்பினை மட்டுமே மீண்டும் வழங்கவும்
+# Reprovision infrastructure only
 azd provision
 
-# பயன்பாட்டை மட்டும் மீண்டும் நிறுவவும்
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 திறமையான குறிப்புகள்
+## 💡 சிறந்த குறிப்புகள்
 
-### வேகமான வேலைநடைக்கான அலியாஸுகள்
+### விரைவான பணிப்பாய்வுக்கான மாற்றுப்பெயர்கள்
 ```bash
-# உங்கள் .bashrc அல்லது .zshrc கோப்பில் சேர்க்கவும்.
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### பணியின் குறுக்குவழிகள்
+### செயல்பாட்டுக் குறுக்குவழிகள்
 ```bash
-# சூழலை விரைவாக மாற்றுதல்
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# கண்காணிப்புடன் கூடிய விரைவான அமர்த்தல்
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# சூழலின் நிலை
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -637,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 உதவி மற்றும் ஆவணங்கள்
+## 📖 உதவியும் ஆவணங்களும்
 
 ### உதவி பெறுதல்
 ```bash
-# பொது உதவி
+# General help
 azd --help
 azd help
 
-# கட்டளை-சார்ந்த உதவி
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# பதிப்பு மற்றும் உருவாக்க தகவலை காட்டு
+# Show version and build info
 azd version
 azd version --output json
 ```
 
 ### ஆவண இணைப்புகள்
 ```bash
-# உலாவியில் ஆவணங்களைத் திறக்க
+# Open documentation in browser
 azd docs
 
-# டெம்பிளேட் ஆவணங்களை காட்டு
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**குறிப்பு**: இந்த சுருக்கத்தினை புக் மார்க்க் செய்து தேவையான கட்டளைகளை விரைவாகக் கண்டுபிடிக்க `Ctrl+F` ஐ பயன்படுத்துங்கள்!
+**குறிப்பு**: இந்த ஏமாற்றுத் தாளைப் புக்மார்க் செய்து, `Ctrl+F` உங்களுக்குத் தேவையான கட்டளைகளை விரைவாகக் கண்டறிய இதைப் பயன்படுத்துங்கள்!
 
 ---
 
-**வழிசல்**
-- **முந்தைய பாடம்**: [முன்-அமர்த்தல் சரிபார்ப்புகள்](../docs/pre-deployment/preflight-checks.md)
-- **அடுத்த பாடம்**: [அகராதி](glossary.md)
+**வழிசெலுத்தல்**
+- **முந்தைய பாடம்**: [முன்சரிபார்ப்புகள்](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **அடுத்த பாடம்**: [சொற்களஞ்சியம்](glossary.md)
 
 ---
 
-> **💡 உங்கள் எடிட்டரில் Azure கட்டளை உதவி வேண்டும் வேண்டுமா?** `[Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure)` ஐ `npx skills add microsoft/github-copilot-for-azure` மூலம் நிறுவுங்கள் — AI, Foundry, deployment, diagnostics மற்றும் மேலும் பலவகை 37 திறன்கள்.
+> **💡 உங்கள் திருத்தியில் Azure கட்டளை உதவி வேண்டுமா?** நிறுவவும் [Microsoft Azure முகவர் திறன்கள்](https://skills.sh/microsoft/github-copilot-for-azure) உடன் `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, வெளியீடு, கண்டறிதல் மற்றும் பலவற்றுக்கான 37 திறன்கள்.
 
 ---
 

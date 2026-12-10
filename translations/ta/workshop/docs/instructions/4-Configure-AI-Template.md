@@ -1,221 +1,26 @@
-# 4. உருவாக்கு ஒரு மாதிரியை அமைக்கவும்
+# 4. ஒரு வார்ப்புருவை உள்ளமைக்கவும்
 
-!!! tip "இந்த மாட்யூலை முடித்துவிட்டால் நீங்கள் இது செய்வதற்கு முடியும்"
+> [!TIP]
+> **இந்தத் தொகுதியின் முடிவில், உங்களால்:**
 
-    - [ ] `azure.yaml`-ன் நோக்கத்தை புரிந்து கொள்ளுங்கள்
-    - [ ] `azure.yaml`-ன் அமைப்பை புரிந்து கொள்ளுங்கள்
-    - [ ] azd உள்நிலையில் lifecycle `hooks`-இன் மதிப்பை புரிந்து கொள்ளுங்கள்
-    - [ ] **பயிற்சி 4:** சூழல் மாறிகளை ஆய்வு செய்து மாற்றுங்கள்
-
----
-
-!!! prompt "இந்த `azure.yaml` கோப்பு என்ன செய்கிறது? ஒரு குறியீட்டு பெட்டி பயன்படுத்தி ஒவ்வொரு வரியையும் விளக்கவும்"
-
-      `azure.yaml` கோப்பு **Azure Developer CLI (azd)** க்கான கட்டமைப்பு கோப்பாகும். இது உங்கள் செயலியை Azure-க்கு எப்படி உட்படுத்த வேண்டும் என்பதை வரையறுக்கிறது, அதாவது தொழில்நுட்ப மையம், சேவைகள், உள்ளிடல்/வெளியேற்ற ஹுக்குகள் மற்றும் சூழல் மாறிகள் ஆகியவை.
+    - [ ] Explain the purpose and structure of `azure.yaml`
+    - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
+    - [ ] Configure the selected environment using inputs supported by the template
+    - [ ] **Lab 4:** Review a configuration change before provisioning it
 
 ---
 
-## 1. நோக்கம் மற்றும் செயல்பாடு
+## 1. உண்மையான வார்ப்புருவுடன் தொடங்குங்கள்
 
-இந்த `azure.yaml` கோப்பு ஒரு AI ஏஜென்ட் செயலிக்கான **வினியோக வரைபடமாக** செயற்படுகிறது, அது:
+திறக்கவும் [`azure.yaml` AI முகவர்களுடன் தொடங்குதல் வழிகாட்டியில் உள்ள](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) நீங்கள் தொடக்கநிலைப்படுத்திய களஞ்சியத்தில். மேல்நிலை வார்ப்புரு இந்தப் பட்டறையிலிருந்து சுயாதீனமாக மாறக்கூடும். பின்வரும் **பகுதி** நவம்பர் 4, 2026 அன்று சரிபார்க்கப்பட்டது; இது முழுக் கோப்புக்கு மாற்றாகாது:
 
-1. **நிறுவுவதற்கு முன் சுற்றுச்சூழலை சரிபார்க்கிறது**
-2. **Azure AI சேவைகளை வழங்குகிறது** (AI Hub, AI Project, Search, மற்றும் இதரவை)
-3. **Python செயலியை** Azure Container Apps-க்கு வினியோகிக்கிறது
-4. **அவை மற்றும் எம்பெட்டிங் செயல்பாட்டுக்கான AI மாடல்களை** அமைக்கிறது
-5. **AI செயலிக்கான கண்காணிப்பு மற்றும் தடதவைக் கண்டறிதலை** அமைக்கிறது
-6. **புதிய மற்றும் உள்ளமைவுள்ள** Azure AI Project சூழல்களுக்கு இரண்டும் கையாள்கிறது
-
-இந்த கோப்பு சரியான சரிபார்ப்பு, வழங்கல் மற்றும் மின்னடைவு-பின்வினையாக்கலுடன் ஒரு முழுமையான AI ஏஜென்ட் தீர்வை ஒரு கட்டளையிலேயே (`azd up`) உட்படுத்துவதற்கு உதவுகிறது.
-
-??? info "விரிவாக்கத்திற்காக பார்க்கவும்: `azure.yaml`"
-
-      `azure.yaml` கோப்பு Azure Developer CLI இந்த AI ஏஜென்ட் செயலியை Azure-இல் எப்படி உட்படுத்தி நிர்வகிக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. ஒவ்வொரு வரியையும் பிரித்து விளக்கலாம்.
-
-      ```yaml title="" linenums="0"
-
-      # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-      # TODO: do we need hooks? 
-      # TODO: do we need all of the variables?
-
-      name: azd-get-started-with-ai-agents
-      metadata:
-      template: azd-get-started-with-ai-agents@1.0.2
-      requiredVersions:
-      azd: ">=1.14.0"
-
-      hooks:
-      preup:
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-            interactive: true
-            continueOnError: false
-      windows:
-            shell: pwsh
-            run: ./scripts/validate_env_vars.ps1
-            interactive: true
-            continueOnError: false      
-      postprovision:
-      windows:
-            shell: pwsh
-            run: ./scripts/write_env.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-            continueOnError: true
-            interactive: true
-      postdeploy:
-      windows:
-            shell: pwsh
-            run: ./scripts/postdeploy.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-            continueOnError: true
-            interactive: true
-      services:
-      api_and_frontend:
-      project: ./src
-      language: py
-      host: containerapp
-      docker:
-            image: api_and_frontend
-            remoteBuild: true
-      pipeline:
-      variables:
-      - AZURE_RESOURCE_GROUP
-      - AZURE_AIHUB_NAME
-      - AZURE_AIPROJECT_NAME
-      - AZURE_AISERVICES_NAME
-      - AZURE_SEARCH_SERVICE_NAME
-      - AZURE_APPLICATION_INSIGHTS_NAME
-      - AZURE_CONTAINER_REGISTRY_NAME
-      - AZURE_KEYVAULT_NAME
-      - AZURE_STORAGE_ACCOUNT_NAME
-      - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-      - USE_CONTAINER_REGISTRY
-      - USE_APPLICATION_INSIGHTS
-      - USE_AZURE_AI_SEARCH_SERVICE
-      - AZURE_AI_AGENT_NAME
-      - AZURE_AI_AGENT_ID
-      - AZURE_AI_AGENT_DEPLOYMENT_NAME
-      - AZURE_AI_AGENT_DEPLOYMENT_SKU
-      - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-      - AZURE_AI_AGENT_MODEL_NAME
-      - AZURE_AI_AGENT_MODEL_FORMAT
-      - AZURE_AI_AGENT_MODEL_VERSION
-      - AZURE_AI_EMBED_DEPLOYMENT_NAME
-      - AZURE_AI_EMBED_DEPLOYMENT_SKU
-      - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-      - AZURE_AI_EMBED_MODEL_NAME
-      - AZURE_AI_EMBED_MODEL_FORMAT
-      - AZURE_AI_EMBED_MODEL_VERSION
-      - AZURE_AI_EMBED_DIMENSIONS
-      - AZURE_AI_SEARCH_INDEX_NAME
-      - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-      - AZURE_EXISTING_AIPROJECT_ENDPOINT
-      - AZURE_EXISTING_AGENT_ID
-      - ENABLE_AZURE_MONITOR_TRACING
-      - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-      ```
-
----
-
-## 2. கோப்பை பிரித்து பரிசீலனை செய்தல்
-
-எந்த பகுதிகள் என்ன செய்கின்றன மற்றும் ஏன் என்பதை புரிந்துகொள்ள கோப்பை பிரிவு வாரியாகப் பார்ப்போம்.
-
-### 2.1 **தலைப்பு மற்றும் ஸ்கீமா (1-3)**
-
-```yaml title="" linenums="0"
+```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-```
-
-- **வரி 1**: IDE ஆதரவு மற்றும் IntelliSense க்கு YAML மொழி சர்வர் ஸ்கீமா சரிபார்ப்பை வழங்குகிறது
-
-### 2.2 திட்ட மெட்டாடேட்டா (5-10)
-
-```yaml title="" linenums="0"
 name: azd-get-started-with-ai-agents
 metadata:
-  template: azd-get-started-with-ai-agents@1.0.2
+  template: azd-get-started-with-ai-agents@2.5.0
 requiredVersions:
   azd: ">=1.14.0"
-```
-
-- **வரி 5**: Azure Developer CLI பயன்படுத்தும் திட்டத்தின் பெயரை வரையறுக்கிறது
-- **வரிகள் 6-7**: இது template பதிப்பு 1.0.2 அடிப்படையில் என்பதை குறிப்பிடுகிறது
-- **வரிகள் 8-9**: Azure Developer CLI பதிப்பு 1.14.0 அல்லது அதற்கு மேற்பட்டதாக இருக்க வேண்டும் எனக் கோருகிறது
-
-### 2.3 உட்படுத்தல் ஹுக்குகள் (11-40)
-
-```yaml title="" linenums="0"
-hooks:
-  preup:
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-      interactive: true
-      continueOnError: false
-    windows:
-      shell: pwsh
-      run: ./scripts/validate_env_vars.ps1
-      interactive: true
-      continueOnError: false      
-```
-
-- **வரிகள் 11-20**: **நிறுவுவதற்கு முன் ஹுக்கு** - `azd up` நடக்கும்முன் இயக்கப்படுகிறது
-
-      - Unix/Linux-இல்: சரிபார்ப்பு ஸ்கிரிப்டை இயக்க உரிமை அளித்து அதை இயக்குகிறது
-      - Windows-இல்: PowerShell சரிபார்ப்பு ஸ்கிரிப்டை இயக்குகிறது
-      - இரண்டும் தூண்டுதலானவை (interactive) மற்றும் தோல்வியுற்றால் நிறுவலை நிறுத்தும்
-
-```yaml  title="" linenums="0"
-  postprovision:
-    windows:
-      shell: pwsh
-      run: ./scripts/write_env.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-      continueOnError: true
-      interactive: true
-```
-- **வரிகள் 21-30**: **வழங்கலுக்குப்பிறகு ஹுக்கு** - Azure வளங்கள் உருவாக்கப்பட்ட பிறகு இயக்கப்படுகிறது
-
-  - சூழல் மாறிகளை எழுதும் ஸ்கிரிப்டுகளை இயக்குகிறது
-  - இந்த ஸ்கிரிப்டுகள் தோல்வி அடைந்தாலும் நிறுவல் தொடர்கிறது (`continueOnError: true`)
-
-```yaml title="" linenums="0"
-  postdeploy:
-    windows:
-      shell: pwsh
-      run: ./scripts/postdeploy.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-      continueOnError: true
-      interactive: true
-```
-- **வரிகள் 31-40**: **வினியோகத்திற்குப்பிறகு ஹுக்கு** - செயலி வினியோகிக்கப்பட்ட பிறகு இயக்கப்படுகிறது
-
-  - இறுதி அமைப்பு ஸ்கிரிப்டுகளை இயக்குகிறது
-  - ஸ்கிரிப்டுகள் தோல்வி அடைந்தாலும் தொடர்கிறது
-
-### 2.4 சேவை கட்டமைப்பு (41-48)
-
-இது நீங்கள் வினியோகிக்கும் செயலி சேவையை அமைக்கிறது.
-
-```yaml title="" linenums="0"
 services:
   api_and_frontend:
     project: ./src
@@ -226,162 +31,110 @@ services:
       remoteBuild: true
 ```
 
-- **வரி 42**: "api_and_frontend" என்ற பெயரில் ஒரு சேவையை வரையறுக்கிறது
-- **வரி 43**: மூலக் குறியீட்டிற்கு `./src` அடைவை காட்டு
-- **வரி 44**: Python மொழியை பயன்படுத்துகிறது
-- **வரி 45**: ஹோஸ்டிங் தளமாக Azure Container Apps-ஐ பயன்படுத்துகிறது
-- **வரிகள் 46-48**: Docker கட்டமைப்பு
+- `name` AZD திட்டத்தை அடையாளம் காட்டுகிறது; `metadata.template` வார்ப்புருவின் பதிப்பைப் பதிவு செய்கிறது.
+- `requiredVersions.azd` வார்ப்புருவின் குறைந்தபட்சத் தேவையைக் குறிப்பிடுகிறது; பழைய CLI-யிலேயே இருக்க வேண்டும் என்ற பரிந்துரை அல்ல. தற்போது ஆதரிக்கப்படும் AZD வெளியீட்டைப் பயன்படுத்தவும்.
+- `services` பயன்பாட்டின் வரிசைப்படுத்தல் இலக்குகளை வரையறுக்கிறது. இந்த வார்ப்புரு அதன் Python API மற்றும் முன்பக்கத்தை ஒரே Container Apps சேவையாக வரிசைப்படுத்துகிறது.
+- `project` இதற்கு ஒப்பான பாதையில் உள்ளது `azure.yaml`.
+- `remoteBuild` தொலைநிலை கண்டெய்னர் உருவாக்கத்தைக் கோருகிறது. உங்கள் அடையாளத்துக்கு இன்னும் தேவையான Azure அனுமதிகள் இருக்க வேண்டும்.
 
-      - படமாக "api_and_frontend" பெயரை பயன்படுத்துகிறது
-      - Docker படத்தை உள்ளூர் அல்லாமல் Azure-இல் தூரநிலை கட்டமைப்பாக (remote) கட்டும்
+வார்ப்புருவின் Bicep கோப்புகள் `infra/`இல் உள்ளவை; `services` பட்டியல் மட்டும் அல்ல; Microsoft Foundry, மாதிரி வரிசைப்படுத்தல்கள், சேமிப்பகம், விருப்பத்தேர்வான AI Search போன்ற வளங்களை அறிவிக்கின்றன.
 
-### 2.5 குழாய் மாறிகள் (49-76)
+## 2. வாழ்க்கைச் சுழற்சி ஹூக்குகளைப் புரிந்துகொள்ளுங்கள்
 
-இவை தானியக்கமாக்கலுக்காக (CI/CD) `azd` ஐ இயக்க உதவும் மாறிகள்
+பரிசோதிக்கவும் `hooks` பகுதியையும் அதில் குறிப்பிடப்பட்டுள்ள ஸ்கிரிப்ட்களையும், வார்ப்புருவை இயக்குவதற்கு முன். மதிப்பாய்வு செய்யப்பட்ட பதிப்பில் உள்ளவை:
 
-```yaml title="" linenums="0"
-pipeline:
-  variables:
-    - AZURE_RESOURCE_GROUP
-    - AZURE_AIHUB_NAME
-    - AZURE_AIPROJECT_NAME
-    - AZURE_AISERVICES_NAME
-    - AZURE_SEARCH_SERVICE_NAME
-    - AZURE_APPLICATION_INSIGHTS_NAME
-    - AZURE_CONTAINER_REGISTRY_NAME
-    - AZURE_KEYVAULT_NAME
-    - AZURE_STORAGE_ACCOUNT_NAME
-    - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-    - USE_CONTAINER_REGISTRY
-    - USE_APPLICATION_INSIGHTS
-    - USE_AZURE_AI_SEARCH_SERVICE
-    - AZURE_AI_AGENT_NAME
-    - AZURE_AI_AGENT_ID
-    - AZURE_AI_AGENT_DEPLOYMENT_NAME
-    - AZURE_AI_AGENT_DEPLOYMENT_SKU
-    - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-    - AZURE_AI_AGENT_MODEL_NAME
-    - AZURE_AI_AGENT_MODEL_FORMAT
-    - AZURE_AI_AGENT_MODEL_VERSION
-    - AZURE_AI_EMBED_DEPLOYMENT_NAME
-    - AZURE_AI_EMBED_DEPLOYMENT_SKU
-    - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-    - AZURE_AI_EMBED_MODEL_NAME
-    - AZURE_AI_EMBED_MODEL_FORMAT
-    - AZURE_AI_EMBED_MODEL_VERSION
-    - AZURE_AI_EMBED_DIMENSIONS
-    - AZURE_AI_SEARCH_INDEX_NAME
-    - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-    - AZURE_EXISTING_AIPROJECT_ENDPOINT
-    - AZURE_EXISTING_AGENT_ID
-    - ENABLE_AZURE_MONITOR_TRACING
-    - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-```
+| ஹூக் | நோக்கம் | முக்கியமான நடத்தை |
+|------|---------|--------------------|
+| `preup` | வார்ப்புரு சூழல் உள்ளீடுகளைச் சரிபார்க்கவும்; அதற்கு முன் `up` பணிச்சுழற்சி | தளத்திற்கேற்ற ஷெல் ஸ்கிரிப்ட்கள் தோல்வியின்போது பணிச்சுழற்சியை நிறுத்தக்கூடும் |
+| `postdeploy` | பயன்பாட்டை வரிசைப்படுத்திய பிறகு வார்ப்புருவுக்குரிய அமைப்பை இயக்கவும் | பரிசோதிக்கவும் `continueOnError` மற்றும் ஸ்கிரிப்ட் வெளியீட்டையும்; வெற்றிகரமான வரிசைப்படுத்தல் ஒவ்வொரு அமைப்புப் பணியும் வெற்றியடைந்ததை உறுதிப்படுத்தாது |
 
-இந்த பகுதி வினியோகத்தின் போது பயன்படுத்தப்படும் சூழல் மாறிகளை வரையறுக்கிறது, வகைப்படுத்தப்பட்டதாக:
+இந்தப் பதிப்பில் **இல்லை** முந்தைய `postprovision` / `write_env` பட்டறைப் பொருளில் காட்டப்பட்டுள்ள ஹூக். இனி இல்லாத ஸ்கிரிப்ட்களுக்கான ஹூக் குறிப்புகளை நகலெடுக்க வேண்டாம்.
 
-- **Azure வள பெயர்கள் (வரிகள் 51-60)**:
-      - முக்கிய Azure சேவை வளப் பெயர்கள், உதாரணமாக Resource Group, AI Hub, AI Project, மற்றும் பல
-- **சிறப்புச் செயல்பாடு கொடிகள் (வரிகள் 61-63)**:
-      - குறிப்பிட்ட Azure சேவைகளை இயக்கு/அசைக்க கட்டுப்படுத்தும் புல்லியன் மாறிகள்
-- **AI ஏஜென்ட் கட்டமைப்பு (வரிகள் 64-71)**:
-      - முதற்கட்ட AI ஏஜென்டுக்கு பெயர், ஐடி, வினியோக அமைப்புகள், மாடல் விவரங்கள் போன்றவை
-- **AI எம்பெட்டிங் கட்டமைப்பு (வரிகள் 72-79)**:
-      - வேக்டர் தேடலுக்காக பயன்படுத்தப்படும் எம்பெட்டிங் மாடலுக்கான அமைப்புகள்
-- **தேடல் மற்றும் கண்காணிப்பு (வரிகள் 80-84)**:
-      - தேடல் ին்டெக்ஸ் பெயர், உள்ளமைவுள்ள வள ஐடிகள், மற்றும் கண்காணிப்பு/தடதவைக் கட்டமைப்புகள்
+ஹூக் விசைகள் வாழ்க்கைச் சுழற்சி நிகழ்வுகளைத் தேர்ந்தெடுக்கின்றன; `posix` மற்றும் `windows` தளத்திற்குரிய செயலாக்கங்களைத் தேர்ந்தெடுக்கின்றன. `shell`, `run`, `interactive`; மேலும் `continueOnError` செயலாக்கத்தைக் கட்டுப்படுத்துகின்றன. இவை உங்கள் அனுமதிகளுடன் இயங்கும் ஸ்கிரிப்ட்கள்; ஆகவே பயன்பாட்டுக் குறியீட்டை மதிப்பாய்வு செய்வதைப் போலவே இவற்றையும் மதிப்பாய்வு செய்யவும்.
 
----
+முழுமையான வாழ்க்கைச் சுழற்சிக்கு [AZD ஹூக்குகள் பற்றிய ஆவணங்களைப் பார்க்கவும்](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) .
 
-## 3. சூழல் மாறிகளை அறியுதல்
-பின்வரும் சூழல் மாறிகள் உங்கள் வினியோக கட்டமைப்பின் கட்டுப்பாடு மற்றும் செயல்பாட்டை நிர்ணயிக்கின்றன, அவை அவர்களது பிரதான நோக்கத்தின் அடிப்படையில் կազմակերպப்பட்டுள்ளன. பெரும்பாலான மாறிகளுக்கு ஏற்ற டீஃபால்ட் மதிப்புகள் உள்ளன, ஆனால் உங்கள் தேவையின்படி அல்லது ஏற்கனவே உள்ள Azure வளங்களுடன் பொருந்துமாறு நீங்கள் அவற்றை தனிப்பயனாக்கலாம்.
+## 3. சூழல் உள்ளீடுகளை உள்கட்டமைப்புடன் இணைத்துப் பாருங்கள்
 
-### 3.1 தேவையான மாறிகள் 
+தொடக்கநிலைப்படுத்திய மாதிரிக் களஞ்சியத்திலிருந்து இந்தக் கட்டளைகளை இயக்கவும்:
 
-```bash title="" linenums="0"
-# முக்கிய Azure கட்டமைப்பு
-AZURE_ENV_NAME                    # சூழல் பெயர் (வள பெயரிடலில் பயன்படுத்தப்படும்)
-AZURE_LOCATION                    # பதிவேற்றும் பிராந்தியம்
-AZURE_SUBSCRIPTION_ID             # இலக்கு சந்தா
-AZURE_RESOURCE_GROUP              # வளக் குழு பெயர்
-AZURE_PRINCIPAL_ID                # RBAC க்கான பயனர் பிரதிநிதி
-
-# வளப் பெயர்கள் (குறிப்பிடப்படவில்லை என்றால் தானாக உருவாக்கப்படும்)
-AZURE_AIHUB_NAME                  # Microsoft Foundry மையத்தின் பெயர்
-AZURE_AIPROJECT_NAME              # ஏ.ஐ. திட்டத்தின் பெயர்
-AZURE_AISERVICES_NAME             # ஏ.ஐ. சேவைகள் கணக்கின் பெயர்
-AZURE_STORAGE_ACCOUNT_NAME        # சேமிப்பு கணக்கின் பெயர்
-AZURE_CONTAINER_REGISTRY_NAME     # கொண்டெய்னர் பதிவகத்தின் பெயர்
-AZURE_KEYVAULT_NAME               # கீ வால்ட் பெயர் (பயன்படுத்தினால்)
-```
-
-### 3.2 மாடல் கட்டமைப்பு 
-```bash title="" linenums="0"
-# சாட் மாடல் கட்டமைப்பு
-AZURE_AI_AGENT_MODEL_NAME         # இயல்புநிலை: gpt-4.1-mini
-AZURE_AI_AGENT_MODEL_FORMAT       # இயல்புநிலை: OpenAI (அல்லது Microsoft)
-AZURE_AI_AGENT_MODEL_VERSION      # இயல்புநிலை: கிடைக்கும் சமீபத்தியது
-AZURE_AI_AGENT_DEPLOYMENT_NAME    # சாட் மாடலுக்கான ஒதுக்கீட்டு பெயர்
-AZURE_AI_AGENT_DEPLOYMENT_SKU     # இயல்புநிலை: Standard
-AZURE_AI_AGENT_DEPLOYMENT_CAPACITY # இயல்புநிலை: 80 (ஆயிரக்கணக்கில் TPM)
-
-# எம்பெடிங் மாடல் கட்டமைப்பு
-AZURE_AI_EMBED_MODEL_NAME         # இயல்புநிலை: text-embedding-3-small
-AZURE_AI_EMBED_MODEL_FORMAT       # இயல்புநிலை: OpenAI
-AZURE_AI_EMBED_MODEL_VERSION      # இயல்புநிலை: கிடைக்கும் சமீபத்தியது
-AZURE_AI_EMBED_DEPLOYMENT_NAME    # எம்பெடிங்குகளுக்கான ஒதுக்கீட்டு பெயர்
-AZURE_AI_EMBED_DEPLOYMENT_SKU     # இயல்புநிலை: Standard
-AZURE_AI_EMBED_DEPLOYMENT_CAPACITY # இயல்புநிலை: 50 (ஆயிரக்கணக்கில் TPM)
-
-# ஏஜென்ட் கட்டமைப்பு
-AZURE_AI_AGENT_NAME               # ஏஜென்டின் காட்சி பெயர்
-AZURE_EXISTING_AGENT_ID           # உள்ள ஏஜென்டை பயன்படுத்தவும் (விருப்பமாய்)
-```
-
-### 3.3 செயல்பாட்டு காட்டி
-```bash title="" linenums="0"
-# விருப்ப சேவைகள்
-USE_APPLICATION_INSIGHTS         # இயல்பு: உண்மை
-USE_AZURE_AI_SEARCH_SERVICE      # இயல்பு: தவறு
-USE_CONTAINER_REGISTRY           # இயல்பு: உண்மை
-
-# கண்காணிப்பு மற்றும் டிரேசிங்
-ENABLE_AZURE_MONITOR_TRACING     # இயல்பு: தவறு
-AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED # இயல்பு: தவறு
-
-# தேடல் கட்டமைப்பு
-AZURE_AI_SEARCH_INDEX_NAME       # தேடல் குறியீட்டு பெயர்
-AZURE_SEARCH_SERVICE_NAME        # தேடல் சேவை பெயர்
-```
-
-### 3.4 AI திட்ட கட்டமைப்பு 
-```bash title="" linenums="0"
-# உள்ள வளங்களைப் பயன்படுத்தவும்
-AZURE_EXISTING_AIPROJECT_RESOURCE_ID    # உள்ள ஏஐ திட்டத்தின் முழு வள அடையாளம்
-AZURE_EXISTING_AIPROJECT_ENDPOINT       # உள்ள திட்டத்தின் எண்ட்பாயிண்ட் URL
-```
-
-### 3.5 உங்கள் மாறிகளை சரிபார்க்கவும்
-
-Azure Developer CLI பயன்படுத்தி உங்கள் சூழல் மாறிகளை பார்வையிட்டு நிர்வகிக்கவும்:
-
-```bash title="" linenums="0"
-# தற்போதைய சூழலுக்கான அனைத்து சூழல் மாறிலிகளையும் பார்க்கவும்
-azd env get-values
-
-# ஒரு குறிப்பிட்ட சூழல் மாறிலியைப் பெறவும்
+```bash
+azd env list
 azd env get-value AZURE_ENV_NAME
-
-# ஒரு சூழல் மாறிலியை அமைக்கவும்
-azd env set AZURE_LOCATION eastus
-
-# .env கோப்பிலிருந்து பல மாறிலிகளை அமைக்கவும்
-azd env set --from-file .env
+azd env get-value AZURE_LOCATION
 ```
+
+பரிசோதிக்கவும் `infra/main.parameters.json` வார்ப்புரு உண்மையில் எந்தச் சூழல் மாறிகளைப் பயன்படுத்துகிறது என்பதைப் பார்க்க. ஒரு விருப்பப் பெயரை `azd env set` உடன் அமைப்பதால் மட்டும் Azure வளம் தானாக மாறாது.
+
+மதிப்பாய்வு செய்யப்பட்ட இயல்புநிலை மதிப்புகள்:
+
+| உள்ளீடு | இயல்புநிலை / நோக்கம் |
+|-------|-------------------|
+| `AZURE_AI_AGENT_MODEL_NAME` | `gpt-5-mini` |
+| `AZURE_AI_AGENT_MODEL_VERSION` | `2025-08-07` |
+| `AZURE_AI_AGENT_DEPLOYMENT_SKU` | `GlobalStandard` |
+| `AZURE_AI_AGENT_DEPLOYMENT_CAPACITY` | `80`; ஒதுக்கீட்டு அலகுகள் மாதிரி மற்றும் வரிசைப்படுத்தல் வகையைச் சார்ந்தவை |
+| `AZURE_AI_EMBED_MODEL_NAME` | `text-embedding-3-small` |
+| `AZURE_AI_EMBED_DIMENSIONS` | `1536` |
+| `USE_APPLICATION_INSIGHTS` | `true` |
+| `USE_AZURE_AI_SEARCH_SERVICE` | `false` |
+| `ENABLE_AZURE_MONITOR_TRACING` | `false` |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false`; தரவுக் கையாளுதல் மதிப்பாய்வு செய்யப்படாவிட்டால் முடக்கி வைக்கவும் |
+
+இவை இந்த மாதிரிக்கே உரிய உள்ளீடுகள்; உலகளாவிய AZD அமைப்புகள் அல்ல. தேர்வு செய்வதற்கு முன் [மாதிரி மற்றும் பிராந்திய ஆதரவு ஆவணங்களைப் பார்க்கவும்](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) மேலும் உங்கள் சந்தாவின் ஒதுக்கீட்டையும் சரிபார்க்கவும். ஒரு மாதிரி, SKU, திறன் அல்லது இருப்பிடத்தைத் தேர்ந்தெடுக்கும்போது, ஒவ்வொரு திறன் அலகும் நிமிடத்திற்கு 1,000 டோக்கன்களைக் குறிக்கிறது என்று கருத வேண்டாம்.
+
+வேறொரு உரையாடல் மாதிரியைத் தேர்ந்தெடுக்க, அதனுடன் பொருந்தக்கூடிய **பெயர், பதிப்பு, வடிவம், SKU மற்றும் திறன் ஆகியவற்றை ஒன்றாகப் புதுப்பிக்கவும்**, பின்பற்றி [மாதிரியின் தனிப்பயனாக்க வழிகாட்டியைப் பார்க்கவும்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md). பெயரை மட்டும் மாற்றினால், பொருந்தாத பதிப்பு அல்லது வரிசைப்படுத்தல் வகை அப்படியே இருக்கலாம்.
+
+## 4. ஆய்வகம்: விருப்பத்தேர்வான தேடல் மற்றும் தடமறிதலை இயக்குதல்
+
+> [!WARNING]
+> **இந்த அமைப்புகள் கட்டணம் விதிக்கப்படும் வளங்களைச் சேர்க்கக்கூடும்**
+
+    Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
+
+```bash
+azd env set USE_AZURE_AI_SEARCH_SERVICE true
+azd env set USE_APPLICATION_INSIGHTS true
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+
+# Inspect the infrastructure changes and any configured preview hooks
+azd provision --preview
+
+# Apply the resource changes and deploy the application
+azd up
+```
+
+உள்கட்டமைப்பு மாற்றங்களுக்குப் புரொவிஷனிங் தேவை; `azd deploy` மட்டும் பயன்பாட்டுச் சேவைகளை வரிசைப்படுத்தும். தேடல் குறியீட்டாக்கம் மற்றும் ஆதரிக்கப்படும் மீட்டெடுப்பு விருப்பங்களுக்கு, பின்வருவதைப் பின்பற்றவும்: [AI Search வழிகாட்டியைப் பார்க்கவும்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md). கண்காணிப்புக்கு, பின்வருவதைப் பின்பற்றவும்: [கண்காணிப்புத் திறன் வழிகாட்டியைப் பார்க்கவும்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
+
+உண்மையான வாடிக்கையாளர் தரவுகளில் தூண்டல்/பதில் உள்ளடக்கத்தைப் பதிவு செய்வதை, தேவையான ஒப்புதல், அணுகல் கட்டுப்பாடுகள், தக்கவைப்புக் கொள்கை மற்றும் மறைத்தல் ஆகியவை இல்லாமல் இயக்க வேண்டாம்.
+
+## 5. ஏற்கெனவே உள்ள வளங்களும் CI/CD-யும்
+
+Foundry திட்டத்தை மீண்டும் பயன்படுத்த, மாதிரியின் [ஏற்கெனவே உள்ள வளங்கள் குறித்த வழிமுறைகளைப் பின்பற்றவும்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources). அமைப்பது `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` வரிசைப்படுத்தல் பாதையை மாற்றும்; அந்தச் சூழலில், வார்ப்புரு Application Insights அல்லது AI Search-ஐ உங்களுக்காக உருவாக்காது. சார்புகள், பங்கு ஒதுக்கீடுகள் மற்றும் மாதிரி வரிசைப்படுத்தல்களைத் தெளிவாகச் சரிபார்க்கவும்.
+
+பகுதி `pipeline.variables` உருவாக்கப்படும் குழாய்வழிக்கு அனுப்பப்படும் மதிப்புகளைக் கட்டுப்படுத்துகிறது; இது ரகசியத் தகவல் சேமிப்பகம் அல்ல, Azure வளங்களையும் உருவாக்காது. பயன்பாட்டில் நிர்வகிக்கப்பட்ட அடையாளத்தையும் CI/CD-க்காக OIDC-யையும் முன்னுரிமையாகப் பயன்படுத்தவும். AZD சூழல் கோப்புகள் எளிய உரையாக இருக்கும்; அவற்றை கமிட் செய்யக்கூடாது.
+
+உள்ளூரில் தயாரிக்கப்பட்ட நம்பகமான dotenv கோப்பை இறக்குமதி செய்வதை AZD ஆதரிக்கிறது:
+
+```bash
+azd env set --file .env
+```
+
+இறக்குமதி செய்வதற்கு முன் அந்தக் கோப்பை மதிப்பாய்வு செய்யவும்; பகிரப்பட்ட முனையங்களிலோ CI பதிவுகளிலோ ரகசியத் தகவல்கள் உள்ள சூழல் கோப்புகளை அச்சிட வேண்டாம்.
+
+## 6. உங்கள் புரிதலைச் சரிபார்க்கவும்
+
+- எந்த `azure.yaml` சேவை பயன்பாட்டை வரிசைப்படுத்துகிறது?
+- நீங்கள் மாற்றிய ஒவ்வொரு மதிப்பையும் எந்த உள்கட்டமைப்பு அளவுரு பயன்படுத்துகிறது?
+- எந்த மாற்றங்களுக்கு வரிசைப்படுத்தல் மட்டும் போதாமல் புரொவிஷனிங் தேவை?
+- தேர்ந்தெடுத்த பிராந்தியமும் சந்தாவும் அந்த மாதிரியையும் ஒதுக்கீட்டையும் ஆதரித்தனவா?
+- அனைத்து அமைப்பு ஹூக்குகளும் வெற்றியடைந்தனவா, வரிசைப்படுத்தப்பட்ட பயன்பாட்டின் நடத்தையை உங்களால் சரிபார்க்க முடியுமா?
+
+தொடரவும் [ஒரு வார்ப்புருவைத் தனிப்பயனாக்குதல்](5-Customize-AI-Template.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-மறுப்பு:
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்க்கப்பட்டது. நாங்கள் துல்லியத்திற்காக முயற்சித்தாலும், தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறான தகவல்கள் இருக்கக்கூடும் என்பதை கவனிக்கவும். அதன் சொந்த மொழியிலுள்ள அசல் ஆவணம் அதிகாரப்பூர்வமான வளமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களின் 경우, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கும் நாங்கள் பொறுப்பேற்க மாட்டோம்.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

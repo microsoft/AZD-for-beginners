@@ -1,6 +1,7 @@
 # 4. Konfigureeri mall
 
-!!! tip "SELLE MOODULI LÕPUS OMA OLEVAD SUL VÕIMALUSED"
+> [!TIP]
+> **Mooduli lõpuks oskad:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Erineva vestlusmudeli valimiseks uuenda selle sobivat **nime, versiooni, formaat
 
 ## 4. Labor: lubage valikuline otsing ja jälgimine
 
-!!! warning "Need seaded võivad lisada arvestatavaid ressursse"
+> [!WARNING]
+> **Need sätted võivad lisada tasulisi ressursse**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

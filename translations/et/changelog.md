@@ -1,59 +1,78 @@
-# Muudatuste logi - AZD Algajatele
+# Muudatuste logi – AZD algajatele
 
 ## Sissejuhatus
 
-See muudatuste logi dokumenteerib kõik märkimisväärsed muudatused, uuendused ja täiustused AZD Algajatele hoidlas. Järgime semantilise versioonihalduse põhimõtteid ja hoiame seda logi selleks, et aidata kasutajatel mõista, mis versioonide vahel muutunud on.
+See muudatuste logi dokumenteerib kõik AZD algajatele mõeldud hoidla märkimisväärsed muudatused, uuendused ja täiustused. Järgime semantilise versioonimise põhimõtteid ja peame seda logi, et aidata kasutajatel mõista, mis versioonide vahel muutunud on.
 
 ## Õpieesmärgid
 
-Selle muudatuste logi läbivaatamisega:
-- Olete kursis uute funktsioonide ja sisulisandustega
-- Saate aru olemasoleva dokumentatsiooni parendustest
-- Jälgite veaparandusi ja täpsustusi, et tagada täpsus
-- Järgite õppematerjalide arengut aja jooksul
+Seda muudatuste logi läbi vaadates saad:
+- olla kursis uute funktsioonide ja lisatud sisuga
+- mõista olemasoleva dokumentatsiooni täiustusi
+- jälgida veaparandusi ja parandusi, mis tagavad täpsuse
+- jälgida õppematerjalide arengut aja jooksul
 
 ## Õpitulemused
 
-Pärast muudatuste logi sissekannete läbivaatamist oskate:
-- Tuvastada uut sisu ja õppimiseks saadaval olevaid ressursse
-- Mõista, millised osad on uuendatud või parendatud
-- Planeerida oma õppeteekonda tuginedes kõige uuematele materjalidele
-- Anda tagasisidet ja ettepanekuid edaspidiseks täiustamiseks
+Pärast muudatuste logi kirjete ülevaatamist oskad:
+- tuvastada uusi õppesisu ja -ressursse
+- mõista, milliseid jaotisi on uuendatud või täiustatud
+- kavandada oma õpiteekonda kõige ajakohasemate materjalide põhjal
+- anda tagasisidet ja teha ettepanekuid edasisteks täiustusteks
 
 ## Versiooniajalugu
+
+### [v3.25.0] - 2026-11-09
+
+#### Microsoft Foundry laiendus 1.0 on nüüd üldiselt saadaval
+
+Versioon `microsoft.foundry` 1.0 komplekt on **välja antud ja üldiselt saadaval**, nagu teatati [5. novembril 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kursusel õpetatakse nüüd välja antud GA töövoogu, mitte veel saabumata versiooni. Alustamiseks kasuta AZD **versiooni 1.37.0 või uuemat** ja `azd ext install microsoft.foundry`.
+
+#### Selle kursuse uuendusega lisandus
+- Ingliskeelsetes juhistes kasutatakse GA komplekti vaikepaigaldusteena ning selgitatakse selle seitset sõltumatult versioonitavat põhilaiendust.
+- Üks [majutatud agendi juhend](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) käsitleb algse Python Agent Frameworki Responses API näidist, ajakohast uv-d, Python 3.13+, uut/olemasoleva projekti valikut, mudeli taaskasutamist ja ülevaatamist `azure.yaml`.
+- Kohalikust keskkonnast pilve viiv töövoog hõlmab Agent Inspectori abil testimist, Azure'i toel tehtavate mudelikutsete kulusid, koodi kaugkoostamist, juurutatud rakenduse käivitamist, pilvepõhist jälgimist, juurutuse eelvaadet, logisid ja diagnostikat.
+- Eraldi hindamisjuhised käsitlevad andmestike loomist ja ülevaatamist/hindamiskriteeriumide koostamist, nimelise hindamise konfigureerimist, varade registreerimist ja tulemuste kontrollimist. Varasemad hindamise/optimeerimisjuhised on migratsiooniajalugu, mitte praeguse versiooni lähtealus.
+- Foundry CI/CD-juhised hõlmavad käituskeskkonna laienduse paigaldamist, autentitud juurutamist, hindamisvaradele/juurdepääsu ning selgesõnalist kvaliteediväravat.
+- Puhastusjuhistes eristatakse vastloodud ja taaskasutatavaid Foundry projekte. Töötoa link viib eraldi GA-harjutuse juurde ega asenda näidispõhiseid teste.
+- Kursuse navigeerimine, õpieesmärgid, seadistuse eeltingimused, spikker, KKK ja õpijuhend kajastavad GA töövoogu. Genereeritud tõlkeid käsitsi ei muudeta.
+
+#### Ülevaatuse ulatus
+- Tugineb GA teadaandele, lingitud Microsoft Learni juhistele ja algse näidise konfiguratsioonile. Azure'i ressursse reaalajas ei loodud, juurutatud ega kasutatud mudeli käivitamiseks või hindamiseks.
+- Komplekti GA-staatus ei tähenda, et kõik valikulised funktsioonid, sõltumatud laiendused või SDK-d oleksid GA-staatusega, ega tõenda näidete tootmiskõlblikkust.
 
 ### [v3.24.0]- 2026-11-04
 
 #### Parandatud
-- Parandati ingliskeelse kursuse navigeerimist, liigutatud lehekülgede teid, puuduvate ankrute ja aegunud väliste viidete, sealhulgas 2. peatüki linki tootmisalasele tehisintellekti juhendile.
-- Läbivaatati kehtiv juhend AZD 1.37.2, agentide 1.0.0-beta.23 ja hinnangute 1.0.0-beta.2 avaldatud versioonidega. Dokumenteeriti eraldi `azd ai eval` töövoo ja optimiseerimiskonfiguratsiooni migreerimine.
-- Parandati toetamatuid CLI lippe, autentimise piire, plane-teksti keskkonna/salajaste juhiseid, infrastruktuuri värskendusi, mudeli konfiguratsiooni ja hävitavate taastemeetmete näiteid.
-- Uuendati töötuba vastavalt kehtivale AI agendi näidismaterjalile, kaasa arvatud tegelikud konksud, konfiguratsioonisisendid, hindamistestid, punase meeskonna sisenemispunktid ja jälgitavus.
-- Parandati näitenäidete väited ja parandati seotud rakenduse/infrastruktuuri/konfiguratsiooni küsimused. Jaekaubanduse arhitektuurimaterjal on selgelt eristatud täielikust töörakendusest.
-- Taastati CodeQL keelematrix, valiti arenduskonteineriks toetatud Node.js 24 ja muudeti seadistuskontrollid teatama ebaõnnestunud versioonikäskudest.
+- Parandati ingliskeelset kursuse navigeerimist, teisaldatud lehtede teid, puuduvaid ankruid ja aegunud välisviiteid, sealhulgas 2. peatüki linki tootmisvalmis tehisintellekti juhendile.
+- Kontrolliti ajakohaste juhiste vastavust avaldatud AZD 1.37.2-le, agents 1.0.0-beta.23-le ja evaluations 1.0.0-beta.2-le. Dokumenteeriti eraldi `azd ai eval` töövoo ja optimeerimiskonfiguratsiooni migratsioon.
+- Parandati toetamata CLI lipud, autentimise piirid, lihttekstina keskkonnamuutujates hoitavate/saladuste juhised, taristu uuendused, mudeli konfiguratsioon ja hävitava taastamise näited.
+- Töötuba viidi vastavusse praeguse AI Agentsi näidisega, sealhulgas tegelike hook'ide, konfiguratsioonisisendite, hindamistestide, red teamingu alguspunktide ja jälgitavusega.
+- Parandati näite teostuse väited ning nendega seotud rakenduse/taristu/konfiguratsiooniprobleemid. Jaemüügi arhitektuurimaterjal on selgesõnaliselt eristatud täielikult töötavast rakendusest.
+- Taastati CodeQL-i keelemateriks, valiti arenduskonteinerisse toetatud Node.js 24 ning seadistuse valideerijad pandi ebaõnnestunud versioonikäskudest teatama.
 
-#### Lisatud
-- Ainult inglise keeles toimiv offline linkide/ankurite kontrollija, regressioonitestid ja dokumentatsiooni töövoog, mis ehitab töötoa ka range režiimis. Genereeritud tõlked ja tõlgitud pildid on välistatud.
+#### Lisati
+- ainult ingliskeelne võrguühenduseta linkide/ankrute kontrollija, regressioonitestid ja dokumentatsiooni töövoog, mis koostab töötoa ka rangrežiimis. Genereeritud tõlked ja tõlgitud pildid on välja jäetud.
 
-#### Kontrollimise ulatus
-- Allikas, süntaks, konfiguratsioon, kohalik käitumine ja võrgu linkide kontrollid ei taga elus Azure'i juurutatavust, kvota, RBAC-i, piirkondliku mudeli kättesaadavust, arveldamist, turvastandardite järgimist ega tootmisvalmidust.
-- Vanemad kirjed allpool on ajaloolised arhiivid, mitte praegused käsku- või versioonijuhised.
+#### Valideerimise ulatus
+- Lähtekoodi, süntaksi, konfiguratsiooni, kohaliku käitumise ja võrgulinkide kontroll ei tõenda Azure'i reaalajas juurutatavust, kvoote, RBAC-i, mudelite saadavust piirkonnas, arveldust, turbenõuetele vastavust ega tootmiskõlblikkust.
+- Allpool olevad vanemad kirjed on ajaloolised andmed, mitte kehtivad käskude või versioonide juhised.
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 uuendus: versiooni ajakohastamine
-**See versioon kontrollib kursuse uuesti `azd` `1.27.1` (juuli 2026, viimane stabiilne versioon) ja kehtiva eelvaate AI agents laienduse `azure.ai.agents` `1.0.0-beta.5` vastu, uuendades kõiki "kontrollitud vastu" silte pärast versioone 1.26.0, 1.27.0 ja 1.27.1.**
+#### AZD 1.27.1 värskendus: versioonide ajakohasuse uuendus
+**Selles versioonis kontrollitakse kursuse vastavust versioonile `azd` `1.27.1` (juuli 2026, uusim stabiilne versioon) ja praegusele eelvaate tehisintellekti agendilaiendusele `azure.ai.agents` `1.0.0-beta.5`, ajakohastades kõigi „valideeritud versiooni suhtes” bännerite kuupäevad pärast versioonide 1.26.0, 1.27.0 ja 1.27.1 väljaandmist.**
 
 #### Muudetud
-- **✅ Kinnituse lähtejoon uuendatud** versioonilt `azd 1.25.6` (juuni 2026) versioonile `azd 1.27.1` (juuli 2026) üle kogu juur-README, kõigi peatükkide README-failide, peatüki 1 arenduskonteineri tunni (ka kinnitatud versiooni näidised), peatüki 4 kohandatud mallide tunni, peatüki 5 mitme agendi tunni ning töötoa dokumentide
-- **🤖 Peatüki 2 lähtejoon värskendatud** versioonilt `azd 1.23.12` (märts 2026) versioonile `azd 1.27.1` failides `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` ja `microsoft-foundry-integration.md`; kinnitusmärkimise kuupäevad uuendatud 2026-07-13
-- **🧩 Tehisintellekti agendi laiendus uuendatud** versioonilt `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` praegusel versioonil `1.0.0-beta.5` peatüki 2 README-s ja `agents.md`
-- **🧪 Töötoa kinnituse näide** (`azd version` väljund) uuendatud versioonile `1.27.1`
+- **✅ Valideerimise lähtealus uuendati** kuult `azd 1.25.6` (juuni 2026) kuule `azd 1.27.1` (juuli 2026) juur-README-s, kõigi peatükkide README-des, 1. peatüki arenduskonteineri õppetunnis (sealhulgas fikseeritud versioonidega näidetes), 4. peatüki kohandatud mallide õppetunnis, 5. peatüki mitme agendi õppetunnis ja töötoa dokumentatsioonis
+- **🤖 2. peatüki lähtealus uuendati** kuult `azd 1.23.12` (märts 2026) kuule `azd 1.27.1` jaotistes `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`ning `microsoft-foundry-integration.md`valideerimismärkuste kuupäevad uuendati väärtusele 2026-07-13
+- **🧩 AI agendilaiendus uuendati** versioonilt `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` praegusele `1.0.0-beta.5` versioonile 2. peatüki README-s ja `agents.md`
+- **🧪 töötoa valideerimisnäite** (`azd version` väljund) uuendati versioonile `1.27.1`
 
-#### Märkused asjakohaste azd versioonide kohta (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Go tugi Azure Functions jaoks Flex Consumption'l, `azd config sub-filter` rentniku tellimuse filtrid, iseseisvad laienduste paketid (`azd x pack --bundle`) ja `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Modelleeri Azure AI Foundry projekte/agente otse `azure.yaml` (Bicep-i/s Terraformi ilma algus), konteinerite juurutamise tugi App Service jaoks (`host: appservice` + `language: docker`), otsene `-s/--source` `azd extension` käskude jaoks ja `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `--no-dependencies` lipp `azd extension install` jaoks, aegunud mudelid vaikimisi seotud kataloogist/kvoodipakkumistest eemaldatud ja mitu veaparandust
+#### Märkused asjakohaste azd-versioonide kohta (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Azure Functions for Flex Consumptioni Go tugi, `azd config sub-filter` rentnikupõhised tellimusefiltrid, iseseisvad laienduskomplektid (`azd x pack --bundle`)ning `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Azure AI Foundry projektide modelleerimine/agendid otse `azure.yaml` (Bicepita/Terraformita lähtestamine), App Service'i konteinerite juurutamise tugi (`host: appservice` + `language: docker`), otsene `-s/--source` käskude jaoks `azd extension` ning `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` lipp `azd extension install`, kataloogist vaikimisi välja jäetud aegunud mudelid/kvoodiviipades ning mitu veaparandust
 
 #### Uuendatud failid
 - `README.md`
@@ -79,46 +98,46 @@ Pärast muudatuste logi sissekannete läbivaatamist oskate:
 
 ### [v3.22.0] - 2026-06-16
 
-#### Algaja täitmisülesanne #2: Malli loomine, arenduskonteinerid, Pulumi, Azure DevOps, teeninduskontod ja palju muud
-**See versioon sulgeb allesjäänud vaheetapid, mida näitas azd-coverage analüüs: kuidas kirjutada ja avaldada oma mall, taasesitatavad dev-container/Codespaces keskkonnad, Pulumi infrastruktuuri pakkuja, Azure DevOpsi CI/CD läbivaatus, teenuse-pealepandmise autentimine, host-valiku juhised (AKS/Spring Apps), `azd restore`/`azd package` selgitused, hook vigade käsitlemine ja meeskonna/jaotatud keskkondade praktikad.**
+#### Algajatele mõeldud lünkade täitmine #2: mallide koostamine, arenduskonteinerid, Pulumi, Azure DevOps, teenuse põhisaladused ja muu
+**See versioon täidab azd-coverage'i analüüsi käigus tuvastatud allesjäänud kesktaseme lüngad: kuidas koostada ja avaldada oma mall, reprodutseeritavad arenduskonteineri/Codespacesi keskkonnad, Pulumi taristupakkuja, Azure DevOpsi CI/CD juhend, teenuse põhisaladusega autentimine, hosti valiku juhised (AKS-i/Spring Appsi), `azd restore`/`azd package` selgitused, hook'ide veakäsitlus ning meeskonna/ühiskeskkondade tavad.**
 
 #### Lisatud
-- **🧱 Uus peatüki 4 õppetund** `docs/chapter-04-infrastructure/custom-templates.md` — oma azd malli loomine: nõutav struktuur (`azure.yaml`, `infra/`, `src/`), `metadata.template` väli, infrastruktuuri parameterdamine `uniqueString()` ressurssi tokeni ja `azd-env-name` sildiga, lokaalne testimine `azd init --template <local-path>` abil, avaldamine GitHubi ning esitamine Awesome AZD galeriisse
-- **📦 Uus peatüki 1 õppetund** `docs/chapter-01-foundation/dev-containers.md` — taasesitatavad azd keskkonnad Dev Containers ja GitHub Codespaces abil: minimaalne `.devcontainer/devcontainer.json` kasutades ametlikku `ghcr.io/azure/azure-dev/azd` funktsiooni, keele-spetsiifilised funktsioonid, `docker-in-docker` konteinerihostide jaoks ning `azd auth login --use-device-code` kaugsisselogimiseks
-- **🧩 Pulumi koos azd-ga** jaotis `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi kausta paigutus, virnad seostatud azd keskkondadega, nõutavad väljundid/sildistamine ning identsed `azd up` / `azd down` töövood
-- **🎯 Hostimise valiku juhised** `docs/chapter-04-infrastructure/provisioning.md` — algajasõbralik võrdlus `appservice`, `staticwebapp`, `function`, `containerapp`, `aks` ja `springapp` vahel, juhised, millal valida AKS või Azure Spring Apps
-- **🛠️ Azure DevOps CI/CD läbivaatus** `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, teenuseühendus koormustöö identiteedi föderatsiooniga (OIDC), genereeritud `azure-dev.yml` ja muutujate grupi seadistamine
-- **🔑 Teenusepõhimõtted (muster 4)** lisatud `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, mitteinteraktiivne `azd auth login` kliendi salajasega vs föderatiivsete/OIDC volitustega, kasutamise aeg ja turvaline volituste hoiustamine
-- **🪝 Kangi vea käsitlemise** alajaotis `docs/chapter-04-infrastructure/deployment-guide.md` — väljumiskoodid ja `set -e`, `continueOnError`, konksude isoleeritud testimine koos `azd hooks run`, OS-sõltuvad kestad ja `--debug`
-- **👥 Meeskonna / jagatud keskkonnad** sektsioon `docs/chapter-03-configuration/configuration.md` — mis elab `.azure/`, mida gitignore’ida, arendaja keskkonnad, `azd env list`/`select` ja keskkonnaväärtuste pakkumine CI/CD-s
-- **🧰 `azd restore` ja laienenud `azd package`** seletused `resources/cheat-sheet.md` — sõltuvuste taastamine ja juurutamiseks valmis artefakti ehitamine ilma juurutamiseta
+- **🧱 Uus 4. peatüki õppetund** `docs/chapter-04-infrastructure/custom-templates.md` — oma azd-malli koostamine: nõutav struktuur (`azure.yaml`, `infra/`, `src/`), `metadata.template` väli, taristu parameetriteks muutmine järgmise abil: `uniqueString()` ressursi tunnus ja `azd-env-name` silt, kohalik testimine järgmise abil: `azd init --template <local-path>`, GitHubis avaldamine ja Awesome AZD galeriisse esitamine
+- **📦 Uus 1. peatüki õppetund** `docs/chapter-01-foundation/dev-containers.md` — reprodutseeritavad azd-keskkonnad arenduskonteinerite ja GitHub Codespacesi abil: minimaalne `.devcontainer/devcontainer.json` ametliku `ghcr.io/azure/azure-dev/azd` funktsiooni, keelespetsiifiliste funktsioonide, `docker-in-docker` konteinerimajutuse jaoks ning `azd auth login --use-device-code` kaug-sisselogimiseks
+- **🧩 Pulumi azd-ga** jaotis `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi kaustastruktuur, azd-keskkondadega vastendatud virnad, nõutavad väljundid/sildistamine ja samasugune `azd up` / `azd down` töövoog
+- **🎯 Hosti valimise juhised** jaotises `docs/chapter-04-infrastructure/provisioning.md` — algajasõbralik võrdlus `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`ja `springapp`ning juhised, millal valida AKS või Azure Spring Apps
+- **🛠️ Azure DevOpsi CI/CD juhend** jaotises `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, töökoormuse identiteedi ühendamisega teenuseühendus (OIDC), genereeritud `azure-dev.yml`ning muutujarühma seadistamine
+- **🔑 Teenuse põhisaladused (Muster 4)** lisati `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, mitteinteraktiivne `azd auth login` kliendisaladusega autentimine võrreldes ühendatud/OIDC mandaatidega, kasutusjuhud ja mandaatide turvaline talletamine
+- **🪝 Hook'ide veakäsitluse** alajaotis `docs/chapter-04-infrastructure/deployment-guide.md` — väljumiskoodid ja `set -e`, `continueOnError`, hook'ide eraldi testimine järgmise abil: `azd hooks run`, operatsioonisüsteemipõhised käsukestad ja `--debug`
+- **👥 Meeskonna / ühiskeskkonnad** jaotis `docs/chapter-03-configuration/configuration.md` — mida hoitakse kaustas `.azure/`, mida lisada gitignore'i, arendajapõhised keskkonnad, `azd env list`/`select`ning keskkonnaväärtuste edastamine CI-s/CD-s
+- **🧰 `azd restore` ja laiendatud `azd package`** selgitused `resources/cheat-sheet.md` — sõltuvuste taastamine ja juurutatava artefakti koostamine ilma juurutamata
 
 #### Muudetud
-- **🧭 4. peatüki õppetundide tabel** uuendatud, lisades uue õppetunni "Kirjuta oma mall" (õppetund 3)
-- **🧭 1. peatüki õppetundide tabel** uuendatud, lisades uue õppetunni "Arendusmahutid ja koodiruumid" (õppetund 5); navigeerimise jalused ühendatud `bring-your-own-app.md` ja `dev-containers.md` vahel
+- **🧭 4. peatüki õppetundide tabel** uuendati, lisades uue õppetunni „Oma malli koostamine” (3. õppetund)
+- **🧭 1. peatüki õppetundide tabel** uuendati, lisades uue õppetunni „Arenduskonteinerid ja Codespaces” (5. õppetund); navigeerimise jalused ühendati omavahel `bring-your-own-app.md` ja `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Algajate täitekursus: praktiline mitme-agendi õppetund „Too oma rakendus“, Terraform ja CI/CD samm-sammuline juhend
-**See versioon täidab suurimad puudujäägid täielikus algajate juhendis, lisades kaks uut praktilist õppetundi (paigaldatav mitme-agendi juhend ja azd lisamine olemasolevale rakendusele), algajasõbraliku konksude sissejuhatuse, Terraformi-azd osa, samm-sammulise GitHub Actions töövoo juhendi, uute eelvaate laienduste selgituse ja selge paigalduse kontroll-lehe.**
+#### Algajatele mõeldud lünkade täitmine: praktiline mitme agendi õppetund, „Kasuta oma rakendust”, Terraformi ja CI/CD juhend
+**See versioon täidab algajatele mõeldud tervikliku juhendi suurimad lüngad, lisades kaks uut praktilist õppetundi (juurutatava mitme agendi juhendi ning azd lisamise olemasolevale rakendusele), algajasõbraliku hook'ide sissejuhatuse, Terraformi ja azd jaotise, GitHub Actionsi torujuhtme samm-sammulise juhendi, uute eelvaatelaienduste selgituse ning selgesõnalise juurutuse kontrollnimekirja.**
 
 #### Lisatud
-- **🤝 Uus 5. peatüki õppetund** `docs/chapter-05-multi-agent/multi-agent-basics.md` — täielikult praktiline ja kasutusvalmis kahe-agendi juhend (koordinaator + spetsialistid) reaalse malliga (`contoso-creative-writer`), käsitledes mitme-agendi kasutamise olukordi, `azd up` töövoogu, paigaldatud ressursside mõistmist, agendidevahelist jälgimist, kohandamist ja puhastamist
-- **📦 Uus 1. peatüki õppetund** `docs/chapter-01-foundation/bring-your-own-app.md` — kuidas lisada azd olemasolevasse projekti koos `azd init` ("kasuta koodi praegusest kaustast"), `azure.yaml` ja `infra/` mõistmine, `azd infra generate`, hosti tuvastamine ja paigaldamine `azd up` abil
-- **🌐 Terraform koos azd-ga** lisatud `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfiguratsioon, `.tf` kaustade paigutus, nõutavad `AZURE_*` väljundid ja `azd-env-name` märgistamine ning identne `azd up` / `azd down` töövoog (avab lünga, kus väideti Terraformi tuge, aga näidati ainult Bicepit)
-- **⚙️ Samm-sammuline GitHub Actions juhend** `docs/chapter-08-production/production-ai-practices.md` — GitHubi repositooriumist automatiseeritud paigaldusteni: `azd pipeline config`, OIDC föderatsioonitunnistused (ilma salvestatud saladusteta), genereeritud `azure-dev.yml` ja saladuste vs muutujate juhendamine
-- **🪝 Algajate „Uus konksude kohta?“ sissejuhatus** `docs/chapter-04-infrastructure/deployment-guide.md` — mis on konks, konksufaaside tabel, minimaalne esimene konks ja konksude käsitsi käivitamine `azd hooks run` abil
-- **✅ "Kontrolli oma paigaldust" nimekiri** lisatud `docs/chapter-01-foundation/first-project.md` 5. sammu juurde — suitsutest, terviseotsingu kontroll ja selged edutunnused
-- **🧩 Selgitus uutest eelvaate laiendustest** `azure.ai.skills` ja `azure.ai.connections` (mis need on ja millal neid kasutada) `docs/chapter-08-production/production-ai-practices.md` sees
+- **🤝 Uus 5. peatüki õppetund** `docs/chapter-05-multi-agent/multi-agent-basics.md` — täielikult praktiline, juurutatav kahe agendiga juhend (orchestraator + spetsialistid) päris malli abil (`contoso-creative-writer`), mis käsitleb, millal kasutada mitut agenti, `azd up` töövoogu, juurutatud ressursside mõistmist, agentidevahelist jälgimist, kohandamist ja puhastamist
+- **📦 Uus 1. peatüki õppetund** `docs/chapter-01-foundation/bring-your-own-app.md` — azd lisamine olemasolevale projektile, kasutades valikut `azd init` („kasuta praeguse kataloogi koodi”), mõistes `azure.yaml` ja `infra/`, `azd infra generate`, hosti tuvastamist ning juurutamist käsuga `azd up`
+- **🌐 Terraform azd-ga** jaotis lisati `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfiguratsiooni, `.tf` kaustastruktuuri, nõutavate `AZURE_*` väljundite ja `azd-env-name` sildistamise ning samasuguse `azd up` / `azd down` töövooga (täidab lünga, kus Terraformi tuge küll väideti, kuid näidati ainult Bicepi)
+- **⚙Samm-sammuline GitHub Actionsi juhend** jaotises `docs/chapter-08-production/production-ai-practices.md` — GitHubi repositooriumist automaatsete juurutusteni: `azd pipeline config`, OIDC-liitmandaadid (salvestatud saladusi pole vaja), genereeritud `azure-dev.yml`ning juhised saladuste ja muutujate kohta
+- **🪝 Algajatele mõeldud sissejuhatus „Hookid on sinu jaoks uued?”** jaotises `docs/chapter-04-infrastructure/deployment-guide.md` — mis on hook, hooki etappide tabel, esimene minimaalne hook ja hookide käsitsi käivitamine käsuga `azd hooks run`
+- **✅ "Juurutuse kontrollimise kontrollnimekiri** lisatud 5. sammu juurde jaotises `docs/chapter-01-foundation/first-project.md` — suitsutest, tervisekontrolli lõpp-punkti kontroll ja selged edukriteeriumid
+- **🧩 Selgitus uute eelvaatelaienduste kohta** `azure.ai.skills` ning `azure.ai.connections` (mis need on ja millal neid kasutada) jaotises `docs/chapter-08-production/production-ai-practices.md`
 
 #### Muudetud
-- **🧭 5. peatüki õppetundide tabel** parandatud: `multi-agent-basics.md` on nüüd õppetund 1 (ainult täielikult praktiline õppetund), avameelselt märgitud, et õppetund 2 on 6. peatükis ja jaemüügistsenaarium on arhitektuuri plaan, mitte ühe käsu mall
-- **🧭 1. peatüki õppetundide tabel** sisaldab nüüd uut "Too oma rakendus" õppetundi (Õppetund 4)
-- **🔗 Navigeerimise jalused** uuendatud: `first-project.md` viitab nüüd edasi `bring-your-own-app.md`
+- **🧭 5. peatüki õppetundide tabel** parandatud: `multi-agent-basics.md` on nüüd 1. õppetund (ainus täielikult praktiline õppetund), kusjuures märgitud on ausalt, et 2. õppetund asub 6. peatükis ja jaemüügi stsenaarium on arhitektuuriline kavand, mitte ühe käsuga kasutatav mall
+- **🧭 1. peatüki õppetundide tabel** sisaldab nüüd uut õppetundi „Too kaasa oma rakendus“ (4. õppetund)
+- **🔗 Navigeerimise jalused** uuendatud: `first-project.md` viitab nüüd edasi jaotisele `bring-your-own-app.md`
 
 #### Parandatud
-- **🧱 Suletud "nõutud, kuid puuduv" Terraform'i auk** — kursus viitas varem Terraform'i toele ilma seda näitamata
-- **🔀 Parandatud eksitavad 5. peatüki ristviited**, mis jätsid mulje, nagu oleks olemas täismahus mitme agendi lahendus, kuigi oli ainult arhitektuuri plaan
+- **🧱 Täidetud Terraformi lünk, mille kohta oli väidetud, et tuge pakutakse, kuid seda polnud näidatud** — kursusel viidati varem Terraformi toele, kuid seda ei näidatud
+- **🔀 Parandatud eksitavad 5. peatüki ristviited** mis jätsid mulje, et täielik mitme agendi lahendus on olemas, kuigi olemas oli vaid arhitektuuriline kavand
 
 #### Uuendatud failid
 - `changelog.md`
@@ -135,30 +154,30 @@ Pärast muudatuste logi sissekannete läbivaatamist oskate:
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 värskendus, täispikk agentide elutsükli käsud ja Aspire'i ümberbrändimine
-**See versioon kinnitab kursuse kehtivust uuesti `azd` `1.25.6` (juuni 2026) ja `azure.ai.agents` `0.1.40-preview` laienduse vastu, laiendab tehisintellekti juhiseid „agendi ehitamisest“ tervele agentide elutsüklile (testimine → hindamine → optimeerimine → kontrollimine → kustutamine), tutvustab uusi `azure.ai.skills` ja `azure.ai.connections` eelvaate laiendusi ning märgib ".NET Aspire" → "Aspire" tootemuutust.**
+#### AZD 1.25.6 värskendus, agendi täieliku elutsükli käsud ja Aspire'i kaubamärgi uuendus
+**See versioon kontrollib kursuse vastavust versioonile `azd` `1.25.6` (juuni 2026) ja `azure.ai.agents` `0.1.40-preview` laiendab tehisintellekti juhiseid agendi karkassi loomisest kogu agendi elutsüklini (testimine → hindamine → optimeerimine → kontrollimine → kustutamine), toob esile uued `azure.ai.skills` ja `azure.ai.connections` eelvaatelaiendused ning märgib toote kaubamärgi uuenduse „.NET Aspire” → „Aspire”.**
 
 #### Lisatud
-- **🔁 Täielik agentide elutsükli katvus** algajatele ja tehisintellekti inseneridele kogu dokumentatsioonis:
-  - `docs/chapter-01-foundation/azd-basics.md` — Elutsükli tabel (ehitamine → testimine → mõõtmine → parandamine → kontrollimine → puhastamine) lisatud Laienduste ja tehisintellekti käskude jaotisse
-  - `docs/chapter-08-production/production-ai-practices.md` — Uus "Agendi elutsükli haldamine" jaotis, mis käsitleb `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download` ja `delete --force`
-  - `resources/cheat-sheet.md` — Laiendatud tehisintellekti agendi käsud koos `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download` ja `delete --force`
-- **🧩 Uued eelvaate laiendused** dokumenteeritud: `azure.ai.skills` (taaskasutatavad agendi oskused) ja `azure.ai.connections` (Foundry ühendused) lisatud laienduste tabelisse ja nipiraamatusse
-- **⏱️ Vastuseaja juhised** — `azd ai agent invoke` näited märgivad nüüd, et see kuvab kogu latentsuse ja esimese baiti jõudmise aja
-- **📌 Versioonibänner** juure README-s, mis suunab õppijaid `azd version` ja `azd upgrade` juurde
+- **🔁 Agendi kogu elutsükli käsitlus** algajatele ja tehisintellekti inseneridele kogu dokumentatsioonis:
+  - `docs/chapter-01-foundation/azd-basics.md` — elutsükli tabel (karkassi loomine → testimine → mõõtmine → täiustamine → kontrollimine → puhastamine) lisatud jaotisse „Laiendid ja tehisintellekti käsud“
+  - `docs/chapter-08-production/production-ai-practices.md` — uus jaotis „Agendi elutsükli haldamine“, mis käsitleb käske `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`ja `delete --force`
+  - `resources/cheat-sheet.md` — laiendatud tehisintellekti agendi käsud koos käskudega `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`ja `delete --force`
+- **🧩 Uued eelvaatelaiendid** dokumenteeritud: `azure.ai.skills` (taaskasutatavad agendi oskused) ja `azure.ai.connections` (Foundry ühendused) lisatud laienduste tabelisse ja spikrilehele
+- **⏱Vastamisaja juhised** — `azd ai agent invoke` näidetes märgitakse nüüd, et väljastatakse kogu latentsus ja aeg esimese baidini
+- **📌 Versioonibänner** juur-README-failis, mis suunab õppijad versioonile `azd version` ja `azd upgrade`
 
 #### Muudetud
-- **✅ Kontrollalus uuendatud** alates `azd 1.23.12` (märts 2026) kuni `azd 1.25.6` (juuni 2026) kõikide peatükkide READMEde ja töötuba dokumentide ulatuses
-- **🤖 Peatükk 2 laiendusmärkus** uuendatud alates `azure.ai.agents` `0.1.18-preview` kuni `0.1.40-preview`
-- **🧪 Töötuba valideerimise näide** (`azd version` väljund) uuendatud kuni `1.25.6`
-- **🧭 README "Mis on täna azd-s uus"** värskendatud rõhutamaks kogu agendi elutsüklit, uusi tehisintellekti laiendusi ja hiljutisi elu lihtsustavaid parandusi (`azd init` idempotentsus, `azd auth login` aegunud tähtajalõpu kustutamine, `azd tool` esmakordse käivituse näpunäide)
-- **📖 Peatükk 2 agents.md (Variant 4)** juhendab õppijaid nüüd post-deploy elutsükli käskluste juurde, mitte ei peatu `azd up` juures
+- **✅ Valideerimise lähteversiooni uuendatud** märtsi `azd 1.23.12` (2026) juuni `azd 1.25.6` (2026) kõigis peatükkide README-failides ja töötoa dokumentides
+- **🤖 2. peatüki laienduse märkus** uuendatud väärtuselt `azure.ai.agents` `0.1.18-preview` väärtusele `0.1.40-preview`
+- **🧪 Töötoa valideerimisnäite** (`azd version` väljund) uuendatud versioonile `1.25.6`
+- **🧭 README jaotis „Mis on uut azd-s täna“"** värskendatud, et tuua esile agendi täielik elutsükkel, uued tehisintellekti laiendused ning hiljutised kasutusmugavuse täiustused (`azd init` idempotentsus, `azd auth login` aegunud loa tühjendamine, `azd tool` esmakordse käivitamise viip)
+- **📖 2. peatüki agents.md (4. valik)** suunab õppijad nüüd juurutamisjärgse elutsükli käskude juurde, selle asemel et peatuda käsul `azd up`
 
 #### Parandatud
-- **🏷️ Toote nimetamine** — lisatud Aspire brändimuudatuse märkus (".NET Aspire" on nüüd lihtsalt "Aspire"); azd Aspire tugi on muutumatuks jäänud
-- **🔎 Otse avaldamise valideerimine** kinnitatud Azure Developer CLI release voost: stabiilne CLI `1.25.6` (2026-06-12) ja `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🏷Toote nimetus** — lisatud märkus Aspire'i kaubamärgi uuenduse kohta („.NET Aspire” on nüüd lihtsalt „Aspire”); azd Aspire'i tugi pole muutunud
+- **🔎 Reaalajas versioonikontroll** kinnitatud Azure Developer CLI väljalaskevoo põhjal: stabiilne CLI `1.25.6` (2026-06-12) ja `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
-#### Muudetud failid
+#### Uuendatud failid
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -180,25 +199,25 @@ Pärast muudatuste logi sissekannete läbivaatamist oskate:
 
 ### [v3.19.1] - 2026-03-27
 
-#### Algaja juhendamine, seadistuse valideerimine ja AZD lõplik käskude koristus
-**See versioon järgneb AZD 1.23 valideerimiskorrale algajatele suunatud dokumentide korrigeerimisega: see selgitab AZD-eelistusega autentimise juhiseid, lisab kohaliku seadistuse valideerimise skriptid, kontrollib võtmekäsklusi otse AZD CLI vastu ja eemaldab viimased aegunud ingliskeelsed käsurea viited peale muudatuste logi.**
+#### Algajate sisseelamise täpsustus, häälestuse valideerimine ja AZD käskude lõplik puhastus
+**See versioon jätkab AZD 1.23 valideerimiskontrolli algajatele mõeldud dokumentatsioonivärskendusega: see täpsustab AZD-põhist autentimisjuhist, lisab kohaliku häälestuse valideerimise skriptid, kontrollib olulisi käske reaalajas AZD CLI põhjal ning eemaldab viimased aegunud ingliskeelse lähteversiooni käskude viited väljastpoolt muudatuste logi.**
 
 #### Lisatud
-- **🧪 Algaja seadistuse valideerimise skriptid** koos `validate-setup.ps1` ja `validate-setup.sh`, et õppijad saaksid enne 1. peatüki alustamist vajalikud tööriistad kinnitada
-- **✅ Enne seadistuse valideerimise sammud** põhijuurde README-s ja 1. peatükis, nii et puuduvad tingimused tabatakse enne `azd up`
+- **🧪 Algajatele mõeldud häälestuse valideerimise skriptid** koos `validate-setup.ps1` ja `validate-setup.sh` et õppijad saaksid enne 1. peatükiga alustamist vajalikud tööriistad üle kontrollida
+- **✅ Häälestuse valideerimise sammud kohe alguses** juur-README-faili ja 1. peatüki README-faili, et puuduvad eeltingimused avastataks enne `azd up`
 
 #### Muudetud
-- **🔐 Algaja autentimise juhised** käsitlevad nüüd järjepidevalt `azd auth login` kui peamist rada AZD töövoogudes, kusjuures `az login` on lisatud valikulise märkusena, välja arvatud juhul kui kasutatakse otse Azure CLI käsklusi
-- **📚 1. peatüki sissejuhatus** juhatab õppijaid nüüd oma kohalikku seadistust enne installatsiooni, autentimist ja esimest juurutamist valideerima
-- **🛠️ Valideerijate teadete selgem eristus** blokeerivatest nõuetest ja valikulistest Azure CLI hoiatustest AZD-põhise algaja tee jaoks
-- **📖 Konfiguratsiooni, tõrkeotsingu ja näitedokumentide** täpsustus: eristatakse nõutud AZD autentimist ja valikulist Azure CLI sisselogimist, kus varem olid mõlemad kontekstita esitatud
+- **🔐 Algajatele mõeldud autentimisjuhis** käsitleb nüüd järjekindlalt `azd auth login` AZD töövoogude peamise valikuna, kusjuures `az login` on märgitud valikuliseks, välja arvatud juhul, kui Azure CLI käske kasutatakse otse
+- **📚 1. peatüki sisseelamise töövoog** suunab nüüd õppijaid enne installimist, autentimist ja esimest juurutamist kohalikku häälestust valideerima
+- **🛠Validaatori teated** eristavad nüüd selgelt AZD-põhisel algajate töövoos blokeerivaid nõudeid valikulistest Azure CLI hoiatustest
+- **📖 Konfigureerimise, tõrkeotsingu ja näidete dokumentatsioon** eristab nüüd nõutavat AZD autentimist valikulisest Azure CLI sisselogimisest, kui varem esitati mõlemat kontekstita
 
 #### Parandatud
-- **📋 Ingliskeelsete käsurea viidete uuendus** ajakohaste AZD vormide vastu, sh `azd config show` petmislehel ja `azd monitor --overview`, kus oli plaanitud Azure portaal ülevaate juhend
-- **🧭 Algaja väited 1. peatükis** leevendatud, et vältida üle lubamist tagatud veavabale või tagasipööramise käitumisele kõigi mallide ja Azure ressursside puhul
-- **🔎 Otsepõhine CLI valideerimine** kinnitas praeguse toe `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs` ja `azd down --force --purge` eest
+- **📋 Ülejäänud ingliskeelse lähteversiooni käsuviited** uuendatud AZD praeguste vormide järgi, sealhulgas `azd config show` spikrilehel ja `azd monitor --overview` seal, kus oli mõeldud Azure Portali ülevaadet käsitlevat juhist
+- **🧭 1. peatüki algajatele esitatud väited** sõnastatud tagasihoidlikumalt, et mitte lubada kõigi mallide ja Azure'i ressursside puhul ekslikult tõrgeteta töötamist või tagasipööramist
+- **🔎 CLI reaalajas valideerimine** kinnitas praeguse toe järgmistele käskudele: `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, ja `azd down --force --purge`
 
-#### Muudetud failid
+#### Uuendatud failid
 - `README.md`
 - `changelog.md`
 - `docs/chapter-01-foundation/README.md`
@@ -217,40 +236,40 @@ Pärast muudatuste logi sissekannete läbivaatamist oskate:
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 valideerimine, töötuba keskkonna laiendus ja tehisintellekti mudeli värskendus
-**See versioon teostab dokumentide valideerimist vastu `azd` `1.23.12`, uuendab aegunud AZD käsu näiteid, värskendab tehisintellekti mudeli juhiseid vastavalt praegustele vaikeväärtustele ning laiendab töötuba juhised GitHub Codespaces'i kõrval dev konteinerite ja kohalike kloonide toetamiseks.**
+#### AZD 1.23.12 valideerimine, töötoa keskkonna laiendamine ja tehisintellekti mudelite värskendamine
+**See versioon valideerib dokumentatsiooni versiooni `azd` `1.23.12`põhjal, uuendab aegunud AZD käsunäiteid, värskendab tehisintellekti mudelite juhiseid praeguste vaikevalikutega ning laiendab töötoa juhiseid GitHub Codespacesist kaugemale, toetades ka arenduskonteinereid ja kohalikke kloone.**
 
 #### Lisatud
-- **✅ Valideerimise märgised põhiteemade ja töötuba dokumentides** selguse huvides, et õppijad teaksid, millist AZD baasversiooni uuemad või vanemad CLI ehitised kasutavad
-- **⏱️ Juurutamise aegumise juhendid** pikaajaliste tehisintellekti rakenduste juurutamiseks kasutades `azd deploy --timeout 1800`
-- **🔎 Laienduste kontrollimise sammud** koos `azd extension show azure.ai.agents` tehisintellekti töövoogude dokumentides
-- **🌐 Laiemad juhised töötuba keskkonnale** hõlmates GitHub Codespaces, dev konteinerid ja kohalikud kloonid MkDocs kasutades
+- **✅ Valideerimismärkused põhipeatükkides ja töötoa dokumentides** et õppijatele oleks uuema või vanema CLI versiooni kasutamisel selge, millise AZD lähteversiooniga testiti
+- **⏱Juurutuse ajalõpu juhised** kaua kestvate tehisintellekti rakenduste juurutamisel, kasutades käsku `azd deploy --timeout 1800`
+- **🔎 Laienduste kontrollimise juhised** koos käsuga `azd extension show azure.ai.agents` tehisintellekti töövoogude dokumentides
+- **🌐 Laiendatud juhised töötoa keskkondade kohta** mis hõlmavad GitHub Codespacesi, arenduskonteinereid ja kohalikke kloone koos MkDocsiga
 
 #### Muudetud
-- **📚 Peatükkide sissejuhatuse README-d** nüüd järjepidevalt märgivad valideerimise vastu `azd 1.23.12` alustalad, seadistus, infrastruktuur, mitme agendi, eeltöötluse, tõrkeotsingu ja tootmise sektsioonides
-- **🛠️ AZD käsurea viited** uuendatud dokumentides praegustele vormidele:
+- **📚 Peatükkide sissejuhatuste README-failid** märgivad nüüd järjepidevalt, et valideerimine tehti versiooniga `azd 1.23.12` aluste, konfigureerimise, taristu, mitme agendi, juurutuseelsete toimingute, tõrkeotsingu ja tootmiskeskkonna jaotistes
+- **🛠AZD käsuviited** uuendatud dokumentatsioonis praegustele vormidele:
   - `azd config list` → `azd config show`
-  - `azd env show` → `azd env list` või `azd env get-value(s)` kontekstist sõltuvalt
+  - `azd env show` → `azd env list` või `azd env get-value(s)` olenevalt kontekstist
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` kui on kavandatud Application Insights ülevaade
-- **🧪 Juhtimisnäidete lihtsustumine praeguse toetuse alusel**, näiteks `azd provision --preview` ja `azd provision --preview -e production`
-- **🧭 Töötuba käive** nüüd lubab õppijatel laboris toimuda Codespaces-is, dev konteineris või kohalikes kloonides, mitte eeldades vaid Codespaces-i kasutust
-- **🔐 Autentimise juhised** eelistavad nüüd `azd auth login` AZD töövoogudes, samas kui `az login` on märgitud valikulise kui kasutatakse otse Azure CLI käske
+  - `azd monitor` → `azd monitor --overview` seal, kus on mõeldud Application Insightsi ülevaadet
+- **🧪 Provisioni eelvaatenäited** lihtsustatud praegu toetatud kasutusviisidele, näiteks `azd provision --preview` ja `azd provision --preview -e production`
+- **🧭 Töötoa töövoog** uuendatud nii, et õppijad saavad laboritööd teha Codespacesis, arenduskonteineris või kohalikus kloonis, selle asemel et eeldada ainult Codespacesi kasutamist
+- **🔐 Autentimisjuhis** eelistab nüüd käsku `azd auth login` AZD töövoogude jaoks, kusjuures `az login` on valikuline, kui Azure CLI käske kasutatakse otse
 
 #### Parandatud
-- **🪟 Windows-i installi käsud** ühtlustatud vastavalt uuemale `winget` paketikirjutusele installi juhendis
-- **🐧 Linuxi installi juhised** parandatud, vältides toetamata distro-spetsiifilisi `azd` pakihalduri käske ning suunates sobivatelt kujult release varadele
-- **📦 Tehisintellekti mudeli näited** uuendatud vanadest vaikeväärtustest nagu `gpt-35-turbo` ja `text-embedding-ada-002` praeguste nagu `gpt-4.1-mini`, `gpt-4.1` ja `text-embedding-3-large` vastu
-- **📋 Juurutamise ja diagnostika koodinäidete parandused** praeguste keskkonna ja oleku käskude kasutamiseks logides, skriptides ja tõrkeotsingus
-- **⚙️ GitHub Actions juhised** ajakohastatud alates `Azure/setup-azd@v1.0.0` kuni `Azure/setup-azd@v2`
-- **🤖 MCP/Copilot nõusoleku juhised** uuendatud alates `azd mcp consent` kuni `azd copilot consent list`
+- **🪟 Windowsi installikäsud** ühtlustatud praeguse järgi `winget` paketikirjapilt paigaldusjuhendis
+- **🐧 Linuxi paigaldusjuhised** parandatud, et vältida toetamata distributsioonipõhiseid `azd` paketihalduri juhiseid, ning viidata sobivatel juhtudel selle asemel väljalaskevaradele
+- **📦 Tehisintellekti mudelite näited** uuendatud vanematelt vaikevalikutelt, näiteks `gpt-35-turbo` ja `text-embedding-ada-002` praegustele näidetele, näiteks `gpt-4.1-mini`, `gpt-4.1`, ja `text-embedding-3-large`
+- **📋 Juurutamise ja diagnostika koodinäited** parandatud nii, et logides, skriptides ja tõrkeotsingu juhistes kasutatakse praeguseid keskkonna- ja olekukäske
+- **⚙GitHub Actionsi juhised** uuendatud käsult `Azure/setup-azd@v1.0.0` käsule `Azure/setup-azd@v2`
+- **🤖 MCP/Copiloti nõusoleku juhised** uuendatud väärtuselt `azd mcp consent` väärtusele `azd copilot consent list`
 
-#### Parendused
-- **🧠 Tehisintellekti peatüki juhised** selgitavad nüüd paremini eelvaate tundlikku `azd ai` käitumist, üürniku spetsiifilist sisselogimist, praegust laienduste kasutust ja mudeli juurutamise soovitusi
-- **🧪 Töötuba juhised** kasutavad nüüd realistlikumaid versiooninäiteid ja selgemat keskkonna seadistuse sõnastust praktiliste laborite jaoks
-- **📈 Tootmise ja tõrkeotsingu dokumendid** paremini haakuvad tänaste jälgimiste, varumudeli ja tasemepõhiste kulunäidetega
+#### Täiustatud
+- **🧠 Tehisintellekti peatüki juhised** selgitavad nüüd paremini eelvaatega seotud `azd ai` käitumist, rentnikupõhist sisselogimist, laienduste praegust kasutamist ja uuendatud mudelite juurutamise soovitusi
+- **🧪 Töötoa juhised** kasutavad nüüd realistlikumaid versiooninäiteid ja selgemaid keskkonna häälestamise juhiseid praktiliste laboritööde jaoks
+- **📈 Tootmiskeskkonna ja tõrkeotsingu dokumentatsioon** vastab nüüd paremini praegustele seire, varumudeli ja kulutaseme näidetele
 
-#### Muudetud failid
+#### Uuendatud failid
 - `docs/chapter-01-foundation/README.md`
 - `docs/chapter-01-foundation/azd-basics.md`
 - `docs/chapter-01-foundation/installation.md`
@@ -283,46 +302,46 @@ Pärast muudatuste logi sissekannete läbivaatamist oskate:
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI käsud, sisu valideerimine ja mallide laiendus
-**See versioon lisab `azd ai`, `azd extension` ja `azd mcp` käsude katvuse kõigis tehisintellekti peatükkides, parandab katkised lingid ja aegunud koodi agents.md-s, uuendab petmislehte ning muutub näidismallide sektsiooni valideeritud kirjelduste ja uute Azure AI AZD mallidega.**
+#### AZD AI CLI käsud, sisu valideerimine ja mallide laiendamine
+**See versioon lisab `azd ai`, `azd extension`, ja `azd mcp` käsitleb kõiki tehisintellektiga seotud peatükke, parandab failis agents.md katkised lingid ja aegunud koodi, uuendab spikrit ning uuendab jaotise Example Templates põhjalikult, lisades valideeritud kirjeldused ja uued Azure AI AZD-mallid.**
 
 #### Lisatud
-- **🤖 AZD AI CLI katvus** 7 failis (varem ainult 8. peatükis):
-  - `docs/chapter-01-foundation/azd-basics.md` — uus "Laienduste ja AI käskude" sektsioon, mis tutvustab `azd extension`, `azd ai agent init` ja `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Variant 4: `azd ai agent init` koos võrdlustabeliga (mall vs manifesti lähenemine)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — "AZD laiendused Foundry-le" ja "Agent-First juurutamine" alajaotised
-  - `docs/chapter-05-multi-agent/README.md` — Kiire algus näitab nüüd nii mallipõhist kui manifestipõhist juurutusrada
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Juurutamise sektsioon sisaldab nüüd `azd ai agent init` valikut
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — "AZD AI laienduse käsud diagnostika jaoks" alajaotis
-  - `resources/cheat-sheet.md` — uus "AI ja Laienduste käsud" sektsioon koos `azd extension`, `azd ai agent init`, `azd mcp` ja `azd infra generate`
-- **📦 Uued AZD AI näidismallid** `microsoft-foundry-integration.md`:
-  - **azure-search-openai-demo-csharp** — .NET RAG vestlus Blazor WebAssembly, Semantiline Kernel ja häälvestluse toega
-  - **azure-search-openai-demo-java** — Java RAG vestlus kasutades Langchain4J koos ACA/AKS juurutamise võimalustega
-  - **contoso-creative-writer** — Mitme agendi loominguline kirjutamisrakendus kasutades Azure AI Agent Service, Bing Grounding ja Promptyt
-  - **serverless-chat-langchainjs** — Serverita RAG kasutades Azure Functions + LangChain.js + Cosmos DB koos Ollama kohaliku arendustoega
-  - **vestlus-teie-andmetega-lahenduse-kiirendi** — Ettevõtte RAG kiirendi administraatori portaaliga, Teamsi integratsiooniga ja PostgreSQL/Cosmos DB valikutega
-  - **azure-ai-reisibürood** — Mitme agendi MCP orkestreerimise viiteäpp serveritega .NET, Python, Java ja TypeScriptis
-  - **azd-ai-starter** — Minimaalne Azure AI infrastruktuuri Bicep algmall
-  - **🔗 Vinge AZD AI galerii link** — Viide [awesome-azd AI galeriile](https://azure.github.io/awesome-azd/?tags=ai) (üle 80 malli)
-
-#### Parandused
-- **🔗 agents.md navigeerimine**: Eelnevad/järgmised lingid vastavad nüüd 2. peatüki README õppetükkide järjekorrale (Microsoft Foundry integratsioon → Agendid → AI mudeli juurutamine)
-- **🔗 agents.md katkised lingid**: `production-ai-practices.md` parandatud aadressile `../chapter-08-production/production-ai-practices.md` (3 esinemist)
-- **📦 agents.md aegunud kood**: Asendatud `opencensus` asemel `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 agents.md vigane API**: Liigutatud `max_tokens` asukohast `create_agent()` koha peale `create_run()` kui `max_completion_tokens`
-- **🔢 agents.md märgisete lugemine**: Asendatud ligikaudne `len//4` hinnang täpsema `tiktoken.encoding_for_model()` vastu
-- **azure-search-openai-demo**: Parandatud teenused "Cognitive Search + App Service" → "Azure AI Search + Azure Container Apps" (vaikimisi host muudeti 2024. oktoobris)
-- **contoso-chat**: Uuendatud kirjeldus viitama Azure AI Foundry + Prompty'le, vastates repositooriumi tegelikule pealkirjale ja tehnoloogiate virnale
-
-#### Eemaldatud
-- **ai-dokumenditöötlus**: Eemaldatud mittetöötav malliviide (repo pole avatud AZD mallina)
+- **🤖 AZD AI CLI käsitlus** seitsmes failis (varem ainult 8. peatükis):
+  - `docs/chapter-01-foundation/azd-basics.md` — Uus jaotis „Laiendused ja AI-käsud“, mis tutvustab `azd extension`, `azd ai agent init`, ja `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Valik 4: `azd ai agent init` koos võrdlustabeliga (malli- ja manifestipõhine lähenemine)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Alajaotised „AZD laiendused Foundry jaoks“ ja „Agendipõhine juurutamine“
+  - `docs/chapter-05-multi-agent/README.md` — Kiirstart tutvustab nüüd nii malli- kui ka manifestipõhist juurutamist
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Juurutamise jaotis sisaldab nüüd `azd ai agent init` valikut
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Alajaotis „AZD AI laienduskäsud diagnostikaks“
+  - `resources/cheat-sheet.md` — Uus jaotis „AI ja laienduste käsud“, mis sisaldab `azd extension`, `azd ai agent init`, `azd mcp`ja `azd infra generate`
+- **📦 Uued AZD AI näidismallid** asukohas `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** — .NET-i RAG-vestlus Blazor WebAssembly, Semantic Kerneli ja häälvestluse toega
+  - **azure-search-openai-demo-java** — Java RAG-vestlus Langchain4J ja ACA abil/AKS-i juurutusvalikud
+  - **contoso-creative-writer** — Mitme agendiga loomingulise kirjutamise rakendus, mis kasutab Azure AI Agent Service'i, Bing Groundingut ja Promptyt
+  - **serverless-chat-langchainjs** — Serverita RAG, mis kasutab Azure Functionsi, LangChain.js-i ja Cosmos DB-d ning toetab kohalikku Ollama arenduskeskkonda
+  - **chat-with-your-data-solution-accelerator** — Ettevõtetele mõeldud RAG-kiirendi haldusportaali, Teamsi integratsiooni ja PostgreSQL-iga/Cosmos DB valikud
+  - **azure-ai-travel-agents** — Mitme agendiga MCP-orkestreerimise näidisrakendus, mille serverid on loodud .NETis, Pythonis, Javas ja TypeScriptis
+  - **azd-ai-starter** — Minimaalne Azure AI taristu Bicepi stardimall
+  - **🔗 Link Awesome AZD AI galeriile** — Viide [Awesome AZD AI galeriile](https://azure.github.io/awesome-azd/?tags=ai) (üle 80 malli)
 
 #### Parandatud
-- **📝 agents.md harjutused**: Harjutus 1 näitab nüüd oodatud väljundit ja `azd monitor` sammu; harjutus 2 sisaldab täismahus `FunctionTool` registreerimiskoodi; harjutus 3 asendas ebamäärased juhendid konkreetsete `prepdocs.py` käskudega
-- **📚 agents.md ressursid**: Uuendatud dokumentatsiooni lingid pärisajani Azure AI Agent Service dokumentatsioonile ja kiirele stardile
-- **📋 agents.md järgnevad sammud tabelis**: Lisatud AI jaamu töötoa link katvuse lõpuleviimiseks peatükis
+- **🔗 agents.md navigeerimine**: Eelmise ja järgmise lingid vastavad nüüd peatüki 2 README õppetundide järjestusele/Eelmise ja järgmise lingid vastavad nüüd peatüki 2 README õppetundide järjestusele (Microsoft Foundry integratsioon → agendid → AI mudeli juurutamine)
+- **🔗 agents.md katkised lingid**: `production-ai-practices.md` parandatud kujule `../chapter-08-production/production-ai-practices.md` (3 esinemiskohta)
+- **📦 agents.md aegunud kood**: Asendatud `opencensus` järgmisega: `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 agents.md sobimatu API**: Teisaldatud `max_tokens` asukohast `create_agent()` asukohta `create_run()` kujule `max_completion_tokens`
+- **🔢 agents.md tokenite loendamine**: Ligikaudne `len//4` hinnang asendati väärtusega `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Teenused parandati kujult „Cognitive Search + App Service“ kujule „Azure AI Search + Azure Container Apps“ (vaikehosti muudeti 2024. aasta oktoobris)
+- **contoso-chat**: Kirjeldust uuendati, et see viitaks Azure AI Foundryle ja Promptyle ning vastaks hoidla tegelikule pealkirjale ja tehnoloogiapinule
 
-#### Muudetud failid
+#### Eemaldatud
+- **ai-document-processing**: Eemaldati mittetoimiv viide mallile (hoidla pole AZD-mallina avalikult kättesaadav)
+
+#### Täiustatud
+- **📝 agents.md harjutused**: Harjutus 1 näitab nüüd oodatavat väljundit ja `azd monitor` sammu; harjutus 2 sisaldab kogu `FunctionTool` registreerimiskoodi; harjutuses 3 asendati ebamäärased juhised konkreetsete `prepdocs.py` käskudega
+- **📚 agents.md ressursid**: Dokumentatsiooni lingid uuendati praegustele Azure AI Agent Service'i dokumentidele ja kiirjuhendile
+- **📋 agents.md järgmiste sammude tabel**: Lisati AI Workshop Labi link, et peatükk oleks terviklikult käsitletud
+
+#### Uuendatud failid
 - `docs/chapter-01-foundation/azd-basics.md`
 - `docs/chapter-02-ai-development/agents.md`
 - `docs/chapter-02-ai-development/microsoft-foundry-integration.md`
@@ -335,42 +354,42 @@ Pärast muudatuste logi sissekannete läbivaatamist oskate:
 
 ### [v3.17.0] - 2026-02-05
 
-#### Kursuse navigeerimise täiustamine
-**See versioon parandab README.md peatükkide navigeerimist täiustatud tabelivorminguga.**
+#### Kursuse navigeerimise täiustus
+**See versioon täiustab faili README.md peatükkide navigeerimist, kasutades paremat tabelivormingut.**
 
-#### Muudatused
-- **Kursuse kaardi tabel**: Täiendatud otselinkidega õppetükkidele, kestuse hinnangute ja keerukuse reitingutega
-- **Kaustade korrastamine**: Eemaldatud dubleeritud vanad kaustad (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Lingikontroll**: Kõik 21+ siselinki kursuse kaardi tabelis kontrollitud
+#### Muudetud
+- **Kursuse ülevaate tabel**: Täiustatud otselinkide, kestuse hinnangute ja keerukusastmetega
+- **Kaustade korrastamine**: Eemaldati üleliigsed vanad kaustad (juurutamine/, alustamine/, juurutuseelne/, tõrkeotsing/)
+- **Linkide valideerimine**: Kõik kursuse ülevaate tabeli enam kui 21 siselinki kontrolliti
 
 ### [v3.16.0] - 2026-02-05
 
 #### Tootenimede uuendused
-**See versioon uuendab tooteviiteid vastavalt Microsofti praegusele brändingule.**
+**Selles versioonis uuendatakse tooteviited vastavaks Microsofti praegusele kaubamärgikasutusele.**
 
-#### Muudatused
-- **Microsoft Foundry → Microsoft Foundry**: Kõik viited uuendatud mitmetes mitte-tõlke failides
-- **Azure AI Agent Service → Foundry Agents**: Teenuse nimi uuendatud vastavalt praegusele brändingule
+#### Muudetud
+- **Microsoft Foundry → Microsoft Foundry**: Kõik viited uuendati tõlkimata failides
+- **Azure AI Agent Service → Foundry Agents**: Teenuse nimi uuendati, et see vastaks praegusele kaubamärgile
 
-#### Muudetud failid
-- `README.md` - Peamine kursuse sihtleht
-- `changelog.md` - Versioonide ajalugu
+#### Uuendatud failid
+- `README.md` - Kursuse avaleht
+- `changelog.md` - Versiooniajalugu
 - `course-outline.md` - Kursuse struktuur
-- `docs/chapter-02-ai-development/agents.md` - AI agendijuhend
-- `examples/README.md` - Näidisdokumentatsioon
-- `workshop/README.md` - Töötoa sihtleht
-- `workshop/docs/index.md` - Töötoa indeks
-- `workshop/docs/instructions/*.md` - Kõik töötoa juhendifailid
+- `docs/chapter-02-ai-development/agents.md` - AI-agentide juhend
+- `examples/README.md` - Näidete dokumentatsioon
+- `workshop/README.md` - Töötoa avaleht
+- `workshop/docs/index.md` - Töötoa register
+- `workshop/docs/instructions/*.md` - Kõik töötoa juhisfailid
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Repo põhjalik ümberkorraldus: peatükipõhised kaustanimed
-**See versioon struktureerib dokumentatsiooni eraldi peatükikaustadesse selgema navigeerimise jaoks.**
+#### Hoidla põhjalik ümberkorraldamine: peatükkide nimed kaustades
+**Selles versioonis korraldatakse dokumentatsioon ümber spetsiaalseteks peatükikaustadeks, et navigeerimine oleks selgem.**
 
 #### Kaustade ümbernimetamine
-Vanad kaustad asendati peatükkide numbritega:
+Vanad kaustad on asendatud peatükinumbritega kaustadega:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
@@ -378,8 +397,8 @@ Vanad kaustad asendati peatükkide numbritega:
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
 - Lisatud uus: `docs/chapter-05-multi-agent/`
 
-#### Failide migratsioonid
-| Fail | Algus | Sihtkoht |
+#### Failide teisaldamine
+| Fail | Asukohast | Asukohta |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
 | installation.md | getting-started/ | chapter-01-foundation/ |
@@ -393,20 +412,20 @@ Vanad kaustad asendati peatükkide numbritega:
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Kõik pre-deployment failid | pre-deployment/ | chapter-06-pre-deployment/ |
+| Kõik juurutuseelsed failid | pre-deployment/ | chapter-06-pre-deployment/ |
 | Kõik tõrkeotsingu failid | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Lisatud
-- **📚 Peatükkide README failid**: Loodud README.md igas peatüki kaustas koos:
-  - Õpieesmärgid ja kestus
-  - Õppetükkide tabel koos kirjeldustega
-  - Kiirkäivituse käsud
-  - Navigeerimine teiste peatükkide juurde
+- **📚 Peatükkide README-failid**: Igasse peatükikausta loodi fail README.md, mis sisaldab järgmist:
+  - õpieesmärgid ja kestus
+  - kirjeldustega õppetundide tabel
+  - kiirkäivituskäsud
+  - lingid teiste peatükkide juurde
 
 #### Muudetud
-- **🔗 Värskendatud kõik siselinkid**: Üle 78 tee uuendatud kogu dokumentatsioonis
-- **🗺️ Peamine README.md**: Uuendatud kursuse kaart uue peatükkide struktuuriga
-- **📝 examples/README.md**: Uuendatud ristviited peatükikaustadele
+- **🔗 Kõik siselingid uuendati**: Üle 78 tee uuendati kõigis dokumentatsioonifailides
+- **🗺️ Fail README.md**: Kursuse ülevaadet uuendati uue peatükkide struktuuriga
+- **📝 näited/README.md**: Peatükkide kaustadele viitavad ristviited uuendati
 
 #### Eemaldatud
 - Vana kaustastruktuur (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -415,916 +434,916 @@ Vanad kaustad asendati peatükkide numbritega:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Repo ümberkorraldus: peatükkide navigeerimine
-**See versioon lisas peatükkide navigeerimise README failid (asendatud versiooniga v3.15.0).**
+#### Hoidla ümberkorraldamine: peatükkide navigeerimine
+**Selles versioonis lisati peatükkide navigeerimise README-failid (asendati versiooniga v3.15.0).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
-#### Uus AI agentide juhend
-**See versioon lisab põhjaliku juhendi AI agentide juurutamiseks Azure Developer CLI abil.**
+#### Uus AI-agentide juhend
+**Selles versioonis lisatakse põhjalik juhend AI-agentide juurutamiseks Azure Developer CLI abil.**
 
 #### Lisatud
-- **🤖 docs/microsoft-foundry/agents.md**: Täielik juhend, mis käsitleb:
-  - Mis on AI agendid ja kuidas nad erinevad chatbotidest
-  - Kolm kiirkäivitusmalli agentidele (Foundry Agents, Prompty, RAG)
-  - Agendi arhitektuuri mustrid (üksikagent, RAG, mitmeagendi)
-  - Tööriistade seadistamine ja kohandamine
-  - Jälgimine ja mõõdikute kogumine
-  - Kulutähtsus ja optimeerimine
-  - Levinumad tõrkeotsingu stsenaariumid
-  - Kolm praktilist harjutust edukriteeriumitega
+- **🤖 docs/microsoft-foundry/agents.md**: Põhjalik juhend käsitleb järgmist:
+  - mis on AI-agendid ja mille poolest need vestlusrobotitest erinevad
+  - kolm agendi kiirstardimalli (Foundry Agents, Prompty, RAG)
+  - agendi arhitektuurimustrid (üksikagent, RAG, mitu agenti)
+  - tööriistade seadistamine ja kohandamine
+  - seire ja mõõdikute jälgimine
+  - kuludega arvestamine ja optimeerimine
+  - levinud tõrkeotsingu olukorrad
+  - kolm praktilist harjutust edukriteeriumidega
 
-#### Sisustruktuur
+#### Sisu struktuur
 - **Sissejuhatus**: Agendi mõisted algajatele
-- **Kiirkäivitus**: Agentide juurutamine `azd init --template get-started-with-ai-agents` abil
-- **Arhitektuuri mustrid**: Agentide diagrammid
-- **Seadistamine**: Tööriistade seadistamine ja keskkonnamuutujad
-- **Jälgimine**: Application Insights integratsioon
-- **Harjutused**: Järk-järguline praktiline õppimine (20-45 minutit igaüks)
+- **Kiirstart**: Juuruta agendid käsuga `azd init --template get-started-with-ai-agents`
+- **Arhitektuurimustrid**: Agendimustrite visuaalsed skeemid
+- **Konfigureerimine**: Tööriistade seadistamine ja keskkonnamuutujad
+- **Seire**: Application Insightsi integratsioon
+- **Harjutused**: Järkjärguline praktiline õpe (igaüks 20–45 minutit)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
-#### DevContainer keskkonna uuendus
-**See versioon uuendab arendusmahuti konfiguratsiooni kaasaegsete tööriistade ja paremate vaikeseadistustega AZD õppimise kogemuse jaoks.**
+#### DevContaineri keskkonna uuendus
+**Selles versioonis uuendatakse arenduskonteineri konfiguratsiooni, lisades AZD õppimiseks nüüdisaegsed tööriistad ja paremad vaikesätted.**
 
-#### Muutused
-- **🐳 Baaspildi uuendus**: Uuendatud aadressilt `python:3.12-bullseye` aadressile `python:3.12-bookworm` (viimane stabiilne Debian)
-- **📛 Mahuti nimi**: Nimetatud ümber "Python 3" → "AZD algajatele" selguse huvides
+#### Muudetud
+- **🐳 Baastõmmis**: Uuendatud versioonilt `python:3.12-bullseye` versioonile `python:3.12-bookworm` (Debiani uusim stabiilne versioon)
+- **📛 Konteineri nimi**: Selguse huvides muudeti nimi „Python 3“ nimeks „AZD algajatele“
 
 #### Lisatud
-- **🔧 Uued Dev Container funktsioonid**:
-  - `azure-cli` Bicep toe lubamisega
-  - `node:20` (LTS versioon AZD mallide jaoks)
-  - `github-cli` mallihalduseks
-  - `docker-in-docker` mahutirakenduste juurutamiseks
+- **🔧 Uued Dev Containeri funktsioonid**:
+  - `azure-cli` koos Bicepi toe lubamisega
+  - `node:20` (AZD mallide LTS-versioon)
+  - `github-cli` mallide haldamiseks
+  - `docker-in-docker` konteinerirakenduste juurutamiseks
 
-- **🔌 Pordiedastus**: Eelkonfigureeritud pordid tavapäraseks arenduseks:
-  - 8000 (MkDocs eelvaade)
-  - 3000 (Veebirakendused)
+- **🔌 Portide edastamine**: Eelkonfigureeritud pordid levinud arendustööde jaoks:
+  - 8000 (MkDocsi eelvaade)
+  - 3000 (veebirakendused)
   - 5000 (Python Flask)
   - 8080 (API-d)
 
-- **🧩 Uued VS Code laiendused**:
-  - `ms-python.vscode-pylance` - Täiustatud Python IntelliSense
-  - `ms-azuretools.vscode-azurefunctions` - Azure Functions tugi
-  - `ms-azuretools.vscode-docker` - Docker tugi
-  - `ms-azuretools.vscode-bicep` - Bicep keele tugi
-  - `ms-azure-devtools.azure-resource-groups` - Azure ressursside haldus
-  - `yzhang.markdown-all-in-one` - Markdown redigeerimine
-  - `DavidAnson.vscode-markdownlint` - Markdown lintimine
-  - `bierner.markdown-mermaid` - Mermaid diagrammi tugi
-  - `redhat.vscode-yaml` - YAML tugi (azure.yaml jaoks)
-  - `eamodio.gitlens` - Git visualiseering
-  - `mhutchie.git-graph` - Git ajalugu
+- **🧩 Uued VS Code'i laiendused**:
+  - `ms-python.vscode-pylance` - Täiustatud Pythoni IntelliSense
+  - `ms-azuretools.vscode-azurefunctions` - Azure Functionsi tugi
+  - `ms-azuretools.vscode-docker` - Dockeri tugi
+  - `ms-azuretools.vscode-bicep` - Bicepi keele tugi
+  - `ms-azure-devtools.azure-resource-groups` - Azure'i ressursside haldamine
+  - `yzhang.markdown-all-in-one` - Markdowni redigeerimine
+  - `DavidAnson.vscode-markdownlint` - Markdowni lintimine
+  - `bierner.markdown-mermaid` - Mermaid-skeemide tugi
+  - `redhat.vscode-yaml` - YAML-i tugi (faili azure.yaml jaoks)
+  - `eamodio.gitlens` - Giti visualiseerimine
+  - `mhutchie.git-graph` - Giti ajalugu
 
-- **⚙️ VS Code seaded**: Lisatud vaikeseaded Python tõlgendaja, salvestamisel vormindamise ja tühikute eemaldamise jaoks
+- **⚙️ VS Code'i sätted**: Lisati Pythoni interpretaatori, salvestamisel vormindamise ja tühikute eemaldamise vaikesätted
 
-- **📦 Uuendatud requirements-dev.txt**:
-  - Lisatud MkDocs minify plugin
-  - Lisatud pre-commit koodi kvaliteedi tagamiseks
-  - Lisatud Azure SDK paketid (azure-identity, azure-mgmt-resource)
+- **📦 Uuendatud fail requirements-dev.txt**:
+  - Lisati MkDocsi minimeerimisplugin
+  - Lisati koodikvaliteedi tagamiseks pre-commit
+  - Lisati Azure SDK paketid (azure-identity, azure-mgmt-resource)
 
-#### Parandused
-- **Post-Create käsk**: Kontrollib nüüd AZD ja Azure CLI installatsiooni mahuti käivitamisel
+#### Parandatud
+- **Loomisjärgne käsk**: Nüüd kontrollib AZD ja Azure CLI paigaldust konteineri käivitamisel
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Algajate sõbralik README ümbertöötamine
-**See versioon parandab oluliselt README.md algajate ligipääsetavust ja lisab olulised ressursid AI arendajatele.**
+#### Algajasõbraliku README põhjalik uuendus
+**Selles versioonis täiustatakse oluliselt faili README.md, et see oleks algajatele arusaadavam, ning lisatakse AI-arendajatele olulisi ressursse.**
 
 #### Lisatud
-- **🆚 Azure CLI ja AZD võrdlus**: Selge selgitus, millal kasutada kumbagi tööriista praktiliste näidetega
-- **🌟 Vinged AZD lingid**: Otselingid kogukonna malligaleriile ja panustamisressurssidele:
-  - [Vinge AZD galerii](https://azure.github.io/awesome-azd/) - üle 200 juurutamiseks valmis malli
-  - [Saada mall](https://github.com/Azure/awesome-azd/issues) - Kogukonna panustamine
-- **🎯 Kiirkäivitusjuhend**: Lihtsustatud 3-sammuline algusosa (Installi → Logi sisse → Juuruta)
-- **📊 Kogemusel põhinev navigeerimistabel**: Selged juhised, kust alustada vastavalt arendaja kogemustele
+- **🆚 Azure CLI ja AZD võrdlus**: Selge selgitus selle kohta, millal kumbagi tööriista kasutada, koos praktiliste näidetega
+- **🌟 Awesome AZD lingid**: Otseviited kogukonna malligaleriile ja panustamisressurssidele:
+  - [Awesome AZD galerii](https://azure.github.io/awesome-azd/) - Üle 200 kohe juurutatava malli
+  - [Esita mall](https://github.com/Azure/awesome-azd/issues) - Kogukonna panus
+- **🎯 Kiirstardi juhend**: Lihtsustatud kolm sammu alustamiseks (Paigalda → logi sisse → juuruta)
+- **📊 Kogemuspõhine navigeerimistabel**: Selged juhised alustamiseks arenduskogemuse põhjal
 
 #### Muudetud
-- **README struktuur**: Ümber korraldatud progressiivseks info avalikustamiseks — esmalt võtmeinfo
-- **Sissejuhatuse osa**: Kirjutatud ümber, et selgitada "The Magic of `azd up`" täiesti algajatele
-- **Duplikaat sisu eemaldamine**: Kaotatud korduv tõrkeotsingu jaotis
-- **Tõrkeotsingu käsud**: Parandatud `azd logs` viide, kasutades kehtivat `azd monitor --logs`
+- **README struktuur**: Korraldati ümber järkjärguliseks tutvumiseks – oluline teave on esimesena
+- **Sissejuhatuse jaotis**: Kirjutati ümber, et selgitada algajatele „The Magic of `azd up`“
+- **Eemaldatud dubleeritud sisu**: Eemaldati korduv tõrkeotsingu jaotis
+- **Tõrkeotsingukäsud**: Parandatud `azd logs` viide kehtiva kasutamiseks `azd monitor --logs`
 
-#### Parandused
-- **🔐 Autentimiskäsud**: Lisatud `azd auth login` ja `azd auth logout` failile cheat-sheet.md
-- **Vigased käskude viited**: Eemaldatud allesjäänud `azd logs` README tõrkeotsingu osast
+#### Parandatud
+- **🔐 Autentimiskäsud**: Lisatud `azd auth login` ja `azd auth logout` faili cheat-sheet.md
+- **Vigased käsuviited**: Eemaldati ülejäänud `azd logs` README tõrkeotsingu jaotisest
 
 #### Märkused
-- **Ulatus**: Muudatused tehtud peamisele README.md-le ja resources/cheat-sheet.md-le
-- **Märgitud sihtrühm**: Parandused on suunatud eelkõige AZD-ga algajatele arendajatele
+- **Ulatus**: Muudatused tehti failidesse main README.md ja resources/cheat-sheet.md
+- **Sihtrühm**: Täiustused on suunatud eelkõige AZD-ga alustavatele arendajatele
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Azure Developer CLI käskude täpsuse uuendus
-**See versioon parandab dokumentatsioonis eksisteerimata AZD käsud, tagades kõigi koodinäidete kehtiva Azure Developer CLI süntaksi.**
+#### Azure Developer CLI käskude täpsuse värskendus
+**See versioon parandab dokumentatsioonis olematud AZD-käsud, tagades, et kõigis koodinäidetes kasutatakse kehtivat Azure Developer CLI süntaksit.**
 
-#### Parandused
-- **🔧 Eksisteerimata AZD käsud eemaldatud**: Põhjalik audit ja vigaste käskude parandamine:
-  - `azd logs` (ei eksisteeri) → asendatud `azd monitor --logs` või Azure CLI alternatiividega
-  - `azd service` alamkäsud (ei eksisteeri) → asendatud `azd show` ja Azure CLI-ga
-  - `azd infra import/export/validate` (ei eksisteeri) → eemaldatud või asendatud kehtivate alternatiividega
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` lipud (ei eksisteeri) → eemaldatud
-  - `azd provision --what-if/--rollback` lipud (ei eksisteeri) → uuendatud kasutama `--preview`
-  - `azd config validate` (ei eksisteeri) → asendatud `azd config list`
-  - `azd info`, `azd history`, `azd metrics` (ei eksisteeri) → eemaldatud
+#### Parandatud
+- **🔧 Eemaldati olematud AZD-käsud**: Kehtetute käskude põhjalik audit ja parandamine:
+  - `azd logs` (pole olemas) → asendati käsuga `azd monitor --logs` või Azure CLI alternatiividega
+  - `azd service` alamkäske (pole olemas) → asendati käskudega `azd show` ja Azure CLI
+  - `azd infra import/export/validate` (pole olemas) → eemaldati või asendati kehtivate alternatiividega
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` lippe (pole olemas) → eemaldati
+  - `azd provision --what-if/--rollback` lippe (pole olemas) → värskendati kasutama `--preview`
+  - `azd config validate` (pole olemas) → asendati käsuga `azd config list`
+  - `azd info`, `azd history`, `azd metrics` (pole olemas) → eemaldati
 
-- **📚 Parandatud käsuviidetega failid**:
-  - `resources/cheat-sheet.md`: Põhjalik käsurea viidete ülevaatus
-  - `docs/deployment/deployment-guide.md`: Parandatud rollback ja juurutamiste strateegiad
-  - `docs/troubleshooting/debugging.md`: Parandatud logi analüüsi osad
-  - `docs/troubleshooting/common-issues.md`: Uuendatud tõrkeotsingu käsud
-  - `docs/troubleshooting/ai-troubleshooting.md`: Parandatud AZD silumise jaotis
-  - `docs/getting-started/azd-basics.md`: Parandatud jälgimiskäsud
-  - `docs/getting-started/first-project.md`: Uuendatud jälgimise ja silumise näited
-  - `docs/getting-started/installation.md`: Parandatud abi- ja versiooninäited
-  - `docs/pre-deployment/application-insights.md`: Parandatud logide vaatamise käsud
-  - `docs/pre-deployment/coordination-patterns.md`: Parandatud agendi silumise käsud
+- **📚 Käsuparandustega värskendatud failid**:
+  - `resources/cheat-sheet.md`: käsuviidete põhjalik uuendamine
+  - `docs/deployment/deployment-guide.md`: tagasipööramise ja juurutamise strateegiad parandatud
+  - `docs/troubleshooting/debugging.md`: logianalüüsi jaotised parandatud
+  - `docs/troubleshooting/common-issues.md`: tõrkeotsingukäsud värskendatud
+  - `docs/troubleshooting/ai-troubleshooting.md`: AZD silumisjaotis parandatud
+  - `docs/getting-started/azd-basics.md`: jälgimiskäsud parandatud
+  - `docs/getting-started/first-project.md`: jälgimise ja silumise näited värskendatud
+  - `docs/getting-started/installation.md`: abi- ja versiooninäited parandatud
+  - `docs/pre-deployment/application-insights.md`: logide vaatamise käsud parandatud
+  - `docs/pre-deployment/coordination-patterns.md`: agendi silumiskäsud parandatud
 
-- **📝 Versiooniviide uuendatud**: 
-  - `docs/getting-started/installation.md`: Muudetud kõvakodeeritud `1.5.0` versioon üldiseks `1.x.x` koos väljalasete lingiga
+- **📝 Versiooniviide värskendatud**: 
+  - `docs/getting-started/installation.md`: muudetud kõvakodeeritud `1.5.0` versioon üldiseks `1.x.x` koos lingiga väljalasetele
 
 #### Muudetud
-- **Tagasikerimise strateegiad**: Dokumentatsioon uuendatud kasutama Git-põhist tagasikerimist (AZD-l puudub natiivne tagasikerimine)
-- **Logide vaatamine**: Asendatud `azd logs` viited käsudega `azd monitor --logs`, `azd monitor --live` ja Azure CLI
-- **Jõudluse jaotis**: Eemaldatud mitteolemasolevad paralleel- ja inkrementaalse juurutamise lipud, pakutud kehtivad alternatiivid
+- **Tagasipööramise strateegiad**: Dokumentatsiooni värskendati nii, et see kasutaks Git-põhist tagasipööramist (AZD-l pole sisseehitatud tagasipööramisfunktsiooni)
+- **Logide vaatamine**: Asendati `azd logs` viited käsuga `azd monitor --logs`, `azd monitor --live`ning Azure CLI käskudega
+- **Jõudluse jaotis**: Eemaldati olematud paralleelse/ja astmelise juurutamise lipud ning esitati kehtivad alternatiivid
 
 #### Tehnilised üksikasjad
-- **Kehtivad AZD käsud**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
+- **Kehtivad AZD-käsud**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
 - **Kehtivad azd monitor lipud**: `--live`, `--logs`, `--overview`
 - **Eemaldatud funktsioonid**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
 #### Märkused
-- **Kinnitus**: Käsud on valideeritud Azure Developer CLI v1.23.x vastu
+- **Kontrollimine**: Käsud kinnitati Azure Developer CLI v1.23.x põhjal
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Töötuba lõpetatud ja dokumentatsiooni kvaliteedi uuendus
-**See versioon täiendab interaktiivset töötubade mooduleid, parandab kõik katkised dokumendilinkid ja tõstab üldist sisukvaliteeti Microsoft AZD kasutavate AI arendajate jaoks.**
+#### Töötoa lõpetamise ja dokumentatsiooni kvaliteedi värskendus
+**See versioon lõpetab interaktiivsed töötoa moodulid, parandab kõik katkised dokumentatsioonilingid ja täiustab Microsoft AZD-d kasutavate tehisintellektiarendajate jaoks sisu üldist kvaliteeti.**
 
 #### Lisatud
-- **📝 CONTRIBUTING.md**: Uus panustamise juhendiga dokument koos:
-  - Selgete juhistega probleemide teatamiseks ja muudatuste ettepanekuks
-  - Dokumentatsiooni standardid uue sisu jaoks
-  - Koodi näidete juhised ja commit-sõnumite kokkulepped
-  - Kogukonna kaasamise info
+- **📝 CONTRIBUTING.md**: Uus kaastöö tegemise juhend sisaldab järgmist:
+  - Selged juhised probleemidest teatamiseks ja muudatuste ettepanekute tegemiseks
+  - Uue sisu dokumentatsioonistandardid
+  - Koodinäidete juhised ja sissekandeteadete kokkulepped
+  - Teave kogukonna kaasamise kohta
 
 #### Lõpetatud
-- **🎯 Töötuba moodul 7 (kokkuvõte)**: Täielikult lõpetatud kokkuvõttekursus koos:
-  - Ulatusliku kokkuvõttega töötuba saavutustest
-  - Oluliste kontseptsioonide omandamise osaga AZD, mallide ja Microsoft Foundry kohta
-  - Soovitustega õppe teekonna jätkamiseks
-  - Töötuba väljakutsete harjutustega keerukuse hinnangutega
+- **🎯 Töötoa moodul 7 (Kokkuvõte)**: Täielikult valminud kokkuvõttemoodul sisaldab järgmist:
+  - Töötoa saavutuste põhjalik kokkuvõte
+  - Omandatud põhikontseptsioonide jaotis, mis hõlmab AZD-d, malle ja Microsoft Foundryt
+  - Soovitused õpiteekonna jätkamiseks
+  - Töötoa väljakutseülesanded koos raskusastmetega
   - Kogukonna tagasiside ja tugilingid
 
-- **📚 Töötuba moodul 3 (lagundamine)**: Uuendatud õpieesmärgid koos:
-  - GitHub Copilot MCP serverite kasutuselevõtu juhised
-  - AZD malli kaustastruktuuri mõistmine
-  - Infrastruktuur koodina (Bicep) organiseerimisvõtted
-  - Praktilised juhised laboritööks
+- **📚 Töötoa moodul 3 (Osadeks lahutamine)**: Õpieesmärke värskendati järgmiselt:
+  - Juhised GitHub Copiloti aktiveerimiseks koos MCP-serveritega
+  - AZD mallikaustade struktuuri mõistmine
+  - Taristukood (Bicep) korraldusmustrid
+  - Praktilise labori juhised
 
-- **🔧 Töötuba moodul 6 (lammutamine)**: Lõpetatud koos:
-  - Ressursside puhastamise ja kulude haldamise eesmärkidega
-  - `azd down` kasutamine infrastruktuuri turvaliseks eemaldamiseks
-  - Kognitiivsete teenuste pehmerenoveerimise juhised
-  - Lisapunktide uurimisküsimused GitHub Copiloti ja Azure Portaaliga
+- **🔧 Töötoa moodul 6 (Taristu eemaldamine)**: Lõpetatud, sisaldab järgmist:
+  - Ressursside puhastamise ja kulude haldamise eesmärgid
+  - `azd down` kasutus taristu ohutuks kasutuselt kõrvaldamiseks
+  - Pehmelt kustutatud kognitiivteenuste taastamise juhised
+  - Boonusülesanded GitHub Copiloti ja Azure Portali uurimiseks
 
 #### Parandatud
-- **🔗 Katkised lingid parandatud**: Lahendatud 15+ sisemist katkist dokumendilingi:
-  - `docs/ai-foundry/ai-model-deployment.md`: Parandatud microsoft-foundry-integration.md radade failitee
-  - `docs/troubleshooting/ai-troubleshooting.md`: Parandatud ai-model-deployment.md ja production-ai-practices.md teed
-  - `docs/getting-started/first-project.md`: Asendatud olemasolemata cicd-integration.md käsiraamatu deployment-guide.md-ga
-  - `examples/retail-scenario.md`: Parandatud korduma kippuvate küsimuste ja tõrkeotsingu juhendi failiteed
-  - `examples/container-app/microservices/README.md`: Parandatud kursuse avalehe ja juurutamissuuna failiteed
-  - `resources/faq.md` ja `resources/glossary.md`: Uuendatud tehisintellekti peatüki viited
-  - `course-outline.md`: Parandatud juhendaja ja AI töötuba laborite viited
+- **🔗 Katkiste linkide parandused**: Parandati üle 15 katkise sisemise dokumentatsioonilingi:
+  - `docs/ai-foundry/ai-model-deployment.md`: teekonnad failini microsoft-foundry-integration.md parandatud
+  - `docs/troubleshooting/ai-troubleshooting.md`: failide ai-model-deployment.md ja production-ai-practices.md teekonnad parandatud
+  - `docs/getting-started/first-project.md`: olematu cicd-integration.md asendati failiga deployment-guide.md
+  - `examples/retail-scenario.md`: KKK ja tõrkeotsingu juhendi teekonnad parandatud
+  - `examples/container-app/microservices/README.md`: kursuse avalehe ja juurutusjuhendi teekonnad parandatud
+  - `resources/faq.md` ja `resources/glossary.md`: tehisintellekti peatüki viited värskendatud
+  - `course-outline.md`: juhendaja juhendi ja tehisintellekti töötoa labori viited parandatud
 
-- **📅 Töötuba staatusbanner**: Uuendatud "Ehitamisel" olekust aktiivse töötuba olekuks, lõpuleviimise kuupäevaks veebruar 2026
+- **📅 Töötoa olekuriba**: Olekuriba muudeti olekust „Koostamisel” aktiivse töötoa olekuks, kuupäevaks veebruar 2026
 
-- **🔗 Töötuba navigeerimine**: Parandatud katkised navigeerimise lingid töötuba README.md failis, mis viitasid mitteolemasolevale lab-1-azd-basics kaustale
+- **🔗 Töötoa navigeerimine**: Parandati katkised navigeerimislingid töötoa failis README.md, mis osutasid olematule kaustale lab-1-azd-basics
 
 #### Muudetud
-- **Töötuba esitlus**: Eemaldatud "ehitamisel" hoiatus, töötuba on nüüd täielikult valmis kasutamiseks
-- **Navigeerimise järjepidevus**: Tagatud, et kõik töötuba moodulid sisaldavad korrektset moodulite-vahelist navigeerimist
-- **Õpperaja viited**: Uuendatud peatükkide ristviited õigete microsoft-foundry failitee abil
+- **Töötoa esitlus**: Eemaldati hoiatus „koostamisel”; töötuba on nüüd valmis ja kasutamiseks avatud
+- **Navigeerimise järjepidevus**: Tagati, et kõigil töötoa moodulitel oleks korrektne moodulitevaheline navigeerimine
+- **Õpitee viited**: Peatükkide ristviited värskendati kasutama õigeid microsoft-foundry teekondi
 
 #### Kinnitatud
-- ✅ Kõik ingliskeelsed markdown failid sisaldavad kehtivaid siselinke
-- ✅ Töötuba moodulid 0-7 on täielikud koos õpieesmärkidega
-- ✅ Peatükkide ja moodulite vaheline navigeerimine töötab korrektselt
-- ✅ Sisu sobib AI arendajatele, kes kasutavad Microsoft AZD
-- ✅ Algajale sõbralik keel ja struktuur on kogu ulatuses tagatud
-- ✅ CONTRIBUTING.md annab selged juhised kogukonna panustajatele
+- ✅ Kõik ingliskeelsed Markdown-failid sisaldavad kehtivaid siselinke
+- ✅ Töötoa moodulid 0–7 on koos õpieesmärkidega valmis
+- ✅ Peatükkide ja moodulite vaheline navigeerimine toimib õigesti
+- ✅ Sisu sobib Microsoft AZD-d kasutavatele tehisintellektiarendajatele
+- ✅ Läbivalt on säilitatud algajatele sobiv keelekasutus ja struktuur
+- ✅ CONTRIBUTING.md annab kogukonna kaastöölistele selged juhised
 
-#### Tehniline rakendus
-- **Lingikontroll**: Automaatne PowerShell skript valideeris kõik .md vormingus sisemised lingid
-- **Sisu audit**: Töötuba täielikkuse ja algajatele sobivuse käsitsi kontroll
-- **Navigeerimissüsteem**: Järjepidevad peatükkide ja moodulite navigeerimise mustrid rakendatud
+#### Tehniline teostus
+- **Linkide valideerimine**: Automatiseeritud PowerShelli skript kontrollis kõiki .md-failide siselinke
+- **Sisu audit**: Töötoa täielikkuse ja algajatele sobivuse käsitsi ülevaatus
+- **Navigeerimissüsteem**: Rakendati ühtsed peatükkide ja moodulite navigeerimismustrid
 
 #### Märkused
-- **Ulatus**: Muudatused kehtivad ainult ingliskeelsele dokumentatsioonile
-- **Tõlked**: Tõlkekataloogid ei uuendatud selles versioonis (automaatne tõlge teisaldatakse hiljem)
-- **Töötuba kestvus**: Täielik töötuba pakub nüüd 3-4 tundi praktilist õppimist
+- **Ulatus**: Muudatused tehti ainult ingliskeelses dokumentatsioonis
+- **Tõlked**: Selles versioonis tõlkekatalooge ei värskendatud (automaatne tõlge sünkroonitakse hiljem)
+- **Töötoa kestus**: Valmis töötuba pakub nüüd 3–4 tundi praktilist õpet
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Täiustatud dokumentatsioon: Jälgimine, turvalisus ja mitme agendi mustrid
-**See versioon lisab põhjalikke A-klassi tunde rakenduse Insights'i integratsiooni, autentimismustrite ja mitmeagendi koordineerimise kohta tootmises.**
+#### Täiustatud dokumentatsioon: jälgimine, turve ja mitme agendi mustrid
+**See versioon lisab põhjalikud A-taseme õppetunnid Application Insightsi integreerimise, autentimismustrite ja mitme agendi koordineerimise kohta tootmiskeskkonda juurutamisel.**
 
 #### Lisatud
-- **📊 Application Insights'i integratsiooni õppetund**: failis `docs/pre-deployment/application-insights.md`:
-  - AZD-keskne juurutamine automaatse provisjonimisega
-  - Terviklikud Bicep mallid Application Insights + Log Analytics jaoks
-  - Töötavad Python rakendused kohandatud telemeetriaga (üle 1200 rea)
-  - AI/LLM jälgimismustrid (Microsoft Foundry mudelite märgistus- ja kulude jälgimine)
-  - 6 Mermaid diagrammi (arhitektuur, hajutatud jälgimine, telemeetria voog)
-  - 3 praktilist harjutust (hoiatused, armatuurlauad, AI jälgimine)
-  - Kusto päringu näited ja kulude optimeerimise strateegiad
-  - Otseülekande mõõdikud ja reaalajas silumine
-  - Õppe aeg 40–50 minutit tootmiskõlblike mustritega
+- **📊 Application Insightsi integreerimise õppetund**: jaotises `docs/pre-deployment/application-insights.md`:
+  - AZD-le keskenduv juurutus automaatse ettevalmistamisega
+  - Täielikud Bicepi mallid Application Insightsi ja Log Analyticsi jaoks
+  - Toimivad kohandatud telemeetriaga Pythoni rakendused (üle 1200 rea)
+  - tehisintellekti/LLM-i jälgimise mustrid (Microsoft Foundry Modelsi tokenite/kulude jälgimine)
+  - 6 Mermaid-diagrammi (arhitektuur, hajusjälitus, telemeetria voog)
+  - 3 praktilist harjutust (teavitused, armatuurlauad, tehisintellekti jälgimine)
+  - Kusto päringunäited ja kulude optimeerimise strateegiad
+  - Reaalajas mõõdikute voogedastus ja silumine
+  - 40–50 minutit õppeaega koos tootmiskõlblike mustritega
 
-- **🔐 Autentimis- ja turvamustrid**: failis `docs/getting-started/authsecurity.md`:
+- **🔐 Autentimise ja turbe mustrite õppetund**: jaotises `docs/getting-started/authsecurity.md`:
   - 3 autentimismustrit (ühendusstringid, Key Vault, hallatav identiteet)
-  - Täielikud Bicep infrastruktuuri mallid turvaliseks juurutamiseks
-  - Node.js rakenduse kood Azure SDK integreerimisega
-  - 3 täielikku harjutust (haldatava identiteedi lubamine, kasutaja määratud identiteet, Key Vaulti pööramine)
-  - Turvalisuse parimad tavad ja RBAC konfiguratsioonid
-  - Tõrkeotsingu juhend ja kuluanalüüs
-  - Tootmiskõlblikud paroolivabad autentimismustrid
+  - Täielikud Bicepi taristumallid turvaliseks juurutamiseks
+  - Node.js-i rakendusekood Azure SDK integreerimisega
+  - 3 täielikku harjutust (hallatava identiteedi lubamine, kasutajale määratud identiteet, Key Vaulti pööramine)
+  - Turbe parimad tavad ja RBAC-i konfiguratsioonid
+  - Tõrkeotsingu juhend ja kulude analüüs
+  - Tootmiskõlblikud paroolivaba autentimise mustrid
 
-- **🤖 Mitmeagendi koordineerimise mustrid**: failis `docs/pre-deployment/coordination-patterns.md`:
-  - 5 koordineerimise mustrit (järjestikune, paralleelne, hierarhiline, sündmuspõhine, konsensus)
-  - Täielik orkestreeriva teenuse rakendus (Python/Flask, üle 1500 rea)
-  - 3 spetsialiseeritud agendi rakendust (Uurija, Kirjutaja, Toimetaja)
-  - Service Bus integreerimine sõnumite järjekorda panekuks
-  - Cosmos DB oleku haldamine hajutatud süsteemide jaoks
-  - 6 Mermaid diagrammi, mis näitavad agendi interaktsioone
-  - 3 täiustatud harjutust (aegumise haldus, taaskatsetamise loogika, vooluahela lüliti)
-  - Kulude jaotus (240-565 $ kuus) optimeerimisstrateegiatega
-  - Application Insights integratsioon jälgimiseks
+- **🤖 Mitme agendi koordineerimise mustrite õppetund**: jaotises `docs/pre-deployment/coordination-patterns.md`:
+  - 5 koordineerimismustrit (järjestikune, paralleelne, hierarhiline, sündmuspõhine, konsensusel põhinev)
+  - Orkestreerimisteenuse täielik teostus (Python/Flask, üle 1500 rea)
+  - 3 spetsialiseeritud agendi teostust (Uurija, kirjutaja, toimetaja)
+  - Service Busi integreerimine sõnumite järjekorda panemiseks
+  - Cosmos DB olekuhaldus hajussüsteemide jaoks
+  - 6 Mermaid-diagrammi, mis näitavad agentide vastastikmõju
+  - 3 edasijõudnutele mõeldud harjutust (ajalõpu käsitlemine, korduskatsete loogika, kaitselüliti)
+  - Kulude jaotus ($240-565/kuu) koos optimeerimisstrateegiatega
+  - Application Insightsi integreerimine jälgimiseks
 
 #### Täiustatud
-- **Juurutamiseelne peatükk**: Nüüd sisaldab laialdast jälgimist ja koordineerimise mustreid
-- **Alguse peatükk**: Täiustatud professionaalsete autentimismustritega
-- **Tootmiskõlblikkus**: Täielik katvus turvalisusest jälgitavuseni
-- **Kursuse ülesehitus**: Uuendatud viited uutele tundidele peatükkides 3 ja 6
+- **Juurutamiseelse peatükk**: Sisaldab nüüd põhjalikke jälgimis- ja koordineerimismustreid
+- **Alustamise peatükk**: Täiustatud professionaalsete autentimismustritega
+- **Tootmiskeskkonnaks valmisolek**: Täielik käsitlus turbest jälgitavuseni
+- **Kursuse kava**: Värskendatud, et viidata peatükkide 3 ja 6 uutele õppetundidele
 
 #### Muudetud
-- **Õppe edenemine**: Turvalisuse ja jälgimise parem integreerimine kogu kursuse vältel
-- **Dokumentatsiooni kvaliteet**: Ühtsed A-klassi standardid (95-97%) uutes tundides
-- **Tootmismustrid**: Täielik otsast lõpuni katvus ettevõtte juurutustele
+- **Õppimise edenemine**: Turve ja jälgimine on kogu kursuse jooksul paremini lõimitud
+- **Dokumentatsiooni kvaliteet**: Ühtsed A-taseme standardid (95-97%) uutes õppetundides
+- **Tootmismustrid**: Ettevõtte juurutuste täielik läbiv käsitlus
 
-#### Paranenud
-- **Arendaja kogemus**: Selge tee arendusest tootmise jälgimiseni
-- **Turvastandardid**: Professionaalsed mustrid autentimiseks ja saladuste haldamiseks
-- **Jälgitavus**: Täielik Application Insights integratsioon koos AZD-ga
-- **AI töökoormused**: Spetsialiseeritud jälgimine Microsoft Foundry mudelitele ja mitmeagendi süsteemidele
+#### Täiustatud
+- **Arendajakogemus**: Selge tee arendusest tootmiskeskkonna jälgimiseni
+- **Turbestandardid**: Professionaalsed autentimise ja saladuste haldamise mustrid
+- **Jälgitavus**: Application Insightsi täielik integreerimine AZD-ga
+- **Tehisintellekti töökoormused**: Microsoft Foundry Modelsi ja mitme agendiga süsteemide spetsialiseeritud jälgimine
 
-#### Kinnitatud
-- ✅ Kõik tunnid sisaldavad täielikku töötavat koodi (mitte ainult fragmendid)
-- ✅ Mermaid diagrammid visuaalseks õppimiseks (kokku 19 3 tunni jooksul)
-- ✅ Praktilised harjutused koos kontrollimisetappidega (kokku 9)
-- ✅ Tootmiseks valmis Bicep mallid, mida saab juurutada käsuga `azd up`
-- ✅ Kuluanalüüs ja optimeerimisstrateegiad
-- ✅ Tõrkeotsingu juhendid ja parimad praktikad
-- ✅ Teadmist kontrollivad punktid koos kinnituskäsudega
+#### Valideeritud
+- ✅ Kõik õppetunnid sisaldavad täielikku töötavat koodi (mitte koodijuppe)
+- ✅ Mermaid-diagrammid visuaalseks õppimiseks (kokku 19 kolmes õppetunnis)
+- ✅ Praktilised harjutused koos kontrollsammudega (kokku 9)
+- ✅ Tootmiskõlblikud Bicepi mallid, mida saab juurutada käsuga `azd up`
+- ✅ Kulude analüüs ja optimeerimisstrateegiad
+- ✅ Tõrkeotsingu juhendid ja parimad tavad
+- ✅ Teadmiste kontrollpunktid koos kontrollkäskudega
 
 #### Dokumentatsiooni hindamise tulemused
-- **docs/pre-deployment/application-insights.md**: - Põhjalik jälgimise juhend
-- **docs/getting-started/authsecurity.md**: - Professionaalsed turvamustrid
-- **docs/pre-deployment/coordination-patterns.md**: - Täiustatud mitmeagendi arhitektuurid
-- **Üldine uus sisu**: - Ühtsed kõrge kvaliteediga standardid
+- **docs/pre-deployment/application-insights.md**: - Põhjalik jälgimisjuhend
+- **docs/getting-started/authsecurity.md**: - Professionaalsed turbemustrid
+- **docs/pre-deployment/coordination-patterns.md**: - Täiustatud mitme agendi arhitektuurid
+- **Uue sisu üldhinnang**: - Ühtsed kõrge kvaliteedi standardid
 
-#### Tehniline rakendus
-- **Application Insights**: Log Analytics + kohandatud telemeetria + hajutatud jälgimine
-- **Autentimine**: Hallatav identiteet + Key Vault + RBAC mustrid
-- **Mitmeagentne**: Service Bus + Cosmos DB + Container Apps + orkestreerimine
-- **Jälgimine**: Otseülekande mõõdikud + Kusto päringud + hoiatused + armatuurlauad
-- **Kulude haldus**: Proovimiseks sobivad strateegiad, säilituspoliitikad, eelarvekontroll
+#### Tehniline teostus
+- **Application Insights**: Log Analytics + kohandatud telemeetria + hajusjälitus
+- **Autentimine**: Hallatav identiteet + Key Vault + RBAC-i mustrid
+- **Mitu agenti**: Service Bus + Cosmos DB + Container Apps + orkestreerimine
+- **Jälgimine**: Reaalaja mõõdikud + Kusto päringud + teavitused + armatuurlauad
+- **Kulude haldamine**: Valimistrateegiad, säilituspoliitikad, eelarvekontrollid
 
 ### [v3.7.0] - 2025-11-19
 
-#### Dokumentatsiooni kvaliteedi parendused ja uus Microsoft Foundry mudelite näide
-**See versioon täiustab dokumentatsiooni kvaliteeti kogu hoidlas ja lisab täieliku Microsoft Foundry mudelite juurutamise näite koos gpt-4.1 vestlusliidesega.**
+#### Dokumentatsiooni kvaliteedi täiustused ja uus Microsoft Foundry Modelsi näide
+**See versioon täiustab kogu hoidla dokumentatsiooni kvaliteeti ja lisab täieliku Microsoft Foundry Modelsi juurutusnäite gpt-4.1 vestlusliidesega.**
 
 #### Lisatud
-- **🤖 Microsoft Foundry mudelite vestluse näide**: Täielik gpt-4.1 juurutus koos toimiva rakendusega failis `examples/azure-openai-chat/`:
-  - Täielik Microsoft Foundry mudelite infrastruktuur (gpt-4.1 mudeli juurutamine)
-  - Python'i käsurea vestlusliides vestlusajaloo salvestusega
-  - Key Vault integreerimine turvaliseks API võtmete hoidmiseks
-  - Tokeni kasutamise jälgimine ja kulude hindamine
-  - Kiirusepiirang ja veahaldus
-  - Põhjalik README koos 35-45 minuti pikkuse juurutamisjuhendiga
-  - 11 tootmiskõlblikku faili (Bicep mallid, Python rakendus, konfiguratsioon)
-- **📚 Dokumentatsiooni harjutused**: Lisatud praktilised harjutused konfiguratsioonijuhendisse:
-  - Harjutus 1: Mitmekeskkondade konfiguratsioon (15 minutit)
-  - Harjutus 2: Saladuste haldamise praktika (10 minutit)
-  - Selged õnnestumis- ja kinnitusnõuded
-- **✅ Juurutuse kinnitamine**: Lisatud kinnitamiselõik juurutamisjuhendisse:
+- **🤖 Microsoft Foundry Modelsi vestlusnäide**: Täielik gpt-4.1 juurutus koos toimiva teostusega failis `examples/azure-openai-chat/`:
+  - Microsoft Foundry Modelsi täielik taristu (gpt-4.1 mudeli juurutus)
+  - Pythoni käsurea vestlusliides vestlusajalooga
+  - Key Vaulti integreerimine API-võtme turvaliseks talletamiseks
+  - Tokenite kasutuse jälgimine ja kulude hindamine
+  - Kiiruse piiramine ja vigade käsitlemine
+  - Põhjalik README koos 35–45-minutilise juurutusjuhendiga
+  - 11 tootmiskõlblikku faili (Bicepi mallid, Pythoni rakendus, konfiguratsioon)
+- **📚 Dokumentatsiooni harjutused**: Konfiguratsioonijuhendisse lisati praktilised harjutused:
+  - Harjutus 1: mitme keskkonna konfiguratsioon (15 minutit)
+  - Harjutus 2: saladuste haldamise praktika (10 minutit)
+  - Selged edutunnused ja kontrollsammud
+- **✅ Juurutuse kontrollimine**: Juurutusjuhendisse lisati kontrollimise jaotis:
   - Tervisekontrolli protseduurid
-  - Edukriteeriumite nimekiri
-  - Oodatavad väljundid kõigile juurutamiskäskudele
-  - Kiire tõrkeotsingu juhend
+  - Edutunnuste kontroll-loend
+  - Kõigi juurutuskäskude eeldatavad väljundid
+  - Tõrkeotsingu kiirjuhend
 
 #### Täiustatud
-- **examples/README.md**: Uuendatud A-klassi kvaliteedile (93%):
-  - Lisatud azure-openai-chat kõigisse asjakohastesse sektsioonidesse
-  - Kohalike näidete arv tõstetud 3-lt 4-le
-  - Lisatud AI rakenduste näidete tabelisse
-  - Integreeritud kesktaseme algajatele mõeldud kiire alustamise juhendisse
-  - Lisatud Microsoft Foundry mallide sektsiooni
-  - Uuendatud võrdlusmaatriksit ja tehnoloogia leidmise sektsiooni
-- **Dokumentatsiooni kvaliteet**: Paranenud B+ (87%) → A- (92%) kogu docs kaustas:
-  - Lisatud oodatavad väljundid kriitilistele käsu näidetele
-  - Lisatud konfiguratsiooni muudatuste kinnitusetapid
-  - Täiustatud praktilist õpet praktiliste harjutustega
+- **näited/README.md**: Värskendatud A-taseme kvaliteedile (93%):
+  - azure-openai-chat lisati kõigisse asjakohastesse jaotistesse
+  - Kohalike näidete arv muudeti 3-lt 4-le
+  - Lisati tehisintellekti rakenduste näidete tabelisse
+  - Lõimiti kesktaseme kasutajate kiirkäivituse jaotisse
+  - Lisati Microsoft Foundry mallide jaotisse
+  - Võrdlusmaatriksit ja tehnoloogiate leidmise jaotisi värskendati
+- **Dokumentatsiooni kvaliteet**: paranes tasemelt B&#43; (87%) → tasemele A&#45; (92%) kogu docs&#45;kaustas&#58;
+  - Lisati oluliste käsunäidete juurde eeldatavad väljundid
+  - Lisati konfiguratsioonimuudatuste kontrollimise sammud
+  - Praktiliste harjutustega täiustati õppimist
 
 #### Muudetud
-- **Õppe edenemine**: AI näidete parem integreerimine kesktaseme õppijatele
-- **Dokumentatsiooni struktuur**: Rohkem teostatavaid harjutusi selgete tulemustega
-- **Kinnitusprotsess**: Täpsed edukriteeriumid lisatud peamistele töövoogudele
+- **Õppimise edenemine**: AI&#45;näited on nüüd vahepealse taseme õppijatele paremini lõimitud
+- **Dokumentatsiooni struktuur**: Rohkem praktilisi harjutusi selgete tulemustega
+- **Kontrollimisprotsess**: Olulistele töövoogudele lisati selged edukriteeriumid
 
-#### Paranenud
-- **Arendajakogemus**: Microsoft Foundry mudelite juurutamine võtab nüüd 35-45 minutit (varem 60-90 min keerukate alternatiivide puhul)
-- **Kulude läbipaistvus**: Selged kuluarvutused (50–200 $ kuus) Microsoft Foundry mudelite näite jaoks
-- **Õpperada**: AI arendajatele selge sisenemispunkt azure-openai-chatiga
-- **Dokumentatsiooni standardid**: Ühtsed oodatavad väljundid ja kinnitusetapid
+#### Täiustatud
+- **Arendajakogemus**: Microsoft Foundry Modelsi juurutamine võtab nüüd 35–45 minutit (keerukamate alternatiivide puhul 60–90 minuti asemel)
+- **Kulude läbipaistvus**: Selged kuluhinnangud ($50-200/kuu) Microsoft Foundry Modelsi näite jaoks
+- **Õppeteekond**: AI&#45;arendajatele on nüüd selge alguspunkt&#58; azure&#45;openai&#45;chat
+- **Dokumentatsioonistandardid**: Ühtsed eeldatavad väljundid ja kontrollimise sammud
 
-#### Kinnitatud
-- ✅ Microsoft Foundry mudelite näide toimib täielikult koos `azd up`
-- ✅ Kõik 11 rakendusfaili on süntaktiliselt korrektsed
-- ✅ README juhised vastavad tegelikule juurutamiskogemusele
-- ✅ Dokumentatsiooni lingid uuendatud üle 8+ asukohas
-- ✅ Näidete indeks peegeldab õigesti 4 kohalikku näidet
-- ✅ Tabelites pole duplikaatvälistlinke
-- ✅ Kõik navigeerimisviited on korrektsed
+#### Kontrollitud
+- ✅ Microsoft Foundry Modelsi näide töötab täielikult koos `azd up`
+- ✅ Kõik 11 teostusfaili on süntaktiliselt korrektsed
+- ✅ README juhised vastavad tegelikule juurutuskogemusele
+- ✅ Dokumentatsiooni lingid uuendati enam kui kaheksas kohas
+- ✅ Näidete register kajastab täpselt nelja kohalikku näidet
+- ✅ Tabelites pole dubleerivaid välislinke
+- ✅ Kõik navigeerimisviited on õiged
 
-#### Tehniline rakendus
-- **Microsoft Foundry mudelite arhitektuur**: gpt-4.1 + Key Vault + Container Apps muster
-- **Turvalisus**: Valmis haldatud identiteedi ja Key Vault saladustega
-- **Jälgimine**: Application Insights integratsioon
-- **Kulukontroll**: Tokeni jälgimine ja kasutuse optimeerimine
-- **Juurutamine**: Ühe `azd up` käsuga täiskomplekti seadistus
+#### Tehniline teostus
+- **Microsoft Foundry Modelsi arhitektuur**: gpt&#45;4&#46;1 &#43; Key Vault &#43; Container Appsi muster
+- **Turvalisus**: Hallatud identiteet on kasutamiseks valmis, saladused asuvad Key Vaultis
+- **Seire**: Application Insightsi lõiming
+- **Kulude haldus**: Tokenite jälgimine ja kasutuse optimeerimine
+- **Juurutamine**: Üks `azd up` käsk täielikuks seadistamiseks
 
 ### [v3.6.0] - 2025-11-19
 
-#### Suur uuendus: Container App juurutamise näited
-**See versioon tutvustab põhjalikke tootmiskõlblikke konteinerirakenduste juurutamise näiteid Azure Developer CLI (AZD) abil koos täieliku dokumentatsiooni ja integreerimisega õpperajale.**
+#### Suur uuendus&#58; Container Appsi juurutamise näited
+**See versioon sisaldab põhjalikke ja tootmiskeskkonnaks valmis konteinerirakenduste juurutamise näiteid Azure Developer CLI abil (AZD), koos täieliku dokumentatsiooni ja lõiminguga õppeteekonda.**
 
 #### Lisatud
-- **🚀 Container App näited**: Uued kohalikud näited failis `examples/container-app/`:
-  - [Meistri juhend](examples/container-app/README.md): Täielik ülevaade konteineripõhistest juurutustest, kiire stardi juhend, tootmine ja keerukamad mustrid
-  - [Lihtne Flask API](../../examples/container-app/simple-flask-api): Algajasõbralik REST API, millel on skaaleerimine nullini, tervisekontrollid, jälgimine ja tõrkeotsing
-  - [Mikroteenuste arhitektuur](../../examples/container-app/microservices): Tootmiskõlbulik mitme teenuse juurutus (API värav, toode, tellimus, kasutaja, teavitused), asünkroonne sõnumside, Teenusebuss, Cosmos DB, Azure SQL, hajutatud jälgimine, sinine-roheline/kanaari juurutus
-- **Parimad tavad**: Konteinerikoormuste turvalisus, jälgimine, kulude optimeerimine ja CI/CD juhised
-- **Koodinäited**: Täielikud `azure.yaml`, Bicep mallid ja mitmekeelsed teenuste rakendused (Python, Node.js, C#, Go)
-- **Testimine ja tõrkeotsing**: Lõpp-lõpuni teststsenaariumid, jälgimiskäsud, tõrkeotsingu juhised
+- **🚀 Container Appsi näited**: Uued kohalikud näited asuvad kaustas `examples/container-app/`:
+  - [Põhijuhend](examples/container-app/README.md)&#58; konteinerjuurutuste, kiirkäivituse, tootmiskeskkonna ja täiustatud mustrite täielik ülevaade
+  - [Lihtne Flaski API](../../examples/container-app/simple-flask-api)&#58; algajasõbralik REST API, millel on nulli skaleerimine, tervisekontrollid, seire ja tõrkeotsing
+  - [Mikroteenuste arhitektuur](../../examples/container-app/microservices)&#58; tootmiskeskkonnaks valmis mitme teenuse juurutus (API Gateway, Product, Order, User, Notification), asünkroonne sõnumivahetus, Service Bus, Cosmos DB, Azure SQL, hajutatud jälitus ning sinine&#45;roheline/ja canary&#45;juurutus
+- **Parimad tavad**: Turvalisuse, seire, kulude optimeerimise ja CI/CD&#45;juhised konteineripõhiste töökoormuste jaoks
+- **Koodinäited**: Täielik `azure.yaml`, Bicepi mallid ja mitmes keeles teenuste teostused (Python, Node.js, C#, Go)
+- **Testimine ja tõrkeotsing**: Lõpust lõpuni testimisstsenaariumid, seirekäsud ja tõrkeotsingu juhised
 
-#### Muudatused
-- **README.md**: Uuendatud uute konteinerirakenduste näidete ja linkidega jaotises "Kohalikud näited – konteinerirakendused"
-- **examples/README.md**: Uuendatud, et rõhutada konteinerirakenduste näiteid, lisada võrdlustabeli kirjed ja uuendada tehnoloogia/arhitektuuri viiteid
-- **Kursuse ülevaade ja õppejuhend**: Uuendatud viited uutele konteinerirakenduste näidetele ja juurutusmustritele asjakohastes peatükkides
+#### Muudetud
+- **README.md**: Uuendati nii, et see tutvustaks uusi konteinerirakenduste näiteid ja lingiks neile jaotises „Kohalikud näited – konteinerirakendused“
+- **näidete/README.md**: Uuendati konteinerirakenduste näidete esiletõstmiseks, võrdlusmaatriksi kirjete lisamiseks ning tehnoloogia/ja arhitektuuri viidete uuendamiseks
+- **Kursuse kava ja õppejuhend**: Uuendati, et viidata uutele konteinerirakenduste näidetele ja juurutusmustritele asjakohastes peatükkides
 
-#### Kinnitatud
-- ✅ Kõik uued näited on juurutatavad `azd up` abil ja järgivad parimaid tavasid
-- ✅ Dokumentatsiooni ristviited ja navigeerimine on uuendatud
-- ✅ Näited katavad algaja kuni täiustatud stsenaariumid, sealhulgas tootmise mikroteenused
+#### Kontrollitud
+- ✅ Kõiki uusi näiteid saab juurutada käsuga `azd up` ja need järgivad parimaid tavasid
+- ✅ Dokumentatsiooni ristlingid ja navigeerimine on uuendatud
+- ✅ Näited hõlmavad stsenaariume algajast edasijõudnuni, sealhulgas tootmiskeskkonna mikroteenuseid
 
 #### Märkused
 - **Ulatus**: Ainult ingliskeelne dokumentatsioon ja näited
-- **Järgmised sammud**: Tulevikus laiendada täiendavate edasijõudnud konteinerimustrite ja CI/CD automatiseerimisega
+- **Järgmised sammud**: Lisada tulevastes väljalasetes täiendavaid täiustatud konteinerimustreid ja CI/CD&#45;automaatika
 
 ### [v3.5.0] - 2025-11-19
 
-#### Tootemärgi ümbernimetamine: Microsoft Foundry
-**See versioon rakendab kogu ingliskeelses dokumentatsioonis täieliku tootemärgi nime muudatuse "Microsoft Foundry" → "Microsoft Foundry", peegeldades Microsofti ametlikku ümberbrändimist.**
+#### Toote kaubamärgi muutmine&#58; Microsoft Foundry
+**Selles versioonis muudetakse põhjalikult kõigis ingliskeelsetes dokumentides tootenimi „Microsoft Foundry“ nimeks „Microsoft Foundry“, kajastades Microsofti ametlikku kaubamärgimuutust.**
 
-#### Muudatused
-- **🔄 Tootenime uuendus**: Täielik ümberbrändimine "Microsoft Foundry" nimele
-  - Uuendatud kõik ingliskeelses dokumentatsioonis olevad viited kaustas `docs/`
-  - Kausta ümbernimetamine: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - Faili ümbernimetamine: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Kokku: 23 sisuviidet värskendatud 7 dokumentatsioonifailis
+#### Muudetud
+- **🔄 Tootenime uuendus**: Täielik kaubamärgimuutus nimelt „Microsoft Foundry“ nimele „Microsoft Foundry“
+  - Uuendati kõiki viiteid ingliskeelses dokumentatsioonis kaustas `docs/` kaust
+  - Kaust nimetati ümber&#58; `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - Fail nimetati ümber&#58; `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - Kokku uuendati 23 sisuviidet seitsmes dokumentatsioonifailis
 
-- **📁 Kausta struktuuri muudatused**:
-  - `docs/ai-foundry/` nimetati ümber `docs/microsoft-foundry/`
-  - Kõik ristviited uuendatud vastavalt uuele kausta struktuurile
-  - Navigeerimislingid kinnitatud kogu dokumentatsioonis
+- **📁 Kaustastruktuuri muudatused**:
+  - `docs/ai-foundry/` nimetati ümber nimeks `docs/microsoft-foundry/`
+  - Kõiki ristviiteid uuendati, et need kajastaksid uut kaustastruktuuri
+  - Navigeerimislingid kontrolliti kogu dokumentatsioonis
 
-- **📄 Failide ümbernimetamine**:
+- **📄 Failide ümbernimetamised**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Kõik sisemised lingid uuendatud, et viidata uuele failinimele
+  - Kõik siselingid uuendati, et need viitaksid uuele failinimele
 
 #### Uuendatud failid
 - **Peatükkide dokumentatsioon** (7 faili):
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 navigeerimislingi uuendust
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 tootemärgi viite uuendust
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Kasutab juba Microsoft Foundry’d (eelnevate uuenduste tulemus)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 viite uuendust (ülevaade, kogukonna tagasiside, dokumentatsioon)
-  - `docs/getting-started/azd-basics.md` - 4 ristviidete uuendust
-  - `docs/getting-started/first-project.md` - 2 peatüki navigeerimislingi uuendust
-  - `docs/getting-started/installation.md` - 2 järgmise peatüki lingi uuendust
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 viite uuendust (navigeerimine, Discord kogukond)
-  - `docs/troubleshooting/common-issues.md` - 1 navigeerimislingi uuendus
-  - `docs/troubleshooting/debugging.md` - 1 navigeerimislingi uuendus
+  - `docs/microsoft-foundry/ai-model-deployment.md` &#45; 3 navigeerimislingi uuendust
+  - `docs/microsoft-foundry/ai-workshop-lab.md` &#45; 4 tootenime viidet uuendatud
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` &#45; Microsoft Foundry oli juba kasutusel (eelmiste uuenduste käigus)
+  - `docs/microsoft-foundry/production-ai-practices.md` &#45; 3 viidet uuendatud (ülevaade, kogukonna tagasiside, dokumentatsioon)
+  - `docs/getting-started/azd-basics.md` &#45; 4 ristviidet uuendatud
+  - `docs/getting-started/first-project.md` &#45; 2 peatüki navigeerimislinki uuendatud
+  - `docs/getting-started/installation.md` &#45; 2 järgmise peatüki linki uuendatud
+  - `docs/troubleshooting/ai-troubleshooting.md` &#45; 3 viidet uuendatud (navigeerimine, Discordi kogukond)
+  - `docs/troubleshooting/common-issues.md` &#45; 1 navigeerimislink uuendatud
+  - `docs/troubleshooting/debugging.md` &#45; 1 navigeerimislink uuendatud
 
-- **Kursuse struktuuri failid** (2 faili):
-  - `README.md` - 17 viite uuendust (kursuse ülevaade, peatükkide pealkirjad, malliosa, kogukonna mõtted)
-  - `course-outline.md` - 14 viite uuendust (ülevaade, õppimise eesmärgid, peatükkide ressursid)
+- **Kursuse struktuurifailid** (2 faili):
+  - `README.md` &#45; 17 viidet uuendatud (kursuse ülevaade, peatükkide pealkirjad, mallide jaotis, kogukonna vaated)
+  - `course-outline.md` &#45; 14 viidet uuendatud (ülevaade, õpieesmärgid, kursuse ressursid)
 
-#### Kinnitatud
-- ✅ Null allesjäänud "ai-foundry" kausta rada-viiteid ingliskeelses dokumentatsioonis
-- ✅ Null allesjäänud "Microsoft Foundry" tootemärgi nimi viiteid ingliskeelses dokumentatsioonis
-- ✅ Kõik navigeerimislingid töötavad uue kausta struktuuriga
-- ✅ Faili- ja kausta ümbernimetused lõpetatud edukalt
-- ✅ Peatükkide vaheline ristviidete kontrollitud toimimine
+#### Kontrollitud
+- ✅ Ingliskeelses dokumentatsioonis pole enam ühtegi „ai&#45;foundry“ kaustatee viidet
+- ✅ Ingliskeelses dokumentatsioonis pole enam ühtegi „Microsoft Foundry“ tootenime viidet
+- ✅ Kõik navigeerimislingid töötavad uue kaustastruktuuriga
+- ✅ Failid ja kaustad nimetati edukalt ümber
+- ✅ Peatükkidevahelised ristviited on kontrollitud
 
 #### Märkused
-- **Ulatus**: Muudatused rakendatud ainult ingliskeelsele dokumentatsioonile kaustas `docs/`
-- **Tõlked**: Tõlkekaustasid (`translations/`) selles versioonis ei uuendatud
-- **Töötoad**: Töötoa materjale (`workshop/`) selles versioonis ei uuendatud
-- **Näited**: Näitenimed võivad veel viidata vanale nimetusele (aadressitakse tulevases uuenduses)
-- **Välislingid**: Väline URL-id ja GitHubi repositooriumi viited jäid muutumatuks
+- **Ulatus**: Muudatused tehti ingliskeelses dokumentatsioonis ainult kaustas `docs/` kaust
+- **Tõlked**: Tõlkekaustad (`translations/`) selles versioonis ei uuendatud
+- **Töötuba**: Töötoa materjalid (`workshop/`) selles versioonis ei uuendatud
+- **Näited**: Näidisfailides võib endiselt leiduda viiteid vanale nimetusele (mis lahendatakse tulevases uuenduses)
+- **Välislingid**: Välised URL&#45;id ja GitHubi hoidla viited jäävad muutmata
 
-#### Migratsioonijuhend kaastöötajatele
-Kui teil on kohalikud harud või dokumentatsioon vanale struktuurile viitamaks:
-1. Uuendage kausta viited: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. Uuendage faili viited: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Asendage tootemärgi nimi: "Microsoft Foundry" → "Microsoft Foundry"
-4. Kontrollige, et kõik sisemised dokumentatsiooni lingid töötavad endiselt
+#### Kaastööliste migreerimisjuhend
+Kui teil on kohalikke harusid või dokumentatsiooni, mis viitab vanale struktuurile&#58;
+1. Uuendage kaustaviited&#58; `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. Uuendage failiviited&#58; `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+3. Asendage tootenimi&#58; „Microsoft Foundry“ → „Microsoft Foundry“
+4. Kontrollige, et kõik dokumentatsiooni siselingid töötaksid endiselt
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Tootmiskeskkonna eelvaate ja valideerimise täiustused
-**See versioon lisab tervikliku toe uuele Azure Developer CLI eelvaate funktsioonile ning parandab töötoa kasutajakogemust.**
+#### Taristu eelvaate ja valideerimise täiustused
+**See versioon lisab põhjaliku toe Azure Developer CLI uuele taristu eelvaate funktsioonile ja täiustab töötoa kasutuskogemust.**
 
 #### Lisatud
-- **🧪 azd provision --preview funktsiooni dokumentatsioon**: Terviklik ülevaade uuest infrastruktuuri eelvaate võimekusest
-  - Käsuviite ja kasutusnäidete ülevaade kiiretabelis
-  - Üksikasjalik integreerimine varustamisjuhendis koos kasutusjuhtude ja eelistega
-  - Eelkontrolli integratsioon turvalisema juurutamise valideerimiseks
-  - Alustamisjuhised uuendatud turvalisusele orienteeritud juurutamise tavadega
-- **🚧 Töötoa oleku bänner**: Professionaalne HTML-bänner, mis näitab töötoa arenduse staatust
-  - Gradientdisain koos ehitusmärkidega selgeks kasutajale suhtlemiseks
-  - Viimane uuendamise aeg läbipaistvuse tagamiseks
-  - Mobiilseadme sõbralik disain kõigi seadmetüüpide jaoks
+- **🧪 azd provision &#45;&#45;preview funktsiooni dokumentatsioon**: Uue taristu eelvaate võimaluse põhjalik käsitlus
+  - Käsuviite ja kasutusnäited spikris
+  - Üksikasjalik lõiming taristu ettevalmistamise juhendisse koos kasutusjuhtude ja eelistega
+  - Eelkontrolli lõiming juurutuse turvalisemaks valideerimiseks
+  - Alustamisjuhendi uuendused, mis tutvustavad turvalisust esikohale seadvaid juurutustavasid
+- **🚧 Töötoa olekuriba**: Professionaalne HTML&#45;riba, mis näitab töötoa arendusolekut
+  - Selgeks kasutajateavituseks mõeldud gradientkujundus ja ehitust tähistavad elemendid
+  - Läbipaistvuse tagamiseks viimase uuenduse ajatempel
+  - Kõigile seadmetüüpidele sobiv mobiilikujundus
 
 #### Täiustatud
-- **Infrastruktuuri turvalisus**: Eelvaate funktsionaalsus integreeritud kogu juurutusdokumentatsiooni
-- **Enne juurutamist valideerimine**: Automatiseeritud skriptid sisaldavad nüüd infrastruktuuri eelvaate testimist
-- **Arendaja töövoog**: Käskude järjestus uuendatud, et hõlmata eelvaadet kui parimat tava
-- **Töötoa kasutajakogemus**: Kasutajatele seatud selged ootused sisu arendamise oleku kohta
+- **Taristu turvalisus**: Eelvaate funktsioon on lõimitud juurutusdokumentatsiooni
+- **Juurutuseelne valideerimine**: Automatiseeritud skriptid sisaldavad nüüd taristu eelvaate testimist
+- **Arendaja töövoog**: Käsujadasid uuendati, et eelvaade oleks kaasatud parima tavana
+- **Töötoa kogemus**: Kasutajatele antakse selged ootused sisu arendusoleku kohta
 
 #### Muudetud
-- **Juurutuse parimad tavad**: Eelvaate-eesmärkne töövoog soovitatavaks praktikaks
-- **Dokumentatsiooni voog**: Infrastruktuuri valideerimine viidud õppimise protsessis varasemaks
-- **Töötoa esitlus**: Professionaalne oleku infovahetus selge arenduse ajajoonena
+- **Juurutamise parimad tavad**: Eelvaatel põhinev töövoog on nüüd soovitatav lähenemisviis
+- **Dokumentatsiooni ülesehitus**: Taristu valideerimine toodi õppeprotsessis varasemaks
+- **Töötoa esitlus**: Professionaalne olekuteavitus selge arenduse ajakavaga
 
-#### Parendatud
-- **Turvalisusele orienteeritud lähenemine**: Infrastruktuuri muudatused saab nüüd enne juurutamist valideerida
-- **Meeskonnatöö**: Eelvaate tulemusi saab jagada ülevaatuseks ja kinnituseks
-- **Kulutõhusus**: Ressursside kulude parem mõistmine enne varustamist
-- **Riskide vähendamine**: Juurutuse ebaõnnestumiste vähendamine testimise abil
+#### Täiustatud
+- **Turvalisus esikohale**: Taristumuudatusi saab nüüd enne juurutamist valideerida
+- **Meeskonnatöö**: Eelvaate tulemusi saab ülevaatuseks ja heakskiitmiseks jagada
+- **Kuluteadlikkus**: Ressursikuludest saadakse enne taristu ettevalmistamist parem ülevaade
+- **Riskide maandamine**: Eelneva valideerimise abil väheneb juurutuse ebaõnnestumise oht
 
-#### Tehniline rakendus
-- **Mitme dokumendi integreerimine**: Eelvaate funktsioone dokumenteeritud 4 põhifailis
-- **Käskude mustrid**: Ühtlane süntaks ja näited kogu dokumentatsioonis
-- **Parimate tavade integratsioon**: Eelvaade kaasatud valideerimisprotsessidesse ja skriptidesse
-- **Visuaalsed märgistused**: Uute funktsioonide selged märgised avastatavuse parandamiseks
+#### Tehniline teostus
+- **Lõiming mitmesse dokumenti**: Eelvaate funktsiooni kirjeldatakse neljas olulises failis
+- **Käsulaused**: Dokumentatsioonis kasutatakse ühtset süntaksit ja näiteid
+- **Parimate tavade lõiming**: Eelvaade on kaasatud valideerimise töövoogudesse ja skriptidesse
+- **Visuaalsed tähised**: Uute funktsioonide selged tähised hõlbustavad nende leidmist
 
-#### Töötoa infrastruktuur
-- **Staatusinfo**: Professionaalne HTML-bänner gradientseadistusega
-- **Kasutajakogemus**: Selged arenduse oleku juhised segaduse vältimiseks
-- **Professionaalne esitlus**: Säilitab repositsiooni usaldusväärsuse ning seab ootused
-- **Ajaskaala läbipaistvus**: Okt 2025 viimane uuendus aja märk
+#### Töötoa taristu
+- **Oleku teavitamine**: Professionaalne HTML&#45;riba gradiendistiiliga
+- **Kasutajakogemus**: Selge arendusolek aitab segadust vältida
+- **Professionaalne esitus**: Säilitab hoidla usaldusväärsuse ja seab samal ajal ootused
+- **Ajakava läbipaistvus**: Vastutuse tagamiseks on märgitud viimase uuenduse kuupäev&#58; oktoober 2025
 
 ### [v3.3.0] - 2025-09-24
 
-#### Täiustatud töötoa materjalid ja interaktiivne õppe-kogemus
-**See versioon toob kaasa terviklikud töötoa materjalid, mis sisaldavad brauseripõhiseid interaktiivseid juhendeid ja struktureeritud õpperadasid.**
+#### Täiustatud töötoa materjalid ja interaktiivne õpikogemus
+**See versioon sisaldab põhjalikke töötoa materjale, brauseripõhiseid interaktiivseid juhendeid ja struktureeritud õppeteekondi.**
 
 #### Lisatud
-- **🎥 Interaktiivne töötoa juhend**: Brauseripõhine töötoa kogemus koos MkDocs eelvaate võimekusega
-- **📝 Struktureeritud töötoa juhised**: 7-astmeline juhendatud õpperada avastamisest kohandamiseni
-  - 0-Sissejuhatus: Töötoa ülevaade ja seadistus
-  - 1-Vali tehisintellekti mall: Malle avastamise ja valimise protsess
-  - 2-Kinnita tehisintellekti mall: Juurutus- ja valideerimisprotseduurid
-  - 3-Lammutai tehisintellekti mall: Malli arhitektuuri mõistmine
-  - 4-Konfigureeri tehisintellekti mall: Konfiguratsioon ja kohandamine
-  - 5-Kohanda tehisintellekti mall: Täiustatud muutmised ja iteratsioonid
-  - 6-Kaota infrastruktuur: Koristus ja ressursside haldus
-  - 7-Kokkuvõte: Ülevaade ja järgmised sammud
-- **🛠️ Töötoa tööriistad**: MkDocs konfiguratsioon koos Material teemaga parendatud õppe-kogemuseks
-- **🎯 Praktiseerimine õppe rajal**: 3-astmeline metoodika (Avastus → Juurutus → Kohandamine)
-- **📱 GitHub Codespaces integratsioon**: Sujuv arenduskeskkonna seadistus
+- **🎥 Interaktiivne töötoa juhend**: Brauseripõhine töötuba MkDocsi eelvaate võimalusega
+- **📝 Struktureeritud töötoa juhised**: Seitsmeastmeline juhendatud õppeteekond avastamisest kohandamiseni
+  - 0&#45;Sissejuhatus&#58; töötoa ülevaade ja seadistamine
+  - 1&#45;Vali&#45;AI&#45;mall&#58; mallide avastamine ja valimine
+  - 2&#45;Valideeri&#45;AI&#45;mall&#58; juurutamine ja valideerimine
+  - 3&#45;Tee&#45;AI&#45;mall&#45;osadeks&#58; malli arhitektuuri mõistmine
+  - 4&#45;Konfigureeri&#45;AI&#45;mall&#58; konfigureerimine ja kohandamine
+  - 5&#45;Kohanda&#45;AI&#45;malli&#58; täiustatud muudatused ja iteratsioonid
+  - 6&#45;Eemalda&#45;taristu&#58; puhastamine ja ressursside haldus
+  - 7&#45;Kokkuvõte&#58; kokkuvõte ja järgmised sammud
+- **🛠Töötoa tööriistad**: MkDocsi konfiguratsioon koos Materiali teemaga täiustatud õpikogemuse jaoks
+- **🎯 Praktiline õppeteekond**: Kolmeastmeline metoodika (Avastamine → juurutamine → kohandamine)
+- **📱 GitHub Codespacesi lõiming**: Arenduskeskkonna sujuv seadistamine
 
 #### Täiustatud
-- **Tehisintellekti töötoa labor**: Laiendatud terviklikuks 2–3-tunniseks struktureeritud õppe kogemuseks
-- **Töötoa dokumentatsioon**: Professionaalne esitlus koos navigeerimise ja visuaalsete abivahenditega
-- **Õppe edenemine**: Selged samm-sammult juhised mallide valimisest tootmisjuurutuseni
-- **Arendaja kogemus**: Integreeritud tööriistad sujuvamaks arendusvoogudeks
+- **AI&#45;töötoa labor**: Täiendatud põhjaliku 2–3&#45;tunnise struktureeritud õpikogemusega
+- **Töötoa dokumentatsioon**: Professionaalne esitus koos navigeerimise ja visuaalsete abivahenditega
+- **Õppimise edenemine**: Selged samm&#45;sammulised juhised alates malli valimisest kuni tootmiskeskkonda juurutamiseni
+- **Arendajakogemus**: Lõimitud tööriistad sujuvamate arendustöövoogude jaoks
 
-#### Parendatud
-- **Juurdepääsetavus**: Brauseripõhine liides otsingu, kopeerimisfunktsiooni ja teema valikuga
-- **Isetemponeeruv õpe**: Paindlik töötoa struktuur, mis sobib erineva õpitempojaga kasutajatele
-- **Praktiline rakendus**: Reaalse maailma tehisintellekti malli juurutusstsenaariumid
-- **Kogukonna integreerimine**: Discord integreeritud töötoa toe ja koostöö jaoks
+#### Täiustatud
+- **Ligipääsetavus**: Brauseripõhine kasutajaliides otsingu, kopeerimisfunktsiooni ja teemavahetusega
+- **Iseseisev õpe**: Paindlik töötoa ülesehitus sobib erineva õpitempoga õppijatele
+- **Praktiline rakendamine**: Reaalse maailma AI&#45;mallide juurutamise stsenaariumid
+- **Kogukonnaga lõimimine**: Discordi lõiming töötoa toe ja koostöö jaoks
 
 #### Töötoa funktsioonid
-- **Sisseehitatud otsing**: Kiire märksõnade ja õppetundide leidmine
-- **Kopeeri koodiplokid**: Hiirega üle minnes kopeerimise funktsioon kõigi koodinäidete juures
-- **Teema vahetamine**: Tume/heledateemade tugi erinevate eelistuste jaoks
-- **Visuaalsed materjalid**: Ekraanitõmmised ja skeemid parema mõistmise jaoks
-- **Abi integreerimine**: Otsene juurdepääs Discordi kogukonnatoele
+- **Sisseehitatud otsing**: Võtmesõnade ja õppetundide kiire leidmine
+- **Koodiplokkide kopeerimine**: Kõikide koodinäidete kopeerimine hõljutamise abil
+- **Teema vahetamine**: Tume/ja hele režiim eri eelistuste jaoks
+- **Visuaalsed materjalid**: Ekraanipildid ja diagrammid arusaadavuse parandamiseks
+- **Abiteave**: Otsene juurdepääs Discordile kogukonna toe saamiseks
 
 ### [v3.2.0] - 2025-09-17
 
-#### Peamine navigeerimise restruktureerimine ja peatükkidel põhinev õppesüsteem
-**See versioon lisab tervikliku peatükkidel põhineva õppesüsteemi koos täiustatud navigeerimisega kogu repositooriumis.**
+#### Navigeerimise põhjalik ümberkorraldus ja peatükkidel põhinev õppesüsteem
+**See versioon tutvustab põhjalikku peatükkidel põhinevat õppestruktuuri ja täiustab navigeerimist kogu hoidlas.**
 
 #### Lisatud
-- **📚 Peatükkidel põhinev õppesüsteem**: Terve kursus on ümber korraldatud 8 järkjärgulisse õppepeatükki
-  - Peatükk 1: Alused ja kiirstart (⭐ - 30–45 minutit)
-  - Peatükk 2: AI-esmane arendus (⭐⭐ - 1–2 tundi)
-  - Peatükk 3: Konfiguratsioonid ja autentimine (⭐⭐ - 45–60 minutit)
-  - Peatükk 4: Infrastruktuur koodina ja juurutus (⭐⭐⭐ - 1–1,5 tundi)
-  - Peatükk 5: Mitmeagendi AI lahendused (⭐⭐⭐⭐ - 2–3 tundi)
-  - Peatükk 6: Juurutuse-eelne valideerimine ja planeerimine (⭐⭐ - 1 tund)
-  - Peatükk 7: Tõrkeotsing ja silumine (⭐⭐ - 1–1,5 tundi)
-  - Peatükk 8: Tootmise ja ettevõtte mustrid (⭐⭐⭐⭐ - 2–3 tundi)
-- **📚 Terviklik navigeerimissüsteem**: Ühtsed navigeerimispealkirjad ja jalused kogu dokumentatsioonis
-- **🎯 Edenemise jälgimine**: Kursuse lõpetamise kontrollnimekiri ja õppe kinnitussüsteem
-- **🗺️ Õpperaja juhised**: Selged alguspunktid erinevate kogemus- ja eesmärgitasemete jaoks
-- **🔗 Ristviidete navigeerimine**: Selgelt seotud peatükid ja eeltingimused
+- **📚 Peatükkidel põhinev õppesüsteem**: Kogu kursus korraldati ümber kaheksaks järjestikuseks õppepeatükiks
+  - 1&#46; peatükk&#58; alused ja kiirkäivitus (⭐ – 30–45 min)
+  - 2&#46; peatükk&#58; AI&#45;põhine arendus (⭐⭐ – 1–2 tundi)
+  - 3&#46; peatükk&#58; konfigureerimine ja autentimine (⭐⭐ – 45–60 min)
+  - 4&#46; peatükk&#58; taristu koodina ja juurutamine (⭐⭐⭐ – 1–1,5 tundi)
+  - 5&#46; peatükk&#58; mitme agendiga AI&#45;lahendused (⭐⭐⭐⭐ – 2–3 tundi)
+  - 6&#46; peatükk&#58; juurutuseelne valideerimine ja planeerimine (⭐⭐ – 1 tund)
+  - 7&#46; peatükk&#58; tõrkeotsing ja silumine (⭐⭐ – 1–1,5 tundi)
+  - 8&#46; peatükk&#58; tootmis&#45; ja ettevõttemustrid (⭐⭐⭐⭐ – 2–3 tundi)
+- **📚 Põhjalik navigeerimissüsteem**: Ühtsed navigeerimispäised ja jalused kogu dokumentatsioonis
+- **🎯 Edenemise jälgimine**: Kursuse läbimise kontrollnimekiri ja õpitulemuste kontrollimise süsteem
+- **🗺Õppeteekonna juhised**: Selged alguspunktid eri kogemustaseme ja eesmärkidega õppijatele
+- **🔗 Ristviidete kaudu navigeerimine**: Seotud peatükid ja eeldused on selgelt lingitud
 
 #### Täiustatud
-- **README struktuur**: Muudetud struktureeritud õppeplatvormiks koos peatükkide organiseerimisega
-- **Dokumentatsiooni navigeerimine**: Iga lehekülg sisaldab nüüd peatüki konteksti ja edenemise juhiseid
-- **Mallide organiseerimine**: Näited ja mallid seostatud sobivate õppepeatükkidega
-- **Ressursside integreerimine**: Kiirlehed, KKK-d ja õppejuhendid seotud asjakohaste peatükkidega
-- **Töötoa integreerimine**: Käed-küljes laborid seotud mitme peatüki õpieesmärkidega
+- **README ülesehitus**: Muudeti peatükkidel põhineva korraldusega struktureeritud õppeplatvormiks
+- **Dokumentatsiooni navigeerimine**: Igal lehel on nüüd peatüki kontekst ja juhised edasiliikumiseks
+- **Mallide korraldus**: Näited ja mallid seostati sobivate õppepeatükkidega
+- **Ressursside lõiming**: Spikrid, KKK&#45;d ja õppejuhendid seoti asjakohaste peatükkidega
+- **Töötoa lõiming**: Praktilised laborid seostati mitme peatüki õpieesmärkidega
 
 #### Muudetud
-- **Õppe edenemine**: Liikus lineaarse dokumentatsioonilt paindlikule peatükkidepõhisele õppele
-- **Konfiguratsiooni asukoht**: Konfiguratsioonijuhend paigutatud paremaks õppevooguks peatükki 3
-- **AI sisu integratsioon**: AI-spetsiifiline sisu paremini integreeritud kogu õppeprotsessis
-- **Tootmisesisu**: Täiustatud mustrid koondatud peatükki 8 ettevõtte õppijatele
+- **Õppimise edenemine**: Lineaarselt dokumentatsioonilt mindi üle paindlikule peatükkidepõhisele õppele
+- **Konfiguratsiooni asukoht**: Konfiguratsioonijuhend paigutati parema õppimisvoo huvides ümber 3. peatükiks
+- **Tehisintellekti sisu lõimimine**: Tehisintellektipõhine sisu on kogu õppeteekonda paremini lõimitud
+- **Tootmiskeskkonna sisu**: Täiustatud mustrid koondati ettevõtete õppijatele mõeldud 8. peatükki
 
-#### Parendatud
-- **Kasutajakogemus**: Selged navigeerimise sõrmjäljed ja peatüki edenemise märgistused
-- **Juurdepääsetavus**: Ühtsed navigeerimismustrid mugavamaks kursuse läbimiseks
-- **Professionaalne esitlus**: Ülikoolistiilis kursuse struktuur sobilik akadeemiliseks ja ettevõttesisekoolituseks
-- **Õppimise tõhusus**: Vähenenud aeg asjakohase sisu leidmiseks tänu paremale organiseerimisele
+#### Täiustatud
+- **Kasutajakogemus**: Selged navigeerimisrajad ja peatükkide edenemisnäidikud
+- **Juurdepääsetavus**: Ühtsed navigeerimismustrid kursusel hõlpsamaks liikumiseks
+- **Professionaalne esitlus**: Ülikoolilaadne kursuse ülesehitus, mis sobib akadeemiliseks ja ettevõttesiseks koolituseks
+- **Õppimise tõhusus**: Täiustatud korraldus lühendas asjakohase sisu leidmiseks kuluvat aega
 
-#### Tehniline rakendus
-- **Navigeerimispealkirjad**: Ühtlustatud peatükkide navigeerimine rohkem kui 40 dokumentatsioonifailis
-- **Jalusenavigatsioon**: Ühtsed edenemise juhendid ja peatükkide lõpetamise näidikud
-- **Ristlinkimine**: Terviklik siseviidete süsteem seotud mõistetega
-- **Peatükkide kaardistamine**: Mallid ja näited selgelt seotud õpieesmärkidega
+#### Tehniline teostus
+- **Navigeerimispäised**: Ühtlustatud peatükkide navigeerimine enam kui 40 dokumentatsioonifailis
+- **Jaluse navigeerimine**: Ühtsed edasiliikumise juhised ja peatüki lõpetamise näidikud
+- **Ristviitamine**: Põhjalik siselinkide süsteem, mis ühendab seotud mõisteid
+- **Peatükkide kaardistus**: Mallid ja näited on selgelt seotud õpieesmärkidega
 
-#### Õppejuhendi täiustamine
-- **📚 Terviklikud õpieesmärgid**: Õppejuhend ümber korraldatud vastavalt 8-peatükkilisele süsteemile
-- **🎯 Peatükkidel põhinev hindamine**: Igas peatükis spetsiifilised õpieesmärgid ja praktilised harjutused
-- **📋 Edenemise jälgimine**: Nädalane õppimise ajakava mõõdetavate tulemustega ja lõpetamise kontrollnimekirjadega
-- **❓ Hindamisküsimused**: Iga peatüki teadmiste valideerimise küsimused professionaalsete tulemuste jaoks
-- **🛠️ Praktilised harjutused**: Käed-küljes tegevused reaalse juurutusstsenaariumiga ja tõrkeotsinguga
-- **📊 Osakuse edenemine**: Selge areng alustaladest ettevõtte mustriteni karjäärikeskse fookusega
-- **🎓 Sertifitseerimisraamistik**: Professionaalne areng ja kogukonna tunnustamine
-- **⏱️ Ajakava juhtimine**: Struktureeritud 10-nädalane õppimisplaan verstapostide kontrolliga
+#### Õppematerjali täiustamine
+- **📚 Põhjalikud õpieesmärgid**: Õppematerjal korraldati ümber 8 peatükiga süsteemile vastavaks
+- **🎯 Peatükkidepõhine hindamine**: Iga peatükk sisaldab konkreetseid õpieesmärke ja praktilisi harjutusi
+- **📋 Edenemise jälgimine**: Nädalapõhine õppegraafik mõõdetavate tulemuste ja läbimise kontrollnimekirjadega
+- **❓ Hindamisküsimused**: Iga peatüki teadmiste kontrollküsimused koos professionaalsete õpitulemustega
+- **🛠️ Praktilised harjutused**: Praktilised tegevused tegelike juurutusstsenaariumide ja tõrkeotsinguga
+- **📊 Oskuste areng**: Selge edasiminek algmõistetest ettevõtte tasemel mustriteni, keskendudes karjääri arengule
+- **🎓 Sertifitseerimise raamistik**: Professionaalse arengu õpitulemused ja kogukonna tunnustussüsteem
+- **⏱️ Ajakava haldamine**: Struktureeritud 10-nädalane õppeplaan vahe-eesmärkide kontrolliga
 
 ### [v3.1.0] - 2025-09-17
 
-#### Täiustatud mitmeagendi tehisintellekti lahendused
-**See versioon parandab mitmeagendi jaekaubanduse lahendust paremate agendi nimede ja täiustatud dokumentatsiooniga.**
+#### Täiustatud mitme agendiga tehisintellektilahendused
+**See versioon täiustab mitme agendiga jaemüügilahendust paremate agendinimede ja täiendatud dokumentatsiooniga.**
 
-#### Muudatused
-- **Mituagendiline terminoloogia**: Asendatud "Cora agent" termini "Kliendi agendiga" kogu jaemüügi mitmeagendilises lahenduses selgema arusaamise tagamiseks
-- **Agendi arhitektuur**: Uuendatud kogu dokumentatsioon, ARM-mallid ja koodinäited, et kasutada järjepidevat "Kliendi agendi" nimetust
-- **Konfiguratsiooni näited**: Moderniseeritud agendi konfiguratsioonimustrid koos uuendatud nimetuskombinatsioonidega
-- **Dokumentatsiooni järjepidevus**: Tagatud, et kõik viited kasutavad professionaalseid ja kirjeldavaid agendi nimesid
+#### Muudetud
+- **Mitme agendiga lahenduse terminoloogia**: Selgema arusaamise huvides asendati kogu mitme agendiga jaemüügilahenduses „Cora agent” nimetusega „Customer agent”
+- **Agentide arhitektuur**: Kogu dokumentatsioonis, ARM-mallides ja koodinäidetes kasutatakse nüüd ühtselt nimetust „Customer agent”
+- **Konfiguratsiooninäited**: Agendi konfiguratsioonimustreid ajakohastati uute nimetamistavadega
+- **Dokumentatsiooni ühtsus**: Tagati, et kõik viited kasutavad professionaalseid ja kirjeldavaid agendinimesid
 
 #### Täiustatud
-- **ARM-malli pakett**: Uuendatud retail-multiagent-arm-template koos Kliendi agendi viidetega
-- **Arhitektuuri diagrammid**: Värskendatud Mermaid diagrammid koos uuendatud agendi nimetustega
-- **Koodi näited**: Python klassid ja rakendusnäited kasutavad nüüd CustomerAgent nimetust
-- **Keskkonnamuutujad**: Uuendatud kõik juurutusskriptid, kasutades CUSTOMER_AGENT_NAME konventsioone
+- **ARM-mallide pakett**: Paketti retail-multiagent-arm-template uuendati, lisades viited Customer agentile
+- **Arhitektuuridiagrammid**: Mermaidi diagramme värskendati uute agendinimedega
+- **Koodinäited**: Pythoni klassides ja teostusnäidetes kasutatakse nüüd nime CustomerAgent
+- **Keskkonnamuutujad**: Kõik juurutusskriptid uuendati, et kasutada CUSTOMER_AGENT_NAME tavasid
 
-#### Parandatud
-- **Arendajakogemus**: Selgemad agendi rollid ja vastutused dokumentatsioonis
-- **Tootmisküpse valmisolek**: Parem joondus ettevõtte nimetamisstandardeid järgides
-- **Õppematerjalid**: Intuitiivsem agendi nimetamine õppeotstarbeks
-- **Malli kasutatavus**: Lihtsustatud agendi funktsioonide ja juurutusmustrite mõistmine
+#### Täiustatud
+- **Arendajakogemus**: Dokumentatsioonis on agendi rollid ja kohustused selgemad
+- **Valmidus tootmiseks**: Parem kooskõla ettevõtete nimetamistavadega
+- **Õppematerjalid**: Õppimiseks intuitiivsemad agendinimed
+- **Mallide kasutatavus**: Agendi funktsioonide ja juurutusmustrite mõistmine on lihtsam
 
 #### Tehnilised üksikasjad
-- Uuendatud Mermaid arhitektuuri diagrammid koos CustomerAgent viidetega
-- Asendatud CoraAgent klassinimed Python näidetes CustomerAgent nimedega
-- Muudetud ARM malli JSON konfiguratsioonid, kasutades "customer" agendi tüüpi
-- Uuendatud keskkonnamuutujad CORA_AGENT_* pealt CUSTOMER_AGENT_* mustrile
-- Värskendatud kõik juurutuskäsud ja konteineri konfiguratsioonid
+- Mermaidi arhitektuuridiagramme uuendati viidetega CustomerAgentile
+- Pythoni näidetes asendati klassinimed CoraAgent nimega CustomerAgent
+- ARM-malli JSON-konfiguratsioone muudeti nii, et agendi tüübina kasutataks väärtust „customer”
+- Keskkonnamuutujad muudeti väärtustest CORA_AGENT_* väärtusteks CUSTOMER_AGENT_* mustrid
+- Kõiki juurutuskäske ja konteinerikonfiguratsioone värskendati
 
 ### [v3.0.0] - 2025-09-12
 
-#### Peamised muudatused - AI arendajate fookus ja Microsoft Foundry integratsioon
-**See versioon muudab hoidla kõikehõlmavaks tehisintellektipõhiseks õppeallikaks koos Microsoft Foundry integratsiooniga.**
+#### Suured muudatused – tehisintellektiarendajatele suunamine ja Microsoft Foundry lõimimine
+**See versioon muudab hoidla põhjalikuks tehisintellektikeskseks õpperessursiks, kuhu on lõimitud Microsoft Foundry.**
 
 #### Lisatud
-- **🤖 AI-esmane õpitee**: Täielik ümberkorraldus, prioriteediks AI arendajad ja insenerid
-- **Microsoft Foundry integratsioonijuhend**: Ulatuslik dokumentatsioon AZD ühendamiseks Microsoft Foundry teenustega
-- **AI mudeli juurutusmustrid**: Detailne juhend mudeli valiku, konfiguratsiooni ja tootmisse juurutamise strateegiate kohta
-- **AI töötuba labor**: 2–3-tunnine praktiline töötuba AI rakenduste konverteerimiseks AZD kaudu juurutatavaks lahenduseks
-- **Tootmise AI parimad tavandid**: Ettevõttevalmis mustrid AI töökoormuste skaleerimiseks, jälgimiseks ja turvamiseks
-- **AI-spetsiifiline tõrkeotsing**: Ulatuslik tõrkeotsingu juhend Microsoft Foundry mudelite, kognitiivsete teenuste ja AI juurutusprobleemide jaoks
-- **AI malli kogu**: Esiletõstetud Microsoft Foundry mallide kollektsioon koos keerukuse hinnangutega
-- **Töötubade materjalid**: Täielik töötubade struktuur praktiliste laborite ja viitematerjalidega
+- **🤖 Tehisintellektikeskne õpitee**: Täielikult ümber korraldatud sisu, mis seab esikohale tehisintellekti arendajad ja insenerid
+- **Microsoft Foundry lõimimise juhend**: Põhjalik dokumentatsioon AZD ühendamiseks Microsoft Foundry teenustega
+- **Tehisintellekti mudelite juurutusmustrid**: Üksikasjalik juhend mudelite valiku, konfigureerimise ja tootmiskeskkonda juurutamise strateegiate kohta
+- **Tehisintellekti töötoa labor**: 2–3-tunnine praktiline töötuba tehisintellektirakenduste AZD abil juurutatavateks lahendusteks muutmiseks
+- **Tehisintellekti tootmiskeskkonna head tavad**: Ettevõtetele sobivad mustrid tehisintellekti töökoormuste skaleerimiseks, jälgimiseks ja turvamiseks
+- **Tehisintellektipõhine tõrkeotsingu juhend**: Põhjalik tõrkeotsing Microsoft Foundry Modelsi, Cognitive Servicesi ja tehisintellekti juurutamise probleemide lahendamiseks
+- **Tehisintellekti mallide galerii**: Microsoft Foundry mallide valik koos keerukusastmete hinnangutega
+- **Töötoa materjalid**: Täielik töötoa ülesehitus praktiliste laborite ja teatmematerjalidega
 
 #### Täiustatud
-- **README struktuur**: AI arendaja fookusega, sisaldades 45% kogukonna huvi andmeid Microsoft Foundry Discordist
-- **Õppeteed**: Pühendatud AI arendaja teekond koos traditsiooniliste õppeteedega õpilastele ja DevOps inseneridele
-- **Malli soovitused**: Esiletõstetud AI mallid nagu azure-search-openai-demo, contoso-chat ja openai-chat-app-quickstart
-- **Kogukonna integratsioon**: Täiustatud Discord kogukonna tugi AI-spetsiifiliste kanalite ja aruteludega
+- **README ülesehitus**: Tehisintellekti arendajatele suunatud; Microsoft Foundry Discordi kogukonna huviandmeid on 45%
+- **Õpiteed**: Õpilaste ja DevOpsi inseneride tavapäraste õpiteede kõrval on nüüd eraldi teekond tehisintellekti arendajatele
+- **Mallide soovitused**: Esiletõstetud tehisintellekti mallid, sealhulgas azure-search-openai-demo, contoso-chat ja openai-chat-app-quickstart
+- **Kogukonna lõimimine**: Täiustatud Discordi kogukonna tugi tehisintellektile pühendatud kanalite ja aruteludega
 
-#### Turvalisus & tootmisküpsus
-- **Hallatud identiteedi mustrid**: AI-spetsiifilised autentimis- ja turvakonfiguratsioonid
-- **Kuluoptimeerimine**: Märkide kasutuse jälgimine ja eelarvete kontroll AI töökoormustele
-- **Mitme regiooni juurutus**: Globaalse AI rakenduse juurutusstrateegiad
-- **Jõudluse jälgimine**: AI-spetsiifilised mõõdikud ja Application Insights integratsioon
+#### Turvalisus ja tootmiskesksus
+- **Hallatava identiteedi mustrid**: Tehisintellektipõhised autentimis- ja turbekonfiguratsioonid
+- **Kulude optimeerimine**: Tehisintellekti töökoormuste tokenikasutuse jälgimine ja eelarvehaldus
+- **Mitme piirkonna juurutamine**: Tehisintellektirakenduste üleilmse juurutamise strateegiad
+- **Jõudluse jälgimine**: Tehisintellektipõhised mõõdikud ja Application Insightsi lõimimine
 
 #### Dokumentatsiooni kvaliteet
-- **Lineaarne kursuse struktuur**: Loogiline edenemine algajast kuni täiustatud AI juurutusmustriteni
-- **Kinnitatud URL-id**: Kõik välised hoidla lingid on kontrollitud ja ligipääsetavad
-- **Täpne viitamine**: Kõigi sise-dokumentatsiooni linkide valideerimine ja töökorras olek
-- **Tootmisküps**: Ettevõtte juurutusmustrid koos reaalse elu näidetega
+- **Lineaarne kursuse ülesehitus**: Loogiline areng algtasemelt täiustatud tehisintellekti juurutusmustriteni
+- **Kontrollitud URL-id**: Kõik välised hoidlate lingid kontrolliti ja need on kättesaadavad
+- **Täielik teatmematerjal**: Kõik sisemised dokumentatsiooni lingid kontrolliti ja need toimivad
+- **Valmis tootmiskeskkonnaks**: Ettevõtetele mõeldud juurutusmustrid koos tegeliku elu näidetega
 
 ### [v2.0.0] - 2025-09-09
 
-#### Peamised muudatused - hoidla struktuuri ja professionaalse täiustamise ümberkorraldus
-**See versioon tähistab hoidla struktuuri ja sisu esituse olulist uuendust.**
+#### Suured muudatused – hoidla ümberkorraldamine ja professionaalsemaks muutmine
+**See versioon kujutab endast hoidla struktuuri ja sisu esituse põhjalikku uuendamist.**
 
 #### Lisatud
-- **Struktureeritud õppe raamistik**: Kõik dokumentatsiooni lehed sisaldavad nüüd Sissejuhatus, Õpieesmärgid ja Õpiväljundid osi
-- **Navigeerimissüsteem**: Lisatud Eelmine/Järgmine õppetükk lingid kogu dokumentatsiooni ulatuses suunatud õppe edenemise jaoks
-- **Õppematerjal**: Ulatuslik study-guide.md koos õpieesmärkide, harjutuste ja hindamisvahenditega
-- **Professionaalne esitlus**: Kõik emotikonid eemaldatud parema ligipääsetavuse ja professionaalse välimuse tagamiseks
-- **Täiendatud sisustruktuur**: Õppematerjalide parema korralduse ja sujuvuse saavutamine
+- **Struktureeritud õpperaamistik**: Kõik dokumentatsiooni lehed sisaldavad nüüd jaotisi „Sissejuhatus”, „Õpieesmärgid” ja „Õpitulemused”
+- **Navigeerimissüsteem**: Lisati eelmise/ja järgmise õppetunni lingid kogu dokumentatsiooni, et õppija saaks juhendatud viisil edasi liikuda
+- **Õppematerjal**: Põhjalik study-guide.md õpieesmärkide, praktiliste harjutuste ja hindamismaterjalidega
+- **Professionaalne esitlus**: Juurdepääsetavuse ja professionaalse väljanägemise parandamiseks eemaldati kõik emotikonid
+- **Täiustatud sisu struktuur**: Õppematerjalide korraldust ja voogu parandati
 
 #### Muudetud
-- **Dokumentatsiooni vorming**: Kõik dokumentatsioonistandardid ühtlustatud õppimisele keskenduva struktuuriga
-- **Navigeerimisvoog**: Laiendatud loogilist edenemist kogu õppematerjali ulatuses
-- **Sisu esitlus**: Eemaldatud dekoratiivsed elemendid, eelistades selget ja professionaalset vormindust
-- **Linkide struktuur**: Uuendatud kõik siseviited, et toetada uut navigeerimissüsteemi
+- **Dokumentatsiooni vorming**: Kogu dokumentatsioon ühtlustati, kasutades järjepidevat õppimisele keskenduvat ülesehitust
+- **Navigeerimisvoog**: Kõigis õppematerjalides rakendati loogilist edenemisjärjestust
+- **Sisu esitlus**: Selge ja professionaalse vorminduse huvides eemaldati dekoratiivsed elemendid
+- **Linkide struktuur**: Kõiki siselinke uuendati uue navigeerimissüsteemi toetamiseks
 
-#### Parandatud
-- **Ligipääsetavus**: Eemaldatud emotikonide sõltuvused paremaks ekraanilugerite ühilduvuseks
-- **Professionaalne välimus**: Puhtad, akadeemilise stiiliga esitlused sobivad ettevõtte õppimiseks
-- **Õppimiskogemus**: Struktureeritud lähenemine, selgete eesmärkide ja väljunditega iga õppetunni puhul
-- **Sisu korraldus**: Paranenud loogiline vool ja ühendused seotud teemade vahel
+#### Täiustatud
+- **Juurdepääsetavus**: Ekraanilugejatega parema ühilduvuse tagamiseks eemaldati sõltuvus emotikonidest
+- **Professionaalne välimus**: Puhas, akadeemilises stiilis esitlus, mis sobib ettevõtetes õppimiseks
+- **Õppimiskogemus**: Struktureeritud lähenemine, kus iga õppetunni eesmärgid ja tulemused on selgelt määratletud
+- **Sisu korraldus**: Seotud teemade loogilisem järjestus ja parem seostatus
 
 ### [v1.0.0] - 2025-09-09
 
-#### Esialgne väljaanne - Kõikehõlmav AZD õppimise hoidla
+#### Esialgne väljalase – põhjalik AZD õppehoidla
 
 #### Lisatud
 - **Põhidokumentatsiooni struktuur**
-  - Täielik juhend algajatele
-  - Ulatuslik dokumentatsioon juurutuste ja provisioning’i kohta
-  - Detailne tõrkeotsingu ja silumise juhendus
-  - Enne juurutust valideerimise tööriistad ja protseduurid
+  - Täielik alustamisjuhendite sari
+  - Põhjalik juurutamise ja ressursside ettevalmistamise dokumentatsioon
+  - Üksikasjalikud tõrkeotsingu materjalid ja silumisjuhendid
+  - Juurutamiseelsed valideerimistööriistad ja protseduurid
 
-- **Alustamisosa**
-  - AZD põhialused: põhimõisted ja terminoloogia
-  - Paigaldusjuhend: platvormispetsiifilised seadistusinstruktsioonid
-  - Konfiguratsiooni juhend: keskkonna seadistus ja autentimine
-  - Esimene projekt: samm-sammuline praktiline juhend
+- **Alustamismoodul**
+  - AZD alused: põhimõisted ja terminoloogia
+  - Installijuhend: platvormipõhised häälestusjuhised
+  - Konfiguratsioonijuhend: keskkonna häälestamine ja autentimine
+  - Esimese projekti õpetus: praktiline samm-sammuline õpe
 
-- **Juurutus- ja provisioning osa**
-  - Juurutusjuhend: täielik töövoo dokumentatsioon
-  - Provisioning juhend: infrastruktuur koodina Bicep abil
-  - Parimad tavad tootmise juurutusteks
-  - Mitme-teenuse arhitektuuri mustrid
+- **Juurutamise ja ressursside ettevalmistamise moodul**
+  - Juurutusjuhend: täieliku töövoo dokumentatsioon
+  - Ressursside ettevalmistamise juhend: taristu koodina Bicepiga
+  - Tootmiskeskkonda juurutamise head tavad
+  - Mitme teenusega arhitektuurimustrid
 
-- **Enne juurutust valideerimise osa**
-  - Mahuplaanimine: Azure ressursside saadavuse valideerimine
-  - SKU valik: ulatuslik teenuse taseme juhend
-  - Eelpõhivaatlused: automatiseeritud valideerimisskriptid (PowerShell ja Bash)
-  - Kuluarvutuse ja eelarve planeerimise tööriistad
+- **Juurutamiseelse valideerimise moodul**
+  - Võimsuse planeerimine: Azure'i ressursside saadavuse valideerimine
+  - SKU valimine: põhjalikud juhised teenusetaseme valimiseks
+  - Käivituseelsed kontrollid: automatiseeritud valideerimisskriptid (PowerShell ja Bash)
+  - Kulude hindamise ja eelarve planeerimise tööriistad
 
-- **Tõrkeotsingu osa**
-  - Levinud probleemid: sagedasemad probleemid ja lahendused
-  - Silumise juhend: süsteemsed tõrkeotsingu meetodid
-  - Täiustatud diagnostikatehnikad ja tööriistad
+- **Tõrkeotsingu moodul**
+  - Levinud probleemid: sageli ette tulevad tõrked ja nende lahendused
+  - Silumisjuhend: süstemaatilised tõrkeotsingu meetodid
+  - Täiustatud diagnostikatehnikad ja -tööriistad
   - Jõudluse jälgimine ja optimeerimine
 
-- **Vahendid ja viited**
-  - Käsurea abileht: kiire viide olulistele käskudele
-  - Sõnastik: ulatuslik terminite ja lühendite määratlus
-  - KKK: detailne vastus sagedastele küsimustele
-  - Välised ressursid ja kogukonna ühendused
+- **Ressursid ja teatmematerjalid**
+  - Käskude spikker: oluliste käskude kiirviide
+  - Sõnastik: põhjalikud terminite ja lühendite selgitused
+  - KKK: üksikasjalikud vastused levinud küsimustele
+  - Väliste ressursside lingid ja kogukonna kontaktid
 
 - **Näited ja mallid**
-  - Lihtne veebi rakenduse näide
+  - Lihtsa veebirakenduse näide
   - Staatilise veebisaidi juurutusmall
-  - Konteineripõhise rakenduse konfiguratsioon
-  - Andmebaasi integratsiooni mustrid
+  - Konteinerrakenduse konfiguratsioon
+  - Andmebaasi lõimimise mustrid
   - Mikroteenuste arhitektuuri näited
-  - Serverivabad funktsioonide rakendused
+  - Serverita funktsioonide teostused
 
-#### Omadused
-- **Mitme platvormi tugi**: Windows, macOS ja Linux paigaldus- ja seadistusjuhendid
-- **Mitmed oskustasemed**: Sisu kavandatud õpilastest kuni professionaalsete arendajateni
-- **Praktiline fookus**: Praktikapõhised näited ja reaalsed stsenaariumid
-- **Kõikehõlmav katvus**: Alates põhimõistetest kuni täiustatud ettevõtte mustriteni
-- **Turvalisuse esiplaanile seadmine**: Turvalisuse parimad tavad integreeritud kogu jooksul
-- **Kuluoptimeerimine**: Juhised kulutõhusate juurutuste ja ressursside haldamise kohta
+#### Funktsioonid
+- **Mitme platvormi tugi**: Windowsi, macOS-i ja Linuxi installi- ja konfiguratsioonijuhendid
+- **Erinevatele oskustasemetele**: Sisu on mõeldud nii õpilastele kui ka professionaalsetele arendajatele
+- **Praktiline fookus**: Praktilised näited ja tegeliku elu stsenaariumid
+- **Põhjalik käsitlus**: Algmõistetest täiustatud ettevõttetaseme mustriteni
+- **Turvalisus esikohal**: Head turbetavad on lõimitud kogu materjali ulatuses
+- **Kulude optimeerimine**: Juhised kulutõhusate juurutuste ja ressursside haldamiseks
 
 #### Dokumentatsiooni kvaliteet
-- **Detailsemad koodinäited**: Praktilised, testitud koodinäited
-- **Samm-sammult juhised**: Selged, rakendatavad juhised
-- **Kõikehõlmav vigade käsitlemine**: Levinud probleemide tõrkeotsing
-- **Parimate tavade integreerimine**: Tööstusstandardid ja soovitused
-- **Versioonide ühilduvus**: Ajakohane Azure teenuste ja azd funktsioonidega
+- **Üksikasjalikud koodinäited**: Praktilised ja testitud koodinäited
+- **Samm-sammulised juhised**: Selged ja rakendatavad juhised
+- **Põhjalik tõrgete käsitlemine**: Levinud probleemide tõrkeotsing
+- **Heade tavade lõimimine**: Valdkonna standardid ja soovitused
+- **Versioonide ühilduvus**: Ajakohane uusimate Azure'i teenuste ja azd funktsioonidega
 
 ## Kavandatud tulevased täiustused
 
 ### Versioon 3.1.0 (Kavandatud)
-#### AI platvormi laiendus
-- **Mitme mudeli tugi**: Integreerimismustrid Hugging Face, Azure Machine Learning ja kohandatud mudelite jaoks
-- **AI agentide raamistikud**: Mallid LangChain, Semantic Kernel ja AutoGen juurutusteks
-- **Täiustatud RAG mustrid**: Vektorandmebaasi võimalused Azure AI Search’i kõrval (Pinecone, Weaviate jne)
-- **AI jälgitavus**: Täiustatud monitorimine mudeli jõudluse, märkide kasutuse ja vastuste kvaliteedi kohta
+#### Tehisintellekti platvormi laiendamine
+- **Mitme mudeli tugi**: Lõimimismustrid Hugging Face'i, Azure Machine Learningu ja kohandatud mudelite jaoks
+- **Tehisintellekti agendiraamistikud**: Mallid LangChaini, Semantic Kerneli ja AutoGeni juurutamiseks
+- **Täiustatud RAG-mustrid**: Vektoriandmebaaside valikud lisaks Azure AI Searchile (Pinecone, Weaviate jne)
+- **Tehisintellekti jälgitavus**: Täiustatud jälgimine mudeli jõudluse, tokenikasutuse ja vastuste kvaliteedi jaoks
 
 #### Arendajakogemus
-- **VS Code laiendus**: Integreeritud AZD + Microsoft Foundry arenduskogemus
-- **GitHub Copilot integratsioon**: AI abistatud AZD mallide genereerimine
-- **Interaktiivsed juhendid**: Praktilised kodeerimisharjutused koos automatiseeritud valideerimisega AI stsenaariumide jaoks
-- **Video sisu**: Lisatuutorid visuaalsetele õppijatele AI juurutustele keskendudes
+- **VS Code'i laiendus**: AZD ja Microsoft Foundry lõimitud arenduskogemus
+- **GitHub Copiloti lõimimine**: Tehisintellekti abil AZD mallide loomine
+- **Interaktiivsed õpetused**: Praktilised kodeerimisharjutused koos tehisintellektistsenaariumide automaatse valideerimisega
+- **Videosisu**: Täiendavad videoõpetused visuaalsetele õppijatele, keskendudes tehisintellekti juurutamisele
 
 ### Versioon 4.0.0 (Kavandatud)
-#### Ettevõtte AI mustrid
-- **Juhtimismudel**: AI mudelite haldus, järgimine ja auditeerimisteed
-- **Mitme üürnikuga AI**: Mustrid mitme kliendi teenindamiseks isoleeritud AI teenustega
-- **Edge AI juurutus**: Integratsioon Azure IoT Edge ja konteinerite juurutustega
-- **Hübriidpilve AI**: Mitme pilve ja hübriidjuurutusmustrite toetamine AI töökoormustele
+#### Ettevõtete tehisintellektimustrid
+- **Juhtimisraamistik**: Tehisintellekti mudelite juhtimine, nõuetele vastavus ja auditeerimisjäljed
+- **Mitme rentnikuga tehisintellekt**: Mustrid mitme kliendi teenindamiseks isoleeritud tehisintellektiteenustega
+- **Servatehisintellekti juurutamine**: Lõimimine Azure IoT Edge'i ja konteinerintsidentidega
+- **Hübriidpilve tehisintellekt**: Tehisintellekti töökoormuste mitmikpilve- ja hübriidjuurutuse mustrid
 
 #### Täiustatud funktsioonid
-- **AI torujuhtme automatiseerimine**: MLOps integratsioon Azure Machine Learning torujuhtmetega
-- **Täiustatud turvalisus**: Nullusaldusmustrid, privaatotsad ja täiustatud ohutõrje
-- **Jõudluse optimeerimine**: Täiustatud häälestus- ja skaleerimisstrateegiad suure läbilaskevõimega AI rakendustele
-- **Globaalse levitamise**: Sisu edastamine ja edge-vahemälu mustrid AI rakendustele
+- **Tehisintellekti töövoogude automatiseerimine**: MLOpsi lõimimine Azure Machine Learningu töövoogudega
+- **Täiustatud turvalisus**: Nullusaldusmustrid, privaatlõpp-punktid ja täiustatud ohukaitse
+- **Jõudluse optimeerimine**: Täiustatud häälestus- ja skaleerimisstrateegiad suure läbilaskevõimega tehisintellektirakendustele
+- **Üleilmne levitamine**: Tehisintellektirakenduste sisu edastamise ja servavahemällu salvestamise mustrid
 
-### Versioon 3.0.0 (Kavandatud) - Üle trükitud praeguse väljalasuga
-#### Kavandatud lisandused - Nüüd rakendatud versioonis v3.0.0
-- ✅ **AI-keskne sisu**: Täielik Microsoft Foundry integratsioon (Lõpetatud)
-- ✅ **Interaktiivsed juhendid**: Praktiline AI töötuba labor (Lõpetatud)
-- ✅ **Täiustatud turvamoodul**: AI-spetsiifilised turvamustrid (Lõpetatud)
-- ✅ **Jõudluse optimeerimine**: AI töökoormuste häälestusstrateegiad (Lõpetatud)
+### Versioon 3.0.0 (Kavandatud) – Asendatud praeguse väljalaskega
+#### Kavandatud täiendused – nüüd v3.0.0-s teostatud
+- ✅ **Tehisintellektikeskne sisu**: Põhjalik Microsoft Foundry lõimimine (Valmis)
+- ✅ **Interaktiivsed õpetused**: Praktiline tehisintellekti töötoa labor (Valmis)
+- ✅ **Täiustatud turvalisuse moodul**: Tehisintellektipõhised turvalisusmustrid (Valmis)
+- ✅ **Jõudluse optimeerimine**: Tehisintellekti töökoormuste häälestamise strateegiad (Valmis)
 
-### Versioon 2.1.0 (Kavandatud) - Osaliselt rakendatud versioonis v3.0.0
-#### Väiksemad täiustused - Mõned lõpetatud praeguses versioonis
-- ✅ **Täiendavad näited**: AI-keskse juurutusstsenaariumid (Lõpetatud)
-- ✅ **Laiendatud KKK**: AI-spetsiifilised küsimused ja tõrkeotsing (Lõpetatud)
-- **Tööriistade integratsioon**: Täiustatud IDE ja redaktori integratsioonijuhendid
-- ✅ **Jälgimise laiendus**: AI-spetsiifilised jälgimis- ja häiremustrid (Lõpetatud)
+### Versioon 2.1.0 (Kavandatud) – Osaliselt teostatud versioonis v3.0.0
+#### Väiksemad täiustused – osa neist valmis praeguses väljalaskes
+- ✅ **Täiendavad näited**: Tehisintellektikesksed juurutusstsenaariumid (Valmis)
+- ✅ **Laiendatud KKK**: Tehisintellektipõhised küsimused ja tõrkeotsing (Valmis)
+- **Tööriistade lõimimine**: Täiustatud IDE ja tekstiredaktori lõimimise juhendid
+- ✅ **Jälgimise laiendamine**: Tehisintellektipõhised jälgimis- ja teavitusmustrid (Valmis)
 
-#### Endiselt kavandatud tulevaseks väljaandeks
-- **Mobiilisõbralik dokumentatsioon**: Vastuvõtlik kujundus mobiiliõppe jaoks
-- **Võimalus töötada võrguühenduseta**: Allalaaditavad dokumentatsioonipaketid
-- **Täiustatud IDE integratsioon**: VS Code laiendus AZD + AI töövoogude jaoks
-- **Kogukonna juhtpaneel**: Reaalajas kogukonna mõõdikud ja panuse jälgimine
+#### Kavandatud tulevaseks väljalaskeks
+- **Mobiilisõbralik dokumentatsioon**: Mobiilseadmetes õppimiseks kohanduv kujundus
+- **Võrguühenduseta juurdepääs**: Allalaaditavad dokumentatsioonipaketid
+- **Täiustatud IDE lõimimine**: VS Code'i laiendus AZD ja tehisintellekti töövoogude jaoks
+- **Kogukonna juhtpaneel**: Kogukonna mõõdikud ja kaastööde jälgimine reaalajas
 
-## Panustamine muudatuslogisse
+## Muudatuste logisse panustamine
 
-### Muudatuste teatamine
-Kui panustate sellesse hoidla, siis palun veenduge, et muudatuslogi kirjed sisaldavad:
+### Muudatustest teatamine
+Sellesse hoidlasse panustades veenduge, et muudatuste logi kirjed sisaldaksid järgmist:
 
-1. **Versiooni number**: Vastavalt semantilisele versioonihaldusele (peamine.väike.parandus)
-2. **Kuupäev**: Väljalaske või uuenduskuupäev vormingus AAAA-KK-PP
+1. **Versiooninumber**: Semantilise versioonimise järgi (major.minor.patch)
+2. **Kuupäev**: Väljalaske või uuendamise kuupäev vormingus YYYY-MM-DD
 3. **Kategooria**: Lisatud, Muudetud, Aegunud, Eemaldatud, Parandatud, Turvalisus
-4. **Selge kirjeldus**: Lühike ja konkreetne muudatuse kirjeldus
-5. **Mõjuhinnang**: Kuidas muudatused mõjutavad olemasolevaid kasutajaid
+4. **Selge kirjeldus**: Lühike kirjeldus tehtud muudatustest
+5. **Mõju hinnang**: Kuidas muudatused mõjutavad olemasolevaid kasutajaid
 
 ### Muudatuste kategooriad
 
 #### Lisatud
-- Uued funktsioonid, dokumentatsiooni osad või võimekused
-- Uued näited, mallid või õpperessursid
+- Uued funktsioonid, dokumentatsiooni jaotised või võimalused
+- Uued näited, mallid või õppematerjalid
 - Täiendavad tööriistad, skriptid või utiliidid
 
 #### Muudetud
-- Muudatused olemasolevates funktsioonides või dokumentatsioonis
-- Uuendused selguse või täpsuse parandamiseks
-- Sisu või korralduse ümberkujundamine
+- Olemasolevate funktsioonide või dokumentatsiooni muudatused
+- Täpsuse või selguse parandamiseks tehtud uuendused
+- Sisu või korralduse ümberstruktureerimine
 
 #### Aegunud
-- Funktsioonid või lähenemised, mida järkjärgult kaotatakse
-- Dokumentatsiooni osad, mis on planeeritud eemaldamiseks
-- Meetodid, millel on paremad alternatiivid
+- Funktsioonid või lähenemisviisid, mille kasutamine lõpetatakse järk-järgult
+- Dokumentatsiooni jaotised, mis on kavas eemaldada
+- Meetodid, millele on paremad alternatiivid
 
 #### Eemaldatud
 - Funktsioonid, dokumentatsioon või näited, mis pole enam asjakohased
-- Aegunud või aegunud lähenemised
-- Liigne või koondatud sisu
+- Aegunud teave või vananenud lähenemisviisid
+- Ülearune või koondatud sisu
 
 #### Parandatud
-- Parandused dokumentatsiooni või koodi vigades
-- Teatatud probleemide või vigade lahendused
-- Täpsuse või funktsionaalsuse parandused
+- Dokumentatsiooni või koodi vigade parandused
+- Teatatud probleemide lahendamine
+- Täpsuse või funktsionaalsuse täiustused
 
 #### Turvalisus
-- Turvaseotud täiustused või parandused
-- Turvalise töökorra parimate tavade uuendused
-- Turvaaukude lahendused
+- Turvalisusega seotud täiustused või parandused
+- Turvalisuse heade tavade uuendused
+- Turvanõrkuste kõrvaldamine
 
-### Semantilise versioonihalduse juhised
+### Semantilise versioonimise juhised
 
-#### Peamine versioon (X.0.0)
-- Murdelised muudatused, mis nõuavad kasutajate tegevust
-- Olulised sisu või korralduse ümberkorraldused
-- Muudatused, mis muudavad põhimeetodit või lähenemist
+#### Põhiversioon (X.0.0)
+- Muudatused, mis nõuavad kasutajalt tegevust
+- Sisu või struktuuri oluline ümberkorraldamine
+- Muudatused, mis muudavad põhimõttelist lähenemisviisi või metoodikat
 
-#### Väike versioon (X.Y.0)
-- Uued funktsioonid või sisulised täiendused
-- Täiustused, mis tagavad varasema ühilduvuse
-- Täiendavad näited, tööriistad või ressursid
+#### Väiksem versioon (X.Y.0)
+- Uued funktsioonid või lisatud sisu
+- Täiustused, mis säilitavad tagasiühilduvuse
+- Lisanäited, tööriistad või ressursid
 
-#### Parandusversioon (X.Y.Z)
-- Veaparandused ja korrektsioonid
-- Väiksemad täiustused olemasolevale sisule
-- Selgitused ja väiksemad parandused
+#### Paikversioon (X.Y.Z)
+- Veaparandused ja parandused
+- Olemasoleva sisu väikesed täiustused
+- Täpsustused ja väikesed täiustused
 
 ## Kogukonna tagasiside ja ettepanekud
 
-Julgustame aktiivselt kogukonna tagasisidet selle õppeallika täiustamiseks:
+Julgustame aktiivselt kogukonna tagasisidet, et seda õppematerjali täiustada:
 
-### Kuidas anda tagasisidet
-- **GitHub probleemid**: Teata probleemidest või soovita täiustusi (AI-spetsiifilised probleemid on teretulnud)
-- **Discord arutelud**: Jaga ideid ja osale Microsoft Foundry kogukonnas
-- **Pull request’id**: Panusta otseseid täiustusi sisule, eriti AI mallidele ja juhenditele
-- **Microsoft Foundry Discord**: Osale #Azure kanalil AZD + AI aruteludes
-- **Kogukonna foorumid**: Osale laiemates Azure arendajate aruteludes
+### Kuidas tagasisidet anda
+- **GitHubi probleemid**: Teata probleemidest või soovita täiustusi (AI-ga seotud probleemid on teretulnud)
+- **Discordi arutelud**: Jaga ideid ja osale Microsoft Foundry kogukonna aruteludes
+- **Pull-päringud**: Aita sisu vahetult täiustada, eriti AI-mallide ja juhendite osas
+- **Microsoft Foundry Discord**: Osale #Azure'i kanal AZD + AI aruteludeks
+- **Kogukonna foorumid**: Osale laiemates Azure'i arendajate aruteludes
 
 ### Tagasiside kategooriad
-- **AI sisu täpsus**: Parandused AI teenuste integratsiooni ja juurutuse infole
-- **Õppimiskogemus**: Soovitused AI arendajate õppimise parema voolu saavutamiseks
-- **Puuduv AI sisu**: Taotlused täiendavate AI mallide, mustrite või näidete järele
-- **Ligipääsetavus**: Täiustused mitmekesiste õpivajaduste jaoks
-- **AI tööriistade integratsioon**: Soovitused parema AI arendusvoo integreerimise jaoks
-- **Tootmise AI mustrid**: Ettevõtte AI juurutusskeemide taotlused
+- **AI-sisu täpsus**: AI-teenuste integreerimist ja juurutamist puudutava teabe parandused
+- **Õppimiskogemus**: Ettepanekud AI-arendajate õpiteekonna täiustamiseks
+- **Puuduv AI-sisu**: Taotlused täiendavate AI-mallide, mustrite või näidete lisamiseks
+- **Juurdepääsetavus**: Täiustused erinevate õppimisvajaduste toetamiseks
+- **AI-tööriistade integreerimine**: Ettepanekud AI-arenduse töövoo paremaks integreerimiseks
+- **AI tootmiskeskkonnas kasutamise mustrid**: Taotlused ettevõtetele mõeldud AI juurutusmustrite lisamiseks
 
-### Vastuse kohustus
-- **Probleemide vastamine**: Teatatud probleemidele vastatakse 48 tunni jooksul
-- **Funktsioonisoovid**: Hinnatakse nädalaga
-- **Kogukonna panused**: Läbitakse nädalaga
-- **Turvaprioriteedid**: Kohene prioriteet ja kiirendatud reageerimine
+### Vastamiskohustus
+- **Probleemidele reageerimine**: Teatatud probleemidele vastatakse 48 tunni jooksul
+- **Funktsioonitaotlused**: Hindamine ühe nädala jooksul
+- **Kogukonna kaastööd**: Läbivaatamine ühe nädala jooksul
+- **Turbeprobleemid**: Kohene prioriteet ja kiirendatud reageerimine
 
 ## Hooldusgraafik
 
-### Regulaarne uuendamine
-- **Igakuised ülevaated**: Sisu täpsuse ja linkide valideerimine
-- **Kvartaliuuendused**: Suured sisulised lisandused ja täiustused
-- **Poolaasta ülevaated**: Ulatuslik ümberkorraldus ja täiustamine
-- **Aastased väljaanded**: Põhiversiooni uuendused märkimisväärsete täiustustega
+### Regulaarsed uuendused
+- **Igakuised ülevaatused**: Sisu täpsuse kontroll ja linkide valideerimine
+- **Kvartaliuuendused**: Olulised sisulised täiendused ja täiustused
+- **Poolaastaülevaatused**: Põhjalik ümberkorraldamine ja täiustamine
+- **Iga-aastased väljalasked**: Oluliste täiustustega suuremate versioonide uuendused
 
-### Jälgimine ja kvaliteedi tagamine
-- **Automatiseeritud testimine**: Koodi näidete ja linkide regulaarne valideerimine
-- **Kogukonna tagasiside integreerimine**: Kasutajate ettepanekute regulaarne kaasamine
-- **Tehnoloogia uuendused**: Viimaste Azure teenuste ja azd väljaannetega kooskõlas
-- **Juurdepääsetavuse auditid**: Regulaarne ülevaade kaasavate disaini põhimõtete kohta
+### Seire ja kvaliteedi tagamine
+- **Automatiseeritud testimine**: Koodinäidete ja linkide regulaarne valideerimine
+- **Kogukonna tagasiside arvestamine**: Kasutajate ettepanekute regulaarne kaasamine
+- **Tehnoloogiauuendused**: Kooskõla uusimate Azure'i teenuste ja azd väljalasetega
+- **Juurdepääsetavuse auditid**: Kaasava disaini põhimõtete regulaarne ülevaatus
 
-## Versioonide toetuspoliitika
+## Versioonide tugipoliitika
 
 ### Praeguse versiooni tugi
-- **Viimane suurem versioon**: Täielik tugi regulaarselt uuendustega
-- **Eelmine suurem versioon**: Turvauuendused ja kriitilised parandused 12 kuu jooksul
-- **Pärandversioonid**: Ainult kogukonna tugi, ametlikke uuendusi ei ole
+- **Uusim suurversioon**: Täielik tugi koos regulaarsete uuendustega
+- **Eelmine suurversioon**: Turbeuuendused ja kriitilised parandused 12 kuu jooksul
+- **Pärandversioonid**: Ainult kogukonna tugi, ametlikke uuendusi ei tehta
 
-### Migratsiooni juhised
-Suurte versioonide väljaandmisel pakume:
-- **Migratsiooni juhendid**: Samm-sammult üleminekuinstruktsioonid
-- **Ühilduvuse märkused**: Üksikasjad katkestavate muudatuste kohta
-- **Tööriistade tugi**: Skriptid või tööriistad migratsiooni abistamiseks
-- **Kogukonna tugi**: Pühendatud foorumid migratsiooniküsimustele
+### Üleviimise juhised
+Suurversioonide väljalaskmisel pakume järgmist:
+- **Üleviimisjuhendid**: Samm-sammulised üleminekujuhised
+- **Ühilduvuse märkused**: Üksikasjad ühildumatute muudatuste kohta
+- **Tööriistade tugi**: Üleviimist hõlbustavad skriptid või utiliidid
+- **Kogukonna tugi**: Üleviimisega seotud küsimuste jaoks mõeldud foorumid
 
 ---
 
 **Navigeerimine**
 - **Eelmine õppetund**: [Õppejuhend](resources/study-guide.md)
-- **Järgmine õppetund**: Tagasi [põhijuhendisse](README.md)
+- **Järgmine õppetund**: Naase lehele [Peamine README](README.md)
 
-**Ole kursis**: Vaatle seda hoidlat, et saada teateid uute väljaannete ja õppematerjalide oluliste uuenduste kohta.
+**Hoia end kursis**: Jälgi seda repositooriumi, et saada teateid õppematerjalide uute väljalasete ja oluliste uuenduste kohta.
 
 ---
 

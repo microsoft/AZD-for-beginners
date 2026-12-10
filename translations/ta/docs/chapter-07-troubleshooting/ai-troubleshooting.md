@@ -1,28 +1,30 @@
-# AI-சார்ந்த பிழைத் தீர்வு வழிகாட்டி
+# AI-க்கான சரிசெய்தல் வழிகாட்டி
 
 **அத்தியாய வழிசெலுத்தல்:**
-- **📚 பாடநெறி முகப்பு**: [AZD தொடக்கம்](../../README.md)
-- **📖 தற்போதைய அத்தியாயம்**: அத்தியாயம் 7 - பிரச்சனை தீர்வு மற்றும் பிழை நீக்குதல்
-- **⬅️ முந்தையது**: [பிழை நீக்க வழிகாட்டி](debugging.md)
+- **📚 பாடநெறி முகப்பு**: [தொடக்கநிலையாளர்களுக்கான AZD](../../README.md)
+- **📖 தற்போதைய அத்தியாயம்**: அத்தியாயம் 7 - சரிசெய்தலும் பிழைத்திருத்தமும்
+- **⬅️ முந்தையது**: [பிழைத்திருத்த வழிகாட்டி](debugging.md)
 - **➡️ அடுத்த அத்தியாயம்**: [அத்தியாயம் 8: உற்பத்தி மற்றும் நிறுவன வடிவங்கள்](../chapter-08-production/production-ai-practices.md)
-- **🤖 தொடர்புடையது**: [அத்தியாயம் 2: AI-முதன்மை அபிவிருத்தி](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 தொடர்புடையவை**: [அத்தியாயம் 2: AI-முதன்மை மேம்பாடு](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-இந்த விரிவான பிழைத் தீர்க்கும் வழிகாட்டி AZD மூலம் AI தீர்வுகளை அமைக்கும் போது ஏற்படும் பொதுவான பிரச்சனைகளை அணுகுகிறது, மேலும் Azure AI சேவைகளுக்கு தொடர்புடைய தீர்வுகள் மற்றும் பிழை நீக்க தொழில்நுட்பங்களை வழங்குகிறது.
+AZD மூலம் AI தீர்வுகளைப் பயன்படுத்தும்போது ஏற்படும் பொதுவான சிக்கல்களுக்கான தீர்வுகளையும், Azure AI சேவைகளுக்கான குறிப்பிட்ட பிழைத்திருத்த நுட்பங்களையும் இந்த விரிவான சரிசெய்தல் வழிகாட்டி வழங்குகிறது.
+
+> **வரம்பு:** கட்டளைகளில் எடுத்துக்காட்டு வளப் பெயர்கள் பயன்படுத்தப்பட்டுள்ளன; அவற்றை மாற்றி, சரியான சந்தாவைத் தேர்ந்தெடுக்கவும். Bicep தொகுதிகள் ஏற்கனவே உள்ள வார்ப்புருவுடன் இணைக்க வேண்டிய துண்டுகள்; தனித்துப் பயன்படுத்தக்கூடிய வரிசைப்படுத்தல்கள் அல்ல. Python குறியீட்டுத் துணுக்குகளுக்குக் குறிப்பிடப்பட்ட SDK-களும் பயன்பாட்டு உள்ளமைவும் தேவை. இந்த மதிப்பாய்வுக்காக Azure-இல் நேரடி வரிசைப்படுத்தல் எதுவும் மேற்கொள்ளப்படவில்லை.
 
 ## உள்ளடக்க அட்டவணை
 
-- [Microsoft Foundry மாதிரிகள் சேவை பிரச்சனைகள்](#azure-openai-service-issues)
-- [Azure AI தேடல் பிரச்சனைகள்](#azure-ai-தேடல்-பிரச்சனைகள்)
-- [கண்டெய்னர் பயன்பாடுகள் (Container Apps) раз் ஆய்வு பிரச்சனைகள்](#container-apps-deployment-issues)
-- [அங்கீகாரம் மற்றும் அனுமதி பிழைகள்](#அங்கீகாரம்-மற்றும்-அனுமதி-பிழைகள்)
-- [மாதிரி அமர்வு (Model) தோல்விகள்](#மாதிரி-அமர்வு-தோல்விகள்)
-- [நிறைவு மற்றும் அளவீட்டு பிரச்சனைகள்](#செயல்திறன்-மற்றும்-அளவீட்டு-பிரச்சனைகள்)
-- [செலவுகள் மற்றும் கோட்டா நிர்வாகம்](#செலவுகள்-மற்றும்-கோட்டா-நிர்வாகம்)
-- [பிழைத் தடுப்பு கருவிகள் மற்றும் தொழில்நுட்பங்கள்](#பிழைத்-தடுப்பு-கருவிகள்-மற்றும்-தொழில்நுட்பங்கள்)
+- [Microsoft Foundry Models சேவைச் சிக்கல்கள்](#microsoft-foundry-models-service-issues)
+- [Azure AI Search சிக்கல்கள்](#azure-ai-search-problems)
+- [Container Apps வரிசைப்படுத்தல் சிக்கல்கள்](#container-apps-deployment-issues)
+- [அங்கீகாரம் மற்றும் அனுமதிப் பிழைகள்](#authentication-and-permission-errors)
+- [மாதிரி வரிசைப்படுத்தல் தோல்விகள்](#model-deployment-failures)
+- [செயல்திறன் மற்றும் அளவிடுதல் சிக்கல்கள்](#performance-and-scaling-issues)
+- [செலவு மற்றும் ஒதுக்கீட்டு மேலாண்மை](#cost-and-quota-management)
+- [பிழைத்திருத்தக் கருவிகளும் நுட்பங்களும்](#debugging-tools-and-techniques)
 
-## Microsoft Foundry மாதிரிகள் சேவை பிரச்சனைகள்
+## Microsoft Foundry Models சேவைச் சிக்கல்கள்
 
-### பிரச்சினை: தேர்ந்தெடுக்கப்பட்ட பிராந்தியத்தில் OpenAI சேவை கிடைக்கவில்லை
+### சிக்கல்: பிராந்தியத்தில் OpenAI சேவை கிடைக்கவில்லை
 
 **அறிகுறிகள்:**
 ```
@@ -30,35 +32,30 @@ Error: The requested resource type is not available in the location 'westus'
 ```
 
 **காரணங்கள்:**
-- தேர்ந்தெடுக்கப்பட்ட பிராந்தியத்தில் Microsoft Foundry மாதிரிகள் கிடைக்கவில்லை
-- முன்னுரிமைப்பட்ட பிராந்தியங்களில் கோட்டா முழுமையாக பயன்படுத்தப்பட்டுள்ளது
-- பிராந்திய திறன் கட்டுப்பாடுகள்
+- தேர்ந்தெடுத்த பிராந்தியத்தில் Microsoft Foundry Models கிடைக்கவில்லை
+- விருப்பமான பிராந்தியங்களில் ஒதுக்கீடு தீர்ந்துவிட்டது
+- பிராந்தியத் திறன் கட்டுப்பாடுகள்
 
 **தீர்வுகள்:**
 
-1. **பிராந்திய கிடைமையை சரிபார்க்கவும்:**
+1. **பிராந்தியக் கிடைப்பைச் சரிபார்க்கவும்:**
 ```bash
-# OpenAIக்கான கிடைக்கும் பிரதேசங்களை பட்டியலிடவும்
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **AZD கட்டமைப்பை புதுப்பிக்கவும்:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **AZD உள்ளமைவைப் புதுப்பிக்கவும்:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
-3. **மாற்று பிராந்தியங்களை பயன்படுத்தவும்:**
+3. **மாற்றுப் பிராந்தியங்களைப் பயன்படுத்தவும்:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -68,7 +65,7 @@ parameters:
 param openAiLocation string = 'eastus2'
 ```
 
-### பிரச்சினை: மாதிரி அமர்வு கோட்டா மீறப்பட்டது
+### சிக்கல்: மாதிரி வரிசைப்படுத்தல் ஒதுக்கீடு மீறப்பட்டது
 
 **அறிகுறிகள்:**
 ```
@@ -77,43 +74,37 @@ Error: Deployment failed due to insufficient quota
 
 **தீர்வுகள்:**
 
-1. **தற்போதைய கோட்டாவை சரிபார்க்கவும்:**
+1. **தற்போதைய ஒதுக்கீட்டைச் சரிபார்க்கவும்:**
 ```bash
-# கோட்டா பயன்பாட்டை சரிபார்க்கவும்
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **கோட்டா அதிகரிப்பை கோரவும்:**
-```bash
-# குவோட்டா உயர்விற்கு கோரிக்கை சமர்ப்பிக்கவும்
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **ஒதுக்கீட்டு அதிகரிப்பைக் கோரவும்:**
+பாதிக்கப்பட்ட சந்தா, பிராந்தியம், மாதிரி மற்றும் வரிசைப்படுத்தல் வகைக்கான Foundry போர்ட்டலின் ஒதுக்கீட்டு மேலாண்மை பணிச்செயல்முறையைப் பயன்படுத்தவும். பார்க்கவும் [அதிகாரப்பூர்வ ஒதுக்கீட்டு வழிகாட்டுதலை](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). VM ஒதுக்கீட்டுக் கோரிக்கை மாதிரி ஒதுக்கீட்டை அதிகரிக்காது.
 
-3. **மாதிரி திறன் ஒழுங்கு செய்யவும்:**
+3. **மாதிரித் திறனை மேம்படுத்தவும்:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
 
-### பிரச்சினை: தவறான API பதிப்பு
+### சிக்கல்: தவறான API பதிப்பு
 
 **அறிகுறிகள்:**
 ```
@@ -122,23 +113,18 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 **தீர்வுகள்:**
 
-1. **ஆதரிக்கப்படும் API பதிப்பை பயன்படுத்தவும்:**
+1. **ஆதரிக்கப்படும் API பதிப்பைப் பயன்படுத்தவும்:**
 ```python
-# சமீபத்திய ஆதரிக்கப்பட்ட பதிப்பை பயன்படுத்தவும்
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
-2. **API பதிப்பு பொருத்தத்தைக் சரிபார்க்கவும்:**
-```bash
-# ஆதரிக்கப்படும் API பதிப்புகளை பட்டியலிடவும்
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+2. **API பதிப்புப் பொருந்துதலைச் சரிபார்க்கவும்:**
+பார்க்கவும் [Azure OpenAI API வாழ்க்கைச்சுழற்சி குறிப்பை](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle). ARM வள வழங்குநரின் API பதிப்புகள், ஊக **தரவு தள API பதிப்புகளை** பட்டியலிடுவதில்லை/புதிய v1 கிளையண்டுகள் தேதியிடப்பட்ட பதிப்பில்லாத `/openai/v1/` பதிப்பைப் பயன்படுத்துகின்றன `api-version`; இரண்டு கிளையண்ட் உள்ளமைவுகளையும் ஒன்றாகக் கலக்க வேண்டாம்.
 
-## Azure AI தேடல் பிரச்சனைகள்
+## Azure AI Search சிக்கல்கள்
 
-### பிரச்சினை: தேடல் சேவையின் விலை நிலை போதுமானதாக இல்லை
+### சிக்கல்: Search சேவையின் விலைநிலை போதுமானதாக இல்லை
 
 **அறிகுறிகள்:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **தீர்வுகள்:**
 
-1. **விலை நிலையை மேம்படுத்தவும்:**
+1. **ஆதரிக்கப்படும் விலைநிலையைப் பயன்படுத்தவும்:**
+
+Semantic ranker-க்கு Basic அல்லது அதற்கு மேற்பட்ட நிலை தேவை. Free நிலையிலிருந்து/Basic அல்லது வேறு நிலைக்கு மாற, புதிய search சேவையை உருவாக்கி, குறியீடுகளை மீண்டும் உருவாக்க வேண்டியிருக்கலாம்; SKU-வைத் திருத்துவது, அதே சேவையிலேயே மேம்படுத்தலாம் என்பதற்கு உத்தரவாதமல்ல.
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **விளக்க மேம்பாடு (Semantic Search) ஐ (வளர்ச்சிக்காலத்தில்) முடக்கு:**
+2. **Semantic Search-ஐ முடக்கவும் (மேம்பாடு):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### பிரச்சினை: குறியீடு (Index) உருவாக்க தோல்விகள்
+### சிக்கல்: குறியீடு உருவாக்கத் தோல்விகள்
 
 **அறிகுறிகள்:**
 ```
@@ -188,22 +177,23 @@ Error: Cannot create index, insufficient permissions
 
 **தீர்வுகள்:**
 
-1. **Search சேவை விசைகளை சரிபார்க்கவும்:**
+1. **Search சேவை விசைகளைச் சரிபார்க்கவும்:**
 ```bash
-# தேடல் சேவையின் நிர்வாக விசையைப் பெறவும்
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
 ```
 
-2. **IndexSchema ஐச் சரிபார்க்கவும்:**
+2. **குறியீட்டுத் திட்டவடிவத்தைச் சரிபார்க்கவும்:**
 ```python
-# இன்டெக்ஸ் ஸ்கீமாவை சரிபார்க்கவும்
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -212,23 +202,24 @@ def validate_index_schema(index_definition):
             raise ValueError(f"Missing required field: {required}")
 ```
 
-3. **Managed Identity ஐ பயன்படுத்தவும்:**
+3. **Managed Identity-ஐப் பயன்படுத்தவும்:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
 
-## Container Apps Deployment Issues
+## Container Apps வரிசைப்படுத்தல் சிக்கல்கள்
 
-### பிரச்சினை: கட்டெய்னர் கட்டமைப்பு தோல்விகள்
+### சிக்கல்: கண்டெய்னர் உருவாக்கத் தோல்விகள்
 
 **அறிகுறிகள்:**
 ```
@@ -237,7 +228,7 @@ Error: Failed to build container image
 
 **தீர்வுகள்:**
 
-1. **Dockerfile இலக்கணம் சரிபார்க்கவும்:**
+1. **Dockerfile தொடரியலைச் சரிபார்க்கவும்:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **நிரம்புதல் (Dependencies) சரிபார்:**
+2. **சார்புகளைச் சரிபார்க்கவும்:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
-3. **நலம் சோதனைச் சோகத்தை சேர்க்கவும்:**
+3. **நலநிலைச் சரிபார்ப்பைச் சேர்க்கவும்:**
 ```python
-# main.py - சேவையின் நிலையைச் சரிபார்க்கும் எண்ட்பாயிண்டை சேர்க்கவும்
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### பிரச்சினை: Container App துவக்கம் தோல்விகள்
+### சிக்கல்: Container App தொடக்கத் தோல்விகள்
 
 **அறிகுறிகள்:**
 ```
@@ -292,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **தீர்வுகள்:**
 
-1. **துவக்க நேர எல்லையை அதிகரிக்கவும்:**
+1. **தொடக்க நேரவரம்பை அதிகரிக்கவும்:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **மாதிரி ஏற்றலை மேம்படுத்தவும்:**
+2. **மாதிரி ஏற்றுதலை மேம்படுத்தவும்:**
 ```python
-# தொடக்க நேரத்தை குறைக்க மாடல்களை தாமதமாக ஏற்றவும்
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,23 +336,23 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # இங்கே AI கிளையன்டை ஆரம்பிக்கவும்
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # தொடக்கம்
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # மூடுதல்
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
 
-## அங்கீகாரம் மற்றும் அனுமதி பிழைகள்
+## அங்கீகாரம் மற்றும் அனுமதிப் பிழைகள்
 
-### பிரச்சினை: Managed Identity அனுமதி மறுக்கப்பட்டது
+### சிக்கல்: Managed Identity அனுமதி மறுக்கப்பட்டது
 
 **அறிகுறிகள்:**
 ```
@@ -366,9 +361,9 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **தீர்வுகள்:**
 
-1. **பங்கு நியமனங்களை சரிபார்க்கவும்:**
+1. **பங்கு ஒதுக்கீடுகளைச் சரிபார்க்கவும்:**
 ```bash
-# தற்போதைய பங்கு ஒதுக்கீடுகளை சரிபார்க்கவும்
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
@@ -391,22 +386,26 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-3. **அங்கீகாரம் சோதனை செய்யவும்:**
+3. **அங்கீகாரத்தைச் சோதிக்கவும்:**
 ```python
-# மேலாண்மை அடையாளத்தின் அங்கீகாரத்தை சோதிக்க
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### பிரச்சினை: Key Vault அணுகல் மறுக்கப்பட்டது
+டோக்கனைப் பெறுவது அங்கீகாரத்தை நிரூபிக்கிறது; ஒரு மாதிரியைப் பயன்படுத்துவதற்கான அனுமதியை அல்ல. தேவையான செயல்பாட்டைத் தனியாகச் சோதிக்கவும். உள்ளூரில், `DefaultAzureCredential` டெவலப்பர் சான்றுகளைப் பயன்படுத்தலாம்; Azure-இல், தேவையான managed identity தேர்ந்தெடுக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.
+
+### சிக்கல்: Key Vault அணுகல் மறுக்கப்பட்டது
 
 **அறிகுறிகள்:**
 ```
@@ -416,6 +415,8 @@ Error: The user, group or application does not have secrets get permission
 **தீர்வுகள்:**
 
 1. **Key Vault அனுமதிகளை வழங்கவும்:**
+
+கீழுள்ள அணுகல்-கொள்கைத் துண்டை, இதைக் கொண்டுள்ள vault-இல் மட்டுமே பயன்படுத்தவும் `enableRbacAuthorization: false`. RBAC-செயல்படுத்தப்பட்ட vault-க்கு, விருப்பம் 2-ஐப் பயன்படுத்தவும்; RBAC பயன்முறையில் அணுகல் கொள்கையைச் சேர்ப்பது தரவு-தள அணுகலை வழங்காது.
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **Access Policies இற்கு பதிலாக RBAC ஐப் பயன்படுத்தவும்:**
+2. **அணுகல் கொள்கைகளுக்குப் பதிலாக RBAC-ஐப் பயன்படுத்தவும்:**
+
+vault-இல் இது இருக்க வேண்டும் `enableRbacAuthorization: true`; அனுமதி மாதிரிகளை மாற்றும்போது, ஏற்கனவே உள்ள அணுகலுக்கான திட்டமிட்ட இடமாற்றம் தேவை.
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -447,9 +450,9 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## மாதிரி அமர்வு தோல்விகள்
+## மாதிரி வரிசைப்படுத்தல் தோல்விகள்
 
-### பிரச்சினை: மாதிரி பதிப்பு கிடைக்காது
+### சிக்கல்: மாதிரிப் பதிப்பு கிடைக்கவில்லை
 
 **அறிகுறிகள்:**
 ```
@@ -458,81 +461,65 @@ Error: Model version 'gpt-4-32k' is not available
 
 **தீர்வுகள்:**
 
-1. **கிடைக்கும் மாதிரிகளை சரிபார்க்கவும்:**
+1. **கிடைக்கக்கூடிய மாதிரிகளைச் சரிபார்க்கவும்:**
 ```bash
-# கிடைக்கக்கூடிய மாதிரிகளை பட்டியலிடு
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **மாதிரிகளுக்கானFallback-ஐப் பயன்படுத்தவும்:**
+2. **கிடைக்கக்கூடிய மாதிரியை வெளிப்படையாகத் தேர்ந்தெடுக்கவும்:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
-3. **அமர்வுக்கு முன் மாதிரியை சரிபார்க்கவும்:**
-```python
-# வெளியீட்டிற்கு முன் மாதிரி சரிபார்ப்பு
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **வரிசைப்படுத்துவதற்கு முன் மாதிரியைச் சரிபார்க்கவும்:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
-## செயல்திறன் மற்றும் அளவீட்டு பிரச்சனைகள்
+## செயல்திறன் மற்றும் அளவிடுதல் சிக்கல்கள்
 
-### பிரச்சினை: உயர்ந்த இடைவெளி (High Latency) பதில்கள்
+### சிக்கல்: அதிக தாமதமுள்ள பதில்கள்
 
 **அறிகுறிகள்:**
-- பதில் நேரங்கள் > 30 இரண்டுகள்
-- காலஅவகாச பிழைகள்
-- மோசமான பயனர் அனுபவம்
+- பதில் நேரங்கள் > 30 வினாடிகள்
+- நேரவரம்புப் பிழைகள்
+- பயனருக்கு மோசமான அனுபவம்
 
 **தீர்வுகள்:**
 
-1. **கோரிக்கை காலஅவகாசங்களை அமல்படுத்தவும்:**
+1. **கோரிக்கை நேரவரம்புகளைச் செயல்படுத்தவும்:**
 ```python
-# சரியான கால அவுட்களை அமைக்கவும்
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **பதில் கேச் செய்யுதல் சேர்க்கவும்:**
+2. **பதில் தேக்ககத்தைச் சேர்க்கவும்:**
 ```python
-# பதில்களுக்கான Redis கேச்
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -565,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **தானாக அளவை மாற்றுமுறை (Auto-scaling) கட்டமைக்கவும்:**
+3. **தானியங்கு அளவிடுதலை உள்ளமைக்கவும்:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### பிரச்சினை: நினைவக வெளியேறல் பிழைகள் (Memory Out of Errors)
+### சிக்கல்: நினைவகப் பிழைகள்
 
 **அறிகுறிகள்:**
 ```
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **நினைவக பயன்பாட்டை ஒழுங்கு செய்யவும்:**
+2. **நினைவகப் பயன்பாட்டை மேம்படுத்தவும்:**
 ```python
-# நினைவகத்தை சிறப்பாக பயன்படுத்தும் மாதிரி நிர்வகித்தல்
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # செயலாக்கத்திற்கு முன் நினைவக பயன்பாட்டைச் சரிபார்க்கவும்
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # கழிவுப் பொருள் சேகரிப்பை கட்டாயப்படுத்தவும்
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # செயலாக்கத்தின் பின் சுத்திகரிக்கவும்
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## செலவுகள் மற்றும் கோட்டா நிர்வாகம்
+## செலவு மற்றும் ஒதுக்கீட்டு மேலாண்மை
 
-### பிரச்சினை: எதிர்பாராத உயர்ந்த செலவுகள்
+### சிக்கல்: எதிர்பாராத அதிகச் செலவுகள்
 
 **அறிகுறிகள்:**
-- Azureார் பில் எதிர்பார்த்ததைவிட அதிகமாக உள்ளது
-- டோக்கன் பயன்பாடு மதிப்பீடுகளைத் தாண்டுகிறது
-- பட்ஜெட் எச்சரிக்கைகள் உருவாகின்றன
+- எதிர்பார்த்ததை விட அதிகமான Azure கட்டணம்
+- மதிப்பீட்டை விட அதிகமான டோக்கன் பயன்பாடு
+- பட்ஜெட் எச்சரிக்கைகள் தூண்டப்பட்டன
 
 **தீர்வுகள்:**
 
-1. **செலவு கட்டுப்பாடுகளை அமல்படுத்தவும்:**
+1. **செலவுக் கட்டுப்பாடுகளைச் செயல்படுத்தவும்:**
 ```python
-# டோக்கன் பயன்பாடு கண்காணிப்பு
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
+இந்த நினைவகத்திலுள்ள கவுண்டர் விளக்கத்திற்கானது; மாதாந்திரச் செலவுக் கட்டுப்பாடு அல்ல: மறுதொடக்கத்தில் இது மீட்டமைக்கப்படும், பல பிரதிகளிடையே பகிரப்படாது, மேலும் அழைப்புக்குப் பிறகே பயன்பாட்டைச் சரிபார்க்கும். உண்மையான வரம்புக்கு நீடித்த கணக்குப் பதிவு, கோரிக்கைகளுக்கு முன்பான ஒரேநேரப் பாதுகாப்பான ஒதுக்கீடுகள், மாதாந்திர மீட்டமைப்புக் கொள்கை ஆகியவை தேவை. கண்டெய்னர் நினைவக அளவீடுகள் cgroup வரம்புகளையும் கணக்கில் கொள்ள வேண்டும்; `psutil.virtual_memory()` கண்டெய்னர் வரம்பை அளவிடுவதற்கு இது நம்பகமானதல்ல; மேலும் garbage collection நினைவக உச்சவரம்பைச் செயல்படுத்தாது.
+
 2. **செலவு எச்சரிக்கைகளை அமைக்கவும்:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **மாதிரி தேர்வை மேம்படுத்தவும்:**
+உங்கள் வார்ப்புருவில் `budgetStartDate` மற்றும் `budgetEndDate` என்பவற்றை அறிவிக்கவும். பட்ஜெட்டுகள் அறிவிப்புகளை வழங்கும்; ஆனால் அவை வளங்களை நிறுத்தவோ, செலவுக்கு கடுமையான உச்சவரம்பை விதிக்கவோ செய்யாது.
+
+3. **மாதிரித் தேர்வை மேம்படுத்தவும்:**
 ```python
-# செலவை கருத்தில் கொண்டு மாதிரி தேர்வு
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -722,55 +717,67 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
         return 'gpt-4.1'
 ```
 
-## பிழைத் தடுப்பு கருவிகள் மற்றும் தொழில்நுட்பங்கள்
+## பிழைத்திருத்தக் கருவிகளும் நுட்பங்களும்
 
-### AZD பிழை நீக்க கட்டளைகள்
+### AZD பிழைத்திருத்தக் கட்டளைகள்
 
 ```bash
-# விரிவான பதிவு செயல்படுத்தவும்
+# Enable verbose logging
 azd up --debug
 
-# டெப்ளாய்மெண்ட் நிலையை சரிபார்க்கவும்
+# Check deployment status
 azd show
 
-# பயன்பாட்டின் பதிவுகளைப் பார்க்கவும் (கண்காணிப்புத் தாள்(டாஷ் போர்டை) திறக்கிறது)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# நேரடி அளவுகோல்களைப் பார்க்கவும்
+# View live metrics
 azd monitor --live
 
-# சூழல் மாறிலிகளை சரிபார்க்கவும்
+# Check environment variables
 azd env get-values
 ```
 
-### AZD AI நீட்சிக் கமாண்டுகள் (Diagnostics) க்கு
+### கண்டறிதலுக்கான AZD AI Extension கட்டளைகள்
 
-நீங்கள் `azd ai agent init` பயன்படுத்தி ஏஜண்டுகள் (agents) நிறுவினீர்களானால், இந்த கூடுதல் கருவிகள் கிடைக்கும்:
+நீங்கள் முகவர்களை வரிசைப்படுத்தியிருந்தால் `azd ai agent init`, இந்தக் கூடுதல் கருவிகள் கிடைக்கும்:
 
 ```bash
-# agents விரிவாக்கம் நிறுவப்பட்டுள்ளதை உறுதி செய்யவும்
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# manifest இலிருந்து ஒரு agent ஐ மறுஆரம்பிக்க அல்லது புதுப்பிக்கவும்
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# MCP சர்வரை பயன்படுத்தி ஏஐ கருவிகள் திட்டத்தின் நிலையைக் கேட்க அனுமதிக்கவும்
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# பரிசீலனை மற்றும் ஆடிட் பார்வைக்காக அடிப்படை கட்டமைப்பு கோப்புகளை உருவாக்கவும்
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **குறிப்பு:** IaC ஐ டிஸ்க்கில் எழுத `azd infra generate` ஐ பயன்படுத்துங்கள், இதன்மூலம் எந்த வளங்கள் துல்லியமாக ஒதுக்கப்பட்டன என்பதை நீங்கள் சுலபமாக பரிசீலிக்கலாம். வளக் கட்டமைப்பு பிரச்சனைகளைக் குறைக்கும்போது இது மிகவும் பயனுள்ளது. முழு விவரங்களுக்கு [AZD AI CLI குறிப்புகளை](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) பார்க்கவும்.
+> **குறிப்பு:** பயன்படுத்தி `azd infra generate` IaC-ஐ வட்டில் எழுதினால், வழங்கப்பட்ட வளங்கள் எவை என்பதைத் துல்லியமாக ஆய்வு செய்யலாம். வள உள்ளமைவுச் சிக்கல்களைப் பிழைத்திருத்தும்போது இது மிகவும் பயனுள்ளதாக இருக்கும். முழு விவரங்களுக்கு பார்க்கவும் [AZD AI CLI குறிப்பை](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) .
 
-### பயன்பாட்டு பிழை நீக்குதல்
+**பொதுப் பயன்பாட்டு பணிச்செயல்முறை கண்டறிதல் (2026-11-09):** சரிபார்க்கவும் `azd version` குறைந்தது 1.37.0 ஆக உள்ளதா என்பதை; மேலும் `azd ext list --installed`ஐ ஆய்வு செய்யவும். முதலில் `azd update` அல்லது அதன் நிறுவியைப் பயன்படுத்தி முதன்மை CLI-ஐப் புதுப்பிக்கவும்; பின்னர் `azd ext upgrade microsoft.foundry`ஐப் பயன்படுத்தி தொகுப்பைப் புதுப்பிக்கவும். உள்ளூர் தோல்விகளுக்கு, தற்போதைய uv, அடிப்படை மாதிரிக்கான Python 3.13+, அதன் சேவை உள்ளமைவில் உள்ள `PYTHONNOUSERSITE: "1"` மற்றும் `DefaultAzureCredential`பயன்படுத்தும் Azure சான்றுகளைச் சரிபார்க்கவும். இயக்கத்தில் வைத்திருங்கள் `azd ai agent run` ; திட்டக் கோப்பகத்தில் உள்ள இரண்டாவது முனையத்திலிருந்து `--local` ஐ இயக்கவும்.
 
-1. **ஒழுங்கமைக்கப்பட்ட பதிவு (Structured Logging):**
+வளங்களை வழங்குவது வெற்றியடைந்தாலும், டெவலப்பருக்கு தரவு-தள அணுகல் இருப்பது நிரூபிக்கப்படாது. RBAC எச்சரிக்கைகளையும் [hosted-agent அனுமதி அட்டவணையையும்](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)பரிசீலிக்கவும். நேரவரம்பு ஏற்பட்டது என்பதால் வரிசைப்படுத்தல் தோல்வியடைந்தது என முடிவுசெய்ய முடியாது: மீண்டும் முயற்சிப்பதற்கு முன் முயற்சித்த பதிப்பையும் பதிவுகளையும் ஆய்வு செய்யவும். முந்தைய agents beta.23 இந்த எச்சரிக்கைகளையும் A2A வெளியீட்டையும் மேம்படுத்தியது; அந்த வரலாற்றுத் திருத்தங்கள் [வெளியீட்டுக் குறிப்புகளில்](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)விவரிக்கப்பட்டுள்ளன; அந்த beta-வை நிறுவ வேண்டிய அவசியமில்லை.
+
+இது `azd ai eval` கிடைக்கவில்லை என்றால், `azure.ai.evaluations` ஐத் தனியாக நிறுவவும்; GA தொகுப்பில் அது இல்லை. பழைய பயிற்சியின் agent-evaluation கட்டளை இடமாற்ற வழிகாட்டுதலை மட்டும் காட்டினால், தனியான `azd ai eval` பணிச்செயல்முறையைப் பயன்படுத்தவும். Optimization-இன் `--config` பழைய evaluation கோப்புகளை இனி ஏற்காது. பார்க்கவும் [evaluation இடமாற்றம்](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) மற்றும் [optimization இடமாற்றம்](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### பயன்பாட்டுப் பிழைத்திருத்தம்
+
+1. **கட்டமைக்கப்பட்ட பதிவு:**
 ```python
 import logging
 import json
 
-# AI பயன்பாடுகளுக்கான கட்டமைக்கப்பட்ட பதிவை அமைக்கவும்
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,36 +796,40 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **ஆரோக்கிய சோதனை எண்ட்பாயின்ட்கள் (Health Check Endpoints):**
+2. **நலநிலைச் சரிபார்ப்பு முனைப்புள்ளிகள்:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI இணைப்பை சரிபார்க்கவும்
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # தேடல் சேவையை சரிபார்க்கவும்
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
 
-3. **செயல்திறன் கண்காணிப்பு (Performance Monitoring):**
+3. **செயல்திறன் கண்காணிப்பு:**
 ```python
 import time
 from functools import wraps
@@ -849,43 +860,43 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## பொதுவான பிழை குறியீடுகள் மற்றும் தீர்வுகள்
+## பொதுவான பிழைக் குறியீடுகளும் தீர்வுகளும்
 
-| பிழை குறியீடு | விளக்கம் | தீர்வு |
+| பிழைக் குறியீடு | விளக்கம் | தீர்வு |
 |------------|-------------|----------|
-| 401 | அனுமதி இல்லை | API திறவுகோல்கள் மற்றும் Managed Identity கட்டமைப்புகளை சரிபார்க்கவும் |
-| 403 | தடைக்கப்பட்டது | RBAC பங்கு நியமனங்களை சரிபார்க்கவும் |
-| 429 | விகித வரம்பு விதிக்கப்பட்டது | மீண்டும் முயற்சி செய்யும் போது எக்ஸ்போனென்ஷியல் பாக்ஓப் முறையை பயன் படுத்தி retry லாஜிக் செயல்படுத்தவும் |
-| 500 | உள்ளக சேவையாளர் பிழை | மாதிரி அமர்வு நிலை மற்றும் பதிவுகளை சரிபார்க்கவும் |
-| 503 | சேவை கிடைக்கவில்லை | சேவை நலம் மற்றும் பிராந்திய கிடைப்பினைப் பரிசோதிக்கவும் |
+| 401 | அங்கீகரிக்கப்படவில்லை | API விசைகளையும் managed identity உள்ளமைவையும் சரிபார்க்கவும் |
+| 403 | தடைசெய்யப்பட்டது | RBAC பங்கு ஒதுக்கீடுகளைச் சரிபார்க்கவும் |
+| 429 | கோரிக்கை வரம்பு மீறப்பட்டது | அதிகரிக்கும் இடைவெளியுடன் மீண்டும் முயற்சிக்கும் தர்க்கத்தைச் செயல்படுத்தவும் |
+| 500 | உள் சேவையகப் பிழை | மாதிரி வரிசைப்படுத்தல் நிலை மற்றும் பதிவுகளைச் சரிபார்க்கவும் |
+| 503 | சேவை கிடைக்கவில்லை | சேவை நலநிலையையும் பிராந்தியக் கிடைப்பையும் சரிபார்க்கவும் |
 
 ## அடுத்த படிகள்
 
-1. **மீண்டும் ஆய்வு செய்யவும் [AI மாதிரி வழங்கல் வழிகாட்டி](../chapter-02-ai-development/ai-model-deployment.md)** வழங்கலுக்கான சிறந்த நடைமுறைகளுக்காக
-2. **முடிக்கவும் [உற்பத்தி AI நடைமுறைகள்](../chapter-08-production/production-ai-practices.md)** நிறுவனத்தகுந்த தீர்வுகளுக்காக
-3. **சேரவும் [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** சமுதாய ஆதர்வுக்கு
-4. **பிரச்சனைகளை சமர்ப்பிக்கவும்** AZD-குறித்த பிரச்சனைகளுக்கு [AZD GitHub சேமிப்பகத்திற்கு](https://github.com/Azure/azure-dev)
+1. **மறுபரிசீலனை செய்யவும் [AI மாதிரி வரிசைப்படுத்தல் வழிகாட்டியை](../chapter-02-ai-development/ai-model-deployment.md)** வரிசைப்படுத்தல் சிறந்த நடைமுறைகளுக்கு
+2. **நிறைவு செய்யவும் [உற்பத்தி AI நடைமுறைகளை](../chapter-08-production/production-ai-practices.md)** நிறுவனத் தயார்நிலைத் தீர்வுகளுக்காக
+3. **சேரவும் [Microsoft Foundry Discord-இல்](https://aka.ms/foundry/discord)** சமூக ஆதரவுக்காக
+4. **சிக்கல்களைச் சமர்ப்பிக்கவும்** இதில் உள்ள [AZD GitHub களஞ்சியத்திற்கு](https://github.com/Azure/azure-dev) AZD தொடர்பான சிக்கல்களுக்காக
 
 ## வளங்கள்
 
-- [Microsoft Foundry Models Service Troubleshooting](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Apps Troubleshooting](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Search Troubleshooting](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - உங்கள் எடிட்டரில் Azure பிழைத் தீர்க்கும் திறன்களை நிறுவ: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI ஒதுக்கீடு மற்றும் கோரிக்கை வரம்புக் கட்டுப்பாட்டுச் சரிசெய்தல்](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps சரிசெய்தல்](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Search சரிசெய்தல்](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - உங்கள் திருத்தியில் Azure சரிசெய்தல் திறன்களை நிறுவவும்: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
 **அத்தியாய வழிசெலுத்தல்:**
-- **📚 பாடநெறி முகப்பு**: [AZD தொடக்கம்](../../README.md)
-- **📖 தற்போதைய அத்தியாயம்**: அத்தியாயம் 7 - பிரச்சனை தீர்வு மற்றும் பிழை நீக்குதல்
-- **⬅️ முந்தையது**: [பிழை நீக்க வழிகாட்டி](debugging.md)
+- **📚 பாடநெறி முகப்பு**: [தொடக்கநிலையாளர்களுக்கான AZD](../../README.md)
+- **📖 தற்போதைய அத்தியாயம்**: அத்தியாயம் 7 - சரிசெய்தலும் பிழைத்திருத்தமும்
+- **⬅️ முந்தையது**: [பிழைத்திருத்த வழிகாட்டி](debugging.md)
 - **➡️ அடுத்த அத்தியாயம்**: [அத்தியாயம் 8: உற்பத்தி மற்றும் நிறுவன வடிவங்கள்](../chapter-08-production/production-ai-practices.md)
-- **🤖 தொடர்புடையது**: [அத்தியாயம் 2: AI-முதன்மை அபிவிருத்தி](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 குறிப்பூட்டு**: [Azure Developer CLI Troubleshooting](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+- **🤖 தொடர்புடையவை**: [அத்தியாயம் 2: AI-முதன்மை மேம்பாடு](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 குறிப்பு**: [Azure Developer CLI சரிசெய்தல்](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவையான [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்த்துள்ளது. நாங்கள் துல்லியத்திற்காக முயலுகிறோம் என்றாலும், தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கக்கூடும் என்பதை தயவுசெய்து கவனத்தில் கொள்ளுங்கள். அசல் ஆவணம் அதன் சொந்த மொழியில் அதிகாரப்பூர்வ மூலமாகக் கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்ப்பை பரிந்துரைக்கிறோம். இந்த மொழிபெயர்ப்பின் பயன்பாட்டினால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கும் நாங்கள் பொறுப்பேற்கமாட்டோம்.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

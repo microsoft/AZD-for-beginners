@@ -1,6 +1,7 @@
 # 7. Kokkuvõte ja järgmised sammud
 
-!!! tip "PEAMISED ÕPITULEMUSED ON"
+> [!TIP]
+> **PEAMISED MÕTTED ON**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,89 +10,89 @@
 
 ---
 
-## 1. Mida sa saavutasid
+## 1. Mida saavutasid
 
-Palju õnne! Selles töötuba oled sa edukalt:
+Palju õnne! Selles töötoas õnnestus sul:
 
 | Moodul | Saavutus |
 |:---|:---|
-| **Moodul 1** | Avastanud Azure Developer CLI ja valinud tehisintellekti malli |
-| **Moodul 2** | Rakendanud ja valideerinud täieliku tehisintellekti agentide lahenduse |
-| **Moodul 3** | Analüüsinud malli, et mõista selle arhitektuuri |
-| **Moodul 4** | Uurinud `azure.yaml` konfiguratsiooni ja elutsükli konksusid |
-| **Moodul 5** | Kohandanud malli omaenda stsenaariumi jaoks |
-| **Moodul 6** | Ohutult lammutanud infrastruktuuri ja haldanud ressursse |
+| **Moodul 1** | Tutvuda Azure Developer CLI-ga ja valida tehisintellekti mall |
+| **Moodul 2** | Juurutada ja valideerida terviklik tehisintellekti agentide lahendus |
+| **Moodul 3** | Võtta mall osadeks, et mõista selle arhitektuuri |
+| **Moodul 4** | Tutvuda `azure.yaml` konfiguratsiooni ja elutsükli konksudega |
+| **Moodul 5** | Kohandada malli enda kasutusjuhtumi jaoks |
+| **Moodul 6** | Eemaldada taristu turvaliselt ja hallata ressursse |
 
 ---
 
-## 2. Peamised valdkonnad, mida omandasid
+## 2. Omandatud põhimõisted
 
 ### Azure Developer CLI (azd)
-- `azd init` - Projekti alustamine mallidest
-- `azd up` - Ühekordne varustamine ja juurutamine
-- `azd env` - Keskkonnamuutujate haldamine
-- `azd down` - Ressursside ohutu puhastamine
+- `azd init` - Algata projekte mallide põhjal
+- `azd up` - Valmista ette ja juuruta ühe käsuga
+- `azd env` - Halda keskkonnamuutujaid
+- `azd down` - Puhasta ressursid turvaliselt
 
 ### AZD malli struktuur
-- `azure.yaml` - Konfiguratsiooni ja juurutamise konksud
-- `infra/` - Bicep infrastruktuur kui kood
+- `azure.yaml` - Konfigureerimis- ja juurutuskonksud
+- `infra/` - Bicepi taristu koodina
 - `src/` - Rakenduse lähtekood
-- `scripts/` - Automatiseerimise ja seadistamise skriptid
+- `scripts/` - Automatiseerimis- ja seadistusskriptid
 
-### Microsoft Foundry võimekused
-- Tehisintellekti agendi teenus intelligentsete assistentide jaoks
-- Failide otsing ja Azure AI otsing teadmiste leidmiseks
-- Sisseehitatud jälgimine, monitooring ja hinnang
-- Punase meeskonna testimine AI turvalisuse valideerimiseks
+### Microsoft Foundry võimalused
+- AI Agenti teenus nutikate assistentide loomiseks
+- Failiotsing ja Azure AI Search teadmiste leidmiseks
+- Sisseehitatud jälgimine, seire ja hindamine
+- Red teaming tehisintellekti ohutuse valideerimiseks
 
 ---
 
-## 3. Jätka oma õppeteekonda
+## 3. Jätka oma õpiteekonda
 
 ### Soovitatavad järgmised sammud
 
-| Tee | Ressurss | Aeg |
+| Õpitee | Ressurss | Aeg |
 |:---|:---|:---|
-| **Täielik kursus** | [AZD algajatele õppekava](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Enda tempos |
-| **Proovi teist malli** | [Microsoft Foundry mallid](https://ai.azure.com/templates) | 1-2 tundi |
-| **Sügav sukeldumine** | [Azure Developer CLI dokumentatsioon](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Jätkuv |
-| **Kogukond** | [Azure Discord](https://aka.ms/foundry/discord) | Liitu kohe! |
+| **Läbi terve kursus** | [AZD algajatele õppekava](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Oma tempos |
+| **Proovi mõnda teist malli** | [Microsoft Foundry mallid](https://ai.azure.com/templates) | 1–2 tundi |
+| **Süvitsi tutvumine** | [Azure Developer CLI dokumentatsioon](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Pidev |
+| **Kogukond** | [Azure Discord](https://aka.ms/foundry/discord) | Liitu juba täna! |
 
 ### Soovitatud mallid, mida järgmisena proovida
 
-1. **[Alusta AI-chattiga](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Põhichat sinu andmetega
+1. **[Alusta tehisintellekti vestlusega](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Põhivestlus sinu andmetega
 2. **[Azure Search OpenAI demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Täiustatud RAG-mustrid
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Ettevõtluse jae-ettevõtte stsenaariumid
+3. **[Contoso vestlus](https://github.com/Azure-Samples/contoso-chat)** - Ettevõtete jaemüügi kasutusjuhtumid
 
 ---
 
-## 4. Töötuba väljakutse
+## 4. Töötoa väljakutse
 
-Valmis oma oskuste proovilepanekuks? Proovi neid väljakutseid:
+Kas oled valmis oma oskusi proovile panema? Proovi neid väljakutseid:
 
 | Väljakutse | Kirjeldus | Raskusaste |
 |:---|:---|:---|
-| **1. Mitme agendi stsenaarium** | Juhi ja kohanda erinevale tööstusharule (nt tervishoid, rahandus) | ⭐⭐ |
+| **1. Mitme agendiga kasutusjuhtum** | Juuruta ja kohanda lahendus mõne teise valdkonna jaoks (nt tervishoid, rahandus) | ⭐⭐ |
 | **2. Kohandatud teadmistebaas** | Lisa oma andmefailid ja loo kohandatud otsinguindeks | ⭐⭐⭐ |
-| **3. Tootmisjuurutus** | Sea üles CI/CD GitHub Actionsiga kasutades `azd pipeline config` | ⭐⭐⭐⭐ |
+| **3. Tootmiskeskkonda juurutamine** | Seadista CI/CD GitHub Actionsiga, kasutades `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
 ## 5. Jaga oma tagasisidet
 
-Sinu tagasiside aitab meil seda töötuba parandada!
+Sinu tagasiside aitab meil seda töötuba täiustada!
 
-- **GitHub Issues**: [Postita tagasiside](https://github.com/microsoft/azd-for-beginners/issues) - märgi `Workshop`
-- **Discord**: Liitu [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - postita `#get-help`
-- **Panused**: Aita töötuba parandada, esitades pull-päringuid!
+- **GitHubi probleemid**: [Postita tagasiside](https://github.com/microsoft/azd-for-beginners/issues) - lisa silt `Workshop`
+- **Discord**: Liitu [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - postita kanalisse `#get-help`
+- **Kaastööd**: Aita töötuba täiustada, esitades pull request'e!
 
 ---
 
 ## Aitäh! 🎉
 
-Täname, et osalesid AZD for AI Developers töötubas. Loodame, et see kogemus on andnud sulle oskused ja kindluse ehitada ja juurutada tehisintellekti rakendusi Azure'is.
+Täname, et läbisid AZD tehisintellekti arendajate töötoa. Loodame, et see kogemus andis sulle oskused ja enesekindluse Azure'is tehisintellekti rakenduste loomiseks ja juurutamiseks.
 
-**Jätka ehitamist, jätka õppimist ja tere tulemast Azure AI arendajate kogukonda!**
+**Jätka loomist ja õppimist ning tere tulemast Azure'i tehisintellekti arendajate kogukonda!**
 
 ---
 
@@ -99,7 +100,7 @@ Täname, et osalesid AZD for AI Developers töötubas. Loodame, et see kogemus o
 |:---|:---|
 | **📚 Kursuse avaleht** | [AZD algajatele](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
 | **📖 Dokumentatsioon** | [Azure Developer CLI dokumendid](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI mallid** | [Microsoft Foundry mallid](https://ai.azure.com/templates) |
+| **🛠️ Tehisintellekti mallid** | [Microsoft Foundry mallid](https://ai.azure.com/templates) |
 | **💬 Kogukond** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---

@@ -1,920 +1,284 @@
-# Deploying a Microsoft SQL Database and Web App with AZD
+# App Service-இல் Flask மற்றும் Azure SQL
 
-⏱️ **Estimated Time**: 20-30 minutes | 💰 **Estimated Cost**: ~$15-25/month | ⭐ **Complexity**: Intermediate
+**நிலை:** இடைநிலை · **நேரம்:** முன்தேவைகள் உட்பட 30–60 நிமிடங்கள்
 
-This **complete, working example** demonstrates how to use the [Azure Developer CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/) to deploy a Python Flask web application with a Microsoft SQL Database to Azure. All code is included and tested—no external dependencies required.
+இந்த மாதிரி Python Flask வாசிப்பு API-ஐ **Linux App Service** மற்றும் Basic
+Azure SQL தரவுத்தளத்திலும் வரிசைப்படுத்துகிறது. மூலக் குறியீடு, Bicep மற்றும் azd உள்ளமைவு ஆகியவை இதில் அடங்கும். இது ஒரு
+கற்றல் பயன்பாடு; உற்பத்திக்குத் தயாரான தரவுத்தளக் கட்டமைப்பு அல்ல.
 
-## What You'll Learn
+## நீங்கள் கற்றுக்கொள்வது
 
-By completing this example, you will:
-- Deploy a multi-tier application (web app + database) using infrastructure-as-code
-- Configure secure database connections without hardcoding secrets
-- Monitor application health with Application Insights
-- Manage Azure resources efficiently with AZD CLI
-- Follow Azure best practices for security, cost optimization, and observability
-
-## Scenario Overview
-- **Web App**: Python Flask REST API with database connectivity
-- **Database**: Azure SQL Database with sample data
-- **Infrastructure**: Provisioned using Bicep (modular, reusable templates)
-- **Deployment**: Fully automated with `azd` commands
-- **Monitoring**: Application Insights for logs and telemetry
-
-## Prerequisites
-
-### Required Tools
-
-Before starting, verify you have these tools installed:
-
-1. **[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)** (version 2.50.0 or higher)
-   ```sh
-   az --version
-   # எதிர்பார்க்கப்படும் வெளியீடு: azure-cli 2.50.0 அல்லது அதற்கு மேற்பட்ட பதிப்பு
-   ```
-
-2. **[Azure Developer CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)** (version 1.0.0 or higher)
-   ```sh
-   azd version
-   # எதிர்பார்க்கப்படும் வெளியீடு: azd பதிப்பு 1.0.0 அல்லது அதற்கு மேல்
-   ```
-
-3. **[Python 3.8+](https://www.python.org/downloads/)** (for local development)
-   ```sh
-   python --version
-   # எதிர்பார்க்கப்படும் வெளியீடு: Python 3.8 அல்லது அதற்கு மேல்
-   ```
-
-4. **[Docker](https://www.docker.com/get-started)** (optional, for local containerized development)
-   ```sh
-   docker --version
-   # எதிர்பார்க்கப்படும் வெளியீடு: Docker பதிப்பு 20.10 அல்லது அதற்கு மேற்பட்டது
-   ```
-
-### Azure Requirements
-
-- An active **Azure subscription** ([create a free account](https://azure.microsoft.com/free/))
-- Permissions to create resources in your subscription
-- **Owner** or **Contributor** role on the subscription or resource group
-
-### Knowledge Prerequisites
-
-This is an **intermediate-level** example. You should be familiar with:
-- Basic command-line operations
-- Fundamental cloud concepts (resources, resource groups)
-- Basic understanding of web applications and databases
-
-**New to AZD?** Start with the [Getting Started guide](../../docs/chapter-01-foundation/azd-basics.md) first.
-
-## Architecture
-
-This example deploys a two-tier architecture with a web application and SQL database:
+- Bicep மூலம் App Service, SQL மற்றும் கண்காணிப்பு வளங்களை ஒதுக்கீடு செய்தல்.
+- சான்றுகளைப் பதிவேற்றாமல் மறைகுறியாக்கப்பட்ட SQL இணைப்பை உள்ளமைத்தல்.
+- Gunicorn பணியாளர்கள் தொடங்குவதற்கு முன் ஸ்கீமாவைத் தொடங்குதல்.
+- தரவு, கிடைக்காத வளத்துக்கான பதில்கள் மற்றும் தரவுத்தள ஆரோக்கியம் ஆகியவற்றைச் சரிபார்த்தல்.
 
 ```mermaid
-graph TD
-    Browser[பயனர் உலாவி] <--> WebApp[Azure வலைப் பயன்பாடு<br/>Flask API<br/>/health<br/>/products]
-    WebApp -- பாதுகாப்பான இணைப்பு<br/>குறியாக்கப்பட்டது --> SQL[Azure SQL தரவுத்தளம்<br/>தயாரிப்புகள் அட்டவணை<br/>மாதிரி தரவு]
+flowchart LR
+    User -->|HTTPS| Web[App Service — Flask]
+    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
+    Web -. application log traces .-> AI[Application Insights]
 ```
 
-**Resource Deployment:**
-- **Resource Group**: Container for all resources
-- **App Service Plan**: Linux-based hosting (B1 tier for cost efficiency)
-- **Web App**: Python 3.11 runtime with Flask application
-- **SQL Server**: Managed database server with TLS 1.2 minimum
-- **SQL Database**: Basic tier (2GB, suitable for development/testing)
-- **Application Insights**: Monitoring and logging
-- **Log Analytics Workspace**: Centralized log storage
+வளங்கள்: தனிப்பட்ட resource group, B1 Linux App Service plan, Python 3.11 Web
+App, SQL server மற்றும் Basic 2-GB தரவுத்தளம், Application Insights, Log Analytics.
+Web App பயன்படுத்துவது **மூல/ZIP வரிசைப்படுத்தல் மற்றும் Oryx சார்பு நிறுவல்**;
+`azd deploy` விருப்ப Dockerfile-ஐ உருவாக்கவோ வரிசைப்படுத்தவோ செய்யாது.
 
-**Analogy**: Think of this like a restaurant (web app) with a walk-in freezer (database). Customers order from the menu (API endpoints), and the kitchen (Flask app) retrieves ingredients (data) from the freezer. The restaurant manager (Application Insights) tracks everything that happens.
+## முன்தேவைகள்
 
-## Folder Structure
+- தற்போதைய நிலையான [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (மதிப்பாய்வு நேரத்தில் வெளியிடப்பட்ட பதிப்பு: 1.37.2).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) சரிபார்ப்புக்காக.
+- Azure சந்தா, பட்டியலிடப்பட்ட வளங்களை உருவாக்குவதற்கான அனுமதிகள் மற்றும் பிராந்திய ஒதுக்கீடு.
+- Python **3.11** உள்ளூரில் உருவாக்குவதற்கு; பதிவேற்றப்பட்ட `pyodbc==5.0.1` தேவைப்படலாம்
+  புதிய Python பதிப்புகளில் இயல்புநிலை உருவாக்கக் கருவிகள்.
+- Microsoft ODBC Driver 18 (அல்லது 17) உள்ளூர் கணினிகளில் SQL Server-க்காக. `pip install
+  pyodbc` கணினி இயக்கியை நிறுவாது. காண்க
+  [ODBC நிறுவல்](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
+- விருப்பக் கன்டெய்னரை உள்ளூரில் சோதித்தால் மட்டுமே Docker.
 
-All files are included in this example—no external dependencies required:
-
-```
-examples/database-app/
-│
-├── README.md                    # This file
-├── azure.yaml                   # AZD configuration file
-├── .env.sample                  # Sample environment variables
-├── .gitignore                   # Git ignore patterns
-│
-├── infra/                       # Infrastructure as Code (Bicep)
-│   ├── main.bicep              # Main orchestration template
-│   ├── abbreviations.json      # Azure naming conventions
-│   └── resources/              # Modular resource templates
-│       ├── sql-server.bicep    # SQL Server configuration
-│       ├── sql-database.bicep  # Database configuration
-│       ├── app-service-plan.bicep  # Hosting plan
-│       ├── app-insights.bicep  # Monitoring setup
-│       └── web-app.bicep       # Web application
-│
-└── src/
-    └── web/                    # Application source code
-        ├── app.py              # Flask REST API
-        ├── requirements.txt    # Python dependencies
-        └── Dockerfile          # Container definition
-```
-
-**What Each File Does:**
-- **azure.yaml**: Tells AZD what to deploy and where
-- **infra/main.bicep**: Orchestrates all Azure resources
-- **infra/resources/*.bicep**: Individual resource definitions (modular for reuse)
-- **src/web/app.py**: Flask application with database logic
-- **requirements.txt**: Python package dependencies
-- **Dockerfile**: Containerization instructions for deployment
-
-## Quickstart (Step-by-Step)
-
-### Step 1: Clone and Navigate
-
-```sh
-git clone https://github.com/microsoft/AZD-for-beginners.git
-cd AZD-for-beginners/examples/database-app
-```
-
-**✓ Success Check**: Verify you see `azure.yaml` and `infra/` folder:
-```sh
-ls
-# எதிர்பார்க்கப்பட்டது: README.md, azure.yaml, infra/, src/
-```
-
-### Step 2: Authenticate with Azure
-
-```sh
+```bash
+azd version
+az version
 azd auth login
-```
-
-This opens your browser for Azure authentication. Sign in with your Azure credentials.
-
-**✓ Success Check**: You should see:
-```
-Logged in to Azure.
-```
-
-### Step 3: Initialize the Environment
-
-```sh
-azd init
-```
-
-**What happens**: AZD creates a local configuration for your deployment.
-
-**Prompts you'll see**:
-- **Environment name**: Enter a short name (e.g., `dev`, `myapp`)
-- **Azure subscription**: Select your subscription from the list
-- **Azure location**: Choose a region (e.g., `eastus`, `westeurope`)
-
-**✓ Success Check**: You should see:
-```
-SUCCESS: New project initialized!
-```
-
-### Step 4: Provision Azure Resources
-
-```sh
-azd provision
-```
-
-**What happens**: AZD deploys all infrastructure (takes 5-8 minutes):
-1. Creates resource group
-2. Creates SQL Server and Database
-3. Creates App Service Plan
-4. Creates Web App
-5. Creates Application Insights
-6. Configures networking and security
-
-**You'll be prompted for**:
-- **SQL admin username**: Enter a username (e.g., `sqladmin`)
-- **SQL admin password**: Enter a strong password (save this!)
-
-**✓ Success Check**: You should see:
-```
-SUCCESS: Your application was provisioned in Azure in X minutes Y seconds.
-You can view the resources created under the resource group rg-<env-name> in Azure Portal:
-https://portal.azure.com/#@/resource/subscriptions/.../resourceGroups/rg-<env-name>
-```
-
-**⏱️ Time**: 5-8 minutes
-
-### Step 5: Deploy the Application
-
-```sh
-azd deploy
-```
-
-**What happens**: AZD builds and deploys your Flask application:
-1. Packages the Python application
-2. Builds the Docker container
-3. Pushes to Azure Web App
-4. Initializes the database with sample data
-5. Starts the application
-
-**✓ Success Check**: You should see:
-```
-SUCCESS: Your application was deployed to Azure in X minutes Y seconds.
-You can view the resources created under the resource group rg-<env-name> in Azure Portal:
-https://portal.azure.com/#@/resource/subscriptions/.../resourceGroups/rg-<env-name>
-```
-
-**⏱️ Time**: 3-5 minutes
-
-### Step 6: Browse the Application
-
-```sh
-azd browse
-```
-
-This opens your deployed web app in the browser at `https://app-<unique-id>.azurewebsites.net`
-
-**✓ Success Check**: You should see JSON output:
-```json
-{
-  "message": "Welcome to the Database App API",
-  "endpoints": {
-    "/": "This help message",
-    "/health": "Health check endpoint",
-    "/products": "List all products",
-    "/products/<id>": "Get product by ID"
-  }
-}
-```
-
-### Step 7: Test the API Endpoints
-
-**Health Check** (verify database connection):
-```sh
-curl https://app-<your-id>.azurewebsites.net/health
-```
-
-**Expected Response**:
-```json
-{
-  "status": "healthy",
-  "database": "connected"
-}
-```
-
-**List Products** (sample data):
-```sh
-curl https://app-<your-id>.azurewebsites.net/products
-```
-
-**Expected Response**:
-```json
-[
-  {
-    "id": 1,
-    "name": "Laptop",
-    "description": "High-performance laptop",
-    "price": 1299.99,
-    "created_at": "2025-11-19T10:30:00"
-  },
-  ...
-]
-```
-
-**Get Single Product**:
-```sh
-curl https://app-<your-id>.azurewebsites.net/products/1
-```
-
-**✓ Success Check**: All endpoints return JSON data without errors.
-
----
-
-**🎉 வாழ்த்துக்கள்!** You've successfully deployed a web application with a database to Azure using AZD.
-
-## Configuration Deep-Dive
-
-### Environment Variables
-
-Secrets are managed securely via Azure App Service configuration—**never hardcoded in source code**.
-
-**Configured Automatically by AZD**:
-- `SQL_CONNECTION_STRING`: Database connection with encrypted credentials
-- `APPLICATIONINSIGHTS_CONNECTION_STRING`: Monitoring telemetry endpoint
-- `SCM_DO_BUILD_DURING_DEPLOYMENT`: Enables automatic dependency installation
-
-**Where Secrets Are Stored**:
-1. During `azd provision`, you provide SQL credentials via secure prompts
-2. AZD stores these in your local `.azure/<env-name>/.env` file (git-ignored)
-3. AZD injects them into Azure App Service configuration (encrypted at rest)
-4. Application reads them via `os.getenv()` at runtime
-
-### Local Development
-
-For local testing, create a `.env` file from the sample:
-
-```sh
-cp .env.sample .env
-# உங்கள் உள்ளூர் தரவுத்தள இணைப்புடன் .env கோப்பை தொகுக்கவும்
-```
-
-**Local Development Workflow**:
-```sh
-# தேவையான சார்புகளை நிறுவவும்
-cd src/web
-pip install -r requirements.txt
-
-# சுற்றுச்சூழல் மாறிலிகளை அமைக்கவும்
-export SQL_CONNECTION_STRING="your-local-connection-string"
-
-# விண்ணப்பத்தை இயக்கவும்
-python app.py
-```
-
-**Test locally**:
-```sh
-curl http://localhost:8000/health
-# எதிர்பார்க்கப்பட்டது: {"நிலை": "நலம்", "தரவுத்தளம்": "இணைக்கப்பட்டுள்ளது"}
-```
-
-### Infrastructure as Code
-
-All Azure resources are defined in **Bicep templates** (`infra/` folder):
-
-- **Modular Design**: Each resource type has its own file for reusability
-- **Parameterized**: Customize SKUs, regions, naming conventions
-- **Best Practices**: Follows Azure naming standards and security defaults
-- **Version Controlled**: Infrastructure changes are tracked in Git
-
-**Customization Example**:
-To change the database tier, edit `infra/resources/sql-database.bicep`:
-```bicep
-sku: {
-  name: 'Standard'  // Changed from 'Basic'
-  tier: 'Standard'
-  capacity: 10
-}
-```
-
-## Security Best Practices
-
-This example follows Azure security best practices:
-
-### 1. **No Secrets in Source Code**
-- ✅ Credentials stored in Azure App Service configuration (encrypted)
-- ✅ `.env` files excluded from Git via `.gitignore`
-- ✅ Secrets passed via secure parameters during provisioning
-
-### 2. **Encrypted Connections**
-- ✅ TLS 1.2 minimum for SQL Server
-- ✅ HTTPS-only enforced for Web App
-- ✅ Database connections use encrypted channels
-
-### 3. **Network Security**
-- ✅ SQL Server firewall configured to allow Azure services only
-- ✅ Public network access restricted (can be further locked down with Private Endpoints)
-- ✅ FTPS disabled on Web App
-
-### 4. **Authentication & Authorization**
-- ⚠️ **Current**: SQL authentication (username/password)
-- ✅ **Production Recommendation**: Use Azure Managed Identity for passwordless authentication
-
-**To Upgrade to Managed Identity** (for production):
-1. Enable managed identity on Web App
-2. Grant identity SQL permissions
-3. Update connection string to use managed identity
-4. Remove password-based authentication
-
-### 5. **Auditing & Compliance**
-- ✅ Application Insights logs all requests and errors
-- ✅ SQL Database auditing enabled (can be configured for compliance)
-- ✅ All resources tagged for governance
-
-**Security Checklist Before Production**:
-- [ ] Enable Azure Defender for SQL
-- [ ] Configure Private Endpoints for SQL Database
-- [ ] Enable Web Application Firewall (WAF)
-- [ ] Implement Azure Key Vault for secret rotation
-- [ ] Configure Microsoft Entra ID authentication
-- [ ] Enable diagnostic logging for all resources
-
-## Cost Optimization
-
-**Estimated Monthly Costs** (as of November 2025):
-
-| Resource | SKU/Tier | Estimated Cost |
-|----------|----------|----------------|
-| App Service Plan | B1 (Basic) | ~$13/month |
-| SQL Database | Basic (2GB) | ~$5/month |
-| Application Insights | Pay-as-you-go | ~$2/month (low traffic) |
-| **Total** | | **~$20/month** |
-
-**💡 செலவு மிச்சமான குறிப்புகள்**:
-
-1. **பகுப்புக்கு இலவச வர்க்கத்தை பயன்படுத்தவும்**:
-   - App Service: F1 tier (free, limited hours)
-   - SQL Database: Use Azure SQL Database serverless
-   - Application Insights: 5GB/month free ingestion
-
-2. **பயன்பாடு இல்லாத போது வளங்களை நிறுத்தவும்**:
-   ```sh
-   # வலை பயன்பாட்டை நிறுத்தவும் (தரவுத்தளம் இன்னும் கட்டணம் வசூலிக்கப்படும்)
-   az webapp stop --name <app-name> --resource-group <rg-name>
-   
-   # 필요ப்படும்போது மீண்டும் துவக்கவும்
-   az webapp start --name <app-name> --resource-group <rg-name>
-   ```
-
-3. **சோதனை முடிந்ததும் எல்லாவற்றையும் நீக்கவும்**:
-   ```sh
-   azd down
-   ```
-   This removes ALL resources and stops charges.
-
-4. **Development vs. Production SKUs**:
-   - **Development**: Basic tier (used in this example)
-   - **Production**: Standard/Premium tier with redundancy
-
-**Cost Monitoring**:
-- View costs in [Azure Cost Management](https://portal.azure.com/#view/Microsoft_Azure_CostManagement)
-- Set up cost alerts to avoid surprises
-- Tag all resources with `azd-env-name` for tracking
-
-**Free Tier Alternative**:
-For learning purposes, you can modify `infra/resources/app-service-plan.bicep`:
-```bicep
-sku: {
-  name: 'F1'  // Free tier
-  tier: 'Free'
-}
-```
-**குறிப்பு**: Free tier has limitations (60 min/day CPU, no always-on).
-
-## Monitoring & Observability
-
-### Application Insights Integration
-
-This example includes **Application Insights** for comprehensive monitoring:
-
-**What's Monitored**:
-- ✅ HTTP requests (latency, status codes, endpoints)
-- ✅ Application errors and exceptions
-- ✅ Custom logging from Flask app
-- ✅ Database connection health
-- ✅ Performance metrics (CPU, memory)
-
-**Access Application Insights**:
-1. Open [Azure Portal](https://portal.azure.com)
-2. Navigate to your resource group (`rg-<env-name>`)
-3. Click on Application Insights resource (`appi-<unique-id>`)
-
-**Useful Queries** (Application Insights → Logs):
-
-**View All Requests**:
-```kusto
-requests
-| where timestamp > ago(1h)
-| order by timestamp desc
-| project timestamp, name, url, resultCode, duration
-```
-
-**Find Errors**:
-```kusto
-exceptions
-| where timestamp > ago(24h)
-| order by timestamp desc
-| project timestamp, type, outerMessage, operation_Name
-```
-
-**Check Health Endpoint**:
-```kusto
-requests
-| where name contains "health"
-| summarize count() by resultCode, bin(timestamp, 1h)
-```
-
-### SQL Database Auditing
-
-**SQL Database auditing is enabled** to track:
-- Database access patterns
-- Failed login attempts
-- Schema changes
-- Data access (for compliance)
-
-**Access Audit Logs**:
-1. Azure Portal → SQL Database → Auditing
-2. View logs in Log Analytics workspace
-
-### Real-Time Monitoring
-
-**View Live Metrics**:
-1. Application Insights → Live Metrics
-2. See requests, failures, and performance in real-time
-
-**Set Up Alerts**:
-Create alerts for critical events:
-- HTTP 500 errors > 5 in 5 minutes
-- Database connection failures
-- High response times (>2 seconds)
-
-**Example Alert Creation**:
-```sh
-az monitor metrics alert create \
-  --name "High-Response-Time" \
-  --resource-group <rg-name> \
-  --scopes <app-insights-resource-id> \
-  --condition "avg requests/duration > 2000" \
-  --description "Alert when response time exceeds 2 seconds"
-```
-
-## Troubleshooting
-### பொதுவான பிரச்சினைகளும் தீர்வுகளும்
-
-#### 1. `azd provision` "Location not available" என்றுகொண்டு தோல்வி அடைவு
-
-**லक्षणம்**:
-```
-Error: The subscription is not registered for the resource type 'components' in the location 'centralus'.
-```
-
-**தீர்வு**:
-வேறு Azure பகுதியைத் தேர்ந்தெடுக்கவும் அல்லது ரிசோர்ஸ் வழங்குநரை பதிவு செய்யவும்:
-```sh
-az provider register --namespace Microsoft.Insights
-```
-
-#### 2. டெபிளாய்மென்டின் போது SQL இணைப்பு தோல்வி
-
-**லક્ષણம்**:
-```
-pyodbc.OperationalError: ('08001', '[08001] [Microsoft][ODBC Driver 18 for SQL Server]TCP Provider...')
-```
-
-**தீர்வு**:
-- SQL Server firewall Azure சேவைகள் பயன்பாட்டை அனுமதிக்கிறதா என்று சரிபார்க்கவும் (தானாகக் கட்டமைக்கப்படுகிறது)
-- `azd provision` செய்பாட்டின்போது SQL நிர்வாகப்பாஸ்வேர்டு சரியாக உள்ளதா என்பதைக் கண்டறியவும்
-- SQL Server முழுவதும் provision செய்யப்பட்டுள்ளதாக உறுதிசெய்க (2-3 நிமிடங்கள் ஆகும்)
-
-**இணைப்பை சரிபார்க்கவும்**:
-```sh
-# Azure போர்டலில் இருந்து SQL தரவுத்தளம் → கேள்வி தொகுப்பி (Query editor) என்பதற்குச் செல்லவும்
-# உங்கள் அங்கீகார விவரங்களைக் கொண்டு இணைக்க முயற்சிக்கவும்
-```
-
-#### 3. Web App "Application Error" ஐ காட்டுகிறது
-
-**லक्षणம்**:
-உலாவி பொது பிழை பக்கத்தை காட்டுகிறது.
-
-**தீர்வு**:
-அப்ளிகேஷன் பதிவுகளைச் சரிபார்க்கவும்:
-```sh
-# சமீபத்திய பதிவுகளைப் பார்க்கவும்
-az webapp log tail --name <app-name> --resource-group <rg-name>
-```
-
-**பொதுவான காரணங்கள்**:
-- சூழல் மாறிகள் காணாமல் போனவை (App Service → Configuration ஐச் சரிபார்க்கவும்)
-- Python தொகுப்பு நிறுவல் தோல்வியடைந்தது (deployment பதிவுகளைச் சரிபார்க்கவும்)
-- தரவுத்தள ஆரம்பப்பு பிழை (SQL இணைப்பைச் சரிபார்க்கவும்)
-
-#### 4. `azd deploy` "Build Error" என்றால் தோல்வி
-
-**லक्षणம்**:
-```
-Error: Failed to build project
-```
-
-**தீர்வு**:
-- `requirements.txt` இல் எவரு எழுத்து சின்டாக்ஸ் தவறுகள் இல்லையென்றதை உறுதிசெய்க
-- `infra/resources/web-app.bicep` இல் Python 3.11 குறிப்பிடப்பட்டுள்ளதா எனச் சரிபார்க்கவும்
-- Dockerfile இல் சரியான base image உள்ளதா என்பதை சரிபார்க்கவும்
-
-**உள்ளூரில் பிழைத் திருத்தம்**:
-```sh
-cd src/web
-docker build -t test-app .
-docker run -p 8000:8000 test-app
-```
-
-#### 5. AZD கட்டளைகள் இயக்கும் போது "Unauthorized"
-
-**லક્ષણம்**:
-```
-ERROR: (Unauthorized) The client '<id>' with object id '<id>' does not have authorization
-```
-
-**தீர்வு**:
-Azure உடன் மீண்டும் சரிபார்த்து உள்நுழையவும்:
-```sh
-# AZD பணிச்செயல்முறைகளுக்கு அவசியம்
-azd auth login
-
-# நீங்கள் நேரடியாக Azure CLI கட்டளைகளையும் பயன்படுத்தினால் விருப்பமானது
 az login
 ```
 
-சப்ஸ்கிரிப்ஷனில் (Contributor பங்கு) சரியான அனுமதிகள் உங்களிடம் உள்ளதா என்பதை உறுதிசெய்க.
+இரண்டு கருவிகளிலும் ஒரே சந்தாவைப் பயன்படுத்தவும். கீழே உள்ள கட்டளைகள் Bash-ஐப் பயன்படுத்துகின்றன.
 
-#### 6. உயர் தரவுத்தளச் செலவுகள்
+## வரிசைப்படுத்துதல்
 
-**லક્ષણம்**:
-எதிர்பாராத Azure பில்.
+களஞ்சியத்தின் மூலக் கோப்பகத்திலிருந்து:
 
-**தீர்வு**:
-- டெஸ்டிங்குக்குப் பின் `azd down` ஓட்ட மறந்திருக்கிறீர்களா என்பதைச் சரிபார்க்கவும்
-- SQL Database Basic tier ஐப் பயன்படுத்துகிறதா என்பதைச் சரிபார்க்கவும் (Premium அல்ல)
-- Azure Cost Management இல் செலவுகளை மதிப்பாய்வு செய்யவும்
-- செலவு எச்சரிக்கைகளை அமைக்கவும்
-
-### உதவி பெறுதல்
-
-**அனைத்து AZD சுற்றுச்சூழல் மாறிகளையும் காண்க**:
-```sh
-azd env get-values
+```bash
+cd examples/database-app
+azd env new sql-demo
+azd provision
+azd deploy
+WEB_URL=$(azd env get-value WEB_APP_URI)
+WEB_NAME=$(azd env get-value WEB_APP_NAME)
+RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
 ```
 
-**Deployment நிலையைச் சரிபார்க்கவும்**:
-```sh
-az webapp show --name <app-name> --resource-group <rg-name> --query state
+ஆதரிக்கப்படும் பிராந்தியத்தைத் தேர்ந்தெடுக்கவும். `sqlAdminLogin` இயல்பாக அமைக்கப்படுவது `sqladmin`; தேவையான
+`sqlAdminPassword` ஒரு பாதுகாப்பான அளவுரு. கேட்கும்போது வலுவான கடவுச்சொல்லை வழங்கவும்.
+வரிசைப்படுத்தல் சான்றுகளை Git அல்லது சிக்கல் அறிக்கைகளில் சேர்க்க வேண்டாம். தற்போதைய இணைப்பு
+சரத் தொகுப்பில் உள்ள உரைமாற்றம், கடவுச்சொல்லில் இணைப்புச் சரத்தின் பிரிப்புக் குறிகள் இல்லாமல் இருப்பதை எதிர்பார்க்கிறது; அவை
+போன்றவை `;`; அத்தகைய மதிப்புகளைப் பயன்படுத்துவதற்கு முன் தப்பித்தல் முறையை மாற்றியமைக்கவும்.
+
+Bicep ஒரு தொடக்கக் கட்டளையை அமைக்கிறது; அது `init_database()` **இதற்கு முன்** Gunicorn
+பணியாளர்கள் தொடங்கும். ஏனெனில் இறக்குமதி செய்வது `app:app` இயக்காது
+Python-இன் `if __name__ == '__main__'` தொகுதி. புதிய தரவுத்தளத்தில், தொடக்கச் செயல்முறை
+உருவாக்குகிறது `products` மற்றும் ஐந்து வரிசைகளைச் சேர்க்கிறது. இது கற்பித்தலுக்கான எளிய தொடக்கத் தரவு மட்டுமே;
+ஒரே நேரத்தில் இயங்கும் இடமாற்றக் கட்டமைப்பு அல்ல; பல நிகழ்வுகளாக அளவை விரிவாக்குவதற்கு முன் சரியான இடமாற்றங்களைப் பயன்படுத்தவும்.
+
+இணைப்புச் சரத்தில் இயக்கி குறிப்பிடப்படாவிட்டால், நிறுவப்பட்ட Microsoft ODBC Driver 18-ஐயும், அதன் பிறகு 17-ஐயும் பயன்பாடு தேர்ந்தெடுக்கிறது.
+இரண்டும் இல்லாவிட்டால், நிறுவலுக்கான தெளிவான வழிமுறையுடன் தொடக்கம் தோல்வியடையும்.
+நீங்கள் தேர்ந்தெடுத்த App Service இயக்கச் சூழலில் இயக்கி இருப்பதைச் சரிபார்க்கவும்; இருப்பதாகக் கருத வேண்டாம்.
+அதை உறுதிப்படுத்தவும்.
+
+## சரிபார்த்தல்
+
+```bash
+curl --fail-with-body "${WEB_URL}/"
+curl --fail-with-body "${WEB_URL}/health"
+curl --fail-with-body "${WEB_URL}/products"
+curl --fail-with-body "${WEB_URL}/products/1"
+curl -i "${WEB_URL}/products/999"
 ```
 
-**அப்ளிகேஷன் பதிவுகளை அணுகவும்**:
-```sh
-az webapp log download --name <app-name> --resource-group <rg-name> --log-file app-logs.zip
+எதிர்பார்க்கப்படுவது:
+
+- `/` முனைப்புள்ளி தகவலைத் திருப்பி அளிக்கும்.
+- `/health` 200-ஐத் திருப்பி, `{"status":"healthy","database":"connected"}`.
+- `/products` புதிய தரவுத்தளத்தில் ஐந்து தொடக்கத் தயாரிப்புகளைத் திருப்பி அளிக்கும்.
+- `/products/1` 1299.99 விலையுள்ள Laptop-ஐத் திருப்பி அளிக்கும்.
+- இல்லாத தயாரிப்புக்கு 404 உடன் பதிலளிக்கும் `{"error":"Product not found"}`.
+
+API வாசிப்புக்கு மட்டுமே. POST/PUT/DELETE வழியோ உலாவி UI-யோ இல்லை.
+தரவுத்தள இணைப்புத் தோல்வி, `/health`இலிருந்து 503-ஐத் திருப்பும்; இது வெற்றியல்ல.
+
+## கோப்புகள் மற்றும் உள்ளமைவு
+
+```text
+azure.yaml                         # Python App Service source deployment
+infra/main.bicep
+infra/main.parameters.json
+infra/abbreviations.json
+infra/resources/sql-server.bicep
+infra/resources/sql-database.bicep
+infra/resources/app-service-plan.bicep
+infra/resources/web-app.bicep       # Settings + initialization/startup command
+infra/resources/app-insights.bicep
+src/web/app.py
+src/web/requirements.txt
+src/web/Dockerfile                 # Optional local container, not the azd target
+.env.sample
 ```
 
-**மேலும் உதவி வேண்டுமா?**
-- [AZD பிழை தீர்க்கும் வழிகாட்டி](../../docs/chapter-07-troubleshooting/common-issues.md)
-- [Azure App Service பிழை தீர்வு](https://learn.microsoft.com/azure/app-service/troubleshoot-diagnostic-logs)
-- [Azure SQL பிழை தீர்வு](https://learn.microsoft.com/azure/azure-sql/database/troubleshoot-common-errors-issues)
+`SQL_CONNECTION_STRING` Web App தொகுதிக்கு பாதுகாப்பான Bicep அளவுருவாக வழங்கப்படுகிறது
+மேலும் வரிசைப்படுத்தல் வெளியீடுகளில் அல்லாமல், App Service அமைப்புகளில் சேமிக்கப்படுகிறது.
+`APPLICATIONINSIGHTS_CONNECTION_STRING` பதிவு ஏற்றுமதியை உள்ளமைக்கிறது.
+`SCM_DO_BUILD_DURING_DEPLOYMENT=true` சேவையகப் பக்கச் சார்பு நிறுவலை இயக்குகிறது.
+தன்னிச்சையான `azd env` மதிப்புகளை அமைப்பது, பயன்பாட்டு அமைப்புகளைத் தானாக மாற்றாது.
 
-## நடைமுறை பயிற்சிகள்
+SQL ஃபயர்வாலின் `0.0.0.0` விதி, இதிலிருந்து இணைப்புகளை அனுமதிக்கிறது: **Azure சேவைகள்,
+பிற வாடிக்கையாளர்களின் சந்தாக்களும் இதில் அடங்கும்**, SQL அங்கீகாரத்திற்கு உட்பட்டு. இது
+இந்தப் பயன்பாடு அல்லது சந்தாவுக்கு மட்டும் கட்டுப்படுத்தப்படவில்லை. SQL பொது நெட்வொர்க் அணுகல் இயக்கப்பட்டுள்ளது.
+உற்பத்திக்கு முன் வரையறுக்கப்பட்ட நெட்வொர்க்கிங் மற்றும் நிர்வாகி அல்லாத பயன்பாட்டு அடையாளத்தைப் பயன்படுத்தவும்.
 
-### பயிற்சி 1: உங்கள் Deployment ஐச் சரிபார்க்கவும் (தொடக்க நிலை)
+## உள்ளூர் உருவாக்கம்
 
-**நோக்கம்**: அனைத்து வளங்களும் வெளியிடப்பட்டுள்ளதா மற்றும் பயன்பாடு செயல்படுகிறதா என்பதை உறுதிசெய்தல்.
+Python 3.11 மற்றும் நிறுவப்பட்ட Microsoft SQL ODBC இயக்கியைப் பயன்படுத்தவும்:
 
-**படிகள்**:
-1. உங்கள் resource group இல் அனைத்து வளங்களையும் பட்டியலிடுக:
-   ```sh
-   az resource list --resource-group rg-<env-name> --output table
-   ```
-   **எதிர்பார்க்கப்படும்**: 6-7 வளங்கள் (Web App, SQL Server, SQL Database, App Service Plan, Application Insights, Log Analytics)
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/web/requirements.txt
+export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
+python src/web/app.py
+```
 
-2. அனைத்து API endpoints ஐ சோதிக்கவும்:
-   ```sh
-   curl https://app-<your-id>.azurewebsites.net/
-   curl https://app-<your-id>.azurewebsites.net/health
-   curl https://app-<your-id>.azurewebsites.net/products
-   curl https://app-<your-id>.azurewebsites.net/products/1
-   ```
-   **எதிர்பார்க்கப்படும்**: அனைத்தும் தவறுகள் இல்லாமல் செல்லுபடியாகும் JSON ஐ திருப்பும்
+மாற்றிடங்களைப் பாதுகாப்பாக மாற்றவும். நகலெடுக்கப்பட்ட `.env` கோப்பு **இந்தப் பயன்பாட்டால் தானாக ஏற்றப்படாது**
+அதற்குப் பதிலாக, உங்கள் தற்போதைய ஷெல்லில் மாறிகளை ஏற்றுமதி செய்யவும்.
+மடிக்கணினியிலிருந்து Azure SQL-ஐ அணுகும்போது, உங்கள் சொந்த பொது IP முகவரிக்கு மட்டும் தற்காலிகமாக அனுமதி அளிக்கவும்:
 
-3. Application Insights ஐச் சரிபார்க்கவும்:
-   - Azure Portal இல் Application Insights இற்கு செல்லவும்
-   - "Live Metrics" க்கு செல்லவும்
-   - வலை செயலியில் உலாவியை ரீஃப்ரெஷ் செய்க
-   **எதிர்பார்க்கப்படும்**: நேரடியாக கோரிக்கைகள் தோன்றுவதைக் காணலாம்
+```bash
+SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
+MY_IP=YOUR_PUBLIC_IP
+az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
+  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
+```
 
-**வெற்றி அளவுகோல்கள்**: எல்லா 6-7 வளங்களும் உள்ளன, அனைத்து endpoints களும் தரவை திருப்புகின்றன, Live Metrics செயல்பாட்டைக் காட்டுகிறது.
+சோதனைக்குப் பிறகு விதியை அகற்றவும்:
 
----
+```bash
+az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
+```
 
-### பயிற்சி 2: புதிய API endpoint ஒன்றைச் சேர்க்கவும் (இடையில்)
+இந்த எடுத்துக்காட்டு கோப்பகத்திலிருந்து விருப்பக் கன்டெய்னர் சோதனை:
 
-**நோக்கம்**: Flask பயன்பாட்டில் புதிய endpoint ஒன்றை விரிவாக்குதல்.
+```bash
+docker build -t sql-flask:local src/web
+docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
+```
 
-**துவக்கக் கோடு**: தற்போதைய endpoints `src/web/app.py` உள்ளன
+இந்தப் படிமம் Debian 12 தொகுப்புக் களஞ்சியத்தைப் பயன்படுத்தி Driver 18-ஐ நிறுவுகிறது; இது அதன்
+Bookworm அடிப்படைக்கு பொருந்துகிறது; பின்னர் தரவுத்தளத்தை ஒருமுறை தொடங்கி, அதன் பின் Gunicorn-ஐத் தொடங்குகிறது.
 
-**படிகள்**:
-1. `src/web/app.py` ஐத் திருத்தி `get_product()` செயல்பாட்டுக்குப் பிறகு புதிய endpoint ஒன்றைச் சேர்:
-   ```python
-   @app.route('/products/search/<keyword>')
-   def search_products(keyword):
-       """Search products by name or description."""
-       try:
-           conn = get_db_connection()
-           cursor = conn.cursor()
-           cursor.execute(
-               "SELECT id, name, description, price, created_at FROM products WHERE name LIKE ? OR description LIKE ?",
-               (f'%{keyword}%', f'%{keyword}%')
-           )
-           
-           products = []
-           for row in cursor.fetchall():
-               products.append({
-                   'id': row[0],
-                   'name': row[1],
-                   'description': row[2],
-                   'price': float(row[3]) if row[3] else None,
-                   'created_at': row[4].isoformat() if row[4] else None
-               })
-           
-           cursor.close()
-           conn.close()
-           
-           logger.info(f"Search for '{keyword}' returned {len(products)} results")
-           return jsonify(products), 200
-           
-       except Exception as e:
-           logger.error(f"Error searching products: {str(e)}")
-           return jsonify({'error': str(e)}), 500
-   ```
+## கண்காணிப்பு மற்றும் சிக்கல் தீர்த்தல்
 
-2. புதுப்பிக்கப்பட்ட பயன்பாட்டை deploy செய்க:
-   ```sh
-   azd deploy
-   ```
+இயக்கவும்/தொடக்கத்தை ஆராயும்போது App Service கோப்பு முறைமை பயன்பாட்டுப் பதிவுகளை நேரடியாகப் பார்க்கவும்:
 
-3. புதிய endpoint ஐ சோதிக்கவும்:
-   ```sh
-   curl https://app-<your-id>.azurewebsites.net/products/search/laptop
-   ```
-   **எதிர்பார்க்கப்படும்**: "laptop" உடன் பொருத்தமான பொருட்களைத் தருவது
+```bash
+az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
+  --application-logging filesystem --level information
+az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
+```
 
-**வெற்றி அளவுகோல்கள்**: புதிய endpoint செயல்படுகிறது, சொருகிய முடிவுகளைத் திருப்புகிறது, Application Insights பதிவுகளில் தோன்றுகிறது.
+இந்தக் குறியீடு பயன்பாட்டின் **பதிவுத் தடங்களை** மரபுவழி OpenCensus கையாளி வழியாக ஏற்றுமதி செய்கிறது.
+இது Flask கோரிக்கைகளுக்கான தானியங்கி/சார்பு தடமறிதல், Live Metrics,
+SQL தணிக்கை, கண்டறிதல் அமைப்புகள் அல்லது எச்சரிக்கைகளை உள்ளமைக்காது. அவற்றுக்கு தனியான அமைப்பு தேவை.
+புதிய கருவியமைப்புக்கு Azure Monitor OpenTelemetry-ஐ முன்னுரிமையாகப் பயன்படுத்தவும்.
 
----
+API கோரிக்கைகளைச் செய்த பிறகு, Application Insights Logs-இல்:
 
-### பயிற்சி 3: கண்காணிப்பு மற்றும் எச்சரிப்புகளைச் சேர்க்கவும் (அதிவிருத்தி)
+```kusto
+traces
+| where timestamp > ago(1h)
+| where message contains "products" or message contains "Health check"
+| project timestamp, message, severityLevel
+```
 
-**நோக்கம்**: எச்சரிப்புகளுடன் முன்கூட்டியே கண்காணிப்பை அமைக்குதல்.
+தரவு உட்செலுத்தலுக்கான தாமதத்தை அனுமதிக்கவும். கோரிக்கை அட்டவணை அல்லது Live Metrics செயல்பாடு, இந்தப் பதிவு-மட்டும் கருவியமைப்புக்கான நிறைவு
+அளவுகோல் அல்ல.
 
-**படிகள்**:
-1. HTTP 500 பிழைகளுக்காக ஒரு எச்சரிப்பு உருவாக்கவும்:
-   ```sh
-   # Application Insights வளத்தின் ID-ஐப் பெறவும்
-   AI_ID=$(az monitor app-insights component show \
-     --app appi-<your-id> \
-     --resource-group rg-<env-name> \
-     --query id -o tsv)
-   
-   # எச்சரிக்கை உருவாக்கவும்
-   az monitor metrics alert create \
-     --name "High-Error-Rate" \
-     --resource-group rg-<env-name> \
-     --scopes $AI_ID \
-     --condition "count requests/failed > 5" \
-     --window-size 5m \
-     --evaluation-frequency 1m \
-     --description "Alert when >5 failed requests in 5 minutes"
-   ```
+- **இயக்கி இல்லை:** இயக்கச் சூழலில் உள்ள `pyodbc.drivers()` ஐச் சரிபார்த்து, ஆதரிக்கப்படும்
+  Microsoft ODBC இயக்கியை நிறுவவும். Python தொகுப்பு மட்டும் போதாது.
+- **இணைப்பு தோல்வி:** SQL அமைப்புகள், சான்றுகள், ஃபயர்வால் மற்றும் தேர்ந்தெடுத்த
+  சந்தாவைச் சரிபார்க்கவும். பிழையைத் தவிர்க்க மறைகுறியாக்கத்தை முடக்க வேண்டாம்.
+- **தயாரிப்புகள் அட்டவணை இல்லை:** Bicep தொடக்கக் கட்டளை வரிசைப்படுத்தப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்;
+  ஐத் தொடங்குவது `gunicorn app:app` மட்டும் தொடக்கத்தைத் தவிர்க்கும்.
+- **தொகுப்பு உருவாக்கத் தோல்வி:** Python 3.11-ஐப் பயன்படுத்தவும் அல்லது இயல்புநிலை உருவாக்க முன்தேவைகளை வழங்கவும்.
+- **பூஜ்ய விலைத் தரவு:** பூஜ்யம் செல்லுபடியாகும் தசம விலை; அது 0.0 எனத் தொடர் வடிவத்துக்கு மாற்றப்பட வேண்டும்,
+  அல்ல `null`.
 
-2. பிழைகளை உண்டாக்கி எச்சரிப்பைத் துடைக்கவும்:
-   ```sh
-   # இல்லாத பொருளை கோருதல்
-   for i in {1..10}; do curl https://app-<your-id>.azurewebsites.net/products/999; done
-   ```
+## நடைமுறைப் பயிற்சிகள்
 
-3. எச்சரிப்பு இயங்கினாரா என்பதைச் சரிபார்க்கவும்:
-   - Azure Portal → Alerts → Alert Rules
-   - உங்கள் மின்னஞ்சலை (கட்டமைக்கப்பட்டிருந்தால்) சரிபார்க்கவும்
+### பயிற்சி 1: கிடைக்காத தயாரிப்பு நடத்தையைச் சரிபார்த்தல்
 
-**வெற்றி அளவுகோல்கள்**: எச்சரிப்பு விதி உருவாக்கப்பட்டுள்ளது, பிழைகளுக்கு 트ிரிகர் ஆகிறது, அறிவிப்புகள் பெறப்படுகின்றன.
+**தொடக்கநிலை:** வரிசைப்படுத்தப்பட்ட API மற்றும் `WEB_URL` மேலே உள்ளவை.
+**குறிக்கோள்:** காணாமல் போன வரிசையையும் செயலிழந்த தரவுத்தளத்தையும் வேறுபடுத்துதல்.
+இதைக் கோருங்கள் `/health` மற்றும் `/products/999` மேலே உள்ள கட்டளைகளைப் பயன்படுத்தி.
+**வெற்றிக்கான அளவுகோல்கள் / பதில்:** health 200, இல்லாத தயாரிப்புக்கு 404 (500 அல்லது 503 அல்ல).
+**பொதுவான சிக்கல்:** கிடைக்கவில்லை என்ற பதில் வந்தால் SQL இணைப்பு செயலிழந்தது எனக் கருதுவது.
 
----
+### பயிற்சி 2: தொடக்கத் தரவு மதிப்பை மாற்றுதல்
 
-### பயிற்சி 4: தரவுத்தள ஸ்கீமா மாற்றங்கள் (அதிவிருத்தி)
+**தொடக்கநிலை:** Azure SQL Query Editor; மாதிரித் தரவுத்தளத்துடன் இணைக்கப்பட்டுள்ளது.
+**குறிக்கோள்:** API தரவு செயல்முறை நினைவகத்தில் அல்ல, SQL-இல் சேமிக்கப்பட்டுள்ளது என்பதைக் காட்டுதல்.
 
-**நோக்கம்**: புதிய அட்டவணையைச் சேர்க்கவும் மற்றும் பயன்பாட்டை அது பயன்படுத்தத் திருத்து.
+```sql
+UPDATE products SET price = 0 WHERE id = 1;
+SELECT id, name, price FROM products WHERE id = 1;
+```
 
-**படிகள்**:
-1. Azure Portal Query Editor மூலமாக SQL Database ஐ இணைக்கவும்
+இதைக் கோருங்கள் `${WEB_URL}/products/1`. **வெற்றிக்கான அளவுகோல்கள்:** விலை `0.0`, அல்ல `null`.
+மதிப்பை மீட்டமைக்கவும்:
 
-2. புதிய `categories` அட்டவணையை உருவாக்கவும்:
-   ```sql
-   CREATE TABLE categories (
-       id INT PRIMARY KEY IDENTITY(1,1),
-       name NVARCHAR(50) NOT NULL,
-       description NVARCHAR(200)
-   );
-   
-   INSERT INTO categories (name, description) VALUES
-   ('Electronics', 'Electronic devices and accessories'),
-   ('Office Supplies', 'Office equipment and supplies');
-   
-   -- Add category to products table
-   ALTER TABLE products ADD category_id INT;
-   UPDATE products SET category_id = 1; -- Set all to Electronics
-   ```
+```sql
+UPDATE products SET price = 1299.99 WHERE id = 1;
+```
 
-3. `src/web/app.py` ஐ புதுப்பித்து பதில்களில் வகை (category) தகவலைச் சேர்க்கவும்
+**பொதுவான சிக்கல்:** Python தொடக்கப் பட்டியலைத் திருத்துவது, SQL-இல் ஏற்கெனவே உள்ள வரிசைகளைப் புதுப்பிக்காது.
+ஸ்கீமா/தரவு பயிற்சிகளை உற்பத்தித் தரவுத்தளத்தில் இயக்க வேண்டாம்.
 
-4. Deploy செய்து சோதிக்கவும்
+### பயிற்சி 3: வாசிப்புக்கு மட்டும் எண்ணிக்கை முனைப்புள்ளியைச் சேர்த்தல்
 
-**வெற்றி அளவுகோல்கள்**: புதிய அட்டவணை உள்ளது, பொருட்கள் வகை தகவலைக் காட்டுகின்றன, பயன்பாடு இன்னும் வேலை செய்கிறது.
+**தொடக்கநிலை:** `src/web/app.py`.
+**குறிக்கோள்:** அளவுருக்கள் இல்லாத மொத்தக் கணக்கீட்டு வினவலைப் பயன்படுத்தி API-ஐ விரிவாக்குதல்.
+இதற்கு முன் இதைச் சேர்க்கவும் `if __name__ == '__main__':` தொகுதி:
 
----
+```python
+@app.route('/product-count')
+def product_count():
+    from contextlib import closing
+    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
+        cursor.execute("SELECT COUNT(*) FROM products")
+        return jsonify({'count': cursor.fetchone()[0]})
+```
 
-### பயிற்சி 5: கேஷிங்கை அமல்படுத்து (திறமையாளர்)
+இயக்கவும் `azd deploy web`, பின்னர் கோரவும் `${WEB_URL}/product-count`.
+**வெற்றிக்கான அளவுகோல்கள்:** இதனுடன் 200 `{"count":5}` மாற்றப்படாத தொடக்கத் தரவுத்தளத்தில்.
+**பொதுவான சிக்கல்:** வழியை மாற்றிவிட்டு மீண்டும் வரிசைப்படுத்த மறந்துவிடுதல்.
+உற்பத்திச் சூழலுக்கு, பிழைக் கையாளுதலையும்/சோதனைகளையும் சேர்க்கவும்; இந்தச் சிறிய பயிற்சி வினவலில் கவனம் செலுத்துகிறது.
 
-**நோக்கம்**: செயல்திறனை மேம்படுத்த Azure Redis Cache ஐச் சேர்க்கவும்.
+## செலவுகள், உற்பத்திக் குறைபாடுகள் மற்றும் அகற்றுதல்
 
-**படிகள்**:
-1. Redis Cache ஐ `infra/main.bicep` இல் சேர்க்கவும்
-2. `src/web/app.py` ஐ புதுப்பித்து பொருள் கேள்விகளை கேஷ் செய்யவும்
-3. Application Insights மூலம் செயல்திறன் மேம்பாட்டை அளவிடவும்
-4. கேஷிங்குக்கு முன்பும் பின்னரும் பதில்திறனான நேரத்தை ஒப்பிடவும்
+B1 App Service மற்றும் Basic தரவுத்தளம் ஒதுக்கீடு செய்யப்பட்டிருக்கும் வரை கட்டணம் விதிக்கப்படும். நிறுத்துவது
+Web App-ஐ **App Service plan-க்கான கட்டணத்தை** நிறுத்தாது. பதிவுகளும் சேமிப்பகமும் கூடுதல் செலவுகளை ஏற்படுத்தலாம்.
+தற்போதைய பிராந்திய விலைகளுக்கு [Azure விலை கணிப்பானைப்](https://azure.microsoft.com/pricing/calculator/)
+பயன்படுத்தவும். F1-க்கு மாறுவதற்கு, `alwaysOn`;
+அதை முடக்கவும் வேண்டும்; இது ஒரே வரியில் மாற்றக்கூடிய மாற்று அல்ல. SQL serverless தானாகவே இலவசம் ஆகாது.
 
-**வெற்றி அளவுகோல்கள்**: Redis deploy செய்யப்பட்டுள்ளது, கேஷிங் செயல்படுகிறது, பதில் நேரங்கள் >50% க்கு மேல் மேம்பட்டுள்ளன.
+உற்பத்திப் பணிகளில் குறைந்தபட்ச உரிமையுள்ள பயன்பாட்டு அடையாளம் (SQL நிர்வாகி),
+அங்கீகாரத்திற்குப் பதிலாக/அங்கீகாரம், தனிப்பட்ட நெட்வொர்க்கிங், பாதுகாப்பான இடமாற்றங்கள், இணைப்புத்
+தொகுப்பு/வாழ்நாள் ஆய்வு, தொலைஅளவீடு, தணிக்கை, எச்சரிக்கைகள், சோதனைகள் மற்றும் மீட்பு நடைமுறைகள் ஆகியவை அடங்கும்.
+Redis தேக்ககமும் கூடுதல் அட்டவணைகளும் உருவாக்க யோசனைகள் மட்டுமே; செயல்படுத்தப்பட்ட பயிற்சிகள் அல்ல.
 
-**குறிப்பு**: [Azure Cache for Redis documentation](https://learn.microsoft.com/azure/azure-cache-for-redis/) இலிருந்து தொடங்கி படிக்கவும்.
+இந்த எடுத்துக்காட்டு கோப்பகத்திலிருந்து:
 
----
-
-## சுத்தப்படுத்தல்
-
-சேவைகள் செயலிழப்பைத் தவிர்க்கும்படி, முடிந்தவுடன் அனைத்து வளங்களையும் நீக்கு:
-
-```sh
+```bash
 azd down
 ```
 
-**உறுதிப்படுத்தல் கேள்வி**:
-```
-? Total resources to delete: 7, are you sure you want to continue? (y/N)
-```
+அகற்றல் அறிவிப்பை மதிப்பாய்வு செய்து, தனிப்பட்ட resource group அகற்றப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்.
+தொடர்பில்லாத தரவுகளைக் கொண்ட குழுக்களை நீக்க வேண்டாம்.
 
-`y` என தட்டச்சு செய்து உறுதிசெய்க.
-
-**✓ வெற்றி சோதனை**: 
-- Azure Portal இல் அனைத்து வளங்களும் நீக்கப்பட்டுள்ளன
-- தொடர்ந்த செலவுகள் இல்லை
-- உள்ளூர் `.azure/<env-name>` கோப்புறை நீக்கலாம்
-
-**மாற்று வழி** (இन्फ்ராஸ்ட்ரக்சரை வைக்கவும், தரவை நீக்கவும்):
-```sh
-# வளக் குழுவை மட்டும் நீக்கவும் (AZD கட்டமைப்பை வைத்திருக்கவும்)
-az group delete --name rg-<env-name> --yes
-```
-## மேலும் கற்றுக்கொள்ள
-
-### தொடர்புடைய ஆவணங்கள்
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Azure SQL Database Documentation](https://learn.microsoft.com/azure/azure-sql/database/)
-- [Azure App Service Documentation](https://learn.microsoft.com/azure/app-service/)
-- [Application Insights Documentation](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [Bicep Language Reference](https://learn.microsoft.com/azure/azure-resource-manager/bicep/)
-
-### இந்த பாடத்தொடரில் அடுத்த படிகள்
-- **[Container Apps Example](../../../../examples/container-app)**: Azure Container Apps உடன் மைக்ரோசர்வீசுகளை deploy செய்க
-- **[AI Integration Guide](../../../../docs/ai-foundry)**: உங்கள் செயலிக்கு AI திறன்களை சேர்க்கவும்
-- **[Deployment Best Practices](../../docs/chapter-04-infrastructure/deployment-guide.md)**: தயாரிப்பு (production) இடத்திற்கான deployment மாதிரிகள்
-
-### மேம்பட்ட தலைப்புகள்
-- **Managed Identity**: கடவுச்சொற்களை அகற்றவும் மற்றும் Microsoft Entra ID அங்கீகாரத்தைப் பயன்படுத்தவும்
-- **Private Endpoints**: வைர்ச்சுவல் நெட்வொர்க்கில் தரவுத்தள இணைப்புகளை பாதுகாப்பாக வைத்தல்
-- **CI/CD Integration**: GitHub Actions அல்லது Azure DevOps மூலம் deployments ஐ தானாக்கம் செய்க
-- **Multi-Environment**: dev, staging மற்றும் production சூழல்களை அமைக்கவும்
-- **Database Migrations**: ஸ்கீமா வெர்ஷனிங் க்காக Alembic அல்லது Entity Framework பயன்படுத்தவும்
-
-### பிற அணிகளோடு ஒப்புமை
-
-**AZD vs. ARM Templates**:
-- ✅ AZD: உயர்-நிலை சுருக்கம், எளிய கட்டளைகள்
-- ⚠️ ARM: அதிக எழுத்து, விரிவான கட்டுப்பாடு
-
-**AZD vs. Terraform**:
-- ✅ AZD: Azure-இன் உட்புலம், Azure சேவைகளுடன் ஒருங்கிணைந்தது
-- ⚠️ Terraform: பல கிளவுட் ஆதரவு, பெரிய சூழல்
-
-**AZD vs. Azure Portal**:
-- ✅ AZD: மறுபடி இயங்கக்கூடிய, பதிப்பீட்டு கட்டுப்பாட்டில், தானாச்செய்யக்கூடியது
-- ⚠️ Portal: கைப்பிடி கிளிக்குகள், மீண்டும் உருவாக்க கடினம்
-
-**AZD ஐ நினைவில் வையுங்கள்**: Azure-க்கான Docker Compose — சிக்கலான deployments க்கு எளிமைப்படுத்திய கட்டமைப்பு.
-
----
-
-## அடிக்கடி கேட்கப்படும் கேள்விகள்
-
-**Q: நான் வேறு ஒரு நிரல்மொழியை பயன்படுத்தலாமா?**  
-A: ஆம்! `src/web/` ஐ Node.js, C#, Go அல்லது எந்த மொழியாகவும் மாற்றுங்கள். `azure.yaml` மற்றும் Bicep ஐ entsprechend புதுப்பிக்கவும்.
-
-**Q: நான் மேலும் தரவுத்தளங்கள் எப்படி சேர்க்கலாம்?**  
-A: `infra/main.bicep` இல் மற்றொரு SQL Database மொடியூலைச் சேர்க்கவும் அல்லது Azure Database சேவைகளில் PostgreSQL/MySQL ஐ பயன்படுத்தவும்.
-
-**Q: இதை தயாரிப்பிற்கு (production) பயன்படுத்தலாமா?**  
-A: இது ஒரு துவக்கக் கட்டமைப்பாகும். தயாரிப்பிற்கு: managed identity, private endpoints, redundancy, backup stratagy, WAF மற்றும் விரிவான கண்காணிப்பைச் சேர்க்கவும்.
-
-**Q: கோடு டெபிளாய்மென்டுக்குப் பதிலாக கண்டெய்னர்கள் பயன்படுத்த கூடுமா?**  
-A: ஆம். [Container Apps Example](../../../../examples/container-app) ஐப் பார்க்கவும் — அதில் Docker containers முழுவதும் பயன்படுத்தப்படுகின்றன.
-
-**Q: என் உள்ளூர் இயந்திரத்தில் இருந்து தரவுத்தளத்துடன் எப்படி இணைக்கலாம்?**  
-A: உங்கள் IP ஐ SQL Server firewall இல் சேர்க்கவும்:
-```sh
-az sql server firewall-rule create \
-  --resource-group rg-<env-name> \
-  --server sql-<unique-id> \
-  --name AllowMyIP \
-  --start-ip-address <your-ip> \
-  --end-ip-address <your-ip>
-```
-
-**Q: புதிய ஒன்று உருவாக்காமல் ஏற்கனவே உள்ள தரவுத்தளத்தைப் பயன்படுத்தலாமா?**  
-A: ஆம், `infra/main.bicep` ஐ மாற்றி ஏற்கனவே உள்ள SQL Server ஐ குறிக்கவும் மற்றும் connection string பராமீட்டர்களை புதுப்பிக்கவும்.
-
----
-
-> **குறிப்பு:** இந்த எடுத்துக்காட்டு AZD ஐப் பயன்படுத்தி ஒரு வலை செயலியை தரவுத்தளத்துடன் deploy செய்வதில் சிறந்த நடைமுறைகளை காட்டுகிறது. இதில் செயல்படும் கோடு, விரிவான ஆவணங்கள் மற்றும் கற்றலுக்கு நடைமுறை பயிற்சிகள் அடங்கையுள்ளது. தயாரிப்பு deployment களுக்கு, உங்கள் நிறுவனத்தின் பாதுகாப்பு, அளவீடு, ஒழுங்குமுறை மற்றும் செலவு தேவைகளை மதிப்பாய்வு செய்யுங்கள்.
-
-**📚 பாடத்தொடர் வழிசெலுத்தல்:**
-- ← முந்தைய: [Container Apps Example](../../../../examples/container-app)
-- → அடுத்து: [AI Integration Guide](../../../../docs/ai-foundry)
-- 🏠 [Course Home](../../README.md)
+[கன்டெய்னர் எடுத்துக்காட்டுகள்](../../../../examples/container-app) ·
+[AI உருவாக்கம்](../../docs/chapter-02-ai-development/README.md) ·
+[பாடநெறி முகப்பு](../../README.md) · [சிக்கலைப் புகாரளிக்கவும்](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 
