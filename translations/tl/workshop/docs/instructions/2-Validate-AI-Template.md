@@ -2,7 +2,8 @@
 
 > Pinag-aralang gabay sa pinanggalingan laban sa AZD 1.37.2 at ang kasalukuyang halimbawa noong Nobyembre 4, 2026. Ang mga screenshot ay pampaliwanag lamang; maaaring magbago ang pag-navigate sa portal, mga default ng template, at pagkakaroon ng serbisyo. Hindi isinagawa ng pagsusuring ito ang isang live na deployment sa Azure.
 
-!!! tip "PAGKATAPOS NG MODULONG ITO, MAGAGAWA MO NA"
+> [!TIP]
+> **Sa pagtatapos ng modyul na ito, magagawa mong:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

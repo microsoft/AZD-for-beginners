@@ -1,6 +1,7 @@
 # 4. Konfigurasikan Template
 
-!!! tip "PADA AKHIR MODUL INI ANDA AKAN BISA"
+> [!TIP]
+> **Pada Akhir Modul Ini, Anda Akan Mampu:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Untuk memilih model chat yang berbeda, perbarui **nama, versi, format, SKU, dan 
 
 ## 4. Lab: aktifkan pencarian dan pelacakan opsional
 
-!!! warning "Pengaturan ini dapat menambah sumber daya berbayar"
+> [!WARNING]
+> **Pengaturan ini dapat menambahkan sumber daya yang dikenai biaya**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

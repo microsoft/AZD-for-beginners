@@ -1,6 +1,7 @@
-# 5. I-customize ang isang Template
+# 5. I-customize ang Template
 
-!!! tip "SA WAKAS NG MODULONG ITO AY MAAARING MANGYARI SA IYO NA"
+[!TIP]
+> **SA PAGTATAPOS NG MODULE NA ITO, MAGAGAWA MO NANG:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -12,15 +13,15 @@
 
 ## 5.1 Magtakda ng baseline
 
-Gamitin ang inisyal na [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) repository mula sa mga nakaraang module. Itala ang rebisyon ng template, bersyon ng AZD, napiling environment, deployment ng modelo, at mga sample na tanong bago magbago ng kahit ano.
+Gamitin ang inisyal na [Magsimula sa AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) repository mula sa mga naunang module. Itala ang rebisyon ng template, bersyon ng AZD, napiling environment, deployment ng modelo, at mga gumaganang halimbawang tanong bago baguhin ang anuman.
 
-Ang sample ay nag-iimplementa ng isang agent-backed chat application. Hindi ito nagiging dalawang-agent retail system lamang sa pamamagitan ng pagtatakda ng environment variables o pagsave ng karagdagang instruction files. Kailangan ng karagdagang agents, tool handlers, routing, authorization, at access sa data ng application code.
+Nagpapatupad ang sample ng chat application na pinapagana ng agent. Ito ay **hindi** nagiging retail system na may dalawang agent sa pamamagitan lamang ng pagtatakda ng mga environment variable o pag-save ng karagdagang instruction file. Nangangailangan ng application code ang mga karagdagang agent, tool handler, routing, authorization, at access sa data.
 
-Suriin ang mga kasalukuyang inilunsad na agent instructions at tools sa Foundry. Subukan ang isang factual na tanong, isang retrieval na tanong, at isang tanong na hindi masagot ng sample data. Patunayan ang mga citation laban sa aktwal na source na dokumento sa halip na ipalagay na tama ang isang fluent na sagot.
+Suriin sa Foundry ang mga instruction at tool ng kasalukuyang naka-deploy na agent. Subukan ang isang tanong na masasagot batay sa mga katotohanan, isang tanong na nangangailangan ng retrieval, at isang tanong na hindi masasagot ng sample data. Tiyakin ang mga citation gamit ang mismong mga source document sa halip na ipagpalagay na tama ang isang mahusay pakinggang sagot.
 
-## 5.2 I-customize ang knowledge retrieval
+## 5.2 I-customize ang retrieval ng kaalaman
 
-Sinusuportahan ng template ang file-based retrieval at opsyonal na Azure AI Search integration. Sundin ang [current AI Search guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) para sa pag-index at pagsasaayos ng tool.
+Sinusuportahan ng template ang retrieval na nakabatay sa file at opsyonal na integrasyon sa Azure AI Search. Sundin ang [kasalukuyang gabay sa AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) para sa pag-index at pag-configure ng tool.
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,103 +30,105 @@ azd provision --preview
 azd up
 ```
 
-Ang pag-enable ng serbisyo ay isang bahagi lamang ng retrieval. Bago mag-upload ng sarili mong data:
+Isang bahagi lang ng retrieval ang pagpapagana sa serbisyo. Bago i-upload ang sarili mong data:
 
-1. Kumpirmahin na may permiso kang gamitin ang mga dokumento at alisin ang sensitibong impormasyon.
-2. Pumili ng embedding model na sinusuportahan sa iyong rehiyon at itakda ang compatible na bersyon, uri ng deployment, at sukat ng vectors.
-3. Gumawa/punuin ang index gamit ang proseso na dokumentado sa sample.
-4. Isaayos ang retrieval tool ng agent upang gamitin ang index na iyon.
-5. Subukan ang retrieval, citations, authorization, at ugali kapag walang kaugnay na dokumento.
+1. Tiyaking may pahintulot kang gamitin ang mga dokumento at alisin ang sensitibong impormasyon.
+2. Pumili ng embedding model na sinusuportahan sa iyong rehiyon at itakda ang katugmang bersyon, uri ng deployment, at mga dimensyon ng vector.
+3. Gumawa ng/at lagyan ng laman ang index gamit ang prosesong nakadokumento para sa sample.
+4. I-configure ang retrieval tool ng agent para gamitin ang index na iyon.
+5. Subukan ang retrieval, mga citation, authorization, at gawi kapag walang umiiral na nauugnay na dokumento.
 
-Huwag lumipat mula sa `text-embedding-3-small` papunta sa ibang embedding model nang hindi sinisigurado ang dimensyon at muling pagtatayo o pag-reindex ng mga vectors kung kinakailangan. Ang pangalan na tulad ng `retail-products` ay hindi isang implementadong katalogo o access-control policy.
+Huwag lumipat mula sa `text-embedding-3-small` patungo sa ibang embedding model nang hindi sinusuri ang mga dimensyon at muling binubuo/o muling ini-index ang mga vector kung kinakailangan. Ang pangalang gaya ng `retail-products` ay hindi isang naipatupad na catalog o patakaran sa access control.
 
-## 5.3 Tracing at monitoring
+## 5.3 Pagsubaybay at monitoring
 
-Sundin ang [sample's observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Siguraduhin na ang kinakailangang Application Insights resource at connection ay umiiral na; kung babaguhin ang mga setting ng infrastructure, gamitin ang `azd up`.
+Sundin ang [gabay sa observability ng sample](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Tiyaking umiiral na ang kinakailangang resource ng Application Insights at connection; kung babaguhin ang mga setting ng imprastraktura, gamitin ang `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Magpadala ng test request, pagkatapos suriin ang application logs ng Container App at ang tracing view ng agent sa Foundry. Tingnan ang latency, tool calls, errors, at correlation sa pagitan ng request at trace. Huwag ipalagay na connected ang telemetry dahil lamang matagumpay ang deployment.
+Magpadala ng pansubok na request, pagkatapos ay suriin ang mga application log ng Container App at ang tracing view ng agent sa Foundry. Tingnan ang latency, mga tawag sa tool, mga error, at ugnayan ng request at trace. Huwag ipagpalagay na nakakonekta ang telemetry dahil lang nagtagumpay ang deployment.
 
-Panatilihing naka-disable ang `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` maliban kung malinaw na nireview mo ang consent, redaction, retention, at access controls. Maaaring maglaman ang mga trace ng sensitibong argument ng tool o nilalaman ng dokumento kahit na mukhang ligtas ang ordinaryong application logs.
+Panatilihing `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` naka-disable maliban kung tahasan mong nasuri ang pahintulot, redaction, retention, at mga kontrol sa access. Maaaring maglaman ang mga trace ng sensitibong argumento ng tool o nilalaman ng dokumento kahit mukhang walang panganib ang karaniwang application log.
 
-## 5.4 Pagsusuri sa agent
+## 5.4 Pagsusuri ng agent
 
-Ang entry point ng pagsusuri ng sample ay ngayon [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), hindi isang `evals/` direktoryo. Mula sa root ng sample, gumamit ng Python environment na naaayon sa mga documented requirements nito:
+Ang entry point para sa pagsusuri ng sample ay ngayon ang [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), hindi isang `evals/` directory. Mula sa root ng sample, gumamit ng Python environment na nakatutugon sa mga kinakailangang nakadokumento para rito:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Bago patakbuhin, kumpletuhin ang [evaluation prerequisites](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Ina-load ng mga tests ang configuration mula sa napiling `.azure/<environment>/.env`; siguraduhing tama ang napiling environment. Mahahalagang inputs ay:
+Bago patakbuhin, kumpletuhin ang [mga kinakailangan para sa pagsusuri](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Kinukuha ng mga test ang configuration mula sa napiling `.azure/<environment>/.env`; tiyaking ang nilalayong environment ang napili. Kabilang sa mahahalagang input ang:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, gamit ang format na hinihingi ng kasalukuyang sample (ang nirebyung bersyon ay gumagamit ng `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, ginagamit bilang judge-model deployment
+- `AZURE_EXISTING_AGENT_ID`, gamit ang format na kinakailangan ng kasalukuyang sample (ginagamit ng sinuring bersyon ang `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, na ginagamit bilang deployment ng modelo ng tagahatol
 
-Suriin ang mga tests upang maunawaan ang pagpili ng evaluator, mga threshold, kinakailangang role, at mga gastos sa modelo. Ang matagumpay na run ay hindi agad nangangahulugang pumasa sa quality gate; suriin ang mga scores, mga failed o errored case, at ang naka-link na resulta sa Foundry.
+Suriin ang mga test para maunawaan ang piniling evaluator, mga threshold, kinakailangang role, at gastos ng modelo. Hindi awtomatikong nangangahulugang pumasa sa pamantayan ng kalidad ang matagumpay na pagtakbo; suriin ang mga score, nabigong/at nag-error na kaso, pati ang naka-link na mga resulta sa Foundry.
 
-### Hiwa-hiwalay na AZD evaluations extension
+### Hiwalay na extension ng AZD evaluations
 
-Ang Python test na nasa itaas ay isang **sample-specific workflow**. Ang opsyonal na `azure.ai.evaluations` extension ay ibang workflow, na may sarili nitong `evals/azure.eval.yaml` configuration. Ini-install ito nang hiwalay, hindi kasama sa generally available `microsoft.foundry` 1.0 bundle:
+Ang Python test sa itaas ay isang **workflow na partikular sa sample**. Ang opsyonal na `azure.ai.evaluations` extension ay ibang workflow na may sarili nitong `evals/azure.eval.yaml` configuration. Hiwalay itong ini-install at hindi kasama sa karaniwang available na `microsoft.foundry` bundle na 1.0:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Para sa kompletong setup ng extension, tingnan ang [evaluation workflows and migration](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Simula sa agents extension beta.22, huwag gamitin ang tinanggal na `azd ai agent eval` commands. Ang pag-install ng evaluations extension ay hindi nagko-convert ng Python tests ng sample o awtomatikong lumilikha ng evaluation configuration.
+Para sa kumpletong pag-setup ng extension, tingnan ang [mga workflow para sa pagsusuri at migration](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Mula sa agents extension beta.22, huwag gamitin ang inalis nang `azd ai agent eval` mga command. Hindi ginagawang iba ang mga Python test ng sample o awtomatikong gumagawa ng configuration para sa pagsusuri ang pag-install ng evaluations extension.
 
-Para sa hiwalay na **GA hosted-agent exercise**, gumamit ng walang laman na folder sa labas ng sample na ito sa workshop at sundin ang [Foundry local-to-cloud walkthrough](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Gumagamit ito ng AZD 1.37.0+, `microsoft.foundry` bundle, Python 3.13+, at kasalukuyang uv. Susuriin mo ang `azure.yaml`, susubukan locally gamit ang Agent Inspector, ide-deploy ang source para sa remote Foundry build, at gagawa/magre-review ng dataset at rubric bago isaayos ang `azd ai eval init --name quality`. Huwag palitan ang mga tests ng sample na ito o ipalagay na binabago ng pag-install ng bundle ang hosting model nito.
+Para sa hiwalay na **pagsasanay sa GA hosted-agent**, gumamit ng walang laman na folder sa labas ng sample ng workshop na ito at sundin ang [gabay ng Foundry mula local tungong cloud](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Nangangailangan ito ng AZD 1.37.0 o mas bago, ng `microsoft.foundry` bundle, Python 3.13 o mas bago, at kasalukuyang uv. Susuriin mo ang `azure.yaml`, susubukan ito nang lokal gamit ang Agent Inspector, magde-deploy ng source para sa malayuang build sa Foundry, at bubuo ng/susuriin ang dataset at rubric bago i-configure ang `azd ai eval init --name quality`. Huwag palitan ang mga test ng sample na ito o ipagpalagay na binabago ng pag-install ng bundle ang hosting model nito.
 
 ## 5.5 AI red teaming at tuloy-tuloy na pagsusuri
 
-Ang kasalukuyang sample ay nagbibigay ng [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Kumpletuhin ang mga prerequisites nito at suriin ang target at gastos bago patakbuhin:
+Nagbibigay ang kasalukuyang sample ng [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Kumpletuhin ang mga kinakailangan nito at suriin ang nilalayong target at mga gastos bago ito patakbuhin:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Gumamit ng authorized test deployment at synthetic na data. Suriin ang mga générang atake at resulta; hindi nito pinapatunayan na ligtas o compliant ang isang aplikasyon.
+Gumamit ng awtorisadong test deployment at synthetic data. Suriin ang mga nabuong pag-atake at resulta; hindi nito pinatutunayang ligtas o sumusunod sa mga regulasyon ang application.
 
-Ang [observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) ay naglalarawan din ng tuloy-tuloy na pagsusuri na naka-configure sa pagsisimula ng container. Sinusuri nito ang totoong pakikipag-ugnayan ng user, hindi ang generadong test traffic, at ang suporta ng evaluator ay nag-iiba ayon sa rehiyon. Walang pakikipag-ugnayan ay walang entry sa pagsusuri. Tingnan ang naka-install na bersyon ng sample at configuration ng evaluator imbes na ipalagay na pareho lahat ng deployment ang default.
+Inilalarawan din ng [gabay sa observability](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) ang tuloy-tuloy na pagsusuring kino-configure sa pagsisimula ng container. Sinusuri nito ang mga totoong interaksiyon ng user, hindi ang nabuong trapiko ng test, at nag-iiba-iba ayon sa rehiyon ang suporta sa evaluator. Kung walang interaksiyon, walang entry ng pagsusuri. Tiyakin ang naka-install na bersyon ng sample at configuration ng evaluator sa halip na ipagpalagay na pare-pareho ang mga default sa lahat ng deployment.
 
-Ang authentication ay hiwalay sa pagsusuri. Sundin ang documented setup sa sample para sa identity/access. Walang dokumentadong “basic auth fallback” na maaaring gamitin bilang proteksyon sa isang public endpoint.
+Hiwalay sa pagsusuri ang authentication. Sundin ang dokumentadong identity/at pag-setup ng access para sa sample. Walang dokumentadong “basic auth fallback” na maaasahan para protektahan ang pampublikong endpoint.
 
-## 5.6 Disenyo ng pagsasanay: retail customization
+## 5.6 Pagsasanay sa pagdidisenyo: pag-customize para sa retail
 
-!!! warning "Disenyo ng pagsasanay, hindi isang kompletong deployment"
+> [!WARNING]
+> **Pagsasanay sa pagdidisenyo ito, hindi isang kumpletong deployment**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Sumulat ng maikling plano na tumutukoy sa:
+Sumulat ng maikling plano na tumatalakay sa:
 
-| Area | Desisyon at ebidensyang dapat kolektahin |
+| Bahagi | Desisyon at ebidensiyang kokolektahin |
 |------|----------------------------------|
-| Pananagutan ng Agent | Simulan sa isang agent, o magbigay ng katwiran para sa magkahiwalay na Shopper at Loyalty agents at routing logic |
-| Datos | Tukuyin ang synthetic catalog/rewards dataset at pagmamay-ari ng mga update |
-| Mga Tools | Ipatupad muna ang read-only handlers; tukuyin ang authorization at validation para sa anumang pagsusulat |
-| Mga Modelo | Pumili ng mga available na kombinasyon ng modelo/bersyon/SKU at suriin ang quota; iwasan ang provisioning ng hindi nagagamit na mga modelo |
-| Retrieval | Tukuyin ang pag-index, mga dimensyon ng embedding, mga citation, at mga control sa access ng dokumento |
-| Pagsusuri | Magdagdag ng inaasahang sagot, unsupported question, paggamit ng tool, at mga kaso ng kaligtasan na may malinaw na threshold |
-| Operasyon | Tukuyin ang telemetry, latency/error budgets, limitasyon sa gastos, at pagmamay-ari ng paglilinis |
+| Mga responsibilidad ng agent | Magsimula sa isang agent, o bigyang-katwiran ang magkahiwalay na Shopper at Loyalty agent at ang lohika ng routing |
+| Data | Tukuyin ang synthetic catalog/at dataset ng rewards, pati kung sino ang may-ari ng mga update |
+| Mga tool | Unahing magpatupad ng mga read-only handler; tukuyin ang authorization at validation para sa anumang pagsusulat |
+| Mga modelo | Pumili ng available na bersyon ng/modelo/at mga kombinasyon ng SKU, at tiyakin ang quota; iwasang maglaan ng mga modelong hindi ginagamit |
+| Retrieval | Tukuyin ang pag-index, mga dimensyon ng embedding, mga citation, at mga kontrol sa access sa antas ng dokumento |
+| Pagsusuri | Magdagdag ng mga kasong sumasaklaw sa inaasahang sagot, mga tanong na hindi suportado, paggamit ng tool, at kaligtasan, kalakip ang mga tahasang threshold |
+| Mga operasyon | Tukuyin ang telemetry, latency,/error budget, limitasyon sa gastos, at kung sino ang responsable sa paglilinis |
 
-Ang pagsave ng `custom-agents/shopper-agent-instructions.md` ay hindi nagpapapag-load ng sample ng code nito. Hanapin ang application code na lumilikha/nag-a-update ng agent, ikonekta ang iyong nirebyung instruksyon doon, at siguraduhing tumpak ang bersyon ng agent bago subukan. Hindi maaaring magbigay ang mga instruksyon ng access sa data o tools na hindi mo pa na-implementa.
+Ang pag-save sa `custom-agents/shopper-agent-instructions.md` ay hindi nagiging sanhi para i-load ito ng sample. Hanapin ang application code na gumagawa ng/at nag-a-update sa agent, ikonekta roon ang mga nasuring instruction mo, at tiyakin ang bersyon ng agent na nabuo bago sumubok. Hindi makapagbibigay ng access ang mga instruction sa data o mga tool na hindi mo ipinatupad.
 
-Mag-apply ng isang pagbabago sa bawat pagkakataon, i-redeploy ang apektadong mga bahagi, at patakbuhin muli ang iyong baseline na mga tanong at pagsusuri. Panatilihin ang isang gumaganang rebisyon para sa paghahambing. Para sa inspirasyon sa arkitektura, tingnan ang [retail blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), na hindi rin isang kompletong retail application.
+Maglapat ng tig-isang pagbabago, muling i-deploy ang mga apektadong component, at patakbuhin muli ang mga tanong at pagsusuri sa baseline. Panatilihin ang gumaganang rebisyon para maikumpara. Para sa inspirasyon sa arkitektura, tingnan ang [blueprint para sa retail](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), na hindi rin isang kumpletong retail application.
 
-!!! quote "SA WAKAS NG LAB NA ITO DAPAT AY MAYROON KA NG"
+> [!NOTE]
+> **SA PAGTATAPOS NG LAB NA ITO, DAPAT AY MAYROON KA NANG**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Magpatuloy sa [Teardown Infrastructure](6-Teardown-Infrastructure.md).
+Magpatuloy sa [Pag-aalis ng imprastraktura](6-Teardown-Infrastructure.md).
 
 ---
 

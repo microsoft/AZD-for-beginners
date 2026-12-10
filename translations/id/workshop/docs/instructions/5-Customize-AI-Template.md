@@ -1,6 +1,7 @@
-# 5. Sesuaikan Template
+# 5. Menyesuaikan Template
 
-!!! tip "PADA AKHIR MODUL INI ANDA AKAN BISA"
+[!TIP]
+> **DI AKHIR MODUL INI, ANDA AKAN DAPAT:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,17 +11,17 @@
 
 ---
 
-## 5.1 Tetapkan dasar
+## 5.1 Menetapkan baseline
 
-Gunakan repositori [Mulai dengan Agen AI](https://github.com/Azure-Samples/get-started-with-ai-agents) yang sudah diinisialisasi dari modul sebelumnya. Catat revisi template, versi AZD, lingkungan yang dipilih, penyebaran model, dan contoh pertanyaan kerja sebelum mengubah apapun.
+Gunakan [Memulai dengan Agen AI](https://github.com/Azure-Samples/get-started-with-ai-agents) repositori yang telah diinisialisasi dari modul sebelumnya. Catat revisi template, versi AZD, lingkungan yang dipilih, deployment model, dan contoh pertanyaan yang berfungsi sebelum mengubah apa pun.
 
-Contoh ini mengimplementasikan aplikasi chat berbasis agen. Ini **tidak** menjadi sistem ritel dua agen hanya dengan menetapkan variabel lingkungan atau menyimpan file instruksi tambahan. Agen ekstra, pengelola alat, routing, otorisasi, dan akses data memerlukan kode aplikasi.
+Contoh ini menerapkan aplikasi obrolan berbasis agen. Aplikasi ini **tidak** menjadi sistem ritel dengan dua agen hanya dengan menetapkan variabel lingkungan atau menyimpan file instruksi tambahan. Agen tambahan, handler alat, perutean, otorisasi, dan akses data memerlukan kode aplikasi.
 
-Periksa instruksi dan alat agen yang saat ini diterapkan di Foundry. Uji satu pertanyaan faktual, satu pertanyaan pengambilan, dan satu pertanyaan yang tidak dapat dijawab oleh data contoh. Verifikasi kutipan dengan dokumen sumber asli daripada mengasumsikan respons yang lancar benar.
+Periksa instruksi dan alat agen yang saat ini di-deploy di Foundry. Uji satu pertanyaan faktual, satu pertanyaan pengambilan informasi, dan satu pertanyaan yang tidak dapat dijawab oleh data contoh. Verifikasi kutipan dengan dokumen sumber yang sebenarnya, alih-alih menganggap jawaban yang lancar pasti benar.
 
-## 5.2 Sesuaikan pengambilan pengetahuan
+## 5.2 Menyesuaikan pengambilan informasi pengetahuan
 
-Template mendukung pengambilan berbasis file dan integrasi opsional Azure AI Search. Ikuti [panduan AI Search saat ini](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) untuk pengindeksan dan konfigurasi alat.
+Template ini mendukung pengambilan informasi berbasis file dan integrasi Azure AI Search opsional. Ikuti [panduan AI Search terkini](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) untuk pengindeksan dan konfigurasi alat.
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,103 +30,105 @@ azd provision --preview
 azd up
 ```
 
-Mengaktifkan layanan hanyalah satu bagian dari pengambilan. Sebelum mengunggah data Anda sendiri:
+Mengaktifkan layanan hanyalah salah satu bagian dari proses pengambilan informasi. Sebelum mengunggah data Anda sendiri:
 
-1. Pastikan Anda memiliki izin untuk menggunakan dokumen dan hapus informasi sensitif.
-2. Pilih model embedding yang didukung di wilayah Anda dan tetapkan versi kompatibel, tipe penyebaran, dan dimensi vektor yang sesuai.
-3. Buat/isi indeks menggunakan proses yang didokumentasikan dalam contoh.
-4. Konfigurasikan alat pengambilan agen untuk menggunakan indeks tersebut.
-5. Uji pengambilan, kutipan, otorisasi, dan perilaku saat tidak ada dokumen relevan.
+1. Pastikan Anda memiliki izin untuk menggunakan dokumen tersebut dan hapus informasi sensitif.
+2. Pilih model embedding yang didukung di wilayah Anda, lalu tetapkan versi yang kompatibel, jenis deployment, dan dimensi vektornya.
+3. Buat/dan isi indeks menggunakan proses yang didokumentasikan untuk contoh ini.
+4. Konfigurasikan alat pengambilan informasi agen agar menggunakan indeks tersebut.
+5. Uji pengambilan informasi, kutipan, otorisasi, dan perilaku ketika tidak ada dokumen yang relevan.
 
-Jangan beralih dari `text-embedding-3-small` ke model embedding lain tanpa memeriksa dimensi dan membangun ulang/mengindeks ulang vektor sesuai kebutuhan. Nama seperti `retail-products` bukan katalog yang diimplementasikan atau kebijakan kontrol akses.
+Jangan beralih dari `text-embedding-3-small` ke model embedding lain tanpa memeriksa dimensinya dan membangun ulang/atau mengindeks ulang vektor sesuai kebutuhan. Nama seperti `retail-products` bukanlah katalog yang telah diterapkan atau kebijakan kontrol akses.
 
 ## 5.3 Pelacakan dan pemantauan
 
-Ikuti [panduan observabilitas contoh](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Pastikan sumber daya Application Insights yang dibutuhkan dan koneksinya sudah ada; jika mengubah pengaturan infrastruktur, gunakan `azd up`.
+Ikuti [panduan observabilitas contoh ini](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Pastikan sumber daya Application Insights dan koneksi yang diperlukan sudah tersedia; jika mengubah pengaturan infrastruktur, gunakan `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Kirim permintaan uji, lalu periksa log aplikasi Container App dan tampilan pelacakan agen di Foundry. Periksa latensi, panggilan alat, kesalahan, dan korelasi antara permintaan dan jejak. Jangan menganggap telemetri terhubung hanya karena penyebaran berhasil.
+Kirim permintaan pengujian, lalu periksa log aplikasi Container App dan tampilan pelacakan agen di Foundry. Periksa latensi, panggilan alat, kesalahan, dan korelasi antara permintaan dan pelacakan. Jangan berasumsi bahwa telemetri telah terhubung hanya karena deployment berhasil.
 
-Biarkan `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` dinonaktifkan kecuali Anda secara eksplisit telah meninjau persetujuan, redaksi, retensi, dan kontrol akses. Jejak dapat berisi argumen alat sensitif atau konten dokumen meskipun log aplikasi biasa terlihat tidak berbahaya.
+Biarkan `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` dinonaktifkan kecuali Anda telah meninjau persetujuan, penyamaran data, retensi, dan kontrol akses secara eksplisit. Pelacakan dapat berisi argumen alat atau konten dokumen yang sensitif, meskipun log aplikasi biasa tampak tidak berbahaya.
 
 ## 5.4 Evaluasi agen
 
-Titik masuk evaluasi contoh sekarang adalah [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), bukan direktori `evals/`. Dari root contoh, gunakan lingkungan Python yang memenuhi persyaratan yang didokumentasikan:
+Titik masuk evaluasi contoh ini sekarang adalah [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), bukan direktori `evals/` . Dari direktori akar contoh, gunakan lingkungan Python yang memenuhi persyaratan yang didokumentasikan:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Sebelum menjalankan, lengkapi [prasyarat evaluasi](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Tes memuat konfigurasi dari `.azure/<environment>/.env` yang dipilih; pastikan lingkungan yang dimaksud sudah dipilih. Input penting meliputi:
+Sebelum menjalankannya, penuhi [prasyarat evaluasi](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Pengujian memuat konfigurasi dari `.azure/<environment>/.env`yang dipilih; pastikan lingkungan yang dimaksud telah dipilih. Input penting meliputi:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, menggunakan format yang dibutuhkan oleh contoh saat ini (versi yang ditinjau menggunakan `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, digunakan sebagai penyebaran model penilai
+- `AZURE_EXISTING_AGENT_ID`, dengan format yang diwajibkan oleh contoh saat ini (versi yang telah ditinjau menggunakan `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, yang digunakan sebagai deployment model penilai
 
-Periksa tes untuk memahami pilihan evaluator, ambang batas, peran yang dibutuhkan, dan biaya model. Jalankan yang selesai tidak otomatis melewati gerbang kualitas; periksa skor, kasus yang gagal/bermasalah, dan hasil Foundry yang ditautkan.
+Periksa pengujian untuk memahami pilihan evaluator, ambang batas, peran yang diwajibkan, dan biaya model. Proses yang selesai tidak otomatis berarti lolos gerbang kualitas; periksa skor, kasus yang gagal/atau mengalami kesalahan, serta hasil Foundry yang ditautkan.
 
 ### Ekstensi evaluasi AZD terpisah
 
-Tes Python di atas adalah **alur kerja spesifik contoh**. Ekstensi opsional `azure.ai.evaluations` adalah alur kerja berbeda, dengan konfigurasi `evals/azure.eval.yaml` sendiri. Ini dipasang secara terpisah, tidak termasuk dalam bundle `microsoft.foundry` 1.0 yang tersedia umum:
+Pengujian Python di atas merupakan **alur kerja khusus untuk contoh ini**. Ekstensi opsional `azure.ai.evaluations` memiliki alur kerja yang berbeda, dengan konfigurasi tersendiri. Ekstensi ini dipasang secara terpisah, dan tidak disertakan dalam bundel `evals/azure.eval.yaml` 1.0 yang tersedia secara umum: `microsoft.foundry` Untuk penyiapan ekstensi lengkap, lihat
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Untuk pengaturan ekstensi lengkap, lihat [alur evaluasi dan migrasi](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Sejak agen ekstensi beta.22, jangan gunakan perintah `azd ai agent eval` yang dihapus. Memasang ekstensi evaluasi tidak mengonversi tes Python contoh atau otomatis membuat konfigurasi evaluasi.
+alur kerja evaluasi dan migrasi [. Sejak agents extension beta.22, jangan gunakan perintah](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md)yang telah dihapus. Memasang ekstensi evaluasi tidak mengubah pengujian Python contoh ini atau membuat konfigurasi evaluasi secara otomatis. `azd ai agent eval` Untuk latihan
 
-Untuk **latihan agen yang dihosting GA** yang terpisah, gunakan folder kosong di luar contoh workshop ini dan ikuti [panduan local-to-cloud Foundry](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Ini menggunakan AZD 1.37.0+, bundel `microsoft.foundry`, Python 3.13+, dan uv terkini. Anda akan memeriksa `azure.yaml`, menguji secara lokal dengan Agent Inspector, menerapkan sumber untuk build Foundry jarak jauh, dan membuat/meninjau dataset dan rubrik sebelum mengonfigurasi `azd ai eval init --name quality`. Jangan mengganti tes contoh ini atau menganggap pemasangan bundel mengubah model hostingnya.
+agen yang dihosting GA secara terpisah **, gunakan folder kosong di luar contoh lokakarya ini dan ikuti**, panduan Foundry lokal-ke-cloud [. Panduan ini menggunakan AZD 1.37.0+, bundel](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga), Python 3.13+, dan uv terkini. Anda akan memeriksa `microsoft.foundry` , melakukan pengujian lokal dengan Agent Inspector, men-deploy kode sumber untuk build Foundry jarak jauh, serta membuat `azure.yaml`dan meninjau dataset serta rubrik sebelum mengonfigurasi/. Jangan mengganti pengujian contoh ini atau menganggap bahwa pemasangan bundel akan mengubah model hosting-nya. `azd ai eval init --name quality`5.5 Red teaming AI dan evaluasi berkelanjutan
 
-## 5.5 Red teaming AI dan evaluasi berkelanjutan
+## Contoh saat ini menyediakan
 
-Contoh saat ini menyediakan [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Lengkapi prasyaratnya dan tinjau target serta biaya yang dimaksud sebelum menjalankan:
+. Penuhi prasyaratnya dan tinjau target serta biayanya sebelum menjalankan: [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py)Gunakan deployment pengujian yang diotorisasi dan data sintetis. Tinjau serangan dan hasil yang dihasilkan; pemindaian ini tidak membuktikan bahwa aplikasi aman atau patuh.
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Gunakan penerapan tes yang sah dan data sintetis. Tinjau serangan dan hasil yang dihasilkan; pemindaian ini tidak menentukan bahwa sebuah aplikasi aman atau sesuai.
+Panduan
 
-Panduan [observabilitas](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) juga menjelaskan evaluasi berkelanjutan yang dikonfigurasi saat startup container. Evaluasi ini menilai interaksi pengguna nyata, bukan lalu lintas uji yang dihasilkan, dan dukungan evaluator bervariasi menurut wilayah. Tidak ada interaksi berarti tidak ada entri evaluasi. Verifikasi versi sampel yang diinstal dan konfigurasi evaluator alih-alih mengasumsikan setiap penerapan memiliki pengaturan default yang sama.
+observabilitas [juga menjelaskan evaluasi berkelanjutan yang dikonfigurasi saat container dimulai. Evaluasi ini menilai interaksi pengguna yang sebenarnya, bukan lalu lintas pengujian yang dihasilkan, dan dukungan evaluator berbeda-beda menurut wilayah. Tanpa interaksi, tidak ada entri evaluasi. Verifikasi versi contoh yang terpasang dan konfigurasi evaluator alih-alih berasumsi bahwa setiap deployment memiliki pengaturan default yang sama.](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) Autentikasi terpisah dari evaluasi. Ikuti pengaturan identitas dan
 
-Autentikasi terpisah dari evaluasi. Ikuti pengaturan identitas/akses yang didokumentasikan dalam sampel. Tidak ada “basic auth fallback” yang didokumentasikan untuk dijadikan andalan dalam melindungi endpoint publik.
+akses yang didokumentasikan untuk contoh ini. Tidak ada “fallback autentikasi dasar” yang terdokumentasi untuk melindungi endpoint publik./5.6 Latihan desain: penyesuaian untuk ritel
 
-## 5.6 Latihan desain: kustomisasi ritel
+## Latihan desain, bukan deployment yang telah selesai
 
-!!! warning "Latihan desain, bukan penerapan lengkap"
+> [!WARNING]
+> **Tuliskan rencana singkat yang membahas:**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Tulis rencana singkat yang membahas:
+Area
 
-| Area | Keputusan dan bukti yang harus dikumpulkan |
-|------|-----------------------------------------|
-| Tanggung jawab agen | Mulai dengan satu agen, atau jelaskan agen Shopper dan Loyalty yang terpisah beserta logika perutean |
-| Data | Definisikan katalog/rewards sintetis dan kepemilikan pembaruan |
-| Alat | Terapkan handler baca-saja terlebih dahulu; tentukan otorisasi dan validasi untuk setiap penulisan |
-| Model | Pilih kombinasi model/versi/SKU yang tersedia dan verifikasi kuota; hindari penyediaan model yang tidak digunakan |
-| Pengambilan | Definisikan pengindeksan, dimensi embedding, kutipan, dan kontrol akses tingkat dokumen |
-| Evaluasi | Tambahkan kasus jawaban yang diharapkan, pertanyaan tidak didukung, penggunaan alat, dan kasus keamanan dengan ambang batas yang eksplisit |
-| Operasi | Definisikan telemetri, anggaran latensi/galat, batas biaya, dan kepemilikan pembersihan |
+| Keputusan dan bukti yang perlu dikumpulkan | Tanggung jawab agen |
+|------|----------------------------------|
+| Mulai dengan satu agen, atau berikan alasan untuk memisahkan agen Shopper dan Loyalty serta logika peruteannya | Data |
+| Tentukan katalog sintetis | dan dataset rewards serta pihak yang bertanggung jawab atas pembaruannya/Alat |
+| Terapkan handler hanya-baca terlebih dahulu; tentukan otorisasi dan validasi untuk setiap operasi tulis | Model |
+| Pilih versi model | yang tersedia/SKU dan verifikasi kuota; hindari menyediakan model yang tidak digunakan/Pengambilan informasi |
+| Tentukan pengindeksan, dimensi embedding, kutipan, dan kontrol akses tingkat dokumen | Evaluasi |
+| Tambahkan kasus jawaban yang diharapkan, pertanyaan yang tidak didukung, penggunaan alat, dan keselamatan dengan ambang batas yang eksplisit | Operasi |
+| Tentukan telemetri, anggaran latensi | dan kesalahan, batas biaya, serta pihak yang bertanggung jawab atas pembersihan/Menyimpan |
 
-Menyimpan `custom-agents/shopper-agent-instructions.md` tidak menyebabkan sampel memuatnya. Temukan kode aplikasi yang membuat/memperbarui agen, hubungkan instruksi yang telah Anda tinjau di sana, dan verifikasi versi agen yang dihasilkan sebelum menguji. Instruksi tidak bisa memberikan akses ke data atau alat yang belum Anda implementasikan.
+tidak membuat contoh ini memuatnya. Temukan kode aplikasi yang membuat `custom-agents/shopper-agent-instructions.md` atau memperbarui agen, hubungkan instruksi yang telah ditinjau di sana, dan verifikasi versi agen yang dihasilkan sebelum pengujian. Instruksi tidak dapat memberikan akses ke data atau alat yang belum Anda terapkan./Terapkan satu perubahan setiap kali, deploy ulang komponen yang terdampak, lalu jalankan kembali pertanyaan baseline dan evaluasi Anda. Simpan revisi yang berfungsi sebagai pembanding. Untuk inspirasi arsitektur, lihat
 
-Terapkan satu perubahan sekaligus, lakukan penerapan ulang komponen yang terkena dampak, dan jalankan ulang pertanyaan dan evaluasi dasar Anda. Simpan revisi yang berfungsi untuk perbandingan. Untuk inspirasi arsitektur, lihat [blueprint ritel](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), yang juga bukan aplikasi ritel lengkap.
+cetak biru ritel [, yang juga bukan aplikasi ritel lengkap.](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md)DI AKHIR LAB INI, SEHARUSNYA ANDA SUDAH MEMILIKI
 
-!!! quote "PADA AKHIR LAB INI ANDA HARUS MEMILIKI"
+> [!NOTE]
+> **Lanjutkan ke**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Lanjut ke [Pembongkaran Infrastruktur](6-Teardown-Infrastructure.md).
+Menghapus Infrastruktur [Menghapus Infrastruktur](6-Teardown-Infrastructure.md).
 
 ---
 

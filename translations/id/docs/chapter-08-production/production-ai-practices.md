@@ -1,27 +1,27 @@
-# Praktik Terbaik Beban Kerja AI Produksi dengan AZD
+# Praktik Terbaik untuk Beban Kerja AI Produksi dengan AZD
 
 **Navigasi Bab:**
-- **📚 Beranda Kursus**: [AZD Untuk Pemula](../../README.md)
-- **📖 Bab Saat Ini**: Bab 8 - Pola Produksi & Enterprise
+- **📚 Beranda Kursus**: [AZD untuk Pemula](../../README.md)
+- **📖 Bab Saat Ini**: Bab 8 - Pola Produksi & Perusahaan
 - **⬅️ Bab Sebelumnya**: [Bab 7: Pemecahan Masalah](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Juga Terkait**: [Lab Workshop AI](../chapter-02-ai-development/ai-workshop-lab.md)
-- **🎯 Kursus Selesai**: [AZD Untuk Pemula](../../README.md)
+- **⬅️ Juga Terkait**: [Lab Lokakarya AI](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 🎯 Kursus Selesai**: [AZD untuk Pemula](../../README.md)
 
-## Ikhtisar
+## Ringkasan
 
-Panduan ini menjelaskan pola desain AI produksi menggunakan Azure Developer CLI (AZD). Ini adalah referensi desain, bukan aplikasi yang dapat dipasang atau sertifikasi produksi.
+Panduan ini menjelaskan pola desain AI produksi menggunakan Azure Developer CLI (AZD). Panduan ini merupakan referensi desain, bukan aplikasi yang dapat diterapkan atau sertifikasi produksi.
 
-**Batas contoh:** Kecuali secara eksplisit dijelaskan sebagai lengkap, fragmen Bicep mengasumsikan parameter dan sumber daya yang direferensikan dari template induk. Mereka menghilangkan gambar/plan host, identitas, penugasan peran, DNS, keluaran, dan integrasi lain yang diperlukan. Jalur layanan YAML dan skrip hook/test adalah file ilustratif untuk dibuat dalam **aplikasi Anda sendiri**; tidak disediakan oleh kursus ini. Gunakan contoh AZD yang berfungsi sebagai dasar, kompilasi infrastruktur lengkap dan uji dalam lingkungan terisolasi sebelum produksi.
+**Batasan contoh:** Kecuali dinyatakan secara eksplisit sebagai contoh lengkap, potongan Bicep mengasumsikan adanya parameter dan sumber daya yang dirujuk dari templat induk. Potongan ini tidak mencakup image host/paket, identitas, penetapan peran, DNS, output, dan integrasi wajib lainnya. Jalur layanan YAML serta skrip pengujian hook/merupakan file ilustrasi yang perlu dibuat di **aplikasi Anda sendiri**; dan tidak disediakan oleh kursus ini. Gunakan sampel AZD yang berfungsi sebagai dasar, kompilasi infrastruktur lengkap, lalu uji di lingkungan terisolasi sebelum digunakan di produksi.
 
-## Tantangan Kunci yang Diatasi
+## Tantangan Utama yang Ditangani
 
-Kekhawatiran produksi umum termasuk penyebaran multi-layanan, pengelolaan identitas dan rahasia, penskalaan, kontrol biaya, dan pemantauan. Tidak ada klaim prevalensi terukur di sini.
+Kekhawatiran umum dalam produksi mencakup penerapan multi-layanan, pengelolaan identitas dan rahasia, penskalaan, pengendalian biaya, serta pemantauan. Tidak ada klaim mengenai prevalensi yang diukur di sini.
 
 ## Pola Arsitektur untuk AI Produksi
 
-### Pola 1: Arsitektur AI Mikroservis
+### Pola 1: Arsitektur AI Microservices
 
-**Kapan digunakan**: Aplikasi AI kompleks dengan banyak kemampuan
+**Kapan digunakan**: Aplikasi AI kompleks dengan berbagai kemampuan
 
 ```mermaid
 graph TD
@@ -106,48 +106,48 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
 }
 ```
 
-Ini membuat fragmen namespace, bukan hub, antrian, langganan, atau pemicu Function. Function yang dapat dijalankan juga butuh plan hosting, konfigurasi runtime/storage, identitas terlampir, RBAC, dan akses jaringan. Referensi Key Vault perlu izin membaca rahasia; URL endpoint sendiri bukan kredensial.
+Bagian ini membuat fragmen namespace, bukan hub, antrean, langganan, atau pemicu Function. Function yang dapat dijalankan juga memerlukan paket hosting, runtime/konfigurasi penyimpanan, identitas terpasang, RBAC, dan akses jaringan. Referensi Key Vault memerlukan izin untuk membaca rahasia; URL titik akhir itu sendiri bukan kredensial.
 
-## Memikirkan Kesehatan Agen AI
+## Memahami Kesehatan Agen AI
 
-Ketika aplikasi web tradisional rusak, gejalanya familiar: halaman tidak dimuat, API mengembalikan error, atau penyebaran gagal. Aplikasi berbasis AI dapat rusak dengan cara yang sama—tetapi juga dapat berperilaku tidak tepat dengan cara yang lebih halus tanpa pesan error jelas.
+Saat aplikasi web tradisional mengalami masalah, gejalanya sudah umum: halaman tidak dimuat, API mengembalikan kesalahan, atau penerapan gagal. Aplikasi bertenaga AI dapat mengalami semua masalah yang sama—tetapi juga dapat berperilaku keliru dengan cara yang lebih samar dan tidak menghasilkan pesan kesalahan yang jelas.
 
-Bagian ini membantu Anda membangun model mental untuk memantau beban kerja AI sehingga Anda tahu tempat yang harus diperiksa saat ada yang tidak beres.
+Bagian ini membantu Anda membangun model mental untuk memantau beban kerja AI agar tahu ke mana harus mencari saat ada sesuatu yang terasa tidak beres.
 
-### Bagaimana Kesehatan Agen Berbeda dari Kesehatan Aplikasi Tradisional
+### Perbedaan Kesehatan Agen dengan Kesehatan Aplikasi Tradisional
 
-Aplikasi tradisional juga bisa mengalami kegagalan kebenaran yang halus. Agen AI menambahkan kualitas respons nondeterministik pada kekhawatiran ketersediaan dan kebenaran biasa. Pikirkan kesehatan agen pada dua lapisan:
+Aplikasi tradisional juga dapat mengalami kegagalan kebenaran yang samar. Agen AI menambahkan kualitas respons yang nondeterministik ke persoalan ketersediaan dan kebenaran yang sudah ada. Pikirkan kesehatan agen dalam dua lapisan:
 
-| Lapisan | Yang Dipantau | Tempat Melihat |
+| Lapisan | Hal yang Dipantau | Lokasi Pemeriksaan |
 |-------|--------------|---------------|
-| **Kesehatan Infrastruktur** | Apakah layanan berjalan? Apakah sumber daya disediakan? Apakah endpoint dapat dijangkau? | `azd monitor`, kesehatan sumber daya Azure Portal, log container/aplikasi |
-| **Kesehatan Perilaku** | Apakah agen merespons dengan akurat? Apakah respons tepat waktu? Apakah model dipanggil dengan benar? | Traces Application Insights, metrik latensi panggilan model, log kualitas respons |
+| **Kesehatan infrastruktur** | Apakah layanan berjalan? Apakah sumber daya sudah disediakan? Apakah titik akhir dapat dijangkau? | `azd monitor`, kesehatan sumber daya Azure Portal, log container/app |
+| **Kesehatan perilaku** | Apakah agen merespons dengan akurat? Apakah respons tepat waktu? Apakah model dipanggil dengan benar? | Jejak Application Insights, metrik latensi panggilan model, log kualitas respons |
 
-Kesehatan infrastruktur sudah familiar—sama untuk aplikasi azd mana pun. Kesehatan perilaku adalah lapisan baru yang diperkenalkan beban kerja AI.
+Kesehatan infrastruktur sudah familier—sama seperti untuk aplikasi azd apa pun. Kesehatan perilaku adalah lapisan baru yang diperkenalkan oleh beban kerja AI.
 
-### Tempat Melihat Saat Aplikasi AI Tidak Berperilaku Seperti Diharapkan
+### Ke Mana Harus Mencari Saat Aplikasi AI Tidak Berperilaku Seperti yang Diharapkan
 
-Jika aplikasi AI Anda tidak menghasilkan hasil yang diharapkan, berikut daftar periksa konseptual:
+Jika aplikasi AI Anda tidak menghasilkan hasil yang diharapkan, berikut daftar pemeriksaan konseptual:
 
-1. **Mulai dari hal dasar.** Apakah aplikasi berjalan? Apakah dapat menjangkau ketergantungan? Periksa `azd monitor` dan kesehatan sumber daya seperti biasa untuk aplikasi apa pun.
-2. **Periksa koneksi model.** Apakah aplikasi Anda berhasil memanggil model AI? Panggilan model gagal atau timeout adalah penyebab paling umum masalah aplikasi AI dan akan muncul di log aplikasi Anda.
-3. **Inspeksi input dan grounding dengan aman.** Jawaban yang salah bisa berasal dari pengambilan, instruksi, keterbatasan model, atau eksekusi alat. Gunakan data diagnostik yang terkendali akses dan di-redaksi; jangan aktifkan logging prompt/response secara sembarangan di produksi.
-4. **Tinjau latensi respons.** Panggilan model AI lebih lambat daripada panggilan API biasa. Jika aplikasi terasa lambat, periksa apakah waktu respons model meningkat—ini dapat menunjukkan throttling, batas kapasitas, atau kemacetan tingkat wilayah.
-5. **Perhatikan sinyal biaya.** Lonjakan tak terduga dalam penggunaan token atau panggilan API dapat menandakan loop, prompt yang salah konfigurasi, atau retry berlebihan.
+1. **Mulai dari hal mendasar.** Apakah aplikasi berjalan? Apakah aplikasi dapat menjangkau dependensinya? Periksa `azd monitor` dan kesehatan sumber daya seperti yang akan Anda lakukan untuk aplikasi apa pun.
+2. **Periksa koneksi model.** Apakah aplikasi Anda berhasil memanggil model AI? Panggilan model yang gagal atau mengalami waktu habis adalah penyebab paling umum masalah aplikasi AI dan akan terlihat di log aplikasi Anda.
+3. **Periksa input dan grounding dengan aman.** Jawaban yang keliru dapat disebabkan oleh retrieval, instruksi, keterbatasan model, atau eksekusi alat. Gunakan data diagnostik yang aksesnya dikendalikan dan telah disamarkan; jangan aktifkan pencatatan prompt/dan respons tanpa penyaringan di lingkungan produksi.
+4. **Tinjau latensi respons.** Panggilan model AI lebih lambat daripada panggilan API pada umumnya. Jika aplikasi terasa lamban, periksa apakah waktu respons model meningkat—ini dapat menunjukkan pembatasan, batas kapasitas, atau kepadatan di tingkat wilayah.
+5. **Perhatikan sinyal biaya.** Lonjakan penggunaan token atau panggilan API yang tidak terduga dapat menunjukkan adanya loop, prompt yang salah konfigurasi, atau percobaan ulang yang berlebihan.
 
-Anda tidak perlu menguasai alat observabilitas langsung. Inti yang perlu diingat adalah aplikasi AI memiliki lapisan perilaku tambahan yang dipantau, dan pemantauan bawaan azd (`azd monitor`) memberi Anda titik awal untuk menyelidiki kedua lapisan.
+Anda tidak perlu langsung menguasai alat observabilitas. Intinya, aplikasi AI memiliki lapisan perilaku tambahan yang perlu dipantau, dan pemantauan bawaan azd (`azd monitor`) memberi Anda titik awal untuk menyelidiki kedua lapisan.
 
 ---
 
-## Praktik Keamanan Terbaik
+## Praktik Terbaik Keamanan
 
-### 1. Model Keamanan Zero-Trust
+### 1. Model Keamanan Zero Trust
 
 **Strategi Implementasi**:
-- Tidak ada komunikasi layanan-ke-layanan tanpa autentikasi
-- Semua panggilan API menggunakan managed identities
-- Isolasi jaringan dengan private endpoints
-- Kontrol akses hak minimum
+- Tidak ada komunikasi antarlayanan tanpa autentikasi
+- Semua panggilan API menggunakan identitas terkelola
+- Isolasi jaringan dengan titik akhir privat
+- Kontrol akses dengan hak istimewa minimal
 
 ```bicep
 // Managed Identity for each service
@@ -168,7 +168,7 @@ resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-### 2. Manajemen Rahasia yang Aman
+### 2. Pengelolaan Rahasia yang Aman
 
 **Pola Integrasi Key Vault**:
 
@@ -203,11 +203,11 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-Tetapkan identitas runtime `Key Vault Secrets User` pada cakupan yang sesuai dan lampirkan ke host; `enableRbacAuthorization` saja tidak memberi akses. Utamakan autentikasi identitas terkelola OpenAI dengan `disableLocalAuth: true`. Rahasia kunci opsional hanya berguna untuk akun yang sengaja diaktifkan kunci, dan prinsip penyedia juga perlu izin menulis rahasia.
+Tetapkan identitas runtime `Key Vault Secrets User` pada cakupan yang sesuai dan pasang ke host; `enableRbacAuthorization` saja tidak memberikan akses apa pun. Utamakan autentikasi identitas terkelola OpenAI dengan `disableLocalAuth: true`. Rahasia kunci opsional hanya sesuai untuk akun yang memang sengaja diaktifkan dengan kunci, dan prinsipal penyediaan juga memerlukan izin untuk menulis rahasia.
 
 ### 3. Keamanan Jaringan
 
-**Konfigurasi Private Endpoint**:
+**Konfigurasi Titik Akhir Privat**:
 
 ```bicep
 // Virtual Network for AI services
@@ -265,13 +265,13 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-Private endpoints juga memerlukan grup zona DNS privat/tautan VNet dan integrasi VNet aplikasi. Mereka tidak secara otomatis memblokir akses publik: nonaktifkan akses jaringan publik akun AI secara eksplisit setelah memvalidasi konektivitas privat dan akses penyebaran.
+Titik akhir privat juga memerlukan grup zona DNS privat/tautan VNet dan integrasi VNet aplikasi. Titik akhir tersebut tidak otomatis memblokir akses publik: nonaktifkan akses jaringan publik akun AI secara eksplisit setelah memvalidasi konektivitas privat dan akses penerapan.
 
 ## Performa dan Penskalaan
 
-### 1. Strategi Auto-Scaling
+### 1. Strategi Penskalaan Otomatis
 
-**Auto-scaling Container Apps**:
+**Penskalaan Otomatis Container Apps**:
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -344,9 +344,9 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 var cacheConnectionString = '${redisCache.properties.hostName}:6380,password=${redisCache.listKeys().primaryKey},ssl=True,abortConnect=False'
 ```
 
-Azure Cache for Redis Basic/Standard/Premium sedang dalam [jalur pensiun](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Gunakan Azure Managed Redis untuk desain baru dan konfigurasinya yang terdokumentasi terkait SKU, identitas, dan TLS, bukan menyalin sumber daya warisan ini ke sistem produksi baru. Baris connection-string adalah placeholder non-fungsional, bukan kredensial. Partisi kunci cache menurut otorisasi, model/instruksi, dan versi pengambilan, dengan kedaluwarsa; cache query-only bersama dapat mengekspos data pengguna lain.
+Azure Cache for Redis Basic/Standard/Premium sedang menuju [masa pensiun](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Gunakan Azure Managed Redis untuk desain baru beserta konfigurasi SKU, identitas, dan TLS yang terdokumentasi, alih-alih menyalin sumber daya lama ini ke sistem produksi baru. Baris connection string hanyalah placeholder yang tidak berfungsi, bukan kredensial. Pisahkan kunci cache berdasarkan otorisasi, model/instruksi, dan versi retrieval, serta tetapkan masa kedaluwarsa; cache bersama yang hanya menggunakan kueri dapat membocorkan data pengguna lain.
 
-### 3. Load Balancing dan Manajemen Lalu Lintas
+### 3. Penyeimbangan Beban dan Pengelolaan Lalu Lintas
 
 **Application Gateway dengan WAF**:
 
@@ -384,15 +384,15 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
-Ini adalah sumber daya gateway parsial: penyebaran nyata juga membutuhkan konfigurasi subnet/IP gateway, IP dan port frontend, pendengar/certificate TLS, pengaturan/probe HTTP backend, aturan dan prioritas routing, serta kebijakan WAF yang ditinjau. Hostname/SNI TLS dan autentikasi harus sesuai backend Container App.
+Ini adalah sumber daya gateway parsial: penerapan nyata juga memerlukan subnet gateway/konfigurasi IP, IP dan port frontend, listener TLS/sertifikat, pengaturan HTTP backend/probe, aturan dan prioritas perutean, serta kebijakan WAF yang telah ditinjau. Nama host TLS/SNI dan autentikasi harus sesuai dengan backend Container App.
 
-## 💰 Optimasi Biaya
+## 💰 Optimalisasi Biaya
 
-### 1. Penyesuaian Ukuran Sumber Daya
+### 1. Penentuan Ukuran Sumber Daya yang Tepat
 
-**Konfigurasi Spesifik Lingkungan**:
+**Konfigurasi Khusus Lingkungan**:
 
-Nama-nama ini adalah **input template khusus ilustratif**, bukan pengaturan otomatis AZD. Peta masing-masing ke `infra/main.parameters.json`/Bicep dan konfigurasi host terlebih dahulu. Contohnya, sampel RAG menggunakan `AZURE_SEARCH_SERVICE_SKU` dan `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`, bukan nama umum di bawah ini. Beri memori Container Apps unit yang didukung seperti `1Gi` dalam sumber daya sebenarnya. Terapkan perubahan infrastruktur dengan `azd up` atau `azd provision`; `azd deploy` saja tidak menerapkan perubahan Bicep.
+Nama-nama ini adalah **input templat kustom ilustratif**, bukan pengaturan AZD otomatis. Petakan masing-masing ke `infra/main.parameters.json`/Bicep dan konfigurasi host terlebih dahulu. Misalnya, sampel RAG menggunakan `AZURE_SEARCH_SERVICE_SKU` dan `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`, bukan nama umum di bawah ini. Tetapkan memori Container Apps dengan satuan yang didukung, seperti `1Gi` pada sumber daya sebenarnya. Terapkan perubahan infrastruktur dengan `azd up` atau `azd provision`; `azd deploy` saja tidak menerapkan perubahan Bicep.
 
 ```bash
 # Development environment
@@ -455,13 +455,13 @@ resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
 }
 ```
 
-Ganti penerima contoh dan periksa cakupan/izin. Peringatan anggaran menggunakan data tagihan tertunda dan tidak membatasi pengeluaran.
+Ganti penerima contoh dan periksa izin/cakupan. Peringatan anggaran menggunakan data penagihan yang tertunda dan tidak memberlakukan batas pengeluaran.
 
-### 3. Optimasi Penggunaan Token
+### 3. Optimalisasi Penggunaan Token
 
 **Manajemen Biaya OpenAI**:
 
-Ini hanya heuristik berbasis karakter untuk preview UI, **bukan** validator batas token model. Kode produksi harus menggunakan tokenizer sesuai model yang digunakan dan mempertimbangkan instruksi sistem, skema alat, riwayat, dan anggaran keluaran. Tolak pesan pengguna yang terlalu besar, jangan potong diam-diam.
+Ini hanya heuristik berbasis karakter untuk pratinjau UI, **bukan** validator batas token model. Kode produksi harus menggunakan tokenizer yang sesuai dengan model yang diterapkan serta memperhitungkan instruksi sistem, skema alat, riwayat, dan anggaran output. Tolak pesan pengguna yang terlalu besar, alih-alih memotongnya tanpa pemberitahuan.
 
 ```typescript
 // Application-level token optimization
@@ -497,7 +497,7 @@ class TokenOptimizer {
 
 ## Pemantauan dan Observabilitas
 
-### 1. Application Insights Komprehensif
+### 1. Application Insights yang Komprehensif
 
 ```bicep
 // Application Insights with advanced features
@@ -544,7 +544,7 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 
 ### 2. Pemantauan Khusus AI
 
-**Dashboard Kustom untuk Metrik AI**:
+**Dasbor Kustom untuk Metrik AI**:
 
 ```json
 {
@@ -572,9 +572,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-JSON ini adalah sketsa yang didefinisikan aplikasi, bukan skema dashboard portal Azure yang dapat diimpor. Kuere token/biaya memerlukan aplikasi Anda untuk mengeluarkan metrik kustom tersebut dengan tepat; tidak dibuat oleh AZD. Sesuaikan filter dependensi untuk nama endpoint/span model sebenarnya.
+JSON ini adalah rancangan yang ditentukan aplikasi, bukan skema dasbor Azure portal yang dapat diimpor. Kueri/biaya token memerlukan aplikasi Anda untuk mengirim metrik kustom tersebut secara persis; metrik itu tidak dibuat oleh AZD. Sesuaikan filter dependensi dengan titik akhir model yang sebenarnya/nama span.
 
-### 3. Pemeriksaan Kesehatan dan Pemantauan Waktu Aktif
+### 3. Pemeriksaan Kesehatan dan Pemantauan Uptime
 
 ```bicep
 // Application Insights availability tests
@@ -617,9 +617,9 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
 
 ## Pemulihan Bencana dan Ketersediaan Tinggi
 
-Tes sebelumnya mengasumsikan App Service `webApp` dan sumber daya Application Insights yang sudah ada. Tes ketersediaan standar dapat ditagih dan memerlukan endpoint yang dapat dijangkau; aplikasi privat saja memerlukan desain pemantauan privat yang tepat. Tes ping URL sudah tidak digunakan; gunakan [tes ketersediaan standar](https://learn.microsoft.com/azure/azure-monitor/app/availability).
+Pengujian sebelumnya mengasumsikan adanya sumber daya App Service `webApp` dan Application Insights. Pengujian ketersediaan standar dikenai biaya dan memerlukan titik akhir yang dapat dijangkau; aplikasi khusus privat memerlukan desain pemantauan privat yang sesuai. Pengujian ping URL sudah tidak digunakan lagi; gunakan [pengujian ketersediaan standar](https://learn.microsoft.com/azure/azure-monitor/app/availability).
 
-### 1. Penyebaran Multi-Wilayah
+### 1. Penerapan Multi-Wilayah
 
 ```yaml
 # azure.yaml - Multi-region configuration
@@ -681,9 +681,9 @@ resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = 
 }
 ```
 
-Variabel lingkungan tidak memilih lokasi sumber daya. IaC harus menyediakan host regional yang berbeda dan mengikat setiap layanan dengan tag `resourceName` atau `azd-service-name`. Contoh Traffic Manager adalah **topologi App Service terpisah** (`primaryAppService`/`secondaryAppService`), bukan routing untuk deklarasi Container Apps. Container Apps memerlukan endpoint eksternal/front door yang dikonfigurasi tepat, routing TLS/domain kustom, dan probe kesehatan.
+Variabel lingkungan tidak menentukan lokasi sumber daya. IaC harus menyediakan host regional yang berbeda dan mengikat setiap layanan dengan tag `resourceName` atau `azd-service-name` . Contoh Traffic Manager adalah **topologi App Service terpisah** (`primaryAppService`/`secondaryAppService`), bukan perutean untuk deklarasi Container Apps. Container Apps memerlukan titik akhir eksternal yang dikonfigurasi dengan tepat/front door, TLS/perutean domain kustom, dan probe kesehatan.
 
-### 2. Cadangan Data dan Pemulihan
+### 2. Pencadangan dan Pemulihan Data
 
 ```bicep
 // Backup configuration for critical data
@@ -705,9 +705,9 @@ resource backupVault 'Microsoft.DataProtection/backupVaults@2023-05-01' = {
 
 ```
 
-Vault saja tidak mencadangkan apa pun. Konfigurasikan **kebijakan dan instance cadangan khusus beban kerja yang didukung**, izin sumber, retensi, dan pengujian pemulihan menggunakan [matriks dukungan Azure Backup](https://learn.microsoft.com/azure/backup/backup-support-matrix). Tidak ada kebijakan Azure Backup generik untuk penyebaran model Azure OpenAI terhosting. Simpan definisi infrastruktur/penerapan model dalam kontrol sumber; lindungi dokumen yang diunggah, data aplikasi, dan artefak fine-tuning dengan fitur cadangan/ekspor yang didukung masing-masing layanan pendukung. Definisikan dan uji RPO/RTO secara eksplisit.
+Vault saja tidak mencadangkan apa pun. Konfigurasikan **kebijakan dan instans pencadangan yang didukung khusus untuk beban kerja**, izin sumber, retensi, dan pengujian pemulihan menggunakan [matriks dukungan Azure Backup](https://learn.microsoft.com/azure/backup/backup-support-matrix). Tidak ada kebijakan Azure Backup umum untuk penerapan model Azure OpenAI yang di-host. Simpan infrastruktur/definisi penerapan model di kontrol sumber; lindungi dokumen yang diunggah, data aplikasi, dan artefak penyempurnaan menggunakan fitur pencadangan/atau ekspor yang didukung oleh setiap layanan penyimpanan. Tentukan dan uji RPO/dan RTO secara eksplisit.
 
-## Integrasi DevOps dan CI/CD
+## Integrasi DevOps/dan CI/CD
 
 ### 1. Alur Kerja GitHub Actions
 
@@ -747,7 +747,7 @@ jobs:
 
 ```
 
-Ini adalah **bagian khusus pengujian** dari alur kerja dan mengasumsikan Anda sudah membuat `requirements.txt`, `tests/`, dan dua skrip keamanan. Tambahkan pekerjaan provisioning/penyebaran OIDC terautentikasi dari [Konfigurasi Pipeline CI/CD](#cicd-pipeline-configuration), dengan `needs: test`, trigger push/manual yang dipercaya, dan lingkungan GitHub yang terlindungi. Jangan sebarkan kode pull-request yang tidak terpercaya dengan kredensial cloud. Runner baru tidak memiliki lingkungan AZD lokal yang dipilih; berikan input lingkungan/subscription/lokasi dan gunakan `azd auth login`, bukan hanya `azure/login`.
+Ini adalah **bagian khusus pengujian** dari alur kerja dan mengasumsikan Anda telah membuat `requirements.txt`, `tests/`serta dua skrip keselamatan. Tambahkan pekerjaan penyediaan OIDC terautentikasi/penerapan dari [CI/Konfigurasi Pipeline CD](#cicd-pipeline-configuration), dengan `needs: test`, push tepercaya/pemicu manual, serta lingkungan GitHub yang dilindungi. Jangan menerapkan kode pull request yang tidak tepercaya dengan kredensial cloud. Runner baru tidak memiliki lingkungan AZD lokal yang dipilih; berikan input lingkungan/langganan/lokasi dan gunakan `azd auth login`, bukan hanya `azure/login`.
 
 ### 2. Validasi Infrastruktur
 
@@ -789,76 +789,76 @@ fi
 echo "Infrastructure validation completed successfully!"
 ```
 
-Diharapkan: nol keluar dan pesan selesai hanya saat semua tipe yang diharapkan ada dan penyebaran model bernama sudah disediakan. Ini memeriksa inventaris/status penyediaan, **bukan** kesehatan sumber daya, topologi tepat, RBAC, keterjangkauan jaringan, atau perilaku model. Sesuaikan tipe yang diharapkan sesuai arsitektur Anda, kemudian lakukan pengujian kesiapan aplikasi terautentikasi terpisah.
+Hasil yang diharapkan: kode keluar nol dan pesan selesai hanya jika semua jenis yang diharapkan tersedia dan penerapan model bernama telah disediakan. Pemeriksaan ini memvalidasi inventaris/status penyediaan, **bukan** kesehatan sumber daya, topologi yang tepat, RBAC, keterjangkauan jaringan, atau perilaku model. Sesuaikan jenis yang diharapkan dengan arsitektur Anda, lalu lakukan pengujian kesiapan aplikasi terautentikasi secara terpisah.
 
 ## Daftar Periksa Kesiapan Produksi
 
 ### Keamanan ✅
-- [ ] Semua layanan menggunakan managed identities
+- [ ] Semua layanan menggunakan identitas terkelola
 - [ ] Rahasia disimpan di Key Vault
-- [ ] Private endpoints dikonfigurasi
+- [ ] Titik akhir privat dikonfigurasi
 - [ ] Grup keamanan jaringan diterapkan
-- [ ] RBAC dengan hak minimum
-- [ ] WAF diaktifkan di endpoint publik
+- [ ] RBAC dengan hak istimewa minimal
+- [ ] WAF diaktifkan pada titik akhir publik
 
 ### Performa ✅
-- [ ] Auto-scaling dikonfigurasi
-- [ ] Caching diimplementasikan
-- [ ] Load balancing disiapkan
+- [ ] Penskalaan otomatis dikonfigurasi
+- [ ] Caching diterapkan
+- [ ] Penyeimbangan beban disiapkan
 - [ ] CDN untuk konten statis
-- [ ] Pooling koneksi database
-- [ ] Optimasi penggunaan token
+- [ ] Pengumpulan koneksi database
+- [ ] Optimalisasi penggunaan token
 
 ### Pemantauan ✅
 - [ ] Application Insights dikonfigurasi
-- [ ] Metrik kustom didefinisikan
+- [ ] Metrik kustom ditentukan
 - [ ] Aturan peringatan disiapkan
-- [ ] Dashboard dibuat
-- [ ] Pemeriksaan kesehatan diimplementasikan
+- [ ] Dasbor dibuat
+- [ ] Pemeriksaan kesehatan diterapkan
 - [ ] Kebijakan retensi log
 
 ### Keandalan ✅
-- [ ] Penyebaran multi-wilayah
-- [ ] Rencana cadangan dan pemulihan
-- [ ] Circuit breakers diimplementasikan
-- [ ] Kebijakan retry dikonfigurasi
-- [ ] Degradasi yang mulus
-- [ ] Endpoint pemeriksaan kesehatan
+- [ ] Penerapan multi-wilayah
+- [ ] Rencana pencadangan dan pemulihan
+- [ ] Circuit breaker diterapkan
+- [ ] Kebijakan percobaan ulang dikonfigurasi
+- [ ] Degradasi yang terkendali
+- [ ] Titik akhir pemeriksaan kesehatan
 
 ### Manajemen Biaya ✅
 - [ ] Peringatan anggaran dikonfigurasi
-- [ ] Penyesuaian ukuran sumber daya
-- [ ] Diskon dev/test diterapkan
-- [ ] Instance cadangan dibeli
-- [ ] Dashboard pemantauan biaya
-- [ ] Tinjauan biaya rutin
+- [ ] Ukuran sumber daya disesuaikan
+- [ ] Diskon pengembangan/dan pengujian diterapkan
+- [ ] Instans terpesan dibeli
+- [ ] Dasbor pemantauan biaya
+- [ ] Tinjauan biaya berkala
 
 ### Kepatuhan ✅
-- [ ] Persyaratan lokasi data terpenuhi
-- [ ] Logging audit diaktifkan
+- [ ] Persyaratan residensi data terpenuhi
+- [ ] Pencatatan audit diaktifkan
 - [ ] Kebijakan kepatuhan diterapkan
-- [ ] Baseline keamanan diimplementasikan
-- [ ] Penilaian keamanan rutin
+- [ ] Baseline keamanan diterapkan
+- [ ] Penilaian keamanan berkala
 - [ ] Rencana respons insiden
 
-## Tolak Ukur Performa
+## Tolok Ukur Performa
 
 ### Target Produksi Ilustratif
 
-Ini adalah contoh SLO untuk dinegosiasi dan diuji beban, bukan tolok ukur atau jaminan yang terukur. Latensi respons tergantung panjang model/keluaran; belanja token bulanan tergantung lalu lintas dan harga, bukan jumlah token saja.
+Ini adalah contoh SLO untuk dinegosiasikan dan diuji bebannya, bukan tolok ukur yang diukur atau jaminan. Latensi respons bergantung pada model/panjang output; pengeluaran token bulanan bergantung pada lalu lintas dan harga, bukan hanya jumlah token.
 
 | Metrik | Target | Pemantauan |
 |--------|--------|------------|
 | **Waktu Respons** | < 2 detik | Application Insights |
-| **Ketersediaan** | 99,9% | Pemantauan waktu aktif |
-| **Tingkat Kesalahan** | < 0,1% | Log aplikasi |
+| **Ketersediaan** | 99.9% | Pemantauan uptime |
+| **Tingkat Kesalahan** | < 0.1% | Log aplikasi |
 | **Pengeluaran Model** | < $500/bulan (anggaran contoh) | Manajemen biaya |
-| **Pengguna Konkuren** | 1000+ | Pengujian beban |
-| **Waktu Pemulihan** | < 1 jam | Tes pemulihan bencana |
+| **Pengguna Serentak** | 1000+ | 1000+ |
+| **Waktu Pemulihan** | < 1 jam | Uji pemulihan bencana |
 
 ### Pengujian Beban
 
-Berikut adalah sketsa antarmuka untuk skrip pengujian beban **yang harus Anda terapkan**; repositori ini tidak menyediakan `scripts/load_test.py`. Definisikan payload permintaan, autentikasi, beban kerja representatif, penegasan latensi/persentil kesalahan, dan batas pengeluaran dalam alat pengujian beban pilihan Anda sebelum menjalankannya:
+Berikut adalah sketsa antarmuka untuk skrip pengujian beban **Anda harus mengimplementasikannya**; repositori ini tidak menyediakan `scripts/load_test.py`Tentukan payload permintaan, autentikasi, beban kerja representatif, latensi persentil/assertion kesalahan, dan batas pengeluaran di alat pengujian beban pilihan Anda sebelum menjalankannya:
 
 ```bash
 # Load testing script for AI applications
@@ -871,44 +871,44 @@ python scripts/load_test.py \
 
 ## 🤝 Praktik Terbaik Komunitas
 
-Berdasarkan umpan balik komunitas Discord Microsoft Foundry:
+Berdasarkan masukan dari komunitas Microsoft Foundry Discord:
 
 ### Rekomendasi Utama dari Komunitas:
 
-1. **Mulai dari Kecil, Skala Secara Bertahap**: Mulailah dengan SKU dasar dan skala naik berdasarkan penggunaan aktual
-2. **Pantau Segalanya**: Siapkan pemantauan komprehensif sejak hari pertama
+1. **Mulai dari Skala Kecil, Tingkatkan Secara Bertahap**: Mulai dengan SKU dasar dan tingkatkan berdasarkan penggunaan aktual
+2. **Pantau Semuanya**: Siapkan pemantauan menyeluruh sejak hari pertama
 3. **Otomatiskan Keamanan**: Gunakan infrastruktur sebagai kode untuk keamanan yang konsisten
-4. **Uji Secara Mendalam**: Sertakan pengujian khusus AI dalam pipeline Anda
-5. **Rencanakan Biaya**: Pantau penggunaan token dan atur peringatan anggaran sejak awal
+4. **Lakukan Pengujian Menyeluruh**: Sertakan pengujian khusus AI dalam pipeline Anda
+5. **Rencanakan Biaya**: Pantau penggunaan token dan siapkan peringatan anggaran sejak dini
 
 ### Kesalahan Umum yang Harus Dihindari:
 
-- ❌ Memasukkan kunci API secara keras dalam kode
+- ❌ Menyimpan kunci API secara hardcode dalam kode
 - ❌ Tidak menyiapkan pemantauan yang tepat
-- ❌ Mengabaikan optimasi biaya
+- ❌ Mengabaikan optimalisasi biaya
 - ❌ Tidak menguji skenario kegagalan
-- ❌ Men-deploy tanpa pemeriksaan kesehatan
+- ❌ Melakukan deployment tanpa pemeriksaan kesehatan
 
 ## Perintah dan Ekstensi AZD AI CLI
 
-AZD mencakup kumpulan perintah dan ekstensi AI khusus yang semakin bertambah untuk mempermudah alur kerja AI produksi. Alat ini menjembatani kesenjangan antara pengembangan lokal dan penyebaran produksi untuk beban kerja AI.
+AZD menyertakan serangkaian perintah dan ekstensi khusus AI yang terus berkembang untuk menyederhanakan alur kerja AI produksi. Alat-alat ini menjembatani kesenjangan antara pengembangan lokal dan deployment produksi untuk beban kerja AI.
 
-> **Tinjauan rilis (2026-11-04):** Panduan CLI di bawah ini telah diperiksa terhadap rilis yang dipublikasikan dari `azd` **1.37.2**, `azure.ai.agents` **1.0.0-beta.23**, dan `azure.ai.evaluations` **1.0.0-beta.2**. Agents beta.23 memerlukan `azd >= 1.37.0`; evaluations beta.2 memerlukan `azd >= 1.33.0`. Gunakan minimal 1.37.0 untuk alur kerja gabungan. Ini adalah tinjauan dokumentasi/sumber, bukan validasi penyebaran Azure langsung.
+> **Pembaruan GA Foundry (2026-11-09):** Paket `microsoft.foundry` mencapai **1.0 / ketersediaan umum** pada [5 November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gunakan **`azd >= 1.37.0`** untuk alur kerja ini. Tinjauan sebelumnya tentang `azd 1.37.2`, agents beta.23, dan evaluations beta.2 disertakan di bawah sebagai riwayat migrasi, bukan versi paket saat ini. Ini adalah tinjauan/sumber dokumentasi, bukan validasi deployment langsung atau klaim bahwa setiap ekstensi opsional, API, atau fitur pratinjau telah mencapai GA.
 
 ### Ekstensi AZD untuk AI
 
-AZD menggunakan sistem ekstensi untuk menambahkan kemampuan AI khusus. Pasang dan kelola ekstensi dengan:
+AZD menggunakan sistem ekstensi untuk menambahkan kemampuan khusus AI. Pasang dan kelola ekstensi dengan:
 
 ```bash
 # List all available extensions (including AI)
 azd extension list
 
-# Inspect installed extension details
+# Inspect installed versions
 azd version
-azd extension show azure.ai.agents
+azd ext list --installed
 
-# Install the Foundry agents extension
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle
+azd ext install microsoft.foundry
 
 # Install the separate Foundry evaluations extension
 azd extension install azure.ai.evaluations
@@ -919,51 +919,61 @@ azd extension install azure.ai.finetune
 # Install the custom models extension
 azd extension install azure.ai.models
 
-# Upgrade all installed extensions
-azd extension upgrade --all
+# Upgrade the Foundry bundle
+azd ext upgrade microsoft.foundry
 ```
 
 **Ekstensi AI yang tersedia:**
 
 | Ekstensi | Tujuan | Status |
 |-----------|---------|--------|
-| `azure.ai.agents` | Manajemen Layanan Foundry Agent | Pratinjau |
-| `azure.ai.evaluations` | Dataset evaluasi, evaluator, grup evaluasi, dan jalankan | Pratinjau |
-| `azure.ai.skills` | Keterampilan agen yang dapat digunakan ulang | Pratinjau |
-| `azure.ai.connections` | Koneksi Foundry (sumber data, alat) | Pratinjau |
-| `azure.ai.finetune` | Penyesuaian model Foundry | Pratinjau |
-| `azure.ai.models` | Model khusus Foundry | Pratinjau |
-| `azure.coding-agent` | Konfigurasi agen pengkodean | Tersedia |
+| `microsoft.foundry` | Paket meta yang memasang tujuh ekstensi inti di bawah; tidak memiliki grup perintah sendiri | Paket GA 1.0 |
+| `azure.ai.agents` | `azd ai agent`: penyiapan agen, eksekusi lokal, dan operasi | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.connections` | `azd ai connection`: koneksi proyek | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.inspector` | `azd ai inspector`: UI Agent Inspector lokal | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.projects` | `azd ai project`: sumber daya proyek dan deployment model | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.routines` | `azd ai routine`: jadwal dan pemicu | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.skills` | `azd ai skill`: panduan perilaku yang dapat digunakan kembali | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.toolboxes` | `azd ai toolbox`: kumpulan alat berversi | Disertakan; versinya dikelola secara terpisah |
+| `azure.ai.evaluations` | Dataset evaluasi, evaluator, grup evaluasi, dan eksekusi | Pemasangan terpisah/rilis |
+| `azure.ai.dataset` | Pendaftaran dan pemberian versi dataset | Pemasangan terpisah/rilis |
+| `azure.ai.finetune` | Penyempurnaan model Foundry | Pemasangan terpisah/rilis |
+| `azure.ai.models` | Model kustom Foundry | Pemasangan terpisah/rilis |
 
-> Jalankan `azd extension list --installed` dan `azd extension show azure.ai.evaluations` untuk memeriksa versi yang terpasang. Tingkatkan core CLI terlebih dahulu menggunakan [petunjuk instalasi/pembaruan](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) (untuk instalasi winget Windows: `winget upgrade Microsoft.Azd`), kemudian jalankan `azd extension upgrade --all`. Tidak ada perintah core `azd upgrade`. Tinjau perubahan besar sebelum meningkatkan otomatisasi produksi; jangan menganggap peningkatan ekstensi mempertahankan format perintah atau konfigurasi lama.
+Memasang `azure.ai.agents` secara terpisah tetap didukung dan memasang dependensinya; paket ini menjadi pilihan default kursus untuk alur kerja GA. Status GA paket bukan jaminan status rilis secara menyeluruh untuk fitur opsional komponennya. Lihat [pengemasan dan verifikasi ekstensi](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions) serta periksa bantuan perintah yang terpasang sebelum menggunakannya.
+
+> Tingkatkan CLI inti terlebih dahulu dengan `azd update` atau metode [pemasangan/pembaruan](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), lalu jalankan `azd ext upgrade microsoft.foundry`. Perbarui evaluations yang dipasang secara terpisah sesuai kebutuhan dengan `azd ext upgrade azure.ai.evaluations`. Tidak ada perintah inti `azd upgrade` . Catat dan tinjau ekstensi yang versinya dikelola secara terpisah dalam otomatisasi produksi; peningkatan versi tidak otomatis memigrasikan konfigurasi lama.
 
 ### Perubahan dan Perbaikan Rilis Terbaru
 
-| Rilis | Apa yang berubah untuk kursus ini |
+| Rilis | Dampak perubahan bagi kursus ini |
 |---------|------------------------------|
-| `azd 1.37.0` | Menambahkan API pratinjau penyebaran stabil dan memperbaiki penyuntingan ekstensi yang menulis ulang pengaturan `azure.yaml` yang tidak terkait. |
-| `azd 1.37.1` | Memperbaiki propagasi Ctrl+C lintas ekstensi dan membedakan pembatalan/waktu habis dari kegagalan umum. |
-| `azd 1.37.2` | Meningkatkan validasi penyediaan: peringatan kritis default **Tidak**, gagal tanpa konfirmasi dalam jalankan tanpa pengawasan, dan pembatalan melewati hook pasca-penyediaan. Juga memperbaiki nilai lingkungan yang belum terselesaikan dalam daftar tolak Deployment Stacks saat fitur alfa itu diaktifkan. |
-| Agents `beta.22` | Migrasi evaluasi ke `azd ai eval`, mengubah optimasi ke API GA v1, mewajibkan bentuk jamak `toolboxes`, dan memisahkan opt-in pra-tayang managed-harness, suara, dan eksekusi jangka panjang. Memperbaiki pemilihan model spesifik lingkungan dan autentikasi toolbox. |
-| Agents `beta.23` | Mengekspos `init --harness`; memperbaiki keluaran jawaban A2A 0.3, jalur/module prompt-agent tidak valid di semua lapisan infrastruktur, diagnostik timeout aktivasi, dan peringatan RBAC pengembang yang dipertahankan. |
-| Evaluations `beta.2` | Memerlukan konfigurasi evaluasi camelCase, menambah penulisan percakapan statis/tersimulasi dan sumber file lokal eksplisit, dan memperbaiki penanganan identitas/versi dataset, hitungan quality-gate, serta diagnostik jalankan gagal. |
+| `microsoft.foundry` GA 1.0 (2026-11-05) | Gunakan paket tujuh ekstensi sebagai default, dan simpan pengaturan deployment agent/di `azure.yaml`, uji secara lokal dengan Agent Inspector, lalu unggah kode untuk build Foundry jarak jauh. Pasang evaluations secara terpisah dan pasang kembali ekstensi yang diperlukan pada runner CI. |
+| `azd 1.37.0` | Menambahkan API pratinjau deployment yang stabil dan memperbaiki perubahan ekstensi yang menulis ulang pengaturan `azure.yaml` yang tidak terkait. |
+| `azd 1.37.1` | Memperbaiki penerusan Ctrl+C di seluruh ekstensi serta membedakan pembatalan/dari batas waktu umum. |
+| `azd 1.37.2` | Meningkatkan validasi penyediaan: peringatan kritis secara default **Tidak**, gagal tanpa konfirmasi dalam eksekusi tanpa pengawasan, dan pembatalan melewati hook pascapenyediaan. Juga memperbaiki nilai lingkungan yang tidak terselesaikan dalam daftar penolakan Deployment Stacks saat fitur alfa tersebut diaktifkan. |
+| Agents `beta.22` | Memigrasikan evaluasi ke `azd ai eval`, mengubah optimisasi ke API GA v1, mewajibkan `toolboxes`bentuk jamak, serta memisahkan opsi keikutsertaan pratinjau untuk managed-harness, voice, dan eksekusi jangka panjang. Memperbaiki pemilihan model khusus lingkungan dan autentikasi toolbox. |
+| Agents `beta.23` | Mengekspos `init --harness`; memperbaiki keluaran jawaban A2A 0.3, jalur prompt-agent yang tidak valid/di seluruh lapisan infrastruktur, diagnostik batas waktu aktivasi, dan peringatan RBAC developer yang tetap muncul. |
+| Evaluations `beta.2` | Mewajibkan konfigurasi evaluasi camelCase, menambahkan penulisan percakapan simulasi statis/dan sumber berkas lokal eksplisit, serta memperbaiki identitas dataset/penanganan versi, jumlah gerbang kualitas, dan diagnostik eksekusi yang gagal. |
 
-Timeout aktivasi agen **tidak** membuktikan kegagalan penyebaran: periksa versi yang dicoba dan statusnya sebelum mencoba ulang. Peringatan RBAC pengembang bisa tetap ada walaupun penyediaan berhasil; selesaikan akses yang hilang sebelum memanggil sebagai pengembang tersebut.
+Batas waktu aktivasi agent tidak **membuktikan** bahwa deployment gagal: periksa versi yang dicoba dan statusnya sebelum mencoba lagi. Peringatan RBAC developer mungkin tetap muncul meskipun penyediaan berhasil; atasi akses yang kurang sebelum menjalankan sebagai developer tersebut.
 
-Sumber: [rilis AZD](https://github.com/Azure/azure-dev/releases), [rilis agents beta.23](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [migrasi agents beta.22](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22), dan [rilis evaluations beta.2](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
+Baris beta di atas menjelaskan perbaikan dan batas migrasi sebelumnya, bukan persyaratan untuk mengunci proyek baru ke versi tersebut.
 
-**Apa itu ekstensi `skills` dan `connections` yang lebih baru?**
+Sumber: [Pengumuman GA Foundry](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/), [Rilis AZD](https://github.com/Azure/azure-dev/releases), [rilis agents beta.23](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [migrasi agents beta.22](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22), dan [rilis evaluations beta.2](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
 
-Dua ekstensi pratinjau muncul bersamaan dengan alat agen dan layak dipahami bahkan untuk pemula:
+**Apa itu ekstensi `skills` dan `connections` yang dipaketkan?**
 
-- **`azure.ai.skills`** — Sebuah **keterampilan** adalah kemampuan yang dapat digunakan ulang (alat atau perilaku terbungkus) yang dapat Anda lampirkan ke satu atau lebih agen daripada menerapkannya ulang setiap kali. Anggap ini sebagai blok bangunan bersama: definisikan keterampilan "mencari dokumen" atau "memeriksa pesanan" sekali, lalu gunakan ulang di banyak agen. Ini menjaga sistem multi-agen (Bab 5) konsisten dan menghindari salin-tempel.
-- **`azure.ai.connections`** — Sebuah **koneksi** adalah tautan yang dikelola dari proyek Foundry Anda ke sumber daya eksternal yang dibutuhkan agen Anda—sumber data (seperti Azure AI Search), titik akhir alat, atau layanan lain. Koneksi memusatkan *di mana* dan *bagaimana* agen mengakses data, sehingga kredensial dan titik akhir tinggal di satu lokasi yang diatur daripada tersebar dalam kode.
+Ekstensi ini dipasang bersama paket inti, tetapi memiliki tujuan yang berbeda:
 
-Anda tidak memerlukan ini untuk men-deploy agen pertama Anda—gunakan `azure.ai.agents` saat belajar. Gunakan `skills` ketika Anda mendapati duplikasi alat yang sama di beberapa agen, dan `connections` ketika beberapa agen berbagi sumber data yang sama.
+- **`azure.ai.skills`** — Sebuah **skill** mengemas panduan perilaku yang dapat digunakan kembali untuk agent. Bagikan instruksi yang telah ditinjau di antara agent alih-alih menyalinnya. Skill tidak dengan sendirinya mengimplementasikan alat atau memberikan akses ke data; gunakan toolbox dan kode aplikasi untuk menjalankan alat.
+- **`azure.ai.connections`** — Sebuah **koneksi** adalah tautan terkelola dari proyek Foundry Anda ke sumber daya eksternal yang diperlukan agent—sumber data (seperti Azure AI Search), endpoint alat, atau layanan lain. Koneksi memusatkan *di mana* dan *bagaimana* agent mengakses data, sehingga kredensial dan endpoint berada di satu tempat yang dikelola, bukan tersebar di dalam kode.
 
-### Inisialisasi Proyek Agen dengan `azd ai agent init`
+Anda tidak perlu mengonfigurasi setiap kemampuan dalam paket untuk men-deploy agent pertama Anda. Gunakan skill saat agent berbagi panduan perilaku, dan koneksi saat agent berbagi sumber daya eksternal.
 
-Perintah `azd ai agent init` membuat kerangka proyek agen Microsoft Foundry. Gunakan template proyek `azure.yaml` yang terbaru, bukan manifes agen warisan implisit:
+### Menginisialisasi Proyek Agent dengan `azd ai agent init`
+
+Perintah `azd ai agent init` membuat kerangka proyek agent Microsoft Foundry. Untuk contoh deployment kode yang dapat dijalankan dengan Python 3.13+ dan uv versi terkini, ikuti [panduan hosted-agent GA](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Sebaliknya, perintah di bawah ini menunjukkan cara mengadopsi **template proyek** Anda sendiri yang terkini `azure.yaml` ; template lokal yang disebutkan tidak disediakan oleh kursus ini:
 
 ```bash
 # Initialize a new agent project from a local project template
@@ -976,40 +986,48 @@ azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <
 azd ai agent init --template ./templates/support-agent/azure.yaml --src ./agents/my-agent
 ```
 
-**Flag kunci:**
+**Flag utama:**
 
 | Flag | Deskripsi |
 |------|-------------|
-| `-t, --template` | Jalur atau URI GitHub yang didukung ke dokumen proyek `azure.yaml` |
-| `-p, --project-id` | ID Proyek Microsoft Foundry yang ada untuk lingkungan azd Anda |
-| `-s, --src` | Direktori sumber untuk agen yang dihasilkan, atau direktori target saat mengadopsi proyek |
-| `--kind` | Inisialisasi agen `hosted`, `prompt`, atau pratinjau `prompt-voice` |
-| `--harness` | Harness eksekusi opsional untuk `--kind prompt`; memerlukan opt-in pratinjau |
-| `-e, --environment` | Lingkungan azd yang digunakan |
+| `-t, --template` | Jalur atau URI GitHub yang didukung ke `azure.yaml` dokumen proyek |
+| `-p, --project-id` | ID Proyek Microsoft Foundry yang sudah ada untuk lingkungan azd Anda |
+| `-s, --src` | Direktori sumber untuk agent yang dibuat, atau direktori target saat mengadopsi proyek |
+| `--deploy-mode code` | Unggah sumber untuk build Foundry jarak jauh, bukan membangun kontainer lokal |
+| `--model-deployment` | Gunakan kembali deployment model bernama yang sudah ada selama inisialisasi |
+| `--kind` | Inisialisasikan sebuah `hosted`, `prompt`, atau pratinjau `prompt-voice` agent |
+| `--harness` | Harness eksekusi opsional untuk `--kind prompt`; memerlukan opsi keikutsertaan pratinjaunya |
+| `-e, --environment` | Lingkungan azd yang akan digunakan |
 
-`--manifest`/`-m` adalah alias yang tidak digunakan lagi untuk `--template`/`-t`; mengganti nama flag tidak mengubah manifes lama menjadi dokumen proyek saat ini. `--host containerapp` bukan flag agent-init saat ini. Untuk aplikasi Container Apps biasa, gunakan `azd init --template` dengan template yang menyatakan `host: containerapp`.
+`--manifest`/`-m` adalah alias usang untuk `--template`/`-t`; mengganti nama flag tidak mengubah manifes lama menjadi dokumen proyek terkini. `--host containerapp` bukan flag agent-init saat ini. Untuk aplikasi Container Apps biasa, gunakan `azd init --template` dengan template yang mendeklarasikan `host: containerapp`.
 
-Untuk proyek yang ada dengan tepat satu layanan `azure.ai.project`, `azd ai agent add support-agent --file ./agents/support-agent.yaml` menambah atau memperbarui definisi agen langsung tanpa penyediaan atau penyebaran. Perintah runtime menolak `agent.yaml`/AgentManifest implisit warisan dan definisi layanan `config:` bersarang; migrasikan ke layanan `azure.ai.agent` saat ini. Ketika init mencetak langkah berikutnya `cd`, jalankan itu sebelum `azd up`: init tidak mengubah direktori shell Anda.
+Untuk proyek yang sudah ada dengan tepat satu `azure.ai.project` layanan, `azd ai agent add support-agent --file ./agents/support-agent.yaml` menambahkan atau memperbarui definisi agent langsung tanpa melakukan penyediaan atau deployment. Perintah runtime menolak definisi AgentManifest implisit lama `agent.yaml`/dan service bertingkat; migrasikan definisi tersebut ke `config:` service terkini. Saat init mencetak langkah berikutnya `azure.ai.agent` , jalankan langkah tersebut sebelum `cd` : init tidak mengubah direktori shell Anda. `azd up`init tidak mengubah direktori shell Anda.
 
-**Tip produksi**: Gunakan `--project-id` untuk terhubung langsung ke proyek Foundry yang ada, menjaga kode agen dan sumber daya cloud Anda terhubung dari awal.
+**Tips produksi**: Gunakan `--project-id` untuk terhubung langsung ke proyek Foundry yang sudah ada, sehingga kode agent dan sumber daya cloud Anda saling tertaut sejak awal.
 
 #### Fitur Pratinjau Opsional
 
-Harness terkelola, suara, dan eksekusi jangka panjang secara default dinonaktifkan secara mandiri. Tetapkan hanya pengalih untuk fitur yang Anda perlukan di **lingkungan proses shell/CI**, bukan dengan `azd env set`:
+Managed harness, voice, dan pemanggilan jangka panjang dinonaktifkan secara terpisah secara default. Atur hanya sakelar untuk fitur yang Anda perlukan di lingkungan proses **shell/CI**, bukan dengan `azd env set`:
 
 | Fitur | Variabel lingkungan proses |
 |---------|------------------------------|
-| Harness terkelola (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
-| Suara (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
-| Eksekusi jangka panjang | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
+| Managed harness (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
+| Voice (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
+| Pemanggilan jangka panjang | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
 
-Misalnya, gunakan `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` di Bash atau `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` di PowerShell sebelum menjalankan perintah terkait. Satu pengalih tidak mengaktifkan yang lainnya. Lihat [README agents rilis](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) untuk semua pengalih pratinjau dan keterbatasannya.
+Misalnya, gunakan `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` di Bash atau `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` di PowerShell sebelum menjalankan perintah yang relevan. Satu sakelar tidak mengaktifkan fitur lainnya. Lihat [README agents yang dirilis](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) untuk semua sakelar pratinjau dan batasannya.
 
-### Mengelola Siklus Hidup Agen
+### Mengelola Siklus Hidup Agent
 
-Gunakan `azure.ai.agents` untuk menguji, memeriksa, mengoptimalkan, dan memensiunkan agen, dan ekstensi terpisah `azure.ai.evaluations` untuk mengukur kualitas:
+Ekstensi `azure.ai.agents` paket ini mendukung pengujian lokal dan operasi agent yang telah di-deploy. Pasang `azure.ai.evaluations` secara terpisah untuk mengukur kualitas:
 
 ```bash
+# Start the local agent and Agent Inspector (leave running)
+azd ai agent run
+
+# From a second terminal in the project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
 # Invoke a deployed agent and view server response timing
 # (total latency and time to first byte)
 azd ai agent invoke
@@ -1026,39 +1044,42 @@ azd ai agent code download
 azd ai agent delete --force
 ```
 
-**Siklus hidup sekilas:**
+**Ringkasan Siklus Hidup:**
 
 | Tahap | Perintah | Penggunaan produksi |
 |-------|---------|----------------|
+| Uji lokal | `azd ai agent run`, lalu `azd ai agent invoke --local "Test prompt"` | Periksa permintaan dan respons sebelum deployment; pemanggilan model Azure tetap dikenai biaya |
+| Deploy | `azd deploy` | Dalam mode kode, bangun sumber yang diunggah dari jarak jauh di Foundry |
 | Uji | `azd ai agent invoke` | Validasi respons dan ukur latensi sebelum rilis |
-| Periksa | `azd ai agent endpoint show` | Tinjau autentikasi/konfigurasi endpoint; deteksi perubahan kegagalan lebih awal |
-| Ukur | `azd ai eval init`, `generate`, `run start` | Definisikan, deploy, dan jalankan evaluasi yang dapat diulang |
-| Tingkatkan | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Gunakan ulang evaluasi kompatibel untuk mengoptimalkan agen |
-| Pulihkan | `azd ai agent code download` | Ambil sumber tepat yang dideploy untuk audit/rollback |
-| Pensiunkan | `azd ai agent delete --force` | Bongkar agen dan versinya secara bersih |
+| Diagnosis | `azd ai agent doctor`, `azd ai agent monitor --follow` | Periksa penyiapan dan/izin, lalu alirkan log agent |
+| Periksa | `azd ai agent endpoint show` | tinjau autentikasi endpoint/dan konfigurasinya; temukan perubahan yang merusak lebih awal |
+| Ukur | `azd ai eval init`, `generate`, `run start` | Tentukan, deploy, dan jalankan evaluasi yang dapat diulang |
+| Tingkatkan | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Gunakan kembali evaluasi yang kompatibel untuk mengoptimalkan agent |
+| Pulihkan | `azd ai agent code download` | Ambil kode sumber persis yang di-deploy untuk audit/dan rollback |
+| Hentikan | `azd ai agent delete --force` | Hapus agent beserta versinya dengan bersih |
 
-> Ini adalah perintah pratinjau dan mungkin berubah antar rilis ekstensi. Jalankan `azd ai agent --help` untuk melihat subperintah yang tersedia tepat di versi yang terpasang.
+> Jalankan `azd ai agent --help` untuk memeriksa perintah dalam versi yang Anda pasang. Paket ini berstatus GA; fitur pratinjau yang dikendalikan secara terpisah tetap bersifat opsional. Sebelum pembersihan, bedakan penghapusan agent dari penghapusan proyek: `azd down` menghapus grup sumber daya proyek yang baru dibuat, tetapi membiarkan sumber daya proyek yang digunakan kembali tetap ada. Ikuti [panduan pembersihan](../chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately).
 
-`endpoint show` mendukung agen hosted, prompt, dan voice, tapi pembaruan endpoint hanya untuk hosted; agen workflow tidak didukung. Unduh kode dan contoh pensiunan hosted-agent di atas bukan operasi umum untuk semua jenis agen.
+`endpoint show` mendukung agent hosted, prompt, dan voice, tetapi pembaruan endpoint hanya tersedia untuk hosted; workflow agent tidak didukung. Pengunduhan kode dan contoh penghentian hosted-agent di atas bukan operasi umum untuk setiap jenis agent.
 
 #### Migrasi Evaluasi dan Pemeriksaan Kualitas
 
-Mulai dengan agents **1.0.0-beta.22 (2026-10-23)**, perintah `azd ai agent eval` warisan memberi panduan migrasi menggantikan alur kerja evaluasi lama. Jangan salin contoh `eval generate --dataset ...` lama: evaluasi kini berada di bawah **`azd ai eval`**.
+Mulai dari agents **1.0.0-beta.22 (2026-10-23)**, perintah lama `azd ai agent eval` memberikan panduan migrasi sebagai pengganti alur kerja evaluasi sebelumnya. Jangan salin `eval generate --dataset ...` contoh lama: evaluasi kini berada di bawah **`azd ai eval`**.
 
-Di proyek agen yang diinisialisasi, autentikasi dengan `azd auth login`, konfirmasi lingkungan/proyek Foundry terpilih, dan pasang `azure.ai.evaluations`. Penyebaran model juri diperlukan untuk penilaian berbasis model; simulasi generasi dan percakapan dapat memerlukan pemilihan model sendiri dan menimbulkan biaya tambahan.
+Dalam proyek agen yang telah diinisialisasi, autentikasilah dengan `azd auth login`, konfirmasikan lingkungan yang dipilih/proyek Foundry, dan instal `azure.ai.evaluations`&#46;
 
 ```bash
-# Scaffold evals/ and wire an azure.ai.eval service into azure.yaml
-azd ai eval init
-
-# Optionally synthesize a rubric and dataset from the agent
+# Generate a draft rubric and dataset from the deployed agent
 azd ai eval generate
+
+# After reviewing the assets, configure a named evaluation
+azd ai eval init --name quality
 
 # Review generated files, then register datasets, evaluators, and eval groups
 azd up
 
 # Start an evaluation and wait for its results
-azd ai eval run start --wait
+azd ai eval run start --eval quality --wait
 
 # Inspect runs and available test-case output
 azd ai eval run list
@@ -1066,45 +1087,45 @@ azd ai eval run show <run-id>
 azd ai eval run output list <run-id>
 ```
 
-Ikuti pilihan interaktif dan langkah berikut yang dicetak alih-alih menganggap aset yang dihasilkan sudah terdaftar. Konfigurasi evaluasi biasanya ada di `evals/azure.eval.yaml`, dirujuk oleh layanan `azure.ai.eval` di `azure.yaml`. Kunci menggunakan **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`); kunci konfigurasi snake_case lama ditolak. Jalur di dalam konfigurasi yang dirujuk diselesaikan relatif terhadap file tersebut, bukan akar repositori.
+Untuk contoh dalam pengumuman GA, pilih **Dataset dan evaluator** dan **Turn** selama pembuatan, lalu pilih aset tertinjau tersebut dan model juri saat inisialisasi&#46; Ikuti langkah berikutnya yang ditampilkan, jangan berasumsi aset yang dihasilkan sudah terdaftar&#46; Anda juga dapat menginisialisasi menggunakan dataset tertinjau yang sudah ada/dan rubrik tanpa menghasilkan data baru&#46; Konfigurasi evaluasi biasanya berada di `evals/azure.eval.yaml`, yang dirujuk oleh `azure.ai.eval` layanan di `azure.yaml`&#46; Kunci berupa **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`); kunci konfigurasi lama snake_case ditolak&#46; Jalur dalam konfigurasi yang dirujuk ditafsirkan relatif terhadap file tersebut, bukan root repositori&#46;
 
-Untuk evaluasi percakapan, pilih **static** untuk menilai transkrip lengkap tanpa memanggil agen, atau **simulation** untuk menghasilkan percakapan dari seed skenario. Simulasi memerlukan target agen, model simulator, dan pemilihan model juri terpisah. Untuk perintah tanpa pengawasan, berikan input yang tercantum di `azd ai eval init --help` dan `azd ai eval generate --help`; jangan anggap model generasi juga adalah juri atau simulator.
+Untuk evaluasi percakapan, pilih **statis** untuk menilai transkrip yang sudah selesai tanpa menjalankan agen, atau **simulasi** untuk menghasilkan percakapan dari seed skenario&#46; Simulasi memerlukan target agen, model simulator, dan pilihan model juri terpisah&#46; Untuk perintah tanpa pengawasan, berikan masukan yang tercantum di `azd ai eval init --help` dan `azd ai eval generate --help`; jangan berasumsi model pembangkit juga merupakan juri atau simulator&#46;
 
-Untuk CI, konfigurasikan kebijakan kualitas eksplisit menggunakan `azd ai eval run start --help` (`--fail-on`) dan anggap keluaran host nonzero sebagai kegagalan. Jalankan selesai tidak otomatis berarti lulus kualitas. Tinjau baris gagal/eror dan diagnostik; jumlah hasil yang hilang atau tidak konsisten bukan bukti keberhasilan. Dataset yang terdaftar mempertahankan identitas/versi layanan mereka; `--max-samples` tidak dapat menyubset dataset terdaftar. Publikasikan dataset lebih kecil secara sengaja, atau gunakan sumber file lokal yang didukung.
+Untuk CI, konfigurasikan kebijakan kualitas eksplisit menggunakan `azd ai eval run start --help` (`--fail-on`) dan anggap kode keluar host bukan nol sebagai kegagalan&#46; Proses yang selesai tidak otomatis berarti lulus uji kualitas&#46; Tinjau baris yang gagal/atau mengalami kesalahan beserta diagnostiknya; jumlah hasil yang hilang atau tidak konsisten bukan bukti keberhasilan&#46; Dataset terdaftar mempertahankan identitas layanan dan/versinya; `--max-samples` tidak dapat memilih subset dari dataset terdaftar&#46; Terbitkan dataset yang lebih kecil secara sengaja, atau gunakan sumber file lokal yang didukung&#46;
 
 ```bash
 # Example CI policy: at least 90% of all test cases must pass
-azd ai eval run start --wait --fail-on "pass-rate=0.9"
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-Gerbang tingkat kelulusan menggunakan kasus uji lulus dibagi total kasus uji; baris gagal, eror, dilewati, dan tidak lulus lainnya dihitung sebagai kegagalan. Jangan gabungkan gerbang dengan `--no-wait`, yang mengembalikan sebelum putusan tersedia.
+Gerbang tingkat kelulusan menghitung jumlah kasus uji yang lulus dibagi jumlah seluruh kasus uji; baris yang gagal, mengalami kesalahan, dilewati, atau tidak lulus karena alasan lain dihitung sebagai tidak lulus&#46; Jangan gabungkan gerbang dengan `--no-wait`, yang akan kembali sebelum hasil tersedia&#46;
 
-#### Migrasi Konfigurasi Optimasi
+#### Migrasi Konfigurasi Optimisasi
 
-Optimasi kini menggunakan API GA v1. Untuk menggunakan ulang evaluasi kompatibel **tingkat giliran, didukung dataset** dari alur kerja baru:
+Optimisasi kini menggunakan API GA v1&#46; Untuk menggunakan kembali **evaluasi berbasis dataset pada tingkat giliran** dari alur kerja baru&#58;
 
 ```bash
 # Replace placeholders with the evaluation name and optimizer model deployment
 azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
 ```
 
-`--eval` memilih sebuah evaluasi; `--eval-config` memilih file konfigurasi (termasuk definisi yang didukung file). `--config` sebaliknya mengambil **permintaan API optimasi mandiri** dalam format YAML atau JSON. Jangan mengoper agen lama `eval.yaml` atau yang baru `azure.eval.yaml` ke `--config`, dan jangan menggabungkan `--config` dengan `--eval`/`--eval-config`. Evaluasi percakapan, yang didukung jejak, atau simulasi tidak dapat dipertukarkan dengan pintasan optimasi berbasis dataset; gunakan format permintaan optimasi yang didukung untuk skenario tersebut. Tinjau kandidat sebelum menerapkan atau menyebarkannya.
+`--eval` memilih evaluasi; `--eval-config` memilih file konfigurasinya (termasuk definisi berbasis file). `--config` melainkan menggunakan **permintaan API optimisasi mandiri** dalam YAML atau JSON&#46; Jangan berikan agen lama `eval.yaml` atau `azure.eval.yaml` yang baru `--config`kepada `--config` , dan jangan gabungkan `--eval`/`--eval-config`dengan
 
-Lihat [referensi evaluasi untuk rilis yang ditinjau](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) dan [sumber perintah optimasi untuk rilis yang ditinjau](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) untuk opsi yang tepat.
+&#46; Evaluasi percakapan, berbasis trace, atau simulasi tidak dapat dipertukarkan dengan pintasan optimisasi berbasis dataset; gunakan format permintaan optimisasi yang didukung untuk skenario tersebut&#46; Tinjau kandidat sebelum menerapkan atau men&#45;deploy&#45;nya&#46; [Lihat](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) referensi evaluasi untuk rilis yang telah ditinjau [dan](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) sumber perintah optimisasi untuk rilis yang telah ditinjau
 
-#### Pratinjau Penyebaran Agen Hosted Hanya Baca
+#### untuk opsi yang tepat&#46;
 
-Untuk lingkungan yang sudah terikat Foundry dengan layanan `azure.ai.agent` terpadu dari `kind: hosted`, bandingkan konfigurasi yang didukung sebelum menyebarkan:
+Pratinjau Deployment Agen Hosted Hanya&#45;Baca `azure.ai.agent` Untuk lingkungan terikat Foundry yang sudah ada dengan `kind: hosted`layanan terpadu berisi
 
 ```bash
 azd deploy <service-name> --preview --no-prompt
 ```
 
-Pratinjau ini tidak menyebarkan agen. Ini bukan perbedaan lengkap infrastruktur/keamanan: agen prompt/suara/alur kerja, tata letak konfigurasi warisan, dan beberapa pengaturan hosted berada di luar cakupannya. Hasil `unknown` bukanlah persetujuan untuk menyebarkan. Tidak ada perintah `azd ai agent deploy` mandiri atau perintah agen `--dry-run`; gunakan alur kerja penyebaran inti.
+, bandingkan konfigurasi yang didukung sebelum men&#45;deploy&#58;/Pratinjau ini tidak men&#45;deploy agen&#46; Ini bukan perbandingan keamanan infrastruktur yang lengkap/&#58; prompt,/suara, `unknown` agen alur kerja, tata letak konfigurasi lama, dan sebagian pengaturan hosted tidak tercakup&#46; Hasil `azd ai agent deploy` bukan persetujuan untuk men&#45;deploy&#46; Tidak ada perintah mandiri `--dry-run` atau perintah agen
 
-### Protokol Konteks Model (MCP) dengan `azd mcp`
+### ; gunakan alur kerja deployment inti&#46; (Model Context Protocol) MCP `azd mcp`
 
-AZD menyertakan dukungan server MCP bawaan (Alpha), memungkinkan agen AI dan alat untuk berinteraksi dengan sumber daya Azure Anda melalui protokol standar:
+dengan (AZD menyertakan dukungan server MCP bawaan)Alpha
 
 ```bash
 # Start the MCP server for your project
@@ -1114,30 +1135,30 @@ azd mcp start
 azd copilot consent list
 ```
 
-Server MCP membuka konteks proyek azd Anda—lingkungan, layanan, dan sumber daya Azure—untuk alat pengembangan bertenaga AI. Ini memungkinkan:
+, yang memungkinkan agen AI dan alat berinteraksi dengan sumber daya Azure Anda melalui protokol standar&#58;
 
-- **Penyebaran dibantu AI**: Biarkan agen pemrograman menanyakan status proyek Anda dan memicu penyebaran
-- **Penemuan sumber daya**: Alat AI dapat menemukan sumber daya Azure yang digunakan proyek Anda
-- **Manajemen lingkungan**: Agen dapat berpindah antar lingkungan dev/staging/produksi
+- **Server MCP memaparkan konteks proyek azd Anda—lingkungan, layanan, dan sumber daya Azure—kepada alat pengembangan bertenaga AI&#46; Ini memungkinkan&#58;**: Deployment berbantuan AI
+- **Memungkinkan agen coding menanyakan status proyek dan memicu deployment**: Penemuan sumber daya
+- **Alat AI dapat menemukan sumber daya Azure yang digunakan proyek Anda**: Pengelolaan lingkungan/Agen dapat beralih antara lingkungan dev/staging
 
-### Generasi Infrastruktur dengan `azd infra generate`
+### dan produksi `azd infra generate`
 
-Untuk beban kerja AI produksi, Anda dapat menghasilkan dan menyesuaikan Infrastruktur sebagai Kode daripada mengandalkan penyediaan otomatis:
+Pembuatan Infrastruktur dengan
 
 ```bash
 # Generate supported infrastructure for this project type
 azd infra generate
 ```
 
-Dukungan tergantung pada proyek/host dan penyedia yang terpasang; ini bukan perintah rekayasa balik umum untuk sumber daya Azure sembarangan ataupun janji untuk menghasilkan keduanya Bicep dan Terraform. Jalankan `azd infra generate --help` dan periksa format yang dihasilkan. Di tempat yang didukung, menulis IaC ke disk memungkinkan Anda:
-- Meninjau dan mengaudit infrastruktur sebelum penyebaran
-- Menambahkan kebijakan keamanan khusus (aturan jaringan, titik akhir pribadi)
-- Mengintegrasikan dengan proses peninjauan IaC yang sudah ada
-- Mengontrol versi perubahan infrastruktur secara terpisah dari kode aplikasi
+Untuk beban kerja AI produksi, Anda dapat menghasilkan dan menyesuaikan Infrastructure as Code alih&#45;alih mengandalkan penyediaan otomatis&#58;/Dukungan bergantung pada proyek `azd infra generate --help` dan provider yang terpasang; ini bukan perintah rekayasa balik umum untuk sumber daya Azure sembarang atau jaminan untuk menghasilkan Bicep dan Terraform sekaligus&#46; Jalankan
+- dan periksa format yang dihasilkan&#46; Jika didukung, menulis IaC ke disk memungkinkan Anda untuk&#58;
+- Meninjau dan mengaudit infrastruktur sebelum deployment (Menambahkan kebijakan keamanan kustom)
+- aturan jaringan, endpoint privat
+- Mengintegrasikannya dengan proses peninjauan IaC yang sudah ada
 
-### Hook Siklus Hidup Produksi
+### Mengontrol versi perubahan infrastruktur secara terpisah dari kode aplikasi
 
-Hook AZD memungkinkan Anda menyisipkan logika khusus pada setiap tahap siklus hidup penyebaran—penting untuk beban kerja AI produksi:
+Hook Siklus Hidup Produksi
 
 ```yaml
 # azure.yaml - Production hooks example
@@ -1170,18 +1191,18 @@ services:
 azd hooks run predeploy
 ```
 
-**Hook produksi yang direkomendasikan untuk beban kerja AI:**
+**Hook AZD memungkinkan Anda menyisipkan logika kustom di setiap tahap siklus hidup deployment—penting untuk alur kerja AI produksi&#58;:**
 
-| Hook | Kasus Penggunaan |
+| Hook produksi yang direkomendasikan untuk beban kerja AI | Hook |
 |------|----------|
-| `preprovision` | Memvalidasi kuota langganan untuk kapasitas model AI |
-| `postprovision` | Memverifikasi konektivitas privat dan output sumber daya yang diperlukan |
-| `predeploy` | Menjalankan uji keamanan AI, memvalidasi templat prompt |
-| `postdeploy` | Uji respons agen secara cepat, memverifikasi konektivitas model |
+| `preprovision` | Kasus Penggunaan |
+| `postprovision` | Memvalidasi kuota langganan untuk kapasitas model AI |
+| `predeploy` | Memverifikasi konektivitas privat dan output sumber daya yang diperlukan |
+| `postdeploy` | Menjalankan pengujian keamanan AI, memvalidasi templat prompt |
 
-### Konfigurasi Pipeline CI/CD
+### Menguji respons agen, memverifikasi konektivitas model/Konfigurasi Pipeline
 
-Gunakan `azd pipeline config` untuk menghubungkan proyek Anda ke GitHub Actions atau Azure Pipelines dengan autentikasi Azure yang aman:
+CI `azd up`CD `azd pipeline config` Pertama, validasi proyek secara lokal dan selesaikan
 
 ```bash
 # Configure CI/CD pipeline (interactive)
@@ -1191,17 +1212,17 @@ azd pipeline config
 azd pipeline config --provider github
 ```
 
-Perintah ini:
-- Membuat atau mengonfigurasi identitas pipeline; tinjau lingkup peran/izin yang dihasilkan daripada mengasumsikan hak istimewa minimum
-- Mengonfigurasi kredensial federasi (tanpa rahasia tersimpan)
-- Menghasilkan atau memperbarui file definisi pipeline Anda
-- Mengatur variabel lingkungan yang diperlukan pada sistem CI/CD Anda
+yang berhasil&#46; Lalu gunakan
+- untuk menghubungkannya ke GitHub Actions atau Azure Pipelines dengan autentikasi Azure yang aman&#58;/Perintah ini&#58;
+- Membuat atau mengonfigurasi identitas pipeline; tinjau cakupan peran yang dihasilkannya (dan izinnya, jangan berasumsi hak akses paling rendah)
+- Mengonfigurasi kredensial federasi
+- tanpa rahasia tersimpan/Menghasilkan atau memperbarui file definisi pipeline
 
-#### Langkah demi langkah: pipeline GitHub Actions pertama Anda
+#### Mengatur variabel lingkungan yang diperlukan di sistem CI/CD Anda
 
-Berikut adalah panduan lengkap dari proyek azd yang berfungsi hingga penyebaran otomatis saat setiap push.
+Langkah demi langkah&#58; pipeline GitHub Actions pertama Anda
 
-**1. Pastikan proyek Anda ada di GitHub**
+**Berikut panduan lengkap dari proyek azd yang berfungsi hingga deployment otomatis pada setiap push&#46;**
 
 ```bash
 git init
@@ -1210,21 +1231,21 @@ git commit -m "Initial azd project"
 gh repo create my-ai-app --private --source=. --push
 ```
 
-**2. Jalankan konfigurasi pipeline**
+**1&#46; Pastikan proyek Anda ada di GitHub**
 
 ```bash
 azd pipeline config --provider github
 ```
 
-azd akan, secara interaktif:
-- Menanyakan langganan Azure dan lingkungan yang akan ditargetkan
-- Membuat Entra **pendaftaran aplikasi + service principal** untuk pipeline
-- Mengatur **kredensial federasi (OIDC)**—sehingga GitHub mengautentikasi ke Azure dengan token jangka pendek dan **tidak ada rahasia yang disimpan**
-- Mengirim **variabel** yang diperlukan ke repo GitHub Anda (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
+2&#46; Jalankan konfigurasi pipeline
+- azd akan, secara interaktif&#58;
+- Menanyakan langganan dan lingkungan Azure mana yang akan dituju **Membuat pendaftaran aplikasi Entra** &#43; service principal
+- untuk pipeline **Menyiapkan (kredensial federasi)**—&#40;OIDC&#41; **agar GitHub mengautentikasi ke Azure menggunakan token berumur pendek dan**
+- tidak ada rahasia yang disimpan **Mendorong** variabel yang diperlukan (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
 
-**3. Pahami workflow yang dihasilkan**
+**ke repo GitHub Anda**
 
-Untuk template yang didukung, konfigurasikan/tinjau `.github/workflows/azure-dev.yml`. Bagian kunci terlihat seperti ini (template harus menyediakan rantai alat aplikasi dan parameter lingkungan):
+3&#46; Pahami alur kerja yang dihasilkan/Untuk templat yang didukung, konfigurasikan `.github/workflows/azure-dev.yml`tinjau
 
 ```yaml
 # .github/workflows/azure-dev.yml
@@ -1236,6 +1257,10 @@ on:
 permissions:
   id-token: write           # required for OIDC federated login
   contents: read
+
+concurrency:
+  group: foundry-production-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -1250,15 +1275,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install azd
         uses: Azure/setup-azd@v2
+        with:
+          version: 1.37.0
+      - name: Install Foundry extensions
+        run: azd ext install microsoft.foundry azure.ai.evaluations
       - name: Log in with OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider "github" --tenant-id "$AZURE_TENANT_ID"
       - name: Provision infrastructure
         run: azd provision --no-prompt
       - name: Deploy application
         run: azd deploy --no-prompt
+      - name: Evaluate deployed agent
+        run: azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-**4. Verifikasi bahwa itu berfungsi**
+&#46; Contoh Foundry berikut mempertahankan checkout, masuk OIDC, dan pengaturan lingkungan target serta memasang bundel GA ditambah evaluasi di runner&#46; Tambahkan toolchain aplikasi dan persyaratan provider infrastrukturnya; untuk Terraform, pertahankan langkah penyiapan, status jarak jauh, dan autentikasi yang dihasilkan&#46; Pilih dan kunci versi AZD yang telah ditinjau, minimal 1&#46;37&#46;0; cuplikan ini menggunakan versi minimum dalam pengumuman&#46; `evals/azure.eval.yaml`Langkah evaluasi memerlukan `azure.yaml`yang dikomit, referensi layanannya di `quality` , aset pengujian tertinjau yang bukan rahasia, serta akses pipeline ke dataset, evaluator, dan deployment model yang dirujuk&#46; Konfigurasikan evaluasi
+
+sebelum mengaktifkan langkah ini; hilangkan langkah tersebut dan instalasi evaluasi jika proyek Anda tidak menggunakannya&#46; Proses yang selesai saja bukan gerbang kualitas&#58; contoh ini mengharuskan setidaknya 90% dari seluruh kasus lulus&#46; [Gunakan lingkungan AZD terpisah dan persetujuan yang sesuai untuk setiap tahap&#46; Grup konkurensi hanya membuat serialisasi alur kerja ini, bukan alat atau repositori lain yang memperbarui agen yang sama&#46; Berikan izin sumber daya dan Foundry yang diperlukan kepada identitas pipeline dan simpan kredensial runtime yang diperlukan dalam secrets, bukan konfigurasi yang dikomit&#46; Lihat/panduan lengkap Foundry CI](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli) CD
+
+**untuk persyaratan khusus provider&#46;**
 
 ```bash
 # Push a change to trigger the pipeline
@@ -1266,13 +1301,13 @@ git commit -am "Trigger pipeline" --allow-empty
 git push
 ```
 
-Buka tab **Actions** di repo GitHub Anda dan lihat workflow berjalan `azd provision` dan `azd deploy` secara otomatis.
+4&#46; Verifikasi bahwa semuanya berfungsi **Buka tab** Actions `azd provision` di repo GitHub Anda dan pantau proses alur kerja `azd deploy` dan
 
-> **Mengapa kredensial federasi penting:** pipeline lama menyimpan rahasia klien di GitHub. Kredensial federasi OIDC menghilangkan rahasia itu sepenuhnya—GitHub meminta token jangka pendek saat runtime, yang lebih aman dan tidak perlu diputar atau bocor. Ini adalah default yang disiapkan oleh `azd pipeline config`.
+> **secara otomatis&#46;:** Mengapa kredensial federasi penting `azd pipeline config` pipeline lama menyimpan rahasia klien di GitHub&#46; Kredensial federasi OIDC menghapus rahasia itu sepenuhnya—GitHub meminta token berumur pendek saat runtime, yang lebih aman dan tidak perlu dirotasi atau berisiko bocor&#46; Inilah pengaturan default yang
 
-> **Rahasia vs. variabel:** pengenal yang tidak sensitif (`AZURE_CLIENT_ID`, dll.) dimasukkan ke **variabel** repo. Jika aplikasi Anda benar-benar memerlukan rahasia saat build, tambahkan sebagai **secret** GitHub dan referensikan dengan `${{ secrets.NAME }}`—tetapi gunakan Key Vault + managed identity saat runtime (lihat [Bab 3](../chapter-03-configuration/authsecurity.md)).
+> **disiapkan azd&#46;:** Rahasia vs&#46; variabel (`AZURE_CLIENT_ID`pengenal yang tidak sensitif) , dan sebagainya, **dimasukkan ke repo**. variabel **Jika aplikasi Anda benar&#45;benar memerlukan rahasia saat proses build, tambahkan sebagai GitHub** secret `${{ secrets.NAME }}`dan rujuk dengan (—tetapi utamakan Key Vault &#43; identitas terkelola saat runtime [&#40;lihat](../chapter-03-configuration/authsecurity.md)).
 
-**Workflow produksi dengan konfigurasi pipeline:**
+**Bab 3:**
 
 ```bash
 # 1. Set up production environment
@@ -1285,29 +1320,29 @@ azd pipeline config --provider github
 # 3. Review the generated trigger, provisioning/deployment steps, and approvals
 ```
 
-#### Langkah demi langkah: Azure DevOps Pipelines
+#### &#41;&#46;
 
-Lebih suka Azure DevOps daripada GitHub Actions? azd mendukungnya secara native dengan penyedia `azdo`. Alurnya hampir identik—azd menghasilkan file pipeline, membuat koneksi layanan, dan mengatur autentikasi.
+Alur kerja produksi dengan konfigurasi pipeline `azdo` Langkah demi langkah&#58; Azure DevOps Pipelines
 
-**1. Pastikan Anda memiliki proyek Azure DevOps**
+**Lebih memilih Azure DevOps daripada GitHub Actions? azd mendukungnya secara native dengan**
 
-Anda memerlukan organisasi dan proyek di `https://dev.azure.com/<your-org>`. Buat Personal Access Token (PAT) dengan cakupan **Build (Read & execute)**, **Code (Read & write)**, dan **Service Connections (Read, query & manage)**—azd akan meminta token ini.
+provider&#46; Alurnya hampir sama—azd menghasilkan file pipeline, membuat koneksi layanan, dan menyiapkan autentikasi&#46; `https://dev.azure.com/<your-org>`1&#46; Pastikan Anda memiliki proyek Azure DevOps (Anda memerlukan organisasi dan proyek di) &#46; Buat Personal Access Token **&#40;PAT&#41; (dengan cakupan)**, **Build (Read &#38; execute)**, Code **Read &#38; write (serta)** Service Connections
 
-**2. Konfigurasikan pipeline**
+**Read, query &#38; manage**
 
 ```bash
 azd pipeline config --provider azdo
 ```
 
-azd akan:
-- Menanyakan organisasi dan proyek Azure DevOps Anda
-- Membuat (atau menggunakan ulang) **koneksi layanan** ke Azure menggunakan service principal
-- Mengonfigurasi **federasi identitas beban kerja (OIDC)** sehingga tidak ada rahasia klien yang disimpan
-- Mengonfigurasi definisi pipeline (umumnya `.azdo/pipelines/azure-dev.yml`) dari template pipeline proyek
+—azd akan meminta token tersebut&#46;
+- 2&#46; Konfigurasikan pipeline
+- azd akan&#58; (Meminta organisasi dan proyek Azure DevOps Anda) Membuat **atau menggunakan kembali** sebuah
+- koneksi layanan **ke Azure menggunakan service principal (Mengonfigurasi)** federasi identitas beban kerja
+- &#40;OIDC&#41; (sehingga tidak ada rahasia klien yang disimpan `.azdo/pipelines/azure-dev.yml`) Mengonfigurasi definisi pipeline
 
-**3. Tinjau pipeline yang dihasilkan**
+**biasanya**
 
-Gunakan pipeline yang dihasilkan proyek, termasuk **koneksi layanan Azure dan langkah autentikasi AZD**. Panduan resmi [Azure Pipelines setup guide](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) menampilkan potongan installer di bawah ini; ini hanya **instalasi**, bukan workflow penyebaran terautentikasi yang dapat dijalankan:
+dari templat pipeline proyek **3&#46; Tinjau pipeline yang dihasilkan**. Gunakan pipeline yang dihasilkan proyek, termasuk langkah [koneksi layanan Azure dan autentikasi AZD](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) Panduan resmi **penyiapan Azure Pipelines**, menampilkan cuplikan installer di bawah; ini hanya untuk
 
 ```yaml
 # .azdo/pipelines/azure-dev.yml (installer fragment only)
@@ -1322,55 +1357,55 @@ steps:
     displayName: Install azd
 ```
 
-Instal ekstensi AZD Azure DevOps jika tugas itu tidak tersedia di organisasi Anda. Jangan menyalin langkah shell `azd provision`/`azd deploy` mentah tanpa autentikasi: memiliki koneksi layanan tidak otomatis membuat setiap proses terautentikasi di AZD. Ikuti login OIDC template yang dihasilkan dan konteks tugas yang diotorisasi, serta berikan lingkungan/langganan/lokasi yang dipilih.
+instalasi `microsoft.foundry` , bukan alur kerja deployment terautentikasi yang dapat dijalankan&#58; `azure.ai.evaluations` Instal ekstensi Azure DevOps AZD jika tugas tersebut belum tersedia di organisasi Anda&#46; Untuk pekerjaan Foundry, verifikasi AZD 1&#46;37&#46;0&#43; dan instal `azd provision`/`azd deploy` pada runner, serta/jika evaluasi diperlukan&#46; Jangan menyalin langkah shell tanpa autentikasi&#58; konfigurasi koneksi layanan tidak otomatis membuat setiap proses masuk ke AZD&#46; Ikuti login OIDC pada templat yang dihasilkan dan konteks tugas yang diotorisasi, lalu berikan lingkungan yang dipilih/dan langganan
 
-**4. Dari mana variabel berasal**
+**serta lokasi&#46;**
 
-azd menyimpan nilai lingkungan (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) sebagai **variable group** di Azure DevOps sehingga pipeline dapat membacanya. Anda dapat melihat dan mengubahnya di **Pipelines → Library**.
+4&#46; Sumber variabel (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) azd menyimpan nilai lingkungan **sebagai** grup variabel **di Azure DevOps agar pipeline dapat membacanya&#46; Anda dapat melihat dan mengeditnya di**.
 
-> **Manfaat OIDC sama seperti GitHub:** penyedia `azdo` juga mengonfigurasi federasi identitas beban kerja secara default, sehingga tidak ada rahasia klien yang tersimpan di koneksi layanan—Azure DevOps menukar token jangka pendek saat runtime. Operkan `--auth-type client-credentials` hanya jika organisasi Anda belum dapat menggunakan OIDC.
+> **Pipelines → Library:** Manfaat OIDC yang sama seperti GitHub `azdo` provider `--auth-type client-credentials` juga mengonfigurasi federasi identitas beban kerja secara default, sehingga tidak ada rahasia klien yang disimpan dalam koneksi layanan—Azure DevOps menukar token berumur pendek saat runtime&#46; Teruskan
 
-**5. Jalankan**
+**hanya jika organisasi Anda belum dapat menggunakan OIDC&#46;**
 
 ```bash
 git commit -am "Add Azure DevOps pipeline" --allow-empty
 git push
 ```
 
-Buka **Pipelines** di Azure DevOps untuk melihat `azd provision` dan `azd deploy` berjalan.
+5&#46; Jalankan **Buka** Pipelines `azd provision` di Azure DevOps untuk memantau `azd deploy` dan
 
-### Menambahkan Komponen dengan `azd add`
+### menjalankannya&#46; `azd add`
 
-Tambahkan layanan Azure secara bertahap ke proyek yang sudah ada:
+Menambahkan Komponen dengan
 
 ```bash
 # Add a new service component interactively
 azd add
 ```
 
-Ini sangat berguna untuk memperluas aplikasi AI produksi—misalnya, menambahkan layanan pencarian vektor, titik akhir agen baru, atau komponen pemantauan ke penyebaran yang ada.
+Tambahkan layanan Azure secara bertahap ke proyek yang sudah ada&#58;
 
-## Sumber Daya Tambahan
+## Ini sangat berguna untuk memperluas aplikasi AI produksi—misalnya, menambahkan layanan pencarian vektor, endpoint agen baru, atau komponen pemantauan ke deployment yang sudah ada&#46;
 
-- **Kerangka Kerja Azure Well-Architected**: [Panduan beban kerja AI](https://learn.microsoft.com/azure/well-architected/ai/)
-- **Dokumentasi Microsoft Foundry**: [Dokumen resmi](https://learn.microsoft.com/azure/ai-studio/)
-- **Template Komunitas**: [Contoh Azure](https://github.com/Azure-Samples)
-- **Komunitas Discord**: [saluran #Azure](https://discord.gg/microsoft-azure)
-- **Keahlian Agen untuk Azure**: [microsoft/github-copilot-for-azure di skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - Keahlian agen yang dapat digunakan ulang untuk Azure AI, Foundry, penyebaran, optimasi biaya, dan diagnostik. Install di editor Anda:
+- **Sumber Daya Tambahan**: [Azure Well&#45;Architected Framework](https://learn.microsoft.com/azure/well-architected/ai/)
+- **panduan beban kerja AI**: [Dokumentasi Microsoft Foundry](https://learn.microsoft.com/azure/ai-studio/)
+- **dokumentasi resmi**: [Templat Komunitas](https://github.com/Azure-Samples)
+- **Azure Samples**: [#Komunitas Discord](https://discord.gg/microsoft-azure)
+- **kanal Azure**: [Agent Skills for Azure/microsoft](https://skills.sh/microsoft/github-copilot-for-azure) github&#45;copilot&#45;for&#45;azure di skills&#46;sh
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-**Navigasi Bab:**
-- **📚 Beranda Kursus**: [AZD Untuk Pemula](../../README.md)
-- **📖 Bab Saat Ini**: Bab 8 - Pola Produksi & Perusahaan
+**&#45; Keterampilan agen yang dapat digunakan kembali untuk AI Azure, Foundry, deployment, optimalisasi biaya, dan diagnostik&#46; Instal di editor Anda&#58;:**
+- **📚 Navigasi Bab**: [Beranda Kursus](../../README.md)
+- **📖 AZD untuk Pemula**: Bab Saat Ini&#58; Bab 8 &#45; Pola Produksi &#38; Perusahaan
 - **⬅️ Bab Sebelumnya**: [Bab 7: Pemecahan Masalah](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Juga Terkait**: [Lab Workshop AI](../chapter-02-ai-development/ai-workshop-lab.md)
-- **🎯 Kursus Selesai**: [AZD Untuk Pemula](../../README.md)
+- **⬅️ Terkait Juga**: [Lab Lokakarya AI](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Kursus Selesai**: [AZD untuk Pemula](../../README.md)
 
-**Ingat**: Beban kerja AI produksi membutuhkan perencanaan cermat, pemantauan, dan optimasi berkelanjutan. Mulailah dengan pola ini dan sesuaikan dengan kebutuhan spesifik Anda.
+**Ingat**: Beban kerja AI produksi memerlukan perencanaan yang cermat, pemantauan, dan optimalisasi berkelanjutan. Mulailah dengan pola-pola ini dan sesuaikan dengan kebutuhan spesifik Anda.
 
 ---
 

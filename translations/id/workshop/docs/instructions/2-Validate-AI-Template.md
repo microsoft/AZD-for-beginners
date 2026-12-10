@@ -1,295 +1,153 @@
 # 2. Memvalidasi Template
 
-> Divalidasi terhadap `azd 1.27.1` pada Juli 2026.
+> Panduan sumber telah ditinjau berdasarkan AZD 1.37.2 dan sampel terkini pada 4 November 2026. Tangkapan layar hanya sebagai ilustrasi; navigasi portal, default template, dan ketersediaan layanan dapat berubah. Tinjauan ini tidak melakukan deployment Azure secara langsung.
 
-!!! tip "PADA AKHIR MODUL INI ANDA AKAN BISA"
+> [!TIP]
+> **Pada akhir modul ini, Anda akan mampu:**
 
-    - [ ] Menganalisis Arsitektur Solusi AI
-    - [ ] Memahami Alur Kerja Deployment AZD
-    - [ ] Menggunakan GitHub Copilot untuk mendapatkan bantuan penggunaan AZD
-    - [ ] **Lab 2:** Men-deploy & Memvalidasi template AI Agents
-
----
-
-
-## 1. Pengantar
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) atau `azd` adalah alat baris perintah open-source yang menyederhanakan alur kerja pengembang saat membangun dan men-deploy aplikasi ke Azure.
-
-[Template AZD](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) adalah repositori standar yang mencakup kode contoh aplikasi, aset _infrastructure-as-code_, dan file konfigurasi `azd` untuk arsitektur solusi yang terpadu. Penyediaan infrastruktur menjadi semudah perintah `azd provision` - sementara menggunakan `azd up` memungkinkan Anda menyediakan infrastruktur **dan** men-deploy aplikasi Anda sekaligus!
-
-Akibatnya, memulai proses pengembangan aplikasi Anda dapat sesederhana menemukan _template AZD Starter_ yang paling mendekati kebutuhan aplikasi dan infrastruktur Anda - kemudian menyesuaikan repositori untuk memenuhi persyaratan skenario Anda.
-
-Sebelum kita mulai, mari pastikan Anda telah menginstal Azure Developer CLI.
-
-1. Buka terminal VS Code dan ketik perintah ini:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Anda akan melihat sesuatu seperti ini!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Sekarang Anda siap memilih dan men-deploy template dengan azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Pemilihan Template
+## 1. Periksa prasyarat
 
-Platform Microsoft Foundry hadir dengan [serangkaian template AZD yang direkomendasikan](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started) yang mencakup skenario solusi populer seperti _otomasi alur kerja multi-agent_ dan _pemrosesan konten multi-modal_. Anda juga dapat menemukan template ini dengan mengunjungi portal Microsoft Foundry.
+Alat [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) mengelola deployment aplikasi menggunakan konfigurasi, infrastruktur, dan kode template. Periksa versi yang terinstal:
 
-1. Kunjungi [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Masuk ke portal Microsoft Foundry saat diminta - Anda akan melihat sesuatu seperti ini.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/id/01-pick-template.60d2d5fff5ebc374.webp)
+Gunakan [petunjuk instalasi/terkini](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) jika diperlukan. Sampel yang ditinjau mendeklarasikan AZD `>=1.14.0`, tetapi sebaiknya gunakan rilis terkini yang didukung. Ekstensi AI opsional memiliki persyaratan versi tersendiri; alur kerja normal sampel ini `azd up` tidak memerlukan ekstensi agents.
 
+Sebelum melakukan provisioning, baca [penyiapan akun Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) dan [panduan deployment](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Pastikan subscription, izin, ketersediaan model, kuota regional, dan perkiraan biaya Anda. Akun Azure gratis tidak menjamin akses atau penggunaan gratis untuk setiap layanan yang diperlukan.
 
-Opsi **Basic** adalah template awal Anda:
+## 2. Buka sampel yang dipilih
 
-1. [ ] [Mulai dengan AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat) yang men-deploy aplikasi chat dasar _dengan data Anda_ ke Azure Container Apps. Gunakan ini untuk mengeksplorasi skenario chatbot AI dasar.
-1. [X] [Mulai dengan AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) yang juga men-deploy Agent AI standar (dengan Foundry Agents). Gunakan ini untuk mengenal solusi AI agentik yang melibatkan alat dan model.
+Gunakan [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) repositori yang diinisialisasi di Modul 1. Jika belum menginisialisasinya, pilih salah satu alternatif berikut:
 
-Kunjungi tautan kedua di tab browser baru (atau klik `Open in GitHub` pada kartu terkait). Anda akan melihat repositori untuk Template AZD ini. Luangkan waktu sebentar untuk mengeksplorasi README. Arsitektur aplikasi terlihat seperti ini:
+- Buka [Codespace untuk sampel](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Kloning sampel dan ikuti penyiapan/dev-container lokal.
+- Di sebuah **direktori kosong**, jalankan:
 
-![Arch](../../../../../translated_images/id/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Jangan inisialisasi template kedua di atas proyek yang sudah ada. Jalankan perintah selanjutnya dari root sampel yang berisi `azure.yaml`, bukan dari root repositori kursus.
 
-## 3. Aktivasi Template
+Sampel ini menghosting aplikasi obrolan berbasis agen di Container Apps dan menyediakan sumber daya Foundry pendukung. Tinjau arsitektur terkini dan layanan opsional; jangan menganggap tangkapan layar lama sebagai inventaris sumber daya yang persis.
 
-Mari coba men-deploy template ini dan memastikan validitasnya. Kita akan mengikuti panduan di bagian [Memulai](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started).
+![Arsitektur ilustratif](../../../../../translated_images/id/architecture.8cec470ec15c65c7.webp)
 
-1. Pilih lingkungan kerja untuk repositori template:
+## 3. Lakukan deployment dengan cermat
 
-      - **GitHub Codespaces**: Klik [tautan ini](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) dan konfirmasi `Create codespace`
-      - **Clone lokal atau dev container**: Clone `Azure-Samples/get-started-with-ai-agents` dan buka di VS Code
+```bash
+azd auth login
+azd up
+```
 
-1. Tunggu hingga terminal VS Code siap, lalu ketik perintah berikut:
+Tinjau perintah yang muncul:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Pilih nama lingkungan AZD yang unik.
+2. Pilih subscription yang dimaksud, bukan sekadar subscription pertama yang ditawarkan.
+3. Pilih region yang didukung untuk model/versi/SKU dan kuota yang diperlukan.
+4. Baca output hook provisioning, deployment, dan pascadeployment.
 
-Selesaikan langkah alur kerja yang akan dipicu ini:
+Default yang ditinjau mencakup `gpt-5-mini`, versi `2025-08-07`, dan `GlobalStandard`. Periksa template yang telah Anda inisialisasi dan kombinasi [model yang didukung/dan region](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Tidak ada region yang dijamin selalu berfungsi.
 
-1. Anda akan diminta untuk masuk ke Azure - ikuti instruksi untuk mengautentikasi
-1. Masukkan nama lingkungan unik untuk Anda - misalnya, saya menggunakan `nitya-mshack-azd`
-1. Ini akan membuat folder `.azure/` - Anda akan melihat subfolder dengan nama env tersebut
-1. Anda akan diminta memilih nama langganan - pilih default
-1. Anda akan diminta lokasi - gunakan `East US 2`
+Durasi deployment bervariasi. Jika provisioning gagal, simpan error dan atasi penyebabnya sebelum mencoba lagi. Jangan hapus deployment atau menghapus sumber daya secara permanen sebagai langkah pemecahan masalah umum.
 
-Sekarang, tunggu hingga penyediaan selesai. **Ini akan memakan waktu 10-15 menit**
+## 4. Validasi aplikasi
 
-1. Saat selesai, konsol Anda akan menampilkan pesan SUKSES seperti ini:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Portal Azure Anda sekarang memiliki grup sumber daya yang disediakan dengan nama env itu:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/id/02-provisioned-infra.46c706b14f56e0bf.webp)
+Buka endpoint untuk `api_and_frontend`, atau temukan Container App di grup sumber daya deployment di [portal Azure](https://portal.azure.com/). Ikuti petunjuk autentikasi akses/sampel jika perlu masuk; jangan nonaktifkan autentikasi hanya agar smoke test berhasil.
 
-1. **Sekarang Anda siap memvalidasi infrastruktur dan aplikasi yang sudah dideploy**.
+![Layar aplikasi ilustratif](../../../../../translated_images/id/03-test-application.471910da12c3038e.webp)
 
----
+Coba beberapa [pertanyaan contoh](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Validasi Template
+- Pertanyaan fakta umum.
+- Pertanyaan yang jawabannya seharusnya ada di dokumen yang diunggah oleh sampel.
+- Pertanyaan yang tidak dapat dijawab berdasarkan dokumen tersebut.
 
-1. Kunjungi halaman Azure Portal [Resource Groups](https://portal.azure.com/#browse/resourcegroups) - masuk saat diminta
-1. Klik pada RG untuk nama lingkungan Anda - Anda akan melihat halaman seperti di atas
+Pastikan UI dimuat, API merespons, retrieval menggunakan data yang diharapkan, sitasi sesuai dengan konten sumber, dan pertanyaan yang tidak didukung ditangani dengan tepat. Pesan `azd up` berhasil saja tidak membuktikan hasil-hasil ini.
 
-      - klik pada sumber daya Azure Container Apps
-      - klik pada Application Url di bagian _Essentials_ (kanan atas)
+## 5. Periksa agen yang di-deploy
 
-1. Anda akan melihat aplikasi front-end yang dihost seperti ini:
+Buka proyek Anda di [portal Foundry](https://ai.azure.com/). Dalam alur portal yang ditinjau, pilih **Build**, lalu **Agents**, dan temukan agen yang dibuat oleh sampel. Label navigasi dapat berubah.
 
-   ![App](../../../../../translated_images/id/03-test-application.471910da12c3038e.webp)
+Catat:
 
-1. Cobalah mengajukan beberapa [pertanyaan contoh](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Nama dan versi agen.
+- Deployment model yang dikonfigurasi.
+- Instruksi sebenarnya dan alat yang diaktifkan.
+- File atau indeks pencarian yang terhubung, serta apakah penyiapan berhasil diselesaikan.
 
-      1. Tanyakan: ```Apa ibu kota Perancis?```
-      1. Tanyakan: ```Apa tenda terbaik dengan harga di bawah $200 untuk dua orang, dan fitur apa yang dimilikinya?```
+Sampel yang ditinjau menggunakan identifier agen dalam `agent_name:agent_version` format untuk pengujian evaluasinya. Jangan salin identifier/thread agen klasik dari tangkapan layar lama ke alur kerja API yang lebih baru.
 
-1. Anda akan mendapatkan jawaban yang serupa seperti yang ditampilkan di bawah ini. _Tapi bagaimana ini bekerja?_
+Bandingkan dokumen yang diunggah dengan `src/files/` dalam revisi yang telah Anda inisialisasi. Tangkapan layar sebelumnya menampilkan 32 file; jumlah tersebut bukan default terkini yang dijamin. Verifikasi jawaban tentang pelanggan sampel/dan produk berdasarkan data sumber sintetis yang sebenarnya, dan jangan unggah data pelanggan nyata untuk latihan ini.
 
-      ![App](../../../../../translated_images/id/03-test-question.521c1e863cbaddb6.webp)
+## 6. Bandingkan dengan playground
 
----
+Buka playground agen yang dipilih di Foundry dan ajukan pertanyaan retrieval yang sama. Bandingkan versi agen yang dikonfigurasi, alat, sitasi, dan kualitas jawabannya dengan aplikasi yang di-deploy.
 
-## 5. Validasi Agent
+Respons bersifat probabilistik; kecocokan kata demi kata bukan kriterianya. Jika hasilnya berbeda secara signifikan, periksa apakah aplikasi dan playground mengarah ke proyek dan agen/versi serta sumber pengetahuan yang sama.
 
-Azure Container App men-deploy endpoint yang terhubung ke AI Agent yang disediakan dalam proyek Microsoft Foundry untuk template ini. Mari kita lihat apa artinya.
+## 7. Periksa prasyarat observabilitas
 
-1. Kembali ke halaman _Overview_ Azure Portal untuk grup sumber daya Anda
+Panduan [observabilitas sampel](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) adalah sumber acuan untuk penyiapan tracing, evaluasi, dan red-teaming.
 
-1. Klik pada sumber daya `Microsoft Foundry` dalam daftar itu
+Dalam default infrastruktur yang ditinjau, Application Insights diaktifkan, tetapi **tracing klien dinonaktifkan** (`ENABLE_AZURE_MONITOR_TRACING=false`). Membuat sumber daya pemantauan tidak membuktikan bahwa aplikasi mengekspor trace. Modul 5 membahas cara mengaktifkan tracing dan membuat permintaan uji.
 
-1. Anda akan melihat ini. Klik tombol `Go to Microsoft Foundry Portal`.
-   ![Foundry](../../../../../translated_images/id/04-view-foundry-project.fb94ca41803f28f3.webp)
+Gunakan log aplikasi Container App untuk menyelidiki masalah startup dan/error API. Di Foundry, periksa tampilan tracing dan pemantauan yang tersedia untuk agen. Entri evaluasi memerlukan konfigurasi terkait, evaluator yang didukung,/region, dan permintaan aktual; entri tersebut tidak dijamin muncul otomatis pada setiap proses.
 
-1. Anda akan melihat halaman Proyek Foundry untuk aplikasi AI Anda
-   ![Project](../../../../../translated_images/id/05-visit-foundry-portal.d734e98135892d7e.webp)
+Biarkan pengambilan konten prompt dan/respons dinonaktifkan kecuali persyaratan privasi, retensi, akses, dan redaksi telah ditinjau.
 
-1. Klik pada `Agents` - Anda melihat Agent default yang disediakan dalam proyek Anda
-   ![Agents](../../../../../translated_images/id/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Pahami nilai lingkungan
 
-1. Pilih itu - dan Anda akan melihat detail Agent. Catat hal berikut:
+AZD menyimpan lingkungan yang dipilih di `.azure/<environment-name>/`. Input persisten dan output deployment dapat dibaca dengan:
 
-      - Agent menggunakan File Search secara default (selalu)
-      - `Knowledge` agent menunjukkan ada 32 file yang diunggah (untuk pencarian file)
-      ![Agents](../../../../../translated_images/id/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Cari opsi `Data+indexes` di menu kiri dan klik untuk melihat detail.
+`azd env get-values` menampilkan semua nilai, yang mungkin mencakup konfigurasi sensitif. Jangan tempel output tersebut ke issue atau log publik.
 
-      - Anda akan melihat 32 file data yang diunggah untuk pengetahuan.
-      - Ini akan sesuai dengan 12 file pelanggan dan 20 file produk di bawah folder `src/files`
-      ![Data](../../../../../translated_images/id/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD menggunakan lingkungan yang dipilih saat menjalankan perintah dan/hook-nya, sementara variabel lingkungan proses juga dapat memengaruhi perintah dan template. Hal ini **tidak** mengekspor nilai ke shell induk Anda atau ke setiap proses Python yang dimulai secara terpisah. Ikuti [petunjuk pengembangan lokal](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Anda telah memvalidasi operasi Agent!**
+Default template dapat diterapkan di `infra/main.parameters.json` tanpa muncul sebagai nilai lokal yang dinyatakan secara eksplisit. Menetapkan variabel sembarang tidak mengubah infrastruktur kecuali template menggunakannya.
 
-1. Tanggapan agent didasarkan pada pengetahuan dari file-file tersebut.
-1. Sekarang Anda bisa mengajukan pertanyaan terkait data itu, dan mendapatkan tanggapan yang berlandaskan.
-1. Contoh: `customer_info_10.json` menjelaskan 3 pembelian yang dilakukan oleh "Amanda Perez"
+Sebagai contoh, untuk memilih default model yang ditinjau secara eksplisit:
 
-Kembali ke tab browser dengan endpoint Container App dan tanyakan: `Produk apa saja yang dimiliki Amanda Perez?`. Anda akan melihat sesuatu seperti ini:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/id/09-ask-in-aca.4102297fc465a4d5.webp)
+Tinjau kompatibilitas, kapasitas, ketersediaan, dan perubahan yang direncanakan terlebih dahulu. Pembaruan infrastruktur memerlukan provisioning; `azd deploy` saja tidak cukup. Perubahan model yang didukung biasanya tidak memerlukan pembongkaran seluruh aplikasi.
 
----
+`azd env refresh` mengambil output deployment untuk lingkungan yang dapat diakses; perintah ini tidak merekonstruksi semua input kustom, menyinkronkan rahasia, atau menggantikan manajemen konfigurasi.
 
-## 6. Agent Playground
+## 9. Catat kondisi awal
 
-Mari kita bangun pemahaman lebih lanjut tentang kapabilitas Microsoft Foundry, dengan mencoba Agent di Agents Playground.
+- [ ] Lingkungan, subscription, region, dan model yang benar telah diverifikasi.
+- [ ] Provisioning, deployment, dan hook penyiapan yang diperlukan selesai tanpa error yang belum terselesaikan.
+- [ ] Akses aplikasi, chat, retrieval, dan sitasi telah diperiksa.
+- [ ] Versi/agen dan sumber pengetahuan telah diidentifikasi.
+- [ ] Prasyarat observabilitas dan hambatan yang masih ada telah didokumentasikan.
 
-1. Kembali ke halaman `Agents` di Microsoft Foundry - pilih agent default
-1. Klik opsi `Try in Playground` - Anda akan mendapatkan UI Playground seperti ini
-1. Tanyakan pertanyaan yang sama: `Produk apa saja yang dimiliki Amanda Perez?`
-
-    ![Data](../../../../../translated_images/id/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Anda mendapatkan tanggapan yang sama (atau serupa) - tetapi Anda juga mendapatkan informasi tambahan yang dapat membantu memahami kualitas, biaya, dan performa aplikasi agentik Anda. Contohnya:
-
-1. Perhatikan bahwa tanggapan menyebut file data yang digunakan untuk "mendasarkan" tanggapan tersebut
-1. Arahkan kursor ke label file ini - apakah data cocok dengan query dan tanggapan yang ditampilkan?
-
-Anda juga melihat baris _stats_ di bawah tanggapan.
-
-1. Arahkan kursor pada metrik apa saja - misalnya, Safety. Anda akan melihat sesuatu seperti ini
-1. Apakah penilaian yang diberikan cocok dengan intuisi Anda terhadap tingkat keamanan tanggapan?
-
-      ![Data](../../../../../translated_images/id/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Observabilitas Bawaan
-
-Observabilitas berkaitan dengan memasang instrumen pada aplikasi Anda untuk menghasilkan data yang bisa dipakai guna memahami, men-debug, dan mengoptimalkan operasinya. Untuk memahami ini:
-
-1. Klik tombol `View Run Info` - Anda akan melihat tampilan ini. Ini adalah contoh [pelacakan Agent](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) yang sedang berjalan. _Anda juga bisa mendapatkan tampilan ini dengan mengklik Thread Logs di menu tingkat atas_.
-
-   - Dapatkan gambaran langkah-langkah proses dan alat yang digunakan oleh agent
-   - Pahami jumlah total Token (dibandingkan penggunaan token output) untuk tanggapan
-   - Pahami latensi dan di mana waktu dihabiskan dalam eksekusi
-
-      ![Agent](../../../../../translated_images/id/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Klik tab `Metadata` untuk melihat atribut tambahan untuk proses tersebut, yang bisa memberikan konteks berguna untuk debugging masalah nanti.
-
-      ![Agent](../../../../../translated_images/id/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Klik tab `Evaluations` untuk melihat penilaian otomatis yang dibuat pada tanggapan agent. Ini mencakup evaluasi keamanan (misalnya, Self-harm) dan evaluasi spesifik agent (misalnya, Penyelesaian intensi, Kepatuhan tugas).
-
-      ![Agent](../../../../../translated_images/id/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Terakhir, klik tab `Monitoring` di menu sidebar.
-
-      - Pilih tab `Resource usage` di halaman yang ditampilkan - dan lihat metriknya.
-      - Lacak penggunaan aplikasi dalam hal biaya (token) dan beban (permintaan).
-      - Lacak latensi aplikasi ke byte pertama (pemrosesan input) dan byte terakhir (output).
-
-      ![Agent](../../../../../translated_images/id/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Variabel Lingkungan
-
-Sejauh ini, kita telah menelusuri deployment di browser - dan memvalidasi bahwa infrastruktur kita telah disediakan dan aplikasi sudah berjalan. Namun untuk bekerja dengan kode aplikasi secara _code-first_, kita perlu mengonfigurasi lingkungan pengembangan lokal kita dengan variabel relevan yang diperlukan untuk bekerja dengan sumber daya ini. Menggunakan `azd` membuat ini menjadi mudah.
-
-1. Azure Developer CLI [menggunakan variabel lingkungan](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash) untuk menyimpan dan mengelola pengaturan konfigurasi untuk deployment aplikasi.
-
-1. Variabel lingkungan disimpan di `.azure/<env-name>/.env` - ini membuat cakupan variabel tersebut terbatas pada lingkungan `env-name` yang dipakai selama deployment dan membantu Anda mengisolasi lingkungan di antara target deployment berbeda dalam repositori yang sama.
-
-1. Variabel lingkungan secara otomatis dimuat oleh perintah `azd` kapan pun menjalankan perintah tertentu (misalnya, `azd up`). Perhatikan bahwa `azd` tidak secara otomatis membaca variabel lingkungan tingkat OS (misalnya, yang diatur di shell) - sebaliknya gunakan `azd set env` dan `azd get env` untuk mentransfer informasi di dalam skrip.
-
-
-Mari coba beberapa perintah:
-
-1. Dapatkan semua variabel lingkungan yang disetel untuk `azd` di lingkungan ini:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Anda akan melihat sesuatu seperti:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Dapatkan nilai spesifik - misalnya, saya ingin tahu apakah kita sudah menyetel nilai `AZURE_AI_AGENT_MODEL_NAME`
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Anda akan melihat sesuatu seperti ini - ini belum disetel secara default!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Tetapkan variabel lingkungan baru untuk `azd`. Di sini, kita memperbarui nama model agent. _Catatan: setiap perubahan yang dilakukan akan langsung tercermin dalam file `.azure/<env-name>/.env`.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Sekarang, kita harus menemukan nilai tersebut telah disetel:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Perlu diperhatikan bahwa beberapa sumber daya bersifat persisten (misalnya, deployment model) dan akan membutuhkan lebih dari sekadar `azd up` untuk memaksa redeployment. Mari coba hentikan deployment asli dan deploy ulang dengan variabel lingkungan yang berubah.
-
-1. **Segarkan** Jika sebelumnya Anda sudah men-deploy infrastruktur menggunakan template azd - Anda bisa _menyegarkan_ status variabel lingkungan lokal berdasarkan status deployment Azure Anda saat ini dengan perintah ini:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      Ini adalah cara yang kuat untuk _sinkronisasi_ variabel lingkungan di antara dua atau lebih lingkungan pengembangan lokal (misalnya, tim dengan banyak pengembang) - memungkinkan infrastruktur yang diterapkan berfungsi sebagai kebenaran dasar untuk status variabel env. Anggota tim cukup _menyegarkan_ variabel untuk kembali sinkron.
-
----
-
-## 9. Selamat 🏆
-
-Anda baru saja menyelesaikan alur kerja end-to-end di mana Anda:
-
-- [X] Memilih Template AZD yang Ingin Anda Gunakan
-- [X] Membuka template di lingkungan pengembangan yang didukung
-- [X] Menerapkan Template dan memvalidasi bahwa itu berfungsi
+Lanjutkan ke [Uraikan Template](3-Deconstruct-AI-Template.md).
 
 ---
 
