@@ -1,253 +1,264 @@
-# Osnove večagentnih sistemov - Namestite svoj prvi koordinirani AI sistem
+# Osnove večagentnih sistemov – uvedite svoj prvi usklajeni sistem UI
 
-**Navigacija po poglavjih:**
-- **📚 Domov na tečaju**: [AZD Za začetnike](../../README.md)
-- **📖 Trenutno poglavje**: Poglavje 5 - Večagentne AI rešitve
+**Krmarjenje po poglavjih:**
+- **📚 Domača stran tečaja**: [AZD za začetnike](../../README.md)
+- **📖 Trenutno poglavje**: Poglavje 5 – Rešitve UI z več agenti
 - **⬅️ Prejšnje**: [Poglavje 4: Infrastruktura](../chapter-04-infrastructure/README.md)
-- **➡️ Naslednje**: [Vzorce koordinacije](../chapter-06-pre-deployment/coordination-patterns.md)
+- **➡️ Naslednje**: [Vzorci usklajevanja](../chapter-06-pre-deployment/coordination-patterns.md)
 
-> Preverjeno z `azd 1.27.1` v juliju 2026.
+> Navodila za ukaze so bila preverjena glede na izdano `azd 1.37.2` referenčno različico. Uvedbe v oblaku niso bile izvedene.
 
 ## Uvod
 
-V prejšnjih poglavjih ste namestili eno samo aplikacijo — in v Poglavju 2 ste namestili enega AI agenta. Ta lekcija naredi naslednji korak: namestitev **večagentnega sistema**, kjer več specializiranih agentov sodeluje, da reši problem, ki ga sam en agent ne bi mogel dobro obvladati.
+V prejšnjih poglavjih ste uvedli eno aplikacijo, v 2. poglavju pa enega agenta UI. V tej lekciji naredimo naslednji korak: uvedemo **sistem z več agenti**, v katerem več specializiranih agentov sodeluje pri reševanju težave, ki je noben posamezen agent ne bi mogel dobro rešiti sam.
 
-Dobra novica za začetnike: **ne potrebujete novih ukazov.** Večagentna rešitev je še vedno azd projekt. Naredili boste `azd init`, `azd up`, testirali in `azd down` — točno tisti delovni tok, ki ga že poznate. Kar se spremeni, je *oblika* aplikacije znotraj.
+Dobra novica za začetnike: **ne potrebujete novih ukazov.** Rešitev z več agenti je še vedno projekt azd. Še vedno boste `azd init`, `azd up`, preizkusili in `azd down`—natanko po poteku dela, ki ga že poznate. Spremeni se *zgradba* aplikacije v notranjosti.
 
-## Cilji učenja
+## Učni cilji
 
-Do konca te lekcije boste:
-- Razumeli, kaj pomeni "večagentno" in kdaj se dodatna kompleksnost izplača
-- Spoznali skupne vloge v večagentnem sistemu (orkestrator + specialisti)
-- Namestili pravi, delujoči večagentni predlog z `azd up`
-- Razumeli Azure vire, ki podpirajo večagentno aplikacijo
-- Znali varno preveriti, prilagoditi in odstraniti rešitev
+Ob koncu te lekcije boste:
+- razumeli, kaj pomeni »več agentov« in kdaj je dodatna zapletenost upravičena
+- prepoznali običajne vloge v sistemu z več agenti (usklajevalnik + specialisti)
+- uvedli delujočo predlogo za več agentov z `azd up`
+- razumeli vire Azure, ki podpirajo aplikacijo z več agenti
+- znali varno preveriti, prilagoditi in odstraniti rešitev
 
-## Rezultati učenja
+## Učni izidi
 
-Po zaključku te lekcije boste znali:
-- Pojasniti razliko med enim agentom in večagentnim sistemom
-- Izbrati med enim agentom z orodji in pravo večagentno zasnovo
-- Namestiti in preizkusiti večagentni predlog od začetka do konca z azd
-- Identificirati, kje teče vsak agent in kako komunicirajo
-- Očistiti vse vire, da se izognete stalnim stroškom
+Po koncu te lekcije boste znali:
+- pojasniti razliko med enim agentom in sistemom z več agenti
+- izbrati med enim agentom z orodji in pravo zasnovo z več agenti
+- z azd uvesti in od začetka do konca preizkusiti predlogo za več agentov
+- ugotoviti, kje se izvaja posamezen agent in kako komunicirajo
+- počistiti vse vire, da se izognete nadaljnjim stroškom
 
 ---
 
-## Kaj je večagentni sistem?
+## Kaj je sistem z več agenti?
 
-En AI agent je en model z nizom navodil in (opcijsko) nekaterih orodji. To deluje dobro za osredotočene naloge. A ko naloga raste — raziskovanje, nato pisanje, nato urejanje, nato preverjanje dejstev — stlačevanje vsega v en poziv naredi agenta počasnejšega, manj zanesljivega in težjega za odpravljanje napak.
+En agent UI je en model z naborom navodil in (po želji) nekaj orodji. To dobro deluje pri osredotočenih opravilih. Ko pa opravilo postane obsežnejše — raziskovanje, pisanje, urejanje in preverjanje dejstev — zaradi združevanja vsega v en poziv agent deluje počasneje, manj zanesljivo in ga je težje odpravljati napake.
 
-**Večagentni sistem** razdeli delo na specialiste, ki vsak dobro opravljajo eno nalogo, koordinira pa jih orkestrator:
+Sistem **z več agenti** razdeli delo med specialiste, od katerih vsak dobro opravlja eno nalogo, njihovo delo pa usklajuje usklajevalnik:
 
 ```mermaid
 graph TD
-    User([Zahteva uporabnika]) --> Orchestrator[Agent orkestrator<br/>Načrtuje in usmerja delo]
-    Orchestrator --> Researcher[Agent raziskovalec<br/>Zbira dejstva]
-    Orchestrator --> Writer[Agent pisec<br/>Napiše osnutek vsebine]
-    Orchestrator --> Editor[Agent urednik<br/>Pregleduje in izboljšuje]
+    User([User request]) --> Orchestrator[Orchestrator Agent<br/>Plans and routes the work]
+    Orchestrator --> Researcher[Researcher Agent<br/>Gathers facts]
+    Orchestrator --> Writer[Writer Agent<br/>Drafts content]
+    Orchestrator --> Editor[Editor Agent<br/>Reviews and refines]
     Researcher --> Orchestrator
     Writer --> Orchestrator
     Editor --> Orchestrator
-    Orchestrator --> Result([Končni odgovor])
+    Orchestrator --> Result([Final answer])
 ```
 
-### Dve vlogi, ki ju boste vedno videli
+### Dve vlogi, ki ju boste vedno srečali
 
 | Vloga | Naloga | Primer |
-|------|--------|--------|
-| **Orkestrator** | Odloča *kaj se zgodi naprej* in usmerja delo med agenti | "Najprej raziskuj, nato piši, nato uredi" |
-| **Specialist** | Opravi eno osredotočeno nalogo in vrne rezultat | "raziskovalec", ki zbira samo dejstva |
+|------|-----|---------|
+| **Usklajevalnik** | Odloča *kaj se zgodi naslednje* in usmerja delo med agenti | »Najprej raziskovanje, nato pisanje in urejanje« |
+| **Specialist** | Opravi eno osredotočeno nalogo in vrne rezultat | »Raziskovalec«, ki zbira samo dejstva |
 
 ### Ali res potrebujete več agentov?
 
-Začnite preprosto. Za večagentno **posezite samo** kadar je eden izmed teh pogojev resničen:
+Začnite preprosto. Po rešitvi z več agenti posezite **le** če velja kaj od naslednjega:
 
-- ✅ Naloga ima **različne faze**, ki imajo koristi od različnih navodil (raziskava, pisanje, pregled)
-- ✅ Želite, da specialisti tečejo **vzporedno** in tako prihranijo čas
-- ✅ Različni koraki potrebujejo **različna orodja ali podatkovne vire**
-- ✅ Vsak korak mora biti **neodvisno preizkušljiv in odpravljiv**
+- ✅ Opravilo ima **različne faze** ki jim koristijo različna navodila (raziskovanje v primerjavi s pisanjem in pregledom)
+- ✅ Želite, da specialisti delujejo **vzporedno** in tako prihranijo čas
+- ✅ Različni koraki potrebujejo **različna orodja ali vire podatkov**
+- ✅ Vsak korak mora biti **mogoče neodvisno preizkusiti in odpravljati napake**
 
-Če je vaša naloga enostavno vprašanje in odgovor ali preprost klic orodja, je **en agent z orodji** (Poglavje 2) preprostejši, cenejši in lažji za uporabo.
+Če je vaše opravilo eno samo vprašanje in odgovor ali preprost klic orodja, je **en agent z orodji** (2. poglavje) preprostejši, cenejši in lažji za upravljanje.
 
-> **Nasvet za začetnike:** "Več agentov" ni vedno "bolje". Vsak agent doda zakasnitev, stroške in nekaj novega za nadzorovati. Dodajte agente samo, če je problem očitno razdeljen na dele.
-
----
-
-## Dva načina za gradnjo večagentnega sistema na Azure
-
-| Pristop | Kaj je | Najboljše za |
-|----------|--------|-----------|
-| **En sam agent + orodja** | En Foundry agent, ki kliče funkcije/orodja | Preprosti delovni tokovi, začetek |
-| **Več usklajenih agentov** | Več agentov z orkestratorjem | Različne faze, vzporedno delo, specializacija |
-
-Ta lekcija se osredotoča na drugi pristop z uporabo **vnaprej pripravljenega predloga**, da lahko vidite pravi večagentni sistem v delovanju, preden zgradite svojega.
+> **Nasvet za začetnike:** »Več agentov« ne pomeni »boljše«. Vsak agent poveča zakasnitev in stroške ter doda novo stvar, ki jo je treba spremljati. Dodajte agente samo, če je težavo očitno mogoče razdeliti na dele.
 
 ---
 
-## Praktično: Namestite delujočo večagentno aplikacijo
+## Dva načina za izdelavo rešitev z več agenti v Azure
 
-Namestili bomo **Contoso Creative Writer**, uradni vzorec Azure, ki uporablja več agentov (raziskovalec, pisec, urednik), koordiniranih za izdelavo članka. To je odlična prva večagentna aplikacija, ker so vloge enostavne za razumevanje.
+| Pristop | Kaj je to | Najprimernejše za |
+|----------|-----------|----------|
+| **En agent + orodja** | En agent Foundry, ki kliče funkcije/orodja | Preprosti poteki dela, začetek |
+| **Več usklajenih agentov** | Več agentov z usklajevalnikom | Različne faze, vzporedno delo, specializacija |
 
-### 1. korak: Inicializirajte predlogo
+Ta lekcija se osredotoča na drugi pristop z uporabo **že pripravljene predloge**, da si lahko ogledate delujoč sistem z več agenti, preden izdelate svojega.
+
+---
+
+## Praktična vaja: uvedba delujoče aplikacije z več agenti
+
+Uvedli bomo **Contoso Creative Writer**, uradni vzorec Azure, ki usklajuje raziskovalne, produktne, pisne in uredniške agente za pripravo članka. Pred nadaljevanjem preverite [predpogoje in stroške vzorca](https://github.com/Azure-Samples/contoso-creative-writer#azure-account-requirements): potrebuje kvoto za modele, Azure AI Search, dostop do Bing Grounding, Python, Docker in kljuke, združljive z Bashom. Razpoložljivost modelov in regij je odvisna od vaše naročnine; izbira določene regije ne zagotavlja uspešne uvedbe.
+
+### 1. korak: inicializacija predloge
 
 ```bash
-# Ustvari delovno mapo
+# Create a working folder
 mkdir creative-writer && cd creative-writer
 
-# Inicializiraj iz uradne predloge za več agentov
-azd init --template contoso-creative-writer
+# Initialize from the official multi-agent template
+azd init --template Azure-Samples/contoso-creative-writer .
 ```
 
-> Kadar koli si oglejte več predlog večagentnih aplikacij v [Galeriji Awesome AZD AI](https://azure.github.io/awesome-azd/?tags=ai). Druge možnosti za začetnike so `get-started-with-ai-agents` in `azure-ai-travel-agents`.
+> Več predlog za več agentov lahko kadar koli poiščete v galeriji [Awesome AZD AI](https://azure.github.io/awesome-azd/?tags=ai). Druge možnosti, prijazne do začetnikov, vključujejo `get-started-with-ai-agents` in `azure-ai-travel-agents`.
 
-### 2. korak: Avtentikacija
+### 2. korak: preverjanje pristnosti
 
 ```bash
-# Potrebno za azd poteke dela
+# Required for azd workflows
 azd auth login
+
+# Also required by this sample's Azure CLI hooks
+az login
 ```
 
-### 3. korak: Ustvarite okolje
+### 3. korak: preverjanje okolja
 
 ```bash
-azd env new dev
+# init normally creates/selects an environment; confirm it before proceeding
+azd env list
+# Only if you need an additional environment:
+# azd env new dev
 ```
 
-### 4. korak: Predogled, nato namestitev
+### 4. korak: predogled in nato uvedba
 
 ```bash
-# Oglejte si, kaj bo ustvarjeno, preden karkoli zapravite (priporočeno)
+# See what will be created before spending anything (recommended)
 azd provision --preview
 
-# Pripravite infrastrukturo in namestite vse agente v enem koraku
+# Provision infrastructure and deploy all agents in one step
 azd up
 ```
 
-`azd up` bo zahteval naročnino in regijo, nato bo pripravil Azure vire in namestil aplikacijo. Namestitve AI lahko trajajo dlje kot preprosta spletna aplikacija — če nameščate večje modele, lahko podaljšate čas za namestitev:
+`azd up` bo pozval k vnosu manjkajočih nastavitev naročnine in regije, nato pa pripravil vire in uvedel aplikacijo. Predogled ne rezervira kvote in ne zagotavlja uspeha; med predogledom priprave virov se lahko še vedno zaženejo kljuke predloge, zato jih najprej preglejte. Če želite podaljšati čas čakanja azd za vsako uvedbo **storitve** (ne pa priprave modela):
 
 ```bash
 azd deploy --timeout 1800
 ```
 
-> **Opozorilo glede stroškov in zmogljivosti:** Večagentne aplikacije nameščajo AI modele, ki porabljajo kvoto in povzročajo stroške. Če `azd up` ne uspe zaradi kvote modela, glejte [AI odpravljanje težav](../chapter-07-troubleshooting/ai-troubleshooting.md) za popravke regije in kvote ter Poglavje 6 [Načrtovanje zmogljivosti](../chapter-06-pre-deployment/capacity-planning.md).
+Časovna omejitev prekine čakanje azd, ne prekliče pa uvedbe v Azure. Pred ponovnim poskusom preverite stanje vira.
+
+> **Opozorilo glede stroškov in zmogljivosti:** Aplikacije z več agenti uvedejo modele UI, ki porabljajo kvoto in povzročajo stroške. Če ukaz `azd up` spodleti zaradi kvote za modele, glejte [Odpravljanje težav z UI](../chapter-07-troubleshooting/ai-troubleshooting.md) za rešitve glede regij in kvot ter 6. poglavje [Načrtovanje zmogljivosti](../chapter-06-pre-deployment/capacity-planning.md).
 
 ---
 
-## Razumevanje, kaj ste namestili
+## Razumevanje uvedenih virov
 
-Tipična večagentna aplikacija kot ta pripravi niz Azure virov, ki neposredno ustrezajo odgovornostim na zgornjem diagramu:
+Običajna aplikacija z več agenti, kot je ta, pripravi nabor virov Azure, ki neposredno ustrezajo odgovornostim na zgornjem diagramu:
 
-| Vir | Zakaj je tam |
+| Vir | Zakaj je tu |
 |----------|----------------|
-| **Microsoft Foundry / modeli** | Gosti jezikovne modele, ki jih uporablja vsak agent |
-| **Azure AI Search** | Daje raziskovalcu podatke za iskanje |
-| **Container Apps** (ali App Service) | Gosti orkestrator in kodo agentov |
-| **Cosmos DB** (v nekaterih vzorcih) | Shrani deljeno stanje/spomin, ki ga prenašajo agenti |
-| **Application Insights** | Sledi zahtevam *prek* agentov, da lahko odpravljate težave poteka |
+| **Microsoft Foundry / Models** | Gosti jezikovne modele, ki jih uporablja vsak agent |
+| **Azure AI Search** | Raziskovalnemu agentu omogoča iskanje po podatkih z utemeljitvijo |
+| **Container Apps** (ali App Service) | Gosti usklajevalnik in kodo agentov |
+| **Cosmos DB** (v nekaterih vzorcih) | Shranjuje skupno stanje/pomnilnik, ki se prenaša med agenti |
+| **Application Insights** | Sledi zahtevam *med* agenti, da lahko odpravljate napake v poteku dela |
 
 ### Kako agenti komunicirajo med seboj
 
-V večini azd večagentnih vzorcev **orkestrator teče v kodi vaše aplikacije** (na primer z uporabo ogrodja kot Semantic Kernel ali Microsoft Agent Framework). Orkestrator klice vsakega specialista zaporedno, predaja rezultate in sestavlja končni odgovor. Agenti si delijo kontekst preko:
+V večini vzorcev azd za več agentov **usklajevalnik deluje v kodi vaše aplikacije** (na primer z uporabo ogrodja, kot sta Semantic Kernel ali Microsoft Agent Framework). Usklajevalnik po vrsti pokliče vsakega specializiranega agenta, posreduje rezultate in sestavi končni odgovor. Agenti si kontekst delijo prek:
 
-- **Klicev funkcij/orodij** — orkestrator kliče specialista in prejme rezultat nazaj
-- **Deljenega spomina** — baza podatkov (pogosto Cosmos DB) hrani stanje, ki ga oba agenta lahko bereta
-- **Sporočil/dogodkov** — za ohlapnejšo povezavo agenti komunicirajo preko čakalne vrste ali Service Bus
+- **Funkcijskih/klicev orodij** — usklajevalnik pokliče specializiranega agenta in prejme rezultat
+- **Skupnega pomnilnika** — zbirka podatkov (pogosto Cosmos DB) hrani stanje, ki ga lahko berejo vsi agenti
+- **Sporočil/dogodkov** — za ohlapnejšo povezanost agenti komunicirajo prek čakalne vrste ali storitve Service Bus
 
-> **Zakaj je to pomembno za odpravljanje napak:** ker je vsak korak ločen, Application Insights pokaže, *kateri* agent je bil počasen ali je odpovedal. To je glavni razlog za razdelitev dela med agente.
+> **Zakaj je to pomembno pri odpravljanju napak:** ker je vsak korak ločen, vam Application Insights pokaže, *kateri* agent je deloval počasi ali odpovedal. To je eden glavnih razlogov za razdelitev dela med agente.
 
 ---
 
-## Preverite namestitev
+## Preverjanje uvedbe
 
-Potrdite, da sistem dejansko deluje, preden nadaljujete:
+Pred nadaljevanjem preverite, ali sistem dejansko deluje:
 
 ```bash
-# Pokaži razporejene končne točke
+# Show the deployed endpoints
 azd show
 
-# Odpri nadzorno ploščo za spremljanje aplikacije
+# Open the app's monitoring dashboard
 azd monitor
 
-# Sledi dnevnikom, če nekaj ni v redu
+# Open Application Insights Logs (not a terminal log stream)
 azd monitor --logs
 ```
 
-Nato odprite URL aplikacije iz `azd show` in poskusite zahtevo, ki aktivira vse agente (pri Creative Writer, naj napiše kratek članek na določeno temo). V **iskanju transakcij** v Application Insights bi morali videti, kako zahteva poteka skozi raziskovalec, pisec in urednik.
+Nato odprite URL aplikacije iz ukaza `azd show` in zahtevajte kratek članek. V pogledu za odpravljanje napak v vzorcu preglejte potek dela agentov. Iskanje transakcij v Application Insights lahko prikaže posamezne korake le, če jih vzorec instrumentira in poveže; azd samodejno ne doda razponov za agente.
 
-**Merila uspeha:**
-- ✅ `azd show` izpiše dosegljivo končno točko
-- ✅ Zahteva proizvede rezultat, ki jasno poteka skozi več faz
-- ✅ Application Insights prikazuje sledove za več kot en korak agenta
+**Merila uspešnosti:**
+- ✅ `azd show` prikaže dostopno končno točko
+- ✅ Zahteva ustvari rezultat, za katerega je jasno, da je nastal skozi več faz
+- ✅ Pogled za odpravljanje napak prikaže več korakov agentov; če je sledenje omogočeno, po zajemu preverite ustrezno telemetrijo
 
 ---
 
-## Prilagodite: dodajte ali prilagodite agenta
+## Prilagajanje: dodajanje ali spreminjanje agenta
 
-Ker je vsak agent le navodila plus orodja, je prilagajanje dostopno:
+Ker je vsak agent sestavljen samo iz navodil in orodij, ga je preprosto prilagoditi:
 
-1. **Poiščite definicije agentov** v predlogi (pogosto mapa `prompts/`, `agents/` ali niz datotek `*.prompty`).
-2. **Prilagodite navodila agenta** — na primer, naročite uredniku, naj uveljavi določen ton ali število besed.
-3. **Ponovno namestite samo kodo** (infrastruktura je nespremenjena):
+1. **Poiščite definicije agentov** v predlogi (pogosto v datoteki `prompts/`, `agents/`, ali v `*.prompty` naboru datotek).
+2. **Prilagodite navodila agenta** — na primer uredniškemu agentu naročite, naj zagotavlja določen slog ali število besed.
+3. **Znova uvedite samo kodo** (infrastruktura ostane nespremenjena):
 
    ```bash
    azd deploy
    ```
 
-Za nadaljnje delo in izdelavo agentov iz vašega *novega* manifesta uporabite razširitev za agente in njen celoten življenjski cikel:
+Če želite nadaljevati z lastnim projektom agenta *po meri* Foundry, v ločenem praznem imeniku uporabite paket GA z AZD 1.37.0 ali novejšim:
 
 ```bash
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
-azd ai agent invoke      # test, s časovanjem odziva
+azd ai agent invoke      # test, with response timing
 ```
 
-Oglejte si [Poglavje 2: Agenti](../chapter-02-ai-development/agents.md) in [referenco AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) za popoln življenjski cikel agentov (`invoke`, `eval generate`, `optimize`, `delete`).
+Oglejte si [vodnik za gostovane agente GA](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) za lokalno preizkušanje z Agent Inspectorjem, oddaljeno uvedbo kode in upravljanje čiščenja. Tudi [referenčni priročnik za AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) obravnava ločeno razširitev za vrednotenja, optimizacijo in brisanje agentov.
 
 ---
 
 ## Čiščenje
 
-Večagentne aplikacije izvajajo več plačljivih storitev. Odstranite vse, ko končate:
+Aplikacije z več agenti izvajajo več storitev, ki povzročajo stroške. Ko končate, vse odstranite:
 
 ```bash
-azd down --force --purge
+# Review the resources and confirm deletion interactively
+azd down
 ```
 
-Zastavica `--purge` prav tako odstrani mehko izbrisane AI vire (kot so računi Foundry/Azure AI Services), da ne preprečujejo prihodnjih namestitev ali povzročajo stroškov.
+Brisanje je nepovratno. Za začasno laboratorijsko okolje `azd down --force --purge` preskoči brisanje in podprte potrditve za čiščenje mehko izbrisanih virov; čiščenje je nepovratno, kjer je podprto, prepreči pa ga lahko zaščita pred čiščenjem. Mehko brisanje je težava pri ponovni uporabi imena, samo po sebi pa ne dokazuje, da še nastajajo stroški. Po čiščenju preverite ohranjene vire in obračunavanje./Preverite, ali so po čiščenju ostali viri in stroški.
+
+Če ste gostovanega agenta inicializirali tudi v obstoječem projektu Foundry, `azd down` agent in drugi viri tega projekta ostanejo nedotaknjeni. Odstranite samo neželene vire, ki so v vaši lasti. Če gre za nov projekt Foundry, ustvarjen v njegovem okolju AZD, `azd down` izbriše skupino virov in vse, kar je v njej.
 
 ---
 
-## Opomba o produkcijskih večagentnih sistemih
+## Opomba o produkcijskih sistemih z več agenti
 
-[Retail Multi-Agent Solution](../../examples/retail-scenario.md) v tem repozitoriju je **arhitekturna zasnova**, ne predloga za en ukaz — dokumentira, kako bi se produkcijski sistem za maloprodajo zgradil (in jasno pove, da je polna gradnja obsežen podvig). Uporabite ga kot referenco za načrtovanje *po* tem, ko boste namestili delujoč vzorec tukaj. Za produkcijske zadeve (odpornost, stroški, nadzor, upravljanje) nadaljujte s [Poglavjem 8: Produkcijske AI prakse](../chapter-08-production/production-ai-practices.md).
+Rešitev [Retail Multi-Agent Solution](../../examples/retail-scenario.md) v tem repozitoriju je **načrt arhitekture**, in ne predloga za uvedbo z enim ukazom — opisuje, kako bi bil izdelan produkcijski maloprodajni sistem *lahko* in izrecno navaja, da bi celotna izdelava zahtevala veliko truda (ter izrecno navaja, da bi bila celotna izdelava obsežen projekt). Uporabite jo kot referenco za zasnovo *potem ko* ste tukaj uvedli delujoč vzorec. Za produkcijske vidike (odpornost, stroške, spremljanje, upravljanje)nadaljujte z [8. poglavje: Prakse za produkcijski UI](../chapter-08-production/production-ai-practices.md).
 
 ---
 
 ## Povzetek
 
-- Večagentni sistem razdeli delo med specialiste, ki jih koordinira orkestrator.
-- Uporabite ga samo, ko naloga ima različne faze, vzporedno izvajanje ali različna orodja za vsak korak — drugače raje uporabite enega agenta.
-- Delovni tok azd je nespremenjen: `azd init` → `azd up` → test → `azd down`.
-- Resnična predloga, kot je `contoso-creative-writer`, vam danes omogoča ogled in prilagoditev delujoče večagentne aplikacije.
-- Sledenje v Application Insights prek agentov je ena največjih praktičnih prednosti večagentne zasnove.
+- Sistem z več agenti razdeli delo med specialiste, ki jih usklajuje usklajevalnik.
+- Uporabite ga samo, kadar ima opravilo različne faze, zahteva vzporedno izvajanje ali različna orodja za posamezne korake; sicer raje uporabite enega agenta.
+- Potek dela azd ostane enak: `azd init` → `azd up` → preizkus → `azd down`.
+- Prava predloga, kot je `contoso-creative-writer` vam omogoča, da si že danes ogledate in prilagodite delujočo aplikacijo z več agenti.
+- Sledenje med agenti v Application Insights je ena največjih praktičnih prednosti zasnove z več agenti.
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Krmarjenje
 
 | Smer | Lekcija |
-|--------|---------|
+|-----------|--------|
 | **Prejšnje** | [Poglavje 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
-| **Naslednje** | [Vzorce koordinacije](../chapter-06-pre-deployment/coordination-patterns.md) |
+| **Naslednje** | [Vzorci usklajevanja](../chapter-06-pre-deployment/coordination-patterns.md) |
 
-## 📖 Sorodni viri
+## 📖 Povezani viri
 
-- [Vodnik po AI agentih](../chapter-02-ai-development/agents.md)
-- [Vzorce koordinacije](../chapter-06-pre-deployment/coordination-patterns.md)
-- [Produkcijske AI prakse](../chapter-08-production/production-ai-practices.md)
-- [Odpravljanje težav z AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Vodnik za agente UI](../chapter-02-ai-development/agents.md)
+- [Vzorci usklajevanja](../chapter-06-pre-deployment/coordination-patterns.md)
+- [Prakse za produkcijski UI](../chapter-08-production/production-ai-practices.md)
+- [Odpravljanje težav z UI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

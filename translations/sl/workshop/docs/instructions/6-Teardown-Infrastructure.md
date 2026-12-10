@@ -1,6 +1,7 @@
-# 6. Odstranitev infrastrukture
+# 6. Razgradnja infrastrukture
 
-!!! tip "NA KONCU TEGA MODULA BOSTE ZMOGLI"
+> [!TIP]
+> **DO KONCA TEGA MODULA BOSTE ZNALI:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Bonus vaje
+## Dodatne vaje
 
-Preden odstranite projekt, si vzemite nekaj minut za odprto raziskovanje.
+Preden razgradimo projekt, si vzemite nekaj minut za odprto raziskovanje.
 
-!!! info "Poskusite te raziskovalne izzive"
+> [!NOTE]
+> **Preizkusite te predloge za raziskovanje**
 
     **Experiment with GitHub Copilot:**
     
@@ -31,18 +33,19 @@ Preden odstranite projekt, si vzemite nekaj minut za odprto raziskovanje.
 
 ## Odstranitev infrastrukture
 
-!!! warning "Če ste prav tako opravili vajo z GA hostanim agentom"
+> [!WARNING]
+> **Če ste opravili tudi vajo z gostujočim agentom GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Odstranitev infrastrukture je enostavno:
+1. Odstranjevanje infrastrukture je preprosto:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Potrdite izbrano okolje in preglejte vire, ki bodo izbrisani. To odstrani Azure vire in lahko uniči podatke. Za ta učni postopek obdržite potrditveni poziv. Ko je končano, boste videli izhod, podoben naslednjemu:
+1. Potrdite izbrano okolje in preglejte vire, ki bodo izbrisani. S tem odstranite vire Azure in lahko uničite podatke. V tem učnem postopku obdržite poziv za potrditev. Ko bo postopek končan, bo prikazan podoben izpis:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Preden odstranite projekt, si vzemite nekaj minut za odprto raziskovanje.
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Preverite izbris v portalu in poiščite vire zunaj obsega implementacije. Poročanje stroškov in posodobitve kvot lahko zaostajajo. Lokalna konfiguracija `.azure` ostane, razen če jo izrecno odstranite.
+1. Preverite izbris na portalu in poiščite vire zunaj obsega uvedbe. Poročanje o stroških in posodobitve kvot lahko zaostajajo. Lokalna `.azure` konfiguracija ostane, razen če jo izrecno odstranite.
 
-1. `azd down --purge` dodatno zahteva trajen izbris podprtih mehko izbrisanih virov. Uporabite ga le, ko obnova ni potrebna in razumete politike zadrževanja/zaščite pred izbrisom. Ne zagotavlja takojšnje sprostitve kvote.
+1. `azd down --purge` poleg tega zahteva trajno brisanje podprtih mehko izbrisanih virov. Uporabite jo le, če obnovitev ni potrebna in razumete pravilnike o hrambi/zaščiti pred trajnim izbrisom. To ne zagotavlja takojšnje sprostitve kvote.
 
-1. Ne ponovno uvajajte samo za preverjanje čiščenja. Kasnejši namerni `azd up` lahko ponovno ustvari vire z uporabo preostalih lokalnih vhodov in spet zaračunava. Posodobitve modela običajno uporabljajo podprte spremembe oskrbe, ne odstranitve.
+1. Ne izvedite ponovne uvedbe zgolj zato, da preverite čiščenje. Poznejša namerna `azd up` lahko znova ustvari vire na podlagi preostalih lokalnih vhodnih podatkov, kar znova povzroči stroške. Posodobitve modela običajno uporabljajo podprte spremembe pri zagotavljanju virov, ne pa njihove odstranitve.
 
 ---
 

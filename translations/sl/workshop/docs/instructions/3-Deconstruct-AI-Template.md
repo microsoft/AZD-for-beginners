@@ -1,6 +1,7 @@
 # 3. Razstavite predlogo
 
-!!! tip "DO KONCA TEGA MODULA BOSTE ZNALI"
+> [!TIP]
+> **Ob koncu tega modula boste znali:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

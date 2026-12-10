@@ -1,295 +1,153 @@
-# 2. Validacija predloška
+# 2. Provjera predloška
 
-> Validirano s `azd 1.27.1` u srpnju 2026.
+> Smjernice za izvor provjerene su prema AZD-u 1.37.2 i aktualnom primjeru 4. studenoga 2026. Snimke zaslona služe samo kao ilustracija; navigacija na portalu, zadane vrijednosti predloška i dostupnost usluga mogu se promijeniti. Ovom provjerom nije provedena aktivna implementacija na Azureu.
 
-!!! tip "NA KRAJU OVOG MODULA MOĆI ĆETE"
+> [!TIP]
+> **Do kraja ovog modula moći ćete:**
 
-    - [ ] Analizirati arhitekturu AI rješenja
-    - [ ] Razumjeti proces implementacije uz AZD
-    - [ ] Koristiti GitHub Copilot za pomoć u korištenju AZD-a
-    - [ ] **Laboratorij 2:** Implementirati i potvrditi predložak AI agenata
-
----
-
-
-## 1. Uvod
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) ili `azd` je alat otvorenog koda za naredbeni redak koji pojednostavljuje razvojni tijek rada pri izgradnji i implementaciji aplikacija na Azure.
-
-[AZD predlošci](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) su standardizirana spremišta koja uključuju primjer koda aplikacije, resurse _infrastrukture kao koda_ i konfiguracijske datoteke `azd` za kohezivnu arhitekturu rješenja. Provisioning infrastrukture postaje jednostavan poput naredbe `azd provision` — dok `azd up` omogućuje provisioning infrastrukture **i** implementaciju aplikacije odjednom!
-
-Kao rezultat, početak razvoja vaše aplikacije može biti jednostavan kao pronalaženje odgovarajućeg _AZD Starter predloška_ koji najviše odgovara vašim potrebama za aplikacijom i infrastrukturom — zatim prilagodba spremišta prema zahtjevima scenarija.
-
-Prije nego što započnemo, provjerimo imate li instaliran Azure Developer CLI.
-
-1. Otvorite terminal u VS Code i upišite ovu naredbu:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Trebali biste vidjeti nešto poput ovoga!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Sada ste spremni za odabir i implementaciju predloška uz azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Odabir predloška
+## 1. Provjerite preduvjete
 
-Microsoft Foundry platforma dolazi sa [skupom preporučenih AZD predložaka](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started) koji pokrivaju popularne scenarije rješenja poput _automatizacije višestrukih agenata_ i _obradu višemodnog sadržaja_. Predloške također možete pronaći na Microsoft Foundry portalu.
+Alat [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) upravlja implementacijom aplikacije koristeći konfiguraciju, infrastrukturu i kod predloška. Provjerite instaliranu verziju:
 
-1. Posjetite [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Prijavite se na Microsoft Foundry portal kada se to od vas zatraži — vidjet ćete nešto poput ovoga.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/hr/01-pick-template.60d2d5fff5ebc374.webp)
+Upotrijebite [upute za instalaciju/ažuriranje](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) ako je potrebno. Pregledani primjer navodi AZD `>=1.14.0`, no preporučuje se aktualno podržano izdanje. Neobavezna AI proširenja imaju zasebne zahtjeve za verziju; uobičajeni `azd up` tijek rada ovog primjera ne zahtijeva proširenje agents.
 
+Prije dodjele resursa pročitajte [postavljanje Azure računa](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) i [vodič za implementaciju](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Potvrdite svoju pretplatu, dozvole, dostupnost modela, regionalnu kvotu i očekivane troškove. Azure besplatni račun ne jamči pristup svim potrebnim uslugama ni njihovu besplatnu upotrebu.
 
-**Osnovne** opcije su vaši početni predlošci:
+## 2. Otvorite odabrani primjer
 
-1. [ ] [Početak s AI Chatom](https://github.com/Azure-Samples/get-started-with-ai-chat) koji implementira osnovnu chat aplikaciju _s vašim podacima_ na Azure Container Apps. Koristite ovo za istraživanje osnovnog AI chatbota.
-1. [X] [Početak s AI agentima](https://github.com/Azure-Samples/get-started-with-ai-agents) koji također implementira standardnog AI agenta (s Foundry Agentima). Koristite ovo da se upoznate s agentnim AI rješenjima koja uključuju alate i modele.
+Upotrijebite repozitorij [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) inicijaliziran u 1. modulu. Ako ga niste inicijalizirali, odaberite jednu od ovih alternativa:
 
-Posjetite drugu poveznicu u novoj kartici preglednika (ili kliknite `Open in GitHub` na pripadajućoj kartici). Trebali biste vidjeti spremište za ovaj AZD predložak. Odvojite trenutak za pregled README. Arhitektura aplikacije izgleda ovako:
+- Otvorite [Codespace za primjer](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Klonirajte primjer i slijedite lokalne upute za postavljanje/dev-containera.
+- U **praznom direktoriju**, pokrenite:
 
-![Arch](../../../../../translated_images/hr/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Nemojte inicijalizirati drugi predložak preko postojećeg projekta. Sljedeće naredbe pokrećite iz korijenskog direktorija primjera koji sadrži `azure.yaml`, a ne iz korijenskog direktorija repozitorija tečaja.
 
-## 3. Aktivacija predloška
+Primjer ugošćuje aplikaciju za čavrljanje s agentom u Container Apps i dodjeljuje resurse Foundryja koji je podržavaju. Pregledajte aktualnu arhitekturu i neobavezne usluge, nemojte smatrati staru snimku zaslona točnim popisom resursa.
 
-Pokušajmo implementirati ovaj predložak i provjeriti jesu li valjani. Slijedit ćemo upute u odjeljku [Getting Started](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started).
+![Ilustracija arhitekture](../../../../../translated_images/hr/architecture.8cec470ec15c65c7.webp)
 
-1. Odaberite radno okruženje za predložak spremišta:
+## 3. Pažljivo provedite implementaciju
 
-      - **GitHub Codespaces**: Kliknite [ovu poveznicu](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) i potvrdite `Create codespace`
-      - **Lokalna kopija ili razvojni kontejner**: Klonirajte `Azure-Samples/get-started-with-ai-agents` i otvorite ga u VS Code
+```bash
+azd auth login
+azd up
+```
 
-1. Pričekajte dok terminal u VS Code-u ne bude spreman, zatim unesite sljedeću naredbu:
+Pregledajte upite:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Odaberite jedinstveni naziv okruženja AZD.
+2. Odaberite željenu pretplatu, a ne samo onu koja se prva ponudi.
+3. Odaberite regiju koja podržava potrebni model/i njegovu verziju/SKU te vašu kvotu.
+4. Pročitajte izlazne podatke dodjele resursa, implementacije i kuka nakon implementacije.
 
-Dovršite korake tijeka rada koji će se pokrenuti:
+Pregledane zadane vrijednosti obuhvaćaju `gpt-5-mini`, verziju `2025-08-07`i `GlobalStandard`. Provjerite inicijalizirani predložak i kombinacije [podržanih modela/i regija](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Ne postoji regija za koju je zajamčeno da će raditi u svim slučajevima.
 
-1. Bit ćete upitani da se prijavite u Azure — slijedite upute za autentifikaciju
-1. Unesite jedinstveno ime za okruženje — npr., koristio sam `nitya-mshack-azd`
-1. Ovo će kreirati mapu `.azure/` — vidjet ćete podmapu s imenom okruženja
-1. Bit ćete upitani za odabir imena pretplate — odaberite zadanu
-1. Bit ćete upitani za lokaciju — koristite `East US 2`
+Trajanje implementacije može se razlikovati. Ako dodjela resursa ne uspije, sačuvajte poruku o pogrešci i otklonite njezin uzrok prije ponovnog pokušaja. Nemojte brisati implementaciju ni trajno uklanjati resurse kao opći korak za otklanjanje poteškoća.
 
-Sada pričekajte dovršetak provisioning-a. **To traje 10-15 minuta**
+## 4. Provjerite aplikaciju
 
-1. Kada je gotovo, u vašoj konzoli će se prikazati PORUKA O USPJEHU kao ova:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Vaš Azure Portal sada će imati provisioniranu grupu resursa s tim imenom okruženja:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/hr/02-provisioned-infra.46c706b14f56e0bf.webp)
+Otvorite krajnju točku za `api_and_frontend`, ili pronađite Container App u grupi resursa implementacije na [portalu Azure](https://portal.azure.com/). Slijedite upute primjera za pristup i/provjeru autentičnosti ako je potrebna prijava; nemojte onemogućiti provjeru autentičnosti samo da biste uspješno proveli osnovni test.
 
-1. **Sada ste spremni za validaciju implementirane infrastrukture i aplikacije**.
+![Ilustracija zaslona aplikacije](../../../../../translated_images/hr/03-test-application.471910da12c3038e.webp)
 
----
+Isprobajte nekoliko [primjera pitanja](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Validacija predloška
+- Opće činjenično pitanje.
+- Pitanje čiji bi odgovor trebao biti u prenesenim dokumentima primjera.
+- Pitanje na koje nije moguće odgovoriti na temelju tih dokumenata.
 
-1. Posjetite stranicu Azure Portala [Resource Groups](https://portal.azure.com/#browse/resourcegroups) — prijavite se kada to bude zatraženo
-1. Kliknite na RG grupe resursa za vaše ime okruženja — vidjet ćete prikaz gore
+Provjerite učitava li se korisničko sučelje, odgovara li API, dohvaćaju li se očekivani podaci, odgovaraju li citati sadržaju izvora i postupa li se primjereno s pitanjima na koja nije moguće odgovoriti. Uspješna `azd up` poruka sama po sebi ne potvrđuje navedene rezultate.
 
-      - kliknite na Azure Container Apps resurs
-      - kliknite na URL aplikacije u odjeljku _Essentials_ (gore desno)
+## 5. Pregledajte implementiranog agenta
 
-1. Trebali biste vidjeti prednji UI za hostiranu aplikaciju kao što je ovo:
+Otvorite projekt na [portalu Foundry](https://ai.azure.com/). U pregledanom tijeku rada portala odaberite **Build**, pa **Agents**, i pronađite agenta koji je izradio primjer. Oznake navigacije mogu se promijeniti.
 
-   ![App](../../../../../translated_images/hr/03-test-application.471910da12c3038e.webp)
+Zabilježite:
 
-1. Pokušajte postaviti par [primjera pitanja](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Naziv i verziju agenta.
+- Implementaciju modela koja je za njega konfigurirana.
+- Stvarne upute i omogućene alate.
+- Koje su datoteke ili koji indeks pretraživanja povezani te je li postavljanje uspješno dovršeno.
 
-      1. Pitajte: ```Koji je glavni grad Francuske?``` 
-      1. Pitajte: ```Koji je najbolji šator za dvije osobe do 200$, i koje značajke uključuje?```
+Pregledani primjer upotrebljava identifikator agenta u obliku `agent_name:agent_version` za testove evaluacije. Nemojte kopirati identifikator/niti classic agenta iz stare snimke zaslona u noviji tijek rada API-ja.
 
-1. Trebali biste dobiti odgovore slične onima koji su prikazani dolje. _Ali kako to radi?_
+Usporedite prenesene dokumente s `src/files/` u svojoj inicijaliziranoj verziji. Starije snimke zaslona prikazivale su 32 datoteke; taj broj nije zajamčena aktualna zadana vrijednost. Odgovore o kupcima primjera/i proizvodima usporedite sa stvarnim sintetičkim izvornim podacima i nemojte za ovu vježbu prenositi stvarne podatke o kupcima.
 
-      ![App](../../../../../translated_images/hr/03-test-question.521c1e863cbaddb6.webp)
+## 6. Usporedite s igralištem
 
----
+Otvorite igralište odabranog agenta u Foundryju i postavite isto pitanje za dohvaćanje podataka. Usporedite konfiguriranu verziju agenta, alate, citate i kvalitetu odgovora s implementiranom aplikacijom.
 
-## 5. Validacija agenta
+Odgovori su probabilistički; podudaranje riječ po riječ nije mjerilo. Ako se rezultati znatno razlikuju, provjerite koriste li aplikacija i igralište isti projekt, istu/verziju agenta i isti izvor znanja.
 
-Azure Container App implementira endpoint koji se povezuje s AI agentom provisioniranim u Microsoft Foundry projektu za ovaj predložak. Pogledajmo što to znači.
+## 7. Provjerite preduvjete za opažljivost
 
-1. Vratite se na stranicu _Pregled_ (Overview) u Azure Portalu za vašu grupu resursa
+Vodič za [opažljivost primjera](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) mjerodavan je izvor za postavljanje praćenja, evaluacije i testiranja crvenim timom.
 
-1. Kliknite na resurs `Microsoft Foundry` na toj listi
+U pregledanim zadanim postavkama infrastrukture omogućena je usluga Application Insights, ali **praćenje klijenta onemogućeno je** (`ENABLE_AZURE_MONITOR_TRACING=false`). Stvaranje resursa za nadzor ne dokazuje da aplikacija izvozi tragove. U 5. modulu obrađuje se omogućavanje praćenja i slanje probnog zahtjeva.
 
-1. Trebali biste vidjeti ovo. Kliknite gumb `Go to Microsoft Foundry Portal`.
-   ![Foundry](../../../../../translated_images/hr/04-view-foundry-project.fb94ca41803f28f3.webp)
+Za istraživanje problema pri pokretanju upotrijebite zapisnike aplikacije Container Appa/i pogrešaka API-ja. U Foundryju pregledajte dostupne prikaze praćenja i nadzora agenta. Unosi evaluacije zahtijevaju odgovarajuću konfiguraciju, podržanu regiju evaluatora/i stvarne zahtjeve; nije zajamčeno da će se automatski pojaviti pri svakom pokretanju.
 
-1. Trebali biste vidjeti stranicu Foundry projekta za vašu AI aplikaciju
-   ![Project](../../../../../translated_images/hr/05-visit-foundry-portal.d734e98135892d7e.webp)
+Ostavite bilježenje sadržaja upita/i odgovora onemogućenim, osim ako nisu provjereni zahtjevi za privatnost, zadržavanje, pristup i uklanjanje osjetljivih podataka.
 
-1. Kliknite na `Agents` - vidjet ćete zadani Agent provisioniran u vašem projektu
-   ![Agents](../../../../../translated_images/hr/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Razumijevanje vrijednosti okruženja
 
-1. Odaberite ga — vidjet ćete pojedinosti o Agentu. Obratite pažnju na sljedeće:
+AZD pohranjuje odabrano okruženje u `.azure/<environment-name>/`. Trajne ulazne vrijednosti i izlazne vrijednosti implementacije možete dohvatiti naredbom:
 
-      - Agent koristi pretraživanje datoteka prema zadanim postavkama (uvijek)
-      - U polju `Knowledge` agenta je naznačeno da ima učitanih 32 datoteke (za pretraživanje datoteka)
-      ![Agents](../../../../../translated_images/hr/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Potražite opciju `Data+indexes` u lijevom izborniku i kliknite za pojedinosti.
+`azd env get-values` prikazuje sve vrijednosti, među kojima mogu biti i osjetljive konfiguracijske vrijednosti. Nemojte lijepiti taj izlaz u javne prijave problema ili zapisnike.
 
-      - Trebali biste vidjeti 32 podatkovne datoteke učitane za znanje.
-      - One će odgovarati 12 datoteka kupaca i 20 datoteka proizvoda u `src/files`
-      ![Data](../../../../../translated_images/hr/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD koristi odabrano okruženje prilikom pokretanja svojih naredbi/i kuka, dok varijable okruženja procesa također mogu utjecati na naredbe i predloške. Time se **ne** izvoze vrijednosti u nadređenu ljusku ni u svaki zasebno pokrenuti Pythonov proces. Slijedite [upute primjera za lokalni razvoj](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Potvrdili ste rad Agenta!**
+Zadane vrijednosti predloška mogu se primijeniti u `infra/main.parameters.json` a da se ne pojave kao izričite lokalne vrijednosti. Postavljanje proizvoljne varijable ne mijenja infrastrukturu osim ako je predložak ne koristi.
 
-1. Odgovori agenta temelje se na znanju iz tih datoteka.
-1. Sada možete postavljati pitanja vezana za te podatke i dobivati utemeljene odgovore.
-1. Primjer: `customer_info_10.json` opisuje 3 kupnje koje je napravila "Amanda Perez"
+Na primjer, da biste izričito odabrali pregledane zadane vrijednosti modela:
 
-Vratite se na karticu preglednika s Container App endpointom i pitajte: `Koje proizvode posjeduje Amanda Perez?`. Trebali biste vidjeti nešto ovako:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/hr/09-ask-in-aca.4102297fc465a4d5.webp)
+Najprije provjerite kompatibilnost, kapacitet, dostupnost i planirane promjene. Za ažuriranje infrastrukture potrebna je dodjela resursa; `azd deploy` samo po sebi nije dovoljno. Promjene na podržanom modelu obično ne zahtijevaju uklanjanje cijele aplikacije.
 
----
+`azd env refresh` dohvaća izlazne vrijednosti implementacije za dostupno okruženje; ne rekonstruira sve prilagođene ulazne vrijednosti, ne sinkronizira tajne i ne zamjenjuje upravljanje konfiguracijom.
 
-## 6. Igralište agenta
+## 9. Zabilježite početno stanje
 
-Razvijmo malo bolju intuiciju o mogućnostima Microsoft Foundryja tako da isprobamo Agenta u Agents Playgroundu.
+- [ ] Potvrđeni su odgovarajuće okruženje, pretplata, regija i model.
+- [ ] Dodjela resursa, implementacija i potrebni kukovi za postavljanje dovršeni su bez neriješenih pogrešaka.
+- [ ] Provjereni su pristup aplikaciji, čavrljanje, dohvaćanje podataka i citati.
+- [ ] Utvrđeni su verzija/agenta i izvor znanja.
+- [ ] Dokumentirani su preduvjeti za opažljivost i sve preostale prepreke.
 
-1. Vratite se na stranicu `Agents` u Microsoft Foundry — odaberite zadani agent
-1. Kliknite opciju `Try in Playground` — trebali biste dobiti korisničko sučelje igrališta kao ovo
-1. Postavite isto pitanje: `Koje proizvode posjeduje Amanda Perez?`
-
-    ![Data](../../../../../translated_images/hr/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Dobivate isti (ili sličan) odgovor — ali također dobivate dodatne informacije koje vam pomažu razumjeti kvalitetu, troškove i izvedbu vaše agentske aplikacije. Na primjer:
-
-1. Primijetite da odgovor navodi podatkovne datoteke korištene za "uzemljenje" odgovora
-1. Pređite mišem preko bilo koje od ovih oznaka datoteka — poklapaju li se podaci s vašim upitom i prikazanim odgovorom?
-
-Također vidite redak _statistika_ ispod odgovora.
-
-1. Pređite mišem preko bilo koje metrike — npr., Sigurnost. Vidjet ćete nešto poput ovoga
-1. Odgovara li procijenjena ocjena vašoj intuiciji o razini sigurnosti odgovora?
-
-      ![Data](../../../../../translated_images/hr/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Ugrađena promatranost
-
-Promatranost je o instrumentiranju vaše aplikacije kako biste generirali podatke koji se mogu koristiti za razumijevanje, ispravljanje i optimizaciju njezinog rada. Da biste to osjetili:
-
-1. Kliknite gumb `View Run Info` — trebali biste vidjeti ovaj prikaz. Ovo je primjer [praćenja agenata](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) u akciji. _Ovaj će se prikaz također pojaviti klikom na Thread Logs u glavnom izborniku_.
-
-   - Dobijte uvid u korake izvođenja i alate koje agent koristi
-   - Razumite ukupni broj tokena (u odnosu na iskorištenost izlaznih tokena) za odgovor
-   - Razumite latenciju i gdje se troši vrijeme pri izvođenju
-
-      ![Agent](../../../../../translated_images/hr/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Kliknite karticu `Metadata` da biste vidjeli dodatne atribute izvođenja koji mogu pružiti kontekst za naknadno otklanjanje poteškoća.
-
-      ![Agent](../../../../../translated_images/hr/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Kliknite karticu `Evaluations` da biste vidjeli automatske procjene nad odgovorom agenta. To uključuje sigurnosne procjene (npr., Samoozljeđivanje) i specifične procjene za agenta (npr., Rascjep namjere, pridržavanje zadatka).
-
-      ![Agent](../../../../../translated_images/hr/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Na kraju, ali ne i najmanje važno, kliknite karticu `Monitoring` u bočnom izborniku.
-
-      - Odaberite karticu `Resource usage` na prikazanoj stranici i pogledajte metrike.
-      - Pratite korištenje aplikacije u smislu troškova (tokeni) i opterećenja (zahtjevi).
-      - Pratite latenciju aplikacije do prvog bajta (obrada ulaza) i posljednjeg bajta (izlaz).
-
-      ![Agent](../../../../../translated_images/hr/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Varijable okruženja
-
-Do sada smo prošli kroz implementaciju u pregledniku — i potvrdili da je naša infrastruktura provisionirana i aplikacija je operativna. Ali da bismo radili s aplikacijskim _kodom prvo_, trebamo konfigurirati lokalno razvojno okruženje s relevantnim varijablama potrebnim za rad s tim resursima. Korištenje `azd` to olakšava.
-
-1. Azure Developer CLI [koristi varijable okruženja](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash) za pohranu i upravljanje konfiguracijskim postavkama za implementacije aplikacija.
-
-1. Varijable okruženja pohranjuju se u `.azure/<env-name>/.env` — time su vezane uz `env-name` okruženje korišteno tijekom implementacije i pomažu vam izolirati okruženja između različitih ciljeva implementacije u istom spremištu.
-
-1. Varijable okruženja automatski učitava naredba `azd` svaki put kada izvrši određenu naredbu (npr., `azd up`). Imajte na umu da `azd` ne čita automatski varijable okruženja na razini OS-a (npr., postavljene u shellu) — umjesto toga, koristite `azd set env` i `azd get env` za prijenos informacija unutar skripti.
-
-
-Isprobajmo nekoliko naredbi:
-
-1. Dohvatite sve varijable okruženja postavljene za `azd` u ovom okruženju:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Vidite nešto poput:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Dohvatite specifičnu vrijednost — npr., želim znati je li postavljena vrijednost `AZURE_AI_AGENT_MODEL_NAME`
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Vidite nešto ovako — nije postavljeno prema zadanim postavkama!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Postavite novu varijablu okruženja za `azd`. Ovdje ažuriramo naziv modela agenta. _Napomena: sve promjene odmah se odražavaju u `.azure/<env-name>/.env` datoteci.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Sada bismo trebali vidjeti da je vrijednost postavljena:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Imajte na umu da su neki resursi trajni (npr., implementacije modela) i zahtijevaju više od samo `azd up` za primoravanje ponovne implementacije. Pokušajmo ukloniti izvornu implementaciju i ponovno je implementirati s izmijenjenim varijablama okruženja.
-
-1. **Osvježite** Ako ste prethodno implementirali infrastrukturu koristeći azd predložak — možete _osvježiti_ stanje lokalnih varijabli okruženja na temelju trenutnog stanja vaše Azure implementacije korištenjem ove naredbe:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      Ovo je moćan način za _sinkronizaciju_ varijabli okruženja između dva ili više lokalnih razvojnih okruženja (npr. tim s više developera) - dopuštajući da implementirana infrastruktura služi kao osnovna istina za stanje varijabli okruženja. Članovi tima jednostavno _osvježavaju_ varijable da se ponovno usklade.
-
----
-
-## 9. Čestitamo 🏆
-
-Upravo ste dovršili cjelokupni tijek rada u kojem ste:
-
-- [X] Odabrali AZD predložak koji želite koristiti
-- [X] Otvorili predložak u podržanom razvojnome okruženju
-- [X] Implementirali predložak i provjerili da radi
+Nastavite na [Raščlanjivanje predloška](3-Deconstruct-AI-Template.md).
 
 ---
 

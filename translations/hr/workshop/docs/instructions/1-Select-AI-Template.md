@@ -1,118 +1,117 @@
 # 1. Odaberite predložak
 
-!!! tip "NA KRAJU OVOG MODULA MOĆI ĆETE"
+> [!TIP]
+> **Do kraja ovog modula moći ćete:**
 
-    - [ ] Opisati što su AZD predlošci
-    - [ ] Pronaći i koristiti AZD predloške za AI
-    - [ ] Započeti s predloškom AI agenata
-    - [ ] **Lab 1:** AZD Quickstart u Codespaces ili razvojnom kontejneru
+    - [ ] Describe what AZD templates are
+    - [ ] Discover and use AZD templates for AI
+    - [ ] Get started with the AI Agents template
+    - [ ] **Lab 1:** AZD Quickstart in Codespaces or a dev container
 
 ---
 
-## 1. Analogija graditelja
+## 1. Analogija s gradnjom
 
-Izgradnja moderne, spremne za poduzeće AI aplikacije _od nule_ može biti zastrašujuća. To je malo kao graditi svoju novu kuću sam, ciglu po ciglu. Da, može se napraviti! Ali to nije najučinkovitiji način za postizanje željenog krajnjeg rezultata!
+Izgradnja moderne poslovne aplikacije spremne za upotrebu umjetne inteligencije _od nule_ može biti zastrašujuća. Pomalo je nalik samostalnoj gradnji nove kuće, ciglu po ciglu. Da, može se! Ali to nije najučinkovitiji način za postizanje željenog rezultata! 
 
-Umjesto toga, često počinjemo s postojećim _dizajnerskim planom_, i radimo s arhitektom kako bismo ga prilagodili našim osobnim zahtjevima. I upravo je to pristup koji treba primijeniti pri izgradnji inteligentnih aplikacija. Prvo pronađite dobar dizajn arhitekture koja odgovara vašem problemu. Zatim surađujte s arhitektom rješenja koji će prilagoditi i razviti rješenje za vaš specifični scenarij.
+Umjesto toga često počinjemo s postojećim _nacrtom_, i radimo s arhitektom kako bismo ga prilagodili svojim osobnim zahtjevima. Upravo takav pristup trebamo primijeniti pri izradi inteligentnih aplikacija. Najprije pronađite dobru arhitekturu koja odgovara vašem problemu. Zatim radite s arhitektom rješenja kako biste prilagodili i razvili rješenje za svoj konkretni scenarij.
 
-Ali gdje možemo pronaći te dizajnerske planove? I kako pronaći arhitekta koji je voljan naučiti nas kako prilagoditi i implementirati te planove samostalno? U ovom radionici odgovaramo na ta pitanja predstavljajući vam tri tehnologije:
+No gdje možemo pronaći te nacrte? I kako pronaći arhitekta koji će nas naučiti kako sami prilagoditi i implementirati te nacrte? U ovoj radionici odgovaramo na ta pitanja predstavljajući vam tri tehnologije:
 
-1. [Azure Developer CLI](https://aka.ms/azd) - open-source alat koji ubrzava razvojni put od lokalnog razvoja (build) do implementacije u oblaku (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - standardizirani open-source repozitoriji koji sadrže uzorke koda, infrastrukture i konfiguracijske datoteke za implementaciju AI arhitekture rješenja.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - kodirajući agent utemeljen na Azure znanju, koji nas može voditi u navigaciji kroz bazu koda i izvođenju promjena - koristeći prirodni jezik.
+1. [Azure Developer CLI](https://aka.ms/azd) - alat otvorenog koda koji ubrzava put razvojnih inženjera od lokalnog razvoja (izrade) do implementacije u oblaku (isporuke).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - standardizirana spremišta otvorenog koda koja sadrže ogledni kod, infrastrukturu i konfiguracijske datoteke za implementaciju arhitekture AI rješenja.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - agent za kodiranje utemeljen na znanju o Azureu, koji nas može prirodnim jezikom voditi kroz pregled baze koda i njezine izmjene.
 
-S ovim alatima u rukama, sada možemo _otkriti_ odgovarajući predložak, _implementirati_ ga da bismo potvrdili da radi i _prilagoditi_ ga za naše specifične scenarije. Krenimo i naučimo kako to funkcionira.
+Sada se pomoću ovih alata možemo _upoznati s_ odgovarajućim predloškom, _implementirati_ ga kako bismo provjerili radi li, a zatim ga _prilagoditi_ svojim konkretnim scenarijima. Krenimo i naučimo kako to funkcionira.
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (ili `azd`) je open-source alat naredbenog retka koji može ubrzati vaš put od koda do oblaka s nizom korisnički prilagođenih naredbi koje dosljedno rade u vašem IDE-u (razvojnom okruženju) i CI/CD (devops) okruženjima.
+Alat [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (odnosno `azd`) alat otvorenog koda za naredbeni redak koji može ubrzati vaš put od koda do oblaka pomoću skupa naredbi prilagođenih razvojnim inženjerima, koje dosljedno funkcioniraju u vašem IDE-u, okruženjima za razvoj (i) i kontinuiranu integraciju/i kontinuiranu isporuku (i DevOps) okruženjima.
 
-S `azd` vaš put implementacije može biti jednostavan kao:
+Pomoću alata `azd`, vaš put implementacije može biti jednostavan kao:
 
-- `azd init` - inicijalizira novi AI projekt iz postojećeg AZD predloška.
-- `azd up` - u jednom koraku osigurava infrastrukturu i implementira vašu aplikaciju.
-- `azd monitor` - daje nadzor i dijagnostiku u stvarnom vremenu za vašu implementiranu aplikaciju.
-- `azd pipeline config` - postavlja CI/CD pipelineove za automatiziranu implementaciju u Azure.
+- `azd init` - Inicijalizira novi AI projekt iz postojećeg AZD predloška.
+- `azd up` - Omogućuje infrastrukturu i implementira aplikaciju u jednom koraku.
+- `azd monitor` - Pruža praćenje i dijagnostiku implementirane aplikacije u stvarnom vremenu.
+- `azd pipeline config` - Postavlja CI/CD kanale za automatizaciju implementacije na Azure.
 
-**🎯 | VJEŽBA**: <br/> Istražite alat naredbenog retka `azd` u vašem trenutnom radnom okruženju. To može biti GitHub Codespaces, razvojni kontejner ili lokalna kopija s instaliranim preduvjetima. Počnite tako da upišete ovu naredbu i vidite što alat može učiniti:
+**🎯 | VJEŽBA**: <br/> Istražite `azd` alat za naredbeni redak u trenutačnom okruženju radionice. To može biti GitHub Codespaces, razvojni spremnik ili lokalni klon s instaliranim preduvjetima. Najprije upišite ovu naredbu da biste vidjeli što alat može učiniti:
 
 ```bash title="" linenums="0"
 azd help
 ```
 
-![Flow](../../../../../translated_images/hr/azd-flow.19ea67c2f81eaa66.webp)
+![Tok](../../../../../translated_images/hr/azd-flow.19ea67c2f81eaa66.webp)
 
 ---
 
 ## 3. AZD predložak
 
-Da bi `azd` to postigao, treba znati koju infrastrukturu treba osigurati, koja konfiguracijska podešavanja primijeniti i koju aplikaciju implementirati. Tu dolaze do izražaja [AZD predlošci](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp).
+Kako bi `azd` to postigao, mora znati koju infrastrukturu omogućiti, koje postavke konfiguracije primijeniti i koju aplikaciju implementirati. Tu na scenu stupaju [AZD predlošci](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) . 
 
-AZD predlošci su open-source repozitoriji koji kombiniraju uzorak koda s infrastrukturnim i konfiguracijskim datotekama potrebnim za implementaciju arhitekture rješenja.
-Korištenjem pristupa _Infrastructure-as-Code_ (IaC), oni omogućuju definicije resursa i konfiguracijska podešavanja predloška da budu verzionirana (kao i izvorni kôd aplikacije) - stvarajući ponovljive i dosljedne radne tijekove među korisnicima tog projekta.
+AZD predlošci spremišta su otvorenog koda koja objedinjuju ogledni kod te datoteke infrastrukture i konfiguracije potrebne za implementaciju arhitekture rješenja.
+Primjenom pristupa _infrastrukture kao koda_ ((IaC)) omogućuju upravljanje definicijama resursa predloška i postavkama konfiguracije pomoću sustava za kontrolu verzija (baš kao i izvornim kodom aplikacije) — čime se stvaraju ponovljivi i dosljedni tijekovi rada za korisnike tog projekta.
 
-Prilikom stvaranja ili ponovne upotrebe AZD predloška za _vaš_ scenarij, razmotrite ova pitanja:
+Pri izradi ili ponovnoj upotrebi AZD predloška za _svoj_ scenarij razmotrite sljedeća pitanja:
 
-1. Što gradite? → Postoji li predložak koji ima početni kod za taj scenarij?
-1. Kako je vaše rješenje arhitektirano? → Postoji li predložak s potrebnim resursima?
-1. Kako se vaše rješenje implementira? → Razmislite o `azd deploy` s pre/post-obrambenim skriptama!
-1. Kako ga možete dodatno optimizirati? → Razmislite o ugrađenom nadzoru i automatiziranim pipelineovima!
+1. Što izrađujete? → Postoji li predložak s početnim kodom za taj scenarij?
+1. Kako je osmišljena arhitektura vašeg rješenja? → Postoji li predložak s potrebnim resursima?
+1. Kako se implementira vaše rješenje? → Razmislite o `azd deploy` predobradi i/naknadnoj obradi!
+1. Kako ga možete dodatno optimizirati? → Razmislite o ugrađenom praćenju i cjevovodima za automatizaciju!
 
-**🎯 | VJEŽBA**: <br/>
-Posjetite galeriju [Awesome AZD](https://azure.github.io/awesome-azd/) i koristite filtere da istražite preko 250 trenutno dostupnih predložaka. Pokušajte pronaći onaj koji odgovara _vašim_ scenarijskim zahtjevima.
+**🎯 | VJEŽBA**: <br/> 
+Posjetite [Awesome AZD](https://azure.github.io/awesome-azd/) galeriju i upotrijebite filtre za istraživanje više od 250 dostupnih predložaka. Pokušajte pronaći onaj koji odgovara vašim _zahtjevima_ za scenarij.
 
-![Code](../../../../../translated_images/hr/azd-code-to-cloud.2d9503d69d3400da.webp)
+![Kod](../../../../../translated_images/hr/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. AI predlošci aplikacija
+## 4. Predlošci za AI aplikacije
 
-Za AI aplikacije, Microsoft pruža specijalizirane predloške koji koriste **Microsoft Foundry** i **Foundry Agents**. Ovi predlošci ubrzavaju vaš put do gradnje inteligentnih, spremnih za produkciju aplikacija.
+Za aplikacije koje pokreće AI, Microsoft nudi specijalizirane predloške koji sadrže **Microsoft Foundry** i **Foundry Agents**. Ti predlošci ubrzavaju izradu inteligentnih aplikacija spremnih za produkciju.
 
-### Microsoft Foundry & Foundry Agents predlošci
+### Predlošci za Microsoft Foundry i Foundry Agents
 
-Odaberite predložak ispod za implementaciju. Svaki je predložak dostupan na [Awesome AZD](https://azure.github.io/awesome-azd/) i može se inicijalizirati jednom naredbom.
+U nastavku odaberite predložak za implementaciju. Svaki je predložak dostupan u galeriji [Awesome AZD](https://azure.github.io/awesome-azd/) i može se inicijalizirati jednom naredbom.
 
 | Predložak | Opis | Naredba za implementaciju |
 |----------|-------------|----------------|
-| **[AI Chat with RAG](https://azure.github.io/awesome-azd/?tags=ai&tags=rag)** | Chat aplikacija s Retrieval Augmented Generation koristeći Microsoft Foundry | `azd init -t azure-samples/azure-search-openai-demo` |
-| **[Foundry Agent Service Starter](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Izgradite AI agente s Foundry Agents za autonomno izvršavanje zadataka | `azd init -t azure-samples/foundry-agent-service-starter` |
-| **[Multi-Agent Orchestration](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Koordinirajte više Foundry Agenata za složene radne tijekove | `azd init -t azure-samples/multi-agent-orchestration` |
-| **[AI Document Intelligence](https://azure.github.io/awesome-azd/?tags=ai&tags=document)** | Izvlačenje i analiza dokumenata korištenjem Microsoft Foundry modela | `azd init -t azure-samples/ai-document-processing` |
-| **[Conversational AI Bot](https://azure.github.io/awesome-azd/?tags=ai&tags=bot)** | Izgradnja inteligentnih chatbota s integracijom Microsoft Foundry | `azd init -t azure-samples/ai-chat-protocol` |
-| **[AI Image Generation](https://azure.github.io/awesome-azd/?tags=ai&tags=dalle)** | Generiranje slika pomoću DALL-E preko Microsoft Foundry | `azd init -t azure-samples/ai-image-generation` |
-| **[Semantic Kernel Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=semantic-kernel)** | AI agenti koristeći Semantic Kernel s Foundry Agents | `azd init -t azure-samples/semantic-kernel-agent` |
-| **[AutoGen Multi-Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=autogen)** | Višestruki agentski sustavi koristeći AutoGen okvir | `azd init -t azure-samples/autogen-multi-agent` |
+| **[AI čavrljanje s RAG-om](https://github.com/Azure-Samples/azure-search-openai-demo)** | Aplikacija za čavrljanje utemeljena na pretraživanju | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Započnite s AI agentima](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Aplikacija za čavrljanje koju pokreću agenti; upotrebljava se tijekom cijele ove radionice | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Započnite s AI čavrljanjem](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Početna aplikacija za AI čavrljanje | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+
+Ovo su alternative: inicijalizirajte **jedan** predložak u vlastitom praznom direktoriju. Završni `.` odabire taj direktorij; ako ga izostavite u trenutačnim verzijama AZD-a, stvorit će se poddirektorij nazvan prema predlošku. Inicijalizacijom se preuzima projekt; `azd up` pokreće naplatu implementacije nakon što pregledate preduvjete, resurse, podržane regije i kvotu.
 
 ### Brzi početak
 
-1. **Pregledajte predloške**: Posjetite [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) i filtrirajte po `AI`, `Agents` ili `Microsoft Foundry`
-2. **Odaberite predložak**: Izaberite onaj koji odgovara vašem slučaju upotrebe
+1. **Pregledajte predloške**: Posjetite [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) i filtrirajte prema `AI`, `Agents`, ili `Microsoft Foundry`
+2. **Odaberite predložak**: Odaberite onaj koji odgovara vašem slučaju upotrebe
 3. **Inicijalizirajte**: Pokrenite naredbu `azd init` za odabrani predložak
-4. **Implementirajte**: Pokrenite `azd up` za osiguranje i implementaciju
+4. **Implementirajte**: Pokrenite `azd up` da biste omogućili resurse i implementirali rješenje
 
 **🎯 | VJEŽBA**: <br/>
-Odaberite jedan od gornjih predložaka na temelju svog scenarija:
+Odaberite jedan od predložaka iznad koji odgovara vašem scenariju:
 
-- **Gradite chatbota?** → Počnite s **AI Chat with RAG** ili **Conversational AI Bot**
-- **Trebate autonomne agente?** → Isprobajte **Foundry Agent Service Starter** ili **Multi-Agent Orchestration**
-- **Obradjujete dokumente?** → Koristite **AI Document Intelligence**
-- **Želite pomoć u kodiranju AI-em?** → Istražite **Semantic Kernel Agent** ili **AutoGen Multi-Agent**
+- **Nastavljate li ovu radionicu?** → Odaberite **Započnite s AI agentima**
+- **Izrađujete li čavrljanje utemeljeno na pretraživanju?** → Istražite **AI čavrljanje s RAG-om** zasebno
+- **Trebate li drukčiju arhitekturu?** → Pretražite galeriju i provjerite stvarno spremište, status implementacije i preduvjete
 
-```bash title="Example: Deploy the AI Chat with RAG template" linenums="0"
-azd init -t azure-samples/azure-search-openai-demo
+```bash title="Initialize the workshop template in an empty directory" linenums="0"
+azd init -t Azure-Samples/get-started-with-ai-agents .
+azd auth login
 azd up
 ```
 
-!!! info "Istražite Više Predložaka"
-    Galerija [Awesome AZD](https://azure.github.io/awesome-azd/) sadrži preko 250 predložaka. Koristite filtere da pronađete predloške koji odgovaraju vašim specifičnim zahtjevima za jezik, okvir i Azure usluge.
+> [!NOTE]
+> **Istražite dodatne predloške**
+> Galerija [Awesome AZD](https://azure.github.io/awesome-azd/) sadrži više od 250 predložaka. Upotrijebite filtre da biste pronašli predloške koji odgovaraju vašim konkretnim zahtjevima za jezik, okvir i usluge Azure.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:
-Ovaj dokument je preveden korištenjem AI usluge za prijevod [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, molimo imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakve nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

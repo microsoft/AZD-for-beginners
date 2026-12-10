@@ -1,6 +1,7 @@
 # 4. Konfigurirajte predlogo
 
-!!! tip "NA KONCU TEGA MODULA BOSTE ZMOGLI"
+> [!TIP]
+> **Ob koncu tega modula boste znali:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Za izbiro drugega klepetalnega modela posodobite njegovo združljivo **ime, razl
 
 ## 4. Laboratorij: omogočite neobvezno iskanje in sledenje
 
-!!! warning "Te nastavitve lahko dodajo zaračunljive vire"
+> [!WARNING]
+> **Te nastavitve lahko dodajo vire, ki se zaračunavajo**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

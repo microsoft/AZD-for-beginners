@@ -1,6 +1,7 @@
 # 4. Konfigurirajte predložak
 
-!!! tip "NA KRAJU OVOG MODULA MOĆI ĆETE"
+> [!TIP]
+> **Do kraja ovog modula moći ćete::**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Da biste odabrali drugi chat model, ažurirajte kompatibilno **ime, verziju, for
 
 ## 4. Laboratorij: omogućite opcionalno pretraživanje i praćenje
 
-!!! upozorenje "Ove postavke mogu dodati naplatne resurse"
+> [!WARNING]
+> **Ove postavke mogu dodati resurse koji se naplaćuju**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

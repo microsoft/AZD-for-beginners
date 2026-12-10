@@ -1,309 +1,315 @@
-# Study Guide - Comprehensive Learning Objectives
+# Водич за учење – свеобухватни циљеви учења
 
-**Learning Path Navigation**
-- **📚 Course Home**: [AZD For Beginners](../README.md)
-- **📖 Start Learning**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Progress Tracking**: [Course Completion](../README.md#-course-completion--certification)
+**Навигација кроз путању учења**
+- **📚 Почетна страница курса**: [AZD за почетнике](../README.md)
+- **📖 Почните са учењем**: [Поглавље 1: Основе и брзи почетак](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Праћење напретка**: [Завршетак курса](../README.md#-course-completion--certification)
 
-## Introduction
+## Увод
 
-This comprehensive study guide provides structured learning objectives, key concepts, practice exercises, and assessment materials to help you master Azure Developer CLI (azd). Use this guide to track your progress and ensure you've covered all essential topics.
+Овај свеобухватни водич за учење садржи структурисане циљеве учења, кључне концепте, практичне вежбе и материјале за процену који ће вам помоћи да овладате Azure Developer CLI алатком (azd). Користите овај водич за праћење напретка и проверу да ли сте обрадили све кључне теме.
 
-## Learning Goals
+## Циљеви учења
 
-By completing this study guide, you will:
-- Master all fundamental and advanced concepts of Azure Developer CLI
-- Develop practical skills in deploying and managing Azure applications
-- Build confidence in troubleshooting and optimizing deployments
-- Understand production-ready deployment practices and security considerations
+По завршетку овог водича за учење моћи ћете да:
+- Овладате свим основним и напредним концептима Azure Developer CLI алатке
+- Развијете практичне вештине за примену и управљање Azure апликацијама
+- Стекнете сигурност у решавању проблема и оптимизацији примена
+- Разумете праксе примене спремне за продукционо окружење и безбедносне аспекте
 
-## Learning Outcomes
+## Исходи учења
 
-After completing all sections of this study guide, you will be able to:
-- Design, deploy, and manage complete application architectures using azd
-- Implement comprehensive monitoring, security, and cost optimization strategies
-- Troubleshoot complex deployment issues independently
-- Create custom templates and contribute to the azd community
+Након што завршите све одељке овог водича за учење, моћи ћете да:
+- Дизајнирате, примените и управљате комплетним архитектурама апликација помоћу azd алатке
+- Примените свеобухватне стратегије за надгледање, безбедност и оптимизацију трошкова
+- Самостално решавате сложене проблеме при примени
+- Креирате прилагођене шаблоне и доприносите azd заједници
 
-## 8-Chapter Learning Structure
+## Структура учења у 8 поглавља
 
-### Chapter 1: Foundation & Quick Start (Week 1)
-**Duration**: 30-45 minutes | **Complexity**: ⭐
+### Поглавље 1: Основе и брзи почетак (1. недеља)
+**Трајање**: 30–45 минута | **Сложеност**: ⭐
 
-#### Learning Objectives
-- Understand Azure Developer CLI core concepts and terminology
-- Successfully install and configure AZD on your development platform
-- Deploy your first application using an existing template
-- Navigate the AZD command-line interface effectively
+#### Циљеви учења
+- Разумети основне концепте и терминологију Azure Developer CLI алатке
+- Успешно инсталирати и конфигурисати AZD на својој развојној платформи
+- Применити прву апликацију помоћу постојећег шаблона
+- Ефикасно се кретати кроз AZD интерфејс командне линије
 
-#### Key Concepts to Master
-- AZD project structure and components (azure.yaml, infra/, src/)
-- Template-based deployment workflows
-- Environment configuration basics
-- Resource group and subscription management
+#### Кључни концепти које треба савладати
+- Структура и компоненте AZD пројекта (azure.yaml, infra/, src/)
+- Токови рада примене засновани на шаблонима
+- Основе конфигурације окружења
+- Управљање групама ресурса и претплатама
 
-#### Practical Exercises
-1. **Installation Verification**: Install AZD and verify with `azd version`
-2. **First Deployment**: Deploy todo-nodejs-mongo template successfully
-3. **Environment Setup**: Configure your first environment variables
-4. **Resource Exploration**: Navigate deployed resources in Azure Portal
+#### Практичне вежбе
+1. **Провера инсталације**: Инсталирајте AZD и проверите помоћу `azd version`
+2. **Прва примена**: Успешно примените шаблон todo-nodejs-mongo
+3. **Подешавање окружења**: Конфигуришите прве променљиве окружења
+4. **Истраживање ресурса**: Прегледајте примењене ресурсе на Azure порталу
 
-#### Assessment Questions
-- What are the core components of an AZD project?
-- How do you initialize a new project from a template?
-- What is the difference between `azd up` and `azd deploy`?
-- How do you manage multiple environments with AZD?
-
----
-
-### Chapter 2: AI-First Development (Week 2)
-**Duration**: 1-2 hours | **Complexity**: ⭐⭐
-
-#### Learning Objectives
-- Integrate Microsoft Foundry services with AZD workflows
-- Deploy and configure AI-powered applications
-- Understand RAG (Retrieval-Augmented Generation) implementation patterns
-- Manage AI model deployments and scaling
-
-#### Key Concepts to Master
-- Microsoft Foundry Models service integration and API management
-- AI Search configuration and vector indexing
-- Model deployment strategies and capacity planning
-- AI application monitoring and performance optimization
-
-#### Practical Exercises
-1. **AI Chat Deployment**: Deploy azure-search-openai-demo template
-2. **RAG Implementation**: Configure document indexing and retrieval
-3. **Model Configuration**: Set up multiple AI models with different purposes
-4. **AI Monitoring**: Implement Application Insights for AI workloads
-
-#### Assessment Questions
-- How do you configure Microsoft Foundry Models services in an AZD template?
-- What are the key components of a RAG architecture?
-- How do you manage AI model capacity and scaling?
-- What monitoring metrics are important for AI applications?
+#### Питања за процену
+- Које су основне компоненте AZD пројекта?
+- Како покрећете нови пројекат на основу шаблона?
+- Која је разлика између `azd up` и `azd deploy`?
+- Како управљате са више окружења помоћу AZD алатке?
 
 ---
 
-### Chapter 3: Configuration & Authentication (Week 3)
-**Duration**: 45-60 minutes | **Complexity**: ⭐⭐
+### Поглавље 2: Развој са вештачком интелигенцијом на првом месту (2. недеља)
+**Трајање**: 4–5 сати, укључујући радионицу | **Сложеност**: ⭐⭐
 
-#### Learning Objectives
-- Master environment configuration and management strategies
-- Implement secure authentication patterns and managed identity
-- Organize resources with proper naming conventions
-- Configure multi-environment deployments (dev, staging, prod)
+#### Циљеви учења
+- Интегрисати услуге Microsoft Foundry у токове рада AZD алатке
+- Користити пакет GA `microsoft.foundry` са AZD 1.37.0+ за развој са хостованим агентима
+- Примењивати и конфигурисати апликације засноване на вештачкој интелигенцији
+- Разумети RAG (генерисање проширено проналажењем) обрасце примене
+- Управљати применама AI модела и њиховим скалирањем
 
-#### Key Concepts to Master
-- Environment hierarchy and configuration precedence
-- Managed identity and service principal authentication
-- Key Vault integration for secrets management
-- Environment-specific parameter management
+#### Кључни концепти које треба савладати
+- Интеграција услуге Microsoft Foundry Models и управљање API-јима
+- Конфигурација AI Search-а и векторско индексирање
+- Стратегије примене модела и планирање капацитета
+- Надгледање AI апликација и оптимизација перформанси
+- Локални Agent Inspector у поређењу са траговима у облаку, применом изворног кода и средствима за процену у контроли верзија
 
-#### Practical Exercises
-1. **Multi-Environment Setup**: Configure dev, staging, and prod environments
-2. **Security Configuration**: Implement managed identity authentication
-3. **Secrets Management**: Integrate Azure Key Vault for sensitive data
-4. **Parameter Management**: Create environment-specific configurations
+#### Практичне вежбе
+1. **Примена AI ћаскања**: Примените шаблон azure-search-openai-demo
+2. **Примена RAG-а**: Конфигуришите индексирање и проналажење докумената
+3. **Конфигурација модела**: Подесите више AI модела са различитим наменама
+4. **Надгледање AI система**: Примените Application Insights за AI радна оптерећења
+5. **Хостовани агент GA**: Пратите [упутство за хостованог агента](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); упоредите локалне и одговоре из облака, прегледајте резултат процене и проверите ко је одговоран за чишћење
 
-#### Assessment Questions
-- How do you configure different environments with AZD?
-- What are the benefits of using managed identity over service principals?
-- How do you securely manage application secrets?
-- What is the configuration hierarchy in AZD?
-
----
-
-### Chapter 4: Infrastructure as Code & Deployment (Week 4-5)
-**Duration**: 1-1.5 hours | **Complexity**: ⭐⭐⭐
-
-#### Learning Objectives
-- Create and customize Bicep infrastructure templates
-- Implement advanced deployment patterns and workflows
-- Understand resource provisioning strategies
-- Design scalable multi-service architectures
-
-- Deploy containerized applications using Azure Container Apps and AZD
-
-
-#### Key Concepts to Master
-- Bicep template structure and best practices
-- Resource dependencies and deployment ordering
-- Parameter files and template modularity
-- Custom hooks and deployment automation
-- Container app deployment patterns (quick start, production, microservices)
-
-#### Practical Exercises
-1. **Custom Template Creation**: Build a multi-service application template
-2. **Bicep Mastery**: Create modular, reusable infrastructure components
-3. **Deployment Automation**: Implement pre/post deployment hooks
-4. **Architecture Design**: Deploy complex microservices architecture
-5. **Container App Deployment**: Deploy the [Simple Flask API](../../../examples/container-app/simple-flask-api) and [Microservices Architecture](../../../examples/container-app/microservices) examples using AZD
-
-#### Assessment Questions
-- How do you create custom Bicep templates for AZD?
-- What are the best practices for organizing infrastructure code?
-- How do you handle resource dependencies in templates?
-- What deployment patterns support zero-downtime updates?
+#### Питања за процену
+- Како конфигуришете услуге Microsoft Foundry Models у AZD шаблону?
+- Које су кључне компоненте RAG архитектуре?
+- Како управљате капацитетом и скалирањем AI модела?
+- Које метрике надгледања су важне за AI апликације?
+- Која проширења су укључена у `microsoft.foundry`, и зашто се процене инсталирају одвојено?
+- Зашто локални тестови агената и даље стварају трошкове коришћења Azure модела?
+- Шта `azd down` оставља за собом када поново користите постојећи пројекат Foundry?
 
 ---
 
-### Chapter 5: Multi-Agent AI Solutions (Week 6-7)
-**Duration**: 2-3 hours | **Complexity**: ⭐⭐⭐⭐
+### Поглавље 3: Конфигурација и потврда идентитета (3. недеља)
+**Трајање**: 45–60 минута | **Сложеност**: ⭐⭐
 
-#### Learning Objectives
-- Design and implement multi-agent AI architectures
-- Orchestrate agent coordination and communication
-- Deploy production-ready AI solutions with monitoring
-- Understand agent specialization and workflow patterns
-- Integrate containerized microservices as part of multi-agent solutions
+#### Циљеви учења
+- Овладати стратегијама конфигурације и управљања окружењима
+- Применити безбедне обрасце потврде идентитета и управљани идентитет
+- Организовати ресурсе помоћу одговарајућих правила именовања
+- Конфигурисати примене у више окружења (развојно, пробно, продукционо)
 
-#### Key Concepts to Master
-- Multi-agent architecture patterns and design principles
-- Agent communication protocols and data flow
-- Load balancing and scaling strategies for AI agents
-- Production monitoring for multi-agent systems
-- Service-to-service communication in containerized environments
+#### Кључни концепти које треба савладати
+- Хијерархија окружења и приоритет конфигурације
+- Управљани идентитет и потврда идентитета помоћу услужног принципала
+- Интеграција са Key Vault-ом ради управљања тајнама
+- Управљање параметрима специфичним за окружење
 
-#### Practical Exercises
-1. **Retail Solution Deployment**: Deploy the complete multi-agent retail scenario
-2. **Agent Customization**: Modify Customer and Inventory agent behaviors
-3. **Architecture Scaling**: Implement load balancing and auto-scaling
-4. **Production Monitoring**: Set up comprehensive monitoring and alerting
-5. **Microservices Integration**: Extend the [Microservices Architecture](../../../examples/container-app/microservices) example to support agent-based workflows
+#### Практичне вежбе
+1. **Подешавање више окружења**: Конфигуришите развојно, пробно и продукционо окружење
+2. **Конфигурација безбедности**: Примените потврду идентитета помоћу управљаног идентитета
+3. **Управљање тајнама**: Интегришите Azure Key Vault за осетљиве податке
+4. **Управљање параметрима**: Креирајте конфигурације специфичне за окружење
 
-#### Assessment Questions
-- How do you design effective multi-agent communication patterns?
-- What are the key considerations for scaling AI agent workloads?
-- How do you monitor and debug multi-agent AI systems?
-- What production patterns ensure reliability for AI agents?
+#### Питања за процену
+- Како конфигуришете различита окружења помоћу AZD алатке?
+- Које су предности коришћења управљаног идентитета уместо услужних принципала?
+- Како безбедно управљате тајнама апликације?
+- Каква је хијерархија конфигурације у AZD алатки?
 
 ---
 
-### Chapter 6: Pre-Deployment Validation & Planning (Week 8)
-**Duration**: 1 hour | **Complexity**: ⭐⭐
+### Поглавље 4: Инфраструктура као код и примена (4–5. недеља)
+**Трајање**: 1–1,5 сати | **Сложеност**: ⭐⭐⭐
 
-#### Learning Objectives
-- Perform comprehensive capacity planning and resource validation
-- Select optimal Azure SKUs for cost-effectiveness
-- Implement automated pre-flight checks and validation
-- Plan deployments with cost optimization strategies
+#### Циљеви учења
+- Креирати и прилагођавати Bicep шаблоне инфраструктуре
+- Применити напредне обрасце и токове рада примене
+- Разумети стратегије обезбеђивања ресурса
+- Дизајнирати скалабилне архитектуре са више услуга
 
-#### Key Concepts to Master
-- Azure resource quotas and capacity limitations
-- SKU selection criteria and cost optimization
-- Automated validation scripts and testing
-- Deployment planning and risk assessment
+- Применити апликације у контејнерима помоћу Azure Container Apps и AZD алатке
 
-#### Practical Exercises
-1. **Capacity Analysis**: Analyze resource requirements for your applications
-2. **SKU Optimization**: Compare and select cost-effective service tiers
-3. **Validation Automation**: Implement pre-deployment check scripts
-4. **Cost Planning**: Create deployment cost estimates and budgets
 
-#### Assessment Questions
-- How do you validate Azure capacity before deployment?
-- What factors influence SKU selection decisions?
-- How do you automate pre-deployment validation?
-- What strategies help optimize deployment costs?
+#### Кључни концепти које треба савладати
+- Структура Bicep шаблона и најбоље праксе
+- Зависности између ресурса и редослед примене
+- Датотеке параметара и модуларност шаблона
+- Прилагођене куке и аутоматизација примене
+- Обрасци примене апликација у контејнерима (брзи почетак, продукција, микросервиси)
 
----
+#### Практичне вежбе
+1. **Креирање прилагођеног шаблона**: Направите шаблон апликације са више услуга
+2. **Овладавање Bicep-ом**: Креирајте модуларне инфраструктурне компоненте за вишекратну употребу
+3. **Аутоматизација примене**: Примените куке пре/и после примене
+4. **Дизајн архитектуре**: Примените сложену архитектуру микросервиса
+5. **Примена апликација у контејнерима**: Примените примере [Simple Flask API](../../../examples/container-app/simple-flask-api) и [Microservices Architecture](../../../examples/container-app/microservices) помоћу AZD алатке
 
-### Chapter 7: Troubleshooting & Debugging (Week 9)
-**Duration**: 1-1.5 hours | **Complexity**: ⭐⭐
-
-#### Learning Objectives
-- Develop systematic debugging approaches for AZD deployments
-- Resolve common deployment and configuration issues
-- Debug AI-specific problems and performance issues
-- Implement monitoring and alerting for proactive issue detection
-
-#### Key Concepts to Master
-- Diagnostic techniques and logging strategies
-- Common failure patterns and their solutions
-- Performance monitoring and optimization
-- Incident response and recovery procedures
-
-#### Practical Exercises
-1. **Diagnostic Skills**: Practice with intentionally broken deployments
-2. **Log Analysis**: Use Azure Monitor and Application Insights effectively
-3. **Performance Tuning**: Optimize slow-performing applications
-4. **Recovery Procedures**: Implement backup and disaster recovery
-
-#### Assessment Questions
-- What are the most common AZD deployment failures?
-- How do you debug authentication and permission issues?
-- What monitoring strategies help prevent production issues?
-- How do you optimize application performance in Azure?
+#### Питања за процену
+- Како креирате прилагођене Bicep шаблоне за AZD?
+- Које су најбоље праксе за организовање кода инфраструктуре?
+- Како у шаблонима управљате зависностима између ресурса?
+- Који обрасци примене омогућавају ажурирања без застоја?
 
 ---
 
-### Chapter 8: Production & Enterprise Patterns (Week 10-11)
-**Duration**: 2-3 hours | **Complexity**: ⭐⭐⭐⭐
+### Поглавље 5: AI решења са више агената (6–7. недеља)
+**Трајање**: 2–3 сата | **Сложеност**: ⭐⭐⭐⭐
 
-#### Learning Objectives
-- Implement enterprise-grade deployment strategies
-- Design security patterns and compliance frameworks
-- Establish monitoring, governance, and cost management
-- Create scalable CI/CD pipelines with AZD integration
-- Apply best practices for production container app deployments (security, monitoring, cost, CI/CD)
+#### Циљеви учења
+- Дизајнирати и применити AI архитектуре са више агената
+- Оркестрирати координацију и комуникацију агената
+- Применити AI решења спремна за продукционо окружење уз надгледање
+- Разумети специјализацију агената и обрасце токова рада
+- Интегрисати микросервисе у контејнерима као део решења са више агената
 
-#### Key Concepts to Master
-- Enterprise security and compliance requirements
-- Governance frameworks and policy implementation
-- Advanced monitoring and cost management
-- CI/CD integration and automated deployment pipelines
-- Blue-green and canary deployment strategies for containerized workloads
+#### Кључни концепти које треба савладати
+- Обрасци архитектуре са више агената и принципи дизајна
+- Протоколи комуникације агената и ток података
+- Балансирање оптерећења и стратегије скалирања AI агената
+- Надгледање система са више агената у продукцији
+- Комуникација између услуга у окружењима са контејнерима
 
-#### Practical Exercises
-1. **Enterprise Security**: Implement comprehensive security patterns
-2. **Governance Framework**: Set up Azure Policy and resource management
-3. **Advanced Monitoring**: Create dashboards and automated alerting
-4. **CI/CD Integration**: Build automated deployment pipelines
-5. **Production Container Apps**: Apply security, monitoring, and cost optimization to the [Microservices Architecture](../../../examples/container-app/microservices) example
+#### Практичне вежбе
+1. **Преглед архитектуре малопродаје**: Анализирајте нацрт решења за малопродају и утврдите које компоненте апликације треба применити пре примене решења
+2. **Прилагођавање агената**: Измените понашање агената Customer и Inventory
+3. **Скалирање архитектуре**: Примените балансирање оптерећења и аутоматско скалирање
+4. **Надгледање продукционог окружења**: Подесите свеобухватно надгледање и упозорења
+5. **Интеграција микросервиса**: Проширите пример [Microservices Architecture](../../../examples/container-app/microservices) тако да подржава токове рада засноване на агентима
 
-#### Assessment Questions
-- How do you implement enterprise security in AZD deployments?
-- What governance patterns ensure compliance and cost control?
-- How do you design scalable monitoring for production systems?
-- What CI/CD patterns work best with AZD workflows?
+#### Питања за процену
+- Како дизајнирате ефикасне обрасце комуникације између више агената?
+- Која су кључна разматрања при скалирању радних оптерећења AI агената?
+- Како надгледате и отклањате грешке у AI системима са више агената?
+- Који продукциони обрасци обезбеђују поузданост AI агената?
 
-#### Learning Objectives
-- Understand Azure Developer CLI fundamentals and core concepts
-- Successfully install and configure azd on your development environment
-- Complete your first deployment using an existing template
-- Navigate the azd project structure and understand key components
+---
 
-#### Key Concepts to Master
-- Templates, environments, and services
-- azure.yaml configuration structure
-- Basic azd commands (init, up, down, deploy)
-- Infrastructure as Code principles
-- Azure authentication and authorization
+### Поглавље 6: Провера и планирање пре примене (8. недеља)
+**Трајање**: 1 сат | **Сложеност**: ⭐⭐
 
-#### Practice Exercises
+#### Циљеви учења
+- Спровести свеобухватно планирање капацитета и проверу ресурса
+- Изабрати оптималне Azure SKU-ове ради исплативости
+- Применити аутоматизоване провере и валидацију пре покретања
+- Планирати примене уз стратегије оптимизације трошкова
 
-**Exercise 1.1: Installation and Setup**
-```bash
-# Завршите ове задатке:
+#### Кључни концепти које треба савладати
+- Квоте Azure ресурса и ограничења капацитета
+- Критеријуми за избор SKU-ова и оптимизација трошкова
+- Аутоматизоване скрипте за валидацију и тестирање
+- Планирање примене и процена ризика
+
+#### Практичне вежбе
+1. **Анализа капацитета**: Анализирајте потребе апликација за ресурсима
+2. **Оптимизација SKU-ова**: Упоредите и изаберите исплативе нивое услуга
+3. **Аутоматизација валидације**: Примените скрипте за проверу пре примене
+4. **Планирање трошкова**: Направите процене трошкова и буџете за примену
+
+#### Питања за процену
+- Како проверавате Azure капацитет пре примене?
+- Који фактори утичу на избор SKU-а?
+- Како аутоматизујете валидацију пре примене?
+- Које стратегије помажу у оптимизацији трошкова примене?
+
+---
+
+### Поглавље 7: Решавање проблема и отклањање грешака (9. недеља)
+**Трајање**: 1–1,5 сати | **Сложеност**: ⭐⭐
+
+#### Циљеви учења
+- Развити систематичне приступе отклањању грешака у AZD применама
+- Решавати уобичајене проблеме са применом и конфигурацијом
+- Отклањати проблеме специфичне за AI и проблеме са перформансама
+- Применити надгледање и упозорења ради проактивног откривања проблема
+
+#### Кључни концепти које треба савладати
+- Дијагностичке технике и стратегије евидентирања
+- Уобичајени обрасци отказивања и њихова решења
+- Надгледање и оптимизација перформанси
+- Поступци реаговања на инциденте и опоравка
+
+#### Практичне вежбе
+1. **Дијагностичке вештине**: Вежбајте решавање проблема на намерно неисправним применама
+2. **Анализа евиденција**: Ефикасно користите Azure Monitor и Application Insights
+3. **Подешавање перформанси**: Оптимизујте апликације са спорим радом
+4. **Поступци опоравка**: Примените резервне копије и опоравак од катастрофе
+
+#### Питања за процену
+- Који су најчешћи проблеми при AZD примени?
+- Како отклањате проблеме са потврдом идентитета и дозволама?
+- Које стратегије надгледања помажу у спречавању проблема у продукцији?
+- Како оптимизујете перформансе апликација у Azure-у?
+
+---
+
+### Поглавље 8: Продукциони и пословни обрасци (10–11. недеља)
+**Трајање**: 2–3 сата | **Сложеност**: ⭐⭐⭐⭐
+
+#### Циљеви учења
+- Применити стратегије примене на нивоу предузећа
+- Дизајнирати безбедносне обрасце и оквире усклађености
+- Успоставити надгледање, управљање и контролу трошкова
+- Креирати скалабилне CI/CD токове рада са интеграцијом AZD алатке
+- Применити најбоље праксе за продукционе примене апликација у контејнерима (безбедност, надгледање, трошкови, CI/CD)
+
+#### Кључни концепти које треба савладати
+- Захтеви предузећа у погледу безбедности и усклађености
+- Оквири управљања и примена смерница
+- Напредно надгледање и управљање трошковима
+- CI/CD интеграција и аутоматизовани токови рада примене
+- Стратегије плаво-зелене примене и канарских издања за радна оптерећења у контејнерима
+
+#### Практичне вежбе
+1. **Безбедност предузећа**: Примените свеобухватне безбедносне обрасце
+2. **Оквир управљања**: Подесите Azure Policy и управљање ресурсима
+3. **Напредно надгледање**: Креирајте контролне табле и аутоматизована упозорења
+4. **CI/CD интеграција**: Изградите аутоматизоване токове рада примене
+5. **Продукционе апликације у контејнерима**: Примените безбедност, надгледање и оптимизацију трошкова на пример [Microservices Architecture](../../../examples/container-app/microservices) пример
+
+#### Питања за процену
+- Како примењујете безбедност на нивоу предузећа у AZD применама?
+- Који обрасци управљања обезбеђују усклађеност и контролу трошкова?
+- Како дизајнирате скалабилно надгледање продукционих система?
+- Који CI/CD обрасци најбоље функционишу са AZD токовима рада?
+
+#### Циљеви учења
+- Разумети основе и кључне концепте Azure Developer CLI алатке
+- Успешно инсталирати и конфигурисати azd у свом развојном окружењу
+- Извршити прву примену помоћу постојећег шаблона
+- Упознати се са структуром azd пројекта и разумети кључне компоненте
+
+#### Кључни концепти које треба савладати
+- Шаблони, окружења и услуге
+- Структура конфигурације azure.yaml
+- Основне azd команде (init, up, down, deploy)
+- Принципи инфраструктуре као кода
+- Azure потврда идентитета и овлашћивање
+
+#### Практичне вежбе
+
+**Вежба 1.1: Инсталација и подешавање**
+```text
+# Complete these tasks:
 1. Install azd using your preferred method
-2. Install Azure CLI and authenticate
+2. Install Azure CLI only for exercises or template hooks that explicitly use `az`; authenticate AZD independently
 3. Verify installation with: azd version
 4. Test connectivity with: azd auth login
 5. Explore available templates: azd template list
 ```
 
-**Exercise 1.2: First Deployment**
-```bash
-# Разместити једноставну веб апликацију:
-1. Initialize project: azd init --template todo-nodejs-mongo
+**Вежба 1.2: Прва примена**
+```text
+# Deploy a simple web application:
+1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
 2. Review project structure and configuration files
 3. Deploy to Azure: azd up
 4. Test the deployed application
 5. Clean up resources: azd down
 ```
 
-**Exercise 1.3: Project Structure Analysis**
+**Вежба 1.3: Анализа структуре пројекта**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -312,18 +318,18 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Self-Assessment Questions
-1. What are the three core concepts of azd architecture?
-2. What is the purpose of the azure.yaml file?
-3. How do environments help manage different deployment targets?
-4. What authentication methods can be used with azd?
-5. What happens when you run `azd up` for the first time?
+#### Питања за самопроцену
+1. Која су три основна концепта azd архитектуре?
+2. Која је намена датотеке azure.yaml?
+3. Како окружења помажу у управљању различитим циљним окружењима за примену?
+4. Који начини потврде идентитета могу да се користе са azd алатком?
+5. Шта се дешава када први пут покренете `azd up` ?
 
 ---
 
-## Progress Tracking and Assessment Framework
-```bash
-# Креирајте и конфигуришите више окружења:
+## Праћење напретка и оквир за процену
+```text
+# Create and configure multiple environments:
 1. Create development environment: azd env new development
 2. Create staging environment: azd env new staging
 3. Create production environment: azd env new production
@@ -331,8 +337,8 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Exercise 2.2: Advanced Configuration**
-```yaml
+**Вежба 2.2: Напредна конфигурација**
+```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
 2. Pre and post deployment hooks
@@ -340,41 +346,41 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Exercise 2.3: Security Configuration**
-```bash
-# Примените најбоље безбедносне праксе:
+**Вежба 2.3: Конфигурација безбедности**
+```text
+# Implement security best practices:
 1. Configure managed identity for service authentication
 2. Set up Azure Key Vault for secrets management
 3. Implement least-privilege access controls
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Self-Assessment Questions
-1. How does azd handle environment variable precedence?
-2. What are deployment hooks and when should you use them?
-3. How do you configure different SKUs for different environments?
-4. What are the security implications of different authentication methods?
-5. How do you manage secrets and sensitive configuration data?
+#### Питања за самопроцену
+1. Како azd обрађује приоритете променљивих окружења?
+2. Шта су куке за примену и када треба да их користите?
+3. Како конфигуришете различите SKU-ове за различита окружења?
+4. Какве су безбедносне последице различитих начина потврде идентитета?
+5. Како управљате тајнама и осетљивим конфигурационим подацима?
 
-### Module 3: Deployment and Provisioning (Week 4)
+### Модул 3: Примена и обезбеђивање ресурса (4. недеља)
 
-#### Learning Objectives
-- Master deployment workflows and best practices
-- Understand Infrastructure as Code with Bicep templates
-- Implement complex multi-service architectures
-- Optimize deployment performance and reliability
+#### Циљеви учења
+- Овладати токовима рада примене и најбољим праксама
+- Разумети инфраструктуру као код помоћу Bicep шаблона
+- Применити сложене архитектуре са више услуга
+- Оптимизовати перформансе и поузданост примене
 
-#### Key Concepts to Master
-- Bicep template structure and modules
-- Resource dependencies and ordering
-- Deployment strategies (blue-green, rolling updates)
-- Multi-region deployments
-- Database migrations and data management
+#### Кључни концепти које треба савладати
+- Структура и модули Bicep шаблона
+- Зависности између ресурса и редослед
+- Стратегије примене (плаво-зелена примена, сукцесивна ажурирања)
+- Примене у више региона
+- Миграције база података и управљање подацима
 
-#### Practice Exercises
+#### Практичне вежбе
 
-**Exercise 3.1: Custom Infrastructure**
-```bicep
+**Вежба 3.1: Прилагођена инфраструктура**
+```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
 2. Database with backup and high availability
@@ -383,9 +389,9 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Exercise 3.2: Multi-Service Application**
-```bash
-# Поставите архитектуру микросервиса:
+**Вежба 3.2: Апликација са више сервиса**
+```text
+# Deploy a microservices architecture:
 1. Frontend web application
 2. Backend API service
 3. Database service
@@ -393,9 +399,9 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Exercise 3.3: Database Integration**
-```bash
-# Имплементирајте шаблоне за распоређивање базе података:
+**Вежба 3.3: Интеграција базе података**
+```text
+# Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
 2. Implement schema migrations
 3. Configure backup and recovery procedures
@@ -403,31 +409,33 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Self-Assessment Questions
-1. What are the advantages of using Bicep over ARM templates?
-2. How do you handle database migrations in azd deployments?
-3. What strategies exist for zero-downtime deployments?
-4. How do you manage dependencies between services?
-5. What are the considerations for multi-region deployments?
+#### Питања за самопроцену
+1. Које су предности коришћења Bicep-а у односу на ARM предлошке?
+2. Како се управља миграцијама базе података у azd применама?
+3. Које стратегије омогућавају примену без застоја?
+4. Како се управља зависностима између сервиса?
+5. Шта треба узети у обзир приликом примене у више региона?
 
-### Module 4: Pre-Deployment Validation (Week 5)
-- Спровести свеобухватне провере пре распоређивања
-- Савладати планирање капацитета и валидацију ресурса
+### Модул 4: Провера ваљаности пре примене (Недеља 5)
+
+#### Циљеви учења
+- Спровести свеобухватне провере пре примене
+- Овладати планирањем капацитета и провером ресурса
 - Разумети избор SKU-а и оптимизацију трошкова
-- Изградити аутоматизоване процесе валидације
+- Изградити аутоматизоване цевоводе за проверу
 
-#### Кључни концепти за овладавање
+#### Кључни појмови којима треба овладати
 - Квоте и ограничења Azure ресурса
 - Критеријуми за избор SKU-а и утицај на трошкове
-- Аутоматизовани скрипти и алати за валидацију
+- Аутоматизоване скрипте и алати за проверу
 - Методологије планирања капацитета
-- Тестирање перформанси и оптимизација
+- Тестирање и оптимизација перформанси
 
 #### Практичне вежбе
 
-**Exercise 4.1: Capacity Planning**
-```bash
-# Имплементирајте валидацију капацитета:
+**Вежба 4.1: Планирање капацитета**
+```text
+# Implement capacity validation:
 1. Create scripts to check Azure quotas
 2. Validate service availability in target regions
 3. Estimate resource costs for different SKUs
@@ -435,9 +443,9 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Exercise 4.2: Pre-flight Validation**
-```powershell
-# Изградити свеобухватан процес валидације:
+**Вежба 4.2: Провера пре покретања**
+```text
+# Build comprehensive validation pipeline:
 1. Authentication and permissions validation
 2. Template syntax and parameter validation
 3. Resource naming and availability checks
@@ -445,9 +453,9 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**Exercise 4.3: SKU Optimization**
-```bash
-# Оптимизовати конфигурације сервиса:
+**Вежба 4.3: Оптимизација SKU-а**
+```text
+# Optimize service configurations:
 1. Compare performance characteristics of different SKUs
 2. Implement cost-effective development configurations
 3. Design high-performance production configurations
@@ -455,33 +463,33 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Питања за самооцењивање
+#### Питања за самопроцену
 1. Који фактори треба да утичу на одлуке о избору SKU-а?
-2. Како проверити доступност Azure ресурса пре распоређивања?
-3. Које су кључне компоненте система провера пре распоређивања?
-4. Како проценити и контролисати трошкове распоређивања?
-5. Које праћење је суштинско за планирање капацитета?
+2. Како проверити доступност Azure ресурса пре примене?
+3. Које су кључне компоненте система за проверу пре покретања?
+4. Како проценити и контролисати трошкове примене?
+5. Који је надзор неопходан за планирање капацитета?
 
-### Модул 5: Решавање проблема и дебаговање (Недеља 6)
+### Модул 5: Решавање проблема и отклањање грешака (Недеља 6)
 
 #### Циљеви учења
-- Овладати систематским методологијама решавања проблема
-- Развити експертизу у дебаговању сложених проблема распоређивања
-- Спровести свеобухватно праћење и алармирање
-- Израдити процедуре за одговор на инциденте и опоравак
+- Овладати систематским методологијама за решавање проблема
+- Развити стручност у отклањању сложених проблема при примени
+- Увести свеобухватан надзор и упозорења
+- Изградити процедуре за одговор на инциденте и опоравак
 
-#### Кључни концепти за овладавање
-- Уобичајени обрасци неуспеха при распоређивању
-- Технике анализе и корелације логова
-- Праћење перформанси и оптимизација
-- Детекција и реаговање на безбедносне инциденте
+#### Кључни појмови којима треба овладати
+- Уобичајени обрасци неуспеха при примени
+- Технике анализе и корелације евиденција
+- Надзор и оптимизација перформанси
+- Откривање безбедносних инцидената и одговор на њих
 - Опоравак од катастрофе и континуитет пословања
 
 #### Практичне вежбе
 
-**Exercise 5.1: Troubleshooting Scenarios**
-```bash
-# Вежбајте решавање уобичајених проблема:
+**Вежба 5.1: Сценарији за решавање проблема**
+```text
+# Practice resolving common issues:
 1. Authentication and authorization failures
 2. Resource provisioning conflicts
 3. Application startup and runtime errors
@@ -489,9 +497,9 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Exercise 5.2: Monitoring Implementation**
-```bash
-# Поставите свеобухватно праћење:
+**Вежба 5.2: Увођење надзора**
+```text
+# Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
 2. Infrastructure monitoring with Azure Monitor
 3. Custom dashboards and alerting rules
@@ -499,9 +507,9 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Exercise 5.3: Incident Response**
-```bash
-# Израдите процедуре за реаговање на инциденте:
+**Вежба 5.3: Одговор на инциденте**
+```text
+# Build incident response procedures:
 1. Create runbooks for common problems
 2. Implement automated recovery procedures
 3. Set up notification and escalation workflows
@@ -509,32 +517,32 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Питања за самооцењивање
-1. Који је систематски приступ за решавање проблема при распоређивању azd?
-2. Како повезујете логове кроз више сервиса и ресурса?
-3. Који метрики праћења су најкритичнији за рано откривање проблема?
-4. Како спроводите ефикасне процедуре опоравка после катастрофе?
-5. Које су кључне компоненте плана за реаговање на инциденте?
+#### Питања за самопроцену
+1. Који је систематски приступ решавању проблема са azd применама?
+2. Како повезати евиденције из више сервиса и ресурса?
+3. Које су метрике надзора најважније за рано откривање проблема?
+4. Како применити ефикасне процедуре за опоравак од катастрофе?
+5. Које су кључне компоненте плана за одговор на инциденте?
 
-### Модул 6: Напредне теме и најбоље праксе (Недеље 7-8)
+### Модул 6: Напредне теме и најбоље праксе (Недеље 7–8)
 
 #### Циљеви учења
-- Спровести обрасце распоређивања предузећног нивоа
-- Овладати интеграцијом и аутоматизацијом CI/CD
-- Развити прилагођене шаблоне и допринети заједници
-- Разумети напредне захтеве за безбедност и усаглашеност
+- Применити обрасце примене за пословна окружења
+- Овладати системом CI/CD интеграцијом и аутоматизацијом
+- Развијати прилагођене предлошке и доприносити заједници
+- Разумети напредне безбедносне захтеве и захтеве усклађености
 
-#### Кључни концепти за овладавање
-- Обрасци интеграције CI/CD цевовода
-- Развој и дистрибуција прилагођених шаблона
-- Управљање и усаглашеност предузећа
-- Напредне мреже и безбедносне конфигурације
+#### Кључни појмови којима треба овладати
+- CI/Обрасци интеграције цевовода CD
+- Развој и дистрибуција прилагођених предложака
+- Корпоративно управљање и усклађеност
+- Напредне конфигурације мреже и безбедности
 - Оптимизација перформанси и управљање трошковима
 
 #### Практичне вежбе
 
-**Exercise 6.1: CI/CD Integration**
-```yaml
+**Вежба 6.1: CI/CD интеграција**
+```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
 2. Azure DevOps pipeline integration
@@ -543,9 +551,9 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Exercise 6.2: Custom Template Development**
-```bash
-# Креирајте и објавите прилагођене шаблоне:
+**Вежба 6.2: Развој прилагођених предложака**
+```text
+# Create and publish custom templates:
 1. Design template for your organization's architecture
 2. Implement parameterization and customization options
 3. Add comprehensive documentation and examples
@@ -553,9 +561,9 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Exercise 6.3: Enterprise Implementation**
-```bash
-# Имплементирајте функције корпоративног нивоа:
+**Вежба 6.3: Корпоративна имплементација**
+```text
+# Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
 2. Centralized logging and monitoring
 3. Compliance and governance controls
@@ -563,135 +571,135 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Питања за самооцењивање
-1. Како интегришете azd у постојеће CI/CD токове рада?
-2. Који су кључни аспекти развоја прилагођених шаблона?
-3. Како спроводите управљање и усаглашеност у azd распоређивањима?
-4. Које су најбоље праксе за распоређивања у предузећу на великој скали?
-5. Како ефикасно доприносите azd заједници?
+#### Питања за самопроцену
+1. Како интегрисати azd у постојеће CI/CD токове рада?
+2. Шта треба узети у обзир при развоју прилагођених предложака?
+3. Како применити управљање и усклађеност у azd применама?
+4. Које су најбоље праксе за примене у корпоративном обиму?
+5. Како ефикасно доприносити azd заједници?
 
 ## Практични пројекти
 
-### Пројекат 1: Лични портфолио веб-сајт
-**Сложеност**: Почетник  
-**Трајање**: 1-2 недеље
+### Пројекат 1: Веб-сајт личног портфолија
+**Сложеност**: Почетнички  
+**Трајање**: 1–2 недеље
 
-Изградите и распоредите лични портфолио веб-сајт користећи:
-- Хостинг статичног веб-сајта на Azure Storage
-- Конфигурација прилагођеног домена
-- Интеграција CDN-а за глобалне перформансе
-- Аутоматизовани процес за распоређивање
+Направите и примените веб-сајт личног портфолија користећи:
+- Хостовање статичког веб-сајта на Azure Storage-у
+- Конфигурацију прилагођеног домена
+- Интеграцију CDN-а за глобалне перформансе
+- Аутоматизовани цевовод за примену
 
-**Испоруке**:
-- Функционалан сајт распоређен на Azure
-- Прилагођени azd шаблон за распоређивања портфолија
-- Документација процеса распоређивања
-- Анализа трошкова и препоруке за оптимизацију
+**Резултати**:
+- Функционалан веб-сајт примењен на Azure-у
+- Прилагођени azd предложак за примену портфолија
+- Документацију поступка примене
+- Анализу трошкова и препоруке за оптимизацију
 
 ### Пројекат 2: Апликација за управљање задацима
 **Сложеност**: Средњи ниво  
-**Трајање**: 2-3 недеље
+**Трајање**: 2–3 недеље
 
-Креирајте full-stack апликацију за управљање задацима са:
-- React фронтенд распоређен на App Service
-- Node.js API бекенд са аутентикацијом
-- PostgreSQL база података са миграцијама
-- Праћење преко Application Insights
+Направите апликацију за управљање задацима са пуном функционалношћу, која обухвата:
+- React фронтенд примењен у App Service-у
+- Node.js позадински API са потврдом идентитета
+- PostgreSQL базу података са миграцијама
+- Надзор помоћу Application Insights-а
 
-**Испоруке**:
-- Целокупна апликација са корисничком аутентикацијом
-- Шема базе података и скрипте за миграције
-- Контролне табле за праћење и правила за алармирање
-- Конфигурација распоређивања за више окружења
+**Резултати**:
+- Комплетну апликацију са потврдом идентитета корисника
+- Шему базе података и скрипте за миграције
+- Надзорне контролне табле и правила за упозорења
+- Конфигурацију примене у више окружења
 
-### Пројекат 3: Микросервисна платформа за е-трговину
+### Пројекат 3: Платформа за е-трговину заснована на микросервисима
 **Сложеност**: Напредни  
-**Трајање**: 4-6 недеља
+**Трајање**: 4–6 недеља
 
-Дизајнирајте и имплементирајте платформу за е-трговину базирану на микросервисима:
+Осмислите и имплементирајте платформу за е-трговину засновану на микросервисима:
 - Више API сервиса (каталог, поруџбине, плаћања, корисници)
-- Интеграција реда порука са Service Bus
+- Интеграцију реда порука са Service Bus-ом
 - Redis кеш за оптимизацију перформанси
-- Свеобухватно бележење и праћење
+- Свеобухватно евидентирање и надзор
 
-**Референтни пример**: Погледајте [Архитектуру микросервиса](../../../examples/container-app/microservices) за шаблон спреман за продукцију и упутство за распоређивање
+**Референтни пример**: Погледајте [Архитектура микросервиса](../../../examples/container-app/microservices) за пример са два сервиса намењен учењу и упутство за примену. Редови порука, трајно чување података, потврда идентитета, обрада плаћања и припрема за продукционо окружење засебни су задаци пројекта.
 
-**Испоруке**:
-- Комплетна микросервисна архитектура
-- Обрасци међусервисне комуникације
-- Тестирање перформанси и оптимизација
-- Имплементација безбедности спремна за продукцију
+**Резултати**:
+- Комплетну архитектуру микросервиса
+- Обрасце комуникације између сервиса
+- Тестирање и оптимизацију перформанси
+- Безбедносну имплементацију спремну за продукцију
 
-## Процена и сертификовање
+## Процена и сертификација
 
 ### Провере знања
 
 Завршите ове провере након сваког модула:
 
-**Процена модула 1**: Основни концепти и инсталација
-- Питања са вишеструким избором о основним концептима
+**Провера знања за модул 1**: Основни појмови и инсталација
+- Питања са вишеструким избором о основним појмовима
 - Практични задаци инсталације и конфигурације
-- Једноставна вежба распоређивања
+- Једноставна вежба примене
 
-**Процена модула 2**: Конфигурација и окружења
-- Сценарији управљања окружењем
+**Провера знања за модул 2**: Конфигурација и окружења
+- Сценарији управљања окружењима
 - Вежбе за решавање проблема у конфигурацији
-- Имплементација безбедносних конфигурација
+- Имплементација безбедносне конфигурације
 
-**Процена модула 3**: Распоређивање и провизионисање
-- Изазови дизајна инфраструктуре
-- Сценарији распоређивања више сервиса
+**Провера знања за модул 3**: Примена и обезбеђивање ресурса
+- Изазови пројектовања инфраструктуре
+- Сценарији примене више сервиса
 - Вежбе оптимизације перформанси
 
-**Процена модула 4**: Валидација пре распоређивања
+**Провера знања за модул 4**: Провера ваљаности пре примене
 - Студије случаја планирања капацитета
 - Сценарији оптимизације трошкова
-- Имплементација валидационих цевовода
+- Имплементација цевовода за проверу
 
-**Процена модула 5**: Решавање проблема и дебаговање
-- Вежбе дијагнозе проблема
-- Задаци имплементације праћења
-- Симулације реаговања на инциденте
+**Провера знања за модул 5**: Решавање проблема и отклањање грешака
+- Вежбе дијагностиковања проблема
+- Задаци увођења надзора
+- Симулације одговора на инциденте
 
-**Процена модула 6**: Напредне теме
-- Дизајн CI/CD цевовода
-- Развој прилагођених шаблона
-- Сценарији архитектуре за предузећа
+**Провера знања за модул 6**: Напредне теме
+- CI/Пројектовање цевовода CD
+- Развој прилагођених предложака
+- Сценарији корпоративне архитектуре
 
-### Финални завршни пројекат
+### Завршни пројекат
 
-Дизајнирајте и имплементирајте комплетно решење које демонстрира овладавање свим концептима:
+Осмислите и имплементирајте комплетно решење које показује овладавање свим појмовима:
 
 **Захтеви**:
-- Архитектура апликације у више нивоа
-- Више окружења за распоређивање
-- Свеобухватно праћење и алармирање
-- Имплементација безбедности и усаглашености
+- Архитектура вишеслојне апликације
+- Више окружења за примену
+- Свеобухватан надзор и упозорења
+- Имплементација безбедности и усклађености
 - Оптимизација трошкова и подешавање перформанси
-- Комплетна документација и оперативни приручници
+- Комплетна документација и приручници за рад
 
 **Критеријуми оцењивања**:
 - Квалитет техничке имплементације
 - Потпуност документације
-- Придржавање безбедносних стандарда и најбољих пракси
+- Придржавање безбедносних и најбољих пракси
 - Оптимизација перформанси и трошкова
-- Ефикасност у решавању проблема и праћењу
+- Ефикасност решавања проблема и надзора
 
-## Ресурси и референце
+## Ресурси за учење и референце
 
 ### Званична документација
 - [Документација за Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep документација](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Документација за Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### Ресурси заједнице
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+- [Галерија AZD предложака](https://azure.github.io/awesome-azd/)
+- [Azure-Samples GitHub организација](https://github.com/Azure-Samples)
+- [GitHub репозиторијум Azure Developer CLI-ја](https://github.com/Azure/azure-dev)
 
-### Практична окружења
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+### Окружења за вежбање
+- [Бесплатни Azure налог](https://azure.microsoft.com/free/)
+- [Бесплатни ниво Azure DevOps-а](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Додатни алати
@@ -699,161 +707,163 @@ Analyze the following components:
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Препоруке распореда учења
+## Препоруке за распоред учења
 
-### Пуно радно време (8 недеља)
-- **Недеље 1-2**: Модули 1-2 (Увод, Конфигурација)
-- **Недеље 3-4**: Модули 3-4 (Распоређивање, Пре-распоређивање)
-- **Недеље 5-6**: Модули 5-6 (Решавање проблема, Напредне теме)
-- **Недеље 7-8**: Практични пројекти и завршна процена
+### Учење са пуним радним временом (8 недеља)
+- **Недеље 1–2**: Модули 1–2 (Увод, конфигурација)
+- **Недеље 3–4**: Модули 3–4 (Примена, провера пре примене)
+- **Недеље 5–6**: Модули 5–6 (Решавање проблема, напредне теме)
+- **Недеље 7–8**: Практични пројекти и завршна процена
 
-### Студије непуним радним временом (16 недеља)
-- **Недеље 1-4**: Модул 1 (Увод)
-- **Недеље 5-7**: Модул 2 (Конфигурација и окружења)
-- **Недеље 8-10**: Модул 3 (Распоређивање и провизионисање)
-- **Недеље 11-12**: Модул 4 (Валидација пре распоређивања)
-- **Недеље 13-14**: Модул 5 (Решавање проблема и дебаговање)
-- **Недеље 15-16**: Модул 6 (Напредне теме и процена)
+### Учење са скраћеним радним временом (16 недеља)
+- **Недеље 1–4**: Модул 1 (Увод)
+- **Недеље 5–7**: Модул 2 (Конфигурација и окружења)
+- **Недеље 8–10**: Модул 3 (Примена и обезбеђивање ресурса)
+- **Недеље 11–12**: Модул 4 (Провера ваљаности пре примене)
+- **Недеље 13–14**: Модул 5 (Решавање проблема и отклањање грешака)
+- **Недеље 15–16**: Модул 6 (Напредне теме и процена)
 
 ---
 
-## Праћење напретка и оквир за оцену
+## Праћење напретка и оквир за процену
 
-### Контролна листа завршетка поглавља
+### Контролна листа за завршетак поглавља
 
-Пратите свој напредак кроз свако поглавље помоћу ових мерљивих исхода:
+Пратите напредак у сваком поглављу помоћу ових мерљивих исхода:
 
 #### 📚 Поглавље 1: Основе и брзи почетак
-- [ ] **Инсталација завршена**: AZD инсталиран и верификован на вашој платформи
-- [ ] **Прво распоређивање**: Успешно распоређен шаблон todo-nodejs-mongo
-- [ ] **Подешавање окружења**: Конфигурисане прве променљиве окружења
-- [ ] **Навигација ресурса**: Истражени распоређени ресурси у Azure порталу
-- [ ] **Владање командама**: Удобно са основним AZD командама
+- [ ] **Инсталација је завршена**: AZD је инсталиран и проверен на вашој платформи
+- [ ] **Прва примена**: Успешно је примењен предложак todo-nodejs-mongo
+- [ ] **Подешавање окружења**: Конфигурисане су прве променљиве окружења
+- [ ] **Навигација ресурсима**: Истражени су примењени ресурси у Azure порталу
+- [ ] **Овладавање командама**: Сигурно коришћење основних AZD команди
 
-#### 🤖 Поглавље 2: Развој оријентисан на AI
-- [ ] **Распоређивање AI шаблона**: Успешно распоређен azure-search-openai-demo
-- [ ] **Имплементација RAG-а**: Конфигурисано индексирање и преузимање докумената
-- [ ] **Конфигурација модела**: Подешени различити AI модели са различитим сврхама
-- [ ] **Праћење AI**: Имплементиран Application Insights за AI радне оптерећења
-- [ ] **Оптимизација перформанси**: Подешене перформансе AI апликације
+#### 🤖 Поглавље 2: Развој усмерен на вештачку интелигенцију  
+- [ ] **Примена AI предлошка**: Успешно је примењен azure-search-openai-demo
+- [ ] **Имплементација RAG-а**: Конфигурисано је индексирање и преузимање докумената
+- [ ] **Конфигурација модела**: Подешено је више AI модела за различите намене
+- [ ] **Надзор AI система**: Application Insights је уведен за AI радне процесе
+- [ ] **Оптимизација перформанси**: Подешене су перформансе AI апликације
 
-#### ⚙️ Поглавље 3: Конфигурација и аутентикација
-- [ ] **Подешавање више окружења**: Конфигурисана dev, staging и prod окружења
-- [ ] **Имплементација безбедности**: Подешена аутентикација управљаним идентитетом
-- [ ] **Управљање тајнама**: Интегрисан Azure Key Vault за осетљиве податке
-- [ ] **Управљање параметрима**: Креиране конфигурације специфичне за окружење
-- [ ] **Мастерство аутентикације**: Имплементирани сигурни обрасци приступа
+#### ⚙️ Поглавље 3: Конфигурација и потврда идентитета
+- [ ] **Подешавање више окружења**: Конфигурисана су dev, staging и prod окружења
+- [ ] **Имплементација безбедности**: Подешена је потврда идентитета помоћу управљаног идентитета
+- [ ] **Управљање тајнама**: Azure Key Vault је интегрисан за осетљиве податке
+- [ ] **Управљање параметрима**: Направљене су конфигурације специфичне за окружење
+- [ ] **Овладавање потврдом идентитета**: Примењени су безбедни обрасци приступа
 
-#### 🏗️ Поглавље 4: Инфраструктура као код и распоређивање
-- [ ] **Креирање прилагођеног шаблона**: Изграђен шаблон апликације са више сервиса
-- [ ] **Вештина у Bicep-у**: Креирани модуларни, поново употребљиви инфраструктурни компоненти
-- [ ] **Аутоматизација распоређивања**: Имплементиране скрипте пре/после распоређивања
-- [ ] **Дизајн архитектуре**: Распоређена сложена микросервисна архитектура
-- [ ] **Оптимизација шаблона**: Оптимизовани шаблони за перформансе и трошкове
+#### 🏗️ Поглавље 4: Инфраструктура као код и примена
+- [ ] **Креирање прилагођеног предлошка**: Направљен је предложак апликације са више сервиса
+- [ ] **Овладавање Bicep-ом**: Направљене су модуларне инфраструктурне компоненте за вишекратну употребу
+- [ ] **Аутоматизација примене**: Уведене су почетне радње пре/и после примене
+- [ ] **Пројектовање архитектуре**: Примењена је сложена архитектура микросервиса
+- [ ] **Оптимизација предложака**: Предлошци су оптимизовани за перформансе и трошкове
 
-#### 🎯 Поглавље 5: Решења AI са више агената
-- [ ] **Распоређивање малопродајног решења**: Распоређен комплетан сценарио за више агената у малопродаји
-- [ ] **Прилагођавање агената**: Модификовано понашање Customer и Inventory агената
-- [ ] **Скалирање архитектуре**: Имплементирано балансирање оптерећења и аутоматско скалирање
-- [ ] **Праћење у продукцији**: Постављено свеобухватно праћење и алармирање
-- [ ] **Подешавање перформанси**: Оптимизовани перформанси система са више агената
+#### 🎯 Поглавље 5: AI решења са више агената
+- [ ] **Преглед архитектуре малопродаје**: Утврђене су недостајуће компоненте апликације и испланирана њихова имплементација и провера
+- [ ] **Прилагођавање агената**: Измењено је понашање агената Customer и Inventory
+- [ ] **Проширивање архитектуре**: Уведено је уравнотежавање оптерећења и аутоматско скалирање
+- [ ] **Надзор продукционог окружења**: Подешен је свеобухватан надзор и упозорења
+- [ ] **Подешавање перформанси**: Оптимизоване су перформансе система са више агената
 
-#### 🔍 Поглавље 6: Валидација и планирање пре распоређивања
-- [ ] **Анализа капацитета**: Анализирани захтеви ресурса за апликације
-- [ ] **Оптимизација SKU-а**: Одабрани економични нивои услуга
-- [ ] **Аутоматизација валидације**: Имплементиране скрипте за провере пре распоређивања
-- [ ] **Планирање трошкова**: Креиране процене трошкова распоређивања и буџети
-- [ ] **Оцењивање ризика**: Идентификовани и ублажени ризици распоређивања
+#### 🔍 Поглавље 6: Провера ваљаности и планирање пре примене
+- [ ] **Анализа капацитета**: Анализирани су захтеви апликација за ресурсима
+- [ ] **Оптимизација SKU-а**: Изабрани су исплативи нивои услуга
+- [ ] **Аутоматизација провере**: Имплементиране су скрипте за проверу пре примене
+- [ ] **Планирање трошкова**: Направљене су процене трошкова примене и буџети
+- [ ] **Процена ризика**: Утврђени су ризици примене и ублажени
 
-#### 🚨 Поглавље 7: Решавање проблема и дебаговање
-- [ ] **Дијагностичке вештине**: Успешно дебаговани намерно покварени деплоји
-- [ ] **Анализа логова**: Ефикасно коришћење Azure Monitor и Application Insights
-- [ ] **Подешавање перформанси**: Оптимизоване споро извршавајуће апликације
-- [ ] **Процедуре опоравка**: Имплементирани резервни и процедури опоравка
-- [ ] **Подешавање праћења**: Креирано проактивно праћење и алармирање
+#### 🚨 Поглавље 7: Решавање проблема и отклањање грешака
+- [ ] **Дијагностичке вештине**: Успешно су отклоњене грешке у намерно поквареним применама
+- [ ] **Анализа евиденција**: Azure Monitor и Application Insights су ефикасно коришћени
+- [ ] **Подешавање перформанси**: Оптимизоване су апликације са слабим перформансама
+- [ ] **Процедуре опоравка**: Уведене су резервне копије и опоравак од катастрофе
+- [ ] **Подешавање надзора**: Направљен је проактиван надзор и упозоравање
 
-#### 🏢 Поглавље 8: Продукцијски и предузетнички обрасци
-- [ ] **Индустријска безбедност**: Имплементирани свеобухватни безбедносни обрасци
-- [ ] **Оквир управљања**: Подешен Azure Policy и управљање ресурсима
-- [ ] **Напредно праћење**: Креиране контролне табле и аутоматско алармирање
-- [ ] **CI/CD интеграција**: Изграђени аутоматизовани деплоyмент цевоводи
-- [ ] **Имплементација усаглашености**: Испуњени захтеви усаглашености предузећа
+#### 🏢 Поглавље 8: Продукциони и корпоративни обрасци
+- [ ] **Корпоративна безбедност**: Примењени су свеобухватни безбедносни обрасци
+- [ ] **Оквир управљања**: Подешени су Azure Policy и управљање ресурсима
+- [ ] **Напредни надзор**: Направљене су контролне табле и аутоматизована упозорења
+- [ ] **CI/CD интеграција**: Изграђени су аутоматизовани цевоводи за примену
+- [ ] **Имплементација усклађености**: Испуњени су захтеви корпоративне усклађености
 
-### Временска линија учења и прекретнице
+### Временски план учења и кључне прекретнице
 
-#### Недеље 1-2: Изградња основа
-- **Циљ**: Распоредити прву AI апликацију користећи AZD
-- **Валидација**: Функционална апликација доступна преко јавног URL-а
+#### Недеље 1–2: Изградња основа
+- **Кључна прекретница**: Применити прву AI апликацију помоћу AZD-а
+- **Провера**: Функционалној апликацији може се приступити преко јавног URL-а
 - **Вештине**: Основни AZD токови рада и интеграција AI сервиса
 
-#### Недеље 3-4: Савладавање конфигурације
-- **Циљ**: Распоређивање у више окружења са сигурном аутентикацијом
-- **Валидација**: Иста апликација распоређена у dev/staging/prod
+#### Недеље 3–4: Овладавање конфигурацијом
+- **Кључна прекретница**: Примена у више окружења уз безбедну потврду идентитета
+- **Провера**: Иста апликација је примењена у dev/staging/prod окружењима
 - **Вештине**: Управљање окружењима и имплементација безбедности
 
-#### Недеље 5-6: Стручност у инфраструктури
-- **Циљ**: Прилагођени шаблон за сложену апликацију са више сервиса
-- **Валидација**: Поново употребљив шаблон распоређен од стране другог члана тима
-- **Вештине**: Мастерство у Bicep-у и аутоматизација инфраструктуре
+#### Недеље 5–6: Стручност у инфраструктури
+- **Кључна прекретница**: Прилагођени предложак за сложену апликацију са више сервиса
+- **Провера**: Други члан тима је применио предложак за вишекратну употребу
+- **Вештине**: Овладавање Bicep-ом и аутоматизацијом инфраструктуре
 
-#### Недеље 7-8: Напредна AI имплементација
-- **Циљ**: Решење са више агената спремно за продукцију
-- **Валидација**: Систем подноси реално оптерећење са праћењем
+#### Недеље 7–8: Напредна имплементација AI решења
+- **Кључна прекретница**: Продукционо AI решење са више агената
+- **Провера**: Систем обрађује оптерећење из стварног света уз надзор
 - **Вештине**: Оркестрација више агената и оптимизација перформанси
 
-#### Недеље 9-10: Спремност за продукцију
-- **Циљ**: Распоређивање у предузећу са пуном усаглашеношћу
-- **Валидација**: Прошао безбедносни преглед и ревизију оптимизације трошкова
-- **Вештине**: Управљање, праћење и CI/CD интеграција
+#### Недеље 9–10: Припрема за продукцију
+- **Кључна прекретница**: Примена корпоративног нивоа са потпуном усклађеношћу
+- **Провера**: Успешно пролази безбедносну проверу и ревизију оптимизације трошкова
+- **Вештине**: Управљање, надзор и CI/CD интеграција
 
-### Методе провере знања
-1. **Практична распоређивања**: Функционалне апликације за свако поглавље
+### Процена и сертификација
+
+#### Методе провере знања
+1. **Практична постављања**: Функционалне апликације за свако поглавље
 2. **Прегледи кода**: Процена квалитета шаблона и конфигурације
-3. **Решавање проблема**: Сценарији и решења за дијагнозу
-4. **Подучавање вршњака**: Објашњавање концепата другим ученицима
-5. **Допринос заједници**: Дељење шаблона или унапређења
+3. **Решавање проблема**: Сценарији за решавање проблема и решења
+4. **Подучавање колега**: Објасните концепте другим полазницима
+5. **Допринос заједници**: Поделите шаблоне или побољшања
 
 #### Исходи професионалног развоја
-- **Портфолио пројекти**: 8 production-ready deployments
-- **Техничке вештине**: Industry-standard AZD and AI deployment expertise
-- **Сопствене способности у решавању проблема**: Independent troubleshooting and optimization
-- **Признање у заједници**: Active participation in Azure developer community
-- **Напредовање у каријери**: Skills directly applicable to cloud and AI roles
+- **Пројекти за портфолио**: Постављања за учење и вежбе из архитектуре; спремност за продукцију захтева засебну имплементацију и преглед
+- **Техничке вештине**: Стручност за AZD и постављање AI решења по индустријским стандардима
+- **Способности решавања проблема**: Самостално решавање проблема и оптимизација
+- **Признање заједнице**: Активно учешће у Azure заједници програмера
+- **Напредовање у каријери**: Вештине које су непосредно применљиве у пословима у облаку и AI области
 
-#### Метрике успеха
-- **Стопа успешности имплементација**: >95% successful deployments
-- **Време за отклањање проблема**: <30 minutes for common issues
-- **Оптимизација перформанси**: Demonstrable improvements in cost and performance
-- **Сагласност са безбедносним стандардима**: All deployments meet enterprise security standards
-- **Пренос знања**: Ability to mentor other developers
+#### Показатељи успеха
+- **Стопа успешности постављања**: >95% успешних постављања
+- **Време решавања проблема**: <30 минута за уобичајене проблеме
+- **Оптимизација перформанси**: Уочљива побољшања трошкова и перформанси
+- **Безбедносни преглед**: Документујте контроле и преостале недостатке у односу на захтеве ваше организације; завршетак курса не потврђује усклађеност
+- **Пренос знања**: Способност менторисања других програмера
 
-### Континуирано учење и ангажман заједнице
+### Континуирано учење и ангажовање у заједници
 
-#### Останите у току
-- **Ажурирања Azure**: Follow Azure Developer CLI release notes
-- **Догађаји заједнице**: Participate in Azure and AI developer events
-- **Документација**: Contribute to community documentation and examples
-- **Повратна информација**: Provide feedback on course content and Azure services
+#### Будите у току
+- **Azure ажурирања**: Пратите белешке о издањима Azure Developer CLI-ја
+- **Догађаји заједнице**: Учествујте на догађајима за Azure и AI програмере
+- **Документација**: Доприносите документацији и примерима заједнице
+- **Повратне информације**: Дајте повратне информације о садржају курса и Azure услугама
 
 #### Развој каријере
-- **Професионална мрежа**: Connect with Azure and AI experts
-- **Могућности за говор**: Present learnings at conferences or meetups
-- **Допринесци отвореном коду**: Contribute to AZD templates and tools
-- **Менторство**: Guide other developers in their AZD learning journey
+- **Професионална мрежа**: Повежите се са стручњацима за Azure и AI
+- **Прилике за предавање**: Представите стечена знања на конференцијама или окупљањима
+- **Допринос пројектима отвореног кода**: Доприносите AZD шаблонима и алатима
+- **Менторство**: Усмерите друге програмере на њиховом путу учења AZD-а
 
 ---
 
 **Навигација кроз поглавља:**
 - **📚 Почетна страница курса**: [AZD за почетнике](../README.md)
-- **📖 Почните са учењем**: [Поглавље 1: Основа & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Праћење напретка**: Track your advancement through the comprehensive 8-chapter learning system
+- **📖 Почните да учите**: [Поглавље 1: Основе и брзи почетак](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Праћење напретка**: Пратите свој напредак кроз свеобухватни систем учења од 8 поглавља
 - **🤝 Заједница**: [Azure Discord](https://discord.gg/microsoft-azure) за подршку и дискусију
 
-**Праћење напретка учења**: Користите овај структурисани водич да савладате Azure Developer CLI кроз прогресивно, практично учење са мерљивим резултатима и користима за професионални развој.
+**Праћење напретка у учењу**: Користите овај структурисани водич да овладате Azure Developer CLI-јем кроз постепено, практично учење са мерљивим исходима и предностима за професионални развој.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Одрицање од одговорности**:
-Овај документ је преведен уз помоћ AI сервиса за превођење [Co-op Translator](https://github.com/Azure/co-op-translator). Иако настојимо да будемо прецизни, молимо имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на свом изворном језику треба сматрати обавезујућим извором. За критичне информације препоручује се професионални људски превод. Не сносимо одговорност за било какве неспоразуме или погрешна тумачења која произилазе из употребе овог превода.
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

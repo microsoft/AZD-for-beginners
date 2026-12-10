@@ -1,6 +1,7 @@
 # 4. Конфигуришите шаблон
 
-!!! tip "НА КРАЈУ ОВОГ МОДУЛА МОЋИ ЋЕТЕ ДА"
+> [!TIP]
+> **До краја овог модула моћи ћете да:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. Лабораторија: омогућите опционално претраживање и праћење
 
-!!! warning "Ова подешавања могу додати наплаћиване ресурсе"
+> [!WARNING]
+> **Ова подешавања могу да додају ресурсе који се наплаћују**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 
