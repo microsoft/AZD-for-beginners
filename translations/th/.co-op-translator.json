@@ -29,19 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "th"
   },
-  "__translation_failures__": {
-    "docs/chapter-08-production/production-ai-practices.md": {
-      "original_hash": "9fbedacd6668e71b42c90685832ae72c",
-      "source_file": "docs/chapter-08-production/production-ai-practices.md",
-      "language_code": "th",
-      "failure_date": "2026-12-10T10:11:39+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'production-ai-practices.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'production-ai-practices.md' could not rebuild the protected Markdown layout: Response contained an ambiguous extra JSON value.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-12-10T09:57:59+00:00",
@@ -241,8 +228,8 @@
     "language_code": "th"
   },
   "docs/chapter-08-production/production-ai-practices.md": {
-    "original_hash": "5607d88a9ca9fcb5d9d396e3dcc804d2",
-    "translation_date": "2026-11-08T10:48:34+00:00",
+    "original_hash": "9fbedacd6668e71b42c90685832ae72c",
+    "translation_date": "2026-12-10T16:00:02+00:00",
     "source_file": "docs/chapter-08-production/production-ai-practices.md",
     "language_code": "th"
   },
