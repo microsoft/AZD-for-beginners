@@ -1,7 +1,7 @@
 targetScope = 'subscription'
 
 @minLength(1)
-@maxLength(64)
+@maxLength(40)
 @description('Name of the environment')
 param environmentName string
 
@@ -10,16 +10,18 @@ param environmentName string
 param location string
 
 @description('OpenAI model deployment name')
-param openAIModelName string = 'gpt-4.1'
+param openAIModelName string = 'gpt-6.1-sol'
 
 @description('OpenAI model version')
-param openAIModelVersion string = '2025-04-14'
+param openAIModelVersion string = '2026-09-29'
 
 @description('OpenAI deployment capacity units; quota mapping depends on model and SKU')
-param openAICapacity int = 20
+@minValue(1)
+param openAICapacity int = 10
 
 @description('Id of the user or app to assign application roles')
-param principalId string = ''
+@minLength(1)
+param principalId string
 
 // Generate unique resource names
 var resourceToken = toLower(uniqueString(subscription().id, environmentName, location))
@@ -30,18 +32,6 @@ resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
   name: 'rg-${environmentName}'
   location: location
   tags: tags
-}
-
-// Deploy Key Vault for secure storage
-module keyVault './resources/keyvault.bicep' = {
-  name: 'keyvault'
-  scope: rg
-  params: {
-    location: location
-    resourceToken: resourceToken
-    principalId: principalId
-    tags: tags
-  }
 }
 
 // Deploy Azure OpenAI
@@ -55,18 +45,8 @@ module openAI './resources/openai.bicep' = {
     modelName: openAIModelName
     modelVersion: openAIModelVersion
     capacity: openAICapacity
+    principalId: principalId
     tags: tags
-  }
-}
-
-// Store OpenAI secrets in Key Vault
-module secrets './resources/secrets.bicep' = {
-  name: 'secrets'
-  scope: rg
-  params: {
-    keyVaultName: keyVault.outputs.keyVaultName
-    openAIEndpoint: openAI.outputs.openAIEndpoint
-    openAIName: openAI.outputs.openAIName
   }
 }
 
@@ -77,5 +57,5 @@ output AZURE_OPENAI_ENDPOINT string = openAI.outputs.openAIEndpoint
 output AZURE_OPENAI_NAME string = openAI.outputs.openAIName
 output AZURE_OPENAI_MODEL string = openAIModelName
 output AZURE_OPENAI_RESOURCE_ID string = openAI.outputs.openAIResourceId
-output AZURE_KEY_VAULT_NAME string = keyVault.outputs.keyVaultName
-output AZURE_KEY_VAULT_ENDPOINT string = keyVault.outputs.keyVaultEndpoint
+output AZURE_AI_PROJECT_ENDPOINT string = openAI.outputs.projectEndpoint
+output AZURE_AI_PROJECT_ID string = openAI.outputs.projectId

@@ -1,0 +1,7 @@
+.azure/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+test_*.py

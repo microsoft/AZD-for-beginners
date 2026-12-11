@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 import logging
 
@@ -21,7 +21,7 @@ def health():
     """Health check endpoint"""
     return jsonify({
         'status': 'healthy',
-        'timestamp': datetime.utcnow().isoformat() + 'Z',
+        'timestamp': datetime.now(timezone.utc).isoformat(),
         'service': 'simple-flask-api',
         'version': '1.0.0'
     })
@@ -45,13 +45,15 @@ def create_item():
         return jsonify({'error': 'Request must be a JSON object'}), 400
     if not isinstance(data.get('name'), str) or not data['name'].strip():
         return jsonify({'error': 'A non-empty name is required'}), 400
+    if not isinstance(data.get('description', ''), str):
+        return jsonify({'error': 'Description must be a string'}), 400
     
     item_counter += 1
     item = {
         'id': item_counter,
         'name': data.get('name'),
         'description': data.get('description', ''),
-        'created_at': datetime.utcnow().isoformat() + 'Z'
+        'created_at': datetime.now(timezone.utc).isoformat()
     }
     items[item_counter] = item
     
@@ -81,10 +83,12 @@ def update_item(item_id):
         return jsonify({'error': 'Request must be a JSON object'}), 400
     if 'name' in data and (not isinstance(data['name'], str) or not data['name'].strip()):
         return jsonify({'error': 'A non-empty name is required'}), 400
+    if 'description' in data and not isinstance(data['description'], str):
+        return jsonify({'error': 'Description must be a string'}), 400
     items[item_id].update({
         'name': data.get('name', items[item_id]['name']),
         'description': data.get('description', items[item_id]['description']),
-        'updated_at': datetime.utcnow().isoformat() + 'Z'
+        'updated_at': datetime.now(timezone.utc).isoformat()
     })
     
     logger.info(f"Updated item {item_id}")

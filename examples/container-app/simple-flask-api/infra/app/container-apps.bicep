@@ -5,7 +5,7 @@ param resourceToken string
 param tags object
 
 // Log Analytics Workspace
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2026-03-01' = {
   name: 'log-${environmentName}-${resourceToken}'
   location: location
   tags: tags
@@ -30,7 +30,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
 }
 
 // Container Registry
-resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-01-01-preview' = {
+resource containerRegistry 'Microsoft.ContainerRegistry/registries@2026-11-01' = {
   name: 'cr${resourceToken}'
   location: location
   tags: tags
@@ -38,12 +38,13 @@ resource containerRegistry 'Microsoft.ContainerRegistry/registries@2023-01-01-pr
     name: 'Basic'
   }
   properties: {
-    adminUserEnabled: true
+    adminUserEnabled: false
+    roleAssignmentMode: 'LegacyRegistryPermissions'
   }
 }
 
 // Container Apps Environment
-resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2023-05-01' = {
+resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2026-07-01' = {
   name: 'cae-${environmentName}-${resourceToken}'
   location: location
   tags: tags

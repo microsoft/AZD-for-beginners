@@ -1,5 +1,7 @@
 # Environment files
 .env
+.env.*
+!.env.sample
 .azure/
 
 # Python

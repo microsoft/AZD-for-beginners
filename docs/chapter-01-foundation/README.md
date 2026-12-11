@@ -8,7 +8,9 @@
 
 This chapter introduces Azure Developer CLI (azd) fundamentals. You'll learn core concepts, install the tools, and deploy your first application to Azure.
 
-> Command and configuration review target: `azd 1.37.2` (November 2026). Live Azure provisioning was not run during review.
+> **Review scope:** Chapter commands were reviewed against `azd 1.37.2` in November.
+> The separate [December sample validation](../../examples/VALIDATION.md) uses
+> `azd 1.40.2` and includes selected live Azure checks, not every lesson fragment.
 
 ## Learning Objectives
 
@@ -52,6 +54,9 @@ If the script reports missing tools, fix those first and then continue with the 
 
 ## 🚀 Quick Start
 
+Run these Bash commands from the repository root with Docker running. Use the
+maintained local Flask sample; the older todo templates are archived.
+
 ```bash
 # Check installation
 azd version
@@ -60,15 +65,21 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Expected health response: HTTP 200 with `"status": "healthy"`. Follow the
+[sample guide](../../examples/container-app/simple-flask-api/) for CRUD checks.
+Confirm resource removal in Azure; do not use force or purge as the default.
 
 ---
 
@@ -81,7 +92,7 @@ azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---

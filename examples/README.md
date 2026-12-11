@@ -17,7 +17,7 @@ There are **four application samples** and **one infrastructure scaffold**:
 | [Simple Flask API](container-app/simple-flask-api/) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Container deployment, probes, logs | Beginner |
 | [Two-service microservices](container-app/microservices/) | Node.js gateway and read-only Python product service, Dockerfiles, Bicep, `azure.yaml` | Internal HTTPS communication, independent scaling | Intermediate |
 | [Database app](database-app/) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL connectivity, initialization, logs | Intermediate |
-| [Azure OpenAI chat](azure-openai-chat/) | Local Python CLI, Azure OpenAI and Key Vault Bicep, infrastructure-only `azure.yaml` | Model provisioning, chat history, token estimates | Intermediate |
+| [Azure OpenAI chat](azure-openai-chat/) | Local Python CLI, passwordless Foundry account/project/model Bicep, infrastructure-only `azure.yaml` | Entra authentication, v1 Responses, chat history | Intermediate |
 | [Retail infrastructure](retail-multiagent-arm-template/) | ARM template, parameters, Bash deployment script; **hello-world containers only** | Infrastructure for a future multi-agent application | Advanced |
 
 The [retail scenario](retail-scenario.md) is an **architecture blueprint**, not a
@@ -27,6 +27,20 @@ hardening is included. These must be designed, built, and tested separately.
 
 The [microservices overview](microservices/README.md) points to the runnable
 two-service sample; it is not another deployment directory.
+
+## What has been validated
+
+The [December 10, 2026 validation record](VALIDATION.md) lists the exact checks
+for each local application using azd 1.40.2. These include real HTTP checks,
+passwordless model calls, SQL persistence and managed-identity checks, and
+cross-service telemetry where implemented. The chat application remains a
+local CLI calling Azure, not a hosted web application.
+
+Retail has successful inventory and embedding inference evidence, but its
+complete multi-region scaffold remains blocked and no working agent application
+is provided. A full dev-container image build also passes, with a documented
+default post-create package-network limitation. Treat a source build, an image
+build, a live service check, and a complete Azure deployment as different results.
 
 ## Recommended learning path
 
@@ -59,8 +73,9 @@ Expected: HTTP 200 and JSON containing `"status": "healthy"`.
 You need Docker running for the local container build.
 
 For chat, follow the [chat README](azure-openai-chat/README.md): use
-`azd provision`, load the API key from Key Vault into the current shell, install
-`src/requirements.txt`, and run `python src/chat.py`. There is no hosted chat service.
+`azd provision`, load the non-secret endpoint/deployment outputs, sign in with
+Azure CLI, install `src/requirements.txt`, and run `python src/chat.py`.
+There is no hosted chat service and no API key to retrieve.
 
 For retail, use the [ARM guide](retail-multiagent-arm-template/README.md).
 It has no `azure.yaml` and is **not** deployed or removed by `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Their maintainers own setup instructions, implementation, dependencies, and cost
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Conversational AI sample |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java microservices |
 
+**Upstream status checked December 10, 2026:** the four `todo-*` repositories
+and `contoso-chat` in this table are **archived**. Keep them only as historical
+references, not current deployment starting points. The other five repositories
+were not archived. The [pinned follow-up](VALIDATION.md#external-source-pins-and-validation-scope)
+records 11 completed component build/test checks out of 20, including alternate
+public package transports. Nine units remain blocked; none of these external
+applications received a new Azure deployment in this audit.
+
 Discover more projects in the [AZD template gallery](https://azure.github.io/awesome-azd/).
 Do not assume an external project supports `azd` without checking its current README.
 
@@ -129,7 +152,9 @@ azd down
 
 Review the deletion prompt. For retail, delete only the dedicated resource group
 you created, using the instructions in its ARM guide. Check Azure Cost Management
-after cleanup; billing data can arrive later.
+after cleanup; billing data can arrive later. Verify that deletion has completed,
+not merely been submitted. Do not remove reused Foundry projects or purge
+soft-deleted items without separate ownership review and explicit approval.
 
 ## Contributing
 

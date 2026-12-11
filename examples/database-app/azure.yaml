@@ -1,9 +1,31 @@
 name: database-app
 metadata:
-  template: database-app@0.0.1-beta
+  template: database-app@0.1.0
+
+requiredVersions:
+  azd: ">= 1.40.1"
 
 services:
   web:
     project: ./src/web
-    language: python
+    language: docker
     host: appservice
+    docker:
+      path: ./Dockerfile
+      platform: linux/amd64
+
+hooks:
+  preprovision:
+    windows:
+      shell: pwsh
+      run: python scripts/check_config.py
+    posix:
+      shell: sh
+      run: python3 scripts/check_config.py
+  postprovision:
+    windows:
+      shell: pwsh
+      run: python scripts/bootstrap.py
+    posix:
+      shell: sh
+      run: python3 scripts/bootstrap.py

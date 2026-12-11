@@ -1,281 +1,305 @@
 # Flask and Azure SQL on App Service
 
-**Level:** Intermediate · **Time:** 30–60 minutes including prerequisites
+**Level:** Intermediate · **Time:** 30–60 minutes after prerequisites
 
-This sample deploys a Python Flask read API to **Linux App Service** and a Basic
-Azure SQL database. Source, Bicep, and azd configuration are included. It is a
-learning application, not a production-ready database architecture.
+Deploy a read-only Flask API with Azure Developer CLI (`azd`). This sample uses
+Microsoft Entra tokens instead of SQL passwords. A managed identity is an Azure
+identity assigned to your application; Azure supplies its credentials.
+
+The **same Dockerfile runs locally and in Linux App Service**. Unlike a source/ZIP
+deployment, this installs the actual Microsoft SQL ODBC system driver as well as
+the Python packages. No passwords, API keys, or registry admin credentials are
+required.
 
 ## What you'll learn
 
-- Provision App Service, SQL, and monitoring resources with Bicep.
-- Configure encrypted SQL connectivity without committing credentials.
-- Initialize a schema before starting Gunicorn workers.
-- Verify seeded data, not-found responses, and database health.
+You'll provision the infrastructure, initialize the database as the deployment
+administrator, and then run the API as a separate read-only identity.
+
+You'll also distinguish a missing product (404) from a database outage (503 on
+the readiness endpoint), and run local tests without an Azure subscription.
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-Resources: dedicated resource group, B1 Linux App Service plan, Python 3.11 Web
-App, SQL server and Basic 2-GB database, Application Insights, and Log Analytics.
-The Web App uses **source/ZIP deployment and Oryx dependency installation**;
-`azd deploy` does not build or deploy the optional Dockerfile.
+Resources: dedicated resource group, B1 Linux App Service plan, container Web App,
+Basic Azure Container Registry, user-assigned managed identity, Entra-only SQL
+server, Basic 2-GB SQL database, Application Insights, and Log Analytics.
 
 ## Prerequisites
 
-- Current stable [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (published release at review time: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for verification.
-- Azure subscription, permissions to create the listed resources, and regional quota.
-- Python **3.11** for local development; the committed `pyodbc==5.0.1` may require
-  native build tools on newer Python versions.
-- Microsoft ODBC Driver 18 (or 17) for SQL Server on local machines. `pip install
-  pyodbc` does not install the system driver. See
-  [ODBC installation](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- Docker only if testing the optional container locally.
+For deployment, install the tools below. Docker must be running Linux containers.
+The host Python runs only standard-library deployment hooks; it does not need
+Flask, pyodbc, or a locally installed ODBC driver.
 
-```bash
+Use the **same Azure account, tenant, and subscription** for `az` and `azd`.
+The default template expects a human deployment user, not a CI service principal.
+
+• **Azure Developer CLI:** Stable `azd` **1.40.1 or later**, with App Service container deployment support.
+• **Azure CLI:** Sign in with an identity that can become the SQL Entra administrator.
+• **Docker:** Build and run Linux `amd64` containers, including on ARM development machines.
+• **Python:** Python 3.10+ on the host for the hooks; the application image uses **3.15.3**, the latest stable release verified on 2026-12-10.
+• **PowerShell 7:** Required for Windows azd hooks. POSIX hooks use `sh` and `python3`.
+• **Azure permissions:** Resource creation plus `Microsoft.Authorization/roleAssignments/write`, for example Contributor and Role Based Access Control Administrator at the deployment scope. Provisioning assigns ACR-scoped AcrPull to the app and AcrPush to the deployer.
+• **Networking:** Know your machine's public outbound IPv4 address. A VPN or corporate proxy may change the address SQL sees.
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-Use the same subscription in both tools. Commands below use Bash.
+Python dependencies are pinned to stable releases checked on 2026-12-10:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1, and
+microsoft-opentelemetry 1.6.0. The image uses Debian 13 (Trixie), supported by
+Microsoft ODBC Driver 18, and installs the current `msodbcsql18` package from
+Microsoft's Debian 13 repository. Building accepts that driver's EULA.
+The Docker build defaults to the public PyPI index; `PYTHON_PACKAGE_INDEX` is an
+optional build argument for an organization's trusted HTTPS package mirror.
+Never place mirror credentials in build arguments.
 
-## Deploy
+## Deploy and initialize
 
-From the repository root:
+The following commands use PowerShell from the repository root. Supply your own
+public IPv4 address privately; do not paste account information or tokens into
+Git, issues, or logs. `azd` stores environment values under the ignored `.azure`
+directory.
 
-```bash
-cd examples/database-app
+Provisioning changes Azure resources and creates the documented role assignments.
+Review the template and cost implications before running it.
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-Choose a supported region. `sqlAdminLogin` defaults to `sqladmin`; the required
-`sqlAdminPassword` is a secure parameter. Supply a strong password when prompted.
-Keep deployment credentials out of Git and issue reports. The current connection
-string interpolation expects a password without connection-string delimiters such
-as `;`; adapt escaping before using such values.
+Choose a supported region when prompted. `AZURE_PRINCIPAL_ID`, supplied by azd,
+becomes the SQL Entra administrator. SQL password authentication is disabled.
+Provisioning leaves a pending container image reference; the site starts serving
+the application only after `azd deploy` builds, pushes, and selects its image.
 
-Bicep sets a startup command that runs `init_database()` **before** Gunicorn
-workers start. This is necessary because importing `app:app` does not execute
-Python's `if __name__ == '__main__'` block. On a fresh database, initialization
-creates `products` and inserts five rows. It is a simple teaching seed, not a
-concurrent migration framework; use proper migrations before scaling out instances.
+The `postprovision` hook:
 
-The app selects installed Microsoft ODBC Driver 18, then 17, if the connection
-string does not explicitly name a driver. If neither exists, startup fails with
-an actionable installation error. Verify driver availability in your selected
-App Service runtime rather than assuming it.
+1. Builds a uniquely tagged local copy of the application image.
+2. Obtains a SQL-scoped access token from your Azure CLI session, using the
+   provisioned subscription.
+3. Passes that token to a short-lived container on **stdin**, not command arguments,
+   an environment file, an image layer, or deployment outputs.
+4. Creates `dbo.products` and seeds five rows only when the table is empty.
+5. Creates a contained database user for the app's managed identity and grants
+   **SELECT on `dbo.products` only**. Explicit SID-based creation avoids requiring
+   directory-reading permissions for the SQL server identity. For `TYPE = E`
+   managed identities, this SID encodes the identity's **client ID**, not its
+   object/principal ID. The hook reads `WEB_IDENTITY_CLIENT_ID`; the app selects
+   the same identity through `AZURE_CLIENT_ID`. Principal IDs remain correct for
+   Azure role assignments, but must not be used for this SQL SID.
+6. Commits atomically, or rolls back on failure, then removes its container and
+   uniquely tagged image. A transactional application lock serializes bootstrap runs.
+   Transaction ownership stays with ODBC (`autocommit=False` and
+   `commit()`/`rollback()`); no explicit SQL `BEGIN TRANSACTION` is added on top.
+   Success is logged only after commit and connection closure complete.
 
-## Verify
+The app never initializes schema or seeds data at startup and has no DDL/write
+permissions. Gunicorn simply serves requests. Bootstrap retries briefly for SQL
+readiness. If it fails, check your CLI identity, SQL Entra administrator, and
+firewall address, then retry:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-Expected:
+Deleting/replacing the application identity does not silently remap an existing
+SQL user: bootstrap fails so an administrator can review that user first.
+The migration from an older password-based version of this sample should use a
+**new azd environment**; converting an existing server's authentication and users
+is a separate administrative migration.
 
-- `/` returns endpoint information.
-- `/health` returns 200 with `{"status":"healthy","database":"connected"}`.
-- `/products` returns five seeded products on a fresh database.
-- `/products/1` returns Laptop with price 1299.99.
-- A nonexistent product returns 404 with `{"error":"Product not found"}`.
+## Verify the deployed API
 
-The API is read-only. There is no POST/PUT/DELETE route or browser UI.
-Database connectivity failure returns 503 from `/health`; it is not success.
+After deployment, call the endpoints below. The API has no browser UI or write
+routes. An empty table is valid; on an untouched database you should see five
+products.
 
-## Files and configuration
+`/health` checks that the app can query the **actual products table**, not just
+open a connection. It therefore detects missing schema and missing SELECT
+permission as well as connection failures.
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` is passed as a secure Bicep parameter to the Web App module
-and stored in App Service settings, not deployment outputs.
-`APPLICATIONINSIGHTS_CONNECTION_STRING` configures log export.
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` enables server-side dependency installation.
-Setting arbitrary `azd env` values does not automatically alter app settings.
+Expected: home 200; health 200 with `status: healthy`; five products; Laptop priced
+1299.99; nonexistent ID 404. A database failure returns health 503 and query 500,
+with generic errors that do not echo connection/account details.
 
-The SQL firewall's `0.0.0.0` rule allows connections from **Azure services,
-including other customers' subscriptions**, subject to SQL authentication. It is
-not restricted to this app or subscription. SQL public network access is enabled.
-Use scoped networking and a non-admin application identity before production.
+## Local validation without Azure
 
-## Local development
+These commands build the real runtime and run standard-library unit tests.
+The tests mock SQL connections and credentials, **not** Flask routing or response
+serialization. No Azure login, SQL service, secret, or telemetry destination is
+needed.
 
-Use Python 3.11 and an installed Microsoft SQL ODBC driver:
+The HTTP fixture below is explicitly **mocked SQL**: it verifies Gunicorn and the
+HTTP contract, not Azure SQL authentication or SQL syntax. Test files are excluded
+from the application image.
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+For a live local HTTP smoke check, choose a unique container name and unused port:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+Wait a moment for Gunicorn to start before making requests. To check failures,
+run the image normally **without SQL settings**: `/` remains 200 and `/health`
+returns 503. There is deliberately no runtime switch that enables a fake database.
+
+Compile infrastructure without provisioning:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## Local development with real SQL
+
+Use an installed Python 3.15 and Microsoft ODBC Driver 18 for native development.
+The app uses your Azure CLI identity when `AZURE_CLIENT_ID` is unset. Azure sets
+that variable to the assigned managed identity in the deployed container.
+
+Sign in as the provisioned SQL Entra administrator, or have an administrator
+create a separate developer user with appropriate database permissions. Ensure
+the developer firewall rule matches your current outbound address.
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-Replace placeholders securely. A copied `.env` file is **not automatically loaded**
-by this application. Export variables in your current shell instead.
-For Azure SQL from a laptop, temporarily allow only your own public IP:
-
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
-
-Remove the rule after testing:
-
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
-
-Optional container test from this example directory:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-This image installs Driver 18 using the Debian 12 package repository matching its
-Bookworm base, initializes the database once, then starts Gunicorn.
+`.env.sample` is a reference, **not automatically loaded**. The app builds an
+encrypted connection string from separate hostname/database settings and supplies
+a fresh Entra access token for each connection. ODBC pooling is disabled so
+closed token-authenticated connections are not reused unexpectedly.
 
 ## Monitoring and troubleshooting
 
-Enable/tail App Service filesystem application logs when diagnosing startup:
+The application uses the **Microsoft OpenTelemetry Distro**, now recommended by
+Microsoft Learn for new Python instrumentation and OpenCensus migrations.
+It initializes before Flask and selects only the named `database_app` logger.
+Application Insights settings are supplied through infrastructure, not committed
+connection strings or printed deployment outputs.
 
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
+Automatic Flask request telemetry and named application logs are enabled when
+`APPLICATIONINSIGHTS_CONNECTION_STRING` is present. This does **not** configure
+SQL auditing, SQL dependency spans, alerts, or private networking. Local tests
+leave telemetry disabled. Do not initialize both Microsoft and Azure Monitor
+distros in the same process, or enable duplicate App Service auto-instrumentation.
 
-This code exports application **log traces** through a legacy OpenCensus handler.
-It does not configure automatic Flask request/dependency tracing, Live Metrics,
-SQL auditing, diagnostic settings, or alerts. Those require separate setup.
-For new instrumentation, prefer Azure Monitor OpenTelemetry.
-
-In Application Insights Logs, after making API requests:
+After requests, inspect Application Insights Logs, allowing ingestion delay:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-Allow ingestion delay. Request-table or Live Metrics activity is not a completion
-criterion for this log-only instrumentation.
+• **Image deployment fails:** Check azd version, Docker, the ACR endpoint output, and registry role-assignment propagation. Retry `azd deploy` after propagation; do not enable registry admin passwords.
+• **ODBC errors:** The image installs Driver 18 and `libgssapi-krb5-2`. Native development needs the same supported driver; installing pyodbc alone is insufficient.
+• **Bootstrap fails:** Confirm CLI identity and subscription match azd, check `SQL_CLIENT_IP`, then rerun the hook. The hook intentionally suppresses raw credential/driver exceptions.
+  Failures report only SQLSTATE and numeric SQL error codes, never the driver's
+  message. SQLSTATE `42000` with SQL code `40615` indicates a SQL firewall denial.
+  An HTTPS echo-IP service accessed through a proxy can report a different public
+  IP from the outbound address used by the SQL/TDS connection. Verify the actual
+  SQL client egress address privately and allow only that exact IPv4 address;
+  never widen the firewall to all client addresses for troubleshooting.
+• **Health 503:** Check schema, contained user SID, SELECT grant, and SQL firewall. Never disable TLS verification to bypass a connection error.
+  Runtime logs contain only SQLSTATE and numeric SQL codes. For login failures,
+  verify the SQL SID encodes the selected managed identity's **client ID**.
+  Bootstrap deliberately rejects an existing user with a different SID; an
+  administrator must review and recreate that sample user rather than silently
+  remapping it.
+• **Schema changes:** Update administrative bootstrap/migrations and rerun the hook. `azd deploy` alone intentionally cannot change schema.
 
-- **Missing driver:** inspect `pyodbc.drivers()` in the runtime and install a
-  supported Microsoft ODBC driver. A Python package alone is insufficient.
-- **Connection failure:** check SQL settings, credentials, firewall, and selected
-  subscription. Do not disable encryption to bypass an error.
-- **Missing products table:** confirm the Bicep startup command was deployed;
-  starting `gunicorn app:app` alone skips initialization.
-- **Package build failure:** use Python 3.11 or provide native build prerequisites.
-- **Zero-price data:** zero is a valid decimal price; it must serialize as 0.0,
-  not `null`.
+## Exercises, costs, and cleanup
 
-## Practical Exercises
+Try a missing product ID, then set a product's price to zero through SQL Query
+Editor as an administrator. `/products/1` should return `0.0`, not `null`.
+Restore the original price afterward. Do not practice against production data.
 
-### Exercise 1: Verify missing-product behavior
+B1 App Service, Basic SQL, and Basic ACR incur ongoing charges; Log Analytics
+ingestion and storage can add costs. Stopping the web app does not stop App Service
+plan charges. Consult the [pricing calculator](https://azure.microsoft.com/pricing/calculator/).
 
-**Starting point:** deployed API and `WEB_URL` above.
-**Goal:** distinguish a missing row from a broken database.
-Request `/health` and `/products/999` using the commands above.
-**Success criteria / answer:** health 200, nonexistent product 404 (not 500 or 503).
-**Common issue:** assuming a not-found response proves the SQL connection is broken.
+**Teaching shortcuts:** SQL public networking is enabled. `AllowAzureServices`
+permits Azure-originated traffic from other customers' subscriptions as well as
+this app, still subject to Entra authorization. `DeveloperBootstrap` permits your
+one supplied IP and persists so rerunning bootstrap/local development works.
+Remove that rule when no longer needed, or remove the entire sample with azd.
+Production also needs API authentication, private/scoped networking, formal
+migrations, observability review, backup/recovery testing, and dependency updates.
 
-### Exercise 2: Change a seeded value
-
-**Starting point:** Azure SQL Query Editor, connected to the sample database.
-**Goal:** show that API data is stored in SQL rather than process memory.
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-Request `${WEB_URL}/products/1`. **Success criteria:** price is `0.0`, not `null`.
-Restore the value:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**Common issue:** editing the Python seed list does not update rows already in SQL.
-Do not run schema/data exercises against a production database.
-
-### Exercise 3: Add a read-only count endpoint
-
-**Starting point:** `src/web/app.py`.
-**Goal:** extend the API using a parameter-free aggregate query.
-Add this before the `if __name__ == '__main__':` block:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-Run `azd deploy web`, then request `${WEB_URL}/product-count`.
-**Success criteria:** 200 with `{"count":5}` on the untouched seeded database.
-**Common issue:** changing the route but forgetting to redeploy.
-For production, add error handling/tests; this short exercise focuses on the query.
-
-## Costs, production gaps, and cleanup
-
-B1 App Service and the Basic database are billed while provisioned. Stopping the
-Web App does **not** stop App Service plan billing. Logs and storage can add costs.
-Use the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
-for current regional pricing. Switching to F1 also requires disabling `alwaysOn`;
-it is not a one-line drop-in replacement. SQL serverless is not automatically free.
-
-Production work includes a least-privilege app identity (not SQL admin),
-authentication/authorization, private networking, safe migrations, connection
-pooling/lifecycle review, telemetry, auditing, alerts, tests, and recovery procedures.
-Redis caching and additional tables are development ideas, not implemented exercises.
-
-From this example directory:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-Review the deletion prompt and verify that the dedicated resource group is removed.
-Do not delete groups containing unrelated data.
+Review the deletion prompt and remove only the sample's dedicated resources.
+Remove your own local test image with `docker image rm database-app:local`.
 
-[Container examples](../container-app/) ·
-[AI development](../../docs/chapter-02-ai-development/README.md) ·
-[Course home](../../README.md) · [Report an issue](https://github.com/microsoft/AZD-for-beginners/issues)
+## Official references
+
+The implementation was reviewed against these sources on **2026-12-10**.
+Cloud deployment, Entra authentication/permissions, and telemetry ingestion still
+require an actual subscription to verify; local mocks do not prove them.
+
+• [Python stable releases](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry: Python setup](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Microsoft OpenTelemetry Distro source](https://github.com/microsoft/opentelemetry-distro-python)
+• [App Service containers with azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [azd hooks](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [ODBC Driver 18 on Linux](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [ODBC Entra access tokens](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [CREATE USER with SID and TYPE](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Azure SQL Entra configuration](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[Container examples](../container-app/) · [Course home](../../README.md)
