@@ -1,120 +1,122 @@
-# AZD の基礎 - Azure Developer CLIの理解
-
-# AZD の基礎 - コア概念と基礎
+# AZDの基礎 - 中核概念と基本事項
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [初心者向け AZD](../../README.md)
+- **📚 コースホーム**: [AZD初心者向け](../../README.md)
 - **📖 現在の章**: 第1章 - 基礎とクイックスタート
 - **⬅️ 前へ**: [コース概要](../../README.md#-chapter-1-foundation--quick-start)
 - **➡️ 次へ**: [インストールとセットアップ](installation.md)
-- **🚀次の章**: [第2章: AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 次の章**: [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## はじめに
 
-このレッスンでは、ローカル開発から Azure へのデプロイまでのプロセスを加速する強力なコマンドラインツール、Azure Developer CLI (azd) を紹介します。基本概念、主要機能を学び、azd がクラウドネイティブアプリケーションのデプロイをどのように簡素化するかを理解します。
+> レビュー日： `azd 1.37.2` (2026年11月). Bashコマンドでは、置き換えが必要なプレースホルダーを引用符で囲んでいます。テンプレートのワークフローでは `.` を使って現在のディレクトリを初期化します。ディレクトリ引数を省略すると、テンプレートはサブディレクトリに初期化され、シェルの作業ディレクトリは変わりません。高度なコード例は説明用であり、完全なプロジェクトではありません。
+
+このレッスンでは、Azure Developer CLI (azd)を紹介します。これは、ローカルでの開発からAzureへのデプロイまでを加速する強力なコマンドラインツールです。基本的な概念や主要機能を学び、azdがクラウドネイティブアプリケーションのデプロイをどのように簡素化するかを理解します。
 
 ## 学習目標
 
-このレッスンの終了時には、あなたは以下を達成できます:
-- Azure Developer CLI が何であり、その主な目的を理解する
-- テンプレート、環境、サービスのコア概念を学ぶ
-- テンプレート駆動開発やInfrastructure as Codeを含む主要機能を探索する
-- azd プロジェクト構造とワークフローを理解する
-- 開発環境用に azd をインストールして設定する準備ができる
+このレッスンを終えると、次のことができるようになります。
+- Azure Developer CLIとは何か、その主な目的を理解する
+- テンプレート、環境、サービスの基本概念を学ぶ
+- テンプレート駆動開発やInfrastructure as Codeなどの主要機能を確認する
+- azdのプロジェクト構造とワークフローを理解する
+- 開発環境にazdをインストールして設定する準備をする
 
 ## 学習成果
 
-このレッスンを完了した後、あなたは次のことができるようになります:
-- 現代のクラウド開発ワークフローにおける azd の役割を説明する
-- azd プロジェクト構造の構成要素を識別する
+このレッスンを修了すると、次のことができるようになります。
+- 現代のクラウド開発ワークフローにおけるazdの役割を説明する
+- azdプロジェクト構造の構成要素を特定する
 - テンプレート、環境、サービスがどのように連携するかを説明する
-- azd を使った Infrastructure as Code の利点を理解する
-- さまざまな azd コマンドとその目的を認識する
+- azdでInfrastructure as Codeを利用する利点を理解する
+- さまざまなazdコマンドとその目的を認識する
 
-## Azure Developer CLI (azd) とは？
+## Azure Developer CLIとは (azd)?
 
-Azure Developer CLI (azd) は、ローカル開発から Azure へのデプロイまでの旅を加速するために設計されたコマンドラインツールです。Azure 上でクラウドネイティブアプリケーションを構築、デプロイ、管理するプロセスを簡素化します。
+Azure Developer CLI (azd) は、ローカルでの開発からAzureへのデプロイまでを加速するために設計されたコマンドラインツールです。Azure上でクラウドネイティブアプリケーションを構築、デプロイ、管理するプロセスを簡素化します。
 
-### azd で何をデプロイできますか？
+### azdでデプロイできるもの
 
-azd は幅広いワークロードをサポートしており、そのリストは増え続けています。現在、azd を使ってデプロイできるのは次のようなものです:
+azdは幅広いワークロードに対応しており、その対象は広がり続けています。現在、azdでは次のものをデプロイできます。
 
 | ワークロードの種類 | 例 | 同じワークフロー？ |
 |---------------|----------|----------------|
-| **従来のアプリケーション** | Webアプリ、REST API、静的サイト | ✅ `azd up` |
-| **サービスおよびマイクロサービス** | Container Apps、Function Apps、マルチサービス・バックエンド | ✅ `azd up` |
-| **AI 搭載アプリケーション** | Microsoft Foundry Models を利用したチャットアプリ、AI Search を活用した RAG ソリューション | ✅ `azd up` |
-| **インテリジェント・エージェント** | Foundry 上でホストされるエージェント、マルチエージェント・オーケストレーション | ✅ `azd up` |
+| <strong>従来型アプリケーション</strong> | Webアプリ、REST API、静的サイト | ✅ `azd up` |
+| <strong>サービスとマイクロサービス</strong> | Container Apps、Function Apps、複数サービスのバックエンド | ✅ `azd up` |
+| **AI搭載アプリケーション** | Microsoft Foundry Modelsを使ったチャットアプリ、AI Searchを使ったRAGソリューション | ✅ `azd up` |
+| <strong>インテリジェントエージェント</strong> | Foundryでホストされるエージェント、マルチエージェントのオーケストレーション | ✅ `azd up` |
 
-重要な洞察は、<strong>何をデプロイするかに関係なく azd のライフサイクルは同じ</strong>だということです。プロジェクトを初期化し、インフラをプロビジョニングし、コードをデプロイし、アプリを監視し、クリーンアップします — 単純なウェブサイトでも高度な AI エージェントでも同様です。
+重要なのは、 **何をデプロイする場合でも、azdのライフサイクルは変わらない**. という点です。シンプルなWebサイトでも高度なAIエージェントでも、プロジェクトを初期化し、インフラストラクチャをプロビジョニングし、コードをデプロイし、アプリを監視して、最後にリソースをクリーンアップします。
 
-この継続性は設計上の意図です。azd は AI 機能をアプリケーションが利用できる別種のサービスとして扱い、本質的に異なるものとは見なしません。Microsoft Foundry Models によってバックエンドされるチャットエンドポイントも、azd の観点では、構成してデプロイする別のサービスに過ぎません。
+これは意図的な設計です。azdはAI機能を、アプリケーションが利用できる別種のサービスとして扱い、根本的に異なるものとは見なしません。Microsoft Foundry Modelsをバックエンドとするチャットエンドポイントも、azdの観点では設定してデプロイするもう一つのサービスにすぎません。
 
-### 🎯 なぜ AZD を使うのか？ 実例比較
+### 🎯 AZDを使う理由：実際の比較
 
-単純なウェブアプリとデータベースをデプロイする場合を比較してみましょう:
+データベースを備えたシンプルなWebアプリのデプロイを比較してみましょう。
 
-#### ❌ AZDなし: 手動での Azure デプロイ（30分以上）
+#### ❌ AZDなし：Azureへの手動デプロイ (30分以上)
+
+**実行可能なアプリケーションのひな型ではなく、説明用のBash比較例です.** 既存のアプリケーションコード、一意なリソース名、Azure CLIの認証、および必要なCLI拡張機能があることを前提としています。エンドツーエンドでサポートされる手順には、以下のテンプレート演習を使用してください。
 
 ```bash
-# ステップ 1: リソースグループを作成する
+# Step 1: Create resource group
 az group create --name myapp-rg --location eastus
 
-# ステップ 2: App Service プランを作成する
+# Step 2: Create App Service Plan
 az appservice plan create --name myapp-plan \
   --resource-group myapp-rg \
   --sku B1 --is-linux
 
-# ステップ 3: Web アプリを作成する
+# Step 3: Create Web App
 az webapp create --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --plan myapp-plan \
-  --runtime "NODE:18-lts"
+  --runtime "NODE:22-lts"
 
-# ステップ 4: Cosmos DB アカウントを作成する（10〜15分）
+# Step 4: Create Cosmos DB account (10-15 minutes)
 az cosmosdb create --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --kind MongoDB
 
-# ステップ 5: データベースを作成する
+# Step 5: Create database
 az cosmosdb mongodb database create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --name tododb
 
-# ステップ 6: コレクションを作成する
+# Step 6: Create collection
 az cosmosdb mongodb collection create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --database-name tododb \
   --name todos
 
-# ステップ 7: 接続文字列を取得する
+# Step 7: Get connection string
 CONN_STR=$(az cosmosdb keys list \
   --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --type connection-strings \
   --query "connectionStrings[0].connectionString" -o tsv)
 
-# ステップ 8: アプリの設定を構成する
+# Step 8: Configure app settings
 az webapp config appsettings set \
   --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --settings MONGODB_URI="$CONN_STR"
 
-# ステップ 9: ロギングを有効にする
+# Step 9: Enable logging
 az webapp log config --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --application-logging filesystem \
   --detailed-error-messages true
 
-# ステップ 10: Application Insights を設定する
+# Step 10: Set up Application Insights
 az monitor app-insights component create \
   --app myapp-insights \
   --location eastus \
   --resource-group myapp-rg
 
-# ステップ 11: Application Insights を Web アプリにリンクする
+# Step 11: Link App Insights to Web App
 INSTRUMENTATION_KEY=$(az monitor app-insights component show \
   --app myapp-insights \
   --resource-group myapp-rg \
@@ -125,176 +127,169 @@ az webapp config appsettings set \
   --resource-group myapp-rg \
   --settings APPINSIGHTS_INSTRUMENTATIONKEY="$INSTRUMENTATION_KEY"
 
-# ステップ 12: ローカルでアプリケーションをビルドする
+# Step 12: Build application locally
 npm install
 npm run build
 
-# ステップ 13: デプロイ用パッケージを作成する
+# Step 13: Create deployment package
 zip -r app.zip . -x "*.git*" "node_modules/*"
 
-# ステップ 14: アプリケーションをデプロイする
+# Step 14: Deploy application
 az webapp deployment source config-zip \
   --resource-group myapp-rg \
   --name myapp-web-unique123 \
   --src app.zip
 
-# ステップ 15: 待って、うまくいくことを祈る 🙏
-# （自動検証なし、手動テストが必要）
+# Step 15: Wait and pray it works 🙏
+# (No automated validation, manual testing required)
 ```
 
 **問題点:**
-- ❌ 覚えて順に実行するコマンドが15以上
-- ❌ 30〜45分の手作業
-- ❌ ミスをしやすい（タイプミス、間違ったパラメーター）
-- ❌ ターミナル履歴に接続文字列が露出する
-- ❌ 失敗した場合の自動ロールバックがない
-- ❌ チームメンバー向けに再現しにくい
-- ❌ 毎回違う（再現不可）
+- ❌ 順番どおりに覚えて実行するコマンドが15個以上
+- ❌ 手作業で30～45分
+- ❌ ミスをしやすい (誤字、パラメーターの間違い)
+- ❌ 資格情報を明示的に扱う必要があり、デバッグログやシェルトレースで漏えいする可能性がある
+- ❌ 失敗時に自動でロールバックされない
+- ❌ チームメンバーが同じ手順を再現しにくい
+- ❌ 毎回手順が異なる (再現性がない)
 
-#### ✅ AZDあり: 自動化されたデプロイ（5コマンド、10〜15分）
+#### ✅ AZDあり：自動デプロイ (5つのコマンド、10～15分)
 
 ```bash
-# ステップ 1: テンプレートから初期化
-azd init --template todo-nodejs-mongo
+# Step 1: Initialize from template
+azd init --template todo-nodejs-mongo .
 
-# ステップ 2: 認証
+# Step 2: Authenticate
 azd auth login
 
-# ステップ 3: 環境を作成
-azd env new dev
+# Step 3: Select the environment created during init
+azd env select dev
 
-# ステップ 4: 変更をプレビュー（任意だが推奨）
+# Step 4: Preview changes (optional but recommended)
 azd provision --preview
 
-# ステップ 5: すべてをデプロイ
+# Step 5: Deploy everything
 azd up
 
-# ✨ 完了！すべてがデプロイされ、構成され、監視されています
+# ✨ Done! Everything is deployed, configured, and monitored
 ```
 
-**利点:**
-- ✅ **5コマンド** 対して手動ステップ15以上
-- ✅ **合計10〜15分**（主に Azure の待ち時間）
-- ✅ <strong>手作業のミスが減る</strong> - 一貫したテンプレート駆動ワークフロー
-- ✅ <strong>安全なシークレット処理</strong> - 多くのテンプレートが Azure 管理のシークレットストレージを使用
-- ✅ <strong>再現可能なデプロイ</strong> - 毎回同じワークフロー
-- ✅ <strong>完全に再現可能</strong> - 毎回同じ結果
-- ✅ <strong>チーム準備済み</strong> - 誰でも同じコマンドでデプロイ可能
-- ✅ **Infrastructure as Code** - バージョン管理された Bicep テンプレート
-- ✅ <strong>組み込み監視</strong> - Application Insights が自動構成される
+**メリット:**
+- ✅ **5つのコマンド** 手動の15以上の手順と比較
+- ✅ **10～15分** 合計時間 (大半はAzureの処理待ち)
+- ✅ <strong>手作業によるミスを削減</strong> - 一貫性のあるテンプレート駆動のワークフロー
+- ✅ <strong>シークレットを安全に扱う</strong> - 多くのテンプレートはAzureで管理されるシークレットストレージを利用
+- ✅ <strong>デプロイを再現可能</strong> - 毎回同じワークフロー
+- ✅ **再利用可能なInfrastructure as Code定義** - クォータ、リージョンの利用可否、テンプレートのバージョンに左右されます
+- ✅ <strong>チームですぐに利用可能</strong> - 誰でも同じコマンドでデプロイ可能
+- ✅ **Infrastructure as Code** - バージョン管理されたBicepテンプレート
+- ✅ <strong>テンプレートで定義された監視</strong> - テンプレートに含まれる場合はApplication Insightsを利用
 
-### 📊 時間とエラーの削減
+### 所要時間と信頼性
 
-| 指標 | 手動デプロイ | AZDデプロイ | 改善効果 |
-|:-------|:------------------|:---------------|:------------|
-| **コマンド数** | 15以上 | 5 | 67%削減 |
-| **所要時間** | 30〜45分 | 10〜15分 | 60%短縮 |
-| **エラー率** | 約40% | 5%未満 | 88%削減 |
-| **一貫性** | 低（手動） | 100%（自動化） | 完璧 |
-| **チームのオンボーディング** | 2〜4時間 | 30分 | 75%短縮 |
-| **ロールバック時間** | 30分以上（手動） | 2分（自動化） | 93%短縮 |
+上記の時間は推定値であり、ベンチマークではありません。azdは連携させる必要があるコマンドを減らしますが、デプロイ時間を保証したり、エラーをなくしたり、アプリケーションや/データベースの自動ロールバックを提供したりするものではありません。動作するバージョンはソース管理に保存し、復旧手順をテストしてください。
 
-## コア概念
+## 基本概念
 
 ### テンプレート
-テンプレートは azd の基盤です。テンプレートには以下が含まれます:
+テンプレートはazdの基盤です。次のものが含まれます。
 - <strong>アプリケーションコード</strong> - ソースコードと依存関係
-- <strong>インフラ定義</strong> - Bicep または Terraform で定義された Azure リソース
-- <strong>設定ファイル</strong> - 設定と環境変数
-- <strong>デプロイスクリプト</strong> - 自動デプロイワークフロー
+- <strong>インフラストラクチャ定義</strong> - BicepまたはTerraformで定義されたAzureリソース
+- <strong>構成ファイル</strong> - 設定と環境変数
+- <strong>デプロイスクリプト</strong> - デプロイワークフローの自動化
 
 ### 環境
-環境は異なるデプロイ先を表します:
-- **Development** - テストと開発用
-- **Staging** - 本番前環境
-- **Production** - 本番環境
+環境は、異なるデプロイ先を表します。
+- <strong>開発</strong> - テストと開発用
+- <strong>ステージング</strong> - 本番前の環境
+- <strong>本番</strong> - 稼働中の本番環境
 
-各環境は以下を個別に管理します:
-- Azure リソースグループ
-- 設定
+各環境は、次のものを個別に保持します。
+- 環境名と値。リソースの分離はインフラストラクチャテンプレートによって異なります
+- 構成設定
 - デプロイ状態
 
 ### サービス
-サービスはアプリケーションの構成要素です:
-- **Frontend** - Web アプリケーション、SPA
-- **Backend** - API、マイクロサービス
-- **Database** - データストレージソリューション
-- **Storage** - ファイルおよび BLOB ストレージ
+azdのサービスは、 `azure.yaml` デプロイ可能なアプリケーションコンポーネントを表します。
+- <strong>フロントエンド</strong> - Webアプリケーション、SPA
+- <strong>バックエンド</strong> - API、マイクロサービス
 
-## 主要機能
+データベースとストレージは通常、インフラストラクチャリソースとしてプロビジョニングします。 `host: postgres`.
+
+## 主な機能
 
 ### 1. テンプレート駆動開発
 ```bash
-# 利用可能なテンプレートを閲覧する
+# Browse available templates
 azd template list
 
-# テンプレートから初期化する
-azd init --template <template-name>
+# Initialize from a template
+azd init --template "<template-name>" .
 ```
 
 ### 2. Infrastructure as Code
-- **Bicep** - Azure のドメイン固有言語
-- **Terraform** - マルチクラウド向けインフラツール
-- **ARM Templates** - Azure Resource Manager テンプレート
+- **Bicep** - Azureのドメイン固有言語
+- **Terraform** - マルチクラウド対応のインフラストラクチャツール
+- BicepはARMテンプレートにコンパイルされます。生のARM JSONは組み込み機能として別途用意されているわけではありません `infra.provider`.
 
 ### 3. 統合ワークフロー
 ```bash
-# 完全なデプロイワークフロー
-azd up            # プロビジョニング＋デプロイ：初回セットアップは手動不要
+# Complete deployment workflow
+azd up            # Provision + Deploy this is hands off for first time setup
 
-# 🧪 新機能：デプロイ前にインフラの変更をプレビューする（安全）
-azd provision --preview    # 変更を加えずにインフラのデプロイをシミュレートする
+# 🧪 NEW: Preview infrastructure changes before deployment (SAFE)
+azd provision --preview    # Simulate infrastructure deployment without making changes
 
-azd provision     # インフラを更新する際に Azure リソースを作成するにはこれを使用
-azd deploy        # アプリケーションコードをデプロイする、または更新後に再デプロイする
-azd down          # リソースのクリーンアップ
+azd provision     # Create Azure resources if you update the infrastructure use this
+azd deploy        # Deploy application code or redeploy application code once update
+azd down          # Clean up resources
 ```
 
-#### 🛡️ プレビューによる安全なインフラ計画
-`azd provision --preview` コマンドは安全なデプロイのためのゲームチェンジャーです:
-- <strong>ドライラン解析</strong> - 作成、変更、削除される内容を表示
-- <strong>リスクゼロ</strong> - Azure 環境に実際の変更は加えられない
-- <strong>チームでの共有</strong> - デプロイ前にプレビュー結果を共有可能
-- <strong>コスト見積もり</strong> - コミット前にリソースコストを把握
+#### 🛡️ プレビューで安全にインフラストラクチャを計画
+この `azd provision --preview` コマンドは、安全なデプロイを大きく変えるものです。
+- <strong>ドライラン分析</strong> - 作成、変更、削除されるものを表示
+- <strong>インフラストラクチャを適用しない</strong> - プロバイダーの変更内容を確認します。フックは副作用のあるコマンドを実行できるため、まずプロジェクトのフックを確認してください
+- <strong>チームでの共同作業</strong> - デプロイ前にプレビュー結果を共有
+- <strong>コスト計画の参考情報</strong> - 提案されたSKUを確認し、Azure料金計算ツールで価格を調べます。プレビューでは料金は計算されません
 
 ```bash
-# プレビューのサンプルワークフロー
-azd provision --preview           # 何が変更されるかを確認する
-# 出力を確認し、チームと話し合う
-azd provision                     # 自信を持って変更を適用する
+# Example preview workflow
+azd provision --preview           # See what will change
+# Review the output, discuss with team
+azd provision                     # Apply changes with confidence
 ```
 
-### 📊 ビジュアル: AZD 開発ワークフロー
+### 📊 図：AZD開発ワークフロー
 
 ```mermaid
 graph LR
-    %% 初期化フェーズ
-    subgraph 初期化とセットアップ
-        A[azd init] -->|プロジェクト初期化| B[azd auth login]
-        B -->|認証完了| C[azd env new]
-        C -->|環境を作成| D{最初のデプロイ?}
+    %% Initialization Phase
+    subgraph Setup & Init
+        A[azd init] -->|Initialize project| B[azd auth login]
+        B -->|Authenticate| C[azd env new]
+        C -->|Create environment| D{First deployment?}
     end
 
-    %% デプロイフェーズ
-    D -->|はい| E[azd up]
-    D -->|いいえ| F[azd provision --preview]
+    %% Deployment Phase
+    D -->|Yes| E[azd up]
+    D -->|No| F[azd provision --preview]
     
-    F -->|変更内容を確認| G[azd provision]
+    F -->|Review changes| G[azd provision]
     
-    %% 稼働・運用フェーズ
-    E -->|プロビジョニングとデプロイ| H((リソース稼働中))
-    G -->|インフラを更新| H
+    %% Operational Phase
+    E -->|Provisions & deploys| H((Resources running))
+    G -->|Updates infrastructure| H
     
-    H -->|死活監視・ログ| I[azd monitor]
+    H -->|Monitor logs/metrics| I[azd monitor]
     
-    %% 日常の開発ループ
-    J[azd deploy] -->|コードのみを再デプロイ| H
-    H -->|コードを修正したら| J
+    %% Daily Dev Loop
+    J[azd deploy] -->|Redeploy code only| H
+    H -->|Make code changes| J
     
-    %% クリーンアップ
-    H -->|リソースを削除| K[azd down]
+    %% Cleanup
+    H -->|Teardown resources| K[azd down]
 
-    %% スタイル定義
+    %% Styling
     style A fill:#e1f5fe,stroke:#01579b,stroke-width:2px
     style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
     style F fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
@@ -304,66 +299,68 @@ graph LR
 ```
 
 **ワークフローの説明:**
-1. **Init** - テンプレートまたは新規プロジェクトで開始
-2. **Auth** - Azure に認証
-3. **Environment** - 分離されたデプロイ環境を作成
-4. **Preview** - 🆕 まず常にインフラ変更をプレビューする（安全な習慣）
-5. **Provision** - Azure リソースを作成/更新
-6. **Deploy** - アプリケーションコードをプッシュ
-7. **Monitor** - アプリケーションのパフォーマンスを観察
-8. **Iterate** - 変更を加え、コードを再デプロイ
-9. **Cleanup** - 終了時にリソースを削除
+1. <strong>初期化</strong> - テンプレートまたは新規プロジェクトから開始
+2. <strong>認証</strong> - Azureで認証
+3. <strong>環境</strong> - 分離されたデプロイ環境を作成
+4. <strong>プレビュー</strong> - 🆕 インフラストラクチャの変更は必ず最初にプレビュー (安全な実践方法)
+5. <strong>プロビジョニング</strong> - Azureリソースを作成/更新
+6. <strong>デプロイ</strong> - アプリケーションコードをプッシュ
+7. <strong>監視</strong> - アプリケーションのパフォーマンスを確認
+8. <strong>反復</strong> - 変更を加えてコードを再デプロイ
+9. <strong>クリーンアップ</strong> - 不要になったリソースを削除
 
 ### 4. 環境管理
 ```bash
-# 環境を作成および管理する
-azd env new <environment-name>
-azd env select <environment-name>
+# Create and manage environments
+azd env new "<environment-name>"
+azd env select "<environment-name>"
 azd env list
 ```
 
-### 5. 拡張機能と AI コマンド
+### 5. 拡張機能とAIコマンド
 
-azd はコア CLI を超えた機能を追加するための拡張システムを使用します。これは特に AI ワークロードに有用です:
+azdは拡張機能システムを使って、コアCLIの機能を拡張します。これはAIワークロードで特に役立ちます。
 
 ```bash
-# 利用可能な拡張機能を一覧表示
+# List available extensions
 azd extension list
 
-# Foundry agents 拡張機能をインストールする
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# マニフェストからAIエージェントのプロジェクトを初期化する
-azd ai agent init -m agent-manifest.yaml
+# Initialize an AI agent project interactively
+azd ai agent init
 
-# デプロイ済みエージェントをテストする（レイテンシと最初のバイト到着時間を表示）
+# Test a deployed agent (shows latency and time-to-first-byte)
 azd ai agent invoke
 
-# AI支援開発のためのMCPサーバーを起動する（アルファ）
+# Start the MCP server for AI-assisted development (Alpha)
 azd mcp start
 ```
 
-**エージェントのライフサイクル（エンドツーエンド）。** `azure.ai.agents` をインストールすると、アイデアから稼働中で監視されたエージェントまでを単一のワークフローで進められます。これらをすべて最初から使う必要はありません — 存在することを知っておいてください:
+**エージェントのライフサイクル全体.** GA `microsoft.foundry` バンドルには `azure.ai.agents` と、その他6つのコア拡張機能が含まれます。評価には `azure.ai.evaluations` を別途インストールしてください。このワークフローでは `azd >= 1.37.0` を使用します。最初からすべてをそろえる必要はありません。
 
-| ステージ | コマンド | 動作 |
+| 段階 | コマンド | 機能 |
 |-------|---------|--------------|
-| **Scaffold** | `azd ai agent init -m <manifest>` | マニフェストからエージェントプロジェクトを生成 |
-| **Test** | `azd ai agent invoke` | エージェントを呼び出し、応答時間を確認 |
-| **Measure** | `azd ai agent eval generate` | エージェント用の評価データセットを作成 |
-| **Improve** | `azd ai agent optimize` | データに対してエージェント指示を最適化 |
-| **Inspect** | `azd ai agent endpoint show` | ライブエンドポイントの構成を表示 |
-| **Clean up** | `azd ai agent delete` | ホストされたエージェントとすべてのバージョンを削除 |
+| <strong>ひな型作成</strong> | `azd ai agent init --template <path-to-azure.yaml>` | 最新のエージェントプロジェクトテンプレートを採用 |
+| <strong>ローカルで実行</strong> | `azd ai agent run`を実行してから、 `azd ai agent invoke --local "Test prompt"` を別のターミナルで実行 | Agent Inspectorでローカルの動作を確認。モデル呼び出しには引き続きAzureを使用 |
+| <strong>デプロイ</strong> | `azd deploy` | コードモードのホスト型エージェントでは、ソースをアップロードしてFoundry上でリモートビルド |
+| <strong>テスト</strong> | `azd ai agent invoke` | エージェントを呼び出し、応答時間を確認 |
+| <strong>測定</strong> | `azd ai eval init`, `generate`, `run start` | 別の拡張機能を使って評価を構成、デプロイ、実行 |
+| <strong>改善</strong> | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | 互換性のある評価を再利用してエージェントを最適化 |
+| <strong>確認</strong> | `azd ai agent endpoint show` | 稼働中のエンドポイント構成を表示 |
+| <strong>クリーンアップ</strong> | `azd ai agent delete` | ホスト型エージェントとそのすべてのバージョンを削除 |
 
-> 拡張機能は [第2章: AIファースト開発](../chapter-02-ai-development/agents.md) および [AZD AI CLI コマンド](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) のリファレンスで詳しく扱われます。
+> まず [GAホスト型エージェントのチュートリアル](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)を参照してください。前提条件、プロビジョニング、安全なクリーンアップについて説明しています。拡張機能の詳細については、 [AZD AI CLIコマンド](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) のリファレンスを参照してください。
 
 ## 📁 プロジェクト構造
 
-典型的な azd プロジェクト構造:
+一般的なazdプロジェクトの構造：
 ```
 my-app/
-├── .azd/                    # azd configuration
-│   └── config.json
-├── .azure/                  # Azure deployment artifacts
+├── .azure/                  # Local environments and selected-environment config
+│   ├── config.json
+│   └── dev/.env
 ├── .devcontainer/          # Development container config
 ├── .github/workflows/      # GitHub Actions
 ├── .vscode/               # VS Code settings
@@ -378,10 +375,10 @@ my-app/
 └── README.md
 ```
 
-## 🔧 設定ファイル
+## 🔧 構成ファイル
 
 ### azure.yaml
-メインのプロジェクト設定ファイル:
+プロジェクトのメイン構成ファイル：
 ```yaml
 name: my-awesome-app
 metadata:
@@ -404,303 +401,298 @@ hooks:
 ```
 
 ### .azure/config.json
-環境固有の設定:
+既定の環境を選択するプロジェクトローカルの設定 (説明用。azdによって管理されます):
 ```json
 {
-  "version": 1,
-  "defaultEnvironment": "dev",
-  "environments": {
-    "dev": {
-      "subscriptionId": "your-subscription-id",
-      "location": "eastus"
-    }
-  }
+  "defaultEnvironment": "dev"
 }
 ```
 
-## 🎪 ハンズオン演習を含む一般的なワークフロー
+## 🎪 実践演習で学ぶ一般的なワークフロー
 
-> **💡 学習のヒント:** これらの演習は順番に従って、AZD スキルを段階的に構築してください。
+> **💡 学習のヒント:** AZDのスキルを段階的に身につけるため、これらの演習を順番に進めてください。
 
-### 🎯 演習 1: 最初のプロジェクトを初期化する
+### 🎯 演習1：最初のプロジェクトを初期化する
 
-**目標:** AZD プロジェクトを作成し、その構造を調べる
+**目標:** AZDプロジェクトを作成し、その構造を確認する
 
 **手順:**
 ```bash
-# 実績のあるテンプレートを使用する
-azd init --template todo-nodejs-mongo
+# Use a proven template
+mkdir azd-basics-practice
+cd azd-basics-practice
+# Choose "dev" for the environment name when prompted
+azd init --template todo-nodejs-mongo .
 
-# 生成されたファイルを調べる
-ls -la  # 隠しファイルを含むすべてのファイルを表示する
+# Explore the generated files
+ls -la  # View all files including hidden ones
 
-# 作成された主要ファイル:
-# - azure.yaml (メインの設定)
-# - infra/ (インフラのコード)
-# - src/ (アプリケーションコード)
+# Key files created:
+# - azure.yaml (main config)
+# - infra/ (infrastructure code)
+# - src/ (application code)
 ```
 
-**✅ 成功:** azure.yaml、infra/、src/ ディレクトリがある
+**✅ 成功条件:** azure.yaml、infra/、src/ ディレクトリがある
 
 ---
 
-### 🎯 演習 2: Azure へのデプロイ
+### 🎯 演習2：Azureにデプロイする
 
 **目標:** エンドツーエンドのデプロイを完了する
 
 **手順:**
 ```bash
-# 1. 認証する
-az login && azd auth login
+# 1. Authenticate
+azd auth login
 
-# 2. 環境を作成する
-azd env new dev
+# 2. Select the dev environment created in Exercise 1
+azd env select dev
 azd env set AZURE_LOCATION eastus
 
-# 3. 変更をプレビューする（推奨）
+# 3. Preview changes (RECOMMENDED)
 azd provision --preview
 
-# 4. すべてをデプロイする
+# 4. Deploy everything
 azd up
 
-# 5. デプロイを検証する
-azd show    # アプリのURLを表示する
+# 5. Verify deployment
+azd show    # View your app URL
 ```
 
-**想定時間:** 10〜15分  
-**✅ 成功:** ブラウザでアプリケーションの URL が開く
+**所要時間の目安:** 10～15分  
+**✅ 成功条件:** アプリケーションURLがブラウザーで開く
 
 ---
 
-### 🎯 演習 3: 複数環境
+### 🎯 演習3：複数の環境
 
-**目標:** dev と staging にデプロイする
+**目標:** 開発環境とステージング環境にデプロイする
 
 **手順:**
 ```bash
-# すでに dev があるので、staging を作成する
+# Already have dev, create staging
 azd env new staging
 azd env set AZURE_LOCATION westus2
 azd up
 
-# それらを切り替える
+# Switch between them
 azd env list
 azd env select dev
 ```
 
-**✅ 成功:** Azure ポータルに 2 つの別々のリソースグループがある
+**✅ 成功条件:** Azure Portalに2つの別個のリソースグループがある
+
+**クリーンアップ:** 演習3では、課金対象となるデプロイがもう1つ作成されます。完了したら両方を削除してください。
+
+```bash
+azd down --environment dev
+azd down --environment staging
+```
 
 ---
 
-### 🛡️ クリーンスレート: `azd down --force --purge`
+### 🛡️ 破壊的なクリーンアップ： `azd down --force --purge`
 
-完全にリセットする必要があるとき:
+選択した環境のAzureリソースを意図的に削除する場合：
 
 ```bash
 azd down --force --purge
 ```
 
-**何をするか:**
-- `--force`: 確認プロンプトなし
-- `--purge`: すべてのローカル状態と Azure リソースを削除
+**実行内容:**
+- `--force`：確認プロンプトを表示しない
+- `--purge`：サポート対象の論理削除リソースも完全に削除する (たとえばKey Vaultなど。)パージ保護で許可される場合に限ります。また、ローカルの `.azure/` ディレクトリは削除されません。
 
-**使用する場合:**
-- デプロイが途中で失敗したとき
-- プロジェクトを切り替えるとき
-- 新規スタートが必要なとき
+**使用するタイミング:** 使い捨ての環境で作業を終えたときに使用します。認証、クォータ、構成のエラーに対する最初の対応として、破壊的なクリーンアップを行わないでください。
 
 ---
 
-## 🎪 元のワークフローレファレンス
+## 🎪 元のワークフローのリファレンス
 
-### 新しいプロジェクトの開始
+### 新しいプロジェクトを開始する
 ```bash
-# 方法1: 既存のテンプレートを使用する
-azd init --template todo-nodejs-mongo
+# Method 1: Use existing template
+azd init --template todo-nodejs-mongo .
 
-# 方法2: 一から始める
+# Method 2: Start from scratch
 azd init
 
-# 方法3: 現在のディレクトリを使用する
+# Method 3: Use current directory
 azd init .
 ```
 
 ### 開発サイクル
 ```bash
-# 開発環境を設定する
+# Set up development environment
 azd auth login
 azd env new dev
 azd env select dev
 
-# すべてをデプロイする
+# Deploy everything
 azd up
 
-# 変更を加えて再デプロイする
+# Make changes and redeploy
 azd deploy
 
-# 作業が終わったらクリーンアップする
-azd down --force --purge # Azure Developer CLI のコマンドは環境を**ハードリセット**するもので、特にデプロイ失敗のトラブルシューティング、孤立したリソースのクリーンアップ、または新しい再デプロイの準備をする際に役立ちます。
+# Clean up when done
+azd down --force --purge # Deletes this environment's discovered Azure resources; review before forcing deletion.
 ```
 
-## `azd down --force --purge` の理解
-`azd down --force --purge` コマンドは、azd 環境と関連リソースを完全に解体する強力な方法です。各フラグが何をするかの内訳は次のとおりです:
+## の説明 `azd down --force --purge`
+この `azd down --force --purge` コマンドを使うと、azd環境と関連するすべてのリソースを完全に削除できます。各フラグの機能は次のとおりです。
 ```
 --force
 ```
-- 確認プロンプトをスキップします。
-- 自動化やスクリプトで手動入力が不可能な場合に有用です。
-- CLI が不整合を検出しても中断せずに解体を進めます。
+- 確認プロンプトを省略します。
+- 手動入力が難しい自動化やスクリプトで役立ちます。
+- 権限、パージ保護、削除の失敗を回避するものではありません。
 
 ```
 --purge
 ```
-サポートされている、論理削除（ソフトデリート）済みのAzureリソースを、追加の確認なしに完全に削除します。パージ保護（削除保護）および権限設定は引き続き適用されます。ローカル環境や `.azure/` フォルダーは削除されません。
+サポート対象の論理削除されたAzureリソースを、追加の確認なしで完全に削除します。パージ保護と権限は引き続き適用されます。これは <strong>削除しません</strong> 。ローカル環境や `.azure/` フォルダーを
 
 
-### なぜ両方を使うのか？
-`azd up` が残存状態や部分デプロイによって動かなくなったとき、この組み合わせは <strong>クリーンスレート</strong> を保証します。
+### 両方使う理由
+選択した環境のAzureリソースと復旧可能なリソースを削除する意図がある場合に限り、両方を使用してください。これは破壊的なクリーンアップであり、一般的な修復やローカル状態のリセットではありません。
 
-これは特に、Azure ポータルで手動でリソースを削除した後や、テンプレート、環境、またはリソースグループの命名規則を切り替えるときに役立ちます。
+Azureポータルでリソースを手動削除した後や、テンプレート、環境、リソースグループの命名規則を切り替える際に特に役立ちます。
 
 
-### 複数環境の管理
+### 複数の環境を管理する
 ```bash
-# ステージング環境を作成
+# Create staging environment
 azd env new staging
 azd env select staging
 azd up
 
-# 開発環境に戻す
+# Switch back to dev
 azd env select dev
 
-# 環境を比較する
+# Compare environments
 azd env list
 ```
 
 ## 🔐 認証と資格情報
 
-認証の理解は azd デプロイの成功に不可欠です。Azure は複数の認証方法を使用し、azd は他の Azure ツールが使用するのと同じ資格情報チェーンを活用します。
+デプロイの認証 (`azd auth login`) とアプリケーションSDKの認証を区別してください (`DefaultAzureCredential`)。これらは別のものです。azdは既定ではAzure CLIの資格情報を使用しません。
 
-### Azure CLI 認証（`az login`）
+### Azure CLI認証 (`az login`)
 
-azd を使用する前に、Azure に認証する必要があります。最も一般的な方法は Azure CLI を使った認証です:
+次を実行して `azd auth login` azdの認証を行います。以下のAzure CLIコマンドは任意であり、 `az` コマンドを別途認証するものです。
 
 ```bash
-# 対話式ログイン（ブラウザを開く）
+# Interactive login (opens browser)
 az login
 
-# 特定のテナントでログインする
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# サービスプリンシパルでログインする
-az login --service-principal -u <app-id> -p <password> --tenant <tenant-id>
+# Login with service principal
+az login --service-principal -u "<app-id>" -p "<password>" --tenant "<tenant-id>"
 
-# 現在のログイン状態を確認する
+# Check current login status
 az account show
 
-# 利用可能なサブスクリプションを一覧表示する
+# List available subscriptions
 az account list --output table
 
-# 既定のサブスクリプションを設定する
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### 認証フロー
-1. <strong>対話的ログイン</strong>: デフォルトのブラウザを開いて認証
-2. <strong>デバイスコードフロー</strong>: ブラウザアクセスがない環境向け
-3. <strong>サービスプリンシパル</strong>: 自動化や CI/CD シナリオ向け
-4. **マネージドID**: Azure 上でホストされるアプリケーション向け
+### 認証の流れ
+1. <strong>対話型ログイン</strong>: 認証のために既定のブラウザーを開く
+2. <strong>デバイスコードフロー</strong>: ブラウザーにアクセスできない環境向け
+3. <strong>サービスプリンシパル</strong>: 自動化およびCI/CDのシナリオ向け
+4. **マネージドID**: Azureでホストされるアプリケーション向け
 
-### DefaultAzureCredential チェーン
+### DefaultAzureCredentialチェーン
 
-`DefaultAzureCredential` は、特定の順序で複数の資格情報ソースを自動的に試すことで、簡素化された認証体験を提供する資格情報タイプです:
+`DefaultAzureCredential` は、複数の資格情報ソースを特定の順序で自動的に試すことで、認証を簡素化する資格情報の種類です。
 
-#### 資格情報チェーンの順序
+#### アプリケーションSDKの資格情報チェーン
+
+実際のチェーンは、Azure Identity SDKの言語、バージョン、インストール済みプラグイン、オプションによって異なります。この図は概念図であり、固定されたazdの認証手順ではありません。最近のSDKにはAzure Developer CLIの資格情報も含まれる場合があります。
 ```mermaid
 graph TD
-    A[既定の Azure 資格情報] --> B[環境変数]
-    B --> C[ワークロード アイデンティティ]
-    C --> D[マネージド アイデンティティ]
+    A[DefaultAzureCredential] --> B[Environment Variables]
+    B --> C[Workload Identity]
+    C --> D[Managed Identity]
     D --> E[Visual Studio]
     E --> F[Visual Studio Code]
     F --> G[Azure CLI]
     G --> H[Azure PowerShell]
-    H --> I[対話型ブラウザ]
+    H --> I[Interactive Browser]
 ```
 
 #### 1. 環境変数
 ```bash
-# サービスプリンシパル用の環境変数を設定する
+# Set environment variables for service principal
 export AZURE_CLIENT_ID="<app-id>"
 export AZURE_CLIENT_SECRET="<password>"
 export AZURE_TENANT_ID="<tenant-id>"
 ```
 
-#### 2. ワークロードの識別（Kubernetes/GitHub Actions）
-自動的に使用される例:
-- Workload Identity を使用する Azure Kubernetes Service (AKS)
-- OIDC フェデレーションを使った GitHub Actions
-- その他のフェデレーション ID シナリオ
+#### 2. ワークロードID (Kubernetes/GitHub Actions)
+次の環境で自動的に使用されます。
+- Azure Kubernetes Service (AKS) でワークロードIDを使用する場合
+- OIDCフェデレーションを使用するGitHub Actions
+- その他のフェデレーションIDシナリオ
 
-#### 3. マネージド ID
-次のような Azure リソース向け:
-- Virtual Machines
+#### 3. マネージドID
+次のようなAzureリソース向けです。
+- 仮想マシン
 - App Service
 - Azure Functions
 - Container Instances
 
 ```bash
-# Azure リソース上でマネージドIDを使用して実行されているかを確認する
-az account show --query "user.type" --output tsv
-# 戻り値: マネージドIDを使用している場合は "servicePrincipal" を返す
+# Inspect a deployed Container App's configured identity (requires az login)
+az containerapp show --name "<app-name>" --resource-group "<rg-name>" --query identity
 ```
 
 #### 4. 開発者ツールとの統合
-- **Visual Studio**: サインインしたアカウントを自動的に使用
-- **VS Code**: Azure Account 拡張機能の資格情報を使用
-- **Azure CLI**: `az login` の資格情報を使用（ローカル開発で最も一般的）
+- **Visual Studio**: サインイン済みアカウントを自動的に使用
+- **VS Code**: サポートはSDKと、対応するブローカー/プラグインの設定によって異なります
+- **Azure CLI**: 次の `az login` の資格情報を使用 (ローカル開発で最も一般的)
 
-### AZD 認証のセットアップ
+### AZDの認証設定
 
 ```bash
-# 方法 1: Azure CLI を使用（開発向け推奨）
-az login
-azd auth login  # 既存の Azure CLI 資格情報を使用します
+# Method 1: Direct azd authentication (recommended)
+azd auth login
 
-# 方法 2: azd による直接認証
-azd auth login --use-device-code  # ヘッドレス環境向け
+# Method 2: Direct azd authentication
+azd auth login --use-device-code  # For headless environments
 
-# 方法 3: 認証状況を確認する
+# Method 3: Check authentication status
 azd auth login --check-status
 
-# 方法 4: ログアウトして再認証する
+# Method 4: Logout and re-authenticate
 azd auth logout
 azd auth login
 ```
 
 ### 認証のベストプラクティス
 
-#### ローカル開発向け
+#### ローカル開発の場合
 ```bash
-# 1. Azure CLIでログインする
-az login
-
-# 2. 正しいサブスクリプションを確認する
-az account show
-az account set --subscription "Your Subscription Name"
-
-# 3. 既存の資格情報で azd を使用する
+# 1. Log in to azd
 azd auth login
+
+# 2. Select the subscription for this initialized environment
+azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
+
+# 3. Check azd sign-in details (read the status message)
+azd auth login --check-status
 ```
 
-#### CI/CDパイプライン向け
+#### CI/CDパイプラインの場合
 ```yaml
-# GitHub Actions example
-- name: Azure Login
-  uses: azure/login@v1
-  with:
-    creds: ${{ secrets.AZURE_CREDENTIALS }}
-
+# Partial GitHub Actions steps: assumes checkout, azd installation,
+# required AZURE_* environment values, and pipeline secret configuration.
 - name: Deploy with azd
   run: |
     azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
@@ -709,341 +701,348 @@ azd auth login
     azd up --no-prompt
 ```
 
-#### 本番環境向け
-- Azure リソース上で実行する場合は **Managed Identity** を使用する
-- 自動化シナリオには **Service Principal** を使用する
-- コードや設定ファイルに資格情報を保存しない
-- 機密設定には **Azure Key Vault** を使用する
+#### 運用環境の場合
+- Azureリソース上で実行する場合は **マネージドID** を使用する
+- 自動化シナリオでは <strong>サービスプリンシパル</strong> を使用する
+- コードや構成ファイルに資格情報を保存しない
+- 機密性の高い構成情報には **Azure Key Vault** を使用する
 
-### 認証に関する一般的な問題と解決策
+### よくある認証の問題と解決策
 
 #### 問題：「サブスクリプションが見つかりません」
 ```bash
-# 解決策: 既定のサブスクリプションを設定する
+# Solution: Set default subscription
 az account list --output table
 az account set --subscription "<subscription-id>"
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 ```
 
-#### 問題：「権限が不足しています」
+#### 問題：「アクセス許可が不足しています」
 ```bash
-# 解決策：必要なロールを確認して割り当てる
+# Solution: Check and assign required roles
 az role assignment list --assignee $(az account show --query user.name --output tsv)
 
-# 共通の必要ロール：
-# - コントリビューター（リソース管理用）
-# - ユーザーアクセス管理者（ロール割り当て用）
+# Common required roles:
+# - Contributor (for resource management)
+# - User Access Administrator (for role assignments)
 ```
 
-#### 問題：「トークンが期限切れです」
+#### 問題：「トークンの有効期限が切れています」
 ```bash
-# 解決策: 再認証
+# Solution: Re-authenticate
 az logout
 az login
 azd auth logout
 azd auth login
 ```
 
-### さまざまなシナリオにおける認証
+### さまざまなシナリオでの認証
 
 #### ローカル開発
 ```bash
-# 自己啓発用アカウント
+# Personal development account
 az login
 azd auth login
 ```
 
 #### チーム開発
 ```bash
-# 組織には特定のテナントを使用する
+# Use specific tenant for organization
 az login --tenant contoso.onmicrosoft.com
-azd auth login
+azd auth login --tenant-id "<tenant-id>"
 ```
 
 #### マルチテナントのシナリオ
 ```bash
-# テナント間を切り替える
+# Switch between tenants
 az login --tenant tenant1.onmicrosoft.com
-# テナント1にデプロイする
+azd auth login --tenant-id "<tenant-1-id>"
+# Select an environment configured with tenant 1's subscription
+azd env select tenant1-dev
+# Deploy to tenant 1
 azd up
 
 az login --tenant tenant2.onmicrosoft.com  
-# テナント2にデプロイする
+azd auth login --tenant-id "<tenant-2-id>"
+azd env select tenant2-dev
+# Deploy to tenant 2
 azd up
 ```
 
-### セキュリティに関する考慮事項
+### セキュリティ上の考慮事項
 
-1. **Credential Storage**: ソースコードに資格情報を保存しないこと
-2. **Scope Limitation**: サービスプリンシパルには最小権限の原則を適用すること
-3. **Token Rotation**: サービスプリンシパルのシークレットは定期的にローテーションすること
-4. **Audit Trail**: 認証およびデプロイのアクティビティを監視すること
-5. **Network Security**: 可能な場合はプライベートエンドポイントを使用すること
+1. <strong>資格情報の保存</strong>: 資格情報をソースコードに保存しない
+2. <strong>スコープの制限</strong>: サービスプリンシパルには最小権限の原則を適用する
+3. <strong>トークンのローテーション</strong>: サービスプリンシパルのシークレットを定期的にローテーションする
+4. <strong>監査証跡</strong>: 認証とデプロイのアクティビティを監視する
+5. <strong>ネットワークセキュリティ</strong>: 可能な場合はプライベートエンドポイントを使用する
 
 ### 認証のトラブルシューティング
 
 ```bash
-# 認証の問題をデバッグする
+# Debug authentication issues
 azd auth login --check-status
 az account show
 az account get-access-token
 
-# 一般的な診断コマンド
-whoami                          # 現在のユーザーコンテキスト
-az ad signed-in-user show      # Microsoft Entra ID のユーザー詳細
-az group list                  # リソースアクセスをテストする
+# Common diagnostic commands
+whoami                          # Current user context
+az ad signed-in-user show      # Microsoft Entra ID user details
+az group list                  # Test resource access
 ```
 
-## `azd down --force --purge` の理解
+## コマンドの探索
 
-### 発見
+### コマンドの探索
 ```bash
-azd template list              # テンプレートを参照
-azd template show <template>   # テンプレートの詳細
-azd init --help               # 初期化オプション
+azd template list              # Browse templates
+azd template list --help       # Template discovery options
+azd init --help               # Initialization options
 ```
 
 ### プロジェクト管理
 ```bash
-azd show                     # プロジェクトの概要
-azd env list                # 利用可能な環境と選択されたデフォルト
-azd config show            # 構成設定
+azd show                     # Project overview
+azd env list                # Available environments and selected default
+azd config show            # Configuration settings
 ```
 
 ### 監視
 ```bash
-azd monitor                  # Azure ポータルの監視を開く
-azd monitor --logs           # アプリケーションのログを表示する
-azd monitor --live           # リアルタイムのメトリクスを表示する
-azd pipeline config          # CI/CD を設定する
+azd monitor                  # Open Azure portal monitoring
+azd monitor --logs           # View application logs
+azd monitor --live           # View live metrics
+azd pipeline config          # Set up CI/CD
 ```
 
 ## ベストプラクティス
 
-### 1. 意味のある名前を使う
+### 1. わかりやすい名前を使用する
 ```bash
-# 良い
+# Good
 azd env new production-east
-azd init --template web-app-secure
+azd init --template todo-nodejs-mongo .
 
-# 避ける
+# Avoid
 azd env new env1
-azd init --template template1
+azd init --template template1 .
 ```
 
 ### 2. テンプレートを活用する
-- 既存のテンプレートから開始する
-- 必要に応じてカスタマイズする
-- 組織向けに再利用可能なテンプレートを作成する
+- 既存のテンプレートから始める
+- ニーズに合わせてカスタマイズする
+- 組織で再利用できるテンプレートを作成する
 
 ### 3. 環境の分離
-- dev/staging/prod 用に別々の環境を使用する
-- ローカルマシンから直接本番にデプロイしない
-- 本番デプロイには CI/CD パイプラインを使用する
+- 開発/ステージング/本番にはそれぞれ別の環境を使用する
+- ローカルマシンから本番環境に直接デプロイしない
+- 本番環境へのデプロイにはCI/CDパイプラインを使用する
 
 ### 4. 構成管理
-- 機密データには環境変数を使用する
-- 設定はバージョン管理に保存する
-- 環境固有の設定をドキュメント化する
+- シークレットにはマネージドIDとKey Vaultを使用する。通常の `azd env set` 値はローカルに平文で保存される
+- 構成をバージョン管理する
+- 環境固有の設定を文書化する
 
 ## 学習の進め方
 
-### 初級（1〜2週目）
-1. azd をインストールして認証する
+### 初級 (第1〜2週)
+1. azdをインストールして認証する
 2. シンプルなテンプレートをデプロイする
-3. プロジェクト構成を理解する
-4. 基本コマンド（up, down, deploy）を学ぶ
+3. プロジェクト構造を理解する
+4. 基本的なコマンドを学ぶ (up、down、deploy)
 
-### 中級（第3〜4週）
+### 中級 (第3〜4週)
 1. テンプレートをカスタマイズする
 2. 複数の環境を管理する
-3. インフラコードを理解する
-4. CI/CD パイプラインを設定する
+3. インフラストラクチャコードを理解する
+4. CI/CDパイプラインを設定する
 
-### 上級（5週目以降）
+### 上級 (第5週以降)
 1. カスタムテンプレートを作成する
-2. 高度なインフラパターン
-3. マルチリージョン展開
-4. エンタープライズ向け構成
+2. 高度なインフラストラクチャパターン
+3. 複数リージョンへのデプロイ
+4. エンタープライズグレードの構成
 
-## 今後のステップ
+## 次のステップ
 
 **📖 第1章の学習を続ける:**
-- [インストールとセットアップ](installation.md) - azd をインストールして設定する
-- [最初のプロジェクト](first-project.md) - ハンズオンチュートリアルを完了する
-- [設定ガイド](configuration.md) - 高度な構成オプション
+- [インストールとセットアップ](installation.md) — azdをインストールして構成する
+- [最初のプロジェクト](first-project.md) — ハンズオンチュートリアルを完了する
+- [構成ガイド](../chapter-03-configuration/configuration.md) — 高度な構成オプション
 
-**🎯 次の章へ進む準備はいいですか？**
-- [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md) - AI アプリケーションの構築を開始する
+**🎯 次の章に進む準備はできましたか?**
+- [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md) — AIアプリケーションの構築を始める
 
 ## その他のリソース
 
-- [Azure 開発者 CLI の概要](https://learn.microsoft.com/ja-jp/azure/developer/azure-developer-cli/)
-- [Template Gallery](https://azure.github.io/awesome-azd/)
-- [Community Samples](https://github.com/Azure-Samples)
+- [Azure Developer CLIの概要](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [テンプレートギャラリー](https://azure.github.io/awesome-azd/)
+- [コミュニティサンプル](https://github.com/Azure-Samples)
 
 ---
 
 ## 🙋 よくある質問
 
-### 全般的な質問
+### 一般的な質問
 
-**Q: AZD と Azure CLI の違いは何ですか？**
+**Q: AZDとAzure CLIの違いは何ですか?**
 
-A: Azure CLI (`az`) は個々の Azure リソースを管理するためのツールです。AZD (`azd`) はアプリケーション全体を管理するためのツールです：
+A: Azure CLI (`az`) は個々のAzureリソースを管理するためのものです。AZD (`azd`) はアプリケーション全体を管理するためのものです。
 
 ```bash
-# Azure CLI - 低レベルのリソース管理
+# Azure CLI - Low-level resource management
 az webapp create --name myapp --resource-group rg
 az sql server create --name myserver --resource-group rg
-# ...さらに多くのコマンドが必要
+# ...many more commands needed
 
-# AZD - アプリケーションレベルの管理
-azd up  # アプリ全体をすべてのリソースと共にデプロイする
+# AZD - Application-level management
+azd up  # Deploys entire app with all resources
 ```
 
-**こう考えてみてください：**
-- `az` = 個々のレゴのブロックを操作すること
-- `azd` = 完成したレゴセットで作業すること
+**次のように考えてください:**
+- `az` ＝個々のレゴブロックを操作する
+- `azd` ＝完成したレゴセットを扱う
 
 ---
 
-**Q: AZD を使用するには、Bicep や Terraform について知っておく必要がありますか？**
+**Q: AZDを使うにはBicepやTerraformを知っている必要がありますか?**
 
-A: いいえ！まずはテンプレートから始めてください：
+A: いいえ! テンプレートから始めましょう。
 ```bash
-# 既存のテンプレートを使用 - IaC の知識は不要
-azd init --template todo-nodejs-mongo
+# Use existing template - no IaC knowledge needed
+azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-後でインフラをカスタマイズするために Bicep を学ぶことができます。テンプレートは学習用の実例を提供します。
+インフラストラクチャをカスタマイズするために、後からBicepを学ぶことができます。テンプレートには、学習に役立つ動作する例が用意されています。
 
 ---
 
-**Q: AZDテンプレートを実行するには、どのくらいの費用がかかりますか？**
+**Q: AZDテンプレートの実行にはどのくらいの費用がかかりますか?**
 
-A: コストはテンプレートによって異なります。ほとんどの開発テンプレートは月額 $50–150 程度です：
+A: 費用はリージョン、SKU、稼働時間、データベースモード、モデルの使用量によって異なります。開発環境はアイドル状態でも月額料金が高額になることがあります。一律に $50〜150の範囲に収まるとは考えないでください。
 
 ```bash
-# デプロイ前にコストを確認する
+# Preview resource changes (not prices)
 azd provision --preview
 
-# 使用していないときは必ずクリーンアップする
-azd down --force --purge  # すべてのリソースを削除する
+# Always cleanup when not using
+azd down --force --purge  # Removes all resources
 ```
 
-**プロのコツ:** 利用可能な無料枠を活用すること：
-- App Service: F1 (Free) ティア
-- Microsoft Foundry Models: Azure OpenAI 50,000 tokens/月の無料枠
-- Cosmos DB: 1000 RU/s の無料枠
+**ヒント:** 利用可能な場合は無料レベルを使用しましょう。
+- App Service: F1 (無料) レベル
+- Azure OpenAI: 一般に保証された月間無料トークン枠はありません。現在のモデルとオファーの料金を確認してください
+- Cosmos DB: 対象となるプロビジョニング済みスループットアカウントは無料レベルを選択できます。サーバーレステンプレートが自動的に対象になるわけではありません
 
 ---
 
-**Q: 既存のAzureリソースでAZDを使用できますか？**
+**Q: 既存のAzureリソースでAZDを使用できますか?**
 
-A: はい、可能ですが新規で始める方が簡単です。AZD はフルライフサイクルを管理する場合に最も効果的です。既存リソースについては：
+A: はい。ただし、新規に始める方が簡単です。AZDはライフサイクル全体を管理する場合に最も効果を発揮します。既存のリソースについては次のとおりです。
 
 ```bash
-# オプション 1: 既存のリソースをインポートする（上級者向け）
+# Option 1: Import existing resources (advanced)
 azd init
-# その後、infra/ を変更して既存のリソースを参照するようにします
+# Then modify infra/ to reference existing resources
 
-# オプション 2: 最初からやり直す（推奨）
-azd init --template matching-your-stack
-azd up  # 新しい環境を作成します
+# Option 2: Start fresh (recommended)
+azd init --template "<verified-template-name>" .
+azd up  # Creates new environment
 ```
 
 ---
 
-**Q: プロジェクトをチームメンバーと共有するにはどうすればよいですか？**
+**Q: プロジェクトをチームメンバーと共有するにはどうすればよいですか?**
 
-A: AZD プロジェクトを Git にコミットしてください（ただし .azure フォルダーはコミットしない）：
+A: AZDプロジェクトをGitにコミットします (.azureフォルダーは含めないでください):
 
 ```bash
-# 既にデフォルトで .gitignore に含まれています
-.azure/        # 機密情報や環境データを含む
-*.env          # 環境変数
+# Already in .gitignore by default
+.azure/        # Contains secrets and environment data
+*.env          # Environment variables
 
-# その後のチームメンバー:
-git clone <your-repo>
+# Team members then:
+git clone "<your-repo>"
+# Change into the cloned repository before running the remaining commands.
 azd auth login
-azd env new <their-name>-dev
+azd env new "<their-name>-dev"
 azd up
 ```
 
-全員が同じテンプレートから同一のインフラを得られます。
+全員が同じテンプレートから同一のインフラストラクチャを取得できます。
 
 ---
 
 ### トラブルシューティングに関する質問
 
-**Q: "azd up" が途中で失敗しました。私は何をしますか？**
+**Q: 「azd up」が途中で失敗しました。どうすればよいですか?**
 
-A: エラーを確認して修正し、再試行してください：
+A: エラーを確認して修正し、再試行してください。
 
 ```bash
-# 詳細なログを表示
-azd show
+# Capture detailed diagnostics (redact sensitive values before sharing)
+azd up --debug
 
-# よくある対処法:
+# Common fixes:
 
-# 1. クォータを超過した場合:
-azd env set AZURE_LOCATION "westus2"  # 別のリージョンを試す
+# 1. If quota exceeded:
+azd env set AZURE_LOCATION "westus2"  # Try different region
 
-# 2. リソース名が競合している場合:
-azd down --force --purge  # 状態をリセットする
-azd up  # 再試行する
+# 2. If resource name conflict:
+azd down --force --purge  # Clean slate
+azd up  # Retry
 
-# 3. 認証が期限切れの場合:
+# 3. If auth expired:
 az login
 azd auth login
 azd up
 ```
 
-**最もよくある問題：** 選択された Azure サブスクリプションが間違っている
+**最も一般的な問題:** 誤ったAzureサブスクリプションが選択されている
 ```bash
 az account list --output table
 az account set --subscription "<correct-subscription>"
+azd env set AZURE_SUBSCRIPTION_ID "<correct-subscription-id>"
 ```
 
 ---
 
-**Q: 環境を再構築することなく、コードの変更のみをデプロイするにはどうすればよいですか？**
+**Q: 再プロビジョニングせずにコードの変更だけをデプロイするにはどうすればよいですか?**
 
-A: `azd deploy` を `azd up` の代わりに使用してください：
+A: 使用するコマンドは `azd deploy` であり、次のコマンドではありません。 `azd up`:
 
 ```bash
-azd up          # 初回: プロビジョニング + デプロイ (遅い)
+azd up          # First time: provision + deploy (slow)
 
-# コードを変更...
+# Make code changes...
 
-azd deploy      # 以降: デプロイのみ (速い)
+azd deploy      # Subsequent times: deploy only (fast)
 ```
 
-スピード比較:
-- `azd up`: 10–15 分（インフラをプロビジョニング）
-- `azd deploy`: 2–5 分（コードのみ）
+所要時間の比較：
+- `azd up`: 10〜15分 (インフラストラクチャをプロビジョニング)
+- `azd deploy`: 2〜5分 (コードのみ)
 
 ---
 
-**Q: インフラストラクチャテンプレートをカスタマイズすることはできますか？**
+**Q: インフラストラクチャテンプレートをカスタマイズできますか?**
 
-A: はい！`infra/` の Bicep ファイルを編集してください：
+A: はい! 次の場所にあるBicepファイルを編集します。 `infra/`:
 
 ```bash
-# azd init の後
+# After azd init
 cd infra/
-code main.bicep  # VS Code で編集
+code main.bicep  # Edit in VS Code
 
-# 変更をプレビュー
+# Preview changes
 azd provision --preview
 
-# 変更を適用
+# Apply changes
 azd provision
 ```
 
-**Tip:** 小さく始める — まずは SKU を変更すること：
+**ヒント:** 小さな変更から始めましょう。まずSKUを変更します。
 ```bicep
 // infra/main.bicep
 sku: {
@@ -1053,51 +1052,50 @@ sku: {
 
 ---
 
-**Q: AZDが作成したものをすべて削除するにはどうすればよいですか？**
+**Q: AZDが作成したものをすべて削除するにはどうすればよいですか?**
 
-A: 1 つのコマンドで全リソースを削除できます：
+A: 1つのコマンドですべてのリソースを削除できます。
 
 ```bash
 azd down --force --purge
 
-# これにより次のものが削除されます:
-# - すべての Azure リソース
-# - リソース グループ
-# - ローカル環境の状態
-# - キャッシュされたデプロイメントデータ
+# This deletes:
+# - Azure resources/resource groups discovered for the selected environment
+# - Supported soft-deleted resources, if purge protection allows
+# Local .azure files remain; shared/external resources may remain too.
 ```
 
-**これを必ず実行するタイミング：**
-- テンプレートのテストを終えたとき
-- 別のプロジェクトに切り替えるとき
-- 新しくやり直したいとき
+**次の場合は必ず実行してください:**
+- テンプレートのテストが終了した場合
+- 別のプロジェクトに切り替える場合
+- 最初からやり直したい場合
 
-**コスト削減：** 未使用リソースを削除すると料金は $0 になります
+**費用の確認:** Azureで削除を確認し、残存するリソース/共有リソースを確認してください。すでに発生した料金は引き続き請求されます。
 
 ---
 
-**Q: Azureポータルで誤ってリソースを削除してしまった場合はどうすればよいですか？**
+**Q: Azure Portalで誤ってリソースを削除した場合はどうなりますか?**
 
-A: AZD の状態が同期しなくなることがあります。クリーンな状態に戻す方法：
+A: AZDの状態が実際の状態と一致しなくなることがあります。いったんすべてを初期化する方法は次のとおりです。
 
 ```bash
-# 1. ローカルの状態を削除する
+# 1. Delete remaining resources only if that is your intent
 azd down --force --purge
 
-# 2. 最初からやり直す
+# 2. Start fresh
 azd up
 
-# Alternative: AZD に検出と修正を任せる
-azd provision  # 不足しているリソースを作成します
+# Alternative: Let AZD detect and fix
+azd provision  # Will create missing resources
 ```
 
 ---
 
-### 発展的な質問
+### 高度な質問
 
-**Q: CI/CDパイプラインでAZDを使用することはできますか？**
+**Q: AZDをCI/CDパイプラインで使用できますか?**
 
-A: はい！GitHub Actions の例：
+A: はい! GitHub Actionsの例です。
 
 ```yaml
 # .github/workflows/deploy.yml
@@ -1111,7 +1109,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       
       - name: Install azd
         run: curl -fsSL https://aka.ms/install-azd.sh | bash
@@ -1124,100 +1122,100 @@ jobs:
             --tenant-id ${{ secrets.AZURE_TENANT_ID }}
       
       - name: Deploy
+        env:
+          AZURE_ENV_NAME: dev
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: azd up --no-prompt
 ```
 
 ---
 
-**Q: シークレットや機密データはどのように取り扱えばよいですか？**
+**Q: シークレットや機密データはどのように扱えばよいですか?**
 
-A: AZD は Azure Key Vault と自動統合されます：
+A: Key Vaultを明示的に使用してください。 `azd env set` は通常の値をローカル環境ファイルに書き込みます。コンテナーの作成、ロールの割り当て、アプリケーションへのシークレットの注入は自動的には行いません。
 
 ```bash
-# 機密情報はコード内ではなく Key Vault に保存されます
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)"
-
-# AZD は自動的に:
-# 1. Key Vault を作成します
-# 2. シークレットを保存します
-# 3. マネージド ID を介してアプリにアクセス権を付与します
-# 4. 実行時に注入します
+# Interactive: create/select a Key Vault secret and save its reference
+azd env set-secret DATABASE_PASSWORD
 ```
 
-**絶対にコミットしないでください:**
-- `.azure/` フォルダー（環境データを含む）
-- `.env` ファイル（ローカルシークレット）
+コンテナーに対する適切なアクセス許可が必要です。インフラストラクチャ/アプリケーションで、シークレットをその利用先に接続し、実行時IDにアクセス権を付与する必要があります。解決済みのシークレット値をログに出力しないでください。
+
+**絶対にコミットしないもの:**
+- `.azure/` フォルダー (環境データを含む)
+- `.env` ファイル (ローカルのシークレット)
 - 接続文字列
 
 ---
 
-**Q: 複数のリージョンにデプロイすることはできますか？**
+**Q: 複数のリージョンにデプロイできますか?**
 
-A: はい、リージョンごとに環境を作成してください：
+A: はい。リージョンごとに環境を作成します。
 
 ```bash
-# 米国東部の環境
+# East US environment
 azd env new prod-eastus
 azd env set AZURE_LOCATION eastus
 azd up
 
-# 西ヨーロッパの環境
+# West Europe environment
 azd env new prod-westeurope
 azd env set AZURE_LOCATION westeurope
 azd up
 
-# 各環境は独立しています
+# Each environment is independent
 azd env list
 ```
 
-真のマルチリージョンアプリの場合は、Bicep テンプレートをカスタマイズして複数リージョンへ同時デプロイできるようにします。
+真のマルチリージョンアプリの場合は、Bicepテンプレートをカスタマイズして複数のリージョンに同時にデプロイします。
 
 ---
 
-**Q: 行き詰まったら、どこで助けを得られますか？**
+**Q: 行き詰まった場合、どこで助けを求められますか?**
 
-1. **AZD ドキュメント:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
+1. **AZDドキュメント:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
 2. **GitHub Issues:** https://github.com/Azure/azure-dev/issues
-3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli チャンネル
+3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cliチャンネル
 4. **Stack Overflow:** タグ `azure-developer-cli`
-5. **本コース:** [トラブルシューティングガイド](../chapter-07-troubleshooting/common-issues.md)
+5. **このコース:** [トラブルシューティングガイド](../chapter-07-troubleshooting/common-issues.md)
 
-**プロのコツ：** 問い合わせ前に次を実行してください：
+**ヒント:** 質問する前に次を実行してください。
 ```bash
-azd show       # 現在の状態を表示します
-azd version    # あなたのバージョンを表示します
+azd show       # Shows current state
+azd version    # Shows your version
 ```
-この情報を質問に含めると、より早く助けを得られます。
+この情報を質問に含めると、より迅速にサポートを受けられます。
 
 ---
 
-## 🎓 次のステップ
+## 🎓 次は何をしますか
 
-これでAZDの基本を理解できました。今後の進め方を選びましょう：
+これでAZDの基礎を理解できました。進む道を選びましょう。
 
-### 🎯 初心者の方へ：
-1. **次へ:** [インストールとセットアップ](installation.md) - マシンに AZD をインストールする
-2. **続いて:** [最初のプロジェクト](first-project.md) - 最初のアプリをデプロイする
-3. **練習：** このレッスンの全 3 問の演習を完了する
+### 🎯 初心者の方：
+1. **次へ:** [インストールとセットアップ](installation.md) — マシンにAZDをインストールする
+2. **その後:** [最初のプロジェクト](first-project.md) — 最初のアプリをデプロイする
+3. **練習:** このレッスンの3つの演習をすべて完了する
 
-### 🚀 AI開発者の皆様へ：
-1. **スキップ先:** [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
-2. **展開：** `azd init --template get-started-with-ai-chat` で開始する
+### 🚀 AI開発者の方：
+1. **移動先:** [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
+2. **デプロイ:** 空のプロジェクトディレクトリで、次のコマンドから始める `azd init --template get-started-with-ai-chat .`
 3. **学習:** デプロイしながら構築する
 
-### 🏗️ 経験豊富な開発者向け:
-1. **確認:** [設定ガイド](configuration.md) - 高度な設定
-2. **探究:** [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md) - Bicep の詳細
-3. **構築:** スタック向けのカスタムテンプレートを作成する
+### 🏗️ 経験豊富な開発者の方：
+1. **確認:** [構成ガイド](../chapter-03-configuration/configuration.md) — 高度な設定
+2. **探索:** [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md) — Bicepの詳細解説
+3. **構築:** ご自身の技術スタック用にカスタムテンプレートを作成する
 
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [初心者向け AZD](../../README.md)
-- **📖 現在の章**: 第1章 - 基礎とクイックスタート  
-- **⬅️ 前へ**: [コース概要](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ 次へ**: [インストールとセットアップ](installation.md)
-- **🚀 次の章**: [第2章: AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 コースホーム**: [初心者向けAZD](../../README.md)
+- **📖 現在の章**: 第1章：基礎とクイックスタート  
+- **⬅前へ**: [コース概要](../../README.md#-chapter-1-foundation--quick-start)
+- **➡次へ**: [インストールとセットアップ](installation.md)
+- **🚀 次の章**: [第2章：AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

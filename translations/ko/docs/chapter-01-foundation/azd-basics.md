@@ -1,120 +1,122 @@
-# AZD 기초 - Azure Developer CLI 이해하기
+# AZD 기초 - 핵심 개념 및 기본 사항
 
-# AZD 기초 - 핵심 개념과 기본 사항
-
-**챕터 탐색:**
-- **📚 코스 홈**: [초보자를 위한 AZD](../../README.md)
-- **📖 현재 챕터**: 챕터 1 - 기초 및 빠른 시작
-- **⬅️ 이전**: [코스 개요](../../README.md#-chapter-1-foundation--quick-start)
+**장 탐색:**
+- **📚 강좌 홈**: [초보자를 위한 AZD](../../README.md)
+- **📖 현재 장**: 1장 - 기초 및 빠른 시작
+- **⬅️ 이전**: [강좌 개요](../../README.md#-chapter-1-foundation--quick-start)
 - **➡️ 다음**: [설치 및 설정](installation.md)
-- **🚀 다음 챕터**: [챕터 2: AI-퍼스트 개발](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 다음 장**: [2장: AI 우선 개발](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## 소개
 
-이 수업에서는 Azure Developer CLI(azd)를 소개합니다. azd는 로컬 개발에서 Azure 배포까지의 여정을 가속화하는 강력한 명령 줄 도구입니다. 기본 개념과 핵심 기능을 배우고 azd가 클라우드 네이티브 애플리케이션 배포를 어떻게 간소화하는지 이해할 수 있습니다.
+> 기준 검토일 `azd 1.37.2` (2026년 11월). Bash 명령의 인용된 자리 표시자는 실제 값으로 바꿔야 합니다. 템플릿 워크플로에서는 `.` 를 사용해 현재 디렉터리를 초기화합니다. 디렉터리 인수가 없으면 템플릿 초기화 과정에서 하위 디렉터리가 생성되며 셸의 현재 작업 디렉터리는 변경되지 않습니다. 고급 코드 조각은 예시일 뿐, 완전한 프로젝트가 아닙니다.
+
+이 강의에서는 Azure Developer CLI (azd)를 소개합니다. 이 강력한 명령줄 도구는 로컬 개발부터 Azure 배포까지의 여정을 빠르게 진행하도록 도와줍니다. 기본 개념과 핵심 기능을 배우고 azd가 클라우드 네이티브 애플리케이션 배포를 어떻게 간소화하는지 알아봅니다.
 
 ## 학습 목표
 
-이 수업을 마치면 다음을 할 수 있습니다:
-- Azure Developer CLI가 무엇이며 주요 목적이 무엇인지 이해하기
+이 강의를 마치면 다음을 할 수 있습니다.
+- Azure Developer CLI가 무엇이며 주된 용도가 무엇인지 이해하기
 - 템플릿, 환경, 서비스의 핵심 개념 배우기
-- 템플릿 기반 개발 및 코드로서의 인프라를 포함한 주요 기능 탐색
-- azd 프로젝트 구조와 워크플로우 이해하기
-- 개발 환경에 azd를 설치하고 구성할 준비하기
+- 템플릿 기반 개발 및 코드형 인프라를 비롯한 주요 기능 살펴보기
+- azd 프로젝트 구조와 워크플로 이해하기
+- 개발 환경에 맞게 azd를 설치하고 구성할 준비하기
 
-## 학습 결과
+## 학습 성과
 
-이 수업을 완료하면 다음을 할 수 있습니다:
-- 현대 클라우드 개발 워크플로우에서 azd의 역할 설명
-- azd 프로젝트 구조의 구성 요소 식별
-- 템플릿, 환경, 서비스가 어떻게 함께 작동하는지 설명
-- azd를 사용한 코드로서의 인프라의 이점 이해
-- 다양한 azd 명령어와 그 용도 인식
+이 강의를 마치면 다음을 할 수 있습니다.
+- 현대적인 클라우드 개발 워크플로에서 azd의 역할 설명하기
+- azd 프로젝트 구조의 구성 요소 식별하기
+- 템플릿, 환경, 서비스가 서로 어떻게 연동되는지 설명하기
+- azd를 사용한 코드형 인프라의 이점 이해하기
+- 여러 azd 명령과 그 용도 파악하기
 
-## Azure Developer CLI(azd)란?
+## Azure Developer CLI란 무엇인가 (azd)?
 
-Azure Developer CLI(azd)는 로컬 개발에서 Azure 배포로 가는 여정을 가속화하도록 설계된 명령 줄 도구입니다. Azure에서 클라우드 네이티브 애플리케이션을 구축, 배포 및 관리하는 작업을 간소화합니다.
+Azure Developer CLI (azd) 는 로컬 개발부터 Azure 배포까지의 여정을 빠르게 진행하도록 설계된 명령줄 도구입니다. Azure에서 클라우드 네이티브 애플리케이션을 빌드, 배포, 관리하는 과정을 간소화합니다.
 
 ### azd로 무엇을 배포할 수 있나요?
 
-azd는 다양한 워크로드를 지원하며 그 목록은 계속 늘어나고 있습니다. 현재 azd를 사용하여 배포할 수 있는 것들은:
+azd는 다양한 워크로드를 지원하며, 지원 범위는 계속 늘어나고 있습니다. 현재 azd를 사용해 다음을 배포할 수 있습니다.
 
-| 워크로드 유형 | 예시 | 동일한 워크플로우? |
+| 워크로드 유형 | 예시 | 동일한 워크플로? |
 |---------------|----------|----------------|
-| **전통적 애플리케이션** | 웹 앱, REST API, 정적 사이트 | ✅ `azd up` |
-| **서비스 및 마이크로서비스** | 컨테이너 앱, 함수 앱, 다중 서비스 백엔드 | ✅ `azd up` |
-| **AI 기반 애플리케이션** | Microsoft Foundry 모델을 사용하는 채팅 앱, AI 검색 기반 RAG 솔루션 | ✅ `azd up` |
+| **기존 애플리케이션** | 웹 앱, REST API, 정적 사이트 | ✅ `azd up` |
+| **서비스 및 마이크로서비스** | Container Apps, Function Apps, 다중 서비스 백엔드 | ✅ `azd up` |
+| **AI 기반 애플리케이션** | Microsoft Foundry Models를 사용하는 채팅 앱, AI Search를 활용하는 RAG 솔루션 | ✅ `azd up` |
 | **지능형 에이전트** | Foundry 호스팅 에이전트, 다중 에이전트 오케스트레이션 | ✅ `azd up` |
 
-핵심 인사이트는 <strong>azd 라이프사이클은 배포하는 것이 무엇이든 동일하다</strong>는 점입니다. 프로젝트를 초기화하고, 인프라를 제공(provision)하고, 코드를 배포하고, 앱을 모니터링하고, 정리하는 과정이 간단한 웹사이트든 복잡한 AI 에이전트든 같습니다.
+핵심은 **배포하는 대상에 관계없이 azd 수명 주기는 동일하다는 것입니다**. 간단한 웹사이트든 정교한 AI 에이전트든 프로젝트를 초기화하고, 인프라를 프로비저닝하고, 코드를 배포하고, 앱을 모니터링한 뒤 정리합니다.
 
-이러한 연속성은 의도된 설계입니다. azd는 AI 기능을 애플리케이션이 사용할 수 있는 또 다른 서비스 유형으로 취급하며, 근본적으로 다르게 보지 않습니다. Microsoft Foundry 모델이 지원하는 채팅 엔드포인트는 azd 관점에서 단지 구성하고 배포해야 하는 또 다른 서비스일 뿐입니다.
+이러한 일관성은 의도된 설계입니다. azd는 AI 기능을 애플리케이션이 사용할 수 있는 또 하나의 서비스로 취급하며, 근본적으로 다른 것으로 보지 않습니다. azd의 관점에서 Microsoft Foundry Models 기반 채팅 엔드포인트는 구성하고 배포할 또 하나의 서비스일 뿐입니다.
 
-### 🎯 왜 AZD를 사용할까요? 실제 비교
+### 🎯 AZD를 사용해야 하는 이유: 실제 사례 비교
 
-단순 웹 앱과 데이터베이스를 배포하는 예를 비교해 보겠습니다:
+데이터베이스가 포함된 간단한 웹 앱의 배포를 비교해 보겠습니다.
 
-#### ❌ AZD 없이: 수동 Azure 배포 (30분 이상)
+#### ❌ AZD 미사용: 수동 Azure 배포 (30분 이상)
+
+**실행 가능한 애플리케이션 시작 템플릿이 아닌 Bash 비교 예시.** 이 예시는 기존 애플리케이션 코드, 고유한 리소스 이름, Azure CLI 인증 및 필요한 CLI 확장이 있다고 가정합니다. 지원되는 종단 간 경로를 사용하려면 아래 템플릿 실습을 진행하세요.
 
 ```bash
-# 1단계: 리소스 그룹 생성
+# Step 1: Create resource group
 az group create --name myapp-rg --location eastus
 
-# 2단계: 앱 서비스 플랜 생성
+# Step 2: Create App Service Plan
 az appservice plan create --name myapp-plan \
   --resource-group myapp-rg \
   --sku B1 --is-linux
 
-# 3단계: 웹 앱 생성
+# Step 3: Create Web App
 az webapp create --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --plan myapp-plan \
-  --runtime "NODE:18-lts"
+  --runtime "NODE:22-lts"
 
-# 4단계: Cosmos DB 계정 생성 (10-15분 소요)
+# Step 4: Create Cosmos DB account (10-15 minutes)
 az cosmosdb create --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --kind MongoDB
 
-# 5단계: 데이터베이스 생성
+# Step 5: Create database
 az cosmosdb mongodb database create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --name tododb
 
-# 6단계: 컬렉션 생성
+# Step 6: Create collection
 az cosmosdb mongodb collection create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --database-name tododb \
   --name todos
 
-# 7단계: 연결 문자열 가져오기
+# Step 7: Get connection string
 CONN_STR=$(az cosmosdb keys list \
   --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --type connection-strings \
   --query "connectionStrings[0].connectionString" -o tsv)
 
-# 8단계: 앱 설정 구성
+# Step 8: Configure app settings
 az webapp config appsettings set \
   --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --settings MONGODB_URI="$CONN_STR"
 
-# 9단계: 로깅 활성화
+# Step 9: Enable logging
 az webapp log config --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --application-logging filesystem \
   --detailed-error-messages true
 
-# 10단계: Application Insights 설정
+# Step 10: Set up Application Insights
 az monitor app-insights component create \
   --app myapp-insights \
   --location eastus \
   --resource-group myapp-rg
 
-# 11단계: App Insights를 웹 앱에 연결
+# Step 11: Link App Insights to Web App
 INSTRUMENTATION_KEY=$(az monitor app-insights component show \
   --app myapp-insights \
   --resource-group myapp-rg \
@@ -125,230 +127,240 @@ az webapp config appsettings set \
   --resource-group myapp-rg \
   --settings APPINSIGHTS_INSTRUMENTATIONKEY="$INSTRUMENTATION_KEY"
 
-# 12단계: 애플리케이션 로컬 빌드
+# Step 12: Build application locally
 npm install
 npm run build
 
-# 13단계: 배포 패키지 생성
+# Step 13: Create deployment package
 zip -r app.zip . -x "*.git*" "node_modules/*"
 
-# 14단계: 애플리케이션 배포
+# Step 14: Deploy application
 az webapp deployment source config-zip \
   --resource-group myapp-rg \
   --name myapp-web-unique123 \
   --src app.zip
 
-# 15단계: 기다리고 잘 되길 기도하기 🙏
-# (자동 검증 없음, 수동 테스트 필요)
+# Step 15: Wait and pray it works 🙏
+# (No automated validation, manual testing required)
 ```
 
-**문제점들:**
-- ❌ 15개 이상의 명령어를 기억하고 순서대로 실행해야 함
-- ❌ 30-45분의 수작업 필요
-- ❌ 실수하기 쉬움 (오타, 잘못된 매개변수)
-- ❌ 연결 문자열이 터미널 기록에 노출됨
+**문제점:**
+- ❌ 기억하고 순서대로 실행해야 하는 명령이 15개 이상
+- ❌ 30~45분의 수작업
+- ❌ 실수하기 쉬움 (오타, 잘못된 매개 변수)
+- ❌ 자격 증명을 명시적으로 처리해야 하며, 디버그 로그와 셸 추적에 노출될 수 있음
 - ❌ 실패 시 자동 롤백 없음
-- ❌ 팀원이 복제하기 어려움
-- ❌ 매번 다름 (재현 불가)
+- ❌ 팀원이 동일한 작업을 재현하기 어려움
+- ❌ 실행할 때마다 결과가 다름 (재현 불가)
 
-#### ✅ AZD 사용: 자동화된 배포 (5개 명령, 10-15분)
+#### ✅ AZD 사용: 자동화된 배포 (명령 5개, 10~15분)
 
 ```bash
-# 1단계: 템플릿에서 초기화
-azd init --template todo-nodejs-mongo
+# Step 1: Initialize from template
+azd init --template todo-nodejs-mongo .
 
-# 2단계: 인증
+# Step 2: Authenticate
 azd auth login
 
-# 3단계: 환경 생성
-azd env new dev
+# Step 3: Select the environment created during init
+azd env select dev
 
-# 4단계: 변경사항 미리보기 (선택 사항이지만 권장됨)
+# Step 4: Preview changes (optional but recommended)
 azd provision --preview
 
-# 5단계: 모든 항목 배포
+# Step 5: Deploy everything
 azd up
 
-# ✨ 완료! 모든 항목이 배포되고, 구성되며, 모니터링됩니다
+# ✨ Done! Everything is deployed, configured, and monitored
 ```
 
-**장점들:**
-- ✅ <strong>5개 명령어</strong>로 15개 이상의 수동 단계 대체
-- ✅ 총 **10-15분** (주로 Azure 대기 시간)
-- ✅ **수동 오류 감소** - 일관된 템플릿 기반 워크플로우
-- ✅ **안전한 비밀 관리** - 많은 템플릿이 Azure 관리 비밀 저장소 사용
-- ✅ **반복 가능한 배포** - 매번 동일한 워크플로우
-- ✅ **완전 재현 가능** - 매번 동일 결과
-- ✅ **팀 친화적** - 누구나 동일 명령으로 배포 가능
-- ✅ **코드로서의 인프라** - 버전 관리되는 Bicep 템플릿
-- ✅ **내장 모니터링** - Application Insights 자동 구성
+**이점:**
+- ✅ **명령 5개** 수동 단계 15개 이상과 비교
+- ✅ **10~15분** 전체 소요 시간 (대부분 Azure 작업 대기 시간)
+- ✅ **수동 작업으로 인한 실수 감소** - 일관된 템플릿 기반 워크플로
+- ✅ **안전한 비밀 정보 처리** - 많은 템플릿에서 Azure 관리형 비밀 저장소 사용
+- ✅ **반복 가능한 배포** - 매번 동일한 워크플로
+- ✅ **반복 가능한 인프라 정의** - 할당량, 지역 가용성, 템플릿 버전에 따라 달라질 수 있음
+- ✅ **팀에서 사용하기 편리** - 누구나 동일한 명령으로 배포 가능
+- ✅ **코드형 인프라** - 버전 관리되는 Bicep 템플릿
+- ✅ **템플릿에 정의된 모니터링** - 템플릿에 포함된 경우 Application Insights 사용
 
-### 📊 시간 및 오류 감소
+### 시간 및 안정성
 
-| 지표 | 수동 배포 | AZD 배포 | 개선율 |
-|:-------|:------------------|:---------------|:------------|
-| **명령어 수** | 15개 이상 | 5개 | 67% 감소 |
-| <strong>시간</strong> | 30-45분 | 10-15분 | 60% 빠름 |
-| <strong>오류율</strong> | 약 40% | 5% 미만 | 88% 감소 |
-| <strong>일관성</strong> | 낮음 (수동) | 100% (자동) | 완벽함 |
-| **팀 온보딩 시간** | 2-4시간 | 30분 | 75% 빠름 |
-| **롤백 시간** | 30분 이상 (수동) | 2분 (자동) | 93% 빠름 |
+위 소요 시간은 추정치이며 벤치마크 결과가 아닙니다. azd는 함께 조율해야 하는 명령 수를 줄여 주지만 배포 시간을 보장하거나 오류를 없애거나 애플리케이션/및 데이터베이스의 자동 롤백을 제공하지는 않습니다. 정상 작동하는 버전은 소스 제어에 보관하고 복구 절차를 테스트하세요.
 
 ## 핵심 개념
 
 ### 템플릿
-템플릿은 azd의 기초입니다. 포함 내용:
+템플릿은 azd의 기반입니다. 템플릿에는 다음이 포함됩니다.
 - **애플리케이션 코드** - 소스 코드 및 종속성
-- **인프라 정의** - Bicep 또는 Terraform으로 정의된 Azure 리소스
+- **인프라 정의** - Bicep 또는 Terraform으로 정의한 Azure 리소스
 - **구성 파일** - 설정 및 환경 변수
-- **배포 스크립트** - 자동화된 배포 워크플로우
+- **배포 스크립트** - 자동화된 배포 워크플로
 
 ### 환경
-환경은 서로 다른 배포 대상입니다:
+환경은 서로 다른 배포 대상을 나타냅니다.
 - <strong>개발</strong> - 테스트 및 개발용
-- <strong>스테이징</strong> - 사전 운영 환경
-- <strong>운영</strong> - 실시간 운영 환경
+- <strong>스테이징</strong> - 프로덕션 전 환경
+- <strong>프로덕션</strong> - 실제 서비스 환경
 
-각 환경은 다음을 유지합니다:
-- Azure 리소스 그룹
+각 환경은 자체적으로 다음을 유지합니다.
+- 환경 이름 및 값. 리소스 격리는 인프라 템플릿에 따라 달라집니다
 - 구성 설정
 - 배포 상태
 
 ### 서비스
-서비스는 애플리케이션의 구성 요소입니다:
-- <strong>프론트엔드</strong> - 웹 애플리케이션, SPA
+의 서비스는 `azure.yaml` 배포 가능한 애플리케이션 구성 요소를 나타냅니다.
+- <strong>프런트엔드</strong> - 웹 애플리케이션, SPA
 - <strong>백엔드</strong> - API, 마이크로서비스
-- <strong>데이터베이스</strong> - 데이터 저장 솔루션
-- <strong>스토리지</strong> - 파일 및 Blob 스토리지
+
+데이터베이스와 스토리지는 일반적으로 인프라 리소스로 프로비저닝하며, 다음과 같은 `host: postgres`.
 
 ## 주요 기능
 
 ### 1. 템플릿 기반 개발
 ```bash
-# 사용 가능한 템플릿 탐색
+# Browse available templates
 azd template list
 
-# 템플릿에서 초기화하기
-azd init --template <template-name>
+# Initialize from a template
+azd init --template "<template-name>" .
 ```
 
-### 2. 코드로서의 인프라
-- **Bicep** - Azure의 도메인 특화 언어
+### 2. 코드형 인프라
+- **Bicep** - Azure 전용 도메인 언어
 - **Terraform** - 멀티 클라우드 인프라 도구
-- **ARM 템플릿** - Azure 리소스 관리자 템플릿
+- Bicep은 ARM 템플릿으로 컴파일됩니다. 원시 ARM JSON은 별도로 내장된 기능이 아닙니다 `infra.provider`.
 
-### 3. 통합 워크플로우
+### 3. 통합 워크플로
 ```bash
-# 전체 배포 워크플로우
-azd up            # 프로비저닝 + 배포 이것은 첫 번째 설정을 위한 자동화 작업입니다
+# Complete deployment workflow
+azd up            # Provision + Deploy this is hands off for first time setup
 
-# 🧪 새로움: 배포 전에 인프라 변경 사항 미리보기 (안전)
-azd provision --preview    # 변경 없이 인프라 배포 시뮬레이션
+# 🧪 NEW: Preview infrastructure changes before deployment (SAFE)
+azd provision --preview    # Simulate infrastructure deployment without making changes
 
-azd provision     # 인프라를 업데이트할 때 Azure 리소스를 생성하려면 이것을 사용하세요
-azd deploy        # 애플리케이션 코드를 배포하거나 업데이트 후 재배포
-azd down          # 리소스 정리
+azd provision     # Create Azure resources if you update the infrastructure use this
+azd deploy        # Deploy application code or redeploy application code once update
+azd down          # Clean up resources
 ```
 
-#### 🛡️ 안전한 인프라 계획을 위한 미리보기
-`azd provision --preview` 명령어는 안전한 배포를 위한 혁신적인 기능입니다:
-- **드라이런 분석** - 생성, 수정, 삭제될 항목 표시
-- **제로 위험** - Azure 환경에 실제 변경 없음
-- **팀 협업** - 배포 전 미리보기 결과 공유
-- **비용 추정** - 가입 전 리소스 비용 파악 가능
+#### 🛡️ 미리 보기로 안전하게 인프라 계획하기
+이 `azd provision --preview` 명령은 안전한 배포에 큰 도움이 됩니다.
+- **드라이 런 분석** - 생성, 수정 또는 삭제될 항목 표시
+- **인프라 적용 없음** - 공급자 변경 사항을 검토합니다. 후크는 부작용이 있는 명령을 실행할 수 있으므로 먼저 프로젝트 후크를 확인하세요
+- **팀 협업** - 배포 전에 미리 보기 결과 공유
+- **비용 계획을 위한 입력 자료** - 제안된 SKU를 확인한 뒤 Azure 가격 계산기로 가격을 산정합니다. 미리 보기에서는 가격을 계산하지 않습니다
 
 ```bash
-# 예시 미리보기 워크플로우
-azd provision --preview           # 변경될 내용을 확인하세요
-# 결과물을 검토하고 팀과 논의하세요
-azd provision                     # 자신감을 가지고 변경사항을 적용하세요
+# Example preview workflow
+azd provision --preview           # See what will change
+# Review the output, discuss with team
+azd provision                     # Apply changes with confidence
 ```
 
-### 📊 시각적: AZD 개발 워크플로우
+### 📊 시각 자료: AZD 개발 워크플로
 
 ```mermaid
 graph LR
-    A[azd 초기화] -->|프로젝트 초기화| B[azd 인증 로그인]
-    B -->|인증| C[azd 환경 새로 만들기]
-    C -->|환경 생성| D{첫 배포인가요?}
-    D -->|예| E[azd 실행]
-    D -->|아니요| F[azd 프로비저닝 --미리보기]
-    F -->|변경 사항 검토| G[azd 프로비저닝]
-    E -->|프로비저닝 및 배포| H[리소스 실행 중]
-    G -->|인프라 업데이트| H
-    H -->|모니터링| I[azd 모니터]
-    I -->|코드 변경하기| J[azd 배포]
-    J -->|코드만 재배포| H
-    H -->|정리| K[azd 종료]
+    %% Initialization Phase
+    subgraph Setup & Init
+        A[azd init] -->|Initialize project| B[azd auth login]
+        B -->|Authenticate| C[azd env new]
+        C -->|Create environment| D{First deployment?}
+    end
+
+    %% Deployment Phase
+    D -->|Yes| E[azd up]
+    D -->|No| F[azd provision --preview]
     
-    style A fill:#e1f5fe
-    style E fill:#c8e6c9
-    style F fill:#fff9c4
-    style H fill:#c5e1a5
-    style K fill:#ffcdd2
+    F -->|Review changes| G[azd provision]
+    
+    %% Operational Phase
+    E -->|Provisions & deploys| H((Resources running))
+    G -->|Updates infrastructure| H
+    
+    H -->|Monitor logs/metrics| I[azd monitor]
+    
+    %% Daily Dev Loop
+    J[azd deploy] -->|Redeploy code only| H
+    H -->|Make code changes| J
+    
+    %% Cleanup
+    H -->|Teardown resources| K[azd down]
+
+    %% Styling
+    style A fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style F fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
+    style H fill:#d1c4e9,stroke:#512da8,stroke-width:2px
+    style J fill:#e1f5fe,stroke:#01579b,stroke-width:1px
+    style K fill:#ffcdd2,stroke:#c62828,stroke-width:2px
 ```
 
-**워크플로우 설명:**
-1. **초기화(Init)** - 템플릿 또는 새 프로젝트로 시작
-2. **인증(Auth)** - Azure 인증
-3. **환경(Environment)** - 격리된 배포 환경 생성
-4. **미리보기(Preview)** - 🆕 인프라 변경을 항상 미리보기 (안전 관행)
-5. **프로비저닝(Provision)** - Azure 리소스 생성/업데이트
-6. **배포(Deploy)** - 애플리케이션 코드 푸시
-7. **모니터링(Monitor)** - 애플리케이션 성능 관찰
-8. **반복(Iterate)** - 변경하여 코드 재배포
-9. **정리(Cleanup)** - 완료 후 리소스 제거
+**워크플로 설명:**
+1. <strong>초기화</strong> - 템플릿 또는 새 프로젝트로 시작
+2. <strong>인증</strong> - Azure 인증
+3. <strong>환경</strong> - 격리된 배포 환경 생성
+4. **미리 보기** - 🆕 항상 인프라 변경 사항을 먼저 미리 확인 (안전한 방법)
+5. <strong>프로비저닝</strong> - Azure 리소스 생성/및 업데이트
+6. <strong>배포</strong> - 애플리케이션 코드 푸시
+7. <strong>모니터링</strong> - 애플리케이션 성능 관찰
+8. <strong>반복</strong> - 변경 사항을 적용하고 코드를 다시 배포
+9. <strong>정리</strong> - 작업을 마치면 리소스 제거
 
 ### 4. 환경 관리
 ```bash
-# 환경을 생성하고 관리합니다
-azd env new <environment-name>
-azd env select <environment-name>
+# Create and manage environments
+azd env new "<environment-name>"
+azd env select "<environment-name>"
 azd env list
 ```
 
-### 5. 확장 및 AI 명령어
+### 5. 확장 및 AI 명령
 
-azd는 핵심 CLI 기능 외에 확장 시스템을 사용해 기능을 추가합니다. AI 워크로드에 특히 유용합니다:
+azd는 확장 시스템을 사용해 핵심 CLI에 기능을 추가합니다. AI 워크로드에 특히 유용합니다.
 
 ```bash
-# 사용 가능한 확장 프로그램 목록
+# List available extensions
 azd extension list
 
-# Foundry 에이전트 확장 프로그램 설치
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# 매니페스트에서 AI 에이전트 프로젝트 초기화
-azd ai agent init -m agent-manifest.yaml
+# Initialize an AI agent project interactively
+azd ai agent init
 
-# 배포된 에이전트 테스트 (지연 시간 및 최초 바이트 수신 시간 표시)
+# Test a deployed agent (shows latency and time-to-first-byte)
 azd ai agent invoke
 
-# AI 지원 개발을 위한 MCP 서버 시작 (알파)
+# Start the MCP server for AI-assisted development (Alpha)
 azd mcp start
 ```
 
-**에이전트 라이프사이클, 끝에서 끝까지.** `azure.ai.agents`를 설치하면 아이디어에서 실행 및 모니터링되는 에이전트까지 한 워크플로우가 완성됩니다. 모두 첫날에 필요하지는 않지만 존재한다는 것을 알고 있으면 됩니다:
+**에이전트의 전체 수명 주기.** GA `microsoft.foundry` 번들에는 `azure.ai.agents` 및 다른 핵심 확장 6개가 포함됩니다. 평가를 위해 `azure.ai.evaluations` 를 별도로 설치하세요. 이 워크플로에서는 `azd >= 1.37.0` 를 사용하세요. 처음부터 모두 설치할 필요는 없습니다.
 
-| 단계 | 명령어 | 기능 |
+| 단계 | 명령 | 기능 |
 |-------|---------|--------------|
-| <strong>스캐폴드</strong> | `azd ai agent init -m <manifest>` | 매니페스트에서 에이전트 프로젝트 생성 |
-| <strong>테스트</strong> | `azd ai agent invoke` | 에이전트 호출 및 응답 시간 확인 |
-| <strong>측정</strong> | `azd ai agent eval generate` | 에이전트용 평가 데이터셋 생성 |
-| <strong>개선</strong> | `azd ai agent optimize` | 데이터 기반 에이전트 지침 최적화 |
+| **골격 생성** | `azd ai agent init --template <path-to-azure.yaml>` | 최신 에이전트 프로젝트 템플릿 사용 |
+| **로컬 실행** | `azd ai agent run`, 다음으로 `azd ai agent invoke --local "Test prompt"` 를 다른 터미널에서 실행 | Agent Inspector에서 로컬 활동을 확인합니다. 모델 호출에는 여전히 Azure를 사용합니다 |
+| <strong>배포</strong> | `azd deploy` | 코드 모드 호스팅 에이전트의 경우 원격 Foundry 빌드를 위해 소스 코드를 업로드 |
+| <strong>테스트</strong> | `azd ai agent invoke` | 에이전트를 호출하고 응답 시간 확인 |
+| <strong>측정</strong> | `azd ai eval init`, `generate`, `run start` | 별도 확장을 사용해 평가를 구성, 배포 및 실행 |
+| <strong>개선</strong> | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | 호환되는 평가를 재사용해 에이전트 최적화 |
 | <strong>검사</strong> | `azd ai agent endpoint show` | 라이브 엔드포인트 구성 보기 |
-| <strong>정리</strong> | `azd ai agent delete` | 호스팅된 에이전트 및 모든 버전 삭제 |
+| <strong>정리</strong> | `azd ai agent delete` | 호스팅된 에이전트와 모든 버전 삭제 |
 
-> 확장은 [챕터 2: AI-퍼스트 개발](../chapter-02-ai-development/agents.md) 및 [AZD AI CLI 명령어](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 참고 자료에서 자세히 다룹니다.
+> 먼저 [GA 호스팅 에이전트 안내](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)를 진행하세요. 여기서는 사전 요구 사항, 프로비저닝, 안전한 정리를 다룹니다. 확장에 관한 자세한 내용은 [AZD AI CLI 명령](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 참조를 확인하세요.
 
 ## 📁 프로젝트 구조
 
-일반적인 azd 프로젝트 구조:
+일반적인 azd 프로젝트 구조는 다음과 같습니다.
 ```
 my-app/
-├── .azd/                    # azd configuration
-│   └── config.json
-├── .azure/                  # Azure deployment artifacts
+├── .azure/                  # Local environments and selected-environment config
+│   ├── config.json
+│   └── dev/.env
 ├── .devcontainer/          # Development container config
 ├── .github/workflows/      # GitHub Actions
 ├── .vscode/               # VS Code settings
@@ -366,7 +378,7 @@ my-app/
 ## 🔧 구성 파일
 
 ### azure.yaml
-주요 프로젝트 구성 파일:
+기본 프로젝트 구성 파일:
 ```yaml
 name: my-awesome-app
 metadata:
@@ -389,307 +401,298 @@ hooks:
 ```
 
 ### .azure/config.json
-환경별 구성:
+기본 환경을 프로젝트 로컬에서 지정 (예시이며 azd에서 관리):
 ```json
 {
-  "version": 1,
-  "defaultEnvironment": "dev",
-  "environments": {
-    "dev": {
-      "subscriptionId": "your-subscription-id",
-      "location": "eastus"
-    }
-  }
+  "defaultEnvironment": "dev"
 }
 ```
 
-## 🎪 실제 워크플로우 연습 문제
+## 🎪 실습과 함께하는 일반적인 워크플로
 
-> **💡 학습 팁:** 연습 문제를 순서대로 수행하여 AZD 기술을 단계적으로 쌓아가세요.
+> **💡 💡 학습 팁:** AZD 기술을 차근차근 익히려면 이 실습을 순서대로 진행하세요.
 
-### 🎯 연습 1: 첫 프로젝트 초기화
+### 🎯 실습 1: 첫 프로젝트 초기화
 
-**목표:** AZD 프로젝트 생성하고 구조 탐색하기
+**목표:** AZD 프로젝트를 만들고 구조 살펴보기
 
 **단계:**
 ```bash
-# 검증된 템플릿 사용
-azd init --template todo-nodejs-mongo
+# Use a proven template
+mkdir azd-basics-practice
+cd azd-basics-practice
+# Choose "dev" for the environment name when prompted
+azd init --template todo-nodejs-mongo .
 
-# 생성된 파일 탐색
-ls -la  # 숨김 파일 포함 모든 파일 보기
+# Explore the generated files
+ls -la  # View all files including hidden ones
 
-# 생성된 주요 파일:
-# - azure.yaml (주 구성 파일)
-# - infra/ (인프라 코드)
-# - src/ (애플리케이션 코드)
+# Key files created:
+# - azure.yaml (main config)
+# - infra/ (infrastructure code)
+# - src/ (application code)
 ```
 
-**✅ 성공:** azure.yaml, infra/, src/ 디렉터리 생성됨
+**✅ 완료 기준:** azure.yaml, infra/및 src/ 디렉터리가 생성되었습니다
 
 ---
 
-### 🎯 연습 2: Azure에 배포하기
+### 🎯 실습 2: Azure에 배포
 
-**목표:** 엔드투엔드 배포 완료
+**목표:** 종단 간 배포 완료
 
 **단계:**
 ```bash
-# 1. 인증하기
-az login && azd auth login
+# 1. Authenticate
+azd auth login
 
-# 2. 환경 만들기
-azd env new dev
+# 2. Select the dev environment created in Exercise 1
+azd env select dev
 azd env set AZURE_LOCATION eastus
 
-# 3. 변경 사항 미리보기 (권장)
+# 3. Preview changes (RECOMMENDED)
 azd provision --preview
 
-# 4. 모두 배포하기
+# 4. Deploy everything
 azd up
 
-# 5. 배포 확인하기
-azd show    # 앱 URL 보기
+# 5. Verify deployment
+azd show    # View your app URL
 ```
 
-**예상 소요 시간:** 10-15분  
-**✅ 성공:** 애플리케이션 URL 브라우저에 열림
+**예상 소요 시간:** 10~15분  
+**✅ 완료 기준:** 브라우저에서 애플리케이션 URL 열기
 
 ---
 
-### 🎯 연습 3: 다중 환경 설정
+### 🎯 실습 3: 여러 환경 사용
 
-**목표:** 개발(dev) 및 스테이징(staging)에 배포
+**목표:** dev 및 staging에 배포
 
 **단계:**
 ```bash
-# 이미 개발이 있으니 스테이징을 만드세요
+# Already have dev, create staging
 azd env new staging
 azd env set AZURE_LOCATION westus2
 azd up
 
-# 이들 사이를 전환하세요
+# Switch between them
 azd env list
 azd env select dev
 ```
 
-**✅ 성공:** Azure 포털에서 두 개의 별도 리소스 그룹 확인
+**✅ 완료 기준:** Azure Portal에 별도의 리소스 그룹 2개가 표시됩니다
+
+**정리:** 실습 3에서는 요금이 부과되는 두 번째 배포가 생성됩니다. 마치면 두 배포를 모두 삭제하세요.
+
+```bash
+azd down --environment dev
+azd down --environment staging
+```
 
 ---
 
-### 🛡️ 완전 초기화: `azd down --force --purge`
+### 🛡️ 삭제 작업으로 정리: `azd down --force --purge`
 
-완전히 초기화가 필요할 때:
+선택한 환경의 Azure 리소스를 삭제하려는 경우에만 다음을 실행하세요.
 
 ```bash
 azd down --force --purge
 ```
 
-**기능:**
-- `--force`: 확인 요청 없이 실행
-- `--purge`: 모든 로컬 상태 및 Azure 리소스 삭제
+**수행 내용:**
+- `--force`: 확인 메시지 없이 실행
+- `--purge`: 지원되는 일시 삭제 리소스도 영구 삭제 (예: Key Vault)의 경우 제거 보호가 허용하는 범위에서 삭제됩니다. 로컬 `.azure/` 디렉터리는 삭제하지 않습니다.
 
-**사용 시기:**
-- 배포 중간 실패 시
-- 프로젝트 전환 시
-- 새로 시작해야 할 때
+**사용 시점:** 폐기 가능한 환경을 더 이상 사용하지 않을 때 실행하세요. 인증, 할당량 또는 구성 오류가 발생했을 때 삭제 작업을 첫 번째 해결 방법으로 사용하지 마세요.
 
 ---
 
-## 🎪 원래 워크플로우 참고
+## 🎪 기존 워크플로 참고 자료
 
-### 새 프로젝트 시작
+### 새 프로젝트 시작하기
 ```bash
-# 방법 1: 기존 템플릿 사용
-azd init --template todo-nodejs-mongo
+# Method 1: Use existing template
+azd init --template todo-nodejs-mongo .
 
-# 방법 2: 처음부터 시작
+# Method 2: Start from scratch
 azd init
 
-# 방법 3: 현재 디렉토리 사용
+# Method 3: Use current directory
 azd init .
 ```
 
-### 개발 사이클
+### 개발 주기
 ```bash
-# 개발 환경 설정
+# Set up development environment
 azd auth login
 azd env new dev
 azd env select dev
 
-# 모든 것을 배포
+# Deploy everything
 azd up
 
-# 변경하고 다시 배포
+# Make changes and redeploy
 azd deploy
 
-# 작업 완료 후 정리
-azd down --force --purge # Azure Developer CLI의 명령어는 환경에 대한 **하드 리셋**입니다—특히 실패한 배포를 문제 해결하거나 고아 리소스 정리, 새 배포 준비 시 유용합니다.
+# Clean up when done
+azd down --force --purge # Deletes this environment's discovered Azure resources; review before forcing deletion.
 ```
 
-## `azd down --force --purge` 이해하기
-`azd down --force --purge` 명령어는 azd 환경과 관련 모든 리소스를 완전히 제거하는 강력한 방법입니다. 플래그별 역할은 다음과 같습니다:
+## 이해 `azd down --force --purge`
+이 `azd down --force --purge` 명령은 azd 환경과 관련된 모든 리소스를 완전히 삭제하는 강력한 방법입니다. 각 플래그의 기능은 다음과 같습니다.
 ```
 --force
 ```
-- 확인 요청 건너뜀
-- 자동화 또는 수동 입력이 어려운 상황에 유용
-- CLI가 불일치를 감지해도 중단 없이 종료 진행
+- 확인 메시지를 생략합니다.
+- 수동 입력이 불가능한 자동화 또는 스크립트 작업에 유용합니다.
+- 권한, 제거 보호 또는 삭제 실패를 우회하지는 않습니다.
 
 ```
 --purge
 ```
-<strong>모든 관련 메타데이터</strong>를 삭제합니다:
-환경 상태
-로컬 `.azure` 폴더
-캐시된 배포 정보
-azd가 이전 배포를 "기억"하지 못하도록 하여 리소스 그룹 불일치나 오래된 레지스트리 참조 문제 예방
+추가 확인 없이 지원되는 일시 삭제 Azure 리소스를 영구적으로 삭제합니다. 제거 보호와 권한은 계속 적용됩니다. 이 명령은 **하지 않습니다** 로컬 환경이나 `.azure/` 폴더를 삭제하지 않습니다.
 
 
-### 왜 둘 다 사용하는가?
-`azd up` 실행 중 상태 문제나 부분 배포가 발생했을 경우 이 조합으로 **완전 초기화** 할 수 있습니다.
+### 둘 다 사용하는 이유는 무엇인가요?
+선택한 환경의 Azure 리소스를 삭제하고 복구 가능한 리소스를 제거하려는 경우에만 두 옵션을 모두 사용하세요. 이는 파괴적인 정리 작업이며 일반적인 문제 해결이나 로컬 상태 초기화 방법이 아닙니다.
 
-특히 Azure 포털에서 수동으로 리소스를 삭제했거나 템플릿, 환경, 리소스 그룹 이름 규칙을 변경할 때 유용합니다.
+Azure Portal에서 리소스를 수동으로 삭제한 뒤나 템플릿, 환경 또는 리소스 그룹 이름 지정 규칙을 변경할 때 특히 유용합니다.
 
 
-### 다중 환경 관리
+### 여러 환경 관리
 ```bash
-# 스테이징 환경 생성
+# Create staging environment
 azd env new staging
 azd env select staging
 azd up
 
-# 개발 환경으로 전환
+# Switch back to dev
 azd env select dev
 
-# 환경 비교
+# Compare environments
 azd env list
 ```
 
 ## 🔐 인증 및 자격 증명
 
-인증 이해는 성공적인 azd 배포에 필수적입니다. Azure는 다양한 인증 방법을 제공하며 azd는 다른 Azure 도구들이 사용하는 동일한 자격 증명 체인을 활용합니다.
+배포 인증 (`azd auth login`) 과 애플리케이션 SDK 인증 (`DefaultAzureCredential`)을 구분하세요. 두 가지는 별개입니다. azd는 기본적으로 Azure CLI 자격 증명을 사용하지 않습니다.
 
 ### Azure CLI 인증 (`az login`)
 
-azd 사용 전 Azure 인증이 필요합니다. 가장 일반적인 방법은 Azure CLI를 사용하는 것입니다:
+실행 `azd auth login` 하여 azd를 인증하세요. 다음 Azure CLI 명령은 선택 사항이며, `az` 명령을 별도로 인증합니다.
 
 ```bash
-# 대화형 로그인 (브라우저 열기)
+# Interactive login (opens browser)
 az login
 
-# 특정 테넌트로 로그인
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# 서비스 프린서플로 로그인
-az login --service-principal -u <app-id> -p <password> --tenant <tenant-id>
+# Login with service principal
+az login --service-principal -u "<app-id>" -p "<password>" --tenant "<tenant-id>"
 
-# 현재 로그인 상태 확인
+# Check current login status
 az account show
 
-# 사용 가능한 구독 목록
+# List available subscriptions
 az account list --output table
 
-# 기본 구독 설정
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
 ### 인증 흐름
-1. **대화형 로그인**: 기본 브라우저를 열어 인증
-2. **디바이스 코드 플로우**: 브라우저 접근 불가 환경용
-3. **서비스 프린서플**: 자동화 및 CI/CD 시나리오용
-4. **관리되는 ID**: Azure 호스팅 애플리케이션용
+1. **대화형 로그인**: 기본 브라우저에서 인증을 시작합니다
+2. **디바이스 코드 흐름**: 브라우저에 접근할 수 없는 환경용
+3. **서비스 주체**: 자동화 및 CI/CD 시나리오용
+4. **관리 ID**: Azure에서 호스팅되는 애플리케이션용
 
 ### DefaultAzureCredential 체인
 
-`DefaultAzureCredential`은 여러 인증 출처를 특정 순서로 자동 시도하여 인증 경험을 단순화하는 자격 증명 유형입니다:
+`DefaultAzureCredential` 은 특정 순서에 따라 여러 자격 증명 소스를 자동으로 시도하여 간소화된 인증 환경을 제공하는 자격 증명 유형입니다:
 
-#### 자격 증명 체인 순서
+#### 애플리케이션 SDK 자격 증명 체인
+
+정확한 체인은 Azure Identity SDK의 언어, 버전, 설치된 플러그인 및 옵션에 따라 다릅니다. 이 다이어그램은 개념을 설명하기 위한 것이며, 고정된 azd 인증 순서를 나타내지 않습니다. 최신 SDK에는 Azure Developer CLI 자격 증명도 포함될 수 있습니다.
 ```mermaid
 graph TD
-    A[DefaultAzureCredential] --> B[환경 변수]
-    B --> C[작업 부하 ID]
-    C --> D[관리 ID]
-    D --> E[비주얼 스튜디오]
-    E --> F[비주얼 스튜디오 코드]
+    A[DefaultAzureCredential] --> B[Environment Variables]
+    B --> C[Workload Identity]
+    C --> D[Managed Identity]
+    D --> E[Visual Studio]
+    E --> F[Visual Studio Code]
     F --> G[Azure CLI]
     G --> H[Azure PowerShell]
-    H --> I[인터랙티브 브라우저]
+    H --> I[Interactive Browser]
 ```
 
 #### 1. 환경 변수
 ```bash
-# 서비스 프린시플을 위한 환경 변수를 설정하세요
+# Set environment variables for service principal
 export AZURE_CLIENT_ID="<app-id>"
 export AZURE_CLIENT_SECRET="<password>"
 export AZURE_TENANT_ID="<tenant-id>"
 ```
 
-#### 2. 워크로드 아이덴티티 (Kubernetes/GitHub Actions)
-자동으로 사용되는 곳:
-- Workload Identity가 적용된 Azure Kubernetes Service (AKS)
-- OIDC 연동이 된 GitHub Actions
-- 기타 연동된 신원 시나리오
+#### 2. 워크로드 ID (Kubernetes/GitHub Actions)
+다음 환경에서 자동으로 사용됩니다:
+- Azure Kubernetes Service (AKS) 및 워크로드 ID
+- OIDC 페더레이션을 사용하는 GitHub Actions
+- 기타 페더레이션 ID 시나리오
 
-#### 3. 관리되는 ID
-Azure 리소스용:
-- 가상 머신 (VM)
+#### 3. 관리 ID
+다음과 같은 Azure 리소스용:
+- 가상 머신
 - App Service
 - Azure Functions
-- 컨테이너 인스턴스
+- Container Instances
 
 ```bash
-# 관리 ID가 있는 Azure 리소스에서 실행 중인지 확인
-az account show --query "user.type" --output tsv
-# 반환값: 관리 ID를 사용하는 경우 "servicePrincipal"
+# Inspect a deployed Container App's configured identity (requires az login)
+az containerapp show --name "<app-name>" --resource-group "<rg-name>" --query identity
 ```
 
 #### 4. 개발자 도구 통합
-- **Visual Studio**: 로그인된 계정 자동 사용
-- **VS Code**: Azure Account 확장 자격 증명 사용
-- **Azure CLI**: `az login` 자격 증명 사용 (로컬 개발에서 가장 일반적)
+- **Visual Studio**: 로그인한 계정을 자동으로 사용
+- **VS Code**: 지원 여부는 SDK 및 지원되는 브로커에 따라 달라집니다/플러그인 설정
+- **Azure CLI**: 사용 `az login` 자격 증명 (로컬 개발에서 가장 일반적으로 사용됨)
 
 ### AZD 인증 설정
 
 ```bash
-# 방법 1: Azure CLI 사용 (개발 환경에 권장됨)
-az login
-azd auth login  # 기존 Azure CLI 자격 증명 사용
+# Method 1: Direct azd authentication (recommended)
+azd auth login
 
-# 방법 2: 직접 azd 인증
-azd auth login --use-device-code  # 헤드리스 환경용
+# Method 2: Direct azd authentication
+azd auth login --use-device-code  # For headless environments
 
-# 방법 3: 인증 상태 확인
+# Method 3: Check authentication status
 azd auth login --check-status
 
-# 방법 4: 로그아웃 후 재인증
+# Method 4: Logout and re-authenticate
 azd auth logout
 azd auth login
 ```
 
 ### 인증 모범 사례
 
-#### 로컬 개발용
+#### 로컬 개발 환경
 ```bash
-# 1. Azure CLI로 로그인하기
-az login
-
-# 2. 올바른 구독 확인하기
-az account show
-az account set --subscription "Your Subscription Name"
-
-# 3. 기존 자격 증명으로 azd 사용하기
+# 1. Log in to azd
 azd auth login
+
+# 2. Select the subscription for this initialized environment
+azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
+
+# 3. Check azd sign-in details (read the status message)
+azd auth login --check-status
 ```
 
-#### CI/CD 파이프라인용
+#### CI/CD 파이프라인
 ```yaml
-# GitHub Actions example
-- name: Azure Login
-  uses: azure/login@v1
-  with:
-    creds: ${{ secrets.AZURE_CREDENTIALS }}
-
+# Partial GitHub Actions steps: assumes checkout, azd installation,
+# required AZURE_* environment values, and pipeline secret configuration.
 - name: Deploy with azd
   run: |
     azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
@@ -698,174 +701,179 @@ azd auth login
     azd up --no-prompt
 ```
 
-#### 프로덕션 환경용
-- Azure 리소스에서 실행할 때 **Managed Identity** 사용
-- 자동화 시나리오에는 **Service Principal** 사용
-- 코드나 구성 파일에 자격 증명 저장 금지
-- 민감한 구성에는 **Azure Key Vault** 사용
+#### 프로덕션 환경
+- 사용 **관리 ID** Azure 리소스에서 실행할 때
+- 사용 **서비스 주체** 자동화 시나리오에 사용
+- 코드나 구성 파일에 자격 증명을 저장하지 마세요
+- 사용 **Azure Key Vault** 중요한 구성 정보를 위해
 
-### 공통 인증 문제 및 해결 방법
+### 일반적인 인증 문제와 해결 방법
 
-#### 문제: "구독을 찾을 수 없습니다"
+#### 문제: "구독을 찾을 수 없음"
 ```bash
-# 해결 방법: 기본 구독 설정
+# Solution: Set default subscription
 az account list --output table
 az account set --subscription "<subscription-id>"
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 ```
 
-#### 문제: "권한이 부족합니다"
+#### 문제: "권한이 부족함"
 ```bash
-# 솔루션: 필요한 역할 확인 및 할당
+# Solution: Check and assign required roles
 az role assignment list --assignee $(az account show --query user.name --output tsv)
 
-# 공통 필요 역할:
-# - 기여자 (리소스 관리용)
-# - 사용자 액세스 관리자 (역할 할당용)
+# Common required roles:
+# - Contributor (for resource management)
+# - User Access Administrator (for role assignments)
 ```
 
-#### 문제: "토큰이 만료되었습니다"
+#### 문제: "토큰 만료"
 ```bash
-# 해결책: 다시 인증하기
+# Solution: Re-authenticate
 az logout
 az login
 azd auth logout
 azd auth login
 ```
 
-### 다양한 시나리오에서의 인증
+### 시나리오별 인증
 
 #### 로컬 개발
 ```bash
-# 개인 개발 계좌
+# Personal development account
 az login
 azd auth login
 ```
 
 #### 팀 개발
 ```bash
-# 조직을 위해 특정 테넌트를 사용하세요
+# Use specific tenant for organization
 az login --tenant contoso.onmicrosoft.com
-azd auth login
+azd auth login --tenant-id "<tenant-id>"
 ```
 
-#### 멀티 테넌트 시나리오
+#### 다중 테넌트 시나리오
 ```bash
-# 테넌트 간 전환
+# Switch between tenants
 az login --tenant tenant1.onmicrosoft.com
-# 테넌트 1에 배포
+azd auth login --tenant-id "<tenant-1-id>"
+# Select an environment configured with tenant 1's subscription
+azd env select tenant1-dev
+# Deploy to tenant 1
 azd up
 
 az login --tenant tenant2.onmicrosoft.com  
-# 테넌트 2에 배포
+azd auth login --tenant-id "<tenant-2-id>"
+azd env select tenant2-dev
+# Deploy to tenant 2
 azd up
 ```
 
-### 보안 고려사항
+### 보안 고려 사항
 
-1. **자격 증명 저장**: 자격 증명을 소스 코드에 절대 저장하지 마세요
-2. **범위 제한**: 서비스 프린시펄에 최소 권한 원칙 적용
-3. **토큰 갱신**: 서비스 프린시펄 비밀을 주기적으로 변경
-4. **감사 추적**: 인증 및 배포 활동 모니터링
-5. **네트워크 보안**: 가능한 경우 프라이빗 엔드포인트 사용
+1. **자격 증명 저장**: 소스 코드에 자격 증명을 절대 저장하지 마세요
+2. **범위 제한**: 서비스 주체에 최소 권한 원칙을 적용하세요
+3. **토큰 교체**: 서비스 주체 암호를 정기적으로 교체하세요
+4. **감사 추적**: 인증 및 배포 활동을 모니터링하세요
+5. **네트워크 보안**: 가능하면 프라이빗 엔드포인트를 사용하세요
 
 ### 인증 문제 해결
 
 ```bash
-# 인증 문제 디버그
+# Debug authentication issues
 azd auth login --check-status
 az account show
 az account get-access-token
 
-# 일반 진단 명령어
-whoami                          # 현재 사용자 컨텍스트
-az ad signed-in-user show      # 마이크로소프트 엔트라 ID 사용자 세부 정보
-az group list                  # 리소스 접근 테스트
+# Common diagnostic commands
+whoami                          # Current user context
+az ad signed-in-user show      # Microsoft Entra ID user details
+az group list                  # Test resource access
 ```
 
-## `azd down --force --purge` 이해하기
+## 명령 검색
 
-### 탐색
+### 검색
 ```bash
-azd template list              # 템플릿 탐색
-azd template show <template>   # 템플릿 세부정보
-azd init --help               # 초기화 옵션
+azd template list              # Browse templates
+azd template list --help       # Template discovery options
+azd init --help               # Initialization options
 ```
 
 ### 프로젝트 관리
 ```bash
-azd show                     # 프로젝트 개요
-azd env list                # 사용 가능한 환경 및 선택된 기본값
-azd config show            # 구성 설정
+azd show                     # Project overview
+azd env list                # Available environments and selected default
+azd config show            # Configuration settings
 ```
 
 ### 모니터링
 ```bash
-azd monitor                  # Azure 포털 모니터링 열기
-azd monitor --logs           # 애플리케이션 로그 보기
-azd monitor --live           # 실시간 지표 보기
-azd pipeline config          # CI/CD 설정
+azd monitor                  # Open Azure portal monitoring
+azd monitor --logs           # View application logs
+azd monitor --live           # View live metrics
+azd pipeline config          # Set up CI/CD
 ```
 
 ## 모범 사례
 
 ### 1. 의미 있는 이름 사용
 ```bash
-# 좋음
+# Good
 azd env new production-east
-azd init --template web-app-secure
+azd init --template todo-nodejs-mongo .
 
-# 피하다
+# Avoid
 azd env new env1
-azd init --template template1
+azd init --template template1 .
 ```
 
 ### 2. 템플릿 활용
-- 기존 템플릿에서 시작
-- 필요에 맞게 사용자 정의
-- 조직용 재사용 가능한 템플릿 생성
+- 기존 템플릿으로 시작하세요
+- 필요에 맞게 사용자 지정하세요
+- 조직에서 재사용할 수 있는 템플릿을 만드세요
 
-### 3. 환경 분리
-- 개발/스테이징/프로덕션 환경 분리 사용
-- 로컬 머신에서 프로덕션으로 직접 배포 금지
-- 프로덕션 배포에는 CI/CD 파이프라인 사용
+### 3. 환경 격리
+- 개발 환경을 별도로 사용하세요/스테이징/프로덕션
+- 로컬 컴퓨터에서 프로덕션 환경에 직접 배포하지 마세요
+- CI/프로덕션 배포에 CD 파이프라인을 사용하세요
 
 ### 4. 구성 관리
-- 민감한 데이터는 환경 변수 사용
-- 구성은 버전 관리에 포함
-- 환경별 설정 문서화
+- 비밀에는 관리 ID와 Key Vault를 사용하세요. 일반 `azd env set` 값은 로컬에 평문으로 저장됩니다
+- 구성을 버전 관리에 보관하세요
+- 환경별 설정을 문서화하세요
 
-## 학습 진행
+## 학습 단계
 
 ### 초급 (1~2주차)
-1. azd 설치 및 인증
-2. 간단한 템플릿 배포
-3. 프로젝트 구조 이해
-4. 기본 명령어 학습 (up, down, deploy)
+1. azd를 설치하고 인증하세요
+2. 간단한 템플릿을 배포하세요
+3. 프로젝트 구조를 이해하세요
+4. 기본 명령을 익히세요 (up, down, deploy)
 
 ### 중급 (3~4주차)
-1. 템플릿 사용자 정의
-2. 다중 환경 관리
-3. 인프라 코드 이해
-4. CI/CD 파이프라인 설정
+1. 템플릿을 사용자 지정하세요
+2. 여러 환경을 관리하세요
+3. 인프라 코드를 이해하세요
+4. CI 설정/CD 파이프라인
 
 ### 고급 (5주차 이상)
-1. 맞춤 템플릿 생성
+1. 사용자 지정 템플릿을 만드세요
 2. 고급 인프라 패턴
 3. 다중 지역 배포
 4. 엔터프라이즈급 구성
 
 ## 다음 단계
 
-**📖 1장 학습 계속:**
-- [설치 및 설정](installation.md) - azd 설치 및 구성
-- [첫 프로젝트](first-project.md) - 실습 튜토리얼 완료
-- [구성 가이드](configuration.md) - 고급 구성 옵션
+**📖 1장 학습 계속하기:**
+- [설치 및 설정](installation.md) azd를 설치하고 구성하세요
+- [첫 번째 프로젝트](first-project.md) 실습 튜토리얼을 완료하세요
+- [구성 가이드](../chapter-03-configuration/configuration.md) 고급 구성 옵션
 
-**🎯 다음 장 준비 완료?**
-- [2장: AI-퍼스트 개발](../chapter-02-ai-development/microsoft-foundry-integration.md) - AI 애플리케이션 개발 시작
+**🎯 다음 장으로 넘어갈 준비가 되었나요??**
+- [2장: AI 우선 개발](../chapter-02-ai-development/microsoft-foundry-integration.md) AI 애플리케이션 개발을 시작하세요
 
-## 추가 자료
+## 추가 리소스
 
 - [Azure Developer CLI 개요](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [템플릿 갤러리](https://azure.github.io/awesome-azd/)
@@ -877,162 +885,164 @@ azd init --template template1
 
 ### 일반 질문
 
-**Q: AZD와 Azure CLI 차이점은 무엇인가요?**
+**질문: AZD와 Azure CLI의 차이점은 무엇인가요?**
 
-A: Azure CLI (`az`)는 개별 Azure 리소스 관리를 위해 사용됩니다. AZD (`azd`)는 전체 애플리케이션 관리를 위한 도구입니다:
+답변: Azure CLI (`az`) 는 개별 Azure 리소스를 관리하는 도구입니다. AZD (`azd`) 는 전체 애플리케이션을 관리하는 도구입니다:
 
 ```bash
-# Azure CLI - 저수준 리소스 관리
+# Azure CLI - Low-level resource management
 az webapp create --name myapp --resource-group rg
 az sql server create --name myserver --resource-group rg
-# ...더 많은 명령어 필요
+# ...many more commands needed
 
-# AZD - 애플리케이션 수준 관리
-azd up  # 모든 리소스와 함께 전체 애플리케이션 배포
+# AZD - Application-level management
+azd up  # Deploys entire app with all resources
 ```
 
-**이렇게 생각하세요:**
-- `az` = 개별 레고 블록 조작
-- `azd` = 완성된 레고 세트 작업
+**다음과 같이 생각해 보세요:**
+- `az` = 레고 블록 하나하나를 다루는 것
+- `azd` = 완성된 레고 세트를 다루는 것
 
 ---
 
-**Q: AZD를 사용하려면 Bicep이나 Terraform을 알아야 하나요?**
+**질문: AZD를 사용하려면 Bicep이나 Terraform을 알아야 하나요?**
 
-A: 아닙니다! 템플릿부터 시작하세요:
+답변: 아니요! 템플릿으로 시작하세요:
 ```bash
-# 기존 템플릿 사용 - IaC 지식 불필요
-azd init --template todo-nodejs-mongo
+# Use existing template - no IaC knowledge needed
+azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-나중에 인프라를 사용자 정의하려면 Bicep을 배울 수 있습니다. 템플릿은 학습용 동작 예제를 제공합니다.
+나중에 인프라를 사용자 지정하기 위해 Bicep을 배울 수 있습니다. 템플릿은 학습에 활용할 수 있는 작동 예제를 제공합니다.
 
 ---
 
-**Q: AZD 템플릿 실행 비용은 얼마인가요?**
+**질문: AZD 템플릿을 실행하는 데 비용이 얼마나 드나요?**
 
-A: 템플릿에 따라 비용이 다릅니다. 대부분 개발 템플릿은 월 50~150달러입니다:
+답변: 비용은 지역, SKU, 가동 시간, 데이터베이스 모드 및 모델 사용량에 따라 달라집니다. 개발 환경도 유휴 상태에서 상당한 월별 요금이 발생할 수 있으므로, 보편적으로 적용되는 $50~150 범위라고 가정하지 마세요:
 
 ```bash
-# 배포 전에 비용 미리보기
+# Preview resource changes (not prices)
 azd provision --preview
 
-# 사용하지 않을 때 항상 정리하세요
-azd down --force --purge  # 모든 리소스 제거
+# Always cleanup when not using
+azd down --force --purge  # Removes all resources
 ```
 
-**프로 팁:** 무료 티어를 활용하세요:
+**유용한 팁:** 가능한 경우 무료 티어를 사용하세요:
 - App Service: F1 (무료) 티어
-- Microsoft Foundry 모델: Azure OpenAI 월 50,000 토큰 무료
-- Cosmos DB: 1000 RU/s 무료 티어
+- Azure OpenAI: 일반적으로 보장되는 월별 무료 토큰 할당량은 없습니다. 현재 모델 및 요금제 가격을 확인하세요
+- Cosmos DB: 자격 요건을 충족하는 프로비저닝 처리량 계정은 무료 티어를 선택할 수 있습니다. 서버리스 템플릿은 자동으로 무료 티어 자격을 갖추지 않습니다
 
 ---
 
-**Q: 기존 Azure 리소스와 AZD를 함께 사용할 수 있나요?**
+**질문: 기존 Azure 리소스에 AZD를 사용할 수 있나요?**
 
-A: 네, 가능하지만 새로 시작하는 것이 더 쉽습니다. AZD는 전체 수명 주기를 관리할 때 가장 효과적입니다. 기존 리소스의 경우:
+답변: 네. 하지만 새로 시작하는 편이 더 쉽습니다. AZD는 전체 수명 주기를 관리할 때 가장 효과적입니다. 기존 리소스를 사용하는 경우:
 
 ```bash
-# 옵션 1: 기존 리소스 가져오기 (고급)
+# Option 1: Import existing resources (advanced)
 azd init
-# 그런 다음 infra/를 수정하여 기존 리소스를 참조합니다
+# Then modify infra/ to reference existing resources
 
-# 옵션 2: 새로 시작하기 (권장)
-azd init --template matching-your-stack
-azd up  # 새 환경 생성
+# Option 2: Start fresh (recommended)
+azd init --template "<verified-template-name>" .
+azd up  # Creates new environment
 ```
 
 ---
 
-**Q: 프로젝트를 팀원과 공유하려면 어떻게 하나요?**
+**질문: 프로젝트를 팀원과 공유하려면 어떻게 해야 하나요?**
 
-A: AZD 프로젝트를 Git에 커밋하지만 `.azure` 폴더는 제외하세요:
+답변: AZD 프로젝트를 Git에 커밋하세요 (단, .azure 폴더는 커밋하지 마세요):
 
 ```bash
-# 기본적으로 이미 .gitignore에 포함됨
-.azure/        # 비밀 및 환경 데이터 포함
-*.env          # 환경 변수
+# Already in .gitignore by default
+.azure/        # Contains secrets and environment data
+*.env          # Environment variables
 
-# 팀 구성원:
-git clone <your-repo>
+# Team members then:
+git clone "<your-repo>"
+# Change into the cloned repository before running the remaining commands.
 azd auth login
-azd env new <their-name>-dev
+azd env new "<their-name>-dev"
 azd up
 ```
 
-모든 팀원이 동일한 템플릿에서 동일한 인프라를 받습니다.
+모든 팀원이 동일한 템플릿으로 똑같은 인프라를 사용할 수 있습니다.
 
 ---
 
 ### 문제 해결 질문
 
-**Q: "azd up" 실행 도중 실패했습니다. 어떻게 해야 하나요?**
+**질문: "azd up"이 중간에 실패했어요. 어떻게 해야 하나요?**
 
-A: 오류를 확인하고 수정한 후 다시 시도하세요:
+답변: 오류를 확인하고 수정한 다음 다시 시도하세요:
 
 ```bash
-# 자세한 로그 보기
-azd show
+# Capture detailed diagnostics (redact sensitive values before sharing)
+azd up --debug
 
-# 일반적인 수정 방법:
+# Common fixes:
 
-# 1. 쿼터 초과 시:
-azd env set AZURE_LOCATION "westus2"  # 다른 지역 시도
+# 1. If quota exceeded:
+azd env set AZURE_LOCATION "westus2"  # Try different region
 
-# 2. 리소스 이름 충돌 시:
-azd down --force --purge  # 초기화
-azd up  # 재시도
+# 2. If resource name conflict:
+azd down --force --purge  # Clean slate
+azd up  # Retry
 
-# 3. 인증 만료 시:
+# 3. If auth expired:
 az login
 azd auth login
 azd up
 ```
 
-**가장 흔한 문제:** 잘못된 Azure 구독 선택
+**가장 흔한 문제:** 잘못된 Azure 구독이 선택됨
 ```bash
 az account list --output table
 az account set --subscription "<correct-subscription>"
+azd env set AZURE_SUBSCRIPTION_ID "<correct-subscription-id>"
 ```
 
 ---
 
-**Q: 재프로비저닝 없이 코드 변경만 배포하려면?**
+**질문: 리소스를 다시 프로비저닝하지 않고 코드 변경 사항만 배포하려면 어떻게 해야 하나요?**
 
-A: `azd up` 대신 `azd deploy` 사용:
+답변: 다음을 사용하세요 `azd deploy` 대신 `azd up`:
 
 ```bash
-azd up          # 처음 실행: 프로비저닝 + 배포 (느림)
+azd up          # First time: provision + deploy (slow)
 
-# 코드 변경...
+# Make code changes...
 
-azd deploy      # 이후 실행: 배포만 (빠름)
+azd deploy      # Subsequent times: deploy only (fast)
 ```
 
 속도 비교:
-- `azd up`: 10-15분 (인프라 프로비저닝)
-- `azd deploy`: 2-5분 (코드만)
+- `azd up`: 10~15분 (인프라 프로비저닝)
+- `azd deploy`: 2~5분 (코드만)
 
 ---
 
-**Q: 인프라 템플릿을 사용자 정의할 수 있나요?**
+**질문: 인프라 템플릿을 사용자 지정할 수 있나요?**
 
-A: 네! `infra/` 폴더 내 Bicep 파일을 편집하세요:
+답변: 네! 의 Bicep 파일을 편집하세요 `infra/`:
 
 ```bash
-# azd 초기화 후
+# After azd init
 cd infra/
-code main.bicep  # VS Code에서 편집
+code main.bicep  # Edit in VS Code
 
-# 변경 내용 미리보기
+# Preview changes
 azd provision --preview
 
-# 변경 내용 적용
+# Apply changes
 azd provision
 ```
 
-**팁:** 먼저 SKU를 변경하며 시작하세요:
+**팁:** 작은 변경부터 시작하세요. 먼저 SKU를 바꾸세요:
 ```bicep
 // infra/main.bicep
 sku: {
@@ -1042,51 +1052,50 @@ sku: {
 
 ---
 
-**Q: AZD가 생성한 모든 리소스를 삭제하려면?**
+**질문: AZD가 만든 모든 항목을 삭제하려면 어떻게 해야 하나요?**
 
-A: 한 번의 명령어로 모든 리소스 제거 가능:
+답변: 명령 하나로 모든 리소스를 제거할 수 있습니다:
 
 ```bash
 azd down --force --purge
 
-# 이것은 삭제합니다:
-# - 모든 Azure 리소스
-# - 리소스 그룹
-# - 로컬 환경 상태
-# - 캐시된 배포 데이터
+# This deletes:
+# - Azure resources/resource groups discovered for the selected environment
+# - Supported soft-deleted resources, if purge protection allows
+# Local .azure files remain; shared/external resources may remain too.
 ```
 
-**다음 경우 반드시 실행하세요:**
-- 템플릿 테스트 완료 시
-- 다른 프로젝트로 전환 시
-- 새로 시작할 때
+**다음과 같은 경우에는 항상 이 명령을 실행하세요:**
+- 템플릿 테스트를 마친 경우
+- 다른 프로젝트로 전환하는 경우
+- 새로 시작하려는 경우
 
-**비용 절감:** 사용하지 않는 리소스 삭제로 비용 제로화
+**비용 확인:** Azure에서 삭제를 확인하고 남아 있는/공유 리소스가 있는지 확인하세요. 이미 발생한 요금은 계속 적용됩니다.
 
 ---
 
-**Q: 실수로 Azure Portal에서 리소스를 삭제했어요.**
+**질문: Azure Portal에서 실수로 리소스를 삭제하면 어떻게 되나요?**
 
-A: AZD 상태가 불일치할 수 있습니다. 초기화 방법:
+답변: AZD 상태가 실제 리소스와 일치하지 않을 수 있습니다. 깨끗하게 다시 시작하려면:
 
 ```bash
-# 1. 로컬 상태 제거
+# 1. Delete remaining resources only if that is your intent
 azd down --force --purge
 
-# 2. 새로 시작
+# 2. Start fresh
 azd up
 
-# 대안: AZD가 감지하고 수정하도록 허용
-azd provision  # 누락된 리소스를 생성합니다
+# Alternative: Let AZD detect and fix
+azd provision  # Will create missing resources
 ```
 
 ---
 
 ### 고급 질문
 
-**Q: CI/CD 파이프라인에서 AZD를 사용할 수 있나요?**
+**질문: CI/CD 파이프라인에서 AZD를 사용할 수 있나요?**
 
-A: 네! GitHub Actions 예제:
+답변: 네! GitHub Actions 예시:
 
 ```yaml
 # .github/workflows/deploy.yml
@@ -1100,7 +1109,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       
       - name: Install azd
         run: curl -fsSL https://aka.ms/install-azd.sh | bash
@@ -1113,100 +1122,100 @@ jobs:
             --tenant-id ${{ secrets.AZURE_TENANT_ID }}
       
       - name: Deploy
+        env:
+          AZURE_ENV_NAME: dev
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: azd up --no-prompt
 ```
 
 ---
 
-**Q: 비밀 및 민감 정보 관리는 어떻게 하나요?**
+**질문: 비밀 및 민감한 데이터를 어떻게 처리하나요?**
 
-A: AZD는 자동으로 Azure Key Vault와 통합됩니다:
+답변: Key Vault를 명시적으로 사용하세요. `azd env set` 는 일반 값을 로컬 환경 파일에 기록합니다. 볼트를 자동으로 만들거나, 역할을 할당하거나, 애플리케이션에 비밀을 주입하지는 않습니다.
 
 ```bash
-# 비밀은 코드가 아닌 키 볼트에 저장됩니다
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)"
-
-# AZD가 자동으로 수행합니다:
-# 1. 키 볼트를 생성합니다
-# 2. 비밀을 저장합니다
-# 3. 관리되는 ID를 통해 앱 액세스를 부여합니다
-# 4. 런타임에 주입합니다
+# Interactive: create/select a Key Vault secret and save its reference
+azd env set-secret DATABASE_PASSWORD
 ```
 
+적절한 볼트 권한이 필요합니다. 인프라/애플리케이션에서도 비밀을 소비자에게 연결하고 런타임 ID에 접근 권한을 부여해야 합니다. 확인된 비밀 값을 로그에 출력하지 마세요.
+
 **절대 커밋하지 마세요:**
-- `.azure/` 폴더 (환경 데이터 포함)
-- `.env` 파일 (로컬 비밀)
+- `.azure/` 폴더에는 환경 데이터가 들어 있습니다 (파일)
+- `.env` 로컬 비밀 정보 (연결 문자열)
 - 연결 문자열
 
 ---
 
-**Q: 다중 지역에 배포할 수 있나요?**
+**질문: 여러 지역에 배포할 수 있나요?**
 
-A: 네, 각 지역별 환경 생성:
+답변: 네. 지역별로 환경을 만드세요:
 
 ```bash
-# 미국 동부 환경
+# East US environment
 azd env new prod-eastus
 azd env set AZURE_LOCATION eastus
 azd up
 
-# 유럽 서부 환경
+# West Europe environment
 azd env new prod-westeurope
 azd env set AZURE_LOCATION westeurope
 azd up
 
-# 각 환경은 독립적입니다
+# Each environment is independent
 azd env list
 ```
 
-진정한 다중 지역 앱은 Bicep 템플릿을 수정하여 동시에 여러 지역에 배포하세요.
+진정한 다중 지역 앱을 만들려면 여러 지역에 동시에 배포하도록 Bicep 템플릿을 사용자 지정하세요.
 
 ---
 
-**Q: 문제 발생 시 어디에서 도움을 얻을 수 있나요?**
+**질문: 막혔을 때 어디에서 도움을 받을 수 있나요?**
 
-1. **AZD 문서:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
+1. **AZD 설명서:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
 2. **GitHub 이슈:** https://github.com/Azure/azure-dev/issues
 3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli 채널
-4. **Stack Overflow:** `azure-developer-cli` 태그 사용
-5. **이 강의:** [문제 해결 가이드](../chapter-07-troubleshooting/common-issues.md)
+4. **Stack Overflow:** 태그 `azure-developer-cli`
+5. **이 강좌:** [문제 해결 가이드](../chapter-07-troubleshooting/common-issues.md)
 
-**프로 팁:** 질문 전에 다음 명령을 실행하세요:
+**유용한 팁:** 질문하기 전에 다음을 실행하세요:
 ```bash
-azd show       # 현재 상태를 표시합니다
-azd version    # 당신의 버전을 표시합니다
+azd show       # Shows current state
+azd version    # Shows your version
 ```
-빠른 지원을 위해 이 정보를 질문에 포함하세요.
+더 빠르게 도움을 받으려면 질문에 이 정보를 포함하세요.
 
 ---
 
-## 🎓 다음은?
+## 🎓 다음은 무엇인가요?
 
-이제 AZD 기본을 이해하셨습니다. 경로를 선택하세요:
+이제 AZD의 기본 사항을 이해했습니다. 원하는 학습 경로를 선택하세요:
 
 ### 🎯 초보자용:
-1. **다음:** [설치 및 설정](installation.md) - AZD 설치하기
-2. **그다음:** [첫 프로젝트](first-project.md) - 첫 앱 배포
-3. **연습:** 이 레슨의 3가지 실습 모두 완료
+1. **다음:** [설치 및 설정](installation.md) 컴퓨터에 AZD를 설치하세요
+2. **그런 다음:** [첫 번째 프로젝트](first-project.md) 첫 번째 앱을 배포하세요
+3. **실습:** 이 강의의 연습 문제 3개를 모두 완료하세요
 
 ### 🚀 AI 개발자용:
-1. **바로가기:** [2장: AI-퍼스트 개발](../chapter-02-ai-development/microsoft-foundry-integration.md)
-2. **배포 시작:** `azd init --template get-started-with-ai-chat`
-3. **학습:** 배포하며 빌드하기
+1. **바로 이동:** [2장: AI 우선 개발](../chapter-02-ai-development/microsoft-foundry-integration.md)
+2. **배포:** 빈 프로젝트 디렉터리에서 다음으로 시작하세요 `azd init --template get-started-with-ai-chat .`
+3. **학습:** 배포하면서 빌드하세요
 
-### 🏗️ 숙련 개발자용:
-1. **검토:** [구성 가이드](configuration.md) - 고급 설정
-2. **탐색:** [인프라 코드](../chapter-04-infrastructure/provisioning.md) - Bicep 심화
-3. **개발:** 스택용 맞춤 템플릿 만들기
+### 🏗️ 숙련된 개발자용:
+1. **검토:** [구성 가이드](../chapter-03-configuration/configuration.md) 고급 설정
+2. **살펴보기:** [코드형 인프라](../chapter-04-infrastructure/provisioning.md) Bicep 심층 학습
+3. **빌드:** 기술 스택에 맞는 사용자 지정 템플릿을 만드세요
 
 ---
 
-**장 이동:**
-- **📚 강의 홈**: [초보자용 AZD](../../README.md)
+**장 탐색:**
+- **📚 강좌 홈**: [초보자를 위한 AZD](../../README.md)
 - **📖 현재 장**: 1장 - 기초 및 빠른 시작  
-- **⬅️ 이전**: [강의 개요](../../README.md#-chapter-1-foundation--quick-start)
+- **⬅️ 이전**: [강좌 개요](../../README.md#-chapter-1-foundation--quick-start)
 - **➡️ 다음**: [설치 및 설정](installation.md)
-- **🚀 다음 장**: [2장: AI-퍼스트 개발](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 다음 장**: [2장: AI 우선 개발](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

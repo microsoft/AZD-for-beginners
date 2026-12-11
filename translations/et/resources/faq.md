@@ -1,102 +1,110 @@
-# Sageli esitatavad küsimused (KKK)
+# Korduma kippuvad küsimused (KKK)
 
-**Saage abi peatükkide kaupa**
+**Abi peatükkide kaupa**
 - **📚 Kursuse avaleht**: [AZD algajatele](../README.md)
-- **🚆 Paigaldusprobleemid**: [Peatükk 1: Paigaldus ja seadistus](../docs/chapter-01-foundation/installation.md)
-- **🤖 Tehisintellekti küsimused**: [Peatükk 2: AI-esimene arendus](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🔧 Tõrkeotsing**: [Peatükk 7: Tõrkeotsing ja silumine](../docs/chapter-07-troubleshooting/common-issues.md)
+- **🚆 Paigaldusprobleemid**: [1. peatükk: paigaldamine ja seadistamine](../docs/chapter-01-foundation/installation.md)
+- **🤖 AI-ga seotud küsimused**: [2. peatükk: AI-põhine arendus](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🔧 Tõrkeotsing**: [7. peatükk: tõrkeotsing ja silumine](../docs/chapter-07-troubleshooting/common-issues.md)
 
 ## Sissejuhatus
 
-See põhjalik KKK pakub vastuseid kõige levinumatele Azure Developer CLI (azd) ja Azure'i juurutamisega seotud küsimustele. Leidke kiired lahendused sagedastele probleemidele, mõistke parimaid tavasid ning selgitusi azd kontseptsioonide ja töövoogude kohta.
+See põhjalik KKK annab vastused Azure Developer CLI (azd) ja Azure'i juurutamise kohta kõige sagedamini esitatavatele küsimustele. Leia kiiresti lahendusi levinud probleemidele, tutvu parimate tavadega ning saa selgust azd mõistete ja töövoogude kohta.
 
 ## Õpieesmärgid
 
-Selle KKK ülevaatamisel:
-- Leiate kiired vastused sagedastele Azure Developer CLI küsimustele ja probleemidele
-- Mõistate võtmekontseptsioone ja terminoloogiat praktilises küsimuste ja vastuste formaadis
-- Saate ligipääsu tõrkeotsingu lahendustele korduvate probleemide ja vigade korral
-- Õpite parimaid tavasid optimeerimise kohta sagedaste küsimuste põhjal
-- Avastate edasijõudnute funktsioone ja võimalusi ekspertide tasemel küsimuste kaudu
-- Kasutate tõhusalt juhendit kulude, turvalisuse ja juurutamisstrateegiate kohta
+Seda KKK-d läbi vaadates saad:
+- kiired vastused Azure Developer CLI levinud küsimustele ja probleemidele
+- mõista praktilise küsimuste ja vastuste vormi abil põhimõisteid ja terminoloogiat
+- leida lahendusi sagedastele probleemidele ja tõrkeolukordadele
+- õppida optimeerimise kohta korduma kippuvate küsimuste kaudu parimaid tavasid
+- avastada eksperditaseme küsimuste kaudu täpsemaid funktsioone ja võimalusi
+- leida tõhusalt juhiseid kulude, turvalisuse ja juurutusstrateegia kohta
 
 ## Õpitulemused
 
-Selle KKK regulaarse kasutamisega:
-- Suudate iseseisvalt lahendada tavalisi Azure Developer CLI probleeme pakutud lahenduste abil
-- Teete teadlikke otsuseid juurutamisstrateegiate ja konfiguratsioonide kohta
-- Mõistate azdi ja teiste Azure tööriistade ning teenuste vahelist seost
-- Rakendate parimaid tavasid kogukonna kogemuste ja ekspertide soovituste põhjal
-- Lahendate autentimis-, juurutamis- ja konfiguratsiooniprobleeme tõhusalt
-- Optimeerite kulusid ja jõudlust KKK teadmiste ja soovituste abil
+Seda KKK-d regulaarselt kasutades oskad:
+- lahendada esitatud lahenduste abil iseseisvalt levinud Azure Developer CLI probleeme
+- teha teadlikke otsuseid juurutusstrateegiate ja konfiguratsioonide kohta
+- mõista azd seost teiste Azure'i tööriistade ja teenustega
+- rakendada kogukonna kogemustel ja ekspertide soovitustel põhinevaid parimaid tavasid
+- tõrkeotsida tõhusalt autentimise, juurutamise ja konfiguratsiooniga seotud probleeme
+- optimeerida kulusid ja jõudlust KKK ülevaadete ja soovituste abil
 
 ## Sisukord
 
 - [Alustamine](#getting-started)
-- [Autentimine & Juurdepääs](#authentication--access)
-- [Mallid & Projektid](#templates--projects)
-- [Juurutamine & Taristu](#deployment--infrastructure)
-- [Konfiguratsioon & Keskkonnad](#configuration--environments)
+- [Autentimine ja juurdepääs](#authentication--access)
+- [Mallid ja projektid](#templates--projects)
+- [Juurutamine ja taristu](#deployment--infrastructure)
+- [Konfiguratsioon ja keskkonnad](#configuration--environments)
 - [Tõrkeotsing](#troubleshooting)
-- [Kulud & Arveldamine](#cost--billing)
+- [Kulud ja arveldamine](#cost--billing)
 - [Parimad tavad](#best-practices)
-- [Edasijõudnud teemad](#advanced-topics)
+- [Täpsemad teemad](#advanced-topics)
 
 ---
 
 ## Alustamine
 
 ### K: Mis on Azure Developer CLI (azd)?
-**V**: Azure Developer CLI (azd) on arendajakeskne käsureatööriist, mis kiirendab teie rakenduse toomist kohalikust arenduskeskkonnast Azuresse. See pakub parimaid tavasid mallide kaudu ja aitab kogu juurutustsüklil.
+**V**: Azure Developer CLI (azd) on arendajatele suunatud käsureatööriist, mis kiirendab rakenduse kohalikust arenduskeskkonnast Azure'i viimise protsessi. See pakub mallide kaudu parimaid tavasid ja aitab kogu juurutuse elutsükli vältel.
 
-### K: Kuidas erineb azd Azure CLI-st?
+### K: Mille poolest erineb azd Azure CLI-st?
 **V**: 
 - **Azure CLI**: Üldotstarbeline tööriist Azure'i ressursside haldamiseks
 - **azd**: Arendajatele suunatud tööriist rakenduste juurutamise töövoogude jaoks
 - azd-l on oma autentimis- ja juurutustöövoog; Azure CLI on eraldiseisev, täiendav tööriist
-- azd sisaldab malle, keskkonna haldust ja juurutamise automatiseerimist
+- azd sisaldab malle, keskkondade haldust ja juurutuse automatiseerimist
 
-### K: Kas pean azd kasutamiseks paigaldama Azure CLI?
-**V**: Ei pea põhijooksu jaoks. Autentimiseks kasuta `azd auth login`. Paigalda Azure CLI eraldi, kui mallis õppetükk või harjutus kasutab selgesõnaliselt `az` käsku.
+### K: Kas azd kasutamiseks peab Azure CLI olema installitud?
+**V**: AZD põhivoogude jaoks mitte. Autendi käsuga `azd auth login`. Installi Azure CLI eraldi, kui malli hook või harjutus käivitab selgesõnaliselt `az` käske.
 
 ### K: Milliseid programmeerimiskeeli azd toetab?
-**V**: azd on keeltest sõltumatu. Toetab:
+**V**: azd ei sõltu programmeerimiskeelest. See töötab järgmistega:
 - Node.js/JavaScript/TypeScript
 - Python
 - .NET/C#
 - Java
 - Go
 - PHP
-- Staatilisi veebisaite
-- Konteineripõhiseid rakendusi
+- Staatilised veebisaidid
+- Konteineritesse paigutatud rakendused
 
-### K: Kas saan kasutada azd olemasolevate projektidega?
-**V**: Jah! Võite:
-1. Kasutada `azd init`, et lisada azd konfiguratsioon olemasolevatesse projektidesse
-2. Kohandada olemasolevaid projekte vastavaks azd mallistruktuurile
-3. Luua kohandatud malle oma olemasoleva arhitektuuri põhjal
+### K: Kas saan azd kasutada olemasolevate projektidega?
+**V**: Jah! Võid kas:
+1. kasutada käsku `azd init` azd konfiguratsiooni lisamiseks olemasolevatele projektidele
+2. kohandada olemasolevad projektid azd malli struktuurile vastavaks
+3. luua olemasoleva arhitektuuri põhjal kohandatud malle
+
+### K: Mis muutus Foundry laienduse üldkättesaadavaks saamisel?
+**V**: laienduspaketi `microsoft.foundry` versiooniks sai 1.0 ning see muutus üldkättesaadavaks 5. novembril 2026. AZD 1.37.0 ja uuema versiooniga kasuta käsku `azd ext install microsoft.foundry` seitsme põhilaienduse installimiseks agentide, ühenduste, inspektori, projektide, rutiinide, oskuste ja tööriistakastide jaoks. See ei ole uus käsuruum ning selle komponente versioonitakse üksteisest sõltumatult. Hindamised, andmestikud, peenhäälestus ja kohandatud mudelid installitakse eraldi; valikulised eelvaatefunktsioonid ei muutu üldkättesaadavaks üksnes seetõttu, et laienduspakett on üldkättesaadav.
+
+Juhendis [hostitud agendi samm-sammuline ülevaade](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) kasutatakse Python 3.13+ ja uv uusimat versiooni. `azd ai agent run` avab Agent Inspectori kohalikult, kuid mudelikutsed kasutavad endiselt Azure'i ja nendega kaasnevad kulud. Koodirežiim `azd deploy` laadib lähtekoodi kaugjärgus koostamiseks üles, ilma et oleks vaja kohalikku konteinerikoostet.
+
+### K: Kas `azd down` eemaldab olemasolevast Foundry projektist hostitud agendi?
+**V**: Kiirkäivitusjuhendis kirjeldatud olemasoleva projekti taaskasutamise korral mitte: projekt, hostitud agent ja muud ressursid jäävad alles. Eemalda soovimatud ressursid eraldi, ilma jagatud ressursse kustutamata. Kui keskkonnas loodi uus Foundry projekt, siis `azd down` kustutab selle ressursirühma ja kõik selles sisalduva. Enne kinnitamist vaata üle [puhastusjuhised](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately) ja kustutamise kinnitusviibad.
 
 ---
 
-## Autentimine & Juurdepääs
+## Autentimine ja juurdepääs
 
-### K: Kuidas autentida Azure'is azd abil?
-**V**: Kasutage `azd auth login`, mis avab brauseris Azure autentimise jaoks. CI/CD stsenaariumides kasutage teenuse Identiteete või haldusrakendusi.
+### K: Kuidas autentida Azure'iga azd abil?
+**V**: Kasuta käsku `azd auth login` mis avab Azure'iga autentimiseks brauseriakna. CI/CD-stsenaariumides kasuta teenusepõhimõtteid või hallatavaid identiteete.
 
-### K: Kas saan kasutada azd mitme Azure tellimusega?
-**V**: Jah. Kasutage `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>`, et määrata, millist tellimust iga keskkonnas kasutada.
+### K: Kas saan azd kasutada mitme Azure'i tellimusega?
+**V**: Jah. Kasuta käsku `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>` et määrata, millist tellimust iga keskkonna puhul kasutada.
 
-### K: Millised õigused on vajalikud azd-ga juurutamiseks?
-**V**: Tavaliselt vajate:
-- **Contributor** rolli ressurssigrupis või tellimuses
-- **User Access Administrator** juhul, kui juurutatakse ressursse, mis nõuavad rollide määramist
-- Spetsiifilised õigused sõltuvad mallist ja juurutatavatest ressurssidest
+### K: Milliseid õigusi vajan azd abil juurutamiseks?
+**V**: Tavaliselt vajad järgmisi õigusi:
+- **Contributor** roll ressursirühmas või tellimuses
+- **User Access Administrator** kui juurutad ressursse, mille jaoks on vaja rollimääranguid
+- Vajalikud konkreetsed õigused sõltuvad mallist ja juurutatavatest ressurssidest
 
-### K: Kas saan kasutada azd CI/CD torujuhtmetes?
-**V**: Muidugi! azd on loodud CI/CD integreerimiseks. Kasutage autentimiseks teenuse identiteete ja seadistage konfiguratsiooniks keskkonnamuutujad.
+### K: Kas saan azd kasutada CI/CD-konveierites?
+**V**: Kindlasti! azd on loodud CI/CD-integratsiooni jaoks. Kasuta autentimiseks teenusepõhimõtteid ja määra konfiguratsiooniks keskkonnamuutujad.
 
-### K: Kuidas käsitleda autentimist GitHub Actions-is?
-**V**: Eelistage töökoormuse identiteedi liidestust (OIDC), mis on konfigureeritud `azd pipeline config` abil. Selle workflow käivitab AZD paigalduse ning autentib AZD otse liidestatud identiteediga. Üksnes `azure/login` etapp ei loo AZD sisselogimist. Sisselogimine olemasolevas töös on:
+### K: Kuidas hallata autentimist GitHub Actionsis?
+**V**: Eelista töökoormuse identiteedi föderatsiooni (OIDC), mis on seadistatud käsuga `azd pipeline config`. Loodud töövoog installib AZD ja autendib AZD otse föderatiivse identiteediga. Ainult `azure/login` samm ei loo AZD sisselogimist. Olemasolevas töös tehtav sisselogimissamm on järgmine:
 ```yaml
 permissions:
   contents: read
@@ -111,55 +119,55 @@ steps:
       --federated-credential-provider github
 ```
 
-Pärast sisselogimist juurutage või varustage kavandatud AZD keskkond, tellimus ja asukoht. Liidestatud identiteedi volikiri peab usaldama töövoo hoidlat/refi või GitHubi keskkonda ning Azure rollid peavad lubama taotletud toimingud.
+Loo ressursid või juuruta pärast sisselogimist, kui soovitud AZD keskkond, tellimus ja asukoht on seadistatud. Identiteedi föderatiivne mandaat peab usaldama töövoo hoidlat/viidet või GitHubi keskkonda ning selle Azure'i rollid peavad lubama soovitud toiminguid.
 
 ---
 
-## Mallid & Projektid
+## Mallid ja projektid
 
-### K: Kus leian azd malle?
+### K: Kust leida azd malle?
 **V**: 
 - Ametlikud ja kogukonna mallid: [Awesome AZD](https://azure.github.io/awesome-azd/)
-- Kogukonna mallid: otsige GitHubist märksõnaga "azd-template"
-- Kasutage `azd template list`, et sirvida saadaolevaid malle
+- Kogukonna mallid: otsi GitHubist märksõna „azd-template“
+- Kasuta käsku `azd template list` saadaolevate mallide sirvimiseks
 
 ### K: Kuidas luua kohandatud malli?
 **V**: 
-1. Alustage olemasolevast mallistruktuurist
-2. Muutke `azure.yaml`, taristu faile ja rakenduse koodi
-3. Testige põhjalikult `azd up` abil
-4. Avaldage GitHubis vastavate siltidega
+1. Alusta olemasoleva malli struktuurist
+2. Muuda `azure.yaml`, taristufaile ja rakenduse koodi
+3. Testi põhjalikult käsuga `azd up`
+4. Avalda GitHubis sobivate siltidega
 
-### K: Kas saan kasutada azd ilma mallita?
-**V**: Jah, kasutage `azd init` olemasolevas projektis vajalike konfiguratsioonifailide loomiseks. Peate käsitsi seadistama `azure.yaml` ja taristu failid.
+### K: Kas saan azd kasutada ilma mallita?
+**V**: Jah, kasuta olemasolevas projektis käsku `azd init` vajalike konfiguratsioonifailide loomiseks. Pead käsitsi seadistama `azure.yaml` ja taristufailid.
 
-### K: Mis vahe on ametlike ja kogukonna mallide vahel?
+### K: Mille poolest erinevad ametlikud mallid kogukonna mallidest?
 **V**: 
-- **Ametlikud mallid**: Hooldatud Microsofti poolt, regulaarselt uuendatud, põhjalik dokumentatsioon
-- **Kogukonna mallid**: Loodud arendajate poolt, võivad olla spetsialiseeritud kasutusjuhtumitega, kvaliteet ja hooldus varieeruvad
+- **Ametlikud mallid**: Microsofti hooldatud, regulaarselt uuendatavad ja põhjaliku dokumentatsiooniga
+- **Kogukonna mallid**: Arendajate loodud, võivad olla mõeldud erijuhtudeks ning nende kvaliteet ja hooldus võivad erineda
 
-### K: Kuidas uuendada projekti malli?
-**V**: Mallid ei uuene automaatselt. Võite:
-1. Käsitsi võrrelda ja ühendada muudatusi lähte malliga
-2. Alustada värskelt `azd init` abil uuendatud malliga
-3. Valida spetsiifilisi täiustusi uuendatud mallidest
+### K: Kuidas projekti malli uuendada?
+**V**: Malle ei uuendata automaatselt. Võid:
+1. võrrelda lähte mallis tehtud muudatusi käsitsi ja need ühendada
+2. alustada uuesti käsuga `azd init` kasutades uuendatud malli
+3. valida uuendatud mallidest välja konkreetsed täiustused
 
 ---
 
-## Juurutamine & Taristu
+## Juurutamine ja taristu
 
-### K: Milliseid Azure teenuseid azd saab juurutada?
-**V**: azd saab juurutada ükskõik millist Azure teenust, kasutades Bicep/ARM malle, sealhulgas:
-- Rakendusteenused, konteineriteenused, funktsioonid
+### K: Milliseid Azure'i teenuseid saab azd juurutada?
+**V**: azd saab Bicepi/ARM-i mallide kaudu juurutada mis tahes Azure'i teenust, sealhulgas:
+- App Services, Container Apps, Functions
 - Andmebaasid (SQL, PostgreSQL, Cosmos DB)
-- Salvestus, võtmekirst, Application Insights
-- Võrgu, turvalisuse ja jälgimise ressursid
+- Salvestusruum, Key Vault, Application Insights
+- Võrgu-, turbe- ja seireressursid
 
 ### K: Kas saan juurutada mitmesse piirkonda?
-**V**: Jah, seadistage mitmed piirkonnad oma Bicep mallides ja määrake asukoha parameeter vastavalt iga keskkonna jaoks.
+**V**: Jah, seadista Bicepi mallides mitu piirkonda ja määra iga keskkonna jaoks asukohaparameeter sobivalt.
 
-### K: Kuidas käsitleda andmebaasi skeemi migratsioone?
-**V**: Kasutage juurutamise haake `azure.yaml`:
+### K: Kuidas hallata andmebaasi skeemi migreerimisi?
+**V**: Kasuta juurutuse hook'e käsus `azure.yaml`:
 ```yaml
 hooks:
   postdeploy:
@@ -169,136 +177,136 @@ hooks:
       run: ./scripts/migrate-database.ps1
 ```
 
-### K: Kas saan juurutada ainult taristut ilma rakendusteta?
-**V**: Jah, kasutage `azd provision`, et juurutada ainult mallides määratletud taristu komponendid.
+### K: Kas saan juurutada ainult taristu, ilma rakendusteta?
+**V**: Jah, kasuta käsku `azd provision` et juurutada ainult mallides määratletud taristukomponendid.
 
-### K: Kuidas juurutada olemasolevatele Azure ressurssidele?
-**V**: Jah, kui mall seda toetab. Viidake olemasolevatele ressurssidele Bicepi `existing` deklaratsioonidega või malli dokumenteeritud olemasolevate ressursside parameetritega ning siduge rakenduse teenused nende ette nähtud sihtkohtadega. See ei impordi omandit ega loo automaatselt puuduvaid õigusi. Kontrollige malli enne juurutamist.
+### K: Kuidas juurutada olemasolevatesse Azure'i ressurssidesse?
+**V**: Jah, kui mall seda toetab. Viita olemasolevatele ressurssidele Bicepi `existing` deklaratsioonide või mallis dokumenteeritud olemasoleva ressursi parameetrite abil ning seo rakenduse teenused neile ette nähtud sihtkohtadega. See ei impordi omandiõigust ega loo puuduvaid õigusi automaatselt. Vaata mall enne juurutamist üle.
 
-### K: Kas saan Bicepi asemel kasutada Terraformi?
-**V**: Jah. AZD toetab nii Terraformi kui Bicepi. Valige Terraformil põhinev mall või seadistage `infra.provider: terraform` failis `azure.yaml` koos sobivate Terraformi failide ning oleku/hoidla konfiguratsiooniga. Vaadake [Terraformi töövoogu](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
+### K: Kas Bicepi asemel saab kasutada Terraformi?
+**V**: Jah. AZD toetab nii Terraformi kui ka Bicepi. Vali Terraformil põhinev mall või seadista `infra.provider: terraform` failis `azure.yaml`, koos sobivate Terraformi failide ja oleku/taustsüsteemi konfiguratsiooniga. Vaata [Terraformi töövoogu](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
 
 ---
 
-## Konfiguratsioon & Keskkonnad
+## Konfiguratsioon ja keskkonnad
 
-### K: Kuidas hallata erinevaid keskkondi (arendus, katsetus, tootmine)?
-**V**: Looge eraldi keskkonnad kasutades `azd env new <environment-name>` ja seadistage igaühe jaoks erinevad sätted:
+### K: Kuidas hallata eri keskkondi (arendus, testkeskkond, tootmiskeskkond)?
+**V**: Loo käsuga eraldi keskkonnad `azd env new <environment-name>` ja seadista igaühe jaoks erinevad sätted:
 ```bash
 azd env new development
 azd env new staging  
 azd env new production
 ```
 
-### K: Kus hoitakse keskkonna konfiguratsioone?
-**V**: Projekti kataloogis asuvas kaustas `.azure`. Igal keskkonnal on oma kaust konfiguratsioonifailidega.
+### K: Kus keskkonna konfiguratsioone hoitakse?
+**V**: projekti kataloogi kaustas `.azure` . Igal keskkonnal on oma kaust konfiguratsioonifailidega.
 
-### K: Kuidas määrata keskkonnapõhist konfiguratsiooni?
-**V**: Kasutage `azd env set` keskkonnamuutujate seadistamiseks:
+### K: Kuidas seadistada keskkonnapõhist konfiguratsiooni?
+**V**: Kasuta käsku `azd env set` keskkonnamuutujate seadistamiseks:
 ```bash
 azd env set AZURE_LOCATION eastus
 azd env set DATABASE_TIER Basic
 ```
 
-### K: Kas saan jagada keskkonna konfiguratsioone meeskonnaliikmete vahel?
-**V**: Kaust `.azure` sisaldab tundlikku infot ega tohiks olla versioonihalduses. Selle asemel:
-1. Dokumenteerige vajalikud keskkonnamuutujad
-2. Kasutage juurutusskripte keskkondade seadistamiseks
-3. Kasutage tundliku konfiguratsiooni jaoks Azure Key Vault-i
+### K: Kas saan keskkonna konfiguratsioone meeskonnaliikmetega jagada?
+**V**: Kaust `.azure` sisaldab tundlikku teavet ja seda ei tohiks versioonihaldusse lisada. Selle asemel:
+1. dokumenteeri vajalikud keskkonnamuutujad
+2. kasuta keskkondade seadistamiseks juurutusskripte
+3. kasuta tundliku konfiguratsiooni jaoks Azure Key Vaulti
 
-### K: Kuidas üle kirjutada malli vaikeväärtusi?
-**V**: Määrake keskkonnamuutujad, mis vastavad malli parameetritele:
+### K: Kuidas alistada malli vaikeväärtusi?
+**V**: Määra malliparameetritele vastavad keskkonnamuutujad:
 ```bash
 azd env set AZURE_LOCATION westus2
 azd env set SKU_NAME "B1"
 ```
 
-Deployimise käigus mõjutavad vaid muutujad, mida mall kasutab. Ülaltoodud `SKU_NAME` on näide kohandatud sisendist, mitte universaalne AZD seade.
+Juurutamist mõjutavad ainult need muutujad, mida mall kasutab. `SKU_NAME` ülal on näide kohandatud sisendist, mitte AZD üldsäte.
 
 ---
 
 ## Tõrkeotsing
 
-### K: Miks ebaõnnestub `azd up`?
+### K: Miks `azd up` ei tööta?
 **V**: Levinud põhjused:
-1. **Autentimisprobleemid**: Käivitage `azd auth login`
-2. **Ebapiisavad õigused**: Kontrollige oma Azure rollimääramisi
-3. **Ressursside nimekonfliktid**: Kontrollige konflikti tekitavat ressurssi ja malli nimetamissisendeid; eraldiseisva isolatsiooni saamiseks looge `azd env new` abil eraldi keskkond
-4. **Kvoodi/mahu probleemid**: Kontrollige piirkondlikku saadavust
-5. **Malli vead**: Kontrollige Bicep malle kehtivuse osas
+1. **Autentimisprobleemid**: Käivita käsk `azd auth login`
+2. **Ebapiisavad õigused**: Kontrolli Azure'i rollimääranguid
+3. **Ressursinimede konfliktid**: Vaata üle konfliktne ressurss ja malli nimesisendid; loo eraldi keskkond käsuga `azd env new` kui on vaja eraldatust
+4. **Kvoodi- või/mahu probleemid**: Kontrolli piirkondlikku saadavust
+5. **Malli vead**: Valideeri Bicepi mallid
 
-### K: Kuidas siluda juurutamise ebaõnnestumisi?
+### K: Kuidas juurutuse tõrkeid siluda?
 **V**: 
-1. Kasutage detailset väljundit `azd deploy --debug`
-2. Kontrollige Azure portaali juurutamisajalugu
-3. Uurige Azure portaali tegevuste logi
-4. Kuvage praegune keskkonna olek `azd show` abil
+1. Kasuta käsku `azd deploy --debug` üksikasjaliku väljundi saamiseks
+2. Kontrolli Azure'i portaali juurutuste ajalugu
+3. Vaata Azure'i portaalis tegevuste logi
+4. Kasuta käsku `azd show` praeguse keskkonna oleku kuvamiseks
 
-### K: Miks minu keskkonnamuutujad ei tööta?
-**V**: Kontrollige:
-1. Muutujate nimed täpselt vastavad malli parameetritele
-2. Väärtused on korrektselt tsitaaditud, kui sisaldavad tühikuid
-3. Õige keskkond on valitud: `azd env select <environment>`
+### K: Miks mu keskkonnamuutujad ei tööta?
+**V**: Kontrolli järgmist:
+1. Muutujanimed vastavad täpselt malliparameetritele
+2. Kui väärtused sisaldavad tühikuid, on need õigesti jutumärkides
+3. Keskkond on valitud: `azd env select <environment>`
 4. Muutujad on määratud õiges keskkonnas
 
-### K: Kuidas puhastada ebaõnnestunud juurutused?
+### K: Kuidas ebaõnnestunud juurutused koristada?
 **V**: 
 ```bash
 azd down
 ```
- Kontrollige esmalt valitud keskkonda ja kustutamise kinnitust. See kustutab juurutatud Azure ressursid, mitte kohalikku `.azure` keskkonna konfiguratsiooni. `--purge` taotleb lisaks toetatud pehmelt kustutatud ressursside püsivat kustutust ja võib olla blokeeritud säilituse/kustutuskaitse poolt; see ei ole tavaline taastamise samm.
+Vaata esmalt üle valitud keskkond ja kustutamise kinnitus. See kustutab loodud Azure'i ressursid, mitte kohalikku `.azure` keskkonna konfiguratsiooni. `--purge` taotleb lisaks toetatud pehmelt kustutatud ressursside jäädavat kustutamist ning selle võib blokeerida säilitusaja/puhastuskaitse; see ei ole tavapärane taasteprotseduur.
 
-### K: Miks minu rakendus pärast juurutamist ei ole kättesaadav?
-**V**: Kontrollige:
+### K: Miks pole mu rakendus pärast juurutamist kättesaadav?
+**V**: Kontrolli järgmist:
 1. Juurutamine lõpetati edukalt
-2. Rakendus töötab (kontrollige logisid Azure portaalis)
-3. Võrgu turvagrupid lubavad liiklust
-4. DNS/kohandatud domeenid on õigesti seadistatud
+2. Rakendus töötab (vaata logisid Azure'i portaalis)
+3. Võrguturberühmad lubavad liiklust
+4. DNS-i ja/kohandatud domeenide konfiguratsioon on korrektne
 
 ---
 
-## Kulud & Arveldamine
+## Kulud ja arveldamine
 
-### K: Kui palju maksavad azd juurutused?
-**V**: Kulud sõltuvad:
-- Juhtinud Azure teenustest
-- Valitud teenuse tasemetest/SKU-dest
-- Piirkondlikest hinnavahedega
-- Kasutusmustritest
+### K: Kui palju azd juurutused maksavad?
+**V**: Kulud sõltuvad järgmisest:
+- juurutatud Azure'i teenused
+- teenusetasemed/valitud SKU-d
+- piirkondadevahelised hinnavahed
+- kasutusmustrid
 
-Hinnangute jaoks kasutage [Azure hinnakalkulaatorit](https://azure.microsoft.com/pricing/calculator/).
+Kasuta prognooside koostamiseks [Azure'i hinnakalkulaatorit](https://azure.microsoft.com/pricing/calculator/) .
 
-### K: Kuidas hallata kulusid azd juurutustes?
+### K: Kuidas azd juurutuste kulusid kontrolli all hoida?
 **V**: 
-1. Kasutage arenduskeskkondades madalama tasemega SKU-sid
-2. Seadistage Azure eelarved ja hoiatused
-3. Kasutage `azd down` ressursside eemaldamiseks, kui neid ei vajata
-4. Valige sobivad piirkonnad (kulud varieeruvad asukohtade järgi)
-5. Kasutage Azure kulude halduse tööriistu
+1. Kasuta arenduskeskkondades madalama taseme SKU-sid
+2. Seadista Azure'i eelarved ja teavitused
+3. Kasuta käsku `azd down` ressursside eemaldamiseks, kui neid pole vaja
+4. Vali sobivad piirkonnad (kulud erinevad asukohati)
+5. Kasuta Azure Cost Managementi tööriistu
 
-### K: Kas azd mallide jaoks on tasuta taseme võimalusi?
-**V**: Mõned teenused pakuvad tasuta SKU-sid või kuutasulisi toetusi, millele kehtivad õigustamise nõuded, majutusplaan, piirkond ja tellimuse piirangud. Need ei tee kogu malli tasuta: andmebaasid, otsing, võrgustik, register, telemeetria ja mudeli järeldus võivad põhjustada iseseisvaid tasusid. Kontrollige enne juurutamist [Azure tasuta teenuste nimekirja](https://azure.microsoft.com/free/) ja iga ressursi kehtivat hinda.
+### K: Kas azd-mallidele on tasuta taseme valikuid?
+**V**: Mõnel teenusel on tasuta SKU-d või igakuised kasutustoetused, olenevalt sobivuskriteeriumidest, hostimisplaanist, piirkonnast ja tellimuse piirangutest. See ei muuda tervet malli tasuta kasutatavaks: andmebaasid, otsing, võrgundus, registrid, telemeetria ja mudelite käitamine võivad eraldi tasusid kaasa tuua. Enne juurutamist kontrollige iga ressursi puhul [Azure'i tasuta teenuste loendit](https://azure.microsoft.com/free/) ja kehtivat hinnakirja.
 
-### K: Kuidas hinnata kulusid enne juurutamist?
+### K: Kuidas saan kulusid enne juurutamist hinnata?
 **V**: 
-1. Vaadake malli `main.bicep`, et näha, milliseid ressursse luuakse
-2. Kasutage Azure hinnakalkulaatorit konkreetsete SKU-dega
-3. Juurutage esmalt arenduskeskkonda tegelike kulude jälgimiseks
-4. Kasutage Azure kulude haldust üksikasjalikuks kulude analüüsiks
+1. Vaadake malli `main.bicep` üle, et näha, millised ressursid luuakse
+2. Kasutage konkreetsete SKU-dega Azure'i hinnakalkulaatorit
+3. Juurutage esmalt arenduskeskkonda, et jälgida tegelikke kulusid
+4. Kasutage üksikasjalikuks kulude analüüsiks Azure Cost Managementi
 
 ---
 
-## Parimad tavad
+## Head tavad
 
-### K: Millised on parimad tavad azd projektistruktuuri korraldamisel?
+### K: Millised on azd-projekti struktuuri head tavad?
 **V**: 
-1. Hoidke rakenduse kood eraldi taristust
-2. Kasutage `azure.yaml` teenuste tähendusrikkaid nimesid
-3. Rakendage korrektset veahaldust ehitusskriptides
+1. Hoidke rakenduse kood taristust eraldi
+2. Kasutage failis `azure.yaml`
+3. Rakendage ehitusskriptides korralik veakäsitlus
 4. Kasutage keskkonnapõhist konfiguratsiooni
 5. Lisage põhjalik dokumentatsioon
 
-### K: Kuidas korraldada mitut teenust azd-s?
+### K: Kuidas peaksin azd-is mitut teenust korraldama?
 **V**: Kasutage soovitatud struktuuri:
 ```
 ├── src/
@@ -310,33 +318,33 @@ Hinnangute jaoks kasutage [Azure hinnakalkulaatorit](https://azure.microsoft.com
 └── README.md         # Project documentation
 ```
 
-### K: Kas peaksin kaasama `.azure` kausta versioonihaldusesse?
-**V**: **Ei!** Kaust `.azure` sisaldab tundlikku infot. Lisage see `.gitignore`:
+### K: Kas peaksin lisama `.azure` kausta versioonihaldusse?
+**V**: **Ei!** Kaust `.azure` sisaldab tundlikku teavet. Lisage see faili `.gitignore`:
 ```gitignore
 .azure/
 ```
 
-### K: Kuidas ma käsitlen salasõnu ja tundlikku konfiguratsiooni?
+### K: Kuidas käsitleda saladusi ja tundlikku konfiguratsiooni?
 **V**: 
-1. Kasuta saladuste jaoks Azure Key Vaulti
-2. Viita Key Vaulti saladustele rakenduse konfiguratsioonis
-3. Ära kunagi püüa saladusi versioonihaldusesse
-4. Kasuta teenustevahelises autentimises hallatavaid identiteete
+1. Kasutage saladuste jaoks Azure Key Vaulti
+2. Viidake rakenduse konfiguratsioonis Key Vaulti saladustele
+3. Ärge kunagi lisage saladusi versioonihaldusse
+4. Kasutage teenustevaheliseks autentimiseks hallatavaid identiteete
 
-### K: Milline on soovitatud lähenemine CI/CD-le azd-ga?
+### K: Milline on azd-i CI/ja CD jaoks soovitatav lähenemisviis?
 **V**: 
-1. Kasuta iga etapi jaoks eraldi keskkondi (dev/staging/prod)
-2. Rakenda automatiseeritud testimine enne juurutamist
-3. Kasuta autentimiseks teenusepõhiseid kontosid
-4. Hoia tundlikku konfiguratsiooni torujuhtme saladustes/muutujates
-5. Rakenda tootmisse juurutamiseks kinnituse väravad
+1. Kasutage iga etapi jaoks eraldi keskkonda (arendus/testkeskkond/tootmine)
+2. Rakendage enne juurutamist automatiseeritud testimine
+3. Kasutage autentimiseks teenusepõhimõtteid
+4. Salvestage tundlik konfiguratsioon torujuhtme saladustesse/muutujatesse
+5. Rakendage tootmiskeskkonda juurutamisel heakskiiduväravad
 
 ---
 
-## Täpsemad teemad
+## Edasijõudnud teemad
 
-### K: Kas ma saan azd funktsionaalsust kohandada?
-**V**: Jah, kasutades juurutuse konksusid `azure.yaml`:
+### K: Kas saan azd-i kohandatud funktsioonidega laiendada?
+**V**: Jah, juurutamise konksude kaudu failis `azure.yaml`:
 ```yaml
 hooks:
   predeploy:
@@ -345,64 +353,64 @@ hooks:
     run: ./scripts/custom-config.sh
 ```
 
-### K: Kuidas ma integreerin azd olemasolevatesse DevOps protsessidesse?
+### K: Kuidas integreerida azd olemasolevate DevOpsi protsessidega?
 **V**: 
-1. Kasuta azd käske olemasolevates torujuhtme skriptides
-2. Standardiseeri azd mallid meeskondade vahel
-3. Integreeri olemasoleva järelevalve ja häiretega
-4. Kasuta azd JSON väljundit torujuhtme integratsiooniks
+1. Kasutage azd-käske olemasolevates torujuhtmeskriptides
+2. Võtke meeskondades kasutusele azd-mallide standard
+3. Integreerige olemasoleva jälgimise ja teavitustega
+4. Kasutage torujuhtmega integreerimiseks azd-i JSON-väljundit
 
-### K: Kas ma saan azd kasutada Azure DevOpsiga?
-**V**: Jah, azd töötab iga CI/CD süsteemiga. Loo Azure DevOps torujuhtmed, mis kasutavad azd käske.
+### K: Kas saan azd-i kasutada Azure DevOpsiga?
+**V**: Jah, azd töötab kõigi CI/CD-süsteemidega. Looge Azure DevOpsis torujuhtmed, mis kasutavad azd-käske.
 
-### K: Kuidas ma panustan azd-sse või loon kogukonna malle?
+### K: Kuidas azd-i panustada või kogukonna malle luua?
 **V**: 
-1. **azd tööriist**: Panusta [Azure/azure-dev](https://github.com/Azure/azure-dev)
-2. **Mallid**: Järgi [Awesome AZD galeriile panustamise juhiseid](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
-3. **Dokumentatsioon**: Panusta dokumentidesse aadressil [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
+1. **azd-tööriist**: Panustage projekti [Azure/azure-dev](https://github.com/Azure/azure-dev)
+2. **Mallid**: Järgige [Awesome AZD galerii panustamisjuhiseid](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
+3. **Dokumentatsioon**: Panustage dokumentatsiooni aadressil [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
 
-### K: Milline on azd teekaart?
-**V**: Vaata [ametlikku teekaarti](https://github.com/Azure/azure-dev/projects), et näha planeeritud funktsioone ja parandusi.
+### K: Milline on azd-i tegevuskava?
+**V**: Vaadake [ametlikku tegevuskava](https://github.com/Azure/azure-dev/projects) kavandatud funktsioonide ja täiustuste kohta.
 
-### K: Kuidas ma migrerin teistest juurutustööriistadest azd peale?
+### K: Kuidas minna teistelt juurutustööriistadelt üle azd-ile?
 **V**: 
-1. Analüüsi praegust juurutusarhitektuuri
-2. Loo vastavad Bicep mallid
-3. Konfigureeri `azure.yaml` vastavaks praeguste teenustega
-4. Testi põhjalikult arenduskeskkonnas
-5. Migreeri keskkonnad järk-järgult
+1. Analüüsige praegust juurutustaristut
+2. Looge samaväärsed Bicepi mallid
+3. Seadistage `azure.yaml` praegustele teenustele vastavaks
+4. Testige põhjalikult arenduskeskkonnas
+5. Viige keskkonnad järk-järgult üle
 
 ---
 
-## Veel küsimusi?
+## Kas teil on veel küsimusi?
 
-### **Otsi esmalt**
-- Vaata [ametlikku dokumentatsiooni](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- Otsi [GitHub probleemide](https://github.com/Azure/azure-dev/issues) hulgast sarnaseid küsimusi
+### **Otsige kõigepealt**
+- Vaadake [ametlikku dokumentatsiooni](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- Otsige [GitHubi probleemide hulgast](https://github.com/Azure/azure-dev/issues) sarnaseid probleeme
 
-### **Saavuta abi**
-- [GitHub arutelud](https://github.com/Azure/azure-dev/discussions) - Kogukonna tugi
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-developer-cli) - Tehnilised küsimused
-- [Azure Discord](https://discord.gg/azure) - Otsekohene kogukonna jututuba
+### **Küsige abi**
+- [GitHubi arutelud](https://github.com/Azure/azure-dev/discussions) – kogukonna tugi
+- [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-developer-cli) – tehnilised küsimused
+- [Azure Discord](https://discord.gg/azure) – kogukonna vestlus reaalajas
 
-### **Teata probleemidest**
-- [GitHub probleemid](https://github.com/Azure/azure-dev/issues/new) - Vead ja funktsiooninõuded
-- Lisa asjakohased logid, veateated ja taastekstid
+### **Teatage probleemidest**
+- [GitHubi probleemid](https://github.com/Azure/azure-dev/issues/new) – veateated ja funktsioonitaotlused
+- Lisage asjakohased logid, veateated ja probleemi taasesitamise juhised
 
-### **Õpi rohkem**
+### **Lisateave**
 - [Azure Developer CLI dokumentatsioon](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure arhitektuuri keskus](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure hästi arhitektuuri raamistik](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Azure'i arhitektuurikeskus](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ---
 
-*Tehnilisi juhiseid vaadati üle: 4. november 2026. Pilveteenuste saadavust ja hinnaandmeid tuleb kontrollida teie tellimuse ja regiooni jaoks.*
+*Tehnilised juhised vaadati üle 4. novembril 2026. Pilveteenuste saadavust ja hindu tuleb kontrollida oma tellimuse ja piirkonna kohta.*
 
 ---
 
 **Navigeerimine**
-- **Eelmine õppetund**: [Glossary](glossary.md)
-- **Järgmine õppetund**: [Study Guide](study-guide.md)
+- **Eelmine õppetund**: [Sõnastik](glossary.md)
+- **Järgmine õppetund**: [Õppejuhend](study-guide.md)
 
 ---
 

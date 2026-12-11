@@ -1,56 +1,56 @@
-# azd 的開發容器與 GitHub Codespaces
+# azd 的 Dev Containers 與 GitHub Codespaces
 
 **章節導覽：**
-- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
-- **📖 本章節**: 第 1 章 - 基礎與快速開始
-- **⬅️ 上一章**: [帶來你自己的應用程式](bring-your-own-app.md)
-- **🚀 下一章**: [第 2 章：以 AI 為先的開發](../chapter-02-ai-development/README.md)
+- **📚 課程首頁**： [AZD 初學者指南](../../README.md)
+- **📖 目前章節**：第 1 章－基礎知識與快速入門
+- **⬅️ 上一章**： [自備應用程式](bring-your-own-app.md)
+- **🚀 下一章**： [第 2 章：AI 優先開發](../chapter-02-ai-development/README.md)
 
-> 2026 年 7 月已使用 `azd 1.27.1` 進行驗證。
+> 命令與設定的檢視目標：`azd 1.37.2`（2026 年 11 月）。本次檢視並未執行容器建置與 Azure 部署。
 
-## 介紹
+## 簡介
 
-在每台機器上安裝 azd、正確的語言運行環境、Docker 與 Azure CLI 是件苦差事，而這也是「我的機器能執行」的教學無法在他人機器上成功的首要原因。<strong>開發容器</strong> 透過一個描述整個工具鏈的檔案解決這問題。任何人在 VS Code 或 GitHub Codespaces 中打開專案，都能獲得完全相同的環境，且內建 azd。本課程將示範如何新增開發容器。
+在每部機器上安裝 azd、合適的語言執行環境、Docker 和 Azure CLI 是件麻煩事，而且這是導致「在我的機器上可以執行」的教學在其他人那裏失敗的首要原因。<strong>開發容器</strong>透過在檔案中描述整套工具鏈來解決這個問題。任何人在 VS Code 或 GitHub Codespaces 中開啟專案，都會取得完全相同的環境，而且已預先安裝 azd。本課程將示範如何新增開發容器。
 
 ## 學習目標
 
-完成本課程後，您將能：
-- 了解什麼是開發容器及其如何協助 azd
-- 為專案新增最簡化的 `.devcontainer/devcontainer.json`
-- 透過 Dev Container *features* 加入 azd、Azure CLI 與 Docker
+完成本課程後，你將能夠：
+- 了解開發容器是甚麼，以及它如何協助使用 azd
+- 在專案中新增最精簡的 `.devcontainer/devcontainer.json`
+- 透過 Dev Container <em>功能</em>加入 azd、Azure CLI 和 Docker
 - 在 GitHub Codespaces 或 VS Code 中開啟專案
 
 ## 學習成果
 
-完成本課程後，您將能夠：
-- 為 azd 專案撰寫 `devcontainer.json`
-- 無須手動安裝即可加入 azd 與 Azure 工具
-- 在容器或 Codespace 中執行 `azd up`
+完成本課程後，你將能夠：
+- 為 azd 專案編寫 `devcontainer.json`
+- 無需手動安裝即可加入 azd 和 Azure 工具
+- 在容器或 Codespace 內執行 `azd up`
 
 ---
 
-## 什麼是開發容器？
+## 甚麼是開發容器？
 
-開發容器是以 Docker 為基礎的開發環境，由專案中的 `.devcontainer/devcontainer.json` 檔定義。當您開啟專案時：
+開發容器是一個以 Docker 為基礎的開發環境，並以存放庫中的 `.devcontainer/devcontainer.json` 檔案定義。開啟專案時：
 
-- **VS Code**（搭配 Dev Containers 擴充套件）會建構容器並附加到它。
-- **GitHub Codespaces** 會在雲端建構相同容器，並提供您以瀏覽器為基礎的編輯器。
+- **VS Code**（搭配 Dev Containers 擴充功能）會建置容器並連接至容器。
+- **GitHub Codespaces** 會在雲端建置相同的容器，並提供以瀏覽器為基礎的編輯器。
 
-兩種方式都能讓每位貢獻者擁有完全相同的工具，不再有「你有沒有安裝 azd？」的疑難排解問題。
+無論採用哪種方式，每位貢獻者都會取得相同的工具，不必再排查「你有沒有安裝 azd？」之類的問題。
 
 ```mermaid
 graph LR
-    Repo[您的 Repo<br/>+ devcontainer.json] --> VSCode[VS Code<br/>開發容器]
-    Repo --> Codespaces[GitHub<br/>代碼空間]
+    Repo[Your Repo<br/>+ devcontainer.json] --> VSCode[VS Code<br/>Dev Containers]
+    Repo --> Codespaces[GitHub<br/>Codespaces]
     VSCode --> Env[Identical environment:<br/>azd + az + Docker]
     Codespaces --> Env
 ```
 
 ---
 
-## 第 1 步：建立 devcontainer 檔案
+## 步驟 1：建立 devcontainer 檔案
 
-在您的專案根目錄建立 `.devcontainer/devcontainer.json`：
+在專案根目錄建立 `.devcontainer/devcontainer.json`：
 
 ```json
 {
@@ -58,7 +58,7 @@ graph LR
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:latest": {},
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,23 @@ graph LR
 }
 ```
 
-每個部分的作用：
+各部分的用途：
 
-| 鍵 | 目的 |
+| 鍵 | 用途 |
 |-----|---------|
 | `image` | 容器的基礎作業系統 |
-| `features` | 預建安裝器—此處包含 Azure CLI、**azd**、Docker 以及 Node.js |
-| `customizations.vscode.extensions` | 自動安裝 azd 與 Bicep 的 VS Code 擴充套件 |
-| `forwardPorts` | 讓您的應用程式埠口暴露到瀏覽器 |
-| `postCreateCommand` | 容器建構完成後執行一次（此處為檢查命令） |
+| `features` | 預先建置的安裝程式——此處包括 Azure CLI、**azd**、Docker 和 Node.js |
+| `customizations.vscode.extensions` | 自動安裝 azd 和 Bicep VS Code 擴充功能 |
+| `forwardPorts` | 將應用程式連接埠公開至瀏覽器 |
+| `postCreateCommand` | 在容器建置後執行一次（此處用於基本檢查） |
 
-> `ghcr.io/azure/azure-dev/azd:latest` feature 是在容器中取得 azd 的官方方式。如需可重現性，請指定特定版本（例如 `azd:1.27.1`）。
+> 功能版本（`azd:0`）與已安裝的 CLI 版本不同。將功能的 `version` 選項設為 `"1.37.2"` 以固定 CLI 版本；請勿使用 CLI 版本作為功能標籤。
 
 ---
 
-## 第 2 步：根據應用程式語言選擇 Feature
+## 步驟 2：配合應用程式的語言選擇功能
 
-將 `node` feature 換成您的應用程式使用的語言：
+將 `node` 功能替換為應用程式所使用的功能：
 
 ```jsonc
 // Python project
@@ -107,54 +107,54 @@ graph LR
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-如果您的 `host` 是 `containerapp`、`aks` 或任何建立容器映像的服務，請保留 `docker-in-docker`，azd 需要 Docker 來建構與推送映像。
+在本機建置映像時，請保留 `docker-in-docker`。已設定的遠端 ACR 建置（`docker.remoteBuild: true`）是另一種選擇；僅憑主機類型，並不一定需要本機 Docker。
 
 ---
 
-## 第 3 步：開啟它
+## 步驟 3：開啟專案
 
-**在 VS Code 裡：**
-1. 安裝 **Dev Containers** 擴充套件。
+**在 VS Code 中：**
+1. 安裝 **Dev Containers** 擴充功能。
 2. 開啟專案資料夾。
-3. 在提示時點擊 <strong>重新開啟於容器中</strong>（或執行 *Dev Containers: Reopen in Container*）。
+3. 出現提示時，按一下 <strong>在容器中重新開啟</strong>（或執行 *Dev Containers: 在容器中重新開啟*）。
 
-**在 GitHub Codespaces 裡：**
-1. 將程式庫推送到 GitHub。
-2. 點選 **Code → Codespaces → 在 main 建立 codespace**。
-3. 等待容器建構完成—azd 已準備好於終端機中使用。
+**在 GitHub Codespaces 中：**
+1. 將存放庫推送至 GitHub。
+2. 按一下 **Code → Codespaces → Create codespace on main**。
+3. 等待容器建置完成——終端機中已備妥 azd。
 
 ---
 
-## 第 4 步：從容器內部署
+## 步驟 4：在容器內部署
 
-容器內已預裝 azd，故一般工作流程可以直接進行：
+容器已預先安裝 azd，因此一般工作流程可直接使用：
 
 ```bash
-azd auth login --use-device-code   # 裝置程式碼在 Codespaces 裡非常方便
+azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **為什麼用 `--use-device-code`？** 在遠端容器或 Codespace 中沒有本機瀏覽器可重定向，因此裝置碼登入是可靠方案。您會在瀏覽器分頁貼上代碼以完成登入。
+> **為甚麼使用 `--use-device-code`？** 遠端容器或 Codespace 沒有可重新導向至本機的瀏覽器，因此使用裝置代碼登入是可靠的方式。你需要將代碼貼到瀏覽器分頁中，以完成登入。
 
 ---
 
-## 常見陷阱
+## 常見問題
 
-| 陷阱 | 解決方案 |
+| 問題 | 解決方法 |
 |---------|-----|
-| `azd up` 無法建構映像 | 新增 `docker-in-docker` feature |
-| Codespaces 中瀏覽器登入掛起 | 使用 `azd auth login --use-device-code` |
-| 工具在團隊間版本不同 | 鎖定 feature 版本（例如 `azd:1.27.1`） |
-| 瀏覽器無法連線應用程式 | 將埠口加入 `forwardPorts` |
+| `azd up` 無法建置映像 | 新增 `docker-in-docker` 功能 |
+| Codespaces 中的瀏覽器登入停滯 | 使用 `azd auth login --use-device-code` |
+| 團隊成員使用的工具不一致 | 透過 azd 功能的 `version` 選項固定 CLI 版本，並固定語言執行環境版本 |
+| 無法透過瀏覽器連線至應用程式 | 將連接埠加入 `forwardPorts` |
 
 ---
 
-## 總結
+## 摘要
 
-- 開發容器讓您的 azd 工具鏈能讓所有人重現。
-- 透過 Dev Container *features* 加入 azd、Azure CLI 與 Docker。
-- 根據應用程式語言選擇對應的 feature，且容器主機需保留 `docker-in-docker`。
-- 在 Codespaces 裡執行時使用裝置碼登入。
+- 開發容器可讓所有人使用的 azd 工具鏈都具備可重現性。
+- 透過 Dev Container <em>功能</em>加入 azd、Azure CLI 和 Docker。
+- 選擇與應用程式相符的語言功能，並在容器主機中保留 `docker-in-docker`。
+- 在 Codespaces 中執行時，使用裝置代碼登入。
 
 ---
 
@@ -162,16 +162,16 @@ azd up
 
 | 方向 | 資源 |
 |-----------|----------|
-| <strong>上一章</strong> | [帶來你自己的應用程式](bring-your-own-app.md) |
-| <strong>章節首頁</strong> | [第 1 章：基礎與快速開始](README.md) |
-| <strong>下一章</strong> | [第 2 章：以 AI 為先的開發](../chapter-02-ai-development/README.md) |
+| <strong>上一章</strong> | [自備應用程式](bring-your-own-app.md) |
+| <strong>章節首頁</strong> | [第 1 章：基礎知識與快速入門](README.md) |
+| <strong>下一章</strong> | [第 2 章：AI 優先開發](../chapter-02-ai-development/README.md) |
 
 ## 📖 相關資源
 
 - [安裝與設定](installation.md)
 - [命令速查表](../../resources/cheat-sheet.md)
-- [官方開發容器規範](https://containers.dev/)
-- [azd 開發容器 feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Dev Containers 官方規格](https://containers.dev/)
+- [azd Dev Container 功能](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

@@ -1,22 +1,24 @@
 # 第2章: AIファースト開発
 
-**📚 コース**: [初心者向け AZD](../../README.md) | **⏱️ 所要時間**: ワークショップ含む4〜5時間 | **⭐ 難易度**: 中級
+**📚 コース**: [AZD初心者向け](../../README.md) | **⏱️ 所要時間**: ワークショップを含めて4～5時間 | **⭐ 難易度**: 中級
 
 ---
 
 ## 概要
 
-本章では、Azure Developer CLIとMicrosoft Foundryサービスを利用したAI搭載アプリケーションの展開に焦点を当てます。シンプルなAIチャットアプリから、ツールを備えたインテリジェントエージェントまで。
+この章では、Azure Developer CLI と Microsoft Foundry サービスを使用して、AI を活用したアプリケーションをデプロイする方法に焦点を当てます。シンプルな AI チャットアプリから、ツールを備えたインテリジェントエージェントまでを扱います。
 
-> **リリースレビュー (2026-11-04):** AI CLIガイダンスは公開されている`azd` `1.37.2`、`azure.ai.agents` `1.0.0-beta.23`、および`azure.ai.evaluations` `1.0.0-beta.2`のドキュメント/ソースと照合されました。統合ワークフローには`azd >= 1.37.0`を使用してください。評価は現在別の`azd ai eval`ネームスペースを使用しています；詳細は[リリースの変更点と移行ガイダンス](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)を参照してください。これはライブ展開の検証ではありません。
+> **Foundry GA アップデート (2026-11-09):** `microsoft.foundry` 1.0 バンドルは[一般提供](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)されています。`azd >= 1.37.0` を使用してください。評価機能は引き続き別途インストールが必要です。[ホステッドエージェントのウォークスルー](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)では、ローカルでの Agent Inspector によるテストと、リモートへのコードデプロイについて説明しています。これはドキュメントのレビューであり、実際のデプロイ検証ではありません。オプションのプレビュー機能は、それぞれ独自のステータスを維持します。
 
 ## 学習目標
 
-本章を修了すると、以下ができるようになります：
-- 事前構築されたAZDテンプレートを使ったAIアプリケーションの展開
-- AZDとMicrosoft Foundry統合の理解
-- ツールを備えたAIエージェントの設定とカスタマイズ
-- RAG（Retrieval-Augmented Generation）アプリケーションの展開
+この章を修了すると、次のことができるようになります。
+- 事前構築済みの AZD テンプレートを使用して AI アプリケーションをデプロイする
+- Microsoft Foundry と AZD の統合について理解する
+- GA バンドルをインストールし、ホステッドエージェントのソースを Foundry にデプロイする前にローカルでテストする
+- `azure.yaml`、評価アセット、新規プロジェクトと再利用プロジェクトのクリーンアップを確認する
+- ツールを備えた AI エージェントを構成し、カスタマイズする
+- RAG (検索拡張生成) アプリケーションをデプロイする
 
 ---
 
@@ -24,16 +26,18 @@
 
 | # | レッスン | 説明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry 統合](microsoft-foundry-integration.md) | AZDとFoundryサービスの接続 | 30分 |
-| 2 | [AIエージェントガイド](agents.md) | ツールを備えたインテリジェントエージェントの展開 | 45分 |
-| 3 | [AIモデルのデプロイ](ai-model-deployment.md) | AIモデルの展開と設定 | 30分 |
-| 4 | [AIワークショップ・ラボ](ai-workshop-lab.md) | 実践：テンプレートを探検し変換計画を立てる | 2〜3時間 |
+| 1 | [Microsoft Foundry の統合](microsoft-foundry-integration.md) | GA バンドル、ホステッドエージェントのローカルからクラウドへのワークフロー、評価 | 60 分 |
+| 2 | [AI エージェントガイド](agents.md) | ツールを備えたインテリジェントエージェントをデプロイする | 45 分 |
+| 3 | [AI モデルのデプロイ](ai-model-deployment.md) | AI モデルをデプロイして構成する | 30 分 |
+| 4 | [AI ワークショップラボ](ai-workshop-lab.md) | 実践: テンプレートを調べ、変換を計画する | 2～3 時間 |
 
 ---
 
 ## 🚀 クイックスタート
 
-新しい空のディレクトリでいずれかのオプションを選択してください。末尾の`.`は現在のディレクトリを初期化します；それ以外の方法では、AZDがシェルの作業ディレクトリを変更せずにサブディレクトリを作成します。
+新しい空のディレクトリで、いずれかのオプションを選択します。末尾の `.` は現在のディレクトリを初期化します。それ以外の場合、AZD はシェルの作業ディレクトリを変更せずにサブディレクトリを作成できます。
+
+<strong>GA ホステッドエージェントのコードデプロイ手順</strong>では、[ガイド付きウォークスルー](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)から始めてください。AZD 1.37.0 以降、最新の uv、Python 3.13 以降、Foundry のアクセス許可、およびモデルのクォータが必要です。以下の完全なアプリケーションテンプレートは代替手段であり、このウォークスルーの前提条件ではありません。
 
 ```bash
 # Option 1: RAG Chat Application
@@ -51,27 +55,27 @@ azd up
 
 ---
 
-## 🤖 注目のAIテンプレート
+## 🤖 注目の AI テンプレート
 
 | テンプレート | 説明 | サービス |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | 引用付きRAGチャット | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | ツールを備えたAIエージェント | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 基本的なAIチャット | OpenAI + Container Apps |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | 引用付き RAG チャット | OpenAI + AI Search |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | ツールを備えた AI エージェント | AI Agent Service |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 基本的な AI チャット | OpenAI + Container Apps |
 
 ---
 
-## 💰 コストに関する注意
+## 💰 コストへの注意
 
-これらは例示的な範囲であり、見積価格や上限ではありません。モデルトラフィック、Search/コンピュートSKU、地域、任意の機能によりこれらを超える場合があります。プロビジョニング前に、選択したサンプルの最新の価格ガイダンスを確認してください。
+これらは見積もりや上限ではなく、参考範囲です。モデルのトラフィック、Search/コンピューティングの SKU、リージョン、オプション機能によっては、これらの範囲を超えることがあります。プロビジョニングの前に、選択したサンプルの最新の価格ガイダンスを確認してください。
 
-| 環境 | 推定月額コスト |
+| 環境 | 月額費用の見積もり |
 |-------------|----------------------|
 | 開発 | $80-150 |
 | ステージング | $150-300 |
 | 本番 | $300-3,500+ |
 
-**ヒント:** テスト後は料金を避けるために`azd down`を実行してください。
+**クリーンアップ:** 確定する前に `azd down` を確認してください。新しく作成した Foundry プロジェクトの場合、リソース グループとその中のすべてが削除されます。再利用した Foundry プロジェクトの場合、プロジェクトとエージェントのリソースはそのまま残ります。不要なリソースを個別に削除するには、[ウォークスルーのクリーンアップガイダンス](microsoft-foundry-integration.md#7-clean-up-deliberately)に従ってください。
 
 ---
 
@@ -79,16 +83,16 @@ azd up
 
 | 方向 | 章 |
 |-----------|---------|
-| <strong>前へ</strong> | [第1章：基礎](../chapter-01-foundation/README.md) |
-| <strong>次へ</strong> | [第3章：設定](../chapter-03-configuration/README.md) |
-| <strong>スキップ</strong> | [第8章：生産パターン](../chapter-08-production/README.md) |
+| <strong>前へ</strong> | [第1章: 基礎](../chapter-01-foundation/README.md) |
+| <strong>次へ</strong> | [第3章: 構成](../chapter-03-configuration/README.md) |
+| <strong>スキップ先</strong> | [第8章: 本番環境のパターン](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 関連リソース
 
-- [AIのトラブルシューティング](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [本番環境におけるAIの実践](../chapter-08-production/production-ai-practices.md)
+- [AI のトラブルシューティング](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [本番環境での AI の実践](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

@@ -1,6 +1,7 @@
-# 5. Personalizar um Modelo
+# 5. Personalizar um modelo
 
-!!! tip "NO FINAL DESTE MÓDULO IRÁ SABER COMO"
+[!TIP]
+> **NO FINAL DESTE MÓDULO, SERÁ CAPAZ DE:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,17 +11,17 @@
 
 ---
 
-## 5.1 Estabelecer uma linha base
+## 5.1 Estabelecer uma linha de base
 
-Utilize o repositório inicializado [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) dos módulos anteriores. Registe a revisão do modelo, versão do AZD, ambiente selecionado, implantação do modelo e perguntas de amostra funcionais antes de alterar qualquer coisa.
+Utilize o repositório inicializado [Introdução aos agentes de IA](https://github.com/Azure-Samples/get-started-with-ai-agents) dos módulos anteriores. Registe a revisão do modelo, a versão do AZD, o ambiente selecionado, a implementação do modelo e as perguntas de exemplo que funcionam antes de alterar qualquer coisa.
 
-A amostra implementa uma aplicação de chat suportada por agente. Ela **não** se torna um sistema de retalho com dois agentes apenas definindo variáveis de ambiente ou guardando ficheiros adicionais de instruções. Agentes extra, manipuladores de ferramentas, encaminhamento, autorização e acesso a dados requerem código de aplicação.
+O exemplo implementa uma aplicação de chat baseada num agente. **Não** se transforma num sistema de retalho com dois agentes apenas por definir variáveis de ambiente ou guardar ficheiros de instruções adicionais. A inclusão de agentes, processadores de ferramentas, encaminhamento, autorização e acesso a dados requer código da aplicação.
 
-Inspecione as instruções e ferramentas do agente atualmente implantado no Foundry. Teste uma questão factual, uma questão de recuperação e uma questão que os dados de amostra não conseguem responder. Verifique as citações contra os documentos-fonte reais em vez de assumir que uma resposta fluente está correta.
+Inspecione as instruções e as ferramentas do agente atualmente implementado no Foundry. Teste uma pergunta factual, uma pergunta de recuperação de informação e uma pergunta à qual os dados de exemplo não possam responder. Verifique as citações em relação aos documentos de origem reais, em vez de presumir que uma resposta fluente está correta.
 
-## 5.2 Personalizar a recuperação do conhecimento
+## 5.2 Personalizar a recuperação de conhecimento
 
-O modelo suporta recuperação baseada em ficheiros e integração opcional com Azure AI Search. Siga o [guia atual do AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) para indexação e configuração de ferramentas.
+O modelo suporta a recuperação baseada em ficheiros e a integração opcional com o Azure AI Search. Siga o [guia atual do AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) para configurar a indexação e as ferramentas.
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -31,101 +32,103 @@ azd up
 
 Ativar o serviço é apenas uma parte da recuperação. Antes de carregar os seus próprios dados:
 
-1. Confirme que tem permissão para usar os documentos e remova informação sensível.
-2. Selecione um modelo de incorporação suportado na sua região e defina a versão compatível, tipo de implantação e dimensões do vetor.
-3. Crie/popule o índice usando o processo documentado da amostra.
-4. Configure a ferramenta de recuperação do agente para usar esse índice.
-5. Teste a recuperação, citações, autorização e comportamento quando não existir documento relevante.
+1. Confirme que tem permissão para utilizar os documentos e remova as informações confidenciais.
+2. Selecione um modelo de incorporação suportado na sua região e defina a respetiva versão compatível, o tipo de implementação e as dimensões dos vetores.
+3. Crie/preencha o índice utilizando o processo documentado do exemplo.
+4. Configure a ferramenta de recuperação do agente para utilizar esse índice.
+5. Teste a recuperação, as citações, a autorização e o comportamento quando não existe nenhum documento relevante.
 
-Não altere de `text-embedding-3-small` para um modelo de incorporação diferente sem verificar as dimensões e reconstruir/reindexar os vetores conforme necessário. Um nome como `retail-products` não é um catálogo implementado nem uma política de controlo de acesso.
+Não mude de `text-embedding-3-small` para outro modelo de incorporação sem verificar as dimensões e reconstruir/reindexar os vetores conforme necessário. Um nome como `retail-products` não corresponde a um catálogo implementado nem a uma política de controlo de acesso.
 
 ## 5.3 Rastreamento e monitorização
 
-Siga o [guia de observabilidade da amostra](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Garanta que o recurso necessário do Application Insights e a ligação já existem; se alterar definições de infraestrutura, use `azd up`.
+Siga o [guia de observabilidade do exemplo](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Certifique-se de que o recurso necessário do Application Insights e a ligação já existem; se alterar as definições da infraestrutura, utilize `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Envie um pedido de teste, depois inspecione os registos da aplicação do Container App e a vista de rastreamento do agente no Foundry. Verifique latência, chamadas de ferramentas, erros e correlação entre o pedido e o rastreamento. Não presuma que a telemetria está ligada apenas porque a implantação teve sucesso.
+Envie um pedido de teste e, em seguida, inspecione os registos da aplicação do Container App e a vista de rastreamento do agente no Foundry. Verifique a latência, as chamadas às ferramentas, os erros e a correlação entre o pedido e o rastreio. Não presuma que a telemetria está ligada apenas porque a implementação foi bem-sucedida.
 
-Mantenha `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` desativado a menos que tenha revisto explicitamente consentimentos, redação, retenção e controlos de acesso. Rastreamentos podem conter argumentos sensíveis de ferramentas ou conteúdo de documentos mesmo quando os registos de aplicação normais parecem inofensivos.
+Mantenha `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` desativado, a menos que tenha revisto explicitamente o consentimento, a redação, a retenção e os controlos de acesso. Os rastreios podem conter argumentos confidenciais de ferramentas ou conteúdo de documentos, mesmo quando os registos normais da aplicação parecem inofensivos.
 
 ## 5.4 Avaliação do agente
 
-O ponto de entrada da avaliação da amostra é agora [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), não um diretório `evals/`. A partir da raiz da amostra, use um ambiente Python que cumpra os seus requisitos documentados:
+O ponto de entrada de avaliação do exemplo é agora [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), e não um diretório `evals/`. A partir da raiz do exemplo, utilize um ambiente Python que cumpra os requisitos documentados:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Antes de correr, complete os [pré-requisitos da avaliação](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Os testes carregam configuração do `.azure/<environment>/.env` selecionado; confirme que o ambiente pretendido está selecionado. Entradas importantes incluem:
+Antes de executar, cumpra os [pré-requisitos da avaliação](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Os testes carregam a configuração do `.azure/<environment>/.env` selecionado; confirme que o ambiente pretendido está selecionado. Entre os dados de entrada importantes incluem-se:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, usando o formato requerido pela amostra atual (a versão revista usa `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, usado como implantação do modelo de juíz
+- `AZURE_EXISTING_AGENT_ID`, utilizando o formato exigido pelo exemplo atual (a versão revista utiliza `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, utilizado como implementação do modelo de avaliação
 
-Inspecione os testes para entender a escolha do avaliador, limiares, funções necessárias e custos dos modelos. Uma execução completa não é automaticamente um gate de qualidade aprovado; inspecione as pontuações, casos falhados/erros e os resultados ligados ao Foundry.
+Inspecione os testes para compreender a escolha do avaliador, os limiares, as funções necessárias e os custos dos modelos. A conclusão de uma execução não significa automaticamente que o controlo de qualidade foi aprovado; inspecione as pontuações, os casos com falhas/erros e os resultados associados no Foundry.
 
-### Extensão separada de avaliações AZD
+### Extensão de avaliações do AZD separada
 
-O teste Python acima é um **fluxo de trabalho específico da amostra**. A extensão opcional `azure.ai.evaluations` é um fluxo de trabalho diferente, com a sua própria configuração `evals/azure.eval.yaml`. É instalada separadamente, não incluída no pacote `microsoft.foundry` 1.0 geralmente disponível:
+O teste Python acima é um **fluxo de trabalho específico do exemplo**. A extensão opcional `azure.ai.evaluations` corresponde a um fluxo de trabalho diferente, com a sua própria configuração `evals/azure.eval.yaml`. É instalada separadamente e não está incluída no pacote `microsoft.foundry` 1.0 geralmente disponível:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Para uma configuração completa da extensão, veja [fluxos de trabalho e migração de avaliação](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Desde a beta.22 da extensão dos agentes, não use os comandos removidos `azd ai agent eval`. Instalar a extensão de avaliações não converte os testes Python da amostra nem cria automaticamente configurações de avaliação.
+Para obter instruções completas de configuração da extensão, consulte [fluxos de trabalho de avaliação e migração](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). A partir de agents extension beta.22, não utilize os comandos `azd ai agent eval` removidos. A instalação da extensão de avaliações não converte os testes Python do exemplo nem cria automaticamente uma configuração de avaliação.
 
-Para um exercício separado **com agente hospedado GA**, use uma pasta vazia fora da amostra deste workshop e siga o [passo a passo Foundry local para cloud](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Usa AZD 1.37.0+, o pacote `microsoft.foundry`, Python 3.13+ e uv atual. Vai inspecionar `azure.yaml`, testar localmente com Agent Inspector, implantar o código-fonte para uma compilação remota Foundry, e gerar/rever um conjunto de dados e rubric antes de configurar `azd ai eval init --name quality`. Não substitua os testes desta amostra nem presuma que instalar o pacote altera o seu modelo de alojamento.
+Para um **exercício separado com agentes alojados GA**, utilize uma pasta vazia fora do exemplo deste workshop e siga o [tutorial do Foundry do ambiente local à cloud](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Este utiliza AZD 1.37.0+, o pacote `microsoft.foundry`, Python 3.13+ e a versão atual do uv. Irá inspecionar `azure.yaml`, testar localmente com o Agent Inspector, implementar o código-fonte para uma compilação remota do Foundry e gerar/rever um conjunto de dados e uma grelha de avaliação antes de configurar `azd ai eval init --name quality`. Não substitua os testes deste exemplo nem presuma que a instalação do pacote altera o respetivo modelo de alojamento.
 
-## 5.5 Red teaming de IA e avaliação contínua
+## 5.5 Testes de intrusão de IA e avaliação contínua
 
-A amostra atual fornece [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Complete os pré-requisitos e reveja o alvo e custos pretendidos antes de executar:
+O exemplo atual disponibiliza [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Cumpra os respetivos pré-requisitos e reveja o destino pretendido e os custos antes de executar:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Use uma implantação de teste autorizada e dados sintéticos. Reveja os ataques gerados e resultados; esta varredura não estabelece que uma aplicação é segura ou está em conformidade.
+Utilize uma implementação de teste autorizada e dados sintéticos. Reveja os ataques e os resultados gerados; esta análise não comprova que uma aplicação seja segura ou esteja em conformidade.
 
-O [guia de observabilidade](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) também descreve avaliação contínua configurada na inicialização do contentor. Avalia interações reais de utilizadores, não tráfego de teste gerado, e o suporte do avaliador varia por região. Sem interações não há entradas de avaliação. Verifique a versão da amostra instalada e configuração do avaliador em vez de assumir que cada implantação tem os mesmos padrões.
+O [guia de observabilidade](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) também descreve a avaliação contínua configurada no arranque do contentor. Esta avalia interações reais dos utilizadores, não tráfego de teste gerado, e o suporte dos avaliadores varia consoante a região. Sem interações, não existem entradas de avaliação. Verifique a versão instalada do exemplo e a configuração do avaliador, em vez de presumir que todas as implementações têm as mesmas predefinições.
 
-A autenticação é separada da avaliação. Siga a configuração documentada de identidade/acesso da amostra. Não há um “fallback” documentado de autenticação básica para proteger um endpoint público.
+A autenticação é independente da avaliação. Siga a configuração documentada de identidade/acesso do exemplo. Não existe nenhuma «alternativa de autenticação básica» documentada em que possa confiar para proteger um ponto de acesso público.
 
-## 5.6 Exercício de design: personalização para retalho
+## 5.6 Exercício de conceção: personalização para o retalho
 
-!!! warning "Exercício de design, não uma implantação completada"
+> [!WARNING]
+> **Exercício de conceção, não uma implementação concluída**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Escreva um plano curto abordando:
+Escreva um plano breve que aborde:
 
 | Área | Decisão e evidências a recolher |
 |------|----------------------------------|
-| Responsabilidades do agente | Começar com um agente, ou justificar agentes separados Shopper e Loyalty e a lógica de encaminhamento |
-| Dados | Definir um catálogo/recompensas sintético e propriedade das atualizações |
-| Ferramentas | Implementar manipuladores só de leitura primeiro; especificar autorização e validação para quaisquer escritas |
-| Modelos | Escolher combinações disponíveis de modelo/versão/SKU e verificar quota; evitar provisionar modelos não usados |
-| Recuperação | Definir indexação, dimensões de incorporação, citações e controlos de acesso a nível de documento |
-| Avaliação | Adicionar respostas esperadas, questões não suportadas, uso de ferramentas, e casos de segurança com limiares explícitos |
-| Operações | Definir telemetria, orçamento de latência/erros, limites de custo e propriedade da limpeza |
+| Responsabilidades dos agentes | Comece com um agente ou justifique agentes Shopper e Loyalty separados e a lógica de encaminhamento |
+| Dados | Defina um conjunto de dados sintético de catálogo/recompensas e a responsabilidade pelas atualizações |
+| Ferramentas | Implemente primeiro processadores só de leitura; especifique a autorização e a validação para quaisquer operações de escrita |
+| Modelos | Escolha combinações de modelos/versões/SKU disponíveis e verifique a quota; evite aprovisionar modelos que não serão utilizados |
+| Recuperação | Defina a indexação, as dimensões da incorporação, as citações e os controlos de acesso ao nível do documento |
+| Avaliação | Adicione casos de respostas esperadas, perguntas sem resposta suportada, utilização de ferramentas e segurança, com limiares explícitos |
+| Operações | Defina a telemetria, os orçamentos de latência/erros, os limites de custos e a responsabilidade pela limpeza |
 
-Gravar `custom-agents/shopper-agent-instructions.md` não faz a amostra carregá-lo. Encontre o código de aplicação que cria/atualiza o agente, ligue aí as instruções revistas e verifique a versão do agente resultante antes de testar. Instruções não podem conceder acesso a dados ou ferramentas que não tenha implementado.
+Guardar `custom-agents/shopper-agent-instructions.md` não faz com que o exemplo o carregue. Localize o código da aplicação que cria/atualiza o agente, associe aí as instruções revistas e verifique a versão resultante do agente antes de testar. As instruções não podem conceder acesso a dados ou ferramentas que não tenha implementado.
 
-Aplique uma alteração de cada vez, reimplante os componentes afetados, e volte a correr as perguntas base e avaliações. Mantenha uma revisão funcional para comparação. Para inspiração de arquitetura, veja o [blueprint de retalho](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), que também não é uma aplicação de retalho completa.
+Aplique uma alteração de cada vez, volte a implementar os componentes afetados e execute novamente as perguntas da linha de base e as avaliações. Mantenha uma revisão funcional para comparação. Para se inspirar na arquitetura, consulte o [modelo de referência para o retalho](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), que também não é uma aplicação de retalho completa.
 
-!!! quote "NO FINAL DESTE LAB DEVE TER"
+> [!NOTE]
+> **NO FINAL DESTE LABORATÓRIO, DEVERÁ TER**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Continue para [Desmontagem da Infraestrutura](6-Teardown-Infrastructure.md).
+Continue para [Remover a infraestrutura](6-Teardown-Infrastructure.md).
 
 ---
 

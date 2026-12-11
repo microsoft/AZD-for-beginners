@@ -1,238 +1,244 @@
-# コマンド チートシート - 重要な AZD コマンド
+# コマンドチートシート — AZDの必須コマンド
 
-<strong>すべての章のクイックリファレンス</strong>
-- **📚 Course Home**: [AZD 入門](../README.md)
-- **📖 クイックスタート**: [第1章: 基礎 & クイックスタート](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI コマンド**: [第2章: AIファースト開発](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 上級**: [第4章: インフラストラクチャーをコードとして](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+<strong>全章クイックリファレンス</strong>
+- **📚 コースホーム**: [AZD入門](../README.md)
+- **📖 クイックスタート**: [第1章：基礎とクイックスタート](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AIコマンド**: [第2章：AIファースト開発](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 上級編**: [第4章：Infrastructure as Code](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
-## 導入
+## はじめに
 
-この総合的なチートシートは、カテゴリ別に実用例と共に整理された、最も一般的に使用される Azure Developer CLI コマンドのクイックリファレンスを提供します。開発中、トラブルシューティング中、日常的な azd プロジェクトの運用での素早い参照に最適です。
+この包括的なチートシートでは、Azure Developer CLIのよく使われるコマンドをカテゴリ別に整理し、実践的な例とともにすぐに参照できます。開発中の確認、トラブルシューティング、azdプロジェクトの日常的な運用に役立ちます。
 
 ## 学習目標
 
-このチートシートを使用することで、あなたは次のことができます:
-- 重要な Azure Developer CLI コマンドと構文に即座にアクセスする
-- 機能別のカテゴリやユースケースごとのコマンドの構成を理解する
-- 一般的な開発およびデプロイシナリオの実用的な例を参照する
-- 素早い問題解決のためのトラブルシューティングコマンドにアクセスする
-- 高度な構成とカスタマイズオプションを効率的に見つける
-- 環境管理およびマルチ環境ワークフローのコマンドを見つける
+このチートシートを使うと、次のことができるようになります。
+- Azure Developer CLIの必須コマンドと構文をすぐに確認する
+- 機能カテゴリや用途ごとのコマンド構成を理解する
+- 一般的な開発やデプロイのシナリオで使える実践例を参照する
+- 問題をすばやく解決するためのトラブルシューティングコマンドにアクセスする
+- 高度な構成やカスタマイズのオプションを効率よく見つける
+- 環境管理やマルチ環境ワークフローのコマンドを確認する
 
 ## 学習成果
 
-このチートシートを定期的に参照することで、あなたは次のことができるようになります:
-- azd コマンドをドキュメントを参照せずに自信を持って実行する
-- 適切な診断コマンドを使用して一般的な問題を迅速に解決する
-- 複数の環境とデプロイシナリオを効率的に管理する
-- 必要に応じて高度な azd 機能と構成オプションを適用する
-- 系統的なコマンドシーケンスを使用してデプロイの問題をトラブルシュートする
-- azd のショートカットやオプションを効果的に使用してワークフローを最適化する
+このチートシートを定期的に参照することで、次のことができるようになります。
+- 完全なドキュメントを参照せずに、自信を持ってazdコマンドを実行する
+- 適切な診断コマンドを使って、よくある問題をすばやく解決する
+- 複数の環境やデプロイシナリオを効率よく管理する
+- 必要に応じてazdの高度な機能や構成オプションを適用する
+- 体系的なコマンド手順でデプロイの問題をトラブルシューティングする
+- azdのショートカットやオプションを効果的に使ってワークフローを最適化する
 
-## 入門コマンド
+## 開始時に使うコマンド
 
 ### 認証
 ```bash
-# AZDを使ってAzureにログイン
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLIにログイン（AZDは内部でこれを使用します）
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# 現在のアカウントを確認
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# 既定のサブスクリプションを設定
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZDからログアウト
+# Logout from AZD
 azd auth logout
 
-# Azure CLIからログアウト
+# Logout from Azure CLI
 az logout
 ```
 
 ### プロジェクトの初期化
 ```bash
-# 利用可能なテンプレートを参照
+# Browse available templates
 azd template list
 
-# テンプレートから初期化
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# 現在のディレクトリに初期化
+# Initialize in current directory
 azd init .
 
-# カスタム名で初期化
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## コアデプロイコマンド
+## 主要なデプロイコマンド
 
-### 完全なデプロイワークフロー
+### デプロイの一連の手順
 ```bash
-# すべてをデプロイする（プロビジョニング + デプロイ）
+# Deploy everything (provision + deploy)
 azd up
 
-# 確認プロンプトを無効にしてデプロイする
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# 特定の環境にデプロイする
+# Deploy to specific environment
 azd up --environment production
 
-# カスタムパラメータを指定してデプロイする
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### インフラのみ
+### インフラストラクチャのみ
 ```bash
-# Azure リソースをプロビジョニングする
+# Provision Azure resources
 azd provision
 
-# 🧪 インフラの変更をプレビューする
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# どのリソースが作成/変更/削除されるかをドライランで表示する
-# 'terraform plan' や 'bicep what-if' に似ており、安全に実行でき、変更は適用されない
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
 ### アプリケーションのみ
 ```bash
-# アプリケーションコードをデプロイする
+# Deploy application code
 azd deploy
 
-# 特定のサービスをデプロイする
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# すべてのサービスをデプロイする
+# Deploy all services
 azd deploy --all
 ```
 
-### ビルドとパッケージ
+### ビルドとパッケージ化
 ```bash
-# アプリケーションの依存関係を復元（ダウンロード）する
+# Restore (download) application dependencies
 azd restore
 
-# 特定のサービスを復元する
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# デプロイせずにデプロイ可能なアーティファクトをビルドする
+# Build a deployable artifact without deploying
 azd package
 
-# 特定のサービスをビルドする
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** はアプリの依存関係 (npm、pip、NuGet、Maven など) をダウンロードします。`azd package` と `azd deploy` の実行中に自動的に実行されるため、通常は直接呼び出すことはほとんどありません — CI キャッシュをウォームアップする、またはその後オフラインで作業するために事前に依存関係を取得する目的で手動で実行します。
+> **`azd restore`** アプリの依存関係をダウンロードします (npm、pip、NuGet、Mavenなど)。これは次の処理中に自動的に実行されます `azd package` および `azd deploy`のため、通常は直接呼び出す必要はありません。依存関係を事前に取得するには手動で実行します (たとえば、CIキャッシュを準備したり、その後オフラインで作業したりする場合です).
 
-> **`azd package`** はデプロイ可能なアーティファクト（コンテナ イメージや zip）を **Azure にプッシュせずに** 作成します。単独で使用してビルドが成功することを検証したり、出力を検査したり、後で別のプロセスがデプロイするアーティファクトを生成したりできます。`azd deploy` は自動的にパッケージ化を行うため、デプロイせずにアーティファクトだけが必要な場合にのみ `azd package` を使用します。
+> **`azd package`** アプリケーションサービスをデプロイせずに、デプロイ可能な成果物を準備します。動作は言語やホストによって異なります。コンテナのパッケージ化ではAzureのリモートビルドを使用してイメージをレジストリに公開する場合があるため、必ずしもオフラインで実行できるとは限らず、Azureへの書き込みが発生しないとも限りません。 `azd deploy` 自動的にパッケージ化できます。成果物やビルド確認が必要な場合は、別途パッケージ化の手順を使用してください。
 
 
 ## 🌍 環境管理
 
-### 環境操作
+### 環境の操作
 ```bash
-# すべての環境を一覧表示
+# List all environments
 azd env list
 
-# 新しい環境を作成
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# 環境を選択
+# Select environment
 azd env select production
 
-# 利用可能な環境を表示
+# Show available environments
 azd env list
 
-# 環境の状態を更新
+# Refresh environment state
 azd env refresh
 ```
 
 ### 環境変数
 ```bash
-# 環境変数を設定する
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# 環境変数を取得する
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# すべての環境変数を一覧表示する
+# List all environment variables
 azd env get-values
 
-# 環境変数を削除する
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ 設定コマンド
+環境ファイルは平文です。 `azd env set` シークレットの保存先として扱わないでください。必要に応じて、Key Vault参照またはマネージドIDを使用してください。
 
-### グローバル設定
+## ⚙️ 構成コマンド
+
+### グローバル構成
 ```bash
-# すべての設定を一覧表示
+# List all configuration
 azd config show
 
-# グローバルの既定値を設定
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# 設定を削除
+# Remove configuration
 azd config unset defaults.location
 
-# すべての設定をリセット
+# Reset all configuration
 azd config reset
 ```
 
-### プロジェクト設定
+### プロジェクト構成
 ```bash
-# azure.yaml を検証する
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# プロジェクト情報を表示する
+# Show project information
 azd show
 
-# サービスのエンドポイントを取得する
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 モニタリングと診断
+## 📊 監視と診断
 
 ### 監視ダッシュボード
 ```bash
-# Azure ポータルの監視ダッシュボードを開く
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights のライブメトリクスを開く
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights のログブレードを開く
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights の概要を開く
+# Open Application Insights overview
 azd monitor --overview
 ```
 
+Application Insightsはテンプレートで構成する必要があります。AZDのLive Metricsオプションは現在、Pythonアプリケーションではサポートされていません。代わりに概要、ログ、またはサンプルで説明されているトレース手順を使用してください。
+
 ### コンテナログの表示
 ```bash
-# Azure CLI でログを表示する（Container Apps 用）
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# ログをリアルタイムで追跡する
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure ポータルからログを表示する
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### Log Analytics クエリ
+### Log Analyticsクエリ
 ```bash
-# Azure ポータルから Log Analytics にアクセス
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI を使用してログをクエリする
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
@@ -242,148 +248,208 @@ az monitor log-analytics query \
 
 ### クリーンアップ
 ```bash
-# すべての Azure リソースを削除する
+# Remove all Azure resources
 azd down
 
-# 確認なしで強制削除する
+# Force delete without confirmation
 azd down --force
 
-# ソフト削除されたリソースを完全に消去する
+# Purge soft-deleted resources
 azd down --purge
 
-# クリーンアップを完了する
+# Complete cleanup
 azd down --force --purge
 ```
 
 ### 更新
 ```bash
-# azd の更新を確認する
+# Check for azd updates
 azd version
 
-# 現在のバージョンを取得する
+# Get current version
 azd version
 
-# 現在の構成を表示する
+# View current configuration
 azd config show
 ```
 
 ## 🔧 高度なコマンド
 
-### パイプラインと CI/CD
+### パイプラインとCI/CD
 ```bash
-# GitHub Actions を設定する
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOps を設定する
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# パイプラインの構成を表示する
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### インフラ管理
+### インフラストラクチャの管理
 ```bash
-# インフラストラクチャのテンプレートを生成する
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 インフラのプレビューと計画
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# デプロイせずにインフラのプロビジョニングをシミュレートする
-# Bicep/Terraform テンプレートを解析して以下を表示する:
-# - 追加されるリソース（緑 +）
-# - 変更されるリソース（黄色 ~）
-# - 削除されるリソース（赤 -）
-# 実行しても安全です - Azure 環境に実際の変更は加えられません
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml からインフラを合成する
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ### プロジェクト情報
 ```bash
-# プロジェクトのステータスとエンドポイントを表示
+# Show project status and endpoints
 azd show
 
-# プロジェクトの詳細情報をJSONで表示
+# Show detailed project info as JSON
 azd show --output json
 
-# サービスのエンドポイントを取得
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI と拡張コマンド
+## 🤖 AIと拡張機能のコマンド
 
-### AZD 拡張
+### AZD拡張機能
+
+Foundry GAリファレンスを2026-11-09に更新： `microsoft.foundry` bundle 1.0は [2026年11月5日](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)に発表されました。 `azd >= 1.37.0`を使用してください。コンポーネントはそれぞれ独立したバージョンで管理され、プレビュー機能はそれぞれ独自のステータスを維持します。
+
 ```bash
-# 利用可能なすべての拡張機能を一覧表示する（AIを含む）
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry agents 拡張機能をインストールする
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# agent skills 拡張機能をインストールする（プレビュー）
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry connections 拡張機能をインストールする（プレビュー）
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# fine-tuning 拡張機能をインストールする
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# custom models 拡張機能をインストールする
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# インストールされているすべての拡張機能をアップグレードする
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI エージェントコマンド
+このbundleには、評価、データセット、ファインチューニング、カスタムモデルは含まれません。個々のコア拡張機能のインストールは引き続きサポートされています。 [GAホスト型エージェントのチュートリアル](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) には、Python 3.13以降、最新のuv、権限、モデルクォータを備えた実行可能なサンプルがあります。
+
+### AIエージェントコマンド
 ```bash
-# マニフェストからエージェントプロジェクトを初期化する
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# 特定のFoundryプロジェクトを指定する
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# エージェントのソースディレクトリを指定する
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# ホスティングターゲットを選択する
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# デプロイ済みエージェントをテストする（レイテンシと初回バイト到達時間（TTFB）を表示）
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# ライブエンドポイントの構成を表示する
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# 評価用データセットを生成し、エージェントを最適化する
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# コードベースのホストされたエージェントのデプロイ済みソースをダウンロードする
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# ホストされたエージェントとその全バージョンを削除する（--force はアクティブなセッションを終了させる）
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
-### MCP サーバー（アルファ）
+`--template`/`-t` 非推奨の `--manifest`/`-m` 表記に置き換わります。従来のマニフェストは移行が必要です。現在、agent-init `--host containerapp` オプションはありません。マネージドハーネス、音声、長時間実行のプレビュー機能には、それぞれ個別のシェル/CI環境でのオプトイン設定が必要です。 [AI CLIリファレンス](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+を参照してください。ローカルテストでもAzureモデルのデプロイを使用するため、料金が発生します。クリーンアップでは、 `azd down` 新規作成したFoundryプロジェクトのリソースグループを削除しますが、既存プロジェクトのリソースはそのまま残ります。自分が所有するリソースのうち不要なものだけを別途削除してください。
+
+### AI評価と最適化
 ```bash
-# プロジェクト用のMCPサーバーを起動する
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22では、従来の評価コマンドが `azd ai eval` に置き換えられました `azure.ai.evaluations`。新しい評価構成ではcamelCase形式のキーを使います。最適化の `--config` には、単独の最適化APIリクエストを指定します。 <strong>ではなく</strong> 従来の `eval.yaml` または新しい `azure.eval.yaml`を使用してください。評価設定の再利用には `--eval`/`--eval-config` を使います。 [評価の設定](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) と [最適化の移行](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### FoundryのCI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+ランナー部分は、完全なワークフローではありません。レビュー済みの評価設定とシークレットではないアセットをコミットし、データセットへのアクセス権を付与し、/評価者に/モデルへのアクセス権を付与して、ステージごとに環境を使用してください。 [認証を含むCI/CDの例](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### MCPサーバー (アルファ)
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# MCP操作に関するツールの同意を管理する
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### インフラ生成
+### インフラストラクチャの生成
 ```bash
-# プロジェクト定義からIaCファイルを生成する
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yamlからインフラを合成する
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
@@ -392,56 +458,53 @@ azd infra synth
 
 ### 開発ワークフロー
 ```bash
-# 新しいプロジェクトを開始する
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# 開発環境にデプロイする
+# Deploy to development
 azd env new dev
 azd up
 
-# 変更を加えて再デプロイする
+# Make changes and redeploy
 azd deploy
 
-# モニタリングダッシュボードを開く
+# Open monitoring dashboard
 azd monitor --live
 ```
 
 ### マルチ環境ワークフロー
 ```bash
-# 環境をセットアップする
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# 開発環境へデプロイする
+# Deploy to dev
 azd env select dev
 azd up
 
-# テストしてステージングへプロモートする
+# Test and promote to staging
 azd env select staging
 azd up
 
-# 本番環境にデプロイする
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### トラブルシューティングワークフロー
+### トラブルシューティングのワークフロー
 ```bash
-# デバッグモードを有効にする
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# デプロイ状況を確認する
-azd show
-
-# 設定を検証する
+# Validate configuration
 azd config show
 
-# ログ用の監視ダッシュボードを開く
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# リソースの状態を確認する
+# Check resource status
 azd show --output json
 ```
 
@@ -449,186 +512,179 @@ azd show --output json
 
 ### デバッグ情報
 ```bash
-# デバッグ出力を有効にする
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# 出力を見やすくするためにテレメトリを無効にする
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# 現在の構成を確認する
+# Check current configuration
 azd config show
 
-# 認証状態を確認する
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
-### テンプレートデバッグ
+### テンプレートのデバッグ
 ```bash
-# 利用可能なテンプレートを詳細とともに一覧表示する
+# List available templates with details
 azd template list --output json
 
-# テンプレート情報を表示する
+# Show template information
 azd template show <template-name>
 
-# init を実行する前にテンプレートを検証する
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 ファイルとディレクトリコマンド
+## 📁 ファイルとディレクトリのコマンド
 
 ### プロジェクト構成
 ```bash
-# 現在のディレクトリ構造を表示
+# Show current directory structure
 tree /f  # Windows
 find . -type f  # Linux/macOS
 
-# azd プロジェクトのルートへ移動
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd の設定ディレクトリを表示
-echo $AZD_CONFIG_DIR  # 通常は ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 出力フォーマット
+## 🎨 出力形式
 
-### JSON 出力
+### JSON出力
 ```bash
-# スクリプト用にJSON出力を取得する
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jqで解析する
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
 ### テーブル出力
 ```bash
-# 表形式に整形
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# デプロイ済みのサービスを表示
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 よく使うコマンド組み合わせ
+## 🔧 よく使うコマンドの組み合わせ
 
-### ヘルスチェックスクリプト
+### ヘルスチェックのスクリプト
 ```bash
 #!/bin/bash
-# 簡易ヘルスチェック
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### デプロイ検証
+### デプロイの検証
 ```bash
 #!/bin/bash
-# デプロイ前の検証
+# Pre-deployment validation
 azd show
-azd provision --preview  # デプロイ前に変更をプレビューする
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### 環境比較
+### 環境の比較
 ```bash
 #!/bin/bash
-# 環境を比較する
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### リソースクリーンアップスクリプト
+### リソースクリーンアップのスクリプト
 ```bash
 #!/bin/bash
-# 古い環境をクリーンアップする
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
 ## 📝 環境変数
 
 ### よく使う環境変数
 ```bash
-# Azure の構成
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD の構成
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# アプリケーションの構成
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 緊急コマンド
+## 🚨 緊急時のコマンド
 
 ### クイック修正
 ```bash
-# 認証をリセット
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# 環境を強制的にリフレッシュ
+# Force refresh environment
 azd env refresh
 
-# すべてのサービスを再デプロイ
+# Redeploy all services
 azd deploy
 
-# デプロイ状況を確認
+# Check deployment status
 azd show --output json
 ```
 
 ### 復旧コマンド
 ```bash
-# デプロイ失敗からの復旧 — クリーンして再デプロイ
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# インフラのみ再プロビジョニング
+# Reprovision infrastructure only
 azd provision
 
-# アプリケーションのみ再デプロイ
+# Redeploy application only
 azd deploy
 ```
 
 ## 💡 プロのヒント
 
-### 作業を速めるエイリアス
+### ワークフローを効率化するエイリアス
 ```bash
-# あなたの .bashrc または .zshrc に追加してください
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### 関数ショートカット
+### 関数のショートカット
 ```bash
-# 素早い環境切り替え
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# 監視付きの迅速なデプロイ
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# 環境の状態
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -639,44 +695,44 @@ azd-status() {
 
 ## 📖 ヘルプとドキュメント
 
-### ヘルプの取得
+### ヘルプの利用
 ```bash
-# 一般的なヘルプ
+# General help
 azd --help
 azd help
 
-# コマンド固有のヘルプ
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# バージョンとビルド情報を表示
+# Show version and build info
 azd version
 azd version --output json
 ```
 
 ### ドキュメントへのリンク
 ```bash
-# ブラウザでドキュメントを開く
+# Open documentation in browser
 azd docs
 
-# テンプレートのドキュメントを表示
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-<strong>ヒント</strong>: このチートシートをブックマークし、`Ctrl+F` を使って必要なコマンドを素早く見つけてください！
+<strong>ヒント</strong>: このチートシートをブックマークして、 `Ctrl+F` 必要なコマンドをすばやく見つけるために活用してください!
 
 ---
 
 <strong>ナビゲーション</strong>
-- <strong>前のレッスン</strong>: [事前チェック](../docs/pre-deployment/preflight-checks.md)
+- <strong>前のレッスン</strong>: [事前チェック](../docs/chapter-06-pre-deployment/preflight-checks.md)
 - <strong>次のレッスン</strong>: [用語集](glossary.md)
 
 ---
 
-> **💡 エディタで Azure コマンドのヘルプが欲しいですか？** `npx skills add microsoft/github-copilot-for-azure` で [Microsoft Azure Agent スキル](https://skills.sh/microsoft/github-copilot-for-azure) をインストールしてください — AI、Foundry、デプロイ、診断などの 37 のスキルが含まれます。
+> **💡 Azureコマンドのヘルプをエディターで利用したいですか?** 次をインストールしてください： [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) 。 `npx skills add microsoft/github-copilot-for-azure` AI、Foundry、デプロイ、診断などに対応する37のスキルを利用できます。
 
 ---
 

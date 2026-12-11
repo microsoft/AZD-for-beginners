@@ -1,221 +1,26 @@
-# 4. 템플릿 구성하기
+# 4. 템플릿 구성
 
-!!! tip "이 모듈이 끝날 때쯤 여러분은 다음을 할 수 있을 것입니다"
+> [!TIP]
+> **이 모듈을 마치면 다음을 할 수 있습니다:**
 
-    - [ ] `azure.yaml` 의 목적 이해하기
-    - [ ] `azure.yaml` 의 구조 이해하기
-    - [ ] azd 라이프사이클 `hooks` 의 가치 이해하기
-    - [ ] **랩 4:** 환경 변수 탐색 및 수정
-
----
-
-!!! prompt "`azure.yaml` 파일은 무엇을 하나요? 코드 블록을 사용하여 한 줄씩 설명하세요"
-
-      `azure.yaml` 파일은 <strong>Azure Developer CLI(azd)의 구성 파일</strong>입니다. 이 파일은 애플리케이션이 Azure에 어떻게 배포되어야 하는지, 인프라, 서비스, 배포 후크 및 환경 변수를 포함하여 정의합니다.
+    - [ ] Explain the purpose and structure of `azure.yaml`
+    - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
+    - [ ] Configure the selected environment using inputs supported by the template
+    - [ ] **Lab 4:** Review a configuration change before provisioning it
 
 ---
 
-## 1. 목적 및 기능
+## 1. 실제 템플릿부터 시작하기
 
-이 `azure.yaml` 파일은 AI 에이전트 애플리케이션을 위한 **배포 설계도** 역할을 하며 다음을 수행합니다:
+다음을 엽니다 [`azure.yaml` AI 에이전트 시작하기의](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) 초기화한 저장소에서. 업스트림 템플릿은 이 워크숍과 별개로 변경될 수 있습니다. 다음 **발췌 내용은** 2026년 11월 4일에 확인한 것입니다. 전체 파일을 대체하지는 않습니다:
 
-1. 배포 전에 **환경을 검증**
-2. **Azure AI 서비스** (AI 허브, AI 프로젝트, 검색 등) 프로비저닝
-3. Python 애플리케이션을 Azure 컨테이너 앱에 <strong>배포</strong>
-4. 채팅과 임베딩 기능을 위한 **AI 모델 구성**
-5. AI 애플리케이션에 대한 **모니터링 및 추적 설정**
-6. **신규 및 기존** Azure AI 프로젝트 시나리오를 모두 처리
-
-이 파일은 적절한 검증, 프로비저닝 및 배포 후 구성을 통해 완전한 AI 에이전트 솔루션을 **한 명령어 배포**(`azd up`)할 수 있게 합니다.
-
-??? info "확장하여 보기: `azure.yaml`"
-
-      `azure.yaml` 파일은 Azure Developer CLI가 이 AI 에이전트 애플리케이션을 Azure에 배포하고 관리하는 방법을 정의합니다. 한 줄씩 살펴보겠습니다.
-
-      ```yaml title="" linenums="0"
-
-      # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-      # TODO: do we need hooks? 
-      # TODO: do we need all of the variables?
-
-      name: azd-get-started-with-ai-agents
-      metadata:
-      template: azd-get-started-with-ai-agents@1.0.2
-      requiredVersions:
-      azd: ">=1.14.0"
-
-      hooks:
-      preup:
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-            interactive: true
-            continueOnError: false
-      windows:
-            shell: pwsh
-            run: ./scripts/validate_env_vars.ps1
-            interactive: true
-            continueOnError: false      
-      postprovision:
-      windows:
-            shell: pwsh
-            run: ./scripts/write_env.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-            continueOnError: true
-            interactive: true
-      postdeploy:
-      windows:
-            shell: pwsh
-            run: ./scripts/postdeploy.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-            continueOnError: true
-            interactive: true
-      services:
-      api_and_frontend:
-      project: ./src
-      language: py
-      host: containerapp
-      docker:
-            image: api_and_frontend
-            remoteBuild: true
-      pipeline:
-      variables:
-      - AZURE_RESOURCE_GROUP
-      - AZURE_AIHUB_NAME
-      - AZURE_AIPROJECT_NAME
-      - AZURE_AISERVICES_NAME
-      - AZURE_SEARCH_SERVICE_NAME
-      - AZURE_APPLICATION_INSIGHTS_NAME
-      - AZURE_CONTAINER_REGISTRY_NAME
-      - AZURE_KEYVAULT_NAME
-      - AZURE_STORAGE_ACCOUNT_NAME
-      - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-      - USE_CONTAINER_REGISTRY
-      - USE_APPLICATION_INSIGHTS
-      - USE_AZURE_AI_SEARCH_SERVICE
-      - AZURE_AI_AGENT_NAME
-      - AZURE_AI_AGENT_ID
-      - AZURE_AI_AGENT_DEPLOYMENT_NAME
-      - AZURE_AI_AGENT_DEPLOYMENT_SKU
-      - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-      - AZURE_AI_AGENT_MODEL_NAME
-      - AZURE_AI_AGENT_MODEL_FORMAT
-      - AZURE_AI_AGENT_MODEL_VERSION
-      - AZURE_AI_EMBED_DEPLOYMENT_NAME
-      - AZURE_AI_EMBED_DEPLOYMENT_SKU
-      - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-      - AZURE_AI_EMBED_MODEL_NAME
-      - AZURE_AI_EMBED_MODEL_FORMAT
-      - AZURE_AI_EMBED_MODEL_VERSION
-      - AZURE_AI_EMBED_DIMENSIONS
-      - AZURE_AI_SEARCH_INDEX_NAME
-      - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-      - AZURE_EXISTING_AIPROJECT_ENDPOINT
-      - AZURE_EXISTING_AGENT_ID
-      - ENABLE_AZURE_MONITOR_TRACING
-      - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-      ```
-
----
-
-## 2. 파일 해체하기
-
-파일을 섹션별로 나누어 무엇을 하는지, 그리고 그 이유를 살펴보겠습니다.
-
-### 2.1 **헤더 및 스키마 (1-3)**
-
-```yaml title="" linenums="0"
+```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-```
-
-- **1행**: IDE 지원과 인텔리센스를 위한 YAML 언어 서버 스키마 검증 제공
-
-### 2.2 프로젝트 메타데이터 (5-10)
-
-```yaml title="" linenums="0"
 name: azd-get-started-with-ai-agents
 metadata:
-  template: azd-get-started-with-ai-agents@1.0.2
+  template: azd-get-started-with-ai-agents@2.5.0
 requiredVersions:
   azd: ">=1.14.0"
-```
-
-- **5행**: Azure Developer CLI에서 사용하는 프로젝트 이름 정의
-- **6-7행**: 버전 1.0.2 템플릿을 기반으로 함 지정
-- **8-9행**: Azure Developer CLI 버전 1.14.0 이상 필요
-
-### 2.3 배포 후크 (11-40)
-
-```yaml title="" linenums="0"
-hooks:
-  preup:
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-      interactive: true
-      continueOnError: false
-    windows:
-      shell: pwsh
-      run: ./scripts/validate_env_vars.ps1
-      interactive: true
-      continueOnError: false      
-```
-
-- **11-20행**: **배포 전 후크** - `azd up` 실행 전에 수행
-
-      - Unix/Linux: 검증 스크립트를 실행 가능 상태로 만들고 실행
-      - Windows: PowerShell 검증 스크립트 실행
-      - 둘 다 대화형이며 실패 시 배포 중지
-
-```yaml  title="" linenums="0"
-  postprovision:
-    windows:
-      shell: pwsh
-      run: ./scripts/write_env.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-      continueOnError: true
-      interactive: true
-```
-- **21-30행**: **프로비저닝 후 후크** - Azure 리소스 생성 후 실행
-
-  - 환경 변수 작성 스크립트 실행
-  - 스크립트 실패 시에도 계속 진행 (`continueOnError: true`)
-
-```yaml title="" linenums="0"
-  postdeploy:
-    windows:
-      shell: pwsh
-      run: ./scripts/postdeploy.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-      continueOnError: true
-      interactive: true
-```
-- **31-40행**: **배포 후 후크** - 애플리케이션 배포 후 실행
-
-  - 최종 설정 스크립트 실행
-  - 스크립트 실패 시에도 계속 진행
-
-### 2.4 서비스 구성 (41-48)
-
-이 구성은 배포할 애플리케이션 서비스를 설정합니다.
-
-```yaml title="" linenums="0"
 services:
   api_and_frontend:
     project: ./src
@@ -226,162 +31,110 @@ services:
       remoteBuild: true
 ```
 
-- **42행**: "api_and_frontend"라는 서비스 정의
-- **43행**: 소스 코드가 있는 `./src` 디렉터리 지정
-- **44행**: Python 프로그래밍 언어 명시
-- **45행**: Azure 컨테이너 앱 호스팅 사용
-- **46-48행**: 도커 구성
+- `name` AZD 프로젝트를 식별하고 `metadata.template` 템플릿 버전을 기록합니다.
+- `requiredVersions.azd` 템플릿의 최소 요구 사항이지, 오래된 CLI를 계속 사용하라는 권장 사항은 아닙니다. 현재 지원되는 AZD 릴리스를 사용하세요.
+- `services` 애플리케이션 배포 대상을 정의합니다. 이 템플릿은 Python API와 프런트엔드를 하나의 Container Apps 서비스로 배포합니다.
+- `project` 을 기준으로 한 상대 경로이며 `azure.yaml`.
+- `remoteBuild` 원격 컨테이너 빌드를 요청합니다. 사용자 ID에는 여전히 필수 Azure 권한이 필요합니다.
 
-      - "api_and_frontend" 이미지를 사용
-      - 도커 이미지를 Azure에서 원격으로 빌드 (로컬 아님)
+템플릿의 Bicep 파일은 `infra/`에 있으며, `services` 목록만으로는 Microsoft Foundry, 모델 배포, 스토리지, 선택적 AI Search와 같은 리소스를 모두 파악할 수 없습니다.
 
-### 2.5 파이프라인 변수 (49-76)
+## 2. 수명 주기 후크 이해하기
 
-이는 자동화를 위한 CI/CD 파이프라인에서 `azd` 실행을 돕는 변수들입니다.
+의 `hooks` 섹션과 참조된 스크립트를 살펴본 후 템플릿을 실행하세요. 검토한 버전에는 다음이 포함됩니다:
 
-```yaml title="" linenums="0"
-pipeline:
-  variables:
-    - AZURE_RESOURCE_GROUP
-    - AZURE_AIHUB_NAME
-    - AZURE_AIPROJECT_NAME
-    - AZURE_AISERVICES_NAME
-    - AZURE_SEARCH_SERVICE_NAME
-    - AZURE_APPLICATION_INSIGHTS_NAME
-    - AZURE_CONTAINER_REGISTRY_NAME
-    - AZURE_KEYVAULT_NAME
-    - AZURE_STORAGE_ACCOUNT_NAME
-    - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-    - USE_CONTAINER_REGISTRY
-    - USE_APPLICATION_INSIGHTS
-    - USE_AZURE_AI_SEARCH_SERVICE
-    - AZURE_AI_AGENT_NAME
-    - AZURE_AI_AGENT_ID
-    - AZURE_AI_AGENT_DEPLOYMENT_NAME
-    - AZURE_AI_AGENT_DEPLOYMENT_SKU
-    - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-    - AZURE_AI_AGENT_MODEL_NAME
-    - AZURE_AI_AGENT_MODEL_FORMAT
-    - AZURE_AI_AGENT_MODEL_VERSION
-    - AZURE_AI_EMBED_DEPLOYMENT_NAME
-    - AZURE_AI_EMBED_DEPLOYMENT_SKU
-    - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-    - AZURE_AI_EMBED_MODEL_NAME
-    - AZURE_AI_EMBED_MODEL_FORMAT
-    - AZURE_AI_EMBED_MODEL_VERSION
-    - AZURE_AI_EMBED_DIMENSIONS
-    - AZURE_AI_SEARCH_INDEX_NAME
-    - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-    - AZURE_EXISTING_AIPROJECT_ENDPOINT
-    - AZURE_EXISTING_AGENT_ID
-    - ENABLE_AZURE_MONITOR_TRACING
-    - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-```
+| 후크 | 용도 | 중요 동작 |
+|------|---------|--------------------|
+| `preup` | 다음 단계 전에 템플릿 환경 입력을 검증합니다 `up` 워크플로 | 플랫폼별 셸 스크립트는 실패 시 워크플로를 중단할 수 있습니다 |
+| `postdeploy` | 애플리케이션 배포 후 템플릿별 설정을 실행합니다 | 을 살펴보고 `continueOnError` 스크립트 출력을 확인하세요. 배포가 성공했다고 해서 모든 설정 작업이 성공한 것은 아닙니다 |
 
-이 섹션은 **배포 중에 사용하는** 환경 변수를 범주별로 정의합니다:
+이 버전에는 이전 워크숍 자료에 나오는 오래된 <strong>이</strong> 포함되어 있지 `postprovision` / `write_env` 않습니다. 더는 존재하지 않는 스크립트에 대한 후크 참조를 복사하지 마세요.
 
-- **Azure 리소스 이름 (51-60행)**:
-      - 리소스 그룹, AI 허브, AI 프로젝트 등 핵심 Azure 서비스 이름
-- **기능 플래그 (61-63행)**:
-      - 특정 Azure 서비스 활성화/비활성화 여부를 나타내는 불리언 변수
-- **AI 에이전트 구성 (64-71행)**:
-      - 메인 AI 에이전트의 이름, ID, 배포 설정, 모델 상세 정보
-- **AI 임베딩 구성 (72-79행)**:
-      - 벡터 검색을 위한 임베딩 모델 구성
-- **검색 및 모니터링 (80-84행)**:
-      - 검색 인덱스 이름, 기존 리소스 ID, 모니터링 및 추적 설정
+후크 키는 수명 주기 이벤트를 선택하고, `posix` 및 `windows` 은 플랫폼별 구현을 선택합니다. `shell`, `run`, `interactive`, 그리고 `continueOnError` 는 실행을 제어합니다. 이 스크립트는 사용자 권한으로 실행되므로 애플리케이션 코드와 마찬가지로 검토하세요.
 
----
+전체 수명 주기는 [AZD 후크 설명서](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) 를 참조하세요.
 
-## 3. 환경 변수 알아보기
-다음 환경 변수는 배포 구성과 동작을 제어하며, 주요 목적별로 정리되어 있습니다. 대부분의 변수는 합리적인 기본값을 가지고 있지만, 특정 요구 사항이나 기존 Azure 리소스에 맞게 사용자 정의할 수 있습니다.
+## 3. 환경 입력이 인프라에 전달되는 과정 추적하기
 
-### 3.1 필수 변수
+초기화된 샘플 저장소에서 다음 명령을 실행하세요:
 
-```bash title="" linenums="0"
-# 핵심 Azure 구성
-AZURE_ENV_NAME                    # 환경 이름(리소스 이름 지정에 사용)
-AZURE_LOCATION                    # 배포 지역
-AZURE_SUBSCRIPTION_ID             # 대상 구독
-AZURE_RESOURCE_GROUP              # 리소스 그룹 이름
-AZURE_PRINCIPAL_ID                # RBAC를 위한 사용자 주체
-
-# 리소스 이름(명시하지 않으면 자동 생성)
-AZURE_AIHUB_NAME                  # Microsoft Foundry 허브 이름
-AZURE_AIPROJECT_NAME              # AI 프로젝트 이름
-AZURE_AISERVICES_NAME             # AI 서비스 계정 이름
-AZURE_STORAGE_ACCOUNT_NAME        # 스토리지 계정 이름
-AZURE_CONTAINER_REGISTRY_NAME     # 컨테이너 레지스트리 이름
-AZURE_KEYVAULT_NAME               # 키 볼트 이름(사용 시)
-```
-
-### 3.2 모델 구성
-```bash title="" linenums="0"
-# 채팅 모델 구성
-AZURE_AI_AGENT_MODEL_NAME         # 기본값: gpt-4.1-mini
-AZURE_AI_AGENT_MODEL_FORMAT       # 기본값: OpenAI (또는 Microsoft)
-AZURE_AI_AGENT_MODEL_VERSION      # 기본값: 사용 가능한 최신 버전
-AZURE_AI_AGENT_DEPLOYMENT_NAME    # 채팅 모델 배포 이름
-AZURE_AI_AGENT_DEPLOYMENT_SKU     # 기본값: 표준
-AZURE_AI_AGENT_DEPLOYMENT_CAPACITY # 기본값: 80 (TPM 단위 천)
-
-# 임베딩 모델 구성
-AZURE_AI_EMBED_MODEL_NAME         # 기본값: text-embedding-3-small
-AZURE_AI_EMBED_MODEL_FORMAT       # 기본값: OpenAI
-AZURE_AI_EMBED_MODEL_VERSION      # 기본값: 사용 가능한 최신 버전
-AZURE_AI_EMBED_DEPLOYMENT_NAME    # 임베딩 배포 이름
-AZURE_AI_EMBED_DEPLOYMENT_SKU     # 기본값: 표준
-AZURE_AI_EMBED_DEPLOYMENT_CAPACITY # 기본값: 50 (TPM 단위 천)
-
-# 에이전트 구성
-AZURE_AI_AGENT_NAME               # 에이전트 표시 이름
-AZURE_EXISTING_AGENT_ID           # 기존 에이전트 사용 (선택 사항)
-```
-
-### 3.3 기능 토글
-```bash title="" linenums="0"
-# 선택적 서비스
-USE_APPLICATION_INSIGHTS         # 기본값: true
-USE_AZURE_AI_SEARCH_SERVICE      # 기본값: false
-USE_CONTAINER_REGISTRY           # 기본값: true
-
-# 모니터링 및 추적
-ENABLE_AZURE_MONITOR_TRACING     # 기본값: false
-AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED # 기본값: false
-
-# 검색 구성
-AZURE_AI_SEARCH_INDEX_NAME       # 검색 인덱스 이름
-AZURE_SEARCH_SERVICE_NAME        # 검색 서비스 이름
-```
-
-### 3.4 AI 프로젝트 구성
-```bash title="" linenums="0"
-# 기존 리소스 사용
-AZURE_EXISTING_AIPROJECT_RESOURCE_ID    # 기존 AI 프로젝트의 전체 리소스 ID
-AZURE_EXISTING_AIPROJECT_ENDPOINT       # 기존 프로젝트의 엔드포인트 URL
-```
-
-### 3.5 변수 확인하기
-
-Azure Developer CLI를 사용하여 환경 변수를 보고 관리하세요:
-
-```bash title="" linenums="0"
-# 현재 환경의 모든 환경 변수를 봅니다
-azd env get-values
-
-# 특정 환경 변수를 가져옵니다
+```bash
+azd env list
 azd env get-value AZURE_ENV_NAME
-
-# 환경 변수를 설정합니다
-azd env set AZURE_LOCATION eastus
-
-# .env 파일에서 여러 변수를 설정합니다
-azd env set --from-file .env
+azd env get-value AZURE_LOCATION
 ```
+
+을 살펴보면 템플릿이 실제로 사용하는 환경 변수를 확인할 수 있습니다. `infra/main.parameters.json` 에 임의의 이름을 설정해도 `azd env set` Azure 리소스가 자동으로 변경되지는 않습니다.
+
+검토한 기본값은 다음과 같습니다:
+
+| 입력 | 기본값 / 용도 |
+|-------|-------------------|
+| `AZURE_AI_AGENT_MODEL_NAME` | `gpt-5-mini` |
+| `AZURE_AI_AGENT_MODEL_VERSION` | `2025-08-07` |
+| `AZURE_AI_AGENT_DEPLOYMENT_SKU` | `GlobalStandard` |
+| `AZURE_AI_AGENT_DEPLOYMENT_CAPACITY` | `80`; 할당량 단위는 모델과 배포 유형에 따라 다릅니다 |
+| `AZURE_AI_EMBED_MODEL_NAME` | `text-embedding-3-small` |
+| `AZURE_AI_EMBED_DIMENSIONS` | `1536` |
+| `USE_APPLICATION_INSIGHTS` | `true` |
+| `USE_AZURE_AI_SEARCH_SERVICE` | `false` |
+| `ENABLE_AZURE_MONITOR_TRACING` | `false` |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false`; 데이터 처리를 검토한 경우가 아니라면 비활성 상태로 두세요 |
+
+이는 샘플별 입력값이지 전역 AZD 설정이 아닙니다. 모델, SKU, 용량 또는 위치를 선택하기 전에 [모델 및 지역 지원 설명서](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) 와 구독의 할당량을 확인하세요. 모든 용량 단위를 분당 1,000개 토큰으로 해석하지 마세요.
+
+다른 채팅 모델을 선택하려면 호환되는 **이름, 버전, 형식, SKU, 용량을 함께 업데이트하세요**, 다음의 [샘플 사용자 지정 가이드에 따라](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md)이름만 변경하면 호환되지 않는 버전이나 배포 유형이 남을 수 있습니다.
+
+## 4. 실습: 선택적 검색 및 추적 사용 설정하기
+
+> [!WARNING]
+> **이 설정은 요금이 발생하는 리소스를 추가할 수 있습니다**
+
+    Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
+
+```bash
+azd env set USE_AZURE_AI_SEARCH_SERVICE true
+azd env set USE_APPLICATION_INSIGHTS true
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+
+# Inspect the infrastructure changes and any configured preview hooks
+azd provision --preview
+
+# Apply the resource changes and deploy the application
+azd up
+```
+
+인프라 변경에는 프로비저닝이 필요합니다. 애플리케이션 서비스만 배포하는 `azd deploy` 만으로는 충분하지 않습니다. 검색 인덱싱 및 지원되는 검색 옵션은 [AI Search 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md)를 따르세요. 모니터링은 [관찰 가능성 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
+
+를 따르세요. 필수 동의, 액세스 제어, 보존 정책, 비식별화 없이 실제 고객 데이터의 프롬프트/응답 내용 캡처를 사용 설정하지 마세요.
+
+## 5. 기존 리소스 및 CI/CD
+
+Foundry 프로젝트를 재사용하려면 샘플의 [기존 리소스 사용 안내](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources)를 따르세요. 를 설정하면 `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` 배포 경로가 바뀝니다. 이 시나리오에서는 템플릿이 Application Insights나 AI Search를 만들지 않습니다. 종속성, 역할 할당, 모델 배포를 명시적으로 확인하세요.
+
+의 `pipeline.variables` 섹션은 생성된 파이프라인에 전달되는 값을 제어합니다. 이는 비밀 저장소가 아니며 Azure 리소스를 만들지도 않습니다. 앱에서는 관리 ID를, CI/CD에서는 OIDC를 사용하는 것이 좋습니다. AZD 환경 파일은 일반 텍스트이므로 커밋하지 마세요.
+
+AZD는 신뢰할 수 있도록 로컬에서 준비한 dotenv 파일을 가져올 수 있습니다:
+
+```bash
+azd env set --file .env
+```
+
+가져오기 전에 해당 파일을 검토하고, 비밀이 포함된 환경 파일을 공유 터미널이나 CI 로그에 출력하지 마세요.
+
+## 6. 이해도 확인
+
+- 어떤 `azure.yaml` 서비스가 애플리케이션을 배포하나요?
+- 변경한 각 값을 사용하는 인프라 매개변수는 무엇인가요?
+- 배포만으로는 안 되고 프로비저닝이 필요한 변경 사항은 무엇인가요?
+- 선택한 지역과 구독에서 해당 모델 및 할당량을 지원하나요?
+- 모든 설정 후크가 성공했나요? 배포된 애플리케이션의 동작을 확인할 수 있나요?
+
+다음으로 이동: [템플릿 사용자 지정하기](5-Customize-AI-Template.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 노력하고 있으나, 자동 번역에는 오류나 부정확한 내용이 포함될 수 있음을 유의해 주시기 바랍니다. 원본 문서가 권위 있는 출처로 간주되어야 합니다. 중요한 정보의 경우 전문가에 의한 인간 번역을 권장합니다. 본 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

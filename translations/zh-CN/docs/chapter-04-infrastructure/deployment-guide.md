@@ -1,41 +1,43 @@
 # 部署指南 - 精通 AZD 部署
 
-**章节导航：**
-- **📚 课程主页**: [AZD 入门](../../README.md)
-- **📖 当前章节**: 第4章 - 基础设施即代码 与 部署
-- **⬅️ 上一章**: [第3章：配置](../chapter-03-configuration/configuration.md)
-- **➡️ 下一章**: [资源预配](provisioning.md)
-- **🧩 本章其他内容**: [编写你自己的模板](custom-templates.md)
-- **🚀 下一章节**: [第5章：多代理 AI 解决方案](../../examples/retail-scenario.md)
+**章节导航:**
+- **📚 课程主页**: [AZD 初学者教程](../../README.md)
+- **📖 当前章节**: 第 4 章 - 基础设施即代码与部署
+- **⬅️ 上一章**: [第 3 章：配置](../chapter-03-configuration/configuration.md)
+- **➡️ 下一节**: [预配资源](provisioning.md)
+- **🧩 本章其他内容**: [编写自己的模板](custom-templates.md)
+- **🚀 下一章**: [第 5 章：多智能体 AI 解决方案](../../examples/retail-scenario.md)
 
-## 介绍
+## 简介
 
-本综合指南涵盖使用 Azure Developer CLI 部署应用所需的所有内容，从基本的一步命令部署到具有自定义钩子、多环境和 CI/CD 集成的高级生产场景。通过实用示例和最佳实践掌握完整的部署生命周期。
+> 审查时所依据的版本： `azd 1.37.2` (2026 年 11 月)。命令使用 Bash；JSON 示例需要 `jq`。除了明确初始化的 todo 练习外，高级示例均为 <strong>集成代码片段</strong>: 请自行提供源代码、基础设施、测试和脚本。本次审查未执行任何 Azure 部署。
+
+本综合指南涵盖使用 Azure Developer CLI 部署应用所需的所有知识，从基本的单命令部署到使用自定义钩子、多个环境和 CI/CD 集成的高级生产场景。通过实用示例和最佳实践，掌握完整的部署生命周期。
 
 ## 学习目标
 
-完成本指南后，你将能够：
+完成本指南后，你将：
 - 掌握所有 Azure Developer CLI 部署命令和工作流
-- 理解从预配到监控的完整部署生命周期
-- 为部署前后实现自定义部署钩子以进行自动化
-- 配置具有环境特定参数的多环境
-- 设置包括蓝绿和金丝雀部署在内的高级部署策略
-- 将 azd 部署与 CI/CD 管道和 DevOps 工作流集成
+- 了解从预配到监控的完整部署生命周期
+- 实现用于部署前后自动化的自定义部署钩子
+- 使用特定于环境的参数配置多个环境
+- 设置蓝绿部署和金丝雀部署等高级部署策略
+- 将 azd 部署与 CI/CD 流水线和 DevOps 工作流集成
 
 ## 学习成果
 
 完成后，你将能够：
-- 独立执行并排查所有 azd 部署工作流
-- 使用钩子设计并实现自定义部署自动化
-- 配置适用于生产的部署，具备适当的安全性和监控
+- 独立执行所有 azd 部署工作流并排查故障
+- 使用钩子设计和实现自定义部署自动化
+- 配置具备适当安全性和监控能力的生产就绪部署
 - 管理复杂的多环境部署场景
 - 优化部署性能并实现回滚策略
-- 将 azd 部署整合到企业级 DevOps 实践中
+- 将 azd 部署融入企业 DevOps 实践
 
-## 部署概览
+## 部署概述
 
-Azure Developer CLI 提供了若干部署命令：
-- `azd up` - 完整工作流（预配 + 部署）
+Azure Developer CLI 提供多个部署命令：
+- `azd up` - 完整工作流 (预配 + 部署)
 - `azd provision` - 仅创建/更新 Azure 资源
 - `azd deploy` - 仅部署应用代码
 - `azd package` - 构建并打包应用
@@ -43,93 +45,96 @@ Azure Developer CLI 提供了若干部署命令：
 ## 基本部署工作流
 
 ### 完整部署 (azd up)
-新项目最常见的工作流：
+新项目最常用的工作流：
 ```bash
-# 从头部署所有内容
+# Deploy everything from scratch
 azd up
 
-# 使用特定环境部署
+# Deploy with specific environment
 azd up --environment production
 
-# 使用自定义参数部署
-azd up --parameter location=westus2 --parameter sku=P1v2
+# Configure a location for the selected environment before first provisioning
+azd env set AZURE_LOCATION westus2
+# SKU changes must be wired into your template's parameter file/Bicep.
+azd up
 ```
 
-### 仅基础设施部署
-当你只需更新 Azure 资源时：
+### 仅部署基础设施
+当你只需要更新 Azure 资源时：
 ```bash
-# 配置/更新基础设施
+# Provision/update infrastructure
 azd provision
 
-# 使用 dry-run 进行配置以预览更改
+# Provision with dry-run to preview changes
 azd provision --preview
 
-# 配置特定服务
-azd provision --service database
+# Provisioning applies infrastructure, not an azure.yaml service selection.
+# In a configured layered project, use: azd provision <layer-name>
 ```
 
-### 仅代码部署
-用于快速应用更新：
+### 仅部署代码
+用于快速更新应用：
 ```bash
-# 部署所有服务
+# Deploy all services
 azd deploy
 
-# 预期输出:
-# 正在部署服务 (azd deploy)
-# - web: 正在部署... 完成
-# - api: 正在部署... 完成
-# 成功: 您的部署在 2 分钟 15 秒内完成
+# Expected output:
+# Deploying services (azd deploy)
+# - web: Deploying... Done
+# - api: Deploying... Done
+# SUCCESS: Your deployment completed in 2 minutes 15 seconds
 
-# 部署特定服务
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# 使用自定义构建参数部署
-azd deploy --service api --build-arg NODE_ENV=production
+# Docker build arguments belong in azure.yaml: services.api.docker.buildArgs
+# They are not an azd deploy --build-arg flag.
 
-# 验证部署
+# Verify deployment
 azd show --output json | jq '.services'
 ```
 
 ### ✅ 部署验证
 
-在任何部署之后，验证是否成功：
+每次部署后，都要验证是否成功：
 
 ```bash
-# 检查所有服务是否正在运行
+# Inspect configured service targets and ingress URLs (not a health check)
 azd show
 
-# 测试健康端点
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Test health endpoints
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
-curl -f "$WEB_URL/health" || echo "❌ Web health check failed"
-curl -f "$API_URL/health" || echo "❌ API health check failed"
+curl -f "$WEB_URL" || { echo "❌ Web request failed"; exit 1; }
+# For the todo-nodejs-mongo template, /lists exists; /health does not.
+curl -f "$API_URL/lists" || { echo "❌ API request failed"; exit 1; }
 
-# 监控错误（默认在浏览器中打开）
+# Monitor for errors (opens in browser by default)
 azd monitor --logs
 ```
 
-**成功标准：**
-- ✅ 所有服务显示为“运行中”状态
-- ✅ 健康端点返回 HTTP 200
-- ✅ 最近5分钟内无错误日志
-- ✅ 应用对测试请求有响应
+**成功标准:**
+- ✅ `azd show` 解析出预期的服务目标/URL
+- ✅ 对实际应用路由的请求返回预期的状态和响应体
+- ✅ 最近 5 分钟内没有错误日志
+- ✅ 应用响应测试请求
 
-## 🏗️ 理解部署流程
+## 🏗️ 了解部署过程
 
-### 初次接触钩子？从这里开始
+### 不熟悉钩子？从这里开始
 
-<strong>钩子</strong> 是 azd 在部署流程的特定时刻自动运行的命令——在预配之前或之后，以及在部署代码之前或之后。它们让你自动化那些总是伴随部署的小事务：为数据库注入初始数据、运行迁移、构建资源或对线上应用进行冒烟测试。
+一个 <strong>钩子</strong> 是 azd 在部署过程中的特定时刻自动运行的命令，可以在预配之前或之后，也可以在部署代码之前或之后运行。钩子可帮助你自动完成部署中的日常任务，例如初始化数据库、运行迁移、构建资源或对线上应用进行冒烟测试。
 
-| 钩子 | 运行时… | 常见用途 |
+| 钩子 | 运行时机 | 常见用途 |
 |------|-------|------------|
-| `preprovision` | 在资源创建之前 | 验证前置条件，登录到注册表 |
-| `postprovision` | 在资源存在之后 | 配置资源，设置数据库 |
-| `predeploy` | 在代码部署之前 | 构建前端资源，运行单元测试 |
-| `postdeploy` | 在代码上线之后 | 运行数据库迁移，对端点进行冒烟测试 |
+| `preprovision` | 创建资源之前 | 验证先决条件、登录注册表 |
+| `postprovision` | 资源创建之后 | 配置资源、设置数据库 |
+| `predeploy` | 部署代码之前 | 构建前端资源、运行单元测试 |
+| `postdeploy` | 代码上线之后 | 运行数据库迁移、对终结点进行冒烟测试 |
 
-钩子保存在你的 `azure.yaml` 中。下面是最小的示例——它在部署后打印一条消息：
+钩子定义在你的 `azure.yaml`中。下面是最简单的示例：它只在部署后输出一条消息：
 
 ```yaml
 # azure.yaml
@@ -139,15 +144,15 @@ hooks:
     run: echo "Deployment finished! 🎉"
 ```
 
-就是这样——下次运行 `azd up` 时，这条消息会自动打印。你也可以单独运行某个钩子，而不进行完整部署，这对于测试非常有用：
+就是这样——下次运行 `azd up`时，消息会自动输出。你也可以单独运行钩子，而无需完整部署，这非常适合测试：
 
 ```bash
 azd hooks run postdeploy
 ```
 
-下面各阶段展示了实际世界中的钩子（迁移、测试、验证）。
+下面的阶段展示了各阶段的实际钩子 (迁移、测试、验证) 。
 
-### 阶段1：预配前钩子
+### 阶段 1：预配前钩子
 ```yaml
 # azure.yaml
 hooks:
@@ -161,13 +166,13 @@ hooks:
       ./scripts/setup-secrets.sh
 ```
 
-### 阶段2：基础设施预配
-- 读取基础设施模板（Bicep/Terraform）
+### 阶段 2：基础设施预配
+- 读取基础设施模板 (Bicep/Terraform)
 - 创建或更新 Azure 资源
-- 配置网络和安全
+- 配置网络和安全性
 - 设置监控和日志记录
 
-### 阶段3：预配后钩子
+### 阶段 3：预配后钩子
 ```yaml
 hooks:
   postprovision:
@@ -180,12 +185,12 @@ hooks:
       ./scripts/configure-app-settings.ps1
 ```
 
-### 阶段4：应用打包
+### 阶段 4：应用打包
 - 构建应用代码
-- 创建部署制品
-- 为目标平台打包（容器、ZIP 文件等）
+- 创建部署项目
+- 为目标平台打包 (容器、ZIP 文件等)
 
-### 阶段5：部署前钩子
+### 阶段 5：部署前钩子
 ```yaml
 hooks:
   predeploy:
@@ -198,12 +203,12 @@ hooks:
       npm run db:migrate
 ```
 
-### 阶段6：应用部署
-- 将打包的应用部署到 Azure 服务
+### 阶段 6：应用部署
+- 将打包后的应用部署到 Azure 服务
 - 更新配置设置
 - 启动/重启服务
 
-### 阶段7：部署后钩子
+### 阶段 7：部署后钩子
 ```yaml
 hooks:
   postdeploy:
@@ -213,14 +218,14 @@ hooks:
       npm run test:integration
       
       echo "Warming up applications..."
-      curl https://${WEB_URL}/health
+      curl --fail "$WEB_URL/health"
 ```
 
 ### 处理钩子错误
 
-默认情况下，**如果钩子命令以非零代码退出，azd 会停止整个操作。** 这通常是你想要的——失败的迁移应该中止部署，而不是发布一个损坏的应用。但这也意味着钩子需要谨慎编写。
+默认情况下， **如果钩子命令以非零代码退出，azd 会停止整个操作.** 这通常正是你想要的结果：迁移失败应当中止部署，而不是发布有问题的应用。但这也意味着必须谨慎编写钩子。
 
-**1. 让失败显而易见并有意为之。** 当钩子最后一个命令返回非零退出代码时，钩子会失败。在 shell 脚本中，添加 `set -e`，以便钩子在遇到第一个失败命令时停止，而不是静默继续：
+**1. 确保失败明确可见.** 当钩子的最后一条命令返回非零退出代码时，钩子就会失败。在 shell 脚本中添加 `set -e` ，让钩子在第一条失败命令处停止，而不是静默地继续执行：
 
 ```yaml
 hooks:
@@ -232,24 +237,24 @@ hooks:
       npm run db:migrate
 ```
 
-**2. 允许钩子失败而不停止 azd。** 对于非关键步骤（可选的缓存预热、尽力而为的通知），设置 `continueOnError: true`。azd 会记录失败但继续执行：
+**2. 允许钩子失败而不停止 azd.** 对于非关键步骤 (例如可选的缓存预热或尽力而为的通知)，请设置 `continueOnError: true`。azd 会记录失败并继续执行：
 
 ```yaml
 hooks:
   postdeploy:
     shell: sh
     continueOnError: true         # a failure here won't fail 'azd up'
-    run: curl -f https://${WEB_URL}/warmup || echo "Warm-up skipped"
+    run: curl -f "$WEB_URL/warmup"
 ```
 
-**3. 在完整运行前单独测试钩子。** 你不必运行 `azd up` 来调试钩子——单独运行它并快速迭代：
+**3. 在完整运行前单独测试钩子.** 调试钩子时不必运行 `azd up` ；可以单独运行它并快速迭代：
 
 ```bash
-azd hooks run predeploy          # 只运行 predeploy 钩子
+azd hooks run predeploy          # runs the matching project/service hooks
 azd hooks run postdeploy --service api
 ```
 
-**4. 注意操作系统特定的 shell。** 使用 `shell: pwsh` 的钩子需要在运行它的机器（包括 CI 代理）上安装 PowerShell。使用 `shell: sh` 来获得最广泛的可移植性，或同时提供 `windows` 和 `posix` 变体：
+**4. 注意特定操作系统的 shell.** 使用 `shell: pwsh` 的钩子需要在运行它的机器上安装 PowerShell (包括 CI 代理)。使用 `shell: sh` 可获得最广泛的可移植性，或者同时提供 `windows` 和 `posix` 版本：
 
 ```yaml
 hooks:
@@ -262,54 +267,54 @@ hooks:
       run: ./scripts/setup.ps1
 ```
 
-> **调试提示：** 使用 `--debug` 运行任何 azd 命令以查看确切的钩子命令行及其完整输出——当钩子在本地可行但在 CI 中失败时，这非常有价值。
+> **调试提示:** 运行任何 azd 命令时使用 `--debug` ，即可查看准确的钩子命令行及其完整输出；当钩子在本地正常但在 CI 中失败时，这非常有用。
 
 ## 🎛️ 部署配置
 
-### 服务特定的部署设置
+### 特定于服务的部署设置
 ```yaml
 # azure.yaml
 services:
   web:
     project: ./src/web
     host: staticwebapp
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    dist: dist
     
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
     env:
-      - name: NODE_ENV
-        value: production
-      - name: API_VERSION
-        value: "1.0.0"
+      NODE_ENV: production
+      API_VERSION: "1.0.0"
         
   worker:
     project: ./src/worker
     host: function
-    runtime: node
-    buildCommand: npm install --production
+    language: js
 ```
 
-### 环境特定配置
+### 特定于环境的配置
+
+这些仅是本地 azd 值。请将它们显式映射到基础设施/运行时配置。 `NODE_ENV` 通常为 `production` ，适用于已部署的 Node 应用，包括暂存环境部署；请使用单独的应用专用变量来区分部署阶段。
+
 ```bash
-# 开发环境
+# Development environment
 azd env set NODE_ENV development
 azd env set DEBUG true
 azd env set LOG_LEVEL debug
 
-# 预发布环境
+# Staging environment
 azd env new staging
-azd env set NODE_ENV staging
+azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL info
 
-# 生产环境
+# Production environment
 azd env new production
 azd env set NODE_ENV production
 azd env set DEBUG false
@@ -355,51 +360,52 @@ services:
 ```
 
 ### 蓝绿部署
+
+**示例操作概要:** 你必须自行提供两个环境、共享流量路由层以及下面的两个脚本。azd 不会自动切换流量或验证回滚准备情况。在蓝色环境通过测试且不再需要回滚之前，请保留绿色环境。
+
 ```bash
-# 创建蓝色环境
+# Create blue environment
 azd env new production-blue
 azd up --environment production-blue
 
-# 测试蓝色环境
+# Test blue environment
 ./scripts/test-environment.sh production-blue
 
-# 切换流量到蓝色（手动更新 DNS/负载均衡器）
+# Switch traffic to blue (manual DNS/load balancer update)
 ./scripts/switch-traffic.sh production-blue
 
-# 清理绿色环境
+# Clean up green environment
 azd env select production-green
 azd down --force
 ```
 
 ### 金丝雀部署
-```yaml
-# azure.yaml - Configure traffic splitting
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    trafficSplit:
-      - revision: stable
-        percentage: 90
-      - revision: canary
-        percentage: 10
+```bash
+# Requires an existing Container App in multiple-revision mode and two
+# ready revisions. Replace placeholders with actual revision names.
+az containerapp ingress traffic set \
+  --name "<app-name>" --resource-group "<rg-name>" \
+  --revision-weight "<stable-revision>=90" "<canary-revision>=10"
 ```
+
+流量拆分属于 Container Apps 配置 (Bicep 或 Azure CLI)，而不是 `azure.yaml` `trafficSplit` 属性。预览/预配以及后续部署必须保留你选择的修订模式和路由规则。
 
 ### 分阶段部署
 ```bash
 #!/bin/bash
 # deploy-staged.sh
+set -e
 
 echo "Deploying to development..."
 azd env select dev
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running dev tests..."
 ./scripts/test-environment.sh dev
 
 echo "Deploying to staging..."
 azd env select staging
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running staging tests..."
 ./scripts/test-environment.sh staging
@@ -409,7 +415,7 @@ read -p "Deploy to production? (y/N): " confirm
 if [[ $confirm == [yY] ]]; then
     echo "Deploying to production..."
     azd env select production
-    azd up --confirm-with-no-prompt
+    azd up --no-prompt
     
     echo "Running production smoke tests..."
     ./scripts/test-environment.sh production
@@ -424,28 +430,23 @@ services:
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        BUILD_VERSION: ${BUILD_VERSION}
-        NODE_ENV: production
+        - BUILD_VERSION=${BUILD_VERSION}
+        - NODE_ENV=production
     env:
-      - name: DATABASE_URL
-        value: ${DATABASE_URL}
-    secrets:
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-    scale:
-      minReplicas: 1
-      maxReplicas: 10
+      NODE_ENV: production
 ```
+
+在 Container App 基础设施中，使用 `configuration.secrets`/`secretRef` (或 Key Vault 引用) 配置运行时机密，并使用 `template.scale` 配置缩放。不要在 `secrets` 或 `scale` 中臆造服务级属性 `azure.yaml`.
 
 ### 多阶段 Dockerfile 优化
 ```dockerfile
 # Dockerfile
-FROM node:18-alpine AS base
+FROM node:22-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 
@@ -455,11 +456,12 @@ COPY . .
 CMD ["npm", "run", "dev"]
 
 FROM base AS build
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npm run build
+RUN npm prune --omit=dev
 
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
@@ -470,77 +472,89 @@ CMD ["npm", "start"]
 
 ## ⚡ 性能优化
 
-### 服务特定部署
+### 特定于服务的部署
 ```bash
-# 部署特定服务以加快迭代
-azd deploy --service web
-azd deploy --service api
+# Deploy a specific service for faster iteration
+azd deploy web
+azd deploy api
 
-# 部署所有服务
+# Deploy all services
 azd deploy
 ```
 
 ### 构建缓存
 ```yaml
-# azure.yaml - Configure build commands
+# azure.yaml fragment - assumes package.json has a build script
 services:
   web:
     project: ./src/web
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    host: appservice
+    dist: dist
 ```
 
-### 高效的代码部署
+标准 Node 工作流使用包脚本；服务 `prepackage` 钩子可以添加所需步骤。Docker 层缓存与定义服务构建命令是两回事。
+
+### 高效代码部署
 ```bash
-# 对于仅代码更改，请使用 azd deploy（而不是 azd up）
-# 这会跳过基础设施的预配，速度快得多
+# Use azd deploy (not azd up) for code-only changes
+# This skips infrastructure provisioning and is much faster
 azd deploy
 
-# 部署特定服务以实现最快的迭代
-azd deploy --service api
+# Deploy specific service for fastest iteration
+azd deploy api
 ```
 
 ## 🔍 部署监控
 
 ### 实时部署监控
 ```bash
-# 实时监控应用程序
+# Monitor application in real-time
 azd monitor --live
 
-# 查看应用日志
+# View application logs
 azd monitor --logs
 
-# 检查部署状态
+# Check deployment status
 azd show
 ```
 
-### 健康检查
-```yaml
-# azure.yaml - Configure health checks
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    healthCheck:
-      path: /health
-      interval: 30s
-      timeout: 10s
-      retries: 3
+### 运行状况检查
+```bicep
+// Partial Container App container definition:
+// merge into properties.template.containers[] in your Bicep resource.
+probes: [
+  {
+    type: 'Readiness'
+    httpGet: {
+      path: '/health'
+      port: 3000
+      scheme: 'HTTP'
+    }
+    initialDelaySeconds: 10
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  }
+]
 ```
+
+你的应用必须实现 `/health`；azd 不会自动提供它。不存在通用的 `azure.yaml` `healthCheck` 服务属性。
 
 ### 部署后验证
 ```bash
 #!/bin/bash
 # scripts/validate-deployment.sh
+set -e
 
 echo "Validating deployment..."
 
-# 检查应用程序的健康状况
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Check application health
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
 echo "Testing web application..."
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Web application is healthy"
 else
     echo "❌ Web application health check failed"
@@ -548,7 +562,7 @@ else
 fi
 
 echo "Testing API..."
-if curl -f "$API_URL/health"; then
+if curl -f "$API_URL/lists"; then
     echo "✅ API is healthy"
 else
     echo "❌ API health check failed"
@@ -565,75 +579,45 @@ echo "✅ Deployment validation completed successfully"
 
 ### 机密管理
 ```bash
-# 安全地存储机密
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set JWT_SECRET "$(openssl rand -base64 64)" --secret
-azd env set API_KEY "your-api-key" --secret
-
-# 在 azure.yaml 中引用机密
+# Interactive Key Vault reference setup; requires appropriate vault permissions
+azd env set-secret DATABASE_PASSWORD
+azd env set-secret JWT_SECRET
+azd env set-secret API_KEY
 ```
 
-```yaml
-services:
-  api:
-    secrets:
-      - name: database-password
-        value: ${DATABASE_PASSWORD}
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-```
+`azd env set ... --secret` 无效。普通环境值在本地以明文保存；不要假定读取命令会遮盖它们。上述命令保存的是 Key Vault 引用，但你的基础设施/应用仍须使用这些机密并授予运行时标识访问权限。
 
 ### 网络安全
-```yaml
-# azure.yaml - Configure network security
-infra:
-  parameters:
-    enablePrivateEndpoints: true
-    allowedIPs:
-      - "203.0.113.0/24"  # Office IP range
-      - "198.51.100.0/24" # VPN IP range
-```
+在 Bicep 中声明和使用网络参数，并在 `infra/main.parameters.json`中映射它们。不存在通用的 `infra.parameters` 叠加配置，位于 `azure.yaml`中。文档示例中的范围 `203.0.113.0/24` 和 `198.51.100.0/24` 不是真实的办公/VPN 网络；请将其替换为经授权的网络范围。
 
-### 身份与访问管理
-```yaml
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    identity:
-      type: systemAssigned
-    keyVault:
-      - name: app-secrets
-        secrets:
-          - database-connection
-          - external-api-key
-```
+### 身份和访问管理
+在 Bicep 中启用 Container App 的 `identity` ，并在保管库范围内分配必要的 Key Vault 数据平面角色。在该资源中配置具名的 Key Vault 支持的机密和运行时引用； `identity` 和 `keyVault` 不是通用的 azd 服务属性。请参阅 [身份验证与托管标识](../chapter-03-configuration/authsecurity.md).
 
 ## 🚨 回滚策略
 
 ### 快速回滚
 ```bash
-# AZD 没有内置的回滚功能。建议的方法：
+# AZD doesn't have built-in rollback. Recommended approaches:
 
-# 选项 1：从 Git 重新部署（推荐）
-git revert HEAD  # 回滚有问题的提交
+# Option 1: Redeploy from Git (recommended)
+git revert HEAD  # Revert the problematic commit
 git push
 azd deploy
 
-# 选项 2：重新部署指定的提交
-git checkout <previous-commit-hash>
+# Option 2: Redeploy specific commit
+git checkout "<previous-commit-hash>"
 azd deploy
 git checkout main
 ```
 
 ### 基础设施回滚
 ```bash
-# 在应用之前预览基础设施更改
+# Preview infrastructure changes before applying
 azd provision --preview
 
-# 要回滚基础设施，请使用版本控制：
-git revert HEAD  # 还原基础设施更改
-azd provision    # 应用先前的基础设施状态
+# For infrastructure rollback, use version control:
+git revert HEAD  # Revert infrastructure changes
+azd provision    # Apply previous infrastructure state
 ```
 
 ### 数据库迁移回滚
@@ -654,13 +638,13 @@ echo "Database rollback completed"
 
 ### 跟踪部署性能
 ```bash
-# 查看当前部署状态
+# View current deployment status
 azd show
 
-# 使用 Application Insights 监控应用程序
+# Monitor application with Application Insights
 azd monitor --overview
 
-# 查看实时指标
+# View live metrics
 azd monitor --live
 ```
 
@@ -685,24 +669,24 @@ hooks:
 
 ### 1. 环境一致性
 ```bash
-# 使用一致的命名
+# Use consistent naming
 azd env new dev-$(whoami)
 azd env new staging-$(git rev-parse --short HEAD)
 azd env new production-v1
 
-# 保持环境一致性
+# Maintain environment parity
 ./scripts/sync-environments.sh
 ```
 
 ### 2. 基础设施验证
 ```bash
-# 在部署前预览基础设施更改
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# 使用 ARM/Bicep lint 检查
+# Use ARM/Bicep linting
 az bicep lint --file infra/main.bicep
 
-# 验证 Bicep 语法
+# Validate Bicep syntax
 az bicep build --file infra/main.bicep
 ```
 
@@ -735,74 +719,80 @@ hooks:
       npm run test:smoke
 ```
 
-### 4. 文档与日志记录
+### 4. 文档和日志记录
 ```bash
-# 记录部署流程
+# Document deployment procedures
 echo "# Deployment Log - $(date)" >> DEPLOYMENT.md
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)" >> DEPLOYMENT.md
 echo "Services deployed: $(azd show --output json | jq -r '.services | keys | join(", ")')" >> DEPLOYMENT.md
 ```
 
-## 接下来
+## 后续步骤
 
-- [资源预配](provisioning.md) - 深入基础设施管理
-- [部署前规划](../chapter-06-pre-deployment/capacity-planning.md) - 规划你的部署策略
+- [预配资源](provisioning.md) - 深入了解基础设施管理
+- [部署前规划](../chapter-06-pre-deployment/capacity-planning.md) - 规划部署策略
 - [常见问题](../chapter-07-troubleshooting/common-issues.md) - 解决部署问题
-- [最佳实践](../chapter-07-troubleshooting/debugging.md) - 面向生产的部署策略
+- [最佳实践](../chapter-07-troubleshooting/debugging.md) - 生产就绪的部署策略
 
-## 🎯 实战部署练习
+## 🎯 动手部署练习
 
-### 练习1：增量部署工作流（20 分钟）
-<strong>目标</strong>：掌握完整部署与增量部署的区别
+### 练习 1：增量部署工作流 (20 分钟)
+<strong>目标</strong>: 掌握完整部署与增量部署之间的区别
+
+**起始条件:** Bash、Node.js 22、Git、azd 登录状态，以及具有部署权限的 Azure 订阅。在新目录中运行；预计会创建计费的 App Service/Cosmos DB 资源。耗时取决于区域和模板。
 
 ```bash
-# 初始部署
+# Initial deployment
 mkdir deployment-practice && cd deployment-practice
-azd init --template todo-nodejs-mongo
-azd up
+azd init --template todo-nodejs-mongo .
+time azd up
 
-# 记录初始部署时间
+# Record initial deployment time
 echo "Full deployment: $(date)" > deployment-log.txt
 
-# 进行代码更改
-echo "// Updated $(date)" >> src/api/src/server.js
+# Make a code change
+echo "// Updated $(date)" >> src/api/src/index.ts
 
-# 仅部署代码（快速）
+# Deploy only code (fast)
 time azd deploy
 echo "Code-only deployment: $(date)" >> deployment-log.txt
 
-# 比较时间
+# Compare times
 cat deployment-log.txt
 
-# 清理
+# Clean up
 azd down --force --purge
 ```
 
-**成功标准：**
-- [ ] 完整部署耗时 5-15 分钟
-- [ ] 仅代码部署耗时 2-5 分钟
-- [ ] 代码更改在已部署的应用中得以体现
-- [ ] `azd deploy` 之后基础设施保持不变
+**成功标准:**
+- [ ] 记录两个命令的耗时 (不保证具体耗时)
+- [ ] 两个命令均成功完成
+- [ ] API 保持正常运行；仅修改注释不会导致可见的 UI 变化
+- [ ] 运行以下命令后基础设施保持不变： `azd deploy`
 
-<strong>学习成果</strong>：对于代码更改，`azd deploy` 比 `azd up` 快 50-70%
+<strong>学习成果</strong>: `azd deploy` 会跳过基础设施预配。请比较实测耗时，不要假定存在固定比例的加速。
 
-### 练习2：自定义部署钩子（30 分钟）
-<strong>目标</strong>：实现部署前后自动化
+### 练习 2：自定义部署钩子 (30 分钟)
+<strong>目标</strong>: 实现部署前后的自动化
+
+**起始条件:** 上面已初始化的 `deployment-practice` 项目。如果已将其清理，请在测试仅部署代码之前再次运行 `azd up` 。下面的验证使用 API 的实际构建脚本，而不是不存在的根目录 `test:unit` 脚本。模板的 API 测试需要配置数据库访问；它们不是隔离的单元测试。
 
 ```bash
-# 创建预部署验证脚本
+# Create pre-deploy validation script
 mkdir -p scripts
 cat > scripts/pre-deploy-check.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "⚠️ Running pre-deployment checks..."
 
-# 检查测试是否通过
-if ! npm run test:unit; then
-    echo "❌ Tests failed! Aborting deployment."
+# Install API dependencies and check its actual lint/TypeScript build
+npm --prefix src/api ci
+if ! npm --prefix src/api run build; then
+    echo "❌ Build validation failed! Aborting deployment."
     exit 1
 fi
 
-# 检查是否有未提交的更改
+# Check for uncommitted changes
 if [[ -n $(git status -s) ]]; then
     echo "⚠️ Warning: Uncommitted changes detected"
 fi
@@ -812,14 +802,15 @@ EOF
 
 chmod +x scripts/pre-deploy-check.sh
 
-# 创建部署后的冒烟测试
+# Create post-deploy smoke test
 cat > scripts/post-deploy-test.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "💨 Running smoke tests..."
 
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
 
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Health check passed!"
 else
     echo "❌ Health check failed!"
@@ -831,8 +822,11 @@ EOF
 
 chmod +x scripts/post-deploy-test.sh
 
-# 将钩子添加到 azure.yaml
-cat >> azure.yaml << 'EOF'
+# Merge the following into the EXISTING azure.yaml using your editor.
+# If hooks already exists, merge its children; never append a duplicate YAML key.
+```
+
+```yaml
 
 hooks:
   predeploy:
@@ -842,23 +836,26 @@ hooks:
   postdeploy:
     shell: sh
     run: ./scripts/post-deploy-test.sh
-EOF
+```
 
-# 使用钩子测试部署
+```bash
+# Test deployment with hooks
 azd deploy
 ```
 
-**成功标准：**
-- [ ] 部署前脚本在部署前运行
-- [ ] 测试失败时中止部署
-- [ ] 部署后冒烟测试验证健康状况
+**成功标准:**
+- [ ] 部署前脚本在部署之前运行
+- [ ] 如果构建验证失败，部署会中止
+- [ ] 部署后冒烟测试验证运行状况
 - [ ] 钩子按正确顺序执行
 
-### 练习3：多环境部署策略（45 分钟）
-<strong>目标</strong>：实现分阶段部署工作流（dev → staging → production）
+### 练习 3：多环境部署策略 (45 分钟)
+<strong>目标</strong>: 实现分阶段部署工作流 (dev → staging → production)
+
+**起始点:** 同一个已初始化的 todo 项目，其中包含 `jq`。请使用真实的订阅/位置值 (或在 `AZURE_SUBSCRIPTION_ID`/`AZURE_LOCATION` 每个环境中设置) <strong>之前</strong> 再调用无提示工作流。此工作流会有意失败，而不会擅自填补缺失值。请仅使用可随时弃用的培训环境，不要使用实际的生产订阅。
 
 ```bash
-# 创建部署脚本
+# Create deployment script
 cat > deploy-staged.sh << 'EOF'
 #!/bin/bash
 set -e
@@ -866,25 +863,25 @@ set -e
 echo "🚀 Staged Deployment Workflow"
 echo "=============================="
 
-# 第1步：部署到开发环境
+# Step 1: Deploy to dev
 echo "
 🛠️ Step 1: Deploying to development..."
 azd env select dev
 azd up --no-prompt
 
 echo "Running dev tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# 第2步：部署到预发布环境
+# Step 2: Deploy to staging
 echo "
 🔍 Step 2: Deploying to staging..."
 azd env select staging
 azd up --no-prompt
 
 echo "Running staging tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# 第3步：生产环境的手动审批
+# Step 3: Manual approval for production
 echo "
 ✅ Dev and staging deployments successful!"
 read -p "Deploy to production? (yes/no): " confirm
@@ -896,7 +893,7 @@ if [[ $confirm == "yes" ]]; then
     azd up --no-prompt
     
     echo "Running production smoke tests..."
-    curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+    curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
     
     echo "
 ✅ Production deployment completed!"
@@ -907,74 +904,90 @@ EOF
 
 chmod +x deploy-staged.sh
 
-# 创建环境
-azd env new dev
-azd env new staging
-azd env new production
+# Create environments
+# Reuse existing dev if you completed Exercise 1; create unused environments
+azd env select dev
+azd env new staging --subscription "<subscription-id>" --location eastus2
+azd env new production --subscription "<subscription-id>" --location eastus2
 
-# 运行分阶段部署
+# Run staged deployment
 ./deploy-staged.sh
+
+# After verification, delete each disposable deployment (review prompts)
+azd down --environment dev
+azd down --environment staging
+azd down --environment production
 ```
 
-**成功标准：**
-- [ ] 开发环境部署成功
-- [ ] 预发布环境部署成功
-- [ ] 生产环境需要人工审批
-- [ ] 所有环境具有可用的健康检查
-- [ ] 需要时可回滚
+**成功标准:**
+- [ ] Dev 环境成功部署
+- [ ] Staging 环境成功部署
+- [ ] 生产环境需要手动审批
+- [ ] 所有环境均有正常工作的运行状况检查
+- [ ] 需要时可以回滚
 
-### 练习4：回滚策略（25 分钟）
-<strong>目标</strong>：使用 Git 实现并测试部署回滚
+### 练习 4：回滚策略 (25 分钟)
+<strong>目标</strong>: 使用 Git 实现并测试部署回滚
+
+**起始点:** 一个独立的培训用 todo 模板检出副本，其中所有基线源代码均已提交，Git 工作树干净，并且已配置一个可随时弃用的环境。切勿在真实的生产项目中故意引入故障。 `APP_VERSION` 以下内容仅用于记录，除非你明确将其接入应用程序。
 
 ```bash
-# 部署 v1
+# Deploy v1
 azd env set APP_VERSION "1.0.0"
 azd up
 
-# 保存 v1 的提交哈希
+# Save v1 commit hash
 V1_COMMIT=$(git rev-parse HEAD)
 echo "v1 commit: $V1_COMMIT"
 
-# 部署 v2（包含破坏性更改）
-echo "throw new Error('Intentional break')" >> src/api/src/server.js
-git add . && git commit -m "v2 with intentional break"
+# Deploy v2 with breaking change
+echo "throw new Error('Intentional break');" >> src/api/src/index.ts
+git add src/api/src/index.ts
+git commit -m "v2 with intentional break"
 azd env set APP_VERSION "2.0.0"
-azd deploy
+DEPLOY_FAILED=false
+azd deploy api || DEPLOY_FAILED=true
 
-# 检测到失败并回滚
-if ! curl -f $(azd show --output json | jq -r '.services.api.endpoint')/health; then
+# Detect failure and rollback
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+if [ "$DEPLOY_FAILED" = true ] || ! curl -f "$API_URL/lists"; then
     echo "❌ v2 deployment failed! Rolling back..."
     
-    # 使用 git 回滚
+    # Rollback using git
     git revert HEAD --no-edit
     
-    # 回滚环境
+    # Rollback environment
     azd env set APP_VERSION "1.0.0"
     
-    # 重新部署 v1
-    azd deploy
+    # Redeploy v1
+    azd deploy api
+    curl --fail "$API_URL/lists"
     
     echo "✅ Rolled back to v1.0.0"
 fi
+
+# Clean up the disposable deployment when finished
+azd down
 ```
 
-**成功标准：**
-- [ ] 能检测到部署失败
+**成功标准:**
+- [ ] 能够检测部署故障
 - [ ] 回滚脚本自动执行
-- [ ] 应用恢复到可工作状态
-- [ ] 回滚后健康检查通过
+- [ ] 应用程序恢复到正常状态
+- [ ] 回滚后运行状况检查通过
 
 ## 📊 部署指标跟踪
 
-### 跟踪你的部署性能
+### 跟踪部署性能
 
 ```bash
-# 创建部署指标脚本
+# Create deployment metrics script
 cat > track-deployment.sh << 'EOF'
 #!/bin/bash
 START_TIME=$(date +%s)
 
 azd deploy "$@"
+DEPLOY_STATUS=$?
 
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
@@ -986,31 +999,32 @@ echo "Timestamp: $(date)"
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)"
 echo "Services: $(azd show --output json | jq -r '.services | keys | join(", ")')"
 
-# 记录到文件
-echo "$(date +%Y-%m-%d,%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+# Log to file
+echo "$(date +%Y-%m-%dT%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+exit "$DEPLOY_STATUS"
 EOF
 
 chmod +x track-deployment.sh
 
-# 使用它
+# Use it
 ./track-deployment.sh
 ```
 
-**分析你的指标：**
+**分析指标:**
 ```bash
-# 查看部署历史
+# View deployment history
 cat deployment-metrics.csv
 
-# 计算平均部署时间
+# Calculate average deployment time
 awk -F',' '{sum+=$2; count++} END {print "Average: " sum/count "s"}' deployment-metrics.csv
 ```
 
-## 附加资源
+## 其他资源
 
-- [Azure Developer CLI Deployment Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [Azure App Service Deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
-- [Azure Container Apps Deployment](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
-- [Azure Functions Deployment](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
+- [Azure Developer CLI 部署参考](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Azure App Service 部署](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
+- [Azure Container Apps 部署](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
+- [Azure Functions 部署](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
 
 ---
 

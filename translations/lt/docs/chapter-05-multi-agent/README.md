@@ -1,81 +1,83 @@
-# 5 skyrius: Daugiaagentės DI sprendimai
+# 5 skyrius: kelių agentų DI sprendimai
 
-**📚 Kursas**: [AZD Pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 2-3 valandos | **⭐ Sudėtingumas**: Pažengęs
+**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 2–3 val. | **⭐ Sudėtingumas**: pažengusiems
 
 ---
 
 ## Apžvalga
 
-Šiame skyriuje aptariami pažangūs daugiaagentės architektūros modeliai, agentų koordinavimas ir gamybai paruoštos DI diegimo praktikos sudėtingoms situacijoms.
+Šiame skyriuje aptariami pažangūs kelių agentų architektūros modeliai, agentų orkestravimas ir gamybai paruošti DI diegimai sudėtingiems scenarijams.
 
-> Patikrinta su `azd 1.27.1` 2026 m. liepos mėn.
+> Komandų rekomendacijos patikrintos pagal išleistą `azd 1.37.2` nuorodą. Diegimai debesyje nebuvo vykdomi.
 
 ## Mokymosi tikslai
 
-Šio skyriaus baigimo metu jūs:
-- Suprasite daugiaagentės architektūros modelius
-- Įdiegsite koordinuotus DI agentų sistemas
-- Įgyvendinsite agentų tarpusavio komunikaciją
-- Kūrėte gamybai paruoštus daugiaagentės sprendimus
+Baigę šį skyrių, gebėsite:
+- Suprasti kelių agentų architektūros modelius
+- Diegti koordinuotas DI agentų sistemas
+- Įgyvendinti agentų tarpusavio komunikaciją
+- Kurti gamybai paruoštus kelių agentų sprendimus
 
 ---
 
 ## 📚 Pamokos
 
-| # | Pamoka | Aprašymas | Trukmė |
+| # | Pamoka | Aprašymas | Laikas |
 |---|--------|-------------|------|
-| 1 | [Daugiaagentės pagrindai](multi-agent-basics.md) | Praktinė: paleiskite veikiančią daugiaagentę programą su `azd up` | 45 min |
-| 2 | [Koordinavimo modeliai](../chapter-06-pre-deployment/coordination-patterns.md) | Agentų koordinavimo strategijos (tęsiama 6 skyriuje) | 30 min |
-| 3 | [ARM šablono diegimas](../../examples/retail-multiagent-arm-template/README.md) | Vieno mygtuko diegimo pavyzdys | 30 min |
+| 1 | [Kelių agentų pagrindai](multi-agent-basics.md) | Praktinė užduotis: įdiekite veikiančią kelių agentų programą su `azd up` | 45 min. |
+| 2 | [Koordinavimo modeliai](../chapter-06-pre-deployment/coordination-patterns.md) | Agentų orkestravimo strategijos (tęsiama 6 skyriuje) | 30 min. |
+| 3 | [ARM šablono diegimas](../../examples/retail-multiagent-arm-template/README.md) | Diegimo vienu spustelėjimu pavyzdys | 30 min. |
 
-> **Pradėkite nuo 1 pamokos.** Tai vienintelė visiškai praktinė ir diegiama pamoka šiame skyriuje. 2 pamoka yra 6 skyriuje (ji bendrinama su išankstinio diegimo planavimu), o [Mažmeninės prekybos daugiaagentis sprendimas](../../examples/retail-scenario.md) yra architektūros šablonas – projektavimo pavyzdys, o ne vieno komandos šablonas.
+> **Pradėkite nuo 1 pamokos.** Tai vienintelė šiame skyriuje esanti visiškai praktinė pamoka, kurios sprendimą galima įdiegti. 2 pamoka pateikta 6 skyriuje (ji taip pat skirta pasiruošimui prieš diegimą), o [kelių agentų mažmeninės prekybos sprendimas](../../examples/retail-scenario.md) yra architektūros planas – projektavimo pavyzdys, o ne šablonas, kurį galima paleisti viena komanda.
 
 ---
 
-## 🚀 Greitas pradėjimas
+## 🚀 Greita pradžia
 
 ```bash
-# Parinktis 1: Diegti iš šablono
-azd init --template agent-openai-python-prompty
+# Option 1: Deploy the multi-agent template used in Lesson 1
+azd init --template Azure-Samples/contoso-creative-writer .
 azd up
 
-# Parinktis 2: Diegti iš agento manifesto (reikalauja azure.ai.agents plėtinio)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Option 2: Initialize a Foundry agent interactively with the GA bundle
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> **Kuris būdas?** Naudokite `azd init --template`, kad pradėtumėte nuo veikiantčio pavyzdžio. Naudokite `azd ai agent init`, kai turite savo agento manifestą. Pilną informaciją rasite [AZD DI CLI nuorodoje](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions).
+> **Kurį būdą pasirinkti?** Naudokite `azd init --template`, kad pradėtumėte nuo veikiančio pavyzdžio. Naudokite `azd ai agent init` interaktyviai arba `azd ai agent init --template <path-to-azure.yaml>`, kad pritaikytumėte esamą agento projektą. Versijų reikalavimus ir vertinimo migravimą rasite [AZD AI CLI nuorodoje](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions).
+
+Šias alternatyvas vykdykite atskiruose tuščiuose aplankuose. GA Foundry darbo eigai reikalingas `azd >= 1.37.0`; jos interaktyvus procesas nesukuria pasirinktinio Service Bus konvejerio, aprašyto koordinavimo pamokoje. Vietinio testavimo, kodo diegimo ir naujo ar pakartotinai naudojamo projekto išteklių išvalymo instrukcijas rasite [priglobto agento nuoseklioje pamokoje](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Daugiaagentė architektūra
+## 🤖 Kelių agentų architektūra
 
 ```mermaid
 graph TD
-    Orchestrator[Orkestravimo agentas<br/>Maršrutizuoja užklausas, valdo darbo eigą] --> Customer[Kliento agentas<br/>Vartotojo užklausos, nuostatos]
-    Orchestrator --> Inventory[Inventoriaus agentas<br/>Atsargų lygiai, užsakymai]
+    Orchestrator[Orchestrator Agent<br/>Routes requests, manages workflow] --> Customer[Customer Agent<br/>User queries, preferences]
+    Orchestrator --> Inventory[Inventory Agent<br/>Stock levels, orders]
 ```
 
 ---
 
-## 🎯 Pateiktas sprendimas: Mažmeninės prekybos daugiaagentė sistema
+## 🎯 Išskirtinis sprendimas: kelių agentų mažmeninė prekyba
 
-[Mažmeninės prekybos daugiaagentis sprendimas](../../examples/retail-scenario.md) demonstruoja:
+[Kelių agentų mažmeninės prekybos sprendimas](../../examples/retail-scenario.md) demonstruoja:
 
-- **Kliento agentas**: Tvarko naudotojų sąveikas ir pageidavimus
-- **Inventoriaus agentas**: Valdo atsargas ir užsakymų apdorojimą
-- **Orkestratorius**: Koordinuoja agentų veiklą
-- **Bendra atmintis**: Sąlyginis konteksto valdymas tarp agentų
+- **Kliento agentas**: apdoroja naudotojų sąveikas ir nuostatas
+- **Atsargų agentas**: tvarko atsargas ir užsakymų apdorojimą
+- **Orkestratorius**: koordinuoja agentų veiklą
+- **Bendra atmintis**: valdo kontekstą tarp agentų
 
 ### Naudojamos paslaugos
 
 | Paslauga | Paskirtis |
 |---------|---------|
-| Microsoft Foundry Models | Kalbos supratimas |
+| Microsoft Foundry modeliai | Kalbos supratimas |
 | Azure AI Search | Produktų katalogas |
-| Cosmos DB | Agentų būsena ir atmintis |
-| Container Apps | Agentų talpinimas |
+| Cosmos DB | Agento būsena ir atmintis |
+| Container Apps | Agentų priegloba |
 | Application Insights | Stebėsena |
 
 ---
@@ -84,15 +86,15 @@ graph TD
 
 | Kryptis | Skyrius |
 |-----------|---------|
-| **Ankstesnis** | [4 skyrius: Infrastruktūra](../chapter-04-infrastructure/README.md) |
-| **Kitas** | [6 skyrius: Išankstinis diegimas](../chapter-06-pre-deployment/README.md) |
+| **Ankstesnis** | [4 skyrius: infrastruktūra](../chapter-04-infrastructure/README.md) |
+| **Kitas** | [6 skyrius: pasiruošimas prieš diegimą](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 Susiję ištekliai
 
 - [DI agentų vadovas](../chapter-02-ai-development/agents.md)
-- [Gamybos DI praktikos](../chapter-08-production/production-ai-practices.md)
+- [DI taikymo gamyboje praktika](../chapter-08-production/production-ai-practices.md)
 - [DI trikčių šalinimas](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---

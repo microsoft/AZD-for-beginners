@@ -1,6 +1,7 @@
-# 6. Kuvunja Miundombinu
+# 6. Kuondoa Miundombinu
 
-!!! tip "MWISHONI WA MODULI HII UTAWEZA"
+> [!TIP]
+> **MWISHONI MWA MODULI HII UTAWEZA:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -11,9 +12,10 @@
 
 ## Mazoezi ya Ziada
 
-Kabla ya kuvunja mradi, chukua dakika chache kufanya uchunguzi wa wazi.
+Kabla hatujaondoa mradi, chukua dakika chache kufanya uchunguzi huru.
 
-!!! info "Jaribu Maoni Haya ya Uchunguzi"
+> [!NOTE]
+> **Jaribu Vidokezo Hivi vya Uchunguzi**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Kabla ya kuvunja mradi, chukua dakika chache kufanya uchunguzi wa wazi.
 
 ---
 
-## Ondoa Miundombinu
+## Ondoa Ugawaji wa Miundombinu
 
-!!! warning "Ikiwa pia umehitimisha zoezi la wakala wa mwenyeji wa GA"
+> [!WARNING]
+> **Ikiwa pia umekamilisha zoezi la wakala mwenyeji wa GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Kuvunja miundombinu ni rahisi kama:
+1. Kuondoa miundombinu ni rahisi kama:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Thibitisha mazingira yaliyochaguliwa na kagua rasilimali zitakazofutwa. Hii hufuta rasilimali za Azure na inaweza kuharibu data. Hifadhi ombi la uthibitisho kwa mtiririko huu wa mafunzo. Ukimaliza utaona matokeo yanayofanana na:
+1. Thibitisha mazingira yaliyochaguliwa na kagua rasilimali zitakazofutwa. Hii huondoa rasilimali za Azure na inaweza kuharibu data. Hifadhi kidokezo cha uthibitishaji kwa ajili ya mtiririko huu wa kujifunza. Ukimaliza, utaona matokeo yanayofanana na haya:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Kabla ya kuvunja mradi, chukua dakika chache kufanya uchunguzi wa wazi.
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Thibitisha ufutaji kwenye portal na angalia rasilimali nje ya wigo wa usambazaji. Ripoti za gharama na masasisho ya makato yaweza kuchelewa. Usanidi wa ndani wa `.azure` unabaki ikiwa haujauyafuta waziwazi.
+1. Thibitisha ufutaji kwenye portal na uangalie rasilimali zilizo nje ya upeo wa utekelezaji. Ripoti za gharama na masasisho ya mgao yanaweza kuchelewa. Ya ndani `.azure` usanidi hubaki isipokuwa uiondoe waziwazi.
 
-1. `azd down --purge` pia huomba ufutaji wa kudumu wa rasilimali zilizo waziwa kwa upole zinazounga mkono. Tumia tu wakati ukarabati hauhitajiki na unafahamu sera za uhifadhi/uondoshaji. Hii haisaidii kuachilia makato mara moja.
+1. `azd down --purge` pia huomba ufutaji wa kudumu wa rasilimali zinazotumika ambazo zimefutwa kwa muda. Itumie tu ikiwa urejeshaji hauhitajiki na unaelewa masharti ya uhifadhi/na sera za ulinzi dhidi ya ufutaji kabisa. Hii haihakikishi kuachiliwa kwa mgao mara moja.
 
-1. Usitoe tena usambazaji ili kuthibitisha usafi. `azd up` itakayofanywa baadaye kwa makusudi inaweza kuunda tena rasilimali kwa kutumia pembejeo za ndani zilizobaki, na huuza malipo tena. Sasisho za mfano kawaida hutumia mabadiliko ya kuandaa yanayoungwa mkono, si kuvunja.
+1. Usitumie tena kwa ajili ya kuthibitisha tu usafishaji. Baadaye, ukiamua kwa makusudi `azd up` inaweza kuunda upya rasilimali kwa kutumia ingizo za ndani zilizobaki, na kusababisha gharama tena. Masasisho ya modeli kwa kawaida hutumia mabadiliko ya utoaji yanayotumika, si kuondoa miundombinu.
 
 ---
 

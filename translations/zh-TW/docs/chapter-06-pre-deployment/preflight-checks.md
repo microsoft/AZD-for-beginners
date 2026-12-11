@@ -1,73 +1,75 @@
-# AZD 部署的預檢查
+# AZD 部署前檢查
 
-**章節導航：**
-- **📚 課程首頁**： [AZD For Beginners](../../README.md)
-- **📖 目前章節**： 第 6 章 - 部署前驗證與規劃
-- **⬅️ 上一章**： [SKU 選擇](sku-selection.md)
-- **➡️ 下一章**： [第 7 章：故障排除](../chapter-07-troubleshooting/common-issues.md)
-- **🔧 相關章節**： [第 4 章：部署指南](../chapter-04-infrastructure/deployment-guide.md)
+**章節導覽:**
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 6 章－部署前驗證與規劃
+- **⬅️ 上一章**: [SKU 選擇](sku-selection.md)
+- **➡️ 下一章**: [第 7 章：疑難排解](../chapter-07-troubleshooting/common-issues.md)
+- **🔧 相關內容**: [第 4 章：部署指南](../chapter-04-infrastructure/deployment-guide.md)
 
-## 介紹
+## 簡介
 
-本綜合指南提供部署前驗證腳本和程序，確保 Azure Developer CLI 部署在開始之前能順利完成。學習如何實施自動化檢查涵蓋認證、資源可用性、配額、安全合規和效能需求，以防止部署失敗並優化部署成功率。
+本指南提供完整的部署前驗證指令碼與程序，確保 Azure Developer CLI 部署在開始前做好準備。你將學習如何為驗證身分、資源可用性、配額、安全性合規與效能需求實作自動化檢查，避免部署失敗並提高部署成功率。
 
 ## 學習目標
 
-完成本指南後，您將能：
-- 精通自動化的部署前驗證技術與腳本
-- 理解認證、權限與配額的全面檢查策略
-- 實施資源可用性與容量的驗證程序
-- 配置符合組織政策的安全與合規檢查
-- 設計成本估算與預算驗證流程
-- 創建 CI/CD 管線中的自訂預檢查自動化
+完成本指南後，你將能夠：
+- 熟練掌握自動化部署前驗證技術與指令碼
+- 了解驗證身分、權限與配額的完整檢查策略
+- 實作資源可用性與容量驗證程序
+- 依組織政策設定安全性與合規性檢查
+- 設計成本估算與預算驗證工作流程
+- 為 CI 建立自訂的部署前檢查自動化/CD 管線
 
 ## 學習成果
 
-完成後，您將能：
-- 建立並執行完整的預檢查驗證腳本
-- 設計多種部署場景的自動化檢查工作流程
-- 實作環境特定的驗證程序與政策
-- 配置部署準備性的主動監控與警示
-- 排解部署前問題並執行修正措施
-- 將預檢查整合至 DevOps 管線與自動化流程
+完成後，你將能夠：
+- 建立並執行完整的部署前驗證指令碼
+- 為不同部署情境設計自動化檢查工作流程
+- 實作環境專屬的驗證程序與政策
+- 設定主動式監控與警示，掌握部署準備狀態
+- 疑難排解部署前問題並採取修正措施
+- 將部署前檢查整合至 DevOps 管線與自動化工作流程
 
 ## 目錄
 
-- [概述](#概述)
-- [自動化預檢查腳本](#自動化預檢查腳本)
-- [手動驗證檢查清單](#codeblock1)
-- [環境驗證](#✅-備份與復原)
-- [資源驗證](#生產環境驗證)
-- [安全與合規檢查](#security--compliance-checks)
-- [效能與容量規劃](#performance--capacity-planning)
-- [常見問題排解](#troubleshooting-common-issues)
+- [概觀](#overview)
+- [自動化部署前檢查指令碼](#automated-pre-flight-script)
+- [手動驗證清單](#manual-validation-checklist)
+- [環境驗證](#environment-validation)
+- [資源驗證](#resource-validation)
+- [安全性與合規性檢查](#security--compliance-checks)
+- [效能與容量規劃](capacity-planning.md)
+- [常見問題疑難排解](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 
-## 概述
+## 概觀
 
-預檢查是在部署前進行的重要驗證，確保：
+部署前檢查是部署前的重要驗證，可確保：
 
-- <strong>目標區域的資源可用性</strong>及配額
-- <strong>認證與權限</strong>配置正確
-- <strong>模板有效性</strong>與參數正確
-- <strong>網路連接性</strong>及依賴關係
-- <strong>符合組織安全政策</strong>
-- <strong>成本估算</strong>落在預算範圍內
+- <strong>資源可用性</strong> 以及目標區域的配額
+- <strong>已正確設定</strong> 驗證身分與權限
+- <strong>範本有效性</strong> 以及參數正確性
+- <strong>網路連線能力</strong> 以及相依性
+- <strong>安全性合規</strong> 符合組織政策
+- <strong>成本估算</strong> 符合預算限制
 
-### 何時執行預檢查
+### 何時執行部署前檢查
 
-- <strong>首次部署</strong>至新環境前
-- <strong>重要模板變更後</strong>
-- <strong>正式生產環境部署前</strong>
+- <strong>部署至新環境前</strong> 首次部署至新環境
+- <strong>重大範本變更後</strong>
+- <strong>正式環境部署前</strong>
 - **變更 Azure 區域時**
-- **作為 CI/CD 管線一部分**
+- **作為 CI 的一部分/CD 管線**
 
 ---
 
-## 自動化預檢查腳本
+## 自動化部署前檢查指令碼
 
-### PowerShell 預檢查工具
+> **適用範圍與先決條件:** 以下為起始範例指令碼，供你儲存在自己的專案中；並非本章提供的本機檔案。PowerShell 版本需要 PowerShell **7.3+** (原生命令錯誤傳遞功能) 以及 `powershell-yaml` 模組，用於 `ConvertFrom-Yaml`。Bash 版本需要 Bash、 `jq`、Python 3.10+ 和 PyYAML。兩者都需要 Azure CLI、azd，以及可正常運作的 Bicep 專案。這些指令碼僅供診斷，不能證明部署準備狀態、容量或合規性。執行前請檢查範本掛勾 `azd provision --preview`；掛勾可能會執行任意專案命令。
+
+### PowerShell 部署前檢查工具
 
 ```powershell
 #!/usr/bin/env pwsh
@@ -100,7 +102,14 @@ param(
     [switch]$Detailed
 )
 
-# 輸出顏色編碼
+# Fail native commands into catch blocks instead of reporting false successes.
+$ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSVersion -lt [version]'7.3') {
+    throw 'PowerShell 7.3+ is required for this script.'
+}
+$PSNativeCommandUseErrorActionPreference = $true
+
+# Color coding for output
 $Red = "`e[31m"
 $Green = "`e[32m"
 $Yellow = "`e[33m"
@@ -128,7 +137,7 @@ function Write-Status {
 function Test-Prerequisites {
     Write-Host "${Blue}=== Prerequisites Check ===${Reset}"
     
-    # 檢查 AZD 安裝
+    # Check AZD installation
     try {
         $azdVersion = azd version --output json | ConvertFrom-Json
         Write-Status "AZD CLI installed" "Success" "Version: $($azdVersion.azd.version)"
@@ -138,7 +147,7 @@ function Test-Prerequisites {
         return $false
     }
     
-    # 檢查 Azure CLI 安裝
+    # Check Azure CLI installation
     try {
         $azVersion = az version --output json | ConvertFrom-Json
         Write-Status "Azure CLI installed" "Success" "Version: $($azVersion.'azure-cli')"
@@ -148,7 +157,7 @@ function Test-Prerequisites {
         return $false
     }
     
-    # 檢查 PowerShell 版本
+    # Check PowerShell version
     if ($PSVersionTable.PSVersion.Major -ge 7) {
         Write-Status "PowerShell version" "Success" "Version: $($PSVersionTable.PSVersion)"
     }
@@ -163,23 +172,23 @@ function Test-Authentication {
     Write-Host "`n${Blue}=== Authentication Check ===${Reset}"
     
     try {
-        # 檢查 AZD 認證
+        # Check AZD authentication
         $azdAuth = azd auth login --check-status --output json 2>$null | ConvertFrom-Json
-        if ($azdAuth.status -eq "Logged-in") {
-            Write-Status "AZD authentication" "Success" "User: $($azdAuth.principalName)"
+        if ($azdAuth.status -eq "success") {
+            Write-Status "AZD authentication" "Success" "Token available; expires $($azdAuth.expiresOn)"
         }
         else {
             Write-Status "AZD authentication" "Error" "Run 'azd auth login'"
             return $false
         }
         
-        # 檢查 Azure CLI 認證
+        # Check Azure CLI authentication
         $azAccount = az account show --output json | ConvertFrom-Json
         Write-Status "Azure CLI authentication" "Success" "Subscription: $($azAccount.name)"
         
-        # 驗證訂閱存取權
+        # Validate subscription access
         $subscriptionId = $azAccount.id
-        $subscription = az account subscription show --subscription-id $subscriptionId --output json | ConvertFrom-Json
+        $subscription = az account show --subscription $subscriptionId --output json | ConvertFrom-Json
         Write-Status "Subscription access" "Success" "State: $($subscription.state)"
         
         return $true
@@ -194,39 +203,29 @@ function Test-Permissions {
     Write-Host "`n${Blue}=== Permissions Check ===${Reset}"
     
     try {
-        # 取得當前使用者角色指派
+        # Get current user's role assignments
         $roleAssignments = az role assignment list --assignee (az account show --query user.name --output tsv) --output json | ConvertFrom-Json
         
         $hasContributor = $roleAssignments | Where-Object { 
             $_.roleDefinitionName -eq "Contributor" -or 
-            $_.roleDefinitionName -eq "Owner" -or
-            $_.roleDefinitionName -eq "User Access Administrator"
+            $_.roleDefinitionName -eq "Owner"
         }
         
         if ($hasContributor) {
-            Write-Status "Required permissions" "Success" "Contributor or higher role found"
+            Write-Status "Role assignment inventory" "Info" "Contributor/Owner found; verify effective scope, policy and any role-assignment permissions separately"
         }
         else {
             Write-Status "Required permissions" "Warning" "May need Contributor role for deployment"
         }
         
-        # 測試資源群組建立（如有指定）
+        # Test resource group creation (if specified)
         if ($ResourceGroup) {
             $rgExists = az group exists --name $ResourceGroup --output tsv
             if ($rgExists -eq "true") {
                 Write-Status "Resource group access" "Success" "Resource group '$ResourceGroup' exists"
             }
             else {
-                # 測試建立資源群組的能力
-                try {
-                    az group create --name "preflight-test-rg" --location $Location --output none
-                    az group delete --name "preflight-test-rg" --yes --output none
-                    Write-Status "Resource group creation" "Success" "Can create resource groups"
-                }
-                catch {
-                    Write-Status "Resource group creation" "Error" "Cannot create resource groups"
-                    return $false
-                }
+                Write-Status "Resource group creation" "Warning" "Group does not exist. Review subscription-scope permissions; this diagnostic does not create/delete test groups."
             }
         }
         
@@ -242,25 +241,28 @@ function Test-QuotasAndLimits {
     Write-Host "`n${Blue}=== Quotas and Limits Check ===${Reset}"
     
     try {
-        # 檢查計算配額
+        # Check compute quotas
         $computeUsage = az vm list-usage --location $Location --output json | ConvertFrom-Json
         
-        # 檢查特定配額
+        # Check specific quotas
         $coreQuota = $computeUsage | Where-Object { $_.name.value -eq "cores" }
-        if ($coreQuota) {
+        if ($coreQuota -and $coreQuota.limit -gt 0) {
             $usagePercent = [math]::Round(($coreQuota.currentValue / $coreQuota.limit) * 100, 2)
             if ($usagePercent -lt 80) {
                 Write-Status "Compute cores quota" "Success" "$($coreQuota.currentValue)/$($coreQuota.limit) ($usagePercent%)"
+            } else {
+                Write-Status "Compute cores quota" "Warning" "Missing or zero quota; verify service requirements"
             }
             else {
                 Write-Status "Compute cores quota" "Warning" "$($coreQuota.currentValue)/$($coreQuota.limit) ($usagePercent%)"
             }
         }
         
-        # 檢查應用服務限制
+        # Check App Service limits
         try {
             $appServiceUsage = az appservice list-locations --sku S1 --output json | ConvertFrom-Json
-            if ($appServiceUsage | Where-Object { $_.name -eq $Location }) {
+            $displayLocation = az account list-locations --query "[?name=='$Location'].displayName | [0]" -o tsv
+            if ($appServiceUsage | Where-Object { $_.name -eq $Location -or $_.name -eq $displayLocation }) {
                 Write-Status "App Service availability" "Success" "Available in $Location"
             }
             else {
@@ -271,28 +273,27 @@ function Test-QuotasAndLimits {
             Write-Status "App Service quota check" "Warning" "Could not verify App Service limits"
         }
         
-        # 檢查儲存帳戶限制
-        $storageAccounts = az storage account list --output json | ConvertFrom-Json
-        $accountCount = ($storageAccounts | Measure-Object).Count
-        if ($accountCount -lt 200) {
-            Write-Status "Storage account limit" "Success" "$accountCount/250 storage accounts"
+        # Check storage account limits
+        $storageUsage = @(az storage account show-usage --location $Location --output json | ConvertFrom-Json)[0]
+        if ($storageUsage -and $storageUsage.limit -gt 0 -and $storageUsage.currentValue -lt $storageUsage.limit) {
+            Write-Status "Storage account quota" "Info" "$($storageUsage.currentValue)/$($storageUsage.limit) in $Location"
         }
         else {
-            Write-Status "Storage account limit" "Warning" "$accountCount/250 storage accounts"
+            Write-Status "Storage account quota" "Warning" "No headroom or missing quota data"
         }
         
         return $true
     }
     catch {
         Write-Status "Quota check failed" "Warning" $_.Exception.Message
-        return $true # 非阻塞
+        return $true # Non-blocking
     }
 }
 
 function Test-NetworkConnectivity {
     Write-Host "`n${Blue}=== Network Connectivity Check ===${Reset}"
     
-    # 測試 Azure 端點
+    # Test Azure endpoints
     $endpoints = @(
         "https://management.azure.com/",
         "https://login.microsoftonline.com/",
@@ -306,13 +307,19 @@ function Test-NetworkConnectivity {
             Write-Status "Connectivity to $endpoint" "Success" "Status: $($response.StatusCode)"
         }
         catch {
-            Write-Status "Connectivity to $endpoint" "Error" $_.Exception.Message
+            # A 401/403/404 response may still prove HTTP reachability.
+            if ($_.Exception.Response) {
+                Write-Status "Connectivity to $endpoint" "Info" "HTTP response received; this is not an authorization test"
+            } else {
+                Write-Status "Connectivity to $endpoint" "Error" $_.Exception.Message
+                return $false
+            }
         }
     }
     
-    # 測試 DNS 解析
+    # Test DNS resolution
     try {
-        $dnsResult = Resolve-DnsName "management.azure.com" -ErrorAction Stop
+        $dnsResult = [System.Net.Dns]::GetHostAddresses("management.azure.com")
         Write-Status "DNS resolution" "Success" "Resolved successfully"
     }
     catch {
@@ -326,18 +333,21 @@ function Test-NetworkConnectivity {
 function Test-TemplateValidation {
     Write-Host "`n${Blue}=== Template Validation ===${Reset}"
     
-    # 檢查 azure.yaml 是否存在
+    # Check if azure.yaml exists
     if (Test-Path "azure.yaml") {
         Write-Status "azure.yaml found" "Success"
         
-        # 解析 azure.yaml
+        # Parse azure.yaml
         try {
+            if (-not (Get-Command ConvertFrom-Yaml -ErrorAction SilentlyContinue)) {
+                throw 'ConvertFrom-Yaml requires the powershell-yaml module.'
+            }
             $azureYaml = Get-Content "azure.yaml" -Raw | ConvertFrom-Yaml
             Write-Status "azure.yaml parsing" "Success"
             
-            # 驗證服務
+            # Validate services
             if ($azureYaml.services) {
-                $serviceCount = ($azureYaml.services | Get-Member -MemberType NoteProperty).Count
+                $serviceCount = $azureYaml.services.Count
                 Write-Status "Services defined" "Success" "$serviceCount services found"
             }
             else {
@@ -345,7 +355,7 @@ function Test-TemplateValidation {
             }
         }
         catch {
-            Write-Status "azure.yaml parsing" "Error" "Invalid YAML format"
+            Write-Status "azure.yaml parsing" "Error" $_.Exception.Message
             return $false
         }
     }
@@ -354,13 +364,13 @@ function Test-TemplateValidation {
         return $false
     }
     
-    # 檢查基礎架構檔案
+    # Check for infrastructure files
     if (Test-Path "infra") {
         $bicepFiles = Get-ChildItem -Path "infra" -Filter "*.bicep" -Recurse
         if ($bicepFiles.Count -gt 0) {
             Write-Status "Infrastructure templates" "Success" "$($bicepFiles.Count) Bicep files found"
             
-            # 驗證 main.bicep（如存在）
+            # Validate main.bicep if it exists
             if (Test-Path "infra/main.bicep") {
                 try {
                     az bicep build --file "infra/main.bicep" --stdout | Out-Null
@@ -381,12 +391,12 @@ function Test-TemplateValidation {
         return $false
     }
     
-    # 🧪 新功能：測試基礎架構預覽（安全的模擬執行）
+    # Preview ARM changes only after reviewing the project's hooks.
     try {
-        Write-Status "Infrastructure preview test" "Info" "Running safe dry-run validation..."
+        Write-Status "Infrastructure preview test" "Info" "Previewing proposed changes (not a capacity or deployment guarantee)..."
         $previewResult = azd provision --preview 2>$null
         if ($LASTEXITCODE -eq 0) {
-            Write-Status "Infrastructure preview" "Success" "Preview completed - no deployment errors detected"
+            Write-Status "Infrastructure preview" "Success" "Preview completed; review changes and remaining diagnostics"
         }
         else {
             Write-Status "Infrastructure preview" "Warning" "Preview detected potential issues - review before deployment"
@@ -403,7 +413,7 @@ function Test-RegionalAvailability {
     Write-Host "`n${Blue}=== Regional Availability Check ===${Reset}"
     
     try {
-        # 檢查地點是否有效
+        # Check if location is valid
         $locations = az account list-locations --output json | ConvertFrom-Json
         $validLocation = $locations | Where-Object { $_.name -eq $Location -or $_.displayName -eq $Location }
         
@@ -415,13 +425,13 @@ function Test-RegionalAvailability {
             return $false
         }
         
-        # 檢查區域服務可用性
+        # Check service availability in region
         $services = @("Microsoft.Web", "Microsoft.Sql", "Microsoft.Storage", "Microsoft.KeyVault")
         
         foreach ($service in $services) {
             try {
                 $providers = az provider show --namespace $service --output json | ConvertFrom-Json
-                $resourceTypes = $providers.resourceTypes | Where-Object { $_.locations -contains $Location }
+                $resourceTypes = $providers.resourceTypes | Where-Object { $_.locations -contains $validLocation.displayName }
                 
                 if ($resourceTypes) {
                     Write-Status "$service availability" "Success" "Available in $Location"
@@ -446,11 +456,11 @@ function Test-RegionalAvailability {
 function Test-CostEstimation {
     Write-Host "`n${Blue}=== Cost Estimation Check ===${Reset}"
     
-    # 基本成本估算（準確估算需 Azure 定價 API）
+    # Basic cost estimation (would need Azure Pricing API for accurate estimates)
     Write-Status "Cost estimation" "Info" "Use Azure Pricing Calculator for detailed estimates"
     Write-Status "Monitoring setup" "Info" "Set up Azure Cost Management alerts"
     
-    # 檢查是否有預算
+    # Check if budget exists
     try {
         $budgets = az consumption budget list --output json 2>$null | ConvertFrom-Json
         if ($budgets -and $budgets.Count -gt 0) {
@@ -470,9 +480,9 @@ function Test-CostEstimation {
 function Test-SecurityCompliance {
     Write-Host "`n${Blue}=== Security & Compliance Check ===${Reset}"
     
-    # 檢查常見安全做法
+    # Text-search heuristics only: presence of keywords is not compliance proof.
     try {
-        # 檢查是否已配置金鑰保管庫
+        # Check if Key Vault is configured
         if (Select-String -Path "infra/*.bicep" -Pattern "Microsoft.KeyVault" -Quiet) {
             Write-Status "Key Vault usage" "Success" "Key Vault detected in templates"
         }
@@ -480,7 +490,7 @@ function Test-SecurityCompliance {
             Write-Status "Key Vault usage" "Warning" "Consider using Key Vault for secrets"
         }
         
-        # 檢查是否使用託管身分
+        # Check for managed identity usage
         if (Select-String -Path "infra/*.bicep" -Pattern "managedIdentity|SystemAssigned" -Quiet) {
             Write-Status "Managed Identity" "Success" "Managed Identity detected"
         }
@@ -488,7 +498,7 @@ function Test-SecurityCompliance {
             Write-Status "Managed Identity" "Warning" "Consider using Managed Identity"
         }
         
-        # 檢查是否強制使用 HTTPS
+        # Check for HTTPS enforcement
         if (Select-String -Path "infra/*.bicep" -Pattern "httpsOnly.*true|requireHttps.*true" -Quiet) {
             Write-Status "HTTPS enforcement" "Success" "HTTPS enforcement detected"
         }
@@ -504,7 +514,7 @@ function Test-SecurityCompliance {
     }
 }
 
-# 主執行流程
+# Main execution
 function Invoke-PreflightCheck {
     Write-Host "${Green}AZD Pre-flight Check${Reset}" -ForegroundColor Green
     Write-Host "Environment: $EnvironmentName"
@@ -516,7 +526,7 @@ function Invoke-PreflightCheck {
     $allPassed = $true
     $results = @{}
     
-    # 執行所有檢查
+    # Run all checks
     $results["Prerequisites"] = Test-Prerequisites
     $results["Authentication"] = Test-Authentication
     $results["Permissions"] = Test-Permissions
@@ -527,7 +537,7 @@ function Invoke-PreflightCheck {
     $results["CostEstimation"] = Test-CostEstimation
     $results["SecurityCompliance"] = Test-SecurityCompliance
     
-    # 彙總
+    # Summary
     Write-Host "`n${Blue}=== Pre-flight Check Summary ===${Reset}"
     
     $passedCount = 0
@@ -547,7 +557,7 @@ function Invoke-PreflightCheck {
     Write-Host ""
     if ($allPassed) {
         Write-Host "${Green}✓ All pre-flight checks passed ($passedCount/$totalCount)${Reset}"
-        Write-Host "${Green}✓ Ready for deployment!${Reset}"
+        Write-Host "${Green}✓ Implemented checks passed; review warnings and untested requirements.${Reset}"
         exit 0
     }
     else {
@@ -557,26 +567,27 @@ function Invoke-PreflightCheck {
     }
 }
 
-# 執行預先檢查
+# Run the pre-flight check
+azd env select $EnvironmentName
 Invoke-PreflightCheck
 ```
 
-### Bash 預檢查工具
+### Bash 部署前檢查工具
 
 ```bash
 #!/bin/bash
-# Unix/Linux 系統的預檢檢查 Bash 版本
+# Bash version of pre-flight checks for Unix/Linux systems
 
 set -euo pipefail
 
-# 顏色代碼
+# Color codes
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
 BLUE='\033[0;34m'
-NC='\033[0m' # 無顏色
+NC='\033[0m' # No Color
 
-# 全域變數
+# Global variables
 ENVIRONMENT_NAME=""
 LOCATION=""
 RESOURCE_GROUP=""
@@ -606,7 +617,7 @@ print_status() {
 check_prerequisites() {
     echo -e "${BLUE}=== Prerequisites Check ===${NC}"
     
-    # 檢查 AZD 安裝
+    # Check AZD installation
     if command -v azd >/dev/null 2>&1; then
         local azd_version=$(azd version --output json | jq -r '.azd.version')
         print_status "AZD CLI installed" "success" "Version: $azd_version"
@@ -615,7 +626,7 @@ check_prerequisites() {
         return 1
     fi
     
-    # 檢查 Azure CLI 安裝
+    # Check Azure CLI installation
     if command -v az >/dev/null 2>&1; then
         local az_version=$(az version --output json | jq -r '."azure-cli"')
         print_status "Azure CLI installed" "success" "Version: $az_version"
@@ -624,12 +635,16 @@ check_prerequisites() {
         return 1
     fi
     
-    # 檢查 jq 安裝
+    # Check jq installation
     if command -v jq >/dev/null 2>&1; then
         print_status "jq installed" "success"
     else
-        print_status "jq not found" "warning" "Install jq for better JSON parsing"
+        print_status "jq not found" "error" "jq is required"
+        return 1
     fi
+    python3 -c "import yaml" >/dev/null 2>&1 || {
+        print_status "Python/PyYAML not found" "error" "Python 3 and PyYAML are required"; return 1;
+    }
     
     return 0
 }
@@ -637,16 +652,16 @@ check_prerequisites() {
 check_authentication() {
     echo -e "\n${BLUE}=== Authentication Check ===${NC}"
     
-    # 檢查 AZD 認證
-    if azd auth login --check-status >/dev/null 2>&1; then
-        local principal_name=$(azd auth login --check-status --output json 2>/dev/null | jq -r '.principalName // "Unknown"')
-        print_status "AZD authentication" "success" "User: $principal_name"
+    # Check AZD authentication
+    # --check-status returns exit code 0 even when unauthenticated; inspect JSON.
+    if azd auth login --check-status --output json | jq -e '.status == "success"' >/dev/null; then
+        print_status "AZD authentication" "success" "Token available"
     else
         print_status "AZD authentication" "error" "Run 'azd auth login'"
         return 1
     fi
     
-    # 檢查 Azure CLI 認證
+    # Check Azure CLI authentication
     if az account show >/dev/null 2>&1; then
         local subscription_name=$(az account show --query 'name' --output tsv)
         print_status "Azure CLI authentication" "success" "Subscription: $subscription_name"
@@ -661,11 +676,11 @@ check_authentication() {
 check_template_validation() {
     echo -e "\n${BLUE}=== Template Validation ===${NC}"
     
-    # 檢查 azure.yaml
+    # Check azure.yaml
     if [[ -f "azure.yaml" ]]; then
         print_status "azure.yaml found" "success"
         
-        # 基本 YAML 驗證
+        # Basic YAML validation
         if python3 -c "import yaml; yaml.safe_load(open('azure.yaml'))" 2>/dev/null; then
             print_status "azure.yaml parsing" "success"
         else
@@ -677,13 +692,13 @@ check_template_validation() {
         return 1
     fi
     
-    # 檢查基礎架構檔案
+    # Check infrastructure files
     if [[ -d "infra" ]]; then
         local bicep_count=$(find infra -name "*.bicep" | wc -l)
         if [[ $bicep_count -gt 0 ]]; then
             print_status "Infrastructure templates" "success" "$bicep_count Bicep files found"
             
-            # 驗證 main.bicep（如果存在）
+            # Validate main.bicep if exists
             if [[ -f "infra/main.bicep" ]]; then
                 if az bicep build --file "infra/main.bicep" --stdout >/dev/null 2>&1; then
                     print_status "Bicep template validation" "success" "main.bicep is valid"
@@ -706,7 +721,7 @@ check_template_validation() {
 check_regional_availability() {
     echo -e "\n${BLUE}=== Regional Availability Check ===${NC}"
     
-    # 檢查地點是否有效
+    # Check if location is valid
     if az account list-locations --query "[?name=='$LOCATION' || displayName=='$LOCATION']" --output tsv | grep -q .; then
         print_status "Azure region" "success" "Location '$LOCATION' is valid"
     else
@@ -714,11 +729,13 @@ check_regional_availability() {
         return 1
     fi
     
-    # 檢查服務可用性
+    # Check service availability
     local services=("Microsoft.Web" "Microsoft.Sql" "Microsoft.Storage" "Microsoft.KeyVault")
     
+    local display_location
+    display_location=$(az account list-locations --query "[?name=='$LOCATION'].displayName | [0]" -o tsv)
     for service in "${services[@]}"; do
-        if az provider show --namespace "$service" --query "resourceTypes[?locations[?contains(@, '$LOCATION')]]" --output tsv | grep -q .; then
+        if az provider show --namespace "$service" --query "resourceTypes[?contains(locations, '$display_location')]" --output tsv | grep -q .; then
             print_status "$service availability" "success" "Available in $LOCATION"
         else
             print_status "$service availability" "warning" "May not be available in $LOCATION"
@@ -729,8 +746,8 @@ check_regional_availability() {
 }
 
 main() {
-    # 解析命令列參數
-    while [[ $# -gt 0 ]]; 執行中
+    # Parse command line arguments
+    while [[ $# -gt 0 ]]; do
         case $1 in
             --environment-name)
                 ENVIRONMENT_NAME="$2"
@@ -755,7 +772,7 @@ main() {
         esac
     done
     
-    # 驗證必要參數
+    # Validate required parameters
     if [[ -z "$ENVIRONMENT_NAME" || -z "$LOCATION" ]]; then
         echo "Usage: $0 --environment-name <name> --location <location> [--resource-group <rg>] [--detailed]"
         exit 1
@@ -768,20 +785,22 @@ main() {
     echo "Time: $(date '+%Y-%m-%d %H:%M:%S')"
     echo ""
     
-    # 執行檢查
+    # Run checks
     local all_passed=true
     
     check_prerequisites || all_passed=false
+    if ! $all_passed; then exit 1; fi
+    azd env select "$ENVIRONMENT_NAME" || exit 1
     check_authentication || all_passed=false
     check_template_validation || all_passed=false
     check_regional_availability || all_passed=false
     
-    # 摘要
+    # Summary
     echo -e "\n${BLUE}=== Pre-flight Check Summary ===${NC}"
     
     if $all_passed; then
         echo -e "${GREEN}✓ All pre-flight checks passed${NC}"
-        echo -e "${GREEN}✓ Ready for deployment!${NC}"
+        echo -e "${GREEN}✓ Implemented checks passed; review warnings and untested requirements.${NC}"
         exit 0
     else
         echo -e "${RED}✗ Some pre-flight checks failed${NC}"
@@ -790,100 +809,103 @@ main() {
     fi
 }
 
-# 執行主函式
+# Run main function
 main "$@"
 ```
 
 ---
 
-## 手動驗證檢查清單
+## 手動驗證清單
 
 ### 部署前檢查清單
 
-列印此清單，在部署前逐項核對：
+列印此清單，並在部署前確認每個項目：
 
 #### ✅ 環境設定
-- [ ] 已安裝並更新至最新版 AZD CLI
-- [ ] 已安裝並完成 Azure CLI 認證
-- [ ] 選擇正確的 Azure 訂閱
-- [ ] 環境名稱唯一且符合命名規範
-- [ ] 已確認或可建立目標資源群組
+- [ ] 已安裝 AZD CLI，並更新至最新版本
+- [ ] 已安裝 Azure CLI 並完成驗證
+- [ ] 已選取正確的 Azure 訂用帳戶
+- [ ] 環境名稱不重複，且符合命名慣例
+- [ ] 已識別目標資源群組，或可建立該群組
 
-#### ✅ 認證與權限
-- [ ] 成功使用 `azd auth login` 登入
-- [ ] 使用者具備目標訂閱/資源群組的參與者角色
-- [ ] 若適用，配置 CI/CD 用服務主體
-- [ ] 無過期憑證或憑據
+#### ✅ 驗證身分與權限
+- [ ] 已成功使用 `azd auth login`
+- [ ] 驗證身分/的目標訂用帳戶
+- [ ] 使用者在目標訂用帳戶或資源群組上具有「參與者」角色 (若範本會建立角色指派，部署身分也必須具備範圍適當的角色指派權限)
+- [ ] 僅有「參與者」角色並不包含這些權限/已為 CI 設定服務主體 (CD)
+- [ ] （如適用）
 
-#### ✅ 模板驗證
-- [ ] 存在且有效的 `azure.yaml`
-- [ ] azure.yaml 中定義的所有服務皆有相對應的原始碼
-- [ ] `infra/` 目錄中有 Bicep 模板
-- [ ] `main.bicep` 可正確編譯（`az bicep build --file infra/main.bicep`）
-- [ ] 🧪 成功執行基礎架構預覽（`azd provision --preview`）
-- [ ] 所有必需參數皆有預設值或會被提供
-- [ ] 模板中無硬編碼祕密
+#### 沒有已過期的憑證或認證資料
+- [ ] `azure.yaml` ✅ 範本驗證
+- [ ] 存在且為有效的 YAML
+- [ ] azure.yaml 中定義的所有服務都有對應的原始程式碼 `infra/` Bicep 範本位於
+- [ ] `main.bicep` 目錄中且檔案齊全 (`az bicep build --file infra/main.bicep`)
+- [ ] 可順利編譯，沒有錯誤 (`azd provision --preview`)
+- [ ] 🧪 基礎結構預覽可順利執行
+- [ ] 所有必要參數皆有預設值，或將在執行時提供
 
-#### ✅ 資源規劃
-- [ ] 選擇並驗證目標 Azure 區域
-- [ ] 目標區域有提供所需 Azure 服務
-- [ ] 計劃資源的配額足夠
-- [ ] 檢查資源命名是否有衝突
-- [ ] 瞭解資源間依賴關係
+#### 範本中沒有硬編碼的密碼
+- [ ] ✅ 資源規劃
+- [ ] 已選取並驗證目標 Azure 區域
+- [ ] 目標區域提供所需的 Azure 服務
+- [ ] 規劃資源有足夠的配額可用
+- [ ] 已檢查資源命名是否衝突
 
-#### ✅ 網路與安全
-- [ ] 驗證能連接 Azure 端點
-- [ ] 防火牆/代理設置已配置（如需要）
-- [ ] Key Vault 已設定用於祕密管理
-- [ ] 盡可能使用受管理身份識別
-- [ ] 為 Web 應用啟用 HTTPS 強制
+#### 已了解資源之間的相依性
+- [ ] ✅ 網路與安全性
+- [ ] 已確認可連線至 Azure 端點/防火牆
+- [ ] 必要時已設定 Proxy
+- [ ] 已設定 Key Vault 以管理密碼
+- [ ] 盡可能使用受控識別
 
-#### ✅ 成本管理
-- [ ] 使用 Azure 價格計算器完成成本估算
-- [ ] 必要時配置預算警示
-- [ ] 選擇適合環境類型的 SKU
-- [ ] 生產工作負載考慮預留容量
+#### Web 應用程式已啟用 HTTPS 強制執行
+- [ ] ✅ 成本管理
+- [ ] 已使用 Azure 定價計算機計算成本估算
+- [ ] 如有需要，已設定預算警示
+- [ ] 已依環境類型選取適當的 SKU
 
-#### ✅ 監控與可觀察性
-- [ ] 在模板中配置 Application Insights
-- [ ] 規劃 Log Analytics 工作區
-- [ ] 定義關鍵度量警示規則
-- [ ] 應用實作健康檢查端點
+#### 已考慮為正式環境工作負載預留容量
+- [ ] ✅ 監控與可觀測性
+- [ ] 範本中已設定 Application Insights
+- [ ] 已規劃 Log Analytics 工作區
+- [ ] 已為重要計量定義警示規則
 
-#### ✅ 備份與復原
-- [ ] 定義資料資源的備份策略
-- [ ] 文件化復原時間目標 (RTO)
-- [ ] 文件化復原點目標 (RPO)
-- [ ] 生產環境有災難復原計劃
+#### 應用程式已實作健康狀態檢查端點
+- [ ] ✅ 備份與復原
+- [ ] 已為資料資源定義備份策略 (復原時間目標) RTO
+- [ ] 已記錄 (復原點目標) RPO
+- [ ] 已記錄
 
 ---
 
-## 環境驗證
+## 正式環境已備妥災害復原計畫
+
+環境驗證 `grep` 以下 (檢查項目僅供提醒參考。出現相符的字詞並不代表已為正確的資源設定某項功能；沒有出現字詞也不代表該功能不存在/模組)預設值可能已提供該功能。請勿將這些檢查項目用作正式環境的合規性門檻。
 
 ### 開發環境驗證
 
 ```bash
 #!/bin/bash
-# 開發環境特定的驗證
+# Development environment specific validations
 
 validate_dev_environment() {
     echo "=== Development Environment Validation ==="
     
-    # 檢查適合開發的設定
+    # Check for development-friendly configurations
     if grep -q "sku.*Free\|sku.*F1\|sku.*Basic" infra/*.bicep; then
         echo "✓ Development-appropriate SKUs detected"
     else
         echo "⚠ Consider using lower-cost SKUs for development"
     fi
     
-    # 檢查自動關機設定
+    # Check for auto-shutdown configurations
     if grep -q "autoShutdown\|deallocate" infra/*.bicep; then
         echo "✓ Auto-shutdown configuration found"
     else
         echo "ℹ Consider adding auto-shutdown for cost savings"
     fi
     
-    # 驗證開發資料庫設定
+    # Validate development database configurations
     if grep -q "Basic\|S0\|S1" infra/*.bicep; then
         echo "✓ Development database tiers configured"
     else
@@ -892,37 +914,37 @@ validate_dev_environment() {
 }
 ```
 
-### 生產環境驗證
+### 正式環境驗證
 
 ```bash
 #!/bin/bash
-# 生產環境特定的驗證
+# Production environment specific validations
 
 validate_prod_environment() {
     echo "=== Production Environment Validation ==="
     
-    # 檢查高可用性配置
+    # Check for high availability configurations
     if grep -q "zoneRedundant.*true\|Premium\|Standard_GRS" infra/*.bicep; then
         echo "✓ High availability configurations detected"
     else
         echo "⚠ Consider enabling high availability for production"
     fi
     
-    # 檢查備份配置
+    # Check for backup configurations
     if grep -q "backup\|retention\|pointInTimeRestore" infra/*.bicep; then
         echo "✓ Backup configurations found"
     else
         echo "⚠ Ensure backup strategies are implemented"
     fi
     
-    # 驗證監控設置
+    # Validate monitoring setup
     if grep -q "Microsoft.Insights\|Application_Type.*web" infra/*.bicep; then
         echo "✓ Monitoring and observability configured"
     else
         echo "⚠ Add comprehensive monitoring for production"
     fi
     
-    # 檢查安全配置
+    # Check for security configurations
     if grep -q "Microsoft.KeyVault\|managedIdentity\|httpsOnly.*true" infra/*.bicep; then
         echo "✓ Security best practices implemented"
     else
@@ -935,7 +957,7 @@ validate_prod_environment() {
 
 ## 資源驗證
 
-### 配額驗證腳本
+### 配額驗證指令碼
 
 ```python
 #!/usr/bin/env python3
@@ -948,17 +970,17 @@ import subprocess
 import sys
 from typing import Dict, List, Tuple
 
-def run_command(command: List[str]) -> Dict:
+def run_command(command: List[str]) -> dict | list | None:
     """Run Azure CLI command and return JSON result"""
     try:
         result = subprocess.run(command, capture_output=True, text=True, check=True)
         return json.loads(result.stdout)
     except subprocess.CalledProcessError as e:
         print(f"Error running command {' '.join(command)}: {e}")
-        return {}
+        return None
     except json.JSONDecodeError as e:
         print(f"Error parsing JSON: {e}")
-        return {}
+        return None
 
 def check_compute_quotas(location: str) -> bool:
     """Check compute quotas in specified location"""
@@ -976,7 +998,10 @@ def check_compute_quotas(location: str) -> bool:
         if quota_item['name']['value'] in critical_quotas:
             current = quota_item['currentValue']
             limit = quota_item['limit']
-            usage_percent = (current / limit) * 100 if limit > 0 else 0
+            if limit <= 0:
+                print(f"❌ No quota for {quota_item['name']['value']}")
+                return False
+            usage_percent = (current / limit) * 100
             
             status = "✅" if usage_percent < 80 else "⚠️" if usage_percent < 95 else "❌"
             print(f"{status} {quota_item['name']['localizedValue']}: {current}/{limit} ({usage_percent:.1f}%)")
@@ -990,15 +1015,17 @@ def check_storage_limits(location: str) -> bool:
     """Check storage account limits"""
     print(f"\n=== Storage Limits Check ({location}) ===")
     
-    # 取得訂閱中的儲存帳戶
-    accounts = run_command(['az', 'storage', 'account', 'list'])
+    # Retrieve regional quota rather than assuming a subscription-wide constant.
+    usages = run_command(['az', 'storage', 'account', 'show-usage', '--location', location])
     
-    if accounts is None:
+    if not usages:
         print("❌ Could not retrieve storage account information")
         return False
     
-    account_count = len(accounts)
-    max_accounts = 250  # 預設的 Azure 限制
+    account_count = usages['currentValue']
+    max_accounts = usages['limit']
+    if max_accounts <= 0:
+        return False
     
     usage_percent = (account_count / max_accounts) * 100
     status = "✅" if usage_percent < 80 else "⚠️" if usage_percent < 95 else "❌"
@@ -1011,18 +1038,14 @@ def check_network_limits(location: str) -> bool:
     """Check network-related limits"""
     print(f"\n=== Network Limits Check ({location}) ===")
     
-    # 檢查虛擬網路
-    vnets = run_command(['az', 'network', 'vnet', 'list'])
-    if vnets is not None:
-        vnet_count = len(vnets)
-        print(f"✅ Virtual Networks: {vnet_count}/1000")
-    
-    # 檢查公共 IP 位址
-    public_ips = run_command(['az', 'network', 'public-ip', 'list'])
-    if public_ips is not None:
-        ip_count = len(public_ips)
-        print(f"✅ Public IP Addresses: {ip_count}/1000")
-    
+    usages = run_command(['az', 'network', 'list-usages', '--location', location])
+    if not usages:
+        return False
+    for item in usages:
+        current, limit = item['currentValue'], item['limit']
+        print(f"{item['name']['value']}: {current}/{limit}")
+        if limit <= 0 or current >= limit:
+            return False
     return True
 
 def main():
@@ -1034,19 +1057,20 @@ def main():
     
     print("🔍 Azure Quota and Limits Validation")
     print(f"📍 Location: {location}")
-    print(f"⏰ Time: {subprocess.run(['date'], capture_output=True, text=True).stdout.strip()}")
+    from datetime import datetime, timezone
+    print(f"⏰ Time: {datetime.now(timezone.utc).isoformat()}")
     
     all_passed = True
     
-    # 執行檢查
+    # Run checks
     all_passed &= check_compute_quotas(location)
     all_passed &= check_storage_limits(location)
     all_passed &= check_network_limits(location)
     
-    # 總結
+    # Summary
     print(f"\n=== Quota Check Summary ===")
     if all_passed:
-        print("✅ All quota checks passed - sufficient capacity available")
+        print("✅ Implemented quota thresholds passed; not a capacity reservation")
         sys.exit(0)
     else:
         print("❌ Some quota limits are near capacity - consider requesting increases")
@@ -1058,20 +1082,20 @@ if __name__ == "__main__":
 
 ---
 
-## 安全與合規檢查
+## 安全性與合規性檢查
 
-### 安全驗證腳本
+### 安全性驗證指令碼
 
 ```bash
 #!/bin/bash
-# AZD 部署的安全性與合規性驗證
+# Security and compliance validation for AZD deployments
 
 check_security_practices() {
     echo "=== Security Best Practices Check ==="
     
     local issues_found=0
     
-    # 檢查金鑰保管庫的使用情況
+    # Check for Key Vault usage
     if grep -r "Microsoft.KeyVault" infra/ >/dev/null 2>&1; then
         echo "✅ Key Vault detected in infrastructure"
     else
@@ -1079,7 +1103,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # 檢查託管身份的使用情況
+    # Check for managed identity usage
     if grep -r "managedIdentity\|SystemAssigned\|UserAssigned" infra/ >/dev/null 2>&1; then
         echo "✅ Managed Identity configuration detected"
     else
@@ -1087,7 +1111,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # 檢查 HTTPS 強制執行
+    # Check for HTTPS enforcement
     if grep -r "httpsOnly.*true\|requireHttps.*true" infra/ >/dev/null 2>&1; then
         echo "✅ HTTPS enforcement detected"
     else
@@ -1095,7 +1119,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # 檢查最低 TLS 版本
+    # Check for minimum TLS version
     if grep -r "minimumTlsVersion.*'TLS1_2'" infra/ >/dev/null 2>&1; then
         echo "✅ Minimum TLS 1.2 configuration detected"
     else
@@ -1103,7 +1127,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # 檢查公眾存取限制
+    # Check for public access restrictions
     if grep -r "allowBlobPublicAccess.*false\|publicNetworkAccess.*Disabled" infra/ >/dev/null 2>&1; then
         echo "✅ Public access restrictions detected"
     else
@@ -1111,7 +1135,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # 檢查網路安全群組
+    # Check for network security groups
     if grep -r "Microsoft.Network/networkSecurityGroups" infra/ >/dev/null 2>&1; then
         echo "✅ Network Security Groups detected"
     else
@@ -1124,21 +1148,21 @@ check_security_practices() {
 check_compliance_requirements() {
     echo -e "\n=== Compliance Requirements Check ==="
     
-    # 檢查資料加密
+    # Check for data encryption
     if grep -r "encryption\|encryptionAtRest\|transparentDataEncryption" infra/ >/dev/null 2>&1; then
         echo "✅ Encryption configurations detected"
     else
         echo "⚠️  Encryption configurations not found - ensure data is encrypted"
     fi
     
-    # 檢查稽核日誌記錄
+    # Check for audit logging
     if grep -r "Microsoft.Insights.*auditingSettings\|diagnosticSettings" infra/ >/dev/null 2>&1; then
         echo "✅ Audit logging configurations detected"
     else
         echo "⚠️  Audit logging not found - consider enabling for compliance"
     fi
     
-    # 檢查備份與保留政策
+    # Check for backup and retention policies
     if grep -r "backup.*Policy\|retentionPolicy\|retention.*Days" infra/ >/dev/null 2>&1; then
         echo "✅ Backup and retention policies detected"
     else
@@ -1146,7 +1170,7 @@ check_compliance_requirements() {
     fi
 }
 
-# 主要執行程序
+# Main execution
 main() {
     echo "🔒 Security and Compliance Validation"
     echo "📁 Checking infra/ directory for security best practices"
@@ -1157,13 +1181,13 @@ main() {
         exit 1
     fi
     
-    local security_issues
-    security_issues=$(check_security_practices)
+    local security_issues=0
+    check_security_practices || security_issues=$?
     check_compliance_requirements
     
     echo -e "\n=== Security Check Summary ==="
     if [[ $security_issues -eq 0 ]]; then
-        echo "✅ All security checks passed"
+        echo "✅ Text-search reminders passed; this is not a security/compliance assessment"
         exit 0
     else
         echo "⚠️  $security_issues security recommendations found"
@@ -1177,7 +1201,7 @@ main "$@"
 
 ---
 
-## 與 CI/CD 整合
+## 與 CI 整合/CD
 
 ### GitHub Actions 整合
 
@@ -1203,20 +1227,36 @@ on:
 
 jobs:
   preflight:
+    permissions:
+      id-token: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     
     - name: Install AZD
       uses: Azure/setup-azd@v0.1.0
+      with:
+        version: 1.37.2
     
-    - name: Install Azure CLI
-      uses: azure/setup-azure@v3
+    - name: Verify prerequisites
+      run: |
+        az version
+        jq --version
+        python3 -c "import yaml"
     
     - name: Azure Login
-      uses: azure/login@v1
+      uses: azure/login@v2
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        client-id: ${{ vars.AZURE_CLIENT_ID }}
+        tenant-id: ${{ vars.AZURE_TENANT_ID }}
+        subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+    - name: AZD Login
+      run: |
+        azd auth login --client-id "${{ vars.AZURE_CLIENT_ID }}" \
+          --tenant-id "${{ vars.AZURE_TENANT_ID }}" \
+          --federated-credential-provider github
     
     - name: Run Pre-flight Checks
       run: |
@@ -1230,13 +1270,9 @@ jobs:
         chmod +x ./scripts/security-check.sh
         ./scripts/security-check.sh
     
-    - name: Upload Results
-      uses: actions/upload-artifact@v3
-      if: always()
-      with:
-        name: preflight-results
-        path: preflight-results.json
 ```
+
+為此工作流程設定聯合憑證，並建立/執行已儲存的指令碼前，請還原所選的 azd 環境。這些範例只會輸出至主控台；不會產生 `preflight-results.json` 或 JUnit 檔案。
 
 ### Azure DevOps 整合
 
@@ -1272,76 +1308,80 @@ steps:
       curl -fsSL https://aka.ms/install-azd.sh | bash
       export PATH=$PATH:~/.azd/bin
 
-- task: Bash@3
+- task: AzureCLI@2
   displayName: 'Run Pre-flight Checks'
   inputs:
-    targetType: filePath
-    filePath: './scripts/preflight-check.sh'
-    arguments: '--environment-name ${{ parameters.environment }} --location ${{ parameters.location }}'
-
-- task: PublishTestResults@2
-  displayName: 'Publish Pre-flight Results'
-  condition: always()
-  inputs:
-    testResultsFormat: 'JUnit'
-    testResultsFiles: 'preflight-results.xml'
-    testRunTitle: 'Pre-flight Validation'
+    azureSubscription: $(serviceConnection)
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      set -e
+      # Requires a workload-identity-federated service connection.
+      # AzureCLI@2 supplies AZURESUBSCRIPTION_* for the azd provider.
+      azd auth login --federated-credential-provider azure-pipelines
+      bash ./scripts/preflight-check.sh \
+        --environment-name "${{ parameters.environment }}" \
+        --location "${{ parameters.location }}"
+  env:
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 ```
+
+管線必須還原/並建立其 azd 環境，且在執行此工作前儲存本課程展示的指令碼。請設定聯合服務連線並授予管線所需的權杖權限。不要預期先前工作中的 Azure CLI 登入可用來驗證後續的一般 Bash 工作。 `AzureCLI@2` 工作
 
 ---
 
-## 最佳實踐總結
+## 最佳實務摘要
 
-### ✅ 預檢查最佳實踐
+### ✅ 部署前檢查最佳實務
 
 1. <strong>盡可能自動化</strong>
    - 將檢查整合至 CI/CD 管線
-   - 使用腳本確保檢查可重複執行
-   - 保存結果以備審計追蹤
+   - 使用指令碼進行可重複的驗證
+   - 儲存結果以供稽核
 
-2. <strong>環境特定驗證</strong>
-   - 不同的檢查對象：開發/測試/生產
-   - 各環境適用的安全需求
-   - 非生產環境的成本優化
+2. <strong>依環境進行驗證</strong>
+   - 對開發環境/預備環境/正式環境
+   - 分別執行不同的檢查
+   - 依各環境設定適當的安全性要求
 
-3. <strong>全面涵蓋</strong>
-   - 認證與權限
+3. <strong>最佳化非正式環境的成本</strong>
+   - 涵蓋範圍完整
+   - 驗證身分與權限
    - 資源配額與可用性
-   - 模板驗證與語法
-   - 安全與合規要求
+   - 範本驗證與語法
 
-4. <strong>清晰報告</strong>
-   - 色彩標示狀態指示
-   - 詳細錯誤訊息含修正建議
-   - 摘要報告便於快速評估
+4. <strong>安全性與合規性要求</strong>
+   - 清楚的報告
+   - 以顏色標示狀態
+   - 提供詳細的錯誤訊息與修正步驟
 
-5. <strong>快速失敗</strong>
-   - 重要檢查不通過即停止部署
-   - 提供清晰解決指引
-   - 方便重新執行檢查
+5. <strong>提供便於快速評估的摘要報告</strong>
+   - 及早失敗
+   - 關鍵檢查失敗時停止部署
+   - 提供明確的解決指引
 
-### 常見預檢陷阱
+### 讓檢查能輕鬆重新執行
 
-1. <strong>為了快捷而跳過驗證</strong>
-2. <strong>部署前未充分檢查權限</strong>
-3. <strong>忽略配額限制直至部署失敗</strong>
-4. **未在 CI/CD 管線驗證模板**
-5. <strong>生產環境缺少安全驗證</strong>
-6. <strong>成本估算不足導致預算意外</strong>
+1. <strong>常見的部署前檢查陷阱</strong> 略過驗證
+2. **為了「快速」部署** 權限不足
+3. <strong>未在部署前檢查</strong> 部署失敗前忽略配額限制
+4. <strong>未驗證範本</strong> 在 CI/CD 管線中
+5. <strong>缺少安全性驗證</strong> 未針對正式環境進行
+6. <strong>成本估算不足</strong> 導致預算超出預期
 
 ---
 
-<strong>專家建議</strong>：在 CI/CD 管線中，將預檢查設為獨立作業，先於正式部署作業執行。如此能及早發現問題，並提供更快的開發者回饋。
+<strong>專業提示</strong>: 在 CI/CD 管線中將部署前檢查設為獨立工作/，並安排在實際部署工作之前。這樣可以及早發現問題，並讓開發人員更快收到回饋。
 
 ---
 
 <strong>導覽</strong>
-- <strong>上一課程</strong>： [SKU 選擇](sku-selection.md)
-- <strong>下一課程</strong>： [備忘單](../../resources/cheat-sheet.md)
+- <strong>上一課</strong>: [SKU 選擇](sku-selection.md)
+- <strong>下一課</strong>: [速查表](../../resources/cheat-sheet.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件係使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於翻譯的準確性，但請注意，機器翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤譯負責。
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

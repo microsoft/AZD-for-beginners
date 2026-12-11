@@ -1,798 +1,269 @@
-# Microservices Architecture - Container App Example
+# 雙服務微服務 — Azure Container Apps
 
-⏱️ <strong>估計時間</strong>: 25-35 分鐘 | 💰 <strong>估計成本</strong>: ~$50-100/月 | ⭐ <strong>複雜度</strong>: 進階
+**程度:** 中級 · **時間:** 包括設定需時 45–60 分鐘
 
-一個 <strong>簡化但可運作</strong> 的微服務架構，使用 AZD CLI 部署到 Azure Container Apps。此範例示範服務間通訊、容器編排與監控，採用實用的 2 服務設定。
+此學習範例實作一個 **Node.js API Gateway** 及一個 **唯讀的 Python
+Product Service**. 包含原始碼、Dockerfile、Bicep 及 azd 設定。
+這並非經過正式環境強化的系統。
 
-> **📚 學習方式**: 本範例從最小的 2 服務架構（API Gateway + 後端服務）開始，您可以實際部署並從中學習。掌握基礎後，我們會提供擴展到完整微服務生態系統的指引。
+## 您將學到
 
-## 您將學到什麼
-
-完成此範例後，您將能：
-- 將多個容器部署到 Azure Container Apps
-- 使用內部網路實現服務到服務的通訊
-- 設定基於環境的調整與健康檢查
-- 使用 Application Insights 監控分散式應用程式
-- 了解微服務的部署模式與最佳實踐
-- 學習如何從簡單逐步擴展到複雜架構
-
-## 架構
-
-### 第 1 階段：我們正在建造的內容（包含於此範例）
+- 獨立部署兩項服務。
+- 透過 HTTPS 使用內部後端 FQDN。
+- 驗證成功、找不到及服務無法使用時的回應。
+- 了解遙測資料及獨立擴展的界線。
 
 ```mermaid
-graph TD
-    Internet[互聯網] -- HTTPS --> Gateway[API 閘道<br/>Node.js 容器<br/>路由請求<br/>健康檢查<br/>請求日誌]
-    Gateway -- 內部 HTTP --> Product[產品服務<br/>Python 容器<br/>產品 CRUD<br/>記憶體內資料儲存<br/>REST API]
-    Product --> Insights[應用程式洞察<br/>監控與日誌]
-```
-**為什麼從簡單開始？**
-- ✅ 快速部署並理解（25-35 分鐘）
-- ✅ 在不複雜化的情況下學習核心微服務模式
-- ✅ 可修改與實驗的可運作程式碼
-- ✅ 學習成本較低（約 $50-100/月，相對於 $300-1400/月）
-- ✅ 在加入資料庫與訊息佇列前建立信心
-
-<strong>比喻</strong>：把這當作學開車。您從空蕩的停車場（2 個服務）開始，熟悉基礎後再進入市區交通（5 個以上服務加上資料庫）。
-
-### 第 2 階段：未來擴展（參考架構）
-
-掌握 2 服務架構後，您可以擴展到：
-
-```
-Full Architecture (Not Included - For Reference)
-├── API Gateway (✅ Included)
-├── Product Service (✅ Included)
-├── Order Service (🔜 Add next)
-├── User Service (🔜 Add next)
-├── Notification Service (🔜 Add last)
-├── Azure Service Bus (🔜 For async communication)
-├── Cosmos DB (🔜 For product persistence)
-├── Azure SQL (🔜 For order management)
-└── Azure Storage (🔜 For file storage)
+flowchart LR
+    Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
+    Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
+    Gateway -. request/dependency telemetry .-> Insights[Application Insights]
+    Product -. application log traces .-> Insights
 ```
 
-請參閱文件結尾的「Expansion Guide」章節，獲得逐步指示。
-
-## 包含的功能
-
-✅ <strong>服務發現</strong>：容器之間的自動 DNS 發現  
-✅ <strong>負載平衡</strong>：跨複本的內建負載平衡  
-✅ <strong>自動擴縮</strong>：依服務獨立擴縮，依據 HTTP 請求  
-✅ <strong>健康監控</strong>：兩個服務的 Liveness 與 Readiness 探針  
-✅ <strong>分散式日誌</strong>：使用 Application Insights 的集中式日誌  
-✅ <strong>內部網路</strong>：安全的服務間通訊  
-✅ <strong>容器編排</strong>：自動部署與擴縮  
-✅ <strong>零停機更新</strong>：搭配版本管理的滾動更新  
+產品目錄在記憶體中包含五件固定產品。當中沒有 **POST、
+PUT 或 DELETE 處理常式**, 資料庫、Service Bus、訂單/使用者/通知服務、
+C#或 Go 程式碼。這些是未來的開發構想，並非本範例包含的功能。
+閘道不會驗證使用者；內部入口並不能取代
+應用程式授權。
 
 ## 先決條件
 
-### 所需工具
-
-在開始前，請確認您已安裝以下工具：
-
-1. **[Azure 開發人員 CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)**（版本 1.0.0 或更高）
-   ```bash
-   azd version
-   # 預期輸出：azd 版本 1.0.0 或更高版本
-   ```
-
-2. **[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)**（版本 2.50.0 或更高）
-   ```bash
-   az --version
-   # 預期輸出：azure-cli 2.50.0 或更高版本
-   ```
-
-3. **[Docker](https://www.docker.com/get-started)**（用於本機開發/測試 - 選用）
-   ```bash
-   docker --version
-   # 預期輸出：Docker 版本 20.10 或更高
-   ```
-
-### Azure 要求
-
-- 有效的 **Azure 訂閱**（[建立免費帳戶](https://azure.microsoft.com/free/)）
-- 在訂閱中建立資源的權限
-- 在訂閱或資源群組上具有 **Contributor** 角色
-
-### 知識先備
-
-這是一個 <strong>進階範例</strong>。您應具備：
-- 已完成 [Simple Flask API example](../../../../../examples/container-app/simple-flask-api) 
-- 微服務架構的基本理解
-- 熟悉 REST API 與 HTTP
-- 了解容器概念
-
-**剛接觸 Container Apps？** 建議先從 [Simple Flask API example](../../../../../examples/container-app/simple-flask-api) 開始，學習基礎。
-
-## 快速上手（逐步）
-
-### 步驟 1：克隆並進入目錄
+請先完成 [單一 Flask API](../../../../../examples/container-app/simple-flask-api) 範例。
+安裝目前穩定版本的 azd (在審閱時發佈的版本：1.37.2)、Azure CLI，
+以及已啟動背景程式的 Docker。您需要 Azure 訂用帳戶、資源
+建立權限，以及 Container Apps 區域配額。
 
 ```bash
-git clone https://github.com/microsoft/AZD-for-beginners.git
-cd AZD-for-beginners/examples/container-app/microservices
-```
-
-**✓ 成功檢查**：確認您看到 `azure.yaml`：
-```bash
-ls
-# 預期：README.md、azure.yaml、infra/、src/
-```
-
-### 步驟 2：使用 Azure 驗證
-
-```bash
+azd version
+az version
+docker info
 azd auth login
+az login
 ```
 
-此操作會在瀏覽器中開啟 Azure 驗證頁面。請使用您的 Azure 憑證登入。
+在兩個 CLI 工具中使用相同的訂用帳戶。以下指令使用 Bash。
 
-**✓ 成功檢查**：您應該會看到：
-```
-Logged in to Azure.
-```
+## 部署及驗證
 
-### 步驟 3：初始化環境
+在存放庫根目錄執行：
 
 ```bash
-azd init
-```
-
-<strong>您將看到的提示</strong>：
-- <strong>環境名稱</strong>：輸入一個簡短名稱（例如 `microservices-dev`）
-- **Azure 訂閱**：選擇您的訂閱
-- **Azure 區域**：選擇一個地區（例如 `eastus`、`westeurope`）
-
-**✓ 成功檢查**：您應該會看到：
-```
-SUCCESS: New project initialized!
-```
-
-### 步驟 4：部署基礎設施與服務
-
-```bash
+cd examples/container-app/microservices
+azd env new microservices-demo
 azd up
+GATEWAY_URL=$(azd env get-value API_GATEWAY_URL)
+RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+GATEWAY_NAME=$(azd env get-value API_GATEWAY_NAME)
+PRODUCT_NAME=$(azd env get-value PRODUCT_SERVICE_NAME)
+
+curl --fail-with-body "${GATEWAY_URL}/health"
+curl --fail-with-body "${GATEWAY_URL}/api/products"
+curl --fail-with-body "${GATEWAY_URL}/api/products/1"
+curl -i "${GATEWAY_URL}/api/products/999"
 ```
 
-<strong>會發生的事</strong>（需時 8-12 分鐘）：
-1. 建立 Container Apps 環境
-2. 為監控建立 Application Insights
-3. 建置 API Gateway 容器（Node.js）
-4. 建置 Product Service 容器（Python）
-5. 將兩個容器部署到 Azure
-6. 設定網路與健康檢查
-7. 設置監控與日誌
+**成功:** health 回應 200；清單回應 200，並包含 <strong>五</strong> 件產品；產品 1 是一部 Laptop，
+售價 999.99，庫存 50；未知產品會回傳 404。
+回應中包含描述；時間戳記會有所不同。
 
-**✓ 成功檢查**：您應該會看到：
+初始佈建會在連接埠 80 使用公開的 hello-world 映像，以免嘗試
+從空的登錄檔提取不存在的映像。各服務專用的 Bicep 模組
+及參數檔會在/期間以建置映像、應用程式連接埠及探測設定取代這些映像
+`azd deploy`。主要參數會保留已發佈的映像名稱，以供日後佈建使用。
+
+## 服務及網絡
+
+| 服務 | 公開的端點 | 預設資源 |
+|---|---|---|
+| 閘道 | GET `/`, `/health`, `/api/products`, `/api/products/:id` | 1 vCPU、2 GiB、2–20 個複本 |
+| 產品 | GET `/`, `/health`, `/products`, `/products/<id>` | 0.5 vCPU、1 GiB、1–10 個複本 |
+
+產品入口使用 `external: false` 及 `allowInsecure: false`。Bicep 會將
+`PRODUCT_SERVICE_URL=https://<actual-internal-fqdn>` 注入閘道。HTTP 會
+重新導向；HTTPS 則符合已設定的入口。簡短的 DNS 名稱必須與
+**實際的 Container App 名稱**, 而非邏輯服務金鑰 `product-service`.
+請勿嘗試直接從手提電腦呼叫內部 URL。
+
+閘道對產品呼叫設有五秒逾時。找不到產品 ID 時
+會傳遞 404；傳輸失敗及/其他後端故障則會回傳 503。閘道
+`/health` 只會檢查閘道本身，不會檢查後端是否可用。
+
+## 檔案及設定
+
+```text
+azure.yaml
+infra/main.bicep
+infra/main.parameters.json
+infra/abbreviations.json
+infra/core/container-apps-environment.bicep
+infra/core/monitor.bicep
+infra/app/api-gateway.bicep
+infra/app/api-gateway.parameters.json
+infra/app/product-service.bicep
+infra/app/product-service.parameters.json
+src/api-gateway/{app.js,package.json,Dockerfile}
+src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
-SUCCESS: Your application was deployed to Azure in X minutes Y seconds.
-Endpoint: https://api-gateway-<unique-id>.azurecontainerapps.io
-```
 
-**⏱️ 時間**：8-12 分鐘
+擴展、CPU、/記憶體、連接埠及探測設定均在 `infra/app/*.bicep`中設定。修改這些
+檔案並執行 `azd up` 以套用基礎架構並重新部署。本範例沒有
+`GATEWAY_MAX_REPLICAS` 環境變數參數。
 
-### 步驟 5：測試部署
+如只變更程式碼：
 
 ```bash
-# 取得閘道端點
-GATEWAY_URL=$(azd env get-values | grep API_GATEWAY_URL | cut -d '=' -f2 | tr -d '"')
-
-# 測試 API 閘道的健康狀態
-curl $GATEWAY_URL/health
-
-# 預期輸出:
-# {"status":"健康","service":"api-閘道","timestamp":"2025-11-19T10:30:00Z"}
-```
-
-**透過 gateway 測試 product service**：
-```bash
-# 列出產品
-curl $GATEWAY_URL/api/products
-
-# 預期輸出:
-# [
-#   {"id":1,"name":"手提電腦","price":999.99,"stock":50},
-#   {"id":2,"name":"滑鼠","price":29.99,"stock":200},
-#   {"id":3,"name":"鍵盤","price":79.99,"stock":150}
-# ]
-```
-
-**✓ 成功檢查**：兩個端點皆回傳 JSON 且無錯誤。
-
----
-
-**🎉 恭喜！** 您已將微服務架構部署到 Azure！
-
-## 專案結構
-
-所有實作檔案皆包含在內—這是一個完整、可運作的範例：
-
-```
-microservices/
-│
-├── README.md                         # This file
-├── azure.yaml                        # AZD configuration
-├── .gitignore                        # Git ignore patterns
-│
-├── infra/                           # Infrastructure as Code (Bicep)
-│   ├── main.bicep                   # Main orchestration
-│   ├── abbreviations.json           # Naming conventions
-│   ├── core/                        # Shared infrastructure
-│   │   ├── container-apps-environment.bicep  # Container environment + registry
-│   │   └── monitor.bicep            # Application Insights + Log Analytics
-│   └── app/                         # Service definitions
-│       ├── api-gateway.bicep        # API Gateway container app
-│       └── product-service.bicep    # Product Service container app
-│
-└── src/                             # Application source code
-    ├── api-gateway/                 # Node.js API Gateway
-    │   ├── app.js                   # Express server with routing
-    │   ├── package.json             # Node dependencies
-    │   └── Dockerfile               # Container definition
-    └── product-service/             # Python Product Service
-        ├── main.py                  # Flask API with product data
-        ├── requirements.txt         # Python dependencies
-        └── Dockerfile               # Container definition
-```
-
-**各元件的功能：**
-
-**基礎設施 (infra/)**：
-- `main.bicep`: 協調所有 Azure 資源與其相依性
-- `core/container-apps-environment.bicep`: 建立 Container Apps 環境與 Azure Container Registry
-- `core/monitor.bicep`: 設定 Application Insights 以進行分散式日誌
-- `app/*.bicep`: 個別的 container app 定義，包含擴縮與健康檢查
-
-**API Gateway (src/api-gateway/)**：
-- 對外的服務，將請求路由到後端服務
-- 實作日誌、錯誤處理與請求轉發
-- 示範服務到服務的 HTTP 通訊
-
-**Product Service (src/product-service/)**：
-- 內部服務，含產品目錄（為簡單起見採記憶體儲存）
-- 提供 REST API 與健康檢查
-- 範例後端微服務模式
-
-## 服務概覽
-
-### API Gateway (Node.js/Express)
-
-<strong>埠</strong>：8080  
-<strong>存取</strong>：公開（外部進入）  
-<strong>用途</strong>：將進來的請求路由到適當的後端服務  
-
-<strong>端點</strong>：
-- `GET /` - 服務資訊
-- `GET /health` - 健康檢查端點
-- `GET /api/products` - 轉發到 product service（列出全部）
-- `GET /api/products/:id` - 轉發到 product service（依 ID 取得）
-
-<strong>主要功能</strong>：
-- 使用 axios 的請求路由
-- 集中式日誌
-- 錯誤處理與逾時管理
-- 透過環境變數進行服務發現
-- 與 Application Insights 整合
-
-<strong>程式碼重點</strong>（`src/api-gateway/app.js`）：
-```javascript
-// 內部服務之間的通訊
-app.get('/api/products', async (req, res) => {
-  const response = await axios.get(`${PRODUCT_SERVICE_URL}/products`);
-  res.json(response.data);
-});
-```
-
-### Product Service (Python/Flask)
-
-<strong>埠</strong>：8000  
-<strong>存取</strong>：僅內部（無外部進入）  
-<strong>用途</strong>：管理產品目錄，使用記憶體資料  
-
-<strong>端點</strong>：
-- `GET /` - 服務資訊
-- `GET /health` - 健康檢查端點
-- `GET /products` - 列出所有產品
-- `GET /products/<id>` - 依 ID 取得產品
-
-<strong>主要功能</strong>：
-- 使用 Flask 的 RESTful API
-- 記憶體產品儲存（簡單，無需資料庫）
-- 使用探針進行健康監控
-- 結構化日誌
-- 與 Application Insights 整合
-
-<strong>資料模型</strong>：
-```python
-{
-  "id": 1,
-  "name": "Laptop",
-  "description": "High-performance laptop",
-  "price": 999.99,
-  "stock": 50
-}
-```
-
-**為什麼僅限內部？**
-Product Service 不對外公開。所有請求必須透過 API Gateway，API Gateway 提供：
-- 安全性：受控的存取點
-- 彈性：可在不影響客戶端的情況下變更後端
-- 監控：集中式的請求日誌
-
-## 了解服務通訊
-
-### 服務如何相互通訊
-
-在此範例中，API Gateway 使用 **內部 HTTP 呼叫** 與 Product Service 通訊：
-
-```javascript
-// API 網關 (src/api-gateway/app.js)
-const PRODUCT_SERVICE_URL = process.env.PRODUCT_SERVICE_URL;
-
-// 發出內部 HTTP 請求
-const response = await axios.get(`${PRODUCT_SERVICE_URL}/products`);
-```
-
-<strong>要點</strong>：
-
-1. **基於 DNS 的發現**：Container Apps 自動提供內部服務的 DNS
-   - Product Service FQDN: `product-service.internal.<environment>.azurecontainerapps.io`
-   - 簡化為：`http://product-service`（Container Apps 會解析）
-
-2. <strong>無公開暴露</strong>：在 Bicep 中 Product Service 設定為 `external: false`
-   - 僅能在 Container Apps 環境內存取
-   - 無法從網際網路直接存取
-
-3. <strong>環境變數</strong>：服務 URL 在部署時注入
-   - Bicep 將內部 FQDN 傳給 gateway
-   - 應用程式程式碼中沒有硬編碼的 URL
-
-<strong>比喻</strong>：把它想像成辦公室房間。API Gateway 是接待櫃檯（對外），Product Service 是辦公室房間（僅內部）。訪客必須經由接待才能到達各辦公室。
-
-## 部署選項
-
-### 完整部署（建議）
-
-```bash
-# 部署基礎設施及兩個服務
-azd up
-```
-
-此部署包含：
-1. Container Apps 環境
-2. Application Insights
-3. Container Registry
-4. API Gateway 容器
-5. Product Service 容器
-
-<strong>時間</strong>：8-12 分鐘
-
-### 部署單一服務
-
-```bash
-# 只部署一個服務（在初次 azd up 之後）
-azd deploy api-gateway
-
-# 或部署產品服務
 azd deploy product-service
+azd deploy api-gateway
 ```
 
-<strong>使用情境</strong>：當您更新了一個服務的程式碼並只想重新部署該服務時。
+Node 映像使用 Node 22；Python 映像使用 Python 3.11。兩者均繫結至
+`0.0.0.0`。入口/探測使用連接埠 8080 (閘道) 及 8000 (產品)，次序如上。
 
-### 更新組態
+## 使用 Docker 進行本機開發
+
+在此範例目錄中執行。請使用使用者自訂網絡， **而非 `localhost`
+從一個容器連接另一個容器**:
 
 ```bash
-# 變更縮放參數
-azd env set GATEWAY_MAX_REPLICAS 30
-
-# 以新配置重新部署
-azd up
+docker network create azd-microservices-demo
+docker build -t local-product ./src/product-service
+docker build -t local-gateway ./src/api-gateway
+docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-gateway --network azd-microservices-demo \
+  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+curl --fail-with-body http://localhost:8080/api/products
 ```
 
-## 組態
-
-### 擴縮組態
-
-兩個服務在其 Bicep 檔案中皆設定為基於 HTTP 的自動擴縮：
-
-**API Gateway**：
-- 最少複本數：2（為可用性至少保留 2 個）
-- 最大複本數：20
-- 擴縮觸發：每個複本 50 個並發請求
-
-**Product Service**：
-- 最少複本數：1（如需可縮減為零）
-- 最大複本數：10
-- 擴縮觸發：每個複本 100 個並發請求
-
-<strong>自訂擴縮</strong>（在 `infra/app/*.bicep`）：
-```bicep
-scale: {
-  minReplicas: 1
-  maxReplicas: 10
-  rules: [
-    {
-      name: 'http-scale-rule'
-      http: {
-        metadata: {
-          concurrentRequests: '100'  // Adjust this
-        }
-      }
-    }
-  ]
-}
-```
-
-### 資源配置
-
-**API Gateway**：
-- CPU：1.0 vCPU
-- 記憶體：2 GiB
-- 原因：處理所有外部流量
-
-**Product Service**：
-- CPU：0.5 vCPU
-- 記憶體：1 GiB
-- 原因：輕量級記憶體運算
-
-### 健康檢查
-
-兩個服務皆包含 liveness 與 readiness 探針：
-
-```bicep
-probes: [
-  {
-    type: 'Liveness'
-    httpGet: {
-      path: '/health'
-      port: 8080
-    }
-    initialDelaySeconds: 10
-    periodSeconds: 30
-  }
-  {
-    type: 'Readiness'
-    httpGet: {
-      path: '/health'
-      port: 8080
-    }
-    initialDelaySeconds: 5
-    periodSeconds: 10
-  }
-]
-```
-
-<strong>這代表什麼</strong>：
-- **Liveness**：若健康檢查失敗，Container Apps 會重新啟動容器
-- **Readiness**：若尚未準備好，Container Apps 會停止將流量導向該複本
-
-
-
-## 監控與可觀測性
-
-### 檢視服務日誌
+預期結果：五件產品。此處只會在這個本機 Docker 網絡中使用 HTTP。
 
 ```bash
-# 使用 azd monitor 檢視日誌
-azd monitor --logs
-
-# 或使用 Azure CLI 來針對特定 Container Apps：
-# 串流 API Gateway 的日誌
-az containerapp logs show --name api-gateway --resource-group $RG_NAME --follow
-
-# 檢視最近的產品服務日誌
-az containerapp logs show --name product-service --resource-group $RG_NAME --tail 100
+docker stop azd-product azd-gateway
+docker rm azd-product azd-gateway
+docker network rm azd-microservices-demo
 ```
 
-<strong>預期輸出</strong>：
+## 監控
+
+```bash
+az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --follow
+# In a separate terminal:
+az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
-[api-gateway] API Gateway listening on port 8080
-[api-gateway] Product Service URL: http://product-service
-[api-gateway] GET /api/products 200 - 45ms
-[product-service] Retrieved 5 products
-```
 
-### Application Insights 查詢
+`azd monitor --logs` 會開啟入口網站檢視畫面；不會串流顯示終端機記錄。
+Node SDK 會收集閘道請求/依賴項。Python 的 `AzureLogHandler`
+會匯出 <strong>記錄追蹤</strong>, 而不會自動記錄 Flask 請求、SQL 依賴項或完整的
+分散式追蹤。OpenCensus 是舊版 SDK；擴展此範例時，請優先使用 Azure Monitor OpenTelemetry
+。
 
-在 Azure 入口網站存取 Application Insights，然後執行這些查詢：
+在 Application Insights Logs 中產生請求並檢查：
 
-<strong>找出慢速請求</strong>：
 ```kusto
 requests
 | where timestamp > ago(1h)
-| where duration > 1000  // Requests taking >1 second
-| summarize count() by name, cloud_RoleName
-| order by count_ desc
+| where name contains "products"
+| summarize RequestCount=count(), AvgDuration=avg(duration) by bin(timestamp, 5m)
 ```
 
-<strong>追蹤服務間呼叫</strong>：
+如要查看 Python 應用程式訊息：
+
 ```kusto
-dependencies
+traces
 | where timestamp > ago(1h)
-| where type == "Http"
-| project timestamp, name, target, duration, success
-| order by timestamp desc
+| where message contains "products"
+| project timestamp, message, severityLevel
 ```
 
-<strong>依服務分類的錯誤率</strong>：
-```kusto
-exceptions
-| where timestamp > ago(24h)
-| summarize errorCount = count() by cloud_RoleName, type
-| order by errorCount desc
-```
+請預留資料擷取延遲及抽樣的時間；不要預期請求數目完全準確，亦不要期望
+延遲有保證。本範例沒有設定自訂警示或儀表板。
 
-<strong>時間序列的請求量</strong>：
-```kusto
-requests
-| where timestamp > ago(1h)
-| summarize requestCount = count() by bin(timestamp, 5m), cloud_RoleName
-| render timechart
-```
+## 實踐練習
 
-### 存取監控儀表板
+### 練習 1：修改目錄
+
+**起點:** `src/product-service/main.py`.
+**目標:** 驗證服務可獨立部署。
+將固定 `products` 清單中 Laptop 的庫存由 50 改為 49，執行
+`azd deploy product-service`，然後提出請求 `${GATEWAY_URL}/api/products/1`.
+
+**成功準則 / 解答:** HTTP 200，並包含 `"stock":49`。還原為 50 並重新部署。
+**常見問題:** 修改了閘道，而非擁有產品目錄的服務。
+這會變更來源資料，而非持久化的庫存資料庫。
+
+### 練習 2：驗證複本設定
+
+**起點:** `infra/app/product-service.bicep`.
+**目標:** 在不猜測自動擴展行為的情況下，觀察基礎架構變更。
+將 `minReplicas: 1` 改為 `minReplicas: 2`，執行 `azd up`，然後：
 
 ```bash
-# 取得 Application Insights 詳細資料
-azd env get-values | grep APPLICATIONINSIGHTS
-
-# 開啟 Azure 入口網站監控
-az monitor app-insights component show \
-  --app $(azd env get-values | grep APPLICATIONINSIGHTS_CONNECTION_STRING | cut -d '=' -f2) \
-  --resource-group $(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2) \
-  --query "appId" -o tsv
+az containerapp show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" \
+  --query properties.template.scale -o json
 ```
 
-### 即時指標
+**成功準則:** 已設定的最小值為 2，最大值仍為 10。
+將最小值還原為 1，並執行 `azd up`.
+**常見問題:** `azd deploy` 單獨執行並不會套用至其他共用
+基礎架構的變更。請勿將 `maxReplicas` 設為 0 來模擬故障。
+這是驗證設定，並非負載測試，也不保證複本數量會即時變更。
 
-1. 前往 Azure 入口網站中的 Application Insights
-2. 點選「即時指標」
-3. 查看即時請求、失敗與效能
-4. 測試方式：執行 `curl $(azd env get-values | grep API_GATEWAY_URL | cut -d '=' -f2 | tr -d '"')/api/products`
+### 練習 3：在本機測試服務無法使用時的處理方式
 
-## 實作練習
-
-[註：請參閱上方「實作練習」章節中的完整練習，內容包含逐步驗證部署、資料修改、自動擴縮測試、錯誤處理，以及加入第三個服務等詳細步驟。]
-
-## 成本分析
-
-### 預估每月成本（此 2 服務範例）
-
-| Resource | Configuration | Estimated Cost |
-|----------|--------------|----------------|
-| API Gateway | 2-20 replicas, 1 vCPU, 2GB RAM | $30-150 |
-| Product Service | 1-10 replicas, 0.5 vCPU, 1GB RAM | $15-75 |
-| Container Registry | Basic tier | $5 |
-| Application Insights | 1-2 GB/month | $5-10 |
-| Log Analytics | 1 GB/month | $3 |
-| **Total** | | **$58-243/month** |
-
-<strong>依使用情況的成本細分</strong>：
-- <strong>輕量流量</strong>（測試/學習）：約 $60/月
-- <strong>中等流量</strong>（小型生產）：約 $120/月
-- <strong>高流量</strong>（繁忙時段）：約 $240/月
-
-### 成本優化建議
-
-1. <strong>開發時縮減至零</strong>：
-   ```bicep
-   scale: {
-     minReplicas: 0  // Save $30-40/month when not in use
-     maxReplicas: 10
-   }
-   ```
-
-2. **在加入 Cosmos DB 時使用 Consumption Plan**：
-   - 僅為實際使用付費
-   - 無最低收費
-
-3. **設定 Application Insights 篩樣（Sampling）**：
-   ```javascript
-   appInsights.defaultClient.config.samplingPercentage = 50; // 對 50% 的請求進行抽樣
-   ```
-
-4. <strong>不需要時清理資源</strong>：
-   ```bash
-   azd down
-   ```
-
-### 免費額度選項
-
-在學習/測試期間，可考慮：
-- 使用 Azure 免費額度（首 30 日）
-- 保持最少副本數
-- 測試後刪除（避免持續收費）
-
----
-
-## 清理
-
-為避免持續收費，請刪除所有資源：
+**起點:** 上述兩個本機 Docker 容器均正在執行。
+**目標:** 區分後端故障與找不到產品的情況。
+只停止產品容器：
 
 ```bash
-azd down --force --purge
+docker stop azd-product
+curl -i http://localhost:8080/api/products
+docker start azd-product
+curl --fail-with-body http://localhost:8080/api/products
 ```
 
-<strong>確認提示</strong>:
-```
-? Total resources to delete: 6, are you sure you want to continue? (y/N)
-```
+**成功準則:** 停止期間，閘道會回傳 503，並包含
+`"error":"Product service unavailable"`；重新啟動後，清單會回傳 200。
+如有需要，請稍候片刻待服務啟動後再試。
+**常見問題:** 停止閘道測試的是另一種故障 (不會收到 HTTP 回應).
 
-輸入 `y` 以確認。
+## 成本及正式環境的不足之處
 
-<strong>將被刪除的項目</strong>:
-- Container Apps Environment
-- Both Container Apps (gateway & product service)
-- Container Registry
-- Application Insights
-- Log Analytics Workspace
-- Resource Group
+預設的最少複本會令運算資源持續運行。容器映像登錄檔及監控亦會產生
+費用。每月總費用並無經驗證的固定 $50/金額：請在 Azure 定價計算器中估算區域 CPU/記憶體、
+複本時數、請求、登錄檔及記錄保留所產生的費用。請使用
+[Azure 定價計算器](https://azure.microsoft.com/pricing/calculator/).
+。請盡快刪除學習資源。
 
-**✓ 驗證清理**:
+正式環境尚需處理驗證、/授權、具範圍限制的受控識別、
+持久化資料、輸入/及回應驗證、受支援的可觀測性儀器設定、
+負載/及故障測試、CI/／CD、警示及復原程序。新增訂單
+服務、佇列或資料庫是另一項實作工作，並非已完成的
+練習，也不是此處已提供的功能。
+
+## 疑難排解及清理
+
+- **首次佈建時找不到映像:** 引導設定應使用公開映像；
+  請驗證主要映像參數的預設值及部署模組對應。
+- **503 products:** 請檢查產品記錄、映像修訂版本及注入的內部 HTTPS URL。
+- **路徑出現非預期的 404:** 產品 API 為唯讀；請驗證路由，而非不存在的 CRUD 處理常式。
+- **沒有遙測資料:** 請在不公開連接字串的情況下檢查執行階段連接字串，並
+  預留資料擷取時間。Python 的請求資料表不會由其記錄處理常式填入。
+
+請在此範例目錄中執行：
+
 ```bash
-az group list --query "[?starts_with(name,'rg-microservices')]" --output table
+azd down
 ```
 
-應該會回傳空結果。
+請檢視刪除提示，並確認專用資源組已移除。
 
----
-
-## 擴充指南：從 2 個服務到 5 個以上
-
-當你熟悉這個 2 服務架構後，以下是擴充的方法：
-
-### 階段 1：新增資料庫持久化（下一步）
-
-**為 Product Service 新增 Cosmos DB**:
-
-1. 建立 `infra/core/cosmos.bicep`:
-   ```bicep
-   resource cosmosAccount 'Microsoft.DocumentDB/databaseAccounts@2023-04-15' = {
-     name: name
-     location: location
-     kind: 'GlobalDocumentDB'
-     properties: {
-       databaseAccountOfferType: 'Standard'
-       locations: [{ locationName: location, failoverPriority: 0 }]
-     }
-   }
-   ```
-
-2. 更新 product service，改用 Cosmos DB 取代記憶體內資料
-
-3. 預估額外成本：約 $25/月（無伺服器）
-
-### 階段 2：新增第三個服務（訂單管理）
-
-**建立 Order Service**:
-
-1. 新資料夾：`src/order-service/`（Python/Node.js/C#）
-2. 新 Bicep：`infra/app/order-service.bicep`
-3. 更新 API Gateway，路由至 `/api/orders`
-4. 新增 Azure SQL Database 作為訂單持久化
-
-<strong>架構變為</strong>:
-```
-API Gateway → Product Service (Cosmos DB)
-           → Order Service (Azure SQL)
-```
-
-### 階段 3：新增非同步通訊（Service Bus）
-
-<strong>實作事件驅動架構</strong>:
-
-1. 新增 Azure Service Bus：`infra/core/servicebus.bicep`
-2. Product Service 發佈「ProductCreated」事件
-3. Order Service 訂閱產品事件
-4. 新增 Notification Service 以處理事件
-
-<strong>模式</strong>：Request/Response（HTTP）+ 事件驅動（Service Bus）
-
-### 階段 4：新增使用者驗證
-
-<strong>實作使用者服務</strong>:
-
-1. 建立 `src/user-service/`（Go/Node.js）
-2. 新增 Azure AD B2C 或自訂 JWT 驗證
-3. API Gateway 驗證令牌
-4. 服務檢查使用者權限
-
-### 階段 5：生產環境準備
-
-<strong>新增下列元件</strong>:
-- Azure Front Door（全球負載平衡）
-- Azure Key Vault（祕密管理）
-- Azure Monitor Workbooks（自訂儀表板）
-- CI/CD 管道（GitHub Actions）
-- 藍綠部署
-- 為所有服務設定 Managed Identity（託管身分）
-
-<strong>完整生產環境架構成本</strong>：約 $300-1,400/月
-
----
-
-## 進一步學習
-
-### 相關文件
-- [Azure Container Apps 文件](https://learn.microsoft.com/azure/container-apps/)
-- [微服務架構指南](https://learn.microsoft.com/azure/architecture/guide/architecture-styles/microservices)
-- [Application Insights 的分散式追蹤](https://learn.microsoft.com/azure/azure-monitor/app/distributed-tracing)
-- [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-
-### 本課程的下一步
-- ← 上一節： [簡單的 Flask API](../../../../../examples/container-app/simple-flask-api) - 初學者單一容器範例
-- → 下一節： [AI 整合指南](../../../../../examples/docs/ai-foundry) - 新增 AI 功能
-- 🏠 [課程首頁](../../README.md)
-
-### 比較：何時使用哪種方式
-
-**單一 Container App**（簡單 Flask API 範例）:
-- ✅ 簡易應用程式
-- ✅ 單體式架構
-- ✅ 部署快速
-- ❌ 可擴充性有限
-- <strong>成本</strong>：約 $15-50/月
-
-<strong>微服務</strong>（本範例）:
-- ✅ 適用複雜應用程式
-- ✅ 服務可獨立擴展
-- ✅ 團隊自治（不同服務可由不同團隊負責）
-- ❌ 管理較為複雜
-- <strong>成本</strong>：約 $60-250/月
-
-**Kubernetes (AKS)**:
-- ✅ 極高的控制與彈性
-- ✅ 跨雲可攜性
-- ✅ 進階網路功能
-- ❌ 需具備 Kubernetes 專業知識
-- <strong>成本</strong>：最低約 $150-500/月
-
-<strong>建議</strong>：以 Container Apps（本範例）開始，僅在需要 Kubernetes 特定功能時再遷移到 AKS。
-
----
-
-## 常見問題
-
-**問：為何只用 2 個服務而不是 5 個以上？**  
-答：逐步學習。透過簡單範例掌握基礎（服務通訊、監控、縮放），再增加複雜度。此處學到的模式可套用至 100 個服務的架構。
-
-**問：我可以自己新增更多服務嗎？**  
-答：當然可以！依照上方的擴充指南。每個新服務遵循相同模式：建立 src 資料夾、建立 Bicep 檔案、更新 azure.yaml、部署。
-
-**問：這能直接用於生產環境嗎？**  
-答：它是一個穩健的基礎。要達到生產就緒，請加入：Managed Identity、Key Vault、持久化資料庫、CI/CD 管道、監控警示，以及備份策略。
-
-**問：為何不使用 Dapr 或其他 service mesh？**  
-答：為了學習時保持簡單。一旦你理解原生 Container Apps 的網路機制，就可以在進階情境中加入 Dapr。
-
-**問：我如何在本機進行除錯？**  
-答：使用 Docker 在本機執行服務：
-```bash
-cd src/api-gateway
-docker build -t local-gateway .
-docker run -p 8080:8080 -e PRODUCT_SERVICE_URL=http://localhost:8000 local-gateway
-```
-
-**問：我可以使用不同程式語言嗎？**  
-答：可以！本範例示範 Node.js（gateway）+ Python（product service）。你可以混合任何能在容器中執行的語言。
-
-**問：如果我沒有 Azure 額度怎麼辦？**  
-答：使用 Azure 免費方案（新帳號首 30 日）或只部署短期測試並立即刪除。
-
----
-
-> **🎓 學習路徑摘要**：你已學會部署具自動縮放、內部網路、集中監控與生產就緒模式的多服務架構。這個基礎能讓你準備好面對複雜的分散式系統與企業級微服務架構。
-
-**📚 課程導覽：**
-- ← 上一節： [簡單的 Flask API](../../../../../examples/container-app/simple-flask-api)
-- → 下一節： [資料庫整合範例](../../../../../examples/database-app)
-- 🏠 [課程首頁](../../../README.md)
-- 📖 [Container Apps 最佳實務](../../../docs/chapter-04-infrastructure/deployment-guide.md)
+[上一頁：Flask API](../../../../../examples/container-app/simple-flask-api) · [下一頁：資料庫應用程式](../../../../../examples/database-app) ·
+[AI 開發](../../../docs/chapter-02-ai-development/README.md) ·
+[課程首頁](../../../README.md) · [回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**:
-本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不精確之處。原始語言的文件應被視為具權威性的來源。對於重要資訊，建議採用專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或誤釋負責。
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

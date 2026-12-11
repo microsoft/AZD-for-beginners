@@ -1,6 +1,7 @@
-# 7. Yhteenveto & Seuraavat Askeleet
+# 7. Yhteenveto ja seuraavat vaiheet
 
-!!! tip "TÄRKEIMMÄT OPIT OVAT"
+> [!TIP]
+> **TÄRKEIMMÄT OPIT OVAT**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,97 +10,97 @@
 
 ---
 
-## 1. Mitä Saavutitte
+## 1. Mitä sait aikaan
 
-Onnittelut! Tässä työpajassa olet onnistuneesti:
+Onnittelut! Tässä työpajassa onnistuit:
 
 | Moduuli | Saavutus |
 |:---|:---|
-| **Moduuli 1** | Löytö Azure Developer CLI ja valittu AI-malli |
-| **Moduuli 2** | Otettu käyttöön ja validoitu täydellinen AI-agenttiratkaisu |
-| **Moduuli 3** | Hajotettu malli sen arkkitehtuurin ymmärtämiseksi |
-| **Moduuli 4** | Tutustuttu `azure.yaml` -määrityksiin ja elinkaarikoukkuihin |
-| **Moduuli 5** | Räätälöity malli omaan skenaarioon sopivaksi |
-| **Moduuli 6** | Purettu infrastruktuuri turvallisesti ja hallittu resursseja |
+| **Moduuli 1** | Tutustuit Azure Developer CLI:hin ja valitsit tekoälymallin |
+| **Moduuli 2** | Otit käyttöön ja validoit kokonaisen tekoälyagenttiratkaisun |
+| **Moduuli 3** | Purit mallin osiin ymmärtääksesi sen arkkitehtuurin |
+| **Moduuli 4** | Tutustuit `azure.yaml` konfiguraatioon ja elinkaarikoukkuihin |
+| **Moduuli 5** | Mukautit mallin omaan käyttötarkoitukseesi |
+| **Moduuli 6** | Purit infrastruktuurin turvallisesti ja hallitsit resursseja |
 
 ---
 
-## 2. Hallitut Keskeiset Käsitteet
+## 2. Keskeiset hallitsemasi käsitteet
 
 ### Azure Developer CLI (azd)
-- `azd init` - Aloita projektit malleista
-- `azd up` - Provisionoi ja ota käyttöön yhdellä komennolla
+- `azd init` - Alusta projekteja malleista
+- `azd up` - Valmistele resurssit ja ota ne käyttöön yhdellä komennolla
 - `azd env` - Hallitse ympäristömuuttujia
 - `azd down` - Siivoa resurssit turvallisesti
 
-### AZD Mallin Rakenne
-- `azure.yaml` - Määritys- ja käyttöönotto-koukkuja
-- `infra/` - Bicep infrastruktuuri koodina
+### AZD-mallin rakenne
+- `azure.yaml` - Konfigurointi- ja käyttöönottokoukut
+- `infra/` - Bicep-infrastruktuuri koodina
 - `src/` - Sovelluksen lähdekoodi
-- `scripts/` - Automaatio- ja asennusskriptit
+- `scripts/` - Automaatio- ja asennuskomentosarjat
 
-### Microsoft Foundryn Ominaisuudet
-- AI Agent Service älykkäille avustajille
-- Tiedostohaku ja Azure AI Search tiedon hakua varten
-- Sisäänrakennettu seuranta, monitorointi ja arviointi
-- Red teaming AI:n turvallisuuden validoimiseksi
+### Microsoft Foundryn ominaisuudet
+- Tekoälyagenttipalvelu älykkäitä avustajia varten
+- File Search ja Azure AI Search tiedon hakuun
+- Sisäänrakennettu jäljitys, valvonta ja arviointi
+- Red teaming tekoälyn turvallisuuden validointiin
 
 ---
 
-## 3. Jatka Oppimismatkaasi
+## 3. Jatka oppimismatkaasi
 
-### Suositellut Seuraavat Askeleet
+### Suositellut seuraavat vaiheet
 
 | Polku | Resurssi | Aika |
 |:---|:---|:---|
-| **Suorita Koulutus** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Oma tahti |
-| **Kokeile Toista Mallia** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 tuntia |
-| **Syväsukellus** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Jatkuva |
-| **Yhteisö** | [Azure Discord](https://aka.ms/foundry/discord) | Liity tänään! |
+| **Suorita kurssi** | [AZD for Beginners -opetuskokonaisuus](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Omaan tahtiin |
+| **Kokeile toista mallia** | [Microsoft Foundry -mallit](https://ai.azure.com/templates) | 1–2 tuntia |
+| **Syväsukellus** | [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Jatkuvaa |
+| **Yhteisö** | [Azure Discord](https://aka.ms/foundry/discord) | Liity jo tänään! |
 
-### Ehdotetut Mallit Seuraavaksi Kokeiltavaksi
+### Seuraavaksi kokeiltavia malleja
 
-1. **[Aloita AI-chatin kanssa](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Perus-chat omien tietojesi kanssa
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Kehittyneet RAG-kuviot
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Yritysmyynnin skenaariot
+1. **[Aloita tekoälykeskustelulla](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Peruskeskustelu omien tietojesi pohjalta
+2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Edistyneet RAG-mallit
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Yritystason vähittäiskaupan käyttötapaukset
 
 ---
 
-## 4. Työpajan Haaste
+## 4. Työpajan haaste
 
-Valmiina testaamaan taitojasi? Kokeile näitä haasteita:
+Oletko valmis testaamaan taitojasi? Kokeile näitä haasteita:
 
 | Haaste | Kuvaus | Vaikeustaso |
 |:---|:---|:---|
-| **1. Moniagenttinen Skenaario** | Käyttöönotto ja räätälöinti eri toimialalle (esim. terveydenhuolto, rahoitus) | ⭐⭐ |
-| **2. Räätälöity Tietokanta** | Lisää omat datatiedostot ja luo oma hakemisto | ⭐⭐⭐ |
-| **3. Tuotantokäyttöön Julkaisu** | Määritä CI/CD GitHub Actionsilla käyttäen `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Usean agentin käyttötapaus** | Ota ratkaisu käyttöön ja mukauta sitä toiselle toimialalle (esim. terveydenhuolto, rahoitus) | ⭐⭐ |
+| **2. Mukautettu tietämyskanta** | Lisää omia datatiedostoja ja luo mukautettu hakuindeksi | ⭐⭐⭐ |
+| **3. Tuotantoonvienti** | Määritä CI//CD GitHub Actionsilla käyttäen `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Jaa Palautteesi
+## 5. Anna palautetta
 
 Palautteesi auttaa meitä parantamaan tätä työpajaa!
 
-- **GitHub Issues**: [Jätä palaute](https://github.com/microsoft/azd-for-beginners/issues) - merkitse `Workshop`
-- **Discord**: Liity [Microsoft Foundry Discordiin](https://aka.ms/foundry/discord) - kirjoita kanavalle `#get-help`
-- **Osallistuminen**: Auta parantamaan työpajaa lähettämällä pull-pyyntöjä!
+- **GitHub-ongelmat**: [Anna palautetta](https://github.com/microsoft/azd-for-beginners/issues) - lisää tunnisteeksi `Workshop`
+- **Discord**: Liity [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - kirjoita kanavalle `#get-help`
+- **Osallistuminen**: Auta parantamaan työpajaa lähettämällä pull requesteja!
 
 ---
 
 ## Kiitos! 🎉
 
-Kiitos, että suoristit AZD for AI Developers -työpajan. Toivomme, että tämä kokemus on antanut sinulle taidot ja itsevarmuuden rakentaa ja ottaa käyttöön AI-sovelluksia Azurella.
+Kiitos, että suoritit AZD for AI Developers -työpajan. Toivomme, että tämä kokemus on antanut sinulle taidot ja itseluottamuksen tekoälysovellusten rakentamiseen ja käyttöönottoon Azuressa.
 
-**Jatka rakentamista, jatka oppimista, ja tervetuloa Azure AI -kehittäjäyhteisöön!**
+**Jatka rakentamista ja oppimista – tervetuloa Azure AI -kehittäjäyhteisöön!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Koulutuksen Koti** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 Dokumentaatio** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI-mallit** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
+| **📚 Kurssin etusivu** | [AZD for Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Dokumentaatio** | [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ Tekoälymallit** | [Microsoft Foundry -mallit](https://ai.azure.com/templates) |
 | **💬 Yhteisö** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---

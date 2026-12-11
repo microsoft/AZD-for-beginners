@@ -1,6 +1,7 @@
 # 4. Configura un Modello
 
-!!! tip "AL TERMINE DI QUESTO MODULO SARAI CAPACE DI"
+> [!TIP]
+> **Al termine di questo modulo, sarai in grado di:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Per selezionare un modello di chat diverso, aggiorna **nome, versione, formato, 
 
 ## 4. Laboratorio: abilita ricerca e tracciamento opzionali
 
-!!! warning "Queste impostazioni possono aggiungere risorse a pagamento"
+> [!WARNING]
+> **Queste impostazioni possono aggiungere risorse a pagamento**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

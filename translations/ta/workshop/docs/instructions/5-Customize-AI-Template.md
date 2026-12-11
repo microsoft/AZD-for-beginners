@@ -1,470 +1,138 @@
-# 5. ஒரு வார்ப்புருவை தனிப்பயனாக்கவும்
+# 5. ஒரு டெம்ப்ளேட்டைத் தனிப்பயனாக்குதல்
 
-!!! tip "இந்த பகுதியின் இறுதியில் நீங்கள் இந்தக் காரியங்களைச் செய்யக்கூடுவீர்கள்"
+[!TIP]
+> **இந்தத் தொகுதியின் முடிவில் உங்களால் செய்ய முடிவது:**
 
-    - [ ] பொது AI முகவர் திறன்களை ஆராய்ந்தது
-    - [ ] உங்கள் சொந்த index உடன் AI தேடலைச் சேர்த்தது
-    - [ ] டிரேசிங் அளவுகோல்களை செயல்படுத்தி பகுப்பாய்வு செய்தது
-    - [ ] ஒரு மதிப்பீட்டு ஓட்டத்தை நடத்தினீர்கள்
-    - [ ] ரெட்-டீமிங் ஸ்கேனை இயக்கினீர்கள்
-    - [ ] **Lab 5: தனிப்பயனாக்க திட்டத்தை உருவாக்கியது** 
-
----
-
-## 5.1 AI முகவர் திறன்கள்
-
-!!! success "நாங்கள் இதனை லேப் 01 இல் முடித்தோம்"
-
-- **கோப்பு தேடல்**: அறிவு மீட்டெடுப்பிற்கான OpenAI இன் உள்ளமைக்கப்பட்ட கோப்பு தேடல்
-- **சுட்டுகள்**: பதில்களில் மூலத்தின் தானியங்கி ஒதுக்கீடு
-- **தனிப்பயன் வழிமுறைகள்**: முகவரின் நடத்தை மற்றும் பண்பத்தை மாற்றவும்
-- **கருவி ஒருங்கிணைப்பு**: தனிப்பயன் திறன்களுக்கான விரிவாக்கக்கூடிய கருவி அமைப்பு
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 அறிவு மீட்டெடுப்பின் விருப்பங்கள்
+## 5.1 அடிப்படை நிலையை நிறுவுதல்
 
-!!! task "இதனை முடிக்க மாற்றங்கள் செய்து மீண்டும் வெளியிட வேண்டும்"    
-    
-    ```bash title=""
-    # Set environment variables
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+தொடக்கநிலையாக்கப்பட்ட [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) களஞ்சியத்தை முந்தைய தொகுதிகளிலிருந்து பயன்படுத்தவும். எதையும் மாற்றுவதற்கு முன், டெம்ப்ளேட் திருத்தம், AZD பதிப்பு, தேர்ந்தெடுக்கப்பட்ட சூழல், மாதிரி வரிசைப்படுத்தல் மற்றும் செயல்படும் மாதிரி கேள்விகளைப் பதிவு செய்யவும்.
 
-    # Upload data and create my index
+இந்த மாதிரி, agent அடிப்படையிலான அரட்டை பயன்பாட்டைச் செயல்படுத்துகிறது. இது **ஆகாது** சுற்றுச்சூழல் மாறிகளை அமைப்பதாலோ கூடுதல் அறிவுறுத்தல் கோப்புகளைச் சேமிப்பதாலோ இரண்டு agent-களைக் கொண்ட சில்லறை விற்பனை அமைப்பாக மாறாது. கூடுதல் agent-கள், கருவி கையாளிகள், வழிமாற்றம், அங்கீகாரம் மற்றும் தரவு அணுகல் ஆகியவற்றுக்கு பயன்பாட்டுக் குறியீடு தேவை.
 
-    ```
+Foundry-இல் தற்போது வரிசைப்படுத்தப்பட்டுள்ள agent-இன் அறிவுறுத்தல்களையும் கருவிகளையும் ஆய்வு செய்யவும். ஒரு உண்மை சார்ந்த கேள்வி, ஒரு தகவல் மீட்டெடுப்பு கேள்வி, மேலும் மாதிரித் தரவால் பதிலளிக்க முடியாத ஒரு கேள்வி ஆகியவற்றைச் சோதிக்கவும். சரளமான பதில் சரியானது எனக் கருதாமல், மேற்கோள்களை உண்மையான மூல ஆவணங்களுடன் சரிபார்க்கவும்.
 
----
+## 5.2 அறிவு மீட்டெடுப்பைத் தனிப்பயனாக்குதல்
 
-**OpenAI கோப்பு தேடல் (இயல்புநிலை):**
+இந்த டெம்ப்ளேட் கோப்பு அடிப்படையிலான மீட்டெடுப்பையும் விருப்பத் தேர்வான Azure AI Search ஒருங்கிணைப்பையும் ஆதரிக்கிறது. அட்டவணைப்படுத்தல் மற்றும் கருவி உள்ளமைவுக்கு [தற்போதைய AI Search வழிகாட்டியைப்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) பின்பற்றவும்.
 
-- Foundry Agents-க்கு உள்ளமைக்கப்பட்டுள்ளது
-- ஆவண செயலாக்கம் மற்றும் குறியீட்டாக்கம் தானாக நிகழும்
-- மேலும் எந்த கட்டமைப்பும் தேவையில்லை
-
-**Azure AI Search (விருப்பமான):**
-
-- இணைமுறை அர்த்தம் மற்றும் வெக்டர் தேடல்
-- தனிப்பயன் குறியீட்டு மேலாண்மை
-- மேம்பட்ட தேடல் திறன்கள்
-- தேவைப்படுகிறது `USE_AZURE_AI_SEARCH_SERVICE=true`
-
----
-
-## 5.3 [டிரேசிங் மற்றும் கண்காணிப்பு](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "இதனை முடிக்க மாற்றங்கள் செய்து மீண்டும் வெளியிட வேண்டும்"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**டிரேசிங்:**
-
-- OpenTelemetry ஒருங்கிணைப்பு
-- கோரிக்கை/பதிலின் கண்காணிப்பு
-- செயல்திறன் அளவுகோல்கள்
-- Microsoft Foundry போர்டலில் கிடைக்கும்
-
-**லாகிங்:**
-
-- Container Apps இல் செயலி பதிவுகள்
-- Correlation ID-களுடன் கட்டமைக்கப்பட்ட பதிவு
-- நேரடி மற்றும் வரலாற்று பதிவுகளின் பார்வை
-
----
-
-## 5.4 [முகவர் மதிப்பீடு](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**உள்ளூர் மதிப்பீடு:**
-
-- தரம் மதிப்பீட்டிற்கான உள்ளமைக்கப்பட்ட மதிப்பாளர்கள்
-- தனிப்பயன் மதிப்பீடு ஸ்கிரிப்ட்கள்
-- செயல்திறன் பேன்ச்மார்க்கிங்
-
-**தொடர்ச்சியான கண்காணிப்பு:**
-
-- நேரடி தொடர்புகளின் தானியங்கி மதிப்பீடு
-- தரம் அளவுகோல்கள் கண்காணிப்பு
-- செயல்திறன் பின்னடைவு கண்டறிதல்
-
-**CI/CD ஒருங்கிணைப்பு:**
-
-- GitHub Actions வேலைநடை
-- தானியங்கி சோதனை மற்றும் மதிப்பீடு
-- புள்ளியியல் ஒப்பீட்டு சோதனை
-
----
-
-## 5.5 [AI ரெட்-டீமிங் முகவர்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI ரெட்-டீமிங்:**
-
-- தானியங்கி பாதுகாப்பு ஸ்கேனிங்
-- AI அமைப்புகளுக்கான அபாய மதிப்பீடு
-- பல வகை பிரிவுகளில் பாதுகாப்பு மதிப்பீடு
-
-**அங்கீகாரம்:**
-
-- Azure சேவைகளுக்கான Managed Identity
-- விருப்பமான Azure App Service அங்கீகாரம்
-- வளர்ச்சிக்கான அடிப்படை அங்கீகாரம் (basic auth) fallback
-
-
-
-!!! quote "இந்த ஆய்வின் முடிவில் உங்களிடம் கீழ்க்காணும் விஷயங்கள் இருக்க வேண்டும்"
-    - [ ] உங்கள் காட்சி தேவைகளை வரையறுக்கவும்
-    - [ ] சூழல் மாறிலிகளை (config) தனிப்பயனாக்கியிருத்தல்
-    - [ ] முகவர் வழிமுறைகளை (task) தனிப்பயனாக்குதல்
-    - [ ] தனிப்பயனாக்கிய வார்ப்புருவை (app) பிரசாரம் செய்திருத்தல்
-    - [ ] பதிவேற்றத்துக்குப்பின் பணிகளை (manual) முடித்தல்
-    - [ ] ஒரு சோதனை மதிப்பீட்டை இயக்குதல்
-
-This example demonstrates customizing the template for an enterprise retail use case with two specialized agents and multiple model deployments.
-
----
-
-## 5.6 அதை உங்களுக்காக தனிப்பயனாக்குங்கள்!
-
-### 5.6.1. காட்சி தேவைகள்
-
-#### **முகவர் பிரசாரங்கள்:** 
-
-   - Shopper Agent: வாடிக்கையாளர்களுக்கு பொருட்களை கண்டுபிடிக்கவும் மற்றும் ஒப்பிடவும் உதவுகிறது
-   - Loyalty Agent: வாடிக்கையாளர் பரிசுகள் மற்றும் பிரமோஷன்களை நிர்வகிக்கிறது
-
-#### **மாடல் பிரசாரங்கள்:**
-
-   - `gpt-4.1`: முதன்மை பேசு மாடல்
-   - `o3`: சிக்கலான கேள்விகளுக்கான தார்க்க மாடல்
-   - `gpt-4.1-nano`: எளிய தொடர்புகளுக்கான லைட்வேட் மாடல்
-   - `text-embedding-3-large`: தேடலுக்கு உயர்தர எம்பெடிங்குகள்
-
-#### **அம்சங்கள்:**
-
-   - டிரேசிங் மற்றும் கண்காணிப்பு செயல்படுத்தப்பட்டன
-   - பொருள் கேட்டலாக்கிற்காக AI தேடல்
-   - தர உத்தரவாதத்திற்கான மதிப்பீட்டு வடிவமைப்பு
-   - பாதுகாப்பு சரிபார்க்கவரையில் ரெட்-டீமிங்
-
----
-
-### 5.6.2 காட்சி அமலாக்கம்
-
-
-#### 5.6.2.1. பிரசாரம்வரை முன் கட்டமைப்பு
-
-Create a setup script (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# சூழல் பெயரை அமைக்கவும்
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# மண்டலத்தை அமைக்கவும் (மாடல்களின் கிடைப்பின்படி தேர்வு செய்யவும்)
-azd env set AZURE_LOCATION "eastus2"
-
-# எல்லா விருப்ப சேவைகளையும் செயல்படுத்தவும்
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# முதன்மை உரையாடல் மாதிரியை அமைக்கவும் (gpt-4.1 என்பது gpt-4.1க்கு மிக அருகிலுள்ள கிடைக்கும் மாதிரி)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# மேம்படுத்தப்பட்ட தேடலுக்காக எம்பெடிங் மாதிரியை அமைக்கவும்
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# ஏஜென்ட் பெயரை அமைக்கவும் (முதல் ஏஜெண்டை உருவாக்கும்)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# தேடல் குறியீட்டை அமைக்கவும்
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: முகவர் வழிமுறைகள்
-
-Create `custom-agents/shopper-agent-instructions.md`:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-Create `custom-agents/loyalty-agent-instructions.md`:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: பதிப்பீடு ஸ்கிரிப்ட்
-
-Create `deploy-retail.sh`:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# முன்நிபந்தனைகளைச் சரிபார்க்கவும்
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# சுற்றுச்சூழலை அமைக்கவும்
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# தேர்ந்தெடுத்த பிராந்தியத்தில் ஒதுக்கீட்டைச் சரிபார்க்கவும்
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# அடித்தளத்தையும் பயன்பாட்டையும் வெளியிடவும்
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# வெளியீட்டு முடிவுகளை பதிவு செய்யவும்
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# வலைப் பயன்பாட்டின் URL ஐப் பெறவும்
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+சேவையை இயக்குவது மீட்டெடுப்பின் ஒரு பகுதி மட்டுமே. உங்கள் சொந்தத் தரவைப் பதிவேற்றுவதற்கு முன்:
 
-#### 5.6.2.4: பதிப்பேற்றத்திற்குப் பின்னர் கட்டமைப்பு
+1. ஆவணங்களைப் பயன்படுத்த உங்களுக்கு அனுமதி உள்ளதா என்பதை உறுதிப்படுத்தி, முக்கியமான தகவல்களை அகற்றவும்.
+2. உங்கள் பிராந்தியத்தில் ஆதரிக்கப்படும் embedding மாதிரியைத் தேர்ந்தெடுத்து, அதற்குப் பொருந்தக்கூடிய பதிப்பு, deployment வகை மற்றும் வெக்டர் பரிமாணங்களை அமைக்கவும்.
+3. உருவாக்கி/மாதிரியில் ஆவணப்படுத்தப்பட்ட செயல்முறையைப் பயன்படுத்தி குறியீட்டில் தரவை நிரப்பவும்.
+4. அந்தக் குறியீட்டைப் பயன்படுத்துமாறு agent-இன் மீட்டெடுப்புக் கருவியை உள்ளமைக்கவும்.
+5. மீட்டெடுப்பு, மேற்கோள்கள், அங்கீகாரம் மற்றும் தொடர்புடைய ஆவணம் எதுவும் இல்லாதபோது ஏற்படும் நடத்தையைச் சோதிக்கவும்.
 
-Create `configure-retail-agents.sh`:
+இதிலிருந்து மாற வேண்டாம் `text-embedding-3-small` பரிமாணங்களைச் சரிபார்த்து, தேவைக்கேற்ப வெக்டர்களை மீண்டும் உருவாக்குவதன்/மற்றொரு embedding மாதிரிக்கு. இதுபோன்ற பெயர் `retail-products` செயல்படுத்தப்பட்ட பட்டியலோ அணுகல்-கட்டுப்பாட்டுக் கொள்கையோ அல்ல.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 தடமறிதலும் கண்காணிப்பும்
 
-echo "🔧 Configuring retail agents..."
+மாதிரியின் [கண்காணிப்புத்திறன் வழிகாட்டியைப்](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring)பின்பற்றவும். தேவையான Application Insights வளமும் இணைப்பும் ஏற்கெனவே உள்ளனவா என்பதை உறுதிப்படுத்தவும்; உள்கட்டமைப்பு அமைப்புகளை மாற்றினால், இதைப் பயன்படுத்தவும் `azd up`.
 
-# டெப்லாய்மென்ட் தகவல்களைப் பெறவும்
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# கைமுறை அமைப்புக்கான வழிமுறைகள்
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: சோதனை மற்றும் உறுதிப்படுத்தல்
+ஒரு சோதனை கோரிக்கையை அனுப்பி, பின்னர் Container App-இன் பயன்பாட்டுப் பதிவுகளையும் Foundry-இல் உள்ள agent-இன் தடமறிதல் காட்சியையும் ஆய்வு செய்யவும். தாமதம், கருவி அழைப்புகள், பிழைகள் மற்றும் கோரிக்கைக்கும் தடத்திற்கும் இடையிலான தொடர்பைச் சரிபார்க்கவும். வரிசைப்படுத்தல் வெற்றியடைந்தது என்பதற்காக மட்டுமே தொலைநிலையளவீடு இணைக்கப்பட்டுள்ளதாகக் கருத வேண்டாம்.
 
-Create `test-retail-deployment.sh`:
+இதனை `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` ஒப்புதல், மறைத்தல், தக்கவைப்பு மற்றும் அணுகல் கட்டுப்பாடுகளை நீங்கள் வெளிப்படையாக ஆய்வு செய்யாத வரை முடக்கி வைக்கவும். சாதாரண பயன்பாட்டுப் பதிவுகள் பாதிப்பில்லாததாகத் தோன்றினாலும், தடங்களில் முக்கியமான கருவி வாதங்கள் அல்லது ஆவண உள்ளடக்கம் இருக்கலாம்.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 Agent மதிப்பீடு
 
-echo "🧪 Testing retail deployment..."
+மாதிரியின் மதிப்பீட்டுக்கான நுழைவுப் புள்ளி இப்போது [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py)ஆகும்; `evals/` கோப்பகம் அல்ல. மாதிரியின் மூலக் கோப்பகத்திலிருந்து, ஆவணப்படுத்தப்பட்ட தேவைகளைப் பூர்த்தி செய்யும் Python சூழலைப் பயன்படுத்தவும்:
 
-# சுற்றுச்சூழல் மாறிலிகள் அமைக்கப்பட்டுள்ளன என்பதை சரிபார்க்கவும்
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# வலை பயன்பாட்டின் கிடைக்கும் நிலையை சோதிக்கவும்
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# கட்டமைக்கப்பட்டிருந்தால் மதிப்பீட்டை இயக்கவும்
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+இயக்குவதற்கு முன், [மதிப்பீட்டுக்கான முன்நிபந்தனைகளை](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md)பூர்த்தி செய்யவும். சோதனைகள் தேர்ந்தெடுக்கப்பட்ட `.azure/<environment>/.env`சூழலிலிருந்து உள்ளமைவை ஏற்றுகின்றன; நோக்கமுள்ள சூழல் தேர்ந்தெடுக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும். முக்கிய உள்ளீடுகள்:
 
-### 5.6.4 எதிர்பார்க்கப்படும் விளைவுகள்
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`தற்போதைய மாதிரி கோரும் வடிவத்தைப் பயன்படுத்தி (மதிப்பாய்வு செய்யப்பட்ட பதிப்பு பயன்படுத்துகிறது `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`நீதிபதி மாதிரி deployment ஆகப் பயன்படுத்தப்படும்
 
-After following this implementation guide, you will have:
+மதிப்பீட்டாளர் தேர்வு, வரம்புகள், தேவையான பங்குகள் மற்றும் மாதிரிச் செலவுகளைப் புரிந்துகொள்ள சோதனைகளை ஆய்வு செய்யவும். இயக்கம் நிறைவடைந்தது என்பதால் தரத் தடை தானாகவே வெற்றியடைந்ததாகாது; மதிப்பெண்கள், தோல்வியடைந்த/மற்றும் பிழையடைந்த நிகழ்வுகள், இணைக்கப்பட்ட Foundry முடிவுகள் ஆகியவற்றை ஆய்வு செய்யவும்.
 
-1. **பதிவேற்றப்பட்ட உட்கட்டமைப்பு:**
+### தனியான AZD evaluations நீட்டிப்பு
 
-      - மாடல் பிரசாரங்களுடன் Microsoft Foundry திட்டம்
-      - வலை பயன்பாட்டை ஹோஸ்ட் செய்யும் Container Apps
-      - பொருள் கத்தலாக்குக்கான AI Search சேவை
-      - கண்காணிப்பதற்கான Application Insights
+மேலுள்ள Python சோதனை ஒரு **மாதிரிக்கே உரிய பணிச்செயல்முறை.**. விருப்பத் தேர்வான `azure.ai.evaluations` நீட்டிப்பு வேறொரு பணிச்செயல்முறையாகும்; அதற்கெனத் தனியான `evals/azure.eval.yaml` உள்ளமைவு உள்ளது. இது தனியாக நிறுவப்படுகிறது; பொதுவாகக் கிடைக்கும் `microsoft.foundry` 1.0 தொகுப்பில் சேர்க்கப்படவில்லை:
 
-2. **துவக்க முகவர்:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - மூல வழிமுறைகளுடன் Shopper Agent கட்டமைக்கப்பட்டுள்ளது
-      - கோப்பு தேடல் திறன் இயக்கு செய்யப்பட்டுள்ளது
-      - டிரேசிங் மற்றும் கண்காணிப்பு கட்டமைக்கப்பட்டவை
+நீட்டிப்பை முழுமையாக அமைப்பதற்கு, [மதிப்பீட்டுப் பணிச்செயல்முறைகள் மற்றும் இடமாற்றத்தைப்](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md)பார்க்கவும். agents extension beta.22 முதல், நீக்கப்பட்ட `azd ai agent eval` கட்டளைகளைப் பயன்படுத்த வேண்டாம். evaluations நீட்டிப்பை நிறுவுவது, மாதிரியின் Python சோதனைகளை மாற்றாது அல்லது மதிப்பீட்டு உள்ளமைவைத் தானாக உருவாக்காது.
 
-3. **தனிப்பயனாக்கத்திற்கு தயாராக:**
+தனியான **GA-வில் ஹோஸ்ட் செய்யப்பட்ட agent பயிற்சிக்கு,**, இந்தப் பயிற்சியின் மாதிரிக்கு வெளியே உள்ள காலியான கோப்புறையைப் [பயன்படுத்தி, Foundry-இன் உள்ளூரிலிருந்து மேகத்திற்கான வழிகாட்டியைப்](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)பின்பற்றவும். இதற்கு AZD 1.37.0+, `microsoft.foundry` தொகுப்பு, Python 3.13+ மற்றும் தற்போதைய uv தேவை. நீங்கள் ஆய்வு செய்வது `azure.yaml`Agent Inspector மூலம் உள்ளூரில் சோதிப்பது, தொலைநிலை Foundry உருவாக்கத்திற்காக மூலத்தை வரிசைப்படுத்துவது, மேலும் உருவாக்குவது/உள்ளமைப்பதற்கு முன் தரவுத்தொகுப்பு மற்றும் மதிப்பீட்டு அளவுகோலை மதிப்பாய்வு செய்வது `azd ai eval init --name quality`ஆகியவற்றைச் செய்யலாம். இந்த மாதிரியின் சோதனைகளை மாற்ற வேண்டாம்; தொகுப்பை நிறுவுவதால் அதன் ஹோஸ்டிங் மாதிரி மாறும் என்றும் கருத வேண்டாம்.
 
-      - Loyalty Agent ஐ சேர்க்கும் கட்டமைப்பு
-      - தனிப்பயன் வழிமுறை வார்ப்புருக்கள்
-      - சோதனை மற்றும் உறுதிப்படுத்தல் ஸ்கிரிப்ட்கள்
-      - கண்காணிப்பு மற்றும் மதிப்பீட்டு நிறுவல்
+## 5.5 AI ரெட் டீமிங் மற்றும் தொடர்ச்சியான மதிப்பீடு
 
-4. **உற்பத்தி தயாரமைவு:**
+தற்போதைய மாதிரி வழங்குவது [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py)ஆகும். இயக்குவதற்கு முன் அதன் முன்நிபந்தனைகளைப் பூர்த்திசெய்து, நோக்கமுள்ள இலக்கையும் செலவுகளையும் ஆய்வு செய்யவும்:
 
-      - ரெட்-டீமிங் மூலம் பாதுகாப்பு ஸ்கேனிங்
-      - செயல்திறன் கண்காணிப்பு
-      - தர மதிப்பீட்டு வடிவமைப்பு
-      - அளவிறுத்தக்கூடிய கட்டமைப்பு
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-This example demonstrates how the AZD template can be extended and customized for specific enterprise scenarios while maintaining best practices for security, monitoring, and scalability.
+அங்கீகரிக்கப்பட்ட சோதனை deployment மற்றும் செயற்கைத் தரவைப் பயன்படுத்தவும். உருவாக்கப்பட்ட தாக்குதல்களையும் முடிவுகளையும் ஆய்வு செய்யவும்; இந்த ஸ்கேன் மட்டும் பயன்பாடு பாதுகாப்பானது அல்லது இணக்கமானது என்பதை நிறுவாது.
+
+மேலும், [கண்காணிப்புத்திறன் வழிகாட்டி](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) கொள்கலன் தொடங்கும்போது உள்ளமைக்கப்படும் தொடர்ச்சியான மதிப்பீட்டையும் விவரிக்கிறது. இது உருவாக்கப்பட்ட சோதனைப் போக்குவரத்தை அல்ல, உண்மையான பயனர் தொடர்புகளை மதிப்பிடுகிறது; மதிப்பீட்டாளர் ஆதரவு பிராந்தியத்துக்கு ஏற்ப மாறுபடும். தொடர்புகள் இல்லையெனில் மதிப்பீட்டுப் பதிவுகளும் இருக்காது. எல்லா deployment-களுக்கும் ஒரே இயல்புநிலை அமைப்புகள் உள்ளன என்று கருதாமல், நிறுவப்பட்ட மாதிரி பதிப்பையும் மதிப்பீட்டாளர் உள்ளமைவையும் சரிபார்க்கவும்.
+
+அங்கீகாரம் மதிப்பீட்டிலிருந்து தனியானது. மாதிரியில் ஆவணப்படுத்தப்பட்ட அடையாள/அணுகல் அமைப்பைப் பின்பற்றவும். பொது endpoint-ஐப் பாதுகாக்க நம்புவதற்கான ஆவணப்படுத்தப்பட்ட “அடிப்படை அங்கீகார மாற்று” எதுவும் இல்லை.
+
+## 5.6 வடிவமைப்புப் பயிற்சி: சில்லறை விற்பனைத் தனிப்பயனாக்கம்
+
+> [!WARNING]
+> **வடிவமைப்புப் பயிற்சி; நிறைவுசெய்யப்பட்ட deployment அல்ல**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+பின்வருவனவற்றை உள்ளடக்கிய ஒரு சுருக்கமான திட்டத்தை எழுதவும்:
+
+| பகுதி | முடிவும் சேகரிக்க வேண்டிய ஆதாரமும் |
+|------|----------------------------------|
+| Agent பொறுப்புகள் | ஒரு agent-இல் தொடங்கவும்; அல்லது Shopper மற்றும் Loyalty எனத் தனித்தனி agent-களும் வழிமாற்று தர்க்கமும் ஏன் தேவை என்பதை நியாயப்படுத்தவும் |
+| தரவு | ஒரு செயற்கையான பட்டியலை வரையறுக்கவும்/வெகுமதித் தரவுத்தொகுப்பையும் புதுப்பிப்புகளுக்கான பொறுப்பையும் |
+| கருவிகள் | முதலில் படிக்க-மட்டும் கையாளிகளைச் செயல்படுத்தவும்; எழுதும் செயல்களுக்கு அங்கீகாரத்தையும் சரிபார்ப்பையும் குறிப்பிடவும் |
+| மாதிரிகள் | கிடைக்கக்கூடிய மாதிரிப்/பதிப்பைத் தேர்ந்தெடுக்கவும்/SKU சேர்க்கைகளைச் சரிபார்த்து ஒதுக்கீட்டை உறுதிசெய்யவும்; பயன்படுத்தப்படாத மாதிரிகளை வழங்குவதைத் தவிர்க்கவும் |
+| மீட்டெடுப்பு | அட்டவணைப்படுத்தல், embedding பரிமாணங்கள், மேற்கோள்கள் மற்றும் ஆவண-நிலை அணுகல் கட்டுப்பாடுகளை வரையறுக்கவும் |
+| மதிப்பீடு | வெளிப்படையான வரம்புகளுடன் எதிர்பார்க்கப்படும் பதில், ஆதரவற்ற கேள்வி, கருவிப் பயன்பாடு மற்றும் பாதுகாப்பு நிகழ்வுகளைச் சேர்க்கவும் |
+| செயல்பாடுகள் | தொலைநிலையளவீடு, தாமதம்/பிழை வரம்புகள், செலவு வரம்புகள் மற்றும் சுத்தப்படுத்தலுக்கான பொறுப்பை வரையறுக்கவும் |
+
+சேமிப்பது `custom-agents/shopper-agent-instructions.md` மாதிரியை ஏற்றும்படி செய்யாது. உருவாக்கும் பயன்பாட்டுக் குறியீட்டைக் கண்டறியவும்/agent-ஐப் புதுப்பித்து, நீங்கள் மதிப்பாய்வு செய்த அறிவுறுத்தல்களை அங்கே இணைக்கவும்; சோதிப்பதற்கு முன் உருவாகும் agent பதிப்பைச் சரிபார்க்கவும். நீங்கள் செயல்படுத்தாத தரவு அல்லது கருவிகளுக்கான அணுகலை அறிவுறுத்தல்களால் வழங்க முடியாது.
+
+ஒரு நேரத்தில் ஒரு மாற்றத்தைச் செய்து, பாதிக்கப்பட்ட கூறுகளை மறுவரிசைப்படுத்தி, உங்கள் அடிப்படைக் கேள்விகளையும் மதிப்பீடுகளையும் மீண்டும் இயக்கவும். ஒப்பிடுவதற்காகச் செயல்படும் திருத்தத்தைப் பாதுகாத்து வைக்கவும். கட்டமைப்பு வடிவமைப்புக்கான உத்வேகத்திற்கு, [சில்லறை விற்பனை வரைபடத்தைப்](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md)பார்க்கவும்; அதுவும் முழுமையான சில்லறை விற்பனைப் பயன்பாடு அல்ல.
+
+> [!NOTE]
+> **இந்தப் பயிற்சியின் முடிவில் உங்களிடம் இருக்க வேண்டியவை**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+தொடர [உள்கட்டமைப்பை அகற்றுதல்](6-Teardown-Infrastructure.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**பொறுப்பு மறுத்தல்**:
-இந்த ஆவணம் செயற்கை நுண்ணறிவு மொழிபெயர்ப்பு சேவை olan [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்க்கப்பட்டது. நாங்கள் துல்லியத்திற்காக முயற்சித்தாலும், தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறான தகவல்கள் இடம்பெறலாம் என்பதைக் கவனமாகக் கொள்ளவும். அதன் சொந்த மொழியில் உள்ள அசல் ஆவணத்தை அதிகாரப்பூர்வமான மூலமாகக் கருத வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பை பரிந்துரைக்கிறோம். இந்த மொழிபெயர்ப்பின் பயன்பாட்டால் ஏற்படக்கூடிய எந்த தவறுகள் அல்லது தவறான புரிதலிற்காகவோ நாங்கள் பொறுப்பில்லை.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

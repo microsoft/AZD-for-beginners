@@ -1,6 +1,7 @@
-# 7. Povzetek in Naslednji Koraki
+# 7. Povzetek in naslednji koraki
 
-!!! tip "GLAVNA SPOROČILA SO"
+> [!TIP]
+> **KLJUČNA SPOROČILA SO**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,71 +10,71 @@
 
 ---
 
-## 1. Kaj Ste Dosegli
+## 1. Kaj ste dosegli
 
-Čestitke! V tej delavnici ste uspešno:
+Čestitamo! V tej delavnici ste uspešno:
 
 | Modul | Dosežek |
 |:---|:---|
-| **Modul 1** | Spoznali Azure Developer CLI in izbrali vzorec AI |
-| **Modul 2** | Namestili in preverili celovito rešitev AI agentov |
-| **Modul 3** | Razstavili vzorec za razumevanje njegove arhitekture |
-| **Modul 4** | Raziščili `azure.yaml` konfiguracijo in življenjski cikel |
-| **Modul 5** | Prilagodili vzorec za svoj scenarij |
+| **Modul 1** | Spoznali Azure Developer CLI in izbrali predlogo za UI |
+| **Modul 2** | Namestili in preverili celovito rešitev z agenti UI |
+| **Modul 3** | Razčlenili predlogo, da bi razumeli njeno arhitekturo |
+| **Modul 4** | Raziskali `azure.yaml` konfiguracijo in kavlje življenjskega cikla |
+| **Modul 5** | Prilagodili predlogo za svoj primer uporabe |
 | **Modul 6** | Varno odstranili infrastrukturo in upravljali vire |
 
 ---
 
-## 2. Ključni Pojmi, Ki Ste Jih Obvladali
+## 2. Ključni osvojeni koncepti
 
 ### Azure Developer CLI (azd)
-- `azd init` - Inicializacija projektov iz vzorcev
-- `azd up` - Zagotavljanje in nameščanje z eno ukazno vrstico
-- `azd env` - Upravljanje okoljskih spremenljivk
-- `azd down` - Varno čiščenje virov
+- `azd init` - Inicializirajte projekte iz predlog
+- `azd up` - Zagotovite vire in izvedite uvedbo z enim ukazom
+- `azd env` - Upravljajte spremenljivke okolja
+- `azd down` - Varno počistite vire
 
-### Struktura AZD Vzorca
-- `azure.yaml` - Konfiguracijske in namestitvene kljuke
-- `infra/` - Bicep infrastruktura kot koda
+### Struktura predloge AZD
+- `azure.yaml` - Kavlji za konfiguracijo in uvedbo
+- `infra/` - Infrastruktura kot koda v Bicepu
 - `src/` - Izvorna koda aplikacije
-- `scripts/` - Skripte za avtomatizacijo in nastavitev
+- `scripts/` - Skripti za avtomatizacijo in nastavitev
 
-### Zmožnosti Microsoft Foundry
-- AI Agent Service za inteligentne pomočnike
-- Iskanje datotek in Azure AI Search za pridobivanje znanja
-- Vgrajeno sledenje, nadzor in evaluacija
-- Rdeče ekipe za preverjanje varnosti AI
+### Zmogljivosti Microsoft Foundry
+- Storitev AI Agent za inteligentne pomočnike
+- File Search in Azure AI Search za pridobivanje znanja
+- Vgrajeno sledenje, spremljanje in vrednotenje
+- Red teaming za preverjanje varnosti UI
 
 ---
 
-## 3. Nadaljujte Svojo Učno Pot
+## 3. Nadaljujte svojo učno pot
 
-### Priporočeni Naslednji Koraki
+### Priporočeni naslednji koraki
 
 | Pot | Vir | Čas |
 |:---|:---|:---|
-| **Izpopolnjen tečaj** | [AZD za začetnike Kurikulum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Samostojno |
-| **Preizkusite drug vzorec** | [Microsoft Foundry Vzorci](https://ai.azure.com/templates) | 1-2 uri |
-| **Podrobno** | [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Teče |
-| **Skupnost** | [Azure Discord](https://aka.ms/foundry/discord) | Pridružite se danes! |
+| **Zaključi tečaj** | [Učni načrt AZD za začetnike](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | V svojem tempu |
+| **Preizkusi drugo predlogo** | [Predloge Microsoft Foundry](https://ai.azure.com/templates) | 1–2 uri |
+| **Poglobljen pregled** | [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | V teku |
+| **Skupnost** | [Azure Discord](https://aka.ms/foundry/discord) | Pridružite se še danes! |
 
-### Predlagani vzorci za naslednji preizkus
+### Predlagane predloge za naslednji preizkus
 
-1. **[Začnite z AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Osnovni klepet z vašimi podatki
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Napredni RAG vzorci
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Scenariji za poslovno maloprodajo
+1. **[Začnite s klepetom UI](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Osnovni klepet z vašimi podatki
+2. **[Predstavitev Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Napredni vzorci RAG
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Maloprodajni scenariji za podjetja
 
 ---
 
-## 4. Izziv Delavnice
+## 4. Izziv delavnice
 
-Ste pripravljeni preizkusiti svoje sposobnosti? Poskusite te izzive:
+Ste pripravljeni preizkusiti svoje znanje? Poskusite te izzive:
 
-| Izziv | Opis | Težavnost |
+| Izziv | Opis | Zahtevnost |
 |:---|:---|:---|
-| **1. Večagentni scenarij** | Namestite in prilagodite za drugo industrijo (npr. zdravstvo, finance) | ⭐⭐ |
-| **2. Prilagojena baza znanja** | Dodajte svoje podatkovne datoteke in ustvarite po meri iskalni indeks | ⭐⭐⭐ |
-| **3. Produkcijska namestitev** | Nastavite CI/CD z GitHub Actions z uporabo `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Scenarij z več agenti** | Namestite in prilagodite za drugo panogo (npr. zdravstvo, finance) | ⭐⭐ |
+| **2. Zbirka znanja po meri** | Dodajte svoje podatkovne datoteke in ustvarite iskalni indeks po meri | ⭐⭐⭐ |
+| **3. Uvedba v produkcijo** | Nastavite CI/CD z GitHub Actions z uporabo `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
@@ -81,25 +82,25 @@ Ste pripravljeni preizkusiti svoje sposobnosti? Poskusite te izzive:
 
 Vaše povratne informacije nam pomagajo izboljšati to delavnico!
 
-- **GitHub Issues**: [Objavite povratne informacije](https://github.com/microsoft/azd-for-beginners/issues) - označite z `Workshop`
-- **Discord**: Pridružite se [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - objavite v `#get-help`
-- **Prispevki**: Pomagajte izboljšati delavnico z oddajo pull requestov!
+- **Težave GitHub**: [Objavite povratne informacije](https://github.com/microsoft/azd-for-beginners/issues) - označite z `Workshop`
+- **Discord**: Pridružite se [Discordu Microsoft Foundry](https://aka.ms/foundry/discord) - objavite v `#get-help`
+- **Prispevki**: Pomagajte izboljšati delavnico tako, da pošljete zahteve za združitev!
 
 ---
 
 ## Hvala! 🎉
 
-Hvala, ker ste zaključili delavnico AZD za AI razvijalce. Upamo, da vam je ta izkušnja dala veščine in zaupanje za izgradnjo in nameščanje AI aplikacij na Azure.
+Hvala, ker ste opravili delavnico AZD za razvijalce UI. Upamo, da vam je ta izkušnja dala znanje in samozavest za ustvarjanje in uvajanje aplikacij UI v Azure.
 
-**Nadaljujte z gradnjo, nadaljujte z učenjem in dobrodošli v skupnosti Azure AI razvijalcev!**
+**Še naprej ustvarjajte in se učite ter dobrodošli v skupnosti razvijalcev UI v Azure!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Domovska stran tečaja** | [AZD za začetnike](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📚 Domača stran tečaja** | [AZD za začetnike](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
 | **📖 Dokumentacija** | [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI Vzorci** | [Microsoft Foundry Vzorci](https://ai.azure.com/templates) |
+| **🛠️ Predloge UI** | [Predloge Microsoft Foundry](https://ai.azure.com/templates) |
 | **💬 Skupnost** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---

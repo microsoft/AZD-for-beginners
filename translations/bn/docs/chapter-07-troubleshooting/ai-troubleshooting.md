@@ -1,64 +1,61 @@
-# AI-নির্দিষ্ট সমস্যার সমাধান নির্দেশিকা
+# AI-নির্দিষ্ট সমস্যা সমাধানের নির্দেশিকা
 
-**চ্যাপটার নেভিগেশন:**
-- **📚 কোর্স হোম**: [AZD For Beginners](../../README.md)
-- **📖 বর্তমান চ্যাপটার**: চ্যাপটার ৭ - সমস্যার সমাধান ও ডিবাগিং
-- **⬅️ পূর্ববর্তী**: [ডিবাগিং গাইড](debugging.md)
-- **➡️ পরবর্তী চ্যাপটার**: [চ্যাপটার ৮: প্রোডাকশন ও এন্টারপ্রাইজ প্যাটার্নস](../chapter-08-production/production-ai-practices.md)
-- **🤖 সম্পর্কিত**: [চ্যাপটার ২: AI-ফার্স্ট ডেভেলপমেন্ট](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**অধ্যায় নেভিগেশন:**
+- **📚 কোর্সের হোম**: [নতুনদের জন্য AZD](../../README.md)
+- **📖 বর্তমান অধ্যায়**: অধ্যায় ৭ - সমস্যা সমাধান ও ডিবাগিং
+- **⬅️ আগের**: [ডিবাগিং নির্দেশিকা](debugging.md)
+- **➡️ পরের অধ্যায়**: [অধ্যায় ৮: প্রোডাকশন ও এন্টারপ্রাইজ প্যাটার্ন](../chapter-08-production/production-ai-practices.md)
+- **🤖 সম্পর্কিত**: [অধ্যায় ২: AI-প্রথম ডেভেলপমেন্ট](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-এই ব্যাপক সমস্যার সমাধান নির্দেশিকা AZD দিয়ে AI সমাধান ডিপ্লয় করার সময় সাধারণ সমস্যাগুলোর সমাধান এবং Azure AI সার্ভিসগুলোতে বিশেষ ডিবাগিং কৌশলগুলি প্রদান করে।
+এই বিস্তৃত সমস্যা সমাধানের নির্দেশিকায় AZD দিয়ে AI সমাধান স্থাপন করার সময় দেখা দেওয়া সাধারণ সমস্যাগুলোর সমাধান এবং Azure AI পরিষেবার জন্য নির্দিষ্ট ডিবাগিং কৌশল তুলে ধরা হয়েছে।
 
-## বিষয়সূচি
+> **পরিধি:** কমান্ডে উদাহরণ হিসেবে রিসোর্সের নাম ব্যবহার করা হয়েছে; সেগুলো পরিবর্তন করে সঠিক সাবস্ক্রিপশন নির্বাচন করুন। Bicep ব্লকগুলো বিদ্যমান টেমপ্লেটে যুক্ত করার অংশ, স্বতন্ত্র ডেপ্লয়মেন্ট নয়। Python স্নিপেটগুলোর জন্য উল্লেখিত SDK এবং অ্যাপ্লিকেশন কনফিগারেশন প্রয়োজন। এই পর্যালোচনার জন্য Azure-এ কোনো লাইভ ডেপ্লয়মেন্ট চালানো হয়নি।
 
-- [Microsoft Foundry Models সার্ভিস সমস্যাসমূহ](#azure-openai-service-issues)
-- [Azure AI সার্চ সমস্যাসমূহ](#azure-ai-সার্চ-সমস্যাসমূহ)
-- [কন্টেইনার অ্যাপস ডিপ্লয়মেন্ট সমস্যা](#কন্টেইনার-অ্যাপস-ডিপ্লয়মেন্ট-সমস্যা)
-- [প্রমাণীকরণ এবং অনুমতি ত্রুটি](#প্রমাণীকরণ-এবং-অনুমতি-ত্রুটি)
-- [মডেল ডিপ্লয়মেন্ট ব্যর্থতা](#মডেল-ডিপ্লয়মেন্ট-ব্যর্থতা)
-- [পারফরম্যান্স এবং স্কেলিং সমস্যা](#পারফরম্যান্স-এবং-স্কেলিং-সমস্যা)
-- [খরচ এবং কোটা ব্যবস্থাপনা](#খরচ-এবং-কোটা-ব্যবস্থাপনা)
-- [ডিবাগিং টুলস এবং কৌশল](#ডিবাগিং-টুলস-এবং-কৌশল)
+## সূচিপত্র
 
-## Microsoft Foundry Models সার্ভিস সমস্যাসমূহ
+- [Microsoft Foundry Models পরিষেবার সমস্যা](#microsoft-foundry-models-service-issues)
+- [Azure AI Search-এর সমস্যা](#azure-ai-search-problems)
+- [Container Apps ডেপ্লয়মেন্টের সমস্যা](#container-apps-deployment-issues)
+- [প্রমাণীকরণ ও অনুমতি সংক্রান্ত ত্রুটি](#authentication-and-permission-errors)
+- [মডেল ডেপ্লয়মেন্ট ব্যর্থতা](#model-deployment-failures)
+- [পারফরম্যান্স ও স্কেলিংয়ের সমস্যা](#performance-and-scaling-issues)
+- [খরচ ও কোটা ব্যবস্থাপনা](#cost-and-quota-management)
+- [ডিবাগিংয়ের সরঞ্জাম ও কৌশল](#debugging-tools-and-techniques)
 
-### সমস্যা: নির্দিষ্ট অঞ্চলে OpenAI সার্ভিস উপলব্ধ নয়
+## Microsoft Foundry Models পরিষেবার সমস্যা
 
-**লক্ষণসমূহ:**
+### সমস্যা: অঞ্চলে OpenAI পরিষেবা অনুপলব্ধ
+
+**লক্ষণ:**
 ```
 Error: The requested resource type is not available in the location 'westus'
 ```
-  
-**কারণসমূহ:**
-- Microsoft Foundry Models নির্বাচিত অঞ্চলে উপলব্ধ নয়
-- পছন্দ করা অঞ্চলে কোটা শেষ হয়ে গেছে
-- আঞ্চলিক ক্ষমতা সীমাবদ্ধতা
 
-**সমাধানসমূহ:**
+**কারণ:**
+- নির্বাচিত অঞ্চলে Microsoft Foundry Models উপলব্ধ নয়
+- পছন্দের অঞ্চলে কোটা শেষ হয়ে গেছে
+- আঞ্চলিক সক্ষমতার সীমাবদ্ধতা
 
-1. **অঞ্চল উপলব্ধতা পরীক্ষা করুন:**
+**সমাধান:**
+
+1. **অঞ্চলের প্রাপ্যতা যাচাই করুন:**
 ```bash
-# OpenAI এর জন্য উপলব্ধ অঞ্চলগুলি তালিকাভুক্ত করুন
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
-  
+
 2. **AZD কনফিগারেশন আপডেট করুন:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
-  
+
 3. **বিকল্প অঞ্চল ব্যবহার করুন:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -67,91 +64,83 @@ parameters:
 ])
 param openAiLocation string = 'eastus2'
 ```
-  
-### সমস্যা: মডেল ডিপ্লয়মেন্ট কোটা অতিক্রম
 
-**লক্ষণসমূহ:**
+### সমস্যা: মডেল ডেপ্লয়মেন্টের কোটা অতিক্রম হয়েছে
+
+**লক্ষণ:**
 ```
 Error: Deployment failed due to insufficient quota
 ```
-  
-**সমাধানসমূহ:**
 
-1. **বর্তমান কোটা পরীক্ষা করুন:**
+**সমাধান:**
+
+1. **বর্তমান কোটা যাচাই করুন:**
 ```bash
-# কোটা ব্যবহারের চেক করুন
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
-  
-2. **কোটা বৃদ্ধির জন্য অনুরোধ করুন:**
-```bash
-# কোটা বৃদ্ধি অনুরোধ জমা দিন
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
-  
-3. **মডেলের ক্ষমতা অপ্টিমাইজ করুন:**
+
+2. **কোটা বৃদ্ধির অনুরোধ করুন:**
+প্রভাবিত সাবস্ক্রিপশন, অঞ্চল, মডেল এবং ডেপ্লয়মেন্টের ধরনের জন্য Foundry পোর্টালের কোটা ব্যবস্থাপনার প্রক্রিয়া ব্যবহার করুন। দেখুন [কোটার আনুষ্ঠানিক নির্দেশিকা](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)। VM কোটার অনুরোধ করলে মডেলের কোটা বাড়ে না।
+
+3. **মডেলের সক্ষমতা অপ্টিমাইজ করুন:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
-  
-### সমস্যা: অবৈধ API সংস্করণ
 
-**লক্ষণসমূহ:**
+### সমস্যা: API সংস্করণ অবৈধ
+
+**লক্ষণ:**
 ```
 Error: The API version '2023-05-15' is not available for OpenAI
 ```
-  
-**সমাধানসমূহ:**
+
+**সমাধান:**
 
 1. **সমর্থিত API সংস্করণ ব্যবহার করুন:**
 ```python
-# সর্বশেষ সমর্থিত সংস্করণ ব্যবহার করুন
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
-  
-2. **API সংস্করণের কম্প্যাটিবিলিটি পরীক্ষা করুন:**
-```bash
-# সমর্থিত এপিআই সংস্করণসমূহ তালিকা করুন
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
-  
-## Azure AI সার্চ সমস্যাসমূহ
 
-### সমস্যা: সার্চ সার্ভিসের মূল্য পরিকল্পনা পর্যাপ্ত নয়
+2. **API সংস্করণের সামঞ্জস্যতা যাচাই করুন:**
+দেখুন [Azure OpenAI API-এর জীবনচক্র-সংক্রান্ত রেফারেন্স](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)। ARM রিসোর্স-প্রোভাইডারের API সংস্করণে **নেই** ইনফারেন্স/ডেটা-প্লেন API সংস্করণ। নতুন v1 ক্লায়েন্ট ব্যবহার করে `/openai/v1/` তারিখযুক্ত সংস্করণ ছাড়া `api-version`; দুটি ক্লায়েন্ট কনফিগারেশন একসঙ্গে মেশাবেন না।
 
-**লক্ষণসমূহ:**
+## Azure AI Search-এর সমস্যা
+
+### সমস্যা: Search পরিষেবার প্রাইসিং টিয়ার অপর্যাপ্ত
+
+**লক্ষণ:**
 ```
 Error: Semantic search requires Basic tier or higher
 ```
-  
-**সমাধানসমূহ:**
 
-1. **মূল্য পরিকল্পনা উন্নীত করুন:**
+**সমাধান:**
+
+1. **সমর্থিত প্রাইসিং টিয়ার ব্যবহার করুন:**
+
+সেম্যান্টিক র‍্যাঙ্কারের জন্য Basic বা তার চেয়ে উচ্চ টিয়ার প্রয়োজন। Free থেকে/অন্য কোনো টিয়ারে যেতে নতুন Search পরিষেবা তৈরি করে ইনডেক্সগুলো আবার তৈরি করতে হতে পারে; SKU সম্পাদনা করে একই পরিষেবায় আপগ্রেড করা যাবে—এমন নিশ্চয়তা নেই।
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -164,8 +153,8 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   }
 }
 ```
-  
-2. **সেম্যান্টিক সার্চ নিষ্ক্রিয় করুন (ডেভেলপমেন্টে):**
+
+2. **সেম্যান্টিক সার্চ বন্ধ করুন (ডেভেলপমেন্ট):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -178,32 +167,33 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   }
 }
 ```
-  
+
 ### সমস্যা: ইনডেক্স তৈরি ব্যর্থ
 
-**লক্ষণসমূহ:**
+**লক্ষণ:**
 ```
 Error: Cannot create index, insufficient permissions
 ```
-  
-**সমাধানসমূহ:**
 
-1. **সার্চ সার্ভিস কী যাচাই করুন:**
+**সমাধান:**
+
+1. **Search পরিষেবার কী যাচাই করুন:**
 ```bash
-# সার্চ সার্ভিস অ্যাডমিন কী পান
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
 ```
-  
-2. **ইনডেক্স স্কিমা পরীক্ষা করুন:**
+
+2. **ইনডেক্স স্কিমা যাচাই করুন:**
 ```python
-# ইনডেক্স স্কিমা যাচাই করুন
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -211,33 +201,34 @@ def validate_index_schema(index_definition):
         if required not in field_names:
             raise ValueError(f"Missing required field: {required}")
 ```
-  
-3. **ম্যানেজড আইডেন্টিটি ব্যবহার করুন:**
+
+3. **Managed Identity ব্যবহার করুন:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
-  
-## কন্টেইনার অ্যাপস ডিপ্লয়মেন্ট সমস্যা
 
-### সমস্যা: কন্টেইনার বিল্ড ব্যর্থ
+## Container Apps ডেপ্লয়মেন্টের সমস্যা
 
-**লক্ষণসমূহ:**
+### সমস্যা: কনটেইনার বিল্ড ব্যর্থ
+
+**লক্ষণ:**
 ```
 Error: Failed to build container image
 ```
-  
-**সমাধানসমূহ:**
 
-1. **ডকারফাইল সিনট্যাক্স পরীক্ষা করুন:**
+**সমাধান:**
+
+1. **Dockerfile-এর সিনট্যাক্স যাচাই করুন:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -258,22 +249,23 @@ COPY . .
 EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
-  
-2. **নির্ভরশীলতাগুলো যাচাই করুন:**
+
+2. **নির্ভরতা যাচাই করুন:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
-  
+
 3. **হেলথ চেক যোগ করুন:**
 ```python
-# main.py - স্বাস্থ্য পরীক্ষা এন্ডপয়েন্ট যোগ করুন
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -282,17 +274,17 @@ app = FastAPI()
 async def health_check():
     return {"status": "healthy"}
 ```
-  
-### সমস্যা: কন্টেইনার অ্যাপ স্টার্টআপ ব্যর্থ
 
-**লক্ষণসমূহ:**
+### সমস্যা: Container App চালু হতে ব্যর্থ
+
+**লক্ষণ:**
 ```
 Error: Container failed to start within timeout period
 ```
-  
-**সমাধানসমূহ:**
 
-1. **স্টার্টআপ টাইমআউট বৃদ্ধি করুন:**
+**সমাধান:**
+
+1. **স্টার্টআপের সময়সীমা বাড়ান:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -324,12 +316,15 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   }
 }
 ```
-  
+
 2. **মডেল লোডিং অপ্টিমাইজ করুন:**
 ```python
-# স্টার্টআপ সময় কমানোর জন্য মডেলগুলি আলসেমি লোড করুন
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,40 +336,40 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # এখানে AI ক্লায়েন্ট আরম্ভ করুন
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # স্টার্টআপ
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # শাটডাউন
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
-  
-## প্রমাণীকরণ এবং অনুমতি ত্রুটি
 
-### সমস্যা: ম্যানেজড আইডেন্টিটি অনুমতি অস্বীকৃত
+## প্রমাণীকরণ ও অনুমতি সংক্রান্ত ত্রুটি
 
-**লক্ষণসমূহ:**
+### সমস্যা: Managed Identity-এর অনুমতি প্রত্যাখ্যাত
+
+**লক্ষণ:**
 ```
 Error: Authentication failed for Microsoft Foundry Models Service
 ```
-  
-**সমাধানসমূহ:**
+
+**সমাধান:**
 
 1. **রোল অ্যাসাইনমেন্ট যাচাই করুন:**
 ```bash
-# বর্তমান রোল অ্যাসাইনমেন্টগুলি পরীক্ষা করুন
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
-  
-2. **প্রয়োজনীয় রোল অ্যাসাইন করুন:**
+
+2. **প্রয়োজনীয় রোল বরাদ্দ করুন:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -390,32 +385,38 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
   }
 }
 ```
-  
+
 3. **প্রমাণীকরণ পরীক্ষা করুন:**
 ```python
-# পরিচালিত পরিচয় প্রমাণীকরণ পরীক্ষা করুন
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
-```
-  
-### সমস্যা: কী ভল্ট অ্যাক্সেস অস্বীকৃত
 
-**লক্ষণসমূহ:**
+test_authentication()
+```
+
+টোকেন সংগ্রহ করা প্রমাণ করে যে প্রমাণীকরণ হয়েছে, কিন্তু মডেল ব্যবহারের অনুমতি আছে—তা নয়। যে অপারেশনটি করতে চান, সেটি আলাদাভাবে পরীক্ষা করুন। স্থানীয়ভাবে, `DefaultAzureCredential` ডেভেলপারের ক্রেডেনশিয়াল ব্যবহার করতে পারে; Azure-এ যাচাই করুন যে কাঙ্ক্ষিত managed identity-টিই নির্বাচিত হয়েছে।
+
+### সমস্যা: Key Vault-এ প্রবেশাধিকার প্রত্যাখ্যাত
+
+**লক্ষণ:**
 ```
 Error: The user, group or application does not have secrets get permission
 ```
-  
-**সমাধানসমূহ:**
 
-1. **কী ভল্ট পারমিশন দিন:**
+**সমাধান:**
+
+1. **Key Vault-এর অনুমতি দিন:**
+
+নিচের access-policy অংশটি কেবল এমন vault-এর জন্য ব্যবহার করুন যার `enableRbacAuthorization: false`। RBAC-সক্ষম vault-এর ক্ষেত্রে বিকল্প ২ ব্যবহার করুন; access policy যোগ করলে RBAC মোডে ডেটা-প্লেনে প্রবেশাধিকার দেওয়া হয় না।
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -433,8 +434,10 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
   }
 }
 ```
-  
-2. **অ্যাক্সেস পলিসির পরিবর্তে RBAC ব্যবহার করুন:**
+
+2. **Access Policy-এর বদলে RBAC ব্যবহার করুন:**
+
+Vault-এ অবশ্যই `enableRbacAuthorization: true`থাকতে হবে; অনুমতির মডেল পরিবর্তন করতে বিদ্যমান অ্যাক্সেসের পরিকল্পিত মাইগ্রেশন প্রয়োজন।
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -446,93 +449,77 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
   }
 }
 ```
-  
-## মডেল ডিপ্লয়মেন্ট ব্যর্থতা
 
-### সমস্যা: মডেল সংস্করণ উপলব্ধ নয়
+## মডেল ডেপ্লয়মেন্ট ব্যর্থতা
 
-**লক্ষণসমূহ:**
+### সমস্যা: মডেলের সংস্করণ অনুপলব্ধ
+
+**লক্ষণ:**
 ```
 Error: Model version 'gpt-4-32k' is not available
 ```
-  
-**সমাধানসমূহ:**
 
-1. **উপলব্ধ মডেলগুলি পরীক্ষা করুন:**
+**সমাধান:**
+
+1. **উপলব্ধ মডেল যাচাই করুন:**
 ```bash
-# উপলব্ধ মডেল তালিকা করুন
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
-  
-2. **মডেল ফেলব্যাক ব্যবহার করুন:**
+
+2. **উপলব্ধ মডেলটি স্পষ্টভাবে নির্বাচন করুন:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
-  
-3. **ডিপ্লয়মেন্টের আগে মডেল যাচাই করুন:**
-```python
-# প্রি-ডিপ্লয়মেন্ট মডেল যাচাই
-import httpx
 
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **ডেপ্লয়মেন্টের আগে মডেল যাচাই করুন:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
-  
-## পারফরম্যান্স এবং স্কেলিং সমস্যা
 
-### সমস্যা: উচ্চ লেটেন্সি প্রতিক্রিয়া
+## পারফরম্যান্স ও স্কেলিংয়ের সমস্যা
 
-**লক্ষণসমূহ:**
-- প্রতিক্রিয়া সময় > ৩০ সেকেন্ড
+### সমস্যা: প্রতিক্রিয়ায় উচ্চ ল্যাটেন্সি
+
+**লক্ষণ:**
+- প্রতিক্রিয়ার সময় > ৩০ সেকেন্ড
 - টাইমআউট ত্রুটি
-- খারাপ ব্যবহারকারীর অভিজ্ঞতা
+- ব্যবহারকারীর অভিজ্ঞতা খারাপ
 
-**সমাধানসমূহ:**
+**সমাধান:**
 
-1. **রিকোয়েস্ট টাইমআউট প্রয়োগ করুন:**
+1. **অনুরোধের টাইমআউট নির্ধারণ করুন:**
 ```python
-# সঠিক টাইমআউটগুলি কনফিগার করুন
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -544,10 +531,10 @@ client = httpx.AsyncClient(
     )
 )
 ```
-  
-2. **প্রতিক্রিয়া ক্যাশিং যোগ করুন:**
+
+2. **প্রতিক্রিয়া ক্যাশ করুন:**
 ```python
-# প্রতিক্রিয়ার জন্য রেডিস ক্যাশে
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -564,7 +551,7 @@ class ResponseCache:
         """Cache AI response with TTL."""
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
-  
+
 3. **অটো-স্কেলিং কনফিগার করুন:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -598,17 +585,17 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   }
 }
 ```
-  
-### সমস্যা: মেমরি আউট অভ এরর
 
-**লক্ষণসমূহ:**
+### সমস্যা: মেমরির ত্রুটি
+
+**লক্ষণ:**
 ```
 Error: Container killed due to memory limit exceeded
 ```
-  
-**সমাধানসমূহ:**
 
-1. **মেমরি বরাদ্দ বৃদ্ধি করুন:**
+**সমাধান:**
+
+1. **মেমরি বরাদ্দ বাড়ান:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -626,10 +613,10 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   }
 }
 ```
-  
-2. **মেমরি ব্যবহার অপ্টিমাইজ করুন:**
+
+2. **মেমরির ব্যবহার অপ্টিমাইজ করুন:**
 ```python
-# স্মৃতি-সাশ্রয়ী মডেল পরিচালনা
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # প্রক্রিয়াকরণের আগে স্মৃতি ব্যবহার পরীক্ষা করুন
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # জবরদস্তি গারবেজ কালেকশন
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # প্রক্রিয়াকরণের পরে পরিষ্কার করুন
+        # Clean up after processing
         gc.collect()
         return result
 ```
-  
-## খরচ এবং কোটা ব্যবস্থাপনা
 
-### সমস্যা: অপ্রত্যাশিত উচ্চ খরচ
+## খরচ ও কোটা ব্যবস্থাপনা
 
-**লক্ষণসমূহ:**
-- প্রাপ্ত বিল প্রত্যাশার চেয়ে বেশি
-- টোকেন ব্যবহার অনুমান ছাড়িয়ে গেছে
-- বাজেট সতর্কতা চালু হয়েছে
+### সমস্যা: অপ্রত্যাশিতভাবে বেশি খরচ
 
-**সমাধানসমূহ:**
+**লক্ষণ:**
+- Azure বিল প্রত্যাশার চেয়ে বেশি
+- টোকেনের ব্যবহার অনুমানের চেয়ে বেশি
+- বাজেট সতর্কতা সক্রিয় হয়েছে
 
-1. **খরচ নিয়ন্ত্রণ প্রয়োগ করুন:**
+**সমাধান:**
+
+1. **খরচ নিয়ন্ত্রণ চালু করুন:**
 ```python
-# টোকেন ব্যবহারের ট্র্যাকিং
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -680,24 +670,27 @@ class TokenTracker:
             
         return total_tokens
 ```
-  
-2. **খরচ সতর্কতা সেট করুন:**
+
+এই ইন-মেমরি কাউন্টারটি কেবল উদাহরণ, মাসিক খরচ নিয়ন্ত্রণের ব্যবস্থা নয়: পুনরায় চালু হলে এটি রিসেট হয়, একাধিক রেপ্লিকার মধ্যে ভাগ করা হয় না এবং কলের পরেই ব্যবহার যাচাই করে। প্রকৃত সীমার জন্য টেকসই হিসাবরক্ষণ, অনুরোধের আগে কনকারেন্সি-নিরাপদ রিজার্ভেশন এবং মাসিক রিসেট নীতি দরকার। কনটেইনারের মেমরি মেট্রিকে cgroup সীমাও বিবেচনায় নিতে হবে; `psutil.virtual_memory()` কনটেইনারের সীমা মাপার নির্ভরযোগ্য উপায় নয়, আর garbage collection মেমরির সর্বোচ্চ সীমা কার্যকর করে না।
+
+2. **খরচের সতর্কতা সেট আপ করুন:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -705,10 +698,12 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   }
 }
 ```
-  
+
+টেমপ্লেটে `budgetStartDate` এবং `budgetEndDate` ঘোষণা করুন। বাজেট শুধু বিজ্ঞপ্তি দেয়; এটি রিসোর্স বন্ধ করে না বা খরচের কঠোর সীমা আরোপ করে না।
+
 3. **মডেল নির্বাচন অপ্টিমাইজ করুন:**
 ```python
-# খরচ সচেতন মডেল নির্বাচন
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -721,47 +716,59 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
     else:
         return 'gpt-4.1'
 ```
-  
-## ডিবাগিং টুলস এবং কৌশল
 
-### AZD ডিবাগিং কমান্ডসমূহ
+## ডিবাগিংয়ের সরঞ্জাম ও কৌশল
+
+### AZD ডিবাগিং কমান্ড
 
 ```bash
-# বিস্তারিত লগিং সক্ষম করুন
+# Enable verbose logging
 azd up --debug
 
-# স্থাপন অবস্থা পরীক্ষা করুন
+# Check deployment status
 azd show
 
-# অ্যাপ্লিকেশন লগ দেখুন (পর্যবেক্ষণ ড্যাশবোর্ড খুলবে)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# সরাসরি মাত্রা দেখুন
+# View live metrics
 azd monitor --live
 
-# পরিবেশ ভেরিয়েবল পরীক্ষা করুন
+# Check environment variables
 azd env get-values
 ```
-  
-### AZD AI এক্সটেনশান ডায়াগনস্টিক কমান্ডসমূহ
 
-আপনি যদি `azd ai agent init` ব্যবহার করে এজেন্ট ডিপ্লয় করে থাকেন, তাহলে এই অতিরিক্ত টুলস উপলব্ধ:
+### ডায়াগনস্টিকের জন্য AZD AI এক্সটেনশন কমান্ড
+
+আপনি যদি এজেন্ট ডেপ্লয় করে থাকেন `azd ai agent init`, তাহলে এই অতিরিক্ত সরঞ্জামগুলোও পাওয়া যাবে:
 
 ```bash
-# নিশ্চিত করুন যে এজেন্টের এক্সটেনশন ইনস্টল করা রয়েছে
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# ম্যানিফেস্ট থেকে একটি এজেন্ট পুনরায় আরম্ভ বা আপডেট করুন
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# AI সরঞ্জামকে প্রকল্পের অবস্থা জানাতে MCP সার্ভার ব্যবহার করুন
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# পর্যালোচনা এবং নিরীক্ষার জন্য ইনফ্রাস্ট্রাকচার ফাইল তৈরি করুন
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
-  
-> **টিপ:** পরিকাঠামো ডিস্কে লেখার জন্য `azd infra generate` ব্যবহার করুন যাতে আপনি ঠিক কী রিসোর্স প্রোভিশন করা হয়েছে তা পরীক্ষা করতে পারেন। এটি রিসোর্স কনফিগারেশন সমস্যা ডিবাগ করার সময় খুবই গুরুত্বপূর্ণ। পূর্ণ বিবরণের জন্য [AZD AI CLI রেফারেন্স](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) দেখুন।
+
+> **পরামর্শ:** ব্যবহার করুন `azd infra generate` IaC ডিস্কে লিখতে, যাতে ঠিক কোন রিসোর্সগুলো প্রোভিশন করা হয়েছে তা পরীক্ষা করতে পারেন। রিসোর্স কনফিগারেশনের সমস্যা ডিবাগ করার সময় এটি অত্যন্ত কার্যকর। বিস্তারিত জানতে দেখুন [AZD AI CLI রেফারেন্স](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) ।
+
+**GA ওয়ার্কফ্লোর ডায়াগনস্টিক (2026-11-09):** যাচাই করুন যে `azd version` কমপক্ষে 1.37.0 সংস্করণে আছে, এবং পরীক্ষা করুন `azd ext list --installed`। প্রথমে `azd update` অথবা এর ইনস্টলার দিয়ে মূল CLI আপডেট করুন, তারপর `azd ext upgrade microsoft.foundry`দিয়ে বান্ডল আপডেট করুন। স্থানীয় সমস্যার ক্ষেত্রে বর্তমান uv, সাধারণ নমুনার জন্য Python 3.13 বা তার পরের সংস্করণ, পরিষেবার কনফিগারেশনে `PYTHONNOUSERSITE: "1"` এবং `DefaultAzureCredential`যে Azure ক্রেডেনশিয়াল ব্যবহার করে তা যাচাই করুন। `azd ai agent run` চালু রাখুন এবং প্রজেক্ট ডিরেক্টরিতে দ্বিতীয় টার্মিনাল থেকে `--local` চালান।
+
+প্রোভিশনিং সফল হওয়া মানেই ডেভেলপারের ডেটা-প্লেনে প্রবেশাধিকার আছে—এমন নয়। RBAC সতর্কতাগুলো এবং [হোস্টেড-এজেন্টের অনুমতি ম্যাট্রিক্স](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)পর্যালোচনা করুন। টাইমআউট মানেই ডেপ্লয়মেন্ট ব্যর্থ হয়েছে—এমন নয়: আবার চেষ্টা করার আগে যে সংস্করণটি ব্যবহারের চেষ্টা হয়েছে এবং তার লগ পরীক্ষা করুন। আগের এজেন্টদের beta.23 সংস্করণে এসব সতর্কতা এবং A2A আউটপুট উন্নত হয়েছিল; ঐতিহাসিক সংশোধনগুলো [রিলিজ নোটে](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)বর্ণিত আছে, তবে সেই beta ইনস্টল করা বাধ্যতামূলক নয়।
+
+যদি `azd ai eval` না থাকে, তাহলে আলাদাভাবে `azure.ai.evaluations` ইনস্টল করুন; GA বান্ডলে এটি অন্তর্ভুক্ত নেই। পুরোনো টিউটোরিয়ালের এজেন্ট-ইভ্যালুয়েশন কমান্ডটি যদি শুধু মাইগ্রেশনের নির্দেশনা দেখায়, তাহলে আলাদা `azd ai eval` ওয়ার্কফ্লো ব্যবহার করুন। Optimization-এর `--config` এখন আর পুরোনো ইভ্যালুয়েশন ফাইল গ্রহণ করে না। দেখুন [ইভ্যালুয়েশন মাইগ্রেশন](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) এবং [অপ্টিমাইজেশন মাইগ্রেশন](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
 
 ### অ্যাপ্লিকেশন ডিবাগিং
 
@@ -770,7 +777,7 @@ azd infra generate
 import logging
 import json
 
-# এআই অ্যাপ্লিকেশনের জন্য কাঠামোবদ্ধ লগিং কনফিগার করুন
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -788,36 +795,40 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
         'success': success
     }))
 ```
-  
-2. **হেলথ চেক এন্ডপয়েন্টস:**
+
+2. **হেলথ চেক এন্ডপয়েন্ট:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI সংযোগ পরীক্ষা করুন
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # সার্চ সার্ভিস পরীক্ষা করুন
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
-  
+
 3. **পারফরম্যান্স মনিটরিং:**
 ```python
 import time
@@ -848,44 +859,44 @@ def monitor_performance(func):
         return result
     return wrapper
 ```
-  
-## সাধারণ ত্রুটি কোড এবং সমাধানসমূহ
 
-| ত্রুটি কোড | বিবরণ | সমাধান |
+## সাধারণ ত্রুটি কোড ও সমাধান
+
+| ত্রুটি কোড | বর্ণনা | সমাধান |
 |------------|-------------|----------|
-| 401 | অনুমোদিত নয় | API কী এবং ম্যানেজড আইডেন্টিটি কনফিগারেশন পরীক্ষা করুন |
-| 403 | নিষিদ্ধ | RBAC রোল অ্যাসাইনমেন্ট যাচাই করুন |
-| 429 | রেট সীমাবদ্ধ | এক্সপোনেনশিয়াল ব্যাকঅফ সহ রিট্রাই লজিক প্রয়োগ করুন |
-| 500 | অভ্যন্তরীণ সার্ভার ত্রুটি | মডেল ডিপ্লয়মেন্ট স্টেটাস এবং লগ পরীক্ষা করুন |
-| 503 | সার্ভিস উপলব্ধ নয় | সার্ভিস হেলথ এবং আঞ্চলিক উপলব্ধতা যাচাই করুন |
+| 401 | অননুমোদিত | API কী এবং managed identity কনফিগারেশন যাচাই করুন |
+| 403 | অনুমতি নেই | RBAC রোল অ্যাসাইনমেন্ট যাচাই করুন |
+| 429 | অনুরোধের হার সীমিত | এক্সপোনেনশিয়াল ব্যাকঅফসহ পুনরায় চেষ্টা করার লজিক যুক্ত করুন |
+| 500 | অভ্যন্তরীণ সার্ভার ত্রুটি | মডেল ডেপ্লয়মেন্টের অবস্থা এবং লগ পরীক্ষা করুন |
+| 503 | পরিষেবা অনুপলব্ধ | পরিষেবার স্বাস্থ্য এবং আঞ্চলিক প্রাপ্যতা যাচাই করুন |
 
-## পরবর্তী ধাপসমূহ
+## পরবর্তী পদক্ষেপ
 
-1. **[AI মডেল ডিপ্লয়মেন্ট গাইড](../chapter-02-ai-development/ai-model-deployment.md)** পর্যালোচনা করুন ডিপ্লয়মেন্ট সেরা প্র্যাকটিসের জন্য  
-2. **[প্রোডাকশন AI প্র্যাকটিসেস](../chapter-08-production/production-ai-practices.md)** সম্পন্ন করুন এন্টারপ্রাইজ-রেডি সমাধান জন্য  
-3. **[Microsoft Foundry Discord](https://aka.ms/foundry/discord)** এ যোগ দিন কমিউনিটি সাপোর্টের জন্য  
-4. **সমস্যা জমা দিন** [AZD GitHub রিপোজিটরি](https://github.com/Azure/azure-dev) এ AZD-নির্দিষ্ট সমস্যার জন্য  
+1. **পর্যালোচনা করুন [AI মডেল ডেপ্লয়মেন্ট নির্দেশিকা](../chapter-02-ai-development/ai-model-deployment.md)** ডেপ্লয়মেন্টের সেরা অনুশীলন সম্পর্কে জানতে
+2. **সম্পূর্ণ করুন [প্রোডাকশনে AI ব্যবহারের অনুশীলন](../chapter-08-production/production-ai-practices.md)** এন্টারপ্রাইজ-উপযোগী সমাধানের জন্য
+3. **যোগ দিন [Microsoft Foundry Discord-এ](https://aka.ms/foundry/discord)** কমিউনিটির সহায়তা পেতে
+4. **সমস্যা জানান** এখানে [AZD GitHub রিপোজিটরিতে](https://github.com/Azure/azure-dev) AZD-নির্দিষ্ট সমস্যার জন্য
 
-## রিসোর্সসমূহ
+## রিসোর্স
 
-- [Microsoft Foundry Models সার্ভিস Troubleshooting](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)  
-- [Container Apps Troubleshooting](https://learn.microsoft.com/azure/container-apps/troubleshooting)  
-- [Azure AI Search Troubleshooting](https://learn.microsoft.com/azure/search/search-monitor-logs)  
-- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - এডিটরে Azure সমস্যার সমাধানের স্কিল ইনস্টল করুন: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI কোটা ও থ্রটলিং সমস্যা সমাধান](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps-এর সমস্যা সমাধান](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Search-এর সমস্যা সমাধান](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - আপনার এডিটরে Azure সমস্যা সমাধানের স্কিল ইনস্টল করুন: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**চ্যাপটার নেভিগেশন:**
-- **📚 কোর্স হোম**: [AZD For Beginners](../../README.md)
-- **📖 বর্তমান চ্যাপটার**: চ্যাপটার ৭ - সমস্যার সমাধান ও ডিবাগিং
-- **⬅️ পূর্ববর্তী**: [ডিবাগিং গাইড](debugging.md)
-- **➡️ পরবর্তী চ্যাপটার**: [চ্যাপটার ৮: প্রোডাকশন ও এন্টারপ্রাইজ প্যাটার্নস](../chapter-08-production/production-ai-practices.md)
-- **🤖 সম্পর্কিত**: [চ্যাপটার ২: AI-ফার্স্ট ডেভেলপমেন্ট](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 রেফারেন্স**: [Azure Developer CLI Troubleshooting](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+**অধ্যায় নেভিগেশন:**
+- **📚 কোর্সের হোম**: [নতুনদের জন্য AZD](../../README.md)
+- **📖 বর্তমান অধ্যায়**: অধ্যায় ৭ - সমস্যা সমাধান ও ডিবাগিং
+- **⬅️ আগের**: [ডিবাগিং নির্দেশিকা](debugging.md)
+- **➡️ পরের অধ্যায়**: [অধ্যায় ৮: প্রোডাকশন ও এন্টারপ্রাইজ প্যাটার্ন](../chapter-08-production/production-ai-practices.md)
+- **🤖 সম্পর্কিত**: [অধ্যায় ২: AI-প্রথম ডেভেলপমেন্ট](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 রেফারেন্স**: [Azure Developer CLI সমস্যা সমাধান](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**অস্বীকারোক্তি**:  
-এই ডকুমেন্টটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। যদিও আমরা সঠিকতার জন্য চেষ্টা করি, দয়া করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা ভুল থাকতে পারে। মূল ডকুমেন্টটি তার নিজস্ব ভাষায় প্রামাণিক উৎস হিসেবে ধরা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে সৃষ্ট কোনও ভুল বোঝাবুঝি বা ভুল অর্থব্যাখ্যাগুলির জন্য আমরা দায়বদ্ধ নই।
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

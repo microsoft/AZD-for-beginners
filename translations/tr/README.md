@@ -1,10 +1,10 @@
-# Azd Yeni Başlayanlar İçin: Yapılandırılmış Bir Öğrenme Yolculuğu
+# Yeni Başlayanlar için AZD: Yapılandırılmış Bir Öğrenme Yolculuğu
 
 ![AZD-for-beginners](../../translated_images/tr/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub izleyicileri](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub çatalları](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub yıldızları](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
@@ -14,11 +14,11 @@
 ### Otomatik Çeviriler (Her Zaman Güncel)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](./README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arapça](../ar/README.md) | [Bengalce](../bn/README.md) | [Bulgarca](../bg/README.md) | [Birmanca (Myanmar)](../my/README.md) | [Çince (Basitleştirilmiş)](../zh-CN/README.md) | [Çince (Geleneksel, Hong Kong)](../zh-HK/README.md) | [Çince (Geleneksel, Makao)](../zh-MO/README.md) | [Çince (Geleneksel, Tayvan)](../zh-TW/README.md) | [Hırvatça](../hr/README.md) | [Çekçe](../cs/README.md) | [Danca](../da/README.md) | [Felemenkçe](../nl/README.md) | [Estonca](../et/README.md) | [Fince](../fi/README.md) | [Fransızca](../fr/README.md) | [Almanca](../de/README.md) | [Yunanca](../el/README.md) | [İbranice](../he/README.md) | [Hintçe](../hi/README.md) | [Macarca](../hu/README.md) | [Endonezce](../id/README.md) | [İtalyanca](../it/README.md) | [Japonca](../ja/README.md) | [Kannada](../kn/README.md) | [Kmerce](../km/README.md) | [Korece](../ko/README.md) | [Litvanca](../lt/README.md) | [Malayca](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalce](../ne/README.md) | [Nijerya Pidgin İngilizcesi](../pcm/README.md) | [Norveççe](../no/README.md) | [Farsça (Farsi)](../fa/README.md) | [Lehçe](../pl/README.md) | [Portekizce (Brezilya)](../pt-BR/README.md) | [Portekizce (Portekiz)](../pt-PT/README.md) | [Pencapça (Gurmukhi)](../pa/README.md) | [Rumence](../ro/README.md) | [Rusça](../ru/README.md) | [Sırpça (Kiril)](../sr/README.md) | [Slovakça](../sk/README.md) | [Slovence](../sl/README.md) | [İspanyolca](../es/README.md) | [Svahili](../sw/README.md) | [İsveççe](../sv/README.md) | [Tagalog (Filipince)](../tl/README.md) | [Tamilce](../ta/README.md) | [Teluguca](../te/README.md) | [Tayca](../th/README.md) | [Türkçe](./README.md) | [Ukraynaca](../uk/README.md) | [Urduca](../ur/README.md) | [Vietnamca](../vi/README.md)
 
-> **Yerel olarak klonlamayı mı tercih edersiniz?**
+> **Yerel Olarak Klonlamayı mı Tercih Ediyorsunuz?**
 >
-> Bu depo, indirme boyutunu önemli ölçüde artıran 50'den fazla dil çevirisi içerir. Çeviriler olmadan klonlamak için, az sayıda dosya ile klonlama (sparse checkout) kullanın:
+> Bu depo, indirme boyutunu önemli ölçüde artıran 50'den fazla dilde çeviri içerir. Çeviriler olmadan klonlamak için sparse checkout kullanın:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,35 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Bu, kursu tamamlamanız için gereken her şeyi çok daha hızlı bir indirme ile sağlar.
+> Böylece kursu tamamlamak için ihtiyacınız olan her şeyi çok daha hızlı indirirsiniz.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 azd'deki Bugün Neler Yeni
+## 🆕 Bugün azd'de Neler Yeni
 
-> 📌 **AI CLI sürüm incelemesi (2026-11-04):** Rehber, yayımlanmış **`azd 1.37.2`**, **agents `1.0.0-beta.23`** ve **evaluations `1.0.0-beta.2`** belgeleri/kaynakları ile kontrol edildi. Birleşik iş akışı için `azd >= 1.37.0` kullanın. Uzantılardan önce `azd version` çalıştırın ve [core CLI'yi güncelleyin](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd). [sürüm değişiklikleri ve düzeltmeleri](docs/chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes) bakınız. Bu, tüm kursun canlı dağıtım doğrulaması değildir.
+> 📌 **Foundry genel kullanıma sunulma güncellemesi (2026-11-09):** Şu paket: **`microsoft.foundry` 1.0 paketi genel kullanıma sunuldu**, duyuru tarihi: [5 Kasım 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Şunu kullanın: **`azd >= 1.37.0`** ve yüklemek için şu komutu çalıştırın: `azd ext install microsoft.foundry`. Kurulum, yerel test ve dağıtım için şu kılavuzu izleyin: [barındırılan aracı adım adım kılavuzu](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) . Bu güncelleme canlı bir Azure dağıtımına değil, yayımlanmış rehberliğe dayanmaktadır; paketin genel kullanıma sunulması, her isteğe bağlı özelliğin, uzantının veya SDK'nın da genel kullanıma sunulduğu anlamına gelmez.
 
-Azure Developer CLI, desteklenen hostlar, şablonlar ve uzantılar yoluyla web uygulamaları, API'ler ve AI ajanlar gibi birçok uygulama türünü destekler.
+Azure Developer CLI, desteklenen barındırma ortamları, şablonlar ve uzantılar aracılığıyla web uygulamaları, API'ler ve yapay zekâ aracıları da dahil olmak üzere birçok uygulama türünü destekler.
 
-Bu sizin için şu anlama gelir:
+Bunun sizin için anlamı şu:
 
-- **AI ajanları artık asli azd iş yükleridir.** Halihazırda bildiğiniz aynı `azd init` → `azd up` iş akışı ile AI ajan projelerini başlatabilir, dağıtabilir ve yönetebilirsiniz.
-- **İki uzantı boyunca bir ajan yaşam döngüsü.** Ajanları başlatmak, çağırmak, optimize etmek ve emekliye ayırmak için `azure.ai.agents` kullanın. **`azure.ai.evaluations`**’i `azd ai eval init`, `generate` ve `run start` için ayrı ayrı kurun. Ajanlar beta.22, eski değerlendirme iş akışının yerini aldı ve optimizasyon yapılandırmasını değiştirdi; [göç rehberini](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) takip edin.
-- **Daha fazla AI yapı taşı.** Yeni önizleme uzantıları — `azure.ai.skills` ve `azure.ai.connections` — yeniden kullanılabilir ajan becerilerini ve Foundry bağlantılarını doğrudan azd ile yönetmenizi sağlar.
-- **Microsoft Foundry entegrasyonu** modeli dağıtımını, ajan barındırmayı ve AI hizmet yapılandırmasını doğrudan azd şablon ekosistemine getirir.
-- **Günlük temel işlemler daha sorunsuz.** Son sürümler `azd init`’ü idempotent hale getirdi (yeniden çalıştırmak güvenli), `azd auth login`’in eski belirteçleri otomatik temizlemesini sağladı ve dostane bir `azd tool` ilk çalıştırma kurulum istemi ekledi.
-- **Temel iş akışı değişmedi.** İster todo uygulaması, ister mikro hizmet, ister çok ajanlı AI çözümü dağıtıyor olun, komutlar aynıdır.
+- **Foundry geliştirmesi için genel kullanıma sunulmuş bir paket.** `microsoft.foundry` aracılar, projeler ve Agent Inspector dahil yedi temel uzantıyı yükler. Aracı kodu ve dağıtım ayarları şu konumda birlikte tutulur: `azure.yaml`.
+- **Önce yerel olarak test edin, ardından kodunuzu dağıtın.** Yerel istekleri ve yanıtları incelemek için şunları kullanın: `azd ai agent init --deploy-mode code`, `azd provision`ve `azd ai agent run` . Ardından yerel kapsayıcı derlemesi yapmadan Foundry'de uzaktan derleme için şunu kullanın: `azd deploy` .
+- **Kaliteyi ayrı olarak ölçün.** Şunu yükleyin: **`azure.ai.evaluations`** şunlar için: `azd ai eval generate`, `init`ve `run start`; bu pakete dahil değildir. İncelenmiş veri kümelerini ve değerlendirme ölçütlerini kodunuzla birlikte tutun. Eski projeler için şu kılavuzu izleyin: [değerlendirme ve optimizasyon geçiş kılavuzu](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Yapılandırmayı CI/CD'de yeniden kullanın.** Başarılı bir `azd up`işleminden sonra şu komutla bir işlem hattı yapılandırın: `azd pipeline config`. Paketi çalıştırıcıya yükleyin ve oluşturulan kimlik doğrulama ve ortam ayarlarını koruyun.
+- **Daha sorunsuz günlük işlemler.** Son sürümler şunu: `azd init` idempotent (yeniden çalıştırılması güvenli)hale getirdi; ayrıca şunun: `azd auth login` eski belirteçleri otomatik olarak temizlemesini sağladı ve anlaşılır bir `azd tool` ilk çalıştırma kurulum istemi ekledi.
+- **Temel iş akışı değişmedi.** İster bir yapılacaklar uygulaması, ister bir mikro hizmet veya çok aracılı bir yapay zekâ çözümü dağıtın, komutlar aynıdır.
 
-> **Aspire kullanıcıları için not:** Microsoft artık ürüne basitçe **Aspire** diyor (eski adı ".NET Aspire"). azd’nin Aspire desteği değişmedi — yalnızca isim güncellendi.
+> **Aspire kullanıcıları için not:** Microsoft artık ürünü yalnızca şu adla anıyor: **Aspire** (eski adıyla ".NET Aspire"). azd'nin Aspire desteği değişmedi; yalnızca adı güncellendi.
 
-Daha önce azd kullandıysanız, AI desteği doğal bir uzantıdır — ayrı bir araç veya ileri seviye bir yol değil. Sıfırdan başlıyorsanız, her şey için geçerli tek bir iş akışını öğrenirsiniz.
+Daha önce azd kullandıysanız yapay zekâ desteği ayrı bir araç veya ileri düzey bir öğrenme yolu değil, doğal bir genişletmedir. Sıfırdan başlıyorsanız her şey için geçerli tek bir iş akışı öğreneceksiniz.
 
 ---
 
-## 🚀 Azure Developer CLI (azd) Nedir?
+## 🚀 Azure Developer CLI Nedir (azd)?
 
-**Azure Developer CLI (azd)**, Azure’a uygulama dağıtmayı basitleştiren geliştirici dostu bir komut satırı aracıdır. Düzinecece Azure kaynağı manuel oluşturup bağlamak yerine, tek bir komutla tüm uygulamaları dağıtabilirsiniz.
+**Azure Developer CLI (azd)** , uygulamaları Azure'a dağıtmayı kolaylaştıran, geliştirici dostu bir komut satırı aracıdır. Onlarca Azure kaynağını elle oluşturup bağlamak yerine tüm uygulamaları tek bir komutla dağıtabilirsiniz.
 
-### `azd up` Büyüsü
+### Şunun Sihri: `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +74,40 @@ Daha önce azd kullandıysanız, AI desteği doğal bir uzantıdır — ayrı bi
 azd up
 ```
 
-Şablon, uygulama ve altyapı yapılandırmasını temin eder. Başarılı dağıtım için desteklenen hizmetler/modeller, yeterli kota ve izinler, doğru girdiler ve dağıtılan uygulamanın doğrulanması gereklidir. `azd up` şablonu otomatik olarak güvenli, uyumlu veya üretime hazır hale getirmez.
+Şablon, uygulama ve altyapı yapılandırmasını sağlar. Başarılı bir dağıtım için yine de desteklenen hizmetler/modeller, yeterli kota ve izinler, doğru girdiler ve dağıtılan uygulamanın doğrulanması gerekir. `azd up` bir şablonu otomatik olarak güvenli, uyumlu veya üretime hazır hale getirmez.
 
 ---
 
-## ❓ Azure Developer CLI ve Azure CLI Arasındaki Fark Nedir?
+## ❓ Azure Developer CLI ve Azure CLI: Aralarındaki Fark Nedir?
 
-Bu, yeni başlayanların en sık sorduğu sorudur. İşte basit cevap:
+Bu, yeni başlayanların en sık sorduğu sorudur. Basit yanıtı şöyle:
 
 | Özellik | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Amaç** | Bireysel Azure kaynaklarını yönetmek | Tam uygulamaları dağıtmak |
-| **Bakış açısı** | Altyapı odaklı | Uygulama odaklı |
+| **Amaç** | Tek tek Azure kaynaklarını yönetmek | Uygulamaların tamamını dağıtmak |
+| **Yaklaşım** | Altyapı odaklı | Uygulama odaklı |
 | **Örnek** | `az webapp create --name myapp...` | `azd up` |
-| **Öğrenme Eğrisi** | Azure hizmetlerini bilmek gerekir | Uygulamanızı bilmek yeterli |
-| **En Uygun** | DevOps, Altyapı | Geliştiriciler, Prototip oluşturma |
+| **Öğrenme Eğrisi** | Azure hizmetlerini bilmek gerekir | Uygulamanızı bilmeniz yeterlidir |
+| **En Uygun Kullanım** | DevOps, Altyapı | Geliştiriciler, Prototipleme |
 
-### Basit Benzetme
+### Basit Bir Benzetme
 
-- **Azure CLI** ev inşa etmek için tüm aletlere sahip olmak gibidir - çekiçler, testereler, çiviler. Her şeyi inşa edebilirsiniz, ancak inşaat bilmeniz gerekir.
-- **Azure Developer CLI** ise müteahhit kiralamak gibidir — ne istediğinizi söylersiniz, onlar inşaatı halleder.
+- **Azure CLI** bir ev inşa etmek için gereken tüm araçlara sahip olmak gibidir: çekiçler, testereler, çiviler. Her şeyi inşa edebilirsiniz, ancak inşaattan anlamanız gerekir.
+- **Azure Developer CLI** bir yüklenici tutmak gibidir: ne istediğinizi anlatırsınız, inşaatı o üstlenir.
 
-### Ne Zaman Hangisi Kullanılır
+### Hangisi Ne Zaman Kullanılmalı
 
-| Senaryo | Şunu Kullanın |
+| Senaryo | Bunu Kullanın |
 |----------|----------|
 | "Web uygulamamı hızlıca dağıtmak istiyorum" | `azd up` |
-| "Sadece bir depolama hesabı oluşturmalıyım" | `az storage account create` |
-| "Tam bir AI uygulaması inşa ediyorum" | `azd init --template azure-search-openai-demo` |
-| "Belirli bir Azure kaynağını hata ayıklamam lazım" | `az resource show` |
-| "Yapılandırılmış üretim ortamıma dağıtım yapmak istiyorum" | `azd up --environment production`’dan önce yapılandırma, erişim, maliyet ve operasyonel denetimleri gözden geçirin |
+| "Yalnızca bir depolama hesabı oluşturmam gerekiyor" | `az storage account create` |
+| "Eksiksiz bir yapay zekâ uygulaması geliştiriyorum" | `azd init --template azure-search-openai-demo` |
+| "Belirli bir Azure kaynağında hata ayıklamam gerekiyor" | `az resource show` |
+| "Yapılandırdığım üretim ortamına dağıtım yapmak istiyorum" | Önce yapılandırmayı, erişimi, maliyeti ve operasyonel kontrol aşamalarını gözden geçirin: `azd up --environment production` |
 
 ### Birlikte Çalışırlar!
 
-AZD ve Azure CLI’nin kimlik doğrulama ve yapılandırmaları ayrıdır. AZD için `azd auth login` kullanın, Azure CLI’yi açıkça gerektiren kanca veya teşhis komutları için `az login` kullanın. İkisini birlikte kullanabilirsiniz:
+AZD ve Azure CLI ayrı kimlik doğrulama ve yapılandırma kullanır. AZD için şunu kullanın: `azd auth login` ve bir kanca veya tanılama komutu açıkça Azure CLI gerektirdiğinde şunu kullanın: `az login` . İkisini de kullanabilirsiniz:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +118,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Awesome AZD’de Şablonlar Bulun
+## 🌟 Awesome AZD'de Şablonlar Bulun
 
-Baştan başlamak zorunda değilsiniz! **Awesome AZD**, dağıtıma hazır şablonlardan oluşan topluluk koleksiyonudur:
+Sıfırdan başlamayın! **Awesome AZD** , dağıtıma hazır şablonlardan oluşan topluluk koleksiyonudur:
 
 | Kaynak | Açıklama |
 |----------|-------------|
-| 🔗 [**Awesome AZD Galerisi**](https://azure.github.io/awesome-azd/) | Tek tıkla 200+ şablona göz atın |
-| 🔗 [**Şablon Gönderin**](https://github.com/Azure/awesome-azd/issues) | Kendi şablonunuzu topluluğa katkıda bulunun |
-| 🔗 [**GitHub Deposu**](https://github.com/Azure/awesome-azd) | Kaynağa yıldız verin ve keşfedin |
+| 🔗 [**Awesome AZD Galerisi**](https://azure.github.io/awesome-azd/) | Tek tıkla dağıtılabilen 200'den fazla şablona göz atın |
+| 🔗 [**Şablon Gönderin**](https://github.com/Azure/awesome-azd/issues) | Kendi şablonunuzu topluluğa kazandırın |
+| 🔗 [**GitHub Deposu**](https://github.com/Azure/awesome-azd) | Kaynağı yıldızlayın ve inceleyin |
 
-### Awesome AZD’den Popüler AI Şablonları
+### Awesome AZD'den Popüler Yapay Zekâ Şablonları
 
-Her biri kendi boş dizininde bir şablon seçin; aşağıdaki komutlar alternatiflerdir. Sonundaki `.` o dizini başlatır.
+Her biri için ayrı ve boş bir dizinde bir şablon seçin; aşağıdaki komutlar birbirinin alternatifidir. Sondaki `.` bu dizini başlatır.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +145,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 3 Adımda Başlangıç
+## 🎯 3 Adımda Başlayın
 
-Başlamadan önce, dağıtmak istediğiniz şablon için makinenizin hazır olduğundan emin olun:
+Başlamadan önce bilgisayarınızın dağıtmak istediğiniz şablon için hazır olduğundan emin olun:
 
 **Windows:**
 ```powershell
@@ -159,9 +159,9 @@ Başlamadan önce, dağıtmak istediğiniz şablon için makinenizin hazır oldu
 bash ./validate-setup.sh
 ```
 
-Gerekli herhangi bir kontrol başarısız olursa, önce onu düzeltin ve sonra hızlı başlangıca devam edin.
+Gerekli kontrollerden herhangi biri başarısız olursa önce sorunu giderin, ardından hızlı başlangıca devam edin.
 
-### Adım 1: AZD Kurulumu (2 dakika)
+### 1. Adım: AZD'yi Yükleyin (2 dakika)
 
 **Windows:**
 ```powershell
@@ -178,7 +178,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Adım 2: AZD için Kimlik Doğrulama
+### 2. Adım: AZD için Kimlik Doğrulaması Yapın
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,9 +188,9 @@ az login
 azd auth login
 ```
 
-Hangi kimlik doğrulamanın gerektiğinden emin değilseniz, [Kurulum ve Ayar](docs/chapter-01-foundation/installation.md#authentication-setup) bölümündeki tam kurulumu takip edin.
+Hangisine ihtiyacınız olduğundan emin değilseniz eksiksiz kurulum akışını burada izleyin: [Yükleme ve Kurulum](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Adım 3: İlk Uygulamanızı Dağıtın
+### 3. Adım: İlk Uygulamanızı Dağıtın
 
 ```bash
 # Initialize from a template
@@ -200,9 +200,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**🎉 Hepsi bu kadar!** Uygulamanız artık Azure'da canlı.
+**🎉 Hepsi bu kadar!** Uygulamanız artık Azure'da yayında.
 
-### Temizleme (Unutmayın!)
+### Temizlik (Unutmayın!)
 
 ```bash
 # Remove all resources when done experimenting
@@ -213,114 +213,114 @@ azd down --force --purge
 
 ## 📚 Bu Kurs Nasıl Kullanılır
 
-Bu kurs **kademeli öğrenme** için tasarlanmıştır - kendinizi rahat hissettiğiniz yerden başlayın ve yukarı doğru ilerleyin:
+Bu kurs **aşamalı öğrenme** için tasarlanmıştır: kendinizi rahat hissettiğiniz yerden başlayın ve adım adım ilerleyin:
 
 | Deneyiminiz | Buradan Başlayın |
 |-----------------|------------|
-| **Azure'a tamamen yeni** | [Bölüm 1: Temel](#-chapter-1-foundation--quick-start) |
-| **Azure biliyor, AZD yeniyim** | [Bölüm 1: Temel](#-chapter-1-foundation--quick-start) |
-| **AI uygulamaları dağıtmak istiyorum** | [Bölüm 2: AI-Öncelikli Geliştirme](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Uygulamalı pratik istiyorum** | [🎓 Etkileşimli Atölye](workshop/README.md) - 3-4 saat rehberli laboratuvar |
-| **Üretim örüntülerine ihtiyacım var** | [Bölüm 8: Üretim ve Kurumsal](#-chapter-8-production--enterprise-patterns) |
+| **Azure'da tamamen yeniyim** | [1. Bölüm: Temeller](#-chapter-1-foundation--quick-start) |
+| **Azure'u biliyorum, AZD'de yeniyim** | [1. Bölüm: Temeller](#-chapter-1-foundation--quick-start) |
+| **Yapay zekâ uygulamaları dağıtmak istiyorum** | [2. Bölüm: Yapay Zekâ Öncelikli Geliştirme](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Uygulamalı pratik yapmak istiyorum** | [🎓 Etkileşimli Atölye](workshop/README.md) - 3-4 saatlik rehberli laboratuvar |
+| **Üretim kalıplarına ihtiyacım var** | [8. Bölüm: Üretim ve Kurumsal Kullanım](#-chapter-8-production--enterprise-patterns) |
 
 ### Hızlı Kurulum
 
-1. **Bu Depoyu Çatallayın**: [![GitHub çatallar](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+1. **Bu Depoyu Çatallayın**: [![GitHub çatalları](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
 2. **Klonlayın**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
 3. **Yardım Alın**: [Azure Discord Topluluğu](https://discord.com/invite/ByRwuEEgH4)
 
-> **Yerel Klonlamayı mı Tercih Edersiniz?**
+> **Yerel Olarak Klonlamayı mı Tercih Ediyorsunuz?**
 
-> Bu depo 50+ dil çevirisi içerir ve indirilen boyutu önemli ölçüde artırır. Çeviriler olmadan klonlamak için seyrek checkout kullanın:
+> Bu depo, indirme boyutunu önemli ölçüde artıran 50&#39;den fazla dil çevirisi içerir&#46; Çeviriler olmadan klonlamak için sparse checkout kullanın&#58;
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Bu, kursu tamamlamak için ihtiyacınız olan her şeyi çok daha hızlı bir indirme ile sağlar.
+> Bu sayede kursu tamamlamak için gereken her şeye çok daha hızlı bir indirmeyle sahip olursunuz&#46;
 
 
-## Kurs Genel Bakışı
+## Kursa Genel Bakış
 
-Kademeli öğrenme için tasarlanmış yapılandırılmış bölümlerle Azure Developer CLI (azd) ustalığı kazanın. **Microsoft Foundry entegrasyonu ile AI uygulama dağıtımına özel odak.**
+Azure Developer CLI&#39;da Ustalaşın (azd) ilerleyerek öğrenmek üzere tasarlanmış yapılandırılmış bölümler aracılığıyla&#46; **Microsoft Foundry entegrasyonuyla yapay zekâ uygulamalarının dağıtımına özel odak.**
 
-### Bu Kurs Modern Geliştiriciler İçin Neden Önemlidir
+### Bu Kurs Modern Geliştiriciler İçin Neden Önemli?
 
-AI iş yüklerini dağıtan geliştiriciler genellikle şu konularda rehberliğe ihtiyaç duyarlar:
-- Karmaşık çok servisli AI mimarileri
-- Üretim AI dağıtım en iyi uygulamaları  
-- Azure AI hizmet entegrasyonu ve yapılandırması
-- AI iş yüklerinde maliyet optimizasyonu
-- AI'ya özgü dağıtım sorunlarının giderilmesi
+Yapay zekâ iş yüklerini dağıtan geliştiriciler genellikle şu konularda rehberliğe ihtiyaç duyar&#58;
+- Karmaşık çok hizmetli yapay zekâ mimarileri
+- Üretim ortamında yapay zekâ dağıtımı için en iyi uygulamalar  
+- Azure AI hizmeti entegrasyonu ve yapılandırması
+- Yapay zekâ iş yükleri için maliyet optimizasyonu
+- Yapay zekâya özgü dağıtım sorunlarını giderme
 
 ### Öğrenme Hedefleri
 
-Bu yapılandırılmış kursu tamamlayarak:
-- **AZD Temellerinde Ustalaşın**: Temel kavramlar, kurulum ve yapılandırma
-- **AI Uygulamaları Dağıtın**: AZD ile Microsoft Foundry hizmetlerini kullanın
-- **Altyapıyı Kod Olarak Uygulayın**: Azure kaynaklarını Bicep şablonlarıyla yönetin
-- **Dağıtımları Hata Ayıklayın**: Yaygın sorunları çözümlerin ve hataları giderin
+Bu yapılandırılmış kursu tamamlayarak şunları yapabileceksiniz&#58;
+- **AZD Temellerinde Ustalaşın**: Temel kavramlar, yükleme ve yapılandırma
+- **Yapay Zekâ Uygulamaları Dağıtın**: AZD&#39;yi Microsoft Foundry hizmetleriyle kullanın
+- **Kod Olarak Altyapı Uygulayın**: Azure kaynaklarını Bicep şablonlarıyla yönetin
+- **Dağıtım Sorunlarını Giderin**: Yaygın sorunları çözün ve hataları ayıklayın
 - **Üretim İçin Optimize Edin**: Güvenlik, ölçeklendirme, izleme ve maliyet yönetimi
-- **Çok Agentlı Çözümler Kurun**: Karmaşık AI mimarilerini dağıtın
+- **Çoklu Aracı Çözümleri Oluşturun**: Karmaşık yapay zekâ mimarilerini dağıtın
 
-## Başlamadan Önce: Hesaplar, Erişim ve Varsayımlar
+## Başlamadan Önce&#58; Hesaplar, Erişim ve Varsayımlar
 
-Bölüm 1'e başlamadan önce aşağıdakilerin hazır olduğundan emin olun. Bu rehberdeki kurulum adımları, bu temel gereksinimlerin halledilmesini varsayar.
+1&#46; Bölüme başlamadan önce aşağıdakilerin hazır olduğundan emin olun&#46; Bu kılavuzdaki sonraki yükleme adımları, bu temel gereksinimlerin zaten karşılandığını varsayar&#46;
 
-- **Bir Azure aboneliği**: İş yerinizden veya kendi hesabınızdan mevcut bir aboneliği kullanabilir ya da başlamak için bir [ücretsiz deneme](https://aka.ms/azurefreetrial) oluşturabilirsiniz.
-- **Azure kaynakları oluşturma izni**: Çoğu uygulama için hedef abonelik ya da kaynak grubunda en az **Katılımcı** erişimine sahip olmalısınız. Bazı bölümlerde kaynak grupları, yönetilen kimlikler ve RBAC atamaları yaratabilmeniz de varsayılır.
-- [**Bir GitHub hesabı**](https://github.com): Depoyu çatallamak, değişikliklerinizi takip etmek ve atölye çalışması için GitHub Codespaces kullanmak açısından faydalıdır.
-- **Şablon çalışma zamanı gereksinimleri**: Bazı şablonlar Node.js, Python, Java veya Docker gibi yerel araçları gerektirir. Başlamadan önce eksik araçları yakalamak için kurulum doğrulayıcısını çalıştırın.
-- **Temel terminal bilgisi**: Uzman olmanız gerekmez, ancak `git clone`, `azd auth login` ve `azd up` gibi komutları rahatça çalıştırabilmelisiniz.
+- **Bir Azure aboneliği**: İş yerinizdeki mevcut bir aboneliği veya kendi hesabınızı kullanabilir ya da başlamak için bir [ücretsiz deneme](https://aka.ms/azurefreetrial) oluşturabilirsiniz&#46;
+- **Azure kaynakları oluşturma izni**: Alıştırmaların çoğu için hedef abonelikte veya kaynak grubunda en azından **Katkıda Bulunan** erişiminiz olmalıdır&#46; Bazı bölümlerde kaynak grupları, yönetilen kimlikler ve RBAC atamaları oluşturabileceğiniz de varsayılabilir&#46;
+- [**Bir GitHub hesabı**](https://github.com)&#58; Bu hesap depoyu çatallamak, kendi değişikliklerinizi takip etmek ve atölyede GitHub Codespaces kullanmak için yararlıdır&#46;
+- **Şablon çalışma zamanı önkoşulları**: Bazı şablonlar Node&#46;js, Python, Java veya Docker gibi yerel araçlara ihtiyaç duyar&#46; Eksik araçları erkenden belirlemek için başlamadan önce kurulum doğrulayıcısını çalıştırın&#46;
+- **Temel terminal bilgisi**: Uzman olmanız gerekmez ancak şu tür komutları çalıştırmaya aşina olmalısınız&#58; `git clone`, `azd auth login`ve `azd up`.
 
-> **Bir kurumsal abonelikte mi çalışıyorsunuz?**
-> Azure ortamınız bir yönetici tarafından yönetiliyorsa, planladığınız abonelik veya kaynak grubunda kaynak dağıtabileceğinizi önceden doğrulayın. Değilse başlamadan önce bir sandbox aboneliği veya Katılımcı erişimi isteyin.
+> **Kurumsal Abonelikte Çalışma?**
+> Azure ortamınız bir yönetici tarafından yönetiliyorsa, kullanmayı planladığınız abonelikte veya kaynak grubunda kaynak dağıtabildiğinizi önceden doğrulayın&#46; Dağıtamıyorsanız başlamadan önce bir korumalı alan aboneliği veya Katkıda Bulunan erişimi isteyin&#46;
 
-> **Azure'da yeni misiniz?**
-> Egzersizleri baştan sona tamamlayabilmeniz için, https://aka.ms/azurefreetrial adresinden kendi Azure deneme aboneliğinizi veya öde-kullandıkça öde aboneliğinizi kullanarak başlayın.
+> **Azure&#39;da Yeni misiniz??**
+> Alıştırmaları baştan sona, kiracı düzeyindeki onayları beklemeden tamamlayabilmek için kendi Azure deneme veya kullandıkça öde aboneliğinizle başlayın&#58; https://aka.ms/azurefreetrial böylece alıştırmaları kiracı düzeyindeki onayları beklemeden baştan sona tamamlayabilirsiniz&#46;
 
-## 🗺️ Kurs Haritası: Bölümlere Göre Hızlı Gezinme
+## 🗺️ Kurs Haritası&#58; Bölümlere Göre Hızlı Gezinme
 
-Her bölüm, öğrenme hedefleri, hızlı başlatma ve egzersizler içeren özel bir README dosyasına sahiptir:
+Her bölümde öğrenme hedefleri, hızlı başlangıçlar ve alıştırmalar içeren özel bir README bulunur&#58;
 
 | Bölüm | Konu | Dersler | Süre | Karmaşıklık |
 |---------|-------|---------|----------|------------|
-| **[Bölüm 1: Temel](docs/chapter-01-foundation/README.md)** | Başlangıç | [AZD Temelleri](docs/chapter-01-foundation/azd-basics.md) &#124; [Kurulum](docs/chapter-01-foundation/installation.md) &#124; [İlk Proje](docs/chapter-01-foundation/first-project.md) | 30-45 dk | ⭐ |
-| **[Bölüm 2: AI Geliştirme](docs/chapter-02-ai-development/README.md)** | AI-Öncelikli Uygulamalar | [Foundry Entegrasyonu](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI Agentleri](docs/chapter-02-ai-development/agents.md) &#124; [Model Dağıtımı](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Atölye Çalışması](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 saat | ⭐⭐ |
-| **[Bölüm 3: Yapılandırma](docs/chapter-03-configuration/README.md)** | Kimlik Doğrulama & Güvenlik | [Yapılandırma](docs/chapter-03-configuration/configuration.md) &#124; [Kimlik Doğrulama & Güvenlik](docs/chapter-03-configuration/authsecurity.md) | 45-60 dk | ⭐⭐ |
-| **[Bölüm 4: Altyapı](docs/chapter-04-infrastructure/README.md)** | IaC & Dağıtım | [Dağıtım Rehberi](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 saat | ⭐⭐⭐ |
-| **[Bölüm 5: Çok Agentlı](docs/chapter-05-multi-agent/README.md)** | AI Agent Çözümleri | [Perakende Senaryosu](examples/retail-scenario.md) &#124; [Koordinasyon Kalıpları](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 saat | ⭐⭐⭐⭐ |
-| **[Bölüm 6: Ön Dağıtım](docs/chapter-06-pre-deployment/README.md)** | Planlama & Doğrulama | [Preflight Kontrolleri](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapasite Planlama](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU Seçimi](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [Uygulama Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 saat | ⭐⭐ |
-| **[Bölüm 7: Sorun Giderme](docs/chapter-07-troubleshooting/README.md)** | Hata Ayıklama & Düzeltme | [Yaygın Sorunlar](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI Sorunları](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 saat | ⭐⭐ |
-| **[Bölüm 8: Üretim](docs/chapter-08-production/README.md)** | Kurumsal Kalıplar | [Üretim Uygulamaları](docs/chapter-08-production/production-ai-practices.md) | 2-3 saat | ⭐⭐⭐⭐ |
-| **[🎓 Atölye](workshop/README.md)** | Uygulamalı Laboratuvar | [Tanıtım](workshop/docs/instructions/0-Introduction.md) &#124; [Seçim](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Doğrulama](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Parçalama](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Yapılandırma](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Özelleştirme](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Söktürme](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Kapanış](workshop/docs/instructions/7-Wrap-up.md) | 3-4 saat | ⭐⭐ |
+| **[Bölüm 1&#58; Temel Bilgiler](docs/chapter-01-foundation/README.md)** | Başlarken | [AZD Temelleri](docs/chapter-01-foundation/azd-basics.md) &#124; [Yükleme](docs/chapter-01-foundation/installation.md) &#124; [İlk Proje](docs/chapter-01-foundation/first-project.md) | 30&#45;45 dakika | ⭐ |
+| **[Bölüm 2&#58; Yapay Zekâ Geliştirme](docs/chapter-02-ai-development/README.md)** | Yapay Zekâ Öncelikli Uygulamalar | [Foundry Entegrasyonu](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Yapay Zekâ Aracıları](docs/chapter-02-ai-development/agents.md) &#124; [Model Dağıtımı](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Atölye](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1&#45;2 saat | ⭐⭐ |
+| **[Bölüm 3&#58; Yapılandırma](docs/chapter-03-configuration/README.md)** | Kimlik Doğrulama ve Güvenlik | [Yapılandırma](docs/chapter-03-configuration/configuration.md) &#124; [Kimlik Doğrulama ve Güvenlik](docs/chapter-03-configuration/authsecurity.md) | 45&#45;60 dakika | ⭐⭐ |
+| **[Bölüm 4&#58; Altyapı](docs/chapter-04-infrastructure/README.md)** | IaC ve Dağıtım | [Dağıtım Kılavuzu](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Sağlama](docs/chapter-04-infrastructure/provisioning.md) | 1&#45;1,5 saat | ⭐⭐⭐ |
+| **[Bölüm 5&#58; Çoklu Aracı](docs/chapter-05-multi-agent/README.md)** | Yapay Zekâ Aracısı Çözümleri | [Perakende Senaryosu](examples/retail-scenario.md) &#124; [Koordinasyon Kalıpları](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2&#45;3 saat | ⭐⭐⭐⭐ |
+| **[Bölüm 6&#58; Dağıtım Öncesi](docs/chapter-06-pre-deployment/README.md)** | Planlama ve Doğrulama | [Ön Kontroller](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapasite Planlaması](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU Seçimi](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 saat | ⭐⭐ |
+| **[Bölüm 7&#58; Sorun Giderme](docs/chapter-07-troubleshooting/README.md)** | Hata Ayıklama ve Düzeltme | [Yaygın Sorunlar](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Hata Ayıklama](docs/chapter-07-troubleshooting/debugging.md) &#124; [Yapay Zekâ Sorunları](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1&#45;1,5 saat | ⭐⭐ |
+| **[Bölüm 8&#58; Üretim](docs/chapter-08-production/README.md)** | Kurumsal Kalıplar | [Üretim Uygulamaları](docs/chapter-08-production/production-ai-practices.md) | 2&#45;3 saat | ⭐⭐⭐⭐ |
+| **[🎓 Atölye](workshop/README.md)** | Uygulamalı Laboratuvar | [Giriş](workshop/docs/instructions/0-Introduction.md) &#124; [Seçim](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Doğrulama](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Yapıbozumu](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Yapılandırma](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Özelleştirme](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Kaynakları Kaldırma](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Kapanış](workshop/docs/instructions/7-Wrap-up.md) | 3&#45;4 saat | ⭐⭐ |
 
-**Toplam Kurs Süresi:** ~10-14 saat | **Yetenek İlerlemesi:** Başlangıç → Üretim Hazır
+**Toplam Kurs Süresi:** ~10&#45;14 saat | **Beceri Gelişimi:** Başlangıç → Üretime Hazır
 
 ---
 
 ## 📚 Öğrenme Bölümleri
 
-*Deneyim seviyesi ve hedeflerinize göre öğrenme yolunu seçin*
+*Deneyim düzeyinize ve hedeflerinize göre öğrenme yolunuzu seçin*
 
-### 🚀 Bölüm 1: Temel & Hızlı Başlangıç
+### 🚀 Bölüm 1&#58; Temel Bilgiler ve Hızlı Başlangıç
 **Önkoşullar**: Azure aboneliği, temel komut satırı bilgisi  
-**Süre**: 30-45 dakika  
+**Süre**: 30&#45;45 dakika  
 **Karmaşıklık**: ⭐
 
-#### Neler Öğreneceksiniz
-- Azure Developer CLI'nin temellerini anlama
-- AZD'yi platformunuza kurma
+#### Öğrenecekleriniz
+- Azure Developer CLI temel bilgilerini anlama
+- Platformunuza AZD yükleme
 - İlk başarılı dağıtımınız
 
 #### Öğrenme Kaynakları
-- **🎯 Buradan Başlayın**: [Azure Developer CLI Nedir?](#-what-is-azure-developer-cli-azd)
-- **📖 Kuramsal Bilgi**: [AZD Temelleri](docs/chapter-01-foundation/azd-basics.md) - Temel kavramlar ve terminoloji
-- **⚙️ Kurulum**: [Kurulum & Ayarlar](docs/chapter-01-foundation/installation.md) - Platforma özel rehberler
-- **🛠️ Uygulamalı**: [İlk Projeniz](docs/chapter-01-foundation/first-project.md) - Adım adım öğretici
-- **📋 Hızlı Referans**: [Komut Hile Sayfası](resources/cheat-sheet.md)
+- **🎯 Buradan Başlayın**: [Azure Developer CLI nedir?](#-what-is-azure-developer-cli-azd)
+- **📖 Teori**: [AZD Temelleri](docs/chapter-01-foundation/azd-basics.md) &#45; Temel kavramlar ve terminoloji
+- **⚙Kurulum**: [Yükleme ve Kurulum](docs/chapter-01-foundation/installation.md) &#45; Platforma özgü kılavuzlar
+- **🛠Uygulamalı**: [İlk Projeniz](docs/chapter-01-foundation/first-project.md) &#45; Adım adım eğitim
+- **📋 Hızlı Başvuru**: [Komut Hile Sayfası](resources/cheat-sheet.md)
 
-#### Pratik Egzersizler
+#### Uygulamalı Alıştırmalar
 ```bash
 # Quick installation check
 azd version
@@ -330,7 +330,7 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**💡 Bölüm Sonucu**: AZD kullanarak Azure'a basit bir web uygulamasını başarıyla dağıtın
+**💡 Bölümün Kazanımı**: AZD kullanarak Azure&#39;a basit bir web uygulamasını başarıyla dağıtma
 
 **✅ Başarı Doğrulaması:**
 ```bash
@@ -343,31 +343,31 @@ azd show                # Displays running app URL
 azd down --force --purge  # Cleans up resources
 ```
 
-**📊 Zaman Yatırımı:** 30-45 dakika  
-**📈 Bölüm Sonrası Yetenek Seviyesi:** Temel uygulamaları bağımsız olarak dağıtabilir
+**📊 Zaman Yatırımı:** 30&#45;45 dakika  
+**📈 Bölüm Sonrası Beceri Düzeyi:** Temel uygulamaları bağımsız olarak dağıtabilir
 
 ---
 
-### 🤖 Bölüm 2: AI-Öncelikli Geliştirme (AI Geliştiricileri İçin Tavsiye Edilen)
-**Önkoşullar**: Bölüm 1 tamamlanmış  
-**Süre**: 1-2 saat  
+### 🤖 Bölüm 2&#58; Yapay Zekâ Öncelikli Geliştirme (Yapay Zekâ Geliştiricileri İçin Önerilir)
+**Önkoşullar**: 1&#46; Bölüm tamamlanmış olmalı  
+**Süre**: 1&#45;2 saat  
 **Karmaşıklık**: ⭐⭐
 
-#### Neler Öğreneceksiniz
-- Microsoft Foundry entegrasyonu ile AZD kullanımı
-- AI destekli uygulamaların dağıtımı
-- AI hizmet yapılandırmalarının anlaşılması
+#### Öğrenecekleriniz
+- Microsoft Foundry&#39;nin AZD ile entegrasyonu
+- Yapay zekâ destekli uygulamaları dağıtma
+- Yapay zekâ hizmeti yapılandırmalarını anlama
 
 #### Öğrenme Kaynakları
 - **🎯 Buradan Başlayın**: [Microsoft Foundry Entegrasyonu](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI Agentleri**: [AI Agentleri Rehberi](docs/chapter-02-ai-development/agents.md) - AZD ile akıllı agentleri dağıtın
-- **📖 Kalıplar**: [AI Model Dağıtımı](docs/chapter-02-ai-development/ai-model-deployment.md) - AI modellerini dağıtın ve yönetin
-- **🛠️ Atölye Çalışması**: [AI Atölyesi Laboratuvarı](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI çözümlerinizi AZD uyumlu hale getirin
-- **🎥 Etkileşimli Rehber**: [Atölye Materyalleri](workshop/README.md) - MkDocs * DevContainer ortamı ile tarayıcı tabanlı öğrenme
+- **🤖 Yapay Zekâ Aracıları**: [Yapay Zekâ Aracıları Kılavuzu](docs/chapter-02-ai-development/agents.md) &#45; AZD ile akıllı aracılar dağıtma
+- **📖 Kalıplar**: [Yapay Zekâ Modeli Dağıtımı](docs/chapter-02-ai-development/ai-model-deployment.md) &#45; Yapay zekâ modellerini dağıtma ve yönetme
+- **🛠Atölye**: [Yapay Zekâ Atölyesi Laboratuvarı](docs/chapter-02-ai-development/ai-workshop-lab.md) &#45; Yapay zekâ çözümlerinizi AZD&#39;ye hazır hâle getirme
+- **🎥 Etkileşimli Kılavuz**: [Atölye Materyalleri](workshop/README.md) &#45; MkDocs ile tarayıcı tabanlı öğrenme * DevContainer Ortamı
 - **📋 Şablonlar**: [Microsoft Foundry Şablonları](#featured-microsoft-foundry-templates)
 - **📝 Örnekler**: [AZD Dağıtım Örnekleri](examples/README.md)
 
-#### Pratik Egzersizler
+#### Uygulamalı Alıştırmalar
 ```bash
 # Deploy your first AI application
 azd init --template azure-search-openai-demo .
@@ -378,7 +378,7 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Bölüm Sonucu**: RAG özellikli AI destekli bir chat uygulaması dağıtın ve yapılandırın
+**💡 Bölümün Kazanımı**: RAG özelliklerine sahip yapay zekâ destekli bir sohbet uygulamasını dağıtma ve yapılandırma
 
 **✅ Başarı Doğrulaması:**
 ```bash
@@ -392,31 +392,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Zaman Yatırımı:** 1-2 saat  
-**📈 Bölüm Sonrası Yetenek Seviyesi:** AI öğrenme uygulamalarını dağıtabilir ve ek üretim hazır olma gereksinimlerini tanıyabilir
-**💰 Maliyet Bilinci:** Aylık $80-150 gelişim maliyetleri, $300-3500 üretim maliyetlerini anlayın
+**📊 Zaman Yatırımı:** 1&#45;2 saat  
+**📈 Bölüm Sonrası Beceri Düzeyi:** Yapay zekâ öğrenme uygulamalarını dağıtabilir ve üretime hazır hâle getirmek için gereken ek gereksinimleri belirleyebilir
+**💰 Maliyet Bilinci:** Anlayın $80-150/aylık geliştirme maliyetlerini, $300-3500/aylık üretim maliyetlerini
 
-#### 💰 AI Dağıtımları İçin Maliyet Dikkatleri
+#### 💰 Yapay Zekâ Dağıtımları İçin Maliyet Hususları
 
-**Geliştirme Ortamı (Tahmini $80-150/ay):**
-- Microsoft Foundry Modelleri (Kullandıkça öde): Token kullanımına bağlı olarak $0-50/ay
-- AI Arama (Temel katman): $75/ay
-- Container Uygulamaları (Tüketim): $0-20/ay
-- Depolama (Standart): $1-5/ay
+**Geliştirme Ortamı (Tahmini $80-150/aylık):**
+- Microsoft Foundry Modelleri (Kullandıkça öde): $0-50/aylık (belirteç kullanımına bağlı olarak)
+- AI Search (Temel katman): $75/aylık
+- Container Apps (Tüketime dayalı): $0-20/aylık
+- Depolama (Standart): $1-5/aylık
 
-**Üretim Ortamı (Tahmini $300-3,500+/ay):**
-- Microsoft Foundry Modelleri (Tutarlı performans için PTU): $3,000+/ay YA DA yüksek hacimli Kullandıkça Öde
-- AI Arama (Standart katman): $250/ay
-- Container Uygulamaları (Ayrılmış): $50-100/ay
-- Uygulama Insights: $5-50/ay
-- Depolama (Premium): $10-50/ay
+**Üretim Ortamı (Tahmini $300-3,500+/aylık):**
+- Microsoft Foundry Modelleri (Tutarlı performans için PTU): $3,000+/aylık VEYA yüksek hacimde kullandıkça öde
+- AI Search (Standart katman): $250/aylık
+- Container Apps (Ayrılmış): $50-100/aylık
+- Application Insights: $5-50/aylık
+- Depolama (Premium): $10-50/aylık
 
-**💡 Maliyet Optimizasyon İpuçları:**
-- Model çıkarma fiyatlarını ve hesap özel kredilerini kontrol edin; Azure OpenAI evrensel aylık 50.000 token ücretsiz sınırı içermez
-- Artık kullanılmayan kaynakları silmek için `azd down` çalıştırın, seçilen ortamı gözden geçirdikten sonra
-- Başlangıçta tüketim bazlı faturalandırma ile başlayın, üretim için sadece PTU'ya yükseltin
-- Planlanan altyapıyı incelemek için `azd provision --preview` kullanın, ardından Azure Fiyat Hesaplayıcı ile kaynakların maliyetini hesaplayın
-- Otomatik ölçeklendirmeyi etkinleştirin: sadece gerçek kullanım için ödeme yapın
+**💡 Maliyet Optimizasyonu İpuçları:**
+- Model çıkarım fiyatlarını ve hesabınıza özel kredileri kontrol edin; Azure OpenAI, herkes için geçerli aylık 50&#46;000 belirteçlik ücretsiz kullanım hakkı sunmaz
+- Artık ihtiyaç duyulmadığında kaynakları silmek için `azd down` komutunu, seçili ortamı inceledikten sonra çalıştırın
+- Tüketime dayalı faturalandırmayla başlayın, PTU&#39;ya yalnızca üretim ortamı için yükseltin
+- Kullanım `azd provision --preview` komutunu kullanarak planlanan altyapıyı inceleyin, ardından ortaya çıkan kaynakların fiyatını Azure Fiyatlandırma Hesaplayıcısı ile belirleyin
+- Otomatik ölçeklendirmeyi etkinleştirin&#58; yalnızca gerçek kullanıma göre ödeme yapın
 
 **Maliyet İzleme:**
 ```bash
@@ -429,70 +429,70 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Bölüm 3: Yapılandırma & Kimlik Doğrulama
-**Önkoşullar**: Bölüm 1 tamamlanmış  
-**Süre**: 45-60 dakika  
+### ⚙️ Bölüm 3&#58; Yapılandırma ve Kimlik Doğrulama
+**Önkoşullar**: 1&#46; Bölüm tamamlanmış olmalı  
+**Süre**: 45&#45;60 dakika  
 **Karmaşıklık**: ⭐⭐
 
-#### Neler Öğreneceksiniz
+#### Öğrenecekleriniz
 - Ortam yapılandırması ve yönetimi
-- Kimlik doğrulama ve güvenlik en iyi uygulamaları
-- Kaynak adlandırma ve organizasyon
+- Kimlik doğrulama ve güvenlik için en iyi uygulamalar
+- Kaynakları adlandırma ve düzenleme
 
 #### Öğrenme Kaynakları
-- **📖 Yapılandırma**: [Yapılandırma Rehberi](docs/chapter-03-configuration/configuration.md) - Ortam kurulumu
-- **🔐 Güvenlik**: [Kimlik Doğrulama kalıpları ve yönetilen kimlik](docs/chapter-03-configuration/authsecurity.md) - Kimlik doğrulama kalıpları
-- **📝 Örnekler**: [Veritabanı Uygulaması Örneği](examples/database-app/README.md) - AZD Veritabanı Örnekleri
+- **📖 Yapılandırma**: [Yapılandırma Kılavuzu](docs/chapter-03-configuration/configuration.md) &#45; Ortam kurulumu
+- **🔐 Güvenlik**: [Kimlik doğrulama kalıpları ve yönetilen kimlik](docs/chapter-03-configuration/authsecurity.md) &#45; Kimlik doğrulama kalıpları
+- **📝 Örnekler**: [Veritabanı Uygulaması Örneği](examples/database-app/README.md) &#45; AZD Veritabanı Örnekleri
 
-#### Pratik Egzersizler
-- Birden çok ortamı yapılandırın (geliştirme, test, prod)
-- Yönetilen kimlik kimlik doğrulaması kurun
-- Ortama özgü yapılandırmaları uygulayın
+#### Uygulamalı Alıştırmalar
+- Birden fazla ortam yapılandırma (geliştirme, hazırlık, üretim)
+- Yönetilen kimlik ile kimlik doğrulamayı ayarlama
+- Ortama özgü yapılandırmalar uygulama
 
-**💡 Bölüm Sonucu**: Uygun kimlik doğrulama ve güvenlik ile çoklu ortamları yönetin
+**💡 Bölümün Kazanımı**: Birden fazla ortamı uygun kimlik doğrulama ve güvenlikle yönetme
 
 ---
 
-### 🏗️ Bölüm 4: Altyapıyı Kod Olarak Yönetme ve Dağıtım
-**Önkoşullar**: Bölümler 1-3 tamamlanmış  
-**Süre**: 1-1.5 saat  
+### 🏗️ Bölüm 4&#58; Kod Olarak Altyapı ve Dağıtım
+**Önkoşullar**: 1&#45;3&#46; bölümler tamamlanmış olmalı  
+**Süre**: 1&#45;1,5 saat  
 **Karmaşıklık**: ⭐⭐⭐
 
-#### Neler Öğreneceksiniz
-- İleri dağıtım kalıpları
-- Bicep ile Altyapı Kodlama
+#### Öğrenecekleriniz
+- Gelişmiş dağıtım kalıpları
+- Bicep ile Kod Olarak Altyapı
 - Kaynak sağlama stratejileri
 
 #### Öğrenme Kaynakları
-- **📖 Dağıtım**: [Dağıtım Rehberi](docs/chapter-04-infrastructure/deployment-guide.md) - Tam iş akışları
-- **🏗️ Sağlama**: [Kaynak Sağlama](docs/chapter-04-infrastructure/provisioning.md) - Azure kaynak yönetimi
-- **📝 Örnekler**: [Container Uygulaması Örneği](../../examples/container-app) - Konteyner dağıtımları
+- **📖 Dağıtım**: [Dağıtım Kılavuzu](docs/chapter-04-infrastructure/deployment-guide.md) &#45; Baştan sona iş akışları
+- **🏗Sağlama**: [Kaynak Sağlama](docs/chapter-04-infrastructure/provisioning.md) &#45; Azure kaynak yönetimi
+- **📝 Örnekler**: [Container App Örneği](../../examples/container-app) &#45; Kapsayıcılı dağıtımlar
 
-#### Pratik Egzersizler
-- Özel Bicep şablonları oluşturun
-- Çok servisli uygulamalar dağıtın
-- Mavi-yeşil dağıtım stratejilerini uygulayın
+#### Uygulamalı Alıştırmalar
+- Özel Bicep şablonları oluşturma
+- Çok hizmetli uygulamalar dağıtma
+- Blue&#45;green dağıtım stratejileri uygulama
 
-**💡 Bölüm Sonucu**: Özel altyapı şablonları kullanarak karmaşık çok servisli uygulamalar dağıtın
+**💡 Bölümün Kazanımı**: Özel altyapı şablonlarını kullanarak karmaşık, çok hizmetli uygulamalar dağıtma
 
 ---
 
-### 🎯 Bölüm 5: Çok Agentlı AI Çözümleri (İleri Seviye)
-**Önkoşullar**: Bölümler 1-2 tamamlanmış  
-**Süre**: 2-3 saat  
+### 🎯 Bölüm 5&#58; Çoklu Aracı Yapay Zekâ Çözümleri (İleri Düzey)
+**Önkoşullar**: 1&#45;2&#46; bölümler tamamlanmış olmalı  
+**Süre**: 2&#45;3 saat  
 **Karmaşıklık**: ⭐⭐⭐⭐
 
-#### Neler Öğreneceksiniz
-- Çok agentlı mimari kalıplar
-- Agent orkestrasyonu ve koordinasyonu
-- Üretime hazır AI dağıtımları
+#### Öğrenecekleriniz
+- Çoklu aracı mimari kalıpları
+- Aracı düzenleme ve koordinasyon
+- Üretime hazır yapay zekâ dağıtımları
 
 #### Öğrenme Kaynakları
-- **🤖 Öne Çıkan Tasarım**: [Perakende Çok Agentlı Çözüm](examples/retail-scenario.md) - Mimari plan, tam bir uygulama değil
-- **🛠️ ARM Şablonları**: [ARM Şablon Paketi](../../examples/retail-multiagent-arm-template) - Altyapı iskelesi; ön koşullar ve eksik uygulama bileşenlerini inceleyin
-- **📖 Mimari**: [Çoklu ajan koordinasyon desenleri](docs/chapter-06-pre-deployment/coordination-patterns.md) - Desenler
+- **🤖 Öne Çıkan Tasarım**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Mimari taslağı; eksiksiz bir uygulama değildir
+- **🛠ARM Şablonları**: [ARM Şablon Paketi](../../examples/retail-multiagent-arm-template) - Altyapı iskeleti; ön koşulları ve eksik uygulama bileşenlerini gözden geçirin
+- **📖 Mimari**: [Çok aracılı koordinasyon kalıpları](docs/chapter-06-pre-deployment/coordination-patterns.md) - Kalıplar
 
-#### Pratik Alıştırmalar
+#### Uygulamalı Alıştırmalar
 ```bash
 # Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
@@ -502,112 +502,112 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Bölüm Sonucu**: Çoklu ajan tasarımını anlayın ve altyapı iskelesinin ötesinde gereken uygulama, doğrulama ve operasyonel çalışmaları tespit edin
+**💡 Bölümün Kazanımı**: Çok aracılı tasarımı anlayın ve altyapı iskeletinin ötesinde gereken uygulama, doğrulama ve operasyon çalışmalarını belirleyin
 
 ---
 
 ### 🔍 Bölüm 6: Dağıtım Öncesi Doğrulama ve Planlama
-**Ön Koşullar**: Bölüm 4 tamamlandı  
+**Ön koşullar**: 4. bölüm tamamlandı  
 **Süre**: 1 saat  
-**Zorluk Seviyesi**: ⭐⭐
+**Karmaşıklık**: ⭐⭐
 
-#### Öğrenecekleriniz
-- Kapasite planlaması ve kaynak doğrulaması
-- SKU seçimi stratejileri
-- Ön kontrol ve otomasyon
+#### Neler Öğreneceksiniz
+- Kapasite planlaması ve kaynak doğrulama
+- SKU seçme stratejileri
+- Dağıtım öncesi kontroller ve otomasyon
 
-#### Öğrenim Kaynakları
-- **📊 Planlama**: [Kapasite Planlaması](docs/chapter-06-pre-deployment/capacity-planning.md) - Kaynak doğrulaması
-- **💰 Seçim**: [SKU Seçimi](docs/chapter-06-pre-deployment/sku-selection.md) - Maliyet etkin seçimler
-- **✅ Doğrulama**: [Ön Kontroller](docs/chapter-06-pre-deployment/preflight-checks.md) - Otomatik betikler
+#### Öğrenme Kaynakları
+- **📊 Planlama**: [Kapasite Planlaması](docs/chapter-06-pre-deployment/capacity-planning.md) - Kaynak doğrulama
+- **💰 Seçim**: [SKU Seçimi](docs/chapter-06-pre-deployment/sku-selection.md) - Uygun maliyetli tercihler
+- **✅ Doğrulama**: [Dağıtım Öncesi Kontroller](docs/chapter-06-pre-deployment/preflight-checks.md) - Otomatikleştirilmiş betikler
 
-#### Pratik Alıştırmalar
+#### Uygulamalı Alıştırmalar
 - Kapasite doğrulama betiklerini çalıştırın
-- Maliyet için SKU seçimlerini optimize edin
-- Otomatik ön dağıtım kontrolleri uygulayın
+- Maliyet için SKU seçimlerini iyileştirin
+- Otomatik dağıtım öncesi kontroller uygulayın
 
-**💡 Bölüm Sonucu**: Dağıtımları yürütmeden önce doğrulayın ve optimize edin
+**💡 Bölümün Kazanımı**: Yürütmeden önce dağıtımları doğrulayın ve iyileştirin
 
 ---
 
 ### 🚨 Bölüm 7: Sorun Giderme ve Hata Ayıklama
-**Ön Koşullar**: Herhangi bir dağıtım bölümü tamamlandı  
-**Süre**: 1-1.5 saat  
-**Zorluk Seviyesi**: ⭐⭐
+**Ön koşullar**: Tamamlanmış herhangi bir dağıtım bölümü  
+**Süre**: 1-1,5 saat  
+**Karmaşıklık**: ⭐⭐
 
-#### Öğrenecekleriniz
-- Sistematik hata ayıklama yöntemleri
+#### Neler Öğreneceksiniz
+- Sistematik hata ayıklama yaklaşımları
 - Yaygın sorunlar ve çözümleri
-- Yapay zekaya özgü sorun giderme
+- Yapay zekâya özgü sorun giderme
 
-#### Öğrenim Kaynakları
+#### Öğrenme Kaynakları
 - **🔧 Yaygın Sorunlar**: [Yaygın Sorunlar](docs/chapter-07-troubleshooting/common-issues.md) - SSS ve çözümler
-- **🕵️ Hata Ayıklama**: [Hata Ayıklama Kılavuzu](docs/chapter-07-troubleshooting/debugging.md) - Adım adım stratejiler
-- **🤖 AI Sorunları**: [Yapay Zekaya Özgü Sorun Giderme](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Yapay zeka servis problemleri
+- **🕵Hata Ayıklama**: [Hata Ayıklama Kılavuzu](docs/chapter-07-troubleshooting/debugging.md) - Adım adım stratejiler
+- **🤖 Yapay Zekâ Sorunları**: [Yapay Zekâya Özgü Sorun Giderme](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Yapay zekâ hizmeti sorunları
 
-#### Pratik Alıştırmalar
+#### Uygulamalı Alıştırmalar
 - Dağıtım hatalarını teşhis edin
-- Kimlik doğrulama problemlerini çözün
-- Yapay zeka servis bağlantısını hata ayıklayın
+- Kimlik doğrulama sorunlarını çözün
+- Yapay zekâ hizmeti bağlantı sorunlarını ayıklayın
 
-**💡 Bölüm Sonucu**: Yaygın dağıtım sorunlarını bağımsız olarak teşhis edin ve çözün
+**💡 Bölümün Kazanımı**: Yaygın dağıtım sorunlarını bağımsız olarak teşhis edip çözün
 
 ---
 
-### 🏢 Bölüm 8: Üretim ve Kurumsal Desenler
-**Ön Koşullar**: Bölümler 1-4 tamamlandı  
+### 🏢 Bölüm 8: Üretim ve Kurumsal Kalıplar
+**Ön koşullar**: 1-4. bölümler tamamlandı  
 **Süre**: 2-3 saat  
-**Zorluk Seviyesi**: ⭐⭐⭐⭐
+**Karmaşıklık**: ⭐⭐⭐⭐
 
-#### Öğrenecekleriniz
+#### Neler Öğreneceksiniz
 - Üretim dağıtım stratejileri
-- Kurumsal güvenlik desenleri
+- Kurumsal güvenlik kalıpları
 - İzleme ve maliyet optimizasyonu
 
-#### Öğrenim Kaynakları
-- **🏭 Üretim**: [Üretim AI En İyi Uygulamaları](docs/chapter-08-production/production-ai-practices.md) - Kurumsal desenler
-- **📝 Örnekler**: [Mikroservis Örneği](../../examples/microservices) - Karmaşık mimariler
+#### Öğrenme Kaynakları
+- **🏭 Üretim**: [Üretimde Yapay Zekâ için En İyi Uygulamalar](docs/chapter-08-production/production-ai-practices.md) - Kurumsal kalıplar
+- **📝 Örnekler**: [Mikro hizmetler örneği](../../examples/microservices) - Karmaşık mimariler
 - **📊 İzleme**: [Application Insights entegrasyonu](docs/chapter-06-pre-deployment/application-insights.md) - İzleme
 
-#### Pratik Alıştırmalar
-- Kurumsal güvenlik desenlerini uygulayın
-- Kapsamlı izleme kurulumu yapın
-- Doğru yönetişim ile üretime dağıtın
+#### Uygulamalı Alıştırmalar
+- Kurumsal güvenlik kalıplarını uygulayın
+- Kapsamlı izlemeyi yapılandırın
+- Uygun yönetişimle üretime dağıtım yapın
 
-**💡 Bölüm Sonucu**: Tam üretim özellikleriyle kurumsal hazır uygulamalar dağıtın
+**💡 Bölümün Kazanımı**: Üretim için tüm yeteneklere sahip, kurumsal kullanıma hazır uygulamalar dağıtın
 
 ---
 
 ## 🎓 Atölye Genel Bakışı: Uygulamalı Öğrenme Deneyimi
 
-> **⚠️ ATÖLYE DURUMU: Aktif Geliştirme**  
-> Atölye materyalleri şu anda geliştiriliyor ve iyileştiriliyor. Temel modüller çalışır durumda, ancak bazı ileri bölümler tamamlanmadı. Tüm içeriği tamamlamak için aktif olarak çalışıyoruz. [İlerlemeyi takip et →](workshop/README.md)
+> **⚠ATÖLYE DURUMU: Geliştirme Sürüyor**  
+> Atölye materyalleri şu anda geliştiriliyor ve iyileştiriliyor. Temel modüller işlevsel, ancak bazı ileri düzey bölümler tamamlanmamış durumda. Tüm içeriği tamamlamak için etkin biçimde çalışıyoruz. [İlerlemeyi takip et →](workshop/README.md)
 
 ### Etkileşimli Atölye Materyalleri
-**Tarayıcı tabanlı araçlar ve rehberli alıştırmalar ile kapsamlı uygulamalı öğrenme**
+**Tarayıcı tabanlı araçlar ve rehberli alıştırmalarla kapsamlı uygulamalı öğrenme**
 
-Atölye materyallerimiz, yukarıdaki bölüm tabanlı müfredata tamamlayıcı, yapılandırılmış ve etkileşimli bir öğrenme deneyimi sunar. Atölye, hem kendi hızınızda öğrenme hem de eğitmen liderliğinde oturumlar için tasarlanmıştır.
+Atölye materyallerimiz, yukarıdaki bölüm tabanlı müfredatı tamamlayan yapılandırılmış ve etkileşimli bir öğrenme deneyimi sunar. Atölye hem kişinin kendi hızında öğrenmesi hem de eğitmen eşliğindeki oturumlar için tasarlanmıştır.
 
 #### 🛠️ Atölye Özellikleri
-- **Tarayıcı Tabanlı Arayüz**: Arama, kopyalama ve tema özellikleriyle tam MkDocs destekli atölye
+- **Tarayıcı Tabanlı Arayüz**: Arama, kopyalama ve tema özelliklerine sahip, MkDocs destekli eksiksiz atölye
 - **GitHub Codespaces Entegrasyonu**: Tek tıklamayla geliştirme ortamı kurulumu
-- **Yapılandırılmış Öğrenme Yolu**: 8 modüllü rehberli alıştırmalar (toplam 3-4 saat)
-- **Kademeli Metodoloji**: Giriş → Seçim → Doğrulama → Ayrıştırma → Yapılandırma → Özelleştirme → Kaldırma → Özet
-- **Etkileşimli DevContainer Ortamı**: Ön yapılandırılmış araçlar ve bağımlılıklar
+- **Yapılandırılmış Öğrenme Yolu**: 8 modüllü rehberli alıştırmalar (Toplam 3-4 saat)
+- **Aşamalı Yöntem**: Giriş → Seçim → Doğrulama → Yapıyı Anlama → Yapılandırma → Özelleştirme → Kaynakları Kaldırma → Kapanış
+- **Etkileşimli DevContainer Ortamı**: Önceden yapılandırılmış araçlar ve bağımlılıklar
 
-#### 📚 Atölye Modül Yapısı
-Atölye, keşiften dağıtım ustalığına götüren **8 modüllü kademeli metodoloji** izler:
+#### 📚 Atölye Modüllerinin Yapısı
+Atölye, sizi keşiften dağıtımda ustalığa taşıyan **8 modüllü aşamalı bir yöntem** izler:
 
 | Modül | Konu | Yapacaklarınız | Süre |
 |--------|-------|----------------|----------|
-| **0. Giriş** | Atölye Genel Bakışı | Öğrenme hedeflerini, ön koşulları ve atölye yapısını anlayın | 15 dk |
-| **1. Seçim** | Şablon Keşfi | AZD şablonlarını keşfedin ve senaryonuza uygun AI şablonunu seçin | 20 dk |
-| **2. Doğrulama** | Dağıtım ve Doğrulama | `azd up` ile şablonu dağıtın ve altyapının çalıştığını doğrulayın | 30 dk |
-| **3. Ayrıştırma** | Yapıyı Anlama | GitHub Copilot kullanarak şablon mimarisi, Bicep dosyaları ve kod organizasyonunu inceleyin | 30 dk |
-| **4. Yapılandırma** | azure.yaml Derinlemesine | `azure.yaml` yapılandırması, yaşam döngüsü kancaları ve ortam değişkenlerini öğrenin | 30 dk |
-| **5. Özelleştirme** | Kendi İhtiyacınıza Göre | AI Arama, izleme, değerlendirme özelliklerini etkinleştirin ve senaryonuza göre özelleştirin | 45 dk |
-| **6. Kaldırma** | Temizleme | `azd down --purge` ile kaynakları güvenle kaldırın | 15 dk |
-| **7. Özet** | Sonraki Adımlar | Kazanımları ve temel kavramları gözden geçirin, öğrenmeye devam edin | 15 dk |
+| **0. Giriş** | Atölyeye Genel Bakış | Öğrenme hedeflerini, ön koşulları ve atölye yapısını anlayın | 15 dk |
+| **1. Seçim** | Şablon Keşfi | AZD şablonlarını inceleyin ve senaryonuza uygun yapay zekâ şablonunu seçin | 20 dk |
+| **2. Doğrulama** | Dağıtım ve Doğrulama | Şablonu şu araçla dağıtın: `azd up` ve altyapının çalıştığını doğrulayın | 30 dk |
+| **3. Yapıyı Anlama** | Yapıyı Anlayın | Şablon mimarisini, Bicep dosyalarını ve kod organizasyonunu incelemek için GitHub Copilot'u kullanın | 30 dk |
+| **4. Yapılandırma** | azure.yaml'e Derinlemesine Bakış | Şunlarda uzmanlaşın: `azure.yaml` yapılandırma, yaşam döngüsü kancaları ve ortam değişkenleri | 30 dk |
+| **5. Özelleştirme** | Kendinize Göre Uyarlayın | Yapay zekâ aramasını, izlemeyi ve değerlendirmeyi etkinleştirin; senaryonuza göre özelleştirin | 45 dk |
+| **6. Kaynakları Kaldırma** | Temizleme | Kaynakları güvenli biçimde sağlamadan kaldırın: `azd down --purge` | 15 dk |
+| **7. Kapanış** | Sonraki Adımlar | Tamamladıklarınızı ve temel kavramları gözden geçirin, öğrenme yolculuğunuza devam edin | 15 dk |
 
 **Atölye Akışı:**
 ```
@@ -629,158 +629,158 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Atölye Öğrenme Hedefleri
+#### 🎯 Atölye Öğrenme Kazanımları
 Atölyeyi tamamlayan katılımcılar:
-- **Üretim AI Uygulamaları Dağıtma**: Microsoft Foundry servisleri ile AZD kullanarak
-- **Çoklu Ajan Mimarilerinde Ustalaşma**: Koordine AI ajan çözümleri uygulama
-- **Güvenlik En İyi Uygulamalarını Uygulama**: Kimlik doğrulama ve erişim kontrolünü yapılandırma
-- **Ölçek İçin Optimize Etme**: Maliyet-etkin ve performanslı dağıtımlar tasarlama
-- **Dağıtımları Sorun Giderme**: Yaygın sorunları bağımsız olarak çözme
+- **Üretime Hazır Yapay Zekâ Uygulamaları Dağıtma**: AZD'yi Microsoft Foundry hizmetleriyle kullanma
+- **Çok Aracılı Mimarilerde Uzmanlaşma**: Koordineli yapay zekâ aracı çözümlerini uygulama
+- **Güvenlik En İyi Uygulamalarını Uygulama**: Kimlik doğrulama ve erişim denetimini yapılandırma
+- **Ölçek için İyileştirme**: Uygun maliyetli ve yüksek performanslı dağıtımlar tasarlama
+- **Dağıtımlarda Sorun Giderme**: Yaygın sorunları bağımsız olarak çözme
 
 #### 📖 Atölye Kaynakları
 - **🎥 Etkileşimli Kılavuz**: [Atölye Materyalleri](workshop/README.md) - Tarayıcı tabanlı öğrenme ortamı
-- **📋 Modül Bazında Talimatlar**:
-  - [0. Giriş](workshop/docs/instructions/0-Introduction.md) - Atölye genel bakışı ve hedefler
-  - [1. Seçim](workshop/docs/instructions/1-Select-AI-Template.md) - AI şablonlarını bulma ve seçme
+- **📋 Modül Modül Talimatlar**:
+  - [0. Giriş](workshop/docs/instructions/0-Introduction.md) - Atölyeye genel bakış ve hedefler
+  - [1. Seçim](workshop/docs/instructions/1-Select-AI-Template.md) - Yapay zekâ şablonlarını bulma ve seçme
   - [2. Doğrulama](workshop/docs/instructions/2-Validate-AI-Template.md) - Şablonları dağıtma ve doğrulama
-  - [3. Ayrıştırma](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Şablon mimarisini keşfetme
-  - [4. Yapılandırma](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml yönetimi
+  - [3. Yapıyı Anlama](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Şablon mimarisini inceleme
+  - [4. Yapılandırma](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml'de uzmanlaşma
   - [5. Özelleştirme](workshop/docs/instructions/5-Customize-AI-Template.md) - Senaryonuza göre özelleştirme
-  - [6. Kaldırma](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Kaynak temizliği
-  - [7. Özet](workshop/docs/instructions/7-Wrap-up.md) - Değerlendirme ve sonraki adımlar
-- **🛠️ AI Atölye Laboratuvarı**: [AI Atölye Laboratuvarı](docs/chapter-02-ai-development/ai-workshop-lab.md) - Yapay zeka odaklı alıştırmalar
+  - [6. Kaynakları Kaldırma](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Kaynakları temizleme
+  - [7. Kapanış](workshop/docs/instructions/7-Wrap-up.md) - Gözden geçirme ve sonraki adımlar
+- **🛠Yapay Zekâ Atölyesi Laboratuvarı**: [Yapay Zekâ Atölyesi Laboratuvarı](docs/chapter-02-ai-development/ai-workshop-lab.md) - Yapay zekâ odaklı alıştırmalar
 - **💡 Hızlı Başlangıç**: [Atölye Kurulum Kılavuzu](workshop/README.md#browser-based-guide) - Ortam yapılandırması
 
-**Uygun Kitle**: Kurumsal eğitimler, üniversite dersleri, kendi hızında öğrenme ve geliştirici kampüsleri.
+**Şunlar için idealdir:**: Kurumsal eğitimler, üniversite dersleri, kişinin kendi hızında öğrenmesi ve geliştirici hızlandırma programları.
 
 ---
 
-## 📖 Derinlemesine İnceleme: AZD Yetenekleri
+## 📖 Ayrıntılı İnceleme: AZD'nin Yetenekleri
 
-Temellerin ötesinde, AZD üretim dağıtımları için güçlü özellikler sunar:
+Temel özelliklerin ötesinde AZD, üretim dağıtımları için güçlü özellikler sunar:
 
-- **Şablon tabanlı dağıtımlar** - Yaygın uygulama desenleri için hazır şablonları kullanın
-- **Kod olarak Altyapı** - Azure kaynaklarını Bicep veya Terraform ile yönetin  
-- **Entegre iş akışları** - Sorunsuz kaynak sağlama, dağıtım ve uygulama izlemesi
-- **Geliştirici dostu** - Geliştirici üretkenliği ve deneyimine optimize edilmiş
+- **Şablon tabanlı dağıtımlar** - Yaygın uygulama kalıpları için önceden oluşturulmuş şablonları kullanın
+- **Kod Olarak Altyapı** - Azure kaynaklarını Bicep veya Terraform kullanarak yönetin  
+- **Entegre iş akışları** - Uygulamaları sorunsuzca sağlayın, dağıtın ve izleyin
+- **Geliştirici dostu** - Geliştirici üretkenliği ve deneyimi için iyileştirilmiştir
 
-### **AZD + Microsoft Foundry: AI Dağıtımları için Mükemmel**
+### **AZD + Microsoft Foundry: Yapay Zekâ Dağıtımları için İdeal**
 
-**Neden AZD AI Çözümleri için?** AZD, AI geliştiricilerin karşılaştığı en büyük zorlukları ele alır:
+**Yapay Zekâ Çözümlerinde Neden AZD??** AZD, yapay zekâ geliştiricilerinin karşılaştığı başlıca zorlukları ele alır:
 
-- **AI Hazır Şablonlar** - Microsoft Foundry Modelleri, Azure AI Servisleri ve ML iş yükleri için ön yapılandırılmış şablonlar
-- **Güvenli AI Dağıtımları** - AI servisleri, API anahtarları ve model uç noktaları için yerleşik güvenlik desenleri  
-- **Üretim AI Desenleri** - Ölçeklenebilir, maliyet-etkin AI uygulama dağıtımları için en iyi uygulamalar
-- **Uçtan Uca AI İş Akışları** - Model geliştirmeden üretim dağıtımına kadar tam izleme ile
-- **Maliyet Optimizasyonu** - AI iş yükleri için akıllı kaynak tahsisi ve ölçeklendirme stratejileri
-- **Microsoft Foundry Entegrasyonu** - Microsoft Foundry model kataloğu ve uç noktalarına sorunsuz bağlantı
+- **Yapay Zekâya Hazır Şablonlar** - Microsoft Foundry Modelleri, Azure AI Hizmetleri ve makine öğrenimi iş yükleri için önceden yapılandırılmış şablonlar
+- **Güvenli Yapay Zekâ Dağıtımları** - Yapay zekâ hizmetleri, API anahtarları ve model uç noktaları için yerleşik güvenlik kalıpları  
+- **Üretim Yapay Zekâsı Kalıpları** - Ölçeklenebilir ve uygun maliyetli yapay zekâ uygulaması dağıtımları için en iyi uygulamalar
+- **Uçtan Uca Yapay Zekâ İş Akışları** - Model geliştirmeden, uygun izlemeyle üretime dağıtıma kadar
+- **Maliyet Optimizasyonu** - Yapay zekâ iş yükleri için akıllı kaynak ayırma ve ölçeklendirme stratejileri
+- **Microsoft Foundry Entegrasyonu** - Microsoft Foundry model kataloğuna ve uç noktalarına sorunsuz bağlantı
 
 ---
 
-## 🎯 Şablonlar ve Örnekler Kütüphanesi
+## 🎯 Şablon ve Örnek Kitaplığı
 
-### Öne Çıkan: Microsoft Foundry Şablonları
-**AI uygulamaları dağıtıyorsanız buradan başlayın!**
+### Öne Çıkanlar: Microsoft Foundry Şablonları
+**Yapay zekâ uygulamaları dağıtıyorsanız buradan başlayın!**
 
-> **Not:** Bu şablonlar çeşitli AI desenlerini gösterir. Bazıları harici Azure Örnekleri, diğerleri yerel uygulamalardır.
+> **Not:** Bu şablonlar çeşitli yapay zekâ kalıplarını gösterir. Bazıları harici Azure Samples, diğerleri yerel uygulamalardır.
 
-| Şablon | Bölüm | Zorluk | Servisler | Tür |
+| Şablon | Bölüm | Karmaşıklık | Hizmetler | Tür |
 |----------|---------|------------|----------|------|
-| [**AI sohbetine başla**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Bölüm 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Çıkarımı API + Azure AI Arama + Azure Container Apps + Application Insights | Harici |
-| [**AI ajanları ile başla**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bölüm 2 | ⭐⭐ | Foundry Ajanları + AzureOpenAI + Azure AI Arama + Azure Container Apps + Application Insights| Harici |
-| [**Azure Arama + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Bölüm 2 | ⭐⭐ | Azure OpenAI + Azure AI Arama + Container Apps (varsayılan) + Depolama | Harici |
-| [**OpenAI Chat Uygulaması Hızlı Başlangıç**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bölüm 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Harici |
+| [**Yapay zekâ sohbetiyle başlama**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Bölüm 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Harici |
+| [**Yapay zekâ aracılarıyla başlama**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bölüm 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Harici |
+| [**Azure Search + OpenAI Demosu**](https://github.com/Azure-Samples/azure-search-openai-demo) | Bölüm 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (varsayılan) + Storage | Harici |
+| [**OpenAI Sohbet Uygulaması Hızlı Başlangıç**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bölüm 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Harici |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Bölüm 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Harici |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Bölüm 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Arama + Cosmos DB + Container Apps | Harici |
-| [**Perakende Çoklu Ajan Çözümü**](examples/retail-scenario.md) | Bölüm 5 | ⭐⭐⭐⭐ | Önerilen mimari ve altyapı iskelesi; uygulama uygulanması gerekli | **Yerel plan** |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Bölüm 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Harici |
+| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Bölüm 5 | ⭐⭐⭐⭐ | Önerilen mimari ve altyapı iskeleti; uygulamanın hayata geçirilmesi gerekir | **Yerel taslak** |
 
-### Öne Çıkan: Tam Öğrenme Senaryoları
-**Üretim hazır uygulama şablonları öğrenme bölümlerine eşlenmiştir**
+### Öne Çıkanlar: Eksiksiz Öğrenme Senaryoları
+**Öğrenme bölümleriyle eşleştirilmiş, üretime hazır uygulama şablonları**
 
-| Şablon | Öğrenme Bölümü | Zorluk | Ana Öğrenim Konusu |
+| Şablon | Öğrenme Bölümü | Karmaşıklık | Temel Öğrenme Konusu |
 |----------|------------------|------------|--------------|
-| [**openai-sohbet-uygulama-hizlibaslangic**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bölüm 2 | ⭐ | Temel AI dağıtım desenleri |
-| [**azure-arama-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Bölüm 2 | ⭐⭐ | Azure AI Arama ile RAG uygulaması |
-| [**ai-ajanlari-ile-basla**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bölüm 2 | ⭐⭐ | Ajan destekli sohbet ve örnek özgü değerlendirme testleri |
-| [**ajan-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Bölüm 5 | ⭐⭐⭐ | Ajan çatısı ve fonksiyon çağırma |
-| [**contoso-sohbet**](https://github.com/Azure-Samples/contoso-chat) | Bölüm 8 | ⭐⭐⭐ | Kurumsal AI orkestrasyonu |
-| [**perakende-coklu-ajan-cozumu**](examples/retail-scenario.md) | Bölüm 5 | ⭐⭐⭐⭐ | Müşteri ve Envanter ajanları ile çoklu ajan mimarisi |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Bölüm 2 | ⭐ | Temel yapay zekâ dağıtım kalıpları |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Bölüm 2 | ⭐⭐ | Azure AI Search ile RAG uygulaması |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Bölüm 2 | ⭐⭐ | Aracı destekli sohbet ve örneğe özgü değerlendirme testleri |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Bölüm 5 | ⭐⭐⭐ | Aracı çerçevesi ve işlev çağırma |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Bölüm 8 | ⭐⭐⭐ | Kurumsal yapay zekâ orkestrasyonu |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Bölüm 5 | ⭐⭐⭐⭐ | Customer ve Inventory aracılarını içeren çok aracılı mimari |
 
 ### Örnek Türüne Göre Öğrenme
 
 > **📌 Yerel ve Harici Örnekler:**  
-> **Yerel Örnekler** (bu depoda) = Uygulama durumu ve ön koşullar için örneğin README dosyasını inceleyin
-> **Harici Örnekler** (Azure Örnekleri) = Bağlantılı depolardan klonlayın
+> **Yerel Örnekler** (bu depoda) = Uygulama durumunu ve ön koşulları incelemek için örneğin README dosyasını kontrol edin
+> **Harici Örnekler** (Azure Samples) = Bağlantısı verilen depoları klonlayın
 
-#### Hazır Kullanım İçin Yerel Örnekler
-- [**Perakende Çoklu Ajan Çözümü**](examples/retail-scenario.md) - ARM altyapı iskelesi ile mimari taslak
-  - Önerilen Müşteri ve Envanter ajan rolleri
-  - İzleme, değerlendirme ve uygulama kodu uygulanmalı ve doğrulanmalı
-  - Sadece kaynak sağlamak çalışan bir perakende uygulaması üretmez
+#### Yerel Örnekler (Kullanıma Hazır)
+- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - ARM altyapı iskeleti içeren mimari taslağı
+  - Önerilen Customer ve Inventory aracı rolleri
+  - İzleme, değerlendirme ve uygulama kodu uygulanmalı ve doğrulanmalıdır
+  - Yalnızca kaynakları sağlamak, çalışan bir perakende uygulaması oluşturmaz
 
-#### Yerel Örnekler - Konteyner Uygulamaları (Bölümler 2-5)
-**Bu depoda kapsamlı konteyner dağıtım örnekleri:**
-- [**Konteyner Uygulama Örnekleri**](examples/container-app/README.md) - Konteynerleştirilmiş dağıtımlar için tam rehber
-  - [Basit Flask API](../../examples/container-app/simple-flask-api) - Ölçeklendirme özellikli temel REST API
-  - [Mikroservis Mimari](../../examples/container-app/microservices) - İki servisli öğrenme örneği; üretimde sağlamlaştırma ekstra çalışma gerektirir
-  - Hızlı Başlangıç, Üretim ve İleri dağıtım desenleri
-  - İzleme, güvenlik ve maliyet optimizasyonu rehberliği
+#### Yerel Örnekler - Container Uygulamaları (2-5. bölümler)
+**Bu depodaki kapsamlı container dağıtım örnekleri:**
+- [**Container App Örnekleri**](examples/container-app/README.md) - Container tabanlı dağıtımlar için eksiksiz kılavuz
+  - [Basit Flask API](../../examples/container-app/simple-flask-api) - Sıfıra ölçeklendirme özellikli temel REST API
+  - [Mikro hizmetler Mimarisi](../../examples/container-app/microservices) - İki hizmetli öğrenme örneği; üretim için sağlamlaştırma ayrıca yapılmalıdır
+  - Hızlı Başlangıç, Üretim ve İleri Düzey dağıtım kalıpları
+  - İzleme, güvenlik ve maliyet optimizasyonu kılavuzu
 
-#### Harici Örnekler - Basit Uygulamalar (Bölümler 1-2)
-**Başlamak için bu Azure Örnekleri depolarını klonlayın:**
-- [Basit Web Uygulaması - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Temel dağıtım desenleri
+#### Harici Örnekler - Basit Uygulamalar (1-2. bölümler)
+**Başlamak için bu Azure Samples depolarını klonlayın:**
+- [Basit Web Uygulaması - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Temel dağıtım kalıpları
 - [Statik Web Sitesi - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Statik içerik dağıtımı
-- [Konteyner Uygulaması - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API dağıtımı
+- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API dağıtımı
 
-#### Harici Örnekler - Veritabanı Entegrasyonu (Bölümler 3-4)  
+#### Harici Örnekler - Veritabanı Entegrasyonu (3-4. Bölümler)  
 - [Veritabanı Uygulaması - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Veritabanı bağlantı kalıpları
-- [Fonksiyonlar + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Sunucusuz veri iş akışı
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Sunucusuz veri iş akışı
 
-#### Harici Örnekler - Gelişmiş Kalıplar (Bölümler 4-8)
-- [Java Mikroservisleri](https://github.com/Azure-Samples/java-microservices-aca-lab) - Çok servisli mimariler
-- [Kapsayıcı Uygulama İşleri](https://github.com/Azure-Samples/container-apps-jobs) - Arka plan işlemleri  
-- [Kurumsal ML Boru Hattı](https://github.com/Azure/mlops-v2) - MLOps referans kalıpları; doğrudan AZD şablonu değil
+#### Harici Örnekler - İleri Düzey Kalıplar (4-8. Bölümler)
+- [Java Mikro Hizmetleri](https://github.com/Azure-Samples/java-microservices-aca-lab) - Çok hizmetli mimariler
+- [Container Apps İşleri](https://github.com/Azure-Samples/container-apps-jobs) - Arka plan işlemleri  
+- [Kurumsal ML İşlem Hattı](https://github.com/Azure/mlops-v2) - MLOps başvuru kalıpları; doğrudan kullanılabilir bir AZD şablonu değildir
 
 ### Harici Şablon Koleksiyonları
-- [**Resmi AZD Şablon Galerisi**](https://azure.github.io/awesome-azd/) - Resmi ve topluluk şablonlarının seçilmiş koleksiyonu
+- [**Resmî AZD Şablon Galerisi**](https://azure.github.io/awesome-azd/) - Resmî ve topluluk şablonlarından seçilmiş koleksiyon
 - [**Azure Developer CLI Şablonları**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn şablon belgeleri
-- [**Örnekler Dizini**](examples/README.md) - Ayrıntılı açıklamalı yerel öğrenme örnekleri
+- [**Örnekler Dizini**](examples/README.md) - Ayrıntılı açıklamalar içeren yerel öğrenme örnekleri
 
 ---
 
-## 📚 Öğrenme Kaynakları & Referanslar
+## 📚 Öğrenme Kaynakları ve Başvuru Materyalleri
 
-### Hızlı Başvurular
-- [**Komut Hızlı Referansı**](resources/cheat-sheet.md) - Bölümlere göre düzenlenmiş temel azd komutları
-- [**Terimler Sözlüğü**](resources/glossary.md) - Azure ve azd terimleri  
-- [**SSS**](resources/faq.md) - Öğrenme bölümüne göre düzenlenmiş yaygın sorular
-- [**Çalışma Rehberi**](resources/study-guide.md) - Kapsamlı pratik egzersizler
+### Hızlı Başvuru
+- [**Komut Kopya Kağıdı**](resources/cheat-sheet.md) - Bölümlere göre düzenlenmiş temel azd komutları
+- [**Sözlük**](resources/glossary.md) - Azure ve azd terminolojisi  
+- [**SSS**](resources/faq.md) - Öğrenme bölümlerine göre düzenlenmiş sık sorulan sorular
+- [**Çalışma Kılavuzu**](resources/study-guide.md) - Kapsamlı alıştırmalar
 
 ### Uygulamalı Atölyeler
-- [**AI Atölye Laboratuvarı**](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI çözümlerinizi AZD dağıtıma uygun hale getirin (2-3 saat)
-- [**Etkileşimli Atölye**](workshop/README.md) - MkDocs ve GitHub Codespaces ile 8 modüllü rehberli egzersizler
-  - İzlenen sıra: Giriş → Seçim → Doğrulama → Parçalama → Yapılandırma → Özelleştirme → Kaldırma → Sonuç
+- [**AI Atölye Laboratuvarı**](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI çözümlerinizi AZD ile dağıtılabilir hâle getirin (2-3 saat)
+- [**Etkileşimli Atölye**](workshop/README.md) - MkDocs ve GitHub Codespaces ile 8 modüllü rehberli alıştırmalar
+  - Şu sırayı izler: Giriş → Seçim → Doğrulama → Yapıyı Çözümleme → Yapılandırma → Özelleştirme → Kaynakları Kaldırma → Kapanış
 
 ### Harici Öğrenme Kaynakları
-- [Azure Developer CLI Dokümantasyonu](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Developer CLI Belgeleri](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Mimari Merkezi](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Fiyatlandırma Hesaplayıcısı](https://azure.microsoft.com/pricing/calculator/)
 - [Azure Durumu](https://status.azure.com/)
 
-### Editörünüz için AI Ajan Yetenekleri
-- [**Microsoft Azure Yetenekleri skills.sh üzerinde**](https://skills.sh/microsoft/github-copilot-for-azure) - Azure AI, Foundry, dağıtım, tanılama, maliyet optimizasyonu ve daha fazlası için 37 açık ajan yeteneği. GitHub Copilot, Cursor, Claude Code veya desteklenen herhangi bir ajana kurabilirsiniz:
+### Düzenleyiciniz için AI Aracı Becerileri
+- [**skills.sh üzerinde Microsoft Azure Becerileri**](https://skills.sh/microsoft/github-copilot-for-azure) - Azure AI, Foundry, dağıtım, tanılama, maliyet optimizasyonu ve daha fazlası için 37 açık aracı becerisi. Bunları GitHub Copilot, Cursor, Claude Code veya desteklenen herhangi bir aracıya yükleyin:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Hızlı Sorun Giderme Rehberi
+## 🔧 Hızlı Sorun Giderme Kılavuzu
 
-**Yeni başlayanların karşılaştığı yaygın sorunlar ve hızlı çözümler:**
+**Yeni başlayanların sık karşılaştığı sorunlar ve anında çözümleri:**
 
 <details>
-<summary><strong>❌ "azd: komut bulunamadı"</strong></summary>
+<summary><strong>❌ "azd: command not found"</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +799,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Abonelik bulunamadı" veya "Abonelik ayarlanmadı"</strong></summary>
+<summary><strong>❌ "No subscription found" veya "Subscription not set"</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +817,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Yetersiz Kota" veya "Kota aşıldı"</strong></summary>
+<summary><strong>❌ "InsufficientQuota" veya "Quota exceeded"</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +833,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" yarıda başarısız oluyor</strong></summary>
+<summary><strong>❌ "azd up" işlemi yarıda kalıyor</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +852,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Kimlik doğrulama başarısız oldu" veya "Jeton süresi doldu"</strong></summary>
+<summary><strong>❌ "Authentication failed" veya "Token expired"</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +869,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Kaynak zaten mevcut" veya adlandırma çakışmaları</strong></summary>
+<summary><strong>❌ "Resource already exists" veya ad çakışmaları</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -885,7 +885,7 @@ azd up
 **Normal bekleme süreleri:**
 - Basit web uygulaması: 5-10 dakika
 - Veritabanlı uygulama: 10-15 dakika
-- AI uygulamaları: 15-25 dakika (OpenAI sağlama işlemi yavaş)
+- AI uygulamaları: 15-25 dakika (OpenAI'nin sağlanması yavaş)
 
 ```bash
 # Check progress
@@ -898,7 +898,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "İzin reddedildi" veya "Yasaklandı"</strong></summary>
+<summary><strong>❌ "Permission denied" veya "Forbidden"</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +912,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Dağıtılan uygulama URL'si bulunamadı</strong></summary>
+<summary><strong>❌ Dağıtılan uygulamanın URL'si bulunamıyor</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,83 +927,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 Tam Sorun Giderme Kaynakları
+### 📚 Kapsamlı Sorun Giderme Kaynakları
 
-- **Yaygın Sorunlar Kılavuzu:** [Detaylı Çözümler](docs/chapter-07-troubleshooting/common-issues.md)
-- **AI-Özel Sorunlar:** [AI Sorun Giderme](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Sık Karşılaşılan Sorunlar Kılavuzu:** [Ayrıntılı Çözümler](docs/chapter-07-troubleshooting/common-issues.md)
+- **AI'ye Özgü Sorunlar:** [AI Sorun Giderme](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
 - **Hata Ayıklama Kılavuzu:** [Adım adım hata ayıklama](docs/chapter-07-troubleshooting/debugging.md)
-- **Yardım Al:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Yardım Alın:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 Kurs Tamamlama & Sertifikasyon
+## 🎓 Kursu Tamamlama ve Sertifikasyon
 
 ### İlerleme Takibi
-Her bölümde öğrenme ilerlemenizi takip edin:
+Her bölümdeki öğrenme ilerlemenizi takip edin:
 
-- [ ] **Bölüm 1**: Temel & Hızlı Başlangıç ✅
-- [ ] **Bölüm 2**: AI-Öncelikli Geliştirme ✅  
-- [ ] **Bölüm 3**: Yapılandırma & Kimlik Doğrulama ✅
-- [ ] **Bölüm 4**: Kod Olarak Altyapı & Dağıtım ✅
-- [ ] **Bölüm 5**: Çok Ajanlı AI Çözümleri ✅
-- [ ] **Bölüm 6**: Ön-Dağıtım Doğrulama & Planlama ✅
-- [ ] **Bölüm 7**: Sorun Giderme & Hata Ayıklama ✅
-- [ ] **Bölüm 8**: Üretim & Kurumsal Kalıplar ✅
+- [ ] **1. Bölüm**: Temeller ve Hızlı Başlangıç ✅
+- [ ] **2. Bölüm**: AI Öncelikli Geliştirme ✅  
+- [ ] **3. Bölüm**: Yapılandırma ve Kimlik Doğrulama ✅
+- [ ] **4. Bölüm**: Kod Olarak Altyapı ve Dağıtım ✅
+- [ ] **5. Bölüm**: Çok Aracılı AI Çözümleri ✅
+- [ ] **6. Bölüm**: Dağıtım Öncesi Doğrulama ve Planlama ✅
+- [ ] **7. Bölüm**: Sorun Giderme ve Hata Ayıklama ✅
+- [ ] **8. Bölüm**: Üretim ve Kurumsal Kalıplar ✅
 
 ### Öğrenme Doğrulaması
-Her bölümü tamamladıktan sonra bilginizi doğrulayın:
-1. **Pratik Egzersiz**: Bölümün uygulamalı dağıtımını tamamlayın
-2. **Bilgi Kontrolü**: Bölümün SSS kısmını gözden geçirin
-3. **Topluluk Tartışması**: Deneyiminizi Azure Discord’da paylaşın
-4. **Sonraki Bölüm**: Bir sonraki zorluk seviyesine geçin
+Her bölümü tamamladıktan sonra bilginizi şu yollarla doğrulayın:
+1. **Uygulamalı Alıştırma**: Bölümün uygulamalı dağıtımını tamamlayın
+2. **Bilgi Kontrolü**: Bölümünüzün SSS kısmını gözden geçirin
+3. **Topluluk Tartışması**: Deneyiminizi Azure Discord'da paylaşın
+4. **Sonraki Bölüm**: Bir sonraki karmaşıklık düzeyine geçin
 
-### Kurs Tamamlama Avantajları
-Tüm bölümleri tamamladığınızda aşağıdakilere sahip olacaksınız:
-- **Üretim Deneyimi**: Gerçek AI uygulamalarını Azure'a dağıttınız
-- **Profesyonel Beceriler**: Kurumsal dağıtıma hazır yetkinlikler  
-- **Topluluk Tanınması**: Aktif Azure geliştirici topluluğu üyesi
-- **Kariyer İlerlemesi**: Talep gören AZD ve AI dağıtım uzmanlığı
+### Kursu Tamamlamanın Faydaları
+Tüm bölümleri tamamladığınızda şunları kazanmış olacaksınız:
+- **Üretim Deneyimi**: Gerçek AI uygulamalarını Azure'a dağıtmış olacaksınız
+- **Profesyonel Beceriler**: Kurumsal kullanıma hazır dağıtım yetenekleri  
+- **Toplulukta Tanınma**: Azure geliştirici topluluğunun etkin bir üyesi olacaksınız
+- **Kariyer Gelişimi**: Talep gören AZD ve AI dağıtım uzmanlığı
 
 ---
 
-## 🤝 Topluluk & Destek
+## 🤝 Topluluk ve Destek
 
-### Yardım & Destek Alın
-- **Teknik Sorunlar**: [Hata bildir ve özellik iste](https://github.com/microsoft/azd-for-beginners/issues)
-- **Öğrenme Soruları**: [Microsoft Azure Discord Topluluğu](https://discord.gg/microsoft-azure) ve [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **AI-Özel Yardım**: Katılın [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Dokümantasyon**: [Resmi Azure Developer CLI dokümantasyonu](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### Yardım ve Destek Alın
+- **Teknik Sorunlar**: [Hataları bildirin ve özellik isteğinde bulunun](https://github.com/microsoft/azd-for-beginners/issues)
+- **Öğrenmeyle İlgili Sorular**: [Microsoft Azure Discord Topluluğu](https://discord.gg/microsoft-azure) ve [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **AI'ye Özel Yardım**: Şu topluluğa katılın: [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Belgeler**: [Resmî Azure Developer CLI belgeleri](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Microsoft Foundry Discord’dan Topluluk Görüşleri
+### Microsoft Foundry Discord Topluluğundan Görüşler
 
-**Topluluk tarafından tartışılan konular:**
-- Çok servisli dağıtımlar, kimlik bilgisi yönetimi ve üretime hazır olma
-- AI-özel şablonlar, sorun giderme rehberleri ve en iyi uygulamalar
+**Topluluğun tartıştığı konular:**
+- Çok hizmetli dağıtımlar, kimlik bilgisi yönetimi ve üretime hazırlık
+- AI'ye özel şablonlar, sorun giderme kılavuzları ve en iyi uygulamalar
 
-**Topluluğumuza katılarak:**
+**Topluluğumuza katılarak şunları yapabilirsiniz::**
 - AZD + AI deneyimlerinizi paylaşın ve yardım alın
 - Yeni AI şablonlarının erken önizlemelerine erişin
-- AI dağıtım en iyi uygulamalarına katkıda bulunun
-- Gelecekteki AI + AZD özellik geliştirmelerini etkileyin
+- AI dağıtımıyla ilgili en iyi uygulamalara katkıda bulunun
+- Gelecekteki AI + AZD özelliklerinin geliştirilmesini etkileyin
 
 ### Kursa Katkıda Bulunma
-Katkılarınızı memnuniyetle karşılıyoruz! Detaylar için [Katkı Rehberimizi](CONTRIBUTING.md) okuyun:
+Katkılarınızı bekliyoruz! Lütfen ayrıntılar için [Katkıda Bulunma Kılavuzumuzu](CONTRIBUTING.md) okuyun:
 - **İçerik İyileştirmeleri**: Mevcut bölümleri ve örnekleri geliştirin
 - **Yeni Örnekler**: Gerçek dünya senaryoları ve şablonlar ekleyin  
-- **Çeviri**: Çok dillilik desteğine yardımcı olun
-- **Hata Bildirimleri**: Doğruluk ve netlik artırın
-- **Topluluk Standartları**: Kapsayıcı topluluk kurallarımıza uyun
+- **Çeviri**: Çok dilli desteğin sürdürülmesine yardımcı olun
+- **Hata Bildirimleri**: Doğruluğu ve açıklığı artırın
+- **Topluluk Standartları**: Kapsayıcı topluluk yönergelerimize uyun
 
 ---
 
-## 📄 Kurs Bilgisi
+## 📄 Kurs Bilgileri
 
 ### Lisans
-Bu proje MIT Lisansı altında lisanslanmıştır - ayrıntılar için [LICENSE](../../LICENSE) dosyasına bakın.
+Bu proje MIT Lisansı altında lisanslanmıştır. Ayrıntılar için [LICENSE](../../LICENSE) dosyasına bakın.
 
 ### İlgili Microsoft Öğrenme Kaynakları
 
-Ekibimiz diğer kapsamlı öğrenme kursları üretmektedir:
+Ekibimiz başka kapsamlı öğrenme kursları da hazırlıyor:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1012,11 +1012,11 @@ Ekibimiz diğer kapsamlı öğrenme kursları üretmektedir:
 [![Yeni Başlayanlar için LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Ajanlar
+### Azure / Edge / MCP / Aracılar
 [![Yeni Başlayanlar için AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Yeni Başlayanlar için Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Yeni Başlayanlar için MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Yeni Başlayanlar için AI Ajanları](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Yeni Başlayanlar için AI Aracıları](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
@@ -1028,7 +1028,7 @@ Ekibimiz diğer kapsamlı öğrenme kursları üretmektedir:
 
 ---
  
-### Temel Öğrenim
+### Temel Öğrenme
 [![Yeni Başlayanlar için ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Yeni Başlayanlar için Veri Bilimi](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![Yeni Başlayanlar için AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
@@ -1040,22 +1040,22 @@ Ekibimiz diğer kapsamlı öğrenme kursları üretmektedir:
 ---
  
 ### Copilot Serisi
-[![Yapay Zeka Eşliğinde Programlama için Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![C#/.NET için Copilot](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![AI Eşli Programlama için Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C için Copilot#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Copilot Macerası](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Kurs Navigasyonu
+## 🗺️ Kurs Gezintisi
 
 **🚀 Öğrenmeye Başlamaya Hazır mısınız?**
 
-**Yeni Başlayanlar**: Şuradan başlayın [Bölüm 1: Temel ve Hızlı Başlangıç](#-chapter-1-foundation--quick-start)  
-**Yapay Zeka Geliştiricileri**: Şuraya atlayın [Bölüm 2: Yapay Zeka Öncelikli Geliştirme](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Deneyimli Geliştiriciler**: Şuradan başlayın [Bölüm 3: Yapılandırma ve Doğrulama](#️-chapter-3-configuration--authentication)
+**Yeni Başlayanlar**: Şununla başlayın: [1. Bölüm: Temeller ve Hızlı Başlangıç](#-chapter-1-foundation--quick-start)  
+**AI Geliştiricileri**: Şuraya geçin: [2. Bölüm: AI Öncelikli Geliştirme](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Deneyimli Geliştiriciler**: Şununla başlayın: [3. Bölüm: Yapılandırma ve Kimlik Doğrulama](#️-chapter-3-configuration--authentication)
 
-**Sonraki Adımlar**: [Bölüm 1 - AZD Temellerine Başlayın](docs/chapter-01-foundation/azd-basics.md) →
+**Sonraki Adımlar**: [1. Bölüme Başlayın - AZD Temelleri](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

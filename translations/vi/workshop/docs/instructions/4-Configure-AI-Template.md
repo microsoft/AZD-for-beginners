@@ -1,6 +1,7 @@
 # 4. Cấu Hình Mẫu
 
-!!! tip "VÀO CUỐI MODULE NÀY BẠN SẼ CÓ THỂ"
+> [!TIP]
+> **Đến cuối mô-đun này, bạn sẽ có thể:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Các mặc định được xem xét bao gồm:
 
 ## 4. Thực hành: bật tìm kiếm tùy chọn và truy vết
 
-!!! warning "Các cài đặt này có thể thêm tài nguyên tính phí"
+> [!WARNING]
+> **Các cài đặt này có thể tạo thêm tài nguyên tính phí**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

@@ -2,7 +2,8 @@
 
 > Guida sorgente rivista in base ad AZD 1.37.2 e all'esempio corrente il 4 novembre 2026. Gli screenshot sono illustrativi; la navigazione nel portale, i valori predefiniti del template e la disponibilità del servizio possono cambiare. Questa revisione non ha eseguito una distribuzione Azure live.
 
-!!! tip "ALLA FINE DI QUESTO MODULO SARAI IN GRADO DI"
+> [!TIP]
+> **Al termine di questo modulo, sarai in grado di:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

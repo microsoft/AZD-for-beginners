@@ -1,120 +1,122 @@
-# AZD Basics - Azure Developer CLI ကို နားလည်ခြင်း
+# AZD အခြေခံများ - အဓိကသဘောတရားများနှင့် အခြေခံများ
 
-# AZD Basics - အဓိက အယူအဆများနှင့် အခြေခံအချက်များ
-
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapter**: Chapter 1 - Foundation & Quick Start
-- **⬅️ Previous**: [Course Overview](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ Next**: [Installation & Setup](installation.md)
-- **🚀 Next Chapter**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းလမ်းညွှန်:**
+- **📚 သင်တန်းပင်မစာမျက်နှာ**: [အစပြုသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၁ - အခြေခံနှင့် အမြန်စတင်ခြင်း
+- **⬅️ ယခင်**: [သင်တန်းအကျဉ်းချုပ်](../../README.md#-chapter-1-foundation--quick-start)
+- **➡️ နောက်**: [ထည့်သွင်းခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း](installation.md)
+- **🚀 နောက်အခန်း**: [အခန်း ၂: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးတည်ဆောက်မှု](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## မိတ်ဆက်
 
-ဤသင်ခန်းစာတွင် Azure Developer CLI (azd) ကိုမိတ်ဆက်ပေးမှာဖြစ်ပြီး၊ ဒါကြောင့် သင်၏ မိမိ၏ ဒေသဆိုင်ရာ ဖွံ့ဖြိုးမှုမှ Azure သို့ ထုတ်ပေးမှု အထိ ချင့်ချိန်းစွာ အလျင်မြန်စေမယ့် အတက်မြောက် CLI ကိရိယာတစ်ခုနဲ့ တွေ့ရပါမယ်။ သင်သည် အခြေခံအယူအဆများ၊ အဓိက ဖွဲ့စည်းပုံများနှင့် azd က တိုက်ရိုက် cloud-native application များကို ဘယ်လို ရိုးရှင်းစွာ ထုတ်ပေးစေသည်ကို နားလည်သွားမှာ ဖြစ်သည်။
+> ပြန်လည်သုံးသပ်ထားသည့်နေ့ `azd 1.37.2` (၂၀၂၆ ခုနှစ် နိုဝင်ဘာ). Bash ညွှန်ကြားချက်များတွင် သင်အစားထိုးရမည့် ကိုးကားထားသော နေရာလွတ်စာသားများကို အသုံးပြုထားသည်။ Template လုပ်ငန်းစဉ်များတွင် `.` ကို အသုံးပြု၍ လက်ရှိလမ်းညွှန်ကို စတင်ပြင်ဆင်ပါ။ လမ်းညွှန်အမည်ကို မထည့်ပါက template စတင်ပြင်ဆင်ခြင်းသည် လမ်းညွှန်ခွဲတစ်ခုကို ဖန်တီးပြီး သင့် shell ၏ လက်ရှိအလုပ်လုပ်နေသောလမ်းညွှန်ကို မပြောင်းပါ။ အဆင့်မြင့်နမူနာများသည် ရှင်းပြရန်အတွက်သာဖြစ်ပြီး ပြည့်စုံသော ပရောဂျက်များမဟုတ်ပါ။
 
-## သင်ယူရမည့် ရည်ရွယ်ချက်များ
+ဤသင်ခန်းစာတွင် Azure Developer CLI (azd)ဟုခေါ်သော အစွမ်းထက်သည့် command-line ကိရိယာကို မိတ်ဆက်ပေးထားပြီး၊ ၎င်းသည် သင့်အား ဒေသတွင်းဖွံ့ဖြိုးတည်ဆောက်မှုမှ Azure တွင် ဖြန့်ချိခြင်းအထိ မြန်ဆန်စွာ ဆောင်ရွက်နိုင်စေသည်။ အခြေခံသဘောတရားများနှင့် အဓိကလုပ်ဆောင်ချက်များကို သင်ယူပြီး azd က cloud-native အက်ပ်များ ဖြန့်ချိမှုကို မည်သို့လွယ်ကူစေကြောင်း နားလည်နိုင်မည်ဖြစ်သည်။
 
-ဤသင်ခန်းစာ အဆုံးသတ်လျှင် သင်သည်:
-- Azure Developer CLI အဘယ့်နည်းဖြင့် ရည်ရွယ်ချက်ရှိသည်ကို နားလည်မယ်
-- templates, environments, services တို့၏ အဓိက အယူအဆများကို သင်ယူမယ်
-- template-driven ဖွံ့ဖြိုးရေးနှင့် Infrastructure as Code အပါအဝင် အဓိက လက္ခဏာများကို စူးစမ်းမယ်
-- azd project ဖွဲ့စည်းပုံ နှင့် workflow ကို နားလည်မယ်
-- သင်၏ ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်အတွက် azd ကို 설치 နှင့် တက်တက်ကြွကြွ ပြင်ဆင်ရန် အသင့်ဖြစ်မယ်
+## သင်ယူရမည့်ရည်မှန်းချက်များ
 
-## သင်ယူပြီးရမည့် အကျိုးရလဒ်များ
+ဤသင်ခန်းစာအပြီးတွင် သင်သည် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်ဖြစ်သည်။
+- Azure Developer CLI ဆိုသည်မှာ အဘယ်နည်း၊ ၎င်း၏ အဓိကရည်ရွယ်ချက်မှာ အဘယ်နည်းကို နားလည်ခြင်း
+- template များ၊ ပတ်ဝန်းကျင်များနှင့် ဝန်ဆောင်မှုများ၏ အဓိကသဘောတရားများကို သင်ယူခြင်း
+- template အခြေပြု ဖွံ့ဖြိုးတည်ဆောက်မှုနှင့် Infrastructure as Code အပါအဝင် အဓိကလုပ်ဆောင်ချက်များကို လေ့လာခြင်း
+- azd ပရောဂျက်ဖွဲ့စည်းပုံနှင့် လုပ်ငန်းစဉ်ကို နားလည်ခြင်း
+- သင့်ဖွံ့ဖြိုးတည်ဆောက်မှုပတ်ဝန်းကျင်အတွက် azd ကို ထည့်သွင်းပြီး စနစ်ထည့်သွင်းရန် ပြင်ဆင်ခြင်း
 
-ဤသင်ခန်းစာ ပြီးမြောက်ချိန်တွင် သင်သည်:
-- အချိန်နောက်ပိုင်း cloud ဖွံ့ဖြိုးရေး workflow များတွင် azd ၏ အခန်းကဏ္ဍကို ရှင်းပြနိုင်မည်
-- azd project ဖွဲ့စည်းပုံ၏ 구성ပစ္စည်းများကို ဖော်ထုတ်နိုင်မည်
-- templates, environments, services များ ဘယ်လို ပူးပေါင်းလုပ်ဆောင်ကြောင်း ဖော်ပြနိုင်မည်
-- azd ဖြင့် Infrastructure as Code ၏ အကျိုးကျေးဇူးများကို နားလည်နိုင်မည်
-- azd အမိန့်မျိုးစုံနှင့် ၎င်းတို့၏ ရည်ရွယ်ချက်များကို အသိအမြင် ရရှိမည်
+## သင်ယူမှုရလဒ်များ
 
-## Azure Developer CLI (azd) သည် ဘာလဲ?
+ဤသင်ခန်းစာပြီးဆုံးပြီးနောက် သင်သည် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်ဖြစ်သည်။
+- ခေတ်မီ cloud ဖွံ့ဖြိုးတည်ဆောက်မှုလုပ်ငန်းစဉ်များတွင် azd ၏ အခန်းကဏ္ဍကို ရှင်းပြခြင်း
+- azd ပရောဂျက်ဖွဲ့စည်းပုံ၏ အစိတ်အပိုင်းများကို ခွဲခြားသိရှိခြင်း
+- template များ၊ ပတ်ဝန်းကျင်များနှင့် ဝန်ဆောင်မှုများ အတူတကွ မည်သို့အလုပ်လုပ်ကြောင်း ဖော်ပြခြင်း
+- azd ဖြင့် Infrastructure as Code ကို အသုံးပြုခြင်း၏ အကျိုးကျေးဇူးများကို နားလည်ခြင်း
+- azd ညွှန်ကြားချက်အမျိုးမျိုးနှင့် ၎င်းတို့၏ ရည်ရွယ်ချက်များကို သိရှိခြင်း
 
-Azure Developer CLI (azd) သည် မိမိ၏ ဒေသဆိုင်ရာ ဖွံ့ဖြိုးမှုမှ Azure သို့ ထုတ်ပေးမှု အခြေအနေကို အလျင်အမြန် အရယူစေဖို့ အတွက် ဖန်တီးထားသော command-line ကိရိယာတစ်ခုဖြစ်သည်။ ၎င်းသည် Azure ပေါ်ရှိ cloud-native application များကို တည်ဆောက်ခြင်း၊ ထုတ်ပေးခြင်းနှင့် မန်နေဂျ်လုပ်ခြင်း၏ လုပ်ငန်းစဥ်များကို ရိုးရှင်းစေပါသည်။
+## Azure Developer CLI ဆိုသည်မှာ အဘယ်နည်း (azd)?
 
-### azd နဲ့ ဘာတွေ ထုတ်ပေးနိုင်မလဲ?
+Azure Developer CLI (azd) သည် ဒေသတွင်းဖွံ့ဖြိုးတည်ဆောက်မှုမှ Azure တွင် ဖြန့်ချိခြင်းအထိ သင့်ခရီးကို မြန်ဆန်စေရန် ဖန်တီးထားသည့် command-line ကိရိယာတစ်ခုဖြစ်သည်။ Azure ပေါ်တွင် cloud-native အက်ပ်များကို တည်ဆောက်ခြင်း၊ ဖြန့်ချိခြင်းနှင့် စီမံခန့်ခွဲခြင်းတို့ကို လွယ်ကူစေသည်။
 
-azd သည် workload အမျိုးမျိုးကို ထောက်ခံပေးပြီး စာရင်းပေါက်ဆုံးဖြစ်နေဆဲဖြစ်သည်။ ယနေ့တွင် azd ဖြင့် ထုတ်ပေးနိုင်သည်များမှာ -
+### azd ဖြင့် ဘာတွေကို ဖြန့်ချိနိုင်သလဲ။
 
-| Workload Type | Examples | Same Workflow? |
+azd သည် လုပ်ငန်းအမျိုးအစားများစွာကို ပံ့ပိုးပေးပြီး ထိုစာရင်းသည်လည်း ဆက်လက်တိုးချဲ့နေသည်။ ယနေ့တွင် azd ကို အသုံးပြု၍ အောက်ပါတို့ကို ဖြန့်ချိနိုင်သည်။
+
+| လုပ်ငန်းအမျိုးအစား | ဥပမာများ | လုပ်ငန်းစဉ်တူညီသလား။ |
 |---------------|----------|----------------|
-| **Traditional applications** | Web apps, REST APIs, static sites | ✅ `azd up` |
-| **Services and microservices** | Container Apps, Function Apps, multi-service backends | ✅ `azd up` |
-| **AI-powered applications** | Chat apps with Microsoft Foundry Models, RAG solutions with AI Search | ✅ `azd up` |
-| **Intelligent agents** | Foundry-hosted agents, multi-agent orchestrations | ✅ `azd up` |
+| **ရိုးရာအက်ပ်များ** | Web app များ၊ REST API များ၊ static site များ | ✅ `azd up` |
+| **ဝန်ဆောင်မှုများနှင့် microservice များ** | Container Apps၊ Function Apps၊ ဝန်ဆောင်မှုမျိုးစုံပါ backend များ | ✅ `azd up` |
+| **AI အသုံးပြုထားသော အက်ပ်များ** | Microsoft Foundry Models ဖြင့် chat app များ၊ AI Search ဖြင့် RAG ဖြေရှင်းချက်များ | ✅ `azd up` |
+| **ဉာဏ်ရည်မြင့် agent များ** | Foundry တွင် လက်ခံထားသော agent များ၊ agent အများအပြားကို ပေါင်းစပ်စီမံခြင်း | ✅ `azd up` |
 
-အဓိက အချက်မှာ **သင်ဘာကို ထုတ်ပေးဖြတ်အောင်မဆို azd lifecycle က အမြဲတမ်း တူညီနေသည်** ဆိုတာဖြစ်သည်။ သင်သည် project ကို initialize လုပ်ပြီး၊ အင်ဖရာကို provision လုပ်၊ ကိုးဒ်ကို deploy လုပ်၊ application ကို မော်နီတာ လုပ်၊ ပြီးနောက် ရှင်းလင်းခြင်းလုပ်ငန်းများပြုလုပ်သည် — အဆိုပါလုပ်ငန်းစဉ်များသည် ရိုးရှင်းသော ဝဘ်ဆိုက်မှစ၍ ထူးခွားသော AI agent အထိ အကောင်အထည်ဖော်ရာတွင် တစ်ခုတည်းဆောင်ရွက်နိုင်သည်။
+အဓိကသိထားရမည့်အချက်မှာ **သင်ဖြန့်ချိမည့်အရာ မည်သို့ပင်ဖြစ်စေ azd ၏ lifecycle သည် မပြောင်းလဲဘဲ တူညီနေသည်**. ပရောဂျက်တစ်ခုကို စတင်ပြင်ဆင်ခြင်း၊ အခြေခံအဆောက်အအုံကို provision လုပ်ခြင်း၊ သင့်ကုဒ်ကို ဖြန့်ချိခြင်း၊ အက်ပ်ကို စောင့်ကြည့်ခြင်းနှင့် မလိုအပ်တော့သည့်အခါ ရှင်းလင်းဖယ်ရှားခြင်းတို့ကို လုပ်ဆောင်သည်—ရိုးရှင်းသော ဝဘ်ဆိုက်ဖြစ်စေ၊ ရှုပ်ထွေးသော AI agent ဖြစ်စေ လုပ်ငန်းစဉ်တူညီသည်။
 
-ဤစနစ်တကျမှုသည် ရည်ရွယ်ချက်အရ ဖန်တီးထားသည်။ azd သည် AI စွမ်းဆောင်ရည်များကို သင့် application အတွက် အသုံးပြုနိုင်သည့် တခြား service အမျိုးအစားတစ်ခုအဖြစ် ဆက်လက်မြင်သည်၊ အခြားတစ်ခုအဖြစ်မဟုတ်ပါ။ Microsoft Foundry Models ဖြင့် ထောက်ပံ့ထားသော chat endpoint သည် azd ၏ မျက်မြင်မှ ပုံမှန် service တစ်ခုသာ ဖြစ်ပြီး ဖန်တီး၊ တပ်ဆင်ရန်နှင့် ဖော်ပြရန် တစ်ခုတည်းသော service ဖြစ်ပါတယ်။
+ဤတည်ငြိမ်မှုသည် ရည်ရွယ်ချက်ရှိရှိ ပြုလုပ်ထားခြင်းဖြစ်သည်။ azd သည် AI စွမ်းရည်များကို အခြေခံအားဖြင့် မတူညီသောအရာအဖြစ် မဟုတ်ဘဲ သင့်အက်ပ်က အသုံးပြုနိုင်သည့် အခြားဝန်ဆောင်မှုအမျိုးအစားတစ်ခုအဖြစ် သဘောထားသည်။ azd ၏အမြင်အရ Microsoft Foundry Models ကို အသုံးပြုထားသော chat endpoint သည် ပြင်ဆင်ပြီး ဖြန့်ချိရမည့် အခြားဝန်ဆောင်မှုတစ်ခုသာ ဖြစ်သည်။
 
-### 🎯 ဘာကြောင့် AZD ကို အသုံးပြုသင့်သလဲ? အမှန်တကယ် လက်တွေ့ နှိုင်းယှဉ်ခြင်း
+### 🎯 AZD ကို ဘာကြောင့် အသုံးပြုသင့်သလဲ။ လက်တွေ့နှိုင်းယှဉ်ချက်
 
-ပုံမှန် ဝဘ်အက်ပ် တစ်ခုနှင့် database တစ်ခုကို ထုတ်ပေးရာတွင် နှိုင်းယှဉ်ကြည့်ပါစို့။
+ဒေတာဘေ့စ်ပါသော ရိုးရှင်းသည့် ဝဘ်အက်ပ်တစ်ခုကို ဖြန့်ချိပုံအား နှိုင်းယှဉ်ကြည့်ကြစို့။
 
-#### ❌ AZD မရှိပါက: လက်ဖြင့် Azure သို့ ထုတ်ပေးခြင်း (30+ မိနစ်)
+#### ❌ AZD မပါဘဲ: Azure ကို ကိုယ်တိုင်ဖြန့်ချိခြင်း (မိနစ် ၃၀ ကျော်)
+
+**လုပ်ဆောင်နိုင်သည့် အက်ပ်စတင်ပုံစံမဟုတ်ဘဲ ရှင်းပြရန်အတွက်သာ ပြထားသော Bash နှိုင်းယှဉ်ချက်.** ဤနည်းလမ်းတွင် အက်ပ်ကုဒ် ရှိပြီးသားဖြစ်ခြင်း၊ အရင်းအမြစ်အမည်များ ထူးခြားခြင်း၊ Azure CLI တွင် အတည်ပြုပြီးဖြစ်ခြင်းနှင့် လိုအပ်သည့် CLI extension များ ရှိခြင်းတို့ကို ယူဆထားသည်။ အစမှအဆုံး ပံ့ပိုးထားသော လုပ်ငန်းစဉ်အတွက် အောက်ပါ template လေ့ကျင့်ခန်းကို အသုံးပြုပါ။
 
 ```bash
-# အဆင့် 1: အရင်းအမြစ်အုပ်စု တစ်ခု ဖန်တီးပါ
+# Step 1: Create resource group
 az group create --name myapp-rg --location eastus
 
-# အဆင့် 2: App Service Plan တစ်ခု ဖန်တီးပါ
+# Step 2: Create App Service Plan
 az appservice plan create --name myapp-plan \
   --resource-group myapp-rg \
   --sku B1 --is-linux
 
-# အဆင့် 3: Web App တစ်ခု ဖန်တီးပါ
+# Step 3: Create Web App
 az webapp create --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --plan myapp-plan \
-  --runtime "NODE:18-lts"
+  --runtime "NODE:22-lts"
 
-# အဆင့် 4: Cosmos DB အကောင့် တစ်ခု ဖန်တီးပါ (10-15 မိနစ်)
+# Step 4: Create Cosmos DB account (10-15 minutes)
 az cosmosdb create --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --kind MongoDB
 
-# အဆင့် 5: ဒေတာဘေ့စ် တစ်ခု ဖန်တီးပါ
+# Step 5: Create database
 az cosmosdb mongodb database create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --name tododb
 
-# အဆင့် 6: collection တစ်ခု ဖန်တီးပါ
+# Step 6: Create collection
 az cosmosdb mongodb collection create \
   --account-name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --database-name tododb \
   --name todos
 
-# အဆင့် 7: ချိတ်ဆက်ရန် စာကြောင်း (connection string) ကို ရယူပါ
+# Step 7: Get connection string
 CONN_STR=$(az cosmosdb keys list \
   --name myapp-cosmos-unique123 \
   --resource-group myapp-rg \
   --type connection-strings \
   --query "connectionStrings[0].connectionString" -o tsv)
 
-# အဆင့် 8: အက်ပ် ဆက်တင်များကို ပြင်ဆင်ပါ
+# Step 8: Configure app settings
 az webapp config appsettings set \
   --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --settings MONGODB_URI="$CONN_STR"
 
-# အဆင့် 9: မှတ်တမ်းတင်ခြင်း (logging) ကို ဖွင့်ပါ
+# Step 9: Enable logging
 az webapp log config --name myapp-web-unique123 \
   --resource-group myapp-rg \
   --application-logging filesystem \
   --detailed-error-messages true
 
-# အဆင့် 10: Application Insights ကို စီစဉ်တပ်ဆင်ပါ
+# Step 10: Set up Application Insights
 az monitor app-insights component create \
   --app myapp-insights \
   --location eastus \
   --resource-group myapp-rg
 
-# အဆင့် 11: App Insights ကို Web App နှင့် ချိတ်ဆက်ပါ
+# Step 11: Link App Insights to Web App
 INSTRUMENTATION_KEY=$(az monitor app-insights component show \
   --app myapp-insights \
   --resource-group myapp-rg \
@@ -125,230 +127,240 @@ az webapp config appsettings set \
   --resource-group myapp-rg \
   --settings APPINSIGHTS_INSTRUMENTATIONKEY="$INSTRUMENTATION_KEY"
 
-# အဆင့် 12: အက်ပ်ကို ဒေသတွင်း (local) ပေါ်တွင် တည်ဆောက်ပါ
+# Step 12: Build application locally
 npm install
 npm run build
 
-# အဆင့် 13: ထုတ်ပို့ရန် package တစ်ခု ဖန်တီးပါ
+# Step 13: Create deployment package
 zip -r app.zip . -x "*.git*" "node_modules/*"
 
-# အဆင့် 14: အက်ပ်ကို ထုတ်ပို့ပါ
+# Step 14: Deploy application
 az webapp deployment source config-zip \
   --resource-group myapp-rg \
   --name myapp-web-unique123 \
   --src app.zip
 
-# အဆင့် 15: စောင့်ပြီး အလုပ်လုပ်ပါစေဟု ဆုတောင်းပါ 🙏
-# (အလိုအလျောက် စစ်ဆေးမှု မရှိပါ၊ လက်ဖြင့် စမ်းသပ်ရမည်)
+# Step 15: Wait and pray it works 🙏
+# (No automated validation, manual testing required)
 ```
 
-**ပြသနာများ:**
-- ❌ အမိန့် 15+ ခုကို မှတ်မိပြီး အမှန်အတိုင်း ဆောင်ရွက်ရသည်
-- ❌ လက်ဖြင့် အလုပ်လုပ်ရန် 30-45 မိနစ် ကြာမြင့်နိုင်သည်
-- ❌ မှားယွင်းမှုများ ဖြစ်တတ်သည် (စာလုံးပေါင်းမှားခြင်း၊ မှားသော ပါရာမီတာများ)
-- ❌ terminal history တွင် connection strings ဖွံ့ဖြိုးထားနိုင်သည်
-- ❌ တစ်ခုမွားပါက automated rollback မရှိပါ
-- ❌ အဖွဲ့ဝင်များအတွက် ထပ်မံထပ်မံ ပြန်ပြုလုပ်ရန် ခက်ခဲသည်
-- ❌ မည်သည့်အခါမဆို ကွဲပြားနိုင်သည် (reproducible မဟုတ်)
+**ပြဿနာများ:**
+- ❌ အစဉ်လိုက် မှတ်သားပြီး လုပ်ဆောင်ရမည့် ညွှန်ကြားချက် ၁၅ ခုကျော်
+- ❌ ကိုယ်တိုင်လုပ်ဆောင်ရသောအချိန် မိနစ် ၃၀-၄၅
+- ❌ အမှားလုပ်မိရန် လွယ်ကူသည် (စာလုံးပေါင်းမှားခြင်း၊ ပါရာမီတာမှားခြင်း)
+- ❌ အထောက်အထားများကို ကိုယ်တိုင်စနစ်တကျ ကိုင်တွယ်ရမည်။ debug log များနှင့် shell tracing တို့ကြောင့် ၎င်းတို့ ပေါက်ကြားနိုင်သည်
+- ❌ တစ်ခုခုအဆင်မပြေပါက အလိုအလျောက် ပြန်လည်ရုပ်သိမ်းပေးခြင်း မရှိ
+- ❌ အဖွဲ့ဝင်များအတွက် ထပ်မံလုပ်ဆောင်ရန် ခက်ခဲသည်
+- ❌ လုပ်ဆောင်သည့်အခါတိုင်း ကွဲပြားနေသည် (ပြန်လည်လုပ်ဆောင်နိုင်ခြင်း မရှိ)
 
-#### ✅ AZD ဖြင့်: အလိုအလျောက် ထုတ်ပေးမှု (အမိန့် 5 ခု, 10-15 မိနစ်)
+#### ✅ AZD ဖြင့်: အလိုအလျောက် ဖြန့်ချိခြင်း (ညွှန်ကြားချက် ၅ ခု၊ ၁၀-၁၅ မိနစ်)
 
 ```bash
-# အဆင့် 1: နမူနာ (template) မှ စတင်တည်ဆောက်ပါ
-azd init --template todo-nodejs-mongo
+# Step 1: Initialize from template
+azd init --template todo-nodejs-mongo .
 
-# အဆင့် 2: အတည်ပြုခြင်းပြုလုပ်ပါ
+# Step 2: Authenticate
 azd auth login
 
-# အဆင့် 3: ပတ်ဝန်းကျင် (environment) ဖန်တီးပါ
-azd env new dev
+# Step 3: Select the environment created during init
+azd env select dev
 
-# အဆင့် 4: အပြောင်းအလဲများကို ကြိုကြည့်ပါ (ရွေးချယ်စရာဖြစ်ပေမယ့် အကြံပြုသည်)
+# Step 4: Preview changes (optional but recommended)
 azd provision --preview
 
-# အဆင့် 5: အားလုံးကို ဖြန့်ချိပါ
+# Step 5: Deploy everything
 azd up
 
-# ✨ ပြီးပါပြီ! အားလုံးကို ဖြန့်ထားပြီး ဖွဲ့စည်းပြင်ဆင်ပြီး စောင့်ကြည့်ထားပါပြီ
+# ✨ Done! Everything is deployed, configured, and monitored
 ```
 
 **အကျိုးကျေးဇူးများ:**
-- ✅ **အမိန့် 5 ခု** နှင့် လက်ဖြင့် 15+ ချက်ကိုနှိုင်းလျှော့ခြင်း
-- ✅ **စုစုပေါင်း 10-15 မိနစ်** (အများစုသည် Azure ကို စောင့်နေချိန်)
-- ✅ **လက်ဖြင့်ဖြစ်နိုင်သော မှားယွင်းမှုများ လျော့နည်း** - တူညီသော template-driven workflow
-- ✅ **လုံခြုံသော secret ကိုင်တွယ်မှု** - များသော template များတွင် Azure-managed secret storage အသုံးပြုသည်
-- ✅ **ထပ်မံထုတ်ပေးနိုင်ခြင်း** - အချိန်တိုင်း တူညီသော workflow
-- ✅ **ပြည့်စုံစွာ ပြန်ထုတ်နိုင်မှု** - အချိန်တိုင်း ရလဒ်တူညီသည်
-- ✅ **အဖွဲ့အတွက် အသင့်ဖြစ်မှု** - မည်သူမဆို တူညီသော အမိန့်များဖြင့် ထုတ်ပေးနိုင်သည်
-- ✅ **Infrastructure as Code** - version controlled Bicep templates
-- ✅ **Built-in monitoring** - Application Insights ကို အလိုအလျောက် ပေါင်းထည့်ထားသည်
+- ✅ **ညွှန်ကြားချက် ၅ ခု** ကိုယ်တိုင်လုပ်ဆောင်ရသည့် အဆင့် ၁၅ ခုကျော်နှင့် နှိုင်းယှဉ်ပါက
+- ✅ **၁၀-၁၅ မိနစ်** စုစုပေါင်းကြာချိန် (အများစုမှာ Azure ကို စောင့်ဆိုင်းရချိန်)
+- ✅ **ကိုယ်တိုင်လုပ်ဆောင်မှုကြောင့် ဖြစ်သည့်အမှား နည်းပါးသည်** - တသမတ်တည်းရှိသော template အခြေပြု လုပ်ငန်းစဉ်
+- ✅ **လျှို့ဝှက်တန်ဖိုးများကို လုံခြုံစွာ ကိုင်တွယ်ခြင်း** - template အများစုသည် Azure စီမံခန့်ခွဲသည့် လျှို့ဝှက်တန်ဖိုးသိုလှောင်မှုကို အသုံးပြုသည်
+- ✅ **ထပ်တလဲလဲ လုပ်ဆောင်နိုင်သော ဖြန့်ချိမှုများ** - အကြိမ်တိုင်း လုပ်ငန်းစဉ်တူညီသည်
+- ✅ **ထပ်တလဲလဲ အသုံးပြုနိုင်သော အခြေခံအဆောက်အအုံ သတ်မှတ်ချက်များ** - quota၊ region ရရှိနိုင်မှုနှင့် template ဗားရှင်းများပေါ် မူတည်သည်
+- ✅ **အဖွဲ့လိုက်အသုံးပြုရန် အသင့်ဖြစ်သည်** - မည်သူမဆို တူညီသော ညွှန်ကြားချက်များဖြင့် ဖြန့်ချိနိုင်သည်
+- ✅ **Infrastructure as Code** - ဗားရှင်းထိန်းချုပ်ထားသော Bicep template များ
+- ✅ **Template တွင် သတ်မှတ်ထားသော စောင့်ကြည့်မှု** - template တွင် ပါဝင်မှသာ Application Insights ကို အသုံးပြုမည်
 
-### 📊 အချိန်နှင့် အမှားလျော့ချမှု
+### အချိန်နှင့် ယုံကြည်စိတ်ချရမှု
 
-| Metric | Manual Deployment | AZD Deployment | Improvement |
-|:-------|:------------------|:---------------|:------------|
-| **Commands** | 15+ | 5 | 67% လျော့နည်း |
-| **Time** | 30-45 min | 10-15 min | 60% လျင်မြန် |
-| **Error Rate** | ~40% | <5% | 88% လျော့ချမှု |
-| **Consistency** | Low (manual) | 100% (automated) | ပြီးစုံ |
-| **Team Onboarding** | 2-4 hours | 30 minutes | 75% မြန်ကျယ် |
-| **Rollback Time** | 30+ min (manual) | 2 min (automated) | 93% မြန်ကျိုးစား |
+အထက်ပါအချိန်များသည် ခန့်မှန်းချက်များသာဖြစ်ပြီး စံနှုန်းတိုင်းတာချက်များ မဟုတ်ပါ။ azd သည် သင်ညှိနှိုင်းလုပ်ဆောင်ရမည့် ညွှန်ကြားချက်အရေအတွက်ကို လျှော့ချပေးသော်လည်း ဖြန့်ချိချိန်ကို အာမမခံပါ၊ အမှားများကို ဖယ်ရှားမပေးပါ၊ အက်ပ် သို့မဟုတ်/ဒေတာဘေ့စ်ကို အလိုအလျောက် ပြန်လည်ရုပ်သိမ်းပေးခြင်းလည်း မရှိပါ။ အလုပ်လုပ်နေသော ဗားရှင်းများကို source control တွင် သိမ်းဆည်းပြီး ပြန်လည်ရယူရေးလုပ်ထုံးလုပ်နည်းများကို စမ်းသပ်ပါ။
 
-## အဓိက အယူအဆများ
+## အဓိကသဘောတရားများ
 
-### Templates
-Templates များသည် azd ၏ အခြေခံဖြစ်ပြီး ၎င်းတွင် အောက်ပါများ ပါဝင်သည်။
-- **Application code** - သင်၏ source code နှင့် အားကိုးချက်များ
-- **Infrastructure definitions** - Bicep သို့မဟုတ် Terraform ဖြင့် သတ်မှတ်ထားသော Azure အရင်းအမြစ်များ
-- **Configuration files** - ဆက်တင်များနှင့် environment ကုဒ်များ
-- **Deployment scripts** - အလိုအလျောက် ထုတ်ပေးမှု workflow များ
+### Template များ
+Template များသည် azd ၏ အခြေခံအုတ်မြစ်ဖြစ်သည်။ ၎င်းတို့တွင် အောက်ပါတို့ ပါဝင်သည်။
+- **အက်ပ်ကုဒ်** - သင့် source code နှင့် dependencies များ
+- **အခြေခံအဆောက်အအုံ သတ်မှတ်ချက်များ** - Bicep သို့မဟုတ် Terraform ဖြင့် သတ်မှတ်ထားသော Azure အရင်းအမြစ်များ
+- **ဖွဲ့စည်းမှုပုံစံဖိုင်များ** - ဆက်တင်များနှင့် ပတ်ဝန်းကျင်ကိန်းရှင်များ
+- **ဖြန့်ချိမှု script များ** - အလိုအလျောက် ဖြန့်ချိမှုလုပ်ငန်းစဉ်များ
 
-### Environments
-Environments သည် ထုတ်ပေးရန် ဂိုဏ်းဆိုင်ရာ မတူညီသော ပန်းတိုင်များကို ကိုယ်စားပြုသည်။
-- **Development** - စမ်းသပ်ရန်နှင့် ဖွံ့ဖြိုးရေးအတွက်
-- **Staging** - Pre-production ပတ်ဝန်းကျင်
-- **Production** - တိုက်ရိုက် ထုတ်လုပ်သော ပတ်ဝန်းကျင်
+### ပတ်ဝန်းကျင်များ
+ပတ်ဝန်းကျင်များသည် မတူညီသော ဖြန့်ချိမည့်နေရာများကို ကိုယ်စားပြုသည်။
+- **ဖွံ့ဖြိုးတည်ဆောက်ရေး** - စမ်းသပ်ခြင်းနှင့် ဖွံ့ဖြိုးတည်ဆောက်ခြင်းအတွက်
+- **အကြိုစမ်းသပ်ရေး** - ထုတ်လုပ်ရေးမတိုင်မီ ပတ်ဝန်းကျင်
+- **ထုတ်လုပ်ရေး** - အသုံးပြုနေသော ထုတ်လုပ်ရေးပတ်ဝန်းကျင်
 
-လူ့ပတ်ဝန်းကျင်တိုင်းသည် သူ၏ ကိုယ်ပိုင်အရာများကို ထိန်းသိမ်းထားသည်။
-- Azure resource group
-- Configuration settings
-- Deployment state
+ပတ်ဝန်းကျင်တစ်ခုစီတွင် ကိုယ်ပိုင်အချက်အလက်များ ရှိသည်။
+- ပတ်ဝန်းကျင်အမည်နှင့် တန်ဖိုးများ။ အရင်းအမြစ်များကို သီးခြားခွဲထားနိုင်မှုသည် အခြေခံအဆောက်အအုံ template ပေါ် မူတည်သည်
+- ဖွဲ့စည်းမှုပုံစံ ဆက်တင်များ
+- ဖြန့်ချိမှုအခြေအနေ
 
-### Services
-Services များသည် သင့် application ၏ အခြေခံဘလော့များဖြစ်သည်။
-- **Frontend** - Web applications, SPAs
-- **Backend** - APIs, microservices
-- **Database** - ဒေတာသိမ်းဆည်းခြင်းဖြေရှင်းချက်များ
-- **Storage** - ဖိုင်နှင့် blob သိမ်းဆည်းမှု
+### ဝန်ဆောင်မှုများ
+ဝန်ဆောင်မှုများသည် `azure.yaml` ဖြန့်ချိနိုင်သော အက်ပ်အစိတ်အပိုင်းများကို ဖော်ပြသည်။
+- **Frontend** - ဝဘ်အက်ပ်များ၊ SPA များ
+- **Backend** - API များ၊ microservice များ
 
-## အဓိက လက္ခဏာများ
+ဒေတာဘေ့စ်များနှင့် သိုလှောင်မှုတို့ကို ပုံမှန်အားဖြင့် အခြေခံအဆောက်အအုံအရင်းအမြစ်များအဖြစ် provision လုပ်လေ့ရှိပြီး `host: postgres`.
 
-### 1. Template-Driven Development
+## အဓိကလုပ်ဆောင်ချက်များ
+
+### ၁။ Template အခြေပြု ဖွံ့ဖြိုးတည်ဆောက်မှု
 ```bash
-# ရရှိနိုင်သော တမ်းပလိတ်များကို ကြည့်ရှုပါ
+# Browse available templates
 azd template list
 
-# တမ်းပလိတ်မှ စတင်ရန်
-azd init --template <template-name>
+# Initialize from a template
+azd init --template "<template-name>" .
 ```
 
-### 2. Infrastructure as Code
-- **Bicep** - Azure ၏ domain-specific language
-- **Terraform** - Multi-cloud infrastructure ကိရိယာ
-- **ARM Templates** - Azure Resource Manager templates
+### ၂။ Infrastructure as Code
+- **Bicep** - Azure အတွက် သီးသန့်ရည်ရွယ်ထားသော ဘာသာစကား
+- **Terraform** - cloud များစွာတွင် အသုံးပြုနိုင်သော အခြေခံအဆောက်အအုံကိရိယာ
+- Bicep သည် ARM template များအဖြစ် compile လုပ်သည်။ ARM JSON အစိမ်းသက်သက်သည် သီးခြားထည့်သွင်းထားသည့် လုပ်ဆောင်ချက်မဟုတ်ပါ `infra.provider`.
 
-### 3. Integrated Workflows
+### ၃။ ပေါင်းစပ်ထားသော လုပ်ငန်းစဉ်များ
 ```bash
-# ပြည့်စုံသော ဖြန့်ချိမှု လုပ်ငန်းစဉ်
-azd up            # Provision + Deploy — ပထမဆုံး စတင်တပ်ဆင်ရေးအတွက် လက်မထိုးရသော အလိုအလျောက် ပေါင်းစပ်လုပ်ငန်း
+# Complete deployment workflow
+azd up            # Provision + Deploy this is hands off for first time setup
 
-# 🧪 အသစ်: ဖြန့်ချိမတိုင်မီ အဆောက်အအုံ ပြောင်းလဲမှုများကို ကြိုကြည့်ရှုရန် (လုံခြုံ)
-azd provision --preview    # ပြောင်းလဲမှု မလုပ်ဘဲ အဆောက်အအုံ ဖြန့်ချိမှုကို အတုအယောင် စမ်းသပ်ရန်
+# 🧪 NEW: Preview infrastructure changes before deployment (SAFE)
+azd provision --preview    # Simulate infrastructure deployment without making changes
 
-azd provision     # အဆောက်အအုံကို အပ်ဒိတ်လုပ်မည်ဆိုလျှင် ဒီကို အသုံးပြုပြီး Azure အရင်းအမြစ်များကို ဖန်တီးပါ
-azd deploy        # အပလီကေးရှင်း ကုဒ်ကို တင်ပို့ရန် သို့မဟုတ် အပ်ဒိတ်ပြီးနောက် ထပ်မံ တင်ပို့ရန်
-azd down          # အရင်းအမြစ်များကို ရှင်းလင်းပါ
+azd provision     # Create Azure resources if you update the infrastructure use this
+azd deploy        # Deploy application code or redeploy application code once update
+azd down          # Clean up resources
 ```
 
-#### 🛡️ Preview ဖြင့် လုံခြုံသည့် Infrastructure စီမံချက်
-`azd provision --preview` အမိန့်သည် လုံခြုံစွာ ထုတ်ပေးရန် အလွန်ကောင်းမွန်သောအရာဖြစ်သည်။
-- **Dry-run analysis** - ဘာများကို create, modify, သို့မဟုတ် delete မည်ကို ပြသပေးသည်
-- **Zero risk** - သင့် Azure ပတ်ဝန်းကျင်တွင် အမှန်တကယ် ပြောင်းလဲမှု မလုပ်ဆောင်ပါ
-- **Team collaboration** - ထုတ်ပေးခδικစလုပ်မီ preview ရလဒ်များကို မျှဝေနိုင်သည်
-- **Cost estimation** - ရင်းနှီးမြှုပ်နှံမှု မလုပ်မီ အရင်းအမြစ်ကုန်ကျစရိတ်ကို နားလည်ရသည်
+#### 🛡️ Preview ဖြင့် အခြေခံအဆောက်အအုံကို လုံခြုံစွာ စီစဉ်ခြင်း
+ဤ `azd provision --preview` ညွှန်ကြားချက်သည် လုံခြုံသော ဖြန့်ချိမှုများအတွက် အလွန်အသုံးဝင်သည်။
+- **လုပ်ဆောင်ခြင်းမပြုမီ ခွဲခြမ်းစိတ်ဖြာခြင်း** - ဖန်တီးမည့်၊ ပြင်ဆင်မည့် သို့မဟုတ် ဖျက်မည့်အရာများကို ပြသသည်
+- **အခြေခံအဆောက်အအုံကို တိုက်ရိုက် အသုံးချခြင်း မရှိ** - provider ပြောင်းလဲမှုများကို စစ်ဆေးပေးသည်။ သို့သော် hook များက ဘေးထွက်ဆိုးကျိုးရှိသော ညွှန်ကြားချက်များကို လုပ်ဆောင်နိုင်သဖြင့် ပရောဂျက် hook များကို အရင်စစ်ဆေးပါ
+- **အဖွဲ့လိုက် ပူးပေါင်းဆောင်ရွက်ခြင်း** - ဖြန့်ချိခြင်းမပြုမီ preview ရလဒ်များကို မျှဝေပါ
+- **ကုန်ကျစရိတ်စီစဉ်ရန် အထောက်အကူ** - အဆိုပြုထားသော SKU များကို စစ်ဆေးပြီး Azure Pricing Calculator ဖြင့် ဈေးနှုန်းတွက်ပါ။ preview က ဈေးနှုန်းကို မတွက်ချက်ပေးပါ
 
 ```bash
-# ဥပမာ ကြိုကြည့်ရန် လုပ်ငန်းစဉ်
-azd provision --preview           # ဘာတွေပြောင်းလဲမယ်ဆိုတာ ကြည့်ပါ
-# အထွက်ကို ပြန်လည်သုံးသပ်ပြီး အဖွဲ့နှင့် ဆွေးနွေးပါ
-azd provision                     # ပြောင်းလဲမှုများကို ယုံကြည်စိတ်ချစွာ အကောင်အထည်ဖော်ပါ
+# Example preview workflow
+azd provision --preview           # See what will change
+# Review the output, discuss with team
+azd provision                     # Apply changes with confidence
 ```
 
-### 📊 Visual: AZD Development Workflow
+### 📊 ရုပ်ပုံဖြင့်ပြထားသော: AZD ဖွံ့ဖြိုးတည်ဆောက်မှုလုပ်ငန်းစဉ်
 
 ```mermaid
 graph LR
-    A[azd init] -->|ပရောဂျက် စတင်| B[azd auth login]
-    B -->|အတည်ပြု| C[azd env new]
-    C -->|ပတ်ဝန်းကျင် ဖန်တီး| D{ပထမဆုံး တင်သွင်းခြင်းလား?}
-    D -->|ဟုတ်| E[azd up]
-    D -->|မဟုတ်| F[azd provision --preview]
-    F -->|ပြောင်းလဲမှုများ စစ်ဆေး| G[azd provision]
-    E -->|အရင်းအမြစ်များ စီစဉ်၍ တင်သွင်း| H[အရင်းအမြစ်များ လည်ပတ်နေသည်]
-    G -->|အောက်ခံစနစ် အပ်ဒိတ်| H
-    H -->|စောင့်ကြည့်| I[azd monitor]
-    I -->|ကုဒ်ပြောင်းလဲ| J[azd deploy]
-    J -->|ကုဒ်သာ ထပ်မံ တင်သွင်း| H
-    H -->|ရှင်းလင်း| K[azd down]
+    %% Initialization Phase
+    subgraph Setup & Init
+        A[azd init] -->|Initialize project| B[azd auth login]
+        B -->|Authenticate| C[azd env new]
+        C -->|Create environment| D{First deployment?}
+    end
+
+    %% Deployment Phase
+    D -->|Yes| E[azd up]
+    D -->|No| F[azd provision --preview]
     
-    style A fill:#e1f5fe
-    style E fill:#c8e6c9
-    style F fill:#fff9c4
-    style H fill:#c5e1a5
-    style K fill:#ffcdd2
+    F -->|Review changes| G[azd provision]
+    
+    %% Operational Phase
+    E -->|Provisions & deploys| H((Resources running))
+    G -->|Updates infrastructure| H
+    
+    H -->|Monitor logs/metrics| I[azd monitor]
+    
+    %% Daily Dev Loop
+    J[azd deploy] -->|Redeploy code only| H
+    H -->|Make code changes| J
+    
+    %% Cleanup
+    H -->|Teardown resources| K[azd down]
+
+    %% Styling
+    style A fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style F fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
+    style H fill:#d1c4e9,stroke:#512da8,stroke-width:2px
+    style J fill:#e1f5fe,stroke:#01579b,stroke-width:1px
+    style K fill:#ffcdd2,stroke:#c62828,stroke-width:2px
 ```
 
-**Workflow ရှင်းလင်းချက်:**
-1. **Init** - template သို့မဟုတ် project အသစ်ဖြင့် စတင်ပါ
-2. **Auth** - Azure နှင့် authentication လုပ်ပါ
-3. **Environment** - အသီးသီးပတ်ဝန်းကျင်များ ဖန်တီးပါ
-4. **Preview** - 🆕 အမြဲပထမဦးဆုံး infrastructure ပြောင်းလဲမှုကို preview လုပ်ပါ (လုံခြုံရေး သတ်မှတ်ချက်)
-5. **Provision** - Azure အရင်းအမြစ်များ ဖန်တီး/အပ်ဒိတ်လုပ်ပါ
-6. **Deploy** - သင့် application ကို အတင်ပေးပါ
-7. **Monitor** - application ၏ အလုပ်ဆောင်ရည်ကို ကြည့်ရှုပါ
-8. **Iterate** - ပြင်ဆင်မှုများ ပြုလုပ်ပြီး ပြန်ထုတ်ပေးပါ
-9. **Cleanup** - အပြီးသတ်ပြုလျှင် အရင်းအမြစ်များကို ဖယ်ရှားပါ
+**လုပ်ငန်းစဉ် ရှင်းလင်းချက်:**
+1. **စတင်ပြင်ဆင်ခြင်း** - template သို့မဟုတ် ပရောဂျက်အသစ်ဖြင့် စတင်ပါ
+2. **အတည်ပြုခြင်း** - Azure သို့ အတည်ပြုဝင်ရောက်ပါ
+3. **ပတ်ဝန်းကျင်** - သီးခြားခွဲထားသော ဖြန့်ချိမှုပတ်ဝန်းကျင်ကို ဖန်တီးပါ
+4. **ကြိုတင်ကြည့်ရှုခြင်း** - 🆕 အခြေခံအဆောက်အအုံပြောင်းလဲမှုများကို အမြဲတမ်း အရင်ကြည့်ရှုပါ (ဘေးကင်းသော အလေ့အကျင့်)
+5. **Provision လုပ်ခြင်း** - Azure အရင်းအမြစ်များကို ဖန်တီးရန် သို့မဟုတ်/အသစ်ပြင်ဆင်ရန်
+6. **ဖြန့်ချိခြင်း** - သင့်အက်ပ်ကုဒ်ကို တင်ပို့ပါ
+7. **စောင့်ကြည့်ခြင်း** - အက်ပ်၏ စွမ်းဆောင်ရည်ကို ကြည့်ရှုပါ
+8. **ထပ်မံလုပ်ဆောင်ခြင်း** - ပြောင်းလဲမှုများပြုလုပ်ပြီး ကုဒ်ကို ပြန်လည်ဖြန့်ချိပါ
+9. **ရှင်းလင်းဖယ်ရှားခြင်း** - အသုံးပြုပြီးသောအခါ အရင်းအမြစ်များကို ဖယ်ရှားပါ
 
-### 4. Environment Management
+### ၄။ ပတ်ဝန်းကျင် စီမံခန့်ခွဲမှု
 ```bash
-# ပတ်ဝန်းကျင်များ ဖန်တီးခြင်းနှင့် စီမံခန့်ခွဲခြင်း
-azd env new <environment-name>
-azd env select <environment-name>
+# Create and manage environments
+azd env new "<environment-name>"
+azd env select "<environment-name>"
 azd env list
 ```
 
-### 5. Extensions and AI Commands
+### ၅။ Extension များနှင့် AI ညွှန်ကြားချက်များ
 
-azd သည် core CLI အပြင် အတိုးပေးနိုင်စွမ်းများ ထည့်သွင်းရန် extension စနစ်ကို အသုံးပြုသည်။ ၎င်းသည် အထူးသဖြင့် AI workload များအတွက် အထောက်အကူဖြစ်သည်။
+azd သည် အဓိက CLI ထက်ပိုသော လုပ်ဆောင်ချက်များကို ထည့်သွင်းရန် extension စနစ်ကို အသုံးပြုသည်။ ၎င်းသည် AI လုပ်ငန်းများအတွက် အထူးအသုံးဝင်သည်။
 
 ```bash
-# ရရှိနိုင်သော တိုးချဲ့ချက်များကို စာရင်းပြပါ
+# List available extensions
 azd extension list
 
-# Foundry agents တိုးချဲ့ချက်ကို တပ်ဆင်ပါ
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# manifest မှ AI agent ပရောဂျက်ကို စတင်တည်ဆောက်ပါ
-azd ai agent init -m agent-manifest.yaml
+# Initialize an AI agent project interactively
+azd ai agent init
 
-# တပ်ဆင်ထားသော agent ကို စမ်းသပ်ပါ (latency နှင့် time-to-first-byte ကို ဖော်ပြသည်)
+# Test a deployed agent (shows latency and time-to-first-byte)
 azd ai agent invoke
 
-# AI အကူအညီဖြင့် ဖွံ့ဖြိုးရေးအတွက် MCP ဆာဗာကို စတင်ပါ (Alpha)
+# Start the MCP server for AI-assisted development (Alpha)
 azd mcp start
 ```
 
-**Agent lifecycle, အစမှ အဆုံးအထိ။** `azure.ai.agents` ကို 설치 လုပ်ပြီးနောက်၊ single workflow တစ်ခုဖြင့် သင်၏ ထင်ထင်မြင်မြင် အကြံအတွေးမှ လက်တွေ့ အလုပ်လုပ်သော agent အထိ ရောက်ရှိစေမှာ ဖြစ်သည်။ ဒီအရာတိုင်းကို တနေ့တည်းမှာ မလိုအပ်ပေ။ ရှိတယ်ဆိုတာကို သိထားလျှင် ကောင်းပါသည်။
+**အစမှအဆုံး agent lifecycle.** GA `microsoft.foundry` bundle တွင် `azure.ai.agents` နှင့် အဓိက extension ခြောက်ခု ပါဝင်သည်။ `azure.ai.evaluations` ကို စမ်းသပ်အကဲဖြတ်ရန် သီးခြားထည့်သွင်းပါ။ ဤလုပ်ငန်းစဉ်အတွက် `azd >= 1.37.0` ကို အသုံးပြုပါ။ ပထမနေ့တွင် ၎င်းတို့အားလုံး မလိုအပ်ပါ။
 
-| Stage | Command | What it does |
+| အဆင့် | ညွှန်ကြားချက် | လုပ်ဆောင်ပုံ |
 |-------|---------|--------------|
-| **Scaffold** | `azd ai agent init -m <manifest>` | manifest တစ်ခုမှ agent project ကို ဖန်တီးပေးသည် |
-| **Test** | `azd ai agent invoke` | agent ကို ခေါ်ပြီး response timing ကို ကြည့်ရှုသည် |
-| **Measure** | `azd ai agent eval generate` | agent အတွက် evaluation dataset တစ်ခု ဖန်တီးသည် |
-| **Improve** | `azd ai agent optimize` | သင်၏ ဒေတာဆင့် agent အချက်အလက်များကို အကောင်းပြုလုပ်သည် |
-| **Inspect** | `azd ai agent endpoint show` | တည်ဆောက်ထားသော live endpoint ၏ configuration ကို ကြည့်ရှုသည် |
-| **Clean up** | `azd ai agent delete` | hosted agent နှင့် ၎င်း၏ version အားလုံးကို ဖျက်ပါ |
+| **ပုံစံတည်ဆောက်ခြင်း** | `azd ai agent init --template <path-to-azure.yaml>` | လက်ရှိအသုံးပြုနိုင်သော agent ပရောဂျက် template ကို ရယူပါ |
+| **ဒေသတွင်းတွင် လုပ်ဆောင်ခြင်း** | `azd ai agent run`, ထို့နောက် `azd ai agent invoke --local "Test prompt"` ကို အခြား terminal တစ်ခုတွင် လုပ်ဆောင်ပါ | Agent Inspector တွင် ဒေသတွင်းလုပ်ဆောင်ချက်ကို စစ်ဆေးပါ။ model ခေါ်ဆိုမှုများသည် Azure ကို ဆက်လက်အသုံးပြုနေသည် |
+| **ဖြန့်ချိခြင်း** | `azd deploy` | code-mode ဖြင့် လက်ခံထားသော agent များအတွက် အရင်းအမြစ်ကုဒ်ကို Foundry တွင် အဝေးမှ build လုပ်ရန် တင်ပို့ပါ |
+| **စမ်းသပ်ခြင်း** | `azd ai agent invoke` | agent ကို ခေါ်ဆိုပြီး တုံ့ပြန်ချိန်ကို ကြည့်ပါ |
+| **တိုင်းတာခြင်း** | `azd ai eval init`, `generate`, `run start` | သီးခြား extension ကို အသုံးပြု၍ အကဲဖြတ်မှုများကို စီစဉ်သတ်မှတ်၊ ဖြန့်ချိ၊ လုပ်ဆောင်ပါ |
+| **တိုးတက်ကောင်းမွန်စေခြင်း** | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | agent ကို ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ရန် ကိုက်ညီသော အကဲဖြတ်မှုတစ်ခုကို ပြန်လည်အသုံးပြုပါ |
+| **စစ်ဆေးကြည့်ရှုခြင်း** | `azd ai agent endpoint show` | လက်ရှိအသုံးပြုနေသော endpoint ၏ ဖွဲ့စည်းပုံကို ကြည့်ပါ |
+| **ရှင်းလင်းဖယ်ရှားခြင်း** | `azd ai agent delete` | လက်ခံထားသော agent တစ်ခုနှင့် ၎င်း၏ ဗားရှင်းအားလုံးကို ဖျက်ပါ |
 
-> Extensions များကို [Chapter 2: AI-First Development](../chapter-02-ai-development/agents.md) နှင့် [AZD AI CLI Commands](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) reference တွင် အသေးစိတ် ဖော်ပြထားသည်။
+> ဤ [GA ဖြင့် လက်ခံထားသော agent လမ်းညွှန်](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)ဖြင့် စတင်ပါ။ ၎င်းတွင် လိုအပ်ချက်များ၊ provision လုပ်ခြင်းနှင့် ဘေးကင်းစွာ ရှင်းလင်းဖယ်ရှားခြင်းတို့ ပါဝင်သည်။ Extension များကို [AZD AI CLI ညွှန်ကြားချက်များ](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) ရည်ညွှန်းလမ်းညွှန်တွင် ပိုမိုဖော်ပြထားသည်။
 
-## 📁 Project ဖွဲ့စည်းပုံ
+## 📁 ပရောဂျက်ဖွဲ့စည်းပုံ
 
-ပုံမှန် azd project ဖွဲ့စည်းပုံ:
+ပုံမှန် azd ပရောဂျက်ဖွဲ့စည်းပုံမှာ အောက်ပါအတိုင်းဖြစ်သည်။
 ```
 my-app/
-├── .azd/                    # azd configuration
-│   └── config.json
-├── .azure/                  # Azure deployment artifacts
+├── .azure/                  # Local environments and selected-environment config
+│   ├── config.json
+│   └── dev/.env
 ├── .devcontainer/          # Development container config
 ├── .github/workflows/      # GitHub Actions
 ├── .vscode/               # VS Code settings
@@ -363,10 +375,10 @@ my-app/
 └── README.md
 ```
 
-## 🔧 Configuration ဖိုင်များ
+## 🔧 ဖွဲ့စည်းမှုပုံစံဖိုင်များ
 
 ### azure.yaml
-ပရိုဂျက်၏ မူလ configuration ဖိုင်:
+ပရောဂျက်၏ အဓိကဖွဲ့စည်းမှုပုံစံဖိုင်
 ```yaml
 name: my-awesome-app
 metadata:
@@ -389,305 +401,298 @@ hooks:
 ```
 
 ### .azure/config.json
-Environment အလိုက် သတ်မှတ်ထားသော configuration:
+မူလပတ်ဝန်းကျင်ကို သတ်မှတ်ရွေးချယ်ထားသော ပရောဂျက်တွင်းဖိုင် (ရှင်းပြရန်အတွက်သာဖြစ်ပြီး azd က စီမံခန့်ခွဲသည်):
 ```json
 {
-  "version": 1,
-  "defaultEnvironment": "dev",
-  "environments": {
-    "dev": {
-      "subscriptionId": "your-subscription-id",
-      "location": "eastus"
-    }
-  }
+  "defaultEnvironment": "dev"
 }
 ```
 
-## 🎪 လက်တွေ့ Workflow များနှင့် လက်တွေ့ လေ့ကျင့်ခန်းများ
+## 🎪 လက်တွေ့လေ့ကျင့်ခန်းများပါဝင်သော အသုံးများသည့် လုပ်ငန်းစဉ်များ
 
-> **💡 သင်ယူရေး အတိုင်ပင်ခံ:** သင်၏ AZD ကို ကျွမ်းကျင်မှုအလိုက် တိုးတက်အောင် ဤလေ့ကျင့်ခန်းများကို အစဉ်လိုက် လိုက်နာပါ။
+> **💡 သင်ယူရန် အကြံပြုချက်:** AZD ကျွမ်းကျင်မှုများကို တစ်ဆင့်ချင်း တိုးတက်စေရန် ဤလေ့ကျင့်ခန်းများကို အစဉ်လိုက် လုပ်ဆောင်ပါ။
 
-### 🎯 လေ့ကျင့်ခန်း 1: သင်၏ ပထမဆုံး Project ကို Initialize လုပ်ခြင်း
+### 🎯 လေ့ကျင့်ခန်း ၁: ပထမဆုံး ပရောဂျက်ကို စတင်ပြင်ဆင်ခြင်း
 
-**ရည်ရွယ်ချက်:** AZD project တစ်ခု ဖန်တီးပြီး ၎င်း၏ ဖွဲ့စည်းပုံကို စူးစမ်းပါ
+**ရည်မှန်းချက်:** AZD ပရောဂျက်တစ်ခု ဖန်တီးပြီး ၎င်း၏ ဖွဲ့စည်းပုံကို လေ့လာပါ
 
 **အဆင့်များ:**
 ```bash
-# အတည်ပြုထားသော နမူနာကို အသုံးပြုပါ
-azd init --template todo-nodejs-mongo
+# Use a proven template
+mkdir azd-basics-practice
+cd azd-basics-practice
+# Choose "dev" for the environment name when prompted
+azd init --template todo-nodejs-mongo .
 
-# ဖန်တီးထားသော ဖိုင်များကို စူးစမ်းကြည့်ပါ
-ls -la  # ဖျောက်ထားသော ဖိုင်များအပါအဝင် ဖိုင်အားလုံးကို ကြည့်ရှုပါ
+# Explore the generated files
+ls -la  # View all files including hidden ones
 
-# ဖန်တီးထားသော အဓိက ဖိုင်များ:
-# - azure.yaml (အဓိက ဆက်တင်)
-# - infra/ (အခြေခံအဆောက်အအုံ ကုဒ်)
-# - src/ (အပလီကေးရှင်း ကုဒ်)
+# Key files created:
+# - azure.yaml (main config)
+# - infra/ (infrastructure code)
+# - src/ (application code)
 ```
 
-**✅ အောင်မြင်မှု:** သင့်ထဲတွင် azure.yaml, infra/, နှင့် src/ directory များ ရှိပါသည်
+**✅ အောင်မြင်မှု:** သင့်တွင် azure.yaml၊ infra/နှင့် src/ လမ်းညွှန်များ ရှိရမည်
 
 ---
 
-### 🎯 လေ့ကျင့်ခန်း 2: Azure သို့ ထုတ်ပေးခြင်း
+### 🎯 လေ့ကျင့်ခန်း ၂: Azure တွင် ဖြန့်ချိခြင်း
 
-**ရည်ရွယ်ချက်:** အအစမှ အဆုံး ထုတ်ပေးမှုကို ပြီးမြောက်စေပါ
+**ရည်မှန်းချက်:** အစမှအဆုံး ဖြန့်ချိခြင်းကို ပြီးမြောက်ပါ
 
 **အဆင့်များ:**
 ```bash
-# 1. အတည်ပြုပါ
-az login && azd auth login
+# 1. Authenticate
+azd auth login
 
-# 2. ပတ်ဝန်းကျင် ဖန်တီးပါ
-azd env new dev
+# 2. Select the dev environment created in Exercise 1
+azd env select dev
 azd env set AZURE_LOCATION eastus
 
-# 3. ပြောင်းလဲမှုများကို ကြိုတင်ကြည့်ရှုပါ (အကြံပြု)
+# 3. Preview changes (RECOMMENDED)
 azd provision --preview
 
-# 4. အားလုံးကို ဖြန့်ချိပါ
+# 4. Deploy everything
 azd up
 
-# 5. ဖြန့်ချိမှုကို အတည်ပြုပါ
-azd show    # သင့်အက်ပ်၏ URL ကို ကြည့်ရှုပါ
+# 5. Verify deployment
+azd show    # View your app URL
 ```
 
-**မျှော်လင့်ချိန်:** 10-15 မိနစ်  
-**✅ အောင်မြင်မှု:** Application URL ကို browser တွင် ဖွင့်နိုင်သည်
+**ခန့်မှန်းချိန်:** ၁၀-၁၅ မိနစ်  
+**✅ အောင်မြင်မှု:** အက်ပ် URL ကို browser တွင် ဖွင့်နိုင်ရမည်
 
 ---
 
-### 🎯 လေ့ကျင့်ခန်း 3: အမျိုးမျိုးသော Environments
+### 🎯 လေ့ကျင့်ခန်း ၃: ပတ်ဝန်းကျင်များစွာ
 
-**ရည်ရွယ်ချက်:** dev နှင့် staging သို့ ထုတ်ပေးပါ
+**ရည်မှန်းချက်:** dev နှင့် staging သို့ ဖြန့်ချိပါ
 
 **အဆင့်များ:**
 ```bash
-# dev ရှိပြီးသားဖြစ်သည်၊ staging ကို ဖန်တီးပါ
+# Already have dev, create staging
 azd env new staging
 azd env set AZURE_LOCATION westus2
 azd up
 
-# ၎င်းတို့အကြား ပြောင်းပါ
+# Switch between them
 azd env list
 azd env select dev
 ```
 
-**✅ အောင်မြင်မှု:** Azure Portal တွင် သီးခြား resource group နှစ်ခု ရှိသည်
+**✅ အောင်မြင်မှု:** Azure Portal တွင် သီးခြား resource group နှစ်ခု ရှိရမည်
+
+**ရှင်းလင်းဖယ်ရှားခြင်း:** လေ့ကျင့်ခန်း ၃ တွင် ငွေကျသင့်နိုင်သော ဖြန့်ချိမှု ဒုတိယတစ်ခုကို ဖန်တီးသည်။ ပြီးဆုံးသောအခါ နှစ်ခုလုံးကို ဖျက်ပါ။
+
+```bash
+azd down --environment dev
+azd down --environment staging
+```
 
 ---
 
-### 🛡️ အမှတ်မေ့ စတင်ခြင်း: `azd down --force --purge`
+### 🛡️ ဖျက်ပစ်နိုင်သော ရှင်းလင်းဖယ်ရှားမှု: `azd down --force --purge`
 
-ပြန်လည် စတင်ရန် လိုအပ်သောအခါ -
+ရွေးချယ်ထားသော ပတ်ဝန်းကျင်၏ Azure အရင်းအမြစ်များကို ရည်ရွယ်ချက်ရှိရှိ ဖျက်လိုသည့်အခါ-
 
 ```bash
 azd down --force --purge
 ```
 
-**၎င်း၏ လုပ်ဆောင်ချက်:**
-- `--force`: အတည်ပြုမေးခွန်းများ မတောင်းမီ
-- `--purge`: ဒေသခံ state နှင့် Azure အရင်းအမြစ်များအားလုံးကို ဖျက်ပစ်သည်
+**၎င်းလုပ်ဆောင်ပုံ:**
+- `--force`: အတည်ပြုရန် မေးမြန်းချက်များ မပြပါ
+- `--purge`: ပံ့ပိုးထားသော soft-deleted အရင်းအမြစ်များကိုလည်း အပြီးတိုင် ဖျက်သည် (ဥပမာအားဖြင့် Key Vault များ)၊ purge protection ခွင့်ပြုသည့်အခါ။ ၎င်းသည် ဒေသတွင်း `.azure/` လမ်းညွှန်ကို မဖျက်ပါ။
 
-**အသုံးပြုသင့်သော အခါများ:**
-- ထုတ်ပေးမှု မအောင်မြင်ဘဲ အလယ်မှာ ရပ် နေခဲ့သောအခါ
-- project များကို ပြောင်းလဲချင်သောအခါ
-- အသစ်စတင်လိုသောအခါ
+**အသုံးပြုရန်အချိန်:** တစ်ခါသုံးပတ်ဝန်းကျင်ကို အသုံးပြုပြီးသည့်အခါ။ အတည်ပြုဝင်ရောက်မှု၊ quota သို့မဟုတ် ဖွဲ့စည်းမှုပုံစံအမှားများအတွက် ပထမဆုံးဖြေရှင်းနည်းအဖြစ် ဖျက်ပစ်နိုင်သော ရှင်းလင်းမှုကို မသုံးပါနှင့်။
 
 ---
 
-## 🎪 မူလ Workflow ကို သရုပ်ပြခြင်း
+## 🎪 မူရင်းလုပ်ငန်းစဉ် ရည်ညွှန်းချက်
 
-### Project အသစ်တစ်ခု စတင်ခြင်း
+### ပရောဂျက်အသစ် စတင်ခြင်း
 ```bash
-# နည်းလမ်း 1: ရှိပြီးသား ပုံစံကို အသုံးပြုပါ
-azd init --template todo-nodejs-mongo
+# Method 1: Use existing template
+azd init --template todo-nodejs-mongo .
 
-# နည်းလမ်း 2: အစကနေ စတင်ပါ
+# Method 2: Start from scratch
 azd init
 
-# နည်းလမ်း 3: လက်ရှိ ဖိုလ်ဒါကို အသုံးပြုပါ
+# Method 3: Use current directory
 azd init .
 ```
 
-### ဖွံ့ဖြိုးရေး လည်ပတ်မှု စီးရီး
+### ဖွံ့ဖြိုးတည်ဆောက်မှုစက်ဝန်း
 ```bash
-# ဖွံ့ဖြိုးရေး ပတ်ဝန်းကျင်ကို တပ်ဆင်ပါ
+# Set up development environment
 azd auth login
 azd env new dev
 azd env select dev
 
-# အားလုံးကို တင်ပို့ပါ
+# Deploy everything
 azd up
 
-# ပြင်ဆင်ပြီး ထပ်မံတင်ပို့ပါ
+# Make changes and redeploy
 azd deploy
 
-# ပြီးဆုံးလျှင် ရှင်းလင်းပါ
-azd down --force --purge # Azure Developer CLI မှာရှိတဲ့ command တစ်ခုဟာ သင့်ပတ်ဝန်းကျင်အတွက် ပြင်းထန်သော ပြန်စတင်ခြင်း (hard reset) အမျိုးအစားဖြစ်ပြီး အထူးသဖြင့် deployment မအောင်မြင်မှုများကို ဖြေရှင်းနေချိန်၊ အလွတ်တိမ်သက်သော အရင်းအမြစ်များကို ရှင်းလင်းနေချိန် သို့မဟုတ် အသစ်တင်ရန် ပြင်ဆင်နေချိန်များတွင် အသုံးဝင်သည်။
+# Clean up when done
+azd down --force --purge # Deletes this environment's discovered Azure resources; review before forcing deletion.
 ```
 
-## `azd down --force --purge` ကို နားလည်ခြင်း
-`azd down --force --purge` အမိန့်သည် သင်၏ azd ပတ်ဝန်းကျင်နှင့် ဆက်စပ်ထားသော အရင်းအမြစ်အားလုံးကို လုံးဝ ဖျက်ပစ်ရန် အလွန် အာဏာကြီးသော နည်းလမ်းတစ်ခုဖြစ်သည်။ အောက်တွင် အလုပ်လုပ်ပုံကို ဖော်ပြထားသည်။
+## နားလည်ခြင်း `azd down --force --purge`
+ဤ `azd down --force --purge` ညွှန်ကြားချက်သည် သင့် azd ပတ်ဝန်းကျင်နှင့် သက်ဆိုင်သော အရင်းအမြစ်အားလုံးကို အပြီးအပိုင် ဖယ်ရှားရန် အစွမ်းထက်သောနည်းလမ်းဖြစ်သည်။ အလံတစ်ခုစီ၏ လုပ်ဆောင်ပုံကို အောက်တွင် ဖော်ပြထားသည်။
 ```
 --force
 ```
-- အတည်ပြုမေးခွန်းများကို ကျော်လွှတ်ပေးသည်။
-- အလိုအလျောက်လုပ်ဆောင်ခြင်း သို့မဟုတ် scripting အတွက် အသုံးဝင်သည်၊ လက်ဖြင့် ထည့်သွင်းရန် မဖြစ်နိုင်သည့်ပတ်ဝန်းကျင်များတွင် အထူးအဆင်ပြေသည်။
-- CLI သည် အမှားအမျိုးမျိုးကို တွေ့ကာ မရပ်တန့်ဘဲ teardown ကို ဆက်လက်လုပ်ဆောင်ပါသည်။
+- အတည်ပြုရန် မေးမြန်းချက်များကို ကျော်သွားသည်။
+- ကိုယ်တိုင်ထည့်သွင်းရန် မဖြစ်နိုင်သော အလိုအလျောက်လုပ်ငန်းစဉ်များ သို့မဟုတ် script များအတွက် အသုံးဝင်သည်။
+- ခွင့်ပြုချက်များ၊ purge protection သို့မဟုတ် ဖျက်ခြင်းမအောင်မြင်မှုများကို ကျော်လွှားခြင်း မပြုပါ။
 
 ```
 --purge
 ```
-ဖျက်ပစ်သည် **ဆက်စပ် metadata အားလုံး**၊ အပါအဝင်:
-- ပတ်ဝန်းကျင် အခြေအနေ
-- ဒေသခံ `.azure` ဖိုလ်ဒါ
-- Cached deployment အချက်အလက်
-- azd က ယခင်ထုတ်ပေးမှုများကို "မှတ်မိ" နေပဲ ဖြစ်စေသော အချက်များကို ကာကွယ်ပေးသည်၊ ဥပမာ mismatched resource groups သို့မဟုတ် stale registry references ကဲ့သို့သော ပြဿနာများ ဖြစ်ပေါ်စေနိုင်သည်။
+အတည်ပြုရန် ထပ်မံမမေးဘဲ ပံ့ပိုးထားသော soft-deleted Azure အရင်းအမြစ်များကို အပြီးတိုင် ဖျက်သည်။ Purge protection နှင့် ခွင့်ပြုချက်များမှာ ဆက်လက်သက်ရောက်သည်။ ၎င်းသည် **မ** ဒေသတွင်းပတ်ဝန်းကျင်များ သို့မဟုတ် `.azure/` ဖိုလ်ဒါကို ဖယ်ရှားပေးပါ။
 
-### ခုနှစ်ခုကို ဘာကြောင့် တစ်ပြိုင်နက် အသုံးပြုသနည်း?
-`azd up` အတွက် မကျန်ရံသေးသည့် state သို့ partial deployments ကြောင့် ပြဿနာရှိလာသောအခါ၊ ဤနှစ်ခု mtch combo သည် **သန့်ရှင်းသော အခြေစိုက်ပုံ** တစ်ခုကို အာမခံပေးသည်။
 
-ဤသည်မှာ အထူးသဖြင့် Azure portal တွင် လက်ဖြင့် အရင်းအမြစ်များကို ဖျက်ပစ်လိုက်သည့်အခါ သို့မဟုတ် template, environment, resource group အမည်ပုံစံများကို အစားထိုးချင်သည့်အခါ အထူးအသုံးဝင်သည်။
+### နှစ်ခုလုံးကို ဘာကြောင့် အသုံးပြုသလဲ။
+ရွေးချယ်ထားသော ပတ်ဝန်းကျင်၏ Azure အရင်းအမြစ်များကို ဖျက်ရန်နှင့် ပြန်လည်ရယူနိုင်သော အရင်းအမြစ်များကို ရှင်းလင်းဖျက်ပစ်ရန် ရည်ရွယ်ထားသည့်အခါမှသာ နှစ်ခုလုံးကို အသုံးပြုပါ။ ၎င်းသည် ဖျက်ပစ်နိုင်သော ရှင်းလင်းမှုဖြစ်ပြီး ယေဘုယျပြုပြင်ခြင်း သို့မဟုတ် ဒေသတွင်းအခြေအနေကို ပြန်လည်စတင်ခြင်း မဟုတ်ပါ။
 
-### မျိုးစုံသော Environments များကို စီမံခြင်း
+Azure portal တွင် အရင်းအမြစ်များကို ကိုယ်တိုင်ဖျက်ပြီးနောက်၊ သို့မဟုတ် template များ၊ ပတ်ဝန်းကျင်များ၊ resource group အမည်ပေးပုံစနစ်များအကြား ပြောင်းလဲသည့်အခါ အထူးအသုံးဝင်သည်။
+
+
+### ပတ်ဝန်းကျင်များစွာကို စီမံခန့်ခွဲခြင်း
 ```bash
-# staging ပတ်ဝန်းကျင်ကို ဖန်တီးပါ
+# Create staging environment
 azd env new staging
 azd env select staging
 azd up
 
-# dev သို့ ပြန်ပြောင်းပါ
+# Switch back to dev
 azd env select dev
 
-# ပတ်ဝန်းကျင်များကို နှိုင်းယှဉ်ပါ
+# Compare environments
 azd env list
 ```
 
-## 🔐 Authentication နှင့် Credentials
+## 🔐 အတည်ပြုဝင်ရောက်မှုနှင့် အထောက်အထားများ
 
-Authentication ကို နားလည်ခြင်းမှာ azd ဖြင့် ထုတ်ပေးမှု အောင်မြင်ရေးအတွက် အလွန်အရေးကြီးသည်။ Azure သည် အမျိုးမျိုးသော authentication နည်းလမ်းများကို အသုံးပြုသည်၊ azd သည် အခြား Azure ကိရိယာများနှင့် လူသုံး credentials chain ကို အသုံးပြုပါသည်။
+ဖြန့်ချိမှုအတွက် အတည်ပြုဝင်ရောက်မှုကို (`azd auth login`) အက်ပ် SDK အတွက် အတည်ပြုဝင်ရောက်မှုမှ (`DefaultAzureCredential`)ခွဲခြားပါ။ ၎င်းတို့သည် သီးခြားစီဖြစ်သည်။ azd သည် ပုံမှန်အားဖြင့် Azure CLI အထောက်အထားများကို အသုံးမပြုပါ။
 
-### Azure CLI Authentication (`az login`)
+### Azure CLI ဖြင့် အတည်ပြုဝင်ရောက်ခြင်း (`az login`)
 
-azd ကို အသုံးမပြုမီ Azure နှင့် authenticate လုပ်ထားရန် လိုအပ်သည်။ အများအားဖြင့် Azure CLI အသုံးပြုပြီး authenticate ပြုလုပ်သည်။
+azd အတွက် `azd auth login` ကို လုပ်ဆောင်ပါ။ အောက်ပါ Azure CLI ညွှန်ကြားချက်များသည် စိတ်ကြိုက်ရွေးချယ်နိုင်ပြီး `az` ညွှန်ကြားချက်များကို သီးခြားစီ အတည်ပြုဝင်ရောက်ပေးသည်။
 
 ```bash
-# အပြန်အလှန် ဝင်ခြင်း (ဘရောက်ဇာကို ဖွင့်သည်)
+# Interactive login (opens browser)
 az login
 
-# သတ်မှတ်ထားသော tenant ဖြင့် ဝင်ခြင်း
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# service principal ဖြင့် ဝင်ခြင်း
-az login --service-principal -u <app-id> -p <password> --tenant <tenant-id>
+# Login with service principal
+az login --service-principal -u "<app-id>" -p "<password>" --tenant "<tenant-id>"
 
-# လက်ရှိ ဝင်ထားမှု အခြေအနေကို စစ်ဆေးခြင်း
+# Check current login status
 az account show
 
-# ရရှိနိုင်သော subscription များကို စာရင်းပြခြင်း
+# List available subscriptions
 az account list --output table
 
-# ပုံမှန် subscription ကို သတ်မှတ်ခြင်း
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### Authentication စီးရီးလမ်းကြောင်း
-1. **Interactive Login**: သင်၏ default browser ကို ဖွင့်၍ authentication ပြုလုပ်စေသည်
-2. **Device Code Flow**: browser မရှိသည့် ပတ်ဝန်းကျင်များအတွက်
-3. **Service Principal**: automation နှင့် CI/CD အတွက်
-4. **Managed Identity**: Azure ပေါ်တွင် ဟိုစ်တင်ထားသော applications များအတွက်
+### အတည်ပြုဝင်ရောက်မှု လုပ်ငန်းစဉ်
+1. **အပြန်အလှန်လုပ်ဆောင်၍ ဝင်ရောက်ခြင်း**: အတည်ပြုဝင်ရောက်ရန် သင့်မူလ browser ကို ဖွင့်ပေးသည်
+2. **စက်ပစ္စည်းကုဒ် စီးဆင်းမှု**: ဘရောက်ဆာအသုံးပြုခွင့်မရှိသော ပတ်ဝန်းကျင်များအတွက်
+3. **ဝန်ဆောင်မှု Principal**: အလိုအလျောက်လုပ်ဆောင်မှုနှင့် CI/CD အခြေအနေများ
+4. **စီမံခန့်ခွဲထားသော Identity**: Azure တွင် လက်ခံထားသော အက်ပ်များအတွက်
 
-### DefaultAzureCredential Chain
+### DefaultAzureCredential ကွင်းဆက်
 
-`DefaultAzureCredential` သည် credential အမျိုးအစားတစ်ခုဖြစ်ပြီး အရိပ်အယောင် ကပ်လျက် မျိုးစုံသော credential များကို အချက်အလက်စနစ်တကျ စမ်းသပ်ပေး၍ authentication ကို ရိုးရှင်းစေသည်။
+`DefaultAzureCredential` သည် အထောက်အထားရင်းမြစ်များစွာကို သတ်မှတ်ထားသော အစီအစဉ်အတိုင်း အလိုအလျောက် စမ်းသပ်ခြင်းဖြင့် ရိုးရှင်းသော အထောက်အထားစိစစ်မှုကို ပေးသည့် အထောက်အထားအမျိုးအစားဖြစ်သည်။
 
-#### Credential Chain အစဉ်
+#### အက်ပ် SDK အထောက်အထား ကွင်းဆက်
+
+အတိအကျအသုံးပြုမည့် ကွင်းဆက်သည် Azure Identity SDK ၏ ဘာသာစကား၊ ဗားရှင်း၊ ထည့်သွင်းထားသော ပလပ်အင်များနှင့် ရွေးချယ်စရာများအပေါ် မူတည်သည်။ ဤပုံသည် သဘောတရားကို ရှင်းပြရန်ဖြစ်ပြီး ပုံသေ azd အထောက်အထားစိစစ်မှု အစီအစဉ်မဟုတ်ပါ။ မကြာသေးမီက SDK များတွင် Azure Developer CLI အထောက်အထားများလည်း ပါဝင်နိုင်သည်။
 ```mermaid
 graph TD
-    A[ပုံမှန် Azure အတည်ပြုချက်] --> B[ပတ်ဝန်းကျင် သတ်မှတ်ချက်များ]
-    B --> C[Workload အိုင်ဒင်တိုင်တီ]
-    C --> D[စီမံထားသော အိုင်ဒင်တိုင်တီ]
+    A[DefaultAzureCredential] --> B[Environment Variables]
+    B --> C[Workload Identity]
+    C --> D[Managed Identity]
     D --> E[Visual Studio]
     E --> F[Visual Studio Code]
     F --> G[Azure CLI]
     G --> H[Azure PowerShell]
-    H --> I[အပြန်အလှန် ဘရောက်ဇာ]
+    H --> I[Interactive Browser]
 ```
 
-#### 1. Environment Variables
+#### 1. ပတ်ဝန်းကျင် ကိန်းရှင်များ
 ```bash
-# service principal အတွက် environment variables များကို သတ်မှတ်ပါ
+# Set environment variables for service principal
 export AZURE_CLIENT_ID="<app-id>"
 export AZURE_CLIENT_SECRET="<password>"
 export AZURE_TENANT_ID="<tenant-id>"
 ```
 
 #### 2. Workload Identity (Kubernetes/GitHub Actions)
-အောက်ပါနေရာများတွင် အလိုအလျောက် အသုံးပြုသည်။
-- Azure Kubernetes Service (AKS) တွင် Workload Identity နှင့်
-- GitHub Actions တွင် OIDC federation ဖြင့်
-- အခြား federated identity ဖြစ်စေသော ရိုးရာများ
+အောက်ပါတို့တွင် အလိုအလျောက် အသုံးပြုသည်။
+- Azure Kubernetes Service (AKS) တွင် Workload Identity အသုံးပြုခြင်း
+- OIDC ဖက်ဒရေးရှင်းပါဝင်သော GitHub Actions
+- အခြား ဖက်ဒရိတ်အထောက်အထား အခြေအနေများ
 
-#### 3. Managed Identity
-Azure resource များအတွက် ဥပမာများမှာ -
+#### 3. စီမံခန့်ခွဲထားသော Identity
+အောက်ပါကဲ့သို့သော Azure ရင်းမြစ်များအတွက်။
 - Virtual Machines
 - App Service
 - Azure Functions
 - Container Instances
 
 ```bash
-# စီမံခန့်ခွဲထားသော identity ဖြင့် Azure အရင်းအမြစ်ပေါ်တွင် လည်ပတ်နေသည်မှန်း စစ်ဆေးပါ
-az account show --query "user.type" --output tsv
-# စီမံခန့်ခွဲထားသော identity ကို အသုံးပြုထားပါက "servicePrincipal" ကို ပြန်လည်ပေးသည်
+# Inspect a deployed Container App's configured identity (requires az login)
+az containerapp show --name "<app-name>" --resource-group "<rg-name>" --query identity
 ```
 
-#### 4. Developer Tools Integration
-- **Visual Studio**: လက်မှတ်ထိုးထားသော အကောင့်ကို အလိုအလျောက် အသုံးပြုသည်
-- **VS Code**: Azure Account extension ၏ credential များကို အသုံးပြုသည်
-- **Azure CLI**: `az login` credential များကို အသုံးပြုသည် (ဒေသခံ ဖွံ့ဖြိုးရေးအတွက် အများဆုံး အသုံးပြုသည်)
+#### 4. Developer Tools နှင့် ပေါင်းစည်းအသုံးပြုခြင်း
+- **Visual Studio**: ဝင်ရောက်ထားသော အကောင့်ကို အလိုအလျောက် အသုံးပြုသည်
+- **VS Code**: ပံ့ပိုးမှုသည် SDK နှင့် ၎င်းက ပံ့ပိုးသော broker/ပလပ်အင် စနစ်ထည့်သွင်းမှု
+- **Azure CLI**: ကို အသုံးပြုသည် `az login` အထောက်အထားများ (စက်တွင်းဖွံ့ဖြိုးရေးအတွက် အများဆုံးအသုံးပြုသည်)
 
-### AZD Authentication စတင် သတ်မှတ်ခြင်း
+### AZD အထောက်အထားစိစစ်မှု စနစ်ထည့်သွင်းခြင်း
 
 ```bash
-# နည်းလမ်း ၁: Azure CLI ကို အသုံးပြုပါ (ဖွံ့ဖြိုးရေးအတွက် အကြံပြုသည်)
-az login
-azd auth login  # ရှိပြီးသား Azure CLI အတည်ပြုချက်များကို အသုံးပြုသည်
+# Method 1: Direct azd authentication (recommended)
+azd auth login
 
-# နည်းလမ်း ၂: azd ဖြင့် တိုက်ရိုက် အတည်ပြုခြင်း
-azd auth login --use-device-code  # UI မရှိသော ပတ်ဝန်းကျင်များအတွက်
+# Method 2: Direct azd authentication
+azd auth login --use-device-code  # For headless environments
 
-# နည်းလမ်း ၃: အတည်ပြုခြင်း အခြေအနေကို စစ်ဆေးပါ
+# Method 3: Check authentication status
 azd auth login --check-status
 
-# နည်းလမ်း ၄: ထွက်ပြီး ပြန်လည် အတည်ပြုပါ
+# Method 4: Logout and re-authenticate
 azd auth logout
 azd auth login
 ```
 
-### Authentication အတွက် အကောင်းဆုံး လေ့လာမှုများ
+### အထောက်အထားစိစစ်မှု အကောင်းဆုံးအလေ့အကျင့်များ
 
-#### ဒေသခံ ဖွံ့ဖြိုးရေး အတွက်
+#### စက်တွင်းဖွံ့ဖြိုးရေးအတွက်
 ```bash
-# 1. Azure CLI ဖြင့် လော့ဂ်အင် ဝင်ပါ
-az login
-
-# 2. မှန်ကန်သော subscription ကို အတည်ပြုပါ
-az account show
-az account set --subscription "Your Subscription Name"
-
-# 3. ရှိပြီးသား credentials များဖြင့် azd ကို အသုံးပြုပါ
+# 1. Log in to azd
 azd auth login
+
+# 2. Select the subscription for this initialized environment
+azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
+
+# 3. Check azd sign-in details (read the status message)
+azd auth login --check-status
 ```
 
-#### CI/CD ပိုင်းလိုင်းများအတွက်
+#### CI အတွက်/CD Pipeline များ
 ```yaml
-# GitHub Actions example
-- name: Azure Login
-  uses: azure/login@v1
-  with:
-    creds: ${{ secrets.AZURE_CREDENTIALS }}
-
+# Partial GitHub Actions steps: assumes checkout, azd installation,
+# required AZURE_* environment values, and pipeline secret configuration.
 - name: Deploy with azd
   run: |
     azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
@@ -696,336 +701,348 @@ azd auth login
     azd up --no-prompt
 ```
 
-#### ထုတ်လုပ်ရေး ပတ်ဝန်းကျင်များအတွက်
-- Azure အရင်းအမြစ်များပေါ်တွင် ပြေးစဉ် **Managed Identity** ကို အသုံးပြုပါ
-- အလိုအလျောက်လုပ်ဆောင်မှု ဇနီးတွင် **Service Principal** ကို အသုံးပြုပါ
-- သုံးစိတ်အချက်အလက်များကို ကုဒ် သို့မဟုတ် ဖိုင်များထဲသို့ သိမ်းဆည်းရန် အရှောင်ရှားပါ
-- ကြိုးရာသော ဖွဲ့စည်းမှုများအတွက် **Azure Key Vault** ကို အသုံးပြုပါ
+#### ထုတ်လုပ်မှုပတ်ဝန်းကျင်များအတွက်
+- အသုံးပြုပါ **စီမံခန့်ခွဲထားသော Identity ကို** Azure ရင်းမြစ်များပေါ်တွင် လုပ်ဆောင်နေချိန်
+- အသုံးပြုပါ **ဝန်ဆောင်မှု Principal ကို** အလိုအလျောက်လုပ်ဆောင်မှု အခြေအနေများအတွက်
+- အထောက်အထားများကို ကုဒ် သို့မဟုတ် ဖွဲ့စည်းမှုဖိုင်များတွင် သိမ်းဆည်းခြင်းကို ရှောင်ကြဉ်ပါ
+- အသုံးပြုပါ **Azure Key Vault ကို** အရေးကြီးသော ဖွဲ့စည်းမှုများအတွက်
 
-### ပုံမှန် အတည်ပြုခြင်း ပြဿနာများနှင့် ဖြေရှင်းနည်းများ
+### အထောက်အထားစိစစ်မှုဆိုင်ရာ အဖြစ်များသော ပြဿနာများနှင့် ဖြေရှင်းနည်းများ
 
-#### ပြဿနာ: "No subscription found"
+#### ပြဿနာ: "စာရင်းသွင်းမှု မတွေ့ပါ"
 ```bash
-# ဖြေရှင်းချက်: ပုံမှန် စာရင်းဝင်မှုကို သတ်မှတ်ပါ
+# Solution: Set default subscription
 az account list --output table
 az account set --subscription "<subscription-id>"
 azd env set AZURE_SUBSCRIPTION_ID "<subscription-id>"
 ```
 
-#### ပြဿနာ: "Insufficient permissions"
+#### ပြဿနာ: "ခွင့်ပြုချက် မလုံလောက်ပါ"
 ```bash
-# ဖြေရှင်းချက်: လိုအပ်သော ရာထူးများကို စစ်ဆေး၍ ခန့်အပ်ပါ
+# Solution: Check and assign required roles
 az role assignment list --assignee $(az account show --query user.name --output tsv)
 
-# အများအားဖြင့် လိုအပ်သော ရာထူးများ:
-# - Contributor (အရင်းအမြစ် စီမံခန့်ခွဲမှုအတွက်)
-# - User Access Administrator (ရာထူး ခန့်အပ်မှုများအတွက်)
+# Common required roles:
+# - Contributor (for resource management)
+# - User Access Administrator (for role assignments)
 ```
 
-#### ပြဿနာ: "Token expired"
+#### ပြဿနာ: "တိုကင် သက်တမ်းကုန်သွားပါပြီ"
 ```bash
-# ဖြေရှင်းချက်: ထပ်မံအတည်ပြုပါ
+# Solution: Re-authenticate
 az logout
 az login
 azd auth logout
 azd auth login
 ```
 
-### အမျိုးမျိုးသော အခြေအနေများတွင် အတည်ပြုခြင်း
+### အခြေအနေအမျိုးမျိုးတွင် အထောက်အထားစိစစ်ခြင်း
 
-#### ဒေသတွင်း ဖွံ့ဖြိုးရေး
+#### စက်တွင်းဖွံ့ဖြိုးရေး
 ```bash
-# ပုဂ္ဂိုလ်ရေး ဖွံ့ဖြိုးတိုးတက်ရေး အကောင့်
+# Personal development account
 az login
 azd auth login
 ```
 
-#### အဖွဲ့ ဖွံ့ဖြိုးရေး
+#### အဖွဲ့လိုက်ဖွံ့ဖြိုးရေး
 ```bash
-# အဖွဲ့အစည်းအတွက် သတ်မှတ်ထားသော tenant ကို အသုံးပြုပါ
+# Use specific tenant for organization
 az login --tenant contoso.onmicrosoft.com
-azd auth login
+azd auth login --tenant-id "<tenant-id>"
 ```
 
-#### မျိုးစုံ ဧည့်ခံ အခြေအနေများ
+#### Tenant အများအပြား အသုံးပြုသည့် အခြေအနေများ
 ```bash
-# တီနန့်များအကြား ပြောင်းလဲပါ
+# Switch between tenants
 az login --tenant tenant1.onmicrosoft.com
-# တီနန့် 1 သို့ ဖြန့်ချိပါ
+azd auth login --tenant-id "<tenant-1-id>"
+# Select an environment configured with tenant 1's subscription
+azd env select tenant1-dev
+# Deploy to tenant 1
 azd up
 
 az login --tenant tenant2.onmicrosoft.com  
-# တီနန့် 2 သို့ ဖြန့်ချိပါ
+azd auth login --tenant-id "<tenant-2-id>"
+azd env select tenant2-dev
+# Deploy to tenant 2
 azd up
 ```
 
-### လုံခြုံရေး သတိပြုရန် အချက်များ
+### လုံခြုံရေးဆိုင်ရာ ထည့်သွင်းစဉ်းစားချက်များ
 
-1. **လက်မှတ် သိမ်းဆည်းခြင်း**: အတည်ပြု အချက်အလက်များကို မူလကုဒ်ထဲတွင် မသိမ်းဆည်းပါ
-2. **ခွင့်ပြုချက် ကန့်သတ်မှု**: Service Principal များအတွက် အနည်းဆုံး ခွင့်ပြုချက် သဘောတရားကို အသုံးပြုပါ
-3. **Token ပြောင်းလဲမှု**: Service Principal ရဲ့ secret များကို ပုံမှန် ပြောင်းလဲပါ
-4. **စာရင်းစစ် လမ်းကြောင်း**: အတည်ပြုခြင်းနှင့် တပ်ဆင်မှု လှုပ်ရှားမှုများကို စောင့်ကြည့်စစ်ဆေးပါ
-5. **ကွန်ယက် လုံခြုံရေး**: ခွင့်ပြုပါက private endpoints များကို အသုံးပြုပါ
+1. **အထောက်အထား သိမ်းဆည်းခြင်း**: အထောက်အထားများကို source code တွင် ဘယ်တော့မှ မသိမ်းဆည်းပါနှင့်
+2. **Scope ကန့်သတ်ခြင်း**: Service Principal များအတွက် အနည်းဆုံးလိုအပ်ခွင့်မူကို အသုံးပြုပါ
+3. **တိုကင် လဲလှယ်ခြင်း**: Service Principal လျှို့ဝှက်ချက်များကို ပုံမှန်လဲလှယ်ပါ
+4. **စစ်ဆေးမှု မှတ်တမ်း**: အထောက်အထားစိစစ်မှုနှင့် ဖြန့်ကျက်မှု လုပ်ဆောင်ချက်များကို စောင့်ကြည့်ပါ
+5. **ကွန်ရက် လုံခြုံရေး**: ဖြစ်နိုင်သည့်အခါ Private Endpoint များကို အသုံးပြုပါ
 
-### အတည်ပြုခြင်း ပြဿနာဖြေရှင်းခြင်း
+### အထောက်အထားစိစစ်မှု ပြဿနာဖြေရှင်းခြင်း
 
 ```bash
-# အတည်ပြုမှုဆိုင်ရာ ပြဿနာများကို အမှားရှာဖွေခြင်း
+# Debug authentication issues
 azd auth login --check-status
 az account show
 az account get-access-token
 
-# ပုံမှန် စစ်ဆေးရန် အသုံးများသော အမိန့်များ
-whoami                          # လက်ရှိ အသုံးပြုသူ ပတ်ဝန်းကျင်
-az ad signed-in-user show      # Microsoft Entra ID အသုံးပြုသူ အသေးစိတ်
-az group list                  # အရင်းအမြစ် ဝင်ရောက်ခွင့် စမ်းသပ်ခြင်း
+# Common diagnostic commands
+whoami                          # Current user context
+az ad signed-in-user show      # Microsoft Entra ID user details
+az group list                  # Test resource access
 ```
 
-## `azd down --force --purge` ကို နားလည်ခြင်း
+## ကွန်မန်းများ ရှာဖွေခြင်း
 
-### ရှာဖွေမှု
+### ရှာဖွေခြင်း
 ```bash
-azd template list              # ပုံစံများကို ကြည့်ရှုရန်
-azd template show <template>   # ပုံစံအသေးစိတ်
-azd init --help               # စတင်မှု ရွေးချယ်မှုများ
+azd template list              # Browse templates
+azd template list --help       # Template discovery options
+azd init --help               # Initialization options
 ```
 
-### ပရောဂျက် စီမံခန့်ခွဲမှု
+### ပရောဂျက် စီမံခန့်ခွဲခြင်း
 ```bash
-azd show                     # ပရောဂျက် အနှစ်ချုပ်
-azd env list                # အသုံးပြုနိုင်သော ပတ်ဝန်းကျင်များနှင့် ရွေးချယ်ထားသော ပုံမှန်
-azd config show            # ဖွဲ့စည်းမှုဆက်တင်များ
+azd show                     # Project overview
+azd env list                # Available environments and selected default
+azd config show            # Configuration settings
 ```
 
 ### စောင့်ကြည့်ခြင်း
 ```bash
-azd monitor                  # Azure portal တွင် Monitoring ကို ဖွင့်ပါ
-azd monitor --logs           # အပလီကေးရှင်းလော့ဂ်များကို ကြည့်ပါ
-azd monitor --live           # တိုက်ရိုက် မက်ထရစ်များကို ကြည့်ပါ
-azd pipeline config          # CI/CD ကို တပ်ဆင်ပါ
+azd monitor                  # Open Azure portal monitoring
+azd monitor --logs           # View application logs
+azd monitor --live           # View live metrics
+azd pipeline config          # Set up CI/CD
 ```
 
-## အကောင်းဆုံး လေ့ကျင့်ချက်များ
+## အကောင်းဆုံးအလေ့အကျင့်များ
 
-### 1. အဓိပ္ပာယ်ရှိသော အမည်များ အသုံးပြုပါ
+### 1. အဓိပ္ပာယ်ရှိသော အမည်များကို အသုံးပြုပါ
 ```bash
-# ကောင်း
+# Good
 azd env new production-east
-azd init --template web-app-secure
+azd init --template todo-nodejs-mongo .
 
-# ရှောင်ရန်
+# Avoid
 azd env new env1
-azd init --template template1
+azd init --template template1 .
 ```
 
-### 2. စံနမူနာများကို အသုံးပြုပါ
-- ရှိပြီးသား စံနမူနာများဖြင့် စတင်ပါ
-- သင့်လိုအပ်ချက်များအတွက် ကိုယ်ပိုင် ပြင်ဆင်ပါ
-- သင့် အဖွဲ့အစည်းအတွက် ပြန်လည်အသုံးပြုနိုင်သော စံနမူနာများ ဖန်တီးပါ
+### 2. Template များကို ထိရောက်စွာ အသုံးချပါ
+- ရှိပြီးသား template များဖြင့် စတင်ပါ
+- သင့်လိုအပ်ချက်များနှင့် ကိုက်ညီအောင် ပြင်ဆင်ပါ
+- သင့်အဖွဲ့အစည်းအတွက် ပြန်လည်အသုံးပြုနိုင်သော template များ ဖန်တီးပါ
 
-### 3. ပတ်ဝန်းကျင် သီးသန့်ထားခြင်း
-- dev/staging/prod အတွက် သီးခြား ပတ်ဝန်းကျင်များကို အသုံးပြုပါ
-- ကိုယ်ပိုင်စက်မှ တိုက်ရိုက် production သို့ မဖြန့်ချိပါ
-- production တွင် ဖြန့်ချိရန် CI/CD pipeline များကို အသုံးပြုပါ
+### 3. ပတ်ဝန်းကျင်များကို သီးခြားခွဲထားပါ
+- ဖွံ့ဖြိုးရေးအတွက် သီးခြားပတ်ဝန်းကျင်များ အသုံးပြုပါ/စမ်းသပ်အဆင့်/ထုတ်လုပ်မှု
+- စက်တွင်းစက်မှ ထုတ်လုပ်မှုပတ်ဝန်းကျင်သို့ တိုက်ရိုက် ဘယ်တော့မှ မဖြန့်ကျက်ပါနှင့်
+- CI/ထုတ်လုပ်မှုပတ်ဝန်းကျင်သို့ ဖြန့်ကျက်ရန် CD pipeline များကို အသုံးပြုပါ
 
-### 4. ဖွဲ့စည်းမှု စီမံခန့်ခွဲမှု
-- စိတ်ကို ထိခိုက်ရလိမ့်မည့် ဒေတာအတွက် environment variables ကို အသုံးပြုပါ
-- ဖွဲ့စည်းမှုကို version control ထဲတွင် ထိန်းသိမ်းပါ
-- ပတ်ဝန်းကျင် သက်ဆိုင်ရာ ပြင်ဆင်ချက်များကို စာတမ်းတင်ပါ
+### 4. ဖွဲ့စည်းမှု စီမံခန့်ခွဲခြင်း
+- လျှို့ဝှက်ချက်များအတွက် စီမံခန့်ခွဲထားသော identity နှင့် Key Vault ကို အသုံးပြုပါ။ သာမန် `azd env set` တန်ဖိုးများကို စက်တွင်းတွင် plaintext အဖြစ် သိမ်းဆည်းသည်
+- ဖွဲ့စည်းမှုကို version control တွင် ထားပါ
+- ပတ်ဝန်းကျင်အလိုက် ကွဲပြားသော ဆက်တင်များကို မှတ်တမ်းတင်ပါ
 
-## သင်ယူမှု ရှေ့ဆက်ရေးရာ
+## သင်ယူတိုးတက်မှု အဆင့်များ
 
-### စတတ်သူ (1-2 အပတ်)
-1. azd ကို ထည့်သွင်းပြီး အတည်ပြုပါ
-2. ရိုးရှင်းသော စံနမူနာ တစ်ခုကို ထည့်သွင်းပါ
-3. ပရောဂျက် ဖွဲ့စည်းမှုကို နားလည်ပါ
-4. အခြေခံ အမိန့်များ (up, down, deploy) ကို လေ့လာပါ
+### အစပြုသူ (ပထမ 1-2 ပတ်)
+1. azd ကို ထည့်သွင်းပြီး အထောက်အထားစိစစ်ပါ
+2. ရိုးရှင်းသော template တစ်ခုကို ဖြန့်ကျက်ပါ
+3. ပရောဂျက်ဖွဲ့စည်းပုံကို နားလည်ပါ
+4. အခြေခံ ကွန်မန်းများကို လေ့လာပါ (up, down, deploy)
 
-### အလယ်အလတ် (3-4 အပတ်)
-1. စံနမူနာများကို ပြင်ဆင်ပါ
-2. အများပြား ပတ်ဝန်းကျင်များကို စီမံပါ
-3. အောက်ခံ အဆောက်အအုံ ကုဒ်ကို နားလည်ပါ
-4. CI/CD pipeline များကို တပ်ဆင်ပါ
+### အလယ်အလတ်အဆင့် (3-4 ပတ်)
+1. template များကို ပြင်ဆင်ပါ
+2. ပတ်ဝန်းကျင် အများအပြားကို စီမံပါ
+3. အခြေခံအဆောက်အအုံ ကုဒ်ကို နားလည်ပါ
+4. CI ကို စနစ်ထည့်သွင်းပါ/CD pipeline များ
 
-### တိုးတက်သူ (5+ အပတ်)
-1. ကိုယ်ပိုင် စံနမူနာများ ဖန်တီးပါ
-2. တိုးတက်သော အင်ဖရားစထက် ပုံစံများ
-3. မျိုးနယ် အများသို့ ဖြန့်ချိခြင်း
-4. စီးပွားရေးအဆင့် ဖွဲ့စည်းမှုများ
+### အဆင့်မြင့် (5 ပတ်နှင့်အထက်)
+1. စိတ်ကြိုက် template များ ဖန်တီးပါ
+2. အဆင့်မြင့် အခြေခံအဆောက်အအုံ ပုံစံများ
+3. ဒေသအများအပြားသို့ ဖြန့်ကျက်ခြင်း
+4. လုပ်ငန်းအဆင့် ဖွဲ့စည်းမှုများ
 
 ## နောက်တစ်ဆင့်များ
 
-**📖 အခန်း 1 သင်ယူမှု ဆက်လက်လုပ်ဆောင်ရန်:**
-- [တပ်ဆင်ခြင်းနှင့် စတင်ပြင်ဆင်ခြင်း](installation.md) - azd ကို ထည့်သွင်းပြီး ပြင်ဆင်ပါ
-- [သင့်၏ ပထမ ပရောဂျက်](first-project.md) - လက်တွေ့ လေ့လာရေး သင်တန်းကို ပြီးမြောက်ပါ
-- [ဖွဲ့စည်းမှု လမ်းညွှန်](configuration.md) - တိုးတက်သော ဖွဲ့စည်းမှု ရွေးချယ်မှုများ
+**📖 အခန်း 1 ကို ဆက်လက်လေ့လာရန်:**
+- [ထည့်သွင်းခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း](installation.md) - azd ကို ထည့်သွင်းပြီး စနစ်တကျ ပြင်ဆင်ပါ
+- [သင့်ပထမဆုံး ပရောဂျက်](first-project.md) - လက်တွေ့သင်ခန်းစာကို ပြီးမြောက်အောင် လုပ်ဆောင်ပါ
+- [ဖွဲ့စည်းမှု လမ်းညွှန်](../chapter-03-configuration/configuration.md) - အဆင့်မြင့် ဖွဲ့စည်းမှု ရွေးချယ်စရာများ
 
-**🎯 နောက်အခန်းအတွက် ပြင်ဆင်ပြီးပါသလား?**
-- [အခန်း 2: AI-အခြေခံ ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md) - AI အက်ပ်များ တည်ဆောက်ရန် စတင်ပါ
+**🎯 နောက်အခန်းအတွက် အဆင်သင့်ဖြစ်ပြီလား?**
+- [အခန်း 2: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md) - AI အက်ပ်များ စတင်တည်ဆောက်ပါ
 
-## အပို ဆက်စပ် အရင်းအမြစ်များ
+## အပိုရင်းမြစ်များ
 
-- [Azure Developer CLI အကျဉ်းချုံး](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [စံနမူနာ ပြခန်း](https://azure.github.io/awesome-azd/)
+- [Azure Developer CLI အကျဉ်းချုပ်](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Template ပြခန်း](https://azure.github.io/awesome-azd/)
 - [အသိုင်းအဝိုင်း နမူနာများ](https://github.com/Azure-Samples)
 
 ---
 
-## 🙋 မကြာခဏ ပေးမေးကြသော မေးခွန်းများ
+## 🙋 မကြာခဏမေးလေ့ရှိသော မေးခွန်းများ
 
-### ယေဘုယျ မေးခွန်းများ
+### အထွေထွေ မေးခွန်းများ
 
-**Q: AZD နဲ့ Azure CLI ကြား ဘာကွာခြားချက်ရှိသလဲ?**
+**မေး: AZD နှင့် Azure CLI တို့၏ ကွာခြားချက်က ဘာလဲ?**
 
-A: Azure CLI (`az`) သည် တစ်ခုချင်း Azure အရင်းအမြစ်များကို စီမံရန် အသုံးပြုသည်။ AZD (`azd`) သည် စုစုပေါင်း အက်ပ်လီကေးရှင်းများကို စီမံရန် အသုံးပြုသည်။
+ဖြေ: Azure CLI (`az`) ကို Azure ရင်းမြစ်တစ်ခုချင်းစီကို စီမံရန် အသုံးပြုသည်။ AZD (`azd`) ကို အက်ပ်တစ်ခုလုံးကို စီမံရန် အသုံးပြုသည်။
 
 ```bash
-# Azure CLI - အနိမ့်အဆင့် အရင်းအမြစ် စီမံခန့်ခွဲမှု
+# Azure CLI - Low-level resource management
 az webapp create --name myapp --resource-group rg
 az sql server create --name myserver --resource-group rg
-# ...ပိုမိုအမိန့်များ လိုအပ်သည်
+# ...many more commands needed
 
-# AZD - အပလီကေးရှင်းအဆင့် စီမံခန့်ခွဲမှု
-azd up  # အက်ပ်အကုန်လုံးကို အရင်းအမြစ်အားလုံးနှင့်အတူ တပ်ဆင်ပေးသည်
+# AZD - Application-level management
+azd up  # Deploys entire app with all resources
 ```
 
-**ဤပုံစံဖြင့် ထင်မြင်ပါ:**
-- `az` = လိုဂို အစိတ်အပိုင်း တစ်ခုချင်းကို လုပ်ဆောင်ခြင်း
-- `azd` = လိုဂို စုံလင်သော စက်စုံများနှင့် အလုပ်လုပ်ခြင်း
+**ဒီလို စဉ်းစားကြည့်ပါ:**
+- `az` = Lego အုတ်တစ်ခုချင်းစီကို ကိုင်တွယ်ခြင်း
+- `azd` = Lego အစုံလိုက်ကို ကိုင်တွယ်ခြင်း
 
 ---
 
-**Q: AZD သုံးရန် Bicep သို့မဟုတ် Terraform ကို သိထားရန် လိုအပ်သလား?**
+**မေး: AZD ကို အသုံးပြုရန် Bicep သို့မဟုတ် Terraform ကို သိထားဖို့ လိုသလား?**
 
-A: မလိုပါ! စံနမူနာများနှင့် စတင်ပါ:
+ဖြေ: မလိုပါ! Template များဖြင့် စတင်ပါ။
 ```bash
-# ရှိပြီးသား template ကို အသုံးပြုပါ - IaC သိမှု မလိုအပ်ပါ
-azd init --template todo-nodejs-mongo
+# Use existing template - no IaC knowledge needed
+azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-နောက်ပိုင်းတွင် Bicep ကို လေ့လာကာ အင်ဖရားစထက်ကို ကိုယ်ပိုင် ပြင်ဆင်နိုင်သည်။ စံနမူနာများမှာ လေ့လာရန် အသုံးဝင်သော လက်တွေ့ ဥပမာများကို ပံ့ပိုးပေးသည်။
+အခြေခံအဆောက်အအုံကို စိတ်ကြိုက်ပြင်ဆင်ရန် Bicep ကို နောက်မှ လေ့လာနိုင်သည်။ Template များတွင် လေ့လာနိုင်သည့် အလုပ်လုပ်သော နမူနာများ ပါဝင်သည်။
 
 ---
 
-**Q: AZD စံနမူနာများကို တင်၍ အကြေးဘယ်လောက်လဲ?**
+**မေး: AZD template များကို လုပ်ဆောင်ရန် ကုန်ကျစရိတ် ဘယ်လောက်ရှိသလဲ?**
 
-A: ကုန်ကျစရိတ်သည် စံနမူနာအလိုက် ကွဲပြားသည်။ အများစု ဖွံ့ဖြိုးရေး စံနမူနာများသည် တစ်လလျှင် $50-150 ခန့်ရှိသည်။
+ဖြေ: ကုန်ကျစရိတ်သည် ဒေသ၊ SKU၊ လုပ်ဆောင်နေသည့် အချိန်၊ ဒေတာဘေ့စ်မုဒ်နှင့် မော်ဒယ်အသုံးပြုမှုတို့အပေါ် မူတည်သည်။ ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်တစ်ခုသည် မလှုပ်မရှားဖြစ်နေချိန်တွင်ပင် လစဉ် ကုန်ကျစရိတ်များစွာ ဖြစ်ပေါ်စေနိုင်သည်။ အားလုံးအတွက် တစ်ပြေးညီဖြစ်သော $50-150 အတိုင်းအတာရှိမည်ဟု မယူဆပါနှင့်။
 
 ```bash
-# တပ်ဆင်မီ ကုန်ကျစရိတ်ကို ကြိုကြည့်ပါ
+# Preview resource changes (not prices)
 azd provision --preview
 
-# မအသုံးပြုလျှင် အမြဲ ရှင်းလင်းပစ်ပါ
-azd down --force --purge  # အားလုံး အရင်းအမြစ်များကို ဖျက်ပစ်ပါ
+# Always cleanup when not using
+azd down --force --purge  # Removes all resources
 ```
 
-**အထူးအကြံပြုချက်:** ရနိုင်ပါက အခမဲ့ သတ်မှတ်ချက်များကို အသုံးပြုပါ။
-- App Service: F1 (အခမဲ့) ဆင့်
-- Microsoft Foundry Models: Azure OpenAI 50,000 tokens/လ အခမဲ့
-- Cosmos DB: 1000 RU/s အခမဲ့ ဆင့်
+**အသုံးဝင်သော အကြံပြုချက်:** ရရှိနိုင်သည့်နေရာများတွင် အခမဲ့အဆင့်များကို အသုံးပြုပါ။
+- App Service: F1 (အခမဲ့) အဆင့်
+- Azure OpenAI: ယေဘုယျအားဖြင့် အာမခံထားသော လစဉ် အခမဲ့တိုကင် ခွင့်ပြုချက်မရှိပါ။ လက်ရှိ မော်ဒယ်နှင့် ကမ်းလှမ်းချက်စျေးနှုန်းများကို စစ်ဆေးပါ
+- Cosmos DB: သတ်မှတ်ချက်ပြည့်မီသော provisioned-throughput အကောင့်များသည် အခမဲ့အဆင့်ကို ရွေးချယ်နိုင်သည်။ serverless template များသည် အလိုအလျောက် အကျုံးမဝင်ပါ
 
 ---
 
-**Q: ရှိပြီးသား Azure အရင်းအမြစ်များနှင့် AZD ကို အသုံးပြုနိုင်ပါသလား?**
+**မေး: ရှိပြီးသား Azure ရင်းမြစ်များနှင့် AZD ကို အသုံးပြုနိုင်သလား?**
 
-A: ဟုတ်သည်၊ သို့သော် ပြန်လည် စတင်ခြင်းပို ပိုလွယ်သည်။ AZD သည် အပြည့်အစုံ အသက်တာဇဝင်ကို စီမံသည့်အခါ အကောင်းဆုံး ဖြစ်သည်။ ရှိပြီးသား အရင်းအမြစ်များအတွက်:
+ဖြေ: ရပါတယ်၊ ဒါပေမဲ့ အစကနေ စတင်တာ ပိုလွယ်ပါတယ်။ အရာအားလုံး၏ ဘဝစက်ဝန်းကို AZD က စီမံသည့်အခါ အကောင်းဆုံး အလုပ်လုပ်သည်။ ရှိပြီးသား ရင်းမြစ်များအတွက်။
+
 ```bash
-# ရွေးချယ်ချက် ၁: ရှိပြီးသား အရင်းအမြစ်များကို သွင်းယူပါ (အဆင့်မြင့်)
+# Option 1: Import existing resources (advanced)
 azd init
-# ထို့နောက် infra/ ကို ပြင်ဆင်၍ ရှိပြီးသား အရင်းအမြစ်များကို ရည်ညွှန်းပါ
+# Then modify infra/ to reference existing resources
 
-# ရွေးချယ်ချက် ၂: အသစ်စတင်ပါ (အကြံပြု)
-azd init --template matching-your-stack
-azd up  # ပတ်ဝန်းကျင်အသစ်ကို ဖန်တီးသည်
+# Option 2: Start fresh (recommended)
+azd init --template "<verified-template-name>" .
+azd up  # Creates new environment
 ```
 
 ---
 
-**Q: မိမိပရောဂျက်ကို အသင်းသားများနှင့် မျှဝေမည်နည်း?**
+**မေး: အဖွဲ့ဝင်များနှင့် ပရောဂျက်ကို ဘယ်လိုမျှဝေရမလဲ?**
 
-A: AZD ပရောဂျက်ကို Git သို့ commit ပါ (သို့သော် .azure ဖိုလ်ဒါကို မထည့်ပါ):
+ဖြေ: AZD ပရောဂျက်ကို Git သို့ commit လုပ်ပါ (သို့သော် .azure ဖိုဒါကို မထည့်ပါနှင့်):
+
 ```bash
-# မူလအားဖြင့် .gitignore ထဲတွင် ရှိပြီးသား
-.azure/        # လျှို့ဝှက်ချက်များနှင့် ပတ်ဝန်းကျင်ဆိုင်ရာ အချက်အလက်များ ပါရှိသည်
-*.env          # ပတ်ဝန်းကျင် အပြောင်းအလဲများ
+# Already in .gitignore by default
+.azure/        # Contains secrets and environment data
+*.env          # Environment variables
 
-# အဖွဲ့ဝင်များ (ထိုအချိန်):
-git clone <your-repo>
+# Team members then:
+git clone "<your-repo>"
+# Change into the cloned repository before running the remaining commands.
 azd auth login
-azd env new <their-name>-dev
+azd env new "<their-name>-dev"
 azd up
 ```
 
-အားလုံးသည် တူညီသော စံနမူနာများမှ တူညီသော အင်ဖရားစထက်ကို ခံယူမည်။
+လူတိုင်းသည် တူညီသော template များမှ တူညီသော အခြေခံအဆောက်အအုံကို ရရှိမည်။
 
 ---
 
-### ပြဿနာဖြေရှင်း မေးခွန်းများ
+### ပြဿနာဖြေရှင်းခြင်းဆိုင်ရာ မေးခွန်းများ
 
-**Q: "azd up" အလယ်တွင် မအောင်မြင်ခဲ့ပါ။ ဘာလုပ်ရမလဲ?**
+**မေး: "azd up" သည် လုပ်ဆောင်နေစဉ် တစ်ဝက်မှာ မအောင်မြင်ခဲ့ပါ။ ဘာလုပ်ရမလဲ?**
 
-A: အမှားကို စစ်ဆေး၍ ပြုပြင် ပြီးနောက် ပြန်ကြိုးစားပါ：
+ဖြေ: အမှားကို စစ်ဆေးပါ၊ ပြင်ဆင်ပြီးနောက် ထပ်မံကြိုးစားပါ။
+
 ```bash
-# အသေးစိတ် မှတ်တမ်းများ ကြည့်ပါ
-azd show
+# Capture detailed diagnostics (redact sensitive values before sharing)
+azd up --debug
 
-# ပုံမှန် ဖြေရှင်းနည်းများ:
+# Common fixes:
 
-# 1. ခွင့်ပမာဏ (quota) ကျော်လွန်သွားပါက:
-azd env set AZURE_LOCATION "westus2"  # မတူသော ဒေသတစ်ခု စမ်းကြည့်ပါ
+# 1. If quota exceeded:
+azd env set AZURE_LOCATION "westus2"  # Try different region
 
-# 2. အရင်းအမြစ်နာမည် တူနေပါက:
-azd down --force --purge  # အသစ်စတင်ပါ
-azd up  # ပြန်ကြိုးစားပါ
+# 2. If resource name conflict:
+azd down --force --purge  # Clean slate
+azd up  # Retry
 
-# 3. အတည်ပြုချက် (auth) သက်တမ်းကုန်သွားပါက:
+# 3. If auth expired:
 az login
 azd auth login
 azd up
 ```
 
-**အများဆုံး တွေ့ရသော ပြဿနာ:** မမှန်ကန်သော Azure subscription ကို ရွေးချယ်ထားခြင်း
+**အဖြစ်အများဆုံး ပြဿနာ:** Azure subscription မှားရွေးထားခြင်း
 ```bash
 az account list --output table
 az account set --subscription "<correct-subscription>"
+azd env set AZURE_SUBSCRIPTION_ID "<correct-subscription-id>"
 ```
 
 ---
 
-**Q: Infrastructure ကို မပြန်တည်ဆောက်ဘဲ ကုဒ်ပြောင်းလဲချက်များကို ဘယ်လို တင်မလဲ?**
+**မေး: အခြေခံအဆောက်အအုံကို ပြန်မတည်ဆောက်ဘဲ ကုဒ်ပြောင်းလဲမှုများကိုသာ ဘယ်လိုဖြန့်ကျက်ရမလဲ?**
 
-A: `azd up` အစား `azd deploy` ကို အသုံးပြုပါ:
+ဖြေ: အသုံးပြုပါ `azd deploy` အစားထိုး၍ `azd up`:
+
 ```bash
-azd up          # ပထမဆုံး: အရင်းအမြစ်ပြင်ဆင်ခြင်းနှင့် ဖြန့်ချိခြင်း (နှေး)
+azd up          # First time: provision + deploy (slow)
 
-# ကုဒ်ကို ပြင်ဆင်ပါ...
+# Make code changes...
 
-azd deploy      # နောက်ပိုင်းအကြိမ်များ: ဖြန့်ချိခြင်းပဲ (လျင်မြန်)
+azd deploy      # Subsequent times: deploy only (fast)
 ```
 
-နှုန်းနှိုင်းယှဉ်ချက်:
-- `azd up`: 10-15 မိနစ် (အင်ဖရားစထက်ကို provision လုပ်သည်)
-- `azd deploy`: 2-5 မိနစ် (ကုဒ် သာ)
+အမြန်နှုန်း နှိုင်းယှဉ်ချက်။
+- `azd up`: 10-15 မိနစ် (အခြေခံအဆောက်အအုံကို တည်ဆောက်ပေးသည်)
+- `azd deploy`: 2-5 မိနစ် (ကုဒ်သာ)
 
 ---
 
-**Q: အင်ဖရားစထက် စံနမူနာများကို ကိုယ်ပိုင်ပြင်ဆင်နိုင်မလား?**
+**မေး: အခြေခံအဆောက်အအုံ template များကို စိတ်ကြိုက်ပြင်ဆင်နိုင်သလား?**
 
-A: ဟုတ်ပါသည်! `infra/` အောက်ရှိ Bicep ဖိုင်များကို ပြင်ဆင်ပါ:
+ဖြေ: ရပါတယ်! ရှိ `infra/`:
+
 ```bash
-# azd init ပြီးနောက်
+# After azd init
 cd infra/
-code main.bicep  # VS Code တွင် တည်းဖြတ်ပါ
+code main.bicep  # Edit in VS Code
 
-# ပြင်ဆင်ချက်များကို ကြိုတင်ကြည့်ရှုပါ
+# Preview changes
 azd provision --preview
 
-# ပြင်ဆင်ချက်များကို အကောင်အထည်ဖော်ပါ
+# Apply changes
 azd provision
 ```
 
-**အကြံပြုချက်:** သေးငယ်စွာ စတင်ပါ - ပထမဦးဆုံး SKU များကို ပြောင်းပါ:
+**အကြံပြုချက်:** အနည်းငယ်စီ ပြောင်းလဲပါ - SKU များကို အရင်ပြောင်းပါ။
 ```bicep
 // infra/main.bicep
 sku: {
@@ -1035,49 +1052,51 @@ sku: {
 
 ---
 
-**Q: AZD က ဖန်တီးထားသော အရာအားလုံးကို ဘယ်လို ဖျက်မလဲ?**
+**မေး: AZD ဖန်တီးထားသမျှကို ဘယ်လိုဖျက်ရမလဲ?**
 
-A: အမိန့် တစ်ခုဖြင့် အရင်းအမြစ်အားလုံးကို ဖျက်မည်:
+ဖြေ: ကွန်မန်းတစ်ခုတည်းဖြင့် ရင်းမြစ်အားလုံးကို ဖယ်ရှားနိုင်သည်။
+
 ```bash
 azd down --force --purge
 
-# ဤသည် အောက်ပါအရာများကို ဖျက်ပစ်မည်:
-# - Azure အရင်းအမြစ်အားလုံး
-# - အရင်းအမြစ်အုပ်စု
-# - ဒေသခံ ပတ်ဝန်းကျင် အခြေအနေ
-# - ကက်ရှ်ထားသော တပ်ဆင်မှု ဒေတာ
+# This deletes:
+# - Azure resources/resource groups discovered for the selected environment
+# - Supported soft-deleted resources, if purge protection allows
+# Local .azure files remain; shared/external resources may remain too.
 ```
 
-**ဤအတိုင်း အခါများတွင် အမြဲ ပြုလုပ်ပါ:**
-- စံနမူနာ စမ်းသပ်မှု ပြီးဆုံးသည့်အခါ
-- အခြား ပရောဂျက်သို့ ပြောင်းရွှေ့လျှင်
-- အသစ်စတင်လိုသော အခါ
+**အောက်ပါအခြေအနေများတွင် အမြဲလုပ်ဆောင်ပါ:**
+- template တစ်ခုကို စမ်းသပ်ပြီးသောအခါ
+- အခြားပရောဂျက်သို့ ပြောင်းသောအခါ
+- အစကနေ ပြန်စလိုသောအခါ
 
-**ကုန်ကျစရိတ် လျော့နည်းမှု:** မသုံးသော အရင်းအမြစ်များကို ဖျက်ခြင်း = $0 ကျသင့်မည်
+**ကုန်ကျစရိတ် စစ်ဆေးရန်:** Azure တွင် ဖျက်ခြင်းကို အတည်ပြုပြီး ကျန်ရှိနေသော/မျှဝေသုံးစွဲသည့် ရင်းမြစ်များကို စစ်ဆေးပါ။ ယခင်က ဖြစ်ပေါ်ပြီးသော ကုန်ကျစရိတ်များ ဆက်လက်အကျုံးဝင်သည်။
 
 ---
 
-**Q: Azure Portal မှာ မဖြစ်မနေ အမှားအားဖြင့် အရင်းအမြစ်များကို ဖျက်လိုက်ရင် ဘာဖြစ်မလဲ?**
+**မေး: Azure Portal တွင် ရင်းမြစ်များကို မတော်တဆ ဖျက်မိလျှင် ဘာဖြစ်မလဲ?**
 
-A: AZD အခြေအနေ သာမန်သဘော မတူညီနိုင်သည်။ သန့်ရှင်းသော စတင်မှု နည်းလမ်း:
+ဖြေ: AZD အခြေအနေသည် လက်ရှိအခြေအနေနှင့် ကွဲလွဲသွားနိုင်သည်။ အစအဆုံး ပြန်စရန် နည်းလမ်း။
+
 ```bash
-# 1. ဒေသခံ အခြေအနေ ဖယ်ရှားပါ
+# 1. Delete remaining resources only if that is your intent
 azd down --force --purge
 
-# 2. အသစ်စတင်ပါ
+# 2. Start fresh
 azd up
 
-# အခြားရွေးချယ်စရာ: AZD ကို တွေ့ရှိပြီး ပြင်ဆင်စေပါ
-azd provision  # မရှိသေးသော အရင်းအမြစ်များကို ဖန်တီးမည်
+# Alternative: Let AZD detect and fix
+azd provision  # Will create missing resources
 ```
 
 ---
 
 ### အဆင့်မြင့် မေးခွန်းများ
 
-**Q: CI/CD pipeline များတွင် AZD ကို အသုံးပြုနိုင်ပါသလား?**
+**မေး: CI/CD pipeline များတွင် AZD ကို အသုံးပြုနိုင်သလား?**
 
-A: ဟုတ်တယ်! GitHub Actions ဥပမာ:
+ဖြေ: ရပါတယ်! GitHub Actions ဥပမာ။
+
 ```yaml
 # .github/workflows/deploy.yml
 name: Deploy with AZD
@@ -1090,7 +1109,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       
       - name: Install azd
         run: curl -fsSL https://aka.ms/install-azd.sh | bash
@@ -1103,98 +1122,100 @@ jobs:
             --tenant-id ${{ secrets.AZURE_TENANT_ID }}
       
       - name: Deploy
+        env:
+          AZURE_ENV_NAME: dev
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: azd up --no-prompt
 ```
 
 ---
 
-**Q: လျှို့ဝှက် အချက်အလက်နှင့် အရေးကြီး ဒေတာများကို ဘယ်လို ကိုင်တွယ်ရမလဲ?**
+**မေး: လျှို့ဝှက်ချက်များနှင့် အရေးကြီးသော ဒေတာများကို ဘယ်လိုကိုင်တွယ်ရမလဲ?**
 
-A: AZD သည် Azure Key Vault နှင့် အလိုအလွှာ ပေါင်းစည်းထားသည်:
+ဖြေ: Key Vault ကို တိတိကျကျ အသုံးပြုပါ။ `azd env set` သည် သာမန်တန်ဖိုးများကို စက်တွင်းပတ်ဝန်းကျင်ဖိုင်သို့ ရေးသားသည်။ Vault တစ်ခုကို အလိုအလျောက် ဖန်တီးခြင်း၊ အခန်းကဏ္ဍများ သတ်မှတ်ခြင်း သို့မဟုတ် သင့်အက်ပ်ထဲသို့ လျှို့ဝှက်ချက်များ ထည့်သွင်းပေးခြင်း မလုပ်ပါ။
+
 ```bash
-# လျှို့ဝှက်ချက်များကို ကုဒ်ထဲမဟုတ်ဘဲ Key Vault ထဲတွင် သိမ်းဆည်းထားသည်
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)"
-
-# AZD သည် အလိုအလျောက်:
-# 1. Key Vault ကို ဖန်တီးသည်
-# 2. လျှို့ဝှက်ချက်ကို သိမ်းဆည်းသည်
-# 3. Managed Identity မှတဆင့် အက်ပ်အား ဝင်ရောက်ခွင့်ပေးသည်
-# 4. အလုပ်ဆောင်ရာအချိန်တွင် ထည့်သွင်းပေးသည်
+# Interactive: create/select a Key Vault secret and save its reference
+azd env set-secret DATABASE_PASSWORD
 ```
 
-**မထည့်သွင်းရသောအရာများ:**
-- `.azure/` ဖိုလ်ဒါ (ပတ်ဝန်းကျင် ဒေတာများ ပါဝင်သည်)
-- `.env` ဖိုင်များ (ဒေသတွင်း လျှို့ဝှက်အချက်အလက်များ)
+သင့်တွင် သင့်လျော်သော Vault ခွင့်ပြုချက်များ ရှိရမည်။ သင့်အခြေခံအဆောက်အအုံ/အက်ပ်သည် လျှို့ဝှက်ချက်ကို အသုံးပြုမည့်အရာနှင့် ချိတ်ဆက်ပေးပြီး runtime identity ကို အသုံးပြုခွင့်ပေးရပါမည်။ ဖြေရှင်းပြီးသား လျှို့ဝှက်ချက်တန်ဖိုးများကို မှတ်တမ်းများတွင် မဖော်ပြပါနှင့်။
+
+**ဘယ်တော့မှ commit မလုပ်ပါနှင့်:**
+- `.azure/` ဖိုဒါတွင် (ပတ်ဝန်းကျင် ဒေတာ ပါဝင်သည်)
+- `.env` ဖိုင်များ (စက်တွင်း လျှို့ဝှက်ချက်များ)
 - ချိတ်ဆက်မှု စာကြောင်းများ
 
 ---
 
-**Q: နေရာအများသို့ တင်ချင်ရင် ပြုလုပ်နိုင်မလား?**
+**မေး: ဒေသအများအပြားသို့ ဖြန့်ကျက်နိုင်သလား?**
 
-A: ဟုတ်ပါသည်၊ တစ်ဧရိယာတစ်ခုချင်းစီအတွက် ပတ်ဝန်းကျင်ကို ဖန်တီးပါ:
+ဖြေ: ရပါတယ်၊ ဒေသတစ်ခုစီအတွက် ပတ်ဝန်းကျင်တစ်ခု ဖန်တီးပါ။
+
 ```bash
-# အမေရိကန် အရှေ့ ပတ်ဝန်းကျင်
+# East US environment
 azd env new prod-eastus
 azd env set AZURE_LOCATION eastus
 azd up
 
-# ဥရောပ အနောက် ပတ်ဝန်းကျင်
+# West Europe environment
 azd env new prod-westeurope
 azd env set AZURE_LOCATION westeurope
 azd up
 
-# ပတ်ဝန်းကျင်တိုင်း သီးခြား လွတ်လပ်သည်
+# Each environment is independent
 azd env list
 ```
 
-တကယ့် multi-region အက်ပ်များအတွက် Bicep စံနမူနာများကို တပြိုင်နက် မျိုးနယ်အများသို့ တင်ရန် အတွက် ကိုယ်ပိုင် ပြင်ဆင်ပါ
+ဒေသအများအပြားတွင် အမှန်တကယ် အလုပ်လုပ်သော အက်ပ်များအတွက်၊ ဒေသများစွာသို့ တစ်ပြိုင်နက် ဖြန့်ကျက်ရန် Bicep template များကို စိတ်ကြိုက်ပြင်ဆင်ပါ။
 
 ---
 
-**Q: ရပ်တန့်နေပါက အကူအညီကို ဘယ်မှာ ရနိုင်မလဲ?**
+**မေး: အခက်အခဲကြုံရလျှင် ဘယ်နေရာမှာ အကူအညီရနိုင်သလဲ?**
 
-1. **AZD အချက်အလက်စာတမ်း:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
-2. **GitHub Issues:** https://github.com/Azure/azure-dev/issues
+1. **AZD စာရွက်စာတမ်းများ:** https://learn.microsoft.com/azure/developer/azure-developer-cli/
+2. **GitHub ပြဿနာများ:** https://github.com/Azure/azure-dev/issues
 3. **Discord:** [Azure Discord](https://discord.gg/microsoft-azure) - #azure-developer-cli ချန်နယ်
 4. **Stack Overflow:** Tag `azure-developer-cli`
-5. **ဤ သင်တန်း:** [ပြဿနာဖြေရှင်း လမ်းညွှန်](../chapter-07-troubleshooting/common-issues.md)
+5. **ဤသင်တန်း:** [ပြဿနာဖြေရှင်းရေး လမ်းညွှန်](../chapter-07-troubleshooting/common-issues.md)
 
-**အကြံပြုချက်:** မေးခွန်းမမေးမီ အောက်ပါကို 실행ပါ:
+**အသုံးဝင်သော အကြံပြုချက်:** မေးခွန်းမမေးမီ အောက်ပါအတိုင်း လုပ်ဆောင်ပါ။
 ```bash
-azd show       # လက်ရှိ အခြေအနေကို ပြသည်
-azd version    # သင့်ဗားရှင်းကို ပြသည်
+azd show       # Shows current state
+azd version    # Shows your version
 ```
-ဤ အချက်အလက်များကို မေးခွန်းထဲသို့ ထည့်သွင်းပါ၊ အကူအညီ မြန်ဆန်စေရန်။
+အကူအညီကို ပိုမြန်မြန်ရရန် သင့်မေးခွန်းတွင် ဤအချက်အလက်ကို ထည့်ပါ။
 
 ---
 
-## 🎓 နောက်တစ်ဆင့်
+## 🎓 နောက်တစ်ဆင့်က ဘာလဲ။
 
-ယခု သင်သည် AZD အခြေခံများကို နားလည်ပါပြီ။ သင့်လမ်းကို ရွေးချယ်ပါ:
+ယခု သင်သည် AZD အခြေခံများကို နားလည်ပြီဖြစ်သည်။ သင့်လမ်းကြောင်းကို ရွေးပါ။
 
-### 🎯 စတင်သူများအတွက်:
-1. **နောက်တစ်ခု:** [တပ်ဆင်ခြင်းနှင့် စတင်ပြင်ဆင်ခြင်း](installation.md) - သင့်စက်တွင် AZD ကို တပ်ဆင်ပါ
-2. **ထို့နောက်:** [သင့်၏ ပထမ ပရောဂျက်](first-project.md) - သင့် ပထမအက်ပ်ကို ထည့်သွင်းပါ
-3. **လေ့ကျင့်မှု:** ဤ သင်ခန်းစာရှိ လေ့ကျင့်ခန်း 3 ခုအားလုံးကို ပြီးမြောက်ပါ
+### 🎯 အစပြုသူများအတွက်။
+1. **နောက်တစ်ဆင့်:** [ထည့်သွင်းခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း](installation.md) - သင့်စက်တွင် AZD ကို ထည့်သွင်းပါ
+2. **ထို့နောက်:** [သင့်ပထမဆုံး ပရောဂျက်](first-project.md) - သင့်ပထမဆုံး အက်ပ်ကို ဖြန့်ကျက်ပါ
+3. **လေ့ကျင့်ပါ:** ဤသင်ခန်းစာရှိ လေ့ကျင့်ခန်း 3 ခုလုံးကို ပြီးအောင်လုပ်ပါ
 
-### 🚀 AI ဖွံ့ဖြိုးရေးသူများအတွက်:
-1. **ဖြတ်သန်းသွားရန်:** [အခန်း 2: AI-အခြေခံ ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
-2. **ဖြန့်ချိရန်:** `azd init --template get-started-with-ai-chat` ဖြင့် စတင်ပါ
-3. **လေ့လာရန်:** တင်ချိသည့်အတွင်း ဆောက်လုပ်ပြီး လေ့လာပါ
+### 🚀 AI Developer များအတွက်။
+1. **ကျော်ပြီး သွားပါ:** [အခန်း 2: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
+2. **ဖြန့်ကျက်ပါ:** ဗလာဖြစ်နေသော ပရောဂျက်ဖိုဒါတွင် ဤအရာဖြင့် စတင်ပါ `azd init --template get-started-with-ai-chat .`
+3. **လေ့လာပါ:** ဖြန့်ကျက်ရင်း တည်ဆောက်ပါ
 
-### 🏗️ အတွေ့အကြုံရှိ ဖွံ့ဖြိုးရေးသူများအတွက်:
-1. **ပြန်လည်ဆန်းစစ်ရန်:** [ဖွဲ့စည်းမှု လမ်းညွှန်](configuration.md) - တိုးတက်သော ဆက်တင်များ
-2. **ရှာဖွေရန်:** [အင်ဖရားစထက်ကို ကုဒ်အဖြစ်](../chapter-04-infrastructure/provisioning.md) - Bicep အတွင်း အနက်ရှိုင်းစွာ
-3. **တည်ဆောက်ရန်:** သင့် stack အတွက် ကိုယ်ပိုင် စံနမူနာများ ဖန်တီးပါ
+### 🏗️ အတွေ့အကြုံရှိသော Developer များအတွက်။
+1. **ပြန်လည်သုံးသပ်ပါ:** [ဖွဲ့စည်းမှု လမ်းညွှန်](../chapter-03-configuration/configuration.md) - အဆင့်မြင့် ဆက်တင်များ
+2. **လေ့လာကြည့်ပါ:** [ကုဒ်ဖြင့် အခြေခံအဆောက်အအုံ စီမံခန့်ခွဲခြင်း](../chapter-04-infrastructure/provisioning.md) - Bicep ကို အသေးစိတ် လေ့လာပါ
+3. **တည်ဆောက်ပါ:** သင့်နည်းပညာစုအတွက် စိတ်ကြိုက် template များ ဖန်တီးပါ
 
 ---
 
-**အခန်း လမ်းညွှန်မှု:**
-- **📚 သင်တန်း မူလစာမျက်နှာ**: [AZD စတင်သူများ](../../README.md)
-- **📖 လက်ရှိ အခန်း**: အခန်း 1 - အခြေခံနှင့် အလျင်မြန် စတင်ခြင်း  
-- **⬅️ အရင်အခန်း**: [သင်တန်း အကျဉ်းချုံး](../../README.md#-chapter-1-foundation--quick-start)
-- **➡️ နောက်တစ်ခု**: [တပ်ဆင်ခြင်းနှင့် စတင်ပြင်ဆင်ခြင်း](installation.md)
-- **🚀 နောက်အခန်း**: [အခန်း 2: AI-အခြေခံ ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းများအကြား သွားလာရန်:**
+- **📚 သင်တန်း ပင်မစာမျက်နှာ**: [အစပြုသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း 1 - အခြေခံနှင့် အမြန်စတင်ခြင်း  
+- **⬅️ ယခင်**: [သင်တန်း အကျဉ်းချုပ်](../../README.md#-chapter-1-foundation--quick-start)
+- **➡️ နောက်**: [ထည့်သွင်းခြင်းနှင့် စနစ်ထည့်သွင်းခြင်း](installation.md)
+- **🚀 နောက်အခန်း**: [အခန်း 2: AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

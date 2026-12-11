@@ -1,6 +1,7 @@
-# 6. Membongkar Infrastruktur
+# 6. Nyahperuntukkan Infrastruktur
 
-!!! tip "PADA AKHIR MODUL INI ANDA AKAN BOLEH"
+> [!TIP]
+> **PADA AKHIR MODUL INI, ANDA AKAN DAPAT:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -11,9 +12,10 @@
 
 ## Latihan Bonus
 
-Sebelum kita membongkar projek, luangkan beberapa minit untuk melakukan penerokaan terbuka.
+Sebelum kita meruntuhkan projek, luangkan beberapa minit untuk meneroka secara terbuka.
 
-!!! info "Cuba Petunjuk Penerokaan Ini"
+> [!NOTE]
+> **Cuba Soalan Penerokaan Ini**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Sebelum kita membongkar projek, luangkan beberapa minit untuk melakukan peneroka
 
 ---
 
-## Nyahperuntukan Infra
+## Nyahperuntukkan Infrastruktur
 
-!!! warning "Jika anda juga telah menyelesaikan latihan ejen yang dihoskan GA"
+> [!WARNING]
+> **Jika anda juga telah menyelesaikan latihan ejen yang dihoskan GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Membongkar infrastruktur semudah:
+1. Meruntuhkan infrastruktur semudah:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Sahkan persekitaran yang dipilih dan semak sumber yang akan dipadamkan. Ini membuang sumber Azure dan boleh memusnahkan data. Simpan arahan pengesahan untuk aliran pembelajaran ini. Setelah selesai anda akan melihat output yang serupa dengan:
+1. Sahkan persekitaran yang dipilih dan semak sumber yang akan dipadamkan. Tindakan ini mengalih keluar sumber Azure dan boleh memusnahkan data. Kekalkan arahan pengesahan untuk aliran kerja pembelajaran ini. Setelah selesai, anda akan melihat output yang serupa dengan:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Sebelum kita membongkar projek, luangkan beberapa minit untuk melakukan peneroka
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Sahkan pemadaman dalam portal dan periksa sumber di luar skop penyebaran. Laporan kos dan kemas kini kuota mungkin tertangguh. Konfigurasi `.azure` tempatan kekal kecuali anda keluarkan secara eksplisit.
+1. Sahkan pemadaman dalam portal dan semak sumber yang berada di luar skop penggunaan. Pelaporan kos dan kemas kini kuota mungkin mengambil masa. Tempatan `.azure` konfigurasi kekal melainkan anda mengalih keluarnya secara jelas.
 
-1. `azd down --purge` juga meminta pemadaman kekal bagi sumber yang disokong yang dipadam secara lembut. Gunakan hanya apabila pemulihan tidak diperlukan dan anda faham polisi penahanan/perlindungan pembersihan. Ia tidak menjamin pelepasan kuota serta-merta.
+1. `azd down --purge` juga meminta pemadaman kekal bagi sumber yang disokong yang telah dipadam secara lembut. Gunakannya hanya jika pemulihan tidak diperlukan dan anda memahami dasar pengekalan/dan perlindungan pemusnahan. Tindakan ini tidak menjamin kuota dilepaskan serta-merta.
 
-1. Jangan pasang semula hanya untuk mengesahkan pembersihan. `azd up` sengaja kemudian boleh mencipta semula sumber menggunakan input tempatan yang tinggal, dan akan dikenakan caj sekali lagi. Kemas kini model biasanya menggunakan perubahan penyediaan yang disokong, bukan pembongkaran.
+1. Jangan gunakan semula infrastruktur hanya untuk mengesahkan pembersihan. Tindakan yang disengajakan kemudian `azd up` boleh mencipta semula sumber menggunakan input setempat yang masih ada, dan menyebabkan caj dikenakan semula. Kemas kini model biasanya menggunakan perubahan peruntukan yang disokong, bukannya meruntuhkan infrastruktur.
 
 ---
 

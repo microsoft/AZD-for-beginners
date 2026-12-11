@@ -1,111 +1,113 @@
-# Multi-Agent Coordination Patterns
+# பல முகவர் ஒருங்கிணைப்பு வடிவங்கள்
 
-⏱️ **Estimated Time**: 60-75 minutes | 💰 **Estimated Cost**: ~$100-300/month | ⭐ **Complexity**: Advanced
+⏱️ **மதிப்பிடப்பட்ட நேரம்**: படிக்க 60-75 நிமிடங்கள்; செயல்படுத்த பல மணி நேரம் | 💰 **மதிப்பிடப்பட்ட செலவு**: பணிச்சுமையைப் பொறுத்தது | ⭐ **சிக்கல்தன்மை**: மேம்பட்டது
 
-**📚 Learning Path:**
-- ← Previous: [Capacity Planning](capacity-planning.md) - Resource sizing and scaling strategies
-- 🎯 **You Are Here**: Multi-Agent Coordination Patterns (Orchestration, communication, state management)
-- → Next: [SKU Selection](sku-selection.md) - Choosing the right Azure services
-- 🏠 [Course Home](../../README.md)
+**📚 கற்றல் பாதை:**
+- ← முந்தையது: [திறன் திட்டமிடல்](capacity-planning.md) - வள அளவிடுதல் மற்றும் அளவிடுதல் உத்திகள்
+- 🎯 **நீங்கள் இங்கே உள்ளீர்கள்**: பல முகவர் ஒருங்கிணைப்பு வடிவங்கள் (ஒழுங்கமைப்பு, தகவல்தொடர்பு, நிலை மேலாண்மை)
+- → அடுத்து: [SKU தேர்வு](sku-selection.md) - சரியான Azure சேவைகளைத் தேர்ந்தெடுத்தல்
+- 🏠 [பாடநெறி முகப்பு](../../README.md)
 
 ---
 
-## What You'll Learn
+## நீங்கள் என்ன கற்றுக்கொள்வீர்கள்
 
-By completing this lesson, you will:
-- Understand **multi-agent architecture** patterns and when to use them
-- Implement **orchestration patterns** (centralized, decentralized, hierarchical)
-- Design **agent communication** strategies (synchronous, asynchronous, event-driven)
-- Manage **shared state** across distributed agents
-- Deploy **multi-agent systems** on Azure with AZD
-- Apply **coordination patterns** for real-world AI scenarios
-- Monitor and debug distributed agent systems
+இந்தப் பாடத்தை முடிப்பதன் மூலம், நீங்கள்:
+- புரிந்துகொள்வீர்கள் **பல முகவர் கட்டமைப்பு** வடிவங்களையும் அவற்றைப் பயன்படுத்த வேண்டிய சூழல்களையும்
+- செயல்படுத்துவீர்கள் **ஒழுங்கமைப்பு வடிவங்களை** (மையப்படுத்தப்பட்ட, பரவலாக்கப்பட்ட, படிநிலை)
+- வடிவமைப்பீர்கள் **முகவர் தகவல்தொடர்பு** உத்திகளை (ஒத்திசைவான, ஒத்திசைவற்ற, நிகழ்வு-உந்துதல்)
+- நிர்வகிப்பீர்கள் **பகிரப்பட்ட நிலையை** விநியோகிக்கப்பட்ட முகவர்கள் முழுவதும்
+- பயன்படுத்துவீர்கள் **பல முகவர் அமைப்புகளை** AZD மூலம் Azure-இல்
+- பயன்படுத்துவீர்கள் **ஒருங்கிணைப்பு வடிவங்களை** நிஜ உலக AI சூழல்களுக்கு
+- விநியோகிக்கப்பட்ட முகவர் அமைப்புகளைக் கண்காணித்து பிழைத்திருத்தம் செய்வீர்கள்
 
-## Why Multi-Agent Coordination Matters
+## பல முகவர் ஒருங்கிணைப்பு ஏன் முக்கியம்
 
-### The Evolution: From Single Agent to Multi-Agent
+### பரிணாமம்: ஒற்றை முகவரிலிருந்து பல முகவர்களுக்கு
 
-**Single Agent (Simple):**
+**ஒற்றை முகவர் (எளிமையானது):**
 ```
 User → Agent → Response
 ```
-- ✅ Easy to understand and implement
-- ✅ Fast for simple tasks
-- ❌ Limited by single model's capabilities
-- ❌ Cannot parallelize complex tasks
-- ❌ No specialization
+- ✅ புரிந்துகொண்டு செயல்படுத்த எளிது
+- ✅ எளிய பணிகளுக்கு வேகமானது
+- ❌ ஒற்றை மாதிரியின் திறன்களால் வரையறுக்கப்படுகிறது
+- ❌ சிக்கலான பணிகளை இணையாகச் செய்ய முடியாது
+- ❌ சிறப்புத் திறன்கள் இல்லை
 
-**Multi-Agent System (Advanced):**
+**பல முகவர் அமைப்பு (மேம்பட்டது):**
 ```mermaid
 graph TD
-    Orchestrator[ஒழுங்குபடுத்தி] --> Agent1[ஏஜென்ட்1<br/>திட்டம்]
-    Orchestrator --> Agent2[ஏஜென்ட்2<br/>குறியீடு]
-    Orchestrator --> Agent3[ஏஜென்ட்3<br/>மீளாய்வு]
-```- ✅ Specialized agents for specific tasks
-- ✅ Parallel execution for speed
-- ✅ Modular and maintainable
-- ✅ Better at complex workflows
-- ⚠️ Requires coordination logic
+    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>Plan]
+    Orchestrator --> Agent2[Agent2<br/>Code]
+    Orchestrator --> Agent3[Agent3<br/>Review]
+```
+- ✅ குறிப்பிட்ட பணிகளுக்கான சிறப்பு முகவர்கள்
+- ✅ வேகத்திற்காக இணைச் செயலாக்கம்
+- ✅ மாடுலர்; பராமரிக்க எளிது
+- ✅ சிக்கலான பணிச்சுற்றுகளில் சிறப்பாகச் செயல்படும்
+- ⚠️ ஒருங்கிணைப்பு தர்க்கம் தேவை
 
-**Analogy**: Single agent is like one person doing all tasks. Multi-agent is like a team where each member has specialized skills (researcher, coder, reviewer, writer) working together.
+**ஒப்புமை**: ஒற்றை முகவர் என்பது எல்லாப் பணிகளையும் செய்யும் ஒருவரைப் போன்றது. பல முகவர் அமைப்பு என்பது ஒவ்வொரு உறுப்பினருக்கும் தனித்திறன்கள் உள்ள குழுவைப் போன்றது (ஆராய்ச்சியாளர், குறியீட்டாளர், மதிப்பாய்வாளர், எழுத்தாளர்) இணைந்து செயல்படுகிறார்கள்.
 
 ---
 
-## Core Coordination Patterns
+## முக்கிய ஒருங்கிணைப்பு வடிவங்கள்
 
-### Pattern 1: Sequential Coordination (Chain of Responsibility)
+### வடிவம் 1: தொடர்ச்சியான ஒருங்கிணைப்பு (பொறுப்புச் சங்கிலி)
 
-**When to use**: Tasks must complete in specific order, each agent builds on previous output.
+**எப்போது பயன்படுத்துவது**: பணிகள் குறிப்பிட்ட வரிசையில் முடிக்கப்பட வேண்டும்; ஒவ்வொரு முகவரும் முந்தைய வெளியீட்டின் அடிப்படையில் செயல்பட வேண்டும்.
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Orchestrator
-    participant Agent1 as ஆராய்ச்சி முகவர்
-    participant Agent2 as எழுத்தாளர் முகவர்
-    participant Agent3 as திருத்தி முகவர்
+    participant Agent1 as Research Agent
+    participant Agent2 as Writer Agent
+    participant Agent3 as Editor Agent
     
-    User->>Orchestrator: "ஏ.ஐ. பற்றி கட்டுரை எழுதவும்"
-    Orchestrator->>Agent1: தலைப்பை ஆராயுங்கள்
-    Agent1-->>Orchestrator: ஆராய்ச்சி முடிவுகள்
-    Orchestrator->>Agent2: வரைவு எழுதவும் (ஆராய்ச்சியை பயன்படுத்தி)
-    Agent2-->>Orchestrator: வரைவு கட்டுரை
-    Orchestrator->>Agent3: திருத்தவும் மற்றும் மேம்படுத்தவும்
-    Agent3-->>Orchestrator: இறுதி கட்டுரை
-    Orchestrator-->>User: மெருகூட்டப்பட்ட கட்டுரை
+    User->>Orchestrator: "Write article about AI"
+    Orchestrator->>Agent1: Research topic
+    Agent1-->>Orchestrator: Research results
+    Orchestrator->>Agent2: Write draft (using research)
+    Agent2-->>Orchestrator: Draft article
+    Orchestrator->>Agent3: Edit and improve
+    Agent3-->>Orchestrator: Final article
+    Orchestrator-->>User: Polished article
     
-    Note over User,Agent3: வரிசை: ஒவ்வொரு படியும் முந்தையதை காத்திருக்கும்
-```}
-**Benefits:**
-- ✅ Clear data flow
-- ✅ Easy to debug
-- ✅ Predictable execution order
+    Note over User,Agent3: Sequential: Each step waits for previous
+```
 
-**Limitations:**
-- ❌ Slower (no parallelism)
-- ❌ One failure blocks entire chain
-- ❌ Cannot handle interdependent tasks
+**நன்மைகள்:**
+- ✅ தெளிவான தரவு ஓட்டம்
+- ✅ பிழைத்திருத்தம் எளிது
+- ✅ கணிக்கக்கூடிய செயலாக்க வரிசை
 
-**Example Use Cases:**
-- Content creation pipeline (research → write → edit → publish)
-- Code generation (plan → implement → test → deploy)
-- Report generation (data collection → analysis → visualization → summary)
+**வரம்புகள்:**
+- ❌ மெதுவானது (இணைச் செயலாக்கம் இல்லை)
+- ❌ ஒரு தோல்வி முழுச் சங்கிலியையும் தடுக்கிறது
+- ❌ ஒன்றையொன்று சார்ந்த பணிகளைக் கையாள முடியாது
+
+**பயன்பாட்டு எடுத்துக்காட்டுகள்:**
+- உள்ளடக்க உருவாக்கப் பணிச்சுற்று (ஆராய்ச்சி → எழுதுதல் → திருத்துதல் → வெளியிடுதல்)
+- குறியீடு உருவாக்கம் (திட்டமிடுதல் → செயல்படுத்துதல் → சோதித்தல் → வெளியிடுதல்)
+- அறிக்கை உருவாக்கம் (தரவு சேகரிப்பு → பகுப்பாய்வு → காட்சிப்படுத்தல் → சுருக்கம்)
 
 ---
 
-### Pattern 2: Parallel Coordination (Fan-Out/Fan-In)
+### வடிவம் 2: இணை ஒருங்கிணைப்பு (பல முனைகளுக்குப் பிரித்தல்/முடிவுகளை ஒன்றிணைத்தல்)
 
-**When to use**: Independent tasks can run simultaneously, results combined at the end.
+**எப்போது பயன்படுத்துவது**: சுயாதீனமான பணிகளை ஒரே நேரத்தில் இயக்கி, இறுதியில் முடிவுகளை ஒன்றிணைக்கலாம்.
 
 ```mermaid
 graph TB
-    User[பயனர் கோரிக்கை]
-    Orchestrator[ஒழுங்குபடுத்துநர்]
-    Agent1[பகுப்பாய்வு முகவர்]
-    Agent2[ஆய்வு முகவர்]
-    Agent3[தரவு முகவர்]
-    Aggregator[முடிவு ஒருங்கிணைப்பாளர்]
-    Response[கலந்த பதில்]
+    User[User Request]
+    Orchestrator[Orchestrator]
+    Agent1[Analysis Agent]
+    Agent2[Research Agent]
+    Agent3[Data Agent]
+    Aggregator[Result Aggregator]
+    Response[Combined Response]
     
     User --> Orchestrator
     Orchestrator --> Agent1
@@ -119,36 +121,37 @@ graph TB
     style Orchestrator fill:#2196F3,stroke:#1976D2,stroke-width:3px,color:#fff
     style Aggregator fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**Benefits:**
-- ✅ Fast (parallel execution)
-- ✅ Fault-tolerant (partial results acceptable)
-- ✅ Scales horizontally
 
-**Limitations:**
-- ⚠️ Results may arrive out-of-order
-- ⚠️ Need aggregation logic
-- ⚠️ Complex state management
+**நன்மைகள்:**
+- ✅ வேகமானது (இணைச் செயலாக்கம்)
+- ✅ கோளாறு-தாங்கும் திறன் கொண்டது (பகுதி முடிவுகள் ஏற்றுக்கொள்ளத்தக்கவை)
+- ✅ கிடைமட்டமாக அளவிடக்கூடியது
 
-**Example Use Cases:**
-- Multi-source data gathering (APIs + databases + web scraping)
-- Competitive analysis (multiple models generate solutions, best selected)
-- Translation services (translate to multiple languages simultaneously)
+**வரம்புகள்:**
+- ⚠️ முடிவுகள் வரிசை மாறி வரலாம்
+- ⚠️ ஒருங்கிணைப்பு தர்க்கம் தேவை
+- ⚠️ சிக்கலான நிலை மேலாண்மை
+
+**பயன்பாட்டு எடுத்துக்காட்டுகள்:**
+- பல மூலங்களிலிருந்து தரவு திரட்டல் (API-கள் + தரவுத்தளங்கள் + வலைத் தரவு சேகரிப்பு)
+- போட்டித்திறன் பகுப்பாய்வு (பல மாதிரிகள் தீர்வுகளை உருவாக்கி, சிறந்தது தேர்ந்தெடுக்கப்படும்)
+- மொழிபெயர்ப்பு சேவைகள் (பல மொழிகளுக்கு ஒரே நேரத்தில் மொழிபெயர்த்தல்)
 
 ---
 
-### Pattern 3: Hierarchical Coordination (Manager-Worker)
+### வடிவம் 3: படிநிலை ஒருங்கிணைப்பு (மேலாளர்-பணியாளர்)
 
-**When to use**: Complex workflows with sub-tasks, delegation needed.
+**எப்போது பயன்படுத்துவது**: துணைப் பணிகளைக் கொண்ட சிக்கலான பணிச்சுற்றுகளில் பணிகளை ஒப்படைக்க வேண்டியிருக்கும்.
 
 ```mermaid
 graph TB
-    Master[மாஸ்டர் ஒர்கஸ்ட்ரேட்டர்]
-    Manager1[ஆய்வு மேலாளர்]
-    Manager2[உள்ளடக்கம் மேலாளர்]
-    W1[வெப் ஸ்க்ரேப்பர்]
-    W2[காகித பகுப்பாய்வாளர்]
-    W3[எழுத்தாளர்]
-    W4[தொகுப்பாளர்]
+    Master[Master Orchestrator]
+    Manager1[Research Manager]
+    Manager2[Content Manager]
+    W1[Web Scraper]
+    W2[Paper Analyzer]
+    W3[Writer]
+    W4[Editor]
     
     Master --> Manager1
     Master --> Manager2
@@ -161,75 +164,77 @@ graph TB
     style Manager1 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style Manager2 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
 ```
-**Benefits:**
-- ✅ Handles complex workflows
-- ✅ Modular and maintainable
-- ✅ Clear responsibility boundaries
 
-**Limitations:**
-- ⚠️ More complex architecture
-- ⚠️ Higher latency (multiple coordination layers)
-- ⚠️ Requires sophisticated orchestration
+**நன்மைகள்:**
+- ✅ சிக்கலான பணிச்சுற்றுகளைக் கையாளும்
+- ✅ மாடுலர்; பராமரிக்க எளிது
+- ✅ பொறுப்புகளின் எல்லைகள் தெளிவானவை
 
-**Example Use Cases:**
-- Enterprise document processing (classify → route → process → archive)
-- Multi-stage data pipelines (ingest → clean → transform → analyze → report)
-- Complex automation workflows (planning → resource allocation → execution → monitoring)
+**வரம்புகள்:**
+- ⚠️ மேலும் சிக்கலான கட்டமைப்பு
+- ⚠️ அதிக தாமதம் (பல ஒருங்கிணைப்பு அடுக்குகள்)
+- ⚠️ அதிநவீன ஒழுங்கமைப்பு தேவை
+
+**பயன்பாட்டு எடுத்துக்காட்டுகள்:**
+- நிறுவன ஆவணச் செயலாக்கம் (வகைப்படுத்துதல் → வழிமாற்றுதல் → செயலாக்கம் → காப்பகப்படுத்துதல்)
+- பல-நிலை தரவுப் பணிச்சுற்றுகள் (உள்வாங்குதல் → சுத்தம் செய்தல் → உருமாற்றுதல் → பகுப்பாய்வு → அறிக்கை)
+- சிக்கலான தானியக்கப் பணிச்சுற்றுகள் (திட்டமிடுதல் → வள ஒதுக்கீடு → செயலாக்கம் → கண்காணிப்பு)
 
 ---
 
-### Pattern 4: Event-Driven Coordination (Publish-Subscribe)
+### வடிவம் 4: நிகழ்வு-உந்துதல் ஒருங்கிணைப்பு (வெளியீட்டாளர்-சந்தாதாரர்)
 
-**When to use**: Agents need to react to events, loose coupling desired.
+**எப்போது பயன்படுத்துவது**: முகவர்கள் நிகழ்வுகளுக்குப் பதிலளிக்க வேண்டியிருக்கும்; தளர்வான இணைப்பு விரும்பத்தக்கது.
 
 ```mermaid
 sequenceDiagram
-    participant Agent1 as தரவு திரட்டியாளர்
-    participant EventBus as Azure சேவை பஸ்
-    participant Agent2 as பகுப்பாய்வாளர்
-    participant Agent3 as அறிவிப்பாளர்
-    participant Agent4 as ஆர்கைவர்
+    participant Agent1 as Data Collector
+    participant EventBus as Azure Service Bus
+    participant Agent2 as Analyzer
+    participant Agent3 as Notifier
+    participant Agent4 as Archiver
     
-    Agent1->>EventBus: "தரவு பெற்றது" நிகழ்வை வெளியிடு
-    EventBus->>Agent2: சந்தா எடு: தரவை பகுப்பாய்வு செய்
-    EventBus->>Agent3: சந்தா எடு: அறிவிப்பை அனுப்பு
-    EventBus->>Agent4: சந்தா எடு: தரவை காப்பு செய்
+    Agent1->>EventBus: Publish "DataReceived" event
+    EventBus->>Agent2: Subscribe: Analyze data
+    EventBus->>Agent3: Subscribe: Send notification
+    EventBus->>Agent4: Subscribe: Archive data
     
-    Note over Agent1,Agent4: அனைத்து சந்தாதாரர்கள் தனித்தனியாக செயலாக்கப்படுகின்றனர்
+    Note over Agent1,Agent4: All subscribers process independently
     
-    Agent2->>EventBus: "பகுப்பாய்வு முடிந்தது" நிகழ்வை வெளியிடு
-    EventBus->>Agent3: சந்தா எடு: பகுப்பாய்வு அறிக்கையை அனுப்பு
+    Agent2->>EventBus: Publish "AnalysisComplete" event
+    EventBus->>Agent3: Subscribe: Send analysis report
 ```
-**Benefits:**
-- ✅ Loose coupling between agents
-- ✅ Easy to add new agents (just subscribe)
-- ✅ Asynchronous processing
-- ✅ Resilient (message persistence)
 
-**Limitations:**
-- ⚠️ Eventual consistency
-- ⚠️ Complex debugging
-- ⚠️ Message ordering challenges
+**நன்மைகள்:**
+- ✅ முகவர்களுக்கு இடையே தளர்வான இணைப்பு
+- ✅ புதிய முகவர்களைச் சேர்ப்பது எளிது (சந்தா செய்தாலே போதும்)
+- ✅ ஒத்திசைவற்ற செயலாக்கம்
+- ✅ மீள்திறன் கொண்டது (செய்தி நிலைத்தன்மை)
 
-**Example Use Cases:**
-- Real-time monitoring systems (alerts, dashboards, logs)
-- Multi-channel notifications (email, SMS, push, Slack)
-- Data processing pipelines (multiple consumers of same data)
+**வரம்புகள்:**
+- ⚠️ இறுதியில் ஒத்திசைவு ஏற்படும்
+- ⚠️ பிழைத்திருத்தம் சிக்கலானது
+- ⚠️ செய்தி வரிசைப்படுத்தல் சவால்கள்
+
+**பயன்பாட்டு எடுத்துக்காட்டுகள்:**
+- நிகழ்நேரக் கண்காணிப்பு அமைப்புகள் (எச்சரிக்கைகள், டாஷ்போர்டுகள், பதிவுகள்)
+- பல-வழி அறிவிப்புகள் (மின்னஞ்சல், SMS, புஷ், Slack)
+- தரவு செயலாக்கப் பணிச்சுற்றுகள் (ஒரே தரவைப் பயன்படுத்தும் பல நுகர்வோர்)
 
 ---
 
-### Pattern 5: Consensus-Based Coordination (Voting/Quorum)
+### வடிவம் 5: ஒருமித்த கருத்து அடிப்படையிலான ஒருங்கிணைப்பு (வாக்கெடுப்பு/குவாரம்)
 
-**When to use**: Need agreement from multiple agents before proceeding.
+**எப்போது பயன்படுத்துவது**: தொடர்வதற்கு முன் பல முகவர்களின் ஒப்புதல் தேவை.
 
 ```mermaid
 graph TB
-    Input[உள்ளீட்டு பணி]
-    Agent1[ஏஜென்ட் 1: gpt-4.1]
-    Agent2[ஏஜென்ட் 2: Claude]
-    Agent3[ஏஜென்ட் 3: Gemini]
-    Voter[ஒற்றுமை வாக்காளர்]
-    Output[ஒப்புக்கொள்ளப்பட்ட வெளியீடு]
+    Input[Input Task]
+    Agent1[Agent 1: gpt-4.1]
+    Agent2[Agent 2: Claude]
+    Agent3[Agent 3: Gemini]
+    Voter[Consensus Voter]
+    Output[Agreed Output]
     
     Input --> Agent1
     Input --> Agent2
@@ -241,42 +246,43 @@ graph TB
     
     style Voter fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
 ```
-**Benefits:**
-- ✅ Higher accuracy (multiple opinions)
-- ✅ Fault-tolerant (minority failures acceptable)
-- ✅ Quality assurance built-in
 
-**Limitations:**
-- ❌ Expensive (multiple model calls)
-- ❌ Slower (waiting for all agents)
-- ⚠️ Conflict resolution needed
+**நன்மைகள்:**
+- ✅ அதிக துல்லியம் (பல கருத்துகள்)
+- ✅ கோளாறு-தாங்கும் திறன் கொண்டது (சிறுபான்மைத் தோல்விகள் ஏற்றுக்கொள்ளத்தக்கவை)
+- ✅ தர உறுதி உள்ளமைக்கப்பட்டது
 
-**Example Use Cases:**
-- Content moderation (multiple models review content)
-- Code review (multiple linters/analyzers)
-- Medical diagnosis (multiple AI models, expert validation)
+**வரம்புகள்:**
+- ❌ செலவு அதிகம் (பல மாதிரி அழைப்புகள்)
+- ❌ மெதுவானது (எல்லா முகவர்களுக்காகவும் காத்திருத்தல்)
+- ⚠️ முரண்பாடுகளைத் தீர்க்க வேண்டும்
+
+**பயன்பாட்டு எடுத்துக்காட்டுகள்:**
+- உள்ளடக்கத் தணிக்கை (பல மாதிரிகள் உள்ளடக்கத்தை மதிப்பாய்வு செய்கின்றன)
+- குறியீடு மதிப்பாய்வு (பல லிண்டர்கள்/பகுப்பாய்விகள்)
+- மருத்துவ நோயறிதல் (பல AI மாதிரிகள், நிபுணர் சரிபார்ப்பு)
 
 ---
 
-## Architecture Overview
+## கட்டமைப்பு மேலோட்டம்
 
-### Complete Multi-Agent System on Azure
+### Azure-இல் முழுமையான பல முகவர் அமைப்பு
 
 ```mermaid
 graph TB
-    User[பயனர்/API கிளையன்ட்]
-    APIM[Azure API மேலாண்மை]
-    Orchestrator[ஒர்கஸ்ட்ரேட்டர் சேவை<br/>கொண்டெய்னர் செயலி]
-    ServiceBus[Azure சேவை பஸ்<br/>இவேன்ட் ஹப்]
+    User[User/API Client]
+    APIM[Azure API Management]
+    Orchestrator[Orchestrator Service<br/>Container App]
+    ServiceBus[Azure Service Bus<br/>Queues / Topics]
     
-    Agent1[ஆராய்ச்சி முகவர்<br/>கொண்டெய்னர் செயலி]
-    Agent2[எழுத்தாளர் முகவர்<br/>கொண்டெய்னர் செயலி]
-    Agent3[பகுப்பாய்வு முகவர்<br/>கொண்டெய்னர் செயலி]
-    Agent4[பரிசீலகர் முகவர்<br/>கொண்டெய்னர் செயலி]
+    Agent1[Research Agent<br/>Container App]
+    Agent2[Writer Agent<br/>Container App]
+    Agent3[Analyst Agent<br/>Container App]
+    Agent4[Reviewer Agent<br/>Container App]
     
-    CosmosDB[(Cosmos DB<br/>பகிரப்பட்ட நிலை)]
-    Storage[Azure சேமிப்பு<br/>அர்டிஃபாக்டுகள்]
-    AppInsights[அப்ளிகேஷன் இன்சைட்ஸ்<br/>கண்காணிப்பு]
+    CosmosDB[(Cosmos DB<br/>Shared State)]
+    Storage[Azure Storage<br/>Artifacts]
+    AppInsights[Application Insights<br/>Monitoring]
     
     User --> APIM
     APIM --> Orchestrator
@@ -307,60 +313,69 @@ graph TB
     style ServiceBus fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style CosmosDB fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**Key Components:**
 
-| Component | Purpose | Azure Service |
+**முக்கிய கூறுகள்:**
+
+| கூறு | நோக்கம் | Azure சேவை |
 |-----------|---------|---------------|
-| **API Gateway** | Entry point, rate limiting, auth | API Management |
-| **Orchestrator** | Coordinates agent workflows | Container Apps |
-| **Message Queue** | Asynchronous communication | Service Bus / Event Hubs |
-| **Agents** | Specialized AI workers | Container Apps / Functions |
-| **State Store** | Shared state, task tracking | Cosmos DB |
-| **Artifact Storage** | Documents, results, logs | Blob Storage |
-| **Monitoring** | Distributed tracing, logs | Application Insights |
+| **API நுழைவாயில்** | நுழைவுப் புள்ளி, விகிதக் கட்டுப்பாடு, அங்கீகாரம் | API Management |
+| **ஒழுங்கமைப்பி** | முகவர் பணிச்சுற்றுகளை ஒருங்கிணைக்கிறது | Container Apps |
+| **செய்தி வரிசை** | ஒத்திசைவற்ற தகவல்தொடர்பு | Service Bus / Event Hubs |
+| **முகவர்கள்** | சிறப்புப் பெற்ற AI பணியாளர்கள் | Container Apps / Functions |
+| **நிலைச் சேமிப்பு** | பகிரப்பட்ட நிலை, பணி கண்காணிப்பு | Cosmos DB |
+| **கலைப்பொருள் சேமிப்பு** | ஆவணங்கள், முடிவுகள், பதிவுகள் | Blob Storage |
+| **கண்காணிப்பு** | விநியோகிக்கப்பட்ட தடமறிதல், பதிவுகள் | Application Insights |
+
+Service Bus வரிசைகள்/தலைப்புகள் மற்றும் Event Hubs ஆகியவை வெவ்வேறு விநியோக/மற்றும் நுகர்வு மாதிரிகளைக் கொண்ட வெவ்வேறு சேவைகள்; கீழுள்ள Service Bus பணியாளர் குறியீட்டுக்கு Event Hubs நேரடி மாற்றாகாது. இணைநிலை, நிலைத்திருக்கும் செய்திகள், மாதிரி வாக்கெடுப்பு ஆகியவை தனித்தனியாகக் கோளாறு-தாங்கும் திறனையோ அதிக துல்லியத்தையோ உறுதிசெய்யாது.
 
 ---
 
-## Prerequisites
+## முன்தேவைகள்
 
-### Required Tools
+### தேவையான கருவிகள்
 
 ```bash
-# Azure Developer CLI ஐ சரிபார்க்கவும்
+# Verify Azure Developer CLI
 azd version
-# ✅ எதிர்பார்க்கப்படுகிறது: azd பதிப்பு 1.0.0 அல்லது அதற்கு மேல்
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI ஐ சரிபார்க்கவும்
+# Verify Azure CLI
 az --version
-# ✅ எதிர்பார்க்கப்படுகிறது: azure-cli பதிப்பு 2.50.0 அல்லது அதற்கு மேல்
+# ✅ Expected: azure-cli 2.50.0 or higher
 
-# Docker (உள்ளூர் சோதனைக்காக) ஐ சரிபார்க்கவும்
+# Verify Docker (for local testing)
 docker --version
-# ✅ எதிர்பார்க்கப்படுகிறது: Docker பதிப்பு 20.10 அல்லது அதற்கு மேல்
+# ✅ Expected: Docker version 20.10 or higher
 ```
 
-### Azure Requirements
+### Azure தேவைகள்
 
-- Active Azure subscription
-- Permissions to create:
+- செயலில் உள்ள Azure சந்தா
+- பின்வருவனவற்றை உருவாக்குவதற்கான அனுமதிகள்:
   - Container Apps
-  - Service Bus namespaces
-  - Cosmos DB accounts
-  - Storage accounts
+  - Service Bus பெயரிடைவெளிகள்
+  - Cosmos DB கணக்குகள்
+  - சேமிப்பகக் கணக்குகள்
   - Application Insights
 
-### Knowledge Prerequisites
+### முன்தேவையான அறிவு
 
-You should have completed:
-- [Configuration Management](../chapter-03-configuration/configuration.md)
-- [Authentication & Security](../chapter-03-configuration/authsecurity.md)
-- [Microservices Example](../../../../examples/microservices)
+நீங்கள் பின்வருவனவற்றை முடித்திருக்க வேண்டும்:
+- [கட்டமைப்பு மேலாண்மை](../chapter-03-configuration/configuration.md)
+- [அங்கீகாரம் மற்றும் பாதுகாப்பு](../chapter-03-configuration/authsecurity.md)
+- [மைக்ரோசேவைகள் எடுத்துக்காட்டு](../../../../examples/microservices)
 
 ---
 
-## Implementation Guide
+## செயலாக்க வழிகாட்டி
 
-### Project Structure
+> **பயன்படுத்தக்கூடிய ஆய்வகமல்ல; வடிவமைப்பு துணுக்குகள்:** திட்டக் கோப்புறை அமைப்பும் `File:` கீழுள்ள பெயரிடல்களும் உங்கள் சொந்தத் திட்டத்தில் உருவாக்க வேண்டிய கோப்புகளை விவரிக்கின்றன; இந்தக் களஞ்சியத்தில் முழுமையான `multi-agent-system` பயன்பாடு இல்லை. விடுபட்டவற்றில் main/அளவுரு வார்ப்புருக்கள், Container Apps சூழல்/பதிவகம், Dockerfiles மற்றும் சார்பு பூட்டுக் கோப்புகள், Cosmos தரவுத்தள/கொள்கலன் அமைப்பு, மாதிரி வெளியீடுகள், அடையாள/பங்கு உள்ளமைவு, அளவிடுதல் விதிகள், இணை பணியாளர்கள்/வரிசைகள் ஆகியவை அடங்கும். இந்தத் துணுக்குகள் `azd init` இந்தக் கோப்புகளை உருவாக்கும் எனவோ `azd up` மாற்றமின்றிப் பயன்படுத்தி வெளியிடலாம் எனவோ எதிர்பார்க்க வேண்டாம். செயல்படுத்தக்கூடிய தொடக்கப் புள்ளிக்கு, இதை முடிக்கவும் [பல முகவர் அடிப்படைகள்](../chapter-05-multi-agent/multi-agent-basics.md).
+
+**இயக்கநேர முன்கணிப்புகள்:** Python 3.10+, `azure-servicebus`, `azure-cosmos`, `openai`, Flask, மற்றும் (கண்காணிப்புக்காக) `azure-monitor-opentelemetry`; ஒவ்வொரு சேவைப் படிமத்திலும் Python இறக்குமதிப் பாதையில் வைக்கவும். Cosmos `shared` கொள்கலன் ஏற்கெனவே பகிர்வு விசையுடன் இருக்க வேண்டும் `agent-state/tasks` . விசை அடிப்படையிலான இணைப்புகள் இந்தத் துணுக்குகளை எளிமையாக்குகின்றன; அவை தயாரிப்பு வழிகாட்டுதல் அல்ல: வரையறுக்கப்பட்ட Service Bus அனுமதிகளுடன் நிர்வகிக்கப்பட்ட அடையாளங்களை முன்னுரிமைப்படுத்தவும் `/id`; விசைகளை வெளியீடுகளிலோ பதிவுகளிலோ வெளிப்படுத்த வேண்டாம்./Cosmos/OpenAI தரவுத் தளப் பங்கு அனுமதிகள். விசைகளை வெளியீடுகளிலோ பதிவுகளிலோ வெளிப்படுத்த வேண்டாம்.
+
+Service Bus வழங்கல் **குறைந்தபட்சம் ஒருமுறை**. ஒவ்வொரு பணிக்கும் இட idempotency-ஐ நிலைத்துச் சேமிக்கவும் **மற்றும் படிநிலைக்கும்**, நம்பிக்கையூட்டும் ஒத்திசைவைப் பயன்படுத்தவும் (ETags) படிக்க/மாற்ற/எழுதும் நிலைக்காகவும், நீண்ட செயலாக்கத்தின்போது செய்திப் பூட்டுகளைப் புதுப்பிக்கவும். கீழுள்ள எளிய நிலை மேலாளர் தொடர்ச்சியான செயலாக்கத்திற்கு மட்டுமே; இந்தத் தயாரிப்பு உறுதிப்பாடுகளைச் செயல்படுத்தவில்லை.
+
+### திட்டக் கட்டமைப்பு
 
 ```
 multi-agent-system/
@@ -392,15 +407,15 @@ multi-agent-system/
 
 ---
 
-## Lesson 1: Sequential Coordination Pattern
+## பாடம் 1: தொடர்ச்சியான ஒருங்கிணைப்பு வடிவம்
 
-### Implementation: Content Creation Pipeline
+### செயலாக்கம்: உள்ளடக்க உருவாக்கப் பணிச்சுற்று
 
-Let's build a sequential pipeline: Research → Write → Edit → Publish
+தொடர்ச்சியான பணிச்சுற்றை வடிவமைப்போம்: ஆராய்ச்சி → எழுதுதல் → திருத்துதல். வெளியிடுதல் இந்த எடுத்துக்காட்டில் இல்லை.
 
-### 1. AZD Configuration
+### 1. AZD உள்ளமைவு
 
-**File: `azure.yaml`**
+**கோப்பு: `azure.yaml`**
 
 ```yaml
 name: content-pipeline
@@ -429,9 +444,9 @@ services:
     host: containerapp
 ```
 
-### 2. Infrastructure: Service Bus for Coordination
+### 2. உள்கட்டமைப்பு: ஒருங்கிணைப்புக்கான Service Bus
 
-**File: `infra/core/servicebus.bicep`**
+**கோப்பு: `infra/core/servicebus.bicep`**
 
 ```bicep
 param name string
@@ -483,16 +498,17 @@ resource editorQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'
 }
 
 output namespace string = serviceBusNamespace.name
-output connectionString string = listKeys('${serviceBusNamespace.id}/AuthorizationRules/RootManageSharedAccessKey', serviceBusNamespace.apiVersion).primaryConnectionString
+// Do not output RootManageSharedAccessKey. Resolve scoped credentials
+// securely or use managed identity in the application and scale rules.
 ```
 
-### 3. Shared State Manager
+### 3. பகிரப்பட்ட நிலை மேலாளர்
 
-**File: `src/shared/state_manager.py`**
+**கோப்பு: `src/shared/state_manager.py`**
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 class StateManager:
@@ -513,7 +529,7 @@ class StateManager:
             'type': task_type,
             'status': 'pending',
             'input': input_data,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'steps': []
         }
         self.container.create_item(task)
@@ -525,7 +541,7 @@ class StateManager:
         
         task['steps'].append({
             'name': step_name,
-            'completed_at': datetime.utcnow().isoformat(),
+            'completed_at': datetime.now(timezone.utc).isoformat(),
             'result': result
         })
         
@@ -537,7 +553,7 @@ class StateManager:
         task = self.container.read_item(task_id, partition_key=task_id)
         task['status'] = 'completed'
         task['result'] = final_result
-        task['completed_at'] = datetime.utcnow().isoformat()
+        task['completed_at'] = datetime.now(timezone.utc).isoformat()
         self.container.replace_item(task_id, task)
         return task
     
@@ -546,9 +562,9 @@ class StateManager:
         return self.container.read_item(task_id, partition_key=task_id)
 ```
 
-### 4. Orchestrator Service
+### 4. ஒழுங்கமைப்பி சேவை
 
-**File: `src/orchestrator/app.py`**
+**கோப்பு: `src/orchestrator/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
@@ -561,7 +577,7 @@ from shared.state_manager import StateManager
 app = Flask(__name__)
 state_manager = StateManager()
 
-# சர்வீஸ் பஸ் இணைப்பு
+# Service Bus connection
 servicebus_connection_str = os.environ['SERVICEBUS_CONNECTION_STRING']
 servicebus_client = ServiceBusClient.from_connection_string(servicebus_connection_str)
 
@@ -572,15 +588,15 @@ def health():
 @app.route('/create-content', methods=['POST'])
 def create_content():
     """
-    Sequential workflow: Research → Write → Edit → Publish
+    Sequential workflow: Research → Write → Edit (returns a draft; no publishing)
     """
-    data = request.json
+    data = request.get_json(silent=True) or {}
     topic = data.get('topic')
     
     if not topic:
         return jsonify({'error': 'Topic required'}), 400
     
-    # நிலை சேமிப்பகத்தில் ஒரு பணியை உருவாக்கு
+    # Create task in state store
     task_id = str(uuid.uuid4())
     task = state_manager.create_task(
         task_id=task_id,
@@ -588,13 +604,13 @@ def create_content():
         input_data={'topic': topic}
     )
     
-    # ஆராய்ச்சி முகவருக்கு செய்தி அனுப்பு (முதல் படி)
+    # Send message to research agent (first step)
     sender = servicebus_client.get_queue_sender('research-tasks')
     message = ServiceBusMessage(
         body=json.dumps({
             'task_id': task_id,
             'topic': topic,
-            'next_queue': 'writer-tasks'  # முடிவுகளை எங்கு அனுப்ப வேண்டும்
+            'next_queue': 'writer-tasks'  # Where to send results
         }),
         content_type='application/json'
     )
@@ -606,7 +622,7 @@ def create_content():
         'task_id': task_id,
         'status': 'started',
         'workflow': 'sequential',
-        'steps': ['research', 'write', 'edit', 'publish'],
+        'steps': ['research', 'write', 'edit'],
         'message': 'Content creation pipeline initiated'
     }), 202
 
@@ -623,9 +639,9 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
 ```
 
-### 5. Research Agent
+### 5. ஆராய்ச்சி முகவர்
 
-**File: `src/agents/research/app.py`**
+**கோப்பு: `src/agents/research/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
@@ -635,7 +651,7 @@ import os
 import time
 from shared.state_manager import StateManager
 
-# கிளையன்டுகளை ஆரம்பிக்கவும்
+# Initialize clients
 state_manager = StateManager()
 servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
@@ -643,7 +659,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -655,9 +671,9 @@ def process_research_task(message_data):
     
     print(f"🔬 Researching: {topic}")
     
-    # ஆராய்ச்சிக்காக Microsoft Foundry மாடல்களை அழைக்கவும்
+    # Call Microsoft Foundry Models for research
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a research assistant. Provide comprehensive research on the given topic."},
             {"role": "user", "content": f"Research this topic thoroughly: {topic}"}
@@ -667,14 +683,14 @@ def process_research_task(message_data):
     
     research_results = response.choices[0].message.content
     
-    # நிலையை புதுப்பிக்கவும்
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='research',
         result={'research': research_results}
     )
     
-    # அடுத்த ஏஜெண்ட் (எழுத்தாளர்)க்கு அனுப்பவும்
+    # Send to next agent (writer)
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -713,9 +729,9 @@ if __name__ == '__main__':
     main()
 ```
 
-### 6. Writer Agent
+### 6. எழுத்தாளர் முகவர்
 
-**File: `src/agents/writer/app.py`**
+**கோப்பு: `src/agents/writer/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
@@ -731,7 +747,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -744,9 +760,9 @@ def process_writing_task(message_data):
     
     print(f"✍️ Writing article: {topic}")
     
-    # Microsoft Foundry Models-ஐ அழைத்து கட்டுரை எழுதவும்
+    # Call Microsoft Foundry Models to write article
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a professional writer. Write engaging, well-structured articles."},
             {"role": "user", "content": f"Based on this research:\n\n{research}\n\nWrite a comprehensive article about: {topic}"}
@@ -756,14 +772,14 @@ def process_writing_task(message_data):
     
     article_draft = response.choices[0].message.content
     
-    # நிலையை புதுப்பிக்கவும்
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='writing',
         result={'draft': article_draft}
     )
     
-    # எடிட்டருக்கு அனுப்பவும்
+    # Send to editor
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -801,9 +817,9 @@ if __name__ == '__main__':
     main()
 ```
 
-### 7. Editor Agent
+### 7. திருத்துநர் முகவர்
 
-**File: `src/agents/editor/app.py`**
+**கோப்பு: `src/agents/editor/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient
@@ -819,7 +835,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -831,9 +847,9 @@ def process_editing_task(message_data):
     
     print(f"📝 Editing article: {topic}")
     
-    # Microsoft Foundry Models-ஐ திருத்தத்திற்காக அழைக்கவும்
+    # Call Microsoft Foundry Models to edit
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are an expert editor. Improve grammar, clarity, and structure."},
             {"role": "user", "content": f"Edit and improve this article:\n\n{draft}"}
@@ -843,7 +859,7 @@ def process_editing_task(message_data):
     
     final_article = response.choices[0].message.content
     
-    # பணியை முடிக்கப்பட்டதாக குறிக்கவும்
+    # Mark task as complete
     state_manager.complete_task(
         task_id=task_id,
         final_result={
@@ -877,49 +893,50 @@ if __name__ == '__main__':
     main()
 ```
 
-### 8. Deploy and Test
+### 8. வெளியிட்டு சோதிக்கவும்
+
+இந்தக் கட்டளைகள் பொருந்தும் **விடுபட்ட திட்டக் கோப்புகளை நீங்கள் செயல்படுத்திய பின்னரே**. Foundry முகவரை ஊடாடும் முறையில் தொடங்குவது தனியான பணிச்சுற்று; இது இந்த Service Bus வடிவமைப்பை உருவாக்காது.
 
 ```bash
-# விருப்பம் A: வார்ப்புரு அடிப்படையிலான நிறுவல்
-azd init
+# In your completed custom project
 azd up
 
-# விருப்பம் B: முகவர் மனிபெஸ்ட் அடிப்படையிலான நிறுவல் (விரிவாக்கம் தேவை)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Alternative in a SEPARATE empty folder (GA bundle workflow requires azd >= 1.37.0)
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> See [AZD AI CLI Commands](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for all `azd ai` flags and options.
+> பார்க்கவும் [AZD AI CLI கட்டளைகள்](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) அனைத்து `azd ai` குறியீடுகள் மற்றும் விருப்பங்களுக்கும்.
 
 ```bash
-# orchestrator URL ஐப் பெறவும்
+# Get orchestrator URL
 ORCHESTRATOR_URL=$(azd env get-values | grep ORCHESTRATOR_URL | cut -d '=' -f2 | tr -d '"')
 
-# உள்ளடக்கம் உருவாக்கவும்
+# Create content
 curl -X POST $ORCHESTRATOR_URL/create-content \
   -H "Content-Type: application/json" \
   -d '{"topic": "The Future of AI in Healthcare"}'
 ```
 
-**✅ Expected output:**
+**✅ எதிர்பார்க்கப்படும் வெளியீடு:**
 ```json
 {
   "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "status": "started",
   "workflow": "sequential",
-  "steps": ["research", "write", "edit", "publish"],
+  "steps": ["research", "write", "edit"],
   "message": "Content creation pipeline initiated"
 }
 ```
 
-**Check task progress:**
+**பணியின் முன்னேற்றத்தைச் சரிபார்க்கவும்:**
 ```bash
 TASK_ID="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ Expected output (completed):**
+**✅ எதிர்பார்க்கப்படும் வெளியீடு (முடிக்கப்பட்டது):**
 ```json
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -947,15 +964,15 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## Lesson 2: Parallel Coordination Pattern
+## பாடம் 2: இணை ஒருங்கிணைப்பு வடிவம்
 
-### Implementation: Multi-Source Research Aggregator
+### செயலாக்கம்: பல மூல ஆராய்ச்சி திரட்டல்
 
-Let's build a parallel system that gathers information from multiple sources simultaneously.
+பல மூலங்களிலிருந்து தகவல்களை ஒரே நேரத்தில் சேகரிக்கும் இணை அமைப்பை உருவாக்குவோம்.
 
-### Parallel Orchestrator
+### இணை ஒழுங்கமைப்பி
 
-**File: `src/orchestrator/parallel_workflow.py`**
+**கோப்பு: `src/orchestrator/parallel_workflow.py`**
 
 ```python
 from flask import Flask, request, jsonify
@@ -990,7 +1007,7 @@ def research_parallel():
         }
     )
     
-    # பகிர்தல்: அனைத்து முகவரிகளுக்கும் ஒரே நேரத்தில் அனுப்பு
+    # Fan-out: publish sequentially; workers may process concurrently.
     agents = [
         ('web-research-queue', 'web'),
         ('academic-research-queue', 'academic'),
@@ -1025,9 +1042,9 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
 ```
 
-### Aggregation Logic
+### ஒருங்கிணைப்பு தர்க்கம்
 
-**File: `src/agents/aggregator/app.py`**
+**கோப்பு: `src/agents/aggregator/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient
@@ -1041,9 +1058,10 @@ servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
 )
 
-# ஒவ்வொரு பணிக்கும் பெறுபேறுகளை கண்காணிக்க
-task_results = defaultdict(list)
-expected_agents = 4  # வலை, கல்வி, செய்தி, சமூக
+# Single-process demo only: not durable or shared across replicas.
+# Production: use durable unique (task_id, agent_type) result records.
+task_results = defaultdict(dict)
+expected_agents = 4  # web, academic, news, social
 
 def process_result(message_data):
     """Aggregate results from parallel agents"""
@@ -1051,29 +1069,29 @@ def process_result(message_data):
     agent_type = message_data['agent_type']
     result = message_data['result']
     
-    # முடிவை சேமிக்க
-    task_results[task_id].append({
+    # Store result
+    task_results[task_id][agent_type] = {
         'agent': agent_type,
         'data': result
-    })
+    }
     
     print(f"📊 Received result from {agent_type} agent ({len(task_results[task_id])}/{expected_agents})")
     
-    # அனைத்து ஏஜென்டுகளும் முடித்துள்ளனவா என்பதை சரிபார்க்க (fan-in)
+    # Check if all agents completed (fan-in)
     if len(task_results[task_id]) == expected_agents:
         print(f"✅ All agents completed for task {task_id}. Aggregating...")
         
-        # முடிவுகளை ஒன்றிணைக்க
+        # Combine results
         aggregated = {
             'query': message_data['query'],
-            'sources': task_results[task_id],
-            'summary': generate_summary(task_results[task_id])
+            'sources': list(task_results[task_id].values()),
+            'summary': generate_summary(list(task_results[task_id].values()))
         }
         
-        # முடிக்கப்பட்டதாக குறிக்க
+        # Mark complete
         state_manager.complete_task(task_id, aggregated)
         
-        # சுத்தம் செய்ய
+        # Clean up
         del task_results[task_id]
         
         print(f"✅ Aggregation complete for task {task_id}")
@@ -1105,129 +1123,94 @@ if __name__ == '__main__':
     main()
 ```
 
-**Benefits of Parallel Pattern:**
-- ⚡ **4x faster** (agents run simultaneously)
-- 🔄 **Fault-tolerant** (partial results acceptable)
-- 📈 **Scalable** (add more agents easily)
+**இணை வடிவத்தின் நன்மைகள்:**
+- ⚡ **சாத்தியமான குறைந்த தாமதம்** (மெதுவான பணியாளர் மற்றும் ஒருங்கிணைப்பு மேலதிகச் செலவால் வரையறுக்கப்படும்)
+- 🔄 **பகுதி முடிவுகளை ஆதரிக்கலாம்** வெளிப்படையான காலக்கெடு மற்றும் தோல்விக் கொள்கையுடன் (அடிப்படை திரட்டியில் செயல்படுத்தப்படவில்லை)
+- 📈 **அளவிடக்கூடியது** (மேலும் முகவர்களை எளிதாகச் சேர்க்கலாம்)
 
 ---
 
-## Practical Exercises
+## நடைமுறைப் பயிற்சிகள்
 
-### Exercise 1: Add Timeout Handling ⭐⭐ (Medium)
+### பயிற்சி 1: காலக்கெடு கையாளுதலைச் சேர்க்கவும் ⭐⭐ (நடுத்தரம்)
 
-**Goal**: Implement timeout logic so aggregator doesn't wait forever for slow agents.
+**இலக்கு**: மெதுவான முகவர்களுக்காகத் திரட்டி என்றென்றும் காத்திருக்காதபடி காலக்கெடு தர்க்கத்தைச் செயல்படுத்தவும்.
 
-**Steps**:
+**தொடக்கப் புள்ளி:** வரிசைப் பணியாளருடன் ஒருங்கிணைப்பதற்கு முன் இந்த உள்ளூர் காலக்கெடு உருவகப்படுத்தலை இயக்கவும். மற்றொரு செய்தி வரும்போது மட்டுமே சரிபார்க்கப்படும் காலக்கெடு, விடுபட்ட பணியாளர் எதையும் அனுப்பாவிட்டால் ஒருபோதும் செயல்படாது.
 
-1. **Add timeout tracking to aggregator:**
+**படிகள்**:
 
-```python
-from datetime import datetime, timedelta
-
-task_timeouts = {}  # task_id -> expiration_time
-
-def process_result(message_data):
-    task_id = message_data['task_id']
-    
-    # முதல் முடிவுக்கு நேர எல்லையை அமைக்கவும்
-    if task_id not in task_timeouts:
-        task_timeouts[task_id] = datetime.utcnow() + timedelta(seconds=30)
-    
-    task_results[task_id].append({
-        'agent': message_data['agent_type'],
-        'data': message_data['result']
-    })
-    
-    # முழுமையானதா அல்லது காலாவதி ஆனதா என்பதைச் சரிபார்க்கவும்
-    if len(task_results[task_id]) == expected_agents or \
-       datetime.utcnow() > task_timeouts[task_id]:
-        
-        print(f"📊 Aggregating with {len(task_results[task_id])}/{expected_agents} results")
-        
-        aggregated = {
-            'query': message_data['query'],
-            'sources': task_results[task_id],
-            'completed_agents': len(task_results[task_id]),
-            'timed_out': len(task_results[task_id]) < expected_agents
-        }
-        
-        state_manager.complete_task(task_id, aggregated)
-        
-        # சுத்திகரிப்பு
-        del task_results[task_id]
-        del task_timeouts[task_id]
-```
-
-2. **Test with artificial delays:**
+1. **திரட்டியில் காலக்கெடு கண்காணிப்பைச் சேர்க்கவும்:**
 
 ```python
-# ஒரு ஏஜென்டில், மெதுவாக செயல்படுவதைக் காட்ட தாமதத்தைச் சேர்க்கவும்
-import time
-time.sleep(35)  # 30-வினாடிகள் கால அவகாசத்தை மீறுகிறது
+import asyncio
+
+async def simulated_agent(name, delay):
+    await asyncio.sleep(delay)
+    return {'agent': name, 'result': 'done'}
+
+async def main():
+    tasks = [asyncio.create_task(simulated_agent(name, delay))
+             for name, delay in [('web', 0.1), ('academic', 0.2),
+                                 ('news', 0.3), ('social', 3)]]
+    done, pending = await asyncio.wait(tasks, timeout=1)
+    results = [task.result() for task in done]
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print({'completed_agents': len(results), 'timed_out': bool(pending)})
+    assert len(results) == 3 and pending
+
+asyncio.run(main())
 ```
 
-3. **Deploy and verify:**
+2. **எதிர்பார்க்கப்படும் வெளியீடு:**
+
+```text
+{'completed_agents': 3, 'timed_out': True}
+```
+
+3. **வரிசை அமைப்புடன் ஒருங்கிணைத்தல் (வடிவமைப்புப் பணி):** பணியை உருவாக்கும்போது அனுப்பல் காலக்கெடுவையும் எதிர்பார்க்கப்படும் முகவர்களையும் நிலைத்துச் சேமிக்கவும்; உள்வரும் முடிவுகளிலிருந்து சுயமாக அவ்வப்போது காலக்கெடுவைச் சரிபார்க்கவும்; பகுதி முடிவுகளை அணுவகமாக இறுதிப்படுத்தவும்; இறுதிப்படுத்தப்பட்ட பணிகளுக்கான தாமதமான/நகல் செய்திகளைப் புறக்கணிக்கவும். உள்ளூர் காலக்கெடு தொலைநிலைப் பணியாளர்களை ரத்து செய்யாது.
+
+நீங்கள் செயல்படுத்திய திட்டத்திற்கு மட்டும்:
 
 ```bash
 azd deploy aggregator
 
-# பணியை சமர்ப்பிக்கவும்
+# Submit task
 curl -X POST $ORCHESTRATOR_URL/research-parallel \
   -H "Content-Type: application/json" \
   -d '{"query": "AI safety research"}'
 
-# 30 விநாடிகள் கழித்து முடிவுகளை சரிபார்க்கவும்
+# Check results after 30 seconds
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ Success Criteria:**
-- ✅ Task completes after 30 seconds even if agents incomplete
-- ✅ Response indicates partial results (`"timed_out": true`)
-- ✅ Available results are returned (3 out of 4 agents)
+**✅ வெற்றிக்கான அளவுகோல்கள்:**
+- ✅ ஒரு முகவர் பணி முழுமையடையாவிட்டாலும், உள்ளூர் சோதனை ஒரு விநாடி காலக்கெடுவுக்குப் பிறகு திரும்பும்
+- ✅ பதில் பகுதி முடிவுகளைக் குறிக்கும் (`"timed_out": true`)
+- ✅ கிடைக்கக்கூடிய முடிவுகள் திருப்பியளிக்கப்படும் (4 முகவர்களில் 3 பேர்)
 
-**Time**: 20-25 minutes
+**நேரம்**: 20-25 நிமிடங்கள்
 
 ---
 
-### Exercise 2: Implement Retry Logic ⭐⭐⭐ (Advanced)
+### பயிற்சி 2: மீள்முயற்சி தர்க்கத்தைச் செயல்படுத்தவும் ⭐⭐⭐ (மேம்பட்டது)
 
-**Goal**: Retry failed agent tasks automatically before giving up.
+**இலக்கு**: கைவிடுவதற்கு முன் தோல்வியடைந்த முகவர் பணிகளைத் தானாக மீண்டும் முயற்சிக்கவும்.
 
-**Steps**:
+**படிகள்**:
 
-1. **Add retry tracking to orchestrator:**
+1. **தனிப்பயன் மீள்முயற்சி எண்ணிக்கைகளை மீண்டும் வரிசைப்படுத்துவதற்குப் பதிலாக Service Bus விநியோக எண்ணிக்கைகளைப் பயன்படுத்தவும்:**
 
 ```python
-from dataclasses import dataclass
-from typing import Dict
-
-@dataclass
-class RetryConfig:
-    max_retries: int = 3
-    backoff_seconds: int = 5
-
-retry_counts: Dict[str, int] = {}  # செய்தி_அடையாளம் -> மறுமுயற்சி_எண்ணிக்கை
-
-def send_with_retry(queue_name: str, message_data: dict, retry_config: RetryConfig):
-    """Send message with retry metadata"""
-    message_id = message_data.get('message_id', str(uuid.uuid4()))
-    message_data['message_id'] = message_id
-    message_data['retry_count'] = retry_counts.get(message_id, 0)
-    message_data['max_retries'] = retry_config.max_retries
-    
-    sender = servicebus_client.get_queue_sender(queue_name)
-    message = ServiceBusMessage(
-        body=json.dumps(message_data),
-        content_type='application/json',
-        message_id=message_id
-    )
-    
-    with sender:
-        sender.send_messages(message)
+import json
+import time
+# Integration fragment: use a live peek-lock ServiceBusReceiver.
+# Set queue maxDeliveryCount to 4 for one attempt + up to three retries.
 ```
 
-2. **Add retry handler to agents:**
+2. **முகவர்களில் மீள்முயற்சி கையாளியைக் சேர்க்கவும்:**
 
 ```python
 def process_with_retry(message, receiver, process_func):
@@ -1235,31 +1218,21 @@ def process_with_retry(message, receiver, process_func):
     try:
         message_data = json.loads(str(message))
         
-        # செய்தியை செயலாக்கவும்
+        # Process the message
         process_func(message_data)
         
-        # வெற்றி - முடிந்தது
+        # Success - complete
         receiver.complete_message(message)
         
     except Exception as e:
-        message_id = message.message_id
-        retry_count = message_data.get('retry_count', 0)
-        max_retries = message_data.get('max_retries', 3)
-        
-        if retry_count < max_retries:
-            # மீண்டும் முயற்சி: தற்போதையதை விட்டு, எண்ணிக்கையை ஒரு கட்ட உயர்த்தி மீண்டும் வரிசையில் சேர்க்கவும்
-            print(f"⚠️ Retry {retry_count + 1}/{max_retries} for message {message_id}")
-            
-            message_data['retry_count'] = retry_count + 1
-            
-            # அதே வரிசைக்கு தாமதத்துடன் திருப்பி அனுப்பவும்
-            time.sleep(5 * (retry_count + 1))  # மடங்கு அடைவான தாமதம்
-            send_with_retry(queue_name, message_data, RetryConfig())
-            
-            receiver.complete_message(message)  # மூலத்தை அகற்று
+        if message.delivery_count < 4:
+            # Bounded exponential delay: 5s, 10s, 20s.
+            # Renew the lock if processing + waiting can exceed its duration.
+            time.sleep(5 * 2 ** (message.delivery_count - 1))
+            receiver.abandon_message(message)
         else:
-            # அதிகபட்ச மீண்டும் முயற்சிகள் மீறியது - மரணக் கடித வரிசைக்கு நகர்த்தவும்
-            print(f"❌ Max retries exceeded for message {message_id}")
+            # Max retries exceeded - move to dead letter queue
+            print(f"❌ Max attempts exceeded for message {message.message_id}")
             receiver.dead_letter_message(
                 message,
                 reason="MaxRetriesExceeded",
@@ -1267,13 +1240,13 @@ def process_with_retry(message, receiver, process_func):
             )
 ```
 
-3. **Monitor dead letter queue:**
+3. **இறந்த-கடித வரிசையைக் கண்காணிக்கவும்:**
 
 ```python
 def monitor_dead_letters():
     """Check dead letter queue for failed messages"""
     receiver = servicebus_client.get_queue_receiver(
-        'research-queue',
+        'research-tasks',
         sub_queue='deadletter'
     )
     
@@ -1285,32 +1258,32 @@ def monitor_dead_letters():
             print(f"Description: {message.dead_letter_error_description}")
 ```
 
-**✅ Success Criteria:**
-- ✅ Failed tasks retry automatically (up to 3 times)
-- ✅ Exponential backoff between retries (5s, 10s, 15s)
-- ✅ After max retries, messages go to dead letter queue
-- ✅ Dead letter queue can be monitored and replayed
+**✅ வெற்றிக்கான அளவுகோல்கள்:**
+- ✅ தோல்வியடைந்த பணிகள் தானாக மீண்டும் முயற்சிக்கப்படும் (அதிகபட்சம் 3 முறை)
+- ✅ மீள்முயற்சிகளுக்கு இடையே அதிவேகப் பின்னடைவு (5s, 10s, 20s), தேவைப்படும் இடங்களில் செய்திப் பூட்டு புதுப்பித்தலுடன்
+- ✅ அதிகபட்ச மீள்முயற்சிகளுக்குப் பிறகு, செய்திகள் இறந்த-கடித வரிசைக்குச் செல்லும்
+- ✅ இறந்த-கடிதச் செய்திகளை ஆய்வு செய்யலாம்; மீண்டும் இயக்குவதற்கு தனியான idempotent மீட்புப் பணிச்சுற்று தேவை
 
-**Time**: 30-40 minutes
+**நேரம்**: 30-40 நிமிடங்கள்
 
 ---
 
-### Exercise 3: Implement Circuit Breaker ⭐⭐⭐ (Advanced)
+### பயிற்சி 3: சர்க்யூட் பிரேக்கரைச் செயல்படுத்தவும் ⭐⭐⭐ (மேம்பட்டது)
 
-**Goal**: Prevent cascading failures by stopping requests to failing agents.
+**இலக்கு**: தோல்வியடையும் முகவர்களுக்கான கோரிக்கைகளை நிறுத்தி, தொடர் தோல்விகளைத் தடுக்கவும்.
 
-**Steps**:
+**படிகள்**:
 
-1. **Create circuit breaker class:**
+1. **சர்க்யூட் பிரேக்கர் வகுப்பை உருவாக்கவும்:**
 
 ```python
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 class CircuitState(Enum):
-    CLOSED = "closed"      # சாதாரண செயல்பாடு
-    OPEN = "open"          # தோல்வியில் உள்ளது, கோரிக்கைகளை நிராகரிக்கவும்
-    HALF_OPEN = "half_open"  # மீண்டு உள்ளதா என்பதை சோதிக்கிறது
+    CLOSED = "closed"      # Normal operation
+    OPEN = "open"          # Failing, reject requests
+    HALF_OPEN = "half_open"  # Testing if recovered
 
 class CircuitBreaker:
     def __init__(self, failure_threshold=5, timeout_seconds=60):
@@ -1323,8 +1296,8 @@ class CircuitBreaker:
     def call(self, func):
         """Execute function with circuit breaker protection"""
         if self.state == CircuitState.OPEN:
-            # நேர எல்லை காலாவதானதா என்பதை சரிபார்க்கவும்
-            if datetime.utcnow() - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
+            # Check if timeout expired
+            if datetime.now(timezone.utc) - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
                 self.state = CircuitState.HALF_OPEN
                 print("🔄 Circuit breaker: HALF_OPEN (testing)")
             else:
@@ -1333,7 +1306,8 @@ class CircuitBreaker:
         try:
             result = func()
             
-            # வெற்றி
+            # Success
+            self.failure_count = 0 # Count consecutive failures only
             if self.state == CircuitState.HALF_OPEN:
                 self.state = CircuitState.CLOSED
                 self.failure_count = 0
@@ -1343,19 +1317,19 @@ class CircuitBreaker:
             
         except Exception as e:
             self.failure_count += 1
-            self.last_failure_time = datetime.utcnow()
+            self.last_failure_time = datetime.now(timezone.utc)
             
             if self.failure_count >= self.failure_threshold:
                 self.state = CircuitState.OPEN
                 print(f"🔴 Circuit breaker: OPEN (too many failures)")
             
-            raise e
+            raise
 ```
 
-2. **Apply to agent calls:**
+2. **முகவர் அழைப்புகளுக்குப் பயன்படுத்தவும்:**
 
 ```python
-# ஒழுங்குபடுத்தியில்
+# In orchestrator
 agent_circuits = {
     'web': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
     'academic': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
@@ -1371,89 +1345,89 @@ def send_to_agent(agent_type, message_data):
         circuit.call(lambda: send_message(agent_type, message_data))
     except Exception as e:
         print(f"⚠️ Skipping {agent_type} agent: {e}")
-        # மற்ற ஏஜென்ட்களுடன் தொடரவும்
+        # Continue with other agents
 ```
 
-3. **Test circuit breaker:**
+இந்த சர்க்யூட் பாதுகாப்பது **அனுப்பும் செயல்பாட்டை**, தொலைநிலைப் பணியாளரிடமிருந்து நிறைவு பெறுவதை அல்ல: ஒரு செய்தியை வெற்றிகரமாக வரிசையில் சேர்ப்பது, ஒரு முகவர் செயல்பாட்டில் இருக்கிறாரா என்பதைப் பற்றி எதையும் தெரிவிக்காது. `send_message` என்பது உங்கள் பயன்பாட்டின் அனுப்புநர் செயல்பாடாகும். செயலாக்க சர்க்யூட்டுகளுக்கு, கவனிக்கப்பட்ட பணி தோல்விகளை/நேரமுடிவுகளை நீடித்த ஒருங்கிணைப்பாளருக்கு வழங்குங்கள். இந்த நினைவக வகுப்பு ஒரு தனிக் கணினியில் இயங்கும் விளக்க உதாரணம் மட்டுமே; இது விநியோகிக்கப்பட்ட சர்க்யூட் பிரேக்கர் அல்ல.
 
-```bash
-# மீண்டும் மீண்டும் தோல்விகளை சிமுலேட் செய்யவும் (ஒரு ஏஜெண்டை நிறுத்தவும்)
-az containerapp stop --name web-research-agent --resource-group rg-agents
+3. **சர்க்யூட் பிரேக்கரை உள்ளூரில் சோதிக்கவும்:**
 
-# பல கோரிக்கைகள் அனுப்பவும்
-for i in {1..10}; do
-  curl -X POST $ORCHESTRATOR_URL/research-parallel \
-    -H "Content-Type: application/json" \
-    -d '{"query": "test query '$i'"}'
-  sleep 2
-done
-
-# லாக்களை சரிபார்க்கவும் - 5 தோல்விகளுக்குப் பிறகு சர்க்யூட் திறந்திருப்பதை காண வேண்டும்
-# Container App பதிவுகளுக்கு Azure CLI-ஐப் பயன்படுத்தவும்:
-az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 50
+```python
+# Run after the class definition; no Azure changes required.
+circuit = CircuitBreaker(failure_threshold=5, timeout_seconds=0)
+def fail():
+    raise RuntimeError("simulated failure")
+for _ in range(5):
+    try:
+        circuit.call(fail)
+    except RuntimeError:
+        pass
+assert circuit.state == CircuitState.OPEN
+assert circuit.call(lambda: "recovered") == "recovered"
+assert circuit.state == CircuitState.CLOSED
+print("Circuit breaker recovery verified")
 ```
 
-**✅ Success Criteria:**
-- ✅ After 5 failures, circuit opens (rejects requests)
-- ✅ After 60 seconds, circuit goes half-open (tests recovery)
-- ✅ Other agents continue working normally
-- ✅ Circuit closes automatically when agent recovers
+**✅ வெற்றிக்கான அளவுகோல்கள்:**
+- ✅ 5 தோல்விகளுக்குப் பிறகு, சர்க்யூட் திறக்கப்படும் (கோரிக்கைகளை நிராகரிக்கும்)
+- ✅ 60 விநாடிகளுக்குப் பிறகு, சர்க்யூட் அரை-திறந்த நிலைக்குச் செல்லும் (மீட்பைச் சோதிக்கும்)
+- ✅ பிற முகவர்கள் வழக்கம்போல் தொடர்ந்து செயல்படுவார்கள்
+- ✅ முகவர் மீண்டதும் சர்க்யூட் தானாக மூடப்படும்
 
-**Time**: 40-50 minutes
+**நேரம்**: 40-50 நிமிடங்கள்
 
 ---
 
-## Monitoring and Debugging
+## கண்காணிப்பும் பிழைத்திருத்தமும்
 
-### Distributed Tracing with Application Insights
+### Application Insights மூலம் விநியோகிக்கப்பட்ட தடமறிதல்
 
-**File: `src/shared/tracing.py`**
+**கோப்பு: `src/shared/tracing.py`**
 
 ```python
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import config_integration
-from opencensus.trace.tracer import Tracer
-from opencensus.trace.samplers import AlwaysOnSampler
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
-# டிரேசிங்கை அமைக்கவும்
-config_integration.trace_integrations(['requests', 'logging'])
-
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
-# டிரேசரை உருவாக்கவும்
-tracer = Tracer(
-    exporter=AzureExporter(connection_string=connection_string),
-    sampler=AlwaysOnSampler()
-)
+# Configure once per process. Message send/receive trace-context propagation
+# and agent attributes on exceptions need explicit instrumentation.
+if connection_string:
+    configure_azure_monitor(connection_string=connection_string, logger_name=__name__)
+tracer = trace.get_tracer(__name__)
 
-# லாக்கிங்கை அமைக்கவும்
+# Configure logging
 logger = logging.getLogger(__name__)
-logger.addHandler(AzureLogHandler(connection_string=connection_string))
 logger.setLevel(logging.INFO)
 
-def trace_agent_call(agent_name, task_id, operation):
+def trace_agent_call(agent_name, task_id, operation_name, operation):
     """Trace agent operations"""
-    with tracer.span(name=f'{agent_name}.{operation}') as span:
-        span.add_attribute('agent', agent_name)
-        span.add_attribute('task_id', task_id)
-        span.add_attribute('operation', operation)
+    with tracer.start_as_current_span(f'agent.{agent_name}.{operation_name}', kind=SpanKind.CLIENT) as span:
+        span.set_attribute('agent', agent_name)
+        span.set_attribute('task_id', task_id)
+        span.set_attribute('operation', operation_name)
         
         try:
             result = operation()
-            span.add_attribute('status', 'success')
+            span.set_attribute('status', 'success')
+            logger.info('Agent operation completed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             return result
         except Exception as e:
-            span.add_attribute('status', 'error')
-            span.add_attribute('error', str(e))
+            span.set_attribute('status', 'error')
+            logger.exception('Agent operation failed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             raise
 ```
 
-### Application Insights Queries
+### Application Insights வினவல்கள்
 
-**Track multi-agent workflows:**
+**பல-முகவர் பணிப்பாய்வுகளைக் கண்காணித்தல்:**
 
 ```kusto
 // Trace complete workflow for a task
@@ -1463,7 +1437,7 @@ traces
 | order by timestamp asc
 ```
 
-**Agent performance comparison:**
+**முகவர்களின் செயல்திறனை ஒப்பிடுதல்:**
 
 ```kusto
 // Compare agent execution times
@@ -1477,7 +1451,7 @@ dependencies
 | order by avg_duration desc
 ```
 
-**Failure analysis:**
+**தோல்விப் பகுப்பாய்வு:**
 
 ```kusto
 // Find which agents fail most
@@ -1492,24 +1466,26 @@ exceptions
 
 ---
 
-## Cost Analysis
+## செலவுப் பகுப்பாய்வு
 
-### Multi-Agent System Costs (Monthly Estimates)
+### பல-முகவர் அமைப்புகளின் செலவுகள் (மாதாந்திர மதிப்பீடுகள்)
 
-| Component | Configuration | Cost |
+இவை திட்டமிடலுக்கான தோராயமான மதிப்பீடுகள் மட்டுமே; மேற்கோள் விலைகள் அல்ல: கீழுள்ள மொத்தம் **$240-565/மாதத்திற்கு**. தற்போதைய பிராந்தியக் கட்டணங்கள், செயலில் உள்ள/செயலற்ற பிரதிப் பயன்பாட்டு நேரங்கள், உள்ளீட்டு/வெளியீட்டு டோக்கன் கலவை, சேமிப்பகம் மற்றும் தொலைஅளவீட்டைச் சரிபார்க்கவும். சர்வர்லெஸுக்கு முன்பதிவு செய்யப்பட்ட செயல்திறன் குறைந்தபட்சம் தேவையில்லை; ஆனால் கோரிக்கைகளுக்கும் சேமிப்பகத்திற்கும் கட்டணம் விதிக்கப்படும்.
+
+| கூறு | உள்ளமைவு | செலவு |
 |-----------|--------------|------|
-| **Orchestrator** | 1 Container App (1 vCPU, 2GB) | $30-50 |
-| **4 Agents** | 4 Container Apps (0.5 vCPU, 1GB each) | $60-120 |
-| **Service Bus** | Standard tier, 10M messages | $10-20 |
-| **Cosmos DB** | Serverless, 5GB storage, 1M RUs | $25-50 |
-| **Blob Storage** | 10GB storage, 100K operations | $5-10 |
-| **Application Insights** | 5GB ingestion | $10-15 |
-| **Microsoft Foundry Models** | gpt-4.1, 10M tokens | $100-300 |
-| **Total** | | **$240-565/month** |
+| **ஒருங்கிணைப்பாளர்** | 1 Container App (1 vCPU, 2GB) | $30-50 |
+| **4 முகவர்கள்** | 4 Container Apps (ஒவ்வொன்றும் 0.5 vCPU, 1GB) | $60-120 |
+| **Service Bus** | Standard அடுக்கு, 10M செய்திகள் | $10-20 |
+| **Cosmos DB** | சர்வர்லெஸ், 5GB சேமிப்பகம், 1M RUs | $25-50 |
+| **Blob Storage** | 10GB சேமிப்பகம், 100K செயல்பாடுகள் | $5-10 |
+| **Application Insights** | 5GB உட்செலுத்தல் | $10-15 |
+| **Microsoft Foundry Models** | gpt-4.1, 10M டோக்கன்கள் | $100-300 |
+| **மொத்தம்** | | **$240-565/மாதத்திற்கு** |
 
-### Cost Optimization Strategies
+### செலவைக் குறைக்கும் உத்திகள்
 
-1. **Use serverless where possible:**
+1. **முடிந்தவரை சர்வர்லெஸைப் பயன்படுத்துங்கள்:**
    ```bicep
    // Cosmos DB serverless (no minimum cost)
    properties: {
@@ -1518,135 +1494,135 @@ exceptions
    }
    ```
 
-2. **Scale agents to zero when idle:**
+2. **செயலற்றிருக்கும்போது முகவர்களின் எண்ணிக்கையை பூஜ்ஜியமாகக் குறையச் செய்யுங்கள்:**
    ```bicep
    scale: {
-     minReplicas: 0  // Scale to zero when no messages
+     minReplicas: 0  // Requires a Service Bus/KEDA scale rule to wake workers
      maxReplicas: 10
    }
    ```
 
-3. **Use batching for Service Bus:**
+3. **Service Bus-க்கு தொகுப்பாக்கத்தைப் பயன்படுத்துங்கள்:**
    ```python
-   # செய்திகளை தொகுதியாக அனுப்புங்கள் (குறைந்த செலவு)
+   # Send messages in batches (cheaper)
    sender.send_messages([message1, message2, message3])
    ```
 
-4. **Cache frequently used results:**
+4. **அடிக்கடி பயன்படுத்தப்படும் முடிவுகளைத் தேக்ககப்படுத்துங்கள்:**
    ```python
-   # Azure Cache for Redis-ஐ பயன்படுத்தவும்
+   # Use Azure Cache for Redis
    if cache.exists(query_hash):
        return cache.get(query_hash)
    ```
 
 ---
 
-## Best Practices
+## சிறந்த நடைமுறைகள்
 
-### ✅ DO:
+### ✅ செய்யவும்:
 
-1. **Use idempotent operations**
+1. **மீண்டும் இயக்கினாலும் ஒரே முடிவைத் தரும் செயல்பாடுகளைப் பயன்படுத்துங்கள்**
    ```python
-   # ஏஜென்ட் ஒரே செய்தியை பலமுறை பாதுகாப்பாக செயலாக்க முடியும்
+   # Pseudocode: implement a durable, atomic per-step deduplication claim.
    def process_task(task_id):
-       if state_manager.task_exists(task_id):
-           print(f"Task {task_id} already processed, skipping")
-           return
-       # பணியை செயலாக்க...
+       raise NotImplementedError("Claim (task_id, step) atomically, execute, persist outcome")
    ```
 
-2. **Implement comprehensive logging**
+2. **விரிவான பதிவேட்டைப் பயன்படுத்துங்கள்**
    ```python
    logger.info(f"Agent: {agent_name}, Task: {task_id}, Action: {action}")
    ```
 
-3. **Use correlation IDs**
+3. **தொடர்பு ID-களைப் பயன்படுத்துங்கள்**
    ```python
-   # task_id ஐ முழு வேலைநெறியில் கடத்தவும்
+   # Pass task_id through entire workflow
    message_data = {
-       'task_id': task_id,  # இணைப்புக் குறியீடு
+       'task_id': task_id,  # Correlation ID
        'timestamp': datetime.utcnow().isoformat()
    }
    ```
 
-4. **Set message TTL (time-to-live)**
+4. **செய்திகளுக்கு TTL அமைக்கவும் (வாழ்நாள்)**
    ```bicep
    properties: {
      defaultMessageTimeToLive: 'PT1H'  // 1 hour max
    }
    ```
 
-5. **Monitor dead letter queues**
+5. **இறந்த-கடித வரிசைகளைக் கண்காணிக்கவும்**
    ```python
-   # தோல்வியடைந்த செய்திகளின் வழக்கமான கண்காணிப்பு
+   # Regular monitoring of failed messages
    monitor_dead_letters()
    ```
 
-### ❌ DON'T:
+### ❌ செய்ய வேண்டாம்:
 
-1. **Don't create circular dependencies**
+1. **சுழல் சார்புகளை உருவாக்க வேண்டாம்**
    ```python
-   # ❌ தவறு: ஏஜென்ட் A → ஏஜென்ட் B → ஏஜென்ட் A (முடிவில்லா சுழற்சி)
-   # ✅ சிறந்தது: தெளிவான திசையிடப்பட்ட சுழற்சி இல்லாத வரைபடத்தை வரையறுக்கவும் (DAG)
+   # ❌ BAD: Agent A → Agent B → Agent A (infinite loop)
+   # ✅ GOOD: Define clear directed acyclic graph (DAG)
    ```
 
-2. **Don't block agent threads**
+2. **முகவர் த்ரெட்களைத் தடுக்க வேண்டாம்**
    ```python
-   # ❌ மோசம்: ஒத்திசையாக காத்திருதல்
+   # ❌ BAD: Synchronous wait
    while not task_complete:
        time.sleep(1)
    
-   # ✅ நல்லது: செய்தி வரிசை கால்பேக்குகளை பயன்படுத்தவும்
+   # ✅ GOOD: Use message queue callbacks
    ```
 
-3. **Don't ignore partial failures**
+3. **பகுதி தோல்விகளைப் புறக்கணிக்க வேண்டாம்**
    ```python
-   # ❌ மோசம்: ஒரு ஏஜெண்ட் தோல்வியடையும் போது முழு செயல்முறையை தோல்வியாக்குவது
-   # ✅ நல்லது: பிழை குறியீடுகளுடன் பகுதி முடிவுகளை வழங்குதல்
+   # ❌ BAD: Fail entire workflow if one agent fails
+   # ✅ GOOD: Return partial results with error indicators
    ```
 
-4. **முடிவற்ற மீண்டும் முயற்சிகளை பயன்படுத்த வேண்டாம்**
+4. **முடிவில்லா மறுமுயற்சிகளைப் பயன்படுத்த வேண்டாம்**
    ```python
-   # ❌ மோசம்: நிரந்தரமாக மீண்டும் முயற்சி செய்யும்
-   # ✅ நல்லது: max_retries = 3, பின்னர் dead-letter க்கு நகர்க்கப்படும்
+   # ❌ BAD: retry forever
+   # ✅ GOOD: max_retries = 3, then dead letter
    ```
 
 ---
 
-## பிரச்சனை தீர்க்கும் வழிகாட்டி
+## பிழைத்திருத்த வழிகாட்டி
 
-### பிரச்சனை: செய்திகள் வரிசையில் சிக்கியிருக்கின்றன
+### சிக்கல்: வரிசையில் செய்திகள் சிக்கியுள்ளன
 
 **அறிகுறிகள்:**
-- செய்திகள் வரிசையில் சேர்ந்து நிற்கின்றன
-- ஏஜெண்ட்கள் செயல்படவில்லை
-- பணியின் நிலை "pending"-இல் சிக்கியுள்ளது
+- வரிசையில் செய்திகள் குவிகின்றன
+- முகவர்கள் செயலாக்கவில்லை
+- பணியின் நிலை "நிலுவையில்" என்று சிக்கியுள்ளது
 
-**பரிசோதனை:**
+**காரணம் கண்டறிதல்:**
 ```bash
-# வரிசை ஆழத்தை சரிபார்க்கவும்
+# Check queue depth
 az servicebus queue show \
+  --resource-group "$RG_NAME" \
   --namespace-name mybus \
   --name research-tasks \
   --query "countDetails"
 
-# Azure CLI பயன்படுத்தி ஏஜென்ட் பதிவுகளை சரிபார்க்கவும்
+# Check agent logs using Azure CLI
 az containerapp logs show --name research-agent --resource-group $RG_NAME --tail 50
 ```
 
 **தீர்வுகள்:**
 
-1. **ஏஜெண்ட் பிரதிகளை அதிகரிக்கவும்:**
+1. **முகவர் பிரதிகளின் எண்ணிக்கையை அதிகரிக்கவும்:**
    ```bash
    az containerapp update \
+     --resource-group "$RG_NAME" \
      --name research-agent \
      --min-replicas 3 \
      --max-replicas 10
    ```
 
-2. **டெட்-லெட்டர் வரிசையை சரிபார்க்கவும்:**
+2. **இறந்த-கடித வரிசையைச் சரிபார்க்கவும்:**
    ```bash
    az servicebus queue show \
+     --resource-group "$RG_NAME" \
      --namespace-name mybus \
      --name research-tasks \
      --query "countDetails.deadLetterMessageCount"
@@ -1654,36 +1630,36 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 
 ---
 
-### பிரச்சனை: பணி நேரஅவகாசம்/எப்போதும் முடிவடையவில்லை
+### சிக்கல்: பணியின் நேரம் முடிந்தது/ஒருபோதும் நிறைவடைவதில்லை
 
 **அறிகுறிகள்:**
-- பணியின் நிலை "in_progress" தான் இருந்து கொண்டிருக்கிறது
-- சில ஏஜெண்ட்கள் முடிவடைகின்றன, மற்றவை முடியவில்லை
-- பிழை செய்திகள் இல்லை
+- பணியின் நிலை "in_progress"
+- சில முகவர்கள் நிறைவு செய்கின்றனர்; மற்றவர்கள் செய்வதில்லை
+- பிழைச் செய்திகள் இல்லை
 
-**பரிசோதனை:**
+**காரணம் கண்டறிதல்:**
 ```bash
-# பணியின் நிலையை சரிபார்க்கவும்
+# Check task state
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 
-# Application Insights ஐ சரிபார்க்கவும்
-# வினவலை இயக்கவும்: traces | where customDimensions.task_id == "..."
+# Check Application Insights
+# Run query: traces | where customDimensions.task_id == "..."
 ```
 
 **தீர்வுகள்:**
 
-1. **ஒருங்கிணைப்பாளியில் நேரஅவகாசத்தை செயல்படுத்தவும் (Exercise 1)**
+1. **திரட்டியில் நேரமுடிவைச் செயல்படுத்தவும் (பயிற்சி 1)**
 
-2. **Azure Monitor பயன்படுத்தி ஏஜெண்ட் தோல்விகளுக்கு சரிபார்க்கவும்:**
+2. **Azure Monitor மூலம் முகவர் தோல்விகள் உள்ளனவா எனச் சரிபார்க்கவும்:**
    ```bash
-   # azd monitor மூலம் பதிவுகளைப் பார்க்கவும்
+   # View logs via azd monitor
    azd monitor --logs
    
-   # அல்லது Azure CLI-ஐ பயன்படுத்தி குறிப்பிட்ட கண்டெய்னர் செயலியின் பதிவுகளைச் சரிபார்க்கவும்
+   # Or use Azure CLI to check specific container app logs
    az containerapp logs show --name <agent-name> --resource-group $RG_NAME --follow | grep "ERROR\|FAIL"
    ```
 
-3. **அனைத்து ஏஜெண்ட்களும் இயங்குகின்றனவா என்பதை உறுதிப்படுத்தவும்:**
+3. **அனைத்து முகவர்களும் இயங்குகின்றனவா எனச் சரிபார்க்கவும்:**
    ```bash
    az containerapp list \
      --resource-group rg-agents \
@@ -1692,50 +1668,50 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## மேலும் அறிய
+## மேலும் அறிக
 
 ### அதிகாரப்பூர்வ ஆவணங்கள்
 - [Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview)
 - [Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/introduction)
 - [Container Apps DAPR](https://learn.microsoft.com/azure/container-apps/dapr-overview)
-- [Multi-Agent Design Patterns](https://learn.microsoft.com/azure/architecture/guide/ai/multi-agent-systems)
+- [AI முகவர் ஒருங்கிணைப்பு வடிவங்கள்](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 
-### இந்த பாடநெறியில் அடுத்த படிகள்
-- ← முந்தையது: [Capacity Planning](capacity-planning.md)
-- → அடுத்தது: [SKU Selection](sku-selection.md)
+### இந்தப் பாடநெறியின் அடுத்த படிகள்
+- ← முந்தையது: [திறன் திட்டமிடல்](capacity-planning.md)
+- → அடுத்து: [SKU தேர்வு](sku-selection.md)
 - 🏠 [பாடநெறி முகப்பு](../../README.md)
 
-### தொடர்புடைய உதாரணங்கள்
-- [Microservices Example](../../../../examples/microservices) - சேவை தொடர்பு மாதிரிகள்
-- [Microsoft Foundry Models Example](../../../../examples/azure-openai-chat) - AI ஒருங்கிணைப்பு
+### தொடர்புடைய எடுத்துக்காட்டுகள்
+- [மைக்ரோசேவைகள் எடுத்துக்காட்டு](../../../../examples/microservices) - சேவைத் தொடர்பு வடிவங்கள்
+- [Microsoft Foundry Models எடுத்துக்காட்டு](../../../../examples/azure-openai-chat) - AI ஒருங்கிணைப்பு
 
 ---
 
 ## சுருக்கம்
 
-**நீங்கள் கற்றுக்கொண்டீர்கள்:**
-- ✅ ஐந்து ஒத்துழைப்பு மாதிரிகள் (sequential, parallel, hierarchical, event-driven, consensus)
-- ✅ Azure இல் பல-ஏஜென்ட் கட்டமைப்பு (Service Bus, Cosmos DB, Container Apps)
-- ✅ பங்குபடுத்தப்பட்ட ஏஜெண்டுகளுக்கு இடையே நிலை மேலாண்மை
-- ✅ நேரஅவகாசம் கையாளுதல், மீண்டும் முயற்சிகள், மற்றும் circuit breakers
-- ✅ பகிரப்பட்ட அமைப்புகளை கண்காணித்து பிழைதிருத்தல்
-- ✅ செலவு சிறப்பித்தல் வழிமுறைகள்
+**நீங்கள் கற்றுக்கொண்டவை:**
+- ✅ ஐந்து ஒருங்கிணைப்பு வடிவங்கள் (தொடர்நிலை, இணைநிலை, படிநிலை, நிகழ்வு-உந்துதல், ஒருமித்த கருத்து)
+- ✅ Azure-இல் பல-முகவர் கட்டமைப்பு (Service Bus, Cosmos DB, Container Apps)
+- ✅ விநியோகிக்கப்பட்ட முகவர்களிடையே நிலையை நிர்வகித்தல்
+- ✅ நேரமுடிவு கையாளுதல், மறுமுயற்சிகள், சர்க்யூட் பிரேக்கர்கள்
+- ✅ விநியோகிக்கப்பட்ட அமைப்புகளைக் கண்காணித்தலும் பிழைத்திருத்தமும்
+- ✅ செலவைக் குறைக்கும் உத்திகள்
 
-**முக்கிய எடுத்துக்காட்டுக்கள்:**
-1. **சரியான முறைமையை தேர்ந்தெடுங்கள்** - ஒழுங்கு செய்யப்பட்ட வேலைப்பாய்ச்சலுக்கு sequential, வேகத்திற்கு parallel, நெகிழ்விற்கு event-driven
-2. **நிலையை கவனமாக நிர்வகிக்கவும்** - பகிரப்பட்ட நிலைக்கு Cosmos DB அல்லது இதரவை பயன்படுத்தவும்
-3. **தோல்விகளை மிதமாக கையாளவும்** - Timeouts, retries, circuit breakers, dead-letter queues
-4. **எல்லாவற்றையும் கண்காணிக்கவும்** - பிழைதிருத்தத்திற்காக distributed tracing அவசியம்
-5. **செலவுகளை சிறப்பிக்கவும்** - Scale to zero, serverless பயன்படுத்தவும், caching செயல்படுத்தவும்
+**முக்கிய குறிப்புகள்:**
+1. **சரியான வடிவத்தைத் தேர்ந்தெடுக்கவும்** - வரிசைப்படுத்தப்பட்ட பணிப்பாய்வுகளுக்கு தொடர்நிலை, வேகத்துக்கு இணைநிலை, நெகிழ்வுத்தன்மைக்கு நிகழ்வு-உந்துதல்
+2. **நிலையை கவனமாக நிர்வகிக்கவும்** - பகிரப்பட்ட நிலைக்கு Cosmos DB அல்லது அதைப் போன்றவற்றைப் பயன்படுத்துங்கள்
+3. **தோல்விகளைச் சீராகக் கையாளுங்கள்** - நேரமுடிவுகள், மறுமுயற்சிகள், சர்க்யூட் பிரேக்கர்கள், இறந்த-கடித வரிசைகள்
+4. **அனைத்தையும் கண்காணிக்கவும்** - பிழைத்திருத்தத்திற்கு விநியோகிக்கப்பட்ட தடமறிதல் இன்றியமையாதது
+5. **செலவுகளைச் சீராக்குங்கள்** - பூஜ்ஜியமாகக் குறையச் செய்தல், சர்வர்லெஸைப் பயன்படுத்துதல், தேக்ககப்படுத்தலைச் செயல்படுத்துதல்
 
 **அடுத்த படிகள்:**
-1. பணிசார் பயிற்சிகளை முடிக்கவும்
-2. உங்கள் பயன்பாட்டிற்காக பல-ஏஜெண்ட் சிஸ்டத்தை உருவாக்கவும்
-3. செயல்திறன் மற்றும் செலவை சிறப்பிக்க [SKU Selection](sku-selection.md) ஐ படியுங்கள்
+1. நடைமுறைப் பயிற்சிகளை முடிக்கவும்
+2. உங்கள் பயன்பாட்டிற்கான பல-முகவர் அமைப்பை உருவாக்கவும்
+3. படிக்கவும் [SKU தேர்வு](sku-selection.md) செயல்திறனையும் செலவையும் மேம்படுத்த
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-மறுப்பு:
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை Co‑op Translator (https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சித்தாலும், தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறான பொருள் விளைவுகள் இருக்கலாம் என்பதை தயவுசெய்து கவனிக்கவும். அசல் ஆவணம் அதன் சொந்த மொழியில் அதிகாரபூர்வ ஆதாரமாக கருதப்படும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பாளர் மூலம் மொழிபெயர்ப்பு செய்ய பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்பட்டுவிடக்கூடிய எந்தவொரு தவறான புரிதல்களுக்கும் அல்லது தவறான விளக்கங்களுக்குமான பொறுப்பேற்பதற்கு நாங்கள் பொறுப்பல்ல.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

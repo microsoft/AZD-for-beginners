@@ -1,6 +1,7 @@
 # 4. Konfigurer en mal
 
-!!! tip "VED SLUTTEN AV DETTE MODULEN VIL DU KUNNE"
+> [!TIP]
+> **Når du har fullført denne modulen, vil du kunne:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ For å velge en annen chatte-modell, oppdater dens kompatible **navn, versjon, f
 
 ## 4. Lab: aktiver valgbar søk og sporing
 
-!!! warning "Disse innstillingene kan legge til fakturerbare ressurser"
+> [!WARNING]
+> **Disse innstillingene kan legge til fakturerbare ressurser**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

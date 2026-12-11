@@ -1,653 +1,145 @@
-# Esimerkit - Käytännön AZD-mallit ja asetukset
+# Esimerkkejä — englanninkielinen lähdekoodi ja Azure Samples
 
-**Oppiminen esimerkkien kautta - järjestetty luvun mukaan**
-- **📚 Kurssin koti**: [AZD aloittelijoille](../README.md)
-- **📖 Lukujen kartoitus**: Esimerkit järjestetty oppimisen vaikeustason mukaan
-- **🚀 Paikallinen esimerkki**: [Vähittäiskaupan moni-agenttiratkaisu](retail-scenario.md)
-- **🤖 Ulkoiset AI-esimerkit**: Linkkejä Azure Samples -repositorioihin
+Nämä ovat oppimiseen tarkoitettuja esimerkkejä, eivät tuotantokäyttöön sertifioituja sovelluksia. Lue kunkin
+esimerkin edellytykset, rajoitukset, kustannukset ja siivousohjeet ennen
+komentojen suorittamista. Tarkista Azuren saatavuus ja kiintiöt tilauksestasi.
 
-> **📍 TÄRKEÄÄ: Paikalliset vs ulkoiset esimerkit**  
-> Tämä repositorio sisältää **4 täydellistä paikallista esimerkkiä** täysillä toteutuksilla:  
-> - **Microsoft Foundry Models Chat** (gpt-4.1-käyttöönotto keskustelukäyttöliittymällä)  
-> - **Container Apps** (Yksinkertainen Flask-API + mikropalvelut)  
-> - **Database App** (Web + SQL-tietokanta)  
-> - **Retail Multi-Agent** (yritystason AI-ratkaisu)  
->  
-> Lisäesimerkit ovat **ulkoisia viitteitä** Azure-Samples-repositoreihin, jotka voit kloonata.
+- [Kurssin etusivu](../README.md)
+- [Asennus](../docs/chapter-01-foundation/installation.md)
+- [Vianmääritys](../docs/chapter-07-troubleshooting/common-issues.md)
 
-## Johdanto
+## Mitä paikallisesti oikeasti on
 
-Tämä hakemisto tarjoaa käytännön esimerkkejä ja viitteitä auttaakseen sinua oppimaan Azure Developer CLI:tä käytännön harjoitusten kautta. Retail Multi-Agent -skenaario on täydellinen, tuotantovalmiiksi tehty toteutus, joka sisältyy tähän repositorioon. Lisäesimerkit viittaavat virallisiin Azure Samples -repositorioihin, jotka demonstroivat erilaisia AZD-malleja.
+Paikallisesti on **neljä sovellusesimerkkiä** ja **yksi infrastruktuurirunko**:
 
-### Monimutkaisuuden selite
+| Esimerkki | Paikallinen toteutus | Oppimisen painopiste | Taso |
+|---|---|---|---|
+| [Yksinkertainen Flask-rajapinta](../../../examples/container-app/simple-flask-api) | Flask CRUD -rajapinta, Dockerfile, Bicep, `azure.yaml` | Säilöön käyttöönotto, koetukset, lokit | Aloittelija |
+| [Kahden palvelun mikropalvelut](../../../examples/container-app/microservices) | Node.js-yhdyskäytävä ja vain luku -tilassa toimiva Python-tuotepalvelu, Dockerfilet, Bicep, `azure.yaml` | Sisäinen HTTPS-tiedonsiirto, itsenäinen skaalaus | Keskitaso |
+| [Tietokantasovellus](../../../examples/database-app) | Flask-luku-rajapinta, Azure SQL, App Service, Bicep, `azure.yaml` | SQL-yhteydet, alustus, lokit | Keskitaso |
+| [Azure OpenAI -keskustelu](../../../examples/azure-openai-chat) | Paikallinen Python CLI, Azure OpenAI- ja Key Vault -Bicep, vain infrastruktuuri `azure.yaml` | Mallin käyttöönotto, keskusteluhistoria, token-arviot | Keskitaso |
+| [Vähittäiskaupan infrastruktuuri](../../../examples/retail-multiagent-arm-template) | ARM-malli, parametrit, Bash-käyttöönottoskripti; **vain hello-world-säilöt** | Tulevan moniagenttisovelluksen infrastruktuuri | Edistynyt |
 
-- ⭐ **Aloittelija** - Peruskäsitteet, yksittäinen palvelu, 15-30 minuuttia
-- ⭐⭐ **Keskitaso** - Useita palveluita, tietokantaintegraatio, 30-60 minuuttia
-- ⭐⭐⭐ **Edistynyt** - Monimutkainen arkkitehtuuri, AI-integraatio, 1-2 tuntia
-- ⭐⭐⭐⭐ **Asiantuntija** - Tuotantovalmiit, yritystason mallit, 2+ tuntia
+Tämä [vähittäiskaupan skenaario](retail-scenario.md) on **arkkitehtuuriluonnos**, eikä
+valmis moniagenttitoteutus. Mukana ei ole vähittäiskaupan agenttikoodia, keskustelukäyttöliittymää eikä reitittimen
+rajapintaa, haun tietoputkea, arvioinnin CLI:tä, automaattista vikasietoisuutta tai tuotantokäytön
+vahvistuksia. Nämä on suunniteltava, toteutettava ja testattava erikseen.
 
-## 🎯 Mitä tässä repositoriossa oikeastaan on
+Tämä [mikropalvelujen yleiskatsaus](microservices/README.md) viittaa suoritettavaan
+kahden palvelun esimerkkiin; kyseessä ei ole toinen käyttöönottohakemisto.
 
-### ✅ Paikallinen toteutus (valmis käytettäväksi)
+## Suositeltu oppimispolku
 
-#### [Microsoft Foundry Models Chat -sovellus](azure-openai-chat/README.md) 🆕
-**Täydellinen gpt-4.1-käyttöönotto keskustelukäyttöliittymällä sisältyy tähän repoihin**
+1. Ota Flask-rajapinta käyttöön ja varmista `/health` sekä CRUD-toiminnot.
+2. Ota tietokantasovellus käyttöön ja varmista sen viisi esitäytettyä tuotetta.
+3. Ota kahden palvelun esimerkki käyttöön ja varmista yhdyskäytävän ja tuotepalvelun väliset pyynnöt.
+4. Ota keskusteluresurssit käyttöön ja suorita interaktiivinen CLI **paikallisesti**.
+5. Tutustu vähittäiskaupan arkkitehtuuriluonnokseen toimivien esimerkkien suorittamisen jälkeen.
 
-- **Sijainti:** `examples/azure-openai-chat/`
-- **Monimutkaisuus:** ⭐⭐ (Keskitaso)
-- **Sisältö:**
-  - Täydellinen Microsoft Foundry Models -käyttöönotto (gpt-4.1)
-  - Python-komentorivikäyttöliittymä keskusteluun
-  - Key Vault -integraatio suojattuja API-avaimia varten
-  - Bicep-infrastruktuurimallit
-  - Token-käyttö- ja kustannusseuranta
-  - Rajoitusten asettaminen ja virheenkäsittely
+Varaa kuhunkin sovellusesimerkkiin noin 30–60 minuuttia edellytykset ja
+tarkistukset mukaan lukien. Vähittäiskaupan toteutus on erillinen kehitysprojekti, ei
+30 minuutin työpaja. Arkkitehtuuriin tutustumiseen kuluu noin 2–3 tuntia; toteutus
+ja tuotantovalmius voivat viedä huomattavasti kauemmin kuin oppaassa esitetyt
+suuntaa-antavat 80–120 kehitystuntia.
 
-**Pika-aloitus:**
+## Pika-aloitus
+
+Suorita ensimmäisen säilöesimerkin komennot repositorion juurihakemistosta:
+
 ```bash
-# Siirry esimerkkiin
-cd examples/azure-openai-chat
-
-# Ota kaikki käyttöön
+cd examples/container-app/simple-flask-api
+azd auth login
+azd env new flask-demo
 azd up
-
-# Asenna riippuvuudet ja aloita keskustelu
-pip install -r src/requirements.txt
-python src/chat.py
+API_URL=$(azd env get-value API_ENDPOINT)
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**Teknologiat:** Microsoft Foundry Models, gpt-4.1, Key Vault, Python, Bicep
+Odotettu tulos: HTTP 200 ja JSON, joka sisältää `"status": "healthy"`.
+Paikallista säilön koontia varten Dockerin on oltava käynnissä.
 
-#### [Container App -esimerkit](container-app/README.md) 🆕
-**Laajat konttien käyttöönottoesimerkit sisältyvät tähän repoihin**
+Keskustelusovellusta varten noudata [keskustelusovelluksen README-tiedostoa](azure-openai-chat/README.md): käytä
+`azd provision`, lataa API-avain Key Vaultista nykyiseen komentotulkkiin, asenna
+`src/requirements.txt`ja suorita `python src/chat.py`. Isännöityä keskustelupalvelua ei ole.
 
-- **Sijainti:** `examples/container-app/`
-- **Monimutkaisuus:** ⭐-⭐⭐⭐⭐ (Aloittelijasta asiantuntijaan)
-- **Sisältö:**
-  - [Pääopas](container-app/README.md) - Täydellinen yleiskatsaus konttien käyttöönotosta
-  - [Yksinkertainen Flask-API](../../../examples/container-app/simple-flask-api) - Perusesimerkki REST-API:sta
-  - [Mikropalveluarkkitehtuuri](../../../examples/container-app/microservices) - Tuotantovalmis monipalvelujärjestelmä
-  - Pika-aloitus-, tuotanto- ja edistyneet mallit
-  - Monitorointi, turvallisuus ja kustannusoptimointi
+Vähittäiskaupan esimerkissä käytä [ARM-opasta](retail-multiagent-arm-template/README.md).
+Siinä ei ole `azure.yaml` eikä sitä **ole** otettu käyttöön tai poistettu komennolla `azd up`/`azd down`.
 
-**Pika-aloitus:**
+## Kustannukset ja rajoitukset
+
+- Kaikki käyttöönotot luovat laskutettavia Azure-resursseja. Skaalaus nollaan koskee vain
+  sovelluksen laskentatehoa; se ei poista rekisterin, tietokannan, tallennustilan, haun tai lokien kustannuksia.
+- Tarkat hinnat riippuvat alueesta, valuutasta, liikenteestä, mallin/SKU:sta ja säilytysajasta.
+  Käytä ennen käyttöönottoa [Azuren hinnoittelulaskuria](https://azure.microsoft.com/pricing/calculator/)
+  ja määritä budjetti Azure Cost Managementissa.
+- Flask CRUD -sovelluksen tiedot ovat muistissa. Sovellus on oletusarvoisesti rajoitettu yhteen työskentelijään ja enintään yhteen replikaan.
+  Tiedot katoavat uudelleenkäynnistyksen tai nollaan skaalauksen yhteydessä. Tämä ei ole pysyvää tallennustilaa.
+- Tuotemikropalvelu tarjoaa vain GET-päätepisteitä. Mukana ei ole tilauspalvelua, käyttäjäpalvelua,
+  tietokantaa, Service Busia, C#- tai Go-toteutusta.
+- Application Insights -resurssit eivät instrumentoi automaattisesti kaikkia sovelluksia.
+  Tarkista kunkin esimerkin ohjeista, mitä telemetriatietoja se todellisuudessa tuottaa.
+- Esimerkeissä ei toteuteta sovellustason todennusta. Lisää ennen tuotantokäyttöä identiteetinhallinta, käyttöoikeuksien hallinta,
+  pysyvä tallennustila, verkkorajoitukset, testit ja operatiiviset menettelyt.
+
+## Ulkoiset Azure Samples -esimerkit — kloonaa erikseen
+
+Nämä linkit viittaavat erillisiin repositorioihin, **eivät paikallisiin esimerkkeihin**.
+Niiden ylläpitäjät vastaavat käyttöönotto-ohjeista, toteutuksesta, riippuvuuksista ja kustannuksista.
+
+| Esimerkki | Painopiste |
+|---|---|
+| [Node.js + MongoDB -todo-sovellus](https://github.com/Azure-Samples/todo-nodejs-mongo) | Node.js-sovellus tietokannalla |
+| [C# + SQL -todo-sovellus](https://github.com/Azure-Samples/todo-csharp-sql) | C# ja Azure SQL |
+| [Static Web Apps + Functions](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) | Staattinen käyttöliittymä, jossa on C# Functions ja SQL |
+| [Python Functions + MongoDB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | Python-palvelimeton sovellus |
+| [Container Apps -kaupan rajapinta](https://github.com/Azure-Samples/container-apps-store-api-microservice) | Säilöihin paketoitu kaupan taustapalvelu |
+| [Tekoälykeskustelun pika-aloitus](https://github.com/Azure-Samples/get-started-with-ai-chat) | Tekoälykeskustelusovellus |
+| [Tekoälyagenttien pika-aloitus](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agenttisovellus |
+| [Search + OpenAI -esittely](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG hakua ja lähdeviittauksia käyttäen |
+| [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Keskusteleva tekoälyesimerkki |
+| [Java Container Appsissa](https://github.com/Azure-Samples/java-on-aca) | Java-mikropalvelut |
+
+Tutustu muihin projekteihin [AZD-mallipohjien galleriassa](https://azure.github.io/awesome-azd/).
+Älä oleta ulkoisen projektin tukevan `azd` tätä tarkistamatta sen ajantasaista README-tiedostoa.
+
+## Repositorion rakenne
+
+```text
+examples/
+├── azure-openai-chat/               # Local CLI + model infrastructure
+├── container-app/
+│   ├── simple-flask-api/            # Single Flask API
+│   └── microservices/               # Gateway + read-only product service
+├── database-app/                    # Flask + Azure SQL on App Service
+├── microservices/README.md          # Navigation to the canonical example
+├── retail-multiagent-arm-template/  # Infrastructure scaffold only
+└── retail-scenario.md               # Architecture blueprint
+```
+
+Yhteistä `configurations/`, `scripts/`- tai testihakemistoa, jota tämä hakemisto lupaa, ei ole.
+Todelliset tiedostot ja valinnaiset laajennusideat esitellään kunkin oppaan yhteydessä.
+
+## Siivous
+
+Suorita nämä neljälle AZD-esimerkille **valitun esimerkin hakemistosta**:
+
 ```bash
-# Näytä pääopas
-cd examples/container-app
-
-# Ota käyttöön yksinkertainen Flask-API
-cd simple-flask-api
-azd up
-
-# Ota käyttöön esimerkki mikropalveluista
-cd ../microservices
-azd up
+azd down
 ```
 
-**Teknologiat:** Azure Container Apps, Docker, Python Flask, Node.js, C#, Go, Application Insights
-
-#### [Vähittäiskaupan moni-agenttiratkaisu](retail-scenario.md) 🆕
-**Täydellinen tuotantovalmis toteutus sisältyy tähän repoihin**
-
-- **Sijainti:** `examples/retail-multiagent-arm-template/`
-- **Monimutkaisuus:** ⭐⭐⭐⭐ (Edistynyt)
-- **Sisältö:**
-  - Täydellinen ARM-käyttöönoton malli
-  - Moni-agenttiarkkitehtuuri (asiakas + varasto)
-  - Microsoft Foundry Models -integraatio
-  - AI-haku RAG-menetelmällä
-  - Laaja valvonta
-  - Yhden napsautuksen käyttöönotto-skripti
-
-**Pika-aloitus:**
-```bash
-cd examples/retail-multiagent-arm-template
-./deploy.sh -g myResourceGroup
-```
-
-**Teknologiat:** Microsoft Foundry Models, AI Search, Container Apps, Cosmos DB, Application Insights
-
----
-
-## 🔗 Ulkoiset Azure Samples -esimerkit (kloonaa käyttääksesi)
-
-Seuraavia esimerkkejä ylläpidetään virallisissa Azure-Samples -repositoriumeissa. Kloonaa ne tutkiaksesi erilaisia AZD-malleja:
-
-### Yksinkertaiset sovellukset (luvut 1-2)
-
-| Mallipohja | Repositorio | Monimutkaisuus | Palvelut |
-|:---------|:-----------|:-----------|:---------|
-| **Python Flask API** | [Paikallinen: simple-flask-api](../../../examples/container-app/simple-flask-api) | ⭐ | Python, Container Apps, Application Insights |
-| **Mikropalvelut** | [Paikallinen: microservices](../../../examples/container-app/microservices) | ⭐⭐⭐⭐ | Monipalveluinen, Service Bus, Cosmos DB, SQL |
-| **Node.js + MongoDB** | [todo-nodejs-mongo](https://github.com/Azure-Samples/todo-nodejs-mongo) | ⭐ | Express, Cosmos DB, Container Apps |
-| **React + Functions** | [todo-csharp-sql-swa-func](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) | ⭐ | Static Web Apps, Functions, SQL |
-| **Python Flask Container** | [container-apps-store-api](https://github.com/Azure-Samples/container-apps-store-api-microservice) | ⭐ | Python, Container Apps, API |
-
-**Kuinka käyttää:**
-```bash
-# Kloonaa mikä tahansa esimerkki
-git clone https://github.com/Azure-Samples/todo-nodejs-mongo
-cd todo-nodejs-mongo
-
-# Ota käyttöön
-azd up
-```
-
-### AI-sovellus-esimerkit (luvut 2, 5, 8)
-
-| Mallipohja | Repositorio | Monimutkaisuus | Kohde |
-|:---------|:-----------|:-----------|:------|
-| **Microsoft Foundry Models Chat** | [Paikallinen: azure-openai-chat](../../../examples/azure-openai-chat) | ⭐⭐ | gpt-4.1-käyttöönotto |
-| **AI Chat Quickstart** | [get-started-with-ai-chat](https://github.com/Azure-Samples/get-started-with-ai-chat) | ⭐⭐ | Perus AI-keskustelu |
-| **AI Agents** | [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | ⭐⭐ | Agenttikehys |
-| **Search + OpenAI Demo** | [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | ⭐⭐⭐ | RAG-malli |
-| **Contoso Chat** | [contoso-chat](https://github.com/Azure-Samples/contoso-chat) | ⭐⭐⭐⭐ | Yritystason AI |
-
-### Tietokannat & kehittyneet mallit (luvut 3-8)
-
-| Mallipohja | Repositorio | Monimutkaisuus | Kohde |
-|:---------|:-----------|:-----------|:------|
-| **C# + SQL** | [todo-csharp-sql](https://github.com/Azure-Samples/todo-csharp-sql) | ⭐⭐ | Tietokantaintegraatio |
-| **Python + Cosmos** | [todo-python-mongo-swa-func](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | ⭐⭐ | NoSQL-serveriton |
-| **Java Microservices** | [java-microservices-aca-lab](https://github.com/Azure-Samples/java-microservices-aca-lab) | ⭐⭐⭐ | Monipalveluinen |
-| **ML Pipeline** | [mlops-v2](https://github.com/Azure-Samples/mlops-v2) | ⭐⭐⭐⭐ | MLOps |
-
-## Oppimistavoitteet
-
-Työskentelemällä näiden esimerkkien parissa sinä:
-- Harjoittelet Azure Developer CLI -työnkulkuja realistisissa sovellus-skenaarioissa
-- Ymmärrät erilaisia sovellusarkkitehtuureja ja niiden azd-toteutuksia
-- Hallitset Infrastructure as Code -mallit eri Azure-palveluille
-- Sovellat konfiguraationhallintaa ja ympäristökohtaisia käyttöönotto-strategioita
-- Toteutat monitorointi-, turvallisuus- ja skaalausmalleja käytännön tilanteissa
-- Käsittelet ja debuggaat todellisia käyttöönottoja ja opit vianmääritystä
-
-## Oppimistulokset
-
-Esimerkkien läpikäynnin jälkeen pystyt:
-- Julkaisemaan erilaisia sovellustyyppejä Azure Developer CLI:llä luottavaisesti
-- Muokkaamaan annettuja malleja omien sovellusvaatimustesi mukaisesti
-- Suunnittelemaan ja toteuttamaan räätälöityjä infrastruktuurimalleja Bicepillä
-- Konfiguroimaan monimutkaisia monipalvelusovelluksia oikeilla riippuvuuksilla
-- Soveltamaan turvallisuus-, monitorointi- ja suorituskykysuosituksia todellisissa tilanteissa
-- Vianmäärityksen ja optimoinnin perusteet käytännön kokemuksen pohjalta
-
-## Hakemistorakenne
-
-```
-Azure Samples AZD Templates (linked externally):
-├── todo-nodejs-mongo/       # Node.js Express with MongoDB
-├── todo-csharp-sql-swa-func/ # React SPA with Static Web Apps  
-├── container-apps-store-api/ # Python Flask containerized app
-├── todo-csharp-sql/         # C# Web API with Azure SQL
-├── todo-python-mongo-swa-func/ # Python Functions with Cosmos DB
-├── java-microservices-aca-lab/ # Java microservices with Container Apps
-└── configurations/          # Common configuration examples
-    ├── environment-configs/
-    ├── bicep-modules/
-    └── scripts/
-```
-
-## Pika-aloitus-esimerkit
-
-> **💡 Uusi AZD:ssä?** Aloita esimerkistä #1 (Flask API) - se vie ~20 minuuttia ja opettaa keskeiset käsitteet.
-
-### Aloittelijoille
-1. **[Container App - Python Flask API](../../../examples/container-app/simple-flask-api)** (Paikallinen) ⭐  
-   Ota käyttöön yksinkertainen REST-API, joka skaalautuu nollaan  
-   **Aika:** 20-25 minuuttia | **Kustannus:** $0-5/kuukausi  
-   **Opit:** Perus azd-työnkulku, kontitus, terveystarkastukset  
-   **Odotettu lopputulos:** Toimiva API-päätepiste palauttaa "Hello, World!" valvonnalla
-
-2. **[Simple Web App - Node.js Express](https://github.com/Azure-Samples/todo-nodejs-mongo)** ⭐  
-   Julkaise Node.js Express -websovellus MongoDB:llä  
-   **Aika:** 25-35 minuuttia | **Kustannus:** $10-30/kuukausi  
-   **Opit:** Tietokantaintegraatio, ympäristömuuttujat, yhteysmerkkijonot  
-   **Odotettu lopputulos:** Todo-lista-sovellus luo/lukee/muokkaa/poistaa toiminnallisuudella
-
-3. **[Static Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func)** ⭐  
-   Isännöi React-pohjaista staattista sivustoa Azure Static Web Appsilla  
-   **Aika:** 20-30 minuuttia | **Kustannus:** $0-10/kuukausi  
-   **Opit:** Staattinen isännöinti, serverless-funktiot, CDN-julkaisu  
-   **Odotettu lopputulos:** React-käyttöliittymä API-taustapalvelulla, automaattinen SSL, globaali CDN
-
-### Keskitasoisille käyttäjille
-4. **[Microsoft Foundry Models Chat -sovellus](../../../examples/azure-openai-chat)** (Paikallinen) ⭐⭐  
-   Julkaise gpt-4.1 keskustelukäyttöliittymällä ja turvallisella API-avainten hallinnalla  
-   **Aika:** 35-45 minuuttia | **Kustannus:** $50-200/kuukausi  
-   **Opit:** Microsoft Foundry Models -käyttöönotto, Key Vault -integraatio, token-seuranta  
-   **Odotettu lopputulos:** Toimiva keskustelusovellus gpt-4.1:llä ja kustannusseurannalla
-
-5. **[Container App - Mikropalvelut](../../../examples/container-app/microservices)** (Paikallinen) ⭐⭐⭐⭐  
-   Tuotantovalmis monipalveluarkkitehtuuri  
-   **Aika:** 45-60 minuuttia | **Kustannus:** $50-150/kuukausi  
-   **Opit:** Palveluiden välinen kommunikointi, viestijonot, hajautettu seuranta  
-   **Odotettu lopputulos:** 2-palvelun järjestelmä (API Gateway + Tuotepalvelu) valvonnalla
-
-6. **[Database App - C# with Azure SQL](https://github.com/Azure-Samples/todo-csharp-sql)** ⭐⭐  
-   Web-sovellus C# API:lla ja Azure SQL -tietokannalla  
-   **Aika:** 30-45 minuuttia | **Kustannus:** $20-80/kuukausi  
-   **Opit:** Entity Framework, tietokantamigraatiot, yhteysturva  
-   **Odotettu lopputulos:** C# API Azure SQL -taustalla, automaattinen skeeman käyttöönotto
-
-7. **[Serverless Function - Python Azure Functions](https://github.com/Azure-Samples/todo-python-mongo-swa-func)** ⭐⭐  
-   Python Azure Functions HTTP-triggeröinneillä ja Cosmos DB:llä  
-   **Aika:** 30-40 minuuttia | **Kustannus:** $10-40/kuukausi  
-   **Opit:** Tapahtumapohjainen arkkitehtuuri, serverless-skaalaus, NoSQL-integraatio  
-   **Odotettu lopputulos:** Funktiosovellus vastaa HTTP-pyyntöihin ja tallentaa Cosmos DB:hen
-
-8. **[Microservices - Java Spring Boot](https://github.com/Azure-Samples/java-microservices-aca-lab)** ⭐⭐⭐  
-   Monipalveluinen Java-sovellus Container Appsilla ja API-gatewaylla  
-   **Aika:** 60-90 minuuttia | **Kustannus:** $80-200/kuukausi  
-   **Opit:** Spring Boot -julkaisu, palveluverkko, kuormantasapainotus  
-   **Odotettu lopputulos:** Monipalveluinen Java-järjestelmä palveluiden löytymisen ja reitityksen kanssa
-
-### Microsoft Foundry -mallit
-
-1. **[Microsoft Foundry Models Chat App - paikallinen esimerkki](../../../examples/azure-openai-chat)** ⭐⭐  
-   Täydellinen gpt-4.1-käyttöönotto keskustelukäyttöliittymällä  
-   **Aika:** 35-45 minuuttia | **Kustannus:** $50-200/kuukausi  
-   **Odotettu lopputulos:** Toimiva keskustelusovellus token-seurannalla ja kustannusmonitoroinnilla
-
-2. **[Azure Search + OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** ⭐⭐⭐  
-   Älykäs keskustelusovellus RAG-arkkitehtuurilla  
-   **Aika:** 60-90 minuuttia | **Kustannus:** $100-300/kuukausi  
-   **Odotettu lopputulos:** RAG-pohjainen keskustelukäyttöliittymä dokumenttihakutoiminnolla ja viitteillä
-
-3. **[AI Document Processing](https://github.com/Azure-Samples/azure-ai-document-processing)** ⭐⭐  
-   Asiakirja-analyysi Azure AI -palveluilla  
-   **Aika:** 40-60 minuuttia | **Kustannus:** $20-80/kuukausi  
-   **Odotettu lopputulos:** API, joka poimii tekstiä, taulukoita ja entiteettejä ladatuista asiakirjoista
-
-4. **[Machine Learning Pipeline](https://github.com/Azure-Samples/mlops-v2)** ⭐⭐⭐⭐  
-   MLOps-työnkulku Azure Machine Learningin kanssa  
-   **Aika:** 2-3 tuntia | **Kustannus:** $150-500/kuukausi  
-   **Odotettu lopputulos:** Automaattinen ML-putki koulutuksella, käyttöönotolla ja monitoroinnilla
-
-### Todelliset skenaariot
-
-#### **Retail Multi-Agent Solution** 🆕
-**[Täydellinen toteutusopas](./retail-scenario.md)**
-
-Kattava, tuotantovalmis moni-agenttipohjainen asiakastukiratkaisu, joka demonstroi yritystason AI-sovelluksen käyttöönottoa AZD:llä. Tämä skenaario tarjoaa:
-
-- **Täydellinen arkkitehtuuri**: Moni-agenttijärjestelmä, jossa on erikoistuneet asiakaspalvelu- ja varastonhallinta-agentit
-- **Tuotantoinfrastruktuuri**: Monialueiset Microsoft Foundry Models -asennukset, AI Search, Container Apps ja kattava seuranta
-- **Valmis käyttöönotettava ARM Template**: Yhden napsautuksen käyttöönotto useilla kokoonpanotiloilla (Minimal/Standard/Premium)
-- **Kehittyneet ominaisuudet**: Red teaming -tietoturvan validointi, agenttien arviointikehys, kustannusoptimointi ja vianmääritysohjeet
-- **Todellinen liiketoimintakonteksti**: Vähittäiskaupan asiakaspalvelun käyttötapaus tiedostojen latauksilla, hakuintgraatiolla ja dynaamisella skaalaamisella
-
-**Teknologiat**: Microsoft Foundry Models (gpt-4.1, gpt-4.1-mini), Azure AI Search, Container Apps, Cosmos DB, Application Insights, Document Intelligence, Bing Search API
-
-**Vaikeustaso**: ⭐⭐⭐⭐ (Edistynyt - Yrityksen tuotantovalmis)
-
-**Täydellinen kohderyhmä**: AI-kehittäjille, ratkaisukehittäjille ja tiimeille, jotka rakentavat tuotantokelpoisia moniedustajajärjestelmiä
-
-**Nopea aloitus**: Ota koko ratkaisu käyttöön alle 30 minuutissa mukana tulevalla ARM-templatella komennolla `./deploy.sh -g myResourceGroup`
-
-## 📋 Käyttöohjeet
-
-### Esivaatimukset
-
-Ennen kuin suoritat mitään esimerkkiä:
-- ✅ Azure-tilaus, jossa on Owner- tai Contributor-oikeudet
-- ✅ Azure Developer CLI asennettuna ([Installation Guide](../docs/chapter-01-foundation/installation.md))
-- ✅ Docker Desktop käynnissä (konttiesimerkeille)
-- ✅ Sopivat Azure-kvot (tarkista esimerkkiin liittyvät vaatimukset)
-
-> **💰 Kustannusvaroitus:** Kaikki esimerkit luovat oikeita Azure-resursseja, joista aiheutuu kustannuksia. Katso kunkin README-tiedoston kustannusarviot. Muista ajaa `azd down` valmiina ollessasi, jotta jatkuvat kulut vältetään.
-
-### Esimerkkien suorittaminen paikallisesti
-
-1. **Kloonaa tai kopioi esimerkki**
-   ```bash
-   # Siirry haluamaasi esimerkkiin
-   cd examples/simple-web-app
-   ```
-
-2. **Alusta AZD-ympäristö**
-   ```bash
-   # Alusta olemassa olevalla mallilla
-   azd init
-   
-   # Tai luo uusi ympäristö
-   azd env new my-environment
-   ```
-
-3. **Konfiguroi ympäristö**
-   ```bash
-   # Aseta tarvittavat muuttujat
-   azd env set AZURE_LOCATION eastus
-   azd env set AZURE_SUBSCRIPTION_ID your-subscription-id
-   ```
-
-4. **Ota käyttöön**
-   ```bash
-   # Ota infrastruktuuri ja sovellus käyttöön
-   azd up
-   ```
-
-5. **Varmista käyttöönotto**
-   ```bash
-   # Hae palvelun päätepisteet
-   azd env get-values
-   
-   # Testaa päätepistettä (esimerkki)
-   curl https://your-app-url.azurecontainer.io/health
-   ```
-   
-   **Odotetut onnistumisen merkit:**
-   - ✅ `azd up` suorittuu ilman virheitä
-   - ✅ Palvelun päätepiste palauttaa HTTP 200
-   - ✅ Azure Portal näyttää "Running" -tilan
-   - ✅ Application Insights vastaanottaa telemetriaa
-
-> **⚠️ Ongelmia?** Katso [Common Issues](../docs/chapter-07-troubleshooting/common-issues.md) käyttöönoton vianmääritykseen
-
-### Esimerkkien mukauttaminen
-
-Jokainen esimerkki sisältää:
-- **README.md** - Yksityiskohtaiset asennus- ja mukautusohjeet
-- **azure.yaml** - AZD-konfiguraatio kommenttien kera
-- **infra/** - Bicep-mallit parametriselityksineen
-- **src/** - Esimerkkisovelluksen koodi
-- **scripts/** - Apuohjelmat yleisiin tehtäviin
-
-## 🎯 Oppimistavoitteet
-
-### Esimerkkiluokat
-
-#### **Perusasennukset**
-- Yksipalveluiset sovellukset
-- Yksinkertaiset infrastruktuurimallit
-- Peruskonfiguraation hallinta
-- Kustannustehokkaat kehitysympäristöt
-
-#### **Edistyneet skenaariot**
-- Monipalveluarkkitehtuurit
-- Monimutkaiset verkotuskokoonpanot
-- Tietokantaintegraatiomallit
-- Tietoturva- ja vaatimustenmukaisuusratkaisut
-
-#### **Tuotantovalmiit mallit**
-- Korkean käytettävyyden kokoonpanot
-- Monitorointi ja observability
-- CI/CD-integraatio
-- Liiketoiminnan jatkuvuuden varmistus
-
-## 📖 Esimerkkikuvaukset
-
-### Simple Web App - Node.js Express
-**Teknologiat**: Node.js, Express, MongoDB, Container Apps  
-**Vaikeustaso**: Aloittelija  
-**Käsitteet**: Perusasennus, REST-API, NoSQL-tietokantaintegraatio
-
-### Static Website - React SPA
-**Teknologiat**: React, Azure Static Web Apps, Azure Functions, Cosmos DB  
-**Vaikeustaso**: Aloittelija  
-**Käsitteet**: Staattinen isännöinti, serverless-taustapalvelu, moderni web-kehitys
-
-### Container App - Python Flask
-**Teknologiat**: Python Flask, Docker, Container Apps, Container Registry, Application Insights  
-**Vaikeustaso**: Aloittelija  
-**Käsitteet**: Kontittaminen, REST-API, scale-to-zero, health probe -tarkistukset, monitorointi  
-**Sijainti**: [Local Example](../../../examples/container-app/simple-flask-api)
-
-### Container App - Microservices Architecture
-**Teknologiat**: Python, Node.js, C#, Go, Service Bus, Cosmos DB, Azure SQL, Container Apps  
-**Vaikeustaso**: Edistynyt  
-**Käsitteet**: Monipalveluarkkitehtuuri, palveluiden välinen viestintä, viestijonotus, hajautettu seuranta  
-**Sijainti**: [Local Example](../../../examples/container-app/microservices)
-
-### Database App - C# with Azure SQL
-**Teknologiat**: C# ASP.NET Core, Azure SQL Database, App Service  
-**Vaikeustaso**: Keskitaso  
-**Käsitteet**: Entity Framework, tietokantayhteydet, web-API-kehitys
-
-### Serverless Function - Python Azure Functions
-**Teknologiat**: Python, Azure Functions, Cosmos DB, Static Web Apps  
-**Vaikeustaso**: Keskitaso  
-**Käsitteet**: Tapahtumapohjainen arkkitehtuuri, serverless-laskenta, full-stack-kehitys
-
-### Microservices - Java Spring Boot
-**Teknologiat**: Java Spring Boot, Container Apps, Service Bus, API Gateway  
-**Vaikeustaso**: Keskitaso  
-**Käsitteet**: Mikropalveluiden kommunikointi, hajautetut järjestelmät, yritystason mallit
-
-### Microsoft Foundry Examples
-
-#### Microsoft Foundry Models Chat App
-**Teknologiat**: Microsoft Foundry Models, Azure AI Search, App Service  
-**Vaikeustaso**: Keskitaso  
-**Käsitteet**: RAG-arkkitehtuuri, vektorihaku, LLM-integraatio
-
-#### AI Document Processing
-**Teknologiat**: Azure AI Document Intelligence, Storage, Functions  
-**Vaikeustaso**: Keskitaso  
-**Käsitteet**: Asiakirjojen analysointi, OCR, tiedon poiminta
-
-#### Machine Learning Pipeline
-**Teknologiat**: Azure ML, MLOps, Container Registry  
-**Vaikeustaso**: Edistynyt  
-**Käsitteet**: Mallin koulutus, käyttöönotto-putket, monitorointi
-
-## 🛠 Konfiguraatioesimerkit
-
-Hakemisto `configurations/` sisältää uudelleenkäytettäviä komponentteja:
-
-### Ympäristökonfiguraatiot
-- Kehitysympäristön asetukset
-- Staging-ympäristön konfiguraatiot
-- Tuotantovalmiit konfiguraatiot
-- Monialueiset käyttöönotot
-
-### Bicep-moduulit
-- Uudelleenkäytettävät infrastruktuurikomponentit
-- Yleiset resurssimallit
-- Tietoturvakovetetut templatet
-- Kustannustehokkaat kokoonpanot
-
-### Apuohjelmaskriptit
-- Ympäristön asetusten automatisointi
-- Tietokantamigraatio-skriptit
-- Käyttöönoton validointityökalut
-- Kustannusseurantatyökalut
-
-## 🔧 Mukautusopas
-
-### Esimerkkien mukauttaminen omaan käyttötapaukseesi
-
-1. **Tarkista esivaatimukset**
-   - Tarkista Azure-palvelujen vaatimukset
-   - Varmista tilauksen rajat
-   - Ymmärrä kustannusvaikutukset
-
-2. **Muokkaa konfiguraatiota**
-   - Päivitä `azure.yaml` -palvelumäärittelyt
-   - Muokkaa Bicep-malleja
-   - Säädä ympäristömuuttujia
-
-3. **Testaa perusteellisesti**
-   - Ota ensin käyttöön kehitysympäristöön
-   - Vahvista toiminnallisuus
-   - Testaa skaalautuvuus ja suorituskyky
-
-4. **Tietoturvakatselmus**
-   - Tarkista käyttöoikeudet
-   - Ota käyttöön salaisuuksien hallinta
-   - Ota monitorointi ja hälytykset käyttöön
-
-## 📊 Vertailumatriisi
-
-| Esimerkki | Palvelut | Tietokanta | Autentikointi | Valvonta | Vaikeustaso |
-|---------|----------|----------|------|------------|------------|
-| **Microsoft Foundry Models Chat** (Paikallinen) | 2 | ❌ | Key Vault | Täysi | ⭐⭐ |
-| **Python Flask API** (Paikallinen) | 1 | ❌ | Perus | Täysi | ⭐ |
-| **Microservices** (Paikallinen) | 5+ | ✅ | Yritys | Edistynyt | ⭐⭐⭐⭐ |
-| Node.js Express Todo | 2 | ✅ | Perus | Perus | ⭐ |
-| React SPA + Functions | 3 | ✅ | Perus | Täysi | ⭐ |
-| Python Flask Container | 2 | ❌ | Perus | Täysi | ⭐ |
-| C# Web API + SQL | 2 | ✅ | Täysi | Täysi | ⭐⭐ |
-| Python Functions + SPA | 3 | ✅ | Täysi | Täysi | ⭐⭐ |
-| Java Microservices | 5+ | ✅ | Täysi | Täysi | ⭐⭐ |
-| Microsoft Foundry Models Chat | 3 | ✅ | Täysi | Täysi | ⭐⭐⭐ |
-| AI Document Processing | 2 | ❌ | Perus | Täysi | ⭐⭐ |
-| ML Pipeline | 4+ | ✅ | Täysi | Täysi | ⭐⭐⭐⭐ |
-| **Retail Multi-Agent** (Paikallinen) | **8+** | **✅** | **Yritys** | **Edistynyt** | **⭐⭐⭐⭐** |
-
-## 🎓 Oppimispolku
-
-### Suositeltu eteneminen
-
-1. **Aloita Simple Web Appilla**
-   - Opettele perus AZD-käsitteet
-   - Ymmärrä käyttöönoton työflow
-   - Harjoittele ympäristön hallintaa
-
-2. **Kokeile Static Websitea**
-   - Tutki eri isännöintivaihtoehtoja
-   - Opettele CDN-integraatiota
-   - Ymmärrä DNS-konfigurointi
-
-3. **Siirry Container Appiin**
-   - Opi kontittamisen perusteet
-   - Ymmärrä skaalauskäsitteet
-   - Harjoittele Dockerin kanssa
-
-4. **Lisää tietokantaintegraatio**
-   - Opi tietokannan provisiointi
-   - Ymmärrä yhteysmerkkijonot
-   - Harjoittele salaisuuksien hallintaa
-
-5. **Tutustu serverlessiin**
-   - Ymmärrä tapahtumapohjainen arkkitehtuuri
-   - Opettele triggerit ja bindingit
-   - Harjoittele API:ien kanssa
-
-6. **Rakenna mikropalveluita**
-   - Opi palveluiden välistä kommunikointia
-   - Ymmärrä hajautetut järjestelmät
-   - Harjoittele monimutkaisia käyttöönottoja
-
-## 🔍 Oikean esimerkin löytäminen
-
-### Teknologiapinon mukaan
-- **Container Apps**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api), [Microservices (Local)](../../../examples/container-app/microservices), Java Microservices
-- **Node.js**: Node.js Express Todo App, [Microservices API Gateway (Local)](../../../examples/container-app/microservices)
-- **Python**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api), [Microservices Product Service (Local)](../../../examples/container-app/microservices), Python Functions + SPA
-- **C#**: [Microservices Order Service (Local)](../../../examples/container-app/microservices), C# Web API + SQL Database, Microsoft Foundry Models Chat App, ML Pipeline
-- **Go**: [Microservices User Service (Local)](../../../examples/container-app/microservices)
-- **Java**: Java Spring Boot Microservices
-- **React**: React SPA + Functions
-- **Containers**: [Python Flask (Local)](../../../examples/container-app/simple-flask-api), [Microservices (Local)](../../../examples/container-app/microservices), Java Microservices
-- **Tietokannat**: [Microservices (Local)](../../../examples/container-app/microservices), Node.js + MongoDB, C# + Azure SQL, Python + Cosmos DB
-- **AI/ML**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, Microsoft Foundry Models Chat App, AI Document Processing, ML Pipeline, **Retail Multi-Agent Solution**
-- **Moniedustajajärjestelmät**: **Retail Multi-Agent Solution**
-- **OpenAI-integraatio**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, Retail Multi-Agent Solution
-- **Yrityksen tuotantokäyttöön**: [Microservices (Local)](../../../examples/container-app/microservices), **Retail Multi-Agent Solution**
-
-### Arkkitehtuurimallin mukaan
-- **Yksinkertainen REST-API**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api)
-- **Monoliitti**: Node.js Express Todo, C# Web API + SQL
-- **Staattinen + Serverless**: React SPA + Functions, Python Functions + SPA
-- **Mikropalvelut**: [Production Microservices (Local)](../../../examples/container-app/microservices), Java Spring Boot Microservices
-- **Konttioitu**: [Python Flask (Local)](../../../examples/container-app/simple-flask-api), [Microservices (Local)](../../../examples/container-app/microservices)
-- **AI-vetoinen**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, Microsoft Foundry Models Chat App, AI Document Processing, ML Pipeline, **Retail Multi-Agent Solution**
-- **Moniedustaja-arkkitehtuuri**: **Retail Multi-Agent Solution**
-- **Yrityksen monipalveluarkkitehtuuri**: [Microservices (Local)](../../../examples/container-app/microservices), **Retail Multi-Agent Solution**
-
-### Vaikeustason mukaan
-- **Aloittelija**: [Python Flask API (Local)](../../../examples/container-app/simple-flask-api), Node.js Express Todo, React SPA + Functions
-- **Keskitaso**: **[Microsoft Foundry Models Chat (Local)](../../../examples/azure-openai-chat)**, C# Web API + SQL, Python Functions + SPA, Java Microservices, Microsoft Foundry Models Chat App, AI Document Processing
-- **Edistynyt**: ML Pipeline
-- **Yrityksen tuotantovalmiit**: [Microservices (Local)](../../../examples/container-app/microservices) (Monipalvelu viestijonotuksella), **Retail Multi-Agent Solution** (Täydellinen moniedustajajärjestelmä ARM-templaten käyttöönotolla)
-
-## 📚 Lisäresurssit
-
-### Dokumentaatio-linkit
-- [Azure-Samples/awesome-azd](https://github.com/Azure-Samples/awesome-azd)
-- [Microsoft Foundry AZD Templates](https://github.com/Azure/ai-foundry-templates)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-
-### Yhteisön esimerkit
-- [Azure Samples AZD Templates](https://github.com/Azure-Samples/azd-templates)
-- [Microsoft Foundry Templates](https://github.com/Azure/ai-foundry-templates)
-- [Azure Developer CLI Gallery](https://azure.github.io/awesome-azd/)
-- [Todo App with C# and Azure SQL](https://github.com/Azure-Samples/todo-csharp-sql)
-- [Todo App with Python and MongoDB](https://github.com/Azure-Samples/todo-python-mongo)
-- [Todo App with Node.js and PostgreSQL](https://github.com/Azure-Samples/todo-nodejs-mongo)
-- [React-verkkosovellus C#-API:lla](https://github.com/Azure-Samples/todo-csharp-cosmos-sql)
-- [Azure Container Apps -tehtävä](https://github.com/Azure-Samples/container-apps-jobs)
-- [Azure Functions Java:lla](https://github.com/Azure-Samples/azure-functions-java-flex-consumption-azd)
-
-### Parhaat käytännöt
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
-- [Cloud Adoption Framework](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/)
-
-## 🤝 Esimerkkien lähettäminen
-
-Onko sinulla hyödyllinen esimerkki jaettavaksi? Otamme mielellämme vastaan esimerkkejä!
-
-### Lähetysohjeet
-1. Noudata vakiintunutta hakemistorakennetta
-2. Lisää kattava README.md
-3. Lisää kommentteja konfiguraatiotiedostoihin
-4. Testaa huolellisesti ennen lähettämistä
-5. Sisällytä kustannusarviot ja edellytykset
-
-### Esimerkin mallirakenne
-```
-example-name/
-├── README.md           # Detailed setup instructions
-├── azure.yaml          # AZD configuration
-├── infra/              # Infrastructure templates
-│   ├── main.bicep
-│   └── modules/
-├── src/                # Application source code
-├── scripts/            # Helper scripts
-├── .gitignore         # Git ignore rules
-└── docs/              # Additional documentation
-```
-
----
-
-**Vinkki**: Aloita yksinkertaisimmasta esimerkistä, joka vastaa teknologiapinoasi, ja etene vähitellen monimutkaisempiin skenaarioihin. Jokainen esimerkki rakentuu edellisten käsitteiden päälle!
-
-## 🚀 Valmiina aloittamaan?
-
-### Oppimispolkusi
-
-1. **Täysin aloittelija?** → Aloita [Flask API](../../../examples/container-app/simple-flask-api) (⭐, 20 min)
-2. **Onko sinulla perustiedot AZD:stä?** → Kokeile [Mikropalvelut](../../../examples/container-app/microservices) (⭐⭐⭐⭐, 60 min)
-3. **Rakennatko tekoälysovelluksia?** → Aloita [Microsoft Foundry Models Chat](../../../examples/azure-openai-chat) (⭐⭐, 35 min) tai tutustu [Retail Multi-Agent](retail-scenario.md) (⭐⭐⭐⭐, yli 2 tuntia)
-4. **Tarvitsetko tiettyä teknologiaa?** → Käytä yllä olevaa osiota [Löydä oikea esimerkki](#-finding-the-right-example)
-
-### Seuraavat askeleet
-
-- ✅ Käy läpi yllä olevat [Prerequisites](#esivaatimukset)
-- ✅ Valitse taitotasoasi vastaava esimerkki (katso [Complexity Legend](#monimutkaisuuden-selite))
-- ✅ Lue esimerkin README huolellisesti ennen käyttöönottoa
-- ✅ Aseta muistutus suorittaa `azd down` testauksen jälkeen
-- ✅ Jaa kokemuksesi GitHub Issues- tai Discussions-keskusteluissa
-
-### Tarvitsetko apua?
-
-- 📖 [FAQ](../resources/faq.md) - Yleisimmät kysymykset ja vastaukset
-- 🐛 [Vianmääritysopas](../docs/chapter-07-troubleshooting/common-issues.md) - Korjaa käyttöönotto-ongelmia
-- 💬 [GitHub Discussions](https://github.com/microsoft/AZD-for-beginners/discussions) - Kysy yhteisöltä
-- 📚 [Opiskeluopas](../resources/study-guide.md) - Vahvista oppimistasi
-
----
-
-**Navigointi**
-- **📚 Kurssin etusivu**: [AZD For Beginners](../README.md)
-- **📖 Opintomateriaalit**: [Opiskeluopas](../resources/study-guide.md) | [Pikaopas](../resources/cheat-sheet.md) | [Sanasto](../resources/glossary.md)
-- **🔧 Resurssit**: [FAQ](../resources/faq.md) | [Vianmääritys](../docs/chapter-07-troubleshooting/common-issues.md)
-
----
-
-*Viimeksi päivitetty: marraskuu 2025 | [Ilmoita ongelmista](https://github.com/microsoft/AZD-for-beginners/issues) | [Lähetä esimerkkejä](https://github.com/microsoft/AZD-for-beginners/blob/main/CONTRIBUTING.md)*
+Tarkista poistokehotteen tiedot. Poista vähittäiskaupan esimerkissä vain oma erillinen resurssiryhmäsi
+ARM-oppaan ohjeiden mukaisesti. Tarkista Azure Cost Management siivouksen
+jälkeen; laskutustiedot voivat tulla näkyviin viiveellä.
+
+## Osallistuminen
+
+Sisällytä kuhunkin sovellusesimerkkiin lähdekoodi, infrastruktuuri, käyttöönoton määritykset sekä selkeät käyttöönotto- ja
+tarkistusvaiheet, rajoitukset ja siivousohjeet.
+Merkitse arkkitehtuuriaineisto ja keskeneräiset koodikatkelmat selvästi.
+Älä väitä sovellusta tuotantovalmiiksi ilman käyttöönotto-, toiminnallisuus- ja operatiivisia testejä.
+
+[UKK](../resources/faq.md) · [Opas](../resources/study-guide.md) ·
+[Ilmoita ongelmasta](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

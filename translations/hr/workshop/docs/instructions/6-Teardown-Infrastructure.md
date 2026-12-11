@@ -1,6 +1,7 @@
-# 6. Rastavljanje infrastrukture
+# 6. Uklanjanje infrastrukture
 
-!!! tip "NA KRAJU OVOG MODULA MOĆI ĆETE"
+> [!TIP]
+> **DO KRAJA OVOG MODULA MOĆI ĆETE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Bonus vježbe
+## Dodatne vježbe
 
-Prije nego što rastavimo projekt, odvojite nekoliko minuta za slobodnu eksploraciju.
+Prije nego što uklonimo projekt, odvojite nekoliko minuta za samostalno istraživanje.
 
-!!! info "Isprobajte ove poticaje za istraživanje"
+> [!NOTE]
+> **Isprobajte ove poticaje za istraživanje**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Prije nego što rastavimo projekt, odvojite nekoliko minuta za slobodnu eksplora
 
 ---
 
-## Deprovision infrastrukture
+## Uklonite infrastrukturu
 
-!!! warning "Ako ste također završili vježbu s GA hosted-agentom"
+> [!WARNING]
+> **Ako ste dovršili i vježbu s hostanim agentom GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Rastavljanje infrastrukture je jednostavno:
+1. Uklanjanje infrastrukture jednostavno je kao:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Potvrdite odabrano okruženje i pregledajte resurse koji će biti izbrisani. Ovo uklanja Azure resurse i može uništiti podatke. Zadržite prompt za potvrdu za ovaj obrazovni tijek rada. Kada završite, vidjet ćete izlaz sličan ovome:
+1. Potvrdite odabrano okruženje i pregledajte resurse koje želite izbrisati. Time se uklanjaju resursi Azurea i mogu se uništiti podaci. Zadržite upit za potvrdu u ovom tijeku učenja. Po završetku vidjet ćete izlaz sličan ovome:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Prije nego što rastavimo projekt, odvojite nekoliko minuta za slobodnu eksplora
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Provjerite brisanje u portalu i provjerite ima li resursa izvan opsega implementacije. Izvještavanje troškova i ažuriranja kvota mogu kasniti. Lokalna konfiguracija `.azure` ostaje osim ako je eksplicitno ne uklonite.
+1. Provjerite brisanje na portalu i potražite resurse izvan opsega implementacije. Izvješćivanje o troškovima i ažuriranje kvota mogu kasniti. Lokalna `.azure` konfiguracija ostaje osim ako je izričito ne uklonite.
 
-1. `azd down --purge` dodatno zahtijeva trajno brisanje podržanih soft-deleteiranih resursa. Koristite ga samo kada oporavak nije potreban i razumijete politike zadržavanja/zaštite brisanja. Ne jamči trenutno oslobađanje kvote.
+1. `azd down --purge` dodatno zahtijeva trajno brisanje podržanih resursa označenih za meko brisanje. Upotrijebite ga samo ako oporavak nije potreban i ako razumijete pravila zadržavanja/i zaštite od trajnog brisanja. To ne jamči trenutačno oslobađanje kvote.
 
-1. Nemojte ponovno implementirati samo da biste provjerili čišćenje. Kasnija namjerna `azd up` može ponovno stvoriti resurse koristeći preostale lokalne ulaze i ponovno naplaćuje troškove. Ažuriranja modela obično koriste podržane promjene provisioninga, a ne rastavljanje.
+1. Nemojte ponovno implementirati samo da biste provjerili čišćenje. Kasniji namjerni `azd up` može ponovno stvoriti resurse koristeći preostale lokalne ulazne podatke te ponovno uzrokovati troškove. Ažuriranja modela obično koriste podržane promjene dodjele resursa, a ne uklanjanje infrastrukture.
 
 ---
 

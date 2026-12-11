@@ -1,118 +1,118 @@
-# 設定ガイド
+# 構成ガイド
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD入門](../../README.md)
-- **📖 現在の章**: 第3章 - 設定と認証
-- **⬅️ 前へ**: [最初のプロジェクト](first-project.md)
+- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📖 現在の章**: 第3章 - 構成と認証
+- **⬅️ 前へ**: [最初のプロジェクト](../chapter-01-foundation/first-project.md)
 - **➡️ 次へ**: [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md)
-- **🚀 次の章**: [第4章 - インフラをコードとして](../chapter-04-infrastructure/deployment-guide.md)
+- **🚀 次の章**: [第4章：Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
 
 ## はじめに
 
-この包括的なガイドは、開発およびデプロイのワークフローを最適化するための Azure Developer CLI の設定に関するあらゆる側面を扱います。設定階層、環境管理、認証方法、および効率的かつ安全な Azure デプロイを可能にする高度な設定パターンについて学びます。
+> レビュー基準： `azd 1.37.2` (2026年11月)。Bashコマンドは、初期化済みのazdプロジェクトを前提としています。完全なファイルとして明記されていない限り、YAML/とBicepのスニペットは、単独で実行できるプロジェクトではなく、対応するプロジェクトファイルに組み込む断片です。
+
+この包括的なガイドでは、最適な開発およびデプロイのワークフローを実現するために、Azure Developer CLIの構成に関するあらゆる側面を解説します。構成の階層、環境管理、認証方法、効率的で安全なAzureデプロイを可能にする高度な構成パターンについて学びます。
 
 ## 学習目標
 
-このレッスンの最後までに、あなたは以下を達成できます:
-- azd の設定階層を習得し、設定の優先順位の仕組みを理解する
-- グローバルおよびプロジェクト固有の設定を効果的に構成する
-- 異なる構成を持つ複数の環境を管理する
-- 安全な認証および認可パターンを実装する
-- 複雑なシナリオ向けの高度な設定パターンを理解する
+このレッスンを終えると、次のことができるようになります。
+- azdの構成階層を理解し、設定の優先順位を把握する
+- グローバル設定とプロジェクト固有の設定を効果的に構成する
+- 構成の異なる複数の環境を管理する
+- 安全な認証および認可のパターンを実装する
+- 複雑なシナリオに対応する高度な構成パターンを理解する
 
 ## 学習成果
 
-このレッスンを修了すると、次のことができるようになります:
-- 開発ワークフローに最適な azd の設定
-- 複数のデプロイ環境のセットアップと管理
-- 安全な設定管理の実践的な実装
-- 設定関連の問題のトラブルシューティング
-- 組織固有の要件に合わせた azd のカスタマイズ
+このレッスンを完了すると、次のことができるようになります。
+- 最適な開発ワークフローに合わせてazdを構成する
+- 複数のデプロイ環境を設定して管理する
+- 安全な構成管理のプラクティスを実装する
+- 構成関連の問題をトラブルシューティングする
+- 組織固有の要件に合わせてazdの動作をカスタマイズする
 
-この包括的なガイドは、開発およびデプロイのワークフローを最適化するための Azure Developer CLI の設定に関するあらゆる側面を扱います。
+この包括的なガイドでは、最適な開発およびデプロイのワークフローを実現するために、Azure Developer CLIの構成に関するあらゆる側面を解説します。
 
-## azd プロジェクトにおけるAIエージェントの理解
+## azdプロジェクトにおけるAIエージェントの理解
 
-AI エージェントが初めての場合、azd の世界でそれらをどのように考えるかの簡単な説明です。
+AIエージェントに初めて触れる方のために、azdの世界でのエージェントを簡単に説明します。
 
-### エージェントとは何か？
+### エージェントとは？
 
-エージェントは、リクエストを受け取り、それについて推論し、アクションを実行できるソフトウェアの一部です — 多くの場合 AI モデルを呼び出したり、データを参照したり、他のサービスを呼び出したりします。azd プロジェクトでは、エージェントは Web フロントエンドや API バックエンドと並ぶもう一つの <strong>サービス</strong> に過ぎません。
+エージェントとは、要求を受け取り、その内容を推論してアクションを実行できるソフトウェアです。多くの場合、AIモデルの呼び出し、データの検索、ほかのサービスの呼び出しなどを行います。azdプロジェクトでは、エージェントも <strong>サービス</strong> の一つであり、WebフロントエンドやAPIバックエンドと並んで存在します。
 
-### エージェントが azd プロジェクト構成にどのように適合するか
+### azdプロジェクト構造におけるエージェントの位置づけ
 
-azd プロジェクトは、<strong>インフラストラクチャ</strong>、<strong>コード</strong>、<strong>設定</strong> の3つのレイヤーで構成されています。エージェントは、他のサービスと同様にこれらのレイヤーに接続されます:
+azdプロジェクトは、次の3つのレイヤーで構成されます。 <strong>インフラストラクチャ</strong>, <strong>コード</strong>, と <strong>構成</strong>. エージェントも、ほかのサービスと同じようにこれらのレイヤーに組み込まれます。
 
-| レイヤー | 従来のアプリでの役割 | エージェントでの役割 |
+| レイヤー | 従来型アプリでの役割 | エージェントでの役割 |
 |-------|-------------------------------------|---------------------------|
-| **Infrastructure** (`infra/`) | Web アプリとデータベースをプロビジョニングする | AI モデルのエンドポイント、検索インデックス、またはエージェントをホストするホストをプロビジョニングする |
-| **Code** (`src/`) | フロントエンドと API のソースコードを含む | エージェントのロジックとプロンプト定義を含む |
-| **Configuration** (`azure.yaml`) | サービスとそのホスティングターゲットを列挙する | エージェントをサービスとして列挙し、そのコードとホストを指す |
+| <strong>インフラストラクチャ</strong> (`infra/`) | Webアプリとデータベースをプロビジョニングする | AIモデルのエンドポイント、検索インデックス、またはエージェントのホストをプロビジョニングする |
+| <strong>コード</strong> (`src/`) | フロントエンドとAPIのソースコードを含む | エージェントのロジックとプロンプト定義を含む |
+| <strong>構成</strong> (`azure.yaml`) | サービスとそのホスティング先を列挙する | エージェントをサービスとして登録し、そのコードとホストを指定する |
 
-### `azure.yaml` の役割
+### の役割 `azure.yaml`
 
-今すぐ構文を暗記する必要はありません。概念的には、`azure.yaml` は azd に対してこう伝えるファイルです: *「これが私のアプリケーションを構成するサービスで、これがそのコードの場所です。」*
+今は構文を覚える必要はありません。概念的には、 `azure.yaml` はazdに次のことを伝えるファイルです。 *"アプリケーションを構成するサービスと、それぞれのコードの場所はこちらです."*
 
-プロジェクトに AI エージェントが含まれる場合、`azure.yaml` は単にそのエージェントをサービスの一つとして列挙します。すると azd は適切なインフラ（Microsoft Foundry Models のエンドポイントやエージェントをホストする Container App など）をプロビジョニングし、Web アプリや API と同様にエージェントのコードをデプロイします。
+プロジェクトにAIエージェントが含まれる場合、 `azure.yaml` そのエージェントをサービスの一つとして列挙するだけです。するとazdは、適切なインフラストラクチャをプロビジョニングすることを認識します (たとえば、エージェントをホストするMicrosoft Foundry ModelsのエンドポイントやContainer Appなどです) そして、WebアプリやAPIの場合と同様に、エージェントのコードをデプロイします。
 
-つまり、根本的に新しいことを学ぶ必要はありません。azd が Web サービスを管理する方法を理解していれば、エージェントの管理方法も既に理解しています。
+つまり、根本的に新しいことを学ぶ必要はありません。azdがWebサービスを管理する方法を理解していれば、エージェントの管理方法もすでに理解しています。
 
-## 設定の階層
+## 構成の階層
 
-azd は階層的な設定システムを使用します:
-1. <strong>コマンドラインフラグ</strong>（最優先）
-2. <strong>環境変数</strong>
-3. <strong>ローカルプロジェクト設定</strong>（`.azd/config.json`）
-4. <strong>グローバルユーザー設定</strong>（`~/.azd/config.json`）
-5. <strong>デフォルト値</strong>（最下位）
+azdには構成の適用箇所が複数あり、すべてを覆う単一のオーバーレイがあるわけではありません。
+- <strong>グローバルなユーザー設定</strong>: `~/.azd/config.json`。管理対象は `azd config`.
+- <strong>プロジェクト定義</strong>: `azure.yaml` で、サービス、インフラストラクチャ、フックを指定します。
+- <strong>ローカル環境の選択</strong>: `.azure/config.json`.
+- <strong>環境ごとの値</strong>: `.azure/<name>/.env`。管理対象は `azd env`。追加の設定は、その環境の `config.json`.
+- <strong>フラグとプロセス変数</strong>: 特定のコマンドがサポートする設定のみを上書きします/プロバイダー。
 
-## グローバル設定
+任意の `azd env set` 値が自動的にインフラストラクチャのパラメーターやデプロイ済みアプリケーションの設定になるわけではありません。パラメーターファイル、サポート対象のサービス構成、またはフックで明示的に参照してください。
 
-### グローバルデフォルトの設定
+## グローバル構成
+
+### グローバルな既定値の設定
 ```bash
-# 既定のサブスクリプションを設定する
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# 既定のロケーションを設定する
+# Set default location
 azd config set defaults.location "eastus2"
 
-# 既定のリソースグループの命名規則を設定する
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# すべてのグローバル設定を表示する
+# View all global configuration
 azd config show
 
-# 設定を削除する
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### 一般的なグローバル設定
+### よく使われるグローバル設定
 ```bash
-# 開発の設定
-azd config set alpha.enable true                    # アルファ機能を有効にする
-azd config set telemetry.enabled false             # テレメトリを無効にする
-azd config set output.format json                  # 出力形式を設定する
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# セキュリティ設定
-azd config set auth.useAzureCliCredential true     # 認証に Azure CLI を使用する
-azd config set tls.insecure false                  # TLS 検証を強制する
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# パフォーマンス調整
-azd config set provision.parallelism 5             # リソースの並列作成
-azd config set deploy.timeout 30m                  # デプロイのタイムアウト
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ プロジェクト構成
 
-### azure.yaml の構造
-The `azure.yaml` file is the heart of your azd project:
+### azure.yamlの構造
+azdプロジェクトの中心となるのが、 `azure.yaml` ファイルです。
 
 ```yaml
 # Minimum configuration
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,7 +173,9 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
-### サービス設定オプション
+これは **プロジェクト定義の例であり、**, 用意されたスターターではありません。実行する前に、参照されているソースディレクトリ、フックスクリプト、パッケージスクリプト、および対応する `infra/main.bicep`/`main.parameters.json` を作成してください。データベースはインフラストラクチャに定義します。 `postgres` は組み込みのサービスホストではありません。インフラストラクチャのパラメーターは `infra.parameters`.
+
+### サービス構成のオプション
 
 #### ホストの種類
 ```yaml
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### 言語固有の設定
+#### 言語別のビルドフック
+
+以下のサービス断片はフックの例です。各サービスの実際の `project` および `host`. `buildCommand` と組み合わせてください。 `startCommand` は汎用的なazdサービスプロパティではありません。アプリケーション、Dockerfile、またはホストのインフラストラクチャで起動を構成してください。
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
 ## 🌟 環境管理
 
 ### 環境の作成
 ```bash
-# 新しい環境を作成する
+# Create a new environment
 azd env new development
 
-# 特定の場所で作成する
+# Create with specific location
 azd env new staging --location "westus2"
 
-# テンプレートから作成する
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
-### 環境設定
-各環境は `.azure/<env-name>/config.json` に独自の設定を持っています:
+### 環境構成
+環境の基本的な値は `.azure/<env-name>/.env`に保存します。これには `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`と `AZURE_LOCATION`が含まれます。追加の環境JSON設定には `azd env config get/set` を使用してください。以下のJSONは **概念上のアプリケーション状態を示すものであり、**, azdの構成スキーマではありません。azdのファイルにコピーしないでください。
 
 ```json
 {
@@ -264,129 +265,133 @@ azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### 環境変数
+
+**平文で示すデモのみ.** 通常の `azd env set` 値は `.azure/<name>/.env` に書き込まれ、読み取りコマンドで表示されることがあります。例のAPIキーを実際の認証情報として使用しないでください。シークレットには `azd env set-secret` を使用し、実行時に明示的に接続してください。
+
 ```bash
-# 環境固有の変数を設定する
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# 環境変数を表示する
+# View environment variables
 azd env get-values
 
-# 期待される出力:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# 環境変数を削除する
+# Remove environment variable
 azd env unset DEBUG
 
-# 削除を確認する
+# Verify removal
 azd env get-values | grep DEBUG
-# (何も返さないはず)
+# (should return nothing)
 ```
 
 ### 環境テンプレート
-一貫した環境セットアップのために `.azure/env.template` を作成します:
+プロジェクトのルートに、 <strong>シークレットを含まない手動管理の</strong> `.env.example` を作成して、一貫したセットアップを実現しましょう。azdは `env.template`:
 ```bash
-# 必須の変数
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# アプリケーション設定
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# 任意の開発設定
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### チーム間で環境を共有する
+### という名前のファイルを自動的に読み込みません。
 
-複数人でプロジェクトに取り組む場合、<strong>リポジトリに含めるものとローカルに留めるもの</strong>について合意する必要があります。azd は各環境を `.azure/` フォルダーの下に保持しますが、そのすべてがコミットされるべきではありません。
+チームでの環境共有 <strong>リポジトリに含めるものとローカルにとどめるもの</strong>. 複数人でプロジェクトを進める場合は、何を共有するか決める必要があります。azdは各環境を `.azure/` フォルダーに保存しますが、そのすべてをコミットすべきではありません。
 
-**`.azure/` に含まれるもの:**
+**に含まれるもの `.azure/`:**
 
 ```
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**gitignore に入れるもの。** azd のデフォルトの `.gitignore` はすでに `.azure/` を除外します。そのままにしてください — `.env` ファイルはシークレットを含む可能性があり、リソース ID はプロビジョニングした人物に固有です。各チームメンバーはローカルに<strong>自分の</strong>環境を作成します:
+**gitignoreに含めるもの.** azdの既定の `.gitignore` では、すでに `.azure/`が除外されています。この設定は維持してください。 `.env` ファイルにはシークレットが含まれる可能性があり、リソースIDはプロビジョニングしたユーザーごとに異なるためです。チームメンバーはそれぞれローカルに <strong>独自の</strong> 環境を作成します。
 
 ```bash
-# 各開発者は自分の独立した環境を得るためにこれを一度実行します。
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**環境の切り替え。** 複数の環境を管理する開発者は、コマンドを実行する前にアクティブな環境を選択します:
+**環境の切り替え.** 複数の環境を管理する開発者は、コマンドを実行する前にアクティブな環境を選択します。
 
 ```bash
-azd env list                 # すべてのローカル環境とどれがデフォルトかを表示する
-azd env select staging       # 'staging' をアクティブな環境にする
-azd env get-values           # 正しい環境を指しているか確認する
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**チームに非シークレットのデフォルトを提供する。** 上記のようなテンプレート（`.azure/env.template` のような）をコミットして、誰がどの変数を設定すべきかを共有します — ただし記入済みの値をコミットしてはいけません。新しいメンバーはテンプレートをコピーして自分の値を記入します。
+**シークレットを含まない既定値をチームに提供する.** を `.env.example` の外にコミットします。新しいチームメンバーはそれをローカルのgitignore対象ファイルにコピーし、値を入力してから、 `.azure/` を使って明示的にインポートします。 `azd env set --file <local-file>`空のプレースホルダーで、動作中の環境を上書きしないでください。
 
-**CI/CD における環境。** パイプラインはローカルの `.azure/` フォルダーを読みません。代わりに、環境値をパイプライン変数/シークレットとして提供し、azd はプロセス環境からそれらを読み取ります:
+**CI/CDの環境/パイプライン.** はローカルの `.azure/` フォルダーを読み取りません。代わりに、環境の値をパイプライン変数として渡します/シークレットとして設定すると、azdはプロセス環境から読み取ります。
 
 ```bash
-# CIでは、azdはこれらを .azure/ ではなく環境から読み取ります
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **経験則：** インフラコード（`infra/`, `azure.yaml`）は Git で共有されますが、環境の<em>状態とシークレット</em>（`.azure/`）は開発者ごとおよびパイプラインごとに管理されます。`azd pipeline config` はパイプライン変数を自動的に設定します。
+> **経験則:** インフラストラクチャのコード (`infra/`, `azure.yaml`) はGitで共有し、環境の <em>状態とシークレット</em> (`.azure/`) は開発者ごと、パイプラインごとに管理します。 `azd pipeline config` がパイプライン変数を自動的に設定します。
 
-## 🔐 認証設定
+## 🔐 認証構成
 
-### Azure CLI 統合
+### Azure CLIとの連携
 ```bash
-# Azure CLI の認証情報を使用（デフォルト）
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# 特定のテナントでログイン
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# デフォルトのサブスクリプションを設定
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### サービス プリンシパル認証
-CI/CD パイプライン向け:
+### サービスプリンシパル認証
+CI/CD/パイプラインの場合：
 ```bash
-# 環境変数を設定する
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# または直接設定する
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
-### マネージド アイデンティティ
-Azure ホスト環境向け:
+### マネージドID
+Azureでホストされる環境の場合：
 ```bash
-# マネージドID認証を有効にする
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
-## 🏗️ インフラ構成
+## 🏗️ インフラストラクチャの構成
 
-### Bicep パラメータ
-インフラパラメータを `infra/main.parameters.json` で構成します:
+### Bicepパラメーター
+インフラストラクチャのパラメーターは、 `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -408,94 +413,91 @@ azd config set auth.msiClientId "your-managed-identity-client-id"
 }
 ```
 
-### Terraform 設定
-Terraform プロジェクトでは、`infra/terraform.tfvars` で構成します:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+### Terraformの構成
+Terraformプロジェクトでは、azdは `infra/main.tfvars.json`内のプレースホルダーを置換します。これらの名前は、宣言済みのTerraform入力変数と一致させる必要があります。
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
-## 🚀 デプロイ設定
+## 🚀 デプロイの構成
 
-### ビルド設定
+### ビルド構成
 ```yaml
 # In azure.yaml
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
-### Docker 設定
+### Docker構成
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-例 `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+パスはサービスプロジェクトからの相対パスです。Dockerfileでは、使用する `ARG` 値を宣言する必要があります。マルチステージビルドでは、デプロイ可能なステージを最後に置くか、カスタムのパッケージ化ワークフローを使用してください。 `docker.target` は、レビュー済みのスキーマでサポートされているプロパティではありません。
 
-## 🔧 高度な設定
+## 🔧 高度な構成
 
-### カスタムリソース命名
-```bash
-# 命名規則を設定する
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
-```
-
-### ネットワーク設定
+### カスタムリソース名
 ```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
 
-### 監視設定
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
+Bicepまたは/Terraformで実際のリソース名を定義し、リソースグループの作成もこの設定に合わせてください。汎用的な `naming.storageAccount` や `naming.keyVault` 構成キーはありません。
+
+### ネットワーク構成
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
 
-## 🎯 環境別設定
+以下の <strong>例示的なパラメーター項目を</strong> の下にある `infra/main.parameters.json` に組み込み、Bicepで対応するパラメーターを宣言して使用してください。 `parameters`これらの項目だけでは何も行われません。
+
+### 監視構成
+BicepまたはTerraformでApplication InsightsとLog Analyticsをプロビジョニングし、SDKでアプリケーションのテレメトリを構成してください。これらのリソースを作成する汎用的なトップレベルの/ブロックは `monitoring` にはありません。 `azure.yaml` については、 [監視インフラストラクチャ](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
+
+## 🎯 環境固有の構成
 
 ### 開発環境
 ```bash
-# .azure/開発/.env
+# .azure/development/.env
 DEBUG=true
 LOG_LEVEL=debug
 ENABLE_HOT_RELOAD=true
@@ -504,7 +506,7 @@ MOCK_EXTERNAL_APIS=true
 
 ### ステージング環境
 ```bash
-# .azure/ステージング/.env
+# .azure/staging/.env
 DEBUG=false
 LOG_LEVEL=info
 ENABLE_MONITORING=true
@@ -513,29 +515,30 @@ USE_PRODUCTION_APIS=true
 
 ### 本番環境
 ```bash
-# .azure/本番/.env
+# .azure/production/.env
 DEBUG=false
 LOG_LEVEL=error
 ENABLE_MONITORING=true
 ENABLE_SECURITY_HEADERS=true
 ```
 
-## 🔍 設定の検証
+## 🔍 構成の検証
 
-### 設定の検証
+### 構成の検証
 ```bash
-# 設定の構文を確認する
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# 環境変数をテストする
+# Test environment variables
 azd env get-values
 
-# インフラを検証する
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
-### 設定スクリプト
-`scripts/` に検証スクリプトを作成します:
+### 構成スクリプト
+検証スクリプトを次の場所に作成します： `scripts/`:
 
 ```bash
 #!/bin/bash
@@ -543,15 +546,15 @@ azd provision --dry-run
 
 echo "Validating configuration..."
 
-# 必須の環境変数を確認する
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# azure.yaml の構文を検証する
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
@@ -566,16 +569,20 @@ echo "Configuration validation passed!"
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+機密値をハードコードしない (別個の例示用構成であり、同じファイル内に2つ目の `database` キーを追加するものではありません):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
 ```
 
-### 2. 設定ファイルを整理する
+### 2. 構成ファイルを整理する
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -590,13 +597,13 @@ database:
 ### 3. バージョン管理に関する考慮事項
 ```bash
 # .gitignore
-.azure/*/config.json         # 環境設定（リソースIDを含む）
-.azure/*/.env               # 環境変数（秘密情報を含む可能性があります）
-.env                        # ローカル環境ファイル
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
-### 4. 設定のドキュメント化
-設定を `CONFIG.md` にドキュメント化します:
+### 4. 構成のドキュメント化
+構成を次のファイルに記録します： `CONFIG.md`:
 ```markdown
 # Configuration Guide
 
@@ -611,88 +618,87 @@ database:
 - Production: Uses production database, error logging only
 ```
 
-## 🎯 ハンズオン練習
+## 🎯 実践演習
 
-### 演習1：マルチ環境設定（15分）
+### 演習1：複数環境の構成 (15分)
 
-<strong>目標</strong>：異なる設定を持つ3つの環境を作成して構成する
+<strong>目標</strong>: 値の異なる3つのローカル環境を作成して構成します。初期化済みのプロジェクトから始め、同じ名前の環境がすでに存在する場合は、未使用の名前を使ってください。これらのアプリケーション固有の値は、テンプレートで使用されるまではテレメトリの/実行時設定を変更しません。
 
 ```bash
-# 開発環境を作成する
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# ステージング環境を作成する
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# 本番環境を作成する
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# 各環境を検証する
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
 **成功基準:**
-- [ ] 3 つの環境が正常に作成されている
-- [ ] 各環境に固有の設定がある
+- [ ] 3つの環境が正常に作成されている
+- [ ] 各環境に固有の構成が設定されている
 - [ ] エラーなく環境を切り替えられる
-- [ ] `azd env list` が 3 つすべての環境を表示する
+- [ ] `azd env list` ですべての環境が表示される
 
-### 演習2：シークレット管理（10分）
+### 演習2：Key Vaultシークレットの参照 (10～20分)
 
-<strong>目標</strong>：機密データを使った安全な設定を練習する
+<strong>目標</strong>: 平文の値ではなく、Key Vaultへの参照を保存します。 **開始条件:** 初期化済みの環境、Azureへのサインイン、シークレットの作成権限があるKey Vaultへのアクセス/と、ダミーのシークレットを読み取る権限が必要です。Vaultの操作には料金が発生する場合があります。
 
 ```bash
-# シークレットを設定する（出力には表示されない）
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# 非シークレットの設定を行う
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# 環境を表示する（シークレットは伏せられているはず）
-azd env get-values
-
-# シークレットが保存されていることを確認する
-azd env get DB_PASSWORD  # 実際の値を表示するはず
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
 **成功基準:**
-- [ ] シークレットが端末に表示されずに保存されている
-- [ ] `azd env get-values` がマスキングされたシークレットを表示する
-- [ ] `azd env get <SECRET_NAME>` が個別に実際の値を取得できる
+- [ ] 対話型コマンドで、選択したVaultとシークレット参照が表示される
+- [ ] ローカルの `.env` にダミーのシークレットではなく参照が含まれている
+- [ ] 実行時IDの/RBACと使用設定も必要であることを説明できる
+
+**よくある問題：:** 403エラーが発生した場合は、適切なVaultデータプレーンロールと、その設定が反映されるまでの時間が必要です。 `azd env set ... --secret` は有効なコマンドではありません。通常の `get-values`/`get-value` 出力はマスクされるとは限りません。トレーニング用の参照は `azd env unset TRAINING_API_KEY`で削除してください。ただし、Vault内のシークレットは削除されないため、作成した場合は別途クリーンアップが必要です。
 
 ## 次のステップ
 
-- [最初のプロジェクト](first-project.md) - 設定を実践で適用する
-- [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - デプロイに設定を使用する
-- [リソースのプロビジョニング](../chapter-04-infrastructure/provisioning.md) - 本番用の設定
+- [最初のプロジェクト](../chapter-01-foundation/first-project.md) - 構成を実際に適用する
+- [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md) - デプロイで構成を活用する
+- [リソースのプロビジョニング](../chapter-04-infrastructure/provisioning.md) - 本番環境に対応した構成
 
 ## 参考資料
 
-- [azd 設定リファレンス](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml スキーマ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [環境変数](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [azd構成リファレンス](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [azure.yamlスキーマ](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [環境変数](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD入門](../../README.md)
-- **📖 現在の章**: 第3章 - 設定と認証
-- **⬅️ 前へ**: [最初のプロジェクト](first-project.md)
-- **➡️ 次へ**: [第4章 - インフラをコードとして](../chapter-04-infrastructure/deployment-guide.md)
-- <strong>次のレッスン</strong>: [最初のプロジェクト](first-project.md)
+- **📚 コースホーム**: [AZD 初心者向け](../../README.md)
+- **📖 現在の章**: 第3章 - 構成と認証
+- **⬅️ 前へ**: [最初のプロジェクト](../chapter-01-foundation/first-project.md)
+- **➡️ 次の章**: [第4章: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
+- <strong>次のレッスン</strong>: [認証とセキュリティ](authsecurity.md)
 
 ---
 

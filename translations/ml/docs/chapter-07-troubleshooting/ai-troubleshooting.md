@@ -1,64 +1,61 @@
-# AI-സവിശേഷ തകരാറുകൾ പരിഹരിക്കൽ ഗൈഡ്
+# AI-നിർദ്ദിഷ്ട ട്രബിൾഷൂട്ടിംഗ് ഗൈഡ്
 
-**അധ്യായം നാവിഗേഷൻ:**
-- **📚 കോഴ്‌സ് ഹോം**: [AZD For Beginners](../../README.md)
-- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 7 - തകരാറുകൾ പരിഹരിക്കൽ & ഡീബഗ്ഗിംഗ്
-- **⬅️ മുൻപത്തെ**: [Debugging Guide](debugging.md)
-- **➡️ അടുത്ത അധ്യായം**: [Chapter 8: Production & Enterprise Patterns](../chapter-08-production/production-ai-practices.md)
-- **🤖 ബന്ധപ്പെട്ടത്**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**അധ്യായ നാവിഗേഷൻ:**
+- **📚 കോഴ്‌സ് ഹോം**: [തുടക്കക്കാർക്കുള്ള AZD](../../README.md)
+- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 7 - ട്രബിൾഷൂട്ടിംഗും ഡീബഗ്ഗിംഗും
+- **⬅️ മുമ്പത്തേത്**: [ഡീബഗ്ഗിംഗ് ഗൈഡ്](debugging.md)
+- **➡️ അടുത്ത അധ്യായം**: [അധ്യായം 8: പ്രൊഡക്ഷനും എന്റർപ്രൈസ് മാതൃകകളും](../chapter-08-production/production-ai-practices.md)
+- **🤖 ബന്ധപ്പെട്ടവ**: [അധ്യായം 2: AI-ആദ്യ വികസനം](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-AZD ഉപയോഗിച്ച് AI പരിഹാരങ്ങൾ വിന്യസിക്കുമ്പോഴുണ്ടാകുന്ന സാധാരണ പ്രശ്നങ്ങൾ അഭിമുഖീകരിക്കുന്ന ഈ സമഗ്ര തകരാറുകൾ പരിഹരിക്കൽ ഗൈഡ്, Azure AI സർവീസുകളുമായി ബന്ധപ്പെട്ട പ്രത്യേക പരിഹാരങ്ങളും ഡീബഗ്ഗിംഗ് സാങ്കേതിക വിദ്യകളും നൽകുന്നു.
+AZD ഉപയോഗിച്ച് AI പരിഹാരങ്ങൾ വിന്യസിക്കുമ്പോൾ നേരിടുന്ന സാധാരണ പ്രശ്നങ്ങളും Azure AI സേവനങ്ങൾക്കുള്ള പ്രത്യേക പരിഹാരങ്ങളും ഡീബഗ്ഗിംഗ് സാങ്കേതികവിദ്യകളും ഈ സമഗ്ര ട്രബിൾഷൂട്ടിംഗ് ഗൈഡ് വിശദീകരിക്കുന്നു.
 
-## ഉള്ളടക്ക പട്ടിക
+> **പരിധി:** കമാൻഡുകളിൽ ഉദാഹരണ റിസോഴ്‌സ് പേരുകളാണ് ഉപയോഗിച്ചിരിക്കുന്നത്; അവ മാറ്റി ശരിയായ സബ്‌സ്‌ക്രിപ്ഷൻ തിരഞ്ഞെടുക്കുക. Bicep ബ്ലോക്കുകൾ നിലവിലുള്ള ടെംപ്ലേറ്റിൽ ചേർക്കാനുള്ള ഭാഗങ്ങളാണ്, ഒറ്റയ്ക്ക് വിന്യസിക്കാവുന്നവയല്ല. Python സ്നിപ്പറ്റുകൾക്ക് സൂചിപ്പിച്ച SDK-കളും ആപ്ലിക്കേഷൻ കോൺഫിഗറേഷനും ആവശ്യമാണ്. ഈ പരിശോധനയ്ക്കായി Azure-ൽ തത്സമയ വിന്യാസമൊന്നും നടത്തിയിട്ടില്ല.
 
-- [Microsoft Foundry Models Service പ്രശ്നങ്ങൾ](#azure-openai-service-issues)
-- [Azure AI Search പ്രശ്നങ്ങൾ](#azure-ai-search-പ്രശ്നങ്ങൾ)
-- [Container Apps വിന്യാസ പ്രശ്നങ്ങൾ](#container-apps-വിന്യാസ-പ്രശ്നങ്ങൾ)
-- [പ്രാമാണീകരണവും അനുവാദ പിശകുകളും](#പ്രാമാണീകരണവും-അനുവാദ-പിശകുകളും)
-- [മോഡൽ വിന്യാസ പരാജയങ്ങൾ](#മോഡൽ-വിന്യാസ-പരാജയങ്ങൾ)
-- [പ്രവർത്തനക്ഷമതയും സ്കെയ്‌ലിംഗും പ്രശ്നങ്ങൾ](#പ്രവർത്തനക്ഷമതയും-സ്കെയ്‌ലിംഗും-പ്രശ്നങ്ങൾ)
-- [ചെലവും കോറ്റാ മാനേജുമെന്റും](#ചെലവും-കോറ്റാ-മാനേജുമെന്റും)
-- [ഡീബഗ്ഗിംഗ് ഉപകരണങ്ങളും സാങ്കേതിക വിദ്യകളും](#ഡീബഗ്ഗിംഗ്-ഉപകരണങ്ങളും-സാങ്കേതിക-വിദ്യകളും)
+## ഉള്ളടക്കപ്പട്ടിക
 
-## Microsoft Foundry Models Service പ്രശ്നങ്ങൾ
+- [Microsoft Foundry Models സേവനത്തിലെ പ്രശ്നങ്ങൾ](#microsoft-foundry-models-service-issues)
+- [Azure AI Search പ്രശ്നങ്ങൾ](#azure-ai-search-problems)
+- [Container Apps വിന്യാസത്തിലെ പ്രശ്നങ്ങൾ](#container-apps-deployment-issues)
+- [പ്രാമാണീകരണവും അനുമതികളുമായി ബന്ധപ്പെട്ട പിശകുകളും](#authentication-and-permission-errors)
+- [മോഡൽ വിന്യാസത്തിലെ പരാജയങ്ങൾ](#model-deployment-failures)
+- [പ്രകടനവും സ്കെയിലിംഗും സംബന്ധിച്ച പ്രശ്നങ്ങൾ](#performance-and-scaling-issues)
+- [ചെലവും ക്വോട്ടാ മാനേജ്മെന്റും](#cost-and-quota-management)
+- [ഡീബഗ്ഗിംഗ് ഉപകരണങ്ങളും സാങ്കേതികവിദ്യകളും](#debugging-tools-and-techniques)
 
-### പ്രശ്നം: OpenAI സർവീസ് പ്രദേശത്ത് ലഭ്യമല്ല
+## Microsoft Foundry Models സേവനത്തിലെ പ്രശ്നങ്ങൾ
 
-**രോഗലക്ഷണങ്ങൾ:**
+### പ്രശ്നം: മേഖലയിൽ OpenAI സേവനം ലഭ്യമല്ല
+
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: The requested resource type is not available in the location 'westus'
 ```
 
 **കാരണങ്ങൾ:**
-- Microsoft Foundry Models തിരഞ്ഞെടുത്ത പ്രദേശത്ത് ലഭ്യമല്ല
-- മുൻഗണന നൽകിയ പ്രദേശങ്ങളിൽ കോറ്റാ അഴിച്ചിരിക്കുന്നു
-- പ്രദേശിക ശേഷി പരിമിതികൾ
+- തിരഞ്ഞെടുത്ത മേഖലയിൽ Microsoft Foundry Models ലഭ്യമല്ല
+- ആവശ്യമുള്ള മേഖലകളിലെ ക്വോട്ട തീർന്നു
+- മേഖലയിലെ ശേഷി പരിമിതികൾ
 
 **പരിഹാരങ്ങൾ:**
 
-1. **പ്രദേശ ലഭ്യത പരിശോധിക്കുക:**
+1. **മേഖലാ ലഭ്യത പരിശോധിക്കുക:**
 ```bash
-# OpenAI-ക്ക് ലഭ്യമായ പ്രദേശങ്ങൾ പട്ടികപ്പെടുത്തുക
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **AZD കോൺഫിഗറേഷൻ അപ്‌ഡേറ്റ് ചെയ്യുക:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **AZD കോൺഫിഗറേഷൻ അപ്ഡേറ്റ് ചെയ്യുക:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
-3. **മറ്റു പ്രദേശങ്ങൾ ഉപയോഗിക്കുക:**
+3. **മറ്റു മേഖലകൾ ഉപയോഗിക്കുക:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -68,90 +65,82 @@ parameters:
 param openAiLocation string = 'eastus2'
 ```
 
-### പ്രശ്നം: മോഡൽ വിന്യാസ കോറ്റാ മികവുകൾ
+### പ്രശ്നം: മോഡൽ വിന്യാസ ക്വോട്ട കവിഞ്ഞു
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Deployment failed due to insufficient quota
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **നിലവിലുള്ള കോറ്റാ പരിശോധിക്കുക:**
+1. **നിലവിലെ ക്വോട്ട പരിശോധിക്കുക:**
 ```bash
-# ക്വോട്ട ഉപയോഗം പരിശോധിക്കുക
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **കോറ്റാ വർദ്ധിപ്പിക്കാൻ അഭ്യർഥിക്കുക:**
-```bash
-# കൊട്ടസ്ഥാനങ്ങളില്‍ വര്‍ധനവിനുള്ള അപേക്ഷ സമര്‍പ്പിക്കുക
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **ക്വോട്ട വർധന അഭ്യർത്ഥിക്കുക:**
+ബാധിച്ച സബ്‌സ്‌ക്രിപ്ഷൻ, മേഖല, മോഡൽ, വിന്യാസ തരം എന്നിവയ്ക്കായി Foundry പോർട്ടലിലെ ക്വോട്ട മാനേജ്മെന്റ് പ്രവർത്തനക്രമം ഉപയോഗിക്കുക. കാണുക [ഔദ്യോഗിക ക്വോട്ടാ മാർഗനിർദേശം](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). VM ക്വോട്ടയ്ക്കുള്ള അഭ്യർത്ഥന മോഡൽ ക്വോട്ട വർധിപ്പിക്കില്ല.
 
-3. **മോഡൽ ശേഷി മെച്ചപ്പെടുത്തുക:**
+3. **മോഡൽ ശേഷി ഒപ്റ്റിമൈസ് ചെയ്യുക:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
 
 ### പ്രശ്നം: അസാധുവായ API പതിപ്പ്
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: The API version '2023-05-15' is not available for OpenAI
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **അനുവദിച്ച API പതിപ്പ് ഉപയോഗിക്കുക:**
+1. **പിന്തുണയ്ക്കുന്ന API പതിപ്പ് ഉപയോഗിക്കുക:**
 ```python
-# ഏറ്റവും പുതിയ പിന്തുണയുള്ള പതിപ്പ് ഉപയോഗിക്കുക
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
-2. **API പതിപ്പുകളുടെ പൊരുത്തം പരിശോധിക്കുക:**
-```bash
-# പിന്തുണയ്ക്കുന്ന API വേർഷനുകളുടെ പട്ടിക
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+2. **API പതിപ്പ് അനുയോജ്യത പരിശോധിക്കുക:**
+കാണുക [Azure OpenAI API ജീവിതചക്ര റഫറൻസ്](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle). ARM റിസോഴ്‌സ് പ്രൊവൈഡറിന്റെ API പതിപ്പുകളിൽ **ഉൾപ്പെടില്ല** inference/ഡാറ്റാ പ്ലെയിൻ API പതിപ്പുകൾ. പുതിയ v1 ക്ലയന്റുകൾ ഉപയോഗിക്കുന്നത് `/openai/v1/` തീയതിയോടുകൂടിയ പതിപ്പില്ലാതെ `api-version`ആണ്; രണ്ട് ക്ലയന്റ് കോൺഫിഗറേഷനുകളും കൂട്ടിക്കലർത്തരുത്.
 
 ## Azure AI Search പ്രശ്നങ്ങൾ
 
-### പ്രശ്നം: Search സർവീസ് വിലയിരുത്തൽ നില അപര്യാപ്തം
+### പ്രശ്നം: Search സേവനത്തിന്റെ വിലനില മതിയാകുന്നില്ല
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Semantic search requires Basic tier or higher
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **വിലയിരുത്തൽ നില അപ്‌ഡേറ്റുചെയ്യുക:**
+1. **പിന്തുണയ്ക്കുന്ന വിലനില ഉപയോഗിക്കുക:**
+
+Semantic ranker-ന് Basic അല്ലെങ്കിൽ അതിനുമുകളിലുള്ള നിര ആവശ്യമാണ്. Free-യിൽ നിന്ന്/Basic-ലേക്ക് മാറുമ്പോൾ പുതിയ search service സൃഷ്ടിച്ച് ഇൻഡക്സുകൾ വീണ്ടും നിർമ്മിക്കേണ്ടിവരാം; SKU തിരുത്തിയാൽ അതേ സേവനത്തിൽ അപ്‌ഗ്രേഡ് ഉറപ്പാകില്ല.
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **സെമാന്റിക് സെർച്ച് നിശ്ചലമാക്കുക (വികസനത്തിനായി):**
+2. **Semantic Search പ്രവർത്തനരഹിതമാക്കുക (വികസനം):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,18 +168,18 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### പ്രശ്നം: ഇൻഡക്സ് സൃഷ്ടിക്കൽ പരാജയം
+### പ്രശ്നം: ഇൻഡക്സ് സൃഷ്ടിക്കൽ പരാജയങ്ങൾ
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Cannot create index, insufficient permissions
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **Search സർവീസ് കീകൾ സ്ഥിരീകരിക്കുക:**
+1. **Search സേവനത്തിന്റെ കീകൾ പരിശോധിക്കുക:**
 ```bash
-# സെർച്ച് സർവീസ് അഡ്മിൻ കീ ലഭിക്കുക
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
@@ -198,12 +187,13 @@ az search admin-key show \
 
 2. **ഇൻഡക്സ് സ്കീമ പരിശോധിക്കുക:**
 ```python
-# സൂചിക സ്കീമ പരിശോദിക്കുക
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -214,30 +204,31 @@ def validate_index_schema(index_definition):
 
 3. **Managed Identity ഉപയോഗിക്കുക:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
 
-## Container Apps വിന്യാസ പ്രശ്നങ്ങൾ
+## Container Apps വിന്യാസത്തിലെ പ്രശ്നങ്ങൾ
 
-### പ്രശ്നം: കണ്ടെയ്‌നർ ബിൽഡ് പരാജയം
+### പ്രശ്നം: കണ്ടെയ്‌നർ നിർമ്മാണം പരാജയപ്പെടുന്നു
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Failed to build container image
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **Dockerfile വാക്യരചന പരിശോധിക്കുക:**
+1. **Dockerfile വാക്യഘടന പരിശോധിക്കുക:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **അവലംബങ്ങൾ സ്ഥിരീകരിക്കുക:**
+2. **ഡിപൻഡൻസികൾ സാധൂകരിക്കുക:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
 3. **ഹെൽത്ത് ചെക്ക് ചേർക്കുക:**
 ```python
-# main.py - ഹെൽത്ത് ചെക്ക് എൻഡ്‌പോയിന്റ് ചേർക്കുക
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,16 +275,16 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### പ്രശ്നം: കണ്ടെയ്‌നർ ആപ്പ് സ്റ്റാർട്ട് അപരാജയം
+### പ്രശ്നം: Container App ആരംഭിക്കുന്നതിൽ പരാജയം
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Container failed to start within timeout period
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **സ്റ്റാർട്ട് അപ്പ് ടൈംഔട്ട് വർദ്ധിപ്പിക്കുക:**
+1. **ആരംഭ സമയപരിധി വർധിപ്പിക്കുക:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **മോഡൽ ലോഡിംഗ് മെച്ചപ്പെടുത്തുക:**
+2. **മോഡൽ ലോഡിംഗ് ഒപ്റ്റിമൈസ് ചെയ്യുക:**
 ```python
-# സ്റ്റാർട്ടപ്പ് സമയമു കുറയ്ക്കാൻ മodelുകൾ ലേസി ലോഡ് ചെയ്യുക
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,40 +336,40 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # ഇവിടെ AI ക്ലയന്റ് ഇൻഷിയലൈസ് ചെയ്യുക
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # സ്റ്റാർട്ടപ്പ്
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # ഷട്ട്ഡൗൺ
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
 
-## പ്രാമാണീകരണവും അനുവാദ പിശകുകളും
+## പ്രാമാണീകരണവും അനുമതികളുമായി ബന്ധപ്പെട്ട പിശകുകളും
 
-### പ്രശ്നം: Managed Identity അവകാശം നിരാകരിച്ചത്
+### പ്രശ്നം: Managed Identity-യുടെ അനുമതി നിഷേധിച്ചു
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Authentication failed for Microsoft Foundry Models Service
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **റോൾ നിയോഗങ്ങൾ പരിശോധിക്കുക:**
+1. **റോൾ അസൈൻമെന്റുകൾ പരിശോധിക്കുക:**
 ```bash
-# നിലവിലെ റോൾ നിയമനങ്ങൾ പരിശോധിക്കുക
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
 
-2. **ആവശ്യമായ റോളുകൾ നിയോഗിക്കുക:**
+2. **ആവശ്യമായ റോളുകൾ നൽകുക:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -391,31 +386,37 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-3. **പ്രാമാണീകരണം പരിശോധിക്കുക:**
+3. **പ്രാമാണീകരണം പരീക്ഷിക്കുക:**
 ```python
-# മാനേജ്ഡ് ഐഡന്റിറ്റി അവലോകനം പരിശോധന നടത്തുക
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### പ്രശ്നം: കീ വോൾട്ട് ആക്‌സസ് നിരാകരണം
+ടോക്കൺ ലഭ്യമാക്കാൻ കഴിയുന്നത് പ്രാമാണീകരണം ശരിയാണെന്ന് തെളിയിക്കുന്നു; മോഡൽ പ്രവർത്തിപ്പിക്കാനുള്ള അനുമതിയുണ്ടെന്ന് അതുകൊണ്ട് തെളിയിക്കാനാവില്ല. ഉദ്ദേശിച്ച പ്രവർത്തനം പ്രത്യേകം പരീക്ഷിക്കുക. പ്രാദേശികമായി, `DefaultAzureCredential` ഡെവലപ്പർ ക്രെഡൻഷ്യലുകൾ ഉപയോഗിച്ചേക്കാം; Azure-ൽ, ഉദ്ദേശിച്ച managed identity തന്നെയാണ് തിരഞ്ഞെടുത്തിരിക്കുന്നതെന്ന് ഉറപ്പാക്കുക.
 
-**രോഗലക്ഷണങ്ങൾ:**
+### പ്രശ്നം: Key Vault-ലേക്കുള്ള പ്രവേശനം നിഷേധിച്ചു
+
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: The user, group or application does not have secrets get permission
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **കീ വോൾട്ട് അധികാരങ്ങൾ അനുവദിക്കുക:**
+1. **Key Vault അനുമതികൾ നൽകുക:**
+
+ഇനിപ്പറയുന്ന access-policy ഭാഗം ഉപയോഗിക്കുക, അതും `enableRbacAuthorization: false`ഉള്ള vault-ന് മാത്രമായി. RBAC സജ്ജമാക്കിയ vault-നായി ഓപ്ഷൻ 2 ഉപയോഗിക്കുക; access policy ചേർത്താൽ RBAC മോഡിൽ ഡാറ്റാ പ്ലെയിൻ പ്രവേശനം ലഭിക്കില്ല.
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **ആക്‌സസ് നയങ്ങൾ പകരം RBAC ഉപയോഗിക്കുക:**
+2. **Access Policies-നു പകരം RBAC ഉപയോഗിക്കുക:**
+
+Vault-ൽ `enableRbacAuthorization: true`ഉണ്ടായിരിക്കണം; അനുമതി മോഡൽ മാറ്റുമ്പോൾ നിലവിലുള്ള പ്രവേശന ക്രമീകരണങ്ങളുടെ ആസൂത്രിത മൈഗ്രേഷൻ ആവശ്യമാണ്.
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -447,11 +450,11 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## മോഡൽ വിന്യാസ പരാജയങ്ങൾ
+## മോഡൽ വിന്യാസത്തിലെ പരാജയങ്ങൾ
 
 ### പ്രശ്നം: മോഡൽ പതിപ്പ് ലഭ്യമല്ല
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Model version 'gpt-4-32k' is not available
 ```
@@ -460,79 +463,63 @@ Error: Model version 'gpt-4-32k' is not available
 
 1. **ലഭ്യമായ മോഡലുകൾ പരിശോധിക്കുക:**
 ```bash
-# ലഭ്യമായ മോഡലുകളുടെ പട്ടിക
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **മോഡൽ ഫാള്ബാക്കുകൾ ഉപയോഗിക്കുക:**
+2. **ലഭ്യമായ ഒരു മോഡൽ വ്യക്തമായി തിരഞ്ഞെടുക്കുക:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
-3. **വിന്യാസം മുമ്പ് മോഡൽ പരിശോധിക്കുക:**
-```python
-# പ്രീ-ഡിപ്ലോയ്മെന്റ് മോഡൽ വാലിഡേഷൻ
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **വിന്യസിക്കുന്നതിന് മുമ്പ് മോഡൽ സാധൂകരിക്കുക:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
-## പ്രവർത്തനക്ഷമതയും സ്കെയ്‌ലിംഗും പ്രശ്നങ്ങൾ
+## പ്രകടനവും സ്കെയിലിംഗും സംബന്ധിച്ച പ്രശ്നങ്ങൾ
 
-### പ്രശ്നം: ഉയർന്ന ലേറ്റൻസി പ്രതികരണങ്ങൾ
+### പ്രശ്നം: പ്രതികരണങ്ങളിൽ ഉയർന്ന ലേറ്റൻസി
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 - പ്രതികരണ സമയങ്ങൾ > 30 സെക്കൻഡ്
-- ടൈംഔട്ട് പിശകുകൾ
-- മോശം ഉപയോക്തൃ അനുഭവം
+- സമയപരിധി കഴിഞ്ഞുള്ള പിശകുകൾ
+- ഉപയോക്തൃ അനുഭവം മോശമാകുന്നു
 
 **പരിഹാരങ്ങൾ:**
 
-1. **റിക്വസ്റ്റ് ടൈംഔട്ട് നടപ്പിലാക്കുക:**
+1. **അഭ്യർത്ഥനകൾക്കുള്ള സമയപരിധികൾ നടപ്പിലാക്കുക:**
 ```python
-# ശരിയായ ടൈംഔട്ടുകൾ ക്രമീകരിക്കുക
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **പ്രതികരണം കാഷ് ചെയ്യുക:**
+2. **പ്രതികരണ കാഷിംഗ് ചേർക്കുക:**
 ```python
-# പ്രതികരണങ്ങള്‍ക്കുള്ള Redis കാഷെ
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -565,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **ഓട്ടോ-സ്കെയ്‌ലിംഗ് ക്രമീകരിക്കുക:**
+3. **ഓട്ടോ-സ്കെയിലിംഗ് കോൺഫിഗർ ചെയ്യുക:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -599,16 +586,16 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### പ്രശ്നം: മെമ്മറി ഔട്ട്ഒഫ് പിശകുകൾ
+### പ്രശ്നം: മെമ്മറി പിശകുകൾ
 
-**രോഗലക്ഷണങ്ങൾ:**
+**ലക്ഷണങ്ങൾ:**
 ```
 Error: Container killed due to memory limit exceeded
 ```
 
 **പരിഹാരങ്ങൾ:**
 
-1. **മെമ്മറി അലോക്കേഷൻ വർദ്ധിപ്പിക്കുക:**
+1. **മെമ്മറി അനുവദിക്കൽ വർധിപ്പിക്കുക:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **മെമ്മറി ഉപയോഗം മെച്ചപ്പെടുത്തുക:**
+2. **മെമ്മറി ഉപയോഗം ഒപ്റ്റിമൈസ് ചെയ്യുക:**
 ```python
-# മെമ്മറി-ക്ഷമതയുള്ള മോഡൽ കൈകാര്യം ചെയ്യൽ
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # പ്രോസസ്സിംഗ് തുടങ്ങുന്നതിന് മുമ്പ് മെമ്മറി ഉപയോഗം പരിശോധിക്കുക
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # ഗാർബേജ് ശേഖരണം ബലംപ്രയോഗിക്കുക
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # പ്രോസസ്സിംഗ് കഴിഞ്ഞ് ശുചീകരിക്കുക
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## ചെലവും കോറ്റാ മാനേജുമെന്റും
+## ചെലവും ക്വോട്ടാ മാനേജ്മെന്റും
 
-### പ്രശ്നം: അനിയന്ത്രിതമായ ഉയർന്ന ചിലവുകൾ
+### പ്രശ്നം: പ്രതീക്ഷിച്ചതിലും കൂടുതലായ ചെലവ്
 
-**രോഗലക്ഷണങ്ങൾ:**
-- Azure ബിൽ പ്രതീക്ഷിച്ചതിന്റെ മേൽ
-- ടോക്കൺ ഉപയോഗം കണക്കുകളിൽ കൂടുതലായി
-- ബഡ്ജറ്റ് അലർട്ടുകൾ സജീവമാക്കപ്പെട്ടത്
+**ലക്ഷണങ്ങൾ:**
+- Azure ബിൽ പ്രതീക്ഷിച്ചതിലും കൂടുതലാണ്
+- ടോക്കൺ ഉപയോഗം കണക്കുകൂട്ടലുകൾ കവിയുന്നു
+- ബജറ്റ് അലേർട്ടുകൾ പ്രവർത്തനക്ഷമമായി
 
 **പരിഹാരങ്ങൾ:**
 
 1. **ചെലവ് നിയന്ത്രണങ്ങൾ നടപ്പിലാക്കുക:**
 ```python
-# ടോക്കൺ ഉപയോഗം നിരീക്ഷിക്കുന്നു
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
-2. **ചെലവ് അലർട്ടുകൾ സജ്ജമാക്കുക:**
+ഈ ഇൻ-മെമ്മറി കൗണ്ടർ ഉദാഹരണത്തിന് മാത്രമുള്ളതാണ്; പ്രതിമാസ ചെലവ് നിയന്ത്രിക്കില്ല: പുനരാരംഭിക്കുമ്പോൾ ഇത് പുനഃക്രമീകരിക്കപ്പെടും, റെപ്ലിക്കകൾക്കിടയിൽ പങ്കിടില്ല, ഒരു കോൾ കഴിഞ്ഞാണ് ഉപയോഗം പരിശോധിക്കുന്നത്. യഥാർത്ഥ പരിധിക്ക് സ്ഥിരമായ അക്കൗണ്ടിംഗ്, അഭ്യർത്ഥനകൾക്ക് മുമ്പുള്ള സമകാലികത സുരക്ഷിതമാക്കിയ റിസർവേഷനുകൾ, പ്രതിമാസ പുനഃക്രമീകരണ നയം എന്നിവ ആവശ്യമാണ്. കണ്ടെയ്‌നർ മെമ്മറി മെട്രിക്കുകൾ cgroup പരിധികളും കണക്കിലെടുക്കണം; `psutil.virtual_memory()` കണ്ടെയ്‌നർ പരിധി അളക്കാൻ വിശ്വസനീയമല്ല, കൂടാതെ garbage collection മെമ്മറി പരിധി നടപ്പിലാക്കുന്നുമില്ല.
+
+2. **ചെലവ് അലേർട്ടുകൾ സജ്ജീകരിക്കുക:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **മോഡൽ തിരഞ്ഞെടുപ്പ് മെച്ചപ്പെടുത്തുക:**
+ടെംപ്ലേറ്റിൽ `budgetStartDate` ഉം `budgetEndDate` ഉം നിർവചിക്കുക. ബജറ്റുകൾ അറിയിപ്പുകൾ നൽകും; അവ റിസോഴ്‌സുകൾ നിർത്തുകയോ കർശനമായ ചെലവ് പരിധി ഏർപ്പെടുത്തുകയോ ചെയ്യില്ല.
+
+3. **മോഡൽ തിരഞ്ഞെടുപ്പ് ഒപ്റ്റിമൈസ് ചെയ്യുക:**
 ```python
-# ചെലവിനു അനുസരിച്ചുള്ള മോഡൽ തിരഞ്ഞെടുപ്പ്
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -722,55 +717,67 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
         return 'gpt-4.1'
 ```
 
-## ഡീബഗ്ഗിംഗ് ഉപകരണങ്ങളും സാങ്കേതിക വിദ്യകളും
+## ഡീബഗ്ഗിംഗ് ഉപകരണങ്ങളും സാങ്കേതികവിദ്യകളും
 
 ### AZD ഡീബഗ്ഗിംഗ് കമാൻഡുകൾ
 
 ```bash
-# വിസ്തൃതമായ ലോഗിംഗ് സജ്ജമാക്കുക
+# Enable verbose logging
 azd up --debug
 
-# വിന്യാസത്തിന്റെ നില പരിശോധിക്കുക
+# Check deployment status
 azd show
 
-# അപ്ലിക്കേഷൻ ലോഗുകൾ കാണുക (മോണിറ്ററിംഗ് ഡാഷ്‌ബോർഡ് തുറക്കും)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# ഒരു നിമിഷം ഫലങ്ങൾ കാണുക
+# View live metrics
 azd monitor --live
 
-# പരിസ്ഥിതി വേരിയബിൾസ് പരിശോധിക്കുക
+# Check environment variables
 azd env get-values
 ```
 
-### AZD AI എക്സ്റ്റെൻഷൻ ഡയഗ്നോസ്റ്റിക് കമാൻഡുകൾ
+### ഡയഗ്നോസ്റ്റിക്സിനുള്ള AZD AI എക്സ്റ്റൻഷൻ കമാൻഡുകൾ
 
-`azd ai agent init` ഉപയോഗിച്ച് നിങ്ങൾ ഏജന്റുകൾ വിന്യസിച്ചിട്ടുണ്ടെങ്കിൽ, ഈ അധിക ഉപകരണങ്ങൾ ലഭ്യമാണ്:
+ഉപയോഗിച്ച് ഏജന്റുകൾ വിന്യസിച്ചിട്ടുണ്ടെങ്കിൽ `azd ai agent init`, ഈ അധിക ഉപകരണങ്ങളും ലഭ്യമാണ്:
 
 ```bash
-# ഏജന്റിന്റെ വിപുലീകരണം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# ഒരു മാനിഫെസ്റ്റിൽ നിന്ന് ഏജന്റിനെ വീണ്ടും പ്രാരംഭമാക്കുക അല്ലെങ്കിൽ അപ്‌ഡേറ്റ് ചെയ്യുക
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# പ്രോജക്ട് സ്റ്റേറ്റ് ചോദിക്കാൻ എഐ ടൂളുകൾക്ക് MCP സെർവറെ ഉപയോഗിക്കുക
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# അവലോകനത്തിനും აუსിറ്റിനും വേണ്ടി ഇൻഫ്രാസ്ട്രക്ചർ ഫയലുകൾ സൃഷ്‌ടിക്കുക
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **അത് പോലെ:** `azd infra generate` ഉപയോഗിച്ച് IaC ഡിസ്കിൽ എഴുതുക, വാസ്തവത്തിൽ ഏത് റിസോഴ്‌സുകൾ വിന്യസിച്ചുവെന്ന് പരിശോധിക്കാം. റിസോഴ്‌സ് കോൺഫിഗറേഷൻ പ്രശ്നങ്ങൾ ഡീബഗ്ഗിൽ ഇതു വളരെ സഹായകരമാണ്. മുഴുവൻ വിവരങ്ങൾക്ക് [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) കാണുക.
+> **നുറുങ്ങ്:** ഉപയോഗിച്ച് `azd infra generate` IaC ഡിസ്കിലേക്ക് എഴുതാം; അങ്ങനെ ഏതെല്ലാം റിസോഴ്‌സുകളാണ് പ്രൊവിഷൻ ചെയ്തതെന്ന് കൃത്യമായി പരിശോധിക്കാം. റിസോഴ്‌സ് കോൺഫിഗറേഷൻ പ്രശ്നങ്ങൾ ഡീബഗ്ഗ് ചെയ്യുമ്പോൾ ഇത് ഏറെ പ്രയോജനകരമാണ്. പൂർണ്ണ വിവരങ്ങൾക്ക് കാണുക [AZD AI CLI റഫറൻസ്](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) വിശദാംശങ്ങൾക്ക്.
 
-### അപ്ലിക്കേഷൻ ഡീബഗ്ഗിംഗ്
+**GA പ്രവർത്തനക്രമ ഡയഗ്നോസ്റ്റിക്സ് (2026-11-09):** പരിശോധിക്കുക `azd version` കുറഞ്ഞത് 1.37.0 ആണെന്ന് ഉറപ്പാക്കി `azd ext list --installed`പരിശോധിക്കുക. ആദ്യം `azd update` അല്ലെങ്കിൽ അതിന്റെ ഇൻസ്റ്റാളർ ഉപയോഗിച്ച് കോർ CLI അപ്ഡേറ്റ് ചെയ്യുക; തുടർന്ന് `azd ext upgrade microsoft.foundry`ഉപയോഗിച്ച് ബണ്ടിൽ അപ്ഡേറ്റ് ചെയ്യുക. പ്രാദേശിക പരാജയങ്ങൾക്ക്, നിലവിലെ uv, അടിസ്ഥാന സാമ്പിളിന് Python 3.13+, സേവന കോൺഫിഗറേഷനിലെ `PYTHONNOUSERSITE: "1"` എന്നതും `DefaultAzureCredential`ഉപയോഗിക്കുന്ന Azure ക്രെഡൻഷ്യലുകളും പരിശോധിക്കുക. പ്രോജക്റ്റ് ഡയറക്ടറിയിലെ മറ്റൊരു ടെർമിനലിൽ നിന്ന് `azd ai agent run` വിളിക്കുമ്പോൾ `--local` പ്രവർത്തിപ്പിച്ചുകൊണ്ടിരിക്കുക.
 
-1. **സംരചിത ലോക്കിംഗ്:**
+പ്രൊവിഷനിംഗ് വിജയിച്ചതുകൊണ്ട് ഡെവലപ്പർക്ക് ഡാറ്റാ പ്ലെയിൻ പ്രവേശനമുണ്ടെന്ന് തെളിയില്ല. RBAC മുന്നറിയിപ്പുകളും [ഹോസ്റ്റ് ചെയ്ത ഏജന്റിന്റെ അനുമതി മാട്രിക്സും](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)പരിശോധിക്കുക. സമയപരിധി കഴിഞ്ഞതുകൊണ്ട് വിന്യാസം പരാജയപ്പെട്ടെന്ന് ഉറപ്പിക്കാനാവില്ല: വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ശ്രമിച്ച പതിപ്പും ലോഗുകളും പരിശോധിക്കുക. മുമ്പത്തെ ഏജന്റുകളിലെ beta.23 പതിപ്പ് ഈ മുന്നറിയിപ്പുകളും A2A ഔട്ട്പുട്ടും മെച്ചപ്പെടുത്തിയിരുന്നു; ആ ചരിത്രപരമായ പരിഹാരങ്ങൾ വിവരിച്ചിരിക്കുന്നത് [റിലീസ് കുറിപ്പുകളിലാണ്](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes); ആ beta ഇൻസ്റ്റാൾ ചെയ്യേണ്ടതില്ല.
+
+ലഭ്യമല്ലെങ്കിൽ `azd ai eval` വേർതിരിച്ച് ഇൻസ്റ്റാൾ ചെയ്യുക; GA ബണ്ടിലിൽ അത് ഉൾപ്പെടുന്നില്ല. പഴയ ട്യൂട്ടോറിയലിലെ ഏജന്റ് മൂല്യനിർണയ കമാൻഡ് മൈഗ്രേഷൻ മാർഗനിർദേശം മാത്രം കാണിക്കുന്നുവെങ്കിൽ, വേറിട്ട `azure.ai.evaluations` പ്രവർത്തനക്രമം ഉപയോഗിക്കുക. Optimization-ന്റെ `azd ai eval` ഇനി പിന്തുണയ്ക്കുന്നില്ല `--config` പഴയ മൂല്യനിർണയ ഫയലുകൾ. കാണുക [മൂല്യനിർണയ മൈഗ്രേഷൻ](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) കൂടാതെ [ഒപ്റ്റിമൈസേഷൻ മൈഗ്രേഷൻ](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### ആപ്ലിക്കേഷൻ ഡീബഗ്ഗിംഗ്
+
+1. **ഘടനാപരമായ ലോഗിംഗ്:**
 ```python
 import logging
 import json
 
-# AI അപ്ലിക്കേഷനുകൾക്ക് ഘടനയാക്കിയ ലോഗിംഗ് കോൺഫിഗർ ചെയ്യുക
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,36 +796,40 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **ഹെൽത്ത് ചെക്ക് എന്റ്പോയിന്റുകൾ:**
+2. **ഹെൽത്ത് ചെക്ക് എൻഡ്‌പോയിന്റുകൾ:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI കണക്ഷൻ പരിശോധിക്കുക
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # സേർച്ച് സേവനം പരിശോധിക്കുക
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
 
-3. **പ്രവർത്തനക്ഷമത നിരീക്ഷണം:**
+3. **പ്രകടന നിരീക്ഷണം:**
 ```python
 import time
 from functools import wraps
@@ -853,39 +864,39 @@ def monitor_performance(func):
 
 | പിശക് കോഡ് | വിവരണം | പരിഹാരം |
 |------------|-------------|----------|
-| 401 | അനധികൃതം | API കീകൾയും മാനേജ്ഡ് ഐഡന്റിറ്റി കോൺഫിഗറേഷനും പരിശോധിക്കുക |
-| 403 | നിരോധനം | RBAC റോൾ നിയോഗങ്ങൾ സ്ഥിരീകരിക്കുക |
-| 429 | നിരക്ക് പരിമിതപ്പെടുത്തി | വളരുന്ന പിന്മാറ്റത്തോടെ പുനരായിപ്പിനുള്ള ലોજിക് നടപ്പിലാക്കുക |
-| 500 | ഉൾങ്ങൽ സർവർ പിശക് | മോഡൽ വിന്യാസ നിലയും ലോഗുകളും പരിശോധിക്കുക |
-| 503 | സർവീസ് ലഭ്യമല്ല | സർവീസ് ഹെൽത്ത്, പ്രദേശിക ലഭ്യത പരിശോധിക്കുക |
+| 401 | അനധികൃതം | API കീകളും managed identity കോൺഫിഗറേഷനും പരിശോധിക്കുക |
+| 403 | നിരോധിച്ചിരിക്കുന്നു | RBAC റോൾ അസൈൻമെന്റുകൾ പരിശോധിക്കുക |
+| 429 | അഭ്യർത്ഥന നിരക്ക് പരിധി കവിഞ്ഞു | എക്സ്പോണൻഷ്യൽ ബാക്ക്ഓഫോടുകൂടിയ റിട്രൈ ലോജിക് നടപ്പിലാക്കുക |
+| 500 | ആന്തരിക സെർവർ പിശക് | മോഡൽ വിന്യാസത്തിന്റെ നിലയും ലോഗുകളും പരിശോധിക്കുക |
+| 503 | സേവനം ലഭ്യമല്ല | സേവനത്തിന്റെ നിലയും മേഖലയിലെ ലഭ്യതയും പരിശോധിക്കുക |
 
-## അടുത്ത നടപടി മാനങ്ങൾ
+## അടുത്ത ഘട്ടങ്ങൾ
 
-1. **[AI Model Deployment Guide](../chapter-02-ai-development/ai-model-deployment.md)** deployment മികച്ച അനുഭവത്തിനായി അവലോകനം ചെയ്യുക
-2. **[Production AI Practices](../chapter-08-production/production-ai-practices.md)** എന്നത് സമ്പൂർണമായ എന്റർപ്രൈസ് പരിഹാരങ്ങൾക്കായി പൂർത്തിയാക്കുക
-3. **[Microsoft Foundry Discord](https://aka.ms/foundry/discord)** - കമ്മ്യൂണിറ്റി പിന്തുണക്കായി ചേരുക
-4. **പിശകുകൾ സമർപ്പിക്കുക** [AZD GitHub repository](https://github.com/Azure/azure-dev) - AZD-സംബന്ധിയായ പ്രശ്നങ്ങൾക്ക്
+1. **പരിശോധിക്കുക [AI മോഡൽ വിന്യാസ ഗൈഡ്](../chapter-02-ai-development/ai-model-deployment.md)** വിന്യാസത്തിലെ മികച്ച രീതികൾക്കായി
+2. **പൂർത്തിയാക്കുക [പ്രൊഡക്ഷൻ AI രീതികൾ](../chapter-08-production/production-ai-practices.md)** എന്റർപ്രൈസിന് അനുയോജ്യമായ പരിഹാരങ്ങൾക്കായി
+3. **ചേരുക [Microsoft Foundry Discord-ൽ](https://aka.ms/foundry/discord)** കമ്മ്യൂണിറ്റി പിന്തുണയ്ക്കായി
+4. **പ്രശ്നങ്ങൾ സമർപ്പിക്കുക** ലേക്ക് [AZD GitHub ശേഖരം](https://github.com/Azure/azure-dev) AZD-നിർദ്ദിഷ്ട പ്രശ്നങ്ങൾക്കായി
 
-## സ്രോതസ്സുകൾ
+## വിഭവങ്ങൾ
 
-- [Microsoft Foundry Models Service Troubleshooting](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Apps Troubleshooting](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Search Troubleshooting](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - നിങ്ങളുടെ എഡിറ്ററിൽ Azure തകരാറുകൾ പരിഹരിക്കുന്ന സ്കിൽസുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI ക്വോട്ടയും ത്രോട്ടിലിംഗും സംബന്ധിച്ച ട്രബിൾഷൂട്ടിംഗ്](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps ട്രബിൾഷൂട്ടിംഗ്](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Search ട്രബിൾഷൂട്ടിംഗ്](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - നിങ്ങളുടെ എഡിറ്ററിൽ Azure ട്രബിൾഷൂട്ടിംഗ് സ്കില്ലുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**അധ്യായം നാവിഗേഷൻ:**
-- **📚 കോഴ്‌സ് ഹോം**: [AZD For Beginners](../../README.md)
-- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 7 - തകരാറുകൾ പരിഹരിക്കൽ & ഡീബഗ്ഗിംഗ്
-- **⬅️ മുൻപത്തെ**: [Debugging Guide](debugging.md)
-- **➡️ അടുത്ത അധ്യായം**: [Chapter 8: Production & Enterprise Patterns](../chapter-08-production/production-ai-practices.md)
-- **🤖 ബന്ധപ്പെട്ടത്**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 സൂചിക**: [Azure Developer CLI Troubleshooting](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+**അധ്യായ നാവിഗേഷൻ:**
+- **📚 കോഴ്‌സ് ഹോം**: [തുടക്കക്കാർക്കുള്ള AZD](../../README.md)
+- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 7 - ട്രബിൾഷൂട്ടിംഗും ഡീബഗ്ഗിംഗും
+- **⬅️ മുമ്പത്തേത്**: [ഡീബഗ്ഗിംഗ് ഗൈഡ്](debugging.md)
+- **➡️ അടുത്ത അധ്യായം**: [അധ്യായം 8: പ്രൊഡക്ഷനും എന്റർപ്രൈസ് മാതൃകകളും](../chapter-08-production/production-ai-practices.md)
+- **🤖 ബന്ധപ്പെട്ടവ**: [അധ്യായം 2: AI-ആദ്യ വികസനം](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 റഫറൻസ്**: [Azure Developer CLI ട്രബിൾഷൂട്ടിംഗ്](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**പരിശോധനാ കുറിപ്പ്**:  
-ഈ രേഖ AI വിവര്‍ത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവര്‍ത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിക്കുമ്പോഴും, സ്വയമേധയാ വിവര്‍ത്തനങ്ങളില്‍ പിശകുകൾ അല്ലെങ്കിൽ അപാകതകൾ ഉണ്ടാകാമെന്ന് ദയവായി മനസ്സിലാക്കുക. മാതൃഭാഷകളിലെ യഥാർത്ഥ documento പ്രാധാന്യമുള്ള ഉറവിടമായി കണക്കാക്കണം. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മാനവ വിവര്‍ത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനത്തിന്റെ ഉപയോഗത്തിൽ നിന്നുണ്ടാകുന്ന തെറ്റിദ്ധാരണകളും തിരിച്ചറിയലുകളും үшін ഞങ്ങൾ ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നില്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

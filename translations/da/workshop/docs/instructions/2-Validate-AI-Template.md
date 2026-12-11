@@ -1,295 +1,153 @@
-# 2. Validér en Skabelon
+# 2. Valider en skabelon
 
-> Valideret mod `azd 1.27.1` i juli 2026.
+> Vejledningen til kilden er gennemgået i forhold til AZD 1.37.2 og det aktuelle eksempel den 4. november 2026. Skærmbillederne er illustrative; navigation i portalen, skabelonens standardindstillinger og tilgængeligheden af tjenester kan ændre sig. Denne gennemgang omfattede ikke en liveudrulning til Azure.
 
-!!! tip "VED SLUTNINGEN AF DETTE MODUL VIL DU VÆRE I STAND TIL AT"
+> [!TIP]
+> **Når du er færdig med dette modul, kan du:**
 
-    - [ ] Analysere AI-løsningsarkitektur
-    - [ ] Forstå AZD-udrulningsworkflow
-    - [ ] Bruge GitHub Copilot for hjælp til AZD-brug
-    - [ ] **Lab 2:** Udrul & valider AI Agents-skabelonen
-
----
-
-
-## 1. Introduktion
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) eller `azd` er et open-source kommandolinjeværktøj, som effektiviserer udviklerens workflow, når man bygger og implementerer applikationer til Azure.
-
-[AZD Skabeloner](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) er standardiserede repositories, som inkluderer eksempel applikationskode, _infrastruktur-som-kode_ assets og `azd` konfigurationsfiler for en sammenhængende løsningsarkitektur. Provisionering af infrastrukturen bliver lige så enkelt som en `azd provision` kommando - mens brug af `azd up` tillader dig at provisionere infrastruktur **og** implementere din applikation i ét trin!
-
-Som følge heraf kan det at kickstarte din applikationsudviklingsproces være lige så enkelt som at finde den rette _AZD Starter-skabelon_, som bedst matcher dine applikations- og infrastrukturelle behov - og derefter tilpasse repositoryet, så det passer til dine scenariekrav.
-
-Før vi begynder, lad os sikre, at du har Azure Developer CLI installeret.
-
-1. Åbn en VS Code terminal og skriv denne kommando:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Du burde se noget lignende dette!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Du er nu klar til at vælge og udrulle en skabelon med azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Skabelonvalg
+## 1. Kontrollér forudsætningerne
 
-Microsoft Foundry-platformen leveres med et [sæt anbefalede AZD-skabeloner](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started), der dækker populære løsningsscenarier som _multi-agent workflow automation_ og _multi-modal indholdsbehandling_. Du kan også finde disse skabeloner ved at besøge Microsoft Foundry-portalen.
+Værktøjet [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) håndterer udrulning af programmer ved hjælp af skabelonens konfiguration, infrastruktur og kode. Kontrollér din installerede version:
 
-1. Besøg [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Log ind på Microsoft Foundry-portalen, når du bliver bedt om det - du vil se noget i denne stil.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/da/01-pick-template.60d2d5fff5ebc374.webp)
+Brug de [aktuelle installations-/og opdateringsinstruktioner](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) om nødvendigt. Det gennemgåede eksempel angiver AZD `>=1.14.0`, men det anbefales at bruge en aktuel understøttet version. De valgfrie AI-udvidelser har separate versionskrav; dette eksempels almindelige `azd up` arbejdsgang kræver ikke agents-udvidelsen.
 
+Læs prøvens [konfiguration af Azure-konto](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) og [udrulningsvejledning](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md), før du klargør ressourcer. Bekræft dit abonnement, dine tilladelser, modeltilgængelighed, regionskvote og forventede omkostninger. En gratis Azure-konto garanterer ikke adgang til alle nødvendige tjenester eller gratis brug af dem.
 
-De **Basis** muligheder er dine startskabeloner:
+## 2. Åbn det valgte eksempel
 
-1. [ ] [Kom i gang med AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat), der implementerer en grundlæggende chatapplikation _med dine data_ til Azure Container Apps. Brug denne til at udforske et grundlæggende AI chatbot-scenarie.
-1. [X] [Kom i gang med AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents), som også implementerer en standard AI Agent (med Foundry Agents). Brug denne til at blive fortrolig med agent-baserede AI-løsninger, der involverer værktøjer og modeller.
+Brug [Kom godt i gang med AI-agenter](https://github.com/Azure-Samples/get-started-with-ai-agents) -lageret, der blev initialiseret i modul 1. Hvis du ikke har initialiseret det, kan du vælge et af følgende alternativer:
 
-Besøg det andet link i en ny browserfane (eller klik på `Open in GitHub` for det relaterede kort). Du burde se repositoryet for denne AZD-skabelon. Brug et øjeblik på at udforske README'en. Applikationsarkitekturen ser sådan ud:
+- Åbn et [Codespace for eksemplet](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Klon eksemplet, og følg det lokale/dev-container-opsætning.
+- I en **tom mappe**, køres:
 
-![Arch](../../../../../translated_images/da/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Initialisér ikke endnu en skabelon oven på et eksisterende projekt. Kør efterfølgende kommandoer fra prøvens rodmappe, der indeholder `azure.yaml`, ikke fra kursuslagerets rodmappe.
 
-## 3. Aktivering af skabelon
+Eksemplet hoster en agentbaseret chatapplikation i Container Apps og klargør understøttende Foundry-ressourcer. Gennemgå den aktuelle arkitektur og de valgfrie tjenester i stedet for at betragte et gammelt skærmbillede som en nøjagtig oversigt over ressourcerne.
 
-Lad os prøve at implementere denne skabelon og sikre, at den er gyldig. Vi følger retningslinjerne i afsnittet [Kom godt i gang](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started).
+![Illustrativ arkitektur](../../../../../translated_images/da/architecture.8cec470ec15c65c7.webp)
 
-1. Vælg et arbejdsmiljø for skabelon-repositoryet:
+## 3. Udrul med omtanke
 
-      - **GitHub Codespaces**: Klik på [dette link](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) og bekræft `Create codespace`
-      - **Lokal klon eller dev container**: Klon `Azure-Samples/get-started-with-ai-agents` og åbn det i VS Code
+```bash
+azd auth login
+azd up
+```
 
-1. Vent, indtil VS Code-terminalen er klar, og skriv derefter følgende kommando:
+Gennemgå spørgsmålene:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Vælg et unikt AZD-miljønavn.
+2. Vælg det tilsigtede abonnement, ikke blot det abonnement, der vises først.
+3. Vælg en region, der understøtter den nødvendige model/version/SKU og din kvote.
+4. Læs outputtet fra klargøring, udrulning og hooks efter udrulning.
 
-Fuldfør de workflow-trin, som denne vil udløse:
+De gennemgåede standardindstillinger omfatter `gpt-5-mini`, version `2025-08-07`og `GlobalStandard`. Kontrollér din initialiserede skabelon og kombinationerne af [understøttet model/og region](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Ingen region er garanteret at fungere i alle tilfælde.
 
-1. Du bliver bedt om at logge ind på Azure - følg instruktionerne for autentificering
-1. Indtast et unikt miljønavn for dig - f.eks. brugte jeg `nitya-mshack-azd`
-1. Dette vil oprette en `.azure/` mappe - du vil se en undermappe med miljønavnet
-1. Du bliver bedt om at vælge et abonnement - vælg standard
-1. Du bliver bedt om at vælge en lokation - brug `East US 2`
+Udrulningens varighed varierer. Hvis klargøringen mislykkes, skal du gemme fejlen og rette årsagen, før du prøver igen. Slet ikke udrulningen, og slet ikke ressourcer permanent som et generisk fejlfindingstrin.
 
-Nu venter du på, at provisioneringen bliver færdig. **Dette tager 10-15 minutter**
+## 4. Validér programmet
 
-1. Når det er færdigt, viser din konsol en SUCCESS-meddelelse som denne:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Din Azure Portal vil nu have en provisioneret resource group med det miljønavn:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/da/02-provisioned-infra.46c706b14f56e0bf.webp)
+Åbn slutpunktet for `api_and_frontend`, eller find Container App i udrulningens ressourcegruppe i [Azure-portalen](https://portal.azure.com/). Følg prøvens instruktioner om adgang/og godkendelse, hvis der kræves login; deaktivér ikke godkendelse for at få en hurtigtest til at bestå.
 
-1. **Du er nu klar til at validere den udrullede infrastruktur og applikation**.
+![Illustrativt skærmbillede af programmet](../../../../../translated_images/da/03-test-application.471910da12c3038e.webp)
 
----
+Prøv et par [eksempelspørgsmål](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Validering af skabelon
+- Et generelt faktaspørgsmål.
+- Et spørgsmål, hvis svar bør findes i prøvens uploadede dokumenter.
+- Et spørgsmål, der ikke kan besvares ud fra disse dokumenter.
 
-1. Besøg Azure Portal [Resource Groups](https://portal.azure.com/#browse/resourcegroups)-siden - log ind, når du bliver bedt om det
-1. Klik på RG for dit miljønavn - du ser siden ovenfor
+Kontrollér, at brugergrænsefladen indlæses, API'et svarer, hentning bruger de forventede data, kildehenvisningerne stemmer overens med kildematerialet, og spørgsmål uden underbygget svar håndteres korrekt. En vellykket `azd up` meddelelse alene bekræfter ikke, at disse resultater er opnået.
 
-      - klik på Azure Container Apps-ressourcen
-      - klik på Application Url i _Essentials_ sektionen (øverst til højre)
+## 5. Undersøg den udrullede agent
 
-1. Du burde se en hostet applikations frontend UI som denne:
+Åbn dit projekt i [Foundry-portalen](https://ai.azure.com/). I det gennemgåede portalforløb skal du vælge **Build**, derefter **Agents**, og finde den agent, som eksemplet har oprettet. Navigationsetiketter kan ændre sig.
 
-   ![App](../../../../../translated_images/da/03-test-application.471910da12c3038e.webp)
+Notér:
 
-1. Prøv at stille et par [eksempelspørgsmål](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Agentens navn og version.
+- Den modeludrulning, den er konfigureret til.
+- De faktiske instruktioner og aktiverede værktøjer.
+- Hvilke filer eller hvilket søgeindeks der er tilknyttet, og om opsætningen blev gennemført korrekt.
 
-      1. Spørg: ```What is the capital of France?``` 
-      1. Spørg: ```What's the best tent under $200 for two people, and what features does it include?```
+Det gennemgåede eksempel bruger en agentidentifikator i `agent_name:agent_version` format til evalueringstestene. Kopiér ikke en klassisk agent-/trådidentifikator fra et gammelt skærmbillede ind i et nyere API-forløb.
 
-1. Du burde få svar, der ligner det viste nedenfor. _Men hvordan virker det?_
+Sammenlign uploadede dokumenter med `src/files/` i din initialiserede version. Tidligere skærmbilleder viste 32 filer; dette antal er ikke en garanteret standardindstilling i den aktuelle version. Kontrollér svar om eksemplets kunder/og produkter i forhold til de faktiske syntetiske kildedata, og upload ikke rigtige kundedata til denne øvelse.
 
-      ![App](../../../../../translated_images/da/03-test-question.521c1e863cbaddb6.webp)
+## 6. Sammenlign med legepladsen
 
----
+Åbn den valgte agents legeplads i Foundry, og stil det samme spørgsmål om informationssøgning. Sammenlign den konfigurerede agentversion, værktøjer, kildehenvisninger og svarkvalitet med det udrullede program.
 
-## 5. Agentvalidering
+Svar er probabilistiske; ordret overensstemmelse er ikke kriteriet. Hvis resultaterne er væsentligt forskellige, skal du kontrollere, at programmet og legepladsen bruger det samme projekt, den samme agent/version og videnskilde.
 
-Azure Container App implementerer et endpoint, der forbinder til AI Agenten, der er provisioneret i Microsoft Foundry-projektet for denne skabelon. Lad os se nærmere på, hvad det betyder.
+## 7. Kontrollér forudsætningerne for observerbarhed
 
-1. Gå tilbage til Azure Portalens _Oversigt_ side for din resourcegruppe
+Prøvens [vejledning om observerbarhed](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) er den autoritative kilde til opsætning af sporing, evaluering og red teaming.
 
-1. Klik på `Microsoft Foundry` ressourcen i den liste
+I de gennemgåede standardindstillinger for infrastrukturen er Application Insights aktiveret, men **sporing på klientsiden er deaktiveret** (`ENABLE_AZURE_MONITOR_TRACING=false`). Oprettelse af en overvågningsressource beviser ikke, at programmet eksporterer sporingsdata. Modul 5 gennemgår aktivering af sporing og generering af en testanmodning.
 
-1. Du skal se dette. Klik på `Go to Microsoft Foundry Portal` knappen.
-   ![Foundry](../../../../../translated_images/da/04-view-foundry-project.fb94ca41803f28f3.webp)
+Brug Container Appens programlogge til at undersøge opstarts-/og API-fejl. Undersøg agentens tilgængelige visninger til sporing og overvågning i Foundry. Evalueringsposter kræver den relevante konfiguration, understøttede evaluatorer,/region og faktiske anmodninger; det er ikke garanteret, at de automatisk vises ved hver kørsel.
 
-1. Du skal se Foundry Projekt-siden for din AI-applikation
-   ![Project](../../../../../translated_images/da/05-visit-foundry-portal.d734e98135892d7e.webp)
+Lad indfangning af prompt-/og svarindhold være deaktiveret, medmindre kravene til beskyttelse af personlige oplysninger, opbevaring, adgang og redigering er blevet gennemgået.
 
-1. Klik på `Agents` - du ser den standard Agent, der er provisioneret i dit projekt
-   ![Agents](../../../../../translated_images/da/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Forstå miljøværdier
 
-1. Vælg den - og du ser Agent-detaljerne. Bemærk følgende:
+AZD gemmer det valgte miljø under `.azure/<environment-name>/`. Vedvarende input og output fra udrulningen kan læses med:
 
-      - Agenten bruger som standard File Search (altid)
-      - Agentens `Knowledge` angiver, at den har 32 filer uploadet (til fil-søgning)
-      ![Agents](../../../../../translated_images/da/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Kig efter `Data+indexes` indstillingen i venstremenuen og klik for detaljer.
+`azd env get-values` viser alle værdier, som kan omfatte følsom konfiguration. Indsæt ikke dette output i offentlige sager eller logfiler.
 
-      - Du burde se de 32 datafiler uploadet til viden.
-      - Disse svarer til de 12 kundefiler og 20 produktfiler under `src/files`
-      ![Data](../../../../../translated_images/da/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD bruger det valgte miljø, når kommandoerne og dets/hooks køres, mens miljøvariabler for processer også kan påvirke kommandoer og skabeloner. Dette **ikke** eksporterer værdier til din overordnede shell eller til enhver separat startede Python-proces. Følg prøvens [instruktioner til lokal udvikling](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Du har valideret Agent-driften!**
+Skabelonens standardværdier kan anvendes i `infra/main.parameters.json` uden at blive vist som eksplicitte lokale værdier. Det ændrer ikke infrastrukturen at angive en vilkårlig variabel, medmindre skabelonen bruger den.
 
-1. Agentens svar er forankret i den viden, der findes i disse filer.
-1. Du kan nu stille spørgsmål relateret til disse data og få forankrede svar.
-1. Eksempel: `customer_info_10.json` beskriver de 3 køb, der er foretaget af "Amanda Perez"
+Sådan vælger du eksempelvis eksplicit de gennemgåede standardindstillinger for modellen:
 
-Gå tilbage til browserfanen med Container App-endpointet og spørg: `What products does Amanda Perez own?`. Du burde se noget lignende dette:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/da/09-ask-in-aca.4102297fc465a4d5.webp)
+Gennemgå først kompatibilitet, kapacitet, tilgængelighed og de planlagte ændringer. Infrastrukturændringer kræver klargøring; `azd deploy` alene er ikke nok. Ændringer af understøttede modeller kræver normalt ikke, at hele programmet rives ned.
 
----
+`azd env refresh` henter output fra udrulningen for et tilgængeligt miljø; det genskaber ikke alle brugerdefinerede input, synkroniserer ikke hemmeligheder og erstatter ikke konfigurationsstyring.
 
-## 6. Agent Playground
+## 9. Notér din grundlinje
 
-Lad os opbygge lidt mere intuition om Microsoft Foundrys kapabiliteter ved at prøve Agenten i Agents Playground.
+- [ ] Det korrekte miljø, abonnement, region og model er kontrolleret.
+- [ ] Klargøring, udrulning og påkrævede opsætningshooks blev gennemført uden uløste fejl.
+- [ ] Adgang til programmet, chat, informationssøgning og kildehenvisninger er kontrolleret.
+- [ ] Agentens/version og videnskilde er identificeret.
+- [ ] Forudsætningerne for observerbarhed og eventuelle resterende hindringer er dokumenteret.
 
-1. Gå tilbage til `Agents` siden i Microsoft Foundry - vælg standard agenten
-1. Klik på `Try in Playground` valgmuligheden - du skulle gerne få et Playground UI som dette
-1. Stil samme spørgsmål: `What products does Amanda Perez own?`
-
-    ![Data](../../../../../translated_images/da/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Du får samme (eller lignende) svar - men du får også yderligere information, som du kan bruge til at forstå kvaliteten, omkostningerne og ydelsen af din agentbaserede app. For eksempel:
-
-1. Bemærk, at svaret citerer datafiler, der er brugt til at "forankre" svaret
-1. Hover over en af disse filnavne - stemmer data med din forespørgsel og det viste svar?
-
-Du ser også en _stats_ række under svaret.
-
-1. Hover over en hvilken som helst meter - f.eks. Safety. Du ser noget som dette
-1. Matcher den vurderede bedømmelse din intuition for svarets sikkerhedsniveau?
-
-      ![Data](../../../../../translated_images/da/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Indbygget Observability
-
-Observability handler om at instrumentere din applikation til at generere data, som kan bruges til at forstå, debugge og optimere dens drift. For at få en fornemmelse af dette:
-
-1. Klik på `View Run Info` knappen - du skulle se denne visning. Dette er et eksempel på [Agent tracing](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) i aktion. _Du kan også få denne visning ved at klikke på Thread Logs i topmenuen_.
-
-   - Få indsigt i kørselstrin og værktøjer, som agenten anvender
-   - Forstå total Token-tælling (vs. output token-brug) for svaret
-   - Forstå latenstid og hvor tiden bruges i eksekveringen
-
-      ![Agent](../../../../../translated_images/da/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Klik på `Metadata` fanen for at se yderligere attributter for kørslen, som kan give brugbar kontekst til debugging af problemer senere.
-
-      ![Agent](../../../../../translated_images/da/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Klik på `Evaluations` fanen for at se auto-vurderinger foretaget på agentens svar. Disse inkluderer sikkerhedsvurderinger (fx Selvskade) og agentspecifikke vurderinger (fx Intent opløsning, Opgavetilhørighed).
-
-      ![Agent](../../../../../translated_images/da/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Sidst, men ikke mindst, klik på `Monitoring` fanen i sidemenuen.
-
-      - Vælg `Resource usage` fanen på den viste side - og se metrikerne.
-      - Følg applikationsbrug mht. omkostninger (tokens) og belastning (requests).
-      - Følg applikationslatenstid til første byte (inputbehandling) og sidste byte (output).
-
-      ![Agent](../../../../../translated_images/da/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Miljøvariabler
-
-Indtil nu har vi fulgt udrulningen i browseren - og valideret, at vores infrastruktur er provisioneret og applikationen er operationel. Men for at arbejde _kode-først_ med applikationen, skal vi konfigurere vores lokale udviklingsmiljø med de relevante variabler, der kræves for at arbejde med disse ressourcer. Brug af `azd` gør det nemt.
-
-1. Azure Developer CLI [bruger miljøvariabler](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash) til at gemme og administrere konfigurationsindstillinger for applikationsudrulninger.
-
-1. Miljøvariabler gemmes i `.azure/<env-name>/.env` - dette afgrænser dem til det `env-name` miljø, der bruges under udrulning, og hjælper dig med at isolere miljøer mellem forskellige udrulningsmål i samme repo.
-
-1. Miljøvariabler bliver automatisk indlæst af `azd` kommandoen, hver gang en specifik kommando køres (fx `azd up`). Bemærk, at `azd` ikke automatisk læser _OS-niveau_ miljøvariabler (fx sat i shell) - brug i stedet `azd set env` og `azd get env` til at overføre information indenfor scripts.
-
-
-Lad os prøve et par kommandoer:
-
-1. Få alle miljøvariabler sat for `azd` i dette miljø:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Du ser noget som:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Få en specifik værdi - fx jeg vil gerne vide, om vi satte `AZURE_AI_AGENT_MODEL_NAME` værdien
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Du ser noget som dette - det var ikke sat som standard!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Sæt en ny miljøvariabel for `azd`. Her opdaterer vi agent model navnet. _Bemærk: ændringer foretages straks i `.azure/<env-name>/.env` filen.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Nu skulle vi kunne finde værdien sat:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Bemærk, at nogle ressourcer er vedvarende (fx modeludrulninger) og vil kræve mere end bare en `azd up` for at tvinge en ny udrulning. Lad os prøve at fjerne den oprindelige udrulning og udrulle igen med ændrede miljøvariabler.
-
-1. **Opdater** Hvis du tidligere har udrullet infrastruktur ved brug af en azd skabelon - kan du _opdatere_ tilstanden af dine lokale miljøvariabler baseret på den aktuelle tilstand af din Azure-udrulning ved hjælp af denne kommando:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      Dette er en kraftfuld måde at _synkronisere_ miljøvariabler på tværs af to eller flere lokale udviklingsmiljøer (f.eks. et team med flere udviklere) - hvilket tillader den deployerede infrastruktur at fungere som den endelige sandhed for tilstanden af miljøvariabler. Teammedlemmer behøver blot at _opdatere_ variabler for at blive synkroniseret igen.
-
----
-
-## 9. Tillykke 🏆
-
-Du har netop fuldført en arbejdsgang fra start til slut, hvor du:
-
-- [X] Valgte den AZD-skabelon, du ønskede at bruge
-- [X] Åbnede skabelonen i et understøttet udviklingsmiljø
-- [X] Deployerede skabelonen og bekræftede, at den virker
+Fortsæt til [Skil en skabelon ad](3-Deconstruct-AI-Template.md).
 
 ---
 

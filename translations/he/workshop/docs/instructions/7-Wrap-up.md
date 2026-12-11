@@ -1,6 +1,7 @@
-# 7. סיכום וצעדיך הבאים
+# 7. סיכום והצעדים הבאים
 
-!!! tip "ההודעות המרכזיות שצריך לזכור הן"
+> [!TIP]
+> **המסרים העיקריים שכדאי לזכור הם**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,96 +10,96 @@
 
 ---
 
-## 1. מה שהשגת
+## 1. מה השגתם
 
-מזל טוב! בסדנה זו הצלחת בהצלחה:
+כל הכבוד! בסדנה זו הצלחתם:
 
 | מודול | הישג |
 |:---|:---|
-| **מודול 1** | גילית את Azure Developer CLI ובחרת תבנית AI |
-| **מודול 2** | פרסת ואמת פתרון סוכני AI שלם |
-| **מודול 3** | פירקת את התבנית כדי להבין את הארכיטקטורה שלה |
-| **מודול 4** | חקרת את קונפיגורציית `azure.yaml` ואת ווּקי מחזור החיים |
-| **מודול 5** | התאמת את התבנית לתרחיש שלך |
-| **מודול 6** | פירוק בטוח של התשתית וניהול המשאבים |
+| **מודול 1** | לגלות את Azure Developer CLI ולבחור תבנית AI |
+| **מודול 2** | לפרוס ולאמת פתרון מלא של סוכני AI |
+| **מודול 3** | לפרק את התבנית כדי להבין את הארכיטקטורה שלה |
+| **מודול 4** | לחקור את `azure.yaml` הגדרות התצורה וה-hooks של מחזור החיים |
+| **מודול 5** | להתאים אישית את התבנית לתרחיש שלכם |
+| **מודול 6** | להסיר בבטחה את התשתית ולנהל משאבים |
 
 ---
 
-## 2. מושגים מרכזיים שרכשת
+## 2. מושגי מפתח שלמדתם
 
 ### Azure Developer CLI (azd)
-- `azd init` - אתחול פרויקטים מתוך תבניות
-- `azd up` - פריסה ופרוביזיה בפקודה אחת
+- `azd init` - אתחול פרויקטים מתבניות
+- `azd up` - הקצאה ופריסה בפקודה אחת
 - `azd env` - ניהול משתני סביבה
 - `azd down` - ניקוי משאבים בבטחה
 
 ### מבנה תבנית AZD
-- `azure.yaml` - קונפיגורציה ווּקי פריסה
-- `infra/` - Bicep תשתית כקוד
-- `src/` - קוד מקור של האפליקציה
-- `scripts/` - תסריטי אוטומציה והגדרה
+- `azure.yaml` - הגדרות תצורה ו-hooks לפריסה
+- `infra/` - תשתית כקוד באמצעות Bicep
+- `src/` - קוד המקור של היישום
+- `scripts/` - סקריפטים לאוטומציה ולהגדרה
 
 ### יכולות Microsoft Foundry
-- שירות סוכן AI לעוזרים אינטיליגנטיים
-- חיפוש קבצים ו-Azure AI Search לשליפת מידע
-- ניתוח, מעקב והערכה מובנים
-- Red teaming לבדיקת בטיחות AI
+- שירות סוכני AI לעוזרים חכמים
+- חיפוש קבצים ו-Azure AI Search לאחזור ידע
+- מעקב, ניטור והערכה מובנים
+- צוות אדום לאימות בטיחות AI
 
 ---
 
-## 3. המשך מסע הלמידה שלך
+## 3. המשיכו במסע הלמידה שלכם
 
-### צעדים מומלצים להמשך
+### הצעדים הבאים המומלצים
 
 | מסלול | משאב | זמן |
 |:---|:---|:---|
-| **קורס מלא** | [תכנית AZD למתחילים](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | בקצב שלך |
-| **נסה תבנית נוספת** | [תבניות Microsoft Foundry](https://ai.azure.com/templates) | שעתיים-שעה |
-| **למידה מעמיקה** | [תיעוד Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | מתמשך |
-| **קהילה** | [Azure Discord](https://aka.ms/foundry/discord) | הצטרף עוד היום! |
+| **השלמת הקורס** | [תוכנית הלימודים AZD for Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | בקצב שלכם |
+| **נסו תבנית אחרת** | [תבניות Microsoft Foundry](https://ai.azure.com/templates) | 1–2 שעות |
+| **העמקה** | [התיעוד של Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | מתמשך |
+| **קהילה** | [Azure Discord](https://aka.ms/foundry/discord) | הצטרפו עוד היום! |
 
 ### תבניות מומלצות לנסות בהמשך
 
-1. **[התחל עם צ׳אט AI](https://github.com/Azure-Samples/get-started-with-ai-chat)** - צ׳אט בסיסי עם הנתונים שלך
-2. **[Demo חיפוש Azure OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - דפוסי RAG מתקדמים
-3. **[צ׳אט Contoso](https://github.com/Azure-Samples/contoso-chat)** - תרחישי קמעונאות ארגוניים
+1. **[התחילו עם צ'אט AI](https://github.com/Azure-Samples/get-started-with-ai-chat)** - צ'אט בסיסי עם הנתונים שלכם
+2. **[הדגמת Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - דפוסי RAG מתקדמים
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - תרחישים קמעונאיים לארגונים
 
 ---
 
 ## 4. אתגר הסדנה
 
-מוכן לבדוק את היכולות שלך? נסה את האתגרים הבאים:
+מוכנים לבחון את הכישורים שלכם? נסו את האתגרים הבאים:
 
-| אתגר | תיאור | רמת קושי |
+| אתגר | תיאור | קושי |
 |:---|:---|:---|
-| **1. תרחיש ריבוי סוכנים** | פרוס והתאם לתעשייה אחרת (לדוגמה, בריאות, פיננסים) | ⭐⭐ |
-| **2. בסיס ידע מותאם** | הוסף קבצי נתונים משלך וצור אינדקס חיפוש מותאם | ⭐⭐⭐ |
-| **3. פריסה בסביבת ייצור** | הקם CI/CD עם GitHub Actions באמצעות `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. תרחיש של כמה סוכנים** | פרסו והתאימו לתעשייה אחרת (לדוגמה, בריאות או פיננסים) | ⭐⭐ |
+| **2. מאגר ידע מותאם אישית** | הוסיפו קובצי נתונים משלכם וצרו אינדקס חיפוש מותאם אישית | ⭐⭐⭐ |
+| **3. פריסה לסביבת ייצור** | הגדירו CI/ו-CD באמצעות GitHub Actions עם `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. שתף את המשוב שלך
+## 5. שתפו את המשוב שלכם
 
-המשוב שלך עוזר לנו לשפר את הסדנה הזו!
+המשוב שלכם עוזר לנו לשפר את הסדנה!
 
-- **GitHub Issues**: [פרסם משוב](https://github.com/microsoft/azd-for-beginners/issues) - סמן עם `Workshop`
-- **Discord**: הצטרף ל-[Microsoft Foundry Discord](https://aka.ms/foundry/discord) - פרסם ב-`#get-help`
-- **תרומות**: עזור לשפר את הסדנה על ידי הגשת pull requests!
+- **בעיות ב-GitHub**: [פרסמו משוב](https://github.com/microsoft/azd-for-beginners/issues) - תייגו באמצעות `Workshop`
+- **Discord**: הצטרפו ל [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - פרסמו ב `#get-help`
+- **תרומות**: עזרו לשפר את הסדנה על ידי שליחת בקשות משיכה!
 
 ---
 
 ## תודה! 🎉
 
-תודה שהשלמת את סדנת AZD למפתחי AI. אנחנו מקווים שהחוויה הזאת הצויידה אותך במיומנויות ובביטחון לבנות ולפרוס אפליקציות AI על Azure.
+תודה שהשלמתם את סדנת AZD למפתחי AI. אנו מקווים שהחוויה הזו הקנתה לכם את הכישורים ואת הביטחון הדרושים לבנייה ולפריסה של יישומי AI ב-Azure.
 
-**המשך לבנות, המשך ללמוד, וברוכים הבאים לקהילת מפתחי Azure AI!**
+**המשיכו לבנות, המשיכו ללמוד, וברוכים הבאים לקהילת מפתחי Azure AI!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 דף הקורס** | [AZD למתחילים](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 תיעוד** | [תיעוד Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **📚 דף הבית של הקורס** | [AZD למתחילים](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 תיעוד** | [מסמכי Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
 | **🛠️ תבניות AI** | [תבניות Microsoft Foundry](https://ai.azure.com/templates) |
 | **💬 קהילה** | [Azure Discord](https://aka.ms/foundry/discord) |
 

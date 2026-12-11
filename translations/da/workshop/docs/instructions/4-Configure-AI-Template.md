@@ -1,6 +1,7 @@
 # 4. Konfigurer en Skabelon
 
-!!! tip "SIDEN AFSLUTNINGEN AF DETTE MODUL VIL DU KUNNE"
+> [!TIP]
+> **Når du har gennemført dette modul, vil du kunne:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ For at vælge en anden chatmodel, opdater dens kompatible **navn, version, forma
 
 ## 4. Lab: aktiver valgfri søgning og sporing
 
-!!! warning "Disse indstillinger kan tilføje fakturerbare ressourcer"
+> [!WARNING]
+> **Disse indstillinger kan tilføje fakturerbare ressourcer**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

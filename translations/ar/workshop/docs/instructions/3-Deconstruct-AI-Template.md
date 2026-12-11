@@ -1,6 +1,7 @@
 # 3. تفكيك قالب
 
-!!! tip "بنهاية هذه الوحدة ستكون قادراً على"
+> [!TIP]
+> **بنهاية هذه الوحدة، ستكون قادرًا على:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

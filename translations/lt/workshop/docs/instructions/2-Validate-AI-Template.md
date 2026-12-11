@@ -1,295 +1,153 @@
-# 2. Šablono patikrinimas
+# 2. Šablono patvirtinimas
 
-> Patikrinta „azd 1.27.1“ versija 2026 m. liepos mėn.
+> Šaltinio rekomendacijos peržiūrėtos pagal AZD 1.37.2 ir dabartinį pavyzdį 2026 m. lapkričio 4 d. Ekrano kopijos yra iliustracinės; portalo naršymas, numatytosios šablono reikšmės ir paslaugų pasiekiamumas gali keistis. Šios peržiūros metu Azure diegimas realioje aplinkoje nebuvo atliktas.
 
-!!! tip "PABAIGĘ ŠĮ MODULĮ JŪS GALĖSITE"
+> [!TIP]
+> **Baigę šį modulį galėsite:**
 
-    - [ ] Analizuoti DI sprendimų architektūrą
-    - [ ] Suprasti AZD diegimo eigą
-    - [ ] Naudoti GitHub Copilot pagalbai dėl AZD naudojimo
-    - [ ] **Laboratorinis darbas 2:** Įdiegti ir patikrinti AI Agentų šabloną
-
----
-
-
-## 1. Įvadas
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) arba `azd` yra atviro kodo komandinės eilutės įrankis, supaprastinantis programuotojo darbo eigą kuriant ir diegiant programas Azure aplinkoje.
-
-[AZD šablonai](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) yra standartizuotos saugyklos, kuriose yra pavyzdinis programos kodas, _infrastruktūra kaip kodas_ turtas ir `azd` konfigūracijos failai vientisam sprendimų architektūros kūrimui. Infrastruktūros paruošimas tampa toks paprastas, kaip įvykdyti komandą `azd provision` - o naudojant `azd up` galite vienu metu įdiegti infrastruktūrą **ir** programą!
-
-Todėl jūsų programos kūrimo proceso pradžia gali būti tokia paprasta, kaip rasti tinkamiausią _AZD Starter šabloną_, kuris atitinka jūsų programos ir infrastruktūros poreikius, ir pritaikyti saugyklą pagal savo scenarijaus reikalavimus.
-
-Prieš pradėdami, įsitikinkite, kad turite įdiegę Azure Developer CLI.
-
-1. Atidarykite VS Code terminalą ir įveskite šią komandą:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Turėtumėte pamatyti kažką panašaus!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Dabar galite pasirinkti ir diegti šabloną naudodami azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Šablono pasirinkimas
+## 1. Patikrinkite būtinas sąlygas
 
-Microsoft Foundry platforma pateikia [rekomenduojamų AZD šablonų rinkinį](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started), apimantį populiarius sprendimų scenarijus, tokius kaip _daugialypio agentų darbo srautų automatizavimas_ ir _daugialypio turinio apdorojimas_. Šiuos šablonus taip pat galite rasti apsilankę Microsoft Foundry portale.
+[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) valdo programos diegimą naudodama šablono konfigūraciją, infrastruktūrą ir kodą. Patikrinkite įdiegtą versiją:
 
-1. Aplankykite [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Prisijunkite prie Microsoft Foundry portalo, kai būsite paprašyti – matysite kažką panašaus.
+```bash
+azd version
+```
 
-![Pasirinkimas](../../../../../translated_images/lt/01-pick-template.60d2d5fff5ebc374.webp)
+Jei reikia, vadovaukitės [dabartinėmis diegimo / naujinimo instrukcijomis](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd). Peržiūrėtame pavyzdyje nurodyta AZD `>=1.14.0`, tačiau rekomenduojama naudoti šiuo metu palaikomą leidimą. Pasirenkamiems DI plėtiniams taikomi atskiri versijų reikalavimai; įprastai šio pavyzdžio darbo eigai `azd up` nereikia agents plėtinio.
 
+Prieš suteikdami išteklius perskaitykite pavyzdžio [Azure paskyros sąrankos](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) ir [diegimo vadovą](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Patvirtinkite prenumeratą, teises, modelio pasiekiamumą, regioninę kvotą ir numatomus mokesčius. Nemokama Azure paskyra negarantuoja prieigos prie visų reikiamų paslaugų ar nemokamo jų naudojimo.
 
-**Basic** parinktys yra jūsų pradiniai šablonai:
+## 2. Atidarykite pasirinktą pavyzdį
 
-1. [ ] [Pradėti su AI Pokalbiu](https://github.com/Azure-Samples/get-started-with-ai-chat), kuris įdiegia paprastą pokalbių programėlę _su jūsų duomenimis_ Azure Container Apps aplinkoje. Naudokite tai norėdami ištirti bazinį DI pokalbių scenarijų.
-1. [X] [Pradėti su AI Agentais](https://github.com/Azure-Samples/get-started-with-ai-agents), kuris taip pat įdiegia standartinį AI Agentą (naudojant Foundry Agentus). Naudokite tai, kad susipažintumėte su agentiniais DI sprendimais, apimančiais įrankius ir modelius.
+Naudokite 1 modulyje inicijuotą saugyklą [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents). Jei jos neinicijavote, pasirinkite vieną iš šių alternatyvų:
 
-Aplankykite antrą nuorodą naujame naršyklės skirtuke (arba spustelėkite `Open in GitHub` atitinkamai kortelei). Turėtumėte pamatyti saugyklą šiam AZD šablonui. Skirkite minutę README failo peržiūrai. Programos architektūra atrodo taip:
+- Atidarykite [pavyzdžio Codespace](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Klonuokite pavyzdį ir atlikite vietinės aplinkos / kūrimo konteinerio sąranką pagal instrukcijas.
+- **Tuščiame kataloge** paleiskite:
 
-![Architektūra](../../../../../translated_images/lt/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Neinicijuokite antro šablono esamame projekte. Tolesnes komandas vykdykite iš pavyzdžio šakninio katalogo, kuriame yra `azure.yaml`, o ne iš kurso saugyklos šakninio katalogo.
 
-## 3. Šablono aktyvavimas
+Pavyzdyje priglobta agentu paremta pokalbių programa „Container Apps“ aplinkoje ir suteikiami palaikomieji „Foundry“ ištekliai. Peržiūrėkite dabartinę architektūrą ir pasirenkamas paslaugas, o ne laikykite seną ekrano kopiją tiksliu išteklių sąrašu.
 
-Pabandykime įdiegti šį šabloną ir įsitikinti, kad jis galioja. Vadovausimės [Pradžios](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started) skyriuje pateiktomis gairėmis.
+![Architektūros iliustracija](../../../../../translated_images/lt/architecture.8cec470ec15c65c7.webp)
 
-1. Pasirinkite darbo aplinką šablono saugyklai:
+## 3. Diekite apgalvotai
 
-      - **GitHub Codespaces**: Spustelėkite [šią nuorodą](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) ir patvirtinkite `Create codespace`
-      - **Vietinė kopija arba kūrimo konteineris**: Nuklonuokite `Azure-Samples/get-started-with-ai-agents` ir atidarykite VS Code
+```bash
+azd auth login
+azd up
+```
 
-1. Palaukite, kol VS Code terminalas bus paruoštas, tada įveskite šią komandą:
+Peržiūrėkite raginimus:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Pasirinkite unikalų AZD aplinkos pavadinimą.
+2. Pasirinkite numatytąją prenumeratą, o ne tiesiog pirmą pasiūlytą prenumeratą.
+3. Pasirinkite regioną, kuriame palaikomas reikiamas modelis / versija / SKU ir turite kvotą.
+4. Perskaitykite išteklių suteikimo, diegimo ir po diegimo vykdomų veiksmų išvestį.
 
-Užbaikite darbo eigas, kurias ši komanda suaktyvins:
+Peržiūrėtos numatytosios reikšmės: `gpt-5-mini`, versija `2025-08-07` ir `GlobalStandard`. Patikrinkite inicijuotą šabloną ir [palaikomus modelių ir regionų derinius](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Nėra regiono, kuriame veikimas būtų visuotinai garantuotas.
 
-1. Jums bus paprašyta prisijungti prie Azure - atlikite autentifikavimo nurodymus
-1. Įveskite unikalų aplinkos pavadinimą – pvz., aš naudoju `nitya-mshack-azd`
-1. Tai sukurs `.azure/` aplanką – matysite poaplankį su aplinkos vardu
-1. Jums bus pasiūlyta pasirinkti prenumeratos pavadinimą – pasirinkite numatytąją
-1. Jums bus pasiūlyta pasirinkti vietą – naudokite `East US 2`
+Diegimo trukmė gali skirtis. Jei išteklių suteikti nepavyksta, išsaugokite klaidos informaciją ir prieš bandydami dar kartą pašalinkite jos priežastį. Nenaikinkite diegimo ir neatlikite negrįžtamo išteklių panaikinimo kaip bendro trikčių šalinimo veiksmo.
 
-Dabar palaukite, kol įvyks infrastruktūros paruošimas. **Tai užtrunka 10–15 minučių**
+## 4. Patikrinkite programą
 
-1. Baigus, jūsų konsolėje pasirodys SEKMIŲ (SUCCESS) pranešimas, panašus į šį:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Jūsų Azure portale dabar bus paruošta išteklių grupė su tuo aplinkos pavadinimu:
+```bash
+azd show
+```
 
-      ![Infrastruktūra](../../../../../translated_images/lt/02-provisioned-infra.46c706b14f56e0bf.webp)
+Atidarykite `api_and_frontend` galinį punktą arba raskite „Container App“ diegimo išteklių grupėje [Azure portale](https://portal.azure.com/). Jei reikia prisijungti, vadovaukitės pavyzdžio prieigos / autentifikavimo instrukcijomis; neišjunkite autentifikavimo, kad patikrinimas pavyktų.
 
-1. **Dabar galite patikrinti įdiegtos infrastruktūros ir programos galiojimą**.
+![Programos ekrano iliustracija](../../../../../translated_images/lt/03-test-application.471910da12c3038e.webp)
 
----
+Išbandykite kelis [pavyzdinius klausimus](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Šablono patikrinimas
+- Bendro pobūdžio faktinį klausimą.
+- Klausimą, į kurį atsakymas turėtų būti pateiktas pavyzdyje įkeltuose dokumentuose.
+- Klausimą, į kurį negalima atsakyti remiantis tais dokumentais.
 
-1. Aplankykite Azure portalo [Išteklių grupių](https://portal.azure.com/#browse/resourcegroups) puslapį – prisijunkite, jei būsite paprašyti
-1. Spustelėkite RG, kur atitinka jūsų aplinkos pavadinimą – pamatysite aukščiau esančią puslapio vaizdą
+Patikrinkite, ar įkeliama vartotojo sąsaja, atsako API, ieškant naudojami numatyti duomenys, citatos atitinka šaltinio turinį, o į nepagrįstus klausimus tinkamai reaguojama. Vien sėkmingas pranešimas `azd up` šių rezultatų nepatvirtina.
 
-      - spustelėkite Azure Container Apps išteklių
-      - spustelėkite Programos URL _Pagrindinėse_ (Essentials) sekcijos dalių viršuje dešinėje
+## 5. Patikrinkite įdiegtą agentą
 
-1. Turėtumėte pamatyti tokią talpinamą programos vartotojo sąsają:
+Atidarykite projektą [Foundry portale](https://ai.azure.com/). Peržiūrėtoje portalo darbo eigoje pasirinkite **Build**, tada **Agents** ir raskite pavyzdžio sukurtą agentą. Naršymo elementų pavadinimai gali keistis.
 
-   ![Programa](../../../../../translated_images/lt/03-test-application.471910da12c3038e.webp)
+Užsirašykite:
 
-1. Išbandykite užduoti keletą [pavyzdinių klausimų](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Agento pavadinimą ir versiją.
+- Jo sukonfigūruotą modelio diegimą.
+- Faktines instrukcijas ir įjungtus įrankius.
+- Kokie failai ar paieškos indeksas prijungti ir ar sąranka sėkmingai baigta.
 
-      1. Paklauskite: ```Kokia yra Prancūzijos sostinė?``` 
-      1. Paklauskite: ```Kokį geriausią palapinę iki 200 USD rekomenduotumėte dviem žmonėms ir kokios jos savybės?```
+Peržiūrėtame pavyzdyje vertinimo bandymams naudojamas agento identifikatorius formatu `agent_name:agent_version`. Nekopijuokite klasikinio agento / gijos identifikatoriaus iš senos ekrano kopijos į naujesnę API darbo eigą.
 
-1. Turėtumėte gauti atsakymus, panašius į parodytus žemiau. _Bet kaip tai veikia?_
+Palyginkite įkeltus dokumentus su `src/files/` inicijuotoje peržiūroje. Ankstesnėse ekrano kopijose buvo rodoma 32 failai; šis skaičius nėra garantuota dabartinė numatytoji reikšmė. Patikrinkite kiekvieną atsakymą apie pavyzdinius klientus / produktus pagal tikruosius sintetinius šaltinio duomenis ir šiam pratimui neįkelkite tikrų klientų duomenų.
 
-      ![Programa](../../../../../translated_images/lt/03-test-question.521c1e863cbaddb6.webp)
+## 6. Palyginkite su žaidimų aikštele
 
----
+Atidarykite pasirinkto agento žaidimų aikštelę „Foundry“ aplinkoje ir užduokite tą patį informacijos paieškos klausimą. Palyginkite su įdiegta programa sukonfigūruotą agento versiją, įrankius, citatas ir atsakymų kokybę.
 
-## 5. Agentų patikrinimas
+Atsakymai yra tikimybiniai, todėl pažodinis sutapimas nėra kriterijus. Jei rezultatai labai skiriasi, patikrinkite, ar programa ir žaidimų aikštelė naudoja tą patį projektą, agentą / versiją ir žinių šaltinį.
 
-Azure Container App įdiegia galinį tašką, kuris jungiasi prie AI agente, įdiegtos Microsoft Foundry projekte šiam šablonui. Panagrinėkime, ką tai reiškia.
+## 7. Patikrinkite stebimumo būtinas sąlygas
 
-1. Grįžkite į Azure portalo _Apžvalgos_ puslapį savo išteklių grupėje
+Pavyzdžio [stebimumo vadovas](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) yra pagrindinis informacijos šaltinis apie sekimo, vertinimo ir red-team testų sąranką.
 
-1. Spustelėkite `Microsoft Foundry` išteklių iš sąrašo
+Peržiūrėtoje numatytojoje infrastruktūros konfigūracijoje „Application Insights“ įjungta, bet **kliento sekimas išjungtas** (`ENABLE_AZURE_MONITOR_TRACING=false`). Stebėjimo ištekliaus sukūrimas neįrodo, kad programa eksportuoja sekimo duomenis. 5 modulyje aptariamas sekimo įjungimas ir bandomosios užklausos siuntimas.
 
-1. Turėtumėte pamatyti tai. Spustelėkite mygtuką `Go to Microsoft Foundry Portal`.
-   ![Foundry](../../../../../translated_images/lt/04-view-foundry-project.fb94ca41803f28f3.webp)
+Paleisties / API klaidoms tirti naudokite „Container App“ programos žurnalus. „Foundry“ aplinkoje peržiūrėkite agento galimus sekimo ir stebėjimo rodinius. Vertinimo įrašams reikia atitinkamos konfigūracijos, palaikomų vertintuvų / regiono ir tikrų užklausų; negarantuojama, kad jie bus automatiškai rodomi po kiekvieno paleidimo.
 
-1. Pamatysite Foundry projektą jūsų DI programai
-   ![Projektas](../../../../../translated_images/lt/05-visit-foundry-portal.d734e98135892d7e.webp)
+Palikite raginimų / atsakymų turinio fiksavimą išjungtą, nebent būtų peržiūrėti privatumo, saugojimo, prieigos ir duomenų maskavimo reikalavimai.
 
-1. Spustelėkite `Agents` – matysite numatytąjį Agento įdiegimą projekte
-   ![Agentai](../../../../../translated_images/lt/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Supraskite aplinkos reikšmes
 
-1. Pasirinkite jį – pamatysite Agento duomenis. Atkreipkite dėmesį į šiuos dalykus:
+AZD saugo pasirinktą aplinką vietoje `.azure/<environment-name>/`. Išsaugotas įvesties reikšmes ir diegimo išvestis galima nuskaityti taip:
 
-      - Agentas pagal numatymą naudoja Failų Paiešką (visada)
-      - Agentas „Knowledge“ rodo, kad įkeltas 32 failų rinkinys (failų paieškai)
-      ![Agentai](../../../../../translated_images/lt/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Kairėje meniu raskite „Data+indexes“ parinktį ir spustelėkite, kad pamatytumėte detales.
+`azd env get-values` pateikia visas reikšmes, tarp kurių gali būti konfidencialios konfigūracijos. Nekopijuokite šios išvesties į viešas problemas ar žurnalus.
 
-      - Matysite 32 žinių failus
-      - Tai atitinka 12 klientų failų ir 20 produktų failų, esančių `src/files`
-      ![Duomenys](../../../../../translated_images/lt/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD naudoja pasirinktą aplinką vykdydama savo komandas / veiksmus, o proceso aplinkos kintamieji taip pat gali turėti įtakos komandoms ir šablonams. Tai **neeksportuoja** reikšmių į pagrindinį apvalkalą ar kiekvieną atskirai paleistą Python procesą. Vadovaukitės pavyzdžio [vietinio kūrimo instrukcijomis](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Jūs patvirtinote Agento veikimą!**
+Šablono numatytosios reikšmės gali būti pritaikytos faile `infra/main.parameters.json`, net jei jos nerodomos kaip aiškios vietinės reikšmės. Savavališko kintamojo nustatymas nepakeičia infrastruktūros, nebent šablonas jį naudoja.
 
-1. Agento atsakymai grindžiami žiniomis iš tų failų.
-1. Dabar galite užduoti klausimus, susijusius su tais duomenimis, ir gauti pagrįstus atsakymus.
-1. Pavyzdys: `customer_info_10.json` aprašo 3 pirkinius, kuriuos atliko „Amanda Perez“
+Pavyzdžiui, norėdami aiškiai pasirinkti peržiūrėtas numatytąsias modelio reikšmes:
 
-Grįžkite į naršyklės skirtuką su Container App galiniu tašku ir paklauskite: `Kokius produktus turi Amanda Perez?`. Turėtumėte pamatyti kažką panašaus:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Duomenys](../../../../../translated_images/lt/09-ask-in-aca.4102297fc465a4d5.webp)
+Pirmiausia patikrinkite suderinamumą, pajėgumą, pasiekiamumą ir numatomus pakeitimus. Infrastruktūros naujinimams reikia suteikti išteklius; vien `azd deploy` nepakanka. Palaikomiems modelio pakeitimams paprastai nereikia išardyti visos programos.
 
----
+`azd env refresh` nuskaito pasiekiamos aplinkos diegimo išvestis; jis neatkuria visų pasirinktinių įvesčių, nesinchronizuoja slaptųjų duomenų ir nepakeičia konfigūracijos valdymo.
 
-## 6. Agentų demonstravimas
+## 9. Užfiksuokite pradinę būseną
 
-Sužinokime daugiau apie Microsoft Foundry galimybes, išbandydami Agentą Agentų demonstravimo zonoje (Playground).
+- [ ] Patikrinta teisinga aplinka, prenumerata, regionas ir modelis.
+- [ ] Išteklių suteikimas, diegimas ir būtini sąrankos veiksmai baigti be neišspręstų klaidų.
+- [ ] Patikrinta prieiga prie programos, pokalbių funkcija, informacijos paieška ir citatos.
+- [ ] Nustatytas agentas / versija ir žinių šaltinis.
+- [ ] Užfiksuotos stebimumo būtinos sąlygos ir likusios kliūtys.
 
-1. Grįžkite į Microsoft Foundry `Agents` puslapį – pasirinkite numatytąjį agentą
-1. Spustelėkite parinktį `Try in Playground` – turėtumėte gauti tokią demonstracinę vartotojo sąsają
-1. Užduokite tą patį klausimą: `Kokius produktus turi Amanda Perez?`
-
-    ![Duomenys](../../../../../translated_images/lt/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Gaunate tą patį (ar panašų) atsakymą, bet taip pat gaunate papildomos informacijos, leidžiančios suprasti agentinės programėlės kokybę, sąnaudas ir našumą. Pavyzdžiui:
-
-1. Atkreipkite dėmesį, kad atsakyme nurodomi duomenų failai, naudojami atsakymo pagrindimui
-1. Užveskite pelės žymeklį virš bet kurio failo ženklo – ar duomenys atitinka jūsų užklausą ir pateiktą atsakymą?
-
-Po atsakymo taip pat matote _statistikos_ eilutę.
-
-1. Užveskite pelės žymeklį virš bet kurio rodiklio – pvz., Safety (saugumas). Pamatysite tokį vaizdą
-1. Ar įvertinimas atitinka jūsų intuiciją apie atsakymo saugumo lygį?
-
-      ![Duomenys](../../../../../translated_images/lt/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Integruota stebėsena
-
-Stebėsena reiškia jūsų programos instrumentavimą, kad generuotų duomenis, kuriuos galima naudoti veiklos supratimui, trikčių šalinimui ir optimizavimui. Norėdami susipažinti:
-
-1. Spustelėkite mygtuką `View Run Info` – turėtumėte pamatyti tokią peržiūrą. Tai yra [Agento sekimo](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) pavyzdys veikiant. _Šią peržiūrą taip pat galite atidaryti pasirinkdami Thread Logs pagrindiniame meniu_.
-
-   - Susipažinkite su vykdymo veiksmais ir agento naudojamais įrankiais
-   - Sužinokite bendrą tokenų skaičių (priešingai nei išeinančių tokenų kiekis)
-   - Supraskite vėlavimą ir kur vykdymo laikas yra išnaudojamas
-
-      ![Agentas](../../../../../translated_images/lt/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Spustelėkite skirtuką `Metadata`, kad pamatytumėte papildomas vykdymo savybes, kurios gali būti naudingos trikčių šalinimui vėliau.
-
-      ![Agentas](../../../../../translated_images/lt/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Spustelėkite skirtuką `Evaluations`, kad pamatytumėte automatinės agento atsakymų įvertinimą. Čia yra saugumo vertinimai (pvz., savęs žalojimo rizika) ir agento specifiniai vertinimai (pvz., ketinimų išaiškinimas, užduoties laikymasis).
-
-      ![Agentas](../../../../../translated_images/lt/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Galiausiai spustelėkite skirtuką `Monitoring` šoniniame meniu.
-
-      - Pasirinkite `Resource usage` skirtuką puslapyje – ir peržiūrėkite metrikas.
-      - Sekite programos naudojimą pagal kaštus (tokenus) ir apkrovą (užklausas).
-      - Sekite programos vėlavimą iki pirmojo baito (įvesties apdorojimas) ir paskutinio baito (išvesties).
-
-      ![Agentas](../../../../../translated_images/lt/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Aplinkos kintamieji
-
-Iki šiol peržiūrėjome diegimą naršyklėje ir patvirtinome, kad infrastruktūra paruošta, o programa veikia. Tačiau norint dirbti su programos kodu, turime sukonfigūruoti savo vietinę kūrimo aplinką atitinkamais kintamaisiais, reikalingais darbui su šiomis ištekliais. Naudojant `azd` tai paprasta.
-
-1. Azure Developer CLI [naudoja aplinkos kintamuosius](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash), kad saugotų ir valdytų konfigūracijos nustatymus programos diegimams.
-
-1. Aplinkos kintamieji saugomi faile `.azure/<env-name>/.env` – tai aprėpia juos pagal diegimo metu naudojamą `env-name` aplinką ir leidžia atskirti skirtingas aplinkas toje pačioje saugykloje.
-
-1. Aplinkos kintamieji automatiškai įkelti komandai `azd` vykdant tam tikrą komandą (pvz., `azd up`). Pastaba – `azd` automatiškai nuskaito ne _OS lygio_ kintamuosius (pvz., nustatytus shell), vietoj to naudokite `azd set env` ir `azd get env`, kad perduotumėte informaciją skriptuose.
-
-
-Išbandykime kelias komandas:
-
-1. Gaukite visus aplinkos kintamuosius, nustatytus `azd` šioje aplinkoje:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Matysite kažką panašaus:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Gaukite konkretų kintamojo reikšmę – pvz., noriu sužinoti, ar nustatėme `AZURE_AI_AGENT_MODEL_NAME` reikšmę
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Matysite kažką panašaus – ji nebuvo nustatyta pagal numatymą!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Nustatykite naują aplinkos kintamąjį `azd`. Čia atnaujiname agento modelio pavadinimą. _Pastaba: bet kokie pakeitimai tuoj pat atsispindės faile `.azure/<env-name>/.env`.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Dabar turėtume rasti nustatytą reikšmę:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Atkreipkite dėmesį, kad kai kurie ištekliai yra pastovūs (pvz., modelių diegimai) ir reikės ne tik `azd up` komandos, kad priverstų perdiegimą. Pabandykime pašalinti pradinį diegimą ir įdiegti iš naujo, pakeitus aplinkos kintamuosius.
-
-1. **Atnaujinti** Jei anksčiau diegėte infrastruktūrą naudojant azd šabloną – galite _atnaujinti_ vietinių aplinkos kintamųjų būseną pagal dabartinę Azure diegimo būseną naudodami šią komandą:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      Tai yra galingas būdas _sinchronizuoti_ aplinkos kintamuosius tarp dviejų ar daugiau vietinių kūrimo aplinkų (pvz., komanda su keliomis plėtotojais) – leidžiantis įdiegti infrastruktūrą naudoti kaip pagrindinę tiesą dėl aplinkos kintamojo būsenos. Komandos nariai tiesiog _atnaujina_ kintamuosius, kad vėl sinchronizuotųsi.
-
----
-
-## 9. Sveikiname 🏆
-
-Jūs ką tik užbaigėte visą darbo eigą, kurioje jūs:
-
-- [X] Pasirinkote norimą naudoti AZD šabloną
-- [X] Atidarėte šabloną palaikomoje kūrimo aplinkoje
-- [X] Įdiegėte šabloną ir patvirtinote, kad jis veikia
+Tęskite skyrių [Šablono išskaidymas](3-Deconstruct-AI-Template.md).
 
 ---
 

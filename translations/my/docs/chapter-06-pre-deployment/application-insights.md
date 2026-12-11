@@ -1,30 +1,30 @@
-# Application Insights Integration with AZD
+# AZD နှင့် Application Insights ပေါင်းစည်းခြင်း
 
-⏱️ **ခန့်မှန်းသတ်မှတ်ချိန်**: 40-50 မိနစ် | 💰 **ကုန်ကျစရိတ်သက်ရောက်မှု**: ~$5-15/လ | ⭐ **ရှုပ်ထွေးမှု**: အလယ်အလတ်
+⏱️ **ခန့်မှန်းကြာချိန်**: မိနစ် ၄၀-၅၀ | 💰 **ကုန်ကျစရိတ်သက်ရောက်မှု**: ~$5-15/လ | ⭐ **ရှုပ်ထွေးမှု**: အလယ်အလတ်
 
-**📚 သင်ယူရန် လမ်းကြောင်း:**
-- ← Previous: [Preflight Checks](preflight-checks.md) - ထုတ်ပေးခန့်မှန်းမှုမတိုင်မီ စစ်ဆေးခြင်း
-- 🎯 **ယခုနေရာ**: Application Insights Integration (စောင့်ကြည့်မှု၊ telemetry၊ ပြဿနာရှာဖွေခြင်း)
-- → Next: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md) - Azure သို့ တင်ပို့ခြင်း
-- 🏠 [Course Home](../../README.md)
+**📚 လေ့လာမှုလမ်းကြောင်း:**
+- ← ယခင်- [ကြိုတင်စစ်ဆေးမှုများ](preflight-checks.md) - ဖြန့်ချိမှုမတိုင်မီ အတည်ပြုခြင်း
+- 🎯 **သင်ရောက်နေသောနေရာ**: Application Insights ပေါင်းစည်းခြင်း (စောင့်ကြည့်ခြင်း၊ တယ်လီမီထရီ၊ အမှားရှာခြင်း)
+- → နောက်တစ်ခု- [ဖြန့်ချိမှုလမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md) Azure သို့ ဖြန့်ချိပါ
+- 🏠 [သင်တန်းပင်မစာမျက်နှာ](../../README.md)
 
 ---
 
-## သင်ဘာတွေ သင်ယူမယ်
+## သင်လေ့လာရမည့်အရာများ
 
-ဒီသင်ခန်းစာပြီးမြောက်စေမယ့်အရာများမှာ -
-- AZD ပရောဂျက်များထဲသို့ **Application Insights** ကို အလိုအလျောက် ထည့်သွင်းခြင်း
-- မိုက်ကရိုဆာဗစ်များအတွက် **ဘက်ကျော် အောက်မှုစုံစမ်းခြင်း (distributed tracing)** ကို စီစဉ်ခြင်း
-- **စိတ်ကြိုက် telemetry** (မက်ထရစ်များ၊ အဖြစ်အပျက်များ၊ အချိတ်အဆက်များ) ကို အကောင်အထည်ဖော်ခြင်း
-- အချိန်နေရဲ့ စောင့်ကြည့်မှုအတွက် **live metrics** ကို စတင်ထားခြင်း
-- AZD တင်ပို့မှုမှ **အချက်ပေးချက်များနှင့် ဒက်ရှ်ဘုတ်များ** ဖန်တီးခြင်း
-- **telemetry queries** နဲ့ ထုတ်လုပ်မှုပြဿနာများ ဖော်ထုတ်စစ်ဆေးခြင်း
-- **ကုန်ကျစရိတ်နှင့် sampling** များကို အကောင်းဆုံးပြင်ဆင်ခြင်း
-- **AI/LLM အပလီကေးရှင်းများ** (token များ၊ အချိန်ကြာမြင့်မှု၊ ကုန်ကျစရိတ်) ကို စောင့်ကြည့်ခြင်း
+ဤသင်ခန်းစာကို ပြီးဆုံးပါက သင်သည်-
+- ကြေညာခြင်း **Application Insights ကို** AZD အခြေခံအဆောက်အအုံတွင် ထည့်သွင်းပြီး SDK တယ်လီမီထရီတိုင်းတာမှုကို ပြင်ဆင်သတ်မှတ်ခြင်း
+- ပြင်ဆင်သတ်မှတ်ခြင်း **ဖြန့်ဝေထားသော ခြေရာခံခြင်းကို** မိုက်ခရိုဆားဗစ်များအတွက်
+- အကောင်အထည်ဖော်ခြင်း **စိတ်ကြိုက်တယ်လီမီထရီကို** (မက်ထရစ်များ၊ ဖြစ်ရပ်များ၊ မှီခိုမှုများ)
+- တည်ဆောက်ခြင်း **တိုက်ရိုက်မက်ထရစ်များကို** အချိန်နှင့်တစ်ပြေးညီ စောင့်ကြည့်ရန်
+- ဖန်တီးခြင်း **သတိပေးချက်များနှင့် ဒက်ရှ်ဘုတ်များကို** AZD ဖြန့်ချိမှုများမှ
+- ထုတ်လုပ်ရေးဆိုင်ရာပြဿနာများကို အမှားရှာဖွေခြင်း **တယ်လီမီထရီမေးမြန်းချက်များကို အသုံးပြု၍**
+- အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း **ကုန်ကျစရိတ်များနှင့် နမူနာရွေးချယ်မှု** နည်းဗျူဟာများ
+- စောင့်ကြည့်ခြင်း **AI/LLM အက်ပ်လီကေးရှင်းများကို** (တိုကင်များ၊ တုံ့ပြန်ချိန်၊ ကုန်ကျစရိတ်များ)
 
-## AZD နှင့် Application Insights တို့အတွက် အရေးပါချက်
+## AZD နှင့် Application Insights ကို အသုံးပြုခြင်းသည် အဘယ်ကြောင့် အရေးကြီးသနည်း
 
-### စိန်ခေါ်မှု: ထုတ်လုပ်မှုမှာ မြင်သာမှုရရှိခြင်း
+### စိန်ခေါ်မှု- ထုတ်လုပ်ရေးစနစ်ကို မြင်နိုင်စွမ်း
 
 **Application Insights မရှိပါက:**
 ```
@@ -36,7 +36,7 @@
 ❌ Unknown failure rates and bottlenecks
 ```
 
-**Application Insights + AZD နှင့်:**
+**Application Insights + AZD ဖြင့်:**
 ```
 ✅ Automatic telemetry collection
 ✅ Centralized logs from all services
@@ -44,37 +44,37 @@
 ✅ End-to-end request tracing
 ✅ Performance metrics and insights
 ✅ Real-time dashboards
-✅ AZD provisions everything automatically
+✅ AZD provisions the monitoring declared in your templates
 ```
 
-**တူညီချက်**: Application Insights သည် သင့်အပလီကေးရှင်းအတွက် "black box" ဗီဒီယိုမှတ်တမ်းရရှိသလို cockpit dashboard ကိုပေးသည်။ လက်ရှိသဘောအတိုင်း ဖြစ်ပျက်နေသမျှကို ကြည့်ရှုနိုင်ပြီး ဖြစ်ရပ်တစ်ခုကို ပြန်လည်ကြည့်ရှုနိုင်သည်။
+**ဥပမာ**: Application Insights သည် သင့်အက်ပ်လီကေးရှင်းအတွက် “black box” လေယာဉ်မှတ်တမ်းတင်စက်နှင့် လေယာဉ်မှူးခန်းဒက်ရှ်ဘုတ်ကို ပေါင်းစပ်ထားသကဲ့သို့ ဖြစ်သည်။ အချိန်နှင့်တစ်ပြေးညီ ဖြစ်ပျက်နေသမျှကို မြင်နိုင်ပြီး ဖြစ်ရပ်တစ်ခုခုကို ပြန်လည်စစ်ဆေးနိုင်သည်။
 
 ---
 
-## စင်မြင့်ပုံစံ (Architecture Overview)
+## ဗိသုကာအကျဉ်းချုပ်
 
-### AZD Architecture မှာ Application Insights
+### AZD ဗိသုကာတွင် Application Insights
 
 ```mermaid
 graph TB
-    User[အသုံးပြုသူ/ဖောက်သည်]
-    App1[ကွန်တိန်နာ အက်ပ် 1<br/>API ဂိတ်ဝေး]
-    App2[ကွန်တိန်နာ အက်ပ် 2<br/>ကုန်ပစ္စည်း ဝန်ဆောင်မှု]
-    App3[ကွန်တိန်နာ အက်ပ် 3<br/>အော်ဒါ ဝန်ဆောင်မှု]
+    User[User/Client]
+    App1[Container App 1<br/>API Gateway]
+    App2[Container App 2<br/>Product Service]
+    App3[Container App 3<br/>Order Service]
     
-    AppInsights[Application Insights<br/>တယ်လီမက်ထရီ ဗဟို]
-    LogAnalytics[(Log Analytics<br/>အလုပ်ဆောင်ခန်း)]
+    AppInsights[Application Insights<br/>Telemetry Hub]
+    LogAnalytics[(Log Analytics<br/>Workspace)]
     
-    Portal[Azure Portal<br/>ဒက်ရှ်ဘုတ်များ & သတိပေးချက်များ]
-    Query[Kusto မေးခွန်းများ<br/>စိတ်ကြိုက် သုံးသပ်ချက်]
+    Portal[Azure Portal<br/>Dashboards & Alerts]
+    Query[Kusto Queries<br/>Custom Analysis]
     
     User --> App1
     App1 --> App2
     App2 --> App3
     
-    App1 -.->|အလိုအလျောက် တပ်ဆင်ခြင်း| AppInsights
-    App2 -.->|အလိုအလျောက် တပ်ဆင်ခြင်း| AppInsights
-    App3 -.->|အလိုအလျောက် တပ်ဆင်ခြင်း| AppInsights
+    App1 -.->|Auto-instrumentation| AppInsights
+    App2 -.->|Auto-instrumentation| AppInsights
+    App3 -.->|Auto-instrumentation| AppInsights
     
     AppInsights --> LogAnalytics
     LogAnalytics --> Portal
@@ -83,59 +83,64 @@ graph TB
     style AppInsights fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style LogAnalytics fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-### အလိုအလျောက် စောင့်ကြည့်ခံရမည့်အရာများ
 
-| Telemetry Type | What It Captures | Use Case |
+### အလိုအလျောက် စောင့်ကြည့်သည့်အရာများ
+
+ပံ့ပိုးထားသော အလိုအလျောက်တိုင်းတာမှုက တောင်းဆိုမှုများကို မှတ်တမ်းတင်ပြီး/တိုင်းတာမှုထည့်သွင်းထားသော စာကြည့်တိုက်များ၏ မှီခိုမှုများကို ဖမ်းယူသည်။ စိတ်ကြိုက်ဖြစ်ရပ်များနှင့် မက်ထရစ်များအတွက် အက်ပ်လီကေးရှင်းကုဒ် လိုအပ်ပြီး ရရှိနိုင်မှုစမ်းသပ်မှုများကို သီးခြားပြင်ဆင်ရမည်။ ရင်းမြစ်ရှိရုံဖြင့် အောက်ပါအချက်အလက်အားလုံးကို ကောက်ယူမည်မဟုတ်ပါ။
+
+| တယ်လီမီထရီအမျိုးအစား | ဖမ်းယူသည့်အရာ | အသုံးပြုပုံ |
 |----------------|------------------|----------|
-| **Requests** | HTTP requests, status codes, duration | API performance monitoring |
-| **Dependencies** | External calls (DB, APIs, storage) | Identify bottlenecks |
-| **Exceptions** | Unhandled errors with stack traces | Debugging failures |
-| **Custom Events** | Business events (signup, purchase) | Analytics and funnels |
-| **Metrics** | Performance counters, custom metrics | Capacity planning |
-| **Traces** | Log messages with severity | Debugging and auditing |
-| **Availability** | Uptime and response time tests | SLA monitoring |
+| **တောင်းဆိုမှုများ** | HTTP တောင်းဆိုမှုများ၊ အခြေအနေကုဒ်များ၊ ကြာချိန် | API စွမ်းဆောင်ရည်စောင့်ကြည့်ခြင်း |
+| **မှီခိုမှုများ** | ပြင်ပခေါ်ဆိုမှုများ (ဒေတာဘေ့စ်၊ API များ၊ သိုလှောင်မှု) | တုံ့ဆိုင်းမှုဖြစ်စေသောအချက်များကို ရှာဖွေခြင်း |
+| **ခြွင်းချက်များ** | ကိုင်တွယ်မထားသော အမှားများနှင့် stack trace များ | ချို့ယွင်းမှုများကို အမှားရှာခြင်း |
+| **စိတ်ကြိုက်ဖြစ်ရပ်များ** | လုပ်ငန်းဆိုင်ရာဖြစ်ရပ်များ (စာရင်းသွင်းခြင်း၊ ဝယ်ယူခြင်း) | ခွဲခြမ်းစိတ်ဖြာမှုနှင့် လမ်းကြောင်းများ |
+| **မက်ထရစ်များ** | စွမ်းဆောင်ရည်ကောင်တာများ၊ စိတ်ကြိုက်မက်ထရစ်များ | စွမ်းဆောင်ရည်ပမာဏ စီမံကိန်းချခြင်း |
+| **ခြေရာများ** | ပြင်းထန်မှုအဆင့်ပါသည့် မှတ်တမ်းစာတိုများ | အမှားရှာခြင်းနှင့် စစ်ဆေးမှတ်တမ်းတင်ခြင်း |
+| **ရရှိနိုင်မှု** | အွန်လိုင်းရှိမှုနှင့် တုံ့ပြန်ချိန် စမ်းသပ်မှုများ | SLA စောင့်ကြည့်ခြင်း |
 
 ---
 
-## မလိုအပ်ချက်များ (Prerequisites)
+## ကြိုတင်လိုအပ်ချက်များ
 
 ### လိုအပ်သောကိရိယာများ
 
 ```bash
-# Azure Developer CLI ကို စစ်ဆေးပါ
+# Verify Azure Developer CLI
 azd version
-# ✅ မျှော်လင့်ချက်: azd ဗားရှင်း 1.0.0 သို့မဟုတ် ထက်မြင့် ရှိရမည်
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI ကို စစ်ဆေးပါ
+# Verify Azure CLI
 az --version
-# ✅ မျှော်လင့်ချက်: azure-cli ဗားရှင်း 2.50.0 သို့မဟုတ် ထက်မြင့် ရှိရမည်
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
 ### Azure လိုအပ်ချက်များ
 
-- လက်ရှိ အသက်ရှိ Azure subscription
-- ဖန်တီးခွင့်များရှိရပါမည်:
-  - Application Insights resources
-  - Log Analytics workspaces
+- အသုံးပြုနိုင်သော Azure စာရင်းသွင်းမှု
+- ဖန်တီးရန် ခွင့်ပြုချက်များ-
+  - Application Insights ရင်းမြစ်များ
+  - Log Analytics အလုပ်နေရာများ
   - Container Apps
-  - Resource groups
+  - ရင်းမြစ်အုပ်စုများ
 
-### အသိပညာ ရှိရမည့် မျိုး
+### ကြိုတင်လိုအပ်သော အသိပညာ
 
-အောက်ပါအရာများကိုပြီးမြောက်ထားသင့်သည်:
-- [AZD Basics](../chapter-01-foundation/azd-basics.md) - AZD အခြေခံသဘောတရားများ
-- [Configuration](../chapter-03-configuration/configuration.md) - ပတ်ဝန်းကျင် စီစဉ်ခြင်း
-- [First Project](../chapter-01-foundation/first-project.md) - အခြေခံ တင်ပို့ခြင်း
+အောက်ပါတို့ကို ပြီးစီးထားသင့်သည်-
+- [AZD အခြေခံများ](../chapter-01-foundation/azd-basics.md) - AZD ၏ အဓိကသဘောတရားများ
+- [ဖွဲ့စည်းမှုပုံစံ](../chapter-03-configuration/configuration.md) - ပတ်ဝန်းကျင်တည်ဆောက်ခြင်း
+- [ပထမဆုံးပရောဂျက်](../chapter-01-foundation/first-project.md) - အခြေခံဖြန့်ချိမှု
 
 ---
 
-## သင်ခန်းစာ 1: AZD ဖြင့် အလိုအလျောက် Application Insights
+## သင်ခန်းစာ ၁- AZD ဖြင့် Application Insights ကို အလိုအလျောက်ထည့်သွင်းခြင်း
 
-### AZD က Application Insights ကို ဘယ်လို Provision လုပ်သလဲ
+### AZD က Application Insights ကို မည်သို့ပြင်ဆင်ပေးသနည်း
 
-AZD သည် တင်ပို့စဉ်အတွင်း Application Insights ကို အလိုအလျောက် ဖန်တီးပြီး ပြင်ဆင်ပေးသည်။ ဘယ်လို လုပ်ဆောင်လဲ ကြည့်ကြစို့။
+AZD သည် Application Insights ကို ပြင်ဆင်ပေးသည် **ပရောဂျက်၏ အခြေခံအဆောက်အအုံတွင် ၎င်းကို ကြေညာထားမှသာ**. `azure.yaml` တစ်ခုတည်းဖြင့် စောင့်ကြည့်မှုကို ဖန်တီးခြင်း သို့မဟုတ် အက်ပ်လီကေးရှင်းကုဒ်ကို တိုင်းတာမှုထည့်သွင်းခြင်း မပြုလုပ်ပါ။
 
-### ပရောဂျက် ဖွဲ့စည်းပုံ
+> **ဥပမာ၏ အတိုင်းအတာ:** ဤသင်ခန်းစာတွင် ပေါင်းစည်းမှုဆိုင်ရာ ကုဒ်အပိုင်းများသာ ပါဝင်ပြီး ဤ repository ထဲရှိ `monitored-app` ပရောဂျက်တစ်ခုလုံး မဟုတ်ပါ။ ဖြန့်ချိခြင်းမပြုမီ ပင်မ template နှင့် parameter mapping၊ Container Apps ပတ်ဝန်းကျင်၊ registry/image နှင့် identity ဖွဲ့စည်းမှုပုံစံ၊ Dockerfile နှင့် service tag များကို ပေးရမည်။ နောက်ပိုင်းသင်ခန်းစာများတွင် အစားထိုးနိုင်သော/extension ကုဒ်အပိုင်းများကို ပြထားပြီး ၎င်းတို့ကို ပြုပြင်စရာမလိုဘဲ အားလုံးကို တစ်ပြိုင်နက် ကူးထည့်၍မရပါ။ အသုံးပြုနိုင်သော [မိုက်ခရိုဆားဗစ် ဥပမာတစ်ခု](../../../../examples/microservices) ကို အခြေခံအဖြစ် လိုအပ်ပါက စတင်အသုံးပြုပါ။
+
+### ပရောဂျက်ဖွဲ့စည်းပုံ
 
 ```
 monitored-app/
@@ -154,9 +159,9 @@ monitored-app/
 
 ---
 
-### အဆင့် 1: AZD ကို စီမံရန် (azure.yaml)
+### အဆင့် ၁- AZD ကို ပြင်ဆင်သတ်မှတ်ပါ (azure.yaml)
 
-**File: `azure.yaml`**
+**ဖိုင်- `azure.yaml`**
 
 ```yaml
 name: monitored-app
@@ -169,16 +174,16 @@ services:
     language: python
     host: containerapp
 
-# AZD automatically provisions monitoring!
+# Monitoring must be declared in infra/ and enabled in application code.
 ```
 
-**အဲဒါပဲ!** AZD သည် အမြဲ Application Insights ကို ပုံမှန်အနေဖြင့် ဖန်တီးပေးပါလိမ့်မည်။ အခြေခံ စောင့်ကြည့်မှုအတွက် အပို ဆက်တင်မလိုပါ။
+ဤဖိုင်က ဖြန့်ချိနိုင်သော ဝန်ဆောင်မှုကို ကြေညာသည်။ အောက်ပါ Bicep နှင့် SDK ဖွဲ့စည်းမှုပုံစံများက စောင့်ကြည့်မှုကို ပံ့ပိုးပေးပြီး azd က ၎င်းတို့ကို အလိုအလျောက် ထည့်မပေးပါ။
 
 ---
 
-### အဆင့် 2: စောင့်ကြည့်မှု အင်ဖရာစတက်ချာ (Bicep)
+### အဆင့် ၂- စောင့်ကြည့်ရေးအခြေခံအဆောက်အအုံ (Bicep)
 
-**File: `infra/core/monitoring.bicep`**
+**ဖိုင်- `infra/core/monitoring.bicep`**
 
 ```bicep
 param logAnalyticsName string
@@ -223,19 +228,21 @@ output logAnalyticsWorkspaceName string = logAnalytics.name
 output applicationInsightsConnectionString string = applicationInsights.properties.ConnectionString
 output applicationInsightsInstrumentationKey string = applicationInsights.properties.InstrumentationKey
 output applicationInsightsName string = applicationInsights.name
+output applicationInsightsId string = applicationInsights.id
 ```
 
 ---
 
-### အဆင့် 3: Container App ကို Application Insights နှင့် ချိတ်ဆက်ခြင်း
+### အဆင့် ၃- Container App ကို Application Insights နှင့် ချိတ်ဆက်ပါ
 
-**File: `infra/app/api.bicep`**
+**ဖိုင်- `infra/app/api.bicep`**
 
 ```bicep
 param name string
 param location string
 param tags object = {}
-param containerAppsEnvironmentName string
+param containerAppsEnvironmentId string
+param containerImage string
 param applicationInsightsConnectionString string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -243,6 +250,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   location: location
   tags: tags
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -259,7 +267,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Supply an accessible image and registry authentication
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -285,35 +293,29 @@ output uri string = 'https://${containerApp.properties.configuration.ingress.fqd
 
 ---
 
-### အဆင့် 4: Telemetry ပါရှိသော အပလီကေးရှင်း ကုဒ်
+### အဆင့် ၄- တယ်လီမီထရီပါသော အက်ပ်လီကေးရှင်းကုဒ်
 
-**File: `src/app.py`**
+**ဖိုင်- `src/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.ext.flask.flask_middleware import FlaskMiddleware
-from opencensus.trace.samplers import ProbabilitySampler
+from azure.monitor.opentelemetry import configure_azure_monitor
 import logging
 import os
 
 app = Flask(__name__)
 
-# Application Insights ချိတ်ဆက်ခြင်း စာကြောင်းကို ရယူပါ
+# Get Application Insights connection string
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
 if connection_string:
-    # ဖြန့်ဝေထားသော ခြေရာခံမှုကို ဆက်တင်ပါ
-    middleware = FlaskMiddleware(
-        app,
-        exporter=AzureExporter(connection_string=connection_string),
-        sampler=ProbabilitySampler(rate=1.0)  # ဖွံ့ဖြိုးရေးအတွက် နမူနာယူမှုကို 100% ထားပါ
+    # Azure Monitor OpenTelemetry instruments supported libraries, including Flask.
+    configure_azure_monitor(
+        connection_string=connection_string,
+        logger_name=__name__,
+        enable_live_metrics=True
     )
-    
-    # မှတ်တမ်းရေးကို ဆက်တင်ပါ
     logger = logging.getLogger(__name__)
-    logger.addHandler(AzureLogHandler(connection_string=connection_string))
     logger.setLevel(logging.INFO)
     
     print("✅ Application Insights enabled")
@@ -325,13 +327,13 @@ else:
 @app.route('/health')
 def health():
     logger.info('Health check endpoint called')
-    return jsonify({'status': 'healthy', 'monitoring': 'enabled'})
+    return jsonify({'status': 'healthy', 'monitoring': 'enabled' if connection_string else 'disabled'})
 
 @app.route('/api/products')
 def get_products():
     logger.info('Fetching products')
     
-    # ဒေတာဘေ့စ် ခေါ်ဆိုမှုကို သရုပ်ဖော်ပါ (အလိုအလျောက် မူတည်မှုအဖြစ် ခြေရာခံမည်)
+    # In-memory fixture: this is not a database dependency call.
     products = [
         {'id': 1, 'name': 'Laptop', 'price': 999.99},
         {'id': 2, 'name': 'Mouse', 'price': 29.99},
@@ -356,7 +358,7 @@ def slow_endpoint():
     """Test performance tracking"""
     import time
     logger.info('Slow endpoint called')
-    time.sleep(3)  # နှေးကွေးသော လုပ်ဆောင်မှုကို သရုပ်ဖော်ပါ
+    time.sleep(3)  # Simulate slow operation
     logger.warning('Endpoint took 3 seconds to respond')
     return jsonify({'message': 'Slow operation completed'})
 
@@ -364,37 +366,37 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
 ```
 
-**File: `src/requirements.txt`**
+**ဖိုင်- `src/requirements.txt`**
 
 ```txt
-Flask==3.0.0
-opencensus-ext-azure==1.1.13
-opencensus-ext-flask==0.8.1
-gunicorn==21.2.0
+Flask
+azure-monitor-opentelemetry
+gunicorn
+requests
+openai
 ```
+
+ဤမှီခိုမှုများကို သင့်ပရောဂျက်တွင် ထည့်သွင်းပြီး အတူတကွ စမ်းသပ်ကာ ရရှိလာသော ဗားရှင်းများကို lock လုပ်ပါ။ ပရောဂျက်အသစ်များတွင် ရပ်ဆိုင်းထားသော OpenCensus Python exporter များအစား Azure Monitor OpenTelemetry ကို အသုံးပြုသင့်သည်။
 
 ---
 
-### အဆင့် 5: တင်ပို့ပြီး အတည်ပြုရန်
+### အဆင့် ၅- ဖြန့်ချိပြီး အတည်ပြုပါ
 
 ```bash
-# AZD ကို စတင်ဖွဲ့စည်းပါ
-azd init
-
-# တင်သွင်းပါ (Application Insights ကို အလိုအလျောက် ဖန်တီးပေးပါ)
+# Deploy only after completing and wiring the infrastructure fragments above
 azd up
 
-# အက်ပ်၏ URL ကို ရယူပါ
-APP_URL=$(azd env get-values | grep API_URL | cut -d '=' -f2 | tr -d '"')
+# Get app URL
+APP_URL=$(azd env get-value API_URL) # Requires this output in main.bicep
 
-# တယ်လီမက်ထရီ ထုတ်လုပ်ပါ
+# Generate telemetry
 curl $APP_URL/health
 curl $APP_URL/api/products
 curl $APP_URL/api/error-test
 curl $APP_URL/api/slow
 ```
 
-**✅ မျှော်လင့်ထားသော output:**
+**✅ မျှော်မှန်းရလဒ်:**
 ```json
 {
   "status": "healthy",
@@ -404,47 +406,42 @@ curl $APP_URL/api/slow
 
 ---
 
-### အဆင့် 6: Azure Portal မှ Telemetry ကြည့်ရှုခြင်း
+### အဆင့် ၆- Azure Portal တွင် တယ်လီမီထရီကို ကြည့်ပါ
 
 ```bash
-# Application Insights အသေးစိတ် အချက်အလက်များ ရယူပါ
+# Get Application Insights details
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure Portal တွင် ဖွင့်ပါ
+# Open in Azure Portal
 az monitor app-insights component show \
   --app $(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"') \
   --resource-group $(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"') \
   --query "appId" -o tsv
 ```
 
-**Azure Portal → Application Insights → Transaction Search သို့ သွားရောက်ကြည့်ရှုပါ**
+**Azure Portal → Application Insights → Transaction Search သို့ သွားပါ**
 
-သင်မြင်ရမယ့်အရာများမှာ:
-- ✅ HTTP requests များနှင့် status codes
-- ✅ Request သက်တမ်း (ဥပမာ `/api/slow` အတွက် 3+ စက္ကန့်)
-- ✅ `/api/error-test` မှ exception အသေးစိတ်များ
-- ✅ စိတ်ကြိုက် log မက်ဆေ့ချ်များ
+အောက်ပါတို့ကို မြင်ရမည်-
+- ✅ အခြေအနေကုဒ်ပါသော HTTP တောင်းဆိုမှုများ
+- ✅ တောင်းဆိုမှုကြာချိန် (တွင် ၃ စက္ကန့်နှင့်အထက် `/api/slow`)
+- ✅ ခြွင်းချက်အသေးစိတ်များ `/api/error-test`
+- ✅ စိတ်ကြိုက်မှတ်တမ်းစာတိုများ
 
 ---
 
-## သင်ခန်းစာ 2: စိတ်ကြိုက် Telemetry နှင့် အဖြစ်အပျက်များ
+## သင်ခန်းစာ ၂- စိတ်ကြိုက်တယ်လီမီထရီနှင့် ဖြစ်ရပ်များ
 
-### စီးပွားရေး အဖြစ်အပျက်များ ချိန်းခြောက်ခြင်း
+### လုပ်ငန်းဆိုင်ရာဖြစ်ရပ်များကို ခြေရာခံပါ
 
-စီးပွားရေးအတွက် အရေးကြီးသော အဖြစ်အပျက်များ အတွက် စိတ်ကြိုက် telemetry ထည့်မယ်။
+လုပ်ငန်းအတွက် အရေးကြီးသောဖြစ်ရပ်များအတွက် စိတ်ကြိုက်တယ်လီမီထရီ ထည့်သွင်းကြပါစို့။
 
-**File: `src/telemetry.py`**
+**ဖိုင်- `src/telemetry.py`**
 
 ```python
-from opencensus.ext.azure import metrics_exporter
-from opencensus.stats import aggregation as aggregation_module
-from opencensus.stats import measure as measure_module
-from opencensus.stats import stats as stats_module
-from opencensus.stats import view as view_module
-from opencensus.tags import tag_map as tag_map_module
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import tracer as tracer_module
+from contextlib import contextmanager
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import metrics, trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
@@ -454,31 +451,19 @@ class TelemetryClient:
     def __init__(self, connection_string=None):
         self.connection_string = connection_string or os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
         
-        if not self.connection_string:
-            print("⚠️ Application Insights connection string not found")
-            return
-        
-        # logger ကို တပ်ဆင်ခြင်း
+        # Configure once per process. If app.py already calls this, keep only
+        # one configure_azure_monitor call and use logger_name='telemetry'.
+        if self.connection_string:
+            configure_azure_monitor(
+                connection_string=self.connection_string,
+                logger_name=__name__,
+                enable_live_metrics=True
+            )
         self.logger = logging.getLogger(__name__)
-        self.logger.addHandler(AzureLogHandler(connection_string=self.connection_string))
         self.logger.setLevel(logging.INFO)
-        
-        # metrics exporter ကို တပ်ဆင်ခြင်း
-        self.stats = stats_module.stats
-        self.view_manager = self.stats.view_manager
-        self.stats_recorder = self.stats.stats_recorder
-        
-        exporter = metrics_exporter.new_metrics_exporter(
-            connection_string=self.connection_string
-        )
-        self.view_manager.register_exporter(exporter)
-        
-        # tracer ကို တပ်ဆင်ခြင်း
-        self.tracer = tracer_module.Tracer(
-            exporter=AzureExporter(connection_string=self.connection_string)
-        )
-        
-        print("✅ Custom telemetry client initialized")
+        self.tracer = trace.get_tracer(__name__)
+        self.meter = metrics.get_meter(__name__)
+        self.instruments = {}
     
     def track_event(self, event_name: str, properties: dict = None):
         """Track custom business event"""
@@ -486,59 +471,56 @@ class TelemetryClient:
         self.logger.info(
             f"CustomEvent: {event_name}",
             extra={
-                'custom_dimensions': {
+                # OTel log attributes become customDimensions in App Insights.
                     'event_name': event_name,
                     **properties
-                }
             }
         )
     
     def track_metric(self, metric_name: str, value: float, properties: dict = None):
         """Track custom metric"""
         properties = properties or {}
-        self.logger.info(
-            f"CustomMetric: {metric_name} = {value}",
-            extra={
-                'custom_dimensions': {
-                    'metric_name': metric_name,
-                    'value': value,
-                    **properties
-                }
-            }
-        )
+        if metric_name not in self.instruments:
+            self.instruments[metric_name] = self.meter.create_histogram(metric_name)
+        self.instruments[metric_name].record(value, attributes=properties)
     
-    def track_dependency(self, name: str, dependency_type: str, duration: float, success: bool):
-        """Track external dependency call"""
-        with self.tracer.span(name=name) as span:
-            span.add_attribute('dependency.type', dependency_type)
-            span.add_attribute('duration', duration)
-            span.add_attribute('success', success)
+    @contextmanager
+    def track_dependency(self, name: str):
+        """Time the real operation inside a client span; exceptions mark failure."""
+        with self.tracer.start_as_current_span(name, kind=SpanKind.CLIENT) as span:
+            yield span
 
-# ကမ္ဘာလုံးဆိုင်ရာ တယ်လီမက်ထရီ ကလိုင်ယန်
+# Global telemetry client
 telemetry = TelemetryClient()
 ```
 
-### အပလီကေးရှင်းကို စိတ်ကြိုက် အဖြစ်အပျက်များဖြင့် အဆင့်မြှင့်ခြင်း
+### စိတ်ကြိုက်ဖြစ်ရပ်များဖြင့် အက်ပ်လီကေးရှင်းကို အပ်ဒိတ်လုပ်ပါ
 
-**File: `src/app.py` (enhanced)**
+**ဖိုင်- `src/app.py` (မြှင့်တင်ထားသော)**
+
+ဤလမ်းကြောင်းများကို ရှိပြီးသား Flask အက်ပ်လီကေးရှင်းတွင် ထည့်ပါ၊ ယခင် health/test လမ်းကြောင်းများကို ဆက်လက်ထားပါ။ ရှင်းလင်းစေရန် အောက်တွင် အက်ပ်သီးခြားတစ်ခုကို ပြထားသည်။ ယခုအခါ တယ်လီမီထရီစတင်ပြင်ဆင်မှုသည် `telemetry.py`ထဲတွင် ရှိပြီးဖြစ်သည်—exporter များကို နှစ်ကြိမ် စတင်ပြင်ဆင်ခြင်း မလုပ်ပါနှင့်။
 
 ```python
 from flask import Flask, request, jsonify
 from telemetry import telemetry
 import time
 import random
+import os
 
 app = Flask(__name__)
 
 @app.route('/api/purchase', methods=['POST'])
 def purchase():
     """Track purchase event with custom telemetry"""
-    data = request.json
+    data = request.get_json(silent=True) or {}
     product_id = data.get('product_id')
     quantity = data.get('quantity', 1)
     price = data.get('price', 0)
+    if not isinstance(quantity, int) or quantity < 1 or \
+       not isinstance(price, (int, float)) or price < 0:
+        return jsonify({'error': 'quantity and price must be non-negative numbers; quantity >= 1'}), 400
     
-    # စီးပွားရေးဖြစ်ရပ်ကို လိုက်လံမှတ်တမ်းတင်
+    # Track business event
     telemetry.track_event('Purchase', {
         'product_id': product_id,
         'quantity': quantity,
@@ -546,7 +528,7 @@ def purchase():
         'user_id': request.headers.get('X-User-Id', 'anonymous')
     })
     
-    # ဝင်ငွေအတိုင်းအတာကို လိုက်လံမှတ်တမ်းတင်
+    # Track revenue metric
     telemetry.track_metric('Revenue', price * quantity, {
         'product_id': product_id,
         'currency': 'USD'
@@ -565,19 +547,19 @@ def search():
     
     start_time = time.time()
     
-    # ရှာဖွေမှုကို သရုပ်ပြ (တကယ့်မှာ ဒေတာဘေ့စ် ရှာဖွေရေးမေးခွန်းဖြစ်မည်)
+    # Simulate search (would be real database query)
     results = [{'id': 1, 'name': f'Result for {query}'}]
     
-    duration = (time.time() - start_time) * 1000  # ms သို့ ပြောင်း
+    duration = (time.time() - start_time) * 1000  # Convert to ms
     
-    # ရှာဖွေမှုဖြစ်ရပ်ကို လိုက်လံမှတ်တမ်းတင်
+    # Track search event
     telemetry.track_event('Search', {
         'query': query,
         'results_count': len(results),
         'duration_ms': duration
     })
     
-    # ရှာဖွေမှုဆောင်ရွက်မှု တိုင်းတာချက်ကို လိုက်လံမှတ်တမ်းတင်
+    # Track search performance metric
     telemetry.track_metric('SearchDuration', duration, {
         'query_length': len(query)
     })
@@ -589,26 +571,14 @@ def external_call():
     """Track external API dependency"""
     import requests
     
-    start_time = time.time()
-    success = True
-    
     try:
-        # ပြင်ပ API ခေါ်ဆိုမှုကို သရုပ်ပြ
-        response = requests.get('https://api.example.com/data', timeout=5)
-        result = response.json()
+        # Set an actual test endpoint; api.example.com is not a working API.
+        with telemetry.track_dependency('ExternalAPI'):
+            response = requests.get(os.environ['EXTERNAL_API_URL'], timeout=5)
+            response.raise_for_status()
+            result = response.json()
     except Exception as e:
-        success = False
-        result = {'error': str(e)}
-    
-    duration = (time.time() - start_time) * 1000
-    
-    # မူတည်ဆက်နွယ်မှုကို လိုက်လံမှတ်တမ်းတင်
-    telemetry.track_dependency(
-        name='ExternalAPI',
-        dependency_type='HTTP',
-        duration=duration,
-        success=success
-    )
+        return jsonify({'error': 'External dependency failed'}), 502
     
     return jsonify(result)
 
@@ -616,25 +586,25 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
 ```
 
-### စိတ်ကြိုက် Telemetry စမ်းသပ်ခြင်း
+### စိတ်ကြိုက်တယ်လီမီထရီကို စမ်းသပ်ပါ
 
 ```bash
-# ၀ယ်ယူမှုဖြစ်ရပ်ကို မှတ်တမ်းတင်ပါ
+# Track purchase event
 curl -X POST $APP_URL/api/purchase \
   -H "Content-Type: application/json" \
   -H "X-User-Id: user123" \
   -d '{"product_id": 1, "quantity": 2, "price": 29.99}'
 
-# ရှာဖွေမှုဖြစ်ရပ်ကို မှတ်တမ်းတင်ပါ
+# Track search event
 curl "$APP_URL/api/search?q=laptop"
 
-# ပြင်ပ မူတည်မှုကို မှတ်တမ်းတင်ပါ
+# Track external dependency
 curl $APP_URL/api/external-call
 ```
 
-**Azure Portal တွင် ကြည့်ရန်:**
+**Azure Portal တွင် ကြည့်ပါ:**
 
-Application Insights → Logs သို့ သွားပြီး ထို့နောက် အောက်ပါကို လည်ပတ်ပါ:
+Application Insights → Logs သို့ သွားပြီး အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
 ```kusto
 // View purchase events
@@ -647,10 +617,10 @@ traces
     user_id = tostring(customDimensions.user_id)
 | order by timestamp desc
 
-// View revenue metrics
+// Revenue recorded in Purchase events (not a billing ledger)
 traces
-| where customDimensions.metric_name == "Revenue"
-| summarize TotalRevenue = sum(todouble(customDimensions.value)) by bin(timestamp, 1h)
+| where customDimensions.event_name == "Purchase"
+| summarize TotalRevenue = sum(todouble(customDimensions.total_amount)) by bin(timestamp, 1h)
 | render timechart
 
 // View search performance
@@ -665,13 +635,13 @@ traces
 
 ---
 
-## သင်ခန်းစာ 3: မိုက်ကရိုဆာဗစ်များအတွက် ဘက်ကျော် အောက်မှုစုံစမ်းခြင်း (Distributed Tracing)
+## သင်ခန်းစာ ၃- မိုက်ခရိုဆားဗစ်များအတွက် ဖြန့်ဝေထားသော ခြေရာခံခြင်း
 
-### ဝန်ဆောင်မှုများ ကြား correlation ကို ဖွင့်ပါ
+### ဝန်ဆောင်မှုများအကြား ခြေရာခံမှုကို ဖွင့်ပါ
 
-မိုက်ကရိုဆာဗစ်များအတွက် Application Insights သည် ဝန်ဆောင်မှုများအပေါ် လမ်းကြောင်း correlation ကို အလိုအလျောက် ပေးစွမ်းနိုင်သည်။
+ကိုက်ညီသော တိုင်းတာမှုနှင့် W3C trace-context ပေးပို့မှုရှိပါက Application Insights သည် ဝန်ဆောင်မှုများအနှံ့ရှိ တောင်းဆိုမှုများကို ဆက်စပ်ပေးသည်။ connection string တစ်ခုကို မျှဝေရုံဖြင့် parent-child span များကို မချိတ်ဆက်နိုင်ပါ။ အောက်ပါဗိသုကာအပိုင်းတွင် သင်အကောင်အထည်ဖော်ရမည့် module များကို ရည်ညွှန်းထားသည်။
 
-**File: `infra/main.bicep`**
+**ဖိုင်- `infra/main.bicep`**
 
 ```bicep
 targetScope = 'subscription'
@@ -739,40 +709,41 @@ output APPLICATIONINSIGHTS_CONNECTION_STRING string = monitoring.outputs.applica
 output GATEWAY_URL string = apiGateway.outputs.uri
 ```
 
-### အပြီးအစီး လုပ်ငန်းစဉ်ကို ကြည့်ရှုပါ
+### အစမှအဆုံး transaction ကို ကြည့်ပါ
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Gateway as API ဂိတ်ဝေး<br/>(Trace အိုင်ဒီ: abc123)
-    participant Product as ကုန်ပစ္စည်း ဝန်ဆောင်မှု<br/>(မိဘ ID: abc123)
-    participant Order as အော်ဒါ ဝန်ဆောင်မှု<br/>(မိဘ ID: abc123)
+    participant Gateway as API Gateway<br/>(Trace ID: abc123)
+    participant Product as Product Service<br/>(Parent ID: abc123)
+    participant Order as Order Service<br/>(Parent ID: abc123)
     participant AppInsights as Application Insights
     
     User->>Gateway: POST /api/checkout
-    Note over Gateway: Trace စတင်ခြင်း: abc123
-    Gateway->>AppInsights: တောင်းဆိုမှု မှတ်တမ်းတင်ခြင်း (Trace အိုင်ဒီ: abc123)
+    Note over Gateway: Start Trace: abc123
+    Gateway->>AppInsights: Log request (Trace ID: abc123)
     
     Gateway->>Product: GET /products/123
-    Note over Product: မိဘ ID: abc123
-    Product->>AppInsights: တွဲဖက်ခေါ်ဆိုမှု မှတ်တမ်းတင်ခြင်း
-    Product-->>Gateway: ကုန်ပစ္စည်း အသေးစိတ်
+    Note over Product: Parent ID: abc123
+    Product->>AppInsights: Log dependency call
+    Product-->>Gateway: Product details
     
     Gateway->>Order: POST /orders
-    Note over Order: မိဘ ID: abc123
-    Order->>AppInsights: တွဲဖက်ခေါ်ဆိုမှု မှတ်တမ်းတင်ခြင်း
-    Order-->>Gateway: အော်ဒါ ဖန်တီးပြီး
+    Note over Order: Parent ID: abc123
+    Order->>AppInsights: Log dependency call
+    Order-->>Gateway: Order created
     
-    Gateway-->>User: Checkout ပြီးစီးပါပြီ
-    Gateway->>AppInsights: တုံ့ပြန်မှု မှတ်တမ်းတင်ခြင်း (ကြာချိန်: 450ms)
+    Gateway-->>User: Checkout complete
+    Gateway->>AppInsights: Log response (Duration: 450ms)
     
-    Note over AppInsights: Trace အိုင်ဒီ အလိုက် ဆက်စပ်မှု
+    Note over AppInsights: Correlation by Trace ID
 ```
-**end-to-end trace ကို မေးခွန်းမေးရန်:**
+
+**အစမှအဆုံး trace ကို မေးမြန်းပါ:**
 
 ```kusto
 // Find complete request flow
-let traceId = "abc123...";  // Get from response header
+let traceId = "abc123...";  // Copy operation_Id from a request in Application Insights
 dependencies
 | union requests
 | where operation_Id == traceId
@@ -788,65 +759,65 @@ dependencies
 
 ---
 
-## သင်ခန်းစာ 4: Live Metrics နှင့် စက်တင်ချိန်မှ စောင့်ကြည့်မှု (Real-Time Monitoring)
+## သင်ခန်းစာ ၄- တိုက်ရိုက်မက်ထရစ်များနှင့် အချိန်နှင့်တစ်ပြေးညီ စောင့်ကြည့်ခြင်း
 
-### Live Metrics Stream ကို ဖွင့်ပါ
+### တိုက်ရိုက်မက်ထရစ် ထုတ်လွှင့်မှုကို ဖွင့်ပါ
 
-Live Metrics သည် <1 စက္ကန့် နှောင့်ယှက်မှုနဲ့ အချိန်နေရဲ့ telemetry ကို ပံ့ပိုးပေးသည်။
+Live Metrics သည် SDK က ပံ့ပိုးပြီး ဖွင့်ထားသည့်အခါ အချိန်နှင့်နီးစပ်စွာ တယ်လီမီထရီကို ပေးသည်။ ၎င်းသည် latency SLA မဟုတ်ပါ။ အထက်ပါ Python OpenTelemetry ဖွဲ့စည်းမှုက `enable_live_metrics=True`.
 
-**Live Metrics သို့ ဝင်ရန်:**
+**Live Metrics ကို ဝင်ကြည့်ပါ:**
 
 ```bash
-# Application Insights ရင်းမြစ်ကို ရယူပါ
+# Get Application Insights resource
 APPI_NAME=$(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"')
 
-# ရင်းမြစ် အုပ်စုကို ရယူပါ
+# Get resource group
 RG_NAME=$(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"')
 
 echo "Navigate to: Azure Portal → Resource Groups → $RG_NAME → $APPI_NAME → Live Metrics"
 ```
 
-**လက်ရှိအချိန်တွင် မြင်ရမယ့်အရာများ:**
-- ✅ ဝင်လာသည့် request အမြန်နှုန်း (requests/sec)
-- ✅ ထွက်သွားသည့် dependency call များ
-- ✅ Exception ရေတွက်မှု
+**အချိန်နှင့်တစ်ပြေးညီ မြင်ရမည့်အရာများ:**
+- ✅ ဝင်လာသော တောင်းဆိုမှုနှုန်း (တောင်းဆိုမှုများ/စက္ကန့်)
+- ✅ ထွက်သွားသော မှီခိုခေါ်ဆိုမှုများ
+- ✅ ခြွင်းချက်အရေအတွက်
 - ✅ CPU နှင့် memory အသုံးပြုမှု
-- ✅ အက်တက်စ်ဘာဝင် server အရေအတွက်
-- ✅ နမူနာ telemetry
+- ✅ အသက်ဝင်နေသော server အရေအတွက်
+- ✅ နမူနာတယ်လီမီထရီ
 
-### စမ်းသပ်ရန် လုပ်ငန်းသွင်းဖောက်လုပ်ခြင်း
+### စမ်းသပ်ရန် ဝန်ပမာဏ ဖန်တီးပါ
 
 ```bash
-# တိုက်ရိုက် မီထရစ်များကို ကြည့်ရန် လော့ဒ်ကို ဖန်တီးပါ
+# Generate load to see live metrics
 for i in {1..100}; do
-  curl $APP_URL/api/products &
-  curl $APP_URL/api/search?q=test$i &
+  curl --silent --max-time 10 "$APP_URL/api/products"
+  curl --silent --max-time 10 "$APP_URL/api/search?q=test$i"
 done
 
-# Azure Portal မှာ တိုက်ရိုက် မီထရစ်များကို ကြည့်ပါ
-# တောင်းဆိုမှုနှုန်း တက်မြင့်နေကြောင်း တွေ့ရပါမည်
+# Watch live metrics in Azure Portal
+# You should see request rate spike
 ```
 
 ---
 
-## လက်တွေ့ အလုပ်လေ့ကျင့်ခန်းများ
+## လက်တွေ့လေ့ကျင့်ခန်းများ
 
-### လေ့ကျင့်ခန်း 1: အချက်ပေးချက်များ သတ်မှတ်ပါ ⭐⭐ (အလယ်အလတ်)
+### လေ့ကျင့်ခန်း ၁- သတိပေးချက်များ တည်ဆောက်ပါ ⭐⭐ (အလယ်အလတ်)
 
-**ရည်ရွယ်ချက်**: အမှားနှုန်းမြင့်နှင့် တုံ့ပြန်မှု နောက်ကျမှုများအတွက် အချက်ပေးချက်များ ဖန်တီးပါ။
+**ရည်မှန်းချက်**: အမှားနှုန်းမြင့်ခြင်းနှင့် တုံ့ပြန်မှုနှေးခြင်းအတွက် သတိပေးချက်များ ဖန်တီးပါ။
 
-**ခြေလှမ်းများ:**
+**လုပ်ဆောင်ရန်အဆင့်များ:**
 
-1. **အမှားနှုန်းအတွက် အချက်ပေးချက်တစ်ခု ဖန်တီးပါ:**
+1. **အမှားနှုန်းအတွက် သတိပေးချက် ဖန်တီးပါ:**
 
 ```bash
-# Application Insights ရင်းမြစ် ID ကို ရယူပါ
+# Get Application Insights resource ID
 APPI_ID=$(az monitor app-insights component show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
   --query "id" -o tsv)
 
-# မအောင်မြင်သော တောင်းဆိုမှုများအတွက် မီထရစ် သတိပေးချက် တစ်ခု ဖန်တီးပါ
+# Create metric alert for failed requests
 az monitor metrics alert create \
   --name "High-Error-Rate" \
   --resource-group $RG_NAME \
@@ -854,10 +825,10 @@ az monitor metrics alert create \
   --condition "count requests/failed > 10" \
   --window-size 5m \
   --evaluation-frequency 1m \
-  --description "Alert when error rate exceeds 10 per 5 minutes"
+  --description "Alert when failed request count exceeds 10 per 5 minutes"
 ```
 
-2. **တုံ့ပြန်မှုပျင်းရှည်မှုအတွက် အချက်ပေးချက်တစ်ခု ဖန်တီးပါ:**
+2. **တုံ့ပြန်မှုနှေးခြင်းအတွက် သတိပေးချက် ဖန်တီးပါ:**
 
 ```bash
 az monitor metrics alert create \
@@ -870,9 +841,9 @@ az monitor metrics alert create \
   --description "Alert when average response time exceeds 3 seconds"
 ```
 
-3. **Bicep ဖြင့် အချက်ပေးချက် ဖန်တီးပါ (AZD အတွက် ကြိုက်နှစ်သက်):**
+3. **Bicep ဖြင့် သတိပေးချက် ဖန်တီးပါ (AZD အတွက် ပိုမိုနှစ်သက်သောနည်းလမ်း):**
 
-**File: `infra/core/alerts.bicep`**
+**ဖိုင်- `infra/core/alerts.bicep`**
 
 ```bicep
 param applicationInsightsId string
@@ -944,57 +915,57 @@ output errorAlertId string = errorRateAlert.id
 output slowResponseAlertId string = slowResponseAlert.id
 ```
 
-4. **အချက်ပေးချက်များ စမ်းသပ်ပါ:**
+4. **သတိပေးချက်များကို စမ်းသပ်ပါ:**
 
 ```bash
-# အမှားများ ဖန်တီးပါ
+# Generate errors
 for i in {1..20}; do
   curl $APP_URL/api/error-test
 done
 
-# တုံ့ပြန်ချက်များကို နှေးစေပါ
+# Generate slow responses
 for i in {1..10}; do
   curl $APP_URL/api/slow
 done
 
-# သတိပေးချက် အခြေအနေကို စစ်ဆေးပါ (၅-၁၀ မိနစ် စောင့်ဆိုင်းပါ)
+# Check rule configuration (not fired/resolved alert-instance history)
 az monitor metrics alert list \
   --resource-group $RG_NAME \
-  --query "[].{Name:name, Enabled:enabled, State:properties.enabled}" \
+  --query "[].{Name:name, Enabled:enabled}" \
   --output table
 ```
 
-**✅ အောင်မြင်မှု အချက်များ:**
-- ✅ အချက်ပေးချက်များ ကို အောင်မြင်စွာ ဖန်တီးထားသည်
-- ✅ ရွေးထားသည့် အလားအလာကာလ ကျော်လွန်သည့်အခါ အချက်ပေးချက်များ လောင်ဖြစ်မည်
-- ✅ Azure Portal တွင် အချက်ပေးချက် သမိုင်းကြောင်းကို ကြည့်ရှုနိုင်သည်
-- ✅ AZD တင်ပို့မှုနှင့် ချိတ်ဆက်ထားသည်
+**✅ အောင်မြင်မှုစံနှုန်းများ:**
+- ✅ သတိပေးချက်များကို အောင်မြင်စွာ ဖန်တီးထားသည်
+- ✅ သတ်မှတ်ကန့်သတ်ချက်များ ကျော်လွန်ပါက သတိပေးချက်များ ဖြစ်ပေါ်သည်
+- ✅ Azure Portal တွင် သတိပေးချက်မှတ်တမ်းကို ကြည့်နိုင်သည်
+- ✅ AZD ဖြန့်ချိမှုနှင့် ပေါင်းစည်းထားသည်
 
-**အချိန်**: 20-25 မိနစ်
+**ကြာချိန်**: မိနစ် ၂၀-၂၅
 
 ---
 
-### လေ့ကျင့်ခန်း 2: စိတ်ကြိုက် ဒက်ရှ်ဘုတ် ဖန်တီးပါ ⭐⭐ (အလယ်အလတ်)
+### လေ့ကျင့်ခန်း ၂- စိတ်ကြိုက်ဒက်ရှ်ဘုတ် ဖန်တီးပါ ⭐⭐ (အလယ်အလတ်)
 
-**ရည်ရွယ်ချက်**: အပလီကေးရှင်း၏ အဓိက မက်ထရစ်များကို ပြသော ဒက်ရှ်ဘုတ် တစ်ခု တည်ဆောက်ပါ။
+**ရည်မှန်းချက်**: အက်ပ်လီကေးရှင်း၏ အဓိကမက်ထရစ်များကို ပြသသော ဒက်ရှ်ဘုတ်တစ်ခု တည်ဆောက်ပါ။
 
-**ခြေလှမ်းများ:**
+**လုပ်ဆောင်ရန်အဆင့်များ:**
 
-1. **Azure Portal မှာ ဒက်ရှ်ဘုတ် ဖန်တီးပါ:**
+1. **Azure Portal မှတစ်ဆင့် ဒက်ရှ်ဘုတ် ဖန်တီးပါ:**
 
-Azure Portal → Dashboards → New Dashboard သို့ သွားပါ
+ဤနေရာသို့ သွားပါ- Azure Portal → Dashboards → New Dashboard
 
-2. **အဓိက မက်ထရစ်များအတွက် tile များ ထည့်ပါ:**
+2. **အဓိကမက်ထရစ်များအတွက် tile များ ထည့်ပါ:**
 
-- Request count (နောက်ဆုံး 24 နာရီ)
-- Average response time
-- Error rate
-- Top 5 slowest operations
-- အသုံးပြုသူများ၏ ဘာသာရပ်ကွာဟမှု
+- တောင်းဆိုမှုအရေအတွက် (လွန်ခဲ့သော ၂၄ နာရီ)
+- ပျမ်းမျှတုံ့ပြန်ချိန်
+- အမှားနှုန်း
+- အနှေးဆုံး လုပ်ဆောင်ချက် ၅ ခု
+- အသုံးပြုသူများ၏ ပထဝီဝင်အလိုက် ဖြန့်ဝေမှု
 
 3. **Bicep ဖြင့် ဒက်ရှ်ဘုတ် ဖန်တီးပါ:**
 
-**File: `infra/core/dashboard.bicep`**
+**ဖိုင်- `infra/core/dashboard.bicep`**
 
 ```bicep
 param dashboardName string
@@ -1011,7 +982,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
         parts: [
           // Request count
           {
-            position: { x: 0, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 0
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1032,7 +1008,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
           }
           // Error rate
           {
-            position: { x: 6, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 6
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1063,10 +1044,10 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
 output dashboardId string = dashboard.id
 ```
 
-4. **ဒက်ရှ်ဘုတ် တင်ပို့ပါ:**
+4. **ဒက်ရှ်ဘုတ်ကို ဖြန့်ချိပါ:**
 
-```bash
-# main.bicep သို့ ထည့်ပါ
+```bicep
+// Add to a subscription-scoped main.bicep with rg and monitoring declared
 module dashboard './core/dashboard.bicep' = {
   name: 'dashboard'
   scope: rg
@@ -1076,30 +1057,32 @@ module dashboard './core/dashboard.bicep' = {
     location: location
   }
 }
+```
 
-# တပ်ဆင်ပါ
+```bash
+# Deploy
 azd up
 ```
 
-**✅ အောင်မြင်မှု အချက်များ:**
-- ✅ ဒက်ရှ်ဘုတ်တွင် အဓိက မက်ထရစ်များ ပြနေသည်
-- ✅ Azure Portal အိမ်စာမျက်နှာသို့ pin လုပ်နိုင်သည်
-- ✅ အချိန်နေရဲ့ အချက်အလက်များကို အမြဲမပြတ် update ဖြစ်နေသည်
-- ✅ AZD ဖြင့် တင်ပို့နိုင်သည်
+**✅ အောင်မြင်မှုစံနှုန်းများ:**
+- ✅ ဒက်ရှ်ဘုတ်တွင် အဓိကမက်ထရစ်များကို ပြသသည်
+- ✅ Azure Portal ပင်မစာမျက်နှာတွင် pin လုပ်နိုင်သည်
+- ✅ အချိန်နှင့်တစ်ပြေးညီ အပ်ဒိတ်ဖြစ်သည်
+- ✅ AZD မှတစ်ဆင့် ဖြန့်ချိနိုင်သည်
 
-**အချိန်**: 25-30 မိနစ်
+**ကြာချိန်**: မိနစ် ၂၅-၃၀
 
 ---
 
-### လေ့ကျင့်ခန်း 3: AI/LLM အပလီကေးရှင်း စောင့်ကြည့်ခြင်း ⭐⭐⭐ (အဆင့်မြင့်)
+### လေ့ကျင့်ခန်း ၃- AI ကို စောင့်ကြည့်ပါ/LLM အက်ပ်လီကေးရှင်း ⭐⭐⭐ (အဆင့်မြင့်)
 
-**ရည်ရွယ်ချက်**: Microsoft Foundry Models အသုံးပြုမှု (token များ၊ ကုန်ကျစရိတ်၊ အချိန်ကြာမြင့်မှု) ကို ထိန်းသိမ်းစစ်ဆေးပါ။
+**ရည်မှန်းချက်**: Microsoft Foundry Models အသုံးပြုမှုကို ခြေရာခံပါ (တိုကင်များ၊ ကုန်ကျစရိတ်များ၊ တုံ့ပြန်ချိန်).
 
-**ခြေလှမ်းများ:**
+**လုပ်ဆောင်ရန်အဆင့်များ:**
 
-1. **AI စောင့်ကြည့် wrapper တစ်ခု ဖန်တီးပါ:**
+1. **AI စောင့်ကြည့်ရေး wrapper ဖန်တီးပါ:**
 
-**File: `src/ai_telemetry.py`**
+**ဖိုင်- `src/ai_telemetry.py`**
 
 ```python
 from telemetry import telemetry
@@ -1109,39 +1092,43 @@ import time
 class MonitoredAzureOpenAI:
     """Microsoft Foundry Models client with automatic telemetry"""
     
-    def __init__(self, api_key, endpoint, api_version="2024-02-01"):
+    def __init__(self, api_key, endpoint, input_usd_per_million,
+                 output_usd_per_million, api_version="2024-10-21"):
         self.client = AzureOpenAI(
             api_key=api_key,
             api_version=api_version,
             azure_endpoint=endpoint
         )
+        self.input_rate = input_usd_per_million
+        self.output_rate = output_usd_per_million
     
     def chat_completion(self, model: str, messages: list, **kwargs):
         """Track chat completion with telemetry"""
         start_time = time.time()
         
         try:
-            # Microsoft Foundry မော်ဒယ်များကို ခေါ်ပါ
+            # Call Microsoft Foundry Models
             response = self.client.chat.completions.create(
                 model=model,
                 messages=messages,
                 **kwargs
             )
             
-            duration = (time.time() - start_time) * 1000  # မီလီစက္ကန့် (ms)
+            duration = (time.time() - start_time) * 1000  # ms
             
-            # အသုံးပြုမှုကို ထုတ်ယူပါ
+            # Extract usage
             usage = response.usage
             prompt_tokens = usage.prompt_tokens
             completion_tokens = usage.completion_tokens
             total_tokens = usage.total_tokens
             
-            # ကုန်ကျစရိတ်ကိုတွက်ပါ (gpt-4.1 စျေးနှုန်း)
-            prompt_cost = (prompt_tokens / 1000) * 0.03  # $0.03 သည် 1K token လျှင်
-            completion_cost = (completion_tokens / 1000) * 0.06  # $0.06 သည် 1K token လျှင်
+            # Approximation: supply actual deployment/region/contract rates.
+            # Cached input, batch, provisioned and other charges need separate accounting.
+            prompt_cost = (prompt_tokens / 1_000_000) * self.input_rate
+            completion_cost = (completion_tokens / 1_000_000) * self.output_rate
             total_cost = prompt_cost + completion_cost
             
-            # စိတ်ကြိုက်ဖြစ်ရပ်ကို လိုက်လံမှတ်တမ်းတင်ပါ
+            # Track custom event
             telemetry.track_event('OpenAI_Request', {
                 'model': model,
                 'prompt_tokens': prompt_tokens,
@@ -1152,7 +1139,7 @@ class MonitoredAzureOpenAI:
                 'success': True
             })
             
-            # မီထရစ်များကို လိုက်လံမှတ်တမ်းတင်ပါ
+            # Track metrics
             telemetry.track_metric('OpenAI_Tokens', total_tokens, {
                 'model': model,
                 'type': 'total'
@@ -1182,7 +1169,7 @@ class MonitoredAzureOpenAI:
             raise
 ```
 
-2. **စောင့်ကြည့်ထားသော client ကို အသုံးပြုပါ:**
+2. **စောင့်ကြည့်မှုပါသော client ကို အသုံးပြုပါ:**
 
 ```python
 from flask import Flask, request, jsonify
@@ -1191,10 +1178,12 @@ import os
 
 app = Flask(__name__)
 
-# ကြီးကြပ်မှုပါရှိသော OpenAI client ကို စတင်ဖန်တီးပါ
+# Initialize monitored OpenAI client
 openai_client = MonitoredAzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
+    endpoint=os.environ['AZURE_OPENAI_ENDPOINT'],
+    input_usd_per_million=float(os.environ['INPUT_USD_PER_MILLION']),
+    output_usd_per_million=float(os.environ['OUTPUT_USD_PER_MILLION'])
 )
 
 @app.route('/api/chat', methods=['POST'])
@@ -1202,9 +1191,9 @@ def chat():
     data = request.json
     user_message = data.get('message')
     
-    # အလိုအလျောက် ကြီးကြပ်မှုဖြင့် ခေါ်ပါ
+    # Call with automatic monitoring
     response = openai_client.chat_completion(
-        model='gpt-4.1',
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'], # Deployment name, not catalog ID
         messages=[
             {'role': 'user', 'content': user_message}
         ]
@@ -1216,13 +1205,13 @@ def chat():
     })
 ```
 
-3. **AI မက်ထရစ်များကို မေးထုတ်ပါ:**
+3. **AI မက်ထရစ်များကို မေးမြန်းပါ:**
 
 ```kusto
 // Total AI spend over time
 traces
 | where customDimensions.event_name == "OpenAI_Request"
-| where customDimensions.success == "True"
+| where tobool(customDimensions.success) == true
 | summarize TotalCost = sum(todouble(customDimensions.cost_usd)) by bin(timestamp, 1h)
 | render timechart
 
@@ -1250,48 +1239,35 @@ traces
     AvgCostPerRequest = avg(Cost)
 ```
 
-**✅ အောင်မြင်မှု အချက်များ:**
-- ✅ OpenAI ချက်ချင်းခေါ်ဆိုမှုတိုင်း အလိုအလျောက် မှတ်တမ်းတင်ထားသည်
-- ✅ Token အသုံးပြုမှုနှင့် ကုန်ကျစရိတ် မြင်သာသည်
-- ✅ အဖြေချိန် (latency) ကို စောင့်ကြည့်ထားသည်
-- ✅ ဘတ်ဂျက် အချက်ပေးချက်များ သတ်မှတ်နိုင်သည်
+**✅ အောင်မြင်မှုစံနှုန်းများ:**
+- ✅ OpenAI ခေါ်ဆိုမှုတိုင်းကို အလိုအလျောက် ခြေရာခံသည်
+- ✅ တိုကင်အသုံးပြုမှုနှင့် ကုန်ကျစရိတ်များကို မြင်ရသည်
+- ✅ တုံ့ပြန်ချိန်ကို စောင့်ကြည့်သည်
+- ✅ ဘတ်ဂျက်သတိပေးချက်များ သတ်မှတ်နိုင်သည်
 
-**အချိန်**: 35-45 မိနစ်
+**ကြာချိန်**: မိနစ် ၃၅-၄၅
 
 ---
 
-## ကုန်ကျစရိတ် အကောင်းပြုပြင်ဆင်ခြင်း
+## ကုန်ကျစရိတ် အကောင်းဆုံးဖြစ်အောင် ပြုလုပ်ခြင်း
 
-### Sampling မဟာဗျူဟာများ
+### နမူနာရွေးချယ်မှု နည်းဗျူဟာများ
 
-telemetry ကို sampling ဖြင့် ထိန်းချုပ်ကာ ကုန်ကျစရိတ် လျော့ချနိုင်သည်။
+တယ်လီမီထရီကို နမူနာရွေးချယ်ခြင်းဖြင့် ကုန်ကျစရိတ်ကို ထိန်းချုပ်ပါ-
 
 ```python
-from opencensus.trace.samplers import ProbabilitySampler
+import os
 
-# ဖွံ့ဖြိုးရေး: 100% နမူနာယူခြင်း
-sampler = ProbabilitySampler(rate=1.0)
-
-# ထုတ်လုပ်ရေး: 10% နမူနာယူခြင်း (ကုန်ကျစရိတ်ကို 90% လျှော့ချရန်)
-sampler = ProbabilitySampler(rate=0.1)
-
-# သင့်လျော်စွာ ပြောင်းလဲသည့် နမူနာယူခြင်း (အလိုအလျောက် ချိန်ညှိသည်)
-from opencensus.trace.samplers import AdaptiveSampler
-sampler = AdaptiveSampler()
+# Configure before the one configure_azure_monitor() call in your process.
+os.environ["OTEL_TRACES_SAMPLER"] = "microsoft.fixed_percentage"
+os.environ["OTEL_TRACES_SAMPLER_ARG"] = "0.1" # 10% trace sampling
 ```
 
-**Bicep တွင်:**
+Trace sampling လုပ်ရုံဖြင့် တယ်လီမီထရီအမျိုးအစားတိုင်းကို ၉၀% လျှော့ချမည်မဟုတ်ပါ။ မက်ထရစ်များနှင့် သီးခြားထုတ်ပေးသော မှတ်တမ်းများအတွက် ၎င်းတို့၏ပမာဏကို သီးခြားထိန်းချုပ်ရန် လိုအပ်သည်။ ထုတ်လုပ်ရေးစနစ်တွင် အလုံးစုံတားမြစ်ခြင်းထက် စောင့်ကြည့်နိုင်မှုလိုအပ်ချက်အပေါ်မူတည်၍ နှုန်းကို ရွေးချယ်ပါ။
 
-```bicep
-resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: applicationInsightsName
-  properties: {
-    SamplingPercentage: 10  // 10% sampling
-  }
-}
-```
+SDK sampling ကို အတိအကျ သတ်မှတ်ပါ၊ component ၏ `SamplingPercentage` property သည် Python OpenTelemetry sampler ကို ပြင်ဆင်သတ်မှတ်ခြင်းအစားထိုး မဖြစ်နိုင်ပါ။
 
-### ဒေတာ သိုဆောင်ချိန် (Data Retention)
+### ဒေတာထိန်းသိမ်းကာလ
 
 ```bicep
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
@@ -1303,40 +1279,40 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 ```
 
-### လစဉ် ကုန်ကျစရိတ် ခန့်မှန်းချက်များ
+### လစဉ်ကုန်ကျစရိတ် ခန့်မှန်းချက်များ
 
-| Data Volume | Retention | Monthly Cost |
+| ဒေတာပမာဏ | ထိန်းသိမ်းကာလ | လစဉ်ကုန်ကျစရိတ် |
 |-------------|-----------|--------------|
-| 1 GB/month | 30 days | ~$2-5 |
-| 5 GB/month | 30 days | ~$10-15 |
-| 10 GB/month | 90 days | ~$25-40 |
-| 50 GB/month | 90 days | ~$100-150 |
+| ၁ GB/လ | ရက် ၃၀ | ~$2-5 |
+| ၅ GB/လ | ရက် ၃၀ | ~$10-15 |
+| ၁၀ GB/လ | ရက် ၉၀ | ~$25-40 |
+| ၅၀ GB/လ | ရက် ၉၀ | ~$100-150 |
 
-**အခမဲ့ အဆင့်**: 5 GB/month အထိ အပါအဝင်
+ဤကိန်းဂဏန်းများသည် ဥပမာအတွက်သာဖြစ်ပြီး ဈေးနှုန်းကမ်းလှမ်းချက် မဟုတ်ပါ။ သင့်ဒေသနှင့် သဘောတူညီချက်အရ ထည့်သွင်းမှု၊ ထိန်းသိမ်းမှု၊ သတိပေးချက်နှင့် စမ်းသပ်မှုဈေးနှုန်းများကို စစ်ဆေးပါ။ အခမဲ့အသုံးပြုခွင့်ပမာဏများကို မျှဝေသုံးစွဲရပြီး/Azure Monitor ဈေးနှုန်းအလိုက် သတ်မှတ်ထားခြင်းဖြစ်သည်၊ Application Insights ရင်းမြစ်တိုင်းအတွက် အခမဲ့ SKU အာမခံချက် မဟုတ်ပါ။
 
 ---
 
-## အသိပညာ စစ်ဆေးရန် (Knowledge Checkpoint)
+## အသိပညာစစ်ဆေးရန်
 
-### 1. အခြေခံ အ ინტနိဂါ ✓
+### ၁။ အခြေခံပေါင်းစည်းမှု ✓
 
-သင်၏ နားလည်မှုကို စမ်းကြည့်ပါ:
+သင်၏နားလည်မှုကို စစ်ဆေးပါ-
 
-- [ ] **Q1**: AZD က Application Insights ကို ဘယ်လို Provision လုပ်သလဲ?
-  - **A**: `infra/core/monitoring.bicep` အတွင်းရှိ Bicep templates များမှ အလိုအလျော့ ပုံစံဖြင့်
+- [ ] **မေးခွန်း ၁**: AZD က Application Insights ကို မည်သို့ပြင်ဆင်ပေးသနည်း။
+  - **အဖြေ**: ပရောဂျက်၏ Bicep တွင် အတိအလင်းကြေညာထားသော စောင့်ကြည့်ရေးရင်းမြစ်များကို ၎င်းက ဖြန့်ချိပေးသည်/Terraform template များ။
 
-- [ ] **Q2**: Application Insights ကို အခွင့်ပြုသည့် environment variable ဘာလဲ?
-  - **A**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
+- [ ] **မေးခွန်း ၂**: Application Insights ကို ဖွင့်ပေးသည့် ပတ်ဝန်းကျင်ပြောင်းလဲကိန်းမှာ ဘာလဲ။
+  - **အဖြေ**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
 
-- [ ] **Q3**: Telemetry အမျိုးအစား သုံးမျိုး အဓိကက ဘာတွေလဲ?
-  - **A**: Requests (HTTP calls), Dependencies (external calls), Exceptions (errors)
+- [ ] **မေးခွန်း ၃**: အဓိကတယ်လီမီထရီအမျိုးအစား သုံးခုမှာ ဘာတွေလဲ။
+  - **အဖြေ**: တောင်းဆိုမှုများ (HTTP ခေါ်ဆိုမှုများ)၊ မှီခိုမှုများ (ပြင်ပခေါ်ဆိုမှုများ)၊ ခြွင်းချက်များ (အမှားများ)
 
-**Hands-On Verification:**
+**လက်တွေ့စစ်ဆေးခြင်း:**
 ```bash
-# Application Insights ကို ဖွဲ့စည်းထားပြီးဖြစ်မရှိ စစ်ဆေးပါ
+# Check if Application Insights is configured
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# တယ်လီမက်ထရီဒေတာ စီးဆင်းနေသည်ကို အတည်ပြုပါ
+# Verify telemetry is flowing
 az monitor app-insights metrics show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
@@ -1345,20 +1321,20 @@ az monitor app-insights metrics show \
 
 ---
 
-### 2. စိတ်ကြိုက် Telemetry ✓
+### ၂။ စိတ်ကြိုက်တယ်လီမီထရီ ✓
 
-သင်၏ နားလည်မှုကို စမ်းကြည့်ပါ:
+သင်၏နားလည်မှုကို စစ်ဆေးပါ-
 
-- [ ] **Q1**: စီးပွားရေး အဖြစ်အပျက်များကို ဘယ်လို ချိန်းကြည့်မလဲ?
-  - **A**: `custom_dimensions` ဖြင့် logger သို့မဟုတ် `TelemetryClient.track_event()` ကို အသုံးပြုပါ
+- [ ] **မေးခွန်း ၁**: စိတ်ကြိုက်လုပ်ငန်းဖြစ်ရပ်များကို မည်သို့ခြေရာခံသနည်း။
+  - **အဖြေ**: ဤသင်ခန်းစာ၏ wrapper သည် ဖွဲ့စည်းထားသော OTel မှတ်တမ်းများကို `event_name` attribute များဖြင့် ရေးသားပြီး ၎င်းတို့ကို `traces`တွင် မေးမြန်းနိုင်သည်။ ၎င်းတို့သည် အလိုအလျောက် `customEvents`.
 
-- [ ] **Q2**: အဖြစ်အပျက်များ နှင့် မက်ထရစ်များ ကြားကွာခြားချက် မည်ဟုတ်သနည်း?
-  - **A**: အဖြစ်အပျက်များသည် တစ်ခါတစ်ရံ ဖြစ်ပေါ်ချက်များ ဖြစ်ပြီး မက်ထရစ်များသည် နံပတ်ဂဏန်းကိန်းသတ်မှတ်ချက်များ ဖြစ်သည်
+- [ ] **မေးခွန်း ၂**: ဖြစ်ရပ်များနှင့် မက်ထရစ်များ ဘာကွာသနည်း။
+  - **အဖြေ**: ဖြစ်ရပ်များသည် သီးခြားဖြစ်ပျက်မှုများဖြစ်ပြီး မက်ထရစ်များသည် ကိန်းဂဏန်းတိုင်းတာချက်များဖြစ်သည်
 
-- [ ] **Q3**: ဝန်ဆောင်မှုများအတွင်း telemetry ကို ဘယ်လို correlation လုပ်နိုင်သလဲ?
-  - **A**: Application Insights သည် `operation_Id` ကို အလိုအလျောက် အသုံးပြု၍ correlation ပေးသည်
+- [ ] **မေးခွန်း ၃**: ဝန်ဆောင်မှုများအနှံ့ တယ်လီမီထရီကို မည်သို့ဆက်စပ်သနည်း။
+  - **အဖြေ**: Application Insights သည် ဆက်စပ်မှုအတွက် အလိုအလျောက် `operation_Id` ကို အသုံးပြုသည်
 
-**Hands-On Verification:**
+**လက်တွေ့စစ်ဆေးခြင်း:**
 ```kusto
 // Verify custom events
 traces
@@ -1368,110 +1344,106 @@ traces
 
 ---
 
-### 3. ထုတ်လုပ်မှု စောင့်ကြည့်မှု ✓
+### ၃။ ထုတ်လုပ်ရေးစောင့်ကြည့်ခြင်း ✓
 
-သင်၏ နားလည်မှုကို စမ်းကြည့်ပါ:
+သင်၏နားလည်မှုကို စစ်ဆေးပါ-
 
-- [ ] **Q1**: Sampling ဆိုတာဘာလဲ၊ ဘာကြောင့်အသုံးပြုသလဲ?
-  - **A**: Sampling သည် telemetry ဒေတာပမာဏကို လျော့ချရန် (နှင့် ကုန်ကျစရိတ်လျော့လာစေရန်) telemetry ရဲ့ရာခိုင်နှုန်းတစ်ချို့သာ ဖမ်းယူခြင်းဖြစ်သည်
+- [ ] **မေးခွန်း ၁**: နမူနာရွေးချယ်ခြင်းဆိုသည်မှာ ဘာလဲ၊ အဘယ်ကြောင့် အသုံးပြုသနည်း။
+  - **အဖြေ**: နမူနာရွေးချယ်ခြင်းသည် ဒေတာပမာဏ (နှင့် ကုန်ကျစရိတ်ကို) တယ်လီမီထရီ၏ ရာခိုင်နှုန်းတစ်ခုကိုသာ ဖမ်းယူခြင်းဖြင့် လျှော့ချပေးသည်
 
-- [ ] **Q2**: အချက်ပေးချက်များကို မည်သို့ တပ်ဆင်သလဲ?
-  - **A**: Application Insights မက်ထရစ်များအပေါ် အခြေခံ၍ Bicep သို့မဟုတ် Azure Portal မှ metric alerts ကို အသုံးပြုပါ
+- [ ] **မေးခွန်း ၂**: သတိပေးချက်များကို မည်သို့တည်ဆောက်သနည်း။
+  - **အဖြေ**: Application Insights မက်ထရစ်များအပေါ် အခြေခံ၍ Bicep သို့မဟုတ် Azure Portal တွင် မက်ထရစ်သတိပေးချက်များကို အသုံးပြုပါ
 
-- [ ] **Q3**: Log Analytics နှင့် Application Insights ကြားကွာခြားချက် ဘာလဲ?
-  - **A**: Application Insights သည် ဒေတာကို Log Analytics workspace ထဲသို့ သိမ်းဆည်းသည်; App Insights သည် အပလီကေးရှင်းအထူးမြင်ကွင်းများကို ပေးသည်
+- [ ] **မေးခွန်း ၃**: Log Analytics နှင့် Application Insights ဘာကွာသနည်း။
+  - **အဖြေ**: Application Insights သည် ဒေတာများကို Log Analytics အလုပ်နေရာတွင် သိမ်းဆည်းပြီး App Insights က အက်ပ်လီကေးရှင်းအလိုက် မြင်ကွင်းများ ပံ့ပိုးပေးသည်
 
-**Hands-On Verification:**
+**လက်တွေ့စစ်ဆေးခြင်း:**
 ```bash
-# နမူနာယူမှု ဖွဲ့စည်းပုံကို စစ်ဆေးပါ
-az monitor app-insights component show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --query "properties.SamplingPercentage"
+# Check the sampler configured for the running application, not only the ARM component.
+az containerapp show --name "$APP_NAME" --resource-group "$RG_NAME" \
+  --query "properties.template.containers[].env[?starts_with(name, 'OTEL_TRACES_SAMPLER')]"
 ```
 
 ---
 
-## အကောင်းဆုံး လေ့ကျင့်မှုများ (Best Practices)
+## အကောင်းဆုံးကျင့်စဉ်များ
 
-### ✅ လုပ်သင့်သည်:
+### ✅ လုပ်ဆောင်ရန်-
 
-1. **Use correlation IDs**
+1. **ဆက်စပ်မှု ID များကို အသုံးပြုပါ**
    ```python
    logger.info('Processing order', extra={
-       'custom_dimensions': {
            'order_id': order_id,
            'user_id': user_id
-       }
    })
    ```
 
-2. **Set up alerts for critical metrics**
+2. **အရေးကြီးသော မက်ထရစ်များအတွက် သတိပေးချက်များ တည်ဆောက်ပါ**
    ```bicep
    // Error rate, slow responses, availability
    ```
 
-3. **Use structured logging**
+3. **ဖွဲ့စည်းထားသော မှတ်တမ်းရေးသားမှုကို အသုံးပြုပါ**
    ```python
-   # ✅ ကောင်း: ဖွဲ့စည်းထားသည်
-   logger.info('User signup', extra={'custom_dimensions': {'user_id': 123}})
+   # ✅ GOOD: Structured
+   logger.info('User signup', extra={'user_id': 'pseudonymous-id'})
    
-   # ❌ ဆိုး: ဖွဲ့စည်းမှုမရှိသည်
+   # ❌ BAD: Unstructured
    logger.info(f'User 123 signed up')
    ```
 
-4. **Monitor dependencies**
+4. **မှီခိုမှုများကို စောင့်ကြည့်ပါ**
    ```python
-   # ဒေတာဘေ့စ်ခေါ်ဆိုမှုများ၊ HTTP တောင်းဆိုမှုများ စသည်တို့ကို အလိုအလျောက် လိုက်လံ မှတ်တမ်းတင်သည်။
+   # Automatically track database calls, HTTP requests, etc.
    ```
 
-5. **Use Live Metrics during deployments**
+5. **ဖြန့်ချိမှုများအတွင်း Live Metrics ကို အသုံးပြုပါ**
 
-### ❌ မလုပ်သင့်ကြောင်း:
+### ❌ မလုပ်ရန်-
 
-1. **Don't log sensitive data**
+1. **အထိခိုက်မခံသော ဒေတာများကို log မလုပ်ပါနှင့်**
    ```python
-   # ❌ မကောင်း
+   # ❌ BAD
    logger.info(f'Login: {username}:{password}')
    
-   # ✅ ကောင်း
-   logger.info('Login attempt', extra={'custom_dimensions': {'username': username}})
+   # ✅ GOOD
+   logger.info('Login attempt', extra={'result': 'failed'})
    ```
 
-2. **Don't use 100% sampling in production**
+2. **ပမာဏနှင့် ရောဂါရှာဖွေရေးလိုအပ်ချက်များကို မတိုင်းတာဘဲ sampling ကို မရွေးချယ်ပါနှင့်**
    ```python
-   # ❌ ဈေးကြီး
-   sampler = ProbabilitySampler(rate=1.0)
+   # ❌ Expensive
+   # 100% traces may be appropriate for a small workload or investigation.
    
-   # ✅ ကုန်ကျစရိတ်ထိရောက်သော
-   sampler = ProbabilitySampler(rate=0.1)
+   # ✅ Cost-effective
+   # A lower trace rate reduces visibility; validate coverage before enabling.
    ```
 
-3. **Don't ignore dead letter queues**
+3. **dead letter queue များကို လျစ်လျူမရှုပါနှင့်**
 
-4. **Don't forget to set data retention limits**
+4. **ဒေတာထိန်းသိမ်းထားမည့် ကာလကန့်သတ်ချက်များကို သတ်မှတ်ရန် မမေ့ပါနှင့်**
 
 ---
 
-## ပြဿနာဖြေရှင်းခြင်း (Troubleshooting)
+## ပြဿနာဖြေရှင်းခြင်း
 
-### ပြဿနာ: Telemetry မမြင်ရခြင်း
+### ပြဿနာ- Telemetry မပေါ်လာခြင်း
 
-**ရေရှင်းချက် ခြေရာခံခြင်း:**
+**ရောဂါရှာဖွေခြင်း:**
 ```bash
-# connection string သတ်မှတ်ပြီးကြောင်း စစ်ဆေးပါ
+# Check connection string is set
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure Monitor မှတဆင့် အက်ပလီကေးရှင်းလော့ဂ်များကို စစ်ဆေးပါ
+# Check application logs via Azure Monitor
 azd monitor --logs
 
-# သို့မဟုတ် Container Apps အတွက် Azure CLI ကို အသုံးပြုပါ:
+# Or use Azure CLI for Container Apps:
 az containerapp logs show --name $APP_NAME --resource-group $RG_NAME --tail 50
 ```
 
-**ဖြေရှင်းချက်:**
+**ဖြေရှင်းနည်း:**
 ```bash
-# Container App တွင် connection string ကို စစ်ဆေးပါ
+# Verify connection string in Container App
 az containerapp show \
   --name $APP_NAME \
   --resource-group $RG_NAME \
@@ -1481,71 +1453,70 @@ az containerapp show \
 
 ---
 
-### ပြဿနာ: ကုန်ကျစရိတ် များလာခြင်း
+### ပြဿနာ- ကုန်ကျစရိတ်မြင့်မားခြင်း
 
-**ရေရှင်းချက် ခြေရာခံခြင်း:**
+**ရောဂါရှာဖွေခြင်း:**
 ```bash
-# ဒေတာ ထည့်သွင်းမှုကို စစ်ဆေးပါ
-az monitor app-insights metrics show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --metric "availabilityResults/count"
+# Query ingestion volume in the linked Log Analytics workspace.
+# WORKSPACE_ID is the workspace customer ID (GUID), not its ARM resource ID.
+az monitor log-analytics query --workspace "$WORKSPACE_ID" \
+  --analytics-query "Usage | where TimeGenerated > ago(30d) | where IsBillable == true | summarize IngestedMB=sum(Quantity) by DataType"
 ```
 
-**ဖြေရှင်းချက်:**
-- Sampling အညွှန်းကို လျော့ပါ
-- Retention ကာလကို လျော့ပါ
-- Verbose logging များကို ဖယ်ရှားပါ
+**ဖြေရှင်းနည်း:**
+- Sampling rate ကို လျှော့ချပါ
+- ထိန်းသိမ်းထားမည့် ကာလကို လျှော့ချပါ
+- အသေးစိတ်လွန်းသော logging ကို ဖယ်ရှားပါ
 
 ---
 
-## ပိုမိုလေ့လာရန် (Learn More)
+## ထပ်မံလေ့လာရန်
 
-### အရင်းအမြစ် အများဆုံးစာတမ်း
-- [Application Insights Overview](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [Application Insights for Python](https://learn.microsoft.com/azure/azure-monitor/app/opencensus-python)
+### တရားဝင်စာရွက်စာတမ်းများ
+- [Application Insights ခြုံငုံသုံးသပ်ချက်](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
+- [Azure Monitor OpenTelemetry တပ်ဆင်ပြင်ဆင်မှု](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
 - [Kusto Query Language](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
-- [AZD Monitoring](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
+- [AZD စောင့်ကြည့်ခြင်း](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
 
-### ဒီသင်တန်းအတွင်း နောက်ထပ် ခံစားရန်
-- ← Previous: [Preflight Checks](preflight-checks.md)
-- → Next: [Deployment Guide](../chapter-04-infrastructure/deployment-guide.md)
-- 🏠 [Course Home](../../README.md)
+### ဤသင်တန်း၏ နောက်တစ်ဆင့်များ
+- ← ယခင်- [စတင်မတိုင်မီ စစ်ဆေးမှုများ](preflight-checks.md)
+- → နောက်တစ်ခု- [ဖြန့်ချိရေး လမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md)
+- 🏠 [သင်တန်း ပင်မစာမျက်နှာ](../../README.md)
 
-### သက်ဆိုင်ရာ ဥပမာများ
-- [Microsoft Foundry Models Example](../../../../examples/azure-openai-chat) - AI telemetry
-- [Microservices Example](../../../../examples/microservices) - Distributed tracing
+### ဆက်စပ်ဥပမာများ
+- [Microsoft Foundry Models ဥပမာ](../../../../examples/azure-openai-chat) - AI telemetry
+- [Microservices ဥပမာ](../../../../examples/microservices) - Distributed tracing
 
 ---
 
-## အကျဉ်းချုပ်
+## အနှစ်ချုပ်
 
-**သင်ဘာတွေ သင်ယူခဲ့ပါပြီ:**
-- ✅ AZD နှင့်အတူ Application Insights ကို အလိုအလျောက် provision လုပ်ခြင်း
-- ✅ စိတ်ကြိုက် telemetry (events, metrics, dependencies)
-- ✅ မိုက်ကရိုဆာဗစ်များကြား distributed tracing
-- ✅ Live metrics နှင့် အချိန်နေရဲ့ စောင့်ကြည့်မှု
-- ✅ အချက်ပေးချက်များနှင့် ဒက်ရှ်ဘုတ်များ
-- ✅ AI/LLM အပလီကေးရှင်း စောင့်ကြည့်မှု
-- ✅ ကုန်ကျစရိတ် ညှိနှိုင်းမှု မဟာဗျူဟာများ
+**သင်လေ့လာခဲ့သည်များ:**
+- ✅ AZD ဖြင့် Application Insights ကို အလိုအလျောက် စီစဉ်တပ်ဆင်ခြင်း
+- ✅ စိတ်ကြိုက် telemetry (ဖြစ်ရပ်များ၊ မက်ထရစ်များ၊ မှီခိုမှုများ)
+- ✅ Microservices များတစ်လျှောက် Distributed tracing
+- ✅ တိုက်ရိုက်မက်ထရစ်များနှင့် အချိန်နှင့်တစ်ပြေးညီ စောင့်ကြည့်ခြင်း
+- ✅ သတိပေးချက်များနှင့် ဒက်ရှ်ဘုတ်များ
+- ✅ AI/LLM အက်ပ်လီကေးရှင်း စောင့်ကြည့်ခြင်း
+- ✅ ကုန်ကျစရိတ် အကောင်းဆုံးဖြစ်အောင် လုပ်ဆောင်သည့် နည်းဗျူဟာများ
 
-**အဓိကယူဆချက်များ:**
-1. **AZD သည် မော်နီတာကို အလိုအလျောက် ပံ့ပိုးပေးသည်** - လက်ဖြင့် ဆက်တင်ရန် မလိုပါ
-2. **စနစ်တကျ ဖွဲ့ထားသော logging ကို အသုံးပြုပါ** - ရှာဖွေရန် ပို၍ လွယ်ကူစေသည်
-3. **လုပ်ငန်းဆိုင်ရာ ဖြစ်ရပ်များကို လိုက်လံစောင့်ကြည့်ပါ** - နည်းပညာဆိုင်ရာ တိုင်းတာချက်များပဲ မဟုတ်ပါ
-4. **AI ကုန်ကျစရိတ်များကို စောင့်ကြည့်ပါ** - tokens နှင့် အသုံးစရိတ်များကို လိုက်လံစောင့်ကြည့်ပါ
-5. **သတိပေးချက်များ သတ်မှတ်ပါ** - ကြိုတင်ဆောင်ရွက်ပါ၊ တုံ့ပြန်ခြင်း မဟုတ်ပါ
-6. **ကုန်ကျစရိတ်များကို အကျိုးရှိစွာ ထိန်းချုပ်ပါ** - နမူနာယူခြင်းနှင့် သိမ်းဆည်းချိန် ကန့်သတ်ချက်များကို အသုံးပြုပါ
+**အဓိက မှတ်သားစရာများ:**
+1. **စောင့်ကြည့်ခြင်းကို တိတိကျကျ ကြေညာသတ်မှတ်ပါ** - AZD သည် သင့် template များကို ဖြန့်ချိပေးပြီး SDK instrumentation က telemetry ကို ပေးပို့သည်
+2. **ဖွဲ့စည်းပုံတကျ မှတ်တမ်းရေးသားခြင်းကို အသုံးပြုပါ** - မေးမြန်းရှာဖွေမှု ပိုမိုလွယ်ကူစေသည်
+3. **လုပ်ငန်းဆိုင်ရာ ဖြစ်ရပ်များကို ခြေရာခံပါ** - နည်းပညာဆိုင်ရာ မက်ထရစ်များသာမက
+4. **AI ကုန်ကျစရိတ်များကို စောင့်ကြည့်ပါ** - token များနှင့် အသုံးစရိတ်ကို ခြေရာခံပါ
+5. **သတိပေးချက်များကို စီစဉ်သတ်မှတ်ပါ** - တုံ့ပြန်နောက်ကျမည့်အစား ကြိုတင်ပြင်ဆင်ထားပါ
+6. **ကုန်ကျစရိတ်များကို အကောင်းဆုံးဖြစ်အောင် လုပ်ဆောင်ပါ** - sampling နှင့် ထိန်းသိမ်းကာလ ကန့်သတ်ချက်များကို အသုံးပြုပါ
 
-**နောက်ဆက်လုပ်ရမည့် အဆင့်များ:**
-1. လက်တွေ့ လေ့ကျင့်ခန်းများကို ပြီးစီးပါ
-2. သင့်၏ AZD ပရောဂျက်များတွင် Application Insights ကို ထည့်ပါ
-3. သင့်အဖွဲ့အတွက် စိတ်ကြိုက် ဒက်ရှ်ဘုတ်များ ဖန်တီးပါ
-4. [တပ်ဆင်ခြင်း လမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md)
+**နောက်တစ်ဆင့်များ:**
+1. လက်တွေ့လေ့ကျင့်ခန်းများကို ပြီးမြောက်အောင်လုပ်ပါ
+2. သင့် AZD ပရောဂျက်များတွင် Application Insights ကို ထည့်သွင်းပါ
+3. သင့်အဖွဲ့အတွက် စိတ်ကြိုက်ဒက်ရှ်ဘုတ်များ ဖန်တီးပါ
+4. လေ့လာပါ [ဖြန့်ချိရေး လမ်းညွှန်](../chapter-04-infrastructure/deployment-guide.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**သတိပေးချက်**:
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ချက်များတွင် အမှားများ သို့မဟုတ် အနောက်ကျမှုများ ရှိနိုင်ကြောင်း သတိပြုကြပါရန် တိုက်တွန်းပါသည်။ မူလစာရွက်စာတမ်းကို မူလဘာသာစကားဖြင့် ရှိသော အခြေအနေကို အာဏာယူသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသော သတင်းအချက်အလက်များအတွက် သက်ဆိုင်ရာ ပရော်ဖက်ရှင်နယ် လူသား ဘာသာပြန်ကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာနိုင်သည့် နားလည်မှုချွတ်ယွင်းမှုများ သို့မဟုတ် မမှန်ကန်စွာ အဓိပ္ပာယ်ယူလို့ ဖြစ်လာသော အကျိုးဆက်များအတွက် ကျွန်ုပ်တို့ တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

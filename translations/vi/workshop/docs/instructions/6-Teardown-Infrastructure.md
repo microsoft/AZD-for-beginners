@@ -1,6 +1,7 @@
-# 6. Dỡ bỏ Hạ tầng
+# 6. Xóa hạ tầng
 
-!!! tip "VÀO CUỐI MODULE NÀY BẠN SẼ CÓ THỂ"
+> [!TIP]
+> **SAU KHI HOÀN THÀNH MÔ-ĐUN NÀY, BẠN SẼ CÓ THỂ:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Bài Tập Thưởng
+## Bài tập bổ sung
 
-Trước khi chúng ta dỡ dự án, hãy dành vài phút để khám phá mở rộng.
+Trước khi xóa dự án, hãy dành vài phút để tự do khám phá.
 
-!!! info "Thử Những Gợi Ý Khám Phá Này"
+> [!NOTE]
+> **Hãy thử các gợi ý khám phá sau**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Trước khi chúng ta dỡ dự án, hãy dành vài phút để khám phá m�
 
 ---
 
-## Thu hồi Hạ tầng
+## Thu hồi cấp phát hạ tầng
 
-!!! warning "Nếu bạn cũng đã hoàn thành bài tập máy chủ được lưu trữ GA"
+> [!WARNING]
+> **Nếu bạn cũng đã hoàn thành bài tập về tác tử được GA lưu trữ**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Việc dỡ bỏ hạ tầng thật dễ dàng như:
+1. Xóa hạ tầng đơn giản như sau:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Xác nhận môi trường đã chọn và xem lại các tài nguyên sẽ bị xóa. Việc này sẽ loại bỏ các tài nguyên Azure và có thể làm mất dữ liệu. Giữ lời nhắc xác nhận cho quy trình học này. Khi hoàn thành bạn sẽ thấy đầu ra tương tự:
+1. Xác nhận môi trường đã chọn và xem lại các tài nguyên sẽ bị xóa. Thao tác này sẽ xóa tài nguyên Azure và có thể hủy dữ liệu. Hãy giữ lại lời nhắc xác nhận cho quy trình học tập này. Sau khi hoàn tất, bạn sẽ thấy kết quả tương tự như sau:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Trước khi chúng ta dỡ dự án, hãy dành vài phút để khám phá m�
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Kiểm tra việc xóa trong portal và kiểm tra các tài nguyên ngoài phạm vi triển khai. Báo cáo chi phí và cập nhật hạn mức có thể chậm. Cấu hình `.azure` cục bộ vẫn còn trừ khi bạn xóa nó rõ ràng.
+1. Xác minh việc xóa trong cổng thông tin và kiểm tra các tài nguyên nằm ngoài phạm vi triển khai. Báo cáo chi phí và cập nhật hạn ngạch có thể bị trễ. Cục bộ `.azure` cấu hình vẫn còn trừ khi bạn chủ động xóa chúng.
 
-1. `azd down --purge` còn yêu cầu xóa vĩnh viễn các tài nguyên bị xóa mềm được hỗ trợ. Chỉ dùng khi không cần khôi phục và bạn hiểu chính sách giữ/làm sạch bảo vệ. Nó không đảm bảo giải phóng hạn mức ngay lập tức.
+1. `azd down --purge` cũng yêu cầu xóa vĩnh viễn các tài nguyên đã xóa mềm được hỗ trợ. Chỉ sử dụng tùy chọn này khi không cần khôi phục và bạn hiểu các chính sách lưu giữ/và bảo vệ khỏi xóa vĩnh viễn. Thao tác này không đảm bảo hạn ngạch được giải phóng ngay lập tức.
 
-1. Không triển khai lại chỉ để xác minh dọn dẹp. Một `azd up` có chủ ý sau này có thể tạo lại tài nguyên bằng đầu vào cục bộ còn lại và lại phát sinh phí. Các cập nhật mô hình thông thường dùng các thay đổi cấp phép được hỗ trợ, không phải dỡ bỏ.
+1. Đừng triển khai lại chỉ để xác minh việc dọn dẹp. Một lần triển khai có chủ đích sau này `azd up` có thể tạo lại tài nguyên bằng các đầu vào cục bộ còn lại và phát sinh chi phí lần nữa. Các bản cập nhật mô hình thường sử dụng những thay đổi cấp phát được hỗ trợ, chứ không phải thao tác xóa hạ tầng.
 
 ---
 

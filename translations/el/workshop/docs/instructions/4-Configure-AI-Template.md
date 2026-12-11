@@ -1,6 +1,7 @@
 # 4. Διαμόρφωση Προτύπου
 
-!!! tip "ΣΤΟ ΤΕΛΟΣ ΑΥΤΟΥ ΤΟΥ ΜΑΘΗΜΑΤΟΣ ΘΑ ΕΙΣΤΕ ΙΚΑΝΟΙ ΝΑ"
+> [!TIP]
+> **Στο τέλος αυτής της ενότητας, θα μπορείτε να:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. Εργαστήριο: ενεργοποίηση προαιρετικής αναζήτησης και παρακολούθησης
 
-!!! warning "Αυτές οι ρυθμίσεις μπορούν να προσθέσουν χρεώσιμους πόρους"
+> [!WARNING]
+> **Αυτές οι ρυθμίσεις μπορούν να προσθέσουν πόρους με χρέωση**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

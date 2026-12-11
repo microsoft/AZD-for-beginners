@@ -1,111 +1,113 @@
 # 다중 에이전트 조정 패턴
 
-⏱️ **예상 소요 시간**: 60-75분 | 💰 **예상 비용**: 약 $100-300/월 | ⭐ <strong>난이도</strong>: 고급
+⏱️ **예상 소요 시간**: 읽는 데 60~75분, 구현하는 데 몇 시간 | 💰 **예상 비용**: 워크로드에 따라 다름 | ⭐ <strong>복잡도</strong>: 고급
 
 **📚 학습 경로:**
 - ← 이전: [용량 계획](capacity-planning.md) - 리소스 크기 조정 및 확장 전략
 - 🎯 **현재 위치**: 다중 에이전트 조정 패턴 (오케스트레이션, 통신, 상태 관리)
-- → 다음: [SKU 선택](sku-selection.md) - 적절한 Azure 서비스 선택
-- 🏠 [코스 홈](../../README.md)
+- → 다음: [SKU 선택](sku-selection.md) - 적합한 Azure 서비스 선택
+- 🏠 [과정 홈](../../README.md)
 
 ---
 
 ## 학습 내용
 
-이 수업을 완료하면 다음을 할 수 있습니다:
-- **다중 에이전트 아키텍처** 패턴과 사용 시기 이해
-- **오케스트레이션 패턴** 구현 (중앙 집중식, 분산식, 계층식)
-- **에이전트 통신** 전략 설계 (동기식, 비동기식, 이벤트 기반)
-- 분산 에이전트 간 **공유 상태** 관리
-- AZD를 사용하여 **다중 에이전트 시스템** Azure에 배포
-- 실세계 AI 시나리오에 맞는 **조정 패턴** 적용
+이 강의를 마치면 다음을 수행할 수 있습니다.
+- 이해하기 **다중 에이전트 아키텍처** 패턴과 각 패턴을 사용해야 하는 경우
+- 구현하기 **오케스트레이션 패턴** (중앙 집중형, 분산형, 계층형)
+- 설계하기 **에이전트 통신** 전략 (동기식, 비동기식, 이벤트 기반)
+- 관리하기 **공유 상태** 분산 에이전트 전반에서
+- 배포하기 **다중 에이전트 시스템** AZD를 사용하여 Azure에
+- 적용하기 **조정 패턴** 실제 AI 시나리오에
 - 분산 에이전트 시스템 모니터링 및 디버깅
 
 ## 다중 에이전트 조정이 중요한 이유
 
-### 진화: 단일 에이전트에서 다중 에이전트로
+### 발전 과정: 단일 에이전트에서 다중 에이전트로
 
 **단일 에이전트 (간단함):**
 ```
 User → Agent → Response
 ```
-- ✅ 이해 및 구현이 쉬움
+- ✅ 이해하고 구현하기 쉬움
 - ✅ 간단한 작업에 빠름
-- ❌ 단일 모델의 한계
-- ❌ 복잡한 작업 병렬화 불가
-- ❌ 전문화 없음
+- ❌ 단일 모델의 기능에 제한됨
+- ❌ 복잡한 작업을 병렬화할 수 없음
+- ❌ 전문화 기능이 없음
 
 **다중 에이전트 시스템 (고급):**
 ```mermaid
 graph TD
-    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>계획]
-    Orchestrator --> Agent2[Agent2<br/>코드]
-    Orchestrator --> Agent3[Agent3<br/>검토]
-```- ✅ 특정 작업에 특화된 에이전트
+    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>Plan]
+    Orchestrator --> Agent2[Agent2<br/>Code]
+    Orchestrator --> Agent3[Agent3<br/>Review]
+```
+- ✅ 특정 작업을 위한 전문 에이전트
 - ✅ 속도를 위한 병렬 실행
-- ✅ 모듈식이며 유지 관리 가능
-- ✅ 복잡한 워크플로우에 강함
-- ⚠️ 조정 로직 필요
+- ✅ 모듈식이며 유지 관리가 쉬움
+- ✅ 복잡한 워크플로에 더 적합
+- ⚠️ 조정 로직이 필요함
 
-<strong>비유</strong>: 단일 에이전트는 한 사람이 모든 일을 하는 것과 같음. 다중 에이전트는 팀으로 각 멤버가 전문 기술(연구, 코딩, 리뷰, 작성)을 가지고 협력하는 상황과 같음.
+<strong>비유</strong>: 단일 에이전트는 한 사람이 모든 작업을 하는 것과 같습니다. 다중 에이전트는 각 구성원이 전문 기술을 갖춘 팀과 같습니다. (연구원, 코더, 검토자, 작성자가) 함께 작업합니다.
 
 ---
 
 ## 핵심 조정 패턴
 
-### 패턴 1: 순차적 조정 (책임 연쇄)
+### 패턴 1: 순차 조정 (책임 연쇄)
 
-**사용 시기**: 작업들이 특정 순서로 완료되어야 하며, 각 에이전트가 이전 출력에 기반함.
+**사용 시기**: 작업을 특정 순서대로 완료해야 하고 각 에이전트가 이전 출력에 기반해 작업하는 경우
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Orchestrator
-    participant Agent1 as 연구 에이전트
-    participant Agent2 as 작성 에이전트
-    participant Agent3 as 편집 에이전트
+    participant Agent1 as Research Agent
+    participant Agent2 as Writer Agent
+    participant Agent3 as Editor Agent
     
-    User->>Orchestrator: "AI에 관한 기사 작성"
-    Orchestrator->>Agent1: 주제 조사
-    Agent1-->>Orchestrator: 조사 결과
-    Orchestrator->>Agent2: 초안 작성 (조사 활용)
-    Agent2-->>Orchestrator: 초안 기사
-    Orchestrator->>Agent3: 편집 및 개선
-    Agent3-->>Orchestrator: 최종 기사
-    Orchestrator-->>User: 다듬어진 기사
+    User->>Orchestrator: "Write article about AI"
+    Orchestrator->>Agent1: Research topic
+    Agent1-->>Orchestrator: Research results
+    Orchestrator->>Agent2: Write draft (using research)
+    Agent2-->>Orchestrator: Draft article
+    Orchestrator->>Agent3: Edit and improve
+    Agent3-->>Orchestrator: Final article
+    Orchestrator-->>User: Polished article
     
-    Note over User,Agent3: 순차적: 각 단계는 이전 단계를 기다림
+    Note over User,Agent3: Sequential: Each step waits for previous
 ```
+
 **장점:**
 - ✅ 명확한 데이터 흐름
-- ✅ 디버깅 용이
+- ✅ 디버깅하기 쉬움
 - ✅ 예측 가능한 실행 순서
 
 **제한 사항:**
-- ❌ 느림 (병렬 처리 불가)
-- ❌ 한 곳 실패 시 전체 연쇄 중단
-- ❌ 상호 의존 작업 처리 불가
+- ❌ 느림 (병렬 처리 없음)
+- ❌ 한 번의 실패로 전체 체인이 중단됨
+- ❌ 상호 의존적인 작업을 처리할 수 없음
 
-**예시 사용 사례:**
-- 콘텐츠 제작 파이프라인 (연구 → 작성 → 편집 → 발행)
+**사용 사례 예시:**
+- 콘텐츠 제작 파이프라인 (조사 → 작성 → 편집 → 게시)
 - 코드 생성 (계획 → 구현 → 테스트 → 배포)
 - 보고서 생성 (데이터 수집 → 분석 → 시각화 → 요약)
 
 ---
 
-### 패턴 2: 병렬 조정 (Fan-Out/Fan-In)
+### 패턴 2: 병렬 조정 (분기/병합)
 
-**사용 시기**: 독립적인 작업들을 동시에 실행하고 결과를 최종에 결합할 때.
+**사용 시기**: 독립적인 작업을 동시에 실행하고 마지막에 결과를 결합할 수 있는 경우
 
 ```mermaid
 graph TB
-    User[사용자 요청]
-    Orchestrator[조율자]
-    Agent1[분석 에이전트]
-    Agent2[연구 에이전트]
-    Agent3[데이터 에이전트]
-    Aggregator[결과 집계기]
-    Response[통합 응답]
+    User[User Request]
+    Orchestrator[Orchestrator]
+    Agent1[Analysis Agent]
+    Agent2[Research Agent]
+    Agent3[Data Agent]
+    Aggregator[Result Aggregator]
+    Response[Combined Response]
     
     User --> Orchestrator
     Orchestrator --> Agent1
@@ -119,36 +121,37 @@ graph TB
     style Orchestrator fill:#2196F3,stroke:#1976D2,stroke-width:3px,color:#fff
     style Aggregator fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
+
 **장점:**
 - ✅ 빠름 (병렬 실행)
-- ✅ 내결함성 (일부 결과 허용)
-- ✅ 수평 확장 용이
+- ✅ 내결함성 (부분 결과도 허용 가능)
+- ✅ 수평 확장 가능
 
 **제한 사항:**
-- ⚠️ 결과가 순서 없이 도착할 수 있음
-- ⚠️ 집계 로직 필요
-- ⚠️ 복잡한 상태 관리
+- ⚠️ 결과가 순서와 다르게 도착할 수 있음
+- ⚠️ 집계 로직이 필요함
+- ⚠️ 상태 관리가 복잡함
 
-**예시 사용 사례:**
-- 다중 소스 데이터 수집 (API + DB + 웹 스크래핑)
-- 경쟁 분석 (다수 모델이 해결책 생성 후 최적 선택)
-- 번역 서비스 (여러 언어 동시 번역)
+**사용 사례 예시:**
+- 여러 출처에서 데이터 수집 (API + 데이터베이스 + 웹 스크래핑)
+- 경쟁 분석 (여러 모델이 해결책을 생성하고 가장 적합한 것을 선택)
+- 번역 서비스 (여러 언어로 동시에 번역)
 
 ---
 
-### 패턴 3: 계층적 조정 (관리자-작업자)
+### 패턴 3: 계층형 조정 (관리자-작업자)
 
-**사용 시기**: 복잡한 워크플로우 및 하위 작업 위임이 필요한 경우.
+**사용 시기**: 하위 작업이 있는 복잡한 워크플로에서 위임이 필요한 경우
 
 ```mermaid
 graph TB
-    Master[마스터 오케스트레이터]
-    Manager1[연구 관리자]
-    Manager2[콘텐츠 관리자]
-    W1[웹 스크레이퍼]
-    W2[논문 분석기]
-    W3[작가]
-    W4[편집자]
+    Master[Master Orchestrator]
+    Manager1[Research Manager]
+    Manager2[Content Manager]
+    W1[Web Scraper]
+    W2[Paper Analyzer]
+    W3[Writer]
+    W4[Editor]
     
     Master --> Manager1
     Master --> Manager2
@@ -161,75 +164,77 @@ graph TB
     style Manager1 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style Manager2 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
 ```
+
 **장점:**
-- ✅ 복잡한 워크플로우 처리 가능
-- ✅ 모듈화 및 유지 관리 용이
-- ✅ 명확한 책임 구역
+- ✅ 복잡한 워크플로 처리
+- ✅ 모듈식이며 유지 관리가 쉬움
+- ✅ 명확한 책임 경계
 
 **제한 사항:**
-- ⚠️ 더 복잡한 아키텍처
-- ⚠️ 높은 지연 시간 (여러 조정 계층)
-- ⚠️ 정교한 오케스트레이션 필요
+- ⚠️ 아키텍처가 더 복잡함
+- ⚠️ 지연 시간이 더 길어짐 (여러 조정 계층)
+- ⚠️ 정교한 오케스트레이션이 필요함
 
-**예시 사용 사례:**
-- 기업 문서 처리 (분류 → 경로지정 → 처리 → 보관)
-- 다단계 데이터 파이프라인 (수집 → 정제 → 변환 → 분석 → 보고)
-- 복잡한 자동화 워크플로우 (계획 → 리소스 할당 → 실행 → 모니터링)
+**사용 사례 예시:**
+- 엔터프라이즈 문서 처리 (분류 → 라우팅 → 처리 → 보관)
+- 다단계 데이터 파이프라인 (수집 → 정리 → 변환 → 분석 → 보고)
+- 복잡한 자동화 워크플로 (계획 → 리소스 할당 → 실행 → 모니터링)
 
 ---
 
-### 패턴 4: 이벤트 기반 조정 (퍼블리시-서브스크라이브)
+### 패턴 4: 이벤트 기반 조정 (게시-구독)
 
-**사용 시기**: 에이전트가 이벤트에 반응해야 하고, 느슨한 결합이 필요할 때.
+**사용 시기**: 에이전트가 이벤트에 반응해야 하고 느슨한 결합이 필요한 경우
 
 ```mermaid
 sequenceDiagram
-    participant Agent1 as 데이터 수집기
-    participant EventBus as Azure 서비스 버스
-    participant Agent2 as 분석기
-    participant Agent3 as 알림기
-    participant Agent4 as 보관기
+    participant Agent1 as Data Collector
+    participant EventBus as Azure Service Bus
+    participant Agent2 as Analyzer
+    participant Agent3 as Notifier
+    participant Agent4 as Archiver
     
-    Agent1->>EventBus: "데이터수신" 이벤트 발행
-    EventBus->>Agent2: 구독: 데이터 분석
-    EventBus->>Agent3: 구독: 알림 전송
-    EventBus->>Agent4: 구독: 데이터 보관
+    Agent1->>EventBus: Publish "DataReceived" event
+    EventBus->>Agent2: Subscribe: Analyze data
+    EventBus->>Agent3: Subscribe: Send notification
+    EventBus->>Agent4: Subscribe: Archive data
     
-    Note over Agent1,Agent4: 모든 구독자는 독립적으로 처리
+    Note over Agent1,Agent4: All subscribers process independently
     
-    Agent2->>EventBus: "분석완료" 이벤트 발행
-    EventBus->>Agent3: 구독: 분석 보고서 전송
+    Agent2->>EventBus: Publish "AnalysisComplete" event
+    EventBus->>Agent3: Subscribe: Send analysis report
 ```
+
 **장점:**
 - ✅ 에이전트 간 느슨한 결합
-- ✅ 새 에이전트 추가 용이 (구독만 하면 됨)
-- ✅ 비동기 처리 가능
-- ✅ 메시지 지속성으로 내결함성 보장
+- ✅ 새 에이전트를 쉽게 추가 가능 (구독만 하면 됨)
+- ✅ 비동기 처리
+- ✅ 복원력 있음 (메시지 지속성)
 
 **제한 사항:**
-- ⚠️ 최종적 일관성 보장
-- ⚠️ 디버깅 복잡
-- ⚠️ 메시지 순서 문제
+- ⚠️ 최종적 일관성
+- ⚠️ 디버깅이 복잡함
+- ⚠️ 메시지 순서 지정의 어려움
 
-**예시 사용 사례:**
-- 실시간 모니터링 시스템 (알림, 대시보드, 로그)
-- 다채널 알림 (이메일, SMS, 푸시, Slack)
-- 데이터 처리 파이프라인 (동일 데이터에 대한 다중 소비자)
+**사용 사례 예시:**
+- 실시간 모니터링 시스템 (경고, 대시보드, 로그)
+- 다중 채널 알림 (이메일, SMS, 푸시, Slack)
+- 데이터 처리 파이프라인 (동일한 데이터를 사용하는 여러 소비자)
 
 ---
 
-### 패턴 5: 합의 기반 조정 (투표/쿼럼)
+### 패턴 5: 합의 기반 조정 (투표/정족수)
 
-**사용 시기**: 진행 전에 다수 에이전트의 동의가 필요할 때.
+**사용 시기**: 진행하기 전에 여러 에이전트의 합의가 필요한 경우
 
 ```mermaid
 graph TB
-    Input[입력 작업]
-    Agent1[에이전트 1: gpt-4.1]
-    Agent2[에이전트 2: Claude]
-    Agent3[에이전트 3: Gemini]
-    Voter[합의 투표자]
-    Output[합의된 출력]
+    Input[Input Task]
+    Agent1[Agent 1: gpt-4.1]
+    Agent2[Agent 2: Claude]
+    Agent3[Agent 3: Gemini]
+    Voter[Consensus Voter]
+    Output[Agreed Output]
     
     Input --> Agent1
     Input --> Agent2
@@ -241,42 +246,43 @@ graph TB
     
     style Voter fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
 ```
+
 **장점:**
-- ✅ 높은 정확도 (다수 의견)
-- ✅ 내결함성 (소수 실패 허용)
-- ✅ 품질 보증 내장
+- ✅ 정확도 향상 (여러 의견)
+- ✅ 내결함성 (일부 에이전트의 실패 허용)
+- ✅ 품질 보증 기능 내장
 
 **제한 사항:**
-- ❌ 비용 높음 (여러 모델 호출)
-- ❌ 느림 (모든 에이전트 대기)
-- ⚠️ 충돌 해결 필요
+- ❌ 비용이 많이 듦 (여러 모델 호출)
+- ❌ 느림 (모든 에이전트를 기다려야 함)
+- ⚠️ 충돌 해결이 필요함
 
-**예시 사용 사례:**
-- 콘텐츠 검열 (여러 모델이 콘텐츠 검토)
-- 코드 리뷰 (여러 린터/분석기)
-- 의료 진단 (여러 AI 모델과 전문가 검증)
+**사용 사례 예시:**
+- 콘텐츠 검토 (여러 모델이 콘텐츠를 검토)
+- 코드 검토 (여러 린터/분석기)
+- 의학적 진단 (여러 AI 모델, 전문가 검증)
 
 ---
 
 ## 아키텍처 개요
 
-### Azure에서 완전한 다중 에이전트 시스템
+### Azure의 완전한 다중 에이전트 시스템
 
 ```mermaid
 graph TB
-    User[사용자/API 클라이언트]
-    APIM[Azure API 관리]
-    Orchestrator[오케스트레이터 서비스<br/>컨테이너 앱]
-    ServiceBus[Azure 서비스 버스<br/>이벤트 허브]
+    User[User/API Client]
+    APIM[Azure API Management]
+    Orchestrator[Orchestrator Service<br/>Container App]
+    ServiceBus[Azure Service Bus<br/>Queues / Topics]
     
-    Agent1[연구 에이전트<br/>컨테이너 앱]
-    Agent2[작성 에이전트<br/>컨테이너 앱]
-    Agent3[분석가 에이전트<br/>컨테이너 앱]
-    Agent4[검토자 에이전트<br/>컨테이너 앱]
+    Agent1[Research Agent<br/>Container App]
+    Agent2[Writer Agent<br/>Container App]
+    Agent3[Analyst Agent<br/>Container App]
+    Agent4[Reviewer Agent<br/>Container App]
     
-    CosmosDB[(코스모스 DB<br/>공유 상태)]
-    Storage[Azure 저장소<br/>아티팩트]
-    AppInsights[애플리케이션 인사이트<br/>모니터링]
+    CosmosDB[(Cosmos DB<br/>Shared State)]
+    Storage[Azure Storage<br/>Artifacts]
+    AppInsights[Application Insights<br/>Monitoring]
     
     User --> APIM
     APIM --> Orchestrator
@@ -307,51 +313,54 @@ graph TB
     style ServiceBus fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style CosmosDB fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
+
 **주요 구성 요소:**
 
-| 구성 요소 | 목적 | Azure 서비스 |
+| 구성 요소 | 용도 | Azure 서비스 |
 |-----------|---------|---------------|
-| **API 게이트웨이** | 진입점, 속도 제한, 인증 | API Management |
-| <strong>오케스트레이터</strong> | 에이전트 워크플로우 조정 | Container Apps |
+| **API 게이트웨이** | 진입점, 요청 속도 제한, 인증 | API Management |
+| <strong>오케스트레이터</strong> | 에이전트 워크플로 조정 | Container Apps |
 | **메시지 큐** | 비동기 통신 | Service Bus / Event Hubs |
-| <strong>에이전트</strong> | 특화된 AI 작업자 | Container Apps / Functions |
+| <strong>에이전트</strong> | 전문화된 AI 작업자 | Container Apps / Functions |
 | **상태 저장소** | 공유 상태, 작업 추적 | Cosmos DB |
 | **아티팩트 저장소** | 문서, 결과, 로그 | Blob Storage |
 | <strong>모니터링</strong> | 분산 추적, 로그 | Application Insights |
 
+Service Bus 큐/토픽과 Event Hubs는 전달 및/사용 모델이 서로 다른 별개의 서비스입니다. Event Hubs는 아래 Service Bus 작업자 코드의 대체품으로 바로 사용할 수 없습니다. 병렬 처리, 메시지 지속성, 모델 투표만으로는 내결함성이나 정확도 향상이 보장되지 않습니다.
+
 ---
 
-## 전제 조건
+## 사전 요구 사항
 
-### 필요 도구
+### 필수 도구
 
 ```bash
-# Azure 개발자 CLI 확인
+# Verify Azure Developer CLI
 azd version
-# ✅ 예상: azd 버전 1.0.0 이상
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI 확인
+# Verify Azure CLI
 az --version
-# ✅ 예상: azure-cli 2.50.0 이상
+# ✅ Expected: azure-cli 2.50.0 or higher
 
-# Docker 확인 (로컬 테스트용)
+# Verify Docker (for local testing)
 docker --version
-# ✅ 예상: Docker 버전 20.10 이상
+# ✅ Expected: Docker version 20.10 or higher
 ```
 
-### Azure 필요 사항
+### Azure 요구 사항
 
-- 활성화된 Azure 구독
-- 다음 생성 권한:
+- 활성 Azure 구독
+- 다음을 만들 수 있는 권한:
   - Container Apps
   - Service Bus 네임스페이스
   - Cosmos DB 계정
-  - 스토리지 계정
+  - Storage 계정
   - Application Insights
 
-### 지식 전제 조건
+### 사전 지식
 
-다음 내용을 완료했어야 합니다:
+다음 항목을 완료했어야 합니다.
 - [구성 관리](../chapter-03-configuration/configuration.md)
 - [인증 및 보안](../chapter-03-configuration/authsecurity.md)
 - [마이크로서비스 예제](../../../../examples/microservices)
@@ -359,6 +368,12 @@ docker --version
 ---
 
 ## 구현 가이드
+
+> **배포 가능한 실습이 아닌 설계 조각:** 프로젝트 트리와 `File:` 아래 레이블은 사용자 프로젝트에서 만들 파일을 설명합니다. 이 리포지토리에는 완성된 애플리케이션이 포함되어 있지 않습니다. 누락된 항목에는 main `multi-agent-system` 매개 변수 템플릿, Container Apps 환경,/레지스트리, Dockerfile 및 종속성 잠금 파일, Cosmos 데이터베이스/컨테이너 설정, 모델 배포, ID/역할 구성, 확장 규칙, 병렬 작업자/큐 등이 있습니다. 아래 조각만으로/이 파일들을 생성하거나 `azd init` 수정 없이 배포할 수 있다고 `azd up` 기대하지 마세요. 실행 가능한 시작점을 원한다면 [다중 에이전트 기본 사항](../chapter-05-multi-agent/multi-agent-basics.md).
+
+**런타임 요구 사항:** Python 3.10 이상, `azure-servicebus`, `azure-cosmos`, `openai`, Flask 및 (모니터링용) `azure-monitor-opentelemetry`을 사용합니다. 각 서비스 이미지에서 Python 가져오기 경로에 `shared` 를 포함하세요. Cosmos `agent-state/tasks` 컨테이너는 파티션 키를 사용해 미리 만들어져 있어야 합니다. `/id`키 기반 연결은 이 예제 조각을 단순화하기 위한 것이며, 프로덕션 권장 사항이 아닙니다. 범위가 지정된 Service Bus 관리 ID를 사용하는 것이 좋습니다./Cosmos/OpenAI 데이터 평면 역할. 출력이나 로그에 키를 노출하지 마세요.
+
+Service Bus 전달은 **최소 한 번 전달됩니다.**. 작업별 멱등성을 유지하고 <strong>단계별로</strong>, 낙관적 동시성 제어를 사용하세요. (ETag를 사용하여) 상태를 읽고/수정한 다음/기록하고, 처리가 오래 걸리는 동안 메시지 잠금을 갱신하세요. 아래의 간단한 상태 관리자는 순차 처리 전용이며 이러한 프로덕션 보장을 구현하지 않습니다.
 
 ### 프로젝트 구조
 
@@ -392,11 +407,11 @@ multi-agent-system/
 
 ---
 
-## 수업 1: 순차적 조정 패턴
+## 강의 1: 순차 조정 패턴
 
 ### 구현: 콘텐츠 제작 파이프라인
 
-연구 → 작성 → 편집 → 발행 순서의 파이프라인 구축
+순차 파이프라인을 설계해 보겠습니다. 조사 → 작성 → 편집 순서입니다. 게시 기능은 이 예제의 범위 밖입니다.
 
 ### 1. AZD 구성
 
@@ -429,7 +444,7 @@ services:
     host: containerapp
 ```
 
-### 2. 인프라: 조정을 위한 Service Bus
+### 2. 인프라: 조정용 Service Bus
 
 **파일: `infra/core/servicebus.bicep`**
 
@@ -483,7 +498,8 @@ resource editorQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'
 }
 
 output namespace string = serviceBusNamespace.name
-output connectionString string = listKeys('${serviceBusNamespace.id}/AuthorizationRules/RootManageSharedAccessKey', serviceBusNamespace.apiVersion).primaryConnectionString
+// Do not output RootManageSharedAccessKey. Resolve scoped credentials
+// securely or use managed identity in the application and scale rules.
 ```
 
 ### 3. 공유 상태 관리자
@@ -492,7 +508,7 @@ output connectionString string = listKeys('${serviceBusNamespace.id}/Authorizati
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 class StateManager:
@@ -513,7 +529,7 @@ class StateManager:
             'type': task_type,
             'status': 'pending',
             'input': input_data,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'steps': []
         }
         self.container.create_item(task)
@@ -525,7 +541,7 @@ class StateManager:
         
         task['steps'].append({
             'name': step_name,
-            'completed_at': datetime.utcnow().isoformat(),
+            'completed_at': datetime.now(timezone.utc).isoformat(),
             'result': result
         })
         
@@ -537,7 +553,7 @@ class StateManager:
         task = self.container.read_item(task_id, partition_key=task_id)
         task['status'] = 'completed'
         task['result'] = final_result
-        task['completed_at'] = datetime.utcnow().isoformat()
+        task['completed_at'] = datetime.now(timezone.utc).isoformat()
         self.container.replace_item(task_id, task)
         return task
     
@@ -561,7 +577,7 @@ from shared.state_manager import StateManager
 app = Flask(__name__)
 state_manager = StateManager()
 
-# 서비스 버스 연결
+# Service Bus connection
 servicebus_connection_str = os.environ['SERVICEBUS_CONNECTION_STRING']
 servicebus_client = ServiceBusClient.from_connection_string(servicebus_connection_str)
 
@@ -572,15 +588,15 @@ def health():
 @app.route('/create-content', methods=['POST'])
 def create_content():
     """
-    Sequential workflow: Research → Write → Edit → Publish
+    Sequential workflow: Research → Write → Edit (returns a draft; no publishing)
     """
-    data = request.json
+    data = request.get_json(silent=True) or {}
     topic = data.get('topic')
     
     if not topic:
         return jsonify({'error': 'Topic required'}), 400
     
-    # 상태 저장소에 작업 생성
+    # Create task in state store
     task_id = str(uuid.uuid4())
     task = state_manager.create_task(
         task_id=task_id,
@@ -588,13 +604,13 @@ def create_content():
         input_data={'topic': topic}
     )
     
-    # 연구 에이전트에게 메시지 전송 (첫 번째 단계)
+    # Send message to research agent (first step)
     sender = servicebus_client.get_queue_sender('research-tasks')
     message = ServiceBusMessage(
         body=json.dumps({
             'task_id': task_id,
             'topic': topic,
-            'next_queue': 'writer-tasks'  # 결과를 보낼 위치
+            'next_queue': 'writer-tasks'  # Where to send results
         }),
         content_type='application/json'
     )
@@ -606,7 +622,7 @@ def create_content():
         'task_id': task_id,
         'status': 'started',
         'workflow': 'sequential',
-        'steps': ['research', 'write', 'edit', 'publish'],
+        'steps': ['research', 'write', 'edit'],
         'message': 'Content creation pipeline initiated'
     }), 202
 
@@ -623,7 +639,7 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
 ```
 
-### 5. 연구 에이전트
+### 5. 조사 에이전트
 
 **파일: `src/agents/research/app.py`**
 
@@ -635,7 +651,7 @@ import os
 import time
 from shared.state_manager import StateManager
 
-# 클라이언트 초기화
+# Initialize clients
 state_manager = StateManager()
 servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
@@ -643,7 +659,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -655,9 +671,9 @@ def process_research_task(message_data):
     
     print(f"🔬 Researching: {topic}")
     
-    # 연구를 위해 Microsoft Foundry 모델 호출
+    # Call Microsoft Foundry Models for research
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a research assistant. Provide comprehensive research on the given topic."},
             {"role": "user", "content": f"Research this topic thoroughly: {topic}"}
@@ -667,14 +683,14 @@ def process_research_task(message_data):
     
     research_results = response.choices[0].message.content
     
-    # 상태 업데이트
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='research',
         result={'research': research_results}
     )
     
-    # 다음 에이전트(작성자)에게 전송
+    # Send to next agent (writer)
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -713,7 +729,7 @@ if __name__ == '__main__':
     main()
 ```
 
-### 6. 작성자 에이전트
+### 6. 작성 에이전트
 
 **파일: `src/agents/writer/app.py`**
 
@@ -731,7 +747,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -744,9 +760,9 @@ def process_writing_task(message_data):
     
     print(f"✍️ Writing article: {topic}")
     
-    # Microsoft Foundry 모델을 호출하여 기사 작성
+    # Call Microsoft Foundry Models to write article
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a professional writer. Write engaging, well-structured articles."},
             {"role": "user", "content": f"Based on this research:\n\n{research}\n\nWrite a comprehensive article about: {topic}"}
@@ -756,14 +772,14 @@ def process_writing_task(message_data):
     
     article_draft = response.choices[0].message.content
     
-    # 상태 업데이트
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='writing',
         result={'draft': article_draft}
     )
     
-    # 편집자에게 전송
+    # Send to editor
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -801,7 +817,7 @@ if __name__ == '__main__':
     main()
 ```
 
-### 7. 편집자 에이전트
+### 7. 편집 에이전트
 
 **파일: `src/agents/editor/app.py`**
 
@@ -819,7 +835,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -831,9 +847,9 @@ def process_editing_task(message_data):
     
     print(f"📝 Editing article: {topic}")
     
-    # 편집을 위해 Microsoft Foundry 모델 호출
+    # Call Microsoft Foundry Models to edit
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are an expert editor. Improve grammar, clarity, and structure."},
             {"role": "user", "content": f"Edit and improve this article:\n\n{draft}"}
@@ -843,7 +859,7 @@ def process_editing_task(message_data):
     
     final_article = response.choices[0].message.content
     
-    # 작업을 완료로 표시
+    # Mark task as complete
     state_manager.complete_task(
         task_id=task_id,
         final_result={
@@ -879,24 +895,25 @@ if __name__ == '__main__':
 
 ### 8. 배포 및 테스트
 
+이 명령은 **누락된 프로젝트 파일을 구현한 후에만 적용됩니다.**. Foundry 에이전트의 대화형 초기화는 별도의 워크플로이며, 이 Service Bus 설계를 생성하지 않습니다.
+
 ```bash
-# 옵션 A: 템플릿 기반 배포
-azd init
+# In your completed custom project
 azd up
 
-# 옵션 B: 에이전트 매니페스트 배포(확장 필요)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Alternative in a SEPARATE empty folder (GA bundle workflow requires azd >= 1.37.0)
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> 모든 `azd ai` 플래그 및 옵션은 [AZD AI CLI 명령](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 참고.
+> 모든 플래그와 옵션은 [AZD AI CLI 명령](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 을 참조하세요. `azd ai` 를 확인하세요.
 
 ```bash
-# 오케스트레이터 URL 가져오기
+# Get orchestrator URL
 ORCHESTRATOR_URL=$(azd env get-values | grep ORCHESTRATOR_URL | cut -d '=' -f2 | tr -d '"')
 
-# 콘텐츠 생성하기
+# Create content
 curl -X POST $ORCHESTRATOR_URL/create-content \
   -H "Content-Type: application/json" \
   -d '{"topic": "The Future of AI in Healthcare"}'
@@ -908,18 +925,18 @@ curl -X POST $ORCHESTRATOR_URL/create-content \
   "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "status": "started",
   "workflow": "sequential",
-  "steps": ["research", "write", "edit", "publish"],
+  "steps": ["research", "write", "edit"],
   "message": "Content creation pipeline initiated"
 }
 ```
 
-**작업 진행 확인:**
+**작업 진행률 확인:**
 ```bash
 TASK_ID="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ 예상 출력 (완료됨):**
+**✅ 예상 출력 (완료):**
 ```json
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -947,11 +964,11 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## 수업 2: 병렬 조정 패턴
+## 강의 2: 병렬 조정 패턴
 
-### 구현: 다중 소스 연구 집계기
+### 구현: 다중 출처 조사 집계기
 
-여러 소스에서 정보를 동시에 수집하는 병렬 시스템 구축
+여러 출처에서 동시에 정보를 수집하는 병렬 시스템을 만들어 보겠습니다.
 
 ### 병렬 오케스트레이터
 
@@ -990,7 +1007,7 @@ def research_parallel():
         }
     )
     
-    # 팬아웃: 모든 에이전트에게 동시에 전송
+    # Fan-out: publish sequentially; workers may process concurrently.
     agents = [
         ('web-research-queue', 'web'),
         ('academic-research-queue', 'academic'),
@@ -1041,9 +1058,10 @@ servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
 )
 
-# 작업별 결과 추적
-task_results = defaultdict(list)
-expected_agents = 4  # 웹, 학술, 뉴스, 소셜
+# Single-process demo only: not durable or shared across replicas.
+# Production: use durable unique (task_id, agent_type) result records.
+task_results = defaultdict(dict)
+expected_agents = 4  # web, academic, news, social
 
 def process_result(message_data):
     """Aggregate results from parallel agents"""
@@ -1051,29 +1069,29 @@ def process_result(message_data):
     agent_type = message_data['agent_type']
     result = message_data['result']
     
-    # 결과 저장
-    task_results[task_id].append({
+    # Store result
+    task_results[task_id][agent_type] = {
         'agent': agent_type,
         'data': result
-    })
+    }
     
     print(f"📊 Received result from {agent_type} agent ({len(task_results[task_id])}/{expected_agents})")
     
-    # 모든 에이전트 완료 여부 확인 (팬 인)
+    # Check if all agents completed (fan-in)
     if len(task_results[task_id]) == expected_agents:
         print(f"✅ All agents completed for task {task_id}. Aggregating...")
         
-        # 결과 결합
+        # Combine results
         aggregated = {
             'query': message_data['query'],
-            'sources': task_results[task_id],
-            'summary': generate_summary(task_results[task_id])
+            'sources': list(task_results[task_id].values()),
+            'summary': generate_summary(list(task_results[task_id].values()))
         }
         
-        # 완료 표시
+        # Mark complete
         state_manager.complete_task(task_id, aggregated)
         
-        # 정리 작업
+        # Clean up
         del task_results[task_id]
         
         print(f"✅ Aggregation complete for task {task_id}")
@@ -1106,128 +1124,93 @@ if __name__ == '__main__':
 ```
 
 **병렬 패턴의 장점:**
-- ⚡ **4배 빠름** (에이전트 동시 실행)
-- 🔄 <strong>내결함성</strong> (일부 결과 허용)
-- 📈 <strong>확장성</strong> (에이전트 추가 용이)
+- ⚡ **잠재적으로 지연 시간을 줄일 수 있음** (가장 느린 작업자의 처리 시간에 조정 오버헤드를 더한 값으로 제한됨)
+- 🔄 **부분 결과를 지원할 수 있음** 명시적인 기한 및 실패 정책을 사용하면 가능 (기본 집계기에는 구현되어 있지 않음)
+- 📈 **확장 가능** (에이전트를 쉽게 추가)
 
 ---
 
-## 실습
+## 실습 과제
 
-### 실습 1: 타임아웃 처리 추가 ⭐⭐ (중간)
+### 실습 1: 시간 초과 처리 추가 ⭐⭐ (중급)
 
-<strong>목표</strong>: 느린 에이전트를 위해 집계기가 무한 대기하지 않도록 타임아웃 로직 구현.
+<strong>목표</strong>: 집계기가 느린 에이전트를 무한정 기다리지 않도록 시간 초과 로직을 구현합니다.
+
+**시작점:** 큐 작업자에 통합하기 전에 이 로컬 기한 시뮬레이션을 실행하세요. 다른 메시지가 도착했을 때만 시간 초과를 확인하면, 응답하지 않는 작업자가 있을 경우 시간 초과가 발생하지 않습니다.
 
 <strong>단계</strong>:
 
-1. **집계기에 타임아웃 추적 추가:**
+1. **집계기에 시간 초과 추적 추가:**
 
 ```python
-from datetime import datetime, timedelta
+import asyncio
 
-task_timeouts = {}  # task_id -> 만료 시간
+async def simulated_agent(name, delay):
+    await asyncio.sleep(delay)
+    return {'agent': name, 'result': 'done'}
 
-def process_result(message_data):
-    task_id = message_data['task_id']
-    
-    # 첫 번째 결과에 타임아웃 설정
-    if task_id not in task_timeouts:
-        task_timeouts[task_id] = datetime.utcnow() + timedelta(seconds=30)
-    
-    task_results[task_id].append({
-        'agent': message_data['agent_type'],
-        'data': message_data['result']
-    })
-    
-    # 완료되었는지 또는 시간 초과되었는지 확인
-    if len(task_results[task_id]) == expected_agents or \
-       datetime.utcnow() > task_timeouts[task_id]:
-        
-        print(f"📊 Aggregating with {len(task_results[task_id])}/{expected_agents} results")
-        
-        aggregated = {
-            'query': message_data['query'],
-            'sources': task_results[task_id],
-            'completed_agents': len(task_results[task_id]),
-            'timed_out': len(task_results[task_id]) < expected_agents
-        }
-        
-        state_manager.complete_task(task_id, aggregated)
-        
-        # 정리 작업
-        del task_results[task_id]
-        del task_timeouts[task_id]
+async def main():
+    tasks = [asyncio.create_task(simulated_agent(name, delay))
+             for name, delay in [('web', 0.1), ('academic', 0.2),
+                                 ('news', 0.3), ('social', 3)]]
+    done, pending = await asyncio.wait(tasks, timeout=1)
+    results = [task.result() for task in done]
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print({'completed_agents': len(results), 'timed_out': bool(pending)})
+    assert len(results) == 3 and pending
+
+asyncio.run(main())
 ```
 
-2. **인위적 지연 테스트:**
+2. **예상 출력:**
 
-```python
-# 한 에이전트에서 느린 처리를 시뮬레이션하기 위해 지연 추가
-import time
-time.sleep(35)  # 30초 타임아웃을 초과함
+```text
+{'completed_agents': 3, 'timed_out': True}
 ```
 
-3. **배포 및 검증:**
+3. **큐 시스템 통합 (설계 작업):** 작업을 만들 때 전달 기한과 예상 에이전트를 저장하고, 수신 결과와 독립적으로 주기적인 기한 검사를 실행하며, 부분 결과를 원자적으로 확정하고, 완료된 작업에 대한 늦게 도착한/중복 메시지는 무시합니다. 로컬 시간 초과는 원격 작업자를 취소하지 않습니다.
+
+직접 구현한 프로젝트에서만:
 
 ```bash
 azd deploy aggregator
 
-# 작업 제출
+# Submit task
 curl -X POST $ORCHESTRATOR_URL/research-parallel \
   -H "Content-Type: application/json" \
   -d '{"query": "AI safety research"}'
 
-# 30초 후 결과 확인
+# Check results after 30 seconds
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
 **✅ 성공 기준:**
-- ✅ 작업이 30초 후에 완료됨, 에이전트 완료 안 된 경우라도
-- ✅ 응답에 부분 결과임을 나타내는 `"timed_out": true`
-- ✅ 이용 가능한 결과가 반환됨 (4개 중 3개 에이전트)
+- ✅ 에이전트 하나가 미완료 상태여도 로컬 테스트가 1초 기한 후 반환됨
+- ✅ 응답에 부분 결과가 표시됨 (`"timed_out": true`)
+- ✅ 사용 가능한 결과가 반환됨 (에이전트 4개 중 3개)
 
-**소요 시간**: 20-25분
+**소요 시간**: 20~25분
 
 ---
 
 ### 실습 2: 재시도 로직 구현 ⭐⭐⭐ (고급)
 
-<strong>목표</strong>: 실패한 에이전트 작업을 자동으로 재시도하다가 포기
+<strong>목표</strong>: 포기하기 전에 실패한 에이전트 작업을 자동으로 재시도합니다.
 
 <strong>단계</strong>:
 
-1. **오케스트레이터에 재시도 추적 추가:**
+1. **사용자 지정 재시도 카운터를 다시 큐에 넣는 대신 Service Bus 전달 횟수를 사용합니다.:**
 
 ```python
-from dataclasses import dataclass
-from typing import Dict
-
-@dataclass
-class RetryConfig:
-    max_retries: int = 3
-    backoff_seconds: int = 5
-
-retry_counts: Dict[str, int] = {}  # message_id -> 재시도_횟수
-
-def send_with_retry(queue_name: str, message_data: dict, retry_config: RetryConfig):
-    """Send message with retry metadata"""
-    message_id = message_data.get('message_id', str(uuid.uuid4()))
-    message_data['message_id'] = message_id
-    message_data['retry_count'] = retry_counts.get(message_id, 0)
-    message_data['max_retries'] = retry_config.max_retries
-    
-    sender = servicebus_client.get_queue_sender(queue_name)
-    message = ServiceBusMessage(
-        body=json.dumps(message_data),
-        content_type='application/json',
-        message_id=message_id
-    )
-    
-    with sender:
-        sender.send_messages(message)
+import json
+import time
+# Integration fragment: use a live peek-lock ServiceBusReceiver.
+# Set queue maxDeliveryCount to 4 for one attempt + up to three retries.
 ```
 
-2. **에이전트에 재시도 핸들러 추가:**
+2. **에이전트에 재시도 처리기 추가:**
 
 ```python
 def process_with_retry(message, receiver, process_func):
@@ -1235,31 +1218,21 @@ def process_with_retry(message, receiver, process_func):
     try:
         message_data = json.loads(str(message))
         
-        # 메시지 처리
+        # Process the message
         process_func(message_data)
         
-        # 성공 - 완료
+        # Success - complete
         receiver.complete_message(message)
         
     except Exception as e:
-        message_id = message.message_id
-        retry_count = message_data.get('retry_count', 0)
-        max_retries = message_data.get('max_retries', 3)
-        
-        if retry_count < max_retries:
-            # 재시도: 포기하고 시도 횟수를 증가시켜 재대기열
-            print(f"⚠️ Retry {retry_count + 1}/{max_retries} for message {message_id}")
-            
-            message_data['retry_count'] = retry_count + 1
-            
-            # 지연 후 동일한 대기열로 다시 발송
-            time.sleep(5 * (retry_count + 1))  # 지수 백오프
-            send_with_retry(queue_name, message_data, RetryConfig())
-            
-            receiver.complete_message(message)  # 원본 제거
+        if message.delivery_count < 4:
+            # Bounded exponential delay: 5s, 10s, 20s.
+            # Renew the lock if processing + waiting can exceed its duration.
+            time.sleep(5 * 2 ** (message.delivery_count - 1))
+            receiver.abandon_message(message)
         else:
-            # 최대 재시도 횟수 초과 - 데드 레터 대기열로 이동
-            print(f"❌ Max retries exceeded for message {message_id}")
+            # Max retries exceeded - move to dead letter queue
+            print(f"❌ Max attempts exceeded for message {message.message_id}")
             receiver.dead_letter_message(
                 message,
                 reason="MaxRetriesExceeded",
@@ -1267,13 +1240,13 @@ def process_with_retry(message, receiver, process_func):
             )
 ```
 
-3. **데드레터 큐 모니터링:**
+3. **배달 못한 편지 큐 모니터링:**
 
 ```python
 def monitor_dead_letters():
     """Check dead letter queue for failed messages"""
     receiver = servicebus_client.get_queue_receiver(
-        'research-queue',
+        'research-tasks',
         sub_queue='deadletter'
     )
     
@@ -1286,31 +1259,31 @@ def monitor_dead_letters():
 ```
 
 **✅ 성공 기준:**
-- ✅ 실패 작업 자동 재시도 (최대 3회)
-- ✅ 재시도 사이 지수 백오프 (5초, 10초, 15초)
-- ✅ 최대 재시도 후 메시지 데드레터 큐로 이동
-- ✅ 데드레터 큐 모니터링 및 재생 가능
+- ✅ 실패한 작업이 자동으로 재시도됨 (최대 3회)
+- ✅ 재시도 사이에 지수 백오프 적용 (5초, 10초, 20초), 필요한 경우 메시지 잠금 갱신
+- ✅ 최대 재시도 횟수에 도달하면 메시지가 배달 못한 편지 큐로 이동
+- ✅ 배달 못한 편지 메시지를 검사할 수 있음. 재생에는 별도의 멱등 복구 워크플로가 필요함
 
-**소요 시간**: 30-40분
+**소요 시간**: 30~40분
 
 ---
 
-### 실습 3: 서킷 브레이커 구현 ⭐⭐⭐ (고급)
+### 실습 3: 회로 차단기 구현 ⭐⭐⭐ (고급)
 
-<strong>목표</strong>: 실패하는 에이전트에 대한 요청 차단으로 연쇄 고장 방지
+<strong>목표</strong>: 실패하는 에이전트에 대한 요청을 중단하여 연쇄 장애를 방지합니다.
 
 <strong>단계</strong>:
 
-1. **서킷 브레이커 클래스 생성:**
+1. **회로 차단기 클래스 만들기:**
 
 ```python
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 class CircuitState(Enum):
-    CLOSED = "closed"      # 정상 작동
-    OPEN = "open"          # 실패, 요청 거부
-    HALF_OPEN = "half_open"  # 복구 여부 테스트
+    CLOSED = "closed"      # Normal operation
+    OPEN = "open"          # Failing, reject requests
+    HALF_OPEN = "half_open"  # Testing if recovered
 
 class CircuitBreaker:
     def __init__(self, failure_threshold=5, timeout_seconds=60):
@@ -1323,8 +1296,8 @@ class CircuitBreaker:
     def call(self, func):
         """Execute function with circuit breaker protection"""
         if self.state == CircuitState.OPEN:
-            # 시간 초과 여부 확인
-            if datetime.utcnow() - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
+            # Check if timeout expired
+            if datetime.now(timezone.utc) - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
                 self.state = CircuitState.HALF_OPEN
                 print("🔄 Circuit breaker: HALF_OPEN (testing)")
             else:
@@ -1333,7 +1306,8 @@ class CircuitBreaker:
         try:
             result = func()
             
-            # 성공
+            # Success
+            self.failure_count = 0 # Count consecutive failures only
             if self.state == CircuitState.HALF_OPEN:
                 self.state = CircuitState.CLOSED
                 self.failure_count = 0
@@ -1343,19 +1317,19 @@ class CircuitBreaker:
             
         except Exception as e:
             self.failure_count += 1
-            self.last_failure_time = datetime.utcnow()
+            self.last_failure_time = datetime.now(timezone.utc)
             
             if self.failure_count >= self.failure_threshold:
                 self.state = CircuitState.OPEN
                 print(f"🔴 Circuit breaker: OPEN (too many failures)")
             
-            raise e
+            raise
 ```
 
-2. **에이전트 호출에 적용:**
+2. **에이전트 호출에 적용하기:**
 
 ```python
-# 오케스트레이터에서
+# In orchestrator
 agent_circuits = {
     'web': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
     'academic': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
@@ -1371,89 +1345,89 @@ def send_to_agent(agent_type, message_data):
         circuit.call(lambda: send_message(agent_type, message_data))
     except Exception as e:
         print(f"⚠️ Skipping {agent_type} agent: {e}")
-        # 다른 에이전트로 계속 진행
+        # Continue with other agents
 ```
 
-3. **서킷 브레이커 테스트:**
+이 회로는 **전송 작업을**, 보호하며, 원격 작업자가 완료했는지는 보호하지 않습니다. 메시지를 성공적으로 큐에 넣었다고 해서 에이전트가 살아 있다는 뜻은 아닙니다. `send_message` 는 애플리케이션의 전송 함수입니다. 실행 회로의 경우 관찰된 작업 실패를/타임아웃과 함께 내구성 있는 코디네이터에 전달하세요. 이 메모리 내 클래스는 단일 스레드 데모일 뿐, 분산 회로 차단기가 아닙니다.
 
-```bash
-# 반복 실패 시뮬레이션 (한 에이전트 중지)
-az containerapp stop --name web-research-agent --resource-group rg-agents
+3. **회로 차단기를 로컬에서 테스트하기:**
 
-# 여러 요청 보내기
-for i in {1..10}; do
-  curl -X POST $ORCHESTRATOR_URL/research-parallel \
-    -H "Content-Type: application/json" \
-    -d '{"query": "test query '$i'"}'
-  sleep 2
-done
-
-# 로그 확인 - 5번 실패 후 회로가 열려야 함
-# Azure CLI를 사용하여 컨테이너 앱 로그 확인:
-az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 50
+```python
+# Run after the class definition; no Azure changes required.
+circuit = CircuitBreaker(failure_threshold=5, timeout_seconds=0)
+def fail():
+    raise RuntimeError("simulated failure")
+for _ in range(5):
+    try:
+        circuit.call(fail)
+    except RuntimeError:
+        pass
+assert circuit.state == CircuitState.OPEN
+assert circuit.call(lambda: "recovered") == "recovered"
+assert circuit.state == CircuitState.CLOSED
+print("Circuit breaker recovery verified")
 ```
 
 **✅ 성공 기준:**
-- ✅ 5회 실패 후 서킷이 열림 (요청 거부)
-- ✅ 60초 후 서킷이 반열림 (복구 시험)
-- ✅ 다른 에이전트 정상 작동
-- ✅ 에이전트 복구 시 자동으로 서킷 닫힘
+- ✅ 실패 5회 후 회로가 열리고 (요청을 거부함)
+- ✅ 60초 후 회로가 반개방 상태가 되어 (복구를 테스트함)
+- ✅ 다른 에이전트는 정상적으로 계속 작동함
+- ✅ 에이전트가 복구되면 회로가 자동으로 닫힘
 
-**소요 시간**: 40-50분
+**소요 시간**: 40~50분
 
 ---
 
 ## 모니터링 및 디버깅
 
-### Application Insights를 통한 분산 추적
+### Application Insights를 사용한 분산 추적
 
 **파일: `src/shared/tracing.py`**
 
 ```python
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import config_integration
-from opencensus.trace.tracer import Tracer
-from opencensus.trace.samplers import AlwaysOnSampler
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
-# 추적 설정
-config_integration.trace_integrations(['requests', 'logging'])
-
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
-# 추적기 생성
-tracer = Tracer(
-    exporter=AzureExporter(connection_string=connection_string),
-    sampler=AlwaysOnSampler()
-)
+# Configure once per process. Message send/receive trace-context propagation
+# and agent attributes on exceptions need explicit instrumentation.
+if connection_string:
+    configure_azure_monitor(connection_string=connection_string, logger_name=__name__)
+tracer = trace.get_tracer(__name__)
 
-# 로깅 구성
+# Configure logging
 logger = logging.getLogger(__name__)
-logger.addHandler(AzureLogHandler(connection_string=connection_string))
 logger.setLevel(logging.INFO)
 
-def trace_agent_call(agent_name, task_id, operation):
+def trace_agent_call(agent_name, task_id, operation_name, operation):
     """Trace agent operations"""
-    with tracer.span(name=f'{agent_name}.{operation}') as span:
-        span.add_attribute('agent', agent_name)
-        span.add_attribute('task_id', task_id)
-        span.add_attribute('operation', operation)
+    with tracer.start_as_current_span(f'agent.{agent_name}.{operation_name}', kind=SpanKind.CLIENT) as span:
+        span.set_attribute('agent', agent_name)
+        span.set_attribute('task_id', task_id)
+        span.set_attribute('operation', operation_name)
         
         try:
             result = operation()
-            span.add_attribute('status', 'success')
+            span.set_attribute('status', 'success')
+            logger.info('Agent operation completed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             return result
         except Exception as e:
-            span.add_attribute('status', 'error')
-            span.add_attribute('error', str(e))
+            span.set_attribute('status', 'error')
+            logger.exception('Agent operation failed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             raise
 ```
 
 ### Application Insights 쿼리
 
-**다중 에이전트 워크플로우 추적:**
+**다중 에이전트 워크플로 추적:**
 
 ```kusto
 // Trace complete workflow for a task
@@ -1494,22 +1468,24 @@ exceptions
 
 ## 비용 분석
 
-### 다중 에이전트 시스템 비용 (월간 추정)
+### 다중 에이전트 시스템 비용 (월간 추정치)
+
+예시용 계획 수치이며 견적이 아닙니다. 아래 합계는 **$240-565/월**. 현재 지역별 요금, 활성 상태 및/유휴 복제본 시간, 입력 및/출력 토큰 구성, 스토리지, 원격 분석을 확인하세요. 서버리스에는 프로비저닝된 처리량의 최소 요금은 없지만 요청 및 스토리지 요금은 계속 부과됩니다.
 
 | 구성 요소 | 구성 | 비용 |
 |-----------|--------------|------|
-| <strong>오케스트레이터</strong> | 1 Container App (1 vCPU, 2GB) | $30-50 |
-| **4 에이전트** | 4 Container Apps (0.5 vCPU, 1GB 각각) | $60-120 |
-| **Service Bus** | 표준 계층, 1천만 메시지 | $10-20 |
-| **Cosmos DB** | 서버리스, 5GB 저장소, 100만 RUs | $25-50 |
-| **Blob Storage** | 10GB 저장소, 10만 오퍼레이션 | $5-10 |
-| **Application Insights** | 5GB 인제스트 | $10-15 |
-| **Microsoft Foundry Models** | gpt-4.1, 천만 토큰 | $100-300 |
-| <strong>총합</strong> | | **$240-565/월** |
+| <strong>오케스트레이터</strong> | 컨테이너 앱 1개 (vCPU 1개, 메모리 2GB) | $30-50 |
+| **에이전트 4개** | 컨테이너 앱 4개 (각각 vCPU 0.5개, 메모리 1GB) | $60-120 |
+| **Service Bus** | Standard 계층, 메시지 1,000만 개 | $10-20 |
+| **Cosmos DB** | 서버리스, 스토리지 5GB, RU 100만 개 | $25-50 |
+| **Blob Storage** | 스토리지 10GB, 작업 10만 회 | $5-10 |
+| **Application Insights** | 수집량 5GB | $10-15 |
+| **Microsoft Foundry Models** | gpt-4.1, 토큰 1,000만 개 | $100-300 |
+| <strong>합계</strong> | | **$240-565/월** |
 
 ### 비용 최적화 전략
 
-1. **가능한 곳에 서버리스 사용:**
+1. **가능하면 서버리스 사용:**
    ```bicep
    // Cosmos DB serverless (no minimum cost)
    properties: {
@@ -1518,23 +1494,23 @@ exceptions
    }
    ```
 
-2. **유휴 시 에이전트 스케일 투 제로:**
+2. **유휴 상태일 때 에이전트를 0으로 축소:**
    ```bicep
    scale: {
-     minReplicas: 0  // Scale to zero when no messages
+     minReplicas: 0  // Requires a Service Bus/KEDA scale rule to wake workers
      maxReplicas: 10
    }
    ```
 
-3. **Service Bus에 배치 처리 사용:**
+3. **Service Bus에 일괄 처리 사용:**
    ```python
-   # 메시지를 한 번에 묶어서 보내기(더 저렴함)
+   # Send messages in batches (cheaper)
    sender.send_messages([message1, message2, message3])
    ```
 
 4. **자주 사용하는 결과 캐시:**
    ```python
-   # Azure Cache for Redis 사용
+   # Use Azure Cache for Redis
    if cache.exists(query_hash):
        return cache.get(query_hash)
    ```
@@ -1543,94 +1519,92 @@ exceptions
 
 ## 모범 사례
 
-### ✅ 해야 할 것:
+### ✅ 해야 할 일:
 
-1. **멱등 연산 사용**
+1. **멱등성 작업 사용**
    ```python
-   # 에이전트는 동일한 메시지를 여러 번 안전하게 처리할 수 있습니다
+   # Pseudocode: implement a durable, atomic per-step deduplication claim.
    def process_task(task_id):
-       if state_manager.task_exists(task_id):
-           print(f"Task {task_id} already processed, skipping")
-           return
-       # 작업 처리 중...
+       raise NotImplementedError("Claim (task_id, step) atomically, execute, persist outcome")
    ```
 
-2. **광범위한 로깅 구현**
+2. **포괄적인 로깅 구현**
    ```python
    logger.info(f"Agent: {agent_name}, Task: {task_id}, Action: {action}")
    ```
 
-3. **상관 ID 사용**
+3. **상관관계 ID 사용**
    ```python
-   # 작업 ID를 전체 워크플로우에 전달
+   # Pass task_id through entire workflow
    message_data = {
-       'task_id': task_id,  # 상관 관계 ID
+       'task_id': task_id,  # Correlation ID
        'timestamp': datetime.utcnow().isoformat()
    }
    ```
 
-4. **메시지 TTL (유효 기간) 설정**
+4. **메시지 TTL 설정 (수명)**
    ```bicep
    properties: {
      defaultMessageTimeToLive: 'PT1H'  // 1 hour max
    }
    ```
 
-5. **데드레터 큐 모니터링**
+5. **배달 못한 편지 큐 모니터링**
    ```python
-   # 실패한 메시지의 정기적인 모니터링
+   # Regular monitoring of failed messages
    monitor_dead_letters()
    ```
 
-### ❌ 하지 말아야 할 것:
+### ❌ 하지 말아야 할 일:
 
-1. **순환 의존성 생성 금지**
+1. **순환 종속성을 만들지 마세요**
    ```python
-   # ❌ 나쁨: 에이전트 A → 에이전트 B → 에이전트 A (무한 루프)
-   # ✅ 좋음: 명확한 방향성 비순환 그래프(DAG)를 정의하기
+   # ❌ BAD: Agent A → Agent B → Agent A (infinite loop)
+   # ✅ GOOD: Define clear directed acyclic graph (DAG)
    ```
 
-2. **에이전트 스레드 차단 금지**
+2. **에이전트 스레드를 차단하지 마세요**
    ```python
-   # ❌ 나쁨: 동기식 대기
+   # ❌ BAD: Synchronous wait
    while not task_complete:
        time.sleep(1)
    
-   # ✅ 좋음: 메시지 큐 콜백 사용
+   # ✅ GOOD: Use message queue callbacks
    ```
 
-3. **부분 실패 무시 금지**
+3. **부분 실패를 무시하지 마세요**
    ```python
-   # ❌ 나쁨: 한 에이전트가 실패하면 전체 워크플로우 실패
-   # ✅ 좋음: 오류 표시와 함께 부분 결과 반환
+   # ❌ BAD: Fail entire workflow if one agent fails
+   # ✅ GOOD: Return partial results with error indicators
    ```
 
-4. **무한 재시도 사용하지 않기**
+4. **무한 재시도를 사용하지 마세요**
    ```python
-   # ❌ 나쁨: 무한 재시도
-   # ✅ 좋음: max_retries = 3, 그 후 데드레터
+   # ❌ BAD: retry forever
+   # ✅ GOOD: max_retries = 3, then dead letter
    ```
 
 ---
 
 ## 문제 해결 가이드
 
-### 문제: 메시지가 큐에 갇힘
+### 문제: 메시지가 큐에 걸려 있음
 
 **증상:**
-- 메시지가 큐에 쌓임
+- 큐에 메시지가 쌓임
 - 에이전트가 처리하지 않음
-- 작업 상태가 "보류 중" 상태로 멈춤
+- 작업 상태가 "pending"으로 멈춰 있음
 
 **진단:**
 ```bash
-# 큐 깊이 확인
+# Check queue depth
 az servicebus queue show \
+  --resource-group "$RG_NAME" \
   --namespace-name mybus \
   --name research-tasks \
   --query "countDetails"
 
-# Azure CLI를 사용하여 에이전트 로그 확인
+# Check agent logs using Azure CLI
 az containerapp logs show --name research-agent --resource-group $RG_NAME --tail 50
 ```
 
@@ -1639,14 +1613,16 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 1. **에이전트 복제본 수 늘리기:**
    ```bash
    az containerapp update \
+     --resource-group "$RG_NAME" \
      --name research-agent \
      --min-replicas 3 \
      --max-replicas 10
    ```
 
-2. **데드 레터 큐 확인:**
+2. **배달 못한 편지 큐 확인:**
    ```bash
    az servicebus queue show \
+     --resource-group "$RG_NAME" \
      --namespace-name mybus \
      --name research-tasks \
      --query "countDetails.deadLetterMessageCount"
@@ -1657,29 +1633,29 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 ### 문제: 작업 시간 초과/완료되지 않음
 
 **증상:**
-- 작업 상태가 "진행 중"으로 유지됨
-- 일부 에이전트는 완료, 일부는 완료하지 않음
-- 오류 메시지 없음
+- 작업 상태가 "in_progress"
+- 일부 에이전트는 완료하지만 다른 에이전트는 완료하지 않음
+- 오류 메시지가 없음
 
 **진단:**
 ```bash
-# 작업 상태 확인
+# Check task state
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 
-# Application Insights 확인
-# 쿼리 실행: traces | where customDimensions.task_id == "..."
+# Check Application Insights
+# Run query: traces | where customDimensions.task_id == "..."
 ```
 
 **해결 방법:**
 
-1. **집계기에서 타임아웃 구현 (연습 1)**
+1. **집계기에 타임아웃 구현 (연습 1)**
 
-2. **Azure Monitor를 사용하여 에이전트 실패 확인:**
+2. **Azure Monitor를 사용해 에이전트 실패 여부 확인:**
    ```bash
-   # azd 모니터를 통해 로그를 확인하세요
+   # View logs via azd monitor
    azd monitor --logs
    
-   # 또는 Azure CLI를 사용하여 특정 컨테이너 앱 로그를 확인하세요
+   # Or use Azure CLI to check specific container app logs
    az containerapp logs show --name <agent-name> --resource-group $RG_NAME --follow | grep "ERROR\|FAIL"
    ```
 
@@ -1692,50 +1668,50 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## 자세히 알아보기
+## 더 알아보기
 
 ### 공식 문서
 - [Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview)
 - [Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/introduction)
 - [Container Apps DAPR](https://learn.microsoft.com/azure/container-apps/dapr-overview)
-- [다중 에이전트 디자인 패턴](https://learn.microsoft.com/azure/architecture/guide/ai/multi-agent-systems)
+- [AI 에이전트 오케스트레이션 패턴](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 
-### 이 강좌의 다음 단계
+### 이 과정의 다음 단계
 - ← 이전: [용량 계획](capacity-planning.md)
 - → 다음: [SKU 선택](sku-selection.md)
-- 🏠 [강좌 홈](../../README.md)
+- 🏠 [과정 홈](../../README.md)
 
 ### 관련 예제
 - [마이크로서비스 예제](../../../../examples/microservices) - 서비스 통신 패턴
-- [Microsoft Foundry 모델 예제](../../../../examples/azure-openai-chat) - AI 통합
+- [Microsoft Foundry Models 예제](../../../../examples/azure-openai-chat) - AI 통합
 
 ---
 
 ## 요약
 
-**배운 내용:**
-- ✅ 다섯 가지 조정 패턴 (순차, 병렬, 계층, 이벤트 기반, 합의)
-- ✅ Azure 기반 다중 에이전트 아키텍처 (Service Bus, Cosmos DB, Container Apps)
-- ✅ 분산 에이전트 간 상태 관리
+**학습한 내용:**
+- ✅ 다섯 가지 조정 패턴 (순차, 병렬, 계층형, 이벤트 기반, 합의)
+- ✅ Azure의 다중 에이전트 아키텍처 (Service Bus, Cosmos DB, Container Apps)
+- ✅ 분산 에이전트 전반의 상태 관리
 - ✅ 타임아웃 처리, 재시도, 회로 차단기
 - ✅ 분산 시스템 모니터링 및 디버깅
 - ✅ 비용 최적화 전략
 
 **핵심 요점:**
-1. **적절한 패턴 선택** - 순차는 순서가 중요한 워크플로, 병렬은 속도, 이벤트 기반은 유연성
-2. **상태를 신중히 관리** - 공유 상태는 Cosmos DB 등 사용
-3. **실패를 우아하게 처리** - 타임아웃, 재시도, 회로 차단기, 데드 레터 큐
-4. **모든 것을 모니터링** - 분산 추적은 디버깅에 필수
-5. **비용 최적화** - 0으로 스케일링, 서버리스 활용, 캐싱 구현
+1. **적절한 패턴 선택** - 순서가 있는 워크플로에는 순차 패턴, 속도에는 병렬 패턴, 유연성에는 이벤트 기반 패턴
+2. **상태를 신중하게 관리** - 공유 상태에는 Cosmos DB 또는 유사한 서비스 사용
+3. **실패를 우아하게 처리** - 타임아웃, 재시도, 회로 차단기, 배달 못한 편지 큐
+4. **모든 것을 모니터링** - 분산 추적은 디버깅에 필수적
+5. **비용 최적화** - 0으로 축소하고, 서버리스를 사용하고, 캐싱 구현
 
 **다음 단계:**
-1. 실습 과제 완료하기
-2. 사용 사례에 맞는 다중 에이전트 시스템 구축하기
-3. 성능과 비용 최적화를 위해 [SKU 선택](sku-selection.md) 학습하기
+1. 실습을 완료하세요
+2. 사용 사례에 맞는 다중 에이전트 시스템을 구축하세요
+3. 다음 항목 학습: [SKU 선택](sku-selection.md) 을 통해 성능과 비용을 최적화하세요
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 노력하고 있으나 자동 번역에는 오류나 부정확성이 있을 수 있음을 유의하시기 바랍니다. 원문 문서는 권위 있는 출처로 간주되어야 합니다. 중요한 정보의 경우 전문적인 인간 번역을 권장합니다. 이 번역의 사용으로 인한 어떤 오해나 잘못된 해석에 대해 당사는 책임지지 않습니다.
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

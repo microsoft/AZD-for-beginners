@@ -1,6 +1,7 @@
-# 1. Chọs Templet
+# 1. Pick One Template
 
-!!! tip "BY THE END OF THIS MODULE YOU GO FIT"
+> [!TIP]
+> **By di time you finish dis module, you go fit:**
 
     - [ ] Describe what AZD templates are
     - [ ] Discover and use AZD templates for AI
@@ -9,35 +10,35 @@
 
 ---
 
-## 1. Builder Analogy
+## 1. Example of Building
 
-To build beta modern enterprise-ready AI app _from scratch_ fit hard. E be like say you dey build your new house by yourself, brick upon brick. Yes, e fit done! But e no be the best way to get the result wey you wan!
+To build one modern AI application wey ready for enterprise _from di beginning_ fit look like big work. E be small like say you dey build your new house by yourself, brick by brick. Yes, e fit happen! But e no be di best way to get di result wey you want! 
 
-Instead, we dey usually start with some _design blueprint_ wey don already dey, den we dey work with architect make e customize am to fit wetin we want. Na so you go take build intelligent applications. First find good design wey go fit your problem. Then you go work with solution architect to customize and develop solution wey go fit your particular case.
+Instead, many times we start with one existing _design plan_, then work with architect to change am make e meet wetin we need. Na exactly so we suppose do when we dey build intelligent applications. First, find one good design architecture wey fit your problem area. Then work with solution architect to customize and develop solution for your own situation.
 
-But where we go fit find these design blueprints? And how we go take find architect wey go wan teach us how to customize and deploy these blueprints by ourselves? For this workshop, we go answer these questions by introducing to you three technologies:
+But where we fit find these design plans? And how we go find architect wey go teach us how to customize and deploy these plans by ourselves? For dis workshop, we go answer those questions by introducing you to three technologies:
 
-1. [Azure Developer CLI](https://aka.ms/azd) - na open-source tool wey dey speed developer path from local dev (build) go cloud deployment (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - standardized open-source repos wey get sample code, infrastructure and config files for deploying AI solution architecture.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - na coding agent wey base for Azure knowledge, fit guide us for how to waka the codebase and make changes - all with natural language.
+1. [Azure Developer CLI](https://aka.ms/azd) - na open-source tool wey dey make di developer journey faster, from local development (build) reach cloud deployment (ship).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - na standard open-source repositories wey get sample code, infrastructure and configuration files to deploy AI solution architecture.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - na coding agent wey use knowledge about Azure, wey fit guide us to find our way around di codebase and make changes with natural language.
 
-Wit these tools for hand, we fit _discover_ the correct template, _deploy_ am to check say e dey work, and _customize_ am to suit our special cases. Make we dive enter am and learn how dem dey work.
+With these tools, we fit now _find_ di right template, _deploy_ am to confirm say e dey work, and _customize_ am to fit our own situations. Make we enter and learn how these things dey work.
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-The [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (or `azd`) na open-source commandline tool wey fit quicken your code-to-cloud journey with dev-friendly commands wey dey work the same across your IDE (dev) and CI/CD (devops) environments.
+Di [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (wey dem dey call `azd`) na open-source commandline tool wey fit speed up your journey from code to cloud with some developer-friendly commands wey dey work the same way for different IDE (development) and CI/CD (devops) environments.
 
-With `azd`, your deployment journey fit simple like dis:
+When you use `azd`, your deployment journey fit be as simple as dis:
 
-- `azd init` - E dey initialize new AI project from existing AZD template.
-- `azd up` - E dey provide infrastructure and deploy your app at once.
-- `azd monitor` - E go give you real-time monitoring and diagnostics for deployed app.
-- `azd pipeline config` - E go setup CI/CD pipelines to automate deployment to Azure.
+- `azd init` - E start new AI project from existing AZD template.
+- `azd up` - E set up infrastructure and deploy your application with one step.
+- `azd monitor` - E give you real-time monitoring and diagnostics for your deployed application.
+- `azd pipeline config` - Set up CI/CD pipelines to automate deployment to Azure.
 
-**🎯 | EXERCISE**: <br/> Explore the `azd` commandline tool for your current workshop environment now. E fit be GitHub Codespaces, dev container, or local clone wey get all requirements installed. Start by typing this command to see wetin the tool fit do:
+**🎯 | PRACTICE**: <br/> Explore di `azd` commandline tool for di workshop environment wey you dey use now. E fit be GitHub Codespaces, a dev container, or local clone wey get di things wey you need installed. Start by typing dis command to see wetin di tool fit do:
 
 ```bash title="" linenums="0"
 azd help
@@ -47,22 +48,22 @@ azd help
 
 ---
 
-## 3. The AZD Template
+## 3. Di AZD Template
 
-For `azd` to do dis, e need sabi infrastructure wey e go provide, configuration settings wey e go use, and the app wey e go deploy. Na here [AZD templates](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) dey.
+For `azd` make dis happen, e need to know di infrastructure to set up, di configuration settings to apply, and di application to deploy. Na here [AZD templates](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) come in. 
 
-AZD templates na open-source repositories wey combine sample code with infrastructure and configuration files wey you need to deploy solution architecture.
-By using _Infrastructure-as-Code_ (IaC) approach, dem allow template resource definitions and config settings to dey version-controlled (just like app source code) - dey create reusable and consistent workflows for users of the project.
+AZD templates na open-source repositories wey combine sample code with infrastructure and configuration files wey you need to deploy di solution architecture.
+When you use _Infrastructure-as-Code_ (IaC) approach, dem let you manage template resource definitions and configuration settings with version control (just like di app source code) - so users of dat project fit follow workflows wey dey reusable and consistent.
 
-When you wan create or reuse AZD template for _your_ case, make you think bout dis questions:
+When you dey create or reuse AZD template for _your_ situation, think about these questions:
 
-1. Wetin you dey build? → E get templet wey get starter code for that case?
-1. How your solution be? → E get template wey get all resources wey you need?
-1. How your solution dey deploy? → Think `azd deploy` wit pre/post-processing hooks!
-1. How you fit make am beta? → Think built-in monitoring and automation pipelines!
+1. Wetin you dey build? → Template dey wey get starter code for dat situation?
+1. How dem design your solution? → Template dey wey get di resources wey you need?
+1. How dem dey deploy your solution? → Think about `azd deploy` pre-/and post-processing hooks!
+1. How you fit make am better? → Think about monitoring and automation pipelines wey dey built in!
 
-**🎯 | EXERCISE**: <br/> 
-Visit [Awesome AZD](https://azure.github.io/awesome-azd/) gallery and use filters check the 250+ templates wey dem get now. See if you fit find one wey con align with _your_ scenario requirements.
+**🎯 | PRACTICE**: <br/> 
+Visit di [Awesome AZD](https://azure.github.io/awesome-azd/) gallery and use di filters to explore di 250+ templates wey dey available now. See if you fit find one wey match _your_ situation requirements.
 
 ![Code](../../../../../translated_images/pcm/azd-code-to-cloud.2d9503d69d3400da.webp)
 
@@ -70,33 +71,33 @@ Visit [Awesome AZD](https://azure.github.io/awesome-azd/) gallery and use filter
 
 ## 4. AI App Templates
 
-For AI-powered apps, Microsoft dey provide special templates wey get **Microsoft Foundry** and **Foundry Agents**. These templates go quicken your road to build intelligent, production-ready apps.
+For applications wey AI dey power, Microsoft dey provide special templates wey get **Microsoft Foundry** and **Foundry Agents**. These templates dey make your journey faster to build intelligent applications wey ready for production.
 
 ### Microsoft Foundry & Foundry Agents Templates
 
-Chọs templet below to deploy. Each template dey for [Awesome AZD](https://azure.github.io/awesome-azd/) and you fit initialize with one command.
+Choose one template below to deploy. You fit find each template for [Awesome AZD](https://azure.github.io/awesome-azd/) and start am with one command.
 
 | Template | Description | Deploy Command |
 |----------|-------------|----------------|
-| **[AI Chat with RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Search-grounded chat app | `azd init -t Azure-Samples/azure-search-openai-demo .` |
-| **[Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Agent-backed chat app; dem dey use am through this workshop | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
-| **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Starter AI chat app | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+| **[AI Chat with RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Chat application wey use search results as source | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Chat application wey agents dey power; we dey use am throughout dis workshop | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Starter AI chat application | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
 
-These ones be alternatives: initialize **one** template inside him own empty directory. The trailing `.` go select that directory; if you no put am for current AZD versions e go create template-named subdirectory. Initialization go download project; `azd up` go perform the paid deployment after you don check prerequisites, resources, region support, and quota.
+These na other options: start **one** template inside its own empty directory. Di last `.` selects dat directory; if you leave am out, current AZD versions go create subdirectory wey get di template name. Initialization go download one project; `azd up` go do di deployment wey you go pay for after you check wetin you need, resources, region support, and quota.
 
 ### Quick Start
 
-1. **Browse templates**: Visit [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) and use filters for `AI`, `Agents`, or `Microsoft Foundry`
-2. **Select your template**: Choose one wey match your use case
-3. **Initialize**: Run `azd init` command for your chosen template
-4. **Deploy**: Run `azd up` to provide and deploy
+1. **Browse templates**: Visit [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) and use di filters for `AI`, `Agents`, or `Microsoft Foundry`
+2. **Choose your template**: Pick one wey match wetin you wan use am for
+3. **Start**: Run di `azd init` command for di template wey you choose
+4. **Deploy**: Run `azd up` to set up and deploy
 
-**🎯 | EXERCISE**: <br/>
-Chọs one of the templates wey dey above based on your scenario:
+**🎯 | PRACTICE**: <br/>
+Choose one of di templates above based on your situation:
 
-- **You dey continue this workshop?** → Choose **Get Started with AI Agents**
-- **You dey build search-grounded chat?** → Explore **AI Chat with RAG** separate
-- **You need another architecture?** → Search the gallery, check the real repo, implementation status, and prerequisites
+- **If you dey continue dis workshop?** → Choose **Get Started with AI Agents**
+- **If you dey build chat wey use search results as source?** → Explore **AI Chat with RAG** separately
+- **If you need another architecture?** → Search di gallery and check di real repository, implementation status, and wetin you need first
 
 ```bash title="Initialize the workshop template in an empty directory" linenums="0"
 azd init -t Azure-Samples/get-started-with-ai-agents .
@@ -104,8 +105,9 @@ azd auth login
 azd up
 ```
 
-!!! info "Explore More Templates"
-    The [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) get 250+ templates. Use filters to find templates wey match your language, framework, and Azure services requirements.
+> [!NOTE]
+> **Explore More Templates**
+> Di [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) get 250+ templates. Use di filters to find templates wey match your exact needs for language, framework, and Azure services.
 
 ---
 

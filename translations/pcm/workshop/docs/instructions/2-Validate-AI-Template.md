@@ -2,7 +2,8 @@
 
 > Source guide wey dem check for AZD 1.37.2 plus the current sample on November 4, 2026. Screenshots na for show; portal navigation, template defaults, and service availability fit change. Dis review no do real live Azure deployment.
 
-!!! tip "BY THE END OF THIS MODULE YOU GO FIT"
+> [!TIP]
+> **By di end of dis module, you go fit:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

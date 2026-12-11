@@ -1,472 +1,138 @@
-# 5. Customize a Template
+# 5. 템플릿 사용자 지정
 
-!!! tip "이 모듈을 완료하면 다음을 수행할 수 있습니다"
+[!TIP]
+> **이 모듈을 마치면 다음을 할 수 있습니다:**
 
-    - [ ] 기본 AI 에이전트 기능 탐색
-    - [ ] 자체 인덱스를 사용한 AI 검색 추가
-    - [ ] 추적(Tracing) 지표 활성화 및 분석
-    - [ ] 평가 실행
-    - [ ] 레드팀 스캔 실행
-    - [ ] **랩 5: 맞춤화 계획 작성** 
-
----
-
-## 5.1 AI Agent Capabilities
-
-!!! success "랩 01에서 이 작업을 완료했습니다"
-
-- **File Search**: 지식 검색을 위한 OpenAI의 내장 파일 검색
-- **Citations**: 응답에서 자동 소스 표기
-- **Customizable Instructions**: 에이전트의 동작과 성격 수정
-- **Tool Integration**: 맞춤 기능을 위한 확장 가능한 도구 시스템
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 Knowledge Retrieval Options
+## 5.1 기준 상태 설정
 
-!!! task "완료하려면 변경을 적용하고 다시 배포해야 합니다"    
-    
-    ```bash title=""
-    # Set environment variables
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+초기화된 [AI 에이전트 시작하기](https://github.com/Azure-Samples/get-started-with-ai-agents) 이전 모듈에서 사용한 리포지토리를 활용하세요. 변경하기 전에 템플릿 리비전, AZD 버전, 선택한 환경, 모델 배포, 작동이 확인된 샘플 질문을 기록해 두세요.
 
-    # Upload data and create my index
+샘플은 에이전트를 기반으로 한 채팅 애플리케이션을 구현합니다. 환경 변수를 설정하거나 지침 파일을 추가로 저장하는 것만으로 **두 개의 에이전트로 구성된** 리테일 시스템이 되지는 않습니다. 에이전트, 도구 처리기, 라우팅, 권한 부여, 데이터 액세스를 추가하려면 애플리케이션 코드가 필요합니다.
 
-    ```
+Foundry에서 현재 배포된 에이전트의 지침과 도구를 살펴보세요. 사실 확인 질문, 검색 질문, 샘플 데이터로 답할 수 없는 질문을 각각 하나씩 테스트하세요. 유창한 응답이라고 해서 정확하다고 가정하지 말고, 실제 원본 문서를 바탕으로 인용을 확인하세요.
 
----
+## 5.2 지식 검색 사용자 지정
 
-**OpenAI File Search (Default):**
+템플릿은 파일 기반 검색과 선택적 Azure AI Search 통합을 지원합니다. 인덱싱 및 도구 구성은 [최신 AI Search 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) 를 따르세요.
 
-- Built-in to Foundry Agents
-- 문서 자동 처리 및 인덱싱
-- 추가 구성 불필요
-
-**Azure AI Search (Optional):**
-
-- 하이브리드 의미 기반 및 벡터 검색
-- 맞춤 인덱스 관리
-- 고급 검색 기능
-- 필요: `USE_AZURE_AI_SEARCH_SERVICE=true`
-
----
-
-## 5.3 [추적 및 모니터링](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "완료하려면 변경을 적용하고 다시 배포해야 합니다"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**추적(Tracing):**
-
-- OpenTelemetry 통합
-- 요청/응답 추적
-- 성능 지표
-- Microsoft Foundry 포털에서 사용 가능
-
-**로깅(Logging):**
-
-- Container Apps의 애플리케이션 로그
-- 상관 ID가 포함된 구조화된 로깅
-- 실시간 및 이력 로그 보기
-
----
-
-## 5.4 [에이전트 평가](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**로컬 평가:**
-
-- 품질 평가를 위한 내장 평가자
-- 맞춤 평가 스크립트
-- 성능 벤치마킹
-
-**연속 모니터링:**
-
-- 실시간 상호작용에 대한 자동 평가
-- 품질 지표 추적
-- 성능 회귀 감지
-
-**CI/CD 통합:**
-
-- GitHub Actions 워크플로
-- 자동화된 테스트 및 평가
-- 통계적 비교 테스트
-
----
-
-## 5.5 [AI 레드팀 에이전트](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI 레드팀:**
-
-- 자동 보안 스캔
-- AI 시스템에 대한 위험 평가
-- 여러 범주에 걸친 안전성 평가
-
-**인증:**
-
-- Azure 서비스용 관리 ID
-- 선택적 Azure App Service 인증
-- 개발을 위한 기본 인증 폴백
-
-
-
-!!! quote "이 실습을 마치면 다음을 갖추게 됩니다"
-    - [ ] 시나리오 요구사항 정의
-    - [ ] 환경 변수 맞춤화 (config)
-    - [ ] 에이전트 지침 맞춤화 (task)
-    - [ ] 맞춤 템플릿 배포 (app)
-    - [ ] 배포 후 작업 완료 (수동)
-    - [ ] 테스트 평가 실행
-
-This example demonstrates customizing the template for an enterprise retail use case with two specialized agents and multiple model deployments.
-
----
-
-## 5.6 Customize It For You!
-
-### 5.6.1. Scenario Requirements
-
-#### **Agent Deployments:** 
-
-   - Shopper Agent: 고객이 제품을 찾고 비교하도록 지원
-   - Loyalty Agent: 고객 보상 및 프로모션 관리
-
-#### **Model Deployments:**
-
-   - `gpt-4.1`: 기본 채팅 모델
-   - `o3`: 복잡한 쿼리를 위한 추론 모델
-   - `gpt-4.1-nano`: 간단한 상호작용을 위한 경량 모델
-   - `text-embedding-3-large`: 검색을 위한 고품질 임베딩
-
-#### **Features:**
-
-   - 추적 및 모니터링 활성화
-   - 제품 카탈로그용 AI 검색
-   - 품질 보증을 위한 평가 프레임워크
-   - 보안 검증을 위한 레드팀
-
----
-
-### 5.6.2 Scenario Implementation
-
-
-#### 5.6.2.1. Pre-Deployment Config
-
-Create a setup script (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# 환경 이름 설정
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# 리전 구성(모델 가용성에 따라 선택)
-azd env set AZURE_LOCATION "eastus2"
-
-# 모든 선택적 서비스 활성화
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# 기본 채팅 모델 구성(gpt-4.1 — gpt-4.1에 가장 근접한 사용 가능한 모델)
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# 향상된 검색을 위한 임베딩 모델 구성
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# 에이전트 이름 설정(첫 번째 에이전트를 생성합니다)
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# 검색 인덱스 구성
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: Agent Instructions
-
-생성 `custom-agents/shopper-agent-instructions.md`:
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-생성 `custom-agents/loyalty-agent-instructions.md`:
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: Deployment Script
-
-#### 5.6.2.3: Deployment Script
-
-생성 `deploy-retail.sh`:
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# 사전 요구 사항 확인
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# 환경 설정
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# 선택한 지역의 할당량 확인
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# 인프라 및 애플리케이션 배포
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# 배포 출력 캡처
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# 웹 앱 URL 가져오기
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+서비스를 활성화하는 것은 검색 작업의 일부일 뿐입니다. 자체 데이터를 업로드하기 전에 다음을 수행하세요.
 
-#### 5.6.2.4: Post-Deployment Config
+1. 문서 사용 권한이 있는지 확인하고 민감한 정보를 제거하세요.
+2. 해당 지역에서 지원되는 임베딩 모델을 선택하고, 호환되는 버전, 배포 유형, 벡터 차원을 설정하세요.
+3. 샘플에 문서화된 절차에 따라 인덱스를 생성하고/채우세요.
+4. 에이전트의 검색 도구가 해당 인덱스를 사용하도록 구성하세요.
+5. 검색, 인용, 권한 부여, 관련 문서가 없는 경우의 동작을 테스트하세요.
 
-생성 `configure-retail-agents.sh`:
+차원과 재구축을 확인하지 않은 채 `text-embedding-3-small` 다른 임베딩 모델로 전환하지 마세요. 필요에 따라 벡터를/다시 인덱싱해야 합니다. 다음과 같은 이름이 `retail-products` 구현된 카탈로그나 액세스 제어 정책을 의미하는 것은 아닙니다.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 추적 및 모니터링
 
-echo "🔧 Configuring retail agents..."
+샘플의 [관측성 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring)를 따르세요. 필요한 Application Insights 리소스와 연결이 이미 있는지 확인하세요. 인프라 설정을 변경하는 경우에는 `azd up`.
 
-# 배포 정보를 가져옵니다
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# 수동 구성 지침
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3: Testing and Validation
+테스트 요청을 보낸 다음 Container App의 애플리케이션 로그와 Foundry의 에이전트 추적 보기를 살펴보세요. 지연 시간, 도구 호출, 오류, 요청과 추적 간의 상관관계를 확인하세요. 배포에 성공했다는 이유만으로 원격 분석이 연결되었다고 가정하지 마세요.
 
-생성 `test-retail-deployment.sh`:
+동의, 마스킹, 보존, 액세스 제어를 명시적으로 검토하지 않았다면 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` 비활성화 상태로 두세요. 일반 애플리케이션 로그가 무해해 보여도 추적에는 민감한 도구 인수나 문서 콘텐츠가 포함될 수 있습니다.
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 에이전트 평가
 
-echo "🧪 Testing retail deployment..."
+이제 샘플의 평가 진입점은 [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py)이며, `evals/` 디렉터리가 아닙니다. 샘플 루트에서 문서화된 요구 사항을 충족하는 Python 환경을 사용하세요.
 
-# 환경 변수가 설정되어 있는지 확인
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# 웹 애플리케이션 가용성 테스트
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# 구성된 경우 평가 실행
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+실행하기 전에 [평가 사전 요구 사항](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md)을 완료하세요. 테스트는 선택한 `.azure/<environment>/.env`에서 구성을 불러오므로, 원하는 환경이 선택되어 있는지 확인하세요. 주요 입력은 다음과 같습니다.
 
-### 5.6.4 Expected Outcomes
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`(현재 샘플에서 요구하는 형식 사용) (검토된 버전에서는 `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`을 심사 모델 배포로 사용합니다
 
-After following this implementation guide, you will have:
+평가자 선택, 임계값, 필요한 역할, 모델 비용을 파악하려면 테스트를 살펴보세요. 실행이 완료되었다고 해서 품질 게이트를 통과한 것은 아닙니다. 점수, 실패한/오류 사례, 연결된 Foundry 결과를 확인하세요.
 
-1. **배포된 인프라:**
+### 별도의 AZD 평가 확장
 
-      - 모델 배포가 포함된 Microsoft Foundry 프로젝트
-      - 웹 애플리케이션을 호스팅하는 Container Apps
-      - 제품 카탈로그용 AI Search 서비스
-      - 모니터링을 위한 Application Insights
+위 Python 테스트는 **샘플 전용 워크플로입니다**. 선택 사항인 `azure.ai.evaluations` 확장은 별도의 워크플로이며 자체 `evals/azure.eval.yaml` 구성을 사용합니다. 일반 공급되는 `microsoft.foundry` 1.0 번들에는 포함되지 않으며 별도로 설치해야 합니다.
 
-2. **초기 에이전트:**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - 기본 지침으로 설정된 Shopper Agent
-      - 파일 검색 기능 활성화
-      - 추적 및 모니터링 구성됨
+확장 기능을 완전히 설정하는 방법은 [평가 워크플로 및 마이그레이션](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md)을 참조하세요. agents extension beta.22부터는 제거된 `azd ai agent eval` 명령을 사용하지 마세요. 평가 확장을 설치해도 샘플의 Python 테스트가 변환되거나 평가 구성이 자동으로 생성되지는 않습니다.
 
-3. **맞춤화 준비:**
+별도의 **GA 호스팅 에이전트 실습을**, 하려면 이 워크숍의 샘플이 아닌 빈 폴더를 사용하고 [Foundry 로컬-클라우드 안내서](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)를 따르세요. 이 안내서는 AZD 1.37.0 이상, `microsoft.foundry` 번들, Python 3.13 이상, 최신 uv를 사용합니다. 다음을 살펴보게 됩니다. `azure.yaml`원격 Foundry 빌드를 위해 소스를 배포하고/를 구성하기 전에 데이터 세트와 루브릭을 생성하고 검토합니다 `azd ai eval init --name quality`. 이 샘플의 테스트를 대체하거나 번들을 설치하면 호스팅 모델이 바뀐다고 가정하지 마세요.
 
-      - Loyalty Agent를 추가하기 위한 프레임워크
-      - 사용자 지정 지침 템플릿
-      - 테스트 및 검증 스크립트
-      - 모니터링 및 평가 설정
+## 5.5 AI 레드팀 테스트 및 지속적 평가
 
-4. **프로덕션 준비:**
+현재 샘플은 [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py)을 제공합니다. 실행하기 전에 사전 요구 사항을 완료하고 대상과 비용을 검토하세요.
 
-      - 레드팀을 통한 보안 스캔
-      - 성능 모니터링
-      - 품질 평가 프레임워크
-      - 확장 가능한 아키텍처
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-This example demonstrates how the AZD template can be extended and customized for specific enterprise scenarios while maintaining best practices for security, monitoring, and scalability.
+승인된 테스트 배포와 합성 데이터를 사용하세요. 생성된 공격과 결과를 검토하세요. 이 검사는 애플리케이션이 안전하거나 규정을 준수한다는 것을 입증하지 않습니다.
+
+또한 [관측성 가이드](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) 에서는 컨테이너 시작 시 구성하는 지속적 평가도 설명합니다. 이 평가는 생성된 테스트 트래픽이 아니라 실제 사용자 상호작용을 평가하며, 평가자 지원 여부는 지역에 따라 다릅니다. 상호작용이 없으면 평가 항목도 생성되지 않습니다. 모든 배포의 기본값이 같다고 가정하지 말고 설치된 샘플 버전과 평가자 구성을 확인하세요.
+
+인증은 평가와 별개입니다. 샘플에 문서화된 ID 및/액세스 설정을 따르세요. 공개 엔드포인트를 보호하기 위해 의존할 수 있는, 문서화된 “기본 인증 대체 방식”은 없습니다.
+
+## 5.6 설계 실습: 리테일 사용자 지정
+
+> [!WARNING]
+> **설계 실습이며, 배포가 완료된 것은 아닙니다**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+다음 항목을 다루는 짧은 계획을 작성하세요.
+
+| 영역 | 수집할 결정 사항 및 근거 |
+|------|----------------------------------|
+| 에이전트 책임 | 에이전트 하나로 시작하거나, Shopper 및 Loyalty 에이전트를 분리하고 라우팅 로직을 두는 이유를 설명하세요 |
+| 데이터 | 합성 카탈로그를 정의하세요/및 리워드 데이터 세트와 업데이트 책임자 |
+| 도구 | 먼저 읽기 전용 처리기를 구현하고, 쓰기 작업에는 권한 부여 및 유효성 검사를 지정하세요 |
+| 모델 | 사용 가능한 모델/버전을 선택하고/SKU 조합을 확인하여 할당량을 검증하세요. 사용하지 않을 모델은 프로비저닝하지 마세요 |
+| 검색 | 인덱싱, 임베딩 차원, 인용, 문서 수준 액세스 제어를 정의하세요 |
+| 평가 | 명시적 임계값과 함께 예상 답변, 지원되지 않는 질문, 도구 사용, 안전성 사례를 추가하세요 |
+| 운영 | 원격 분석, 지연 시간/오류 예산, 비용 한도, 정리 책임자를 정의하세요 |
+
+저장해도 `custom-agents/shopper-agent-instructions.md` 샘플이 이를 불러오지는 않습니다. 에이전트를 생성하는 애플리케이션 코드를 찾아/검토한 지침을 해당 코드에 연결하고, 테스트 전에 결과 에이전트 버전을 확인하세요. 지침만으로는 구현되지 않은 데이터나 도구에 대한 액세스 권한을 부여할 수 없습니다.
+
+한 번에 하나씩 변경 사항을 적용하고, 영향을 받는 구성 요소를 재배포한 다음 기준 질문과 평가를 다시 실행하세요. 비교할 수 있도록 작동하는 리비전을 보관하세요. 아키텍처 아이디어는 [리테일 청사진](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md)을 참고하세요. 이것 역시 완성된 리테일 애플리케이션은 아닙니다.
+
+> [!NOTE]
+> **이 실습을 마치면 다음을 갖추게 됩니다**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+다음으로 이동: [인프라 해체](6-Teardown-Infrastructure.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **면책 조항**:
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)을 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 있을 수 있음을 유의해 주시기 바랍니다. 원문(원어로 작성된 문서)을 권위 있는 출처로 간주해야 합니다. 중요한 정보의 경우 전문 번역가의 번역을 권장합니다. 이 번역의 사용으로 인해 발생하는 어떤 오해나 잘못된 해석에 대해서도 당사는 책임을 지지 않습니다.
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

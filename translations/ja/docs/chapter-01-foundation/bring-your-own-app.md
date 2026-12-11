@@ -1,59 +1,59 @@
-# 既存のプロジェクトに azd を追加する - Bring Your Own App
+# 既存プロジェクトに azd を追加する
 
-**章ナビゲーション：**
-- **📚 コースホーム**: [AZD入門](../../README.md)
-- **📖 現在の章**: 第1章 - 基礎とクイックスタート
+**章のナビゲーション:**
+- **📚 コースのホーム**: [AZD 初心者向けガイド](../../README.md)
+- **📖 現在の章**: 第1章 — 基礎とクイックスタート
 - **⬅️ 前へ**: [最初のプロジェクト](first-project.md)
-- **➡️ 次へ**: [Dev コンテナと Codespaces](dev-containers.md)
+- **➡️ 次へ**: [開発コンテナーと Codespaces](dev-containers.md)
 
-> 2026年7月に `azd 1.27.1` で検証済み。
+> コマンドと構成のレビュー対象日： `azd 1.37.2` (2026年11月)。生成されるファイルは検出されたアプリによって異なります。このレビューでは Azure へのデプロイは実行していません。
 
 ## はじめに
 
-[最初のプロジェクト](first-project.md) では、テンプレートから始めてアプリをデプロイしました。しかし多くの場合、Node.js API、Python Flaskサービス、.NETウェブアプリなどの既存のアプリがすでにあなたのマシンのフォルダーにあります。このレッスンでは、その既存のコードに azd を追加して、テンプレートなしで `azd up` でデプロイできるようにする方法を説明します。
+「 [最初のプロジェクト](first-project.md) では、テンプレートから始めてアプリをデプロイしました。しかし多くの場合、すでに <em>持っている</em> アプリがあります。Node.js API、Python Flask サービス、.NET Web アプリなどが、マシン上のフォルダーに置かれているはずです。このレッスンでは、その既存のコードに azd を追加して、 `azd up`テンプレートを使わずにデプロイする方法を説明します。
 
 ## 学習目標
 
-このレッスンの終了時には、以下ができるようになります：
+このレッスンを終えると、次のことができるようになります。
 - azd プロジェクトを開始する3つの方法を理解する
 - 既存のコードベース内で `azd init` を実行する
-- `azure.yaml` と `infra/` フォルダーがアプリに何をするか理解する
-- azd にインフラを生成させるか、自分で書くべきかを判断する
-- 既存のアプリを `azd up` で Azure にデプロイする
+- と `azure.yaml` がアプリで果たす役割を理解する `infra/` フォルダー
+- azd にインフラストラクチャを生成させる場合と、自分で作成する場合を判断する
+- 既存のアプリを Azure にデプロイする `azd up`
 
 ## 学習成果
 
-このレッスンを終えると、以下ができるようになります：
-- すでにあるプロジェクトに azd を初期化する
-- 基本的な `azure.yaml` ファイルの読み書きができる
-- `azd infra generate` でスターターインフラを生成する
-- アプリに適した Azure ホストを選ぶ
-- 自分のアプリをデプロイしてクリーンアップする
+このレッスンを完了すると、次のことができるようになります。
+- 既存のプロジェクトで azd を初期化する
+- 基本的な `azure.yaml` ファイルを読み、編集する
+- 初期インフラストラクチャを生成する `azd infra generate`
+- アプリに適した Azure のホスティング先を選ぶ
+- 自分のアプリケーションをデプロイしてクリーンアップする
 
 ---
 
-## azd プロジェクトを開始する3つの方法
+## azd プロジェクトを始める3つの方法
 
-| 開始点 | コマンド | 使う時 |
+| 開始時の状態 | コマンド | 利用する場面 |
 |----------------|---------|-------------|
-| <strong>テンプレートから</strong> | `azd init --template <name>` | 学習や実績のあるサンプルから新しいアプリを始める時 |
-| <strong>既存のコードから</strong> | `azd init` （プロジェクトフォルダー内で） | すでにアプリがあり、それをデプロイしたい時 |
-| **Gitリポジトリから** | `azd init --from-code` （クローン済みリポジトリ内で） | 既存リポジトリに azd を導入する時 |
+| <strong>テンプレートから</strong> | `azd init --template <name> .` (空のディレクトリ) | 学習する場合、または実績のあるサンプルから新しいアプリを始める場合 |
+| <strong>既存のコードから</strong> | `azd init` (プロジェクトフォルダー内で) | すでにアプリがあり、それをデプロイしたい場合 |
+| **Git リポジトリから** | `azd init --from-code` (クローンしたリポジトリ内で) | 既存のリポジトリに azd を導入する場合 |
 
-最初の選択肢はすでに練習済みです。このレッスンは2番目の、実際で最も一般的なケースを扱います。
+最初の方法はすでに練習しました。このレッスンでは、実際の現場で最もよくある2つ目の方法を扱います。
 
 ---
 
-## ステップ1：プロジェクトで `azd init` を実行する
+## 手順1：プロジェクトで `azd init` を実行する
 
-<strong>既存のプロジェクトフォルダー内で</strong> ターミナルを開いて、次を実行します：
+ターミナルを開き、 <strong>既存のプロジェクトフォルダー内で</strong> 次のコマンドを実行します。
 
 ```bash
 cd my-existing-app
 azd init
 ```
 
-azd は初期化方法を尋ねてきます。選択してください：
+azd は初期化方法を尋ねます。次を選択してください。
 
 ```
 ? How do you want to initialize your app?
@@ -61,31 +61,30 @@ azd は初期化方法を尋ねてきます。選択してください：
   Select a template
 ```
 
-**「現在のディレクトリのコードを使う」** を選ぶと、azd がフォルダーをスキャンし、言語とフレームワークを検出してホストを提案します。
+「 **"現在のディレクトリのコードを使用."** 」を選択すると、azd がフォルダーをスキャンし、言語とフレームワークを検出して、ホスティング先を提案します。
 
-### azd が検出するもの
+### azd が検出する内容
 
-azd は `package.json`、`requirements.txt`、`pom.xml`、`*.csproj`、または `Dockerfile` のような手がかりを探し、適した Azure ホストを提案します：
+azd は、次のようなアプリケーションの兆候を探します。 `package.json`, `requirements.txt`, `pom.xml`, `*.csproj`や `Dockerfile`。コードから始めるフローは、サポートされているすべてのデプロイ先から選ぶ汎用ウィザードではありません。
 
-| あなたのアプリ | 検出される可能性のあるホスト |
+| アプリ | 検出される可能性が高いホスティング先 |
 |----------|----------------------|
-| Node.js / Python / .NET ウェブアプリ | Azure App Service または Container Apps |
-| コンテナ化アプリ (`Dockerfile`) | Azure Container Apps |
-| ファンクションアプリ | Azure Functions |
-| 静的サイト（React/Vue のビルド出力） | Azure Static Web Apps |
+| サポート対象の Node.js アプリ / Python アプリ / .NET Web アプリ | 通常は Azure Container Apps。生成された定義を確認してください |
+| コンテナー化されたアプリ (`Dockerfile`) | Azure Container Apps |
+| Functions アプリまたは Static Web Apps プロジェクト | 適切なテンプレートを使うか、 `azure.yaml` およびインフラストラクチャを作成してください。コードから始める方法でその構成がサポートされない場合 |
 
-検出されたサービスを確認し、azd は必要なファイルを足場として作成します。
+検出されたサービスを確認する(。)すると、azd が必要なファイルをひな形として生成します。
 
 ---
 
-## ステップ2：azd が作成したものを理解する
+## 手順2：azd が作成したものを理解する
 
-初期化後、プロジェクトに2つの新しいものが追加されます：
+初期化後、 `azure.yaml`を確認してください。生成されたインフラストラクチャを使うフローでは、 `azd infra generate`を実行するまでインフラストラクチャの定義が明示されない場合があります。 `infra/` がすでに存在すると決めつけないでください。
 
 ```
 my-existing-app/
 ├── azure.yaml          # ← NEW: tells azd what to deploy and where
-├── infra/              # ← NEW: Infrastructure as Code (Bicep by default)
+├── infra/              # Materialized with azd infra generate when using implicit infrastructure
 │   ├── main.bicep
 │   └── main.parameters.json
 ├── src/ (your code)    # unchanged
@@ -94,7 +93,7 @@ my-existing-app/
 
 ### `azure.yaml` — プロジェクト定義
 
-これは azd プロジェクトの中心です。最小限の例は以下のようになります：
+これは azd プロジェクトの中核です。次の **App Service 定義の例** を使うには、それに対応する App Service インフラストラクチャが必要です。インフラストラクチャを変更せずに、生成された Container Apps のホスティング先を変更する理由にはなりません。
 
 ```yaml
 # azure.yaml
@@ -106,66 +105,68 @@ services:
     host: appservice         # appservice | containerapp | function | staticwebapp
 ```
 
-`services` ブロックが重要な部分で、コードのフォルダーと Azure ホストの対応付けをします。フロントエンドと API の両方がある場合、それぞれにサービスが作られます。
+の `services` ブロックが重要です。各項目は、コードのフォルダーを Azure のホスティング先に対応付けます。アプリにフロントエンドと API の両方がある場合は、サービスが2つになります。
 
-### `infra/` — コードとしての Azure リソース
+### `infra/` — Azure リソースをコードとして定義するもの
 
-`infra/` フォルダーはアプリに必要な Azure リソース（App Service、データベースなど）を定義する Bicep ファイルを格納します。手書きは不要で、azd が動作する出発点を生成します。後でリソースを追加したりセキュリティを強化したりするために編集できます（[第4章](../chapter-04-infrastructure/README.md)で解説）。
+の `infra/` フォルダーには、アプリに必要な Azure リソースを定義する Bicep ファイルが格納されています (App Service、データベースなど)。これらを手作業で作成する必要はありません。azd が動作するひな形を生成します。後から <em>編集して</em> リソースを追加したり、セキュリティを強化したりできます (第4章で [説明します](../chapter-04-infrastructure/README.md)).
 
-> **ヒント：** デプロイする前に生成されたインフラを確認・カスタマイズしたい場合は、`azd infra generate`（`azd infra synth` とも呼ばれる）を実行して IaC をディスクに書き出し、レビューやバージョン管理が可能です。
+> **ヒント:** デプロイ前に、生成されたインフラストラクチャを確認またはカスタマイズしたいですか？次を実行してください。 `azd infra generate` (これは `azd infra synth`) としても利用でき、IaC をディスクに書き出して確認し、バージョン管理できます。
 
 ---
 
-## ステップ3：必要な設定を行う
+## 手順3：必須の構成を設定する
 
-アプリが設定や秘密情報（接続文字列、APIキーなど）を必要とする場合、ハードコードしないでください。環境変数を使用しましょう：
+アプリで設定値やシークレットが必要な場合 (たとえば接続文字列や API キーなど)は、コードに直接書き込まないでください。環境変数を使います。
 
 ```bash
-# 環境を作成する
+# Create an environment
 azd env new dev
 
-# 非秘密の値を設定する
+# Set a non-secret value
 azd env set API_VERSION 1.0.0
 ```
 
-実際の秘密情報は Key Vault に保存し、インフラから参照してください—[第3章：設定と認証](../chapter-03-configuration/authsecurity.md)を参照。
+これはローカルの値のみを保存します。アプリに反映するには、インフラストラクチャのパラメーター、サポート対象のサービス設定、またはフックで明示的に値を使用してください。任意の変数を設定しただけでは、デプロイされたランタイムは構成されません。
+
+実際のシークレットは Key Vault に保存し、インフラストラクチャから参照してください。詳しくは [第3章：構成と認証](../chapter-03-configuration/authsecurity.md).
 
 ---
 
-## ステップ4：デプロイ
+## 手順4：デプロイする
 
-さて、すでに知っているワークフローを使いましょう：
+ここでは、すでに知っている同じワークフローを使います。
 
 ```bash
-# 認証（azdに必須）
+# Authenticate (required for azd)
 azd auth login
 
-# 作成されるリソースのプレビュー
+# Preview the resources that will be created
 azd provision --preview
 
-# インフラストラクチャのプロビジョニングとコードのデプロイ
+# Provision infrastructure and deploy your code
 azd up
 ```
 
-終了すると、azd はアプリの URL を表示します。通常の azd アプリと同様に検証してください：
+完了すると、azd がアプリの URL を表示します。azd アプリと同じ方法で動作を確認してください。
 
 ```bash
-azd show           # エンドポイントを表示
-azd monitor --logs # 必要に応じてログを確認してください
+azd show           # show endpoints
+azd monitor --logs # check logs if needed
 ```
 
 ---
 
-## 初めてのよくある問題
+## 初回によくある問題
 
-| 症状 | 原因の可能性 | 修正方法 |
+| 症状 | 考えられる原因 | 解決方法 |
 |---------|--------------|-----|
-| azd がアプリを検出しなかった | マニフェストがない（例：`package.json`） | マニフェストを追加するか、`azd init` 時に手動でホストを選ぶ |
-| `azd up` 実行時にビルド失敗 | アプリにビルドステップが必要 | `azure.yaml` のサービスの下に `buildCommand`/`outputPath` を追加 |
-| アプリは起動するがエラーを返す | 設定や秘密情報が不足 | `azd env set` で設定するか、Key Vault を接続する |
-| 誤ったホストが選ばれた | 自動検出の誤推定 | `azure.yaml` の `host:` を修正して `azd up` を再実行 |
+| azd がアプリを検出しなかった | マニフェストがない (例： `package.json`) | マニフェストを追加するか、 `azd init` |
+| の実行中にビルドが失敗する `azd up` | アプリにビルド手順が必要 | アプリのパッケージスクリプトまたはサービスを構成する `prepackage` フックを使う。 `dist` はデプロイ出力に使用する `buildCommand`/`outputPath` |
+| アプリは起動するがエラーが返る | 構成値が不足している/シークレット | 値をランタイムのアプリ設定または Key Vault の参照に接続してください。 `azd env set` だけでは不十分です |
+| 誤ったホスティング先が選択された | 自動検出の結果が要件に合わない | と `host:` 対応するインフラストラクチャの両方を変更するか、適切なテンプレートを選択してください |
 
-詳しくは [第7章：トラブルシューティング](../chapter-07-troubleshooting/README.md) をご覧ください。
+詳しくは [第7章：トラブルシューティング](../chapter-07-troubleshooting/README.md).
 
 ---
 
@@ -179,10 +180,10 @@ azd down --force --purge
 
 ## まとめ
 
-- `azd init` → **「現在のディレクトリのコードを使う」** で既存のアプリに azd を追加します。
-- `azure.yaml` はコードフォルダーと Azure ホストの対応を行い、`infra/` はリソースを Bicep で定義します。
-- `azd infra generate` で生成されたインフラをレビューやカスタマイズができます。
-- 初期化後は、既存のアプリもテンプレートベースのアプリと同じ `azd up` / `azd down` ワークフローを使います。
+- `azd init` → **"「現在のディレクトリのコードを使用」"** を選ぶと、既存のアプリに azd を追加できます。
+- `azure.yaml` はコードのフォルダーを Azure のホスティング先に対応付けます。 `infra/` はリソースを Bicep で定義します。
+- `azd infra generate` を使うと、生成されたインフラストラクチャを確認またはカスタマイズできます。
+- 初期化すると、既存のアプリもテンプレートベースのアプリとまったく同じ `azd up` / `azd down` ワークフローを使います。
 
 ---
 
@@ -191,14 +192,14 @@ azd down --force --purge
 | 方向 | レッスン |
 |-----------|--------|
 | <strong>前へ</strong> | [最初のプロジェクト](first-project.md) |
-| <strong>次へ</strong> | [Dev コンテナと Codespaces](dev-containers.md) |
+| <strong>次へ</strong> | [開発コンテナーと Codespaces](dev-containers.md) |
 
-## 📖 関連資料
+## 📖 関連リソース
 
-- [AZD 基本](azd-basics.md)
-- [第4章：コードとしてのインフラ](../chapter-04-infrastructure/README.md)
-- [設定と認証](../chapter-03-configuration/authsecurity.md)
-- [コマンド チートシート](../../resources/cheat-sheet.md)
+- [AZD の基礎](azd-basics.md)
+- [第4章：Infrastructure as Code](../chapter-04-infrastructure/README.md)
+- [構成と認証](../chapter-03-configuration/authsecurity.md)
+- [コマンド早見表](../../resources/cheat-sheet.md)
 
 ---
 

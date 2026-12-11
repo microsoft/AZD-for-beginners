@@ -1,6 +1,7 @@
-# 7. Tổng Kết & Các Bước Tiếp Theo
+# 7. Tổng kết và các bước tiếp theo
 
-!!! tip "NHỮNG ĐIỂM CHÍNH RÚT RA LÀ"
+> [!TIP]
+> **NHỮNG ĐIỂM CHÍNH CẦN GHI NHỚ**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,98 +10,98 @@
 
 ---
 
-## 1. Những Gì Bạn Đã Hoàn Thành
+## 1. Những gì bạn đã hoàn thành
 
 Chúc mừng! Trong hội thảo này, bạn đã thành công:
 
-| Module | Những Thành Tựu |
+| Mô-đun | Thành tựu |
 |:---|:---|
-| **Module 1** | Khám phá Azure Developer CLI và chọn mẫu AI |
-| **Module 2** | Triển khai và xác nhận giải pháp đại lý AI hoàn chỉnh |
-| **Module 3** | Phân tích mẫu để hiểu kiến trúc của nó |
-| **Module 4** | Khám phá cấu hình `azure.yaml` và các hook vòng đời |
-| **Module 5** | Tùy chỉnh mẫu cho kịch bản của bạn |
-| **Module 6** | An toàn dỡ bỏ hạ tầng và quản lý tài nguyên |
+| **Mô-đun 1** | Khám phá Azure Developer CLI và chọn một mẫu AI |
+| **Mô-đun 2** | Triển khai và xác thực một giải pháp tác tử AI hoàn chỉnh |
+| **Mô-đun 3** | Phân tích mẫu để hiểu kiến trúc của mẫu |
+| **Mô-đun 4** | Khám phá `azure.yaml` cấu hình và các hook vòng đời |
+| **Mô-đun 5** | Tùy chỉnh mẫu cho tình huống của riêng bạn |
+| **Mô-đun 6** | Gỡ bỏ cơ sở hạ tầng an toàn và quản lý tài nguyên |
 
 ---
 
-## 2. Các Khái Niệm Chính Đã Thông Thạo
+## 2. Các khái niệm đã nắm vững
 
 ### Azure Developer CLI (azd)
 - `azd init` - Khởi tạo dự án từ các mẫu
-- `azd up` - Cấp phát và triển khai chỉ với một lệnh
+- `azd up` - Cấp phát và triển khai bằng một lệnh
 - `azd env` - Quản lý biến môi trường
-- `azd down` - Dọn dẹp tài nguyên một cách an toàn
+- `azd down` - Dọn dẹp tài nguyên an toàn
 
-### Cấu Trúc Mẫu AZD
-- `azure.yaml` - Cấu hình và hook triển khai
-- `infra/` - Bicep hạ tầng dưới dạng mã nguồn
+### Cấu trúc mẫu AZD
+- `azure.yaml` - Hook cấu hình và triển khai
+- `infra/` - Cơ sở hạ tầng dưới dạng mã bằng Bicep
 - `src/` - Mã nguồn ứng dụng
 - `scripts/` - Tập lệnh tự động hóa và thiết lập
 
-### Khả Năng Microsoft Foundry
-- Dịch vụ AI Agent cho trợ lý thông minh
+### Các khả năng của Microsoft Foundry
+- Dịch vụ Tác tử AI dành cho trợ lý thông minh
 - Tìm kiếm tệp và Azure AI Search để truy xuất kiến thức
-- Theo dõi, giám sát và đánh giá tích hợp sẵn
-- Red teaming để xác nhận an toàn AI
+- Tính năng theo dõi, giám sát và đánh giá tích hợp sẵn
+- Đội đỏ để xác thực mức độ an toàn của AI
 
 ---
 
-## 3. Tiếp Tục Hành Trình Học Tập Của Bạn
+## 3. Tiếp tục hành trình học tập
 
-### Các Bước Tiếp Theo Được Khuyến Nghị
+### Các bước tiếp theo được đề xuất
 
-| Lộ Trình | Tài Nguyên | Thời Gian |
+| Lộ trình | Tài nguyên | Thời gian |
 |:---|:---|:---|
-| **Hoàn Thành Khóa Học** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Tự học |
-| **Thử Một Mẫu Khác** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 giờ |
-| **Nâng Cao** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Liên tục |
-| **Cộng Đồng** | [Azure Discord](https://aka.ms/foundry/discord) | Tham gia ngay! |
+| **Hoàn thành khóa học** | [Chương trình học AZD cho người mới bắt đầu](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Tự học theo tiến độ của bạn |
+| **Thử một mẫu khác** | [Mẫu Microsoft Foundry](https://ai.azure.com/templates) | 1–2 giờ |
+| **Tìm hiểu chuyên sâu** | [Tài liệu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Liên tục |
+| **Cộng đồng** | [Azure Discord](https://aka.ms/foundry/discord) | Tham gia ngay hôm nay! |
 
-### Mẫu Được Đề Xuất Thử Tiếp Theo
+### Các mẫu được đề xuất để thử tiếp theo
 
-1. **[Bắt Đầu với AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Chat cơ bản với dữ liệu của bạn
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Mẫu RAG nâng cao
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Kịch bản bán lẻ doanh nghiệp
+1. **[Bắt đầu với Trò chuyện AI](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Trò chuyện cơ bản với dữ liệu của bạn
+2. **[Bản trình diễn Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Các mẫu RAG nâng cao
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Các tình huống bán lẻ doanh nghiệp
 
 ---
 
-## 4. Thách Thức Hội Thảo
+## 4. Thử thách hội thảo
 
-Sẵn sàng để thử thách kỹ năng của bạn? Thử các thách thức sau:
+Sẵn sàng kiểm tra kỹ năng của bạn? Hãy thử các thử thách sau:
 
-| Thách Thức | Mô Tả | Độ Khó |
+| Thử thách | Mô tả | Độ khó |
 |:---|:---|:---|
-| **1. Kịch Bản Multi-Agent** | Triển khai và tùy chỉnh cho ngành khác nhau (ví dụ, y tế, tài chính) | ⭐⭐ |
-| **2. Cơ Sở Tri Thức Tùy Chỉnh** | Thêm tệp dữ liệu của bạn và tạo chỉ mục tìm kiếm tùy chỉnh | ⭐⭐⭐ |
-| **3. Triển Khai Sản Xuất** | Thiết lập CI/CD với GitHub Actions sử dụng `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Tình huống đa tác tử** | Triển khai và tùy chỉnh cho một ngành khác (ví dụ: y tế, tài chính) | ⭐⭐ |
+| **2. Cơ sở kiến thức tùy chỉnh** | Thêm các tệp dữ liệu của riêng bạn và tạo chỉ mục tìm kiếm tùy chỉnh | ⭐⭐⭐ |
+| **3. Triển khai môi trường sản xuất** | Thiết lập CI/CD với GitHub Actions bằng `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Chia Sẻ Phản Hồi Của Bạn
+## 5. Chia sẻ phản hồi
 
 Phản hồi của bạn giúp chúng tôi cải thiện hội thảo này!
 
-- **GitHub Issues**: [Gửi phản hồi](https://github.com/microsoft/azd-for-beginners/issues) - gắn thẻ với `Workshop`
-- **Discord**: Tham gia [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - đăng bài trong `#get-help`
-- **Đóng Góp**: Giúp cải thiện hội thảo bằng cách gửi pull request!
+- **GitHub Issues**: [Đăng phản hồi](https://github.com/microsoft/azd-for-beginners/issues) - gắn thẻ `Workshop`
+- **Discord**: Tham gia [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - đăng trong `#get-help`
+- **Đóng góp**: Giúp cải thiện hội thảo bằng cách gửi pull request!
 
 ---
 
-## Cảm Ơn Bạn! 🎉
+## Cảm ơn! 🎉
 
-Cảm ơn bạn đã hoàn thành hội thảo AZD cho Nhà Phát Triển AI. Chúng tôi hy vọng trải nghiệm này đã trang bị cho bạn kỹ năng và tự tin để xây dựng và triển khai các ứng dụng AI trên Azure.
+Cảm ơn bạn đã hoàn thành Hội thảo AZD dành cho nhà phát triển AI. Chúng tôi hy vọng trải nghiệm này đã giúp bạn có được kỹ năng và sự tự tin để xây dựng, triển khai ứng dụng AI trên Azure.
 
-**Hãy tiếp tục xây dựng, tiếp tục học hỏi, và chào mừng bạn đến với cộng đồng nhà phát triển AI Azure!**
+**Hãy tiếp tục xây dựng, tiếp tục học hỏi và chào mừng bạn đến với cộng đồng nhà phát triển Azure AI!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Trang Khóa Học** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 Tài Liệu** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ Mẫu AI** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
-| **💬 Cộng Đồng** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **📚 Trang chủ khóa học** | [AZD cho người mới bắt đầu](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Tài liệu** | [Tài liệu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ Mẫu AI** | [Mẫu Microsoft Foundry](https://ai.azure.com/templates) |
+| **💬 Cộng đồng** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---
 

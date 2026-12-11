@@ -1,6 +1,7 @@
-# 5. Prilagodi predlogo
+# 5. Prilagoditev predloge
 
-!!! tip "OB KONCU TEGA MODULA BOSTE ZMOGLI"
+[!TIP]
+> **OB KONCU TEGA MODULA BOSTE ZNALI:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,17 +11,17 @@
 
 ---
 
-## 5.1 Določi začetno osnovo
+## 5.1 Določitev izhodiščnega stanja
 
-Uporabi inicializirani repozitorij [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) iz prejšnjih modulov. Pred kakršnokoli spremembo zabeleži revizijo predloge, različico AZD, izbrano okolje, nameščanje modela in delujoča vzorčna vprašanja.
+Uporabite inicializirani [Začetek z agenti AI](https://github.com/Azure-Samples/get-started-with-ai-agents) repozitorij iz prejšnjih modulov. Pred kakršnimi koli spremembami zabeležite revizijo predloge, različico AZD, izbrano okolje, uvedbo modela in delujoča vzorčna vprašanja.
 
-Vzorec implementira aplikacijo za klepet z agentom v ozadju. **Ni** avtomatično dvomestni sistem za maloprodajo samo zato, ker nastaviš spremenljivke okolja ali shraniš dodatne datoteke z navodili. Dodatni agenti, upravljavci orodij, usmerjanje, pooblaščanje in dostop do podatkov zahtevajo kodo aplikacije.
+Vzorec implementira aplikacijo za klepet, ki jo podpira agent. Ne **postane** sistem za maloprodajo z dvema agentoma zgolj z nastavitvijo spremenljivk okolja ali shranjevanjem dodatnih datotek z navodili. Dodatni agenti, obravnavalniki orodij, usmerjanje, avtorizacija in dostop do podatkov zahtevajo kodo aplikacije.
 
-Preglej trenutno nameščena navodila in orodja agenta v Foundry. Preizkusi eno dejansko vprašanje, eno vprašanje za pridobivanje podatkov in eno vprašanje, na katerega vzorčni podatki ne znajo odgovoriti. Preveri navajanja glede na dejanske izvorne dokumente in ne predpostavljaj, da je tekoč odgovor pravilen.
+V storitvi Foundry preglejte navodila in orodja trenutno uvedenega agenta. Preizkusite eno stvarno vprašanje, eno vprašanje za iskanje informacij in eno vprašanje, na katero vzorčni podatki ne morejo odgovoriti. Citirane navedbe preverite glede na dejanske izvorne dokumente; ne predpostavljajte, da je tekoč odgovor pravilen.
 
-## 5.2 Prilagodi pridobivanje znanja
+## 5.2 Prilagoditev iskanja po zbirki znanja
 
-Predloga podpira pridobivanje iz datotek in opcijsko integracijo Azure AI Search. Sledi [trenutnemu vodniku za AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) za indeksiranje in konfiguracijo orodij.
+Predloga podpira iskanje po datotekah in neobvezno integracijo storitve Azure AI Search. Za indeksiranje in konfiguracijo orodij upoštevajte [aktualni vodnik za AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) .
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,103 +30,105 @@ azd provision --preview
 azd up
 ```
 
-Omogočanje storitve je le del pridobivanja. Preden naložiš svoje podatke:
+Omogočanje storitve je le del iskanja. Preden naložite svoje podatke:
 
-1. Potrdi, da imaš dovoljenje za uporabo dokumentov in odstrani občutljive informacije.
-2. Izberi model vdelave, ki ga podpira tvoja regija, ter nastavi njegovo združljivo različico, vrsto nameščanja in dimenzije vektorjev.
-3. Ustvari/zapolni indeks z uporabo dokumentiranega postopka v vzorcu.
-4. Konfiguriraj agenta, da orodje za pridobivanje uporablja ta indeks.
-5. Preizkusi pridobivanje, navajanja, pooblaščanje in obnašanje, ko ni relevantnega dokumenta.
+1. Potrdite, da imate dovoljenje za uporabo dokumentov, in odstranite občutljive podatke.
+2. Izberite vdelavni model, ki je podprt v vaši regiji, ter nastavite združljivo različico, vrsto uvedbe in vektorske dimenzije.
+3. Ustvarite/in napolnite indeks po postopku, opisanem za vzorec.
+4. Konfigurirajte orodje za iskanje agenta tako, da uporablja ta indeks.
+5. Preizkusite iskanje, citate, avtorizacijo in vedenje, kadar ni ustreznega dokumenta.
 
-Ne preklapljaj iz `text-embedding-3-small` na drug model vdelave brez preverjanja dimenzij in po potrebi obnove/ponovnega indeksiranja vektorjev. Ime, kot je `retail-products`, ni implementiran katalog ali politika nadzora dostopa.
+Ne preklopite z `text-embedding-3-small` na drug vdelavni model, ne da bi preverili dimenzije in znova zgradili/po potrebi znova indeksirali vektorje. Ime, kot je `retail-products` , ni implementiran katalog ali pravilnik za nadzor dostopa.
 
-## 5.3 Sledenje in nadzor
+## 5.3 Sledenje in spremljanje
 
-Sledi [vodniku za opazovanje vzorca](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Prepričaj se, da zahtevani vir Application Insights in povezava že obstajata; če spreminjaš infrastrukturo, uporabi `azd up`.
+Upoštevajte [vodnik vzorca za opazljivost](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Prepričajte se, da zahtevani vir Application Insights in povezava že obstajata; če spreminjate nastavitve infrastrukture, uporabite `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Pošlji testni zahtevek, nato preglej dnevnike aplikacije Container App in pogled sledenja agenta v Foundry. Preveri zaostanek, klice orodij, napake in korelacijo med zahtevkom in sledjo. Ne predpostavljaj, da je telemetrija povezana samo zato, ker je nameščanje uspelo.
+Pošljite preskusno zahtevo, nato pa preglejte dnevnike aplikacije Container App in pogled sledenja agenta v storitvi Foundry. Preverite zakasnitev, klice orodij, napake ter povezavo med zahtevo in sledjo. Ne predpostavljajte, da je telemetrija povezana samo zato, ker je bila uvedba uspešna.
 
-Pusti `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` onemogočen, če nisi izrecno pregledal soglasja, cenzure, hranjenja podatkov in kontrol dostopa. Sledi lahko vsebujejo občutljive argumente orodij ali vsebino dokumentov, tudi ko običajni dnevnik aplikacije izgleda nedolžno.
+Pustite `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` onemogočeno, razen če ste izrecno pregledali soglasje, odstranjevanje občutljivih podatkov, hranjenje in nadzor dostopa. Sledi lahko vsebujejo občutljive argumente orodij ali vsebino dokumentov, tudi kadar so običajni dnevniki aplikacije videti neškodljivi.
 
 ## 5.4 Vrednotenje agenta
 
-Vstopna točka za vrednotenje v vzorcu je zdaj [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), ne imenik `evals/`. Iz korena vzorca uporabi Python okolje, ki izpolnjuje njegove dokumentirane zahteve:
+Vstopna točka za vrednotenje vzorca je zdaj [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), ne pa `evals/` imenik. V korenski mapi vzorca uporabite okolje Python, ki izpolnjuje dokumentirane zahteve:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Pred zagonom dokončaj [pogoje za vrednotenje](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testi naložijo konfiguracijo iz izbranega `.azure/<environment>/.env`; potrdi, da je izbrano predvideno okolje. Pomembni vhodni podatki vključujejo:
+Pred zagonom izpolnite [predpogoje za vrednotenje](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Preskusi naložijo konfiguracijo iz izbranega `.azure/<environment>/.env`; preverite, ali je izbrano pravo okolje. Med pomembnimi vnosi so:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, v formatu, ki ga zahteva trenutni vzorec (pregledana različica uporablja `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, ki se uporablja kot nameščanje sodnikovega modela
+- `AZURE_EXISTING_AGENT_ID`, v obliki, ki jo zahteva aktualni vzorec (v pregledani različici je uporabljeno `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, ki se uporablja kot uvedba modela za presojo
 
-Preglej teste, da razumeš izbiro vrednotitelja, pragove, potrebne vloge in stroške modelov. Končan zagon ni samodejno prehod kvalitativnega preizkusa; preveri ocene, neuspešne/napake primere in povezane rezultate v Foundry.
+Preglejte preskuse, da boste razumeli izbiro ocenjevalnika, pragove, zahtevane vloge in stroške modela. Zaključen zagon še ne pomeni, da je merilo kakovosti uspešno prestano; preglejte ocene, neuspešne/in napačno izvedene primere ter povezane rezultate v Foundry.
 
-### Ločen dodatek za vrednotenje AZD
+### Ločena razširitev AZD za vrednotenje
 
-Python test zgoraj je **potek dela specifičen za vzorec**. Izbirni dodatek `azure.ai.evaluations` je drugačen potek dela, z lastno konfiguracijo `evals/azure.eval.yaml`. Namesti se posebej, ni vključen v splošno dostopno zbirko `microsoft.foundry` 1.0:
+Zgornji preskus Python je **potek dela, specifičen za vzorec**. Neobvezna `azure.ai.evaluations` razširitev je drugačen potek dela z lastno `evals/azure.eval.yaml` konfiguracijo. Namesti se ločeno in ni vključena v splošno dostopen sveženj `microsoft.foundry` 1.0:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Za popolno nastavitev dodatka glej [poteke dela vrednotenja in migracije](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Od betaverzije razširitve agentov 22 ne uporabljaj odstranjenih ukazov `azd ai agent eval`. Namestitev dodatka za vrednotenje ne pretvori Python testov vzorca ali samodejno ne ustvari konfiguracije vrednotenja.
+Celotno nastavitev razširitve najdete v razdelku [poteki dela za vrednotenje in selitev](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Od različice beta.22 razširitve agents ne uporabljajte odstranjenih `azd ai agent eval` ukazov. Namestitev razširitve evaluations ne pretvori preskusov Python v vzorcu in samodejno ne ustvari konfiguracije za vrednotenje.
 
-Za ločeno **vajo gostujočega GA agenta**, uporabi prazno mapo izven tega vzorca in sledi [lokalnemu do oblačnemu pregledu Foundry](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Uporablja AZD 1.37.0+, zbirko `microsoft.foundry`, Python 3.13+ in trenutno uv. Preglej `azure.yaml`, testiraj lokalno z Agent Inspectorjem, implementiraj vir za oddaljeno zgradbo Foundry in ustvari/preglej podatkovni niz in merila pred konfiguracijo `azd ai eval init --name quality`. Ne zamenjuj testov tega vzorca ali predpostavljaj, da namestitev zbirke spremeni njegov gostujoči model.
+Za ločeno vajo z **gostovanim agentom GA**, uporabite prazno mapo zunaj vzorca te delavnice in upoštevajte [vodnik Foundry za prehod iz lokalnega okolja v oblak](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Zahteva AZD 1.37.0+, sveženj `microsoft.foundry` , Python 3.13+ in aktualni uv. Pregledali boste `azure.yaml`, lokalno preskusili z orodjem Agent Inspector, uvedli izvorno kodo za oddaljeno gradnjo v Foundry ter ustvarili/in pregledali nabor podatkov ter rubriko, preden konfigurirate `azd ai eval init --name quality`. Ne zamenjajte preskusov tega vzorca in ne predpostavljajte, da namestitev svežnja spremeni model gostovanja.
 
-## 5.5 Rdeča ekipa AI in stalno vrednotenje
+## 5.5 Rdeče ekipno testiranje UI in neprekinjeno vrednotenje
 
-Trenutni vzorec zagotavlja [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Dokončaj njegove predpogoje in preglej predvideni cilj ter stroške pred zagonom:
+Aktualni vzorec ponuja [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Pred zagonom izpolnite predpogoje ter preglejte predvideni cilj in stroške:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Uporabi pooblaščeno testno namestitev in sintetične podatke. Preglej generirane napade in rezultate; ta skeniranje ne potrjuje, da je aplikacija varna ali skladna.
+Uporabite pooblaščeno preskusno uvedbo in sintetične podatke. Preglejte ustvarjene napade in rezultate; to pregledovanje ne dokazuje, da je aplikacija varna ali skladna s predpisi.
 
-Vodič za [opazovanje](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) opisuje tudi neprekinjeno evalvacijo, ki je konfigurirana ob zagonu kontejnerja. Evalvira dejanske interakcije uporabnikov, ne pa ustvarjenega testnega prometa, in podpora evalinatorja se razlikuje glede na regijo. Če ni interakcij, ni vnosov evalvacije. Preverite nameščeno vzorčno različico in konfiguracijo evalinatorja namesto da predpostavite, da ima vsak prehod enake privzete nastavitve.
+V [vodniku za opazljivost](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) je opisana tudi neprekinjena evalvacija, konfigurirana ob zagonu vsebnika. Ocenjuje dejanske interakcije uporabnikov, ne pa ustvarjenega preskusnega prometa, podpora za ocenjevalnike pa se razlikuje glede na regijo. Brez interakcij ni vnosov vrednotenja. Preverite nameščeno različico vzorca in konfiguracijo ocenjevalnika, namesto da predpostavljate, da imajo vse uvedbe enake privzete nastavitve.
 
-Avtentikacija je ločena od evalvacije. Sledite dokumentirani nastavitvi identitete/dostopa v vzorcu. Ni dokumentiranega „osnovnega avtentikacijskega padca“ za zaščito javne točke.
+identitete/dostopa. Ni dokumentirane »nadomestne možnosti z osnovnim preverjanjem pristnosti«, na katero bi se lahko zanesli pri zaščiti javne končne točke.
 
-## 5.6 Oblikovanjska vaja: prilagoditev maloprodaje
+## 5.6 Načrtovalska vaja: prilagoditev za maloprodajo
 
-!!! warning "Oblikovanjska vaja, ne dokončana namestitev"
+> [!WARNING]
+> **Načrtovalska vaja, ne dokončana uvedba**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
 Napišite kratek načrt, ki obravnava:
 
-| Področje | Odločitev in dokazi za zbiranje |
+| Področje | Odločitev in dokazi, ki jih je treba zbrati |
 |------|----------------------------------|
-| Odgovornosti agentov | Začnite z enim agentom ali utemeljite ločena Shopper in Loyalty agenta ter usmerjevalno logiko |
-| Podatki | Določite sintetični katalog/nabor nagrad in lastništvo posodobitev |
-| Orodja | Najprej uvedite obdelovalce samo za branje; določite avtorizacijo in preverjanje za vse zapise |
-| Modeli | Izberite razpoložljive kombinacije model/različica/SKU in preverite kvote; izogibajte se predpripravi neuporabljenih modelov |
-| Pridobivanje | Določite indeksiranje, dimenzije vdelave, citate in nadzore dostopa na ravni dokumentov |
-| Evalvacija | Dodajte pričakovane odgovore, nepodprta vprašanja, uporabo orodij in varnostne primere z izrecnimi pragovi |
-| Operacije | Določite telemetrijo, zamudo/proračun napak, stroškovne omejitve in lastništvo čiščenja |
+| Odgovornosti agenta | Začnite z enim agentom ali utemeljite ločena agenta Shopper in Loyalty ter logiko usmerjanja |
+| Podatki | Določite sintetični katalog/nabor podatkov o nagradah in odgovornost za posodobitve |
+| Orodja | Najprej implementirajte samo bralne obravnavalnike; določite avtorizacijo in preverjanje za vse operacije zapisovanja |
+| Modeli | Izberite razpoložljiv model/različico/kombinacije SKU-jev in preverite kvoto; izogibajte se zagotavljanju virov za neuporabljene modele |
+| Iskanje | Določite indeksiranje, dimenzije vdelav, citate in nadzor dostopa na ravni dokumentov |
+| Vrednotenje | Dodajte primere pričakovanih odgovorov, vprašanj brez podlage, uporabe orodij in varnosti z izrecnimi pragovi |
+| Operacije | Določite telemetrijo, zakasnitev/proračune za napake, omejitve stroškov in odgovornost za čiščenje |
 
-Shranjevanje `custom-agents/shopper-agent-instructions.md` ne povzroči, da ga vzorec naloži. Poiščite kodo aplikacije, ki ustvari/posodobi agenta, povežite tam svoje pregledane navodila in preverite nastalo različico agenta pred testiranjem. Navodila ne morejo dovoliti dostopa do podatkov ali orodij, ki jih niste implementirali.
+Shranjevanje `custom-agents/shopper-agent-instructions.md` ne povzroči, da bi ga vzorec naložil. Poiščite kodo aplikacije, ki ustvari/posodobi agenta, vanjo vključite pregledana navodila in pred preskušanjem preverite nastalo različico agenta. Navodila ne morejo omogočiti dostopa do podatkov ali orodij, ki jih niste implementirali.
 
-Uvedite eno spremembo naenkrat, ponovno namestite prizadete komponente in ponovno izvedite osnovna vprašanja in evalvacije. Ohranite delovno različico za primerjavo. Za navdih arhitekture si oglejte [maloprodajni načrt](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), ki prav tako ni popolna maloprodajna aplikacija.
+Uvedite po eno spremembo naenkrat, znova uvedite prizadete komponente ter ponovite izhodiščna vprašanja in vrednotenja. Ohranite delujočo revizijo za primerjavo. Za navdih pri arhitekturi si oglejte [načrt za maloprodajo](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), ki prav tako ni popolna maloprodajna aplikacija.
 
-!!! quote "OB KONCU TE DELAVNICE BI MORALI IMETI"
+> [!NOTE]
+> **OB KONCU TE VAJE BI MORALI IMETI**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Nadaljujte na [razstavitev infrastrukture](6-Teardown-Infrastructure.md).
+Nadaljujte z [odstranitvijo infrastrukture](6-Teardown-Infrastructure.md).
 
 ---
 

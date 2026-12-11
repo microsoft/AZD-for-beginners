@@ -1,24 +1,24 @@
-# AZD Aloittelijoille: Rakenteellinen oppimismatka
+# AZD aloittelijoille: jäsennelty oppimispolku
 
-![AZD-for-beginners](../../translated_images/fi/azdbeginners.5527441dd9f74068.webp) 
+![AZD aloittelijoille](../../translated_images/fi/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-seuraajat](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-haarautukset](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub-tähdet](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Automaattiset käännökset (aina ajan tasalla)
+### Automaattiset käännökset (Aina ajan tasalla)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](./README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[arabia](../ar/README.md) | [bengali](../bn/README.md) | [bulgaria](../bg/README.md) | [burma (Myanmar)](../my/README.md) | [kiina (yksinkertaistettu)](../zh-CN/README.md) | [kiina (perinteinen, Hongkong)](../zh-HK/README.md) | [kiina (perinteinen, Macao)](../zh-MO/README.md) | [kiina (perinteinen, Taiwan)](../zh-TW/README.md) | [kroatia](../hr/README.md) | [tšekki](../cs/README.md) | [tanska](../da/README.md) | [hollanti](../nl/README.md) | [viro](../et/README.md) | [suomi](./README.md) | [ranska](../fr/README.md) | [saksa](../de/README.md) | [kreikka](../el/README.md) | [heprea](../he/README.md) | [hindi](../hi/README.md) | [unkari](../hu/README.md) | [indonesia](../id/README.md) | [italia](../it/README.md) | [japani](../ja/README.md) | [kannada](../kn/README.md) | [khmer](../km/README.md) | [korea](../ko/README.md) | [liettua](../lt/README.md) | [malaiji](../ms/README.md) | [malajalam](../ml/README.md) | [marathi](../mr/README.md) | [nepali](../ne/README.md) | [nigerianpidgin](../pcm/README.md) | [norja](../no/README.md) | [persia (farsi)](../fa/README.md) | [puola](../pl/README.md) | [portugali (Brasilia)](../pt-BR/README.md) | [portugali (Portugali)](../pt-PT/README.md) | [punjabi (gurmukhi)](../pa/README.md) | [romania](../ro/README.md) | [venäjä](../ru/README.md) | [serbia (kyrillinen)](../sr/README.md) | [slovakki](../sk/README.md) | [sloveeni](../sl/README.md) | [espanja](../es/README.md) | [swahili](../sw/README.md) | [ruotsi](../sv/README.md) | [tagalog (filipino)](../tl/README.md) | [tamili](../ta/README.md) | [telugu](../te/README.md) | [thai](../th/README.md) | [turkki](../tr/README.md) | [ukraina](../uk/README.md) | [urdu](../ur/README.md) | [vietnam](../vi/README.md)
 
-> **Haluatko kloonata paikallisesti?**
+> **Kloonaa mieluummin paikallisesti?**
 >
-> Tämä arkisto sisältää yli 50 käännöstä, mikä kasvattaa merkittävästi lataustiedoston kokoa. Jos haluat kloonata ilman käännöksiä, käytä sparse checkout -toimintoa:
+> Tässä repositoriossa on käännöksiä yli 50 kielelle, mikä kasvattaa ladattavan sisällön kokoa huomattavasti. Jos haluat kloonata ilman käännöksiä, käytä sparse checkoutia:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,35 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tämä antaa sinulle kaiken, mitä tarvitset kurssin suorittamiseen paljon nopeammalla latauksella.
+> Näin saat kaiken kurssin suorittamiseen tarvittavan huomattavasti nopeammalla latauksella.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Mikä on uutta azd:ssa tänään
+## 🆕 Mitä uutta azd:ssä tänään
 
-> 📌 **AI CLI julkaisuarvio (2026-11-04):** Ohjeistus tarkistettiin julkaisun **`azd 1.37.2`**, **agenttien `1.0.0-beta.23`** ja **arviointien `1.0.0-beta.2`** dokumentaation/lähteen perusteella. Käytä `azd >= 1.37.0` yhdistetyn työnkulun käyttöön. Suorita `azd version` ja [päivitä ydinkomentorivi](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) ennen laajennuksia. Katso [julkaisumuutokset ja korjaukset](docs/chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). Tämä ei ole koko kurssin live-jakelun vahvistus.
+> 📌 **Foundryn yleisesti saataville tulon päivitys (2026-11-09):** Versio **`microsoft.foundry` 1.0-paketti on yleisesti saatavilla**, julkistettiin [5. marraskuuta 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Käytä **`azd >= 1.37.0`** ja asenna se komennolla `azd ext install microsoft.foundry`. Seuraa [isännöidyn agentin esittelyä](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) määritystä, paikallista testausta ja käyttöönottoa varten. Tämä päivitys perustuu julkaistuihin ohjeisiin, ei käynnissä olevaan Azure-käyttöönottoon; paketin yleisesti saataville tulo ei tarkoita, että kaikki valinnaiset ominaisuudet, laajennukset tai SDK:t olisivat yleisesti saatavilla.
 
-Azure Developer CLI tukee monia sovellustyyppejä, kuten web-sovelluksia, API:ita ja AI-agentteja, tuettujen isäntien, mallien ja laajennusten kautta.
+Azure Developer CLI tukee monenlaisia sovelluksia, kuten verkkosovelluksia, rajapintoja ja tekoälyagentteja, tuettujen isäntien, mallien ja laajennusten avulla.
 
-Tässä mitä se tarkoittaa sinulle:
+Mitä tämä tarkoittaa sinulle:
 
-- **AI-agentit ovat nyt ensiluokkaisia azd-tehtäviä.** Voit alustaa, ottaa käyttöön ja hallita AI-agenttiprojekteja käyttämällä samaa `azd init` → `azd up` työnkulkua, jonka jo tunnet.
-- **Agentin elinkaari kahden laajennuksen kautta.** Käytä `azure.ai.agents` alustamiseen, kutsumiseen, optimointiin ja eläköitymiseen. Asenna **`azure.ai.evaluations`** erikseen `azd ai eval init`, `generate` ja `run start` varten. Agentit beta.22 korvasi perinteisen arviointityönkulun ja muutti optimointiasetuksia; seuraa [siirtymäopasta](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Lisää tekoälyn rakennuspalikoita.** Uudet esikatselulaajennukset—`azure.ai.skills` ja `azure.ai.connections`—antavat sinun hallita uudelleenkäytettäviä agenttikykyjä ja Foundry-yhteyksiä suoraan azd:llä.
-- **Microsoft Foundry -integraatio** tuo mallien käyttöönoton, agenttien isännöinnin ja tekoälypalvelujen konfiguroinnin suoraan azd-mallipohjaekosysteemiin.
-- **Sujuvammat arkipäiväiset perusasiat.** Viimeisimmät julkaisut tekivät `azd init` idempotentiksi (turvallinen ajaa uudelleen), tekivät `azd auth login` automaattisesti poistamaan vanhentuneet valtuudet ja lisäsivät ystävällisen `azd tool` ensimmäisen suorituksen asetuskehotteen.
-- **Ydin työnkulku ei ole muuttunut.** Olitpa ottamassa käyttöön tehtävälistasovelluksen, mikropalvelun tai monen agentin tekoälyratkaisun, komennot ovat samat.
+- **Foundry-kehitykseen tarkoitettu yleisesti saatavilla oleva paketti.** `microsoft.foundry` asentaa seitsemän keskeistä laajennusta, kuten agentit, projektit ja Agent Inspectorin. Agenttikoodi ja käyttöönottoasetukset pysyvät yhdessä tiedostossa `azure.yaml`.
+- **Testaa paikallisesti ja ota sitten koodisi käyttöön.** Käytä `azd ai agent init --deploy-mode code`, `azd provision`, ja `azd ai agent run` paikallisten pyyntöjen ja vastausten tarkasteluun. Käytä sitten `azd deploy` etärakennukseen Foundryssä ilman paikallista säilön koontia.
+- **Mittaa laatua erikseen.** Asenna **`azure.ai.evaluations`** kohteelle `azd ai eval generate`, `init`, sekä `run start`; se ei sisälly pakettiin. Säilytä tarkistetut aineistot ja arviointiperusteet koodisi yhteydessä. Vanhemmissa projekteissa noudata [arvioinnin ja optimoinnin siirto-opasta](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Käytä määrityksiä uudelleen CI/CD:ssä/-.** Kun `azd up`on onnistunut, määritä putki komennolla `azd pipeline config`. Asenna paketti suorittimelle ja säilytä luodut todennus- ja ympäristöasetukset.
+- **Sujuvammat päivittäiset perustoiminnot.** Viimeaikaisissa julkaisuissa tehtiin komennoista `azd init` idempotentteja (turvallisesti uudelleen suoritettavia), tehtiin `azd auth login` vanhojen tunnusten tyhjentämisestä automaattista ja lisättiin helppokäyttöinen `azd tool` ensimmäisen käyttökerran määrityskehote.
+- **Keskeinen työnkulku ei ole muuttunut.** Otitpa käyttöön todo-sovelluksen, mikropalvelun tai usean agentin tekoälyratkaisun, komennot ovat samat.
 
-> **Huomautus Aspire-käyttäjille:** Microsoft kutsuu tuotetta nyt yksinkertaisesti **Aspire** (entinen ".NET Aspire"). azd:n Aspire-tuki ei ole muuttunut—vain nimi päivitettiin.
+> **Huomautus Aspire-käyttäjille:** Microsoft kutsuu tuotetta nyt yksinkertaisesti nimellä **Aspire** (aiemmin ”.NET Aspire”). azd:n Aspire-tuki ei ole muuttunut – vain nimi päivitettiin.
 
-Jos olet käyttänyt azd:tä aiemmin, tekoälytuki on luonnollinen laajennus—ei erillinen työkalu tai edistynyt polku. Jos aloitat alusta, opit yhden työnkulun, joka toimii kaikkeen.
+Jos olet käyttänyt azd:tä aiemmin, tekoälytuki on luonteva lisäys – ei erillinen työkalu tai edistynyt opintopolku. Jos aloitat alusta, opit yhden työnkulun, joka toimii kaikkeen.
 
 ---
 
-## 🚀 Mikä on Azure Developer CLI (azd)?
+## 🚀 Mikä Azure Developer CLI on (azd)?
 
-**Azure Developer CLI (azd)** on kehittäjäystävällinen komentorivityökalu, joka tekee sovellusten käyttöönotosta Azuren päälle helppoa. Sen sijaan, että loisit ja yhdistäisit manuaalisesti kymmeniä Azure-resursseja, voit ottaa käyttöön kokonaisia sovelluksia yhdellä komennolla.
+**Azure Developer CLI (azd)** on kehittäjäystävällinen komentorivityökalu, jonka avulla sovellusten käyttöönotto Azureen on helppoa. Sen sijaan, että loisit ja yhdistäisit kymmeniä Azure-resursseja manuaalisesti, voit ottaa kokonaisia sovelluksia käyttöön yhdellä komennolla.
 
-### `azd up` taika
+### Komennon taika `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +74,40 @@ Jos olet käyttänyt azd:tä aiemmin, tekoälytuki on luonnollinen laajennus—e
 azd up
 ```
 
-Mallipohja tarjoaa sovellus- ja infrastruktuurikokoonpanon. Onnistunut käyttöönotto vaatii edelleen tuettuja palveluita/malleja, riittävästi kiintiötä ja oikeuksia, oikeat syötteet sekä käyttöönotetun sovelluksen varmistuksen. `azd up` ei automaattisesti tee mallipohjasta turvallista, vaatimustenmukaista tai tuotantovalmiita.
+Malli sisältää sovelluksen ja infrastruktuurin määritykset. Onnistunut käyttöönotto edellyttää silti tuettuja palveluita,/malleja, riittävää kiintiötä ja käyttöoikeuksia, oikeita syötteitä sekä käyttöönotetun sovelluksen tarkistamista. `azd up` ei automaattisesti tee mallista turvallista, vaatimustenmukaista tai tuotantokelpoista.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Mikä ero?
+## ❓ Azure Developer CLI ja Azure CLI: mikä niiden ero on?
 
-Tämä on yleisin kysymys aloittelijoilta. Tässä yksinkertainen vastaus:
+Tämä on yleisin aloittelijoiden esittämä kysymys. Tässä yksinkertainen vastaus:
 
 | Ominaisuus | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Tarkoitus** | Hallita yksittäisiä Azure-resursseja | Ota käyttöön kokonaisia sovelluksia |
-| **Ajattelutapa** | Infrastruktuurikeskeinen | Sovelluskeskeinen |
+| **Käyttötarkoitus** | Yksittäisten Azure-resurssien hallinta | Kokonaisten sovellusten käyttöönotto |
+| **Lähestymistapa** | Infrastruktuurikeskeinen | Sovelluskeskeinen |
 | **Esimerkki** | `az webapp create --name myapp...` | `azd up` |
-| **Oppimiskäyrä** | Täytyy tuntea Azure-palvelut | Riittää tuntea oma sovellus |
-| **Parhaiten sopii** | DevOps, Infrastruktuuri | Kehittäjät, prototypointi |
+| **Oppimiskäyrä** | Azure-palvelut on tunnettava | Riittää, että tunnet sovelluksesi |
+| **Sopii parhaiten** | DevOps, infrastruktuuri | Kehittäjät, prototypointi |
 
 ### Yksinkertainen vertaus
 
-- **Azure CLI** on kuin olisi kaikki työkalut talon rakentamiseen - vasarat, sahat, naulat. Voit rakentaa mitä tahansa, mutta sinun täytyy ymmärtää rakentaminen.
-- **Azure Developer CLI** on kuin palkkaisit urakoitsijan - kuvailet mitä haluat, ja he hoitavat rakentamisen.
+- **Azure CLI** on kuin omistaisit kaikki talon rakentamiseen tarvittavat työkalut – vasarat, sahat ja naulat. Voit rakentaa mitä tahansa, mutta sinun on tunnettava rakentaminen.
+- **Azure Developer CLI** on kuin palkkaisit urakoitsijan: kerrot, mitä haluat, ja hän hoitaa rakentamisen.
 
-### Milloin käyttää kumpaakin
+### Milloin kumpaakin kannattaa käyttää
 
 | Tilanne | Käytä tätä |
 |----------|----------|
-| "Haluan ottaa käyttöön verkkosovellukseni nopeasti" | `azd up` |
-| "Tarvitsen vain tallennustilin luomista" | `az storage account create` |
-| "Rakennan täyden tekoälysovelluksen" | `azd init --template azure-search-openai-demo` |
-| "Tarvitsen vianmääritystä tietylle Azure-resurssille" | `az resource show` |
-| "Haluan ottaa käyttöön konfiguroidussa tuotantoympäristössäni" | Tarkista kokoonpano, käyttöoikeudet, kustannukset ja operatiiviset portit ennen `azd up --environment production` |
+| ”Haluan ottaa verkkosovellukseni nopeasti käyttöön” | `azd up` |
+| ”Tarvitsen vain tallennustilin luomiseen” | `az storage account create` |
+| ”Rakennan kokonaisen tekoälysovelluksen” | `azd init --template azure-search-openai-demo` |
+| ”Minun on selvitettävä tietyn Azure-resurssin ongelma” | `az resource show` |
+| ”Haluan ottaa sovelluksen käyttöön määrittämässäni tuotantoympäristössä” | Tarkista määritykset, käyttöoikeudet, kustannukset ja operatiiviset hyväksyntävaiheet ennen käyttöönottoa `azd up --environment production` |
 
 ### Ne toimivat yhdessä!
 
-AZD:llä ja Azure CLI:llä on erilliset todennus ja kokoonpano. Käytä `azd auth login` AZD:ssä ja `az login` silloin, kun koukku tai vianetsintäkomento nimenomaan tarvitsee Azure CLI:n. Voit käyttää molempia:
+AZD:llä ja Azure CLI:llä on erilliset todennus- ja määritysasetukset. Käytä `azd auth login` AZD:tä varten ja `az login` kun hook tai diagnostiikkakomento tarvitsee nimenomaisesti Azure CLI:tä. Voit käyttää molempia:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +118,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Löydä mallipohjat Awesome AZD:stä
+## 🌟 Etsi malleja Awesome AZD:stä
 
-Älä aloita tyhjästä! **Awesome AZD** on yhteisön kokoama valikoima valmiita otettavaksi käyttöön mallipohjia:
+Älä aloita alusta! **Awesome AZD** on yhteisön kokoelma käyttövalmiita malleja:
 
 | Resurssi | Kuvaus |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Selaa 200+ mallipohjaa yhdellä klikkauksella otettavaksi käyttöön |
-| 🔗 [**Lähetä Mallipohja**](https://github.com/Azure/awesome-azd/issues) | Osallistu oman mallipohjasi kanssa yhteisöön |
-| 🔗 [**GitHub-repositorio**](https://github.com/Azure/awesome-azd) | Tähtiä ja tutustu lähdekoodiin |
+| 🔗 [**Awesome AZD -malligalleria**](https://azure.github.io/awesome-azd/) | Selaa yli 200 mallia ja ota ne käyttöön yhdellä napsautuksella |
+| 🔗 [**Lähetä malli**](https://github.com/Azure/awesome-azd/issues) | Osallistu yhteisöön omalla mallillasi |
+| 🔗 [**GitHub-repositorio**](https://github.com/Azure/awesome-azd) | Anna tähteä ja tutustu lähdekoodiin |
 
 ### Suosittuja tekoälymalleja Awesome AZD:stä
 
-Valitse yksi mallipohja sen omaan tyhjään kansioon; alla olevat komennot ovat vaihtoehtoja. Perässä oleva `.` alustaa kyseisen kansion.
+Valitse yksi malli omaan tyhjään hakemistoonsa; alla olevat komennot ovat vaihtoehtoja. Lopussa oleva `.` alustaa kyseisen hakemiston.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +145,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Aloita 3 askeleessa
+## 🎯 Aloita kolmessa vaiheessa
 
-Ennen aloittamista varmista, että koneesi on valmis haluamaasi mallipohjaan:
+Varmista ennen aloittamista, että tietokoneesi on valmis käyttöön otettavaa mallia varten:
 
 **Windows:**
 ```powershell
@@ -159,7 +159,7 @@ Ennen aloittamista varmista, että koneesi on valmis haluamaasi mallipohjaan:
 bash ./validate-setup.sh
 ```
 
-Jos jokin vaadituista tarkastuksista epäonnistuu, korjaa se ensin ja jatka sitten pika-aloitukseen.
+Jos jokin pakollinen tarkistus epäonnistuu, korjaa ongelma ennen pika-aloituksen jatkamista.
 
 ### Vaihe 1: Asenna AZD (2 minuuttia)
 
@@ -178,7 +178,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Vaihe 2: Todennus AZD:lle
+### Vaihe 2: Todenna AZD:tä varten
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,7 +188,7 @@ az login
 azd auth login
 ```
 
-Jos et ole varma kumpaa tarvitset, seuraa täyttä asennusprosessia kohdassa [Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
+Jos et ole varma, kumpaa tarvitset, seuraa täydellistä määritysohjetta kohdassa [Asennus ja määritys](docs/chapter-01-foundation/installation.md#authentication-setup).
 
 ### Vaihe 3: Ota ensimmäinen sovelluksesi käyttöön
 
@@ -200,9 +200,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**🎉 Siinä se!** Sovelluksesi on nyt käytössä Azurella.
+**🎉 Siinä kaikki!** Sovelluksesi on nyt käytössä Azuressa.
 
-### Siivoa jäljet (älä unohda!)
+### Siivoa jäljet (Älä unohda!)
 
 ```bash
 # Remove all resources when done experimenting
@@ -211,114 +211,114 @@ azd down --force --purge
 
 ---
 
-## 📚 Kuinka käyttää tätä kurssia
+## 📚 Kurssin käyttäminen
 
-Tämä kurssi on suunniteltu **progressiiviseen oppimiseen** - aloita sieltä, missä tunnet olosi mukavaksi ja etene laajemmaksi:
+Tämä kurssi on suunniteltu **asteittain etenevää oppimista varten** – aloita sinulle sopivalta tasolta ja etene siitä:
 
 | Kokemuksesi | Aloita tästä |
 |-----------------|------------|
-| **Täysin uusi Azureen** | [Luku 1: Perusteet](#-chapter-1-foundation--quick-start) |
-| **Tuntee Azuren, uusi AZD:hen** | [Luku 1: Perusteet](#-chapter-1-foundation--quick-start) |
-| **Haluat ottaa tekoälysovelluksia käyttöön** | [Luku 2: AI-Ensimmäinen kehitys](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Haluat käytännön harjoituksen** | [🎓 Interaktiivinen työpaja](workshop/README.md) - 3-4 tunnin ohjattu harjoitus |
-| **Tarvitset tuotantomalleja** | [Luku 8: Tuotanto & Yritys](#-chapter-8-production--enterprise-patterns) |
+| **Azure on sinulle aivan uusi** | [Luku 1: Perusteet](#-chapter-1-foundation--quick-start) |
+| **Tunnet Azuren, mutta AZD on uusi** | [Luku 1: Perusteet](#-chapter-1-foundation--quick-start) |
+| **Haluat ottaa tekoälysovelluksia käyttöön** | [Luku 2: Tekoäly edellä -kehitys](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Haluat käytännön harjoittelua** | [🎓 Vuorovaikutteinen työpaja](workshop/README.md) – 3–4 tunnin ohjattu laboratorioharjoitus |
+| **Tarvitset tuotantokäytön toimintamalleja** | [Luku 8: Tuotanto ja yrityskäyttö](#-chapter-8-production--enterprise-patterns) |
 
-### Pika-aloitus
+### Nopea määritys
 
-1. **Forkkaa tämä repositorio**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+1. **Haarauta tämä repositorio**: [![GitHub-haarautukset](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
 2. **Kloonaa se**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Hanki apua**: [Azure Discord Community](https://discord.com/invite/ByRwuEEgH4)
+3. **Pyydä apua**: [Azure Discord -yhteisö](https://discord.com/invite/ByRwuEEgH4)
 
 > **Haluatko mieluummin kloonata paikallisesti?**
 
-> Tämä arkisto sisältää yli 50 kielikäännöstä, mikä lisää latauskokoa merkittävästi. Jos haluat kloonata ilman käännöksiä, käytä sparse checkout -menetelmää:
+> Tämä repositorio sisältää yli 50 kielikäännöstä, mikä kasvattaa latauskokoa huomattavasti. Jos haluat kloonata repositorion ilman käännöksiä, käytä harvaa uloskuittausta:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Tämä antaa sinulle kaiken tarvitsemasi kurssin suorittamiseen huomattavasti nopeammalla latauksella.
+> Näin saat kaiken kurssin suorittamiseen tarvittavan huomattavasti nopeammalla latauksella.
 
 
 ## Kurssin yleiskatsaus
 
-Hallitse Azure Developer CLI (azd) rakenteellisten lukujen kautta, jotka on suunniteltu asteittaiseen oppimiseen. **Erityinen painotus tekoälysovellusten käyttöönottoon Microsoft Foundryn integroinnilla.**
+Ota Azure Developer CLI haltuun (azd) etenevään oppimiseen suunniteltujen jäsenneltyjen lukujen avulla. **Erityispainotus tekoälysovellusten käyttöönotossa Microsoft Foundry -integraatiolla.**
 
 ### Miksi tämä kurssi on välttämätön nykyaikaisille kehittäjille
 
-Tekoälykuormia käyttöönotettavat kehittäjät tarvitsevat usein ohjausta:
-- Monimutkaisissa monipalveluissa tekoälyarkkitehtuureissa
-- Parhaissa tuotantokäyttöön ottamisen käytännöissä  
-- Azure AI -palveluiden integroinnissa ja määrityksissä
-- Kustannusten optimoinnissa tekoälykuormille
-- Tekoälyyn liittyvien käyttöönotto-ongelmien vianmäärityksessä
+Tekoälykuormia käyttöön ottavat kehittäjät tarvitsevat usein ohjeita seuraaviin asioihin:
+- Monimutkaiset usean palvelun tekoälyarkkitehtuurit
+- Tekoälyn tuotantokäyttöönoton parhaat käytännöt  
+- Azure AI -palveluiden integrointi ja määritys
+- Tekoälykuormien kustannusten optimointi
+- Tekoälyn käyttöönottoon liittyvien ongelmien vianmääritys
 
 ### Oppimistavoitteet
 
-Suoritettuasi tämän rakenteellisen kurssin:
-- **Hallinnoi AZD:n perusteet**: Ydinperiaatteet, asennus ja määritys
-- **Ota käyttöön tekoälysovelluksia**: Käytä AZD:tä Microsoft Foundryn palveluiden kanssa
-- **Toteuta infrastruktuuri koodina**: Hallitse Azure-resursseja Bicep-mallien avulla
-- **Vianmääritys käyttöönotossa**: Ratkaise yleisiä ongelmia ja debuggaa
-- **Optimoi tuotantoon**: Turvallisuus, skaalaus, valvonta ja kustannusten hallinta
-- **Rakenna monipalveluratkaisuja**: Käyttöönotto monimutkaisille tekoälyarkkitehtuureille
+Suorittamalla tämän jäsennellyn kurssin:
+- **Hallitset AZD:n perusteet**: Keskeiset käsitteet, asennus ja määritys
+- **Otat tekoälysovelluksia käyttöön**: Käytät AZD:tä Microsoft Foundry -palveluiden kanssa
+- **Toteutat infrastruktuurin koodina**: Hallitset Azure-resursseja Bicep-mallien avulla
+- **Selvität käyttöönoton ongelmia**: Ratkaiset yleisiä ongelmia ja virheitä
+- **Optimoit tuotantokäyttöä varten**: Tietoturva, skaalautuvuus, valvonta ja kustannusten hallinta
+- **Rakennat usean agentin ratkaisuja**: Otat käyttöön monimutkaisia tekoälyarkkitehtuureja
 
-## Ennen kuin aloitat: Tilit, pääsyt ja oletukset
+## Ennen aloittamista: tilit, käyttöoikeudet ja oletukset
 
-Ennen kuin aloitat luvusta 1, varmista, että seuraavat asiat ovat kunnossa. Asennusvaiheet tässä ohjeessa olettavat, että nämä perusteet on jo hoidettu.
+Varmista ennen luvun 1 aloittamista, että seuraavat asiat ovat kunnossa. Tämän oppaan myöhemmissä asennusohjeissa oletetaan, että nämä perusasiat on jo hoidettu.
 
-- **Azure-tilaus**: Voit käyttää olemassa olevaa tilausta työpaikaltasi tai omalta tililtäsi tai luoda [ilmaisen kokeilujakson](https://aka.ms/azurefreetrial) aloittaaksesi.
-- **Oikeudet Azure-resurssien luomiseen**: Useimmissa harjoituksissa sinun tulisi saada vähintään **Contributor**-oikeudet kohdetilaukseen tai resurssiryhmään. Jotkut luvut voivat edellyttää myös resurssiryhmien, managed identiteettien ja RBAC-määritysten luomista.
-- [**GitHub-tili**](https://github.com): Tämä on hyödyllinen repositorion haarauttamiseen, omien muutosten seurantaan sekä GitHub Codespacesin käyttöön työpajassa.
-- **Mallit suoritusedellytykset**: Jotkut mallit vaativat paikallisia työkaluja kuten Node.js, Python, Java tai Docker. Suorita asetusten tarkistus ennen aloitusta, jotta puuttuvat työkalut havaitaan ajoissa.
-- **Perustiedot komentorivistä**: Sinun ei tarvitse olla asiantuntija, mutta komentojen kuten `git clone`, `azd auth login` ja `azd up` suorittaminen pitäisi olla sujuvaa.
+- **Azure-tilaus**: Voit käyttää olemassa olevaa työtilaus- tai henkilökohtaista tiliä tai luoda [maksuttoman kokeilutilin](https://aka.ms/azurefreetrial) aloittamista varten.
+- **Oikeus luoda Azure-resursseja**: Useimpiin harjoituksiin tarvitset vähintään **Contributor-roolin** käyttöoikeuden kohdetilaukseen tai resurssiryhmään. Joissakin luvuissa voidaan olettaa myös, että pystyt luomaan resurssiryhmiä ja hallittuja identiteettejä sekä määrittämään RBAC-käyttöoikeuksia.
+- [**GitHub-tili**](https://github.com): Tästä on hyötyä repositorion haarauttamisessa, omien muutosten seuraamisessa ja GitHub Codespacesin käyttämisessä työpajassa.
+- **Mallien suoritusympäristön edellytykset**: Jotkin mallit edellyttävät paikallisia työkaluja, kuten Node.js:ää, Pythonia, Javaa tai Dockeria. Tarkista määritykset ennen aloittamista, jotta huomaat puuttuvat työkalut ajoissa.
+- **Komentorivin perusteiden tuntemus**: Sinun ei tarvitse olla asiantuntija, mutta sinun pitäisi osata suorittaa komentoja, kuten `git clone`, `azd auth login`, ja `azd up`.
 
-> **Työskenteletkö yritystilausessa?**
-> Jos Azure-ympäristösi hallitaan ylläpitäjän toimesta, varmista etukäteen, että voit ottaa käyttöön resursseja siinä tilauksessa tai resurssiryhmässä, jota aiot käyttää. Jos et, pyydä hiekkalaatikkotilausta tai Contributor-oikeuksia ennen aloitusta.
+> **Yritystilausten käyttäminen?**
+> Jos Azure-ympäristöäsi hallinnoi järjestelmänvalvoja, varmista etukäteen, että voit ottaa resursseja käyttöön tilauksessa tai resurssiryhmässä, jota aiot käyttää. Jos et voi, pyydä testiympäristön tilausta tai Contributor-käyttöoikeutta ennen aloittamista.
 
-> **Uusi Azure-käyttäjä?**
-> Aloita omalla Azure-kokeilutilauksellasi tai pay-as-you-go -tilauksella osoitteessa https://aka.ms/azurefreetrial, jotta voit suorittaa harjoitukset alusta loppuun odottelematta organisaatiotasoisia hyväksyntöjä.
+> **Oletko uusi Azure-käyttäjä??**
+> Aloita omalla Azure-kokeilu- tai käytön mukaan laskutettavalla tilauksellasi osoitteessa https://aka.ms/azurefreetrial niin voit suorittaa harjoitukset alusta loppuun odottamatta vuokraajatason hyväksyntöjä.
 
-## 🗺️ Kurssikartta: Nopea navigointi lukujen mukaan
+## 🗺️ Kurssikartta: lukujen pikaopas
 
-Jokaisella luvulla on oma README-tiedosto oppimistavoitteineen, pika-aloituksineen ja harjoituksineen:
+Jokaisella luvulla on oma README-tiedosto, jossa on oppimistavoitteet, pika-aloitusohjeet ja harjoitukset:
 
 | Luku | Aihe | Oppitunnit | Kesto | Vaativuus |
 |---------|-------|---------|----------|------------|
-| **[Luku 1: Perusta](docs/chapter-01-foundation/README.md)** | Aloittaminen | [AZD:n perusteet](docs/chapter-01-foundation/azd-basics.md) &#124; [Asennus](docs/chapter-01-foundation/installation.md) &#124; [Ensimmäinen projekti](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Luku 2: Tekoälyn kehitys](docs/chapter-02-ai-development/README.md)** | AI-Ensisijaiset sovellukset | [Foundryn integrointi](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Tekoälyagentit](docs/chapter-02-ai-development/agents.md) &#124; [Mallien käyttöönotto](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Työpaja](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 h | ⭐⭐ |
-| **[Luku 3: Määritys](docs/chapter-03-configuration/README.md)** | Auth & Turvallisuus | [Määritys](docs/chapter-03-configuration/configuration.md) &#124; [Auth & Turvallisuus](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Luku 4: Infrastruktuuri](docs/chapter-04-infrastructure/README.md)** | IaC & Käyttöönotto | [Käyttöönotto-opas](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Valmistelu](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 h | ⭐⭐⭐ |
-| **[Luku 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | Tekoälyagenttiratkaisut | [Vähittäiskaupan skenaario](examples/retail-scenario.md) &#124; [Orkestrointimallit](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 h | ⭐⭐⭐⭐ |
-| **[Luku 6: Ennen käyttöönottoa](docs/chapter-06-pre-deployment/README.md)** | Suunnittelu & validointi | [Ennen lento-tarkistukset](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapsiteetin suunnittelu](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-valinta](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 h | ⭐⭐ |
-| **[Luku 7: Vianmääritys](docs/chapter-07-troubleshooting/README.md)** | Debug & Korjaus | [Yleiset ongelmat](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debuggaus](docs/chapter-07-troubleshooting/debugging.md) &#124; [Tekoälyongelmat](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 h | ⭐⭐ |
-| **[Luku 8: Tuotanto](docs/chapter-08-production/README.md)** | Yritysmallit | [Tuotantokäytännöt](docs/chapter-08-production/production-ai-practices.md) | 2-3 h | ⭐⭐⭐⭐ |
-| **[🎓 Työpaja](workshop/README.md)** | Käytännön työpaja | [Johdanto](workshop/docs/instructions/0-Introduction.md) &#124; [Valinta](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validointi](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Purku](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Määritys](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Muokattavuus](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Purkutoimet](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Yhteenveto](workshop/docs/instructions/7-Wrap-up.md) | 3-4 h | ⭐⭐ |
+| **[Luku 1: Perusteet](docs/chapter-01-foundation/README.md)** | Aloittaminen | [AZD:n perusteet](docs/chapter-01-foundation/azd-basics.md) &#124; [Asennus](docs/chapter-01-foundation/installation.md) &#124; [Ensimmäinen projekti](docs/chapter-01-foundation/first-project.md) | 30–45 min | ⭐ |
+| **[Luku 2: Tekoälyn kehittäminen](docs/chapter-02-ai-development/README.md)** | Tekoäly ensin -sovellukset | [Foundry-integraatio](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Tekoälyagentit](docs/chapter-02-ai-development/agents.md) &#124; [Mallin käyttöönotto](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Työpaja](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 tuntia | ⭐⭐ |
+| **[Luku 3: Määritys](docs/chapter-03-configuration/README.md)** | Todennus ja tietoturva | [Määritys](docs/chapter-03-configuration/configuration.md) &#124; [Todennus ja tietoturva](docs/chapter-03-configuration/authsecurity.md) | 45–60 min | ⭐⭐ |
+| **[Luku 4: Infrastruktuuri](docs/chapter-04-infrastructure/README.md)** | IaC ja käyttöönotto | [Käyttöönotto-opas](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Resurssien valmistelu](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 tuntia | ⭐⭐⭐ |
+| **[Luku 5: Useita agentteja](docs/chapter-05-multi-agent/README.md)** | Tekoälyagenttiratkaisut | [Vähittäiskaupan esimerkki](examples/retail-scenario.md) &#124; [Koordinointimallit](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 tuntia | ⭐⭐⭐⭐ |
+| **[Luku 6: Käyttöönottoa edeltävät valmistelut](docs/chapter-06-pre-deployment/README.md)** | Suunnittelu ja validointi | [Ennakkotarkistukset](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapasiteetin suunnittelu](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-valinta](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 tunti | ⭐⭐ |
+| **[Luku 7: Vianmääritys](docs/chapter-07-troubleshooting/README.md)** | Virheiden selvitys ja korjaus | [Yleiset ongelmat](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Virheiden selvitys](docs/chapter-07-troubleshooting/debugging.md) &#124; [Tekoälyyn liittyvät ongelmat](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 tuntia | ⭐⭐ |
+| **[Luku 8: Tuotantokäyttö](docs/chapter-08-production/README.md)** | Yrityskäytön mallit | [Tuotantokäytännöt](docs/chapter-08-production/production-ai-practices.md) | 2–3 tuntia | ⭐⭐⭐⭐ |
+| **[🎓 Työpaja](workshop/README.md)** | Käytännön harjoitus | [Johdanto](workshop/docs/instructions/0-Introduction.md) &#124; [Valinta](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validointi](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Purku](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Määritys](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Mukauttaminen](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Resurssien poistaminen](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Yhteenveto](workshop/docs/instructions/7-Wrap-up.md) | 3–4 tuntia | ⭐⭐ |
 
-**Kurssin kokonaiskesto:** ~10-14 tuntia | **Taitotaso:** Aloittelija → Tuotantovalmius
+**Kurssin kokonaiskesto:** ~10–14 tuntia | **Taitojen kehittyminen:** Aloittelijasta tuotantovalmiiksi
 
 ---
 
 ## 📚 Oppimisluvut
 
-*Valitse oppimispolkusi kokemus- ja tavoitetasosi mukaan*
+*Valitse oppimispolkusi kokemustasosi ja tavoitteidesi mukaan*
 
-### 🚀 Luku 1: Perusta & pika-aloitus
-**Esivaatimukset**: Azure-tilaus, perustiedot komentorivistä  
-**Kesto**: 30-45 minuuttia  
+### 🚀 Luku 1: Perusteet ja pika-aloitus
+**Edellytykset**: Azure-tilaus, komentorivin perusteiden tuntemus  
+**Kesto**: 30–45 minuuttia  
 **Vaativuus**: ⭐
 
 #### Mitä opit
-- Azure Developer CLI:n perusteet
-- AZD:n asentaminen alustallesi
+- Azure Developer CLI:n perusteiden ymmärtäminen
+- AZD:n asentaminen omalle alustallesi
 - Ensimmäinen onnistunut käyttöönotto
 
-#### Oppimateriaalit
+#### Oppimisresurssit
 - **🎯 Aloita tästä**: [Mikä on Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teoria**: [AZD:n perusteet](docs/chapter-01-foundation/azd-basics.md) - Keskeiset käsitteet ja termit
-- **⚙️ Asetukset**: [Asennus & asetukset](docs/chapter-01-foundation/installation.md) - Alustakohtaiset ohjeet
-- **🛠️ Käytännön harjoitus**: [Ensimmäinen projektisi](docs/chapter-01-foundation/first-project.md) - Askel askeleelta opas
-- **📋 Pikaviite**: [Komentojen pikaopas](resources/cheat-sheet.md)
+- **📖 Teoria**: [AZD:n perusteet](docs/chapter-01-foundation/azd-basics.md) - Keskeiset käsitteet ja terminologia
+- **⚙️ Määritys**: [Asennus ja määritys](docs/chapter-01-foundation/installation.md) - Alustakohtaiset oppaat
+- **🛠️ Käytännön harjoittelu**: [Ensimmäinen projektisi](docs/chapter-01-foundation/first-project.md) - Vaiheittainen opas
+- **📋 Pikaopas**: [Komentojen pikaopas](resources/cheat-sheet.md)
 
 #### Käytännön harjoitukset
 ```bash
@@ -330,9 +330,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**💡 Luvun tulos**: Ota onnistuneesti käyttöön yksinkertainen web-sovellus Azureen AZD:n avulla
+**💡 Luvun tulos**: Otat yksinkertaisen verkkosovelluksen onnistuneesti käyttöön Azuressa AZD:n avulla
 
-**✅ Onnistumisen mittari:**
+**✅ Onnistumisen validointi:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
@@ -343,29 +343,29 @@ azd show                # Displays running app URL
 azd down --force --purge  # Cleans up resources
 ```
 
-**📊 Aika**: 30-45 minuuttia  
-**📈 Taitotaso suorituksen jälkeen:** Osaa ottaa käyttöön perussovelluksia itsenäisesti
+**📊 Ajankäyttö:** 30–45 minuuttia  
+**📈 Taitotaso luvun jälkeen:** Pystyt ottamaan perussovelluksia käyttöön itsenäisesti
 
 ---
 
-### 🤖 Luku 2: AI-ensimmäinen kehitys (suositellaan tekoälykehittäjille)
-**Esivaatimukset**: Luku 1 suoritettu  
-**Kesto**: 1-2 tuntia  
+### 🤖 Luku 2: Tekoäly ensin -kehittäminen (Suositellaan tekoälykehittäjille)
+**Edellytykset**: Luku 1 suoritettu  
+**Kesto**: 1–2 tuntia  
 **Vaativuus**: ⭐⭐
 
 #### Mitä opit
-- Microsoft Foundryn integrointi AZD:n kanssa
-- Tekoälyllä tehostettujen sovellusten käyttöönotto
-- AI-palveluiden määritysten ymmärtäminen
+- Microsoft Foundry -integraatio AZD:hen
+- Tekoälypohjaisten sovellusten käyttöönotto
+- Tekoälypalveluiden määritysten ymmärtäminen
 
-#### Oppimateriaalit
-- **🎯 Aloita tästä**: [Microsoft Foundryn integrointi](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI-agentit**: [AI-agenttien opas](docs/chapter-02-ai-development/agents.md) - Älykkäiden agenttien käyttöönotto AZD:llä
-- **📖 Mallit**: [AI-mallien käyttöönotto](docs/chapter-02-ai-development/ai-model-deployment.md) - AI-mallien käyttöönotto ja hallinta
-- **🛠️ Työpaja**: [AI-työpajaluokka](docs/chapter-02-ai-development/ai-workshop-lab.md) - Tee AI-ratkaisuistasi AZD-valmiita
-- **🎥 Interaktiivinen opas**: [Työpajamateriaalit](workshop/README.md) - Selainpohjaista oppimista MkDocsin * DevContainer-ympäristössä
-- **📋 Mallipohjat**: [Microsoft Foundryn mallit](#featured-microsoft-foundry-templates)
-- **📝 Esimerkit**: [AZD:n käyttöönottoesimerkit](examples/README.md)
+#### Oppimisresurssit
+- **🎯 Aloita tästä**: [Microsoft Foundry -integraatio](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 Tekoälyagentit**: [Tekoälyagenttien opas](docs/chapter-02-ai-development/agents.md) - Ota älykkäitä agentteja käyttöön AZD:n avulla
+- **📖 Mallit**: [Tekoälymallien käyttöönotto](docs/chapter-02-ai-development/ai-model-deployment.md) - Ota tekoälymalleja käyttöön ja hallitse niitä
+- **🛠️ Työpaja**: [Tekoälyn työpajaharjoitus](docs/chapter-02-ai-development/ai-workshop-lab.md) - Valmistele tekoälyratkaisusi AZD-käyttöä varten
+- **🎥 Vuorovaikutteinen opas**: [Työpajan materiaalit](workshop/README.md) - Selainpohjaista oppimista MkDocsin avulla * DevContainer-ympäristö
+- **📋 Mallit**: [Microsoft Foundry -mallit](#featured-microsoft-foundry-templates)
+- **📝 Esimerkit**: [AZD-käyttöönott esimerkit](examples/README.md)
 
 #### Käytännön harjoitukset
 ```bash
@@ -378,9 +378,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Luvun tulos**: Käyttöönotto ja määritys tekoälyä hyödyntävälle chat-sovellukselle RAG-ominaisuuksilla
+**💡 Luvun tulos**: Otat käyttöön ja määrität tekoälypohjaisen chat-sovelluksen, jossa on RAG-toimintoja
 
-**✅ Onnistumisen mittari:**
+**✅ Onnistumisen validointi:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,33 +392,33 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Aika**: 1-2 tuntia  
-**📈 Taitotaso suorituksen jälkeen:** Osaa ottaa käyttöön tekoälyoppimissovelluksia ja tunnistaa lisävaatimuksia tuotantovalmiuteen
-**💰 Kustannusten ymmärrys:** Ymmärrys 80–150 $/kk kehityskustannuksista ja 300–3500 $/kk tuotantokustannuksista
+**📊 Ajankäyttö:** 1–2 tuntia  
+**📈 Taitotaso luvun jälkeen:** Pystyt ottamaan käyttöön tekoälypohjaisia oppimissovelluksia ja tunnistamaan niiden tuotantovalmiuden lisävaatimukset
+**💰 Kustannustietoisuus:** Ymmärrä $80-150/kuukauden kehityskustannukset, $300-3500/kuukauden tuotantokustannukset
 
-#### 💰 Kustannusnäkökohtia tekoälyn käyttöönotolle
+#### 💰 Tekoälyn käyttöönoton kustannukset
 
-**Kehitysympäristö (arvioitu 80-150 $/kk):**
-- Microsoft Foundryn mallit (Pay-as-you-go): 0-50 $/kk (token-käytön mukaan)
-- AI Search (Perustaso): 75 $/kk
-- Container Apps (Kulutuksen mukaan): 0-20 $/kk
-- Tallennustila (Standardi): 1-5 $/kk
+**Kehitysympäristö (Arvioitu $80-150/kuukaudessa):**
+- Microsoft Foundry -mallit (Käytön mukaan laskutettava): $0-50/kuukaudessa (tokenien käytön mukaan)
+- AI Search (Perustaso): $75/kuukaudessa
+- Container Apps (Kulutuspohjainen): $0-20/kuukaudessa
+- Tallennustila (Vakio): $1-5/kuukaudessa
 
-**Tuotantoympäristö (arvioitu 300-3 500+ $/kk):**
-- Microsoft Foundryn mallit (PTU tasainen suorituskyky): 3000+ $/kk TAI pay-as-you-go suurella volyymillä
-- AI Search (Standarditaso): 250 $/kk
-- Container Apps (Oma): 50-100 $/kk
-- Application Insights: 5-50 $/kk
-- Tallennustila (Premium): 10-50 $/kk
+**Tuotantoympäristö (Arvioitu $300-3,500+/kuukaudessa):**
+- Microsoft Foundry -mallit (PTU tasaisen suorituskyvyn varmistamiseksi): $3,000+/kuukaudessa TAI käytön mukaan laskutettava, kun käyttö on runsasta
+- AI Search (Vakiotaso): $250/kuukaudessa
+- Container Apps (Dedikoitu): $50-100/kuukaudessa
+- Application Insights: $5-50/kuukaudessa
+- Tallennustila (Premium): $10-50/kuukaudessa
 
-**💡 Kustannusten optimointivinkit:**
-- Tarkista mallin inferenssihinnoittelu ja tilikohtaiset krediitit; Azure OpenAI ei sisällä yleistä 50 000 tokenin ilmaista kuukausittaista kiintiötä
-- Suorita `azd down` poistaaksesi resurssit, kun niitä ei enää tarvita, valittua ympäristöä tarkasteltuasi
-- Aloita kulutukseen perustuvalla laskutuksella, päivitä PTU:hun vain tuotannossa
-- Käytä `azd provision --preview` tarkistaaksesi suunnitellun infrastruktuurin ja hinnoitellaksesi resurssit Azure Pricing Calculatorissa
-- Ota käyttöön automaattinen skaalaus: maksa vain todellisesta käytöstä
+**💡 Vinkkejä kustannusten optimointiin:**
+- Tarkista mallien päättelyhinnoittelu ja tilikohtaiset hyvitykset; Azure OpenAI ei sisällä kaikille yhteistä 50 000 tokenin kuukausittaista maksutonta käyttömäärää
+- Suorita `azd down` resurssien poistamiseksi, kun niitä ei enää tarvita, tarkistettuasi ensin valitun ympäristön
+- Aloita käytön mukaan laskutettavalla mallilla ja siirry PTU-malliin vasta tuotantokäytössä
+- Käytä `azd provision --preview` suunnitellun infrastruktuurin tarkasteluun ja hinnoittele sitten syntyvät resurssit Azure-hinnoittelulaskurilla
+- Ota automaattinen skaalaus käyttöön: maksat vain todellisesta käytöstä
 
-**Kustannusten seuranta:**
+**Kustannusten valvonta:**
 ```bash
 # Inspect planned resources (this does not calculate prices)
 azd provision --preview
@@ -429,68 +429,68 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Luku 3: Määritys & todennus
-**Esivaatimukset**: Luku 1 suoritettu  
-**Kesto**: 45-60 minuuttia  
+### ⚙️ Luku 3: Määritys ja todennus
+**Edellytykset**: Luku 1 suoritettu  
+**Kesto**: 45–60 minuuttia  
 **Vaativuus**: ⭐⭐
 
 #### Mitä opit
-- Ympäristön määritys ja hallinta
-- Todennus ja turvallisuus parhaat käytännöt
-- Resurssien nimeäminen ja järjestäminen
+- Ympäristöjen määritys ja hallinta
+- Todennuksen ja tietoturvan parhaat käytännöt
+- Resurssien nimeäminen ja organisointi
 
-#### Oppimateriaalit
-- **📖 Määritys**: [Määritysopas](docs/chapter-03-configuration/configuration.md) - Ympäristön asettaminen
-- **🔐 Turvallisuus**: [Todennusmallit ja managed identity](docs/chapter-03-configuration/authsecurity.md) - Todennusmallit
-- **📝 Esimerkit**: [Tietokantasovellus-esimerkki](examples/database-app/README.md) - AZD:n tietokantaesimerkit
+#### Oppimisresurssit
+- **📖 Määritys**: [Määritysopas](docs/chapter-03-configuration/configuration.md) - Ympäristön määritys
+- **🔐 Tietoturva**: [Todennusmallit ja hallittu identiteetti](docs/chapter-03-configuration/authsecurity.md) - Todennusmallit
+- **📝 Esimerkit**: [Tietokantasovellusesimerkki](examples/database-app/README.md) - AZD-tietokantaesimerkit
 
 #### Käytännön harjoitukset
-- Määritä useita ympäristöjä (kehitys, esikatselu, tuotanto)
-- Ota käyttöön managed identity -todennus
-- Toteuta ympäristökohtaiset määritykset
+- Useiden ympäristöjen määrittäminen (kehitys, testaus, tuotanto)
+- Hallittuun identiteettiin perustuvan todennuksen määrittäminen
+- Ympäristökohtaisten määritysten toteuttaminen
 
-**💡 Luvun tulos**: Hallitse useita ympäristöjä oikealla todennuksella ja turvallisuudella
+**💡 Luvun tulos**: Hallitset useita ympäristöjä asianmukaisella todennuksella ja tietoturvalla
 
 ---
 
-### 🏗️ Luku 4: Infrastrukturkoodi ja käyttöönotto
-**Esivaatimukset**: Lukujen 1–3 suorittaminen  
-**Kesto**: 1-1,5 tuntia  
+### 🏗️ Luku 4: Infrastruktuuri koodina ja käyttöönotto
+**Edellytykset**: Luvut 1–3 suoritettu  
+**Kesto**: 1–1,5 tuntia  
 **Vaativuus**: ⭐⭐⭐
 
 #### Mitä opit
-- Edistyneet käyttöönoton mallit
-- Infrastruktuuri koodina Bicep:llä
+- Kehittyneet käyttöönottomallit
+- Infrastruktuuri koodina Bicepin avulla
 - Resurssien valmistelustrategiat
 
-#### Oppimateriaalit
-- **📖 Käyttöönotto**: [Käyttöönotto-opas](docs/chapter-04-infrastructure/deployment-guide.md) - Täydelliset työnkulut
-- **🏗️ Valmistelu**: [Resurssien valmistelu](docs/chapter-04-infrastructure/provisioning.md) - Azure-resurssien hallinta
-- **📝 Esimerkit**: [Container App -esimerkki](../../examples/container-app) - Säilöön pakatut käyttöönotot
+#### Oppimisresurssit
+- **📖 Käyttöönotto**: [Käyttöönotto-opas](docs/chapter-04-infrastructure/deployment-guide.md) - Kattavat työnkulut
+- **🏗️ Resurssien valmistelu**: [Resurssien valmistelu](docs/chapter-04-infrastructure/provisioning.md) - Azure-resurssien hallinta
+- **📝 Esimerkit**: [Container App -esimerkki](../../examples/container-app) - Kontitettujen sovellusten käyttöönotot
 
 #### Käytännön harjoitukset
-- Luo mukautettuja Bicep-malleja
-- Käyttöönotto monipalvelusovelluksille
-- Toteuta blue-green -käyttöönoton strategiat
+- Mukautettujen Bicep-mallien luominen
+- Usean palvelun sovellusten käyttöönotto
+- Sinivihreiden käyttöönottostrategioiden toteuttaminen
 
-**💡 Luvun tulos**: Ota käyttöön monimutkaisia monipalvelusovelluksia käyttäen mukautettuja infrastruktuurimalleja
+**💡 Luvun tulos**: Otat käyttöön monimutkaisia usean palvelun sovelluksia mukautetuilla infrastruktuurimalleilla
 
 ---
 
-### 🎯 Luku 5: Moniagenttiset tekoälyratkaisut (edistynyt)
-**Esivaatimukset**: Lukujen 1–2 suorittaminen  
-**Kesto**: 2-3 tuntia  
+### 🎯 Luku 5: Usean agentin tekoälyratkaisut (Edistynyt)
+**Edellytykset**: Luvut 1–2 suoritettu  
+**Kesto**: 2–3 tuntia  
 **Vaativuus**: ⭐⭐⭐⭐
 
 #### Mitä opit
-- Moniagenttien arkkitehtuurimallit
+- Usean agentin arkkitehtuurimallit
 - Agenttien orkestrointi ja koordinointi
 - Tuotantovalmiit tekoälyn käyttöönotot
 
-#### Oppimateriaalit
-- **🤖 Esitelty malli**: [Vähittäiskaupan moniagenttiratkaisu](examples/retail-scenario.md) - Arkkitehtuurin luonnos, ei kokonainen sovellus
-- **🛠️ ARM-mallit**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastruktuurin runko; tarkista vaatimukset ja puuttuvat sovelluskomponentit
-- **📖 Arkkitehtuuri**: [Moniagenttikoordinaatiomallit](docs/chapter-06-pre-deployment/coordination-patterns.md) - Mallit
+#### Oppimisresurssit
+- **🤖 Suositeltu suunnitteluratkaisu**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Arkkitehtuurin pohjapiirros, ei valmis sovellus
+- **🛠ARM-mallit**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastruktuurin runko; tarkista edellytykset ja puuttuvat sovelluskomponentit
+- **📖 Arkkitehtuuri**: [Moniagenttikoordinoinnin mallit](docs/chapter-06-pre-deployment/coordination-patterns.md) - Mallit
 
 #### Käytännön harjoitukset
 ```bash
@@ -502,112 +502,112 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Luvun tulos**: Ymmärrä moniagenttisuunnittelu ja tunnista toteutukseen, validointiin ja operointiin liittyvät työt infrastruktuurin rungon lisäksi
+**💡 Luvun tavoite**: Ymmärrä moniagenttisuunnittelu ja tunnista infrastruktuurin rungon lisäksi tarvittavat toteutus-, validointi- ja käyttöönottotyöt
 
 ---
 
-### 🔍 Luku 6: Ennakko-vahvistus ja suunnittelu
-**Esivaatimukset**: Luku 4 suoritettu  
+### 🔍 Luku 6: Käyttöönottoa edeltävä validointi ja suunnittelu
+**Edellytykset**: Luku 4 suoritettu  
 **Kesto**: 1 tunti  
 **Vaativuus**: ⭐⭐
 
 #### Mitä opit
-- Kapasiteettisuunnittelu ja resurssien validointi
+- Kapasiteetin suunnittelu ja resurssien validointi
 - SKU-valintastrategiat
-- Ennakko-tarkistukset ja automaatio
+- Käyttöönottoa edeltävät tarkistukset ja automatisointi
 
 #### Oppimateriaalit
-- **📊 Suunnittelu**: [Kapasiteettisuunnittelu](docs/chapter-06-pre-deployment/capacity-planning.md) - Resurssien validointi
+- **📊 Suunnittelu**: [Kapasiteetin suunnittelu](docs/chapter-06-pre-deployment/capacity-planning.md) - Resurssien validointi
 - **💰 Valinta**: [SKU-valinta](docs/chapter-06-pre-deployment/sku-selection.md) - Kustannustehokkaat valinnat
-- **✅ Vahvistus**: [Ennakko-tarkistukset](docs/chapter-06-pre-deployment/preflight-checks.md) - Automaattiset skriptit
+- **✅ Validointi**: [Käyttöönottoa edeltävät tarkistukset](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatisoidut komentosarjat
 
 #### Käytännön harjoitukset
-- Suorita kapasiteetin validointiskriptit
-- Optimoi SKU-valinnat kustannusten mukaan
-- Toteuta automatisoidut ennakko-tarkistukset
+- Suorita kapasiteetin validointikomentosarjat
+- Optimoi SKU-valinnat kustannusten perusteella
+- Toteuta automatisoidut käyttöönottoa edeltävät tarkistukset
 
-**💡 Luvun tulos**: Vahvista ja optimoi käyttöönotot ennen toteutusta
+**💡 Luvun tavoite**: Validoi ja optimoi käyttöönotot ennen niiden suorittamista
 
 ---
 
-### 🚨 Luku 7: Vianetsintä ja virheenkorjaus
-**Esivaatimukset**: Mikä tahansa käyttöönoton luku suoritettu  
-**Kesto**: 1-1,5 tuntia  
+### 🚨 Luku 7: Vianmääritys ja virheenkorjaus
+**Edellytykset**: Mikä tahansa käyttöönottoluku suoritettu  
+**Kesto**: 1–1,5 tuntia  
 **Vaativuus**: ⭐⭐
 
 #### Mitä opit
-- Järjestelmälliset virheenkorjausmenetelmät
+- Järjestelmälliset vianmääritysmenetelmät
 - Yleiset ongelmat ja ratkaisut
-- AI:n erityiset vianetsinnät
+- Tekoälyyn liittyvien ongelmien vianmääritys
 
 #### Oppimateriaalit
 - **🔧 Yleiset ongelmat**: [Yleiset ongelmat](docs/chapter-07-troubleshooting/common-issues.md) - Usein kysytyt kysymykset ja ratkaisut
-- **🕵️ Virheenkorjaus**: [Virheenkorjausopas](docs/chapter-07-troubleshooting/debugging.md) - Askel askeleelta -strategiat
-- **🤖 AI-ongelmat**: [AI:n erityiset vianetsinnät](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - AI-palvelujen ongelmat
+- **🕵Vianmääritys**: [Vianmääritysopas](docs/chapter-07-troubleshooting/debugging.md) - Vaiheittaiset strategiat
+- **🤖 Tekoälyongelmat**: [Tekoälyyn liittyvien ongelmien vianmääritys](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Tekoälypalvelujen ongelmat
 
 #### Käytännön harjoitukset
-- Diagnosoi käyttöönoton epäonnistumiset
-- Ratkaise tunnistautumisongelmat
-- Virheenkorjaa AI-palvelun yhteysongelmat
+- Diagnosoi käyttöönottojen virheet
+- Ratkaise todennukseen liittyvät ongelmat
+- Selvitä tekoälypalvelujen yhteysongelmat
 
-**💡 Luvun tulos**: Diagnosoi ja ratkaise yleisimmät käyttöönotto-ongelmat itsenäisesti
+**💡 Luvun tavoite**: Diagnosoi ja ratkaise yleisiä käyttöönotto-ongelmia itsenäisesti
 
 ---
 
-### 🏢 Luku 8: Tuotanto- ja yritysmallit
-**Esivaatimukset**: Luvut 1-4 suoritettu  
-**Kesto**: 2-3 tuntia  
+### 🏢 Luku 8: Tuotanto- ja yritysympäristöjen mallit
+**Edellytykset**: Luvut 1–4 suoritettu  
+**Kesto**: 2–3 tuntia  
 **Vaativuus**: ⭐⭐⭐⭐
 
 #### Mitä opit
 - Tuotantokäyttöönoton strategiat
-- Yritysturvallisuusmallit
+- Yritysympäristöjen tietoturvamallit
 - Valvonta ja kustannusten optimointi
 
 #### Oppimateriaalit
-- **🏭 Tuotanto**: [Tuotannon AI parhaat käytännöt](docs/chapter-08-production/production-ai-practices.md) - Yritysmallit
+- **🏭 Tuotanto**: [Tekoälyn tuotantokäytön parhaat käytännöt](docs/chapter-08-production/production-ai-practices.md) - Yritysympäristöjen mallit
 - **📝 Esimerkit**: [Mikropalveluesimerkki](../../examples/microservices) - Monimutkaiset arkkitehtuurit
-- **📊 Valvonta**: [Application Insights -integraatio](docs/chapter-06-pre-deployment/application-insights.md) - Valvonta
+- **📊 Valvonta**: [Application Insights -integrointi](docs/chapter-06-pre-deployment/application-insights.md) - Valvonta
 
 #### Käytännön harjoitukset
-- Toteuta yritysturvallisuusmallit
+- Toteuta yritysympäristöjen tietoturvamallit
 - Ota käyttöön kattava valvonta
-- Käytä tuotantoon asianmukaisella hallinnalla
+- Ota sovellus käyttöön tuotannossa asianmukaisen hallinnan kanssa
 
-**💡 Luvun tulos**: Ota käyttöön yritysvalmiit sovellukset täysillä tuotantokyvykkyyksillä
+**💡 Luvun tavoite**: Ota käyttöön yrityskäyttöön valmiita sovelluksia, joissa on kattavat tuotantovalmiudet
 
 ---
 
-## 🎓 Työpajan yleiskatsaus: Käytännön oppimiskokemus
+## 🎓 Työpajan yleiskatsaus: Käytännönläheinen oppimiskokemus
 
-> **⚠️ TYÖPAJAN TILA: Aktiivinen kehitys**  
-> Työpajan materiaalit ovat parhaillaan kehityksessä ja hiomisessa. Perusmoduulit toimivat, mutta jotkin edistyneet osiot ovat keskeneräisiä. Työskentelemme aktiivisesti sisällön loppuunsaattamiseksi. [Seuraa edistymistä →](workshop/README.md)
+> **⚠Työpajan tila: Aktiivinen kehitystyö**  
+> Työpajan materiaaleja kehitetään ja viimeistellään parhaillaan. Keskeiset moduulit toimivat, mutta osa edistyneistä osuuksista on keskeneräisiä. Työskentelemme aktiivisesti kaiken sisällön täydentämiseksi. [Seuraa edistymistä →](workshop/README.md)
 
 ### Interaktiiviset työpajamateriaalit
-**Kattavaa käytännön oppimista selaimessa toimivilla työkaluilla ja ohjatuilla harjoituksilla**
+**Kattavaa käytännön oppimista selainpohjaisilla työkaluilla ja ohjatuilla harjoituksilla**
 
-Työpajamateriaalimme tarjoavat rakenteellisen, interaktiivisen oppimiskokemuksen, joka täydentää yllä olevaa lukukohtaista opetussuunnitelmaa. Työpaja on suunniteltu sekä itsenäiseen opiskeluun että ohjattuihin istuntoihin.
+Työpajamateriaalimme tarjoavat jäsennellyn ja vuorovaikutteisen oppimiskokemuksen, joka täydentää yllä olevaa lukuihin perustuvaa opetuskokonaisuutta. Työpaja sopii sekä omaan tahtiin opiskeluun että opettajan ohjaamiin oppitunteihin.
 
 #### 🛠️ Työpajan ominaisuudet
-- **Selaimessa toimiva käyttöliittymä**: Täydellinen MkDocs-pohjainen työpaja haku-, kopiointi- ja teematoiminnoilla
-- **GitHub Codespaces -integraatio**: Yhden napsautuksen kehitysympäristön käyttöönotto
-- **Rakenneoppimispolku**: 8-moduulinen ohjattu harjoitus (3-4 tuntia kokonaiskesto)
-- **Jatkuva menetelmä**: Johdanto → Valinta → Validointi → Purku → Konfigurointi → Mukautus → Purku → Yhteenveto
-- **Interaktiivinen DevContainer-ympäristö**: Esikonfiguroidut työkalut ja riippuvuudet
+- **Selainpohjainen käyttöliittymä**: Täydellinen MkDocs-pohjainen työpaja, jossa on haku-, kopiointi- ja teematoiminnot
+- **GitHub Codespaces -integrointi**: Kehitysympäristön määritys yhdellä napsautuksella
+- **Jäsennelty oppimispolku**: 8 moduulin ohjatut harjoitukset (Yhteensä 3–4 tuntia)
+- **Vaiheittainen menetelmä**: Johdanto → Valinta → Validointi → Rakenteen purkaminen → Määritys → Mukauttaminen → Resurssien purkaminen → Yhteenveto
+- **Vuorovaikutteinen DevContainer-ympäristö**: Valmiiksi määritetyt työkalut ja riippuvuudet
 
 #### 📚 Työpajan moduulirakenne
-Työpaja noudattaa **8-moduulista jatkuvaa menetelmää**, joka vie sinut löytämisestä käyttöönoton hallintaan:
+Työpajassa noudatetaan **8 moduulin vaiheittaista menetelmää** joka johdattaa tutustumisesta käyttöönoton hallintaan:
 
 | Moduuli | Aihe | Mitä teet | Kesto |
-|--------|-------|-----------|-------|
-| **0. Johdanto** | Työpajan yleiskatsaus | Ymmärrä oppimistavoitteet, vaatimukset ja työpajan rakenne | 15 min |
-| **1. Valinta** | Mallin löytäminen | Tutustu AZD-malleihin ja valitse oikea AI-malli skenaariosi mukaan | 20 min |
-| **2. Validointi** | Käyttöönotto & tarkistus | Ota malli käyttöön `azd up` avulla ja vahvista infrastruktuurin toimivuus | 30 min |
-| **3. Purku** | Rakenne ymmärrettäväksi | Käytä GitHub Copilotia tutkiaksesi mallin arkkitehtuuria, Bicep-tiedostoja ja koodin organisointia | 30 min |
-| **4. Konfigurointi** | azure.yaml syväluotaus | Hallitse `azure.yaml` -konfigurointia, elinkaarikoukkuja ja ympäristömuuttujia | 30 min |
-| **5. Mukautus** | Tee siitä oma | Ota käyttöön AI-haku, jäljitys, arviointi ja mukauta skenaariosi mukaan | 45 min |
-| **6. Purku** | Siivous | Resurssien turvallinen purku käyttämällä `azd down --purge` | 15 min |
-| **7. Yhteenveto** | Seuraavat askeleet | Tarkastele saavutuksia, keskeisiä käsitteitä ja jatka oppimisprosessia | 15 min |
+|--------|-------|----------------|----------|
+| **0. Johdanto** | Työpajan yleiskatsaus | Tutustu oppimistavoitteisiin, edellytyksiin ja työpajan rakenteeseen | 15 min |
+| **1. Valinta** | Mallien etsiminen | Tutustu AZD-malleihin ja valitse tilanteeseesi sopiva tekoälymalli | 20 min |
+| **2. Validointi** | Käyttöönotto ja tarkistus | Ota malli käyttöön komennolla `azd up` ja varmista, että infrastruktuuri toimii | 30 min |
+| **3. Rakenteen purkaminen** | Tutustu rakenteeseen | Tutki GitHub Copilotin avulla mallin arkkitehtuuria, Bicep-tiedostoja ja koodin organisointia | 30 min |
+| **4. Määritys** | azure.yaml perusteellisesti | Hallitse `azure.yaml` määritykset, elinkaarikoukut ja ympäristömuuttujat | 30 min |
+| **5. Mukauttaminen** | Tee siitä omasi | Ota käyttöön AI Search, jäljitys ja arviointi sekä mukauta kokonaisuus tilanteeseesi | 45 min |
+| **6. Resurssien purkaminen** | Siivoaminen | Poista resurssit turvallisesti käytöstä komennolla `azd down --purge` | 15 min |
+| **7. Yhteenveto** | Seuraavat vaiheet | Kertaa saavutukset ja keskeiset käsitteet ja jatka oppimispolkuasi | 15 min |
 
 **Työpajan kulku:**
 ```
@@ -629,158 +629,158 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Työpajan oppimistulokset
-Työpajan suorittamalla osallistujat:
-- **Ota käyttöön tuotannon AI-sovellukset**: Käytä AZD:tä Microsoft Foundry -palvelujen kanssa
-- **Hallitse moniagenttikäyttöarkkitehtuurit**: Toteuta koordinoituja AI-agenttiratkaisuja
-- **Ota käyttöön turvallisuuden parhaat käytännöt**: Määritä todennus ja käyttöoikeuksien hallinta
-- **Optimoi skaalausta varten**: Suunnittele kustannustehokkaita ja suorituskykyisiä käyttöönottoja
-- **Ratkaise käyttöönoton ongelmat**: Korjaa yleisiä ongelmia itsenäisesti
+#### 🎯 Työpajan oppimistavoitteet
+Työpajan suoritettuaan osallistujat osaavat:
+- **Ottaa käyttöön tuotantokelpoisia tekoälysovelluksia**: Käyttää AZD:tä Microsoft Foundry -palvelujen kanssa
+- **Hallita moniagenttiarkkitehtuureja**: Toteuttaa koordinoituja tekoälyagenttiratkaisuja
+- **Toteuttaa tietoturvan parhaat käytännöt**: Määrittää todennuksen ja käyttöoikeuksien hallinnan
+- **Optimoida skaalautuvuutta varten**: Suunnitella kustannustehokkaita ja suorituskykyisiä käyttöönottoja
+- **Selvittää käyttöönottojen ongelmia**: Ratkaista yleisiä ongelmia itsenäisesti
 
-#### 📖 Työpajamateriaalit
-- **🎥 Interaktiivinen opas**: [Työpajamateriaalit](workshop/README.md) - Selaimessa toimiva oppimisympäristö
+#### 📖 Työpajan materiaalit
+- **🎥 Interaktiivinen opas**: [Työpajamateriaalit](workshop/README.md) - Selainpohjainen oppimisympäristö
 - **📋 Moduulikohtaiset ohjeet**:
-  - [0. Johdanto](workshop/docs/instructions/0-Introduction.md) - Työpajan yleiskuva ja tavoitteet
-  - [1. Valinta](workshop/docs/instructions/1-Select-AI-Template.md) - Löydä ja valitse AI-malleja
-  - [2. Vahvistus](workshop/docs/instructions/2-Validate-AI-Template.md) - Ota käyttöön ja varmista mallit
-  - [3. Purku](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Tutki mallin arkkitehtuuria
-  - [4. Konfigurointi](workshop/docs/instructions/4-Configure-AI-Template.md) - Hallitse azure.yaml-tiedostoa
-  - [5. Räätälöinti](workshop/docs/instructions/5-Customize-AI-Template.md) - Mukauta omaan käyttötapaukseesi
-  - [6. Purku](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Siivoa resurssit
-  - [7. Yhteenveto](workshop/docs/instructions/7-Wrap-up.md) - Tarkastelu ja seuraavat askeleet
-- **🛠️ AI Työpajalaki**: [AI Työpajalaki](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI-keskeiset harjoitukset
-- **💡 Nopea aloitus**: [Työpajan asennusopas](workshop/README.md#browser-based-guide) - Ympäristön konfigurointi
+  - [0. Johdanto](workshop/docs/instructions/0-Introduction.md) - Työpajan yleiskatsaus ja tavoitteet
+  - [1. Valinta](workshop/docs/instructions/1-Select-AI-Template.md) - Etsi ja valitse tekoälymalleja
+  - [2. Validointi](workshop/docs/instructions/2-Validate-AI-Template.md) - Ota mallit käyttöön ja tarkista ne
+  - [3. Rakenteen purkaminen](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Tutki mallien arkkitehtuuria
+  - [4. Määritys](workshop/docs/instructions/4-Configure-AI-Template.md) - Hallitse azure.yaml
+  - [5. Mukauttaminen](workshop/docs/instructions/5-Customize-AI-Template.md) - Mukauta kokonaisuus tilanteeseesi
+  - [6. Resurssien purkaminen](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Siivoa resurssit
+  - [7. Yhteenveto](workshop/docs/instructions/7-Wrap-up.md) - Kertaus ja seuraavat vaiheet
+- **🛠Tekoälytyöpajan laboratorio**: [Tekoälytyöpajan laboratorio](docs/chapter-02-ai-development/ai-workshop-lab.md) - Tekoälypainotteiset harjoitukset
+- **💡 Pika-aloitus**: [Työpajan määritysopas](workshop/README.md#browser-based-guide) - Ympäristön määritys
 
-**Täydellinen:** Yrityskoulutukseen, yliopistokursseille, itseopiskeluun ja kehittäjien bootcampeihin.
-
----
-
-## 📖 Syväluotaus: AZD:n ominaisuudet
-
-Perusasioiden lisäksi AZD tarjoaa tehokkaita ominaisuuksia tuotantokäyttöönottoihin:
-
-- **Mallipohjaiset käyttöönotot** - Käytä valmiita malleja yleisille sovelluskuvioille
-- **Infrastruktuuri koodina** - Hallinnoi Azure-resursseja Bicepillä tai Terraformilla  
-- **Integroitu työnkulku** - Varaa, ota käyttöön ja valvo sovelluksia saumattomasti
-- **Kehittäjäystävällinen** - Optimoitu kehittäjien tuottavuuteen ja käyttökokemukseen
-
-### **AZD + Microsoft Foundry: Täydellinen AI-käyttöönottoihin**
-
-**Miksi AZD AI-ratkaisuihin?** AZD vastaa AI-kehittäjien tärkeimpiin haasteisiin:
-
-- **AI-valmiit mallit** - Esikonfiguroidut mallit Microsoft Foundry -malleille, Azure AI -palveluille ja ML-kuormituksille
-- **Turvalliset AI-käyttöönotot** - Sisäänrakennetut turvallisuuskuviot AI-palveluille, API-avaimille ja mallipäätepisteille  
-- **Tuotannon AI-kuviot** - Parhaat käytännöt skaalautuviin, kustannustehokkaisiin AI-sovellusintegraatioihin
-- **End-to-End AI-työnkulut** - Mallin kehityksestä tuotantoon asianmukaisella valvonnalla
-- **Kustannusten optimointi** - Älykkäät resurssien allokointi- ja skaalausstrategiat AI-kuormille
-- **Microsoft Foundryn integraatio** - Saumaton yhteys Microsoft Foundryn malliluetteloon ja päätepisteisiin
+**Sopii erinomaisesti**: Yrityskoulutukseen, yliopistokursseille, omaan tahtiin opiskeluun ja kehittäjien intensiivikoulutuksiin.
 
 ---
 
-## 🎯 Mallipohjat ja esimerkkikirjasto
+## 📖 Syväsukellus: AZD:n ominaisuudet
 
-### Esitelty: Microsoft Foundryn mallit
-**Aloita täältä, jos otat käyttöön AI-sovelluksia!**
+Perustoimintojen lisäksi AZD tarjoaa tehokkaita ominaisuuksia tuotantokäyttöönottoihin:
 
-> **Huom:** Nämä mallit demonstroivat erilaisia AI-kuvioita. Osa on ulkopuolisia Azure-samppeleita, osa paikallisia toteutuksia.
+- **Malleihin perustuvat käyttöönotot** - Käytä valmiita malleja yleisiin sovellusmalleihin
+- **Infrastruktuuri koodina** - Hallitse Azure-resursseja Bicepin tai Terraformin avulla  
+- **Integroidut työnkulut** - Valmistele, ota käyttöön ja valvo sovelluksia saumattomasti
+- **Kehittäjäystävällinen** - Optimoitu kehittäjien tuottavuutta ja käyttökokemusta varten
+
+### **AZD + Microsoft Foundry: täydellinen yhdistelmä tekoälyn käyttöönottoihin**
+
+**Miksi valita AZD tekoälyratkaisuihin?** AZD ratkaisee tekoälykehittäjien yleisimmät haasteet:
+
+- **Tekoälyvalmiit mallit** - Valmiiksi määritetyt mallit Microsoft Foundry Models-, Azure AI Services- ja ML-työkuormille
+- **Suojatut tekoälyn käyttöönotot** - Sisäänrakennetut tietoturvamallit tekoälypalveluille, API-avaimille ja mallien päätepisteille  
+- **Tekoälyn tuotantokäytön mallit** - Skaalautuvien ja kustannustehokkaiden tekoälysovellusten käyttöönoton parhaat käytännöt
+- **Kattavat tekoälyn työnkulut** - Mallien kehittämisestä tuotantokäyttöönottoon asianmukaisella valvonnalla
+- **Kustannusten optimointi** - Tekoälytyökuormien älykäs resurssien kohdentaminen ja skaalausstrategiat
+- **Microsoft Foundry -integrointi** - Saumaton yhteys Microsoft Foundryn malliluetteloon ja päätepisteisiin
+
+---
+
+## 🎯 Malli- ja esimerkkikirjasto
+
+### Suositus: Microsoft Foundry -mallit
+**Aloita tästä, jos otat käyttöön tekoälysovelluksia!**
+
+> **Huomautus:** Nämä mallit havainnollistavat erilaisia tekoälymalleja. Osa on ulkoisia Azure Samples -esimerkkejä, osa paikallisia toteutuksia.
 
 | Malli | Luku | Vaativuus | Palvelut | Tyyppi |
 |----------|---------|------------|----------|------|
-| [**Aloita AI-chatin kanssa**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Luku 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Ulkopuolinen |
-| [**Aloita AI-agenttien kanssa**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Luku 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights | Ulkopuolinen |
-| [**Azure Search + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Luku 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (oletus) + Storage | Ulkopuolinen |
-| [**OpenAI Chat App Quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Luku 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Ulkopuolinen |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Luku 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Ulkopuolinen |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Luku 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Ulkopuolinen |
-| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Luku 5 | ⭐⭐⭐⭐ | Ehdotettu arkkitehtuuri ja infrastruktuurirunko; sovelluksen toteutus vaaditaan | **Paikallinen mallipohja** |
+| [**Aloita tekoälychatin käyttö**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Luku 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Ulkoinen |
+| [**Aloita tekoälyagenttien käyttö**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Luku 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Ulkoinen |
+| [**Azure Search + OpenAI -demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Luku 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (oletusarvoinen) + Storage | Ulkoinen |
+| [**OpenAI-chat-sovelluksen pika-aloitus**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Luku 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Ulkoinen |
+| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Luku 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Ulkoinen |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Luku 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Ulkoinen |
+| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Luku 5 | ⭐⭐⭐⭐ | Ehdotettu arkkitehtuuri ja infrastruktuurin runko; sovellus on toteutettava erikseen | **Paikallinen pohjapiirros** |
 
-### Esitelty: Täydelliset oppimistilanteet
-**Tuotantovalmiit sovellusmallit oppimislukuihin liittyen**
+### Suositus: kattavat oppimisskenaariot
+**Tuotantovalmiit sovellusmallit, jotka on yhdistetty oppimislukuihin**
 
-| Malli | Oppimisjakso | Vaativuus | Keskeinen oppi |
+| Malli | Oppimisluku | Vaativuus | Keskeinen oppi |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Luku 2 | ⭐ | Perus AI-käyttöönoton mallit |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Luku 2 | ⭐⭐ | RAG-toteutus Azure AI Searchilla |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Luku 2 | ⭐⭐ | Agenttien tukema chat ja esimerkkikohtaiset arviointitestit |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Luku 5 | ⭐⭐⭐ | Agenttirunko ja funktiokutsut |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Luku 8 | ⭐⭐⭐ | Yrityksen AI-orchestrointi |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Luku 5 | ⭐⭐⭐⭐ | Moniagenttiarkkitehtuuri Customer- ja Inventory-agenttien kanssa |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Luku 2 | ⭐ | Tekoälyn käyttöönoton perusmallit |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Luku 2 | ⭐⭐ | RAG-toteutus Azure AI Searchin avulla |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Luku 2 | ⭐⭐ | Agenttipohjainen chat ja esimerkkikohtaiset arviointitestit |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Luku 5 | ⭐⭐⭐ | Agenttikehys ja funktiokutsut |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Luku 8 | ⭐⭐⭐ | Yritystason tekoälyn orkestrointi |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Luku 5 | ⭐⭐⭐⭐ | Moniagenttiarkkitehtuuri, jossa on Customer- ja Inventory-agentit |
 
-### Oppiminen esimerkkityypin mukaan
+### Esimerkkien tyyppi oppimisen tukena
 
-> **📌 Paikalliset vs. ulkoiset esimerkit:**  
-> **Paikalliset esimerkit** (tässä repossa) = Tarkista esimerkin README-tiedosto toteutuksen tilasta ja vaatimuksista
-> **Ulkopuoliset esimerkit** (Azure Samples) = Kloonaa linkitetyistä repositorioista
+> **📌 Paikalliset ja ulkoiset esimerkit:**  
+> **Paikalliset esimerkit** (tässä repositoriossa) = Tarkista esimerkin README-tiedostosta toteutuksen tila ja edellytykset
+> **Ulkoiset esimerkit** (Azure Samples) = Kloonaa linkitetyistä repositorioista
 
-#### Paikalliset esimerkit (valmiit käytettäväksi)
-- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Arkkitehtuurin suunnitelma ARM-infrastruktuurirungolla
+#### Paikalliset esimerkit (Valmiina käyttöön)
+- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Arkkitehtuurin pohjapiirros, jossa on ARM-infrastruktuurin runko
   - Ehdotetut Customer- ja Inventory-agenttien roolit
-  - Valvonta, arviointi ja sovelluskoodi on toteutettava ja varmistettava
-  - Pelkkä resurssien varaaminen ei tuota toimivaa vähittäiskauppasovellusta
+  - Valvonta, arviointi ja sovelluskoodi on toteutettava ja tarkistettava
+  - Pelkkä resurssien käyttöönotto ei tuota toimivaa vähittäiskaupan sovellusta
 
-#### Paikalliset esimerkit - Container-sovellukset (luvut 2-5)
-**Täydelliset container-käyttöönottoesimerkit tässä repossa:**
-- [**Container App -esimerkit**](examples/container-app/README.md) - Täydellinen opas konttikäyttöönottoihin
-  - [Yksinkertainen Flask API](../../examples/container-app/simple-flask-api) - Perus REST API skaalaus nollaan asti
-  - [Mikropalveluarkkitehtuuri](../../examples/container-app/microservices) - Kaksi palvelua sisältävä oppimisesimerkki; tuotannon vahvistaminen on lisätyötä
-  - Nopea aloitus, tuotanto- ja edistyneet käyttöönoton mallit
-  - Valvonta, turvallisuus ja kustannusten optimointi
+#### Paikalliset esimerkit – säilösovellukset (Luvut 2–5)
+**Kattavia säilöihin perustuvia käyttöönott esimerkkejä tässä repositoriossa:**
+- [**Container App -esimerkit**](examples/container-app/README.md) - Kattava opas säilöihin perustuvaan käyttöönottoon
+  - [Yksinkertainen Flask API](../../examples/container-app/simple-flask-api) - REST API:n perusteet skaalauksella nollaan
+  - [Mikropalveluarkkitehtuuri](../../examples/container-app/microservices) - Kahden palvelun oppimisesimerkki; tuotantokäyttöön valmistelu vaatii lisätyötä
+  - Pika-aloituksen, tuotannon ja edistyneen tason käyttöönottomallit
+  - Ohjeita valvontaan, tietoturvaan ja kustannusten optimointiin
 
-#### Ulkoiset esimerkit - Yksinkertaiset sovellukset (luvut 1-2)
-**Kloonaa nämä Azure Samples -repositoriot aloittaaksesi:**
-- [Yksinkertainen web-sovellus - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Peruskäyttöönoton mallit
-- [Staattinen sivusto - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Staattinen sisällön käyttöönotto
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API -käyttöönotto
+#### Ulkoiset esimerkit – yksinkertaiset sovellukset (Luvut 1–2)
+**Aloita kloonaamalla nämä Azure Samples -repositoriot:**
+- [Yksinkertainen verkkosovellus – Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Käyttöönoton perusmallit
+- [Staattinen verkkosivusto – React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Staattisen sisällön käyttöönotto
+- [Konttisovellus – Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API:n käyttöönotto
 
-#### Ulkoiset esimerkit - Tietokantaintegraatio (luvut 3-4)  
-- [Tietokantasovellus - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Tietokantayhteyden mallit
-- [Toiminnot + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverittömät tietotyövirrat
+#### Ulkoiset esimerkit – tietokantaintegraatio (Luvut 3–4)  
+- [Tietokantasovellus – C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Tietokantayhteyksien mallit
+- [Funktiot + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Palvelimeton tietotyönkulku
 
-#### Ulkoiset esimerkit - Edistyneet mallit (luvut 4-8)
-- [Java-mikropalvelut](https://github.com/Azure-Samples/java-microservices-aca-lab) - Monipalveluarkkitehtuurit
-- [Container Apps -tehtävät](https://github.com/Azure-Samples/container-apps-jobs) - Taustaprosessointi  
-- [Yrityksen ML-putki](https://github.com/Azure/mlops-v2) - MLOps-viitemallit; ei valmiiksi käyttöön otettava AZD-malli
+#### Ulkoiset esimerkit – edistyneet mallit (Luvut 4–8)
+- [Java-mikropalvelut](https://github.com/Azure-Samples/java-microservices-aca-lab) - Usean palvelun arkkitehtuurit
+- [Container Apps -työt](https://github.com/Azure-Samples/container-apps-jobs) - Taustakäsittely  
+- [Yritystason ML-putki](https://github.com/Azure/mlops-v2) - MLOps-viitemallit; ei suoraan käyttöön otettava AZD-malli
 
 ### Ulkoiset mallikokoelmat
-- [**Virallinen AZD-malligalleria**](https://azure.github.io/awesome-azd/) - Virallisten ja yhteisön mallien valikoima
-- [**Azure Developer CLI -mallit**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn -mallidokumentaatio
-- [**Esimerkkihakemisto**](examples/README.md) - Paikallisia oppimisesimerkkejä yksityiskohtaisilla selityksillä
+- [**Virallinen AZD-malligalleria**](https://azure.github.io/awesome-azd/) - Kuratoitu kokoelma virallisia ja yhteisön malleja
+- [**Azure Developer CLI -mallit**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learnin mallidokumentaatio
+- [**Esimerkkihakemisto**](examples/README.md) - Paikallisia oppimisesimerkkejä yksityiskohtaisine selityksineen
 
 ---
 
-## 📚 Oppimateriaalit ja viitteet
+## 📚 Oppimisresurssit ja lähteet
 
-### Nopeat viitteet
-- [**Komentojen pikakuvake**](resources/cheat-sheet.md) - Tärkeimmät azd-komennot luku kerrallaan
+### Pikaoppaat
+- [**Komentojen pikaopas**](resources/cheat-sheet.md) - Olennaiset azd-komennot luvuittain järjestettyinä
 - [**Sanasto**](resources/glossary.md) - Azure- ja azd-termit  
-- [**UKK**](resources/faq.md) - Usein kysytyt kysymykset oppimislukujen mukaan
-- [**Opas**](resources/study-guide.md) - Laajat harjoitustehtävät
+- [**Usein kysytyt kysymykset**](resources/faq.md) - Yleiset kysymykset oppimisluvuittain järjestettyinä
+- [**Opinto-opas**](resources/study-guide.md) - Kattavat harjoitustehtävät
 
 ### Käytännön työpajat
-- [**AI-työpajalomake**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Tee AI-ratkaisuistasi AZD-otettavia (2-3 tuntia)
-- [**Interaktiivinen työpaja**](workshop/README.md) - 8-moduulinen ohjattu harjoituskokonaisuus MkDocsin ja GitHub Codespacesin kanssa
-  - Seuraa: Johdanto → Valinta → Vahvistus → Analysointi → Määritys → Räätälöinti → Purku → Yhteenveto
+- [**Tekoälytyöpajan laboratorio**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Tee tekoälyratkaisuistasi AZD:llä käyttöönotettavia (2–3 tuntia)
+- [**Vuorovaikutteinen työpaja**](workshop/README.md) - Kahdeksan ohjattua moduuliharjoitusta MkDocsin ja GitHub Codespacesin avulla
+  - Etenee näin: Johdanto → Valinta → Validointi → Purkaminen → Määritys → Mukauttaminen → Purkaminen → Yhteenveto
 
 ### Ulkoiset oppimisresurssit
 - [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/)
-- [Azure Status](https://status.azure.com/)
+- [Azure-hinnoittelulaskuri](https://azure.microsoft.com/pricing/calculator/)
+- [Azure-palvelun tila](https://status.azure.com/)
 
-### AI-agenttien taidot editorillesi
-- [**Microsoft Azure Skills at skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 avointa agenttitaitoa Azure AI:lle, Foundrylle, käyttöönotolle, diagnostiikalle, kustannusten optimoinnille ja muulle. Asenna ne GitHub Copilotiin, Cursoriin, Claude Codeen tai mihin tahansa tuettuun agenttiin:
+### Tekoälyagenttien taidot editoriasi varten
+- [**Microsoft Azure -taidot skills.sh-sivustolla**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 avointa agenttitaitoa Azure AI:lle, Foundrylle, käyttöönottoon, diagnostiikkaan, kustannusten optimointiin ja muuhun. Asenna ne GitHub Copilotiin, Cursoriin, Claude Codeen tai mihin tahansa tuettuun agenttiin:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Nopean vianmäärityksen opas
+## 🔧 Vianmäärityksen pikaopas
 
-**Yleisiä aloittelijoiden kohtaamia ongelmia ja välittömät ratkaisut:**
+**Yleisiä aloittelijoiden kohtaamia ongelmia ja välittömiä ratkaisuja:**
 
 <details>
-<summary><strong>❌ "azd: komentoa ei löydy"</strong></summary>
+<summary><strong>❌ ”azd: command not found”</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +799,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Ei tilausta löydetty" tai "Tilausta ei ole asetettu"</strong></summary>
+<summary><strong>❌ ”No subscription found” tai ”Subscription not set”</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +817,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "RiittämätönKiintiö" tai "Kiintiö ylittynyt"</strong></summary>
+<summary><strong>❌ ”InsufficientQuota” tai ”Quota exceeded”</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +833,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" epäonnistuu puolivälissä</strong></summary>
+<summary><strong>❌ ”azd up” epäonnistuu kesken</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +852,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Todennus epäonnistui" tai "Tokenin voimassaolo päättynyt"</strong></summary>
+<summary><strong>❌ ”Authentication failed” tai ”Token expired”</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +869,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Resurssi on jo olemassa" tai nimeämiskonfliktit</strong></summary>
+<summary><strong>❌ ”Resource already exists” tai nimiristiriitoja</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -882,10 +882,10 @@ azd up
 <details>
 <summary><strong>❌ Mallin käyttöönotto kestää liian kauan</strong></summary>
 
-**Normaalit odotusajat:**
-- Yksinkertainen web-sovellus: 5-10 minuuttia
-- Sovellus tietokannalla: 10-15 minuuttia
-- AI-sovellukset: 15-25 minuuttia (OpenAI:n käyttöönotto on hidasta)
+**Tavanomaiset odotusajat:**
+- Yksinkertainen verkkosovellus: 5–10 minuuttia
+- Sovellus, jossa on tietokanta: 10–15 minuuttia
+- Tekoälysovellukset: 15–25 minuuttia (OpenAI-resurssien käyttöönotto on hidasta)
 
 ```bash
 # Check progress
@@ -898,7 +898,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Lupa evätty" tai "Kielletty"</strong></summary>
+<summary><strong>❌ ”Permission denied” tai ”Forbidden”</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +912,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Ei löydy käyttöön otetun sovelluksen URL-osoitetta</strong></summary>
+<summary><strong>❌ Käyttöönotetun sovelluksen URL-osoitetta ei löydy</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,81 +927,81 @@ azd env get-values
 ```
 </details>
 
-### 📚 Kattavat vianmäärityksen resurssit
+### 📚 Kattavat vianmääritysresurssit
 
-- **Yleisohjeet ongelmiin:** [Yksityiskohtaiset ratkaisut](docs/chapter-07-troubleshooting/common-issues.md)
-- **AI:hin liittyvät ongelmat:** [AI:n vianmääritys](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Virheenkorjausopas:** [Askeltainen virheenkorjaus](docs/chapter-07-troubleshooting/debugging.md)
-- **Hanki apua:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Yleisten ongelmien opas:** [Yksityiskohtaiset ratkaisut](docs/chapter-07-troubleshooting/common-issues.md)
+- **Tekoälyyn liittyvät ongelmat:** [Tekoälyn vianmääritys](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Virheenkorjausopas:** [Vaiheittainen virheenkorjaus](docs/chapter-07-troubleshooting/debugging.md)
+- **Pyydä apua:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 Kurssin suoritus ja sertifikaatti
+## 🎓 Kurssin suorittaminen ja sertifiointi
 
 ### Edistymisen seuranta
-Seuraa oppimisesi etenemistä kunkin luvun kohdalla:
+Seuraa oppimisesi edistymistä jokaisessa luvussa:
 
-- [ ] **Luku 1**: Perusteet ja nopea aloitus ✅
-- [ ] **Luku 2**: AI-ensimmäinen kehitys ✅  
+- [ ] **Luku 1**: Perusteet ja pika-aloitus ✅
+- [ ] **Luku 2**: Tekoälylähtöinen kehitys ✅  
 - [ ] **Luku 3**: Määritys ja todennus ✅
 - [ ] **Luku 4**: Infrastruktuuri koodina ja käyttöönotto ✅
-- [ ] **Luku 5**: Moni-agenttiset AI-ratkaisut ✅
-- [ ] **Luku 6**: Ennakollinen vahvistus ja suunnittelu ✅
+- [ ] **Luku 5**: Usean agentin tekoälyratkaisut ✅
+- [ ] **Luku 6**: Käyttöönottoa edeltävä validointi ja suunnittelu ✅
 - [ ] **Luku 7**: Vianmääritys ja virheenkorjaus ✅
-- [ ] **Luku 8**: Tuotanto- ja yritysmallit ✅
+- [ ] **Luku 8**: Tuotanto- ja yritystason mallit ✅
 
-### Oppimisen varmistus
-Jokaisen luvun jälkeen varmista osaamisesi:
-1. **Käytännön harjoitus**: Suorita luvun käytännön käyttöönotto
-2. **Tietotesti**: Käy läpi kyseisen luvun UKK-osio
+### Oppimisen varmistaminen
+Varmista osaamisesi kunkin luvun suorittamisen jälkeen seuraavasti:
+1. **Käytännön harjoitus**: Suorita luvun käytännön käyttöönottotehtävä
+2. **Osaamisen tarkistus**: Kertaa lukua koskeva usein kysyttyjen kysymysten osio
 3. **Yhteisökeskustelu**: Jaa kokemuksesi Azure Discordissa
-4. **Seuraava luku**: Siirry seuraavaan vaativuustasoon
+4. **Seuraava luku**: Siirry seuraavalle vaikeustasolle
 
-### Kurssin suorittamisen edut
-Kaikkien lukujen suorittamisen jälkeen sinulla on:
-- **Tuotantokokemus**: Käyttöönotettu aidot AI-sovellukset Azureen
-- **Ammatilliset taidot**: Yrityskäyttöön valmiit käyttöönotto-osaamiset  
-- **Yhteisön tunnustus**: Aktiivinen jäsen Azure-kehittäjäyhteisössä
-- **Uramahdollisuudet**: Kysytyt AZD- ja AI-käyttöönotto-osaamiset
+### Kurssin suorittamisen hyödyt
+Kun olet suorittanut kaikki luvut, sinulla on:
+- **Tuotantokokemusta**: Käyttöönotettuja todellisia tekoälysovelluksia Azuressa
+- **Ammatillista osaamista**: Yrityskäyttöön valmiita käyttöönottovalmiuksia  
+- **Yhteisön tunnustus**: Aktiivinen jäsenyys Azuren kehittäjäyhteisössä
+- **Uramahdollisuuksien edistäminen**: Kysytyt AZD- ja tekoälyn käyttöönottotaidot
 
 ---
 
 ## 🤝 Yhteisö ja tuki
 
-### Hanki apua ja tukea
-- **Tekniset ongelmat**: [Raportoi virheistä ja pyydä ominaisuuksia](https://github.com/microsoft/azd-for-beginners/issues)
-- **Oppimiskysymykset**: [Microsoft Azure Discord -yhteisö](https://discord.gg/microsoft-azure) ja [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **AI:hin liittyvä apu**: Liity [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+### Apua ja tukea
+- **Tekniset ongelmat**: [Ilmoita virheistä ja pyydä ominaisuuksia](https://github.com/microsoft/azd-for-beginners/issues)
+- **Oppimiseen liittyvät kysymykset**: [Microsoft Azure Discord -yhteisö](https://discord.gg/microsoft-azure) ja [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Tekoälyyn liittyvä apu**: Liity palvelimelle [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **Dokumentaatio**: [Virallinen Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Yhteisön näkemykset Microsoft Foundry Discordista
+### Microsoft Foundry Discord -yhteisön keskusteluaiheita
 
-**Yhteisössä keskusteltuja aiheita:**
-- Monipalveluiden käyttöönotot, tunnistetietojen hallinta ja tuotantovalmius
-- AI-spesifiset mallit, vianmääritysohjeet ja parhaat käytännöt
+**Yhteisön keskusteluaiheita:**
+- Usean palvelun käyttöönotot, tunnistetietojen hallinta ja tuotantovalmius
+- Tekoälykohtaiset mallit, vianmääritysoppaat ja parhaat käytännöt
 
-**Liity yhteisöömme, jotta voit:**
-- Jakaa kokemuksiasi AZD:stä ja AI:sta sekä saada apua
-- Saada käyttöön uusien AI-mallien varhaiset esikatselut
-- Edistää AI-käyttöönoton parhaita käytäntöjä
-- Vaikuttaa tulevien AI + AZD -ominaisuuksien kehitykseen
+**Liity yhteisöömme, niin voit:**
+- Jakaa AZD- ja tekoälykokemuksiasi ja saada apua
+- Saada varhaisen pääsyn uusien tekoälymallien esiversioihin
+- Edistää tekoälyn käyttöönoton parhaita käytäntöjä
+- Vaikuttaa tekoälyn ja AZD:n tulevien ominaisuuksien kehittämiseen
 
-### Osallistuminen kurssiin
-Toivotamme osallistumisesi tervetulleeksi! Lue [Osallistumisopas](CONTRIBUTING.md) saadaksesi tietoja:
+### Kurssille osallistuminen
+Otamme mielellämme vastaan osallistumisia! Lue [Osallistumisoppaamme](CONTRIBUTING.md) lisätietoja seuraavista aiheista:
 - **Sisällön parantaminen**: Paranna olemassa olevia lukuja ja esimerkkejä
-- **Uudet esimerkit**: Lisää käytännön tilanteita ja malleja  
-- **Käännökset**: Auta monikielisen tuen ylläpidossa
+- **Uudet esimerkit**: Lisää tosielämän käyttötapauksia ja malleja  
+- **Kääntäminen**: Auta ylläpitämään monikielistä tukea
 - **Virheraportit**: Paranna tarkkuutta ja selkeyttä
-- **Yhteisön säännöt**: Noudata osallistavaa yhteisöpolitiikkaamme
+- **Yhteisön säännöt**: Noudata yhteisömme osallistavia ohjeita
 
 ---
 
 ## 📄 Kurssin tiedot
 
-### Lisenssi
-Tämä projekti on lisensoitu MIT-lisenssillä - katso lisätiedot tiedostosta [LICENSE](../../LICENSE).
+### Käyttöoikeus
+Tämä projekti on lisensoitu MIT-lisenssillä. Katso lisätietoja tiedostosta [LICENSE](../../LICENSE) .
 
-### Microsoft Learn -lisäresurssit
+### Muita Microsoftin oppimisresursseja
 
 Tiimimme tuottaa myös muita kattavia oppimiskursseja:
 
@@ -1014,34 +1014,34 @@ Tiimimme tuottaa myös muita kattavia oppimiskursseja:
 
 ### Azure / Edge / MCP / Agentit
 [![AZD aloittelijoille](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI aloittelijoille](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge-tekoäly aloittelijoille](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP aloittelijoille](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI-agentit aloittelijoille](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tekoälyagentit aloittelijoille](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generatiivinen AI -sarja
-[![Generatiivinen AI aloittelijoille](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generatiivinen AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generatiivinen AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generatiivinen AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Generatiivisen tekoälyn sarja
+[![Generatiivinen tekoäly aloittelijoille](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generatiivinen tekoäly (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generatiivinen tekoäly (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generatiivinen tekoäly (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Perusopetus
-[![ML aloittelijoille](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+### Keskeiset oppimiskokonaisuudet
+[![Koneoppiminen aloittelijoille](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Datatiede aloittelijoille](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI aloittelijoille](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tekoäly aloittelijoille](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kyberturvallisuus aloittelijoille](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web-kehitys aloittelijoille](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT aloittelijoille](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Verkkokehitys aloittelijoille](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Esineiden internet aloittelijoille](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![XR-kehitys aloittelijoille](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Copilot-sarja
-[![Copilot tekoälyn pariohjelmointiin](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot C#/.NET:lle](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot tekoälyavusteiseen pariohjelmointiin](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Copilot-seikkailu](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
@@ -1051,11 +1051,11 @@ Tiimimme tuottaa myös muita kattavia oppimiskursseja:
 
 **🚀 Valmis aloittamaan oppimisen?**
 
-**Aloittelijat**: Aloita [Luku 1: Perusteet ja nopea aloitus](#-chapter-1-foundation--quick-start)  
-**AI-kehittäjät**: Siirry suoraan [Luku 2: AI-ensimmäinen kehitys](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Kokeneet kehittäjät**: Aloita [Luku 3: Määritys ja todennus](#️-chapter-3-configuration--authentication)
+**Aloittelijat**: Aloita kurssilla [Luku 1: Perusteet ja pika-aloitus](#-chapter-1-foundation--quick-start)  
+**Tekoälykehittäjät**: Siirry suoraan kurssille [Luku 2: Tekoälylähtöinen kehitys](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Kokeneet kehittäjät**: Aloita kurssilla [Luku 3: Määritys ja todennus](#️-chapter-3-configuration--authentication)
 
-**Seuraavat askeleet**: [Aloita luku 1 - AZD:n perusteet](docs/chapter-01-foundation/azd-basics.md) →
+**Seuraavat vaiheet**: [Aloita luku 1 – AZD:n perusteet](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

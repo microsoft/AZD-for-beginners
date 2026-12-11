@@ -1,295 +1,153 @@
-# 2. Walidacja szablonu
+# 2. Weryfikacja szablonu
 
-> Zwalidowano na `azd 1.27.1` w lipcu 2026.
+> Wytyczne źródłowe zweryfikowano na podstawie AZD 1.37.2 i bieżącego przykładu 4 listopada 2026 r. Zrzuty ekranu mają charakter poglądowy; nawigacja w portalu, wartości domyślne szablonów i dostępność usług mogą się zmieniać. W ramach tej weryfikacji nie przeprowadzono wdrożenia na żywo w Azure.
 
-!!! tip "NA KONIEC TEGO MODUŁU BĘDZIESZ UMIEĆ"
+> [!TIP]
+> **Po ukończeniu tego modułu będzie można::**
 
-    - [ ] Analizować architekturę rozwiązania AI
-    - [ ] Rozumieć workflow wdrażania AZD
-    - [ ] Korzystać z GitHub Copilot w celu pomocy przy użyciu AZD
-    - [ ] **Laboratorium 2:** Wdrażanie i walidacja szablonu AI Agents
-
----
-
-
-## 1. Wprowadzenie
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) lub `azd` to narzędzie open source wiersza poleceń, które usprawnia workflow dewelopera podczas tworzenia i wdrażania aplikacji na platformie Azure.
-
-[Szablony AZD](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) to ustandaryzowane repozytoria, które zawierają przykładowy kod aplikacji, zasoby _infrastruktury jako kodu_ oraz pliki konfiguracyjne `azd` tworzące spójną architekturę rozwiązania. Provisioning infrastruktury staje się tak prosty jak polecenie `azd provision` – a używając `azd up` możesz naraz provisionować infrastrukturę **i** wdrażać aplikację!
-
-W rezultacie rozpoczęcie tworzenia aplikacji może być tak proste, jak znalezienie odpowiedniego _szablonu startowego AZD_ jak najlepiej odpowiadającego Twoim potrzebom aplikacyjnym i infrastrukturalnym – a następnie dostosowanie repozytorium do wymagań scenariusza.
-
-Zanim zaczniemy, upewnij się, że masz zainstalowany Azure Developer CLI.
-
-1. Otwórz terminal w VS Code i wpisz to polecenie:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Powinieneś zobaczyć coś podobnego!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Jesteś teraz gotów, aby wybrać i wdrożyć szablon za pomocą azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Wybór szablonu
+## 1. Sprawdź wymagania wstępne
 
-Platforma Microsoft Foundry oferuje [zestaw rekomendowanych szablonów AZD](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started), które obejmują popularne scenariusze rozwiązań takie jak _automatyzacja wieloagentowych workflow_ oraz _wielo-modalne przetwarzanie treści_. Możesz je także odkryć, odwiedzając portal Microsoft Foundry.
+Narzędzie [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) zarządza wdrażaniem aplikacji na podstawie konfiguracji, infrastruktury i kodu szablonu. Sprawdź zainstalowaną wersję:
 
-1. Odwiedź [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Zaloguj się do portalu Microsoft Foundry, gdy zostaniesz poproszony — zobaczysz coś takiego.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/pl/01-pick-template.60d2d5fff5ebc374.webp)
+W razie potrzeby skorzystaj z [bieżących instrukcji instalacji/lub aktualizacji](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) zweryfikowany przykład deklaruje AZD `>=1.14.0`, ale zalecana jest aktualna, obsługiwana wersja. Opcjonalne rozszerzenia AI mają osobne wymagania dotyczące wersji; zwykły `azd up` przepływ pracy tego przykładu nie wymaga rozszerzenia agents.
 
+Przed aprowizacją przeczytaj [instrukcje konfiguracji konta Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) oraz [przewodnik wdrażania](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Sprawdź subskrypcję, uprawnienia, dostępność modelu, limity regionalne i przewidywane opłaty. Bezpłatne konto Azure nie gwarantuje dostępu do każdej wymaganej usługi ani bezpłatnego korzystania z niej.
 
-Opcje **Basic** to Twoje szablony startowe:
+## 2. Otwórz wybrany przykład
 
-1. [ ] [Rozpocznij z AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat), który wdraża podstawową aplikację czatu _z Twoimi danymi_ na Azure Container Apps. Użyj tego, aby zbadać podstawowy scenariusz botów AI.
-1. [X] [Rozpocznij z AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents), który wdraża również standardowego AI Agenta (z Foundry Agents). Użyj tego, aby zapoznać się z rozwiązaniami agentowymi AI obejmującymi narzędzia i modele.
+Skorzystaj z repozytorium [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) zainicjowanego w module 1. Jeśli nie zostało zainicjowane, wybierz jedną z tych możliwości:
 
-Odwiedź drugi link w nowej karcie przeglądarki (lub kliknij `Open in GitHub` na powiązanej karcie). Powinieneś zobaczyć repozytorium tego szablonu AZD. Poświęć chwilę na zapoznanie się z README. Architektura aplikacji wygląda następująco:
+- Otwórz [Codespace dla przykładu](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Sklonuj przykład i wykonaj lokalne/instrukcje konfiguracji dev-containera.
+- W **pustym katalogu**, uruchom:
 
-![Arch](../../../../../translated_images/pl/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Nie inicjuj drugiego szablonu w istniejącym projekcie. Kolejne polecenia uruchamiaj z katalogu głównego przykładu zawierającego `azure.yaml`, a nie z katalogu głównego repozytorium kursu.
 
-## 3. Aktywacja szablonu
+Przykład zawiera aplikację czatu opartą na agencie w Container Apps i aprowizuje pomocnicze zasoby Foundry. Zapoznaj się z bieżącą architekturą i opcjonalnymi usługami, zamiast traktować stary zrzut ekranu jako dokładny wykaz zasobów.
 
-Spróbujmy wdrożyć ten szablon i upewnić się, że jest poprawny. Podążymy za wskazówkami w sekcji [Getting Started](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started).
+![Poglądowa architektura](../../../../../translated_images/pl/architecture.8cec470ec15c65c7.webp)
 
-1. Wybierz środowisko pracy dla repozytorium szablonu:
+## 3. Wdrażaj świadomie
 
-      - **GitHub Codespaces**: Kliknij [ten link](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) i potwierdź `Create codespace`
-      - **Lokalne klonowanie lub kontener deweloperski**: Sklonuj `Azure-Samples/get-started-with-ai-agents` i otwórz w VS Code
+```bash
+azd auth login
+azd up
+```
 
-1. Poczekaj, aż terminal w VS Code będzie gotowy, a następnie wpisz następujące polecenie:
+Przejrzyj monity:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Wybierz unikatową nazwę środowiska AZD.
+2. Wybierz właściwą subskrypcję, a nie po prostu pierwszą z oferowanych.
+3. Wybierz region obsługujący wymaganą wersję/modelu/i jednostkę SKU oraz mający odpowiedni limit przydziału.
+4. Zapoznaj się z danymi wyjściowymi dotyczącymi aprowizacji, wdrażania i haków uruchamianych po wdrożeniu.
 
-Wykonaj kroki workflow, które zostaną uruchomione:
+Zweryfikowane ustawienia domyślne obejmują `gpt-5-mini`, wersję `2025-08-07`oraz `GlobalStandard`. Sprawdź zainicjowany szablon i [obsługiwane kombinacje/modeli i regionów](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Nie ma regionu, którego działanie byłoby gwarantowane w każdej sytuacji.
 
-1. Zostaniesz poproszony o zalogowanie się do Azure - postępuj zgodnie z instrukcjami, aby się uwierzytelnić
-1. Wprowadź unikalną nazwę środowiska dla siebie - np. użyłem `nitya-mshack-azd`
-1. To utworzy folder `.azure/` - zobaczysz podfolder z nazwą środowiska
-1. Zostaniesz poproszony o wybór subskrypcji - wybierz domyślną
-1. Zostaniesz zapytany o lokalizację - użyj `East US 2`
+Czas wdrażania jest różny. Jeśli aprowizacja się nie powiedzie, zachowaj komunikat o błędzie i usuń jego przyczynę przed ponowną próbą. Nie usuwaj wdrożenia ani trwale nie czyść zasobów jako ogólnego kroku rozwiązywania problemów.
 
-Teraz poczekaj na zakończenie provisioning. **To zajmuje 10-15 minut**
+## 4. Sprawdź działanie aplikacji
 
-1. Po zakończeniu, konsola wyświetli komunikat SUKCESU jak ten:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Twój Azure Portal będzie teraz miał utworzoną grupę zasobów z nazwą środowiska:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/pl/02-provisioned-infra.46c706b14f56e0bf.webp)
+Otwórz punkt końcowy dla `api_and_frontend`lub znajdź aplikację Container App w grupie zasobów wdrożenia w [portalu Azure](https://portal.azure.com/). Jeśli wymagane jest logowanie, postępuj zgodnie z instrukcjami przykładu dotyczącymi/uwierzytelniania; nie wyłączaj go, aby test dymny zakończył się powodzeniem.
 
-1. **Jesteś teraz gotów do walidacji wdrożonej infrastruktury i aplikacji**.
+![Poglądowy ekran aplikacji](../../../../../translated_images/pl/03-test-application.471910da12c3038e.webp)
 
----
+Wypróbuj kilka [przykładowych pytań](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Walidacja szablonu
+- Ogólne pytanie dotyczące faktów.
+- Pytanie, na które odpowiedź powinna znajdować się w dokumentach przesłanych do przykładu.
+- Pytanie, na które nie można odpowiedzieć na podstawie tych dokumentów.
 
-1. Odwiedź stronę Azure Portal [Resource Groups](https://portal.azure.com/#browse/resourcegroups) - zaloguj się, gdy zostaniesz poproszony
-1. Kliknij grupę zasobów dla swojej nazwy środowiska - zobaczysz stronę jak powyżej
+Sprawdź, czy interfejs użytkownika się ładuje, interfejs API odpowiada, wyszukiwanie korzysta z oczekiwanych danych, cytaty odpowiadają treści źródeł, a na pytania bez potwierdzenia w źródłach udzielane są właściwe odpowiedzi. Sam komunikat `azd up` o powodzeniu nie potwierdza spełnienia tych warunków.
 
-      - kliknij na zasób Azure Container Apps
-      - kliknij na URL aplikacji w sekcji _Essentials_ (prawy górny róg)
+## 5. Sprawdź wdrożonego agenta
 
-1. Powinieneś zobaczyć interfejs front-end hostowanej aplikacji jak ten:
+Otwórz projekt w [portalu Foundry](https://ai.azure.com/). W zweryfikowanym przepływie w portalu wybierz **Build**, następnie **Agents**, i znajdź agenta utworzonego przez przykład. Etykiety nawigacji mogą się zmieniać.
 
-   ![App](../../../../../translated_images/pl/03-test-application.471910da12c3038e.webp)
+Zanotuj:
 
-1. Spróbuj zadać kilka [przykładowych pytań](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Nazwę i wersję agenta.
+- Skonfigurowane wdrożenie modelu.
+- Rzeczywiste instrukcje i włączone narzędzia.
+- Podłączone pliki lub indeks wyszukiwania oraz informację, czy konfiguracja zakończyła się pomyślnie.
 
-      1. Zapytaj: ```Jaka jest stolica Francji?``` 
-      1. Zapytaj: ```Jaki jest najlepszy namiot do 200 dolarów dla dwóch osób i jakie posiada cechy?```
+Zweryfikowany przykład używa identyfikatora agenta w `agent_name:agent_version` formacie na potrzeby testów ewaluacyjnych. Nie kopiuj identyfikatora wątku klasycznego agenta/ze starego zrzutu ekranu do nowszego przepływu pracy API.
 
-1. Powinieneś otrzymać odpowiedzi podobne do pokazanych poniżej. _Ale jak to działa?_ 
+Porównaj przesłane dokumenty z `src/files/` w zainicjowanej wersji projektu. Na wcześniejszych zrzutach ekranu pokazano 32 pliki; ta liczba nie jest gwarantowaną wartością domyślną. Wszelkie odpowiedzi dotyczące klientów/lub produktów przykładowych weryfikuj na podstawie rzeczywistych syntetycznych danych źródłowych. Nie przesyłaj w ramach tego ćwiczenia rzeczywistych danych klientów.
 
-      ![App](../../../../../translated_images/pl/03-test-question.521c1e863cbaddb6.webp)
+## 6. Porównaj z placem zabaw
 
----
+Otwórz plac zabaw wybranego agenta w Foundry i zadaj to samo pytanie dotyczące wyszukiwania. Porównaj skonfigurowaną wersję agenta, narzędzia, cytaty i jakość odpowiedzi z wdrożoną aplikacją.
 
-## 5. Walidacja agenta
+Odpowiedzi są probabilistyczne; identyczne brzmienie nie jest kryterium oceny. Jeśli wyniki znacznie się różnią, sprawdź, czy aplikacja i plac zabaw korzystają z tego samego projektu, agenta/w tej samej wersji oraz z tego samego źródła wiedzy.
 
-Azure Container App udostępnia punkt końcowy łączący się z agentem AI wdrożonym w projekcie Microsoft Foundry dla tego szablonu. Spójrzmy, co to oznacza.
+## 7. Sprawdź wymagania wstępne dotyczące obserwowalności
 
-1. Wróć do strony _Overview_ grupy zasobów w Azure Portal
+Przewodnik dotyczący [obserwowalności przykładu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) jest wiarygodnym źródłem informacji o konfiguracji śledzenia, ewaluacji i testów red-team.
 
-1. Kliknij na zasób `Microsoft Foundry` w tej liście
+W zweryfikowanych ustawieniach domyślnych infrastruktury usługa Application Insights jest włączona, ale **śledzenie po stronie klienta jest wyłączone** (`ENABLE_AZURE_MONITOR_TRACING=false`). Utworzenie zasobu monitorowania nie dowodzi, że aplikacja eksportuje ślady. Moduł 5 obejmuje włączanie śledzenia i generowanie żądania testowego.
 
-1. Powinieneś zobaczyć to. Kliknij przycisk `Go to Microsoft Foundry Portal`. 
-   ![Foundry](../../../../../translated_images/pl/04-view-foundry-project.fb94ca41803f28f3.webp)
+Do badania problemów z uruchamianiem użyj dzienników aplikacji Container App/oraz błędów API. W Foundry sprawdź dostępne widoki śledzenia i monitorowania agenta. Wpisy ewaluacyjne wymagają odpowiedniej konfiguracji, obsługiwanych ewaluatorów/i regionu oraz rzeczywistych żądań; nie ma gwarancji, że pojawią się automatycznie przy każdym uruchomieniu.
 
-1. Zobaczysz stronę projektu Foundry dla Twojej aplikacji AI
-   ![Project](../../../../../translated_images/pl/05-visit-foundry-portal.d734e98135892d7e.webp)
+Pozostaw przechwytywanie treści monitów/i odpowiedzi wyłączone, chyba że wcześniej sprawdzono wymagania dotyczące prywatności, przechowywania, dostępu i redagowania danych.
 
-1. Kliknij `Agents` - zobaczysz domyślnego agenta wdrożonego w Twoim projekcie
-   ![Agents](../../../../../translated_images/pl/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Poznaj wartości środowiska
 
-1. Wybierz go - zobaczysz szczegóły agenta. Zwróć uwagę na następujące elementy:
+AZD zapisuje wybrane środowisko w `.azure/<environment-name>/`. Trwałe dane wejściowe i wyniki wdrożenia można odczytać za pomocą:
 
-      - Agent domyślnie używa File Search (zawsze)
-      - W polu `Knowledge` agenta znajduje się informacja, że ma 32 przesłane pliki (do wyszukiwania w plikach)
-      ![Agents](../../../../../translated_images/pl/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Poszukaj opcji `Data+indexes` w lewym menu i kliknij, aby zobaczyć szczegóły.
+`azd env get-values` wyświetla wszystkie wartości, które mogą obejmować poufne ustawienia. Nie wklejaj tych danych do publicznych zgłoszeń ani dzienników.
 
-      - Powinieneś zobaczyć 32 przesłane pliki danych dla wiedzy.
-      - Będą one odpowiadały 12 plikom klienta i 20 plikom produktów w `src/files` 
-      ![Data](../../../../../translated_images/pl/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD korzysta z wybranego środowiska podczas uruchamiania poleceń/i haków, a zmienne środowiskowe procesu również mogą wpływać na polecenia i szablony. Nie oznacza to, że **wartości zostaną** wyeksportowane do powłoki nadrzędnej ani do każdego niezależnie uruchomionego procesu Python. Postępuj zgodnie z [instrukcjami lokalnego programowania dla przykładu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Zweryfikowałeś działanie agenta!** 
+Wartości domyślne szablonu mogą być stosowane w `infra/main.parameters.json` bez wyświetlania ich jako jawnych wartości lokalnych. Ustawienie dowolnej zmiennej nie zmieni infrastruktury, chyba że szablon z niej korzysta.
 
-1. Odpowiedzi agenta opierają się na wiedzy zawartej w tych plikach. 
-1. Możesz teraz zadawać pytania związane z tymi danymi i otrzymywać ugruntowane odpowiedzi.
-1. Przykład: `customer_info_10.json` opisuje 3 zakupy dokonane przez "Amandę Perez"
+Na przykład, aby jawnie wybrać zweryfikowane ustawienia domyślne modelu:
 
-Wróć do karty przeglądarki z punktem końcowym Container App i zapytaj: `Jakie produkty posiada Amanda Perez?`. Powinieneś zobaczyć coś podobnego:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/pl/09-ask-in-aca.4102297fc465a4d5.webp)
+Najpierw sprawdź zgodność, pojemność, dostępność i planowane zmiany. Aktualizacja infrastruktury wymaga aprowizacji; samo `azd deploy` nie wystarczy. Zmiana na obsługiwany model zwykle nie wymaga całkowitego usuwania aplikacji.
 
----
+`azd env refresh` pobiera wyniki wdrożenia dla dostępnego środowiska; nie odtwarza wszystkich niestandardowych danych wejściowych, nie synchronizuje wpisów tajnych ani nie zastępuje zarządzania konfiguracją.
 
-## 6. Plac zabaw agenta
+## 9. Zapisz stan bazowy
 
-Zbudujmy trochę więcej intuicji o możliwościach Microsoft Foundry, biorąc agenta na jazdę próbną na Agents Playground. 
+- [ ] Zweryfikowano właściwe środowisko, subskrypcję, region i model.
+- [ ] Aprowizacja, wdrażanie i wymagane haki konfiguracji zakończyły się bez nierozwiązanych błędów.
+- [ ] Sprawdzono dostęp do aplikacji, czat, wyszukiwanie i cytaty.
+- [ ] Ustalono/wersję agenta i źródło wiedzy.
+- [ ] Udokumentowano wymagania wstępne dotyczące obserwowalności i wszelkie pozostałe przeszkody.
 
-1. Wróć do strony `Agents` w Microsoft Foundry - wybierz domyślnego agenta
-1. Kliknij opcję `Try in Playground` - powinieneś zobaczyć interfejs placu zabaw jak ten
-1. Zadaj to samo pytanie: `Jakie produkty posiada Amanda Perez?`
-
-    ![Data](../../../../../translated_images/pl/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Otrzymujesz tę samą (lub podobną) odpowiedź - ale także dodatkowe informacje, które możesz wykorzystać do oceny jakości, kosztu i wydajności swojej aplikacji agentowej. Na przykład:
-
-1. Zauważ, że odpowiedź cytuje pliki danych użyte do "podstawienia" odpowiedzi
-1. Najedź kursorem na którąkolwiek z etykiet plików — czy dane odpowiadają Twojemu zapytaniu i wyświetlonej odpowiedzi?
-
-Widzisz również wiersz _statystyk_ poniżej odpowiedzi. 
-
-1. Najedź kursorem na dowolną metrykę — np. Safety. Zobaczysz coś takiego
-1. Czy oceniona ocena odpowiada Twojej intuicji co do poziomu bezpieczeństwa odpowiedzi?
-
-      ![Data](../../../../../translated_images/pl/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Wbudowana obserwowalność
-
-Obserwowalność oznacza instrumentowanie aplikacji w celu generowania danych, które można wykorzystać do zrozumienia, debugowania i optymalizacji jej działania. Aby to poczuć:
-
-1. Kliknij przycisk `View Run Info` - zobaczysz ten widok. To przykład działania [Śledzenia agenta (Agent tracing)](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground). _Ten widok możesz także uzyskać, klikając Thread Logs w menu na najwyższym poziomie_.
-
-   - Zapoznaj się ze krokami uruchomienia i narzędziami użytymi przez agenta
-   - Zrozum całkowitą liczbę tokenów (w porównaniu do zużycia tokenów wyjściowych) dla odpowiedzi
-   - Poznaj opóźnienia i gdzie spędzany jest czas podczas wykonania
-
-      ![Agent](../../../../../translated_images/pl/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Kliknij zakładkę `Metadata`, aby zobaczyć dodatkowe atrybuty uruchomienia, które mogą zapewnić użyteczny kontekst do debugowania problemów później.   
-
-      ![Agent](../../../../../translated_images/pl/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Kliknij zakładkę `Evaluations`, aby zobaczyć automatyczne oceny odpowiedzi agenta. Obejmują one oceny bezpieczeństwa (np. samookaleczenie) oraz specyficzne dla agenta oceny (np. rozstrzygnięcie intencji, zgodność z zadaniem).
-
-      ![Agent](../../../../../translated_images/pl/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Na koniec, kliknij zakładkę `Monitoring` w menu bocznym.
-
-      - Wybierz zakładkę `Resource usage` na wyświetlonej stronie i zobacz metryki.
-      - Śledź użycie aplikacji pod względem kosztów (tokeny) i obciążenia (żądania).
-      - Śledź opóźnienie aplikacji do pierwszego bajtu (przetwarzanie wejścia) i ostatniego bajtu (wyjście).
-
-      ![Agent](../../../../../translated_images/pl/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Zmienne środowiskowe
-
-Jak dotąd przeszliśmy przez wdrożenie w przeglądarce — i zwalidowaliśmy provisioning infrastruktury oraz działanie aplikacji. Ale aby pracować z aplikacją _na poziomie kodu_, musimy skonfigurować lokalne środowisko deweloperskie odpowiednimi zmiennymi potrzebnymi do pracy z tymi zasobami. Użycie `azd` to ułatwia.
-
-1. Azure Developer CLI [używa zmiennych środowiskowych](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash) do przechowywania i zarządzania ustawieniami konfiguracyjnymi wdrożeń aplikacji.
-
-1. Zmienne środowiskowe są przechowywane w `.azure/<env-name>/.env` – w ten sposób są przypisane do środowiska `env-name` używanego podczas wdrożenia i pomagają izolować środowiska dla różnych celów wdrożeniowych w tym samym repozytorium.
-
-1. Zmienne środowiskowe są automatycznie ładowane przez polecenie `azd` przy każdym wykonaniu konkretnej komendy (np. `azd up`). Zauważ, że `azd` nie odczytuje automatycznie zmiennych środowiskowych na poziomie systemu operacyjnego (np. ustawionych w terminalu) – zamiast tego użyj `azd set env` i `azd get env`, aby przekazać informacje w skryptach.
-
-
-Wypróbujmy kilka poleceń:
-
-1. Pobierz wszystkie zmienne środowiskowe ustawione dla `azd` w tym środowisku:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Zobaczysz coś takiego:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Pobierz konkretną wartość – np. chcę sprawdzić, czy ustawiliśmy wartość `AZURE_AI_AGENT_MODEL_NAME`
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Zobaczysz coś takiego – domyślnie nie było ustawione!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Ustaw nową zmienną środowiskową dla `azd`. Tutaj aktualizujemy nazwę modelu agenta. _Uwaga: wszelkie zmiany będą natychmiast odzwierciedlone w pliku `.azure/<env-name>/.env`.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Teraz wartość powinna być ustawiona:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Zauważ, że niektóre zasoby są trwałe (np. wdrożenia modeli) i mogą wymagać więcej niż tylko `azd up`, aby wymusić ponowne wdrożenie. Spróbujmy wyczyścić pierwotne wdrożenie i ponownie wdrożyć z zmienionymi zmiennymi środowiskowymi.
-
-1. **Odświeżenie** Jeśli wcześniej wdrożyłeś infrastrukturę za pomocą szablonu azd – możesz _odświeżyć_ stan swoich lokalnych zmiennych środowiskowych na podstawie aktualnego stanu wdrożenia Azure, używając tego polecenia:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      To potężny sposób na _synchronizację_ zmiennych środowiskowych między dwoma lub więcej lokalnymi środowiskami deweloperskimi (np. zespół z wieloma programistami) - pozwalający wdrożonej infrastrukturze służyć jako źródło prawdy dla stanu zmiennych środowiskowych. Członkowie zespołu po prostu _odświeżają_ zmienne, aby wrócić do synchronizacji.
-
----
-
-## 9. Gratulacje 🏆
-
-Właśnie ukończyłeś kompletny przepływ pracy, w którym:
-
-- [X] Wybrałeś szablon AZD, którego chcesz użyć
-- [X] Otworzyłeś szablon w obsługiwanym środowisku deweloperskim
-- [X] Wdrożyłeś szablon i potwierdziłeś, że działa
+Przejdź do [Analiza szablonu](3-Deconstruct-AI-Template.md).
 
 ---
 

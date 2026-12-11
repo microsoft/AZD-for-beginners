@@ -1,6 +1,7 @@
-# 5. Dostosuj szablon
+# 5. Dostosowywanie szablonu
 
-!!! tip "PO ZAKOŃCZENIU TEGO MODUŁU BĘDZIESZ POTRAFIŁ"
+[!TIP]
+> **PO UKOŃCZENIU TEGO MODUŁU BĘDZIESZ UMIEĆ:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,15 +11,15 @@
 
 ---
 
-## 5.1 Ustal punkt odniesienia
+## 5.1 Ustalenie punktu odniesienia
 
-Użyj zainicjowanego repozytorium [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) z poprzednich modułów. Zapisz rewizję szablonu, wersję AZD, wybrane środowisko, wdrożenie modelu oraz działające przykładowe pytania przed wprowadzeniem jakichkolwiek zmian.
+Użyj zainicjowanego [Rozpocznij pracę z agentami AI](https://github.com/Azure-Samples/get-started-with-ai-agents) repozytorium z poprzednich modułów. Zapisz wersję szablonu, wersję AZD, wybrane środowisko, wdrożony model oraz przykładowe pytania, na które aplikacja działa, zanim cokolwiek zmienisz.
 
-Przykład implementuje aplikację czatową wspieraną przez agenta. Nie staje się **dwoma agentami systemem sprzedaży detalicznej** tylko przez ustawienie zmiennych środowiskowych lub zapisanie dodatkowych plików instrukcji. Dodatkowi agenci, obsługa narzędzi, trasowanie, autoryzacja i dostęp do danych wymagają kodu aplikacji.
+Przykład implementuje aplikację czatu obsługiwaną przez agenta. Nie **staje się** systemem sprzedaży detalicznej z dwoma agentami tylko przez ustawienie zmiennych środowiskowych lub zapisanie dodatkowych plików z instrukcjami. Dodatkowi agenci, procedury obsługi narzędzi, routing, autoryzacja i dostęp do danych wymagają kodu aplikacji.
 
-Sprawdź instrukcje i narzędzia aktualnie wdrożonego agenta w Foundry. Przetestuj jedno pytanie faktograficzne, jedno pytanie o wyszukiwanie i jedno pytanie, na które przykładowe dane nie mogą odpowiedzieć. Zweryfikuj cytaty na podstawie faktycznych dokumentów źródłowych, a nie zakładaj, że płynna odpowiedź jest poprawna.
+Sprawdź instrukcje i narzędzia obecnie wdrożonego agenta w Foundry. Zadaj jedno pytanie faktograficzne, jedno pytanie wymagające wyszukiwania oraz jedno pytanie, na które nie da się odpowiedzieć na podstawie przykładowych danych. Zweryfikuj cytowania w rzeczywistych dokumentach źródłowych, zamiast zakładać, że płynna odpowiedź jest poprawna.
 
-## 5.2 Dostosuj wyszukiwanie wiedzy
+## 5.2 Dostosowywanie wyszukiwania informacji
 
 Szablon obsługuje wyszukiwanie oparte na plikach oraz opcjonalną integrację z Azure AI Search. Postępuj zgodnie z [aktualnym przewodnikiem AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) dotyczącym indeksowania i konfiguracji narzędzi.
 
@@ -29,103 +30,105 @@ azd provision --preview
 azd up
 ```
 
-Włączenie usługi to tylko część wyszukiwania. Przed przesłaniem własnych danych:
+Włączenie usługi to tylko jeden z elementów wyszukiwania. Zanim prześlesz własne dane:
 
-1. Potwierdź, że masz zgodę na używanie dokumentów i usuń informacje wrażliwe.
-2. Wybierz model embedding wspierany w twoim regionie i ustaw jego kompatybilną wersję, typ wdrożenia oraz wymiar wektorów.
-3. Utwórz/wypełnij indeks zgodnie z udokumentowanym procesem przykładu.
-4. Skonfiguruj narzędzie wyszukiwania agenta do użycia tego indeksu.
-5. Przetestuj wyszukiwanie, cytaty, autoryzację oraz zachowanie gdy nie istnieje odpowiedni dokument.
+1. Upewnij się, że masz prawo korzystać z dokumentów, i usuń z nich informacje wrażliwe.
+2. Wybierz model osadzania obsługiwany w Twoim regionie i ustaw zgodną z nim wersję, typ wdrożenia oraz wymiary wektorów.
+3. Utwórz/i wypełnij indeks zgodnie z udokumentowaną procedurą przykładowej aplikacji.
+4. Skonfiguruj narzędzie wyszukiwania agenta tak, aby korzystało z tego indeksu.
+5. Przetestuj wyszukiwanie, cytowania, autoryzację oraz zachowanie aplikacji, gdy nie ma żadnego pasującego dokumentu.
 
-Nie zmieniaj modelu embedding z `text-embedding-3-small` na inny bez sprawdzenia wymiarów i przebudowy/przeindeksowania wektorów według potrzeb. Nazwa taka jak `retail-products` nie jest zaimplementowanym katalogiem ani polityką kontroli dostępu.
+Nie zmieniaj `text-embedding-3-small` na inny model osadzania bez sprawdzenia wymiarów i ponownego tworzenia//indeksowania wektorów w razie potrzeby. Nazwa taka jak `retail-products` nie oznacza zaimplementowanego katalogu ani zasad kontroli dostępu.
 
-## 5.3 Śledzenie i monitoring
+## 5.3 Śledzenie i monitorowanie
 
-Postępuj zgodnie z [przewodnikiem obserwowalności przykładu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Upewnij się, że wymagany zasób Application Insights i połączenie już istnieją; przy zmianie ustawień infrastruktury użyj `azd up`.
+Postępuj zgodnie z [przewodnikiem przykładowej aplikacji dotyczącym obserwowalności](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Upewnij się, że wymagany zasób Application Insights i połączenie już istnieją; w przypadku zmiany ustawień infrastruktury użyj `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Wyślij zapytanie testowe, następnie sprawdź logi aplikacji Container App i widok śledzenia agenta w Foundry. Sprawdź opóźnienia, wywołania narzędzi, błędy oraz korelację między zapytaniem a śladem. Nie zakładaj, że telemetry jest podłączona wyłącznie dlatego, że wdrożenie się powiodło.
+Wyślij żądanie testowe, a następnie sprawdź dzienniki aplikacji Container App oraz widok śledzenia agenta w Foundry. Sprawdź opóźnienia, wywołania narzędzi, błędy oraz korelację między żądaniem a śladem. Nie zakładaj, że telemetria jest podłączona tylko dlatego, że wdrożenie się powiodło.
 
-Pozostaw `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` wyłączone, chyba że wyraźnie przejrzałeś zgodę, redakcję, retencję i kontrolę dostępu. Ślady mogą zawierać wrażliwe argumenty narzędzi lub zawartość dokumentów, nawet gdy zwykłe logi aplikacji wyglądają na nieszkodliwe.
+Pozostaw `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` wyłączone, chyba że dokładnie sprawdzisz zgodę, redagowanie danych, ich przechowywanie oraz mechanizmy kontroli dostępu. Ślady mogą zawierać poufne argumenty narzędzi lub treść dokumentów, nawet jeśli zwykłe dzienniki aplikacji wydają się nieszkodliwe.
 
 ## 5.4 Ocena agenta
 
-Punkt wejścia oceny przykładu to obecnie [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), nie katalog `evals/`. Z katalogu głównego przykładu użyj środowiska Pythona spełniającego jego udokumentowane wymagania:
+Punktem wejścia do oceny w przykładowej aplikacji jest teraz [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), a nie katalog `evals/` . W katalogu głównym przykładowej aplikacji użyj środowiska Python spełniającego udokumentowane wymagania:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Przed uruchomieniem ukończ [wymagania wstępne oceny](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testy ładują konfigurację z wybranego `.azure/<environment>/.env`; potwierdź, że wybrane jest zamierzone środowisko. Ważne dane wejściowe to:
+Przed uruchomieniem spełnij [wymagania wstępne dotyczące oceny](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testy wczytują konfigurację z wybranego `.azure/<environment>/.env`; upewnij się, że wybrano właściwe środowisko. Ważne dane wejściowe obejmują:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, używany w formacie wymaganym przez aktualny przykład (przeglądana wersja używa `agent_name:agent_version`)
+- `AZURE_EXISTING_AGENT_ID`, w formacie wymaganym przez aktualną wersję przykładowej aplikacji (w używanej wersji jest to `agent_name:agent_version`)
 - `AZURE_AI_AGENT_DEPLOYMENT_NAME`, używany jako wdrożenie modelu oceniającego
 
-Zapoznaj się z testami, aby zrozumieć wybór ewaluatora, progi, wymagane role i koszty modelu. Zakończone uruchomienie nie jest automatycznie zdanym testem jakości; sprawdź wyniki, nieudane/błędne przypadki oraz powiązane wyniki w Foundry.
+Sprawdź testy, aby poznać wybór ewaluatora, progi, wymagane role i koszty modeli. Zakończone uruchomienie nie oznacza automatycznie, że bramka jakości została zaliczona; sprawdź wyniki, przypadki zakończone niepowodzeniem lub/błędem oraz powiązane wyniki w Foundry.
 
-### Oddzielne rozszerzenie ocen AZD
+### Osobne rozszerzenie AZD do ocen
 
-Powyższy test Pythona to **specyficzny dla przykładu przepływ pracy**. Opcjonalne rozszerzenie `azure.ai.evaluations` to inny przepływ pracy, z własną konfiguracją `evals/azure.eval.yaml`. Instalowane jest oddzielnie, nie jest zawarte w ogólnie dostępnym pakiecie `microsoft.foundry` 1.0:
+Powyższy test Python to **procedura właściwa dla przykładowej aplikacji**. Opcjonalne `azure.ai.evaluations` rozszerzenie to odrębna procedura, z własną `evals/azure.eval.yaml` konfiguracją. Instaluje się je osobno; nie jest częścią ogólnie dostępnego pakietu `microsoft.foundry` 1.0:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Pełne ustawienie rozszerzenia zobacz w [przepływach pracy oceny i migracji](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Od wersji beta.22 rozszerzenia agentów nie używaj usuniętych poleceń `azd ai agent eval`. Instalacja rozszerzenia ocen nie konwertuje testów Pythona przykładu ani nie tworzy automatycznie konfiguracji oceny.
+Kompletną konfigurację rozszerzenia opisano w [procedurach oceny i przewodniku migracji](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Od agents extension beta.22 nie używaj usuniętych `azd ai agent eval` poleceń. Zainstalowanie rozszerzenia evaluations nie przekształca testów Python przykładowej aplikacji ani nie tworzy automatycznie konfiguracji oceny.
 
-Dla oddzielnego **ćwiczenia hostowanego GA na agencie**, użyj pustego folderu poza próbą tego warsztatu i postępuj zgodnie z [instrukcją lokalna chmura Foundry](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Używa AZD 1.37.0+, pakietu `microsoft.foundry`, Pythona 3.13+ i aktualnego uv. Będziesz sprawdzał `azure.yaml`, testował lokalnie w Agent Inspector, wdrażał źródło dla zdalnej kompilacji Foundry oraz generował/przeglądał zbiór danych i rubrykę przed konfiguracją `azd ai eval init --name quality`. Nie zastępuj testów tego przykładu ani nie zakładaj, że instalacja pakietu zmienia jego model hostowania.
+W osobnym ćwiczeniu dotyczącym **hostowanego agenta w wersji GA**, użyj pustego folderu poza przykładową aplikacją z tego warsztatu i postępuj zgodnie z [przewodnikiem Foundry od środowiska lokalnego do chmury](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Wymaga ono AZD 1.37.0 lub nowszego, pakietu `microsoft.foundry` , Python 3.13 lub nowszego oraz aktualnej wersji uv. Sprawdzisz `azure.yaml`, przetestujesz lokalnie za pomocą Agent Inspector, wdrożysz kod źródłowy, aby zdalnie skompilować go w Foundry, oraz wygenerujesz/i sprawdzisz zestaw danych oraz rubrykę przed skonfigurowaniem `azd ai eval init --name quality`. Nie zastępuj tym testów tej przykładowej aplikacji ani nie zakładaj, że instalacja pakietu zmieni model hostingu.
 
-## 5.5 Sztuczna inteligencja red teaming i ciągła ocena
+## 5.5 Red teaming AI i ciągła ocena
 
-Aktualny przykład udostępnia [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Ukończ jego wymagania wstępne i przejrzyj zamierzony cel oraz koszty przed uruchomieniem:
+Aktualna przykładowa aplikacja udostępnia [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Przed uruchomieniem spełnij wymagania wstępne i sprawdź zamierzony cel oraz koszty:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Używaj autoryzowanego wdrożenia testowego i danych syntetycznych. Przejrzyj wygenerowane ataki i wyniki; to skanowanie nie potwierdza, że aplikacja jest bezpieczna lub zgodna.
+Użyj wdrożenia testowego, do którego masz upoważnienie, oraz danych syntetycznych. Sprawdź wygenerowane ataki i wyniki; skanowanie to nie dowodzi, że aplikacja jest bezpieczna ani zgodna z przepisami.
 
-Przewodnik po [obserwowalności](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) opisuje również ciągłą ewaluację konfigurowaną podczas uruchamiania kontenera. Ocena dotyczy rzeczywistych interakcji użytkowników, a nie generowanego ruchu testowego, a wsparcie ewaluatora różni się w zależności od regionu. Brak interakcji oznacza brak wpisów w ocenie. Zweryfikuj zainstalowaną wersję próbki oraz konfigurację ewaluatora, zamiast zakładać, że każde wdrożenie ma te same domyślne ustawienia.
+W [przewodniku dotyczącym obserwowalności](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) opisano również ciągłą ocenę konfigurowaną podczas uruchamiania kontenera. Ocenia ona rzeczywiste interakcje użytkowników, a nie wygenerowany ruch testowy, a obsługa ewaluatorów różni się w zależności od regionu. Brak interakcji oznacza brak wpisów oceny. Zamiast zakładać, że każde wdrożenie ma takie same ustawienia domyślne, sprawdź zainstalowaną wersję przykładowej aplikacji i konfigurację ewaluatora.
 
-Uwierzytelnianie jest oddzielone od ewaluacji. Postępuj zgodnie z udokumentowanym ustawieniem tożsamości/dostępu próbki. Nie ma udokumentowanego „fallbacku basic auth”, na którym można polegać w celu ochrony publicznego punktu końcowego.
+Uwierzytelnianie jest odrębne od oceny. Postępuj zgodnie z udokumentowaną w przykładowej aplikacji konfiguracją tożsamości i/dostępu. Nie ma udokumentowanego „zapasowego uwierzytelniania podstawowego”, na którym można polegać przy ochronie publicznego punktu końcowego.
 
-## 5.6 Ćwiczenie projektowe: personalizacja w handlu detalicznym
+## 5.6 Ćwiczenie projektowe: dostosowanie rozwiązania dla handlu detalicznego
 
-!!! warning "Ćwiczenie projektowe, a nie kompletne wdrożenie"
+> [!WARNING]
+> **Ćwiczenie projektowe — nieukończone wdrożenie**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Napisz krótki plan uwzględniający:
+Przygotuj krótki plan obejmujący:
 
-| Obszar | Decyzja i dowody do zebrania |
+| Obszar | Decyzja i dane do zebrania |
 |------|----------------------------------|
-| Odpowiedzialności agenta | Zacznij od jednego agenta lub uzasadnij osobne agenty Shopper i Loyalty oraz logikę routingu |
-| Dane | Zdefiniuj syntetyczny katalog/zestaw nagród oraz odpowiedzialność za aktualizacje |
-| Narzędzia | Najpierw zaimplementuj obsługę tylko do odczytu; określ autoryzację i walidację dla zapisów |
-| Modele | Wybierz dostępne kombinacje modeli/wersji/SKU i zweryfikuj limity; unikaj przygotowywania nieużywanych modeli |
-| Wyszukiwanie | Zdefiniuj indeksowanie, wymiary embedowania, cytowania i kontrolę dostępu na poziomie dokumentu |
-| Ewaluacja | Dodaj przypadki oczekiwanych odpowiedzi, niewspieranych pytań, użycia narzędzi i bezpieczeństwa z explicitnymi progami |
-| Operacje | Zdefiniuj telemetrię, budżety opóźnień/błędów, limity kosztów i odpowiedzialność za sprzątanie |
+| Obowiązki agenta | Zacznij od jednego agenta albo uzasadnij rozdzielenie na agentów Shopper i Loyalty oraz logikę routingu |
+| Dane | Zdefiniuj syntetyczny katalog/i zestaw danych o nagrodach oraz określ, kto odpowiada za aktualizacje |
+| Narzędzia | Najpierw zaimplementuj procedury obsługi tylko do odczytu; określ autoryzację i walidację dla operacji zapisu |
+| Modele | Wybierz dostępny model/i wersję/SKU, sprawdź przydział limitu; nie udostępniaj nieużywanych modeli |
+| Wyszukiwanie informacji | Określ zasady indeksowania, wymiary osadzeń, cytowania i kontroli dostępu na poziomie dokumentów |
+| Ocena | Dodaj przypadki dotyczące oczekiwanych odpowiedzi, pytań bez obsługi, użycia narzędzi i bezpieczeństwa wraz z jawnymi progami |
+| Operacje | Określ telemetrię, opóźnienia/budżety błędów, limity kosztów i odpowiedzialność za czyszczenie zasobów |
 
-Zapisanie `custom-agents/shopper-agent-instructions.md` nie powoduje, że próbka go załaduje. Znajdź kod aplikacji, który tworzy/aktualizuje agenta, podłącz tam swoje sprawdzone instrukcje i zweryfikuj wersję agenta przed testowaniem. Instrukcje nie mogą nadawać dostępu do danych lub narzędzi, które nie zostały przez Ciebie zaimplementowane.
+Zapisanie `custom-agents/shopper-agent-instructions.md` nie powoduje, że przykładowa aplikacja go wczyta. Znajdź kod aplikacji, który tworzy/i aktualizuje agenta, podłącz tam sprawdzone instrukcje i przed testowaniem zweryfikuj wersję wynikowego agenta. Instrukcje nie mogą przyznać dostępu do danych ani narzędzi, których nie zaimplementowano.
 
-Wprowadzaj zmiany pojedynczo, ponownie wdrażaj zmienione komponenty i powtarzaj swoje pytania bazowe i ewaluacje. Zachowaj działającą wersję do porównania. Dla inspiracji architektonicznej zobacz [retail blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), który również nie jest kompletną aplikacją detaliczną.
+Wprowadzaj po jednej zmianie naraz, ponownie wdrażaj zmienione komponenty i powtarzaj pytania bazowe oraz oceny. Zachowaj działającą wersję do porównania. Inspiracji architektonicznych poszukaj w [projekcie referencyjnym dla handlu detalicznego](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), który również nie jest kompletną aplikacją dla handlu detalicznego.
 
-!!! quote "NA KONIEC TEGO LABORATORIUM POWINIENEŚ MIEĆ"
+> [!NOTE]
+> **PO UKOŃCZENIU TEGO LABORATORIUM POWINIENEŚ MIEĆ**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Kontynuuj do [Demontaż infrastruktury](6-Teardown-Infrastructure.md).
+Przejdź dalej do [Usuwanie infrastruktury](6-Teardown-Infrastructure.md).
 
 ---
 

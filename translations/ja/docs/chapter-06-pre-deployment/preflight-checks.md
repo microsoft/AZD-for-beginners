@@ -1,73 +1,75 @@
-# AZD デプロイの事前チェック
+# AZD デプロイ前の事前チェック
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD入門](../../README.md)
-- **📖 Current Chapter**: 第6章 - デプロイ前の検証と計画
-- **⬅️ Previous**: [SKU の選択](sku-selection.md)
-- **➡️ Next Chapter**: [第7章: トラブルシューティング](../chapter-07-troubleshooting/common-issues.md)
-- **🔧 Related**: [第4章: デプロイガイド](../chapter-04-infrastructure/deployment-guide.md)
+**章のナビゲーション:**
+- **📚 コースのホーム**: [AZD 入門](../../README.md)
+- **📖 現在の章**: 第6章 - デプロイ前の検証と計画
+- **⬅️ 前へ**: [SKU の選択](sku-selection.md)
+- **➡️ 次の章**: [第7章：トラブルシューティング](../chapter-07-troubleshooting/common-issues.md)
+- **🔧 関連項目**: [第4章：デプロイガイド](../chapter-04-infrastructure/deployment-guide.md)
 
 ## はじめに
 
-この包括的なガイドは、Azure Developer CLI デプロイの開始前に成功を確実にするための事前検証スクリプトと手順を提供します。認証、リソースの可用性、クォータ、セキュリティ準拠、パフォーマンス要件に対する自動チェックを実装して、デプロイ失敗を防ぎ、成功率を最適化する方法を学びます。
+この包括的なガイドでは、Azure Developer CLI のデプロイ開始前に、デプロイを成功させるための検証スクリプトと手順を紹介します。認証、リソースの可用性、クォータ、セキュリティコンプライアンス、パフォーマンス要件を自動チェックする方法を学び、デプロイの失敗を防ぎ、成功率を高めましょう。
 
 ## 学習目標
 
-このガイドを完了すると、以下を習得します:
-- 自動化された事前デプロイ検証技術とスクリプトの習得
-- 認証、権限、クォータに関する包括的なチェック戦略の理解
-- リソース可用性と容量検証手順の実装
-- 組織ポリシーに対するセキュリティおよび準拠チェックの設定
-- コスト見積りと予算検証ワークフローの設計
-- CI/CD パイプライン向けのカスタム事前チェック自動化の作成
+このガイドを修了すると、次のことができるようになります。
+- デプロイ前の自動検証手法とスクリプトを習得する
+- 認証、アクセス許可、クォータを包括的にチェックする方法を理解する
+- リソースの可用性と容量を検証する手順を実装する
+- 組織のポリシーに沿ったセキュリティおよびコンプライアンスのチェックを構成する
+- コスト見積もりと予算検証のワークフローを設計する
+- CI 用のカスタム事前チェック自動化を作成する/CD パイプライン
 
 ## 学習成果
 
-完了後、以下ができるようになります:
-- 包括的な事前検証スクリプトを作成および実行する
-- 異なるデプロイシナリオ向けの自動チェックワークフローを設計する
+修了時には、次のことができるようになります。
+- 包括的なデプロイ前検証スクリプトを作成して実行する
+- さまざまなデプロイシナリオに対応する自動チェックのワークフローを設計する
 - 環境固有の検証手順とポリシーを実装する
-- デプロイ準備状況のためのプロアクティブな監視とアラートを構成する
-- 事前デプロイの問題をトラブルシュートし是正措置を実施する
-- 事前チェックを DevOps パイプラインや自動化ワークフローに統合する
+- デプロイ準備状況を事前に監視し、アラートを構成する
+- デプロイ前の問題をトラブルシューティングし、是正措置を実施する
+- DevOps パイプラインと自動化ワークフローに事前チェックを組み込む
 
 ## 目次
 
 - [概要](#overview)
-- [自動化された事前確認スクリプト](#automated-pre-flight-script)
-- [手動検証チェックリスト](#codeblock1)
-- [環境の検証](#✅-backup-recovery)
-- [リソースの検証](#production-environment-validation)
-- [セキュリティおよびコンプライアンスの確認](#security--compliance-checks)
-- [パフォーマンスおよびキャパシティの計画](#performance--capacity-planning)
-- [一般的な問題のトラブルシューティング](#troubleshooting-common-issues)
+- [自動事前チェック スクリプト](#automated-pre-flight-script)
+- [手動検証チェックリスト](#manual-validation-checklist)
+- [環境の検証](#environment-validation)
+- [リソースの検証](#resource-validation)
+- [セキュリティとコンプライアンスのチェック](#security--compliance-checks)
+- [パフォーマンスと容量の計画](capacity-planning.md)
+- [よくある問題のトラブルシューティング](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 
 ## 概要
 
-事前チェックは、デプロイ前に実行される重要な検証で、以下を確認します:
+デプロイ前に実施する事前チェックは、次の項目を確認するために不可欠です。
 
-- <strong>ターゲットリージョンでのリソース可用性</strong>とクォータ
-- <strong>認証と権限</strong>が適切に構成されていること
-- <strong>テンプレートの有効性</strong>とパラメーターの正確性
-- <strong>ネットワーク接続</strong>と依存関係
-- <strong>組織ポリシーへのセキュリティ準拠</strong>
-- <strong>予算内でのコスト見積り</strong>
+- <strong>リソースの可用性</strong> とターゲット リージョンのクォータ
+- <strong>認証とアクセス許可</strong> が適切に構成されていること
+- <strong>テンプレートの妥当性</strong> とパラメーターの正確性
+- <strong>ネットワーク接続</strong> と依存関係
+- <strong>セキュリティコンプライアンス</strong> と組織のポリシーとの整合性
+- <strong>コスト見積もり</strong> が予算の範囲内であること
 
 ### 事前チェックを実行するタイミング
 
-- 新しい環境に対しての<strong>最初のデプロイ前</strong>
-- <strong>テンプレートに大きな変更があった後</strong>
+- <strong>初回デプロイの前</strong> 新しい環境への
+- <strong>テンプレートに大幅な変更を加えた後</strong>
 - <strong>本番環境へのデプロイ前</strong>
-- **Azure リージョンを変更する場合**
-- **CI/CD パイプラインの一部として**
+- **Azure リージョンを変更するとき**
+- **CI の一部として/CD パイプライン**
 
 ---
 
-## 自動化された事前チェック用スクリプト
+## 自動事前チェック スクリプト
 
-### PowerShell 事前チェックツール
+> **対象範囲と前提条件:** これらは、この章で提供されるローカル ファイルではなく、ご自身のプロジェクトに保存して使うための出発点となるスクリプトです。PowerShell 版には PowerShell が必要です。 **7.3+** (ネイティブ コマンドのエラー伝播) および `powershell-yaml` モジュール（ `ConvertFrom-Yaml`）。Bash 版には Bash、 `jq`Python 3.10 以降、PyYAML が必要です。どちらの版にも Azure CLI、azd、および動作する Bicep プロジェクトが必要です。これらは診断用であり、デプロイの準備状況、容量、コンプライアンスを証明するものではありません。実行する前にテンプレートのフックを確認してください。 `azd provision --preview`フックは任意のプロジェクト コマンドを実行できます。
+
+### PowerShell 事前チェック ツール
 
 ```powershell
 #!/usr/bin/env pwsh
@@ -100,7 +102,14 @@ param(
     [switch]$Detailed
 )
 
-# 出力の色分け
+# Fail native commands into catch blocks instead of reporting false successes.
+$ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSVersion -lt [version]'7.3') {
+    throw 'PowerShell 7.3+ is required for this script.'
+}
+$PSNativeCommandUseErrorActionPreference = $true
+
+# Color coding for output
 $Red = "`e[31m"
 $Green = "`e[32m"
 $Yellow = "`e[33m"
@@ -128,7 +137,7 @@ function Write-Status {
 function Test-Prerequisites {
     Write-Host "${Blue}=== Prerequisites Check ===${Reset}"
     
-    # AZD のインストールを確認する
+    # Check AZD installation
     try {
         $azdVersion = azd version --output json | ConvertFrom-Json
         Write-Status "AZD CLI installed" "Success" "Version: $($azdVersion.azd.version)"
@@ -138,7 +147,7 @@ function Test-Prerequisites {
         return $false
     }
     
-    # Azure CLI のインストールを確認する
+    # Check Azure CLI installation
     try {
         $azVersion = az version --output json | ConvertFrom-Json
         Write-Status "Azure CLI installed" "Success" "Version: $($azVersion.'azure-cli')"
@@ -148,7 +157,7 @@ function Test-Prerequisites {
         return $false
     }
     
-    # PowerShell のバージョンを確認する
+    # Check PowerShell version
     if ($PSVersionTable.PSVersion.Major -ge 7) {
         Write-Status "PowerShell version" "Success" "Version: $($PSVersionTable.PSVersion)"
     }
@@ -163,23 +172,23 @@ function Test-Authentication {
     Write-Host "`n${Blue}=== Authentication Check ===${Reset}"
     
     try {
-        # AZD の認証を確認する
+        # Check AZD authentication
         $azdAuth = azd auth login --check-status --output json 2>$null | ConvertFrom-Json
-        if ($azdAuth.status -eq "Logged-in") {
-            Write-Status "AZD authentication" "Success" "User: $($azdAuth.principalName)"
+        if ($azdAuth.status -eq "success") {
+            Write-Status "AZD authentication" "Success" "Token available; expires $($azdAuth.expiresOn)"
         }
         else {
             Write-Status "AZD authentication" "Error" "Run 'azd auth login'"
             return $false
         }
         
-        # Azure CLI の認証を確認する
+        # Check Azure CLI authentication
         $azAccount = az account show --output json | ConvertFrom-Json
         Write-Status "Azure CLI authentication" "Success" "Subscription: $($azAccount.name)"
         
-        # サブスクリプションへのアクセス権を検証する
+        # Validate subscription access
         $subscriptionId = $azAccount.id
-        $subscription = az account subscription show --subscription-id $subscriptionId --output json | ConvertFrom-Json
+        $subscription = az account show --subscription $subscriptionId --output json | ConvertFrom-Json
         Write-Status "Subscription access" "Success" "State: $($subscription.state)"
         
         return $true
@@ -194,39 +203,29 @@ function Test-Permissions {
     Write-Host "`n${Blue}=== Permissions Check ===${Reset}"
     
     try {
-        # 現在のユーザーのロール割り当てを取得する
+        # Get current user's role assignments
         $roleAssignments = az role assignment list --assignee (az account show --query user.name --output tsv) --output json | ConvertFrom-Json
         
         $hasContributor = $roleAssignments | Where-Object { 
             $_.roleDefinitionName -eq "Contributor" -or 
-            $_.roleDefinitionName -eq "Owner" -or
-            $_.roleDefinitionName -eq "User Access Administrator"
+            $_.roleDefinitionName -eq "Owner"
         }
         
         if ($hasContributor) {
-            Write-Status "Required permissions" "Success" "Contributor or higher role found"
+            Write-Status "Role assignment inventory" "Info" "Contributor/Owner found; verify effective scope, policy and any role-assignment permissions separately"
         }
         else {
             Write-Status "Required permissions" "Warning" "May need Contributor role for deployment"
         }
         
-        # リソースグループの作成をテストする（指定されている場合）
+        # Test resource group creation (if specified)
         if ($ResourceGroup) {
             $rgExists = az group exists --name $ResourceGroup --output tsv
             if ($rgExists -eq "true") {
                 Write-Status "Resource group access" "Success" "Resource group '$ResourceGroup' exists"
             }
             else {
-                # リソースグループを作成できるかテストする
-                try {
-                    az group create --name "preflight-test-rg" --location $Location --output none
-                    az group delete --name "preflight-test-rg" --yes --output none
-                    Write-Status "Resource group creation" "Success" "Can create resource groups"
-                }
-                catch {
-                    Write-Status "Resource group creation" "Error" "Cannot create resource groups"
-                    return $false
-                }
+                Write-Status "Resource group creation" "Warning" "Group does not exist. Review subscription-scope permissions; this diagnostic does not create/delete test groups."
             }
         }
         
@@ -242,25 +241,28 @@ function Test-QuotasAndLimits {
     Write-Host "`n${Blue}=== Quotas and Limits Check ===${Reset}"
     
     try {
-        # コンピュートのクォータを確認する
+        # Check compute quotas
         $computeUsage = az vm list-usage --location $Location --output json | ConvertFrom-Json
         
-        # 特定のクォータを確認する
+        # Check specific quotas
         $coreQuota = $computeUsage | Where-Object { $_.name.value -eq "cores" }
-        if ($coreQuota) {
+        if ($coreQuota -and $coreQuota.limit -gt 0) {
             $usagePercent = [math]::Round(($coreQuota.currentValue / $coreQuota.limit) * 100, 2)
             if ($usagePercent -lt 80) {
                 Write-Status "Compute cores quota" "Success" "$($coreQuota.currentValue)/$($coreQuota.limit) ($usagePercent%)"
+            } else {
+                Write-Status "Compute cores quota" "Warning" "Missing or zero quota; verify service requirements"
             }
             else {
                 Write-Status "Compute cores quota" "Warning" "$($coreQuota.currentValue)/$($coreQuota.limit) ($usagePercent%)"
             }
         }
         
-        # App Service の制限を確認する
+        # Check App Service limits
         try {
             $appServiceUsage = az appservice list-locations --sku S1 --output json | ConvertFrom-Json
-            if ($appServiceUsage | Where-Object { $_.name -eq $Location }) {
+            $displayLocation = az account list-locations --query "[?name=='$Location'].displayName | [0]" -o tsv
+            if ($appServiceUsage | Where-Object { $_.name -eq $Location -or $_.name -eq $displayLocation }) {
                 Write-Status "App Service availability" "Success" "Available in $Location"
             }
             else {
@@ -271,28 +273,27 @@ function Test-QuotasAndLimits {
             Write-Status "App Service quota check" "Warning" "Could not verify App Service limits"
         }
         
-        # ストレージアカウントの制限を確認する
-        $storageAccounts = az storage account list --output json | ConvertFrom-Json
-        $accountCount = ($storageAccounts | Measure-Object).Count
-        if ($accountCount -lt 200) {
-            Write-Status "Storage account limit" "Success" "$accountCount/250 storage accounts"
+        # Check storage account limits
+        $storageUsage = @(az storage account show-usage --location $Location --output json | ConvertFrom-Json)[0]
+        if ($storageUsage -and $storageUsage.limit -gt 0 -and $storageUsage.currentValue -lt $storageUsage.limit) {
+            Write-Status "Storage account quota" "Info" "$($storageUsage.currentValue)/$($storageUsage.limit) in $Location"
         }
         else {
-            Write-Status "Storage account limit" "Warning" "$accountCount/250 storage accounts"
+            Write-Status "Storage account quota" "Warning" "No headroom or missing quota data"
         }
         
         return $true
     }
     catch {
         Write-Status "Quota check failed" "Warning" $_.Exception.Message
-        return $true # 非ブロッキング
+        return $true # Non-blocking
     }
 }
 
 function Test-NetworkConnectivity {
     Write-Host "`n${Blue}=== Network Connectivity Check ===${Reset}"
     
-    # Azure エンドポイントをテストする
+    # Test Azure endpoints
     $endpoints = @(
         "https://management.azure.com/",
         "https://login.microsoftonline.com/",
@@ -306,13 +307,19 @@ function Test-NetworkConnectivity {
             Write-Status "Connectivity to $endpoint" "Success" "Status: $($response.StatusCode)"
         }
         catch {
-            Write-Status "Connectivity to $endpoint" "Error" $_.Exception.Message
+            # A 401/403/404 response may still prove HTTP reachability.
+            if ($_.Exception.Response) {
+                Write-Status "Connectivity to $endpoint" "Info" "HTTP response received; this is not an authorization test"
+            } else {
+                Write-Status "Connectivity to $endpoint" "Error" $_.Exception.Message
+                return $false
+            }
         }
     }
     
-    # DNS 解決をテストする
+    # Test DNS resolution
     try {
-        $dnsResult = Resolve-DnsName "management.azure.com" -ErrorAction Stop
+        $dnsResult = [System.Net.Dns]::GetHostAddresses("management.azure.com")
         Write-Status "DNS resolution" "Success" "Resolved successfully"
     }
     catch {
@@ -326,18 +333,21 @@ function Test-NetworkConnectivity {
 function Test-TemplateValidation {
     Write-Host "`n${Blue}=== Template Validation ===${Reset}"
     
-    # azure.yaml が存在するか確認する
+    # Check if azure.yaml exists
     if (Test-Path "azure.yaml") {
         Write-Status "azure.yaml found" "Success"
         
-        # azure.yaml を解析する
+        # Parse azure.yaml
         try {
+            if (-not (Get-Command ConvertFrom-Yaml -ErrorAction SilentlyContinue)) {
+                throw 'ConvertFrom-Yaml requires the powershell-yaml module.'
+            }
             $azureYaml = Get-Content "azure.yaml" -Raw | ConvertFrom-Yaml
             Write-Status "azure.yaml parsing" "Success"
             
-            # サービスを検証する
+            # Validate services
             if ($azureYaml.services) {
-                $serviceCount = ($azureYaml.services | Get-Member -MemberType NoteProperty).Count
+                $serviceCount = $azureYaml.services.Count
                 Write-Status "Services defined" "Success" "$serviceCount services found"
             }
             else {
@@ -345,7 +355,7 @@ function Test-TemplateValidation {
             }
         }
         catch {
-            Write-Status "azure.yaml parsing" "Error" "Invalid YAML format"
+            Write-Status "azure.yaml parsing" "Error" $_.Exception.Message
             return $false
         }
     }
@@ -354,13 +364,13 @@ function Test-TemplateValidation {
         return $false
     }
     
-    # インフラ関連ファイルを確認する
+    # Check for infrastructure files
     if (Test-Path "infra") {
         $bicepFiles = Get-ChildItem -Path "infra" -Filter "*.bicep" -Recurse
         if ($bicepFiles.Count -gt 0) {
             Write-Status "Infrastructure templates" "Success" "$($bicepFiles.Count) Bicep files found"
             
-            # main.bicep が存在する場合は検証する
+            # Validate main.bicep if it exists
             if (Test-Path "infra/main.bicep") {
                 try {
                     az bicep build --file "infra/main.bicep" --stdout | Out-Null
@@ -381,12 +391,12 @@ function Test-TemplateValidation {
         return $false
     }
     
-    # 🧪 新: インフラのプレビューをテストする（安全なドライラン）
+    # Preview ARM changes only after reviewing the project's hooks.
     try {
-        Write-Status "Infrastructure preview test" "Info" "Running safe dry-run validation..."
+        Write-Status "Infrastructure preview test" "Info" "Previewing proposed changes (not a capacity or deployment guarantee)..."
         $previewResult = azd provision --preview 2>$null
         if ($LASTEXITCODE -eq 0) {
-            Write-Status "Infrastructure preview" "Success" "Preview completed - no deployment errors detected"
+            Write-Status "Infrastructure preview" "Success" "Preview completed; review changes and remaining diagnostics"
         }
         else {
             Write-Status "Infrastructure preview" "Warning" "Preview detected potential issues - review before deployment"
@@ -403,7 +413,7 @@ function Test-RegionalAvailability {
     Write-Host "`n${Blue}=== Regional Availability Check ===${Reset}"
     
     try {
-        # location が有効か確認する
+        # Check if location is valid
         $locations = az account list-locations --output json | ConvertFrom-Json
         $validLocation = $locations | Where-Object { $_.name -eq $Location -or $_.displayName -eq $Location }
         
@@ -415,13 +425,13 @@ function Test-RegionalAvailability {
             return $false
         }
         
-        # リージョンでサービスが利用可能か確認する
+        # Check service availability in region
         $services = @("Microsoft.Web", "Microsoft.Sql", "Microsoft.Storage", "Microsoft.KeyVault")
         
         foreach ($service in $services) {
             try {
                 $providers = az provider show --namespace $service --output json | ConvertFrom-Json
-                $resourceTypes = $providers.resourceTypes | Where-Object { $_.locations -contains $Location }
+                $resourceTypes = $providers.resourceTypes | Where-Object { $_.locations -contains $validLocation.displayName }
                 
                 if ($resourceTypes) {
                     Write-Status "$service availability" "Success" "Available in $Location"
@@ -446,11 +456,11 @@ function Test-RegionalAvailability {
 function Test-CostEstimation {
     Write-Host "`n${Blue}=== Cost Estimation Check ===${Reset}"
     
-    # 簡易コスト見積もり（正確な見積もりには Azure Pricing API が必要）
+    # Basic cost estimation (would need Azure Pricing API for accurate estimates)
     Write-Status "Cost estimation" "Info" "Use Azure Pricing Calculator for detailed estimates"
     Write-Status "Monitoring setup" "Info" "Set up Azure Cost Management alerts"
     
-    # 予算が存在するか確認する
+    # Check if budget exists
     try {
         $budgets = az consumption budget list --output json 2>$null | ConvertFrom-Json
         if ($budgets -and $budgets.Count -gt 0) {
@@ -470,9 +480,9 @@ function Test-CostEstimation {
 function Test-SecurityCompliance {
     Write-Host "`n${Blue}=== Security & Compliance Check ===${Reset}"
     
-    # 一般的なセキュリティのベストプラクティスを確認する
+    # Text-search heuristics only: presence of keywords is not compliance proof.
     try {
-        # Key Vault が構成されているか確認する
+        # Check if Key Vault is configured
         if (Select-String -Path "infra/*.bicep" -Pattern "Microsoft.KeyVault" -Quiet) {
             Write-Status "Key Vault usage" "Success" "Key Vault detected in templates"
         }
@@ -480,7 +490,7 @@ function Test-SecurityCompliance {
             Write-Status "Key Vault usage" "Warning" "Consider using Key Vault for secrets"
         }
         
-        # マネージド ID の使用を確認する
+        # Check for managed identity usage
         if (Select-String -Path "infra/*.bicep" -Pattern "managedIdentity|SystemAssigned" -Quiet) {
             Write-Status "Managed Identity" "Success" "Managed Identity detected"
         }
@@ -488,7 +498,7 @@ function Test-SecurityCompliance {
             Write-Status "Managed Identity" "Warning" "Consider using Managed Identity"
         }
         
-        # HTTPS の強制がされているか確認する
+        # Check for HTTPS enforcement
         if (Select-String -Path "infra/*.bicep" -Pattern "httpsOnly.*true|requireHttps.*true" -Quiet) {
             Write-Status "HTTPS enforcement" "Success" "HTTPS enforcement detected"
         }
@@ -504,7 +514,7 @@ function Test-SecurityCompliance {
     }
 }
 
-# メインの実行
+# Main execution
 function Invoke-PreflightCheck {
     Write-Host "${Green}AZD Pre-flight Check${Reset}" -ForegroundColor Green
     Write-Host "Environment: $EnvironmentName"
@@ -516,7 +526,7 @@ function Invoke-PreflightCheck {
     $allPassed = $true
     $results = @{}
     
-    # すべてのチェックを実行する
+    # Run all checks
     $results["Prerequisites"] = Test-Prerequisites
     $results["Authentication"] = Test-Authentication
     $results["Permissions"] = Test-Permissions
@@ -527,7 +537,7 @@ function Invoke-PreflightCheck {
     $results["CostEstimation"] = Test-CostEstimation
     $results["SecurityCompliance"] = Test-SecurityCompliance
     
-    # 概要
+    # Summary
     Write-Host "`n${Blue}=== Pre-flight Check Summary ===${Reset}"
     
     $passedCount = 0
@@ -547,7 +557,7 @@ function Invoke-PreflightCheck {
     Write-Host ""
     if ($allPassed) {
         Write-Host "${Green}✓ All pre-flight checks passed ($passedCount/$totalCount)${Reset}"
-        Write-Host "${Green}✓ Ready for deployment!${Reset}"
+        Write-Host "${Green}✓ Implemented checks passed; review warnings and untested requirements.${Reset}"
         exit 0
     }
     else {
@@ -557,26 +567,27 @@ function Invoke-PreflightCheck {
     }
 }
 
-# プレフライトチェックを実行する
+# Run the pre-flight check
+azd env select $EnvironmentName
 Invoke-PreflightCheck
 ```
 
-### Bash実行前チェックツール
+### Bash 事前チェック ツール
 
 ```bash
 #!/bin/bash
-# Unix/Linux システム用のプレフライトチェック（Bash版）
+# Bash version of pre-flight checks for Unix/Linux systems
 
 set -euo pipefail
 
-# カラーコード
+# Color codes
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
 BLUE='\033[0;34m'
-NC='\033[0m' # 色なし
+NC='\033[0m' # No Color
 
-# グローバル変数
+# Global variables
 ENVIRONMENT_NAME=""
 LOCATION=""
 RESOURCE_GROUP=""
@@ -606,7 +617,7 @@ print_status() {
 check_prerequisites() {
     echo -e "${BLUE}=== Prerequisites Check ===${NC}"
     
-    # AZD のインストールを確認
+    # Check AZD installation
     if command -v azd >/dev/null 2>&1; then
         local azd_version=$(azd version --output json | jq -r '.azd.version')
         print_status "AZD CLI installed" "success" "Version: $azd_version"
@@ -615,7 +626,7 @@ check_prerequisites() {
         return 1
     fi
     
-    # Azure CLI のインストールを確認
+    # Check Azure CLI installation
     if command -v az >/dev/null 2>&1; then
         local az_version=$(az version --output json | jq -r '."azure-cli"')
         print_status "Azure CLI installed" "success" "Version: $az_version"
@@ -624,12 +635,16 @@ check_prerequisites() {
         return 1
     fi
     
-    # jq のインストールを確認
+    # Check jq installation
     if command -v jq >/dev/null 2>&1; then
         print_status "jq installed" "success"
     else
-        print_status "jq not found" "warning" "Install jq for better JSON parsing"
+        print_status "jq not found" "error" "jq is required"
+        return 1
     fi
+    python3 -c "import yaml" >/dev/null 2>&1 || {
+        print_status "Python/PyYAML not found" "error" "Python 3 and PyYAML are required"; return 1;
+    }
     
     return 0
 }
@@ -637,16 +652,16 @@ check_prerequisites() {
 check_authentication() {
     echo -e "\n${BLUE}=== Authentication Check ===${NC}"
     
-    # AZD の認証を確認
-    if azd auth login --check-status >/dev/null 2>&1; then
-        local principal_name=$(azd auth login --check-status --output json 2>/dev/null | jq -r '.principalName // "Unknown"')
-        print_status "AZD authentication" "success" "User: $principal_name"
+    # Check AZD authentication
+    # --check-status returns exit code 0 even when unauthenticated; inspect JSON.
+    if azd auth login --check-status --output json | jq -e '.status == "success"' >/dev/null; then
+        print_status "AZD authentication" "success" "Token available"
     else
         print_status "AZD authentication" "error" "Run 'azd auth login'"
         return 1
     fi
     
-    # Azure CLI の認証を確認
+    # Check Azure CLI authentication
     if az account show >/dev/null 2>&1; then
         local subscription_name=$(az account show --query 'name' --output tsv)
         print_status "Azure CLI authentication" "success" "Subscription: $subscription_name"
@@ -661,11 +676,11 @@ check_authentication() {
 check_template_validation() {
     echo -e "\n${BLUE}=== Template Validation ===${NC}"
     
-    # azure.yaml を確認
+    # Check azure.yaml
     if [[ -f "azure.yaml" ]]; then
         print_status "azure.yaml found" "success"
         
-        # 基本的な YAML 検証
+        # Basic YAML validation
         if python3 -c "import yaml; yaml.safe_load(open('azure.yaml'))" 2>/dev/null; then
             print_status "azure.yaml parsing" "success"
         else
@@ -677,13 +692,13 @@ check_template_validation() {
         return 1
     fi
     
-    # インフラストラクチャファイルを確認
+    # Check infrastructure files
     if [[ -d "infra" ]]; then
         local bicep_count=$(find infra -name "*.bicep" | wc -l)
         if [[ $bicep_count -gt 0 ]]; then
             print_status "Infrastructure templates" "success" "$bicep_count Bicep files found"
             
-            # 存在する場合は main.bicep を検証
+            # Validate main.bicep if exists
             if [[ -f "infra/main.bicep" ]]; then
                 if az bicep build --file "infra/main.bicep" --stdout >/dev/null 2>&1; then
                     print_status "Bicep template validation" "success" "main.bicep is valid"
@@ -706,7 +721,7 @@ check_template_validation() {
 check_regional_availability() {
     echo -e "\n${BLUE}=== Regional Availability Check ===${NC}"
     
-    # ロケーションが有効か確認
+    # Check if location is valid
     if az account list-locations --query "[?name=='$LOCATION' || displayName=='$LOCATION']" --output tsv | grep -q .; then
         print_status "Azure region" "success" "Location '$LOCATION' is valid"
     else
@@ -714,11 +729,13 @@ check_regional_availability() {
         return 1
     fi
     
-    # サービスが利用可能か確認
+    # Check service availability
     local services=("Microsoft.Web" "Microsoft.Sql" "Microsoft.Storage" "Microsoft.KeyVault")
     
+    local display_location
+    display_location=$(az account list-locations --query "[?name=='$LOCATION'].displayName | [0]" -o tsv)
     for service in "${services[@]}"; do
-        if az provider show --namespace "$service" --query "resourceTypes[?locations[?contains(@, '$LOCATION')]]" --output tsv | grep -q .; then
+        if az provider show --namespace "$service" --query "resourceTypes[?contains(locations, '$display_location')]" --output tsv | grep -q .; then
             print_status "$service availability" "success" "Available in $LOCATION"
         else
             print_status "$service availability" "warning" "May not be available in $LOCATION"
@@ -729,7 +746,7 @@ check_regional_availability() {
 }
 
 main() {
-    # コマンドライン引数を解析
+    # Parse command line arguments
     while [[ $# -gt 0 ]]; do
         case $1 in
             --environment-name)
@@ -755,7 +772,7 @@ main() {
         esac
     done
     
-    # 必須パラメーターを検証
+    # Validate required parameters
     if [[ -z "$ENVIRONMENT_NAME" || -z "$LOCATION" ]]; then
         echo "Usage: $0 --environment-name <name> --location <location> [--resource-group <rg>] [--detailed]"
         exit 1
@@ -768,20 +785,22 @@ main() {
     echo "Time: $(date '+%Y-%m-%d %H:%M:%S')"
     echo ""
     
-    # チェックを実行
+    # Run checks
     local all_passed=true
     
     check_prerequisites || all_passed=false
+    if ! $all_passed; then exit 1; fi
+    azd env select "$ENVIRONMENT_NAME" || exit 1
     check_authentication || all_passed=false
     check_template_validation || all_passed=false
     check_regional_availability || all_passed=false
     
-    # 概要
+    # Summary
     echo -e "\n${BLUE}=== Pre-flight Check Summary ===${NC}"
     
     if $all_passed; then
         echo -e "${GREEN}✓ All pre-flight checks passed${NC}"
-        echo -e "${GREEN}✓ Ready for deployment!${NC}"
+        echo -e "${GREEN}✓ Implemented checks passed; review warnings and untested requirements.${NC}"
         exit 0
     else
         echo -e "${RED}✗ Some pre-flight checks failed${NC}"
@@ -790,7 +809,7 @@ main() {
     fi
 }
 
-# メイン関数を実行
+# Run main function
 main "$@"
 ```
 
@@ -800,90 +819,93 @@ main "$@"
 
 ### デプロイ前チェックリスト
 
-このチェックリストを印刷し、デプロイ前に各項目を確認してください:
+このチェックリストを印刷し、デプロイ前に各項目を確認してください。
 
-#### ✅ 環境構築
+#### ✅ 環境のセットアップ
 - [ ] AZD CLI がインストールされ、最新バージョンに更新されている
 - [ ] Azure CLI がインストールされ、認証済みである
 - [ ] 正しい Azure サブスクリプションが選択されている
 - [ ] 環境名が一意で、命名規則に従っている
-- [ ] ターゲットのリソースグループが特定されている、または作成可能である
+- [ ] ターゲットのリソース グループが特定されている、または作成可能である
 
-#### ✅ 認証と権限
-- [ ] 成功裏に `azd auth login` で認証されている
-- [ ] ユーザーがターゲットのサブスクリプション/リソースグループに対して Contributor ロールを持っている
-- [ ] CI/CD 用にサービスプリンシパルが構成されている（該当する場合）
+#### ✅ 認証とアクセス許可
+- [ ] 次の方法で正常に認証済みである： `azd auth login`
+- [ ] ユーザーにターゲット サブスクリプションの共同作成者ロールが割り当てられている/リソース グループ
+- [ ] テンプレートでロールの割り当てを作成する場合、デプロイを実行する ID にもスコープ付きのロール割り当て権限がある (共同作成者ロールだけでは、これらの権限は付与されません)
+- [ ] CI 用にサービス プリンシパルが構成されている/CD (該当する場合)
 - [ ] 期限切れの証明書や資格情報がない
 
 #### ✅ テンプレートの検証
 - [ ] `azure.yaml` が存在し、有効な YAML である
-- [ ] azure.yaml に定義されたすべてのサービスに対応するソースコードがある
-- [ ] `infra/` ディレクトリ内の Bicep テンプレートが存在する
-- [ ] `main.bicep` がエラーなくコンパイルされる（`az bicep build --file infra/main.bicep`）
-- [ ] 🧪 インフラプレビューが正常に実行される（`azd provision --preview`）
-- [ ] 必要なすべてのパラメーターにデフォルト値があるか、提供される予定である
-- [ ] テンプレート内にハードコードされたシークレットがない
+- [ ] azure.yaml で定義されたすべてのサービスに対応するソース コードがある
+- [ ] ディレクトリ内の Bicep テンプレートが `infra/` 存在する
+- [ ] `main.bicep` エラーなくコンパイルできる (`az bicep build --file infra/main.bicep`)
+- [ ] 🧪 インフラストラクチャのプレビューが正常に実行される (`azd provision --preview`)
+- [ ] 必要なパラメーターすべてに既定値が設定されているか、実行時に指定される
+- [ ] テンプレートにハードコードされたシークレットがない
 
-#### ✅ リソース計画
-- [ ] ターゲット Azure リージョンが選択され、検証されている
-- [ ] 必要な Azure サービスがターゲットリージョンで利用可能である
-- [ ] 計画したリソースに対して十分なクォータが利用可能である
-- [ ] リソース名の競合がチェックされている
-- [ ] リソース間の依存関係が理解されている
+#### ✅ リソースの計画
+- [ ] ターゲット Azure リージョンが選択され、検証済みである
+- [ ] 必要な Azure サービスがターゲット リージョンで利用可能である
+- [ ] 計画したリソースに十分なクォータがある
+- [ ] リソース名の競合を確認済みである
+- [ ] リソース間の依存関係を把握している
 
-#### ✅ ネットワーク＆セキュリティ
-- [ ] Azure エンドポイントへのネットワーク接続が検証されている
-- [ ] 必要に応じてファイアウォール/プロキシ設定が構成されている
-- [ ] シークレット管理のために Key Vault が構成されている
-- [ ] 可能な場合はマネージド ID が使用されている
-- [ ] Web アプリケーションに対して HTTPS 強制が有効になっている
+#### ✅ ネットワークとセキュリティ
+- [ ] Azure エンドポイントへのネットワーク接続を確認済みである
+- [ ] ファイアウォール/必要に応じてプロキシ設定が構成されている
+- [ ] シークレット管理用に Key Vault が構成されている
+- [ ] 可能な場合はマネージド ID を使用している
+- [ ] Web アプリケーションで HTTPS が強制されている
 
 #### ✅ コスト管理
-- [ ] Azure Pricing Calculator を使用してコスト見積りが計算されている
+- [ ] Azure 料金計算ツールを使ってコストを見積もっている
 - [ ] 必要に応じて予算アラートが構成されている
-- [ ] 環境タイプに適した SKU が選択されている
-- [ ] 本番ワークロードに対してリザーブドキャパシティが検討されている
+- [ ] 環境の種類に適した SKU が選択されている
+- [ ] 本番ワークロード向けに予約容量を検討している
 
-#### ✅ モニタリングと可観測性
-- [ ] テンプレートに Application Insights が構成されている
-- [ ] Log Analytics ワークスペースが計画されている
-- [ ] 重要なメトリクスに対するアラートルールが定義されている
-- [ ] アプリケーションにヘルスチェックエンドポイントが実装されている
+#### ✅ 監視と可観測性
+- [ ] テンプレートで Application Insights が構成されている
+- [ ] Log Analytics ワークスペースを計画している
+- [ ] 重要なメトリックのアラート ルールが定義されている
+- [ ] アプリケーションにヘルス チェック エンドポイントが実装されている
 
-#### ✅ バックアップと復元
-- [ ] データリソースのバックアップ戦略が定義されている
-- [ ] 復旧目標時間 (RTO) が文書化されている
-- [ ] 復旧目標点 (RPO) が文書化されている
-- [ ] 本番向けのディザスタリカバリ計画が整備されている
+#### ✅ バックアップと復旧
+- [ ] データ リソースのバックアップ戦略が定義されている
+- [ ] 目標復旧時間 (RTO) が文書化されている
+- [ ] 目標復旧時点 (RPO) が文書化されている
+- [ ] 本番環境向けの災害復旧計画が用意されている
 
 ---
 
 ## 環境の検証
 
+以下の `grep` チェックは参考用の注意事項にすぎません。一致する単語があっても、機能が適切なリソースに構成されている証明にはなりません。また、単語が見つからなくても、その機能が存在しない証明にはなりません。 (モジュールの/既定値で設定されている場合もあります)。これらを本番環境のコンプライアンス判定ゲートとして使用しないでください。
+
 ### 開発環境の検証
 
 ```bash
 #!/bin/bash
-# 開発環境固有の検証
+# Development environment specific validations
 
 validate_dev_environment() {
     echo "=== Development Environment Validation ==="
     
-    # 開発に適した構成を確認する
+    # Check for development-friendly configurations
     if grep -q "sku.*Free\|sku.*F1\|sku.*Basic" infra/*.bicep; then
         echo "✓ Development-appropriate SKUs detected"
     else
         echo "⚠ Consider using lower-cost SKUs for development"
     fi
     
-    # 自動シャットダウン設定を確認する
+    # Check for auto-shutdown configurations
     if grep -q "autoShutdown\|deallocate" infra/*.bicep; then
         echo "✓ Auto-shutdown configuration found"
     else
         echo "ℹ Consider adding auto-shutdown for cost savings"
     fi
     
-    # 開発用データベース構成を検証する
+    # Validate development database configurations
     if grep -q "Basic\|S0\|S1" infra/*.bicep; then
         echo "✓ Development database tiers configured"
     else
@@ -896,33 +918,33 @@ validate_dev_environment() {
 
 ```bash
 #!/bin/bash
-# 本番環境固有の検証
+# Production environment specific validations
 
 validate_prod_environment() {
     echo "=== Production Environment Validation ==="
     
-    # 高可用性構成を確認する
+    # Check for high availability configurations
     if grep -q "zoneRedundant.*true\|Premium\|Standard_GRS" infra/*.bicep; then
         echo "✓ High availability configurations detected"
     else
         echo "⚠ Consider enabling high availability for production"
     fi
     
-    # バックアップ構成を確認する
+    # Check for backup configurations
     if grep -q "backup\|retention\|pointInTimeRestore" infra/*.bicep; then
         echo "✓ Backup configurations found"
     else
         echo "⚠ Ensure backup strategies are implemented"
     fi
     
-    # 監視設定を検証する
+    # Validate monitoring setup
     if grep -q "Microsoft.Insights\|Application_Type.*web" infra/*.bicep; then
         echo "✓ Monitoring and observability configured"
     else
         echo "⚠ Add comprehensive monitoring for production"
     fi
     
-    # セキュリティ構成を確認する
+    # Check for security configurations
     if grep -q "Microsoft.KeyVault\|managedIdentity\|httpsOnly.*true" infra/*.bicep; then
         echo "✓ Security best practices implemented"
     else
@@ -933,7 +955,7 @@ validate_prod_environment() {
 
 ---
 
-## リソース検証
+## リソースの検証
 
 ### クォータ検証スクリプト
 
@@ -948,17 +970,17 @@ import subprocess
 import sys
 from typing import Dict, List, Tuple
 
-def run_command(command: List[str]) -> Dict:
+def run_command(command: List[str]) -> dict | list | None:
     """Run Azure CLI command and return JSON result"""
     try:
         result = subprocess.run(command, capture_output=True, text=True, check=True)
         return json.loads(result.stdout)
     except subprocess.CalledProcessError as e:
         print(f"Error running command {' '.join(command)}: {e}")
-        return {}
+        return None
     except json.JSONDecodeError as e:
         print(f"Error parsing JSON: {e}")
-        return {}
+        return None
 
 def check_compute_quotas(location: str) -> bool:
     """Check compute quotas in specified location"""
@@ -976,7 +998,10 @@ def check_compute_quotas(location: str) -> bool:
         if quota_item['name']['value'] in critical_quotas:
             current = quota_item['currentValue']
             limit = quota_item['limit']
-            usage_percent = (current / limit) * 100 if limit > 0 else 0
+            if limit <= 0:
+                print(f"❌ No quota for {quota_item['name']['value']}")
+                return False
+            usage_percent = (current / limit) * 100
             
             status = "✅" if usage_percent < 80 else "⚠️" if usage_percent < 95 else "❌"
             print(f"{status} {quota_item['name']['localizedValue']}: {current}/{limit} ({usage_percent:.1f}%)")
@@ -990,15 +1015,17 @@ def check_storage_limits(location: str) -> bool:
     """Check storage account limits"""
     print(f"\n=== Storage Limits Check ({location}) ===")
     
-    # サブスクリプション内のストレージアカウントを取得
-    accounts = run_command(['az', 'storage', 'account', 'list'])
+    # Retrieve regional quota rather than assuming a subscription-wide constant.
+    usages = run_command(['az', 'storage', 'account', 'show-usage', '--location', location])
     
-    if accounts is None:
+    if not usages:
         print("❌ Could not retrieve storage account information")
         return False
     
-    account_count = len(accounts)
-    max_accounts = 250  # Azure の既定の制限
+    account_count = usages['currentValue']
+    max_accounts = usages['limit']
+    if max_accounts <= 0:
+        return False
     
     usage_percent = (account_count / max_accounts) * 100
     status = "✅" if usage_percent < 80 else "⚠️" if usage_percent < 95 else "❌"
@@ -1011,18 +1038,14 @@ def check_network_limits(location: str) -> bool:
     """Check network-related limits"""
     print(f"\n=== Network Limits Check ({location}) ===")
     
-    # 仮想ネットワークを確認
-    vnets = run_command(['az', 'network', 'vnet', 'list'])
-    if vnets is not None:
-        vnet_count = len(vnets)
-        print(f"✅ Virtual Networks: {vnet_count}/1000")
-    
-    # パブリック IP アドレスを確認
-    public_ips = run_command(['az', 'network', 'public-ip', 'list'])
-    if public_ips is not None:
-        ip_count = len(public_ips)
-        print(f"✅ Public IP Addresses: {ip_count}/1000")
-    
+    usages = run_command(['az', 'network', 'list-usages', '--location', location])
+    if not usages:
+        return False
+    for item in usages:
+        current, limit = item['currentValue'], item['limit']
+        print(f"{item['name']['value']}: {current}/{limit}")
+        if limit <= 0 or current >= limit:
+            return False
     return True
 
 def main():
@@ -1034,19 +1057,20 @@ def main():
     
     print("🔍 Azure Quota and Limits Validation")
     print(f"📍 Location: {location}")
-    print(f"⏰ Time: {subprocess.run(['date'], capture_output=True, text=True).stdout.strip()}")
+    from datetime import datetime, timezone
+    print(f"⏰ Time: {datetime.now(timezone.utc).isoformat()}")
     
     all_passed = True
     
-    # チェックを実行
+    # Run checks
     all_passed &= check_compute_quotas(location)
     all_passed &= check_storage_limits(location)
     all_passed &= check_network_limits(location)
     
-    # 概要
+    # Summary
     print(f"\n=== Quota Check Summary ===")
     if all_passed:
-        print("✅ All quota checks passed - sufficient capacity available")
+        print("✅ Implemented quota thresholds passed; not a capacity reservation")
         sys.exit(0)
     else:
         print("❌ Some quota limits are near capacity - consider requesting increases")
@@ -1058,20 +1082,20 @@ if __name__ == "__main__":
 
 ---
 
-## セキュリティおよびコンプライアンスのチェック
+## セキュリティとコンプライアンスのチェック
 
 ### セキュリティ検証スクリプト
 
 ```bash
 #!/bin/bash
-# AZD デプロイメントのセキュリティおよびコンプライアンス検証
+# Security and compliance validation for AZD deployments
 
 check_security_practices() {
     echo "=== Security Best Practices Check ==="
     
     local issues_found=0
     
-    # Key Vault の使用を確認
+    # Check for Key Vault usage
     if grep -r "Microsoft.KeyVault" infra/ >/dev/null 2>&1; then
         echo "✅ Key Vault detected in infrastructure"
     else
@@ -1079,7 +1103,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # マネージド ID の使用を確認
+    # Check for managed identity usage
     if grep -r "managedIdentity\|SystemAssigned\|UserAssigned" infra/ >/dev/null 2>&1; then
         echo "✅ Managed Identity configuration detected"
     else
@@ -1087,7 +1111,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # HTTPS の強制を確認
+    # Check for HTTPS enforcement
     if grep -r "httpsOnly.*true\|requireHttps.*true" infra/ >/dev/null 2>&1; then
         echo "✅ HTTPS enforcement detected"
     else
@@ -1095,7 +1119,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # TLS の最小バージョンを確認
+    # Check for minimum TLS version
     if grep -r "minimumTlsVersion.*'TLS1_2'" infra/ >/dev/null 2>&1; then
         echo "✅ Minimum TLS 1.2 configuration detected"
     else
@@ -1103,7 +1127,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # 公開アクセスの制限を確認
+    # Check for public access restrictions
     if grep -r "allowBlobPublicAccess.*false\|publicNetworkAccess.*Disabled" infra/ >/dev/null 2>&1; then
         echo "✅ Public access restrictions detected"
     else
@@ -1111,7 +1135,7 @@ check_security_practices() {
         ((issues_found++))
     fi
     
-    # ネットワーク セキュリティ グループを確認
+    # Check for network security groups
     if grep -r "Microsoft.Network/networkSecurityGroups" infra/ >/dev/null 2>&1; then
         echo "✅ Network Security Groups detected"
     else
@@ -1124,21 +1148,21 @@ check_security_practices() {
 check_compliance_requirements() {
     echo -e "\n=== Compliance Requirements Check ==="
     
-    # データの暗号化を確認
+    # Check for data encryption
     if grep -r "encryption\|encryptionAtRest\|transparentDataEncryption" infra/ >/dev/null 2>&1; then
         echo "✅ Encryption configurations detected"
     else
         echo "⚠️  Encryption configurations not found - ensure data is encrypted"
     fi
     
-    # 監査ログを確認
+    # Check for audit logging
     if grep -r "Microsoft.Insights.*auditingSettings\|diagnosticSettings" infra/ >/dev/null 2>&1; then
         echo "✅ Audit logging configurations detected"
     else
         echo "⚠️  Audit logging not found - consider enabling for compliance"
     fi
     
-    # バックアップおよび保持ポリシーを確認
+    # Check for backup and retention policies
     if grep -r "backup.*Policy\|retentionPolicy\|retention.*Days" infra/ >/dev/null 2>&1; then
         echo "✅ Backup and retention policies detected"
     else
@@ -1146,7 +1170,7 @@ check_compliance_requirements() {
     fi
 }
 
-# メインの実行
+# Main execution
 main() {
     echo "🔒 Security and Compliance Validation"
     echo "📁 Checking infra/ directory for security best practices"
@@ -1157,13 +1181,13 @@ main() {
         exit 1
     fi
     
-    local security_issues
-    security_issues=$(check_security_practices)
+    local security_issues=0
+    check_security_practices || security_issues=$?
     check_compliance_requirements
     
     echo -e "\n=== Security Check Summary ==="
     if [[ $security_issues -eq 0 ]]; then
-        echo "✅ All security checks passed"
+        echo "✅ Text-search reminders passed; this is not a security/compliance assessment"
         exit 0
     else
         echo "⚠️  $security_issues security recommendations found"
@@ -1177,9 +1201,9 @@ main "$@"
 
 ---
 
-## CI/CDとの統合
+## CI との統合/CD
 
-### GitHub Actionsとの統合
+### GitHub Actions との統合
 
 ```yaml
 name: AZD Pre-flight Checks
@@ -1203,20 +1227,36 @@ on:
 
 jobs:
   preflight:
+    permissions:
+      id-token: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     
     - name: Install AZD
       uses: Azure/setup-azd@v0.1.0
+      with:
+        version: 1.37.2
     
-    - name: Install Azure CLI
-      uses: azure/setup-azure@v3
+    - name: Verify prerequisites
+      run: |
+        az version
+        jq --version
+        python3 -c "import yaml"
     
     - name: Azure Login
-      uses: azure/login@v1
+      uses: azure/login@v2
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        client-id: ${{ vars.AZURE_CLIENT_ID }}
+        tenant-id: ${{ vars.AZURE_TENANT_ID }}
+        subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+    - name: AZD Login
+      run: |
+        azd auth login --client-id "${{ vars.AZURE_CLIENT_ID }}" \
+          --tenant-id "${{ vars.AZURE_TENANT_ID }}" \
+          --federated-credential-provider github
     
     - name: Run Pre-flight Checks
       run: |
@@ -1230,15 +1270,11 @@ jobs:
         chmod +x ./scripts/security-check.sh
         ./scripts/security-check.sh
     
-    - name: Upload Results
-      uses: actions/upload-artifact@v3
-      if: always()
-      with:
-        name: preflight-results
-        path: preflight-results.json
 ```
 
-### Azure DevOps 統合
+このワークフロー用のフェデレーション資格情報を構成し、/保存したスクリプトを実行する前に、選択した azd 環境を復元します。これらの例はコンソール出力のみを行い、 `preflight-results.json` ファイルや JUnit ファイルは生成しません。
+
+### Azure DevOps との統合
 
 ```yaml
 trigger: none
@@ -1272,76 +1308,80 @@ steps:
       curl -fsSL https://aka.ms/install-azd.sh | bash
       export PATH=$PATH:~/.azd/bin
 
-- task: Bash@3
+- task: AzureCLI@2
   displayName: 'Run Pre-flight Checks'
   inputs:
-    targetType: filePath
-    filePath: './scripts/preflight-check.sh'
-    arguments: '--environment-name ${{ parameters.environment }} --location ${{ parameters.location }}'
-
-- task: PublishTestResults@2
-  displayName: 'Publish Pre-flight Results'
-  condition: always()
-  inputs:
-    testResultsFormat: 'JUnit'
-    testResultsFiles: 'preflight-results.xml'
-    testRunTitle: 'Pre-flight Validation'
+    azureSubscription: $(serviceConnection)
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      set -e
+      # Requires a workload-identity-federated service connection.
+      # AzureCLI@2 supplies AZURESUBSCRIPTION_* for the azd provider.
+      azd auth login --federated-credential-provider azure-pipelines
+      bash ./scripts/preflight-check.sh \
+        --environment-name "${{ parameters.environment }}" \
+        --location "${{ parameters.location }}"
+  env:
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 ```
+
+パイプラインでは、/このタスクを実行する前に、レッスンで示したスクリプトを保存し、azd 環境を作成する必要があります。フェデレーション サービス接続を構成し、パイプラインに必要なトークン権限を付与してください。先行するタスクの Azure CLI ログインが、後続の通常の Bash タスクを認証するとは限りません。 `AzureCLI@2` タスクの
 
 ---
 
-## ベストプラクティスのまとめ
+## ベスト プラクティスのまとめ
 
-### ✅ 事前チェックのベストプラクティス
+### ✅ 事前チェックのベスト プラクティス
 
 1. <strong>可能な限り自動化する</strong>
-   - チェックを CI/CD パイプラインに統合する
-   - 繰り返し可能な検証のためにスクリプトを使用する
-   - 監査トレイルのために結果を保存する
+   - チェックを CI に組み込む/CD パイプライン
+   - 繰り返し実行できる検証にはスクリプトを使う
+   - 監査証跡のために結果を保存する
 
-2. <strong>環境固有の検証</strong>
-   - 開発/ステージング/本番で異なるチェックを行う
-   - 環境ごとに適切なセキュリティ要件を設定する
-   - 非本番環境のコスト最適化を行う
+2. <strong>環境に応じた検証</strong>
+   - 開発環境では異なるチェックを行う/ステージング/本番環境
+   - 環境ごとに適切なセキュリティ要件を設ける
+   - 非本番環境ではコストを最適化する
 
 3. <strong>包括的なカバレッジ</strong>
-   - 認証と権限
-   - リソースクォータと可用性
-   - テンプレートの検証と構文チェック
-   - セキュリティと準拠要件
+   - 認証とアクセス許可
+   - リソースのクォータと可用性
+   - テンプレートの検証と構文
+   - セキュリティおよびコンプライアンス要件
 
-4. <strong>明確なレポーティング</strong>
-   - カラーコード化されたステータスインジケーター
-   - 是正手順を含む詳細なエラーメッセージ
-   - 迅速な評価のためのサマリーレポート
+4. <strong>明確なレポート</strong>
+   - 色分けされたステータス表示
+   - 修正手順を含む詳細なエラー メッセージ
+   - すばやく評価できるサマリー レポート
 
-5. **Fail Fast（フェイルファスト）**
-   - 重要なチェックが失敗した場合はデプロイを停止する
-   - 解決のための明確なガイダンスを提供する
+5. <strong>早期に失敗させる</strong>
+   - 重大なチェックに失敗したらデプロイを停止する
+   - 解決方法を明確に案内する
    - チェックを簡単に再実行できるようにする
 
 ### よくある事前チェックの落とし穴
 
-1. 「簡単に済ませる」ために検証をスキップする
-2. デプロイ前の権限チェックが不十分である
-3. デプロイ失敗になるまでクォータ制限を無視する
-4. CI/CD パイプラインでテンプレートを検証していない
-5. 本番環境向けのセキュリティ検証が抜けている
-6. 不十分なコスト見積りにより予算の問題が発生する
+1. <strong>検証を省略すること</strong> 「手早い」デプロイのために
+2. <strong>アクセス許可の確認不足</strong> デプロイ前の
+3. <strong>クォータ制限を無視すること</strong> デプロイに失敗するまで
+4. <strong>テンプレートを検証しないこと</strong> CI/CD パイプラインで
+5. <strong>セキュリティ検証の不足</strong> 本番環境での
+6. <strong>不十分なコスト見積もり</strong> 予算の想定外超過につながる
 
 ---
 
-<strong>プロのヒント</strong>: 実際のデプロイジョブの前に、CI/CD パイプラインで事前チェックを別のジョブとして実行してください。これにより問題を早期に発見でき、開発者へのフィードバックが速くなります。
+<strong>ヒント</strong>: 事前チェックは CI の独立したジョブとして実行しましょう/実際のデプロイ ジョブより前に CD パイプラインで実行すると、問題を早期に検出し、開発者にすばやくフィードバックできます。
 
 ---
 
-**ナビゲーション**
-- **前のレッスン**: [SKU の選択](sku-selection.md)
-- **次のレッスン**: [チートシート](../../resources/cheat-sheet.md)
+<strong>ナビゲーション</strong>
+- <strong>前のレッスン</strong>: [SKU の選択](sku-selection.md)
+- <strong>次のレッスン</strong>: [チートシート](../../resources/cheat-sheet.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-本書類は AI 翻訳サービス [Co-op翻訳ツール](https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性を期していますが、自動翻訳には誤りや不正確な点が含まれる可能性があることにご注意ください。原文（原言語の文書）を正式な情報源と見なしてください。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因するいかなる誤解や誤訳についても、当方は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

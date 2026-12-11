@@ -1,118 +1,118 @@
 # 設定指南
 
 **章節導覽:**
-- **📚 課程首頁**: [AZD 初學者](../../README.md)
-- **📖 目前章節**: 第 3 章 - 設定與驗證
-- **⬅️ 上一步**: [你的第一個專案](first-project.md)
-- **➡️ 下一步**: [部署指南](../chapter-04-infrastructure/deployment-guide.md)
-- **🚀 下一章**: [第 4 章：基礎建設即程式碼](../chapter-04-infrastructure/deployment-guide.md)
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 3 章－設定與驗證
+- **⬅上一節**: [你的第一個專案](../chapter-01-foundation/first-project.md)
+- **➡下一節**: [部署指南](../chapter-04-infrastructure/deployment-guide.md)
+- **🚀 下一章**: [第 4 章：基礎結構即程式碼](../chapter-04-infrastructure/deployment-guide.md)
 
-## 介紹
+## 簡介
 
-本綜合指南涵蓋配置 Azure Developer CLI 以達到最佳開發與部署工作流程的所有面向。你將學習配置層級、環境管理、驗證方法以及可實現高效且安全 Azure 部署的進階配置模式。
+> 已依下列版本檢視： `azd 1.37.2` (2026 年 11 月)。Bash 命令假設專案已使用 azd 初始化。除非明確說明為完整檔案，否則 YAML/Bicep 程式碼片段應合併至對應的專案檔案中，並非可獨立執行的專案。
+
+本完整指南涵蓋 Azure Developer CLI 設定的各個面向，協助你打造最佳的開發與部署工作流程。你將學習設定階層、環境管理、驗證方法，以及能實現高效率且安全的 Azure 部署的進階設定模式。
 
 ## 學習目標
 
-在本課程結束時，你將能夠：
-- 精通 azd 的設定層級並了解設定如何被優先處理
-- 有效地配置全域與專案特定的設定
-- 管理具有不同設定的多個環境
+完成本課程後，你將能：
+- 掌握 azd 設定階層，了解設定的優先順序
+- 有效設定全域與專案專屬設定
+- 管理多個具有不同設定的環境
 - 實作安全的驗證與授權模式
-- 了解複雜情境下的進階配置模式
+- 了解複雜情境下的進階設定模式
 
 ## 學習成果
 
 完成本課程後，你將能夠：
-- 為最佳開發工作流程配置 azd
-- 設置並管理多個部署環境
+- 設定 azd，打造最佳開發工作流程
+- 建立並管理多個部署環境
 - 實施安全的設定管理作法
-- 偵錯與設定相關的問題
-- 為特定組織需求自訂 azd 行為
+- 疑難排解設定相關問題
+- 根據特定組織需求自訂 azd 行為
 
-本綜合指南涵蓋配置 Azure Developer CLI 以達到最佳開發與部署工作流程的所有面向。
+本完整指南涵蓋 Azure Developer CLI 設定的各個面向，協助你打造最佳的開發與部署工作流程。
 
-## 在 azd 專案中理解 AI 代理人
+## 了解 azd 專案中的 AI 代理程式
 
-如果你對 AI 代理人還不熟悉，這裡有一個簡單的方式來理解它們在 azd 世界中的角色。
+如果你剛接觸 AI 代理程式，以下提供一個在 azd 環境中理解它們的簡單方式。
 
-### 什麼是代理人？
+### 什麼是代理程式？
 
-代理人是一段可以接收請求、進行推理並採取動作的軟體——通常會呼叫 AI 模型、查詢資料或呼叫其他服務。在 azd 專案中，代理人只是你網頁前端或 API 後端旁的另一個 <strong>服務</strong>。
+代理程式是一種能夠接收請求、推理並採取行動的軟體，通常會呼叫 AI 模型、查詢資料或叫用其他服務。在 azd 專案中，代理程式只是另一個 <strong>服務</strong> 與你的網頁前端或 API 後端並列。
 
-### 代理人如何融入 azd 專案結構
+### 代理程式如何融入 azd 專案結構
 
-一個 azd 專案由三個層級組成：<strong>基礎建設</strong>、<strong>程式碼</strong> 和 <strong>設定</strong>。代理人以與其他服務相同的方式接入這些層級：
+azd 專案由三個層次組成： <strong>基礎結構</strong>, <strong>程式碼</strong>, 以及 <strong>設定</strong>. 代理程式與其他服務一樣，會整合到這些層次中：
 
-| 層級 | 對傳統應用程式的作用 | 對代理人的作用 |
+| 層次 | 在傳統應用程式中的作用 | 在代理程式中的作用 |
 |-------|-------------------------------------|---------------------------|
-| <strong>基礎建設</strong> (`infra/`) | 配置網頁應用程式與資料庫 | 配置 AI 模型端點、搜尋索引或代理人主機 |
-| <strong>程式碼</strong> (`src/`) | 包含你的前端與 API 原始程式碼 | 包含你的代理人邏輯與提示定義 |
-| <strong>設定</strong> (`azure.yaml`) | 列出你的服務與其託管目標 | 將你的代理人列為一項服務，並指向其程式碼與主機 |
+| <strong>基礎結構</strong> (`infra/`) | 佈建網頁應用程式和資料庫 | 佈建 AI 模型端點、搜尋索引或代理程式主機 |
+| <strong>程式碼</strong> (`src/`) | 包含前端和 API 原始碼 | 包含代理程式邏輯和提示定義 |
+| <strong>設定</strong> (`azure.yaml`) | 列出服務及其託管目標 | 將代理程式列為服務，並指向其程式碼和主機 |
 
-### `azure.yaml` 的角色
+### 角色： `azure.yaml`
 
-你現在不需要記住語法。概念上，`azure.yaml` 是你告訴 azd 的檔案：*「這些是組成我的應用程式的服務，以及在哪裡可以找到它們的程式碼。」*
+你現在不必記住語法。從概念上來說， `azure.yaml` 是你用來告訴 azd 下列資訊的檔案： *"這些是組成我的應用程式的服務，而這裡是它們的程式碼位置."*
 
-當你的專案包含 AI 代理人時，`azure.yaml` 只要將該代理人列為服務之一。azd 就會知道要配置正確的基礎建設（例如 Microsoft Foundry Models 端點或用來託管代理人的 Container App）並部署你的代理人程式碼——就像部署網頁應用或 API 一樣。
+當專案包含 AI 代理程式時， `azure.yaml` 只要將該代理程式列為其中一項服務即可。azd 便知道要佈建適當的基礎結構 (例如 Microsoft Foundry Models 端點或用來託管代理程式的 Container App) 並部署代理程式的程式碼，就像部署網頁應用程式或 API 一樣。
 
-這表示沒有根本上新的東西需要學習。如果你了解 azd 如何管理網路服務，你已經知道它如何管理代理人。
+這表示你不需要學習本質上全新的知識。如果你了解 azd 如何管理網頁服務，就已經了解它如何管理代理程式。
 
-## 設定層級
+## 設定階層
 
-azd 使用分層的設定系統：
-1. <strong>命令列旗標</strong>（優先權最高）
-2. <strong>環境變數</strong>
-3. <strong>本地專案設定</strong>（`.azd/config.json`）
-4. <strong>全域使用者設定</strong>（`~/.azd/config.json`）
-5. <strong>預設值</strong>（優先權最低）
+azd 有不同的設定位置，而不是一套通用的覆蓋機制：
+- <strong>全域使用者偏好設定</strong>: `~/.azd/config.json`，由下列工具管理： `azd config`.
+- <strong>專案定義</strong>: `azure.yaml` 指定服務、基礎結構和掛鉤。
+- <strong>本機環境選擇</strong>: `.azure/config.json`.
+- <strong>各環境的值</strong>: `.azure/<name>/.env`，由下列工具管理： `azd env`；其他設定存放在該環境的以下檔案中： `config.json`.
+- <strong>旗標和程序變數</strong>: 只會覆寫特定命令/提供者支援的設定。
+
+任意的 `azd env set` 值不會自動成為基礎結構參數或已部署應用程式的設定。請在參數檔案、受支援的服務設定或掛鉤中明確參照它。
 
 ## 全域設定
 
 ### 設定全域預設值
 ```bash
-# 設定預設訂閱
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# 設定預設位置
+# Set default location
 azd config set defaults.location "eastus2"
 
-# 設定預設資源群組命名慣例
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# 檢視所有全域設定
+# View all global configuration
 azd config show
 
-# 移除設定
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### 常見全域設定
+### 常見的全域設定
 ```bash
-# 開發偏好
-azd config set alpha.enable true                    # 啟用 Alpha 功能
-azd config set telemetry.enabled false             # 停用遙測
-azd config set output.format json                  # 設定輸出格式
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# 安全設定
-azd config set auth.useAzureCliCredential true     # 使用 Azure CLI 進行驗證
-azd config set tls.insecure false                  # 強制執行 TLS 驗證
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# 效能調校
-azd config set provision.parallelism 5             # 平行資源建立
-azd config set deploy.timeout 30m                  # 部署逾時
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ 專案設定
 
 ### azure.yaml 結構
-`azure.yaml` 檔案是你 azd 專案的核心：
+下列 `azure.yaml` 檔案是 azd 專案的核心：
 
 ```yaml
 # Minimum configuration
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,6 +173,8 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
+這是 <strong>專案定義範例</strong>, 而非隨附的入門專案。執行前，請建立所參照的原始碼目錄、掛鉤指令碼、套件指令碼及對應的 `infra/main.bicep`/`main.parameters.json` 。資料庫屬於基礎結構； `postgres` 不是內建的服務主機。基礎結構參數應放在提供者的參數檔案中，而非 `infra.parameters`.
+
 ### 服務設定選項
 
 #### 主機類型
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### 特定程式語言的設定
+#### 特定語言的建置掛鉤
+
+以下服務片段示範掛鉤；請將它們與各服務實際的 `project` 和 `host`. `buildCommand` 和 `startCommand` 不是通用的 azd 服務屬性。請在應用程式、Dockerfile 或主機基礎結構中設定啟動方式。
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
 ## 🌟 環境管理
 
 ### 建立環境
 ```bash
-# 建立一個新的環境
+# Create a new environment
 azd env new development
 
-# 在特定位置建立
+# Create with specific location
 azd env new staging --location "westus2"
 
-# 從範本建立
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### 環境設定
-每個環境都有自己的設定，位於 `.azure/<env-name>/config.json`：
+核心環境值存放在 `.azure/<env-name>/.env`，包括 `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`和 `AZURE_LOCATION`。使用 `azd env config get/set` 設定其他環境 JSON 設定。以下 JSON 是 <strong>概念性的應用程式狀態</strong>, 而非 azd 設定結構描述；請勿將它複製到 azd 的檔案中：
 
 ```json
 {
@@ -264,129 +265,133 @@ azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### 環境變數
+
+**僅供明文示範.** 一般的 `azd env set` 值會寫入 `.azure/<name>/.env` ，並可能由讀取命令輸出。請勿將範例 API 金鑰用作真實認證。機密資料請使用 `azd env set-secret` 並明確設定執行階段的連接。
+
 ```bash
-# 設定環境特定的變數
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# 檢視環境變數
+# View environment variables
 azd env get-values
 
-# 預期輸出：
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# 移除環境變數
+# Remove environment variable
 azd env unset DEBUG
 
-# 確認移除
+# Verify removal
 azd env get-values | grep DEBUG
-# (應該不會回傳任何東西)
+# (should return nothing)
 ```
 
 ### 環境範本
-建立 `.azure/env.template` 以維持一致的環境設定：
+在專案根目錄建立 **不含機密資料、手動維護的** `.env.example` 以確保設定一致。azd 不會自動載入名為以下名稱的檔案： `env.template`:
 ```bash
-# 必要變數
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# 應用程式設定
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# 可選的開發設定
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### 跨團隊分享環境
+### 在團隊間共用環境
 
-當超過一個人共同作業時，你需要就「哪些該跟著 repo 移動、哪些該保留在本地」達成共識。azd 將每個環境保存在 `.azure/` 資料夾下，但並非全部內容都應該被提交。
+當多人共同開發專案時，你們需要就下列事項達成共識： **哪些內容隨存放庫共用，哪些內容保留在本機**. azd 將每個環境保存在 `.azure/` 資料夾下，但其中並非所有內容都應提交。
 
-**`.azure/` 包含什麼：**
+**內容： `.azure/`:**
 
 ```
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**要加入 gitignore 的項目。** azd 預設的 `.gitignore` 已排除 `.azure/`。請維持此設定——`.env` 檔可能包含祕密，而資源 ID 則是由佈建它的人所特有。每位團隊成員在本地建立他們的<strong>專屬</strong>環境：
+**應加入 gitignore 的項目.** azd 預設的 `.gitignore` 已排除 `.azure/`。請維持這項設定，因為 `.env` 檔案可能包含機密資料，而資源 ID 是由佈建資源的個別使用者所專屬。每位團隊成員都應在本機建立 <strong>自己的</strong> 環境：
 
 ```bash
-# 每位開發人員都會執行一次，以取得各自隔離的環境
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**在環境間切換。** 管理多個環境的開發者會在執行指令前選擇要啟用的環境：
+**切換環境.** 管理多個環境的開發人員應在執行命令前選取作用中的環境：
 
 ```bash
-azd env list                 # 查看所有本地環境，以及哪個為預設
-azd env select staging       # 將 'staging' 設為目前使用中的環境
-azd env get-values           # 確認你指向的是正確的環境
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**提供非機密的預設給團隊。** 提交一個範本（例如上方的 `.azure/env.template`），讓每個人都知道要設哪些變數——但切記不要提交已填入的值。新成員複製範本並填入自己的值。
+**向團隊提供不含機密資料的預設值.** 提交 `.env.example` 至遭忽略的以下目錄之外： `.azure/` 。新團隊成員將它複製到本機遭忽略的檔案、填入值，並使用下列命令明確匯入： `azd env set --file <local-file>`。切勿將空白預留值匯入並覆寫運作中的環境。
 
-**CI/CD 中的環境。** 管線不會讀取你本地的 `.azure/` 資料夾。相反地，將環境值提供為管線變數/祕密，azd 會從程序環境讀取它們：
+**CI/CD 中的環境.** 管線不會讀取本機的 `.azure/` 資料夾。請改為將環境值設為管線變數/機密資料，azd 便會從程序環境中讀取：
 
 ```bash
-# 在 CI 中，azd 會從環境變數讀取這些，而不是從 .azure/。
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **經驗法則：** 基礎建設程式碼（`infra/`、`azure.yaml`）會在 Git 中共享；環境<em>狀態與祕密</em>（`.azure/`）則為每位開發者及每個管線各自管理。`azd pipeline config` 會自動為你設定好管線變數。
+> **一般原則:** 基礎結構程式碼 (`infra/`, `azure.yaml`) 會在 Git 中共用；環境 <em>狀態和機密資料</em> (`.azure/`) 則由各開發人員和各管線分別管理。 `azd pipeline config` 會自動為你設定管線變數。
 
 ## 🔐 驗證設定
 
 ### Azure CLI 整合
 ```bash
-# 使用 Azure CLI 憑證（預設）
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# 以特定租戶登入
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# 設定預設訂閱
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
 ### 服務主體驗證
-適用於 CI/CD 管道：
+適用於 CI/CD 管線：
 ```bash
-# 設定環境變數
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# 或直接設定
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
-### 託管識別（Managed Identity）
-適用於 Azure 托管的環境：
+### 受控識別
+適用於 Azure 託管的環境：
 ```bash
-# 啟用託管身分識別驗證
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
-## 🏗️ 基礎建設設定
+## 🏗️ 基礎結構設定
 
 ### Bicep 參數
-在 `infra/main.parameters.json` 中配置基礎建設參數：
+在以下檔案中設定基礎結構參數： `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -409,12 +414,13 @@ azd config set auth.msiClientId "your-managed-identity-client-id"
 ```
 
 ### Terraform 設定
-對於 Terraform 專案，請在 `infra/terraform.tfvars` 中配置：
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+對於 Terraform 專案，azd 會替換以下檔案中的預留位置： `infra/main.tfvars.json`。這些名稱必須與宣告的 Terraform 輸入變數相符：
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
 ## 🚀 部署設定
@@ -425,21 +431,27 @@ database_sku = "GP_Gen5_2"
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
 ### Docker 設定
@@ -449,53 +461,43 @@ services:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-範例 `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+路徑是相對於服務專案的路徑。Dockerfile 必須宣告它使用的所有 `ARG` 值。對於多階段建置，請將可部署的階段放在最後，或使用自訂封裝工作流程； `docker.target` 不是所檢視的結構描述中支援的屬性。
 
 ## 🔧 進階設定
 
 ### 自訂資源命名
-```bash
-# 設定命名慣例
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
+```yaml
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
+
+在 Bicep/Terraform 中定義實際資源名稱，並確保資源群組的建立方式與此設定一致。不存在通用的 `naming.storageAccount` 或 `naming.keyVault` 設定索引鍵。
 
 ### 網路設定
-```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
 
-### 監控設定
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
-```
+將這些 <strong>示範用參數項目</strong> 合併至 `infra/main.parameters.json` 中，放在 `parameters`之下，並在 Bicep 中宣告及使用對應的參數。這些項目本身不會產生任何作用。
 
-## 🎯 環境特定設定
+### 監視設定
+在 Bicep/Terraform 中佈建 Application Insights 和 Log Analytics，並在 SDK 中設定應用程式遙測。 `monitoring` 中沒有通用的頂層 `azure.yaml` 區塊可建立這些資源。請參閱 [監視基礎結構](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
+
+## 🎯 環境專屬設定
 
 ### 開發環境
 ```bash
-# .azure/開發/.env
+# .azure/development/.env
 DEBUG=true
 LOG_LEVEL=debug
 ENABLE_HOT_RELOAD=true
@@ -511,7 +513,7 @@ ENABLE_MONITORING=true
 USE_PRODUCTION_APIS=true
 ```
 
-### 生產環境
+### 正式環境
 ```bash
 # .azure/production/.env
 DEBUG=false
@@ -524,18 +526,19 @@ ENABLE_SECURITY_HEADERS=true
 
 ### 驗證設定
 ```bash
-# 檢查設定語法
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# 測試環境變數
+# Test environment variables
 azd env get-values
 
-# 驗證基礎架構
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
-### 設定腳本
-在 `scripts/` 中建立驗證腳本：
+### 設定指令碼
+在以下位置建立驗證指令碼 `scripts/`:
 
 ```bash
 #!/bin/bash
@@ -543,22 +546,22 @@ azd provision --dry-run
 
 echo "Validating configuration..."
 
-# 檢查必要的環境變數
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# 驗證 azure.yaml 的語法
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
 echo "Configuration validation passed!"
 ```
 
-## 🎓 最佳實務
+## 🎓 最佳做法
 
 ### 1. 使用環境變數
 ```yaml
@@ -566,16 +569,20 @@ echo "Configuration validation passed!"
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+避免將敏感值硬式編碼 (獨立的示範設定，而非同一檔案中的第二個 `database` 索引鍵):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
 ```
 
-### 2. 整理設定檔案
+### 2. 組織設定檔案
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -590,13 +597,13 @@ database:
 ### 3. 版本控制注意事項
 ```bash
 # .gitignore
-.azure/*/config.json         # 環境設定（包含資源 ID）
-.azure/*/.env               # 環境變數（可能包含機密）
-.env                        # 本地環境檔案
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
-### 4. 設定文件說明
-在 `CONFIG.md` 中記錄你的設定：
+### 4. 設定文件
+在以下檔案中記錄你的設定 `CONFIG.md`:
 ```markdown
 # Configuration Guide
 
@@ -613,86 +620,85 @@ database:
 
 ## 🎯 實作練習
 
-### 練習 1：多環境設定（15 分鐘）
+### 練習 1：多環境設定 (15 分鐘)
 
-<strong>目標</strong>：建立並配置三個具有不同設定的環境
+<strong>目標</strong>: 建立並設定三個具有不同值的本機環境。請從已初始化的專案開始；如果這些名稱已存在，請使用尚未使用的名稱。在範本使用這些應用程式專屬值之前，它們不會變更遙測/執行階段設定。
 
 ```bash
-# 建立開發環境
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# 建立預演環境
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# 建立生產環境
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# 驗證每個環境
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
-**成功標準：**
-- [ ] 三個環境成功建立
+**成功條件:**
+- [ ] 成功建立三個環境
 - [ ] 每個環境都有獨特的設定
-- [ ] 能夠在環境間切換且無錯誤
+- [ ] 可以在環境之間切換而不發生錯誤
 - [ ] `azd env list` 顯示所有三個環境
 
-### 練習 2：祕密管理（10 分鐘）
+### 練習 2：Key Vault 機密參照 (10 至 20 分鐘)
 
-<strong>目標</strong>：練習對敏感資料的安全設定
+<strong>目標</strong>: 儲存 Key Vault 參照，而不是明文。 **起始條件:** 已初始化的環境、Azure 登入，以及可存取的 Key Vault，並具有建立/讀取測試用機密的權限。保存庫操作可能會產生費用。
 
 ```bash
-# 設定機密（不會顯示在輸出中）
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# 設定非機密組態
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# 檢視環境（機密資訊應已被遮蔽）
-azd env get-values
-
-# 確認機密已被儲存
-azd env get DB_PASSWORD  # 應顯示實際值
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
-**成功標準：**
-- [ ] 秘密已儲存且不在終端機中顯示
-- [ ] `azd env get-values` 顯示已遮蔽的秘密
-- [ ] 個別 `azd env get <SECRET_NAME>` 可以擷取真實值
+**成功條件:**
+- [ ] 互動式命令會顯示所選保存庫與機密參照
+- [ ] 本機的 `.env` 包含參照，而非測試用機密
+- [ ] 能說明執行階段識別/RBAC 和使用方式仍須設定
 
-## 下一步
+**常見問題:** 遇到 403 時，需要正確的保存庫資料平面角色，並等待權限傳播； `azd env set ... --secret` 不是有效的命令。不可假設一般的 `get-values`/`get-value` 輸出已遮蔽敏感資料。請使用以下命令移除練習用參照： `azd env unset TRAINING_API_KEY`；這不會刪除保存庫中的機密，如果是你建立的，必須另行清除。
 
-- [你的第一個專案](first-project.md) - 在實作中套用設定
-- [部署指南](../chapter-04-infrastructure/deployment-guide.md) - 使用設定來部署
-- [資源佈建](../chapter-04-infrastructure/provisioning.md) - 生產就緒的設定
+## 後續步驟
+
+- [你的第一個專案](../chapter-01-foundation/first-project.md) －實際套用設定
+- [部署指南](../chapter-04-infrastructure/deployment-guide.md) －使用設定進行部署
+- [佈建資源](../chapter-04-infrastructure/provisioning.md) －適用於正式環境的設定
 
 ## 參考資料
 
 - [azd 設定參考](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml 架構](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [環境變數](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [azure.yaml 結構描述](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [環境變數](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
 **章節導覽:**
-- **📚 課程首頁**: [AZD 初學者](../../README.md)
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
 - **📖 目前章節**: 第 3 章 - 設定與驗證
-- **⬅️ 上一步**: [你的第一個專案](first-project.md)
-- **➡️ 下一章**: [第 4 章：基礎建設即程式碼](../chapter-04-infrastructure/deployment-guide.md)
-- <strong>下一課</strong>: [你的第一個專案](first-project.md)
+- **⬅️ 上一章**: [您的第一個專案](../chapter-01-foundation/first-project.md)
+- **➡️ 下一章**: [第 4 章：基礎架構即程式碼](../chapter-04-infrastructure/deployment-guide.md)
+- <strong>下一課</strong>: [驗證與安全性](authsecurity.md)
 
 ---
 

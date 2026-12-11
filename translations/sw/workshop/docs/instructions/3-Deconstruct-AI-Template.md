@@ -1,6 +1,7 @@
 # 3. Vunjua Kiolezo
 
-!!! tip "MWISHONI WA MODULI HII UTAWEZA"
+> [!TIP]
+> **Mwisho wa moduli hii, utaweza:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

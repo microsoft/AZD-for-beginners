@@ -1,45 +1,47 @@
-# AZD を使った Azure リソースのプロビジョニング
+# AZD による Azure リソースのプロビジョニング
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD For Beginners](../../README.md)
-- **📖 Current Chapter**: 第4章 - インフラストラクチャをコード化 & デプロイ
-- **⬅️ Previous**: [デプロイメントガイド](deployment-guide.md)
-- **➡️ Next Chapter**: [第5章: マルチエージェント AI ソリューション](../../examples/retail-scenario.md)
-- **🔧 Related**: [第6章: デプロイ前検証](../chapter-06-pre-deployment/capacity-planning.md)
+**章ナビゲーション:**
+- **📚 コースのホーム**: [初心者向け AZD](../../README.md)
+- **📖 現在の章**: 第4章 - Infrastructure as Code とデプロイ
+- **⬅️ 前へ**: [デプロイガイド](deployment-guide.md)
+- **➡️ 次の章**: [第5章: マルチエージェント AI ソリューション](../../examples/retail-scenario.md)
+- **🔧 関連項目**: [第6章: デプロイ前の検証](../chapter-06-pre-deployment/capacity-planning.md)
 
 ## はじめに
 
-この包括的ガイドでは、Azure Developer CLI を使用して Azure リソースをプロビジョニングおよび管理するために必要なすべてを取り扱います。Bicep、ARM テンプレート、Terraform、Pulumi を使って、基本的なリソース作成から高度なエンタープライズ向けインフラストラクチャアーキテクチャまで、Infrastructure as Code (IaC) パターンを実装する方法を学びます。
+このガイドでは、Azure Developer CLI に組み込まれた Bicep および Terraform プロバイダーを使用して、Azure リソースをプロビジョニングおよび管理する方法を説明します。
+
+> レビュー日 `azd 1.37.2` (2026年11月)。特に記載がない限り、Bicep、Terraform、およびスクリプトの例は <strong>説明用の断片</strong>, であり、完全なテンプレートではありません。参照されているパラメーター、モジュール、ID、ネットワーク、およびアプリケーションコードを用意するプロジェクトに組み込んでください。このレビューでは Azure のプロビジョニングを実行していません。
 
 ## 学習目標
 
-このガイドを完了すると、次のことができるようになります:
+このガイドを修了すると、次のことができるようになります。
 - Infrastructure as Code の原則と Azure リソースのプロビジョニングを習得する
 - Azure Developer CLI がサポートする複数の IaC プロバイダーを理解する
-- 一般的なアプリケーションアーキテクチャ向けに Bicep テンプレートを設計・実装する
-- リソースのパラメータ、変数、および環境固有の設定を構成する
-- ネットワーキングやセキュリティを含む高度なインフラパターンを実装する
+- 一般的なアプリケーションアーキテクチャ向けの Bicep テンプレートを設計、実装する
+- リソースパラメーター、変数、および環境固有の設定を構成する
+- ネットワークやセキュリティなどの高度なインフラストラクチャパターンを実装する
 - リソースのライフサイクル、更新、および依存関係の解決を管理する
 
 ## 学習成果
 
-完了後、次のことができるようになります:
-- Bicep と ARM テンプレートを使用して Azure インフラを設計・プロビジョニングする
-- 適切なリソース依存関係を持つ複雑なマルチサービスアーキテクチャを構成する
-- 複数の環境と構成に対するパラメータ化されたテンプレートを実装する
-- インフラプロビジョニングの問題をトラブルシューティングし、デプロイ失敗を解決する
-- インフラ設計に Azure Well-Architected Framework の原則を適用する
-- インフラの更新を管理し、インフラのバージョニング戦略を実装する
+修了後、次のことができるようになります。
+- Bicep および ARM テンプレートを使用して Azure インフラストラクチャを設計、プロビジョニングする
+- 適切なリソース依存関係を備えた複雑なマルチサービスアーキテクチャを構成する
+- 複数の環境や構成に対応するパラメーター化されたテンプレートを実装する
+- インフラストラクチャのプロビジョニングに関する問題をトラブルシューティングし、デプロイの失敗を解決する
+- インフラストラクチャ設計に Azure Well-Architected Framework の原則を適用する
+- インフラストラクチャの更新を管理し、インフラストラクチャのバージョン管理戦略を実装する
 
-## インフラプロビジョニングの概要
+## インフラストラクチャのプロビジョニングの概要
 
-Azure Developer CLI は複数の Infrastructure as Code (IaC) プロバイダーをサポートしています:
-- **Bicep**（推奨） - Azure のドメイン固有言語
-- **ARM Templates** - JSON ベースの Azure Resource Manager テンプレート
-- **Terraform** - マルチクラウド向けインフラツール
-- **Pulumi** - プログラミング言語で記述するモダンなインフラストラクチャ as code
+Azure Developer CLI は、複数の Infrastructure as Code (IaC) プロバイダーをサポートしています。
+- **Bicep** (推奨) - Azure のドメイン固有言語
+- **ARM テンプレート** - Bicep は ARM にコンパイルされます。生の ARM JSON は別個の組み込みプロバイダーではありません `infra.provider`
+- **Terraform** - マルチクラウド対応のインフラストラクチャツール
+- <strong>拡張機能プロバイダー</strong> - 別途インストールするプロバイダー拡張機能と、そのドキュメントに記載された構成が必要です。任意のプロバイダー文字列がサポートされていると想定しないでください
 
-## Azure リソースの理解
+## Azure リソースを理解する
 
 ### リソース階層
 ```
@@ -49,18 +51,19 @@ Azure Account
         └── Resources (App Service, Storage, Database, etc.)
 ```
 
-### アプリケーション向けの一般的な Azure サービス
-- **Compute**: App Service, Container Apps, Functions, Virtual Machines
-- **Storage**: Storage Account, Cosmos DB, SQL Database, PostgreSQL
-- **Networking**: Virtual Network, Application Gateway, CDN
-- **Security**: Key Vault, Application Insights, Log Analytics
-- **AI/ML**: Azure AI Services, Azure OpenAI, Azure Machine Learning
+### アプリケーションでよく使われる Azure サービス
+- <strong>コンピューティング</strong>: App Service、Container Apps、Functions、Virtual Machines
+- <strong>ストレージ</strong>: Storage Account、Cosmos DB、SQL Database、PostgreSQL
+- <strong>ネットワーク</strong>: Virtual Network、Application Gateway、CDN
+- <strong>セキュリティ</strong>: Key Vault、Application Insights、Log Analytics
+- **AI//ML**: Azure AI Services、Azure OpenAI、Azure Machine Learning
 
-## Bicep インフラテンプレート
+## Bicep インフラストラクチャテンプレート
 
-### 基本的な Bicep テンプレート構造
+### 基本的な Bicep テンプレートの構造
 ```bicep
-// infra/main.bicep
+// infra/modules/web.bicep - resource-group-scoped module fragment
+targetScope = 'resourceGroup'
 @description('The name of the environment')
 param environmentName string
 
@@ -75,11 +78,6 @@ var resourceToken = toLower(uniqueString(subscription().id, environmentName, loc
 var tags = {
   'azd-env-name': environmentName
   'azd-app': applicationName
-}
-
-// Resource Group (created automatically by azd)
-resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' existing = {
-  name: '${applicationName}-${environmentName}-rg'
 }
 
 // App Service Plan
@@ -100,11 +98,14 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
 resource webApp 'Microsoft.Web/sites@2022-03-01' = {
   name: '${applicationName}-web-${resourceToken}'
   location: location
-  tags: tags
+  tags: union(tags, { 'azd-service-name': 'web' })
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     serverFarmId: appServicePlan.id
     siteConfig: {
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|22-lts'
       alwaysOn: true
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
@@ -128,9 +129,11 @@ output WEB_URL string = 'https://${webApp.properties.defaultHostName}'
 output WEB_NAME string = webApp.name
 ```
 
+完全な azd プロジェクトでは、このモジュールをサブスクリプションスコープの `infra/main.bicep` から呼び出して、タグ付きのリソースグループを作成し、そのスコープを渡します。 `environmentName`/`location` 内の `main.parameters.json`と一致させてください。 `azd-service-name: web` タグはリソースを `services.web`に関連付けます。出力名を任意に指定しただけでは、サービス検出は構成されません。
+
 ### 高度な Bicep パターン
 
-#### モジュラーインフラ
+#### モジュール化されたインフラストラクチャ
 ```bicep
 // infra/modules/app-service.bicep
 @description('App Service configuration')
@@ -142,11 +145,14 @@ param appSettings array = []
 resource webApp 'Microsoft.Web/sites@2022-03-01' = {
   name: name
   location: location
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     serverFarmId: planId
     siteConfig: {
       appSettings: appSettings
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|22-lts'
       alwaysOn: true
     }
     httpsOnly: true
@@ -179,7 +185,7 @@ module webAppModule 'modules/app-service.bicep' = {
 }
 ```
 
-#### 条件付きリソース作成
+#### 条件付きのリソース作成
 ```bicep
 @description('Whether to create a database')
 param createDatabase bool = true
@@ -200,13 +206,13 @@ resource database 'Microsoft.Sql/servers/databases@2021-11-01' = if (createDatab
 }
 ```
 
-## 🌐 azd での Terraform の使用
+## 🌐 azd で Terraform を使用する
 
-Bicep は azd のデフォルトですが、チームがすでに Terraform を標準化している場合やマルチクラウドのインフラを管理している場合には、azd は **Terraform** もサポートします。azd のワークフロー（`azd up`、`azd provision`、`azd down`）は同一で、変更されるのはインフラ言語とフォルダー構成だけです。
+Bicep は azd の既定ですが、azd は **Terraform**—もサポートしています。チームですでに Terraform を標準としている場合や、マルチクラウドのインフラストラクチャを管理している場合に便利です。azd のワークフローは (`azd up`, `azd provision`, `azd down`) 同じで、変わるのはインフラストラクチャ言語とフォルダー構成だけです。
 
-### azd に Terraform を使わせる
+### Terraform を使うよう azd に指定する
 
-Terraform プロバイダーを指す `infra` セクションを `azure.yaml` に追加します:
+次の `infra` セクションを `azure.yaml` に追加して、Terraform プロバイダーを指定します。
 
 ```yaml
 # azure.yaml
@@ -223,7 +229,7 @@ services:
 
 ### Terraform のフォルダー構成
 
-Terraform プロバイダーを使用する場合、`infra/` フォルダーは Bicep の代わりに `.tf` ファイルを使用します:
+Terraform プロバイダーを使用する場合、 `infra/` フォルダーでは Bicep ではなく `.tf` ファイルを使用します。
 
 ```
 infra/
@@ -234,7 +240,9 @@ infra/
 └── main.tfvars.json   # values azd injects per environment
 ```
 
-### 最小限の `main.tf`
+### 次の `main.tf` 断片
+
+が作成するのはリソースグループとプランだけで、デプロイ可能なサービスは作成しません。入力変数、互換性のある `azurerm` プロバイダー、Web アプリ、およびサービスのタグ/リソース名のマッピングも宣言する必要があります。
 
 ```hcl
 # infra/main.tf
@@ -253,9 +261,9 @@ resource "azurerm_service_plan" "plan" {
 }
 ```
 
-### azd が Terraform の outputs に接続する方法
+### azd が Terraform の出力と連携する方法
 
-azd は Terraform の **outputs** を読み取り、エンドポイントを認識して環境値をアプリに配線します。出力名は重要です — azd は特定の名前を探します:
+azd は Terraform の <strong>出力</strong> を環境値として読み込みます。この断片では、 `azurerm_linux_web_app.web`が定義済みであることを前提としています。サービス検出には、引き続き一致するリソース名または `azd-service-name` タグが必要です。
 
 ```hcl
 # infra/outputs.tf
@@ -264,111 +272,48 @@ output "AZURE_LOCATION" {
 }
 
 output "SERVICE_WEB_ENDPOINT_URL" {
-  value = azurerm_linux_web_app.web.default_hostname
+  value = "https://${azurerm_linux_web_app.web.default_hostname}"
 }
 ```
 
-> **重要:** azd は環境ごとのリソースを追跡するために `azd-env-name` タグと `AZURE_*` 出力を使用します。常にリソースグループに "azd-env-name" = var.environment_name のタグを付けて、`azd down` がすべてを見つけて削除できるようにしてください。
+> **重要:** azd は `azd-env-name` タグと `AZURE_*` 出力を使って環境ごとにリソースを追跡します。リソースグループには必ず `"azd-env-name" = var.environment_name` をタグ付けして、 `azd down` がすべてを検索して削除できるようにしてください。
 
-### Terraform でのデプロイ
+### Terraform でデプロイする
 
-コマンドは Bicep とまったく同じです:
-
-```bash
-azd auth login
-azd env new dev
-azd provision --preview   # azd は内部で 'terraform plan' を実行します
-azd up                    # プロビジョニング + デプロイ
-azd down --force          # Terraform が管理するリソースを破棄します
-```
-
-> **前提条件:** Terraform はインストールされ、`PATH` に登録されている必要があります。azd は Terraform の <em>ワークフロー</em> を管理しますが、Terraform のインストールは行いません。状態管理については、azd はデフォルトでローカルステートを使用します。チームで使用する場合は `provider.tf` 内でリモートバックエンド（例えば Azure Storage バックエンド）を構成してください。
-
-完全な実行可能な Terraform ベースのスターターについては、[Awesome AZD gallery](https://azure.github.io/awesome-azd/) を参照して Terraform でフィルターするか、公式の [azd Terraform documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd) を参照してください。
-
-## 🧩 azd での Pulumi の使用
-
-チームが DSL の代わりに一般目的言語（TypeScript、Python、Go、または C#）でインフラを書いている場合、azd は **Pulumi** もサポートします。Terraform と同様に、`azd up` / `azd provision` / `azd down` のワークフローは変更されず、違うのはインフラツールとフォルダー構成だけです。
-
-### azd に Pulumi を使わせる
-
-```yaml
-# azure.yaml
-name: my-pulumi-app
-infra:
-  provider: pulumi      # default is "bicep"
-  path: infra           # folder containing your Pulumi program
-services:
-  web:
-    project: ./src
-    language: js
-    host: containerapp
-```
-
-### Pulumi のフォルダー構成
-
-```
-infra/
-├── Pulumi.yaml          # project definition
-├── Pulumi.dev.yaml      # stack config (one per environment)
-├── index.ts             # your resource program (or __main__.py, main.go, etc.)
-├── package.json         # dependencies (for TypeScript)
-└── tsconfig.json
-```
-
-### 最小限の `index.ts`
-
-```typescript
-import * as azure from "@pulumi/azure-native";
-import * as pulumi from "@pulumi/pulumi";
-
-const environmentName = pulumi.getStack();
-
-// azd が追跡してクリーンアップできるように、すべてのリソースにタグを付ける
-const tags = { "azd-env-name": environmentName };
-
-const rg = new azure.resources.ResourceGroup("rg", {
-  resourceGroupName: `rg-${environmentName}`,
-  tags,
-});
-
-// azd はこれらの出力を読み取り、あなたの環境に取り込みます
-export const AZURE_LOCATION = rg.location;
-export const SERVICE_WEB_ENDPOINT_URL = "https://...";
-```
-
-### スタックは azd の環境にマッピングされる
-
-Pulumi はデプロイを <strong>スタック</strong> に整理し、azd は各 azd 環境を同名の Pulumi スタックにマッピングします。`azd env new staging` を実行すると、azd は `staging` Pulumi スタックを選択（または作成）します。同じく `azd-env-name` タグ付けと `AZURE_*` 出力ルールが適用されるため、`azd down` はすべてを見つけて削除できます。
-
-### Pulumi でのデプロイ
+コマンドは Bicep の場合とまったく同じです。
 
 ```bash
 azd auth login
 azd env new dev
-azd provision --preview   # azd は内部で 'pulumi preview' を実行します
-azd up                    # プロビジョニング + デプロイ
-azd down --force          # 'pulumi destroy' を実行します
+azd provision --preview   # azd runs 'terraform plan' under the hood
+azd up                    # provision + deploy
+azd down --force          # destroys the Terraform-managed resources
 ```
 
-> **前提条件:** Pulumi はインストールされ、`PATH` に登録されている必要があり、状態バックエンド（Pulumi Cloud または Azure Blob Storage のようなセルフ管理バックエンド）が必要です。azd は Pulumi の <em>ワークフロー</em> を管理しますが、インストールは行いません。公式の [azd Pulumi documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-pulumi-for-azd) を参照してください。
+> **前提条件:** Terraform をインストールし、 `PATH`に追加しておく必要があります。azd は Terraform の <em>ワークフロー</em> を管理しますが、Terraform 自体はインストールしません。状態管理について、azd は既定でローカル状態を使用します。チームで利用する場合は、リモートバックエンドを構成してください。 (たとえば Azure Storage バックエンド) の `provider.tf`.
 
-## 🎯 サービスのホスト選択
+完全に動作する Terraform ベースのスターターを探すには、 [Awesome AZD ギャラリー](https://azure.github.io/awesome-azd/) で Terraform に絞り込むか、公式の [azd Terraform ドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
 
-`host` フィールドはコードの実行先を決定します。azd はいくつかのホストをサポートしており、適切なホストを選ぶことはインフラ言語よりも重要です。ここでは初心者向けの比較を示します:
+## 🧩 その他のインフラストラクチャツール
 
-| `host` value | 適しているケース | 理由 |
-|--------------|------------------|-----|
-| `appservice` | 従来型のウェブアプリと API | 最も簡単な PaaS。コンテナ不要 |
-| `staticwebapp` | フロントエンド SPA（React、Vue、Angular） | グローバル CDN + 無料 SSL、組み込みの API サポート |
-| `function` | イベント駆動・サーバーレスワークロード | ゼロまでスケールダウン、実行ごとに課金 |
-| `containerapp` | コンテナ化されたマイクロサービス | サーバーレスコンテナ、ゼロまでスケールダウン、組み込みのイングレス |
-| `aks` | 複雑なオーケストレーションが必要な場合 | 真に必要な場合にフルな Kubernetes 制御を提供 |
-| `springapp` | Java Spring Boot アプリ | Spring 向けに調整されたマネージド Azure Spring Apps ランタイム |
+Pulumi は azd 1.37.2 に組み込まれたプロビジョニングプロバイダーではありません。 `infra.provider: pulumi` を設定しただけでは、正常に機能する統合が実現するわけではありません。また、 `azd env new` が自動的に作成したり、/Pulumi スタックを選択したりすることもありません。別の IaC ツールを使う場合は、検証済みのプロバイダー拡張機能のドキュメントに従うか、独自のワークフローでそのライフサイクルを明示的に管理してください。このコースでは Pulumi プロバイダーの提供や検証は行っていません。
 
-### AKS を選ぶべきとき
+## 🎯 サービスのホスティング先を選ぶ
 
-**Azure Kubernetes Service (`host: aks`)** は Kubernetes のフルパワーを提供します — カスタムコントローラー、サービスメッシュ、複雑なネットワーキング、詳細なスケジューリングなど。その力は運用上のオーバーヘッドを伴います: ノードプール、アップグレード、クラスタネットワーキングを管理する必要があります。
+の `host` フィールドで `azure.yaml` コードの実行先を決定します。azd は複数のホスティング先をサポートしています。適切な選択は、インフラストラクチャ言語よりも重要です。初心者向けに比較してみましょう。
+
+| `host` 値 | 最適な用途 | 理由 |
+|--------------|----------|-----|
+| `appservice` | 従来型の Web アプリと API | 最もシンプルな PaaS。コンテナーは不要 |
+| `staticwebapp` | フロントエンドの SPA (React、Vue、Angular) | グローバル CDN と無料の SSL、API サポートを内蔵 |
+| `function` | イベント駆動型およびサーバーレスのワークロード | ゼロまでスケールし、実行ごとに課金 |
+| `containerapp` | コンテナー化されたマイクロサービス | サーバーレスコンテナー、ゼロまでのスケーリング、組み込みのイングレス |
+| `aks` | 複雑なオーケストレーションが必要な場合 | 本当に必要な場合に、Kubernetes を完全に制御可能 |
+| `springapp` | 既存の Azure Spring Apps デプロイ | レガシーなターゲット。サービスは2028年3月31日に終了し、新規顧客への提供は終了しています |
+
+### AKS を選ぶべき場合
+
+**Azure Kubernetes Service (`host: aks`)** では、カスタムコントローラー、サービスメッシュ、複雑なネットワーク、きめ細かなスケジューリングなど、Kubernetes の機能を最大限に活用できます。ただし、その代わりに運用負荷が増え、ノードプール、アップグレード、クラスターのネットワークを管理する必要があります。
 
 ```yaml
 services:
@@ -378,11 +323,11 @@ services:
     host: aks          # deploys to an existing AKS cluster
 ```
 
-> **可能ならよりシンプルに始めてください。** 多くのマイクロサービスでは、**Container Apps** がクラスタを管理せずにコンテナ、オートスケーリング、ゼロまでのスケールダウンを提供します。Kubernetes 固有の機能が必要な場合のみ AKS を選んでください。
+> **可能なら、まずはシンプルな方法から.** ほとんどのマイクロサービスでは、 **Container Apps** を使うと、クラスターを管理せずにコンテナー、自動スケーリング、ゼロまでのスケーリングを利用できます。Kubernetes 固有の機能が必要な場合に限り、AKS を選んでください。
 
-### Azure Spring Apps を使うとき
+### Azure Spring Apps を使うべき場合
 
-**Azure Spring Apps (`host: springapp`)** は Spring Boot のために作られたマネージドランタイムです。サービスディスカバリ、コンフィグサーバー、ブルーグリーンデプロイなどを扱うため、Java チームが自分でインフラを運用する必要がありません。
+**Azure Spring Apps (`host: springapp`)** は、Spring Boot 専用に構築されたマネージドランタイムです。サービス検出、構成サーバー、ブルーグリーンデプロイを処理するため、Java チームが独自のインフラストラクチャを運用する必要はありません。
 
 ```yaml
 services:
@@ -392,7 +337,7 @@ services:
     host: springapp
 ```
 
-> 既存の Spring Boot アプリがあり、それらに最適化されたランタイムを求めている場合は `springapp` を使用してください。Spring 固有のニーズがない新しいコンテナ化された Java アプリの場合、`containerapp` の方がシンプルな選択となることが多いです。
+> 新しい初心者向けプロジェクトでは Azure Spring Apps を選ばないでください。新規顧客への提供は終了しており、 [2028年3月31日にサービスが終了します](https://learn.microsoft.com/azure/spring-apps/basic-standard/retirement-announcement)。Container Apps などのサポート対象の代替サービスを優先し、既存のデプロイについては移行を計画してください。
 
 ## 🗃️ データベースのプロビジョニング
 
@@ -446,6 +391,8 @@ resource todoContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/conta
 ```
 
 ### PostgreSQL
+**断片を使用するための前提条件:** を宣言し、 `@secure() param databasePassword string` 強固な値を設定してください。パブリックアクセスを選ぶ **か、** 委任されたサブネットを統合して/以下でプライベート DNS を設定してください。この2つのスニペットは自動的には接続されません。
+
 ```bicep
 resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2022-12-01' = {
   name: '${applicationName}-postgres-${resourceToken}'
@@ -492,9 +439,11 @@ resource firewallRule 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2
 }
 ```
 
+この `0.0.0.0` ルールでは、自分のサブスクリプション以外の Azure サービスからも接続できます。これはプライベートネットワークではありません。実際のワークロードでは、アクセスを制限したネットワーク設計を優先してください。
+
 ## 🔒 セキュリティとシークレット管理
 
-### Key Vault 統合
+### Key Vault の統合
 ```bicep
 resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   name: '${applicationName}-kv-${resourceToken}'
@@ -553,8 +502,8 @@ resource webApp 'Microsoft.Web/sites@2022-03-01' = {
           value: '@Microsoft.KeyVault(VaultName=${keyVault.name};SecretName=database-connection-string)'
         }
         {
-          name: 'AZURE_CLIENT_ID'
-          value: webApp.identity.principalId
+          name: 'NODE_ENV'
+          value: 'production'
         }
       ]
     }
@@ -562,9 +511,11 @@ resource webApp 'Microsoft.Web/sites@2022-03-01' = {
 }
 ```
 
-## 🌍 ネットワーキングと接続
+システム割り当て ID の場合、 `AZURE_CLIENT_ID` にそのプリンシパル ID を設定しないでください。ユーザー割り当て ID では、 **クライアント ID**, を使用します。オブジェクト/プリンシパル ID ではありません。また、Key Vault の参照には、アプリの ID に対する Key Vault ロールの割り当てとネットワークアクセスも必要です。
 
-### Virtual Network の構成
+## 🌍 ネットワークと接続
+
+### 仮想ネットワークの構成
 ```bicep
 resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   name: '${applicationName}-vnet-${resourceToken}'
@@ -627,7 +578,9 @@ resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLin
 }
 ```
 
-### SSL を使った Application Gateway
+### SSL 対応 Application Gateway
+**デプロイ可能なゲートウェイではなく、不完全なアーキテクチャの断片:** 専用の `gateway-subnet` を VNet に追加し、さらにバックエンドプール、HTTP 設定、リスナー、優先順位付きのルーティング規則、および TLS 証明書を追加してください。 (または承認済みの Key Vault 参照を設定します)。ポート 443 を開くだけでは HTTPS は構成されません。
+
 ```bicep
 resource publicIP 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   name: '${applicationName}-agw-pip-${resourceToken}'
@@ -690,7 +643,7 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
-## 📊 モニタリングと可観測性
+## 📊 監視と可観測性
 
 ### Application Insights
 ```bicep
@@ -721,7 +674,7 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 output APPLICATION_INSIGHTS_CONNECTION_STRING string = applicationInsights.properties.ConnectionString
 ```
 
-### カスタムメトリクスとアラート
+### カスタムメトリックとアラート
 ```bicep
 resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
   name: '${applicationName}-cpu-alert'
@@ -731,7 +684,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
     description: 'Alert when CPU usage is high'
     severity: 2
     enabled: true
-    scopes: [webApp.id]
+    scopes: [appServicePlan.id]
     evaluationFrequency: 'PT5M'
     windowSize: 'PT5M'
     criteria: {
@@ -740,6 +693,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
         {
           name: 'CPU Usage'
           metricName: 'CpuPercentage'
+          metricNamespace: 'Microsoft.Web/serverfarms'
           operator: 'GreaterThan'
           threshold: 80
           timeAggregation: 'Average'
@@ -757,9 +711,12 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 
 ## 🔧 環境固有の構成
 
-### 異なる環境向けのパラメータファイル
+### 環境別のパラメーターファイル
+以下の2つのファイルは **パラメーターファイルの別々の例**. です。azd は環境名に応じて `main.parameters.dev.json` や `main.parameters.prod.json` を自動的に選択しません。環境による置換を含めた実際の `main.parameters.json` を使用し、 (たとえば `${APP_SERVICE_SKU=B1}`)を宣言して/Bicep で各パラメーターを使用してください。
+
+の内容例 `infra/main.parameters.dev.json`:
+
 ```json
-// infra/main.parameters.dev.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -783,8 +740,9 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
+の内容例 `infra/main.parameters.prod.json`:
+
 ```json
-// infra/main.parameters.prod.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -811,7 +769,7 @@ resource cpuAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 条件付きリソースプロビジョニング
+### 条件付きのリソースプロビジョニング
 ```bicep
 @description('Environment type (dev, staging, prod)')
 @allowed(['dev', 'staging', 'prod'])
@@ -819,7 +777,7 @@ param environmentType string = 'dev'
 
 // Development resources
 resource devStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (environmentType == 'dev') {
-  name: '${applicationName}devstorage${resourceToken}'
+  name: 'stdev${resourceToken}'
   location: location
   kind: 'StorageV2'
   sku: {
@@ -829,7 +787,7 @@ resource devStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (environ
 
 // Production resources with geo-redundancy
 resource prodStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = if (environmentType == 'prod') {
-  name: '${applicationName}prodstorage${resourceToken}'
+  name: 'stprod${resourceToken}'
   location: location
   kind: 'StorageV2'
   sku: {
@@ -913,78 +871,54 @@ resource trafficManager 'Microsoft.Network/trafficmanagerprofiles@2022-04-01' = 
 }
 ```
 
-### インフラのテスト
-```bicep
-// infra/test/main.test.bicep
-param location string = resourceGroup().location
+### インフラストラクチャのテスト
+```bash
+# Local compilation checks syntax/types; this does not provision infrastructure
+az bicep build --file infra/main.bicep --stdout
 
-module mainTemplate '../main.bicep' = {
-  name: 'main-template-test'
-  params: {
-    environmentName: 'test'
-    location: location
-    applicationName: 'testapp'
-  }
-}
-
-// Test assertions
-resource testScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
-  name: 'test-deployment'
-  location: location
-  kind: 'AzurePowerShell'
-  properties: {
-    azPowerShellVersion: '8.0'
-    scriptContent: '''
-      $webAppName = "${mainTemplate.outputs.WEB_NAME}"
-      $response = Invoke-WebRequest -Uri "https://${mainTemplate.outputs.WEB_URL}/health" -UseBasicParsing
-      if ($response.StatusCode -ne 200) {
-        throw "Health check failed"
-      }
-      Write-Output "All tests passed!"
-    '''
-    timeout: 'PT10M'
-    cleanupPreference: 'OnSuccess'
-    retentionInterval: 'P1D'
-  }
-}
+# After deploying your own complete app, test an actual application route
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+curl --fail --show-error "$WEB_URL"
 ```
 
-## 🧪 インフラのプレビューと検証（新機能）
+インフラストラクチャのプロビジョニングでは、アプリケーションコードはデプロイされません。アプリケーションのチェックは、 `azd deploy`/`azd up`の後にのみ実行し、アプリが実装している場合に限って `/health` を使用してください。ARM デプロイスクリプトは Azure リソースを作成するため、追加の ID、サポート対象のランタイムバージョン、およびアクセス許可が必要です。ローカルの単体テストではありません。
 
-### デプロイ前にインフラの変更をプレビューする
+## 🧪 インフラストラクチャのプレビューと検証 (新規)
 
-`azd provision --preview` 機能を使うと、実際にリソースをデプロイする前に <strong>インフラプロビジョニングをシミュレート</strong> できます。これは `terraform plan` や `bicep what-if` の精神に似ており、Azure 環境に加えられる変更の <strong>ドライランビュー</strong> を提供します。
+### デプロイ前にインフラストラクチャの変更をプレビューする
 
-#### 🛠️ 機能概要
-- **IaC テンプレートを解析します**（Bicep または Terraform）
-- <strong>リソース変更のプレビューを表示します</strong>: 追加、削除、更新
-- <strong>変更は適用されません</strong> — 読み取り専用で安全に実行できます
+この `azd provision --preview` 機能を使うと、リソースを実際にデプロイする前に、 <strong>インフラストラクチャのプロビジョニングをシミュレート</strong> できます。考え方は `terraform plan` や `bicep what-if`と似ており、Azure 環境にどのような変更が加えられるかを <strong>ドライランで確認</strong> できます。
+
+#### 🛠️ 機能
+- **IaC テンプレートを分析する** (Bicep または Terraform)
+- <strong>リソースの変更をプレビュー表示する</strong>: 追加、削除、更新
+- <strong>プロバイダーが提案するインフラストラクチャの変更は適用されません</strong> — プロジェクトのフックを先に確認してください。スクリプトには副作用がある可能性があり、プレビューにも Azure のアクセス許可が必要です
 
 #### ユースケース
 ```bash
-# デプロイ前にインフラの変更をプレビューする
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# 特定の環境向けのプレビュー
+# Preview for specific environment
 azd provision --preview -e production
 ```
 
-このコマンドは次のことに役立ちます:
-- <strong>リソースをコミットする前にインフラ変更を検証する</strong>
-- <strong>開発サイクルの早い段階で設定ミスを検出する</strong>
-- <strong>チーム環境で安全に協力する</strong>
-- **意図しない権限でのデプロイを防ぎ、最小権限のデプロイを確実にする**
+このコマンドを使うと、次のことができます。
+- <strong>インフラストラクチャの変更を検証する</strong> リソースをコミットする前に
+- <strong>構成ミスを早期に発見する</strong> 開発サイクルの早い段階で
+- <strong>安全に共同作業する</strong> チーム環境で
+- <strong>最小権限のデプロイを徹底する</strong> 予期しない問題を防いで
 
-特に有用なのは次の場合です:
-- 複雑なマルチサービス環境で作業しているとき
-- 本番インフラに変更を加えるとき
-- PR 承認前にテンプレート変更を検証するとき
-- インフラパターンを新しいチームメンバーに教育するとき
+次のような場合に特に役立ちます。
+- 複雑なマルチサービス環境で作業する場合
+- 本番インフラストラクチャを変更する場合
+- PR 承認前にテンプレートの変更を検証する場合
+- 新しいチームメンバーにインフラストラクチャのパターンを教える場合
 
 ### プレビュー出力の例
-正確なプレビュー出力はプロバイダーやプロジェクト構成によって異なりますが、結果は何かが適用される前に提案される変更を明確に示すべきです。
+プレビューの正確な出力はプロバイダーやプロジェクト構成によって異なりますが、結果には適用前の変更案が明確に示されます。
 
-```bash
+```text
 $ azd provision --preview
 
 🔍 Previewing infrastructure changes...
@@ -1011,18 +945,22 @@ The following resources will be destroyed:
 
 ### 安全なリソース更新
 ```bash
-# まずインフラの変更をプレビューしてください（推奨）
+# Preview infrastructure changes first (RECOMMENDED)
 azd provision --preview
 
-# プレビューを確認した後に変更を適用する
-azd provision --confirm-with-no-prompt
+# Apply changes after preview confirmation
+azd provision
+# In automation, --no-prompt uses known values and fails on unresolved decisions;
+# it is not an approval bypass.
 
-# ロールバックするには、Git を使ってインフラの変更を元に戻してください:
-git revert HEAD  # 最後のインフラのコミットを元に戻す
-azd provision    # 以前のインフラの状態を適用する
+# For rollback, use Git to revert infrastructure changes:
+git revert HEAD  # Revert last infrastructure commit
+azd provision    # Apply previous infrastructure state
 ```
 
-### データベースのマイグレーション
+### データベースの移行
+**不完全なデプロイスクリプトのパターン:** を使用するには、必要に応じて構成済みのユーザー割り当て ID、サポート対象の Azure CLI ランタイム、利用可能な移行ツール、指定された移行ディレクトリ、/構成、およびデータベース接続が必要です。このリソースをテンプレートに貼り付けるだけでは実行できません。
+
 ```bicep
 resource migrationScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
   name: 'database-migration'
@@ -1047,25 +985,29 @@ resource migrationScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
     ]
     timeout: 'PT30M'
     cleanupPreference: 'OnSuccess'
+    retentionInterval: 'P1D'
   }
 }
 ```
 
 ## 🎯 ベストプラクティス
 
-### 1. リソース命名規則
+### 1. リソースの命名規則
 ```bicep
 var naming = {
   resourceGroup: 'rg-${applicationName}-${environmentName}-${location}'
   appService: '${applicationName}-web-${resourceToken}'
   database: '${applicationName}-db-${resourceToken}'
-  storage: '${take(replace(applicationName, '-', ''), 15)}${environmentName}sa${take(resourceToken, 8)}'
-  keyVault: '${take(applicationName, 15)}-kv-${take(resourceToken, 8)}'
+  storage: 'st${resourceToken}' // lowercase alphanumeric, <=24 characters
+  keyVault: 'kv-${resourceToken}' // <=24 characters
 }
 ```
 
-### 2. タグ戦略
+### 2. タグ付け戦略
 ```bicep
+// utcNow is only allowed in a parameter default, not directly in a variable.
+param deploymentDate string = utcNow('yyyy-MM-dd')
+
 var commonTags = {
   'azd-env-name': environmentName
   'azd-app': applicationName
@@ -1073,11 +1015,11 @@ var commonTags = {
   'cost-center': 'engineering'
   'owner': 'platform-team'
   'project': applicationName
-  'created-date': utcNow('yyyy-MM-dd')
+  'deployment-date': deploymentDate
 }
 ```
 
-### 3. パラメータ検証
+### 3. パラメーターの検証
 ```bicep
 @description('Environment name')
 @minLength(3)
@@ -1110,23 +1052,23 @@ output DATABASE_CONNECTION_STRING_KEY string = '@Microsoft.KeyVault(VaultName=${
 
 ## 次のステップ
 
-- [デプロイ前の計画](../chapter-06-pre-deployment/capacity-planning.md) - リソースの可用性を検証する
-- [一般的な問題](../chapter-07-troubleshooting/common-issues.md) - インフラの問題をトラブルシュートする
+- [デプロイ前の計画](../chapter-06-pre-deployment/capacity-planning.md) - リソースの利用可能性を確認する
+- [よくある問題](../chapter-07-troubleshooting/common-issues.md) - インフラストラクチャの問題をトラブルシューティングする
 - [デバッグガイド](../chapter-07-troubleshooting/debugging.md) - プロビジョニングの問題をデバッグする
-- [SKU 選択](../chapter-06-pre-deployment/sku-selection.md) - 適切なサービス階層を選択する
+- [SKU の選択](../chapter-06-pre-deployment/sku-selection.md) - 適切なサービス ティアを選択する
 
 ## 追加リソース
 
-- [Azure Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Azure Resource Manager Templates](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Bicep のドキュメント](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Azure Resource Manager テンプレート](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/)
+- [Azure アーキテクチャ センター](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ---
 
-**Navigation**
-- **Previous Lesson**: [デプロイメントガイド](deployment-guide.md)
-- **Next Lesson**: [キャパシティプランニング](../chapter-06-pre-deployment/capacity-planning.md)
+<strong>ナビゲーション</strong>
+- <strong>前のレッスン</strong>: [デプロイガイド](deployment-guide.md)
+- <strong>次のレッスン</strong>: [容量計画](../chapter-06-pre-deployment/capacity-planning.md)
 
 ---
 

@@ -1,30 +1,30 @@
-# Application Insights'in AZD ile Entegrasyonu
+# AZD ile Application Insights Entegrasyonu
 
-⏱️ **Tahmini Süre**: 40-50 dakika | 💰 **Maliyet Etkisi**: ~$5-15/ay | ⭐ **Zorluk**: Orta
+⏱️ **Tahmini Süre**: 40-50 dakika | 💰 **Maliyet Etkisi**: ~$5-15/ay | ⭐ **Karmaşıklık**: Orta
 
-**📚 Öğrenme Yolu:**
-- ← Önceki: [Preflight Checks](preflight-checks.md) - Dağıtımdan önce doğrulama
-- 🎯 **Buradasınız**: Application Insights Entegrasyonu (İzleme, telemetri, hata ayıklama)
+**📚 Öğrenme Yol Haritası:**
+- ← Önceki: [Ön Kontroller](preflight-checks.md) - Dağıtım öncesi doğrulama
+- 🎯 **Şu Anda Buradasınız**: Application Insights Entegrasyonu (İzleme, telemetri, hata ayıklama)
 - → Sonraki: [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md) - Azure'a dağıtım
-- 🏠 [Kurs Anasayfası](../../README.md)
+- 🏠 [Kurs Ana Sayfası](../../README.md)
 
 ---
 
-## Bu Derste Neler Öğreneceksiniz
+## Neler Öğreneceksiniz
 
-Bu dersi tamamlayarak şunları yapabileceksiniz:
-- **Application Insights**'ı AZD projelerine otomatik olarak entegre etmek
-- Mikro hizmetler için **dağıtık izlemeyi** yapılandırmak
-- **Özel telemetri** (metrikler, olaylar, bağımlılıklar) uygulamak
-- Gerçek zamanlı izleme için **Canlı Metrikler** kurmak
-- AZD dağıtımlarından **uyarılar ve panolar** oluşturmak
-- **Telemetri sorguları** ile üretim sorunlarını hata ayıklamak
-- **Maliyetler ve örnekleme** stratejilerini optimize etmek
-- **AI/LLM uygulamalarını** izlemek (token kullanımı, gecikme, maliyetler)
+Bu dersi tamamladığınızda şunları yapabileceksiniz:
+- Tanımlama **Application Insights** AZD altyapısında ve SDK enstrümantasyonunu yapılandırma
+- Yapılandırma **dağıtık izleme** mikro hizmetler için
+- Uygulama **özel telemetri** (metrikler, olaylar, bağımlılıklar)
+- Kurulum **canlı metrikler** gerçek zamanlı izleme için
+- Oluşturma **uyarılar ve panolar** AZD dağıtımlarından
+- Üretim sorunlarında hata ayıklama **telemetri sorguları**
+- İyileştirme **maliyetleri ve örneklemeyi** stratejileri
+- İzleme **AI/LLM uygulamalarını** (belirteçler, gecikme, maliyetler)
 
-## Neden AZD ile Application Insights Önemli
+## AZD ile Application Insights Neden Önemli?
 
-### Zorluk: Üretimde Gözlemlenebilirlik
+### Zorluk: Üretim Ortamında Gözlemlenebilirlik
 
 **Application Insights olmadan:**
 ```
@@ -44,37 +44,37 @@ Bu dersi tamamlayarak şunları yapabileceksiniz:
 ✅ End-to-end request tracing
 ✅ Performance metrics and insights
 ✅ Real-time dashboards
-✅ AZD provisions everything automatically
+✅ AZD provisions the monitoring declared in your templates
 ```
 
-**Benzetme**: Application Insights, uygulamanız için bir "kara kutu" uçuş kaydedici + kokpit gösterge paneline sahip olmak gibidir. Gerçek zamanlı olarak olan her şeyi görürsünüz ve herhangi bir olayı tekrar oynatabilirsiniz.
+**Benzetme**: Application Insights, uygulamanız için bir "kara kutu" uçuş kayıt cihazı ve kokpit göstergesi gibidir. Gerçek zamanlı olarak olup biten her şeyi görebilir ve yaşanan olayları yeniden inceleyebilirsiniz.
 
 ---
 
-## Mimari Genel Bakış
+## Mimariye Genel Bakış
 
-### AZD Mimarisinde Application Insights
+### AZD Mimarisi içinde Application Insights
 
 ```mermaid
 graph TB
-    User[Kullanıcı/İstemci]
-    App1[Konteyner Uygulama 1<br/>API Ağ Geçidi]
-    App2[Konteyner Uygulama 2<br/>Ürün Servisi]
-    App3[Konteyner Uygulama 3<br/>Sipariş Servisi]
+    User[User/Client]
+    App1[Container App 1<br/>API Gateway]
+    App2[Container App 2<br/>Product Service]
+    App3[Container App 3<br/>Order Service]
     
-    AppInsights[Application Insights<br/>Telemetri Merkezi]
-    LogAnalytics[(Log Analytics<br/>Çalışma Alanı)]
+    AppInsights[Application Insights<br/>Telemetry Hub]
+    LogAnalytics[(Log Analytics<br/>Workspace)]
     
-    Portal[Azure Portal<br/>Panolar & Uyarılar]
-    Query[Kusto Sorguları<br/>Özel Analiz]
+    Portal[Azure Portal<br/>Dashboards & Alerts]
+    Query[Kusto Queries<br/>Custom Analysis]
     
     User --> App1
     App1 --> App2
     App2 --> App3
     
-    App1 -.->|Otomatik enstrümantasyon| AppInsights
-    App2 -.->|Otomatik enstrümantasyon| AppInsights
-    App3 -.->|Otomatik enstrümantasyon| AppInsights
+    App1 -.->|Auto-instrumentation| AppInsights
+    App2 -.->|Auto-instrumentation| AppInsights
+    App3 -.->|Auto-instrumentation| AppInsights
     
     AppInsights --> LogAnalytics
     LogAnalytics --> Portal
@@ -83,16 +83,19 @@ graph TB
     style AppInsights fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style LogAnalytics fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-### Otomatik Olarak İzlenenler
 
-| Telemetry Type | What It Captures | Use Case |
+### Otomatik Olarak Neler İzlenir?
+
+Desteklenen otomatik enstrümantasyon, enstrümante edilmiş kitaplıkların isteklerini/ve bağımlılıklarını yakalar. Özel olaylar ve metrikler için uygulama kodu gerekir; kullanılabilirlik testleri ayrıca yapılandırılmalıdır. Kaynağın var olması, aşağıdaki her satırın toplanacağı anlamına gelmez.
+
+| Telemetri Türü | Yakaladığı Veriler | Kullanım Alanı |
 |----------------|------------------|----------|
-| **İstekler** | HTTP istekleri, durum kodları, süre | API performans izleme |
-| **Bağımlılıklar** | Harici çağrılar (DB, API'ler, depolama) | Darboğazları belirleme |
-| **İstisnalar** | Yığın izleriyle yakalanmamış hatalar | Arızaların hata ayıklanması |
-| **Özel Olaylar** | İş olayları (kayıt, satın alma) | Analitik ve dönüşüm hunileri |
+| **İstekler** | HTTP istekleri, durum kodları, süre | API performansı izleme |
+| **Bağımlılıklar** | Harici çağrılar (Veritabanı, API'ler, depolama) | Darboğazları belirleme |
+| **Özel Durumlar** | Yığın izlemeleriyle yakalanan işlenmemiş hatalar | Hatalarda hata ayıklama |
+| **Özel Olaylar** | İş olayları (kayıt olma, satın alma) | Analiz ve dönüşüm hunileri |
 | **Metrikler** | Performans sayaçları, özel metrikler | Kapasite planlaması |
-| **İzler** | Önem düzeyine göre günlük mesajları | Hata ayıklama ve denetleme |
+| **İzlemeler** | Önem derecesi içeren günlük iletileri | Hata ayıklama ve denetim |
 | **Kullanılabilirlik** | Çalışma süresi ve yanıt süresi testleri | SLA izleme |
 
 ---
@@ -102,38 +105,40 @@ graph TB
 ### Gerekli Araçlar
 
 ```bash
-# Azure Developer CLI'yi doğrulayın
+# Verify Azure Developer CLI
 azd version
-# ✅ Beklenen: azd sürüm 1.0.0 veya daha yüksek
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI'yi doğrulayın
+# Verify Azure CLI
 az --version
-# ✅ Beklenen: azure-cli 2.50.0 veya daha yüksek
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
 ### Azure Gereksinimleri
 
-- Aktif bir Azure aboneliği
+- Etkin Azure aboneliği
 - Oluşturma izinleri:
   - Application Insights kaynakları
   - Log Analytics çalışma alanları
   - Container Apps
   - Kaynak grupları
 
-### Bilgi Önkoşulları
+### Ön Bilgi Gereksinimleri
 
-Tamamlamış olmanız gerekir:
+Şunları tamamlamış olmanız gerekir:
 - [AZD Temelleri](../chapter-01-foundation/azd-basics.md) - Temel AZD kavramları
-- [Konfigürasyon](../chapter-03-configuration/configuration.md) - Ortam kurulumu
+- [Yapılandırma](../chapter-03-configuration/configuration.md) - Ortam kurulumu
 - [İlk Proje](../chapter-01-foundation/first-project.md) - Temel dağıtım
 
 ---
 
 ## Ders 1: AZD ile Otomatik Application Insights
 
-### AZD'in Application Insights'ı Nasıl Sağladığı
+### AZD, Application Insights'ı Nasıl Sağlar?
 
-AZD dağıttığınızda Application Insights'ı otomatik olarak oluşturur ve yapılandırır. Nasıl çalıştığını görelim.
+AZD, Application Insights'ı yalnızca projenin altyapısında tanımlandığında sağlar **tek başına izleme oluşturmaz veya uygulama kodunu enstrümante etmez.**. `azure.yaml` Örnek kapsamı
+
+> **Örnek kapsamı:** Bu ders, eksiksiz bir proje değil, entegrasyon parçacıkları içerir `monitored-app` bu depoda. Dağıtımdan önce bir ana şablon ve parametre eşlemesi, bir Container Apps ortamı, kayıt defteri/görüntüsü ve kimlik yapılandırması, Dockerfile ve hizmet etiketleri sağlayın. Sonraki derslerde alternatif/uzantı parçacıkları gösterilir; bunların hepsi değiştirilmeden birlikte yapıştırılabilecek dosyalar değildir. Çalışır durumda bir [mikro hizmetler örneği](../../../../examples/microservices) çalıştırılabilir bir başlangıç noktası gerekiyorsa.
 
 ### Proje Yapısı
 
@@ -154,7 +159,7 @@ monitored-app/
 
 ---
 
-### Adım 1: AZD'yi yapılandırma (azure.yaml)
+### Adım 1: AZD'yi Yapılandırma (azure.yaml)
 
 **Dosya: `azure.yaml`**
 
@@ -169,10 +174,10 @@ services:
     language: python
     host: containerapp
 
-# AZD automatically provisions monitoring!
+# Monitoring must be declared in infra/ and enabled in application code.
 ```
 
-**Hepsi bu!** AZD varsayılan olarak Application Insights'ı oluşturacaktır. Temel izleme için ekstra yapılandırma gerekmez.
+Bu, dağıtılabilir hizmeti bildirir. Aşağıdaki Bicep ve SDK yapılandırması izlemeyi sağlar; azd bunları kendiliğinden eklemez.
 
 ---
 
@@ -223,11 +228,12 @@ output logAnalyticsWorkspaceName string = logAnalytics.name
 output applicationInsightsConnectionString string = applicationInsights.properties.ConnectionString
 output applicationInsightsInstrumentationKey string = applicationInsights.properties.InstrumentationKey
 output applicationInsightsName string = applicationInsights.name
+output applicationInsightsId string = applicationInsights.id
 ```
 
 ---
 
-### Adım 3: Container Uygulamayı Application Insights'a Bağlama
+### Adım 3: Container App'i Application Insights'a Bağlama
 
 **Dosya: `infra/app/api.bicep`**
 
@@ -235,7 +241,8 @@ output applicationInsightsName string = applicationInsights.name
 param name string
 param location string
 param tags object = {}
-param containerAppsEnvironmentName string
+param containerAppsEnvironmentId string
+param containerImage string
 param applicationInsightsConnectionString string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -243,6 +250,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   location: location
   tags: tags
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -259,7 +267,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Supply an accessible image and registry authentication
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -285,35 +293,29 @@ output uri string = 'https://${containerApp.properties.configuration.ingress.fqd
 
 ---
 
-### Adım 4: Telemetri ile Uygulama Kodu
+### Adım 4: Telemetri İçeren Uygulama Kodu
 
 **Dosya: `src/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.ext.flask.flask_middleware import FlaskMiddleware
-from opencensus.trace.samplers import ProbabilitySampler
+from azure.monitor.opentelemetry import configure_azure_monitor
 import logging
 import os
 
 app = Flask(__name__)
 
-# Application Insights bağlantı dizesini alın
+# Get Application Insights connection string
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
 if connection_string:
-    # Dağıtık izlemeyi yapılandırın
-    middleware = FlaskMiddleware(
-        app,
-        exporter=AzureExporter(connection_string=connection_string),
-        sampler=ProbabilitySampler(rate=1.0)  # Geliştirme için %100 örnekleme
+    # Azure Monitor OpenTelemetry instruments supported libraries, including Flask.
+    configure_azure_monitor(
+        connection_string=connection_string,
+        logger_name=__name__,
+        enable_live_metrics=True
     )
-    
-    # Günlüklemeyi yapılandırın
     logger = logging.getLogger(__name__)
-    logger.addHandler(AzureLogHandler(connection_string=connection_string))
     logger.setLevel(logging.INFO)
     
     print("✅ Application Insights enabled")
@@ -325,13 +327,13 @@ else:
 @app.route('/health')
 def health():
     logger.info('Health check endpoint called')
-    return jsonify({'status': 'healthy', 'monitoring': 'enabled'})
+    return jsonify({'status': 'healthy', 'monitoring': 'enabled' if connection_string else 'disabled'})
 
 @app.route('/api/products')
 def get_products():
     logger.info('Fetching products')
     
-    # Veritabanı çağrısını simüle edin (otomatik olarak bir bağımlılık olarak izlenir)
+    # In-memory fixture: this is not a database dependency call.
     products = [
         {'id': 1, 'name': 'Laptop', 'price': 999.99},
         {'id': 2, 'name': 'Mouse', 'price': 29.99},
@@ -356,7 +358,7 @@ def slow_endpoint():
     """Test performance tracking"""
     import time
     logger.info('Slow endpoint called')
-    time.sleep(3)  # Yavaş işlemi simüle edin
+    time.sleep(3)  # Simulate slow operation
     logger.warning('Endpoint took 3 seconds to respond')
     return jsonify({'message': 'Slow operation completed'})
 
@@ -367,27 +369,27 @@ if __name__ == '__main__':
 **Dosya: `src/requirements.txt`**
 
 ```txt
-Flask==3.0.0
-opencensus-ext-azure==1.1.13
-opencensus-ext-flask==0.8.1
-gunicorn==21.2.0
+Flask
+azure-monitor-opentelemetry
+gunicorn
+requests
+openai
 ```
+
+Bu bağımlılıkları projenizde çözüme kavuşturun, birlikte test edin ve oluşan sürümleri sabitleyin. Yeni projelerde kullanım dışı bırakılan OpenCensus Python dışa aktarıcıları yerine Azure Monitor OpenTelemetry kullanılmalıdır.
 
 ---
 
-### Adım 5: Dağıt ve Doğrula
+### Adım 5: Dağıtma ve Doğrulama
 
 ```bash
-# AZD'yi başlat
-azd init
-
-# Dağıt (Application Insights'ı otomatik olarak sağlar)
+# Deploy only after completing and wiring the infrastructure fragments above
 azd up
 
-# Uygulama URL'sini al
-APP_URL=$(azd env get-values | grep API_URL | cut -d '=' -f2 | tr -d '"')
+# Get app URL
+APP_URL=$(azd env get-value API_URL) # Requires this output in main.bicep
 
-# Telemetri oluştur
+# Generate telemetry
 curl $APP_URL/health
 curl $APP_URL/api/products
 curl $APP_URL/api/error-test
@@ -404,26 +406,26 @@ curl $APP_URL/api/slow
 
 ---
 
-### Adım 6: Telemetrileri Azure Portal'da Görüntüleme
+### Adım 6: Azure Portal'da Telemetriyi Görüntüleme
 
 ```bash
-# Application Insights ayrıntılarını al
+# Get Application Insights details
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure Portal'da aç
+# Open in Azure Portal
 az monitor app-insights component show \
   --app $(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"') \
   --resource-group $(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"') \
   --query "appId" -o tsv
 ```
 
-**Azure Portal'a gidin → Application Insights → Transaction Search**
+**Azure Portal → Application Insights → İşlem Araması bölümüne gidin**
 
 Şunları görmelisiniz:
-- ✅ Durum kodlarıyla HTTP istekleri
-- ✅ İstek süresi (`/api/slow` için 3+ saniye)
-- ✅ `/api/error-test` ile oluşan istisna detayları
-- ✅ Özel günlük mesajları
+- ✅ Durum kodlarıyla birlikte HTTP istekleri
+- ✅ İstek süresi (3+ saniye `/api/slow`)
+- ✅ Özel durum ayrıntıları `/api/error-test`
+- ✅ Özel günlük iletileri
 
 ---
 
@@ -436,15 +438,10 @@ az monitor app-insights component show \
 **Dosya: `src/telemetry.py`**
 
 ```python
-from opencensus.ext.azure import metrics_exporter
-from opencensus.stats import aggregation as aggregation_module
-from opencensus.stats import measure as measure_module
-from opencensus.stats import stats as stats_module
-from opencensus.stats import view as view_module
-from opencensus.tags import tag_map as tag_map_module
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import tracer as tracer_module
+from contextlib import contextmanager
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import metrics, trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
@@ -454,31 +451,19 @@ class TelemetryClient:
     def __init__(self, connection_string=None):
         self.connection_string = connection_string or os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
         
-        if not self.connection_string:
-            print("⚠️ Application Insights connection string not found")
-            return
-        
-        # Günlükleyiciyi ayarla
+        # Configure once per process. If app.py already calls this, keep only
+        # one configure_azure_monitor call and use logger_name='telemetry'.
+        if self.connection_string:
+            configure_azure_monitor(
+                connection_string=self.connection_string,
+                logger_name=__name__,
+                enable_live_metrics=True
+            )
         self.logger = logging.getLogger(__name__)
-        self.logger.addHandler(AzureLogHandler(connection_string=self.connection_string))
         self.logger.setLevel(logging.INFO)
-        
-        # Metrik ihracatçısını ayarla
-        self.stats = stats_module.stats
-        self.view_manager = self.stats.view_manager
-        self.stats_recorder = self.stats.stats_recorder
-        
-        exporter = metrics_exporter.new_metrics_exporter(
-            connection_string=self.connection_string
-        )
-        self.view_manager.register_exporter(exporter)
-        
-        # İzleyiciyi ayarla
-        self.tracer = tracer_module.Tracer(
-            exporter=AzureExporter(connection_string=self.connection_string)
-        )
-        
-        print("✅ Custom telemetry client initialized")
+        self.tracer = trace.get_tracer(__name__)
+        self.meter = metrics.get_meter(__name__)
+        self.instruments = {}
     
     def track_event(self, event_name: str, properties: dict = None):
         """Track custom business event"""
@@ -486,35 +471,26 @@ class TelemetryClient:
         self.logger.info(
             f"CustomEvent: {event_name}",
             extra={
-                'custom_dimensions': {
+                # OTel log attributes become customDimensions in App Insights.
                     'event_name': event_name,
                     **properties
-                }
             }
         )
     
     def track_metric(self, metric_name: str, value: float, properties: dict = None):
         """Track custom metric"""
         properties = properties or {}
-        self.logger.info(
-            f"CustomMetric: {metric_name} = {value}",
-            extra={
-                'custom_dimensions': {
-                    'metric_name': metric_name,
-                    'value': value,
-                    **properties
-                }
-            }
-        )
+        if metric_name not in self.instruments:
+            self.instruments[metric_name] = self.meter.create_histogram(metric_name)
+        self.instruments[metric_name].record(value, attributes=properties)
     
-    def track_dependency(self, name: str, dependency_type: str, duration: float, success: bool):
-        """Track external dependency call"""
-        with self.tracer.span(name=name) as span:
-            span.add_attribute('dependency.type', dependency_type)
-            span.add_attribute('duration', duration)
-            span.add_attribute('success', success)
+    @contextmanager
+    def track_dependency(self, name: str):
+        """Time the real operation inside a client span; exceptions mark failure."""
+        with self.tracer.start_as_current_span(name, kind=SpanKind.CLIENT) as span:
+            yield span
 
-# Küresel telemetri istemcisi
+# Global telemetry client
 telemetry = TelemetryClient()
 ```
 
@@ -522,23 +498,29 @@ telemetry = TelemetryClient()
 
 **Dosya: `src/app.py` (geliştirilmiş)**
 
+Bu yolları mevcut Flask uygulamasına ekleyin; önceki sağlık/testi yollarını koruyun. Aşağıdaki kısaltılmış blok, açıklık için ayrı bir uygulama gösterir. Telemetri başlatma işlemi artık `telemetry.py`içinde yer alıyor; dışa aktarıcıları iki kez başlatmayın.
+
 ```python
 from flask import Flask, request, jsonify
 from telemetry import telemetry
 import time
 import random
+import os
 
 app = Flask(__name__)
 
 @app.route('/api/purchase', methods=['POST'])
 def purchase():
     """Track purchase event with custom telemetry"""
-    data = request.json
+    data = request.get_json(silent=True) or {}
     product_id = data.get('product_id')
     quantity = data.get('quantity', 1)
     price = data.get('price', 0)
+    if not isinstance(quantity, int) or quantity < 1 or \
+       not isinstance(price, (int, float)) or price < 0:
+        return jsonify({'error': 'quantity and price must be non-negative numbers; quantity >= 1'}), 400
     
-    # İş etkinliğini takip et
+    # Track business event
     telemetry.track_event('Purchase', {
         'product_id': product_id,
         'quantity': quantity,
@@ -546,7 +528,7 @@ def purchase():
         'user_id': request.headers.get('X-User-Id', 'anonymous')
     })
     
-    # Gelir metriğini takip et
+    # Track revenue metric
     telemetry.track_metric('Revenue', price * quantity, {
         'product_id': product_id,
         'currency': 'USD'
@@ -565,19 +547,19 @@ def search():
     
     start_time = time.time()
     
-    # Aramayı simüle et (gerçek bir veritabanı sorgusu olurdu)
+    # Simulate search (would be real database query)
     results = [{'id': 1, 'name': f'Result for {query}'}]
     
-    duration = (time.time() - start_time) * 1000  # ms'ye dönüştür
+    duration = (time.time() - start_time) * 1000  # Convert to ms
     
-    # Arama etkinliğini takip et
+    # Track search event
     telemetry.track_event('Search', {
         'query': query,
         'results_count': len(results),
         'duration_ms': duration
     })
     
-    # Arama performans metriğini takip et
+    # Track search performance metric
     telemetry.track_metric('SearchDuration', duration, {
         'query_length': len(query)
     })
@@ -589,26 +571,14 @@ def external_call():
     """Track external API dependency"""
     import requests
     
-    start_time = time.time()
-    success = True
-    
     try:
-        # Harici API çağrısını simüle et
-        response = requests.get('https://api.example.com/data', timeout=5)
-        result = response.json()
+        # Set an actual test endpoint; api.example.com is not a working API.
+        with telemetry.track_dependency('ExternalAPI'):
+            response = requests.get(os.environ['EXTERNAL_API_URL'], timeout=5)
+            response.raise_for_status()
+            result = response.json()
     except Exception as e:
-        success = False
-        result = {'error': str(e)}
-    
-    duration = (time.time() - start_time) * 1000
-    
-    # Bağımlılığı takip et
-    telemetry.track_dependency(
-        name='ExternalAPI',
-        dependency_type='HTTP',
-        duration=duration,
-        success=success
-    )
+        return jsonify({'error': 'External dependency failed'}), 502
     
     return jsonify(result)
 
@@ -619,22 +589,22 @@ if __name__ == '__main__':
 ### Özel Telemetriyi Test Etme
 
 ```bash
-# Satın alma etkinliğini izle
+# Track purchase event
 curl -X POST $APP_URL/api/purchase \
   -H "Content-Type: application/json" \
   -H "X-User-Id: user123" \
   -d '{"product_id": 1, "quantity": 2, "price": 29.99}'
 
-# Arama etkinliğini izle
+# Track search event
 curl "$APP_URL/api/search?q=laptop"
 
-# Harici bağımlılığı izle
+# Track external dependency
 curl $APP_URL/api/external-call
 ```
 
-**Azure Portal'da Görüntüle:**
+**Azure Portal'da Görüntüleme:**
 
-Application Insights → Logs bölümüne gidin, ardından şunu çalıştırın:
+Application Insights → Günlükler'e gidin ve ardından şu sorguyu çalıştırın:
 
 ```kusto
 // View purchase events
@@ -647,10 +617,10 @@ traces
     user_id = tostring(customDimensions.user_id)
 | order by timestamp desc
 
-// View revenue metrics
+// Revenue recorded in Purchase events (not a billing ledger)
 traces
-| where customDimensions.metric_name == "Revenue"
-| summarize TotalRevenue = sum(todouble(customDimensions.value)) by bin(timestamp, 1h)
+| where customDimensions.event_name == "Purchase"
+| summarize TotalRevenue = sum(todouble(customDimensions.total_amount)) by bin(timestamp, 1h)
 | render timechart
 
 // View search performance
@@ -669,7 +639,7 @@ traces
 
 ### Hizmetler Arası İzlemeyi Etkinleştirme
 
-Mikro hizmetlerde Application Insights, hizmetler arasında istekleri otomatik olarak ilişkilendirir.
+Uyumlu enstrümantasyon ve W3C izleme bağlamı yayılımı sayesinde Application Insights, hizmetler arasındaki istekleri ilişkilendirir. Yalnızca bağlantı dizesini paylaşmak, üst-alt aralıkları oluşturmaz. Aşağıdaki mimari parçası, uygulamanız gereken modüllere başvurur.
 
 **Dosya: `infra/main.bicep`**
 
@@ -744,35 +714,36 @@ output GATEWAY_URL string = apiGateway.outputs.uri
 ```mermaid
 sequenceDiagram
     participant User
-    participant Gateway as API Ağ Geçidi<br/>(İzleme Kimliği: abc123)
-    participant Product as Ürün Servisi<br/>(Üst Kimlik: abc123)
-    participant Order as Sipariş Servisi<br/>(Üst Kimlik: abc123)
-    participant AppInsights as Uygulama Insights
+    participant Gateway as API Gateway<br/>(Trace ID: abc123)
+    participant Product as Product Service<br/>(Parent ID: abc123)
+    participant Order as Order Service<br/>(Parent ID: abc123)
+    participant AppInsights as Application Insights
     
     User->>Gateway: POST /api/checkout
-    Note over Gateway: İzlemeyi başlat: abc123
-    Gateway->>AppInsights: İsteği kaydet (İzleme Kimliği: abc123)
+    Note over Gateway: Start Trace: abc123
+    Gateway->>AppInsights: Log request (Trace ID: abc123)
     
     Gateway->>Product: GET /products/123
-    Note over Product: Üst Kimlik: abc123
-    Product->>AppInsights: Bağımlılık çağrısını kaydet
-    Product-->>Gateway: Ürün detayları
+    Note over Product: Parent ID: abc123
+    Product->>AppInsights: Log dependency call
+    Product-->>Gateway: Product details
     
     Gateway->>Order: POST /orders
-    Note over Order: Üst Kimlik: abc123
-    Order->>AppInsights: Bağımlılık çağrısını kaydet
-    Order-->>Gateway: Sipariş oluşturuldu
+    Note over Order: Parent ID: abc123
+    Order->>AppInsights: Log dependency call
+    Order-->>Gateway: Order created
     
-    Gateway-->>User: Ödeme tamamlandı
-    Gateway->>AppInsights: Yanıtı kaydet (Süre: 450ms)
+    Gateway-->>User: Checkout complete
+    Gateway->>AppInsights: Log response (Duration: 450ms)
     
-    Note over AppInsights: İzleme Kimliğine göre korelasyon
+    Note over AppInsights: Correlation by Trace ID
 ```
-**Uçtan uca izi sorgula:**
+
+**Uçtan uca izleme sorgusu:**
 
 ```kusto
 // Find complete request flow
-let traceId = "abc123...";  // Get from response header
+let traceId = "abc123...";  // Copy operation_Id from a request in Application Insights
 dependencies
 | union requests
 | where operation_Id == traceId
@@ -792,61 +763,61 @@ dependencies
 
 ### Canlı Metrikler Akışını Etkinleştirme
 
-Canlı Metrikler, <1 saniye gecikmeyle gerçek zamanlı telemetri sağlar.
+Canlı Metrikler, desteklenip SDK tarafından etkinleştirildiğinde telemetriyi neredeyse gerçek zamanlı olarak sağlar. Bu bir gecikme SLA'sı değildir. Yukarıdaki Python OpenTelemetry kurulumu, `enable_live_metrics=True`.
 
-**Live Metrics'e Erişim:**
+**Canlı Metriklere Erişim:**
 
 ```bash
-# Application Insights kaynağını al
+# Get Application Insights resource
 APPI_NAME=$(azd env get-values | grep APPLICATIONINSIGHTS_NAME | cut -d '=' -f2 | tr -d '"')
 
-# Kaynak grubunu al
+# Get resource group
 RG_NAME=$(azd env get-values | grep AZURE_RESOURCE_GROUP | cut -d '=' -f2 | tr -d '"')
 
 echo "Navigate to: Azure Portal → Resource Groups → $RG_NAME → $APPI_NAME → Live Metrics"
 ```
 
-**Gerçek zamanda gördükleriniz:**
-- ✅ Gelen istek oranı (istek/sn)
+**Gerçek zamanlı olarak görecekleriniz:**
+- ✅ Gelen istek hızı (istek/saniye)
 - ✅ Giden bağımlılık çağrıları
-- ✅ İstisna sayısı
+- ✅ Özel durum sayısı
 - ✅ CPU ve bellek kullanımı
-- ✅ Aktif sunucu sayısı
-- ✅ Örnek telemetri
+- ✅ Etkin sunucu sayısı
+- ✅ Örneklenmiş telemetri
 
 ### Test için Yük Oluşturma
 
 ```bash
-# Canlı metrikleri görmek için yük oluşturun
+# Generate load to see live metrics
 for i in {1..100}; do
-  curl $APP_URL/api/products &
-  curl $APP_URL/api/search?q=test$i &
+  curl --silent --max-time 10 "$APP_URL/api/products"
+  curl --silent --max-time 10 "$APP_URL/api/search?q=test$i"
 done
 
-# Azure Portal'da canlı metrikleri izleyin
-# İstek oranında bir sıçrama görmelisiniz
+# Watch live metrics in Azure Portal
+# You should see request rate spike
 ```
 
 ---
 
-## Pratik Alıştırmalar
+## Uygulamalı Alıştırmalar
 
-### Alıştırma 1: Uyarılar Kurma ⭐⭐ (Orta)
+### Alıştırma 1: Uyarıları Ayarlama ⭐⭐ (Orta)
 
-**Hedef**: Yüksek hata oranları ve yavaş yanıtlar için uyarılar oluşturmak.
+**Amaç**: Yüksek hata oranları ve yavaş yanıtlar için uyarılar oluşturun.
 
 **Adımlar:**
 
-1. **Hata oranı için uyarı oluşturun:**
+1. **Hata oranı için uyarı oluşturma:**
 
 ```bash
-# Application Insights kaynak kimliğini al
+# Get Application Insights resource ID
 APPI_ID=$(az monitor app-insights component show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
   --query "id" -o tsv)
 
-# Başarısız istekler için metrik uyarısı oluştur
+# Create metric alert for failed requests
 az monitor metrics alert create \
   --name "High-Error-Rate" \
   --resource-group $RG_NAME \
@@ -854,10 +825,10 @@ az monitor metrics alert create \
   --condition "count requests/failed > 10" \
   --window-size 5m \
   --evaluation-frequency 1m \
-  --description "Alert when error rate exceeds 10 per 5 minutes"
+  --description "Alert when failed request count exceeds 10 per 5 minutes"
 ```
 
-2. **Yavaş yanıtlar için uyarı oluşturun:**
+2. **Yavaş yanıtlar için uyarı oluşturma:**
 
 ```bash
 az monitor metrics alert create \
@@ -870,7 +841,7 @@ az monitor metrics alert create \
   --description "Alert when average response time exceeds 3 seconds"
 ```
 
-3. **Bicep ile uyarı oluşturun (AZD için önerilen):**
+3. **Bicep ile uyarı oluşturma (AZD için tercih edilir):**
 
 **Dosya: `infra/core/alerts.bicep`**
 
@@ -944,55 +915,55 @@ output errorAlertId string = errorRateAlert.id
 output slowResponseAlertId string = slowResponseAlert.id
 ```
 
-4. **Uyarıları test edin:**
+4. **Uyarıları test etme:**
 
 ```bash
-# Hatalar oluştur
+# Generate errors
 for i in {1..20}; do
   curl $APP_URL/api/error-test
 done
 
-# Yavaş yanıtlar oluştur
+# Generate slow responses
 for i in {1..10}; do
   curl $APP_URL/api/slow
 done
 
-# Uyarı durumunu kontrol et (5-10 dakika bekle)
+# Check rule configuration (not fired/resolved alert-instance history)
 az monitor metrics alert list \
   --resource-group $RG_NAME \
-  --query "[].{Name:name, Enabled:enabled, State:properties.enabled}" \
+  --query "[].{Name:name, Enabled:enabled}" \
   --output table
 ```
 
-**✅ Başarı Kriterleri:**
+**✅ Başarı Ölçütleri:**
 - ✅ Uyarılar başarıyla oluşturuldu
-- ✅ Eşikler aşıldığında uyarılar tetiklenir
-- ✅ Azure Portal'da uyarı geçmişi görüntülenebilir
-- ✅ AZD dağıtımıyla entegre
+- ✅ Eşikler aşıldığında uyarılar tetikleniyor
+- ✅ Uyarı geçmişi Azure Portal'da görüntülenebiliyor
+- ✅ AZD dağıtımıyla tümleşik
 
-**Zaman**: 20-25 dakika
+**Süre**: 20-25 dakika
 
 ---
 
 ### Alıştırma 2: Özel Pano Oluşturma ⭐⭐ (Orta)
 
-**Hedef**: Temel uygulama metriklerini gösteren bir pano oluşturmak.
+**Amaç**: Önemli uygulama metriklerini gösteren bir pano oluşturun.
 
 **Adımlar:**
 
-1. **Azure Portal üzerinden pano oluşturun:**
+1. **Azure Portal aracılığıyla pano oluşturma:**
 
-Şuraya gidin: Azure Portal → Dashboards → New Dashboard
+Şuraya gidin: Azure Portal → Panolar → Yeni Pano
 
 2. **Önemli metrikler için kutucuklar ekleyin:**
 
 - İstek sayısı (son 24 saat)
 - Ortalama yanıt süresi
 - Hata oranı
-- En yavaş ilk 5 işlem
+- En yavaş 5 işlem
 - Kullanıcıların coğrafi dağılımı
 
-3. **Bicep ile pano oluşturun:**
+3. **Bicep ile pano oluşturma:**
 
 **Dosya: `infra/core/dashboard.bicep`**
 
@@ -1011,7 +982,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
         parts: [
           // Request count
           {
-            position: { x: 0, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 0
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1032,7 +1008,12 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
           }
           // Error rate
           {
-            position: { x: 6, y: 0, rowSpan: 4, colSpan: 6 }
+            position: {
+              x: 6
+              y: 0
+              rowSpan: 4
+              colSpan: 6
+            }
             metadata: {
               type: 'Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart'
               inputs: [
@@ -1063,10 +1044,10 @@ resource dashboard 'Microsoft.Portal/dashboards@2020-09-01-preview' = {
 output dashboardId string = dashboard.id
 ```
 
-4. **Panoyu dağıtın:**
+4. **Panoyu dağıtma:**
 
-```bash
-# main.bicep'e ekle
+```bicep
+// Add to a subscription-scoped main.bicep with rg and monitoring declared
 module dashboard './core/dashboard.bicep' = {
   name: 'dashboard'
   scope: rg
@@ -1076,28 +1057,30 @@ module dashboard './core/dashboard.bicep' = {
     location: location
   }
 }
+```
 
-# Dağıt
+```bash
+# Deploy
 azd up
 ```
 
-**✅ Başarı Kriterleri:**
-- ✅ Pano temel metrikleri gösteriyor
-- ✅ Azure Portal ana sayfasına sabitleyebilir
-- ✅ Gerçek zamanlı güncellenir
-- ✅ AZD ile dağıtılabilir
+**✅ Başarı Ölçütleri:**
+- ✅ Pano önemli metrikleri gösteriyor
+- ✅ Azure Portal ana sayfasına sabitlenebiliyor
+- ✅ Gerçek zamanlı olarak güncelleniyor
+- ✅ AZD aracılığıyla dağıtılabiliyor
 
-**Zaman**: 25-30 dakika
+**Süre**: 25-30 dakika
 
 ---
 
-### Alıştırma 3: AI/LLM Uygulamasını İzleme ⭐⭐⭐ (İleri)
+### Alıştırma 3: AI İzleme/LLM Uygulaması ⭐⭐⭐ (İleri)
 
-**Hedef**: Microsoft Foundry Modelleri kullanımını izlemek (token'lar, maliyetler, gecikme).
+**Amaç**: Microsoft Foundry Models kullanımını izleyin (belirteçler, maliyetler, gecikme).
 
 **Adımlar:**
 
-1. **AI izleme sarıcı (wrapper) oluşturun:**
+1. **AI izleme sarmalayıcısı oluşturma:**
 
 **Dosya: `src/ai_telemetry.py`**
 
@@ -1109,19 +1092,22 @@ import time
 class MonitoredAzureOpenAI:
     """Microsoft Foundry Models client with automatic telemetry"""
     
-    def __init__(self, api_key, endpoint, api_version="2024-02-01"):
+    def __init__(self, api_key, endpoint, input_usd_per_million,
+                 output_usd_per_million, api_version="2024-10-21"):
         self.client = AzureOpenAI(
             api_key=api_key,
             api_version=api_version,
             azure_endpoint=endpoint
         )
+        self.input_rate = input_usd_per_million
+        self.output_rate = output_usd_per_million
     
     def chat_completion(self, model: str, messages: list, **kwargs):
         """Track chat completion with telemetry"""
         start_time = time.time()
         
         try:
-            # Microsoft Foundry Modellerini çağır
+            # Call Microsoft Foundry Models
             response = self.client.chat.completions.create(
                 model=model,
                 messages=messages,
@@ -1130,18 +1116,19 @@ class MonitoredAzureOpenAI:
             
             duration = (time.time() - start_time) * 1000  # ms
             
-            # Kullanımı çıkar
+            # Extract usage
             usage = response.usage
             prompt_tokens = usage.prompt_tokens
             completion_tokens = usage.completion_tokens
             total_tokens = usage.total_tokens
             
-            # Maliyeti hesapla (gpt-4.1 fiyatlandırması)
-            prompt_cost = (prompt_tokens / 1000) * 0.03  # $0.03 her 1K token için
-            completion_cost = (completion_tokens / 1000) * 0.06  # $0.06 her 1K token için
+            # Approximation: supply actual deployment/region/contract rates.
+            # Cached input, batch, provisioned and other charges need separate accounting.
+            prompt_cost = (prompt_tokens / 1_000_000) * self.input_rate
+            completion_cost = (completion_tokens / 1_000_000) * self.output_rate
             total_cost = prompt_cost + completion_cost
             
-            # Özel etkinliği izle
+            # Track custom event
             telemetry.track_event('OpenAI_Request', {
                 'model': model,
                 'prompt_tokens': prompt_tokens,
@@ -1152,7 +1139,7 @@ class MonitoredAzureOpenAI:
                 'success': True
             })
             
-            # Metrikleri izle
+            # Track metrics
             telemetry.track_metric('OpenAI_Tokens', total_tokens, {
                 'model': model,
                 'type': 'total'
@@ -1182,7 +1169,7 @@ class MonitoredAzureOpenAI:
             raise
 ```
 
-2. **İzlenen istemciyi kullanın:**
+2. **İzlenen istemciyi kullanma:**
 
 ```python
 from flask import Flask, request, jsonify
@@ -1191,10 +1178,12 @@ import os
 
 app = Flask(__name__)
 
-# İzlenen OpenAI istemcisini başlatın
+# Initialize monitored OpenAI client
 openai_client = MonitoredAzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
+    endpoint=os.environ['AZURE_OPENAI_ENDPOINT'],
+    input_usd_per_million=float(os.environ['INPUT_USD_PER_MILLION']),
+    output_usd_per_million=float(os.environ['OUTPUT_USD_PER_MILLION'])
 )
 
 @app.route('/api/chat', methods=['POST'])
@@ -1202,9 +1191,9 @@ def chat():
     data = request.json
     user_message = data.get('message')
     
-    # Otomatik izleme ile çağırın
+    # Call with automatic monitoring
     response = openai_client.chat_completion(
-        model='gpt-4.1',
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'], # Deployment name, not catalog ID
         messages=[
             {'role': 'user', 'content': user_message}
         ]
@@ -1216,13 +1205,13 @@ def chat():
     })
 ```
 
-3. **AI metriklerini sorgulayın:**
+3. **AI metriklerini sorgulama:**
 
 ```kusto
 // Total AI spend over time
 traces
 | where customDimensions.event_name == "OpenAI_Request"
-| where customDimensions.success == "True"
+| where tobool(customDimensions.success) == true
 | summarize TotalCost = sum(todouble(customDimensions.cost_usd)) by bin(timestamp, 1h)
 | render timechart
 
@@ -1250,13 +1239,13 @@ traces
     AvgCostPerRequest = avg(Cost)
 ```
 
-**✅ Başarı Kriterleri:**
+**✅ Başarı Ölçütleri:**
 - ✅ Her OpenAI çağrısı otomatik olarak izleniyor
-- ✅ Token kullanımı ve maliyetleri görünür
+- ✅ Belirteç kullanımı ve maliyetler görülebiliyor
 - ✅ Gecikme izleniyor
-- ✅ Bütçe uyarıları ayarlanabilir
+- ✅ Bütçe uyarıları ayarlanabiliyor
 
-**Zaman**: 35-45 dakika
+**Süre**: 35-45 dakika
 
 ---
 
@@ -1267,29 +1256,16 @@ traces
 Telemetriyi örnekleyerek maliyetleri kontrol edin:
 
 ```python
-from opencensus.trace.samplers import ProbabilitySampler
+import os
 
-# Geliştirme: %100 örnekleme
-sampler = ProbabilitySampler(rate=1.0)
-
-# Üretim: %10 örnekleme (maliyetleri %90 azaltır)
-sampler = ProbabilitySampler(rate=0.1)
-
-# Uyarlanabilir örnekleme (otomatik olarak ayarlanır)
-from opencensus.trace.samplers import AdaptiveSampler
-sampler = AdaptiveSampler()
+# Configure before the one configure_azure_monitor() call in your process.
+os.environ["OTEL_TRACES_SAMPLER"] = "microsoft.fixed_percentage"
+os.environ["OTEL_TRACES_SAMPLER_ARG"] = "0.1" # 10% trace sampling
 ```
 
-**Bicep'te:**
+İzleme örneklemesi, tüm telemetri kategorilerinin hacmini %90 azaltmaz. Metrikler ve bağımsız olarak yayımlanan günlükler için ayrı hacim denetimleri gerekir. Oranı, üretimde her şeyi yasaklamak yerine gözlemlenebilirlik gereksinimlerine göre belirleyin.
 
-```bicep
-resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: applicationInsightsName
-  properties: {
-    SamplingPercentage: 10  // 10% sampling
-  }
-}
-```
+SDK örneklemesini açıkça ayarlayın; bileşenin `SamplingPercentage` özelliği, Python OpenTelemetry örnekleyicisini yapılandırmanın yerini tutmaz.
 
 ### Veri Saklama
 
@@ -1303,7 +1279,7 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 }
 ```
 
-### Aylık Maliyet Tahminleri
+### Tahmini Aylık Maliyetler
 
 | Veri Hacmi | Saklama Süresi | Aylık Maliyet |
 |-------------|-----------|--------------|
@@ -1312,7 +1288,7 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 | 10 GB/ay | 90 gün | ~$25-40 |
 | 50 GB/ay | 90 gün | ~$100-150 |
 
-**Ücretsiz katman**: ayda 5 GB dahil
+Bu rakamlar örnek niteliğindedir, fiyat teklifi değildir. Bölgeniz ve sözleşmeniz için alım, saklama, uyarı ve test fiyatlarını doğrulayın; ücretsiz kullanım hakları paylaşılır/ve Azure Monitor fiyatlandırmasına göre kapsamlandırılır; her Application Insights kaynağı için garantili ücretsiz bir SKU değildir.
 
 ---
 
@@ -1320,23 +1296,23 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
 
 ### 1. Temel Entegrasyon ✓
 
-Anlayışınızı test edin:
+Anlayışınızı sınayın:
 
-- [ ] **Q1**: AZD Application Insights'ı nasıl sağlar?
-  -   - **A**: Bicep şablonları aracılığıyla otomatik olarak `infra/core/monitoring.bicep` içinde
+- [ ] **S1**: AZD, Application Insights'ı nasıl sağlar?
+  - **C**: Projenin Bicep'te açıkça tanımladığı izleme kaynaklarını dağıtır/Terraform şablonları.
 
-- [ ] **Q2**: Application Insights'ı etkinleştiren çevresel değişken hangisidir?
-  -   - **A**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
+- [ ] **S2**: Application Insights'ı hangi ortam değişkeni etkinleştirir?
+  - **C**: `APPLICATIONINSIGHTS_CONNECTION_STRING`
 
-- [ ] **Q3**: Üç ana telemetri türü nelerdir?
-  -   - **A**: İstekler (HTTP çağrıları), Bağımlılıklar (harici çağrılar), İstisnalar (hatalar)
+- [ ] **S3**: Üç ana telemetri türü nelerdir?
+  - **C**: İstekler (HTTP çağrıları), Bağımlılıklar (harici çağrılar), Özel Durumlar (hatalar)
 
 **Uygulamalı Doğrulama:**
 ```bash
-# Application Insights'ın yapılandırılmış olup olmadığını kontrol et
+# Check if Application Insights is configured
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Telemetri akışını doğrula
+# Verify telemetry is flowing
 az monitor app-insights metrics show \
   --app $APPI_NAME \
   --resource-group $RG_NAME \
@@ -1347,16 +1323,16 @@ az monitor app-insights metrics show \
 
 ### 2. Özel Telemetri ✓
 
-Anlayışınızı test edin:
+Anlayışınızı sınayın:
 
-- [ ] **Q1**: Özel iş olaylarını nasıl izlersiniz?
-  -   - **A**: Logger'ı `custom_dimensions` ile kullanın veya `TelemetryClient.track_event()`'i kullanın
+- [ ] **S1**: Özel iş olaylarını nasıl izlersiniz?
+  - **C**: Bu dersteki sarmalayıcı, yapılandırılmış OTel günlüklerini şu özelliklerle yazar: `event_name` öznitelikler; bu günlükler şu yerde sorgulanabilir: `traces`; bunlar otomatik olarak `customEvents`.
 
-- [ ] **Q2**: Olaylar ile metrikler arasındaki fark nedir?
-  -   - **A**: Olaylar ayrı gerçekleşimlerdir, metrikler sayısal ölçümlerdir
+- [ ] **S2**: Olaylarla metrikler arasındaki fark nedir?
+  - **C**: Olaylar tekil gerçekleşmelerdir; metrikler sayısal ölçümlerdir
 
-- [ ] **Q3**: Hizmetler arasında telemetriyi nasıl ilişkilendirirsiniz?
-  -   - **A**: Application Insights ilişkilendirme için otomatik olarak `operation_Id` kullanır
+- [ ] **S3**: Hizmetler arasındaki telemetriyi nasıl ilişkilendirirsiniz?
+  - **C**: Application Insights, ilişkilendirme için otomatik olarak `operation_Id` kullanır
 
 **Uygulamalı Doğrulama:**
 ```kusto
@@ -1370,24 +1346,22 @@ traces
 
 ### 3. Üretim İzleme ✓
 
-Anlayışınızı test edin:
+Anlayışınızı sınayın:
 
-- [ ] **Q1**: Örnekleme nedir ve neden kullanılır?
-  -   - **A**: Örnekleme, sadece telemetrinin bir yüzdesini yakalayarak veri hacmini (ve maliyeti) azaltır
+- [ ] **S1**: Örnekleme nedir ve neden kullanılır?
+  - **C**: Örnekleme, veri hacmini azaltır (ve maliyeti düşürür) telemetrinin yalnızca belirli bir yüzdesini yakalayarak
 
-- [ ] **Q2**: Uyarıları nasıl kurarsınız?
-  -   - **A**: Application Insights metriklerine dayalı olarak Bicep veya Azure Portal'da metrik uyarıları kullanın
+- [ ] **S2**: Uyarıları nasıl ayarlarsınız?
+  - **C**: Application Insights metriklerine dayalı olarak Bicep'te veya Azure Portal'da metrik uyarıları kullanın
 
-- [ ] **Q3**: Log Analytics ile Application Insights arasındaki fark nedir?
-  -   - **A**: Application Insights verileri Log Analytics çalışma alanında depolar; App Insights uygulamaya özgü görünümler sağlar
+- [ ] **S3**: Log Analytics ile Application Insights arasındaki fark nedir?
+  - **C**: Application Insights verileri Log Analytics çalışma alanında depolar; App Insights uygulamaya özel görünümler sunar
 
 **Uygulamalı Doğrulama:**
 ```bash
-# Örnekleme yapılandırmasını kontrol edin
-az monitor app-insights component show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --query "properties.SamplingPercentage"
+# Check the sampler configured for the running application, not only the ARM component.
+az containerapp show --name "$APP_NAME" --resource-group "$RG_NAME" \
+  --query "properties.template.containers[].env[?starts_with(name, 'OTEL_TRACES_SAMPLER')]"
 ```
 
 ---
@@ -1396,82 +1370,80 @@ az monitor app-insights component show \
 
 ### ✅ YAPIN:
 
-1. **Korelasyon ID'leri kullanın**
+1. **İlişkilendirme kimlikleri kullanın**
    ```python
    logger.info('Processing order', extra={
-       'custom_dimensions': {
            'order_id': order_id,
            'user_id': user_id
-       }
    })
    ```
 
-2. **Kritik metrikler için uyarılar kurun**
+2. **Kritik metrikler için uyarılar ayarlayın**
    ```bicep
    // Error rate, slow responses, availability
    ```
 
-3. **Yapılandırılmış günlükleme kullanın**
+3. **Yapılandırılmış günlük kaydı kullanın**
    ```python
-   # ✅ İYİ: Yapısal
-   logger.info('User signup', extra={'custom_dimensions': {'user_id': 123}})
+   # ✅ GOOD: Structured
+   logger.info('User signup', extra={'user_id': 'pseudonymous-id'})
    
-   # ❌ KÖTÜ: Yapısal olmayan
+   # ❌ BAD: Unstructured
    logger.info(f'User 123 signed up')
    ```
 
 4. **Bağımlılıkları izleyin**
    ```python
-   # Veritabanı çağrılarını, HTTP isteklerini vb. otomatik olarak izleyin.
+   # Automatically track database calls, HTTP requests, etc.
    ```
 
-5. **Dağıtımlar sırasında Live Metrics kullanın**
+5. **Dağıtımlar sırasında Canlı Metrikleri kullanın**
 
 ### ❌ YAPMAYIN:
 
-1. **Hassas verileri kaydetmeyin**
+1. **Hassas verileri günlüğe kaydetmeyin**
    ```python
-   # ❌ KÖTÜ
+   # ❌ BAD
    logger.info(f'Login: {username}:{password}')
    
-   # ✅ İYİ
-   logger.info('Login attempt', extra={'custom_dimensions': {'username': username}})
+   # ✅ GOOD
+   logger.info('Login attempt', extra={'result': 'failed'})
    ```
 
-2. **Üretimde %100 örnekleme kullanmayın**
+2. **Hacmi ve tanılama gereksinimlerini ölçmeden örnekleme seçmeyin**
    ```python
-   # ❌ Pahalı
-   sampler = ProbabilitySampler(rate=1.0)
+   # ❌ Expensive
+   # 100% traces may be appropriate for a small workload or investigation.
    
-   # ✅ Uygun maliyetli
-   sampler = ProbabilitySampler(rate=0.1)
+   # ✅ Cost-effective
+   # A lower trace rate reduces visibility; validate coverage before enabling.
    ```
 
-3. **Dead letter kuyruklarını görmezden gelmeyin**
+3. **Ölü harf kuyruklarını göz ardı etmeyin**
 
-4. **Veri saklama sınırlarını ayarlamayı unutmayın**
+4. **Veri saklama sınırlarını belirlemeyi unutmayın**
 
 ---
 
-## Sorun Giderme
+## Sorun giderme
 
 ### Sorun: Telemetri görünmüyor
 
-**Teşhis:**
+**Tanı:**
 ```bash
-# Bağlantı dizesinin ayarlandığını kontrol edin
+# Check connection string is set
 azd env get-values | grep APPLICATIONINSIGHTS
 
-# Azure Monitor aracılığıyla uygulama günlüklerini kontrol edin
+# Check application logs via Azure Monitor
 azd monitor --logs
 
-# Ya da Container Apps için Azure CLI'yi kullanın:
+# Or use Azure CLI for Container Apps:
 az containerapp logs show --name $APP_NAME --resource-group $RG_NAME --tail 50
 ```
 
 **Çözüm:**
 ```bash
-# Container App'te bağlantı dizesini doğrulayın
+# Verify connection string in Container App
 az containerapp show \
   --name $APP_NAME \
   --resource-group $RG_NAME \
@@ -1483,69 +1455,68 @@ az containerapp show \
 
 ### Sorun: Yüksek maliyetler
 
-**Teşhis:**
+**Tanı:**
 ```bash
-# Veri alımını kontrol et
-az monitor app-insights metrics show \
-  --app $APPI_NAME \
-  --resource-group $RG_NAME \
-  --metric "availabilityResults/count"
+# Query ingestion volume in the linked Log Analytics workspace.
+# WORKSPACE_ID is the workspace customer ID (GUID), not its ARM resource ID.
+az monitor log-analytics query --workspace "$WORKSPACE_ID" \
+  --analytics-query "Usage | where TimeGenerated > ago(30d) | where IsBillable == true | summarize IngestedMB=sum(Quantity) by DataType"
 ```
 
 **Çözüm:**
-- Örnekleme oranını düşürün
-- Saklama süresini azaltın
-- Ayrıntılı günlüklemeyi kaldırın
+- Örnekleme oranını azaltın
+- Saklama süresini kısaltın
+- Ayrıntılı günlük kaydını kaldırın
 
 ---
 
 ## Daha Fazla Bilgi
 
-### Resmi Dokümantasyon
-- [Application Insights Genel Bakış](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [Application Insights için Python](https://learn.microsoft.com/azure/azure-monitor/app/opencensus-python)
+### Resmî Belgeler
+- [Application Insights'a Genel Bakış](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
+- [Azure Monitor OpenTelemetry kurulumu](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
 - [Kusto Sorgu Dili](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
 - [AZD İzleme](https://learn.microsoft.com/azure/developer/azure-developer-cli/monitor-your-app)
 
 ### Bu Kurstaki Sonraki Adımlar
-- ← Önceki: [Preflight Checks](preflight-checks.md)
+- ← Önceki: [Ön Kontroller](preflight-checks.md)
 - → Sonraki: [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md)
-- 🏠 [Kurs Anasayfası](../../README.md)
+- 🏠 [Kurs Ana Sayfası](../../README.md)
 
 ### İlgili Örnekler
-- [Microsoft Foundry Models Örneği](../../../../examples/azure-openai-chat) - AI telemetrisi
-- [Mikroservis Örneği](../../../../examples/microservices) - Dağıtık izleme
+- [Microsoft Foundry Modelleri Örneği](../../../../examples/azure-openai-chat) - Yapay zekâ telemetrisi
+- [Mikro hizmetler örneği](../../../../examples/microservices) - Dağıtık izleme
 
 ---
 
 ## Özet
 
-**Şunları öğrendiniz:**
-- ✅ AZD ile otomatik Application Insights oluşturma
-- ✅ Özel telemetri (olaylar, metrikler, bağımlılıklar)
-- ✅ Mikroservisler arasında dağıtık izleme
-- ✅ Canlı metrikler ve gerçek zamanlı izleme
+**Öğrendikleriniz:**
+- ✅ AZD ile otomatik Application Insights sağlama
+- ✅ Özel telemetri (olaylar, ölçümler, bağımlılıklar)
+- ✅ Mikro hizmetler genelinde dağıtık izleme
+- ✅ Canlı ölçümler ve gerçek zamanlı izleme
 - ✅ Uyarılar ve panolar
-- ✅ AI/LLM uygulama izleme
+- ✅ Yapay zekâ/LLM uygulama izleme
 - ✅ Maliyet optimizasyonu stratejileri
 
 **Önemli Çıkarımlar:**
-1. **AZD izlemeyi otomatik olarak sağlar** - Manuel kurulum gerekmez
-2. **Yapılandırılmış günlükleme kullanın** - Sorgulamayı kolaylaştırır
-3. **İş olaylarını izleyin** - Sadece teknik metrikleri değil
-4. **Yapay zeka maliyetlerini izleyin** - Token kullanımını ve harcamaları takip edin
-5. **Uyarılar kurun** - Proaktif olun, reaktif olmayın
-6. **Maliyetleri optimize edin** - Örnekleme ve saklama sınırları kullanın
+1. **İzlemeyi açıkça bildirin** - AZD şablonlarınızı dağıtır; SDK enstrümantasyonu telemetri gönderir
+2. **Yapılandırılmış günlük kaydı kullanın** - Sorgulamayı kolaylaştırır
+3. **İş olaylarını izleyin** - Yalnızca teknik ölçümleri değil
+4. **Yapay zekâ maliyetlerini izleyin** - Belirteçleri ve harcamaları izleyin
+5. **Uyarıları ayarlayın** - Tepki vermek yerine önceden harekete geçin
+6. **Maliyetleri optimize edin** - Örnekleme ve saklama sınırlarını kullanın
 
 **Sonraki Adımlar:**
 1. Uygulamalı alıştırmaları tamamlayın
 2. AZD projelerinize Application Insights ekleyin
 3. Ekibiniz için özel panolar oluşturun
-4. İnceleyin [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md)
+4. Öğrenin [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için özen göstermemize rağmen, lütfen otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğinin farkında olun. Orijinal belge, kendi dilindeki otoritatif kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucunda ortaya çıkan herhangi bir yanlış anlama veya yanlış yorumlamadan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

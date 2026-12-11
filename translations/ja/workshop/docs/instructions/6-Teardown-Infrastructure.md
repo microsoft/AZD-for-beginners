@@ -1,6 +1,7 @@
 # 6. インフラストラクチャの解体
 
-!!! tip "このモジュールの終わりには以下のことができるようになります"
+> [!TIP]
+> **このモジュールを終えると、次のことができるようになります:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## 追加演習
+## ボーナス演習
 
-プロジェクトを解体する前に、数分間を使って自由形式の探索をしてみましょう。
+プロジェクトを解体する前に、数分かけて自由に探索してみましょう。
 
-!!! info "これらの探索プロンプトを試してください"
+> [!NOTE]
+> <strong>次の探索プロンプトを試してみましょう</strong>
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@
 
 ---
 
-## インフラの解放
+## インフラのプロビジョニング解除
 
-!!! warning "もしGAホステッドエージェントの演習も完了しているなら"
+> [!WARNING]
+> **GA ホステッドエージェントの演習も完了した場合**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. インフラの解体は次のように簡単です:
+1. インフラの解体は、次のように簡単に行えます:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. 選択した環境を確認し、削除されるリソースをレビューします。これはAzureリソースを削除し、データを破壊する可能性があります。この学習ワークフローでは確認プロンプトを維持してください。完了すると次のような出力が表示されます：
+1. 選択した環境を確認し、削除するリソースを確認します。これにより Azure リソースが削除され、データが失われる可能性があります。この学習ワークフローでは、確認プロンプトを有効のままにしてください。完了すると、次のような出力が表示されます:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. ポータルで削除を確認し、デプロイメントのスコープ外のリソースもチェックします。コストレポートや割り当ての更新には遅延が生じることがあります。ローカルの`.azure`設定は明示的に削除しない限り残ります。
+1. ポータルで削除を確認し、デプロイの対象範囲外にあるリソースも確認します。コストレポートやクォータの更新には時間がかかることがあります。ローカルの `.azure` 構成は、明示的に削除しない限り残ります。
 
-1. `azd down --purge` は、対応しているソフト削除リソースの恒久的な削除も要求します。復旧が不要で、保持・パージ保護ポリシーを理解している場合にのみ使用してください。即時の割り当て解放は保証されません。
+1. `azd down --purge` は、サポートされている論理削除済みリソースの完全削除も要求します。復旧が不要で、保持/消去保護ポリシーを理解している場合にのみ使用してください。クォータがすぐに解放されることを保証するものではありません。
 
-1. クリーンアップ確認のためだけに再デプロイしないでください。後で意図的に `azd up` を行うことで、残っているローカルの入力を使ってリソースを再作成でき、再度料金が発生します。モデルの更新は通常、対応可能なプロビジョニング変更で行われ、解体ではありません。
+1. クリーンアップの確認だけを目的に再デプロイしないでください。後で意図的に `azd up` を実行すると、残っているローカル入力を使用してリソースが再作成され、再び料金が発生します。モデルの更新には通常、解体ではなく、サポートされているプロビジョニング変更を使用します。
 
 ---
 

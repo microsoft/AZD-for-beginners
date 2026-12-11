@@ -1,6 +1,7 @@
-# 6. Nedtagning af Infrastruktur
+# 6. Nedlukning af infrastrukturen
 
-!!! tip "VED SLUTNINGEN AF DETTE MODUL VIL DU VÆRE I STAND TIL"
+> [!TIP]
+> **VED SLUTNINGEN AF DETTE MODUL VIL DU KUNNE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -11,9 +12,10 @@
 
 ## Bonusøvelser
 
-Før vi nedtager projektet, skal du tage et par minutter til at lave nogle åbne udforskninger.
+Inden du nedlægger projektet, kan du bruge et par minutter på at udforske mulighederne på egen hånd.
 
-!!! info "Prøv disse udforskningsforslag"
+> [!NOTE]
+> **Prøv disse forslag til udforskning**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Før vi nedtager projektet, skal du tage et par minutter til at lave nogle åbne
 
 ---
 
-## Nedluk Infrastruktur
+## Fjern infrastrukturen
 
-!!! warning "Hvis du også har gennemført øvelsen med GA hostet-agent"
+> [!WARNING]
+> **Hvis du også har gennemført øvelsen med GA-hosted-agenten**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Nedtagning af infrastrukturen er lige så let som:
+1. Det er nemt at nedlægge infrastrukturen:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Bekræft det valgte miljø og gennemgå de ressourcer, der skal slettes. Dette fjerner Azure-ressourcer og kan ødelægge data. Behold bekræftelsesprompten for denne læringsworkflow. Når det er færdigt, vil du se output som:
+1. Bekræft det valgte miljø, og gennemgå de ressourcer, der skal slettes. Dette fjerner Azure-ressourcer og kan ødelægge data. Behold bekræftelsesprompten til dette læringsforløb. Når processen er fuldført, vises et output, der ligner følgende:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Før vi nedtager projektet, skal du tage et par minutter til at lave nogle åbne
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verificer sletning i portalen og tjek for ressourcer uden for deployment-omfanget. Omkostningsrapportering og kvotopdateringer kan være forsinkede. Lokal `.azure` konfiguration forbliver medmindre du eksplicit fjerner den.
+1. Kontrollér sletningen i portalen, og se efter ressourcer uden for udrulningens omfang. Omkostningsrapportering og kvoteopdateringer kan være forsinkede. Lokal `.azure` konfiguration forbliver, medmindre du udtrykkeligt fjerner den.
 
-1. `azd down --purge` anmoder desuden om permanent sletning af understøttede blødt-slettede ressourcer. Brug det kun, når genoprettelse ikke er nødvendig, og du forstår politikker for opbevaring/udryddelsesbeskyttelse. Det garanterer ikke øjeblikkelig frigivelse af kvote.
+1. `azd down --purge` anmoder desuden om permanent sletning af understøttede blødt slettede ressourcer. Brug den kun, hvis gendannelse ikke er nødvendig, og du forstår opbevarings-/politikker for beskyttelse mod permanent sletning. Det garanterer ikke, at kvoten frigives med det samme.
 
-1. Genudrul ikke bare for at bekræfte oprydning. En senere tilsigtet `azd up` kan genskabe ressourcer ved hjælp af de resterende lokale inputs og påfører omkostninger igen. Modelopdateringer bruger normalt understøttede provisioning-ændringer, ikke nedtagning.
+1. Foretag ikke en ny udrulning blot for at kontrollere oprydningen. En senere, bevidst `azd up` kan genskabe ressourcer ved hjælp af de resterende lokale input og medføre nye omkostninger. Opdateringer af modellen foretages normalt ved hjælp af understøttede ændringer i klargøringen, ikke ved nedlukning.
 
 ---
 

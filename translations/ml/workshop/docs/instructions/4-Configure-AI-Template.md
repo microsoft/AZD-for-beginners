@@ -1,6 +1,7 @@
 # 4. ഒരു ടെംപ്ലേറ്റ് ക്രമീകരിക്കുക
 
-!!! tip "ഈ മോട്യൂളിന്റെ അവസാനം നിങ്ങൾക്ക് സാധ്യമാകുന്നത്"
+> [!TIP]
+> **ഈ മൊഡ്യൂളിന്റെ അവസാനം, നിങ്ങൾക്ക് ചെയ്യാൻ കഴിയുക:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. ലാബ്: اختیارമുള്ള തിരയൽ, ട്രേസിംഗ് പ്രവർത്തനം സജീവമാക്കുക
 
-!!! warning "ഈ ക്രമീകരണങ്ങള്‍ ബില്ലാകുന്ന വിഭവങ്ങൾ കൂട്ടിച്ചേർക്കാം"
+> [!WARNING]
+> **ഈ ക്രമീകരണങ്ങൾ ബിൽ ഈടാക്കാവുന്ന വിഭവങ്ങൾ ചേർക്കാം**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

@@ -1,6 +1,7 @@
-# 4. Konfigea Template
+# 4. Set up Template
 
-!!! tip "BY THE END OF THIS MODULE YOU WILL BE ABLE TO"
+> [!TIP]
+> **By di end of dis module, you go fit:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -9,9 +10,9 @@
 
 ---
 
-## 1. Star wit di real template
+## 1. Start wit di actual template
 
-Open di [`azure.yaml` for Get Started wit AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) for di repository wey you don initialize. Di upstream template fit change on e own separate from dis workshop. Di following **excerpt** dem check am for November 4, 2026; e no be replacement for di complete file:
+Open di [`azure.yaml` for Start wit AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) inside di repository wey you initialize. Di upstream template fit change by itself, separate from dis workshop. Di following **excerpt** dem check am on November 4, 2026; e no replace di complete file:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
@@ -30,32 +31,32 @@ services:
       remoteBuild: true
 ```
 
-- `name` na im dey identify di AZD project; `metadata.template` dey record di template version.
-- `requiredVersions.azd` na di template minimum, no be recommendation to still dey use old CLI. Make you use current supported AZD release.
-- `services` dey define application deployment targets. Dis template dey deploy im Python API and frontend as one Container Apps service.
-- `project` dey relative to `azure.yaml`.
-- `remoteBuild` na to request remote container build. Your identity still need di required Azure permissions.
+- `name` e identify di AZD project; `metadata.template` e record di template version.
+- `requiredVersions.azd` na di minimum wey di template need, e no mean say make you stay on old CLI. Use current AZD release wey dem still support.
+- `services` e define application deployment targets. Dis template deploys im Python API and frontend as one Container Apps service.
+- `project` na relative to `azure.yaml`.
+- `remoteBuild` e request remote container build. Your identity still need di required Azure permissions.
 
-Di template Bicep files under `infra/`, no be only di `services` list dem, dem dey declare resources like Microsoft Foundry, model deployments, storage, and optional AI Search.
+Di template Bicep files wey dey under `infra/`, no be di `services` list alone, declare resources like Microsoft Foundry, model deployments, storage, and optional AI Search.
 
-## 2. Undastan lifecycle hooks
+## 2. Sabi how lifecycle hooks dey work
 
-Inspect di `hooks` section and di scripts e mention before you run di template. Di reviewed version get:
+Check di `hooks` section and di scripts wey e reference before you run di template. Di version wey dem review get:
 
 | Hook | Purpose | Important behavior |
 |------|---------|--------------------|
-| `preup` | Validate template environment inputs before di `up` workflow | Platform-specific shell scripts fit stop di workflow if e fail |
-| `postdeploy` | Run template-specific setup after application deployment | Inspect `continueOnError` and di script output; successful deployment no mean all setup tasks finish correct |
+| `preup` | Check template environment inputs before di `up` workflow | Shell scripts for different platforms fit stop di workflow if error happen |
+| `postdeploy` | Run setup wey dey specific to di template after application deployment | Check `continueOnError` and di script output; deployment wey succeed no prove say every setup task succeed |
 
-Dis version **no** get di old `postprovision` / `write_env` hook wey dem show for earlier workshop material. No copy hook references go scripts wey no dey again.
+Dis version no **get** di older `postprovision` / `write_env` hook wey dem show for earlier workshop material. No copy hook references to scripts wey no dey again.
 
-Hook keys dey select lifecycle events; `posix` and `windows` dey select platform implementations. `shell`, `run`, `interactive`, and `continueOnError` dey control how everything go run. Dem na executable scripts with your permissions, so review am like how you go take review application code.
+Hook keys choose lifecycle events; `posix` and `windows` choose platform implementations. `shell`, `run`, `interactive`, and `continueOnError` control how dem run. Dis na executable scripts wey use your permissions, so review dem just as you go review application code.
 
-See di [AZD hooks documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) for complete lifecycle.
+See di [AZD hooks documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) for di complete lifecycle.
 
-## 3. Trace environment inputs into infrastructure
+## 3. Trace environment inputs enter infrastructure
 
-Run these commands for di initialized sample repository:
+Run dese commands from di sample repository wey you don initialize:
 
 ```bash
 azd env list
@@ -63,30 +64,31 @@ azd env get-value AZURE_ENV_NAME
 azd env get-value AZURE_LOCATION
 ```
 
-Inspect `infra/main.parameters.json` make you see which environment variables di template really dey use. Just to set any name with `azd env set` no mean say e go automatic change Azure resource.
+Check `infra/main.parameters.json` to see which environment variables di template really dey use. If you set any random name with `azd env set` e no go automatically change any Azure resource.
 
-Reviewed defaults dey include:
+Defaults wey dem review include:
 
 | Input | Default / purpose |
 |-------|-------------------|
 | `AZURE_AI_AGENT_MODEL_NAME` | `gpt-5-mini` |
 | `AZURE_AI_AGENT_MODEL_VERSION` | `2025-08-07` |
 | `AZURE_AI_AGENT_DEPLOYMENT_SKU` | `GlobalStandard` |
-| `AZURE_AI_AGENT_DEPLOYMENT_CAPACITY` | `80`; quota units dey depend on di model and deployment type |
+| `AZURE_AI_AGENT_DEPLOYMENT_CAPACITY` | `80`; quota units depend on di model and deployment type |
 | `AZURE_AI_EMBED_MODEL_NAME` | `text-embedding-3-small` |
 | `AZURE_AI_EMBED_DIMENSIONS` | `1536` |
 | `USE_APPLICATION_INSIGHTS` | `true` |
 | `USE_AZURE_AI_SEARCH_SERVICE` | `false` |
 | `ENABLE_AZURE_MONITOR_TRACING` | `false` |
-| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false`; leave am disabled unless you don check data handling well well |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false`; leave am off unless dem don review how dem go handle di data |
 
-Dem na sample-specific inputs, no be global AZD settings. Make you check [model and region support documentation](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) plus your subscription quota before you choose model, SKU, capacity, or location. No make you think say every capacity unit na 1,000 tokens per minute.
+Dese na inputs for dis sample only, no be global AZD settings. Check di [documentation about model and region support](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) and your subscription quota before you choose model, SKU, capacity, or location. No think say every capacity unit mean 1,000 tokens per minute.
 
-To select different chat model, update all di compatible **name, version, format, SKU, and capacity togeder**, follow di [sample customization guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md). If you change only di name, e fit still get version or deployment type wey no match.
+To choose another chat model, update im compatible **name, version, format, SKU, and capacity together**, as e dey for di [sample customization guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md). If you change only di name, di version or deployment type fit no match.
 
 ## 4. Lab: enable optional search and tracing
 
-!!! warning "These settings fit add billable resources"
+> [!WARNING]
+> **Dese settings fit add resources wey go cost money**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 
@@ -102,33 +104,33 @@ azd provision --preview
 azd up
 ```
 
-Infrastructure changes need provisioning; `azd deploy` alone no dey deploy application services. For search indexing and supported retrieval options, follow di [AI Search guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md). For monitoring, follow di [observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
+Infrastructure changes need provisioning; `azd deploy` by itself only deploys application services. To set up search indexing and retrieval options wey dem support, follow di [AI Search guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md). To monitor am, follow di [observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
 
-No enable prompt/response content capture on real customer data without di correct consent, access controls, retention policy, and redaction.
+No enable prompt/and response content capture on real customer data without di required consent, access controls, retention policy, and redaction.
 
-## 5. Existing resources and CI/CD
+## 5. Resources wey already dey and CI/CD
 
-To reuse Foundry project, follow di sample's [existing-resource instructions](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources). Setting `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` go change di deployment path; for dat case, di template no go create Application Insights or AI Search for you. Make you verify dependencies, role assignments, and model deployments well.
+To use Foundry project wey you already get, follow di sample [instructions for existing resources](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources). Setting `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` changes di deployment path; for dat situation, di template no go create Application Insights or AI Search for you. Check dependencies, role assignments, and model deployments directly.
 
-Di `pipeline.variables` section dey control values wey dem dey pass into generated pipeline; e no be secret store and e no dey create Azure resources. E better make you use managed identity for di app and OIDC for CI/CD. AZD environment files na plaintext so no make you commit am.
+Di `pipeline.variables` section controls values wey go enter generated pipeline; e no be secret store and e no create Azure resources. Prefer managed identity for di app and OIDC for CI/CD. AZD environment files na plaintext, so no commit dem.
 
-AZD fit import trusted, local prepared dotenv file:
+AZD fit import dotenv file wey dem prepare locally and trust:
 
 ```bash
 azd env set --file .env
 ```
 
-Review di file before you import am, and no print secret-containing environment files for shared terminals or CI logs.
+Check dat file before you import am, and no print environment files wey get secrets for shared terminals or CI logs.
 
-## 6. Check your understanding
+## 6. Check wetin you understand
 
 - Which `azure.yaml` service dey deploy di application?
-- Which infrastructure parameter dey consume each value wey you change?
-- Which changes need provisioning no be only deployment?
-- Di selected region and subscription support di model and quota?
-- All di setup hooks succeed, and you fit verify di deployed application's behavior?
+- Which infrastructure parameter dey use each value wey you change?
+- Which changes need provisioning instead of deployment alone?
+- Di region and subscription wey you choose support di model and quota?
+- All setup hooks succeed, and you fit verify how di deployed application dey behave?
 
-Continue to [Customize a Template](5-Customize-AI-Template.md).
+Continue go [Customize a Template](5-Customize-AI-Template.md).
 
 ---
 

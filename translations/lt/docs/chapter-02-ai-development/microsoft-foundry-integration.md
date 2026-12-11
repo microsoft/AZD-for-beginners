@@ -1,52 +1,54 @@
-# Microsoft Foundry integracija su AZD
+# Microsoft Foundry integravimas su AZD
 
 **Skyriaus naršymas:**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
-- **📖 Dabartinis skyrius**: 2 skyrius - AI Pirmoji plėtra
-- **⬅️ Ankstesnis skyrius**: [1 skyrius: Jūsų pirmasis projektas](../chapter-01-foundation/first-project.md)
-- **➡️ Kitas**: [AI agentai](agents.md)
-- **🚀 Kitas skyrius**: [3 skyrius: Konfigūracija](../chapter-03-configuration/configuration.md)
+- **📖 Dabartinis skyrius**: 2 skyrius – DI grindžiamas kūrimas
+- **⬅️ Ankstesnis skyrius**: [1 skyrius: pirmasis projektas](../chapter-01-foundation/first-project.md)
+- **➡️ Kitas**: [DI agentai](agents.md)
+- **🚀 Kitas skyrius**: [3 skyrius: konfigūracija](../chapter-03-configuration/configuration.md)
 
 ## Apžvalga
 
-Šiame vadove parodyta, kaip integruoti Microsoft Foundry paslaugas su Azure Developer CLI (AZD), kad būtų supaprastinti AI programų diegimai. Microsoft Foundry suteikia išsamią platformą AI programų kūrimui, diegimui ir valdymui, o AZD palengvina infrastruktūros ir diegimo procesą.
+Šiame vadove parodoma, kaip integruoti Microsoft Foundry paslaugas su Azure Developer CLI (AZD) siekiant supaprastinti DI programų diegimą. Microsoft Foundry yra išsami platforma DI programoms kurti, diegti ir valdyti, o AZD supaprastina infrastruktūros ir diegimo procesą.
 
 ## Kas yra Microsoft Foundry?
 
-Microsoft Foundry yra „Microsoft“ suvienyta AI plėtros platforma, kuri apima:
+Microsoft Foundry – vieninga Microsoft platforma DI kūrimui, apimanti:
 
-- **Modelių katalogas**: Prieiga prie pažangiausių AI modelių
-- **Prompt Flow**: Vaizdinis AI darbo eigų dizaineris
-- **Microsoft Foundry portalas**: Integruota AI programų kūrimo aplinka
-- **Diegimo parinktys**: Keli talpinimo ir mastelio didinimo variantai
-- **Sauga ir saugumas**: Įmontuotos atsakingo AI funkcijos
+- **Modelių katalogas**: Prieiga prie pažangiausių DI modelių
+- **Prompt Flow**: Vizualus DI darbo eigų kūrimo įrankis
+- **Microsoft Foundry portalas**: Integruota DI programų kūrimo aplinka
+- **Diegimo parinktys**: Įvairios prieglobos ir mastelio keitimo parinktys
+- **Sauga ir saugumas**: Integruotos atsakingo DI funkcijos
 
-## AZD + Microsoft Foundry: Geriau kartu
+## AZD + Microsoft Foundry: geriau kartu
 
-| Funkcija | Microsoft Foundry | AZD integracijos privalumas |
-|---------|-----------------|----------------------------|
-| **Modelių diegimas** | Rankinis portalo diegimas | Automatizuoti, pakartotiniai diegimai |
-| **Infrastruktūra** | Paspaudimais nustatomas įrengimas | Infrastruktūra kaip kodas (Bicep) |
-| **Aplinkos valdymas** | Vienos aplinkos aprėptis | Daugiaplatformė aplinka (dev/staging/prod) |
-| **CI/CD integracija** | Ribota | Natūrali GitHub Actions palaikymas |
-| **Išlaidų valdymas** | Pagrindinė stebėsena | Aplinkai pritaikyta išlaidų optimizacija |
+| Funkcija | Microsoft Foundry | AZD integravimo pranašumas |
+|---------|-----------------|------------------------|
+| **Modelio diegimas** | Diegimas portale rankiniu būdu | Automatizuoti, pakartojami diegimai |
+| **Infrastruktūra** | Projekto ir išteklių konfigūracija | Pradėkite nuo `azure.yaml`; prireikus eksportuokite į Bicep arba Terraform |
+| **Aplinkų valdymas** | Dėmesys vienai aplinkai | Kelios aplinkos (kūrimo/paruošimo/produkcinė) |
+| **CI/CD integravimas** | Diegimo ir vertinimo paslaugos | Pakartotinai naudokite konfigūraciją GitHub Actions arba Azure DevOps |
+| **Išlaidų valdymas** | Pagrindinė stebėsena | Aplinkai pritaikytas išlaidų optimizavimas |
 
-## Prieš sąlygos
+## Būtinosios sąlygos
 
-- Azure prenumerata su atitinkamomis teisėmis
-- Įdiegtas Azure Developer CLI
-- Prieiga prie Microsoft Foundry Modelių paslaugų
-- Pagrindinis susipažinimas su Microsoft Foundry
+- Azure prenumerata su reikiamomis teisėmis
+- Azure Developer CLI 1.37.0 arba naujesnė GA Foundry darbo eigai
+- Prieiga prie Microsoft Foundry Models paslaugų
+- Pagrindinės Microsoft Foundry žinios
 
-> **Išleidimo peržiūra (2026-11-04):** AI CLI gairės buvo patikrintos pagal `azd` `1.37.2`, agentus `1.0.0-beta.23` ir vertinimų `1.0.0-beta.2` dokumentaciją/šaltinį. Naudokite `azd >= 1.37.0` kombinuotai darbo eigai. Žr. [išleidimo pakeitimus ir pataisas](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes); ši peržiūra negarantuoja, kad kiekvienas šablonas ar SDK pavyzdys atitinka veikiantį diegimą.
+> **Foundry GA naujinys (2026-11-09):** Šis `microsoft.foundry` plėtinių paketas pasiekė 1.0 versiją ir bendrąjį prieinamumą [2026 m. lapkričio 5 d.](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Toliau pateiktame vadove vadovaujamasi tuo pranešimu ir susietu Microsoft Learn trumpuoju vadovu. Tai dokumentacijos peržiūra, o ne tiesioginis diegimo patvirtinimas. Pasirenkamos peržiūros funkcijos ir atskirai išleisti plėtiniai išlaiko savo leidimo būseną.
 
-## Pagrindiniai integracijos modeliai
+**Mokymosi rezultatai:** Įdiegti GA paketą, peržiūrėti agento `azure.yaml`veikimą, palyginti vietinius ir įdiegtus atsakymus bei paaiškinti vertinimo, CI/CD ir išvalymo ribas. Žingsnis po žingsnio aprašytą agento diegimą rasite [priglobto agento vadove](#hosted-agent-walkthrough-ga). Toliau pateikti išteklių fragmentai apima kitus integravimo šablonus.
 
-**Pavyzdžių apimtis:** Toliau pateiktame Bicep faile yra iliustracinės išteklių dalys, o ne pilnas diegiamas šablonas. Turinys šablonas turi apibrėžti pavadinimus, `location`, nurodytus išteklius, tapatybes, išvestis ir programų talpinimą. Naudokite susietą pavyzdį kaip vykdomą pradinį tašką. Bash pavyzdžiai reikalauja Azure CLI autentifikacijos atskirai nuo `azd auth login`.
+## Pagrindiniai integravimo šablonai
 
-### Modelis 1: Microsoft Foundry modelių integracija
+**Pavyzdžių apimtis:** Toliau pateiktas Bicep kodas apima iliustracinius išteklių fragmentus, o ne visą diegiamą šabloną. Apgaubiančiame šablone turi būti apibrėžti pavadinimai, `location`nurodomi ištekliai, tapatybės, išvestys ir programos priegloba. Kaip veikiantį pagrindą naudokite susietą pavyzdį. Bash pavyzdžiams reikia atskiro autentifikavimo naudojant Azure CLI, nepriklausomai nuo `azd auth login`.
 
-**Naudojimo atvejis**: Diegti pokalbių programas su Azure OpenAI modeliais Microsoft Foundry
+### 1 šablonas: Microsoft Foundry Models integravimas
+
+**Naudojimo atvejis**: Pokalbių programų su Azure OpenAI modeliais Microsoft Foundry diegimas
 
 ```yaml
 # azure.yaml
@@ -93,11 +95,11 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05
 }
 ```
 
-Šauksmui reikalinga prijungta valdoma tapatybė ir `Cognitive Services OpenAI User` paskyros lygiu; raktų išjungimas nesuteikia prieigos. Prieš diegiant patikrinkite regiono/modelio/SKU prieinamumą ir kvotas.
+Iškvietėjui reikia susietos valdomosios tapatybės ir `Cognitive Services OpenAI User` paskyros lygmens; išjungus raktus prieiga nesuteikiama. Prieš diegdami patikrinkite regiono/modelio/SKU pasiekiamumą ir kvotą.
 
-### Modelis 2: AI paieška + RAG integracija
+### 2 šablonas: AI Search + RAG integravimas
 
-**Naudojimo atvejis**: Diegti atgaminimu papildytas generavimo (RAG) programas
+**Naudojimo atvejis**: Paieška papildyto generavimo (RAG) programų diegimas
 
 ```bicep
 // Azure AI Search
@@ -116,11 +118,11 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 
 ```
 
-Šiai integracijai nėra `Microsoft.Search/searchServices/dataConnections` ARM ištekliaus. Konfigūruokite Paieškos indeksą, duomenų šaltinį, indeksatorių/įgūdžių rinkinį ar vektorizatorių per palaikomus Paieškos duomenų lygio API. Jei Paieška kviečia įdėjimo modelį, įgalinkite jo valdomą tapatybę, suteikite atitinkamą modelio vaidmenį ir sukonfigūruokite įdėjimo įgūdį/vektorizatorių. Žr. [integruotą vektorizaciją](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
+Šiam integravimui nėra `Microsoft.Search/searchServices/dataConnections` ARM ištekliaus. Sukonfigūruokite Search indeksą, duomenų šaltinį, indeksavimo priemonę/įgūdžių rinkinį arba vektorizatorių naudodami palaikomas Search duomenų plokštumos API. Jei Search iškviečia įterpčių modelį, įjunkite jo valdomąją tapatybę, suteikite atitinkamą modelio vaidmenį ir sukonfigūruokite jo įterpčių įgūdį/vektorizatorių. Žr. [integruotą vektorizavimą](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
 
-### Modelis 3: Dokumentų intelektas integracija
+### 3 šablonas: Document Intelligence integravimas
 
-**Naudojimo atvejis**: Dokumentų apdorojimo ir analizės darbo srautai
+**Naudojimo atvejis**: Dokumentų apdorojimo ir analizės darbo eigos
 
 ```bicep
 // Document Intelligence service
@@ -151,13 +153,13 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 }
 ```
 
-## 🔧 Konfigūracijos modeliai
+## 🔧 Konfigūravimo šablonai
 
-### Aplinkos kintamųjų nustatymas
+### Aplinkos kintamųjų sąranka
 
-Išskyrus dokumentuotus AZD nustatymus, tokius kaip `AZURE_LOCATION`, tai yra **pasirinktinių šablonų įvesties pavadinimai**. Jie neturi jokios įtakos, jei šablonas/programa jų nepaima per parametrų ir pagrindinės aplinkos susiejimus. Dėl `azure-search-openai-demo` naudokite tikruosius pavadinimus, tokius kaip `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` ir `AZURE_SEARCH_SERVICE_SKU`. Modelio talpa nėra paskyros SKU.
+Išskyrus dokumentuotus AZD parametrus, tokius kaip `AZURE_LOCATION`, tai yra **pasirinktiniai šablono įvesties pavadinimai**. Jie neturi poveikio, nebent šablonas/programa juos naudoja per parametrų ir pagrindinės aplinkos susiejimus. Jei naudojate `azure-search-openai-demo`, vietoj to naudokite tikruosius pavadinimus, tokius kaip `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` ir `AZURE_SEARCH_SERVICE_SKU` . Modelio pajėgumas nėra paskyros SKU.
 
-**Gamybos konfigūracija:**
+**Produkcinė konfigūracija:**
 ```bash
 # Core AI services
 azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
@@ -181,9 +183,9 @@ azd env set AZURE_SEARCH_SKU "basic"
 azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # Free tier
 ```
 
-### Saugi konfigūracija su Key Vault
+### Saugi konfigūracija naudojant Key Vault
 
-Pirmenybę teikite Entra ID su vietine raktų autentifikacija išjungta. Toliau pateiktas tik **senstelėjęs raktų autentifikacijos variantas** programoms, kurios reikalauja raktų: tai reikalauja paskyros su įjungta raktų autentifikacija, programos tapatybės, pridėtos prie jos šeimininko, ir veikiančio Key Vault prieigos/tinklo. Nekombinuokite raktų gavimo su `disableLocalAuth: true` ir nesitikėkite, kad raktų pagrindu atliekami kvietimai veiks.
+Pirmenybę teikite Entra ID ir išjunkite vietinį autentifikavimą raktais. Toliau pateiktas variantas tėra **senesnė autentifikavimo raktais alternatyva** programoms, kurioms reikalingi raktai: paskyroje turi būti įjungtas autentifikavimas raktais, programos tapatybė turi būti susieta su jos pagrindiniu kompiuteriu, o Key Vault prieiga turi veikti/tinklo konfigūracija. Nesiekite raktų gavimo su `disableLocalAuth: true` tikėdamiesi, kad skambučiai naudojant raktus veiks.
 
 ```bicep
 // Key Vault for secrets
@@ -219,51 +221,134 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-## Diegimo darbo srautai
+## Diegimo darbo eigos
 
-### AZD plėtiniai Foundry
+### AZD plėtiniai, skirti Foundry
 
-AZD teikia plėtinius, kurie prideda dirbtinio intelekto specifines galimybes dirbant su Microsoft Foundry paslaugomis:
+GA darbo eigai įdiekite `microsoft.foundry` paketą, o ne po vieną rinkite pagrindinius plėtinius:
 
 ```bash
-# Install the Foundry agents extension
-azd extension install azure.ai.agents
+# Check the core CLI, then sign in and install the GA bundle
+azd version
+azd auth login
+azd ext install microsoft.foundry
 
-# Install the separate evaluations extension
-azd extension install azure.ai.evaluations
-
-# Install the fine-tuning extension
-azd extension install azure.ai.finetune
-
-# Install the custom models extension
-azd extension install azure.ai.models
-
-# List installed extensions
-azd extension list --installed
-
-# Inspect the currently installed agent extension version
-azd extension show azure.ai.agents
+# Verify installation and update the bundle when needed
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-Dirbtinio intelekto plėtiniai dar sparčiai tobulėja peržiūros etape. Jei komanda veikia kitaip nei parodyta čia, atnaujinkite atitinkamą plėtinį prieš trikdžių šalinimą projekte.
+Paketas įdiegia agentus, ryšius, inspektorių, projektus, procedūras, įgūdžius ir įrankių rinkinius. Jis neprideda `microsoft.foundry` komandų grupės. Vertinimai, duomenų rinkiniai, tikslinimas ir pasirinktiniai modeliai prireikus įdiegiami atskirai. Žr. [plėtinių pakavimo nuorodą](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions).
 
-### Agentų pirmasis diegimas su `azd ai`
+### Priglobto agento vadovas (GA)
 
-Naudokite `azd ai agent init` interaktyviai arba pasirinkite dabartinį `azure.yaml` agento projekto šabloną, prijungtą prie Foundry Agent Service:
+A **priglobtas agentas** vykdo jūsų agento kodą Foundry valdomuose skaičiavimo ištekliuose. Šiame pratime naudojamas pirminis paprastas Python Agent Framework Responses API pavyzdys, o ne kituose kursuose pateikti klasikiniai Agent Service SDK fragmentai.
+
+#### 1. Pasiruoškite ir inicijuokite
+
+Naudokite tuščią katalogą už šio kurso saugyklos ribų. Įdiekite Python 3.13 arba naujesnę versiją ir naujausią [uv laidą](https://docs.astral.sh/uv/getting-started/installation/). Atskiras uv diegimas gali naudoti `uv self update`. Patikrinkite [priglobto agento teises](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions), modelio prieinamumą ir kvotą savo prenumeratoje bei regione prieš kurdami išteklius. Už Azure išteklius ir vietinius modelio iškvietimus taikomi mokesčiai.
+
+Užbaikite `azd auth login` ir anksčiau aprašytą paketo diegimą. Vietiniame pavyzdžio kode naudojamas `DefaultAzureCredential`; jei naudosite Azure CLI kredencialus, prisijunkite naudodami `az login` tą pačią paskyrą ir nuomotoją kaip AZD. Prisijungimas prie AZD nereiškia, kad prisijungta prie Azure CLI.
+
+Paleiskite šią vienos eilutės komandą Bash arba PowerShell aplinkoje:
+
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
+```
+
+Pasirinkite naują arba esamą Foundry projektą ir numatytą prenumeratą bei regioną. Jei norite pakartotinai naudoti modelio diegimą, prie inicijavimo komandos pridėkite `--model-deployment <existing-deployment-name>` ir **ją paleiskite**, tada pasirinkite esamą projektą. Likusias komandas vykdykite kataloge, kuriame yra sugeneruotas `azure.yaml` .
+
+#### 2. Peržiūrėkite diegimo apibrėžtį
+
+Atidarykite `azure.yaml` ir raskite šiuos parametrus [pirminiame pavyzdyje](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml):
+
+| Parametras | Ką patikrinti |
+|---------|---------------|
+| `host: azure.ai.project` ir `deployments` | Numatytas Foundry projektas ir modelio pavadinimas, versija, diegimo SKU bei pajėgumas |
+| `host: azure.ai.agent` ir `project` | Priglobtas agentas ir katalogas, kuriame yra jo šaltinio kodas |
+| `codeConfiguration` | Python vykdymo aplinka ir įvesties taškas; peržiūrėtame pavyzdyje naudojami `python_3_13` ir `main.py` |
+| `uses` | Priklausomybė nuo Foundry projekto paslaugos |
+| `container.resources` | CPU ir atminties paskirstymas, nors kodas kompiliuojamas nuotoliniu būdu |
+| `env` | Modelio diegimo susiejimas ir `PYTHONNOUSERSITE: "1"` naudotojo svetainės paketų įkėlimo išjungimas |
+| `infra.provider` | `microsoft.foundry`, kuris sugeneruoja reikiamą infrastruktūrą |
+
+Kartu įrašykite peržiūrėtą `azure.yaml` ir agento kodą. Norint pradėti, ranka rašytos infrastruktūros nereikia; jei reikia redaguojamų parengimo failų, vadovaukitės [infrastruktūros eksportavimo](https://learn.microsoft.com/azure/foundry/agents/concepts/cli-infrastructure) instrukcijomis, skirtomis Bicep arba Terraform, ir toliau naudokite `azd provision`. Neįrašykite kredencialų ar `.azure/` aplinkos būsenos.
+
+#### 3. Paruoškite išteklius ir išbandykite vietoje
 
 ```bash
-# Initialize from a current project template (supply your template path)
-azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <foundry-project-id>
+azd provision
+azd ai agent run
+```
 
-# Deploy to Azure
+Paruošiant išteklius gali būti sukurti trūkstami modelių diegimai **net ir pakartotinai naudojamame projekte**. Peržiūrėkite modelio raginimus ir pasirinkite prieinamą internetinio diegimo tipą, pavyzdžiui, Global Standard arba Data Zone Standard; kvota ir palaikymas regione skiriasi.
+
+Vietinis paleidimas paruošia priklausomybes ir atidaro **Agent Inspector**, kur galite tikrinti užklausas, atsakymus ir įrankių/bei modelio veiklą. Palikite jį veikti ir atidarykite antrą terminalą tame pačiame projekto kataloge:
+
+```bash
+azd ai agent invoke --local "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+**Kontrolinis punktas:** Patvirtinkite, kad gaunate tinkamą atsakymą ir galite peržiūrėti susijusią vietinę veiklą. Vietinis vykdymas vis tiek iškviečia jūsų Azure modelio diegimą; tai nėra bandymas neprisijungus ar nemokamai. Naudokite sintetinius raginimus ir neatskleiskite paslapčių ar jautrių duomenų inspektoriaus išvestyje.
+
+#### 4. Įdiekite ir palyginkite
+
+Baigę sustabdykite vietinį vykdymą paspausdami Ctrl+C. Prieš iškviesdami nuotoliniu būdu, sukonfigūruokite arba patikrinkite projekto [Application Insights ryšį ir prieigą prie sekimo duomenų](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources#connect-application-insights-for-agent-tracing).
+
+```bash
+azd deploy
+azd ai agent invoke "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+Naudojant kodo diegimo režimą, AZD įkelia šaltinio kodą nuotoliniam Foundry komponavimui; šiuo keliu nereikia vietoje kurti konteinerio. Diegimo išvestyje pateikiamos žaidimų aikštelės ir galinio punkto nuorodos. Patikrinkite įdiegto agento atsakymą ir jo debesies sekimo įrašą; vien vietiniai inspektoriaus įvykiai neįrodo, kad debesies sekimas veikia.
+
+Vėlesniems pakeitimams peržiūrėkite palaikomą priglobto agento konfigūraciją naudodami `azd deploy --preview`. Perduokite žurnalus srautu su `azd ai agent monitor --follow`, o sąrankos ir prieigos problemas diagnozuokite naudodami `azd ai agent doctor`. Diegimo peržiūra nėra išsami infrastruktūros ar saugos patikra.
+
+#### 5. Pridėkite pakartojamą kokybės patikrą
+
+Įdiekite atskirai išleistą vertinimų plėtinį, tada sugeneruokite juodraštinius bandymo išteklius:
+
+```bash
+azd ext install azure.ai.evaluations
+azd ai eval generate
+```
+
+Aprašykite numatytą agento elgseną ir pasirinkite **duomenų rinkinį bei vertintoją**, tada **Įjunkite**. Prieš konfigūruodami vertinimą, peržiūrėkite ir redaguokite sugeneruotus atvejus bei vertinimo kriterijus, įskaitant klausimo, į kurį atsakyti negalima, atvejį:
+
+```bash
+azd ai eval init --name quality
+```
+
+Pasirinkite peržiūrėtą duomenų rinkinį ir kriterijus bei patvirtinkite vertintojo modelio diegimą. Patikrinkite `evals/azure.eval.yaml` ir su juo susijusią vertinimo paslaugos nuorodą `azure.yaml`, tada užregistruokite išteklius ir paleiskite:
+
+```bash
 azd up
+azd ai eval run start --eval quality
 ```
 
-`--template`/`-t` pakeičia pasenusią `--manifest`/`-m` rašybą; senstelėjęs manifestas ir įdėta agento konfigūracija vis dar turi būti migruojami. Vertinkite agentus su `azd ai eval` iš `azure.ai.evaluations`, o ne su pašalintu senstelėjusiu darbo srautu. Daugiau žr. [vertinimo migracija](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) apie nustatymą, vykdymą ir rezultatus.
+Peržiūrėkite balus ir nepavykusius arba klaidų turinčius atvejus; užbaigtas vertinimas savaime nereiškia, kad kokybė atitinka reikalavimus. Generavimas ir vertinimas taip pat kainuoja modelio naudojimo mokesčius. Įrašykite nekonfidencialią konfigūraciją, duomenų rinkinius ir kriterijus, kad komandos nariai galėtų palyginti pakeitimus. `azd ai agent optimize` gali pakartotinai naudoti suderinamą vertinimą kaip pradinį atskaitos tašką, tačiau prieš aiškiai jį diegdami peržiūrėkite kandidatus. Žr. [kokybės vartus ir perkėlimą](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) senesniems projektams ir CI.
 
-Pilną komandų katalogą ir žymes žr. [AZD AI CLI komandose](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions).
+#### 6. Pakartotinai naudokite darbo eigą CI/CD
 
-### Vienos komandos diegimas
+Po sėkmingo `azd up`paleiskite `azd pipeline config` ir peržiūrėkite sugeneruotą GitHub Actions arba Azure DevOps darbo eigą. Įdiekite `microsoft.foundry` vykdymo aplinkoje ir `azure.ai.evaluations` jei vykdote vertinimus. Išsaugokite sugeneruotus išsiregistravimo, prisijungimo ir aplinkos parametrus; vien įdiegus autentifikavimas nebus nustatytas.
+
+Kiekvienam etapui naudokite atskirą AZD aplinką, suteikite dujotiekio tapatybei reikiamas išteklių ir Foundry teises, o kredencialus laikykite dujotiekio paslaptyse arba naudokite federuotąją tapatybę. Įrašykite vertinimo išteklius ir patikrinkite, ar tapatybė gali pasiekti nurodytus duomenų rinkinius/ir vertintojus. Žr. [kurso dujotiekio pavyzdį](../chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration) ir [Foundry CI/CD vadovą](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli).
+
+#### 7. Sąmoningai išvalykite išteklius
+
+Jei tai **naujas šioje aplinkoje sukurtas projektas**, prieš patvirtindami peržiūrėkite išteklius, kuriuos išvardija `azd down` : išteklių grupė ir visa, kas joje yra, bus ištrinta.
+
+Jei tai **pakartotinai naudojamas projektas**, `azd down` palieka projektą, priglobtą agentą ir kitus išteklius. Pašalinkite tik nebereikalingus jums priklausančius išteklius, vadovaudamiesi [trumpojo vadovo išvalymo instrukcijomis](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources); nešalinkite bendrinamos išteklių grupės, norėdami išvalyti vieną pratimą.
+
+**Užbaigimo patikra:** Paaiškinkite, kurie parametrai valdo vietinę ir debesijos elgseną, parodykite vietinius ir įdiegtus atsakymus, peržiūrėkite vertinimo rezultatą ir nurodykite, kurie ištekliai lieka po išvalymo.
+
+### Pasirinktinai: sukurkite pradinį projektą naudodami Microsoft Foundry įgūdį
+
+Įdiekite [Microsoft Foundry įgūdį](https://learn.microsoft.com/azure/foundry/how-to/develop/use-microsoft-foundry-skill) savo kodo agento aplinkoje, tada atidarykite atskirą tuščią aplanką. Paprašykite jo sukurti paprastą Python Agent Framework Responses API pavyzdį kodo diegimo režimu, paaiškinti sugeneruotą `azure.yaml`ir pasiūlyti prenumeratą, regioną, projektą bei modelio diegimą. Reikalaukite patvirtinimo **prieš kuriant Azure išteklius**, paprašykite vietinio bandymo ir sustokite prieš diegdami. Peržiūrėkite jo išvestį ir tęskite pirmiau nurodytus diegimo veiksmus tik tada, kai būsite pasiruošę.
+
+Esamuose projektuose `--template`/`-t` pakeičia pasenusią rašybą `--manifest`/`-m`; pakeitus vėliavėlę senieji manifestai ar įdėtinė agento konfigūracija nemigruojami. Žr. [AI CLI nuorodą](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init).
+
+### Diegimas viena komanda
 
 ```bash
 # Deploy everything with one command
@@ -277,7 +362,7 @@ azd deploy     # Application only
 azd deploy --timeout 1800
 ```
 
-### Aplinkai specifiniai diegimai
+### Diegimas konkrečiai aplinkai
 
 ```bash
 # Development environment
@@ -294,9 +379,9 @@ azd env set AZURE_OPENAI_CAPACITY 100
 azd up
 ```
 
-## Stebėjimas ir stebimumas
+## Stebėjimas ir observabilumas
 
-### Application Insights integracija
+### Integravimas su Application Insights
 
 ```bicep
 // Application Insights for AI application monitoring
@@ -313,7 +398,7 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 // Custom metrics for AI operations
 ```
 
-Tai sukuria Insights išteklių, bet ne telemetrijos instrumentaciją. Kai jūsų programa siunčia išeinančius modelio skambučio intervalus, paleiskite šį iliustracinį užklausimą Application Insights žurnaluose (pritaikykite filtrą pagal tikruosius intervalų pavadinimus):
+Taip sukuriamas „Insights“ išteklius, bet telemetrijos instrumentavimas neatliekamas. Kai jūsų programa pradės siųsti išeinančių modelio iškvietimų intervalus, vykdykite šią pavyzdinę užklausą „Application Insights Logs“ (pritaikykite filtrą pagal tikruosius intervalų pavadinimus):
 
 ```kusto
 dependencies
@@ -323,7 +408,7 @@ dependencies
   by bin(timestamp, 5m)
 ```
 
-### Sąnaudų stebėjimas
+### Išlaidų stebėjimas
 
 ```bicep
 // Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
@@ -353,11 +438,11 @@ resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
 }
 ```
 
-Naudokite tikrą gavėją ir patikrinkite apmokėjimo srities teises. Biudžetas siunčia įspėjimus; tai nėra išlaidų riba.
+Nurodykite tikrą gavėją ir patikrinkite atsiskaitymo aprėpties teises. Biudžetas siunčia įspėjimus; tai nėra išlaidų limitas.
 
-## 🔐 Saugumo geriausios praktikos
+## 🔐 Saugos geriausios praktikos
 
-### Tvarkomos tapatybės konfigūracija
+### Valdomosios tapatybės konfigūravimas
 
 ```bicep
 // Managed identity for the web application
@@ -378,9 +463,9 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-### Tinklo saugumas
+### Tinklo sauga
 
-Šis galinis taškas taip pat reikalauja privataus DNS zonos/grupės, VNet nuorodų, programos VNet ryšio ir aiškios viešojo prieigos politikos. Tik sukūrimas privataus galinio taško neužblokuoja viešojo prieigos.
+Šiam galinio punkto fragmentui taip pat reikia privačios DNS zonos / grupės, VNet saitų, programos VNet ryšio ir aiškios viešosios prieigos politikos. Vien sukūrus privatų galinį punktą viešoji prieiga neišjungiama.
 
 ```bicep
 // Private endpoints for AI services
@@ -404,9 +489,9 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-## Veikimo optimizavimas
+## Našumo optimizavimas
 
-### Talpyklos strategijos
+### Spartinimo strategijos
 
 ```yaml
 # azure.yaml - Redis cache integration
@@ -436,11 +521,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 }
 ```
 
-Azure Cache for Redis Basic/Standard/Premium yra [atsisakymo kelyje](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq); naudokite Azure Managed Redis naujiems diegimams ir laikykitės jo dabartinių šablonų/autentifikacijos gairių. Talpinkite saugomus DI atsakymus pagal autorizaciją, modelį/instrukcijas ir duomenų versiją su galiojimo laiku; niekada nesidalykite privačiais atsakymais tik naudodami užklausos tekstą.
+„Azure Cache for Redis Basic/Standard/Premium“ yra [planuojama nutraukti](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq); naujiems diegimams naudokite „Azure Managed Redis“ ir vadovaukitės naujausiomis šablono / autentifikavimo rekomendacijomis. Spartinamus DI atsakymus apribokite pagal autorizavimą, modelį / instrukcijas ir duomenų versiją, nustatykite galiojimo laiką; niekada nesidalykite privačiais atsakymais vien pagal užklausos tekstą.
 
-### Automatinio mastelio keitimo konfigūracija
+### Automatinio mastelio keitimo konfigūravimas
 
-**Dalinis išteklius:** sujunkite šiuos mastelio/įleidimo nustatymus į pilną Container App su valdomąja aplinka, konteinerio vaizdu ir išteklių apribojimais. Daugiau kopijų nereiškia didesnės modelio kvotos.
+**Dalinio ištekliaus aprašas:** sujunkite šiuos mastelio keitimo / įeinančio srauto nustatymus su visa „Container App“ konfigūracija, kurioje yra valdoma aplinka, konteinerio atvaizdas ir išteklių limitai. Daugiau replikų modelio kvotos nepadidina.
 
 ```bicep
 // Container App with auto-scaling
@@ -474,13 +559,13 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-## Dažniausiai pasitaikančių problemų sprendimas
+## Dažniausių problemų trikčių šalinimas
 
-### Problema 1: Viršytas OpenAI kvotas
+### 1 problema: viršyta „OpenAI“ kvota
 
-**Simptomai:**
+**Požymiai:**
 - Diegimas nepavyksta dėl kvotos klaidų
-- 429 klaidos programos žurnaluose
+- Programos žurnaluose pateikiamos 429 klaidos
 
 **Sprendimai:**
 ```bash
@@ -498,13 +583,13 @@ azd env set AZURE_OPENAI_CAPACITY 10
 azd provision
 ```
 
-Aukščiau nurodytas talpos kintamasis taikomas tik pasirinktiniam šablonui, kuris jį naudoja. RAG pavyzdyje naudokite `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`. Nekoreguokite `AZURE_LOCATION` perkėlimui esamus išteklius; sukurkite atskirą aplinką naujai sričiai ir planuokite migraciją/šalinimą.
+Pirmiau nurodytas talpos kintamasis taikomas tik tinkintam šablonui, kuriame numatyta jį naudoti. RAG pavyzdyje naudokite `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`. Nekeiskite `AZURE_LOCATION` norėdami perkelti esamus išteklius vietoje; naujam regionui sukurkite atskirą aplinką ir suplanuokite perkėlimą / valymą.
 
-### Problema 2: Autentifikacijos klaidos
+### 2 problema: autentifikavimo klaidos
 
-**Simptomai:**
+**Požymiai:**
 - 401/403 klaidos kviečiant DI paslaugas
-- "Prieiga uždrausta" pranešimai
+- Pranešimai „Prieiga uždrausta“
 
 **Sprendimai:**
 ```bash
@@ -518,11 +603,11 @@ az containerapp identity show --name YOUR_APP --resource-group YOUR_RG
 az keyvault secret show --vault-name YOUR_KV --name openai-api-key --query id -o tsv
 ```
 
-### Problema 3: Modelio diegimo problemos
+### 3 problema: modelių diegimo problemos
 
-**Simptomai:**
-- Modeliai nepasiekiami diegime
-- Nepavyksta atskiros modelio versijos
+**Požymiai:**
+- Diegime modeliai nepasiekiami
+- Nepavyksta naudoti konkrečių modelių versijų
 
 **Sprendimai:**
 ```bash
@@ -533,19 +618,19 @@ az cognitiveservices model list --location eastus
 # Check model capacity requirements
 ```
 
-## Pavyzdžių šablonai
+## Šablonų pavyzdžiai
 
-Tai yra alternatyvos, o ne sekos komandos. Kiekvieną pradėkite atskirame tuščiame kataloge. Aiški `.` paskirties parinktis išlaiko inicializavimą dabartiniame kataloge; kitu atveju dabartinis AZD gali sukurti šablono pavadinimu pažymėtą antrinį katalogą, nekeisdamas jūsų darbo aplinkos terminale.
+Tai alternatyvos, o ne nuosekliai vykdomos komandos. Kiekvieną pradėkite atskirame tuščiame kataloge. Aiškiai nurodžius paskirties vietą `.`, inicijavimas vyksta dabartiniame kataloge; kitu atveju dabartinė AZD versija gali sukurti šablono pavadinimu pavadintą poaplankį, nepakeisdama dabartinio apvalkalo darbinio katalogo.
 
-### RAG pokalbių programa (Python)
+### RAG pokalbių programa („Python“)
 
 **Saugykla**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
 
 **Paslaugos**: Azure OpenAI + Azure AI Search + Azure Container Apps + Azure Blob Storage
 
-**Aprašymas**: RAG pokalbių pavyzdinė programa dokumentams peržiūrėti su Azure AI Search paieška. Peržiūrėkite dabartinių pavyzdžio palaikomų modelių, pasirenkamų funkcijų, sąnaudų gairių ir gamybos stiprinimo rekomendacijas prieš naudojimą; pavyzdžio diegimas nepadaro programos gamybai paruoštos.
+**Aprašas**: RAG pokalbių informacinė programa, skirta klausimams apie jūsų dokumentus, naudojanti „Azure AI Search“ paiešką. Prieš naudodami peržiūrėkite, kokius modelius palaiko dabartinis pavyzdys, pasirinktines funkcijas, išlaidų rekomendacijas ir paruošimo gamybinei aplinkai gaires; pavyzdžio diegimas savaime nereiškia, kad programa paruošta naudoti gamybinėje aplinkoje.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template azure-search-openai-demo .
 azd up
@@ -557,113 +642,113 @@ azd up
 
 **Paslaugos**: Azure OpenAI + Azure AI Search + Azure Container Apps + Semantic Kernel
 
-**Aprašymas**: .NET/C# atitikmuo Python RAG pokalbių pavyzdžiui. Sukurta naudojant ASP.NET Core Minimal API ir Blazor WebAssembly priekinę dalį. Apima balso pokalbius, GPT-4o-mini vizijos palaikymą ir palydovinį .NET MAUI Blazor Hybrid stalinių/mobiliųjų klientų programų paketą.
+**Aprašas**: .NET/C# atitikmuo „Python“ RAG pokalbių pavyzdžiui. Sukurta naudojant ASP.NET Core Minimal API ir „Blazor WebAssembly“ sąsają. Apima balso pokalbius, GPT-4o-mini vaizdų palaikymą ir papildomą .NET MAUI Blazor Hybrid darbalaukio / mobiliąją kliento programą.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template azure-search-openai-demo-csharp .
 azd up
 ```
 
-### RAG pokalbių programa (Java)
+### RAG pokalbių programa („Java“)
 
 **Saugykla**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
 
 **Paslaugos**: Azure OpenAI + Azure AI Search + Azure Container Apps / AKS + Langchain4J + Azure Cosmos DB
 
-**Aprašymas**: Java versija RAG pokalbių pavyzdžiui, naudojant Langchain4J DI orkestracijai. Palaiko mikroservisų įvykių varomą architektūrą, kelis paieškos strategijas (tekstines, vektorines, mišrias), dokumentų įkėlimą su Azure Document Intelligence ir diegimą reikalingoje Azure Container Apps arba Azure Kubernetes Service aplinkoje.
+**Aprašas**: „Java“ versija RAG pokalbių pavyzdžio, kuriame DI orkestravimui naudojama „Langchain4J“. Palaikoma mikropaslaugų, įvykiais grindžiama architektūra, kelios paieškos strategijos (teksto, vektorinė, mišri), dokumentų įkėlimas naudojant „Azure Document Intelligence“ ir diegimas „Azure Container Apps“ arba „Azure Kubernetes Service“.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template azure-search-openai-demo-java .
 azd up
 ```
 
-### Įmonių mažmeninės prekybos kopilotas su Microsoft Foundry
+### Įmonių mažmeninės prekybos kopilotas su „Microsoft Foundry“
 
 **Saugykla**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
 
 **Paslaugos**: Azure OpenAI + Microsoft Foundry + Prompty + Azure AI Search + Azure Container Apps + Azure Cosmos DB
 
-**Aprašymas**: Galutinis mažmeninės prekybos RAG kopiloto sprendimas naudojant Microsoft Foundry ir Prompty. „Contoso Outdoor“ mažmenininko pokalbių robotas, kuris pateikia atsakymus remdamasis produktų katalogo ir klientų užsakymų duomenimis. Demonstruoja visą GenAIOps darbo eigą — prototipas su Prompty, vertinimas su DI pagalba įvertintojais ir diegimas per AZD į Container Apps.
+**Aprašas**: Visapusis mažmeninės prekybos RAG kopilotas, kuriame naudojami „Microsoft Foundry“ ir „Prompty“. „Contoso Outdoor“ mažmenininko pokalbių robotas atsakymus grindžia produktų katalogo ir klientų užsakymų duomenimis. Demonstruojama visa „GenAIOps“ darbo eiga — prototipų kūrimas naudojant „Prompty“, vertinimas pasitelkiant DI pagalbininkus vertintojus ir diegimas į „Container Apps“ per AZD.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template contoso-chat .
 azd up
 ```
 
-### Kūrybinio rašymo daugiaveiksmė programa
+### Kūrybinio rašymo kelių agentų programa
 
 **Saugykla**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
 
 **Paslaugos**: Azure OpenAI + Azure AI Agent Service + Bing Grounding + Azure AI Search + Azure Container Apps
 
-**Aprašymas**: Daugiaveiksmė pavyzdinė programa, demonstruojanti DI agento orkestraciją su Prompty. Naudoja tyrimų agentą (Bing Grounding Azure AI Agent Service), produktų agentą (Azure AI Search), rašytojo ir redaktoriaus agentus bendradarbiauti, kad sukurtų gerai ištirtus straipsnius. Apima CI/CD su vertinimu GitHub Actions.
+**Aprašas**: Kelių agentų pavyzdys, demonstruojantis DI agentų orkestravimą naudojant „Prompty“. Tyrimų agentas („Bing Grounding“ paslaugoje „Azure AI Agent Service“), produktų agentas („Azure AI Search“), rašymo agentas ir redagavimo agentas bendradarbiauja kurdami gerai ištirtus straipsnius. Apima CI/CD su vertinimu „GitHub Actions“.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template contoso-creative-writer .
 azd up
 ```
 
-### Serverless RAG pokalbių programa (JavaScript/TypeScript)
+### Serverless RAG pokalbiai („JavaScript“ / „TypeScript“)
 
 **Saugykla**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
 
-**Paslaugos**: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB NoSQL + LangChain.js
+**Paslaugos**: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB for NoSQL + LangChain.js
 
-**Aprašymas**: Visiškai serverless RAG pokalbių robotas, naudojantis LangChain.js su Azure Functions API ir Azure Static Web Apps talpinimui. Naudoja Azure Cosmos DB kaip tiek vektorių saugyklą, tiek pokalbių istorijos duomenų bazę. Palaiko vietinį kūrimą su Ollama nulinio sąnaudų testavimui.
+**Aprašas**: Visiškai serverless RAG pokalbių robotas, naudojantis „LangChain.js“, „Azure Functions“ API ir „Azure Static Web Apps“ prieglobai. „Azure Cosmos DB“ naudojama kaip vektorių saugykla ir pokalbių istorijos duomenų bazė. Palaikomas vietinis kūrimas naudojant „Ollama“, kad bandymai nieko nekainuotų.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template serverless-chat-langchainjs .
 azd up
 ```
 
-### Pokalbis su savo duomenimis sprendimo akseleratorius
+### „Chat with Your Data“ sprendimo spartintuvas
 
 **Saugykla**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
 
-**Paslaugos**: Microsoft Foundry + Azure Container Apps (web/API/ingestion) + Azure AI Search su Cosmos DB arba PostgreSQL su pgvector
+**Paslaugos**: Microsoft Foundry + Azure Container Apps (žiniatinklio programa / API / įtraukimas) + Azure AI Search su Cosmos DB arba PostgreSQL su pgvector
 
-**Aprašymas**: Dokumentais grindžiamas pokalbių akseleratorius su citatomis. Dabartinis pavyzdys talpina React priekinę dalį, FastAPI užpakalinę dalį ir Functions įkėlimo darbo tarpą Container Apps; orkestratoriaus parinktys yra Agent Framework ir LangGraph. Duomenų bazės/paieškos parinktys pasirenkamos diegimo metu. Tai pradžios taškas, ne pilnai pasiruošusi gamybos sistema; nepriimkite seno App Service, Semantic Kernel ar Prompt Flow variantų kaip dabartinės numatytosios konfigūracijos.
+**Aprašas**: Dokumentais pagrįstas pokalbių spartintuvas su nuorodomis į šaltinius. Dabartiniame pavyzdyje „React“ sąsaja, „FastAPI“ posistemė ir „Functions“ įtraukimo darbuotojas veikia „Container Apps“; galimi orkestratoriai – „Agent Framework“ ir „LangGraph“. Duomenų bazė / paieškos būdas pasirenkami diegiant. Tai pradinis sprendimas, o ne paruošta naudoti gamybinė sistema; nemanykite, kad senesni „App Service“, „Semantic Kernel“ ar „Prompt Flow“ variantai apibūdina dabartinį numatytąjį variantą.
 
-**Greitas pradėjimas**:
+**Greita pradžia**:
 ```bash
 azd init --template chat-with-your-data-solution-accelerator .
 azd up
 ```
 
-### DI kelionių agentai — daugiaveiksmis MCP orkestravimas
+### DI kelionių agentai — kelių agentų MCP orkestravimas
 
 **Saugykla**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
 
-**Paslaugos**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP serveriai (.NET, Python, Java, TypeScript)
+**Paslaugos**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP Servers (.NET, Python, Java, TypeScript)
 
-**Aprašymas**: Daugiapolio AI orkestravimo naudojant tris sistemas (LangChain.js, LlamaIndex.TS ir Microsoft Agent Framework) pavyzdinė programa. Pateikiami MCP (Model Context Protocol) serveriai keturiomis kalbomis, dislokuoti kaip be serverių „Azure Container Apps“ su „OpenTelemetry“ stebėjimu.
+**Aprašas**: Kelių agentų DI orkestravimo informacinė programa, naudojanti tris sistemas („LangChain.js“, „LlamaIndex.TS“ ir „Microsoft Agent Framework“). Joje yra keturiomis kalbomis sukurti MCP („Model Context Protocol“) serveriai, įdiegti kaip serverless „Azure Container Apps“ su „OpenTelemetry“ stebėjimu.
 
-**Greitas pradžia**:
+**Greita pradžia**:
 ```bash
 azd init --template azure-ai-travel-agents .
 azd up
 ```
 
-> **Naršykite daugiau šablonų**: Apsilankykite [Awesome AZD AI Template Gallery](https://azure.github.io/awesome-azd/?tags=ai) ir peržiūrėkite šiuo metu prieinamus šablonus įvairiomis kalbomis ir scenarijais. Kiekvienas pateiktas pavyzdys yra išorinis saugyklos projektas, o ne vietinis šio kurso pavyzdys; prieš dislokavimą peržiūrėkite jo dabartinius reikalavimus ir gamybos rekomendacijas.
+> **Peržiūrėkite daugiau šablonų**: apsilankykite [„Awesome AZD AI Template Gallery“](https://azure.github.io/awesome-azd/?tags=ai), kur rasite šiuo metu prieinamus įvairių kalbų ir scenarijų šablonus. Kiekvienas susietas pavyzdys yra išorinėje saugykloje, o ne vietinis šio kurso pavyzdys; prieš diegdami patikrinkite dabartines jo prielaidas ir naudojimo gamybinėje aplinkoje gaires.
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
-1. **Išbandykite pavyzdžius**: Pradėkite nuo iš anksto paruošto šablono, atitinkančio jūsų naudojimo scenarijų
-2. **Priderinkite pagal savo poreikius**: Keiskite infrastruktūrą ir programos kodą
-3. **Įtraukite stebėjimą**: Įgyvendinkite išsamų stebimumą
-4. **Optimizuokite išlaidas**: Koreguokite konfigūracijas pagal savo biudžetą
-5. **Užtikrinkite diegimą**: Įgyvendinkite įmonės saugumo šablonus
-6. **Perveskite į gamybą**: Pridėkite kelių regionų ir aukšto prieinamumo funkcijas
+1. **Išbandykite pavyzdžius**: pradėkite nuo iš anksto sukurto šablono, atitinkančio jūsų naudojimo atvejį
+2. **Pritaikykite savo poreikiams**: pakeiskite infrastruktūrą ir programos kodą
+3. **Pridėkite stebėjimą**: įdiekite visapusišką observabilumą
+4. **Optimizuokite išlaidas**: patikslinkite konfigūraciją pagal savo biudžetą
+5. **Apsaugokite diegimą**: įdiekite įmonėms skirtus saugos šablonus
+6. **Išplėskite iki gamybinės aplinkos**: pridėkite kelių regionų ir didelio pasiekiamumo funkcijas
 
 ## 🎯 Praktinės užduotys
 
-### Užduotis 1: Dislokuokite Microsoft Foundry Models Pokalbių programą (30 minučių)
-**Tikslas**: Dislokuoti ir išbandyti AI pokalbių pavyzdinę programą
+### 1 užduotis: įdiekite „Microsoft Foundry Models“ pokalbių programą (30 minučių)
+**Tikslas**: įdiegti ir išbandyti informacinę DI pokalbių programą
 
 ```bash
 # Initialize template
@@ -684,23 +769,23 @@ azd show
 # Monitor AI operations
 azd monitor
 
-# Clean up
-azd down --force --purge
+# Review the listed resources and confirm cleanup
+azd down
 ```
 
 **Sėkmės kriterijai:**
-- [ ] Dislokacija vykdoma be kvotos klaidų
+- [ ] Diegimas užbaigiamas be kvotos klaidų
 - [ ] Naršyklėje galima pasiekti pokalbių sąsają
-- [ ] Galima užduoti klausimus ir gauti AI valdomus atsakymus
-- [ ] Application Insights rodo telemetrijos duomenis
-- [ ] Resursai sėkmingai išvalyti
+- [ ] Galima užduoti klausimus ir gauti DI sugeneruotus atsakymus
+- [ ] „Application Insights“ rodo telemetrijos duomenis
+- [ ] Ištekliai sėkmingai išvalyti
 
-**Kaina:** Peržiūrėkite pavyzdžio dabartines kainų gaires ir pasirinktus SKU prieš dislokavimą. Apskaita vyksta tol, kol resursai nebus ištrinti; nėra fiksuoto 30 minučių kainos įvertinimo, kuris galioja visiems nustatymams.
+**Išlaidos:** prieš diegdami peržiūrėkite dabartinį pavyzdžio išlaidų vadovą ir pasirinktus SKU. Kol ištekliai neištrinami, už juos toliau skaičiuojamas mokestis; fiksuota 30 minučių sąmata netaikoma visoms konfigūracijoms.
 
-### Užduotis 2: Konfigūruokite daugelio modelių dislokavimą (45 minutės)
-**Tikslas**: Dislokuoti kelis AI modelius su skirtingomis konfigūracijomis
+### 2 užduotis: sukonfigūruokite kelių modelių diegimą (45 minutės)
+**Tikslas**: įdiegti kelis DI modelius su skirtingomis konfigūracijomis
 
-**Pradinė vieta:** Esama Azure OpenAI paskyra ir AZD resursų grupės modulis, kuris gali kviesti šį failą. Sukurkite `infra/ai-models.bicep` su šiuo turiniu naudodamiesi savo redaktoriumi. Ji nebus automatiškai dislokuojama vien tik dėl to, kad yra po `infra/` direktorija.
+**Pradinė sąlyga:** esama „Azure OpenAI“ paskyra ir AZD išteklių grupės modulis, galintis iškviesti šį failą. Redaktoriumi sukurkite `infra/ai-models.bicep` ir įrašykite toliau pateiktą turinį. Jis neįdiegiamas automatiškai vien todėl, kad yra aplanke `infra/`.
 
 ```bicep
 param openAiAccountName string
@@ -745,7 +830,7 @@ resource embedding 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
 }
 ```
 
-Iš paskyros turinčio resursų grupės modulio pridėkite modulio kvietimą (prisitaikykite simbolio pavadinimą prie savo paskyros):
+Paskyrą valdančiame išteklių grupės aprėpties modulyje pridėkite modulio iškvietimą (pritaikykite simbolio pavadinimą savo paskyrai):
 
 ```bicep
 module additionalModels 'ai-models.bicep' = {
@@ -756,7 +841,7 @@ module additionalModels 'ai-models.bicep' = {
 }
 ```
 
-Nenurodykite tų pačių dislokacijų abiejuose moduliuose. Jei AZD įėjimo taškas yra prenumeratos lygio, kvieskite šį modulį iš jos resursų grupės lygio vaikų modulio ir pakoreguokite reliatyvų kelią. Sukurkite tą turintį modulį su `az bicep build --file <path-to-containing-module>`, tada:
+Nedeklaruokite tų pačių diegimų abiejuose moduliuose. Jei AZD įvesties taškas apima prenumeratos aprėptį, iškvieskite šį modulį iš jo antrinio išteklių grupės aprėpties modulio ir atitinkamai pakoreguokite santykinį kelią. Sukurkite tą pirminį modulį naudodami `az bicep build --file <path-to-containing-module>`, tada:
 
 ```bash
 azd provision
@@ -766,15 +851,15 @@ az cognitiveservices account deployment list \
 ```
 
 **Sėkmės kriterijai:**
-- [ ] Keli modeliai įdiegti sėkmingai
-- [ ] Taikyti skirtingi apimties nustatymai
+- [ ] Keli modeliai sėkmingai įdiegti
+- [ ] Pritaikyti skirtingi talpos nustatymai
 - [ ] Modeliai pasiekiami per API
-- [ ] Abu modeliai kviečiami iš programos
+- [ ] Iš programos galima iškviesti abu modelius
 
-### Užduotis 3: Įgyvendinkite išlaidų stebėjimą (20 minučių)
-**Tikslas**: Nustatyti biudžeto įspėjimus ir išlaidų sekimą
+### 3 užduotis: įdiekite išlaidų stebėjimą (20 minučių)
+**Tikslas**: nustatyti biudžeto įspėjimus ir išlaidų sekimą
 
-**Pradinė vieta:** Aukščiau pateiktas biudžeto šablonas ir resursų grupės lygio infrastruktūros modulis. Pridėkite šį resursą naudodami redaktorių; perduokite `budgetStartDate` iš parametrų žemėlapio (nepadarykite parametru dubliavimo, jei jis jau deklaruotas). Pakeiskite gavėją ir patikrinkite, ar turite rašymo prieigą prie biudžeto.
+**Pradinė sąlyga:** pirmiau pateiktas biudžeto šablonas ir infrastruktūros modulis, apimantis išteklių grupę. Redaktoriumi pridėkite šį išteklių; perduokite `budgetStartDate` iš savo parametrų susiejimo (nedeklaruokite parametro pakartotinai, jei jis jau deklaruotas). Pakeiskite gavėją ir patvirtinkite, kad turite teisę rašyti biudžetą.
 
 ```bicep
 param budgetStartDate string
@@ -814,24 +899,24 @@ az rest --method get \
   --url "https://management.azure.com/subscriptions/YOUR_SUB/resourceGroups/YOUR_RG/providers/Microsoft.Consumption/budgets/ai-monthly-budget?api-version=2024-08-01"
 ```
 
-Tikimasi: atsakyme yra `amount: 200`, abi ribos ir jūsų gavėjas. Peržiūrėkite išlaidų valdymą portale dėl faktinių mokesčių; išlaidų duomenys pavėluoti, ir per trumpą užduotį įspėjimas nebūtinai turi įsijungti.
+Tikėtinas rezultatas: atsakyme yra `amount: 200`, abi ribinės vertės ir jūsų nurodytas gavėjas. Faktinius mokesčius peržiūrėkite portalo „Cost Management“; išlaidų duomenys pateikiami pavėluotai, todėl per trumpą užduotį įspėjimas nebūtinai bus išsiųstas.
 
 **Sėkmės kriterijai:**
-- [ ] Biudžeto įspėjimas sukurtas Azure
-- [ ] El. pašto pranešimai sukonfigūruoti
-- [ ] Galima peržiūrėti išlaidų duomenis Azure portale
-- [ ] Biudžeto ribos nustatytos tinkamai
+- [ ] „Azure“ sukurtas biudžeto įspėjimas
+- [ ] Sukonfigūruoti el. pašto pranešimai
+- [ ] „Azure“ portale galima peržiūrėti išlaidų duomenis
+- [ ] Tinkamai nustatytos biudžeto ribos
 
 ## 💡 Dažnai užduodami klausimai
 
 <details>
-<summary><strong>Kaip sumažinti Microsoft Foundry Models išlaidas kūrimo metu?</strong></summary>
+<summary><strong>Kaip sumažinti „Microsoft Foundry Models“ išlaidas kūrimo metu?</strong></summary>
 
-1. **Pasižiūrėkite kainodarą**: Azure OpenAI modeliams nėra universalaus nemokamo mėnesinio 50 000 tokenų limito
-2. **Tinkamai parinkite pajėgumą**: Pajėgumas `10` paprastai reiškia 10 000 TPM šioms Standartinėms teksto modelių, o ne 10 TPM. Sumažinus šį dažnio limitą, nebus sumažintos kainos už tokeną
-3. **Naudokite azd down**: Ištrinkite laikinus resursus, kai aktyviai nekuriate (tai nėra išjungimas)
-4. **Talpinkite atsakymus**: Įgyvendinkite Redis talpyklą pakartotinėms užklausoms
-5. **Naudokite užklausų inžineriją**: Mažinkite tokenų sunaudojimą efektyviais užklausų formavimais
+1. **Patikrinkite kainodarą**: „Azure OpenAI“ modeliams netaikoma universali nemokama 50 000 žetonų mėnesinė kvota
+2. **Tinkamai parinkite talpą**: šiems standartiniams tekstiniams modeliams talpa `10` paprastai reiškia 10 000 TPM, o ne 10 TPM. Sumažinus šį spartos limitą, vieno žetono kaina nesumažėja
+3. **Naudokite azd down**: ištrinkite laikinus išteklius, kai aktyviai nekuriate (tai nėra išteklių atlaisvinimas)
+4. **Spartinkite atsakymus**: pakartotinėms užklausoms įdiekite „Redis“ spartinančiąją atmintinę
+5. **Naudokite užklausų inžineriją**: sumažinkite žetonų naudojimą kurdami efektyvias užklausas
 
 ```bash
 # Development configuration
@@ -842,22 +927,22 @@ azd provision
 </details>
 
 <details>
-<summary><strong>Kuo skiriasi Microsoft Foundry Models nuo OpenAI API?</strong></summary>
+<summary><strong>Kuo skiriasi „Microsoft Foundry Models“ ir „OpenAI API“?</strong></summary>
 
-**Microsoft Foundry Models**:
-- Įmonių saugumas ir atitiktis
-- Privataus tinklo integracija
+**„Microsoft Foundry Models“**:
+- Įmonėms skirta sauga ir atitiktis reikalavimams
+- Integravimas į privatų tinklą
 - SLA garantijos
-- Valdomos tapatybės autentifikacija
-- Galimi didesni kvotos limitai
+- Autentifikavimas naudojant valdomąją tapatybę
+- Galimos didesnės kvotos
 
-**OpenAI API**: Atkiras tiekėjas/API su savo modelių prieinamumu, kainodara, autentifikacija ir įmonių ryšio galimybėmis. Lyginkite dabartines pasiūlas, o ne manykite, kad tai tik viešasis internetas ar kad visada pirmieji išleidžia modelius.
+**„OpenAI API“**: atskiro teikėjo / API pasiūlymas su savo modelių prieinamumu, kainodara, autentifikavimu ir įmonių ryšio galimybėmis. Palyginkite dabartinius pasiūlymus, o ne manykite, kad jis pasiekiamas tik per viešąjį internetą arba kad jame modeliai visada pateikiami pirmiausia.
 
-Pasirinkite pagal savo organizacijos poreikius; šio kurso pavyzdžiai su Azure specifine valdoma tapatybe ir privataus ryšio nustatymais taikomi Azure talpinamoms paslaugoms, ne kiekvienam modeliui/tiekėjui „Foundry“ kataloge.
+Rinkitės pagal savo organizacijos poreikius; šiame kurse pateikti „Azure“ valdomosios tapatybės ir privataus saito pavyzdžiai taikomi „Azure“ priglobtoms paslaugoms, bet ne kiekvienam „Foundry“ katalogo modeliui / teikėjui.
 </details>
 
 <details>
-<summary><strong>Kaip elgtis su Microsoft Foundry Models kvotos viršijimo klaidomis?</strong></summary>
+<summary><strong>Kaip spręsti „Microsoft Foundry Models“ kvotos viršijimo klaidas?</strong></summary>
 
 ```bash
 # Check current quota
@@ -879,9 +964,9 @@ azd provision
 </details>
 
 <details>
-<summary><strong>Ar galiu naudoti savo duomenis su Microsoft Foundry Models?</strong></summary>
+<summary><strong>Ar galiu naudoti savo duomenis su „Microsoft Foundry Models“?</strong></summary>
 
-Taip! Naudokite **Azure AI Search** RAG (Retrieval Augmented Generation) tikslu:
+Taip! RAG (paieška papildyto generavimo) naudokite **Azure AI Search**:
 
 ```yaml
 # azure.yaml
@@ -895,18 +980,18 @@ services:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
-Žr. [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) šabloną.
+Žr. šabloną [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo).
 </details>
 
 <details>
-<summary><strong>Kaip užtikrinti AI modelio galinių taškų saugumą?</strong></summary>
+<summary><strong>Kaip apsaugoti DI modelių galinius punktus?</strong></summary>
 
 **Geriausios praktikos**:
-1. Naudokite valdoma tapatybę (be API raktų)
-2. Įgalinkite privačius galinius taškus
-3. Konfigūruokite tinklo saugumo grupes
-4. Įgyvendinkite dažnio ribojimą
-5. Naudokite Azure Key Vault konfidencialiems duomenims
+1. Naudokite valdomą tapatybę (be API raktų)
+2. Įjunkite privačius galinius punktus
+3. Konfigūruokite tinklo saugos grupes
+4. Įdiekite užklausų dažnio ribojimą
+5. Naudokite „Azure Key Vault“ slaptoms reikšmėms
 
 ```bicep
 // Managed Identity authentication
@@ -928,21 +1013,21 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 
 ## Bendruomenė ir palaikymas
 
-- **Microsoft Foundry Discord**: [#Azure kanalas](https://discord.gg/microsoft-azure)
-- **AZD GitHub**: [Klausimai ir diskusijos](https://github.com/Azure/azure-dev)
-- **Microsoft Learn**: [Oficiali dokumentacija](https://learn.microsoft.com/azure/ai-studio/)
-- **Agentų įgūdžiai**: [Microsoft Foundry įgūdis skills.sh](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - Įdiekite Azure + Foundry agentų įgūdžius redaktoriuje su `npx skills add microsoft/github-copilot-for-azure`
+- **„Microsoft Foundry“ „Discord“**: [#Azure kanalas](https://discord.gg/microsoft-azure)
+- **AZD „GitHub“**: [Problemos ir diskusijos](https://github.com/Azure/azure-dev)
+- **„Microsoft Learn“**: [Oficiali dokumentacija](https://learn.microsoft.com/azure/ai-studio/)
+- **Agento įgūdžiai**: [„Microsoft Foundry“ įgūdis svetainėje skills.sh](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - Įdiekite „Azure“ ir „Foundry“ agento įgūdžius savo redaktoriuje naudodami `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Skyrių navigacija:**
+**Skyriaus naršymas:**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
-- **📖 Esamas skyrius**: 2 skyrius - AI-pirmoji kūrimo tvarka
-- **⬅️ Ankstesnis skyrius**: [1 skyrius: Jūsų pirmas projektas](../chapter-01-foundation/first-project.md)
-- **➡️ Sekantis**: [AI agentai](agents.md)
+- **📖 Dabartinis skyrius**: 2 skyrius – DI pirmiausia grindžiamas kūrimas
+- **⬅️ Ankstesnis skyrius**: [1 skyrius: Jūsų pirmasis projektas](../chapter-01-foundation/first-project.md)
+- **➡️ Kitas**: [DI agentai](agents.md)
 - **🚀 Kitas skyrius**: [3 skyrius: Konfigūracija](../chapter-03-configuration/configuration.md)
 
-**Reikia pagalbos?** Prisijunkite prie mūsų bendruomenės diskusijų arba atidarykite klausimą saugykloje. Azure AI + AZD bendruomenė pasiruošusi padėti jums sėkmingai!
+**Reikia pagalbos?** Prisijunkite prie mūsų bendruomenės diskusijų arba pateikite problemą saugykloje. „Azure AI“ ir AZD bendruomenė pasirengusi padėti jums pasiekti sėkmę!
 
 ---
 

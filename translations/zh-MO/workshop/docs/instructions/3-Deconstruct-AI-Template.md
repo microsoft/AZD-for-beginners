@@ -1,6 +1,7 @@
 # 3. 解析範本
 
-!!! tip "在本模組結束時，您將能夠"
+> [!TIP]
+> **完成本模組後，您將能夠：**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

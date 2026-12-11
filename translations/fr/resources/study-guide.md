@@ -1,309 +1,315 @@
-# Guide d'étude - Objectifs d'apprentissage complets
+# Guide d’étude - Objectifs d’apprentissage complets
 
-**Navigation du parcours d'apprentissage**
-- **📚 Accueil du cours**: [AZD pour débutants](../README.md)
-- **📖 Commencer à apprendre**: [Chapitre 1 : Fondations et démarrage rapide](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Suivi des progrès**: [Achèvement du cours](../README.md#-course-completion--certification)
+**Navigation du parcours d’apprentissage**
+- **📚 Accueil du cours** : [AZD pour les débutants](../README.md)
+- **📖 Commencer l’apprentissage** : [Chapitre 1 : Fondements et démarrage rapide](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Suivi de la progression** : [Achèvement du cours](../README.md#-course-completion--certification)
 
 ## Introduction
 
-Ce guide d'étude complet fournit des objectifs d'apprentissage structurés, des concepts clés, des exercices pratiques et des supports d'évaluation pour vous aider à maîtriser Azure Developer CLI (azd). Utilisez ce guide pour suivre vos progrès et vous assurer d'avoir couvert tous les sujets essentiels.
+Ce guide d’étude complet propose des objectifs d’apprentissage structurés, des concepts clés, des exercices pratiques et du matériel d’évaluation pour vous aider à maîtriser Azure Developer CLI (azd). Utilisez ce guide pour suivre votre progression et vous assurer d’avoir abordé tous les sujets essentiels.
 
-## Objectifs d'apprentissage
+## Objectifs d’apprentissage
 
-En complétant ce guide d'étude, vous allez :
-- Maîtriser tous les concepts fondamentaux et avancés d'Azure Developer CLI
-- Développer des compétences pratiques pour déployer et gérer des applications Azure
-- Acquérir de la confiance pour résoudre les problèmes et optimiser les déploiements
+En terminant ce guide d’étude, vous pourrez :
+- Maîtriser tous les concepts fondamentaux et avancés d’Azure Developer CLI
+- Développer des compétences pratiques en déploiement et en gestion d’applications Azure
+- Acquérir de l’assurance dans le dépannage et l’optimisation des déploiements
 - Comprendre les pratiques de déploiement prêtes pour la production et les considérations de sécurité
 
-## Résultats d'apprentissage
+## Résultats d’apprentissage
 
-Après avoir terminé toutes les sections de ce guide d'étude, vous serez capable de :
-- Concevoir, déployer et gérer des architectures d'application complètes en utilisant azd
-- Mettre en œuvre des stratégies complètes de surveillance, de sécurité et d'optimisation des coûts
+Après avoir terminé toutes les sections de ce guide d’étude, vous serez en mesure de :
+- Concevoir, déployer et gérer des architectures d’application complètes à l’aide d’azd
+- Mettre en œuvre des stratégies complètes de surveillance, de sécurité et d’optimisation des coûts
 - Résoudre de manière autonome des problèmes de déploiement complexes
-- Créer des templates personnalisés et contribuer à la communauté azd
+- Créer des modèles personnalisés et contribuer à la communauté azd
 
-## Structure d'apprentissage en 8 chapitres
+## Structure d’apprentissage en 8 chapitres
 
-### Chapitre 1 : Fondations et démarrage rapide (Semaine 1)
-**Durée**: 30-45 minutes | **Complexité**: ⭐
+### Chapitre 1 : Fondements et démarrage rapide (semaine 1)
+**Durée** : 30 à 45 minutes | **Complexité** : ⭐
 
-#### Objectifs d'apprentissage
-- Comprendre les concepts de base et la terminologie d'Azure Developer CLI
-- Installer et configurer avec succès AZD sur votre plateforme de développement
-- Déployer votre première application en utilisant un template existant
-- Naviguer efficacement dans l'interface en ligne de commande AZD
+#### Objectifs d’apprentissage
+- Comprendre les concepts fondamentaux et la terminologie d’Azure Developer CLI
+- Installer et configurer correctement AZD sur votre plateforme de développement
+- Déployer votre première application à l’aide d’un modèle existant
+- Utiliser efficacement l’interface de ligne de commande AZD
 
 #### Concepts clés à maîtriser
-- Structure et composants d'un projet AZD (azure.yaml, infra/, src/)
-- Flux de déploiement basés sur des templates
-- Principes de base de la configuration des environnements
+- Structure et composants d’un projet AZD (azure.yaml, infra/, src/)
+- Flux de travail de déploiement basés sur des modèles
+- Principes de base de la configuration d’environnement
 - Gestion des groupes de ressources et des abonnements
 
 #### Exercices pratiques
-1. **Vérification de l'installation**: Installer AZD et vérifier avec `azd version`
-2. **Premier déploiement**: Déployer avec succès le template todo-nodejs-mongo
-3. **Configuration de l'environnement**: Configurer vos premières variables d'environnement
-4. **Exploration des ressources**: Parcourir les ressources déployées dans le Portail Azure
+1. **Vérification de l’installation** : Installez AZD et vérifiez l’installation avec `azd version`
+2. **Premier déploiement** : Déployez correctement le modèle todo-nodejs-mongo
+3. **Configuration de l’environnement** : Configurez vos premières variables d’environnement
+4. **Exploration des ressources** : Parcourez les ressources déployées dans le portail Azure
 
-#### Questions d'évaluation
-- Quels sont les composants principaux d'un projet AZD ?
-- Comment initialiser un nouveau projet à partir d'un template ?
+#### Questions d’évaluation
+- Quels sont les composants fondamentaux d’un projet AZD ?
+- Comment initialiser un nouveau projet à partir d’un modèle ?
 - Quelle est la différence entre `azd up` et `azd deploy` ?
 - Comment gérer plusieurs environnements avec AZD ?
 
 ---
 
-### Chapitre 2 : Développement axé IA (Semaine 2)
-**Durée**: 1-2 heures | **Complexité**: ⭐⭐
+### Chapitre 2 : Développement axé sur l’IA (semaine 2)
+**Durée** : 4 à 5 heures, atelier compris | **Complexité** : ⭐⭐
 
-#### Objectifs d'apprentissage
+#### Objectifs d’apprentissage
 - Intégrer les services Microsoft Foundry aux flux de travail AZD
-- Déployer et configurer des applications enrichies par l'IA
-- Comprendre les schémas d'implémentation RAG (Retrieval-Augmented Generation)
-- Gérer les déploiements et la montée en charge des modèles d'IA
+- Utiliser le bundle GA `microsoft.foundry` avec AZD 1.37.0+ pour le développement d’agents hébergés
+- Déployer et configurer des applications optimisées par l’IA
+- Comprendre les modèles d’implémentation RAG (génération augmentée par récupération)
+- Gérer les déploiements de modèles d’IA et leur mise à l’échelle
 
 #### Concepts clés à maîtriser
 - Intégration du service Microsoft Foundry Models et gestion des API
-- Configuration d'AI Search et indexation vectorielle
-- Stratégies de déploiement des modèles et planification de capacité
-- Surveillance des applications IA et optimisation des performances
+- Configuration d’AI Search et indexation vectorielle
+- Stratégies de déploiement de modèles et planification de la capacité
+- Surveillance des applications d’IA et optimisation des performances
+- Local Agent Inspector par rapport aux traces cloud, au déploiement du code source et aux ressources d’évaluation sous contrôle de version
 
 #### Exercices pratiques
-1. **Déploiement d'un chat IA**: Déployer le template azure-search-openai-demo
-2. **Implémentation RAG**: Configurer l'indexation et la récupération de documents
-3. **Configuration des modèles**: Mettre en place plusieurs modèles d'IA à des fins différentes
-4. **Surveillance IA**: Implémenter Application Insights pour les charges de travail IA
+1. **Déploiement d’un agent conversationnel IA** : Déployez le modèle azure-search-openai-demo
+2. **Implémentation de RAG** : Configurez l’indexation et la récupération de documents
+3. **Configuration des modèles** : Configurez plusieurs modèles d’IA à des fins différentes
+4. **Surveillance de l’IA** : Implémentez Application Insights pour les charges de travail d’IA
+5. **Agent hébergé GA** : Suivez le [guide pas à pas sur les agents hébergés](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ; comparez les réponses locales et cloud, examinez un résultat d’évaluation et vérifiez qui est responsable du nettoyage
 
-#### Questions d'évaluation
-- Comment configure-t-on les services Microsoft Foundry Models dans un template AZD ?
-- Quels sont les composants clés d'une architecture RAG ?
-- Comment gérer la capacité et la montée en charge des modèles d'IA ?
-- Quelles métriques de surveillance sont importantes pour les applications IA ?
+#### Questions d’évaluation
+- Comment configurer les services Microsoft Foundry Models dans un modèle AZD ?
+- Quels sont les composants clés d’une architecture RAG ?
+- Comment gérer la capacité et la mise à l’échelle des modèles d’IA ?
+- Quelles métriques de surveillance sont importantes pour les applications d’IA ?
+- Quelles extensions sont incluses dans `microsoft.foundry`, et pourquoi les évaluations sont-elles installées séparément ?
+- Pourquoi les tests d’agents locaux entraînent-ils quand même des frais liés aux modèles Azure ?
+- Que laisse derrière lui `azd down` lorsque vous réutilisez un projet Foundry existant ?
 
 ---
 
-### Chapitre 3 : Configuration et authentification (Semaine 3)
-**Durée**: 45-60 minutes | **Complexité**: ⭐⭐
+### Chapitre 3 : Configuration et authentification (semaine 3)
+**Durée** : 45 à 60 minutes | **Complexité** : ⭐⭐
 
-#### Objectifs d'apprentissage
+#### Objectifs d’apprentissage
 - Maîtriser les stratégies de configuration et de gestion des environnements
-- Mettre en œuvre des schémas d'authentification sécurisés et l'identité managée
-- Organiser les ressources avec des conventions de nommage appropriées
+- Mettre en œuvre des modèles d’authentification sécurisés et des identités managées
+- Organiser les ressources selon des conventions de nommage appropriées
 - Configurer des déploiements multi-environnements (dev, staging, prod)
 
 #### Concepts clés à maîtriser
-- Hiérarchie des environnements et précédence de configuration
+- Hiérarchie des environnements et priorité des configurations
 - Identité managée et authentification par principal de service
-- Intégration d'Azure Key Vault pour la gestion des secrets
-- Gestion des paramètres spécifiques aux environnements
+- Intégration de Key Vault pour la gestion des secrets
+- Gestion des paramètres propres à chaque environnement
 
 #### Exercices pratiques
-1. **Configuration multi-environnements**: Configurer les environnements dev, staging et prod
-2. **Configuration de sécurité**: Mettre en œuvre l'authentification par identité managée
-3. **Gestion des secrets**: Intégrer Azure Key Vault pour les données sensibles
-4. **Gestion des paramètres**: Créer des configurations spécifiques aux environnements
+1. **Configuration multi-environnements** : Configurez des environnements dev, staging et prod
+2. **Configuration de la sécurité** : Implémentez l’authentification par identité managée
+3. **Gestion des secrets** : Intégrez Azure Key Vault pour les données sensibles
+4. **Gestion des paramètres** : Créez des configurations propres à chaque environnement
 
-#### Questions d'évaluation
-- Comment configure-t-on différents environnements avec AZD ?
-- Quels sont les avantages d'utiliser une identité managée plutôt que des principals de service ?
-- Comment gérer de manière sécurisée les secrets d'application ?
+#### Questions d’évaluation
+- Comment configurer différents environnements avec AZD ?
+- Quels sont les avantages d’utiliser une identité managée plutôt que des principaux de service ?
+- Comment gérer les secrets d’application de manière sécurisée ?
 - Quelle est la hiérarchie de configuration dans AZD ?
 
 ---
 
-### Chapitre 4 : Infrastructure as Code et déploiement (Semaine 4-5)
-**Durée**: 1-1.5 heures | **Complexité**: ⭐⭐⭐
+### Chapitre 4 : Infrastructure en tant que code et déploiement (semaines 4 à 5)
+**Durée** : 1 à 1,5 heure | **Complexité** : ⭐⭐⭐
 
-#### Objectifs d'apprentissage
-- Créer et personnaliser des templates d'infrastructure Bicep
-- Mettre en œuvre des schémas de déploiement et workflows avancés
-- Comprendre les stratégies de provisioning des ressources
-- Concevoir des architectures multi-services évolutives
+#### Objectifs d’apprentissage
+- Créer et personnaliser des modèles d’infrastructure Bicep
+- Mettre en œuvre des modèles et des flux de travail de déploiement avancés
+- Comprendre les stratégies de provisionnement des ressources
+- Concevoir des architectures évolutives à plusieurs services
 
-- Déployer des applications conteneurisées en utilisant Azure Container Apps et AZD
+- Déployer des applications conteneurisées à l’aide d’Azure Container Apps et d’AZD
 
 
 #### Concepts clés à maîtriser
-- Structure des templates Bicep et bonnes pratiques
-- Dépendances entre ressources et ordonnancement des déploiements
-- Fichiers de paramètres et modularité des templates
-- Hooks personnalisés et automatisation des déploiements
-- Schémas de déploiement d'applications conteneurisées (démarrage rapide, production, microservices)
+- Structure des modèles Bicep et bonnes pratiques
+- Dépendances entre ressources et ordre de déploiement
+- Fichiers de paramètres et modularité des modèles
+- Hooks personnalisés et automatisation du déploiement
+- Modèles de déploiement d’applications conteneurisées (démarrage rapide, production, microservices)
 
 #### Exercices pratiques
-1. **Création de template personnalisé**: Construire un template d'application multi-service
-2. **Maîtrise de Bicep**: Créer des composants d'infrastructure modulaires et réutilisables
-3. **Automatisation des déploiements**: Implémenter des hooks pré/post déploiement
-4. **Conception d'architecture**: Déployer une architecture microservices complexe
-5. **Déploiement d'applications conteneurisées**: Déployer les exemples [Simple Flask API](../../../examples/container-app/simple-flask-api) et [Microservices Architecture](../../../examples/container-app/microservices) en utilisant AZD
+1. **Création d’un modèle personnalisé** : Créez un modèle d’application à plusieurs services
+2. **Maîtrise de Bicep** : Créez des composants d’infrastructure modulaires et réutilisables
+3. **Automatisation du déploiement** : Implémentez des hooks avant et après déploiement
+4. **Conception de l’architecture** : Déployez une architecture complexe de microservices
+5. **Déploiement d’applications conteneurisées** : Déployez les exemples [API Flask simple](../../../examples/container-app/simple-flask-api) et [Architecture de microservices](../../../examples/container-app/microservices) à l’aide d’AZD
 
-#### Questions d'évaluation
-- Comment créer des templates Bicep personnalisés pour AZD ?
-- Quelles sont les bonnes pratiques pour organiser le code d'infrastructure ?
-- Comment gérer les dépendances entre ressources dans les templates ?
-- Quels schémas de déploiement supportent les mises à jour sans interruption ?
+#### Questions d’évaluation
+- Comment créer des modèles Bicep personnalisés pour AZD ?
+- Quelles sont les bonnes pratiques pour organiser le code d’infrastructure ?
+- Comment gérer les dépendances entre ressources dans les modèles ?
+- Quels modèles de déploiement permettent des mises à jour sans interruption de service ?
 
 ---
 
-### Chapitre 5 : Solutions IA multi-agents (Semaine 6-7)
-**Durée**: 2-3 heures | **Complexité**: ⭐⭐⭐⭐
+### Chapitre 5 : Solutions d’IA multi-agents (semaines 6 à 7)
+**Durée** : 2 à 3 heures | **Complexité** : ⭐⭐⭐⭐
 
-#### Objectifs d'apprentissage
-- Concevoir et implémenter des architectures IA multi-agents
+#### Objectifs d’apprentissage
+- Concevoir et mettre en œuvre des architectures d’IA multi-agents
 - Orchestrer la coordination et la communication entre agents
-- Déployer des solutions IA prêtes pour la production avec surveillance
-- Comprendre la spécialisation des agents et les schémas de workflows
-- Intégrer des microservices conteneurisés dans des solutions multi-agents
+- Déployer des solutions d’IA prêtes pour la production avec surveillance
+- Comprendre la spécialisation des agents et les modèles de flux de travail
+- Intégrer des microservices conteneurisés dans le cadre de solutions multi-agents
 
 #### Concepts clés à maîtriser
-- Schémas d'architecture multi-agents et principes de conception
+- Modèles d’architecture multi-agents et principes de conception
 - Protocoles de communication entre agents et flux de données
-- Stratégies d'équilibrage de charge et de montée en charge pour les agents IA
-- Surveillance en production pour les systèmes multi-agents
-- Communication service-à-service dans des environnements conteneurisés
+- Équilibrage de charge et stratégies de mise à l’échelle pour les agents d’IA
+- Surveillance en production des systèmes multi-agents
+- Communication entre services dans des environnements conteneurisés
 
 #### Exercices pratiques
-1. **Déploiement solution retail**: Déployer le scénario complet retail multi-agents
-2. **Personnalisation des agents**: Modifier les comportements des agents Customer et Inventory
-3. **Mise à l'échelle de l'architecture**: Implémenter l'équilibrage de charge et l'auto-scaling
-4. **Surveillance en production**: Mettre en place une surveillance et des alertes complètes
-5. **Intégration microservices**: Étendre l'exemple [Microservices Architecture](../../../examples/container-app/microservices) pour supporter des workflows basés sur des agents
+1. **Analyse de l’architecture de vente au détail** : Analysez le modèle d’architecture de vente au détail et déterminez quels composants de l’application doivent être implémentés avant le déploiement
+2. **Personnalisation des agents** : Modifiez le comportement des agents Customer et Inventory
+3. **Mise à l’échelle de l’architecture** : Implémentez l’équilibrage de charge et la mise à l’échelle automatique
+4. **Surveillance en production** : Configurez une surveillance et des alertes complètes
+5. **Intégration de microservices** : Étendez l’exemple [Architecture de microservices](../../../examples/container-app/microservices) pour prendre en charge des flux de travail basés sur des agents
 
-#### Questions d'évaluation
-- Comment concevoir des schémas de communication efficaces entre agents ?
-- Quelles sont les considérations clés pour la montée en charge des charges de travail d'agents IA ?
-- Comment surveiller et déboguer des systèmes IA multi-agents ?
-- Quels schémas de production assurent la fiabilité des agents IA ?
+#### Questions d’évaluation
+- Comment concevoir des modèles efficaces de communication entre agents ?
+- Quelles sont les considérations clés pour mettre à l’échelle les charges de travail d’agents d’IA ?
+- Comment surveiller et déboguer des systèmes d’IA multi-agents ?
+- Quels modèles de production garantissent la fiabilité des agents d’IA ?
 
 ---
 
-### Chapitre 6 : Validation et planification pré-déploiement (Semaine 8)
-**Durée**: 1 heure | **Complexité**: ⭐⭐
+### Chapitre 6 : Validation et planification avant déploiement (semaine 8)
+**Durée** : 1 heure | **Complexité** : ⭐⭐
 
-#### Objectifs d'apprentissage
-- Réaliser une planification de capacité et une validation complètes des ressources
-- Choisir des SKUs Azure optimales pour la rentabilité
-- Mettre en œuvre des vérifications et validations automatisées pré-vol
-- Planifier les déploiements avec des stratégies d'optimisation des coûts
+#### Objectifs d’apprentissage
+- Effectuer une planification complète de la capacité et une validation des ressources
+- Choisir les références SKU Azure optimales pour maîtriser les coûts
+- Mettre en œuvre des vérifications préalables et une validation automatisées
+- Planifier les déploiements en appliquant des stratégies d’optimisation des coûts
 
 #### Concepts clés à maîtriser
-- Quotas de ressources Azure et limitations de capacité
-- Critères de sélection des SKUs et optimisation des coûts
-- Scripts de validation automatisée et tests
-- Planification de déploiement et évaluation des risques
+- Quotas de ressources Azure et limites de capacité
+- Critères de sélection des SKU et optimisation des coûts
+- Scripts de validation automatisés et tests
+- Planification du déploiement et évaluation des risques
 
 #### Exercices pratiques
-1. **Analyse de capacité**: Analyser les besoins en ressources de vos applications
-2. **Optimisation des SKUs**: Comparer et sélectionner des niveaux de service économes
-3. **Automatisation de la validation**: Implémenter des scripts de vérification pré-déploiement
-4. **Planification des coûts**: Créer des estimations de coûts de déploiement et des budgets
+1. **Analyse de capacité** : Analysez les besoins en ressources de vos applications
+2. **Optimisation des SKU** : Comparez et choisissez des niveaux de service économiques
+3. **Automatisation de la validation** : Implémentez des scripts de vérification avant déploiement
+4. **Planification des coûts** : Établissez des estimations de coûts et des budgets de déploiement
 
-#### Questions d'évaluation
-- Comment valider la capacité Azure avant un déploiement ?
-- Quels facteurs influencent les décisions de sélection des SKUs ?
-- Comment automatiser la validation pré-déploiement ?
-- Quelles stratégies aident à optimiser les coûts de déploiement ?
+#### Questions d’évaluation
+- Comment valider la capacité Azure avant le déploiement ?
+- Quels facteurs influencent les décisions de sélection des SKU ?
+- Comment automatiser la validation avant déploiement ?
+- Quelles stratégies permettent d’optimiser les coûts de déploiement ?
 
 ---
 
-### Chapitre 7 : Dépannage et débogage (Semaine 9)
-**Durée**: 1-1.5 heures | **Complexité**: ⭐⭐
+### Chapitre 7 : Dépannage et débogage (semaine 9)
+**Durée** : 1 à 1,5 heure | **Complexité** : ⭐⭐
 
-#### Objectifs d'apprentissage
-- Développer des approches systématiques de débogage pour les déploiements AZD
+#### Objectifs d’apprentissage
+- Développer des méthodes systématiques de débogage pour les déploiements AZD
 - Résoudre les problèmes courants de déploiement et de configuration
-- Déboguer les problèmes spécifiques à l'IA et les problèmes de performance
-- Mettre en place la surveillance et les alertes pour une détection proactive des problèmes
+- Déboguer les problèmes propres à l’IA et les problèmes de performances
+- Mettre en œuvre la surveillance et les alertes pour détecter les problèmes de façon proactive
 
 #### Concepts clés à maîtriser
 - Techniques de diagnostic et stratégies de journalisation
-- Schémas d'échec courants et leurs solutions
-- Surveillance de la performance et optimisation
-- Procédures d'intervention et de récupération des incidents
+- Modèles de défaillance courants et solutions correspondantes
+- Surveillance et optimisation des performances
+- Procédures de réponse aux incidents et de récupération
 
 #### Exercices pratiques
-1. **Compétences de diagnostic**: S'exercer avec des déploiements volontairement cassés
-2. **Analyse des logs**: Utiliser Azure Monitor et Application Insights efficacement
-3. **Optimisation des performances**: Optimiser les applications lentes
-4. **Procédures de récupération**: Mettre en œuvre des sauvegardes et la reprise après sinistre
+1. **Compétences de diagnostic** : Entraînez-vous avec des déploiements volontairement défectueux
+2. **Analyse des journaux** : Utilisez efficacement Azure Monitor et Application Insights
+3. **Optimisation des performances** : Optimisez les applications lentes
+4. **Procédures de récupération** : Mettez en œuvre des procédures de sauvegarde et de reprise après sinistre
 
-#### Questions d'évaluation
+#### Questions d’évaluation
 - Quelles sont les défaillances de déploiement AZD les plus courantes ?
-- Comment déboguer les problèmes d'authentification et d'autorisations ?
+- Comment déboguer les problèmes d’authentification et d’autorisations ?
 - Quelles stratégies de surveillance aident à prévenir les problèmes en production ?
 - Comment optimiser les performances des applications dans Azure ?
 
 ---
 
-### Chapitre 8 : Patterns de production et d'entreprise (Semaine 10-11)
-**Durée**: 2-3 heures | **Complexité**: ⭐⭐⭐⭐
+### Chapitre 8 : Modèles de production et d’entreprise (semaines 10 à 11)
+**Durée** : 2 à 3 heures | **Complexité** : ⭐⭐⭐⭐
 
-#### Objectifs d'apprentissage
+#### Objectifs d’apprentissage
 - Mettre en œuvre des stratégies de déploiement de niveau entreprise
-- Concevoir des schémas de sécurité et des cadres de conformité
-- Établir la surveillance, la gouvernance et la gestion des coûts
-- Créer des pipelines CI/CD évolutifs avec intégration AZD
-- Appliquer les bonnes pratiques pour les déploiements d'applications conteneurisées en production (sécurité, surveillance, coût, CI/CD)
+- Concevoir des modèles de sécurité et des cadres de conformité
+- Mettre en place la surveillance, la gouvernance et la gestion des coûts
+- Créer des pipelines CI/CD évolutifs intégrant AZD
+- Appliquer les bonnes pratiques pour les déploiements d’applications conteneurisées en production (sécurité, surveillance, coûts, CI/CD)
 
 #### Concepts clés à maîtriser
-- Exigences de sécurité et de conformité pour l'entreprise
-- Cadres de gouvernance et mise en œuvre des politiques
+- Exigences de sécurité et de conformité des entreprises
+- Cadres de gouvernance et mise en œuvre des stratégies
 - Surveillance avancée et gestion des coûts
 - Intégration CI/CD et pipelines de déploiement automatisés
-- Stratégies de déploiement blue-green et canary pour les charges conteneurisées
+- Stratégies de déploiement bleu-vert et canari pour les charges de travail conteneurisées
 
 #### Exercices pratiques
-1. **Sécurité entreprise**: Mettre en œuvre des schémas de sécurité complets
-2. **Cadre de gouvernance**: Configurer Azure Policy et la gestion des ressources
-3. **Surveillance avancée**: Créer des tableaux de bord et des alertes automatisées
-4. **Intégration CI/CD**: Construire des pipelines de déploiement automatisés
-5. **Applications conteneurisées en production**: Appliquer la sécurité, la surveillance et l'optimisation des coûts à l'exemple [Microservices Architecture](../../../examples/container-app/microservices)
+1. **Sécurité d’entreprise** : Mettez en œuvre des modèles de sécurité complets
+2. **Cadre de gouvernance** : Configurez Azure Policy et la gestion des ressources
+3. **Surveillance avancée** : Créez des tableaux de bord et des alertes automatisées
+4. **Intégration CI/CD** : Créez des pipelines de déploiement automatisés
+5. **Applications conteneurisées en production** : Appliquez des mesures de sécurité, de surveillance et d’optimisation des coûts à l’exemple [Architecture de microservices](../../../examples/container-app/microservices)
 
-#### Questions d'évaluation
-- Comment implémenter la sécurité d'entreprise dans les déploiements AZD ?
-- Quels schémas de gouvernance assurent la conformité et le contrôle des coûts ?
-- Comment concevoir une surveillance évolutive pour les systèmes en production ?
-- Quels schémas CI/CD fonctionnent le mieux avec les workflows AZD ?
+#### Questions d’évaluation
+- Comment mettre en œuvre la sécurité d’entreprise dans les déploiements AZD ?
+- Quels modèles de gouvernance garantissent la conformité et la maîtrise des coûts ?
+- Comment concevoir une surveillance évolutive pour les systèmes de production ?
+- Quels modèles CI/CD fonctionnent le mieux avec les flux de travail AZD ?
 
-#### Objectifs d'apprentissage
-- Comprendre les fondamentaux et les concepts clés d'Azure Developer CLI
-- Installer et configurer avec succès azd sur votre environnement de développement
-- Réaliser votre premier déploiement en utilisant un template existant
-- Naviguer dans la structure du projet azd et comprendre les composants clés
+#### Objectifs d’apprentissage
+- Comprendre les principes fondamentaux et les concepts clés d’Azure Developer CLI
+- Installer et configurer correctement azd dans votre environnement de développement
+- Effectuer votre premier déploiement à l’aide d’un modèle existant
+- Parcourir la structure d’un projet azd et comprendre ses composants clés
 
 #### Concepts clés à maîtriser
-- Templates, environnements et services
-- Structure de configuration azure.yaml
-- Commandes de base azd (init, up, down, deploy)
-- Principes d'Infrastructure as Code
+- Modèles, environnements et services
+- Structure de configuration de azure.yaml
+- Commandes azd de base (init, up, down, deploy)
+- Principes de l’infrastructure en tant que code
 - Authentification et autorisation Azure
 
 #### Exercices pratiques
 
-**Exercice 1.1: Installation et configuration**
-```bash
-# Complétez ces tâches:
+**Exercice 1.1 : Installation et configuration**
+```text
+# Complete these tasks:
 1. Install azd using your preferred method
-2. Install Azure CLI and authenticate
+2. Install Azure CLI only for exercises or template hooks that explicitly use `az`; authenticate AZD independently
 3. Verify installation with: azd version
 4. Test connectivity with: azd auth login
 5. Explore available templates: azd template list
 ```
 
-**Exercice 1.2: Premier déploiement**
-```bash
-# Déployer une application web simple:
-1. Initialize project: azd init --template todo-nodejs-mongo
+**Exercice 1.2 : Premier déploiement**
+```text
+# Deploy a simple web application:
+1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
 2. Review project structure and configuration files
 3. Deploy to Azure: azd up
 4. Test the deployed application
 5. Clean up resources: azd down
 ```
 
-**Exercice 1.3: Analyse de la structure du projet**
+**Exercice 1.3 : Analyse de la structure du projet**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -312,18 +318,18 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Questions d'auto-évaluation
-1. Quels sont les trois concepts clés de l'architecture azd ?
-2. Quel est le but du fichier azure.yaml ?
+#### Questions d’autoévaluation
+1. Quels sont les trois concepts fondamentaux de l’architecture azd ?
+2. À quoi sert le fichier azure.yaml ?
 3. Comment les environnements aident-ils à gérer différentes cibles de déploiement ?
-4. Quelles méthodes d'authentification peuvent être utilisées avec azd ?
+4. Quelles méthodes d’authentification peut-on utiliser avec azd ?
 5. Que se passe-t-il lorsque vous exécutez `azd up` pour la première fois ?
 
 ---
 
-## Cadre de suivi des progrès et d'évaluation
-```bash
-# Créer et configurer plusieurs environnements :
+## Suivi de la progression et cadre d’évaluation
+```text
+# Create and configure multiple environments:
 1. Create development environment: azd env new development
 2. Create staging environment: azd env new staging
 3. Create production environment: azd env new production
@@ -331,8 +337,8 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Exercice 2.2: Configuration avancée**
-```yaml
+**Exercice 2.2 : Configuration avancée**
+```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
 2. Pre and post deployment hooks
@@ -340,41 +346,41 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Exercice 2.3: Configuration de la sécurité**
-```bash
-# Mettre en œuvre les meilleures pratiques de sécurité :
+**Exercice 2.3 : Configuration de la sécurité**
+```text
+# Implement security best practices:
 1. Configure managed identity for service authentication
 2. Set up Azure Key Vault for secrets management
 3. Implement least-privilege access controls
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Questions d'auto-évaluation
-1. Comment azd gère-t-il la précédence des variables d'environnement ?
-2. Que sont les hooks de déploiement et quand devriez-vous les utiliser ?
-3. Comment configure-t-on différents SKUs pour différents environnements ?
-4. Quelles sont les implications de sécurité des différentes méthodes d'authentification ?
+#### Questions d’autoévaluation
+1. Comment azd gère-t-il la priorité des variables d’environnement ?
+2. Que sont les hooks de déploiement et quand faut-il les utiliser ?
+3. Comment configurer différentes SKU selon les environnements ?
+4. Quelles sont les implications de sécurité des différentes méthodes d’authentification ?
 5. Comment gérer les secrets et les données de configuration sensibles ?
 
-### Module 3 : Déploiement et provisioning (Semaine 4)
+### Module 3 : Déploiement et approvisionnement (semaine 4)
 
-#### Objectifs d'apprentissage
-- Maîtriser les workflows de déploiement et les bonnes pratiques
-- Comprendre Infrastructure as Code avec des templates Bicep
-- Mettre en œuvre des architectures multi-services complexes
+#### Objectifs d’apprentissage
+- Maîtriser les flux de travail de déploiement et les bonnes pratiques
+- Comprendre l’infrastructure en tant que code avec les modèles Bicep
+- Mettre en œuvre des architectures complexes à plusieurs services
 - Optimiser les performances et la fiabilité des déploiements
 
 #### Concepts clés à maîtriser
-- Structure et modules des templates Bicep
-- Dépendances entre ressources et ordonnancement
-- Stratégies de déploiement (blue-green, rolling updates)
-- Déploiements multi-régions
+- Structure et modules des modèles Bicep
+- Dépendances et ordre des ressources
+- Stratégies de déploiement (bleu-vert, mises à jour progressives)
+- Déploiements multirégionaux
 - Migrations de bases de données et gestion des données
 
 #### Exercices pratiques
 
-**Exercice 3.1: Infrastructure personnalisée**
-```bicep
+**Exercice 3.1 : Infrastructure personnalisée**
+```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
 2. Database with backup and high availability
@@ -383,9 +389,9 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Exercice 3.2: Application multi-service**
-```bash
-# Déployer une architecture de microservices:
+**Exercice 3.2 : Application multi-service**
+```text
+# Deploy a microservices architecture:
 1. Frontend web application
 2. Backend API service
 3. Database service
@@ -393,9 +399,9 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**Exercice 3.3: Intégration de base de données**
-```bash
-# Implémenter des modèles de déploiement de base de données:
+**Exercice 3.3 : Intégration de base de données**
+```text
+# Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
 2. Implement schema migrations
 3. Configure backup and recovery procedures
@@ -403,33 +409,33 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Questions d'auto-évaluation
-1. Quels sont les avantages d'utiliser Bicep plutôt que les templates ARM ?
-2. Comment gérer les migrations de bases de données dans les déploiements azd ?
-3. Quelles stratégies existent pour des déploiements sans interruption ?
-4. Comment gérer les dépendances entre services ?
-5. Quelles sont les considérations pour les déploiements multi-régions ?
+#### Questions d’autoévaluation
+1. Quels sont les avantages de Bicep par rapport aux modèles ARM ?
+2. Comment gérer les migrations de base de données dans les déploiements azd ?
+3. Quelles stratégies permettent des déploiements sans interruption ?
+4. Comment gérer les dépendances entre les services ?
+5. Quels sont les éléments à prendre en compte pour les déploiements multirégionaux ?
 
-### Module 4 : Validation pré-déploiement (Semaine 5)
+### Module 4 : Validation avant déploiement (semaine 5)
 
-#### Objectifs d'apprentissage
-- Mettre en place des vérifications complètes avant le déploiement
-- Maîtriser la planification de capacité et la validation des ressources
-- Comprendre la sélection des SKU et l'optimisation des coûts
-- Construire des pipelines de validation automatisés
+#### Objectifs d’apprentissage
+- Mettre en œuvre des vérifications complètes avant le déploiement
+- Maîtriser la planification de la capacité et la validation des ressources
+- Comprendre la sélection des SKU et l’optimisation des coûts
+- Créer des pipelines de validation automatisés
 
 #### Concepts clés à maîtriser
 - Quotas et limites des ressources Azure
-- Critères de sélection des SKU et implications sur les coûts
+- Critères de sélection des SKU et incidences sur les coûts
 - Scripts et outils de validation automatisés
-- Méthodologies de planification de capacité
+- Méthodes de planification de la capacité
 - Tests de performance et optimisation
 
 #### Exercices pratiques
 
-**Exercice 4.1 : Planification de capacité**
-```bash
-# Implémenter la validation de la capacité:
+**Exercice 4.1 : Planification de la capacité**
+```text
+# Implement capacity validation:
 1. Create scripts to check Azure quotas
 2. Validate service availability in target regions
 3. Estimate resource costs for different SKUs
@@ -437,9 +443,9 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Exercice 4.2 : Validation pré-déploiement**
-```powershell
-# Construire un pipeline de validation complet :
+**Exercice 4.2 : Validation préalable**
+```text
+# Build comprehensive validation pipeline:
 1. Authentication and permissions validation
 2. Template syntax and parameter validation
 3. Resource naming and availability checks
@@ -448,8 +454,8 @@ Analyze the following components:
 ```
 
 **Exercice 4.3 : Optimisation des SKU**
-```bash
-# Optimiser les configurations des services :
+```text
+# Optimize service configurations:
 1. Compare performance characteristics of different SKUs
 2. Implement cost-effective development configurations
 3. Design high-performance production configurations
@@ -457,24 +463,24 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Questions d'auto-évaluation
-1. Quels facteurs doivent influencer les décisions de sélection des SKU ?
-2. Comment validez-vous la disponibilité des ressources Azure avant le déploiement ?
-3. Quels sont les composants clés d'un système de vérification pré-déploiement ?
-4. Comment estimez-vous et contrôlez-vous les coûts de déploiement ?
-5. Quelle surveillance est essentielle pour la planification de capacité ?
+#### Questions d’autoévaluation
+1. Quels facteurs devraient influencer les décisions de sélection des SKU ?
+2. Comment valider la disponibilité des ressources Azure avant le déploiement ?
+3. Quels sont les composants clés d’un système de vérification préalable ?
+4. Comment estimer et contrôler les coûts de déploiement ?
+5. Quelle surveillance est essentielle pour la planification de la capacité ?
 
-### Module 5 : Résolution des problèmes et débogage (Semaine 6)
+### Module 5 : Dépannage et débogage (semaine 6)
 
-#### Objectifs d'apprentissage
+#### Objectifs d’apprentissage
 - Maîtriser les méthodologies systématiques de dépannage
-- Développer une expertise dans le débogage des problèmes complexes de déploiement
-- Mettre en place une surveillance et des mécanismes d'alerte complets
+- Développer une expertise dans le débogage des problèmes de déploiement complexes
+- Mettre en œuvre une surveillance et des alertes complètes
 - Élaborer des procédures de réponse aux incidents et de récupération
 
 #### Concepts clés à maîtriser
-- Modèles courants d'échec de déploiement
-- Techniques d'analyse et de corrélation des journaux
+- Modèles courants d’échec de déploiement
+- Techniques d’analyse et de corrélation des journaux
 - Surveillance des performances et optimisation
 - Détection et réponse aux incidents de sécurité
 - Reprise après sinistre et continuité des activités
@@ -482,8 +488,8 @@ Analyze the following components:
 #### Exercices pratiques
 
 **Exercice 5.1 : Scénarios de dépannage**
-```bash
-# Entraînez-vous à résoudre des problèmes courants:
+```text
+# Practice resolving common issues:
 1. Authentication and authorization failures
 2. Resource provisioning conflicts
 3. Application startup and runtime errors
@@ -492,8 +498,8 @@ Analyze the following components:
 ```
 
 **Exercice 5.2 : Mise en œuvre de la surveillance**
-```bash
-# Mettre en place une surveillance complète :
+```text
+# Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
 2. Infrastructure monitoring with Azure Monitor
 3. Custom dashboards and alerting rules
@@ -502,8 +508,8 @@ Analyze the following components:
 ```
 
 **Exercice 5.3 : Réponse aux incidents**
-```bash
-# Mettre en place des procédures de réponse aux incidents :
+```text
+# Build incident response procedures:
 1. Create runbooks for common problems
 2. Implement automated recovery procedures
 3. Set up notification and escalation workflows
@@ -511,32 +517,32 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Questions d'auto-évaluation
-1. Quelle est l'approche systématique pour dépanner les déploiements azd ?
-2. Comment corrélez-vous les journaux entre plusieurs services et ressources ?
-3. Quelles métriques de surveillance sont les plus critiques pour la détection précoce des problèmes ?
-4. Comment implémentez-vous des procédures efficaces de reprise après sinistre ?
-5. Quels sont les composants clés d'un plan de réponse aux incidents ?
+#### Questions d’autoévaluation
+1. Quelle est l’approche systématique pour dépanner les déploiements azd ?
+2. Comment corréler les journaux entre plusieurs services et ressources ?
+3. Quelles métriques de surveillance sont les plus importantes pour détecter rapidement les problèmes ?
+4. Comment mettre en œuvre des procédures efficaces de reprise après sinistre ?
+5. Quels sont les composants clés d’un plan de réponse aux incidents ?
 
-### Module 6 : Sujets avancés et meilleures pratiques (Semaines 7-8)
+### Module 6 : Sujets avancés et bonnes pratiques (semaines 7-8)
 
-#### Objectifs d'apprentissage
+#### Objectifs d’apprentissage
 - Mettre en œuvre des modèles de déploiement de niveau entreprise
-- Maîtriser l'intégration et l'automatisation CI/CD
+- Maîtriser l’intégration CI/CD et l’automatisation
 - Développer des modèles personnalisés et contribuer à la communauté
 - Comprendre les exigences avancées en matière de sécurité et de conformité
 
 #### Concepts clés à maîtriser
-- Modèles d'intégration de pipelines CI/CD
+- Modèles d’intégration de pipelines CI/CD
 - Développement et distribution de modèles personnalisés
-- Gouvernance et conformité d'entreprise
+- Gouvernance et conformité en entreprise
 - Configurations avancées de réseau et de sécurité
 - Optimisation des performances et gestion des coûts
 
 #### Exercices pratiques
 
 **Exercice 6.1 : Intégration CI/CD**
-```yaml
+```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
 2. Azure DevOps pipeline integration
@@ -546,8 +552,8 @@ Analyze the following components:
 ```
 
 **Exercice 6.2 : Développement de modèles personnalisés**
-```bash
-# Créer et publier des modèles personnalisés :
+```text
+# Create and publish custom templates:
 1. Design template for your organization's architecture
 2. Implement parameterization and customization options
 3. Add comprehensive documentation and examples
@@ -556,8 +562,8 @@ Analyze the following components:
 ```
 
 **Exercice 6.3 : Mise en œuvre en entreprise**
-```bash
-# Mettre en œuvre des fonctionnalités de niveau entreprise :
+```text
+# Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
 2. Centralized logging and monitoring
 3. Compliance and governance controls
@@ -565,299 +571,299 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Questions d'auto-évaluation
-1. Comment intégrez-vous azd dans des workflows CI/CD existants ?
-2. Quelles sont les considérations clés pour le développement de modèles personnalisés ?
-3. Comment mettez-vous en œuvre la gouvernance et la conformité dans les déploiements azd ?
-4. Quelles sont les meilleures pratiques pour des déploiements à l'échelle de l'entreprise ?
-5. Comment contribuez-vous efficacement à la communauté azd ?
+#### Questions d’autoévaluation
+1. Comment intégrer azd aux workflows CI/CD existants ?
+2. Quels sont les principaux éléments à prendre en compte pour développer des modèles personnalisés ?
+3. Comment mettre en œuvre la gouvernance et la conformité dans les déploiements azd ?
+4. Quelles sont les bonnes pratiques pour les déploiements à l’échelle de l’entreprise ?
+5. Comment contribuer efficacement à la communauté azd ?
 
 ## Projets pratiques
 
-### Projet 1 : Site Web de portfolio personnel
-**Complexité**: Débutant  
-**Durée**: 1-2 semaines
+### Projet 1 : Site web de portfolio personnel
+**Complexité** : Débutant  
+**Durée** : 1-2 semaines
 
-Construire et déployer un site web de portfolio personnel en utilisant :
-- Hébergement de site statique sur Azure Storage
-- Configuration de domaine personnalisé
-- Intégration CDN pour des performances globales
-- Pipeline de déploiement automatisé
+Créez et déployez un site web de portfolio personnel à l’aide de :
+- L’hébergement de sites web statiques sur Azure Storage
+- La configuration d’un domaine personnalisé
+- L’intégration d’un CDN pour des performances mondiales
+- Un pipeline de déploiement automatisé
 
-**Livrables**:
-- Site fonctionnel déployé sur Azure
-- Modèle azd personnalisé pour les déploiements de portfolio
+**Livrables** :
+- Site web fonctionnel déployé sur Azure
+- Modèle azd personnalisé pour les déploiements de portfolios
 - Documentation du processus de déploiement
-- Analyse des coûts et recommandations d'optimisation
+- Analyse des coûts et recommandations d’optimisation
 
-### Projet 2 : Application de gestion de tâches
-**Complexité**: Intermédiaire  
-**Durée**: 2-3 semaines
+### Projet 2 : Application de gestion des tâches
+**Complexité** : Intermédiaire  
+**Durée** : 2-3 semaines
 
-Créer une application de gestion de tâches full-stack avec :
-- Frontend React déployé sur App Service
-- Backend API Node.js avec authentification
-- Base de données PostgreSQL avec migrations
-- Surveillance Application Insights
+Créez une application complète de gestion des tâches avec :
+- Un front-end React déployé sur App Service
+- Un back-end d’API Node.js avec authentification
+- Une base de données PostgreSQL avec migrations
+- Une surveillance par Application Insights
 
-**Livrables**:
+**Livrables** :
 - Application complète avec authentification des utilisateurs
 - Schéma de base de données et scripts de migration
-- Tableaux de bord de surveillance et règles d'alerte
-- Configuration de déploiement multi-environnements
+- Tableaux de bord de surveillance et règles d’alerte
+- Configuration de déploiement multienvironnement
 
-### Projet 3 : Plateforme e-commerce basée sur des microservices
-**Complexité**: Avancé  
-**Durée**: 4-6 semaines
+### Projet 3 : Plateforme de commerce électronique basée sur des microservices
+**Complexité** : Avancé  
+**Durée** : 4-6 semaines
 
-Concevoir et implémenter une plateforme e-commerce basée sur des microservices :
-- Plusieurs services d'API (catalogue, commandes, paiements, utilisateurs)
-- Intégration de file de messages avec Service Bus
-- Cache Redis pour optimisation des performances
+Concevez et mettez en œuvre une plateforme de commerce électronique basée sur des microservices :
+- Plusieurs services d’API (catalogue, commandes, paiements, utilisateurs)
+- Intégration d’une file d’attente de messages avec Service Bus
+- Cache Redis pour optimiser les performances
 - Journalisation et surveillance complètes
 
-**Exemple de référence** : Voir [Architecture de microservices](../../../examples/container-app/microservices) pour un modèle prêt pour la production et un guide de déploiement
+**Exemple de référence** : Consultez [l’architecture de microservices](../../../examples/container-app/microservices) pour découvrir un exemple pédagogique à deux services et un guide de déploiement. Les files d’attente, la persistance, l’authentification, le traitement des paiements et le renforcement de la sécurité en production sont des travaux distincts du projet.
 
-**Livrables**:
+**Livrables** :
 - Architecture complète de microservices
-- Modèles de communication inter-services
+- Modèles de communication interservices
 - Tests de performance et optimisation
-- Mise en œuvre de sécurité prête pour la production
+- Mise en œuvre de la sécurité prête pour la production
 
 ## Évaluation et certification
 
-### Contrôles de connaissances
+### Vérifications des connaissances
 
-Complétez ces évaluations après chaque module :
+Réalisez ces évaluations après chaque module :
 
-**Évaluation du Module 1** : Concepts de base et installation
-- Questions à choix multiple sur les concepts clés
-- Tâches pratiques d'installation et de configuration
+**Évaluation du module 1** : Concepts de base et installation
+- Questions à choix multiples sur les concepts fondamentaux
+- Tâches pratiques d’installation et de configuration
 - Exercice de déploiement simple
 
-**Évaluation du Module 2** : Configuration et environnements
-- Scénarios de gestion d'environnements
+**Évaluation du module 2** : Configuration et environnements
+- Scénarios de gestion des environnements
 - Exercices de dépannage de configuration
-- Mise en œuvre de configurations de sécurité
+- Mise en œuvre de la configuration de sécurité
 
-**Évaluation du Module 3** : Déploiement et provisionnement
-- Défis de conception d'infrastructure
+**Évaluation du module 3** : Déploiement et approvisionnement
+- Défis de conception d’infrastructure
 - Scénarios de déploiement multi-service
-- Exercices d'optimisation des performances
+- Exercices d’optimisation des performances
 
-**Évaluation du Module 4** : Validation pré-déploiement
-- Études de cas de planification de capacité
-- Scénarios d'optimisation des coûts
-- Mise en œuvre de pipelines de validation
+**Évaluation du module 4** : Validation avant déploiement
+- Études de cas sur la planification de la capacité
+- Scénarios d’optimisation des coûts
+- Mise en œuvre d’un pipeline de validation
 
-**Évaluation du Module 5** : Dépannage et débogage
+**Évaluation du module 5** : Dépannage et débogage
 - Exercices de diagnostic de problèmes
 - Tâches de mise en œuvre de la surveillance
 - Simulations de réponse aux incidents
 
-**Évaluation du Module 6** : Sujets avancés
+**Évaluation du module 6** : Sujets avancés
 - Conception de pipelines CI/CD
 - Développement de modèles personnalisés
-- Scénarios d'architecture d'entreprise
+- Scénarios d’architecture d’entreprise
 
 ### Projet final de synthèse
 
-Concevez et implémentez une solution complète démontrant la maîtrise de tous les concepts :
+Concevez et mettez en œuvre une solution complète qui démontre la maîtrise de tous les concepts :
 
-**Exigences**:
-- Architecture d'application multi-niveaux
+**Exigences** :
+- Architecture d’application multiniveau
 - Plusieurs environnements de déploiement
-- Surveillance et alerting complets
+- Surveillance et alertes complètes
 - Mise en œuvre de la sécurité et de la conformité
-- Optimisation des coûts et des performances
-- Documentation complète et runbooks
+- Optimisation des coûts et réglage des performances
+- Documentation et guides d’exploitation complets
 
-**Critères d'évaluation**:
-- Qualité de l'implémentation technique
-- Complétude de la documentation
-- Conformité aux pratiques de sécurité et aux meilleures pratiques
+**Critères d’évaluation** :
+- Qualité de la mise en œuvre technique
+- Exhaustivité de la documentation
+- Respect de la sécurité et des bonnes pratiques
 - Optimisation des performances et des coûts
 - Efficacité du dépannage et de la surveillance
 
-## Ressources d'étude et références
+## Ressources d’étude et références
 
 ### Documentation officielle
-- [Documentation Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Documentation Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Centre d'architecture Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Documentation d’Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Documentation de Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Centre d’architecture Azure](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### Ressources communautaires
-- [Galerie de templates AZD](https://azure.github.io/awesome-azd/)
+- [Galerie de modèles AZD](https://azure.github.io/awesome-azd/)
 - [Organisation GitHub Azure-Samples](https://github.com/Azure-Samples)
-- [Dépôt GitHub Azure Developer CLI](https://github.com/Azure/azure-dev)
+- [Dépôt GitHub d’Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Environnements de pratique
 - [Compte Azure gratuit](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+- [Offre gratuite d’Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Outils supplémentaires
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Pack d’extensions Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Recommandations de programme d'étude
+## Recommandations de calendrier d’étude
 
-### Étude à temps plein (8 semaines)
-- **Semaines 1-2**: Modules 1-2 (Getting Started, Configuration)
-- **Semaines 3-4**: Modules 3-4 (Deployment, Pre-deployment)
-- **Semaines 5-6**: Modules 5-6 (Troubleshooting, Advanced Topics)
-- **Semaines 7-8**: Projets pratiques et évaluation finale
+### Études à temps plein (8 semaines)
+- **Semaines 1-2** : Modules 1-2 (Premiers pas, Configuration)
+- **Semaines 3-4** : Modules 3-4 (Déploiement, Pré-déploiement)
+- **Semaines 5-6** : Modules 5-6 (Dépannage, Sujets avancés)
+- **Semaines 7-8** : Projets pratiques et évaluation finale
 
-### Étude à temps partiel (16 semaines)
-- **Semaines 1-4**: Module 1 (Getting Started)
-- **Semaines 5-7**: Module 2 (Configuration and Environments)
-- **Semaines 8-10**: Module 3 (Deployment and Provisioning)
-- **Semaines 11-12**: Module 4 (Pre-deployment Validation)
-- **Semaines 13-14**: Module 5 (Troubleshooting and Debugging)
-- **Semaines 15-16**: Module 6 (Advanced Topics and Assessment)
+### Études à temps partiel (16 semaines)
+- **Semaines 1-4** : Module 1 (Premiers pas)
+- **Semaines 5-7** : Module 2 (Configuration et environnements)
+- **Semaines 8-10** : Module 3 (Déploiement et approvisionnement)
+- **Semaines 11-12** : Module 4 (Validation avant déploiement)
+- **Semaines 13-14** : Module 5 (Dépannage et débogage)
+- **Semaines 15-16** : Module 6 (Sujets avancés et évaluation)
 
 ---
 
-## Suivi de progression et cadre d'évaluation
+## Suivi des progrès et cadre d’évaluation
 
-### Liste de contrôle d'achèvement des chapitres
+### Liste de contrôle de fin de chapitre
 
-Suivez votre progression à travers chaque chapitre avec ces résultats mesurables :
+Suivez votre progression dans chaque chapitre à l’aide de ces résultats mesurables :
 
-#### 📚 Chapitre 1 : Fondations et démarrage rapide
-- [ ] **Installation terminée** : AZD installé et vérifié sur votre plateforme
+#### 📚 Chapitre 1 : Fondements et démarrage rapide
+- [ ] **Installation terminée** : AZD est installé et vérifié sur votre plateforme
 - [ ] **Premier déploiement** : Modèle todo-nodejs-mongo déployé avec succès
-- [ ] **Configuration de l'environnement** : Variables d'environnement initiales configurées
-- [ ] **Navigation des ressources** : Exploration des ressources déployées dans le portail Azure
-- [ ] **Maîtrise des commandes** : À l'aise avec les commandes AZD de base
+- [ ] **Configuration de l’environnement** : Premières variables d’environnement configurées
+- [ ] **Navigation des ressources** : Ressources déployées explorées dans le portail Azure
+- [ ] **Maîtrise des commandes** : À l’aise avec les commandes AZD de base
 
-#### 🤖 Chapitre 2 : Développement axé IA  
-- [ ] **Déploiement de template IA** : azure-search-openai-demo déployé avec succès
-- [ ] **Implémentation RAG** : Indexation et récupération de documents configurées
-- [ ] **Configuration des modèles** : Plusieurs modèles IA configurés pour différents usages
-- [ ] **Surveillance IA** : Application Insights implémenté pour les charges IA
-- [ ] **Optimisation des performances** : Performances des applications IA ajustées
+#### 🤖 Chapitre 2 : Développement axé sur l’IA  
+- [ ] **Déploiement d’un modèle d’IA** : azure-search-openai-demo déployé avec succès
+- [ ] **Mise en œuvre de RAG** : Indexation et récupération de documents configurées
+- [ ] **Configuration des modèles** : Plusieurs modèles d’IA configurés à des fins différentes
+- [ ] **Surveillance de l’IA** : Application Insights mis en œuvre pour les charges de travail d’IA
+- [ ] **Optimisation des performances** : Performances de l’application d’IA réglées
 
 #### ⚙️ Chapitre 3 : Configuration et authentification
-- [ ] **Configuration multi-environnements** : Environnements dev, staging et prod configurés
-- [ ] **Mise en œuvre de la sécurité** : Authentification par identité gérée configurée
-- [ ] **Gestion des secrets** : Intégration d'Azure Key Vault pour les données sensibles
-- [ ] **Gestion des paramètres** : Configurations spécifiques par environnement créées
-- [ ] **Maîtrise de l'authentification** : Modèles d'accès sécurisés implémentés
+- [ ] **Configuration multienvironnement** : Environnements dev, staging et prod configurés
+- [ ] **Mise en œuvre de la sécurité** : Authentification par identité managée configurée
+- [ ] **Gestion des secrets** : Azure Key Vault intégré pour les données sensibles
+- [ ] **Gestion des paramètres** : Configurations spécifiques aux environnements créées
+- [ ] **Maîtrise de l’authentification** : Modèles d’accès sécurisés mis en œuvre
 
-#### 🏗️ Chapitre 4 : Infrastructure as Code et déploiement
-- [ ] **Création de templates personnalisés** : Modèle d'application multi-service construit
-- [ ] **Maîtrise de Bicep** : Composants d'infrastructure modulaires et réutilisables créés
-- [ ] **Automatisation des déploiements** : Hooks pré/post-déploiement implémentés
-- [ ] **Conception d'architecture** : Architecture microservices complexe déployée
-- [ ] **Optimisation des templates** : Templates optimisés pour la performance et les coûts
+#### 🏗️ Chapitre 4 : Infrastructure en tant que code et déploiement
+- [ ] **Création de modèle personnalisé** : Modèle d’application multi-service créé
+- [ ] **Maîtrise de Bicep** : Composants d’infrastructure modulaires et réutilisables créés
+- [ ] **Automatisation du déploiement** : Hooks avant et après déploiement mis en œuvre
+- [ ] **Conception de l’architecture** : Architecture complexe de microservices déployée
+- [ ] **Optimisation du modèle** : Modèles optimisés pour les performances et les coûts
 
-#### 🎯 Chapitre 5 : Solutions IA multi-agents
-- [ ] **Déploiement de solution retail** : Scénario multi-agent retail complet déployé
+#### 🎯 Chapitre 5 : Solutions d’IA multi-agents
+- [ ] **Examen de l’architecture de vente au détail** : Composants d’application manquants identifiés, et mise en œuvre et validation planifiées
 - [ ] **Personnalisation des agents** : Comportements des agents Customer et Inventory modifiés
-- [ ] **Mise à l'échelle de l'architecture** : Équilibrage de charge et auto-scaling implémentés
-- [ ] **Surveillance en production** : Surveillance et alerting complets configurés
-- [ ] **Tuning des performances** : Performance du système multi-agent optimisée
+- [ ] **Mise à l’échelle de l’architecture** : Équilibrage de charge et mise à l’échelle automatique mis en œuvre
+- [ ] **Surveillance en production** : Surveillance et alertes complètes configurées
+- [ ] **Réglage des performances** : Performances du système multi-agents optimisées
 
-#### 🔍 Chapitre 6 : Validation pré-déploiement et planification
-- [ ] **Analyse de capacité** : Exigences en ressources analysées pour les applications
+#### 🔍 Chapitre 6 : Validation et planification avant déploiement
+- [ ] **Analyse de la capacité** : Besoins en ressources des applications analysés
 - [ ] **Optimisation des SKU** : Niveaux de service rentables sélectionnés
-- [ ] **Automatisation de la validation** : Scripts de vérification pré-déploiement implémentés
-- [ ] **Planification des coûts** : Estimations de coûts de déploiement et budgets créés
-- [ ] **Évaluation des risques** : Risques de déploiement identifiés et atténués
+- [ ] **Automatisation de la validation** : Scripts de vérification avant déploiement mis en œuvre
+- [ ] **Planification des coûts** : Estimations des coûts de déploiement et budgets créés
+- [ ] **Évaluation des risques** : Risques liés au déploiement identifiés et atténués
 
 #### 🚨 Chapitre 7 : Dépannage et débogage
-- [ ] **Compétences diagnostiques** : Déploiements cassés volontairement débogués avec succès
+- [ ] **Compétences diagnostiques** : Déploiements volontairement défectueux débogués avec succès
 - [ ] **Analyse des journaux** : Azure Monitor et Application Insights utilisés efficacement
-- [ ] **Optimisation des performances** : Applications lentes optimisées
-- [ ] **Procédures de récupération** : Sauvegarde et reprise après sinistre implémentées
-- [ ] **Configuration de la surveillance** : Surveillance proactive et alerting créés
+- [ ] **Réglage des performances** : Applications lentes optimisées
+- [ ] **Procédures de récupération** : Sauvegarde et reprise après sinistre mises en œuvre
+- [ ] **Configuration de la surveillance** : Surveillance proactive et alertes créées
 
-#### 🏢 Chapitre 8 : Production et modèles d'entreprise
-- [ ] **Sécurité d'entreprise** : Modèles de sécurité complets implémentés
-- [ ] **Cadre de gouvernance** : Azure Policy et gestion des ressources mis en place
-- [ ] **Surveillance avancée** : Tableaux de bord et alerting automatisé créés
-- [ ] **Intégration CI/CD** : Pipelines de déploiement automatisés construits
-- [ ] **Mise en conformité** : Exigences de conformité d'entreprise remplies
+#### 🏢 Chapitre 8 : Modèles de production et d’entreprise
+- [ ] **Sécurité d’entreprise** : Modèles de sécurité complets mis en œuvre
+- [ ] **Cadre de gouvernance** : Azure Policy et gestion des ressources configurés
+- [ ] **Surveillance avancée** : Tableaux de bord et alertes automatisées créés
+- [ ] **Intégration CI/CD** : Pipelines de déploiement automatisés créés
+- [ ] **Mise en œuvre de la conformité** : Exigences de conformité d’entreprise respectées
 
-### Calendrier d'apprentissage et jalons
+### Calendrier d’apprentissage et jalons
 
-#### Semaine 1-2 : Consolidation des bases
-- **Jalon**: Déployer la première application IA en utilisant AZD
-- **Validation**: Application fonctionnelle accessible via une URL publique
-- **Compétences**: Flux de travail AZD de base et intégration de services IA
+#### Semaines 1-2 : Établir les bases
+- **Jalon** : Première application d’IA déployée à l’aide d’AZD
+- **Validation** : Application fonctionnelle accessible via une URL publique
+- **Compétences** : Workflows AZD de base et intégration de services d’IA
 
-#### Semaine 3-4 : Maîtrise de la configuration
-- **Jalon**: Déploiement multi-environnements avec authentification sécurisée
-- **Validation**: Même application déployée en dev/staging/prod
-- **Compétences**: Gestion des environnements et mise en œuvre de la sécurité
+#### Semaines 3-4 : Maîtriser la configuration
+- **Jalon** : Déploiement multienvironnement avec authentification sécurisée
+- **Validation** : Même application déployée en dev/staging/prod
+- **Compétences** : Gestion des environnements et mise en œuvre de la sécurité
 
-#### Semaine 5-6 : Expertise en infrastructure
-- **Jalon**: Modèle personnalisé pour une application multi-service complexe
-- **Validation**: Modèle réutilisable déployé par un autre membre de l'équipe
-- **Compétences**: Maîtrise de Bicep et automatisation d'infrastructure
+#### Semaines 5-6 : Expertise en infrastructure
+- **Jalon** : Modèle personnalisé pour une application complexe à plusieurs services
+- **Validation** : Modèle réutilisable déployé par un autre membre de l’équipe
+- **Compétences** : Maîtrise de Bicep et automatisation de l’infrastructure
 
-#### Semaine 7-8 : Mise en œuvre avancée de l'IA
-- **Jalon**: Solution multi-agent IA prête pour la production
-- **Validation**: Système supportant une charge réelle avec surveillance
-- **Compétences**: Orchestration multi-agent et optimisation des performances
+#### Semaines 7-8 : Mise en œuvre avancée de l’IA
+- **Jalon** : Solution d’IA multi-agents prête pour la production
+- **Validation** : Système gérant une charge réelle avec surveillance
+- **Compétences** : Orchestration multi-agents et optimisation des performances
 
-#### Semaine 9-10 : Préparation à la production
-- **Jalon**: Déploiement de niveau entreprise avec conformité complète
-- **Validation**: Réussite d'une revue de sécurité et d'un audit d'optimisation des coûts
-- **Compétences**: Gouvernance, surveillance et intégration CI/CD
+#### Semaines 9-10 : Préparation à la production
+- **Jalon** : Déploiement de niveau entreprise entièrement conforme
+- **Validation** : Réussite de l’examen de sécurité et de l’audit d’optimisation des coûts
+- **Compétences** : Gouvernance, surveillance et intégration CI/CD
 
 ### Évaluation et certification
 
 #### Méthodes de validation des connaissances
-1. **Déploiements pratiques**: Applications fonctionnelles pour chaque chapitre
-2. **Relectures de code**: Évaluation de la qualité des templates et configurations
-3. **Résolution de problèmes**: Scénarios de dépannage et solutions
-4. **Enseignement par les pairs**: Expliquer les concepts à d'autres apprenants
-5. **Contribution communautaire**: Partager des templates ou des améliorations
+1. **Déploiements pratiques** : Applications fonctionnelles pour chaque chapitre
+2. **Revues de code** : Évaluation de la qualité des modèles et des configurations
+3. **Résolution de problèmes** : Scénarios de dépannage et solutions
+4. **Enseignement entre pairs** : Expliquez les concepts à d’autres apprenants
+5. **Contribution à la communauté** : Partagez des modèles ou des améliorations
 
-#### Résultats de développement professionnel
-- **Projets de portfolio**: 8 déploiements prêts pour la production
-- **Compétences techniques**: Expertise en déploiement AZD et IA conforme aux standards de l'industrie
-- **Capacités de résolution de problèmes**: Dépannage et optimisation de manière autonome
-- **Reconnaissance par la communauté**: Participation active à la communauté des développeurs Azure
-- **Avancement de carrière**: Compétences directement applicables aux postes cloud et IA
+#### Résultats du développement professionnel
+- **Projets de portfolio** : Déploiements d’apprentissage et exercices d’architecture ; la préparation à la production nécessite une mise en œuvre et une revue distinctes
+- **Compétences techniques** : Expertise en AZD et en déploiement d’IA conforme aux normes du secteur
+- **Capacités de résolution de problèmes** : Dépannage et optimisation autonomes
+- **Reconnaissance par la communauté** : Participation active à la communauté des développeurs Azure
+- **Avancement professionnel** : Compétences directement applicables aux postes dans le cloud et l’IA
 
 #### Indicateurs de réussite
-- **Taux de réussite des déploiements**: >95% de déploiements réussis
-- **Temps de dépannage**: <30 minutes pour les problèmes courants
-- **Optimisation des performances**: Améliorations mesurables des coûts et des performances
-- **Conformité en matière de sécurité**: Tous les déploiements respectent les normes de sécurité d'entreprise
-- **Transfert de connaissances**: Capacité à encadrer d'autres développeurs
+- **Taux de réussite des déploiements** : >95 % de déploiements réussis
+- **Temps de dépannage** : <30 minutes pour les problèmes courants
+- **Optimisation des performances** : Améliorations démontrables des coûts et des performances
+- **Revue de sécurité** : Documentez les contrôles et les lacunes restantes au regard des exigences de votre organisation ; la réussite du cours ne certifie pas la conformité
+- **Transfert des connaissances** : Capacité à accompagner d’autres développeurs
 
-### Apprentissage continu et engagement communautaire
+### Apprentissage continu et participation à la communauté
 
-#### Rester à jour
-- **Mises à jour Azure**: Suivre les notes de publication de l'Azure Developer CLI
-- **Événements communautaires**: Participer aux événements pour développeurs Azure et IA
-- **Documentation**: Contribuer à la documentation et aux exemples destinés à la communauté
-- **Boucle de rétroaction**: Fournir des retours sur le contenu du cours et les services Azure
+#### Se tenir à jour
+- **Mises à jour Azure** : Suivez les notes de version d’Azure Developer CLI
+- **Événements communautaires** : Participez à des événements destinés aux développeurs Azure et IA
+- **Documentation** : Contribuez à la documentation et aux exemples de la communauté
+- **Boucle de rétroaction** : Faites part de vos commentaires sur le contenu du cours et les services Azure
 
 #### Développement de carrière
-- **Réseau professionnel**: Entrer en relation avec des experts Azure et IA
-- **Opportunités de prise de parole**: Présenter ses apprentissages lors de conférences ou de meetups
-- **Contribution open source**: Contribuer aux templates et outils AZD
-- **Mentorat**: Guider d'autres développeurs dans leur parcours d'apprentissage d'AZD
+- **Réseau professionnel** : Entrez en contact avec des experts Azure et IA
+- **Occasions de prise de parole** : Présentez vos apprentissages lors de conférences ou de rencontres
+- **Contribution à l’open source** : Contribuez aux modèles et outils AZD
+- **Mentorat** : Guidez d’autres développeurs dans leur parcours d’apprentissage d’AZD
 
 ---
 
-**Navigation du chapitre:**
-- **📚 Accueil du cours**: [AZD pour débutants](../README.md)
-- **📖 Commencer à apprendre**: [Chapitre 1 : Fondations & Démarrage rapide](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Suivi des progrès**: Suivez votre progression à travers le système d'apprentissage complet en 8 chapitres
-- **🤝 Communauté**: [Serveur Discord Azure](https://discord.gg/microsoft-azure) pour le support et la discussion
+**Navigation dans les chapitres :**
+- **📚 Accueil du cours** : [AZD pour les débutants](../README.md)
+- **📖 Commencer l’apprentissage** : [Chapitre 1 : Fondements et démarrage rapide](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Suivi de la progression** : Suivez votre progression dans le parcours d’apprentissage complet en 8 chapitres
+- **🤝 Communauté** : [Discord Azure](https://discord.gg/microsoft-azure) pour obtenir de l’aide et échanger
 
-**Suivi de la progression des études**: Utilisez ce guide structuré pour maîtriser Azure Developer CLI via un apprentissage progressif et pratique avec des résultats mesurables et des avantages pour le développement professionnel.
+**Suivi de la progression de l’apprentissage** : Utilisez ce guide structuré pour maîtriser Azure Developer CLI grâce à un apprentissage progressif et pratique, assorti de résultats mesurables et de bénéfices pour votre développement professionnel.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Clause de non-responsabilité :
-Ce document a été traduit à l'aide du service de traduction automatique Co-op Translator (https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'en assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original, dans sa langue d'origine, doit être considéré comme la source faisant foi. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle effectuée par un traducteur humain. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l'utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

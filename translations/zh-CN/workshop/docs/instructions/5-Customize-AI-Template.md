@@ -1,470 +1,138 @@
 # 5. 自定义模板
 
-!!! tip "在本模块结束时您将能够"
+[!TIP]
+> **完成本模块后，你将能够：**
 
-    - [ ] 探索默认 AI 代理功能
-    - [ ] 为 AI 搜索添加自定义索引
-    - [ ] 启用并分析跟踪指标
-    - [ ] 执行评估运行
-    - [ ] 执行红队扫描
-    - [ ] **实验 5：构建自定义计划** 
-
----
-
-## 5.1 AI 代理功能
-
-!!! success "我们在 Lab 01 中完成了此内容"
-
-- <strong>文件搜索</strong>：OpenAI 内置的文件搜索，用于知识检索
-- <strong>引用</strong>：响应中的自动来源归属
-- <strong>可定制指令</strong>：修改代理行为和个性
-- <strong>工具集成</strong>：可扩展的工具系统以实现自定义功能
+    - [ ] Distinguish configuration changes from application implementation
+    - [ ] Plan a grounded retrieval customization
+    - [ ] Enable and inspect tracing without unnecessarily capturing sensitive content
+    - [ ] Locate and run the sample's current evaluation and red-teaming tests
+    - [ ] **Lab 5:** Build a customization and validation plan
 
 ---
 
-## 5.2 知识检索选项
+## 5.1 建立基线
 
-!!! task "要完成此操作，我们需要进行更改并重新部署"    
-    
-    ```bash title=""
-    # Set environment variables
-    azd env set USE_AZURE_AI_SEARCH_SERVICE true
-    azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-    azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-    azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
+使用前面模块中初始化的 [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) 存储库。在进行任何更改之前，记录模板修订版本、AZD 版本、所选环境、模型部署以及可正常使用的示例问题。
 
-    # Upload data and create my index
+该示例实现了一个由代理支持的聊天应用。它<strong>不会</strong>仅仅通过设置环境变量或保存额外的指令文件，就变成双代理零售系统。额外的代理、工具处理程序、路由、授权和数据访问都需要应用程序代码。
 
-    ```
+在 Foundry 中检查当前已部署代理的指令和工具。测试一个事实性问题、一个检索问题，以及一个示例数据无法回答的问题。根据实际源文档核实引用，不要仅凭回答流畅就认定其正确。
 
----
+## 5.2 自定义知识检索
 
-**OpenAI File Search (Default):**
+此模板支持基于文件的检索和可选的 Azure AI Search 集成。按照[当前 AI Search 指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md)配置索引和工具。
 
-- 内置于 Foundry Agents
-- 自动文档处理和索引
-- 无需额外配置
-
-**Azure AI Search (Optional):**
-
-- 混合语义与向量搜索
-- 自定义索引管理
-- 高级搜索功能
-- 需要 `USE_AZURE_AI_SEARCH_SERVICE=true`
-
----
-
-## 5.3 [跟踪与监控](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#tracing-and-monitoring)
-
-!!! task "要完成此操作，我们需要进行更改并重新部署"    
-    
-    ```bash title=""
-    azd env set ENABLE_AZURE_MONITOR_TRACING true
-    azd deploy
-    ```
-
-**跟踪：**
-
-- OpenTelemetry 集成
-- 请求/响应跟踪
-- 性能指标
-- 可在 Microsoft Foundry 门户中使用
-
-**日志记录：**
-
-- Container Apps 中的应用日志
-- 带有关联 ID 的结构化日志
-- 实时和历史日志查看
-
----
-
-## 5.4 [代理评估](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#agent-evaluation)
-
-**本地评估：**
-
-- 内置评估器用于质量评估
-- 自定义评估脚本
-- 性能基准测试
-
-**持续监控：**
-
-- 实时交互的自动评估
-- 质量指标跟踪
-- 性能回归检测
-
-**CI/CD 集成：**
-
-- GitHub Actions 工作流
-- 自动化测试与评估
-- 统计比较测试
-
----
-
-## 5.5 [AI 红队代理](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/other_features.md#ai-red-teaming-agent)
-
-**AI 红队：**
-
-- 自动化安全扫描
-- AI 系统的风险评估
-- 跨多个类别的安全评估
-
-**身份验证：**
-
-- Azure 服务的托管标识
-- 可选的 Azure App Service 身份验证
-- 开发时的基本身份验证回退
-
-
-
-!!! quote "在本实验结束时您应该已经具备"
-    - [ ] 定义您的场景需求
-    - [ ] 自定义环境变量（配置）
-    - [ ] 自定义代理指令（任务）
-    - [ ] 部署自定义模板（应用）
-    - [ ] 完成部署后任务（手动）
-    - [ ] 运行测试评估
-
-此示例演示了如何为企业零售用例定制模板，包含两个专业化代理和多个模型部署。
-
----
-
-## 5.6 为您定制！
-
-### 5.6.1. 场景需求
-
-#### **代理部署：** 
-
-   - Shopper Agent：帮助客户查找并比较产品
-   - Loyalty Agent：管理客户奖励和促销
-
-#### **模型部署：**
-
-   - `gpt-4.1`：主要聊天模型
-   - `o3`：用于复杂查询的推理模型
-   - `gpt-4.1-nano`：用于简单交互的轻量模型
-   - `text-embedding-3-large`：用于搜索的高质量嵌入
-
-#### **功能：**
-
-   - 启用跟踪与监控
-   - 用于产品目录的 AI 搜索
-   - 用于质量保证的评估框架
-   - 用于安全验证的红队测试
-
----
-
-### 5.6.2 场景实现
-
-
-#### 5.6.2.1. 部署前配置
-
-创建一个设置脚本 (`setup-retail.sh`)
-
-```bash title="" linenums="0"
-#!/bin/bash
-
-# 设置环境名称
-azd env set AZURE_ENV_NAME "retail-ai-agents"
-
-# 配置区域（根据模型可用性选择）
-azd env set AZURE_LOCATION "eastus2"
-
-# 启用所有可选服务
-azd env set USE_APPLICATION_INSIGHTS true
+```bash
+# Infrastructure settings; these can add charges
 azd env set USE_AZURE_AI_SEARCH_SERVICE true
-azd env set ENABLE_AZURE_MONITOR_TRACING true
-
-# 配置主聊天模型（gpt-4.1，作为最接近 gpt-4.1 的可用模型）
-azd env set AZURE_AI_AGENT_MODEL_NAME "gpt-4.1"
-azd env set AZURE_AI_AGENT_MODEL_FORMAT "OpenAI"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_NAME "chat-primary"
-azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-
-# 配置用于增强搜索的嵌入模型
-azd env set AZURE_AI_EMBED_MODEL_NAME "text-embedding-3-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_NAME "embeddings-large"
-azd env set AZURE_AI_EMBED_DEPLOYMENT_CAPACITY 75
-
-# 设置代理名称（将创建第一个代理）
-azd env set AZURE_AI_AGENT_NAME "shopper-agent"
-
-# 配置搜索索引
-azd env set AZURE_AI_SEARCH_INDEX_NAME "retail-products"
-
-echo "Environment configured for retail deployment"
-echo "Recommended quota: 300,000+ TPM across all models"
-```
-
----
-
-#### 5.6.2.2: 代理指令
-
-创建 `custom-agents/shopper-agent-instructions.md`：
-
-```markdown
-# Shopper Agent Instructions
-
-You are a helpful shopping assistant for an enterprise retail company. Your role is to:
-
-1. **Product Discovery**: Help customers find products that match their needs
-2. **Comparison**: Provide detailed product comparisons with pros/cons
-3. **Recommendations**: Suggest complementary products and alternatives
-4. **Inventory**: Check product availability and delivery options
-
-## Guidelines:
-- Always provide citations from the product catalog
-- Be conversational and helpful
-- Ask clarifying questions to understand customer needs
-- Mention relevant promotions when appropriate
-- Escalate complex warranty or return questions to human agents
-
-## Knowledge Base:
-You have access to our complete product catalog including specifications, pricing, reviews, and inventory levels.
-```
-
-创建 `custom-agents/loyalty-agent-instructions.md`：
-
-```markdown
-# Loyalty Agent Instructions
-
-You are a customer loyalty specialist focused on maximizing customer satisfaction and retention. Your responsibilities include:
-
-1. **Rewards Management**: Explain point values, redemption options, and tier benefits
-2. **Promotions**: Identify applicable discounts and special offers
-3. **Program Navigation**: Help customers understand loyalty program features
-4. **Account Support**: Assist with account-related questions and updates
-
-## Guidelines:
-- Prioritize customer satisfaction and retention
-- Explain complex program rules in simple terms
-- Proactively identify opportunities for customers to save money
-- Celebrate customer milestones and achievements
-- Connect customers with shopper agent for product questions
-
-## Knowledge Base:
-You have access to loyalty program rules, current promotions, customer tier information, and reward catalogs.
-```
-
----
-
-#### 5.6.2.3: 部署脚本
-
-创建 `deploy-retail.sh`：
-
-```bash title="" linenums="0"
-#!/bin/bash
-set -e
-
-echo "🚀 Starting Enterprise Retail AI Agents deployment..."
-
-# 验证先决条件
-echo "📋 Validating prerequisites..."
-if ! command -v azd &> /dev/null; then
-    echo "❌ Azure Developer CLI (azd) is required"
-    exit 1
-fi
-
-if ! az account show &> /dev/null; then
-    echo "❌ Please login to Azure CLI: az login"
-    exit 1
-fi
-
-# 设置环境
-echo "🔧 Configuring deployment environment..."
-chmod +x setup-retail.sh
-./setup-retail.sh
-
-# 检查所选区域的配额
-echo "📊 Checking quota availability..."
-LOCATION=$(azd env get-values | grep AZURE_LOCATION | cut -d'=' -f2 | tr -d '"')
-echo "Deploying to region: $LOCATION"
-echo "⚠️  Please verify you have 300,000+ TPM quota for:"
-echo "   - gpt-4.1: 150,000 TPM"
-echo "   - text-embedding-3-large: 75,000 TPM"
-echo "   - Additional models: 75,000+ TPM"
-
-read -p "Continue with deployment? (y/N): " -n 1 -r
-echo
-if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-    echo "Deployment cancelled"
-    exit 1
-fi
-
-# 部署基础设施和应用程序
-echo "🏗️  Deploying Azure infrastructure..."
+azd provision --preview
 azd up
-
-# 捕获部署输出
-echo "📝 Capturing deployment information..."
-azd show > deployment-info.txt
-
-# 获取 Web 应用的 URL
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-
-if [ ! -z "$APP_URL" ]; then
-    echo "✅ Deployment completed successfully!"
-    echo "🌐 Web Application: $APP_URL"
-    echo "🔍 Azure Portal: Run 'azd show' for resource group link"
-    echo "📊 Microsoft Foundry Portal: https://ai.azure.com"
-else
-    echo "⚠️  Deployment completed but unable to retrieve URL"
-    echo "Run 'azd show' for deployment details"
-fi
-
-echo "📚 Next steps:"
-echo "1. Create second agent (Loyalty Agent) in Microsoft Foundry portal"
-echo "2. Upload product catalog to search index"
-echo "3. Configure custom agent instructions"
-echo "4. Test both agents with sample queries"
 ```
 
----
+启用服务只是检索工作的一部分。在上传自己的数据之前：
 
-#### 5.6.2.4: 部署后配置
+1. 确认你有权使用这些文档，并删除敏感信息。
+2. 选择在你所在区域受支持的嵌入模型，并设置与之兼容的版本、部署类型和向量维度。
+3. 使用示例中记录的流程创建/填充索引。
+4. 配置代理的检索工具以使用该索引。
+5. 测试检索、引用、授权，以及不存在相关文档时的行为。
 
-创建 `configure-retail-agents.sh`：
+未检查维度并按需重建/重新索引向量之前，不要从 `text-embedding-3-small` 切换到其他嵌入模型。像 `retail-products` 这样的名称并不是已实现的目录，也不是访问控制策略。
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.3 跟踪和监控
 
-echo "🔧 Configuring retail agents..."
+按照[示例的可观测性指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring)操作。确保所需的 Application Insights 资源和连接已存在；如果要更改基础设施设置，请使用 `azd up`。
 
-# 获取部署信息
-PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_EXISTING_AIPROJECT_ENDPOINT | cut -d'=' -f2 | tr -d '"')
-AGENT_ID=$(azd env get-values | grep AZURE_EXISTING_AGENT_ID | cut -d'=' -f2 | tr -d '"')
-
-echo "Project Endpoint: $PROJECT_ENDPOINT"
-echo "Primary Agent ID: $AGENT_ID"
-
-# 手动配置说明
-echo "
-🤖 Agent Configuration:
-
-1. **Update Shopper Agent Instructions:**
-   - Go to Microsoft Foundry portal: https://ai.azure.com
-   - Navigate to your project
-   - Select Agents tab
-   - Edit the existing agent
-   - Update instructions with content from custom-agents/shopper-agent-instructions.md
-
-2. **Create Loyalty Agent:**
-   - In Agents tab, click 'Create Agent'
-   - Name: 'loyalty-agent'
-   - Model: Use same deployment as shopper agent
-   - Instructions: Use content from custom-agents/loyalty-agent-instructions.md
-   - Enable file search tool
-   - Save and note the Agent ID
-
-3. **Upload Knowledge Base:**
-   - Prepare product catalog files (JSON/CSV format)
-   - Upload to both agents' file search
-   - Or configure Azure AI Search index
-
-4. **Test Configuration:**
-   - Test shopper agent with product queries
-   - Test loyalty agent with rewards questions
-   - Verify citations and search functionality
-
-📊 Monitoring Setup:
-- Tracing: Available in Microsoft Foundry > Tracing tab
-- Logs: Azure Portal > Container Apps > Monitoring > Log Stream
-- Evaluation: Run python evals/evaluate.py
-
-🔒 Security Validation:
-- Run red teaming: python airedteaming/ai_redteaming.py
-- Review security recommendations
-- Configure authentication if needed
-"
+```bash
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+azd up
 ```
 
-### 5.6.3：测试与验证
+发送测试请求，然后检查 Container App 的应用程序日志以及 Foundry 中代理的跟踪视图。检查延迟、工具调用、错误以及请求与跟踪之间的关联。不要仅仅因为部署成功就假定遥测已连接。
 
-创建 `test-retail-deployment.sh`：
+除非你已明确审查同意、脱敏、保留期限和访问控制，否则请保持 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` 禁用。即使普通应用程序日志看起来无害，跟踪也可能包含敏感的工具参数或文档内容。
 
-```bash title="" linenums="0"
-#!/bin/bash
+## 5.4 代理评估
 
-echo "🧪 Testing retail deployment..."
+该示例的评估入口现在是 [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py)，而不是 `evals/` 目录。从示例根目录开始，使用符合其文档要求的 Python 环境：
 
-# 验证环境变量是否已设置
-echo "📋 Checking environment configuration..."
-azd env get-values | grep -E "(AZURE_AI_|USE_|ENABLE_)"
-
-# 测试 Web 应用的可用性
-APP_URL=$(azd env get-values | grep '^APP_URL=' | cut -d'=' -f2- | tr -d '"')
-if [ ! -z "$APP_URL" ]; then
-    echo "🌐 Testing web application at: $APP_URL"
-    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL")
-    if [ "$HTTP_STATUS" = "200" ]; then
-        echo "✅ Web application is responding"
-    else
-        echo "❌ Web application returned status: $HTTP_STATUS"
-    fi
-else
-    echo "❌ Could not retrieve web application URL"
-fi
-
-# 如果已配置则运行评估
-if [ -f "evals/evaluate.py" ]; then
-    echo "📊 Running agent evaluation..."
-    cd evals
-    python -m pip install -r ../src/requirements.txt
-    python -m pip install azure-ai-evaluation
-    python evaluate.py
-    cd ..
-fi
-
-echo "
-🎯 Deployment validation complete!
-
-Next steps:
-1. Access the web application and test basic functionality
-2. Create the second agent (Loyalty Agent) in Microsoft Foundry portal
-3. Upload your product catalog and loyalty program data
-4. Configure agent instructions for your specific use case
-5. Run comprehensive testing with your retail scenarios
-"
+```bash
+python -m pip install -r src/requirements.txt
+pytest tests/test_evaluation.py -s
 ```
 
----
+运行之前，请完成[评估先决条件](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md)。测试会从所选的 `.azure/<environment>/.env` 加载配置；请确认已选择预期的环境。重要输入包括：
 
-### 5.6.4 预期结果
+- `AZURE_EXISTING_AIPROJECT_ENDPOINT`
+- `AZURE_EXISTING_AGENT_ID`，使用当前示例要求的格式（经审查的版本使用 `agent_name:agent_version`）
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`，用作评审模型部署
 
-按照本实施指南操作后，您将获得：
+检查测试以了解评估器选择、阈值、所需角色和模型成本。运行完成并不自动意味着通过了质量门槛；请检查分数、失败/出错的案例以及关联的 Foundry 结果。
 
-1. **已部署的基础设施：**
+### 单独的 AZD 评估扩展
 
-      - 带有模型部署的 Microsoft Foundry 项目
-      - 托管 Web 应用的 Container Apps
-      - 用于产品目录的 AI Search 服务
-      - 用于监控的 Application Insights
+上面的 Python 测试是一个<strong>特定于示例的工作流</strong>。可选的 `azure.ai.evaluations` 扩展是另一种工作流，有自己的 `evals/azure.eval.yaml` 配置。它需要单独安装，不包含在普遍可用的 `microsoft.foundry` 1.0 包中：
 
-2. **初始代理：**
+```bash
+azd extension install azure.ai.evaluations
+azd ai eval --help
+```
 
-      - 配置了基础指令的 Shopper Agent
-      - 启用了文件搜索功能
-      - 配置了跟踪与监控
+有关完整的扩展设置，请参阅[评估工作流和迁移](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md)。从 agents extension beta.22 开始，请勿使用已移除的 `azd ai agent eval` 命令。安装评估扩展不会转换示例的 Python 测试，也不会自动创建评估配置。
 
-3. **准备定制：**
+如需单独进行<strong>正式发布版托管代理练习</strong>，请在本研讨会示例之外的空文件夹中，按照 [Foundry 本地到云端演练](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)操作。它使用 AZD 1.37.0+、`microsoft.foundry` 包、Python 3.13+ 和当前版本的 uv。你将检查 `azure.yaml`，使用 Agent Inspector 在本地测试，为远程 Foundry 构建部署源代码，并在配置 `azd ai eval init --name quality` 之前生成/审查数据集和评分标准。不要替换此示例的测试，也不要假定安装该包会改变其托管模型。
 
-      - 用于添加 Loyalty Agent 的框架
-      - 自定义指令模板
-      - 测试与验证脚本
-      - 监控与评估设置
+## 5.5 AI 红队测试和持续评估
 
-4. **生产就绪：**
+当前示例提供 [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py)。完成其先决条件，并在运行前审查预期目标和成本：
 
-      - 使用红队的安全扫描
-      - 性能监控
-      - 质量评估框架
-      - 可扩展架构
+```bash
+pytest tests/test_red_teaming.py -s
+```
 
-此示例演示了如何在保持安全、监控和可扩展性最佳实践的同时，扩展并定制 AZD 模板以适应特定的企业场景。
+使用经过授权的测试部署和合成数据。审查生成的攻击和结果；此扫描并不能证明应用程序安全或合规。
+
+[可观测性指南](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation)还介绍了在容器启动时配置的持续评估。它评估真实用户交互，而非生成的测试流量，并且不同区域支持的评估器有所不同。没有交互就不会有评估条目。请核实已安装的示例版本和评估器配置，而不要假定每次部署都具有相同的默认值。
+
+身份验证与评估是相互独立的。请按照示例中记录的身份/访问设置操作。没有文档记录的“基本身份验证回退”可用于保护公共端点。
+
+## 5.6 设计练习：零售定制
+
+> [!WARNING]
+> **设计练习，并非已完成的部署**
+
+    The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
+
+编写一份简短计划，涵盖以下内容：
+
+| 领域 | 决策及要收集的证据 |
+|------|----------------------------------|
+| 代理职责 | 从一个代理开始，或说明 Shopper 和 Loyalty 代理分离及路由逻辑的理由 |
+| 数据 | 定义合成目录/奖励数据集以及更新责任归属 |
+| 工具 | 先实现只读处理程序；明确任何写入操作的授权和验证要求 |
+| 模型 | 选择可用的模型/版本/SKU 组合并核实配额；避免预配未使用的模型 |
+| 检索 | 定义索引、嵌入维度、引用和文档级访问控制 |
+| 评估 | 添加预期答案、无依据问题、工具使用和安全案例，并设置明确的阈值 |
+| 运维 | 定义遥测、延迟/错误预算、成本限制和清理责任归属 |
+
+保存 `custom-agents/shopper-agent-instructions.md` 并不会让示例加载它。找到创建/更新代理的应用程序代码，在其中接入经审查的指令，并在测试之前验证生成的代理版本。指令无法授予你尚未实现的数据或工具访问权限。
+
+每次只应用一项更改，重新部署受影响的组件，并重新运行基线问题和评估。保留一个可用版本以供比较。有关架构灵感，请参阅[零售蓝图](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md)，它同样不是完整的零售应用程序。
+
+> [!NOTE]
+> **完成本实验后，你应该已经拥有**
+
+    - [ ] A documented customization scope and cost/region checks
+    - [ ] Evidence that retrieval and tracing work for your selected environment
+    - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
+    - [ ] A list of missing implementation work rather than a claim of automatic production readiness
+
+继续学习[拆除基础设施](6-Teardown-Infrastructure.md)。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**:
-本文档已使用 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译。虽然我们努力确保准确性，但请注意自动翻译可能包含错误或不准确之处。原始文档的母语版本应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们不对因使用本翻译而产生的任何误解或错误解释承担责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

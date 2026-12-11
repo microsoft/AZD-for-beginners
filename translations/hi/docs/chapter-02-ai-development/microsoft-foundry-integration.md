@@ -1,50 +1,54 @@
-# माइक्रोसॉफ्ट फाउंड्री का AZD के साथ एकीकरण
+# AZD के साथ Microsoft Foundry का एकीकरण
 
 **अध्याय नेविगेशन:**
-- **📚 कोर्स होम**: [शुरुआती के लिए AZD](../../README.md)
-- **📖 वर्तमान अध्याय**: अध्याय 2 - एआई-फर्स्ट विकास
-- **⬅️ पिछला अध्याय**: [अध्याय 1: आपकी पहली परियोजना](../chapter-01-foundation/first-project.md)
-- **➡️ अगला**: [एआई मॉडल तैनाती](ai-model-deployment.md)
+- **📚 पाठ्यक्रम होम**: [शुरुआती लोगों के लिए AZD](../../README.md)
+- **📖 वर्तमान अध्याय**: अध्याय 2 - AI-प्रथम विकास
+- **⬅पिछला अध्याय**: [अध्याय 1: आपका पहला प्रोजेक्ट](../chapter-01-foundation/first-project.md)
+- **➡अगला**: [AI एजेंट](agents.md)
 - **🚀 अगला अध्याय**: [अध्याय 3: कॉन्फ़िगरेशन](../chapter-03-configuration/configuration.md)
 
 ## अवलोकन
 
-यह मार्गदर्शिका दिखाती है कि कैसे Microsoft Foundry सेवाओं को Azure Developer CLI (AZD) के साथ एकीकृत किया जाता है ताकि एआई एप्लिकेशन तैनाती को सरल बनाया जा सके। माइक्रोसॉफ्ट फाउंड्री AI एप्लिकेशन बनाने, तैनात करने और प्रबंधित करने के लिए एक व्यापक प्लेटफ़ॉर्म प्रदान करता है, जबकि AZD अवसंरचना और तैनाती प्रक्रिया को सरल बनाता है।
+यह मार्गदर्शिका दिखाती है कि Microsoft Foundry सेवाओं को Azure Developer CLI के साथ कैसे एकीकृत करें (AZD) ताकि AI अनुप्रयोगों की तैनाती सरल हो सके। Microsoft Foundry AI अनुप्रयोगों को बनाने, तैनात करने और प्रबंधित करने के लिए एक व्यापक प्लेटफ़ॉर्म प्रदान करता है, जबकि AZD इंफ़्रास्ट्रक्चर और तैनाती प्रक्रिया को सरल बनाता है।
 
 ## Microsoft Foundry क्या है?
 
-Microsoft Foundry माइक्रोसॉफ्ट का एक एकीकृत एआई विकास मंच है जिसमें शामिल हैं:
+Microsoft Foundry, AI विकास के लिए Microsoft का एकीकृत प्लेटफ़ॉर्म है, जिसमें शामिल हैं:
 
-- **मॉडल कैटलॉग**: अत्याधुनिक एआई मॉडल तक पहुँच
-- **प्रॉम्प्ट फ्लो**: एआई वर्कफ़्लोज़ के लिए विज़ुअल डिज़ाइनर
-- **Microsoft Foundry पोर्टल**: एआई एप्लिकेशन के लिए एकीकृत विकास पर्यावरण
-- **तैनाती विकल्प**: कई होस्टिंग और स्केलिंग विकल्प
-- **सुरक्षा और सुरक्षा**: अंतर्निर्मित जिम्मेदार एआई सुविधाएँ
+- **मॉडल कैटलॉग**: अत्याधुनिक AI मॉडल तक पहुँच
+- **Prompt Flow**: AI वर्कफ़्लो के लिए विज़ुअल डिज़ाइनर
+- **Microsoft Foundry पोर्टल**: AI अनुप्रयोगों के लिए एकीकृत विकास वातावरण
+- **तैनाती विकल्प**: होस्टिंग और स्केलिंग के कई विकल्प
+- **सुरक्षा और संरक्षा**: अंतर्निहित जिम्मेदार AI सुविधाएँ
 
-## AZD + Microsoft Foundry: बेहतर साथ में
+## AZD + Microsoft Foundry: साथ में बेहतर
 
-| फीचर | Microsoft Foundry | AZD एकीकरण लाभ |
+| सुविधा | Microsoft Foundry | AZD एकीकरण का लाभ |
 |---------|-----------------|------------------------|
-| **मॉडल तैनाती** | मैनुअल पोर्टल तैनाती | स्वचालित, पुनरावृत्त तैनातियां |
-| **इन्फ्रास्ट्रक्चर** | क्लिक-थ्रू प्रावधान | इन्फ्रास्ट्रक्चर ऐज़ कोड (बाइसप) |
-| **पर्यावरण प्रबंधन** | एकल पर्यावरण केंद्रित | मल्टी-पर्यावरण (डेव/स्टेजिंग/प्रोड) |
-| **CI/CD एकीकरण** | सीमित | नेटिव GitHub Actions समर्थन |
+| **मॉडल तैनाती** | मैन्युअल पोर्टल तैनाती | स्वचालित, दोहराई जा सकने वाली तैनातियाँ |
+| **इंफ़्रास्ट्रक्चर** | प्रोजेक्ट और संसाधन कॉन्फ़िगरेशन | यहाँ से शुरू करें: `azure.yaml`; आवश्यकता पड़ने पर Bicep या Terraform फ़ाइलें निकालें |
+| **पर्यावरण प्रबंधन** | एकल पर्यावरण पर ध्यान | एकाधिक पर्यावरण (dev/staging/prod) |
+| **CI/CD एकीकरण** | तैनाती और मूल्यांकन सेवाएँ | GitHub Actions या Azure DevOps में कॉन्फ़िगरेशन का पुनः उपयोग |
 | **लागत प्रबंधन** | बुनियादी निगरानी | पर्यावरण-विशिष्ट लागत अनुकूलन |
 
-## पूर्व आवश्यकताएं
+## पूर्वापेक्षाएँ
 
-- उपयुक्त अनुमतियों वाला Azure सदस्यता
-- Azure Developer CLI स्थापित
-- Microsoft Foundry मॉडल सेवाओं की पहुँच
-- Microsoft Foundry की बुनियादी परिचितता
+- उचित अनुमतियों वाली Azure सदस्यता
+- GA Foundry वर्कफ़्लो के लिए Azure Developer CLI 1.37.0 या बाद का संस्करण
+- Microsoft Foundry Models सेवाओं तक पहुँच
+- Microsoft Foundry की बुनियादी जानकारी
 
-> **वर्तमान AZD बेसलाइन:** इन उदाहरणों की समीक्षा `azd` `1.27.1` के खिलाफ की गई है। एआई एजेंट वर्कफ़्लो के लिए, वर्तमान प्रीव्यू एक्सटेंशन रिलीज़ का उपयोग करें और शुरू करने से पहले अपने स्थापित संस्करण की जांच करें।
+> **Foundry GA अपडेट (2026-11-09):** एक्सटेंशन बंडल `microsoft.foundry` संस्करण 1.0 तक पहुँचा और सामान्य रूप से उपलब्ध हुआ [5 नवंबर 2026 को](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)। नीचे दिया गया चरण-दर-चरण अभ्यास उस घोषणा और लिंक की गई Microsoft Learn क्विकस्टार्ट का अनुसरण करता है। यह दस्तावेज़ीकरण की समीक्षा है, लाइव तैनाती का सत्यापन नहीं। वैकल्पिक पूर्वावलोकन सुविधाओं और स्वतंत्र रूप से जारी एक्सटेंशन की अपनी रिलीज़ स्थिति बनी रहती है।
+
+**सीखने के परिणाम:** GA बंडल इंस्टॉल करें, एजेंट के इस घटक की समीक्षा करें: `azure.yaml`, स्थानीय और तैनात प्रतिक्रियाओं की तुलना करें, और मूल्यांकन, CI/CD तथा सफ़ाई की सीमाएँ समझाएँ। एजेंट की चरण-दर-चरण तैनाती के लिए, देखें [होस्टेड एजेंट का चरण-दर-चरण अभ्यास](#hosted-agent-walkthrough-ga)। नीचे दिए गए संसाधन अंश अन्य एकीकरण पैटर्न को कवर करते हैं।
 
 ## मुख्य एकीकरण पैटर्न
 
-### पैटर्न 1: Microsoft Foundry मॉडल एकीकरण
+**उदाहरणों का दायरा:** नीचे दिए गए Bicep में केवल उदाहरणात्मक संसाधन अंश हैं, पूर्ण तैनाती योग्य टेम्पलेट नहीं। इन्हें समाहित करने वाले टेम्पलेट में नाम, `location`, संदर्भित संसाधन, पहचान, आउटपुट और अनुप्रयोग होस्टिंग परिभाषित होने चाहिए। चलाने योग्य शुरुआती बिंदु के लिए लिंक किए गए नमूने का उपयोग करें। Bash उदाहरणों के लिए Azure CLI प्रमाणीकरण अलग से आवश्यक है; यह इससे अलग है: `azd auth login`.
 
-**उपयोग मामला**: Microsoft Foundry मॉडल मॉडल के साथ चैट एप्लिकेशन तैनात करें
+### पैटर्न 1: Microsoft Foundry Models एकीकरण
+
+**उपयोग का मामला**: Microsoft Foundry में Azure OpenAI मॉडल के साथ चैट अनुप्रयोग तैनात करें
 
 ```yaml
 # azure.yaml
@@ -54,11 +58,10 @@ services:
     project: ./api
     host: containerapp
     env:
-      - AZURE_OPENAI_ENDPOINT
-      - AZURE_OPENAI_API_KEY
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
-**इन्फ्रास्ट्रक्चर (main.bicep):**
+**इंफ़्रास्ट्रक्चर (main.bicep):**
 ```bicep
 // Microsoft Foundry Models Account
 resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
@@ -70,7 +73,7 @@ resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
   properties: {
     customSubDomainName: openAIAccountName
-    disableLocalAuth: false
+    disableLocalAuth: true
   }
 }
 
@@ -82,19 +85,21 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 30
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 30 // 30,000 TPM for this text-model deployment type
   }
 }
 ```
 
-### पैटर्न 2: AI खोज + RAG एकीकरण
+कॉलर को खाते के दायरे में एक संलग्न प्रबंधित पहचान और यह चाहिए: `Cognitive Services OpenAI User` ; कुंजियाँ अक्षम करने से पहुँच नहीं मिलती। तैनाती से पहले क्षेत्र/मॉडल/SKU की उपलब्धता और कोटा सत्यापित करें।
 
-**उपयोग मामला**: रिट्रीवल-ऑगमेंटेड जनरेशन (RAG) एप्लिकेशन तैनात करें
+### पैटर्न 2: AI Search + RAG एकीकरण
+
+**उपयोग का मामला**: रिट्रीवल-संवर्धित जनरेशन (RAG) अनुप्रयोग तैनात करें
 
 ```bicep
 // Azure AI Search
@@ -111,20 +116,13 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   }
 }
 
-// Connect Search with OpenAI
-resource searchConnection 'Microsoft.Search/searchServices/dataConnections@2023-11-01' = {
-  parent: searchService
-  name: 'openai-connection'
-  properties: {
-    targetResourceId: openAIAccount.id
-    authenticationMethod: 'managedIdentity'
-  }
-}
 ```
 
-### पैटर्न 3: दस्तावेज़ बुद्धिमत्ता एकीकरण
+इस एकीकरण के लिए कोई `Microsoft.Search/searchServices/dataConnections` ARM संसाधन नहीं है। समर्थित Search डेटा-प्लेन API के माध्यम से Search इंडेक्स, डेटा स्रोत, इंडेक्सर/स्किलसेट या वेक्टराइज़र कॉन्फ़िगर करें। यदि Search किसी एम्बेडिंग मॉडल को कॉल करता है, तो उसकी प्रबंधित पहचान सक्षम करें, संबंधित मॉडल भूमिका प्रदान करें और उसकी एम्बेडिंग स्किल/वेक्टराइज़र कॉन्फ़िगर करें। देखें [एकीकृत वेक्टराइज़ेशन](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
 
-**उपयोग मामला**: दस्तावेज़ प्रसंस्करण और विश्लेषण वर्कफ़्लोज
+### पैटर्न 3: Document Intelligence एकीकरण
+
+**उपयोग का मामला**: दस्तावेज़ प्रसंस्करण और विश्लेषण वर्कफ़्लो
 
 ```bicep
 // Document Intelligence service
@@ -159,31 +157,35 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 
 ### पर्यावरण चर सेटअप
 
-**उत्पादन कॉन्फ़िगरेशन:**
+दस्तावेज़ीकृत AZD सेटिंग्स जैसे `AZURE_LOCATION`को छोड़कर, ये **कस्टम टेम्पलेट इनपुट नाम हैं**. इनका कोई प्रभाव नहीं होता जब तक टेम्पलेट/अनुप्रयोग इन्हें पैरामीटर और होस्ट पर्यावरण मैपिंग के माध्यम से उपयोग न करे। इसके लिए `azure-search-openai-demo`, इसके वास्तविक नामों का उपयोग करें, जैसे `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` और `AZURE_SEARCH_SERVICE_SKU` । मॉडल क्षमता, खाता SKU नहीं है।
+
+**प्रोडक्शन कॉन्फ़िगरेशन:**
 ```bash
-# मुख्य एआई सेवाएँ
+# Core AI services
 azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
 azd env set AZURE_SEARCH_ENDPOINT "https://your-search.search.windows.net"
 azd env set AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT "https://your-formrec.cognitiveservices.azure.com/"
 
-# मॉडल विन्यास
+# Model configurations
 azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
 azd env set AZURE_OPENAI_EMBEDDING_MODEL "text-embedding-3-large"
 
-# प्रदर्शन सेटिंग्स
+# Performance settings
 azd env set AZURE_OPENAI_CAPACITY 30
 azd env set AZURE_SEARCH_SKU "standard"
 ```
 
-**विकास कॉन्फ़िगरेशन:**
+**डेवलपमेंट कॉन्फ़िगरेशन:**
 ```bash
-# विकास के लिए लागत-इष्टतम सेटिंग्स
+# Cost-optimized settings for development
 azd env set AZURE_OPENAI_CAPACITY 10
 azd env set AZURE_SEARCH_SKU "basic"
-azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # मुफ्त स्तर
+azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # Free tier
 ```
 
 ### Key Vault के साथ सुरक्षित कॉन्फ़िगरेशन
+
+स्थानीय कुंजी प्रमाणीकरण अक्षम रखते हुए Entra ID को प्राथमिकता दें। निम्नलिखित केवल एक **पुराना कुंजी-प्रमाणीकरण विकल्प है** उन अनुप्रयोगों के लिए जिन्हें कुंजियाँ चाहिए: इसके लिए कुंजी प्रमाणीकरण सक्षम वाला खाता, होस्ट से जुड़ी अनुप्रयोग पहचान और कार्यशील Key Vault पहुँच/नेटवर्किंग आवश्यक है। कुंजी प्राप्ति को इसके साथ न जोड़ें: `disableLocalAuth: true` और यह अपेक्षा न करें कि कुंजी-आधारित कॉल काम करेंगे।
 
 ```bicep
 // Key Vault for secrets
@@ -192,6 +194,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   location: location
   properties: {
     tenantId: tenant().tenantId
+    enableRbacAuthorization: false // This fragment deliberately uses access policies
     sku: {
       family: 'A'
       name: 'standard'
@@ -218,71 +221,157 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-## तैनाती वर्कफ़्लोज़
+## तैनाती वर्कफ़्लो
 
-### फाउंड्री के लिए AZD एक्सटेंशन्स
+### Foundry के लिए AZD एक्सटेंशन
 
-AZD एक्सटेंशन्स प्रदान करता है जो Microsoft Foundry सेवाओं के साथ कार्य करने के लिए AI-विशिष्ट क्षमताएँ जोड़ते हैं:
+GA वर्कफ़्लो के लिए मुख्य एक्सटेंशन एक-एक करके जोड़ने के बजाय `microsoft.foundry` बंडल इंस्टॉल करें:
 
 ```bash
-# Foundry एजेंट एक्सटेंशन इंस्टॉल करें
-azd extension install azure.ai.agents
+# Check the core CLI, then sign in and install the GA bundle
+azd version
+azd auth login
+azd ext install microsoft.foundry
 
-# फाइन-ट्यूनिंग एक्सटेंशन इंस्टॉल करें
-azd extension install azure.ai.finetune
-
-# कस्टम मॉडल एक्सटेंशन इंस्टॉल करें
-azd extension install azure.ai.models
-
-# इंस्टॉल किए गए एक्सटेंशनों की सूची बनाएं
-azd extension list --installed
-
-# वर्तमान में इंस्टॉल किए गए एजेंट एक्सटेंशन संस्करण का निरीक्षण करें
-azd extension show azure.ai.agents
+# Verify installation and update the bundle when needed
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-AI एक्सटेंशन्स अभी भी प्रीव्यू में तेजी से विकसित हो रहे हैं। यदि कोई कमांड यहां दिखाए गए तरीके से अलग व्यवहार करता है, तो परियोजना का त्रुटि निवारण करने से पहले संबंधित एक्सटेंशन को अपग्रेड करें।
+बंडल agents, connections, inspector, projects, routines, skills और toolboxes इंस्टॉल करता है। यह कोई `microsoft.foundry` कमांड समूह नहीं जोड़ता। आवश्यकता पड़ने पर मूल्यांकन, डेटासेट, फ़ाइन-ट्यूनिंग और कस्टम मॉडल अलग से इंस्टॉल किए जाते हैं। देखें [एक्सटेंशन पैकेजिंग संदर्भ](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions).
 
-### `azd ai` के साथ एजेंट-फर्स्ट तैनाती
+### होस्टेड एजेंट का चरण-दर-चरण अभ्यास (GA)
 
-यदि आपके पास एजेंट मैनिफेस्ट है, तो `azd ai agent init` का उपयोग करके Foundry Agent Service से जुड़ी परियोजना का निर्माण करें:
+एक **होस्टेड एजेंट** Foundry द्वारा प्रबंधित कंप्यूट पर आपका एजेंट कोड चलाता है। यह अभ्यास अपस्ट्रीम के बुनियादी Python Agent Framework Responses API नमूने का उपयोग करता है, अन्य पाठों के क्लासिक Agent Service SDK अंशों का नहीं।
 
-```bash
-# एजेंट मैनिफेस्ट से आरंभ करें
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+#### 1. तैयारी और आरंभ
 
-# Azure पर परिनियोजित करें
-azd up
+इस पाठ्यक्रम की चेकआउट डायरेक्टरी के बाहर एक खाली डायरेक्टरी का उपयोग करें। Python 3.13 या बाद का संस्करण और नवीनतम [uv रिलीज़](https://docs.astral.sh/uv/getting-started/installation/)इंस्टॉल करें। स्टैंडअलोन uv इंस्टॉलेशन में इसका उपयोग किया जा सकता है: `uv self update`। जाँचें: [होस्टेड एजेंट अनुमतियाँ](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)और प्रावधान करने से पहले अपनी सदस्यता और क्षेत्र में मॉडल की उपलब्धता तथा कोटा जाँचें। Azure संसाधनों और स्थानीय मॉडल कॉल पर शुल्क लगता है।
+
+पूरा करें: `azd auth login` और ऊपर दिया गया बंडल इंस्टॉलेशन। स्थानीय नमूना कोड इसका उपयोग करता है: `DefaultAzureCredential`; यदि Azure CLI क्रेडेंशियल उपयोग कर रहे हैं, तो इससे साइन इन करें: `az login` और AZD वाला ही खाता और टेनेंट इस्तेमाल करें। केवल AZD में साइन इन करना Azure CLI में साइन इन करना नहीं है।
+
+Bash या PowerShell में यह एक-पंक्ति कमांड चलाएँ:
+
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
 ```
 
-`azure.ai.agents` के हाल के प्रीव्यू रिलीज़ में भी `azd ai agent init` के लिए टेम्पलेट-आधारित इनिशियलाइज़ेशन समर्थन जोड़ा गया। यदि आप नए एजेंट नमूनों का पालन कर रहे हैं, तो अपने स्थापित संस्करण में उपलब्ध सटीक फ्लैग्स के लिए एक्सटेंशन सहायता देखें।
+कोई नया या मौजूदा Foundry प्रोजेक्ट और इच्छित सदस्यता तथा क्षेत्र चुनें। किसी मॉडल तैनाती का पुनः उपयोग करने के लिए, यह जोड़ें: `--model-deployment <existing-deployment-name>` आरंभीकरण कमांड में **उसे चलाने से पहले**, और मौजूदा प्रोजेक्ट चुनें। बाकी कमांड के लिए उस डायरेक्टरी में बने रहें जिसमें जनरेट की गई यह फ़ाइल है: `azure.yaml` ।
 
-पूर्ण कमांड संदर्भ और फ्लैग्स के लिए [AZD AI CLI Commands](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) देखें।
+#### 2. तैनाती परिभाषा की समीक्षा
 
-### एकल कमांड तैनाती
+खोलें: `azure.yaml` और इन सेटिंग्स को खोजें: [अपस्ट्रीम नमूना](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml):
+
+| सेटिंग | क्या जाँचना है |
+|---------|---------------|
+| `host: azure.ai.project` और `deployments` | इच्छित Foundry प्रोजेक्ट और मॉडल का नाम, संस्करण, तैनाती SKU और क्षमता |
+| `host: azure.ai.agent` और `project` | होस्टेड एजेंट और उसके स्रोत वाली डायरेक्टरी |
+| `codeConfiguration` | Python रनटाइम और एंट्री पॉइंट; समीक्षित नमूना इनका उपयोग करता है: `python_3_13` और `main.py` |
+| `uses` | Foundry प्रोजेक्ट सेवा पर निर्भरता |
+| `container.resources` | CPU और मेमोरी आवंटन, भले ही कोड दूरस्थ रूप से बनाया जाता हो |
+| `env` | मॉडल तैनाती मैपिंग और `PYTHONNOUSERSITE: "1"` ताकि user-site पैकेज लोडिंग अक्षम हो |
+| `infra.provider` | `microsoft.foundry`, जो आवश्यक इंफ़्रास्ट्रक्चर तैयार करता है |
+
+समीक्षित फ़ाइल `azure.yaml` और एजेंट कोड को साथ में कमिट करें। शुरुआत के लिए हाथ से लिखे इंफ़्रास्ट्रक्चर की आवश्यकता नहीं है; जब संपादन योग्य प्रावधान फ़ाइलें चाहिए हों, तो देखें [इंफ़्रास्ट्रक्चर इजेक्शन](https://learn.microsoft.com/azure/foundry/agents/concepts/cli-infrastructure) Bicep या Terraform के लिए और इसका उपयोग जारी रखें: `azd provision`। क्रेडेंशियल या `.azure/` पर्यावरण स्थिति कमिट न करें।
+
+#### 3. प्रावधान और स्थानीय परीक्षण
 
 ```bash
-# एक कमांड के साथ सब कुछ परिनियोजित करें
+azd provision
+azd ai agent run
+```
+
+प्रावधान से अनुपस्थित मॉडल तैनातियाँ बनाई जा सकती हैं **पुनः उपयोग किए गए प्रोजेक्ट में भी**. मॉडल प्रॉम्प्ट की समीक्षा करें और Global Standard या Data Zone Standard जैसे उपलब्ध ऑनलाइन तैनाती प्रकार का चयन करें; कोटा और क्षेत्रीय समर्थन अलग-अलग होते हैं।
+
+स्थानीय रन निर्भरताएँ तैयार करता है और खोलता है **Agent Inspector**, जहाँ आप अनुरोध, प्रतिक्रियाएँ और टूल/मॉडल गतिविधि की जाँच कर सकते हैं। इसे चालू रखें और उसी प्रोजेक्ट डायरेक्टरी में दूसरा टर्मिनल खोलें:
+
+```bash
+azd ai agent invoke --local "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+**जाँच बिंदु:** पुष्टि करें कि आपको प्रासंगिक प्रतिक्रिया मिलती है और आप संबंधित स्थानीय गतिविधि की जाँच कर सकते हैं। स्थानीय निष्पादन भी आपकी Azure मॉडल तैनाती को कॉल करता है; यह ऑफ़लाइन या निःशुल्क परीक्षण नहीं है। सिंथेटिक प्रॉम्प्ट का उपयोग करें और इंस्पेक्टर आउटपुट में सीक्रेट या संवेदनशील डेटा उजागर न करें।
+
+#### 4. तैनाती और तुलना
+
+पूरा होने पर Ctrl+C से स्थानीय रन रोकें। दूरस्थ इनवोकेशन से पहले प्रोजेक्ट का यह कॉन्फ़िगर या सत्यापित करें: [Application Insights कनेक्शन और ट्रेस पढ़ने की पहुँच](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources#connect-application-insights-for-agent-tracing).
+
+```bash
+azd deploy
+azd ai agent invoke "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+कोड तैनाती मोड में AZD दूरस्थ Foundry बिल्ड के लिए स्रोत अपलोड करता है; इस तरीके में स्थानीय कंटेनर बिल्ड की आवश्यकता नहीं है। तैनाती आउटपुट में प्लेग्राउंड और एंडपॉइंट लिंक मिलते हैं। तैनात एजेंट की प्रतिक्रिया और उसका क्लाउड ट्रेस सत्यापित करें; केवल स्थानीय इंस्पेक्टर इवेंट से क्लाउड ट्रेसिंग के काम करने का प्रमाण नहीं मिलता।
+
+बाद के बदलावों के लिए, समर्थित होस्टेड एजेंट कॉन्फ़िगरेशन की समीक्षा इससे करें: `azd deploy --preview`। लॉग स्ट्रीम करें: `azd ai agent monitor --follow`, या सेटअप और पहुँच की समस्याओं का निदान करें: `azd ai agent doctor`। तैनाती पूर्वावलोकन पूर्ण इंफ़्रास्ट्रक्चर या सुरक्षा समीक्षा नहीं है।
+
+#### 5. दोहराई जा सकने वाली गुणवत्ता जाँच जोड़ें
+
+स्वतंत्र रूप से जारी evaluations एक्सटेंशन इंस्टॉल करें, फिर प्रारूप परीक्षण एसेट जनरेट करें:
+
+```bash
+azd ext install azure.ai.evaluations
+azd ai eval generate
+```
+
+एजेंट का इच्छित व्यवहार बताएँ और चुनें **Dataset and evaluator**, फिर **Turn**. मूल्यांकन कॉन्फ़िगर करने से पहले जनरेट किए गए मामलों और ग्रेडिंग रूब्रिक की समीक्षा और संपादन करें, जिसमें असमर्थित प्रश्न का मामला भी शामिल हो:
+
+```bash
+azd ai eval init --name quality
+```
+
+समीक्षित डेटासेट और रूब्रिक चुनें तथा जज मॉडल तैनाती की पुष्टि करें। जाँचें: `evals/azure.eval.yaml` और इसमें उसके मूल्यांकन सेवा संदर्भ को: `azure.yaml`, फिर एसेट पंजीकृत करें और निष्पादित करें:
+
+```bash
+azd up
+azd ai eval run start --eval quality
+```
+
+स्कोर और विफल या त्रुटिपूर्ण मामलों की जाँच करें; मूल्यांकन पूरा होने का अर्थ स्वतः गुणवत्ता जाँच में सफल होना नहीं है। जनरेशन और स्कोरिंग पर भी मॉडल शुल्क लगता है। गैर-गोपनीय कॉन्फ़िगरेशन, डेटासेट और रूब्रिक कमिट करें ताकि टीम के सदस्य बदलावों की तुलना कर सकें। `azd ai agent optimize` किसी संगत मूल्यांकन को आधार के रूप में पुनः उपयोग कर सकता है, लेकिन किसी उम्मीदवार को स्पष्ट रूप से तैनात करने से पहले उसकी समीक्षा करें। देखें [गुणवत्ता गेट और माइग्रेशन](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) पुराने प्रोजेक्ट और CI के लिए।
+
+#### 6. CI में वर्कफ़्लो का पुनः उपयोग/CD
+
+इसके सफल होने के बाद `azd up`, चलाएँ `azd pipeline config` और जनरेट किए गए GitHub Actions या Azure DevOps वर्कफ़्लो की समीक्षा करें। इंस्टॉल करें: `microsoft.foundry` रनर पर, साथ ही `azure.ai.evaluations` यदि मूल्यांकन चला रहे हैं। जनरेट की गई चेकआउट, साइन-इन और पर्यावरण सेटिंग्स बनाए रखें; केवल इंस्टॉलेशन से पाइपलाइन प्रमाणित नहीं होती।
+
+हर चरण के लिए अलग AZD पर्यावरण उपयोग करें, पाइपलाइन पहचान को आवश्यक संसाधन और Foundry अनुमतियाँ दें, और क्रेडेंशियल पाइपलाइन सीक्रेट में रखें या फ़ेडरेटेड पहचान उपयोग करें। मूल्यांकन एसेट कमिट करें और सत्यापित करें कि पहचान संदर्भित डेटासेट/इवैल्यूएटर तक पहुँच सकती है। देखें [पाठ्यक्रम पाइपलाइन उदाहरण](../chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration) और [Foundry CI/CD मार्गदर्शिका](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli).
+
+#### 7. सोच-समझकर सफ़ाई
+
+यदि **इस पर्यावरण द्वारा नया प्रोजेक्ट बनाया गया है**, तो पुष्टि करने से पहले इससे सूचीबद्ध संसाधनों की समीक्षा करें: `azd down` क्योंकि यह संसाधन समूह और उसमें मौजूद सभी चीज़ें हटा देता है।
+
+यदि **प्रोजेक्ट का पुनः उपयोग किया गया है**, `azd down` तो यह प्रोजेक्ट, होस्टेड एजेंट और अन्य संसाधनों को यथावत छोड़ देता है। केवल अपने अनचाहे संसाधन हटाएँ; इसके लिए देखें [क्विकस्टार्ट सफ़ाई मार्गदर्शन](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources); एक अभ्यास की सफ़ाई के लिए साझा संसाधन समूह न हटाएँ।
+
+**पूर्णता जाँच:** समझाएँ कि कौन-सी सेटिंग्स स्थानीय और क्लाउड व्यवहार नियंत्रित करती हैं, स्थानीय और तैनात प्रतिक्रियाएँ दिखाएँ, मूल्यांकन परिणाम की समीक्षा करें और बताएँ कि सफ़ाई के बाद कौन-से संसाधन बचे हैं।
+
+### वैकल्पिक: Microsoft Foundry Skill से स्कैफ़ोल्ड तैयार करें
+
+इंस्टॉल करें: [Microsoft Foundry Skill](https://learn.microsoft.com/azure/foundry/how-to/develop/use-microsoft-foundry-skill) अपने कोडिंग एजेंट होस्ट के लिए, फिर एक अलग खाली फ़ोल्डर खोलें। उससे कोड तैनाती मोड में बुनियादी Python Agent Framework Responses API नमूने का स्कैफ़ोल्ड बनाने, जनरेट की गई इस फ़ाइल को समझाने `azure.yaml`और सदस्यता, क्षेत्र, प्रोजेक्ट तथा मॉडल तैनाती प्रस्तावित करने को कहें। अनुमोदन अनिवार्य करें **Azure संसाधन बनाने से पहले**, , स्थानीय परीक्षण का अनुरोध करें और तैनाती से पहले रुकें। उसके आउटपुट की समीक्षा करें और तैयार होने पर ही ऊपर दिए गए तैनाती चरणों पर आगे बढ़ें।
+
+मौजूदा प्रोजेक्ट के लिए, `--template`/`-t`, अप्रचलित `--manifest`/`-m` वर्तनी की जगह लेता है; फ़्लैग बदलने से पुराने मैनिफ़ेस्ट या नेस्टेड एजेंट कॉन्फ़िगरेशन माइग्रेट नहीं होते। [AI CLI संदर्भ](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init) देखें।
+
+### एकल कमांड परिनियोजन
+
+```bash
+# Deploy everything with one command
 azd up
 
-# या क्रमिक रूप से परिनियोजित करें
-azd provision  # केवल अवसंरचना
-azd deploy     # केवल एप्लिकेशन
+# Or deploy incrementally
+azd provision  # Infrastructure only
+azd deploy     # Application only
 
-# azd 1.23.11+ में लंबी अवधि तक चलने वाले AI ऐप तैनाती के लिए
+# For long-running AI app deployments in azd 1.23.11+
 azd deploy --timeout 1800
 ```
 
-### पर्यावरण-विशिष्ट तैनातियां
+### परिवेश-विशिष्ट परिनियोजन
 
 ```bash
-# विकास पर्यावरण
+# Development environment
 azd env new development
 azd env set AZURE_LOCATION eastus
 azd env set ENVIRONMENT_TYPE dev
 azd up
 
-# उत्पादन पर्यावरण
+# Production environment
 azd env new production
 azd env set AZURE_LOCATION westus2
 azd env set ENVIRONMENT_TYPE prod
@@ -290,9 +379,9 @@ azd env set AZURE_OPENAI_CAPACITY 100
 azd up
 ```
 
-## निगरानी और परिवेक्षणीयता
+## निगरानी और अवलोकनीयता
 
-### एप्लिकेशन इनसाइट्स एकीकरण
+### Application Insights एकीकरण
 
 ```bicep
 // Application Insights for AI application monitoring
@@ -307,34 +396,30 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 }
 
 // Custom metrics for AI operations
-resource customMetrics 'Microsoft.Insights/components/analyticsItems@2015-05-01' = {
-  parent: applicationInsights
-  name: 'AI-Metrics'
-  properties: {
-    name: 'AI Operations Metrics'
-    content: '''
-      requests
-      | where name contains "openai"
-      | summarize 
-          RequestCount = count(),
-          AvgDuration = avg(duration),
-          SuccessRate = countif(success == true) * 100.0 / count()
-      by bin(timestamp, 5m)
-    '''
-  }
-}
+```
+
+इससे एक Insights संसाधन बनाया जाता है, टेलीमेट्री इंस्ट्रूमेंटेशन नहीं। जब आपका ऐप आउटबाउंड मॉडल-कॉल स्पैन उत्सर्जित करने लगे, तो Application Insights Logs में यह उदाहरणात्मक क्वेरी चलाएँ (फ़िल्टर को अपने वास्तविक स्पैन नामों के अनुसार अनुकूलित करें):
+
+```kusto
+dependencies
+| where target contains "openai"
+| summarize RequestCount = count(), AvgDuration = avg(duration),
+    SuccessRate = countif(success == true) * 100.0 / count()
+  by bin(timestamp, 5m)
 ```
 
 ### लागत निगरानी
 
 ```bicep
+// Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
+param budgetStartDate string
+
 // Budget alert for AI services
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-services-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 500
@@ -353,7 +438,9 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-## 🔐 सुरक्षा सर्वोत्तम प्रथाएं
+किसी वास्तविक प्राप्तकर्ता का उपयोग करें और बिलिंग-स्कोप अनुमतियों की पुष्टि करें। बजट अलर्ट भेजता है; यह खर्च की सीमा नहीं है।
+
+## 🔐 सुरक्षा के सर्वोत्तम तरीके
 
 ### प्रबंधित पहचान कॉन्फ़िगरेशन
 
@@ -377,6 +464,8 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 ```
 
 ### नेटवर्क सुरक्षा
+
+इस एंडपॉइंट फ़्रैगमेंट के लिए एक निजी DNS ज़ोन/समूह, VNet लिंक, एप्लिकेशन की VNet कनेक्टिविटी और स्पष्ट सार्वजनिक-पहुँच नीति की भी आवश्यकता है। केवल निजी एंडपॉइंट बनाने से सार्वजनिक पहुँच अक्षम नहीं होती।
 
 ```bicep
 // Private endpoints for AI services
@@ -402,7 +491,7 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 
 ## प्रदर्शन अनुकूलन
 
-### कैशिंग रणनीतियां
+### कैशिंग रणनीतियाँ
 
 ```yaml
 # azure.yaml - Redis cache integration
@@ -411,12 +500,12 @@ services:
     project: ./api
     host: containerapp
     env:
-      - REDIS_CONNECTION_STRING
-      - CACHE_TTL=3600
+      REDIS_CONNECTION_STRING: ${REDIS_CONNECTION_STRING}
+      CACHE_TTL: "3600"
 ```
 
 ```bicep
-// Redis cache for AI responses
+// Existing Azure Cache for Redis example; use Azure Managed Redis for new designs.
 resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
   name: redisCacheName
   location: location
@@ -432,7 +521,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 }
 ```
 
-### स्वचालित-स्केलिंग कॉन्फ़िगरेशन
+Azure Cache for Redis Basic/Standard/Premium [सेवानिवृत्ति की राह पर है](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq); नए परिनियोजनों के लिए Azure Managed Redis का उपयोग करें और उसके मौजूदा टेम्पलेट/प्रमाणीकरण मार्गदर्शन का पालन करें। कैश किए गए AI प्रतिसादों का दायरा प्राधिकरण, मॉडल/निर्देशों और डेटा संस्करण के अनुसार तय करें, और उनकी समय-सीमा निर्धारित करें; केवल क्वेरी टेक्स्ट का उपयोग करके निजी प्रतिसाद कभी साझा न करें।
+
+### ऑटो-स्केलिंग कॉन्फ़िगरेशन
+
+**आंशिक संसाधन:** इन स्केल/इनग्रे‌स सेटिंग्स को प्रबंधित परिवेश, कंटेनर इमेज और संसाधन सीमाओं वाले पूर्ण Container App में मर्ज करें। अधिक रेप्लिका से मॉडल कोटा नहीं बढ़ता।
 
 ```bicep
 // Container App with auto-scaling
@@ -468,243 +561,234 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 ## सामान्य समस्याओं का निवारण
 
-### समस्या 1: OpenAI कोटा पार हो गया
+### समस्या 1: OpenAI कोटा समाप्त
 
 **लक्षण:**
-- तैनाती कोटा त्रुटियों के साथ विफल होती है
+- परिनियोजन कोटा त्रुटियों के साथ विफल होता है
 - एप्लिकेशन लॉग में 429 त्रुटियाँ
 
 **समाधान:**
 ```bash
-# वर्तमान कोटा उपयोग जांचें
+# Check current quota usage
 az cognitiveservices usage list --location eastus
 
-# विभिन्न क्षेत्र का प्रयास करें
+# Try a different region in a NEW disposable environment, not by moving resources
+azd env new quota-region-test
 azd env set AZURE_LOCATION westus2
 azd up
 
-# अस्थायी रूप से क्षमता कम करें
+# Alternative: select the ORIGINAL environment before reducing its capacity
+# azd env select <original-environment>
 azd env set AZURE_OPENAI_CAPACITY 10
-azd deploy
+azd provision
 ```
 
-### समस्या 2: प्रमाणीकरण विफलताएं
+ऊपर दिया गया क्षमता वेरिएबल केवल उस कस्टम टेम्पलेट पर लागू होता है जिसे इसका उपयोग करने के लिए जोड़ा गया हो। RAG नमूने के लिए, `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` का उपयोग करें। मौजूदा संसाधनों को वहीं स्थानांतरित करने के लिए `AZURE_LOCATION` न बदलें; नए क्षेत्र के लिए अलग परिवेश बनाएँ और माइग्रेशन/सफ़ाई की योजना बनाएँ।
+
+### समस्या 2: प्रमाणीकरण विफलताएँ
 
 **लक्षण:**
-- एआई सेवाओं को कॉल करते समय 401/403 त्रुटियाँ
-- "Access denied" संदेश
+- AI सेवाओं को कॉल करते समय 401/403 त्रुटियाँ
+- "पहुँच अस्वीकृत" संदेश
 
 **समाधान:**
 ```bash
-# भूमिका असाइनमेंट सत्यापित करें
+# Verify role assignments
 az role assignment list --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 
-# प्रबंधित पहचान विन्यास जांचें
-az webapp identity show --name YOUR_APP --resource-group YOUR_RG
+# Check managed identity configuration
+az containerapp identity show --name YOUR_APP --resource-group YOUR_RG
 
-# कुंजी वॉल्ट एक्सेस मान्य करें
-az keyvault secret show --vault-name YOUR_KV --name openai-api-key
+# Validate Key Vault access
+az keyvault secret show --vault-name YOUR_KV --name openai-api-key --query id -o tsv
 ```
 
-### समस्या 3: मॉडल तैनाती समस्याएं
+### समस्या 3: मॉडल परिनियोजन समस्याएँ
 
 **लक्षण:**
-- तैनाती में मॉडल उपलब्ध नहीं हैं
+- परिनियोजन में मॉडल उपलब्ध नहीं हैं
 - विशिष्ट मॉडल संस्करण विफल हो रहे हैं
 
 **समाधान:**
 ```bash
-# क्षेत्र द्वारा उपलब्ध मॉडलों की सूची बनाएं
+# List available models by region
 az cognitiveservices model list --location eastus
 
-# बाइसप टेम्पलेट में मॉडल संस्करण अपडेट करें
-# मॉडल क्षमता आवश्यकताओं की जांच करें
+# Update model version in bicep template
+# Check model capacity requirements
 ```
 
-## उदाहरण टेम्पलेट्स
+## उदाहरण टेम्पलेट
 
-### RAG चैट एप्लिकेशन (पायथन)
+ये विकल्प हैं, क्रमिक कमांड नहीं। हर टेम्पलेट को अलग, खाली डायरेक्टरी में शुरू करें। स्पष्ट `.` गंतव्य आपके मौजूदा डायरेक्टरी में आरंभीकरण करता है; अन्यथा मौजूदा AZD आपके शेल की कार्यशील डायरेक्टरी बदले बिना टेम्पलेट के नाम वाली चाइल्ड डायरेक्टरी बना सकता है।
 
-**रिपॉजिटरी**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
+### RAG चैट एप्लिकेशन (Python)
 
-**सेवाएं**: Azure OpenAI + Azure AI Search + Azure Container Apps + Azure Blob Storage
+**रिपॉज़िटरी**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
 
-**विवरण**: सबसे लोकप्रिय Azure AI नमूना — एक उत्पादन-तैयार RAG चैट ऐप जो आपको अपने दस्तावेजों पर प्रश्न पूछने देता है। चैट के लिए GPT-4.1-मिनी, एम्बेडिंग के लिए text-embedding-3-large, और रिट्रीवल के लिए Azure AI Search उपयोग करता है। मल्टीमॉडल दस्तावेज़, स्पीच इनपुट/आउटपुट, Microsoft Entra प्रमाणीकरण, और एप्लिकेशन इनसाइट्स ट्रेसिंग को सपोर्ट करता है।
+**सेवाएँ**: Azure OpenAI + Azure AI Search + Azure Container Apps + Azure Blob Storage
+
+**विवरण**: Azure AI Search पुनर्प्राप्ति के साथ, आपके दस्तावेज़ों के बारे में प्रश्नों के लिए एक RAG चैट संदर्भ एप्लिकेशन। उपयोग से पहले मौजूदा नमूने द्वारा समर्थित मॉडल, वैकल्पिक सुविधाएँ, लागत मार्गदर्शन और प्रोडक्शन-तैयारी की समीक्षा करें; किसी नमूने को परिनियोजित करने से एप्लिकेशन प्रोडक्शन के लिए तैयार नहीं हो जाता।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 azd up
 ```
 
 ### RAG चैट एप्लिकेशन (.NET)
 
-**रिपॉजिटरी**: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
+**रिपॉज़िटरी**: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
 
-**सेवाएं**: Azure OpenAI + Azure AI Search + Azure Container Apps + Semantic Kernel
+**सेवाएँ**: Azure OpenAI + Azure AI Search + Azure Container Apps + Semantic Kernel
 
-**विवरण**: पायथन RAG चैट नमूने का .NET/C# समकक्ष। ASP.NET कोर मिनिमल API और ब्लेज़र वेबअसेंबली फ्रंटेंड के साथ बनाया गया। वॉयस चैट, GPT-4o-मिनी विज़न समर्थन, और एक सहयोगी .NET MAUI ब्लेज़र हाइब्रिड डेस्कटॉप/मोबाइल क्लाइंट शामिल हैं।
+**विवरण**: Python RAG चैट नमूने का .NET/C# समकक्ष। ASP.NET Core Minimal API और Blazor WebAssembly फ़्रंटएंड से निर्मित। इसमें वॉइस चैट, GPT-4o-mini विज़न समर्थन और एक सहयोगी .NET MAUI Blazor Hybrid डेस्कटॉप/मोबाइल क्लाइंट शामिल है।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template azure-search-openai-demo-csharp
+azd init --template azure-search-openai-demo-csharp .
 azd up
 ```
 
-### RAG चैट एप्लिकेशन (जावा)
+### RAG चैट एप्लिकेशन (Java)
 
-**रिपॉजिटरी**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
+**रिपॉज़िटरी**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
 
-**सेवाएं**: Azure OpenAI + Azure AI Search + Azure Container Apps / AKS + Langchain4J + Azure Cosmos DB
+**सेवाएँ**: Azure OpenAI + Azure AI Search + Azure Container Apps / AKS + Langchain4J + Azure Cosmos DB
 
-**विवरण**: Langchain4J का उपयोग करके RAG चैट नमूने का जावा संस्करण। माइक्रोसर्विस इवेंट-चालित वास्तुकला, कई खोज रणनीतियों (टेक्स्ट, वेक्टर, हाइब्रिड), दस्तावेज़ अपलोड Azure Document Intelligence के साथ, और Azure Container Apps या Azure Kubernetes Service पर तैनाती का समर्थन करता है।
+**विवरण**: AI ऑर्केस्ट्रेशन के लिए Langchain4J का उपयोग करने वाला RAG चैट नमूने का Java संस्करण। माइक्रोसर्विस इवेंट-ड्रिवन आर्किटेक्चर, कई खोज रणनीतियों (टेक्स्ट, वेक्टर, हाइब्रिड), Azure Document Intelligence के साथ दस्तावेज़ अपलोड और Azure Container Apps या Azure Kubernetes Service पर परिनियोजन का समर्थन करता है।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template azure-search-openai-demo-java
+azd init --template azure-search-openai-demo-java .
 azd up
 ```
 
-### Microsoft Foundry के साथ एंटरप्राइज़ रिटेल कोपाइलेट
+### Microsoft Foundry के साथ एंटरप्राइज़ रिटेल कोपायलट
 
-**रिपॉजिटरी**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
+**रिपॉज़िटरी**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
 
-**सेवाएं**: Azure OpenAI + Microsoft Foundry + Prompty + Azure AI Search + Azure Container Apps + Azure Cosmos DB
+**सेवाएँ**: Azure OpenAI + Microsoft Foundry + Prompty + Azure AI Search + Azure Container Apps + Azure Cosmos DB
 
-**विवरण**: Microsoft Foundry और Prompty के साथ एंड-टू-एंड रिटेल RAG कोपाइलेट। Contoso आउटडोर रिटेलर चैटबॉट जो उत्पाद कैटलॉग और ग्राहक आदेश डेटा में आधारित उत्तर प्रदान करता है। पूरा GenAIOps वर्कफ़्लो दिखाता है — Prompty के साथ प्रोटोटाइप, AI-सहायता प्राप्त मूल्यांकनकर्ताओं के साथ मूल्यांकन, और AZD के द्वारा Container Apps में तैनाती।
+**विवरण**: Microsoft Foundry और Prompty का उपयोग करने वाला एंड-टू-एंड रिटेल RAG कोपायलट। Contoso Outdoor रिटेलर का चैटबॉट, जो उत्पाद कैटलॉग और ग्राहक ऑर्डर डेटा के आधार पर जवाब देता है। यह संपूर्ण GenAIOps वर्कफ़्लो दिखाता है — Prompty के साथ प्रोटोटाइप बनाएँ, AI-सहायता प्राप्त मूल्यांकनकर्ताओं से मूल्यांकन करें और AZD के ज़रिए Container Apps पर परिनियोजित करें।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template contoso-chat
+azd init --template contoso-chat .
 azd up
 ```
 
 ### रचनात्मक लेखन मल्टी-एजेंट एप्लिकेशन
 
-**रिपॉजिटरी**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
+**रिपॉज़िटरी**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
 
-**सेवाएं**: Azure OpenAI + Azure AI Agent Service + Bing Grounding + Azure AI Search + Azure Container Apps
+**सेवाएँ**: Azure OpenAI + Azure AI Agent Service + Bing Grounding + Azure AI Search + Azure Container Apps
 
-**विवरण**: Prompty के साथ AI एजेंट ऑर्केस्ट्रेशन दिखाने वाला मल्टी-एजेंट नमूना। एक शोध एजेंट (Bing Grounding in Azure AI Agent Service), एक उत्पाद एजेंट (Azure AI Search), एक लेखक एजेंट, और एक संपादक एजेंट का उपयोग करके अच्छी तरह से शोध किए गए लेख सहकारी रूप से बनाता है। GitHub Actions में मूल्यांकन के साथ CI/CD शामिल है।
+**विवरण**: Prompty के साथ AI एजेंट ऑर्केस्ट्रेशन दिखाने वाला मल्टी-एजेंट नमूना। शोध एजेंट (Azure AI Agent Service में Bing Grounding), उत्पाद एजेंट (Azure AI Search), लेखक एजेंट और संपादक एजेंट का उपयोग करके अच्छी तरह शोध किए गए लेख सहयोगपूर्वक तैयार करता है। इसमें GitHub Actions में मूल्यांकन के साथ CI/CD शामिल है।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template contoso-creative-writer
+azd init --template contoso-creative-writer .
 azd up
 ```
 
 ### सर्वरलेस RAG चैट (JavaScript/TypeScript)
 
-**रिपॉजिटरी**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
+**रिपॉज़िटरी**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
 
-**सेवाएं**: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB for NoSQL + LangChain.js
+**सेवाएँ**: Azure OpenAI + Azure Functions + Azure Static Web Apps + NoSQL के लिए Azure Cosmos DB + LangChain.js
 
-**विवरण**: LangChain.js का उपयोग करते हुए पूर्णतया सर्वरलेस RAG चैटबॉट, API के लिए Azure Functions और होस्टिंग के लिए Azure Static Web Apps के साथ। Azure Cosmos DB दोनों वेक्टर स्टोर और चैट इतिहास डेटाबेस के रूप में उपयोग करता है। स्थानीय विकास के लिए ओल्लामा के साथ ज़ीरो-लागत परीक्षण का समर्थन करता है।
-
-**त्वरित शुरुआत**:
-```bash
-azd init --template serverless-chat-langchainjs
-azd up
-```
-
-### अपने डेटा के साथ चैट सॉल्यूशन एक्सेलेरेटर
-
-**रिपॉजिटरी**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
-
-**सेवाएं**: Azure OpenAI + Azure AI Search + Azure App Service + Azure Document Intelligence + Azure Functions + Azure Cosmos DB / PostgreSQL
-
-**विवरण**: दस्तावेज़ अपलोड/प्रबंधन के लिए एडमिन पोर्टल वाला एंटरप्राइज़-ग्रेड RAG सॉल्यूशन एक्सेलेरेटर, विभिन्न ऑर्केस्ट्रेटर विकल्प (Semantic Kernel, LangChain, Prompt Flow), स्पीच-टू-टेक्स्ट, Microsoft Teams एकीकरण, और PostgreSQL या Cosmos DB बैकएंड का विकल्प। उत्पादन RAG परिदृश्यों के लिए एक अनुकूलन योग्य प्रारंभिक बिंदु के रूप में डिज़ाइन किया गया।
+**विवरण**: API के लिए Azure Functions और होस्टिंग के लिए Azure Static Web Apps का उपयोग करने वाला, LangChain.js पर आधारित पूरी तरह सर्वरलेस RAG चैटबॉट। Azure Cosmos DB का उपयोग वेक्टर स्टोर और चैट इतिहास डेटाबेस, दोनों के रूप में करता है। शून्य लागत पर परीक्षण के लिए Ollama के साथ स्थानीय विकास का समर्थन करता है।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template chat-with-your-data-solution-accelerator
+azd init --template serverless-chat-langchainjs .
 azd up
 ```
 
-### AI यात्रा एजेंट — मल्टी-एजेंट MCP ऑर्केस्ट्रेशन
+### अपने डेटा के साथ चैट समाधान एक्सेलेरेटर
 
-**रिपॉजिटरी**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
+**रिपॉज़िटरी**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
 
-**सेवाएं**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP सर्वर (.NET, Python, Java, TypeScript)
+**सेवाएँ**: Microsoft Foundry + Azure Container Apps (वेब/API/इंजेशन) + Cosmos DB के साथ Azure AI Search, या pgvector के साथ PostgreSQL
 
-**विवरण**: तीन फ्रेमवर्क (LangChain.js, LlamaIndex.TS, और Microsoft Agent Framework) का उपयोग करते हुए मल्टी-एजेंट AI ऑर्केस्ट्रेशन के लिए संदर्भ आवेदन। चार भाषाओं में MCP (Model Context Protocol) सर्वर को सर्वरलेस Azure Container Apps के रूप में तैनात करता है, OpenTelemetry निगरानी के साथ।
+**विवरण**: उद्धरणों के साथ दस्तावेज़-आधारित चैट एक्सेलेरेटर। मौजूदा नमूना React फ़्रंटएंड, FastAPI बैकएंड और Functions इंजेशन वर्कर को Container Apps पर होस्ट करता है; ऑर्केस्ट्रेटर विकल्प Agent Framework और LangGraph हैं। डेटाबेस/पुनर्प्राप्ति विकल्प परिनियोजन के समय चुने जाते हैं। यह एक शुरुआती आधार है, तैयार-से-उपयोग प्रोडक्शन सिस्टम नहीं; यह न मानें कि पुराने App Service, Semantic Kernel या Prompt Flow वैरिएंट मौजूदा डिफ़ॉल्ट का वर्णन करते हैं।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template azure-ai-travel-agents
+azd init --template chat-with-your-data-solution-accelerator .
 azd up
 ```
 
-### Azure AI स्टार्टर
+### AI ट्रैवल एजेंट — मल्टी-एजेंट MCP ऑर्केस्ट्रेशन
 
-**रिपॉजिटरी**: [azd-ai-starter](https://github.com/Azure/azd-ai-starter)
+**रिपॉज़िटरी**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
 
-**सेवाएं**: Azure AI सेवाएं + Azure OpenAI
+**सेवाएँ**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP सर्वर (.NET, Python, Java, TypeScript)
 
-**विवरण**: न्यूनतम बाइसप टेम्पलेट जो कॉन्फ़िगर किए गए मशीन लर्निंग मॉडलों के साथ Azure AI सेवाओं को तैनात करता है। जब आपको केवल Azure AI अवसंरचना की आवश्यकता होती है बिना पूरे एप्लिकेशन स्टैक के तो यह हल्का प्रारंभिक बिंदु है।
+**विवरण**: तीन फ़्रेमवर्क (LangChain.js, LlamaIndex.TS और Microsoft Agent Framework) का उपयोग करके मल्टी-एजेंट AI ऑर्केस्ट्रेशन के लिए संदर्भ एप्लिकेशन। इसमें चार भाषाओं के MCP (Model Context Protocol) सर्वर शामिल हैं, जिन्हें OpenTelemetry निगरानी के साथ सर्वरलेस Azure Container Apps के रूप में परिनियोजित किया जाता है।
 
 **त्वरित शुरुआत**:
 ```bash
-azd init --template azd-ai-starter
+azd init --template azure-ai-travel-agents .
 azd up
 ```
 
-> **और टेम्पलेट्स ब्राउज़ करें**: भाषाओं और परिदृश्यों में 80+ AI-विशिष्ट AZD टेम्पलेट्स के लिए [Awesome AZD AI Template Gallery](https://azure.github.io/awesome-azd/?tags=ai) पर जाएं।
+> **और टेम्पलेट देखें**: भाषाओं और परिदृश्यों के लिए वर्तमान में उपलब्ध टेम्पलेट देखने हेतु [Awesome AZD AI Template Gallery](https://azure.github.io/awesome-azd/?tags=ai) पर जाएँ। लिंक किया गया हर उदाहरण एक बाहरी रिपॉज़िटरी है, इस पाठ्यक्रम के साथ दिया गया स्थानीय उदाहरण नहीं; परिनियोजन से पहले उसकी मौजूदा पूर्वापेक्षाओं और प्रोडक्शन मार्गदर्शन की जाँच करें।
 
-## अगले कदम
+## अगले चरण
 
-1. **उदाहरण आज़माएं**: एक पूर्व-निर्मित टेम्पलेट से शुरुआत करें जो आपके उपयोग मामले से मेल खाता हो
-2. **अपनी आवश्यकताओं के अनुसार अनुकूलित करें**: इन्फ्रास्ट्रक्चर और एप्लिकेशन कोड संशोधित करें
-3. **मॉनिटरिंग जोड़ें**: व्यापक पर्यवेक्षण लागू करें
-4. **लागत अनुकूलित करें**: आपके बजट के लिए विन्यासों को सूक्ष्म समायोजित करें
-5. **अपनी तैनाती को सुरक्षित करें**: एंटरप्राइज़ सुरक्षा पैटर्न लागू करें
-6. **उत्पादन में स्केल करें**: मल्टी-रीजन और उच्च उपलब्धता फीचर्स जोड़ें
+1. **उदाहरण आज़माएँ**: अपने उपयोग के मामले से मेल खाने वाले पूर्व-निर्मित टेम्पलेट से शुरुआत करें
+2. **अपनी ज़रूरतों के अनुसार अनुकूलित करें**: इन्फ़्रास्ट्रक्चर और एप्लिकेशन कोड में बदलाव करें
+3. **निगरानी जोड़ें**: व्यापक अवलोकनीयता लागू करें
+4. **लागत अनुकूलित करें**: अपने बजट के अनुसार कॉन्फ़िगरेशन को बेहतर बनाएँ
+5. **अपना परिनियोजन सुरक्षित करें**: एंटरप्राइज़ सुरक्षा पैटर्न लागू करें
+6. **प्रोडक्शन तक स्केल करें**: मल्टी-रीजन और उच्च उपलब्धता वाली सुविधाएँ जोड़ें
 
 ## 🎯 व्यावहारिक अभ्यास
 
-### अभ्यास 1: Microsoft Foundry मॉडल चैट ऐप तैनात करें (30 मिनट)
-**लक्ष्य**: एक उत्पादन-तैयार AI चैट एप्लिकेशन तैनात करें और परीक्षण करें
+### अभ्यास 1: Microsoft Foundry Models चैट ऐप परिनियोजित करें (30 मिनट)
+**लक्ष्य**: AI चैट संदर्भ एप्लिकेशन परिनियोजित करें और उसका परीक्षण करें
 
 ```bash
-# टेम्पलेट प्रारंभ करें
+# Initialize template
 mkdir ai-chat-demo && cd ai-chat-demo
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 
-# पर्यावरण वेरिएबल सेट करें
+# Set environment variables
 azd env set AZURE_LOCATION eastus2
-azd env set AZURE_OPENAI_CAPACITY 30
+azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 30
 
-# तैनात करें
+# Deploy
 azd up
 
-# एप्लिकेशन का परीक्षण करें
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-echo "Chat app: $WEB_URL"
+# Test the application
+azd show
+# Open the web endpoint shown; do not assume a service name/JSON shape.
 
-# एआई संचालन की निगरानी करें
+# Monitor AI operations
 azd monitor
 
-# साफ़-सफाई करें
-azd down --force --purge
+# Review the listed resources and confirm cleanup
+azd down
 ```
 
-**सफलता मानदंड:**
-- [ ] तैनाती बिना कोटा त्रुटियों के पूरी हो जाए
-- [ ] ब्राउज़र में चैट इंटरफ़ेस तक पहुँच हो सके
-- [ ] प्रश्न पूछ सकें और AI-संचालित उत्तर प्राप्त कर सकें
-- [ ] एप्लिकेशन इनसाइट्स टेलीमेट्री डेटा दिखाए
-- [ ] संसाधनों को सफलतापूर्वक साफ़ किया गया हो
+**सफलता के मानदंड:**
+- [ ] कोटा त्रुटियों के बिना परिनियोजन पूरा होता है
+- [ ] ब्राउज़र में चैट इंटरफ़ेस तक पहुँच सकते हैं
+- [ ] प्रश्न पूछ सकते हैं और AI-आधारित जवाब पा सकते हैं
+- [ ] Application Insights टेलीमेट्री डेटा दिखाता है
+- [ ] संसाधनों को सफलतापूर्वक साफ़ किया गया है
 
-**अनुमानित लागत**: 30 मिनट के परीक्षण के लिए $5-10
+**लागत:** परिनियोजन से पहले नमूने की मौजूदा लागत मार्गदर्शिका और चुने गए SKU देखें। संसाधन हटाए जाने तक बिलिंग जारी रहती है; हर कॉन्फ़िगरेशन के लिए 30 मिनट का कोई निश्चित अनुमान लागू नहीं होता।
 
-### अभ्यास 2: मल्टी-मॉडल तैनाती कॉन्फ़िगर करें (45 मिनट)
-**लक्ष्य**: अलग-अलग कॉन्फ़िगरेशन के साथ कई AI मॉडल तैनात करें
+### अभ्यास 2: मल्टी-मॉडल परिनियोजन कॉन्फ़िगर करें (45 मिनट)
+**लक्ष्य**: अलग-अलग कॉन्फ़िगरेशन वाले कई AI मॉडल परिनियोजित करें
 
-```bash
-# कस्टम बिसेप कॉन्फ़िगरेशन बनाएं
-cat > infra/ai-models.bicep << 'EOF'
+**शुरुआती बिंदु:** एक मौजूदा Azure OpenAI खाता और एक AZD संसाधन-समूह मॉड्यूल, जो इस फ़ाइल को कॉल कर सकता है। अपने एडिटर का उपयोग करके निम्न सामग्री वाली `infra/ai-models.bicep` बनाएँ। केवल `infra/` के अंतर्गत होने भर से यह अपने-आप परिनियोजित नहीं होती।
+
+```bicep
 param openAiAccountName string
-param location string
 
 resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' existing = {
   name: openAiAccountName
@@ -718,12 +802,12 @@ resource gpt4omini 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 30
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 30
   }
 }
 
@@ -737,39 +821,53 @@ resource embedding 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
       name: 'text-embedding-3-large'
       version: '1'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 50
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 50
   }
   dependsOn: [gpt4omini]
 }
-EOF
-
-# तैनात करें और सत्यापित करें
-azd provision
-azd show
 ```
 
-**सफलता मानदंड:**
-- [ ] कई मॉडल सफलतापूर्वक तैनात हो गए
-- [ ] विभिन्न क्षमता सेटिंग्स लागू की गईं
-- [ ] मॉडल API के माध्यम से सुलभ हैं
+खाते का स्वामित्व रखने वाले संसाधन-समूह-स्कोप वाले मॉड्यूल से, एक मॉड्यूल इनवोकेशन जोड़ें (प्रतीक नाम को अपने वास्तविक खाते के अनुसार अनुकूलित करें):
+
+```bicep
+module additionalModels 'ai-models.bicep' = {
+  name: 'additional-models'
+  params: {
+    openAiAccountName: openAIAccount.name
+  }
+}
+```
+
+दोनों मॉड्यूल में एक ही परिनियोजन घोषित न करें। यदि AZD एंट्री पॉइंट सदस्यता-स्कोप वाला है, तो इसे उसके संसाधन-समूह-स्कोप वाले चाइल्ड मॉड्यूल से इनवोक करें और सापेक्ष पथ समायोजित करें। उस कंटेनिंग मॉड्यूल को `az bicep build --file <path-to-containing-module>` से बिल्ड करें, फिर:
+
+```bash
+azd provision
+az cognitiveservices account deployment list \
+  --name YOUR_OPENAI_ACCOUNT --resource-group YOUR_RG \
+  --query "[].{deployment:name,model:properties.model.name,version:properties.model.version,capacity:sku.capacity}" -o table
+```
+
+**सफलता के मानदंड:**
+- [ ] कई मॉडल सफलतापूर्वक परिनियोजित किए गए
+- [ ] क्षमता की अलग-अलग सेटिंग लागू की गईं
+- [ ] मॉडल API के ज़रिए उपलब्ध हैं
 - [ ] एप्लिकेशन से दोनों मॉडलों को कॉल कर सकते हैं
 
 ### अभ्यास 3: लागत निगरानी लागू करें (20 मिनट)
-**लक्ष्य**: बजट अलर्ट और लागत ट्रैकिंग सेटअप करें
+**लक्ष्य**: बजट अलर्ट और लागत ट्रैकिंग सेट अप करें
 
-```bash
-# बजट अलर्ट Bicep में जोड़ें
-cat >> infra/main.bicep << 'EOF'
+**शुरुआती बिंदु:** ऊपर दिया गया बजट पैटर्न और संसाधन-समूह-स्कोप वाला इन्फ़्रास्ट्रक्चर मॉड्यूल। अपने एडिटर का उपयोग करके यह संसाधन जोड़ें; अपने पैरामीटर मैपिंग से `budgetStartDate` पास करें (यदि पैरामीटर पहले से घोषित है, तो उसे दोबारा घोषित न करें)। प्राप्तकर्ता बदलें और पुष्टि करें कि आपके पास बजट लिखने की अनुमति है।
 
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+```bicep
+param budgetStartDate string
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-monthly-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2025-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 200
@@ -790,37 +888,41 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
     }
   }
 }
-EOF
-
-# बजट अलर्ट तैनात करें
-azd provision
-
-# वर्तमान लागतें जांचें
-az consumption usage list --start-date $(date -d '7 days ago' +%Y-%m-%d) --end-date $(date +%Y-%m-%d)
 ```
 
-**सफलता मानदंड:**
+```bash
+# Deploy budget alert
+azd provision
+
+# Verify the budget at its resource-group scope
+az rest --method get \
+  --url "https://management.azure.com/subscriptions/YOUR_SUB/resourceGroups/YOUR_RG/providers/Microsoft.Consumption/budgets/ai-monthly-budget?api-version=2024-08-01"
+```
+
+अपेक्षित परिणाम: प्रतिसाद में `amount: 200`, दोनों थ्रेशहोल्ड और आपका प्राप्तकर्ता शामिल हों। वास्तविक शुल्कों के लिए पोर्टल में Cost Management देखें; लागत डेटा देर से उपलब्ध होता है और छोटे अभ्यास के दौरान अलर्ट का आना आवश्यक नहीं है।
+
+**सफलता के मानदंड:**
 - [ ] Azure में बजट अलर्ट बनाया गया
-- [ ] ईमेल सूचनाएं कॉन्फ़िगर की गईं
-- [ ] Azure पोर्टल में लागत डेटा देख सकते हैं
-- [ ] बजट सीमा उपयुक्त रूप से सेट की गई
+- [ ] ईमेल सूचनाएँ कॉन्फ़िगर की गईं
+- [ ] Azure Portal में लागत डेटा देख सकते हैं
+- [ ] बजट थ्रेशहोल्ड उचित रूप से सेट किए गए
 
 ## 💡 अक्सर पूछे जाने वाले प्रश्न
 
 <details>
-<summary><strong>विकास के दौरान Microsoft Foundry मॉडल की लागत कैसे कम करें?</strong></summary>
+<summary><strong>विकास के दौरान Microsoft Foundry Models की लागत कैसे कम करूँ?</strong></summary>
 
-1. **मुफ्त स्तरीय उपयोग करें**: Microsoft Foundry मॉडल प्रति माह 50,000 टोकन मुफ्त प्रदान करता है
-2. **क्षमता कम करें**: विकास के लिए 30+ की बजाय TPM 10 सेट करें
-3. **azd down का उपयोग करें**: जब सक्रिय रूप से विकास नहीं कर रहे हों तो संसाधनों को समाप्त करें
-4. **उत्तर कैश करें**: पुनः पूछे जाने वाले प्रश्नों के लिए Redis कैश लागू करें
-5. **प्रॉम्प्ट इंजीनियरिंग का उपयोग करें**: कुशल प्रॉम्प्ट के साथ टोकन उपयोग कम करें
-
+1. **कीमतें जाँचें**: Azure OpenAI मॉडल के लिए प्रति माह 50,000 टोकन की कोई सार्वभौमिक निःशुल्क सीमा नहीं है
+2. **क्षमता उचित आकार की रखें**: इन Standard टेक्स्ट मॉडलों के लिए क्षमता `10` का अर्थ आम तौर पर 10,000 TPM होता है, 10 TPM नहीं। इस दर सीमा को घटाने से प्रति-टोकन कीमतें कम नहीं होतीं
+3. **azd down का उपयोग करें**: सक्रिय रूप से विकास न करते समय अस्थायी संसाधन हटाएँ (यह डी-एलोकेशन नहीं है)
+4. **जवाब कैश करें**: बार-बार होने वाली क्वेरी के लिए Redis कैश लागू करें
+5. **प्रॉम्प्ट इंजीनियरिंग का उपयोग करें**: कुशल प्रॉम्प्ट से टोकन का उपयोग घटाएँ
 
 ```bash
-# विकास विन्यास
-azd env set AZURE_OPENAI_CAPACITY 10
-azd env set ENABLE_RESPONSE_CACHE true
+# Development configuration
+azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 10
+azd provision
+# Caching requires application code and infrastructure; no universal AZD toggle.
 ```
 </details>
 
@@ -828,67 +930,67 @@ azd env set ENABLE_RESPONSE_CACHE true
 <summary><strong>Microsoft Foundry Models और OpenAI API में क्या अंतर है?</strong></summary>
 
 **Microsoft Foundry Models**:
-- एंटरप्राइज सुरक्षा और अनुपालन
+- एंटरप्राइज़ सुरक्षा और अनुपालन
 - निजी नेटवर्क एकीकरण
-- SLA गारंटी
+- SLA गारंटियाँ
 - प्रबंधित पहचान प्रमाणीकरण
-- उच्च क्वोटा उपलब्ध
+- अधिक कोटा उपलब्ध
 
-**OpenAI API**:
-- नए मॉडलों तक तेज़ पहुंच
-- सरल सेटअप
-- प्रवेश के लिए कम बाधा
-- केवल सार्वजनिक इंटरनेट
+**OpenAI API**: एक अलग प्रदाता/API पेशकश, जिसके मॉडल की उपलब्धता, कीमतें, प्रमाणीकरण और एंटरप्राइज़ कनेक्टिविटी विकल्प अपने होते हैं। यह मानने के बजाय कि यह केवल सार्वजनिक इंटरनेट पर उपलब्ध है या हमेशा सबसे पहले मॉडल जारी करता है, मौजूदा पेशकशों की तुलना करें।
 
-प्रोडक्शन ऐप के लिए, **Microsoft Foundry Models की सिफारिश की जाती है**।
+अपनी संस्था की ज़रूरतों के आधार पर चुनें; इस पाठ्यक्रम के Azure-विशिष्ट प्रबंधित पहचान और निजी लिंक के उदाहरण Azure पर होस्ट की गई सेवाओं पर लागू होते हैं, Foundry कैटलॉग के हर मॉडल/प्रदाता पर नहीं।
 </details>
 
 <details>
-<summary><strong>Microsoft Foundry Models के क्वोटा अधिभारित त्रुटियों को कैसे संभालें?</strong></summary>
+<summary><strong>Microsoft Foundry Models का कोटा समाप्त होने की त्रुटियों से कैसे निपटूँ?</strong></summary>
 
 ```bash
-# वर्तमान कोटा जांचें
+# Check current quota
 az cognitiveservices usage list --location eastus2
 
-# अलग क्षेत्र आज़माएं
+# Try different region
+azd env new quota-region-test
 azd env set AZURE_LOCATION westus2
 azd up
 
-# अस्थायी रूप से क्षमता घटाएं
+# Alternative: select the original environment before reducing capacity
+# azd env select <original-environment>
 azd env set AZURE_OPENAI_CAPACITY 10
 azd provision
 
-# कोटा बढ़ाने का अनुरोध करें
-# Azure पोर्टल > कोटा > वृद्धि का अनुरोध करें जाएं
+# Request quota increase
+# Go to Azure Portal > Quotas > Request increase
 ```
 </details>
 
 <details>
-<summary><strong>क्या मैं Microsoft Foundry Models के साथ अपने स्वयं के डेटा का उपयोग कर सकता हूं?</strong></summary>
+<summary><strong>क्या मैं Microsoft Foundry Models के साथ अपना डेटा इस्तेमाल कर सकता हूँ?</strong></summary>
 
-हाँ! RAG (रिकवरी ऑगमेंटेड जनरेशन) के लिए **Azure AI Search** का उपयोग करें:
+हाँ! RAG (Retrieval Augmented Generation) के लिए **Azure AI Search** का उपयोग करें:
 
 ```yaml
 # azure.yaml
 services:
   ai:
+    project: ./api
+    host: containerapp
     env:
-      - AZURE_SEARCH_ENDPOINT
-      - AZURE_SEARCH_INDEX
-      - AZURE_OPENAI_ENDPOINT
+      AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT}
+      AZURE_SEARCH_INDEX: ${AZURE_SEARCH_INDEX}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
 [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) टेम्पलेट देखें।
 </details>
 
 <details>
-<summary><strong>मैं AI मॉडल एंडपॉइंट्स को कैसे सुरक्षित करूं?</strong></summary>
+<summary><strong>मैं AI मॉडल एंडपॉइंट्स को कैसे सुरक्षित करूँ?</strong></summary>
 
-**सर्वश्रेष्ठ अभ्यास**:
-1. प्रबंधित पहचान का उपयोग करें (कोई API कुंजी नहीं)
-2. प्राइवेट एंडपॉइंट सक्षम करें
+**सर्वोत्तम अभ्यास**:
+1. Managed Identity का उपयोग करें (कोई API कुंजी नहीं)
+2. Private Endpoints सक्षम करें
 3. नेटवर्क सुरक्षा समूह कॉन्फ़िगर करें
-4. रेट लिमिटिंग लागू करें
+4. दर सीमित करने की सुविधा लागू करें
 5. सीक्रेट्स के लिए Azure Key Vault का उपयोग करें
 
 ```bicep
@@ -911,21 +1013,21 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 
 ## समुदाय और सहायता
 
-- **Microsoft Foundry Discord**: [#Azure channel](https://discord.gg/microsoft-azure)
-- **AZD GitHub**: [Issues and discussions](https://github.com/Azure/azure-dev)
-- **Microsoft Learn**: [Official documentation](https://learn.microsoft.com/azure/ai-studio/)
-- **Agent Skills**: [Microsoft Foundry skill on skills.sh](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - अपने एडिटर में `npx skills add microsoft/github-copilot-for-azure` के साथ Azure + Foundry एजेंट कौशल इंस्टॉल करें
+- **Microsoft Foundry Discord**: [#Azure चैनल](https://discord.gg/microsoft-azure)
+- **AZD GitHub**: [समस्याएँ और चर्चाएँ](https://github.com/Azure/azure-dev)
+- **Microsoft Learn**: [आधिकारिक दस्तावेज़ीकरण](https://learn.microsoft.com/azure/ai-studio/)
+- **एजेंट कौशल**: [skills.sh पर Microsoft Foundry कौशल](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - `npx skills add microsoft/github-copilot-for-azure` के साथ अपने एडिटर में Azure + Foundry एजेंट कौशल इंस्टॉल करें
 
 ---
 
 **अध्याय नेविगेशन:**
-- **📚 कोर्स होम**: [AZD For Beginners](../../README.md)
-- **📖 वर्तमान अध्याय**: अध्याय 2 - AI-फर्स्ट डेवलपमेंट
+- **📚 पाठ्यक्रम होम**: [शुरुआती लोगों के लिए AZD](../../README.md)
+- **📖 वर्तमान अध्याय**: अध्याय 2 - AI-प्रथम विकास
 - **⬅️ पिछला अध्याय**: [अध्याय 1: आपका पहला प्रोजेक्ट](../chapter-01-foundation/first-project.md)
-- **➡️ अगला**: [AI Model Deployment](ai-model-deployment.md)
+- **➡️ अगला**: [AI एजेंट](agents.md)
 - **🚀 अगला अध्याय**: [अध्याय 3: कॉन्फ़िगरेशन](../chapter-03-configuration/configuration.md)
 
-**सहायता चाहिए?** हमारे समुदाय चर्चा में शामिल हों या रिपॉजिटरी में एक मुद्दा खोलें। Azure AI + AZD समुदाय आपकी सफलता के लिए यहां है!
+**मदद चाहिए?** हमारे समुदाय की चर्चाओं में शामिल हों या रिपॉज़िटरी में कोई समस्या दर्ज करें। Azure AI + AZD समुदाय आपकी सफलता में मदद के लिए यहाँ है!
 
 ---
 

@@ -1,849 +1,134 @@
-# AZD के साथ कंटेनर ऐप तैनाती उदाहरण
+# AZD के साथ Container App परिनियोजन के उदाहरण
 
-यह निर्देशिका Azure Developer CLI (AZD) का उपयोग करके Azure कंटेनर ऐप्स में कंटेनरीकृत एप्लिकेशन तैनात करने के लिए व्यापक उदाहरणों को शामिल करती है। ये उदाहरण वास्तविक विश्व के पैटर्न, सर्वोत्तम प्रथाओं, और उत्पादन-तैयार कॉन्फ़िगरेशन को दर्शाते हैं।
+इस निर्देशिका में स्रोत कोड, Dockerfiles,
+Bicep इन्फ्रास्ट्रक्चर और `azure.yaml`। इनमें से कोई भी उत्पादन के लिए कठोर सुरक्षा उपायों से लैस नहीं है।
 
-## 📚 सामग्री की तालिका
+## कोई उदाहरण चुनें
 
-- [अवलोकन](#अवलोकन)
-- [पूर्वापेक्षाएँ](#पूर्वापेक्षाएँ)
-- [त्वरित प्रारंभ उदाहरण](#त्वरित-प्रारंभ-उदाहरण)
-- [उत्पादन उदाहरण](#उत्पादन-उदाहरण)
-- [उन्नत पैटर्न](#उन्नत-पैटर्न)
-- [सर्वोत्तम प्रथाएँ](#सर्वोत्तम-प्रथाएँ)
+| नमूना | क्या लागू किया गया है | पूर्वापेक्षा |
+|---|---|---|
+| [सरल Flask API](../../../../examples/container-app/simple-flask-api) | एकल Python CRUD API, मेमोरी में आइटम, हेल्थ प्रोब, HTTP स्केलिंग | CLI और HTTP का बुनियादी ज्ञान |
+| [दो-सेवा माइक्रोसर्विसेज़](../../../../examples/container-app/microservices) | Node.js गेटवे, आंतरिक केवल-पढ़ने योग्य Python उत्पाद सेवा, टेलीमेट्री और स्केलिंग | पहले एकल-सेवा नमूना पूरा करें |
 
-## अवलोकन
-
-Azure कंटेनर ऐप्स एक पूरी तरह प्रबंधित सर्वरलेस कंटेनर प्लेटफ़ॉर्म है जो आपको इन्फ्रास्ट्रक्चर का प्रबंधन किए बिना माइक्रोसर्विसेज और कंटेनरीकृत एप्लिकेशन चलाने में सक्षम बनाता है। AZD के साथ मिलकर, आपको मिलता है:
-
-- **सरलीकृत तैनाती**: एकल कमांड से कंटेनर इन्फ्रास्ट्रक्चर के साथ तैनात होते हैं
-- **स्वचालित स्केलिंग**: HTTP ट्रैफ़िक या घटनाओं के आधार पर ज़ीरो तक स्केल आउट और स्केल इन करें
-- **इंटीग्रेटेड नेटवर्किंग**: बिल्ट-इन सेवा खोज और ट्रैफ़िक विभाजन
-- **मैनेज्ड आइडेंटिटी**: Azure संसाधनों के लिए सुरक्षित प्रमाणीकरण
-- **लागत अनुकूलन**: केवल उन संसाधनों के लिए भुगतान करें जिन्हें आप उपयोग करते हैं
+सेटअप और सत्यापन सहित 30–60 मिनट रखें। Azure संसाधन उपलब्ध कराने में लगने वाला समय अलग-अलग हो सकता है।
 
 ## पूर्वापेक्षाएँ
 
-शुरू करने से पहले, सुनिश्चित करें कि आपके पास है:
+- [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) सत्यापन कमांड के लिए
+- इन कंटेनर इमेज को बनाने के लिए Docker और उसका चलता हुआ डेमन
+- संसाधन बनाने की अनुमतियों और पर्याप्त क्षेत्रीय कोटा वाली Azure सदस्यता
+- शेल उदाहरणों के लिए Bash, या PowerShell के समकक्ष कमांड
 
 ```bash
-# AZD स्थापना जांचें
 azd version
-
-# Azure CLI जांचें
 az version
-
-# Docker जांचें (कस्टम इमेज बनाने के लिए)
-docker --version
-
-# AZD डिप्लॉयमेंट के लिए प्रमाणित करें
+docker info
 azd auth login
-
-# वैकल्पिक: यदि आप सीधे az कमांड चलाने की योजना बनाते हैं तो Azure CLI में साइन इन करें
 az login
 ```
 
-**आवश्यक Azure संसाधन:**
-- सक्रिय Azure सदस्यता
-- संसाधन समूह निर्माण अनुमतियाँ
-- कंटेनर ऐप्स पर्यावरण पहुंच
+इन दोनों टूल के लॉगिन सत्र अलग-अलग हैं। azd का मौजूदा स्थिर संस्करण इस्तेमाल करें; समीक्षा के समय इसका वर्तमान
+प्रकाशित रिलीज़ 1.37.2 है। पुराने न्यूनतम संस्करण के दावे
+अनुकूलता की गारंटी नहीं हैं।
 
-## त्वरित प्रारंभ उदाहरण
+## त्वरित शुरुआत
 
-### 1. सिंपल वेब API (Python Flask)
-
-Azure कंटेनर ऐप्स के साथ एक बुनियादी REST API तैनात करें।
-
-**उदाहरण: Python Flask API**
-
-```yaml
-# azure.yaml
-name: flask-api-demo
-metadata:
-  template: flask-api-demo@0.0.1-beta
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-```
-
-**तैनाती चरण:**
+रिपॉज़िटरी के रूट से:
 
 ```bash
-# टेम्पलेट से प्रारंभ करें
-azd init --template todo-python-mongo
-
-# अवसंरचना प्रदान करें और तैनात करें
+cd examples/container-app/simple-flask-api
+azd env new flask-demo
 azd up
-
-# तैनाती का परीक्षण करें
-azd show
-curl $(azd show --output json | jq -r '.services.api.endpoint')/health
+API_URL=$(azd env get-value API_ENDPOINT)
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**मुख्य विशेषताएं:**
-- 0 से 10 प्रतियों तक स्वचालित स्केलिंग
-- स्वास्थ्य जांच और जीवंतता परीक्षण
-- पर्यावरण चर इंजेक्शन
-- एप्लिकेशन इनसाइट्स एकीकरण
+अपेक्षित परिणाम: HTTP 200 और `"status": "healthy"`। आइटम बनाने, पढ़ने, अपडेट करने और हटाने के लिए नमूने की README का पालन करें,
+और लॉग देखें।
 
-### 2. Node.js एक्सप्रेस API
+```mermaid
+flowchart LR
+    Code[Source + Dockerfile] --> Build[azd builds and publishes image]
+    Bicep[Bicep infrastructure] --> Azure[Registry + Container Apps environment]
+    Build --> Deploy[Service Bicep deploys image, ingress and probes]
+    Azure --> Deploy
+    Deploy --> Verify[Test endpoint + inspect logs]
+```
 
-MongoDB एकीकरण के साथ Node.js बैकएंड तैनात करें।
+शुरुआती प्रावधान में पोर्ट 80 पर सार्वजनिक hello-world इमेज का उपयोग होता है। सेवा-विशिष्ट
+Bicep पैरामीटर फ़ाइलों से `azd deploy` इसे बनी हुई एप्लिकेशन इमेज से बदला जा सकता है
+और ऐप का सही पोर्ट/प्रोब के लिए (Flask के लिए 8000/उत्पाद सेवा के लिए, गेटवे के लिए 8080).
+इन फ़ाइलों को उनकी `azure.yaml` `module` सेटिंग्स के साथ रखें।
+
+## कॉन्फ़िगरेशन: कौन-सी चीज़ क्या बदलती है
+
+`azure.yaml` स्रोत निर्देशिकाएँ, भाषाएँ, होस्ट और परिनियोजन मॉड्यूल चुनता है।
+कंटेनर CPU/मेमोरी, इनग्रेस, प्रोब, रेप्लिका की संख्या और स्केल नियम परिभाषित होते हैं
+में **Bicep**, न कि मनमाने `resources`, `scale`या `regions` सेवा गुणों में।
+
+`azd env set SOME_VALUE ...` किसी मान को स्थानीय रूप से संग्रहीत करता है। यह परिनियोजित
+संसाधन को तभी बदलता है, जब कोई पैरामीटर, परिवेश मैपिंग या हुक स्पष्ट रूप से उस
+मान का उपयोग करे। ये उदाहरण azd परिवेश मानों से `MAX_REPLICAS`, `SCALE_TO_ZERO_TIMEOUT`,
+`CONTAINER_APP_REPLICA_TYPE`या कस्टम कैनरी सेटिंग का उपयोग नहीं करते।
+संबंधित Bicep को संपादित करें और फिर से प्रावधान और परिनियोजन करने के लिए `azd up` चलाएँ।
+
+एप्लिकेशन स्रोत को `infra/`. `project` के नीचे न रखें; इसे उस स्रोत
+निर्देशिका की ओर इंगित करना चाहिए जिसमें Dockerfile और निर्भरता मेनिफ़ेस्ट हों।
+
+## निगरानी और लागतें
+
+- `azd monitor --logs` पोर्टल दृश्य खोलता है; यह टर्मिनल में लॉग की लाइव स्ट्रीम नहीं है।
+  वास्तविक संसाधन नाम के साथ `az containerapp logs show --follow` का उपयोग करें।
+- सरल API stdout लॉग लिखता है, जिन्हें Container Apps/Log Analytics के ज़रिए एकत्र करता है।
+  इसका प्रावधान किया गया Application Insights संसाधन अपने आप इंस्ट्रूमेंट नहीं होता।
+- माइक्रोसर्विसेज़ गेटवे Node.js Application Insights SDK का उपयोग करता है; Python
+  सेवा एप्लिकेशन लॉग ट्रेस निर्यात करती है। Python अनुरोधों की पूरी/निर्भरता ट्रेसिंग
+  कॉन्फ़िगर नहीं की गई है।
+- शून्य तक स्केल करने से कंप्यूट शुल्क कम हो सकता है, लेकिन रजिस्ट्री और लॉग इनजेशन का/स्टोरेज
+  अब भी खर्च हो सकता है। माइक्रोसर्विसेज़ के डिफ़ॉल्ट में रेप्लिका चलती रहती हैं।
+  अपने क्षेत्र और उपयोग का अनुमान लगाने के लिए
+  [Azure मूल्य निर्धारण कैलकुलेटर](https://azure.microsoft.com/pricing/calculator/).
+
+## उन्नत पैटर्न — इनमें इनके कार्यान्वयन शामिल नहीं हैं
+
+ये डिज़ाइन की दिशाएँ हैं, अतिरिक्त स्थानीय प्रोजेक्ट या कॉपी करके चलाने लायक कोड स्निपेट नहीं:
+
+- **स्थायी डेटा और प्रमाणीकरण:** मेमोरी में मौजूद स्टोर को बदलें और
+  Microsoft Entra ID प्रमाणीकरण/तथा उत्पादन में जाने से पहले प्राधिकरण जोड़ें।
+- **ब्लू-ग्रीन/कैनरी:** Container Apps के मल्टीपल-रिविज़न मोड, रिविज़न का उपयोग करें
+  लेबल, ट्रैफ़िक वेट, हेल्थ सत्यापन और रोलबैक प्रक्रियाएँ।
+  इन नमूनों में `deploymentStrategy: canary` azd कॉन्फ़िगरेशन नहीं है।
+  देखें [रिविज़न प्रबंधन](https://learn.microsoft.com/azure/container-apps/revisions).
+- **बहु-क्षेत्रीय:** Bicep में अलग-अलग परिवेश और ऐप बनाएँ तथा
+  वैश्विक रूटिंग और डेटा संगति डिज़ाइन करें। सेवा `regions` सूची azd का
+  परिनियोजन तंत्र नहीं है।
+- **क्यू वर्कर:** वर्कर स्रोत, निर्भरताएँ, क्यू संसाधन, प्रबंधित
+  डेटा-प्लेन भूमिकाओं वाली पहचान और प्रमाणित स्केल नियम जोड़ें। किसी खाली
+  पथ को कॉपी न करें `src/worker` और यह उम्मीद न करें कि इससे चलाने योग्य प्रोजेक्ट तैयार हो जाएगा।
+- **Dapr:** घटक उपलब्ध कराएँ, साइडकार कॉन्फ़िगर करें, मेल खाने वाला SDK इंस्टॉल करें,
+  और स्थिति/तथा पब-सब त्रुटि प्रबंधन लागू करें।
+- **सीक्रेट:** जहाँ संभव हो, प्रबंधित पहचान और भूमिका असाइनमेंट का उपयोग करें। केवल
+  Key Vault बनाने से एप्लिकेशन को पहुँच नहीं मिलती और न ही सीक्रेट लोड होते हैं।
+
+## सफ़ाई
+
+नमूना निर्देशिका से:
 
 ```bash
-# Node.js API टेम्पलेट प्रारंभ करें
-azd init --template todo-nodejs-mongo
-
-# वातावरण चर सेट करें
-azd env set DATABASE_NAME todosdb
-azd env set COLLECTION_NAME todos
-
-# तैनात करें
-azd up
-
-# Azure मॉनिटर के माध्यम से लॉग देखें
-azd monitor --logs
+azd down
 ```
 
-**इन्फ्रास्ट्रक्चर विशेषताएं:**
-```bicep
-// Bicep snippet from infra/main.bicep
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'api-${resourceToken}'
-  location: location
-  properties: {
-    managedEnvironmentId: containerEnv.id
-    configuration: {
-      ingress: {
-        external: true
-        targetPort: 3000
-        transport: 'auto'
-      }
-      secrets: [
-        {
-          name: 'mongodb-connection'
-          value: mongoConnection
-        }
-      ]
-    }
-    template: {
-      containers: [
-        {
-          name: 'api'
-          image: containerImage
-          env: [
-            {
-              name: 'DATABASE_URL'
-              secretRef: 'mongodb-connection'
-            }
-          ]
-        }
-      ]
-      scale: {
-        minReplicas: 0
-        maxReplicas: 10
-      }
-    }
-  }
-}
-```
-
-### 3. स्थिर फ्रंटेंड + API बैकएंड
-
-React फ्रंटेंड और API बैकएंड के साथ एक पूर्ण-स्टैक एप्लिकेशन तैनात करें।
-
-```bash
-# पूर्ण-स्टैक टेम्पलेट प्रारंभ करें
-azd init --template todo-csharp-sql-swa-func
-
-# कॉन्फ़िगरेशन की समीक्षा करें
-cat azure.yaml
-
-# दोनों सेवाओं को तैनात करें
-azd up
-
-# एप्लिकेशन खोलें
-azd show --output json | jq -r '.services.web.endpoint' | xargs start
-```
-
-## उत्पादन उदाहरण
-
-### उदाहरण 1: माइक्रोसर्विसेज आर्किटेक्चर
-
-**परिदृश्य**: कई माइक्रोसर्विसेज के साथ ई-कॉमर्स एप्लिकेशन
-
-**डायरेक्टरी संरचना:**
-```
-microservices-demo/
-├── azure.yaml
-├── infra/
-│   ├── main.bicep
-│   ├── app/
-│   │   ├── container-env.bicep
-│   │   ├── product-service.bicep
-│   │   ├── order-service.bicep
-│   │   └── payment-service.bicep
-│   └── core/
-│       ├── storage.bicep
-│       └── database.bicep
-└── src/
-    ├── product-service/
-    ├── order-service/
-    └── payment-service/
-```
-
-**azure.yaml कॉन्फ़िगरेशन:**
-```yaml
-name: microservices-ecommerce
-services:
-  product-service:
-    project: ./src/product-service
-    language: python
-    host: containerapp
-    
-  order-service:
-    project: ./src/order-service
-    language: csharp
-    host: containerapp
-    
-  payment-service:
-    project: ./src/payment-service
-    language: nodejs
-    host: containerapp
-```
-
-**तैनाती:**
-```bash
-# परियोजना प्रारंभ करें
-azd init
-
-# उत्पादन पर्यावरण सेट करें
-azd env new production
-
-# उत्पादन सेटिंग्स कॉन्फ़िगर करें
-azd env set ENVIRONMENT production
-azd env set MIN_REPLICAS 2
-azd env set MAX_REPLICAS 50
-
-# सभी सेवाओं को तैनात करें
-azd up
-
-# तैनाती की निगरानी करें
-azd monitor --overview
-```
-
-### उदाहरण 2: AI-पावर्ड कंटेनर ऐप
-
-**परिदृश्य**: Microsoft Foundry Models एकीकरण के साथ AI चैट एप्लिकेशन
-
-**फ़ाइल: src/ai-chat/app.py**
-```python
-from flask import Flask, request, jsonify
-from azure.identity import DefaultAzureCredential
-from azure.keyvault.secrets import SecretClient
-import openai
-
-app = Flask(__name__)
-
-# सुरक्षित पहुंच के लिए प्रबंधित पहचान का उपयोग करें
-credential = DefaultAzureCredential()
-vault_url = "https://{vault-name}.vault.azure.net"
-client = SecretClient(vault_url=vault_url, credential=credential)
-
-@app.route('/api/chat', methods=['POST'])
-def chat():
-    user_message = request.json.get('message')
-    
-    # की वॉल्ट से OpenAI कुंजी प्राप्त करें
-    openai_key = client.get_secret("openai-api-key").value
-    openai.api_key = openai_key
-    
-    response = openai.ChatCompletion.create(
-        model="gpt-4.1",
-        messages=[{"role": "user", "content": user_message}]
-    )
-    
-    return jsonify({"response": response.choices[0].message.content})
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000)
-```
-
-**फ़ाइल: azure.yaml**
-```yaml
-name: ai-chat-app
-services:
-  api:
-    project: ./src/ai-chat
-    language: python
-    host: containerapp
-```
-
-**फ़ाइल: infra/main.bicep**
-```bicep
-param location string = resourceGroup().location
-param environmentName string
-
-var resourceToken = uniqueString(subscription().id, environmentName, location)
-
-// Container Apps Environment
-module containerEnv './app/container-env.bicep' = {
-  name: 'container-env-${resourceToken}'
-  params: {
-    location: location
-    environmentName: environmentName
-  }
-}
-
-// Key Vault for secrets
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
-  name: 'kv-${resourceToken}'
-  location: location
-  properties: {
-    sku: {
-      family: 'A'
-      name: 'standard'
-    }
-    tenantId: subscription().tenantId
-    enableRbacAuthorization: true
-  }
-}
-
-// Container App with Managed Identity
-module aiChatApp './app/container-app.bicep' = {
-  name: 'ai-chat-app-${resourceToken}'
-  params: {
-    location: location
-    environmentId: containerEnv.outputs.environmentId
-    containerImage: 'your-registry.azurecr.io/ai-chat:latest'
-    keyVaultName: keyVault.name
-  }
-}
-```
-
-**तैनाती कमांड:**
-```bash
-# परिवेश सेट करें
-azd init --template ai-chat-app
-azd env new dev
-
-# OpenAI को कॉन्फ़िगर करें
-azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
-azd env set AZURE_OPENAI_DEPLOYMENT "gpt-4.1"
-
-# परिनियोजित करें
-azd up
-
-# API का परीक्षण करें
-curl -X POST $(azd show --output json | jq -r '.services.api.endpoint')/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message": "Hello, how are you?"}'
-```
-
-### उदाहरण 3: पृष्ठभूमि कार्यकर्ता के साथ कतार प्रसंस्करण
-
-**परिदृश्य**: संदेश कतार के साथ आदेश प्रसंस्करण प्रणाली
-
-**डायरेक्टरी संरचना:**
-```
-queue-worker/
-├── azure.yaml
-├── infra/
-│   ├── main.bicep
-│   ├── app/
-│   │   ├── api.bicep
-│   │   └── worker.bicep
-│   └── core/
-│       ├── storage-queue.bicep
-│       └── servicebus.bicep
-└── src/
-    ├── api/
-    └── worker/
-```
-
-**फ़ाइल: src/worker/processor.py**
-```python
-import os
-from azure.storage.queue import QueueClient
-from azure.identity import DefaultAzureCredential
-
-def process_orders():
-    credential = DefaultAzureCredential()
-    queue_url = os.getenv('AZURE_QUEUE_URL')
-    
-    queue_client = QueueClient.from_queue_url(
-        queue_url=queue_url,
-        credential=credential
-    )
-    
-    while True:
-        messages = queue_client.receive_messages(max_messages=10)
-        for message in messages:
-            # आदेश संसाधित करें
-            print(f"Processing order: {message.content}")
-            
-            # संदेश पूरा करें
-            queue_client.delete_message(message)
-
-if __name__ == '__main__':
-    process_orders()
-```
-
-**फ़ाइल: azure.yaml**
-```yaml
-name: order-processing
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-    
-  worker:
-    project: ./src/worker
-    language: python
-    host: containerapp
-```
-
-**तैनाती:**
-```bash
-# आरंभ करें
-azd init
-
-# कतार विन्यास के साथ तैनात करें
-azd up
-
-# कतार की लंबाई के आधार पर कार्यकर्ता का स्केल करें
-az containerapp update \
-  --name worker \
-  --resource-group rg-order-processing \
-  --scale-rule-name queue-scaling \
-  --scale-rule-type azure-queue \
-  --scale-rule-metadata queueName=orders accountName=storageaccount
-```
-
-## उन्नत पैटर्न
-
-### पैटर्न 1: ब्लू-ग्रीन तैनाती
-
-```bash
-# बिना ट्रैफ़िक के नया संशोधन बनाएँ
-azd deploy api --revision-suffix blue --no-traffic
-
-# नए संशोधन का परीक्षण करें
-curl https://api--blue.nicegrass-12345.eastus.azurecontainerapps.io/health
-
-# ट्रैफ़िक विभाजित करें (20% ब्लू को, 80% वर्तमान को)
-az containerapp ingress traffic set \
-  --name api \
-  --resource-group rg-myapp \
-  --revision-weight latest=80 blue=20
-
-# पूर्ण कटओवर ब्लू को करें
-az containerapp ingress traffic set \
-  --name api \
-  --resource-group rg-myapp \
-  --revision-weight blue=100
-```
-
-### पैटर्न 2: AZD के साथ कैनरी तैनाती
-
-**फ़ाइल: .azure/dev/config.json**
-```json
-{
-  "deploymentStrategy": "canary",
-  "canary": {
-    "initialTrafficPercentage": 10,
-    "incrementPercentage": 10,
-    "intervalMinutes": 5
-  }
-}
-```
-
-**तैनाती स्क्रिप्ट:**
-```bash
-#!/bin/bash
-# deploy-canary.sh
-
-# 10% ट्रैफ़िक के साथ नई संशोधन तैनात करें
-azd deploy api --revision-mode multiple
-
-# मेट्रिक्स निगरानी करें
-azd monitor --service api --duration 5m
-
-# ट्रैफ़िक को धीरे-धीरे बढ़ाएं
-for i in {20..100..10}; do
-  echo "Increasing traffic to $i%"
-  az containerapp revision set-traffic \
-    --name api \
-    --resource-group rg-myapp \
-    --revision-weight latest=$i
-  
-  sleep 300  # 5 मिनट प्रतीक्षा करें
-done
-```
-
-### पैटर्न 3: मल्टी-रीजन तैनाती
-
-**फ़ाइल: azure.yaml**
-```yaml
-name: global-app
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-    regions:
-      - eastus
-      - westeurope
-      - southeastasia
-```
-
-**फ़ाइल: infra/multi-region.bicep**
-```bicep
-param regions array = ['eastus', 'westeurope', 'southeastasia']
-
-module containerApps './app/container-app.bicep' = [for region in regions: {
-  name: 'app-${region}'
-  params: {
-    location: region
-    environmentName: environmentName
-  }
-}]
-
-// Traffic Manager for global load balancing
-resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = {
-  name: 'tm-global-app'
-  location: 'global'
-  properties: {
-    trafficRoutingMethod: 'Performance'
-    endpoints: [for i in range(0, length(regions)): {
-      name: 'endpoint-${regions[i]}'
-      type: 'Microsoft.Network/trafficManagerProfiles/externalEndpoints'
-      properties: {
-        target: containerApps[i].outputs.fqdn
-        endpointStatus: 'Enabled'
-      }
-    }]
-  }
-}
-```
-
-**तैनाती:**
-```bash
-# सभी क्षेत्रों में तैनात करें
-azd up
-
-# एंडपॉइंट्स सत्यापित करें
-azd show --output json | jq '.services.api.endpoints'
-```
-
-### पैटर्न 4: Dapr एकीकरण
-
-**फ़ाइल: infra/app/dapr-enabled.bicep**
-```bicep
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'dapr-app'
-  properties: {
-    configuration: {
-      dapr: {
-        enabled: true
-        appId: 'order-service'
-        appPort: 8000
-        appProtocol: 'http'
-      }
-    }
-    template: {
-      containers: [
-        {
-          name: 'app'
-          image: containerImage
-        }
-      ]
-    }
-  }
-}
-```
-
-**Dapr के साथ एप्लिकेशन कोड:**
-```python
-from flask import Flask
-from dapr.clients import DaprClient
-
-app = Flask(__name__)
-
-@app.route('/orders', methods=['POST'])
-def create_order():
-    with DaprClient() as client:
-        # स्थिति सहेजें
-        client.save_state(
-            store_name='statestore',
-            key='order-123',
-            value={'status': 'pending'}
-        )
-        
-        # घटना प्रकाशित करें
-        client.publish_event(
-            pubsub_name='pubsub',
-            topic_name='orders',
-            data={'orderId': '123'}
-        )
-    
-    return {'status': 'created'}
-```
-
-## सर्वोत्तम प्रथाएँ
-
-### 1. संसाधन संगठन
-
-```bash
-# संगत नामकरण संहिताएँ उपयोग करें
-azd env set AZURE_ENV_NAME "myapp-prod"
-azd env set AZURE_LOCATION "eastus"
-
-# लागत ट्रैकिंग के लिए संसाधनों को टैग करें
-azd env set AZURE_TAGS "Environment=Production,CostCenter=Engineering"
-```
-
-### 2. सुरक्षा सर्वोत्तम प्रथाएँ
-
-```bicep
-// Always use managed identity
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  identity: {
-    type: 'SystemAssigned'
-  }
-}
-
-// Store secrets in Key Vault
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
-  properties: {
-    enableRbacAuthorization: true
-    networkAcls: {
-      defaultAction: 'Deny'
-      bypass: 'AzureServices'
-    }
-  }
-}
-
-// Use private endpoints
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
-  properties: {
-    subnet: {
-      id: subnetId
-    }
-    privateLinkServiceConnections: [
-      {
-        name: 'containerapp-connection'
-        properties: {
-          privateLinkServiceId: containerApp.id
-        }
-      }
-    ]
-  }
-}
-```
-
-### 3. प्रदर्शन अनुकूलन
-
-```yaml
-# azure.yaml with performance settings
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    resources:
-      cpu: 1.0
-      memory: 2Gi
-    scale:
-      minReplicas: 2
-      maxReplicas: 20
-      rules:
-        - name: http-rule
-          http:
-            concurrent: 100
-```
-
-### 4. निगरानी और अवलोकन
-
-```bash
-# एप्लिकेशन इनसाइट्स सक्षम करें
-azd env set APPLICATIONINSIGHTS_CONNECTION_STRING "InstrumentationKey=..."
-
-# वास्तविक समय में लॉग देखें
-azd monitor --logs
-# या कंटेनर ऐप्स के लिए Azure CLI का उपयोग करें:
-az containerapp logs show --name api --resource-group rg-myapp --follow
-
-# मेट्रिक्स निगरानी करें
-azd monitor --live
-
-# अलर्ट बनाएं
-az monitor metrics alert create \
-  --name high-cpu-alert \
-  --resource-group rg-myapp \
-  --scopes $(azd show --output json | jq -r '.services.api.resourceId') \
-  --condition "avg CPU > 80" \
-  --description "Alert when CPU exceeds 80%"
-```
-
-### 5. लागत अनुकूलन
-
-```bash
-# उपयोग में न होने पर शून्य तक स्केल करें
-az containerapp update \
-  --name api \
-  --resource-group rg-myapp \
-  --min-replicas 0
-
-# विकास वातावरण के लिए स्पॉट इंस्टेंसेस का उपयोग करें
-azd env set CONTAINER_APP_REPLICA_TYPE "Spot"
-
-# बजट अलर्ट सेट करें
-az consumption budget create \
-  --budget-name myapp-budget \
-  --amount 100 \
-  --time-grain Monthly \
-  --threshold 80
-```
-
-### 6. CI/CD एकीकरण
-
-**GitHub Actions उदाहरण:**
-```yaml
-name: Deploy to Azure Container Apps
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v1
-      
-      - name: Login to Azure
-        run: |
-          azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
-            --client-secret ${{ secrets.AZURE_CLIENT_SECRET }} \
-            --tenant-id ${{ secrets.AZURE_TENANT_ID }}
-      
-      - name: Deploy
-        run: azd up --no-prompt
-        env:
-          AZURE_ENV_NAME: ${{ secrets.AZURE_ENV_NAME }}
-          AZURE_LOCATION: ${{ secrets.AZURE_LOCATION }}
-```
-
-## सामान्य कमांड संदर्भ
-
-```bash
-# नया कंटेनर ऐप परियोजना प्रारंभ करें
-azd init --template <template-name>
-
-# इंफ़्रास्ट्रक्चर और एप्लिकेशन तैनात करें
-azd up
-
-# केवल एप्लिकेशन कोड तैनात करें (इंफ्रास्ट्रक्चर छोड़ें)
-azd deploy
-
-# केवल इंफ़्रास्ट्रक्चर प्रदान करें
-azd provision
-
-# तैनात संसाधनों को देखें
-azd show
-
-# azd मॉनिटर या Azure CLI का उपयोग करके लॉग स्ट्रीम करें
-azd monitor --logs
-# az containerapp logs show --name <service-name> --resource-group <rg-name> --follow
-
-# एप्लिकेशन की निगरानी करें
-azd monitor --overview
-
-# संसाधनों की सफाई करें
-azd down --force --purge
-```
-
-## समस्या निवारण
-
-### समस्या: कंटेनर शुरू नहीं हो रहा है
-
-```bash
-# Azure CLI का उपयोग करके लॉग जांचें
-az containerapp logs show --name api --resource-group rg-myapp --tail 100
-
-# कंटेनर घटनाएं देखें
-az containerapp revision show \
-  --name api \
-  --resource-group rg-myapp \
-  --revision latest
-
-# स्थानीय रूप से परीक्षण करें
-docker build -t api:local ./src/api
-docker run -p 8000:8000 api:local
-```
-
-### समस्या: कंटेनर ऐप एंडपॉइंट तक पहुंच नहीं हो रही
-
-```bash
-# इनग्रेस कॉन्फ़िगरेशन सत्यापित करें
-az containerapp show \
-  --name api \
-  --resource-group rg-myapp \
-  --query properties.configuration.ingress
-
-# जांचें कि आंतरिक इनग्रेस सक्षम है या नहीं
-az containerapp ingress update \
-  --name api \
-  --resource-group rg-myapp \
-  --external true
-```
-
-### समस्या: प्रदर्शन समस्याएँ
-
-```bash
-# संसाधन उपयोग की जाँच करें
-az monitor metrics list \
-  --resource $(azd show --output json | jq -r '.services.api.resourceId') \
-  --metric "CPUPercentage,MemoryPercentage"
-
-# संसाधनों को बढ़ाएँ
-az containerapp update \
-  --name api \
-  --resource-group rg-myapp \
-  --cpu 2.0 \
-  --memory 4Gi
-```
-
-## अतिरिक्त संसाधन और उदाहरण
-- [माइक्रोसर्विसेज उदाहरण](./microservices/README.md)
-- [सिंपल फ्लास्क API उदाहरण](./simple-flask-api/README.md)
-- [Azure कंटेनर ऐप्स दस्तावेज़](https://learn.microsoft.com/azure/container-apps/)
-- [AZD टेम्प्लेट गैलरी](https://azure.github.io/awesome-azd/)
-- [कंटेनर ऐप्स सैंपल्स](https://github.com/Azure-Samples/container-apps-samples)
-- [Bicep टेम्प्लेट्स](https://learn.microsoft.com/azure/azure-resource-manager/bicep/)
-
-## योगदान
-
-नए कंटेनर ऐप उदाहरणों में योगदान करने के लिए:
-
-1. अपने उदाहरण के साथ एक नया उपनिर्देशिका बनाएं
-2. पूर्ण `azure.yaml`, `infra/`, और `src/` फ़ाइलें शामिल करें
-3. तैनाती निर्देशों के साथ समग्र README जोड़ें
-4. `azd up` के साथ तैनाती का परीक्षण करें
-5. पुल अनुरोध सबमिट करें
-
----
-
-**मदद चाहिए?** समर्थन और प्रश्नों के लिए [Microsoft Foundry Discord](https://discord.gg/microsoft-azure) समुदाय में शामिल हों।
+हटाने के संकेतों की समीक्षा करें और पुष्टि करें कि समर्पित संसाधन समूह हटा दिया गया है।
+अतिरिक्त डिज़ाइन और परीक्षण किए बिना इन नमूनों को उत्पादन के लिए आधार के रूप में उपयोग न करें।
+
+[उदाहरणों की सूची](../README.md) · [कोर्स होम](../../README.md) ·
+[Container Apps दस्तावेज़](https://learn.microsoft.com/azure/container-apps/) ·
+[समस्या की रिपोर्ट करें](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या असंगतियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में प्राधिकारी स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मनुष्यों द्वारा अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

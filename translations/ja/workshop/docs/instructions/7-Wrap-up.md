@@ -1,6 +1,7 @@
 # 7. まとめと次のステップ
 
-!!! tip "重要なポイントは次のとおりです"
+> [!TIP]
+> <strong>主なポイント</strong>
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -11,95 +12,95 @@
 
 ## 1. 達成したこと
 
-おめでとうございます！このワークショップでは、以下を成功裏に達成しました：
+おめでとうございます！このワークショップでは、次のことを達成しました。
 
-| モジュール | 達成内容 |
+| モジュール | 達成したこと |
 |:---|:---|
-| **モジュール 1** | Azure Developer CLI を発見し、AIテンプレートを選択 |
-| **モジュール 2** | 完全なAIエージェントソリューションを展開し、検証 |
-| **モジュール 3** | テンプレートを分解してアーキテクチャを理解 |
-| **モジュール 4** | `azure.yaml` の設定とライフサイクルフックを探求 |
-| **モジュール 5** | 独自のシナリオに合わせてテンプレートをカスタマイズ |
-| **モジュール 6** | インフラを安全に解体し、リソースを管理 |
+| **モジュール 1** | Azure Developer CLI を知り、AI テンプレートを選択した |
+| **モジュール 2** | 完全な AI エージェント ソリューションをデプロイして検証した |
+| **モジュール 3** | テンプレートを分解して、そのアーキテクチャを理解した |
+| **モジュール 4** | `azure.yaml` の構成とライフサイクル フックを調べた |
+| **モジュール 5** | 独自のシナリオに合わせてテンプレートをカスタマイズした |
+| **モジュール 6** | インフラストラクチャを安全に削除し、リソースを管理した |
 
 ---
 
-## 2. 習得した主要なコンセプト
+## 2. 習得した重要な概念
 
 ### Azure Developer CLI (azd)
-- `azd init` - テンプレートからプロジェクトを初期化
-- `azd up` - 1コマンドでプロビジョニングとデプロイ
-- `azd env` - 環境変数の管理
-- `azd down` - リソースの安全なクリーンアップ
+- `azd init` - テンプレートからプロジェクトを初期化する
+- `azd up` - 1 つのコマンドでプロビジョニングとデプロイを行う
+- `azd env` - 環境変数を管理する
+- `azd down` - リソースを安全にクリーンアップする
 
-### AZD テンプレート構造
-- `azure.yaml` - 設定とデプロイフック
-- `infra/` - Bicep インフラストラクチャコード
-- `src/` - アプリケーションソースコード
-- `scripts/` - 自動化およびセットアップスクリプト
+### AZD テンプレートの構造
+- `azure.yaml` - 構成とデプロイのフック
+- `infra/` - Bicep による Infrastructure as Code
+- `src/` - アプリケーションのソース コード
+- `scripts/` - 自動化とセットアップのスクリプト
 
 ### Microsoft Foundry の機能
-- インテリジェントアシスタント向け AI エージェントサービス
-- 知識検索のためのファイル検索と Azure AI 検索
+- インテリジェント アシスタント向けの AI Agent Service
+- 知識検索のための File Search と Azure AI Search
 - 組み込みのトレース、監視、評価
-- AIセーフティ検証のためのレッドチーミング
+- AI の安全性検証のためのレッドチーミング
 
 ---
 
-## 3. 学習の旅を続けましょう
+## 3. 学習を続ける
 
-### おすすめの次のステップ
+### 次のステップとしておすすめ
 
-| パス | リソース | 所要時間 |
+| 学習パス | リソース | 所要時間 |
 |:---|:---|:---|
-| <strong>コース完了</strong> | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | 自習式 |
-| <strong>他のテンプレートを試す</strong> | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1〜2時間 |
-| <strong>深堀り</strong> | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | 継続的 |
-| <strong>コミュニティ参加</strong> | [Azure Discord](https://aka.ms/foundry/discord) | 今すぐ参加！ |
+| <strong>コースを完了する</strong> | [AZD 初心者向けカリキュラム](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | 自分のペースで |
+| <strong>別のテンプレートを試す</strong> | [Microsoft Foundry テンプレート](https://ai.azure.com/templates) | 1-2 時間 |
+| <strong>詳しく学ぶ</strong> | [Azure Developer CLI のドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | 継続的 |
+| <strong>コミュニティ</strong> | [Azure Discord](https://aka.ms/foundry/discord) | 今すぐ参加！ |
 
-### 次に試すおすすめテンプレート
+### 次に試すおすすめのテンプレート
 
-1. **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - データで始める基本チャット
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - 高度なRAGパターン
+1. **[AI チャットを始める](https://github.com/Azure-Samples/get-started-with-ai-chat)** - 独自のデータを使った基本的なチャット
+2. **[Azure Search OpenAI デモ](https://github.com/Azure-Samples/azure-search-openai-demo)** - 高度な RAG パターン
 3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - エンタープライズ向け小売シナリオ
 
 ---
 
-## 4. ワークショップチャレンジ
+## 4. ワークショップの課題
 
-スキルを試す準備はできましたか？以下のチャレンジに挑戦しましょう：
+スキルを試してみませんか？次の課題に挑戦してみましょう。
 
-| チャレンジ | 説明 | 難易度 |
+| 課題 | 説明 | 難易度 |
 |:---|:---|:---|
-| **1. マルチエージェントシナリオ** | 異なる業界（例：医療、金融）向けに展開とカスタマイズ | ⭐⭐ |
-| **2. カスタムナレッジベース** | 独自のデータファイルを追加しカスタム検索インデックスを作成 | ⭐⭐⭐ |
-| **3. 本番展開** | `azd pipeline config` を使った GitHub Actions の CI/CD 設定 | ⭐⭐⭐⭐ |
+| **1. マルチエージェントのシナリオ** | 別の業界（医療、金融など）向けにデプロイしてカスタマイズする | ⭐⭐ |
+| **2. カスタム ナレッジ ベース** | 独自のデータ ファイルを追加し、カスタム検索インデックスを作成する | ⭐⭐⭐ |
+| **3. 本番環境へのデプロイ** | `azd pipeline config` を使って GitHub Actions で CI/CD を設定する | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. フィードバックを共有してください
+## 5. フィードバックを共有する
 
-あなたのフィードバックがこのワークショップの改善に役立ちます！
+フィードバックは、このワークショップの改善に役立ちます！
 
-- **GitHub Issues**: [フィードバックを投稿する](https://github.com/microsoft/azd-for-beginners/issues) - タグは `Workshop`
-- **Discord**: [Microsoft Foundry Discord](https://aka.ms/foundry/discord) に参加 - 投稿先は `#get-help`
-- <strong>コントリビューション</strong>: プルリクエストを送信してワークショップの改善に協力しましょう！
+- **GitHub Issues**: [フィードバックを投稿](https://github.com/microsoft/azd-for-beginners/issues) - `Workshop` のタグを付けてください
+- **Discord**: [Microsoft Foundry Discord](https://aka.ms/foundry/discord) に参加 - `#get-help` に投稿してください
+- <strong>コントリビューション</strong>: プルリクエストを送信して、ワークショップの改善にご協力ください！
 
 ---
 
 ## ありがとうございました！🎉
 
-AZD for AI Developers Workshop を修了していただきありがとうございます。この体験が、Azure 上でAIアプリケーションを構築・展開するためのスキルと自信を身につける助けとなれば幸いです。
+AZD for AI Developers Workshop を修了いただき、ありがとうございます。この体験を通じて、Azure 上で AI アプリケーションを構築およびデプロイするためのスキルと自信を身につけていただけたことを願っています。
 
-**開発を続け、学び続け、Azure AI 開発者コミュニティへようこそ！**
+**これからも構築と学習を続け、Azure AI 開発者コミュニティへようこそ！**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 コースホーム** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 ドキュメント** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI テンプレート** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
+| **📚 コースのホーム** | [AZD 初心者向け](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 ドキュメント** | [Azure Developer CLI のドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ AI テンプレート** | [Microsoft Foundry テンプレート](https://ai.azure.com/templates) |
 | **💬 コミュニティ** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---

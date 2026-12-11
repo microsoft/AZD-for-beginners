@@ -1,74 +1,57 @@
-# Azure Developer CLI ile Yapay Zeka Modeli Dağıtımı
+# Azure Developer CLI ile Yapay Zekâ Modeli Dağıtımı
 
-**Bölüm Navigasyonu:**
-- **📚 Kurs Anasayfası**: [Başlangıç için AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 2 - Yapay Zeka Öncelikli Geliştirme
-- **⬅️ Önceki**: [Microsoft Foundry Entegrasyonu](microsoft-foundry-integration.md)
-- **➡️ Sonraki**: [Yapay Zeka Çalıştayı Laboratuvarı](ai-workshop-lab.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 3: Konfigürasyon](../chapter-03-configuration/configuration.md)
+**Bölüm Gezintisi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 2 - Yapay Zekâ Öncelikli Geliştirme
+- **⬅️ Önceki**: [Yapay Zekâ Ajanları](agents.md)
+- **➡️ Sonraki**: [Yapay Zekâ Atölyesi Laboratuvarı](ai-workshop-lab.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 3: Yapılandırma](../chapter-03-configuration/configuration.md)
 
-Bu rehber, AI modellerinin dağıtımı için AZD şablonlarını kullanarak, model seçiminden üretim dağıtım kalıplarına kadar kapsamlı talimatlar sağlar.
+Bu kılavuz, model seçiminden üretim dağıtım örüntülerine kadar her konuyu kapsayarak AZD şablonlarını kullanarak yapay zekâ modellerini dağıtmaya yönelik kapsamlı yönergeler sunar.
 
-> **Doğrulama notu (2026-07-13):** Bu rehberdeki AZD iş akışı `azd` `1.27.1` sürümü ile test edilmiştir. Varsayılan hizmet dağıtım süresinden daha uzun süren AI dağıtımları için, mevcut AZD sürümleri `azd deploy --timeout <saniye>` komutunu desteklemektedir.
+> **Sürüm incelemesi (2026-11-04):** İlgili CLI değişiklikleri şu kaynakla karşılaştırılarak incelendi: `azd` `1.37.2`; model kullanılabilirliği, sürümler ve kota bölgeye ve aboneliğe bağlı olmaya devam eder. `azd deploy --timeout <seconds>` hizmet dağıtım penceresini belirler; aracının etkinleştirileceğini garanti etmez. Bkz. [geçerli sürüm notları ve yapay zekâ geçiş kılavuzu](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
 ## İçindekiler
 
-- [Model Seçim Stratejisi](#model-seçim-stratejisi)
-- [AI Modelleri için AZD Konfigürasyonu](#ai-modelleri-için-azd-konfigürasyonu)
-- [Dağıtım Kalıpları](#dağıtım-kalıpları)
-- [Model Yönetimi](#model-yönetimi)
-- [Üretim Dikkat Edilmesi Gerekenler](#üretim-dikkat-edilmesi-gerekenler)
-- [İzleme ve Gözlemlenebilirlik](#i̇zleme-ve-gözlemlenebilirlik)
+- [Model Seçim Stratejisi](#model-selection-strategy)
+- [Yapay Zekâ Modelleri için AZD Yapılandırması](#azd-configuration-for-ai-models)
+- [Dağıtım Örüntüleri](#deployment-patterns)
+- [Model Yönetimi](#model-management)
+- [Üretimle İlgili Hususlar](#production-considerations)
+- [İzleme ve Gözlemlenebilirlik](#monitoring-and-observability)
 
 ## Model Seçim Stratejisi
 
-### Microsoft Foundry Modelleri
+### Microsoft Foundry'deki Azure OpenAI Modelleri
 
-Kullanım durumunuza uygun modeli seçin:
+Kullanım senaryonuza uygun modeli seçin:
 
-```yaml
-# azure.yaml - Model configuration
-services:
-  ai-service:
-    project: ./infra
-    host: containerapp
-    config:
-      AZURE_OPENAI_MODELS: |
-        [
-          {
-            "name": "gpt-4.1-mini",
-            "version": "2024-07-18",
-            "deployment": "gpt-4.1-mini",
-            "capacity": 10,
-            "format": "OpenAI"
-          },
-          {
-            "name": "text-embedding-3-large",
-            "version": "1",
-            "deployment": "text-embedding-3-large", 
-            "capacity": 30,
-            "format": "OpenAI"
-          }
-        ]
-```
+Model dağıtımlarını Bicep içinde tanımlayın (aşağıda), rastgele `services.*.config.AZURE_OPENAI_MODELS` ayarlarında değil. AZD, böyle bir ayarı model kaynaklarının listesi olarak yorumlamaz. Bir hizmetin `project` uygulama kaynağına işaret eder; `infra/` dizinine değil.
 
-### Model Kapasite Planlaması
+Örneklerde yayımlanmış olan `gpt-4.1-mini` sürüm **`2025-04-14`** ve ekleme sürümü kullanılır **`1`**. Model sürümünün ve dağıtım SKU'sunun hedef bölgenizde desteklendiğini doğrulayın/sağlamadan önce hesabınızda.
 
-| Model Türü | Kullanım Durumu | Önerilen Kapasite | Maliyet Dikkatleri |
+### Model Kapasitesi Planlaması
+
+| Model Türü | Kullanım Senaryosu | Örnek Token Talebi | Maliyetle İlgili Hususlar |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Sohbet, Soru-Cevap | 10-50 TPM | Çoğu iş yükü için maliyet etkin |
-| gpt-4.1 | Karmaşık akıl yürütme | 20-100 TPM | Daha yüksek maliyet, premium özellikler için kullanın |
-| text-embedding-3-large | Arama, RAG | 30-120 TPM | Anlamsal arama ve erişim için güçlü varsayılan seçim |
-| Whisper | Konuşmadan metne | 10-50 TPM | Ses işleme iş yükleri için |
+| gpt-4.1-mini | Sohbet, Soru-Cevap | 10.000-50.000 TPM | İş yükünüz için maliyeti ve kaliteyi kıyaslayın |
+| gpt-4.1 | Karmaşık görevler | 20.000-100.000 TPM | Kalite kazanımlarını token maliyetine göre değerlendirin |
+| text-embedding-3-large | Arama, RAG | 30.000-120.000 TPM | Sorgu trafiğinin yanı sıra veri alımını da hesaba katın |
+| Whisper | Konuşmadan metne | Ses süresine ve istek sınırlarına göre plan yapın | Metin modeli TPM kapasite formülünü uygulamayın |
 
-## AI Modelleri için AZD Konfigürasyonu
+TPM, dakika başına token anlamına gelir. Bu Standart metin dağıtımlarında ARM `sku.capacity` şu birimlerle **1.000 TPM'lik birimler**, tek tek TPM kapasitesi değil (kapasite `10` 10.000 TPM anlamına gelir). RPM/TPM oranları modele/ve dağıtım türüne göre değişir; her iki sınırı da şu kaynaktan doğrulayın: [kota belgeleri](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Bu aralıklar örnektir, boyutlandırma önerisi değildir.
 
-### Bicep Şablon Konfigürasyonu
+## Yapay Zekâ Modelleri için AZD Yapılandırması
+
+### Bicep Şablonu Yapılandırması
 
 Bicep şablonları aracılığıyla model dağıtımları oluşturun:
 
 ```bicep
 // infra/main.bicep
+param openAiAccountName string
+param location string = resourceGroup().location
+
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
@@ -76,7 +59,7 @@ param openAiModelDeployments array = [
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
     sku: {
       name: 'Standard'
@@ -103,6 +86,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   kind: 'OpenAI'
   properties: {
     customSubDomainName: openAiAccountName
+    disableLocalAuth: true
     networkAcls: {
       defaultAction: 'Allow'
     }
@@ -124,21 +108,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
+Bu, kaynak grubu kapsamındaki bir **geliştirme altyapısı örneğidir**, ve eksiksiz bir AZD uygulama şablonu değildir. Hesap genel ağ erişimine izin verir ve çağıranlar için Entra ID/RBAC kimlik doğrulaması (`Cognitive Services OpenAI User` gerektirir). Üretim ortamı, Bölüm 8'de açıklanan özel uç noktayı, DNS'yi ve uygulama bağlantısını gerektirir. AZD ayrıca bir ana şablonun/parametre eşlemesine ve uygulama ana bilgisayarı kaynaklarına ihtiyaç duyar; tam dağıtım için çalışan bir örnek kullanın.
+
 ### Ortam Değişkenleri
 
 Uygulama ortamınızı yapılandırın:
 
 ```bash
-# .env yapılandırması
+# .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
 AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-## Dağıtım Kalıpları
+Bunlar uygulama tarafından tanımlanan adlardır; bunları ana makine yapılandırmanıza bağlayın. Aşağıdaki durum denetiminde kullanılan Azure OpenAI v1 uç noktası, tarihli `api-version` sorgu parametresini gerektirmez; eski `AzureOpenAI` istemciler gerektirir, bu nedenle uygulamanızın kullandığı API neslini izleyin.
 
-### Kalıp 1: Tek Bölge Dağıtımı
+## Dağıtım Örüntüleri
+
+### Örüntü 1: Tek Bölgeli Dağıtım
 
 ```yaml
 # azure.yaml - Single region
@@ -146,20 +133,21 @@ services:
   ai-app:
     project: ./src
     host: containerapp
-    config:
+    env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
       AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
 ```
 
-En iyi:
-- Geliştirme ve test için
-- Tek pazar uygulamaları için
-- Maliyet optimizasyonu için
+Şunlar için idealdir:
+- Geliştirme ve test
+- Tek pazara yönelik uygulamalar
+- Maliyet optimizasyonu
 
-### Kalıp 2: Çok Bölge Dağıtımı
+### Örüntü 2: Çok Bölgeli Dağıtım
 
 ```bicep
-// Multi-region deployment
+// Illustrative fragment: extend the complete account declaration above.
+// Each region must support the selected model/SKU and have quota.
 param regions array = ['eastus2', 'westus2', 'francecentral']
 
 resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [for region in regions: {
@@ -169,14 +157,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-En iyi:
-- Küresel uygulamalar için
-- Yüksek kullanılabilirlik gereksinimleri için
-- Yük dağıtımı için
+Atlanan hesap özelliklerinin/SKU değeri belirtilmelidir; bu parça yazıldığı haliyle dağıtılamaz. Her hesapta modeller dağıtın ve yönlendirme/yedekleme ve veri yerleşimi denetimlerini ayrı ayrı uygulayın.
 
-### Kalıp 3: Hibrit Dağıtım
+Şunlar için idealdir:
+- Küresel uygulamalar
+- Yüksek kullanılabilirlik gereksinimleri
+- Yük dağıtımı
 
-Microsoft Foundry Modellerini diğer AI servisleriyle birleştirin:
+### Örüntü 3: Hibrit Dağıtım
+
+Microsoft Foundry Modellerini diğer yapay zekâ hizmetleriyle birleştirin:
+
+Aşağıdaki parçalar, adların ve `location` içeren şablon tarafından sağlandığını varsayar.
 
 ```bicep
 // Hybrid AI services
@@ -207,16 +199,16 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ## Model Yönetimi
 
-### Sürüm Kontrolü
+### Sürüm Denetimi
 
-AZD konfigürasyonunuzda model sürümlerini takip edin:
+Model sürümlerini uygulamanızın yapılandırmasında veya IaC'de izleyin. Bu JSON, **uygulama tarafından tanımlanmış bir örnektir**, yerleşik bir AZD model şeması değildir; geri dönüş açıkça uygulanıp dağıtılmalıdır:
 
 ```json
 {
   "models": {
     "chat": {
       "name": "gpt-4.1-mini",
-      "version": "2024-07-18",
+      "version": "2025-04-14",
       "fallback": "gpt-4.1"
     },
     "embedding": {
@@ -229,25 +221,25 @@ AZD konfigürasyonunuzda model sürümlerini takip edin:
 
 ### Model Güncellemeleri
 
-Model güncellemeleri için AZD kancalarını kullanın:
+Salt okunur bir kullanılabilirlik denetimi için AZD kancası kullanın, ardından IaC'yi güncelleyip dağıtım işlemini gerçekleştirin:
 
 ```bash
 #!/bin/bash
-# hooks/predeploy.sh
+# Illustrative hooks/check-model.sh (requires Azure CLI login and these variables)
 
 echo "Checking model availability..."
 az cognitiveservices account list-models \
-  --name $AZURE_OPENAI_ACCOUNT_NAME \
-  --resource-group $AZURE_RESOURCE_GROUP \
+  --name "$AZURE_OPENAI_ACCOUNT_NAME" \
+  --resource-group "$AZURE_RESOURCE_GROUP" \
   --query "[?name=='gpt-4.1-mini']"
 
-# Dağıtım varsayılan zaman aşımından daha uzun sürerse
-azd deploy --timeout 1800
 ```
+
+Çalıştırın `azd up` **dışında** değişen model altyapısını uygulamak ve kodu dağıtmak için kanca. Hiçbir zaman `azd deploy` şunu bir `predeploy` kancanın içinden çağırmayın: aynı kancayı yinelemeli olarak tetikler. `azd deploy --timeout 1800` uygulama dağıtım zaman aşımını uzatır; Bicep kaynaklarını güncellemez.
 
 ### A/B Testi
 
-Birden fazla model sürümü dağıtın:
+Aşağıdaki örnek kaynak bir dağıtım adı ve kapasitesi seçer; **tek** dağıtım oluşturur, A/B testi oluşturmaz. Gerçek bir deney için birbirinden farklı iki dağıtım kaynağı sağlayın, isteklerin denetimli bir bölümünü her birine yönlendirin ve kaliteyi, gecikmeyi ve maliyeti karşılaştırın. Şu kaynağın mevcut olduğunu varsayar: `openAi` hesap örneğinden:
 
 ```bicep
 param enableABTesting bool = false
@@ -259,7 +251,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
@@ -269,14 +261,15 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 }
 ```
 
-## Üretim Dikkat Edilmesi Gerekenler
+## Üretimle İlgili Hususlar
 
 ### Kapasite Planlaması
 
-Kullanım kalıplarına göre gerekli kapasiteyi hesaplayın:
+Gerekli kapasiteyi kullanım örüntülerine göre hesaplayın:
 
 ```python
-# Kapasite hesaplama örneği
+# Capacity calculation example
+import math
 def calculate_required_capacity(
     requests_per_minute: int,
     avg_prompt_tokens: int,
@@ -286,9 +279,9 @@ def calculate_required_capacity(
     """Calculate required TPM capacity."""
     total_tokens_per_request = avg_prompt_tokens + avg_completion_tokens
     total_tpm = requests_per_minute * total_tokens_per_request
-    return int(total_tpm * (1 + safety_margin))
+    return math.ceil(total_tpm * (1 + safety_margin))
 
-# Örnek kullanım
+# Example usage
 required_capacity = calculate_required_capacity(
     requests_per_minute=10,
     avg_prompt_tokens=500,
@@ -298,9 +291,13 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-### Otomatik Ölçeklendirme Konfigürasyonu
+Beklenen çıktı: `Required capacity: 9100 TPM`. 1.000 TPM'lik kapasite birimleriyle, en az şu değere yuvarlayın: `10`, ardından modele özgü RPM'yi ve hizmet hız sınırı tahminini doğrulayın (istenen çıktı bütçesi dahil). Bu token talebi tahmini, hız sınırlamasına takılmayacağınızı garanti etmez.
+
+### Otomatik Ölçeklendirme Yapılandırması
 
 Container Apps için otomatik ölçeklendirmeyi yapılandırın:
+
+**Kısmi kaynak:** şu ayarları `template.scale` konum, yönetilen ortam, kapsayıcı görüntüsü, kaynaklar ve giriş içeren eksiksiz bir Container App ile birleştirin. Çoğaltma sayısını ölçeklendirmek model kotasını artırmaz.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -338,18 +335,21 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Maliyet Optimizasyonu
 
-Maliyet kontrolü uygulayın:
+Maliyet denetimleri uygulayın:
+
+**Örnek bütçe kaynağında:** tanımlayın `budgetStartDate` geçerli ayın UTC cinsinden ilk günü olarak (örneğin `2026-11-01T00:00:00Z` bu inceleme için), ve iletişim adresini değiştirin. Başlangıç tarihi, hizmetin geçerli tarih kısıtlarını karşılamalıdır. Bütçeler gecikmeli faturalama verileriyle ilgili uyarılar verir; harcamayı durdurmaz.
 
 ```bicep
+param budgetStartDate string
+
 @description('Enable cost management alerts')
 param enableCostAlerts bool = true
 
-resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCostAlerts) {
+resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCostAlerts) {
   name: 'ai-budget-alert'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 1000
@@ -372,7 +372,7 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = if (enableCost
 
 ### Application Insights Entegrasyonu
 
-AI iş yükleri için izlemeyi yapılandırın:
+Yapay zekâ iş yükleri için izlemeyi yapılandırın:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -385,74 +385,45 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-// Custom metrics for AI models
-resource aiMetrics 'Microsoft.Insights/components/analyticsItems@2020-02-02' = {
-  parent: applicationInsights
-  name: 'ai-model-metrics'
-  properties: {
-    content: '''
-      customEvents
-      | where name == "AI_Model_Request"
-      | extend model = tostring(customDimensions.model)
-      | extend tokens = toint(customDimensions.tokens)
-      | extend latency = toint(customDimensions.latency_ms)
-      | summarize 
-          requests = count(),
-          avg_tokens = avg(tokens),
-          avg_latency = avg(latency)
-        by model, bin(timestamp, 5m)
-    '''
-    type: 'query'
-    scope: 'shared'
-  }
-}
 ```
 
-### Özel Metrikler
+Kaynak parçası şunların mevcut olduğunu varsayar: `applicationInsightsName`, `location`, ayrıca mevcut bir `logAnalyticsWorkspace`. İzlemeyi sağlar ancak uygulamayı araçlandırmaz veya özel ölçümler oluşturmaz.
 
-AI’ye özel metrikleri takip edin:
+### Özel Ölçümler
+
+Yapay zekâya özgü ölçümleri izleyin:
+
+Desteklenen şu bileşeni kullanın: [Azure Monitor OpenTelemetry dağıtımı](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), eski `applicationinsights` Python SDK'sını değil. Şunları yükleyin: `azure-monitor-opentelemetry`, yapılandırın: `APPLICATIONINSIGHTS_CONNECTION_STRING`, ardından başlangıçta bir kez başlatın:
 
 ```python
-# AI modelleri için özel telemetri
-import logging
-from applicationinsights import TelemetryClient
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
 
-class AITelemetry:
-    def __init__(self, instrumentation_key: str):
-        self.client = TelemetryClient(instrumentation_key)
-    
-    def track_model_request(self, model: str, tokens: int, latency_ms: int, success: bool):
-        """Track AI model request metrics."""
-        self.client.track_event(
-            'AI_Model_Request',
-            {
-                'model': model,
-                'tokens': str(tokens),
-                'latency_ms': str(latency_ms),
-                'success': str(success)
-            }
-        )
-        
-    def track_model_error(self, model: str, error_type: str, error_message: str):
-        """Track AI model errors."""
-        self.client.track_exception(
-            type=error_type,
-            value=error_message,
-            properties={
-                'model': model,
-                'component': 'ai_model'
-            }
-        )
+configure_azure_monitor()
+tracer = trace.get_tracer(__name__)
+
+def record_request(model: str, tokens: int, latency_ms: int, success: bool):
+    with tracer.start_as_current_span("AI_Model_Request") as span:
+        span.set_attribute("ai.model", model)
+        span.set_attribute("ai.tokens", tokens)
+        span.set_attribute("ai.latency_ms", latency_ms)
+        span.set_attribute("ai.success", success)
 ```
 
-### Sağlık Kontrolleri
+Bu örnek, özniteliklerin gönderilmesini gösterir; gerçek model çağrılarının araçlandırılmasını değil. Süresini ölçmek için gerçek isteği bir span içine alın; Application Insights'ta şunu inceleyin: `dependencies`/`traces` . İstemleri, yanıtları, anahtarları veya hassas veriler içeren ham özel durum iletilerini göndermeyin.
 
-AI hizmeti sağlık izlemeyi uygulayın:
+### Durum Denetimleri
+
+Yapay zekâ hizmeti durum izlemesini uygulayın:
+
+Şunları yükleyin: `fastapi`, `uvicorn`, `httpx`, ve `azure-identity`. Uç noktayı ayarlayın/yukarıdaki dağıtım değişkenlerini ve çağırana şu izni verin: `Cognitive Services OpenAI User`. Bu **hazır olma yoklaması** Entra ID ile Azure OpenAI v1 veri düzlemini kullanır; ücretlendirilen bir model çağrısı yapar. Şu komutla çalıştırın: `uvicorn health:app` şu adla kaydettikten sonra: `health.py`. Ayrı, hafif bir canlılık denetimi kullanın; hız sınırına uyun/hazır olma sonuçlarını önbelleğe alın ve erişim denetimleri olmadan bu yolu herkese açık hale getirmeyin.
 
 ```python
-# Sağlık kontrolu uç noktaları
+# health.py
+import os
 from fastapi import FastAPI, HTTPException
 import httpx
+from azure.identity.aio import DefaultAzureCredential
 
 app = FastAPI()
 
@@ -460,44 +431,50 @@ app = FastAPI()
 async def check_ai_models():
     """Check AI model availability."""
     try:
-        # OpenAI bağlantısını test et
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/deployments",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
+        async with DefaultAzureCredential() as credential:
+            token = await credential.get_token("https://ai.azure.com/.default")
+        endpoint = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/")
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(
+                f"{endpoint}/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {token.token}"},
+                json={
+                    "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
+                    "messages": [{"role": "user", "content": "Reply OK."}],
+                    "max_completion_tokens": 8,
+                },
             )
-            
-        if response.status_code == 200:
-            return {"status": "healthy", "models": response.json()}
-        else:
-            raise HTTPException(status_code=503, detail="AI models unavailable")
-            
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Health check failed: {str(e)}")
+        response.raise_for_status()
+        return {"status": "healthy"}
+    except Exception:
+        # Record sanitized internal diagnostics, not service responses/tokens.
+        raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
+
+Beklenen: `GET /health/ai-models` şunu döndürür `200 {"status":"healthy"}` yapılandırılmış sohbet dağıtımı kullanılabilir olduğunda; aksi halde `503` üst hizmetin ayrıntılarını açığa çıkarmadan. Dağıtımları listelemek bir yönetim düzlemi işlemidir ve geçerli bir veri düzlemi durum yoklaması değildir.
 
 ## Sonraki Adımlar
 
-1. **Servis entegrasyon kalıpları için [Microsoft Foundry Entegrasyon Rehberi](microsoft-foundry-integration.md)** inceleyin
-2. **Pratik deneyim için [Yapay Zeka Çalıştayı Laboratuvarı](ai-workshop-lab.md)** tamamlayın
-3. **Kurumsal dağıtımlar için [Üretim AI Uygulamaları](production-ai-practices.md)** uygulayın
-4. **Yaygın sorunlar için [AI Sorun Giderme Rehberi](../chapter-07-troubleshooting/ai-troubleshooting.md)** keşfedin
+1. **Şu kaynağı inceleyin: [Microsoft Foundry Entegrasyon Kılavuzu](microsoft-foundry-integration.md)** hizmet entegrasyonu örüntüleri için
+2. **Şunu tamamlayın: [Yapay Zekâ Atölyesi Laboratuvarı](ai-workshop-lab.md)** uygulamalı deneyim kazanmak için
+3. **Şunu uygulayın: [Üretim Yapay Zekâ Uygulamaları](../chapter-08-production/production-ai-practices.md)** kurumsal dağıtımlar için
+4. **Şunu keşfedin: [Yapay Zekâ Sorun Giderme Kılavuzu](../chapter-07-troubleshooting/ai-troubleshooting.md)** yaygın sorunlar için
 
 ## Kaynaklar
 
-- [Microsoft Foundry Modelleri Model Mevcudiyeti](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Microsoft Foundry Modellerinin Kullanılabilirliği](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [Azure Developer CLI Belgeleri](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps Ölçeklendirme](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [AI Modeli Maliyet Optimizasyonu](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Container Apps Ölçeklendirmesi](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Yapay Zekâ Modeli Maliyet Optimizasyonu](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Bölüm Navigasyonu:**
-- **📚 Kurs Anasayfası**: [Başlangıç için AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 2 - Yapay Zeka Öncelikli Geliştirme
-- **⬅️ Önceki**: [Microsoft Foundry Entegrasyonu](microsoft-foundry-integration.md)
-- **➡️ Sonraki**: [Yapay Zeka Çalıştayı Laboratuvarı](ai-workshop-lab.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 3: Konfigürasyon](../chapter-03-configuration/configuration.md)
+**Bölüm Gezintisi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 2 - Yapay Zekâ Öncelikli Geliştirme
+- **⬅️ Önceki**: [Yapay Zekâ Ajanları](agents.md)
+- **➡️ Sonraki**: [Yapay Zekâ Atölyesi Laboratuvarı](ai-workshop-lab.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 3: Yapılandırma](../chapter-03-configuration/configuration.md)
 
 ---
 

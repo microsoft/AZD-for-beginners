@@ -1,6 +1,7 @@
-# 6. Desmontar a Infraestrutura
+# 6. Desmontar a infraestrutura
 
-!!! tip "AO FINAL DESTE MÓDULO VOCÊ SERÁ CAPAZ DE"
+> [!TIP]
+> **AO FINAL DESTE MÓDULO, VOCÊ SERÁ CAPAZ DE:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Exercícios Bônus
+## Exercícios bônus
 
-Antes de desmontar o projeto, reserve alguns minutos para fazer uma exploração aberta.
+Antes de desmontar o projeto, reserve alguns minutos para explorar livremente.
 
-!!! info "Experimente Estas Sugestões de Exploração"
+> [!NOTE]
+> **Experimente estes desafios de exploração**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,9 +31,10 @@ Antes de desmontar o projeto, reserve alguns minutos para fazer uma exploração
 
 ---
 
-## Desprovisionar Infraestrutura
+## Desprovisionar a infraestrutura
 
-!!! warning "Se você também completou o exercício do agente hospedado GA"
+> [!WARNING]
+> **Se você também concluiu o exercício com agente hospedado do GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
@@ -42,7 +45,7 @@ Antes de desmontar o projeto, reserve alguns minutos para fazer uma exploração
       azd show
       azd down
       ```
-1. Confirme o ambiente selecionado e revise os recursos a serem removidos. Isso exclui recursos do Azure e pode destruir dados. Mantenha o prompt de confirmação para este fluxo de aprendizado. Quando concluído, você verá uma saída semelhante a:
+1. Confirme o ambiente selecionado e revise os recursos que serão excluídos. Isso remove recursos do Azure e pode destruir dados. Mantenha o prompt de confirmação para este fluxo de aprendizado. Após a conclusão, você verá uma saída semelhante a:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Antes de desmontar o projeto, reserve alguns minutos para fazer uma exploração
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verifique a exclusão no portal e confira se existem recursos fora do escopo da implantação. Relatórios de custos e atualizações de cota podem atrasar. A configuração local `.azure` permanece, a menos que você a remova explicitamente.
+1. Verifique a exclusão no portal e confira se há recursos fora do escopo da implantação. Os relatórios de custos e as atualizações de cotas podem demorar. A configuração local `.azure` permanece, a menos que você a remova explicitamente.
 
-1. `azd down --purge` solicita adicionalmente a exclusão permanente de recursos soft-delete suportados. Use-o somente quando a recuperação não for necessária e você entender as políticas de retenção/proteção contra purga. Isso não garante liberação imediata de cota.
+1. `azd down --purge` também solicita a exclusão permanente dos recursos compatíveis com exclusão temporária. Use essa opção somente quando a recuperação não for necessária e você entender as políticas de retenção/proteção contra limpeza definitiva. Ela não garante a liberação imediata da cota.
 
-1. Não reprovisione apenas para verificar a limpeza. Um `azd up` intencional posterior pode recriar recursos usando as entradas locais restantes e novamente gera cobranças. Atualizações de modelo normalmente usam mudanças suportadas de provisionamento, não desmontagem.
+1. Não faça uma nova implantação apenas para verificar a limpeza. Uma `azd up` intencional posterior pode recriar recursos usando os dados locais restantes e gerar cobranças novamente. As atualizações do modelo normalmente usam alterações de provisionamento compatíveis, e não a desmontagem.
 
 ---
 

@@ -1,173 +1,175 @@
-# प्रमाणीकरण नमुने आणि व्यवस्थापित ओळख
+# प्रमाणीकरण पद्धती आणि व्यवस्थापित ओळख
 
-⏱️ **अनुमानित वेळ**: ४५-६० मिनिटे | 💰 **खर्चाचा परिणाम**: मोफत (अतिरिक्त शुल्क नाही) | ⭐ **गौणता**: मध्यम
+⏱️ **अंदाजे वेळ**: वाचण्यासाठी 45–60 मिनिटे; सराव समाविष्ट करण्यासाठी अतिरिक्त वेळ ठेवा | 💰 **खर्चावरील परिणाम**: ओळख/RBAC विनामूल्य आहेत; तैनात केलेली संगणकीय संसाधने, स्टोरेज आणि Key Vault यांसाठी शुल्क आकारले जाते | ⭐ **काठिण्यपातळी**: मध्यम
 
-**📚 शिकण्याचा मार्ग:**
+> पुनरावलोकन केले `azd 1.37.2` (नोव्हेंबर 2026). या धड्यात **उदाहरणादाखल एकत्रीकरणाचे तुकडे आहेत; डाउनलोड करता येईल असा संपूर्ण `secure-app` टेम्पलेट**. संदर्भित फाइल तयार करा, त्यांच्याशी जुळणारी पायाभूत सुविधा द्या आणि तैनातीपूर्वी प्लेसहोल्डर बदला. पुनरावलोकनादरम्यान कोणतीही Azure संसाधने तयार करण्यात आली नाहीत.
+
+**📚 अभ्यासक्रमातील मार्ग:**
 - ← मागील: [कॉन्फिगरेशन व्यवस्थापन](configuration.md) - पर्यावरणीय चल आणि गुपिते व्यवस्थापित करणे
-- 🎯 **आपण येथे आहात**: प्रमाणीकरण आणि सुरक्षा (व्यवस्थापित ओळख, की वॉल्ट, सुरक्षित नमुने)
-- → पुढील: [पहिला प्रकल्प](first-project.md) - आपला पहिला AZD अनुप्रयोग तयार करा
-- 🏠 [कोर्स होम](../../README.md)
+- 🎯 **तुम्ही येथे आहात**: प्रमाणीकरण आणि सुरक्षा (व्यवस्थापित ओळख, Key Vault, सुरक्षित पद्धती)
+- → पुढील: [पायाभूत सुविधांचा कोड](../chapter-04-infrastructure/README.md) - संसाधने तरतूद करून तैनात करा
+- 🏠 [अभ्यासक्रमाचे मुख्यपृष्ठ](../../README.md)
 
 ---
 
-## आपण काय शिकणार आहात
+## तुम्ही काय शिकाल
 
-हा धडा पूर्ण केल्यावर, आपण:
-- Azure प्रमाणीकरण नमुन्यांची समज (की, कनेक्शन स्ट्रिंग्ज, व्यवस्थापित ओळख)
-- पासवर्डशिवाय प्रमाणीकरणासाठी **व्यवस्थापित ओळख** ची अंमलबजावणी करा
-- **Azure Key Vault** समाकलनाद्वारे गुपिते सुरक्षित करा
-- AZD तैनात करण्यासाठी **भूमिकाभरित प्रवेश नियंत्रण (RBAC)** कॉन्फिगर करा
-- कंटेनर अॅप्स आणि Azure सेवांमध्ये सुरक्षा सर्वोत्तम पद्धती लागू करा
-- की-आधारित प्रमाणीकरणापासून ओळख-आधारित प्रमाणीकरणाकडे स्थलांतर करा
+हा धडा पूर्ण केल्यावर तुम्ही:
+- Azure प्रमाणीकरणाच्या पद्धती समजून घ्याल (की, कनेक्शन स्ट्रिंग, व्यवस्थापित ओळख)
+- अंमलात आणाल **व्यवस्थापित ओळख** पासवर्डविरहित प्रमाणीकरणासाठी
+- गुपिते सुरक्षित कराल **Azure Key Vault** एकत्रीकरण
+- कॉन्फिगर कराल **भूमिकेवर आधारित प्रवेश नियंत्रण (RBAC)** AZD तैनातींसाठी
+- Container Apps आणि Azure सेवांमध्ये सुरक्षा सर्वोत्तम पद्धती लागू कराल
+- की-आधारित प्रमाणीकरणातून ओळख-आधारित प्रमाणीकरणाकडे स्थलांतर कराल
 
 ## व्यवस्थापित ओळख का महत्त्वाची आहे
 
 ### समस्या: पारंपरिक प्रमाणीकरण
 
-**व्यवस्थापित ओळख आधी:**
+**व्यवस्थापित ओळखीपूर्वी:**
 ```javascript
-// ❌ सुरक्षा धोकाः कोडमध्ये हार्डकोडेड रहस्ये
+// ❌ SECURITY RISK: Hardcoded secrets in code
 const connectionString = "Server=mydb.database.windows.net;User=admin;Password=P@ssw0rd123";
 const storageKey = "xK7mN9pQ2wR5tY8uI0oP3aS6dF1gH4jK...";
 const cosmosKey = "C2x7B9n4M1p8Q5w3E6r0T2y5U8i1O4p7...";
 ```
 
 **समस्या:**
-- 🔴 कोड, कॉन्फिग फाइल्स, पर्यावरणीय चलांमध्ये उघडलेली गुपिते
-- 🔴 क्रेडेंशियल फेरफारासाठी कोड बदल आणि पुन्हा तैनात करणे आवश्यक
-- 🔴 लेखापरीक्षण दुःस्वप्न - कोण काय, केव्हा प्रवेश केला?
-- 🔴 विखुरलेले गुपिते - अनेक सिस्टम्समध्ये गुपिते पसरलेली
-- 🔴 अनुपालन धोके - सुरक्षा लेखापरीक्षणात अयशस्वी
+- 🔴 **उघडी पडलेली गुपिते** कोडमध्ये, कॉन्फिगरेशन फाइलमध्ये, पर्यावरणीय चलांमध्ये
+- 🔴 **क्रेडेन्शियल फिरवण्यासाठी** कोड बदलून पुन्हा तैनात करावे लागते
+- 🔴 **ऑडिट करणे कठीण** - कोणी, कशात, कधी प्रवेश केला?
+- 🔴 **विखुरलेपणा** - गुपिते अनेक प्रणालींमध्ये विखुरलेली
+- 🔴 **अनुपालनाचे धोके** - सुरक्षा ऑडिटमध्ये अपयश
 
 ### उपाय: व्यवस्थापित ओळख
 
-**व्यवस्थापित ओळख नंतर:**
+**व्यवस्थापित ओळखीनंतर:**
 ```javascript
-// ✅ सुरक्षित: कोडमध्ये कोणतेही रहस्य नाहीत
+// ✅ SECURE: No secrets in code
 const credential = new DefaultAzureCredential();
 const client = new BlobServiceClient(
   "https://mystorageaccount.blob.core.windows.net",
-  credential  // Azure आपोआप प्रमाणीकरण हाताळते
+  credential  // Azure automatically handles authentication
 );
 ```
 
 **फायदे:**
-- ✅ कोड किंवा कॉन्फिगमध्ये शून्य गुपिते
-- ✅ स्वयंचलित फेरफार - Azure हाताळतो
-- ✅ Microsoft Entra ID नोंदींमध्ये पूर्ण लेखापरीक्षण ट्रेल
-- ✅ केंद्रीकृत सुरक्षा - Azure पोर्टलमध्ये व्यवस्थापित करा
-- ✅ अनुपालनासाठी तयार - सुरक्षा मानके पूर्ण करतो
+- ✅ **कोड किंवा कॉन्फिगरेशनमध्ये** शून्य गुपिते
+- ✅ **आपोआप फिरवली जातात** - Azure हे हाताळते
+- ✅ **संपूर्ण ऑडिट नोंद** Microsoft Entra ID लॉगमध्ये
+- ✅ **केंद्रीकृत सुरक्षा** - Azure Portal मध्ये व्यवस्थापन करा
+- ✅ **अनुपालनासाठी सज्ज** - सुरक्षा मानकांची पूर्तता
 
-**उपमा**: पारंपरिक प्रमाणीकरण म्हणजे विविध दारांसाठी अनेक फिजिकल कीस घेऊन फिरण्यासारखे आहे. व्यवस्थापित ओळख म्हणजे एक सुरक्षा बॅज आहे जो आपले कोण आहात यावर आधारित आपोआप प्रवेश देतो—की हरवायच्या, कॉपी करायच्या किंवा फेरफार करायच्या गरज नाही.
+**उदाहरण**: पारंपरिक प्रमाणीकरण म्हणजे वेगवेगळ्या दरवाजांसाठी अनेक भौतिक चाव्या बाळगण्यासारखे आहे. व्यवस्थापित ओळख म्हणजे तुम्ही कोण आहात यावरून आपोआप प्रवेश देणारे सुरक्षा बॅज मिळण्यासारखे आहे—हरवण्याची, प्रत बनवण्याची किंवा फिरवण्याची चावीच नाही.
 
 ---
 
-## आर्किटेक्चर अवलोकन
+## आर्किटेक्चरचा आढावा
 
-### व्यवस्थापित ओळखीच्या प्रमाणीकरण प्रवाह
+### व्यवस्थापित ओळखीद्वारे प्रमाणीकरणाचा प्रवाह
 
 ```mermaid
 sequenceDiagram
-    participant App as तुमचे अनुप्रयोग<br/>(कंटेनर अनुप्रयोग)
-    participant MI as व्यवस्थापित ओळख<br/>(Microsoft Entra आयडी)
-    participant KV as की वॉल्ट
-    participant Storage as Azure संचयन
+    participant App as Your Application<br/>(Container App)
+    participant MI as Managed Identity<br/>(Microsoft Entra ID)
+    participant KV as Key Vault
+    participant Storage as Azure Storage
     participant DB as Azure SQL
     
-    App->>MI: प्रवेश टोकन मागणी करा<br/>(स्वयंचलित)
-    MI->>MI: ओळख पडताळा<br/>(पासवर्ड आवश्यक नाही)
-    MI-->>App: टोकन परत करा<br/>(1 तास वैध)
+    App->>MI: Request access token<br/>(automatic)
+    MI->>MI: Verify identity<br/>(no password needed)
+    MI-->>App: Return token for requested audience<br/>(lifetime varies)
     
-    App->>KV: रहस्य मिळवा<br/>(टोकन वापरून)
-    KV->>KV: RBAC परवानग्या तपासा
-    KV-->>App: रहस्य मूल्य परत करा
+    App->>KV: Get secret<br/>(using token)
+    KV->>KV: Check RBAC permissions
+    KV-->>App: Return secret value
     
-    App->>Storage: ब्लॉब अपलोड करा<br/>(टोकन वापरून)
-    Storage->>Storage: RBAC परवानग्या तपासा
-    Storage-->>App: यश
+    App->>Storage: Upload blob<br/>(using token)
+    Storage->>Storage: Check RBAC permissions
+    Storage-->>App: Success
     
-    App->>DB: डेटा विचारणा करा<br/>(टोकन वापरून)
-    DB->>DB: SQL परवानग्या तपासा
-    DB-->>App: निकाल परत करा
+    App->>DB: Query data<br/>(using token)
+    DB->>DB: Check SQL permissions
+    DB-->>App: Return results
     
-    Note over App,DB: सर्व प्रमाणीकरण पासवर्डशिवाय!
+    Note over App,DB: Request a separate token for each service audience;<br/>SDK credentials handle caching and renewal
 ```
 
-### व्यवस्थापित ओळखांचे प्रकार
+### व्यवस्थापित ओळखींचे प्रकार
 
 ```mermaid
 graph TB
-    MI[व्यवस्थित ओळख]
-    SystemAssigned[सिस्टम-नेमलेल्या ओळखी]
-    UserAssigned[वापरकर्ता-नेमलेल्या ओळखी]
+    MI[Managed Identity]
+    SystemAssigned[System-Assigned Identity]
+    UserAssigned[User-Assigned Identity]
     
     MI --> SystemAssigned
     MI --> UserAssigned
     
-    SystemAssigned --> SA1[संसाधनाशी जीवनचक्र संबंधित]
-    SystemAssigned --> SA2[स्वयंचलित निर्मिती/विलुप्तता]
-    SystemAssigned --> SA3[एकल संसाधनासाठी सर्वोत्तम]
+    SystemAssigned --> SA1[Lifecycle tied to resource]
+    SystemAssigned --> SA2[Automatic creation/deletion]
+    SystemAssigned --> SA3[Best for single resource]
     
-    UserAssigned --> UA1[स्वतंत्र जीवनचक्र]
-    UserAssigned --> UA2[मॅन्युअल निर्मिती/विलुप्तता]
-    UserAssigned --> UA3[संसाधनांमध्ये सामायिक]
+    UserAssigned --> UA1[Independent lifecycle]
+    UserAssigned --> UA2[Manual creation/deletion]
+    UserAssigned --> UA3[Shared across resources]
     
     style SystemAssigned fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style UserAssigned fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
 ```
 
-| वैशिष्ट्य | सिस्टीम-नियुक्त | वापरकर्ता-नियुक्त |
-|---------|----------------|-----------------|
-| **जीवनचक्र** | संसाधनाशी संलग्न | स्वतंत्र |
-| **निर्मिती** | संसाधनासोबत आपोआप | मॅन्युअल निर्मिती |
-| **विलुप्तता** | संसाधनासह हटवली जाते | संसाधन हटवल्यानंतरही टिकते |
-| **सामायिकरण** | फक्त एक संसाधन | अनेक संसाधने |
-| **वापर प्रकरण** | सोपे प्रकरणे | क्लिष्ट बहु-संसाधन प्रकरणे |
-| **AZD डीफॉल्ट** | ✅ शिफारस केले | पर्यायी |
+| वैशिष्ट्य | सिस्टम-असाइन केलेली | वापरकर्ता-असाइन केलेली |
+|---------|----------------|---------------|
+| **जीवनचक्र** | संसाधनाशी जोडलेली | स्वतंत्र |
+| **निर्मिती** | संसाधनासह आपोआप | स्वतः तयार करावी लागते |
+| **हटवणे** | संसाधनासह हटवली जाते | संसाधन हटवल्यानंतरही कायम राहते |
+| **सामायिकरण** | फक्त एका संसाधनासाठी | अनेक संसाधनांसाठी |
+| **वापराचे उदाहरण** | सोप्या परिस्थिती | अनेक संसाधने असलेल्या गुंतागुंतीच्या परिस्थिती |
+| **टेम्पलेटची निवड** | पायाभूत सुविधांमध्ये परिभाषित | पायाभूत सुविधांमध्ये परिभाषित |
 
 ---
 
-## पूर्वअपेक्षा
+## पूर्वतयारी
 
-### आवश्यक उपकरणे
+### आवश्यक साधने
 
-आपण आधीच या उपकरणांची स्थापना केलेली असावी:
+मागील धड्यांमध्ये तुम्ही ही साधने आधीच स्थापित केलेली असावीत:
 
 ```bash
-# Azure Developer CLI तपासा
+# Verify Azure Developer CLI
 azd version
-# ✅ अपेक्षित: azd आवृत्ती 1.0.0 किंवा त्याहून अधिक
+# ✅ Expected: azd version 1.0.0 or higher
 
-# Azure CLI तपासा
+# Verify Azure CLI
 az --version
-# ✅ अपेक्षित: azure-cli 2.50.0 किंवा त्याहून अधिक
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
-### Azure आवश्यकताः
+### Azure आवश्यकता
 
 - सक्रिय Azure सदस्यता
-- अनुमती:
-  - व्यवस्थापित ओळख तयार करणे
-  - RBAC भूमिका असाइन करणे
+- या परवानग्या:
+  - व्यवस्थापित ओळखी तयार करणे
+  - RBAC भूमिका नियुक्त करणे
   - Key Vault संसाधने तयार करणे
-  - कंटेनर अॅप्स तैनात करणे
+  - Container Apps तैनात करणे
 
-### ज्ञान पूर्वस्थिती
+### आवश्यक पूर्वज्ञान
 
-आपल्याला पूर्ण केलेले असावे:
-- [स्थापना मार्गदर्शक](installation.md) - AZD सेटअप
-- [AZD मूलभूत](azd-basics.md) - मुख्य संकल्पना
+तुम्ही हे पूर्ण केलेले असावे:
+- [स्थापना मार्गदर्शक](../chapter-01-foundation/installation.md) - AZD सेटअप
+- [AZD मूलतत्त्वे](../chapter-01-foundation/azd-basics.md) - मुख्य संकल्पना
 - [कॉन्फिगरेशन व्यवस्थापन](configuration.md) - पर्यावरणीय चल
 
 ---
 
-## धडा १: प्रमाणीकरण नमुन्यांची समज
+## धडा 1: प्रमाणीकरणाच्या पद्धती समजून घेणे
 
-### नमुना १: कनेक्शन स्ट्रिंग्ज (पूर्वीचे - टाळा)
+### पद्धत 1: कनेक्शन स्ट्रिंग (जुनी पद्धत - टाळा)
 
 **हे कसे कार्य करते:**
 ```bash
-# कनेक्शन स्ट्रिंगमध्ये क्रेडेंशियल्स आहेत
+# Connection string contains credentials
 STORAGE_CONNECTION_STRING="DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=xK7mN9pQ2wR5..."
 COSMOS_CONNECTION_STRING="AccountEndpoint=https://myaccount.documents.azure.com:443/;AccountKey=C2x7..."
 SQL_CONNECTION_STRING="Server=myserver.database.windows.net;User=admin;Password=P@ssw0rd..."
@@ -175,17 +177,19 @@ SQL_CONNECTION_STRING="Server=myserver.database.windows.net;User=admin;Password=
 
 **समस्या:**
 - ❌ पर्यावरणीय चलांमध्ये गुपिते दिसतात
-- ❌ तैनाती प्रणालींमध्ये लॉग होतात
-- ❌ फेरफार करणे कठीण
-- ❌ प्रवेशाचा लेखापरीक्षण ट्रेल नाही
+- ❌ तैनाती प्रणालींमध्ये नोंदवली जातात
+- ❌ फिरवणे कठीण
+- ❌ प्रवेशाची ऑडिट नोंद नाही
 
-**कधी वापरायचे:** फक्त स्थानिक विकासासाठी, उत्पादनासाठी कधीही नाही.
+**कधी वापरावे:** लक्ष्य सेवेसाठी की-आधारित प्रमाणीकरण आवश्यक असेल तेव्हा. उपलब्ध असल्यास ओळख-आधारित पद्धतीला प्राधान्य द्या; अन्यथा उत्पादन वातावरणासह, की सुरक्षितपणे साठवा आणि फिरवा.
 
 ---
 
-### नमुना २: की वॉल्ट संदर्भ (चांगले)
+### पद्धत 2: Key Vault संदर्भ (अधिक चांगली)
 
 **हे कसे कार्य करते:**
+**अपूर्ण Bicep तुकडे:** आवश्यक व्हॉल्ट फील्ड, Container App ओळख आणि तिची `configuration.secrets` नोंद दिलेली नाही. `secretRef` Container App गुपिताचे नाव दर्शवते; ते **स्वतः** Key Vault URI नाही. Key Vault वापरण्यासाठी, त्या नावाचे गुपित यासह परिभाषित करा `keyVaultUrl` आणि अधिकृत `identity`.
+
 ```bicep
 // Store secret in Key Vault
 resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
@@ -205,21 +209,23 @@ env: [
 ```
 
 **फायदे:**
-- ✅ गुपिते सुरक्षितपणे Key Vault मध्ये संग्रहित
-- ✅ केंद्रीकृत गुपित व्यवस्थापन
-- ✅ कोड बदलाविणे न करता फेरफार होऊ शकतो
+- ✅ गुपिते Key Vault मध्ये सुरक्षितपणे साठवली जातात
+- ✅ गुपितांचे केंद्रीकृत व्यवस्थापन
+- ✅ कोड न बदलता गुपिते फिरवता येतात
 
 **मर्यादा:**
-- ⚠️ अजूनही की/पासवर्ड वापरले जात आहेत
-- ⚠️ Key Vault प्रवेश व्यवस्थापित करणे आवश्यक
+- ⚠️ तरीही की वापरल्या जातात/पासवर्ड
+- ⚠️ Key Vault प्रवेश व्यवस्थापित करावा लागतो
 
-**कधी वापरायचे:** कनेक्शन स्ट्रिंग्ज पासून व्यवस्थापित ओळखी कडे संक्रमण टप्पा.
+**कधी वापरावे:** कनेक्शन स्ट्रिंगपासून व्यवस्थापित ओळखीकडे जाण्याची संक्रमणकालीन पायरी.
 
 ---
 
-### नमुना ३: व्यवस्थापित ओळख (सर्वोत्कृष्ट पद्धत)
+### पद्धत 3: व्यवस्थापित ओळख (सर्वोत्तम पद्धत)
 
 **हे कसे कार्य करते:**
+**अपूर्ण Bicep:** ओळखीचा ब्लॉक पूर्ण Container App मध्ये विलीन करा आणि द्या `storageAccount` आणि भूमिका परिभाषा. भूमिका नियुक्तीसाठी निश्चित `name`.
+
 ```bicep
 // Enable managed identity
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -231,17 +237,19 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 // Grant permissions
 resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storageAccount.id, containerApp.id, storageBlobDataContributorRole)
   scope: storageAccount
   properties: {
     roleDefinitionId: storageBlobDataContributorRole
     principalId: containerApp.identity.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 ```
 
-**अप्लिकेशन कोड:**
+**अॅप्लिकेशन कोड:**
 ```javascript
-// कोणतीही रहस्ये आवश्यक नाहीत!
+// No secrets needed!
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
 
@@ -253,32 +261,32 @@ const blobServiceClient = new BlobServiceClient(
 ```
 
 **फायदे:**
-- ✅ कोड/कॉन्फिगमध्ये शून्य गुपिते
-- ✅ स्वयंचलित क्रेडेंशियल फेरफार
-- ✅ पूर्ण लेखापरीक्षण ट्रेल
+- ✅ कोडमध्ये शून्य गुपिते/कॉन्फिगरेशनमध्ये
+- ✅ क्रेडेन्शियल आपोआप फिरवली जातात
+- ✅ संपूर्ण ऑडिट नोंद
 - ✅ RBAC-आधारित परवानग्या
-- ✅ अनुपालनासाठी तयार
+- ✅ अनुपालनासाठी सज्ज
 
-**कधी वापरायचे:** नेहमी, उत्पादन अनुप्रयोगांसाठी.
+**कधी वापरावे:** Microsoft Entra प्रमाणीकरण समर्थित करणाऱ्या सेवांमध्ये प्रवेश करणाऱ्या Azure-होस्ट केलेल्या अॅप्लिकेशनसाठी याला प्राधान्य द्या.
 
 ---
 
-### नमुना ४: सेवा प्रमुख (CI/CD व ऑटोमेशन)
+### पद्धत 4: सेवा प्रिन्सिपल (CI/CD आणि ऑटोमेशन)
 
-व्यवस्थापित ओळख ही Azure अंतर्गत चालणाऱ्या संसाधनांसाठी सुवर्ण मानक आहे. पण Azure बाहेर चालणाऱ्या गोष्टींसाठी कशा? जसे की बिल्ड एजेंटवरील CI/CD पाइपलाइन, किंवा तुमच्या लॅपटॉपवरील स्क्रिप्ट ज्याला इंटरअॅक्टिव लॉगिन वापरता येत नाही? त्यासाठी **सेवा प्रमुख** वापरतात: एक मानवी नसलेली ओळख ज्याचे स्वतःचे क्रेडेंशियल्स असतात आणि ज्यात स्वयंचलित प्रक्रिया साइन इन करू शकते.
+Azure मध्ये चालणाऱ्या संसाधनांसाठी व्यवस्थापित ओळख हा सर्वोत्तम पर्याय आहे *Azure मध्ये चालणाऱ्या संसाधनांसाठी*. पण चालणाऱ्या गोष्टींचे काय **Azure च्या बाहेर** उदाहरणार्थ, CI/CD पाइपलाइन बिल्ड एजंटवर किंवा तुमच्या लॅपटॉपवरील अशा स्क्रिप्टवर जी परस्परसंवादी लॉगिन वापरू शकत नाही? तिथे **सेवा प्रिन्सिपल** उपयोगी ठरते: स्वयंचलित प्रक्रिया जिच्या क्रेडेन्शियलद्वारे साइन इन करू शकते अशी अमानवी ओळख.
 
 **हे कसे कार्य करते:**
 
-कमी Privilege सह संसाधन ग्रुपवर सेवा प्रमुख तयार करा:
+संसाधन गटाच्या व्याप्तीमध्ये सेवा प्रिन्सिपल तयार करा (किमान विशेषाधिकार):
 
 ```bash
 az ad sp create-for-rbac \
   --name "myapp-cicd" \
   --role contributor \
-  --scopes /subscriptions/<sub-id>/resourceGroups/<rg-name>
+  --scopes "/subscriptions/<sub-id>/resourceGroups/<rg-name>"
 ```
 
-हे क्लायंट आयडी, क्लायंट सीक्रेट आणि टेनेट आयडी मुद्रित करतो. azd यांना नॉन-इंटरअॅक्टिव्हपणे साइन इन करू शकतो:
+यातून क्लायंट ID, क्लायंट सिक्रेट आणि टेनंट ID मिळतात. azd त्यांचा वापर करून परस्परसंवादी नसलेल्या पद्धतीने साइन इन करू शकते:
 
 ```bash
 azd auth login \
@@ -287,7 +295,7 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-**गुपितांच्या ऐवजी फेडरेटेड क्रेडेंशियल (OIDC) प्राधान्य द्या.** दीर्घकालीन क्लायंट सीक्रेटच्या ऐवजी, फेडरेटेड क्रेडेंशियल कॉन्फिगर करा ज्याने पाइपलाइन लघुकालीन टोकन आदान-प्रदान करू शकेल—कोणतेही गुपित लीक होणार नाही किंवा फेरफार करण्याची गरज नाही:
+**फेडरेटेड क्रेडेन्शियलना प्राधान्य द्या (OIDC) गुपितांऐवजी.** दीर्घकाळ वैध असलेल्या क्लायंट सिक्रेटऐवजी, फेडरेटेड क्रेडेन्शियल कॉन्फिगर करा, जेणेकरून पाइपलाइन अल्पकालीन टोकन मिळवेल—गळती होण्यासारखे किंवा फिरवावे लागणारे गुपित नाही:
 
 ```bash
 azd auth login \
@@ -296,33 +304,33 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-> `azd pipeline config` हे आपोआप सेटअप करते. [अध्याय ८](../chapter-08-production/production-ai-practices.md) मधील CI/CD वॉकथ्रू पहा.
+> `azd pipeline config` हे तुमच्यासाठी आपोआप सेट करते. CI मधील/CD मार्गदर्शकांसाठी [प्रकरण 8](../chapter-08-production/production-ai-practices.md).
 
 **फायदे:**
-- ✅ Azure बाहेर (बिल्ड एजंट, ऑन-प्रिम, इतर क्लाउड्स) काम करते
-- ✅ एका संसाधन गटाला एका भूमिकेसह स्कोप केले जाऊ शकते
-- ✅ फेडरेटेड (OIDC) प्रकार कोणतेही संग्रहित गुपित वापरत नाही
+- ✅ Azure च्या बाहेरही कार्य करते (बिल्ड एजंट, ऑन-प्रिमायसेस, इतर क्लाउड)
+- ✅ एका भूमिकेसह एका संसाधन गटापुरती मर्यादित ठेवता येते
+- ✅ फेडरेटेड (OIDC) प्रकारात साठवलेले गुपित वापरले जात नाही
 
-**तोटे:**
-- ⚠️ गुपित-आधारित प्रकार काळजीपूर्वक संग्रहण आणि फेरफार आवश्यक आहे
-- ⚠️ लीक होणारे गुपित सेवा प्रमुख जे करू शकतो ते सर्व मिळवून देतो—स्कोप अजिबात सडसडीत ठेवा
+**तडजोडी:**
+- ⚠️ गुपितावर आधारित प्रकारासाठी काळजीपूर्वक साठवण आणि फिरवणे आवश्यक
+- ⚠️ गुपित उघड झाल्यास SP जे काही करू शकतो ते सर्व करता येते—व्याप्ती मर्यादित ठेवा
 
-**कधी वापरायचे:** प्रमाणीकरण व्यवस्थापित ओळख वापरू शकत नसलेल्या CI/CD पाइपलाइन आणि ऑटोमेशनसाठी. नेहमी **फेडरेटेड/OIDC** प्रकार क्लायंट सीक्रेटच्या बदल्यात प्राधान्य द्या, आणि Azure आत कार्यरत असलेल्या वर्कलोडसाठी व्यवस्थापित ओळख प्राधान्य द्या.
+**कधी वापरावे:** CI/व्यवस्थापित ओळख वापरू शकत नसलेल्या CD पाइपलाइन आणि ऑटोमेशनसाठी. नेहमी **फेडरेटेड/OIDC** प्रकाराला क्लायंट सिक्रेटपेक्षा प्राधान्य द्या; वर्कलोड Azure मध्ये चालत असल्यास व्यवस्थापित ओळखीलाच प्राधान्य द्या.
 
-**क्रेडेंशियल सुरक्षितपणे संचयित करणे:**
-- कधीही गुपिते कमिट करू नका—पाइपलाइनचे गुपित स्टोअर वापरा (GitHub Actions secrets, Azure DevOps variable groups / Key Vault).
-- SP ला आवश्यक असलेल्या लहान भूमिके व संसाधन ग्रुपातच स्कोप करा.
-- कालबद्धता सेट करा आणि फेरफार करा, किंवा OIDC सह गुपित काढून टाका.
+**क्रेडेन्शियल सुरक्षितपणे साठवणे:**
+- गुपिते कधीही कमिट करू नका—तुमच्या पाइपलाइनचा सिक्रेट स्टोअर वापरा (GitHub Actions secrets, Azure DevOps variable groups / Key Vault).
+- SP ची भूमिका आणि संसाधन गट त्याला आवश्यक असलेल्या किमान मर्यादेपर्यंत ठेवा.
+- कालबाह्यता ठरवून फिरवा, किंवा OIDC वापरून गुपित पूर्णपणे काढून टाका.
 
 ---
 
-## धडा २: AZD सह व्यवस्थापित ओळख राबविणे
+## धडा 2: AZD सह व्यवस्थापित ओळख अंमलात आणणे
 
-### टप्प्यानुसार अंमलबजावणी
+### अंमलबजावणीची टप्प्याटप्प्याने पद्धत
 
-चला एक सुरक्षित कंटेनर अॅप तयार करूया ज्यासाठी व्यवस्थापित ओळख Azure Storage आणि Key Vault शी प्रवेश करण्यासाठी वापरली जाईल.
+खालील तुकड्यांमध्ये Container App प्रकल्पात व्यवस्थापित ओळख कशी समाविष्ट करायची ते दाखवले आहे. हे **कॉपी करून लगेच चालवता येणारे स्टार्टर नाही**: Storage मॉड्यूल, संपूर्ण व्यवस्थापित पर्यावरण/रजिस्ट्रीची पायाभूत सुविधा, Dockerfile आणि पॅरामीटर फाइल हे सर्व येथे दिलेले नाहीत. कार्यरत Container Apps टेम्पलेटपासून सुरुवात करून हे नमुने त्यात विलीन करा आणि त्याचे रजिस्ट्री कॉन्फिगरेशन व सेवा टॅग जतन करा.
 
-### प्रकल्प रचना
+### प्रकल्पाची रचना
 
 ```
 secure-app/
@@ -341,7 +349,7 @@ secure-app/
     └── Dockerfile
 ```
 
-### १. AZD कॉन्फिगर करा (azure.yaml)
+### 1. AZD कॉन्फिगर करा (azure.yaml)
 
 ```yaml
 name: secure-app
@@ -354,10 +362,10 @@ services:
     language: js
     host: containerapp
 
-# Enable managed identity (AZD handles this automatically)
+# Managed identity must be enabled in the infrastructure, not by this YAML.
 ```
 
-### २. इन्फ्रास्ट्रक्चर: व्यवस्थापित ओळख सक्षम करा
+### 2. पायाभूत सुविधा: व्यवस्थापित ओळख सक्षम करा
 
 **फाइल: `infra/main.bicep`**
 
@@ -366,6 +374,8 @@ targetScope = 'subscription'
 
 param environmentName string
 param location string = 'eastus'
+param containerAppsEnvironmentId string
+param containerImage string
 
 var tags = { 'azd-env-name': environmentName }
 
@@ -408,6 +418,8 @@ module containerApp './app/container-app.bicep' = {
     tags: tags
     storageAccountName: storage.outputs.name
     keyVaultName: keyVault.outputs.name
+    containerAppsEnvironmentId: containerAppsEnvironmentId
+    containerImage: containerImage
   }
 }
 
@@ -418,7 +430,8 @@ module storageRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'  // Storage Blob Data Contributor
-    targetResourceId: storage.outputs.id
+    targetResourceType: 'storage'
+    targetResourceName: storage.outputs.name
   }
 }
 
@@ -429,7 +442,8 @@ module kvRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: '4633458b-17de-408a-b874-0445c86b69e6'  // Key Vault Secrets User
-    targetResourceId: keyVault.outputs.id
+    targetResourceType: 'keyvault'
+    targetResourceName: keyVault.outputs.name
   }
 }
 
@@ -439,7 +453,7 @@ output AZURE_KEY_VAULT_NAME string = keyVault.outputs.name
 output APP_URL string = containerApp.outputs.url
 ```
 
-### ३. सिस्टीम-नियुक्त ओळख असलेला कंटेनर अॅप
+### 3. सिस्टम-असाइन केलेल्या ओळखीसह Container App
 
 **फाइल: `infra/app/container-app.bicep`**
 
@@ -449,15 +463,18 @@ param location string
 param tags object = {}
 param storageAccountName string
 param keyVaultName string
+param containerAppsEnvironmentId string
+param containerImage string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   name: name
   location: location
-  tags: tags
+  tags: union(tags, { 'azd-service-name': 'api' })
   identity: {
     type: 'SystemAssigned'  // 🔑 Enable managed identity
   }
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -468,7 +485,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Must exist; configure registry credentials for private images
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -496,18 +513,28 @@ output id string = containerApp.id
 output url string = 'https://${containerApp.properties.configuration.ingress.fqdn}'
 ```
 
-### ४. RBAC भूमिका नियुक्ती मॉड्यूल
+### 4. RBAC भूमिका नियुक्ती मॉड्यूल
 
 **फाइल: `infra/core/role-assignment.bicep`**
 
 ```bicep
 param principalId string
 param roleDefinitionId string  // Azure built-in role ID
-param targetResourceId string
+@allowed(['storage', 'keyvault'])
+param targetResourceType string
+param targetResourceName string
 
-resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(principalId, roleDefinitionId, targetResourceId)
-  scope: resourceId('Microsoft.Resources/resourceGroups', resourceGroup().name)
+// Typed existing resources give Bicep a valid resource scope, not a string ID.
+resource storageTarget 'Microsoft.Storage/storageAccounts@2023-01-01' existing = {
+  name: targetResourceName
+}
+resource vaultTarget 'Microsoft.KeyVault/vaults@2023-02-01' existing = {
+  name: targetResourceName
+}
+
+resource storageAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'storage') {
+  name: guid(storageTarget.id, principalId, roleDefinitionId)
+  scope: storageTarget
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
     principalId: principalId
@@ -515,10 +542,20 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-output id string = roleAssignment.id
+resource vaultAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'keyvault') {
+  name: guid(vaultTarget.id, principalId, roleDefinitionId)
+  scope: vaultTarget
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
+    principalId: principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+// This module assigns at the target resource scope, not the whole resource group.
 ```
 
-### ५. व्यवस्थापित ओळखीसह अनुप्रयोग कोड
+### 5. व्यवस्थापित ओळख वापरणारा अॅप्लिकेशन कोड
 
 **फाइल: `src/app.js`**
 
@@ -531,29 +568,29 @@ const { SecretClient } = require('@azure/keyvault-secrets');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 🔑 क्रेडेन्शियल प्रारंभ करा (व्यवस्थापित ओळखेसह स्वयंचलित कार्य करते)
+// 🔑 Initialize credential (works automatically with managed identity)
 const credential = new DefaultAzureCredential();
 
-// Azure Storage सेटअप
+// Azure Storage setup
 const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
 const blobServiceClient = new BlobServiceClient(
   `https://${storageAccountName}.blob.core.windows.net`,
-  credential  // कोणत्याही कीची गरज नाही!
+  credential  // No keys needed!
 );
 
-// Key Vault सेटअप
+// Key Vault setup
 const keyVaultName = process.env.AZURE_KEY_VAULT_NAME;
 const secretClient = new SecretClient(
   `https://${keyVaultName}.vault.azure.net`,
-  credential  // कोणत्याही कीची गरज नाही!
+  credential  // No keys needed!
 );
 
-// आरोग्य तपासणी
+// Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'healthy', authentication: 'managed-identity' });
 });
 
-// ब्लोब स्टोरेजमध्ये फाईल अपलोड करा
+// Upload file to blob storage
 app.post('/upload', async (req, res) => {
   try {
     const containerClient = blobServiceClient.getContainerClient('uploads');
@@ -562,7 +599,8 @@ app.post('/upload', async (req, res) => {
     const blobName = `file-${Date.now()}.txt`;
     const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     
-    await blockBlobClient.upload('Hello from managed identity!', 30);
+    const content = 'Hello from managed identity!';
+    await blockBlobClient.upload(content, Buffer.byteLength(content));
     
     res.json({
       success: true,
@@ -575,7 +613,7 @@ app.post('/upload', async (req, res) => {
   }
 });
 
-// Key Vault मधून रहस्य मिळवा
+// Get secret from Key Vault
 app.get('/secret/:name', async (req, res) => {
   try {
     const secretName = req.params.name;
@@ -583,7 +621,7 @@ app.get('/secret/:name', async (req, res) => {
     
     res.json({
       name: secretName,
-      value: secret.value,
+      retrieved: secret.value !== undefined, // Never return the secret value to callers
       message: 'Secret retrieved using managed identity!'
     });
   } catch (error) {
@@ -592,7 +630,7 @@ app.get('/secret/:name', async (req, res) => {
   }
 });
 
-// ब्लोब कंटेनरची यादी करा (वाचन प्रवेश दर्शविते)
+// List blob containers (demonstrates read access)
 app.get('/containers', async (req, res) => {
   try {
     const containers = [];
@@ -635,19 +673,21 @@ app.listen(PORT, () => {
 }
 ```
 
-### ६. तैनात करा आणि चाचणी करा
+### 6. तैनात करा आणि चाचणी करा
+
+या कमांड्स फक्त तेव्हाच चालवा **नंतर** जेव्हा गहाळ पायाभूत सुविधा, Dockerfile आणि जुळणारी फाइल तुमच्या स्वतःच्या प्रकल्पात पूर्ण केली असेल. azd ला याने प्रमाणीकृत करा `main.parameters.json` ; नंतरच्या Azure CLI तपासण्यांसाठी स्वतंत्रपणे साइन इन करा `azd auth login`; नंतरच्या Azure CLI तपासण्यांसाठी स्वतंत्रपणे साइन इन करा. दाखवलेले एंडपॉइंट्स उदाहरणार्थ आहेत; सार्वजनिक वापरापूर्वी योग्य प्रवेश नियंत्रण आवश्यक आहे. `az login` दाखवलेले एंडपॉइंट्स उदाहरणार्थ आहेत; सार्वजनिक वापरापूर्वी योग्य प्रवेश नियंत्रण आवश्यक आहे.
 
 ```bash
-# AZD वातावरण प्रारंभ करा
+# Initialize AZD environment
 azd init
 
-# इन्फ्रास्ट्रक्चर आणि अनुप्रयोग तैनात करा
+# Deploy infrastructure and application
 azd up
 
-# अनुप्रयोगाचा URL मिळवा
-APP_URL=$(azd env get-values | grep APP_URL | cut -d '=' -f2 | tr -d '"')
+# Get the app URL
+APP_URL=$(azd env get-value APP_URL)
 
-# आरोग्य तपासणी तपासा
+# Test health check
 curl $APP_URL/health
 ```
 
@@ -659,7 +699,7 @@ curl $APP_URL/health
 }
 ```
 
-**ब्लॉब अपलोड चाचणी:**
+**ब्लॉब अपलोडची चाचणी:**
 ```bash
 curl -X POST $APP_URL/upload
 ```
@@ -673,7 +713,7 @@ curl -X POST $APP_URL/upload
 }
 ```
 
-**कंटेनर लिस्टिंग चाचणी:**
+**कंटेनर सूचीची चाचणी:**
 ```bash
 curl $APP_URL/containers
 ```
@@ -689,46 +729,50 @@ curl $APP_URL/containers
 
 ---
 
-## सामान्य Azure RBAC भूमिका
+## Azure मधील सामान्य RBAC भूमिका
 
-### व्यवस्थापित ओळखींसाठी अंगभूत भूमिका आयडी
+### व्यवस्थापित ओळखीसाठी अंगभूत भूमिका ID
 
-| सेवा | भूमिका नाव | भूमिका आयडी | परवानग्या |
-|---------|-----------|-------------|------------|
-| **Storage** | Storage Blob Data Reader | `2a2b9908-6b94-4a3d-8e5a-a7d8f8cc8a12` | ब्लॉब्स आणि कंटेनर्स वाचा |
-| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | ब्लॉब्स वाचा, लिहा, हटवा |
-| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | क्यू संदेश वाचा, लिहा, हटवा |
-| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | गुपिते वाचा |
-| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | गुपिते वाचा, लिहा, हटवा |
-| **Cosmos DB** | Cosmos DB Built-in Data Reader | `00000000-0000-0000-0000-000000000001` | Cosmos DB डेटा वाचा |
-| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | Cosmos DB डेटा वाचा, लिहा |
-| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | SQL डेटाबेस व्यवस्थापित करा |
-| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | संदेश पाठवा, प्राप्त करा, व्यवस्थापित करा |
+| सेवा | भूमिकेचे नाव | भूमिका ID | परवानग्या |
+|---------|-----------|---------|-------------|
+| **Storage** | Storage Blob Data Reader | `2a2b9908-6ea1-4ae2-8e65-a410df84e7d1` | ब्लॉब आणि कंटेनर वाचणे |
+| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | ब्लॉब वाचणे, लिहिणे, हटवणे |
+| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | क्यू वाचणे, लिहिणे, हटवणे/संदेश |
+| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | गुपिते वाचणे |
+| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | गुपिते वाचणे, लिहिणे, हटवणे |
+| **Cosmos DB** | Cosmos DB Built-in Data Reader | `00000000-0000-0000-0000-000000000001` | Cosmos DB डेटा वाचणे |
+| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | Cosmos DB डेटा वाचणे, लिहिणे |
+| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | डेटाबेस संसाधने व्यवस्थापित करणे; SQL डेटाचा प्रवेश मिळत नाही |
+| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | संदेश पाठवणे, प्राप्त करणे, व्यवस्थापित करणे |
 
-### भूमिका आयडी कसे शोधायचे
+### भूमिका ID कसे शोधायचे
+
+वरील Cosmos DB for NoSQL चे दोन ID हे **मूळ Cosmos डेटा-प्लेन भूमिका परिभाषा आहेत**, Azure RBAC सदस्यता भूमिका ID नाहीत. त्यांची नियुक्ती याने करा `az cosmosdb sql role assignment create` (किंवा `Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments`)याने नाही `az role assignment create`. SQL डेटाच्या प्रवेशासाठी Entra डेटाबेस वापरकर्ता आणि SQL परवानग्या आवश्यक आहेत.
 
 ```bash
-# सर्व अंगभूत भूमिका यादी करा
+# List all built-in roles
 az role definition list --query "[].{Name:roleName, ID:name}" --output table
 
-# विशिष्ट भूमिका शोधा
+# Search for specific role
 az role definition list --query "[?contains(roleName, 'Storage Blob')].{Name:roleName, ID:name}" --output table
 
-# भूमिका तपशील मिळवा
+# Get role details
 az role definition list --name "Storage Blob Data Contributor"
 ```
 
 ---
 
-## व्यावहारिक व्यायाम
+## प्रात्यक्षिक सराव
 
-### व्यायाम १: विद्यमान अॅपसाठी व्यवस्थापित ओळख सक्षम करा ⭐⭐ (मध्यम)
+**तिन्ही सरावांसाठी एकत्रीकरणाची पूर्वतयारी:** तुमच्या स्वतःच्या प्रकल्पातील कार्यरत Container App टेम्पलेट, त्याच्याशी जुळणारी Bicep संसाधने, Azure CLI/azd साइन-इन आणि आवश्यक भूमिका नियुक्त करण्याचा अधिकार. हे मार्गदर्शित रूपांतर आहेत, स्वतंत्रपणे स्थानिक पातळीवर चालणारे स्टार्टर नाहीत; नमुना संसाधनांची नावे तुमच्या तैनात केलेल्या नावांनी बदला.
 
-**लक्ष्य:** विद्यमान कंटेनर अॅप तैनातीमध्ये व्यवस्थापित ओळख जोडा
+### सराव 1: विद्यमान अॅपसाठी व्यवस्थापित ओळख सक्षम करा ⭐⭐ (मध्यम)
 
-**परिस्थिती:** आपल्याकडे कनेक्शन स्ट्रिंग्ज वापरणारी कंटेनर अॅप आहे. ती व्यवस्थापित ओळखीमध्ये रूपांतर करा.
+**उद्दिष्ट**: विद्यमान Container App तैनातीमध्ये व्यवस्थापित ओळख जोडा
 
-**प्रारंभिक बिंदू:** कंटेनर अॅप या कॉन्फिगरेशनसह:
+**परिस्थिती**: तुमच्याकडे कनेक्शन स्ट्रिंग वापरणारे Container App आहे. ते व्यवस्थापित ओळख वापरण्यासाठी बदला.
+
+**सुरुवातीची स्थिती**: या कॉन्फिगरेशनसह Container App:
 
 ```bicep
 // ❌ Current: Using connection string
@@ -740,7 +784,7 @@ env: [
 ]
 ```
 
-**टप्पे:**
+**टप्पे**:
 
 1. **Bicep मध्ये व्यवस्थापित ओळख सक्षम करा:**
 
@@ -774,7 +818,7 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-3. **अनुप्रयोग कोड अपडेट करा:**
+3. **अॅप्लिकेशन कोड अद्ययावत करा:**
 
 **आधी (कनेक्शन स्ट्रिंग):**
 ```javascript
@@ -812,49 +856,50 @@ env: [
 5. **तैनात करा आणि चाचणी करा:**
 
 ```bash
-# पुन्हा तैनात करा
+# Redeploy
 azd up
 
-# तपासा की ते अजूनही कार्य करते आहे का
-curl https://myapp.azurecontainerapps.io/upload
+# Test that it still works
+APP_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+curl --fail -X POST "$APP_URL/upload"
 ```
 
-**✅ यशस्वी निकष:**
-- ✅ अनुप्रयोग त्रुटीशिवाय तैनात होतो
-- ✅ स्टोरेज ऑपरेशन्स कार्य करतात (अपलोड, सूची, डाउनलोड)
-- ✅ पर्यावरणीय चलांमध्ये कोणतेही कनेक्शन स्ट्रिंग्ज नाहीत
-- ✅ Azure पोर्टलमध्ये "ओळख" ब्लेड अंतर्गत ओळख दिसते
+**✅ यशाचे निकष:**
+- ✅ अॅप्लिकेशन त्रुटींशिवाय तैनात होते
+- ✅ Storage ऑपरेशन्स कार्य करतात (अपलोड, सूची पाहणे, डाउनलोड)
+- ✅ पर्यावरणीय चलांमध्ये कोणत्याही कनेक्शन स्ट्रिंग नाहीत
+- ✅ Azure Portal मधील "Identity" ब्लेडमध्ये ओळख दिसते
 
-**चाचणी:**
+**पडताळणी:**
 
 ```bash
-# व्यवस्थापित ओळख सक्षम आहे का ते तपासा
+# Check managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ अपेक्षित: "SystemAssigned"
+# ✅ Expected: "SystemAssigned"
 
-# भूमिका नियुक्ती तपासा
+# Check role assignment
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv) \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.Storage/storageAccounts/mystorageaccount
-# ✅ अपेक्षित: "Storage Blob Data Contributor" भूमिका दाखवते
+# ✅ Expected: Shows "Storage Blob Data Contributor" role
 ```
 
-**वेळ**: २०-३० मिनिटे
+**वेळ**: 20–30 मिनिटे
 
 ---
 
-### व्यायाम २: वापरकर्ता-नियुक्त ओळखीसह बहु-सेवा प्रवेश ⭐⭐⭐ (प्रगत)
+### सराव 2: वापरकर्ता-असाइन केलेल्या ओळखीने अनेक सेवांचा प्रवेश ⭐⭐⭐ (प्रगत)
 
-**लक्ष्य:** अनेक कंटेनर अॅप्समध्ये सामायिक वापरकर्ता-नियुक्त ओळख तयार करा
+**उद्दिष्ट**: अनेक Container Apps मध्ये सामायिक केलेली वापरकर्ता-असाइन केलेली ओळख तयार करा
 
-**परिस्थिती:** आपल्याकडे ३ मायक्रोसर्व्हिस आहेत ज्यांना एकाच स्टोरेज खाते आणि Key Vault शी प्रवेश हवा आहे.
+**परिस्थिती**: तुमच्या 3 मायक्रोसर्व्हिसना एकाच Storage खाते आणि Key Vault मध्ये प्रवेश हवा आहे.
 
-**टप्पे:**
+**टप्पे**:
 
-1. **वापरकर्ता-नियुक्त ओळख तयार करा:**
+1. **वापरकर्ता-असाइन केलेली ओळख तयार करा:**
 
 **फाइल: `infra/core/identity.bicep`**
 
@@ -874,7 +919,7 @@ output principalId string = userAssignedIdentity.properties.principalId
 output clientId string = userAssignedIdentity.properties.clientId
 ```
 
-2. **वापरकर्ता-नियुक्त ओळखीला भूमिका द्या:**
+2. **वापरकर्ता-असाइन केलेल्या ओळखीला भूमिका नियुक्त करा:**
 
 ```bicep
 // In main.bicep
@@ -890,7 +935,7 @@ module userIdentity './core/identity.bicep' = {
 
 // Grant Storage access
 resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'storage-contributor')
+  name: guid(storageAccount.id, environmentName, 'storage-contributor')
   scope: storageAccount
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
@@ -901,7 +946,7 @@ resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-
 
 // Grant Key Vault access
 resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'kv-secrets-user')
+  name: guid(keyVault.id, environmentName, 'kv-secrets-user')
   scope: keyVault
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
@@ -911,7 +956,7 @@ resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' =
 }
 ```
 
-3. **अनेक कंटेनर अॅप्सना ओळख असाइन करा:**
+3. **अनेक Container Apps ला एकच ओळख द्या:**
 
 ```bicep
 resource apiGateway 'Microsoft.App/containerApps@2023-05-01' = {
@@ -948,18 +993,22 @@ resource orderService 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-4. **अनुप्रयोग कोड (सर्व सेवा समान नमुना वापरतात):**
+4. **ॲप्लिकेशन कोड (सर्व सेवा एकच पद्धत वापरतात):**
 
 ```javascript
-const { DefaultAzureCredential, ManagedIdentityCredential } = require('@azure/identity');
+const { ManagedIdentityCredential } = require('@azure/identity');
+const { BlobServiceClient } = require('@azure/storage-blob');
 
-// वापरकर्त्याद्वारे निर्धारित ओळखीसाठी, क्लायंट आयडी निर्दिष्ट करा
+// For user-assigned identity, specify the client ID
 const credential = new ManagedIdentityCredential(
-  process.env.AZURE_CLIENT_ID  // वापरकर्त्याद्वारे निर्धारित ओळख क्लायंट आयडी
+  process.env.AZURE_CLIENT_ID  // User-assigned identity client ID
 );
 
-// किंवा DefaultAzureCredential वापरा (स्वयं-ओळख करते)
-const credential = new DefaultAzureCredential();
+// Alternative (choose ONE credential declaration):
+// const { DefaultAzureCredential } = require('@azure/identity');
+// const credential = new DefaultAzureCredential({
+//   managedIdentityClientId: process.env.AZURE_CLIENT_ID
+// });
 
 const blobServiceClient = new BlobServiceClient(
   `https://${process.env.STORAGE_ACCOUNT_NAME}.blob.core.windows.net`,
@@ -967,40 +1016,43 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-5. **तैनात करा आणि पडताळणी करा:**
+प्रत्येक Container App चे रनटाइम सेट करा `AZURE_CLIENT_ID` यावर `userIdentity.outputs.clientId` आणि `STORAGE_ACCOUNT_NAME` तसेच Bicep मध्ये तुमच्या स्टोरेजच्या नावावर सेट करा. केवळ ओळख नियुक्त केल्याने किंवा `azd env set` चालवल्याने या रनटाइम मूल्यांचे कॉन्फिगरेशन होत नाही.
+
+5. **डिप्लॉय करा आणि पडताळणी करा:**
 
 ```bash
 azd up
 
-# सर्व सेवांना संग्रहणाचा प्रवेश मिळू शकतो का ते तपासा
-curl https://api-gateway.azurecontainerapps.io/upload
-curl https://product-service.azurecontainerapps.io/upload
-curl https://order-service.azurecontainerapps.io/upload
+# Test all services can access storage
+# Replace with the actual ingress URLs reported for your three services
+curl --fail -X POST "$API_GATEWAY_URL/upload"
+curl --fail -X POST "$PRODUCT_SERVICE_URL/upload"
+curl --fail -X POST "$ORDER_SERVICE_URL/upload"
 ```
 
-**✅ यशस्वी निकष:**
-- ✅ ३ सेवांमध्ये एक ओळख सामायिक होते
-- ✅ सर्व सेवा स्टोरेज आणि Key Vault मध्ये प्रवेश करू शकतात
-- ✅ एखादी सेवा हटवली तरी ओळख टिकून राहते
-- ✅ केंद्रीकृत परवानगी व्यवस्थापन
+**✅ यशाचे निकष:**
+- ✅ 3 सेवांमध्ये एकच ओळख सामायिक केली आहे
+- ✅ सर्व सेवा Storage आणि Key Vault मध्ये प्रवेश करू शकतात
+- ✅ एखादी सेवा हटवली तरी ओळख कायम राहते
+- ✅ परवानग्यांचे केंद्रीकृत व्यवस्थापन
 
 **वापरकर्ता-नियुक्त ओळखीचे फायदे:**
-- व्यवस्थापने करण्यासाठी एकच ओळख
-- सेवा दरम्यान सुसंगत परवानग्या
-- सेवा हटवल्यावरही टिकून राहते
-- क्लिष्ट आर्किटेक्चरसाठी चांगले
+- व्यवस्थापित करण्यासाठी एकच ओळख
+- सर्व सेवांमध्ये एकसमान परवानग्या
+- सेवा हटवल्यानंतरही कायम राहते
+- गुंतागुंतीच्या आर्किटेक्चरसाठी अधिक उपयुक्त
 
-**वेळ:** ३०-४० मिनिटे
+**वेळ**: 30-40 मिनिटे
 
 ---
 
-### व्यायाम ३: Key Vault गुपित फेरफार राबवा ⭐⭐⭐ (प्रगत)
+### व्यायाम 3: Key Vault गुपितांचे रोटेशन लागू करा ⭐⭐⭐ (प्रगत)
 
-**लक्ष्य:** तृतीय-पक्ष API की Key Vault मध्ये संग्रहित करा आणि व्यवस्थापित ओळखी वापरून त्यांना प्रवेश करा
+**उद्दिष्ट**: तृतीय-पक्ष API की Key Vault मध्ये साठवा आणि managed identity वापरून त्यांचा वापर करा
 
-**परिस्थिती:** आपल्याला OpenAI, Stripe, SendGrid सारख्या बाहेरील API कॉल करायच्या आहेत ज्यांना API की लागतात.
+**परिस्थिती**: तुमच्या ॲपला बाह्य API कॉल करायचा आहे (OpenAI, Stripe, SendGrid) आणि त्यासाठी API की आवश्यक आहेत.
 
-**टप्पे:**
+**पायऱ्या**:
 
 1. **RBAC सह Key Vault तयार करा:**
 
@@ -1033,13 +1085,13 @@ output name string = keyVault.name
 output uri string = keyVault.properties.vaultUri
 ```
 
-2. **Key Vault मध्ये गुपिते संग्रहित करा:**
+2. **Key Vault मध्ये गुपिते साठवा:**
 
 ```bash
-# की वाल्ट नाव मिळवा
-KV_NAME=$(azd env get-values | grep AZURE_KEY_VAULT_NAME | cut -d '=' -f2 | tr -d '"')
+# Get Key Vault name
+KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
 
-# तृतीय पक्ष API की साठवा
+# Store third-party API keys
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
@@ -1056,7 +1108,7 @@ az keyvault secret set \
   --value "SG.xxxxxxxxxxxxx"
 ```
 
-3. **गुपिते प्राप्त करण्यासाठी अनुप्रयोग कोड:**
+3. **गुपिते मिळवण्यासाठी ॲप्लिकेशन कोड:**
 
 **फाइल: `src/config.js`**
 
@@ -1075,7 +1127,7 @@ class Config {
   }
 
   async getSecret(secretName) {
-    // प्रथम कॅश तपासा
+    // Check cache first
     if (this.cache[secretName]) {
       return this.cache[secretName];
     }
@@ -1107,9 +1159,11 @@ class Config {
 module.exports = new Config();
 ```
 
-4. **अनुप्रयोगात गुपिते वापरा:**
+4. **ॲप्लिकेशनमध्ये गुपिते वापरा:**
 
 **फाइल: `src/app.js`**
+
+हा **बदली ॲप्लिकेशन कोडचा भाग** यासाठी `npm install openai`एक वास्तविक तृतीय-पक्ष की, वापरता येण्याजोगे मॉडेल आणि तुमच्या कार्यरत प्रकल्पातील इन्फ्रास्ट्रक्चर आवश्यक आहे. हा OpenAI ला थेट कॉल करतो; Azure OpenAI deployment ला नाही. खालील प्लेसहोल्डर की विनंतीला अधिकृतता देत नाहीत.
 
 ```javascript
 const express = require('express');
@@ -1118,7 +1172,7 @@ const { OpenAI } = require('openai');
 
 const app = express();
 
-// Key Vault मधून की घेऊन OpenAI प्रारंभ करा
+// Initialize OpenAI with key from Key Vault
 let openaiClient;
 
 async function initializeServices() {
@@ -1126,9 +1180,6 @@ async function initializeServices() {
   openaiClient = new OpenAI({ apiKey: openaiKey });
   console.log('✅ Services initialized with secrets from Key Vault');
 }
-
-// स्टार्टअप वर कॉल करा
-initializeServices().catch(console.error);
 
 app.post('/chat', async (req, res) => {
   try {
@@ -1146,160 +1197,171 @@ app.post('/chat', async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log('Secure API with Key Vault integration running');
+// Start listening only after initialization succeeds.
+initializeServices().then(() => {
+  app.listen(3000, () => console.log('Key Vault demo running'));
+}).catch(error => {
+  console.error('Initialization failed:', error.message);
+  process.exitCode = 1;
 });
 ```
 
-5. **तैनात करा आणि चाचणी करा:**
+5. **डिप्लॉय करा आणि चाचणी घ्या:**
 
 ```bash
 azd up
 
-# API की कार्य करत आहेत का ते तपासा
+# Test that API keys work
 curl -X POST https://myapp.azurecontainerapps.io/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Hello AI"}'
 ```
 
-**✅ यशस्वी निकष:**
-- ✅ कोड किंवा वातावरणातील चल मध्ये API कीज नाहीत
-- ✅ अनुप्रयोग कीज Key Vault मधून मिळवितो
-- ✅ तृतीय-पक्ष API योग्यरित्या कार्य करतात
-- ✅ कोड बदल न करता कीज फिरवू शकतो
+**✅ यशाचे निकष:**
+- ✅ कोडमध्ये किंवा पर्यावरणीय व्हेरिएबल्समध्ये API की नाहीत
+- ✅ ॲप्लिकेशन Key Vault मधून की मिळवते
+- ✅ तृतीय-पक्ष API योग्यरीत्या कार्य करतात
+- ✅ कोडमध्ये बदल न करता की फिरवता येतात
 
 **गुपित फिरवा:**
 
 ```bash
-# की व्हॉल्टमधील रहस्य अद्यतनित करा
+# Update secret in Key Vault
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
   --value "sk-proj-NEW_KEY_HERE"
 
-# नवीन की स्वीकारण्यासाठी अॅप पुन्हा चालू करा
+# Find the active revision name, then restart it to clear the in-process cache
+az containerapp revision list --name myapp --resource-group rg-myapp --output table
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
-**वेळ:** २५-३५ मिनिटे
+**वेळ**: 25-35 मिनिटे
 
 ---
 
-## ज्ञान तपासणी बिंदू
+## ज्ञान पडताळणी
 
-### १. प्रमाणीकरण नमुने ✓
+### 1. प्रमाणीकरणाच्या पद्धती ✓
 
-आपल्या समजुतीची चाचणी करा:
+तुमचे आकलन तपासा:
 
-- [ ] **प्र.१**: तीन मुख्य प्रमाणीकरण नमुने कोणते आहेत?  
-  - **उ:** कनेक्शन स्ट्रिंग्ज (जुने), की वॉल्ट संदर्भ (स्थानांतरण), व्यवस्थापित ओळख (सर्वोत्तम)
+- [ ] **प्र.१**: प्रमाणीकरणाच्या तीन मुख्य पद्धती कोणत्या? 
+  - **उ.**: कनेक्शन स्ट्रिंग्ज (जुनी पद्धत)Key Vault संदर्भ (संक्रमणकालीन)Managed Identity (सर्वोत्तम)
 
-- [ ] **प्र.२**: व्यवस्थापित ओळख कनेक्शन स्ट्रिंग्ज पेक्षा का चांगली आहे?  
-  - **उ:** कोडमध्ये गुपित नाही, स्वयंचलित फिरवणे, पूर्ण लेखा नोंद, RBAC परवानग्या
+- [ ] **प्र.२**: कनेक्शन स्ट्रिंग्जपेक्षा managed identity अधिक चांगली का आहे?
+  - **उ.**: कोडमध्ये गुपिते नसतात, स्वयंचलित रोटेशन, संपूर्ण ऑडिट ट्रेल, RBAC परवानग्या
 
-- [ ] **प्र.३**: सिस्टम-निर्धारित ओळखीऐवजी वापरकर्ता-निर्धारित ओळख कधी वापराल?  
-  - **उ:** जेव्हा एक ओळख एकाधिक संसाधनांमध्ये सामायिक केली जाते किंवा ओळखीचा जीवनचक्र स्रोताच्या जीवनचक्रापासून स्वतंत्र असतो
+- [ ] **प्र.३**: सिस्टम-नियुक्त ओळखीऐवजी वापरकर्ता-नियुक्त ओळख कधी वापराल?
+  - **उ.**: अनेक संसाधनांमध्ये ओळख सामायिक करायची असल्यास किंवा ओळखीचे जीवनचक्र संसाधनाच्या जीवनचक्रापासून स्वतंत्र असल्यास
 
 **प्रत्यक्ष पडताळणी:**
 ```bash
-# आपल्या अॅपमध्ये कोणत्या प्रकारची ओळख वापरली जाते ते तपासा
+# Check what type of identity your app uses
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
 
-# ओळखीच्या सर्व भूमिका वाटपांची यादी करा
+# List all role assignments for the identity
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 ```
 
 ---
 
-### २. RBAC आणि परवानग्या ✓
+### 2. RBAC आणि परवानग्या ✓
 
-आपल्या समजुतीची चाचणी करा:
+तुमचे आकलन तपासा:
 
-- [ ] **प्र.१**: "Storage Blob Data Contributor" साठी रोल आयडी काय आहे?  
-  - **उ:** `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
+- [ ] **प्र.१**: "Storage Blob Data Contributor" ची भूमिका ID काय आहे?
+  - **उ.**: `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
 
-- [ ] **प्र.२**: "Key Vault Secrets User" कोणत्या परवानग्या देतो?  
-  - **उ:** गुपितांना फक्त वाचन परवानगी (निर्माण, अद्ययावत किंवा हटवू शकत नाही)
+- [ ] **प्र.२**: "Key Vault Secrets User" कोणत्या परवानग्या देते?
+  - **उ.**: गुपितांचा फक्त-वाचन प्रवेश (तयार करणे, अद्ययावत करणे किंवा हटवणे शक्य नाही)
 
-- [ ] **प्र.३**: Container App ला Azure SQL चे प्रवेश कसे द्याल?  
-  - **उ:** "SQL DB Contributor" रोल दिला किंवा SQL साठी Microsoft Entra ID प्रमाणीकरण कॉन्फिगर करा
+- [ ] **प्र.३**: Container App ला Azure SQL मध्ये प्रवेश कसा द्याल?
+  - **उ.**: Microsoft Entra प्रमाणीकरण कॉन्फिगर करा, ओळख डेटाबेस वापरकर्ता म्हणून तयार करा आणि आवश्यक SQL परवानग्या द्या. "SQL DB Contributor" फक्त Azure संसाधने व्यवस्थापित करते; ती क्वेरी अधिकृत करत नाही.
 
 **प्रत्यक्ष पडताळणी:**
 ```bash
-# विशिष्ट भूमिका शोधा
+# Find specific role
 az role definition list --name "Storage Blob Data Contributor"
 
-# आपल्या ओळखीवर कोणत्या भूमिका नेमल्या आहेत ते तपासा
+# Check what roles are assigned to your identity
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID --output table
 ```
 
 ---
 
-### ३. Key Vault एकत्रीकरण ✓
+### 3. Key Vault एकत्रीकरण ✓
 
-आपल्या समजुतीची चाचणी करा:
+तुमचे आकलन तपासा:
 
-- [ ] **प्र.१**: प्रवेश धोरणाऐवजी Key Vault साठी RBAC कसे सक्षम कराल?  
-  - **उ:** Bicep मध्ये `enableRbacAuthorization: true` सेट करा
+- [ ] **प्र.१**: ऍक्सेस पॉलिसींऐवजी Key Vault साठी RBAC कसे सुरू कराल?
+  - **उ.**: Bicep मध्ये `enableRbacAuthorization: true` सेट करा
 
-- [ ] **प्र.२**: कोणता Azure SDK लायब्ररी व्यवस्थापित ओळख प्रमाणीकरण हाताळतो?  
-  - **उ:** `@azure/identity` सह `DefaultAzureCredential` वर्ग
+- [ ] **प्र.२**: managed identity प्रमाणीकरण कोणती Azure SDK लायब्ररी हाताळते?
+  - **उ.**: `@azure/identity` यासह `DefaultAzureCredential` क्लास
 
-- [ ] **प्र.३**: Key Vault गुपितेसाठी कॅशमध्ये किती काळ राहतात?  
-  - **उ:** अनुप्रयोगावर अवलंबून; स्वतःची कॅशिंग धोरण अमलात आणा
+- [ ] **प्र.३**: Key Vault गुपिते किती काळ कॅशेमध्ये राहतात?
+  - **उ.**: ॲप्लिकेशनवर अवलंबून; स्वतःची कॅशिंग रणनीती लागू करा
 
 **प्रत्यक्ष पडताळणी:**
 ```bash
-# की व्हॉल्ट प्रवेशाची चाचणी करा
+# Test Key Vault access
 az keyvault secret show \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
-  --query "value"
+  --query "{name:name,enabled:attributes.enabled}"
 
-# RBAC सक्षम आहे का तपासा
+# Check RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ अपेक्षित: खरे
+# ✅ Expected: true
 ```
 
 ---
 
 ## सुरक्षा सर्वोत्तम पद्धती
 
-### ✅ करावे:
+### ✅ करा:
 
-1. **उत्पादनात नेहमी व्यवस्थापित ओळख वापरा**
+1. **उत्पादन वातावरणात नेहमी managed identity वापरा**
    ```bicep
    identity: {
      type: 'SystemAssigned'
    }
    ```
 
-2. **किमान अधिकार RBAC रोल वापरा**
-   - शक्य असल्यास "Reader" रोल वापरा
+2. **किमान विशेषाधिकाराच्या RBAC भूमिका वापरा**
+   - शक्य असेल तेव्हा "Reader" भूमिका वापरा
    - आवश्यक नसल्यास "Owner" किंवा "Contributor" टाळा
 
-3. **तृतीय-पक्ष कीज Key Vault मध्ये संग्रहित करा**
+3. **तृतीय-पक्ष की Key Vault मध्ये साठवा**
    ```javascript
    const apiKey = await secretClient.getSecret('ThirdPartyApiKey');
    ```
 
-4. **लेखा नोंदणी सक्षम करा**
+4. **ऑडिट लॉगिंग सुरू करा** (आंशिक संसाधनाचा भाग; तुमच्या vault आणि workspace घोषणांमध्ये विलीन करा)
    ```bicep
-   diagnosticSettings: {
-     logs: [{ category: 'AuditEvent', enabled: true }]
+   resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+     name: 'vault-audit'
+     scope: keyVault
+     properties: {
+       workspaceId: logAnalytics.id
+       logs: [{ category: 'AuditEvent', enabled: true }]
+     }
    }
    ```
 
-5. **विकास/स्टेजिंग/उत्पादनासाठी वेगवेगळ्या ओळखी वापरा**
+5. **dev साठी वेगवेगळ्या ओळखी वापरा/staging/prod**
    ```bash
    azd env new dev
    azd env new staging
@@ -1307,38 +1369,38 @@ az keyvault show \
    ```
 
 6. **गुपिते नियमितपणे फिरवा**
-   - Key Vault गुपितांवर कालबाह्यता तारीख सेट करा
-   - Azure Functions सह फिरवण्याचे स्वयंचलन करा
+   - Key Vault गुपितांसाठी कालबाह्यता तारखा सेट करा
+   - Azure Functions वापरून रोटेशन स्वयंचलित करा
 
-### ❌ करू नये:
+### ❌ करू नका:
 
-1. **कधीही गुपिते हार्डकोड करू नका**
+1. **गुपिते कधीही कोडमध्ये थेट लिहू नका**
    ```javascript
-   // ❌ वाईट
+   // ❌ BAD
    const apiKey = "sk-proj-xxxxxxxxxxxxx";
    ```
 
-2. **उत्पादनात कनेक्शन स्ट्रिंग्ज वापरू नका**
+2. **उत्पादन वातावरणात कनेक्शन स्ट्रिंग्ज वापरू नका**
    ```javascript
-   // ❌ वाईट
+   // ❌ BAD
    BlobServiceClient.fromConnectionString(process.env.STORAGE_CONNECTION_STRING)
    ```
 
-3. **अत्यधिक परवानग्या देऊ नका**
+3. **अतिरिक्त परवानग्या देऊ नका**
    ```bicep
    // ❌ BAD - too much access
-   roleDefinitionId: 'Owner'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8e3af657-a8ff-443c-a75c-2fe8c4bcb635')
    
    // ✅ GOOD - least privilege
-   roleDefinitionId: 'Storage Blob Data Reader'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
    ```
 
-4. **गुपिते नोंदवू नका**
+4. **गुपिते लॉग करू नका**
    ```javascript
-   // ❌ वाईट
+   // ❌ BAD
    console.log('API Key:', apiKey);
    
-   // ✅ चांगले
+   // ✅ GOOD
    console.log('API Key retrieved successfully');
    ```
 
@@ -1350,9 +1412,9 @@ az keyvault show \
 
 ---
 
-## समस्या निवारण मार्गदर्शक
+## समस्यानिवारण मार्गदर्शक
 
-### समस्या: Azure Storage मध्ये प्रवेश करताना "Unauthorized" त्रुटी
+### समस्या: Azure Storage मध्ये प्रवेश करताना "Unauthorized"
 
 **लक्षणे:**
 ```
@@ -1363,23 +1425,23 @@ AuthorizationPermissionMismatch: This request is not authorized to perform this 
 **निदान:**
 
 ```bash
-# व्यवस्थापित ओळख सक्षम आहे का ते तपासा
+# Check if managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ अपेक्षित: "SystemAssigned" किंवा "UserAssigned"
+# ✅ Expected: "SystemAssigned" or "UserAssigned"
 
-# भूमिका नियुक्त्या तपासा
+# Check role assignments
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID
 
-# अपेक्षित: "Storage Blob Data Contributor" किंवा तत्सम भूमिका दिसायला हवी
+# Expected: Should see "Storage Blob Data Contributor" or similar role
 ```
 
 **उपाय:**
 
-1. **योग्य RBAC रोल द्या:**
+1. **योग्य RBAC भूमिका द्या:**
 ```bash
 STORAGE_ID=$(az storage account show --name mystorageaccount --resource-group rg-myapp --query "id" -o tsv)
 az role assignment create \
@@ -1388,21 +1450,21 @@ az role assignment create \
   --scope $STORAGE_ID
 ```
 
-2. **प्रसारासाठी प्रतीक्षा करा (५-१० मिनिटे लागू शकतात):**
+2. **प्रसार होईपर्यंत प्रतीक्षा करा (यासाठी 5-10 मिनिटे लागू शकतात):**
 ```bash
-# भूमिका नियुक्ती स्थिती तपासा
+# Check role assignment status
 az role assignment list --assignee $PRINCIPAL_ID --scope $STORAGE_ID
 ```
 
-3. **अनुप्रयोग कोड योग्य क्रिडेंशियल वापरत आहे का तपासा:**
+3. **ॲप्लिकेशन कोड योग्य क्रेडेन्शियल वापरतो याची पडताळणी करा:**
 ```javascript
-// यकीन करा की तुम्ही DefaultAzureCredential वापरत आहात
+// Make sure you're using DefaultAzureCredential
 const credential = new DefaultAzureCredential();
 ```
 
 ---
 
-### समस्या: Key Vault प्रवेश नाकारला गेला
+### समस्या: Key Vault मध्ये प्रवेश नाकारला
 
 **लक्षणे:**
 ```
@@ -1413,13 +1475,13 @@ The user, group or application does not have secrets get permission
 **निदान:**
 
 ```bash
-# की वॉल्ट RBAC सक्षम आहे का ते तपासा
+# Check Key Vault RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ अपेक्षित: खरे
+# ✅ Expected: true
 
-# भूमिका नियुक्त्या तपासा
+# Check role assignments
 az role assignment list \
   --assignee $PRINCIPAL_ID \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.KeyVault/vaults/$KV_NAME
@@ -1427,14 +1489,14 @@ az role assignment list \
 
 **उपाय:**
 
-1. **Key Vault वर RBAC सक्षम करा:**
+1. **Key Vault वर RBAC सुरू करा:**
 ```bash
 az keyvault update \
   --name $KV_NAME \
   --enable-rbac-authorization true
 ```
 
-2. **Key Vault Secrets User रोल द्या:**
+2. **Key Vault Secrets User भूमिका द्या:**
 ```bash
 KV_ID=$(az keyvault show --name $KV_NAME --query "id" -o tsv)
 az role assignment create \
@@ -1445,7 +1507,7 @@ az role assignment create \
 
 ---
 
-### समस्या: DefaultAzureCredential स्थानिकपणे अयशस्वी
+### समस्या: DefaultAzureCredential स्थानिक पातळीवर अयशस्वी होते
 
 **लक्षणे:**
 ```
@@ -1456,37 +1518,37 @@ CredentialUnavailableError: No credential available
 **निदान:**
 
 ```bash
-# तपासा की आपण लॉग इन आहात का
+# Check if you're logged in
 az account show
 
-# Azure CLI प्रमाणीकृत आहे का ते तपासा
+# Check Azure CLI authentication
 az ad signed-in-user show
 ```
 
 **उपाय:**
 
-1. **Azure CLI मध्ये लॉगिन करा:**
+1. **Azure CLI मध्ये लॉग इन करा:**
 ```bash
 az login
 ```
 
-2. **Azure सदस्यता सेट करा:**
+2. **Azure subscription सेट करा:**
 ```bash
 az account set --subscription "Your Subscription Name"
 ```
 
-3. **स्थानिक विकासासाठी वातावरणातील चल वापरा:**
+3. **स्थानिक विकासासाठी पर्यावरणीय व्हेरिएबल्स वापरा:**
 ```bash
 export AZURE_TENANT_ID="your-tenant-id"
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 ```
 
-4. **किंवा स्थानिकपणे वेगळे क्रिडेंशियल वापरा:**
+4. **किंवा स्थानिक पातळीवर वेगळे क्रेडेन्शियल वापरा:**
 ```javascript
 const { DefaultAzureCredential, AzureCliCredential } = require('@azure/identity');
 
-// स्थानिक विकसनासाठी AzureCliCredential वापरा
+// Use AzureCliCredential for local dev
 const credential = process.env.NODE_ENV === 'production' 
   ? new DefaultAzureCredential()
   : new AzureCliCredential();
@@ -1494,106 +1556,101 @@ const credential = process.env.NODE_ENV === 'production'
 
 ---
 
-### समस्या: रोल असाइनमेंट प्रसारास वेळ लागतो
+### समस्या: भूमिका नियुक्तीचा प्रसार होण्यास खूप वेळ लागतो
 
 **लक्षणे:**
-- रोल यशस्वीरित्या दिला गेला
-- अजूनही ४०३ त्रुटी येत आहेत
-- अधूनमधून प्रवेश (कधी चालते, कधी नाही)
+- भूमिका यशस्वीरीत्या नियुक्त केली
+- तरीही 403 त्रुटी येत आहेत
+- काही वेळा प्रवेश मिळतो, काही वेळा नाही (कधी चालते, कधी चालत नाही)
 
 **स्पष्टीकरण:**
-Azure RBAC बदलांना जागतिक पातळीवर प्रसारासाठी ५-१० मिनिटे लागू शकतात.
+Azure RBAC बदलांचा जागतिक स्तरावर प्रसार होण्यासाठी 5-10 मिनिटे लागू शकतात.
 
 **उपाय:**
 
 ```bash
-# प्रतीक्षा करा आणि पुनःप्रयत्न करा
+# Wait and retry
 echo "Waiting for RBAC propagation..."
-sleep 300  # 5 मिनिटे थांबा
+sleep 300  # Wait 5 minutes
 
-# प्रवेशाची चाचणी करा
-curl https://myapp.azurecontainerapps.io/upload
+# Test access
+curl --fail -X POST "$APP_URL/upload"
 
-# अजूनही अयशस्वी झाल्यास, अॅप पुन्हा सुरू करा
+# If still failing, restart the app
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
 ---
 
-## खर्च विचार
+## खर्चाचा विचार
 
-### व्यवस्थापित ओळखीचे खर्च
+### Managed Identity चे खर्च
 
 | संसाधन | खर्च |
 |----------|------|
-| **व्यवस्थापित ओळख** | 🆓 **मुक्त** - कोणताही शुल्क नाही |
-| **RBAC रोल असाइनमेंट्स** | 🆓 **मुक्त** - कोणताही शुल्क नाही |
-| **Microsoft Entra ID टोकन विनंत्या** | 🆓 **मुक्त** - समाविष्ट |
-| **Key Vault ऑपरेशन्स** | $0.03 प्रति १०,००० ऑपरेशन्स |
-| **Key Vault संग्रहण** | $0.024 प्रति गुपित प्रति महिना |
+| **Managed Identity** | 🆓 **मोफत** - कोणतेही शुल्क नाही |
+| **RBAC भूमिका नियुक्त्या** | 🆓 **मोफत** - कोणतेही शुल्क नाही |
+| **Microsoft Entra ID टोकन विनंत्या** | 🆓 **मोफत** - समाविष्ट |
+| **Key Vault ऑपरेशन्स** | $10,000 ऑपरेशन्ससाठी 0.03 |
+| **Key Vault गुपितांचा साठा** | सध्याचे दर तपासा; प्रत्येक गुपितासाठी मासिक साठवण शुल्क आहे असे गृहीत धरू नका |
 
-**व्यवस्थापित ओळख पैसे वाचवते का:**
-- ✅ सेवा-सेवा प्रमाणीकरणासाठी Key Vault ऑपरेशन्स टाळते
-- ✅ सुरक्षा घटना कमी करते (गुपित न उघडल्याने)
-- ✅ ऑपरेशनल ओव्हरहेड कमी करते (मॅन्युअल फिरवणे नाही)
+**managed identity मुळे खर्चाची बचत होते::**
+- ✅ सेवा-ते-सेवा प्रमाणीकरणासाठी Key Vault ऑपरेशन्सची गरज संपते
+- ✅ सुरक्षा घटना कमी होतात (क्रेडेन्शियल्स लीक होत नाहीत)
+- ✅ कार्यभार कमी होतो (हाताने रोटेशन करावे लागत नाही)
 
-**उदाहरण खर्च तुलना (मासिक):**
-
-| संदर्भ | कनेक्शन स्ट्रिंग्ज | व्यवस्थापित ओळख | बचत |
-|----------|-------------------|-----------------|---------|
-| लहान अनुप्रयोग (१M विनंत्या) | ~$५० (Key Vault + ऑप्स) | ~$० | $५०/मास |
-| मध्यम अनुप्रयोग (१०M विनंत्या) | ~$२०० | ~$० | $२००/मास |
-| मोठा अनुप्रयोग (१००M विनंत्या) | ~$१,५०० | ~$० | $१,५००/मास |
+ॲप्लिकेशन विनंत्यांची संख्या आणि Key Vault ऑपरेशन्सची संख्या सारखी नसते: कॅशिंग आणि रोटेशनच्या पद्धती गुपित वाचनाचा खर्च ठरवतात. ओळख वापरल्याने संगणकीय/आणि साठवणुकीचे शुल्क नाहीसे होत नाही. तुमच्या प्रदेशासाठी मासिक बचतीचा अंदाज केवळ विनंत्यांच्या संख्येवरून न काढता [Key Vault चे दर](https://azure.microsoft.com/pricing/details/key-vault/) आणि Azure Pricing Calculator तपासा.
 
 ---
 
 ## अधिक जाणून घ्या
 
-### अधिकृत दस्तऐवज
-- [Azure व्यवस्थापित ओळख](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
+### अधिकृत दस्तऐवजीकरण
+- [Azure Managed Identity](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
 - [Azure RBAC](https://learn.microsoft.com/azure/role-based-access-control/overview)
 - [Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview)
 - [DefaultAzureCredential](https://learn.microsoft.com/dotnet/api/azure.identity.defaultazurecredential)
 
-### SDK दस्तऐवज
+### SDK दस्तऐवजीकरण
 - [@azure/identity (Node.js)](https://www.npmjs.com/package/@azure/identity)
 - [Azure.Identity (C#)](https://www.nuget.org/packages/Azure.Identity/)
 - [azure-identity (Python)](https://pypi.org/project/azure-identity/)
 
-### या कोर्समधील पुढचे टप्पे
+### या अभ्यासक्रमातील पुढील पायऱ्या
 - ← मागील: [कॉन्फिगरेशन व्यवस्थापन](configuration.md)
-- → पुढील: [पहिला प्रकल्प](first-project.md)
-- 🏠 [कोर्स मुखपृष्ठ](../../README.md)
+- → पुढील: [कोड म्हणून इन्फ्रास्ट्रक्चर](../chapter-04-infrastructure/README.md)
+- 🏠 [अभ्यासक्रमाचे मुख्यपृष्ठ](../../README.md)
 
 ### संबंधित उदाहरणे
-- [Microsoft Foundry Models Chat उदाहरण](../../../../examples/azure-openai-chat) - Microsoft Foundry Models साठी व्यवस्थापित ओळख वापरते
-- [मायक्रोसर्व्हिसेस उदाहरण](../../../../examples/microservices) - बहुसंकुल सेवा प्रमाणीकरण नमुने
+- [Microsoft Foundry Models चॅटचे उदाहरण](../../../../examples/azure-openai-chat) - Microsoft Foundry Models साठी managed identity वापरते
+- [मायक्रोसर्व्हिसेसचे उदाहरण](../../../../examples/microservices) - अनेक सेवांसाठीचे प्रमाणीकरण नमुने
 
 ---
 
 ## सारांश
 
-**आपण शिकलात:**
-- ✅ तीन प्रमाणीकरण नमुने (कनेक्शन स्ट्रिंग्ज, Key Vault, व्यवस्थापित ओळख)
-- ✅ कसे AZD मध्ये व्यवस्थापित ओळख सक्षम व कॉन्फिगर करायची
-- ✅ Azure सेवांसाठी RBAC रोल असाइनमेंट
+**तुम्ही शिकलात:**
+- ✅ प्रमाणीकरणाच्या तीन पद्धती (कनेक्शन स्ट्रिंग्ज, Key Vault, managed identity)
+- ✅ AZD मध्ये managed identity कशी सुरू आणि कॉन्फिगर करावी
+- ✅ Azure सेवांसाठी RBAC भूमिका नियुक्त्या
 - ✅ तृतीय-पक्ष गुपितांसाठी Key Vault एकत्रीकरण
-- ✅ वापरकर्ता-निर्धारित व सिस्टम-निर्धारित ओळख यातील फरक
-- ✅ सुरक्षा सर्वोत्तम पद्धती व समस्या निवारण
+- ✅ वापरकर्ता-नियुक्त आणि सिस्टम-नियुक्त ओळखी
+- ✅ सुरक्षा सर्वोत्तम पद्धती आणि समस्यानिवारण
 
-**महत्त्वाच्या गोष्टी:**
-1. **उत्पादनात नेहमी व्यवस्थापित ओळख वापरा** - शून्य गुपिते, स्वयंचलित फिरवणे
-2. **किमान अधिकार RBAC रोल वापरा** - केवळ आवश्यक परवानग्या द्या
-3. **तृतीय-पक्ष कीज Key Vault मध्ये ठेवा** - केंद्रीकृत गुपित व्यवस्थापन
-4. **प्रत्येक वातावरणासाठी वेगवेगळ्या ओळख** - विकास, स्टेजिंग, उत्पादन वेगळे करण्यासाठी
-5. **लेखा नोंदणी सक्षम करा** - कोण, काय आणि कधी प्रवेश केला याचा मागोवा ठेवा
+**मुख्य मुद्दे:**
+1. **उत्पादन वातावरणात नेहमी managed identity वापरा** - शून्य गुपिते, स्वयंचलित रोटेशन
+2. **किमान विशेषाधिकाराच्या RBAC भूमिका वापरा** - फक्त आवश्यक परवानग्या द्या
+3. **तृतीय-पक्ष की Key Vault मध्ये साठवा** - गुपितांचे केंद्रीकृत व्यवस्थापन
+4. **प्रत्येक वातावरणासाठी स्वतंत्र ओळखी ठेवा** - dev, staging, prod यांचे विलगीकरण
+5. **ऑडिट लॉगिंग सुरू करा** - कोणी कशात प्रवेश केला ते नोंदवा
 
-**पुढील टप्पे:**
-1. वरील व्यावहारिक सराव पूर्ण करा
-2. अस्तित्वातील अनुप्रयोग कनेक्शन स्ट्रिंग्जमधून व्यवस्थापित ओळखीवर स्थलांतर करा
-3. सुरुवातीपासून सुरक्षिततेसह आपला पहिला AZD प्रकल्प तयार करा: [पहिला प्रकल्प](first-project.md)
+**पुढील पायऱ्या:**
+1. वरील व्यावहारिक व्यायाम पूर्ण करा
+2. सध्याचे ॲप कनेक्शन स्ट्रिंग्जवरून managed identity कडे स्थलांतरित करा
+3. नवशिक्यांसाठीच्या डिप्लॉयमेंट प्रक्रियेचा पुन्हा आढावा घ्या: [पहिला प्रकल्प](../chapter-01-foundation/first-project.md)
 
 ---
 

@@ -1,6 +1,7 @@
 # 3. Dekonstruera en mall
 
-!!! tip "NÄR DU ÄR KLAR MED DETTA MODUL SKA DU KUNNA"
+> [!TIP]
+> **I slutet av den här modulen kommer du att kunna:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

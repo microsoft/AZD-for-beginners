@@ -1,6 +1,7 @@
 # 6. Usuwanie infrastruktury
 
-!!! tip "PO ZAKOŃCZENIU TEGO MODUŁU BĘDZIESZ POTRAFIŁ"
+> [!TIP]
+> **POD KONIEC TEGO MODUŁU BĘDZIESZ POTRAFIĆ:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Ćwiczenia dodatkowe
+## Dodatkowe ćwiczenia
 
-Zanim usuniesz projekt, poświęć kilka minut na otwarte eksploracje.
+Zanim usuniesz projekt, poświęć kilka minut na swobodną eksplorację.
 
-!!! info "Wypróbuj poniższe pomysły do eksploracji"
+> [!NOTE]
+> **Propozycje tematów do eksploracji**
 
     **Experiment with GitHub Copilot:**
     
@@ -31,18 +33,19 @@ Zanim usuniesz projekt, poświęć kilka minut na otwarte eksploracje.
 
 ## Usuwanie infrastruktury
 
-!!! warning "Jeśli ukończyłeś także ćwiczenie z agentem hostowanym przez GA"
+> [!WARNING]
+> **Jeśli wykonano również ćwiczenie z agentem hostowanym przez GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Usuwanie infrastruktury jest tak proste jak:
+1. Usunięcie infrastruktury jest proste:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Potwierdź wybrane środowisko i sprawdź zasoby do usunięcia. Usuwa to zasoby Azure i może zniszczyć dane. Zachowaj monit potwierdzający dla tego procesu nauki. Po zakończeniu zobaczysz podobne wyjście:
+1. Potwierdź wybrane środowisko i sprawdź zasoby, które zostaną usunięte. Spowoduje to usunięcie zasobów platformy Azure i może doprowadzić do utraty danych. Na potrzeby tego procesu szkoleniowego pozostaw monit z prośbą o potwierdzenie. Po zakończeniu zobaczysz wynik podobny do tego:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Zanim usuniesz projekt, poświęć kilka minut na otwarte eksploracje.
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Zweryfikuj usunięcie w portalu i sprawdź zasoby poza zakresem wdrożenia. Raportowanie kosztów i aktualizacje limitów mogą się opóźniać. Lokalna konfiguracja `.azure` pozostaje, chyba że wyraźnie ją usuniesz.
+1. Sprawdź w portalu, czy zasoby zostały usunięte, i poszukaj zasobów poza zakresem wdrożenia. Raportowanie kosztów i aktualizacja limitów przydziału mogą być opóźnione. Lokalna `.azure` konfiguracja pozostanie, chyba że usuniesz ją jawnie.
 
-1. `azd down --purge` dodatkowo żąda trwałego usunięcia obsługiwanych zasobów z miękkiego usunięcia. Używaj go tylko, gdy odzyskanie nie jest wymagane i rozumiesz zasady retencji/ochrony przed oczyszczaniem. Nie gwarantuje natychmiastowego zwolnienia limitu.
+1. `azd down --purge` dodatkowo żąda trwałego usunięcia obsługiwanych zasobów z usunięciem miękkim. Używaj tego tylko wtedy, gdy odzyskiwanie danych nie jest potrzebne i rozumiesz zasady przechowywania danych/i ochrony przed trwałym usunięciem. Nie gwarantuje to natychmiastowego zwolnienia limitu przydziału.
 
-1. Nie wdrażaj ponownie tylko po to, by zweryfikować czyszczenie. Późniejsze celowe `azd up` może odtworzyć zasoby korzystając z pozostałych lokalnych danych wejściowych, co ponownie generuje opłaty. Aktualizacje modelu zwykle używają obsługiwanych zmian provisioningowych, a nie usuwania.
+1. Nie wdrażaj ponownie tylko po to, by sprawdzić, czy zasoby zostały usunięte. Późniejsze celowe `azd up` może ponownie utworzyć zasoby na podstawie pozostałych lokalnych danych wejściowych i ponownie naliczyć opłaty. Aktualizacje modelu zwykle wykorzystują obsługiwane zmiany aprowizacji, a nie usuwanie infrastruktury.
 
 ---
 

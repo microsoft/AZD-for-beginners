@@ -1,6 +1,7 @@
 # 3. ਇਕ ਟੈਮਪਲੇਟ ਨੂੰ ਡੀਕਨਸਟ੍ਰਕਟ ਕਰੋ
 
-!!! tip "ਇਸ ਮਾਡਿਊਲ ਦੇ ਅੰਤ ਤੱਕ ਤੁਸੀਂ ਸਮਰਥ ਹੋਵੋਗੇ"
+> [!TIP]
+> **ਇਸ ਮੋਡੀਊਲ ਦੇ ਅੰਤ ਤੱਕ, ਤੁਸੀਂ ਇਹ ਕਰ ਸਕੋਗੇ:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

@@ -1,24 +1,24 @@
-# AZD Pradedantiesiems: Struktūruota mokymosi kelionė
+# AZD pradedantiesiems: struktūruota mokymosi kelionė
 
-![AZD-for-beginners](../../translated_images/lt/azdbeginners.5527441dd9f74068.webp) 
+![AZD pradedantiesiems](../../translated_images/lt/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub stebėtojai](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub šakos](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub žvaigždutės](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Automatiniai vertimai (Visada atnaujinti)
+### Automatiniai vertimai (visada atnaujinami)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](./README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Arabų](../ar/README.md) | [Bengalų](../bn/README.md) | [Bulgarų](../bg/README.md) | [Birmiečių (Mianmaro)](../my/README.md) | [Kinų (supaprastinta)](../zh-CN/README.md) | [Kinų (tradicinė, Honkongas)](../zh-HK/README.md) | [Kinų (tradicinė, Makao)](../zh-MO/README.md) | [Kinų (tradicinė, Taivanas)](../zh-TW/README.md) | [Kroatų](../hr/README.md) | [Čekų](../cs/README.md) | [Danų](../da/README.md) | [Olandų](../nl/README.md) | [Estų](../et/README.md) | [Suomių](../fi/README.md) | [Prancūzų](../fr/README.md) | [Vokiečių](../de/README.md) | [Graikų](../el/README.md) | [Hebrajų](../he/README.md) | [Hindi](../hi/README.md) | [Vengrų](../hu/README.md) | [Indoneziečių](../id/README.md) | [Italų](../it/README.md) | [Japonų](../ja/README.md) | [Kanadų](../kn/README.md) | [Khmerų](../km/README.md) | [Korėjiečių](../ko/README.md) | [Lietuvių](./README.md) | [Malajų](../ms/README.md) | [Malajalių](../ml/README.md) | [Maratų](../mr/README.md) | [Nepalų](../ne/README.md) | [Nigerijos pidžinų](../pcm/README.md) | [Norvegų](../no/README.md) | [Persų (farsi)](../fa/README.md) | [Lenkų](../pl/README.md) | [Portugalų (Brazilija)](../pt-BR/README.md) | [Portugalų (Portugalija)](../pt-PT/README.md) | [Pandžabų (gurmukhi)](../pa/README.md) | [Rumunų](../ro/README.md) | [Rusų](../ru/README.md) | [Serbų (kirilica)](../sr/README.md) | [Slovakų](../sk/README.md) | [Slovėnų](../sl/README.md) | [Ispanų](../es/README.md) | [Suahilių](../sw/README.md) | [Švedų](../sv/README.md) | [Tagalų (filipiniečių)](../tl/README.md) | [Tamilų](../ta/README.md) | [Telugų](../te/README.md) | [Tajų](../th/README.md) | [Turkų](../tr/README.md) | [Ukrainiečių](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamiečių](../vi/README.md)
 
-> **Norite kopijuoti vietoje?**
+> **Norite klonuoti vietoje?**
 >
-> Šis saugykla apima daugiau nei 50 kalbų vertimus, kurie ženkliai padidina atsisiuntimo dydį. Norėdami nukopijuoti be vertimų, naudokite sparse checkout:
+> Šioje saugykloje yra daugiau nei 50 kalbų vertimų, kurie gerokai padidina atsisiuntimo dydį. Jei norite klonuoti be vertimų, naudokite dalinį išsiregistravimą:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,35 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tai suteikia viską, ko reikia kursui baigti, su daug greitesniu atsisiuntimu.
+> Taip gausite viską, ko reikia kursui baigti, o atsisiuntimas bus gerokai greitesnis.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Kas naujo azd šiandien
+## 🆕 Kas šiandien naujo azd
 
-> 📌 **AI CLI leidimo apžvalga (2026-11-04):** Vadovas patikrintas pagal paskelbtus **`azd 1.37.2`**, **agents `1.0.0-beta.23`** ir **evaluations `1.0.0-beta.2`** dokumentacijos / šaltinių šaltinius. Naudokite `azd >= 1.37.0` suderintam darbo eigai. Paleiskite `azd version` ir [atnaujinkite pagrindinį CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) prieš plėtinius. Žr. [leidimo pakeitimus ir pataisas](docs/chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). Tai nėra viso kurso gyvos diegimo patikra.
+> 📌 **Foundry GA naujinys (2026-11-09):** **`microsoft.foundry` 1.0 paketas dabar yra visuotinai prieinamas** – apie tai paskelbta [2026 m. lapkričio 5 d.](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Naudokite **`azd >= 1.37.0`** ir įdiekite jį su `azd ext install microsoft.foundry`. Peržiūrėkite [hosted-agent instrukciją](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga), kurioje aprašoma sąranka, vietinis testavimas ir diegimas. Šis naujinys paremtas paskelbtomis rekomendacijomis, o ne tiesioginiu „Azure“ diegimu; paketo GA statusas nereiškia, kad visos pasirenkamos funkcijos, plėtiniai ar SDK tapo visuotinai prieinami.
 
-Azure Developer CLI palaiko daug programų tipų, įskaitant internetines programas, API ir AI agentus, per palaikomas platformas, šablonus ir plėtinius.
+„Azure Developer CLI“ palaiko daugelį programų tipų, įskaitant žiniatinklio programas, API ir DI agentus, naudodamas palaikomas prieglobos aplinkas, šablonus ir plėtinius.
 
 Štai ką tai reiškia jums:
 
-- **AI agentai dabar yra pirmos klasės azd darbo užduotys.** Galite inicializuoti, diegti ir valdyti AI agentų projektus naudodami tą patį `azd init` → `azd up` darbo eigą, kurią jau pažįstate.
-- **Agentų gyvavimo ciklas per du plėtinius.** Naudokite `azure.ai.agents` agentams inicializuoti, paleisti, optimizuoti ir pensijuoti. Įdiekite atskirai **`azure.ai.evaluations`** už `azd ai eval init`, `generate` ir `run start`. Agentų beta.22 pakeitė senąją vertinimo darbo eigą ir pakeitė optimizavimo konfigūraciją; sekite [migracijos gidą](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Daugiau AI statybinių blokų.** Nauji peržiūros plėtiniai — `azure.ai.skills` ir `azure.ai.connections` — leidžia valdyti pakartotinai naudojamus agentų įgūdžius ir Foundry ryšius tiesiogiai su azd.
-- **Microsoft Foundry integracija** atneša modelio diegimą, agentų talpinimą ir AI paslaugų konfigūraciją tiesiogiai į azd šablonų ekosistemą.
-- **Paprastesnės kasdienės pagrindinės funkcijos.** Naujausi leidimai padarė `azd init` idempotentinį (saugų pakartotinį paleidimą), auto-tikrina pasenusį `azd auth login` žetonus ir pridėjo draugišką `azd tool` pirmojo paleidimo nustatymo raginimą.
-- **Pagrindinė darbo eiga nepasikeitė.** Nesvarbu, ar diegiate todo programėlę, mikroservisą ar daugagentinį AI sprendimą, komandos yra tos pačios.
+- **GA paketas, skirtas „Foundry“ kūrimui.** `microsoft.foundry` įdiegia septynis pagrindinius plėtinius, įskaitant agentus, projektus ir „Agent Inspector“. Agento kodas ir diegimo parametrai lieka kartu faile `azure.yaml`.
+- **Pirmiausia išbandykite vietoje, tada įdiekite savo kodą.** Naudokite `azd ai agent init --deploy-mode code`, `azd provision` ir `azd ai agent run`, kad patikrintumėte vietines užklausas ir atsakymus. Tada naudokite `azd deploy` nuotoliniam komponavimui „Foundry“ aplinkoje, nekurdami konteinerio vietoje.
+- **Kokybę vertinkite atskirai.** Įdiekite **`azure.ai.evaluations`**, skirtą `azd ai eval generate`, `init` ir `run start`; jis neįtrauktas į paketą. Peržiūrėtus duomenų rinkinius ir vertinimo kriterijus laikykite kartu su savo kodu. Senesniuose projektuose vadovaukitės [vertinimo ir optimizavimo perkėlimo vadovu](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Pakartotinai naudokite konfigūraciją CI/CD procesuose.** Sėkmingai įvykdę `azd up`, sukonfigūruokite konvejerį naudodami `azd pipeline config`. Įdiekite paketą vykdymo aplinkoje ir išsaugokite sugeneruotus autentifikavimo bei aplinkos parametrus.
+- **Sklandesni kasdieniai pagrindiniai veiksmai.** Naujausiose versijose `azd init` tapo idempotentine (saugu vykdyti pakartotinai), `azd auth login` automatiškai išvalo nebegaliojančius prieigos raktus, o `azd tool` pirmą kartą paleidus pateikiamas patogus sąrankos raginimas.
+- **Pagrindinė darbo eiga nepasikeitė.** Nesvarbu, ar diegiate užduočių programą, mikropaslaugą, ar kelių agentų DI sprendimą – komandos tos pačios.
 
-> **Pastaba Aspire naudotojams:** Microsoft dabar produktą vadina tiesiog **Aspire** (anksčiau ".NET Aspire"). azd Aspire palaikymas nepasikeitė – tik atnaujintas pavadinimas.
+> **Pastaba „Aspire“ naudotojams:** „Microsoft“ dabar produktą vadina tiesiog **„Aspire“** (anksčiau – „.NET Aspire“). azd palaikymas „Aspire“ nepasikeitė – atnaujintas tik pavadinimas.
 
-Jei anksčiau naudojote azd, AI palaikymas yra natūrali išplėtimo dalis — ne atskiras įrankis ar pažengęs kelias. Jei pradedate naujai, išmoksite vieną darbo eigą, veikiančią viskam.
+Jei anksčiau naudojote azd, DI palaikymas yra natūralus plėtinys, o ne atskiras įrankis ar pažangių temų kursas. Jei pradedate nuo pradžių, išmoksite vieną darbo eigą, tinkamą viskam.
 
 ---
 
-## 🚀 Kas yra Azure Developer CLI (azd)?
+## 🚀 Kas yra „Azure Developer CLI“ (azd)?
 
-**Azure Developer CLI (azd)** yra programuotojams draugiškas komandų eilutės įrankis, supaprastinantis programų diegimą į Azure. Vietoj to, kad rankiniu būdu kurtumėte ir sujungtumėte dešimtis Azure išteklių, galite visą programą diegti viena komanda.
+**„Azure Developer CLI“ (azd)** – tai kūrėjams pritaikytas komandinės eilutės įrankis, supaprastinantis programų diegimą į „Azure“. Užuot rankiniu būdu kūrę ir susieję dešimtis „Azure“ išteklių, galite įdiegti visas programas viena komanda.
 
-### Magija vadinasi `azd up`
+### `azd up` magija
 
 ```bash
 # This single command does everything:
@@ -74,40 +74,40 @@ Jei anksčiau naudojote azd, AI palaikymas yra natūrali išplėtimo dalis — n
 azd up
 ```
 
-Šablonas tiekia programos ir infrastruktūros konfigūraciją. Sėkmingam diegimui vis tiek reikia palaikomų paslaugų/modelių, pakankamų kvotų ir leidimų, teisingų įvestų duomenų ir patvirtinimo, kad programa veikia. `azd up` automatiškai nepadaro šablono saugiu, atitinkančiu ar gamybinės kokybės.
+Šablone pateikiama programos ir infrastruktūros konfigūracija. Kad diegimas būtų sėkmingas, vis tiek reikia palaikomų paslaugų / modelių, pakankamos kvotos ir reikiamų teisių, teisingų įvesties duomenų bei įdiegtos programos patikros. `azd up` automatiškai negarantuoja, kad šablonas yra saugus, atitinka reikalavimus ar paruoštas naudoti gamybinėje aplinkoje.
 
 ---
 
-## ❓ Azure Developer CLI ar Azure CLI: Kuo skiriasi?
+## ❓ „Azure Developer CLI“ ir „Azure CLI“: kuo jie skiriasi?
 
-Tai dažniausias klausimas pradedantiesiems. Štai paprastas atsakymas:
+Tai dažniausias pradedančiųjų klausimas. Štai paprastas atsakymas:
 
-| Funkcija | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Funkcija | **„Azure CLI“ (`az`)** | **„Azure Developer CLI“ (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Tikslas** | Valdyti atskirus Azure išteklius | Diegti pilnas programas |
-| **Mąstymas** | Į infrastruktūrą orientuotas | Į programą orientuotas |
+| **Paskirtis** | Atskirų „Azure“ išteklių valdymas | Visų programų diegimas |
+| **Požiūris** | Dėmesys infrastruktūrai | Dėmesys programai |
 | **Pavyzdys** | `az webapp create --name myapp...` | `azd up` |
-| **Mokymosi kreivė** | Reikia žinoti Azure paslaugas | Tereikia žinoti savo programą |
-| **Verta naudoti** | DevOps, infrastruktūra | Programuotojams, prototipavimui |
+| **Mokymosi kreivė** | Reikia išmanyti „Azure“ paslaugas | Pakanka išmanyti savo programą |
+| **Geriausiai tinka** | „DevOps“, infrastruktūrai | Kūrėjams, prototipų kūrimui |
 
 ### Paprastas palyginimas
 
-- **Azure CLI** - tai kaip turėti visus įrankius namui statyti - plaktukus, pjūklus, vinis. Galite pastatyti bet ką, bet turite mokėti statybą.
-- **Azure Developer CLI** - tai kaip samdyti rangovą - jūs aprašote, ko norite, o jis atlieka statybas.
+- **„Azure CLI“** – tarsi turėti visus namo statybai reikalingus įrankius: plaktukus, pjūklus ir vinis. Galite pastatyti bet ką, bet turite išmanyti statybas.
+- **„Azure Developer CLI“** – tarsi samdyti rangovą: pasakote, ko norite, o jis pasirūpina statybomis.
 
-### Kada naudoti kurį
+### Kada kurį naudoti
 
-| Scenarijus | Naudokite šį |
+| Scenarijus | Naudokite |
 |----------|----------|
-| „Noriu greitai įdiegti savo internetinę programą“ | `azd up` |
-| „Turiu sukurti tik saugyklos paskyrą“ | `az storage account create` |
-| „Kuriu pilną AI programą“ | `azd init --template azure-search-openai-demo` |
-| „Turiu derinti konkretų Azure išteklių“ | `az resource show` |
-| „Noriu diegti į savo sukonfigūruotą gamybos aplinką“ | Prieš `azd up --environment production` peržiūrėkite konfigūraciją, prieigos, sąnaudų ir operacinius reikalavimus |
+| „Noriu greitai įdiegti savo žiniatinklio programą“ | `azd up` |
+| „Man reikia sukurti tik saugyklos paskyrą“ | `az storage account create` |
+| „Kuriu visą DI programą“ | `azd init --template azure-search-openai-demo` |
+| „Man reikia diagnozuoti konkretaus „Azure“ ištekliaus problemas“ | `az resource show` |
+| „Noriu įdiegti į sukonfigūruotą gamybinę aplinką“ | Prieš vykdydami `azd up --environment production`, peržiūrėkite konfigūraciją, prieigą, išlaidas ir veikimo kontrolės priemones |
 
-### Jie dirba kartu!
+### Jie veikia kartu!
 
-AZD ir Azure CLI turi atskirą autentifikaciją ir konfigūraciją. Naudokite `azd auth login` AZD, o kai reikalinga įžeidimo ar diagnostikos komanda, kuri aiškiai reikalauja Azure CLI, naudokite `az login`. Galite naudoti abu:
+AZD ir „Azure CLI“ naudoja atskirus autentifikavimo duomenis ir konfigūraciją. AZD naudokite `azd auth login`, o `az login` – kai kabliui arba diagnostikos komandai aiškiai reikia „Azure CLI“. Galite naudoti abu:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +118,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Raskite šablonus Awesome AZD
+## 🌟 Raskite šablonų „Awesome AZD“
 
-Neskubėkite pradėti nuo nulio! **Awesome AZD** yra bendruomenės kolekcija paruoštų naudoti diegimo šablonų:
+Nepradėkite nuo nulio! **„Awesome AZD“** – tai bendruomenės paruoštų diegti šablonų rinkinys:
 
-| Ištekliai | Aprašymas |
+| Išteklius | Aprašas |
 |----------|-------------|
-| 🔗 [**Awesome AZD galerija**](https://azure.github.io/awesome-azd/) | Naršykite daugiau nei 200 šablonų su vieno paspaudimo diegimu |
-| 🔗 [**Pateikti šabloną**](https://github.com/Azure/awesome-azd/issues) | Prisidėkite savo šablonu bendruomenei |
-| 🔗 [**GitHub saugykla**](https://github.com/Azure/awesome-azd) | Pažymėkite žvaigždute ir tyrinėkite šaltinius |
+| 🔗 [**„Awesome AZD“ galerija**](https://azure.github.io/awesome-azd/) | Peržiūrėkite daugiau nei 200 šablonų ir įdiekite vienu spustelėjimu |
+| 🔗 [**Pateikite šabloną**](https://github.com/Azure/awesome-azd/issues) | Pasidalykite savo šablonu su bendruomene |
+| 🔗 [**„GitHub“ saugykla**](https://github.com/Azure/awesome-azd) | Pažymėkite žvaigždute ir peržiūrėkite šaltinio kodą |
 
-### Populiarūs AI šablonai iš Awesome AZD
+### Populiarūs DI šablonai iš „Awesome AZD“
 
-Pasirinkite vieną šabloną savo tuščiame kataloge; žemiau pateiktos komandos yra alternatyvos. Pabaigoje esantis `.` inicializuoja tą katalogą.
+Pasirinkite vieną šabloną ir naudokite jam atskirą tuščią katalogą; toliau pateiktos komandos yra alternatyvos. Pabaigoje esanti `.` inicijuoja tą katalogą.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +145,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Pradėkite per 3 žingsnius
+## 🎯 Pradėkite nuo 3 žingsnių
 
-Prieš pradedant, įsitikinkite, kad jūsų įrenginys pasiruošęs šablonui, kurį norite diegti:
+Prieš pradėdami įsitikinkite, kad jūsų kompiuteris paruoštas diegti norimą šabloną:
 
 **Windows:**
 ```powershell
@@ -159,9 +159,9 @@ Prieš pradedant, įsitikinkite, kad jūsų įrenginys pasiruošęs šablonui, k
 bash ./validate-setup.sh
 ```
 
-Jei kas nors iš būtinu patikrinimų nepavyksta, pirmiausia išspręskite tą problemą, tada tęskite greitai pradžiai.
+Jei bet kuris būtinas patikrinimas nepavyksta, pirmiausia išspręskite problemą, o tada tęskite greitąją pradžią.
 
-### Žingsnis 1: Įdiekite AZD (2 minutės)
+### 1 žingsnis: įdiekite AZD (2 minutės)
 
 **Windows:**
 ```powershell
@@ -178,7 +178,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Žingsnis 2: Autentifikacija AZD
+### 2 žingsnis: autentifikuokitės AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,9 +188,9 @@ az login
 azd auth login
 ```
 
-Jei nesate tikri, kurio jums reikia, sekite visą nustatymo procesą [Instaliavimas ir konfigūracija](docs/chapter-01-foundation/installation.md#authentication-setup).
+Jei nežinote, kurio jums reikia, vadovaukitės visais sąrankos nurodymais skiltyje [Diegimas ir sąranka](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Žingsnis 3: Įdiekite savo pirmąją programą
+### 3 žingsnis: įdiekite pirmąją programą
 
 ```bash
 # Initialize from a template
@@ -200,9 +200,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**🎉 Viskas!** Jūsų programa dabar veikia Azure.
+**🎉 Štai ir viskas!** Jūsų programa dabar veikia „Azure“.
 
-### Išvalymas (Nepamirškite!)
+### Išvalykite išteklius (nepamirškite!)
 
 ```bash
 # Remove all resources when done experimenting
@@ -213,114 +213,114 @@ azd down --force --purge
 
 ## 📚 Kaip naudotis šiuo kursu
 
-Šis kursas yra skirtas **progresyviam mokymuisi** – pradėkite nuo to, kas jums patogu, ir žingsnis po žingsnio tobulėkite:
+Šis kursas skirtas **laipsniškam mokymuisi** – pradėkite nuo jums patogios vietos ir pamažu gilinkite žinias:
 
 | Jūsų patirtis | Pradėkite čia |
 |-----------------|------------|
-| **Naujas Azure naudotojas** | [1 skyrius: Pagrindai](#-chapter-1-foundation--quick-start) |
-| **Pažįsta Azure, bet ne AZD** | [1 skyrius: Pagrindai](#-chapter-1-foundation--quick-start) |
-| **Nori diegti AI programas** | [2 skyrius: AI-pirmasis vystymas](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Nori praktinių užsiėmimų** | [🎓 Interaktyvus seminaras](workshop/README.md) – 3-4 valandų vedama laboratorija |
-| **Reikia gamybinių modelių** | [8 skyrius: Gamyba ir įmonės](#-chapter-8-production--enterprise-patterns) |
+| **Visiškai naujokas „Azure“** | [1 skyrius: pagrindai](#-chapter-1-foundation--quick-start) |
+| **Išmanote „Azure“, bet AZD dar nepažįstate** | [1 skyrius: pagrindai](#-chapter-1-foundation--quick-start) |
+| **Norite diegti DI programas** | [2 skyrius: DI pirmiausia paremtas kūrimas](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Norite praktinių užsiėmimų** | [🎓 Interaktyvios dirbtuvės](workshop/README.md) – 3–4 valandų praktinis laboratorinis darbas su instrukcijomis |
+| **Reikia gamybinės aplinkos šablonų** | [8 skyrius: gamybinė aplinka ir įmonės](#-chapter-8-production--enterprise-patterns) |
 
-### Greitas nustatymas
+### Greitoji sąranka
 
-1. **Padarykite šaką šioje saugykloje**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+1. **Sukurkite šios saugyklos šaką**: [![GitHub šakos](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
 2. **Klonuokite ją**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Gaukite pagalbą**: [Azure Discord bendruomenė](https://discord.com/invite/ByRwuEEgH4)
+3. **Gaukite pagalbos**: [„Azure Discord“ bendruomenė](https://discord.com/invite/ByRwuEEgH4)
 
-> **Norite kopijuoti vietoje?**
+> **Norite klonuoti vietoje?**
 
-> Ši saugykla apima daugiau nei 50 kalbų vertimus, kurie ženkliai padidina atsisiuntimo dydį. Norėdami nukopijuoti be vertimų, naudokite sparse checkout:
+> Šioje saugykloje yra daugiau nei 50 kalbų vertimų, todėl atsisiuntimo dydis gerokai padidėja. Norėdami klonuoti be vertimų, naudokite ribotąjį išsiregistravimą:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Tai suteikia jums viską, ko reikia kursui užbaigti daug greitesniu atsisiuntimu.
+> Taip gausite viską, ko reikia kursui užbaigti, ir atsisiuntimas bus gerokai greitesnis.
 
 
 ## Kurso apžvalga
 
-Paversti Azure Developer CLI (azd) meistru per struktūrizuotus skyrius, skirtus palaipsniam mokymuisi. **Ypatingas dėmesys AI programų diegimui su Microsoft Foundry integracija.**
+Įvaldykite Azure Developer CLI (azd) mokydamiesi nuoseklių skyrių, sudarytų laipsniškam mokymuisi. **Ypatingas dėmesys skiriamas DI programų diegimui integruojant Microsoft Foundry.**
 
-### Kodėl šis kursas yra būtinas šiuolaikiniams kūrėjams
+### Kodėl šis kursas būtinas šiuolaikiniams kūrėjams
 
-AI darbų kūrėjams dažnai reikia pagalbos dėl:
-- Sudėtingos daugiapakopės AI paslaugų architektūros
-- Geriausia praktika AI gamybos diegimui  
-- Azure AI paslaugų integracija ir konfigūracija
-- AI darbų kaštų optimizavimas
-- AI diegimo problemų trikčių šalinimas
+DI darbo krūvius diegiantiems kūrėjams dažnai reikia pagalbos šiais klausimais:
+- Sudėtingos kelių paslaugų DI architektūros
+- Geriausia DI diegimo gamybinėje aplinkoje praktika  
+- Azure DI paslaugų integravimas ir konfigūravimas
+- DI darbo krūvių išlaidų optimizavimas
+- Su DI susijusių diegimo problemų šalinimas
 
 ### Mokymosi tikslai
 
-Baigę šį struktūrizuotą kursą, jūs:
-- **Išmoksite AZD pagrindus**: Pagrindinės sąvokos, diegimas ir konfigūracija
-- **Diegsite AI programas**: Naudosite AZD kartu su Microsoft Foundry paslaugomis
-- **Įdiegsit infrastruktūrą kaip kodą**: Valdykite Azure išteklius su Bicep šablonais
-- **Spręsite diegimo problemas**: Išspręsite dažnas problemas ir derinsite gedimus
-- **Optimizuosite gamybai**: Saugumas, skalavimas, stebėjimas ir sąnaudų valdymas
-- **Kursite daugiapakopes agentų sprendimus**: Diegsite sudėtingas AI architektūras
+Baigę šį nuoseklų kursą, galėsite:
+- **Įvaldyti AZD pagrindus**: pagrindines sąvokas, diegimą ir konfigūravimą
+- **Diegti DI programas**: naudoti AZD su Microsoft Foundry paslaugomis
+- **Įgyvendinti infrastruktūrą kaip kodą**: valdyti Azure išteklius naudojant Bicep šablonus
+- **Šalinti diegimo triktis**: spręsti dažnai pasitaikančias problemas ir derinti klaidas
+- **Optimizuoti darbą gamybinėje aplinkoje**: rūpintis sauga, mastelio keitimu, stebėsena ir išlaidų valdymu
+- **Kurti kelių agentų sprendimus**: diegti sudėtingas DI architektūras
 
 ## Prieš pradedant: paskyros, prieiga ir prielaidos
 
-Prieš pradėdami 1 skyrių, įsitikinkite, kad turite šiuos dalykus. Diegimo žingsniai šiame vadove daro prielaidą, kad šie pagrindai jau sutvarkyti.
+Prieš pradėdami 1 skyrių įsitikinkite, kad turite toliau nurodytus dalykus. Vėliau šiame vadove pateiktuose diegimo veiksmuose daroma prielaida, kad šie pagrindiniai dalykai jau paruošti.
 
-- **Azure prenumerata**: Galite naudoti esamą prenumeratą iš darbo ar savo paskyros arba sukurti [nemokamą bandomąją versiją](https://aka.ms/azurefreetrial) pradžiai.
-- **Leidimas kurti Azure išteklius**: Daugumai užduočių reikėtų bent **Bendradarbio** prieigos prie tikslinės prenumeratos ar išteklių grupės. Kai kurie skyriai taip pat gali reikalauti galimybės kurti išteklių grupes, valdomas tapatybes ir RBAC priskyrimus.
-- [**GitHub paskyra**](https://github.com): Tai naudinga atsisiuntimui iš saugyklos, nuosaviems pakeitimams sekti ir GitHub Codespaces naudojimui dirbtuvių metu.
-- **Šablonų vykdymo prielaidos**: Kai kuriems šablonams reikalingi vietiniai įrankiai, tokie kaip Node.js, Python, Java ar Docker. Prieš pradėdami patikrinkite, ar turite reikiamus įrankius.
-- **Pagrindinės terminalo žinios**: Nebūtina būti ekspertu, tačiau turėtumėte patogiai valdyti komandų, pvz., `git clone`, `azd auth login` ir `azd up`, vykdymą.
+- **Azure prenumerata**: galite naudoti esamą darbo ar asmeninę paskyrą arba pradėti nuo [nemokamos bandomosios versijos](https://aka.ms/azurefreetrial).
+- **Leidimas kurti Azure išteklius**: daugumai pratimų tikslinėje prenumeratoje arba išteklių grupėje reikės bent **Contributor** prieigos. Kai kuriuose skyriuose taip pat daroma prielaida, kad galite kurti išteklių grupes, valdomas tapatybes ir RBAC priskyrimus.
+- [**GitHub paskyra**](https://github.com): ji pravers kuriant saugyklos šaką, sekant savo pakeitimus ir naudojant GitHub Codespaces praktinėse dirbtuvėse.
+- **Šablonų vykdymo aplinkos būtinosios sąlygos**: kai kuriems šablonams reikia vietinių įrankių, pavyzdžiui, Node.js, Python, Java ar Docker. Prieš pradėdami paleiskite sąrankos tikrintuvą, kad iš anksto pastebėtumėte trūkstamus įrankius.
+- **Pagrindiniai darbo terminalu įgūdžiai**: nebūtina būti ekspertu, tačiau turėtumėte mokėti vykdyti tokias komandas kaip `git clone`, `azd auth login` ir `azd up`.
 
 > **Dirbate įmonės prenumeratoje?**
-> Jei jūsų Azure aplinką valdo administratorius, iš anksto patikrinkite, ar galite diegti išteklius pasirinktoje prenumeratoje ar išteklių grupėje. Jei ne, paprašykite smėlio dėžės prenumeratos arba Bendradarbio prieigos prieš pradėdami.
+> Jei Azure aplinką administruoja administratorius, iš anksto įsitikinkite, kad galite diegti išteklius prenumeratoje arba išteklių grupėje, kurią ketinate naudoti. Jei negalite, prieš pradėdami paprašykite bandomosios prenumeratos arba Contributor prieigos.
 
-> **Naujas Azure vartotojas?**
-> Pradėkite nuo asmeninės Azure bandomosios ar mokėkite už naudojimąsi prenumerata adresu https://aka.ms/azurefreetrial, kad galėtumėte pilnai atlikti užduotis nekliudomi laukti nuomininko patvirtinimų.
+> **Dar nesate naudoję Azure?**
+> Pradėkite nuo asmeninės Azure bandomosios versijos arba mokėjimo pagal naudojimą prenumeratos adresu https://aka.ms/azurefreetrial, kad galėtumėte atlikti visus pratimus nuo pradžios iki galo nelaukdami nuomotojo lygmens patvirtinimų.
 
-## 🗺️ Kurso žemėlapis: greita navigacija pagal skyrių
+## 🗺️ Kurso žemėlapis: greita navigacija pagal skyrius
 
-Kiekvienas skyrius turi savo README su mokymosi tikslais, pradžios instrukcijomis ir užduotimis:
+Kiekvienas skyrius turi atskirą README failą su mokymosi tikslais, greitos pradžios instrukcijomis ir pratimais:
 
 | Skyrius | Tema | Pamokos | Trukmė | Sudėtingumas |
 |---------|-------|---------|----------|------------|
-| **[1 skyrius: Pagrindai](docs/chapter-01-foundation/README.md)** | Pradžia | [AZD pagrindai](docs/chapter-01-foundation/azd-basics.md) &#124; [Diegimas](docs/chapter-01-foundation/installation.md) &#124; [Pirmas projektas](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[2 skyrius: AI kūrimas](docs/chapter-02-ai-development/README.md)** | AI-first programos | [Foundry integracija](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI agentai](docs/chapter-02-ai-development/agents.md) &#124; [Modelio diegimas](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Dirbtuvės](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 val | ⭐⭐ |
-| **[3 skyrius: Konfigūracija](docs/chapter-03-configuration/README.md)** | Autentifikacija ir saugumas | [Konfigūracija](docs/chapter-03-configuration/configuration.md) &#124; [Autentifikacija ir saugumas](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[4 skyrius: Infrastruktūra](docs/chapter-04-infrastructure/README.md)** | IaC ir diegimas | [Diegimo vadovas](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Resursų paruošimas](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 val | ⭐⭐⭐ |
-| **[5 skyrius: Daugiapakopiai agentai](docs/chapter-05-multi-agent/README.md)** | AI agentų sprendimai | [Mažmeninės prekybos scenarijus](examples/retail-scenario.md) &#124; [Koordinavimo šablonai](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 val | ⭐⭐⭐⭐ |
-| **[6 skyrius: Prieš diegimą](docs/chapter-06-pre-deployment/README.md)** | Planavimas ir patikra | [Prieš skrydžio patikros](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Talpos planavimas](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU parinkimas](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [Programų analizė](docs/chapter-06-pre-deployment/application-insights.md) | 1 val | ⭐⭐ |
-| **[7 skyrius: Trikčių šalinimas](docs/chapter-07-troubleshooting/README.md)** | Derinimas ir taisymas | [Dažnos problemos](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Derinimas](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI problemos](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 val | ⭐⭐ |
-| **[8 skyrius: Gamyba](docs/chapter-08-production/README.md)** | Įmonių šablonai | [Gamybos praktikos](docs/chapter-08-production/production-ai-practices.md) | 2-3 val | ⭐⭐⭐⭐ |
-| **[🎓 Dirbtuvės](workshop/README.md)** | Praktika | [Įvadas](workshop/docs/instructions/0-Introduction.md) &#124; [Pasirinkimas](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Patikra](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Išardymas](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigūracija](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Pritaikymas](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Išardymas](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Apibendrinimas](workshop/docs/instructions/7-Wrap-up.md) | 3-4 val | ⭐⭐ |
+| **[1 sk.: pagrindai](docs/chapter-01-foundation/README.md)** | Pradžia | [AZD pagrindai](docs/chapter-01-foundation/azd-basics.md) &#124; [Diegimas](docs/chapter-01-foundation/installation.md) &#124; [Pirmasis projektas](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
+| **[2 sk.: DI kūrimas](docs/chapter-02-ai-development/README.md)** | Programos, kurių pagrindas – DI | [Foundry integravimas](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [DI agentai](docs/chapter-02-ai-development/agents.md) &#124; [Modelių diegimas](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Praktinės dirbtuvės](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 val. | ⭐⭐ |
+| **[3 sk.: konfigūravimas](docs/chapter-03-configuration/README.md)** | Autentifikavimas ir sauga | [Konfigūravimas](docs/chapter-03-configuration/configuration.md) &#124; [Autentifikavimas ir sauga](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
+| **[4 sk.: infrastruktūra](docs/chapter-04-infrastructure/README.md)** | IaC ir diegimas | [Diegimo vadovas](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Aprūpinimas](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 val. | ⭐⭐⭐ |
+| **[5 sk.: keli agentai](docs/chapter-05-multi-agent/README.md)** | DI agentų sprendimai | [Mažmeninės prekybos scenarijus](examples/retail-scenario.md) &#124; [Koordinavimo šablonai](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 val. | ⭐⭐⭐⭐ |
+| **[6 sk.: prieš diegimą](docs/chapter-06-pre-deployment/README.md)** | Planavimas ir tikrinimas | [Parengties patikros](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Pajėgumo planavimas](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU pasirinkimas](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 val. | ⭐⭐ |
+| **[7 sk.: trikčių šalinimas](docs/chapter-07-troubleshooting/README.md)** | Derinimas ir taisymas | [Dažnos problemos](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Derinimas](docs/chapter-07-troubleshooting/debugging.md) &#124; [DI problemos](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 val. | ⭐⭐ |
+| **[8 sk.: gamybinė aplinka](docs/chapter-08-production/README.md)** | Įmonių šablonai | [Darbo gamybinėje aplinkoje praktika](docs/chapter-08-production/production-ai-practices.md) | 2-3 val. | ⭐⭐⭐⭐ |
+| **[🎓 Praktinės dirbtuvės](workshop/README.md)** | Praktinis darbas | [Įvadas](workshop/docs/instructions/0-Introduction.md) &#124; [Pasirinkimas](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Patikrinimas](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Išskaidymas](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigūravimas](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Tinkinimas](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Išteklių šalinimas](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Apibendrinimas](workshop/docs/instructions/7-Wrap-up.md) | 3-4 val. | ⭐⭐ |
 
-**Bendras kurso laikas:** ~10-14 val | **Įgūdžių lygio progresas:** Pradedantysis → Gamybai paruoštas
+**Bendra kurso trukmė:** ~10-14 val. | **Įgūdžių lygio pažanga:** nuo pradedančiojo iki pasirengusio dirbti gamybinėje aplinkoje
 
 ---
 
 ## 📚 Mokymosi skyriai
 
-*Pasirinkite mokymosi kelią pagal patirties lygį ir tikslus*
+*Pasirinkite mokymosi kelią pagal savo patirtį ir tikslus*
 
-### 🚀 1 skyrius: Pagrindai ir greitas startas
-**Reikalavimai**: Azure prenumerata, pagrindinės komandų eilutės žinios  
+### 🚀 1 skyrius: pagrindai ir greita pradžia
+**Būtinosios sąlygos**: Azure prenumerata, pagrindinės darbo komandų eilute žinios  
 **Trukmė**: 30-45 minutės  
 **Sudėtingumas**: ⭐
 
-#### Ko išmoksite
+#### Ką išmoksite
 - Suprasti Azure Developer CLI pagrindus
-- Įdiegti AZD jūsų platformoje
-- Pirmasis sėkmingas diegimas
+- Įdiegti AZD savo platformoje
+- Sėkmingai atlikti pirmąjį diegimą
 
-#### Mokymosi šaltiniai
+#### Mokymosi ištekliai
 - **🎯 Pradėkite čia**: [Kas yra Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teorija**: [AZD pagrindai](docs/chapter-01-foundation/azd-basics.md) - Pagrindinės sąvokos ir terminai
-- **⚙️ Diegimas**: [Diegimo ir nustatymo vadovas](docs/chapter-01-foundation/installation.md) - Platformos specifiniai vadovai
-- **🛠️ Praktika**: [Jūsų pirmasis projektas](docs/chapter-01-foundation/first-project.md) - Žingsnis po žingsnio pamoka
-- **📋 Greitoji nuoroda**: [Komandų suvestinė](resources/cheat-sheet.md)
+- **📖 Teorija**: [AZD pagrindai](docs/chapter-01-foundation/azd-basics.md) - pagrindinės sąvokos ir terminija
+- **⚙️ Sąranka**: [Diegimas ir sąranka](docs/chapter-01-foundation/installation.md) - konkrečioms platformoms skirti vadovai
+- **🛠️ Praktinė veikla**: [Pirmasis projektas](docs/chapter-01-foundation/first-project.md) - nuosekli pamoka
+- **📋 Trumpa atmintinė**: [Komandų atmintinė](resources/cheat-sheet.md)
 
-#### Praktinės užduotys
+#### Praktiniai pratimai
 ```bash
 # Quick installation check
 azd version
@@ -330,9 +330,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**💡 Skyriaus rezultatas**: Sėkmingai diegti paprastą žiniatinklio programą Azure naudojant AZD
+**💡 Skyriaus rezultatas**: sėkmingai įdiegti paprastą žiniatinklio programą Azure naudojant AZD
 
-**✅ Sėkmės patikra:**
+**✅ Sėkmės patikrinimas:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
@@ -343,31 +343,31 @@ azd show                # Displays running app URL
 azd down --force --purge  # Cleans up resources
 ```
 
-**📊 Laiko investicija:** 30-45 minutės  
-**📈 Įgūdžių lygis po**: Galite savarankiškai diegti paprastas programas
+**📊 Laiko sąnaudos:** 30-45 minutės  
+**📈 Įgūdžių lygis baigus:** galite savarankiškai diegti pagrindines programas
 
 ---
 
-### 🤖 2 skyrius: AI-first kūrimas (Rekomenduojama AI kūrėjams)
-**Reikalavimai**: Užbaigtas 1 skyrius  
+### 🤖 2 skyrius: DI pirmiausia grindžiamas kūrimas (rekomenduojama DI kūrėjams)
+**Būtinosios sąlygos**: baigtas 1 skyrius  
 **Trukmė**: 1-2 valandos  
 **Sudėtingumas**: ⭐⭐
 
-#### Ko išmoksite
-- Microsoft Foundry integracija su AZD
-- AI pagrįstų programų diegimas
-- Suprasti AI paslaugų konfigūracijas
+#### Ką išmoksite
+- Integruoti Microsoft Foundry su AZD
+- Diegti DI pagrįstas programas
+- Suprasti DI paslaugų konfigūracijas
 
-#### Mokymosi šaltiniai
-- **🎯 Pradėkite čia**: [Microsoft Foundry integracija](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI agentai**: [AI agentų vadovas](docs/chapter-02-ai-development/agents.md) - Diegti protingus agentus su AZD
-- **📖 Šablonai**: [AI modelio diegimas](docs/chapter-02-ai-development/ai-model-deployment.md) - Diegti ir valdyti AI modelius
-- **🛠️ Dirbtuvės**: [AI dirbtuvių laboratorija](docs/chapter-02-ai-development/ai-workshop-lab.md) - Paruoškite savo AI sprendimus naudoti AZD
-- **🎥 Interaktyvus vadovas**: [Dirbtuvių medžiaga](workshop/README.md) - Naršyklės pagrindu mokymasis su MkDocs * DevContainer aplinka
+#### Mokymosi ištekliai
+- **🎯 Pradėkite čia**: [Microsoft Foundry integravimas](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 DI agentai**: [DI agentų vadovas](docs/chapter-02-ai-development/agents.md) - diekite išmaniuosius agentus naudodami AZD
+- **📖 Šablonai**: [DI modelių diegimas](docs/chapter-02-ai-development/ai-model-deployment.md) - diekite ir valdykite DI modelius
+- **🛠️ Praktinės dirbtuvės**: [DI praktinė laboratorija](docs/chapter-02-ai-development/ai-workshop-lab.md) - paruoškite DI sprendimus naudoti su AZD
+- **🎥 Interaktyvus vadovas**: [Praktinių dirbtuvių medžiaga](workshop/README.md) - mokymasis naršyklėje su MkDocs * „DevContainer“ aplinka
 - **📋 Šablonai**: [Microsoft Foundry šablonai](#featured-microsoft-foundry-templates)
 - **📝 Pavyzdžiai**: [AZD diegimo pavyzdžiai](examples/README.md)
 
-#### Praktinės užduotys
+#### Praktiniai pratimai
 ```bash
 # Deploy your first AI application
 azd init --template azure-search-openai-demo .
@@ -378,9 +378,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Skyriaus rezultatas**: Diegti ir konfigūruoti AI pokalbių programą su RAG galimybėmis
+**💡 Skyriaus rezultatas**: įdiegti ir sukonfigūruoti DI pagrįstą pokalbių programą su RAG galimybėmis
 
-**✅ Sėkmės patikra:**
+**✅ Sėkmės patikrinimas:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,33 +392,33 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Laiko investicija:** 1-2 valandos  
-**📈 Įgūdžių lygis po:** Galite diegti AI mokymosi programas ir atpažinti papildomus gamybai paruoštumo reikalavimus
-**💰 Sąnaudų suvokimas:** Suprasti $80-150/mėn kūrimo sąnaudas, $300-3500/mėn gamybos sąnaudas
+**📊 Laiko sąnaudos:** 1-2 valandos  
+**📈 Įgūdžių lygis baigus:** galite diegti DI mokymosi programas ir nustatyti papildomus reikalavimus, kad jos būtų paruoštos naudoti gamybinėje aplinkoje
+**💰 Išlaidų supratimas:** supraskite, kad kūrimo aplinkos išlaidos siekia $80-150 per mėnesį, o gamybinės aplinkos – $300-3500 per mėnesį
 
-#### 💰 Sąnaudų svarstymai AI diegimams
+#### 💰 DI diegimo išlaidų aspektai
 
-**Kūrimo aplinka (apytiksliai $80-150/mėn):**
-- Microsoft Foundry modeliai (mokėjimas pagal naudojimą): $0-50/mėn (priklausomai nuo tokenų naudojimo)
-- AI paieška (pagrindinė kategorija): $75/mėn
-- Konteinerių programos (vartojimo pagrindu): $0-20/mėn
-- Saugykla (standartinė): $1-5/mėn
+**Kūrimo aplinka (numatomos išlaidos: $80-150 per mėnesį):**
+- Microsoft Foundry modeliai (mokėjimas pagal naudojimą): $0-50 per mėnesį (priklauso nuo žetonų naudojimo)
+- AI Search (Basic lygmuo): $75 per mėnesį
+- Container Apps (naudojimu pagrįstas): $0-20 per mėnesį
+- Saugykla (Standard): $1-5 per mėnesį
 
-**Gamybos aplinka (apytiksliai $300-3,500+/mėn):**
-- Microsoft Foundry modeliai (PTU dėl pastovios diasklės): $3,000+/mėn ARBA Mokėjimas pagal naudojimą su didelio apimties vartojimu
-- AI paieška (standartinė kategorija): $250/mėn
-- Konteinerių programos (dedikuotos): $50-100/mėn
-- Programų analizė: $5-50/mėn
-- Saugykla (premium): $10-50/mėn
+**Gamybinė aplinka (numatomos išlaidos: $300-3,500+ per mėnesį):**
+- Microsoft Foundry modeliai (PTU pastoviam našumui): $3,000+ per mėnesį ARBA mokėjimas pagal naudojimą, kai naudojimo apimtis didelė
+- AI Search (Standard lygmuo): $250 per mėnesį
+- Container Apps (dedikuotas): $50-100 per mėnesį
+- Application Insights: $5-50 per mėnesį
+- Saugykla (Premium): $10-50 per mėnesį
 
-**💡 Sąnaudų optimizavimo patarimai:**
-- Patikrinkite modelio spėjimo kainodara ir paskyros kreditus; Azure OpenAI neturi universalaus 50 000 tokenų mėnesinio nemokamo limito
-- Vykdykite `azd down`, kad ištrintumėte išteklius, kai jų nebereikia, patikrinę pasirinktą aplinką
-- Pradėkite nuo vartojimu pagrįsto apmokėjimo, PTU pereikite tik gamybai
-- Naudokite `azd provision --preview`, kad peržiūrėtumėte numatomą infrastruktūrą, tada įvertinkite išteklius su Azure kainų skaičiuokle
-- Įjunkite automatinį skalavimą: mokėkite tik už faktinį naudojimą
+**💡 Išlaidų optimizavimo patarimai:**
+- Patikrinkite modelių išvadų kainodarą ir konkrečiai paskyrai taikomus kreditus; Azure OpenAI netaiko universalaus 50,000 žetonų mėnesinio nemokamo limito
+- Kai išteklių nebereikia, paleiskite `azd down`, prieš tai peržiūrėję pasirinktą aplinką
+- Pradėkite nuo naudojimu pagrįsto atsiskaitymo, o prie PTU pereikite tik gamybinėje aplinkoje
+- Naudokite `azd provision --preview` norėdami peržiūrėti suplanuotą infrastruktūrą, tada apskaičiuokite gautų išteklių kainą naudodami Azure kainų skaičiuoklę
+- Įjunkite automatinį mastelio keitimą: mokėkite tik už faktinį naudojimą
 
-**Sąnaudų stebėsena:**
+**Išlaidų stebėsena:**
 ```bash
 # Inspect planned resources (this does not calculate prices)
 azd provision --preview
@@ -429,70 +429,70 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ 3 skyrius: Konfigūracija ir autentifikacija
-**Reikalavimai**: Užbaigtas 1 skyrius  
+### ⚙️ 3 skyrius: konfigūravimas ir autentifikavimas
+**Būtinosios sąlygos**: baigtas 1 skyrius  
 **Trukmė**: 45-60 minučių  
 **Sudėtingumas**: ⭐⭐
 
-#### Ko išmoksite
-- Aplinkos konfigūracija ir valdymas
-- Autentifikacijos ir saugumo geriausia praktika
-- Išteklių pavadinimų ir organizavimo taisyklės
+#### Ką išmoksite
+- Konfigūruoti ir valdyti aplinkas
+- Taikyti geriausią autentifikavimo ir saugos praktiką
+- Nustatyti išteklių pavadinimus ir juos tvarkyti
 
-#### Mokymosi šaltiniai
-- **📖 Konfigūracija**: [Konfigūracijos vadovas](docs/chapter-03-configuration/configuration.md) - Aplinkos paruošimas
-- **🔐 Saugumas**: [Autentifikacijos šablonai ir valdomos tapatybės](docs/chapter-03-configuration/authsecurity.md) - Autentifikacijos šablonai
-- **📝 Pavyzdžiai**: [Duomenų bazės programos pavyzdys](examples/database-app/README.md) - AZD duomenų bazės pavyzdžiai
+#### Mokymosi ištekliai
+- **📖 Konfigūravimas**: [Konfigūravimo vadovas](docs/chapter-03-configuration/configuration.md) - aplinkos sąranka
+- **🔐 Sauga**: [Autentifikavimo šablonai ir valdoma tapatybė](docs/chapter-03-configuration/authsecurity.md) - autentifikavimo šablonai
+- **📝 Pavyzdžiai**: [Duomenų bazės programos pavyzdys](examples/database-app/README.md) - AZD duomenų bazių pavyzdžiai
 
-#### Praktinės užduotys
-- Konfigūruoti kelias aplinkas (vystymas, demonstracija, gamyba)
-- Nustatyti valdomas tapatybės autentifikaciją
-- Įdiegti aplinkai specifines konfigūracijas
+#### Praktiniai pratimai
+- Sukonfigūruokite kelias aplinkas (dev, staging, prod)
+- Nustatykite autentifikavimą naudojant valdomą tapatybę
+- Įdiekite aplinkai pritaikytas konfigūracijas
 
-**💡 Skyriaus rezultatas**: Valdyti kelias aplinkas su tinkama autentifikacija ir saugumu
+**💡 Skyriaus rezultatas**: valdyti kelias aplinkas užtikrinant tinkamą autentifikavimą ir saugą
 
 ---
 
-### 🏗️ 4 skyrius: Infrastruktūra kaip kodas ir diegimas
-**Reikalavimai**: Užbaigti 1-3 skyriai  
+### 🏗️ 4 skyrius: infrastruktūra kaip kodas ir diegimas
+**Būtinosios sąlygos**: baigti 1–3 skyriai  
 **Trukmė**: 1-1.5 valandos  
 **Sudėtingumas**: ⭐⭐⭐
 
-#### Ko išmoksite
-- Pažangūs diegimo modeliai
-- Infrastruktūra kaip kodas su Bicep
-- Išteklių paruošimo strategijos
+#### Ką išmoksite
+- Pažangius diegimo šablonus
+- Infrastruktūrą kaip kodą naudojant Bicep
+- Išteklių aprūpinimo strategijas
 
-#### Mokymosi šaltiniai
-- **📖 Diegimas**: [Diegimo vadovas](docs/chapter-04-infrastructure/deployment-guide.md) - Pilni darbo procesai
-- **🏗️ Paruošimas**: [Išteklių paruošimas](docs/chapter-04-infrastructure/provisioning.md) - Azure išteklių valdymas
-- **📝 Pavyzdžiai**: [Konteinerių programos pavyzdys](../../examples/container-app) - Konteinerių diegimai
+#### Mokymosi ištekliai
+- **📖 Diegimas**: [Diegimo vadovas](docs/chapter-04-infrastructure/deployment-guide.md) - išsamios darbo eigos
+- **🏗️ Aprūpinimas**: [Išteklių aprūpinimas](docs/chapter-04-infrastructure/provisioning.md) - Azure išteklių valdymas
+- **📝 Pavyzdžiai**: [Container App pavyzdys](../../examples/container-app) - konteinerizuotų programų diegimas
 
-#### Praktinės užduotys
-- Kurti pritaikytus Bicep šablonus
-- Diegti daugiapakopes paslaugas
-- Įdiegti blue-green diegimo strategijas
+#### Praktiniai pratimai
+- Sukurkite pasirinktinius Bicep šablonus
+- Diekite kelių paslaugų programas
+- Įgyvendinkite mėlynos ir žalios aplinkų diegimo strategijas
 
-**💡 Skyriaus rezultatas**: Diegti sudėtingas daugiapakopes programas naudojant pritaikytus infrastruktūros šablonus
+**💡 Skyriaus rezultatas**: diegti sudėtingas kelių paslaugų programas naudojant pasirinktinius infrastruktūros šablonus
 
 ---
 
-### 🎯 5 skyrius: Daugiapakopiai AI agentų sprendimai (Pažengęs lygis)
-**Reikalavimai**: Užbaigti 1-2 skyriai  
+### 🎯 5 skyrius: kelių agentų DI sprendimai (pažengusiesiems)
+**Būtinosios sąlygos**: baigti 1–2 skyriai  
 **Trukmė**: 2-3 valandos  
 **Sudėtingumas**: ⭐⭐⭐⭐
 
-#### Ko išmoksite
-- Daugiapakopės agentų architektūros modeliai
-- Agentų orkestravimas ir koordinavimas
-- Gamybai paruošti AI diegimai
+#### Ką išmoksite
+- Kelių agentų architektūros šablonus
+- Agentų orkestravimą ir koordinavimą
+- DI diegimą gamybinėje aplinkoje
 
-#### Mokymosi šaltiniai
-- **🤖 Pateiktas dizainas**: [Mažmeninės prekybos daugiapakopis agentų sprendimas](examples/retail-scenario.md) - Architektūros brėžinys, nebaigta programa
-- **🛠️ ARM Šablonai**: [ARM Šablonų paketas](../../examples/retail-multiagent-arm-template) - Infrastruktūros karkasas; peržiūrėti išankstinius reikalavimus ir trūkstamas programų dalis
-- **📖 Architektūra**: [Daugiagentės koordinacijos šablonai](docs/chapter-06-pre-deployment/coordination-patterns.md) - Šablonai
+#### Mokymosi ištekliai
+- **🤖 Išskirtinis dizainas**: [Mažmeninės prekybos kelių agentų sprendimas](examples/retail-scenario.md) – architektūros projektas, o ne užbaigta programa
+- **🛠️ ARM šablonai**: [ARM šablonų paketas](../../examples/retail-multiagent-arm-template) – infrastruktūros pagrindas; peržiūrėkite būtinas sąlygas ir trūkstamus programos komponentus
+- **📖 Architektūra**: [Kelių agentų koordinavimo šablonai](docs/chapter-06-pre-deployment/coordination-patterns.md) – šablonai
 
-#### Praktiniai užsiėmimai
+#### Praktinės užduotys
 ```bash
 # Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
@@ -502,114 +502,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Skyriaus rezultatas**: Suprasti daugiagentę dizainą ir nustatyti įgyvendinimą, patikrinimą bei veiklos darbus, reikalingus papildomai infrastruktūros karkasui
+**💡 Skyriaus rezultatas**: suprasti kelių agentų projektavimą ir nustatyti įgyvendinimo, patvirtinimo bei eksploatavimo darbus, kurių reikia be infrastruktūros pagrindo
 
 ---
 
-### 🔍 6 skyrius: Išankstinis patikrinimas ir planavimas prieš diegimą
-**Išankstiniai reikalavimai**: Baigtas 4 skyrius  
+### 🔍 6 skyrius: Patvirtinimas ir planavimas prieš diegimą
+**Būtinos sąlygos**: baigtas 4 skyrius  
 **Trukmė**: 1 valanda  
-**Sunkumas**: ⭐⭐
+**Sudėtingumas**: ⭐⭐
 
 #### Ko išmoksite
-- Talpos planavimas ir išteklių patikra
-- SKU atrankos strategijos
-- Išankstiniai patikrinimai ir automatizavimas
+- Pajėgumų planavimas ir išteklių patvirtinimas
+- SKU pasirinkimo strategijos
+- Patikros prieš diegimą ir automatizavimas
 
 #### Mokymosi ištekliai
-- **📊 Planavimas**: [Talpos planavimas](docs/chapter-06-pre-deployment/capacity-planning.md) - Išteklių patikra
-- **💰 Atranka**: [SKU atranka](docs/chapter-06-pre-deployment/sku-selection.md) - Ekonomiški pasirinkimai
-- **✅ Patikra**: [Išankstiniai patikrinimai](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatizuoti skriptai
+- **📊 Planavimas**: [Pajėgumų planavimas](docs/chapter-06-pre-deployment/capacity-planning.md) – išteklių patvirtinimas
+- **💰 Pasirinkimas**: [SKU pasirinkimas](docs/chapter-06-pre-deployment/sku-selection.md) – ekonomiškai efektyvūs pasirinkimai
+- **✅ Patvirtinimas**: [Patikros prieš diegimą](docs/chapter-06-pre-deployment/preflight-checks.md) – automatizuoti scenarijai
 
-#### Praktiniai užsiėmimai
-- Vykdyti talpos patikros skriptus
-- Optimizuoti SKU atrankas sąnaudų atžvilgiu
-- Įgyvendinti automatizuotus išankstinius patikrinimus prieš diegimą
+#### Praktinės užduotys
+- Paleiskite pajėgumų patvirtinimo scenarijus
+- Optimizuokite SKU pasirinkimą, kad sumažintumėte išlaidas
+- Įdiekite automatizuotas patikras prieš diegimą
 
-**💡 Skyriaus rezultatas**: Patikrinti ir optimizuoti diegimus prieš vykdymą
+**💡 Skyriaus rezultatas**: patvirtinti ir optimizuoti diegimus prieš juos vykdant
 
 ---
 
-### 🚨 7 skyrius: Problemų sprendimas ir derinimas
-**Išankstiniai reikalavimai**: Užbaigtas bet kuris diegimo skyrius  
-**Trukmė**: 1-1.5 valandos  
-**Sunkumas**: ⭐⭐
+### 🚨 7 skyrius: Trikčių šalinimas ir derinimas
+**Būtinos sąlygos**: baigtas bet kuris diegimo skyrius  
+**Trukmė**: 1–1,5 valandos  
+**Sudėtingumas**: ⭐⭐
 
 #### Ko išmoksite
-- Sistemingas derinimo požiūris
-- Paprastos problemos ir sprendimai
-- AI specifinis problemų sprendimas
+- Sisteminiai derinimo metodai
+- Dažnos problemos ir sprendimai
+- Su DI susijusių problemų šalinimas
 
 #### Mokymosi ištekliai
-- **🔧 Dažnos problemos**: [Dažnos problemos](docs/chapter-07-troubleshooting/common-issues.md) - DUK ir sprendimai
-- **🕵️ Derinimas**: [Derinimo vadovas](docs/chapter-07-troubleshooting/debugging.md) - Žingsnis po žingsnio strategijos
-- **🤖 AI problemos**: [AI specifinis problemų sprendimas](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - AI paslaugų problemos
+- **🔧 Dažnos problemos**: [Dažnos problemos](docs/chapter-07-troubleshooting/common-issues.md) – DUK ir sprendimai
+- **🕵️ Derinimas**: [Derinimo vadovas](docs/chapter-07-troubleshooting/debugging.md) – nuoseklios strategijos
+- **🤖 DI problemos**: [Su DI susijusių problemų šalinimas](docs/chapter-07-troubleshooting/ai-troubleshooting.md) – DI paslaugų problemos
 
-#### Praktiniai užsiėmimai
-- Diagnostikuoti diegimo gedimus
-- Išspręsti autentifikavimo problemas
-- Derinti AI paslaugų ryšį
+#### Praktinės užduotys
+- Nustatykite diegimo nesėkmių priežastis
+- Išspręskite autentifikavimo problemas
+- Derinkite DI paslaugos ryšio problemas
 
-**💡 Skyriaus rezultatas**: Savarankiškai diagnozuoti ir spręsti dažnas diegimo problemas
+**💡 Skyriaus rezultatas**: savarankiškai diagnozuoti ir išspręsti dažnas diegimo problemas
 
 ---
 
-### 🏢 8 skyrius: Produkciniai ir įmonių šablonai
-**Išankstiniai reikalavimai**: Baigti 1-4 skyriai  
-**Trukmė**: 2-3 valandos  
-**Sunkumas**: ⭐⭐⭐⭐
+### 🏢 8 skyrius: Produkcinės aplinkos ir įmonių šablonai
+**Būtinos sąlygos**: baigti 1–4 skyriai  
+**Trukmė**: 2–3 valandos  
+**Sudėtingumas**: ⭐⭐⭐⭐
 
 #### Ko išmoksite
-- Produkcinio diegimo strategijos
-- Įmonių saugumo modeliai
-- Stebėjimas ir sąnaudų optimizavimas
+- Diegimo į produkcinę aplinką strategijos
+- Įmonių saugos šablonai
+- Stebėjimas ir išlaidų optimizavimas
 
 #### Mokymosi ištekliai
-- **🏭 Produkcija**: [Geriausios AI gamybos praktikos](docs/chapter-08-production/production-ai-practices.md) - Įmonių šablonai
-- **📝 Pavyzdžiai**: [Mikropaslaugų pavyzdys](../../examples/microservices) - Sudėtingos architektūros
-- **📊 Stebėjimas**: [Application Insights integracija](docs/chapter-06-pre-deployment/application-insights.md) - Stebėjimas
+- **🏭 Produkcinė aplinka**: [Geriausia DI praktika produkcinėje aplinkoje](docs/chapter-08-production/production-ai-practices.md) – įmonių šablonai
+- **📝 Pavyzdžiai**: [Mikropaslaugų pavyzdys](../../examples/microservices) – sudėtingos architektūros
+- **📊 Stebėjimas**: [Application Insights integravimas](docs/chapter-06-pre-deployment/application-insights.md) – stebėjimas
 
-#### Praktiniai užsiėmimai
-- Įgyvendinti įmonių saugumo šablonus
-- Užtikrinti išsamų stebėjimą
-- Diegti į produkciją su tinkamu valdymu
+#### Praktinės užduotys
+- Įdiekite įmonių saugos šablonus
+- Nustatykite išsamų stebėjimą
+- Įdiekite į produkcinę aplinką, taikydami tinkamą valdymą
 
-**💡 Skyriaus rezultatas**: Diegti įmonėms paruoštas programas su pilnomis produkcijos galimybėmis
+**💡 Skyriaus rezultatas**: diegti įmonėms parengtas programas su visomis produkcinės aplinkos galimybėmis
 
 ---
 
-## 🎓 Darbo seminaro apžvalga: Praktinė mokymosi patirtis
+## 🎓 Seminaro apžvalga: praktinė mokymosi patirtis
 
-> **⚠️ DARBO SEMINARO BŪKLĖ: Aktyvus vystymas**  
-> Darbo seminaro medžiaga šiuo metu kuriama ir tobulinama. Pagrindiniai moduliai veikia, tačiau kai kurios pažengusios dalys nėra baigtos. Aktyviai dirbame, kad visas turinys būtų baigtas. [Stebėkite pažangą →](workshop/README.md)
+> **⚠️ SEMINARO BŪSENA: aktyviai kuriama**  
+> Šiuo metu seminaro medžiaga kuriama ir tobulinama. Pagrindiniai moduliai veikia, tačiau kai kurie išplėstiniai skyriai dar neužbaigti. Aktyviai stengiamės užbaigti visą turinį. [Stebėti eigą →](workshop/README.md)
 
-### Interaktyvios darbo seminaro medžiagos
-**Visapusiškas praktinis mokymasis su naršyklėje veikiančiais įrankiais ir vedamais pratimais**
+### Interaktyvi seminaro medžiaga
+**Išsamus praktinis mokymasis naudojant naršyklės įrankius ir vadovaujamas užduotis**
 
-Mūsų darbo seminaro medžiagos suteikia struktūruotą, interaktyvią mokymosi patirtį, papildančią aukščiau pateiktą skyrių programą. Šis seminaras skirtas tiek savarankiškam mokymuisi, tiek dėstytojo vedamoms sesijoms.
+Mūsų seminaro medžiaga suteikia struktūruotą interaktyvią mokymosi patirtį, papildančią pirmiau pateiktą skyrių mokymo programą. Seminaras skirtas ir savarankiškam mokymuisi, ir užsiėmimams su dėstytoju.
 
-#### 🛠️ Darbo seminaro ypatybės
-- **Naršyklėje veikianti sąsaja**: Pilnas MkDocs pagrįstas seminaras su paieška, kopijavimo ir temos funkcijomis
-- **GitHub Codespaces integracija**: Vieno spustelėjimo kūrimo aplinkos paleidimas
-- **Struktūruota mokymosi eiga**: 8 modulių vedami pratimai (viso 3-4 valandos)
-- **Progresyvi metodika**: Įvadas → Atranka → Patikra → Analizė → Konfigūravimas → Individualizavimas → Išmontavimas → Apibendrinimas
-- **Interaktyvi DevContainer aplinka**: Iš anksto sukonfigūruoti įrankiai ir priklausomybės
+#### 🛠️ Seminaro ypatybės
+- **Naršyklės sąsaja**: išsamus MkDocs pagrindu veikiantis seminaras su paieškos, kopijavimo ir temų funkcijomis
+- **GitHub Codespaces integravimas**: kūrimo aplinkos parengimas vienu spustelėjimu
+- **Struktūruotas mokymosi kelias**: 8 modulių vadovaujamos užduotys (iš viso 3–4 valandos)
+- **Laipsniška metodika**: įvadas → pasirinkimas → patvirtinimas → išskaidymas → konfigūravimas → tinkinimas → išteklių pašalinimas → apibendrinimas
+- **Interaktyvi DevContainer aplinka**: iš anksto sukonfigūruoti įrankiai ir priklausomybės
 
-#### 📚 Darbo seminaro modulio struktūra
-Seminaras remiasi **8 moduliais progresyvia metodika**, kuri nuveda nuo atradimo iki diegimo meistriškumo:
+#### 📚 Seminaro modulių struktūra
+Seminare taikoma **8 modulių laipsniška metodika**, kuri padės jums nuo pažinties iki meistriško diegimo:
 
-| Modulis | Tema | Ką darysite | Trukmė |
+| Modulis | Tema | Ką veiksite | Trukmė |
 |--------|-------|----------------|----------|
-| **0. Įvadas** | Darbo seminaro apžvalga | Suprasti mokymosi tikslus, išankstinius reikalavimus ir seminaro struktūrą | 15 min |
-| **1. Atranka** | Šablonų atradimas | Išnagrinėti AZD šablonus ir pasirinkti tinkamą AI šabloną savo scenarijai | 20 min |
-| **2. Patikra** | Diegimas ir tikrinimas | Diegti šabloną su `azd up` ir patvirtinti infrastruktūros veikimą | 30 min |
-| **3. Analizė** | Suprasti struktūrą | Naudoti GitHub Copilot tyrinėti šablono architektūrą, Bicep failus ir kodo organizavimą | 30 min |
-| **4. Konfigūravimas** | azure.yaml gilesnis pažinimas | Išmokti `azure.yaml` konfigūraciją, gyvavimo ciklo kablius ir aplinkos kintamuosius | 30 min |
-| **5. Individualizavimas** | Padaryti jį savo | Įjungti AI paiešką, sekimą, vertinimą ir pritaikyti pagal savo scenarijų | 45 min |
-| **6. Išmontavimas** | Išvalymas | Saugiu būdu nutraukti išteklių naudojimą su `azd down --purge` | 15 min |
-| **7. Apibendrinimas** | Tolimesni žingsniai | Peržiūrėti pasiektus rezultatus, pagrindines sąvokas ir tęsti mokymosi kelią | 15 min |
+| **0. Įvadas** | Seminaro apžvalga | Susipažinsite su mokymosi tikslais, būtinomis sąlygomis ir seminaro struktūra | 15 min. |
+| **1. Pasirinkimas** | Šablonų paieška | Išnagrinėsite AZD šablonus ir pasirinksite tinkamą DI šabloną savo scenarijui | 20 min. |
+| **2. Patvirtinimas** | Diegimas ir patikra | Įdiegsite šabloną naudodami `azd up` ir patikrinsite, ar infrastruktūra veikia | 30 min. |
+| **3. Išskaidymas** | Struktūros supratimas | Naudosite GitHub Copilot šablono architektūrai, Bicep failams ir kodo organizavimui nagrinėti | 30 min. |
+| **4. Konfigūravimas** | Išsami azure.yaml analizė | Išmoksite konfigūruoti `azure.yaml`, gyvavimo ciklo kablius ir aplinkos kintamuosius | 30 min. |
+| **5. Tinkinimas** | Pritaikykite sau | Įjungsite AI Search, sekimą ir vertinimą bei pritaikysite sprendimą savo scenarijui | 45 min. |
+| **6. Išteklių pašalinimas** | Išvalymas | Saugiai pašalinsite parengtus išteklius naudodami `azd down --purge` | 15 min. |
+| **7. Apibendrinimas** | Tolesni žingsniai | Apžvelgsite pasiekimus ir pagrindines sąvokas bei tęsite mokymosi kelionę | 15 min. |
 
-**Darbo seminaro eiga:**
+**Seminaro eiga:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +618,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Darbo seminaro pradžia
+#### 🚀 Kaip pradėti seminarą
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,155 +629,155 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Darbo seminaro mokymosi rezultatai
-Baigę seminarą dalyviai:
-- **Diegs produkcines AI programas**: Naudos AZD su Microsoft Foundry paslaugomis
-- **Valdys daugiagentines architektūras**: Įgyvendins koordinuotus AI agentų sprendimus
-- **Įgyvendins saugumo gerąsias praktikas**: Konfigūruos autentifikaciją ir prieigos kontrolę
-- **Optimizuos mastą**: Kurs ekonomiškus ir našius diegimus
-- **Spręs diegimo problemas**: Savarankiškai išspręs dažnas problemas
+#### 🎯 Seminaro mokymosi rezultatai
+Baigę seminarą, dalyviai gebės:
+- **Diegti produkcijai parengtas DI programas**: naudoti AZD su Microsoft Foundry paslaugomis
+- **Įvaldyti kelių agentų architektūras**: įgyvendinti koordinuotus DI agentų sprendimus
+- **Taikyti geriausią saugos praktiką**: konfigūruoti autentifikavimą ir prieigos valdymą
+- **Optimizuoti mastelį**: projektuoti ekonomiškus ir našius diegimus
+- **Šalinti diegimo problemas**: savarankiškai spręsti dažnas problemas
 
-#### 📖 Darbo seminaro ištekliai
-- **🎥 Interaktyvus vadovas**: [Darbo seminaro medžiagos](workshop/README.md) - Naršyklėje veikianti mokymosi aplinka
-- **📋 Modulis po modulio instrukcijos**:
-  - [0. Įvadas](workshop/docs/instructions/0-Introduction.md) - Seminaro apžvalga ir tikslai
-  - [1. Atranka](workshop/docs/instructions/1-Select-AI-Template.md) - Rasti ir pasirinkti AI šablonus
-  - [2. Patikra](workshop/docs/instructions/2-Validate-AI-Template.md) - Diegti ir tikrinti šablonus
-  - [3. Analizė](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Tyrinėti šablono architektūrą
-  - [4. Konfigūravimas](workshop/docs/instructions/4-Configure-AI-Template.md) - Išmokti azure.yaml
-  - [5. Individualizavimas](workshop/docs/instructions/5-Customize-AI-Template.md) - Pritaikyti pagal savo scenarijų
-  - [6. Išmontavimas](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Išvalyti išteklius
-  - [7. Apibendrinimas](workshop/docs/instructions/7-Wrap-up.md) - Peržiūra ir tolimesni žingsniai
-- **🛠️ AI darbo seminaro laboratorija**: [AI darbo seminaro laboratorija](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI orientuoti pratimai
-- **💡 Greita pradžia**: [Darbo seminaro įdiegimo vadovas](workshop/README.md#browser-based-guide) - Aplinkos konfigūracija
+#### 📖 Seminaro ištekliai
+- **🎥 Interaktyvus vadovas**: [Seminaro medžiaga](workshop/README.md) – naršyklėje veikianti mokymosi aplinka
+- **📋 Modulių instrukcijos**:
+  - [0. Įvadas](workshop/docs/instructions/0-Introduction.md) – seminaro apžvalga ir tikslai
+  - [1. Pasirinkimas](workshop/docs/instructions/1-Select-AI-Template.md) – DI šablonų paieška ir pasirinkimas
+  - [2. Patvirtinimas](workshop/docs/instructions/2-Validate-AI-Template.md) – šablonų diegimas ir tikrinimas
+  - [3. Išskaidymas](workshop/docs/instructions/3-Deconstruct-AI-Template.md) – šablono architektūros nagrinėjimas
+  - [4. Konfigūravimas](workshop/docs/instructions/4-Configure-AI-Template.md) – azure.yaml įvaldymas
+  - [5. Tinkinimas](workshop/docs/instructions/5-Customize-AI-Template.md) – pritaikymas savo scenarijui
+  - [6. Išteklių pašalinimas](workshop/docs/instructions/6-Teardown-Infrastructure.md) – išteklių išvalymas
+  - [7. Apibendrinimas](workshop/docs/instructions/7-Wrap-up.md) – apžvalga ir tolesni žingsniai
+- **🛠️ DI seminaro laboratorija**: [DI seminaro laboratorija](docs/chapter-02-ai-development/ai-workshop-lab.md) – su DI susijusios užduotys
+- **💡 Greitoji pradžia**: [Seminaro sąrankos vadovas](workshop/README.md#browser-based-guide) – aplinkos konfigūravimas
 
-**Puikiai tinka**: Korporatyviniam mokymui, universitetų kursams, savarankiškam mokymuisi ir kūrėjų stovykloms.
+**Puikiai tinka**: įmonių mokymams, universitetiniams kursams, savarankiškam mokymuisi ir programuotojų intensyviems kursams.
 
 ---
 
-## 📖 Gilus pažinimas: AZD galimybės
+## 📖 Išsamiau: AZD galimybės
 
-Be pagrindų, AZD suteikia galingas galimybes produkciniams diegimams:
+Be pagrindinių funkcijų, AZD siūlo galingas galimybes diegti produkcinėje aplinkoje:
 
-- **Šablonais grįsti diegimai** - Naudokite paruoštus šablonus bendroms programų struktūroms
-- **Infrastruktūra kaip kodas** - Valdykite Azure išteklius naudojant Bicep arba Terraform  
-- **Integruoti darbų srautai** - Sklandus programų teikimas, diegimas ir stebėjimas
-- **Kūrėjui draugiška** - Optimizuota kūrėjų produktyvumui ir patirčiai
+- **Šablonais pagrįsti diegimai** – naudokite iš anksto parengtus šablonus įprastiems programų modeliams
+- **Infrastruktūra kaip kodas** – valdykite Azure išteklius naudodami Bicep arba Terraform  
+- **Integruotos darbo eigos** – sklandžiai parenkite, diekite ir stebėkite programas
+- **Patogu programuotojams** – optimizuota programuotojų produktyvumui ir patirčiai
 
-### **AZD + Microsoft Foundry: Tobula AI diegimams**
+### **AZD + Microsoft Foundry: puikiai tinka DI diegimams**
 
-**Kodėl rinktis AZD AI sprendimams?** AZD sprendžia pagrindines AI kūrėjų problemas:
+**Kodėl verta rinktis AZD DI sprendimams?** AZD padeda įveikti pagrindinius DI programuotojų iššūkius:
 
-- **AI paruošti šablonai** - Iš anksto sukonfigūruoti šablonai Microsoft Foundry modeliams, Azure AI paslaugoms ir ML darbo krūviams
-- **Saugūs AI diegimai** - Integruoti saugumo šablonai AI paslaugoms, API raktams ir modelių galinėms stotelėms  
-- **Produkciniai AI modeliai** - Geriausios praktikos skalabiliai ir ekonomiškai AI programų diegimui
-- **Pilnas AI darbų eigos ciklas** - Nuo modelio vystymo iki produkcinio diegimo su stebėjimu
-- **Sąnaudų optimizavimas** - Išmanių išteklių paskirstymo ir skalavimo strategijos AI darbo krūviams
-- **Microsoft Foundry integracija** - Sklandi jungtis su Microsoft Foundry modelių katalogu ir galinėmis stotelėmis
+- **DI parengti šablonai** – iš anksto sukonfigūruoti šablonai, skirti Microsoft Foundry modeliams, Azure AI Services ir ML darbo krūviams
+- **Saugūs DI diegimai** – integruoti DI paslaugų, API raktų ir modelių galinių punktų saugos šablonai  
+- **DI šablonai produkcinei aplinkai** – geriausia praktika, kaip diegti plečiamo mastelio ir ekonomiškas DI programas
+- **DI darbo eigos nuo pradžios iki pabaigos** – nuo modelio kūrimo iki diegimo produkcinėje aplinkoje su tinkamu stebėjimu
+- **Išlaidų optimizavimas** – išmanus išteklių paskirstymas ir DI darbo krūvių mastelio keitimo strategijos
+- **Microsoft Foundry integravimas** – sklandus prisijungimas prie Microsoft Foundry modelių katalogo ir galinių punktų
 
 ---
 
 ## 🎯 Šablonų ir pavyzdžių biblioteka
 
-### Rekomenduojama: Microsoft Foundry šablonai
-**Pradėkite čia, jei diegiate AI programas!**
+### Išskirtiniai: Microsoft Foundry šablonai
+**Pradėkite čia, jei diegiate DI programas!**
 
-> **Pastaba:** Šie šablonai demonstruoja įvairius AI šablonus. Kai kurie yra išorės Azure pavyzdžiai, kiti yra vietinės įgyvendinimo versijos.
+> **Pastaba:** šie šablonai parodo įvairius DI modelius. Kai kurie yra išoriniai Azure Samples pavyzdžiai, o kiti – vietiniai sprendimai.
 
-| Šablonas | Skyrius | Sunkumas | Paslaugos | Tipas |
+| Šablonas | Skyrius | Sudėtingumas | Paslaugos | Tipas |
 |----------|---------|------------|----------|------|
-| [**Pradėkite su AI pokalbiu**](https://github.com/Azure-Samples/get-started-with-ai-chat) | 2 skyrius | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Išorinis |
-| [**Pradėkite su AI agentais**](https://github.com/Azure-Samples/get-started-with-ai-agents) | 2 skyrius | ⭐⭐ | Foundry agentai + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Išorinis |
-| [**Azure Search + OpenAI demonstracija**](https://github.com/Azure-Samples/azure-search-openai-demo) | 2 skyrius | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (numatytasis) + Saugykla | Išorinis |
-| [**OpenAI pokalbio programos greitas startas**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 2 skyrius | ⭐ | AzureOpenAI + Container Apps + Application Insights | Išorinis |
+| [**Pradėkite kurti DI pokalbių programą**](https://github.com/Azure-Samples/get-started-with-ai-chat) | 2 skyrius | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Išorinis |
+| [**Pradėkite kurti DI agentus**](https://github.com/Azure-Samples/get-started-with-ai-agents) | 2 skyrius | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Išorinis |
+| [**Azure Search + OpenAI demonstracija**](https://github.com/Azure-Samples/azure-search-openai-demo) | 2 skyrius | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (numatytoji parinktis) + Storage | Išorinis |
+| [**OpenAI pokalbių programos greitoji pradžia**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 2 skyrius | ⭐ | AzureOpenAI + Container Apps + Application Insights | Išorinis |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | 5 skyrius | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Išorinis |
-| [**Contoso pokalbio RAG**](https://github.com/Azure-Samples/contoso-chat) | 8 skyrius | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Išorinis |
-| [**Mažmeninės prekybos daugiagentis sprendimas**](examples/retail-scenario.md) | 5 skyrius | ⭐⭐⭐⭐ | Siūloma architektūra ir infrastruktūros karkasas; reikalaujama programos įgyvendinimo | **Vietinė schema** |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | 8 skyrius | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Išorinis |
+| [**Mažmeninės prekybos kelių agentų sprendimas**](examples/retail-scenario.md) | 5 skyrius | ⭐⭐⭐⭐ | Siūloma architektūra ir infrastruktūros pagrindas; reikia įgyvendinti programą | **Vietinis projektas** |
 
-### Rekomenduojama: Pilni mokymosi scenarijai
-**Produkcijai paruošti programų šablonai, susieti su mokymosi skyriais**
+### Išskirtiniai: išsamūs mokymosi scenarijai
+**Produkcijai parengti programų šablonai, susieti su mokymosi skyriais**
 
-| Šablonas | Mokymosi skyrius | Sunkumas | Pagrindinė pamoka |
+| Šablonas | Mokymosi skyrius | Sudėtingumas | Pagrindinė mokymosi tema |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 2 skyrius | ⭐ | Pagrindiniai AI diegimo šablonai |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | 2 skyrius | ⭐⭐ | RAG įgyvendinimas su Azure AI Search |
-| [**pradėkite su AI agentais**](https://github.com/Azure-Samples/get-started-with-ai-agents) | 2 skyrius | ⭐⭐ | Agentų pagrindu veikiantis pokalbis ir specifiniai vertinimo testai |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | 5 skyrius | ⭐⭐⭐ | Agentų sistema ir funkcijų kvietimas |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | 8 skyrius | ⭐⭐⭐ | Įmonių AI koordinavimas |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | 5 skyrius | ⭐⭐⭐⭐ | Daugiagentinė architektūra su Klientų ir Inventoriaus agentais |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 2 skyrius | ⭐ | Pagrindiniai DI diegimo modeliai |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | 2 skyrius | ⭐⭐ | RAG įgyvendinimas naudojant Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | 2 skyrius | ⭐⭐ | Agentu pagrįstas pokalbis ir konkretaus pavyzdžio vertinimo testai |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | 5 skyrius | ⭐⭐⭐ | Agentų sistema ir funkcijų iškvietimas |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | 8 skyrius | ⭐⭐⭐ | Įmonių DI orkestravimas |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | 5 skyrius | ⭐⭐⭐⭐ | Kelių agentų architektūra su klientų ir atsargų agentais |
 
-### Mokymasis pagal pavyzdžių tipą
+### Mokymasis pagal pavyzdžio tipą
 
 > **📌 Vietiniai ir išoriniai pavyzdžiai:**  
-> **Vietiniai pavyzdžiai** (šioje saugykloje) = Peržiūrėkite README dėl įgyvendinimo būklės ir išankstinių reikalavimų
-> **Išoriniai pavyzdžiai** (Azure pavyzdžiai) = Klonuokite iš susieto saugyklų
+> **Vietiniai pavyzdžiai** (šiame saugyklos kataloge) = pavyzdžio įgyvendinimo būseną ir būtinas sąlygas peržiūrėkite faile README
+> **Išoriniai pavyzdžiai** (Azure Samples) = klonuokite iš susietų saugyklų
 
-#### Vietiniai pavyzdžiai (Paruošti naudoti)
-- [**Mažmeninės prekybos daugiagentis sprendimas**](examples/retail-scenario.md) - Architektūros schema su ARM infrastruktūros karkasu
-  - Siūlomi Klientų ir Inventoriaus agentų vaidmenys
-  - Būtina įgyvendinti ir patikrinti stebėjimą, vertinimą ir programos kodą
-  - Tik išteklių suteikimas neužtikrina veikiančios mažmeninės prekybos programos
+#### Vietiniai pavyzdžiai (paruošti naudoti)
+- [**Mažmeninės prekybos kelių agentų sprendimas**](examples/retail-scenario.md) – architektūros projektas su ARM infrastruktūros pagrindu
+  - Siūlomi klientų ir atsargų agentų vaidmenys
+  - Stebėjimą, vertinimą ir programos kodą reikia įgyvendinti ir patikrinti
+  - Vien išteklių parengimas nesukuria veikiančios mažmeninės prekybos programos
 
-#### Vietiniai pavyzdžiai - konteinerių programos (2-5 skyriai)
-**Išsamūs konteinerių diegimo pavyzdžiai šioje saugykloje:**
-- [**Konteinerių programų pavyzdžiai**](examples/container-app/README.md) - Išsamus vadovas konteinerizuotiems diegimams
-  - [Paprasta Flask API](../../examples/container-app/simple-flask-api) - Pagrindinis REST API su automatinio nulio mastelio palaikymu
-  - [Mikropaslaugų architektūra](../../examples/container-app/microservices) - Dviejų paslaugų mokymosi pavyzdys; produkcijos stiprinimas reikalauja papildomo darbo
-  - Greitas startas, produkcija ir pažangūs diegimo šablonai
-  - Stebėjimo, saugumo ir sąnaudų optimizavimo gairės
+#### Vietiniai pavyzdžiai – konteinerių programos (2–5 skyriai)
+**Šiame saugyklos kataloge pateikiami išsamūs konteinerių diegimo pavyzdžiai:**
+- [**Container App pavyzdžiai**](examples/container-app/README.md) – išsamus konteinerių diegimo vadovas
+  - [Paprasta Flask API](../../examples/container-app/simple-flask-api) – pagrindinė REST API su mastelio sumažinimu iki nulio
+  - [Mikropaslaugų architektūra](../../examples/container-app/microservices) – mokomasis dviejų paslaugų pavyzdys; paruošimas produkcinei aplinkai reikalauja papildomo darbo
+  - Greitosios pradžios, produkcinės aplinkos ir išplėstiniai diegimo modeliai
+  - Stebėjimo, saugos ir išlaidų optimizavimo gairės
 
-#### Išoriniai pavyzdžiai - paprastos programos (1-2 skyriai)
-**Klonuokite šias Azure pavyzdžių saugyklas, kad pradėtumėte:**
-- [Paprasta interneto programa - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Pagrindiniai diegimo šablonai
-- [Statinis tinklalapis - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Statinio turinio diegimas
-- [Konteinerių programa - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API diegimas
+#### Išoriniai pavyzdžiai – paprastos programos (1–2 skyriai)
+**Norėdami pradėti, klonuokite šias Azure Samples saugyklas:**
+- [Paprasta žiniatinklio programa – Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) – pagrindiniai diegimo modeliai
+- [Statinė svetainė – React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) – statinio turinio diegimas
+- [Container App – Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API diegimas
 
-#### Išoriniai pavyzdžiai - duomenų bazės integracija (3-4 skyriai)  
-- [Duomenų bazės programa - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Duomenų bazės ryšio šablonai
-- [Funkcijos + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverless duomenų srautas
+#### Išoriniai pavyzdžiai – duomenų bazės integravimas (3–4 skyriai)  
+- [Duomenų bazės programa – C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Duomenų bazės ryšio šablonai
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverless duomenų darbo eiga
 
 #### Išoriniai pavyzdžiai – pažangūs šablonai (4–8 skyriai)
-- [Java mikroservisai](https://github.com/Azure-Samples/java-microservices-aca-lab) - Daugiaservisinės architektūros
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Fonas vykdoma apdorojimas  
-- [Enterprise ML pipeline](https://github.com/Azure/mlops-v2) - MLOps atskaitos šablonai; nėra tiesioginis AZD šablonas
+- [Java mikroservisai](https://github.com/Azure-Samples/java-microservices-aca-lab) - Kelių paslaugų architektūros
+- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Foninis apdorojimas  
+- [Įmonės ML konvejeris](https://github.com/Azure/mlops-v2) - MLOps pavyzdiniai šablonai; tai nėra tiesiogiai naudotinas AZD šablonas
 
-### Išorinės šablonų kolekcijos
-- [**Oficiali AZD šablonų galerija**](https://azure.github.io/awesome-azd/) - Atrinkti oficialūs ir bendruomenės šablonai
+### Išorinių šablonų rinkiniai
+- [**Oficiali AZD šablonų galerija**](https://azure.github.io/awesome-azd/) - Atrinktas oficialių ir bendruomenės šablonų rinkinys
 - [**Azure Developer CLI šablonai**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn šablonų dokumentacija
-- [**Pavyzdžių katalogas**](examples/README.md) - Vietiniai mokomieji pavyzdžiai su detaliomis paaiškinimais
+- [**Pavyzdžių katalogas**](examples/README.md) - Vietiniai mokomieji pavyzdžiai su išsamiais paaiškinimais
 
 ---
 
 ## 📚 Mokymosi ištekliai ir nuorodos
 
-### Greitos nuorodos
-- [**Komandų atmintinė**](resources/cheat-sheet.md) - Pagrindinės azd komandos pagal skyrių
-- [**Žodynas**](resources/glossary.md) - Azure ir azd terminologija  
-- [**DUK**](resources/faq.md) - Dažnai užduodami klausimai pagal mokymosi skyrių
-- [**Studijų gidas**](resources/study-guide.md) - Išsamūs pratimai
+### Trumpieji žinynai
+- [**Komandų atmintinė**](resources/cheat-sheet.md) - Svarbiausios azd komandos, suskirstytos pagal skyrius
+- [**Terminų žodynėlis**](resources/glossary.md) - Azure ir azd terminija  
+- [**DUK**](resources/faq.md) - Dažniausiai užduodami klausimai, suskirstyti pagal mokymo skyrius
+- [**Mokymosi vadovas**](resources/study-guide.md) - Išsamios praktinės užduotys
 
 ### Praktiniai seminarai
-- [**AI seminaras laboratorijoje**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Padarykite savo AI sprendimus įdiegtus per AZD (2–3 val.)
-- [**Interaktyvus seminaras**](workshop/README.md) - 8 modulių vedami pratimai su MkDocs ir GitHub Codespaces
-  - Sekos tvarka: Įvadas → Pasirinkimas → Patvirtinimas → Deconstruction → Konfigūracija → Personalizavimas → Užbaigimas → Apibendrinimas
+- [**AI seminaro laboratorija**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Paruoškite savo AI sprendimus diegti naudojant AZD (2–3 valandos)
+- [**Interaktyvus seminaras**](workshop/README.md) - 8 modulių nuoseklios praktinės užduotys su MkDocs ir GitHub Codespaces
+  - Eiga: įvadas → pasirinkimas → patvirtinimas → išskaidymas → konfigūravimas → pritaikymas → ištekliai → apibendrinimas
 
 ### Išoriniai mokymosi ištekliai
 - [Azure Developer CLI dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure architektūros centras](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure kainų skaičiuoklė](https://azure.microsoft.com/pricing/calculator/)
-- [Azure statusas](https://status.azure.com/)
+- [Azure paslaugų būsena](https://status.azure.com/)
 
 ### AI agentų įgūdžiai jūsų redaktoriui
-- [**Microsoft Azure įgūdžiai skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 atviri agentų įgūdžiai Azure AI, Foundry, diegimui, diagnostikai, sąnaudų optimizavimui ir kt. Įdiekite juos GitHub Copilot, Cursor, Claude Code arba bet kuriam palaikomam agentui:
+- [**Microsoft Azure įgūdžiai svetainėje skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 atviri agentų įgūdžiai, skirti Azure AI, Foundry, diegimui, diagnostikai, išlaidų optimizavimui ir kt. Įdiekite juos į GitHub Copilot, Cursor, Claude Code ar bet kurį palaikomą agentą:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Greita trikčių šalinimo vadovas
+## 🔧 Trumpas trikčių šalinimo vadovas
 
-**Dažnos problemos, su kuriomis susiduria pradedantieji, ir greiti sprendimai:**
+**Dažnos pradedančiųjų problemos ir neatidėliotini sprendimai:**
 
 <details>
 <summary><strong>❌ „azd: komanda nerasta“</strong></summary>
@@ -799,7 +799,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ „Prenumeratos nerasta“ arba „Prenumerata nenustatyta“</strong></summary>
+<summary><strong>❌ „Prenumerata nerasta“ arba „Prenumerata nenustatyta“</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +817,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ „InsufficientQuota“ arba „Kvota viršyta“</strong></summary>
+<summary><strong>❌ „InsufficientQuota“ arba „Viršyta kvota“</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +833,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ „azd up“ nepavyksta pusėje kelio</strong></summary>
+<summary><strong>❌ „azd up“ vykdymas nutrūksta pusiaukelėje</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +852,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ „Autentifikacija nepavyko“ arba „Žetonas pasibaigė“</strong></summary>
+<summary><strong>❌ „Autentifikavimas nepavyko“ arba „Baigėsi atpažinimo žetono galiojimas“</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +869,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ „Resursas jau egzistuoja“ arba pavadinimo konflikto problemos</strong></summary>
+<summary><strong>❌ „Išteklius jau yra“ arba vardų konfliktai</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -882,10 +882,10 @@ azd up
 <details>
 <summary><strong>❌ Šablono diegimas užtrunka per ilgai</strong></summary>
 
-**Įprasti laukimo laikai:**
+**Įprasta laukimo trukmė:**
 - Paprasta žiniatinklio programa: 5–10 minučių
 - Programa su duomenų baze: 10–15 minučių
-- AI taikomosios programos: 15–25 minučių (OpenAI provisionavimas lėtas)
+- AI programos: 15–25 minučių (OpenAI išteklių parengimas trunka ilgai)
 
 ```bash
 # Check progress
@@ -898,7 +898,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ „Leidimas uždraustas“ arba „Draudžiama“</strong></summary>
+<summary><strong>❌ „Prieiga uždrausta“ arba „Uždrausta“</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +912,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Negaliu rasti įdiegto programos URL</strong></summary>
+<summary><strong>❌ Nepavyksta rasti įdiegtos programos URL</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,83 +927,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 Pilnos trikčių šalinimo ištekliai
+### 📚 Išsamūs trikčių šalinimo ištekliai
 
-- **Bendros problemos vadovas:** [Išsamūs sprendimai](docs/chapter-07-troubleshooting/common-issues.md)
-- **AI specifinės problemos:** [AI trikčių šalinimas](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Derinimo vadovas:** [Žingsnis po žingsnio derinimas](docs/chapter-07-troubleshooting/debugging.md)
-- **Prašyti pagalbos:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Dažniausių problemų vadovas:** [Išsamūs sprendimai](docs/chapter-07-troubleshooting/common-issues.md)
+- **Su AI susijusios problemos:** [AI trikčių šalinimas](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Derinimo vadovas:** [Nuoseklus derinimas](docs/chapter-07-troubleshooting/debugging.md)
+- **Gaukite pagalbos:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
 ## 🎓 Kurso baigimas ir sertifikavimas
 
-### Progreso sekimas
-Stebėkite savo mokymosi progresą kiekviename skyriuje:
+### Pažangos stebėjimas
+Stebėkite mokymosi pažangą kiekviename skyriuje:
 
-- [ ] **1 skyrius**: Pagrindai ir greitas startas ✅
-- [ ] **2 skyrius**: AI pirmojo kūrimo metodika ✅  
-- [ ] **3 skyrius**: Konfigūravimas ir autentifikacija ✅
+- [ ] **1 skyrius**: Pagrindai ir greita pradžia ✅
+- [ ] **2 skyrius**: Į AI orientuotas kūrimas ✅  
+- [ ] **3 skyrius**: Konfigūravimas ir autentifikavimas ✅
 - [ ] **4 skyrius**: Infrastruktūra kaip kodas ir diegimas ✅
-- [ ] **5 skyrius**: Multi-agentų AI sprendimai ✅
-- [ ] **6 skyrius**: Patvirtinimas prieš diegimą ir planavimas ✅
+- [ ] **5 skyrius**: Kelių agentų AI sprendimai ✅
+- [ ] **6 skyrius**: Patvirtinimas ir planavimas prieš diegimą ✅
 - [ ] **7 skyrius**: Trikčių šalinimas ir derinimas ✅
-- [ ] **8 skyrius**: Gamybos ir įmonių modeliai ✅
+- [ ] **8 skyrius**: Gamybinės ir įmonių aplinkoms skirtos praktikos ✅
 
-### Žinių patikrinimas
-Baigę kiekvieną skyrių patikrinkite savo žinias:
-1. **Praktinis pratimas**: Atlikite rankinį diegimą pagal skyriaus užduotį
-2. **Žinių patikra**: Peržiūrėkite DUK jūsų skyriui
-3. **Bendruomenės diskusijos**: Pasidalinkite patirtimi Azure Discord
+### Mokymosi patikrinimas
+Baigę kiekvieną skyrių, patikrinkite savo žinias:
+1. **Praktinė užduotis**: Atlikite praktinį skyriaus diegimą
+2. **Žinių patikrinimas**: Peržiūrėkite savo skyriaus DUK skiltį
+3. **Bendruomenės diskusija**: Pasidalykite patirtimi Azure Discord bendruomenėje
 4. **Kitas skyrius**: Pereikite prie kito sudėtingumo lygio
 
 ### Kurso baigimo privalumai
-Baigę visus skyrius turėsite:
-- **Gamybos patirtis**: Įdiegėte tikras AI programas Azure aplinkoje
-- **Profesinius įgūdžius**: Įmonių diegimui paruoštas gebėjimas  
-- **Bendruomenės pripažinimą**: Aktyvus Azure kūrėjų bendruomenės narys
-- **Karjeros galimybes**: Paklausa dėl AZD ir AI diegimo žinių
+Baigę visus skyrius, turėsite:
+- **Gamybinę patirtį**: Azure įdiegę tikras AI programas
+- **Profesinius įgūdžius**: Įmonės poreikiams pritaikytas diegimo galimybes  
+- **Bendruomenės pripažinimą**: Aktyvaus Azure kūrėjų bendruomenės nario statusą
+- **Karjeros galimybes**: Paklausių AZD ir AI diegimo įgūdžių
 
 ---
 
 ## 🤝 Bendruomenė ir pagalba
 
-### Prašykite pagalbos ir palaikymo
-- **Techninės problemos**: [Praneškite apie klaidas ir siūlykite funkcijas](https://github.com/microsoft/azd-for-beginners/issues)
-- **Mokymosi klausimai**: [Microsoft Azure Discord bendruomenė](https://discord.gg/microsoft-azure) ir [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **AI specifinė pagalba**: Prisijunkite prie [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+### Gaukite pagalbos ir palaikymo
+- **Techninės problemos**: [Praneškite apie klaidas ir pateikite funkcijų pasiūlymų](https://github.com/microsoft/azd-for-beginners/issues)
+- **Klausimai apie mokymąsi**: [Microsoft Azure Discord bendruomenė](https://discord.gg/microsoft-azure) ir [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Pagalba AI klausimais**: Prisijunkite prie [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **Dokumentacija**: [Oficiali Azure Developer CLI dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Bendruomenės įžvalgos iš Microsoft Foundry Discord
+### Microsoft Foundry Discord bendruomenės įžvalgos
 
-**Bendruomenėje aptariamos temos:**
-- Daugiaservisiniai diegimai, kredencialų valdymas ir gamybos paruošimas
-- AI specifiniai šablonai, trikčių šalinimo gidai ir gerosios praktikos
+**Bendruomenės aptariamos temos:**
+- Kelių paslaugų diegimas, kredencialų tvarkymas ir parengtis gamybinei aplinkai
+- AI skirti šablonai, trikčių šalinimo vadovai ir geriausios praktikos
 
-**Prisijunkite prie mūsų bendruomenės, kad:**
-- Dalintumėtės AZD + AI patirtimi ir gautumėte pagalbą
-- Gautumėte ankstyvas naujų AI šablonų peržiūras
-- Prisidėtumėte prie AI diegimo geriausių praktikų
-- Darytumėte įtaką ateities AI + AZD funkcijų vystymui
+**Prisijunkite prie mūsų bendruomenės ir:**
+- dalinkitės savo AZD + AI patirtimi bei gaukite pagalbos
+- gaukite išankstinę prieigą prie naujų AI šablonų
+- prisidėkite prie geriausių AI diegimo praktikų kūrimo
+- darykite įtaką būsimų AI + AZD funkcijų kūrimui
 
-### Kurso indėlis
-Kviečiame prisidėti! Perskaitykite mūsų [Indėlio gaires](CONTRIBUTING.md) informacijos apie:
-- **Turinio patobulinimai**: Tobulinkite esamus skyrius ir pavyzdžius
-- **Nauji pavyzdžiai**: Pridėkite realaus pasaulio scenarijus ir šablonus  
-- **Vertimas**: Padėkite palaikyti kelių kalbų palaikymą
-- **Klaidų pranešimai**: Pagerinkite tikslumą ir aiškumą
-- **Bendruomenės standartai**: Laikykitės įtraukiančių bendruomenės taisyklių
+### Prisidėjimas prie kurso
+Laukiame jūsų indėlio! Daugiau informacijos rasite mūsų [Prisidėjimo vadove](CONTRIBUTING.md) apie šias sritis:
+- **Turinio tobulinimas**: Patobulinkite esamus skyrius ir pavyzdžius
+- **Nauji pavyzdžiai**: Pridėkite realaus pasaulio scenarijų ir šablonų  
+- **Vertimas**: Padėkite palaikyti daugiakalbystę
+- **Pranešimai apie klaidas**: Padėkite pagerinti tikslumą ir aiškumą
+- **Bendruomenės standartai**: Laikykitės mūsų įtraukios bendruomenės gairių
 
 ---
 
-## 📄 Kurso informacija
+## 📄 Informacija apie kursą
 
 ### Licencija
-Šis projektas licencijuotas pagal MIT licenciją – žr. [LICENSE](../../LICENSE) failą.
+Šis projektas licencijuojamas pagal MIT licenciją – daugiau informacijos rasite faile [LICENSE](../../LICENSE) .
 
 ### Susiję Microsoft mokymosi ištekliai
 
-Mūsų komanda kuria kitus išsamius mokymosi kursus:
+Mūsų komanda rengia ir kitus išsamius mokymo kursus:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1020,7 +1020,7 @@ Mūsų komanda kuria kitus išsamius mokymosi kursus:
 
 ---
  
-### Generatyvinis AI serija
+### Generatyvinio AI serija
 [![Generatyvinis AI pradedantiesiems](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generatyvinis AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generatyvinis AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
@@ -1028,21 +1028,21 @@ Mūsų komanda kuria kitus išsamius mokymosi kursus:
 
 ---
  
-### Pagrindinis mokymasis
-[![ML pradedantiesiems](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+### Pagrindiniai mokymosi kursai
+[![Mašininis mokymasis pradedantiesiems](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Duomenų mokslas pradedantiesiems](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI pradedantiesiems](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kibernetinis saugumas pradedantiesiems](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Žiniatinklio kūrimas pradedantiesiems](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT pradedantiesiems](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Daiktų internetas pradedantiesiems](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![XR kūrimas pradedantiesiems](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Copilot serija
-[![Copilot AI poriniam programavimui](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot nuotykis](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot poriniam programavimui su AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot, skirtas C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Nuotykiai su Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
@@ -1051,11 +1051,11 @@ Mūsų komanda kuria kitus išsamius mokymosi kursus:
 
 **🚀 Pasiruošę pradėti mokytis?**
 
-**Pradedantieji**: Pradėkite nuo [1 skyriaus: Pagrindai ir greitas startas](#-chapter-1-foundation--quick-start)  
-**AI kūrėjai**: Pereikite į [2 skyrių: AI pirmojo kūrimo metodika](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Patyrę kūrėjai**: Pradėkite nuo [3 skyriaus: Konfigūravimas ir autentifikacija](#️-chapter-3-configuration--authentication)
+**Pradedantieji**: Pradėkite nuo [1 skyriaus: pagrindai ir greita pradžia](#-chapter-1-foundation--quick-start)  
+**AI kūrėjai**: Pereikite prie [2 skyriaus: į AI orientuotas kūrimas](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Patyrę kūrėjai**: Pradėkite nuo [3 skyriaus: konfigūravimas ir autentifikavimas](#️-chapter-3-configuration--authentication)
 
-**Kiti žingsniai**: [Pradėti 1 skyrių - AZD pagrindai](docs/chapter-01-foundation/azd-basics.md) →
+**Tolesni žingsniai**: [Pradėkite 1 skyrių – AZD pagrindai](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

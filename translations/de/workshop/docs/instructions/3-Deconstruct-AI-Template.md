@@ -1,6 +1,7 @@
 # 3. Eine Vorlage zerlegen
 
-!!! tip "AM ENDE DIESES MODULS WERDEN SIE IN DER LAGE SEIN"
+> [!TIP]
+> **Am Ende dieses Moduls werden Sie in der Lage sein:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

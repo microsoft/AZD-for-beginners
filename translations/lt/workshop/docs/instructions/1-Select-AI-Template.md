@@ -1,117 +1,117 @@
 # 1. Pasirinkite šabloną
 
-!!! tip "PABAIGOJE ŠIO MODULIO JŪS GALĖSITE"
+> [!TIP]
+> **Baigę šį modulį, galėsite:**
 
-    - [ ] Apibūdinti, kas yra AZD šablonai
-    - [ ] Atrasti ir naudoti AZD šablonus AI
-    - [ ] Pradėti darbą su AI Agents šablonu
-    - [ ] **Laboratorija 1:** AZD greitas startas Codespaces arba dev konteineryje
+    - [ ] Describe what AZD templates are
+    - [ ] Discover and use AZD templates for AI
+    - [ ] Get started with the AI Agents template
+    - [ ] **Lab 1:** AZD Quickstart in Codespaces or a dev container
 
 ---
 
-## 1. Statytojo analogija
+## 1. Statybininko analogija
 
-Kurti modernią, įmonėms paruoštą AI programą _nuo nulio_ gali būti bauginanti užduotis. Tai šiek tiek panašu į naujų namų statybą savarankiškai, plyta po plytos. Taip, tai įmanoma! Tačiau tai nėra efektyviausias būdas pasiekti norimą rezultatą!
+Sukurti modernią, įmonėms paruoštą DI programą _nuo nulio_ gali būti nelengva. Tai šiek tiek primena naujų namų statymą savo jėgomis, plyta po plytos. Taip, tai įmanoma! Tačiau tai nėra veiksmingiausias būdas pasiekti norimą rezultatą!
 
-Vietoje to dažnai pradedame nuo esamo _dizaino plano_ ir dirbame su architektu, kad pritaikytume jį savo poreikiams. Būtent tokį požiūrį verta taikyti kuriant intelektualias programas. Pirmiausia raskite tinkamą architektūrinį sprendimą, atitinkantį jūsų problemos sritį. Tada bendradarbiaukite su sprendimų architektu, kad pritaikytumėte ir išvystytumėte sprendimą konkrečiam scenarijui.
+Vietoj to dažnai pradedame nuo esamo _projektinio plano_ ir kartu su architektu pritaikome jį savo poreikiams. Būtent taip reikėtų elgtis kuriant išmaniąsias programas. Pirmiausia raskite tinkamą projektavimo architektūrą, atitinkančią jūsų problemos sritį. Tada kartu su sprendimo architektu pritaikykite ir kurkite sprendimą konkrečiam savo scenarijui.
 
-Bet kur galime rasti šiuos dizaino planus? Ir kaip rasti architektą, pasiruošusį išmokyti mus, kaip patiems pritaikyti ir diegti šiuos planus? Šiame užsiėmime atsakome į šiuos klausimus pristatydami jums tris technologijas:
+Tačiau kur rasti šiuos projektinius planus? Ir kaip rasti architektą, kuris norėtų išmokyti mus savarankiškai pritaikyti ir diegti šiuos planus? Šiame seminare atsakysime į šiuos klausimus ir supažindinsime jus su trimis technologijomis:
 
-1. [Azure Developer CLI](https://aka.ms/azd) - atviro kodo įrankis, kuris pagreitina kūrėjų kelią nuo vietinio kūrimo (build) iki debesų diegimo (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - standartizuotos atvirojo kodo saugyklos, kuriose yra pavyzdinis kodas, infrastruktūra ir konfigūracijos failai AI sprendimo architektūros diegimui.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - programavimo agentas, paremtas Azure žiniomis, kuris gali nukreipti mus naršant kodo bazę ir atliekant pakeitimus – naudojant natūralią kalbą.
+1. [Azure Developer CLI](https://aka.ms/azd) – atvirojo kodo įrankis, paspartinantis kūrėjo kelią nuo vietinio kūrimo (build) iki diegimo debesyje (ship).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) – standartizuotos atvirojo kodo saugyklos, kuriose yra pavyzdinis kodas, infrastruktūra ir konfigūracijos failai DI sprendimo architektūrai diegti.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) – Azure žiniomis pagrįstas programavimo agentas, padedantis naršyti kodų bazę ir atlikti pakeitimus naudojant natūralią kalbą.
 
-Su šiomis priemonėmis galime _atrasti_ tinkamą šabloną, jį _įdiegti_, kad patvirtintume, jog jis veikia, ir _pritaikyti_ jį prie savo specifinių scenarijų. Panagrinėkime, kaip tai veikia.
+Turėdami šiuos įrankius galime _rasti_ tinkamą šabloną, jį _įdiegti_ ir patikrinti, ar jis veikia, o tada _pritaikyti_ konkretiems savo scenarijams. Pradėkime ir sužinokime, kaip visa tai veikia.
+
 
 ---
 
 ## 2. Azure Developer CLI
 
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (arba `azd`) yra atviro kodo komandinės eilutės įrankis, kuris gali pagreitinti jūsų kelionę nuo kodo iki debesies su rinkiniu draugiškų kūrėjui komandų, kurios veikia nuosekliai jūsų IDE (kūrimo) ir CI/CD (devops) aplinkose.
+[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (arba `azd`) yra atvirojo kodo komandų eilutės įrankis, galintis paspartinti jūsų kelionę nuo kodo iki debesies naudojant kūrėjams pritaikytų komandų rinkinį, kuris vienodai veikia jūsų IDE (kūrimo) ir CI/CD (devops) aplinkose.
 
-Su `azd` jūsų diegimo kelias gali būti toks paprastas:
+Naudojant `azd`, diegimo procesas gali būti toks paprastas:
 
-- `azd init` - Inicializuoja naują AI projektą iš esamo AZD šablono.
-- `azd up` - Sukuria infrastruktūrą ir diegia jūsų programą vienu žingsniu.
-- `azd monitor` - Gaukite realaus laiko stebėjimą ir diagnostiką jūsų įdiegtai programai.
-- `azd pipeline config` - Nustato CI/CD vamzdynus (pipelines), kad automatizuotų diegimą į Azure.
+- `azd init` – inicijuoja naują DI projektą pagal esamą AZD šabloną.
+- `azd up` – parengia infrastruktūrą ir vienu veiksmu įdiegia jūsų programą.
+- `azd monitor` – suteikia galimybę stebėti įdiegtą programą realiuoju laiku ir gauti diagnostikos duomenis.
+- `azd pipeline config` – nustato CI/CD konvejerius, kad būtų automatizuotas diegimas į Azure.
 
-**🎯 | UŽDUOTIS**: <br/> Išbandykite `azd` komandinės eilutės įrankį jūsų dabartinėje darbo aplinkoje. Tai gali būti GitHub Codespaces, dev container arba vietinė kloninė kopija su įdiegtomis priklausomybėmis. Pradėkite įvesdami šią komandą, kad pamatytumėte, ką įrankis gali:
+**🎯 | PRAKTINĖ UŽDUOTIS**: <br/> Dabar susipažinkite su įrankiu `azd` komandų eilutėje savo dabartinėje seminaro aplinkoje. Tai gali būti GitHub Codespaces, kūrimo konteineris arba vietinis klonas su įdiegtomis būtinomis priklausomybėmis. Pradėkite įvesdami šią komandą, kad pamatytumėte, ką įrankis gali atlikti:
 
 ```bash title="" linenums="0"
 azd help
 ```
 
-![Eiga](../../../../../translated_images/lt/azd-flow.19ea67c2f81eaa66.webp)
+![Srautas](../../../../../translated_images/lt/azd-flow.19ea67c2f81eaa66.webp)
 
 ---
 
 ## 3. AZD šablonas
 
-Tam, kad `azd` tai pasiektų, jam reikia žinoti, kokią infrastruktūrą teikti, kokius konfigūracijos nustatymus taikyti ir kurią programą diegti. Čia įsijungia [AZD šablonai](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp).
+Kad `azd` galėtų tai atlikti, jam reikia žinoti, kokią infrastruktūrą parengti, kokius konfigūracijos parametrus taikyti ir kokią programą įdiegti. Čia praverčia [AZD šablonai](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp).
 
-AZD šablonai yra atvirojo kodo saugyklos, kurios sujungia pavyzdinį kodą su infrastruktūros ir konfigūracijos failais, reikalingais sprendimo architektūros diegimui.
-Naudodami _Infrastructure-as-Code_ (IaC) požiūrį, jie leidžia valdyti šablono resursų apibrėžimus ir konfigūracijos nustatymus per versijų kontrolę (kaip ir programos šaltinio kodą) – sukuriant pakartotinai naudojamus ir nuoseklius darbo procesus projekto naudotojams.
+AZD šablonai yra atvirojo kodo saugyklos, kuriose pavyzdinis kodas sujungtas su infrastruktūros ir konfigūracijos failais, reikalingais sprendimo architektūrai įdiegti.
+Taikant _infrastruktūros kaip kodo_ (IaC) metodą, šablonų išteklių apibrėžtis ir konfigūracijos parametrus galima valdyti versijomis (kaip ir programos šaltinio kodą) – taip visiems projekto naudotojams sukuriamos pakartotinai naudojamos ir nuoseklios darbo eigos.
 
-Kuriant arba pernaudojant AZD šabloną _jūsų_ scenarijui, apsvarstykite šiuos klausimus:
+Kurdami arba pakartotinai naudodami AZD šabloną _savo_ scenarijui, apsvarstykite šiuos klausimus:
 
-1. Ką jūs statote? → Ar yra šablonas, turintis pradinį kodą tam scenarijui?
-1. Kaip architektūriškai sukonstruotas jūsų sprendimas? → Ar yra šablonas, turintis reikiamus resursus?
-1. Kaip jūsų sprendimas diegiamas? → Pagalvokite apie `azd deploy` su prieš/po apdorojimo kabliukais!
-1. Kaip galite tai dar labiau optimizuoti? → Pagalvokite apie įmontuotą stebėjimą ir automatizacijos vamzdynus!
+1. Ką kuriate? → Ar yra šablonas, kuriame pateiktas pradinio kodo pagrindas šiam scenarijui?
+1. Kaip suprojektuotas jūsų sprendimas? → Ar yra šablonas su reikiamais ištekliais?
+1. Kaip diegiamas jūsų sprendimas? → Pagalvokite apie `azd deploy` su išankstinio ir paskesnio apdorojimo kabliais!
+1. Kaip galėtumėte jį dar labiau optimizuoti? → Pagalvokite apie integruotą stebėseną ir automatizavimo konvejerius!
 
-**🎯 | UŽDUOTIS**: <br/> 
-Apsilankykite [Awesome AZD](https://azure.github.io/awesome-azd/) galerijoje ir naudokite filtrus, kad ištirtumėte daugiau nei 250 šablonų, kurie šiuo metu prieinami. Pažiūrėkite, ar galite rasti tokį, kuris atitinka _jūsų_ scenarijaus reikalavimus.
+**🎯 | PRAKTINĖ UŽDUOTIS**: <br/> 
+Apsilankykite [Awesome AZD](https://azure.github.io/awesome-azd/) galerijoje ir naudodami filtrus peržiūrėkite daugiau nei 250 šiuo metu prieinamų šablonų. Pabandykite rasti tokį, kuris atitinka _jūsų_ scenarijaus reikalavimus.
 
 ![Kodas](../../../../../translated_images/lt/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. AI programų šablonai
+## 4. DI programų šablonai
 
-AI varomoms programoms Microsoft pateikia specializuotus šablonus, kuriuose yra **Microsoft Foundry** ir **Foundry Agents**. Šie šablonai pagreitina jūsų kelią kuriant intelektualias, gamybai pasirengusias programas.
+DI pagrįstoms programoms „Microsoft“ teikia specializuotus šablonus, kuriuose naudojami **Microsoft Foundry** ir **Foundry Agents**. Šie šablonai paspartina išmaniųjų, gamybai paruoštų programų kūrimą.
 
 ### Microsoft Foundry ir Foundry Agents šablonai
 
-Pasirinkite žemiau esantį šabloną diegimui. Kiekvienas šablonas yra prieinamas [Awesome AZD](https://azure.github.io/awesome-azd/) ir gali būti inicializuotas viena komanda.
+Pasirinkite toliau pateiktą šabloną, kurį norite įdiegti. Kiekvieną šabloną galima rasti [Awesome AZD](https://azure.github.io/awesome-azd/) galerijoje ir inicijuoti viena komanda.
 
-| Šablonas | Aprašymas | Diegimo komanda |
+| Šablonas | Aprašas | Diegimo komanda |
 |----------|-------------|----------------|
-| **[AI Chat with RAG](https://azure.github.io/awesome-azd/?tags=ai&tags=rag)** | Pokalbių programa su Retrieval Augmented Generation, naudojant Microsoft Foundry | `azd init -t azure-samples/azure-search-openai-demo` |
-| **[Foundry Agent Service Starter](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Kurti AI agentus su Foundry Agents autonominiam užduočių vykdymui | `azd init -t azure-samples/foundry-agent-service-starter` |
-| **[Multi-Agent Orchestration](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Koordinuoti kelis Foundry Agents sudėtingiems darbo eigoms | `azd init -t azure-samples/multi-agent-orchestration` |
-| **[AI Document Intelligence](https://azure.github.io/awesome-azd/?tags=ai&tags=document)** | Išgauti ir analizuoti dokumentus su Microsoft Foundry modeliais | `azd init -t azure-samples/ai-document-processing` |
-| **[Conversational AI Bot](https://azure.github.io/awesome-azd/?tags=ai&tags=bot)** | Kurti intelektualius pokalbių robotus su Microsoft Foundry integracija | `azd init -t azure-samples/ai-chat-protocol` |
-| **[AI Image Generation](https://azure.github.io/awesome-azd/?tags=ai&tags=dalle)** | Generuoti vaizdus naudojant DALL-E per Microsoft Foundry | `azd init -t azure-samples/ai-image-generation` |
-| **[Semantic Kernel Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=semantic-kernel)** | AI agentai naudojant Semantic Kernel su Foundry Agents | `azd init -t azure-samples/semantic-kernel-agent` |
-| **[AutoGen Multi-Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=autogen)** | Daugiagentinės sistemos naudojant AutoGen karkasą | `azd init -t azure-samples/autogen-multi-agent` |
+| **[DI pokalbis su RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Paieška pagrįsta pokalbių programa | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Pradėkite naudoti DI agentus](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Agentais pagrįsta pokalbių programa; naudojama visame šiame seminare | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Pradėkite naudoti DI pokalbius](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Pradinė DI pokalbių programa | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
 
-### Greitas startas
+Tai alternatyvos: inicijuokite **vieną** šabloną atskirame tuščiame kataloge. Pabaigoje nurodžius `.` pasirenkamas tas katalogas; naujesnėse AZD versijose jo nenurodžius sukuriamas šablono pavadinimu pavadintas pakatalogis. Inicijavus atsisiunčiamas projektas; `azd up` atlieka mokamą diegimą, kurį vykdykite tik peržiūrėję būtinąsias sąlygas, išteklius, regionų palaikymą ir kvotas.
 
-1. **Peržiūrėkite šablonus**: Apsilankykite [https://azure.github.io/awesome-azd/] ir filtruokite pagal `AI`, `Agents` arba `Microsoft Foundry`
-2. **Pasirinkite savo šabloną**: Rinkitės tą, kuris atitinka jūsų naudojimo atvejį
-3. **Inicializuokite**: Vykdykite `azd init` komandą pasirinktam šablonui
-4. **Diegti**: Vykdykite `azd up`, kad paruoštumėte infrastruktūrą ir įdiegtumėte
+### Greitoji pradžia
 
-**🎯 | UŽDUOTIS**: <br/>
-Pasirinkite vieną iš aukščiau pateiktų šablonų pagal jūsų scenarijų:
+1. **Peržiūrėkite šablonus**: apsilankykite [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) ir filtruokite pagal `AI`, `Agents` arba `Microsoft Foundry`
+2. **Pasirinkite šabloną**: pasirinkite tokį, kuris atitinka jūsų naudojimo scenarijų
+3. **Inicijuokite**: pasirinktam šablonui paleiskite komandą `azd init`
+4. **Įdiekite**: paleiskite `azd up`, kad parengtumėte infrastruktūrą ir įdiegtumėte programą
 
-- **Kuriate pokalbių robotą?** → Pradėkite su **AI Chat with RAG** arba **Conversational AI Bot**
-- **Reikia autonominių agentų?** → Išbandykite **Foundry Agent Service Starter** arba **Multi-Agent Orchestration**
-- **Apdorojate dokumentus?** → Naudokite **AI Document Intelligence**
-- **Norite AI pagalbos programuojant?** → Tyrinėkite **Semantic Kernel Agent** arba **AutoGen Multi-Agent**
+**🎯 | PRAKTINĖ UŽDUOTIS**: <br/>
+Pasirinkite vieną iš pirmiau pateiktų šablonų pagal savo scenarijų:
 
-```bash title="Example: Deploy the AI Chat with RAG template" linenums="0"
-azd init -t azure-samples/azure-search-openai-demo
+- **Tęsiate šį seminarą?** → pasirinkite **Pradėkite naudoti DI agentus**
+- **Kuriate paieška pagrįstą pokalbių programą?** → atskirai išbandykite **DI pokalbį su RAG**
+- **Reikia kitos architektūros?** → ieškokite galerijoje ir patikrinkite tikrąją saugyklą, įgyvendinimo būseną ir būtinas sąlygas
+
+```bash title="Initialize the workshop template in an empty directory" linenums="0"
+azd init -t Azure-Samples/get-started-with-ai-agents .
+azd auth login
 azd up
 ```
 
-!!! info "Atraskite daugiau šablonų"
-    The [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) contains 250+ templates. Use the filters to find templates matching your specific requirements for language, framework, and Azure services.
+> [!NOTE]
+> **Peržiūrėkite daugiau šablonų**
+> [Awesome AZD galerijoje](https://azure.github.io/awesome-azd/) yra daugiau nei 250 šablonų. Naudokite filtrus, kad rastumėte šablonus, atitinkančius konkrečius jūsų kalbos, sistemos ir Azure paslaugų reikalavimus.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Atsakomybės apribojimas**:
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojamas profesionalus žmogaus vertimas. Mes neatsakome už jokius nesusipratimus ar neteisingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

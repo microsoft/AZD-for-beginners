@@ -1,42 +1,44 @@
-# 1. Válassz egy sablont
+# 1. Sablon kiválasztása
 
-!!! tip "A MODUL VÉGÉRE KÉPES LESZEL"
+> [!TIP]
+> **A modul végére képes leszel:**
 
-    - [ ] Leírni, mik azok az AZD sablonok
-    - [ ] Felfedezni és használni AZD sablonokat AI-hoz
-    - [ ] Elindulni az AI Ügynökök sablonnal
-    - [ ] **Gyakorlat 1:** AZD Gyorsindítás Codespaces-ben vagy fejlesztői konténerben
+    - [ ] Describe what AZD templates are
+    - [ ] Discover and use AZD templates for AI
+    - [ ] Get started with the AI Agents template
+    - [ ] **Lab 1:** AZD Quickstart in Codespaces or a dev container
 
 ---
 
-## 1. Az építész hasonlat
+## 1. Építési hasonlat
 
-Egy modern, vállalati szintre kész AI alkalmazás _nulláról_ történő felépítése kimerítő lehet. Ez olyan, mintha saját magad építenéd az új otthonodat, tégláról téglára. Igen, meg lehet csinálni! De nem a leghatékonyabb módja a kívánt végeredmény elérésének!
+Egy modern, vállalati használatra kész AI-alkalmazás felépítése _a nulláról_ ijesztő lehet. Kicsit olyan, mintha egyedül, tégláról téglára építenéd fel az új otthonodat. Igen, meg lehet csinálni! De ez nem a leghatékonyabb módja a kívánt végeredmény elérésének! 
 
-Ehelyett gyakran létező _tervrajzokkal_ kezdünk, és egy építésszel dolgozunk együtt, hogy személyre szabjuk azokat igényeink szerint. És ez pontosan az az megközelítés, amit az intelligens alkalmazások felépítésénél ajánlott követni. Először találj egy jó tervezési architektúrát, ami illeszkedik a problémádhoz. Aztán működj együtt egy megoldás-építésszel, hogy azt testre szabja és fejlessze a te konkrét esetedre.
+Ehelyett gyakran egy meglévő _tervrajzból_, indulunk ki, és egy építésszel együtt az igényeinkre szabjuk. Pontosan ezt a megközelítést érdemes alkalmazni intelligens alkalmazások készítésekor. Először keress egy, a problématerületedhez illő jó architektúrát. Ezután egy megoldástervezővel együtt szabjátok testre és fejlesszétek ki a konkrét forgatókönyvhöz illő megoldást.
 
-De hol találjuk meg ezeket a tervrajzokat? És hogyan találunk egy építészt, aki hajlandó megtanítani, hogyan testre szabjuk és telepítsük ezeket a tervrajzokat magunknak? Ebben a műhelyben választ adunk ezekre a kérdésekre, három technológia bemutatásával:
+De hol találhatunk ilyen tervrajzokat? És hogyan találhatunk olyan építészt, aki megtanít minket arra, hogyan szabjuk testre és telepítsük ezeket önállóan? Ezen a workshopon három technológia bemutatásával válaszolunk ezekre a kérdésekre:
 
-1. [Azure Developer CLI](https://aka.ms/azd) – egy nyílt forráskódú eszköz, amely gyorsítja a fejlesztő útját a helyi fejlesztésből (build) a felhőbe történő telepítésig (ship).
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) – szabványosított nyílt forráskódú tárhelyek, amelyek mintakódot, infrastruktúra- és konfigurációs fájlokat tartalmaznak AI megoldás architektúra telepítéséhez.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) – egy kódolási ügynök, amely az Azure ismereteken alapul, és segít eligazodni a kódbázisban és változtatásokat végrehajtani – természetes nyelv használatával.
+1. [Azure Developer CLI](https://aka.ms/azd) – egy nyílt forráskódú eszköz, amely felgyorsítja a fejlesztők útját a helyi fejlesztéstől (a kód elkészítéséig) a felhőbe történő telepítésig (a kiadásig).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) – szabványosított, nyílt forráskódú tárolók, amelyek egy AI-megoldásarchitektúra telepítéséhez szükséges mintakódot, infrastruktúra- és konfigurációs fájlokat tartalmaznak.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) – Azure-ismeretekre épülő kódoló ügynök, amely természetes nyelven segít eligazodni a kódbázisban és módosításokat végezni.
 
-Ezekkel az eszközökkel a kezünkben most már _felfedezhetjük_ a megfelelő sablont, _telepíthetjük_, hogy validáljuk annak működését, majd _testre szabhatjuk_ saját szcenáriókra szabva. Merüljünk el és tanuljuk meg, hogyan működnek!
+Ezekkel az eszközökkel most már _megkereshetjük_ a megfelelő sablont, _telepíthetjük_ annak ellenőrzésére, hogy működik-e, majd _testre szabhatjuk_ a saját forgatókönyveinkhez. Vágjunk bele, és tanuljuk meg, hogyan működnek ezek az eszközök.
+
 
 ---
 
 ## 2. Azure Developer CLI
 
-Az [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (vagy `azd`) egy nyílt forráskódú parancssori eszköz, amely felgyorsítja a kódból felhőbe vezető utadat egy fejlesztőbarát parancskészlettel, amely konzisztensen működik az IDE-d (fejlesztés) és a CI/CD (devops) környezetekben.
+Az [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (vagyis `azd`) egy nyílt forráskódú parancssori eszköz, amely fejlesztőbarát, a különböző IDE-kben (fejlesztési) és CI/CD (DevOps) környezetekben egyaránt működő parancsokkal felgyorsíthatja a kódtól a felhőig vezető utadat.
 
-Az `azd` segítségével a telepítési út egyszerű lehet, mint:
+A segítségével `azd`, a telepítési folyamatod akár ilyen egyszerű is lehet:
 
-- `azd init` – Egy új AI projekt inicializálása egy meglévő AZD sablonból.
-- `azd up` – Infrastrukturát biztosít és telepíti az alkalmazásodat egy lépésben.
-- `azd monitor` – Valós idejű monitorozást és diagnosztikát biztosít a telepített alkalmazáshoz.
-- `azd pipeline config` – CI/CD pipeline-okat állít be a telepítés automatizálásához Azure-ba.
+- `azd init` – Új AI-projekt inicializálása egy meglévő AZD-sablonból.
+- `azd up` – Az infrastruktúra kiépítése és az alkalmazás telepítése egyetlen lépésben.
+- `azd monitor` – Valós idejű monitorozás és diagnosztika az üzembe helyezett alkalmazáshoz.
+- `azd pipeline config` – CI/CD-folyamatok beállítása az Azure-ba történő telepítés automatizálásához.
 
-**🎯 | GYAKORLAT**: <br/> Fedezd fel az `azd` parancssori eszközt a jelenlegi műhelyed környezetében most. Ez lehet GitHub Codespaces, fejlesztői konténer vagy egy helyi klón a szükséges előfeltételekkel telepítve. Kezdd azzal, hogy beírod ezt a parancsot, hogy lásd, mit tud az eszköz:
+**🎯 | GYAKORLAT**: <br/> Fedezd fel a `azd` parancssori eszközt a jelenlegi workshop-környezetedben. Ez lehet GitHub Codespaces, egy fejlesztői konténer vagy egy helyi klón telepített előfeltételekkel. Kezdd azzal, hogy beírod ezt a parancsot, és megnézed, mire képes az eszköz:
 
 ```bash title="" linenums="0"
 azd help
@@ -46,72 +48,70 @@ azd help
 
 ---
 
-## 3. Az AZD sablon
+## 3. Az AZD-sablon
 
-Az `azd` használatához tudnia kell, milyen infrastruktúrát biztosítson, milyen konfigurációs beállításokat alkalmazzon, és melyik alkalmazást telepítse. Ekkor jönnek képbe az [AZD sablonok](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp).
+Ahhoz, hogy `azd` ezt megvalósítsa, ismernie kell a kiépítendő infrastruktúrát, az érvényesítendő konfigurációs beállításokat és a telepítendő alkalmazást. Ebben segítenek az [AZD-sablonok](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) . 
 
-Az AZD sablonok nyílt forráskódú tárhelyek, amelyek mintakódot kombinálnak az infrastruktúra- és konfigurációs fájlokkal, melyek szükségesek a megoldás architektúra telepítéséhez.
-_Infrastruktúra-kód formájában_ (IaC) dolgoznak, így lehetővé teszik, hogy a sablon erőforrás definíciók és konfigurációs beállítások verziókezelve legyenek (akárcsak az alkalmazás forráskódja) – ezáltal újrahasznosítható és konzisztens munkafolyamatokat teremtenek a projekt felhasználói számára.
+Az AZD-sablonok nyílt forráskódú tárolók, amelyek a megoldásarchitektúra telepítéséhez szükséges mintakódot, infrastruktúra- és konfigurációs fájlokat egyesítik.
+Az _infrastruktúra mint kód_ ((IaC)) megközelítésnek köszönhetően a sablon erőforrás-definíciói és konfigurációs beállításai ugyanúgy verziókezelhetők, (akárcsak az alkalmazás forráskódja) – így a projekt felhasználói között újrafelhasználható és következetes munkafolyamatok jönnek létre.
 
-Ha saját szcenáriódhoz hozol létre vagy használsz újra egy AZD sablont, fontold meg ezeket a kérdéseket:
+AZD-sablon létrehozásakor vagy újrafelhasználásakor a _saját_ forgatókönyvedhez vedd figyelembe a következő kérdéseket:
 
-1. Mit építesz? → Van olyan sablon, amely tartalmaz induló kódot erre a szcenárióra?
-1. Hogyan van az alkalmazásod megtervezve? → Van olyan sablon, amely tartalmazza a szükséges erőforrásokat?
-1. Hogyan történik a telepítés? → Gondolj az `azd deploy` elő- és utó-feldolgozási horgokra!
-1. Hogyan tudod tovább optimalizálni? → Gondolj beépített monitorozásra és automatizált pipeline-okra!
+1. Mit építesz? → Van olyan sablon, amely kiinduló kódot kínál ehhez a forgatókönyvhöz?
+1. Hogyan épül fel a megoldásod? → Van olyan sablon, amely tartalmazza a szükséges erőforrásokat?
+1. Hogyan telepíted a megoldást? → Vedd számításba `azd deploy` az előfeldolgozási és/utófeldolgozási hookokat!
+1. Hogyan optimalizálhatod tovább? → Gondolj a beépített monitorozásra és az automatizálási folyamatokra!
 
 **🎯 | GYAKORLAT**: <br/> 
-Látogasd meg a [Awesome AZD](https://azure.github.io/awesome-azd/) galériát, és használd a szűrőket, hogy felfedezd a több mint 250 elérhető sablont. Próbáld meg megtalálni azt, amelyik a _te_ szcenáriód igényeinek megfelel.
+Látogass el az [Awesome AZD](https://azure.github.io/awesome-azd/) galériába, és a szűrők segítségével fedezd fel a jelenleg elérhető több mint 250 sablont. Nézd meg, találsz-e olyat, amely megfelel a _saját_ forgatókönyved követelményeinek.
 
-![Code](../../../../../translated_images/hu/azd-code-to-cloud.2d9503d69d3400da.webp)
+![Kód](../../../../../translated_images/hu/azd-code-to-cloud.2d9503d69d3400da.webp)
 
 ---
 
-## 4. AI Alkalmazássablonok
+## 4. AI-alkalmazássablonok
 
-AI-alapú alkalmazásokhoz a Microsoft speciális sablonokat kínál, melyek tartalmazzák a **Microsoft Foundry** és **Foundry Agents** elemeit. Ezek a sablonok felgyorsítják az intelligens, gyártásra kész alkalmazások fejlesztését.
+AI-alapú alkalmazásokhoz a Microsoft speciális sablonokat kínál, amelyek a **Microsoft Foundry** és a **Foundry Agents**. segítségével felgyorsítják az intelligens, éles használatra kész alkalmazások készítését.
 
-### Microsoft Foundry és Foundry Agents sablonok
+### Microsoft Foundry- és Foundry Agents-sablonok
 
-Válassz egy sablont az alábbiak közül a telepítéshez. Mindegyik sablon elérhető a [Awesome AZD](https://azure.github.io/awesome-azd/) oldalon, és egyetlen parancssal inicializálható.
+Válassz egy sablont az alábbiak közül a telepítéshez. Minden sablon elérhető az [Awesome AZD](https://azure.github.io/awesome-azd/) oldalon, és egyetlen paranccsal inicializálható.
 
-| Sablon | Leírás | Telepítő parancs |
-|--------|---------|------------------|
-| **[AI Chat with RAG](https://azure.github.io/awesome-azd/?tags=ai&tags=rag)** | Csevegőalkalmazás Retrieval Augmented Generationnel, Microsoft Foundry-val | `azd init -t azure-samples/azure-search-openai-demo` |
-| **[Foundry Agent Service Starter](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | AI ügynökök építése Foundry Agents használatával autonóm feladatvégrehajtáshoz | `azd init -t azure-samples/foundry-agent-service-starter` |
-| **[Multi-Agent Orchestration](https://azure.github.io/awesome-azd/?tags=ai&tags=agents)** | Több Foundry Agent koordinálása komplex munkafolyamatokhoz | `azd init -t azure-samples/multi-agent-orchestration` |
-| **[AI Document Intelligence](https://azure.github.io/awesome-azd/?tags=ai&tags=document)** | Dokumentumok kinyerése és elemzése Microsoft Foundry modellekkel | `azd init -t azure-samples/ai-document-processing` |
-| **[Conversational AI Bot](https://azure.github.io/awesome-azd/?tags=ai&tags=bot)** | Intelligens chatbotok építése Microsoft Foundry integrációval | `azd init -t azure-samples/ai-chat-protocol` |
-| **[AI Image Generation](https://azure.github.io/awesome-azd/?tags=ai&tags=dalle)** | Képgenerálás DALL-E segítségével Microsoft Foundry-n keresztül | `azd init -t azure-samples/ai-image-generation` |
-| **[Semantic Kernel Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=semantic-kernel)** | AI ügynökök Semantic Kernel és Foundry Agents használatával | `azd init -t azure-samples/semantic-kernel-agent` |
-| **[AutoGen Multi-Agent](https://azure.github.io/awesome-azd/?tags=ai&tags=autogen)** | Több ügynökös rendszerek AutoGen keretrendszerrel | `azd init -t azure-samples/autogen-multi-agent` |
+| Sablon | Leírás | Telepítési parancs |
+|----------|-------------|----------------|
+| **[AI Chat with RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Keresésalapú csevegőalkalmazás | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Ügynök által működtetett csevegőalkalmazás; a workshop során végig ezt használjuk | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Kezdő AI-csevegőalkalmazás | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
 
-### Gyors indítás
+Ezek alternatívák: inicializáld **az egyik** saját, üres könyvtárában. A parancs végén álló `.` a könyvtárat választja ki; elhagyása a jelenlegi AZD-verziókban a sablon nevével megegyező alkönyvtárat hoz létre. Az inicializálás letölt egy projektet; `azd up` pedig elindítja a díjköteles telepítést, miután áttekintetted az előfeltételeket, az erőforrásokat, a régió támogatását és a kvótát.
 
-1. **Böngészd a sablonokat**: Látogasd meg a [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) oldalt, és szűrj `AI`, `Agents`, vagy `Microsoft Foundry` szerint
-2. **Válaszd ki a sablont**: Olyat válassz, amely megfelel az esetednek
-3. **Inicializáld**: Futtasd az `azd init` parancsot a választott sablonra
-4. **Telepítsd**: Futtasd az `azd up` parancsot az erőforrások biztosításához és telepítéshez
+### Gyors kezdés
+
+1. **Sablonok böngészése**: Látogass el ide: [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) és szűrj `AI`, `Agents`, vagy `Microsoft Foundry`
+2. **Válaszd ki a sablonodat**: Válassz egyet, amely megfelel a felhasználási esetednek
+3. **Inicializálás**: Futtasd a `azd init` parancsot a kiválasztott sablonhoz
+4. **Telepítés**: Futtasd a `azd up` parancsot az erőforrások kiépítéséhez és az alkalmazás telepítéséhez
 
 **🎯 | GYAKORLAT**: <br/>
-Válassz egyet a fenti sablonok közül a szcenáriód alapján:
+A forgatókönyved alapján válassz egyet a fenti sablonok közül:
 
-- **Chatbotot építesz?** → Kezdd az **AI Chat with RAG** vagy **Conversational AI Bot** sablonnal
-- **Autonóm ügynökökre van szükséged?** → Próbáld ki a **Foundry Agent Service Starter** vagy **Multi-Agent Orchestration** sablont
-- **Dokumentumokat dolgozol fel?** → Használd az **AI Document Intelligence** sablont
-- **AI-kódsegítségre vágysz?** → Fedezd fel a **Semantic Kernel Agent** vagy **AutoGen Multi-Agent** sablonokat
+- **A workshop folytatásához?** → Válaszd a **Get Started with AI Agents**
+- **Keresésalapú csevegés készítése?** → Fedezd fel az **AI Chat with RAG** külön
+- **Más architektúrára van szükséged?** → Keress a galériában, és ellenőrizd a tényleges tárolót, a megvalósítás állapotát és az előfeltételeket
 
-```bash title="Example: Deploy the AI Chat with RAG template" linenums="0"
-azd init -t azure-samples/azure-search-openai-demo
+```bash title="Initialize the workshop template in an empty directory" linenums="0"
+azd init -t Azure-Samples/get-started-with-ai-agents .
+azd auth login
 azd up
 ```
 
-!!! info "Fedezz fel több sablont"
-    Az [Awesome AZD Galéria](https://azure.github.io/awesome-azd/) több mint 250 sablont tartalmaz. Használd a szűrőket, hogy megtaláld a nyelv-, keretrendszer- és Azure szolgáltatások szerint a te igényeidnek megfelelő sablonokat.
+> [!NOTE]
+> **További sablonok felfedezése**
+> Az [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) több mint 250 sablont tartalmaz. A szűrők segítségével keress az adott nyelvi, keretrendszer- és Azure-szolgáltatás-követelményeidnek megfelelő sablonokat.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:
-Ez a dokumentum az AI fordító szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) használatával készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum anyanyelvű változata tekintendő hiteles forrásnak. Fontos információk esetén professzionális, emberi fordítást javaslunk. Nem vállalunk felelősséget az ezen fordítás használatából eredő félreértésekért vagy félreértelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,6 +1,7 @@
 # 3. एक टेम्पलेट को विघटित करना
 
-!!! tip "इस मॉड्यूल के अंत तक आप सक्षम होंगे"
+> [!TIP]
+> **इस मॉड्यूल के अंत तक, आप यह कर सकेंगे:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

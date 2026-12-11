@@ -1,221 +1,26 @@
-# 4. టెంప్లేట్‌ని కాన్ఫిగర్ చేయండి
+# 4. ఒక టెంప్లేట్‌ను కాన్ఫిగర్ చేయండి
 
-!!! tip "ఈ మాడ్యూల్ చివరిలో మీరు ఏమి చేయగలరో"
+> [!TIP]
+> **ఈ మాడ్యూల్ ముగిసేసరికి, మీరు చేయగలిగేవి:**
 
-    - [ ] `azure.yaml` యొక్క ప్రయోజనం అర్థం చేసుకోగలరు
-    - [ ] `azure.yaml` నిర్మాణాన్ని అర్థం చేసుకోగలరు
-    - [ ] azd yaşam చక్రం `hooks` విలువను అర్థం చేసుకోగలరు
-    - [ ] **ల్యాబ్ 4:** పరిసర వేరియబుల్స్‌ను అన్వేషించండి మరియు మార్చండి
-
----
-
-!!! prompt "`azure.yaml` ఫైల్ ఏమి చేస్తుంది? ఒక కోడ్ ఫెన్స్ ఉపయోగించి దాని ప్రతి లైన్‌ను వివరిస్తూ వివరించండి"
-
-      `azure.yaml` ఫైల్ అనేది **Azure Developer CLI (azd)** కోసం కాన్ఫిగరేషన్ ఫైల్. ఇది మీ అప్లికేషన్‌ను Azureలో ఎలా డిప్లయ్ చేయాలో నిర్వచిస్తుంది, అందులో ఇన్ఫ్రాస్ట్రక్చర్, సేవలు, డిప్లాయ్‌మెంట్ హుక్స్ మరియు పరిసర వేరియబుల్స్ ఉంటాయి.
+    - [ ] Explain the purpose and structure of `azure.yaml`
+    - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
+    - [ ] Configure the selected environment using inputs supported by the template
+    - [ ] **Lab 4:** Review a configuration change before provisioning it
 
 ---
 
-## 1. ఉద్దేశ్యం మరియు ఫంక్షనాలిటీ
+## 1. అసలు టెంప్లేట్‌తో ప్రారంభించండి
 
-ఈ `azure.yaml` ఫైల్ ఒక AI ఏజెంట్ అప్లికేషన్ కోసం **డిప్లాయ్‌మెంట్ బ్లూప్రింట్** గా పనిచేస్తుంది, ఇది:
+ప్రారంభించిన రిపాజిటరీలోని [`azure.yaml` AI ఏజెంట్లతో ప్రారంభించండి లో](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) ఫైల్‌ను తెరవండి. అప్‌స్ట్రీమ్ టెంప్లేట్ ఈ వర్క్‌షాప్‌కు స్వతంత్రంగా మారవచ్చు. కింది **ఉద్ధరణ** నవంబర్ 4, 2026న తనిఖీ చేయబడింది; ఇది పూర్తి ఫైల్‌కు ప్రత్యామ్నాయం కాదు:
 
-1. డిప్లాయ్‌మెంట్ ముందు **పరిసరాలను ధృవీకరిస్తుంది**
-2. **Azure AI సేవలను ప్రొవిజన్ చేస్తుంది** (AI Hub, AI Project, Search, మొదలైనవి)
-3. **Python అప్లికేషన్‌ను Azure Container Apps‌ కు డిప్లాయ్ చేస్తుంది**
-4. చాట్ మరియు ఎంబెడ్డింగ్ ఫంక్షనాలిటీ కోసం **AI మోడల్స్‌ను కాన్ఫిగర్ చేస్తుంది**
-5. AI అప్లికేషన్ కోసం **మానిటరింగ్ మరియు ట్రేసింగ్ సెటప్ చేస్తుంది**
-6. క్రియేట్ చేయబడే కొత్త లేదా ఉన్నదైన Azure AI ప్రాజెక్ట్ పరిస్థితులను **నిర్వహిస్తుంది**
-
-ఈ ఫైల్ సరైన వాలిడేషన్, ప్రొవిజనింగ్ మరియు పోస్ట్-డిప్లాయ్‌మెంట్ కాన్ఫిగరేషన్‌తో పూర్తి AI ఏజెంట్ సొల్యూషన్‌ను ఒక కమాండ్‌తో (`azd up`) డిప్లాయ్ చేయడానికి సాధ్యంగా చేస్తుంది.
-
-??? info "బహిర్గతి కోసం విస్తరించండి: `azure.yaml`"
-
-      `azure.yaml` ఫైల్ Azure Developer CLI ఈ AI ఏజెంట్ అప్లికేషన్‌ను Azureలో ఎలా డిప్లాయ్ చేసుకోవాలో మరియు నిర్వహించడాన్ని నిర్వచిస్తుంది. దీన్ని పంక్తి-ప్రతి-పంక్తిగా విడగొట్టుకుందాం.
-
-      ```yaml title="" linenums="0"
-
-      # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-      # TODO: do we need hooks? 
-      # TODO: do we need all of the variables?
-
-      name: azd-get-started-with-ai-agents
-      metadata:
-      template: azd-get-started-with-ai-agents@1.0.2
-      requiredVersions:
-      azd: ">=1.14.0"
-
-      hooks:
-      preup:
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-            interactive: true
-            continueOnError: false
-      windows:
-            shell: pwsh
-            run: ./scripts/validate_env_vars.ps1
-            interactive: true
-            continueOnError: false      
-      postprovision:
-      windows:
-            shell: pwsh
-            run: ./scripts/write_env.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-            continueOnError: true
-            interactive: true
-      postdeploy:
-      windows:
-            shell: pwsh
-            run: ./scripts/postdeploy.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-            continueOnError: true
-            interactive: true
-      services:
-      api_and_frontend:
-      project: ./src
-      language: py
-      host: containerapp
-      docker:
-            image: api_and_frontend
-            remoteBuild: true
-      pipeline:
-      variables:
-      - AZURE_RESOURCE_GROUP
-      - AZURE_AIHUB_NAME
-      - AZURE_AIPROJECT_NAME
-      - AZURE_AISERVICES_NAME
-      - AZURE_SEARCH_SERVICE_NAME
-      - AZURE_APPLICATION_INSIGHTS_NAME
-      - AZURE_CONTAINER_REGISTRY_NAME
-      - AZURE_KEYVAULT_NAME
-      - AZURE_STORAGE_ACCOUNT_NAME
-      - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-      - USE_CONTAINER_REGISTRY
-      - USE_APPLICATION_INSIGHTS
-      - USE_AZURE_AI_SEARCH_SERVICE
-      - AZURE_AI_AGENT_NAME
-      - AZURE_AI_AGENT_ID
-      - AZURE_AI_AGENT_DEPLOYMENT_NAME
-      - AZURE_AI_AGENT_DEPLOYMENT_SKU
-      - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-      - AZURE_AI_AGENT_MODEL_NAME
-      - AZURE_AI_AGENT_MODEL_FORMAT
-      - AZURE_AI_AGENT_MODEL_VERSION
-      - AZURE_AI_EMBED_DEPLOYMENT_NAME
-      - AZURE_AI_EMBED_DEPLOYMENT_SKU
-      - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-      - AZURE_AI_EMBED_MODEL_NAME
-      - AZURE_AI_EMBED_MODEL_FORMAT
-      - AZURE_AI_EMBED_MODEL_VERSION
-      - AZURE_AI_EMBED_DIMENSIONS
-      - AZURE_AI_SEARCH_INDEX_NAME
-      - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-      - AZURE_EXISTING_AIPROJECT_ENDPOINT
-      - AZURE_EXISTING_AGENT_ID
-      - ENABLE_AZURE_MONITOR_TRACING
-      - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-      ```
-
----
-
-## 2. ఫైల్‌ను విచ్ఛిన్నం చేయడం
-
-దీనిని సెక్షన్ ప్రకారం చూద్దాం, ఏమి చేస్తుంది మరియు ఎందుకు అని అర్థం చేసుకోవడానికి.
-
-### 2.1 **హెడ్డర్ మరియు స్కీమా (1-3)**
-
-```yaml title="" linenums="0"
+```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-```
-
-- **లైన్ 1**: IDE సహాయానికి మరియు IntelliSense కోసం YAML లాంగ్వేజ్ సర్వర్ స్కీమా వాలిడేషన్‌ను అందిస్తుంది
-
-### 2.2 ప్రాజెక్ట్ మెటాడేటా (5-10)
-
-```yaml title="" linenums="0"
 name: azd-get-started-with-ai-agents
 metadata:
-  template: azd-get-started-with-ai-agents@1.0.2
+  template: azd-get-started-with-ai-agents@2.5.0
 requiredVersions:
   azd: ">=1.14.0"
-```
-
-- **లైన్ 5**: Azure Developer CLI ద్వారా ఉపయోగించే ప్రాజెక్ట్ పేరు నిర్వచిస్తుంది
-- **లైన్స్ 6-7**: ఇది template సంస్కరణ 1.0.2 ఆధారంగా ఉందని సూచిస్తుంది
-- **లైన్స్ 8-9**: Azure Developer CLI సంస్కరణ 1.14.0 లేదా అంతకంటే పైగా అవసరం
-
-### 2.3 డిప్లాయ్ హుక్స్ (11-40)
-
-```yaml title="" linenums="0"
-hooks:
-  preup:
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-      interactive: true
-      continueOnError: false
-    windows:
-      shell: pwsh
-      run: ./scripts/validate_env_vars.ps1
-      interactive: true
-      continueOnError: false      
-```
-
-- **లైన్స్ 11-20**: **ప్రీ-డిప్లాయ్‌మెంట్ హుక్** - `azd up` ముందు నడుస్తుంది
-
-      - Unix/Linux పై: వాలిడేషన్ స్క్రిప్ట్‌ను ఎక్సిక్యూటబుల్‌గా మార్చి నడిపిస్తుంది
-      - Windows పై: PowerShell వాలిడేషన్ స్క్రిప్ట్ నడపబడుతుంది
-      - రెండింటూ ఇంటరాక్టివ్ మరియు అవి విఫలమైతే డిప్లాయ్‌మెంట్ నిలిపివేస్తాయి
-
-```yaml  title="" linenums="0"
-  postprovision:
-    windows:
-      shell: pwsh
-      run: ./scripts/write_env.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-      continueOnError: true
-      interactive: true
-```
-- **లైన్స్ 21-30**: **పోస్ట్-ప్రొవిజన్ హుక్** - Azure రిసోర్సులు క్రియేట్ చేసిన తర్వాత నడుస్తుంది
-
-  - పరిసర వేరియబుల్స్ రాయడం స్క్రిప్ట్‌లు అమలు చేస్తుంది
-  - ఈ స్క్రిప్ట్‌లు విఫలమైనా డిప్లాయ్‌మెంట్ కొనసాగుతుంది (`continueOnError: true`)
-
-```yaml title="" linenums="0"
-  postdeploy:
-    windows:
-      shell: pwsh
-      run: ./scripts/postdeploy.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-      continueOnError: true
-      interactive: true
-```
-- **లైన్స్ 31-40**: **పోస్ట్-డిప్లॉय్ హుక్** - అప్లికేషన్ డిప్లాయ్ అయిన తర్వాత నడుస్తుంది
-
-  - ఫైనల్ సెటప్ స్క్రిప్ట్‌లను అమలు చేస్తుంది
-  - స్క్రిప్ట్‌లు విఫలమైనా కొనసాగుతుంది
-
-### 2.4 సర్వీస్ కాన్ఫిగరేషన్ (41-48)
-
-ఇది మీరు డిప్లాయ్ చేస్తున్న అప్లికేషన్ సర్వీస్‌ను కాన్ఫిగర్ చేస్తుంది.
-
-```yaml title="" linenums="0"
 services:
   api_and_frontend:
     project: ./src
@@ -226,162 +31,110 @@ services:
       remoteBuild: true
 ```
 
-- **లైన్ 42**: "api_and_frontend" అనే సర్వీస్‌ను నిర్వచిస్తుంది
-- **లైన్ 43**: సోర్సు కోడ్ కోసం `./src` డైరెక్టరీని సూచిస్తుంది
-- **లైన్ 44**: ప్రోగ్రామింగ్ భాషగా Pythonని సూచిస్తుంది
-- **లైన్ 45**: హోస్టింగ్ ప్లాట్‌‌ఫార్మ్‌గా Azure Container Apps‌ని ఉపయోగిస్తుంది
-- **లైన్స్ 46-48**: Docker కాన్ఫిగరేషన్
+- `name` AZD ప్రాజెక్ట్‌ను గుర్తిస్తుంది; `metadata.template` టెంప్లేట్ సంస్కరణను నమోదు చేస్తుంది.
+- `requiredVersions.azd` టెంప్లేట్‌కు అవసరమైన కనిష్ఠ వెర్షన్‌ను సూచిస్తుంది; పాత CLIనే కొనసాగించాలనే సిఫార్సు కాదు. ప్రస్తుతం మద్దతు ఉన్న AZD విడుదలను ఉపయోగించండి.
+- `services` అప్లికేషన్ డిప్లాయ్‌మెంట్ లక్ష్యాలను నిర్వచిస్తుంది. ఈ టెంప్లేట్ తన Python API, ఫ్రంట్‌ఎండ్‌లను ఒకే Container Apps సర్వీస్‌గా డిప్లాయ్ చేస్తుంది.
+- `project` దీనికి సంబంధించి ఉంటుంది `azure.yaml`.
+- `remoteBuild` రిమోట్ కంటైనర్ బిల్డ్‌ను అభ్యర్థిస్తుంది. మీ గుర్తింపుకు ఇప్పటికీ అవసరమైన Azure అనుమతులు ఉండాలి.
 
-      - "api_and_frontend" ను ఇమేజ్ పేరుగా ఉపయోగిస్తుంది
-      - Docker ఇమేజ్‌ను స్థానికంగా కాకుండా Azureలో రిమోట్‌గా బిల్డ్ చేస్తుంది
+టెంప్లేట్‌లోని Bicep ఫైళ్లు `infra/`లో, `services` జాబితాలో మాత్రమే కాకుండా, Microsoft Foundry, మోడల్ డిప్లాయ్‌మెంట్‌లు, స్టోరేజ్, ఐచ్ఛిక AI Search వంటి వనరులను ప్రకటిస్తాయి.
 
-### 2.5 పైప్‌లైన్ వేరియబుల్స్ (49-76)
+## 2. లైఫ్‌సైకిల్ హుక్స్‌ను అర్థం చేసుకోండి
 
-ఇవి ఆటోమేషన్ కోసం CI/CD పైప్లైన్‌లలో `azd` ను నడపడానికి ఉపయోగించే వేరియబుల్స్
+పరిశీలించండి `hooks` విభాగాన్ని, దానిలో సూచించిన స్క్రిప్ట్‌లను టెంప్లేట్‌ను అమలు చేయడానికి ముందు పరిశీలించండి. సమీక్షించిన సంస్కరణలో ఇవి ఉన్నాయి:
 
-```yaml title="" linenums="0"
-pipeline:
-  variables:
-    - AZURE_RESOURCE_GROUP
-    - AZURE_AIHUB_NAME
-    - AZURE_AIPROJECT_NAME
-    - AZURE_AISERVICES_NAME
-    - AZURE_SEARCH_SERVICE_NAME
-    - AZURE_APPLICATION_INSIGHTS_NAME
-    - AZURE_CONTAINER_REGISTRY_NAME
-    - AZURE_KEYVAULT_NAME
-    - AZURE_STORAGE_ACCOUNT_NAME
-    - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-    - USE_CONTAINER_REGISTRY
-    - USE_APPLICATION_INSIGHTS
-    - USE_AZURE_AI_SEARCH_SERVICE
-    - AZURE_AI_AGENT_NAME
-    - AZURE_AI_AGENT_ID
-    - AZURE_AI_AGENT_DEPLOYMENT_NAME
-    - AZURE_AI_AGENT_DEPLOYMENT_SKU
-    - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-    - AZURE_AI_AGENT_MODEL_NAME
-    - AZURE_AI_AGENT_MODEL_FORMAT
-    - AZURE_AI_AGENT_MODEL_VERSION
-    - AZURE_AI_EMBED_DEPLOYMENT_NAME
-    - AZURE_AI_EMBED_DEPLOYMENT_SKU
-    - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-    - AZURE_AI_EMBED_MODEL_NAME
-    - AZURE_AI_EMBED_MODEL_FORMAT
-    - AZURE_AI_EMBED_MODEL_VERSION
-    - AZURE_AI_EMBED_DIMENSIONS
-    - AZURE_AI_SEARCH_INDEX_NAME
-    - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-    - AZURE_EXISTING_AIPROJECT_ENDPOINT
-    - AZURE_EXISTING_AGENT_ID
-    - ENABLE_AZURE_MONITOR_TRACING
-    - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-```
+| హుక్ | ఉద్దేశ్యం | ముఖ్యమైన ప్రవర్తన |
+|------|---------|--------------------|
+| `preup` | దీనికి ముందు టెంప్లేట్ ఎన్విరాన్‌మెంట్ ఇన్‌పుట్‌లను ధృవీకరించండి `up` వర్క్‌ఫ్లో | ప్లాట్‌ఫారమ్-నిర్దిష్ట షెల్ స్క్రిప్ట్‌లు విఫలమైతే వర్క్‌ఫ్లోను ఆపగలవు |
+| `postdeploy` | అప్లికేషన్ డిప్లాయ్‌మెంట్ తర్వాత టెంప్లేట్-నిర్దిష్ట సెటప్‌ను అమలు చేయండి | పరిశీలించండి `continueOnError` మరియు స్క్రిప్ట్ అవుట్‌పుట్‌ను చూడండి; డిప్లాయ్‌మెంట్ విజయవంతమైందంటే ప్రతి సెటప్ పని విజయవంతమైందని నిర్ధారణ కాదు |
 
-ఈ సెక్షన్ డిప్లాయ్‌మెంట్ సమయంలో ఉపయోగించే పరిసర వేరియబుల్స్‌ను నిర్వచిస్తుంది, వర్గాలుగా ఏర్పాటుచేసి:
+ఈ సంస్కరణలో **లేదు** పాత `postprovision` / `write_env` హుక్, ఇది మునుపటి వర్క్‌షాప్ మెటీరియల్‌లో చూపబడింది. ఇప్పుడు లేని స్క్రిప్ట్‌లకు హుక్ సూచనలను కాపీ చేయవద్దు.
 
-- **Azure రిసోర్స్ పేర్లు (లైన్స్ 51-60)**:
-      - ప్రధాన Azure సేవ రిసోర్స్ పేర్లు ఉదా., Resource Group, AI Hub, AI Project మొదలైనవి
-- **ఫీచర్ ఫ్లాగ్స్ (లైన్స్ 61-63)**:
-      - నిర్దిష్ట Azure సేవలను ఎనేబుల్/డిసేబుల్ చేయడానికి బూలియన్ వేరియబుల్స్
-- **AI ఏజెంట్ కాన్ఫిగరేషన్ (లైన్స్ 64-71)**:
-      - ప్రధాన AI ఏజెంట్ కోసం పేరు, ID, డిప్లాయ్‌మెంట్ సెట్టింగ్స్, మోడల్ వివరాలు
-- **AI ఎంబెడ్ కాన్ఫిగరేషన్ (లైన్స్ 72-79)**:
-      - వెక్టర్ సెర్చ్ కోసం ఉపయోగించే ఎంబెడ్డింగ్ మోడల్ యొక్క కాన్ఫిగరేషన్
-- **సర్చ్ మరియు మానిటరింగ్ (లైన్స్ 80-84)**:
-      - సర్చ్ ఇండెక్స్ పేరు, ఉన్న రిసోర్స్ IDలు, మరియు మానిటరింగ్/ట్రేసింగ్ సెట్టింగ్స్
+హుక్ కీలు లైఫ్‌సైకిల్ ఈవెంట్‌లను ఎంచుకుంటాయి; `posix` మరియు `windows` ప్లాట్‌ఫారమ్ అమలులను ఎంచుకుంటాయి. `shell`, `run`, `interactive`, అలాగే `continueOnError` అమలును నియంత్రిస్తాయి. ఇవి మీ అనుమతులతో అమలయ్యే స్క్రిప్ట్‌లు కాబట్టి, అప్లికేషన్ కోడ్‌ను సమీక్షించినట్లే వీటినీ సమీక్షించండి.
 
----
+పూర్తి లైఫ్‌సైకిల్ కోసం [AZD హుక్స్ డాక్యుమెంటేషన్‌ను](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) చూడండి.
 
-## 3. పరిసర వేరియబుల్స్‌ను తెలుసుకోండి
-కింది పరిసర వేరియబుల్స్ మీ డిప్లాయ్‌మెంట్ కాన్ఫిగరేషన్ మరియు ప్రవర్తనను నియంత్రిస్తాయి, అవి వారి ప్రాథమిక ఉద్దేశ్యాన్ని ఆధారంగా ఏర్పాటు చేయబడ్డాయి. చాలా వేరియబుల్స్‌కు సాధారణ డీఫాల్ట్స్ ఉంటాయి, కానీ మీరు వాటిని మీ నిర్దిష్ట అవసరాలు లేదా ఉన్న Azure రిసోర్స్‌లకు నమోదుచేసుకోవడానికి అనుసృజించవచ్చు.
+## 3. ఎన్విరాన్‌మెంట్ ఇన్‌పుట్‌లను ఇన్‌ఫ్రాస్ట్రక్చర్ వరకు అనుసరించండి
 
-### 3.1 అవసరమైన వేరియబుల్స్ 
+ప్రారంభించిన నమూనా రిపాజిటరీ నుంచి ఈ ఆదేశాలను అమలు చేయండి:
 
-```bash title="" linenums="0"
-# ప్రధాన Azure కాన్ఫిగరేషన్
-AZURE_ENV_NAME                    # పరిసర పేరు (సంపత్తి పేర్లలో ఉపయోగించబడుతుంది)
-AZURE_LOCATION                    # డిప్లాయ్‌మెంట్ ప్రాంతం
-AZURE_SUBSCRIPTION_ID             # లక్ష్య సబ్‌స్క్రిప్షన్
-AZURE_RESOURCE_GROUP              # రీసోర్స్ గ్రూప్ పేరు
-AZURE_PRINCIPAL_ID                # RBAC కోసం వినియోగదారు ప్రిన్సిపల్
-
-# రీసోర్స్ పేర్లు (సూచించనివ్వబడకపోతే ఆటోగా రూపొందించబడతాయి)
-AZURE_AIHUB_NAME                  # Microsoft Foundry హబ్ పేరు
-AZURE_AIPROJECT_NAME              # AI ప్రాజెక్ట్ పేరు
-AZURE_AISERVICES_NAME             # AI సేవల ఖాతా పేరు
-AZURE_STORAGE_ACCOUNT_NAME        # స్టోరేజ్ ఖాతా పేరు
-AZURE_CONTAINER_REGISTRY_NAME     # కంటైనర్ రిజిస్ట్రీ పేరు
-AZURE_KEYVAULT_NAME               # కీ వాల్ట్ పేరు (ఉపయోగించబడితే)
-```
-
-### 3.2 మోడల్ కాన్ఫిగరేషన్ 
-```bash title="" linenums="0"
-# చాట్ మోడల్ కాన్ఫిగరేషన్
-AZURE_AI_AGENT_MODEL_NAME         # డిఫాల్ట్: gpt-4.1-mini
-AZURE_AI_AGENT_MODEL_FORMAT       # డిఫాల్ట్: OpenAI (లేదా Microsoft)
-AZURE_AI_AGENT_MODEL_VERSION      # డిఫాల్ట్: అందుబాటులో తాజా
-AZURE_AI_AGENT_DEPLOYMENT_NAME    # చాట్ మోడల్ కోసం డిప్లాయ్‌మెంట్ పేరు
-AZURE_AI_AGENT_DEPLOYMENT_SKU     # డిఫాల్ట్: Standard
-AZURE_AI_AGENT_DEPLOYMENT_CAPACITY # డిఫాల్ట్: 80 (వేలలుగా TPM)
-
-# ఎంబెడ్డింగ్ మోడల్ కాన్ఫిగరేషన్
-AZURE_AI_EMBED_MODEL_NAME         # డిఫాల్ట్: text-embedding-3-small
-AZURE_AI_EMBED_MODEL_FORMAT       # డిఫాల్ట్: OpenAI
-AZURE_AI_EMBED_MODEL_VERSION      # డిఫాల్ట్: అందుబాటులో తాజా
-AZURE_AI_EMBED_DEPLOYMENT_NAME    # ఎంబెడ్డింగ్స్ కోసం డిప్లాయ్‌మెంట్ పేరు
-AZURE_AI_EMBED_DEPLOYMENT_SKU     # డిఫాల్ట్: Standard
-AZURE_AI_EMBED_DEPLOYMENT_CAPACITY # డిఫాల్ట్: 50 (వేలలుగా TPM)
-
-# ఏజెంట్ కాన్ఫిగరేషన్
-AZURE_AI_AGENT_NAME               # ఏజెంట్ ప్రదర్శన పేరు
-AZURE_EXISTING_AGENT_ID           # ఇప్పటికే ఉన్న ఏజెంట్‌ను ఉపయోగించండి (ఐచ్చికం)
-```
-
-### 3.3 ఫీచర్ టోగ్గల్
-```bash title="" linenums="0"
-# ఐచ్ఛిక సేవలు
-USE_APPLICATION_INSIGHTS         # డిఫాల్ట్: true
-USE_AZURE_AI_SEARCH_SERVICE      # డిఫాల్ట్: false
-USE_CONTAINER_REGISTRY           # డిఫాల్ట్: true
-
-# మానిటరింగ్ మరియు ట్రేసింగ్
-ENABLE_AZURE_MONITOR_TRACING     # డిఫాల్ట్: false
-AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED # డిఫాల్ట్: false
-
-# శోధన కాన్ఫిగరేషన్
-AZURE_AI_SEARCH_INDEX_NAME       # శోధన సూచిక పేరు
-AZURE_SEARCH_SERVICE_NAME        # శోధన సేవ పేరు
-```
-
-### 3.4 AI ప్రాజెక్ట్ కాన్ఫిగరేషన్ 
-```bash title="" linenums="0"
-# ఉన్న వనరులను ఉపయోగించండి
-AZURE_EXISTING_AIPROJECT_RESOURCE_ID    # ఉన్న AI ప్రాజెక్ట్ యొక్క పూర్తి వనరు ID
-AZURE_EXISTING_AIPROJECT_ENDPOINT       # ఉన్న ప్రాజెక్ట్ యొక్క ఎండ్‌పాయింట్ URL
-```
-
-### 3.5 మీ వేరియబుల్స్‌ని తనిఖీ చేయండి
-
-మీ పరిసర వేరియబుల్స్‌ను వీక్షించడానికి మరియు నిర్వహించడానికి Azure Developer CLIను ఉపయోగించండి:
-
-```bash title="" linenums="0"
-# ప్రస్తుత ఎన్విరాన్‌మెంట్‌కు సంబంధించిన అన్ని పర్యావరణ వేరియబుల్స్‌ను వీక్షించండి
-azd env get-values
-
-# ఒక నిర్దిష్ట పర్యావరణ వేరియబుల్‌ను పొందండి
+```bash
+azd env list
 azd env get-value AZURE_ENV_NAME
-
-# ఒక పర్యావరణ వేరియబుల్‌ను సెట్ చేయండి
-azd env set AZURE_LOCATION eastus
-
-# .env ఫైల్ నుండి బహుళ పర్యావరణ వేరియబుల్స్‌ను సెట్ చేయండి
-azd env set --from-file .env
+azd env get-value AZURE_LOCATION
 ```
+
+పరిశీలించండి `infra/main.parameters.json` టెంప్లేట్ నిజంగా ఏ ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌ను ఉపయోగిస్తుందో తెలుసుకోవడానికి. ఏకపక్ష పేరును సెట్ చేసినంత మాత్రాన `azd env set` Azure వనరు ఆటోమేటిక్‌గా మారదు.
+
+సమీక్షించిన డిఫాల్ట్‌లలో ఇవి ఉన్నాయి:
+
+| ఇన్‌పుట్ | డిఫాల్ట్ / ఉద్దేశ్యం |
+|-------|-------------------|
+| `AZURE_AI_AGENT_MODEL_NAME` | `gpt-5-mini` |
+| `AZURE_AI_AGENT_MODEL_VERSION` | `2025-08-07` |
+| `AZURE_AI_AGENT_DEPLOYMENT_SKU` | `GlobalStandard` |
+| `AZURE_AI_AGENT_DEPLOYMENT_CAPACITY` | `80`; కోటా యూనిట్లు మోడల్, డిప్లాయ్‌మెంట్ రకంపై ఆధారపడి ఉంటాయి |
+| `AZURE_AI_EMBED_MODEL_NAME` | `text-embedding-3-small` |
+| `AZURE_AI_EMBED_DIMENSIONS` | `1536` |
+| `USE_APPLICATION_INSIGHTS` | `true` |
+| `USE_AZURE_AI_SEARCH_SERVICE` | `false` |
+| `ENABLE_AZURE_MONITOR_TRACING` | `false` |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false`; డేటా నిర్వహణను సమీక్షించే వరకు నిలిపి ఉంచండి |
+
+ఇవి నమూనాకు ప్రత్యేకమైన ఇన్‌పుట్‌లు; ప్రపంచవ్యాప్తంగా వర్తించే AZD సెట్టింగ్‌లు కావు. మోడల్‌ను ఎంచుకునే ముందు [మోడల్, ప్రాంతం మద్దతు డాక్యుమెంటేషన్‌ను](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) మరియు మీ సబ్‌స్క్రిప్షన్ కోటాను తనిఖీ చేయండి. ప్రతి కెపాసిటీ యూనిట్‌ను నిమిషానికి 1,000 టోకెన్‌లుగా భావించవద్దు.
+
+వేరే చాట్ మోడల్‌ను ఎంచుకోవడానికి, దానికి అనుకూలమైన **పేరు, వెర్షన్, ఫార్మాట్, SKU, కెపాసిటీని అన్నింటినీ కలిపి అప్‌డేట్ చేయండి**, దీనిలోని మార్గదర్శకాలను అనుసరించి [నమూనాను అనుకూలీకరించడానికి](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md). పేరును మాత్రమే మార్చితే, వెర్షన్ లేదా డిప్లాయ్‌మెంట్ రకం అనుకూలంగా లేకుండా పోవచ్చు.
+
+## 4. ల్యాబ్: ఐచ్ఛిక శోధన, ట్రేసింగ్‌ను ప్రారంభించండి
+
+> [!WARNING]
+> **ఈ సెట్టింగ్‌లు బిల్ చేయబడే వనరులను జోడించవచ్చు**
+
+    Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
+
+```bash
+azd env set USE_AZURE_AI_SEARCH_SERVICE true
+azd env set USE_APPLICATION_INSIGHTS true
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+
+# Inspect the infrastructure changes and any configured preview hooks
+azd provision --preview
+
+# Apply the resource changes and deploy the application
+azd up
+```
+
+ఇన్‌ఫ్రాస్ట్రక్చర్ మార్పులకు ప్రొవిజనింగ్ అవసరం; `azd deploy` మాత్రమే అప్లికేషన్ సర్వీస్‌లను డిప్లాయ్ చేస్తుంది. శోధన ఇండెక్సింగ్, మద్దతు ఉన్న రిట్రీవల్ ఎంపికల కోసం, [AI Search మార్గదర్శకాన్ని](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md)అనుసరించండి. మానిటరింగ్ కోసం, [ఆబ్జర్వబిలిటీ మార్గదర్శకాన్ని](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
+
+వాస్తవ కస్టమర్ డేటాపై ప్రాంప్ట్/ప్రతిస్పందన కంటెంట్ క్యాప్చర్‌ను అవసరమైన సమ్మతి, యాక్సెస్ నియంత్రణలు, నిల్వ విధానం, సున్నిత సమాచార తొలగింపు లేకుండా ప్రారంభించవద్దు.
+
+## ఇప్పటికే ఉన్న వనరులు,/CD
+
+Foundry ప్రాజెక్ట్‌ను మళ్లీ ఉపయోగించడానికి, నమూనాలోని [ఇప్పటికే ఉన్న వనరుల సూచనలను](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources)అనుసరించండి. సెట్టింగ్‌ను `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` మార్చితే డిప్లాయ్‌మెంట్ మార్గం మారుతుంది; ఆ సందర్భంలో టెంప్లేట్ మీ కోసం Application Insights లేదా AI Search‌ను సృష్టించదు. డిపెండెన్సీలు, పాత్ర కేటాయింపులు, మోడల్ డిప్లాయ్‌మెంట్‌లను స్పష్టంగా ధృవీకరించండి.
+
+ఆ `pipeline.variables` విభాగం రూపొందించిన పైప్‌లైన్‌కు పంపే విలువలను నియంత్రిస్తుంది; ఇది సీక్రెట్‌ల నిల్వ స్థలం కాదు, Azure వనరులను సృష్టించదు. యాప్‌లో managed identityని, CI/CD కోసం OIDCని ప్రాధాన్యంగా ఉపయోగించండి. AZD ఎన్విరాన్‌మెంట్ ఫైళ్లు సాదా టెక్స్ట్‌లో ఉంటాయి; వాటిని కమిట్ చేయకూడదు.
+
+AZD విశ్వసనీయంగా, స్థానికంగా సిద్ధం చేసిన dotenv ఫైల్‌ను దిగుమతి చేసుకోవడానికి మద్దతు ఇస్తుంది:
+
+```bash
+azd env set --file .env
+```
+
+దిగుమతి చేయడానికి ముందు ఆ ఫైల్‌ను సమీక్షించండి. సీక్రెట్‌లు ఉన్న ఎన్విరాన్‌మెంట్ ఫైళ్లను షేర్ చేసిన టెర్మినల్‌లలో లేదా CI లాగ్‌లలో ముద్రించవద్దు.
+
+## 6. మీ అవగాహనను తనిఖీ చేసుకోండి
+
+- ఏ `azure.yaml` సర్వీస్ అప్లికేషన్‌ను డిప్లాయ్ చేస్తుంది?
+- మీరు మార్చిన ప్రతి విలువను ఏ ఇన్‌ఫ్రాస్ట్రక్చర్ పారామీటర్ ఉపయోగిస్తుంది?
+- ఏ మార్పులకు కేవలం డిప్లాయ్‌మెంట్ కాకుండా ప్రొవిజనింగ్ అవసరం?
+- ఎంచుకున్న ప్రాంతం, సబ్‌స్క్రిప్షన్ మోడల్‌కు, కోటాకు మద్దతు ఇస్తున్నాయా?
+- అన్ని సెటప్ హుక్స్ విజయవంతమయ్యాయా, డిప్లాయ్ చేసిన అప్లికేషన్ ప్రవర్తనను మీరు ధృవీకరించగలరా?
+
+దీనికి కొనసాగండి: [టెంప్లేట్‌ను అనుకూలీకరించండి](5-Customize-AI-Template.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**అవగాహన ప్రకటన**:
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించినప్పటికీ, ఆటోమెటెడ్ అనువాదాలలో తప్పులు లేదా లోపాలు ఉండవచ్చునని దయచేసి గమనించండి. దాని మాతృభాషలో ఉన్న మూల పత్రాన్ని అధికారిక మూలంగా పరిగణించాలి. ఆవశ్యకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదం సిఫార్సు చేయబడుతుంది. ఈ అనువాదాన్ని ఉపయోగించడంవలన కలిగే ఏవైనా అవగాహన లోపాలు లేదా తప్పుగా అర్థం చేసుకోవడాల కోసం మేము బాధ్యులు కాదము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

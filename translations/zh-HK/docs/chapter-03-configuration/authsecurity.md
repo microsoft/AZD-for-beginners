@@ -1,191 +1,195 @@
-# 認證模式與受管身份
+# 驗證模式與受控識別
 
-⏱️ <strong>預計時間</strong>：45-60 分鐘 | 💰 <strong>成本影響</strong>：免費（無額外費用） | ⭐ <strong>複雜度</strong>：中階
+⏱️ <strong>預計時間</strong>: 閱讀約需 45–60 分鐘；整合練習請預留額外時間 | 💰 <strong>成本影響</strong>: 識別/RBAC 均免費；已部署的運算、儲存和 Key Vault 資源則會收費 | ⭐ <strong>難度</strong>: 中級
 
-**📚 學習路徑：**
-- ← 上一節：[配置管理](configuration.md) - 管理環境變數與機密
-- 🎯 <strong>你現在的位置</strong>：認證與安全性（受管身份、Key Vault、安全模式）
-- → 下一節：[第一個專案](first-project.md) - 建立你的第一個 AZD 應用程式
+> 審閱基準 `azd 1.37.2` (2026 年 11 月)。本課包含 **示範用整合程式碼片段，並非可完整下載使用的 `secure-app` 範本**. 部署前，請建立所述檔案、提供相符的基礎結構，並取代佔位符。審閱期間沒有佈建任何 Azure 資源。
+
+**📚 學習路徑:**
+- ← 上一課： [組態管理](configuration.md) - 管理環境變數和密碼
+- 🎯 <strong>目前位置</strong>: 驗證與安全性 (受控識別、Key Vault、安全模式)
+- → 下一課： [基礎結構即程式碼](../chapter-04-infrastructure/README.md) - 佈建和部署資源
 - 🏠 [課程首頁](../../README.md)
 
 ---
 
-## 你將學習到什麼
+## 你將學到甚麼
 
-完成本課程後，你將能夠：
-- 了解 Azure 認證模式（金鑰、連接字串、受管身份）
-- 實作 <strong>受管身份</strong> 以實現無密碼認證
-- 使用 **Azure Key Vault** 整合來保護機密
-- 配置 AZD 部署的 **基於角色的存取控制（RBAC）**
-- 在 Container Apps 與 Azure 服務上應用安全最佳實踐
-- 從基於金鑰認證遷移到基於身份的認證
+完成本課後，你將能夠：
+- 了解 Azure 驗證模式 (金鑰、連接字串、受控識別)
+- 實作 <strong>受控識別</strong> 以實現無密碼驗證
+- 使用 **Azure Key Vault** 整合來保護密碼
+- 為 AZD 部署設定 **角色型存取控制 (RBAC)** 設定
+- 在 Container Apps 和 Azure 服務中套用安全性最佳做法
+- 從以金鑰為基礎的驗證遷移至以識別為基礎的驗證
 
-## 為什麼受管身份重要
+## 受控識別為何重要
 
-### 問題：傳統認證
+### 問題：傳統驗證方式
 
-**受管身份之前：**
+**使用受控識別之前:**
 ```javascript
-// ❌ 安全風險：代碼中硬編碼的機密資訊
+// ❌ SECURITY RISK: Hardcoded secrets in code
 const connectionString = "Server=mydb.database.windows.net;User=admin;Password=P@ssw0rd123";
 const storageKey = "xK7mN9pQ2wR5tY8uI0oP3aS6dF1gH4jK...";
 const cosmosKey = "C2x7B9n4M1p8Q5w3E6r0T2y5U8i1O4p7...";
 ```
 
-**問題：**
-- 🔴 程式碼、配置檔、環境變數中暴露機密
-- 🔴 憑證輪替需要修改程式碼並重新部署
-- 🔴 審計困難——誰在什麼時候存取了什麼？
-- 🔴 機密散落多處系統，管理複雜
-- 🔴 合規風險——無法通過安全審核
+**問題:**
+- 🔴 <strong>密碼外洩</strong> 出現在程式碼、組態檔和環境變數中
+- 🔴 <strong>輪替認證</strong> 需要修改程式碼並重新部署
+- 🔴 <strong>稽核困難</strong> - 誰在何時存取了甚麼？
+- 🔴 <strong>四散各處</strong> - 密碼散落在多個系統中
+- 🔴 <strong>合規風險</strong> - 未能通過安全性稽核
 
-### 解決方案：受管身份
+### 解決方案：受控識別
 
-**使用受管身份後：**
+**使用受控識別之後:**
 ```javascript
-// ✅ 安全：代碼中沒有秘密
+// ✅ SECURE: No secrets in code
 const credential = new DefaultAzureCredential();
 const client = new BlobServiceClient(
   "https://mystorageaccount.blob.core.windows.net",
-  credential  // Azure 自動處理身份驗證
+  credential  // Azure automatically handles authentication
 );
 ```
 
-**優點：**
-- ✅ 程式碼或配置中無任何機密
-- ✅ 自動輪替—由 Azure 處理
-- ✅ Microsoft Entra ID 日誌完整的審計軌跡
-- ✅ 集中化安全管理—於 Azure 入口網站操作
-- ✅ 符合合規標準
+**優點:**
+- ✅ <strong>零密碼</strong> 程式碼或組態中不含密碼
+- ✅ <strong>自動輪替</strong> - 由 Azure 處理
+- ✅ <strong>完整稽核記錄</strong> 記錄於 Microsoft Entra ID 日誌
+- ✅ <strong>集中式安全管理</strong> - 在 Azure 入口網站中管理
+- ✅ <strong>符合合規要求</strong> - 符合安全標準
 
-<strong>類比</strong>：傳統認證就像攜帶多把實體鑰匙打開不同門。受管身份就像擁有一張只要身份符合就自動授權的安全證件——不會遺失、不需複製或輪替鑰匙。
+<strong>比喻</strong>: 傳統驗證就像隨身帶着多把實體鑰匙，分別用來開不同的門。受控識別則像一張安全通行證，會根據你的身分自動授予存取權；毋須擔心遺失、複製或輪替鑰匙。
 
 ---
 
-## 架構概述
+## 架構概覽
 
-### 使用受管身份的認證流程
+### 使用受控識別的驗證流程
 
 ```mermaid
 sequenceDiagram
-    participant App as 您的應用程式<br/>(容器應用程式)
-    participant MI as 託管身份<br/>(Microsoft Entra ID)
-    participant KV as 密鑰保管庫
-    participant Storage as Azure 儲存體
+    participant App as Your Application<br/>(Container App)
+    participant MI as Managed Identity<br/>(Microsoft Entra ID)
+    participant KV as Key Vault
+    participant Storage as Azure Storage
     participant DB as Azure SQL
     
-    App->>MI: 請求存取權杖<br/>(自動)
-    MI->>MI: 驗證身份<br/>(無需密碼)
-    MI-->>App: 回傳權杖<br/>(有效 1 小時)
+    App->>MI: Request access token<br/>(automatic)
+    MI->>MI: Verify identity<br/>(no password needed)
+    MI-->>App: Return token for requested audience<br/>(lifetime varies)
     
-    App->>KV: 取得祕密<br/>(使用權杖)
-    KV->>KV: 檢查 RBAC 權限
-    KV-->>App: 回傳祕密值
+    App->>KV: Get secret<br/>(using token)
+    KV->>KV: Check RBAC permissions
+    KV-->>App: Return secret value
     
-    App->>Storage: 上傳 Blob<br/>(使用權杖)
-    Storage->>Storage: 檢查 RBAC 權限
-    Storage-->>App: 成功
+    App->>Storage: Upload blob<br/>(using token)
+    Storage->>Storage: Check RBAC permissions
+    Storage-->>App: Success
     
-    App->>DB: 查詢資料<br/>(使用權杖)
-    DB->>DB: 檢查 SQL 權限
-    DB-->>App: 回傳結果
+    App->>DB: Query data<br/>(using token)
+    DB->>DB: Check SQL permissions
+    DB-->>App: Return results
     
-    Note over App,DB: 所有身份驗證無需密碼！
+    Note over App,DB: Request a separate token for each service audience;<br/>SDK credentials handle caching and renewal
 ```
 
-### 受管身份類型
+### 受控識別類型
 
 ```mermaid
 graph TB
-    MI[管理身份]
-    SystemAssigned[系統指派身份]
-    UserAssigned[使用者指派身份]
+    MI[Managed Identity]
+    SystemAssigned[System-Assigned Identity]
+    UserAssigned[User-Assigned Identity]
     
     MI --> SystemAssigned
     MI --> UserAssigned
     
-    SystemAssigned --> SA1[生命週期與資源綁定]
-    SystemAssigned --> SA2[自動建立/刪除]
-    SystemAssigned --> SA3[適合單一資源]
+    SystemAssigned --> SA1[Lifecycle tied to resource]
+    SystemAssigned --> SA2[Automatic creation/deletion]
+    SystemAssigned --> SA3[Best for single resource]
     
-    UserAssigned --> UA1[獨立生命週期]
-    UserAssigned --> UA2[手動建立/刪除]
-    UserAssigned --> UA3[跨資源共用]
+    UserAssigned --> UA1[Independent lifecycle]
+    UserAssigned --> UA2[Manual creation/deletion]
+    UserAssigned --> UA3[Shared across resources]
     
     style SystemAssigned fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style UserAssigned fill:#4CAF50,stroke:#388E3C,stroke-width:2px,color:#fff
 ```
 
-| 功能 | 系統分配 | 使用者分配 |
+| 功能 | 系統指派 | 使用者指派 |
 |---------|----------------|---------------|
-| <strong>生命週期</strong> | 綁定於資源 | 獨立存在 |
-| <strong>建立方式</strong> | 資源自動建立 | 手動建立 |
-| <strong>刪除</strong> | 隨資源一起刪除 | 資源刪除後仍存在 |
-| <strong>共用性</strong> | 僅限單一資源 | 可供多資源使用 |
-| <strong>使用案例</strong> | 簡單場景 | 複雜多資源場景 |
-| **AZD 預設** | ✅ 推薦 | 選用 |
+| <strong>生命週期</strong> | 與資源綁定 | 獨立 |
+| <strong>建立方式</strong> | 隨資源自動建立 | 手動建立 |
+| <strong>刪除方式</strong> | 隨資源一併刪除 | 資源刪除後仍會保留 |
+| <strong>共用方式</strong> | 只供一個資源使用 | 供多個資源使用 |
+| <strong>使用案例</strong> | 簡單情境 | 涉及多個資源的複雜情境 |
+| <strong>範本選擇</strong> | 在基礎結構中定義 | 在基礎結構中定義 |
 
 ---
 
-## 前置需求
+## 先決條件
 
-### 必須工具
+### 所需工具
 
-建議你已從前面課程安裝以下工具：
+你應已在之前的課程中安裝以下工具：
 
 ```bash
-# 驗證 Azure 開發者 CLI
+# Verify Azure Developer CLI
 azd version
-# ✅ 預期：azd 版本 1.0.0 或更高
+# ✅ Expected: azd version 1.0.0 or higher
 
-# 驗證 Azure CLI
+# Verify Azure CLI
 az --version
-# ✅ 預期：azure-cli 2.50.0 或更高
+# ✅ Expected: azure-cli 2.50.0 or higher
 ```
 
 ### Azure 要求
 
-- 有效的 Azure 訂閱
-- 權限：
-  - 建立受管身份
+- 有效的 Azure 訂用帳戶
+- 具備以下權限：
+  - 建立受控識別
   - 指派 RBAC 角色
   - 建立 Key Vault 資源
   - 部署 Container Apps
 
-### 知識基礎
+### 先備知識
 
-建議已學習：
-- [安裝指南](installation.md) - AZD 安裝設定
-- [AZD 基礎](azd-basics.md) - 核心概念
-- [配置管理](configuration.md) - 環境變數管理
+你應已完成：
+- [安裝指南](../chapter-01-foundation/installation.md) - 設定 AZD
+- [AZD 基礎知識](../chapter-01-foundation/azd-basics.md) - 核心概念
+- [組態管理](configuration.md) - 環境變數
 
 ---
 
-## 課程 1：認識認證模式
+## 第 1 課：了解驗證模式
 
-### 模式 1：連接字串（舊式，避免使用）
+### 模式 1：連接字串 (舊有方式 - 避免使用)
 
-**運作方式：**
+**運作方式:**
 ```bash
-# 連接字串包含憑證
+# Connection string contains credentials
 STORAGE_CONNECTION_STRING="DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=xK7mN9pQ2wR5..."
 COSMOS_CONNECTION_STRING="AccountEndpoint=https://myaccount.documents.azure.com:443/;AccountKey=C2x7..."
 SQL_CONNECTION_STRING="Server=myserver.database.windows.net;User=admin;Password=P@ssw0rd..."
 ```
 
-**問題：**
-- ❌ 機密暴露於環境變數
-- ❌ 部署系統中有紀錄
+**問題:**
+- ❌ 密碼會顯示在環境變數中
+- ❌ 會記錄在部署系統中
 - ❌ 難以輪替
-- ❌ 無存取審計
+- ❌ 沒有存取稽核記錄
 
-<strong>建議使用時機</strong>：僅限本地開發，絕不用於生產環境。
+**適用時機:** 目標服務要求使用以金鑰為基礎的驗證時。若服務支援識別驗證，請優先採用；否則，請安全地儲存金鑰並定期輪替，包括在正式環境中。
 
 ---
 
-### 模式 2：Key Vault 參考（較佳）
+### 模式 2：Key Vault 參照 (較佳)
 
-**運作方式：**
+**運作方式:**
+**Bicep 部分程式碼片段:** 所需的保存庫欄位、Container App 識別，以及其 `configuration.secrets` 項目都未有提供。 `secretRef` 會指定一個 Container App 密碼；它本身 <strong>並不是</strong> Key Vault URI。若要使用 Key Vault，請使用 `keyVaultUrl` 和經授權的 `identity`.
+
 ```bicep
 // Store secret in Key Vault
 resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
@@ -204,22 +208,24 @@ env: [
 ]
 ```
 
-**優點：**
-- ✅ 機密安全存於 Key Vault
-- ✅ 集中化機密管理
-- ✅ 輪替無需修改程式碼
+**優點:**
+- ✅ 密碼安全地儲存在 Key Vault
+- ✅ 集中管理密碼
+- ✅ 無須修改程式碼即可輪替
 
-**限制：**
-- ⚠️ 仍需使用金鑰/密碼
-- ⚠️ 需管理 Key Vault 存取權限
+**限制:**
+- ⚠️ 仍然使用金鑰/密碼
+- ⚠️ 需要管理 Key Vault 存取權
 
-<strong>建議使用時機</strong>：作為從連接字串過渡到受管身份的中介步驟。
+**適用時機:** 從連接字串過渡至受控識別的中間步驟。
 
 ---
 
-### 模式 3：受管身份（最佳實踐）
+### 模式 3：受控識別 (最佳做法)
 
-**運作方式：**
+**運作方式:**
+**部分 Bicep 程式碼:** 將識別區塊合併至完整的 Container App，並提供 `storageAccount` 和角色定義。角色指派亦需要確定性的 `name`.
+
 ```bicep
 // Enable managed identity
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -231,17 +237,19 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 
 // Grant permissions
 resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storageAccount.id, containerApp.id, storageBlobDataContributorRole)
   scope: storageAccount
   properties: {
     roleDefinitionId: storageBlobDataContributorRole
     principalId: containerApp.identity.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 ```
 
-**應用程式程式碼：**
+**應用程式程式碼:**
 ```javascript
-// 唔使秘密！
+// No secrets needed!
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
 
@@ -252,33 +260,33 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-**優點：**
-- ✅ 程式碼/配置內無任何機密
-- ✅ 自動輪替憑證
-- ✅ 完整審計軌跡
-- ✅ 基於 RBAC 的權限控管
+**優點:**
+- ✅ 程式碼中零密碼/組態
+- ✅ 自動輪替認證
+- ✅ 完整稽核記錄
+- ✅ 以 RBAC 為基礎的權限
 - ✅ 符合合規要求
 
-<strong>建議使用時機</strong>：所有生產應用程式皆應使用。
+**適用時機:** 建議用於在 Azure 上執行、並存取支援 Microsoft Entra 驗證服務的應用程式。
 
 ---
 
-### 模式 4：服務主體（CI/CD 與自動化）
+### 模式 4：服務主體 (CI/CD 與自動化)
 
-受管身份是 Azure 內部資源運行的黃金標準。但對於在 **Azure 之外** 運行的程式碼—比如在建置代理上的 CI/CD 管線，或無法使用互動式登入的筆記本電腦腳本，則需要用到 <strong>服務主體</strong>：一種非人類身份，擁有自己的憑證，可用於自動化流程登入。
+受控識別是最佳做法 *適用於在 Azure 內執行的資源*. 但如果程式在 **Azure** 之外執行，例如建置代理程式上的 CI/CD 管道，或無法使用互動式登入的手提電腦指令碼，該怎麼辦？這時就需要 <strong>服務主體</strong> 這是一種非人員識別，擁有自己的認證，供自動化程序用來登入。
 
-**運作方式：**
+**運作方式:**
 
-建立針對資源群組的服務主體（最小權限）：
+建立一個範圍限定至資源群組的服務主體 (最低權限):
 
 ```bash
 az ad sp create-for-rbac \
   --name "myapp-cicd" \
   --role contributor \
-  --scopes /subscriptions/<sub-id>/resourceGroups/<rg-name>
+  --scopes "/subscriptions/<sub-id>/resourceGroups/<rg-name>"
 ```
 
-會列印出 client ID、client secret 和租戶 ID。azd 可用它們非互動式登入：
+這會輸出用戶端識別碼、用戶端密碼和租用戶識別碼。azd 可以使用這些資料進行非互動式登入：
 
 ```bash
 azd auth login \
@@ -287,7 +295,7 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-**優先使用聯邦認證（OIDC）取代機密。** 不用長期有效的 client secret，而設置聯邦認證，令管道交換短期令牌——避免機密洩漏或必須輪替：
+**優先使用聯合認證 (OIDC) 而非密碼.** 不要使用長期有效的用戶端密碼；請設定聯合認證，讓管道交換短效權杖，從而避免密碼外洩或需要輪替：
 
 ```bash
 azd auth login \
@@ -296,31 +304,31 @@ azd auth login \
   --tenant-id "<tenant>"
 ```
 
-> `azd pipeline config` 會自動幫你設定。參考第 [8 章](../chapter-08-production/production-ai-practices.md) CI/CD 實作範例。
+> `azd pipeline config` 會自動為你完成設定。請參閱 CI/中的 CD 操作指南 [第 8 章](../chapter-08-production/production-ai-practices.md).
 
-**優點：**
-- ✅ 適用於 Azure 之外（建置代理、內部部署、其他雲端）
-- ✅ 可限制在單一資源群組及角色
-- ✅ 聯邦（OIDC）版本不需儲存機密
+**優點:**
+- ✅ 可在 Azure 以外使用 (建置代理程式、本地部署環境、其他雲端)
+- ✅ 可透過一個角色，將範圍限定至單一資源群組
+- ✅ 聯合 (OIDC) 變體無須儲存密碼
 
-**缺點：**
-- ⚠️ 基於機密版本需妥善存放與輪替
-- ⚠️ 洩漏機密將授予服務主體所有權限，務必將權限及作用範圍控制在最低
+**取捨:**
+- ⚠️ 以密碼為基礎的變體需要妥善儲存和輪替
+- ⚠️ 一旦密碼外洩，攻擊者便可執行該 SP 有權執行的操作，因此請將範圍收緊
 
-<strong>建議使用時機</strong>：用於無法使用受管身份的 CI/CD 管線與自動化。總是優先選擇 **聯邦/OIDC** 版本，而若工作負載於 Azure 內建議使用受管身份。
+**適用時機:** CI/CD 管道和無法使用受控識別的自動化程序。請務必優先選用 **聯合/OIDC** 變體，而非用戶端密碼；若工作負載在 Azure 內執行，則應優先使用受控識別。
 
-**安全存放憑證建議：**
-- 請勿在程式碼中提交機密，使用管線的機密存儲（GitHub Actions secrets、Azure DevOps 變數群組 / Key Vault）
-- 將服務主體角色及資源群組權限限定在最低範圍
-- 設置到期時間並定期輪替，或使用 OIDC 完全消除密碼需求
+**安全地儲存認證:**
+- 絕不要提交密碼，請使用管道的密碼儲存區 (GitHub Actions 密碼、Azure DevOps 變數群組 / Key Vault).
+- 將 SP 的範圍限定至所需的最小角色和資源群組。
+- 設定到期日並輪替，或使用 OIDC 完全移除密碼。
 
 ---
 
-## 課程 2：使用 AZD 實作受管身份
+## 第 2 課：使用 AZD 實作受控識別
 
-### 實作步驟
+### 逐步實作
 
-建立一個安全的 Container App，使用受管身份存取 Azure Storage 和 Key Vault。
+以下程式碼片段示範如何在 Container App 專案中整合受控識別。這些內容 <strong>並非可複製後直接執行的入門範本</strong>: 此處未有完整提供 Storage 模組、受控環境/登錄基礎結構、Dockerfile 和參數檔。請從可正常運作的 Container Apps 範本開始，合併這些模式，並保留其登錄組態和服務標籤。
 
 ### 專案結構
 
@@ -341,7 +349,7 @@ secure-app/
     └── Dockerfile
 ```
 
-### 1. 配置 AZD（azure.yaml）
+### 1. 設定 AZD (azure.yaml)
 
 ```yaml
 name: secure-app
@@ -354,18 +362,20 @@ services:
     language: js
     host: containerapp
 
-# Enable managed identity (AZD handles this automatically)
+# Managed identity must be enabled in the infrastructure, not by this YAML.
 ```
 
-### 2. 基礎設施：啟用受管身份
+### 2. 基礎結構：啟用受控識別
 
-**檔案：`infra/main.bicep`**
+**檔案： `infra/main.bicep`**
 
 ```bicep
 targetScope = 'subscription'
 
 param environmentName string
 param location string = 'eastus'
+param containerAppsEnvironmentId string
+param containerImage string
 
 var tags = { 'azd-env-name': environmentName }
 
@@ -408,6 +418,8 @@ module containerApp './app/container-app.bicep' = {
     tags: tags
     storageAccountName: storage.outputs.name
     keyVaultName: keyVault.outputs.name
+    containerAppsEnvironmentId: containerAppsEnvironmentId
+    containerImage: containerImage
   }
 }
 
@@ -418,7 +430,8 @@ module storageRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'  // Storage Blob Data Contributor
-    targetResourceId: storage.outputs.id
+    targetResourceType: 'storage'
+    targetResourceName: storage.outputs.name
   }
 }
 
@@ -429,7 +442,8 @@ module kvRoleAssignment './core/role-assignment.bicep' = {
   params: {
     principalId: containerApp.outputs.identityPrincipalId
     roleDefinitionId: '4633458b-17de-408a-b874-0445c86b69e6'  // Key Vault Secrets User
-    targetResourceId: keyVault.outputs.id
+    targetResourceType: 'keyvault'
+    targetResourceName: keyVault.outputs.name
   }
 }
 
@@ -439,9 +453,9 @@ output AZURE_KEY_VAULT_NAME string = keyVault.outputs.name
 output APP_URL string = containerApp.outputs.url
 ```
 
-### 3. 使用系統分配身份的 Container App
+### 3. 使用系統指派識別的 Container App
 
-**檔案：`infra/app/container-app.bicep`**
+**檔案： `infra/app/container-app.bicep`**
 
 ```bicep
 param name string
@@ -449,15 +463,18 @@ param location string
 param tags object = {}
 param storageAccountName string
 param keyVaultName string
+param containerAppsEnvironmentId string
+param containerImage string
 
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
   name: name
   location: location
-  tags: tags
+  tags: union(tags, { 'azd-service-name': 'api' })
   identity: {
     type: 'SystemAssigned'  // 🔑 Enable managed identity
   }
   properties: {
+    managedEnvironmentId: containerAppsEnvironmentId
     configuration: {
       ingress: {
         external: true
@@ -468,7 +485,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
       containers: [
         {
           name: 'api'
-          image: 'myregistry.azurecr.io/api:latest'
+          image: containerImage // Must exist; configure registry credentials for private images
           resources: {
             cpu: json('0.5')
             memory: '1Gi'
@@ -498,16 +515,26 @@ output url string = 'https://${containerApp.properties.configuration.ingress.fqd
 
 ### 4. RBAC 角色指派模組
 
-**檔案：`infra/core/role-assignment.bicep`**
+**檔案： `infra/core/role-assignment.bicep`**
 
 ```bicep
 param principalId string
 param roleDefinitionId string  // Azure built-in role ID
-param targetResourceId string
+@allowed(['storage', 'keyvault'])
+param targetResourceType string
+param targetResourceName string
 
-resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(principalId, roleDefinitionId, targetResourceId)
-  scope: resourceId('Microsoft.Resources/resourceGroups', resourceGroup().name)
+// Typed existing resources give Bicep a valid resource scope, not a string ID.
+resource storageTarget 'Microsoft.Storage/storageAccounts@2023-01-01' existing = {
+  name: targetResourceName
+}
+resource vaultTarget 'Microsoft.KeyVault/vaults@2023-02-01' existing = {
+  name: targetResourceName
+}
+
+resource storageAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'storage') {
+  name: guid(storageTarget.id, principalId, roleDefinitionId)
+  scope: storageTarget
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
     principalId: principalId
@@ -515,12 +542,22 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-output id string = roleAssignment.id
+resource vaultAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (targetResourceType == 'keyvault') {
+  name: guid(vaultTarget.id, principalId, roleDefinitionId)
+  scope: vaultTarget
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleDefinitionId)
+    principalId: principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+// This module assigns at the target resource scope, not the whole resource group.
 ```
 
-### 5. 受管身份應用程式程式碼
+### 5. 使用受控識別的應用程式程式碼
 
-**檔案：`src/app.js`**
+**檔案： `src/app.js`**
 
 ```javascript
 const express = require('express');
@@ -531,29 +568,29 @@ const { SecretClient } = require('@azure/keyvault-secrets');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 🔑 初始化憑證（自動支援受管身份）
+// 🔑 Initialize credential (works automatically with managed identity)
 const credential = new DefaultAzureCredential();
 
-// Azure 儲存配置
+// Azure Storage setup
 const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
 const blobServiceClient = new BlobServiceClient(
   `https://${storageAccountName}.blob.core.windows.net`,
-  credential  // 無需密鑰！
+  credential  // No keys needed!
 );
 
-// Key Vault 配置
+// Key Vault setup
 const keyVaultName = process.env.AZURE_KEY_VAULT_NAME;
 const secretClient = new SecretClient(
   `https://${keyVaultName}.vault.azure.net`,
-  credential  // 無需密鑰！
+  credential  // No keys needed!
 );
 
-// 健康檢查
+// Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'healthy', authentication: 'managed-identity' });
 });
 
-// 上傳檔案至 Blob 儲存
+// Upload file to blob storage
 app.post('/upload', async (req, res) => {
   try {
     const containerClient = blobServiceClient.getContainerClient('uploads');
@@ -562,7 +599,8 @@ app.post('/upload', async (req, res) => {
     const blobName = `file-${Date.now()}.txt`;
     const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     
-    await blockBlobClient.upload('Hello from managed identity!', 30);
+    const content = 'Hello from managed identity!';
+    await blockBlobClient.upload(content, Buffer.byteLength(content));
     
     res.json({
       success: true,
@@ -575,7 +613,7 @@ app.post('/upload', async (req, res) => {
   }
 });
 
-// 從 Key Vault 獲取機密
+// Get secret from Key Vault
 app.get('/secret/:name', async (req, res) => {
   try {
     const secretName = req.params.name;
@@ -583,7 +621,7 @@ app.get('/secret/:name', async (req, res) => {
     
     res.json({
       name: secretName,
-      value: secret.value,
+      retrieved: secret.value !== undefined, // Never return the secret value to callers
       message: 'Secret retrieved using managed identity!'
     });
   } catch (error) {
@@ -592,7 +630,7 @@ app.get('/secret/:name', async (req, res) => {
   }
 });
 
-// 列出 Blob 容器（展示讀取權限）
+// List blob containers (demonstrates read access)
 app.get('/containers', async (req, res) => {
   try {
     const containers = [];
@@ -617,7 +655,7 @@ app.listen(PORT, () => {
 });
 ```
 
-**檔案：`src/package.json`**
+**檔案： `src/package.json`**
 
 ```json
 {
@@ -635,23 +673,25 @@ app.listen(PORT, () => {
 }
 ```
 
-### 6. 部署與測試
+### 6. 部署及測試
+
+只有在 <strong>完成</strong> 缺少的基礎結構、Dockerfile 和相符的 `main.parameters.json` 之後，才可在自己的專案中執行這些命令。使用 `azd auth login`登入 azd；稍後進行 Azure CLI 檢查時，請另外使用 `az login` 登入。這些端點僅供示範用途，公開使用前必須設定適當的存取控制。
 
 ```bash
-# 初始化 AZD 環境
+# Initialize AZD environment
 azd init
 
-# 部署基礎設施及應用程式
+# Deploy infrastructure and application
 azd up
 
-# 獲取應用程式 URL
-APP_URL=$(azd env get-values | grep APP_URL | cut -d '=' -f2 | tr -d '"')
+# Get the app URL
+APP_URL=$(azd env get-value APP_URL)
 
-# 測試健康檢查
+# Test health check
 curl $APP_URL/health
 ```
 
-**✅ 預期輸出：**
+**✅ 預期輸出:**
 ```json
 {
   "status": "healthy",
@@ -659,12 +699,12 @@ curl $APP_URL/health
 }
 ```
 
-**測試 blob 上傳：**
+**測試 Blob 上載:**
 ```bash
 curl -X POST $APP_URL/upload
 ```
 
-**✅ 預期輸出：**
+**✅ 預期輸出:**
 ```json
 {
   "success": true,
@@ -673,12 +713,12 @@ curl -X POST $APP_URL/upload
 }
 ```
 
-**測試容器列表：**
+**測試容器清單:**
 ```bash
 curl $APP_URL/containers
 ```
 
-**✅ 預期輸出：**
+**✅ 預期輸出:**
 ```json
 {
   "containers": ["uploads"],
@@ -691,30 +731,32 @@ curl $APP_URL/containers
 
 ## 常用 Azure RBAC 角色
 
-### 受管身份用內建角色 ID
+### 受控識別的內建角色識別碼
 
-| 服務 | 角色名稱 | 角色 ID | 權限描述 |
+| 服務 | 角色名稱 | 角色識別碼 | 權限 |
 |---------|-----------|---------|-------------|
-| **Storage** | Storage Blob Data Reader | `2a2b9908-6b94-4a3d-8e5a-a7d8f8cc8a12` | 讀取 blob 與容器 |
-| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | 讀寫刪除 blob |
-| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | 讀寫刪除佇列訊息 |
-| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | 讀取機密 |
-| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | 讀寫刪除機密 |
+| **Storage** | Storage Blob Data Reader | `2a2b9908-6ea1-4ae2-8e65-a410df84e7d1` | 讀取 Blob 和容器 |
+| **Storage** | Storage Blob Data Contributor | `ba92f5b4-2d11-453d-a403-e96b0029c9fe` | 讀取、寫入和刪除 Blob |
+| **Storage** | Storage Queue Data Contributor | `974c5e8b-45b9-4653-ba55-5f855dd0fb88` | 讀取、寫入和刪除佇列/訊息 |
+| **Key Vault** | Key Vault Secrets User | `4633458b-17de-408a-b874-0445c86b69e6` | 讀取密碼 |
+| **Key Vault** | Key Vault Secrets Officer | `b86a8fe4-44ce-4948-aee5-eccb2c155cd7` | 讀取、寫入和刪除密碼 |
 | **Cosmos DB** | Cosmos DB Built-in Data Reader | `00000000-0000-0000-0000-000000000001` | 讀取 Cosmos DB 資料 |
-| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | 讀寫 Cosmos DB 資料 |
-| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | 管理 SQL 資料庫 |
-| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | 發送、接收與管理訊息 |
+| **Cosmos DB** | Cosmos DB Built-in Data Contributor | `00000000-0000-0000-0000-000000000002` | 讀取和寫入 Cosmos DB 資料 |
+| **SQL Database** | SQL DB Contributor | `9b7fa17d-e63e-47b0-bb0a-15c516ac86ec` | 管理資料庫資源；不會授予 SQL 資料存取權 |
+| **Service Bus** | Azure Service Bus Data Owner | `090c5cfd-751d-490a-894a-3ce6f1109419` | 傳送、接收和管理訊息 |
 
-### 如何查詢角色 ID
+### 如何尋找角色識別碼
+
+以上兩個 Cosmos DB for NoSQL 識別碼屬於 **原生 Cosmos 資料平面角色定義**, 而非 Azure RBAC 訂用帳戶角色識別碼。請使用 `az cosmosdb sql role assignment create` (或 `Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments`)指派，而非使用 `az role assignment create`。SQL 資料存取需要 Entra 資料庫使用者和 SQL 權限。
 
 ```bash
-# 列出所有內建角色
+# List all built-in roles
 az role definition list --query "[].{Name:roleName, ID:name}" --output table
 
-# 搜尋特定角色
+# Search for specific role
 az role definition list --query "[?contains(roleName, 'Storage Blob')].{Name:roleName, ID:name}" --output table
 
-# 取得角色詳情
+# Get role details
 az role definition list --name "Storage Blob Data Contributor"
 ```
 
@@ -722,13 +764,15 @@ az role definition list --name "Storage Blob Data Contributor"
 
 ## 實作練習
 
-### 練習 1：為現有應用啟用受管身份 ⭐⭐（中階）
+**三項練習的整合先決條件:** 自己的專案中須有可正常運作的 Container App 範本、相符的 Bicep 資源、Azure CLI/azd 登入，以及指派所需角色的權限。這些是引導式調整練習，並非可獨立使用的本機入門範本；請將範例資源名稱換成已部署資源的名稱。
 
-<strong>目標</strong>：為既有 Container App 部署添加受管身份
+### 練習 1：為現有應用程式啟用受控識別 ⭐⭐ (中等)
 
-<strong>情境</strong>：你有個 Container App 使用連接字串。將它轉換成使用受管身份。
+<strong>目標</strong>: 在現有 Container App 部署中加入受控識別
 
-<strong>起始狀態</strong>：Container App 配置如下：
+<strong>情境</strong>: 你有一個使用連接字串的 Container App。請將其改為使用受控識別。
+
+<strong>起始狀態</strong>: Container App 使用以下組態：
 
 ```bicep
 // ❌ Current: Using connection string
@@ -740,9 +784,9 @@ env: [
 ]
 ```
 
-<strong>步驟</strong>：
+<strong>步驟</strong>:
 
-1. **在 Bicep 中啟用受管身份：**
+1. **在 Bicep 中啟用受控識別:**
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -754,7 +798,7 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-2. **授予 Storage 存取權：**
+2. **授予 Storage 存取權:**
 
 ```bicep
 // Get storage account reference
@@ -774,9 +818,9 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-3. **更新應用程式程式碼：**
+3. **更新應用程式程式碼:**
 
-**之前（連接字串）：**
+**之前 (連接字串):**
 ```javascript
 const { BlobServiceClient } = require('@azure/storage-blob');
 
@@ -785,7 +829,7 @@ const blobServiceClient = BlobServiceClient.fromConnectionString(
 );
 ```
 
-**之後（受管身份）：**
+**之後 (受控識別):**
 ```javascript
 const { DefaultAzureCredential } = require('@azure/identity');
 const { BlobServiceClient } = require('@azure/storage-blob');
@@ -797,7 +841,7 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
-4. **更新環境變數：**
+4. **更新環境變數:**
 
 ```bicep
 env: [
@@ -809,54 +853,55 @@ env: [
 ]
 ```
 
-5. **部署並測試：**
+5. **部署並測試:**
 
 ```bash
-# 重新部署
+# Redeploy
 azd up
 
-# 測試它是否仍然有效
-curl https://myapp.azurecontainerapps.io/upload
+# Test that it still works
+APP_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+curl --fail -X POST "$APP_URL/upload"
 ```
 
-**✅ 成功標準：**
-- ✅ 應用程式成功部署無錯誤
-- ✅ Storage 操作正常（上傳、列出、下載）
-- ✅ 環境變數中無連接字串
-- ✅ Azure 入口網站「身份」頁籤可見身份
+**✅ 成功準則:**
+- ✅ 應用程式部署成功，沒有錯誤
+- ✅ Storage 操作正常 (上載、列出、下載)
+- ✅ 環境變數中沒有連接字串
+- ✅ 在 Azure 入口網站的「識別」頁面中可看到識別
 
-**驗證：**
+**驗證:**
 
 ```bash
-# 檢查是否啟用管理身份
+# Check managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ 預期: "SystemAssigned"
+# ✅ Expected: "SystemAssigned"
 
-# 檢查角色指派
+# Check role assignment
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv) \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.Storage/storageAccounts/mystorageaccount
-# ✅ 預期: 顯示 "Storage Blob Data Contributor" 角色
+# ✅ Expected: Shows "Storage Blob Data Contributor" role
 ```
 
-<strong>時間</strong>：20-30 分鐘
+<strong>時間</strong>: 20–30 分鐘
 
 ---
 
-### 練習 2：多服務共用使用者分配身份 ⭐⭐⭐（進階）
+### 練習 2：使用使用者指派識別存取多個服務 ⭐⭐⭐ (進階)
 
-<strong>目標</strong>：建立一個可供多個 Container App 共享的使用者分配身份
+<strong>目標</strong>: 建立可供多個 Container Apps 共用的使用者指派識別
 
-<strong>情境</strong>：你有三個微服務都需存取同一個 Storage 帳戶與 Key Vault。
+<strong>情境</strong>: 你有 3 個微服務，都需要存取同一個 Storage 帳戶和 Key Vault。
 
-<strong>步驟</strong>：
+<strong>步驟</strong>:
 
-1. **建立使用者分配身份：**
+1. **建立使用者指派識別:**
 
-**檔案：`infra/core/identity.bicep`**
+**檔案： `infra/core/identity.bicep`**
 
 ```bicep
 param name string
@@ -874,7 +919,7 @@ output principalId string = userAssignedIdentity.properties.principalId
 output clientId string = userAssignedIdentity.properties.clientId
 ```
 
-2. **分配角色給使用者分配身份：**
+2. **將角色指派給使用者指派識別:**
 
 ```bicep
 // In main.bicep
@@ -890,7 +935,7 @@ module userIdentity './core/identity.bicep' = {
 
 // Grant Storage access
 resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'storage-contributor')
+  name: guid(storageAccount.id, environmentName, 'storage-contributor')
   scope: storageAccount
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
@@ -901,7 +946,7 @@ resource storageRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-
 
 // Grant Key Vault access
 resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(userIdentity.outputs.principalId, 'kv-secrets-user')
+  name: guid(keyVault.id, environmentName, 'kv-secrets-user')
   scope: keyVault
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
@@ -911,7 +956,7 @@ resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' =
 }
 ```
 
-3. **指派身份給多個 Container Apps：**
+3. **為多個 Container Apps 指派身分識別：**
 
 ```bicep
 resource apiGateway 'Microsoft.App/containerApps@2023-05-01' = {
@@ -948,18 +993,22 @@ resource orderService 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-4. **應用程式程式碼（所有服務共用同一模式）：**
+4. **應用程式程式碼（所有服務都使用相同模式）：**
 
 ```javascript
-const { DefaultAzureCredential, ManagedIdentityCredential } = require('@azure/identity');
+const { ManagedIdentityCredential } = require('@azure/identity');
+const { BlobServiceClient } = require('@azure/storage-blob');
 
-// 對於使用者指派的身分，請指定用戶端 ID
+// For user-assigned identity, specify the client ID
 const credential = new ManagedIdentityCredential(
-  process.env.AZURE_CLIENT_ID  // 使用者指派身分的用戶端 ID
+  process.env.AZURE_CLIENT_ID  // User-assigned identity client ID
 );
 
-// 或使用 DefaultAzureCredential（自動偵測）
-const credential = new DefaultAzureCredential();
+// Alternative (choose ONE credential declaration):
+// const { DefaultAzureCredential } = require('@azure/identity');
+// const credential = new DefaultAzureCredential({
+//   managedIdentityClientId: process.env.AZURE_CLIENT_ID
+// });
 
 const blobServiceClient = new BlobServiceClient(
   `https://${process.env.STORAGE_ACCOUNT_NAME}.blob.core.windows.net`,
@@ -967,42 +1016,45 @@ const blobServiceClient = new BlobServiceClient(
 );
 ```
 
+在 Bicep 中，將每個 Container App 的執行階段 `AZURE_CLIENT_ID` 設為 `userIdentity.outputs.clientId`，並將 `STORAGE_ACCOUNT_NAME` 設為你的儲存體名稱。僅指派身分識別或執行 `azd env set` 並不會設定這些執行階段值。
+
 5. **部署並驗證：**
 
 ```bash
 azd up
 
-# 測試所有服務是否能夠存取儲存裝置
-curl https://api-gateway.azurecontainerapps.io/upload
-curl https://product-service.azurecontainerapps.io/upload
-curl https://order-service.azurecontainerapps.io/upload
+# Test all services can access storage
+# Replace with the actual ingress URLs reported for your three services
+curl --fail -X POST "$API_GATEWAY_URL/upload"
+curl --fail -X POST "$PRODUCT_SERVICE_URL/upload"
+curl --fail -X POST "$ORDER_SERVICE_URL/upload"
 ```
 
-**✅ 成功標準：**
-- ✅ 一個身份供三個服務共用
-- ✅ 所有服務均能存取 Storage 和 Key Vault
-- ✅ 刪除某服務後身份仍存續
-- ✅ 集中化權限管理
+**✅ 成功準則：**
+- ✅ 一個身分識別由 3 個服務共用
+- ✅ 所有服務都可以存取 Storage 和 Key Vault
+- ✅ 即使刪除一個服務，身分識別仍會保留
+- ✅ 集中管理權限
 
-**使用者分配身份優點：**
-- 單一身份容易管理
-- 服務間權限保持一致
-- 可存活於服務刪除後
-- 適合複雜架構
+**使用者指派身分識別的優點：**
+- 只需管理一個身分識別
+- 各服務的權限一致
+- 刪除服務後仍會保留
+- 更適合複雜架構
 
-<strong>時間</strong>：30-40 分鐘
+<strong>所需時間</strong>：30-40 分鐘
 
 ---
 
-### 練習 3：實作 Key Vault 機密輪替 ⭐⭐⭐（進階）
+### 練習 3：實作 Key Vault 密碼輪替 ⭐⭐⭐（進階）
 
-<strong>目標</strong>：將第三方 API 金鑰存入 Key Vault 並使用受管身份存取
+<strong>目標</strong>：將第三方 API 金鑰儲存在 Key Vault，並使用受控身分識別存取
 
-<strong>情境</strong>：你的應用需呼叫需要 API 金鑰的外部 API（OpenAI、Stripe、SendGrid）。
+<strong>情境</strong>：你的應用程式需要呼叫需要 API 金鑰的外部 API（OpenAI、Stripe、SendGrid）。
 
 <strong>步驟</strong>：
 
-1. **建立帶有 RBAC 的 Key Vault：**
+1. **建立使用 RBAC 的 Key Vault：**
 
 **檔案：`infra/core/keyvault.bicep`**
 
@@ -1033,13 +1085,13 @@ output name string = keyVault.name
 output uri string = keyVault.properties.vaultUri
 ```
 
-2. **在 Key Vault 儲存機密：**
+2. **在 Key Vault 儲存密碼：**
 
 ```bash
-# 獲取 Key Vault 名稱
-KV_NAME=$(azd env get-values | grep AZURE_KEY_VAULT_NAME | cut -d '=' -f2 | tr -d '"')
+# Get Key Vault name
+KV_NAME=$(azd env get-value AZURE_KEY_VAULT_NAME)
 
-# 儲存第三方 API 密鑰
+# Store third-party API keys
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
@@ -1056,7 +1108,7 @@ az keyvault secret set \
   --value "SG.xxxxxxxxxxxxx"
 ```
 
-3. **應用程式程式碼取用機密：**
+3. **用於擷取密碼的應用程式程式碼：**
 
 **檔案：`src/config.js`**
 
@@ -1075,7 +1127,7 @@ class Config {
   }
 
   async getSecret(secretName) {
-    // 首先檢查快取
+    // Check cache first
     if (this.cache[secretName]) {
       return this.cache[secretName];
     }
@@ -1107,9 +1159,11 @@ class Config {
 module.exports = new Config();
 ```
 
-4. **在應用中使用機密：**
+4. **在應用程式中使用密碼：**
 
 **檔案：`src/app.js`**
+
+此<strong>替換用應用程式片段</strong>需要 `npm install openai`、有效的第三方金鑰、可存取的模型，以及你正在使用的專案中的基礎結構。它會直接呼叫 OpenAI，而非 Azure OpenAI 部署。以下的佔位金鑰無法授權要求。
 
 ```javascript
 const express = require('express');
@@ -1118,7 +1172,7 @@ const { OpenAI } = require('openai');
 
 const app = express();
 
-// 使用來自金鑰保管庫的金鑰初始化 OpenAI
+// Initialize OpenAI with key from Key Vault
 let openaiClient;
 
 async function initializeServices() {
@@ -1126,9 +1180,6 @@ async function initializeServices() {
   openaiClient = new OpenAI({ apiKey: openaiKey });
   console.log('✅ Services initialized with secrets from Key Vault');
 }
-
-// 在啟動時調用
-initializeServices().catch(console.error);
 
 app.post('/chat', async (req, res) => {
   try {
@@ -1146,8 +1197,12 @@ app.post('/chat', async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log('Secure API with Key Vault integration running');
+// Start listening only after initialization succeeds.
+initializeServices().then(() => {
+  app.listen(3000, () => console.log('Key Vault demo running'));
+}).catch(error => {
+  console.error('Initialization failed:', error.message);
+  process.exitCode = 1;
 });
 ```
 
@@ -1156,61 +1211,63 @@ app.listen(3000, () => {
 ```bash
 azd up
 
-# 測試 API 密鑰是否有效
+# Test that API keys work
 curl -X POST https://myapp.azurecontainerapps.io/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Hello AI"}'
 ```
 
-**✅ 成功標準：**
-- ✅ 代碼或環境變數中無 API 金鑰
-- ✅ 應用程式從 Key Vault 取得金鑰
-- ✅ 第三方 API 運作正常
-- ✅ 可在不更改代碼的情況下旋轉金鑰
+**✅ 成功準則：**
+- ✅ 程式碼或環境變數中沒有 API 金鑰
+- ✅ 應用程式會從 Key Vault 擷取金鑰
+- ✅ 第三方 API 正常運作
+- ✅ 無需變更程式碼即可輪替金鑰
 
-**旋轉機密:**
+**輪替密碼：**
 
 ```bash
-# 更新 Key Vault 中的密碼
+# Update secret in Key Vault
 az keyvault secret set \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
   --value "sk-proj-NEW_KEY_HERE"
 
-# 重啟應用程式以使用新金鑰
+# Find the active revision name, then restart it to clear the in-process cache
+az containerapp revision list --name myapp --resource-group rg-myapp --output table
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
-<strong>時間</strong>: 25-35 分鐘
+<strong>所需時間</strong>：25-35 分鐘
 
 ---
 
-## 知識檢查點
+## 知識檢核
 
-### 1. 認證模式 ✓
+### 1. 驗證模式 ✓
 
-測試您的理解：
+測試你是否理解：
 
-- [ ] **Q1**: 三種主要的認證模式是什麼？
-  - **A**: 連接字串（舊有）、Key Vault 參考（過渡）、託管身份（最佳）
+- [ ] **Q1**：三種主要的驗證模式是甚麼？
+  - **A**：連接字串（舊有方式）、Key Vault 參考（過渡方式）、受控身分識別（最佳方式）
 
-- [ ] **Q2**: 為什麼託管身份比連接字串更好？
-  - **A**: 代碼中無秘密資料、自動旋轉、完整稽核軌跡、RBAC 權限控制
+- [ ] **Q2**：為甚麼受控身分識別比連接字串好？
+  - **A**：程式碼中沒有密碼、自動輪替、完整稽核記錄、RBAC 權限
 
-- [ ] **Q3**: 何時使用使用者指派身份而非系統指派身份？
-  - **A**: 當要跨多個資源共用身份或身份生命週期獨立於資源生命週期時使用
+- [ ] **Q3**：甚麼情況下會使用使用者指派身分識別，而非系統指派身分識別？
+  - **A**：當多個資源需要共用身分識別，或身分識別生命週期獨立於資源生命週期時
 
-**實作驗證:**
+**實作驗證：**
 ```bash
-# 檢查你的應用程式使用甚麼類型的身份
+# Check what type of identity your app uses
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
 
-# 列出該身份的所有角色指派
+# List all role assignments for the identity
 az role assignment list \
   --assignee $(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 ```
@@ -1219,23 +1276,23 @@ az role assignment list \
 
 ### 2. RBAC 和權限 ✓
 
-測試您的理解：
+測試你是否理解：
 
-- [ ] **Q1**: 「Storage Blob Data Contributor」的角色 ID 是什麼？
-  - **A**: `ba92f5b4-2d11-453d-a403-e96b0029c9fe`
+- [ ] **Q1**：「Storage Blob Data Contributor」的角色 ID 是甚麼？
+  - **A**：`ba92f5b4-2d11-453d-a403-e96b0029c9fe`
 
-- [ ] **Q2**: 「Key Vault Secrets User」提供什麼權限？
-  - **A**: 只讀存取機密（無法建立、更新或刪除）
+- [ ] **Q2**：「Key Vault Secrets User」提供甚麼權限？
+  - **A**：唯讀存取密碼（無法建立、更新或刪除）
 
-- [ ] **Q3**: 如何授予 Container App 存取 Azure SQL？
-  - **A**: 指派「SQL DB Contributor」角色或為 SQL 設定 Microsoft Entra ID 認證
+- [ ] **Q3**：如何授予 Container App 存取 Azure SQL 的權限？
+  - **A**：設定 Microsoft Entra 驗證，將身分識別建立為資料庫使用者，並授予所需的 SQL 權限。「SQL DB Contributor」只負責管理 Azure 資源；它不會授權查詢。
 
-**實作驗證:**
+**實作驗證：**
 ```bash
-# 尋找特定角色
+# Find specific role
 az role definition list --name "Storage Blob Data Contributor"
 
-# 檢查分配給您身份的角色
+# Check what roles are assigned to your identity
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID --output table
 ```
@@ -1244,105 +1301,110 @@ az role assignment list --assignee $PRINCIPAL_ID --output table
 
 ### 3. Key Vault 整合 ✓
 
-測試您的理解：
+測試你是否理解：
 
-- [ ] **Q1**: 如何啟用 Key Vault 的 RBAC，而非存取政策？
-  - **A**: 在 Bicep 中設定 `enableRbacAuthorization: true`
+- [ ] **Q1**：如何為 Key Vault 啟用 RBAC，而非使用存取原則？
+  - **A**：在 Bicep 中設定 `enableRbacAuthorization: true`
 
-- [ ] **Q2**: 哪個 Azure SDK 程式庫處理託管身份認證？
-  - **A**: `@azure/identity` 中的 `DefaultAzureCredential` 類別
+- [ ] **Q2**：哪個 Azure SDK 程式庫負責處理受控身分識別驗證？
+  - **A**：`@azure/identity`，搭配 `DefaultAzureCredential` 類別
 
-- [ ] **Q3**: Key Vault 機密在快取中會保留多久？
-  - **A**: 視應用程式而定；自行實作快取策略
+- [ ] **Q3**：Key Vault 密碼會在快取中保留多久？
+  - **A**：視乎應用程式而定；請自行實作快取策略
 
-**實作驗證:**
+**實作驗證：**
 ```bash
-# 測試金鑰庫訪問
+# Test Key Vault access
 az keyvault secret show \
   --vault-name $KV_NAME \
   --name "OpenAI-ApiKey" \
-  --query "value"
+  --query "{name:name,enabled:attributes.enabled}"
 
-# 檢查是否啟用 RBAC
+# Check RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ 預期：true
+# ✅ Expected: true
 ```
 
 ---
 
-## 安全最佳實務
+## 安全性最佳做法
 
-### ✅ 建議做：
+### ✅ 應該：
 
-1. <strong>生產環境一定要使用託管身份</strong>
+1. <strong>在生產環境中一律使用受控身分識別</strong>
    ```bicep
    identity: {
      type: 'SystemAssigned'
    }
    ```
 
-2. **使用最少權限 RBAC 角色**
-   - 儘可能使用「Reader」角色
-   - 避免除非必要才用「Owner」或「Contributor」
+2. **使用最低權限 RBAC 角色**
+   - 盡可能使用「Reader」角色
+   - 除非必要，否則避免使用「Owner」或「Contributor」
 
-3. **第三方金鑰存放於 Key Vault**
+3. **將第三方金鑰儲存在 Key Vault**
    ```javascript
    const apiKey = await secretClient.getSecret('ThirdPartyApiKey');
    ```
 
-4. <strong>啟用稽核日誌</strong>
+4. <strong>啟用稽核記錄</strong>（部分資源片段；請與你的保存庫和工作區宣告合併）
    ```bicep
-   diagnosticSettings: {
-     logs: [{ category: 'AuditEvent', enabled: true }]
+   resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+     name: 'vault-audit'
+     scope: keyVault
+     properties: {
+       workspaceId: logAnalytics.id
+       logs: [{ category: 'AuditEvent', enabled: true }]
+     }
    }
    ```
 
-5. **開發／測試／生產使用不同身份**
+5. **為開發／預備／生產環境使用不同的身分識別**
    ```bash
    azd env new dev
    azd env new staging
    azd env new prod
    ```
 
-6. <strong>定期旋轉機密</strong>
-   - 在 Key Vault 機密設定到期日
-   - 利用 Azure Functions 自動旋轉
+6. <strong>定期輪替密碼</strong>
+   - 為 Key Vault 密碼設定到期日
+   - 使用 Azure Functions 自動執行輪替
 
-### ❌ 不要：
+### ❌ 不應該：
 
-1. <strong>絕不硬編碼機密</strong>
+1. <strong>絕不將密碼硬編碼</strong>
    ```javascript
-   // ❌ 不好
+   // ❌ BAD
    const apiKey = "sk-proj-xxxxxxxxxxxxx";
    ```
 
-2. <strong>生產環境不要使用連接字串</strong>
+2. <strong>不要在生產環境中使用連接字串</strong>
    ```javascript
-   // ❌ 差勁
+   // ❌ BAD
    BlobServiceClient.fromConnectionString(process.env.STORAGE_CONNECTION_STRING)
    ```
 
 3. <strong>不要授予過多權限</strong>
    ```bicep
    // ❌ BAD - too much access
-   roleDefinitionId: 'Owner'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8e3af657-a8ff-443c-a75c-2fe8c4bcb635')
    
    // ✅ GOOD - least privilege
-   roleDefinitionId: 'Storage Blob Data Reader'
+   roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
    ```
 
-4. <strong>不要記錄機密</strong>
+4. <strong>不要記錄密碼</strong>
    ```javascript
-   // ❌ 不好
+   // ❌ BAD
    console.log('API Key:', apiKey);
    
-   // ✅ 好
+   // ✅ GOOD
    console.log('API Key retrieved successfully');
    ```
 
-5. <strong>不要跨環境共用生產身份</strong>
+5. <strong>不要在不同環境之間共用生產環境身分識別</strong>
    ```bicep
    // ❌ BAD - same identity for dev and prod
    // ✅ GOOD - separate identities per environment
@@ -1352,7 +1414,7 @@ az keyvault show \
 
 ## 疑難排解指南
 
-### 問題：「未授權」訪問 Azure 儲存體
+### 問題：「未獲授權」而無法存取 Azure Storage
 
 **症狀：**
 ```
@@ -1363,18 +1425,18 @@ AuthorizationPermissionMismatch: This request is not authorized to perform this 
 **診斷：**
 
 ```bash
-# 檢查是否啟用管理身份
+# Check if managed identity is enabled
 az containerapp show \
   --name myapp \
   --resource-group rg-myapp \
   --query "identity.type"
-# ✅ 預期: "SystemAssigned" 或 "UserAssigned"
+# ✅ Expected: "SystemAssigned" or "UserAssigned"
 
-# 檢查角色指派
+# Check role assignments
 PRINCIPAL_ID=$(az containerapp show --name myapp --resource-group rg-myapp --query "identity.principalId" -o tsv)
 az role assignment list --assignee $PRINCIPAL_ID
 
-# 預期: 應該見到 "Storage Blob Data Contributor" 或類似角色
+# Expected: Should see "Storage Blob Data Contributor" or similar role
 ```
 
 **解決方案：**
@@ -1388,21 +1450,21 @@ az role assignment create \
   --scope $STORAGE_ID
 ```
 
-2. **等待權限傳播（大約 5-10 分鐘）：**
+2. **等待權限傳播（可能需要 5-10 分鐘）：**
 ```bash
-# 檢查角色指派狀態
+# Check role assignment status
 az role assignment list --assignee $PRINCIPAL_ID --scope $STORAGE_ID
 ```
 
-3. **確認應用程式代碼使用正確的憑證：**
+3. **確認應用程式程式碼使用正確的認證：**
 ```javascript
-// 確保你使用的是 DefaultAzureCredential
+// Make sure you're using DefaultAzureCredential
 const credential = new DefaultAzureCredential();
 ```
 
 ---
 
-### 問題：Key Vault 存取被拒
+### 問題：Key Vault 存取遭拒
 
 **症狀：**
 ```
@@ -1413,13 +1475,13 @@ The user, group or application does not have secrets get permission
 **診斷：**
 
 ```bash
-# 檢查 Key Vault RBAC 是否已啟用
+# Check Key Vault RBAC is enabled
 az keyvault show \
   --name $KV_NAME \
   --query "properties.enableRbacAuthorization"
-# ✅ 預期結果：true
+# ✅ Expected: true
 
-# 檢查角色指派
+# Check role assignments
 az role assignment list \
   --assignee $PRINCIPAL_ID \
   --scope /subscriptions/{sub-id}/resourceGroups/rg-myapp/providers/Microsoft.KeyVault/vaults/$KV_NAME
@@ -1445,7 +1507,7 @@ az role assignment create \
 
 ---
 
-### 問題：DefaultAzureCredential 本地端失敗
+### 問題：DefaultAzureCredential 在本機失敗
 
 **症狀：**
 ```
@@ -1456,10 +1518,10 @@ CredentialUnavailableError: No credential available
 **診斷：**
 
 ```bash
-# 檢查你是否已登入
+# Check if you're logged in
 az account show
 
-# 檢查 Azure CLI 認證
+# Check Azure CLI authentication
 az ad signed-in-user show
 ```
 
@@ -1470,23 +1532,23 @@ az ad signed-in-user show
 az login
 ```
 
-2. **設定 Azure 訂閱：**
+2. **設定 Azure 訂用帳戶：**
 ```bash
 az account set --subscription "Your Subscription Name"
 ```
 
-3. **本地開發使用環境變數：**
+3. **在本機開發時，使用環境變數：**
 ```bash
 export AZURE_TENANT_ID="your-tenant-id"
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 ```
 
-4. **或本地使用不同憑證：**
+4. **或者在本機使用不同的認證：**
 ```javascript
 const { DefaultAzureCredential, AzureCliCredential } = require('@azure/identity');
 
-// 本地開發使用 AzureCliCredential
+// Use AzureCliCredential for local dev
 const credential = process.env.NODE_ENV === 'production' 
   ? new DefaultAzureCredential()
   : new AzureCliCredential();
@@ -1494,65 +1556,60 @@ const credential = process.env.NODE_ENV === 'production'
 
 ---
 
-### 問題：角色指派傳播過久
+### 問題：角色指派需要很長時間才能傳播
 
 **症狀：**
 - 角色已成功指派
-- 仍然出現 403 錯誤
-- 存取狀況間歇性（有時可用，有時不可）
+- 仍然收到 403 錯誤
+- 間歇性存取（有時正常，有時失敗）
 
-**解釋：**
-Azure RBAC 變更可能需 5-10 分鐘才能全域傳播。
+**說明：**
+Azure RBAC 變更可能需要 5-10 分鐘才會在全球傳播。
 
 **解決方案：**
 
 ```bash
-# 等待並重試
+# Wait and retry
 echo "Waiting for RBAC propagation..."
-sleep 300  # 等待 5 分鐘
+sleep 300  # Wait 5 minutes
 
-# 測試存取
-curl https://myapp.azurecontainerapps.io/upload
+# Test access
+curl --fail -X POST "$APP_URL/upload"
 
-# 如仍然失敗，重新啟動應用程式
+# If still failing, restart the app
 az containerapp revision restart \
   --name myapp \
-  --resource-group rg-myapp
+  --resource-group rg-myapp \
+  --revision "<active-revision-name>"
 ```
 
 ---
 
 ## 成本考量
 
-### 託管身份成本
+### 受控身分識別成本
 
 | 資源 | 成本 |
 |----------|------|
-| <strong>託管身份</strong> | 🆓 <strong>免費</strong> - 無收費 |
-| **RBAC 角色指派** | 🆓 <strong>免費</strong> - 無收費 |
-| **Microsoft Entra ID 令牌請求** | 🆓 <strong>免費</strong> - 包含在內 |
-| **Key Vault 操作** | $0.03 每 10,000 次操作 |
-| **Key Vault 儲存** | $0.024 每機密 / 月 |
+| <strong>受控身分識別</strong> | 🆓 <strong>免費</strong> - 不收費 |
+| **RBAC 角色指派** | 🆓 <strong>免費</strong> - 不收費 |
+| **Microsoft Entra ID 權杖要求** | 🆓 <strong>免費</strong> - 已包含 |
+| **Key Vault 作業** | 每 10,000 次作業 $0.03 |
+| **Key Vault 密碼儲存** | 請查看目前價格；不要假設每個密碼都會收取月費儲存費 |
 
-**託管身份節省費用原因：**
-- ✅ 消除服務間認證的 Key Vault 操作
-- ✅ 減少安全事件（無憑證外洩）
-- ✅ 降低營運負擔（無需手動旋轉）
+**受控身分識別可透過以下方式節省成本：**
+- ✅ 免除服務對服務驗證所需的 Key Vault 作業
+- ✅ 減少安全事故（不會洩漏認證）
+- ✅ 減少營運開支（無需手動輪替）
 
-**成本範例比較（月費）：**
-
-| 情境 | 連接字串 | 託管身份 | 節省 |
-|----------|-------------------|-----------------|---------|
-| 小型應用（1百萬請求） | 約 $50（Key Vault ＋操作） | 約 $0 | $50/月 |
-| 中型應用（1千萬請求） | 約 $200 | 約 $0 | $200/月 |
-| 大型應用（1億請求） | 約 $1,500 | 約 $0 | $1,500/月 |
+應用程式要求次數不等於 Key Vault 作業次數：密碼讀取成本取決於快取和輪替模式。身分識別不會免除計算／儲存體費用。請查看 [Key Vault 價格](https://azure.microsoft.com/pricing/details/key-vault/) 和 Azure 定價計算器，以查詢你所在區域的價格，而不要單憑要求次數推算每月節省金額。
 
 ---
 
-## 進一步瞭解
+## 了解更多
 
 ### 官方文件
-- [Azure 託管身份](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
+- [Azure Managed Identity](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview)
 - [Azure RBAC](https://learn.microsoft.com/azure/role-based-access-control/overview)
 - [Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview)
 - [DefaultAzureCredential](https://learn.microsoft.com/dotnet/api/azure.identity.defaultazurecredential)
@@ -1562,38 +1619,38 @@ az containerapp revision restart \
 - [Azure.Identity (C#)](https://www.nuget.org/packages/Azure.Identity/)
 - [azure-identity (Python)](https://pypi.org/project/azure-identity/)
 
-### 本課程後續步驟
-- ← 上一章： [配置管理](configuration.md)
-- → 下一章： [第一個專案](first-project.md)
+### 本課程的下一步
+- ← 上一節：[組態管理](configuration.md)
+- → 下一節：[基礎結構即程式碼](../chapter-04-infrastructure/README.md)
 - 🏠 [課程首頁](../../README.md)
 
 ### 相關範例
-- [Microsoft Foundry Models 聊天範例](../../../../examples/azure-openai-chat) - 使用託管身份存取 Microsoft Foundry Models
-- [微服務範例](../../../../examples/microservices) - 多服務認證模式
+- [Microsoft Foundry Models 聊天範例](../../../../examples/azure-openai-chat) - 使用受控身分識別存取 Microsoft Foundry Models
+- [微服務範例](../../../../examples/microservices) - 多服務驗證模式
 
 ---
 
-## 總結
+## 摘要
 
-**您已學會：**
-- ✅ 三種認證模式（連接字串、Key Vault、託管身份）
-- ✅ 如何在 AZD 中啟用與配置託管身份
+**你已學會：**
+- ✅ 三種驗證模式（連接字串、Key Vault、受控身分識別）
+- ✅ 如何在 AZD 中啟用和設定受控身分識別
 - ✅ Azure 服務的 RBAC 角色指派
-- ✅ 第三方機密的 Key Vault 整合
-- ✅ 使用者指派身份與系統指派身份差異
-- ✅ 安全最佳實務與疑難排解
+- ✅ 使用 Key Vault 整合第三方密碼
+- ✅ 使用者指派與系統指派身分識別
+- ✅ 安全性最佳做法和疑難排解
 
-**重要重點：**
-1. <strong>生產環境一定要使用託管身份</strong> — 無秘密、自動旋轉
-2. **使用最少權限 RBAC 角色** — 僅授予必要權限
-3. **第三方金鑰存放 Key Vault** — 集中管理機密
-4. <strong>不同環境分別使用身份</strong> — 開發、測試、生產隔離
-5. <strong>啟用稽核日誌</strong> — 追蹤誰存取了什麼
+**重點：**
+1. <strong>在生產環境中一律使用受控身分識別</strong> - 零密碼、自動輪替
+2. **使用最低權限 RBAC 角色** - 只授予所需權限
+3. **將第三方金鑰儲存在 Key Vault** - 集中管理密碼
+4. <strong>為每個環境使用獨立身分識別</strong> - 隔離開發、預備和生產環境
+5. <strong>啟用稽核記錄</strong> - 追蹤誰存取了甚麼
 
-**接下來步驟：**
-1. 完成上述實作練習
-2. 將現有應用從連接字串遷移到託管身份
-3. 使用安全設計從零開始打造您的第一個 AZD 專案：[第一個專案](first-project.md)
+**下一步：**
+1. 完成以上實作練習
+2. 將現有應用程式從連接字串遷移至受控身分識別
+3. 重溫初學者部署流程：[第一個專案](../chapter-01-foundation/first-project.md)
 
 ---
 

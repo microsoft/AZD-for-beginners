@@ -1,6 +1,7 @@
 # 3. ಟೆಂಪ್ಲೇಟ್ನ್ನು ವಿಭಜಿಸು
 
-!!! tip "ಈ ಮೊಡ್ಯೂಲ್ ಕೊನೆಯಲ್ಲಿ ನೀವು सक्षमವಾಗಿರುತ್ತೀರಿ"
+> [!TIP]
+> **ಈ ಘಟಕದ ಅಂತ್ಯದ ವೇಳೆಗೆ, ನೀವು ಇವುಗಳನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

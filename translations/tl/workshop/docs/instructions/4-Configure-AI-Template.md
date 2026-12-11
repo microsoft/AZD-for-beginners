@@ -1,6 +1,7 @@
 # 4. I-configure ang isang Template
 
-!!! tip "SA WAKAS NG MODULONG ITO MAAARI MONG"
+> [!TIP]
+> **Sa Pagtatapos ng Modyul na Ito, Magagawa Mong:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Upang pumili ng ibang chat model, i-update nang magkasama ang compatible na **pa
 
 ## 4. Lab: paganahin ang opsyonal na search at tracing
 
-!!! warning "Ang mga setting na ito ay maaaring magdagdag ng mga billable resources"
+> [!WARNING]
+> **Maaaring magdagdag ng mga mapagkukunang may singil ang mga setting na ito**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

@@ -1,64 +1,61 @@
-# AI-အထူး ပြဿနာဖြေရှင်းလမ်းညွှန်
+# AI အထူးပြု ပြဿနာဖြေရှင်းခြင်း လမ်းညွှန်
 
-**အခန်း သွားလာမှု:**
-- **📚 သင်တန်း မူလစာမျက်နှာ**: [AZD For Beginners](../../README.md)
-- **📖 ခုနှစ်အခန်း**: အခန်း 7 - ပြဿနာဖြေရှင်းခြင်းနှင့် ဂရပ်ဘာဂ်ရှင်း
-- **⬅️ မကြာသေးမီ**: [Debugging Guide](debugging.md)
-- **➡️ နောက်တစ်ခန်း**: [Chapter 8: Production & Enterprise Patterns](../chapter-08-production/production-ai-practices.md)
-- **🤖 ဆက်စပ်**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**အခန်းသို့ သွားရန်:**
+- **📚 သင်တန်း ပင်မစာမျက်နှာ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၇ - ပြဿနာဖြေရှင်းခြင်းနှင့် အမှားရှာဖွေခြင်း
+- **⬅️ ယခင်**: [အမှားရှာဖွေခြင်း လမ်းညွှန်](debugging.md)
+- **➡️ နောက်အခန်း**: [အခန်း ၈ - ထုတ်လုပ်ရေးနှင့် လုပ်ငန်းအဆင့် ပုံစံများ](../chapter-08-production/production-ai-practices.md)
+- **🤖 ဆက်စပ်**: [အခန်း ၂ - AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-ဤကျယ်ပြန့်သော ပြဿနာဖြေရှင်းလမ်းညွှန်သည် AZD ဖြင့် AI ဖြေရှင်းနည်းများ တပ်ဆင်ရာတွင် ဖြစ်ပေါ်လေ့ရှိသောပြဿနာများကို အခြေခံပြီး Azure AI ဝန်ဆောင်မှုများအတွက် အထူးဖြေရှင်းနည်းများနှင့် ဂရပ်ဘာဂ်ရှင်းနည်းများကို ပံ့ပိုးပေးပါသည်။
+ဤပြည့်စုံသော ပြဿနာဖြေရှင်းခြင်း လမ်းညွှန်တွင် AZD ဖြင့် AI ဖြေရှင်းချက်များကို တပ်ဆင်ရာ၌ ကြုံတွေ့ရလေ့ရှိသော ပြဿနာများအတွက် ဖြေရှင်းနည်းများနှင့် Azure AI ဝန်ဆောင်မှုများအတွက် အထူးသီးသန့် အမှားရှာဖွေသည့် နည်းလမ်းများကို ဖော်ပြထားသည်။
 
-## မီနူး
+> **အကျုံးဝင်မှု:** ဤနေရာရှိ ညွှန်ကြားချက်များတွင် ဥပမာအရင်းအမြစ်အမည်များကို အသုံးပြုထားသည်။ ၎င်းတို့ကို အစားထိုးပြီး မှန်ကန်သော စာရင်းသွင်းမှုကို ရွေးချယ်ပါ။ Bicep ကုဒ်အပိုင်းများသည် ရှိပြီးသား template ထဲသို့ ပေါင်းထည့်ရန် အစိတ်အပိုင်းများသာဖြစ်ပြီး သီးခြားတပ်ဆင်မှုများ မဟုတ်ပါ။ Python ကုဒ်အတိုများအတွက် ဖော်ပြထားသော SDK များနှင့် အက်ပလီကေးရှင်းဖွဲ့စည်းပုံ သတ်မှတ်မှုများ လိုအပ်သည်။ ဤသုံးသပ်ချက်အတွက် Azure တွင် တိုက်ရိုက်တပ်ဆင်မှု မပြုလုပ်ခဲ့ပါ။
 
-- [Microsoft Foundry Models Service Issues](#azure-openai-service-issues)
-- [Azure AI Search Problems](#azure-ai-search-ပြဿနာများ)
-- [Container Apps Deployment Issues](#container-apps-တပ်ဆင်ရာ-ပြဿနာများ)
-- [Authentication and Permission Errors](#အတည်ပြုခြင်း-နှင့်-ခွင့်ပြုချက်-အမှားများ)
-- [Model Deployment Failures](#မော်ဒယ်-တပ်ဆင်မှု-မအောင်မြင်မှုများ)
-- [Performance and Scaling Issues](#လုပ်ဆောင်ရမှုပြဿနာများ-နှင့်-အတိုင်းအတာ-တိုးမြှင့်မှု)
-- [Cost and Quota Management](#ကုန်ကျစရိတ်-နှင့်-ကိုတာ-စီမံခန့်ခွဲမှု)
-- [Debugging Tools and Techniques](#ဂရပ်ဘာဂ်ရှင်း-ကိရိယာများ-နှင့်-နည်းလမ်းများ)
+## မာတိကာ
 
-## Microsoft Foundry Models Service Issues
+- [Microsoft Foundry Models ဝန်ဆောင်မှု ပြဿနာများ](#microsoft-foundry-models-service-issues)
+- [Azure AI Search ပြဿနာများ](#azure-ai-search-problems)
+- [Container Apps တပ်ဆင်မှု ပြဿနာများ](#container-apps-deployment-issues)
+- [အထောက်အထားစိစစ်ခြင်းနှင့် ခွင့်ပြုချက်ဆိုင်ရာ အမှားများ](#authentication-and-permission-errors)
+- [မော်ဒယ်တပ်ဆင်မှု မအောင်မြင်ခြင်း](#model-deployment-failures)
+- [စွမ်းဆောင်ရည်နှင့် အလိုအလျောက်ချဲ့ထွင်မှု ပြဿနာများ](#performance-and-scaling-issues)
+- [ကုန်ကျစရိတ်နှင့် ခွဲတမ်း စီမံခန့်ခွဲမှု](#cost-and-quota-management)
+- [အမှားရှာဖွေရေး ကိရိယာများနှင့် နည်းလမ်းများ](#debugging-tools-and-techniques)
 
-### ပြဿနာ: OpenAI ဝန်ဆောင်မှု ကိုဒေသတွင် မရနိုင်ခြင်း
+## Microsoft Foundry Models ဝန်ဆောင်မှု ပြဿနာများ
+
+### ပြဿနာ - ဒေသတွင်း OpenAI ဝန်ဆောင်မှု မရနိုင်ခြင်း
 
 **လက္ခဏာများ:**
 ```
 Error: The requested resource type is not available in the location 'westus'
 ```
 
-**မူလ အကြောင်းရင်းများ:**
-- ရွေးချယ်ထားသော ဒေသတွင် Microsoft Foundry Models မရှိခြင်း
-- ဦးစားပေး ဒေသများတွင် ကိုတာ ဖြည့်ဖွယ်ကုန်ခြင်း
-- ဒေသဆိုင်ရာ စွမ်းရည်ကန့်သတ်ချက်များ
+**ဖြစ်ရသည့်အကြောင်းရင်းများ:**
+- ရွေးချယ်ထားသော ဒေသတွင် Microsoft Foundry Models မရနိုင်ခြင်း
+- ဦးစားပေးဒေသများရှိ ခွဲတမ်း ကုန်ဆုံးသွားခြင်း
+- ဒေသတွင်း စွမ်းဆောင်ရည် ကန့်သတ်ချက်များ
 
 **ဖြေရှင်းနည်းများ:**
 
 1. **ဒေသ ရရှိနိုင်မှုကို စစ်ဆေးပါ:**
 ```bash
-# OpenAI အတွက် ရနိုင်သော ဒေသများကို စာရင်းပြပါ
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **AZD ဖိုင်ပြင်ဆင်မှုကို အပ်ဒိတ်လုပ်ပါ:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **AZD ဖွဲ့စည်းပုံသတ်မှတ်မှုကို အပ်ဒိတ်လုပ်ပါ:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
-3. **အခြားဒေသများ အသုံးပြုပါ:**
+3. **အခြားဒေသများကို အသုံးပြုပါ:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -68,7 +65,7 @@ parameters:
 param openAiLocation string = 'eastus2'
 ```
 
-### ပြဿနာ: မော်ဒယ် တပ်ဆင်မှု ကိုးတာ ကျော်လွန်သွားခြင်း
+### ပြဿနာ - မော်ဒယ်တပ်ဆင်မှု ခွဲတမ်းကျော်လွန်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -77,43 +74,37 @@ Error: Deployment failed due to insufficient quota
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **လက်ရှိ ကိုတာကို စစ်ဆေးပါ:**
+1. **လက်ရှိခွဲတမ်းကို စစ်ဆေးပါ:**
 ```bash
-# ကွိုတာအသုံးပြုမှုကို စစ်ဆေးပါ
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **ကိုတာ တွန်းအားတိုးရန် တောင်းဆိုပါ:**
-```bash
-# quota တိုးမြှင့်ရန် တောင်းဆိုချက် တင်ပြပါ
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **ခွဲတမ်းတိုးမြှင့်ရန် တောင်းဆိုပါ:**
+သက်ဆိုင်ရာ စာရင်းသွင်းမှု၊ ဒေသ၊ မော်ဒယ်နှင့် တပ်ဆင်မှုအမျိုးအစားအတွက် Foundry portal ၏ ခွဲတမ်းစီမံခန့်ခွဲမှု လုပ်ငန်းစဉ်ကို အသုံးပြုပါ။ [တရားဝင် ခွဲတမ်းလမ်းညွှန်ချက်](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)ကို ကြည့်ပါ။ VM ခွဲတမ်းတောင်းဆိုမှုသည် မော်ဒယ်ခွဲတမ်းကို တိုးမပေးပါ။
 
-3. **မော်ဒယ် စွမ်းရည်ကို ထည့်သွင်းဖြည့်တင်း ပြုပြင်ပါ:**
+3. **မော်ဒယ်စွမ်းရည်ကို အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ပါ:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
 
-### ပြဿနာ: API ဗားရှင်း မကိုက်ညီခြင်း
+### ပြဿနာ - API ဗားရှင်း မမှန်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -122,23 +113,18 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **ထောက်ခံထားသော API ဗားရှင်းကို အသုံးပြုပါ:**
+1. **ပံ့ပိုးထားသော API ဗားရှင်းကို အသုံးပြုပါ:**
 ```python
-# အထောက်အပံ့ပြုထားသည့် နောက်ဆုံးဗားရှင်းကို အသုံးပြုပါ
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
 2. **API ဗားရှင်း ကိုက်ညီမှုကို စစ်ဆေးပါ:**
-```bash
-# ထောက်ခံထားသော API ဗားရှင်းများကို စာရင်းပြပါ
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+အောက်ပါတို့ကို ကြည့်ပါ [Azure OpenAI API သက်တမ်းစက်ဝန်း ရည်ညွှန်းချက်](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)။ ARM အရင်းအမြစ်ပံ့ပိုးပေးသူ၏ API ဗားရှင်းများတွင် inference **မ** ဒေတာပလေ့න් API ဗားရှင်းများကို/ဖော်ပြထားပါ။ v1 client အသစ်များတွင် ရက်စွဲမပါသော `/openai/v1/` ကို အသုံးပြုပါ `api-version`။ Client ဖွဲ့စည်းပုံသတ်မှတ်မှု နှစ်မျိုးကို ရောနှောအသုံးမပြုပါနှင့်။
 
 ## Azure AI Search ပြဿနာများ
 
-### ပြဿနာ: Search ဝန်ဆောင်မှု စျေးနှုန်း အဆင့် မလုံမလောက်ခြင်း
+### ပြဿနာ - Search ဝန်ဆောင်မှု၏ ဈေးနှုန်းအဆင့် မလုံလောက်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **စျေးနှုန်း အဆင့် ကို အဆင့်မြှင့်တင်ပါ:**
+1. **ပံ့ပိုးထားသော ဈေးနှုန်းအဆင့်ကို အသုံးပြုပါ:**
+
+Semantic ranker အတွက် Basic သို့မဟုတ် ၎င်းထက်မြင့်သောအဆင့် လိုအပ်သည်။ Free မှ/အခြားအဆင့်သို့ ပြောင်းရာတွင် Search ဝန်ဆောင်မှုအသစ်တစ်ခု ဖန်တီးပြီး index များကို ပြန်တည်ဆောက်ရန် လိုအပ်နိုင်သည်။ SKU ကို တည်းဖြတ်ခြင်းဖြင့် လက်ရှိဝန်ဆောင်မှုအတွင်း အဆင့်မြှင့်တင်နိုင်မည်ဟု အာမမခံနိုင်ပါ။
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **Semantic Search ကို ပိတ်ထားပါ (ဖွံ့ဖြိုးရေးအတွက်):**
+2. **Semantic Search ကို ပိတ်ပါ (ဖွံ့ဖြိုးရေး):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### ပြဿနာ: အညစ်အကြေး ဖန်တီးခြင်း မအောင်မြင်ခြင်း (Index Creation Failures)
+### ပြဿနာ - Index ဖန်တီးမှု မအောင်မြင်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -188,22 +177,23 @@ Error: Cannot create index, insufficient permissions
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **Search ဝန်ဆောင်မှု အတွက် အချက်အလက် ကီးများကို စစ်ဆေးပါ:**
+1. **Search ဝန်ဆောင်မှု ကီးများကို အတည်ပြုပါ:**
 ```bash
-# ရှာဖွေရေး ဝန်ဆောင်မှု၏ အက်မင် ကီးကို ရယူပါ
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
 ```
 
-2. **Index schema ကို စစ်ဆေးပါ:**
+2. **Index Schema ကို စစ်ဆေးပါ:**
 ```python
-# အညွှန်းပုံစံကို စစ်ဆေးပြီး အတည်ပြုပါ
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -212,23 +202,24 @@ def validate_index_schema(index_definition):
             raise ValueError(f"Missing required field: {required}")
 ```
 
-3. **Managed Identity ကို သုံးပါ:**
+3. **Managed Identity ကို အသုံးပြုပါ:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
 
-## Container Apps တပ်ဆင်ရာ ပြဿနာများ
+## Container Apps တပ်ဆင်မှု ပြဿနာများ
 
-### ပြဿနာ: ကွန်တိန်နာ တည်ဆောက်မှု မအောင်မြင်ခြင်း
+### ပြဿနာ - Container တည်ဆောက်မှု မအောင်မြင်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -237,7 +228,7 @@ Error: Failed to build container image
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **Dockerfile သဒ္ဒါကို စစ်ဆေးပါ:**
+1. **Dockerfile အထားအသိုကို စစ်ဆေးပါ:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **လိုအပ်ချက်များကို အတည်ပြုပါ:**
+2. **Dependency များကို အတည်ပြုပါ:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
 3. **Health Check ထည့်ပါ:**
 ```python
-# main.py - ကျန်းမာရေး စစ်ဆေးမှုပြုရန် endpoint ထည့်ပါ
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### ပြဿနာ: Container App စတင်မရခြင်း
+### ပြဿနာ - Container App စတင်မှု မအောင်မြင်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -292,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **စတင်ချိန် အချိန်ကို တိုးမြှင့်ပါ:**
+1. **စတင်မှု အချိန်ကုန်ဆုံးကန့်သတ်ချက်ကို တိုးပါ:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **မော်ဒယ် လုပ်ငန်းတင်ခြင်း ကို တိက်ညှိပါ:**
+2. **မော်ဒယ်တင်သွင်းမှုကို အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ပါ:**
 ```python
-# စတင်ချိန်ကို လျော့ချရန် မော်ဒယ်များကို နောက်ကျစွာ တင်ပါ
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,23 +336,23 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # ဒီမှာ AI client ကို စတင်သတ်မှတ်ပါ
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # စတင်ခြင်း
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # ပိတ်သိမ်းခြင်း
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
 
-## အတည်ပြုခြင်း နှင့် ခွင့်ပြုချက် အမှားများ
+## အထောက်အထားစိစစ်ခြင်းနှင့် ခွင့်ပြုချက်ဆိုင်ရာ အမှားများ
 
-### ပြဿနာ: Managed Identity ခွင့်ပြုချက် ပယ်ချခံရခြင်း
+### ပြဿနာ - Managed Identity ခွင့်ပြုချက် ငြင်းပယ်ခံရခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -366,15 +361,15 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **အခန်းကဏ္ဍ သတ်မှတ်ချက်များကို အတည်ပြုပါ:**
+1. **Role သတ်မှတ်ပေးမှုများကို အတည်ပြုပါ:**
 ```bash
-# လက်ရှိ တာဝန်ခန့်အပ်မှုများကို စစ်ဆေးပါ
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
 
-2. **လိုအပ်သော အခန်းကဏ္ဍများကို မူပိုင်ပေးသတ်မှတ်ပါ:**
+2. **လိုအပ်သော Role များကို သတ်မှတ်ပေးပါ:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -391,22 +386,26 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-3. **အတည်ပြုခြင်း ကို စမ်းသပ်ပါ:**
+3. **အထောက်အထားစိစစ်မှုကို စမ်းသပ်ပါ:**
 ```python
-# စီမံထိန်းသိမ်းထားသော identity အတည်ပြုမှုကို စမ်းသပ်ပါ
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### ပြဿနာ: Key Vault သို့ ဝင်ရောက်ခွင့် မရှိခြင်း
+တိုကင်ရယူနိုင်ခြင်းက အထောက်အထားစိစစ်မှု အောင်မြင်ကြောင်းကိုသာ သက်သေပြပြီး မော်ဒယ်ကို ခေါ်ယူအသုံးပြုခွင့် ရှိကြောင်းကို မသက်သေပြပါ။ ရည်ရွယ်ထားသော လုပ်ဆောင်ချက်ကို သီးခြားစမ်းသပ်ပါ။ စက်တွင်းတွင် `DefaultAzureCredential` သည် developer အထောက်အထားများကို အသုံးပြုနိုင်သည်။ Azure တွင် ရည်ရွယ်ထားသော managed identity ကို ရွေးထားကြောင်း အတည်ပြုပါ။
+
+### ပြဿနာ - Key Vault ဝင်ရောက်ခွင့် ငြင်းပယ်ခံရခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -416,6 +415,8 @@ Error: The user, group or application does not have secrets get permission
 **ဖြေရှင်းနည်းများ:**
 
 1. **Key Vault ခွင့်ပြုချက်များ ပေးပါ:**
+
+အောက်ပါ access-policy အပိုင်းကို `enableRbacAuthorization: false`ပါသော vault အတွက်သာ အသုံးပြုပါ။ RBAC ဖွင့်ထားသော vault အတွက် ရွေးချယ်စရာ ၂ ကို အသုံးပြုပါ။ RBAC မုဒ်တွင် access policy ထည့်ခြင်းဖြင့် data-plane ဝင်ရောက်ခွင့် မရနိုင်ပါ။
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **Access Policies အစား RBAC ကို အသုံးပြုပါ:**
+2. **Access Policy များအစား RBAC ကို အသုံးပြုပါ:**
+
+Vault တွင် `enableRbacAuthorization: true`ရှိရမည်။ ခွင့်ပြုချက်မော်ဒယ်များကို ပြောင်းလဲရာတွင် ရှိပြီးသား ဝင်ရောက်ခွင့်များကို အစီအစဉ်တကျ ပြောင်းရွှေ့ရန် လိုအပ်သည်။
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -447,9 +450,9 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## မော်ဒယ် တပ်ဆင်မှု မအောင်မြင်မှုများ
+## မော်ဒယ်တပ်ဆင်မှု မအောင်မြင်ခြင်း
 
-### ပြဿနာ: မော်ဒယ် ဗားရှင်း မရရှိနိုင်ခြင်း
+### ပြဿနာ - မော်ဒယ်ဗားရှင်း မရနိုင်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -460,79 +463,63 @@ Error: Model version 'gpt-4-32k' is not available
 
 1. **ရရှိနိုင်သော မော်ဒယ်များကို စစ်ဆေးပါ:**
 ```bash
-# ရရှိနိုင်သော မော်ဒယ်များကို စာရင်းပြပါ
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **မော်ဒယ် ဖယ်လ်ဘက်(က) များကို အသုံးပြုပါ:**
+2. **ရရှိနိုင်သော မော်ဒယ်တစ်ခုကို အတိအကျ ရွေးပါ:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
-3. **တပ်ဆင်မပြုမီ မော်ဒယ်ကို အတည်ပြုပါ:**
-```python
-# ဖြန့်ချိမတိုင်ခင် မော်ဒယ် အတည်ပြုခြင်း
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **မတပ်ဆင်မီ မော်ဒယ်ကို အတည်ပြုပါ:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
-## လုပ်ဆောင်ရမှုပြဿနာများ နှင့် အတိုင်းအတာ တိုးမြှင့်မှု
+## စွမ်းဆောင်ရည်နှင့် အလိုအလျောက်ချဲ့ထွင်မှု ပြဿနာများ
 
-### ပြဿနာ: တုံ့ပြန်ချိန် မြင့်တက်ခြင်း (High Latency Responses)
+### ပြဿနာ - တုံ့ပြန်မှု ကြာချိန်မြင့်ခြင်း
 
 **လက္ခဏာများ:**
-- တုံ့ပြန်ချိန် > 30 စက္ကန့်
-- အချိန်ကုန်ခြင်း အမှားများ
-- အသုံးပြုသူ အတွေ့အကြုံ အနည်းငယ်
+- တုံ့ပြန်ချိန်များ > စက္ကန့် ၃၀
+- အချိန်ကုန်ဆုံးမှု အမှားများ
+- အသုံးပြုသူအတွေ့အကြုံ ညံ့ဖျင်းခြင်း
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **တောင်းဆိုမှု အချိန်ကုန် သတ်မှတ်ချက်များ ထည့်သွင်းပါ:**
+1. **တောင်းဆိုမှု အချိန်ကုန်ဆုံးမှုများ သတ်မှတ်ပါ:**
 ```python
-# မှန်ကန်သော အချိန်ကုန်သတ်မှတ်ချက်များကို သတ်မှတ်ပါ
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **တုံ့ပြန်ချက် ကက်ရှ် ထည့်ပါ:**
+2. **တုံ့ပြန်မှုများကို Cache လုပ်ပါ:**
 ```python
-# တုံ့ပြန်ချက်များအတွက် Redis cache
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -565,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **Auto-scaling ကို စီမံပါ:**
+3. **အလိုအလျောက်ချဲ့ထွင်မှုကို ဖွဲ့စည်းသတ်မှတ်ပါ:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### ပြဿနာ: Memory Out of Errors
+### ပြဿနာ - မှတ်ဉာဏ် မလုံလောက်ခြင်းကြောင့် အမှားများဖြစ်ခြင်း
 
 **လက္ခဏာများ:**
 ```
@@ -608,7 +595,7 @@ Error: Container killed due to memory limit exceeded
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **Memory ထည့်သွင်းပမာဏ တိုးပါ:**
+1. **မှတ်ဉာဏ် ခွဲဝေပမာဏကို တိုးပါ:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **Memory အသုံးများကို အကောင်းမြှင့်ပါ:**
+2. **မှတ်ဉာဏ်အသုံးပြုမှုကို အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ပါ:**
 ```python
-# မှတ်ဉာဏ်သက်သာစေသော မော်ဒယ်ကို ကိုင်တွယ်ခြင်း
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # လုပ်ဆောင်မှု မစမီ မှတ်ဉာဏ်အသုံးပြုမှုကို စစ်ဆေးပါ
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # အမှိုက်စုဆောင်းနှင့် ဖယ်ရှားခြင်းကို အတင်းအကြပ် ပြုလုပ်ပါ
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # လုပ်ဆောင်ချက်ပြီးနောက် သန့်ရှင်းရေး ပြုလုပ်ပါ
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## ကုန်ကျစရိတ် နှင့် ကိုတာ စီမံခန့်ခွဲမှု
+## ကုန်ကျစရိတ်နှင့် ခွဲတမ်း စီမံခန့်ခွဲမှု
 
-### ပြဿနာ: မမျှော်လင့်ထားသော အမြင့်တက်ကုန်ကျစရိတ်
+### ပြဿနာ - မမျှော်လင့်ထားသော ကုန်ကျစရိတ် မြင့်တက်မှု
 
 **လက္ခဏာများ:**
-- Azure ဘေလ် စရိတ် မျှော်လင့်ထားသလို မဟုတ်ပါ
-- token အသုံးပြုမှု ခန့်မှန်းချက် ကျော်လွန်ခြင်း
-- ဘတ်ဂျက် သတိပေးချက်များ စတင်ပြရန်
+- Azure ဘေလ်သည် မျှော်မှန်းထားသည်ထက် ပိုများခြင်း
+- တိုကင်အသုံးပြုမှုသည် ခန့်မှန်းထားသည်ထက် ကျော်လွန်ခြင်း
+- ဘတ်ဂျက်သတိပေးချက်များ ထွက်ပေါ်ခြင်း
 
 **ဖြေရှင်းနည်းများ:**
 
-1. **စရိတ် ထိန်းချုပ်မှုများ အသုံးပြုပါ:**
+1. **ကုန်ကျစရိတ် ထိန်းချုပ်မှုများကို အကောင်အထည်ဖော်ပါ:**
 ```python
-# Token အသုံးပြုမှု စောင့်ကြည့်ခြင်း
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
-2. **စရိတ် အကြောင်း သတိပေးချက်များ ထည့်သွင်းပါ:**
+ဤမှတ်ဉာဏ်အတွင်းရှိ counter သည် ဥပမာပြရန်သာဖြစ်ပြီး လစဉ်အသုံးစရိတ်ကို ထိန်းချုပ်ပေးခြင်း မဟုတ်ပါ။ ပြန်လည်စတင်သည့်အခါ ၎င်းကို ပြန်လည်သုညသတ်မှတ်သည်၊ replica များအကြား မမျှဝေထားဘဲ ခေါ်ဆိုမှုတစ်ခုပြီးမှသာ အသုံးပြုမှုကို စစ်ဆေးသည်။ အမှန်တကယ် ကန့်သတ်ချက်အတွက် တာရှည်ခံသော စာရင်းကိုင်မှု၊ တောင်းဆိုမှုများမပြုမီ တစ်ပြိုင်နက်လုပ်ဆောင်မှုကို လုံခြုံစွာကိုင်တွယ်သည့် ကြိုတင်ခွဲဝေမှုများနှင့် လစဉ်ပြန်လည်သတ်မှတ်သည့် မူဝါဒ လိုအပ်သည်။ Container memory မက်ထရစ်များတွင် cgroup ကန့်သတ်ချက်များကိုလည်း ထည့်သွင်းစဉ်းစားရမည်။ `psutil.virtual_memory()` သည် container ကန့်သတ်ချက်ကို ယုံကြည်စိတ်ချစွာ တိုင်းတာနိုင်သော နည်းလမ်းမဟုတ်သကဲ့သို့ garbage collection ကလည်း မှတ်ဉာဏ်အများဆုံးပမာဏကို အတင်းအကျပ် ကန့်သတ်မပေးပါ။
+
+2. **ကုန်ကျစရိတ် သတိပေးချက်များကို စနစ်ထည့်သွင်းပါ:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **မော်ဒယ် ရွေးချယ်မှုကို အပြောင်းအလဲ လုပ်ပါ:**
+သင့် template တွင် `budgetStartDate` နှင့် `budgetEndDate` ကို ကြေညာပါ။ Budget များသည် သတိပေးချက်ပေးသော်လည်း အရင်းအမြစ်များကို ရပ်တန့်ပေးခြင်း သို့မဟုတ် အသုံးစရိတ်ကို အတိအကျ ကန့်သတ်ခြင်း မပြုပါ။
+
+3. **မော်ဒယ်ရွေးချယ်မှုကို အကောင်းဆုံးဖြစ်အောင် ပြင်ဆင်ပါ:**
 ```python
-# ကုန်ကျစရိတ်ကို သတိထား၍ မော်ဒယ်ရွေးချယ်ခြင်း
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -722,55 +717,67 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
         return 'gpt-4.1'
 ```
 
-## ဂရပ်ဘာဂ်ရှင်း ကိရိယာများ နှင့် နည်းလမ်းများ
+## အမှားရှာဖွေရေး ကိရိယာများနှင့် နည်းလမ်းများ
 
-### AZD ဂရပ်ဘာဂ်ရှင်း အမိန့်များ
+### AZD အမှားရှာဖွေရေး ညွှန်ကြားချက်များ
 
 ```bash
-# အသေးစိတ် မှတ်တမ်းများကို ဖွင့်ပါ
+# Enable verbose logging
 azd up --debug
 
-# တပ်ဆင်မှု အခြေအနေကို စစ်ဆေးပါ
+# Check deployment status
 azd show
 
-# အက်ပလီကေးရှင်း လော့ဂ်များကို ကြည့်ပါ (စောင့်ကြည့် ဒက်ရှ်ဘုတ်ကို ဖွင့်သည်)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# တိုက်ရိုက် တိုင်းတာချက်များကို ကြည့်ပါ
+# View live metrics
 azd monitor --live
 
-# ပတ်ဝန်းကျင် သတ်မှတ်ချက်များကို စစ်ဆေးပါ
+# Check environment variables
 azd env get-values
 ```
 
-### AZD AI တိုးချဲ့မှု အမိန့်များ (နည်းလမ်း စစ်ဆေးရေးအတွက်)
+### ရောဂါရှာဖွေရေးအတွက် AZD AI Extension ညွှန်ကြားချက်များ
 
-သင် `azd ai agent init` ဖြင့် agents များကို တပ်ဆင်ထားခဲ့ပါက၊ အောက်ပါ အပိုကိရိယာများ ရရှိနိုင်ပါသည်။
+အကယ်၍ agent များကို `azd ai agent init`အသုံးပြု၍ တပ်ဆင်ခဲ့ပါက ဤအပိုဆောင်းကိရိယာများကို ရရှိနိုင်သည် -
 
 ```bash
-# အေဂျင့် ချဲ့ထွင်မှုကို တပ်ဆင်ထားသည်ကို သေချာစေပါ
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# manifest ဖိုင်မှ အေဂျင့်ကို ပြန်လည်စတင်ရန် သို့မဟုတ် အပ်ဒိတ်လုပ်ရန်
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# MCP ဆာဗာကို အသုံးပြုပြီး AI ကိရိယာများအား ပရောဂျက်၏ အခြေအနေကို မေးမြန်းနိုင်စေပါ
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# သုံးသပ်ခြင်းနှင့် စစ်ဆေးခြင်းအတွက် အခြေခံအဆောက်အအုံဖိုင်များကို ဖန်တီးပါ
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **အကြံပြုချက်:** `azd infra generate` ကို အသုံးပြု၍ IaC ကို disk ပေါ်သို့ ထုတ်ရေးပါ၊ ထိုကဲ့သို့ ပြုလုပ်ခြင်းဖြင့် တပ်ဆင်ထားသည့် အရင်းအမြစ်များကို တိတိကျကျ စစ်ဆေးနိုင်သည်။ resource ပြင်ဆင်မှု ပြဿနာများ ဂရပ်ဘာဂ်ရှင်းရာတွင် ၎င်းသည် အရမ်း有用 ဖြစ်သည်။ ပိုမို အသေးစိတ်အချက်အလက်များအတွက် [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) ကို ကြည့်ပါ။
+> **အကြံပြုချက်:** ကို အသုံးပြုပြီး IaC ကို disk ထဲသို့ ရေးသားပါ `azd infra generate` ၊ ထို့နောက် မည်သည့်အရင်းအမြစ်များကို တပ်ဆင်ခဲ့ကြောင်း အတိအကျ စစ်ဆေးနိုင်သည်။ အရင်းအမြစ်ဖွဲ့စည်းပုံဆိုင်ရာ ပြဿနာများကို အမှားရှာရာတွင် ဤနည်းသည် အလွန်အသုံးဝင်သည်။ အသေးစိတ်အချက်အလက်များအတွက် [AZD AI CLI ရည်ညွှန်းချက်](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) ကို ကြည့်ပါ။
 
-### အပလီကေးရှင်း ဂရပ်ဘာဂ်ရှင်း
+**GA လုပ်ငန်းစဉ်ဆိုင်ရာ ရောဂါရှာဖွေမှု (2026-11-09):** သည် အနည်းဆုံး 1.37.0 ဖြစ်ကြောင်း အတည်ပြုပြီး `azd version` ကို စစ်ဆေးပါ။ `azd ext list --installed`သို့မဟုတ် ၎င်း၏ installer ကို အသုံးပြု၍ core CLI ကို ဦးစွာ အပ်ဒိတ်လုပ်ပြီးနောက် `azd update` ကို အသုံးပြု၍ bundle ကို အပ်ဒိတ်လုပ်ပါ။ `azd ext upgrade microsoft.foundry`စက်တွင်းတွင် မအောင်မြင်ပါက လက်ရှိ uv၊ အခြေခံနမူနာအတွက် Python 3.13+၊ `PYTHONNOUSERSITE: "1"` ၎င်း၏ ဝန်ဆောင်မှုဖွဲ့စည်းပုံတွင် သတ်မှတ်ထားမှုနှင့် `DefaultAzureCredential`အသုံးပြုသော Azure အထောက်အထားများကို စစ်ဆေးပါ။ `azd ai agent run` ကို ဆက်လက်လည်ပတ်ထားပြီး `--local` ကို project directory အတွင်းရှိ ဒုတိယ terminal မှ ခေါ်ယူပါ။
 
-1. **ဖွဲ့စည်းတပ်ပြီး ကိုးကားထားသော Logging (Structured Logging):**
+တပ်ဆင်မှု အောင်မြင်ခြင်းသည် developer တွင် data-plane ဝင်ရောက်ခွင့်ရှိကြောင်း သက်သေမပြပါ။ RBAC သတိပေးချက်များနှင့် [hosted-agent ခွင့်ပြုချက်ဇယား](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)ကို ပြန်လည်စစ်ဆေးပါ။ အချိန်ကုန်ဆုံးမှုတစ်ခုတည်းကြောင့် တပ်ဆင်မှု မအောင်မြင်ကြောင်း အတည်မပြုနိုင်ပါ။ ထပ်မံကြိုးစားမီ ကြိုးပမ်းခဲ့သော ဗားရှင်းနှင့် log များကို စစ်ဆေးပါ။ ယခင် agent beta.23 တွင် ဤသတိပေးချက်များနှင့် A2A output ကို ပိုမိုကောင်းမွန်စေခဲ့သည်။ ထိုသမိုင်းဝင် ပြင်ဆင်ချက်များကို [ထုတ်ဝေမှု မှတ်တမ်းများ](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)တွင် ဖော်ပြထားပြီး ထို beta ကို ထည့်သွင်းရန် လိုအပ်သည်ဟု မဆိုလိုပါ။
+
+ကို `azd ai eval` မရရှိပါက သီးခြားထည့်သွင်းပါ။ `azure.ai.evaluations` ။ GA bundle တွင် ၎င်း မပါဝင်ပါ။ သင်ခန်းစာဟောင်းတစ်ခုရှိ agent-evaluation ညွှန်ကြားချက်က ရွှေ့ပြောင်းခြင်းဆိုင်ရာ လမ်းညွှန်ချက်များကိုသာ ပြသပါက သီးခြား `azd ai eval` လုပ်ငန်းစဉ်ကို အသုံးပြုပါ။ Optimization ၏ `--config` သည် legacy evaluation ဖိုင်များကို လက်မခံတော့ပါ။ [evaluation ရွှေ့ပြောင်းခြင်း](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) နှင့် [optimization ရွှေ့ပြောင်းခြင်း](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### ကို ကြည့်ပါ။
+
+1. **အက်ပလီကေးရှင်း အမှားရှာဖွေခြင်း:**
 ```python
 import logging
 import json
 
-# AI အက်ပလီကေးရှင်းများအတွက် ဖွဲ့စည်းထားသော မှတ်တမ်းရေးခြင်းကို သတ်မှတ်ပါ
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,36 +796,40 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **Health Check Endpoints:**
+2. **ဖွဲ့စည်းထားသော မှတ်တမ်းရေးသားခြင်း:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI ချိတ်ဆက်မှုကို စစ်ဆေးပါ
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # ရှာဖွေမှု ဝန်ဆောင်မှုကို စစ်ဆေးပါ
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
 
-3. **Performance မျှောမျှလုပ်ခြင်း နှင့် မော်နီတာလုပ်ခြင်း:**
+3. **ကျန်းမာရေးစစ်ဆေးမှု Endpoint များ:**
 ```python
 import time
 from functools import wraps
@@ -849,42 +860,43 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## အထူး အမှား ကုဒ်များ နှင့် ဖြေရှင်းနည်းများ
+## စွမ်းဆောင်ရည် စောင့်ကြည့်ခြင်း
 
-| Error Code | Description | Solution |
+| အဖြစ်များသော အမှားကုဒ်များနှင့် ဖြေရှင်းနည်းများ | အမှားကုဒ် | ဖော်ပြချက် |
 |------------|-------------|----------|
-| 401 | ခွင့်မပြု | API key များနှင့် managed identity ဖန်တီးမှုကို စစ်ဆေးပါ |
-| 403 | ခြင်းတားမြစ်ထားသည် | RBAC အခန်းကဏ္ဍ သတ်မှတ်မှုများကို အတည်ပြုပါ |
-| 429 | နှုန်းကန့်သတ်ထားသည် | exponential backoff ဖြင့် retry logic ကို တပ်ဆင်ပါ |
-| 500 | ဆာဗာ အတွင်းပိုင်း အမှား | မော်ဒယ် တပ်ဆင်မှု အခြေအနေနှင့် logs များကို စစ်ဆေးပါ |
-| 503 | ဝန်ဆောင်မှု မရရှိနိုင်ပါ | ဝန်ဆောင်မှု ကျန်းမာရေးနှင့် ဒေသ ရရှိနိုင်မှုကို အတည်ပြုပါ |
+| 401 | ဖြေရှင်းနည်း | ခွင့်ပြုချက်မရှိခြင်း |
+| 403 | API key များနှင့် managed identity ဖွဲ့စည်းပုံသတ်မှတ်မှုကို စစ်ဆေးပါ | ခွင့်ပြုချက်ပိတ်ပင်ခံရခြင်း |
+| 429 | RBAC role သတ်မှတ်ပေးမှုများကို အတည်ပြုပါ | တောင်းဆိုမှုနှုန်း ကန့်သတ်ခံရခြင်း |
+| 500 | အဆင့်ဆင့်တိုးမြှင့်သည့် စောင့်ဆိုင်းချိန်ဖြင့် ပြန်လည်ကြိုးစားသည့် ယုတ္တိကို အကောင်အထည်ဖော်ပါ | အတွင်းပိုင်း ဆာဗာအမှား |
+| 503 | မော်ဒယ်တပ်ဆင်မှု အခြေအနေနှင့် log များကို စစ်ဆေးပါ | ဝန်ဆောင်မှု မရရှိနိုင်ခြင်း |
 
-## နောက်ဆက်တွဲ အဆင့်များ
+## ဝန်ဆောင်မှုကျန်းမာရေးနှင့် ဒေသတွင်းရရှိနိုင်မှုကို အတည်ပြုပါ
 
-1. **[AI Model Deployment Guide](../chapter-02-ai-development/ai-model-deployment.md)** ကို တပ်ဆင်မှု အကောင်းဆုံးလေ့လာမှုများအတွက် ပြန်လည်ကြည့်ပါ
-2. **[Production AI Practices](../chapter-08-production/production-ai-practices.md)** ကို ပြီးမြောက်အောင် လေ့လာပါ — စီးပွားရေးအသုံးပြုထိစုံသော ဖြေရှင်းနည်းများအတွက်
-3. **[Microsoft Foundry Discord](https://aka.ms/foundry/discord)** တွင် ကွန်ယက်ပေါင်းစည်းမှုအတွက် ပါဝင်ဆွေးနွေးပါ
-4. **ပြဿနာများကို တင်ပြရန်** [AZD GitHub repository](https://github.com/Azure/azure-dev) သို့ issues တွေ တင်ပါ
+1. **နောက်တစ်ဆင့်များ [မော်ဒယ်တပ်ဆင်မှု လမ်းညွှန်](../chapter-02-ai-development/ai-model-deployment.md)** ကို ပြန်လည်သုံးသပ်ပြီး တပ်ဆင်မှုဆိုင်ရာ အကောင်းဆုံးကျင့်စဉ်များကို လေ့လာပါ
+2. **လုပ်ငန်းသုံး AI အလေ့အကျင့်များ [ကို ပြီးမြောက်အောင် လေ့လာပြီး](../chapter-08-production/production-ai-practices.md)** လုပ်ငန်းအဆင့်သုံး ဖြေရှင်းချက်များကို ရယူပါ
+3. **အကူအညီအတွက် [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** သို့ ဝင်ရောက်ပါ
+4. **ပြဿနာများကို** တွင် [AZD GitHub repository](https://github.com/Azure/azure-dev) AZD ဆိုင်ရာ ပြဿနာများအတွက် တင်ပြပါ
 
-## ရင်းမြစ်များ
+## အရင်းအမြစ်များ
 
-- [Microsoft Foundry Models Service Troubleshooting](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Apps Troubleshooting](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Search Troubleshooting](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - သင်၏ code editor တွင် Azure ပြဿနာရှာဖွေကိရိယာများ ထည့်သွင်းရန်: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI ခွဲတမ်းနှင့် တောင်းဆိုမှုနှုန်းကန့်သတ်ခြင်း ပြဿနာဖြေရှင်းခြင်း](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps ပြဿနာဖြေရှင်းခြင်း](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Search ပြဿနာဖြေရှင်းခြင်း](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - သင့် editor တွင် Azure ပြဿနာဖြေရှင်းရေး skill များကို ထည့်သွင်းပါ - `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**အခန်း သွားလာမှု:**
-- **📚 သင်တန်း မူလစာမျက်နှာ**: [AZD For Beginners](../../README.md)
-- **📖 ခုနှစ်အခန်း**: အခန်း 7 - ပြဿနာဖြေရှင်းခြင်းနှင့် ဂရပ်ဘာဂ်ရှင်း
-- **⬅️ မကြာသေးမီ**: [Debugging Guide](debugging.md)
-- **➡️ နောက်တစ်ခန်း**: [Chapter 8: Production & Enterprise Patterns](../chapter-08-production/production-ai-practices.md)
-- **🤖 ဆက်စပ်**: [Chapter 2: AI-First Development](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 ကိုးကားချက်**: [Azure Developer CLI Troubleshooting](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+**အခန်းသို့ သွားရန်:**
+- **📚 သင်တန်း ပင်မစာမျက်နှာ**: [စတင်လေ့လာသူများအတွက် AZD](../../README.md)
+- **📖 လက်ရှိအခန်း**: အခန်း ၇ - ပြဿနာဖြေရှင်းခြင်းနှင့် အမှားရှာဖွေခြင်း
+- **⬅️ ယခင်**: [အမှားရှာဖွေခြင်း လမ်းညွှန်](debugging.md)
+- **➡️ နောက်အခန်း**: [အခန်း ၈ - ထုတ်လုပ်ရေးနှင့် လုပ်ငန်းအဆင့် ပုံစံများ](../chapter-08-production/production-ai-practices.md)
+- **🤖 ဆက်စပ်**: [အခန်း ၂ - AI ကို ဦးစားပေးသော ဖွံ့ဖြိုးရေး](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 ကိုးကားရန်**: [Azure Developer CLI ပြဿနာဖြေရှင်းခြင်း](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**: ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်ရေးအပေါ် ကြိုးပမ်းနေသော်လည်း အလိုအလျောက် ဘာသာပြန်ချက်များတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း ကျေးဇူးပြု၍ သတိထားပါ။ မူလစာတမ်းကို မူလဘာသာဖြင့်သာ အာဏာရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်စဉ်းစားရန် သင့်တော်သည်။ အရေးပါတဲ့ အချက်အလက်များအတွက် လူ့ကျွမ်းကျင် ဘာသာပြန် ဆောင်ရွက်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုမှုကြောင့် ဖြစ်ပေါ်လာသော နားမလည်မှုများ သို့မဟုတ် မှားယွင်းချက်များအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

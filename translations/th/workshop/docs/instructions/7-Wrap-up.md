@@ -1,6 +1,7 @@
 # 7. สรุปและขั้นตอนถัดไป
 
-!!! tip "ข้อความสำคัญหลักคือ"
+> [!TIP]
+> **ประเด็นสำคัญที่ได้เรียนรู้คือ**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -11,96 +12,96 @@
 
 ## 1. สิ่งที่คุณทำสำเร็จ
 
-ขอแสดงความยินดี! ในเวิร์กช็อปนี้ คุณได้ทำสำเร็จ:
+ยินดีด้วย! ในเวิร์กช็อปนี้ คุณทำสิ่งต่อไปนี้สำเร็จแล้ว:
 
-| โมดูล | สิ่งที่ทำได้ |
+| โมดูล | สิ่งที่ทำสำเร็จ |
 |:---|:---|
-| **โมดูล 1** | ค้นพบ Azure Developer CLI และเลือกเทมเพลต AI |
-| **โมดูล 2** | ติดตั้งและตรวจสอบโซลูชัน AI agents ครบถ้วน |
-| **โมดูล 3** | แยกโครงสร้างเทมเพลตเพื่อเข้าใจสถาปัตยกรรม |
-| **โมดูล 4** | สำรวจการกำหนดค่า `azure.yaml` และ lifecycle hooks |
+| **โมดูล 1** | ทำความรู้จัก Azure Developer CLI และเลือกเทมเพลต AI |
+| **โมดูล 2** | ปรับใช้และตรวจสอบความถูกต้องของโซลูชัน AI agents ที่สมบูรณ์ |
+| **โมดูล 3** | แยกส่วนเทมเพลตเพื่อทำความเข้าใจสถาปัตยกรรม |
+| **โมดูล 4** | สำรวจการกำหนดค่า `azure.yaml` และฮุกวงจรการทำงาน |
 | **โมดูล 5** | ปรับแต่งเทมเพลตให้เหมาะกับสถานการณ์ของคุณ |
-| **โมดูล 6** | ปิดโครงสร้างพื้นฐานอย่างปลอดภัยและจัดการทรัพยากร |
+| **โมดูล 6** | รื้อถอนโครงสร้างพื้นฐานอย่างปลอดภัยและจัดการทรัพยากร |
 
 ---
 
-## 2. แนวคิดหลักที่ทำความเข้าใจ
+## 2. แนวคิดสำคัญที่เชี่ยวชาญ
 
 ### Azure Developer CLI (azd)
-- `azd init` - เริ่มโปรเจกต์จากเทมเพลต
-- `azd up` - เตรียมและติดตั้งด้วยคำสั่งเดียว
-- `azd env` - จัดการตัวแปรสิ่งแวดล้อม
-- `azd down` - ทำความสะอาดทรัพยากรอย่างปลอดภัย
+- `azd init` - เริ่มต้นโครงการจากเทมเพลต
+- `azd up` - จัดเตรียมและปรับใช้ด้วยคำสั่งเดียว
+- `azd env` - จัดการตัวแปรสภาพแวดล้อม
+- `azd down` - ล้างทรัพยากรอย่างปลอดภัย
 
 ### โครงสร้างเทมเพลต AZD
-- `azure.yaml` - การกำหนดค่าและ deployment hooks
-- `infra/` - โค้ดโครงสร้างพื้นฐาน Bicep
-- `src/` - โค้ดแอปพลิเคชันต้นฉบับ
+- `azure.yaml` - การกำหนดค่าและฮุกการปรับใช้
+- `infra/` - โครงสร้างพื้นฐานแบบโค้ดด้วย Bicep
+- `src/` - ซอร์สโค้ดของแอปพลิเคชัน
 - `scripts/` - สคริปต์การทำงานอัตโนมัติและการตั้งค่า
 
 ### ความสามารถของ Microsoft Foundry
 - บริการ AI Agent สำหรับผู้ช่วยอัจฉริยะ
-- การค้นหาไฟล์และ Azure AI Search สำหรับการดึงข้อมูลความรู้
-- ระบบติดตาม ตรวจสอบ และประเมินผลในตัว
-- Red teaming สำหรับการตรวจสอบความปลอดภัย AI
+- File Search และ Azure AI Search สำหรับการค้นหาความรู้
+- การติดตาม การตรวจสอบ และการประเมินผลในตัว
+- Red teaming สำหรับการตรวจสอบความปลอดภัยของ AI
 
 ---
 
-## 3. ดำเนินการเรียนรู้ต่อไป
+## 3. เรียนรู้ต่อไป
 
 ### ขั้นตอนถัดไปที่แนะนำ
 
-| เส้นทาง | แหล่งข้อมูล | ระยะเวลา |
+| เส้นทาง | แหล่งข้อมูล | เวลา |
 |:---|:---|:---|
-| **คอร์สครบถ้วน** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | เรียนตามสะดวก |
-| **ลองเทมเพลตอื่น** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 ชั่วโมง |
-| **ดำน้ำลึก** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | เรียนรู้อย่างต่อเนื่อง |
-| **ชุมชน** | [Azure Discord](https://aka.ms/foundry/discord) | เข้าร่วมวันนี้! |
+| **เรียนหลักสูตรให้จบ** | [หลักสูตร AZD สำหรับผู้เริ่มต้น](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | เรียนตามจังหวะของคุณ |
+| **ลองใช้เทมเพลตอื่น** | [เทมเพลต Microsoft Foundry](https://ai.azure.com/templates) | 1-2 ชั่วโมง |
+| **ศึกษาเชิงลึก** | [เอกสารประกอบ Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | ต่อเนื่อง |
+| **ชุมชน** | [Discord ของ Azure](https://aka.ms/foundry/discord) | เข้าร่วมได้วันนี้! |
 
-### เทมเพลตที่แนะนำให้ลองต่อไป
+### เทมเพลตแนะนำให้ลองต่อ
 
-1. **[เริ่มต้นกับ AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - แชทพื้นฐานกับข้อมูลของคุณ
-2. **[สาธิต Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - รูปแบบ RAG ขั้นสูง
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - สถานการณ์ค้าปลีกในองค์กร
+1. **[เริ่มต้นใช้งาน AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - แชตพื้นฐานที่ใช้ข้อมูลของคุณ
+2. **[ตัวอย่าง Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - รูปแบบ RAG ขั้นสูง
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - สถานการณ์ธุรกิจค้าปลีกระดับองค์กร
 
 ---
 
-## 4. ท้าทายเวิร์กช็อป
+## 4. โจทย์ท้าทายในเวิร์กช็อป
 
-พร้อมทดสอบทักษะหรือยัง? ลองทำความท้าทายเหล่านี้:
+พร้อมทดสอบทักษะของคุณหรือยัง? ลองทำโจทย์ท้าทายเหล่านี้:
 
-| ความท้าทาย | คำอธิบาย | ระดับความยาก |
+| โจทย์ท้าทาย | คำอธิบาย | ความยาก |
 |:---|:---|:---|
-| **1. สถานการณ์หลายเอเจนต์** | ติดตั้งและปรับแต่งสำหรับอุตสาหกรรมต่างๆ (เช่น สาธารณสุข การเงิน) | ⭐⭐ |
-| **2. ฐานความรู้กำหนดเอง** | เพิ่มไฟล์ข้อมูลของคุณเองและสร้างดัชนีค้นหาที่กำหนดเอง | ⭐⭐⭐ |
-| **3. ติดตั้งสำหรับโปรดักชัน** | ตั้งค่า CI/CD ด้วย GitHub Actions โดยใช้ `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. สถานการณ์แบบหลายเอเจนต์** | ปรับใช้และปรับแต่งสำหรับอุตสาหกรรมอื่น (เช่น สาธารณสุข การเงิน) | ⭐⭐ |
+| **2. ฐานความรู้แบบกำหนดเอง** | เพิ่มไฟล์ข้อมูลของคุณเองและสร้างดัชนีการค้นหาแบบกำหนดเอง | ⭐⭐⭐ |
+| **3. การปรับใช้จริง** | ตั้งค่า CI/CD ด้วย GitHub Actions โดยใช้ `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. แบ่งปันความคิดเห็นของคุณ
+## 5. แชร์ความคิดเห็นของคุณ
 
-ความคิดเห็นของคุณช่วยให้เราปรับปรุงเวิร์กช็อปนี้ได้ดีขึ้น!
+ความคิดเห็นของคุณช่วยให้เราปรับปรุงเวิร์กช็อปนี้ได้!
 
-- **GitHub Issues**: [ส่งความคิดเห็น](https://github.com/microsoft/azd-for-beginners/issues) - แท็กด้วย `Workshop`
-- **Discord**: เข้าร่วม [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - โพสต์ใน `#get-help`
-- **การมีส่วนร่วม**: ช่วยปรับปรุงเวิร์กช็อปด้วยการส่ง pull requests!
+- **ปัญหาใน GitHub**: [ส่งความคิดเห็น](https://github.com/microsoft/azd-for-beginners/issues) - ติดแท็กด้วย `Workshop`
+- **Discord**: เข้าร่วม [Discord ของ Microsoft Foundry](https://aka.ms/foundry/discord) - โพสต์ใน `#get-help`
+- **การมีส่วนร่วม**: ช่วยปรับปรุงเวิร์กช็อปโดยส่ง pull request!
 
 ---
 
 ## ขอบคุณ! 🎉
 
-ขอบคุณที่เข้าร่วมเวิร์กช็อป AZD for AI Developers หวังว่าประสบการณ์นี้จะช่วยให้คุณมีทักษะและความมั่นใจในการสร้างและติดตั้งแอปพลิเคชัน AI บน Azure
+ขอบคุณที่เรียนเวิร์กช็อป AZD สำหรับนักพัฒนา AI จนจบ เราหวังว่าประสบการณ์นี้จะช่วยให้คุณมีทักษะและความมั่นใจในการสร้างและปรับใช้แอปพลิเคชัน AI บน Azure
 
-**สร้างต่อไป เรียนรู้ต่อไป และยินดีต้อนรับเข้าสู่ชุมชนนักพัฒนา Azure AI!**
+**สร้างต่อไป เรียนรู้ต่อไป และยินดีต้อนรับสู่ชุมชนนักพัฒนา Azure AI!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 หน้าแรกคอร์ส** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 เอกสาร** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ เทมเพลต AI** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
-| **💬 ชุมชน** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **📚 หน้าหลักหลักสูตร** | [AZD สำหรับผู้เริ่มต้น](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 เอกสารประกอบ** | [เอกสาร Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ เทมเพลต AI** | [เทมเพลต Microsoft Foundry](https://ai.azure.com/templates) |
+| **💬 ชุมชน** | [Discord ของ Azure](https://aka.ms/foundry/discord) |
 
 ---
 

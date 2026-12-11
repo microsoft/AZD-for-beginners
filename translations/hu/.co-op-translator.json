@@ -29,85 +29,6 @@
     "source_file": "SUPPORT.md",
     "language_code": "hu"
   },
-  "__translation_failures__": {
-    "resources/faq.md": {
-      "original_hash": "1f8cb1cf82acc313df97672ab50bda52",
-      "source_file": "resources/faq.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:32:43+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 2.2.2.1.1.1.1.1.1 of 'faq.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-08-production/production-ai-practices.md": {
-      "original_hash": "9fbedacd6668e71b42c90685832ae72c",
-      "source_file": "docs/chapter-08-production/production-ai-practices.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:39:50+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 3.2.1.1.1.1 of 'production-ai-practices.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-05-multi-agent/README.md": {
-      "original_hash": "5bbef9555e34f6ebdc22ea9a3e666f32",
-      "source_file": "docs/chapter-05-multi-agent/README.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:42:03+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-      "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
-      "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:45:00+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 3.2.1.1.1 of 'microsoft-foundry-integration.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "docs/chapter-01-foundation/installation.md": {
-      "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
-      "source_file": "docs/chapter-01-foundation/installation.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:53:49+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1 of 'installation.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/7-Wrap-up.md": {
-      "original_hash": "df42692b5f631b684ee50df9016cd97f",
-      "source_file": "workshop/docs/instructions/7-Wrap-up.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:55:32+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.2.1.1 of '7-Wrap-up.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/docs/instructions/1-Select-AI-Template.md": {
-      "original_hash": "cb2d2ea3d9bc193741d132adea22d503",
-      "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
-      "language_code": "hu",
-      "failure_date": "2026-12-02T22:57:43+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1 of '1-Select-AI-Template.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
-  },
   "changelog.md": {
     "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
     "translation_date": "2026-11-19T02:45:42+00:00",
@@ -151,8 +72,8 @@
     "language_code": "hu"
   },
   "docs/chapter-01-foundation/installation.md": {
-    "original_hash": "fae2b628a15559c6ac4578f2fe89f3da",
-    "translation_date": "2026-04-03T06:16:06+00:00",
+    "original_hash": "e8b4f7bac9f25c6c1e850ae1524992ad",
+    "translation_date": "2026-12-10T19:46:16+00:00",
     "source_file": "docs/chapter-01-foundation/installation.md",
     "language_code": "hu"
   },
@@ -181,8 +102,8 @@
     "language_code": "hu"
   },
   "docs/chapter-02-ai-development/microsoft-foundry-integration.md": {
-    "original_hash": "587493753592edf28d4ae3751060c7a6",
-    "translation_date": "2026-07-14T09:21:43+00:00",
+    "original_hash": "a06e914b625f8c251fa2bfcab0d01057",
+    "translation_date": "2026-12-10T19:45:29+00:00",
     "source_file": "docs/chapter-02-ai-development/microsoft-foundry-integration.md",
     "language_code": "hu"
   },
@@ -229,8 +150,8 @@
     "language_code": "hu"
   },
   "docs/chapter-05-multi-agent/README.md": {
-    "original_hash": "85a78b167c21ce7eefb578ec12fccccd",
-    "translation_date": "2026-07-14T09:12:06+00:00",
+    "original_hash": "5bbef9555e34f6ebdc22ea9a3e666f32",
+    "translation_date": "2026-12-10T19:42:56+00:00",
     "source_file": "docs/chapter-05-multi-agent/README.md",
     "language_code": "hu"
   },
@@ -307,8 +228,8 @@
     "language_code": "hu"
   },
   "docs/chapter-08-production/production-ai-practices.md": {
-    "original_hash": "fff54557a5adf5d227f16a0ee3bd574c",
-    "translation_date": "2026-06-17T03:05:23+00:00",
+    "original_hash": "9fbedacd6668e71b42c90685832ae72c",
+    "translation_date": "2026-12-10T19:42:32+00:00",
     "source_file": "docs/chapter-08-production/production-ai-practices.md",
     "language_code": "hu"
   },
@@ -373,8 +294,8 @@
     "language_code": "hu"
   },
   "resources/faq.md": {
-    "original_hash": "157fc29d4908b0723bb9264765a71187",
-    "translation_date": "2026-02-10T20:04:02+00:00",
+    "original_hash": "1f8cb1cf82acc313df97672ab50bda52",
+    "translation_date": "2026-12-10T19:39:11+00:00",
     "source_file": "resources/faq.md",
     "language_code": "hu"
   },
@@ -409,44 +330,44 @@
     "language_code": "hu"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "aae1218e5db7f2e2325b0e7cbbd6528f",
-    "translation_date": "2026-04-03T06:00:14+00:00",
+    "original_hash": "f20b004501b01555b17f29e9efa804c6",
+    "translation_date": "2026-12-10T19:47:54+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "hu"
   },
   "workshop/docs/instructions/2-Validate-AI-Template.md": {
-    "original_hash": "08d94072fd61ef49bd86481689cb0484",
-    "translation_date": "2026-11-09T21:34:38+00:00",
+    "original_hash": "2cc4a4384ba19a19b1ba9a95b63745cc",
+    "translation_date": "2026-12-10T19:46:20+00:00",
     "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
     "language_code": "hu"
   },
   "workshop/docs/instructions/3-Deconstruct-AI-Template.md": {
-    "original_hash": "4cd857b094d9c67f2ec442e741880fcf",
-    "translation_date": "2026-11-09T21:41:05+00:00",
+    "original_hash": "21fe23b8de674098843df9b0164f9bdd",
+    "translation_date": "2026-12-10T19:48:51+00:00",
     "source_file": "workshop/docs/instructions/3-Deconstruct-AI-Template.md",
     "language_code": "hu"
   },
   "workshop/docs/instructions/4-Configure-AI-Template.md": {
-    "original_hash": "3e735428a799a6f640ebdcc104fc6c21",
-    "translation_date": "2026-11-09T21:37:10+00:00",
+    "original_hash": "0a7300cae9a93a40e4836af62f277bff",
+    "translation_date": "2026-12-10T19:46:53+00:00",
     "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
     "language_code": "hu"
   },
   "workshop/docs/instructions/5-Customize-AI-Template.md": {
-    "original_hash": "410e2d90e99dd859ab507e0b479a5224",
-    "translation_date": "2026-11-19T03:27:09+00:00",
+    "original_hash": "f69fee352c338ad5d49112408910a0a1",
+    "translation_date": "2026-12-10T19:48:47+00:00",
     "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
     "language_code": "hu"
   },
   "workshop/docs/instructions/6-Teardown-Infrastructure.md": {
-    "original_hash": "f2aa918226e9dbeb7b96ebd4f013247f",
-    "translation_date": "2026-11-19T03:27:16+00:00",
+    "original_hash": "b57566ff4c0aa41b71466064ed131d1c",
+    "translation_date": "2026-12-10T19:49:32+00:00",
     "source_file": "workshop/docs/instructions/6-Teardown-Infrastructure.md",
     "language_code": "hu"
   },
   "workshop/docs/instructions/7-Wrap-up.md": {
-    "original_hash": "4b73601423614f138c2b54df94ea105a",
-    "translation_date": "2026-02-10T20:11:20+00:00",
+    "original_hash": "22f0fbf7858d34354c39f82f1244a388",
+    "translation_date": "2026-12-10T19:46:44+00:00",
     "source_file": "workshop/docs/instructions/7-Wrap-up.md",
     "language_code": "hu"
   }

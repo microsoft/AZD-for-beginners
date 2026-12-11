@@ -1,6 +1,7 @@
 # 4. Sanidi Kiolezo
 
-!!! tip "MWISHONI WA MODULI HII UTAWEZA"
+> [!TIP]
+> **Mwisho wa Moduli Hii, Utaweza:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ Kuchagua mfano wa mazungumzo tofauti, sasisha **jina, toleo, muundo, SKU, na uwe
 
 ## 4. Maabara: wezesha utafutaji wa hiari na ufuatiliaji
 
-!!! warning "Mipangilio hii inaweza kuongeza rasilimali zinazotozwa"
+> [!WARNING]
+> **Mipangilio hii inaweza kuongeza rasilimali zinazotozwa**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

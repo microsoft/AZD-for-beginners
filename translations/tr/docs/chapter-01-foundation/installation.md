@@ -1,208 +1,209 @@
-# Kurulum ve Başlangıç Rehberi
+# Kurulum ve Yapılandırma Kılavuzu
 
-**Bölüm Gezinme:**
-- **📚 Kurs Anasayfası**: [AZD For Beginners](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 1 - Temel & Hızlı Başlangıç
-- **⬅️ Önceki**: [AZD Basics](azd-basics.md)
+**Bölüm Gezintisi:**
+- **📚 Kursun Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 1 &#45; Temeller ve Hızlı Başlangıç
+- **⬅️ Önceki**: [AZD&#39;nin Temelleri](azd-basics.md)
 - **➡️ Sonraki**: [İlk Projeniz](first-project.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 2: AI-İlk Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 2&#58; Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Giriş
 
-Bu kapsamlı kılavuz, Azure Developer CLI (azd)'yi sisteminize nasıl yükleyip yapılandıracağınızı adım adım gösterecektir. Farklı işletim sistemleri için birden fazla kurulum yöntemi, kimlik doğrulama ayarları ve Azure dağıtımları için geliştirme ortamınızı hazırlamak üzere başlangıç yapılandırmasını öğreneceksiniz.
+Bu kapsamlı kılavuz, Azure Developer CLI&#39;ı yükleme ve yapılandırma sürecinde size adım adım yol gösterecek (azd) sisteminizde&#46; Azure dağıtımları için geliştirme ortamınızı hazırlamak üzere farklı işletim sistemlerine yönelik çeşitli yükleme yöntemlerini, kimlik doğrulama kurulumunu ve ilk yapılandırmayı öğreneceksiniz&#46;
 
 ## Öğrenme Hedefleri
 
-Bu dersin sonunda şunları yapabileceksiniz:
-- Azure Developer CLI'yi işletim sisteminize başarıyla yüklemek
-- Azure ile kimlik doğrulamayı birden fazla yöntemle yapılandırmak
-- Geliştirme ortamınızı gerekli önkoşullarla kurmak
-- Farklı kurulum seçeneklerini ve her birini ne zaman kullanmanız gerektiğini anlamak
-- Yaygın kurulum ve yapılandırma sorunlarını gidermek
+Bu dersin sonunda şunları yapabileceksiniz&#58;
+- Azure Developer CLI&#39;ı işletim sisteminize başarıyla yüklemek
+- Birden çok yöntem kullanarak Azure kimlik doğrulamasını yapılandırmak
+- Gerekli ön koşullarla geliştirme ortamınızı kurmak
+- Farklı yükleme seçeneklerini ve her birinin ne zaman kullanılacağını anlamak
+- Yaygın yükleme ve kurulum sorunlarını gidermek
 
 ## Öğrenme Çıktıları
 
-Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
-- Platformunuz için uygun yöntemi kullanarak azd'yi yüklemek
-- azd auth login ile Azure'a kimlik doğrulaması yapmak
-- Kurulumu doğrulamak ve temel azd komutlarını test etmek
-- azd kullanımını en iyi hale getirecek şekilde geliştirme ortamınızı yapılandırmak
-- Yaygın kurulum problemlerini bağımsız olarak çözmek
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz&#58;
+- Platformunuza uygun yöntemi kullanarak azd&#39;yi yüklemek
+- azd auth login kullanarak Azure&#39;da kimlik doğrulaması yapmak
+- Yüklemenizi doğrulamak ve temel azd komutlarını sınamak
+- azd&#39;yi verimli kullanmak için geliştirme ortamınızı yapılandırmak
+- Yaygın yükleme sorunlarını bağımsız olarak çözmek
 
-Bu kılavuz, işletim sisteminiz veya geliştirme ortamınız ne olursa olsun Azure Developer CLI'yi sisteminize yüklemenize ve yapılandırmanıza yardımcı olacaktır.
+Bu kılavuz, işletim sisteminiz veya geliştirme ortamınız ne olursa olsun Azure Developer CLI&#39;ı sisteminize yükleyip yapılandırmanıza yardımcı olacaktır&#46;
 
-## Önkoşullar
+## Ön Koşullar
 
-azd'yi yüklemeden önce şunlara sahip olduğunuzdan emin olun:
-- **Azure subscription** - [Ücretsiz hesap oluşturun](https://azure.microsoft.com/free/)
-- **Azure CLI** - Kimlik doğrulama ve kaynak yönetimi için
-- **Git** - Şablonları klonlama ve sürüm kontrolü için
-- **Docker** (isteğe bağlı) - Konteyner tabanlı uygulamalar için
+azd&#39;yi yüklemeden önce aşağıdakilere sahip olduğunuzdan emin olun&#58;
+- **Azure aboneliği** - [Ücretsiz hesap oluşturun](https://azure.microsoft.com/free/)
+- **Azure CLI** (isteğe bağlı) &#45; Açıkça çalıştıran örnekler için `az`; azd kimlik doğrulamasını bağımsız olarak yapar
+- **Git** &#45; Şablonları kopyalamak ve sürüm denetimi için
+- **Docker** (isteğe bağlı) &#45; Kapsayıcılı uygulamalar için
 
-## Kurulum Yöntemleri
+**Bölüm 2 Foundry GA yolu:** AZD&#39;yi kullanın **1&#46;37&#46;0 veya sonraki bir sürümünü**, paketini yüklemek için kullanın ve `azd ext install microsoft.foundry`Python **3.13+** ile güncel **uv** barındırılan aracı örneği için kullanın&#46; Kod dağıtım modu derlemeyi uzaktan yapar; bu nedenle yerel Docker derlemesi gerekmez&#46; Foundry izinleri, bölgesel model kullanılabilirliği ve kota yine gereklidir; bkz&#46; [barındırılan aracı kurulumu](../chapter-02-ai-development/microsoft-foundry-integration.md#1-prepare-and-initialize).
+
+## Yükleme Yöntemleri
 
 ### Windows
 
-#### Seçenek 1: Windows Paket Yöneticisi (Önerilen)
+#### 1&#46; Seçenek&#58; Windows Paket Yöneticisi (Önerilen)
 ```cmd
 winget install microsoft.azd
 ```
 
-#### Seçenek 2: PowerShell Yükleme Betiği
+#### 2&#46; Seçenek&#58; PowerShell Yükleme Betiği
 ```powershell
-# winget kullanılamadığında faydalıdır
+# Useful when winget is unavailable
 powershell -ex AllSigned -c "Invoke-RestMethod 'https://aka.ms/install-azd.ps1' | Invoke-Expression"
 ```
 
-#### Seçenek 3: Chocolatey
+#### 3&#46; Seçenek&#58; Chocolatey
 ```cmd
 choco install azd
 ```
 
-#### Seçenek 4: Manuel Kurulum
-1. En son sürümü [GitHub](https://github.com/Azure/azure-dev/releases)'den indirin
-2. `C:\Program Files\azd\` dizinine çıkarın
+#### 4&#46; Seçenek&#58; Elle Yükleme
+1. En son sürümü şuradan indirin&#58; [GitHub](https://github.com/Azure/azure-dev/releases)
+2. Şuraya çıkarın&#58; `C:\Program Files\azd\`
 3. PATH ortam değişkenine ekleyin
 
 ### macOS
 
-#### Seçenek 1: Homebrew (Önerilen)
+#### 1&#46; Seçenek&#58; Homebrew (Önerilen)
 ```bash
 brew tap azure/azd
 brew install azd
 ```
 
-#### Seçenek 2: Yükleme Betiği
+#### 2&#46; Seçenek&#58; Yükleme Betiği
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-#### Seçenek 3: Manuel Kurulum
-```bash
-# İndir ve yükle
-curl -fsSL https://aka.ms/install-azd.sh | bash -s -- --base-url https://github.com/Azure/azure-dev/releases/latest/download --verbose
-```
+#### 3&#46; Seçenek&#58; Elle Yükleme
+macOS mimarinize uygun arşivi şuradaki [sürüm varlıklarından](https://github.com/Azure/azure-dev/releases)indirin, arşivi çıkarın ve `azd` ikilisini `PATH`.
 
 ### Linux
 
-#### Seçenek 1: Yükleme Betiği (Önerilen)
+#### 1&#46; Seçenek&#58; Yükleme Betiği (Önerilen)
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-#### Seçenek 2: Paket Yöneticileri
+#### 2&#46; Seçenek&#58; Paket Yöneticileri
 
-**Sürüm varlıklarından manuel kurulum:**
+**Sürüm varlıklarından elle yükleme:**
 ```bash
-# Linux mimariniz için en son arşivi şu adresten indirin:
+# Download the latest archive for your Linux architecture from:
 # https://github.com/Azure/azure-dev/releases
-# Ardından arşivi çıkarın ve azd ikili dosyasını PATH'ınıza ekleyin.
+# Then extract it and add the azd binary to your PATH.
 ```
 
 ### GitHub Codespaces
 
-Bazı Codespaces ve geliştirme kapsayıcı (dev container) ortamları zaten `azd` içerir, ancak varsaymak yerine bunu doğrulamalısınız:
+Bazı Codespaces ve geliştirme kapsayıcısı ortamlarında `azd`önceden bulunur; ancak bunu varsaymak yerine doğrulamanız gerekir&#58;
 
 ```bash
 azd version
 ```
 
-Eğer `azd` eksikse, ortam için standart betikle yükleyin.
+Eğer `azd` yüklü değilse, ortam için standart betiği kullanarak yükleyin&#46;
 
 ### Docker
 
 ```bash
-# azd'yi bir konteyner içinde çalıştır
-docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest
+# Run azd in a container
+docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest
 
-# Daha kolay kullanım için bir takma ad oluştur
-alias azd='docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
+# Create an alias for easier use
+alias azd='docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
 ```
 
-## ✅ Kurulumu Doğrulayın
+Bu geçici kapsayıcı, çalıştırmalar arasında oturum açma durumunu korumaz&#46; Tekrarlanan dağıtımlar için [geliştirme kapsayıcısı kurulumunu](dev-containers.md)kullanın; kapsayıcı derlemeleri ayrıca kapsayıcının içinden erişilebilen bir Docker arka plan programı gerektirir&#46;
 
-Kurulumdan sonra azd'nin düzgün çalıştığını doğrulayın:
+## ✅ Yüklemeyi Doğrulayın
+
+Yüklemeden sonra azd&#39;nin düzgün çalıştığını doğrulayın&#58;
 
 ```bash
-# Sürümü kontrol et
+# Check version
 azd version
 
-# Yardımı görüntüle
+# View help
 azd --help
 
-# Kullanılabilir şablonları listele
+# List available templates
 azd template list
 ```
 
-Beklenen çıktı:
+Beklenen çıktı&#58;
 ```
 azd version 1.x.x (commit xxxxxx)
 ```
 
-**Not**: Gerçek sürüm numarası değişebilir. En son sürüm için [Azure Developer CLI sürümleri](https://github.com/Azure/azure-dev/releases) sayfasına bakın.
+**Not**: Gerçek sürüm numarası değişiklik gösterecektir&#46; En son sürüm için [Azure Developer CLI sürümlerine](https://github.com/Azure/azure-dev/releases) bakın&#46;
 
-**✅ Kurulum Başarısı Kontrol Listesi:**
-- [ ] `azd version` hata vermeden sürüm numarasını gösterir
-- [ ] `azd --help` komut belgelerini gösterir
+**✅ Yükleme Başarısı Kontrol Listesi:**
+- [ ] `azd version` sürüm numarasını hatasız gösterir
+- [ ] `azd --help` komut belgelerini görüntüler
 - [ ] `azd template list` kullanılabilir şablonları gösterir
-- [ ] Bir test dizini oluşturup `azd init`'i başarıyla çalıştırabilirsiniz
+- [ ] Bir test dizini oluşturup şu komutu çalıştırabilirsiniz&#58; `azd init` başarıyla
 
-**Eğer tüm kontroller geçerse, [İlk Projeniz](first-project.md)'e geçmeye hazırsınız!**
+**Tüm kontroller başarılıysa, devam etmeye hazırsınız&#58; [İlk Projeniz](first-project.md)!**
 
-## Kimlik Doğrulama Ayarı
+## Kimlik Doğrulama Kurulumu
 
-### Yeni Başlayanlar için Önerilen Kurulum
+### Yeni Başlayanlar İçin Önerilen Kurulum
 
-AZD-öncelikli iş akışları için `azd auth login` ile oturum açın.
+AZD öncelikli iş akışlarında oturum açmak için `azd auth login`.
 
 ```bash
-# azd up gibi AZD komutları için gereklidir
+# Required for AZD commands such as azd up
 azd auth login
 
-# AZD kimlik doğrulama durumunu doğrulayın
+# Verify AZD authentication status
 azd auth login --check-status
 ```
 
-Azure CLI ile oturum açmayı yalnızca kurs sırasında kendiniz `az` komutları çalıştırmayı planlıyorsanız kullanın.
+Ders boyunca Azure CLI komutlarını kendiniz çalıştırmayı planlıyorsanız Azure CLI oturum açma yöntemini kullanın&#46; `az` komutlarını kendiniz çalıştıracaksanız&#46;
 
-### Azure CLI Kimlik Doğrulaması (İsteğe Bağlı)
+### Azure CLI Kimlik Doğrulaması (İsteğe bağlı)
 ```bash
-# Azure CLI yüklü değilse yükleyin
+# Install Azure CLI if not already installed
 # Windows: winget install Microsoft.AzureCLI
 # macOS: brew install azure-cli
-# Linux: dağıtımınız için Azure CLI kurulum belgelerine bakın
+# Linux: see the Azure CLI install docs for your distribution
 
-# Azure'a giriş yapın
+# Login to Azure
 az login
 
-# Kimlik doğrulamasını doğrulayın
+# Verify authentication
 az account show
 ```
 
 ### Hangi Oturum Açma Akışını Kullanmalısınız?
 
-- Başlangıç AZD yolunu takip ediyor ve ağırlıklı olarak `azd` komutları çalıştırıyorsanız `azd auth login` kullanın.
-- Doğrudan kaynakları incelemek veya `az account show` gibi Azure CLI komutları çalıştırmak istediğinizde ayrıca `az login` kullanın.
-- Bir egzersiz hem `azd` hem `az` komutlarını içeriyorsa, başta her iki oturum açma komutunu bir kez çalıştırın.
+- Kullanımı `azd auth login` yeni başlayanlara yönelik AZD yolunu izliyor ve çoğunlukla `azd` komutlarını çalıştırıyorsanız&#46;
+- Şunu da kullanın&#58; `az login` gibi Azure CLI komutlarını çalıştırmak `az account show` veya kaynakları doğrudan incelemek istiyorsanız&#46;
+- Bir alıştırmada hem `azd` hem de `az` komutları yer alıyorsa, başlangıçta her iki oturum açma komutunu da bir kez çalıştırın&#46;
 
-### Cihaz Kodu ile Kimlik Doğrulama
-Başsız bir sistemdeyseniz veya tarayıcı sorunları yaşıyorsanız:
+### Cihaz Kodu ile Kimlik Doğrulaması
+Başsız bir sistem kullanıyorsanız veya tarayıcı sorunları yaşıyorsanız&#58;
 ```bash
 azd auth login --use-device-code
 ```
 
-### Servis Prensibi (CI/CD)
-Otomatik ortamlarda:
+### Hizmet Sorumlusu (CI/CD)
+Otomatikleştirilmiş ortamlar için&#58;
 ```bash
 azd auth login \
-  --client-id <client-id> \
-  --client-secret <client-secret> \
-  --tenant-id <tenant-id>
+  --client-id "<client-id>" \
+  --client-secret "<client-secret>" \
+  --tenant-id "<tenant-id>"
 ```
 
-### Tam Kurulumunuzu Doğrulayın
+### Kurulumunuzun Tümünü Doğrulayın
 
-Bölüm 1'e başlamadan önce hızlı bir hazır olma kontrolü yapmak istiyorsanız:
+1&#46; Bölüme başlamadan önce hızlı bir hazırlık kontrolü yapmak isterseniz&#58;
 
 **Windows:**
 ```powershell
@@ -218,45 +219,44 @@ bash ./validate-setup.sh
 
 ### Genel Yapılandırma
 ```bash
-# Varsayılan aboneliği ayarla
-azd config set defaults.subscription <subscription-id>
+# Set default subscription
+azd config set defaults.subscription "<subscription-id>"
 
-# Varsayılan konumu ayarla
+# Set default location
 azd config set defaults.location eastus2
 
-# Tüm yapılandırmayı görüntüle
+# View all configuration
 azd config show
 ```
 
 ### Ortam Değişkenleri
 Kabuk profilinize ekleyin (`.bashrc`, `.zshrc`, `.profile`):
 ```bash
-# Azure yapılandırması
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 
-# azd yapılandırması
-export AZD_ALPHA_ENABLE_APPSERVICE_REMOTE_DEBUGGING=true
-export AZD_DEBUG=true  # Hata ayıklama günlük kaydını etkinleştir
+# Enable diagnostics per command rather than relying on undocumented variables
+azd version --debug
 ```
 
 ## IDE Entegrasyonu
 
 ### Visual Studio Code
-Azure Developer CLI uzantısını yükleyin:
-1. VS Code'u açın
-2. Uzantılar bölümüne gidin (Ctrl+Shift+X)
-3. "Azure Developer CLI" arayın
+Azure Developer CLI uzantısını yükleyin&#58;
+1. VS Code&#39;u açın
+2. Uzantılar&#39;a gidin (Ctrl+Shift+X)
+3. &#34;Azure Developer CLI&#34; için arama yapın
 4. Uzantıyı yükleyin
 
-Özellikler:
-- azure.yaml için IntelliSense
+Özellikler&#58;
+- azure&#46;yaml için IntelliSense
 - Entegre terminal komutları
-- Şablon gezintisi
+- Şablonlara göz atma
 - Dağıtım izleme
 
 ### GitHub Codespaces
-Bir `.devcontainer/devcontainer.json` oluşturun:
+Bir `.devcontainer/devcontainer.json`:
 ```json
 {
   "name": "Azure Developer CLI",
@@ -271,20 +271,20 @@ Bir `.devcontainer/devcontainer.json` oluşturun:
 ### IntelliJ/JetBrains
 1. Azure eklentisini yükleyin
 2. Azure kimlik bilgilerini yapılandırın
-3. Entegre terminali `azd` komutları için kullanın
+3. azd komutları için entegre terminali kullanın
 
-## 🐛 Kurulum Sorun Giderme
+## 🐛 Yükleme Sorunlarını Giderme
 
 ### Yaygın Sorunlar
 
 #### İzin Reddedildi (Windows)
 ```powershell
-# PowerShell'i Yönetici olarak çalıştırın
+# Run PowerShell as Administrator
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 #### PATH Sorunları
-azd'yi manuel olarak PATH'inize ekleyin:
+azd&#39;yi PATH&#39;inize elle ekleyin&#58;
 
 **Windows:**
 ```cmd
@@ -297,49 +297,46 @@ echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-#### Ağ/Proxy Sorunları
+#### Ağ/Ara Sunucu Sorunları
 ```bash
-# Proxy'yi yapılandır
-azd config set http.proxy http://proxy:8080
-azd config set https.proxy https://proxy:8080
-
-# SSL doğrulamasını atla (üretim için önerilmez)
-azd config set http.insecure true
+# Configure standard proxy environment variables for the current Bash session
+export HTTP_PROXY="http://proxy:8080"
+export HTTPS_PROXY="http://proxy:8080"
+# Use your organization's trusted CA configuration; do not disable TLS validation.
 ```
 
 #### Sürüm Çakışmaları
 ```bash
-# Eski kurulumları kaldır
+# Remove old installations
 # Windows: winget uninstall microsoft.azd
 # macOS: brew uninstall azd
-# Linux: yeniden yüklemeden önce önceki azd ikili dosyasını veya sembolik bağlantısını kaldırın
+# Linux: remove the previous azd binary or symlink before reinstalling
 
-# Yapılandırmayı temizle
+# Clean configuration
 rm -rf ~/.azd
 ```
 
 ### Daha Fazla Yardım Alma
 ```bash
-# Hata ayıklama günlük kaydını etkinleştir
-export AZD_DEBUG=true
-azd <command> --debug
+# Enable debug logging
+azd show --debug
 
-# Geçerli yapılandırmayı görüntüle
+# View current configuration
 azd config show
 
-# Geçerli dağıtım durumunu görüntüle
+# View current deployment status
 azd show
 ```
 
-## azd'yi Güncelleme
+## azd&#39;yi Güncelleme
 
-### Güncelleme Kontrolü
-azd daha yeni bir sürüm olduğunda uyarır ve mevcut build'inizi doğrulayabilirsiniz:
+### Güncellemeleri Denetleme
+azd, daha yeni bir sürüm kullanıma sunulduğunda sizi uyarır; ayrıca mevcut derlemenizi şu komutla doğrulayabilirsiniz&#58;
 ```bash
 azd version
 ```
 
-### Manuel Güncellemeler
+### Elle Güncelleme
 
 **Windows (winget):**
 ```cmd
@@ -356,102 +353,104 @@ brew upgrade azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-## 💡 Sıkça Sorulan Sorular
+## 💡 Sık Sorulan Sorular
 
 <details>
 <summary><strong>azd ile az CLI arasındaki fark nedir?</strong></summary>
 
-**Azure CLI (az)**: Bireysel Azure kaynaklarını yönetmek için düşük seviyeli araç
+**Azure CLI (az)**: Tek tek Azure kaynaklarını yönetmeye yönelik düşük seviyeli araç
 - `az webapp create`, `az storage account create`
-- Her seferinde tek bir kaynak
-- Altyapı yönetimi odaklı
+- Her seferinde bir kaynak
+- Altyapı yönetimine odaklanır
 
-**Azure Developer CLI (azd)**: Tam uygulama dağıtımları için yüksek seviyeli araç
-- `azd up` tüm uygulamayı ve tüm kaynakları dağıtır
+**Azure Developer CLI (azd)**: Uygulamaların eksiksiz dağıtımına yönelik üst düzey araç
+- `azd up` tüm kaynaklarıyla birlikte uygulamanın tamamını dağıtır
 - Şablon tabanlı iş akışları
-- Geliştirici verimliliği odaklı
+- Geliştirici verimliliğine odaklanır
 
-**Her ikisine de ihtiyacınız var**: azd kimlik doğrulama için az CLI'yi kullanır
+**Birbirlerinden bağımsızdırlar**: azd varsayılan olarak kendi kimlik doğrulamasını kullanır&#46; Azure CLI&#39;ı yalnızca şu komutlar için yükleyip oturum açın&#58; `az` komutları veya açıkça etkinleştirin `azd config set auth.useAzCliAuth true`.
 </details>
 
 <details>
-<summary><strong>Mevcut Azure kaynaklarıyla azd kullanabilir miyim?</strong></summary>
+<summary><strong>azd&#39;yi mevcut Azure kaynaklarıyla kullanabilir miyim?</strong></summary>
 
-Evet! Şunları yapabilirsiniz:
-1. Mevcut kaynakları azd ortamlarına içe aktarın
-2. Bicep şablonlarınızda mevcut kaynaklara referans verin
-3. Yeni dağıtımlarda azd'yi mevcut altyapıyla birlikte kullanın
+Evet! Şunları yapabilirsiniz&#58;
+1. Mevcut kaynakları azd ortamlarına aktarabilirsiniz
+2. Bicep şablonlarınızda mevcut kaynaklara başvurabilirsiniz
+3. Mevcut altyapının yanında yeni dağıtımlar için azd&#39;yi kullanabilirsiniz
 
-Detaylar için [Yapılandırma Kılavuzu](configuration.md)'na bakın.
+Ayrıntılar için [Yapılandırma Kılavuzu&#39;na](../chapter-03-configuration/configuration.md) bakın&#46;
 </details>
 
 <details>
-<summary><strong>azd Azure Government veya Azure China ile çalışıyor mu?</strong></summary>
+<summary><strong>azd, Azure Government veya Azure China ile çalışır mı?</strong></summary>
 
-Evet, bulut ortamını yapılandırın:
+Evet, bulutu yapılandırın&#58;
 ```bash
-# Azure Hükümeti
-az cloud set --name AzureUSGovernment
-az login
+# Azure Government (azd)
+azd config set cloud.name AzureUSGovernment
+azd auth login
 
-# Azure Çin
-az cloud set --name AzureChinaCloud
-az login
+# Azure China (alternative)
+azd config set cloud.name AzureChinaCloud
+azd auth login
 ```
+
+Azure CLI da kullanıyorsanız, `az cloud set --name ...` ayrıca yapılandırın&#46; Şablon hizmetleri ve model kullanılabilirliği buluta göre değişir&#46;
 </details>
 
 <details>
-<summary><strong>azd'yi CI/CD boru hatlarında kullanabilir miyim?</strong></summary>
+<summary><strong>azd&#39;yi CI/CD işlem hatlarında kullanabilir miyim?</strong></summary>
 
-Kesinlikle! azd otomasyon için tasarlanmıştır:
+Elbette! azd otomasyon için tasarlanmıştır&#58;
 - GitHub Actions entegrasyonu
 - Azure DevOps desteği
-- Servis prensibi kimlik doğrulaması
+- Hizmet sorumlusu kimlik doğrulaması
 - Etkileşimsiz mod
 
-CI/CD kalıpları için [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md)'na bakın.
+CI [CD kalıpları için](../chapter-04-infrastructure/deployment-guide.md) dağıtım kılavuzuna/bakın&#46;
 </details>
 
 <details>
 <summary><strong>azd kullanmanın maliyeti nedir?</strong></summary>
 
-azd kendisi **tamamen ücretsiz** ve açık kaynaklıdır. Sadece şunlar için ödeme yaparsınız:
+azd&#39;nin kendisi **tamamen ücretsizdir** ve açık kaynaklıdır&#46; Yalnızca şunlar için ödeme yaparsınız&#58;
 - Dağıttığınız Azure kaynakları
-- Azure tüketim maliyetleri (hesaplama, depolama vb.)
+- Azure kullanım maliyetleri (işlem, depolama vb&#46;)
 
-Dağıtımdan önce maliyetleri tahmin etmek için `azd provision --preview` kullanın.
+Kullanarak `azd provision --preview` önerilen kaynakları inceleyin, ardından maliyetlerini [Azure Fiyatlandırma Hesaplayıcısı](https://azure.microsoft.com/pricing/calculator/)ile tahmin edin&#46; Önizleme fiyatları hesaplamaz&#46;
 </details>
 
 ## Sonraki Adımlar
 
 1. **Kimlik doğrulamayı tamamlayın**: Azure aboneliğinize erişebildiğinizden emin olun
-2. **İlk dağıtımınızı deneyin**: [İlk Proje Kılavuzu](first-project.md)'nu izleyin
-3. **Şablonları keşfedin**: `azd template list` ile kullanılabilir şablonlara göz atın
-4. **IDE'nizi yapılandırın**: Geliştirme ortamınızı kurun
+2. **İlk dağıtımınızı deneyin**: Şu kılavuzu izleyin&#58; [İlk Proje Kılavuzu](first-project.md)
+3. **Şablonları keşfedin**: Şu komutla kullanılabilir şablamlara göz atın&#58; `azd template list`
+4. **IDE&#39;nizi yapılandırın**: Geliştirme ortamınızı kurun
 
 ## Destek
 
-Sorunla karşılaşırsanız:
-- [Resmi Belgeler](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Sorun Bildir](https://github.com/Azure/azure-dev/issues)
+Sorunlarla karşılaşırsanız&#58;
+- [Resmî Belgeler](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Sorun Bildirin](https://github.com/Azure/azure-dev/issues)
 - [Topluluk Tartışmaları](https://github.com/Azure/azure-dev/discussions)
-- [Azure Destek](https://azure.microsoft.com/support/)
-- [**Azure Agent Becerileri**](https://skills.sh/microsoft/github-copilot-for-azure) - Editörünüzde doğrudan Azure komut rehberliği almak için `npx skills add microsoft/github-copilot-for-azure` kullanın
+- [Azure Desteği](https://azure.microsoft.com/support/)
+- [**Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) &#45; Azure komutlarıyla ilgili yönergeleri doğrudan düzenleyicinizde alın&#58; `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Bölüm Gezinme:**
-- **📚 Kurs Anasayfası**: [AZD For Beginners](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 1 - Temel & Hızlı Başlangıç
-- **⬅️ Önceki**: [AZD Basics](azd-basics.md) 
+**Bölüm Gezintisi:**
+- **📚 Kursun Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 1 &#45; Temeller ve Hızlı Başlangıç
+- **⬅️ Önceki**: [AZD&#39;nin Temelleri](azd-basics.md) 
 - **➡️ Sonraki**: [İlk Projeniz](first-project.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 2: AI-İlk Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 2&#58; Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-**✅ Kurulum Tamamlandı!** azd ile üretmeye başlamak için [İlk Projeniz](first-project.md)'e devam edin.
+**✅ Yükleme Tamamlandı!** Devam ederek [İlk Projeniz&#39;e geçin](first-project.md) azd ile uygulama geliştirmeye başlamak için&#46;
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Sorumluluk Reddi**:
-Bu belge, yapay zekâ çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstermemize rağmen, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi ana dilindeki hâli yetkili kaynak olarak kabul edilmelidir. Kritik bilgi gerektiren durumlarda profesyonel insan çevirisi önerilir. Bu çevirinin kullanımıyla ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumdan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

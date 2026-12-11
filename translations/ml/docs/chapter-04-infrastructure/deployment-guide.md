@@ -1,135 +1,140 @@
-# മേധാവിയായ AZD ഡിപ്ലോയ്മെന്റുകൾ - ഡിപ്ലോയ്മെന്റ് ഗൈഡ്
+# ഡിപ്ലോയ്‌മെന്റ് ഗൈഡ് - AZD ഡിപ്ലോയ്‌മെന്റുകളിൽ പ്രാവീണ്യം നേടുക
 
-**അധ്യായം നാവിഗേഷൻ:**
-- **📚 കോഴ്‌സ് ഹോം**: [AZD For Beginners](../../README.md)
-- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 4 - ഇൻഫ്രാസ്ട്രക്ചർ എറ്റ് കോഡ് & ഡിപ്ലോയ്മെന്റ്
-- **⬅️ മുൻ‌വട്ട അധ്യായം**: [അധ്യായം 3: കോൺഫിഗറേഷൻ](../chapter-03-configuration/configuration.md)
-- **➡️ അടുത്തത്**: [Provisioning Resources](provisioning.md)
-- **🧩 ഇതേ അധ്യായത്തിലുമുണ്ട്**: [നിന്റെ സ്വന്തം ടെംപ്ലേറ്റ് രചന](custom-templates.md)
+**അധ്യായ നാവിഗേഷൻ:**
+- **📚 കോഴ്‌സിന്റെ ഹോം**: [തുടക്കക്കാർക്കുള്ള AZD](../../README.md)
+- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 4 - ഇൻഫ്രാസ്ട്രക്ചർ ആസ് കോഡ്, ഡിപ്ലോയ്‌മെന്റ്
+- **⬅️ മുൻ അധ്യായം**: [അധ്യായം 3: കോൺഫിഗറേഷൻ](../chapter-03-configuration/configuration.md)
+- **➡️ അടുത്തത്**: [വിഭവങ്ങൾ പ്രൊവിഷൻ ചെയ്യൽ](provisioning.md)
+- **🧩 ഈ അധ്യായത്തിലും**: [നിങ്ങളുടെ സ്വന്തം ടെംപ്ലേറ്റ് തയ്യാറാക്കൽ](custom-templates.md)
 - **🚀 അടുത്ത അധ്യായം**: [അധ്യായം 5: മൾട്ടി-ഏജന്റ് AI പരിഹാരങ്ങൾ](../../examples/retail-scenario.md)
 
-## പരിചയം
+## ആമുഖം
 
-Azure Developer CLI ഉപയോഗിച്ചുള്ള അപേക്ഷകളുടെ ഡിപ്ലോയ്മെൻറ് അടിസ്ഥാന സിംഗിൾ-കമാൻഡ് ഡിപ്ലോയ്മെന്റുകളിൽ നിന്ന് കസ്റ്റം ഹുക്കുകൾ, ബഹുമുഖ പരിസ്ഥിതികൾ, CI/CD സംയോജനം എന്നിവയുള്ള പുരോഗമന പ്രൊഡക്ഷൻ പരിസരങ്ങളിൽ വരെ നിങ്ങൾ അറിയേണ്ട മുഴുവൻ കാര്യങ്ങളും ഈ സമഗ്ര ഗൈഡ് ഉൾക്കൊള്ളുന്നു. പ്രായോഗിക ഉദാഹരണങ്ങളും മികച്ച പ്രവൃത്തികളും ഉപയോഗിച്ച് ഡിപ്ലോയ്മെന്റ് ജീവിതചക്രം കൈകാര്യം ചെയ്യാൻ വിദഗ്ദ്ധത നേടുക.
+> പരിശോധിച്ചത് `azd 1.37.2` (നവംബർ 2026). കമാൻഡുകൾ Bash ഉപയോഗിക്കുന്നു; JSON ഉദാഹരണങ്ങൾക്ക് `jq`. വ്യക്തമായി ആരംഭിച്ച todo അഭ്യാസം ഒഴികെ, നൂതന ഉദാഹരണങ്ങൾ **ഇന്റഗ്രേഷൻ ഭാഗങ്ങൾ**: നിങ്ങൾ തന്നെ സോഴ്‌സ്, ഇൻഫ്രാസ്ട്രക്ചർ, ടെസ്റ്റുകൾ, സ്ക്രിപ്റ്റുകൾ എന്നിവ നൽകണം. ഈ പരിശോധനയിൽ Azure ഡിപ്ലോയ്‌മെന്റുകളൊന്നും നടത്തിയിട്ടില്ല.
+
+Azure Developer CLI ഉപയോഗിച്ച് ആപ്ലിക്കേഷനുകൾ ഡിപ്ലോയ് ചെയ്യുന്നതിനെക്കുറിച്ച് അറിയേണ്ടതെല്ലാം ഈ സമഗ്ര ഗൈഡ് ഉൾക്കൊള്ളുന്നു—ഒറ്റ കമാൻഡിലുള്ള അടിസ്ഥാന ഡിപ്ലോയ്‌മെന്റുകൾ മുതൽ കസ്റ്റം ഹുക്കുകൾ, ഒന്നിലധികം പരിസ്ഥിതികൾ, CI/CD ഇന്റഗ്രേഷൻ എന്നിവയുള്ള നൂതന പ്രൊഡക്ഷൻ സാഹചര്യങ്ങൾ വരെ. പ്രായോഗിക ഉദാഹരണങ്ങളും മികച്ച രീതികളും ഉപയോഗിച്ച് മുഴുവൻ ഡിപ്ലോയ്‌മെന്റ് ജീവിതചക്രത്തിലും പ്രാവീണ്യം നേടുക.
 
 ## പഠന ലക്ഷ്യങ്ങൾ
 
-ഈ ഗൈഡ് പൂർത്തിയാക്കിയാൽ, നിങ്ങൾക്കുണ്ടാകും:
-- Azure Developer CLI ഡിപ്ലോയ്മെന്റ് കമാൻഡുകളും വർക്ക്ഫ്ലോകളും പൂർണ്ണമായി കൈകാര്യം ചെയ്യാൻ
-- പ്രൊവിഷനിംഗ് മുതൽ നിരീക്ഷണ വരെയായി പൂർണ ഡിപ്ലോയ്മെന്റ് ജീവിതചക്രം മനസ്സിലാക്കാൻ
-- ഡിപ്ലോയ്മെന്റിന് മുമ്പും കഴിഞ്ഞും ഓട്ടോമേഷൻ ഹുക്കുകൾ നടപ്പിലാക്കാൻ
-- പരിസ്ഥിതി-പ്രത്യേക പാരാമീറ്ററുകളോടെയുള്ള ബഹു-പരിസ്ഥിതികൾ ക്രമീകരിക്കാൻ
-- ബ്ലൂ-ഗ്രീൻ, ക്യാനറി ഡിപ്ലോയ്മെന്റുകൾ ഉൾപ്പെടെയുള്ള പുരോഗമന ഡിപ്ലോയ്മെന്റ് തന്ത്രങ്ങൾ സജ്ജമാക്കാൻ
-- azd ഡിപ്ലോയ്മെന്റുകൾ CI/CD പൈപ്പ്ലൈനുകളുമായും ഡെവ്ഓപ്സ് വർക്ക്ഫ്ലോകളുമായും സംയോജിപ്പിക്കാൻ
+ഈ ഗൈഡ് പൂർത്തിയാക്കുന്നതോടെ നിങ്ങൾക്ക്:
+- Azure Developer CLI-യിലെ എല്ലാ ഡിപ്ലോയ്‌മെന്റ് കമാൻഡുകളും വർക്ക്ഫ്ലോകളും കൈകാര്യം ചെയ്യാൻ കഴിയും
+- പ്രൊവിഷനിംഗ് മുതൽ നിരീക്ഷണം വരെയുള്ള മുഴുവൻ ഡിപ്ലോയ്‌മെന്റ് ജീവിതചക്രവും മനസ്സിലാക്കാൻ കഴിയും
+- ഡിപ്ലോയ്‌മെന്റിന് മുമ്പും ശേഷവുമുള്ള ഓട്ടോമേഷനായി കസ്റ്റം ഡിപ്ലോയ്‌മെന്റ് ഹുക്കുകൾ നടപ്പിലാക്കാൻ കഴിയും
+- പരിസ്ഥിതിക്ക് അനുയോജ്യമായ പാരാമീറ്ററുകൾ ഉപയോഗിച്ച് ഒന്നിലധികം പരിസ്ഥിതികൾ കോൺഫിഗർ ചെയ്യാൻ കഴിയും
+- ബ്ലൂ-ഗ്രീൻ, കാനറി ഡിപ്ലോയ്‌മെന്റുകൾ ഉൾപ്പെടെയുള്ള നൂതന ഡിപ്ലോയ്‌മെന്റ് തന്ത്രങ്ങൾ സജ്ജമാക്കാൻ കഴിയും
+- azd ഡിപ്ലോയ്‌മെന്റുകൾ CI/CD പൈപ്പ്‌ലൈനുകളിലും DevOps വർക്ക്ഫ്ലോകളിലും ഇന്റഗ്രേറ്റ് ചെയ്യാൻ കഴിയും
 
-## പഠന ഫലങ്ങൾ
+## പഠനഫലങ്ങൾ
 
-പൂർത്തിയാക്കിയാൽ, നിങ്ങൾക്ക് കഴിയും:
-- azd ഡിപ്ലോയ്മെന്റ് വർക്ക്ഫ്ലോകളെ സ്വതന്ത്രമായി പ്രവർത്തിപ്പിക്കാനും പിഴവ് പരിഹരിക്കാനും
-- ഹുക്ക് ഉപയോഗിച്ച് കസ്റ്റം ഡിപ്ലോയ്മെന്റ് ഓട്ടോമേഷൻ ഡിസൈൻ ചെയ്യാനും നടപ്പിലാക്കാനും
-- സംരക്ഷണവും നിരീക്ഷണവും ചേരുന്ന പ്രൊഡക്ഷൻ റൊഡി ഡിപ്ലോയ്മെന്റുകൾ ക്രമീകരിക്കാൻ
-- സ 복잡മായ മൾട്ടി-പരിസ്ഥിതി ഡിപ്ലോയ്മെന്റ് സേനാരിയോകൾ കൈകാര്യം ചെയ്യാൻ
-- ഡിപ്ലോയ്മെന്റ് പ്രകടനം മെച്ചപ്പെടുത്താനും റോള്ബാക്ക് തന്ത്രങ്ങൾ നടപ്പിലാക്കാനും
-- azd ഡിപ്ലോയ്മെന്റുകൾ എന്റർപ്രൈസ് ഡെവ്ഓപ്സ് പ്രാക്ടീസുകളിലേക്ക് സംയോജിപ്പിക്കാൻ
+പൂർത്തിയാക്കിയ ശേഷം, നിങ്ങൾക്ക്:
+- എല്ലാ azd ഡിപ്ലോയ്‌മെന്റ് വർക്ക്ഫ്ലോകളും സ്വതന്ത്രമായി പ്രവർത്തിപ്പിക്കാനും പ്രശ്നപരിഹാരം നടത്താനും കഴിയും
+- ഹുക്കുകൾ ഉപയോഗിച്ച് കസ്റ്റം ഡിപ്ലോയ്‌മെന്റ് ഓട്ടോമേഷൻ രൂപകൽപ്പന ചെയ്യാനും നടപ്പിലാക്കാനും കഴിയും
+- ഉചിതമായ സുരക്ഷയും നിരീക്ഷണവും സഹിതം പ്രൊഡക്ഷന് തയ്യാറായ ഡിപ്ലോയ്‌മെന്റുകൾ കോൺഫിഗർ ചെയ്യാൻ കഴിയും
+- സങ്കീർണ്ണമായ മൾട്ടി-എൻവയോൺമെന്റ് ഡിപ്ലോയ്‌മെന്റ് സാഹചര്യങ്ങൾ കൈകാര്യം ചെയ്യാൻ കഴിയും
+- ഡിപ്ലോയ്‌മെന്റ് പ്രകടനം മെച്ചപ്പെടുത്താനും റോൾബാക്ക് തന്ത്രങ്ങൾ നടപ്പിലാക്കാനും കഴിയും
+- azd ഡിപ്ലോയ്‌മെന്റുകൾ എന്റർപ്രൈസ് DevOps രീതികളിൽ ഇന്റഗ്രേറ്റ് ചെയ്യാൻ കഴിയും
 
-## ഡിപ്ലോയ്മെന്റ് അവലോകനം
+## ഡിപ്ലോയ്‌മെന്റ് അവലോകനം
 
-Azure Developer CLI പല ഡിപ്ലോയ്മെന്റ് കമാൻഡുകളും നൽകുന്നു:
-- `azd up` - പൂർണ്ണ വർക്ക്ഫ്ലോ (പ്രൊവിഷൻ + ഡിപ്ലോയ്മെന്റ്)
-- `azd provision` - ആസ്യൂർ റിസോഴ്‌സുകൾ സൃഷ്‌ടിക്കൽ/അപ്പ്‌ഡേറ്റ് ചെയ്യുക മാത്രം
-- `azd deploy` - അപേക്ഷ കോഡ് മാത്രമേ ഡിപ്ലോയ്മെന്റ് ചെയ്യൂ
-- `azd package` - അപേക്ഷകൾ നിർമ്മിച്ച് പാക്കേജ് ചെയ്യുക
+Azure Developer CLI നിരവധി ഡിപ്ലോയ്‌മെന്റ് കമാൻഡുകൾ നൽകുന്നു:
+- `azd up` - പൂർണ്ണ വർക്ക്ഫ്ലോ (പ്രൊവിഷൻ + ഡിപ്ലോയ്)
+- `azd provision` - സൃഷ്ടിക്കൽ/Azure വിഭവങ്ങൾ മാത്രം അപ്‌ഡേറ്റ് ചെയ്യുക
+- `azd deploy` - ആപ്ലിക്കേഷൻ കോഡ് മാത്രം ഡിപ്ലോയ് ചെയ്യുക
+- `azd package` - ആപ്ലിക്കേഷനുകൾ ബിൽഡ് ചെയ്ത് പാക്കേജ് ചെയ്യുക
 
-## അടിസ്ഥാന ഡിപ്ലോയ്മെന്റ് വർക്ക്ഫ്ലോകൾ
+## അടിസ്ഥാന ഡിപ്ലോയ്‌മെന്റ് വർക്ക്ഫ്ലോകൾ
 
-### പൂർണ്ണ ഡിപ്ലോയ്മെന്റ് (azd up)
-പുതിയ പ്രോജക്ടുകൾക്ക് ഏറ്റവും സാധാരണമായ വർക്ക്ഫ്ലോ:
+### പൂർണ്ണ ഡിപ്ലോയ്‌മെന്റ് (azd up)
+പുതിയ പ്രോജക്റ്റുകൾക്കുള്ള ഏറ്റവും സാധാരണമായ വർക്ക്ഫ്ലോ:
 ```bash
-# മുഴുവനും പുതിയതായി വിന്യസിക്കുക
+# Deploy everything from scratch
 azd up
 
-# പ്രത്യേക അന്തരീക്ഷത്തോടെ വിന്യസിക്കുക
+# Deploy with specific environment
 azd up --environment production
 
-# പ്രത്യേക പാരാമീറ്ററുകളുമായി വിന്യസിക്കുക
-azd up --parameter location=westus2 --parameter sku=P1v2
+# Configure a location for the selected environment before first provisioning
+azd env set AZURE_LOCATION westus2
+# SKU changes must be wired into your template's parameter file/Bicep.
+azd up
 ```
 
-### ഇൻഫ്രാസ്ട്രക്ചർ മാത്രം ഡിപ്ലോയ്മെന്റ്
-നിങ്ങൾക്ക് ആസ്യൂർ റിസോഴ്‌സുകൾ മാത്രമേ അപ്ഡേറ്റ് ചെയ്യേണ്ടത് ഉള്ളപ്പോൾ:
+### ഇൻഫ്രാസ്ട്രക്ചർ മാത്രം ഡിപ്ലോയ് ചെയ്യൽ
+Azure വിഭവങ്ങൾ മാത്രം അപ്‌ഡേറ്റ് ചെയ്യേണ്ടപ്പോൾ:
 ```bash
-# ഇൻഫ്രാസ്ട്രക്ചർ സജ്ജമാക്കുക/അപ്‌ഡേറ്റുചെയ്യുക
+# Provision/update infrastructure
 azd provision
 
-# മാറ്റങ്ങൾ മുൻകൂട്ടി കാണാനായി ഡ്രൈ-റൺ ഉപയോഗിച്ച് സജ്ജമാക്കുക
+# Provision with dry-run to preview changes
 azd provision --preview
 
-# പ്രത്യേക സേവനങ്ങൾ സജ്ജമാക്കുക
-azd provision --service database
+# Provisioning applies infrastructure, not an azure.yaml service selection.
+# In a configured layered project, use: azd provision <layer-name>
 ```
 
-### കോഡ് മാത്രം ഡിപ്ലോയ്മെന്റ്
-വേഗത്തിൽ അപേക്ഷ അപ്ഡേറ്റ് ചെയ്യാൻ:
+### കോഡ് മാത്രം ഡിപ്ലോയ് ചെയ്യൽ
+ആപ്ലിക്കേഷൻ വേഗത്തിൽ അപ്‌ഡേറ്റ് ചെയ്യാൻ:
 ```bash
-# എല്ലാ സേവനങ്ങളും വിന്യസിക്കുക
+# Deploy all services
 azd deploy
 
-# പ്രതീക്ഷിക്കപ്പെടുന്ന ഔട്ട്പുട്ട്:
-# സേവനങ്ങൾ വിന്യസിക്കുന്നു (azd deploy)
-# - വെബ്: വിന്യസിക്കുന്നു... 완료
-# - API: വിന്യസിക്കുന്നു... 완료
-# വിജയം: നിങ്ങളുടെ വിന്യസം 2 മിനിറ്റ് 15 സെക്കൻഡിൽ പൂർത്തിയായി
+# Expected output:
+# Deploying services (azd deploy)
+# - web: Deploying... Done
+# - api: Deploying... Done
+# SUCCESS: Your deployment completed in 2 minutes 15 seconds
 
-# നിശ്ചിത സേവനം വിന്യസിക്കുക
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# കസ്റ്റം ബിൽഡ്Arguments ഉപയോഗിച്ച് വിന്യസിക്കുക
-azd deploy --service api --build-arg NODE_ENV=production
+# Docker build arguments belong in azure.yaml: services.api.docker.buildArgs
+# They are not an azd deploy --build-arg flag.
 
-# വിന്യസം സ്ഥിരീകരിക്കുക
+# Verify deployment
 azd show --output json | jq '.services'
 ```
 
-### ✅ ഡിപ്ലോയ്മെന്റ് പരിശോധന
+### ✅ ഡിപ്ലോയ്‌മെന്റ് സ്ഥിരീകരണം
 
-ഏതെങ്കിലും ഡിപ്ലോയ്മെന്റ് കഴിഞ്ഞ് വിജയത്തിനെ സ്ഥിരീകരിക്കുക:
+ഏതെങ്കിലും ഡിപ്ലോയ്‌മെന്റിന് ശേഷം വിജയം സ്ഥിരീകരിക്കുക:
 
 ```bash
-# എല്ലാ സർവീസുകളും പ്രവർത്തനക്ഷമമാണോയെന്ന് പരിശോധിക്കുക
+# Inspect configured service targets and ingress URLs (not a health check)
 azd show
 
-# ഹെൽത്ത് എന്റ്പോയിന്റുകൾ പരിശോധന നടത്തുക
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Test health endpoints
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
-curl -f "$WEB_URL/health" || echo "❌ Web health check failed"
-curl -f "$API_URL/health" || echo "❌ API health check failed"
+curl -f "$WEB_URL" || { echo "❌ Web request failed"; exit 1; }
+# For the todo-nodejs-mongo template, /lists exists; /health does not.
+curl -f "$API_URL/lists" || { echo "❌ API request failed"; exit 1; }
 
-# പിശകുകൾ നിരീക്ഷിക്കുക (ഡിഫാൾട്ട് ആയി ബ്രൗസറിൽ തുറക്കും)
+# Monitor for errors (opens in browser by default)
 azd monitor --logs
 ```
 
 **വിജയ മാനദണ്ഡങ്ങൾ:**
-- ✅ എല്ലാ സേവനങ്ങളും "Running" നിലയിലാണെന്ന് കാണിക്കുക
-- ✅ ഹെൽത്ത് എണ്ഡ്പോയിന്റുകൾ HTTP 200 തിരിച്ചുനൽകുന്നു
-- ✅ കഴിഞ്ഞ 5 മിനിറ്റിലൊരുവരും പിഴവ് ലോഗുകൾ ഇല്ല
-- ✅ അപേക്ഷ ടെസ്റ്റ് പ طلبലികൾക്ക് പ്രതികരിക്കുന്നു
+- ✅ `azd show` പ്രതീക്ഷിച്ച സേവന ലക്ഷ്യങ്ങളുമായി പൊരുത്തപ്പെടുന്ന/URL-കൾ
+- ✅ യഥാർത്ഥ ആപ്ലിക്കേഷൻ റൂട്ടുകളിലേക്കുള്ള അഭ്യർത്ഥനകൾ പ്രതീക്ഷിച്ച സ്റ്റാറ്റസും ബോഡിയും നൽകുന്നു
+- ✅ കഴിഞ്ഞ 5 മിനിറ്റിൽ പിശക് ലോഗുകളൊന്നുമില്ല
+- ✅ ടെസ്റ്റ് അഭ്യർത്ഥനകൾക്ക് ആപ്ലിക്കേഷൻ പ്രതികരിക്കുന്നു
 
-## 🏗️ ഡിപ്ലോയ്മെന്റ് പ്രക്രിയ മനസ്സിലാക്കൽ
+## 🏗️ ഡിപ്ലോയ്‌മെന്റ് പ്രക്രിയ മനസ്സിലാക്കൽ
 
-### ഹുക്കുകൾ പുതിയവരെ? ഇവിടെ തുടങ്ങൂ
+### ഹുക്കുകളിൽ പുതുമുഖമാണോ? ഇവിടെ തുടങ്ങുക
 
-**ഹുക്ക്** എന്നാൽ azd, ഡിപ്ലോയ്മെന്റ് പ്രക്രിയയിലുള്ള ഒരു പ്രത്യേക ഘട്ടത്തിൽ—പ്രൊവിഷണിന് മുമ്പും ശേഷവുമോ, കോഡ് ഡിപ്ലോയ്മെന്റിന് മുമ്പും ശേഷവുമോ—സ്വയം പ്രവർത്തിപ്പിക്കുന്ന ഒരു കമാൻഡ് ആണ്. ഈ ഹുക്കുകൾ ഡിപ്ലോയ്മെന്റിനൊപ്പം എപ്പോഴും ഉണ്ടാകുന്ന ചെറിയ ജോലികൾ ഓട്ടോമേഷൻ ചെയ്യാൻ സഹായിക്കുന്നു: ഡാറ്റാബേസ് സീഡ് ചെയ്യൽ, മൈഗ്രേഷനുകൾ നടത്തൽ, ആസറ്റുകൾ നിർമ്മിക്കൽ, ആപ്ലിക്കേഷൻ ലൈവ് പരീക്ഷണം.
+ഒരു **ഹുക്ക്** എന്നത് ഡിപ്ലോയ് പ്രക്രിയയിലെ ഒരു പ്രത്യേക സമയത്ത് azd സ്വയം പ്രവർത്തിപ്പിക്കുന്ന കമാൻഡാണ്—പ്രൊവിഷനിംഗിന് മുമ്പോ ശേഷമോ, നിങ്ങളുടെ കോഡ് ഡിപ്ലോയ് ചെയ്യുന്നതിന് മുമ്പോ ശേഷമോ. ഡാറ്റാബേസ് സീഡ് ചെയ്യൽ, മൈഗ്രേഷനുകൾ പ്രവർത്തിപ്പിക്കൽ, അസറ്റുകൾ ബിൽഡ് ചെയ്യൽ, അല്ലെങ്കിൽ ലൈവ് ആപ്പിന്റെ സ്മോക്ക് ടെസ്റ്റ് നടത്തൽ തുടങ്ങിയ ഡിപ്ലോയ്‌മെന്റിനൊപ്പം പതിവായി ചെയ്യേണ്ട ചെറിയ ജോലികൾ ഓട്ടോമേറ്റ് ചെയ്യാൻ ഇവ സഹായിക്കുന്നു.
 
-| ഹുക്ക് | പ്രവർത്തിക്കുന്നത് എപ്പോൾ | പൊതു ഉപയോഗം |
-|------|-----------------|--------------|
-| `preprovision` | റിസോഴ്‌സുകൾ സൃഷ്‌ടിക്കുന്നതിന് മുമ്പ് | മുൻ‌അനുബന്ധങ്ങൾ പരിശോധിക്കൽ, റജിസ്ട്രിയിലേക്ക് ലോഗിൻ ചെയ്യുക |
-| `postprovision` | റിസോഴ്‌സുകൾ സൃഷ്ടിച്ചതിനു ശേഷം | റിസോഴ്‌സുകൾ ക്രമീകരിക്കൽ, ഡാറ്റാബേസ് സജ്ജമാക്കൽ |
-| `predeploy` | കോഡ് ഡിപ്ലോയ്മെന്റിന് മുമ്പ് | ഫ്രണ്ട്-എൻഡ് ആസറ്റുകൾ നിർമ്മിക്കൽ, യൂണിറ്റ് ടെസ്റ്റുകൾ നടത്തുക |
-| `postdeploy` | കോഡ് ലൈവായതിന് ശേഷം | ഡാറ്റാബേസ് മൈഗ്രേഷനുകൾ, എന്ത്യ്പോയിന്റ് സ്മോക് ടെസ്റ്റ് നടത്തുക |
+| ഹുക്ക് | പ്രവർത്തിക്കുന്നത്… | സാധാരണ ഉപയോഗം |
+|------|-------|------------|
+| `preprovision` | വിഭവങ്ങൾ സൃഷ്ടിക്കുന്നതിന് മുമ്പ് | മുൻവ്യവസ്ഥകൾ പരിശോധിക്കുക, രജിസ്ട്രിയിൽ സൈൻ ഇൻ ചെയ്യുക |
+| `postprovision` | വിഭവങ്ങൾ നിലവിൽ വന്ന ശേഷം | വിഭവങ്ങൾ കോൺഫിഗർ ചെയ്യുക, ഡാറ്റാബേസ് സജ്ജമാക്കുക |
+| `predeploy` | കോഡ് ഡിപ്ലോയ് ചെയ്യുന്നതിന് മുമ്പ് | ഫ്രണ്ട്-എൻഡ് അസറ്റുകൾ ബിൽഡ് ചെയ്യുക, യൂണിറ്റ് ടെസ്റ്റുകൾ പ്രവർത്തിപ്പിക്കുക |
+| `postdeploy` | കോഡ് ലൈവായ ശേഷം | DB മൈഗ്രേഷനുകൾ പ്രവർത്തിപ്പിക്കുക, എൻഡ്‌പോയിന്റിൽ സ്മോക്ക് ടെസ്റ്റ് നടത്തുക |
 
-ഹുക്കുകൾ നിങ്ങളുടെ `azure.yaml` ൽ സഞ്ചരിക്കുന്നു. ഏറ്റവും ചെറുതായ ഉദാഹരണം ഇതാ—ഡിപ്ലോയ്മെന്റിന് ശേഷം ഒരു സന്ദേശം മാത്രം പ്രിന്റ് ചെയ്യുന്നു:
+ഹുക്കുകൾ നിങ്ങളുടെ `azure.yaml`ലാണ്. ഏറ്റവും ലളിതമായ ഉദാഹരണം ഇതാ—ഡിപ്ലോയ്‌മെന്റിന് ശേഷം ഒരു സന്ദേശം പ്രിന്റ് ചെയ്യുക മാത്രമാണ് ഇത് ചെയ്യുന്നത്:
 
 ```yaml
 # azure.yaml
@@ -139,13 +144,13 @@ hooks:
     run: echo "Deployment finished! 🎉"
 ```
 
-അതിനാൽ അടുത്ത തവണ `azd up` ഓടിക്കുമ്പോൾ, സന്ദേശം സ്വയം പ്രിന്റ് ചെയ്യും. ഹുക്ക് മാത്രം തന്നെ, പൂർണ്ണ ഡിപ്ലോയ്മെൻറ് കൂടാതെ, ഓടിക്കാനുമാകും, ഇത് ടെസ്റ്റിംഗിനു മേലുള്ള മികച്ച വിധം ആണ്:
+അത്രയേ ഉള്ളൂ—അടുത്ത തവണ നിങ്ങൾ `azd up`പ്രവർത്തിപ്പിക്കുമ്പോൾ സന്ദേശം സ്വയം പ്രിന്റ് ചെയ്യും. പൂർണ്ണ ഡിപ്ലോയ്‌മെന്റ് നടത്താതെ ഒറ്റ ഹുക്ക് മാത്രവും പ്രവർത്തിപ്പിക്കാം; പരിശോധനയ്ക്ക് ഇത് ഏറെ പ്രയോജനകരമാണ്:
 
 ```bash
 azd hooks run postdeploy
 ```
 
-താഴെയുള്ള ഘട്ടങ്ങൾ ഓരോ ഘട്ടത്തിനും യഥാർത്ഥ ഹുക്കുകൾ (മൈഗ്രേഷനുകൾ, ടെസ്റ്റുകൾ, സ്ഥിരീകരണം) കാണിക്കുന്നു.
+താഴെയുള്ള ഘട്ടങ്ങൾ യഥാർത്ഥ സാഹചര്യങ്ങളിലെ ഹുക്കുകൾ കാണിക്കുന്നു (മൈഗ്രേഷനുകൾ, ടെസ്റ്റുകൾ, പരിശോധന) ഓരോ ഘട്ടത്തിനും.
 
 ### ഘട്ടം 1: പ്രീ-പ്രൊവിഷൻ ഹുക്കുകൾ
 ```yaml
@@ -162,10 +167,10 @@ hooks:
 ```
 
 ### ഘട്ടം 2: ഇൻഫ്രാസ്ട്രക്ചർ പ്രൊവിഷനിംഗ്
-- ഇൻഫ്രാസ്ട്രകചർ ടെംപ്ലേറ്റുകൾ വായിക്കുക (Bicep/Terraform)
-- ആസ്യൂർ റിസോഴ്‌സുകൾ സൃഷ്ടിക്കുക അല്ലെങ്കിൽ അപ്ഡേറ്റ് ചെയ്യുക
-- നെറ്റ്‌വർക്ക് സജ്ജീകരണവും സുരക്ഷയും ക്രമീകരിക്കുക
-- നിരീക്ഷണവും ലോഗിംഗും സജ്ജമാക്കുക
+- ഇൻഫ്രാസ്ട്രക്ചർ ടെംപ്ലേറ്റുകൾ വായിക്കുന്നു (Bicep/Terraform)
+- Azure വിഭവങ്ങൾ സൃഷ്ടിക്കുകയോ അപ്‌ഡേറ്റ് ചെയ്യുകയോ ചെയ്യുന്നു
+- നെറ്റ്‌വർക്കിംഗും സുരക്ഷയും കോൺഫിഗർ ചെയ്യുന്നു
+- നിരീക്ഷണവും ലോഗിംഗും സജ്ജമാക്കുന്നു
 
 ### ഘട്ടം 3: പോസ്റ്റ്-പ്രൊവിഷൻ ഹുക്കുകൾ
 ```yaml
@@ -181,11 +186,11 @@ hooks:
 ```
 
 ### ഘട്ടം 4: ആപ്ലിക്കേഷൻ പാക്കേജിംഗ്
-- അപേക്ഷ കോഡ് നിർമ്മിക്കുക
-- ഡിപ്ലോയ്മെന്റ് ആർട്ടിഫാക്റ്റുകൾ സൃഷ്ടിക്കുക
-- ലക്ഷ്യ പ്ലാറ്റ്‌ഫോം (കമ്പാർട്ട്മെന്റുകൾ, ZIP ഫയലുകൾ എന്നിവ) പാക്കേജ് ചെയ്യുക
+- ആപ്ലിക്കേഷൻ കോഡ് ബിൽഡ് ചെയ്യുന്നു
+- ഡിപ്ലോയ്‌മെന്റ് ആർട്ടിഫാക്റ്റുകൾ സൃഷ്ടിക്കുന്നു
+- ലക്ഷ്യ പ്ലാറ്റ്‌ഫോമിനായി പാക്കേജ് ചെയ്യുന്നു (കണ്ടെയ്‌നറുകൾ, ZIP ഫയലുകൾ തുടങ്ങിയവ.)
 
-### ഘട്ടം 5: പ്രീ-ഡിപ്ലോയ്മെന്റ് ഹുക്കുകൾ
+### ഘട്ടം 5: പ്രീ-ഡിപ്ലോയ് ഹുക്കുകൾ
 ```yaml
 hooks:
   predeploy:
@@ -198,12 +203,12 @@ hooks:
       npm run db:migrate
 ```
 
-### ഘട്ടം 6: ആപ്ലിക്കേഷൻ ഡിപ്ലോയ്മെന്റ്
-- ആസ്യൂർ സേവനങ്ങളിലേക്ക് പാക്കേജുചെയ്‌ത അപേക്ഷകൾ ഡിപ്ലോയ്മെന്റ് ചെയ്യുക
-- കോൺഫിഗറേഷൻ സെറ്റിംഗ്‌സ് അപ്ഡേറ്റ് ചെയ്യുക
-- സേവനങ്ങൾ ആരംഭിക്കുക / പുനരാരംഭിക്കുക
+### ഘട്ടം 6: ആപ്ലിക്കേഷൻ ഡിപ്ലോയ്‌മെന്റ്
+- പാക്കേജ് ചെയ്ത ആപ്ലിക്കേഷനുകൾ Azure സേവനങ്ങളിലേക്ക് ഡിപ്ലോയ് ചെയ്യുന്നു
+- കോൺഫിഗറേഷൻ ക്രമീകരണങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്യുന്നു
+- സേവനങ്ങൾ ആരംഭിക്കുന്നു/പുനരാരംഭിക്കുന്നു
 
-### ഘട്ടം 7: പോസ്റ്റ്-ഡിപ്ലോയ്മെന്റ് ഹുക്കുകൾ
+### ഘട്ടം 7: പോസ്റ്റ്-ഡിപ്ലോയ് ഹുക്കുകൾ
 ```yaml
 hooks:
   postdeploy:
@@ -213,14 +218,14 @@ hooks:
       npm run test:integration
       
       echo "Warming up applications..."
-      curl https://${WEB_URL}/health
+      curl --fail "$WEB_URL/health"
 ```
 
-### ഹുക്ക് പിഴവുകൾ കൈകാര്യം ചെയ്യൽ
+### ഹുക്ക് പിശകുകൾ കൈകാര്യം ചെയ്യൽ
 
-ഡിഫാൾട്ട് പ്രകാരം, **ഒരു ഹുക്ക് കമാൻഡ് നോൺ-സിറോ കോഡോടെ പുറത്തുവരുമ്പോൾ, azd മുഴുവൻ പ്രവർത്തനം നിർത്തും.** സാധാരണയായി ഇത് നിങ്ങൾക്ക് ആവശ്യമായിരിക്കും—തകരാറുണ്ടായ മൈഗ്രേഷൻ ഡിപ്ലോയ്മെന്റ് തടയണം, തകർന്ന ആപ്പ് അയയ്ക്കരുത്. എന്നാൽ അതിനാൽ ഹുക്കുകൾ ശ്രദ്ധയോടെ എഴുതേണ്ടതാണ്.
+സ്ഥിരസ്ഥിതിയായി, **ഒരു ഹുക്ക് കമാൻഡ് പൂജ്യമല്ലാത്ത കോഡ് നൽകി അവസാനിച്ചാൽ, azd മുഴുവൻ പ്രവർത്തനവും നിർത്തും.** സാധാരണയായി നിങ്ങൾക്ക് വേണ്ടതും ഇതുതന്നെയാണ്—മൈഗ്രേഷൻ പരാജയപ്പെട്ടാൽ തകരാറുള്ള ആപ്പ് ഡിപ്ലോയ് ചെയ്യുന്നതിന് പകരം ഡിപ്ലോയ്‌മെന്റ് നിർത്തണം. എന്നാൽ ഹുക്കുകൾ ശ്രദ്ധാപൂർവം എഴുതേണ്ടതുണ്ടെന്നാണ് ഇതിനർത്ഥം.
 
-**1. പരാജയങ്ങളെ ശക്തവും ഉദ്ദേശപൂർണ്ണവും ആക്കൂ.** ഒരു ഹുക്ക് പരാജയപ്പെടുന്നത് അതിന്റെ അവസാന കമാന്റ് നോൺ-സിറോ എക്സിറ്റ് കോഡ് തിരികെ നൽകുമ്പോഴാണ്. ഷെൽ സ്ക്രിപ്റ്റുകളിൽ, ഹുക്ക് ആദ്യ പരാജയ കമാൻഡിൽ തന്നെ നിർത്താൻ `set -e` ചേർക്കൂ:
+**1. പരാജയങ്ങൾ വ്യക്തവും ഉദ്ദേശ്യപൂർവവുമാക്കുക.** അവസാന കമാൻഡ് പൂജ്യമല്ലാത്ത എക്സിറ്റ് കോഡ് നൽകുമ്പോൾ ഹുക്ക് പരാജയപ്പെടും. ഷെൽ സ്ക്രിപ്റ്റുകളിൽ, `set -e` ചേർക്കുക; അങ്ങനെ ആദ്യ കമാൻഡ് പരാജയപ്പെട്ട ഉടൻ ഹുക്ക് നിർത്തും, നിശ്ശബ്ദമായി തുടർന്നുപോകില്ല:
 
 ```yaml
 hooks:
@@ -232,24 +237,24 @@ hooks:
       npm run db:migrate
 ```
 
-**2. ഹുക്ക് പരാജയപ്പെട്ടാൽ ആസിഡ് നിർത്താതെ തുടരാൻ അനുവദിക്കുക.** നിർബന്ധമല്ലാത്ത ഘട്ടങ്ങൾക്ക് (ഐച്ചിക ക്യാഷ് വോം-അപ്പ്, മികച്ച ശ്രമത്തിൽ അറിയിപ്പ്), `continueOnError: true` സെറ്റ് ചെയ്യുക. azd പരാജയവും ലോഗ് ചെയ്യുകയും തുടരുകയും ചെയ്യും:
+**2. azd നിർത്താതെ ഹുക്ക് പരാജയപ്പെടാൻ അനുവദിക്കുക.** നിർണായകമല്ലാത്ത ഘട്ടങ്ങൾക്ക് (ഐച്ഛിക കാഷ് വോം-അപ്പ് അല്ലെങ്കിൽ ശ്രമിക്കാവുന്ന അറിയിപ്പ് പോലുള്ളവയ്ക്ക്), സജ്ജമാക്കുക `continueOnError: true`. azd പരാജയം ലോഗ് ചെയ്യും, പക്ഷേ പ്രവർത്തനം തുടരും:
 
 ```yaml
 hooks:
   postdeploy:
     shell: sh
     continueOnError: true         # a failure here won't fail 'azd up'
-    run: curl -f https://${WEB_URL}/warmup || echo "Warm-up skipped"
+    run: curl -f "$WEB_URL/warmup"
 ```
 
-**3. പൂർണ്ണ റണ്ണിനു മുൻപായി ഹുക്കുകൾ വേർതിരിച്ച് ടെസ്റ്റ് ചെയ്യുക.** ഹുക്ക് ഡിബഗ് ചെയ്യാൻ `azd up` ഓടിക്കേണ്ടതില്ല—അതിനെ സങ്കലിതമാക്കാതെ പ്രത്യേകമായി ഓടിച്ച് പെട്ടെന്ന് തിരുത്താം:
+**3. പൂർണ്ണ റൺ നടത്തുന്നതിന് മുമ്പ് ഹുക്കുകൾ ഒറ്റയ്ക്ക് പരീക്ഷിക്കുക.** ഒരു ഹുക്ക് ഡീബഗ് ചെയ്യാൻ `azd up` പ്രവർത്തിപ്പിക്കേണ്ടതില്ല—അത് തനിയെ പ്രവർത്തിപ്പിച്ച് വേഗത്തിൽ മാറ്റങ്ങൾ പരീക്ഷിക്കുക:
 
 ```bash
-azd hooks run predeploy          # പ്രീഡിപ്ലോയ് ഹുക്ക് മാത്രം 실행 ചെയ്യുന്നു
+azd hooks run predeploy          # runs the matching project/service hooks
 azd hooks run postdeploy --service api
 ```
 
-**4. ഓ എസ്-പ്രത്യേക ഷെൽസിന് ശ്രദ്ധിക്കുക.** `shell: pwsh` ഉപയോഗിച്ച ഹുക്ക് ഓടിക്കാൻ പവർഷെൽ ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം (CI ഏജന്റുകളടക്കം). കൂടുതൽ പോർട്ടബിൾ ആയതിനാൽ `shell: sh` ഉപയോഗിക്കുക, അല്ലെങ്കിൽ `windows`വും `posix`വും ഉൾക്കൊള്ളിച്ച വേറിട്ട വേർഷനുകൾ നൽകുക:
+**4. OS-നിർദ്ദിഷ്ട ഷെല്ലുകൾ ശ്രദ്ധിക്കുക.** ഉപയോഗിക്കുന്ന ഹുക്കിന് `shell: pwsh` അത് പ്രവർത്തിപ്പിക്കുന്ന മെഷീനിൽ PowerShell ഇൻസ്റ്റാൾ ചെയ്തിരിക്കണം (CI ഏജന്റുകൾ ഉൾപ്പെടെ). ഏറ്റവും വിപുലമായ പോർട്ടബിലിറ്റിക്കായി `shell: sh` ഉപയോഗിക്കുക, അല്ലെങ്കിൽ രണ്ടും `windows` യും `posix` രൂപഭേദങ്ങളും നൽകുക:
 
 ```yaml
 hooks:
@@ -262,61 +267,61 @@ hooks:
       run: ./scripts/setup.ps1
 ```
 
-> **ഡിബഗ്ഗിംഗ് ടിപ്പ്:** ഏതെങ്കിലും azd കമാൻഡ് `--debug` ഓപ്ഷനുമായി ഓടിച്ച് ആ ഹൂക്കിന്റെ കമാൻഡ് ലൈൻ സൂക്ഷ്മമായി കാണുക, എല്ലാം ഉൾപ്പെടെ ഔട്ട്‌പുട്ടിനെയും — ഹുക്ക് ലൊക്കലിൽ പ്രവർത്തിക്കുന്നതും CI-യിൽ പരാജയപ്പെടുന്നതുമായപ്പോൾ വിലമേറിയതാണ്.
+> **ഡീബഗ്ഗിംഗ് സൂചന:** ഏതെങ്കിലും azd കമാൻഡ് `--debug` ഉപയോഗിച്ച് പ്രവർത്തിപ്പിച്ചാൽ, കൃത്യമായ ഹുക്ക് കമാൻഡ് ലൈനും അതിന്റെ മുഴുവൻ ഔട്ട്‌പുട്ടും കാണാം—പ്രാദേശികമായി പ്രവർത്തിക്കുന്ന ഹുക്ക് CI-യിൽ പരാജയപ്പെടുമ്പോൾ ഇത് വളരെ പ്രയോജനപ്പെടും.
 
-## 🎛️ ഡിപ്ലോയ്മെന്റ് കോൺഫിഗറേഷൻ
+## 🎛️ ഡിപ്ലോയ്‌മെന്റ് കോൺഫിഗറേഷൻ
 
-### സർവീസ്-പ്രത്യേക ഡിപ്ലോയ്മെന്റ് ക്രമീകരണങ്ങൾ
+### സേവന-നിർദ്ദിഷ്ട ഡിപ്ലോയ്‌മെന്റ് ക്രമീകരണങ്ങൾ
 ```yaml
 # azure.yaml
 services:
   web:
     project: ./src/web
     host: staticwebapp
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    dist: dist
     
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
     env:
-      - name: NODE_ENV
-        value: production
-      - name: API_VERSION
-        value: "1.0.0"
+      NODE_ENV: production
+      API_VERSION: "1.0.0"
         
   worker:
     project: ./src/worker
     host: function
-    runtime: node
-    buildCommand: npm install --production
+    language: js
 ```
 
-### പരിസ്ഥിതി-പ്രത്യേക കോൺഫിഗറേഷൻ
+### പരിസ്ഥിതി-നിർദ്ദിഷ്ട കോൺഫിഗറേഷനുകൾ
+
+ഇവ പ്രാദേശിക azd മൂല്യങ്ങൾ മാത്രമാണ്. ഇൻഫ്രാസ്ട്രക്ചറിലേക്ക് അവ വ്യക്തമായി മാപ്പ് ചെയ്യുക/റൺടൈം കോൺഫിഗറേഷനിലേക്ക്. `NODE_ENV` സാധാരണയായി `production` സ്റ്റേജിംഗ് ഡിപ്ലോയ്‌മെന്റ് ഉൾപ്പെടെയുള്ള ഡിപ്ലോയ് ചെയ്ത Node ആപ്പിനായി ഉപയോഗിക്കുന്നു; ഡിപ്ലോയ്‌മെന്റ് ഘട്ടങ്ങൾ വേർതിരിക്കാൻ പ്രത്യേക ആപ്പ്-നിർദ്ദിഷ്ട വേരിയബിൾ ഉപയോഗിക്കുക.
+
 ```bash
-# വികസന പരിസ്ഥിതി
+# Development environment
 azd env set NODE_ENV development
 azd env set DEBUG true
 azd env set LOG_LEVEL debug
 
-# സ്റ്റേജിംഗ് പരിസ്ഥിതി
+# Staging environment
 azd env new staging
-azd env set NODE_ENV staging
+azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL info
 
-# ഉത്പാദന പരിസ്ഥിതി
+# Production environment
 azd env new production
 azd env set NODE_ENV production
 azd env set DEBUG false
 azd env set LOG_LEVEL error
 ```
 
-## 🔧 പുരോഗമിച്ച ഡിപ്ലോയ്മെന്റ് സേനാരിയോകൾ
+## 🔧 നൂതന ഡിപ്ലോയ്‌മെന്റ് സാഹചര്യങ്ങൾ
 
 ### മൾട്ടി-സർവീസ് ആപ്ലിക്കേഷനുകൾ
 ```yaml
@@ -354,52 +359,53 @@ services:
     host: function
 ```
 
-### ബ്ലൂ-ഗ്രീൻ ഡിപ്ലോയ്മെന്റുകൾ
+### ബ്ലൂ-ഗ്രീൻ ഡിപ്ലോയ്‌മെന്റുകൾ
+
+**പ്രവർത്തനരീതിയുടെ ഉദാഹരണ രേഖാചിത്രം:** രണ്ട് പരിസ്ഥിതികളും, പങ്കിട്ട ട്രാഫിക്-റൂട്ടിംഗ് ലെയറും, താഴെയുള്ള രണ്ട് സ്ക്രിപ്റ്റുകളും നിങ്ങൾ തന്നെ നൽകണം. azd ട്രാഫിക് മാറ്റുകയോ റോൾബാക്കിന് തയ്യാറാണെന്ന് സ്വയം പരിശോധിക്കുകയോ ചെയ്യുന്നില്ല. ബ്ലൂ ടെസ്റ്റുകൾ വിജയിക്കുകയും റോൾബാക്ക് ആവശ്യമില്ലാതാകുകയും ചെയ്യുന്നതുവരെ ഗ്രീൻ നിലനിർത്തുക.
+
 ```bash
-# നീല പരിസരം സൃഷ്ടിക്കുക
+# Create blue environment
 azd env new production-blue
 azd up --environment production-blue
 
-# നീല പരിസരം പരിശോധന നടത്തുക
+# Test blue environment
 ./scripts/test-environment.sh production-blue
 
-# ട്രാഫിക് നീലത്തിൽ മാറ്റുക (മാനുവൽ DNS/ലോഡ് ബാലൻസർ അപ്‌ഡേറ്റ്)
+# Switch traffic to blue (manual DNS/load balancer update)
 ./scripts/switch-traffic.sh production-blue
 
-# പച്ച പരിസരം ശുചീകരിക്കുക
+# Clean up green environment
 azd env select production-green
 azd down --force
 ```
 
-### ക്യാനറി ഡിപ്ലോയ്മെന്റുകൾ
-```yaml
-# azure.yaml - Configure traffic splitting
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    trafficSplit:
-      - revision: stable
-        percentage: 90
-      - revision: canary
-        percentage: 10
+### കാനറി ഡിപ്ലോയ്‌മെന്റുകൾ
+```bash
+# Requires an existing Container App in multiple-revision mode and two
+# ready revisions. Replace placeholders with actual revision names.
+az containerapp ingress traffic set \
+  --name "<app-name>" --resource-group "<rg-name>" \
+  --revision-weight "<stable-revision>=90" "<canary-revision>=10"
 ```
 
-### സ്റ്റേജ്ഡ് ഡിപ്ലോയ്മെന്റുകൾ
+ട്രാഫിക് വിഭജനം Container Apps കോൺഫിഗറേഷന്റെ ഭാഗമാണ് (Bicep അല്ലെങ്കിൽ Azure CLI), ഒരു `azure.yaml` `trafficSplit` പ്രോപ്പർട്ടിയല്ല. പ്രിവ്യൂ/പ്രൊവിഷനിംഗും തുടർന്നുള്ള ഡിപ്ലോയ്‌മെന്റുകളും നിങ്ങൾ തിരഞ്ഞെടുത്ത റിവിഷൻ മോഡും റൂട്ടിംഗ് നിയമങ്ങളും നിലനിർത്തണം.
+
+### ഘട്ടംഘട്ടമായുള്ള ഡിപ്ലോയ്‌മെന്റുകൾ
 ```bash
 #!/bin/bash
 # deploy-staged.sh
+set -e
 
 echo "Deploying to development..."
 azd env select dev
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running dev tests..."
 ./scripts/test-environment.sh dev
 
 echo "Deploying to staging..."
 azd env select staging
-azd up --confirm-with-no-prompt
+azd up --no-prompt
 
 echo "Running staging tests..."
 ./scripts/test-environment.sh staging
@@ -409,43 +415,38 @@ read -p "Deploy to production? (y/N): " confirm
 if [[ $confirm == [yY] ]]; then
     echo "Deploying to production..."
     azd env select production
-    azd up --confirm-with-no-prompt
+    azd up --no-prompt
     
     echo "Running production smoke tests..."
     ./scripts/test-environment.sh production
 fi
 ```
 
-## 🐳 കണ്ടെയ്നർ ഡിപ്ലോയ്മെന്റുകൾ
+## 🐳 കണ്ടെയ്‌നർ ഡിപ്ലോയ്‌മെന്റുകൾ
 
-### കണ്ടെയ്നർ ആപ്പ് ഡിപ്ലോയ്മെന്റുകൾ
+### Container App ഡിപ്ലോയ്‌മെന്റുകൾ
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
+    language: js
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        BUILD_VERSION: ${BUILD_VERSION}
-        NODE_ENV: production
+        - BUILD_VERSION=${BUILD_VERSION}
+        - NODE_ENV=production
     env:
-      - name: DATABASE_URL
-        value: ${DATABASE_URL}
-    secrets:
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-    scale:
-      minReplicas: 1
-      maxReplicas: 10
+      NODE_ENV: production
 ```
 
-### മൾട്ടി-സ്റ്റേജ് ഡോക്കർഫയൽ തരംതിരിക്കൽ
+റൺടൈം രഹസ്യങ്ങൾ കോൺഫിഗർ ചെയ്യാൻ `configuration.secrets`/`secretRef` (അല്ലെങ്കിൽ Key Vault റഫറൻസുകൾ ഉപയോഗിക്കുക) സ്കെയിലിംഗ് കോൺഫിഗർ ചെയ്യാൻ `template.scale` Container App ഇൻഫ്രാസ്ട്രക്ചറിൽ. സേവന-തലത്തിലുള്ള `secrets` അല്ലെങ്കിൽ `scale` പ്രോപ്പർട്ടികൾ സൃഷ്ടിക്കരുത് `azure.yaml`.
+
+### മൾട്ടി-സ്റ്റേജ് Dockerfile ഒപ്റ്റിമൈസേഷൻ
 ```dockerfile
 # Dockerfile
-FROM node:18-alpine AS base
+FROM node:22-alpine AS base
 WORKDIR /app
 COPY package*.json ./
 
@@ -455,11 +456,12 @@ COPY . .
 CMD ["npm", "run", "dev"]
 
 FROM base AS build
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npm run build
+RUN npm prune --omit=dev
 
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
@@ -468,79 +470,91 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-## ⚡ പ്രകടനം മെച്ചപ്പെടുത്തൽ
+## ⚡ പ്രകടന ഒപ്റ്റിമൈസേഷൻ
 
-### സർവീസ്-പ്രത്യേക ഡിപ്ലോയ്മെന്റുകൾ
+### സേവന-നിർദ്ദിഷ്ട ഡിപ്ലോയ്‌മെന്റുകൾ
 ```bash
-# വേഗത്തിൽ പുനരാവൃത്തിക്ക് ഒരു പ്രത്യേക സേവനം വിന്യസിക്കുക
-azd deploy --service web
-azd deploy --service api
+# Deploy a specific service for faster iteration
+azd deploy web
+azd deploy api
 
-# എല്ലാ സേവനങ്ങളും വിന്യസിക്കുക
+# Deploy all services
 azd deploy
 ```
 
-### ബിൽഡ് ക്യാഷിംഗ്
+### ബിൽഡ് കാഷിംഗ്
 ```yaml
-# azure.yaml - Configure build commands
+# azure.yaml fragment - assumes package.json has a build script
 services:
   web:
     project: ./src/web
-    buildCommand: npm run build
-    outputPath: dist
+    language: js
+    host: appservice
+    dist: dist
 ```
 
-### കാര്യക്ഷമ കോഡ് ഡിപ്ലോയ്മെന്റുകൾ
+സാധാരണ Node വർക്ക്ഫ്ലോ പാക്കേജ് സ്ക്രിപ്റ്റുകളാണ് ഉപയോഗിക്കുന്നത്; സേവന `prepackage` ഹുക്കുകൾക്ക് ആവശ്യമായ ഘട്ടങ്ങൾ ചേർക്കാം. Docker ലെയർ കാഷിംഗ് എന്നത് സേവന ബിൽഡ് കമാൻഡ് നിർവചിക്കുന്നതിൽനിന്ന് വേറിട്ടതാണ്.
+
+### കാര്യക്ഷമമായ കോഡ് ഡിപ്ലോയ്‌മെന്റുകൾ
 ```bash
-# കോഡ്-മാത്രം മാറ്റങ്ങൾക്ക് azd deploy (azd up അല്ല) ഉപയോഗിക്കുക
-# ഇത് ഇൻഫ്രാസ്ട്രക്ചർ പ്രൊവിഷനിംഗ് ഒഴിവാക്കുകയും വളരെ വേഗം ആയിരിക്കുകയും ചെയ്യുന്നു
+# Use azd deploy (not azd up) for code-only changes
+# This skips infrastructure provisioning and is much faster
 azd deploy
 
-# ഏറ്റവും വേഗമുള്ള പുനരാവൃത്തി വേണ്ടി പ്രത്യേക സേവനം വിന്യസിക്കുക
-azd deploy --service api
+# Deploy specific service for fastest iteration
+azd deploy api
 ```
 
-## 🔍 ഡിപ്ലോയ്മെന്റ് നിരീക്ഷണം
+## 🔍 ഡിപ്ലോയ്‌മെന്റ് നിരീക്ഷണം
 
-### റിയൽ-ടൈം ഡിപ്ലോയ്മെന്റ് നിരീക്ഷണം
+### തത്സമയ ഡിപ്ലോയ്‌മെന്റ് നിരീക്ഷണം
 ```bash
-# പ്രയോഗത്തെ യഥാർത്ഥ സമയത്തിൽ നിരീക്ഷിക്കുക
+# Monitor application in real-time
 azd monitor --live
 
-# പ്രയോഗ ലോഗുകൾ കാണുക
+# View application logs
 azd monitor --logs
 
-# വിന്യാസ നില പരിശോധിക്കുക
+# Check deployment status
 azd show
 ```
 
-### ഹെൽത്ത് പരിശോധനകൾ
-```yaml
-# azure.yaml - Configure health checks
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    healthCheck:
-      path: /health
-      interval: 30s
-      timeout: 10s
-      retries: 3
+### ഹെൽത്ത് ചെക്കുകൾ
+```bicep
+// Partial Container App container definition:
+// merge into properties.template.containers[] in your Bicep resource.
+probes: [
+  {
+    type: 'Readiness'
+    httpGet: {
+      path: '/health'
+      port: 3000
+      scheme: 'HTTP'
+    }
+    initialDelaySeconds: 10
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  }
+]
 ```
 
-### പോസ്റ്റ്-ഡിപ്ലോയ്മെന്റ് സ്ഥിരീകരണം
+നിങ്ങളുടെ ആപ്പ് ഇത് നടപ്പിലാക്കിയിരിക്കണം `/health`; azd ഇത് സ്വയം നൽകുന്നില്ല. പൊതുവായ `azure.yaml` `healthCheck` സേവന പ്രോപ്പർട്ടി ഇല്ല.
+
+### ഡിപ്ലോയ്‌മെന്റിന് ശേഷമുള്ള പരിശോധന
 ```bash
 #!/bin/bash
 # scripts/validate-deployment.sh
+set -e
 
 echo "Validating deployment..."
 
-# അപേക്ഷയുടെ ആരോഗ്യത്തെ പരിശോധിക്കുക
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-API_URL=$(azd show --output json | jq -r '.services.api.endpoint')
+# Check application health
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 
 echo "Testing web application..."
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Web application is healthy"
 else
     echo "❌ Web application health check failed"
@@ -548,7 +562,7 @@ else
 fi
 
 echo "Testing API..."
-if curl -f "$API_URL/health"; then
+if curl -f "$API_URL/lists"; then
     echo "✅ API is healthy"
 else
     echo "❌ API health check failed"
@@ -563,83 +577,53 @@ echo "✅ Deployment validation completed successfully"
 
 ## 🔐 സുരക്ഷാ പരിഗണനകൾ
 
-### സിക്രെറ്റ്സ് മാനേജ്മെന്റ്
+### രഹസ്യങ്ങളുടെ മാനേജ്മെന്റ്
 ```bash
-# രഹസ്യങ്ങൾ സുരക്ഷിതമായി സൂക്ഷിക്കുക
-azd env set DATABASE_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set JWT_SECRET "$(openssl rand -base64 64)" --secret
-azd env set API_KEY "your-api-key" --secret
-
-# azure.yaml ൽ രഹസ്യങ്ങളെ റഫറൻസ് ചെയ്യുക
+# Interactive Key Vault reference setup; requires appropriate vault permissions
+azd env set-secret DATABASE_PASSWORD
+azd env set-secret JWT_SECRET
+azd env set-secret API_KEY
 ```
 
-```yaml
-services:
-  api:
-    secrets:
-      - name: database-password
-        value: ${DATABASE_PASSWORD}
-      - name: jwt-secret
-        value: ${JWT_SECRET}
-```
+`azd env set ... --secret` അസാധുവാണ്. സാധാരണ പരിസ്ഥിതി മൂല്യങ്ങൾ പ്രാദേശികമായി പ്ലെയിൻ ടെക്സ്റ്റിലാണ്; വായനാ കമാൻഡുകൾ അവ മറയ്ക്കുമെന്ന് കരുതരുത്. മുകളിലെ കമാൻഡുകൾ Key Vault റഫറൻസുകൾ സംരക്ഷിക്കുന്നു, എന്നാൽ നിങ്ങളുടെ ഇൻഫ്രാസ്ട്രക്ചർ/ആപ്ലിക്കേഷൻ ഇപ്പോഴും രഹസ്യങ്ങൾ ഉപയോഗിക്കുകയും റൺടൈം ഐഡന്റിറ്റിക്ക് ആക്‌സസ് നൽകുകയും വേണം.
 
-### നെറ്റ്‌വ്‌ർക്ക് സുരക്ഷ
-```yaml
-# azure.yaml - Configure network security
-infra:
-  parameters:
-    enablePrivateEndpoints: true
-    allowedIPs:
-      - "203.0.113.0/24"  # Office IP range
-      - "198.51.100.0/24" # VPN IP range
-```
+### നെറ്റ്‌വർക്ക് സുരക്ഷ
+Bicep-ൽ നെറ്റ്‌വർക്ക് പാരാമീറ്ററുകൾ നിർവചിക്കുകയും ഉപയോഗിക്കുകയും ചെയ്യുക, അവ `infra/main.parameters.json`ൽ മാപ്പ് ചെയ്യുക. പൊതുവായ `infra.parameters` ഓവർലേ ഇല്ല `azure.yaml`ൽ. ഉദാഹരണ ഡോക്യുമെന്റേഷനിലെ ശ്രേണികളായ `203.0.113.0/24` യും `198.51.100.0/24` യഥാർത്ഥ ഓഫീസ്/VPN നെറ്റ്‌വർക്കുകളല്ല; അവയ്ക്ക് പകരം അംഗീകൃത നെറ്റ്‌വർക്ക് ശ്രേണികൾ ഉപയോഗിക്കുക.
 
-### ഐഡന്റിറ്റി ആൻഡ് ആക്‌സസ് മാനേജ്‌മെന്റ്
-```yaml
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    identity:
-      type: systemAssigned
-    keyVault:
-      - name: app-secrets
-        secrets:
-          - database-connection
-          - external-api-key
-```
+### ഐഡന്റിറ്റിയും ആക്‌സസ് മാനേജ്മെന്റും
+Container App-ന്റെ `identity` Bicep-ൽ പ്രവർത്തനക്ഷമമാക്കി, വോൾട്ട് സ്കോപ്പിൽ ആവശ്യമായ Key Vault ഡാറ്റാ-പ്ലെയിൻ റോൾ നിയോഗിക്കുക. ആ വിഭവത്തിൽ പേരിട്ട Key Vault-അധിഷ്ഠിത രഹസ്യങ്ങളും റൺടൈം റഫറൻസുകളും കോൺഫിഗർ ചെയ്യുക; `identity` യും `keyVault` യും പൊതുവായ azd സേവന പ്രോപ്പർട്ടികളല്ല. കാണുക: [പ്രാമാണീകരണവും മാനേജ്ഡ് ഐഡന്റിറ്റിയും](../chapter-03-configuration/authsecurity.md).
 
-## 🚨 റോള്ബാക്ക് തന്ത്രങ്ങൾ
+## 🚨 റോൾബാക്ക് തന്ത്രങ്ങൾ
 
-### വേഗം റോള്ബാക്ക്
+### ദ്രുത റോൾബാക്ക്
 ```bash
-# AZDയ്ക്ക് ഇൻബിൽറ്റ് റോള്ബാക്ക് ഇല്ല. ശിപാർശചെയ്ത സമീപനങ്ങൾ:
+# AZD doesn't have built-in rollback. Recommended approaches:
 
-# ഓപ്ഷൻ 1: Git-യിൽ നിന്ന് വീണ്ടും ഡിപ്ലോയ് ചെയ്യുക (ശിപാർത്ഥിച്ചത്)
-git revert HEAD  # പ്രശ്നകാരി കമിറ്റ് തിരിച്ചെടുക്കുക
+# Option 1: Redeploy from Git (recommended)
+git revert HEAD  # Revert the problematic commit
 git push
 azd deploy
 
-# ഓപ്ഷൻ 2: പ്രത്യേക കമിറ്റ് വീണ്ടും ഡിപ്ലോയ് ചെയ്യുക
-git checkout <previous-commit-hash>
+# Option 2: Redeploy specific commit
+git checkout "<previous-commit-hash>"
 azd deploy
 git checkout main
 ```
 
-### ഇൻഫ്രാസ്ട്രക്ചർ റോള്ബാക്ക്
+### ഇൻഫ്രാസ്ട്രക്ചർ റോൾബാക്ക്
 ```bash
-# പ്രയോഗിക്കുന്നതിന് മുമ്പ് ഇൻഫ്രാസ്‌ട്രക്ചർ മാറ്റങ്ങൾ പുര്വദർശനം ചെയ്യുക
+# Preview infrastructure changes before applying
 azd provision --preview
 
-# ഇൻഫ്രാസ്‌ട്രക്ചർ റോള്ബാക്കിനായി, വേർഷൻ കൺട്രോൾ ഉപയോഗിക്കുക:
-git revert HEAD  # ഇൻഫ്രാസ്‌ട്രക്ചർ മാറ്റങ്ങൾ പിൻവലിക്കുക
-azd provision    # മുൻ ഇൻഫ്രാസ്‌ട്രക്ചർ അവസ്ഥ പ്രയോഗിക്കുക
+# For infrastructure rollback, use version control:
+git revert HEAD  # Revert infrastructure changes
+azd provision    # Apply previous infrastructure state
 ```
 
-### ഡാറ്റാബേസ് മൈഗ്രേഷൻ റോള്ബാക്ക്
+### ഡാറ്റാബേസ് മൈഗ്രേഷൻ റോൾബാക്ക്
 ```bash
 #!/bin/bash
-# scripts/റോള്ബാക്ക്-ഡാറ്റാബേസ്.sh
+# scripts/rollback-database.sh
 
 echo "Rolling back database migrations..."
 npm run db:rollback
@@ -650,21 +634,21 @@ npm run db:validate
 echo "Database rollback completed"
 ```
 
-## 📊 ഡിപ്ലോയ്മെന്റ് മെറ്റ്രിക്‌സുകൾ
+## 📊 ഡിപ്ലോയ്‌മെന്റ് മെട്രിക്കുകൾ
 
-### ഡിപ്ലോയ്മെന്റ് പ്രകടനം ട്രാക്ക് ചെയ്യുക
+### ഡിപ്ലോയ്‌മെന്റ് പ്രകടനം ട്രാക്ക് ചെയ്യുക
 ```bash
-# ഇപ്പോഴുള്ള വിന്യാസത്തിന്റെ നില കാണുക
+# View current deployment status
 azd show
 
-# ആപ്ലിക്കേഷൻ ഇൻസൈറ്റ്സിനൊപ്പം ആപ്ലിക്കേഷൻ നിരീക്ഷിക്കുക
+# Monitor application with Application Insights
 azd monitor --overview
 
-# സജീവമായ മീറ്ററുകൾ കാണുക
+# View live metrics
 azd monitor --live
 ```
 
-### കസ്റ്റം മെറ്റ്രിക്‌സുകൾ ശേഖരണം
+### കസ്റ്റം മെട്രിക് ശേഖരണം
 ```yaml
 # azure.yaml - Configure custom metrics
 hooks:
@@ -681,32 +665,32 @@ hooks:
         -d "{\"timestamp\": $DEPLOY_TIME, \"service_count\": $SERVICE_COUNT}"
 ```
 
-## 🎯 മികച്ച പ്രാക്ടീസുകൾ
+## 🎯 മികച്ച രീതികൾ
 
-### 1. പരിസ്ഥിതി സമരൂപത
+### 1. പരിസ്ഥിതികളുടെ ഏകീകൃതത
 ```bash
-# സ്ഥിരം നാമക്രമം ഉപയോഗിക്കുക
+# Use consistent naming
 azd env new dev-$(whoami)
 azd env new staging-$(git rev-parse --short HEAD)
 azd env new production-v1
 
-# പരിസ്ഥിതി സമാനത നിലനിര്‍ത്തുക
+# Maintain environment parity
 ./scripts/sync-environments.sh
 ```
 
-### 2. ഇൻഫ്രാസ്ട്രക്ചർ സ്ഥിരീകരണം
+### 2. ഇൻഫ്രാസ്ട്രക്ചർ പരിശോധന
 ```bash
-# കൊണ്ടുപോകുന്നതിന് മുൻപ് അടിസ്ഥാനഘടന മാറ്റങ്ങൾ മുൻകൂർ കാണുക
+# Preview infrastructure changes before deployment
 azd provision --preview
 
-# ARM/Bicep ലിൻറ്റിംഗ് ഉപയോഗിക്കുക
+# Use ARM/Bicep linting
 az bicep lint --file infra/main.bicep
 
-# Bicep സിന്താക്സ് ശരിയാണെന്ന് പരിശോധന നടത്തുക
+# Validate Bicep syntax
 az bicep build --file infra/main.bicep
 ```
 
-### 3. ടെസ്റ്റിംഗ് സംയോജനം
+### 3. ടെസ്റ്റിംഗ് ഇന്റഗ്രേഷൻ
 ```yaml
 hooks:
   predeploy:
@@ -735,74 +719,80 @@ hooks:
       npm run test:smoke
 ```
 
-### 4. ഡോക്യുമെന്റേഷൻ & ലോഗ്മെന്റ്
+### 4. ഡോക്യുമെന്റേഷനും ലോഗിംഗും
 ```bash
-# പ്രയോഗ പ്രക്രിയകൾ രേഖപ്പെടുത്തുക
+# Document deployment procedures
 echo "# Deployment Log - $(date)" >> DEPLOYMENT.md
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)" >> DEPLOYMENT.md
 echo "Services deployed: $(azd show --output json | jq -r '.services | keys | join(", ")')" >> DEPLOYMENT.md
 ```
 
-## അടുത്ത കാര്യങ്ങൾ
+## അടുത്ത ഘട്ടങ്ങൾ
 
-- [Provisioning Resources](provisioning.md) - ഇൻഫ്രാസ്ട്രക്ചർ മാനേജ്മെന്റിൽ ആഴത്തിലുള്ള അവലോകനം
-- [പിർ-ഡിപ്ലോയ്മെന്റ് പ്ലാനിംഗ്](../chapter-06-pre-deployment/capacity-planning.md) - നിങ്ങളുടെ ഡിപ്ലോയ്മെന്റ് തന്ത്രം പദ്ധതിയിടുക
-- [സാധാരണ പ്രശ്നങ്ങൾ](../chapter-07-troubleshooting/common-issues.md) - ഡിപ്ലോയ്മെന്റ് പ്രശ്നങ്ങൾ പരിഹരിക്കുക
-- [മികച്ച പ്രാക്ടീസുകൾ](../chapter-07-troubleshooting/debugging.md) - പ്രൊഡക്ഷൻ റെഡി ഡിപ്ലോയ്മെന്റ് തന്ത്രങ്ങൾ
+- [വിഭവങ്ങൾ പ്രൊവിഷൻ ചെയ്യൽ](provisioning.md) - ഇൻഫ്രാസ്ട്രക്ചർ മാനേജ്മെന്റ് വിശദമായി പഠിക്കുക
+- [ഡിപ്ലോയ്‌മെന്റിന് മുമ്പുള്ള ആസൂത്രണം](../chapter-06-pre-deployment/capacity-planning.md) - നിങ്ങളുടെ ഡിപ്ലോയ്‌മെന്റ് തന്ത്രം ആസൂത്രണം ചെയ്യുക
+- [സാധാരണ പ്രശ്നങ്ങൾ](../chapter-07-troubleshooting/common-issues.md) - ഡിപ്ലോയ്‌മെന്റ് പ്രശ്നങ്ങൾ പരിഹരിക്കുക
+- [മികച്ച രീതികൾ](../chapter-07-troubleshooting/debugging.md) - പ്രൊഡക്ഷന് തയ്യാറായ ഡിപ്ലോയ്‌മെന്റ് തന്ത്രങ്ങൾ
 
-## 🎯 ഹാൻഡ്‌സ്-ഓൺ ഡിപ്ലോയ്മെന്റ് അഭ്യസനങ്ങൾ
+## 🎯 പ്രായോഗിക ഡിപ്ലോയ്‌മെന്റ് അഭ്യാസങ്ങൾ
 
-### അഭ്യസനം 1: ഇൻക്രീമെന്റൽ ഡിപ്ലോയ്മെന്റ് വർക്ക്ഫ്ലോ (20 മിനിറ്റ്)
-**ലക്ഷ്യം**: പൂർണ്ണവും ഇൻക്രീമെന്റലും ഡിപ്ലോയ്മെന്റുകളുടെ വ്യത്യാസം കൈകാര്യം ചെയ്യുക
+### അഭ്യാസം 1: ഇൻക്രിമെന്റൽ ഡിപ്ലോയ്‌മെന്റ് വർക്ക്ഫ്ലോ (20 മിനിറ്റ്)
+**ലക്ഷ്യം**: പൂർണ്ണവും ഇൻക്രിമെന്റലുമായ ഡിപ്ലോയ്‌മെന്റുകൾ തമ്മിലുള്ള വ്യത്യാസം മനസ്സിലാക്കുക
+
+**ആരംഭിക്കേണ്ടത്:** Bash, Node.js 22, Git, azd സൈൻ-ഇൻ, ഡിപ്ലോയ്‌മെന്റ് അനുമതികളുള്ള Azure സബ്‌സ്‌ക്രിപ്ഷൻ. പുതിയ ഡയറക്ടറിയിൽ പ്രവർത്തിപ്പിക്കുക; പണം ഈടാക്കുന്ന App Service/Cosmos DB വിഭവങ്ങൾ പ്രതീക്ഷിക്കുക. സമയദൈർഘ്യം പ്രദേശത്തെയും ടെംപ്ലേറ്റിനെയും ആശ്രയിച്ചിരിക്കുന്നു.
 
 ```bash
-# ആദ്യം മെഴുകുതിരി
+# Initial deployment
 mkdir deployment-practice && cd deployment-practice
-azd init --template todo-nodejs-mongo
-azd up
+azd init --template todo-nodejs-mongo .
+time azd up
 
-# ആദ്യം മെഴുകുതിരി കാലം റെക്കോർഡ് ചെയ്യുക
+# Record initial deployment time
 echo "Full deployment: $(date)" > deployment-log.txt
 
-# ഒരു കോഡ് മാറ്റം ചെയ്യുക
-echo "// Updated $(date)" >> src/api/src/server.js
+# Make a code change
+echo "// Updated $(date)" >> src/api/src/index.ts
 
-# കോഡ് മാത്രം പരസ്യപ്പെടുത്തുക (വേഗം)
+# Deploy only code (fast)
 time azd deploy
 echo "Code-only deployment: $(date)" >> deployment-log.txt
 
-# സമയങ്ങൾ താരതമ്യം ചെയ്യുക
+# Compare times
 cat deployment-log.txt
 
-# ശുചീകരണം
+# Clean up
 azd down --force --purge
 ```
 
 **വിജയ മാനദണ്ഡങ്ങൾ:**
-- [ ] പൂർണ്ണ ഡിപ്ലോയ്‌മെന്റ് 5-15 മിനിറ്റ് എടുത്ത് പൂർത്തിയാക്കുക
-- [ ] കോഡ് മാത്രം ഡിപ്ലോയ്മെന്റ് 2-5 മിനിറ്റ് മാത്രം ചെലവാകണം
-- [ ] കോഡ് മാറ്റങ്ങൾ ഡിപ്ലോയ്മെന്റ് ചെയ്യപ്പെട്ട ആപ്പിൽ പ്രകടിപ്പിക്കുക
-- [ ] `azd deploy` നടത്തുമ്പോൾ ഇൻഫ്രാസ്ട്രക്ചർ മാറ്റം വേണം ഇല്ല
+- [ ] രണ്ട് കമാൻഡുകൾക്കും എടുത്ത സമയം രേഖപ്പെടുത്തുക (നിശ്ചിത ദൈർഘ്യം ഉറപ്പുനൽകാനാവില്ല)
+- [ ] രണ്ട് കമാൻഡുകളും വിജയകരമായി പൂർത്തിയാകുന്നു
+- [ ] API പ്രവർത്തനക്ഷമമായി തുടരുന്നു; കമന്റ് മാത്രം മാറ്റിയത് UI-യിൽ ദൃശ്യമാകുന്ന മാറ്റമല്ല
+- [ ] ഇതിന് ശേഷം ഇൻഫ്രാസ്ട്രക്ചർ മാറ്റമില്ല `azd deploy`
 
-**പഠന ഫലം**: കോഡ് മാറ്റങ്ങൾക്ക് `azd deploy`, `azd up` നേക്കാൾ 50-70% വേഗത്തിലാണ്
+**പഠനഫലം**: `azd deploy` ഇൻഫ്രാസ്ട്രക്ചർ പ്രൊവിഷനിംഗ് ഒഴിവാക്കുന്നു. നിശ്ചിത ശതമാനം വേഗവർധനയുണ്ടെന്ന് കരുതുന്നതിനുപകരം അളന്ന സമയങ്ങൾ താരതമ്യം ചെയ്യുക.
 
-### അഭ്യസനം 2: കസ്റ്റം ഡിപ്ലോയ്മെന്റ് ഹുക്കുകൾ (30 മിനിറ്റ്)
-**ലക്ഷ്യം**: പ്രീ-ഡിപ്ലോയ്മെന്റ് & പോസ്റ്റ്-ഡിപ്ലോയ്മെന്റ് ഓട്ടോമേഷൻ നടപ്പാക്കുക
+### അഭ്യാസം 2: കസ്റ്റം ഡിപ്ലോയ്‌മെന്റ് ഹുക്കുകൾ (30 മിനിറ്റ്)
+**ലക്ഷ്യം**: ഡിപ്ലോയ്‌മെന്റിന് മുമ്പും ശേഷവുമുള്ള ഓട്ടോമേഷൻ നടപ്പിലാക്കുക
+
+**ആരംഭിക്കേണ്ടത്:** മുകളിൽ ആരംഭിച്ച `deployment-practice` പ്രോജക്റ്റ്. അത് വൃത്തിയാക്കിയെങ്കിൽ, കോഡ് മാത്രം ഡിപ്ലോയ് ചെയ്യുന്നത് പരീക്ഷിക്കുന്നതിന് മുമ്പ് വീണ്ടും `azd up` പ്രവർത്തിപ്പിക്കുക. താഴെയുള്ള പരിശോധന നിലവിലുള്ള API ബിൽഡ് സ്ക്രിപ്റ്റാണ് ഉപയോഗിക്കുന്നത്; ഇല്ലാത്ത റൂട്ട് `test:unit` സ്ക്രിപ്റ്റല്ല. ടെംപ്ലേറ്റിലെ API ടെസ്റ്റുകൾക്ക് കോൺഫിഗർ ചെയ്ത ഡാറ്റാബേസ് ആക്‌സസ് ആവശ്യമാണ്; അവ ഒറ്റപ്പെട്ട യൂണിറ്റ് ടെസ്റ്റുകളല്ല.
 
 ```bash
-# പ്രീ-ഡിപ്ലോയ്മെന്റ് വാലിഡേഷൻ സ്ക്രിപ്റ്റ് സൃഷ്ടിക്കുക
+# Create pre-deploy validation script
 mkdir -p scripts
 cat > scripts/pre-deploy-check.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "⚠️ Running pre-deployment checks..."
 
-# ടെസ്റ്റുകൾ വിജയിച്ചുവോ എന്ന് പരിശോധിക്കുക
-if ! npm run test:unit; then
-    echo "❌ Tests failed! Aborting deployment."
+# Install API dependencies and check its actual lint/TypeScript build
+npm --prefix src/api ci
+if ! npm --prefix src/api run build; then
+    echo "❌ Build validation failed! Aborting deployment."
     exit 1
 fi
 
-# അൺകമ്മിറ്റഡ് മാറ്റങ്ങൾ പരിശോധന ചെയ്യുക
+# Check for uncommitted changes
 if [[ -n $(git status -s) ]]; then
     echo "⚠️ Warning: Uncommitted changes detected"
 fi
@@ -812,14 +802,15 @@ EOF
 
 chmod +x scripts/pre-deploy-check.sh
 
-# പോസ്റ്റ്-ഡിപ്ലോയ്മെന്റ് സ്മോക്ക് ടെസ്റ്റ് സൃഷ്ടിക്കുക
+# Create post-deploy smoke test
 cat > scripts/post-deploy-test.sh << 'EOF'
 #!/bin/bash
+set -e
 echo "💨 Running smoke tests..."
 
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
+WEB_URL=$(azd show --output json | jq -er '.services.web.ingressUrl')
 
-if curl -f "$WEB_URL/health"; then
+if curl -f "$WEB_URL"; then
     echo "✅ Health check passed!"
 else
     echo "❌ Health check failed!"
@@ -831,8 +822,11 @@ EOF
 
 chmod +x scripts/post-deploy-test.sh
 
-# hooks azure.yaml-ലേക്ക് ചേർക്കുക
-cat >> azure.yaml << 'EOF'
+# Merge the following into the EXISTING azure.yaml using your editor.
+# If hooks already exists, merge its children; never append a duplicate YAML key.
+```
+
+```yaml
 
 hooks:
   predeploy:
@@ -842,23 +836,26 @@ hooks:
   postdeploy:
     shell: sh
     run: ./scripts/post-deploy-test.sh
-EOF
+```
 
-# hooks ഉപയോഗിച്ച് ഡിപ്ലോയ്മെന്റ് പരിശോധന നടത്തുക
+```bash
+# Test deployment with hooks
 azd deploy
 ```
 
 **വിജയ മാനദണ്ഡങ്ങൾ:**
-- [ ] പ്രീ-ഡിപ്ലോയ്മെന്റ് സ്ക്രിപ്റ്റ് ഡിപ്ലോയ്മെന്റിന് മുമ്പ് ഓടുന്നു
-- [ ] ടെസ്റ്റുകൾ പരാജയപ്പെട്ടാൽ ഡിപ്ലോയ്മെന്റ് അവസാനിപ്പിക്കും
-- [ ] പോസ്റ്റ്-ഡിപ്ലോയ്മെന്റ് സ്മോക് ടെസ്റ്റ് ഹെൽത്ത് സ്ഥിരീകരിക്കുന്നു
-- [ ] ഹുക്കുകൾ ശരിയായ ക്രമത്തിൽ നടക്കുന്നു
+- [ ] പ്രീ-ഡിപ്ലോയ് സ്ക്രിപ്റ്റ് ഡിപ്ലോയ്‌മെന്റിന് മുമ്പ് പ്രവർത്തിക്കുന്നു
+- [ ] ബിൽഡ് പരിശോധന പരാജയപ്പെട്ടാൽ ഡിപ്ലോയ്‌മെന്റ് നിർത്തുന്നു
+- [ ] പോസ്റ്റ്-ഡിപ്ലോയ് സ്മോക്ക് ടെസ്റ്റ് ആരോഗ്യനില പരിശോധിക്കുന്നു
+- [ ] ഹുക്കുകൾ ശരിയായ ക്രമത്തിൽ പ്രവർത്തിക്കുന്നു
 
-### അഭ്യസനം 3: മൾട്ടി-പരിസ്ഥിതി ഡിപ്ലോയ്മെന്റ് തന്ത്രം (45 മിനിറ്റ്)
-**ലക്ഷ്യം**: സ്റ്റേജ്ഡ് ഡിപ്ലോയ്മെന്റ് വർക്ക്ഫ്ലോ (dev → staging → production) നടപ്പാക്കുക
+### അഭ്യാസം 3: മൾട്ടി-എൻവയോൺമെന്റ് ഡിപ്ലോയ്‌മെന്റ് തന്ത്രം (45 മിനിറ്റ്)
+**ലക്ഷ്യം**: ഘട്ടംഘട്ടമായുള്ള ഡിപ്ലോയ്‌മെന്റ് വർക്ക്ഫ്ലോ നടപ്പിലാക്കുക (dev → staging → production)
+
+**തുടക്കാവസ്ഥ:** താഴെപ്പറയുന്നവയുള്ള അതേ ആരംഭിപ്പിച്ച todo പ്രോജക്റ്റ് `jq`. താഴെപ്പറയുന്ന പരിസ്ഥിതികൾ യഥാർത്ഥ സബ്‌സ്‌ക്രിപ്ഷൻ/ലൊക്കേഷൻ മൂല്യങ്ങൾ ഉപയോഗിച്ച് സൃഷ്ടിക്കുക (അല്ലെങ്കിൽ ഓരോന്നിലും `AZURE_SUBSCRIPTION_ID`/`AZURE_LOCATION` സജ്ജമാക്കുക) **മുമ്പ്** പ്രോംപ്റ്റില്ലാത്ത പ്രവൃത്തി ആരംഭിക്കുക. ഇല്ലാത്ത മൂല്യങ്ങൾ ഊഹിച്ചുപറയുന്നതിനുപകരം ഇത് ഉദ്ദേശ്യപൂർവ്വം പരാജയപ്പെടും. യഥാർത്ഥ പ്രൊഡക്ഷൻ സബ്‌സ്‌ക്രിപ്ഷനിലല്ല, താൽക്കാലിക പരിശീലന പരിസ്ഥിതികളിൽ മാത്രം ഇത് ഉപയോഗിക്കുക.
 
 ```bash
-# ഡിസ്പ്ലോയ്മെന്റ് സ്‌ക്രിപ്റ്റ് സൃഷ്‌ടിക്കുക
+# Create deployment script
 cat > deploy-staged.sh << 'EOF'
 #!/bin/bash
 set -e
@@ -866,25 +863,25 @@ set -e
 echo "🚀 Staged Deployment Workflow"
 echo "=============================="
 
-# പടി 1: ഡെവ്-ലേക്ക് ഡിപ്ലോയ് ചെയ്യുക
+# Step 1: Deploy to dev
 echo "
 🛠️ Step 1: Deploying to development..."
 azd env select dev
 azd up --no-prompt
 
 echo "Running dev tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# പടി 2: സ്റ്റേജിങ്ങിലേക്ക് ഡിപ്ലോയ് ചെയ്യുക
+# Step 2: Deploy to staging
 echo "
 🔍 Step 2: Deploying to staging..."
 azd env select staging
 azd up --no-prompt
 
 echo "Running staging tests..."
-curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 
-# പടി 3: പ്രൊഡക്ഷൻ‌ക്കായി മാനുവൽ അംഗീകാരം
+# Step 3: Manual approval for production
 echo "
 ✅ Dev and staging deployments successful!"
 read -p "Deploy to production? (yes/no): " confirm
@@ -896,7 +893,7 @@ if [[ $confirm == "yes" ]]; then
     azd up --no-prompt
     
     echo "Running production smoke tests..."
-    curl -f $(azd show --output json | jq -r '.services.web.endpoint')/health
+    curl -f "$(azd show --output json | jq -er '.services.web.ingressUrl')"
     
     echo "
 ✅ Production deployment completed!"
@@ -907,74 +904,90 @@ EOF
 
 chmod +x deploy-staged.sh
 
-# പരിസ്ഥിതികളുണ്ടാക്കുക
-azd env new dev
-azd env new staging
-azd env new production
+# Create environments
+# Reuse existing dev if you completed Exercise 1; create unused environments
+azd env select dev
+azd env new staging --subscription "<subscription-id>" --location eastus2
+azd env new production --subscription "<subscription-id>" --location eastus2
 
-# സ്റ്റേജ്ഡ് ഡിപ്ലോയ്മെന്റ് പ്രവർത്തിപ്പിക്കുക
+# Run staged deployment
 ./deploy-staged.sh
+
+# After verification, delete each disposable deployment (review prompts)
+azd down --environment dev
+azd down --environment staging
+azd down --environment production
 ```
 
 **വിജയ മാനദണ്ഡങ്ങൾ:**
-- [ ] ഡെവ് പരിസ്ഥിതി വിജയകരമായ ഡിപ്ലോയ്മെന്റ്
-- [ ] സ്റ്റേജിംഗ് പരിസ്ഥിതി വിജയകരമായ ഡിപ്ലോയ്മെന്റ്
-- [ ] പ്രൊഡക്ഷൻക്ക് മാൻവൽ അംഗീകാരം ആവശ്യമാണ്
-- [ ] എല്ലാ പരിസ്ഥിതികളിലും ഹെൽത്ത് പരിശോധനകൾ പ്രവർത്തിക്കുന്നു
-- [ ] ആവശ്യം കൂടുമ്പോൾ റോള്ബാക്ക് ചെയ്യാനും കഴിയും
+- [ ] Dev പരിസ്ഥിതിയിൽ വിന്യാസം വിജയകരമായി പൂർത്തിയാകുന്നു
+- [ ] Staging പരിസ്ഥിതിയിൽ വിന്യാസം വിജയകരമായി പൂർത്തിയാകുന്നു
+- [ ] Production-നായി മാനുവൽ അംഗീകാരം ആവശ്യമാണ്
+- [ ] എല്ലാ പരിസ്ഥിതികളിലും പ്രവർത്തനക്ഷമമായ ഹെൽത്ത് ചെക്കുകൾ ഉണ്ട്
+- [ ] ആവശ്യമെങ്കിൽ പഴയ നിലയിലേക്ക് മടങ്ങാനാകും
 
-### അഭ്യസനം 4: റോള്ബാക്ക് തന്ത്രം (25 മിനിറ്റ്)
-**ലക്ഷ്യം**: Git ഉപയോഗിച്ച് ഡിപ്ലോയ്മെന്റ് റോള്ബാക്ക് നടപ്പാക്കുക; ടെസ്റ്റ് ചെയ്യുക
+### പരിശീലനം 4: റോൾബാക്ക് തന്ത്രം (25 മിനിറ്റ്)
+**ലക്ഷ്യം**: Git ഉപയോഗിച്ച് വിന്യാസം റോൾബാക്ക് ചെയ്യുന്നത് നടപ്പാക്കി പരീക്ഷിക്കുക
+
+**തുടക്കാവസ്ഥ:** അടിസ്ഥാന സോഴ്‌സ് മുഴുവനും commit ചെയ്തതും, Git working tree ശുദ്ധമായതും, ക്രമീകരിച്ച താൽക്കാലിക പരിസ്ഥിതിയുള്ളതുമായ todo ടെംപ്ലേറ്റിന്റെ ഒറ്റപ്പെട്ട പരിശീലന checkout. യഥാർത്ഥ പ്രൊഡക്ഷൻ പ്രോജക്റ്റിൽ ഒരിക്കലും മനഃപൂർവ്വം തകരാറുകൾ സൃഷ്ടിക്കരുത്. `APP_VERSION` താഴെയുള്ളത് രേഖാസൂക്ഷിപ്പിനുള്ളത് മാത്രമാണ്; ആപ്പുമായി വ്യക്തമായി ബന്ധിപ്പിച്ചില്ലെങ്കിൽ.
 
 ```bash
-# വേർഷൻ 1 വിന്യസിക്കുക
+# Deploy v1
 azd env set APP_VERSION "1.0.0"
 azd up
 
-# വേർഷൻ 1 കമിറ്റ് ഹാഷ് സേവ് ചെയ്യുക
+# Save v1 commit hash
 V1_COMMIT=$(git rev-parse HEAD)
 echo "v1 commit: $V1_COMMIT"
 
-# ഇപ്പോൾ വേർഷൻ 2 ബ്രേക്കിംഗ് മാറ്റത്തോടെ വിന്യസിക്കുക
-echo "throw new Error('Intentional break')" >> src/api/src/server.js
-git add . && git commit -m "v2 with intentional break"
+# Deploy v2 with breaking change
+echo "throw new Error('Intentional break');" >> src/api/src/index.ts
+git add src/api/src/index.ts
+git commit -m "v2 with intentional break"
 azd env set APP_VERSION "2.0.0"
-azd deploy
+DEPLOY_FAILED=false
+azd deploy api || DEPLOY_FAILED=true
 
-# പരാജയം കണ്ടെത്തി റോള്ബാക്ക് ചെയ്യുക
-if ! curl -f $(azd show --output json | jq -r '.services.api.endpoint')/health; then
+# Detect failure and rollback
+API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
+if [ "$DEPLOY_FAILED" = true ] || ! curl -f "$API_URL/lists"; then
     echo "❌ v2 deployment failed! Rolling back..."
     
-    # ഗിറ്റ് ഉപയോഗിച്ച് റോള്ബാക്ക് ചെയ്യുക
+    # Rollback using git
     git revert HEAD --no-edit
     
-    # പരിസ്ഥിതിയിലേക്ക് റോള്ബാക്ക് ചെയ്യുക
+    # Rollback environment
     azd env set APP_VERSION "1.0.0"
     
-    # വീണ്ടും വേർഷൻ 1 വിന്യസിക്കുക
-    azd deploy
+    # Redeploy v1
+    azd deploy api
+    curl --fail "$API_URL/lists"
     
     echo "✅ Rolled back to v1.0.0"
 fi
+
+# Clean up the disposable deployment when finished
+azd down
 ```
 
 **വിജയ മാനദണ്ഡങ്ങൾ:**
-- [ ] ഡിപ്ലോയ്മെന്റ് പരാജയങ്ങൾ കണ്ടെത്താൻ കഴിയും
-- [ ] റോള്ബാക്ക് സ്ക്രിപ്റ്റ് സ്വയം പ്രവർത്തിക്കുന്നു
-- [ ] അപേക്ഷ പ്രവർത്തനക്ഷമ അവസ്ഥയിലേക്ക് മടങ്ങുന്നു
-- [ ] റോള്ബാക്ക് കഴിഞ്ഞ് ഹെൽത്ത് പരിശോധനകൾ കടന്നുപോകുന്നു
+- [ ] വിന്യാസത്തിലെ പരാജയങ്ങൾ കണ്ടെത്താനാകും
+- [ ] റോൾബാക്ക് സ്ക്രിപ്റ്റ് സ്വയമേവ പ്രവർത്തിക്കുന്നു
+- [ ] ആപ്ലിക്കേഷൻ പ്രവർത്തനക്ഷമമായ നിലയിലേക്ക് മടങ്ങുന്നു
+- [ ] റോൾബാക്കിന് ശേഷം ഹെൽത്ത് ചെക്കുകൾ വിജയിക്കുന്നു
 
-## 📊 ഡിപ്ലോയ്മെന്റ് മെറ്റ്രിക്‌സ് ട്രാക്കിംഗ്
+## 📊 വിന്യാസ മെട്രിക്കുകളുടെ നിരീക്ഷണം
 
-### ഡിപ്ലോയ്മെന്റ് പ്രകടനം ട്രാക്ക് ചെയ്യുക
+### നിങ്ങളുടെ വിന്യാസ പ്രകടനം നിരീക്ഷിക്കുക
 
 ```bash
-# ഡിപ്ലോയ്മെന്റ് മെട്രിക്‌സ് സ്ക്രിപ്റ്റ് സൃഷ്ടിക്കുക
+# Create deployment metrics script
 cat > track-deployment.sh << 'EOF'
 #!/bin/bash
 START_TIME=$(date +%s)
 
 azd deploy "$@"
+DEPLOY_STATUS=$?
 
 END_TIME=$(date +%s)
 DURATION=$((END_TIME - START_TIME))
@@ -986,37 +999,38 @@ echo "Timestamp: $(date)"
 echo "Environment: $(azd env get-value AZURE_ENV_NAME)"
 echo "Services: $(azd show --output json | jq -r '.services | keys | join(", ")')"
 
-# ഫയലിലേക്ക് ലോഗ് ചെയ്യുക
-echo "$(date +%Y-%m-%d,%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+# Log to file
+echo "$(date +%Y-%m-%dT%H:%M:%S),$DURATION,$(azd env get-value AZURE_ENV_NAME)" >> deployment-metrics.csv
+exit "$DEPLOY_STATUS"
 EOF
 
 chmod +x track-deployment.sh
 
-# ഇത് ഉപയോഗിക്കുക
+# Use it
 ./track-deployment.sh
 ```
 
-**നിങ്ങളുടെ മെറ്റ്രിക്‌സ് വിശകലനം ചെയ്യുക:**
+**നിങ്ങളുടെ മെട്രിക്കുകൾ വിശകലനം ചെയ്യുക:**
 ```bash
-# വിനിയോഗം ചരിത്രം കാണുക
+# View deployment history
 cat deployment-metrics.csv
 
-# ശരാശരി വിനിയോഗ സമയം കണക്കാക്കുക
+# Calculate average deployment time
 awk -F',' '{sum+=$2; count++} END {print "Average: " sum/count "s"}' deployment-metrics.csv
 ```
 
-## അധിക സ്രോതസ്സുകൾ
+## കൂടുതൽ വിഭവങ്ങൾ
 
-- [Azure Developer CLI ഡിപ്ലോയ്മെന്റ് റഫറൻസ്](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [Azure ആപ്പ് സർവീസ് ഡിപ്ലോയ്മെന്റ്](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
-- [Azure കണ്ടെയ്നർ ആപ്പുകൾ ഡിപ്ലോയ്മെന്റ്](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
-- [Azure ഫങ്ഷനുകൾ ഡിപ്ലോയ്മെന്റ്](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
+- [Azure Developer CLI വിന്യാസ റഫറൻസ്](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [Azure App Service വിന്യാസം](https://learn.microsoft.com/en-us/azure/app-service/deploy-local-git)
+- [Azure Container Apps വിന്യാസം](https://learn.microsoft.com/en-us/azure/container-apps/deploy-artifact)
+- [Azure Functions വിന്യാസം](https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-slots)
 
 ---
 
 **നാവിഗേഷൻ**
-- **മുൻപത്തെ അധ്യായം**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്ട്](../chapter-01-foundation/first-project.md)
-- **അടുത്ത അധ്യായം**: [Provisioning Resources](provisioning.md)
+- **മുൻ പാഠം**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](../chapter-01-foundation/first-project.md)
+- **അടുത്ത പാഠം**: [വിഭവങ്ങൾ പ്രൊവിഷൻ ചെയ്യൽ](provisioning.md)
 
 ---
 

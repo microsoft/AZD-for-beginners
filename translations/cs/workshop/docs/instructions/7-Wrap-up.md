@@ -1,6 +1,7 @@
 # 7. Shrnutí a další kroky
 
-!!! tip "HLAVNÍ ZPRÁVY K ZAPAMATOVÁNÍ JSOU"
+> [!TIP]
+> **HLAVNÍ POSLÁNÍ JSOU**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,97 +10,97 @@
 
 ---
 
-## 1. Co jste dokázali
+## 1. Co jste se naučili
 
-Gratulujeme! V tomto workshopu jste úspěšně:
+Gratulujeme! V tomto workshopu se vám podařilo:
 
-| Modul | Úspěch |
+| Modul | Výsledek |
 |:---|:---|
-| **Modul 1** | Objevili Azure Developer CLI a vybrali šablonu AI |
-| **Modul 2** | Nasadili a ověřili kompletní řešení AI agentů |
-| **Modul 3** | Rozebrali šablonu, abyste pochopili její architekturu |
-| **Modul 4** | Prozkoumali konfiguraci `azure.yaml` a životní cyklus háků |
-| **Modul 5** | Přizpůsobili šablonu pro svůj vlastní scénář |
-| **Modul 6** | Bezpečně rozebrali infrastrukturu a spravovali zdroje |
+| **Modul 1** | Objevili jste Azure Developer CLI a vybrali šablonu s AI |
+| **Modul 2** | Nasadili jste a ověřili kompletní řešení s agenty AI |
+| **Modul 3** | Rozebrali jste šablonu, abyste porozuměli její architektuře |
+| **Modul 4** | Prozkoumali jste `azure.yaml` konfiguraci a hooky životního cyklu |
+| **Modul 5** | Přizpůsobili jste šablonu vlastnímu scénáři |
+| **Modul 6** | Bezpečně jste odstranili infrastrukturu a spravovali prostředky |
 
 ---
 
-## 2. Klíčové osvojené koncepty
+## 2. Klíčové zvládnuté koncepty
 
 ### Azure Developer CLI (azd)
 - `azd init` - Inicializace projektů ze šablon
-- `azd up` - Provisioning a nasazení jedním příkazem
+- `azd up` - Zřízení prostředků a nasazení jediným příkazem
 - `azd env` - Správa proměnných prostředí
-- `azd down` - Bezpečné čištění zdrojů
+- `azd down` - Bezpečné čištění prostředků
 
 ### Struktura šablony AZD
-- `azure.yaml` - Konfigurační a nasazovací háky
+- `azure.yaml` - Hooky konfigurace a nasazení
 - `infra/` - Infrastruktura jako kód v Bicep
-- `src/` - Zdroje aplikace
-- `scripts/` - Automatizační a instalační skripty
+- `src/` - Zdrojový kód aplikace
+- `scripts/` - Skripty pro automatizaci a nastavení
 
-### Schopnosti Microsoft Foundry
-- AI Agent Service pro inteligentní asistenty
-- Vyhledávání souborů a Azure AI Search pro získávání znalostí
-- Vestavěné sledování, monitorování a hodnocení
+### Možnosti Microsoft Foundry
+- Služba AI Agent pro inteligentní asistenty
+- File Search a Azure AI Search pro vyhledávání znalostí
+- Integrované trasování, monitorování a vyhodnocování
 - Red teaming pro ověření bezpečnosti AI
 
 ---
 
-## 3. Pokračujte ve svém učebním putování
+## 3. Pokračujte ve svém vzdělávání
 
 ### Doporučené další kroky
 
 | Cesta | Zdroj | Čas |
 |:---|:---|:---|
-| **Dokončit kurz** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Vlastní tempo |
-| **Vyzkoušet jinou šablonu** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 hodiny |
-| **Hloubkové studium** | [Dokumentace Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Průběžně |
-| **Komunita** | [Azure Discord](https://aka.ms/foundry/discord) | Přidejte se dnes! |
+| **Dokončit kurz** | [Učební plán AZD pro začátečníky](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Samostudium |
+| **Vyzkoušet jinou šablonu** | [Šablony Microsoft Foundry](https://ai.azure.com/templates) | 1–2 hodiny |
+| **Podrobné informace** | [Dokumentace k Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Průběžně |
+| **Komunita** | [Azure Discord](https://aka.ms/foundry/discord) | Připojte se ještě dnes! |
 
 ### Doporučené šablony k vyzkoušení
 
-1. **[Začínáme s AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Základní chat s vašimi daty
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Pokročilé RAG vzory
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Firmní maloobchodní scénáře
+1. **[Začít s AI chatem](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Základní chat s vašimi daty
+2. **[Ukázka Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Pokročilé vzory RAG
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Scénáře pro maloobchodní podniky
 
 ---
 
 ## 4. Výzva workshopu
 
-Připraveni otestovat své dovednosti? Vyzkoušejte tyto výzvy:
+Chcete si ověřit své dovednosti? Vyzkoušejte tyto výzvy:
 
 | Výzva | Popis | Obtížnost |
 |:---|:---|:---|
-| **1. Multi-agentní scénář** | Nasadit a přizpůsobit pro jiný obor (např. zdravotnictví, finance) | ⭐⭐ |
-| **2. Vlastní znalostní báze** | Přidat vlastní datové soubory a vytvořit vlastní vyhledávací index | ⭐⭐⭐ |
-| **3. Produkční nasazení** | Nastavit CI/CD pomocí GitHub Actions využívajících `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Scénář s více agenty** | Nasaďte a přizpůsobte řešení pro jiné odvětví (např. zdravotnictví, finance) | ⭐⭐ |
+| **2. Vlastní znalostní báze** | Přidejte vlastní datové soubory a vytvořte vlastní vyhledávací index | ⭐⭐⭐ |
+| **3. Produkční nasazení** | Nastavte CI/CD pomocí GitHub Actions s využitím `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Sdílejte své připomínky
+## 5. Podělte se o zpětnou vazbu
 
-Vaše zpětná vazba nám pomáhá workshop vylepšovat!
+Vaše zpětná vazba nám pomáhá tento workshop vylepšovat!
 
-- **GitHub Issues**: [Zveřejněte zpětnou vazbu](https://github.com/microsoft/azd-for-beginners/issues) - označte `Workshop`
-- **Discord**: Přidejte se k [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - příspěvky v `#get-help`
-- **Příspěvky**: Pomozte zlepšit workshop zasláním pull requestů!
+- **GitHub Issues**: [Zveřejněte zpětnou vazbu](https://github.com/microsoft/azd-for-beginners/issues) - označte štítkem `Workshop`
+- **Discord**: Připojte se k [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - napište do kanálu `#get-help`
+- **Příspěvky**: Pomozte vylepšit workshop odesláním pull requestů!
 
 ---
 
 ## Děkujeme! 🎉
 
-Děkujeme vám za absolvování workshopu AZD for AI Developers. Doufáme, že vám tato zkušenost poskytla dovednosti a sebevědomí pro vytváření a nasazování AI aplikací na Azure.
+Děkujeme, že jste dokončili workshop AZD pro vývojáře AI. Doufáme, že vám tato zkušenost poskytla dovednosti a jistotu potřebné k vytváření a nasazování aplikací AI v Azure.
 
-**Pokračujte v budování, pokračujte v učení a vítejte v komunitě vývojářů Azure AI!**
+**Pokračujte v tvorbě, pokračujte v učení a vítejte v komunitě vývojářů Azure AI!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Domov kurzu** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 Dokumentace** | [Dokumentace Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI šablony** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
+| **📚 Domovská stránka kurzu** | [AZD pro začátečníky](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Dokumentace** | [Dokumentace k Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ Šablony AI** | [Šablony Microsoft Foundry](https://ai.azure.com/templates) |
 | **💬 Komunita** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---

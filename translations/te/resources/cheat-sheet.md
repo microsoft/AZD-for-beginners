@@ -1,388 +1,455 @@
-# కమాండ్ చీట్‌షీట్ - ముఖ్యమైన AZD కమాండ్లు
+# కమాండ్ చీట్ షీట్ - ముఖ్యమైన AZD కమాండ్‌లు
 
-**అన్ని అధ్యాయాల కోసం శీఘ్ర సూచన**
-- **📚 Course Home**: [AZD ప్రారంభీకులకు](../README.md)
-- **📖 త్వరిత ప్రారంభం**: [అధ్యాయం 1: ఆధారం & త్వరిత ప్రారంభం](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI కమాండ్లు**: [అధ్యాయం 2: AI-ప్రధాన అభివృద్ధి](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 అధునాతన**: [అధ్యాయం 4: కోడ్ ద్వారా ఇన్ఫ్రాస్ట్రక్చర్](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**అన్ని అధ్యాయాల కోసం త్వరిత సూచిక**
+- **📚 కోర్సు హోమ్**: [ప్రారంభకుల కోసం AZD](../README.md)
+- **📖 త్వరిత ప్రారంభం**: [అధ్యాయం 1: పునాదులు & త్వరిత ప్రారంభం](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI కమాండ్‌లు**: [అధ్యాయం 2: AI-ప్రథమ అభివృద్ధి](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 అధునాతనం**: [అధ్యాయం 4: కోడ్‌గా మౌలిక సదుపాయాలు](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
 ## పరిచయం
 
-ఈ సమగ్ర చీట్‌షీట్ సాధారణంగా ఉపయోగించే Azure Developer CLI కమాండ్లకు త్వరిత సూచికను అందిస్తుంది, వర్గాలవారిగా ప్రాక్టికల్ ఉదాహరణలతో క్రమబద్ధీకరించినది. azd ప్రాజెక్టుల అభివృద్ధి, సమస్య పరిష్కారం మరియు రోజువారీ ఆపరేషన్లలో త్వరితంగా సూచన కోసం ఇది చాలా ఉపయోగకరం.
+ఈ సమగ్ర చీట్ షీట్, ఆచరణాత్మక ఉదాహరణలతో వర్గాల వారీగా అమర్చిన, సాధారణంగా ఉపయోగించే Azure Developer CLI కమాండ్‌లకు త్వరిత సూచికను అందిస్తుంది. అభివృద్ధి, సమస్యల పరిష్కారం, azd ప్రాజెక్ట్‌లతో రోజువారీ కార్యకలాపాల సమయంలో వెంటనే చూసుకోవడానికి ఇది అనువైనది.
 
-## నేర్చుకునే లక్ష్యాలు
+## అభ్యాస లక్ష్యాలు
 
-ఈ చీట్‌షీట్‌ను ఉపయోగించడం ద్వారా మీరు:
-- ముఖ్యమైన Azure Developer CLI కమాండ్లు మరియు సింటాక్స్‌కు తక్షణ ప్రవేశం కలిగి ఉండడం
-- కమాండ్లను ఫంక్షనల్ వర్గాలు మరియు వినియోగ కేసుల ప్రకారం ఎలా అమరిక చేయబడ్డాయో అర్థం చేసుకోవడం
-- సాధారణ అభివృద్ధి మరియు డిప్లాయ్‌మెంట్ పరిస్థితుల కోసం ప్రాక్టికల్ ఉదాహరణలను సూచనగా కలిగి ఉండడం
-- సమస్య పరిష్కారానికి అవసరమైన కమాండ్లను త్వరగా యాక్సెస్ చేయడం
-- అధునాతన కాన్ఫిగరేషన్ మరియు కస్టమైజేషన్ ఎంపికలను సమర్థవంతంగా కనుగొనడం
-- పరిసర నిర్వహణ మరియు బహుళ పరిసర వర్క్‌ఫ్లో కమాండ్లను కనుగొనడం
+ఈ చీట్ షీట్‌ను ఉపయోగించడం ద్వారా, మీరు:
+- ముఖ్యమైన Azure Developer CLI కమాండ్‌లు మరియు సింటాక్స్‌ను తక్షణమే చూడగలరు
+- కార్యాచరణ వర్గాలు మరియు వినియోగ సందర్భాల ఆధారంగా కమాండ్‌ల అమరికను అర్థం చేసుకోగలరు
+- సాధారణ అభివృద్ధి మరియు డిప్లాయ్‌మెంట్ సందర్భాల కోసం ఆచరణాత్మక ఉదాహరణలను చూడగలరు
+- సమస్యలను త్వరగా పరిష్కరించడానికి ట్రబుల్‌షూటింగ్ కమాండ్‌లను ఉపయోగించగలరు
+- అధునాతన కాన్ఫిగరేషన్ మరియు అనుకూలీకరణ ఎంపికలను సమర్థవంతంగా కనుగొనగలరు
+- పరిసరాల నిర్వహణ మరియు బహుళ-పరిసరాల వర్క్‌ఫ్లో కమాండ్‌లను గుర్తించగలరు
 
-## నేర్చుకున్న ఫలితాలు
+## అభ్యసన ఫలితాలు
 
-ఈ చీట్‌షీట్‌ను నిరంతరం సూచించినట్లయితే, మీరు చేయగలుగుతారు:
-- పూర్తి డాక్యుమెంటేషన్ చూసే అవసరం లేకుండా azd కమాండ్లను నమ్మకంగా అమలు చేయడం
-- సరైన డయాగ్నాస్టిక్ కమాండ్లను ఉపయోగించి సాధారణ సమస్యలను త్వరగా పరిష్కరించడం
-- బహుళ పరిసరాలు మరియు డిప్లాయ్‌మెంట్ పరిస్థితులను సమర్థవంతంగా నిర్వహించడం
-- అవసరానుసారంగా అధునాతన azd ఫీచర్లను మరియు కాన్ఫిగరేషన్ ఎంపికలను వర్తింపజేయడం
-- వ్యవస్థాగత కమాండ్ వరుసలను ఉపయోగించి డిప్లాయ్‌మెంట్ సమస్యలను పరిష్కరించడం
-- azd షార్ట్‌కట్లు మరియు ఎంపికలను సమర్థవంతంగా ఉపయోగించి వర్క్‌ఫ్లోలను ఆప్టిమైజ్ చేయడం
+ఈ చీట్ షీట్‌ను క్రమం తప్పకుండా సూచించడం ద్వారా, మీరు:
+- పూర్తి డాక్యుమెంటేషన్‌ను చూడకుండా నమ్మకంగా azd కమాండ్‌లను అమలు చేయగలరు
+- సరైన డయాగ్నస్టిక్ కమాండ్‌లను ఉపయోగించి సాధారణ సమస్యలను త్వరగా పరిష్కరించగలరు
+- బహుళ పరిసరాలు మరియు డిప్లాయ్‌మెంట్ సందర్భాలను సమర్థవంతంగా నిర్వహించగలరు
+- అవసరమైనప్పుడు అధునాతన azd ఫీచర్‌లు మరియు కాన్ఫిగరేషన్ ఎంపికలను వర్తింపజేయగలరు
+- క్రమబద్ధమైన కమాండ్ సీక్వెన్స్‌లను ఉపయోగించి డిప్లాయ్‌మెంట్ సమస్యలను పరిష్కరించగలరు
+- azd షార్ట్‌కట్‌లు మరియు ఎంపికలను సమర్థవంతంగా ఉపయోగించి వర్క్‌ఫ్లోలను మెరుగుపరచగలరు
 
-## ప్రారంభించడానికి కమాండ్లు
+## ప్రారంభించడానికి అవసరమైన కమాండ్‌లు
 
-### ప్రమాణీకరణ
+### ప్రామాణీకరణ
 ```bash
-# AZD ద్వారా Azureలో లాగిన్ అవ్వండి
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLI కి లాగిన్ అవ్వండి (AZD దీన్ని అంతర్గతంగా ఉపయోగిస్తుంది)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# ప్రస్తుత ఖాతాను తనిఖీ చేయండి
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# డిఫాల్ట్ సబ్‌స్క్రిప్షన్‌ను సెట్ చేయండి
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZD నుండి లాగౌట్ అవ్వండి
+# Logout from AZD
 azd auth logout
 
-# Azure CLI నుండి లాగౌట్ అవ్వండి
+# Logout from Azure CLI
 az logout
 ```
 
-### ప్రాజెక్ట్ ప్రారంభం
+### ప్రాజెక్ట్ ప్రారంభీకరణ
 ```bash
-# లభ్యమైన టెంప్లేటులను బ్రౌజ్ చేయండి
+# Browse available templates
 azd template list
 
-# టెంప్లేట్ నుండి ప్రారంభించండి
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# ప్రస్తుత డైరెక్టరీలో ప్రారంభించండి
+# Initialize in current directory
 azd init .
 
-# అనుకూల పేరుతో ప్రారంభించండి
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## కోర్ డిప్లాయ్‌మెంట్ కమాండ్లు
+## ప్రధాన డిప్లాయ్‌మెంట్ కమాండ్‌లు
 
-### పూర్తిస్థాయి డిప్లాయ్‌మెంట్ వర్క్‌ఫ్లో
+### పూర్తి డిప్లాయ్‌మెంట్ వర్క్‌ఫ్లో
 ```bash
-# అన్నింటిని డిప్లాయ్ చేయండి (ప్రొవిజన్ + డిప్లాయ్)
+# Deploy everything (provision + deploy)
 azd up
 
-# నిర్ధారణ ప్రాంప్ట్‌లు నిలిపివేసి డిప్లాయ్ చేయండి
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# నిర్దిష్ట వాతావరణానికి డिप్లాయ్ చేయండి
+# Deploy to specific environment
 azd up --environment production
 
-# అనుకూల పరామితులతో డిప్లాయ్ చేయండి
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### కేవలం ఇన్ఫ్రాస్ట్రక్చర్
+### మౌలిక సదుపాయాలు మాత్రమే
 ```bash
-# Azure వనరులను ప్రొవిజన్ చేయండి
+# Provision Azure resources
 azd provision
 
-# 🧪 ఇన్ఫ్రాస్ట్రక్చర్ మార్పులను ముందుగా వీక్షించండి
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# ఏ వనరులు సృష్టించబడతాయో, మార్చబడతాయో లేదా తొలగించబడతాయో అనే డ్రై-రన్ దృశ్యాన్ని చూపిస్తుంది
-# 'terraform plan' లేదా 'bicep what-if' లాంటిది — నడపడానికి సురక్షితం, ఎలాంటి మార్పులు అమలు చేయబడవు
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### కేవలం అప్లికేషన్
+### అప్లికేషన్ మాత్రమే
 ```bash
-# అప్లికేషన్ కోడ్‌ను పంపిణీ చేయండి
+# Deploy application code
 azd deploy
 
-# నిర్దిష్ట సేవను పంపిణీ చేయండి
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# అన్ని సేవలను పంపిణీ చేయండి
+# Deploy all services
 azd deploy --all
 ```
 
-### బిల్డ్ మరియు ప్యాకేజ్
+### బిల్డ్ మరియు ప్యాకేజింగ్
 ```bash
-# అప్లికేషన్ అవలంబనలను పునరుద్ధరించు (డౌన్లోడ్ చేయండి)
+# Restore (download) application dependencies
 azd restore
 
-# ఒక నిర్దిష్ట సేవను పునరుద్ధరించు
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# డిప్లోయ్ చేయగల ఆర్టిఫాక్ట్‌ను డిప్లోయ్ చేయకుండా నిర్మించు
+# Build a deployable artifact without deploying
 azd package
 
-# నిర్దిష్ట సేవను నిర్మించు
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** మీ యాప్ యొక్క డిపెండెన్సీలు (npm, pip, NuGet, Maven, మొదలైనవి) ను డౌన్‌లోడ్ చేస్తుంది. ఇది `azd package` మరియు `azd deploy` సమయంలో ఆటోమేటిక్‌గా నడుస్తుంది, కనుక మీరు దాన్ని నేరుగా అరుదుగా పిలుస్తారు—డిపెండెన్సీలను ముందుగానే పొందటానికీ (ఉదాహరణకు CI క్యాష్ ని వేడి చేయడానికి లేదా తరువాత ఆఫ్‌లైన్‌గా పనిచేసేందుకు) దాన్ని మానవీయంగా నడపండి.
+> **`azd restore`** మీ యాప్‌కు అవసరమైన డిపెండెన్సీలను డౌన్‌లోడ్ చేస్తుంది (npm, pip, NuGet, Maven మొదలైనవి.). ఇది ఆటోమేటిక్‌గా నడుస్తుంది `azd package` మరియు `azd deploy`సమయాల్లో, కాబట్టి మీరు దీన్ని సాధారణంగా నేరుగా పిలవాల్సిన అవసరం ఉండదు—డిపెండెన్సీలను ముందుగానే పొందడానికి దీన్ని మాన్యువల్‌గా నడపండి (ఉదాహరణకు, CI కాష్‌ను ముందుగానే నింపడానికి లేదా తర్వాత ఆఫ్‌లైన్‌లో పనిచేయడానికి).
 
-> **`azd package`** డిప్లాయ్ చేయదగ్గ ఆర్టిఫాక్ట్ (కంటైనర్ ఇమేజ్ లేదా జిప్) ను Azure కు పుష్ చేయకుండా నిర్మిస్తుంది. బిల్డ్ విజయవంతమైందని నిర్ధారించుకోవడానికి, అవుట్‌పుట్ పరిశీలించడానికి లేదా వేరే ప్రాసెస్ తరువాత డిప్లాయ్ చేయడానికి ఆర్టిఫాక్ట్ ఉత్పత్తి చేయడానికి దీన్ని ఒంటరిగా ఉపయోగించండి. `azd deploy` స్వయంచాలకంగా ప్యాకేజ్ చేస్తుంది, కాబట్టి మీరు డిప్లాయ్ చేయకుండా ఆర్టిఫాక్ట్ కావాలనుకుంటే మాత్రమే `azd package` అవసరం.
+> **`azd package`** అప్లికేషన్ సేవను డిప్లాయ్ చేయకుండా, డిప్లాయ్‌మెంట్‌కు సిద్ధమైన ఆర్టిఫాక్ట్‌ను తయారు చేస్తుంది. ప్రవర్తన భాష మరియు హోస్ట్‌పై ఆధారపడి ఉంటుంది: కంటైనర్ ప్యాకేజింగ్‌లో Azure రిమోట్ బిల్డ్‌లు ఉపయోగించి చిత్రాలను రిజిస్ట్రీకి ప్రచురించవచ్చు; కాబట్టి ఇది తప్పనిసరిగా ఆఫ్‌లైన్‌లో లేదా Azureలో ఎలాంటి మార్పులూ చేయకుండా జరిగేదని చెప్పలేం. `azd deploy` ఆటోమేటిక్‌గా ప్యాకేజ్ చేయగలదు; మీకు ఆర్టిఫాక్ట్ లేదా బిల్డ్ తనిఖీ అవసరమైనప్పుడు ప్రత్యేక ప్యాకేజింగ్ దశను ఉపయోగించండి.
 
-## 🌍 పరిసర నిర్వహణ
 
-### పరిసర కార్యకలాపాలు
+## 🌍 పరిసరాల నిర్వహణ
+
+### పరిసరాల కార్యకలాపాలు
 ```bash
-# అన్ని ఎన్విరాన్‌మెంట్‌లను జాబితా చేయండి
+# List all environments
 azd env list
 
-# కొత్త ఎన్విరాన్‌మెంట్‌ను సృష్టించండి
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# ఎన్విరాన్‌మెంట్‌ను ఎంచుకోండి
+# Select environment
 azd env select production
 
-# అందుబాటులో ఉన్న ఎన్విరాన్‌మెంట్‌లను చూపించండి
+# Show available environments
 azd env list
 
-# ఎన్విరాన్‌మెంట్ స్థితిని రిఫ్రెష్ చేయండి
+# Refresh environment state
 azd env refresh
 ```
 
-### పరిసర వేరియబుల్‌లు
+### పరిసర వేరియబుల్స్
 ```bash
-# పర్యావరణ వేరియబుల్‌ను సెట్ చేయండి
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# పర్యావరణ వేరియబుల్‌ను పొందండి
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# అన్ని పర్యావరణ వేరియబుల్‌లను జాబితా చేయండి
+# List all environment variables
 azd env get-values
 
-# పర్యావరణ వేరియబుల్‌ను తొలగించండి
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ కాన్ఫిగరేషన్ కమాండ్లు
+పరిసర ఫైళ్లు సాదా పాఠ్యరూపంలో ఉంటాయి. వీటిని `azd env set` రహస్య సమాచార నిల్వగా పరిగణించవద్దు; తగినప్పుడు Key Vault రిఫరెన్స్‌లు లేదా మేనేజ్‌డ్ ఐడెంటిటీని ఉపయోగించండి.
+
+## ⚙️ కాన్ఫిగరేషన్ కమాండ్‌లు
 
 ### గ్లోబల్ కాన్ఫిగరేషన్
 ```bash
-# అన్ని కాన్ఫిగరేషన్లు జాబితా చేయండి
+# List all configuration
 azd config show
 
-# గ్లోబల్ డిఫాల్టులను సెట్ చేయండి
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# కాన్ఫిగరేషన్ తీసివేయండి
+# Remove configuration
 azd config unset defaults.location
 
-# అన్ని కాన్ఫిగరేషన్లను రీసెట్ చేయండి
+# Reset all configuration
 azd config reset
 ```
 
 ### ప్రాజెక్ట్ కాన్ఫిగరేషన్
 ```bash
-# azure.yaml ని ధృవీకరించండి
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# ప్రాజెక్ట్ సమాచారాన్ని చూపండి
+# Show project information
 azd show
 
-# సేవ ఎండ్‌పాయింట్లను పొందండి
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 మానిటరింగ్ మరియు డయాగ్నోస్టిక్స్
+## 📊 పర్యవేక్షణ మరియు డయాగ్నస్టిక్స్
 
-### మానిటరింగ్ డ్యాష్‌బోర్డ్
+### పర్యవేక్షణ డాష్‌బోర్డ్
 ```bash
-# Azure పోర్టల్ మానిటరింగ్ డాష్‌బోర్డ్ తెరవండి
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights లైవ్ మెట్రిక్స్ తెరవండి
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights లాగ్స్ బ్లేడ్ తెరవండి
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights అవలోకనం తెరవండి
+# Open Application Insights overview
 azd monitor --overview
 ```
 
-### కంటైనర్ లాగ్‌లను వీక్షించడం
+టెంప్లేట్‌లో Application Insights కాన్ఫిగర్ చేసి ఉండాలి. Python అప్లికేషన్‌లకు AZD Live Metrics ఎంపిక ప్రస్తుతం మద్దతు పొందదు; బదులుగా అవలోకనం, లాగ్‌లు లేదా నమూనా కోసం డాక్యుమెంట్ చేసిన ట్రేసింగ్ వర్క్‌ఫ్లోను ఉపయోగించండి.
+
+### కంటైనర్ లాగ్‌లను చూడటం
 ```bash
-# Azure CLI ద్వారా లాగ్‌లను చూడండి (కంటైనర్ యాప్స్ కోసం)
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# లాగ్‌లను ప్రత్యక్షంగా అనుసరించండి
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure పోర్టల్ నుండి లాగ్‌లను చూడండి
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### లాగ్ అనలిటిక్స్ క్వెరీలు
+### Log Analytics ప్రశ్నలు
 ```bash
-# Azure పోర్టల్ ద్వారా Log Analytics ను యాక్సెస్ చేయండి
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI ఉపయోగించి లాగ్‌లను క్వెరీ చేయండి
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ నిర్వహణ కమాండ్లు
+## 🛠️ నిర్వహణ కమాండ్‌లు
 
 ### శుభ్రపరచడం
 ```bash
-# అన్ని Azure వనరులను తొలగించండి
+# Remove all Azure resources
 azd down
 
-# నిర్ధారణ లేకుండా బలవంతంగా తొలగించండి
+# Force delete without confirmation
 azd down --force
 
-# సాఫ్ట్-డిలీట్ చేయబడిన వనరులను శుద్ధి చేయండి
+# Purge soft-deleted resources
 azd down --purge
 
-# సంపూర్ణ శుభ్రపరచండి
+# Complete cleanup
 azd down --force --purge
 ```
 
 ### నవీకరణలు
 ```bash
-# azd నవీకరణల కోసం తనిఖీ చేయండి
+# Check for azd updates
 azd version
 
-# ప్రస్తుత వెర్షన్ పొందండి
+# Get current version
 azd version
 
-# ప్రస్తుత కాన్ఫిగరేషన్ చూడండి
+# View current configuration
 azd config show
 ```
 
-## 🔧 అనేక అధునాతన కమాండ్లు
+## 🔧 అధునాతన కమాండ్‌లు
 
 ### పైప్‌లైన్ మరియు CI/CD
 ```bash
-# GitHub Actionsను కాన్ఫిగర్ చేయండి
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOpsను కాన్ఫిగర్ చేయండి
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# పైప్‌లైన్ కాన్ఫిగరేషన్ చూపించండి
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### ఇన్ఫ్రాస్ట్రక్చర్ నిర్వహణ
+### మౌలిక సదుపాయాల నిర్వహణ
 ```bash
-# ఇన్‌ఫ్రాస్ట్రక్చర్ టెంప్లేట్లు రూపొందించండి
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 ఇన్‌ఫ్రాస్ట్రక్చర్ ముందస్తు అవలోకనం మరియు ప్రణాళిక
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# డిప్లాయ్ చేయకుండా ఇన్‌ఫ్రాస్ట్రక్చర్ ప్రావిజనింగ్‌ను అనుకరిస్తుంది
-# Bicep/Terraform టెంప్లేట్లు విశ్లేషించి చూపిస్తుంది:
-# - జోడించాల్సిన వనరులు (ఆకుపచ్చ +)
-# - మార్పు చేయబడాల్సిన వనరులు (పసుపు ~)
-# - తొలగించాల్సిన వనరులు (ఎరుపు -)
-# నడపడానికి సురక్షితం - Azure పర్యావరణంలో ఏ వాస్తవ మార్పులు జరుగవు
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml నుండి ఇన్‌ఫ్రాస్ట్రక్చర్‌ను సంశ్లేషించండి
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ### ప్రాజెక్ట్ సమాచారం
 ```bash
-# ప్రాజెక్ట్ స్థితి మరియు ఎండ్‌పాయింట్లను చూపించండి
+# Show project status and endpoints
 azd show
 
-# వివరణాత్మక ప్రాజెక్ట్ సమాచారాన్ని JSON రూపంలో చూపించండి
+# Show detailed project info as JSON
 azd show --output json
 
-# సర్వీస్ ఎండ్‌పాయింట్లను పొందండి
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI మరియు ఎక్స్టెన్షన్స్ కమాండ్లు
+## 🤖 AI మరియు ఎక్స్‌టెన్షన్‌ల కమాండ్‌లు
 
-### AZD ఎక్స్టెన్షన్లు
+### AZD ఎక్స్‌టెన్షన్‌లు
+
+Foundry GA సూచన 2026-11-09న నవీకరించబడింది: `microsoft.foundry` బండిల్ 1.0, ప్రకటించిన తేదీ [నవంబర్ 5, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). ఉపయోగించండి `azd >= 1.37.0`; భాగాలకు స్వతంత్రంగా వెర్షన్‌లు ఉంటాయి; ఐచ్ఛిక ప్రివ్యూ ఫీచర్‌ల స్థితి వాటికవే వర్తిస్తుంది.
+
 ```bash
-# అందుబాటులో ఉన్న అన్ని ఎక్స్‌టెన్షన్లను జాబితా చేయండి (AI సహా)
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry ఏజెంట్స్ ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# ఏజెంట్ స్కిల్స్ ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి (ప్రివ్యూ)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry కనెక్షన్లు ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి (ప్రివ్యూ)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# ఫైన్-ట్యూనింగ్ ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# కస్టమ్ మోడల్స్ ఎక్స్‌టెన్షన్‌ను ఇన్‌స్టాల్ చేయండి
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# ఇన్‌స్టాల్ చేసిన అన్ని ఎక్స్‌టెన్షన్లను అప్‌గ్రేడ్ చేయండి
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI ఏజెంట్ కమాండ్లు
+ఈ బండిల్‌లో మూల్యాంకనాలు, డేటాసెట్‌లు, ఫైన్-ట్యూనింగ్ లేదా అనుకూల మోడల్‌లు ఉండవు. వ్యక్తిగత కోర్ ఎక్స్‌టెన్షన్‌లను ఇన్‌స్టాల్ చేయడం ఇప్పటికీ మద్దతు పొందుతుంది. అనుసరించండి [GA హోస్ట్ చేసిన ఏజెంట్ మార్గదర్శిని](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13+, ప్రస్తుత uv, అనుమతులు, మోడల్ కోటాతో అమలు చేయగల నమూనా కోసం.
+
+### AI ఏజెంట్ కమాండ్‌లు
 ```bash
-# ఒక మానిఫెస్ట్ నుండి ఏజెంట్ ప్రాజెక్టును ప్రారంభించండి
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# ఒక నిర్దిష్ట Foundry ప్రాజెక్టును లక్ష్యంగా ఎంచుకోండి
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# ఏజెంట్ సోర్స్ డైరెక్టరీని పేర్కొనండి
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# హోస్టింగ్ లక్ష్యాన్ని ఎంచుకోండి
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# డిప్లాయ్ చేసిన ఏజెంట్‌ను పరీక్షించండి (లేటెన్సీ + మొదటి బైట్‌కు చేరే సమయాన్ని ముద్రిస్తుంది)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# లైవ్ ఎండ్పాయింట్ కాన్ఫిగరేషన్‌ను చూపించండి
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# మూల్యాంకన డేటాసెట్‌ను సృష్టించి, తర్వాత ఏజెంట్‌ను ఆప్టిమైజ్ చేయండి
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# కోడ్-ఆధారిత హోస్టెడ్ ఏజెంట్ యొక్క డిప్లాయ్ చేసిన సోర్స్‌ను డౌన్లోడ్ చేయండి
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# ఒక హోస్టెడ్ ఏజెంట్ మరియు దాని అన్ని వెర్షన్లను తొలగించండి (--force సక్రియ సెషన్లను ముగిస్తుంది)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
+`--template`/`-t` పాతదైన `--manifest`/`-m` స్పెల్లింగ్ స్థానంలో ఇది వచ్చింది; పాత మానిఫెస్ట్‌లను మైగ్రేట్ చేయాలి. ప్రస్తుతం agent-init `--host containerapp` ఎంపిక లేదు. మేనేజ్‌డ్-హార్నెస్, వాయిస్ మరియు దీర్ఘకాలం నడిచే ప్రివ్యూలకు స్వతంత్ర షెల్/CI ఎన్విరాన్‌మెంట్ ఆప్ట్-ఇన్‌లు అవసరం; చూడండి [AI CLI సూచిక](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+స్థానిక పరీక్షల్లో కూడా Azure మోడల్ డిప్లాయ్‌మెంట్‌లు ఉపయోగించబడతాయి, వాటికి ఛార్జీలు వర్తిస్తాయి. శుభ్రపరచడానికి, `azd down` కొత్తగా సృష్టించిన Foundry ప్రాజెక్ట్‌ వనరుల సమూహాన్ని తొలగిస్తుంది; తిరిగి ఉపయోగించిన ప్రాజెక్ట్ వనరులను అలాగే ఉంచుతుంది. మీకు చెందిన, వద్దనుకున్న వనరులను మాత్రమే విడిగా తొలగించండి.
+
+### AI మూల్యాంకనాలు మరియు ఆప్టిమైజేషన్
+```bash
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22 పాత మూల్యాంకన కమాండ్‌ల స్థానంలో `azd ai eval` ను ప్రవేశపెట్టింది `azure.ai.evaluations`. కొత్త మూల్యాంకన కాన్ఫిగరేషన్‌లో camelCase కీలు ఉపయోగించబడతాయి. ఆప్టిమైజేషన్ `--config` స్వతంత్ర ఆప్టిమైజేషన్ API అభ్యర్థనను తీసుకుంటుంది, **కాదు** పాత `eval.yaml` లేదా కొత్త `azure.eval.yaml`; మూల్యాంకనాన్ని మళ్లీ ఉపయోగించడానికి ఉపయోగించండి `--eval`/`--eval-config` . చూడండి [మూల్యాంకన సెటప్](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) మరియు [ఆప్టిమైజేషన్ మైగ్రేషన్](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+రన్నర్ భాగం పూర్తి వర్క్‌ఫ్లో కాదు. సమీక్షించిన మూల్యాంకన కాన్ఫిగరేషన్ మరియు రహస్యంకాని ఆస్తులను కమిట్ చేయండి; డేటాసెట్/మూల్యాంకకుడికి/మోడల్ యాక్సెస్‌ను మంజూరు చేసి, ప్రతి దశకు ఒక ఎన్విరాన్‌మెంట్‌ను ఉపయోగించండి. చూడండి [ప్రామాణీకరించిన CI/CD ఉదాహరణ](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
 ### MCP సర్వర్ (ఆల్ఫా)
 ```bash
-# మీ ప్రాజెక్ట్ కోసం MCP సర్వర్‌ను ప్రారంభించండి
+# Start the MCP server for your project
 azd mcp start
 
-# MCP ఆపరేషన్ల కోసం టూల్ అనుమతులను నిర్వహించండి
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### ఇన్ఫ్రాస్ట్రక్చర్ రూపొందించడం
+### మౌలిక సదుపాయాల ఉత్పత్తి
 ```bash
-# మీ ప్రాజెక్ట్ నిర్వచనాల నుండి IaC ఫైళ్లను ఉత్పత్తి చేయండి
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yaml నుండి ఇన్‌ఫ్రాస్ట్రక్చర్‌ను సింథసైజ్ చేయండి
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
@@ -391,243 +458,233 @@ azd infra synth
 
 ### అభివృద్ధి వర్క్‌ఫ్లో
 ```bash
-# కొత్త ప్రాజెక్ట్ ప్రారంభించండి
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# డెవలప్‌మెంట్‌కు డిప్లాయ్ చేయండి
+# Deploy to development
 azd env new dev
 azd up
 
-# మార్పులు చేయండి మరియు మళ్లీ డిప్లాయ్ చేయండి
+# Make changes and redeploy
 azd deploy
 
-# పర్యవేక్షణ డాష్‌బోర్డు తెరవండి
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### బహుళ పరిసర వర్క్‌ఫ్లో
+### బహుళ-పరిసరాల వర్క్‌ఫ్లో
 ```bash
-# పరిసరాలను ఏర్పాటు చేయండి
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# డెవ్‌కు అమర్చండి
+# Deploy to dev
 azd env select dev
 azd up
 
-# పరీక్షించి స్టేజింగ్‌కు ప్రమోట్ చేయండి
+# Test and promote to staging
 azd env select staging
 azd up
 
-# ఉత్పత్తికి అమర్చండి
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### సమస్య పరిష్కార వర్క్‌ఫ్లో
+### ట్రబుల్‌షూటింగ్ వర్క్‌ఫ్లో
 ```bash
-# డీబగ్ మోడ్‌ను ప్రారంభించండి
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# డిప్లాయ్‌మెంట్ స్థితిని తనిఖీ చేయండి
-azd show
-
-# కాన్ఫిగరేషన్‌ను ధృవీకరించండి
+# Validate configuration
 azd config show
 
-# లాగ్‌ల కోసం మానిటరింగ్ డ్యాష్‌బోర్డ్‌ను తెరవండి
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# వనరుల స్థితిని తనిఖీ చేయండి
+# Check resource status
 azd show --output json
 ```
 
-## 🔍 డీబగ్గింగ్ కమాండ్లు
+## 🔍 డీబగ్గింగ్ కమాండ్‌లు
 
 ### డీబగ్ సమాచారం
 ```bash
-# డీబగ్ అవుట్‌పుట్‌ను యాక్టివేట్ చేయండి
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# శుభ్రమైన అవుట్‌పుట్ కోసం టెలిమెట్రీని నిలిపివేయండి
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# ప్రస్తుత కాన్ఫిగరేషన్‌ను తనిఖీ చేయండి
+# Check current configuration
 azd config show
 
-# ప్రామాణీకరణ స్థితిని తనిఖీ చేయండి
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
 ### టెంప్లేట్ డీబగ్గింగ్
 ```bash
-# వివరాలతో అందుబాటులో ఉన్న టెంప్లేట్‌లను జాబితా చేయండి
+# List available templates with details
 azd template list --output json
 
-# టెంప్లేట్ సమాచారం చూపించండి
+# Show template information
 azd template show <template-name>
 
-# init చేయడానికి ముందు టెంప్లేట్‌ను ధ్రువీకరించండి
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 ఫైల్ మరియు డైరెక్టరీ కమాండ్లు
+## 📁 ఫైల్ మరియు డైరెక్టరీ కమాండ్‌లు
 
 ### ప్రాజెక్ట్ నిర్మాణం
 ```bash
-# ప్రస్తుత డైరెక్టరీ నిర్మాణాన్ని చూపించు
-tree /f  # విండోస్
-find . -type f  # లినక్స్/మాక్‌ఓఎస్
+# Show current directory structure
+tree /f  # Windows
+find . -type f  # Linux/macOS
 
-# azd ప్రాజెక్ట్ రూట్‌కు వెళ్లండి
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd కాన్ఫిగరేషన్ డైరెక్టరీని చూపించు
-echo $AZD_CONFIG_DIR  # సాధారణంగా ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 అవుట్పుట్ ఫార్మాటింగ్
+## 🎨 అవుట్‌పుట్ ఫార్మాటింగ్
 
-### JSON అవుట్పుట్
+### JSON అవుట్‌పుట్
 ```bash
-# స్క్రిప్టింగ్ కోసం JSON అవుట్పుట్ పొందండి
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jq తో పార్స్ చేయండి
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### టేబుల్ అవుట్పుట్
+### పట్టిక అవుట్‌పుట్
 ```bash
-# పట్టికగా ఫార్మాట్ చేయండి
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# డిప్లాయ్ చేయబడిన సేవలను చూడండి
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 సాధారణ కమాండ్ కాంబినేషన్స్
+## 🔧 సాధారణ కమాండ్ కలయికలు
 
-### హెల్త్ చెక్ స్క్రిప్ట్
+### ఆరోగ్య తనిఖీ స్క్రిప్ట్
 ```bash
 #!/bin/bash
-# త్వరిత ఆరోగ్య తనిఖీ
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### డిప్లాయ్‌మెంట్ ధృవీకరణ
+### డిప్లాయ్‌మెంట్ ధ్రువీకరణ
 ```bash
 #!/bin/bash
-# డిప్లాయ్‌మెంట్‌కు ముందు ధృవీకరణ
+# Pre-deployment validation
 azd show
-azd provision --preview  # డిప్లాయ్ చేయడానికి ముందు మార్పులను ముందుగా వీక్షించండి
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### పరిసరాల సరిపోలింపు
+### పరిసరాల పోలిక
 ```bash
 #!/bin/bash
-# పర్యావరణాలను పోల్చండి
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### రిసోర్స్ శుభ్రపరిచే స్క్రిప్ట్
+### వనరుల శుభ్రపరిచే స్క్రిప్ట్
 ```bash
 #!/bin/bash
-# పాత ఎన్విరాన్‌మెంట్‌లను శుభ్రం చేయండి
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
-## 📝 పరిసర వేరియబుల్‌లు
+## 📝 పరిసర వేరియబుల్స్
 
-### సాధారణ పరిసర వేరియబుల్‌లు
+### సాధారణ పరిసర వేరియబుల్స్
 ```bash
-# Azure కాన్ఫిగరేషన్
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD కాన్ఫిగరేషన్
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# అనువర్తనం కాన్ఫిగరేషన్
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 అత్యవసర కమాండ్లు
+## 🚨 అత్యవసర కమాండ్‌లు
 
 ### త్వరిత పరిష్కారాలు
 ```bash
-# ప్రామాణీకరణను రీసెట్ చేయండి
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# పర్యావరణాన్ని బలవంతంగా తాజా చేయండి
+# Force refresh environment
 azd env refresh
 
-# అన్ని సేవలను మళ్లీ డిప్లాయ్ చేయండి
+# Redeploy all services
 azd deploy
 
-# డిప్లాయ్‌మెంట్ స్థితిని తనిఖీ చేయండి
+# Check deployment status
 azd show --output json
 ```
 
-### రికవరీ కమాండ్లు
+### పునరుద్ధరణ కమాండ్‌లు
 ```bash
-# విఫలమైన డిప్లాయ్‌మెంట్ నుండి కోలుకోవడం - శుభ్రపరచి మళ్లీ డిప్లాయ్ చేయడం
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# కేవలం ఇన్ఫ్రాస్ట్రక్చర్‌ను మళ్లీ ప్రోవిజన్ చేయడం
+# Reprovision infrastructure only
 azd provision
 
-# కేవలం అప్లికేషన్‌ను మళ్లీ డిప్లాయ్ చేయడం
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 ప్రొ చిట్కాలు
+## 💡 నిపుణుల చిట్కాలు
 
-### వేగవంతమైన వర్క్‌ఫ్లో కోసం అలియాస్లు
+### వేగవంతమైన వర్క్‌ఫ్లో కోసం అలియాస్‌లు
 ```bash
-# మీ .bashrc లేదా .zshrcకి జోడించండి
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### ఫంక్షన్ షార్ట్‌కట్స్
+### ఫంక్షన్ షార్ట్‌కట్‌లు
 ```bash
-# పరిసరాలను త్వరగా మార్చడం
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# పర్యవేక్షణతో త్వరగా ప్రవేశపెట్టడం
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# పరిసర స్థితి
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -640,42 +697,42 @@ azd-status() {
 
 ### సహాయం పొందడం
 ```bash
-# సాధారణ సహాయం
+# General help
 azd --help
 azd help
 
-# కమాండ్-సంబంధమైన సహాయం
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# వర్షన్ మరియు బిల్డ్ సమాచారం చూపించు
+# Show version and build info
 azd version
 azd version --output json
 ```
 
-### డాక్యుమెంటేషన్ లింకులు
+### డాక్యుమెంటేషన్ లింక్‌లు
 ```bash
-# డాక్యుమెంటేషన్‌ను బ్రౌజర్‌లో తెరవండి
+# Open documentation in browser
 azd docs
 
-# టెంప్లేట్ డాక్యుమెంటేషన్‌ను చూపించండి
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**టిప్**: ఈ చీట్ షీట్‌ను బుక్‌మార్క్ చేయండి మరియు మీరు అవసరమైన కమాండ్స్‌ను త్వరగా కనుగొనడానికి `Ctrl+F` ఉపయోగించండి!
+**చిట్కా**: ఈ చీట్ షీట్‌ను బుక్‌మార్క్ చేసి, ఉపయోగించండి `Ctrl+F` మీకు అవసరమైన కమాండ్‌లను త్వరగా కనుగొనడానికి!
 
 ---
 
 **నావిగేషన్**
-- **మునుపటి పాఠం**: [ప్రీఫ్లైట్ చెక్స్లు](../docs/pre-deployment/preflight-checks.md)
-- **తరువాత పాఠం**: [పరిభాషా సూచిక](glossary.md)
+- **మునుపటి పాఠం**: [ముందస్తు తనిఖీలు](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **తదుపరి పాఠం**: [పదకోశం](glossary.md)
 
 ---
 
-> **💡 మీ ఎడిటర్‌లో Azure కమాండ్ సహాయం కావాలా?** `npx skills add microsoft/github-copilot-for-azure` ఉపయోగించి [Microsoft Azure ఏజెంట్ స్కిల్స్](https://skills.sh/microsoft/github-copilot-for-azure) ను ఇన్‌స్టాల్ చేయండి — AI, Foundry, డిప్లాయ్‌మెంట్, డయాగ్నోస్టిక్స్ మరియు మరిన్ని కోసం 37 స్కిల్స్.
+> **💡 మీ ఎడిటర్‌లో Azure కమాండ్‌ల సహాయం కావాలా?** ఇన్‌స్టాల్ చేయండి [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) తో `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, డిప్లాయ్‌మెంట్, డయాగ్నస్టిక్స్ మరియు మరిన్నింటి కోసం 37 నైపుణ్యాలు.
 
 ---
 

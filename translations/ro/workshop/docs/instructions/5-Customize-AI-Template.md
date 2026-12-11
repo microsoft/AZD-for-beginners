@@ -1,6 +1,7 @@
-# 5. Personalizarea unui Șablon
+# 5. Personalizarea unui șablon
 
-!!! tip "LA SFÂRȘITUL ACESTUI MODUL VEI FI CAPABIL SĂ"
+[!TIP]
+> **LA FINALUL ACESTUI MODUL VEȚI PUTEA:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,17 +11,17 @@
 
 ---
 
-## 5.1 Stabilește o bază de referință
+## 5.1 Stabilirea unei baze de referință
 
-Folosește depozitul inițializat [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) din modulele anterioare. Înregistrează revizia șablonului, versiunea AZD, mediul selectat, implementarea modelului și întrebările de probă funcționale înainte de a schimba ceva.
+Folosiți depozitul inițializat [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) din modulele anterioare. Înregistrați revizia șablonului, versiunea AZD, mediul selectat, implementarea modelului și întrebările de testare funcționale înainte de a face orice modificare.
 
-Exemplul implementează o aplicație de chat susținută de un agent. Nu devine **automat** un sistem cu doi agenți pentru retail doar prin setarea variabilelor de mediu sau salvarea fișierelor suplimentare de instrucțiuni. Agenții suplimentari, gestionarii de instrumente, rutarea, autorizarea și accesul la date necesită cod aplicației.
+Exemplul implementează o aplicație de chat susținută de un agent. **Nu** devine un sistem de retail cu doi agenți doar prin setarea variabilelor de mediu sau salvarea unor fișiere suplimentare cu instrucțiuni. Agenții suplimentari, handler-ele de instrumente, rutarea, autorizarea și accesul la date necesită cod la nivelul aplicației.
 
-Inspectează instrucțiunile și uneltele agentului implementat în Foundry. Testează o întrebare factuală, o întrebare de recuperare și o întrebare la care datele de probă nu pot răspunde. Verifică citările față de documentele sursă reale în loc să presupui că un răspuns fluent este corect.
+Examinați în Foundry instrucțiunile și instrumentele agentului implementat în prezent. Testați o întrebare factuală, una care necesită regăsirea informațiilor și una la care datele eșantionului nu pot răspunde. Verificați citările în raport cu documentele-sursă reale, în loc să presupuneți că un răspuns fluent este corect.
 
-## 5.2 Personalizează recuperarea cunoștințelor
+## 5.2 Personalizarea regăsirii cunoștințelor
 
-Șablonul suportă recuperarea pe bază de fișiere și integrarea opțională Azure AI Search. Urmează [ghidul curent AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) pentru indexare și configurarea uneltelor.
+Șablonul acceptă regăsirea bazată pe fișiere și integrarea opțională cu Azure AI Search. Urmați [ghidul actual pentru AI Search](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) pentru indexare și configurarea instrumentelor.
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,76 +30,77 @@ azd provision --preview
 azd up
 ```
 
-Activarea serviciului este doar o parte din procesul de recuperare. Înainte de a încărca propriile tale date:
+Activarea serviciului este doar o parte a procesului de regăsire. Înainte de a încărca propriile date:
 
-1. Confirmă că ai permisiunea să folosești documentele și elimină informațiile sensibile.
-2. Selectează un model de încorporare (embedding) suportat în regiunea ta și setează versiunea compatibilă, tipul de implementare și dimensiunile vectorilor.
-3. Creează/populează indexul folosind procesul documentat al exemplului.
-4. Configurează unealta de recuperare a agentului să utilizeze acel index.
-5. Testează recuperarea, citările, autorizarea și comportamentul când nu există un document relevant.
+1. Confirmați că aveți permisiunea de a utiliza documentele și eliminați informațiile sensibile.
+2. Selectați un model de încorporări acceptat în regiunea dvs. și setați versiunea compatibilă, tipul de implementare și dimensiunile vectorilor.
+3. Creați/populați indexul folosind procesul documentat al eșantionului.
+4. Configurați instrumentul de regăsire al agentului pentru a utiliza acel index.
+5. Testați regăsirea, citările, autorizarea și comportamentul în cazul în care nu există niciun document relevant.
 
-Nu trece de la `text-embedding-3-small` la un alt model de încorporare fără să verifici dimensiunile și să reclădești/reindexezi vectorii după cum e necesar. Un nume precum `retail-products` nu este un catalog implementat sau o politică de control al accesului.
+Nu comutați de la `text-embedding-3-small` la un alt model de încorporări fără să verificați dimensiunile și să reconstruiți/reindexați vectorii după cum este necesar. Un nume precum `retail-products` nu reprezintă un catalog implementat sau o politică de control al accesului.
 
-## 5.3 Trasabilitate și monitorizare
+## 5.3 Urmărire și monitorizare
 
-Urmează [ghidul de observabilitate al exemplului](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Asigură-te că resursa necesară Application Insights și conexiunea există deja; dacă modifici setările de infrastructură, folosește `azd up`.
+Urmați [ghidul de observabilitate al eșantionului](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Asigurați-vă că resursa Application Insights necesară și conexiunea există deja; dacă modificați setările infrastructurii, folosiți `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Trimite o cerere de test, apoi inspectează jurnalele aplicației Container App și vizualizarea traseelor agentului în Foundry. Verifică latența, apelurile la unelte, erorile și corelația între cerere și traseu. Nu presupune că telemetria este conectată doar pentru că implementarea a reușit.
+Trimiteți o solicitare de testare, apoi inspectați jurnalele aplicației Container App și vizualizarea urmăririi agentului în Foundry. Verificați latența, apelurile instrumentelor, erorile și corelarea dintre solicitare și urmă. Nu presupuneți că telemetria este conectată doar pentru că implementarea a reușit.
 
-Lasă `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` dezactivat decât dacă ai revizuit în mod explicit consimțământul, redactarea, păstrarea și controalele de acces. Traseele pot conține argumente sensibile ale uneltelor sau conținut al documentelor chiar dacă jurnalele obișnuite ale aplicației par inofensive.
+Lăsați `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` dezactivat, cu excepția cazului în care ați verificat în mod explicit consimțământul, redactarea, păstrarea și controalele de acces. Urmele pot conține argumente sensibile ale instrumentelor sau conținut de documente, chiar și atunci când jurnalele obișnuite ale aplicației par inofensive.
 
 ## 5.4 Evaluarea agentului
 
-Punctul de intrare pentru evaluarea exemplului este acum [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), nu un director `evals/`. Din rădăcina exemplului, folosește un mediu Python care îndeplinește cerințele documentate:
+Punctul de intrare pentru evaluare al eșantionului este acum [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), nu un director `evals/`. Din rădăcina eșantionului, folosiți un mediu Python care îndeplinește cerințele documentate:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Înainte de rulare, finalizează [cerințele prealabile pentru evaluare](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testele încarcă configurația din `.azure/<environment>/.env` selectat; confirmă că este ales mediul dorit. Intrările importante includ:
+Înainte de a rula, îndepliniți [cerințele preliminare pentru evaluare](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Testele încarcă configurația din `.azure/<environment>/.env` selectat; confirmați că este selectat mediul dorit. Printre intrările importante se numără:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, folosind formatul cerut de exemplul curent (versiunea revizuită folosește `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, folosit ca implementare a modelului judecător
+- `AZURE_EXISTING_AGENT_ID`, folosind formatul necesar pentru eșantionul actual (versiunea examinată folosește `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, utilizat ca implementare a modelului evaluator
 
-Inspectează testele pentru a înțelege alegerea evaluatorului, pragurile, rolurile necesare și costurile modelelor. O execuție completă nu garantează automat trecerea porții de calitate; analizează scorurile, cazurile eșuate/eroare, și rezultatele Foundry legate.
+Examinați testele pentru a înțelege alegerea evaluatorului, pragurile, rolurile necesare și costurile modelului. O rulare finalizată nu înseamnă automat că a fost trecută poarta de calitate; examinați scorurile, cazurile eșuate/cu erori și rezultatele Foundry asociate.
 
-### Extensie separată pentru evaluări AZD
+### Extensia separată AZD pentru evaluări
 
-Testul Python de mai sus este un **flux de lucru specific exemplului**. Extensia opțională `azure.ai.evaluations` este un flux de lucru diferit, cu propria sa configurație `evals/azure.eval.yaml`. Este instalată separat, nu este inclusă în pachetul general disponibil `microsoft.foundry` 1.0:
+Testul Python de mai sus este un **flux de lucru specific eșantionului**. Extensia opțională `azure.ai.evaluations` este un flux de lucru diferit, cu propria configurație `evals/azure.eval.yaml`. Se instalează separat și nu este inclusă în pachetul `microsoft.foundry` 1.0 disponibil în general:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Pentru o configurare completă a extensiei, vezi [fluxurile de lucru de evaluare și migrarea](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Din beta.22 a extensiei agenților, nu folosi comenzile eliminate `azd ai agent eval`. Instalarea extensiei evaluărilor nu convertește testele Python ale exemplului sau nu creează automat o configurație de evaluare.
+Pentru configurarea completă a extensiei, consultați [fluxurile de lucru pentru evaluare și migrare](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Începând cu agents extension beta.22, nu folosiți comenzile `azd ai agent eval` eliminate. Instalarea extensiei pentru evaluări nu convertește testele Python ale eșantionului și nici nu creează automat o configurație de evaluare.
 
-Pentru un **exercițiu separat GA găzduit pentru agenți**, folosește un folder gol în afara acestui exemplu din workshop și urmează [turul Foundry local către cloud](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Folosește AZD 1.37.0+, pachetul `microsoft.foundry`, Python 3.13+ și uv curent. Vei inspecta `azure.yaml`, testa local cu Agent Inspector, implementa sursa pentru o construcție Foundry la distanță, și genera/revizui un set de date și rubrică înainte de configurarea `azd ai eval init --name quality`. Nu înlocui testele acestui exemplu și nu presupune că instalarea pachetului îi schimbă modelul de găzduire.
+Pentru un **exercițiu separat cu un agent găzduit GA**, folosiți un folder gol în afara eșantionului acestui atelier și urmați [instrucțiunile de utilizare Foundry de la nivel local la cloud](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Acesta folosește AZD 1.37.0+, pachetul `microsoft.foundry`, Python 3.13+ și versiunea curentă de uv. Veți inspecta `azure.yaml`, veți testa local cu Agent Inspector, veți implementa codul sursă pentru o compilare Foundry la distanță și veți genera/examina un set de date și o rubrică înainte de a configura `azd ai eval init --name quality`. Nu înlocuiți testele acestui eșantion și nu presupuneți că instalarea pachetului îi schimbă modelul de găzduire.
 
-## 5.5 Red teaming AI și evaluare continuă
+## 5.5 Red teaming pentru AI și evaluare continuă
 
-Exemplul actual oferă [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Completează cerințele prealabile și revizuiește ținta și costurile vizate înainte de rulare:
+Eșantionul actual oferă [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Îndepliniți cerințele preliminare și examinați ținta și costurile preconizate înainte de a rula:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Folosește o implementare de test autorizată și date sintetice. Revizuiește atacurile și rezultatele generate; această scanare nu stabilește că o aplicație este sigură sau conformă.
+Folosiți o implementare de test autorizată și date sintetice. Examinați atacurile și rezultatele generate; această scanare nu demonstrează că o aplicație este sigură sau conformă.
 
-Ghidul de [observabilitate](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) descrie, de asemenea, evaluarea continuă configurată la pornirea containerului. Aceasta evaluează interacțiunile reale ale utilizatorilor, nu traficul generat de teste, iar suportul evaluatorului variază în funcție de regiune. Lipsa interacțiunilor înseamnă că nu există intrări de evaluare. Verificați versiunea mostrei instalate și configurația evaluatorului în loc să presupuneți că fiecare implementare are aceleași setări implicite.
+[Ghidul de observabilitate](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) descrie și evaluarea continuă configurată la pornirea containerului. Aceasta evaluează interacțiunile reale ale utilizatorilor, nu traficul de testare generat, iar compatibilitatea evaluatorului variază în funcție de regiune. Fără interacțiuni, nu există intrări de evaluare. Verificați versiunea instalată a eșantionului și configurația evaluatorului, în loc să presupuneți că toate implementările au aceleași valori implicite.
 
-Autentificarea este separată de evaluare. Urmați configurația de identitate/acces documentată în mostră. Nu există o „fallback basic auth” documentată pe care să vă bazați pentru protejarea unui punct final public.
+Autentificarea este separată de evaluare. Urmați instrucțiunile documentate ale eșantionului pentru configurarea identității/accesului. Nu există niciun „fallback de autentificare de bază” documentat pe care să vă puteți baza pentru protejarea unui punct final public.
 
-## 5.6 Exercițiu de proiectare: personalizare retail
+## 5.6 Exercițiu de proiectare: personalizare pentru retail
 
-!!! warning "Exercițiu de proiectare, nu o implementare completă"
+> [!WARNING]
+> **Exercițiu de proiectare, nu o implementare finalizată**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
@@ -106,26 +108,27 @@ Scrieți un plan scurt care să abordeze:
 
 | Domeniu | Decizie și dovezi de colectat |
 |------|----------------------------------|
-| Responsabilități agent | Porniți de la un singur agent sau justificați agenți separați Shopper și Loyalty și logica de rutare |
-| Date | Definiți un set sintetic de date pentru catalog/recompense și proprietatea actualizărilor |
-| Instrumente | Implementați mai întâi handleri doar în citire; specificați autorizare și validare pentru orice scriere |
-| Modele | Alegeți combinațiile disponibile de model/versiune/SKU și verificați cota; evitați aprovizionarea cu modele nefolosite |
-| Recuperare | Definiți indexarea, dimensiunile embedding-urilor, citările și controalele de acces la nivel de document |
-| Evaluare | Adăugați cazuri cu răspuns așteptat, întrebări nesuportate, utilizare a instrumentului și siguranță cu praguri explicite |
-| Operațiuni | Definiți telemetria, bugetele de latență/erori, limitele de cost și proprietatea curățării |
+| Responsabilitățile agenților | Începeți cu un singur agent sau justificați agenți Shopper și Loyalty separați și logica de rutare |
+| Date | Definiți un set de date sintetic pentru catalog/recompense și responsabilitatea pentru actualizări |
+| Instrumente | Implementați mai întâi handlere doar pentru citire; specificați autorizarea și validarea pentru orice operații de scriere |
+| Modele | Alegeți combinații disponibile de model/versiune/SKU și verificați cota; evitați configurarea modelelor neutilizate |
+| Regăsire | Definiți indexarea, dimensiunile încorporărilor, citările și controalele de acces la nivel de document |
+| Evaluare | Adăugați cazuri pentru răspunsuri așteptate, întrebări fără răspuns, utilizarea instrumentelor și siguranță, cu praguri explicite |
+| Operațiuni | Definiți telemetria, bugetele de latență/erori, limitele de cost și responsabilitatea pentru curățare |
 
-Salvarea `custom-agents/shopper-agent-instructions.md` nu face ca mostra să îl încarce. Găsiți codul aplicației care creează/actualizează agentul, conectați instrucțiunile revizuite acolo și verificați versiunea agentului rezultată înainte de testare. Instrucțiunile nu pot acorda acces la date sau instrumente pe care nu le-ați implementat.
+Salvarea `custom-agents/shopper-agent-instructions.md` nu face ca eșantionul să o încarce. Găsiți codul aplicației care creează/actualizează agentul, conectați acolo instrucțiunile examinate și verificați versiunea agentului rezultată înainte de testare. Instrucțiunile nu pot acorda acces la date sau instrumente pe care nu le-ați implementat.
 
-Aplicați o singură modificare odată, redeployați componentele afectate și rulați din nou întrebările și evaluările de bază. Păstrați o revizie funcțională pentru comparație. Pentru inspirație arhitecturală, vedeți [retail blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), care nu este nici ea o aplicație retail completă.
+Aplicați câte o modificare pe rând, reimplementați componentele afectate și rulați din nou întrebările de referință și evaluările. Păstrați o revizie funcțională pentru comparație. Pentru inspirație privind arhitectura, consultați [planul de arhitectură pentru retail](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), care, de asemenea, nu este o aplicație de retail completă.
 
-!!! quote "LA SFÂRȘITUL ACESTUI LAB AR TREBUI SĂ AVEȚI"
+> [!NOTE]
+> **LA FINALUL ACESTUI LABORATOR AR TREBUI SĂ AVEȚI**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Continuați către [Dezinstalarea infrastructurii](6-Teardown-Infrastructure.md).
+Continuați la [Eliminarea infrastructurii](6-Teardown-Infrastructure.md).
 
 ---
 

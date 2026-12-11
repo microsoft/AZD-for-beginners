@@ -1,118 +1,118 @@
 # راهنمای پیکربندی
 
-**راهنمای فصل:**
-- **📚 صفحه دوره**: [AZD برای مبتدیان](../../README.md)
-- **📖 فصل فعلی**: فصل ۳ - پیکربندی و احراز هویت
-- **⬅️ قبلی**: [پروژه اول شما](first-project.md)
+**پیمایش فصل:**
+- **📚 صفحهٔ اصلی دوره**: [AZD For Beginners](../../README.md)
+- **📖 فصل کنونی**: فصل ۳ - پیکربندی و احراز هویت
+- **⬅️ قبلی**: [اولین پروژهٔ شما](../chapter-01-foundation/first-project.md)
 - **➡️ بعدی**: [راهنمای استقرار](../chapter-04-infrastructure/deployment-guide.md)
 - **🚀 فصل بعدی**: [فصل ۴: زیرساخت به‌عنوان کد](../chapter-04-infrastructure/deployment-guide.md)
 
 ## مقدمه
 
-این راهنمای جامع همه جنبه‌های پیکربندی Azure Developer CLI را برای جریان‌های کاری بهینه توسعه و استقرار پوشش می‌دهد. شما درباره سلسله‌مراتب پیکربندی، مدیریت محیط‌ها، روش‌های احراز هویت و الگوهای پیشرفته پیکربندی که استقرارهای امن و کارآمد Azure را امکان‌پذیر می‌سازند، خواهید آموخت.
+> بازبینی‌شده بر اساس `azd 1.37.2` (نوامبر ۲۰۲۶). دستورهای Bash فرض می‌کنند که یک پروژهٔ azd مقداردهی اولیه شده است. مگر آنکه صراحتاً گفته شده باشد فایل کامل است، قطعه‌های YAML/و Bicep را باید با فایل‌های متناظر پروژه ادغام کرد؛ این قطعه‌ها پروژه‌های مستقلی نیستند که بتوان اجرا کرد.
 
-## اهداف یادگیری
+این راهنمای جامع همهٔ جنبه‌های پیکربندی Azure Developer CLI را برای بهینه‌سازی گردش‌کارهای توسعه و استقرار پوشش می‌دهد. با سلسله‌مراتب پیکربندی، مدیریت محیط‌ها، روش‌های احراز هویت و الگوهای پیشرفتهٔ پیکربندی آشنا می‌شوید که استقرارهای کارآمد و امن در Azure را ممکن می‌کنند.
 
-تا پایان این درس، شما:
-- تسلط بر سلسله‌مراتب پیکربندی azd و درک اولویت‌بندی تنظیمات را کسب خواهید کرد
-- تنظیمات سراسری و مخصوص پروژه را به‌صورت مؤثر پیکربندی خواهید کرد
-- مدیریت چندین محیط با تنظیمات متفاوت را انجام خواهید داد
-- الگوهای احراز هویت و اختیارات امن را پیاده‌سازی خواهید کرد
-- الگوهای پیکربندی پیشرفته برای سناریوهای پیچیده را درک خواهید کرد
+## هدف‌های یادگیری
 
-## نتایج یادگیری
+در پایان این درس، شما می‌توانید:
+- بر سلسله‌مراتب پیکربندی azd مسلط شوید و اولویت‌بندی تنظیمات را درک کنید
+- تنظیمات سراسری و مختص پروژه را به‌طور مؤثر پیکربندی کنید
+- چندین محیط را با پیکربندی‌های متفاوت مدیریت کنید
+- الگوهای امن احراز هویت و مجوزدهی را پیاده‌سازی کنید
+- الگوهای پیشرفتهٔ پیکربندی برای سناریوهای پیچیده را درک کنید
 
-پس از تکمیل این درس، شما قادر خواهید بود:
-- azd را برای جریان‌های کاری توسعه بهینه پیکربندی کنید
-- چندین محیط استقرار را راه‌اندازی و مدیریت کنید
-- شیوه‌های مدیریت پیکربندی امن را پیاده‌سازی کنید
-- مشکلات مرتبط با پیکربندی را عیب‌یابی کنید
-- رفتار azd را برای نیازهای سازمانی خاص سفارشی‌سازی کنید
+## دستاوردهای یادگیری
 
-این راهنمای جامع همه جنبه‌های پیکربندی Azure Developer CLI را برای جریان‌های کاری بهینه توسعه و استقرار پوشش می‌دهد.
+پس از تکمیل این درس، می‌توانید:
+- azd را برای گردش‌کارهای توسعهٔ بهینه پیکربندی کنید
+- چندین محیط استقرار راه‌اندازی و مدیریت کنید
+- روش‌های مدیریت امن پیکربندی را پیاده‌سازی کنید
+- اشکال‌های مربوط به پیکربندی را عیب‌یابی کنید
+- رفتار azd را برای نیازمندی‌های خاص سازمانی سفارشی کنید
 
-## درک عامل‌های هوش مصنوعی در یک پروژه azd
+این راهنمای جامع همهٔ جنبه‌های پیکربندی Azure Developer CLI را برای بهینه‌سازی گردش‌کارهای توسعه و استقرار پوشش می‌دهد.
 
-اگر با عامل‌های هوش مصنوعی تازه‌کار هستید، در اینجا یک راه ساده برای تصور آن‌ها در دنیای azd آورده شده است.
+## درک عامل‌های هوش مصنوعی در پروژهٔ azd
+
+اگر با عامل‌های هوش مصنوعی آشنا نیستید، در دنیای azd می‌توانید به این شکل ساده به آن‌ها فکر کنید.
 
 ### عامل چیست؟
 
-عامل قطعه‌ای نرم‌افزاری است که می‌تواند یک درخواست را دریافت کند، درباره آن استدلال کند، و اقداماتی انجام دهد—اغلب با فراخوانی یک مدل هوش مصنوعی، جستجوی داده‌ها، یا فراخوانی سرویس‌های دیگر. در یک پروژه azd، یک عامل فقط یک **سرویس** دیگر در کنار فرانت‌اند وب یا بک‌اند API شماست.
+عامل نرم‌افزاری است که می‌تواند درخواستی دریافت کند، دربارهٔ آن استدلال کند و اقداماتی انجام دهد؛ اغلب با فراخوانی یک مدل هوش مصنوعی، جست‌وجوی داده یا فراخوانی سرویس‌های دیگر. در پروژهٔ azd، عامل صرفاً یک **سرویس** دیگر در کنار رابط وب یا بک‌اند API شماست.
 
-### عامل‌ها چگونه در ساختار پروژه azd قرار می‌گیرند
+### جایگاه عامل‌ها در ساختار پروژهٔ azd
 
-یک پروژه azd از سه لایه تشکیل شده است: **زیرساخت**، **کد** و **پیکربندی**. عامل‌ها همان‌طور که هر سرویس دیگری عمل می‌کند به این لایه‌ها متصل می‌شوند:
+پروژهٔ azd از سه لایه تشکیل شده است: **زیرساخت**, **کد**, و **پیکربندی**. عامل‌ها نیز درست مانند هر سرویس دیگری در این لایه‌ها جای می‌گیرند:
 
-| Layer | What It Does for a Traditional App | What It Does for an Agent |
+| لایه | کاربرد آن در یک برنامهٔ معمولی | کاربرد آن برای یک عامل |
 |-------|-------------------------------------|---------------------------|
-| **Infrastructure** (`infra/`) | منابعی مانند وب اپ و دیتابیس را تأمین می‌کند | نقطه انتهایی مدل AI، شاخص جستجو یا میزبان عامل را تأمین می‌کند |
-| **Code** (`src/`) | شامل کد منبع فرانت‌اند و API شماست | شامل منطق عامل و تعاریف پرامپت‌ها است |
-| **Configuration** (`azure.yaml`) | سرویس‌ها و اهداف میزبانی آن‌ها را فهرست می‌کند | عامل شما را به‌عنوان یک سرویس فهرست می‌کند و به کد و میزبان آن اشاره می‌کند |
+| **زیرساخت** (`infra/`) | یک برنامهٔ وب و پایگاه داده فراهم می‌کند | یک نقطهٔ پایانی مدل هوش مصنوعی، نمایهٔ جست‌وجو یا میزبان عامل فراهم می‌کند |
+| **کد** (`src/`) | کد منبع رابط کاربری و API شما را در بر دارد | منطق عامل و تعریف‌های اعلان شما را در بر دارد |
+| **پیکربندی** (`azure.yaml`) | سرویس‌ها و مقصدهای میزبانی آن‌ها را فهرست می‌کند | عامل شما را به‌عنوان یک سرویس فهرست می‌کند و به کد و میزبان آن اشاره می‌کند |
 
 ### نقش `azure.yaml`
 
-نیازی به حفظ دستور زبان آن در همین لحظه ندارید. از نظر مفهومی، `azure.yaml` فایلی است که به azd می‌گوید: «در اینجا سرویس‌هایی که برنامه من را تشکیل می‌دهند و محل پیدا کردن کد آن‌ها هستند.»
+لازم نیست همین حالا نحو آن را حفظ کنید. از نظر مفهومی، `azure.yaml` فایلی است که در آن به azd می‌گویید: *"این‌ها سرویس‌هایی هستند که برنامهٔ من را تشکیل می‌دهند و کد آن‌ها را می‌توانید در اینجا پیدا کنید."*
 
-وقتی پروژه شما شامل یک عامل هوش مصنوعی باشد، `azure.yaml` به سادگی آن عامل را به‌عنوان یکی از سرویس‌ها فهرست می‌کند. azd سپس می‌داند که زیرساخت مناسب را فراهم کند (مانند یک Microsoft Foundry Models endpoint یا یک Container App برای میزبانی عامل) و کد عامل شما را مستقر کند—دقیقاً همان‌طور که برای یک وب اپ یا API انجام می‌دهد.
+وقتی پروژهٔ شما شامل یک عامل هوش مصنوعی باشد، `azure.yaml` آن عامل را به‌سادگی به‌عنوان یکی از سرویس‌ها فهرست می‌کند. سپس azd می‌داند که زیرساخت مناسب را فراهم کند (مانند یک نقطهٔ پایانی Microsoft Foundry Models یا یک Container App برای میزبانی عامل) و کد عامل شما را مستقر کند؛ درست همان‌طور که برای یک برنامهٔ وب یا API انجام می‌دهد.
 
-این بدان معنی است که چیز بنیادی جدیدی برای یادگیری وجود ندارد. اگر بفهمید azd چگونه یک سرویس وب را مدیریت می‌کند، در واقع فهمیده‌اید که چگونه یک عامل را مدیریت می‌کند.
+یعنی چیز کاملاً تازه‌ای برای یادگیری وجود ندارد. اگر می‌دانید azd چگونه یک سرویس وب را مدیریت می‌کند، پس از قبل می‌دانید چگونه یک عامل را مدیریت می‌کند.
 
 ## سلسله‌مراتب پیکربندی
 
-azd از یک سیستم پیکربندی سلسله‌مراتبی استفاده می‌کند:
-1. **پرچم‌های خط فرمان** (بالاترین اولویت)
-2. **متغیرهای محیطی**
-3. **پیکربندی محلی پروژه** (`.azd/config.json`)
-4. **پیکربندی کاربر سراسری** (`~/.azd/config.json`)
-5. **مقدارهای پیش‌فرض** (پایین‌ترین اولویت)
+azd سطوح پیکربندی متمایزی دارد، نه یک لایهٔ فراگیر واحد:
+- **تنظیمات ترجیحی سراسری کاربر**: `~/.azd/config.json`، که با `azd config`.
+- **تعریف پروژه**: `azure.yaml` مدیریت می‌شود و سرویس‌ها، زیرساخت و hookها را مشخص می‌کند.
+- **انتخاب محیط محلی**: `.azure/config.json`.
+- **مقادیر مختص هر محیط**: `.azure/<name>/.env`، که با `azd env`مدیریت می‌شود؛ تنظیمات اضافی در `config.json`.
+- **متغیرهای پرچم و فرایند**: آن محیط قرار دارند. این متغیرها فقط تنظیماتی را بازنویسی می‌کنند که یک دستور خاص پشتیبانی می‌کند/.
+
+مقدار دلخواه `azd env set` به‌طور خودکار به پارامتر زیرساخت یا تنظیم برنامهٔ مستقرشده تبدیل نمی‌شود. باید صریحاً در فایل پارامترها، پیکربندی سرویس پشتیبانی‌شده یا hook به آن ارجاع دهید.
 
 ## پیکربندی سراسری
 
-### تنظیم مقادیر پیش‌فرض سراسری
+### تنظیم پیش‌فرض‌های سراسری
 ```bash
-# تنظیم اشتراک پیش‌فرض
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# تنظیم مکان پیش‌فرض
+# Set default location
 azd config set defaults.location "eastus2"
 
-# تنظیم قاعده نام‌گذاری پیش‌فرض گروه منابع
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# مشاهده تمام پیکربندی‌های سراسری
+# View all global configuration
 azd config show
 
-# حذف یک پیکربندی
+# Remove a configuration
 azd config unset defaults.location
 ```
 
 ### تنظیمات سراسری رایج
 ```bash
-# ترجیحات توسعه
-azd config set alpha.enable true                    # فعال‌سازی قابلیت‌های آلفا
-azd config set telemetry.enabled false             # غیرفعال‌سازی تلِمتری
-azd config set output.format json                  # تنظیم فرمت خروجی
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# تنظیمات امنیتی
-azd config set auth.useAzureCliCredential true     # استفاده از Azure CLI برای احراز هویت
-azd config set tls.insecure false                  # الزام به اعتبارسنجی TLS
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# بهینه‌سازی عملکرد
-azd config set provision.parallelism 5             # ایجاد منابع به‌صورت موازی
-azd config set deploy.timeout 30m                  # مهلت استقرار
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ پیکربندی پروژه
 
 ### ساختار azure.yaml
-فایل `azure.yaml` هسته پروژه azd شماست:
+فایل `azure.yaml` قلب پروژهٔ azd شماست:
 
 ```yaml
 # Minimum configuration
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,6 +173,8 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
+این یک نمونهٔ **تعریف پروژه**, است، نه یک الگوی آغازینِ ارائه‌شده. پیش از اجرای آن، دایرکتوری‌های منبع، اسکریپت‌های hook، اسکریپت‌های بسته و موارد متناظر `infra/main.bicep`/`main.parameters.json` را ایجاد کنید. پایگاه‌های داده باید در زیرساخت تعریف شوند؛ `postgres` میزبان سرویس داخلی نیست. پارامترهای زیرساخت را در فایل پارامترهای ارائه‌دهنده قرار دهید، نه در `infra.parameters`.
+
 ### گزینه‌های پیکربندی سرویس
 
 #### انواع میزبان
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### تنظیمات مخصوص زبان
+#### hookهای ساخت مختص زبان برنامه‌نویسی
+
+قطعه‌های سرویس زیر نمونه‌هایی از hookها هستند؛ آن‌ها را با `project` واقعی `host`. `buildCommand` و `startCommand` هر سرویس ادغام کنید. این موارد ویژگی‌های عمومی سرویس azd نیستند. راه‌اندازی را در برنامه، Dockerfile یا زیرساخت میزبان پیکربندی کنید.
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
-## 🌟 مدیریت محیط
+## 🌟 مدیریت محیط‌ها
 
 ### ایجاد محیط‌ها
 ```bash
-# یک محیط جدید ایجاد کنید
+# Create a new environment
 azd env new development
 
-# در مکان مشخص ایجاد کنید
+# Create with specific location
 azd env new staging --location "westus2"
 
-# از قالب ایجاد کنید
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### پیکربندی محیط
-هر محیط پیکربندی خاص خود را در `.azure/<env-name>/config.json` دارد:
+مقادیر اصلی محیط در `.azure/<env-name>/.env`قرار دارند، از جمله `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`و `AZURE_LOCATION`. برای تنظیمات JSON اضافی محیط از `azd env config get/set` استفاده کنید. JSON زیر **وضعیت مفهومی برنامه**, است و طرح‌وارهٔ پیکربندی azd نیست؛ آن را در فایل‌های azd کپی نکنید:
 
 ```json
 {
@@ -264,129 +265,133 @@ azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### متغیرهای محیطی
+
+**فقط نمونهٔ متن ساده.** مقادیر معمولی `azd env set` در `.azure/<name>/.env` نوشته می‌شوند و دستورهای خواندن می‌توانند آن‌ها را نمایش دهند. از کلید API نمونه به‌عنوان اعتبارنامهٔ واقعی استفاده نکنید. برای اسرار، از `azd env set-secret` و اتصال صریح در زمان اجرا استفاده کنید.
+
 ```bash
-# متغیرهای مخصوص محیط را تنظیم کنید
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# متغیرهای محیط را مشاهده کنید
+# View environment variables
 azd env get-values
 
-# خروجی مورد انتظار:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# متغیر محیطی را حذف کنید
+# Remove environment variable
 azd env unset DEBUG
 
-# حذف را بررسی کنید
+# Verify removal
 azd env get-values | grep DEBUG
-# (نباید چیزی برگرداند)
+# (should return nothing)
 ```
 
 ### الگوهای محیط
-فایل `.azure/env.template` را برای راه‌اندازی محیط سازگار ایجاد کنید:
+یک فایل **غیرمحرمانه و نگهداری‌شده به‌صورت دستی** `.env.example` در ریشهٔ پروژه برای راه‌اندازی یکسان ایجاد کنید. azd فایلی با نام `env.template`:
 ```bash
-# متغیرهای مورد نیاز
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# تنظیمات برنامه
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# تنظیمات توسعه‌ای اختیاری
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### به‌اشتراک‌گذاری محیط‌ها در یک تیم
+### را به‌طور خودکار بارگیری نمی‌کند
 
-وقتی بیش از یک نفر روی یک پروژه کار می‌کند، باید درباره **چه چیزی با مخزن منتقل می‌شود و چه چیزی محلی می‌ماند** توافق کنید. azd هر محیط را زیر یک پوشه `.azure/` نگه می‌دارد، و همه آن نباید کامیت شود.
+اشتراک‌گذاری محیط‌ها در یک تیم **وقتی بیش از یک نفر روی پروژه کار می‌کند، باید توافق کنید که**. چه چیزی همراه مخزن جابه‌جا شود و چه چیزی محلی بماند. azd هر محیط را در یک پوشهٔ `.azure/` نگهداری می‌کند و نباید همهٔ محتویات آن را ثبت کرد.
 
-**چه چیزی در `.azure/` است:**
+**محتویات `.azure/`:**
 
 ```
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**چه چیزی را در gitignore قرار دهید.** `.gitignore` پیش‌فرض azd از قبل `.azure/` را مستثنی می‌کند. آن را به همین صورت نگه دارید—فایل‌های `.env` می‌توانند شامل اسرار باشند و شناسه‌های منابع برای کسی که آن‌ها را فراهم کرده خاص هستند. هر هم‌تیمی محیط **خود** را محلی ایجاد می‌کند:
+**مواردی که باید در gitignore باشند.** تنظیم پیش‌فرض azd `.gitignore` از قبل `.azure/`را مستثنا می‌کند. همین‌طور نگهش دارید؛ فایل‌های `.env` می‌توانند شامل اسرار باشند و شناسه‌های منبع مختص کسی هستند که آن‌ها را فراهم کرده است. هر هم‌تیمی محیط **خودش** را به‌صورت محلی ایجاد می‌کند:
 
 ```bash
-# هر توسعه‌دهنده یک‌بار این را اجرا می‌کند تا محیط ایزولهٔ خود را به‌دست آورد.
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**جابجایی بین محیط‌ها.** توسعه‌دهنده‌ای که چندین محیط را مدیریت می‌کند، محیط فعال را قبل از اجرای دستورات انتخاب می‌کند:
+**تعویض بین محیط‌ها.** توسعه‌دهنده‌ای که چندین محیط را مدیریت می‌کند، پیش از اجرای دستورها محیط فعال را انتخاب می‌کند:
 
 ```bash
-azd env list                 # مشاهدهٔ همهٔ محیط‌های محلی و اینکه کدام‌یک پیش‌فرض است
-azd env select staging       # محیط 'staging' را به‌عنوان محیط فعال تنظیم کنید
-azd env get-values           # اطمینان حاصل کنید که به محیط درست اشاره می‌کنید
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**ارائه مقادیر پیش‌فرض غیرمحرمانه به تیم.** یک الگو (مثل `.azure/env.template` بالا) را کامیت کنید تا همه بدانند کدام متغیرها باید تنظیم شوند—اما هرگز مقادیر پرشده را کامیت نکنید. هم‌تیمی‌های جدید، قالب را کپی کرده و مقادیر خود را پر می‌کنند.
+**ارائهٔ پیش‌فرض‌های غیرمحرمانه به تیم.** فایل `.env.example` را بیرون از دایرکتوری `.azure/` مستثناشده ثبت کنید. هم‌تیمی‌های جدید آن را در یک فایل محلیِ مستثناشده کپی می‌کنند، مقادیر را وارد می‌کنند و با `azd env set --file <local-file>`صریحاً آن را وارد می‌کنند. هرگز جای‌نگهدارهای خالی را روی یک محیط فعال وارد نکنید.
 
-**محیط‌ها در CI/CD.** پایپلاین‌ها پوشه محلی `.azure/` شما را نمی‌خوانند. در عوض، مقادیر محیط را به‌عنوان متغیرها/اسرار پایپلاین فراهم کنید و azd آن‌ها را از محیط فرایند می‌خواند:
+**محیط‌ها در CI/و CD.** خط لوله‌ها پوشهٔ محلی `.azure/` شما را نمی‌خوانند. در عوض، مقادیر محیط را به‌صورت متغیرهای خط لوله و/اسرار ارائه کنید تا azd آن‌ها را از محیط فرایند بخواند:
 
 ```bash
-# در CI، azd این مقادیر را از متغیرهای محیطی می‌خواند، نه از .azure/
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **قاعده سرانگشتی:** کد زیرساخت (`infra/`, `azure.yaml`) در Git به‌اشتراک گذاشته می‌شود؛ *وضعیت و اسرار محیط* (`.azure/`) برای هر توسعه‌دهنده و هر پایپلاین جداگانه است. `azd pipeline config` متغیرهای پایپلاین را به‌طور خودکار برای شما تنظیم می‌کند.
+> **قاعدهٔ سرانگشتی:** کد زیرساخت (`infra/`, `azure.yaml`) در Git به‌اشتراک گذاشته می‌شود؛ وضعیت *محیط و اسرار* (`.azure/`) برای هر توسعه‌دهنده و خط لوله مختص همان‌هاست. `azd pipeline config` متغیرهای خط لوله را به‌طور خودکار برایتان تنظیم می‌کند.
 
 ## 🔐 پیکربندی احراز هویت
 
 ### یکپارچه‌سازی با Azure CLI
 ```bash
-# از اعتبارنامه‌های Azure CLI استفاده کنید (پیش‌فرض)
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# با یک مستأجر مشخص وارد شوید
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# اشتراک پیش‌فرض را تنظیم کنید
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### احراز هویت Service Principal
-برای پایپلاین‌های CI/CD:
+### احراز هویت با Service Principal
+برای خط لوله‌های CI/و CD:
 ```bash
-# متغیرهای محیطی را تنظیم کنید
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# یا به‌طور مستقیم پیکربندی کنید
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
-### Managed Identity
+### هویت مدیریت‌شده
 برای محیط‌های میزبانی‌شده در Azure:
 ```bash
-# فعال‌سازی احراز هویت با هویت مدیریت‌شده
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
 ## 🏗️ پیکربندی زیرساخت
 
 ### پارامترهای Bicep
-پارامترهای زیرساخت را در `infra/main.parameters.json` پیکربندی کنید:
+پارامترهای زیرساخت را در `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -409,12 +414,13 @@ azd config set auth.msiClientId "your-managed-identity-client-id"
 ```
 
 ### پیکربندی Terraform
-برای پروژه‌های Terraform، در `infra/terraform.tfvars` پیکربندی کنید:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+برای پروژه‌های Terraform، azd جای‌نگهدارهای `infra/main.tfvars.json`را جایگزین می‌کند. این نام‌ها باید با متغیرهای ورودی تعریف‌شده در Terraform مطابقت داشته باشند:
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
 ## 🚀 پیکربندی استقرار
@@ -425,21 +431,27 @@ database_sku = "GP_Gen5_2"
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
 ### پیکربندی Docker
@@ -449,69 +461,59 @@ services:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-مثال `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+مسیرها نسبت به پروژهٔ سرویس هستند. Dockerfile باید هر مقدار `ARG` مورد استفادهٔ خود را تعریف کند. برای ساخت چندمرحله‌ای، مرحلهٔ قابل استقرار را در آخر قرار دهید یا از گردش‌کار بسته‌بندی سفارشی استفاده کنید؛ `docker.target` ویژگی پشتیبانی‌شده‌ای در طرح‌وارهٔ بررسی‌شده نیست.
 
 ## 🔧 پیکربندی پیشرفته
 
-### نام‌گذاری منابع سفارشی
-```bash
-# قواعد نام‌گذاری را تعیین کنید
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
+### نام‌گذاری سفارشی منابع
+```yaml
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
+
+نام واقعی منابع را در Bicep/و Terraform تعریف کنید و ایجاد گروه منابع را با این تنظیم هماهنگ نگه دارید. کلیدهای عمومی `naming.storageAccount` یا `naming.keyVault` برای پیکربندی وجود ندارند.
 
 ### پیکربندی شبکه
-```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
 ```
+
+این مدخل‌های پارامترِ **نمونه‌ای** را در `infra/main.parameters.json` زیر `parameters`ادغام کنید و پارامترهای متناظر را در Bicep تعریف و به کار ببرید. این مدخل‌ها به‌تنهایی کاری انجام نمی‌دهند.
 
 ### پیکربندی پایش
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
-```
+Application Insights و Log Analytics را در Bicep/و Terraform فراهم کنید و تله‌متری برنامه را در SDK خود پیکربندی کنید. بلوک عمومی سطح بالایی در `monitoring` وجود ندارد `azure.yaml` که این منابع را ایجاد کند. به [زیرساخت پایش](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
 
-## 🎯 پیکربندی‌های مخصوص محیط
+## 🎯 پیکربندی‌های مختص محیط
 
 ### محیط توسعه
 ```bash
-# .آژور/توسعه/.env
+# .azure/development/.env
 DEBUG=true
 LOG_LEVEL=debug
 ENABLE_HOT_RELOAD=true
 MOCK_EXTERNAL_APIS=true
 ```
 
-### محیط staging
+### محیط آزمایشی
 ```bash
-# .azure/مرحله‌بندی/.env
+# .azure/staging/.env
 DEBUG=false
 LOG_LEVEL=info
 ENABLE_MONITORING=true
 USE_PRODUCTION_APIS=true
 ```
 
-### محیط production
+### محیط تولید
 ```bash
 # .azure/production/.env
 DEBUG=false
@@ -524,18 +526,19 @@ ENABLE_SECURITY_HEADERS=true
 
 ### اعتبارسنجی پیکربندی
 ```bash
-# سینتکس پیکربندی را بررسی کنید
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# متغیرهای محیطی را آزمایش کنید
+# Test environment variables
 azd env get-values
 
-# زیرساخت را اعتبارسنجی کنید
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
 ### اسکریپت‌های پیکربندی
-اسکریپت‌های اعتبارسنجی را در `scripts/` ایجاد کنید:
+اسکریپت‌های اعتبارسنجی را در `scripts/`:
 
 ```bash
 #!/bin/bash
@@ -543,39 +546,43 @@ azd provision --dry-run
 
 echo "Validating configuration..."
 
-# متغیرهای محیطی مورد نیاز را بررسی کنید
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# نحو فایل azure.yaml را اعتبارسنجی کنید
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
 echo "Configuration validation passed!"
 ```
 
-## 🎓 بهترین شیوه‌ها
+## 🎓 بهترین روش‌ها
 
-### 1. استفاده از متغیرهای محیطی
+### ۱. استفاده از متغیرهای محیطی
 ```yaml
 # Good: Use environment variables
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+از قراردادن مقادیر حساس به‌صورت ثابت در کد پرهیز کنید (پیکربندی نمونهٔ جداگانه است، نه یک کلید `database` دوم در همان فایل):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
 ```
 
-### 2. سازماندهی فایل‌های پیکربندی
+### ۲. سازمان‌دهی فایل‌های پیکربندی
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -587,16 +594,16 @@ database:
     └── .env                # Production environment variables
 ```
 
-### 3. ملاحظات کنترل نسخه
+### ۳. ملاحظات کنترل نسخه
 ```bash
 # .gitignore
-.azure/*/config.json         # تنظیمات محیطی (شامل شناسه‌های منابع)
-.azure/*/.env               # متغیرهای محیطی (ممکن است حاوی اسرار باشند)
-.env                        # فایل محیط محلی
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
-### 4. مستندسازی پیکربندی
-پیکربندی خود را در `CONFIG.md` مستند کنید:
+### ۴. مستندسازی پیکربندی
+پیکربندی خود را در `CONFIG.md`:
 ```markdown
 # Configuration Guide
 
@@ -615,84 +622,83 @@ database:
 
 ### تمرین ۱: پیکربندی چندمحیطی (۱۵ دقیقه)
 
-**هدف**: ایجاد و پیکربندی سه محیط با تنظیمات متفاوت
+**هدف**: سه محیط محلی با مقادیر متفاوت ایجاد و پیکربندی کنید. کار را در پروژه‌ای آغاز کنید که مقداردهی اولیه شده است؛ اگر این نام‌ها از قبل وجود دارند، از نام‌های استفاده‌نشده بهره ببرید. این مقادیر مختص برنامه، تنظیمات زمان اجرای تله‌متری را تغییر نمی‌دهند/مگر آنکه الگوی شما از آن‌ها استفاده کند.
 
 ```bash
-# ایجاد محیط توسعه
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# ایجاد محیط پیش‌تولید
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# ایجاد محیط تولید
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# تأیید هر محیط
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
 **معیارهای موفقیت:**
-- [ ] سه محیط با موفقیت ایجاد شده‌اند
-- [ ] هر محیط پیکربندی منحصربه‌فردی دارد
-- [ ] می‌توان بدون خطا بین محیط‌ها جابجا شد
-- [ ] `azd env list` هر سه محیط را نشان می‌دهد
+- [ ] سه محیط با موفقیت ایجاد شده باشند
+- [ ] هر محیط پیکربندی منحصربه‌فردی داشته باشد
+- [ ] بتوان بین محیط‌ها بدون خطا جابه‌جا شد
+- [ ] `azd env list` هر سه محیط را نمایش می‌دهد
 
-### تمرین ۲: مدیریت اسرار (۱۰ دقیقه)
+### تمرین ۲: ارجاع به اسرار در Key Vault (۱۰ تا ۲۰ دقیقه)
 
-**هدف**: تمرین پیکربندی امن با داده‌های حساس
+**هدف**: به‌جای متن ساده، ارجاعی به Key Vault ذخیره کنید. **پیش‌نیازها:** یک محیط مقداردهی اولیه‌شده، ورود به Azure و دسترسی به Key Vault با مجوز ایجاد و/خواندن یک راز آزمایشی. کار با مخزن ممکن است هزینه داشته باشد.
 
 ```bash
-# مقادیر محرمانه را تنظیم کنید (در خروجی نمایش داده نمی‌شوند)
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# پیکربندی‌های غیرمحرمانه را تنظیم کنید
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# محیط را مشاهده کنید (مقادیر محرمانه باید سانسور شوند)
-azd env get-values
-
-# تأیید کنید که مقادیر محرمانه ذخیره شده‌اند
-azd env get DB_PASSWORD  # باید مقدار واقعی را نشان دهد
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
 **معیارهای موفقیت:**
-- [ ] اسرار بدون نمایش در ترمینال ذخیره شده‌اند
-- [ ] `azd env get-values` اسرار را بازنشانی‌شده نشان می‌دهد
-- [ ] `azd env get <SECRET_NAME>` مقدار واقعی را بازیابی می‌کند
+- [ ] دستور تعاملی، مخزن و ارجاع به راز انتخاب‌شده را گزارش می‌کند
+- [ ] فایل محلی `.env` به‌جای راز آزمایشی، حاوی یک ارجاع است
+- [ ] بتوان توضیح داد که هویت زمان اجرا،/RBAC و مصرف راز همچنان باید پیکربندی شوند
+
+**مشکلات رایج:** خطای 403 به نقش صحیح در سطح دادهٔ مخزن و زمان لازم برای اعمال آن نیاز دارد؛ `azd env set ... --secret` دستور معتبری نیست. نباید فرض کرد خروجی معمولی `get-values`/`get-value` پنهان‌سازی شده است. ارجاع آموزشی را با `azd env unset TRAINING_API_KEY`حذف کنید؛ این کار راز مخزن را حذف نمی‌کند و اگر آن را ایجاد کرده‌اید باید جداگانه پاک‌سازی‌اش کنید.
 
 ## گام‌های بعدی
 
-- [پروژه اول شما](first-project.md) - اعمال پیکربندی در عمل
-- [راهنمای استقرار](../chapter-04-infrastructure/deployment-guide.md) - استفاده از پیکربندی برای استقرار
-- [تأمین منابع](../chapter-04-infrastructure/provisioning.md) - پیکربندی‌های آماده برای تولید
+- [اولین پروژهٔ شما](../chapter-01-foundation/first-project.md) - پیکربندی را در عمل به‌کار ببرید
+- [راهنمای استقرار](../chapter-04-infrastructure/deployment-guide.md) - از پیکربندی برای استقرار استفاده کنید
+- [فراهم‌سازی منابع](../chapter-04-infrastructure/provisioning.md) - پیکربندی‌های آمادهٔ تولید
 
 ## مراجع
 
-- [azd Configuration Reference](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml Schema](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [Environment Variables](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [مرجع پیکربندی azd](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
+- [طرح‌وارهٔ azure.yaml](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [متغیرهای محیطی](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
-**راهنمای فصل:**
-- **📚 صفحه دوره**: [AZD برای مبتدیان](../../README.md)
+**پیمایش فصل:**
+- **📚 صفحهٔ اصلی دوره**: [AZD برای مبتدیان](../../README.md)
 - **📖 فصل فعلی**: فصل ۳ - پیکربندی و احراز هویت
-- **⬅️ قبلی**: [پروژه اول شما](first-project.md)
+- **⬅️ قبلی**: [اولین پروژهٔ شما](../chapter-01-foundation/first-project.md)
 - **➡️ فصل بعدی**: [فصل ۴: زیرساخت به‌عنوان کد](../chapter-04-infrastructure/deployment-guide.md)
-- **درس بعدی**: [پروژه اول شما](first-project.md)
+- **درس بعدی**: [احراز هویت و امنیت](authsecurity.md)
 
 ---
 

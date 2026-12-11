@@ -1,634 +1,690 @@
-# Command Cheat Sheet - Essential AZD Commands
+# Komut Hile Sayfası - Temel AZD Komutları
 
-**Quick Reference for All Chapters**
-- **📚 Course Home**: [AZD For Beginners](../README.md)
-- **📖 Quick Start**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI Commands**: [Chapter 2: AI-First Development](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 Advanced**: [Chapter 4: Infrastructure as Code](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**Tüm Bölümler İçin Hızlı Başvuru**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../README.md)
+- **📖 Hızlı Başlangıç**: [Bölüm 1: Temeller ve Hızlı Başlangıç](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI Komutları**: [Bölüm 2: AI Öncelikli Geliştirme](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 İleri Düzey**: [Bölüm 4: Kod Olarak Altyapı](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
-## Introduction
+## Giriş
 
-Bu kapsamlı cheat sheet, en sık kullanılan Azure Developer CLI komutları için pratik örneklerle kategorilere ayrılmış hızlı başvuru sağlar. azd projeleriyle geliştirme, hata ayıklama ve günlük işlemler sırasında hızlıca bakmak için idealdir.
+Bu kapsamlı hile sayfası, en sık kullanılan Azure Developer CLI komutları için kategoriye göre düzenlenmiş ve pratik örneklerle desteklenmiş hızlı bir başvuru kaynağı sunar. Geliştirme, sorun giderme ve azd projeleriyle günlük işlemler sırasında hızlıca başvurmak için idealdir.
 
-## Learning Goals
+## Öğrenme Hedefleri
 
-Bu cheat sheet'i kullanarak:
-- Temel Azure Developer CLI komutlarına ve sözdizimine anında erişim sahibi olacaksınız
-- Komutların fonksiyonel kategorilere ve kullanım durumlarına göre nasıl düzenlendiğini anlayacaksınız
-- Yaygın geliştirme ve dağıtım senaryoları için pratik örneklere başvurabileceksiniz
-- Hızlı sorun çözümü için tanılama komutlarına erişebileceksiniz
-- İleri düzey yapılandırma ve özelleştirme seçeneklerini verimli şekilde bulabileceksiniz
-- Ortam yönetimi ve çoklu ortam iş akışları için komutları bulabileceksiniz
+Bu hile sayfasını kullanarak:
+- Temel Azure Developer CLI komutlarına ve söz dizimine anında erişebileceksiniz
+- Komutların işlevsel kategorilere ve kullanım senaryolarına göre nasıl düzenlendiğini anlayacaksınız
+- Yaygın geliştirme ve dağıtım senaryolarına yönelik pratik örneklere başvurabileceksiniz
+- Sorunları hızla çözmek için sorun giderme komutlarına erişebileceksiniz
+- Gelişmiş yapılandırma ve özelleştirme seçeneklerini verimli biçimde bulabileceksiniz
+- Ortam yönetimi ve çoklu ortam iş akışlarına yönelik komutları bulabileceksiniz
 
-## Learning Outcomes
+## Öğrenme Çıktıları
 
-Bu cheat sheet'e düzenli başvurarak şu yeteneklere sahip olacaksınız:
-- azd komutlarını tam dokümantasyona başvurmadan güvenle çalıştırmak
-- Uygun teşhis komutlarını kullanarak yaygın sorunları hızla çözmek
-- Birden fazla ortamı ve dağıtım senaryosunu verimli şekilde yönetmek
-- Gerektiğinde azd'nin ileri özelliklerini ve yapılandırma seçeneklerini uygulamak
-- Sistematik komut dizileri kullanarak dağıtım problemlerini gidermek
-- azd kısayolları ve seçeneklerini etkili kullanarak iş akışlarını optimize etmek
+Bu hile sayfasına düzenli olarak başvurduğunuzda şunları yapabileceksiniz:
+- Tam belgelere başvurmadan azd komutlarını güvenle çalıştırabileceksiniz
+- Uygun tanılama komutlarını kullanarak yaygın sorunları hızla çözebileceksiniz
+- Birden çok ortamı ve dağıtım senaryosunu verimli biçimde yönetebileceksiniz
+- Gerektiğinde gelişmiş azd özelliklerini ve yapılandırma seçeneklerini uygulayabileceksiniz
+- Sistematik komut dizilerini kullanarak dağıtım sorunlarını giderebileceksiniz
+- azd kısayollarını ve seçeneklerini etkili kullanarak iş akışlarını iyileştirebileceksiniz
 
-## Getting Started Commands
+## Başlangıç Komutları
 
-### Authentication
+### Kimlik Doğrulama
 ```bash
-# AZD ile Azure'a giriş
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLI'ye giriş (AZD bunu arka planda kullanır)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# Mevcut hesabı kontrol et
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# Varsayılan aboneliği ayarla
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZD'den çıkış yap
+# Logout from AZD
 azd auth logout
 
-# Azure CLI'den çıkış yap
+# Logout from Azure CLI
 az logout
 ```
 
-### Project Initialization
+### Proje Başlatma
 ```bash
-# Mevcut şablonlara göz at
+# Browse available templates
 azd template list
 
-# Şablondan başlat
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# Geçerli dizinde başlat
+# Initialize in current directory
 azd init .
 
-# Özel isimle başlat
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
-## Core Deployment Commands
+## Temel Dağıtım Komutları
 
-### Complete Deployment Workflow
+### Eksiksiz Dağıtım İş Akışı
 ```bash
-# Her şeyi dağıt (kaynak sağlama + konuşlandırma)
+# Deploy everything (provision + deploy)
 azd up
 
-# Onay istemleri devre dışı iken dağıt
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# Belirli bir ortama dağıt
+# Deploy to specific environment
 azd up --environment production
 
-# Özel parametrelerle dağıt
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### Infrastructure Only
+### Yalnızca Altyapı
 ```bash
-# Azure kaynaklarını sağla
+# Provision Azure resources
 azd provision
 
-# 🧪 Altyapı değişikliklerini önizle
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# Hangi kaynakların oluşturulacağını/değiştirileceğini/silineceğini gösteren bir deneme (dry-run) görünümü sunar
-# 'terraform plan' veya 'bicep what-if' ile benzer - çalıştırılması güvenlidir, hiçbir değişiklik uygulanmaz
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### Application Only
+### Yalnızca Uygulama
 ```bash
-# Uygulama kodunu dağıt
+# Deploy application code
 azd deploy
 
-# Belirli hizmeti dağıt
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# Tüm hizmetleri dağıt
+# Deploy all services
 azd deploy --all
 ```
 
-### Build and Package
+### Derleme ve Paketleme
 ```bash
-# Uygulama bağımlılıklarını geri yükle (indir)
+# Restore (download) application dependencies
 azd restore
 
-# Belirli bir servisi geri yükle
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# Dağıtım yapmadan dağıtılabilir bir artefakt oluştur
+# Build a deployable artifact without deploying
 azd package
 
-# Belirli bir servisi derle
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** uygulamanızın bağımlılıklarını indirir (npm, pip, NuGet, Maven vb.). `azd package` ve `azd deploy` sırasında otomatik olarak çalışır; bu yüzden nadiren doğrudan çağırırsınız — örneğin bir CI önbelleğini ısıtmak veya daha sonra çevrimdışı çalışmak için bağımlılıkları önceden almak amacıyla elle çalıştırın.
+> **`azd restore`** uygulamanızın bağımlılıklarını indirir (npm, pip, NuGet, Maven vb.). Bu işlem otomatik olarak şu komutlar sırasında çalışır: `azd package` ve `azd deploy`, bu nedenle doğrudan nadiren çağırmanız gerekir; bağımlılıkları önceden almak için elle çalıştırın (örneğin, CI önbelleğini önceden doldurmak veya daha sonra çevrimdışı çalışmak için).
 
-> **`azd package`** dağıtılabilir artifaktı (bir konteyner imajı veya zip) Azure'a göndermeden derler. Bir derlemenin başarılı olduğunu doğrulamak, çıktıyı incelemek veya daha sonra ayrı bir süreç tarafından dağıtılacak bir artifakt üretmek için tek başına kullanın. `azd deploy` otomatik olarak paketler, bu yüzden yalnızca dağıtım yapmadan artifaktı istiyorsanız `azd package` gereklidir.
+> **`azd package`** uygulama hizmetini dağıtmadan dağıtıma hazır bir yapıt hazırlar. Davranış dile ve barındırma ortamına bağlıdır: kapsayıcı paketleme, Azure uzaktan derlemelerini kullanıp görüntüleri bir kayıt defterine yayımlayabilir; dolayısıyla bu işlem mutlaka çevrimdışı gerçekleşmez veya Azure'da hiçbir değişiklik yapmadan tamamlanmaz. `azd deploy` otomatik olarak paketleme yapabilir; bir yapıta veya derleme denetimine ihtiyacınız olduğunda ayrı bir paketleme adımı kullanın.
 
 
-## 🌍 Environment Management
+## 🌍 Ortam Yönetimi
 
-### Environment Operations
+### Ortam İşlemleri
 ```bash
-# Tüm ortamları listele
+# List all environments
 azd env list
 
-# Yeni ortam oluştur
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# Ortam seç
+# Select environment
 azd env select production
 
-# Kullanılabilir ortamları göster
+# Show available environments
 azd env list
 
-# Ortam durumunu yenile
+# Refresh environment state
 azd env refresh
 ```
 
-### Environment Variables
+### Ortam Değişkenleri
 ```bash
-# Ortam değişkeni ayarla
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# Ortam değişkenini al
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# Tüm ortam değişkenlerini listele
+# List all environment variables
 azd env get-values
 
-# Ortam değişkenini kaldır
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ Configuration Commands
+Ortam dosyaları düz metindir. Şunu `azd env set` gizli bilgileri depolamak için kullanmayın; uygun olduğunda Key Vault başvurularını veya yönetilen kimliği kullanın.
 
-### Global Configuration
+## ⚙️ Yapılandırma Komutları
+
+### Genel Yapılandırma
 ```bash
-# Tüm yapılandırmaları listele
+# List all configuration
 azd config show
 
-# Küresel varsayılanları ayarla
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# Yapılandırmayı kaldır
+# Remove configuration
 azd config unset defaults.location
 
-# Tüm yapılandırmaları sıfırla
+# Reset all configuration
 azd config reset
 ```
 
-### Project Configuration
+### Proje Yapılandırması
 ```bash
-# azure.yaml dosyasını doğrula
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# Proje bilgilerini göster
+# Show project information
 azd show
 
-# Servis uç noktalarını al
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 Monitoring and Diagnostics
+## 📊 İzleme ve Tanılama
 
-### Monitoring Dashboard
+### İzleme Panosu
 ```bash
-# Azure portalındaki izleme panosunu aç
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights canlı metriklerini aç
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights günlükler penceresini aç
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights genel bakışını aç
+# Open Application Insights overview
 azd monitor --overview
 ```
 
-### Viewing Container Logs
+Application Insights şablon tarafından yapılandırılmalıdır. AZD Live Metrics seçeneği şu anda Python uygulamalarında desteklenmiyor; bunun yerine genel bakışı, günlükleri veya örnekte belgelenen izleme iş akışını kullanın.
+
+### Kapsayıcı Günlüklerini Görüntüleme
 ```bash
-# Azure CLI aracılığıyla günlükleri görüntüleyin (Container Apps için)
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# Günlükleri gerçek zamanlı olarak takip edin
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure Portal'dan günlükleri görüntüleyin
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### Log Analytics Queries
+### Log Analytics Sorguları
 ```bash
-# Azure Portal aracılığıyla Log Analytics'e erişin
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI kullanarak günlükleri sorgulayın
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ Maintenance Commands
+## 🛠️ Bakım Komutları
 
-### Cleanup
+### Temizleme
 ```bash
-# Tüm Azure kaynaklarını kaldır
+# Remove all Azure resources
 azd down
 
-# Onay olmadan zorla sil
+# Force delete without confirmation
 azd down --force
 
-# Yumuşak silinmiş kaynakları kalıcı olarak sil
+# Purge soft-deleted resources
 azd down --purge
 
-# Temizliği tamamla
+# Complete cleanup
 azd down --force --purge
 ```
 
-### Updates
+### Güncellemeler
 ```bash
-# azd güncellemelerini kontrol et
+# Check for azd updates
 azd version
 
-# Mevcut sürümü al
+# Get current version
 azd version
 
-# Mevcut yapılandırmayı görüntüle
+# View current configuration
 azd config show
 ```
 
-## 🔧 Advanced Commands
+## 🔧 Gelişmiş Komutlar
 
-### Pipeline and CI/CD
+### İşlem Hattı ve CI/CD
 ```bash
-# GitHub Actions'ı yapılandır
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOps'u yapılandır
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# pipeline yapılandırmasını göster
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### Infrastructure Management
+### Altyapı Yönetimi
 ```bash
-# Altyapı şablonları oluştur
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 Altyapı Önizlemesi ve Planlama
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# Dağıtım yapmadan altyapı sağlama işlemini simüle eder
-# Bicep/Terraform şablonlarını analiz eder ve şunları gösterir:
-# - Eklenecek kaynaklar (yeşil +)
-# - Değiştirilecek kaynaklar (sarı ~)
-# - Silinecek kaynaklar (kırmızı -)
-# Çalıştırmak güvenlidir - Azure ortamında gerçek değişiklik yapılmaz
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml'den altyapıyı sentezle
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
-### Project Information
+### Proje Bilgileri
 ```bash
-# Proje durumunu ve uç noktalarını göster
+# Show project status and endpoints
 azd show
 
-# Ayrıntılı proje bilgilerini JSON olarak göster
+# Show detailed project info as JSON
 azd show --output json
 
-# Servis uç noktalarını al
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI & Extensions Commands
+## 🤖 AI ve Eklenti Komutları
 
-### AZD Extensions
+### AZD Eklentileri
+
+Foundry GA başvurusu 2026-11-09 tarihinde güncellendi: `microsoft.foundry` 1.0 paketi, şu tarihte duyuruldu: [5 Kasım 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Şunu kullanın: `azd >= 1.37.0`; bileşenlerin sürümleri birbirinden bağımsızdır ve isteğe bağlı önizleme özelliklerinin durumu kendilerine özgüdür.
+
 ```bash
-# Tüm kullanılabilir uzantıları listele (AI dahil)
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry agents uzantısını yükle
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# agent skills uzantısını yükle (önizleme)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry connections uzantısını yükle (önizleme)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# İnce ayar uzantısını yükle
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# Özel modeller uzantısını yükle
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# Tüm yüklü uzantıları güncelle
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI Agent Commands
+Paket; değerlendirmeleri, veri kümelerini, ince ayarı veya özel modelleri içermez. Ayrı temel eklentileri yükleme desteği devam etmektedir. Çalıştırılabilir bir örnek için şu kaynağı izleyin: [GA barındırılan aracı adım adım kılavuzu](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13+, güncel uv, izinler ve model kotasını içeren çalıştırılabilir bir örnek için.
+
+### AI Aracısı Komutları
 ```bash
-# Bir manifestten bir ajan projesi başlatın
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# Belirli bir Foundry projesini hedefleyin
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# Ajan kaynak dizinini belirtin
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# Barındırma hedefi seçin
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# Dağıtılmış bir ajanı test edin (gecikme ve ilk bayta ulaşma süresini yazdırır)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# Canlı uç nokta yapılandırmasını gösterin
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# Bir değerlendirme veri kümesi oluşturun, ardından ajanı optimize edin
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# Kod tabanlı barındırılan bir ajanın dağıtılmış kaynak kodunu indirin
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# Barındırılan bir ajanı ve tüm sürümlerini silin (--force etkin oturumları sonlandırır)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
-### MCP Server (Alpha)
+`--template`/`-t` kullanımdan kaldırılmış yazım biçiminin yerini alır; eski bildirim dosyalarının geçirilmesi gerekir. Güncel bir agent-init `--manifest`/`-m` seçeneği yoktur. Yönetilen harness, ses ve uzun süreli önizleme özellikleri için bağımsız kabuk `--host containerapp` CI ortamı katılım ayarları gerekir; bkz./AI CLI başvurusu [AI CLI başvurusu](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+Yerel testlerde Azure model dağıtımları kullanılır ve ücret uygulanır. Temizlemek için, `azd down` yeni oluşturulmuş bir Foundry projesinin kaynak grubunu siler, ancak yeniden kullanılan projelerin kaynaklarını olduğu gibi bırakır; yalnızca size ait olan ve istemediğiniz kaynakları ayrıca kaldırın.
+
+### AI Değerlendirmeleri ve İyileştirme
 ```bash
-# Projeniz için MCP sunucusunu başlatın
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22, eski değerlendirme komutlarının yerine şunu getirdi: `azd ai eval` şuradan `azure.ai.evaluations`. Yeni değerlendirme yapılandırmalarında camelCase anahtarları kullanılır. İyileştirme `--config` bağımsız bir iyileştirme API isteği alır; **eski** olan `eval.yaml` veya yeni `azure.eval.yaml`değil; değerlendirmeyi yeniden kullanmak için şunu kullanın: `--eval`/`--eval-config` Değerlendirmeyi yeniden kullanmak için. Bkz. [değerlendirme kurulumu](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) ve [iyileştirme geçişi](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+Çalıştırıcı parçası eksiksiz bir iş akışı değildir. İncelenmiş değerlendirme yapılandırmasını ve gizli olmayan varlıkları kaydedin; veri kümesi için erişim izni verin/değerlendiriciye/modele erişim verin ve her aşama için bir ortam kullanın. Bkz. [kimliği doğrulanmış CI/CD örneği](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### MCP Sunucusu (Alfa)
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# MCP işlemleri için araç onayını yönetin
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### Infrastructure Generation
+### Altyapı Oluşturma
 ```bash
-# Proje tanımınızdan IaC dosyaları oluştur
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yaml'dan altyapıyı sentezle
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
 
-## 🎯 Quick Workflows
+## 🎯 Hızlı İş Akışları
 
-### Development Workflow
+### Geliştirme İş Akışı
 ```bash
-# Yeni bir proje başlat
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# Geliştirme ortamına dağıt
+# Deploy to development
 azd env new dev
 azd up
 
-# Değişiklik yap ve yeniden dağıt
+# Make changes and redeploy
 azd deploy
 
-# İzleme panosunu aç
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### Multi-Environment Workflow
+### Çoklu Ortam İş Akışı
 ```bash
-# Ortamları ayarla
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# Geliştirme ortamına dağıt
+# Deploy to dev
 azd env select dev
 azd up
 
-# Test et ve hazırlık ortamına aktar
+# Test and promote to staging
 azd env select staging
 azd up
 
-# Üretim ortamına dağıt
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### Troubleshooting Workflow
+### Sorun Giderme İş Akışı
 ```bash
-# Hata ayıklama modunu etkinleştir
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# Dağıtım durumunu kontrol et
-azd show
-
-# Yapılandırmayı doğrula
+# Validate configuration
 azd config show
 
-# Kayıtlar için izleme panosunu aç
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# Kaynak durumunu kontrol et
+# Check resource status
 azd show --output json
 ```
 
-## 🔍 Debugging Commands
+## 🔍 Hata Ayıklama Komutları
 
-### Debug Information
+### Hata Ayıklama Bilgileri
 ```bash
-# Hata ayıklama çıktısını etkinleştir
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# Daha temiz çıktı için telemetriyi devre dışı bırak
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# Mevcut yapılandırmayı kontrol et
+# Check current configuration
 azd config show
 
-# Kimlik doğrulama durumunu kontrol et
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
-### Template Debugging
+### Şablon Hata Ayıklama
 ```bash
-# Kullanılabilir şablonları ayrıntılarıyla listele
+# List available templates with details
 azd template list --output json
 
-# Şablon bilgilerini göster
+# Show template information
 azd template show <template-name>
 
-# Başlatmadan önce şablonu doğrula
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 File and Directory Commands
+## 📁 Dosya ve Dizin Komutları
 
-### Project Structure
+### Proje Yapısı
 ```bash
-# Geçerli dizin yapısını göster
+# Show current directory structure
 tree /f  # Windows
 find . -type f  # Linux/macOS
 
-# azd proje kök dizinine gidin
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd yapılandırma dizinini göster
-echo $AZD_CONFIG_DIR  # Genellikle ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 Output Formatting
+## 🎨 Çıktı Biçimlendirme
 
-### JSON Output
+### JSON Çıktısı
 ```bash
-# Betikleme için JSON çıktısı alın
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jq ile ayrıştırın
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### Table Output
+### Tablo Çıktısı
 ```bash
-# Tablo olarak biçimlendir
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# Dağıtılan hizmetleri görüntüle
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 Common Command Combinations
+## 🔧 Yaygın Komut Birleşimleri
 
-### Health Check Script
+### Sağlık Denetimi Betiği
 ```bash
 #!/bin/bash
-# Hızlı sağlık kontrolü
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### Deployment Validation
+### Dağıtım Doğrulaması
 ```bash
 #!/bin/bash
-# Dağıtım öncesi doğrulama
+# Pre-deployment validation
 azd show
-azd provision --preview  # Dağıtmadan önce değişiklikleri önizleyin
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### Environment Comparison
+### Ortam Karşılaştırması
 ```bash
 #!/bin/bash
-# Ortamları karşılaştır
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### Resource Cleanup Script
+### Kaynak Temizleme Betiği
 ```bash
 #!/bin/bash
-# Eski ortamları temizle
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
-## 📝 Environment Variables
+## 📝 Ortam Değişkenleri
 
-### Common Environment Variables
+### Yaygın Ortam Değişkenleri
 ```bash
-# Azure yapılandırması
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD yapılandırması
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# Uygulama yapılandırması
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 Emergency Commands
+## 🚨 Acil Durum Komutları
 
-### Quick Fixes
+### Hızlı Düzeltmeler
 ```bash
-# Kimlik doğrulamasını sıfırla
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# Ortamı zorla yenile
+# Force refresh environment
 azd env refresh
 
-# Tüm servisleri yeniden dağıt
+# Redeploy all services
 azd deploy
 
-# Dağıtım durumunu kontrol et
+# Check deployment status
 azd show --output json
 ```
 
-### Recovery Commands
+### Kurtarma Komutları
 ```bash
-# Başarısız dağıtımdan kurtar - temizle ve yeniden dağıt
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# Yalnızca altyapıyı yeniden sağla
+# Reprovision infrastructure only
 azd provision
 
-# Yalnızca uygulamayı yeniden dağıt
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 Pro Tips
+## 💡 Profesyonel İpuçları
 
-### Aliases for Faster Workflow
+### Daha Hızlı İş Akışı İçin Takma Adlar
 ```bash
-# .bashrc veya .zshrc dosyanıza ekleyin
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### Function Shortcuts
+### İşlev Kısayolları
 ```bash
-# Hızlı ortam geçişi
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# İzleme ile hızlı dağıtım
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# Ortam durumu
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -637,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 Help and Documentation
+## 📖 Yardım ve Belgeler
 
-### Getting Help
+### Yardım Alma
 ```bash
-# Genel yardım
+# General help
 azd --help
 azd help
 
-# Komutlara özgü yardım
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# Sürüm ve derleme bilgilerini göster
+# Show version and build info
 azd version
 azd version --output json
 ```
 
-### Documentation Links
+### Belge Bağlantıları
 ```bash
-# Belgeleri tarayıcıda aç
+# Open documentation in browser
 azd docs
 
-# Şablon belgelerini göster
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**İpucu**: Bu cheat sheet'i yer işaretlerine ekleyin ve ihtiyacınız olan komutları hızlıca bulmak için `Ctrl+F` kullanın!
+**İpucu**: Bu hile sayfasını yer imlerinize ekleyin ve `Ctrl+F` ihtiyacınız olan komutları hızla bulmak için kullanın!
 
 ---
 
-**Navigation**
-- **Previous Lesson**: [Preflight Checks](../docs/pre-deployment/preflight-checks.md)
-- **Next Lesson**: [Glossary](glossary.md)
+**Gezinme**
+- **Önceki Ders**: [Ön Uçuş Denetimleri](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **Sonraki Ders**: [Sözlük](glossary.md)
 
 ---
 
-> **💡 Editörünüzde Azure komutları yardımı mı istiyorsunuz?** [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) eklentisini `npx skills add microsoft/github-copilot-for-azure` ile kurun — Yapay Zeka, Foundry, dağıtım, tanılama ve daha fazlası için 37 beceri.
+> **💡 Düzenleyicinizde Azure komutlarıyla ilgili yardım mı istiyorsunuz?** Şunu yükleyin: [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) ile birlikte `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, dağıtım, tanılama ve daha fazlası için 37 beceri.
 
 ---
 

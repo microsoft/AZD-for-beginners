@@ -2,7 +2,8 @@
 
 > Vodilo izvora preverjeno glede na AZD 1.37.2 in trenutni vzorec 4. novembra 2026. Posnetki zaslona so ilustrativni; navigacija v portalu, privzete nastavitve predloge in razpoložljivost storitev se lahko spremenijo. Ta pregled ni izvedel dejanske implementacije v Azure.
 
-!!! tip "OB KONCU TEGA MODULA BOSTE ZMOGLI"
+> [!TIP]
+> **Ob koncu tega modula boste lahko:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

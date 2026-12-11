@@ -1,110 +1,111 @@
-# 7. Wrap-Up & Next Steps
+# 7. நிறைவுரை & அடுத்த படிகள்
 
-!!! tip "முக்கிய எடுத்துக்கொள்ள வேண்டிய செய்திகள்"
+> [!TIP]
+> **முக்கியமாக நினைவில் கொள்ள வேண்டியவை**
 
-    - [ ] AZD templates AI பயன்பாடுகளை உருவாக்கும் நேரத்தை நாட்களிலிருந்து மணிநேரங்களுக்கு குறைக்க உதவுகின்றன
-    - [ ] Discovery → Deployment → Customization முறைமை ஒரு கட்டமைக்கப்பட்ட கற்றல் பாதையை வழங்குகிறது
-    - [ ] GitHub Copilot மற்றும் MCP சேவையகங்கள் சிக்கலான கோட்‌பேஸ்களை இயற்கை மொழியில் ஆய்வு செய்ய உதவுகின்றன
-    - [ ] Microsoft Foundry அமைப்பில் உள்ள கண்காணிப்பு, மதிப்பீடு மற்றும் பாதுகாப்பு சோதனைகள் கிடைக்கின்றன
+    - [ ] AZD templates accelerate AI application development from days to hours
+    - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
+    - [ ] GitHub Copilot with MCP servers enables natural language exploration of complex codebases
+    - [ ] Microsoft Foundry provides built-in observability, evaluation, and security testing
 
 ---
 
-## 1. நீங்கள் என்ன சாதித்தீர்கள்
+## 1. நீங்கள் சாதித்தவை
 
-வாழ்த்துக்கள்! இந்த பட்டறையில், நீங்கள் வெற்றிகரமாக:
+வாழ்த்துகள்! இந்தப் பட்டறையில், நீங்கள் வெற்றிகரமாக:
 
-| Module | சாதனை |
+| தொகுதி | சாதனை |
 |:---|:---|
-| **Module 1** | Azure Developer CLI ஐ கண்டறிந்து ஒரு AI template தேர்ந்தெடுத்தீர்கள் |
-| **Module 2** | ஒரு முழுமையான AI agents தீர்வை ஒதுக்கி சரிபார்த்தீர்கள் |
-| **Module 3** | அச்சடையை பிரித்து அதன் கட்டமைப்பை புரிந்துகொண்டீர்கள் |
-| **Module 4** | `azure.yaml` கட்டமைப்பு மற்றும் வாழ்க்கைச் சுழற்சி ஹுக்குகளை ஆராய்ந்தீர்கள் |
-| **Module 5** | உங்கள் சொந்த சூழ்நிலைக்காக அச்சடையை தனிப்பயனாக்கினீர்கள் |
-| **Module 6** | வளங்களை பாதுகாப்பாக அகற்றி மற்றும் நிர்வகித்தீர்கள் |
+| **தொகுதி 1** | Azure Developer CLI-ஐ அறிந்து, ஓர் AI வார்ப்புருவைத் தேர்ந்தெடுத்தீர்கள் |
+| **தொகுதி 2** | முழுமையான AI முகவர் தீர்வைப் பயன்படுத்தி, சரிபார்த்தீர்கள் |
+| **தொகுதி 3** | அதன் கட்டமைப்பைப் புரிந்துகொள்ள வார்ப்புருவைப் பிரித்து ஆராய்ந்தீர்கள் |
+| **தொகுதி 4** | ஆராய்ந்தீர்கள் `azure.yaml` உள்ளமைவு மற்றும் வாழ்க்கைச்சுழற்சி ஹூக்குகள் |
+| **தொகுதி 5** | உங்கள் சொந்தச் சூழலுக்கேற்ப வார்ப்புருவைத் தனிப்பயனாக்கினீர்கள் |
+| **தொகுதி 6** | கட்டமைப்பை பாதுகாப்பாக அகற்றி, வளங்களை நிர்வகித்தீர்கள் |
 
 ---
 
-## 2. Key Concepts Mastered
+## 2. கற்றுத் தேர்ந்த முக்கியக் கருத்துகள்
 
 ### Azure Developer CLI (azd)
-- `azd init` - templates இலிருந்து திட்டங்களை ஆரம்பிக்கவும்
-- `azd up` - ஒரு கட்டளையில் வளங்களை ஒதுக்கு மற்றும் வெளியிடவும்
-- `azd env` - சுற்றுச்சூழல் மாறிலிகளை நிர்வகிக்கவும்
-- `azd down` - வளங்களை பாதுகாப்பாக சுத்தம் செய்யவும்
+- `azd init` - வார்ப்புருக்களிலிருந்து திட்டங்களைத் தொடங்குதல்
+- `azd up` - ஒரே கட்டளையில் வளங்களை வழங்கி, பயன்பாட்டை வெளியிடுதல்
+- `azd env` - சூழல் மாறிகளை நிர்வகித்தல்
+- `azd down` - வளங்களைப் பாதுகாப்பாகச் சுத்தம் செய்தல்
 
-### AZD Template Structure
-- `azure.yaml` - கட்டமைப்பு மற்றும் டெப்ளாய்மென்ட் ஹுக்‌கள்
-- `infra/` - Bicep மூலம் உள்கட்டமைப்பு-எனும்-கோடு
-- `src/` - செயலியின் மூலக்கோடு
-- `scripts/` - தானியக்க மற்றும் தொடக்க ஸ்கிரிப்டுகள்
+### AZD வார்ப்புரு அமைப்பு
+- `azure.yaml` - உள்ளமைவு மற்றும் வெளியீட்டு ஹூக்குகள்
+- `infra/` - Bicep உள்கட்டமைப்பு-குறியீடாக
+- `src/` - பயன்பாட்டின் மூலக் குறியீடு
+- `scripts/` - தானியக்க மற்றும் அமைவு ஸ்கிரிப்டுகள்
 
-### Microsoft Foundry Capabilities
-- திறமைமிக்க உதவிகளுக்கான AI Agent சேவை
-- அறிவுத் தேடலுக்கான File Search மற்றும் Azure AI Search
-- உள்ளமைக்கப்பட்ட டிரேசிங், கண்காணிப்பு மற்றும் மதிப்பீடு
-- AI பாதுகாப்பு சோதனைகளுக்கான red teaming
+### Microsoft Foundry திறன்கள்
+- புத்திசாலித்தனமான உதவியாளர்களுக்கான AI Agent Service
+- அறிவுத் தகவல்களைப் பெற File Search மற்றும் Azure AI Search
+- உள்ளமைந்த தடமறிதல், கண்காணிப்பு மற்றும் மதிப்பீடு
+- AI பாதுகாப்பைச் சரிபார்ப்பதற்கான Red teaming
 
 ---
 
-## 3. Continue Your Learning Journey
+## 3. உங்கள் கற்றல் பயணத்தைத் தொடருங்கள்
 
-### Recommended Next Steps
+### அடுத்து மேற்கொள்ளப் பரிந்துரைக்கப்படும் படிகள்
 
-| Path | Resource | Time |
+| பாதை | வளம் | நேரம் |
 |:---|:---|:---|
-| **Complete Course** | [AZD for Beginners Curriculum](../../README.md) | 8-12 மணி |
-| **Try Another Template** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 மணி |
-| **Deep Dive** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | தொடர்ந்து |
-| **Community** | [Azure Discord](https://aka.ms/foundry/discord) | இன்றே சேருங்கள்! |
+| **பாடத்திட்டத்தை நிறைவு செய்யுங்கள்** | [தொடக்கநிலையாளர்களுக்கான AZD பாடத்திட்டம்](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | சுய வேகத்தில் |
+| **மற்றொரு வார்ப்புருவை முயற்சிக்கவும்** | [Microsoft Foundry வார்ப்புருக்கள்](https://ai.azure.com/templates) | 1-2 மணிநேரம் |
+| **ஆழமாகக் கற்றல்** | [Azure Developer CLI ஆவணங்கள்](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | தொடர்ந்து |
+| **சமூகம்** | [Azure Discord](https://aka.ms/foundry/discord) | இன்றே இணையுங்கள்! |
 
-### Suggested Templates to Try Next
+### அடுத்து முயற்சிக்கப் பரிந்துரைக்கப்படும் வார்ப்புருக்கள்
 
-1. **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - உங்கள் தரவுடன் அடிப்படை உரையாடல்
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - முன்னேற்றமான RAG முறைமைகள்
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - நிறுவன சில்லறை பயன்பாட்டு காட்சிகள்
+1. **[AI உரையாடலைத் தொடங்குங்கள்](https://github.com/Azure-Samples/get-started-with-ai-chat)** - உங்கள் தரவுடன் அடிப்படை உரையாடல்
+2. **[Azure Search OpenAI டெமோ](https://github.com/Azure-Samples/azure-search-openai-demo)** - மேம்பட்ட RAG முறைகள்
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - நிறுவன அளவிலான சில்லறை வணிகச் சூழல்கள்
 
 ---
 
-## 4. Workshop Challenge
+## 4. பட்டறைச் சவால்
 
-உங்கள் திறமைகளை சோதிக்க தயாரா? இச்சவால்களை முயற்சி செய்யுங்கள்:
+உங்கள் திறன்களைச் சோதிக்கத் தயாரா? இந்தச் சவால்களை முயற்சிக்கவும்:
 
-| Challenge | Description | Difficulty |
+| சவால் | விளக்கம் | சிரமம் |
 |:---|:---|:---|
-| **1. Multi-Agent Scenario** | வேறு ஒரு தொழில் (உதா., மருத்துவம், நிதி) க்காக வெளியிட்டு தனிப்பயனாக்குங்கள் | ⭐⭐ |
-| **2. Custom Knowledge Base** | உங்கள் சொந்த தரவு கோப்புகளைச் சேர்த்து தனிப்பயன் தேடல் குறியீட்டை உருவாக்கவும் | ⭐⭐⭐ |
-| **3. Production Deployment** | `azd pipeline config` பயன்படுத்தி GitHub Actions மூலம் CI/CD ஐ அமைக்கவும் | ⭐⭐⭐⭐ |
+| **1. பல முகவர் சூழல்** | வேறொரு துறைக்காகப் பயன்படுத்தி, தனிப்பயனாக்குங்கள் (எ.கா., சுகாதாரம், நிதி) | ⭐⭐ |
+| **2. தனிப்பயன் அறிவுத் தளம்** | உங்கள் சொந்தத் தரவுக் கோப்புகளைச் சேர்த்து, தனிப்பயன் தேடல் குறியீட்டை உருவாக்குங்கள் | ⭐⭐⭐ |
+| **3. தயாரிப்பு வெளியீடு** | CI-ஐ அமைக்கவும்/பயன்படுத்தி GitHub Actions மூலம் CD `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Share Your Feedback
+## 5. உங்கள் கருத்தைப் பகிருங்கள்
 
-உங்கள் கருத்து இந்த பட்டறையை மேம்படுத்த உதவும்!
+இந்தப் பட்டறையை மேம்படுத்த உங்கள் கருத்துகள் உதவுகின்றன!
 
-- **GitHub Issues**: [Post feedback](https://github.com/microsoft/azd-for-beginners/issues) - `Workshop` என்ற குறிச்சொல்லுடன் குறியிடவும்
-- **Discord**: சேர [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - `#get-help` இல் பதிவு செய்யவும்
-- **Contributions**: பட்டறையை மேம்படுத்த pull requests சமர்ப்பிப்பதன் மூலம் உதவுங்கள்!
+- **GitHub சிக்கல்கள்**: [கருத்தைப் பதிவிடுங்கள்](https://github.com/microsoft/azd-for-beginners/issues) - இதைக் குறிச்சொல்லிடுங்கள் `Workshop`
+- **Discord**: இணையுங்கள் [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - இதில் பதிவிடுங்கள் `#get-help`
+- **பங்களிப்புகள்**: புல் கோரிக்கைகளைச் சமர்ப்பித்து, பட்டறையை மேம்படுத்த உதவுங்கள்!
 
 ---
 
 ## நன்றி! 🎉
 
-AZD for AI Developers பட்டறையை முடித்ததற்கு நன்றி. இந்த அனுபவம் உங்களுக்கு Azure இல் AI பயன்பாடுகளை உருவாக்கி வெளியிட தேவையான திறன்கள் மற்றும் நம்பிக்கையை வழங்கியிருக்குமென நம்புகிறோம்.
+AZD for AI Developers பட்டறையை நிறைவு செய்ததற்கு நன்றி. இந்த அனுபவம், Azure-இல் AI பயன்பாடுகளை உருவாக்கி வெளியிடுவதற்கான திறன்களையும் நம்பிக்கையையும் உங்களுக்கு அளித்திருக்கும் என்று நம்புகிறோம்.
 
-**தொடர்ந்து உருவாக்குங்கள், தொடர்ந்தும் கற்றுக்கொள்ளுங்கள், Azure AI டெவலப்பர் சமுதாயத்திற்கு வரவேற்பு!**
+**உருவாக்கிக்கொண்டே இருங்கள், கற்றுக்கொண்டே இருங்கள்; Azure AI உருவாக்குநர் சமூகத்திற்கு உங்களை வரவேற்கிறோம்!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Course Home** | [AZD For Beginners](../../README.md) |
-| **📖 Documentation** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI Templates** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
-| **💬 Community** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **📚 பாடநெறி முகப்புப் பக்கம்** | [தொடக்கநிலையாளர்களுக்கான AZD](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 ஆவணங்கள்** | [Azure Developer CLI ஆவணங்கள்](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ AI வார்ப்புருக்கள்** | [Microsoft Foundry வார்ப்புருக்கள்](https://ai.azure.com/templates) |
+| **💬 சமூகம்** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-மறுப்பு அறிவிப்பு:
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவையான [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயன்றாலும், தானியங்கி மொழிபெயர்ப்புகளில் தவறுகள் அல்லது不சரியான தகவல்கள் இருக்கக்கூடாது என்பதை தயவுசெய்து அவகாசிக்கவும். அதன் தாய்மொழியில் இருக்கும் அசல் ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு தொழில்முறை மனித மொழிபெயர்ப்பை பரிந்துரைக்கிறோம். இந்த மொழிபெயர்ப்பை பயன்படுத்துவதால் ஏற்பட்ட எந்தவொரு தவறான புரிதலும் அல்லது தவறான விளக்கங்களுக்கும் நாங்கள் பொறுப்பேற்கமாட்டோம்.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

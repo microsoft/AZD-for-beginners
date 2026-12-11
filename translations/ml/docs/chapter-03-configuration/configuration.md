@@ -1,118 +1,118 @@
 # കോൺഫിഗറേഷൻ ഗൈഡ്
 
-**അദ്ധ്യായ നാവിഗേഷൻ:**
-- **📚 കോഴ്‌സ് ഹോം**: [AZD For Beginners](../../README.md)
-- **📖 നിലവിലെ അദ്ധ്യായം**: അദ്ധ്യായം 3 - കോൺഫിഗറേഷൻ & ആuthതന്റിക്കേഷൻ
-- **⬅️ മുമ്പത്തെത്**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](first-project.md)
-- **➡️ അടുത്തത്**: [ഡിപ്പ്ലോയ്മെന്റ് ഗൈഡ്](../chapter-04-infrastructure/deployment-guide.md)
-- **🚀 അടുത്ത അദ്ധ്യായം**: [അദ്ധ്യായം 4: ഇൻഫ്രാസ്ട്രക്ചർ എസ് കോഡ്](../chapter-04-infrastructure/deployment-guide.md)
+**അധ്യായ നാവിഗേഷൻ:**
+- **📚 കോഴ്‌സിന്റെ ഹോം പേജ്**: [തുടക്കക്കാർക്കുള്ള AZD](../../README.md)
+- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 3 - കോൺഫിഗറേഷനും പ്രാമാണീകരണവും
+- **⬅️ മുമ്പത്തേത്**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](../chapter-01-foundation/first-project.md)
+- **➡️ അടുത്തത്**: [വിന്യാസ ഗൈഡ്](../chapter-04-infrastructure/deployment-guide.md)
+- **🚀 അടുത്ത അധ്യായം**: [അധ്യായം 4: കോഡായി ഇൻഫ്രാസ്ട്രക്ചർ](../chapter-04-infrastructure/deployment-guide.md)
 
-## പരിചയം
+## ആമുഖം
 
-ഇത് ആഴത്തിൽ കവർ ചെയ്യുന്ന ഗൈഡ് Azure Developer CLI സെറ്റപ്പിനുള്ള എല്ലാ ഘടകങ്ങളും ഉൾക്കൊള്ളുന്നു, അനുയോജ്യമായ വികസനവും ഡിപ്പ്ലോയ്മെന്റും നടത്താനുള്ളതായും. കോൺഫിഗറേഷൻ തരം, പരിസ്ഥിതി മാനേജ്മെന്റ്, ആuthതന്റിക്കേഷൻ ചിട്ടികൾ, സുരക്ഷിതവും കാര്യക്ഷമവുമായ Azure ഡിപ്പ്ലോയ്മെന്റുകൾക്ക് ഉള്ള ഏറ്റവും പുതിയ കോൺഫിഗറേഷൻ പാറ്റേണുകൾ നിങ്ങള്‍ക്ക് മനസ്സിലാക്കാം.
+> പരിശോധിച്ചത് `azd 1.37.2` (നവംബർ 2026). Bash കമാൻഡുകൾക്ക് പ്രാരംഭീകരിച്ച azd പ്രോജക്റ്റ് ഉണ്ടെന്ന് കരുതുന്നു. പൂർണ്ണ ഫയലായി വ്യക്തമായി വിവരിച്ചിട്ടില്ലെങ്കിൽ, YAML/Bicep സ്നിപ്പെറ്റുകൾ അനുയോജ്യമായ പ്രോജക്റ്റ് ഫയലുകളിൽ ലയിപ്പിക്കാനുള്ള ഭാഗങ്ങളാണ്; സ്വതന്ത്രമായി പ്രവർത്തിപ്പിക്കാവുന്ന പ്രോജക്റ്റുകളല്ല.
 
-## പഠനലക്ഷ്യങ്ങൾ
+മികച്ച വികസന-വിന്യാസ പ്രവർത്തനരീതികൾക്കായി Azure Developer CLI കോൺഫിഗർ ചെയ്യുന്നതിന്റെ എല്ലാ വശങ്ങളും ഈ സമഗ്ര ഗൈഡ് ഉൾക്കൊള്ളുന്നു. കോൺഫിഗറേഷൻ ശ്രേണി, പരിസ്ഥിതി മാനേജ്മെന്റ്, പ്രാമാണീകരണ രീതികൾ, കാര്യക്ഷമവും സുരക്ഷിതവുമായ Azure വിന്യാസങ്ങൾ സാധ്യമാക്കുന്ന വിപുലമായ കോൺഫിഗറേഷൻ മാതൃകകൾ എന്നിവയെക്കുറിച്ച് നിങ്ങൾ പഠിക്കും.
 
-ഈ പാഠം അവസാനിക്കുമ്പോൾ നിങ്ങൾക്ക് സാധിക്കും:
-- azd കോൺഫിഗറേഷൻ തരം ആധിക്യം എങ്ങനെ ഉണ്ടെന്ന് മനസ്സിലാക്കുക
-- ഗ്ലോബലും പ്രോജക്റ്റ് സ്‌പെസിഫിക് സജ്ജീകരണങ്ങളും ഫലപ്രദമായ രീതിയിൽ ക്രമീകരിക്കുക
-- വ്യത്യസ്ത കോൺഫിഗറേഷനുകളുള്ള ബഹുവിവര പരിസ്ഥിതികൾ നടത്തിപ്പ് ചെയ്യുക
-- സുരക്ഷിതമായ ആuthതന്റിക്കേഷൻ & ഓതോറൈസേഷൻ പാറ്റേണുകൾ നടപ്പാക്കുക
-- സങ്കീർണ്ണ സാഹചര്യങ്ങൾക്കുള്ള ആധികമായ കോൺഫിഗറേഷൻ മാതൃകകൾ മനസ്സിലാക്കുക
+## പഠന ലക്ഷ്യങ്ങൾ
 
-## പഠനഫലം
+ഈ പാഠത്തിന്റെ അവസാനത്തോടെ, നിങ്ങൾക്ക് ഇവ ചെയ്യാനാകും:
+- azd കോൺഫിഗറേഷൻ ശ്രേണി കൈകാര്യം ചെയ്യുകയും ക്രമീകരണങ്ങൾക്ക് മുൻഗണന നൽകുന്ന രീതി മനസ്സിലാക്കുകയും ചെയ്യുക
+- ഗ്ലോബൽ, പ്രോജക്റ്റ്-നിർദ്ദിഷ്ട ക്രമീകരണങ്ങൾ ഫലപ്രദമായി കോൺഫിഗർ ചെയ്യുക
+- വ്യത്യസ്ത കോൺഫിഗറേഷനുകളുള്ള ഒന്നിലധികം പരിസ്ഥിതികൾ കൈകാര്യം ചെയ്യുക
+- സുരക്ഷിതമായ പ്രാമാണീകരണ-അധികാരവൽക്കരണ രീതികൾ നടപ്പിലാക്കുക
+- സങ്കീർണ്ണ സാഹചര്യങ്ങൾക്കായുള്ള വിപുലമായ കോൺഫിഗറേഷൻ മാതൃകകൾ മനസ്സിലാക്കുക
 
-ഈ പാഠം പൂർത്തിയാക്കിയ ശേഷം നിങ്ങൾക്ക് സാധിക്കും:
-- വികസന പ്രവാഹങ്ങൾക്കായി azd ക്കായി പ്രവർത്തനം അനുയോജ്യമായ രീതിയിൽ കോൺഫിഗർ ചെയ്യുക
-- പലമായ ഡിപ്പ്ലോയ്മെന്റ് പരിസ്ഥിതികൾ സജ്ജമാക്കുകയും നിയന്ത്രിക്കണമെന്നും
-- സുരക്ഷിത കോൺഫിഗറേഷൻ മാനേജ്മെന്റ് പ്രവൃത്തികൾ നടപ്പാക്കുക
-- കോൺഫിഗറേഷൻ സംബന്ധമായ പ്രശ്നങ്ങൾ പരിഹരിക്കുക
-- പ്രത്യേക സംഘടന ആവശ്യങ്ങൾക്കായി azd പ്രവർത്തനം അസാധാരണമാക്കുക
+## പഠന ഫലങ്ങൾ
 
-ഈ ആഴത്തിലുള്ള ഗൈഡ് Azure Developer CLI സെറ്റപ്പിന്റെ എല്ലാഭാഗങ്ങളും ഉൾക്കൊള്ളുന്നു.
+ഈ പാഠം പൂർത്തിയാക്കിയ ശേഷം, നിങ്ങൾക്ക് ഇവ ചെയ്യാനാകും:
+- മികച്ച വികസന പ്രവർത്തനരീതികൾക്കായി azd കോൺഫിഗർ ചെയ്യുക
+- ഒന്നിലധികം വിന്യാസ പരിസ്ഥിതികൾ സജ്ജീകരിക്കുകയും കൈകാര്യം ചെയ്യുകയും ചെയ്യുക
+- സുരക്ഷിതമായ കോൺഫിഗറേഷൻ മാനേജ്മെന്റ് രീതികൾ നടപ്പിലാക്കുക
+- കോൺഫിഗറേഷനുമായി ബന്ധപ്പെട്ട പ്രശ്നങ്ങൾ പരിഹരിക്കുക
+- പ്രത്യേക സംഘടനാ ആവശ്യങ്ങൾക്കായി azd-ന്റെ പ്രവർത്തനം ഇഷ്ടാനുസൃതമാക്കുക
 
-## azd പ്രോജക്റ്റിലെ AI ഏജന്റുകൾ മനസിലാക്കുക
+മികച്ച വികസന-വിന്യാസ പ്രവർത്തനരീതികൾക്കായി Azure Developer CLI കോൺഫിഗർ ചെയ്യുന്നതിന്റെ എല്ലാ വശങ്ങളും ഈ സമഗ്ര ഗൈഡ് ഉൾക്കൊള്ളുന്നു.
 
-AI ഏജന്റുകളെ പരിചയമില്ലാത്തവർക്ക്, azd ലോകത്ത് അവയെ ധരിപ്പിക്കാൻ ലളിതമായ ഒരു മാർഗ്ഗം ഇവിടെ.
+## ഒരു azd പ്രോജക്റ്റിലെ AI ഏജന്റുകളെ മനസ്സിലാക്കുക
 
-### ഏജന്റ് എന്നതു എന്ത്?
+AI ഏജന്റുകൾ പുതിയതാണെങ്കിൽ, azd ലോകത്തിലെ അവയെക്കുറിച്ച് ചിന്തിക്കാനുള്ള ഒരു ലളിതമായ രീതി ഇതാ.
 
-ഒരു ഏജന്റ് എന്നാൽ ഒരു സോഫ്റ്റ്വെയർ ഘടകമാണ്, അത് ഒരു അഭ്യർത്ഥന സ്വീകരിച്ച് അതിനെക്കുറിച്ച് ചിന്തിച്ചു നടപടി എടുക്കുമെന്നാണ്—അധികം നിലയ്ക്ക് AI മോഡൽ വിളിക്കുകയോ, ഡാറ്റ പരിശോധിക്കുകയോ, മറ്റ് സേവനങ്ങൾ അനുയോജ്യപ്പെടുത്തുകയോ ചെയ്യുന്നു. ഒരു azd പ്രോജക്റ്റിൽ ഏജന്റ് നിങ്ങളുടെ വെബ് ഫ്രണ്ട്‌എൻഡ് അല്ലെങ്കിൽ API ബാക്ക്‌എൻഡിന്റെ കൂടെ മറ്റൊരു **സേവനമാണ്**.
+### ഏജന്റ് എന്നാൽ എന്താണ്?
 
-### azd പ്രോജക്റ്റിന്റെ ഘടനയിലെ ഏജന്റുകളുടെ സ്ഥാനം
+ഒരു അഭ്യർത്ഥന സ്വീകരിക്കാനും അതിനെക്കുറിച്ച് യുക്തിപൂർവം ചിന്തിക്കാനും പ്രവർത്തനങ്ങൾ നടത്താനും കഴിയുന്ന ഒരു സോഫ്റ്റ്‌വെയറാണ് ഏജന്റ്—പലപ്പോഴും AI മോഡലിനെ വിളിച്ചോ, ഡാറ്റ തിരഞ്ഞെടുത്തോ, മറ്റ് സേവനങ്ങൾ പ്രവർത്തിപ്പിച്ചോ. ഒരു azd പ്രോജക്റ്റിൽ, ഏജന്റ് മറ്റൊരു **സേവനം** മാത്രമാണ്; നിങ്ങളുടെ വെബ് ഫ്രണ്ട്‌എൻഡിനോ API ബാക്ക്‌എൻഡിനോ ഒപ്പമുള്ളത്.
 
-azd പ്രോജക്റ്റ് മൂന്ന് ലെയർസിൽ നിന്നാണ് നിർമ്മിച്ചിരിക്കുന്നത്: **ഇൻഫ്രാസ്ട്രക്ചർ**, **കോഡ്**, **കോൺഫിഗറേഷൻ**. ഏജന്റുകൾ ഈ ലെയറുകളിലേക്ക് മറ്റെങ്ങനെ സേവനങ്ങൾ ചെയ്യാൻ മുൻഗണന നൽകുന്നു:
+### azd പ്രോജക്റ്റ് ഘടനയിൽ ഏജന്റുകൾ എങ്ങനെ ഉൾപ്പെടുന്നു
 
-| ലെയർ | സാധാരണ ആപ്പ് വഴി ചെയ്യുന്നത് | ഏജന്റിന് ചെയ്യുന്നത് |
-|-------|----------------------------|--------------------|
-| **ഇൻഫ്രാസ്ട്രക്ചർ** (`infra/`) | വെബ് ആപ്പ്, ഡാറ്റാബേസ് ഒരുക്കുന്നു | AI മോഡൽ എൻഡ്‌പോയിന്റ്, സർച്ച് ഇൻഡക്സ്, ഏജന്റ് ഹോസ്റ്റ് ഒരുക്കുന്നു |
-| **കോഡ്** (`src/`) | ഫ്രണ്ട്‌എൻഡ്, API സോഴ്സ് കോഡ് ഉൾക്കൊള്ളുന്നു | ഏജന്റ് ലജിക്, പ്രോമ്പ്റ്റ് നിർവചനങ്ങൾ ഉൾക്കൊള്ളുന്നു |
-| **കോൺഫിഗറേഷൻ** (`azure.yaml`) | സേവനങ്ങൾ, അവയുടെ ഹോസ്റ്റിംഗ് ലക്ഷ്യങ്ങൾ ചൂണ്ടുന്നു | ഏജന്റ് സേവനമായി ഉൾപ്പെടുത്തി അതിന്റെ കോഡും ഹോസ്റ്റും കാണിക്കുന്നു |
+ഒരു azd പ്രോജക്റ്റ് മൂന്ന് പാളികളാൽ നിർമ്മിതമാണ്: **ഇൻഫ്രാസ്ട്രക്ചർ**, **കോഡ്**, കൂടാതെ **കോൺഫിഗറേഷൻ**. മറ്റേതൊരു സേവനവും ചെയ്യുന്നതുപോലെ ഏജന്റുകളും ഈ പാളികളിൽ ഉൾപ്പെടുന്നു:
 
-### `azure.yaml` ന്റെ പങ്ക്
+| പാളി | ഒരു പരമ്പരാഗത ആപ്പിനുള്ള പങ്ക് | ഒരു ഏജന്റിനുള്ള പങ്ക് |
+|-------|-------------------------------------|---------------------------|
+| **ഇൻഫ്രാസ്ട്രക്ചർ** (`infra/`) | ഒരു വെബ് ആപ്പും ഡാറ്റാബേസും ഒരുക്കുന്നു | ഒരു AI മോഡൽ എൻഡ്‌പോയിന്റ്, തിരയൽ ഇൻഡക്സ്, അല്ലെങ്കിൽ ഏജന്റ് ഹോസ്റ്റ് ഒരുക്കുന്നു |
+| **കോഡ്** (`src/`) | നിങ്ങളുടെ ഫ്രണ്ട്‌എൻഡിന്റെയും API-യുടെയും സോഴ്‌സ് കോഡ് ഉൾക്കൊള്ളുന്നു | നിങ്ങളുടെ ഏജന്റ് ലോജിക്കും പ്രോംപ്റ്റ് നിർവചനങ്ങളും ഉൾക്കൊള്ളുന്നു |
+| **കോൺഫിഗറേഷൻ** (`azure.yaml`) | നിങ്ങളുടെ സേവനങ്ങളും അവ ഹോസ്റ്റ് ചെയ്യുന്ന ലക്ഷ്യസ്ഥാനങ്ങളും പട്ടികപ്പെടുത്തുന്നു | നിങ്ങളുടെ ഏജന്റിനെ ഒരു സേവനമായി പട്ടികപ്പെടുത്തി, അതിന്റെ കോഡിലേക്കും ഹോസ്റ്റിലേക്കും ചൂണ്ടിക്കാണിക്കുന്നു |
 
-ഇപ്പോൾ വാക്യക്രമം ഓർക്കേണ്ട ആവശ്യമില്ല. ആശയപരമായി, `azure.yaml` എന്നത് azd-യ്ക്ക് നിങ്ങളുടെ ആപ്ലിക്കേഷന്റെ സേവനങ്ങൾ എങ്ങിനെയാണ്, അവയുടെ കോഡ് എവിടെയാണെന്ന് പറയുന്ന ഫയൽ.
+### ഇതിന്റെ പങ്ക് `azure.yaml`
 
-നിങ്ങളുടെ പ്രോജക്റ്റിൽ AI ഏജന്റ് ഉൾപെടുത്തിയാൽ, `azure.yaml` ആ ഏജെന്റിനെ സേവനങ്ങളിലൊരാൾ ആയി മാത്രമേ ലിസ്റ്റ് ചെയ്യൂ. azd തുടർന്നു അനുയോജ്യമായ ഇൻഫ്രാസ്ട്രക്ചർ (ഉദാ: Microsoft Foundry Models എൻഡ്‌പോയിന്റ് അല്ലെങ്കിൽ ഏജന്റ് ഹോസ്റ്റ് ചെയ്യാനുള്ള കോൺടൈനർ ആപ്) ഒരുക്കാനും നിങ്ങളുടെ ഏജന്റ് കോഡ് ഡിപ്പ്ലോയ്മെന്റ് ചെയ്യാനും അറിയും—ഇതാണ് വെബ് ആപ്പോ API ആപ്പോ തിരുവനന്തപുരം പോലെ പ്രവർത്തിക്കുന്നത്.
+ഇപ്പോൾ സിന്റാക്സ് മനഃപാഠമാക്കേണ്ടതില്ല. ആശയപരമായി, `azure.yaml` azd-നോട് ഇങ്ങനെ പറയുന്ന ഫയലാണ്: *"എന്റെ ആപ്ലിക്കേഷൻ നിർമ്മിക്കുന്ന സേവനങ്ങൾ ഇവയാണ്; അവയുടെ കോഡ് എവിടെ കണ്ടെത്താമെന്നും ഇതാ."*
 
-ഇത് പുതിയ ഒന്നും പഠിക്കേണ്ടതില്ല എന്നു അർത്ഥം. നിങ്ങൾ azd ഒരു വെബ് സേവനം എങ്ങനെ കൈകാര്യം ചെയ്യുന്നത് മനസ്സിലാക്കുകയാണെങ്കിൽ, അതുപോലെ ഏജന്റ് മാനേജ്മെന്റും ചെയ്യുക.
+നിങ്ങളുടെ പ്രോജക്റ്റിൽ ഒരു AI ഏജന്റ് ഉൾപ്പെടുമ്പോൾ, `azure.yaml` ആ ഏജന്റിനെ സേവനങ്ങളിൽ ഒന്നായി പട്ടികപ്പെടുത്തുക മാത്രമാണ് ചെയ്യുന്നത്. തുടർന്ന്, ഏജന്റിനെ ഹോസ്റ്റ് ചെയ്യാൻ (ഒരു Microsoft Foundry Models എൻഡ്‌പോയിന്റ് അല്ലെങ്കിൽ Container App പോലുള്ള അനുയോജ്യമായ ഇൻഫ്രാസ്ട്രക്ചർ ഒരുക്കണമെന്ന് azd-ന് മനസ്സിലാകും) കൂടാതെ, ഒരു വെബ് ആപ്പിനോ API-ക്കോ ചെയ്യുന്നതുപോലെ നിങ്ങളുടെ ഏജന്റ് കോഡ് വിന്യസിക്കുകയും ചെയ്യും.
 
-## കോൺഫിഗറേഷൻ ശൃംഖല (Hierarchy)
+അതായത്, അടിസ്ഥാനപരമായി പുതുതായി ഒന്നും പഠിക്കേണ്ടതില്ല. ഒരു വെബ് സേവനം azd എങ്ങനെ കൈകാര്യം ചെയ്യുന്നു എന്ന് നിങ്ങൾക്കറിയാമെങ്കിൽ, ഏജന്റിനെ അത് എങ്ങനെ കൈകാര്യം ചെയ്യുന്നു എന്നും നിങ്ങൾക്കറിയാം.
 
-azd ഒരു പാളിയായ കോൺഫിഗറേഷൻ സിസ്റ്റം ഉപയോഗിക്കുന്നു:
-1. **കമാൻഡ്-ലൈൻ ഫ്ലാഗുകൾ** (അത്യുദ്ധമ)
-2. **പരിസ്ഥിതി വേരിയബിളുകൾ**
-3. **ലോക്കൽ പ്രോജക്റ്റ് കോൺഫിഗറേഷൻ** (`.azd/config.json`)
-4. **ഗ്ലോബൽ ഉപയോക്തൃ കോൺഫിഗറേഷൻ** (`~/.azd/config.json`)
-5. **ഡീഫോൾട്ട് മൂല്യങ്ങൾ** (കുറഞ്ഞ പ്രാധാന്യം)
+## കോൺഫിഗറേഷൻ ശ്രേണി
+
+azd-ന് വ്യത്യസ്ത കോൺഫിഗറേഷൻ ഇടങ്ങളുണ്ട്; എല്ലാത്തിനുമുള്ള ഒരൊറ്റ ഓവർലേ ഇല്ല:
+- **ഗ്ലോബൽ ഉപയോക്തൃ മുൻഗണനകൾ**: `~/.azd/config.json`, കൈകാര്യം ചെയ്യുന്നത് `azd config`.
+- **പ്രോജക്റ്റ് നിർവചനം**: `azure.yaml` സേവനങ്ങൾ, ഇൻഫ്രാസ്ട്രക്ചർ, ഹുക്കുകൾ എന്നിവ നിർവചിക്കുന്നു.
+- **പ്രാദേശിക പരിസ്ഥിതി തിരഞ്ഞെടുപ്പ്**: `.azure/config.json`.
+- **ഓരോ പരിസ്ഥിതിയിലെയും മൂല്യങ്ങൾ**: `.azure/<name>/.env`, കൈകാര്യം ചെയ്യുന്നത് `azd env`; അധിക ക്രമീകരണങ്ങൾ ആ പരിസ്ഥിതിയുടെ `config.json`.
+- **ഫ്ലാഗുകളും പ്രോസസ് വേരിയബിളുകളും**: ഒരു നിർദ്ദിഷ്ട കമാൻഡ് പിന്തുണയ്ക്കുന്ന ക്രമീകരണങ്ങളെ മാത്രം മറികടക്കുന്നു/പ്രൊവൈഡർ.
+
+ഒരു സാധാരണ `azd env set` മൂല്യം സ്വയം ഇൻഫ്രാസ്ട്രക്ചർ പാരാമീറ്ററോ വിന്യസിച്ച ആപ്ലിക്കേഷൻ ക്രമീകരണമോ ആകില്ല. പാരാമീറ്റർ ഫയലിലോ പിന്തുണയ്ക്കുന്ന സേവന കോൺഫിഗറേഷനിലോ ഹുക്കിലോ അത് വ്യക്തമായി പരാമർശിക്കുക.
 
 ## ഗ്ലോബൽ കോൺഫിഗറേഷൻ
 
-### ഗ്ലോബൽ ഡീഫോൾട്ടുകൾ സജ്ജീകരിക്കൽ
+### ഗ്ലോബൽ ഡിഫോൾട്ടുകൾ സജ്ജീകരിക്കൽ
 ```bash
-# ഡിഫോൾട്ട് സബ്സ്ക്രിപ്ഷൻ സജ്ജമാക്കുക
+# Set default subscription
 azd config set defaults.subscription "12345678-1234-1234-1234-123456789abc"
 
-# ഡിഫോൾട്ട് സ്ഥലവും സജ്ജമാക്കുക
+# Set default location
 azd config set defaults.location "eastus2"
 
-# ഡിഫോൾട്ട് റിസോഴ്‌സ് ഗ്രൂപ്പ് നാമകരണം ചട്ടം സജ്ജമാക്കുക
-azd config set defaults.resourceGroupName "rg-{env-name}-{location}"
-
-# എല്ലാ ഗ്ലോബൽ കോൺഫിഗറേഷനുകളും കാണുക
+# View all global configuration
 azd config show
 
-# ഒരു കോൺഫിഗറേഷൻ നീക്കം ചെയ്യുക
+# Remove a configuration
 azd config unset defaults.location
 ```
 
-### പൊതു ഗ്ലോബൽ സജ്ജീകരണങ്ങൾ
+### പൊതുവായ ഗ്ലോബൽ ക്രമീകരണങ്ങൾ
 ```bash
-# വികസന മുൻഗണനകൾ
-azd config set alpha.enable true                    # ആൽഫ ഫീച്ചറുകൾ സജീവമാക്കുക
-azd config set telemetry.enabled false             # ടെലിമെട്രി അപ്രാപ്തമാക്കുക
-azd config set output.format json                  # ഔട്ട്പുട്ട് ഫോർമാറ്റ് സജ്ജമാക്കുക
+# Discover supported settings instead of inventing configuration keys
+azd config options
+azd config list-alpha
 
-# സുരക്ഷാ ക്രമീകരണങ്ങൾ
-azd config set auth.useAzureCliCredential true     # പ്രാമാണീകരണത്തിനായി Azure CLI ഉപയോഗിക്കുക
-azd config set tls.insecure false                  # TLS പരിശോധനം ബാധകമാക്കുക
+# Explicit opt-in only: use Azure CLI credentials rather than azd's default login
+azd config set auth.useAzCliAuth true
+# Restore azd's default credential behavior
+azd config unset auth.useAzCliAuth
 
-# പ്രകടനം മെച്ചപ്പെടുത്തൽ
-azd config set provision.parallelism 5             # സമാന്തര റിസോഴ്‌സ് സൃഷ്ടി
-azd config set deploy.timeout 30m                  # വിന്യാസ കാലഹരണता
+# Use per-command flags for supported behavior
+azd show --output json
+azd deploy --timeout 1800   # seconds; stops waiting, not the Azure-side deployment
 ```
 
 ## 🏗️ പ്രോജക്റ്റ് കോൺഫിഗറേഷൻ
 
 ### azure.yaml ഘടന
-`azure.yaml` ഫയൽ നിങ്ങളുടെ azd പ്രോജക്റ്റിന്റെ ഹൃദയമാണ്:
+നിങ്ങളുടെ azd പ്രോജക്റ്റിന്റെ കേന്ദ്രമാണ് `azure.yaml` ഫയൽ:
 
 ```yaml
 # Minimum configuration
 name: my-awesome-app
 metadata:
   template: my-template@1.0.0
-  templateBranch: main
 
 # Service definitions
 services:
@@ -129,21 +129,13 @@ services:
     language: python
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-    
-  # Database service
-  database:
-    project: ./src/db
-    host: postgres
+      context: .
+      path: Dockerfile
     
 # Infrastructure configuration
 infra:
   provider: bicep                   # Infrastructure provider
   path: ./infra                    # Infrastructure code location
-  parameters:
-    environmentName: ${AZURE_ENV_NAME}
-    location: ${AZURE_LOCATION}
 
 # Deployment hooks
 hooks:
@@ -181,9 +173,11 @@ pipeline:
     - AZURE_CLIENT_SECRET
 ```
 
-### സേവന കോൺഫിഗറേഷൻ ഓപ്ഷനുകൾ
+ഇത് ഒരു **പ്രോജക്റ്റ് നിർവചനത്തിന്റെ ഉദാഹരണമാണ്**, നൽകിയിരിക്കുന്ന സ്റ്റാർട്ടർ അല്ല. ഇത് പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് പരാമർശിച്ച സോഴ്‌സ് ഡയറക്ടറികളും ഹുക്ക് സ്ക്രിപ്റ്റുകളും പാക്കേജ് സ്ക്രിപ്റ്റുകളും അനുയോജ്യമായ `infra/main.bicep`/`main.parameters.json` ഫയലുകളും സൃഷ്ടിക്കുക. ഡാറ്റാബേസുകൾ ഇൻഫ്രാസ്ട്രക്ചറിലാണ് ഉൾപ്പെടേണ്ടത്; `postgres` ഒരു അന്തർനിർമ്മിത സേവന ഹോസ്റ്റ് അല്ല. ഇൻഫ്രാസ്ട്രക്ചർ പാരാമീറ്ററുകൾ പ്രൊവൈഡറിന്റെ പാരാമീറ്റർ ഫയലിലാണ് നൽകേണ്ടത്, `infra.parameters`.
 
-#### ഹോസ്റ്റ് തരം
+### അല്ല.
+
+#### ഹോസ്റ്റ് തരങ്ങൾ
 ```yaml
 services:
   web-static:
@@ -202,46 +196,53 @@ services:
     host: springapp             # Azure Spring Apps
 ```
 
-#### ലാംഗ്വേജ്-സ്പെസിഫിക് സജ്ജീകരണങ്ങൾ
+#### ഭാഷാ-നിർദ്ദിഷ്ട ബിൽഡ് ഹുക്കുകൾ
+
+താഴെക്കൊടുത്തിരിക്കുന്ന സേവന ഭാഗങ്ങൾ ഹുക്കുകൾ ഉദാഹരിക്കുന്നു; ഓരോ സേവനത്തിന്റെയും യഥാർത്ഥ `project` യും `host`. `buildCommand` യും ചേർത്ത് അവ ലയിപ്പിക്കുക; `startCommand` പൊതുവായ azd സേവന പ്രോപ്പർട്ടികളല്ല. ആപ്ലിക്കേഷനിലോ Dockerfile-ലോ ഹോസ്റ്റ് ഇൻഫ്രാസ്ട്രക്ചറിലോ സ്റ്റാർട്ടപ്പ് കോൺഫിഗർ ചെയ്യുക.
+
 ```yaml
 services:
   node-app:
+    project: ./src/node
+    host: appservice
     language: js
-    buildCommand: npm run build
-    startCommand: npm start
+    hooks:
+      prepackage:
+        shell: sh
+        run: npm run build
     
   python-app:
+    project: ./src/python
+    host: appservice
     language: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
     
   dotnet-app:
+    project: ./src/dotnet
+    host: appservice
     language: csharp
-    buildCommand: dotnet build
-    startCommand: dotnet run
     
   java-app:
+    project: ./src/java
+    host: appservice
     language: java
-    buildCommand: mvn clean package
-    startCommand: java -jar target/app.jar
 ```
 
 ## 🌟 പരിസ്ഥിതി മാനേജ്മെന്റ്
 
-### പരിസ്ഥിതി സൃഷ്ടിക്കൽ
+### പരിസ്ഥിതികൾ സൃഷ്ടിക്കൽ
 ```bash
-# പുതിയ ഒരു എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക
+# Create a new environment
 azd env new development
 
-# പ്രത്യേക സ്ഥലം ഉപയോഗിച്ച് സൃഷ്ടിക്കുക
+# Create with specific location
 azd env new staging --location "westus2"
 
-# ടെംപ്ലേറ്റിൽ നിന്നാണ് സൃഷ്ടിക്കുക
+# Create from template
 azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### പരിസ്ഥിതി കോൺഫിഗറേഷൻ
-ഓരു പരിസ്ഥിതിക്ക് തന്നെ അതിന്റെ കോൺഫിഗറേഷൻ `.azure/<env-name>/config.json`ൽ ഉണ്ട്:
+പ്രധാന പരിസ്ഥിതി മൂല്യങ്ങൾ ഇവിടെ സൂക്ഷിക്കുന്നു `.azure/<env-name>/.env`, ഇതിൽ ഉൾപ്പെടുന്നവ `AZURE_ENV_NAME`, `AZURE_SUBSCRIPTION_ID`, കൂടാതെ `AZURE_LOCATION`. അധിക പരിസ്ഥിതി JSON ക്രമീകരണങ്ങൾക്ക് `azd env config get/set` ഉപയോഗിക്കുക. താഴെക്കൊടുത്തിരിക്കുന്ന JSON ഒരു **ആപ്ലിക്കേഷന്റെ ആശയപരമായ അവസ്ഥയാണ്**, azd കോൺഫിഗറേഷൻ സ്കീമയല്ല; ഇത് azd-യുടെ ഫയലുകളിലേക്ക് പകർത്തരുത്:
 
 ```json
 {
@@ -264,129 +265,133 @@ azd env new production --subscription "prod-sub-id" --location "eastus"
 ```
 
 ### പരിസ്ഥിതി വേരിയബിളുകൾ
+
+**പ്ലെയിൻടെക്സ്റ്റ് പ്രദർശനത്തിനായി മാത്രം.** സാധാരണ `azd env set` മൂല്യങ്ങൾ `.azure/<name>/.env` ലേക്ക് എഴുതപ്പെടുകയും റീഡ് കമാൻഡുകൾ വഴി പ്രിന്റ് ചെയ്യപ്പെടുകയും ചെയ്യാം. ഉദാഹരണത്തിലെ API കീ യഥാർത്ഥ ക്രെഡൻഷ്യലായി ഉപയോഗിക്കരുത്. രഹസ്യങ്ങൾക്കായി `azd env set-secret` ഉം വ്യക്തമായ റൺടൈം വയറിംഗും ഉപയോഗിക്കുക.
+
 ```bash
-# പരിസ്ഥിതി-നിർദിഷ്ട വേരിയബിളുകൾ സജ്ജമാക്കുക
+# Set environment-specific variables
 azd env set DATABASE_URL "postgresql://user:pass@host:5432/db"
 azd env set API_KEY "secret-api-key"
 azd env set DEBUG "true"
 
-# പരിസ്ഥിതി വേരിയബിളുകൾ കാണുക
+# View environment variables
 azd env get-values
 
-# പ്രതീക്ഷിച്ച ഔട്ട്‌പുട്ട്:
+# Expected output:
 # DATABASE_URL=postgresql://user:pass@host:5432/db
 # API_KEY=secret-api-key
 # DEBUG=true
 
-# പരിസ്ഥിതി വേരിയബിള്‍ നീക്കം ചെയ്യുക
+# Remove environment variable
 azd env unset DEBUG
 
-# നീക്കം ചെയ്യലിന്റെ സ്ഥിരീകരണം
+# Verify removal
 azd env get-values | grep DEBUG
-# (ഏതും റിട്ടേൺ ചെയ്യരുത്)
+# (should return nothing)
 ```
 
 ### പരിസ്ഥിതി ടെംപ്ലേറ്റുകൾ
-സമാനപരിസ്ഥിതി ക്രമീകരണത്തിന് `.azure/env.template` സൃഷ്ടിക്കുക:
+സ്ഥിരമായ സജ്ജീകരണത്തിനായി പ്രോജക്റ്റ് റൂട്ടിൽ **രഹസ്യമല്ലാത്തതും കൈകൊണ്ട് പരിപാലിക്കുന്നതുമായ** `.env.example` ഫയൽ സൃഷ്ടിക്കുക. azd സ്വയമേവ `env.template`:
 ```bash
-# ആവശ്യമായ വ്യത്യസ്ഥങ്ങളും
+# Required variables
 AZURE_SUBSCRIPTION_ID=
 AZURE_LOCATION=
 
-# അപ്ലിക്കേഷൻ ക്രമീകരണങ്ങൾ
+# Application settings
 DATABASE_NAME=
 API_BASE_URL=
 STORAGE_ACCOUNT_NAME=
 
-# ഇച്ഛാനുസൃത വികസന ക്രമീകരണങ്ങൾ
+# Optional development settings
 DEBUG=false
 LOG_LEVEL=info
 ```
 
-### ടീമിന്റെ ഇടയിൽ പരിസ്ഥിതികൾ പങ്കിടൽ
+### എന്ന പേരിലുള്ള ഫയൽ ലോഡ് ചെയ്യില്ല.
 
-ഒരു പ്രോജക്റ്റിൽ ഒരിലധികർ ചേർന്ന് പ്രവർത്തിക്കുമ്പോൾ, **റിപ്പോയിൽ എന്ത് പോവുകയെന്നാണ് തിരിഞ്ഞു, എന്ത് ലോക്കലായിരിക്കും നിലനിർത്തൽ** എന്നതിൽ ഒത്തു കൂടേണ്ടി വരും. azd ഓരോ പരിസ്ഥിതിയെയും `.azure/` ഫോൾഡറിന് താഴെ സൂക്ഷിക്കുന്നു, അതിൽ മുഴുവനും കമ്മിറ്റ് ചെയ്യരുത്.
+ഒരു ടീമിലുടനീളം പരിസ്ഥിതികൾ പങ്കിടൽ **ഒന്നിലധികം പേർ ഒരു പ്രോജക്റ്റിൽ പ്രവർത്തിക്കുമ്പോൾ,**. റെപ്പോയിൽ പങ്കിടേണ്ടതും പ്രാദേശികമായി സൂക്ഷിക്കേണ്ടതും സംബന്ധിച്ച് നിങ്ങൾ ധാരണയിലെത്തണം. ഓരോ പരിസ്ഥിതിയും azd ഒരു `.azure/` ഫോൾഡറിലാണ് സൂക്ഷിക്കുന്നത്; അതിലെ എല്ലാം കമ്മിറ്റ് ചെയ്യാൻ പാടില്ല.
 
-**`.azure/`-ൽ ഉള്ളതു:**
+**ഇതിലുള്ളത് `.azure/`:**
 
 ```
 .azure/
 ├── config.json              # which env is currently selected (local)
 └── <env-name>/
-    ├── config.json          # subscription, location, resource IDs
-    └── .env                 # environment variables (may contain secrets!)
+    ├── config.json          # additional environment settings
+    └── .env                 # subscription, location, outputs; may contain secrets!
 ```
 
-**എന്ത് gitignore ചെയ്യണം.** azd ന്റെ ഡിഫോൾട്ട് `.gitignore` ഇതിനകം `.azure/` ഒഴിവാക്കുന്നു. ആ നിലനിർത്തുക—`.env` ഫയലുകൾ രഹസ്യങ്ങൾ ഉൾക്കൊള്ളാം, റിസോഴ്സ് ഐഡികൾ അവരെ ഒപ്പം നൽകുന്ന ആളിനു മാത്രമേ ബാധകമായിരിക്കൂ. ഓരോ ടീമംഗവും അവരുടെ **സ്വന്തം** പരിസ്ഥിതി ലോക്കലായി സൃഷ്ടിക്കും:
+**Git-ൽ നിന്ന് ഒഴിവാക്കേണ്ടത്.** azd-യുടെ ഡിഫോൾട്ട് `.gitignore` ഇതിനകം ഒഴിവാക്കുന്നു `.azure/`. അതേപടി നിലനിർത്തുക— `.env` ഫയലുകളിൽ രഹസ്യങ്ങൾ ഉണ്ടാകാം; റിസോഴ്‌സ് ID-കൾ അവ ഒരുക്കിയ വ്യക്തിക്കു മാത്രമുള്ളവയാണ്. ഓരോ ടീം അംഗവും സ്വന്തം **തനത്** പരിസ്ഥിതി പ്രാദേശികമായി സൃഷ്ടിക്കുന്നു:
 
 ```bash
-# ഓരോ ഡവലപ്പറും തങ്ങളുടെ സ്വന്തം വേർതിരിച്ച പാരിതോഷികം നേടാൻ അത് ഒരിക്കൽ പ്രവർത്തിപ്പിക്കുന്നു
+# Every developer runs this once to get their own isolated environment
 azd env new dev-alice
 azd up
 ```
 
-**പരിസ്ഥിതികൾ തമ്മിൽ സ്വിച്ച് ചെയ്യൽ.** ഒട്ടേറെ പരിസ്ഥിതികൾ കൈകാര്യം ചെയ്യുന്ന ഡെവലപ്പർ കമാൻഡുകൾ പ്രവർത്തിക്കുന്നതിന് മുമ്പ് ആഹ്ലാദകരമായ പരിസ്ഥിതിയെ തിരഞ്ഞെടുക്കുന്നു:
+**പരിസ്ഥിതികൾക്കിടയിൽ മാറൽ.** ഒന്നിലധികം പരിസ്ഥിതികൾ കൈകാര്യം ചെയ്യുന്ന ഡെവലപ്പർ കമാൻഡുകൾ പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് സജീവമായത് തിരഞ്ഞെടുക്കുന്നു:
 
 ```bash
-azd env list                 # എല്ലാ പ്രാദേശിക പരിസ്ഥിതികളും ഏതാണ് ഡീഫോൾട്ട് എന്ന് കാണുക
-azd env select staging       # 'staging' പ്രവർത്തനപരമായ പരിസ്ഥിതിയായി മാറ്റുക
-azd env get-values           # നിങ്ങൾ ശരിയായ പരിസ്ഥിതിയിലേക്ക് പോയിയാണെന്ന് സ്ഥിരീകരിക്കുക
+azd env list                 # see all local environments and which is default
+azd env select staging       # make 'staging' the active environment
+azd env get-values           # confirm you're pointed at the right one
 ```
 
-**ടീമിന് രഹസ്യമല്ലാത്ത ഡീഫോൾട്ട് നൽകേണ്ടത്.** ടെംപ്ലേറ്റ് (ഉദാ: `.azure/env.template`) കമ്മിറ്റ് ചെയ്യുക, എല്ലാവർക്കും ഏത് വേരിയബിളുകൾ ക്രമീകരിക്കണമെന്ന് അറിയാനായി—പൂർത്തിയാക്കിയ മൂല്യങ്ങൾ ഒരിക്കലും കമ്മിറ്റ് ചെയ്യരുത്. പുതിയ കൂട്ടാംഗങ്ങൾ ടെംപ്ലേറ്റ് കോപ്പി ചെയ്ത് സ്വന്തം മൂല്യങ്ങൾ നൽകും.
+**ടീമിന് രഹസ്യമല്ലാത്ത ഡിഫോൾട്ടുകൾ നൽകൽ.** കമ്മിറ്റ് ചെയ്യുക `.env.example` ഒഴിവാക്കിയ `.azure/` ഡയറക്ടറിക്ക് പുറത്തുള്ളത്. പുതിയ ടീം അംഗങ്ങൾ അത് അവഗണിക്കപ്പെടുന്ന പ്രാദേശിക ഫയലിലേക്ക് പകർത്തി, മൂല്യങ്ങൾ പൂരിപ്പിച്ച്, `azd env set --file <local-file>`ഉപയോഗിച്ച് വ്യക്തമായി ഇംപോർട്ട് ചെയ്യുക. പ്രവർത്തിക്കുന്ന പരിസ്ഥിതിക്കു മുകളിൽ ശൂന്യ പ്ലേസ്‌ഹോൾഡറുകൾ ഒരിക്കലും ഇംപോർട്ട് ചെയ്യരുത്.
 
-**CI/CD യിലെ പരിസ്ഥിതികൾ.** പൈപ്പ്ലൈനുകൾ നിങ്ങളുടെ ലോക്കൽ `.azure/` ഫോൾഡർ വായിക്കില്ല. പകരം, പരിസ്ഥിതി മൂല്യങ്ങൾ പൈപ്പ്ലൈൻ വേരിയബിളുകളായി / രഹസ്യങ്ങളായി നൽകുക, azd അവ പ്രോസസ് പരിസ്ഥിതിയിൽ നിന്നും വായിക്കും:
+**CI-യിലെ പരിസ്ഥിതികൾ/CD.** പൈപ്പ്‌ലൈനുകൾ നിങ്ങളുടെ പ്രാദേശിക `.azure/` ഫോൾഡർ വായിക്കില്ല. പകരം, പരിസ്ഥിതി മൂല്യങ്ങൾ പൈപ്പ്‌ലൈൻ വേരിയബിളുകളായും/രഹസ്യങ്ങളായും നൽകുക; തുടർന്ന് azd അവ പ്രോസസ് പരിസ്ഥിതിയിൽ നിന്ന് വായിക്കും:
 
 ```bash
-# CI ൽ, azd ഇവ ആരോഗ്യവാനിൽ നിന്ന് വായിക്കുന്നു, .azure/ ഫയലിൽ നിന്ന് അല്ല.
+# In CI, azd reads these from the environment, not from .azure/
 export AZURE_ENV_NAME=production
 export AZURE_LOCATION=eastus2
-export AZURE_SUBSCRIPTION_ID=<sub-id>
+export AZURE_SUBSCRIPTION_ID="<sub-id>"
 azd provision --no-prompt
 azd deploy --no-prompt
 ```
 
-> **മുഖ്യനിയമം:** ഇൻഫ്രാസ്ട്രക്ചർ കോഡ് (`infra/`, `azure.yaml`) ഗിറ്റിൽ പങ്കിടപ്പെടുന്നു; പരിസ്ഥിതി *സ്റ്റേറ്റ് ആൻഡ് സീക്രെറ്റ്സ്* (`.azure/`) ഓരോ ഡെവലപ്പർക്കും പൈപ്പ്ലൈനിനും പ്രത്യേകമാണ്. `azd pipeline config` നിങ്ങളുടെ പൈപ്പ്ലൈൻ വേരിയബിള്‍ കൃത്യമായി ക്രമീകരിക്കും.
+> **പൊതുവായ മാർഗ്ഗനിർദ്ദേശം:** ഇൻഫ്രാസ്ട്രക്ചർ കോഡ് (`infra/`, `azure.yaml`) Git-ൽ പങ്കിടുന്നു; പരിസ്ഥിതി *അവസ്ഥയും രഹസ്യങ്ങളും* (`.azure/`) ഓരോ ഡെവലപ്പർക്കും പൈപ്പ്‌ലൈനിനും പ്രത്യേകം ആയിരിക്കും. `azd pipeline config` നിങ്ങൾക്കായി പൈപ്പ്‌ലൈൻ വേരിയബിളുകൾ സ്വയമേവ സജ്ജീകരിക്കുന്നു.
 
-## 🔐 ആuthതന്റിക്കേഷൻ കോൺഫിഗറേഷൻ
+## 🔐 പ്രാമാണീകരണ കോൺഫിഗറേഷൻ
 
-### Azure CLI ഇന്റഗ്രേഷൻ
+### Azure CLI സംയോജനം
 ```bash
-# അസ്യൂര് CLI ക്രെഡൻഷ്യലുകൾ ഉപയോഗിക്കുക (ഡീഫോൾട്ട്)
-azd config set auth.useAzureCliCredential true
+# Explicit opt-in; NOT the default
+azd config set auth.useAzCliAuth true
 
-# പ്രത്യേക ടെന്നന്റിനോടുകൂടെ ലോഗിൻ ചെയ്യുക
-az login --tenant <tenant-id>
+# Login with specific tenant
+az login --tenant "<tenant-id>"
 
-# ഡീഫോൾട്ട് സബ്സ്ക്രിപ്ഷൻ സെറ്റ് ചെയ്യുക
-az account set --subscription <subscription-id>
+# Set default subscription
+az account set --subscription "<subscription-id>"
 ```
 
-### സർവീസ് പ്രിൻസിപ്പൽ ആuthതന്റിക്കേഷൻ
-CI/CD പൈപ്പ്ലിനുകൾക്കായി:
+### സർവീസ് പ്രിൻസിപ്പൽ പ്രാമാണീകരണം
+CI/CD പൈപ്പ്‌ലൈനുകൾക്കായി:
 ```bash
-# പരിസ്ഥിതി വ്യത്യസ്തങ്ങൾ സജ്ജമാക്കുക
+# Set environment variables
 export AZURE_CLIENT_ID="your-client-id"
 export AZURE_CLIENT_SECRET="your-client-secret"
 export AZURE_TENANT_ID="your-tenant-id"
 
-# അല്ലെങ്കിൽ നേരിട്ട് ക്രമീകരിക്കുക
-azd config set auth.clientId "your-client-id"
-azd config set auth.tenantId "your-tenant-id"
+# Authenticate azd explicitly (prefer pipeline federation over a long-lived secret)
+azd auth login --client-id "$AZURE_CLIENT_ID" \
+  --client-secret "$AZURE_CLIENT_SECRET" --tenant-id "$AZURE_TENANT_ID"
 ```
 
 ### മാനേജ്ഡ് ഐഡന്റിറ്റി
-Azure ഹോസ്റ്റ് ചെയ്ത പരിസ്ഥിതികൾക്കായി:
+Azure-ൽ ഹോസ്റ്റ് ചെയ്യുന്ന പരിസ്ഥിതികൾക്കായി:
 ```bash
-# മാനേജ് ചെയ്‌ത ഐഡന്റിറ്റി പ്രാമാണീകരണം സജ്ജമാക്കുക
-azd config set auth.useMsi true
-azd config set auth.msiClientId "your-managed-identity-client-id"
+# Enable managed identity authentication
+azd auth login --managed-identity
+# Alternative: choose an identity assigned to the host by client ID
+azd auth login --managed-identity --client-id "<managed-identity-client-id>"
 ```
 
 ## 🏗️ ഇൻഫ്രാസ്ട്രക്ചർ കോൺഫിഗറേഷൻ
 
-### ബൈസിപ് പാരామീറ്ററുകൾ
-`infra/main.parameters.json` ൽ ഇൻഫ്രാസ്ട്രക്ചർ പാരാമീറ്ററുകൾ ക്രമീകരിക്കുക:
+### Bicep പാരാമീറ്ററുകൾ
+ഇൻഫ്രാസ്ട്രക്ചർ പാരാമീറ്ററുകൾ കോൺഫിഗർ ചെയ്യുക `infra/main.parameters.json`:
 ```json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
@@ -408,16 +413,17 @@ azd config set auth.msiClientId "your-managed-identity-client-id"
 }
 ```
 
-### ടെറാഫോം കോൺഫിഗറേഷൻ
-ടെറാഫോം പ്രോജക്റ്റുകൾക്കായി `infra/terraform.tfvars` ൽ ക്രമീകരിക്കുക:
-```hcl
-environment_name = "${AZURE_ENV_NAME}"
-location = "${AZURE_LOCATION}"
-app_service_sku = "B1"
-database_sku = "GP_Gen5_2"
+### Terraform കോൺഫിഗറേഷൻ
+Terraform പ്രോജക്റ്റുകൾക്കായി, azd പ്ലേസ്‌ഹോൾഡറുകൾ പകരം ചേർക്കുന്നത് `infra/main.tfvars.json`ലാണ്. ഈ പേരുകൾ പ്രഖ്യാപിച്ച Terraform ഇൻപുട്ട് വേരിയബിളുകളുമായി പൊരുത്തപ്പെടണം:
+```json
+{
+  "environment_name": "${AZURE_ENV_NAME}",
+  "location": "${AZURE_LOCATION}",
+  "app_service_sku": "B1"
+}
 ```
 
-## 🚀 ഡിപ്പ്ലോയ്മെന്റ് കോൺഫിഗറേഷൻ
+## 🚀 വിന്യാസ കോൺഫിഗറേഷൻ
 
 ### ബിൽഡ് കോൺഫിഗറേഷൻ
 ```yaml
@@ -425,77 +431,73 @@ database_sku = "GP_Gen5_2"
 services:
   web:
     project: ./src/web
+    host: appservice
     language: js
-    buildCommand: npm run build:prod
-    buildEnvironment:
-      NODE_ENV: production
-      REACT_APP_API_URL: ${API_URL}
     dist: build
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          NODE_ENV=production REACT_APP_API_URL="$API_URL" npm run build:prod
     
   api:
     project: ./src/api
+    host: appservice
     language: python
-    buildCommand: |
-      pip install -r requirements.txt
-      python -m pytest tests/
-    buildEnvironment:
-      PYTHONPATH: src
+    hooks:
+      prepackage:
+        shell: sh
+        run: |
+          set -e
+          python -m pip install -r requirements.txt
+          PYTHONPATH=src python -m pytest tests/
 ```
 
-### ഡോക്കർ കോൺഫിഗറേഷൻ
+### Docker കോൺഫിഗറേഷൻ
 ```yaml
 services:
   api:
     project: ./src/api
     host: containerapp
     docker:
-      context: ./src/api
-      dockerfile: Dockerfile
-      target: production
+      context: .
+      path: Dockerfile
       buildArgs:
-        NODE_ENV: production
-        API_VERSION: v1.0.0
+        - NODE_ENV=production
+        - API_VERSION=v1.0.0
 ```
-ഉദാഹരണ `Dockerfile`: https://github.com/Azure-Samples/deepseek-go/blob/main/azure.yaml 
+പാതകൾ സേവന പ്രോജക്റ്റിനെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്. Dockerfile അത് ഉപയോഗിക്കുന്ന ഏതെങ്കിലും `ARG` മൂല്യങ്ങൾ നിർവചിച്ചിരിക്കണം. ഒന്നിലധികം ഘട്ടങ്ങളുള്ള ബിൽഡിന്, വിന്യസിക്കാവുന്ന ഘട്ടം അവസാനം നൽകുക അല്ലെങ്കിൽ ഇഷ്ടാനുസൃത പാക്കേജിംഗ് പ്രവർത്തനക്രമം ഉപയോഗിക്കുക; `docker.target` പരിശോധിച്ച സ്കീമയിൽ പിന്തുണയ്ക്കുന്ന പ്രോപ്പർട്ടിയല്ല.
 
-## 🔧 ആധുനിക കോൺഫിഗറേഷൻ
+## 🔧 വിപുലമായ കോൺഫിഗറേഷൻ
 
-### കസ്റ്റം റിസോഴ്‌സ് നാമകരണം
-```bash
-# നാമകരണം നിയമങ്ങൾ നിയമിക്കുക
-azd config set naming.resourceGroup "rg-{project}-{env}-{location}"
-azd config set naming.storageAccount "{project}{env}sa"
-azd config set naming.keyVault "kv-{project}-{env}"
-```
-
-### നെറ്റ്‌വർക്കിംഗ് കോൺഫിഗറേഷൻ
+### ഇഷ്ടാനുസൃത റിസോഴ്‌സ് നാമകരണം
 ```yaml
-# In azure.yaml
-infra:
-  provider: bicep
-  parameters:
-    vnetAddressPrefix: "10.0.0.0/16"
-    subnetAddressPrefix: "10.0.1.0/24"
-    enablePrivateEndpoints: true
+# azure.yaml fragment: override resource-group discovery where appropriate
+resourceGroup: rg-${AZURE_ENV_NAME}
 ```
+
+യഥാർത്ഥ റിസോഴ്‌സ് പേരുകൾ Bicep-ൽ നിർവചിക്കുക/Terraform-ലും റിസോഴ്‌സ് ഗ്രൂപ്പ് സൃഷ്ടിക്കൽ ഈ ക്രമീകരണവുമായി പൊരുത്തപ്പെടുന്നുവെന്ന് ഉറപ്പാക്കുക. പൊതുവായ `naming.storageAccount` അല്ലെങ്കിൽ `naming.keyVault` കോൺഫിഗറേഷൻ കീകളില്ല.
+
+### നെറ്റ്‌വർക്ക് കോൺഫിഗറേഷൻ
+```json
+{
+  "vnetAddressPrefix": { "value": "10.0.0.0/16" },
+  "subnetAddressPrefix": { "value": "10.0.1.0/24" },
+  "enablePrivateEndpoints": { "value": true }
+}
+```
+
+ഈ **ഉദാഹരണ പാരാമീറ്റർ എൻട്രികൾ** ലേക്ക് ലയിപ്പിക്കുക `infra/main.parameters.json` എന്നതിന് കീഴിൽ `parameters`, കൂടാതെ Bicep-ൽ അനുയോജ്യമായ പാരാമീറ്ററുകൾ നിർവചിച്ച് ഉപയോഗിക്കുക. ഇവ സ്വയം ഒന്നും ചെയ്യുന്നില്ല.
 
 ### മോണിറ്ററിംഗ് കോൺഫിഗറേഷൻ
-```yaml
-# In azure.yaml
-monitoring:
-  applicationInsights:
-    enabled: true
-    samplingPercentage: 100
-  logAnalytics:
-    enabled: true
-    retentionDays: 30
-```
+Bicep-ൽ Application Insights-ഉം Log Analytics-ഉം ഒരുക്കുക/Terraform-ലും നിങ്ങളുടെ SDK-യിൽ ആപ്ലിക്കേഷൻ ടെലിമെട്രി കോൺഫിഗർ ചെയ്യുക. ഈ റിസോഴ്‌സുകൾ സൃഷ്ടിക്കുന്ന പൊതുവായ ടോപ്പ്-ലെവൽ `monitoring` ബ്ലോക്ക് `azure.yaml` ൽ ഇല്ല. കാണുക [മോണിറ്ററിംഗ് ഇൻഫ്രാസ്ട്രക്ചർ](../chapter-04-infrastructure/provisioning.md#-monitoring-and-observability).
 
-## 🎯 പരിസ്ഥിതി-സ്പെസിഫിക് കോൺഫിഗറേഷനുകൾ
+## 🎯 പരിസ്ഥിതി-നിർദ്ദിഷ്ട കോൺഫിഗറേഷനുകൾ
 
-### ഡെവലപ്പ്മെന്റ് പരിസ്ഥിതി
+### വികസന പരിസ്ഥിതി
 ```bash
-# .azure/വികസനം/.env
+# .azure/development/.env
 DEBUG=true
 LOG_LEVEL=debug
 ENABLE_HOT_RELOAD=true
@@ -520,22 +522,23 @@ ENABLE_MONITORING=true
 ENABLE_SECURITY_HEADERS=true
 ```
 
-## 🔍 കോൺഫിഗറേഷൻ സ്ഥിരീകരണം
+## 🔍 കോൺഫിഗറേഷൻ സാധൂകരണം
 
-### കോൺഫിഗറേഷൻ സാധുത പരിശോധിക്കുക
+### കോൺഫിഗറേഷൻ സാധൂകരിക്കുക
 ```bash
-# കോൺഫിഗറേഷൻ സിന്ത tax സരളമായി പരിശോധിക്കുക
-azd config validate
+# Inspect supported global settings and current project
+azd config options
+azd show
 
-# test പരിസ്ഥിതി വ്യത്യാസങ്ങൾ
+# Test environment variables
 azd env get-values
 
-# അടിസ്ഥാന ഘടന സാധുവായെന്ന് ഉറപ്പുവരുത്തുക
-azd provision --dry-run
+# Validate infrastructure
+azd provision --preview
 ```
 
 ### കോൺഫിഗറേഷൻ സ്ക്രിപ്റ്റുകൾ
-`script/` ൽ സ്ഥിരീകരണ സ്ക്രിപ്റ്റുകൾ സൃഷ്ടിക്കുക:
+ഇതിൽ സാധൂകരണ സ്ക്രിപ്റ്റുകൾ സൃഷ്ടിക്കുക `scripts/`:
 
 ```bash
 #!/bin/bash
@@ -543,22 +546,22 @@ azd provision --dry-run
 
 echo "Validating configuration..."
 
-# ആവശ്യമായ പരിതസ്ഥിതി വ്യരിയബിളുകൾ പരിശോധിക്കുക
+# Check required environment variables
 if [ -z "$AZURE_SUBSCRIPTION_ID" ]; then
   echo "Error: AZURE_SUBSCRIPTION_ID not set"
   exit 1
 fi
 
-# azure.yaml സിന്റ്റക്‌സ് പരിശോധിക്കുക
-if ! azd config validate; then
-  echo "Error: Invalid azure.yaml configuration"
+# Ask azd to load the project (not full schema or infrastructure validation)
+if ! azd show --output json; then
+  echo "Error: Could not load the azd project"
   exit 1
 fi
 
 echo "Configuration validation passed!"
 ```
 
-## 🎓 മികച്ച പ്രവർത്തനരീതി
+## 🎓 മികച്ച പ്രവർത്തനരീതികൾ
 
 ### 1. പരിസ്ഥിതി വേരിയബിളുകൾ ഉപയോഗിക്കുക
 ```yaml
@@ -566,6 +569,11 @@ echo "Configuration validation passed!"
 database:
   connectionString: ${DATABASE_CONNECTION_STRING}
 
+```
+
+സെൻസിറ്റീവ് മൂല്യങ്ങൾ കോഡിൽ നേരിട്ട് എഴുതുന്നത് ഒഴിവാക്കുക (അതേ ഫയലിലെ രണ്ടാമത്തെ `database` കീ അല്ല; വെവ്വേറെയുള്ള ഉദാഹരണ കോൺഫിഗറേഷനാണ്):
+
+```yaml
 # Avoid: Hardcode sensitive values
 database:
   connectionString: "Server=myserver;Database=mydb;User=myuser;Password=mypassword"
@@ -575,7 +583,6 @@ database:
 ```
 .azure/
 ├── config.json              # Global project config
-├── env.template             # Environment template
 ├── development/
 │   ├── config.json         # Dev environment config
 │   └── .env                # Dev environment variables
@@ -587,16 +594,16 @@ database:
     └── .env                # Production environment variables
 ```
 
-### 3. വേർഷൻ നിയന്ത്രണ പരിഗണനകൾ
+### 3. പതിപ്പ് നിയന്ത്രണവുമായി ബന്ധപ്പെട്ട പരിഗണനകൾ
 ```bash
 # .gitignore
-.azure/*/config.json         # പരിപ<|vq_clip_4427|><|vq_clip_9513|><|vq_clip_9572|><|vq_clip_13768|><|vq_clip_5783|><|vq_clip_15980|><|vq_clip_2288|><|vq_clip_6664|><|vq_clip_6212|><|vq_clip_14610|><|vq_clip_10604|><|vq_clip_5372|><|vq_clip_4313|><|vq_clip_9146|><|vq_clip_4990|><|vq_clip_10462|><|vq_clip_12684|><|vq_clip_7019|><|vq_clip_10419|><|vq_clip_9116|><|vq_clip_15393|><|vq_clip_4043|><|vq_clip_7554|><|vq_clip_10744|><|vq_clip_11052|><|vq_clip_7548|><|vq_clip_7202|><|vq_clip_10114|><|vq_clip_3192|><|vq_clip_15766|><|vq_clip_7162|><|vq_clip_14142|><|vq_clip_1055|><|vq_clip_3475|><|vq_clip_12280|><|vq_clip_818|><|vq_clip_11433|><|vq_clip_5921|><|vq_clip_14461|><|vq_clip_13514|><|vq_clip_574|><|vq_clip_5487|><|vq_clip_5885|><|vq_clip_405|><|vq_clip_1367|><|vq_clip_5476|><|vq_clip_2073|><|vq_clip_3989|><|vq_clip_12507|><|vq_clip_12107|><|vq_clip_14284|><|vq_clip_259|><|vq_clip_14400|><|vq_clip_11702|><|vq_clip_13159|><|vq_clip_426|><|vq_clip_6135|><|vq_clip_11725|><|vq_clip_10471|><|vq_clip_3741|><|vq_clip_9944|><|vq_clip_2315|><|vq_clip_56|><|vq_clip_7052|> Sovereignty
-.azure/*/.env               # പരിസ്ഥിതി വേരിയബിൾസുകൾ (രഹസ്യങ്ങൾ ഉൾക്കൊള്ളാം)
-.env                        # ലൊക്കൽ പരിസ്ഥിതി ഫയൽ
+.azure/*/config.json         # Environment configs (contain resource IDs)
+.azure/*/.env               # Environment variables (may contain secrets)
+.env                        # Local environment file
 ```
 
-### 4. കോൺഫിഗറേഷൻ ഡോക്യുമെന്റേഷൻ
-`CONFIG.md`-ൽ നിങ്ങളുടെ കോൺഫിഗറേഷൻ രേഖപ്പെടുത്തുക:
+### 4. കോൺഫിഗറേഷൻ രേഖപ്പെടുത്തുക
+നിങ്ങളുടെ കോൺഫിഗറേഷൻ ഇതിൽ രേഖപ്പെടുത്തുക `CONFIG.md`:
 ```markdown
 # Configuration Guide
 
@@ -611,88 +618,87 @@ database:
 - Production: Uses production database, error logging only
 ```
 
-## 🎯 ഹാൻഡ്-ഓൺ പ്രാക്ടീസ് അഭ്യാസങ്ങൾ
+## 🎯 പ്രായോഗിക പരിശീലന വ്യായാമങ്ങൾ
 
-### അഭ്യാസം 1: ബഹു-പാരിസ്ഥിതിക കോൺഫിഗറേഷൻ (15 മിനിറ്റ്)
+### വ്യായാമം 1: ഒന്നിലധികം പരിസ്ഥിതികളുള്ള കോൺഫിഗറേഷൻ (15 മിനിറ്റ്)
 
-**ലക്ഷ്യം**: വ്യത്യസ്ത കോൺഫിഗറേഷനുകളുള്ള മൂന്ന് പരിസ്ഥിതികൾ സൃഷ്ടിച്ച് ക്രമീകരിക്കുക
+**ലക്ഷ്യം**: വ്യത്യസ്ത മൂല്യങ്ങളോടെ മൂന്ന് പ്രാദേശിക പരിസ്ഥിതികൾ സൃഷ്ടിക്കുകയും കോൺഫിഗർ ചെയ്യുകയും ചെയ്യുക. പ്രാരംഭീകരിച്ച പ്രോജക്റ്റിൽ തുടങ്ങുക; ഇവ ഇതിനകം നിലവിലുണ്ടെങ്കിൽ ഉപയോഗിക്കാത്ത പേരുകൾ തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ ടെംപ്ലേറ്റ് അവ ഉപയോഗിക്കുന്നതുവരെ, ഈ ആപ്ലിക്കേഷൻ-നിർദ്ദിഷ്ട മൂല്യങ്ങൾ ടെലിമെട്രി/റൺടൈം ക്രമീകരണങ്ങൾ മാറ്റില്ല.
 
 ```bash
-# വികസന പരിസ്ഥിതി സൃഷ്ടിക്കുക
+# Create development environment
 azd env new dev
 azd env set LOG_LEVEL debug
 azd env set ENABLE_TELEMETRY false
 azd env set APP_INSIGHTS_SAMPLING 100
 
-# സ്റ്റേജിംഗ് പരിസ്ഥിതി സൃഷ്ടിക്കുക
+# Create staging environment
 azd env new staging
 azd env set LOG_LEVEL info
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 50
 
-# പ്രൊഡക്ഷൻ പരിസ്ഥിതി സൃഷ്ടിക്കുക
+# Create production environment
 azd env new production
 azd env set LOG_LEVEL error
 azd env set ENABLE_TELEMETRY true
 azd env set APP_INSIGHTS_SAMPLING 10
 
-# ഓരോ പരിസ്ഥിതിയും സ്ഥിരീകരിക്കുക
+# Verify each environment
 azd env select dev && azd env get-values
 azd env select staging && azd env get-values
 azd env select production && azd env get-values
 ```
 
-**വിജയോത്സവ മാനദണ്ഡങ്ങൾ:**
-- [ ] മൂന്ന് പരിസ്ഥിതികൾ വിജയകരമായി സൃഷ്ടിച്ചു
-- [ ] ഓരോ പരിസ്ഥിതിക്കും വ്യത്യസ്തമായ കോൺഫിഗറേഷൻ ഉണ്ട്
-- [ ] പരിസ്ഥിതികൾ തമ്മിൽ പിശക് കൂടാതെ മാറാൻ കഴിയും
-- [ ] `azd env list` എല്ലാം മൂന്ന് പരിസ്ഥിതികളും കാണിക്കുന്നു
+**വിജയ മാനദണ്ഡങ്ങൾ:**
+- [ ] മൂന്ന് പരിസ്ഥിതികളും വിജയകരമായി സൃഷ്ടിച്ചു
+- [ ] ഓരോ പരിസ്ഥിതിക്കും തനതായ കോൺഫിഗറേഷൻ ഉണ്ട്
+- [ ] പിശകുകളില്ലാതെ പരിസ്ഥിതികൾക്കിടയിൽ മാറാനാകും
+- [ ] `azd env list` മൂന്ന് പരിസ്ഥിതികളും കാണിക്കുന്നു
 
-### അഭ്യാസം 2: രഹസ്യങ്ങൾ മാനേജ്‌മെന്റ് (10 മിനിറ്റ്)
+### വ്യായാമം 2: Key Vault രഹസ്യ റഫറൻസുകൾ (10–20 മിനിറ്റ്)
 
-**ലക്ഷ്യം**: സെൻസിറ്റീവ് ഡാറ്റ ഉപയോഗിച്ചുള്ള സുരക്ഷിത കോൺഫിഗറേഷൻ അഭ്യസിക്കുക
+**ലക്ഷ്യം**: പ്ലെയിൻടെക്സ്റ്റിന് പകരം Key Vault റഫറൻസ് സംഭരിക്കുക. **ആരംഭിക്കാനുള്ള സാഹചര്യം:** പ്രാരംഭീകരിച്ച പരിസ്ഥിതി, Azure-ലേക്ക് സൈൻ ഇൻ ചെയ്ത അവസ്ഥ, കൂടാതെ സൃഷ്ടിക്കാനുള്ള അനുമതികളുള്ള Key Vault-ിലേക്കുള്ള ആക്സസ്/ഒരു ഡമ്മി രഹസ്യം വായിക്കുക. Vault പ്രവർത്തനങ്ങൾക്ക് ചാർജ് ഈടാക്കാം.
 
 ```bash
-# രഹസ്യങ്ങൾ സജ്ജമാക്കുക (ഔട്ട്‌പുട്ടിൽ പ്രദർശിപ്പിക്കില്ല)
-azd env set DB_PASSWORD "$(openssl rand -base64 32)" --secret
-azd env set API_KEY "sk-$(openssl rand -hex 16)" --secret
+# Follow the interactive prompts; use a dummy training value, not a production key
+azd env set-secret TRAINING_API_KEY
 
-# രഹസ്യമല്ലാത്ത കോൺഫിഗ് സജ്ജമാക്കുക
+# Set non-secret config
 azd env set DB_HOST "mydb.postgres.database.azure.com"
 azd env set DB_NAME "production_db"
 
-# പരിസ്ഥിതി കാണുക (രഹസ്യങ്ങൾ മറച്ചുപറയണം)
-azd env get-values
-
-# രഹസ്യങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക
-azd env get DB_PASSWORD  # യഥാർത്ഥ മൂല്യം കാണിക്കണം
+# Inspect .azure/<environment>/.env locally: TRAINING_API_KEY should
+# contain an azd Key Vault reference, not the dummy secret text.
+# Do not print resolved values in CI or shared terminal logs.
 ```
 
-**വിജയോത്സവ മാനദണ്ഡങ്ങൾ:**
-- [ ] രഹസ്യങ്ങൾ ടർമിനലിൽ കാണിക്കാതെ സൂക്ഷിച്ചത്
-- [ ] `azd env get-values` റെഡാക്ടഡ് രഹസ്യങ്ങൾ കാണിക്കുന്നു
-- [ ] വ്യക്തിഗത `azd env get <SECRET_NAME>` യഥാർത്ഥ മൂല്യം നൽകുന്നു
+**വിജയ മാനദണ്ഡങ്ങൾ:**
+- [ ] ഇന്ററാക്ടീവ് കമാൻഡ് തിരഞ്ഞെടുത്ത vault-ഉം രഹസ്യ റഫറൻസും റിപ്പോർട്ട് ചെയ്യുന്നു
+- [ ] പ്രാദേശിക `.env` ഫയലിൽ ഡമ്മി രഹസ്യത്തിന് പകരം ഒരു റഫറൻസ് അടങ്ങിയിരിക്കുന്നു
+- [ ] റൺടൈം ഐഡന്റിറ്റി/RBAC-യും ഉപയോഗവും ഇപ്പോഴും കോൺഫിഗർ ചെയ്യേണ്ടതുണ്ടെന്ന് വിശദീകരിക്കാനാകും
 
-## അടുത്തഘട്ടങ്ങൾ
+**സാധാരണ പ്രശ്നങ്ങൾ:** 403 ലഭിച്ചാൽ ശരിയായ vault ഡാറ്റാ-പ്ലെയിൻ റോളും പ്രചരിക്കാൻ ആവശ്യമായ സമയവും വേണം; `azd env set ... --secret` സാധുവായ കമാൻഡ് അല്ല. സാധാരണ `get-values`/`get-value` ഔട്ട്‌പുട്ട് മറച്ചുവെച്ചതാണെന്ന് കരുതരുത്. പരിശീലന റഫറൻസ് നീക്കം ചെയ്യാൻ `azd env unset TRAINING_API_KEY`ഉപയോഗിക്കുക; ഇത് vault രഹസ്യം ഇല്ലാതാക്കില്ല—നിങ്ങൾ സൃഷ്ടിച്ചതാണെങ്കിൽ അത് വേറെയായി വൃത്തിയാക്കണം.
 
-- [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](first-project.md) - കോൺഫിഗറേഷൻ പ്രായോഗികമായി പ്രയോഗിക്കുക
-- [ഡിപ്പ്ലോയ്മെന്റ് ഗൈഡ്](../chapter-04-infrastructure/deployment-guide.md) - ഡിപ്പ്ലോയ്മെന്റിനായി കോൺഫിഗർ ചെയ്യുക
-- [റിസോഴ്‌സുകൾ പ്രൊവൈഷനിംഗ്](../chapter-04-infrastructure/provisioning.md) - പ്രൊഡക്ഷൻ-റെഡി കോൺഫിഗറേഷനുകൾ
+## അടുത്ത ഘട്ടങ്ങൾ
+
+- [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](../chapter-01-foundation/first-project.md) - കോൺഫിഗറേഷൻ പ്രായോഗികമായി പ്രയോഗിക്കുക
+- [വിന്യാസ ഗൈഡ്](../chapter-04-infrastructure/deployment-guide.md) - വിന്യാസത്തിനായി കോൺഫിഗറേഷൻ ഉപയോഗിക്കുക
+- [റിസോഴ്‌സുകൾ ഒരുക്കൽ](../chapter-04-infrastructure/provisioning.md) - പ്രൊഡക്ഷന് തയ്യാറായ കോൺഫിഗറേഷനുകൾ
 
 ## റഫറൻസുകൾ
 
 - [azd കോൺഫിഗറേഷൻ റഫറൻസ്](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference)
-- [azure.yaml സ്കീമ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/azure-yaml-schema)
-- [പരിസ്ഥിതി വേരിയബിളുകൾ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/reference/environment-variables)
+- [azure.yaml സ്കീമ](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-schema)
+- [പരിസ്ഥിതി വേരിയബിളുകൾ](https://learn.microsoft.com/azure/developer/azure-developer-cli/manage-environment-variables)
 
 ---
 
-**അദ്ധ്യായ നാവിഗേഷൻ:**
-- **📚 കോഴ്‌സ് ഹോം**: [AZD For Beginners](../../README.md)
-- **📖 നിലവിലെ അദ്ധ്യായം**: അദ്ധ്യായം 3 - കോൺഫിഗറേഷൻ & ആuthതന്റിക്കേഷൻ
-- **⬅️ മുമ്പത്തെത്**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](first-project.md)
-- **➡️ അടുത്ത അദ്ധ്യായം**: [അദ്ധ്യായം 4: ഇൻഫ്രാസ്ട്രക്ചർ എസ് കോഡ്](../chapter-04-infrastructure/deployment-guide.md)
-- **അടുത്ത പാഠം**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](first-project.md)
+**അധ്യായ നാവിഗേഷൻ:**
+- **📚 കോഴ്‌സ് ഹോം**: [തുടക്കക്കാർക്കായുള്ള AZD](../../README.md)
+- **📖 നിലവിലെ അധ്യായം**: അധ്യായം 3 - ക്രമീകരണവും പ്രാമാണീകരണവും
+- **⬅മുമ്പത്തേത്**: [നിങ്ങളുടെ ആദ്യ പ്രോജക്റ്റ്](../chapter-01-foundation/first-project.md)
+- **➡അടുത്ത അധ്യായം**: [അധ്യായം 4: കോഡായി അടിസ്ഥാനസൗകര്യം](../chapter-04-infrastructure/deployment-guide.md)
+- **അടുത്ത പാഠം**: [പ്രാമാണീകരണവും സുരക്ഷയും](authsecurity.md)
 
 ---
 

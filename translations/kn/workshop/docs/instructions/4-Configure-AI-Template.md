@@ -1,6 +1,7 @@
 # 4. ಟೆಂಪ್ಲೇಟ್ ಸಂರಚಿಸಿ
 
-!!! tip "ಈ ಮೊದಲಿನ ಅಧ್ಯಾಯದ ಕೊನೆಯಲ್ಲಿ ನೀವು ಸಾಧ್ಯವಾಗುವುದು"
+> [!TIP]
+> **ಈ ಘಟಕದ ಅಂತ್ಯದ ವೇಳೆಗೆ, ನೀವು ಕೆಳಗಿನವುಗಳನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. ಪ್ರಯೋಗಾಗಾರ: ಆಯ್ಕೆಮಾಡಬಹುದಾದ ಹುಡುಕಾಟ ಮತ್ತು ಟ್ರೇಸಿಂಗ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ
 
-!!! warning "ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಬಿಲ್ ಮಾಡಬಹುದಾದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಸೇರ್ಪಡೆ ಮಾಡಬಹುದು"
+> [!WARNING]
+> **ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಶುಲ್ಕ ವಿಧಿಸಬಹುದಾದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಸೇರಿಸಬಹುದು**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

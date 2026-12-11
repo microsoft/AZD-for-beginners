@@ -1,24 +1,24 @@
-# AZD For Nybegynnere: En Strukturert Læreprosess
+# AZD for nybegynnere: En strukturert læringsreise
 
-![AZD-for-beginners](../../translated_images/no/azdbeginners.5527441dd9f74068.webp) 
+![AZD-for-nybegynnere](../../translated_images/no/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-følgere](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-forgreininger](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub-stjerner](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Automatiske Oversettelser (Alltid Oppdatert)
+### Automatiske oversettelser (Alltid oppdatert)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabisk](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarsk](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Kinesisk (Forenklet)](../zh-CN/README.md) | [Kinesisk (Tradisjonell, Hong Kong)](../zh-HK/README.md) | [Kinesisk (Tradisjonell, Macau)](../zh-MO/README.md) | [Kinesisk (Tradisjonell, Taiwan)](../zh-TW/README.md) | [Kroatisk](../hr/README.md) | [Tsjekkisk](../cs/README.md) | [Dansk](../da/README.md) | [Nederlandsk](../nl/README.md) | [Estisk](../et/README.md) | [Finsk](../fi/README.md) | [Fransk](../fr/README.md) | [Tysk](../de/README.md) | [Gresk](../el/README.md) | [Hebraisk](../he/README.md) | [Hindi](../hi/README.md) | [Ungarsk](../hu/README.md) | [Indonesisk](../id/README.md) | [Italiensk](../it/README.md) | [Japansk](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreansk](../ko/README.md) | [Litauisk](../lt/README.md) | [Malaysisk](../ms/README.md) | [Malayalam](../ml/README.md) | [Manipuri (Meitei Mayek)](../mni/README.md) | [Marathi](../mr/README.md) | [Nepalsk](../ne/README.md) | [Nigeriansk Pidgin](../pcm/README.md) | [Norsk](./README.md) | [Persisk (Farsi)](../fa/README.md) | [Polsk](../pl/README.md) | [Portugisisk (Brasil)](../pt-BR/README.md) | [Portugisisk (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumensk](../ro/README.md) | [Russisk](../ru/README.md) | [Serbisk (Kyrillisk)](../sr/README.md) | [Slovakisk](../sk/README.md) | [Slovensk](../sl/README.md) | [Spansk](../es/README.md) | [Swahili](../sw/README.md) | [Svensk](../sv/README.md) | [Tagalog (Filippinsk)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Tyrkisk](../tr/README.md) | [Ukrainsk](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisk](../vi/README.md)
+[Arabisk](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarsk](../bg/README.md) | [Burmesisk (Myanmar)](../my/README.md) | [Kinesisk (forenklet)](../zh-CN/README.md) | [Kinesisk (tradisjonell, Hongkong)](../zh-HK/README.md) | [Kinesisk (tradisjonell, Macao)](../zh-MO/README.md) | [Kinesisk (tradisjonell, Taiwan)](../zh-TW/README.md) | [Kroatisk](../hr/README.md) | [Tsjekkisk](../cs/README.md) | [Dansk](../da/README.md) | [Nederlandsk](../nl/README.md) | [Estisk](../et/README.md) | [Finsk](../fi/README.md) | [Fransk](../fr/README.md) | [Tysk](../de/README.md) | [Gresk](../el/README.md) | [Hebraisk](../he/README.md) | [Hindi](../hi/README.md) | [Ungarsk](../hu/README.md) | [Indonesisk](../id/README.md) | [Italiensk](../it/README.md) | [Japansk](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreansk](../ko/README.md) | [Litauisk](../lt/README.md) | [Malayisk](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigeriansk pidgin](../pcm/README.md) | [Norsk](./README.md) | [Persisk (Farsi)](../fa/README.md) | [Polsk](../pl/README.md) | [Portugisisk (Brasil)](../pt-BR/README.md) | [Portugisisk (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumensk](../ro/README.md) | [Russisk](../ru/README.md) | [Serbisk (kyrillisk)](../sr/README.md) | [Slovakisk](../sk/README.md) | [Slovensk](../sl/README.md) | [Spansk](../es/README.md) | [Swahili](../sw/README.md) | [Svensk](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Tyrkisk](../tr/README.md) | [Ukrainsk](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisk](../vi/README.md)
 
-> **Foretrekker du å klone lokalt?**
+> **Foretrekker å klone lokalt?**
 >
-> Dette depotet inkluderer over 50 språkoversettelser som betydelig øker nedlastingsstørrelsen. For å klone uten oversettelser, bruk sparsommelig ut-sjekking:
+> Dette repositoriet inneholder oversettelser til over 50 språk, noe som øker nedlastingsstørrelsen betydelig. Hvis du vil klone uten oversettelsene, kan du bruke sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,33 +34,33 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dette gir deg alt du trenger for å fullføre kurset med mye raskere nedlasting.
+> Da får du alt du trenger for å fullføre kurset, med en mye raskere nedlasting.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Hva er Nytt i azd i dag
+## 🆕 Hva er nytt i azd i dag
 
-> 📌 **Gjennomgang av AI CLI-utgivelse (2026-11-04):** Veiledning ble sjekket mot publisert **`azd 1.37.2`**, **agenter `1.0.0-beta.23`**, og **evalueringer `1.0.0-beta.2`** dokumentasjon/kilde. Bruk `azd >= 1.37.0` for den kombinerte arbeidsflyten. Kjør `azd version` og [oppdater kjerne-CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) før utvidelser. Se [utgivelsesendringer og fikser](docs/chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). Dette er ikke en levende driftsvalidering av hele kurset.
+> 📌 **Foundry GA-oppdatering (2026-11-09):** Den **`microsoft.foundry` 1.0-pakken er generelt tilgjengelig**, kunngjort [5. november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Bruk **`azd >= 1.37.0`** og installer den med `azd ext install microsoft.foundry`. Følg [veiledningen for hosted-agent](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) for oppsett, lokal testing og distribusjon. Denne oppdateringen bygger på publisert veiledning, ikke en direkte Azure-distribusjon. At pakken er GA, betyr ikke at alle valgfrie funksjoner, utvidelser eller SDK-er er generelt tilgjengelige.
 
-Azure Developer CLI støtter mange applikasjonstyper, inkludert webapper, APIer og AI-agenter, gjennom støttede vertsplattformer, maler og utvidelser.
+Azure Developer CLI støtter mange typer applikasjoner, inkludert nettapper, API-er og AI-agenter, gjennom støttede vertsmiljøer, maler og utvidelser.
 
-Slik betyr det noe for deg:
+Dette betyr følgende for deg:
 
-- **AI-agenter er nå førsteklasses azd arbeidsbelastninger.** Du kan initialisere, distribuere og administrere AI-agentprosjekter med samme `azd init` → `azd up` arbeidsflyt du allerede kjenner.
-- **En agent livssyklus over to utvidelser.** Bruk `azure.ai.agents` til å initialisere, påkalle, optimalisere og pensjonere agenter. Installer **`azure.ai.evaluations`** separat for `azd ai eval init`, `generate`, og `run start`. Agenter beta.22 erstattet den gamle evalueringsarbeidsflyten og endret optimaliseringskonfigurasjon; følg [migrasjonsveiledningen](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Flere AI byggeklosser.** Nye forhåndsvisningsutvidelser—`azure.ai.skills` og `azure.ai.connections`—lar deg administrere gjenbrukbare agentferdigheter og Foundry-koblinger direkte med azd.
-- **Microsoft Foundry-integrasjon** bringer modellutplassering, agenthosting og AI-tjenestekonfigurasjon direkte inn i azd-mal økosystemet.
-- **Smidigere dag-til-dag grunnleggende.** Nylige utgivelser gjorde `azd init` idempotent (trygt å kjøre flere ganger), automatiserte klarering av utdaterte `azd auth login`-tokens, og la til en vennlig `azd tool` første-oppstartsinnstilling.
-- **Kjernearbeidsflyten har ikke endret seg.** Enten du distribuerer en todo-app, en mikrotjeneste eller en fleragent AI-løsning, er kommandoene de samme.
+- **En GA-pakke for Foundry-utvikling.** `microsoft.foundry` installerer sju kjerneutvidelser, inkludert agenter, prosjekter og Agent Inspector. Agentkoden og distribusjonsinnstillingene holdes samlet i `azure.yaml`.
+- **Test lokalt, og distribuer deretter koden.** Bruk `azd ai agent init --deploy-mode code`, `azd provision`, og `azd ai agent run` til å inspisere lokale forespørsler og svar. Bruk deretter `azd deploy` for et eksternt bygg i Foundry, uten å bygge en container lokalt.
+- **Mål kvaliteten separat.** Installer **`azure.ai.evaluations`** for `azd ai eval generate`, `init`, og `run start`; den er ikke inkludert i pakken. Oppbevar gjennomgåtte datasett og vurderingskriterier sammen med koden. Eldre prosjekter bør følge [veiledningen for migrering av evaluering og optimalisering](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Gjenbruk konfigurasjonen i CI/CD.** Etter en vellykket `azd up`konfigurerer du en pipeline med `azd pipeline config`. Installer pakken på kjøreagenten, og ta vare på de genererte innstillingene for autentisering og miljø.
+- **Smidigere grunnleggende arbeidsflyt i hverdagen.** Nylige utgivelser gjorde `azd init` idempotent (trygt å kjøre på nytt), gjorde at `azd auth login` utdaterte tokener slettes automatisk, og la til en brukervennlig `azd tool` førstegangsveiviser for oppsett.
+- **Kjernearbeidsflyten er uendret.** Enten du distribuerer en gjøremålsapp, en mikrotjeneste eller en AI-løsning med flere agenter, er kommandoene de samme.
 
-> **Merk for Aspire-brukere:** Microsoft refererer nå til produktet bare som **Aspire** (tidligere ".NET Aspire"). azd sin Aspire-støtte er uendret—bare navnet ble oppdatert.
+> **Merknad for Aspire-brukere:** Microsoft omtaler nå produktet ganske enkelt som **Aspire** (tidligere «.NET Aspire»). AZD-støtten for Aspire er uendret – bare navnet er oppdatert.
 
-Hvis du har brukt azd før, er AI-støtte en naturlig utvidelse—ikke et eget verktøy eller en avansert spor. Hvis du begynner på nytt, lærer du én arbeidsflyt som fungerer for alt.
+Hvis du har brukt azd før, er AI-støtte en naturlig utvidelse – ikke et separat verktøy eller et avansert spor. Hvis du begynner fra grunnen av, lærer du én arbeidsflyt som fungerer for alt.
 
 ---
 
 ## 🚀 Hva er Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** er et utviklervennlig kommandolinjeverktøy som gjør det enkelt å distribuere applikasjoner til Azure. I stedet for å manuelt opprette og koble dusinvis av Azure-ressurser, kan du distribuere hele applikasjoner med én kommando.
+**Azure Developer CLI (azd)** er et utviklervennlig kommandolinjeverktøy som gjør det enkelt å distribuere applikasjoner til Azure. I stedet for å opprette og koble sammen dusinvis av Azure-ressurser manuelt, kan du distribuere hele applikasjoner med én enkelt kommando.
 
 ### Magien med `azd up`
 
@@ -74,40 +74,40 @@ Hvis du har brukt azd før, er AI-støtte en naturlig utvidelse—ikke et eget v
 azd up
 ```
 
-Malen gir applikasjons- og infrastrukturkonfigurasjonen. Vellykket distribusjon krever fortsatt støttede tjenester/modeller, tilstrekkelig kvote og tillatelser, riktige inndata og verifikasjon av den distribuerte applikasjonen. `azd up` gjør ikke automatisk en mal sikker, samsvarende eller produksjonsklar.
+Malen inneholder konfigurasjonen for applikasjonen og infrastrukturen. En vellykket distribusjon krever fortsatt støttede tjenester/modeller, tilstrekkelig kvote og tillatelser, riktige inndata og verifisering av den distribuerte applikasjonen. `azd up` gjør ikke automatisk en mal sikker, regelverkskompatibel eller produksjonsklar.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Hva er Forskjellen?
+## ❓ Azure Developer CLI kontra Azure CLI: Hva er forskjellen?
 
 Dette er det vanligste spørsmålet nybegynnere stiller. Her er det enkle svaret:
 
-| Egenskap | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Funksjon | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
 | **Formål** | Administrere individuelle Azure-ressurser | Distribuere komplette applikasjoner |
-| **Tankegang** | Infrastrukturfokusert | Applikasjonsfokusert |
+| **Tankesett** | Fokus på infrastruktur | Fokus på applikasjoner |
 | **Eksempel** | `az webapp create --name myapp...` | `azd up` |
-| **Læringskurve** | Må kjenne Azure-tjenester | Bare kjenn appen din |
-| **Best For** | DevOps, Infrastruktur | Utviklere, Prototyping |
+| **Læringskurve** | Du må kjenne Azure-tjenestene | Du trenger bare å kjenne appen din |
+| **Best egnet for** | DevOps, infrastruktur | Utviklere, prototyping |
 
-### Enkel Analog
+### Enkel analogi
 
-- **Azure CLI** er som å ha alle verktøyene for å bygge et hus - hammere, sager, spiker. Du kan bygge hva som helst, men må kunne konstruksjon.
-- **Azure Developer CLI** er som å ansette en entreprenør - du beskriver hva du vil ha, og de håndterer byggingen.
+- **Azure CLI** er som å ha alle verktøyene for å bygge et hus – hammere, sager og spiker. Du kan bygge hva som helst, men du må kunne bygging.
+- **Azure Developer CLI** er som å leie inn en entreprenør – du beskriver hva du ønsker, og entreprenøren tar seg av byggingen.
 
-### Når du skal bruke hver
+### Når du bør bruke de ulike verktøyene
 
-| Scenario | Bruk Dette |
+| Scenario | Bruk dette |
 |----------|----------|
-| "Jeg vil distribuere webappen min raskt" | `azd up` |
-| "Jeg trenger bare å opprette en lagringskonto" | `az storage account create` |
-| "Jeg bygger en full AI-applikasjon" | `azd init --template azure-search-openai-demo` |
-| "Jeg trenger å feilsøke en spesifikk Azure-ressurs" | `az resource show` |
-| "Jeg vil distribuere til mitt konfigurerte produksjonsmiljø" | Gå gjennom konfigurasjon, tilgang, kostnad og driftskontroller før `azd up --environment production` |
+| «Jeg vil distribuere nettappen min raskt» | `azd up` |
+| «Jeg trenger bare å opprette en lagringskonto» | `az storage account create` |
+| «Jeg bygger en komplett AI-applikasjon» | `azd init --template azure-search-openai-demo` |
+| «Jeg må feilsøke en bestemt Azure-ressurs» | `az resource show` |
+| «Jeg vil distribuere til produksjonsmiljøet jeg har konfigurert» | Gå gjennom konfigurasjon, tilgang, kostnader og driftsmessige godkjenningskrav før `azd up --environment production` |
 
 ### De fungerer sammen!
 
-AZD og Azure CLI har separat autentisering og konfigurasjon. Bruk `azd auth login` for AZD, og `az login` når en hook eller diagnostisk kommando eksplisitt trenger Azure CLI. Du kan bruke begge:
+AZD og Azure CLI har separat autentisering og konfigurasjon. Bruk `azd auth login` for AZD, og `az login` når en hook eller diagnostikkkommando uttrykkelig trenger Azure CLI. Du kan bruke begge:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +118,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Finn Maler i Awesome AZD
+## 🌟 Finn maler i Awesome AZD
 
-Ikke start fra bunnen av! **Awesome AZD** er samfunnets samling av maler klare til distribusjon:
+Ikke begynn fra bunnen av! **Awesome AZD** er fellesskapets samling av ferdige maler som kan distribueres:
 
 | Ressurs | Beskrivelse |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Bla gjennom 200+ maler med étt-klikks distribusjon |
-| 🔗 [**Send inn en Mal**](https://github.com/Azure/awesome-azd/issues) | Bidra med din egen mal til samfunnet |
-| 🔗 [**GitHub Repository**](https://github.com/Azure/awesome-azd) | Gi stjerner og utforsk kilden |
+| 🔗 [**Awesome AZD-galleri**](https://azure.github.io/awesome-azd/) | Utforsk over 200 maler som kan distribueres med ett klikk |
+| 🔗 [**Send inn en mal**](https://github.com/Azure/awesome-azd/issues) | Bidra med din egen mal til fellesskapet |
+| 🔗 [**GitHub-repositorium**](https://github.com/Azure/awesome-azd) | Gi repositoriet en stjerne, og utforsk kildekoden |
 
 ### Populære AI-maler fra Awesome AZD
 
-Velg én mal i sin egen tomme katalog; kommandoene nedenfor er alternativer. Den avsluttende `.` initialiserer den katalogen.
+Velg én mal i sin egen tomme katalog; kommandoene nedenfor er alternativer. Avsluttende `.` initialiserer katalogen.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +145,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Kom i gang i 3 steg
+## 🎯 Kom i gang med tre trinn
 
-Før du begynner, sørg for at maskinen din er klar for malen du vil distribuere:
+Før du begynner, må du kontrollere at maskinen er klar for malen du vil distribuere:
 
 **Windows:**
 ```powershell
@@ -159,9 +159,9 @@ Før du begynner, sørg for at maskinen din er klar for malen du vil distribuere
 bash ./validate-setup.sh
 ```
 
-Hvis en nødvendig sjekk feiler, fiks det først og fortsett deretter med rask start.
+Hvis en nødvendig kontroll mislykkes, må du løse problemet først og deretter fortsette med hurtigstarten.
 
-### Steg 1: Installer AZD (2 minutter)
+### Trinn 1: Installer AZD (2 minutter)
 
 **Windows:**
 ```powershell
@@ -178,7 +178,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Steg 2: Autentiser for AZD
+### Trinn 2: Autentiser for AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,9 +188,9 @@ az login
 azd auth login
 ```
 
-Hvis du ikke er sikker på hvilken du trenger, følg hele oppsettflyten i [Installasjon & Oppsett](docs/chapter-01-foundation/installation.md#authentication-setup).
+Hvis du er usikker på hvilken du trenger, følger du hele oppsettprosessen i [Installasjon og oppsett](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Steg 3: Distribuer Din Første App
+### Trinn 3: Distribuer din første app
 
 ```bash
 # Initialize from a template
@@ -200,9 +200,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**🎉 Det er det!** Appen din er nå live på Azure.
+**🎉 Det var alt!** Appen din er nå tilgjengelig i Azure.
 
-### Rydd Opp (Ikke Glem!)
+### Rydd opp (Ikke glem!)
 
 ```bash
 # Remove all resources when done experimenting
@@ -211,114 +211,114 @@ azd down --force --purge
 
 ---
 
-## 📚 Hvordan bruke dette kurset
+## 📚 Slik bruker du dette kurset
 
-Dette kurset er designet for **progressiv læring** - start der du er komfortabel og jobb deg oppover:
+Dette kurset er utformet for **progressiv læring** – begynn der du føler deg komfortabel, og jobb deg videre:
 
-| Din Erfaring | Start Her |
+| Erfaringen din | Begynn her |
 |-----------------|------------|
-| **Helt ny til Azure** | [Kapittel 1: Grunnlag](#-chapter-1-foundation--quick-start) |
-| **Kan Azure, ny til AZD** | [Kapittel 1: Grunnlag](#-chapter-1-foundation--quick-start) |
-| **Vil distribuere AI-apper** | [Kapittel 2: AI-først utvikling](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Vil ha praktisk øvelse** | [🎓 Interaktivt Verksted](workshop/README.md) - 3-4 timers veiledet lab |
-| **Trenger produksjonsmønstre** | [Kapittel 8: Produksjon & Enterprise](#-chapter-8-production--enterprise-patterns) |
+| **Helt ny på Azure** | [Kapittel 1: Grunnlaget](#-chapter-1-foundation--quick-start) |
+| **Kjenner Azure, ny med AZD** | [Kapittel 1: Grunnlaget](#-chapter-1-foundation--quick-start) |
+| **Vil distribuere AI-apper** | [Kapittel 2: AI-først-utvikling](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Vil øve praktisk** | [🎓 Interaktiv workshop](workshop/README.md) – 3–4 timers veiledet lab |
+| **Trenger produksjonsmønstre** | [Kapittel 8: Produksjon og virksomheter](#-chapter-8-production--enterprise-patterns) |
 
-### Rask Oppsett
+### Raskt oppsett
 
-1. **Fork dette depotet**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+1. **Opprett en forgreining av dette repositoriet**: [![GitHub-forgreininger](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
 2. **Klon det**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Få hjelp**: [Azure Discord Community](https://discord.com/invite/ByRwuEEgH4)
+3. **Få hjelp**: [Azure Discord-fellesskapet](https://discord.com/invite/ByRwuEEgH4)
 
-> **Foretrekker du å klone lokalt?**
+> **Foretrekker du å klone lokalt??**
 
-> Dette depotet inkluderer over 50 språkoversettelser som betydelig øker nedlastingsstørrelsen. For å klone uten oversettelser, bruk sparsommelig ut-sjekking:
+> Dette repositoriet inneholder over 50 språkoversettelser, noe som øker nedlastingsstørrelsen betydelig. Hvis du vil klone uten oversettelsene, bruker du sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Dette gir deg alt du trenger for å fullføre kurset med en mye raskere nedlasting.
+> Da får du alt du trenger for å fullføre kurset, med en mye raskere nedlasting.
 
 
 ## Kursoversikt
 
-Mestre Azure Developer CLI (azd) gjennom strukturerte kapitler designet for progressiv læring. **Spesiell fokus på AI-applikasjonsdistribusjon med Microsoft Foundry-integrasjon.**
+Bli ekspert på Azure Developer CLI (azd) gjennom strukturerte kapitler som er utformet for gradvis læring. **Særlig fokus på utrulling av AI-applikasjoner med integrering av Microsoft Foundry.**
 
-### Hvorfor dette kurset er essensielt for moderne utviklere
+### Hvorfor dette kurset er viktig for moderne utviklere
 
-Utviklere som distribuerer AI-arbeidsbelastninger trenger ofte veiledning om:
-- Kompleks multi-tjeneste AI-arkitektur
-- Beste praksis for produksjonsdistribusjon av AI  
-- Azure AI-tjenesteintegrasjon og konfigurasjon
+Utviklere som distribuerer AI-arbeidsbelastninger, trenger ofte veiledning om:
+- Komplekse AI-arkitekturer med flere tjenester
+- Anbefalte fremgangsmåter for utrulling av AI i produksjon  
+- Integrering og konfigurering av Azure AI-tjenester
 - Kostnadsoptimalisering for AI-arbeidsbelastninger
-- Feilsøking av AI-spesifikke distribusjonsproblemer
+- Feilsøking av problemer knyttet til AI-distribusjon
 
 ### Læringsmål
 
-Ved å fullføre dette strukturerte kurset vil du:
-- **Mestre AZD-grunnleggende**: Kjernebegreper, installasjon og konfigurasjon
+Når du har fullført dette strukturerte kurset, vil du kunne:
+- **Bli ekspert på AZD-grunnleggende**: Kjernebegreper, installasjon og konfigurasjon
 - **Distribuere AI-applikasjoner**: Bruke AZD med Microsoft Foundry-tjenester
 - **Implementere infrastruktur som kode**: Administrere Azure-ressurser med Bicep-maler
-- **Feilsøke distribusjoner**: Løse vanlige problemer og debugge feil
-- **Optimalisere for produksjon**: Sikkerhet, skalering, overvåking og kostnadsstyring
-- **Bygge Multi-Agent-løsninger**: Distribuere komplekse AI-arkitekturer
+- **Feilsøke distribusjoner**: Løse vanlige problemer og feilsøke
+- **Optimalisere for produksjon**: Sikkerhet, skalering, overvåking og kostnadsadministrasjon
+- **Bygge løsninger med flere agenter**: Distribuere komplekse AI-arkitekturer
 
-## Før du begynner: Kontoer, tilgang og forutsetninger
+## Før du starter: kontoer, tilgang og forutsetninger
 
-Før du starter kapittel 1, sørg for at du har følgende på plass. Installasjonstrinnene senere i denne guiden forutsetter at disse grunnleggende er håndtert.
+Før du begynner på kapittel 1, må du sørge for at du har følgende på plass. Installasjonstrinnene senere i denne veiledningen forutsetter at dette grunnleggende allerede er ordnet.
 
-- **Et Azure-abonnement**: Du kan bruke et eksisterende abonnement fra jobben eller din egen konto, eller opprette en [gratis prøveversjon](https://aka.ms/azurefreetrial) for å komme i gang.
-- **Tillatelse til å opprette Azure-ressurser**: For de fleste øvelser bør du ha minst **Bidragsyter**-tilgang på mål-abonnementet eller ressursgruppen. Noen kapitler kan også anta at du kan opprette ressursgrupper, administrerte identiteter og RBAC-tilordninger.
-- [**En GitHub-konto**](https://github.com): Dette er nyttig for å forke depotet, spore egne endringer, og bruke GitHub Codespaces til workshopen.
-- **Forutsetninger for malens kjøretid**: Noen maler trenger lokale verktøy som Node.js, Python, Java eller Docker. Kjør oppsettvalidatoren før du begynner for å fange opp manglende verktøy tidlig.
-- **Grunnleggende terminalkunnskap**: Du trenger ikke å være ekspert, men bør være komfortabel med å kjøre kommandoer som `git clone`, `azd auth login` og `azd up`.
+- **Et Azure-abonnement**: Du kan bruke et eksisterende jobbabonnement eller din egen konto, eller opprette en [gratis prøveversjon](https://aka.ms/azurefreetrial) for å komme i gang.
+- **Tillatelse til å opprette Azure-ressurser**: For de fleste øvelsene bør du ha minst **Contributor** tilgang til mål-abonnementet eller ressursgruppen. Noen kapitler kan også forutsette at du kan opprette ressursgrupper, administrerte identiteter og RBAC-tildelinger.
+- [**En GitHub-konto**](https://github.com): Dette er nyttig når du skal forke repositoriet, holde oversikt over egne endringer og bruke GitHub Codespaces til workshopen.
+- **Forutsetninger for malenes kjøretidsmiljø**: Noen maler krever lokale verktøy som Node.js, Python, Java eller Docker. Kjør valideringsverktøyet for oppsett før du starter, slik at du oppdager manglende verktøy tidlig.
+- **Grunnleggende kjennskap til terminalen**: Du trenger ikke å være ekspert, men du bør være komfortabel med å kjøre kommandoer som `git clone`, `azd auth login`, og `azd up`.
 
-> **Jobber du i et bedriftsabonnement?**
-> Hvis ditt Azure-miljø administreres av en administrator, bekreft på forhånd at du kan distribuere ressurser i abonnementet eller ressursgruppen du planlegger å bruke. Hvis ikke, be om et sandkasseabonnement eller Bidragsyter-tilgang før du starter.
+> **Bruk av et bedriftsabonnement?**
+> Hvis Azure-miljøet ditt administreres av en administrator, må du på forhånd bekrefte at du kan distribuere ressurser i abonnementet eller ressursgruppen du planlegger å bruke. Hvis ikke, bør du be om et sandkasseabonnement eller Contributor-tilgang før du starter.
 
 > **Ny på Azure?**
-> Start med din egen Azure-prøveperiode eller betal-ettersom-du-går-abonnement på https://aka.ms/azurefreetrial så du kan fullføre øvelsene fra start til slutt uten å vente på godkjenninger på leietakernivå.
+> Begynn med din egen Azure-prøveversjon eller et abonnement med forbruksbasert betaling på https://aka.ms/azurefreetrial slik at du kan gjennomføre øvelsene fra start til slutt uten å måtte vente på godkjenninger på leiernivå.
 
 ## 🗺️ Kurskart: Rask navigering etter kapittel
 
-Hvert kapittel har en dedikert README med læringsmål, raske starter og øvelser:
+Hvert kapittel har en egen README med læringsmål, hurtigstart og øvelser:
 
-| Kapittel | Tema | Leksjoner | Varighet | Vanskelighetsgrad |
+| Kapittel | Emne | Leksjoner | Varighet | Vanskelighetsgrad |
 |---------|-------|---------|----------|------------|
-| **[Kap 1: Grunnlag](docs/chapter-01-foundation/README.md)** | Komme i gang | [AZD-grunnleggende](docs/chapter-01-foundation/azd-basics.md) &#124; [Installering](docs/chapter-01-foundation/installation.md) &#124; [Første prosjekt](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Kap 2: AI-utvikling](docs/chapter-02-ai-development/README.md)** | AI-Første Apper | [Foundry-integrasjon](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI-agenter](docs/chapter-02-ai-development/agents.md) &#124; [Modell-distribusjon](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 t | ⭐⭐ |
-| **[Kap 3: Konfigurasjon](docs/chapter-03-configuration/README.md)** | Autentisering & Sikkerhet | [Konfigurasjon](docs/chapter-03-configuration/configuration.md) &#124; [Autentisering & Sikkerhet](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Kap 4: Infrastruktur](docs/chapter-04-infrastructure/README.md)** | IaC & Distribusjon | [Distribusjonsguide](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisionering](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 t | ⭐⭐⭐ |
-| **[Kap 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | AI-agentløsninger | [Detaljhandelsscenario](examples/retail-scenario.md) &#124; [Koordineringsmønstre](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 t | ⭐⭐⭐⭐ |
-| **[Kap 6: Før distribusjon](docs/chapter-06-pre-deployment/README.md)** | Planlegging & Validering | [Preflight-sjekker](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapasitetsplanlegging](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-valg](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 t | ⭐⭐ |
-| **[Kap 7: Feilsøking](docs/chapter-07-troubleshooting/README.md)** | Debugging & Løsning | [Vanlige problemer](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI-problemer](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 t | ⭐⭐ |
-| **[Kap 8: Produksjon](docs/chapter-08-production/README.md)** | Bedriftsmønstre | [Produksjonspraksis](docs/chapter-08-production/production-ai-practices.md) | 2-3 t | ⭐⭐⭐⭐ |
-| **[🎓 Workshop](workshop/README.md)** | Praktisk lab | [Introduksjon](workshop/docs/instructions/0-Introduction.md) &#124; [Valg](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validering](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Nedbryting](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigurasjon](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Tilpassing](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Nedrigging](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Oppsummering](workshop/docs/instructions/7-Wrap-up.md) | 3-4 t | ⭐⭐ |
+| **[Kap. 1: Grunnlag](docs/chapter-01-foundation/README.md)** | Kom i gang | [AZD-grunnleggende](docs/chapter-01-foundation/azd-basics.md) &#124; [Installasjon](docs/chapter-01-foundation/installation.md) &#124; [Første prosjekt](docs/chapter-01-foundation/first-project.md) | 30–45 min | ⭐ |
+| **[Kap. 2: AI-utvikling](docs/chapter-02-ai-development/README.md)** | AI-først-apper | [Foundry-integrering](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI-agenter](docs/chapter-02-ai-development/agents.md) &#124; [Modellutrulling](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 timer | ⭐⭐ |
+| **[Kap. 3: Konfigurasjon](docs/chapter-03-configuration/README.md)** | Autentisering og sikkerhet | [Konfigurasjon](docs/chapter-03-configuration/configuration.md) &#124; [Autentisering og sikkerhet](docs/chapter-03-configuration/authsecurity.md) | 45–60 min | ⭐⭐ |
+| **[Kap. 4: Infrastruktur](docs/chapter-04-infrastructure/README.md)** | IaC og distribusjon | [Distribusjonsveiledning](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Klargjøring](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 timer | ⭐⭐⭐ |
+| **[Kap. 5: Flere agenter](docs/chapter-05-multi-agent/README.md)** | AI-agentløsninger | [Detaljhandelsscenario](examples/retail-scenario.md) &#124; [Koordineringsmønstre](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 timer | ⭐⭐⭐⭐ |
+| **[Kap. 6: Før distribusjon](docs/chapter-06-pre-deployment/README.md)** | Planlegging og validering | [Forhåndskontroller](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapasitetsplanlegging](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-valg](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 time | ⭐⭐ |
+| **[Kap. 7: Feilsøking](docs/chapter-07-troubleshooting/README.md)** | Feilsøk og rett | [Vanlige problemer](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Feilsøking](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI-problemer](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 timer | ⭐⭐ |
+| **[Kap. 8: Produksjon](docs/chapter-08-production/README.md)** | Bedriftsmønstre | [Produksjonspraksis](docs/chapter-08-production/production-ai-practices.md) | 2–3 timer | ⭐⭐⭐⭐ |
+| **[🎓 Workshop](workshop/README.md)** | Praktisk laboratorium | [Introduksjon](workshop/docs/instructions/0-Introduction.md) &#124; [Utvalg](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validering](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Dekomponering](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigurasjon](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Tilpasning](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Nedrigging](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Oppsummering](workshop/docs/instructions/7-Wrap-up.md) | 3–4 timer | ⭐⭐ |
 
-**Total kurstid:** ~10-14 timer | **Ferdighetsutvikling:** Nybegynner → Produksjonsklar
+**Total kursvarighet:** ~10–14 timer | **Kompetanseutvikling:** Nybegynner → Klar for produksjon
 
 ---
 
 ## 📚 Læringskapitler
 
-*Velg din læringsvei basert på erfaringsnivå og mål*
+*Velg læringsløp ut fra erfaringsnivå og mål*
 
-### 🚀 Kapittel 1: Grunnlag & Rask start
-**Forutsetninger**: Azure-abonnement, grunnleggende kommandolinjekunnskap  
-**Varighet**: 30-45 minutter  
+### 🚀 Kapittel 1: Grunnlag og hurtigstart
+**Forutsetninger**: Azure-abonnement, grunnleggende kjennskap til kommandolinjen  
+**Varighet**: 30–45 minutter  
 **Vanskelighetsgrad**: ⭐
 
-#### Hva du vil lære
-- Forstå grunnleggende om Azure Developer CLI
-- Installere AZD på din plattform
-- Din første vellykkede distribusjon
+#### Dette lærer du
+- Forstå det grunnleggende i Azure Developer CLI
+- Installere AZD på plattformen din
+- Gjennomføre din første vellykkede distribusjon
 
 #### Læringsressurser
 - **🎯 Start her**: [Hva er Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
 - **📖 Teori**: [AZD-grunnleggende](docs/chapter-01-foundation/azd-basics.md) - Kjernebegreper og terminologi
-- **⚙️ Oppsett**: [Installasjon & oppsett](docs/chapter-01-foundation/installation.md) - Plattformspecifikke guider
-- **🛠️ Praktisk**: [Ditt første prosjekt](docs/chapter-01-foundation/first-project.md) - Trinnvis veiledning
-- **📋 Kjapp referanse**: [Kommando-jukseliste](resources/cheat-sheet.md)
+- **⚙️ Oppsett**: [Installasjon og oppsett](docs/chapter-01-foundation/installation.md) - Veiledninger for hver plattform
+- **🛠️ Praktisk arbeid**: [Ditt første prosjekt](docs/chapter-01-foundation/first-project.md) - Trinnvis veiledning
+- **📋 Hurtigreferanse**: [Kommandojukselapp](resources/cheat-sheet.md)
 
 #### Praktiske øvelser
 ```bash
@@ -330,9 +330,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**💡 Kapittelresultat**: Vellykket distribuere en enkel nettapplikasjon til Azure ved å bruke AZD
+**💡 Resultat av kapittelet**: Distribuer en enkel nettapplikasjon til Azure ved hjelp av AZD
 
-**✅ Suksessvalidering:**
+**✅ Validering av måloppnåelse:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
@@ -343,29 +343,29 @@ azd show                # Displays running app URL
 azd down --force --purge  # Cleans up resources
 ```
 
-**📊 Tidsbruk:** 30-45 minutter  
-**📈 Ferdighetsnivå etterpå:** Kan distribuere grunnleggende applikasjoner selvstendig
+**📊 Tidsbruk:** 30–45 minutter  
+**📈 Kompetansenivå etterpå:** Kan distribuere grunnleggende applikasjoner på egen hånd
 
 ---
 
-### 🤖 Kapittel 2: AI-Først Utvikling (Anbefalt for AI-utviklere)
+### 🤖 Kapittel 2: AI-først-utvikling (Anbefales for AI-utviklere)
 **Forutsetninger**: Kapittel 1 fullført  
-**Varighet**: 1-2 timer  
+**Varighet**: 1–2 timer  
 **Vanskelighetsgrad**: ⭐⭐
 
-#### Hva du vil lære
-- Microsoft Foundry-integrasjon med AZD
+#### Dette lærer du
+- Integrering av Microsoft Foundry med AZD
 - Distribuere AI-drevne applikasjoner
-- Forstå AI-tjenestekonfigurasjoner
+- Forstå konfigurasjoner av AI-tjenester
 
 #### Læringsressurser
-- **🎯 Start her**: [Microsoft Foundry-integrasjon](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI-agenter**: [AI-agenter-guide](docs/chapter-02-ai-development/agents.md) - Distribuere intelligente agenter med AZD
-- **📖 Mønstre**: [AI modeller distribusjon](docs/chapter-02-ai-development/ai-model-deployment.md) - Distribuere og administrere AI-modeller
-- **🛠️ Workshop**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Gjør dine AI-løsninger AZD-klare
-- **🎥 Interaktiv guide**: [Workshop-materiale](workshop/README.md) - Nettleserbasert læring med MkDocs * DevContainer-miljø
+- **🎯 Start her**: [Integrering av Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 AI-agenter**: [Veiledning for AI-agenter](docs/chapter-02-ai-development/agents.md) - Distribuer intelligente agenter med AZD
+- **📖 Mønstre**: [Utrulling av AI-modeller](docs/chapter-02-ai-development/ai-model-deployment.md) - Distribuer og administrer AI-modeller
+- **🛠️ Workshop**: [AI-workshoplaboratorium](docs/chapter-02-ai-development/ai-workshop-lab.md) - Gjør AI-løsningene dine klare for AZD
+- **🎥 Interaktiv veiledning**: [Workshopmateriell](workshop/README.md) - Nettleserbasert læring med MkDocs * DevContainer-miljø
 - **📋 Maler**: [Microsoft Foundry-maler](#featured-microsoft-foundry-templates)
-- **📝 Eksempler**: [AZD distribusjons-eksempler](examples/README.md)
+- **📝 Eksempler**: [Eksempler på AZD-distribusjon](examples/README.md)
 
 #### Praktiske øvelser
 ```bash
@@ -378,9 +378,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Kapittelresultat**: Distribuere og konfigurere en AI-drevet chatapplikasjon med RAG-funksjoner
+**💡 Resultat av kapittelet**: Distribuer og konfigurer en AI-drevet chatteapplikasjon med RAG-funksjoner
 
-**✅ Suksessvalidering:**
+**✅ Validering av måloppnåelse:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,31 +392,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Tidsbruk:** 1-2 timer  
-**📈 Ferdighetsnivå etterpå:** Kan distribuere AI-læringsapplikasjoner og identifisere ytterligere produksjonsberedskapsbehov
-**💰 Kostnadsbevissthet:** Forstå utviklingskostnader på $80-150/måned, produksjonskostnader $300-3500/måned
+**📊 Tidsbruk:** 1–2 timer  
+**📈 Kompetansenivå etterpå:** Kan distribuere AI-læringsapplikasjoner og identifisere ytterligere krav for produksjonsklargjøring
+**💰 Kostnadsbevissthet:** Forstå $80-150/i månedlige utviklingskostnader, $300-3500/i månedlige produksjonskostnader
 
-#### 💰 Kostnadshensyn for AI-distribusjoner
+#### 💰 Kostnadshensyn ved AI-distribusjoner
 
 **Utviklingsmiljø (Anslått $80-150/måned):**
-- Microsoft Foundry-modeller (Betal-ettersom-du-går): $0-50/måned (basert på token-bruk)
-- AI Search (Basisnivå): $75/måned
-- Container Apps (Konsum): $0-20/måned
+- Microsoft Foundry-modeller (Betal etter forbruk): $0-50/måned (basert på tokenbruk)
+- AI Search (Grunnleggende nivå): $75/måned
+- Container Apps (Forbruksbasert): $0-20/måned
 - Lagring (Standard): $1-5/måned
 
 **Produksjonsmiljø (Anslått $300-3,500+/måned):**
-- Microsoft Foundry-modeller (PTU for konsekvent ytelse): $3.000+/måned ELLER Betal-ettersom-du-går med høyt volum
+- Microsoft Foundry-modeller (PTU for jevn ytelse): $3,000+/måned ELLER betal etter forbruk ved høyt volum
 - AI Search (Standardnivå): $250/måned
 - Container Apps (Dedikert): $50-100/måned
 - Application Insights: $5-50/måned
 - Lagring (Premium): $10-50/måned
 
-**💡 Kostnadsoptimaliseringstips:**
-- Sjekk modellinferansepriser og konto-spesifikke kreditter; Azure OpenAI inkluderer ikke en universell gratis månedlig kvote på 50.000 token
-- Kjør `azd down` for å slette ressurser når de ikke lenger er nødvendige, etter gjennomgang av det valgte miljøet
-- Start med forbruksbasert fakturering, oppgrader til PTU kun for produksjon
-- Bruk `azd provision --preview` for å inspisere planlagt infrastruktur, og pris deretter ressursene med Azure Pricing Calculator
-- Aktiver autoskalering: betal kun for faktisk bruk
+**💡 Tips for kostnadsoptimalisering:**
+- Sjekk priser for modellinferens og kreditter som gjelder for kontoen din; Azure OpenAI inkluderer ikke en universell gratis månedskvote på 50 000 token
+- Kjør `azd down` for å slette ressurser når de ikke lenger trengs, etter at du har gjennomgått det valgte miljøet
+- Start med forbruksbasert fakturering, og oppgrader til PTU bare for produksjon
+- Bruk `azd provision --preview` for å undersøke den planlagte infrastrukturen, og beregn deretter prisen på de resulterende ressursene med Azure-priskalkulatoren
+- Aktiver automatisk skalering: betal bare for faktisk bruk
 
 **Kostnadsovervåking:**
 ```bash
@@ -429,68 +429,68 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Kapittel 3: Konfigurasjon & Autentisering
+### ⚙️ Kapittel 3: Konfigurasjon og autentisering
 **Forutsetninger**: Kapittel 1 fullført  
-**Varighet**: 45-60 minutter  
+**Varighet**: 45–60 minutter  
 **Vanskelighetsgrad**: ⭐⭐
 
-#### Hva du vil lære
-- Miljøkonfigurasjon og administrasjon
-- Autentisering og sikkerhets beste praksis
-- Ressursnavngivning og organisering
+#### Dette lærer du
+- Konfigurering og administrasjon av miljøer
+- Anbefalte fremgangsmåter for autentisering og sikkerhet
+- Navngiving og organisering av ressurser
 
 #### Læringsressurser
-- **📖 Konfigurasjon**: [Konfigurasjonsguide](docs/chapter-03-configuration/configuration.md) - Miljøoppsett
+- **📖 Konfigurasjon**: [Konfigurasjonsveiledning](docs/chapter-03-configuration/configuration.md) - Oppsett av miljø
 - **🔐 Sikkerhet**: [Autentiseringsmønstre og administrert identitet](docs/chapter-03-configuration/authsecurity.md) - Autentiseringsmønstre
-- **📝 Eksempler**: [Databaseapp-eksempel](examples/database-app/README.md) - AZD databaseeksempler
+- **📝 Eksempler**: [Eksempel på databaseapp](examples/database-app/README.md) - AZD-databaseeksempler
 
 #### Praktiske øvelser
-- Konfigurer flere miljøer (utvikling, staging, produksjon)
-- Sett opp autentisering med administrert identitet
+- Konfigurer flere miljøer (utvikling, test, produksjon)
+- Konfigurer autentisering med administrert identitet
 - Implementer miljøspesifikke konfigurasjoner
 
-**💡 Kapittelresultat**: Administrere flere miljøer med riktig autentisering og sikkerhet
+**💡 Resultat av kapittelet**: Administrer flere miljøer med riktig autentisering og sikkerhet
 
 ---
 
-### 🏗️ Kapittel 4: Infrastruktur som kode & Distribusjon
-**Forutsetninger**: Kapitler 1-3 fullført  
-**Varighet**: 1-1,5 timer  
+### 🏗️ Kapittel 4: Infrastruktur som kode og distribusjon
+**Forutsetninger**: Kapittel 1–3 fullført  
+**Varighet**: 1–1,5 timer  
 **Vanskelighetsgrad**: ⭐⭐⭐
 
-#### Hva du vil lære
+#### Dette lærer du
 - Avanserte distribusjonsmønstre
 - Infrastruktur som kode med Bicep
-- Strategier for ressursprovisjonering
+- Strategier for klargjøring av ressurser
 
 #### Læringsressurser
-- **📖 Distribusjon**: [Distribusjonsguide](docs/chapter-04-infrastructure/deployment-guide.md) - Fullstendige arbeidsflyter
-- **🏗️ Provisjonering**: [Provisjonering av ressurser](docs/chapter-04-infrastructure/provisioning.md) - Azure ressursadministrasjon
-- **📝 Eksempler**: [Container app-eksempel](../../examples/container-app) - Containeriserte distribusjoner
+- **📖 Distribusjon**: [Distribusjonsveiledning](docs/chapter-04-infrastructure/deployment-guide.md) - Komplette arbeidsflyter
+- **🏗️ Klargjøring**: [Klargjøring av ressurser](docs/chapter-04-infrastructure/provisioning.md) - Administrasjon av Azure-ressurser
+- **📝 Eksempler**: [Eksempel på Container App](../../examples/container-app) - Containerbaserte distribusjoner
 
 #### Praktiske øvelser
-- Lag tilpassede Bicep-maler
+- Opprett egendefinerte Bicep-maler
 - Distribuer applikasjoner med flere tjenester
-- Implementer blå-grønn distribusjonsstrategi
+- Implementer strategier for blågrønn distribusjon
 
-**💡 Kapittelresultat**: Distribuere komplekse multi-tjeneste applikasjoner ved hjelp av tilpassede infrastruktursmaler
+**💡 Resultat av kapittelet**: Distribuer komplekse applikasjoner med flere tjenester ved hjelp av egendefinerte infrastrukturmaler
 
 ---
 
-### 🎯 Kapittel 5: Multi-Agent AI-Løsninger (Avansert)
-**Forutsetninger**: Kapitler 1-2 fullført  
-**Varighet**: 2-3 timer  
+### 🎯 Kapittel 5: AI-løsninger med flere agenter (Avansert)
+**Forutsetninger**: Kapittel 1–2 fullført  
+**Varighet**: 2–3 timer  
 **Vanskelighetsgrad**: ⭐⭐⭐⭐
 
-#### Hva du vil lære
-- Multi-agent arkitekturmønstre
-- Agentorkestrering og koordinering
-- Produksjonsklare AI-distribusjoner
+#### Dette lærer du
+- Arkitekturmønstre for flere agenter
+- Orkestrering og koordinering av agenter
+- AI-distribusjoner som er klare for produksjon
 
 #### Læringsressurser
-- **🤖 Utvalgt design**: [Detaljhandel Multi-Agent Løsning](examples/retail-scenario.md) - Arkitekturtegning, ikke en komplett applikasjon
-- **🛠️ ARM-maler**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastrukturrammeverk; gjennomgå forutsetninger og manglende applikasjonskomponenter
-- **📖 Arkitektur**: [Mønstre for koordinering av flere agenter](docs/chapter-06-pre-deployment/coordination-patterns.md) - Mønstre
+- **🤖 Utvalgt design**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Arkitekturplan, ikke en komplett applikasjon
+- **🛠️ ARM-maler**: [ARM-malpakke](../../examples/retail-multiagent-arm-template) - Infrastrukturskjelett; gjennomgå forutsetninger og manglende applikasjonskomponenter
+- **📖 Arkitektur**: [Koordineringsmønstre for flere agenter](docs/chapter-06-pre-deployment/coordination-patterns.md) - Mønstre
 
 #### Praktiske øvelser
 ```bash
@@ -502,114 +502,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Kapittelresultat**: Forstå design av multi-agent og identifisere implementering, validering og operasjonelt arbeid som kreves utover et infrastrukturrammeverk
+**💡 Resultat av kapittelet**: Forstå design av systemer med flere agenter, og identifiser implementerings-, validerings- og driftsarbeidet som kreves utover et infrastrukturskjelett
 
 ---
 
-### 🔍 Kapittel 6: Validering og planlegging før utrulling
+### 🔍 Kapittel 6: Validering og planlegging før distribusjon
 **Forutsetninger**: Kapittel 4 fullført  
 **Varighet**: 1 time  
 **Kompleksitet**: ⭐⭐
 
-#### Hva du vil lære
+#### Dette lærer du
 - Kapasitetsplanlegging og ressursvalidering
 - Strategier for valg av SKU
-- Forhåndssjekker og automatisering
+- Kontroller før distribusjon og automatisering
 
 #### Læringsressurser
 - **📊 Planlegging**: [Kapasitetsplanlegging](docs/chapter-06-pre-deployment/capacity-planning.md) - Ressursvalidering
-- **💰 Valg**: [SKU-valg](docs/chapter-06-pre-deployment/sku-selection.md) - Kostnadseffektive valg
-- **✅ Validering**: [Forhåndssjekker](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatiserte skript
+- **💰 Valg**: [Valg av SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Kostnadseffektive valg
+- **✅ Validering**: [Kontroller før distribusjon](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatiserte skript
 
 #### Praktiske øvelser
-- Kjør scripts for kapasitetsvalidering
-- Optimaliser SKU-valg for kostnader
-- Implementer automatiserte forhåndssjekker før utrulling
+- Kjør skript for kapasitetsvalidering
+- Optimaliser SKU-valg med tanke på kostnader
+- Implementer automatiserte kontroller før distribusjon
 
-**💡 Kapittelresultat**: Validere og optimalisere utrullinger før utførelse
+**💡 Resultat av kapittelet**: Valider og optimaliser distribusjoner før de kjøres
 
 ---
 
-### 🚨 Kapittel 7: Feilsøking og debugging
-**Forutsetninger**: Ethvert utrullingskapittel fullført  
+### 🚨 Kapittel 7: Feilsøking og feilsøking
+**Forutsetninger**: Et valgfritt distribusjonskapittel fullført  
 **Varighet**: 1–1,5 timer  
 **Kompleksitet**: ⭐⭐
 
-#### Hva du vil lære
-- Systematiske debugging-metoder
+#### Dette lærer du
+- Systematiske feilsøkingsmetoder
 - Vanlige problemer og løsninger
-- AI-spesifikk feilsøking
+- Feilsøking for kunstig intelligens
 
 #### Læringsressurser
-- **🔧 Vanlige problemer**: [Vanlige problemer](docs/chapter-07-troubleshooting/common-issues.md) - FAQ og løsninger
-- **🕵️ Debugging**: [Debugging-guide](docs/chapter-07-troubleshooting/debugging.md) - Trinn-for-trinn strategier
-- **🤖 AI-problemer**: [AI-spesifikk feilsøking](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problemer med AI-tjenester
+- **🔧 Vanlige problemer**: [Vanlige problemer](docs/chapter-07-troubleshooting/common-issues.md) - Vanlige spørsmål og løsninger
+- **🕵️ Feilsøking**: [Feilsøkingsveiledning](docs/chapter-07-troubleshooting/debugging.md) - Trinnvise strategier
+- **🤖 KI-problemer**: [Feilsøking for KI-spesifikke problemer](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problemer med KI-tjenester
 
 #### Praktiske øvelser
-- Diagnostiser feil ved utrulling
-- Løs autentiseringsproblemer
-- Feilsøk AI-tjenestens tilkobling
+- Diagnostiser distribusjonsfeil
+- Løs problemer med autentisering
+- Feilsøk tilkobling til KI-tjenester
 
-**💡 Kapittelresultat**: Selvstendig diagnostisere og løse vanlige utrullingsproblemer
+**💡 Resultat av kapittelet**: Diagnostiser og løs vanlige distribusjonsproblemer på egen hånd
 
 ---
 
-### 🏢 Kapittel 8: Produksjons- og bedriftsmønstre
-**Forutsetninger**: Kapitler 1-4 fullført  
-**Varighet**: 2-3 timer  
+### 🏢 Kapittel 8: Mønstre for produksjon og virksomheter
+**Forutsetninger**: Kapittel 1–4 fullført  
+**Varighet**: 2–3 timer  
 **Kompleksitet**: ⭐⭐⭐⭐
 
-#### Hva du vil lære
-- Strategier for produksjonsutrulling
-- Sikkerhetsmønstre for bedrifter
-- Overvåkning og kostnadsoptimalisering
+#### Dette lærer du
+- Strategier for produksjonsdistribusjon
+- Sikkerhetsmønstre for virksomheter
+- Overvåking og kostnadsoptimalisering
 
 #### Læringsressurser
-- **🏭 Produksjon**: [Beste praksiser for produksjons-AI](docs/chapter-08-production/production-ai-practices.md) - Bedriftsmønstre
-- **📝 Eksempler**: [Mikrotjeneste-eksempel](../../examples/microservices) - Komplekse arkitekturer
-- **📊 Overvåkning**: [Integrasjon med Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Overvåkning
+- **🏭 Produksjon**: [Anbefalte fremgangsmåter for KI i produksjon](docs/chapter-08-production/production-ai-practices.md) - Mønstre for virksomheter
+- **📝 Eksempler**: [Eksempel på mikrotjenester](../../examples/microservices) - Komplekse arkitekturer
+- **📊 Overvåking**: [Integrering med Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Overvåking
 
 #### Praktiske øvelser
-- Implementer bedriftsikkerhetsmønstre
-- Sett opp omfattende overvåkning
-- Rull ut til produksjon med riktig styring
+- Implementer sikkerhetsmønstre for virksomheter
+- Konfigurer omfattende overvåking
+- Distribuer til produksjon med riktig styring
 
-**💡 Kapittelresultat**: Rull ut bedriftsklare applikasjoner med full produksjonskapasitet
+**💡 Resultat av kapittelet**: Distribuer applikasjoner som er klare for virksomhetsbruk, med full produksjonsfunksjonalitet
 
 ---
 
-## 🎓 Workshopoversikt: Praktisk læringserfaring
+## 🎓 Workshopoversikt: Praktisk læring
 
-> **⚠️ WORKSHOP STATUS: Aktiv utvikling**  
-> Workshop-materialene er under utvikling og forbedring. Kjerne-moduler fungerer, men noen avanserte seksjoner er uferdige. Vi jobber aktivt for å fullføre alt innhold. [Følg fremdrift →](workshop/README.md)
+> **⚠️ WORKSHOPSTATUS: Under utvikling**  
+> Workshopmateriellet utvikles og forbedres for tiden. Kjernemodulene fungerer, men enkelte avanserte deler er ufullstendige. Vi jobber aktivt med å ferdigstille alt innholdet. [Følg fremdriften →](workshop/README.md)
 
-### Interaktivt workshopmateriale
+### Interaktive workshopressurser
 **Omfattende praktisk læring med nettleserbaserte verktøy og veiledede øvelser**
 
-Vårt workshopmateriale gir en strukturert, interaktiv læringsopplevelse som utfyller kapittelbasert pensum ovenfor. Workshoppen er designet for både selvstyrt læring og instruktørledede økter.
+Workshopressursene våre gir en strukturert, interaktiv læringsopplevelse som utfyller den kapittelbaserte læreplanen ovenfor. Workshopen er utviklet både for læring i eget tempo og instruktørledede økter.
 
-#### 🛠️ Workshop-funksjoner
-- **Nettleserbasert brukergrensesnitt**: Fullverdig MkDocs-basert workshop med søk, kopiering og tema-funksjoner
-- **GitHub Codespaces-integrasjon**: Ett-klikk oppsett av utviklingsmiljø
-- **Strukturert læringsløp**: 8 modul-baserte veiledede øvelser (totalt 3-4 timer)
-- **Progressiv metodikk**: Introduksjon → Valg → Validering → Nedbryting → Konfigurasjon → Tilpasning → Opprydding → Oppsummering
+#### 🛠️ Workshopfunksjoner
+- **Nettleserbasert grensesnitt**: Komplett MkDocs-basert workshop med søke-, kopierings- og temafunksjoner
+- **Integrering med GitHub Codespaces**: Konfigurer et utviklingsmiljø med ett klikk
+- **Strukturert læringsløp**: Veiledede øvelser i 8 moduler (3–4 timer totalt)
+- **Trinnvis metodikk**: Introduksjon → Valg → Validering → Nedbryting → Konfigurering → Tilpasning → Fjerning → Oppsummering
 - **Interaktivt DevContainer-miljø**: Forhåndskonfigurerte verktøy og avhengigheter
 
-#### 📚 Workshop-modulstruktur
-Workshoppen følger en **8-modulers progressiv metodikk** som tar deg fra oppdagelse til mestring av utrulling:
+#### 📚 Workshopens modulstruktur
+Workshopen følger en **trinnvis metodikk med 8 moduler** som tar deg fra utforsking til mestring av distribusjon:
 
-| Modul | Emne | Hva du vil gjøre | Varighet |
+| Modul | Emne | Dette skal du gjøre | Varighet |
 |--------|-------|----------------|----------|
-| **0. Introduksjon** | Workshop-oversikt | Forstå læringsmål, forutsetninger og workshop-struktur | 15 min |
-| **1. Valg** | Malutforskning | Utforsk AZD-maler og velg riktig AI-mal for ditt scenario | 20 min |
-| **2. Validering** | Distribuer og verifiser | Distribuer malen med `azd up` og valider at infrastrukturen fungerer | 30 min |
-| **3. Nedbryting** | Forstå struktur | Bruk GitHub Copilot til å utforske malarkitektur, Bicep-filer og kodeorganisering | 30 min |
-| **4. Konfigurasjon** | dypdykk i azure.yaml | Bli mester i `azure.yaml` konfigurasjon, livssyklus hooks og miljøvariabler | 30 min |
-| **5. Tilpasning** | Gjør det personlig | Aktiver AI Search, tracing, evaluering og tilpass for ditt scenario | 45 min |
-| **6. Opprydding** | Rydd opp | Trygt fjern ressurser med `azd down --purge` | 15 min |
-| **7. Oppsummering** | Neste steg | Gå gjennom oppnåelser, nøkkelbegreper og fortsett læringsreisen | 15 min |
+| **0. Introduksjon** | Workshopoversikt | Forstå læringsmål, forutsetninger og workshopstruktur | 15 min |
+| **1. Valg** | Utforsking av maler | Utforsk AZD-maler og velg riktig KI-mal for ditt scenario | 20 min |
+| **2. Validering** | Distribuer og bekreft | Distribuer malen med `azd up` og bekreft at infrastrukturen fungerer | 30 min |
+| **3. Nedbryting** | Forstå strukturen | Bruk GitHub Copilot til å utforske malarkitektur, Bicep-filer og kodeorganisering | 30 min |
+| **4. Konfigurering** | Grundig gjennomgang av azure.yaml | Bli ekspert på `azure.yaml` konfigurering, livssykluskroker og miljøvariabler | 30 min |
+| **5. Tilpasning** | Gjør den til din egen | Aktiver KI-søk, sporing og evaluering, og tilpass til ditt scenario | 45 min |
+| **6. Fjerning** | Rydd opp | Fjern ressurser på en trygg måte med `azd down --purge` | 15 min |
+| **7. Oppsummering** | Neste steg | Gå gjennom hva du har oppnådd og de viktigste konseptene, og fortsett læringsreisen | 15 min |
 
-**Workshop-flyt:**
+**Workshopforløp:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +618,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Komme i gang med workshoppen
+#### 🚀 Kom i gang med workshopen
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,158 +629,158 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Læringsmål for workshoppen
-Ved å fullføre workshoppen vil deltakerne:
-- **Distribuere produksjonsklare AI-applikasjoner**: Bruk AZD med Microsoft Foundry-tjenester
-- **Mestre multi-agent arkitekturer**: Implementere koordinerte AI-agentløsninger
-- **Implementere sikkerhetsbeste praksis**: Konfigurer autentisering og tilgangskontroll
-- **Optimalisere for skalering**: Design kostnadseffektive og ytelsessterke utrullinger
-- **Feilsøke utrullinger**: Løse vanlige problemer selvstendig
+#### 🎯 Læringsutbytte fra workshopen
+Når workshopen er fullført, vil deltakerne kunne:
+- **Distribuere KI-applikasjoner for produksjon**: Bruke AZD med Microsoft Foundry-tjenester
+- **Mestre arkitekturer med flere agenter**: Implementere koordinerte KI-agentløsninger
+- **Implementere anbefalte sikkerhetsrutiner**: Konfigurere autentisering og tilgangskontroll
+- **Optimalisere for skalering**: Utforme kostnadseffektive distribusjoner med høy ytelse
+- **Feilsøke distribusjoner**: Løse vanlige problemer på egen hånd
 
-#### 📖 Workshop-ressurser
-- **🎥 Interaktiv veiledning**: [Workshop-materialer](workshop/README.md) - Nettleserbasert læringsmiljø
-- **📋 Modul-for-modul instruksjoner**:
-  - [0. Introduksjon](workshop/docs/instructions/0-Introduction.md) - Workshop-oversikt og målsetninger
-  - [1. Valg](workshop/docs/instructions/1-Select-AI-Template.md) - Finn og velg AI-maler
-  - [2. Validering](workshop/docs/instructions/2-Validate-AI-Template.md) - Distribuer og verifiser maler
-  - [3. Nedbryting](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Utforsk malarkitektur
-  - [4. Konfigurasjon](workshop/docs/instructions/4-Configure-AI-Template.md) - Mester azure.yaml
-  - [5. Tilpasning](workshop/docs/instructions/5-Customize-AI-Template.md) - Tilpass for ditt scenario
-  - [6. Opprydding](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Rydd opp ressurser
+#### 📖 Workshopressurser
+- **🎥 Interaktiv veiledning**: [Workshopmateriell](workshop/README.md) - Nettleserbasert læringsmiljø
+- **📋 Instruksjoner modul for modul**:
+  - [0. Introduksjon](workshop/docs/instructions/0-Introduction.md) - Workshopoversikt og mål
+  - [1. Valg](workshop/docs/instructions/1-Select-AI-Template.md) - Finn og velg KI-maler
+  - [2. Validering](workshop/docs/instructions/2-Validate-AI-Template.md) - Distribuer og bekreft maler
+  - [3. Nedbryting](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Utforsk malarkitekturen
+  - [4. Konfigurering](workshop/docs/instructions/4-Configure-AI-Template.md) - Bli ekspert på azure.yaml
+  - [5. Tilpasning](workshop/docs/instructions/5-Customize-AI-Template.md) - Tilpass til ditt scenario
+  - [6. Fjerning](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Rydd opp i ressurser
   - [7. Oppsummering](workshop/docs/instructions/7-Wrap-up.md) - Gjennomgang og neste steg
-- **🛠️ AI Workshop Lab**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI-fokuserte øvelser
-- **💡 Rask start**: [Workshop oppsettguide](workshop/README.md#browser-based-guide) - Miljøkonfigurasjon
+- **🛠️ KI-workshoplaboratorium**: [KI-workshoplaboratorium](docs/chapter-02-ai-development/ai-workshop-lab.md) - Øvelser med fokus på KI
+- **💡 Hurtigstart**: [Oppsettsveiledning for workshopen](workshop/README.md#browser-based-guide) - Konfigurering av miljøet
 
-**Perfekt for**: Bedriftstrening, universitetskurs, selvstudium og utvikler-bootcamps.
+**Passer perfekt for**: Bedriftsopplæring, universitetskurs, læring i eget tempo og utvikleropplæringsprogrammer.
 
 ---
 
 ## 📖 Dypdykk: AZD-funksjoner
 
-Utover det grunnleggende tilbyr AZD kraftige funksjoner for produksjonsutrullinger:
+Utover det grunnleggende tilbyr AZD kraftige funksjoner for produksjonsdistribusjoner:
 
-- **Malbaserte utrullinger** - Bruk forhåndsbygde maler for vanlige applikasjonsmønstre
+- **Malerbaserte distribusjoner** - Bruk ferdigbygde maler for vanlige applikasjonsmønstre
 - **Infrastruktur som kode** - Administrer Azure-ressurser med Bicep eller Terraform  
-- **Integrerte arbeidsflyter** - Sømløst provisjonere, distribuere og overvåke applikasjoner
-- **Utviklervennlig** - Optimalisert for utviklerproduktivitet og opplevelse
+- **Integrerte arbeidsflyter** - Klargjør, distribuer og overvåk applikasjoner sømløst
+- **Utviklervennlig** - Optimalisert for utviklerproduktivitet og brukeropplevelse
 
-### **AZD + Microsoft Foundry: Perfekt for AI-utrullinger**
+### **AZD + Microsoft Foundry: Perfekt for KI-distribusjoner**
 
-**Hvorfor AZD for AI-løsninger?** AZD løser topputfordringer AI-utviklere møter:
+**Hvorfor bruke AZD for KI-løsninger?** AZD håndterer de største utfordringene KI-utviklere står overfor:
 
-- **AI-klare maler** - Forhåndskonfigurerte maler for Microsoft Foundry-modeller, Azure AI-tjenester og ML-arbeidsbelastninger
-- **Sikre AI-utrullinger** - Innebygde sikkerhetsmønstre for AI-tjenester, API-nøkler og modellendepunkter  
-- **Produksjons-AI-mønstre** - Beste praksiser for skalerbare og kostnadseffektive AI-applikasjonsutrullinger
-- **Ende-til-ende AI-arbeidsflyter** - Fra modellutvikling til produksjonsutrulling med korrekt overvåkning
-- **Kostnadsoptimalisering** - Smarte ressursallokerings- og skaleringsstrategier for AI-arbeidsbelastninger
-- **Microsoft Foundry-integrasjon** - Sømløs tilkobling til Microsoft Foundry-modellkatalog og endepunkter
+- **Maler klargjort for KI** - Forhåndskonfigurerte maler for Microsoft Foundry Models, Azure AI Services og arbeidsbelastninger for maskinlæring
+- **Sikre KI-distribusjoner** - Innebygde sikkerhetsmønstre for KI-tjenester, API-nøkler og modellendepunkter  
+- **KI-mønstre for produksjon** - Anbefalte fremgangsmåter for skalerbare og kostnadseffektive KI-applikasjonsdistribusjoner
+- **KI-arbeidsflyter fra start til slutt** - Fra modellutvikling til produksjonsdistribusjon med riktig overvåking
+- **Kostnadsoptimalisering** - Smart ressursallokering og skaleringsstrategier for KI-arbeidsbelastninger
+- **Integrering med Microsoft Foundry** - Sømløs tilkobling til modellkatalogen og endepunktene i Microsoft Foundry
 
 ---
 
-## 🎯 Maler & Eksempelsamling
+## 🎯 Bibliotek med maler og eksempler
 
 ### Utvalgt: Microsoft Foundry-maler
-**Start her hvis du utruller AI-applikasjoner!**
+**Start her hvis du distribuerer KI-applikasjoner!**
 
-> **Merk:** Disse malene demonstrerer ulike AI-mønstre. Noen er eksterne Azure Samples, andre er lokale implementeringer.
+> **Merk:** Disse malene viser ulike KI-mønstre. Noen er eksterne Azure Samples, andre er lokale implementeringer.
 
 | Mal | Kapittel | Kompleksitet | Tjenester | Type |
 |----------|---------|------------|----------|------|
-| [**Kom i gang med AI-chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Kapittel 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Ekstern |
-| [**Kom i gang med AI-agenter**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapittel 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Ekstern |
-| [**Azure Search + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapittel 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (standard) + Storage | Ekstern |
-| [**OpenAI Chat App Raskstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapittel 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Ekstern |
+| [**Kom i gang med KI-chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Kapittel 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Ekstern |
+| [**Kom i gang med KI-agenter**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapittel 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Ekstern |
+| [**Azure Search + OpenAI-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapittel 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (standard) + Storage | Ekstern |
+| [**Hurtigstart for OpenAI-chatapp**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapittel 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Ekstern |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapittel 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Ekstern |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Kapittel 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Ekstern |
-| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Kapittel 5 | ⭐⭐⭐⭐ | Foreslått arkitektur og infrastruktur-rammeverk; applikasjonsimplementering kreves | **Lokal mal** |
+| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Kapittel 5 | ⭐⭐⭐⭐ | Foreslått arkitektur og infrastrukturskjelett; applikasjonen må implementeres | **Lokal plan** |
 
-### Utvalgt: Fullstendige læringsscenarioer
-**Produksjonsklare applikasjonsmaler koblet til læringskapitler**
+### Utvalgt: Komplette læringsscenarioer
+**Applikasjonsmaler klare for produksjon, knyttet til læringskapitlene**
 
-| Mal | Læringskapittel | Kompleksitet | Nøkkellæring |
+| Mal | Læringskapittel | Kompleksitet | Viktig læringspunkt |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapittel 2 | ⭐ | Grunnleggende AI-utrullingsmønstre |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapittel 2 | ⭐ | Grunnleggende mønstre for KI-distribusjon |
 | [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapittel 2 | ⭐⭐ | RAG-implementering med Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapittel 2 | ⭐⭐ | Agent-støttet chat og testsituasjonsspesifikke evalueringer |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapittel 5 | ⭐⭐⭐ | Agent-rammeverk og funksjonskall |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Kapittel 8 | ⭐⭐⭐ | Bedrifts-AI-orkestrering |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Kapittel 5 | ⭐⭐⭐⭐ | Multi-agent arkitektur med kunde- og lageragenter |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapittel 2 | ⭐⭐ | Agentbasert chat og evalueringstester som er spesifikke for eksemplet |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapittel 5 | ⭐⭐⭐ | Agentrammeverk og funksjonskall |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Kapittel 8 | ⭐⭐⭐ | KI-orkestrering for virksomheter |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Kapittel 5 | ⭐⭐⭐⭐ | Arkitektur med flere agenter, med kunde- og lageragenter |
 
-### Læringstype etter eksempel
+### Læring gjennom eksempeltype
 
-> **📌 Lokale vs. eksterne eksempler:**  
-> **Lokale eksempler** (i dette repoet) = Sjekk eksempelets README for implementeringsstatus og forutsetninger
-> **Eksterne eksempler** (Azure Samples) = Klone fra lenkede repoer
+> **📌 Lokale kontra eksterne eksempler:**  
+> **Lokale eksempler** (i dette repoet) = Se README-filen for eksemplet for å kontrollere implementeringsstatus og forutsetninger
+> **Eksterne eksempler** (Azure Samples) = Klon fra de tilknyttede repositoriene
 
-#### Lokale eksempler (klare til bruk)
-- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Arkitekturmønster med ARM-infrastruktur-rammeverk
+#### Lokale eksempler (Klar til bruk)
+- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Arkitekturplan med et ARM-infrastrukturskjelett
   - Foreslåtte roller for kunde- og lageragenter
-  - Overvåkning, evaluering og applikasjonskode må implementeres og verifiseres
-  - Å bare provisjonere ressurser gir ikke en fungerende retail-applikasjon
+  - Overvåking, evaluering og applikasjonskode må implementeres og verifiseres
+  - Det å klargjøre ressurser alene gir ikke en fungerende detaljhandelsapplikasjon
 
-#### Lokale eksempler - Container Applikasjoner (Kapittel 2-5)
-**Omfattende containerutrullings-eksempler i dette depotet:**
-- [**Container App Eksempler**](examples/container-app/README.md) - Fullstendig guide til containerutrullinger
-  - [Enkel Flask API](../../examples/container-app/simple-flask-api) - Grunnleggende REST API med scale-to-zero
-  - [Mikrotjenestearkitektur](../../examples/container-app/microservices) - To-tjeneste læringseksempel; produksjonsforsterkning krever ekstra arbeid
-  - Rask start, produksjon og avanserte utrullingsmønstre
-  - Veiledning for overvåkning, sikkerhet og kostnadsoptimalisering
+#### Lokale eksempler – containerapplikasjoner (Kapittel 2–5)
+**Omfattende eksempler på containerdistribusjon i dette repositoriet:**
+- [**Eksempler på Container App**](examples/container-app/README.md) - Komplett veiledning i containerbaserte distribusjoner
+  - [Enkel Flask-API](../../examples/container-app/simple-flask-api) - Grunnleggende REST-API med skalering til null
+  - [Mikrotjenestearkitektur](../../examples/container-app/microservices) - Læringseksempel med to tjenester; produksjonsklargjøring krever ekstra arbeid
+  - Mønstre for hurtigstart, produksjon og avansert distribusjon
+  - Veiledning om overvåking, sikkerhet og kostnadsoptimalisering
 
-#### Eksterne eksempler - Enkle applikasjoner (Kapittel 1-2)
-**Klon disse Azure Samples-depotene for å komme i gang:**
-- [Enkel webapp - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Grunnleggende utrullingsmønstre
-- [Statisk nettside - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Utrulling av statisk innhold
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Utrulling av REST API
+#### Eksterne eksempler – enkle applikasjoner (Kapittel 1–2)
+**Klon disse Azure Samples-repositoriene for å komme i gang:**
+- [Enkel webapp – Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Grunnleggende distribusjonsmønstre
+- [Statisk nettsted – React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Distribusjon av statisk innhold
+- [Container-app – Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API-distribusjon
 
-#### Eksterne eksempler - Databaseintegrasjon (Kapittel 3-4)  
-- [Database App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Database tilkoblingsmønstre
-- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverfri dataarbeidsflyt
+#### Eksterne eksempler – databaseintegrering (Kapittel 3–4)  
+- [Databaseapp – C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Mønstre for databasetilkobling
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Arbeidsflyt for serverløse data
 
-#### Eksterne eksempler - Avanserte mønstre (Kapittel 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Multi-tjeneste arkitekturer
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Bakgrunnsbehandling  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - MLOps referansemønstre; ikke en direkte AZD-mal
+#### Eksterne eksempler – avanserte mønstre (Kapittel 4–8)
+- [Java-mikrotjenester](https://github.com/Azure-Samples/java-microservices-aca-lab) - Arkitekturer med flere tjenester
+- [Container Apps-jobber](https://github.com/Azure-Samples/container-apps-jobs) - Bakgrunnsbehandling  
+- [ML-pipeline for virksomheter](https://github.com/Azure/mlops-v2) - Referansemønstre for MLOps; ikke en AZD-mal som kan brukes direkte
 
-### Eksterne mal-samlinger
-- [**Offisiell AZD Malgalleri**](https://azure.github.io/awesome-azd/) - Kuratert samling av offisielle og fellesskapsmaler
-- [**Azure Developer CLI Maler**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn maldokumentasjon
-- [**Eksempelmappe**](examples/README.md) - Lokale læringseksempler med detaljerte forklaringer
+### Eksterne malsamlinger
+- [**Offisielt AZD-malgalleri**](https://azure.github.io/awesome-azd/) - Kuratert samling av offisielle maler og fellesskapsmaler
+- [**Azure Developer CLI-maler**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Malldokumentasjon i Microsoft Learn
+- [**Eksempelkatalog**](examples/README.md) - Lokale læringseksempler med detaljerte forklaringer
 
 ---
 
-## 📚 Læringsressurser & Referanser
+## 📚 Læringsressurser og referanser
 
-### Raskereferanser
-- [**Kommando-hurtigreferanse**](resources/cheat-sheet.md) - Viktige azd-kommandoer organisert etter kapittel
-- [**Begrepsforklaring**](resources/glossary.md) - Azure og azd terminologi  
-- [**FAQ**](resources/faq.md) - Vanlige spørsmål organisert etter læringskapittel
-- [**Studieveiledning**](resources/study-guide.md) - Omfattende øvelser
+### Hurtigreferanser
+- [**Kommandofuskeark**](resources/cheat-sheet.md) - Viktige azd-kommandoer organisert etter kapittel
+- [**Ordliste**](resources/glossary.md) - Azure- og azd-terminologi  
+- [**Vanlige spørsmål**](resources/faq.md) - Vanlige spørsmål organisert etter læringskapittel
+- [**Studieveiledning**](resources/study-guide.md) - Omfattende øvingsoppgaver
 
-### Praktiske Workshops
-- [**AI Workshop Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Gjør dine AI-løsninger AZD-distribuerbare (2-3 timer)
-- [**Interaktiv Workshop**](workshop/README.md) - 8-modulers guidede øvelser med MkDocs og GitHub Codespaces
-  - Følger: Introduksjon → Valg → Validering → Nedbryting → Konfigurasjon → Tilpasning → Nedrigging → Oppsummering
+### Praktiske verksteder
+- [**Verksted for AI-laboratoriet**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Gjør AI-løsningene dine klare for AZD-distribusjon (2–3 timer)
+- [**Interaktivt verksted**](workshop/README.md) - Veiledede øvelser i 8 moduler med MkDocs og GitHub Codespaces
+  - Følger: Introduksjon → Valg → Validering → Nedbryting → Konfigurasjon → Tilpasning → Avvikling → Oppsummering
 
 ### Eksterne læringsressurser
-- [Azure Developer CLI Dokumentasjon](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Arkitektur Senter](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Pris Kalkulator](https://azure.microsoft.com/pricing/calculator/)
-- [Azure Status](https://status.azure.com/)
+- [Dokumentasjon for Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure-priskalkulator](https://azure.microsoft.com/pricing/calculator/)
+- [Azure-status](https://status.azure.com/)
 
-### AI Agent Ferdigheter for Din Editor
-- [**Microsoft Azure Ferdigheter på skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 åpne agentferdigheter for Azure AI, Foundry, distribusjon, diagnostikk, kostnadsoptimalisering, og mer. Installer dem i GitHub Copilot, Cursor, Claude Code eller hvilken som helst støttet agent:
+### AI-agentferdigheter for redigeringsprogrammet ditt
+- [**Microsoft Azure-ferdigheter på skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 åpne agentferdigheter for Azure AI, Foundry, distribusjon, diagnostikk, kostnadsoptimalisering og mer. Installer dem i GitHub Copilot, Cursor, Claude Code eller en hvilken som helst støttet agent:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Rask feilsøkingsguide
+## 🔧 Hurtigveiledning for feilsøking
 
-**Vanlige problemer nybegynnere møter og umiddelbare løsninger:**
+**Vanlige problemer nybegynnere støter på, og umiddelbare løsninger:**
 
 <details>
-<summary><strong>❌ "azd: kommando ikke funnet"</strong></summary>
+<summary><strong>❌ «azd: command not found»</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +799,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Ingen abonnement funnet" eller "Abonnement ikke satt"</strong></summary>
+<summary><strong>❌ «No subscription found» eller «Subscription not set»</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +817,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" eller "Kvote overskredet"</strong></summary>
+<summary><strong>❌ «InsufficientQuota» eller «Quota exceeded»</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +833,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" mislykkes midt i prosessen</strong></summary>
+<summary><strong>❌ «azd up» mislykkes halvveis</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +852,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Autentisering mislyktes" eller "Token utløpt"</strong></summary>
+<summary><strong>❌ «Authentication failed» eller «Token expired»</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +869,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Ressurs finnes allerede" eller navnekonflikter</strong></summary>
+<summary><strong>❌ «Resource already exists» eller navnekonflikter</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +880,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Mal-distribusjon tar for lang tid</strong></summary>
+<summary><strong>❌ Maldistribusjonen tar for lang tid</strong></summary>
 
-**Normale ventetider:**
-- Enkel webapp: 5-10 minutter
-- App med database: 10-15 minutter
-- AI-applikasjoner: 15-25 minutter (OpenAI provisjonering er treg)
+**Vanlige ventetider:**
+- Enkel nettapp: 5–10 minutter
+- App med database: 10–15 minutter
+- AI-applikasjoner: 15–25 minutter (Klargjøring av OpenAI tar lang tid)
 
 ```bash
 # Check progress
@@ -898,7 +898,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Tillatelse nektet" eller "Forbudt"</strong></summary>
+<summary><strong>❌ «Permission denied» eller «Forbidden»</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +912,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Finner ikke URL for distribuert applikasjon</strong></summary>
+<summary><strong>❌ Finner ikke URL-en til den distribuerte applikasjonen</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -929,109 +929,109 @@ azd env get-values
 
 ### 📚 Fullstendige feilsøkingsressurser
 
-- **Vanlige problemer-guide:** [Detaljerte løsninger](docs/chapter-07-troubleshooting/common-issues.md)
-- **AI-spesifikke problemer:** [AI feilsøking](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Feilsøkingsguide:** [Trinnvis feilsøking](docs/chapter-07-troubleshooting/debugging.md)
+- **Veiledning for vanlige problemer:** [Detaljerte løsninger](docs/chapter-07-troubleshooting/common-issues.md)
+- **AI-spesifikke problemer:** [Feilsøking for AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Feilsøkingsveiledning:** [Trinnvis feilsøking](docs/chapter-07-troubleshooting/debugging.md)
 - **Få hjelp:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 Kursfullføring & Sertifisering
+## 🎓 Fullføring av kurset og sertifisering
 
 ### Fremdriftssporing
-Spor læringsfremgangen din gjennom hvert kapittel:
+Følg læringsfremdriften din gjennom hvert kapittel:
 
-- [ ] **Kapittel 1**: Grunnlag & Rask start ✅
-- [ ] **Kapittel 2**: AI-først utvikling ✅  
-- [ ] **Kapittel 3**: Konfigurasjon & Autentisering ✅
-- [ ] **Kapittel 4**: Infrastruktur som kode & Distribusjon ✅
-- [ ] **Kapittel 5**: Multi-agent AI-løsninger ✅
-- [ ] **Kapittel 6**: Validering & Planlegging før distribusjon ✅
-- [ ] **Kapittel 7**: Feilsøking & Debugging ✅
-- [ ] **Kapittel 8**: Produksjon & Enterprise-mønstre ✅
+- [ ] **Kapittel 1**: Grunnlag og hurtigstart ✅
+- [ ] **Kapittel 2**: AI-først-utvikling ✅  
+- [ ] **Kapittel 3**: Konfigurasjon og autentisering ✅
+- [ ] **Kapittel 4**: Infrastruktur som kode og distribusjon ✅
+- [ ] **Kapittel 5**: AI-løsninger med flere agenter ✅
+- [ ] **Kapittel 6**: Validering og planlegging før distribusjon ✅
+- [ ] **Kapittel 7**: Feilsøking og avlusning ✅
+- [ ] **Kapittel 8**: Mønstre for produksjon og virksomheter ✅
 
-### Læringsverifisering
-Etter å ha fullført hvert kapittel, verifiser kunnskapen din ved å:
-1. **Praktisk øvelse**: Fullfør kapitlets praktiske distribusjon
-2. **Kunnskapssjekk**: Gå gjennom FAQ-seksjonen for ditt kapittel
-3. **Fellesskapsdiskusjon**: Del dine erfaringer i Azure Discord
-4. **Neste kapittel**: Gå videre til neste kompleksitetsnivå
+### Kontroll av læringsutbytte
+Når du har fullført hvert kapittel, kan du kontrollere kunnskapen din ved å:
+1. **Praktisk øvelse**: Gjennomføre kapittelets praktiske distribusjon
+2. **Kunnskapstest**: Gå gjennom delen med vanlige spørsmål for kapittelet ditt
+3. **Diskusjon i fellesskapet**: Del erfaringene dine i Azure Discord
+4. **Neste kapittel**: Gå videre til neste vanskelighetsnivå
 
-### Fordeler ved kursfullføring
+### Fordeler ved å fullføre kurset
 Når du har fullført alle kapitlene, vil du ha:
-- **Produksjonserfaring**: Distribuerte ekte AI-applikasjoner til Azure
-- **Profesjonelle ferdigheter**: Enterprise-klare distribusjonsmuligheter  
-- **Fellesskapsgjenkjennelse**: Aktiv deltaker i Azure utviklerfellesskapet
-- **Karrierefremgang**: Etterspurt AZD og AI distribusjonsekspertise
+- **Produksjonserfaring**: Distribuert ekte AI-applikasjoner til Azure
+- **Profesjonelle ferdigheter**: Distribusjonsferdigheter klare for virksomheter  
+- **Anerkjennelse i fellesskapet**: Aktivt medlem av Azure-utviklerfellesskapet
+- **Karriereutvikling**: Etterspurt kompetanse innen AZD og AI-distribusjon
 
 ---
 
-## 🤝 Fellesskap & Support
+## 🤝 Fellesskap og støtte
 
-### Få hjelp & support
+### Få hjelp og støtte
 - **Tekniske problemer**: [Rapporter feil og be om funksjoner](https://github.com/microsoft/azd-for-beginners/issues)
-- **Læringsspørsmål**: [Microsoft Azure Discord Community](https://discord.gg/microsoft-azure) og [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Spørsmål om læring**: [Microsoft Azure Discord-fellesskapet](https://discord.gg/microsoft-azure) og [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **AI-spesifikk hjelp**: Bli med i [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Dokumentasjon**: [Offisiell Azure Developer CLI dokumentasjon](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- **Dokumentasjon**: [Offisiell dokumentasjon for Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Fellesskapsinnsikt fra Microsoft Foundry Discord
+### Innsikt fra fellesskapet i Microsoft Foundry Discord
 
-**Temaer diskutert av fellesskapet:**
-- Multi-tjeneste distribusjoner, legitimasjonshåndtering og produksjonsberedskap
-- AI-spesifikke maler, feilsøkingsguider og beste praksis
+**Temaer fellesskapet diskuterer:**
+- Distribusjoner med flere tjenester, håndtering av legitimasjon og klargjøring for produksjon
+- AI-spesifikke maler, feilsøkingsveiledninger og anbefalte fremgangsmåter
 
-**Bli med i vårt fellesskap for å:**
-- Dele dine AZD + AI erfaringer og få hjelp
-- Få tidlig tilgang til nye AI-maler
-- Bidra til beste praksis for AI-distribusjon
-- Påvirke fremtidig AI + AZD funksjonsutvikling
+**Bli med i fellesskapet vårt for å:**
+- Dele AZD- og AI-erfaringene dine og få hjelp
+- Få tidlig tilgang til forhåndsversjoner av nye AI-maler
+- Bidra til anbefalte fremgangsmåter for AI-distribusjon
+- Påvirke den framtidige utviklingen av AI- og AZD-funksjoner
 
 ### Bidra til kurset
-Vi tar imot bidrag! Les vår [Bidragsveiledning](CONTRIBUTING.md) for detaljer om:
-- **Innholdsforbedringer**: Forbedre eksisterende kapitler og eksempler
-- **Nye eksempler**: Legg til virkelige scenarier og maler  
-- **Oversettelser**: Hjelp med å vedlikeholde flerspråklig støtte
-- **Feilmeldinger**: Forbedre nøyaktighet og klarhet
-- **Fellesskapsstandarder**: Følg våre inkluderende retningslinjer
+Vi tar gjerne imot bidrag! Les gjerne [veiledningen for bidragsytere](CONTRIBUTING.md) for mer informasjon om:
+- **Forbedringer av innhold**: Forbedre eksisterende kapitler og eksempler
+- **Nye eksempler**: Legg til virkelige scenarioer og maler  
+- **Oversettelse**: Bidra til å vedlikeholde støtte for flere språk
+- **Feilrapporter**: Forbedre nøyaktighet og tydelighet
+- **Standarder for fellesskapet**: Følg retningslinjene våre for et inkluderende fellesskap
 
 ---
 
 ## 📄 Kursinformasjon
 
 ### Lisens
-Dette prosjektet er lisensiert under MIT-lisensen - se [LICENSE](../../LICENSE) filen for detaljer.
+Dette prosjektet er lisensiert under MIT-lisensen – se [LICENSE](../../LICENSE) filen for mer informasjon.
 
-### Relaterte Microsoft Læringsressurser
+### Relaterte læringsressurser fra Microsoft
 
-Vårt team produserer andre omfattende læringskurs:
+Teamet vårt lager også andre omfattende læringskurs:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js for Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain for Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j for nybegynnere](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js for nybegynnere](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain for nybegynnere](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
 ### Azure / Edge / MCP / Agenter
-[![AZD for Beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI for Beginners](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP for Beginners](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents for Beginners](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AZD for nybegynnere](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI for nybegynnere](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP for nybegynnere](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI-agenter for nybegynnere](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generativ AI-serie
-[![Generative AI for Beginners](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Generativ AI-serien
+[![Generativ AI for nybegynnere](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generativ AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generativ AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generativ AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Kjernelæring
-[![ML for Beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science for Beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI for Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+### Grunnleggende læring
+[![Maskinlæring for nybegynnere](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Datavitenskap for nybegynnere](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI for nybegynnere](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Cybersikkerhet for nybegynnere](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Webutvikling for nybegynnere](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT for nybegynnere](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
@@ -1039,23 +1039,23 @@ Vårt team produserer andre omfattende læringskurs:
 
 ---
  
-### Copilot-serie
-[![Copilot for AI sammen-programmering](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### Copilot-serien
+[![Copilot for AI-parprogrammering](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Eventyr](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot-eventyret](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Kurnavigasjon
+## 🗺️ Kursnavigasjon
 
-**🚀 Klar til å starte læringen?**
+**🚀 Klar til å begynne å lære?**
 
-**Nybegynnere**: Start med [Kapittel 1: Grunnlag & Rask start](#-chapter-1-foundation--quick-start)  
-**AI-utviklere**: Gå til [Kapittel 2: AI-først utvikling](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Erfarne utviklere**: Begynn med [Kapittel 3: Konfigurasjon & Autentisering](#️-chapter-3-configuration--authentication)
+**Nybegynnere**: Start med [Kapittel 1: Grunnlag og hurtigstart](#-chapter-1-foundation--quick-start)  
+**AI-utviklere**: Gå til [Kapittel 2: AI-først-utvikling](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Erfarne utviklere**: Begynn med [Kapittel 3: Konfigurasjon og autentisering](#️-chapter-3-configuration--authentication)
 
-**Neste steg**: [Begynn Kapittel 1 - AZD Grunnleggende](docs/chapter-01-foundation/azd-basics.md) →
+**Neste steg**: [Begynn på kapittel 1 – AZD-grunnleggende](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

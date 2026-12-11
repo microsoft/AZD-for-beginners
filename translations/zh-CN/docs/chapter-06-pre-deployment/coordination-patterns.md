@@ -1,112 +1,113 @@
 # 多智能体协调模式
 
-⏱️ <strong>预计时间</strong>: 60-75 分钟 | 💰 <strong>预计费用</strong>: ~$100-300/月 | ⭐ <strong>复杂度</strong>: 高级
+⏱️ <strong>预计用时</strong>: 阅读需 60–75 分钟；实现需数小时 | 💰 <strong>预计费用</strong>: 取决于工作负载 | ⭐ <strong>复杂度</strong>: 高级
 
 **📚 学习路径:**
-- ← 上一节: [容量规划](capacity-planning.md) - 资源大小调整与扩展策略
-- 🎯 <strong>您在此处</strong>: 多智能体协调模式（编排、通信、状态管理）
-- → 下一节: [SKU 选择](sku-selection.md) - 选择合适的 Azure 服务
-- 🏠 [课程首页](../../README.md)
+- ← 上一课： [容量规划](capacity-planning.md) - 资源规模估算与扩展策略
+- 🎯 <strong>你当前所在位置</strong>: 多智能体协调模式 (编排、通信、状态管理)
+- → 下一课： [SKU 选择](sku-selection.md) - 选择合适的 Azure 服务
+- 🏠 [课程主页](../../README.md)
 
 ---
 
-## 你将学到的内容
+## 你将学到什么
 
-完成本课后，你将：
-- 理解 <strong>多智能体架构</strong> 模式及其使用场景
-- 实现 <strong>编排模式</strong>（集中式、去中心化、分层）
-- 设计 <strong>智能体通信</strong> 策略（同步、异步、事件驱动）
-- 管理分布式智能体之间的 <strong>共享状态</strong>
-- 使用 AZD 在 Azure 上部署 <strong>多智能体系统</strong>
-- 将 <strong>协调模式</strong> 应用于真实世界的 AI 场景
-- 监控并调试分布式智能体系统
+完成本课后，你将能够：
+- 理解 <strong>多智能体架构</strong> 模式及其适用场景
+- 实现 <strong>编排模式</strong> (集中式、分布式、分层式)
+- 设计 <strong>智能体通信</strong> 策略 (同步、异步、事件驱动)
+- 管理 <strong>共享状态</strong> 在分布式智能体之间
+- 部署 <strong>多智能体系统</strong> 在 Azure 上使用 AZD 部署
+- 应用 <strong>协调模式</strong> 处理真实世界的 AI 场景
+- 监控和调试分布式智能体系统
 
-## 为什么多智能体协调很重要
+## 为什么多智能体协调至关重要
 
-### 演变：从单智能体到多智能体
+### 演进：从单智能体到多智能体
 
-**单智能体（简单）：**
+**单智能体 (简单):**
 ```
 User → Agent → Response
 ```
 - ✅ 易于理解和实现
-- ✅ 适用于简单任务时速度快
-- ❌ 受单个模型能力限制
+- ✅ 处理简单任务时速度快
+- ❌ 受限于单个模型的能力
 - ❌ 无法并行处理复杂任务
-- ❌ 无专业化分工
+- ❌ 缺乏专业分工
 
-**多智能体系统（高级）：**
+**多智能体系统 (高级):**
 ```mermaid
 graph TD
-    Orchestrator[编排器] --> Agent1[代理1<br/>计划]
-    Orchestrator --> Agent2[代理2<br/>编码]
-    Orchestrator --> Agent3[代理3<br/>评审]
-```- ✅ 针对特定任务的专业化智能体
-- ✅ 并行执行以提高速度
+    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>Plan]
+    Orchestrator --> Agent2[Agent2<br/>Code]
+    Orchestrator --> Agent3[Agent3<br/>Review]
+```
+- ✅ 可针对特定任务使用专门的智能体
+- ✅ 并行执行，提升速度
 - ✅ 模块化且易于维护
 - ✅ 更擅长处理复杂工作流
 - ⚠️ 需要协调逻辑
 
-<strong>类比</strong>：单智能体就像一个人做所有任务。多智能体就像一个团队，每个成员都有专门技能（研究员、编码者、评审、作者）一起协作。
+<strong>类比</strong>: 单智能体就像一个人包揽所有任务；多智能体则像一个团队，每个成员都有专长 (研究员、程序员、审阅者、撰稿人) 协同工作。
 
 ---
 
 ## 核心协调模式
 
-### 模式 1：顺序协调（责任链）
+### 模式 1：顺序协调 (责任链)
 
-<strong>何时使用</strong>：任务必须按特定顺序完成，每个智能体基于上一个的输出构建。
+<strong>适用场景</strong>: 任务必须按特定顺序完成，每个智能体都基于前一个智能体的输出继续处理。
 
 ```mermaid
 sequenceDiagram
-    participant User as 用户
-    participant Orchestrator as 协调者
-    participant Agent1 as 研究代理
-    participant Agent2 as 写作代理
-    participant Agent3 as 编辑代理
+    participant User
+    participant Orchestrator
+    participant Agent1 as Research Agent
+    participant Agent2 as Writer Agent
+    participant Agent3 as Editor Agent
     
-    User->>Orchestrator: "写一篇关于人工智能的文章"
-    Orchestrator->>Agent1: 研究主题
-    Agent1-->>Orchestrator: 研究结果
-    Orchestrator->>Agent2: 撰写草稿（使用研究成果）
-    Agent2-->>Orchestrator: 文章草稿
-    Orchestrator->>Agent3: 编辑并改进
-    Agent3-->>Orchestrator: 最终文章
-    Orchestrator-->>User: 润色后的文章
+    User->>Orchestrator: "Write article about AI"
+    Orchestrator->>Agent1: Research topic
+    Agent1-->>Orchestrator: Research results
+    Orchestrator->>Agent2: Write draft (using research)
+    Agent2-->>Orchestrator: Draft article
+    Orchestrator->>Agent3: Edit and improve
+    Agent3-->>Orchestrator: Final article
+    Orchestrator-->>User: Polished article
     
-    Note over User,Agent3: 顺序执行：每一步都等待前一步
+    Note over User,Agent3: Sequential: Each step waits for previous
 ```
 
-**优点：**
-- ✅ 明确的数据流
+**优点:**
+- ✅ 数据流清晰
 - ✅ 易于调试
-- ✅ 可预测的执行顺序
+- ✅ 执行顺序可预测
 
-**限制：**
-- ❌ 较慢（无并行）
-- ❌ 一次失败会阻塞整个链
+**局限:**
+- ❌ 速度较慢 (没有并行处理)
+- ❌ 一处失败就会阻塞整个链
 - ❌ 无法处理相互依赖的任务
 
-**示例用例：**
-- 内容创作流水线（研究 → 写作 → 编辑 → 发布）
-- 代码生成（规划 → 实现 → 测试 → 部署）
-- 报告生成（数据收集 → 分析 → 可视化 → 总结）
+**示例用例:**
+- 内容创作流水线 (研究 → 撰写 → 编辑 → 发布)
+- 代码生成 (规划 → 实现 → 测试 → 部署)
+- 报告生成 (数据收集 → 分析 → 可视化 → 总结)
 
 ---
 
-### 模式 2：并行协调（扇出/扇入）
+### 模式 2：并行协调 (扇出/扇入)
 
-<strong>何时使用</strong>：独立任务可以同时运行，结果在最后合并。
+<strong>适用场景</strong>: 彼此独立的任务可以同时运行，并在最后汇总结果。
 
 ```mermaid
 graph TB
-    User[用户请求]
-    Orchestrator[编排器]
-    Agent1[分析代理]
-    Agent2[研究代理]
-    Agent3[数据代理]
-    Aggregator[结果聚合器]
-    Response[合并的响应]
+    User[User Request]
+    Orchestrator[Orchestrator]
+    Agent1[Analysis Agent]
+    Agent2[Research Agent]
+    Agent3[Data Agent]
+    Aggregator[Result Aggregator]
+    Response[Combined Response]
     
     User --> Orchestrator
     Orchestrator --> Agent1
@@ -120,36 +121,37 @@ graph TB
     style Orchestrator fill:#2196F3,stroke:#1976D2,stroke-width:3px,color:#fff
     style Aggregator fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**优点：**
-- ✅ 速度快（并行执行）
-- ✅ 容错（部分结果可接受）
-- ✅ 横向扩展性好
 
-**限制：**
+**优点:**
+- ✅ 速度快 (并行执行)
+- ✅ 容错能力强 (可接受部分结果)
+- ✅ 可横向扩展
+
+**局限:**
 - ⚠️ 结果可能乱序到达
 - ⚠️ 需要聚合逻辑
-- ⚠️ 复杂的状态管理
+- ⚠️ 状态管理复杂
 
-**示例用例：**
-- 多源数据收集（API + 数据库 + 网页爬取）
-- 竞争分析（多个模型生成方案，选择最佳）
-- 翻译服务（同时翻译成多种语言）
+**示例用例:**
+- 从多个来源收集数据 (API + 数据库 + 网页抓取)
+- 竞争分析 (多个模型生成解决方案，再从中选出最佳方案)
+- 翻译服务 (同时翻译成多种语言)
 
 ---
 
-### 模式 3：分层协调（管理者-工作者）
+### 模式 3：分层协调 (管理者-工作者)
 
-<strong>何时使用</strong>：具有子任务的复杂工作流，需要委派。
+<strong>适用场景</strong>: 复杂工作流包含子任务，需要进行委派。
 
 ```mermaid
 graph TB
-    Master[主协调器]
-    Manager1[研究经理]
-    Manager2[内容经理]
-    W1[网页爬虫]
-    W2[论文分析器]
-    W3[作者]
-    W4[编辑]
+    Master[Master Orchestrator]
+    Manager1[Research Manager]
+    Manager2[Content Manager]
+    W1[Web Scraper]
+    W2[Paper Analyzer]
+    W3[Writer]
+    W4[Editor]
     
     Master --> Manager1
     Master --> Manager2
@@ -162,75 +164,77 @@ graph TB
     style Manager1 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style Manager2 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
 ```
-**优点：**
-- ✅ 处理复杂工作流
-- ✅ 模块化且易于维护
-- ✅ 责任边界清晰
 
-**限制：**
-- ⚠️ 更复杂的架构
-- ⚠️ 较高的延迟（多层协调）
+**优点:**
+- ✅ 可处理复杂工作流
+- ✅ 模块化且易于维护
+- ✅ 职责边界清晰
+
+**局限:**
+- ⚠️ 架构更复杂
+- ⚠️ 延迟更高 (存在多个协调层)
 - ⚠️ 需要复杂的编排
 
-**示例用例：**
-- 企业文档处理（分类 → 路由 → 处理 → 存档）
-- 多阶段数据流水线（摄取 → 清洗 → 转换 → 分析 → 报告）
-- 复杂自动化工作流（规划 → 资源分配 → 执行 → 监控）
+**示例用例:**
+- 企业文档处理 (分类 → 路由 → 处理 → 归档)
+- 多阶段数据流水线 (摄取 → 清理 → 转换 → 分析 → 报告)
+- 复杂自动化工作流 (规划 → 资源分配 → 执行 → 监控)
 
 ---
 
-### 模式 4：事件驱动协调（发布-订阅）
+### 模式 4：事件驱动协调 (发布-订阅)
 
-<strong>何时使用</strong>：智能体需要对事件作出响应，期望松耦合。
+<strong>适用场景</strong>: 智能体需要对事件作出响应，且希望降低耦合。
 
 ```mermaid
 sequenceDiagram
-    participant Agent1 as 数据收集器
-    participant EventBus as Azure 服务总线
-    participant Agent2 as 分析器
-    participant Agent3 as 通知者
-    participant Agent4 as 归档器
+    participant Agent1 as Data Collector
+    participant EventBus as Azure Service Bus
+    participant Agent2 as Analyzer
+    participant Agent3 as Notifier
+    participant Agent4 as Archiver
     
-    Agent1->>EventBus: 发布 "数据已接收" 事件
-    EventBus->>Agent2: 订阅: 分析数据
-    EventBus->>Agent3: 订阅: 发送通知
-    EventBus->>Agent4: 订阅: 归档数据
+    Agent1->>EventBus: Publish "DataReceived" event
+    EventBus->>Agent2: Subscribe: Analyze data
+    EventBus->>Agent3: Subscribe: Send notification
+    EventBus->>Agent4: Subscribe: Archive data
     
-    Note over Agent1,Agent4: 所有订阅者独立处理
+    Note over Agent1,Agent4: All subscribers process independently
     
-    Agent2->>EventBus: 发布 "分析完成" 事件
-    EventBus->>Agent3: 订阅: 发送分析报告
+    Agent2->>EventBus: Publish "AnalysisComplete" event
+    EventBus->>Agent3: Subscribe: Send analysis report
 ```
-**优点：**
-- ✅ 智能体之间松耦合
-- ✅ 易于添加新智能体（只需订阅）
-- ✅ 异步处理
-- ✅ 弹性（消息持久化）
 
-**限制：**
+**优点:**
+- ✅ 智能体之间低耦合
+- ✅ 易于添加新智能体 (只需订阅)
+- ✅ 异步处理
+- ✅ 具有弹性 (消息持久化)
+
+**局限:**
 - ⚠️ 最终一致性
 - ⚠️ 调试复杂
-- ⚠️ 消息排序挑战
+- ⚠️ 消息顺序方面的挑战
 
-**示例用例：**
-- 实时监控系统（告警、仪表盘、日志）
-- 多渠道通知（邮件、短信、推送、Slack）
-- 数据处理流水线（相同数据的多个消费者）
+**示例用例:**
+- 实时监控系统 (警报、仪表板、日志)
+- 多渠道通知 (电子邮件、短信、推送、Slack)
+- 数据处理流水线 (同一数据的多个使用者)
 
 ---
 
-### 模式 5：基于共识的协调（投票/法定人数）
+### 模式 5：基于共识的协调 (投票/仲裁)
 
-<strong>何时使用</strong>：在继续之前需要多个智能体达成一致。
+<strong>适用场景</strong>: 继续执行前需要多个智能体达成一致。
 
 ```mermaid
 graph TB
-    Input[输入任务]
-    Agent1[代理 1：gpt-4.1]
-    Agent2[代理 2：Claude]
-    Agent3[代理 3：Gemini]
-    Voter[共识投票者]
-    Output[一致输出]
+    Input[Input Task]
+    Agent1[Agent 1: gpt-4.1]
+    Agent2[Agent 2: Claude]
+    Agent3[Agent 3: Gemini]
+    Voter[Consensus Voter]
+    Output[Agreed Output]
     
     Input --> Agent1
     Input --> Agent2
@@ -242,42 +246,43 @@ graph TB
     
     style Voter fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
 ```
-**优点：**
-- ✅ 更高的准确性（多方意见）
-- ✅ 容错（少数失败可接受）
+
+**优点:**
+- ✅ 准确性更高 (多种意见)
+- ✅ 容错能力强 (少数失败可接受)
 - ✅ 内置质量保证
 
-**限制：**
-- ❌ 成本高（多次模型调用）
-- ❌ 较慢（等待所有智能体）
-- ⚠️ 需要冲突解决
+**局限:**
+- ❌ 成本高 (需要调用多个模型)
+- ❌ 速度较慢 (需要等待所有智能体)
+- ⚠️ 需要解决冲突
 
-**示例用例：**
-- 内容审核（多个模型审查内容）
-- 代码审查（多个 linter/分析器）
-- 医学诊断（多个 AI 模型，专家验证）
+**示例用例:**
+- 内容审核 (多个模型审查内容)
+- 代码审查 (多个代码检查工具/分析器)
+- 医疗诊断 (多个 AI 模型、专家验证)
 
 ---
 
 ## 架构概览
 
-### 在 Azure 上的完整多智能体系统
+### Azure 上的完整多智能体系统
 
 ```mermaid
 graph TB
-    User[用户/API 客户端]
-    APIM[Azure API 管理]
-    Orchestrator[Orchestrator 服务<br/>容器应用]
-    ServiceBus[Azure 服务总线<br/>事件中心]
+    User[User/API Client]
+    APIM[Azure API Management]
+    Orchestrator[Orchestrator Service<br/>Container App]
+    ServiceBus[Azure Service Bus<br/>Queues / Topics]
     
-    Agent1[研究代理<br/>容器应用]
-    Agent2[写作代理<br/>容器应用]
-    Agent3[分析代理<br/>容器应用]
-    Agent4[审阅代理<br/>容器应用]
+    Agent1[Research Agent<br/>Container App]
+    Agent2[Writer Agent<br/>Container App]
+    Agent3[Analyst Agent<br/>Container App]
+    Agent4[Reviewer Agent<br/>Container App]
     
-    CosmosDB[(Cosmos DB<br/>共享状态)]
-    Storage[Azure 存储<br/>制品]
-    AppInsights[应用程序洞察<br/>监控]
+    CosmosDB[(Cosmos DB<br/>Shared State)]
+    Storage[Azure Storage<br/>Artifacts]
+    AppInsights[Application Insights<br/>Monitoring]
     
     User --> APIM
     APIM --> Orchestrator
@@ -308,17 +313,20 @@ graph TB
     style ServiceBus fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style CosmosDB fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**关键组件：**
 
-| 组件 | 目的 | Azure 服务 |
+**关键组件:**
+
+| 组件 | 用途 | Azure 服务 |
 |-----------|---------|---------------|
-| **API Gateway** | 入口点，限流，认证 | API Management |
-| **Orchestrator** | 协调智能体工作流 | Container Apps |
-| **Message Queue** | 异步通信 | Service Bus / Event Hubs |
-| **Agents** | 专门的 AI 工作者 | Container Apps / Functions |
-| **State Store** | 共享状态，任务跟踪 | Cosmos DB |
-| **Artifact Storage** | 文档、结果、日志 | Blob Storage |
-| **Monitoring** | 分布式追踪，日志 | Application Insights |
+| **API 网关** | 入口点、速率限制、身份验证 | API Management |
+| <strong>编排器</strong> | 协调智能体工作流 | Container Apps |
+| <strong>消息队列</strong> | 异步通信 | Service Bus / Event Hubs |
+| <strong>智能体</strong> | 专门的 AI 工作者 | Container Apps / Functions |
+| <strong>状态存储</strong> | 共享状态、任务跟踪 | Cosmos DB |
+| <strong>构件存储</strong> | 文档、结果、日志 | Blob Storage |
+| <strong>监控</strong> | 分布式跟踪、日志 | Application Insights |
+
+Service Bus 队列/主题和 Event Hubs 是不同的服务，其传递/与消费模型也各不相同；Event Hubs 不能直接替代下文的 Service Bus 工作器代码。仅靠并行处理、持久化消息和模型投票，并不能保证容错能力或更高的准确性。
 
 ---
 
@@ -327,39 +335,45 @@ graph TB
 ### 所需工具
 
 ```bash
-# 验证 Azure 开发者 CLI
+# Verify Azure Developer CLI
 azd version
-# ✅ 预期：azd 版本 1.0.0 或更高
+# Command reference baseline: azd 1.37.2
 
-# 验证 Azure CLI
+# Verify Azure CLI
 az --version
-# ✅ 预期：azure-cli 版本 2.50.0 或更高
+# ✅ Expected: azure-cli 2.50.0 or higher
 
-# 验证 Docker（用于本地测试）
+# Verify Docker (for local testing)
 docker --version
-# ✅ 预期：Docker 版本 20.10 或更高
+# ✅ Expected: Docker version 20.10 or higher
 ```
 
 ### Azure 要求
 
-- 活跃的 Azure 订阅
+- 有效的 Azure 订阅
 - 创建以下资源的权限：
   - Container Apps
-  - Service Bus namespaces
-  - Cosmos DB accounts
-  - Storage accounts
+  - Service Bus 命名空间
+  - Cosmos DB 帐户
+  - 存储帐户
   - Application Insights
 
 ### 知识先决条件
 
-你应该已完成：
+你应已完成：
 - [配置管理](../chapter-03-configuration/configuration.md)
-- [认证与安全](../chapter-03-configuration/authsecurity.md)
+- [身份验证与安全](../chapter-03-configuration/authsecurity.md)
 - [微服务示例](../../../../examples/microservices)
 
 ---
 
-## 实施指南
+## 实现指南
+
+> **设计片段，并非可部署的实验:** 项目结构和 `File:` 以下标签描述了要在你自己的项目中创建的文件；此存储库不包含完整的 `multi-agent-system` 应用程序。缺少的部分包括主程序、/参数模板、Container Apps 环境、/容器注册表、Dockerfile 和依赖锁定文件、Cosmos 数据库/容器设置、模型部署、标识/角色配置、缩放规则以及并行工作器/队列。不要期待 `azd init` 这些文件会自动生成，也不要期待 `azd up` 这些代码片段无需修改即可部署。若要获取可执行的起点，请完成 [多智能体基础知识](../chapter-05-multi-agent/multi-agent-basics.md).
+
+**运行时假设:** Python 3.10+、 `azure-servicebus`, `azure-cosmos`, `openai`、Flask，以及用于 (监控的) `azure-monitor-opentelemetry`；请确保每个服务映像中的 Python 导入路径都包含 `shared` 。Cosmos `agent-state/tasks` 容器必须已存在，并使用分区键 `/id`。基于密钥的连接只是为了简化这些片段，并非生产环境建议：应优先使用托管标识，并为 Service Bus、/Cosmos/和 OpenAI 数据平面配置适用范围受限的角色。不要在输出或日志中暴露密钥。
+
+Service Bus 的消息传递保证是 <strong>至少一次</strong>. 按任务和步骤持久化幂等性状态 <strong>并且</strong>, 使用乐观并发控制 (ETag) 执行读取/修改/写入状态操作，并在长时间处理时续订消息锁。下方的简单状态管理器仅支持顺序处理，也未实现这些生产环境所需的保证。
 
 ### 项目结构
 
@@ -393,15 +407,15 @@ multi-agent-system/
 
 ---
 
-## 课程 1：顺序协调模式
+## 第 1 课：顺序协调模式
 
 ### 实现：内容创作流水线
 
-我们来构建一个顺序流水线：研究 → 写作 → 编辑 → 发布
+我们来设计一个顺序流水线：研究 → 撰写 → 编辑。本示例不包含发布。
 
 ### 1. AZD 配置
 
-**文件：`azure.yaml`**
+**文件： `azure.yaml`**
 
 ```yaml
 name: content-pipeline
@@ -432,7 +446,7 @@ services:
 
 ### 2. 基础设施：用于协调的 Service Bus
 
-**文件：`infra/core/servicebus.bicep`**
+**文件： `infra/core/servicebus.bicep`**
 
 ```bicep
 param name string
@@ -484,16 +498,17 @@ resource editorQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'
 }
 
 output namespace string = serviceBusNamespace.name
-output connectionString string = listKeys('${serviceBusNamespace.id}/AuthorizationRules/RootManageSharedAccessKey', serviceBusNamespace.apiVersion).primaryConnectionString
+// Do not output RootManageSharedAccessKey. Resolve scoped credentials
+// securely or use managed identity in the application and scale rules.
 ```
 
 ### 3. 共享状态管理器
 
-**文件：`src/shared/state_manager.py`**
+**文件： `src/shared/state_manager.py`**
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 class StateManager:
@@ -514,7 +529,7 @@ class StateManager:
             'type': task_type,
             'status': 'pending',
             'input': input_data,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'steps': []
         }
         self.container.create_item(task)
@@ -526,7 +541,7 @@ class StateManager:
         
         task['steps'].append({
             'name': step_name,
-            'completed_at': datetime.utcnow().isoformat(),
+            'completed_at': datetime.now(timezone.utc).isoformat(),
             'result': result
         })
         
@@ -538,7 +553,7 @@ class StateManager:
         task = self.container.read_item(task_id, partition_key=task_id)
         task['status'] = 'completed'
         task['result'] = final_result
-        task['completed_at'] = datetime.utcnow().isoformat()
+        task['completed_at'] = datetime.now(timezone.utc).isoformat()
         self.container.replace_item(task_id, task)
         return task
     
@@ -549,7 +564,7 @@ class StateManager:
 
 ### 4. 编排器服务
 
-**文件：`src/orchestrator/app.py`**
+**文件： `src/orchestrator/app.py`**
 
 ```python
 from flask import Flask, request, jsonify
@@ -562,7 +577,7 @@ from shared.state_manager import StateManager
 app = Flask(__name__)
 state_manager = StateManager()
 
-# Service Bus 连接
+# Service Bus connection
 servicebus_connection_str = os.environ['SERVICEBUS_CONNECTION_STRING']
 servicebus_client = ServiceBusClient.from_connection_string(servicebus_connection_str)
 
@@ -573,15 +588,15 @@ def health():
 @app.route('/create-content', methods=['POST'])
 def create_content():
     """
-    Sequential workflow: Research → Write → Edit → Publish
+    Sequential workflow: Research → Write → Edit (returns a draft; no publishing)
     """
-    data = request.json
+    data = request.get_json(silent=True) or {}
     topic = data.get('topic')
     
     if not topic:
         return jsonify({'error': 'Topic required'}), 400
     
-    # 在状态存储中创建任务
+    # Create task in state store
     task_id = str(uuid.uuid4())
     task = state_manager.create_task(
         task_id=task_id,
@@ -589,13 +604,13 @@ def create_content():
         input_data={'topic': topic}
     )
     
-    # 向研究代理发送消息（第一步）
+    # Send message to research agent (first step)
     sender = servicebus_client.get_queue_sender('research-tasks')
     message = ServiceBusMessage(
         body=json.dumps({
             'task_id': task_id,
             'topic': topic,
-            'next_queue': 'writer-tasks'  # 将结果发送到哪里
+            'next_queue': 'writer-tasks'  # Where to send results
         }),
         content_type='application/json'
     )
@@ -607,7 +622,7 @@ def create_content():
         'task_id': task_id,
         'status': 'started',
         'workflow': 'sequential',
-        'steps': ['research', 'write', 'edit', 'publish'],
+        'steps': ['research', 'write', 'edit'],
         'message': 'Content creation pipeline initiated'
     }), 202
 
@@ -626,7 +641,7 @@ if __name__ == '__main__':
 
 ### 5. 研究智能体
 
-**文件：`src/agents/research/app.py`**
+**文件： `src/agents/research/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
@@ -636,7 +651,7 @@ import os
 import time
 from shared.state_manager import StateManager
 
-# 初始化客户端
+# Initialize clients
 state_manager = StateManager()
 servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
@@ -644,7 +659,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -656,9 +671,9 @@ def process_research_task(message_data):
     
     print(f"🔬 Researching: {topic}")
     
-    # 调用 Microsoft Foundry 模型进行研究
+    # Call Microsoft Foundry Models for research
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a research assistant. Provide comprehensive research on the given topic."},
             {"role": "user", "content": f"Research this topic thoroughly: {topic}"}
@@ -668,14 +683,14 @@ def process_research_task(message_data):
     
     research_results = response.choices[0].message.content
     
-    # 更新状态
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='research',
         result={'research': research_results}
     )
     
-    # 发送到下一个代理（撰写者）
+    # Send to next agent (writer)
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -714,9 +729,9 @@ if __name__ == '__main__':
     main()
 ```
 
-### 6. 写手智能体
+### 6. 撰稿智能体
 
-**文件：`src/agents/writer/app.py`**
+**文件： `src/agents/writer/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient, ServiceBusMessage
@@ -732,7 +747,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -745,9 +760,9 @@ def process_writing_task(message_data):
     
     print(f"✍️ Writing article: {topic}")
     
-    # 调用 Microsoft Foundry Models 来撰写文章
+    # Call Microsoft Foundry Models to write article
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a professional writer. Write engaging, well-structured articles."},
             {"role": "user", "content": f"Based on this research:\n\n{research}\n\nWrite a comprehensive article about: {topic}"}
@@ -757,14 +772,14 @@ def process_writing_task(message_data):
     
     article_draft = response.choices[0].message.content
     
-    # 更新状态
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='writing',
         result={'draft': article_draft}
     )
     
-    # 发送给编辑
+    # Send to editor
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -804,7 +819,7 @@ if __name__ == '__main__':
 
 ### 7. 编辑智能体
 
-**文件：`src/agents/editor/app.py`**
+**文件： `src/agents/editor/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient
@@ -820,7 +835,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -832,9 +847,9 @@ def process_editing_task(message_data):
     
     print(f"📝 Editing article: {topic}")
     
-    # 调用 Microsoft Foundry 模型进行编辑
+    # Call Microsoft Foundry Models to edit
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are an expert editor. Improve grammar, clarity, and structure."},
             {"role": "user", "content": f"Edit and improve this article:\n\n{draft}"}
@@ -844,7 +859,7 @@ def process_editing_task(message_data):
     
     final_article = response.choices[0].message.content
     
-    # 将任务标记为完成
+    # Mark task as complete
     state_manager.complete_task(
         task_id=task_id,
         final_result={
@@ -878,49 +893,50 @@ if __name__ == '__main__':
     main()
 ```
 
-### 8. 部署和测试
+### 8. 部署并测试
+
+这些命令仅适用于 <strong>你已实现缺失的项目文件之后</strong>. 交互式 Foundry 智能体初始化是独立的工作流；它不会生成此 Service Bus 设计。
 
 ```bash
-# 选项 A：基于模板的部署
-azd init
+# In your completed custom project
 azd up
 
-# 选项 B：代理清单部署（需要扩展）
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Alternative in a SEPARATE empty folder (GA bundle workflow requires azd >= 1.37.0)
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> 参见 [AZD AI CLI 命令](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 了解所有 `azd ai` 标志和选项。
+> 参阅 [AZD AI CLI 命令](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 了解所有 `azd ai` 标志和选项。
 
 ```bash
-# 获取编排器的 URL
+# Get orchestrator URL
 ORCHESTRATOR_URL=$(azd env get-values | grep ORCHESTRATOR_URL | cut -d '=' -f2 | tr -d '"')
 
-# 创建内容
+# Create content
 curl -X POST $ORCHESTRATOR_URL/create-content \
   -H "Content-Type: application/json" \
   -d '{"topic": "The Future of AI in Healthcare"}'
 ```
 
-**✅ 预期输出：**
+**✅ 预期输出:**
 ```json
 {
   "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "status": "started",
   "workflow": "sequential",
-  "steps": ["research", "write", "edit", "publish"],
+  "steps": ["research", "write", "edit"],
   "message": "Content creation pipeline initiated"
 }
 ```
 
-**检查任务进度：**
+**检查任务进度:**
 ```bash
 TASK_ID="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ 预期输出（完成）：**
+**✅ 预期输出 (已完成):**
 ```json
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -948,7 +964,7 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## 课程 2：并行协调模式
+## 第 2 课：并行协调模式
 
 ### 实现：多源研究聚合器
 
@@ -956,7 +972,7 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ### 并行编排器
 
-**文件：`src/orchestrator/parallel_workflow.py`**
+**文件： `src/orchestrator/parallel_workflow.py`**
 
 ```python
 from flask import Flask, request, jsonify
@@ -991,7 +1007,7 @@ def research_parallel():
         }
     )
     
-    # 扇出：同时发送到所有代理
+    # Fan-out: publish sequentially; workers may process concurrently.
     agents = [
         ('web-research-queue', 'web'),
         ('academic-research-queue', 'academic'),
@@ -1028,7 +1044,7 @@ if __name__ == '__main__':
 
 ### 聚合逻辑
 
-**文件：`src/agents/aggregator/app.py`**
+**文件： `src/agents/aggregator/app.py`**
 
 ```python
 from azure.servicebus import ServiceBusClient
@@ -1042,9 +1058,10 @@ servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
 )
 
-# 跟踪每个任务的结果
-task_results = defaultdict(list)
-expected_agents = 4  # 网络、学术、新闻、社交
+# Single-process demo only: not durable or shared across replicas.
+# Production: use durable unique (task_id, agent_type) result records.
+task_results = defaultdict(dict)
+expected_agents = 4  # web, academic, news, social
 
 def process_result(message_data):
     """Aggregate results from parallel agents"""
@@ -1052,29 +1069,29 @@ def process_result(message_data):
     agent_type = message_data['agent_type']
     result = message_data['result']
     
-    # 存储结果
-    task_results[task_id].append({
+    # Store result
+    task_results[task_id][agent_type] = {
         'agent': agent_type,
         'data': result
-    })
+    }
     
     print(f"📊 Received result from {agent_type} agent ({len(task_results[task_id])}/{expected_agents})")
     
-    # 检查是否所有代理都已完成（汇聚）
+    # Check if all agents completed (fan-in)
     if len(task_results[task_id]) == expected_agents:
         print(f"✅ All agents completed for task {task_id}. Aggregating...")
         
-        # 合并结果
+        # Combine results
         aggregated = {
             'query': message_data['query'],
-            'sources': task_results[task_id],
-            'summary': generate_summary(task_results[task_id])
+            'sources': list(task_results[task_id].values()),
+            'summary': generate_summary(list(task_results[task_id].values()))
         }
         
-        # 标记为完成
+        # Mark complete
         state_manager.complete_task(task_id, aggregated)
         
-        # 清理
+        # Clean up
         del task_results[task_id]
         
         print(f"✅ Aggregation complete for task {task_id}")
@@ -1106,129 +1123,94 @@ if __name__ == '__main__':
     main()
 ```
 
-**并行模式的优点：**
-- ⚡ **快 4 倍**（智能体同时运行）
-- 🔄 <strong>容错</strong>（部分结果可接受）
-- 📈 <strong>可扩展</strong>（可轻松添加更多智能体）
+**并行模式的优点:**
+- ⚡ <strong>可能降低延迟</strong> (延迟取决于最慢的工作器以及协调开销)
+- 🔄 <strong>可以支持部分结果</strong> 前提是明确设置截止时间和失败策略 (基本聚合器未实现这些机制)
+- 📈 <strong>可扩展</strong> (可轻松添加更多智能体)
 
 ---
 
 ## 实践练习
 
-### 练习 1：添加超时处理 ⭐⭐（中等）
+### 练习 1：添加超时处理 ⭐⭐ (中级)
 
-<strong>目标</strong>：实现超时逻辑，避免聚合器无限等待慢速智能体。
+<strong>目标</strong>: 实现超时逻辑，避免聚合器一直等待响应缓慢的智能体。
 
-<strong>步骤</strong>：
+**起点:** 在将其集成到队列工作器之前，先运行此本地截止时间模拟。如果仅在收到另一条消息时检查超时，那么在缺失的工作器没有发送任何消息时，超时就永远不会触发。
 
-1. **向聚合器添加超时跟踪：**
+<strong>步骤</strong>:
 
-```python
-from datetime import datetime, timedelta
-
-task_timeouts = {}  # task_id -> 过期时间
-
-def process_result(message_data):
-    task_id = message_data['task_id']
-    
-    # 对第一个结果设置超时
-    if task_id not in task_timeouts:
-        task_timeouts[task_id] = datetime.utcnow() + timedelta(seconds=30)
-    
-    task_results[task_id].append({
-        'agent': message_data['agent_type'],
-        'data': message_data['result']
-    })
-    
-    # 检查是否完成或已超时
-    if len(task_results[task_id]) == expected_agents or \
-       datetime.utcnow() > task_timeouts[task_id]:
-        
-        print(f"📊 Aggregating with {len(task_results[task_id])}/{expected_agents} results")
-        
-        aggregated = {
-            'query': message_data['query'],
-            'sources': task_results[task_id],
-            'completed_agents': len(task_results[task_id]),
-            'timed_out': len(task_results[task_id]) < expected_agents
-        }
-        
-        state_manager.complete_task(task_id, aggregated)
-        
-        # 清理
-        del task_results[task_id]
-        del task_timeouts[task_id]
-```
-
-2. **使用人为延迟进行测试：**
+1. **在聚合器中添加超时跟踪:**
 
 ```python
-# 在一个代理中添加延迟以模拟缓慢处理
-import time
-time.sleep(35)  # 超过 30 秒的超时限制
+import asyncio
+
+async def simulated_agent(name, delay):
+    await asyncio.sleep(delay)
+    return {'agent': name, 'result': 'done'}
+
+async def main():
+    tasks = [asyncio.create_task(simulated_agent(name, delay))
+             for name, delay in [('web', 0.1), ('academic', 0.2),
+                                 ('news', 0.3), ('social', 3)]]
+    done, pending = await asyncio.wait(tasks, timeout=1)
+    results = [task.result() for task in done]
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print({'completed_agents': len(results), 'timed_out': bool(pending)})
+    assert len(results) == 3 and pending
+
+asyncio.run(main())
 ```
 
-3. **部署并验证：**
+2. **预期输出:**
+
+```text
+{'completed_agents': 3, 'timed_out': True}
+```
+
+3. **队列系统集成 (设计任务):** 创建任务时，持久化分派截止时间和预期智能体；独立于传入结果定期扫描截止时间；以原子方式完成部分结果处理；并忽略已完成任务的迟到/或重复消息。本地超时不会取消远程工作器。
+
+仅针对你已实现的项目：
 
 ```bash
 azd deploy aggregator
 
-# 提交任务
+# Submit task
 curl -X POST $ORCHESTRATOR_URL/research-parallel \
   -H "Content-Type: application/json" \
   -d '{"query": "AI safety research"}'
 
-# 30秒后检查结果
+# Check results after 30 seconds
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ 成功标准：**
-- ✅ 即使智能体未完成，任务在 30 秒后完成
-- ✅ 响应指示部分结果（`"timed_out": true`）
-- ✅ 返回可用结果（4 个智能体中 3 个）
+**✅ 成功标准:**
+- ✅ 即使某个智能体未完成，本地测试也会在其 1 秒截止时间后返回
+- ✅ 响应表明结果不完整 (`"timed_out": true`)
+- ✅ 返回可用结果 (4 个智能体中的 3 个)
 
-<strong>时间</strong>：20-25 分钟
+<strong>用时</strong>: 20–25 分钟
 
 ---
 
-### 练习 2：实现重试逻辑 ⭐⭐⭐（高级）
+### 练习 2：实现重试逻辑 ⭐⭐⭐ (高级)
 
-<strong>目标</strong>：在放弃之前自动重试失败的智能体任务。
+<strong>目标</strong>: 在放弃之前自动重试失败的智能体任务。
 
-<strong>步骤</strong>：
+<strong>步骤</strong>:
 
-1. **向编排器添加重试跟踪：**
+1. **使用 Service Bus 投递次数，而不是重新入队自定义重试计数器:**
 
 ```python
-from dataclasses import dataclass
-from typing import Dict
-
-@dataclass
-class RetryConfig:
-    max_retries: int = 3
-    backoff_seconds: int = 5
-
-retry_counts: Dict[str, int] = {}  # 消息ID -> 重试次数
-
-def send_with_retry(queue_name: str, message_data: dict, retry_config: RetryConfig):
-    """Send message with retry metadata"""
-    message_id = message_data.get('message_id', str(uuid.uuid4()))
-    message_data['message_id'] = message_id
-    message_data['retry_count'] = retry_counts.get(message_id, 0)
-    message_data['max_retries'] = retry_config.max_retries
-    
-    sender = servicebus_client.get_queue_sender(queue_name)
-    message = ServiceBusMessage(
-        body=json.dumps(message_data),
-        content_type='application/json',
-        message_id=message_id
-    )
-    
-    with sender:
-        sender.send_messages(message)
+import json
+import time
+# Integration fragment: use a live peek-lock ServiceBusReceiver.
+# Set queue maxDeliveryCount to 4 for one attempt + up to three retries.
 ```
 
-2. **向智能体添加重试处理程序：**
+2. **为智能体添加重试处理程序:**
 
 ```python
 def process_with_retry(message, receiver, process_func):
@@ -1236,31 +1218,21 @@ def process_with_retry(message, receiver, process_func):
     try:
         message_data = json.loads(str(message))
         
-        # 处理消息
+        # Process the message
         process_func(message_data)
         
-        # 成功 - 完成
+        # Success - complete
         receiver.complete_message(message)
         
     except Exception as e:
-        message_id = message.message_id
-        retry_count = message_data.get('retry_count', 0)
-        max_retries = message_data.get('max_retries', 3)
-        
-        if retry_count < max_retries:
-            # 重试：放弃并重新入队，计数递增
-            print(f"⚠️ Retry {retry_count + 1}/{max_retries} for message {message_id}")
-            
-            message_data['retry_count'] = retry_count + 1
-            
-            # 发送回相同队列，带延迟
-            time.sleep(5 * (retry_count + 1))  # 指数退避
-            send_with_retry(queue_name, message_data, RetryConfig())
-            
-            receiver.complete_message(message)  # 移除原始消息
+        if message.delivery_count < 4:
+            # Bounded exponential delay: 5s, 10s, 20s.
+            # Renew the lock if processing + waiting can exceed its duration.
+            time.sleep(5 * 2 ** (message.delivery_count - 1))
+            receiver.abandon_message(message)
         else:
-            # 超过最大重试次数 - 移至死信队列
-            print(f"❌ Max retries exceeded for message {message_id}")
+            # Max retries exceeded - move to dead letter queue
+            print(f"❌ Max attempts exceeded for message {message.message_id}")
             receiver.dead_letter_message(
                 message,
                 reason="MaxRetriesExceeded",
@@ -1268,13 +1240,13 @@ def process_with_retry(message, receiver, process_func):
             )
 ```
 
-3. **监控死信队列：**
+3. **监控死信队列:**
 
 ```python
 def monitor_dead_letters():
     """Check dead letter queue for failed messages"""
     receiver = servicebus_client.get_queue_receiver(
-        'research-queue',
+        'research-tasks',
         sub_queue='deadletter'
     )
     
@@ -1286,32 +1258,32 @@ def monitor_dead_letters():
             print(f"Description: {message.dead_letter_error_description}")
 ```
 
-**✅ 成功标准：**
-- ✅ 失败任务自动重试（最多 3 次）
-- ✅ 重试之间采用指数退避（5s、10s、15s）
-- ✅ 达到最大重试后，消息进入死信队列
-- ✅ 可以监控并重放死信队列
+**✅ 成功标准:**
+- ✅ 失败的任务会自动重试 (最多 3 次)
+- ✅ 重试之间采用指数退避 (5 秒、10 秒、20 秒)，并在需要时续订消息锁
+- ✅ 达到最大重试次数后，消息会进入死信队列
+- ✅ 可以检查死信消息；重新投递需要单独的幂等恢复工作流
 
-<strong>时间</strong>：30-40 分钟
+<strong>用时</strong>: 30–40 分钟
 
 ---
 
-### 练习 3：实现断路器 ⭐⭐⭐（高级）
+### 练习 3：实现断路器 ⭐⭐⭐ (高级)
 
-<strong>目标</strong>：通过停止对失败智能体的请求来防止级联故障。
+<strong>目标</strong>: 通过停止向故障智能体发送请求，防止故障级联。
 
-<strong>步骤</strong>：
+<strong>步骤</strong>:
 
-1. **创建断路器类：**
+1. **创建断路器类:**
 
 ```python
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 class CircuitState(Enum):
-    CLOSED = "closed"      # 正常运行
-    OPEN = "open"          # 失败，拒绝请求
-    HALF_OPEN = "half_open"  # 测试是否恢复
+    CLOSED = "closed"      # Normal operation
+    OPEN = "open"          # Failing, reject requests
+    HALF_OPEN = "half_open"  # Testing if recovered
 
 class CircuitBreaker:
     def __init__(self, failure_threshold=5, timeout_seconds=60):
@@ -1324,8 +1296,8 @@ class CircuitBreaker:
     def call(self, func):
         """Execute function with circuit breaker protection"""
         if self.state == CircuitState.OPEN:
-            # 检查是否超时
-            if datetime.utcnow() - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
+            # Check if timeout expired
+            if datetime.now(timezone.utc) - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
                 self.state = CircuitState.HALF_OPEN
                 print("🔄 Circuit breaker: HALF_OPEN (testing)")
             else:
@@ -1334,7 +1306,8 @@ class CircuitBreaker:
         try:
             result = func()
             
-            # 成功
+            # Success
+            self.failure_count = 0 # Count consecutive failures only
             if self.state == CircuitState.HALF_OPEN:
                 self.state = CircuitState.CLOSED
                 self.failure_count = 0
@@ -1344,19 +1317,19 @@ class CircuitBreaker:
             
         except Exception as e:
             self.failure_count += 1
-            self.last_failure_time = datetime.utcnow()
+            self.last_failure_time = datetime.now(timezone.utc)
             
             if self.failure_count >= self.failure_threshold:
                 self.state = CircuitState.OPEN
                 print(f"🔴 Circuit breaker: OPEN (too many failures)")
             
-            raise e
+            raise
 ```
 
-2. **应用于智能体调用：**
+2. **将其应用于智能体调用:**
 
 ```python
-# 在编排器中
+# In orchestrator
 agent_circuits = {
     'web': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
     'academic': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
@@ -1372,33 +1345,34 @@ def send_to_agent(agent_type, message_data):
         circuit.call(lambda: send_message(agent_type, message_data))
     except Exception as e:
         print(f"⚠️ Skipping {agent_type} agent: {e}")
-        # 继续执行其他代理
+        # Continue with other agents
 ```
 
-3. **测试断路器：**
+此电路保护的是<strong>发送操作</strong>，而不是远程工作器是否完成任务：成功将消息加入队列，并不能说明智能体是否处于活动状态。`send_message` 是应用程序的发送方函数。对于执行电路，请将观察到的任务失败/超时情况馈送到持久协调器中。这个内存类是单线程演示，并非分布式熔断器。
 
-```bash
-# 模拟重复失败（停止一个代理）
-az containerapp stop --name web-research-agent --resource-group rg-agents
+3. **在本地测试熔断器：**
 
-# 发送多个请求
-for i in {1..10}; do
-  curl -X POST $ORCHESTRATOR_URL/research-parallel \
-    -H "Content-Type: application/json" \
-    -d '{"query": "test query '$i'"}'
-  sleep 2
-done
-
-# 检查日志 - 在5次失败后应看到断路器打开
-# 使用 Azure CLI 查看容器应用日志：
-az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 50
+```python
+# Run after the class definition; no Azure changes required.
+circuit = CircuitBreaker(failure_threshold=5, timeout_seconds=0)
+def fail():
+    raise RuntimeError("simulated failure")
+for _ in range(5):
+    try:
+        circuit.call(fail)
+    except RuntimeError:
+        pass
+assert circuit.state == CircuitState.OPEN
+assert circuit.call(lambda: "recovered") == "recovered"
+assert circuit.state == CircuitState.CLOSED
+print("Circuit breaker recovery verified")
 ```
 
 **✅ 成功标准：**
-- ✅ 连续 5 次失败后，断路器打开（拒绝请求）
-- ✅ 60 秒后，断路器进入半开状态（测试恢复）
-- ✅ 其他智能体正常继续工作
-- ✅ 智能体恢复后，断路器自动关闭
+- ✅ 5 次失败后，熔断器打开（拒绝请求）
+- ✅ 60 秒后，熔断器进入半开状态（测试恢复情况）
+- ✅ 其他智能体继续正常工作
+- ✅ 智能体恢复后，熔断器自动关闭
 
 <strong>时间</strong>：40-50 分钟
 
@@ -1411,44 +1385,43 @@ az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 5
 **文件：`src/shared/tracing.py`**
 
 ```python
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import config_integration
-from opencensus.trace.tracer import Tracer
-from opencensus.trace.samplers import AlwaysOnSampler
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
-# 配置追踪
-config_integration.trace_integrations(['requests', 'logging'])
-
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
-# 创建追踪器
-tracer = Tracer(
-    exporter=AzureExporter(connection_string=connection_string),
-    sampler=AlwaysOnSampler()
-)
+# Configure once per process. Message send/receive trace-context propagation
+# and agent attributes on exceptions need explicit instrumentation.
+if connection_string:
+    configure_azure_monitor(connection_string=connection_string, logger_name=__name__)
+tracer = trace.get_tracer(__name__)
 
-# 配置日志记录
+# Configure logging
 logger = logging.getLogger(__name__)
-logger.addHandler(AzureLogHandler(connection_string=connection_string))
 logger.setLevel(logging.INFO)
 
-def trace_agent_call(agent_name, task_id, operation):
+def trace_agent_call(agent_name, task_id, operation_name, operation):
     """Trace agent operations"""
-    with tracer.span(name=f'{agent_name}.{operation}') as span:
-        span.add_attribute('agent', agent_name)
-        span.add_attribute('task_id', task_id)
-        span.add_attribute('operation', operation)
+    with tracer.start_as_current_span(f'agent.{agent_name}.{operation_name}', kind=SpanKind.CLIENT) as span:
+        span.set_attribute('agent', agent_name)
+        span.set_attribute('task_id', task_id)
+        span.set_attribute('operation', operation_name)
         
         try:
             result = operation()
-            span.add_attribute('status', 'success')
+            span.set_attribute('status', 'success')
+            logger.info('Agent operation completed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             return result
         except Exception as e:
-            span.add_attribute('status', 'error')
-            span.add_attribute('error', str(e))
+            span.set_attribute('status', 'error')
+            logger.exception('Agent operation failed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             raise
 ```
 
@@ -1495,17 +1468,19 @@ exceptions
 
 ## 成本分析
 
-### 多智能体系统成本（每月估算）
+### 多智能体系统成本（月度估算）
+
+以下仅为示例性规划数据，并非报价：以下总计为 **$240-565/月**。请核实当前区域费率、活动/空闲副本运行时数、输入/输出令牌比例、存储和遥测数据。无服务器模式没有预配吞吐量最低费用，但仍会对请求和存储收费。
 
 | 组件 | 配置 | 成本 |
 |-----------|--------------|------|
-| <strong>编排器</strong> | 1 Container App (1 vCPU, 2GB) | $30-50 |
-| **4 个智能体** | 4 Container Apps (0.5 vCPU, 1GB each) | $60-120 |
-| **Service Bus** | Standard tier, 10M messages | $10-20 |
-| **Cosmos DB** | Serverless, 5GB storage, 1M RUs | $25-50 |
-| **Blob Storage** | 10GB storage, 100K operations | $5-10 |
-| **Application Insights** | 5GB ingestion | $10-15 |
-| **Microsoft Foundry Models** | gpt-4.1, 10M tokens | $100-300 |
+| <strong>编排器</strong> | 1 个 Container App（1 vCPU，2GB） | $30-50 |
+| **4 个智能体** | 4 个 Container Apps（每个 0.5 vCPU，1GB） | $60-120 |
+| **Service Bus** | 标准层，1000 万条消息 | $10-20 |
+| **Cosmos DB** | 无服务器，5GB 存储，100 万 RU | $25-50 |
+| **Blob Storage** | 10GB 存储，10 万次操作 | $5-10 |
+| **Application Insights** | 5GB 数据引入量 | $10-15 |
+| **Microsoft Foundry 模型** | gpt-4.1，1000 万个令牌 | $100-300 |
 | <strong>总计</strong> | | **$240-565/月** |
 
 ### 成本优化策略
@@ -1519,23 +1494,23 @@ exceptions
    }
    ```
 
-2. **在空闲时将智能体缩放为零：**
+2. **空闲时将智能体缩容至零：**
    ```bicep
    scale: {
-     minReplicas: 0  // Scale to zero when no messages
+     minReplicas: 0  // Requires a Service Bus/KEDA scale rule to wake workers
      maxReplicas: 10
    }
    ```
 
 3. **对 Service Bus 使用批处理：**
    ```python
-   # 以批量方式发送消息（更便宜）
+   # Send messages in batches (cheaper)
    sender.send_messages([message1, message2, message3])
    ```
 
 4. **缓存常用结果：**
    ```python
-   # 使用 Azure Cache for Redis
+   # Use Azure Cache for Redis
    if cache.exists(query_hash):
        return cache.get(query_hash)
    ```
@@ -1544,28 +1519,25 @@ exceptions
 
 ## 最佳实践
 
-### ✅ 要做的：
+### ✅ 应该：
 
 1. <strong>使用幂等操作</strong>
    ```python
-   # 代理可以安全地多次处理同一条消息
+   # Pseudocode: implement a durable, atomic per-step deduplication claim.
    def process_task(task_id):
-       if state_manager.task_exists(task_id):
-           print(f"Task {task_id} already processed, skipping")
-           return
-       # 正在处理任务...
+       raise NotImplementedError("Claim (task_id, step) atomically, execute, persist outcome")
    ```
 
-2. <strong>实现全面的日志记录</strong>
+2. <strong>实施全面的日志记录</strong>
    ```python
    logger.info(f"Agent: {agent_name}, Task: {task_id}, Action: {action}")
    ```
 
 3. **使用关联 ID**
    ```python
-   # 在整个工作流中传递 task_id
+   # Pass task_id through entire workflow
    message_data = {
-       'task_id': task_id,  # 关联 ID
+       'task_id': task_id,  # Correlation ID
        'timestamp': datetime.utcnow().isoformat()
    }
    ```
@@ -1579,75 +1551,78 @@ exceptions
 
 5. <strong>监控死信队列</strong>
    ```python
-   # 定期监控失败的消息
+   # Regular monitoring of failed messages
    monitor_dead_letters()
    ```
 
-### ❌ 不要：
+### ❌ 不应该：
 
 1. <strong>不要创建循环依赖</strong>
    ```python
-   # ❌ 错误：代理 A → 代理 B → 代理 A（无限循环）
-   # ✅ 良好：定义清晰的有向无环图（DAG）
+   # ❌ BAD: Agent A → Agent B → Agent A (infinite loop)
+   # ✅ GOOD: Define clear directed acyclic graph (DAG)
    ```
 
 2. <strong>不要阻塞智能体线程</strong>
    ```python
-   # ❌ 不推荐：同步等待
+   # ❌ BAD: Synchronous wait
    while not task_complete:
        time.sleep(1)
    
-   # ✅ 推荐：使用消息队列回调
+   # ✅ GOOD: Use message queue callbacks
    ```
 
-3. <strong>不要忽略部分失败</strong>
+3. <strong>不要忽略部分故障</strong>
    ```python
-   # ❌ 不好: 如果某个代理失败则使整个工作流失败
-   # ✅ 好: 返回带有错误指示的部分结果
+   # ❌ BAD: Fail entire workflow if one agent fails
+   # ✅ GOOD: Return partial results with error indicators
    ```
 
 4. <strong>不要使用无限重试</strong>
    ```python
-   # ❌ 错误：无限重试
-   # ✅ 正确：max_retries = 3，然后进入死信队列
+   # ❌ BAD: retry forever
+   # ✅ GOOD: max_retries = 3, then dead letter
    ```
 
 ---
 
 ## 故障排除指南
 
-### 问题：消息卡在队列中
+### 问题：消息滞留在队列中
 
-**症状:**
-- 消息在队列中积压
-- 代理未处理
-- 任务状态停留在 "pending"
+**症状：**
+- 消息在队列中不断累积
+- 智能体未处理消息
+- 任务状态卡在“pending”
 
-**诊断:**
+**诊断：**
 ```bash
-# 检查队列深度
+# Check queue depth
 az servicebus queue show \
+  --resource-group "$RG_NAME" \
   --namespace-name mybus \
   --name research-tasks \
   --query "countDetails"
 
-# 使用 Azure CLI 检查代理日志
+# Check agent logs using Azure CLI
 az containerapp logs show --name research-agent --resource-group $RG_NAME --tail 50
 ```
 
-**解决方案:**
+**解决方案：**
 
-1. **增加代理副本数:**
+1. **增加智能体副本数：**
    ```bash
    az containerapp update \
+     --resource-group "$RG_NAME" \
      --name research-agent \
      --min-replicas 3 \
      --max-replicas 10
    ```
 
-2. **检查死信队列:**
+2. **检查死信队列：**
    ```bash
    az servicebus queue show \
+     --resource-group "$RG_NAME" \
      --namespace-name mybus \
      --name research-tasks \
      --query "countDetails.deadLetterMessageCount"
@@ -1655,36 +1630,36 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 
 ---
 
-### 问题：任务超时/永远不会完成
+### 问题：任务超时/始终无法完成
 
-**症状:**
-- 任务状态保持 "in_progress"
-- 一些代理完成，其他代理没有
-- 无错误消息
+**症状：**
+- 任务状态一直为“in_progress”
+- 部分智能体完成任务，其他智能体未完成
+- 没有错误消息
 
-**诊断:**
+**诊断：**
 ```bash
-# 检查任务状态
+# Check task state
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 
-# 检查 Application Insights
-# 运行查询：traces | where customDimensions.task_id == "..."
+# Check Application Insights
+# Run query: traces | where customDimensions.task_id == "..."
 ```
 
-**解决方案:**
+**解决方案：**
 
-1. **在聚合器中实现超时（练习 1）**
+1. **在聚合器中实现超时处理（练习 1）**
 
-2. **使用 Azure Monitor 检查代理故障:**
+2. **使用 Azure Monitor 检查智能体故障：**
    ```bash
-   # 通过 azd monitor 查看日志
+   # View logs via azd monitor
    azd monitor --logs
    
-   # 或使用 Azure CLI 检查特定容器应用的日志
+   # Or use Azure CLI to check specific container app logs
    az containerapp logs show --name <agent-name> --resource-group $RG_NAME --follow | grep "ERROR\|FAIL"
    ```
 
-3. **验证所有代理正在运行:**
+3. **确认所有智能体都在运行：**
    ```bash
    az containerapp list \
      --resource-group rg-agents \
@@ -1699,44 +1674,44 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 - [Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview)
 - [Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/introduction)
 - [Container Apps DAPR](https://learn.microsoft.com/azure/container-apps/dapr-overview)
-- [Multi-Agent Design Patterns](https://learn.microsoft.com/azure/architecture/guide/ai/multi-agent-systems)
+- [AI 智能体编排模式](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 
-### 本课程的下一步
-- ← 上一节: [Capacity Planning](capacity-planning.md)
-- → 下一节: [SKU Selection](sku-selection.md)
-- 🏠 [课程首页](../../README.md)
+### 本课程的后续步骤
+- ← 上一节：[容量规划](capacity-planning.md)
+- → 下一节：[SKU 选择](sku-selection.md)
+- 🏠 [课程主页](../../README.md)
 
 ### 相关示例
-- [Microservices Example](../../../../examples/microservices) - 服务通信模式
-- [Microsoft Foundry Models Example](../../../../examples/azure-openai-chat) - AI 集成
+- [微服务示例](../../../../examples/microservices) - 服务通信模式
+- [Microsoft Foundry 模型示例](../../../../examples/azure-openai-chat) - AI 集成
 
 ---
 
 ## 总结
 
-**你已学会:**
+**你已学会：**
 - ✅ 五种协调模式（顺序、并行、分层、事件驱动、共识）
-- ✅ 在 Azure 上的多代理架构（Service Bus、Cosmos DB、Container Apps）
-- ✅ 分布式代理之间的状态管理
-- ✅ 超时处理、重试和断路器
+- ✅ Azure 上的多智能体架构（Service Bus、Cosmos DB、Container Apps）
+- ✅ 跨分布式智能体进行状态管理
+- ✅ 超时处理、重试和熔断器
 - ✅ 分布式系统的监控和调试
 - ✅ 成本优化策略
 
-**主要结论:**
-1. <strong>选择正确的模式</strong> - 顺序用于有序工作流，并行用于速度，事件驱动用于灵活性
-2. <strong>小心管理状态</strong> - 使用 Cosmos DB 或类似工具进行共享状态存储
-3. <strong>优雅地处理失败</strong> - 超时、重试、断路器、死信队列
-4. <strong>监控一切</strong> - 分布式追踪对于调试至关重要
-5. <strong>优化成本</strong> - 缩放到零，使用无服务器，实现缓存
+**要点：**
+1. <strong>选择合适的模式</strong> - 有序工作流用顺序模式，追求速度用并行模式，追求灵活性用事件驱动模式
+2. <strong>谨慎管理状态</strong> - 使用 Cosmos DB 或类似服务来存储共享状态
+3. <strong>妥善处理故障</strong> - 超时、重试、熔断器、死信队列
+4. <strong>监控一切</strong> - 分布式跟踪对于调试至关重要
+5. <strong>优化成本</strong> - 缩容至零、使用无服务器、实施缓存
 
-**下一步:**
+**后续步骤：**
 1. 完成实践练习
-2. 为你的用例构建一个多代理系统
-3. 学习 [SKU Selection](sku-selection.md) 以优化性能和成本
+2. 针对你的使用场景构建多智能体系统
+3. 学习 [SKU 选择](sku-selection.md)，以优化性能和成本
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**:
-本文件已使用 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。虽然我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。应将原始语言的文档视为权威来源。对于关键性信息，建议使用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们不承担任何责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

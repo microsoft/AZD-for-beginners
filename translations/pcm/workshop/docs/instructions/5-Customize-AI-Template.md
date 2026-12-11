@@ -1,6 +1,7 @@
-# 5. Customize Template
+# 5. Make Template Your Own
 
-!!! tip "BY DE END OF DIS MODULE YOU GO FIT DO"
+[!TIP]
+> **BY THE TIME YOU FINISH THIS MODULE, YOU GO FIT:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -12,15 +13,15 @@
 
 ## 5.1 Set baseline
 
-Use di initialized [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) repo wey you start for di previous modules. Record di template revision, AZD version, environment wey you choose, model deployment, and working sample questions before you change anything.
+Use the initialized [Start with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) repository from the earlier modules. Write down the template revision, AZD version, selected environment, model deployment, and sample questions wey dey work before you change anything.
 
-Di sample na agent-backed chat app. E no go turn to two-agent retail system just wen you set environment variables or save more instruction files. Extra agents, tool handlers, routing, authorization, and data access need application code.
+The sample na chat application wey agent dey run. E **no** go turn to retail system wey get two agents just because you set environment variables or save extra instruction files. Extra agents, tool handlers, routing, authorization, and data access need application code.
 
-Check di deployed agent instructions and tools inside Foundry. Test one factual question, one retrieval question, and one question wey di sample data no fit answer. Verify citation against di real source documents, no just assume say fluent response dey correct.
+Check the instructions and tools of the agent wey don deploy for Foundry. Test one question about fact, one question wey need retrieval, and one question wey sample data no fit answer. Check citations against the real source documents; no just assume say fluent answer dey correct.
 
 ## 5.2 Customize knowledge retrieval
 
-Di template support file-based retrieval plus optional Azure AI Search integration. Follow di [current AI Search guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) for indexing and tool configuration.
+The template support file-based retrieval and optional Azure AI Search integration. Follow the [current AI Search guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) for indexing and tool configuration.
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,96 +30,98 @@ azd provision --preview
 azd up
 ```
 
-To enable di service na only one part of retrieval. Before you upload your own data:
+To enable the service na only one part of retrieval. Before you upload your own data:
 
-1. Confirm say you get permission to use di documents and remove sensitive info dem.
-2. Choose embedding model wey your region support and set its correct version, deployment type, and vector dimensions.
-3. Create or fill di index using di sample documented process.
-4. Configure di agent retrieval tool to use dat index.
-5. Test retrieval, citations, authorization, and how e go behave when no relevant document dey.
+1. Make sure say you get permission to use the documents, and remove sensitive information.
+2. Choose embedding model wey your region support, then set the compatible version, deployment type, and vector dimensions.
+3. Create/and fill the index using the process wey sample don document.
+4. Set the agent retrieval tool make e use that index.
+5. Test retrieval, citations, authorization, and wetin go happen when no relevant document dey.
 
-No just waka comot `text-embedding-3-small` go use different embedding model without check dimensions and rebuild or reindex vectors as needed. Some name like `retail-products` no be implemented catalog or access-control policy.
+No switch from `text-embedding-3-small` to another embedding model without checking dimensions and rebuilding/or reindexing vectors if e need am. Name like `retail-products` no mean say e be implemented catalog or access-control policy.
 
 ## 5.3 Tracing and monitoring
 
-Follow di [sample's observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Make sure di required Application Insights resource and connection dey; if you wan change infrastructure settings, use `azd up`.
+Follow the [sample observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Make sure say the Application Insights resource and connection wey dem need don already dey; if you dey change infrastructure settings, use `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Send test request, then check di Container App application logs and di agent tracing view for Foundry. Check latency, tool calls, errors, and how request and trace relate. No just think say telemetry connect because deployment succeed.
+Send test request, then check the Container App application logs and the agent tracing view for Foundry. Check latency, tool calls, errors, and how the request connect with the trace. No assume say telemetry don connect just because deployment succeed.
 
-Leave `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` disable unless you don properly review consent, redaction, retention, and access controls. Traces fit get sensitive tool arguments or document content even if normal application logs look harmless.
+Leave `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` disabled unless you don check consent, redaction, retention, and access controls properly. Traces fit contain sensitive tool arguments or document content, even when ordinary application logs look harmless.
 
 ## 5.4 Agent evaluation
 
-Di sample evaluation entry point na [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), no be `evals/` directory. From di sample root, use Python environment wey fit meet its documented requirements:
+The evaluation starting point for the sample na now [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), no be `evals/` directory. From the sample root, use Python environment wey meet the requirements wey dem document:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Before you run am, complete di [evaluation prerequisites](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). Di tests dey load configuration from di selected `.azure/<environment>/.env`; confirm say di environment wey you want dey set. Important inputs include:
+Before you run am, complete the [evaluation prerequisites](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). The tests dey load configuration from the `.azure/<environment>/.env`we recommend; make sure say na the environment wey you intend to use dem don select. Important inputs include:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, using di format wey di current sample require (di reviewed version dey use `agent_name:agent_version`)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, wey e be di judge-model deployment
+- `AZURE_EXISTING_AGENT_ID`, using the format wey the current sample require (the version wey dem review dey use `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, as the judge-model deployment
 
-Check di tests to understand evaluator choice, thresholds, required roles, and model costs. Run wey finish no mean e pass quality gate; check scores, failed or errored cases, and linked Foundry results.
+Check the tests to understand evaluator choice, thresholds, required roles, and model costs. Run wey complete no automatically mean say e pass the quality gate; check scores, failed/or errored cases, and the Foundry results wey dem link.
 
 ### Separate AZD evaluations extension
 
-Di Python test wey I talk about na **sample-specific workflow**. Di optional `azure.ai.evaluations` extension na different workflow, with its own `evals/azure.eval.yaml` configuration. E dey installed separately, no dey inside di generally available `microsoft.foundry` 1.0 bundle:
+The Python test wey dey above na **workflow wey belong to this sample**. The optional `azure.ai.evaluations` extension na another workflow, with its own `evals/azure.eval.yaml` configuration. Dem install am separately; e no dey inside the generally available `microsoft.foundry` 1.0 bundle:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-For complete extension setup, see [evaluation workflows and migration](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Since agents extension beta.22, no use di removed `azd ai agent eval` commands. Installing di evaluations extension no mean say e go convert di sample's Python tests or automatically create evaluation configuration.
+For full setup of the extension, see [evaluation workflows and migration](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Since agents extension beta.22, no use the `azd ai agent eval` commands wey dem don remove. Installing the evaluations extension no turn the sample Python tests into something else or automatically create evaluation configuration.
 
-For separate **GA hosted-agent exercise**, use empty folder outside dis workshop sample and follow di [Foundry local-to-cloud walkthrough](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). E dey use AZD 1.37.0+, di `microsoft.foundry` bundle, Python 3.13+, and current uv. You go inspect `azure.yaml`, test locally with Agent Inspector, deploy source for remote Foundry build, and generate or review dataset and rubric before you configure `azd ai eval init --name quality`. No replace dis sample tests or think say installing di bundle go change hosting model.
+For separate **GA hosted-agent exercise**, use empty folder wey dey outside this workshop sample, then follow the [Foundry local-to-cloud walkthrough](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). E use AZD 1.37.0+, the `microsoft.foundry` bundle, Python 3.13+, and current uv. You go inspect `azure.yaml`, test locally with Agent Inspector, deploy source for remote Foundry build, and generate/and review dataset and rubric before you configure `azd ai eval init --name quality`. No replace this sample tests or assume say installing the bundle go change the way e dey hosted.
 
 ## 5.5 AI red teaming and continuous evaluation
 
-Di current sample get [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Complete di prerequisites and review di intended target and costs before you run am:
+The current sample get [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Finish the prerequisites and check the target wey dem intend and the costs before you run am:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Use authorized test deployment and synthetic data. Check di generated attacks and results; dis scan no dey mean say application secure or compliant.
+Use test deployment wey you get authorization to use, plus synthetic data. Check the attacks and results wey dem generate; this scan no prove say application secure or compliant.
 
-Di [observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) also talk about continuous evaluation wey dey configured at container startup. E dey evaluate real user interactions, no be just generated test traffic, and evaluator support dey differ by region. If no interactions, no evaluation entries. Confirm installed sample version and evaluator configuration no just assume say every deployment get di same default.
+The [observability guide](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) also explain continuous evaluation wey dem configure when container start. E dey evaluate real user interactions, no be generated test traffic, and evaluator support dey differ by region. If no interaction happen, no evaluation entries go show. Check the installed sample version and evaluator configuration; no assume say every deployment get the same defaults.
 
-Authentication dey separate from evaluation. Follow di sample documented identity/access setup. No get documented “basic auth fallback” to rely on for protecting public endpoint.
+Authentication dey separate from evaluation. Follow the sample identity/and access setup wey dem document. No documented “basic auth fallback” dey wey you fit rely on to protect public endpoint.
 
-## 5.6 Design exercise: retail customization
+## 5.6 Design exercise: customize retail
 
-!!! warning "Design exercise, no be completed deployment"
+> [!WARNING]
+> **Na design exercise, no be completed deployment**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Write short plan to answer:
+Write short plan wey answer these points:
 
 | Area | Decision and evidence to collect |
 |------|----------------------------------|
-| Agent responsibilities | Start with one agent, or justify separate Shopper and Loyalty agents and routing logic |
-| Data | Define synthetic catalog/rewards dataset and ownership of updates |
-| Tools | Implement read-only handlers first; specify authorization and validation for any writes |
-| Models | Choose available model/version/SKU combinations and verify quota; avoid provisioning unused models |
+| Agent responsibilities | Start with one agent, or explain why you need separate Shopper and Loyalty agents and routing logic |
+| Data | Define synthetic catalog/and rewards dataset, plus who go own updates |
+| Tools | Implement read-only handlers first; explain authorization and validation for any writes |
+| Models | Choose model wey dey available/version/SKU combinations and check quota; no provision models wey you no go use |
 | Retrieval | Define indexing, embedding dimensions, citations, and document-level access controls |
-| Evaluation | Add expected-answer, unsupported-question, tool-use, and safety cases with explicit thresholds |
-| Operations | Define telemetry, latency/error budgets, cost limits, and cleanup ownership |
+| Evaluation | Add expected-answer, unsupported-question, tool-use, and safety cases, with clear thresholds |
+| Operations | Define telemetry, latency/error budgets, cost limits, and who go own cleanup |
 
-Saving `custom-agents/shopper-agent-instructions.md` no go make di sample load am. Find application code wey dey create or update di agent, connect your reviewed instructions there, and verify resultant agent version before you test. Instructions no fit authorize access to data or tools wey you no implement.
+Saving `custom-agents/shopper-agent-instructions.md` no make the sample load am. Find the application code wey create/and update the agent, connect your reviewed instructions there, then check the agent version wey result before testing. Instructions no fit give access to data or tools wey you never implement.
 
-Apply one change at a time, redeploy affected components, and rerun baseline questions and evaluations. Keep working revision for comparison. For architecture ideas, see di [retail blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), wey no still complete retail application.
+Make one change at a time, redeploy the components wey e affect, then run your baseline questions and evaluations again. Keep working revision make you compare am. For architecture ideas, see the [retail blueprint](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), wey no be complete retail application too.
 
-!!! quote "BY DE END OF DIS LAB YOU SUPPOSE GET"
+> [!NOTE]
+> **BY THE TIME YOU FINISH THIS LAB, YOU SUPPOSE GET**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment

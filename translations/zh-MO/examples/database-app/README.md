@@ -1,920 +1,284 @@
-# 使用 AZD 部署 Microsoft SQL 資料庫與 Web 應用程式
+# Flask 與 Azure SQL on App Service
 
-⏱️ <strong>預計時間</strong>: 20-30 分鐘 | 💰 <strong>預計費用</strong>: ~$15-25/月 | ⭐ <strong>複雜度</strong>: 中階
+**級別:** 中級 · **時間:** 包括先決條件在內 30–60 分鐘
 
-此範例為一個<strong>完整且可運作的範例</strong>，示範如何使用 [Azure 開發者 CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/) 將 Python Flask 網頁應用程式與 Microsoft SQL 資料庫部署到 Azure。所有程式碼皆已包含並測試完成—不需要外部相依性。
+此範例會將 Python Flask 讀取 API 部署至 **Linux App Service** 及 Basic
+Azure SQL 資料庫。包含原始碼、Bicep 及 azd 設定。這是一個
+學習用途的應用程式，並非可供正式環境使用的資料庫架構。
 
-## 你將學到的內容
+## 你將學到
 
-完成此範例後，你將能：
-- 使用基礎架構即程式碼部署多層應用程式（Web 應用 + 資料庫）
-- 在不將機密寫死於程式碼的情況下設定安全的資料庫連線
-- 使用 Application Insights 監控應用程式健康狀態
-- 使用 AZD CLI 有效率地管理 Azure 資源
-- 遵循 Azure 在安全性、成本優化與可觀察性方面的最佳實務
-
-## 情境概覽
-- **Web 應用程式**：具備資料庫連線的 Python Flask REST API
-- <strong>資料庫</strong>：含範例資料的 Azure SQL Database
-- <strong>基礎架構</strong>：使用 Bicep 佈建（模組化、可重用的範本）
-- <strong>部署</strong>：使用 `azd` 指令全自動化部署
-- <strong>監控</strong>：使用 Application Insights 收集日誌與遙測
-
-## 前置需求
-
-### 必要工具
-
-開始前，請確認已安裝下列工具：
-
-1. **[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)** (版本 2.50.0 或更新)
-   ```sh
-   az --version
-   # 預期輸出：azure-cli 2.50.0 或更高版本
-   ```
-
-2. **[Azure Developer CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)** (版本 1.0.0 或更新)
-   ```sh
-   azd version
-   # 預期輸出：azd 版本 1.0.0 或更高
-   ```
-
-3. **[Python 3.8+](https://www.python.org/downloads/)** (用於本機開發)
-   ```sh
-   python --version
-   # 預期輸出：Python 3.8 或更高版本
-   ```
-
-4. **[Docker](https://www.docker.com/get-started)** (選用，用於本機容器化開發)
-   ```sh
-   docker --version
-   # 預期輸出：Docker 版本 20.10 或更高
-   ```
-
-### Azure 要求
-
-- 一個有效的 **Azure 訂閱**（[建立免費帳戶](https://azure.microsoft.com/free/)）
-- 有權在你的訂閱中建立資源
-- 在訂閱或資源群組上具有 **Owner** 或 **Contributor** 角色
-
-### 知識前提
-
-這是一個 <strong>中階</strong> 範例。你應該熟悉：
-- 基本的命令列操作
-- 基本雲端概念（資源、資源群組）
-- Web 應用與資料庫的基本概念
-
-**剛接觸 AZD？** 請先參考 [入門指南](../../docs/chapter-01-foundation/azd-basics.md)。
-
-## 架構
-
-此範例部署一個二層架構，包含 Web 應用與 SQL 資料庫：
+- 使用 Bicep 佈建 App Service、SQL 及監控資源。
+- 設定已加密的 SQL 連線，而不將認證資料提交至版本控制。
+- 在啟動 Gunicorn 工作程序前初始化結構描述。
+- 驗證已植入的資料、找不到項目的回應及資料庫健康狀況。
 
 ```mermaid
-graph TD
-    Browser[使用者瀏覽器] <--> WebApp[Azure Web 應用程式<br/>Flask 應用程式介面<br/>/health<br/>/products]
-    WebApp -- 安全連線<br/>已加密 --> SQL[Azure SQL 資料庫<br/>產品資料表<br/>範例資料]
+flowchart LR
+    User -->|HTTPS| Web[App Service — Flask]
+    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
+    Web -. application log traces .-> AI[Application Insights]
 ```
 
-**資源部署：**
-- **Resource Group**：所有資源的容器
-- **App Service Plan**：基於 Linux 的主機方案（為節省成本採用 B1 層）
-- **Web App**：使用 Python 3.11 執行環境的 Flask 應用程式
-- **SQL Server**：受控的資料庫伺服器，最低支援 TLS 1.2
-- **SQL Database**：Basic 等級（2GB，適用於開發/測試）
-- **Application Insights**：監控與日誌記錄
-- **Log Analytics Workspace**：集中式日誌儲存
+資源：專用資源群組、B1 Linux App Service 方案、Python 3.11 Web
+App、SQL 伺服器及 Basic 2-GB 資料庫、Application Insights 和 Log Analytics。
+Web App 使用 **來源/ZIP 部署及 Oryx 相依套件安裝**;
+`azd deploy` 不會建置或部署可選的 Dockerfile。
 
-<strong>類比</strong>：可以把這個架構想像成一家餐廳（Web 應用），內有一個冷藏庫（資料庫）。顧客從菜單（API 端點）下單，廚房（Flask 應用）從冷藏庫取出食材（資料）。餐廳經理（Application Insights）追蹤所有發生的事情。
+## 先決條件
 
-## 資料夾結構
+- 目前穩定版 [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (審閱時發布的版本：1.37.2).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 用於驗證。
+- Azure 訂用帳戶、建立所列資源的權限，以及足夠的區域配額。
+- Python **3.11** 用於本機開發；已提交的 `pyodbc==5.0.1` 可能需要
+  在較新版本的 Python 上使用原生建置工具。
+- Microsoft ODBC Driver 18 (或 17) 供本機電腦上的 SQL Server 使用。 `pip install
+  pyodbc` 不會安裝系統驅動程式。請參閱
+  [ODBC 安裝](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
+- 只有在本機測試可選容器時才需要 Docker。
 
-此範例包含所有檔案—不需要外部相依性：
-
-```
-examples/database-app/
-│
-├── README.md                    # This file
-├── azure.yaml                   # AZD configuration file
-├── .env.sample                  # Sample environment variables
-├── .gitignore                   # Git ignore patterns
-│
-├── infra/                       # Infrastructure as Code (Bicep)
-│   ├── main.bicep              # Main orchestration template
-│   ├── abbreviations.json      # Azure naming conventions
-│   └── resources/              # Modular resource templates
-│       ├── sql-server.bicep    # SQL Server configuration
-│       ├── sql-database.bicep  # Database configuration
-│       ├── app-service-plan.bicep  # Hosting plan
-│       ├── app-insights.bicep  # Monitoring setup
-│       └── web-app.bicep       # Web application
-│
-└── src/
-    └── web/                    # Application source code
-        ├── app.py              # Flask REST API
-        ├── requirements.txt    # Python dependencies
-        └── Dockerfile          # Container definition
-```
-
-**每個檔案的用途：**
-- **azure.yaml**：告訴 AZD 要部署的項目以及部署位置
-- **infra/main.bicep**：協調所有 Azure 資源
-- **infra/resources/*.bicep**：單一資源定義（模組化以便重用）
-- **src/web/app.py**：含資料庫邏輯的 Flask 應用程式
-- **requirements.txt**：Python 套件相依清單
-- **Dockerfile**：部署用的容器化指示
-
-## 快速開始（逐步指南）
-
-### 第一步：複製並進入目錄
-
-```sh
-git clone https://github.com/microsoft/AZD-for-beginners.git
-cd AZD-for-beginners/examples/database-app
-```
-
-**✓ 成功檢查**：確認你可以看到 `azure.yaml` 與 `infra/` 資料夾：
-```sh
-ls
-# 預期： README.md, azure.yaml, infra/, src/
-```
-
-### 第二步：登入 Azure
-
-```sh
+```bash
+azd version
+az version
 azd auth login
-```
-
-這會開啟你的瀏覽器以進行 Azure 驗證。使用你的 Azure 帳戶登入。
-
-**✓ 成功檢查**：你應該會看到：
-```
-Logged in to Azure.
-```
-
-### 第三步：初始化環境
-
-```sh
-azd init
-```
-
-<strong>發生的事</strong>：AZD 會為你的部署建立本機設定。
-
-<strong>你會看到的提示</strong>：
-- **Environment name**：輸入一個簡短的名稱（例如 `dev`、`myapp`）
-- **Azure subscription**：從清單中選擇你的訂閱
-- **Azure location**：選擇一個區域（例如 `eastus`、`westeurope`）
-
-**✓ 成功檢查**：你應該會看到：
-```
-SUCCESS: New project initialized!
-```
-
-### 第四步：佈建 Azure 資源
-
-```sh
-azd provision
-```
-
-<strong>發生的事</strong>：AZD 會部署所有基礎架構（需時 5-8 分鐘）：
-1. 建立資源群組
-2. 建立 SQL Server 與資料庫
-3. 建立 App Service Plan
-4. 建立 Web App
-5. 建立 Application Insights
-6. 設定網路與安全性
-
-<strong>系統會提示你輸入</strong>：
-- **SQL admin username**：輸入使用者名稱（例如 `sqladmin`）
-- **SQL admin password**：輸入強密碼（請務必儲存！）
-
-**✓ 成功檢查**：你應該會看到：
-```
-SUCCESS: Your application was provisioned in Azure in X minutes Y seconds.
-You can view the resources created under the resource group rg-<env-name> in Azure Portal:
-https://portal.azure.com/#@/resource/subscriptions/.../resourceGroups/rg-<env-name>
-```
-
-**⏱️ 時間**：5-8 分鐘
-
-### 第五步：部署應用程式
-
-```sh
-azd deploy
-```
-
-<strong>發生的事</strong>：AZD 會建置並部署你的 Flask 應用程式：
-1. 封裝 Python 應用程式
-2. 建置 Docker 映像
-3. 推送到 Azure Web App
-4. 初始化資料庫並匯入範例資料
-5. 啟動應用程式
-
-**✓ 成功檢查**：你應該會看到：
-```
-SUCCESS: Your application was deployed to Azure in X minutes Y seconds.
-You can view the resources created under the resource group rg-<env-name> in Azure Portal:
-https://portal.azure.com/#@/resource/subscriptions/.../resourceGroups/rg-<env-name>
-```
-
-**⏱️ 時間**：3-5 分鐘
-
-### 第六步：瀏覽應用程式
-
-```sh
-azd browse
-```
-
-這會在瀏覽器中開啟你已部署的 Web 應用，位於 `https://app-<unique-id>.azurewebsites.net`
-
-**✓ 成功檢查**：你應該會看到 JSON 輸出：
-```json
-{
-  "message": "Welcome to the Database App API",
-  "endpoints": {
-    "/": "This help message",
-    "/health": "Health check endpoint",
-    "/products": "List all products",
-    "/products/<id>": "Get product by ID"
-  }
-}
-```
-
-### 第七步：測試 API 端點
-
-<strong>健康檢查</strong>（驗證資料庫連線）：
-```sh
-curl https://app-<your-id>.azurewebsites.net/health
-```
-
-<strong>預期回應</strong>：
-```json
-{
-  "status": "healthy",
-  "database": "connected"
-}
-```
-
-<strong>列出產品</strong>（範例資料）：
-```sh
-curl https://app-<your-id>.azurewebsites.net/products
-```
-
-<strong>預期回應</strong>：
-```json
-[
-  {
-    "id": 1,
-    "name": "Laptop",
-    "description": "High-performance laptop",
-    "price": 1299.99,
-    "created_at": "2025-11-19T10:30:00"
-  },
-  ...
-]
-```
-
-<strong>取得單一產品</strong>：
-```sh
-curl https://app-<your-id>.azurewebsites.net/products/1
-```
-
-**✓ 成功檢查**：所有端點皆回傳 JSON 資料且無錯誤。
-
----
-
-**🎉 恭喜！** 你已成功使用 AZD 將 Web 應用與資料庫部署到 Azure。
-
-## 設定深入解析
-
-### 環境變數
-
-機密透過 Azure App Service 的設定安全管理—<strong>絕不在原始程式碼中寫死機密</strong>。
-
-**由 AZD 自動設定：**
-- `SQL_CONNECTION_STRING`：包含加密認證的資料庫連線字串
-- `APPLICATIONINSIGHTS_CONNECTION_STRING`：監控遙測端點
-- `SCM_DO_BUILD_DURING_DEPLOYMENT`：啟用在部署期間自動安裝相依性
-
-**機密的儲存位置：**
-1. 在 `azd provision` 過程中，你會透過安全提示輸入 SQL 認證
-2. AZD 會將這些儲存在本機的 `.azure/<env-name>/.env` 檔案（已被 git 忽略）
-3. AZD 會將它們注入到 Azure App Service 設定中（靜態儲存時已加密）
-4. 應用程式在執行時透過 `os.getenv()` 讀取這些變數
-
-### 本機開發
-
-如需在本機測試，從範本建立一個 `.env` 檔案：
-
-```sh
-cp .env.sample .env
-# 在 .env 中填入您的本地資料庫連線資訊
-```
-
-<strong>本機開發工作流程</strong>：
-```sh
-# 安裝相依套件
-cd src/web
-pip install -r requirements.txt
-
-# 設定環境變數
-export SQL_CONNECTION_STRING="your-local-connection-string"
-
-# 執行應用程式
-python app.py
-```
-
-<strong>本機測試</strong>：
-```sh
-curl http://localhost:8000/health
-# 預期: {"status": "healthy", "database": "connected"}
-```
-
-### 基礎架構即程式碼
-
-所有 Azure 資源都定義在 **Bicep 範本**（`infra/` 資料夾）中：
-
-- <strong>模組化設計</strong>：每種資源型別有其自己的檔案以便重用
-- <strong>參數化</strong>：可自訂 SKU、區域、命名規則
-- <strong>最佳實務</strong>：遵循 Azure 命名標準與安全預設
-- <strong>版本控制</strong>：基礎架構變更皆納入 Git 追蹤
-
-<strong>客製化範例</strong>：
-如要變更資料庫等級，編輯 `infra/resources/sql-database.bicep`：
-```bicep
-sku: {
-  name: 'Standard'  // Changed from 'Basic'
-  tier: 'Standard'
-  capacity: 10
-}
-```
-
-## 安全最佳實務
-
-此範例遵循 Azure 的安全最佳實務：
-
-### 1. <strong>原始程式碼中無機密資訊</strong>
-- ✅ 認證儲存在 Azure App Service 設定（已加密）
-- ✅ `.env` 檔案透過 `.gitignore` 排除於 Git 之外
-- ✅ 機密在佈建過程中由安全參數傳遞
-
-### 2. <strong>連線加密</strong>
-- ✅ SQL Server 最低支援 TLS 1.2
-- ✅ Web App 強制使用 HTTPS
-- ✅ 資料庫連線使用加密通道
-
-### 3. <strong>網路安全</strong>
-- ✅ SQL Server 防火牆設定僅允許 Azure 服務
-- ✅ 限制公開網路存取（可進一步透過 Private Endpoints 鎖定）
-- ✅ Web App 停用 FTPS
-
-### 4. <strong>驗證與授權</strong>
-- ⚠️ <strong>目前</strong>：使用 SQL 驗證（使用者名稱/密碼）
-- ✅ <strong>生產建議</strong>：在生產環境使用 Azure Managed Identity 以達成免密碼驗證
-
-**升級為 Managed Identity**（用於生產環境）：
-1. 在 Web App 上啟用 Managed Identity
-2. 授予該身分 SQL 權限
-3. 更新連線字串以使用 Managed Identity
-4. 移除基於密碼的驗證
-
-### 5. <strong>稽核與合規</strong>
-- ✅ Application Insights 記錄所有請求與錯誤
-- ✅ 啟用 SQL Database 稽核（可為合規性進行設定）
-- ✅ 所有資源均加上標記以便治理
-
-<strong>上線前安全檢查清單</strong>：
-- [ ] 啟用 Azure Defender for SQL
-- [ ] 為 SQL Database 設定 Private Endpoints
-- [ ] 啟用 Web Application Firewall (WAF)
-- [ ] 實作 Azure Key Vault 以進行機密輪替
-- [ ] 設定 Microsoft Entra ID 驗證
-- [ ] 為所有資源啟用診斷紀錄
-
-## 成本優化
-
-<strong>預估每月費用</strong>（截至 2025 年 11 月）：
-
-| Resource | SKU/Tier | Estimated Cost |
-|----------|----------|----------------|
-| App Service Plan | B1 (Basic) | ~$13/月 |
-| SQL Database | Basic (2GB) | ~$5/月 |
-| Application Insights | Pay-as-you-go | ~$2/月（低流量） |
-| **Total** | | **~$20/月** |
-
-**💡 節省成本小撇步**：
-
-1. <strong>使用免費等級學習</strong>：
-   - App Service：F1 層（免費，使用時數有限）
-   - SQL Database：改用 Azure SQL Database serverless
-   - Application Insights：每月 5GB 免費匯入
-
-2. <strong>不使用時停用資源</strong>：
-   ```sh
-   # 停止網頁應用程式（資料庫仍會收費）
-   az webapp stop --name <app-name> --resource-group <rg-name>
-   
-   # 需要時重新啟動
-   az webapp start --name <app-name> --resource-group <rg-name>
-   ```
-
-3. <strong>測試後刪除所有資源</strong>：
-   ```sh
-   azd down
-   ```
-   這會移除所有資源並停止收費。
-
-4. **開發與生產的 SKU 區分**：
-   - <strong>開發環境</strong>：使用 Basic 層（本範例採用）
-   - <strong>生產環境</strong>：使用具備冗援的 Standard/Premium 層
-
-<strong>成本監控</strong>：
-- 在 [Azure 成本管理](https://portal.azure.com/#view/Microsoft_Azure_CostManagement) 查看成本
-- 設定成本警示以避免超支
-- 為所有資源加上 `azd-env-name` 標記以便追蹤
-
-<strong>免費等級替代選項</strong>：
-為學習用途，你可以修改 `infra/resources/app-service-plan.bicep`：
-```bicep
-sku: {
-  name: 'F1'  // Free tier
-  tier: 'Free'
-}
-```
-<strong>注意</strong>：免費等級有其限制（每天 60 分鐘 CPU，無常時啟動）。
-
-## 監控與可觀察性
-
-### Application Insights 整合
-
-此範例包含 **Application Insights** 以進行完整監控：
-
-<strong>監控項目</strong>：
-- ✅ HTTP 請求（延遲、狀態碼、端點）
-- ✅ 應用錯誤與例外
-- ✅ Flask 應用的自訂日誌
-- ✅ 資料庫連線健康狀態
-- ✅ 效能指標（CPU、記憶體）
-
-**存取 Application Insights**：
-1. 開啟 [Azure Portal](https://portal.azure.com)
-2. 瀏覽到你的資源群組（`rg-<env-name>`）
-3. 點選 Application Insights 資源（`appi-<unique-id>`）
-
-<strong>有用的查詢</strong>（Application Insights → Logs）：
-
-<strong>檢視所有請求</strong>：
-```kusto
-requests
-| where timestamp > ago(1h)
-| order by timestamp desc
-| project timestamp, name, url, resultCode, duration
-```
-
-<strong>尋找錯誤</strong>：
-```kusto
-exceptions
-| where timestamp > ago(24h)
-| order by timestamp desc
-| project timestamp, type, outerMessage, operation_Name
-```
-
-<strong>檢查健康端點</strong>：
-```kusto
-requests
-| where name contains "health"
-| summarize count() by resultCode, bin(timestamp, 1h)
-```
-
-### SQL 資料庫稽核
-
-**已啟用 SQL 資料庫稽核**，以追蹤：
-- 資料庫存取模式
-- 登入失敗嘗試
-- 結構變更
-- 資料存取（用於合規）
-
-<strong>存取稽核日誌</strong>：
-1. Azure Portal → SQL Database → Auditing
-2. 在 Log Analytics 工作區查看日誌
-
-### 即時監控
-
-<strong>檢視即時指標</strong>：
-1. Application Insights → Live Metrics
-2. 即時查看請求、失敗與效能狀況
-
-<strong>設定警示</strong>：
-為關鍵事件建立警示：
-- HTTP 500 錯誤 > 5 次於 5 分鐘內
-- 資料庫連線失敗
-- 響應時間過長（>2 秒）
-
-<strong>範例警示建立</strong>：
-```sh
-az monitor metrics alert create \
-  --name "High-Response-Time" \
-  --resource-group <rg-name> \
-  --scopes <app-insights-resource-id> \
-  --condition "avg requests/duration > 2000" \
-  --description "Alert when response time exceeds 2 seconds"
-```
-
-## 疑難排解
-### 常見問題與解決方案
-
-#### 1. `azd provision` 失敗並顯示 "Location not available"
-
-<strong>症狀</strong>：
-```
-Error: The subscription is not registered for the resource type 'components' in the location 'centralus'.
-```
-
-<strong>解決方法</strong>：
-選擇不同的 Azure 區域或註冊資源提供者：
-```sh
-az provider register --namespace Microsoft.Insights
-```
-
-#### 2. SQL 連線在部署期間失敗
-
-<strong>症狀</strong>：
-```
-pyodbc.OperationalError: ('08001', '[08001] [Microsoft][ODBC Driver 18 for SQL Server]TCP Provider...')
-```
-
-<strong>解決方法</strong>：
-- 驗證 SQL Server 防火牆允許 Azure 服務（會自動設定）
-- 檢查在 `azd provision` 過程中是否正確輸入了 SQL 管理員密碼
-- 確認 SQL Server 已完全建立（可能需要 2-3 分鐘）
-
-<strong>驗證連線</strong>：
-```sh
-# 在 Azure 入口網站，前往 SQL 資料庫 → 查詢編輯器
-# 嘗試使用您的認證進行連線
-```
-
-#### 3. Web 應用顯示 "Application Error"
-
-<strong>症狀</strong>：
-瀏覽器顯示通用錯誤頁面。
-
-<strong>解決方法</strong>：
-檢查應用程式日誌：
-```sh
-# 檢視最近的日誌
-az webapp log tail --name <app-name> --resource-group <rg-name>
-```
-
-<strong>常見原因</strong>：
-- 缺少環境變數（檢查 App Service → Configuration）
-- Python 套件安裝失敗（檢查部署日誌）
-- 資料庫初始化錯誤（檢查 SQL 連線）
-
-#### 4. `azd deploy` 失敗並顯示 "Build Error"
-
-<strong>症狀</strong>：
-```
-Error: Failed to build project
-```
-
-<strong>解決方法</strong>：
-- 確保 `requirements.txt` 沒有語法錯誤
-- 檢查 `infra/resources/web-app.bicep` 是否指定了 Python 3.11
-- 驗證 Dockerfile 是否使用正確的 base image
-
-<strong>在本機偵錯</strong>：
-```sh
-cd src/web
-docker build -t test-app .
-docker run -p 8000:8000 test-app
-```
-
-#### 5. 執行 AZD 指令時出現 "Unauthorized"
-
-<strong>症狀</strong>：
-```
-ERROR: (Unauthorized) The client '<id>' with object id '<id>' does not have authorization
-```
-
-<strong>解決方法</strong>：
-重新在 Azure 上驗證：
-```sh
-# AZD 工作流程所需
-azd auth login
-
-# 如果您也直接使用 Azure CLI 命令，則為可選
 az login
 ```
 
-確認您在該訂閱上擁有正確的權限（Contributor 角色）。
+請在兩個工具中使用相同的訂用帳戶。以下指令使用 Bash。
 
-#### 6. 高額資料庫費用
+## 部署
 
-<strong>症狀</strong>：
-出現意外的 Azure 帳單。
+在存放庫根目錄執行：
 
-<strong>解決方法</strong>：
-- 檢查是否在測試後忘記執行 `azd down`
-- 驗證 SQL Database 是否使用 Basic 層（而非 Premium）
-- 在 Azure Cost Management 檢查費用
-- 設定費用警示
-
-### 尋求協助
-
-**查看所有 AZD 環境變數**：
-```sh
-azd env get-values
+```bash
+cd examples/database-app
+azd env new sql-demo
+azd provision
+azd deploy
+WEB_URL=$(azd env get-value WEB_APP_URI)
+WEB_NAME=$(azd env get-value WEB_APP_NAME)
+RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
 ```
 
-<strong>檢查部署狀態</strong>：
-```sh
-az webapp show --name <app-name> --resource-group <rg-name> --query state
+選擇受支援的區域。 `sqlAdminLogin` 預設為 `sqladmin`；必填的
+`sqlAdminPassword` 是一個安全參數。系統提示時，請提供強密碼。
+請勿將部署認證資料放入 Git 或問題回報中。目前的連線
+字串插值預期密碼不含連線字串分隔符號，
+例如 `;`；使用這類值前，請調整轉義方式。
+
+Bicep 會設定啟動命令，以執行 `init_database()` <strong>之前</strong> Gunicorn
+工作程序會啟動。這是必要的，因為匯入 `app:app` 不會執行
+Python 的 `if __name__ == '__main__'` 區塊。在全新的資料庫上，初始化
+會建立 `products` 並插入五筆資料。這是簡單的教學用初始資料，不是
+並行移轉架構；在擴展執行個體之前，請使用適當的移轉機制。
+
+如果連線字串未明確指定驅動程式，應用程式會選擇已安裝的 Microsoft ODBC Driver 18，其次是 17。
+如果兩者皆不存在，啟動時會顯示可採取行動的安裝錯誤。請在所選的
+App Service 執行階段中確認驅動程式是否可用，
+而不要想當然地認定它已可用。
+
+## 驗證
+
+```bash
+curl --fail-with-body "${WEB_URL}/"
+curl --fail-with-body "${WEB_URL}/health"
+curl --fail-with-body "${WEB_URL}/products"
+curl --fail-with-body "${WEB_URL}/products/1"
+curl -i "${WEB_URL}/products/999"
 ```
 
-<strong>存取應用程式日誌</strong>：
-```sh
-az webapp log download --name <app-name> --resource-group <rg-name> --log-file app-logs.zip
+預期結果：
+
+- `/` 會傳回端點資訊。
+- `/health` 會傳回 200 及 `{"status":"healthy","database":"connected"}`.
+- `/products` 在全新的資料庫上會傳回五個已植入的產品。
+- `/products/1` 會傳回 Laptop，價格為 1299.99。
+- 不存在的產品會傳回 404，並附有 `{"error":"Product not found"}`.
+
+此 API 為唯讀。沒有 POST/PUT/DELETE 路由或瀏覽器介面。
+資料庫連線失敗時， `/health`會傳回 503；這並非成功。
+
+## 檔案及設定
+
+```text
+azure.yaml                         # Python App Service source deployment
+infra/main.bicep
+infra/main.parameters.json
+infra/abbreviations.json
+infra/resources/sql-server.bicep
+infra/resources/sql-database.bicep
+infra/resources/app-service-plan.bicep
+infra/resources/web-app.bicep       # Settings + initialization/startup command
+infra/resources/app-insights.bicep
+src/web/app.py
+src/web/requirements.txt
+src/web/Dockerfile                 # Optional local container, not the azd target
+.env.sample
 ```
 
-**需要更多協助？**
-- [AZD 疑難排解指南](../../docs/chapter-07-troubleshooting/common-issues.md)
-- [Azure App Service 疑難排解](https://learn.microsoft.com/azure/app-service/troubleshoot-diagnostic-logs)
-- [Azure SQL 疑難排解](https://learn.microsoft.com/azure/azure-sql/database/troubleshoot-common-errors-issues)
+`SQL_CONNECTION_STRING` 會以安全的 Bicep 參數傳遞至 Web App 模組
+並儲存在 App Service 設定中，而非部署輸出中。
+`APPLICATIONINSIGHTS_CONNECTION_STRING` 設定記錄匯出。
+`SCM_DO_BUILD_DURING_DEPLOYMENT=true` 啟用伺服器端相依套件安裝。
+設定任意 `azd env` 值不會自動變更應用程式設定。
+
+SQL 防火牆的 `0.0.0.0` 規則允許來自 **Azure 服務的連線，
+包括其他客戶的訂用帳戶，**, 但須通過 SQL 驗證。它
+並非只限於此應用程式或訂用帳戶。SQL 公用網路存取已啟用。
+正式環境使用前，請改用範圍受限的網路及非管理員應用程式身分識別。
+
+## 本機開發
+
+請使用 Python 3.11 及已安裝的 Microsoft SQL ODBC 驅動程式：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/web/requirements.txt
+export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
+python src/web/app.py
+```
+
+請以安全方式取代佔位符。複製的 `.env` 檔案 <strong>不會由此應用程式自動載入</strong>
+。請改為在目前的 Shell 中匯出環境變數。
+如要從手提電腦連線至 Azure SQL，請暫時只允許自己的公用 IP：
+
+```bash
+SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
+MY_IP=YOUR_PUBLIC_IP
+az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
+  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
+```
+
+測試後移除規則：
+
+```bash
+az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
+```
+
+在此範例目錄中進行可選的容器測試：
+
+```bash
+docker build -t sql-flask:local src/web
+docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
+```
+
+此映像會使用與其 Bookworm 基礎映像相符的 Debian 12 套件存放庫安裝 Driver 18，
+執行一次資料庫初始化，然後啟動 Gunicorn。
+
+## 監控及疑難排解
+
+啟用/診斷啟動問題時，請追蹤 App Service 檔案系統應用程式記錄：
+
+```bash
+az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
+  --application-logging filesystem --level information
+az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
+```
+
+此程式碼會透過舊版 OpenCensus 處理常式匯出應用程式 <strong>記錄追蹤</strong> 。
+它不會設定自動 Flask 請求/相依性追蹤、Live Metrics、
+SQL 稽核、診斷設定或警示。這些項目需要另行設定。
+如需新的檢測，建議使用 Azure Monitor OpenTelemetry。
+
+在 Application Insights Logs 中，發出 API 要求後：
+
+```kusto
+traces
+| where timestamp > ago(1h)
+| where message contains "products" or message contains "Health check"
+| project timestamp, message, severityLevel
+```
+
+請預留資料擷取延遲時間。對於僅記錄檔的檢測方式，Request 資料表或 Live Metrics 活動並非完成
+條件。
+
+- **找不到驅動程式:** 請檢查 `pyodbc.drivers()` 執行階段中的設定，並安裝
+  受支援的 Microsoft ODBC 驅動程式。只有 Python 套件並不足夠。
+- **連線失敗:** 請檢查 SQL 設定、認證資料、防火牆及所選的
+  訂用帳戶。請勿停用加密來規避錯誤。
+- **找不到 products 資料表:** 請確認已部署 Bicep 啟動命令；
+  單獨啟動 `gunicorn app:app` 會略過初始化。
+- **套件建置失敗:** 請使用 Python 3.11，或提供原生建置所需的先決條件。
+- **零價格資料:** 零是有效的小數價格；序列化後必須為 0.0，
+  而非 `null`.
 
 ## 實作練習
 
-### 練習 1：驗證您的部署（初學者）
+### 練習 1：驗證找不到產品時的行為
 
-<strong>目標</strong>：確認所有資源已部署且應用程式運作正常。
+**起點:** 已部署的 API 及 `WEB_URL` 以上內容。
+**目標:** 區分資料列不存在與資料庫故障。
+使用以上指令提出 `/health` 及 `/products/999` 要求。
+**成功條件 / 回應:** 健康狀況為 200，不存在的產品為 404 (而非 500 或 503).
+**常見問題:** 誤以為找不到項目的回應代表 SQL 連線故障。
 
-<strong>步驟</strong>：
-1. 列出資源群組中的所有資源：
-   ```sh
-   az resource list --resource-group rg-<env-name> --output table
-   ```
-   <strong>預期</strong>: 6-7 個資源 (Web App、SQL Server、SQL Database、App Service Plan、Application Insights、Log Analytics)
+### 練習 2：變更已植入的值
 
-2. 測試所有 API 端點：
-   ```sh
-   curl https://app-<your-id>.azurewebsites.net/
-   curl https://app-<your-id>.azurewebsites.net/health
-   curl https://app-<your-id>.azurewebsites.net/products
-   curl https://app-<your-id>.azurewebsites.net/products/1
-   ```
-   <strong>預期</strong>: 全部回傳有效的 JSON 並且沒有錯誤
+**起點:** Azure SQL 查詢編輯器，已連線至範例資料庫。
+**目標:** 顯示 API 資料儲存在 SQL，而非程序記憶體中。
 
-3. 檢查 Application Insights：
-   - 在 Azure 入口網站中前往 Application Insights
-   - 前往 "Live Metrics"
-   - 在網頁應用上重新整理您的瀏覽器
-   <strong>預期</strong>: 可即時看到請求出現
+```sql
+UPDATE products SET price = 0 WHERE id = 1;
+SELECT id, name, price FROM products WHERE id = 1;
+```
 
-<strong>成功標準</strong>：所有 6-7 個資源存在、所有端點回傳資料、Live Metrics 顯示有活動。
+提出 `${WEB_URL}/products/1`. **成功條件:** 價格為 `0.0`，而非 `null`.
+還原該值：
 
----
+```sql
+UPDATE products SET price = 1299.99 WHERE id = 1;
+```
 
-### 練習 2：新增一個 API 端點（中階）
+**常見問題:** 編輯 Python 初始資料清單不會更新 SQL 中現有的資料列。
+請勿對正式環境資料庫執行結構描述/或資料練習。
 
-<strong>目標</strong>：擴充 Flask 應用程式，新增一個端點。
+### 練習 3：新增唯讀計數端點
 
-<strong>範例程式碼</strong>：目前的端點在 `src/web/app.py`
+**起點:** `src/web/app.py`.
+**目標:** 使用不含參數的彙總查詢擴充 API。
+區塊之前加入以下內容： `if __name__ == '__main__':` 區塊：
 
-<strong>步驟</strong>：
-1. 編輯 `src/web/app.py` 並在 `get_product()` 函式後新增一個端點：
-   ```python
-   @app.route('/products/search/<keyword>')
-   def search_products(keyword):
-       """Search products by name or description."""
-       try:
-           conn = get_db_connection()
-           cursor = conn.cursor()
-           cursor.execute(
-               "SELECT id, name, description, price, created_at FROM products WHERE name LIKE ? OR description LIKE ?",
-               (f'%{keyword}%', f'%{keyword}%')
-           )
-           
-           products = []
-           for row in cursor.fetchall():
-               products.append({
-                   'id': row[0],
-                   'name': row[1],
-                   'description': row[2],
-                   'price': float(row[3]) if row[3] else None,
-                   'created_at': row[4].isoformat() if row[4] else None
-               })
-           
-           cursor.close()
-           conn.close()
-           
-           logger.info(f"Search for '{keyword}' returned {len(products)} results")
-           return jsonify(products), 200
-           
-       except Exception as e:
-           logger.error(f"Error searching products: {str(e)}")
-           return jsonify({'error': str(e)}), 500
-   ```
+```python
+@app.route('/product-count')
+def product_count():
+    from contextlib import closing
+    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
+        cursor.execute("SELECT COUNT(*) FROM products")
+        return jsonify({'count': cursor.fetchone()[0]})
+```
 
-2. 部署更新後的應用程式：
-   ```sh
-   azd deploy
-   ```
+執行 `azd deploy web`，然後提出 `${WEB_URL}/product-count`.
+**成功條件:** 傳回 200 及 `{"count":5}` （資料庫尚未修改時）。
+**常見問題:** 變更路由後忘記重新部署。
+正式環境應加入錯誤處理/及測試；此簡短練習著重於查詢。
 
-3. 測試新的端點：
-   ```sh
-   curl https://app-<your-id>.azurewebsites.net/products/search/laptop
-   ```
-   <strong>預期</strong>: 回傳符合 "laptop" 的產品
+## 成本、正式環境不足之處及清理
 
-<strong>成功標準</strong>：新的端點運作正常，回傳篩選後的結果，且在 Application Insights 日誌中可看到紀錄。
+B1 App Service 和 Basic 資料庫在佈建期間會持續收費。停止
+Web App 並 <strong>不會</strong> 停止 App Service 方案的收費。記錄和儲存空間亦可能增加成本。
+請使用 [Azure 價格計算機](https://azure.microsoft.com/pricing/calculator/)
+查閱目前的區域價格。改用 F1 方案亦需要停用 `alwaysOn`;
+它並非可直接替換的一行設定。SQL 無伺服器方案不會自動免費。
 
----
+正式環境的工作包括使用最低權限的應用程式身分識別 (而非 SQL 管理員),
+驗證、/授權、私人網路、安全的移轉機制、連線
+集區、/生命週期審查、遙測、稽核、警示、測試及復原程序。
+Redis 快取及額外資料表是開發構想，並非已實作的練習。
 
-### 練習 3：加入監控與警示（進階）
+在此範例目錄中執行：
 
-<strong>目標</strong>：設定主動監控與警示。
-
-<strong>步驟</strong>：
-1. 為 HTTP 500 錯誤建立警示：
-   ```sh
-   # 取得 Application Insights 資源 ID
-   AI_ID=$(az monitor app-insights component show \
-     --app appi-<your-id> \
-     --resource-group rg-<env-name> \
-     --query id -o tsv)
-   
-   # 建立警示
-   az monitor metrics alert create \
-     --name "High-Error-Rate" \
-     --resource-group rg-<env-name> \
-     --scopes $AI_ID \
-     --condition "count requests/failed > 5" \
-     --window-size 5m \
-     --evaluation-frequency 1m \
-     --description "Alert when >5 failed requests in 5 minutes"
-   ```
-
-2. 透過造成錯誤觸發警示：
-   ```sh
-   # 請求不存在的產品
-   for i in {1..10}; do curl https://app-<your-id>.azurewebsites.net/products/999; done
-   ```
-
-3. 檢查警示是否觸發：
-   - Azure 入口網站 → Alerts → Alert Rules
-   - 檢查您的電子郵件（若已設定）
-
-<strong>成功標準</strong>：已建立警示規則，會在錯誤發生時觸發，並收到通知。
-
----
-
-### 練習 4：資料庫結構變更（進階）
-
-<strong>目標</strong>：新增資料表並修改應用程式以使用該表。
-
-<strong>步驟</strong>：
-1. 透過 Azure 入口網站的查詢編輯器連線到 SQL Database
-
-2. 建立新的 `categories` 資料表：
-   ```sql
-   CREATE TABLE categories (
-       id INT PRIMARY KEY IDENTITY(1,1),
-       name NVARCHAR(50) NOT NULL,
-       description NVARCHAR(200)
-   );
-   
-   INSERT INTO categories (name, description) VALUES
-   ('Electronics', 'Electronic devices and accessories'),
-   ('Office Supplies', 'Office equipment and supplies');
-   
-   -- Add category to products table
-   ALTER TABLE products ADD category_id INT;
-   UPDATE products SET category_id = 1; -- Set all to Electronics
-   ```
-
-3. 更新 `src/web/app.py`，在回應中加入類別資訊
-
-4. 部署並測試
-
-<strong>成功標準</strong>：新的資料表已存在，產品顯示類別資訊，且應用程式仍能正常運作。
-
----
-
-### 練習 5：實作快取（專家級）
-
-<strong>目標</strong>：新增 Azure Redis Cache 以提升效能。
-
-<strong>步驟</strong>：
-1. 在 `infra/main.bicep` 中加入 Redis Cache
-2. 更新 `src/web/app.py`，對產品查詢進行快取
-3. 使用 Application Insights 量測效能提升
-4. 比較快取前後的回應時間
-
-<strong>成功標準</strong>：Redis 已部署、快取功能正常、回應時間改善超過 50%。
-
-<strong>提示</strong>：參考 [Azure Cache for Redis 文件](https://learn.microsoft.com/azure/azure-cache-for-redis/)。
-
----
-
-## 清理
-
-為避免持續費用，完成後請刪除所有資源：
-
-```sh
+```bash
 azd down
 ```
 
-<strong>確認提示</strong>：
-```
-? Total resources to delete: 7, are you sure you want to continue? (y/N)
-```
+檢查刪除提示，並確認已移除專用資源群組。
+請勿刪除包含無關資料的群組。
 
-Type `y` to confirm.
-
-**✓ 成功檢查**： 
-- 所有資源已從 Azure 入口網站刪除
-- 沒有持續費用
-- 本機的 `.azure/<env-name>` 資料夾可刪除
-
-<strong>替代方案</strong>（保留基礎設施，刪除資料）：
-```sh
-# 只刪除資源群組（保留 AZD 設定）
-az group delete --name rg-<env-name> --yes
-```
-## 進一步了解
-
-### 相關文件
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Azure SQL Database Documentation](https://learn.microsoft.com/azure/azure-sql/database/)
-- [Azure App Service Documentation](https://learn.microsoft.com/azure/app-service/)
-- [Application Insights Documentation](https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview)
-- [Bicep Language Reference](https://learn.microsoft.com/azure/azure-resource-manager/bicep/)
-
-### 本課程的後續步驟
-- **[Container Apps 範例](../../../../examples/container-app)**：使用 Azure Container Apps 部署微服務
-- **[AI 整合指南](../../../../docs/ai-foundry)**：為您的應用加入 AI 功能
-- **[部署最佳實務](../../docs/chapter-04-infrastructure/deployment-guide.md)**：生產部署模式
-
-### 進階主題
-- **Managed Identity**：移除密碼並使用 Microsoft Entra ID 驗證
-- **Private Endpoints**：在虛擬網路中保護資料庫連線
-- **CI/CD Integration**：使用 GitHub Actions 或 Azure DevOps 自動化部署
-- **Multi-Environment**：設定開發、測試與生產環境
-- **Database Migrations**：使用 Alembic 或 Entity Framework 進行結構版本管理
-
-### 與其他方法的比較
-
-**AZD vs. ARM Templates**：
-- ✅ AZD：更高層的抽象、指令更簡單
-- ⚠️ ARM：較冗長，但控制更細緻
-
-**AZD vs. Terraform**：
-- ✅ AZD：Azure 原生，與 Azure 服務整合
-- ⚠️ Terraform：支援多雲，生態系更大
-
-**AZD vs. Azure Portal**：
-- ✅ AZD：可重複、可版本控制、可自動化
-- ⚠️ 入口網站：手動點擊，難以重現
-
-把 AZD 想像成 Azure 的 Docker Compose—為複雜部署簡化設定。
-
----
-
-## 常見問題
-
-**Q: 我可以使用不同的程式語言嗎？**  
-A: 可以！把 `src/web/` 換成 Node.js、C#、Go 或任何語言。並相應更新 `azure.yaml` 與 Bicep。
-
-**Q: 我如何新增更多資料庫？**  
-A: 在 `infra/main.bicep` 中新增另一個 SQL Database 模組，或使用 Azure Database 的 PostgreSQL/MySQL。
-
-**Q: 可以在生產環境使用嗎？**  
-A: 這是一個起點。若要用於生產，請加入：managed identity、private endpoints、冗餘、備份策略、WAF 與強化的監控。
-
-**Q: 如果我想使用容器而非原始碼部署怎麼辦？**  
-A: 請參考 [Container Apps 範例](../../../../examples/container-app)，該範例在整個流程中使用 Docker 容器。
-
-**Q: 如何從本機連線到資料庫？**  
-A: 將您的 IP 加入 SQL Server 防火牆：
-```sh
-az sql server firewall-rule create \
-  --resource-group rg-<env-name> \
-  --server sql-<unique-id> \
-  --name AllowMyIP \
-  --start-ip-address <your-ip> \
-  --end-ip-address <your-ip>
-```
-
-**Q: 我可以使用現有的資料庫而不是建立新的嗎？**  
-A: 可以，修改 `infra/main.bicep` 以參考現有的 SQL Server，並更新連線字串參數。
-
----
-
-> **注意：** 此範例示範使用 AZD 部署帶有資料庫的 Web 應用的最佳實務。它包含可運作的程式碼、完整的文件，以及強化學習的實作練習。針對生產部署，請檢視組織特定的安全性、擴充性、合規性與費用需求。
-
-**📚 課程導覽：**
-- ← 上一節： [Container Apps 範例](../../../../examples/container-app)
-- → 下一節： [AI 整合指南](../../../../docs/ai-foundry)
-- 🏠 [課程首頁](../../README.md)
+[容器範例](../../../../examples/container-app) ·
+[AI 開發](../../docs/chapter-02-ai-development/README.md) ·
+[課程首頁](../../README.md) · [回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

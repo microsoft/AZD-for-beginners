@@ -1,6 +1,7 @@
-# 6. Avveckla Infrastruktur
+# 6. Avveckla infrastrukturen
 
-!!! tip "NÄR DU ÄR KLAR MED DENNA MODUL KOMMER DU ATT KUNNA"
+> [!TIP]
+> **NÄR DU HAR GENOMFÖRT DEN HÄR MODULEN KAN DU:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -11,9 +12,10 @@
 
 ## Bonusövningar
 
-Innan vi avvecklar projektet, ta några minuter för att göra en öppen explorering.
+Innan vi avvecklar projektet kan du ägna några minuter åt att utforska på egen hand.
 
-!!! info "Prova Dessa Utforskningsuppmaningar"
+> [!NOTE]
+> **Prova de här förslagen på saker att utforska**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Innan vi avvecklar projektet, ta några minuter för att göra en öppen explore
 
 ---
 
-## Avveckla Infra
+## Avprovisionera infrastrukturen
 
-!!! warning "Om du också har slutfört GA-hostade agentövningen"
+> [!WARNING]
+> **Om du även har genomfört övningen med GA-värdagenten**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Att avveckla infrastrukturen är lika enkelt som:
+1. Det är enkelt att avveckla infrastrukturen:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Bekräfta den valda miljön och granska resurserna som ska tas bort. Detta tar bort Azure-resurser och kan förstöra data. Behåll bekräftelseprompten för detta inlärningsflöde. När det är klart kommer du att se output som liknar:
+1. Bekräfta den valda miljön och granska resurserna som ska tas bort. Detta tar bort Azure-resurser och kan förstöra data. Behåll bekräftelseprompten för det här utbildningsflödet. När det är klart visas utdata som liknar:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Innan vi avvecklar projektet, ta några minuter för att göra en öppen explore
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verifiera borttagningen i portalen och kontrollera efter resurser utanför distributionens omfattning. Kostnadsrapportering och kvotuppdateringar kan fördröjas. Lokal `.azure`-konfiguration kvarstår såvida du inte explicit tar bort den.
+1. Verifiera borttagningen i portalen och kontrollera om det finns resurser utanför distributionens omfattning. Kostnadsrapportering och kvotuppdateringar kan dröja. Den lokala konfigurationen `.azure` finns kvar om du inte tar bort den uttryckligen.
 
-1. `azd down --purge` begär dessutom permanent borttagning av stödda mjukborttagna resurser. Använd det endast när återställning inte krävs och du förstår behållnings-/raderingsskyddspolicys. Det garanterar inte omedelbar kvotfrigivning.
+1. `azd down --purge` begär dessutom permanent borttagning av resurser med stöd för mjuk borttagning. Använd den endast när återställning inte behövs och du förstår principerna för kvarhållning och rensningsskydd. Den garanterar inte att kvoten frigörs omedelbart.
 
-1. Distribuera inte om bara för att verifiera städningen. En senare avsiktlig `azd up` kan återskapa resurser med de kvarvarande lokala indata, och medför kostnader igen. Modelluppdateringar använder normalt stödda provisionsändringar, inte avveckling.
+1. Distribuera inte igen enbart för att verifiera rensningen. En senare avsiktlig `azd up` kan återskapa resurser med de lokala indata som finns kvar, och medför nya kostnader. Modelluppdateringar görs normalt med ändringar i provisioneringen som stöds, inte genom avveckling.
 
 ---
 

@@ -1,238 +1,244 @@
-# Command Cheat Sheet - Essential AZD Commands
+# 命令速查表 - AZD 核心命令
 
-**Quick Reference for All Chapters**
-- **📚 Course Home**: [AZD For Beginners](../README.md)
-- **📖 Quick Start**: [Chapter 1: Foundation & Quick Start](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI Commands**: [Chapter 2: AI-First Development](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 Advanced**: [Chapter 4: Infrastructure as Code](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+<strong>全章节快速参考</strong>
+- **📚 课程主页**: [AZD 入门](../README.md)
+- **📖 快速入门**: [第 1 章：基础与快速入门](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI 命令**: [第 2 章：AI 优先开发](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 高级**: [第 4 章：基础设施即代码](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
-## 介绍
+## 简介
 
-本综合速查表按类别并配有实用示例，提供最常用的 Azure Developer CLI 命令的快速参考。非常适合在开发、故障排查和日常操作 azd 项目时快速查阅。
+这份全面的速查表按类别整理了最常用的 Azure Developer CLI 命令，并附有实用示例，供快速查阅。在开发、故障排除以及使用 azd 项目进行日常操作时，它都能派上用场。
 
 ## 学习目标
 
-使用此速查表，您将能够：
-- 即刻访问常用的 Azure Developer CLI 命令和语法
-- 了解按功能类别和用例组织的命令
+使用这份速查表，你将能够：
+- 随时查阅 Azure Developer CLI 核心命令及其语法
+- 了解按功能类别和使用场景组织的命令
 - 参考常见开发和部署场景的实用示例
-- 访问用于快速问题解决的故障排查命令
+- 使用故障排除命令快速解决问题
 - 高效查找高级配置和自定义选项
-- 定位环境管理和多环境工作流命令
+- 查找环境管理和多环境工作流命令
 
 ## 学习成果
 
-定期参考此速查表后，您将能够：
-- 自信执行 azd 命令而无需查阅完整文档
-- 使用适当的诊断命令快速解决常见问题
-- 高效管理多环境和部署场景
-- 根据需要应用 azd 的高级功能和配置选项
-- 使用系统化的命令序列排查部署问题
-- 通过有效使用 azd 快捷方式和选项优化工作流
+经常查阅这份速查表后，你将能够：
+- 无需查阅完整文档即可自信地执行 azd 命令
+- 使用合适的诊断命令快速解决常见问题
+- 高效管理多个环境和部署场景
+- 根据需要应用 azd 高级功能和配置选项
+- 通过系统化的命令序列排查部署问题
+- 有效使用 azd 快捷方式和选项，优化工作流
 
 ## 入门命令
 
 ### 身份验证
 ```bash
-# 通过 AZD 登录 Azure
+# Login to Azure via AZD
 azd auth login
 
-# 登录到 Azure CLI（AZD 在底层使用它）
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# 检查当前帐户
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# 设置默认订阅
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# 从 AZD 注销
+# Logout from AZD
 azd auth logout
 
-# 从 Azure CLI 注销
+# Logout from Azure CLI
 az logout
 ```
 
 ### 项目初始化
 ```bash
-# 浏览可用模板
+# Browse available templates
 azd template list
 
-# 从模板初始化
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# 在当前目录中初始化
+# Initialize in current directory
 azd init .
 
-# 使用自定义名称初始化
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
 ## 核心部署命令
 
 ### 完整部署工作流
 ```bash
-# 部署全部（预配 + 部署）
+# Deploy everything (provision + deploy)
 azd up
 
-# 部署时禁用确认提示
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# 部署到指定环境
+# Deploy to specific environment
 azd up --environment production
 
-# 使用自定义参数部署
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
 ### 仅基础设施
 ```bash
-# 预配 Azure 资源
+# Provision Azure resources
 azd provision
 
-# 🧪 预览基础设施更改
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# 显示将要被创建/修改/删除的资源的模拟视图
-# 类似于 'terraform plan' 或 'bicep what-if' - 可以安全运行，不会应用任何更改
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### 仅应用
+### 仅应用程序
 ```bash
-# 部署应用程序代码
+# Deploy application code
 azd deploy
 
-# 部署特定服务
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# 部署所有服务
+# Deploy all services
 azd deploy --all
 ```
 
-### 构建与打包
+### 构建和打包
 ```bash
-# 还原（下载）应用依赖项
+# Restore (download) application dependencies
 azd restore
 
-# 还原特定服务
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# 构建可部署的工件但不进行部署
+# Build a deployable artifact without deploying
 azd package
 
-# 构建特定服务
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** 下载应用的依赖项（npm、pip、NuGet、Maven 等）。它会在 `azd package` 和 `azd deploy` 执行时自动运行，所以您很少需要直接调用它 —— 手动运行它以预先获取依赖项（例如，为了预热 CI 缓存或之后离线工作）。
+> **`azd restore`** 下载应用的依赖项 (例如 npm、pip、NuGet、Maven 等。)。它会在 `azd package` 和 `azd deploy`期间自动运行，因此你很少需要直接调用它——手动运行可预先获取依赖项 (例如，预热 CI 缓存，或为之后离线工作做准备).
 
-> **`azd package`<strong> 构建可部署工件（容器镜像或 zip），但</strong>不会**将其推送到 Azure。单独使用它以验证构建成功、检查输出或生成由其他流程稍后部署的工件。`azd deploy` 会自动打包，因此只有在您想要生成工件而不部署时才需要运行 `azd package`。
+> **`azd package`** 准备可部署的构件，但不会部署应用服务。具体行为取决于语言和主机：容器打包可能会使用 Azure 远程构建并将映像发布到注册表，因此不一定能离线执行，也不一定不会写入 Azure。 `azd deploy` 可以自动完成打包；如果需要构件或构建检查，请使用单独的打包步骤。
 
 
 ## 🌍 环境管理
 
 ### 环境操作
 ```bash
-# 列出所有环境
+# List all environments
 azd env list
 
-# 创建新环境
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# 选择环境
+# Select environment
 azd env select production
 
-# 显示可用环境
+# Show available environments
 azd env list
 
-# 刷新环境状态
+# Refresh environment state
 azd env refresh
 ```
 
 ### 环境变量
 ```bash
-# 设置环境变量
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# 获取环境变量
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# 列出所有环境变量
+# List all environment variables
 azd env get-values
 
-# 删除环境变量
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
+
+环境文件是纯文本。不要将 `azd env set` 用作机密存储；请酌情使用 Key Vault 引用或托管标识。
 
 ## ⚙️ 配置命令
 
 ### 全局配置
 ```bash
-# 列出所有配置
+# List all configuration
 azd config show
 
-# 设置全局默认值
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# 删除配置
+# Remove configuration
 azd config unset defaults.location
 
-# 重置所有配置
+# Reset all configuration
 azd config reset
 ```
 
 ### 项目配置
 ```bash
-# 验证 azure.yaml
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# 显示项目信息
+# Show project information
 azd show
 
-# 获取服务端点
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 监控与诊断
+## 📊 监视和诊断
 
-### 监控仪表板
+### 监视仪表板
 ```bash
-# 打开 Azure 门户监控仪表板
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# 打开 Application Insights 实时指标
+# Open Application Insights live metrics
 azd monitor --live
 
-# 打开 Application Insights 日志刀片
+# Open Application Insights logs blade
 azd monitor --logs
 
-# 打开 Application Insights 概览
+# Open Application Insights overview
 azd monitor --overview
 ```
 
+必须由模板配置 Application Insights。目前 AZD 的 Live Metrics 选项不支持 Python 应用程序；请改用概述、日志或示例中记录的跟踪工作流。
+
 ### 查看容器日志
 ```bash
-# 通过 Azure CLI 查看日志（用于容器应用）
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# 实时跟踪日志
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# 通过 Azure 门户查看日志
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### 日志分析查询
+### Log Analytics 查询
 ```bash
-# 通过 Azure 门户 访问 Log Analytics
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# 使用 Azure CLI 查询日志
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
@@ -242,148 +248,208 @@ az monitor log-analytics query \
 
 ### 清理
 ```bash
-# 删除所有 Azure 资源
+# Remove all Azure resources
 azd down
 
-# 强制删除，无需确认
+# Force delete without confirmation
 azd down --force
 
-# 清除软删除的资源
+# Purge soft-deleted resources
 azd down --purge
 
-# 完成清理
+# Complete cleanup
 azd down --force --purge
 ```
 
 ### 更新
 ```bash
-# 检查 azd 更新
+# Check for azd updates
 azd version
 
-# 获取当前版本
+# Get current version
 azd version
 
-# 查看当前配置
+# View current configuration
 azd config show
 ```
 
 ## 🔧 高级命令
 
-### 流水线与 CI/CD
+### 管道和 CI/CD
 ```bash
-# 配置 GitHub Actions
+# Configure GitHub Actions
 azd pipeline config
 
-# 配置 Azure DevOps
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# 显示流水线配置
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
 ### 基础设施管理
 ```bash
-# 生成基础设施模板
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 基础设施预览与规划
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# 模拟基础设施配置而不进行部署
-# 分析 Bicep/Terraform 模板并显示：
-# - 将添加的资源（绿色 +）
-# - 将被修改的资源（黄色 ~）
-# - 将被删除的资源（红色 -）
-# 安全运行 - 不会对 Azure 环境进行任何实际更改
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# 从 azure.yaml 合成基础设施
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ### 项目信息
 ```bash
-# 显示项目状态和端点
+# Show project status and endpoints
 azd show
 
-# 以 JSON 格式显示详细的项目信息
+# Show detailed project info as JSON
 azd show --output json
 
-# 获取服务端点
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI 与扩展命令
+## 🤖 AI 和扩展命令
 
 ### AZD 扩展
+
+Foundry GA 参考已于 2026-11-09 更新： `microsoft.foundry` bundle 1.0，已于 [2026 年 11 月 5 日](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)发布。请使用 `azd >= 1.37.0`；各组件独立版本控制，可选的预览功能仍保留各自的状态。
+
 ```bash
-# 列出所有可用扩展（包括 AI）
+# List all available extensions (including AI)
 azd extension list
 
-# 安装 Foundry agents 扩展
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# 安装 agent skills 扩展（预览）
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# 安装 Foundry connections 扩展（预览）
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# 安装微调扩展
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# 安装自定义模型扩展
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# 升级所有已安装的扩展
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
+
+该 bundle 不包含评估、数据集、微调或自定义模型。仍支持单独安装核心扩展。请参阅 [GA 托管代理演练指南](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ，其中提供了可运行的示例，要求 Python 3.13+、当前版本的 uv、相应权限和模型配额。
 
 ### AI 代理命令
 ```bash
-# 从清单初始化代理项目
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# 针对特定的 Foundry 项目
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# 指定代理源目录
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# 选择托管目标
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# 测试已部署的代理（打印延迟 + 首字节时间）
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# 显示实时端点配置
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# 生成评估数据集，然后优化代理
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# 下载基于代码的托管代理的已部署源代码
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# 删除托管代理及其所有版本（--force 会结束活动会话）
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
-### MCP 服务器（Alpha）
+`--template`/`-t` 取代了已弃用的 `--manifest`/`-m` 拼写形式；旧版清单需要迁移。目前没有 agent-init `--host containerapp` 选项。托管运行框架、语音和长时间运行的预览功能需要分别启用 shell/CI 环境选择加入；请参阅 [AI CLI 参考](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+本地测试仍会使用 Azure 模型部署并产生费用。清理时， `azd down` 会删除新建 Foundry 项目的资源组，但会保留重复使用项目中的资源；请单独删除仅由你拥有且不再需要的资源。
+
+### AI 评估和优化
 ```bash
-# 为你的项目启动 MCP 服务器
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22 使用 `azd ai eval` 取代了旧版评估命令，来源为 `azure.ai.evaluations`。新的评估配置使用 camelCase 键。优化 `--config` 接收独立的优化 API 请求， <strong>而不是</strong> 旧版的 `eval.yaml` 或新版的 `azure.eval.yaml`；评估复用请使用 `--eval`/`--eval-config` 。请参阅 [评估设置](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) 和 [优化迁移指南](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+运行器片段并不是完整工作流。提交经过审查的评估配置和非机密资源，授予数据集/评估器/模型访问权限，并为每个阶段使用单独的环境。请参阅 [经过身份验证的 CI/CD 示例](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### MCP 服务器 (Alpha)
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# 管理 MCP 操作的工具授权
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
 ### 基础设施生成
 ```bash
-# 根据项目定义生成 IaC 文件
+# Generate IaC files from your project definition
 azd infra generate
 
-# 从 azure.yaml 合成基础设施
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
@@ -392,56 +458,53 @@ azd infra synth
 
 ### 开发工作流
 ```bash
-# 开始新项目
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# 部署到开发环境
+# Deploy to development
 azd env new dev
 azd up
 
-# 进行更改并重新部署
+# Make changes and redeploy
 azd deploy
 
-# 打开监控仪表板
+# Open monitoring dashboard
 azd monitor --live
 ```
 
 ### 多环境工作流
 ```bash
-# 设置环境
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# 部署到开发环境
+# Deploy to dev
 azd env select dev
 azd up
 
-# 测试并推广到预发布环境
+# Test and promote to staging
 azd env select staging
 azd up
 
-# 部署到生产环境
+# Deploy to production
 azd env select production
 azd up
 ```
 
 ### 故障排除工作流
 ```bash
-# 启用调试模式
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# 检查部署状态
-azd show
-
-# 验证配置
+# Validate configuration
 azd config show
 
-# 打开监控仪表板以查看日志
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# 检查资源状态
+# Check resource status
 azd show --output json
 ```
 
@@ -449,76 +512,75 @@ azd show --output json
 
 ### 调试信息
 ```bash
-# 启用调试输出
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# 禁用遥测以获得更简洁的输出
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# 检查当前配置
+# Check current configuration
 azd config show
 
-# 检查身份验证状态
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
 ### 模板调试
 ```bash
-# 列出可用模板及其详细信息
+# List available templates with details
 azd template list --output json
 
-# 显示模板信息
+# Show template information
 azd template show <template-name>
 
-# 在初始化前验证模板
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 文件与目录命令
+## 📁 文件和目录命令
 
 ### 项目结构
 ```bash
-# 显示当前目录结构
+# Show current directory structure
 tree /f  # Windows
 find . -type f  # Linux/macOS
 
-# 导航到 azd 项目根目录
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# 显示 azd 配置目录
-echo $AZD_CONFIG_DIR  # 通常为 ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
 ## 🎨 输出格式
 
 ### JSON 输出
 ```bash
-# 获取用于脚本的 JSON 输出
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# 使用 jq 解析
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
 ### 表格输出
 ```bash
-# 格式化为表格
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# 查看已部署的服务
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 常用命令组合
+## 🔧 常见命令组合
 
-### 健康检查脚本
+### 运行状况检查脚本
 ```bash
 #!/bin/bash
-# 快速健康检查
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
@@ -527,49 +589,44 @@ azd monitor --logs
 ### 部署验证
 ```bash
 #!/bin/bash
-# 部署前验证
+# Pre-deployment validation
 azd show
-azd provision --preview  # 在部署前预览更改
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
 ### 环境比较
 ```bash
 #!/bin/bash
-# 比较环境
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
 ### 资源清理脚本
 ```bash
 #!/bin/bash
-# 清理旧环境
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
 ## 📝 环境变量
 
 ### 常见环境变量
 ```bash
-# Azure 配置
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD 配置
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# 应用配置
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
@@ -578,38 +635,37 @@ export LOG_LEVEL="info"
 
 ### 快速修复
 ```bash
-# 重置认证
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# 强制刷新环境
+# Force refresh environment
 azd env refresh
 
-# 重新部署所有服务
+# Redeploy all services
 azd deploy
 
-# 检查部署状态
+# Check deployment status
 azd show --output json
 ```
 
 ### 恢复命令
 ```bash
-# 从失败的部署中恢复 - 清理并重新部署
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# 仅重新配置基础设施
+# Reprovision infrastructure only
 azd provision
 
-# 仅重新部署应用程序
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 高级技巧
+## 💡 专业提示
 
-### 加速工作流的别名
+### 加快工作流的别名
 ```bash
-# 添加到你的 .bashrc 或 .zshrc
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
@@ -618,17 +674,17 @@ alias azde='azd env'
 
 ### 函数快捷方式
 ```bash
-# 快速切换环境
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# 带监控的快速部署
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# 环境状态
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -637,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 帮助与文档
+## 📖 帮助和文档
 
 ### 获取帮助
 ```bash
-# 通用帮助
+# General help
 azd --help
 azd help
 
-# 命令特定的帮助
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# 显示版本和构建信息
+# Show version and build info
 azd version
 azd version --output json
 ```
 
 ### 文档链接
 ```bash
-# 在浏览器中打开文档
+# Open documentation in browser
 azd docs
 
-# 显示模板文档
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-<strong>小贴士</strong>：将此速查表加入书签，并使用 `Ctrl+F` 快速查找所需命令！
+<strong>提示</strong>: 将这份速查表加入书签，并使用 `Ctrl+F` 快速查找所需命令!
 
 ---
 
 <strong>导航</strong>
-- <strong>上一节</strong>: [Preflight Checks](../docs/pre-deployment/preflight-checks.md)
-- <strong>下一节</strong>: [Glossary](glossary.md)
+- <strong>上一课</strong>: [预检](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- <strong>下一课</strong>: [术语表](glossary.md)
 
 ---
 
-> **💡 想在编辑器中获得 Azure 命令帮助吗？** 安装 [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) 并运行 `npx skills add microsoft/github-copilot-for-azure` — 提供 37 项用于 AI、Foundry、部署、诊断等的技能。
+> **💡 想在编辑器中获取 Azure 命令帮助吗?** 安装 [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) ，并使用 `npx skills add microsoft/github-copilot-for-azure` ——包含 37 项技能，涵盖 AI、Foundry、部署、诊断等内容。
 
 ---
 

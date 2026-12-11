@@ -1,6 +1,7 @@
 # 3. Een sjabloon ontleden
 
-!!! tip "AAN HET EINDE VAN DEZE MODULE KUNT U"
+> [!TIP]
+> **Na afloop van deze module kun je:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

@@ -1,6 +1,7 @@
-# 7. Wrap-Up & Next Steps
+# 7. Wrap-Up & Wetin to Do Next
 
-!!! tip "DI MAIN TAKEAWAY MESSAGES NA"
+> [!TIP]
+> **NA DIS MESSAGES WEY YOU SUPPOSE REMEMBER**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,28 +10,28 @@
 
 ---
 
-## 1. Wetin You Don Accomplish
+## 1. Wetin You Don Achieve
 
-Congrats! For dis workshop, you don successful:
+Congratulations! For dis workshop, you don successfully:
 
-| Module | Wetin You Don Do |
+| Module | Wetin You Achieve |
 |:---|:---|
-| **Module 1** | Find Azure Developer CLI and choose AI template |
-| **Module 2** | Deploy and check complete AI agents solution |
-| **Module 3** | Break down di template to sabi im architecture |
+| **Module 1** | Discover Azure Developer CLI and choose one AI template |
+| **Module 2** | Deploy and confirm say one complete AI agents solution dey work |
+| **Module 3** | Break down the template to understand how e take arrange |
 | **Module 4** | Explore `azure.yaml` configuration and lifecycle hooks |
-| **Module 5** | Customize di template for your own scenario |
-| **Module 6** | Safely tear down infrastructure and manage resources |
+| **Module 5** | Customize the template for your own situation |
+| **Module 6** | Safely remove infrastructure and manage resources |
 
 ---
 
-## 2. Key Concepts Wey You Master
+## 2. Main Concepts Wey You Don Master
 
 ### Azure Developer CLI (azd)
 - `azd init` - Start projects from templates
-- `azd up` - Provide and deploy everything with one command
+- `azd up` - Set up resources and deploy with one command
 - `azd env` - Manage environment variables
-- `azd down` - Clean up resources safely
+- `azd down` - Safely clean up resources
 
 ### AZD Template Structure
 - `azure.yaml` - Configuration and deployment hooks
@@ -39,40 +40,40 @@ Congrats! For dis workshop, you don successful:
 - `scripts/` - Automation and setup scripts
 
 ### Microsoft Foundry Capabilities
-- AI Agent Service for intelligent assistants
-- File Search and Azure AI Search for knowledge retrieval
-- Built-in tracing, monitoring, and evaluation
-- Red teaming for AI safety validation
+- AI Agent Service for smart assistants
+- File Search and Azure AI Search to find information
+- Tracing, monitoring, and evaluation wey dey inside
+- Red teaming to check AI safety
 
 ---
 
 ## 3. Continue Your Learning Journey
 
-### Recommended Next Steps
+### Next Steps Wey We Recommend
 
 | Path | Resource | Time |
 |:---|:---|:---|
-| **Complete Course** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Do am yourself |
+| **Finish Course** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Learn at your own pace |
 | **Try Another Template** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 hours |
-| **Deep Dive** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Still dey go |
+| **Learn Am Deeply** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Ongoing |
 | **Community** | [Azure Discord](https://aka.ms/foundry/discord) | Join today! |
 
-### Suggested Templates to Try Next
+### Templates Wey You Fit Try Next
 
-1. **[Get Started with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Basic chat wit your data
+1. **[Start with AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Simple chat with your data
 2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Advanced RAG patterns
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Enterprise retail scenarios
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Enterprise retail situations
 
 ---
 
 ## 4. Workshop Challenge
 
-Ready to test your skills? Try these challenges:
+You ready to test wetin you sabi? Try these challenges:
 
 | Challenge | Description | Difficulty |
 |:---|:---|:---|
-| **1. Multi-Agent Scenario** | Deploy and customize for different industry (e.g., healthcare, finance) | ⭐⭐ |
-| **2. Custom Knowledge Base** | Add your own data files and create custom search index | ⭐⭐⭐ |
+| **1. Multi-Agent Scenario** | Deploy and customize am for another industry (for example, healthcare, finance) | ⭐⭐ |
+| **2. Custom Knowledge Base** | Add your own data files and create one custom search index | ⭐⭐⭐ |
 | **3. Production Deployment** | Set up CI/CD with GitHub Actions using `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
@@ -81,17 +82,17 @@ Ready to test your skills? Try these challenges:
 
 Your feedback dey help us improve dis workshop!
 
-- **GitHub Issues**: [Post feedback](https://github.com/microsoft/azd-for-beginners/issues) - tag wit `Workshop`
-- **Discord**: Join [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - post for `#get-help`
-- **Contributions**: Help improve di workshop by submitting pull requests!
+- **GitHub Issues**: [Post feedback](https://github.com/microsoft/azd-for-beginners/issues) - tag am with `Workshop`
+- **Discord**: Join [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - post am for `#get-help`
+- **Contributions**: Help improve the workshop by sending pull requests!
 
 ---
 
 ## Thank You! 🎉
 
-Thank you for completing di AZD for AI Developers Workshop. We dey hope say dis experience don give you the skills and confidence to build and deploy AI applications for Azure.
+Thank you for completing the AZD for AI Developers Workshop. We hope say dis experience don give you the skills and confidence to build and deploy AI applications on Azure.
 
-**Keep building, keep learning, and welcome to di Azure AI developer community!**
+**Continue to build, continue to learn, and welcome to the Azure AI developer community!**
 
 ---
 

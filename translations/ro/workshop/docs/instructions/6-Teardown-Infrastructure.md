@@ -1,6 +1,7 @@
 # 6. Demontarea infrastructurii
 
-!!! tip "LA SFÂRȘITUL ACESTUI MODUL VEI FI CAPABIL SĂ"
+> [!TIP]
+> **LA FINALUL ACESTUI MODUL VEȚI PUTEA:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Exerciții Bonus
+## Exerciții bonus
 
-Înainte de a demonta proiectul, ia câteva minute pentru a face o explorare deschisă.
+Înainte de a demonta proiectul, alocați câteva minute explorării libere.
 
-!!! info "Încearcă aceste sugestii de explorare"
+> [!NOTE]
+> **Încercați aceste sugestii de explorare**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@
 
 ---
 
-## Deprovisionarea infrastructurii
+## Dezafectarea infrastructurii
 
-!!! warning "Dacă ai finalizat și exercițiul cu agentul găzduit GA"
+> [!WARNING]
+> **Dacă ați finalizat și exercițiul cu agentul găzduit GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Demontarea infrastructurii este la fel de simplă precum:
+1. Demontarea infrastructurii este la fel de simplă ca:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Confirmă mediul selectat și verifică resursele care vor fi șterse. Aceasta elimină resursele Azure și poate distruge date. Păstrează promptul de confirmare pentru acest flux de învățare. Odată complet, vei vedea un output similar cu:
+1. Confirmați mediul selectat și examinați resursele care vor fi șterse. Această operațiune elimină resursele Azure și poate distruge date. Păstrați solicitarea de confirmare pentru acest flux de învățare. După finalizare, veți vedea un rezultat similar cu:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verifică ștergerea în portal și caută resurse din afara domeniului de aplicare al implementării. Raportarea costurilor și actualizările cotelor pot întârzia. Configurația locală `.azure` rămâne, cu excepția cazului în care o elimini explicit.
+1. Verificați ștergerea în portal și căutați resurse în afara domeniului implementării. Raportarea costurilor și actualizarea cotelor pot întârzia. Configurația locală `.azure` rămâne, dacă nu o eliminați explicit.
 
-1. `azd down --purge` solicită în plus ștergerea permanentă a resurselor șterse soft suportate. Folosește-l doar când recuperarea nu este necesară și înțelegi politicile de retenție/protecție la ștergere. Nu garantează eliberarea imediată a cotei.
+1. `azd down --purge` solicită, de asemenea, ștergerea permanentă a resurselor compatibile care au fost șterse temporar. Folosiți-o numai dacă nu este necesară recuperarea și dacă înțelegeți politicile de păstrare/protecție împotriva eliminării definitive. Aceasta nu garantează eliberarea imediată a cotei.
 
-1. Nu redeploya doar pentru a verifica curățarea. O `azd up` intenționată mai târziu poate recrea resursele folosind intrările locale rămase și va genera din nou costuri. Actualizările modelelor folosesc în mod normal modificările de provisioning suportate, nu demontarea.
+1. Nu redeplasați doar pentru a verifica eliminarea. O acțiune ulterioară, intenționată, `azd up` poate recrea resursele folosind intrările locale rămase și poate genera din nou costuri. Actualizările modelului folosesc, de obicei, modificări de provisionare acceptate, nu demontarea.
 
 ---
 

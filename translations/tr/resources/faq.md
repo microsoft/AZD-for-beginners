@@ -1,66 +1,66 @@
 # Sıkça Sorulan Sorular (SSS)
 
 **Bölümlere Göre Yardım Alın**
-- **📚 Kurs Ana Sayfası**: [AZD Yeni Başlayanlar İçin](../README.md)
-- **🚆 Kurulum Sorunları**: [Bölüm 1: Kurulum ve Ayarlar](../docs/getting-started/installation.md)
-- **🤖 Yapay Zeka Soruları**: [Bölüm 2: Yapay Zeka Öncelikli Geliştirme](../docs/microsoft-foundry/microsoft-foundry-integration.md)
-- **🔧 Sorun Giderme**: [Bölüm 7: Sorun Giderme ve Hata Ayıklama](../docs/troubleshooting/common-issues.md)
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../README.md)
+- **🚆 Kurulum Sorunları**: [Bölüm 1: Kurulum ve Yapılandırma](../docs/chapter-01-foundation/installation.md)
+- **🤖 Yapay Zekâ Soruları**: [Bölüm 2: Yapay Zekâ Öncelikli Geliştirme](../docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🔧 Sorun Giderme**: [Bölüm 7: Sorun Giderme ve Hata Ayıklama](../docs/chapter-07-troubleshooting/common-issues.md)
 
 ## Giriş
 
-Bu kapsamlı SSS, Azure Developer CLI (azd) ve Azure dağıtımlarıyla ilgili en yaygın soruların yanıtlarını sağlar. Yaygın sorunlara hızlı çözümler bulun, en iyi uygulamaları anlayın ve azd kavramları ile iş akışları hakkında netlik kazanın.
+Bu kapsamlı SSS, Azure Developer CLI (azd) ve Azure dağıtımlarıyla ilgili en sık sorulan soruların yanıtlarını sunar. Yaygın sorunlara hızlı çözümler bulun, en iyi uygulamaları öğrenin ve azd kavramlarıyla iş akışları hakkında açıklama edinin.
 
 ## Öğrenme Hedefleri
 
-Bu SSS'yi gözden geçirerek:
-- Azure Developer CLI ile ilgili sık sorulan sorulara ve sorunlara hızlı yanıtlar bulacaksınız
-- Pratik Soru-Cevap formatı aracılığıyla temel kavramları ve terminolojiyi anlayacaksınız
-- Sık görülen problemler ve hata senaryoları için sorun giderme çözümlerine erişeceksiniz
-- Optimizasyon hakkında sık sorulan sorular aracılığıyla en iyi uygulamaları öğreneceksiniz
-- Uzman düzeyindeki sorularla gelişmiş özellikleri ve yetenekleri keşfedeceksiniz
-- Maliyet, güvenlik ve dağıtım stratejisi rehberliğine hızlı erişim sağlayacaksınız
+Bu SSS'yi gözden geçirerek şunları yapabileceksiniz:
+- Azure Developer CLI ile ilgili yaygın sorulara ve sorunlara hızlı yanıtlar bulmak
+- Uygulamaya dönük soru-cevap biçimiyle temel kavramları ve terminolojiyi anlamak
+- Sık karşılaşılan sorunlar ve hata senaryoları için sorun giderme çözümlerine erişmek
+- Optimizasyonla ilgili sık sorulan sorular aracılığıyla en iyi uygulamaları öğrenmek
+- Uzman düzeyindeki sorular aracılığıyla gelişmiş özellikleri ve yetenekleri keşfetmek
+- Maliyet, güvenlik ve dağıtım stratejisiyle ilgili önerilere verimli biçimde başvurmak
 
 ## Öğrenme Çıktıları
 
-Bu SSS'ye düzenli başvurarak şunları yapabileceksiniz:
-- Sağlanan çözümleri kullanarak yaygın Azure Developer CLI sorunlarını bağımsız olarak çözmek
-- Dağıtım stratejileri ve yapılandırmalar hakkında bilinçli kararlar almak
+Bu SSS'ye düzenli olarak başvurduğunuzda şunları yapabileceksiniz:
+- Sunulan çözümleri kullanarak yaygın Azure Developer CLI sorunlarını bağımsız olarak gidermek
+- Dağıtım stratejileri ve yapılandırmaları hakkında bilinçli kararlar vermek
 - azd ile diğer Azure araçları ve hizmetleri arasındaki ilişkiyi anlamak
-- Topluluk deneyimi ve uzman önerilerine dayalı en iyi uygulamaları uygulamak
-- Kimlik doğrulama, dağıtım ve yapılandırma sorunlarını etkili şekilde gidermek
-- SSS içgörüleri ve önerileri kullanarak maliyetleri ve performansı optimize etmek
+- Topluluk deneyimine ve uzman önerilerine dayalı en iyi uygulamaları uygulamak
+- Kimlik doğrulama, dağıtım ve yapılandırma sorunlarını etkili biçimde gidermek
+- SSS'deki bilgiler ve önerilerle maliyetleri ve performansı iyileştirmek
 
 ## İçindekiler
 
-- [Başlarken](../../../resources)
-- [Kimlik Doğrulama ve Erişim](../../../resources)
-- [Şablonlar ve Projeler](../../../resources)
-- [Dağıtım ve Altyapı](../../../resources)
-- [Yapılandırma ve Ortamlar](../../../resources)
-- [Sorun Giderme](../../../resources)
-- [Maliyet ve Faturalama](../../../resources)
-- [En İyi Uygulamalar](../../../resources)
-- [Gelişmiş Konular](../../../resources)
+- [Başlarken](#getting-started)
+- [Kimlik Doğrulama ve Erişim](#authentication--access)
+- [Şablonlar ve Projeler](#templates--projects)
+- [Dağıtım ve Altyapı](#deployment--infrastructure)
+- [Yapılandırma ve Ortamlar](#configuration--environments)
+- [Sorun Giderme](#troubleshooting)
+- [Maliyet ve Faturalandırma](#cost--billing)
+- [En İyi Uygulamalar](#best-practices)
+- [İleri Düzey Konular](#advanced-topics)
 
 ---
 
 ## Başlarken
 
-### S: Azure Developer CLI (azd) nedir?
-**C**: Azure Developer CLI (azd), uygulamanızı yerel geliştirme ortamından Azure'a taşımak için geçen süreyi hızlandıran, geliştirici odaklı bir komut satırı aracıdır. Şablonlar aracılığıyla en iyi uygulamaları sağlar ve tüm dağıtım yaşam döngüsünde yardımcı olur.
+### S: Azure Developer CLI (azd)?
+**Y**: Azure Developer CLI (azd) uygulamanızı yerel geliştirme ortamınızdan Azure'a taşıma sürecini hızlandıran, geliştirici odaklı bir komut satırı aracıdır. Şablonlar aracılığıyla en iyi uygulamaları sunar ve tüm dağıtım yaşam döngüsüne yardımcı olur.
 
-### S: azd, Azure CLI'den nasıl farklıdır?
-**C**: 
-- **Azure CLI**: Azure kaynaklarını yönetmek için genel amaçlı bir araç
+### S: azd, Azure CLI'dan nasıl farklıdır?
+**Y**: 
+- **Azure CLI**: Azure kaynaklarını yönetmeye yönelik genel amaçlı araç
 - **azd**: Uygulama dağıtım iş akışlarına odaklanan geliştirici aracı
-- azd, dahili olarak Azure CLI'yi kullanır ancak yaygın geliştirme senaryoları için daha üst düzey soyutlamalar sağlar
-- azd şablonları, ortam yönetimi ve dağıtım otomasyonu içerir
+- azd'nin kendine özgü bir kimlik doğrulama ve dağıtım iş akışı vardır; Azure CLI ise ayrı ve tamamlayıcı bir araçtır
+- azd; şablonlar, ortam yönetimi ve dağıtım otomasyonu içerir
 
-### S: azd kullanmak için Azure CLI kurulu olması gerekiyor mu?
-**C**: Evet, azd kimlik doğrulama ve bazı işlemler için Azure CLI gerektirir. Önce Azure CLI'yi, ardından azd'yi kurun.
+### S: azd'yi kullanmak için Azure CLI'ı yüklemem gerekir mi?
+**Y**: Temel AZD iş akışı için gerekmez. Şununla kimlik doğrulayın: `azd auth login`. Bir şablon kancası veya alıştırma açıkça `az` komutlarını çalıştırıyorsa Azure CLI'ı ayrıca yükleyin.
 
-### S: azd hangi programlama dillerini destekliyor?
-**C**: azd dil bağımsızdır. Şunlarla çalışır:
+### S: azd hangi programlama dillerini destekler?
+**Y**: azd dilden bağımsızdır. Şunlarla çalışır:
 - Node.js/JavaScript/TypeScript
 - Python
 - .NET/C#
@@ -68,89 +68,106 @@ Bu SSS'ye düzenli başvurarak şunları yapabileceksiniz:
 - Go
 - PHP
 - Statik web siteleri
-- Konteynerlenmiş uygulamalar
+- Kapsayıcılaştırılmış uygulamalar
 
 ### S: azd'yi mevcut projelerle kullanabilir miyim?
-**C**: Evet! Aşağıdakilerden birini yapabilirsiniz:
+**Y**: Evet! Şunlardan birini yapabilirsiniz:
 1. Mevcut projelere azd yapılandırması eklemek için `azd init` kullanın
 2. Mevcut projeleri azd şablon yapısına uyarlayın
-3. Mevcut mimarinize dayalı özel şablonlar oluşturun
+3. Mevcut mimarinizi temel alarak özel şablonlar oluşturun
+
+### S: Foundry uzantısının genel kullanıma sunulmasıyla neler değişti?
+**Y**: Foundry uzantı `microsoft.foundry` paketi 5 Kasım 2026'da 1.0 sürümüne ve genel kullanılabilirlik aşamasına ulaştı. AZD 1.37.0+ ile aracıları, bağlantıları, denetleyiciyi, projeleri, rutinleri, becerileri ve araç kutularını kapsayan yedi temel uzantıyı yüklemek için `azd ext install microsoft.foundry` kullanın. Bu yeni bir komut ad alanı değildir ve bileşenlerinin sürümleri birbirinden bağımsızdır. Değerlendirmeler, veri kümeleri, ince ayar ve özel modeller ayrı olarak yüklenir; isteğe bağlı önizleme özellikleri, paket genel kullanıma sunuldu diye genel kullanılabilirliğe geçmez.
+
+barındırılan aracı [adım adım kılavuzu](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13+ ve güncel uv kullanır. `azd ai agent run` Agent Inspector'ı yerel olarak açar; ancak model çağrıları Azure'ı kullanmaya devam eder ve ücretlendirilir. Kod modu `azd deploy` yerel bir kapsayıcı derlemesi gerektirmeden kaynak kodunu uzaktaki bir derleme için yükler.
+
+### S: `azd down` mevcut bir Foundry projesinden barındırılan bir aracıyı kaldırır mı?
+**Y**: Barındırılan aracı hızlı başlangıcında açıklanan mevcut projeyi yeniden kullanma senaryosunda hayır: proje, barındırılan aracı ve diğer kaynaklar olduğu gibi kalır. İstenmeyen kaynakları, paylaşılan kaynakları silmeden ayrıca kaldırın. Ortam yeni bir Foundry projesi oluşturduysa, `azd down` bu projenin kaynak grubunu ve içindeki her şeyi siler. Onaylamadan önce [temizleme yönergelerini](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately) ve silme istemlerini inceleyin.
 
 ---
 
-## Kimlik Doğrulama & Erişim
+## Kimlik Doğrulama ve Erişim
 
-### S: azd ile Azure'a nasıl kimlik doğrulaması yaparım?
-**C**: `azd auth login` komutunu kullanın; bu komut Azure kimlik doğrulaması için bir tarayıcı penceresi açacaktır. CI/CD senaryoları için hizmet ilkeleri (service principals) veya yönetilen kimlikler (managed identities) kullanın.
+### S: azd ile Azure'da nasıl kimlik doğrularım?
+**Y**: Kullanın: `azd auth login` Azure kimlik doğrulaması için bir tarayıcı penceresi açılır. CI/CD senaryolarında hizmet sorumluları veya yönetilen kimlikler kullanın.
 
-### S: azd'yi birden çok Azure aboneliğiyle kullanabilir miyim?
-**C**: Evet. Her ortam için hangi aboneliğin kullanılacağını belirtmek için `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>` kullanın.
+### S: azd'yi birden fazla Azure aboneliğiyle kullanabilir miyim?
+**Y**: Evet. Her ortam için hangi aboneliğin kullanılacağını belirtmek üzere `azd env set AZURE_SUBSCRIPTION_ID <subscription-id>` kullanın.
 
 ### S: azd ile dağıtım yapmak için hangi izinlere ihtiyacım var?
-**C**: Genellikle şunlara ihtiyacınız olur:
-- Kaynak grubu veya abonelik üzerinde **Contributor** rolü
-- Rol atamaları gerektiren kaynakları dağıtırken **User Access Administrator**
-- Belirli izinler, şablona ve dağıtılan kaynaklara göre değişir
+**Y**: Genellikle şunlara ihtiyacınız olur:
+- **Contributor** kaynak grubu veya abonelik üzerinde rolü
+- **User Access Administrator** rol atamaları gerektiren kaynakları dağıtıyorsanız
+- Gerekli belirli izinler, şablona ve dağıtılan kaynaklara göre değişir
 
-### S: azd'yi CI/CD boru hatlarında kullanabilir miyim?
-**C**: Kesinlikle! azd, CI/CD entegrasyonu için tasarlanmıştır. Kimlik doğrulama için hizmet ilkeleri kullanın ve yapılandırma için ortam değişkenleri ayarlayın.
+### S: azd'yi CI/CD işlem hatlarında kullanabilir miyim?
+**Y**: Kesinlikle! azd, CI/CD tümleştirmesi için tasarlanmıştır. Kimlik doğrulama için hizmet sorumluları kullanın ve yapılandırma için ortam değişkenlerini ayarlayın.
 
-### S: GitHub Actions içinde kimlik doğrulamayı nasıl ele alırım?
-**C**: Hizmet ilkesi kimlik bilgileri ile Azure Login action'ını kullanın:
+### S: GitHub Actions'ta kimlik doğrulamayı nasıl yönetirim?
+**Y**: İş yükü kimliği federasyonunu (OIDC)tercih edin ve bunu `azd pipeline config`ile yapılandırın. Oluşturulan iş akışı AZD'yi yükler ve federasyonlu bir kimlikle doğrudan AZD'de kimlik doğrulaması yapar. Tek başına bir `azure/login` adımı AZD oturumu açmaz. Mevcut bir iş içindeki oturum açma adımı şöyledir:
 ```yaml
-- uses: azure/login@v1
-  with:
-    creds: ${{ secrets.AZURE_CREDENTIALS }}
-- run: azd deploy --no-prompt
+permissions:
+  contents: read
+  id-token: write
+steps:
+  - uses: actions/checkout@v7
+  - uses: Azure/setup-azd@v2
+  - run: >-
+      azd auth login
+      --client-id "${{ vars.AZURE_CLIENT_ID }}"
+      --tenant-id "${{ vars.AZURE_TENANT_ID }}"
+      --federated-credential-provider github
 ```
 
+Oturum açtıktan sonra, amaçlanan AZD ortamı, abonelik ve konum yapılandırılmış durumdayken kaynakları sağlayın veya dağıtın. Kimliğin federasyonlu kimlik bilgisi, iş akışının deposuna/başvurusuna veya GitHub ortamına güvenmeli ve Azure rolleri istenen işlemlere izin vermelidir.
+
 ---
 
-## Şablonlar & Projeler
+## Şablonlar ve Projeler
 
 ### S: azd şablonlarını nerede bulabilirim?
-**C**: 
-- Resmi şablonlar: [Azure-Samples/awesome-azd](https://github.com/Azure-Samples/awesome-azd)
-- Topluluk şablonları: GitHub'da "azd-template" araması
-- Kullanılabilir şablonları görmek için `azd template list` kullanın
+**Y**: 
+- Resmî ve topluluk şablonları: [Awesome AZD](https://azure.github.io/awesome-azd/)
+- Topluluk şablonları: GitHub'da "azd-template" araması yapın
+- Mevcut şablonlara göz atmak için `azd template list` kullanın
 
-### S: Özel bir şablon nasıl oluştururum?
-**C**: 
-1. Mevcut bir şablon yapısı ile başlayın
-2. `azure.yaml`, altyapı dosyaları ve uygulama kodunu değiştirin
-3. `azd up` ile kapsamlı şekilde test edin
-4. Uygun etiketlerle GitHub'da yayınlayın
+### S: Özel bir şablonu nasıl oluşturabilirim?
+**Y**: 
+1. Mevcut bir şablon yapısıyla başlayın
+2. Değiştirin: `azure.yaml`, altyapı dosyalarını ve uygulama kodunu
+3. kullanarak kapsamlı biçimde test edin `azd up`
+4. Uygun etiketlerle GitHub'da yayımlayın
 
-### S: Şablonsuz azd kullanabilir miyim?
-**C**: Evet, mevcut bir projede gerekli yapılandırma dosyalarını oluşturmak için `azd init` kullanın. `azure.yaml` ve altyapı dosyalarını manuel olarak yapılandırmanız gerekecek.
+### S: azd'yi şablon olmadan kullanabilir miyim?
+**Y**: Evet, gerekli yapılandırma dosyalarını oluşturmak için mevcut bir projede `azd init` kullanın. Şunları ve altyapı dosyalarını `azure.yaml` elle yapılandırmanız gerekir.
 
-### S: Resmi ve topluluk şablonları arasındaki fark nedir?
-**C**: 
-- **Resmi şablonlar**: Microsoft tarafından bakımı yapılır, düzenli güncellenir, kapsamlı dokümantasyona sahiptir
-- **Topluluk şablonları**: Geliştiriciler tarafından oluşturulur, özel kullanım durumlarına yönelik olabilir, kalite ve bakım farklılıkları gösterebilir
+### S: Resmî ve topluluk şablonları arasındaki fark nedir?
+**Y**: 
+- **Resmî şablonlar**: Microsoft tarafından bakımı yapılır, düzenli olarak güncellenir ve kapsamlı belgeler sunar
+- **Topluluk şablonları**: Geliştiriciler tarafından oluşturulur; özel kullanım alanları olabilir ve kalite ile bakım düzeyi değişebilir
 
 ### S: Projemdeki bir şablonu nasıl güncellerim?
-**C**: Şablonlar otomatik olarak güncellenmez. Şunları yapabilirsiniz:
-1. Kaynak şablondan değişiklikleri manuel olarak karşılaştırıp birleştirin
-2. Güncellenmiş şablonu kullanarak `azd init` ile baştan başlayın
-3. Güncellenmiş şablonlardan belirli iyileştirmeleri seçip uygulayın
+**Y**: Şablonlar otomatik olarak güncellenmez. Şunları yapabilirsiniz:
+1. Kaynak şablondaki değişiklikleri elle karşılaştırıp birleştirmek
+2. Güncellenmiş şablonu kullanarak `azd init` sıfırdan başlamak
+3. Güncellenmiş şablonlardaki belirli iyileştirmeleri seçerek almak
 
 ---
 
-## Dağıtım & Altyapı
+## Dağıtım ve Altyapı
 
 ### S: azd hangi Azure hizmetlerini dağıtabilir?
-**C**: azd, Bicep/ARM şablonları aracılığıyla herhangi bir Azure hizmetini dağıtabilir, bunlar arasında:
+**Y**: azd, Bicep/ve ARM şablonları aracılığıyla tüm Azure hizmetlerini dağıtabilir. Bunlar arasında şunlar bulunur:
 - App Services, Container Apps, Functions
 - Veritabanları (SQL, PostgreSQL, Cosmos DB)
-- Depolama, Key Vault, Application Insights
+- Storage, Key Vault, Application Insights
 - Ağ, güvenlik ve izleme kaynakları
 
-### S: Birden çok bölgeye dağıtım yapabilir miyim?
-**C**: Evet, Bicep şablonlarınızda birden çok bölge yapılandırın ve her ortam için konum parametresini uygun şekilde ayarlayın.
+### S: Birden fazla bölgeye dağıtım yapabilir miyim?
+**Y**: Evet, Bicep şablonlarınızda birden fazla bölge yapılandırın ve her ortam için konum parametresini uygun şekilde ayarlayın.
 
-### S: Veritabanı şema değişikliklerini (migrations) nasıl yönetirim?
-**C**: `azure.yaml` içindeki dağıtım kancalarını (deployment hooks) kullanın:
+### S: Veritabanı şeması geçişlerini nasıl yönetirim?
+**Y**: Dağıtım kancalarını `azure.yaml`:
 ```yaml
 hooks:
   postdeploy:
@@ -160,129 +177,122 @@ hooks:
       run: ./scripts/migrate-database.ps1
 ```
 
-### S: Sadece altyapıyı, uygulamaları dağıtmadan dağıtabilir miyim?
-**C**: Evet, şablonlarınızda tanımlı altyapı bileşenlerini yalnızca dağıtmak için `azd provision` kullanın.
+### S: Uygulamaları dağıtmadan yalnızca altyapıyı dağıtabilir miyim?
+**Y**: Evet, şablonlarınızda tanımlanan yalnızca altyapı bileşenlerini dağıtmak için `azd provision` kullanın.
 
 ### S: Mevcut Azure kaynaklarına nasıl dağıtım yaparım?
-**C**: Bu karmaşıktır ve doğrudan desteklenmez. Şunları yapabilirsiniz:
-1. Mevcut kaynakları Bicep şablonlarınıza dahil edin
-2. Şablonlarda mevcut kaynak referansları kullanın
-3. Kaynakları koşullu oluşturacak veya referans verecek şekilde şablonları değiştirin
+**Y**: Evet, şablon destekliyorsa. Bicep'in `existing` bildirimlerini veya şablonda belgelenen mevcut kaynak parametrelerini kullanarak mevcut kaynaklara başvurun ve uygulama hizmetlerini amaçlanan hedeflerle eşleyin. Bu işlem sahipliği içe aktarmaz veya eksik izinleri otomatik olarak oluşturmaz. Dağıtımdan önce şablonu inceleyin.
 
-### S: Terraform yerine Bicep kullanmak zorunda mıyım?
-**C**: Şu anda azd öncelikle Bicep/ARM şablonlarını destekler. Terraform desteği resmi olarak mevcut değildir, ancak topluluk çözümleri olabilir.
+### S: Bicep yerine Terraform kullanabilir miyim?
+**Y**: Evet. AZD, Bicep'in yanı sıra Terraform'u da destekler. Terraform tabanlı bir şablon seçin veya `infra.provider: terraform` içinde `azure.yaml`, uygun Terraform dosyaları ve durum/arka uç yapılandırmasıyla ayarlayın. Bkz. [Terraform iş akışı](https://learn.microsoft.com/azure/developer/azure-developer-cli/use-terraform-for-azd).
 
 ---
 
-## Yapılandırma & Ortamlar
+## Yapılandırma ve Ortamlar
 
-### S: Farklı ortamları (dev, staging, prod) nasıl yönetirim?
-**C**: `azd env new <environment-name>` ile ayrı ortamlar oluşturun ve her biri için farklı ayarları yapılandırın:
+### S: Farklı ortamları nasıl yönetirim (geliştirme, hazırlık, üretim)?
+**Y**: ile ayrı ortamlar oluşturun ve her biri için farklı ayarlar yapılandırın: `azd env new <environment-name>` kullanın
 ```bash
 azd env new development
 azd env new staging  
 azd env new production
 ```
 
-### S: Ortam yapılandırmaları nerede saklanır?
-**C**: Proje dizininizdeki `.azure` klasöründe. Her ortamın kendi yapılandırma dosyaları olan bir klasörü vardır.
+### S: Ortam yapılandırmaları nerede depolanır?
+**Y**: Proje dizininizdeki `.azure` klasöründe. Her ortamın yapılandırma dosyalarını içeren kendi klasörü vardır.
 
 ### S: Ortama özgü yapılandırmayı nasıl ayarlarım?
-**C**: Ortam değişkenlerini yapılandırmak için `azd env set` kullanın:
+**Y**: Ortam değişkenlerini yapılandırmak için `azd env set` kullanın:
 ```bash
 azd env set AZURE_LOCATION eastus
 azd env set DATABASE_TIER Basic
 ```
 
-### S: Ortam yapılandırmalarını ekip üyeleriyle paylaşabilir miyim?
-**C**: `.azure` klasörü hassas bilgiler içerir ve sürüm kontrolüne eklenmemelidir. Bunun yerine:
-1. Gerekli ortam değişkenlerini belgeleyin
-2. Ortamları kurmak için dağıtım betikleri kullanın
-3. Hassas yapılandırma için Azure Key Vault kullanın
+### S: Ortam yapılandırmalarını ekip üyeleri arasında paylaşabilir miyim?
+**Y**: klasörü hassas bilgiler içerir ve sürüm denetimine kaydedilmemelidir. Bunun yerine: `.azure` Gerekli ortam değişkenlerini belgeleyin
+1. Ortamları ayarlamak için dağıtım betiklerini kullanın
+2. Hassas yapılandırmalar için Azure Key Vault kullanın
+3. kullanın
 
-### S: Şablon varsayılan değerlerini nasıl geçersiz kılabilirim?
-**C**: Şablon parametrelerine karşılık gelen ortam değişkenlerini ayarlayın:
+### S: Şablon varsayılanlarını nasıl geçersiz kılarım?
+**Y**: Şablon parametrelerine karşılık gelen ortam değişkenlerini ayarlayın:
 ```bash
-azd env set LOCATION "West US 2"
+azd env set AZURE_LOCATION westus2
 azd env set SKU_NAME "B1"
 ```
+
+Dağıtımı yalnızca şablonun kullandığı değişkenler etkiler. `SKU_NAME` yukarıdaki, evrensel bir AZD ayarı değil, özel bir girdi örneğidir.
 
 ---
 
 ## Sorun Giderme
 
-### S: Neden `azd up` başarısız oluyor?
-**C**: Yaygın nedenler:
-1. **Kimlik doğrulama sorunları**: `azd auth login` çalıştırın
+### S: `azd up` neden başarısız oluyor?
+**Y**: Yaygın nedenler:
+1. **Kimlik doğrulama sorunları**: Çalıştırın: `azd auth login`
 2. **Yetersiz izinler**: Azure rol atamalarınızı kontrol edin
-3. **Kaynak adlandırma çakışmaları**: AZURE_ENV_NAME değerini değiştirin
-4. **Kota/kapasite sorunları**: Bölgesel kullanılabilirliği kontrol edin
+3. **Kaynak adlandırma çakışmaları**: Çakışan kaynağı ve şablonun adlandırma girdilerini inceleyin; yalıtım gerektiğinde `azd env new` ile ayrı bir ortam oluşturun
+4. **Kota/ve kapasite sorunları**: Bölgesel kullanılabilirliği kontrol edin
 5. **Şablon hataları**: Bicep şablonlarını doğrulayın
 
-### S: Dağıtım hatalarını nasıl hata ayıklarım?
-**C**: 
+### S: Dağıtım hatalarında nasıl hata ayıklayabilirim?
+**Y**: 
 1. Ayrıntılı çıktı için `azd deploy --debug` kullanın
-2. Azure portalında dağıtım geçmişini kontrol edin
-3. Azure portalında Etkinlik Günlüğünü (Activity Log) inceleyin
-4. Geçerli ortam durumunu göstermek için `azd show` kullanın
+2. Azure portalındaki dağıtım geçmişini kontrol edin
+3. Azure portalındaki Etkinlik Günlüğü'nü inceleyin
+4. Mevcut ortam durumunu görüntülemek için `azd show` kullanın
 
 ### S: Ortam değişkenlerim neden çalışmıyor?
-**C**: Kontrol edin:
-1. Değişken adları şablon parametreleriyle tam olarak eşleşiyor mu
-2. İçlerinde boşluk varsa değerler uygun şekilde tırnak içine alınmış mı
-3. Ortam seçili mi: `azd env select <environment>`
-4. Değişkenler doğru ortamda ayarlı mı
+**Y**: Şunları kontrol edin:
+1. Değişken adları şablon parametreleriyle tam olarak eşleşiyor
+2. Boşluk içeren değerler doğru biçimde tırnak içine alınmış
+3. Ortam seçili: `azd env select <environment>`
+4. Değişkenler doğru ortamda ayarlanmış
 
 ### S: Başarısız dağıtımları nasıl temizlerim?
-**C**: 
+**Y**: 
 ```bash
-azd down --force --purge
+azd down
 ```
-Bu, tüm kaynakları ve ortam yapılandırmasını kaldırır.
+Önce seçili ortamı ve silme onayını gözden geçirin. Bu işlem, yerel `.azure` ortam yapılandırmasını değil, sağlanan Azure kaynaklarını siler. `--purge` ayrıca desteklenen ve geçici olarak silinmiş kaynakların kalıcı olarak silinmesini ister; saklama/temizleme koruması bu işlemi engelleyebilir. Bu, olağan bir kurtarma adımı değildir.
 
-### S: Dağıtımdan sonra uygulamam neden erişilebilir değil?
-**C**: Kontrol edin:
-1. Dağıtımın başarıyla tamamlandığından emin olun
-2. Uygulamanın çalıştığını kontrol edin (Azure portalındaki günlükleri inceleyin)
-3. Ağ güvenlik grupları trafiğe izin veriyor mu
-4. DNS/özel alan adları doğru yapılandırılmış mı
+### S: Dağıtımdan sonra uygulamama neden erişemiyorum?
+**Y**: Şunları kontrol edin:
+1. Dağıtım başarıyla tamamlandı
+2. Uygulama çalışıyor (Azure portalındaki günlükleri kontrol edin)
+3. Ağ güvenlik grupları trafiğe izin veriyor
+4. DNS ve/özel etki alanları doğru yapılandırılmış
 
 ---
 
-## Maliyet & Faturalama
+## Maliyet ve Faturalandırma
 
-### S: azd dağıtımları ne kadar maliyet çıkarır?
-**C**: Maliyetler şunlara bağlıdır:
+### S: azd dağıtımlarının maliyeti ne kadar olur?
+**Y**: Maliyetler şunlara bağlıdır:
 - Dağıtılan Azure hizmetleri
-- Seçilen hizmet katmanları/SKU'lar
-- Bölgesel fiyat farkları
-- Kullanım modelleri
+- Hizmet katmanları/Seçilen SKU'lar
+- Bölgesel fiyat farklılıkları
+- Kullanım alışkanlıkları
 
-Tahminler için [Azure Fiyatlandırma Hesaplayıcısı](https://azure.microsoft.com/pricing/calculator/)nı kullanın.
+Tahminler için [Azure Fiyatlandırma Hesaplayıcısı'nı](https://azure.microsoft.com/pricing/calculator/) kullanın.
 
-### S: azd dağıtımlarında maliyetleri nasıl kontrol ederim?
-**C**: 
-1. Geliştirme ortamları için alt seviye SKU'ları kullanın
-2. Azure bütçeleri ve uyarıları kurun
-3. İhtiyaç olmadığında kaynakları kaldırmak için `azd down` kullanın
+### S: azd dağıtımlarındaki maliyetleri nasıl denetleyebilirim?
+**Y**: 
+1. Geliştirme ortamları için daha düşük katmanlı SKU'lar kullanın
+2. Azure bütçeleri ve uyarıları ayarlayın
+3. Gerekmeyen kaynakları kaldırmak için `azd down` kullanın
 4. Uygun bölgeleri seçin (maliyetler konuma göre değişir)
 5. Azure Cost Management araçlarını kullanın
 
 ### S: azd şablonları için ücretsiz katman seçenekleri var mı?
-**C**: Birçok Azure hizmeti ücretsiz katmanlar sunar:
-- App Service: Ücretsiz katman mevcut
-- Azure Functions: Ayda 1M ücretsiz çalıştırma
-- Cosmos DB: 400 RU/s ile ücretsiz katman
-- Application Insights: İlk 5GB/ay ücretsiz
+**C**: Bazı hizmetlerde uygunluk, barındırma planı, bölge ve abonelik sınırlarına bağlı olarak ücretsiz SKU'lar veya aylık kullanım hakları bulunur. Bunlar şablonun tamamını ücretsiz hale getirmez: veritabanları, arama, ağ, kayıt defteri, telemetri ve model çıkarımı ayrı ayrı ücretlendirilir. Dağıtımdan önce her kaynak için [Azure ücretsiz hizmetler listesi](https://azure.microsoft.com/free/) ve güncel fiyatlandırmayı kontrol edin.
 
-Mevcut yerlerde şablonları ücretsiz katmanları kullanacak şekilde yapılandırın.
-
-### S: Dağıtımdan önce maliyeti nasıl tahmin ederim?
+### S: Dağıtımdan önce maliyetleri nasıl tahmin edebilirim?
 **C**: 
-1. Şablonun `main.bicep` dosyasını gözden geçirerek hangi kaynakların oluşturulduğunu görün
+1. Oluşturulan kaynakları görmek için şablonun `main.bicep` içeriğini inceleyin
 2. Belirli SKU'larla Azure Fiyatlandırma Hesaplayıcısı'nı kullanın
-3. Gerçek maliyetleri izlemek için önce geliştirme ortamına dağıtın
-4. Ayrıntılı maliyet analizi için Azure Cost Management'i kullanın
+3. Gerçek maliyetleri izlemek için önce bir geliştirme ortamına dağıtım yapın
+4. Ayrıntılı maliyet analizi için Azure Cost Management'ı kullanın
 
 ---
 
@@ -291,12 +301,12 @@ Mevcut yerlerde şablonları ücretsiz katmanları kullanacak şekilde yapıland
 ### S: azd proje yapısı için en iyi uygulamalar nelerdir?
 **C**: 
 1. Uygulama kodunu altyapıdan ayrı tutun
-2. `azure.yaml` içinde anlamlı servis adları kullanın
-3. Yapı betiklerinde uygun hata yakalama uygulayın
+2. Anlamlı hizmet adları kullanın: `azure.yaml`
+3. Derleme betiklerinde uygun hata işlemeyi uygulayın
 4. Ortama özgü yapılandırma kullanın
-5. Kapsamlı dokümantasyon ekleyin
+5. Kapsamlı belgeler ekleyin
 
-### S: Birden çok servisi azd içinde nasıl organize etmeliyim?
+### S: azd'de birden çok hizmeti nasıl düzenlemeliyim?
 **C**: Önerilen yapıyı kullanın:
 ```
 ├── src/
@@ -308,33 +318,33 @@ Mevcut yerlerde şablonları ücretsiz katmanları kullanacak şekilde yapıland
 └── README.md         # Project documentation
 ```
 
-### S: `.azure` klasörünü sürüm kontrolüne eklemeli miyim?
-**C**: **Hayır!** `.azure` klasörü hassas bilgiler içerir. `.gitignore` dosyanıza ekleyin:
+### Sürüm denetimine `.azure` klasörünü eklemeli miyim?
+**C**: **Hayır!** Bu `.azure` klasör hassas bilgiler içerir. Bunu `.gitignore`:
 ```gitignore
 .azure/
 ```
 
-### S: Gizli bilgileri ve hassas yapılandırmayı nasıl yönetirim?
+### S: Gizli bilgileri ve hassas yapılandırmayı nasıl yönetebilirim?
 **C**: 
-1. Gizli bilgiler için Azure Key Vault kullanın
-2. Uygulama yapılandırmasında Key Vault gizli anahtarlarına referans verin
-3. Asla gizli bilgileri sürüm kontrolüne commit etmeyin
+1. Gizli bilgiler için Azure Key Vault'u kullanın
+2. Uygulama yapılandırmasında Key Vault gizli bilgilerine başvurun
+3. Gizli bilgileri asla sürüm denetimine eklemeyin
 4. Hizmetler arası kimlik doğrulama için yönetilen kimlikleri kullanın
 
 ### S: azd ile CI/CD için önerilen yaklaşım nedir?
 **C**: 
-1. Her aşama için ayrı ortamlar kullanın (dev/staging/prod)
-2. Dağıtımdan önce otomatik testler uygulayın
-3. Kimlik doğrulama için hizmet ilkeleri kullanın
-4. Hassas yapılandırmayı pipeline gizli değişkenlerinde saklayın
-5. Üretim dağıtımları için onay kapıları (approval gates) uygulayın
+1. Her aşama için ayrı ortamlar kullanın (geliştirme/hazırlık/üretim)
+2. Dağıtımdan önce otomatik testleri uygulayın
+3. Kimlik doğrulaması için hizmet sorumlularını kullanın
+4. Hassas yapılandırmayı işlem hattı gizli bilgileri/değişkenlerinde saklayın
+5. Üretim dağıtımları için onay aşamaları uygulayın
 
 ---
 
-## Gelişmiş Konular
+## İleri Düzey Konular
 
-### S: azd'yi özel işlevsellikle genişletebilir miyim?
-**C**: Evet, `azure.yaml` içindeki dağıtım kancaları (deployment hooks) aracılığıyla:
+### S: azd'yi özel işlevlerle genişletebilir miyim?
+**C**: Evet, dağıtım kancaları aracılığıyla `azure.yaml`:
 ```yaml
 hooks:
   predeploy:
@@ -343,68 +353,68 @@ hooks:
     run: ./scripts/custom-config.sh
 ```
 
-### S: azd'yi mevcut DevOps süreçlerimle nasıl entegre ederim?
+### S: azd'yi mevcut DevOps süreçleriyle nasıl tümleştirebilirim?
 **C**: 
-1. Mevcut pipeline betiklerinde azd komutlarını kullanın
-2. Takımlar arasında azd şablonlarında standartlaşın
-3. Mevcut izleme ve uyarı sistemleri ile entegre edin
-4. Pipeline entegrasyonu için azd'nin JSON çıktısını kullanın
+1. Mevcut işlem hattı betiklerinde azd komutlarını kullanın
+2. Ekipler genelinde azd şablonlarında standartlaşın
+3. Mevcut izleme ve uyarı sistemleriyle tümleştirin
+4. İşlem hattı tümleştirmesi için azd'nin JSON çıktısını kullanın
 
 ### S: azd'yi Azure DevOps ile kullanabilir miyim?
-**C**: Evet, azd herhangi bir CI/CD sistemiyle çalışır. azd komutlarını kullanan Azure DevOps pipeline'ları oluşturun.
+**C**: Evet, azd tüm CI/CD sistemleriyle çalışır. azd komutlarını kullanan Azure DevOps işlem hatları oluşturun.
 
-### S: azd'ye katkıda bulunmak veya topluluk şablonları oluşturmak için nasıl bir yol izlemeliyim?
-**C**:
-1. **azd aracı**: [Azure/azure-dev](https://github.com/Azure/azure-dev) deposuna katkıda bulunun
-2. **Şablonlar**: [template guidelines](https://github.com/Azure-Samples/awesome-azd) yönergelerini izleyerek şablonlar oluşturun
-3. **Belgeler**: [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs) deposundaki belgelere katkıda bulunun
+### S: azd'ye nasıl katkıda bulunabilir veya topluluk şablonları oluşturabilirim?
+**C**: 
+1. **azd aracı**: Katkıda bulunun: [Azure/azure-dev](https://github.com/Azure/azure-dev)
+2. **Şablonlar**: Şu kaynaktaki katkıda bulunma yönergelerini izleyin: [Awesome AZD galerisinin katkı yönergeleri](https://github.com/Azure/awesome-azd#3-contribute-to-gallery)
+3. **Belgeler**: Belgelerde katkıda bulunun: [MicrosoftDocs/azure-dev-docs](https://github.com/MicrosoftDocs/azure-dev-docs)
 
-### S: azd için yol haritası nedir?
-**C**: Planlanan özellikler ve iyileştirmeler için resmi yol haritasına bakın: [official roadmap](https://github.com/Azure/azure-dev/projects)
+### S: azd yol haritasında neler var?
+**C**: Planlanan özellikler ve iyileştirmeler için [resmî yol haritasına](https://github.com/Azure/azure-dev/projects) bakın.
 
-### S: Diğer dağıtım araçlarından azd'ye nasıl geçiş yaparım?
+### S: Diğer dağıtım araçlarından azd'ye nasıl geçiş yapabilirim?
 **C**: 
 1. Mevcut dağıtım mimarisini analiz edin
 2. Eşdeğer Bicep şablonları oluşturun
-3. Mevcut servislerle eşleşecek şekilde `azure.yaml` dosyasını yapılandırın
-4. Geliştirme ortamında kapsamlı şekilde test edin
+3. Yapılandırmayı `azure.yaml` mevcut hizmetlerle eşleşecek şekilde ayarlayın
+4. Geliştirme ortamında kapsamlı testler yapın
 5. Ortamları kademeli olarak taşıyın
 
 ---
 
-## Hâlâ Sorularınız mı var?
+## Hâlâ Sorularınız mı Var?
 
-### **Önce Araştırın**
-- [Resmi dokümantasyonu](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) kontrol edin
-- Benzer sorunlar için [GitHub issues](https://github.com/Azure/azure-dev/issues) içinde arama yapın
+### **Önce Arayın**
+- Benzer sorunlar için [resmî belgelere](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- göz atın [GitHub sorunlarında](https://github.com/Azure/azure-dev/issues) arama yapın
 
 ### **Yardım Alın**
-- [GitHub Discussions](https://github.com/Azure/azure-dev/discussions) - Topluluk desteği
+- [GitHub Tartışmaları](https://github.com/Azure/azure-dev/discussions) - Topluluk desteği
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/azure-developer-cli) - Teknik sorular
 - [Azure Discord](https://discord.gg/azure) - Gerçek zamanlı topluluk sohbeti
 
 ### **Sorun Bildirin**
-- [GitHub Issues](https://github.com/Azure/azure-dev/issues/new) - Hata bildirimleri ve özellik istekleri
-- İlgili günlükleri, hata mesajlarını ve yeniden üretme adımlarını ekleyin
+- [GitHub Sorunları](https://github.com/Azure/azure-dev/issues/new) - Hata raporları ve özellik istekleri
+- İlgili günlükleri, hata iletilerini ve sorunu yeniden oluşturma adımlarını ekleyin
 
 ### **Daha Fazla Bilgi Edinin**
-- [Azure Developer CLI documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Azure Developer CLI belgeleri](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Mimari Merkezi](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure İyi Mimari Çerçevesi](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ---
 
-*Bu SSS düzenli olarak güncellenir. Son güncelleme: 9 Eylül 2025*
+*Teknik rehberlik inceleme tarihi: 4 Kasım 2026. Bulut kullanılabilirliği ve fiyatlandırması aboneliğiniz ve bölgeniz için kontrol edilmelidir.*
 
 ---
 
 **Gezinme**
 - **Önceki Ders**: [Sözlük](glossary.md)
-- **Sonraki Ders**: [Çalışma Rehberi](study-guide.md)
+- **Sonraki Ders**: [Çalışma Kılavuzu](study-guide.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Feragatname:
-Bu belge, yapay zeka çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için özen göstermemize rağmen, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal diliyle hazırlanmış metni yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucunda ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumdan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

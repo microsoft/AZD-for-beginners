@@ -1,42 +1,78 @@
-# Değişiklik Kaydı - AZD Yeni Başlayanlar İçin
+# Değişiklik Günlüğü - AZD For Beginners
 
 ## Giriş
 
-Bu değişiklik kaydı, AZD Yeni Başlayanlar deposundaki tüm önemli değişiklikleri, güncellemeleri ve iyileştirmeleri belgelendirir. Semantik sürümleme prensiplerine uyar ve kullanıcıların sürümler arasındaki değişiklikleri anlamalarına yardımcı olmak için bu kaydı tutarız.
+Bu değişiklik günlüğü, AZD For Beginners deposundaki dikkate değer tüm değişiklikleri, güncellemeleri ve iyileştirmeleri belgeler. Anlamsal sürüm oluşturma ilkelerini izliyor ve kullanıcıların sürümler arasındaki değişiklikleri anlamasına yardımcı olmak için bu günlüğü tutuyoruz.
 
 ## Öğrenme Hedefleri
 
-Bu değişiklik kaydını inceleyerek:
-- Yeni özellikler ve içerik eklemeleri hakkında güncel kalacaksınız
-- Mevcut belgelerde yapılan iyileştirmeleri anlayacaksınız
-- Doğruluğu sağlamak için hata düzeltmelerini ve düzeltmeleri takip edeceksiniz
-- Öğrenme materyallerinin zaman içindeki evrimini takip edeceksiniz
+Bu değişiklik günlüğünü inceleyerek şunları yapabileceksiniz:
+- Yeni özelliklerden ve eklenen içeriklerden haberdar olmak
+- Mevcut belgelerde yapılan iyileştirmeleri anlamak
+- Doğruluğu sağlamak için hata düzeltmelerini ve düzeltmeleri takip etmek
+- Öğrenme materyallerinin zaman içindeki gelişimini izlemek
 
 ## Öğrenme Çıktıları
 
-Değişiklik kaydı girdilerini inceledikten sonra:
-- Öğrenme için mevcut yeni içerik ve kaynakları tanımlayabileceksiniz
-- Hangi bölümlerin güncellendiğini veya iyileştirildiğini anlayabileceksiniz
-- En güncel materyallere dayanarak öğrenme yolunuzu planlayabileceksiniz
-- Gelecekteki iyileştirmeler için geri bildirim ve önerilerde bulunabileceksiniz
+Değişiklik günlüğü girdilerini inceledikten sonra şunları yapabileceksiniz:
+- Öğrenme için sunulan yeni içerikleri ve kaynakları belirlemek
+- Hangi bölümlerin güncellendiğini veya iyileştirildiğini anlamak
+- En güncel materyallere göre öğrenme yolunuzu planlamak
+- Gelecekteki iyileştirmeler için geri bildirim ve öneriler sunmak
 
 ## Sürüm Geçmişi
 
+### [v3.25.0] - 2026-11-09
+
+#### Microsoft Foundry uzantısı 1.0 artık genel kullanıma sunuldu
+
+Sürüm `microsoft.foundry` 1.0 paketi **yayında ve genel kullanıma sunuldu**, duyurulduğu üzere [5 Kasım 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurs artık yakında çıkacak sürümü değil, yayımlanmış GA iş akışını öğretiyor. AZD'yi kullanmaya başlamak için **1.37.0 veya üzerini** kullanın `azd ext install microsoft.foundry`.
+
+#### Bu kurs güncellemesinde sunulanlar
+- İngilizce kılavuz, varsayılan yükleme yolu olarak GA paketini kullanıyor ve bağımsız olarak sürümlendirilen yedi temel uzantısını açıklıyor.
+- Bir [barındırılan aracı tanıtımı](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) upstream Python Agent Framework Responses API örneğini, güncel uv'yi, Python 3.13 veya üzerini, yeni/mevcut proje seçimini, modelin yeniden kullanımını ve incelemesini kapsıyor `azure.yaml`.
+- Yerelden buluta iş akışı; Agent Inspector ile test etmeyi, Azure destekli model çağrısı maliyetlerini, uzaktan kod derlemelerini, dağıtılan uygulamayı çağırmayı, bulut izlemesini, dağıtım önizlemesini, günlükleri ve tanılamayı kapsıyor.
+- Ayrı değerlendirme kılavuzu; veri kümelerinin oluşturulmasını ve incelenmesini kapsıyor/rubrikleri, adlandırılmış bir değerlendirmenin yapılandırılmasını, varlıkların kaydedilmesini ve sonuçların incelenmesini. Eski değerlendirme/optimizasyonu yönergeleri mevcut sürümün temelini değil, geçiş geçmişini oluşturuyor.
+- Foundry CI/CD kılavuzu; çalıştırıcı uzantısının yüklenmesini, kimliği doğrulanmış dağıtımı, değerlendirme varlıklarına/erişimi ve açık bir kalite eşiğini kapsıyor.
+- Temizleme kılavuzu, yeni oluşturulan Foundry projeleri ile yeniden kullanılanları birbirinden ayırıyor. Atölye, örneğe özgü testlerinin yerine geçmeden ayrı GA alıştırmasına bağlantı veriyor.
+- Kurs gezintisi, öğrenme hedefleri, kurulum önkoşulları, başvuru belgesi, SSS ve çalışma kılavuzu GA iş akışını yansıtıyor. Oluşturulan çeviriler elle düzenlenmiyor.
+
+#### İnceleme kapsamı
+- GA duyurusu, bağlantı verilen Microsoft Learn kılavuzu ve upstream örnek yapılandırması temel alınmıştır. Canlı Azure sağlama, dağıtım, model çağrısı veya değerlendirme yapılmamıştır.
+- Paketin GA olması; isteğe bağlı her özelliğin, bağımsız uzantının veya SDK'nın GA olduğu anlamına gelmez ve örneklerin üretim için uygunluğunu onaylamaz.
+
+### [v3.24.0]- 2026-11-04
+
+#### Düzeltildi
+- İngilizce kurs gezintisi, taşınan sayfa yolları, eksik bağlantı hedefleri ve güncelliğini yitirmiş harici başvurular düzeltildi. Bunlara Bölüm 2'deki üretim yapay zekâ kılavuzu bağlantısı da dahildir.
+- Güncel kılavuz; yayımlanmış AZD 1.37.2, agents 1.0.0-beta.23 ve evaluations 1.0.0-beta.2 sürümlerine göre incelendi. Ayrı `azd ai eval` iş akışı ve optimizasyon yapılandırması geçişi belgelendi.
+- Desteklenmeyen CLI bayrakları, kimlik doğrulama sınırları, düz metin ortam değişkeni/gizli dizin yönergeleri, altyapı güncellemeleri, model yapılandırması ve yıkıcı kurtarma örnekleri düzeltildi.
+- Atölye; gerçek kancalar, yapılandırma girdileri, değerlendirme testleri, red-team işlemlerine giriş noktaları ve gözlemlenebilirlik de dahil olmak üzere güncel AI Agents örneğine göre yenilendi.
+- Örnek uygulamayla ilgili iddialar düzeltildi ve ilişkili uygulama/altyapısı/yapılandırma sorunları giderildi. Perakende mimarisi materyalinin tamamlanmış, çalışan bir uygulamadan farklı olduğu açıkça belirtildi.
+- CodeQL dil matrisi geri yüklendi, dev container için desteklenen Node.js 24 seçildi ve kurulum doğrulayıcılarının başarısız sürüm komutlarını bildirmesi sağlandı.
+
+#### Eklendi
+- Yalnızca İngilizce için çevrimdışı bağlantı/denetleyicisi, regresyon testleri ve atölyeyi katı modda da derleyen bir belge iş akışı eklendi. Oluşturulan çeviriler ve çevrilmiş görseller kapsam dışı bırakıldı.
+
+#### Doğrulama kapsamı
+- Kaynak, sözdizimi, yapılandırma, yerel davranış ve ağ bağlantısı denetimleri; canlı Azure dağıtılabilirliğini, kotayı, RBAC'yi, bölgesel model kullanılabilirliğini, faturalandırmayı, güvenlik uyumluluğunu veya üretime hazır olmayı kanıtlamaz.
+- Aşağıdaki eski girdiler tarihsel kayıtlardır; güncel komut veya sürüm yönergeleri değildir.
+
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 Güncellemesi: Sürüm Geçerliliği Güncellemesi
-**Bu sürüm, kursu `azd` `1.27.1` (Temmuz 2026, en son kararlı sürüm) ve mevcut önizleme AI ajan eklentisi `azure.ai.agents` `1.0.0-beta.5` ile yeniden doğrular; 1.26.0, 1.27.0 ve 1.27.1 sürümlerinden sonra her "doğrulandı" afişini güncel hale getirir.**
+#### AZD 1.27.1 Yenilemesi: Sürüm Güncelliği Güncellemesi
+**Bu sürüm, kursu yeniden `azd` `1.27.1` (Temmuz 2026'daki en son kararlı sürüme) ve güncel önizleme AI agent uzantısına göre doğruluyor `azure.ai.agents` `1.0.0-beta.5`, böylece 1.26.0, 1.27.0 ve 1.27.1 sürümlerinin ardından tüm "şuna göre doğrulandı" başlıkları güncelleniyor.**
 
-#### Değiştirilenler
-- **✅ Doğrulama tabanı güncellendi** `azd 1.25.6` (Haziran 2026) sürümünden `azd 1.27.1` (Temmuz 2026) sürümüne tüm kök README, tüm bölüm README dosyaları, Bölüm 1 dev-container dersi (sabitlenmiş sürüm örnekleri dahil), Bölüm 4 özel şablonlar dersi, Bölüm 5 çoklu ajan dersi ve atölye dokümanlarında
-- **🤖 Bölüm 2 tabanı yenilendi** `azd 1.23.12` (Mart 2026) sürümünden `azd 1.27.1` sürümüne `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` ve `microsoft-foundry-integration.md` dosyalarında; doğrulama notu tarihleri 2026-07-13 olarak güncellendi
-- **🧩 AI ajan eklentisi yükseltildi** Bölüm 2 README ve `agents.md` dosyalarında `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` sürümlerinden mevcut `1.0.0-beta.5` sürümüne
-- **🧪 Atölye doğrulama örneği** (`azd version` çıktısı) `1.27.1` sürümüne güncellendi
+#### Değiştirildi
+- **✅ Doğrulama temeli güncellendi** döneminden `azd 1.25.6` (Haziran 2026) dönemine `azd 1.27.1` (Temmuz 2026) kök README'de, tüm bölüm README'lerinde, Bölüm 1 dev-container dersinde (sabitlenmiş sürüm örnekleri de dahil olmak üzere), Bölüm 4 özel şablonlar dersinde, Bölüm 5 çoklu aracı dersinde ve atölye belgelerinde
+- **🤖 Bölüm 2'nin temeli yenilendi** döneminden `azd 1.23.12` (Mart 2026) dönemine `azd 1.27.1` genelinde `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`ve `microsoft-foundry-integration.md`; doğrulama notlarının tarihleri 2026-07-13 olarak güncellendi
+- **🧩 AI agent uzantısı yükseltildi** sürümünden `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` güncel sürüme `1.0.0-beta.5` Bölüm 2 README'sinde ve `agents.md`
+- **🧪 Atölye doğrulama örneğinin** (`azd version` çıktısı) şuna güncellendi: `1.27.1`
 
-#### İlgili azd sürümleri hakkında notlar (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Azure Functions için Flex Consumption desteği, `azd config sub-filter` kiracı bazında abonelik filtreleri, kendi içinde bağımsız eklenti paketleri (`azd x pack --bundle`) ve `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Azure AI Foundry projeleri/ajanlarının doğrudan `azure.yaml`'da modellenmesi (Bicep'siz/Terraform'suz başlatma), App Service için konteyner dağıtımı desteği (`host: appservice` + `language: docker`), `azd extension` komutları için doğrudan `-s/--source`, ve `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `azd extension install` için `--no-dependencies` bayrağı, varsayılan olarak katalog/kota istemlerinden çıkarılan kullanım dışı modeller ve çeşitli hata düzeltmeleri
+#### İlgili azd sürümleriyle ilgili notlar (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Azure Functions için Flex Consumption desteği, `azd config sub-filter` kiracı başına abonelik filtreleri, kendi içinde tüm bileşenleri barındıran uzantı paketleri (`azd x pack --bundle`)ve `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Azure AI Foundry projelerini/doğrudan `azure.yaml` (Bicep kullanmadan/Terraform kullanmadan başlatma), App Service için kapsayıcı dağıtım desteği (`host: appservice` + `language: docker`), doğrudan `-s/--source` komutlar için `azd extension` ve `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` bayrağı `azd extension install`; kullanımdan kaldırılmış modeller varsayılan olarak katalogdan çıkarıldı/; kota istemleri varsayılan olarak hariç tutuldu ve çeşitli hatalar düzeltildi
 
 #### Güncellenen Dosyalar
 - `README.md`
@@ -62,46 +98,46 @@ Değişiklik kaydı girdilerini inceledikten sonra:
 
 ### [v3.22.0] - 2026-06-16
 
-#### Yeni Başlayan Boşluk Doldurma #2: Şablon Yazımı, Dev Konteynerler, Pulumi, Azure DevOps, Hizmet İlkeleri ve Daha Fazlası
-**Bu sürüm, azd-kapsam analiziyle ortaya çıkan kalan ara boşlukları kapatır: kendi şablonunuzu nasıl yazıp yayınlayacağınız, yeniden üretilebilir dev-container/Codespaces ortamları, Pulumi altyapı sağlayıcısı, Azure DevOps CI/CD anlatımı, hizmet-prensip doğrulaması, host seçimi rehberi (AKS/Spring Apps), `azd restore`/`azd package` açıklamaları, kanca hata işleme ve takım/paylaşılan ortam uygulamaları.**
+#### Başlangıç Düzeyindeki Eksiklerin Giderilmesi #2: Şablon Yazma, Dev Containers, Pulumi, Azure DevOps, Hizmet Sorumluları ve Daha Fazlası
+**Bu sürüm, azd-coverage analizinin ortaya çıkardığı kalan orta düzeydeki eksikleri gideriyor: kendi şablonunuzu yazma ve yayımlama, tekrarlanabilir dev-container/Codespaces ortamları, Pulumi altyapı sağlayıcısı, Azure DevOps CI/CD tanıtımı, hizmet sorumlusu kimlik doğrulaması, barındırıcı seçimi kılavuzu (AKS/Spring Apps), `azd restore`/`azd package` açıklamaları, kanca hata işleme ve ekip/paylaşılan ortam uygulamaları.**
 
 #### Eklendi
-- **🧱 Yeni Bölüm 4 dersi** `docs/chapter-04-infrastructure/custom-templates.md` — kendi azd şablonunuzu yazmak: gereken yapı (`azure.yaml`, `infra/`, `src/`), `metadata.template` alanı, altyapıyı `uniqueString()` kaynak jetonu ve `azd-env-name` etiketi ile parametrelendirme, yerelde test etme `azd init --template <local-path>` ile, GitHub'a yayınlama ve Awesome AZD galerisine gönderme
-- **📦 Yeni Bölüm 1 dersi** `docs/chapter-01-foundation/dev-containers.md` — Dev Containers ve GitHub Codespaces ile yeniden üretilebilir azd ortamları: resmi `ghcr.io/azure/azure-dev/azd` özelliğini kullanan minimal `.devcontainer/devcontainer.json`, dil özgü özellikler, konteyner hostları için `docker-in-docker` ve uzak oturum açma için `azd auth login --use-device-code`
-- **🧩 Pulumi azd ile** bölümü `docs/chapter-04-infrastructure/provisioning.md` içinde — `infra.provider: pulumi`, Pulumi klasör düzeni, azd ortamlarıyla eşlenen stack’ler, gereken çıktılar/etiketlendirme ve aynı `azd up` / `azd down` iş akışı
-- **🎯 Host seçimi rehberi** `docs/chapter-04-infrastructure/provisioning.md` içinde — yeni başlayan dostu `appservice`, `staticwebapp`, `function`, `containerapp`, `aks` ve `springapp` karşılaştırması, AKS veya Azure Spring Apps seçimi için rehberlik
-- **🛠️ Azure DevOps CI/CD anlatımı** `docs/chapter-08-production/production-ai-practices.md` içinde — `azd pipeline config --provider azdo`, yük iş yükü kimlik federasyonu (OIDC) ile servis bağlantısı, oluşturulan `azure-dev.yml` dosyası ve değişken grubu ayarları
-- **🔑 Hizmet İlkeleri (Desen 4)** `docs/chapter-03-configuration/authsecurity.md` dosyasına eklendi — `az ad sp create-for-rbac`, istemci sırrı ile etkileşimsiz `azd auth login` ve federasyonlu/OIDC kimlik bilgileri, ne zaman kullanılacağı ve güvenli kimlik bilgisi saklama
-- **🪝 Kanca hata işleme** alt bölümü `docs/chapter-04-infrastructure/deployment-guide.md` içinde — çıkış kodları ve `set -e`, `continueOnError`, kancaları izole şekilde test etme `azd hooks run` ile, OS’ye özgü kabuklar ve `--debug`
-- **👥 Takım / paylaşılan ortamlar** bölümü `docs/chapter-03-configuration/configuration.md` içinde — `.azure/` içeriği, gitignore edilecekler, geliştirici bazlı ortamlar, `azd env list`/`select` ve CI/CD’de ortam değerlerini sağlama
-- **🧰 `azd restore` ve genişletilmiş `azd package`** açıklamaları `resources/cheat-sheet.md` içinde — bağımlılıkları geri yükleme ve dağıtılabilir bir artefakt oluşturma (dağıtmadan)
+- **🧱 Yeni Bölüm 4 dersi** `docs/chapter-04-infrastructure/custom-templates.md` — kendi azd şablonunuzu yazma: gerekli yapı (`azure.yaml`, `infra/`, `src/`), `metadata.template` alanı, altyapıyı `uniqueString()` kaynak belirteci ve `azd-env-name` etiketiyle parametreleştirme, yerel olarak test etme `azd init --template <local-path>`, GitHub'da yayımlama ve Awesome AZD galerisine gönderme
+- **📦 Yeni Bölüm 1 dersi** `docs/chapter-01-foundation/dev-containers.md` — Dev Containers ve GitHub Codespaces ile tekrarlanabilir azd ortamları: minimal bir `.devcontainer/devcontainer.json` resmî `ghcr.io/azure/azure-dev/azd` özelliğini kullanan, dile özgü özellikler içeren `docker-in-docker` kapsayıcı barındırıcıları için `azd auth login --use-device-code` uzaktan oturum açma için
+- **🧩 Pulumi ve azd** bölümü `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, Pulumi klasör düzeni, azd ortamlarına eşlenen yığınlar, gerekli çıktılar/etiketleme ve aynı `azd up` / `azd down` iş akışı
+- **🎯 Barındırıcı seçimi kılavuzu** bölümünde `docs/chapter-04-infrastructure/provisioning.md` şunların başlangıç düzeyine uygun bir karşılaştırması `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`ve `springapp`; AKS veya Azure Spring Apps'in hangi durumlarda seçileceğine ilişkin kılavuzla birlikte
+- **🛠️ Azure DevOps CI/CD tanıtımı** bölümünde `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, iş yükü kimliği birleştirmeli hizmet bağlantısı (OIDC), oluşturulan `azure-dev.yml`ve değişken grubu kurulumu
+- **🔑 Hizmet Sorumluları (Desen 4)** şuraya eklendi: `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, etkileşimsiz `azd auth login` istemci gizli dizisiyle veya birleştirilmiş/OIDC kimlik bilgileri; ne zaman kullanılacakları ve kimlik bilgilerinin güvenli saklanması
+- **🪝 Kanca hata işleme** alt bölümü `docs/chapter-04-infrastructure/deployment-guide.md` — çıkış kodları ve `set -e`, `continueOnError`, kancaları tek başına test etme `azd hooks run`, işletim sistemine özgü kabuklar ve `--debug`
+- **👥 Ekip / paylaşılan ortamlar** bölümü `docs/chapter-03-configuration/configuration.md` içinde nelerin bulunduğu `.azure/`, nelerin gitignore'a eklenmesi gerektiği, geliştirici başına ortamlar `azd env list`/`select`ve CI'da ortam değerlerinin sağlanması/CD
+- **🧰 `azd restore` ve genişletilmiş `azd package`** açıklamalar `resources/cheat-sheet.md` — bağımlılıkları geri yükleme ve dağıtılabilir bir yapıtı dağıtmadan derleme
 
-#### Değiştirilenler
-- **🧭 Bölüm 4 ders tablosu** yeni "Kendi Şablonunu Yazma" dersini (Ders 3) içerecek şekilde güncellendi
-- **🧭 Bölüm 1 ders tablosu** yeni "Dev Containers ve Codespaces" dersini (Ders 5) eklemek için güncellendi; gezinme altbilgileri `bring-your-own-app.md` ile `dev-containers.md` arasında bağlandı
+#### Değiştirildi
+- **🧭 Bölüm 4 dersleri tablosu** yeni "Kendi Şablonunuzu Yazma" dersini içerecek şekilde güncellendi (3. Ders)
+- **🧭 Bölüm 1 dersleri tablosu** yeni "Dev Containers ve Codespaces" dersini içerecek şekilde güncellendi (5. Ders); gezinme altbilgileri şu bölümler arasında bağlandı: `bring-your-own-app.md` ve `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Yeni Başlayan Boşluk Doldurma: Uygulamalı Çoklu Ajan Dersi, "Kendi Uygulamanı Getir," Terraform ve CI/CD Anlatımı
-**Bu sürüm, eksiksiz bir yeni başlayan rehberi için en büyük boşlukları kapatır; iki yeni uygulamalı ders (dağıtılabilir çoklu ajan anlatımı ve mevcut bir uygulamaya azd ekleme), yeni başlayan dostu kanca tanıtımı, Terraform ile azd bölümü, adım adım GitHub Actions pipeline anlatımı, yeni önizleme eklentilerine açıklama ve açık dağıtım doğrulama kontrol listesi.**
+#### Başlangıç Düzeyindeki Eksiklerin Giderilmesi: Uygulamalı Çoklu Aracı Dersi, "Kendi Uygulamanızı Getirin", Terraform ve CI/CD Tanıtımı
+**Bu sürüm, iki yeni uygulamalı ders ekleyerek başlangıç düzeyindekiler için eksiksiz bir kılavuzdaki en büyük boşlukları gideriyor (dağıtılabilir bir çoklu aracı tanıtımı ve mevcut bir uygulamaya azd ekleme), başlangıç düzeyine uygun bir kancalara giriş, Terraform ve azd bölümü, adım adım GitHub Actions işlem hattı tanıtımı, yeni önizleme uzantılarına ilişkin açıklama ve açık bir dağıtım doğrulama kontrol listesi.**
 
 #### Eklendi
-- **🤝 Yeni Bölüm 5 dersi** `docs/chapter-05-multi-agent/multi-agent-basics.md` — gerçek bir şablon (`contoso-creative-writer`) kullanarak tamamen uygulamalı, dağıtılabilir iki ajan anlatımı (orchestrator + uzmanlar); çoklu ajan ne zaman kullanılır, `azd up` iş akışı, dağıtılmış kaynakları anlama, ajanlar arası izleme, özelleştirme ve temizleme
-- **📦 Yeni Bölüm 1 dersi** `docs/chapter-01-foundation/bring-your-own-app.md` — mevcut bir projeye azd nasıl eklenir `azd init` ("mevcut dizindeki kodu kullan") ile, `azure.yaml` ve `infra/` kavrama, `azd infra generate`, barındırıcı tespiti ve `azd up` ile dağıtma
-- **🌐 Terraform ile azd** bölümü eklendi `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` yapılandırması, `.tf` klasör düzeni, gereken `AZURE_*` çıktılar ve `azd-env-name` etiketi, aynı `azd up` / `azd down` iş akışı (Terraform desteğinin iddia edildiği ancak sadece Bicep gösterildiği boşluğu kapatır)
-- **⚙️ Adım adım GitHub Actions anlatımı** `docs/chapter-08-production/production-ai-practices.md` — GitHub deposundan otomatik dağıtıma: `azd pipeline config`, OIDC federasyona dayalı kimlik bilgileri (kayıtlı gizli bilgiler yok), oluşturulan `azure-dev.yml` ve gizli değişken rehberi
-- **🪝 Yeni başlayanlar için "Kancalar yeni mi?" tanıtımı** `docs/chapter-04-infrastructure/deployment-guide.md` — kanca nedir, kanca aşamaları tablosu, minimal ilk kanca ve manuel kanca çalıştırma `azd hooks run` ile
-- **✅ "Dağıtımınızı Doğrulayın" kontrol listesi** `docs/chapter-01-foundation/first-project.md` 5. Adım'a eklendi — duman testi, sağlık uç noktası kontrolü ve açık başarı kriterleri
-- **🧩 Yeni önizleme eklentilerine açıklama** `azure.ai.skills` ve `azure.ai.connections` (ne oldukları ve ne zaman kullanılacakları) `docs/chapter-08-production/production-ai-practices.md` içinde
+- **🤝 Yeni Bölüm 5 dersi** `docs/chapter-05-multi-agent/multi-agent-basics.md` — tamamen uygulamalı, dağıtılabilir iki aracılı bir tanıtım (orkestratör + uzmanlar) gerçek bir şablon kullanılarak (`contoso-creative-writer`), çoklu aracının ne zaman kullanılacağını, `azd up` iş akışını, dağıtılan kaynakları anlamayı, aracılar arası izlemeyi, özelleştirmeyi ve temizlemeyi kapsıyor
+- **📦 Yeni Bölüm 1 dersi** `docs/chapter-01-foundation/bring-your-own-app.md` — mevcut bir projeye azd ekleme `azd init` ("geçerli dizindeki kodu kullan")anlama `azure.yaml` ve `infra/`, `azd infra generate`, barındırıcı algılama ve dağıtım `azd up`
+- **🌐 Terraform ve azd** bölümü eklendi `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` yapılandırması, `.tf` klasör düzeni, gerekli `AZURE_*` çıktılar ve `azd-env-name` etiketleme ve aynı `azd up` / `azd down` iş akışı (Terraform desteğinin mevcut olduğu söylenmesine karşın yalnızca Bicep'in gösterildiği eksikliği gideriyor)
+- **⚙️ GitHub Actions adım adım anlatımı** bölümünde `docs/chapter-08-production/production-ai-practices.md` — GitHub deposundan otomatik dağıtımlara: `azd pipeline config`, OIDC federasyon kimlik bilgileri (saklanan gizli bilgiler olmadan)oluşturulan `azure-dev.yml`ve gizli bilgiler ile değişkenler arasındaki farkı açıklayan yönergeler
+- **🪝 Kancalara yeni başlayanlar için “Kancalarda yeni misiniz?” tanıtımı** bölümünde `docs/chapter-04-infrastructure/deployment-guide.md` — kancanın ne olduğu, kanca aşamalarını gösteren bir tablo, ilk basit kanca ve kancaları elle çalıştırma `azd hooks run`
+- **✅ "Dağıtımınızı Doğrulayın” kontrol listesi** 5. Adıma eklendi `docs/chapter-01-foundation/first-project.md` — duman testi, sağlık uç noktası denetimi ve açık başarı ölçütleri
+- **🧩 Yeni önizleme uzantıları için açıklama** `azure.ai.skills` ve `azure.ai.connections` (bunların ne olduğu ve ne zaman kullanılacağı) bölümünde `docs/chapter-08-production/production-ai-practices.md`
 
-#### Değiştirilenler
-- **🧭 Bölüm 5 ders tablosu** düzeltildi: `multi-agent-basics.md` şimdi Ders 1 (tek tam uygulamalı ders) olarak işaretlendi, Ders 2’nin Bölüm 6’da olduğu dürüstçe belirtildi ve Retail senaryosu mimari plan olup tek komut şablonu değildir
-- **🧭 Bölüm 1 ders tablosu** yeni "Kendi Uygulamanı Getir" dersi (Ders 4) dahil edildi
-- **🔗 Gezinme altbilgileri** güncellendi: `first-project.md` artık ileriye `bring-your-own-app.md` bağlantısı içermektedir
+#### Değiştirildi
+- **🧭 5. Bölüm dersleri tablosu** düzeltildi: `multi-agent-basics.md` artık 1. Ders (uygulamalı tek ders)olarak gösteriliyor; 2. Ders'in 6. Bölüm'de yer aldığı ve Retail senaryosunun tek komutla kullanılabilen bir şablon değil, mimari taslak olduğu açıkça belirtiliyor
+- **🧭 1. Bölüm dersleri tablosu** artık yeni “Kendi Uygulamanı Getir” dersini içeriyor (4. Ders)
+- **🔗 Gezinme altbilgileri** güncellendi: `first-project.md` artık şuraya yönlendiriyor: `bring-your-own-app.md`
 
 #### Düzeltildi
-- **🧱 "İddiada bulunan ama eksik" Terraform boşluğu kapatıldı** — kurs önceden Terraform desteğini belirtmiş ancak göstermemişti
-- **🔀 Yanıltıcı Bölüm 5 çapraz bağlantıları düzeltildi** — yalnızca bir mimari planken tam çoklu ajan uygulaması varmış gibi yapılan bağlantılar
+- **🧱 “Var olduğu söylenen ama bulunmayan” Terraform boşluğu kapatıldı** — kursta daha önce Terraform desteğinden söz ediliyor, ancak gösterilmiyordu
+- **🔀 Yanıltıcı 5. Bölüm çapraz bağlantıları düzeltildi** bunlar, yalnızca bir mimari taslak varken tam bir çok aracılı uygulama varmış izlenimi veriyordu
 
 #### Güncellenen Dosyalar
 - `changelog.md`
@@ -118,29 +154,28 @@ Değişiklik kaydı girdilerini inceledikten sonra:
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 Yenilemesi, Tam Ajan Yaşam Döngüsü Komutları & Aspire Yeniden Markalama
-
-**Bu sürüm, kursu `azd` `1.25.6` (Haziran 2026) ve `azure.ai.agents` `0.1.40-preview` uzantısına karşı yeniden doğrular, yapay zeka rehberliğini "bir ajan iskeletini oluşturmak"tan tam ajan yaşam döngüsüne (test → değerlendirme → optimize etme → inceleme → silme) genişletir, yeni `azure.ai.skills` ve `azure.ai.connections` önizleme uzantılarını görünür kılar ve ".NET Aspire" → "Aspire" ürün yeniden markalaşmasını not eder.**
+#### AZD 1.25.6 yenilemesi, tam aracı yaşam döngüsü komutları ve Aspire markasının yenilenmesi
+**Bu sürüm, kursun şu sürüme göre yeniden doğrulanmasını sağlar: `azd` `1.25.6` (Haziran 2026) ve `azure.ai.agents` `0.1.40-preview` uzantısı; yapay zekâ yönergelerini “bir aracı iskeleti oluşturma”dan tam aracı yaşam döngüsünü kapsayacak şekilde genişletir (test et → değerlendir → iyileştir → incele → sil), yeni `azure.ai.skills` ve `azure.ai.connections` önizleme uzantılarını tanıtır ve “.NET Aspire” ürün adının “Aspire” olarak yenilendiğini belirtir.**
 
 #### Eklendi
-- **🔁 Yeni başlayanlar ve AI mühendisleri için tüm ajan yaşam döngüsü kapsamı** belgelerde:
-  - `docs/chapter-01-foundation/azd-basics.md` — Uzantılar ve AI Komutları bölümüne yaşam döngüsü tablosu (iskelet oluştur → test et → ölç → iyileştir → incele → temizle) eklendi
-  - `docs/chapter-08-production/production-ai-practices.md` — `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, ve `delete --force` komutlarını kapsayan yeni "Ajan Yaşam Döngüsünü Yönetme" bölümü
-  - `resources/cheat-sheet.md` — `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, ve `delete --force` ile genişletilmiş AI Ajan Komutları
-- **🧩 Yeni önizleme uzantıları** belgelenmiş: Uzantılar tablosuna ve cheat sheet’e `azure.ai.skills` (yeniden kullanılabilir ajan yetenekleri) ve `azure.ai.connections` (Foundry bağlantıları) eklendi
-- **⏱️ Yanıt zamanlama rehberi** — `azd ai agent invoke` örnekleri artık toplam gecikmeyi ve ilk byte zamanını yazdırdığını not eder
-- **📌 Sürüm afişi** ana README'de, öğrenenlerin `azd version` ve `azd upgrade` komutlarına yönlendirilmesi
+- **🔁 Tam aracı yaşam döngüsü kapsamı** belgeler genelinde yeni başlayanlar ve yapay zekâ mühendisleri için:
+  - `docs/chapter-01-foundation/azd-basics.md` — Yaşam döngüsü tablosu (iskelet oluştur → test et → ölç → iyileştir → incele → temizle) Uzantılar ve Yapay Zekâ Komutları bölümüne eklendi
+  - `docs/chapter-08-production/production-ai-practices.md` — “Aracı Yaşam Döngüsünü Yönetme” başlıklı yeni bölüm; şunları kapsıyor: `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, ve `delete --force`
+  - `resources/cheat-sheet.md` — Yapay Zekâ Aracı Komutları şu öğelerle genişletildi: `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, ve `delete --force`
+- **🧩 Yeni önizleme uzantıları** belgelendi: `azure.ai.skills` (yeniden kullanılabilir aracı becerileri) ve `azure.ai.connections` (Foundry bağlantıları) uzantılar tablosuna ve kısa başvuru kılavuzuna eklendi
+- **⏱️ Yanıt zamanlaması yönergeleri** — `azd ai agent invoke` örneklerde artık toplam gecikmenin ve ilk bayta kadar geçen sürenin yazdırıldığı belirtiliyor
+- **📌 Sürüm başlığı** kök README dosyasında öğrencileri şu adrese yönlendiriyor: `azd version` ve `azd upgrade`
 
 #### Değiştirildi
-- **✅ Doğrulama temel çizgisi güncellendi** tüm bölüm README'larında ve atölye belgelerinde `azd 1.23.12` (Mart 2026) den `azd 1.25.6` (Haziran 2026)'ya
-- **🤖 Bölüm 2 uzantı notu güncellendi** `azure.ai.agents` `0.1.18-preview`'den `0.1.40-preview`'a
-- **🧪 Atölye doğrulama örneği** (`azd version` çıktısı) `1.25.6` olarak güncellendi
-- **🧭 README "Bugün azd'de Neler Yeni"** bitişten uca ajan yaşam döngüsünü, yeni AI uzantılarını ve son kalite iyileştirmelerini (azd init idempotentliği, azd auth login stale-token temizliği, azd tool ilk çalıştırma istemi) vurgulayacak şekilde yenilendi
-- **📖 Bölüm 2 agents.md (Seçenek 4)** şimdi öğrenenleri `azd up` ile durmak yerine dağıtımdan sonra yaşam döngüsü komutlarına yönlendiriyor
+- **✅ Doğrulama temeli güncellendi** şu tarihten `azd 1.23.12` (Mart 2026) şu tarihe `azd 1.25.6` (Haziran 2026) tüm bölüm README dosyalarında ve atölye belgelerinde
+- **🤖 2. Bölüm uzantı notu** şu sürümden güncellendi: `azure.ai.agents` `0.1.18-preview` şu sürüme: `0.1.40-preview`
+- **🧪 Atölye doğrulama örneğinin** (`azd version` çıktısı) şu sürüme güncellendi: `1.25.6`
+- **🧭 README “azd'de Yenilikler”"** uçtan uca aracı yaşam döngüsünü, yeni yapay zekâ uzantılarını ve yakın zamanda yapılan kullanım kolaylığı düzeltmelerini öne çıkaracak şekilde yenilendi (`azd init` yinelenen işlemlerin güvenli biçimde tekrarlanabilmesi, `azd auth login` eski belirteçlerin temizlenmesi, `azd tool` ilk çalıştırma istemi)
+- **📖 2. Bölüm agents.md dosyası (4. Seçenek)** öğrencileri dağıtım sonrası yaşam döngüsü komutlarına yönlendiriyor; artık burada sonlanmıyor `azd up`
 
 #### Düzeltildi
-- **🏷️ Ürün ismi** — Aspire yeniden markalaşma notu eklendi (".NET Aspire" artık sadece "Aspire"); azd'nin Aspire desteği değişmedi
-- **🔎 Canlı sürüm doğrulaması** Azure Developer CLI sürüm akışına karşı doğrulandı: stabil CLI `1.25.6` (2026-06-12) ve `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🏷️ Ürün adlandırması** — Aspire markasının yenilendiğine dair bir not eklendi (“.NET Aspire” artık yalnızca “Aspire” olarak adlandırılıyor); azd'nin Aspire desteği değişmedi
+- **🔎 Canlı sürüm doğrulaması** Azure Developer CLI sürüm akışına göre doğrulandı: kararlı CLI sürümü `1.25.6` (2026-06-12) ve `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
 #### Güncellenen Dosyalar
 - `README.md`
@@ -164,23 +199,23 @@ Değişiklik kaydı girdilerini inceledikten sonra:
 
 ### [v3.19.1] - 2026-03-27
 
-#### Yeni Başlayan Katılımı Açıklaması, Kurulum Doğrulaması ve Son AZD Komut Temizliği
-**Bu sürüm, AZD 1.23 doğrulama turunun ardından yeni başlayanlara odaklı bir dokümantasyon geçişi yapar: AZD öncelikli kimlik doğrulama rehberliğini netleştirir, yerel kurulum doğrulama betikleri ekler, önemli komutları canlı AZD CLI ile doğrular ve değişiklik günlüğü dışında kalan son eski İngilizce kaynaklı komut referanslarını kaldırır.**
+#### Yeni Başlayanların Oryantasyonunun Netleştirilmesi, Kurulum Doğrulaması ve AZD Komutlarının Son Temizliği
+**Bu sürüm, AZD 1.23 doğrulama taramasını yeni başlayanlara odaklı bir belge incelemesiyle tamamlıyor: AZD öncelikli kimlik doğrulama yönergelerini netleştiriyor, yerel kurulum doğrulama betikleri ekliyor, önemli komutları canlı AZD CLI'ye göre doğruluyor ve değişiklik günlüğü dışındaki eski İngilizce kaynaklı komut başvurularını kaldırıyor.**
 
 #### Eklendi
-- **🧪 Yeni başlayanlar için kurulum doğrulama betikleri** `validate-setup.ps1` ve `validate-setup.sh` ile öğrenenlerin Bölüm 1'e başlamadan önce gerekli araçları doğrulamaları sağlandı
-- **✅ Önceden kurulum doğrulama adımları** ana README ve Bölüm 1 README'de `azd up` öncesinde eksik önkoşulların yakalanması için eklendi
+- **🧪 Yeni başlayanlara yönelik kurulum doğrulama betikleri** ile `validate-setup.ps1` ve `validate-setup.sh` öğrencilerin 1. Bölüm'e başlamadan önce gerekli araçlara sahip olduklarını doğrulamalarını sağlar
+- **✅ Başlangıçta kurulum doğrulama adımları** kök README dosyasına ve 1. Bölüm README dosyasına eklendi; böylece eksik önkoşullar, önceden belirleniyor `azd up`
 
 #### Değiştirildi
-- **🔐 Yeni başlayan kimlik doğrulama rehberi** artık `azd auth login` komutunu AZD iş akışları için birincil yol olarak tutarlı bir şekilde ele alıyor, `az login` ise sadece doğrudan Azure CLI komutları kullanılıyorsa isteğe bağlı olarak belirtiliyor
-- **📚 Bölüm 1 katılım akışı** artık öğrenenlere kurulum, kimlik doğrulama ve ilk dağıtım adımlarından önce yerel kurulumlarını doğrurmalarını işaret ediyor
-- **🛠️ Doğrulayıcı mesajları** artık AZD için yalnızca yeni başlayan yolu için engelleyici gereksinimleri Azure CLI uyarılarından net şekilde ayırıyor
-- **📖 Yapılandırma, hata ayıklama ve örnek belgeleri** artık hem gerekli AZD kimlik doğrulaması hem de isteğe bağlı Azure CLI oturum açması arasındaki farkı bağlam olmadan gösterilen yerlerden ayırıyor
+- **🔐 Yeni başlayanlar için kimlik doğrulama yönergeleri** artık tutarlı biçimde `azd auth login` AZD iş akışlarının birincil yöntemi olarak ele alıyor; `az login` Azure CLI komutları doğrudan kullanmıyorsanız isteğe bağlı olduğu belirtiliyor
+- **📚 1. Bölüm'e başlangıç akışı** öğrencileri kurulum, kimlik doğrulama ve ilk dağıtım adımlarından önce yerel kurulumlarını doğrulamaya yönlendiriyor
+- **🛠️ Doğrulayıcı mesajları** artık yalnızca AZD kullanan yeni başlayanlar için engelleyici gereksinimleri isteğe bağlı Azure CLI uyarılarından açıkça ayırıyor
+- **📖 Yapılandırma, sorun giderme ve örnek belgeleri** önceden bağlam belirtilmeden birlikte sunulan AZD kimlik doğrulaması gereksinimi ile isteğe bağlı Azure CLI oturum açma işlemini artık birbirinden ayırıyor
 
 #### Düzeltildi
-- **📋 Kalan İngilizce kaynaklı komut referansları** güncel AZD formlarına çevrildi, cheat sheet'te `azd config show` ve Azure Portal genel bakışı için amaçlanan yerlerde `azd monitor --overview` dahildir
-- **🧭 Bölüm 1 yeni başlayan iddiaları** tüm şablonlar ve Azure kaynakları genelinde sıfır hata veya geri alma gibi kesin garantileri aşamalı olarak zayıflattı
-- **🔎 Canlı CLI doğrulaması** şunlar için mevcut destek doğrulandı: `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, ve `azd down --force --purge`
+- **📋 İngilizce kaynaklı kalan komut başvuruları** güncel AZD biçimlerini kullanacak şekilde güncellendi; bunlara şunlar dahil: `azd config show` kısa başvuru kılavuzunda ve `azd monitor --overview` Azure Portal genel bakış yönergelerinin amaçlandığı yerde
+- **🧭 1. Bölüm'deki yeni başlayanlara yönelik iddialar** tüm şablonlar ve Azure kaynaklarında sıfır hata ya da geri alma davranışının garanti edildiği izlenimini vermemek için yumuşatıldı
+- **🔎 Canlı CLI doğrulaması** şunlar için güncel desteği doğruladı: `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, ve `azd down --force --purge`
 
 #### Güncellenen Dosyalar
 - `README.md`
@@ -201,38 +236,38 @@ Değişiklik kaydı girdilerini inceledikten sonra:
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 Doğrulaması, Atölye Ortamı Genişletmesi ve AI Model Yenilemesi
-**Bu sürüm, `azd` `1.23.12` sürümüne yönelik bir dokümantasyon doğrulama turu yapar, eski AZD komut örneklerini günceller, AI model rehberliğini güncel varsayılanlara yeniler ve atölye talimatlarını GitHub Codespaces dışına genişleterek dev konteynerleri ve yerel klonları da destekler.**
+#### AZD 1.23.12 Doğrulaması, Atölye Ortamının Genişletilmesi ve Yapay Zekâ Modeli Yenilemesi
+**Bu sürüm, belgeleri şu sürüme göre doğrular: `azd` `1.23.12`, eski AZD komut örneklerini günceller, yapay zekâ modeli yönergelerini güncel varsayılanlara göre yeniler ve atölye talimatlarını GitHub Codespaces'in ötesine genişleterek dev container'ları ve yerel klonları da destekler.**
 
 #### Eklendi
-- **✅ Kritik bölümler ve atölye belgelerinde doğrulama notları** yeni veya eski CLI sürümlerini kullanan öğrenenler için doğrulanmış AZD temel çizgisini açıklar
-- **⏱️ Uzun süren AI uygulama dağıtımları için zaman aşımı rehberi** `azd deploy --timeout 1800` komutunu kapsar
-- **🔎 AI iş akışı belgelerinde uzantı inceleme adımları** `azd extension show azure.ai.agents` komutuyla
-- **🌐 Atölye ortamı rehberi genişletildi** GitHub Codespaces, dev konteynerler ve yerel klonlarla MkDocs kapsamı artırıldı
+- **✅ Temel bölümlere ve atölye belgelerine doğrulama notları** öğrencilerin yeni veya eski CLI derlemelerinde test edilen AZD temelini açıkça görmesi için
+- **⏱️ Dağıtım zaman aşımı yönergeleri** kullanılarak yapılan uzun süreli yapay zekâ uygulaması dağıtımları için `azd deploy --timeout 1800`
+- **🔎 Uzantı inceleme adımları** ile `azd extension show azure.ai.agents` yapay zekâ iş akışı belgelerinde
+- **🌐 Daha geniş atölye ortamı yönergeleri** MkDocs ile GitHub Codespaces'i, dev container'ları ve yerel klonları kapsıyor
 
 #### Değiştirildi
-- **📚 Bölüm intro README'leri** şimdi Foundation, yapılandırma, altyapı, çoklu ajan, ön dağıtım, hata ayıklama ve üretim bölümlerinde `azd 1.23.12` doğrulamasını tutarlı şekilde belirtir
-- **🛠️ AZD komut referansları** belgeler genelinde güncellendi:
+- **📚 Bölüm giriş README dosyaları** artık doğrulamanın şu sürüme göre yapıldığını tutarlı biçimde belirtiyor: `azd 1.23.12` temel bilgiler, yapılandırma, altyapı, çoklu aracılar, dağıtım öncesi işlemler, sorun giderme ve üretim bölümlerinde
+- **🛠️ AZD komut başvuruları** belgelerin tamamında güncel biçimleri kullanacak şekilde güncellendi:
   - `azd config list` → `azd config show`
-  - `azd env show` → bağlama bağlı olarak `azd env list` veya `azd env get-value(s)`
+  - `azd env show` → `azd env list` veya `azd env get-value(s)` bağlama göre
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → Application Insights genel bakışı amaçlandığında `azd monitor --overview`
-- **🧪 Önizleme sağlayıcı örnekleri** `azd provision --preview` ve `azd provision --preview -e production` gibi mevcut desteklenen kullanıma basitleştirildi
-- **🧭 Atölye akışı** kod alanları dışında dev konteyner veya yerel klonlarda laboratuvarların tamamlanabileceği şekilde güncellendi
-- **🔐 Kimlik doğrulama rehberi** artık AZD işlemleri için `azd auth login` tercih eder, doğrudan Azure CLI komutları kullanılıyorsa `az login` isteğe bağlı gösterilir
+  - `azd monitor` → `azd monitor --overview` Application Insights genel bakışının amaçlandığı yerde
+- **🧪 Önizleme sağlama örnekleri** şu anki desteklenen kullanımları yansıtacak şekilde basitleştirildi; örneğin `azd provision --preview` ve `azd provision --preview -e production`
+- **🧭 Atölye akışı** öğrencilerin yalnızca Codespaces kullanacakları varsayılmadan laboratuvarları Codespaces'te, bir dev container'da veya yerel klonda tamamlayabilmeleri için güncellendi
+- **🔐 Kimlik doğrulama yönergeleri** artık `azd auth login` AZD iş akışları için tercih ediyor; `az login` Azure CLI komutları doğrudan kullanıldığında isteğe bağlı olarak konumlandırılıyor
 
 #### Düzeltildi
-- **🪟 Windows kurulum komutları** kurulum kılavuzunda mevcut `winget` paket büyük/küçük harfi biçimine uyarlanarak standartlaştırıldı
-- **🐧 Linux kurulum rehberi** desteklenmeyen dağıtım özelinde `azd` paket yöneticisi talimatları yerine uygun sürüm varlıklarına yönlendirme şeklinde düzeltildi
-- **📦 AI model örnekleri** `gpt-35-turbo` ve `text-embedding-ada-002` gibi eski varsayılanlardan `gpt-4.1-mini`, `gpt-4.1` ve `text-embedding-3-large` gibi güncel örneklere yenilendi
-- **📋 Dağıtım ve tanıma parçacıkları** günlükler, betikler ve sorun giderme adımlarında mevcut ortam ve durum komutlarıyla düzeltildi
-- **⚙️ GitHub Actions rehberi** `Azure/setup-azd@v1.0.0`'den `Azure/setup-azd@v2`'ye güncellendi
-- **🤖 MCP/Copilot onay rehberi** `azd mcp consent`'ten `azd copilot consent list`'e güncellendi
+- **🪟 Windows kurulum komutları** güncel biçime göre standartlaştırıldı `winget` kurulum kılavuzundaki paket adlarının büyük/küçük harf kullanımı
+- **🐧 Linux kurulum yönergeleri** desteklenmeyen dağıtıma özgü `azd` paket yöneticisi talimatlarının önüne geçecek ve uygun durumlarda sürüm varlıklarına yönlendirecek şekilde düzeltildi
+- **📦 Yapay zekâ modeli örnekleri** şu tür eski varsayılanlardan güncellendi: `gpt-35-turbo` ve `text-embedding-ada-002` şu anki örneklere, örneğin: `gpt-4.1-mini`, `gpt-4.1`, ve `text-embedding-3-large`
+- **📋 Dağıtım ve tanılama kod parçacıkları** günlüklerde, betiklerde ve sorun giderme adımlarında güncel ortam ve durum komutlarını kullanacak şekilde düzeltildi
+- **⚙️ GitHub Actions yönergeleri** şu biçimden güncellendi: `Azure/setup-azd@v1.0.0` şu biçime: `Azure/setup-azd@v2`
+- **🤖 MCP/Copilot onay yönergeleri** şu biçimden güncellendi: `azd mcp consent` şu biçime: `azd copilot consent list`
 
-#### Geliştirildi
-- **🧠 AI bölüm rehberi** artık önizleme hassas `azd ai` davranışını, kiracı bazlı oturum açmayı, güncel uzantı kullanımını ve model dağıtım önerilerini daha iyi açıklar
-- **🧪 Atölye talimatları** artık daha gerçekçi sürüm örnekleri ve uygulamalı laboratuvarlar için daha net ortam kurulum dili kullanır
-- **📈 Üretim ve hata giderme belgeleri** mevcut izleme, geri dönüş modeli ve maliyet kademeleri örnekleriyle daha iyi hizalanır
+#### İyileştirildi
+- **🧠 Yapay zekâ bölümü yönergeleri** artık önizlemeye bağlı davranışları daha iyi açıklıyor `azd ai` kiracıya özgü oturum açma, güncel uzantı kullanımı ve güncellenmiş model dağıtımı önerileri
+- **🧪 Atölye talimatları** artık uygulamalı laboratuvarlar için daha gerçekçi sürüm örnekleri ve daha net ortam kurulum açıklamaları kullanıyor
+- **📈 Üretim ve sorun giderme belgeleri** artık güncel izleme, yedek model ve maliyet katmanı örnekleriyle daha uyumlu
 
 #### Güncellenen Dosyalar
 - `docs/chapter-01-foundation/README.md`
@@ -267,45 +302,44 @@ Değişiklik kaydı girdilerini inceledikten sonra:
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI Komutları, İçerik Doğrulaması ve Şablon Genişletme
-**Bu sürüm, `azd ai`, `azd extension` ve `azd mcp` komut kapsamını tüm AI ile ilgili bölümlerde ekler, agents.md'deki bozuk bağlantılar ve kullanım dışı kalan kodları düzeltir, cheat sheet'i günceller ve Örnek Şablonlar bölümünü doğrulanmış açıklamalar ve yeni Azure AI AZD şablonları ile baştan düzenler.**
+#### AZD Yapay Zekâ CLI Komutları, İçerik Doğrulaması ve Şablonların Genişletilmesi
+**Bu sürüm şunları ekler `azd ai`, `azd extension`, ayrıca `azd mcp` tüm yapay zekâ odaklı bölümlerde komut kapsamını genişletir, agents.md dosyasındaki bozuk bağlantıları ve kullanımdan kaldırılmış kodu düzeltir, hızlı başvuru sayfasını günceller ve Doğrulanmış açıklamalar ile yeni Azure AI AZD şablonları içeren Örnek Şablonlar bölümünü baştan düzenler.**
 
 #### Eklendi
-- **🤖 AZD AI CLI kapsamı** 7 dosya genelinde (önceden sadece Bölüm 8'deydi):
-  - `docs/chapter-01-foundation/azd-basics.md` — Yeni "Uzantılar ve AI Komutları" bölümü, `azd extension`, `azd ai agent init` ve `azd mcp` tanıtımı
-  - `docs/chapter-02-ai-development/agents.md` — Seçenek 4: `azd ai agent init` karşılaştırma tablosu ile (şablon vs manifesto yaklaşımı)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — "Foundry için AZD Uzantıları" ve "Ajan-Öncelikli Dağıtım" alt bölümleri
-
+- **🤖 AZD AI CLI kapsamı** 7 dosyada (önceden yalnızca Bölüm 8'de bulunuyordu):
+  - `docs/chapter-01-foundation/azd-basics.md` — Şunları tanıtan yeni "Uzantılar ve AI Komutları" bölümü `azd extension`, `azd ai agent init`, ve `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Seçenek 4: `azd ai agent init` karşılaştırma tablosuyla (şablon ve manifest yaklaşımı)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — "Foundry için AZD Uzantıları" ve "Önce Aracı Dağıtımı" alt bölümleri
   - `docs/chapter-05-multi-agent/README.md` — Hızlı Başlangıç artık hem şablon hem de manifest tabanlı dağıtım yollarını gösteriyor
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Dağıtım bölümü artık `azd ai agent init` seçeneğini içeriyor
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — "Tanı için AZD AI Uzantı Komutları" alt bölümü
-  - `resources/cheat-sheet.md` — Yeni "AI & Uzantılar Komutları" bölümü `azd extension`, `azd ai agent init`, `azd mcp` ve `azd infra generate` ile
-- **📦 Yeni AZD AI örnek şablonları** `microsoft-foundry-integration.md` içinde:
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Dağıtım bölümüne artık şu `azd ai agent init` seçeneği de eklendi
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — "Tanılama için AZD AI Uzantı Komutları" alt bölümü
+  - `resources/cheat-sheet.md` — Şunları içeren yeni "AI ve Uzantı Komutları" bölümü `azd extension`, `azd ai agent init`, `azd mcp`, ve `azd infra generate`
+- **📦 Yeni AZD AI örnek şablonları** içinde `microsoft-foundry-integration.md`:
   - **azure-search-openai-demo-csharp** — Blazor WebAssembly, Semantic Kernel ve sesli sohbet desteğiyle .NET RAG sohbeti
-  - **azure-search-openai-demo-java** — ACA/AKS dağıtım seçenekleriyle Langchain4J kullanan Java RAG sohbeti
-  - **contoso-creative-writer** — Azure AI Agent Servisi, Bing Grounding ve Prompty kullanan Çoklu ajan yaratıcı yazarlık uygulaması
+  - **azure-search-openai-demo-java** — ACA kullanan Langchain4J tabanlı Java RAG sohbeti/AKS dağıtım seçenekleri
+  - **contoso-creative-writer** — Azure AI Agent Service, Bing Grounding ve Prompty kullanan çok aracılı yaratıcı yazarlık uygulaması
   - **serverless-chat-langchainjs** — Ollama yerel geliştirme desteğiyle Azure Functions + LangChain.js + Cosmos DB kullanan sunucusuz RAG
-  - **chat-with-your-data-solution-accelerator** — Yönetici portalı, Teams entegrasyonu ve PostgreSQL/Cosmos DB seçenekleriyle Kurumsal RAG hızlandırıcı
-  - **azure-ai-travel-agents** — .NET, Python, Java ve TypeScript sunucularıyla Çoklu ajan MCP orkestrasyon referans uygulaması
-  - **azd-ai-starter** — Minimal Azure AI altyapı Bicep başlangıç şablonu
-  - **🔗 Harika AZD AI Galeri bağlantısı** — [harika-azd AI galerisi](https://azure.github.io/awesome-azd/?tags=ai) referansı (80+ şablon)
+  - **chat-with-your-data-solution-accelerator** — Yönetim portalı, Teams entegrasyonu ve PostgreSQL içeren kurumsal RAG hızlandırıcısı/Cosmos DB seçenekleri
+  - **azure-ai-travel-agents** — .NET, Python, Java ve TypeScript sunucuları içeren çok aracılı MCP orkestrasyon referans uygulaması
+  - **azd-ai-starter** — Minimal Azure AI altyapısı için Bicep başlangıç şablonu
+  - **🔗 Awesome AZD AI Galerisi bağlantısı** — Şuraya referans [awesome-azd AI galerisi](https://azure.github.io/awesome-azd/?tags=ai) (80'den fazla şablon)
 
 #### Düzeltildi
-- **🔗 agents.md navigasyonu**: Önceki/Sonraki bağlantılar artık Bölüm 2 README ders sırasına uyuyor (Microsoft Foundry Entegrasyonu → Ajanlar → AI Model Dağıtımı)
-- **🔗 agents.md bozuk bağlantılar**: `production-ai-practices.md` `../chapter-08-production/production-ai-practices.md` olarak düzeltildi (3 kez)
-- **📦 agents.md kullanımdan kaldırılan kod**: `opencensus` `azure-monitor-opentelemetry` + OpenTelemetry SDK ile değiştirildi
-- **🐛 agents.md geçersiz API**: `max_tokens` `create_agent()`'den `create_run()` içine `max_completion_tokens` olarak taşındı
-- **🔢 agents.md token sayımı**: Yaklaşık `len//4` tahmini yerine `tiktoken.encoding_for_model()` kullanıldı
-- **azure-search-openai-demo**: Servisler "Cognitive Search + App Service"den "Azure AI Search + Azure Container Apps" olarak düzeltildi (varsayılan sunucu Ekim 2024'te değişti)
-- **contoso-chat**: Açıklama Azure AI Foundry + Prompty ile güncellendi, depo başlığı ve teknoloji yığınına uydu
+- **🔗 agents.md gezinme bağlantıları**: Önceki/Sonraki bağlantılar artık Bölüm 2 README ders sırasıyla eşleşiyor (Microsoft Foundry Entegrasyonu → Aracılar → AI Model Dağıtımı)
+- **🔗 agents.md bozuk bağlantıları**: `production-ai-practices.md` şu şekilde düzeltildi: `../chapter-08-production/production-ai-practices.md` (3 oluşum)
+- **📦 agents.md kullanımdan kaldırılmış kod**: Şunun yerine `opencensus` kullanıldı: `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 agents.md geçersiz API**: Şuradan taşındı: `max_tokens` şuradan `create_agent()` şuraya `create_run()` olarak `max_completion_tokens`
+- **🔢 agents.md belirteç sayımı**: Kabaca yapılan `len//4` tahmini yerine `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Hizmetler "Cognitive Search + App Service" yerine "Azure AI Search + Azure Container Apps" olarak düzeltildi (varsayılan barındırma ortamı Ekim 2024'te değişti)
+- **contoso-chat**: Açıklama, deponun gerçek başlığı ve teknoloji yığınıyla eşleşecek şekilde Azure AI Foundry + Prompty'ye atıfta bulunacak biçimde güncellendi
 
 #### Kaldırıldı
-- **ai-document-processing**: İşlevsel olmayan şablon referansı kaldırıldı (depo AZD şablonu olarak herkese açık değil)
+- **ai-document-processing**: İşlevsel olmayan şablon referansı kaldırıldı (depo, AZD şablonu olarak herkese açık değil)
 
 #### İyileştirildi
-- **📝 agents.md alıştırmalar**: Alıştırma 1 beklenen çıktıyı ve `azd monitor` adımını gösteriyor; Alıştırma 2 tam `FunctionTool` kayıt kodunu içeriyor; Alıştırma 3 belirsiz yönlendirmeyi somut `prepdocs.py` komutlarıyla değiştirdi
-- **📚 agents.md kaynaklar**: Belgeleme bağlantıları güncellendi, güncel Azure AI Agent Servisi dokümanları ve hızlı başlangıca yönlendiriliyor
-- **📋 agents.md Sonraki Adımlar tablosu**: Bölüm kapsamını tamamlayan AI Atölyesi Laboratuvar bağlantısı eklendi
+- **📝 agents.md alıştırmaları**: Alıştırma 1'e beklenen çıktı ve `azd monitor` adımı eklendi; Alıştırma 2'ye tam `FunctionTool` kayıt kodu eklendi; Alıştırma 3'te muğlak yönlendirmeler somut `prepdocs.py` komutlarla değiştirildi
+- **📚 agents.md kaynakları**: Dokümantasyon bağlantıları güncel Azure AI Agent Service belgelerine ve hızlı başlangıç kılavuzuna yönlendirilecek şekilde güncellendi
+- **📋 agents.md Sonraki Adımlar tablosu**: Bölümün tamamını kapsayan AI Workshop Lab bağlantısı eklendi
 
 #### Güncellenen Dosyalar
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -320,51 +354,51 @@ Değişiklik kaydı girdilerini inceledikten sonra:
 
 ### [v3.17.0] - 2026-02-05
 
-#### Kurs Navigasyon İyileştirmesi
-**Bu sürüm, README.md bölüm navigasyonunu geliştirilmiş bir tablo formatıyla geliştirir.**
+#### Kurs Gezinmesinin İyileştirilmesi
+**Bu sürüm, geliştirilmiş tablo biçimiyle README.md bölüm gezinmesini iyileştiriyor.**
 
 #### Değiştirildi
-- **Kurs Haritası Tablosu**: Doğrudan ders bağlantıları, süre tahminleri ve karmaşıklık değerlendirmeleri eklendi
-- **Klasör Temizliği**: Gereksiz eski klasörler kaldırıldı (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Bağlantı Doğrulaması**: Kurs Haritası tablosundaki 21+ dahili bağlantı doğrulandı
+- **Kurs Haritası Tablosu**: Doğrudan ders bağlantıları, süre tahminleri ve karmaşıklık derecelendirmeleriyle geliştirildi
+- **Klasör Temizliği**: Gereksiz eski klasörler kaldırıldı (dağıtım/, başlangıç/, dağıtım öncesi/, sorun giderme/)
+- **Bağlantı Doğrulaması**: Kurs Haritası tablosundaki 21'den fazla dahili bağlantının tümü doğrulandı
 
 ### [v3.16.0] - 2026-02-05
 
 #### Ürün Adı Güncellemeleri
-**Bu sürüm ürün referanslarını güncel Microsoft markasıyla yeniler.**
+**Bu sürüm, ürün referanslarını güncel Microsoft markalamasına göre güncelliyor.**
 
 #### Değiştirildi
-- **Microsoft Foundry → Microsoft Foundry**: Tüm referanslar çeviri dışı dosyalarda güncellendi
-- **Azure AI Agent Service → Foundry Agents**: Hizmet adı mevcut markaya uyacak şekilde güncellendi
+- **Microsoft Foundry → Microsoft Foundry**: Çeviri dosyaları dışındaki tüm dosyalardaki referanslar güncellendi
+- **Azure AI Agent Service → Foundry Agents**: Hizmet adı güncel markalamayı yansıtacak şekilde güncellendi
 
 #### Güncellenen Dosyalar
-- `README.md` - Ana kurs karşılama sayfası
+- `README.md` - Ana kurs açılış sayfası
 - `changelog.md` - Sürüm geçmişi
 - `course-outline.md` - Kurs yapısı
-- `docs/chapter-02-ai-development/agents.md` - AI ajanlar rehberi
-- `examples/README.md` - Örnekler belgelemesi
-- `workshop/README.md` - Atölye karşılama sayfası
-- `workshop/docs/index.md` - Atölye dizin
-- `workshop/docs/instructions/*.md` - Tüm atölye talimat dosyaları
+- `docs/chapter-02-ai-development/agents.md` - AI aracıları kılavuzu
+- `examples/README.md` - Örnekler belgeleri
+- `workshop/README.md` - Atölye açılış sayfası
+- `workshop/docs/index.md` - Atölye dizini
+- `workshop/docs/instructions/*.md` - Tüm atölye yönerge dosyaları
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Büyük Depo Yapılandırması: Bölüm Bazlı Klasör İsimleri
-**Bu sürüm, dokümantasyonu daha net navigasyon için bölüm klasörlerine ayırır.**
+#### Büyük Depo Yeniden Yapılandırması: Bölüm Tabanlı Klasör Adları
+**Bu sürüm, gezinmeyi kolaylaştırmak için belgeleri özel bölüm klasörleri altında yeniden yapılandırıyor.**
 
-#### Klasör Yeniden Adlandırmaları
-Eski klasörler, bölüm numaralı klasörlerle değiştirildi:
+#### Klasör Adları Değiştirildi
+Eski klasörlerin yerini bölüm numaralı klasörler aldı:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
 - `docs/pre-deployment/` → `docs/chapter-06-pre-deployment/`
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
-- Yeni eklendi: `docs/chapter-05-multi-agent/`
+- Yeni eklenen: `docs/chapter-05-multi-agent/`
 
-#### Dosya Taşımaları
-| Dosya | Nereden | Nereye |
+#### Dosya Taşıma İşlemleri
+| Dosya | Kaynak | Hedef |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
 | installation.md | getting-started/ | chapter-01-foundation/ |
@@ -378,20 +412,20 @@ Eski klasörler, bölüm numaralı klasörlerle değiştirildi:
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Tüm ön dağıtım dosyaları | pre-deployment/ | chapter-06-pre-deployment/ |
+| Tüm dağıtım öncesi dosyalar | pre-deployment/ | chapter-06-pre-deployment/ |
 | Tüm sorun giderme dosyaları | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Eklendi
-- **📚 Bölüm README dosyaları**: Her bölüm klasörüne README.md eklendi, içinde:
+- **📚 Bölüm README dosyaları**: Her bölüm klasöründe şu içeriklere sahip README.md dosyaları oluşturuldu:
   - Öğrenme hedefleri ve süre
-  - Ders tablosu açıklamalarla
+  - Açıklamalarıyla ders tablosu
   - Hızlı başlangıç komutları
-  - Diğer bölümlere navigasyon
+  - Diğer bölümlere gezinme bağlantıları
 
 #### Değiştirildi
-- **🔗 Tüm dahili bağlantılar güncellendi**: 78+ yol belge dosyalarında güncellendi
+- **🔗 Tüm dahili bağlantılar güncellendi**: Tüm dokümantasyon dosyalarında 78'den fazla yol güncellendi
 - **🗺️ Ana README.md**: Kurs Haritası yeni bölüm yapısına göre güncellendi
-- **📝 examples/README.md**: Bölüm klasörlerine çapraz referanslar güncellendi
+- **📝 örnekler/README.md**: Bölüm klasörlerine yapılan çapraz başvurular güncellendi
 
 #### Kaldırıldı
 - Eski klasör yapısı (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -400,58 +434,58 @@ Eski klasörler, bölüm numaralı klasörlerle değiştirildi:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Depo Yapılandırması: Bölüm Navigasyonu
-**Bu sürüm bölüm navigasyon README dosyaları ekledi (v3.15.0 ile güncellendi).**
+#### Depo Yeniden Yapılandırması: Bölüm Gezinmesi
+**Bu sürüm, bölüm gezinmesi için README dosyaları ekledi (v3.15.0 sürümüyle geçersiz kılındı).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
-#### Yeni AI Ajanları Rehberi
-**Bu sürüm Azure Developer CLI ile AI ajanlarını dağıtmak için kapsamlı bir rehber ekler.**
+#### Yeni AI Aracıları Kılavuzu
+**Bu sürüm, Azure Developer CLI ile AI aracıları dağıtmaya yönelik kapsamlı bir kılavuz ekliyor.**
 
 #### Eklendi
-- **🤖 docs/microsoft-foundry/agents.md**: Kapsamlı rehber, içeriği:
-  - AI ajanları nedir ve sohbet botlarından farkları
-  - Üç hızlı başlangıç ajan şablonu (Foundry Agents, Prompty, RAG)
-  - Ajan mimari desenleri (tek ajan, RAG, çoklu ajan)
+- **🤖 docs/microsoft-foundry/agents.md**: Şunları kapsayan kapsamlı kılavuz:
+  - AI aracılarının ne olduğu ve sohbet robotlarından nasıl farklılaştığı
+  - Üç hızlı başlangıç aracısı şablonu (Foundry Agents, Prompty, RAG)
+  - Aracı mimarisi kalıpları (tek aracı, RAG, çoklu aracı)
   - Araç yapılandırması ve özelleştirme
-  - İzleme ve metrik takibi
-  - Maliyet değerlendirmeleri ve optimizasyon
+  - İzleme ve ölçüm takibi
+  - Maliyet değerlendirmeleri ve iyileştirme
   - Yaygın sorun giderme senaryoları
-  - Başarı kriterleri olan üç uygulamalı alıştırma
+  - Başarı ölçütleriyle üç uygulamalı alıştırma
 
 #### İçerik Yapısı
-- **Giriş**: Yeni başlayanlar için ajan kavramları
-- **Hızlı Başlangıç**: `azd init --template get-started-with-ai-agents` ile ajan dağıtımı
-- **Mimari Desenler**: Ajan desenlerinin görsel diyagramları
+- **Giriş**: Yeni başlayanlar için aracı kavramları
+- **Hızlı Başlangıç**: Şununla aracıları dağıtın: `azd init --template get-started-with-ai-agents`
+- **Mimari Kalıpları**: Aracı kalıplarının görsel şemaları
 - **Yapılandırma**: Araç kurulumu ve ortam değişkenleri
 - **İzleme**: Application Insights entegrasyonu
-- **Alıştırmalar**: Kademeli uygulamalı öğrenme (20-45 dakika her biri)
+- **Alıştırmalar**: Aşamalı uygulamalı öğrenme (Her biri 20-45 dakika)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
-#### DevContainer Ortam Güncellemesi
-**Bu sürüm, AZD öğrenme deneyimi için modern araçlar ve daha iyi varsayılanlarla geliştirilmiş geliştirme konteyneri yapılandırması sağlar.**
+#### DevContainer Ortamı Güncellemesi
+**Bu sürüm, AZD öğrenme deneyimi için geliştirme kapsayıcısı yapılandırmasını modern araçlar ve daha iyi varsayılanlarla güncelliyor.**
 
 #### Değiştirildi
-- **🐳 Taban İmaj**: `python:3.12-bullseye`'den `python:3.12-bookworm`'a güncellendi (en son Debian kararlı)
-- **📛 Konteyner Adı**: Anlaşılır olması için "Python 3"den "AZD for Beginners"a değiştirildi
+- **🐳 Temel Görüntü**: Şuradan güncellendi: `python:3.12-bullseye` şuna: `python:3.12-bookworm` (en güncel Debian kararlı sürümü)
+- **📛 Kapsayıcı Adı**: Daha anlaşılır olması için "Python 3" yerine "AZD for Beginners" olarak yeniden adlandırıldı
 
 #### Eklendi
 - **🔧 Yeni Dev Container Özellikleri**:
-  - Bicep desteği etkin `azure-cli`
+  - `azure-cli` Bicep desteği etkinleştirilmiş olarak
   - `node:20` (AZD şablonları için LTS sürümü)
-  - Şablon yönetimi için `github-cli`
-  - Konteyner uygulama dağıtımları için `docker-in-docker`
+  - `github-cli` şablon yönetimi için
+  - `docker-in-docker` kapsayıcı uygulaması dağıtımları için
 
-- **🔌 Port Yönlendirme**: Yaygın geliştirme için ön yapılandırılmış portlar:
-  - 8000 (MkDocs önizleme)
+- **🔌 Bağlantı Noktası Yönlendirme**: Yaygın geliştirme ihtiyaçları için önceden yapılandırılmış bağlantı noktaları:
+  - 8000 (MkDocs önizlemesi)
   - 3000 (Web uygulamaları)
   - 5000 (Python Flask)
-  - 8080 (API’ler)
+  - 8080 (API'ler)
 
 - **🧩 Yeni VS Code Uzantıları**:
   - `ms-python.vscode-pylance` - Gelişmiş Python IntelliSense
@@ -460,366 +494,364 @@ Eski klasörler, bölüm numaralı klasörlerle değiştirildi:
   - `ms-azuretools.vscode-bicep` - Bicep dil desteği
   - `ms-azure-devtools.azure-resource-groups` - Azure kaynak yönetimi
   - `yzhang.markdown-all-in-one` - Markdown düzenleme
-  - `DavidAnson.vscode-markdownlint` - Markdown doğrulama
-  - `bierner.markdown-mermaid` - Mermaid diyagram desteği
+  - `DavidAnson.vscode-markdownlint` - Markdown lint denetimi
+  - `bierner.markdown-mermaid` - Mermaid şeması desteği
   - `redhat.vscode-yaml` - YAML desteği (azure.yaml için)
   - `eamodio.gitlens` - Git görselleştirme
   - `mhutchie.git-graph` - Git geçmişi
 
-- **⚙️ VS Code Ayarları**: Python yorumlayıcı, kaydetmede biçimlendirme ve boşluk kırpma için varsayılan ayarlar eklendi
+- **⚙️ VS Code Ayarları**: Python yorumlayıcısı, kaydetme sırasında biçimlendirme ve boşlukları temizleme için varsayılan ayarlar eklendi
 
-- **📦 Güncellenen requirements-dev.txt**:
-  - MkDocs minify eklentisi eklendi
+- **📦 requirements-dev.txt güncellendi**:
+  - MkDocs küçültme eklentisi eklendi
   - Kod kalitesi için pre-commit eklendi
   - Azure SDK paketleri eklendi (azure-identity, azure-mgmt-resource)
 
 #### Düzeltildi
-- **Oluştan Sonra Komutu**: Konteyner başlatıldığında AZD ve Azure CLI yüklemesini doğruluyor
+- **Oluşturma Sonrası Komut**: Artık kapsayıcı başlatıldığında AZD ve Azure CLI kurulumunu doğruluyor
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Yeni Başlayanlar Dostu README Yenilemesi
-**Bu sürüm, README.md dosyasını yeni başlayanlar için daha erişilebilir hale getirir ve AI geliştiricileri için temel kaynaklar ekler.**
+#### Yeni Başlayanlara Uygun README Yenilemesi
+**Bu sürüm, README.md dosyasını yeni başlayanlar için çok daha erişilebilir hâle getiriyor ve AI geliştiricileri için temel kaynaklar ekliyor.**
 
 #### Eklendi
-- **🆚 Azure CLI ve AZD Karşılaştırması**: Hangi aracın ne zaman kullanılacağına dair net açıklamalar ve pratik örnekler
-- **🌟 Harika AZD Bağlantıları**: Topluluk şablon galerisi ve katkı kaynaklarına doğrudan bağlantılar:
-  - [Harika AZD Galerisi](https://azure.github.io/awesome-azd/) - Dağıtıma hazır 200+ şablon
+- **🆚 Azure CLI ve AZD Karşılaştırması**: Her aracın ne zaman kullanılacağına ilişkin uygulamalı örneklerle açık bir açıklama
+- **🌟 Awesome AZD Bağlantıları**: Topluluk şablon galerisine ve katkı kaynaklarına doğrudan bağlantılar:
+  - [Awesome AZD Galerisi](https://azure.github.io/awesome-azd/) - Dağıtıma hazır 200'den fazla şablon
   - [Şablon Gönder](https://github.com/Azure/awesome-azd/issues) - Topluluk katkısı
-- **🎯 Hızlı Başlangıç Kılavuzu**: Basitleştirilmiş 3 adımlı başlangıç bölümü (Yükle → Giriş Yap → Dağıt)
-- **📊 Deneyime Dayalı Navigasyon Tablosu**: Geliştirici deneyimine göre nereden başlanacağına dair net rehberlik
+- **🎯 Hızlı Başlangıç Kılavuzu**: Basitleştirilmiş, başlangıca yönelik 3 adımlı bölüm (Yükle → Oturum aç → Dağıt)
+- **📊 Deneyime Göre Gezinme Tablosu**: Geliştirici deneyimine göre nereden başlanacağına ilişkin açık yönlendirme
 
 #### Değiştirildi
-- **README Yapısı**: Bilgilerin kademeli açığa çıkarılması için yeniden düzenlendi - önemli bilgiler ilk
-- **Giriş Bölümü**: Yeni başlayanlar için “`azd up` Büyüsü” anlatımı yeniden yazıldı
-- **Çift İçerik Kaldırıldı**: Yinelenen sorun giderme bölümü kaldırıldı
-- **Sorun Giderme Komutları**: `azd logs` geçerli `azd monitor --logs` olarak düzeltildi
+- **README Yapısı**: Aşamalı bilgi sunumu için yeniden düzenlendi; temel bilgiler öne alındı
+- **Giriş Bölümü**: Yeni başlayanlara "The Magic of `azd up`" ifadesini açıklayacak şekilde yeniden yazıldı
+- **Yinelenen İçerik Kaldırıldı**: Yinelenen sorun giderme bölümü kaldırıldı
+- **Sorun Giderme Komutları**: Düzeltildi `azd logs` geçerli komutları kullanacak şekilde başvuru `azd monitor --logs`
 
 #### Düzeltildi
-
-- **🔐 Kimlik Doğrulama Komutları**: cheat-sheet.md dosyasına `azd auth login` ve `azd auth logout` eklendi
-- **Geçersiz Komut Referansları**: README sorun giderme bölümünden kalan `azd logs` kaldırıldı
+- **🔐 Kimlik Doğrulama Komutları**: Eklendi `azd auth login` ve `azd auth logout` cheat-sheet.md dosyasına
+- **Geçersiz Komut Başvuruları**: kalan başvurular kaldırıldı `azd logs` README sorun giderme bölümünden
 
 #### Notlar
-- **Kapsam**: Değişiklikler ana README.md ve resources/cheat-sheet.md dosyalarına uygulandı
-- **Hedef Kitle**: Özellikle AZD'ye yeni başlayan geliştiricilere yönelik iyileştirmeler
+- **Kapsam**: Değişiklikler ana README.md ve resources/cheat-sheet.md dosyasında uygulandı
+- **Hedef Kitle**: özellikle AZD'ye yeni başlayan geliştiricilere yönelik iyileştirmeler
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
 #### Azure Developer CLI Komut Doğruluğu Güncellemesi
-**Bu sürüm, belgelerde bulunan var olmayan AZD komutlarını düzelterek tüm kod örneklerinin geçerli Azure Developer CLI sözdizimini kullanmasını sağlar.**
+**Bu sürüm, belgelerde mevcut olmayan AZD komutlarını düzelterek tüm kod örneklerinin geçerli Azure Developer CLI söz dizimini kullanmasını sağlar.**
 
 #### Düzeltildi
-- **🔧 Var Olmayan AZD Komutları Kaldırıldı**: Geçersiz komutların kapsamlı denetimi ve düzeltilmesi:
-  - `azd logs` (var olmayan) → `azd monitor --logs` veya Azure CLI alternatifleri ile değiştirildi
-  - `azd service` alt komutları (var olmayan) → `azd show` ve Azure CLI ile değiştirildi
-  - `azd infra import/export/validate` (var olmayan) → kaldırıldı veya geçerli alternatiflerle değiştirildi
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` bayrakları (var olmayan) → kaldırıldı
-  - `azd provision --what-if/--rollback` bayrakları (var olmayan) → `--preview` kullanacak şekilde güncellendi
-  - `azd config validate` (var olmayan) → `azd config list` ile değiştirildi
-  - `azd info`, `azd history`, `azd metrics` (var olmayan) → kaldırıldı
+- **🔧 Mevcut Olmayan AZD Komutları Kaldırıldı**: Geçersiz komutların kapsamlı denetimi ve düzeltilmesi:
+  - `azd logs` (mevcut değil) → şunlarla değiştirildi: `azd monitor --logs` veya Azure CLI alternatifleri
+  - `azd service` alt komutlar (mevcut değil) → şunlarla değiştirildi: `azd show` ve Azure CLI
+  - `azd infra import/export/validate` (mevcut değil) → kaldırıldı veya geçerli alternatiflerle değiştirildi
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` bayraklar (mevcut değil) → kaldırıldı
+  - `azd provision --what-if/--rollback` bayraklar (mevcut değil) → kullanılacak şekilde güncellendi `--preview`
+  - `azd config validate` (mevcut değil) → şununla değiştirildi: `azd config list`
+  - `azd info`, `azd history`, `azd metrics` (mevcut değil) → kaldırıldı
 
 - **📚 Komut Düzeltmeleriyle Güncellenen Dosyalar**:
-  - `resources/cheat-sheet.md`: Komut referanslarında kapsamlı yenileme
-  - `docs/deployment/deployment-guide.md`: Rollback ve dağıtım stratejilerinde düzeltmeler
-  - `docs/troubleshooting/debugging.md`: Log analiz bölümlerinde düzeltmeler
-  - `docs/troubleshooting/common-issues.md`: Sorun giderme komutlarında güncellemeler
+  - `resources/cheat-sheet.md`: Komut başvurusu kapsamlı biçimde yenilendi
+  - `docs/deployment/deployment-guide.md`: Geri alma ve dağıtım stratejileri düzeltildi
+  - `docs/troubleshooting/debugging.md`: Günlük analizi bölümleri düzeltildi
+  - `docs/troubleshooting/common-issues.md`: Sorun giderme komutları güncellendi
   - `docs/troubleshooting/ai-troubleshooting.md`: AZD hata ayıklama bölümü düzeltildi
   - `docs/getting-started/azd-basics.md`: İzleme komutları düzeltildi
   - `docs/getting-started/first-project.md`: İzleme ve hata ayıklama örnekleri güncellendi
   - `docs/getting-started/installation.md`: Yardım ve sürüm örnekleri düzeltildi
-  - `docs/pre-deployment/application-insights.md`: Log görüntüleme komutları düzeltildi
-  - `docs/pre-deployment/coordination-patterns.md`: Agent hata ayıklama komutları düzeltildi
+  - `docs/pre-deployment/application-insights.md`: Günlük görüntüleme komutları düzeltildi
+  - `docs/pre-deployment/coordination-patterns.md`: Aracı hata ayıklama komutları düzeltildi
 
-- **📝 Sürüm Referansı Güncellendi**: 
-  - `docs/getting-started/installation.md`: Sabit kodlanmış `1.5.0` sürümü, sürümlere bağlantı ile genel `1.x.x` olarak değiştirildi
+- **📝 Sürüm Başvurusu Güncellendi**: 
+  - `docs/getting-started/installation.md`: Sabit kodlanmış `1.5.0` sürümü genel bir sürümle değiştirildi `1.x.x` ve sürüm notlarına bağlantı eklendi
 
 #### Değiştirildi
-- **Rollback Stratejileri**: AZD'nin yerel rollback özelliği olmaması nedeniyle dokümantasyon, Git tabanlı rollback kullanacak şekilde güncellendi
-- **Log Görüntüleme**: `azd logs` referansları `azd monitor --logs`, `azd monitor --live` ve Azure CLI komutları ile değiştirildi
-- **Performans Bölümü**: Var olmayan paralel/artımlı dağıtım bayrakları kaldırıldı, geçerli alternatifler sunuldu
+- **Geri Alma Stratejileri**: Belgeler Git tabanlı geri alma yöntemini kullanacak şekilde güncellendi (AZD yerel bir geri alma özelliğine sahip değil)
+- **Günlükleri Görüntüleme**: Başvurular değiştirildi `azd logs` başvuruları ile değiştirildi `azd monitor --logs`, `azd monitor --live`, ayrıca Azure CLI komutları eklendi
+- **Performans Bölümü**: Mevcut olmayan paralel/ve artımlı dağıtım bayrakları kaldırıldı, geçerli alternatifler sunuldu
 
-#### Teknik Detaylar
+#### Teknik Ayrıntılar
 - **Geçerli AZD Komutları**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
 - **Geçerli azd monitor Bayrakları**: `--live`, `--logs`, `--overview`
 - **Kaldırılan Özellikler**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
 #### Notlar
-- **Doğrulama**: Komutlar Azure Developer CLI v1.23.x sürümüne karşı doğrulandı
+- **Doğrulama**: Komutlar Azure Developer CLI v1.23.x sürümüne göre doğrulandı
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Atölye Tamamlama ve Dokümantasyon Kalitesi Güncellemesi
-**Bu sürüm, etkileşimli atölye modüllerini tamamlar, tüm kırık dokümantasyon bağlantılarını düzeltir ve Microsoft AZD kullanan yapay zeka geliştiricileri için içerik kalitesini artırır.**
+#### Atölye Tamamlama ve Belge Kalitesi Güncellemesi
+**Bu sürüm, etkileşimli atölye modüllerini tamamlar, tüm bozuk belge bağlantılarını düzeltir ve Microsoft AZD kullanan yapay zekâ geliştiricileri için genel içerik kalitesini artırır.**
 
 #### Eklendi
-- **📝 CONTRIBUTING.md**: Yeni katkı yönergeleri belgesi ile:
-  - Sorun bildirme ve değişiklik önerme için net talimatlar
-  - Yeni içerik için dokümantasyon standartları
+- **📝 CONTRIBUTING.md**: Aşağıdakileri içeren yeni katkıda bulunma yönergeleri belgesi:
+  - Sorun bildirme ve değişiklik önerme konusunda açık talimatlar
+  - Yeni içerikler için belge standartları
   - Kod örneği yönergeleri ve commit mesajı kuralları
-  - Topluluk katılım bilgileri
+  - Topluluk katılımı bilgileri
 
 #### Tamamlandı
-- **🎯 Atölye Modülü 7 (Kapanış)**: Tamamlanmış kapanış modülü ile:
-  - Atölye başarılarının kapsamlı özeti
-  - AZD, şablonlar ve Microsoft Foundry konularını kapsayan ana kavramlar bölümü
-  - Öğrenme yolculuğu devam tavsiyeleri
-  - Zorluk dereceleriyle atölye meydan okuma egzersizleri
+- **🎯 Atölye Modülü 7 (Kapanış)**: Aşağıdakileri içeren kapanış modülü tamamen tamamlandı:
+  - Atölyede elde edilen başarıların kapsamlı özeti
+  - AZD, şablonlar ve Microsoft Foundry konularında edinilen temel kavramları kapsayan bölüm
+  - Öğrenme yolculuğuna devam etmek için öneriler
+  - Zorluk dereceleri belirtilmiş atölye görevleri
   - Topluluk geri bildirimi ve destek bağlantıları
 
-- **📚 Atölye Modülü 3 (Parçala)**: Öğrenme hedefleri güncellendi:
-  - GitHub Copilot MCP sunucuları aktivasyon rehberi
-  - AZD şablon klasör yapısı anlayışı
-  - Altyapı olarak kod (Bicep) organizasyon desenleri
+- **📚 Atölye Modülü 3 (Yapısını İnceleme)**: Aşağıdakileri içeren öğrenme hedefleri güncellendi:
+  - MCP sunucularıyla GitHub Copilot'ı etkinleştirme yönergeleri
+  - AZD şablon klasörü yapısını anlama
+  - Altyapı kodu (Bicep) düzenleme kalıpları
   - Uygulamalı laboratuvar talimatları
 
-- **🔧 Atölye Modülü 6 (Sökme)**: Tamamlandı:
+- **🔧 Atölye Modülü 6 (Dağıtımı Kaldırma)**: Aşağıdakiler tamamlandı:
   - Kaynak temizleme ve maliyet yönetimi hedefleri
-  - Altyapıyı güvenli kaldırmak için `azd down` kullanımı
-  - Yumuşak silinmiş bilişsel hizmetlerin geri kazanımı rehberi
-  - GitHub Copilot ve Azure Portal bonus keşif yönlendirmeleri
+  - `azd down` altyapıyı güvenli biçimde kaldırma kullanımı
+  - Silinmek üzere işaretlenmiş bilişsel hizmetleri kurtarma yönergeleri
+  - GitHub Copilot ve Azure Portal için ek keşif önerileri
 
 #### Düzeltildi
-- **🔗 Kırık Bağlantı Düzeltmeleri**: 15+ dahili dokümantasyon bağlantısı düzeltildi:
-  - `docs/ai-foundry/ai-model-deployment.md`: microsoft-foundry-integration.md yolları düzeltildi
-  - `docs/troubleshooting/ai-troubleshooting.md`: ai-model-deployment.md ve production-ai-practices.md yolları düzeltildi
-  - `docs/getting-started/first-project.md`: var olmayan cicd-integration.md deployment-guide.md ile değiştirildi
+- **🔗 Bozuk Bağlantı Düzeltmeleri**: 15'ten fazla bozuk dahili belge bağlantısı çözüldü:
+  - `docs/ai-foundry/ai-model-deployment.md`: microsoft-foundry-integration.md dosyasının yolları düzeltildi
+  - `docs/troubleshooting/ai-troubleshooting.md`: ai-model-deployment.md ve production-ai-practices.md dosyalarının yolları düzeltildi
+  - `docs/getting-started/first-project.md`: Mevcut olmayan cicd-integration.md, deployment-guide.md ile değiştirildi
   - `examples/retail-scenario.md`: SSS ve sorun giderme kılavuzu yolları düzeltildi
   - `examples/container-app/microservices/README.md`: Kurs ana sayfası ve dağıtım kılavuzu yolları düzeltildi
-  - `resources/faq.md` ve `resources/glossary.md`: Yapay zeka bölümü referansları güncellendi
-  - `course-outline.md`: Eğitmen rehberi ve yapay zeka atölyesi laboratuvar referansları düzeltildi
+  - `resources/faq.md` ve `resources/glossary.md`: Yapay zekâ bölümü başvuruları güncellendi
+  - `course-outline.md`: Eğitmen kılavuzu ve yapay zekâ atölyesi laboratuvarı başvuruları düzeltildi
 
-- **📅 Atölye Durum Afişi**: "Yapım Aşamasında" ibaresi kaldırılarak aktif atölye durumu ve Şubat 2026 tarihi eklendi
+- **📅 Atölye Durum Bandı**: "Yapım Aşamasında" durumundan Şubat 2026 tarihli etkin atölye durumuna güncellendi
 
-- **🔗 Atölye Navigasyonu**: workshop README.md içindeki var olmayan lab-1-azd-basics klasörüne işaret eden kırık navigasyon bağlantıları düzeltildi
+- **🔗 Atölye Gezinmesi**: Atölye README.md dosyasındaki, mevcut olmayan lab-1-azd-basics klasörüne işaret eden bozuk gezinme bağlantıları düzeltildi
 
 #### Değiştirildi
-- **Atölye Sunumu**: "Yapım aşamasında" uyarısı kaldırıldı, atölye tamamlandı ve kullanıma hazır hale getirildi
-- **Navigasyon Tutarlılığı**: Tüm atölye modülleri için modüller arası düzgün navigasyon sağlandı
-- **Öğrenme Yolu Referansları**: Bölüm çapraz referansları doğru microsoft-foundry yolları kullanacak şekilde güncellendi
+- **Atölye Sunumu**: "Yapım aşamasında" uyarısı kaldırıldı; atölye artık tamamlandı ve kullanıma hazır
+- **Gezinme Tutarlılığı**: Tüm atölye modüllerinde modüller arası gezinmenin düzgün olması sağlandı
+- **Öğrenme Yolu Başvuruları**: Bölümler arası başvurular doğru microsoft-foundry yollarını kullanacak şekilde güncellendi
 
 #### Doğrulandı
-- ✅ Tüm İngilizce markdown dosyalarında geçerli dahili bağlantılar var
-- ✅ Atölye modülleri 0-7 öğrenme hedefleri ile tamamlandı
-- ✅ Bölümler ve modüller arası navigasyon doğru çalışıyor
-- ✅ İçerik, Microsoft AZD kullanan yapay zeka geliştiricileri için uygun
-- ✅ Başlangıç seviyesine uygun dil ve yapı tüm belgelerde korundu
-- ✅ CONTRIBUTING.md, topluluk katkıcıları için net rehberlik sağlıyor
+- ✅ Tüm İngilizce Markdown dosyalarının dahili bağlantıları geçerli
+- ✅ 0-7 arasındaki atölye modülleri öğrenme hedefleriyle birlikte tamamlandı
+- ✅ Bölümler ve modüller arasında gezinme doğru çalışıyor
+- ✅ İçerik, Microsoft AZD kullanan yapay zekâ geliştiricileri için uygun
+- ✅ Başlangıç seviyesine uygun dil ve yapı içerik boyunca korundu
+- ✅ CONTRIBUTING.md topluluk katkıcılarına açık yönergeler sunuyor
 
 #### Teknik Uygulama
 - **Bağlantı Doğrulama**: Otomatik PowerShell betiği tüm .md dahili bağlantılarını doğruladı
-- **İçerik Denetimi**: Atölye tamamlığı ve başlangıç seviyesi uygunluğu manuel olarak incelendi
-- **Navigasyon Sistemi**: Tutarlı bölüm ve modül navigasyon kalıpları uygulandı
+- **İçerik Denetimi**: Atölyenin eksiksizliği ve başlangıç seviyesine uygunluğu elle incelendi
+- **Gezinme Sistemi**: Tutarlı bölüm ve modül gezinme kalıpları uygulandı
 
 #### Notlar
-- **Kapsam**: Değişiklikler yalnızca İngilizce dokümantasyona uygulandı
-- **Çeviriler**: Bu sürümde çeviri klasörleri güncellenmedi (otomatik çeviri daha sonra eşlenecek)
-- **Atölye Süresi**: Tamamlanmış atölye artık 3-4 saat uygulamalı öğrenim sağlıyor
+- **Kapsam**: Değişiklikler yalnızca İngilizce belgelere uygulandı
+- **Çeviriler**: Bu sürümde çeviri klasörleri güncellenmedi (otomatik çeviri daha sonra eşitlenecek)
+- **Atölye Süresi**: Tamamlanan atölye artık 3-4 saatlik uygulamalı öğrenme sunuyor
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Gelişmiş Dokümantasyon: İzleme, Güvenlik ve Çoklu Ajan Desenleri
-**Bu sürüm, üretim dağıtımları için Application Insights entegrasyonu, kimlik doğrulama desenleri ve çoklu ajan koordinasyonunu içeren kapsamlı A seviyesi dersler ekler.**
+#### İleri Düzey Belgeler: İzleme, Güvenlik ve Çoklu Aracı Kalıpları
+**Bu sürüm, üretim dağıtımları için Application Insights tümleştirmesi, kimlik doğrulama kalıpları ve çoklu aracı koordinasyonu hakkında kapsamlı A düzeyi dersler ekler.**
 
 #### Eklendi
-- **📊 Application Insights Entegrasyon Dersi**: `docs/pre-deployment/application-insights.md` içinde:
-  - Otomatik sağlama ile AZD odaklı dağıtım
-  - Application Insights + Log Analytics için tam Bicep şablonları
-  - Özel telemetri ile çalışan Python uygulamaları (1.200+ satır)
-  - AI/LLM izleme desenleri (Microsoft Foundry Modelleri token/maliyet takibi)
+- **📊 Application Insights Tümleştirme Dersi**: içinde `docs/pre-deployment/application-insights.md`:
+  - otomatik sağlama özellikli, AZD odaklı dağıtım
+  - Application Insights + Log Analytics için eksiksiz Bicep şablonları
+  - Özel telemetri kullanan, çalışan Python uygulamaları (1.200'den fazla satır)
+  - yapay zekâ/LLM izleme kalıpları (Microsoft Foundry Models belirteç/maliyet takibi)
   - 6 Mermaid diyagramı (mimari, dağıtılmış izleme, telemetri akışı)
-  - 3 uygulamalı egzersiz (alarm, panolar, AI izlemesi)
-  - Kusto sorgu örnekleri ve maliyet optimizasyon stratejileri
-  - Canlı metrik akışı ve gerçek zamanlı hata ayıklama
-  - 40-50 dakika öğrenme süresi ile üretim hazır desenler
+  - 3 uygulamalı alıştırma (uyarılar, panolar, yapay zekâ izleme)
+  - Kusto sorgusu örnekleri ve maliyet iyileştirme stratejileri
+  - Canlı ölçüm akışı ve gerçek zamanlı hata ayıklama
+  - Üretime hazır kalıplarla 40-50 dakikalık öğrenme süresi
 
-- **🔐 Kimlik Doğrulama & Güvenlik Desenleri Dersi**: `docs/getting-started/authsecurity.md` içinde:
-  - 3 kimlik doğrulama deseni (bağlantı dizeleri, Key Vault, yönetilen kimlik)
-  - Güvenli dağıtımlar için tam Bicep altyapı şablonları
-  - Azure SDK entegrasyonlu Node.js uygulama kodu
-  - 3 tam egzersiz (yönetilen kimlik etkinleştirme, kullanıcı atanmış kimlik, Key Vault döndürme)
-  - Güvenlik en iyi uygulamaları ve RBAC yapılandırmaları
+- **🔐 Kimlik Doğrulama ve Güvenlik Kalıpları Dersi**: içinde `docs/getting-started/authsecurity.md`:
+  - 3 kimlik doğrulama kalıbı (bağlantı dizeleri, Key Vault, yönetilen kimlik)
+  - Güvenli dağıtımlar için eksiksiz Bicep altyapı şablonları
+  - Azure SDK tümleştirmeli Node.js uygulama kodu
+  - 3 eksiksiz alıştırma (yönetilen kimliği etkinleştirme, kullanıcı tarafından atanan kimlik, Key Vault döndürme)
+  - Güvenlik için en iyi uygulamalar ve RBAC yapılandırmaları
   - Sorun giderme kılavuzu ve maliyet analizi
-  - Üretim hazır parola gerektirmeyen kimlik doğrulama desenleri
+  - Üretime hazır parolasız kimlik doğrulama kalıpları
 
-- **🤖 Çoklu Ajan Koordinasyon Desenleri Dersi**: `docs/pre-deployment/coordination-patterns.md` içinde:
-  - 5 koordinasyon deseni (ardışık, paralel, hiyerarşik, olay tetiklemeli, konsensüs)
-  - Tam orkestratör servis uygulaması (Python/Flask, 1.500+ satır)
-  - 3 uzmanlaşmış ajan uygulaması (Araştırma, Yazma, Düzenleme)
-  - Mesaj kuyruğu için Service Bus entegrasyonu
-  - Dağıtılmış sistemler için Cosmos DB durum yönetimi
-  - Ajan etkileşimlerini gösteren 6 Mermaid diyagramı
-  - 3 gelişmiş egzersiz (zaman aşımı yönetimi, yeniden deneme mantığı, devre kesici)
-  - Maliyet dökümü (aylık 240-565$) ve optimizasyon stratejileri
-  - İzleme için Application Insights entegrasyonu
+- **🤖 Çoklu Aracı Koordinasyon Kalıpları Dersi**: içinde `docs/pre-deployment/coordination-patterns.md`:
+  - 5 koordinasyon kalıbı (sıralı, paralel, hiyerarşik, olay odaklı, uzlaşma)
+  - Eksiksiz düzenleyici hizmeti uygulaması (Python/Flask, 1.500'den fazla satır)
+  - 3 özelleşmiş aracı uygulaması (Araştırmacı, Yazar, Editör)
+  - İleti kuyruğa alma için Service Bus tümleştirmesi
+  - Dağıtık sistemler için Cosmos DB durum yönetimi
+  - Aracı etkileşimlerini gösteren 6 Mermaid diyagramı
+  - 3 ileri düzey alıştırma (zaman aşımı işleme, yeniden deneme mantığı, devre kesici)
+  - Maliyet dökümü ($240-565/ay) iyileştirme stratejileriyle birlikte
+  - İzleme için Application Insights tümleştirmesi
 
 #### Geliştirildi
-- **Dağıtım Öncesi Bölüm**: Kapsamlı izleme ve koordinasyon desenleri eklendi
-- **Başlangıç Bölümü**: Profesyonel kimlik doğrulama desenleri ile geliştirildi
-- **Üretime Hazırlık**: Güvenlikten gözlemlenebilirliğe tam kapsam
-- **Kurs Taslağı**: 3 ve 6. Bölümlerde yeni derslere referanslar güncellendi
+- **Dağıtım Öncesi Bölümü**: Artık kapsamlı izleme ve koordinasyon kalıplarını içeriyor
+- **Başlarken Bölümü**: Profesyonel kimlik doğrulama kalıplarıyla geliştirildi
+- **Üretime Hazır Olma**: Güvenlikten gözlemlenebilirliğe kadar eksiksiz kapsam
+- **Kurs Taslağı**: 3. ve 6. bölümlerdeki yeni derslere başvuracak şekilde güncellendi
 
 #### Değiştirildi
-- **Öğrenme İlerlemesi**: Kurs boyunca güvenlik ve izleme daha iyi entegre edildi
-- **Dokümantasyon Kalitesi**: Yeni derslerde tutarlı A seviyesi standartlar (%95-97)
-- **Üretim Desenleri**: Kurumsal dağıtımlar için uçtan uca tam kapsam
+- **Öğrenme İlerlemesi**: Kurs boyunca güvenlik ve izlemenin daha iyi tümleştirilmesi
+- **Belge Kalitesi**: Tutarlı A düzeyi standartlar (95-97%) yeni derslerde
+- **Üretim Kalıpları**: Kurumsal dağıtımlar için baştan sona eksiksiz kapsam
 
 #### İyileştirildi
-- **Geliştirici Deneyimi**: Geliştirmeden üretim izlemeye net yol haritası
-- **Güvenlik Standartları**: Kimlik doğrulama ve gizli yönetimi için profesyonel desenler
-- **Gözlemlenebilirlik**: AZD ile tam Application Insights entegrasyonu
-- **Yapay Zeka İş Yükleri**: Microsoft Foundry Modelleri ve çoklu ajan sistemleri için özel izleme
+- **Geliştirici Deneyimi**: Geliştirmeden üretim izlemeye uzanan açık yol
+- **Güvenlik Standartları**: Kimlik doğrulama ve gizli dizilerin yönetimi için profesyonel kalıplar
+- **Gözlemlenebilirlik**: AZD ile eksiksiz Application Insights tümleştirmesi
+- **Yapay Zekâ İş Yükleri**: Microsoft Foundry Models ve çoklu aracı sistemleri için özelleşmiş izleme
 
 #### Doğrulandı
-- ✅ Tüm derslerde eksiksiz çalışan kod (snippet değil)
-- ✅ Görsel öğrenim için Mermaid diyagramları (toplam 19, 3 derste)
-- ✅ Doğrulama adımlı uygulamalı egzersizler (toplam 9)
-- ✅ `azd up` ile dağıtılabilir üretim hazır Bicep şablonları
-- ✅ Maliyet analizleri ve optimizasyon stratejileri
-- ✅ Sorun giderme rehberleri ve en iyi uygulamalar
-- ✅ Doğrulama komutlarıyla bilgi kontrol noktaları
+- ✅ Tüm derslerde eksiksiz ve çalışan kod bulunuyor (kod parçacıkları değil)
+- ✅ Görsel öğrenme için Mermaid diyagramları (3 derste toplam 19)
+- ✅ Doğrulama adımları içeren uygulamalı alıştırmalar (toplam 9)
+- ✅ Üretime hazır Bicep şablonları şu araçla dağıtılabilir: `azd up`
+- ✅ Maliyet analizi ve iyileştirme stratejileri
+- ✅ Sorun giderme kılavuzları ve en iyi uygulamalar
+- ✅ Doğrulama komutları içeren bilgi kontrol noktaları
 
-#### Dokümantasyon Puanlama Sonuçları
-- **docs/pre-deployment/application-insights.md**: - Kapsamlı izleme rehberi
-- **docs/getting-started/authsecurity.md**: - Profesyonel güvenlik desenleri
-- **docs/pre-deployment/coordination-patterns.md**: - Gelişmiş çoklu ajan mimarileri
+#### Belge Derecelendirme Sonuçları
+- **belgeler/dağıtım öncesi/application-insights.md**: - Kapsamlı izleme kılavuzu
+- **belgeler/başlarken/authsecurity.md**: - Profesyonel güvenlik kalıpları
+- **belgeler/dağıtım öncesi/coordination-patterns.md**: - İleri düzey çoklu aracı mimarileri
 - **Genel Yeni İçerik**: - Tutarlı yüksek kalite standartları
 
 #### Teknik Uygulama
 - **Application Insights**: Log Analytics + özel telemetri + dağıtılmış izleme
-- **Kimlik Doğrulama**: Yönetilen Kimlik + Key Vault + RBAC desenleri
-- **Çoklu Ajan**: Service Bus + Cosmos DB + Container Apps + orkestrasyon
-- **İzleme**: Canlı metrikler + Kusto sorguları + alarmlar + panolar
-- **Maliyet Yönetimi**: Örnekleme stratejileri, saklama politikaları, bütçe kontrolleri
+- **Kimlik Doğrulama**: Yönetilen Kimlik + Key Vault + RBAC kalıpları
+- **Çoklu Aracı**: Service Bus + Cosmos DB + Container Apps + düzenleme
+- **İzleme**: Canlı ölçümler + Kusto sorguları + uyarılar + panolar
+- **Maliyet Yönetimi**: Örnekleme stratejileri, saklama ilkeleri, bütçe denetimleri
 
 ### [v3.7.0] - 2025-11-19
 
-#### Dokümantasyon Kalitesi İyileştirmeleri ve Yeni Microsoft Foundry Modelleri Örneği
-**Bu sürüm, depo genelinde dokümantasyon kalitesini artırır ve gpt-4.1 sohbet arayüzüyle tam Microsoft Foundry Modelleri dağıtım örneği ekler.**
+#### Belge Kalitesi İyileştirmeleri ve Yeni Microsoft Foundry Models Örneği
+**Bu sürüm, depo genelinde belge kalitesini artırır ve gpt-4.1 sohbet arayüzüne sahip eksiksiz bir Microsoft Foundry Models dağıtım örneği ekler.**
 
 #### Eklendi
-- **🤖 Microsoft Foundry Modelleri Sohbet Örneği**: `examples/azure-openai-chat/` içinde çalışan ve eksiksiz gpt-4.1 dağıtımı:
-  - Tam Microsoft Foundry Modelleri altyapısı (gpt-4.1 model dağıtımı)
-  - Konuşma geçmişi ile Python komut satırı sohbet arayüzü
-  - Güvenli API anahtarı depolama için Key Vault entegrasyonu
-  - Token kullanımı takibi ve maliyet tahmini
-  - Hız sınırlandırma ve hata yönetimi
-  - 35-45 dakikalık dağıtım rehberi içeren kapsamlı README
-  - 11 üretim hazır dosya (Bicep şablonları, Python uygulaması, yapılandırma)
-- **📚 Dokümantasyon Egzersizleri**: Yapılandırma kılavuzuna uygulamalı egzersizler eklendi:
-  - Egzersiz 1: Çok ortamlı yapılandırma (15 dakika)
-  - Egzersiz 2: Gizli yönetimi uygulaması (10 dakika)
-  - Açık başarı kriterleri ve doğrulama adımları
-- **✅ Dağıtım Doğrulaması**: Dağıtım kılavuzuna doğrulama bölümü eklendi:
-  - Sağlık kontrolü prosedürleri
-  - Başarı kriterleri kontrol listesi
-  - Tüm dağıtım komutlarının beklenen çıktıları
-  - Sorun giderme hızlı başvuru
+- **🤖 Microsoft Foundry Models Sohbet Örneği**: şurada çalışan uygulamayla eksiksiz gpt-4.1 dağıtımı `examples/azure-openai-chat/`:
+  - Eksiksiz Microsoft Foundry Models altyapısı (gpt-4.1 model dağıtımı)
+  - Konuşma geçmişi içeren Python komut satırı sohbet arayüzü
+  - Güvenli API anahtarı depolama için Key Vault tümleştirmesi
+  - Belirteç kullanımını izleme ve maliyet tahmini
+  - Hız sınırlaması ve hata işleme
+  - 35-45 dakikalık dağıtım kılavuzu içeren kapsamlı README
+  - Üretime hazır 11 dosya (Bicep şablonları, Python uygulaması, yapılandırma)
+- **📚 Belge Alıştırmaları**: Yapılandırma kılavuzuna uygulamalı alıştırmalar eklendi:
+  - Alıştırma 1: Çoklu ortam yapılandırması (15 dakika)
+  - Alıştırma 2: Gizli dizi yönetimi uygulaması (10 dakika)
+  - Açık başarı ölçütleri ve doğrulama adımları
+- **✅ Dağıtım Doğrulama**: Dağıtım kılavuzuna doğrulama bölümü eklendi:
+  - Durum denetimi yordamları
+  - Başarı ölçütleri kontrol listesi
+  - Tüm dağıtım komutları için beklenen çıktılar
+  - Hızlı sorun giderme başvurusu
 
 #### Geliştirildi
-- **examples/README.md**: A seviyesi kaliteye güncellendi (%93):
-  - Tüm ilgili bölümlere azure-openai-chat eklendi
+- **örnekler/README.md**: A düzeyi kaliteye yükseltildi (93%):
+  - azure-openai-chat ilgili tüm bölümlere eklendi
   - Yerel örnek sayısı 3'ten 4'e çıkarıldı
-  - Yapay Zeka Uygulama Örnekleri tablosuna eklendi
-  - Orta seviye kullanıcılar için Hızlı Başlangıç'a entegre edildi
+  - Yapay Zekâ Uygulaması Örnekleri tablosuna eklendi
+  - Orta Düzey Kullanıcılar için Hızlı Başlangıç'a eklendi
   - Microsoft Foundry Şablonları bölümüne eklendi
   - Karşılaştırma Matrisi ve teknoloji bulma bölümleri güncellendi
-- **Dokümantasyon Kalitesi**: docs klasöründe B+ (%87) → A- (%92) şeklinde iyileştirildi
-
-  - Kritik komut örneklerine beklenen çıktıların eklenmesi
-  - Konfigürasyon değişiklikleri için doğrulama adımlarının dahil edilmesi
-  - Pratik egzersizlerle uygulamalı öğrenmenin geliştirilmesi
+- **Dokümantasyon Kalitesi**: B+ düzeyinden iyileştirildi (87%) → A- (92%) docs klasörü genelinde:
+  - Önemli komut örneklerine beklenen çıktılar eklendi
+  - Yapılandırma değişiklikleri için doğrulama adımları eklendi
+  - Uygulamalı alıştırmalarla deneyimsel öğrenme geliştirildi
 
 #### Değiştirildi
-- **Öğrenme İlerlemesi**: Orta seviye öğrenciler için AI örneklerinin daha iyi entegrasyonu
-- **Dokümantasyon Yapısı**: Belirgin sonuçlar ile daha uygulanabilir egzersizler
-- **Doğrulama Süreci**: Ana iş akışlarına açık başarı kriterlerinin eklenmesi
+- **Öğrenme Süreci**: Orta düzey öğrenenler için yapay zekâ örnekleri daha iyi entegre edildi
+- **Dokümantasyon Yapısı**: Net sonuçları olan, daha uygulanabilir alıştırmalar
+- **Doğrulama Süreci**: Önemli iş akışlarına açık başarı ölçütleri eklendi
 
-#### Geliştirildi
-- **Geliştirici Deneyimi**: Microsoft Foundry Modelleri dağıtımı artık 35-45 dakika sürüyor (karmaşık alternatifler için 60-90 dakika yerine)
-- **Maliyet Şeffaflığı**: Microsoft Foundry Modelleri örneği için net maliyet tahminleri (aylık 50-200 $)
-- **Öğrenme Yolu**: AI geliştiricileri için azure-openai-chat ile net giriş noktası sağlandı
+#### İyileştirildi
+- **Geliştirici Deneyimi**: Microsoft Foundry Models dağıtımı artık 35-45 dakika sürüyor (karmaşık alternatifler için gereken 60-90 dakikaya kıyasla)
+- **Maliyet Şeffaflığı**: Net maliyet tahminleri ($50-200/ay) Microsoft Foundry Models örneği için
+- **Öğrenme Yolu**: Yapay zekâ geliştiricileri azure-openai-chat ile net bir başlangıç noktası buluyor
 - **Dokümantasyon Standartları**: Tutarlı beklenen çıktılar ve doğrulama adımları
 
 #### Doğrulandı
-- ✅ Microsoft Foundry Modelleri örneği `azd up` ile tamamen işlevsel
-- ✅ Tüm 11 uygulama dosyası sözdizimsel olarak doğru
-- ✅ README talimatları gerçek dağıtım deneyimiyle uyumlu
-- ✅ Dokümantasyon bağlantıları 8+ yerde güncellendi
-- ✅ Örnekler indeksi 4 yerel örneği doğru yansıtıyor
-- ✅ Tablolarda tekrar eden dış bağlantı yok
+- ✅ Microsoft Foundry Models örneği, şu öğeyle tamamen çalışır durumda `azd up`
+- ✅ 11 uygulama dosyasının tümü sözdizimi açısından doğru
+- ✅ README talimatları gerçek dağıtım deneyimiyle eşleşiyor
+- ✅ Dokümantasyon bağlantıları 8'den fazla yerde güncellendi
+- ✅ Örnekler dizini 4 yerel örneği doğru biçimde yansıtıyor
+- ✅ Tablolarda yinelenen harici bağlantı yok
 - ✅ Tüm gezinme referansları doğru
 
 #### Teknik Uygulama
-- **Microsoft Foundry Modelleri Mimarisi**: gpt-4.1 + Key Vault + Container Apps deseni
-- **Güvenlik**: Yönetilen Kimlik hazır, sırlar Key Vault'ta
+- **Microsoft Foundry Models Mimarisi**: gpt-4.1 + Key Vault + Container Apps modeli
+- **Güvenlik**: Managed Identity kullanıma hazır, gizli bilgiler Key Vault'ta
 - **İzleme**: Application Insights entegrasyonu
-- **Maliyet Yönetimi**: Jeton takibi ve kullanım optimizasyonu
-- **Dağıtım**: Tam kurulum için tek bir `azd up` komutu
+- **Maliyet Yönetimi**: Belirteç takibi ve kullanım optimizasyonu
+- **Dağıtım**: Tek bir `azd up` komutla eksiksiz kurulum
 
 ### [v3.6.0] - 2025-11-19
 
-#### Önemli Güncelleme: Container Uygulama Dağıtım Örnekleri
-**Bu sürüm, Azure Developer CLI (AZD) kullanarak kapsamlı, üretime hazır container uygulama dağıtım örneklerini sunar; tam dokümantasyon ve öğrenme yoluna entegrasyon içerir.**
+#### Büyük Güncelleme: Container App Dağıtım Örnekleri
+**Bu sürüm, Azure Developer CLI kullanılarak kapsayıcı uygulama dağıtımına yönelik kapsamlı, üretime hazır örnekler sunuyor (AZD)ile, eksiksiz dokümantasyon ve öğrenme yoluna entegrasyonla birlikte.**
 
 #### Eklendi
-- **🚀 Container Uygulama Örnekleri**: `examples/container-app/` içinde yeni yerel örnekler:
-  - [Ana Rehber](examples/container-app/README.md): Container dağıtımlarının tam genel bakışı, hızlı başlangıç, üretim ve gelişmiş desenler
-  - [Basit Flask API](../../examples/container-app/simple-flask-api): Ölçek sıfıra, sağlık kontrolleri, izleme ve hata ayıklama içeren yeni başlayan dostu REST API
-  - [Mikroservis Mimarisi](../../examples/container-app/microservices): Üretime hazır çok servisli dağıtım (API Gateway, Ürün, Sipariş, Kullanıcı, Bildirim), asenkron mesajlaşma, Service Bus, Cosmos DB, Azure SQL, dağıtılmış izleme, mavi-yeşil/canary dağıtım
-- **En İyi Uygulamalar**: Container iş yükleri için güvenlik, izleme, maliyet optimizasyonu ve CI/CD rehberi
-- **Kod Örnekleri**: Tam `azure.yaml`, Bicep şablonları ve çok dilli servis uygulamaları (Python, Node.js, C#, Go)
-- **Test ve Sorun Giderme**: Uçtan uca test senaryoları, izleme komutları, sorun giderme rehberi
+- **🚀 Container App Örnekleri**: Şu konumda yeni yerel örnekler `examples/container-app/`:
+  - [Ana Kılavuz](examples/container-app/README.md): Kapsayıcı dağıtımlarına, hızlı başlangıca, üretime ve gelişmiş modellere ilişkin eksiksiz genel bakış
+  - [Basit Flask API'si](../../examples/container-app/simple-flask-api): Sıfıra ölçekleme, sağlık yoklamaları, izleme ve sorun giderme özelliklerine sahip, yeni başlayanlara uygun REST API
+  - [Mikro hizmet Mimarisi](../../examples/container-app/microservices): Üretime hazır çok hizmetli dağıtım (API Gateway, Product, Order, User, Notification), eşzamansız mesajlaşma, Service Bus, Cosmos DB, Azure SQL, dağıtık izleme, blue-green/canary dağıtımı
+- **En İyi Uygulamalar**: Güvenlik, izleme, maliyet optimizasyonu ve CI/Kapsayıcılı iş yükleri için CD rehberliği
+- **Kod Örnekleri**: Eksiksiz `azure.yaml`, Bicep şablonları ve çok dilli hizmet uygulamaları (Python, Node.js, C#, Go)
+- **Test ve Sorun Giderme**: Uçtan uca test senaryoları, izleme komutları, sorun giderme rehberliği
 
 #### Değiştirildi
-- **README.md**: Yeni container uygulama örneklerini "Yerel Örnekler - Container Uygulamaları" altında özellik olarak ekleyip linklendi
-- **examples/README.md**: Container uygulama örnekleri vurgulandı, karşılaştırma matrisi girdileri eklendi ve teknoloji/mimari referansları güncellendi
-- **Ders Ana Hatları ve Çalışma Kılavuzu**: İlgili bölümlerde yeni container uygulama örnekleri ve dağıtım desenleri referanslandı
+- **README.md**: Yeni container app örneklerini "Yerel Örnekler - Container Uygulamaları" bölümünde öne çıkaracak ve bağlantı verecek şekilde güncellendi
+- **examples/README.md**: Container app örneklerini öne çıkaracak, karşılaştırma matrisi girdileri ekleyecek ve teknoloji/mimarisi referanslarını güncelleyecek şekilde güncellendi
+- **Ders Planı ve Çalışma Kılavuzu**: İlgili bölümlerde yeni container app örneklerine ve dağıtım modellerine referans verecek şekilde güncellendi
 
 #### Doğrulandı
-- ✅ Tüm yeni örnekler `azd up` ile dağıtılabilir ve en iyi uygulamalara uyuyor
-- ✅ Dokümantasyon çapraz-bağlantıları ve gezinme güncellendi
-- ✅ Örnekler başlangıçtan ileri seviye senaryolara, üretim mikroservislerini de kapsıyor
+- ✅ Tüm yeni örnekler şu bileşenle dağıtılabilir `azd up` ve en iyi uygulamalara uygundur
+- ✅ Dokümantasyon içi çapraz bağlantılar ve gezinme güncellendi
+- ✅ Örnekler, üretim mikro hizmetleri de dâhil olmak üzere başlangıçtan ileri düzeye senaryoları kapsıyor
 
 #### Notlar
 - **Kapsam**: Yalnızca İngilizce dokümantasyon ve örnekler
-- **Sonraki Adımlar**: Gelecek sürümlerde ileri container desenleri ve CI/CD otomasyonu ile genişletilecek
+- **Sonraki Adımlar**: Gelecek sürümlerde ek gelişmiş container modelleri ve CI/CD otomasyonu eklenecek
 
 ### [v3.5.0] - 2025-11-19
 
-#### Ürün Yeniden Markalama: Microsoft Foundry
-**Bu sürüm, tüm İngilizce dokümantasyonda "Microsoft Foundry" ürün adının kapsamlı şekilde değiştirilmesini içerir ve Microsoft'un resmi yeniden markalama yansıtır.**
+#### Ürün Yeniden Markalandırması: Microsoft Foundry
+**Bu sürüm, Microsoft'un resmî yeniden markalandırmasını yansıtacak şekilde tüm İngilizce dokümantasyonda "Microsoft Foundry" ürün adından "Microsoft Foundry" ürün adına kapsamlı bir geçiş gerçekleştiriyor.**
 
 #### Değiştirildi
-- **🔄 Ürün Adı Güncellemesi**: "Microsoft Foundry" olarak tam yeniden markalama
-  - `docs/` klasöründeki tüm İngilizce doküman referansları güncellendi
-  - Klasör adı değiştirildi: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - Dosya adı değiştirildi: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Toplam: 7 dokümantasyon dosyasında 23 içerik referansı güncellendi
+- **🔄 Ürün Adı Güncellemesi**: "Microsoft Foundry" adından "Microsoft Foundry" adına eksiksiz yeniden markalandırma
+  - İngilizce dokümantasyondaki tüm referanslar güncellendi: `docs/` klasör
+  - Klasör yeniden adlandırıldı: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - Dosya yeniden adlandırıldı: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - 7 dokümantasyon dosyasındaki toplam 23 içerik referansı güncellendi
 
 - **📁 Klasör Yapısı Değişiklikleri**:
-  - `docs/ai-foundry/` klasörü `docs/microsoft-foundry/` olarak yeniden adlandırıldı
-  - Tüm çapraz referanslar yeni klasör yapısını yansıtacak şekilde güncellendi
-  - Tüm dokümantasyonda gezinme bağlantıları doğrulandı
+  - `docs/ai-foundry/` şununla değiştirildi: `docs/microsoft-foundry/`
+  - Yeni klasör yapısını yansıtacak şekilde tüm çapraz referanslar güncellendi
+  - Tüm dokümantasyondaki gezinme bağlantıları doğrulandı
 
 - **📄 Dosya Yeniden Adlandırmaları**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Tüm dahili bağlantılar yeni dosya adını gösterir şekilde güncellendi
+  - Yeni dosya adına referans verecek şekilde tüm iç bağlantılar güncellendi
 
 #### Güncellenen Dosyalar
 - **Bölüm Dokümantasyonu** (7 dosya):
   - `docs/microsoft-foundry/ai-model-deployment.md` - 3 gezinme bağlantısı güncellemesi
   - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 ürün adı referansı güncellendi
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Önceki güncellemelerle zaten Microsoft Foundry kullanıyor
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 güncelleme (genel bakış, topluluk geri bildirimi, dokümantasyon)
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Zaten Microsoft Foundry adını kullanıyordu (önceki güncellemelerden)
+  - `docs/microsoft-foundry/production-ai-practices.md` - 3 referans güncellendi (genel bakış, topluluk geri bildirimleri, dokümantasyon)
   - `docs/getting-started/azd-basics.md` - 4 çapraz referans bağlantısı güncellendi
   - `docs/getting-started/first-project.md` - 2 bölüm gezinme bağlantısı güncellendi
   - `docs/getting-started/installation.md` - 2 sonraki bölüm bağlantısı güncellendi
@@ -828,492 +860,490 @@ Eski klasörler, bölüm numaralı klasörlerle değiştirildi:
   - `docs/troubleshooting/debugging.md` - 1 gezinme bağlantısı güncellendi
 
 - **Ders Yapısı Dosyaları** (2 dosya):
-  - `README.md` - 17 referans güncellendi (ders genel bakışı, bölüm başlıkları, şablonlar bölümü, topluluk içgörüleri)
-  - `course-outline.md` - 14 referans güncellendi (genel bakış, öğrenme hedefleri, bölüm kaynakları)
+  - `README.md` - 17 referans güncellendi (ders genel bakışı, bölüm başlıkları, şablonlar bölümü, topluluk değerlendirmeleri)
+  - `course-outline.md` - 14 referans güncellendi (genel bakış, öğrenme hedefleri, ders kaynakları)
 
 #### Doğrulandı
-- ✅ İngilizce dokümanlarda kalan "ai-foundry" klasör yolu referansı sıfırlandı
-- ✅ İngilizce dokümanlarda kalan "Microsoft Foundry" ürün adı referansı sıfırlandı
-- ✅ Yeni klasör yapısıyla tüm gezinme bağlantıları işlevsel
-- ✅ Dosya ve klasör yeniden adlandırmaları başarıyla tamamlandı
-- ✅ Bölümler arası çapraz referanslar doğrulandı
+- ✅ İngilizce belgelerde "ai-foundry" klasör yoluna ilişkin referans kalmadı
+- ✅ İngilizce belgelerde "Microsoft Foundry" ürün adına ilişkin referans kalmadı
+- ✅ Yeni klasör yapısındaki tüm gezinme bağlantıları çalışıyor
+- ✅ Dosya ve klasörlerin yeniden adlandırılması başarıyla tamamlandı
+- ✅ Bölümler arasındaki çapraz referanslar doğrulandı
 
 #### Notlar
-- **Kapsam**: Yalnızca `docs/` klasöründeki İngilizce dokümantasyona uygulandı
-- **Çeviriler**: Bu sürümde çeviri klasörleri (`translations/`) güncellenmedi
-- **Atölye**: Atölye malzemeleri (`workshop/`) bu sürümde güncellenmedi
-- **Örnekler**: Örnek dosyalar hala eski isimlendirmeye referans verebilir (gelecek güncellemede ele alınacak)
-- **Dış Bağlantılar**: Harici URL'ler ve GitHub depo referansları değişmemiştir
+- **Kapsam**: Değişiklikler yalnızca şu klasördeki İngilizce dokümantasyona uygulandı: `docs/` klasör
+- **Çeviriler**: Çeviri klasörleri (`translations/`) bu sürümde güncellenmedi
+- **Atölye**: Atölye materyalleri (`workshop/`) bu sürümde güncellenmedi
+- **Örnekler**: Örnek dosyalar hâlâ eski adlandırmaya referans veriyor olabilir (gelecek bir güncellemede ele alınacak)
+- **Harici Bağlantılar**: Harici URL'ler ve GitHub deposu referansları değiştirilmedi
 
-#### Katkıda Bulunanlar İçin Geçiş Rehberi
-Lokal dallarınız veya eski yapıya referans veren dokümantasyon varsa:
+#### Katkıda Bulunanlar için Geçiş Kılavuzu
+Eski yapıya referans veren yerel dallarınız veya dokümantasyonunuz varsa:
 1. Klasör referanslarını güncelleyin: `docs/ai-foundry/` → `docs/microsoft-foundry/`
 2. Dosya referanslarını güncelleyin: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
 3. Ürün adını değiştirin: "Microsoft Foundry" → "Microsoft Foundry"
-4. Tüm dahili dokümantasyon bağlantılarının hala çalıştığını doğrulayın
+4. Tüm dahili dokümantasyon bağlantılarının hâlâ çalıştığını doğrulayın
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Altyapı Önizleme ve Doğrulama Geliştirmeleri
-**Bu sürüm, yeni Azure Developer CLI önizleme özelliği için kapsamlı destek sunar ve atölye kullanıcı deneyimini geliştirir.**
+#### Altyapı Önizlemesi ve Doğrulama İyileştirmeleri
+**Bu sürüm, yeni Azure Developer CLI önizleme özelliği için kapsamlı destek sunuyor ve atölye kullanıcılarının deneyimini geliştiriyor.**
 
 #### Eklendi
-- **🧪 azd provision --preview Özellik Dokümantasyonu**: Yeni altyapı önizleme yeteneğinin kapsamlı açıklaması
-  - Cheat sheet'te komut referansı ve kullanım örnekleri
-  - Sağlama rehberinde kullanım senaryoları ve faydalı detaylı entegrasyon
-  - Daha güvenli dağıtım için ön kontrol entegrasyonu
-  - Güvenlik odaklı dağıtım uygulamaları ile başlayan kullanım kılavuzu güncellemeleri
-- **🚧 Atölye Durum Çubuğu**: Atölye geliştirme durumunu gösteren profesyonel HTML çubuğu
-  - Kullanıcı iletişimi için gradyan tasarım ve yapım göstergeleri
+- **🧪 azd provision --preview Özellik Dokümantasyonu**: Yeni altyapı önizleme özelliğinin kapsamlı açıklaması
+  - Kısa başvuru kılavuzunda komut referansı ve kullanım örnekleri
+  - Kullanım senaryoları ve faydalarıyla sağlama kılavuzunda ayrıntılı entegrasyon
+  - Daha güvenli dağıtım doğrulaması için dağıtım öncesi kontrol entegrasyonu
+  - Güvenliği önceleyen dağıtım uygulamalarıyla başlangıç kılavuzu güncellemeleri
+- **🚧 Atölye Durum Bandı**: Atölye geliştirme durumunu belirten profesyonel HTML bandı
+  - Kullanıcılarla açık iletişim için inşaat göstergelerine sahip gradyan tasarımı
   - Şeffaflık için son güncelleme zaman damgası
-  - Tüm cihaz türlerine uygun mobil uyumlu tasarım
+  - Her tür cihaz için mobil uyumlu tasarım
 
 #### Geliştirildi
-- **Altyapı Güvenliği**: Dağıtım dokümantasyonunda önizleme fonksiyonu entegre edildi
-- **Ön Dağıtım Doğrulaması**: Otomatikleştirilmiş betiklere altyapı önizleme testleri eklendi
-- **Geliştirici İş Akışı**: Komut dizileri önizleme içererek en iyi uygulama haline getirildi
-- **Atölye Deneyimi**: Kullanıcılara içerik geliştirme durumu açıkça bildiriliyor
+- **Altyapı Güvenliği**: Önizleme işlevi dağıtım dokümantasyonunun tamamına entegre edildi
+- **Dağıtım Öncesi Doğrulama**: Otomatik betiklere artık altyapı önizleme testi de dâhil
+- **Geliştirici İş Akışı**: En iyi uygulama olarak önizlemeyi içerecek şekilde komut dizileri güncellendi
+- **Atölye Deneyimi**: İçeriğin geliştirilme durumuyla ilgili beklentiler kullanıcılara açıkça bildirildi
 
 #### Değiştirildi
-- **Dağıtım En İyi Uygulamaları**: Önizleme-öncelikli iş akışı tavsiye edilen yöntem haline geldi
-- **Dokümantasyon Akışı**: Altyapı doğrulaması öğrenme sürecinde daha öncelik kazandı
-- **Atölye Sunumu**: Profesyonel durum bildirimiyle net geliştirme zaman çizelgesi
+- **Dağıtım En İyi Uygulamaları**: Önce önizleme yaklaşımı artık önerilen yöntem
+- **Dokümantasyon Akışı**: Altyapı doğrulaması öğrenme sürecinin daha erken aşamasına taşındı
+- **Atölye Sunumu**: Açık geliştirme takvimiyle profesyonel durum iletişimi
 
 #### İyileştirildi
-- **Güvenlik Odağı**: Altyapı değişiklikleri dağıtımdan önce doğrulanabilir oldu
-- **Takım İşbirliği**: Önizleme sonuçları inceleme ve onay için paylaşılabilir
-- **Maliyet Bilinçliliği**: Sağlama öncesi kaynak maliyetlerinin daha iyi anlaşılması
-- **Risk Azaltma**: Önceden doğrulama ile dağıtım hataları azaldı
+- **Güvenliği Önceleyen Yaklaşım**: Altyapı değişiklikleri artık dağıtımdan önce doğrulanabiliyor
+- **Ekip İş Birliği**: Önizleme sonuçları inceleme ve onay için paylaşılabiliyor
+- **Maliyet Farkındalığı**: Sağlama öncesinde kaynak maliyetleri daha iyi anlaşılabiliyor
+- **Risk Azaltma**: Önceden doğrulama sayesinde dağıtım hataları azaltıldı
 
 #### Teknik Uygulama
-- **Çoklu Doküman Entegrasyonu**: Önizleme özelliği 4 önemli dosyada dökümante edildi
-- **Komut Desenleri**: Tüm dokümantasyonda tutarlı sözdizimi ve örnekler
-- **En İyi Uygulama Entegrasyonu**: Doğrulama iş akışları ve betiklere önizleme dahil edildi
-- **Görsel Göstergeler**: Keşfedilebilirlik için yeni özellik işaretleri açıkça belirtildi
+- **Çoklu Doküman Entegrasyonu**: Önizleme özelliği 4 temel dosyada belgelendi
+- **Komut Kalıpları**: Dokümantasyon genelinde tutarlı sözdizimi ve örnekler
+- **En İyi Uygulama Entegrasyonu**: Önizleme, doğrulama iş akışlarına ve betiklere eklendi
+- **Görsel Göstergeler**: Kolayca fark edilebilmesi için YENİ özellik işaretleri belirginleştirildi
 
 #### Atölye Altyapısı
-- **Durum İletişimi**: Gradyan stilinde profesyonel HTML çubuğu
-- **Kullanıcı Deneyimi**: Geliştirme durumu karışıklığını önler
-- **Profesyonel Sunum**: Depo güvenilirliği korunurken beklentiler belirlenir
-- **Zaman Çizelgesi Şeffaflığı**: Ekim 2025 son güncelleme zaman damgası ile hesap verebilirlik
+- **Durum İletişimi**: Gradyan biçimlendirmeli profesyonel HTML bandı
+- **Kullanıcı Deneyimi**: Geliştirme durumu açıkça belirtilerek kafa karışıklığı önleniyor
+- **Profesyonel Sunum**: Beklentileri belirlerken deponun güvenilirliğini koruyor
+- **Zaman Çizelgesi Şeffaflığı**: Hesap verebilirlik için Ekim 2025 son güncelleme zaman damgası
 
 ### [v3.3.0] - 2025-09-24
 
 #### Geliştirilmiş Atölye Materyalleri ve Etkileşimli Öğrenme Deneyimi
-**Bu sürüm, tarayıcı tabanlı etkileşimli rehberler ve yapılandırılmış öğrenme yollarıyla kapsamlı atölye materyalleri sunmaktadır.**
+**Bu sürüm, tarayıcı tabanlı etkileşimli kılavuzlar ve yapılandırılmış öğrenme yolları içeren kapsamlı atölye materyalleri sunuyor.**
 
 #### Eklendi
-- **🎥 Etkileşimli Atölye Rehberi**: MkDocs önizleme yeteneği ile tarayıcı tabanlı atölye deneyimi
-- **📝 Yapılandırılmış Atölye Talimatları**: Keşiften özelleştirmeye 7 adımlı rehberli öğrenme yolu
-  - 0-Giriş: Atölye genel bakışı ve kurulum
-  - 1-AI-Şablonu-Seçimi: Şablon keşfi ve seçim süreci
-  - 2-AI-Şablonu-Doğrulama: Dağıtım ve doğrulama prosedürleri
-  - 3-AI-Şablonu-Parçalara-Ayrıştırma: Şablon mimarisini anlama
-  - 4-AI-Şablonu-Yapılandırma: Konfigürasyon ve özelleştirme
-  - 5-AI-Şablonu-Özelleştirme: İleri düzey değişiklikler ve yinelemeler
-  - 6-Altyapıyı-Kaldırma: Temizlik ve kaynak yönetimi
-  - 7-Sonuçlandırma: Özet ve sonraki adımlar
-- **🛠️ Atölye Araçları**: Geliştirilmiş öğrenme deneyimi için Material temalı MkDocs yapılandırması
-- **🎯 Uygulamalı Öğrenme Yolu**: 3 adımlı metodoloji (Keşif → Dağıtım → Özelleştirme)
+- **🎥 Etkileşimli Atölye Kılavuzu**: MkDocs önizleme özelliğine sahip, tarayıcı tabanlı atölye deneyimi
+- **📝 Yapılandırılmış Atölye Talimatları**: Keşiften özelleştirmeye uzanan 7 adımlı rehberli öğrenme yolu
+  - 0-Introduction: Atölyeye genel bakış ve kurulum
+  - 1-Select-AI-Template: Şablon keşfi ve seçim süreci
+  - 2-Validate-AI-Template: Dağıtım ve doğrulama prosedürleri
+  - 3-Deconstruct-AI-Template: Şablon mimarisini anlama
+  - 4-Configure-AI-Template: Yapılandırma ve özelleştirme
+  - 5-Customize-AI-Template: Gelişmiş değişiklikler ve yinelemeler
+  - 6-Teardown-Infrastructure: Temizleme ve kaynak yönetimi
+  - 7-Wrap-up: Özet ve sonraki adımlar
+- **🛠Atölye Araçları**: Gelişmiş öğrenme deneyimi için Material temalı MkDocs yapılandırması
+- **🎯 Uygulamalı Öğrenme Yolu**: 3 adımlı yöntem (Keşif → Dağıtım → Özelleştirme)
 - **📱 GitHub Codespaces Entegrasyonu**: Sorunsuz geliştirme ortamı kurulumu
 
 #### Geliştirildi
-- **AI Atölye Laboratuvarı**: 2-3 saatlik yapılandırılmış kapsamlı öğrenme deneyimi eklendi
-- **Atölye Dokümantasyonu**: Gezinti ve görsel destek içeren profesyonel sunum
-- **Öğrenme İlerlemesi**: Şablon seçiminden üretim dağıtımına açık adım adım rehberlik
-- **Geliştirici Deneyimi**: Entegre araçlar ile geliştirme iş akışları kolaylaştırıldı
+- **Yapay Zekâ Atölyesi Laboratuvarı**: Kapsamlı, yapılandırılmış 2-3 saatlik öğrenme deneyimiyle genişletildi
+- **Atölye Dokümantasyonu**: Gezinme ve görsel yardımcılarla profesyonel sunum
+- **Öğrenme Süreci**: Şablon seçiminden üretim dağıtımına kadar açık, adım adım yönlendirme
+- **Geliştirici Deneyimi**: Daha verimli geliştirme iş akışları için entegre araçlar
 
 #### İyileştirildi
-- **Erişilebilirlik**: Arama, kopyalama özelliği ve tema değiştirme için tarayıcı arabirimi
-- **Kendi Hızında Öğrenme**: Farklı öğrenme hızlarına uygun esnek atölye yapısı
-- **Pratik Uygulama**: Gerçek dünya AI şablon dağıtım senaryoları
-- **Topluluk Entegrasyonu**: Atölye desteği ve işbirliği için Discord entegrasyonu
+- **Erişilebilirlik**: Arama, kopyalama işlevi ve tema geçişi sunan tarayıcı tabanlı arayüz
+- **Kendi Hızında Öğrenme**: Farklı öğrenme hızlarına uyum sağlayan esnek atölye yapısı
+- **Uygulamalı Deneyim**: Gerçek dünyadaki yapay zekâ şablonu dağıtım senaryoları
+- **Topluluk Entegrasyonu**: Atölye desteği ve iş birliği için Discord entegrasyonu
 
 #### Atölye Özellikleri
-- **Yerleşik Arama**: Hızlı anahtar kelime ve ders keşfi
-- **Kod Bloklarını Kopyalama**: Tüm kod örneklerinde üstüne gelince kopyalama işlevi
-- **Tema Değiştirici**: Farklı tercihler için koyu/açık mod desteği
-- **Görsel Materyaller**: Anlayışı artıran ekran görüntüleri ve diyagramlar
+- **Dahili Arama**: Anahtar kelimeleri ve dersleri hızla bulma
+- **Kod Bloklarını Kopyalama**: Tüm kod örnekleri için üzerine gelerek kopyalama işlevi
+- **Tema Geçişi**: Koyu/farklı tercihler için açık mod desteği
+- **Görsel Materyaller**: Anlamayı kolaylaştıran ekran görüntüleri ve diyagramlar
 - **Yardım Entegrasyonu**: Topluluk desteği için doğrudan Discord erişimi
 
 ### [v3.2.0] - 2025-09-17
 
-#### Önemli Gezinme Yeniden Yapılandırması ve Bölüm Tabanlı Öğrenme Sistemi
-**Bu sürüm, tüm depoda geliştirilmiş gezinme ile kapsamlı bölüm tabanlı öğrenme yapısını tanıtmaktadır.**
+#### Kapsamlı Gezinme Yeniden Yapılandırması ve Bölüm Tabanlı Öğrenme Sistemi
+**Bu sürüm, deponun tamamında gelişmiş gezinme özellikleriyle kapsamlı, bölüm tabanlı bir öğrenme yapısı sunuyor.**
 
 #### Eklendi
-- **📚 Bölüm Tabanlı Öğrenme Sistemi**: Tüm kurs 8 ilerlemeli öğrenme bölümüne yeniden yapılandırıldı
-  - Bölüm 1: Temel ve Hızlı Başlangıç (⭐ - 30-45 dakika)
-  - Bölüm 2: AI-Öncelikli Geliştirme (⭐⭐ - 1-2 saat)
-  - Bölüm 3: Konfigürasyon ve Kimlik Doğrulama (⭐⭐ - 45-60 dakika)
-  - Bölüm 4: Kod Olarak Altyapı ve Dağıtım (⭐⭐⭐ - 1-1.5 saat)
-  - Bölüm 5: Çok Ajanlı AI Çözümleri (⭐⭐⭐⭐ - 2-3 saat)
-  - Bölüm 6: Ön Dağıtım Doğrulama ve Planlama (⭐⭐ - 1 saat)
-  - Bölüm 7: Sorun Giderme ve Hata Ayıklama (⭐⭐ - 1-1.5 saat)
-  - Bölüm 8: Üretim ve Kurumsal Desenler (⭐⭐⭐⭐ - 2-3 saat)
-- **📚 Kapsamlı Gezinme Sistemi**: Tüm dokümantasyonda tutarlı gezinme başlıkları ve altbilgiler
-- **🎯 İlerleme Takibi**: Kurs tamamlama kontrol listesi ve öğrenme doğrulama sistemi
-- **🗺️ Öğrenme Yolu Rehberi**: Farklı deneyim seviyeleri ve hedefler için net giriş noktaları
-- **🔗 Çapraz Referans Gezinme**: İlgili bölümler ve önkoşullar açıkça bağlandı
+- **📚 Bölüm Tabanlı Öğrenme Sistemi**: Tüm ders, aşamalı 8 öğrenme bölümüne göre yeniden yapılandırıldı
+  - Bölüm 1: Temeller ve Hızlı Başlangıç (⭐ - 30-45 dakika)
+  - Bölüm 2: Yapay Zekâ Öncelikli Geliştirme (⭐⭐ - 1-2 saat)
+  - Bölüm 3: Yapılandırma ve Kimlik Doğrulama (⭐⭐ - 45-60 dakika)
+  - Bölüm 4: Kod Olarak Altyapı ve Dağıtım (⭐⭐⭐ - 1-1,5 saat)
+  - Bölüm 5: Çoklu Aracılı Yapay Zekâ Çözümleri (⭐⭐⭐⭐ - 2-3 saat)
+  - Bölüm 6: Dağıtım Öncesi Doğrulama ve Planlama (⭐⭐ - 1 saat)
+  - Bölüm 7: Sorun Giderme ve Hata Ayıklama (⭐⭐ - 1-1,5 saat)
+  - Bölüm 8: Üretim ve Kurumsal Modeller (⭐⭐⭐⭐ - 2-3 saat)
+- **📚 Kapsamlı Gezinme Sistemi**: Tüm dokümantasyonda tutarlı gezinme üstbilgileri ve altbilgileri
+- **🎯 İlerleme Takibi**: Ders tamamlama kontrol listesi ve öğrenme doğrulama sistemi
+- **🗺Öğrenme Yolu Rehberliği**: Farklı deneyim düzeyleri ve hedefler için açık başlangıç noktaları
+- **🔗 Çapraz Referans Gezinmesi**: İlgili bölümlere ve ön koşullara açık bağlantılar
 
 #### Geliştirildi
-- **README Yapısı**: Bölüm tabanlı organizasyon ile yapılandırılmış öğrenme platformuna dönüştürüldü
-- **Dokümantasyon Gezinme**: Her sayfada artık bölüm bağlamı ve ilerleme rehberi mevcut
-- **Şablon Organizasyonu**: Örnekler ve şablonlar ilgili öğrenme bölümlerine haritalandı
+- **README Yapısı**: Bölüm tabanlı düzenlemeyle yapılandırılmış bir öğrenme platformuna dönüştürüldü
+- **Dokümantasyonda Gezinme**: Her sayfada artık bölüm bağlamı ve ilerleme rehberliği bulunuyor
+- **Şablon Düzenlemesi**: Örnekler ve şablonlar uygun öğrenme bölümleriyle eşleştirildi
+- **Kaynak Entegrasyonu**: Kısa başvuru kılavuzları, SSS'ler ve çalışma kılavuzları ilgili bölümlere bağlandı
+- **Atölye Entegrasyonu**: Uygulamalı laboratuvarlar birden fazla bölümün öğrenme hedefiyle eşleştirildi
 
-- **Kaynak Entegrasyonu**: İlgili bölümlerle bağlantılı hile sayfaları, SSS ve çalışma kılavuzları
-- **Atölye Entegrasyonu**: Birden fazla bölüm öğrenme hedefiyle eşlenen uygulamalı laboratuvarlar
+#### Değiştirildi
+- **Öğrenme İlerleyişi**: Doğrusal dokümantasyondan esnek, bölüm tabanlı öğrenmeye geçildi
+- **Yapılandırmanın Konumu**: Daha iyi bir öğrenme akışı için yapılandırma kılavuzu 3. Bölüme taşındı
+- **Yapay Zekâ İçeriği Entegrasyonu**: Öğrenme süreci boyunca yapay zekâya özgü içerik daha iyi entegre edildi
+- **Üretim İçeriği**: Kurumsal kullanıcılar için gelişmiş kalıplar 8. Bölümde bir araya getirildi
 
-#### Değiştirilenler
-- **Öğrenme İlerlemesi**: Doğrusal dokümantasyondan esnek bölüm tabanlı öğrenmeye geçiş
-- **Yapılandırma Konumu**: Daha iyi öğrenme akışı için yapılandırma kılavuzu 3. Bölüm olarak yeniden konumlandırıldı
-- **Yapay Zeka İçerik Entegrasyonu**: Öğrenme yolculuğu boyunca AI'ya özel içeriğin daha iyi entegrasyonu
-- **Üretim İçeriği**: Kurumsal öğrenenler için gelişmiş kalıplar 8. Bölümde konsolide edildi
-
-#### İyileştirilenler
-- **Kullanıcı Deneyimi**: Net gezinme izleri ve bölüm ilerleme göstergeleri
-- **Erişilebilirlik**: Kolay kurs gezintisi için tutarlı gezinme kalıpları
-- **Profesyonel Sunum**: Akademik ve kurumsal eğitimler için üniversite tarzı kurs yapısı
-- **Öğrenme Verimliliği**: Geliştirilmiş organizasyon ile ilgili içeriğe ulaşma süresinin azaltılması
+#### İyileştirmeler
+- **Kullanıcı Deneyimi**: Net gezinme kırıntıları ve bölüm ilerleme göstergeleri
+- **Erişilebilirlik**: Kursta daha kolay gezinme için tutarlı gezinme kalıpları
+- **Profesyonel Sunum**: Akademik ve kurumsal eğitim için uygun üniversite tarzı kurs yapısı
+- **Öğrenme Verimliliği**: Geliştirilmiş düzen sayesinde ilgili içeriği bulma süresi kısaldı
 
 #### Teknik Uygulama
-- **Geçiş Başlıkları**: 40'tan fazla dokümantasyon dosyasında standartlaştırılmış bölüm gezintisi
+- **Gezinme Başlıkları**: 40'tan fazla dokümantasyon dosyasında standartlaştırılmış bölüm gezinmesi
 - **Altbilgi Gezinmesi**: Tutarlı ilerleme yönlendirmesi ve bölüm tamamlama göstergeleri
-- **Çapraz Bağlantılama**: İlgili kavramları bağlayan kapsamlı dahili bağlantı sistemi
-- **Bölüm Eşleştirmesi**: Şablonlar ve örnekler öğrenme hedefleriyle net şekilde ilişkilendirildi
+- **Çapraz Bağlantılar**: İlgili kavramları birbirine bağlayan kapsamlı dahili bağlantı sistemi
+- **Bölüm Eşlemesi**: Şablonlar ve örnekler, öğrenme hedefleriyle açıkça ilişkilendirildi
 
-#### Çalışma Kılavuzu Geliştirmesi
-- **📚 Kapsamlı Öğrenme Hedefleri**: 8 bölümlü sisteme uyumlu şekilde yeniden yapılandırılmış çalışma kılavuzu
-- **🎯 Bölüm Bazlı Değerlendirme**: Her bölümde özel öğrenme hedefleri ve uygulamalı egzersizler
-- **📋 İlerleme Takibi**: Ölçülebilir sonuçlar ve tamamlanma kontrol listeleri içeren haftalık öğrenme programı
-- **❓ Değerlendirme Soruları**: Her bölüm için profesyonel sonuçlara dayalı bilgi doğrulama soruları
-- **🛠️ Uygulamalı Egzersizler**: Gerçek dağıtım senaryoları ve sorun giderme ile uygulamalı aktiviteler
-- **📊 Beceri İlerlemesi**: Temel kavramlardan kurumsal kalıplara net ilerleme ve kariyer gelişimine odaklanma
-- **🎓 Sertifikasyon Çerçevesi**: Profesyonel gelişim çıktıları ve topluluk tanınma sistemi
-- **⏱️ Zaman Çizelgesi Yönetimi**: Kilometre taşı doğrulamalı yapılandırılmış 10 haftalık öğrenme planı
+#### Çalışma Kılavuzundaki İyileştirmeler
+- **📚 Kapsamlı Öğrenme Hedefleri**: Çalışma kılavuzu, 8 bölümlü sistemle uyumlu olacak şekilde yeniden yapılandırıldı
+- **🎯 Bölüm Tabanlı Değerlendirme**: Her bölümde belirli öğrenme hedefleri ve uygulamalı alıştırmalar bulunur
+- **📋 İlerleme Takibi**: Ölçülebilir sonuçlar ve tamamlama kontrol listeleri içeren haftalık öğrenme programı
+- **❓ Değerlendirme Soruları**: Profesyonel sonuçlara yönelik, her bölüm için bilgi doğrulama soruları
+- **🛠️ Uygulamalı Alıştırmalar**: Gerçek dağıtım senaryoları ve sorun giderme içeren uygulamalı etkinlikler
+- **📊 Beceri İlerlemesi**: Kariyer gelişimine odaklanarak temel kavramlardan kurumsal kalıplara doğru net ilerleme
+- **🎓 Sertifikasyon Çerçevesi**: Mesleki gelişim çıktıları ve topluluk tarafından tanınma sistemi
+- **⏱️ Zaman Çizelgesi Yönetimi**: Kilometre taşı doğrulaması içeren yapılandırılmış 10 haftalık öğrenme planı
 
 ### [v3.1.0] - 2025-09-17
 
-#### Geliştirilmiş Çoklu Ajan AI Çözümleri
-**Bu sürüm, çoklu ajan perakende çözümünü daha iyi ajan adlandırması ve geliştirilmiş dokümantasyon ile iyileştirir.**
+#### Geliştirilmiş Çoklu Aracılı Yapay Zekâ Çözümleri
+**Bu sürüm, daha iyi aracı adlandırması ve geliştirilmiş dokümantasyonla çoklu aracılı perakende çözümünü iyileştiriyor.**
 
-#### Değiştirilenler
-- **Çoklu Ajan Terminolojisi**: Daha net anlaşılması için perakende çoklu ajan çözümünde "Cora ajanı" yerine "Müşteri ajanı" kullanıldı
-- **Ajan Mimarisi**: Tüm dokümantasyon, ARM şablonları ve kod örnekleri tutarlı "Müşteri ajanı" adlandırması kullanacak şekilde güncellendi
-- **Yapılandırma Örnekleri**: Güncellenmiş adlandırma kurallarıyla ajanın yapılandırma kalıpları modernize edildi
-- **Dokümantasyon Tutarlılığı**: Tüm referansların profesyonel ve açıklayıcı ajan isimleri kullandığından emin olundu
+#### Değiştirildi
+- **Çoklu Aracı Terminolojisi**: Daha anlaşılır olması için perakende çoklu aracılı çözümünün tamamında "Cora agent" yerine "Customer agent" kullanıldı
+- **Aracı Mimarisi**: Tutarlı "Customer agent" adlandırması kullanılması için tüm dokümantasyon, ARM şablonları ve kod örnekleri güncellendi
+- **Yapılandırma Örnekleri**: Güncel adlandırma kurallarıyla aracı yapılandırma kalıpları yenilendi
+- **Dokümantasyon Tutarlılığı**: Tüm başvurularda profesyonel ve açıklayıcı aracı adlarının kullanılması sağlandı
 
-#### Geliştirilenler
-- **ARM Şablon Paketi**: Customer agent referanslarıyla güncellenmiş retail-multiagent-arm-template
-- **Mimari Diyagramlar**: Güncellenmiş ajan adlandırması ile yenilenmiş Mermaid diyagramları
-- **Kod Örnekleri**: Python sınıfları ve uygulama örnekleri artık CustomerAgent adlandırmasını kullanıyor
-- **Ortam Değişkenleri**: Tüm dağıtım betikleri CUSTOMER_AGENT_NAME konvansiyonlarını kullanacak şekilde güncellendi
+#### Geliştirildi
+- **ARM Şablon Paketi**: retail-multiagent-arm-template, Customer agent başvurularıyla güncellendi
+- **Mimari Diyagramlar**: Mermaid diyagramları güncel aracı adlandırmasıyla yenilendi
+- **Kod Örnekleri**: Python sınıfları ve uygulama örneklerinde artık CustomerAgent adlandırması kullanılıyor
+- **Ortam Değişkenleri**: Tüm dağıtım betikleri, aşağıdakileri kullanacak şekilde güncellendi: CUSTOMER_AGENT_NAME kuralları
 
-#### İyileştirilenler
-- **Geliştirici Deneyimi**: Dokümantasyonda daha net ajan rolleri ve sorumlulukları
-- **Üretime Hazırlık**: Kurumsal adlandırma standartlarıyla daha iyi uyum
-- **Öğrenme Materyalleri**: Eğitim amaçlı daha sezgisel ajan adlandırması
-- **Şablon Kullanılabilirliği**: Ajan işlevleri ve dağıtım kalıplarının anlaşılmasının basitleştirilmesi
+#### İyileştirildi
+- **Geliştirici Deneyimi**: Dokümantasyonda aracıların rolleri ve sorumlulukları daha açık hale getirildi
+- **Üretime Hazır Olma**: Kurumsal adlandırma kurallarıyla daha iyi uyum
+- **Öğrenme Materyalleri**: Eğitim amacıyla daha sezgisel aracı adlandırması
+- **Şablon Kullanılabilirliği**: Aracı işlevleri ve dağıtım kalıpları daha kolay anlaşılır hale getirildi
 
-#### Teknik Detaylar
-- CustomerAgent referanslarıyla güncellenmiş Mermaid mimari diyagramları
-- Python örneklerinde CoraAgent sınıf adları CustomerAgent ile değiştirildi
-- ARM şablonu JSON yapılandırmaları "customer" ajan türünü kullanacak şekilde değiştirildi
-- Ortam değişkenleri CORA_AGENT_*'den CUSTOMER_AGENT_* kalıplarına güncellendi
-- Tüm dağıtım komutları ve konteyner yapılandırmaları yenilendi
+#### Teknik Ayrıntılar
+- CustomerAgent başvurularıyla Mermaid mimari diyagramları güncellendi
+- Python örneklerinde CoraAgent sınıf adları CustomerAgent olarak değiştirildi
+- ARM şablonu JSON yapılandırmaları, "customer" aracı türünü kullanacak şekilde değiştirildi
+- Ortam değişkenleri CORA'dan_AGENT_* değerine, CUSTOMER_AGENT_* kalıplarıyla güncellendi
+- Tüm dağıtım komutları ve kapsayıcı yapılandırmaları yenilendi
 
 ### [v3.0.0] - 2025-09-12
 
-#### Büyük Değişiklikler - AI Geliştirici Odaklı ve Microsoft Foundry Entegrasyonu
-**Bu sürüm, depoyu kapsamlı AI odaklı öğrenme kaynağına dönüştürür ve Microsoft Foundry entegrasyonunu içerir.**
+#### Önemli Değişiklikler - Yapay Zekâ Geliştiricilerine Odaklanma ve Microsoft Foundry Entegrasyonu
+**Bu sürüm, Microsoft Foundry entegrasyonuyla depoyu kapsamlı, yapay zekâ odaklı bir öğrenme kaynağına dönüştürüyor.**
 
-#### Eklenenler
-- **🤖 AI-Öncelikli Öğrenme Yolu**: AI geliştiricileri ve mühendislerine öncelik veren tam yeniden yapılandırma
-- **Microsoft Foundry Entegrasyon Kılavuzu**: AZD ile Microsoft Foundry hizmetlerini bağlama için kapsamlı dokümantasyon
-- **AI Model Dağıtım Kalıpları**: Model seçimi, yapılandırma ve üretim dağıtım stratejilerini içeren ayrıntılı rehber
-- **AI Atölye Labı**: AI uygulamalarını AZD'ye dağıtılabilir çözümlere dönüştürmek için 2-3 saatlik uygulamalı atölye
-- **Üretim AI En İyi Uygulamaları**: AI iş yüklerini ölçeklendirme, izleme ve güvence altına alma için kurumsal hazır kalıplar
-- **AI'ya Özel Sorun Giderme Kılavuzu**: Microsoft Foundry Modelleri, Bilişsel Hizmetler ve AI dağıtım sorunları için kapsamlı sorun giderme
-- **AI Şablon Galerisi**: Karmaşıklık dereceleriyle Microsoft Foundry şablonlarından seçkiler
-- **Atölye Materyalleri**: Uygulamalı laboratuvarlar ve referans materyalleri içeren tam atölye yapısı
+#### Eklendi
+- **🤖 Yapay Zekâ Öncelikli Öğrenme Yolu**: Yapay zekâ geliştiricilerine ve mühendislere öncelik verecek şekilde tamamen yeniden yapılandırıldı
+- **Microsoft Foundry Entegrasyon Kılavuzu**: AZD'yi Microsoft Foundry hizmetlerine bağlamaya yönelik kapsamlı dokümantasyon
+- **Yapay Zekâ Modeli Dağıtım Kalıpları**: Model seçimi, yapılandırma ve üretim dağıtım stratejilerini kapsayan ayrıntılı kılavuz
+- **Yapay Zekâ Atölyesi Laboratuvarı**: Yapay zekâ uygulamalarını AZD ile dağıtılabilir çözümlere dönüştürmeye yönelik 2-3 saatlik uygulamalı atölye
+- **Üretimde Yapay Zekâ için En İyi Uygulamalar**: Yapay zekâ iş yüklerini ölçeklendirme, izleme ve güvenli hale getirmeye yönelik kurumsal kullanıma hazır kalıplar
+- **Yapay Zekâya Özgü Sorun Giderme Kılavuzu**: Microsoft Foundry Modelleri, Cognitive Services ve yapay zekâ dağıtım sorunları için kapsamlı sorun giderme
+- **Yapay Zekâ Şablon Galerisi**: Karmaşıklık derecelendirmeleriyle öne çıkan Microsoft Foundry şablonları koleksiyonu
+- **Atölye Materyalleri**: Uygulamalı laboratuvarlar ve başvuru materyalleri içeren eksiksiz atölye yapısı
 
-#### Geliştirilenler
-- **README Yapısı**: Microsoft Foundry Discord'dan %45 topluluk ilgisi verisi ile AI geliştirici odaklı
-- **Öğrenme Yolları**: Öğrenciler ve DevOps mühendisleri için geleneksel yollarla paralel yürüyen özel AI geliştirici yolculuğu
-- **Şablon Önerileri**: azure-search-openai-demo, contoso-chat ve openai-chat-app-quickstart gibi öne çıkan AI şablonları
-- **Topluluk Entegrasyonu**: AI'ya özel kanallar ve tartışmalarla geliştirilmiş Discord topluluk desteği
+#### Geliştirildi
+- **README Yapısı**: Microsoft Foundry Discord topluluğundan alınan %45 topluluk ilgisi verisiyle yapay zekâ geliştiricilerine odaklandı
+- **Öğrenme Yolları**: Öğrenciler ve DevOps mühendisleri için geleneksel yolların yanı sıra yapay zekâ geliştiricilerine özel öğrenme yolculuğu
+- **Şablon Önerileri**: azure-search-openai-demo, contoso-chat ve openai-chat-app-quickstart dahil öne çıkan yapay zekâ şablonları
+- **Topluluk Entegrasyonu**: Yapay zekâya özel kanallar ve tartışmalarla geliştirilmiş Discord topluluk desteği
 
-#### Güvenlik ve Üretim Odaklılık
-- **Yönetilen Kimlik Kalıpları**: AI'ya özgü kimlik doğrulama ve güvenlik yapılandırmaları
-- **Maliyet Optimizasyonu**: AI iş yükleri için token kullanımı takibi ve bütçe kontrolleri
-- **Çok Bölgeli Dağıtım**: Küresel AI uygulama dağıtım stratejileri
-- **Performans İzleme**: AI'ya özgü metrikler ve Application Insights entegrasyonu
+#### Güvenlik ve Üretim Odağı
+- **Yönetilen Kimlik Kalıpları**: Yapay zekâya özgü kimlik doğrulama ve güvenlik yapılandırmaları
+- **Maliyet Optimizasyonu**: Yapay zekâ iş yükleri için belirteç kullanım takibi ve bütçe denetimleri
+- **Çok Bölgeli Dağıtım**: Yapay zekâ uygulamalarını küresel ölçekte dağıtma stratejileri
+- **Performans İzleme**: Yapay zekâya özgü ölçümler ve Application Insights entegrasyonu
 
 #### Dokümantasyon Kalitesi
-- **Doğrusal Kurs Yapısı**: Başlangıçtan ileri düzey AI dağıtım kalıplarına mantıklı ilerleme
-- **Doğrulanmış URL'ler**: Tüm dış depo bağlantıları doğrulanmış ve erişilebilir
-- **Tam Referans**: Tüm dahili dokümantasyon bağlantıları doğrulanmış ve işlevsel
-- **Üretime Hazır**: Gerçek dünya örnekleriyle kurumsal dağıtım kalıpları
+- **Doğrusal Kurs Yapısı**: Yeni başlayanlardan gelişmiş yapay zekâ dağıtım kalıplarına doğru mantıklı ilerleme
+- **Doğrulanmış URL'ler**: Tüm harici depo bağlantılarının doğrulanması ve erişilebilir olması sağlandı
+- **Eksiksiz Başvuru Kaynağı**: Tüm dahili dokümantasyon bağlantıları doğrulandı ve çalışır durumda
+- **Üretime Hazır**: Gerçek dünya örnekleri içeren kurumsal dağıtım kalıpları
 
 ### [v2.0.0] - 2025-09-09
 
-#### Büyük Değişiklikler - Depo Yeniden Yapılandırması ve Profesyonel Gelişim
-**Bu sürüm, depo yapısı ve içerik sunumunda önemli bir yenileme temsil eder.**
+#### Önemli Değişiklikler - Depo Yeniden Yapılandırması ve Profesyonel İyileştirmeler
+**Bu sürüm, depo yapısında ve içerik sunumunda önemli bir yenileme sunuyor.**
 
-#### Eklenenler
-- **Yapılandırılmış Öğrenme Çerçevesi**: Tüm dokümantasyon sayfalarında Giriş, Öğrenme Hedefleri ve Öğrenme Çıktıları bölümleri eklendi
-- **Gezinme Sistemi**: Tüm dokümantasyonda önceki/sonraki ders bağlantıları eklenerek rehberli öğrenme ilerlemesi sağlandı
-- **Çalışma Kılavuzu**: Öğrenme hedefleri, uygulamalı egzersizler ve değerlendirme materyalleri içeren kapsamlı study-guide.md
-- **Profesyonel Sunum**: Erişilebilirlik ve profesyonel görünüm için tüm emoji ikonları kaldırıldı
-- **İçerik Yapısı Geliştirmesi**: Öğrenme materyallerinde organizasyon ve akış iyileştirildi
+#### Eklendi
+- **Yapılandırılmış Öğrenme Çerçevesi**: Tüm dokümantasyon sayfalarında artık Giriş, Öğrenme Hedefleri ve Öğrenme Çıktıları bölümleri bulunuyor
+- **Gezinme Sistemi**: Önceki/Yönlendirmeli öğrenme ilerlemesi için tüm dokümantasyona Sonraki ders bağlantıları eklendi
+- **Çalışma Kılavuzu**: Öğrenme hedefleri, alıştırmalar ve değerlendirme materyalleri içeren kapsamlı study-guide.md
+- **Profesyonel Sunum**: Erişilebilirliği ve profesyonel görünümü iyileştirmek için tüm emoji simgeleri kaldırıldı
+- **Geliştirilmiş İçerik Yapısı**: Öğrenme materyallerinin düzeni ve akışı iyileştirildi
 
-#### Değiştirilenler
-- **Dokümantasyon Formatı**: Tutarlı öğrenme odaklı yapı ile tüm dokümantasyon standartlaştırıldı
-- **Gezinme Akışı**: Tüm öğrenme materyallerinde mantıklı ilerleme uygulandı
-- **İçerik Sunumu**: Net ve profesyonel biçimlendirme lehine süsleyici öğeler kaldırıldı
+#### Değiştirildi
+- **Dokümantasyon Biçimi**: Tüm dokümantasyon, öğrenme odaklı tutarlı bir yapıyla standartlaştırıldı
+- **Gezinme Akışı**: Tüm öğrenme materyallerinde mantıklı bir ilerleme uygulandı
+- **İçerik Sunumu**: Açık ve profesyonel biçimlendirme lehine dekoratif öğeler kaldırıldı
 - **Bağlantı Yapısı**: Yeni gezinme sistemini desteklemek için tüm dahili bağlantılar güncellendi
 
-#### İyileştirilenler
-- **Erişilebilirlik**: Daha iyi ekran okuyucu uyumu için emoji bağımlılıkları kaldırıldı
-- **Profesyonel Görünüm**: Kurumsal öğrenmeye uygun temiz, akademik tarz sunum
+#### İyileştirildi
+- **Erişilebilirlik**: Ekran okuyucularla uyumluluğu artırmak için emoji bağımlılıkları kaldırıldı
+- **Profesyonel Görünüm**: Kurumsal öğrenmeye uygun, sade ve akademik tarzda sunum
 - **Öğrenme Deneyimi**: Her ders için net hedefler ve çıktılar içeren yapılandırılmış yaklaşım
-- **İçerik Organizasyonu**: İlgili konular arasındaki daha iyi mantıksal akış ve bağlantı
+- **İçerik Düzeni**: İlgili konular arasında daha iyi mantıksal akış ve bağlantı
 
 ### [v1.0.0] - 2025-09-09
 
-#### İlk Yayın - Kapsamlı AZD Öğrenme Deposu
+#### İlk Sürüm - Kapsamlı AZD Öğrenme Deposu
 
-#### Eklenenler
+#### Eklendi
 - **Temel Dokümantasyon Yapısı**
-  - Tam bir başlangıç kılavuz serisi
-  - Kapsamlı dağıtım ve hazırlık dokümantasyonu
+  - Başlangıç kılavuzlarının eksiksiz serisi
+  - Kapsamlı dağıtım ve kaynak sağlama dokümantasyonu
   - Ayrıntılı sorun giderme kaynakları ve hata ayıklama kılavuzları
-  - Dağıtımdan önce doğrulama araçları ve prosedürleri
+  - Dağıtım öncesi doğrulama araçları ve prosedürleri
 
 - **Başlangıç Modülü**
   - AZD Temelleri: Temel kavramlar ve terminoloji
-  - Kurulum Kılavuzu: Platforma özel kurulum talimatları
+  - Kurulum Kılavuzu: Platforma özel kurulum yönergeleri
   - Yapılandırma Kılavuzu: Ortam kurulumu ve kimlik doğrulama
   - İlk Proje Eğitimi: Adım adım uygulamalı öğrenme
 
-- **Dağıtım ve Hazırlık Modülü**
-  - Dağıtım Kılavuzu: Tam iş akışı dokümantasyonu
-  - Hazırlık Kılavuzu: Bicep ile Altyapı Kod olarak
+- **Dağıtım ve Kaynak Sağlama Modülü**
+  - Dağıtım Kılavuzu: İş akışının eksiksiz dokümantasyonu
+  - Kaynak Sağlama Kılavuzu: Bicep ile Altyapı Kodu
   - Üretim dağıtımları için en iyi uygulamalar
-  - Çok hizmetli mimari kalıplar
+  - Çok hizmetli mimari kalıpları
 
-- **Dağıtımdan Önce Doğrulama Modülü**
-  - Kapasite Planlaması: Azure kaynak kullanılabilirliği doğrulaması
-  - SKU Seçimi: Kapsamlı hizmet seviyesi rehberi
-  - Uçuş Öncesi Kontroller: Otomatik doğrulama betikleri (PowerShell ve Bash)
+- **Dağıtım Öncesi Doğrulama Modülü**
+  - Kapasite Planlaması: Azure kaynaklarının kullanılabilirliğini doğrulama
+  - SKU Seçimi: Kapsamlı hizmet katmanı yönergeleri
+  - Ön Kontroller: Otomatik doğrulama betikleri (PowerShell ve Bash)
   - Maliyet tahmini ve bütçe planlama araçları
 
 - **Sorun Giderme Modülü**
-  - Yaygın Sorunlar: Sık karşılaşılan problemler ve çözümleri
-  - Hata Ayıklama Kılavuzu: Sistematik sorun giderme metodolojileri
-  - İleri teşhis teknikleri ve araçları
+  - Sık Karşılaşılan Sorunlar: Sık rastlanan problemler ve çözümleri
+  - Hata Ayıklama Kılavuzu: Sistematik sorun giderme yöntemleri
+  - Gelişmiş tanılama teknikleri ve araçları
   - Performans izleme ve optimizasyon
 
-- **Kaynaklar ve Referanslar**
-  - Komut Hile Sayfası: Temel komutlar için hızlı başvuru
-  - Terimler Sözlüğü: Kapsamlı terminoloji ve kısaltma açıklamaları
-  - SSS: Yaygın sorular için ayrıntılı cevaplar
-  - Dış kaynak bağlantıları ve topluluk bağlantıları
+- **Kaynaklar ve Başvuru Bilgileri**
+  - Komut Kopya Kağıdı: Temel komutlar için hızlı başvuru
+  - Sözlük: Kapsamlı terminoloji ve kısaltma tanımları
+  - SSS: Sık sorulan sorulara ayrıntılı yanıtlar
+  - Harici kaynak bağlantıları ve topluluk bağlantıları
 
 - **Örnekler ve Şablonlar**
   - Basit Web Uygulaması örneği
   - Statik Web Sitesi dağıtım şablonu
-  - Konteyner Uygulama yapılandırması
+  - Kapsayıcı Uygulama yapılandırması
   - Veritabanı entegrasyon kalıpları
-  - Mikroservis mimarisi örnekleri
-  - Sunucusuz fonksiyon uygulamaları
+  - Mikro hizmet mimarisi örnekleri
+  - Sunucusuz işlev uygulamaları
 
 #### Özellikler
-- **Çok Platform Desteği**: Windows, macOS ve Linux için kurulum ve yapılandırma rehberleri
-- **Çeşitli Yetenek Seviyeleri**: Öğrencilerden profesyonel geliştiricilere kadar içerik tasarımı
-- **Pratik Odaklı**: Uygulamalı örnekler ve gerçek dünya senaryoları
-- **Kapsamlı Kapsama**: Temel kavramlardan ileri düzey kurumsal kalıplara kadar
-- **Güvenlik Öncelikli Yaklaşım**: Güvenlik en iyi uygulamaları entegrasyonu
-- **Maliyet Optimizasyonu**: Maliyet etkin dağıtım ve kaynak yönetimi rehberliği
+- **Çoklu Platform Desteği**: Windows, macOS ve Linux için kurulum ve yapılandırma kılavuzları
+- **Farklı Beceri Düzeyleri**: Öğrencilerden profesyonel geliştiricilere kadar herkes için tasarlanmış içerik
+- **Uygulamaya Odaklanma**: Uygulamalı örnekler ve gerçek dünya senaryoları
+- **Kapsamlı İçerik**: Temel kavramlardan gelişmiş kurumsal kalıplara kadar
+- **Güvenliği Önceleyen Yaklaşım**: Güvenlik en iyi uygulamaları içeriğin tamamına entegre edildi
+- **Maliyet Optimizasyonu**: Uygun maliyetli dağıtımlar ve kaynak yönetimi için yönergeler
 
 #### Dokümantasyon Kalitesi
-- **Detaylı Kod Örnekleri**: Uygulamalı, test edilmiş kod örnekleri
-- **Adım Adım Talimatlar**: Net, uygulanabilir rehberlik
-- **Kapsamlı Hata Yönetimi**: Yaygın sorunlar için sorun giderme
-- **En İyi Uygulamalar Entegrasyonu**: Endüstri standartları ve öneriler
-- **Sürüm Uyumluluğu**: En son Azure servisleri ve azd özellikleri ile uyumlu
+- **Ayrıntılı Kod Örnekleri**: Uygulamaya yönelik, test edilmiş kod örnekleri
+- **Adım Adım Yönergeler**: Açık ve uygulanabilir yönlendirmeler
+- **Kapsamlı Hata İşleme**: Sık karşılaşılan sorunlar için sorun giderme
+- **En İyi Uygulamaların Entegrasyonu**: Sektör standartları ve önerileri
+- **Sürüm Uyumluluğu**: En yeni Azure hizmetleri ve azd özelliklerine uygun
 
-## Planlanan Gelecek Geliştirmeler
+## Gelecekte Planlanan İyileştirmeler
 
-### Sürüm 3.1.0 (Planlandı)
-#### AI Platform Genişletmesi
+### 3.1.0 Sürümü (Planlandı)
+#### Yapay Zekâ Platformunun Genişletilmesi
 - **Çoklu Model Desteği**: Hugging Face, Azure Machine Learning ve özel modeller için entegrasyon kalıpları
-- **AI Ajan Çerçeveleri**: LangChain, Semantic Kernel ve AutoGen dağıtımları için şablonlar
-- **Gelişmiş RAG Kalıpları**: Azure AI Search dışındaki vektör veritabanı seçenekleri (Pinecone, Weaviate, vb.)
-- **AI Gözlemlenebilirliği**: Model performansı, token kullanımı ve yanıt kalitesi için geliştirilmiş izleme
+- **Yapay Zekâ Aracısı Çerçeveleri**: LangChain, Semantic Kernel ve AutoGen dağıtımları için şablonlar
+- **Gelişmiş RAG Kalıpları**: Azure AI Search dışındaki vektör veritabanı seçenekleri (Pinecone, Weaviate vb.)
+- **Yapay Zekâ Gözlemlenebilirliği**: Model performansı, belirteç kullanımı ve yanıt kalitesi için gelişmiş izleme
 
 #### Geliştirici Deneyimi
-- **VS Code Uzantısı**: Entegre AZD + Microsoft Foundry geliştirme deneyimi
-- **GitHub Copilot Entegrasyonu**: AI destekli AZD şablon üretimi
-- **Etkileşimli Eğitimler**: AI senaryoları için otomatik doğrulamalı uygulamalı kodlama alıştırmaları
-- **Video İçerik**: AI dağıtımlarına odaklanan görsel öğrenenler için destekleyici video eğitimleri
+- **VS Code Uzantısı**: Tümleşik AZD + Microsoft Foundry geliştirme deneyimi
+- **GitHub Copilot Entegrasyonu**: Yapay zekâ destekli AZD şablonu oluşturma
+- **Etkileşimli Eğitimler**: Yapay zekâ senaryoları için otomatik doğrulama içeren uygulamalı kodlama alıştırmaları
+- **Video İçeriği**: Yapay zekâ dağıtımlarına odaklanan, görsel öğrenenlere yönelik tamamlayıcı video eğitimleri
 
-### Sürüm 4.0.0 (Planlandı)
-#### Kurumsal AI Kalıpları
-- **Yönetim Çerçevesi**: AI model yönetimi, uyumluluk ve denetim izleri
-- **Çok Kiracılı AI**: İzole AI hizmetleri ile birden çok müşteriye servis verme kalıpları
-- **Edge AI Dağıtımı**: Azure IoT Edge ve konteyner örnekleri ile entegrasyon
-- **Hibrit Bulut AI**: AI iş yükleri için çoklu bulut ve hibrit dağıtım kalıpları
+### 4.0.0 Sürümü (Planlandı)
+#### Kurumsal Yapay Zekâ Kalıpları
+- **Yönetişim Çerçevesi**: Yapay zekâ modeli yönetişimi, uyumluluk ve denetim izleri
+- **Çok Kiracılı Yapay Zekâ**: Birden fazla müşteriye yalıtılmış yapay zekâ hizmetleri sunmaya yönelik kalıplar
+- **Uçta Yapay Zekâ Dağıtımı**: Azure IoT Edge ve kapsayıcı örnekleriyle entegrasyon
+- **Hibrit Bulut Yapay Zekâsı**: Yapay zekâ iş yükleri için çoklu bulut ve hibrit dağıtım kalıpları
 
 #### Gelişmiş Özellikler
-- **AI Boru Hattı Otomasyonu**: Azure Machine Learning boru hatları ile MLOps entegrasyonu
-- **Gelişmiş Güvenlik**: Sıfır güvensizlik kalıpları, özel uç noktalar ve ileri tehdit koruması
-- **Performans Optimizasyonu**: Yüksek verimlilikli AI uygulamaları için ileri ayar ve ölçeklendirme stratejileri
-- **Küresel Dağıtım**: AI uygulamaları için içerik teslimi ve uç önbellekleme kalıpları
+- **Yapay Zekâ İş Hattı Otomasyonu**: Azure Machine Learning iş hatlarıyla MLOps entegrasyonu
+- **Gelişmiş Güvenlik**: Sıfır güven kalıpları, özel uç noktalar ve gelişmiş tehdit koruması
+- **Performans Optimizasyonu**: Yüksek verimli yapay zekâ uygulamaları için gelişmiş ayarlama ve ölçeklendirme stratejileri
+- **Küresel Dağıtım**: Yapay zekâ uygulamaları için içerik dağıtımı ve uç önbelleğe alma kalıpları
 
-### Sürüm 3.0.0 (Planlandı) - Mevcut Sürümle Değiştirildi
-#### Önerilen Eklemeler - Şimdi v3.0.0'da Uygulandı
-- ✅ **AI Odaklı İçerik**: Kapsamlı Microsoft Foundry entegrasyonu (Tamamlandı)
-- ✅ **Etkileşimli Eğitimler**: Uygulamalı AI atölye laboratuvarı (Tamamlandı)
-- ✅ **Gelişmiş Güvenlik Modülü**: AI'ya özgü güvenlik kalıpları (Tamamlandı)
-- ✅ **Performans Optimizasyonu**: AI iş yükü ayar stratejileri (Tamamlandı)
+### 3.0.0 Sürümü (Planlandı) - Geçerli Sürümle Yerine Geçildi
+#### Önerilen Eklemeler - Artık v3.0.0'da Uygulandı
+- ✅ **Yapay Zekâ Odaklı İçerik**: Kapsamlı Microsoft Foundry entegrasyonu (Tamamlandı)
+- ✅ **Etkileşimli Eğitimler**: Uygulamalı yapay zekâ atölyesi laboratuvarı (Tamamlandı)
+- ✅ **Gelişmiş Güvenlik Modülü**: Yapay zekâya özgü güvenlik kalıpları (Tamamlandı)
+- ✅ **Performans Optimizasyonu**: Yapay zekâ iş yükü ayarlama stratejileri (Tamamlandı)
 
-### Sürüm 2.1.0 (Planlandı) - Bazı Kısımları v3.0.0'da Uygulandı
-#### Küçük İyileştirmeler - Bazıları Mevcut Sürümde Tamamlandı
-- ✅ **Ek Örnekler**: AI odaklı dağıtım senaryoları (Tamamlandı)
-- ✅ **Genişletilmiş SSS**: AI'ya özel sorular ve sorun giderme (Tamamlandı)
-- **Araç Entegrasyonu**: Gelişmiş IDE ve editör entegrasyon rehberleri
-- ✅ **İzleme Genişletmesi**: AI'ya özgü izleme ve uyarı kalıpları (Tamamlandı)
+### 2.1.0 Sürümü (Planlandı) - v3.0.0'da Kısmen Uygulandı
+#### Küçük İyileştirmeler - Bazıları Geçerli Sürümde Tamamlandı
+- ✅ **Ek Örnekler**: Yapay zekâ odaklı dağıtım senaryoları (Tamamlandı)
+- ✅ **Genişletilmiş SSS**: Yapay zekâya özgü sorular ve sorun giderme (Tamamlandı)
+- **Araç Entegrasyonu**: Geliştirilmiş IDE ve düzenleyici entegrasyon kılavuzları
+- ✅ **İzlemenin Genişletilmesi**: Yapay zekâya özgü izleme ve uyarı kalıpları (Tamamlandı)
 
-#### Gelecek Sürüm İçin Planlanmaya Devam Ediyor
-- **Mobil Dostu Dokümantasyon**: Mobil öğrenim için duyarlı tasarım
+#### Gelecek Sürümler İçin Hâlâ Planlanıyor
+- **Mobil Uyumlu Dokümantasyon**: Mobil öğrenme için uyarlanabilir tasarım
 - **Çevrimdışı Erişim**: İndirilebilir dokümantasyon paketleri
-- **Gelişmiş IDE Entegrasyonu**: AZD + AI iş akışları için VS Code uzantısı
+- **Geliştirilmiş IDE Entegrasyonu**: AZD + yapay zekâ iş akışları için VS Code uzantısı
 - **Topluluk Panosu**: Gerçek zamanlı topluluk ölçümleri ve katkı takibi
 
 ## Değişiklik Günlüğüne Katkıda Bulunma
 
-### Değişiklik Bildirimi
-Bu depoya katkıda bulunurken, değişiklik günlüğü girdilerinin aşağıdaki bilgileri içermesini sağlayınız:
+### Değişiklikleri Bildirme
+Bu depoya katkıda bulunurken değişiklik günlüğü girişlerinde şunların yer aldığından emin olun:
 
-1. **Sürüm Numarası**: Semantik sürümleme (major.minor.patch) formatında
-2. **Tarih**: Yayın veya güncelleme tarihi (YYYY-AA-GG formatında)
-3. **Kategori**: Eklenen, Değiştirilen, Kullanımdan Kaldırılan, Kaldırılan, Düzeltildi, Güvenlik
-4. **Açık Tanım**: Nelerin değiştiğine dair kısa ve öz açıklama
-5. **Etkileşim Değerlendirmesi**: Değişikliklerin mevcut kullanıcıları nasıl etkilediği
+1. **Sürüm Numarası**: Anlamsal sürüm oluşturmayı izleyin (major.minor.patch)
+2. **Tarih**: YYYY-MM-DD biçiminde yayın veya güncelleme tarihi
+3. **Kategori**: Eklendi, Değiştirildi, Kullanımdan Kaldırıldı, Kaldırıldı, Düzeltildi, Güvenlik
+4. **Açık Açıklama**: Nelerin değiştiğine ilişkin kısa açıklama
+5. **Etki Değerlendirmesi**: Değişikliklerin mevcut kullanıcıları nasıl etkilediği
 
 ### Değişiklik Kategorileri
 
-#### Eklenenler
+#### Eklendi
 - Yeni özellikler, dokümantasyon bölümleri veya yetenekler
 - Yeni örnekler, şablonlar veya öğrenme kaynakları
-- İlave araçlar, betikler veya yardımcı programlar
+- Ek araçlar, betikler veya yardımcı programlar
 
-#### Değiştirilenler
-- Mevcut işlevsellik veya dokümantasyonda yapılan değişiklikler
-- Anlaşılırlığı veya doğruluğu artırmak için güncellemeler
-- İçerik veya organizasyonun yeniden yapılandırılması
+#### Değiştirildi
+- Mevcut işlevlerde veya dokümantasyonda yapılan değişiklikler
+- Açıklığı veya doğruluğu iyileştirmeye yönelik güncellemeler
+- İçeriğin veya düzenin yeniden yapılandırılması
 
-#### Kullanımdan Kaldırılanlar
-- Aşamalandırılarak kaldırılan özellikler veya yaklaşımlar
+#### Kullanımdan Kaldırıldı
+- Aşamalı olarak kullanımdan kaldırılan özellikler veya yaklaşımlar
 - Kaldırılması planlanan dokümantasyon bölümleri
-- Daha iyi alternatifleri olan yöntemler
+- Daha iyi alternatifleri bulunan yöntemler
 
-#### Kaldırılanlar
+#### Kaldırıldı
 - Artık geçerli olmayan özellikler, dokümantasyon veya örnekler
-- Güncel olmayan bilgiler veya kullanımdan kaldırılmış yaklaşımlar
-- Gereksiz veya konsolide edilmiş içerik
+- Güncelliğini yitirmiş bilgiler veya kullanımdan kaldırılmış yaklaşımlar
+- Yinelenen veya birleştirilmiş içerik
 
 #### Düzeltildi
 - Dokümantasyon veya koddaki hataların düzeltilmesi
-- Bildirilen sorun veya problemlerin çözümü
+- Bildirilen sorunların veya problemlerin giderilmesi
 - Doğruluk veya işlevsellik iyileştirmeleri
-
 
 #### Güvenlik
 - Güvenlikle ilgili iyileştirmeler veya düzeltmeler
-- Güvenlik en iyi uygulamalarında güncellemeler
-- Güvenlik açıklarının çözümü
+- Güvenlik en iyi uygulamalarına yönelik güncellemeler
+- Güvenlik açıklarının giderilmesi
 
-### Semantik Versiyonlama Rehberi
+### Anlamsal Sürüm Oluşturma Yönergeleri
 
-#### Ana Versiyon (X.0.0)
-- Kullanıcı müdahalesi gerektiren kırıcı değişiklikler
-- İçerik veya organizasyonun önemli derecede yeniden yapılandırılması
-- Temel yaklaşımı veya metodolojiyi değiştiren değişiklikler
+#### Ana Sürüm (X.0.0)
+- Kullanıcı müdahalesi gerektiren geriye dönük uyumsuz değişiklikler
+- İçeriğin veya düzenin önemli ölçüde yeniden yapılandırılması
+- Temel yaklaşımı veya yöntemi değiştiren değişiklikler
 
-#### Minor Versiyon (X.Y.0)
+#### Küçük Sürüm (X.Y.0)
 - Yeni özellikler veya içerik eklemeleri
-- Geriye dönük uyumluluğu koruyan geliştirmeler
+- Geriye dönük uyumluluğu koruyan iyileştirmeler
 - Ek örnekler, araçlar veya kaynaklar
 
-#### Patch Versiyon (X.Y.Z)
+#### Yama Sürümü (X.Y.Z)
 - Hata düzeltmeleri ve düzeltmeler
-- Mevcut içeriğe yapılan küçük iyileştirmeler
-- Açıklamalar ve küçük geliştirmeler
+- Mevcut içerikte küçük iyileştirmeler
+- Açıklığa kavuşturmalar ve küçük iyileştirmeler
 
-## Topluluk Geri Bildirimi ve Öneriler
+## Topluluk Geri Bildirimleri ve Önerileri
 
-Bu öğrenme kaynağını geliştirmek için topluluk geri bildirimlerini aktif olarak teşvik ediyoruz:
+Bu öğrenme kaynağını geliştirmek için topluluktan geri bildirimleri etkin biçimde teşvik ediyoruz:
 
-### Geri Bildirim Nasıl Sağlanır
-- **GitHub Issues**: Sorunları bildirin veya iyileştirme önerin (AI özel sorunları da kabul edilir)
-- **Discord Tartışmaları**: Fikir paylaşın ve Microsoft Foundry topluluğu ile etkileşime geçin
-- **Pull Requestler**: İçeriğe doğrudan iyileştirmeler katkıda bulunun, özellikle AI şablonları ve rehberlerde
-- **Microsoft Foundry Discord**: AZD + AI tartışmaları için #Azure kanalına katılın
-- **Topluluk Forumları**: Daha geniş Azure geliştirici tartışmalarına katılın
+### Geri Bildirim Nasıl İletilir?
+- **GitHub Sorunları**: Sorunları bildirin veya iyileştirme önerilerinde bulunun (Yapay zekâya özgü sorunlar da memnuniyetle karşılanır)
+- **Discord Tartışmaları**: Fikirlerinizi paylaşın ve Microsoft Foundry topluluğuyla etkileşime geçin
+- **Çekme İstekleri**: Özellikle yapay zekâ şablonları ve kılavuzları olmak üzere içeriğe doğrudan katkıda bulunun
+- **Microsoft Foundry Discord**: Katılın: #AZD + yapay zekâ tartışmaları için Azure kanalı
+- **Topluluk Forumları**: Daha geniş kapsamlı Azure geliştirici tartışmalarına katılın
 
 ### Geri Bildirim Kategorileri
-- **AI İçerik Doğruluğu**: AI servis entegrasyonu ve dağıtımı bilgilerine düzeltmeler
-- **Öğrenme Deneyimi**: AI geliştirici öğrenme akışında gelişme önerileri
-- **Eksik AI İçeriği**: Ek AI şablonları, desenleri veya örnekleri talepleri
-- **Erişilebilirlik**: Çeşitli öğrenme ihtiyaçları için iyileştirmeler
-- **AI Araç Entegrasyonu**: Daha iyi AI geliştirme iş akışı entegrasyonu önerileri
-- **Prodüksiyon AI Desenleri**: Kurumsal AI dağıtım deseni talepleri
+- **Yapay Zekâ İçeriğinin Doğruluğu**: Yapay zekâ hizmeti tümleştirmesi ve dağıtım bilgilerine yönelik düzeltmeler
+- **Öğrenme Deneyimi**: Yapay zekâ geliştiricilerine yönelik öğrenme akışını iyileştirme önerileri
+- **Eksik Yapay Zekâ İçeriği**: Ek yapay zekâ şablonları, desenleri veya örnekleri için istekler
+- **Erişilebilirlik**: Farklı öğrenme gereksinimlerine yönelik iyileştirmeler
+- **Yapay Zekâ Araçlarıyla Tümleştirme**: Yapay zekâ geliştirme iş akışının daha iyi tümleştirilmesine yönelik öneriler
+- **Üretim Ortamına Yönelik Yapay Zekâ Desenleri**: Kurumsal yapay zekâ dağıtım desenlerine yönelik istekler
 
 ### Yanıt Taahhüdü
-- **Sorun Yanıtı**: Rapor edilen problemler için 48 saat içerisinde yanıt
-- **Özellik Talepleri**: Bir hafta içinde değerlendirme
+- **Sorunlara Yanıt**: Bildirilen sorunlar için 48 saat içinde
+- **Özellik İstekleri**: Bir hafta içinde değerlendirme
 - **Topluluk Katkıları**: Bir hafta içinde inceleme
-- **Güvenlik Sorunları**: Öncelikli ve hızlandırılmış yanıt
+- **Güvenlik Sorunları**: Hızlandırılmış yanıtla en yüksek öncelik
 
 ## Bakım Takvimi
 
 ### Düzenli Güncellemeler
-- **Aylık İncelemeler**: İçerik doğruluğu ve link doğrulaması
-- **Üç Aylık Güncellemeler**: Büyük içerik eklemeleri ve iyileştirmeler
-- **Yarıyıl İncelemeleri**: Kapsamlı yeniden yapılandırma ve geliştirme
-- **Yıllık Yayınlar**: Önemli iyileştirmelerle ana versiyon güncellemeleri
+- **Aylık İncelemeler**: İçerik doğruluğu ve bağlantıların doğrulanması
+- **Üç Aylık Güncellemeler**: Önemli içerik eklemeleri ve iyileştirmeleri
+- **Altı Aylık İncelemeler**: Kapsamlı yeniden yapılandırma ve iyileştirme
+- **Yıllık Sürümler**: Önemli iyileştirmeler içeren büyük sürüm güncellemeleri
 
 ### İzleme ve Kalite Güvencesi
-- **Otomatik Testler**: Kod örnekleri ve bağlantıların düzenli doğrulanması
-- **Topluluk Geri Bildirim Entegrasyonu**: Kullanıcı önerilerinin düzenli dahil edilmesi
-- **Teknoloji Güncellemeleri**: En yeni Azure hizmetleri ve azd sürümleri ile uyum
-- **Erişilebilirlik Denetimleri**: Kapsayıcı tasarım prensipleri için düzenli inceleme
+- **Otomatik Testler**: Kod örneklerinin ve bağlantıların düzenli olarak doğrulanması
+- **Topluluk Geri Bildirimlerinin Entegrasyonu**: Kullanıcı önerilerinin düzenli olarak içeriğe dahil edilmesi
+- **Teknoloji Güncellemeleri**: En yeni Azure hizmetleri ve azd sürümleriyle uyumluluk
+- **Erişilebilirlik Denetimleri**: Kapsayıcı tasarım ilkelerinin düzenli olarak gözden geçirilmesi
 
-## Versiyon Destek Politikası
+## Sürüm Destek Politikası
 
-### Mevcut Versiyon Desteği
-- **En Son Ana Versiyon**: Düzenli güncellemelerle tam destek
-- **Önceki Ana Versiyon**: 12 ay boyunca güvenlik güncellemeleri ve kritik düzeltmeler
-- **Eski Versiyonlar**: Yalnızca topluluk desteği, resmi güncelleme yok
+### Mevcut Sürüm Desteği
+- **En Son Büyük Sürüm**: Düzenli güncellemelerle tam destek
+- **Önceki Büyük Sürüm**: 12 ay boyunca güvenlik güncellemeleri ve kritik düzeltmeler
+- **Eski Sürümler**: Yalnızca topluluk desteği; resmi güncelleme yok
 
-### Geçiş Rehberliği
-Ana versiyonlar yayımlandığında, aşağıdakiler sağlanır:
-- **Geçiş Kılavuzları**: Adım adım geçiş talimatları
-- **Uyumluluk Notları**: Kırıcı değişikliklerin detayları
+### Geçiş Kılavuzu
+Büyük sürümler yayımlandığında şunları sağlıyoruz:
+- **Geçiş Kılavuzları**: Adım adım geçiş yönergeleri
+- **Uyumluluk Notları**: Geriye dönük uyumsuz değişikliklerle ilgili ayrıntılar
 - **Araç Desteği**: Geçişe yardımcı olacak betikler veya yardımcı programlar
-- **Topluluk Desteği**: Geçiş soruları için özel forumlar
+- **Topluluk Desteği**: Geçişle ilgili sorular için özel forumlar
 
 ---
 
 **Gezinme**
 - **Önceki Ders**: [Çalışma Kılavuzu](resources/study-guide.md)
-- **Sonraki Ders**: [Ana README](README.md) dosyasına dön
+- **Sonraki Ders**: Şuraya dön: [Ana README](README.md)
 
-**Güncel Kalın**: Bu depoyu, yeni sürümler ve öğrenme materyalleri için önemli güncellemeler hakkında bildirim alabilmek için izleyin.
+**Güncel Kalın**: Öğrenme materyallerinin yeni sürümleri ve önemli güncellemeleri hakkında bildirim almak için bu depoyu izleyin.
 
 ---
 

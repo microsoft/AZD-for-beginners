@@ -1,24 +1,26 @@
-# Tekoälykohtainen vianmääritysohje
+# Tekoälyratkaisujen vianmääritysopas
 
-**Lukuvalikko:**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 7 - Vianmääritys & Virheenkorjaus
+**Luvun navigointi:**
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../../README.md)
+- **📖 Nykyinen luku**: Luku 7 – Vianmääritys ja virheenkorjaus
 - **⬅️ Edellinen**: [Virheenkorjausopas](debugging.md)
-- **➡️ Seuraava luku**: [Luku 8: Tuotanto- ja yritysmallit](../chapter-08-production/production-ai-practices.md)
-- **🤖 Liittyvää**: [Luku 2: AI-ensimmäinen kehittäminen](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Seuraava luku**: [Luku 8: Tuotanto- ja yrityskäytännöt](../chapter-08-production/production-ai-practices.md)
+- **🤖 Aiheeseen liittyvää**: [Luku 2: Tekoäly ensin -kehitys](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-Tämä kattava vianmääritysopas käsittelee yleisimpiä ongelmia AI-ratkaisujen käyttöönotossa AZD:llä ja tarjoaa ratkaisuja sekä virheenkorjaustekniikoita, jotka ovat erityisiä Azure AI -palveluille.
+Tässä kattavassa vianmääritysoppaassa käsitellään yleisiä ongelmia, joita ilmenee tekoälyratkaisuja AZD:llä käyttöönotettaessa, ja annetaan Azure AI -palveluihin liittyviä ratkaisuja ja virheenkorjaustekniikoita.
+
+> **Rajaus:** Komentojen resurssienimet ovat esimerkkejä. Korvaa ne ja valitse oikea tilaus. Bicep-lohkot ovat olemassa olevaan malliin yhdistettäviä katkelmia, eivät itsenäisiä käyttöönottoja. Python-katkelmat edellyttävät mainittuja SDK:ita ja sovelluksen määrityksiä. Tätä tarkistusta varten ei tehty reaaliaikaista Azure-käyttöönottoa.
 
 ## Sisällysluettelo
 
-- [Microsoft Foundry -mallipalvelun ongelmat](#azure-openai-service-issues)
-- [Azure AI Search -ongelmat](#azure-ai-search-ongelmat)
-- [Container Apps -käyttöönotto-ongelmat](#container-apps-käyttöönotto-ongelmat)
-- [Todennus- ja käyttöoikeusvirheet](#todennus-ja-käyttöoikeusvirheet)
-- [Mallin käyttöönoton epäonnistumiset](#mallin-käyttöönoton-epäonnistumiset)
-- [Suorituskyky- ja skaalausongelmat](#suorituskyky-ja-skaalausongelmat)
-- [Kustannus- ja kiintiöhallinta](#kustannus-ja-kiintiöhallinta)
-- [Virheenkorjaustyökalut ja -menetelmät](#virheenkorjaustyökalut-ja-menetelmät)
+- [Microsoft Foundry -mallipalvelun ongelmat](#microsoft-foundry-models-service-issues)
+- [Azure AI Searchin ongelmat](#azure-ai-search-problems)
+- [Container Apps -käyttöönoton ongelmat](#container-apps-deployment-issues)
+- [Todennus- ja käyttöoikeusvirheet](#authentication-and-permission-errors)
+- [Mallin käyttöönoton epäonnistumiset](#model-deployment-failures)
+- [Suorituskyky- ja skaalausongelmat](#performance-and-scaling-issues)
+- [Kustannusten ja kiintiöiden hallinta](#cost-and-quota-management)
+- [Virheenkorjaustyökalut ja -tekniikat](#debugging-tools-and-techniques)
 
 ## Microsoft Foundry -mallipalvelun ongelmat
 
@@ -30,35 +32,30 @@ Error: The requested resource type is not available in the location 'westus'
 ```
 
 **Syyt:**
-- Microsoft Foundry -mallit eivät ole saatavilla valitulla alueella
-- Kiintiö on käytetty loppuun suosituissa alueissa
-- Alueelliset kapasiteettirajoitteet
+- Microsoft Foundry -mallit eivät ole käytettävissä valitulla alueella
+- Kiintiö on käytetty loppuun ensisijaisilla alueilla
+- Alueelliset kapasiteettirajoitukset
 
 **Ratkaisut:**
 
-1. **Tarkista alueen saatavuus:**
+1. **Tarkista alueiden saatavuus:**
 ```bash
-# Listaa OpenAI:n saatavilla olevat alueet
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **Päivitä AZD-konfiguraatio:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **Päivitä AZD-määritys:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
 3. **Käytä vaihtoehtoisia alueita:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -79,36 +76,30 @@ Error: Deployment failed due to insufficient quota
 
 1. **Tarkista nykyinen kiintiö:**
 ```bash
-# Tarkista kiintiön käyttö
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **Pyydä kiintiön kasvattamista:**
-```bash
-# Lähetä pyyntö kiintiön korottamiseksi
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **Pyydä kiintiön korotusta:**
+Käytä Foundry-portaalin kiintiönhallinnan työnkulkua kyseiselle tilaukselle, alueelle, mallille ja käyttöönottotyypille. Katso [virallinen kiintiöohje](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota). Virtuaalikoneiden kiintiöpyyntö ei kasvata mallikiintiötä.
 
 3. **Optimoi mallin kapasiteetti:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
@@ -124,21 +115,16 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 1. **Käytä tuettua API-versiota:**
 ```python
-# Käytä uusinta tuettua versiota
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
 2. **Tarkista API-version yhteensopivuus:**
-```bash
-# Listaa tuetut API-versiot
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+Katso [Azure OpenAI API:n elinkaaren viite](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle). ARM-resurssintarjoajan API-versiot eivät **luettele** päättelykäyttöliittymän/datatasotason API-versioita. Uudet v1-asiakasohjelmat käyttävät versiota `/openai/v1/` ilman päivämäärällä varustettua `api-version`; älä sekoita näitä kahta asiakasohjelman määritystä.
 
-## Azure AI Search -ongelmat
+## Azure AI Searchin ongelmat
 
-### Ongelma: Hakupalvelun hinnoittelutaso riittämätön
+### Ongelma: Search-palvelun hinnoittelutaso ei riitä
 
 **Oireet:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **Ratkaisut:**
 
-1. **Päivitä hinnoittelutaso:**
+1. **Käytä tuettua hinnoittelutasoa:**
+
+Semanttinen järjestys edellyttää Basic-tasoa tai sitä korkeampaa. Siirtyminen Free-tasolta/Basic-tasolle tai toiseen tasoon saattaa edellyttää uuden hakupalvelun luomista ja indeksien uudelleenrakentamista. SKU:n muokkaaminen ei takaa päivitystä paikan päällä.
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **Poista semanttinen haku käytöstä (kehitys):**
+2. **Poista semanttinen haku käytöstä (Kehitys):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### Ongelma: Indeksin luomisen epäonnistumiset
+### Ongelma: Indeksin luominen epäonnistuu
 
 **Oireet:**
 ```
@@ -188,9 +177,9 @@ Error: Cannot create index, insufficient permissions
 
 **Ratkaisut:**
 
-1. **Varmista hakupalvelun avaimet:**
+1. **Varmista Search-palvelun avaimet:**
 ```bash
-# Hae hakupalvelun ylläpitäjän avain
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
@@ -198,12 +187,13 @@ az search admin-key show \
 
 2. **Tarkista indeksin skeema:**
 ```python
-# Validoi indeksin skeema
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -214,21 +204,22 @@ def validate_index_schema(index_definition):
 
 3. **Käytä hallittua identiteettiä:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
 
-## Container Apps -käyttöönotto-ongelmat
+## Container Apps -käyttöönoton ongelmat
 
-### Ongelma: Kontin rakentamisen epäonnistumiset
+### Ongelma: Säilön koonti epäonnistuu
 
 **Oireet:**
 ```
@@ -237,7 +228,7 @@ Error: Failed to build container image
 
 **Ratkaisut:**
 
-1. **Tarkista Dockerfilen syntaksi:**
+1. **Tarkista Dockerfile-syntaksi:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **Tarkista riippuvuudet:**
+2. **Vahvista riippuvuudet:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
-3. **Lisää terveystarkastus:**
+3. **Lisää kuntotarkistus:**
 ```python
-# main.py - Lisää terveystilan tarkistuspäätepiste
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### Ongelma: Container Appin käynnistyksen epäonnistumiset
+### Ongelma: Container App ei käynnisty
 
 **Oireet:**
 ```
@@ -292,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **Ratkaisut:**
 
-1. **Lisää käynnistyksen aikakatkaisu:**
+1. **Pidennä käynnistymisen aikakatkaisua:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **Optimoi mallin lataus:**
+2. **Optimoi mallin lataaminen:**
 ```python
-# Lataa mallit laiskasti käynnistysajan vähentämiseksi
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,15 +336,15 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # Alusta tekoälyasiakas tässä
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Käynnistys
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # Sammutus
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
@@ -357,7 +352,7 @@ app = FastAPI(lifespan=lifespan)
 
 ## Todennus- ja käyttöoikeusvirheet
 
-### Ongelma: Hallittu identiteetti – käyttöoikeus evätty
+### Ongelma: Hallitun identiteetin käyttö estetty
 
 **Oireet:**
 ```
@@ -366,15 +361,15 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **Ratkaisut:**
 
-1. **Varmista roolimääritykset:**
+1. **Varmista roolimäärittelyt:**
 ```bash
-# Tarkista nykyiset roolimääritykset
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
 
-2. **Määritä vaaditut roolit:**
+2. **Määritä tarvittavat roolit:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -393,20 +388,24 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 
 3. **Testaa todennus:**
 ```python
-# Testaa hallinnoidun identiteetin todennus
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### Ongelma: Key Vault -käyttöoikeus evätty
+Tunnuksen hankkiminen todistaa todennuksen mutta ei sitä, että käyttäjällä on oikeus kutsua mallia. Testaa aiottu toiminto erikseen. Paikallisesti `DefaultAzureCredential` voi käyttää kehittäjän tunnistetietoja; varmista Azuressa, että käytössä on aiottu hallittu identiteetti.
+
+### Ongelma: Key Vaultin käyttö estetty
 
 **Oireet:**
 ```
@@ -415,7 +414,9 @@ Error: The user, group or application does not have secrets get permission
 
 **Ratkaisut:**
 
-1. **Myönnä Key Vault -oikeudet:**
+1. **Myönnä Key Vault -käyttöoikeudet:**
+
+Käytä seuraavaa käyttöoikeuskäytäntökatkelmaa vain holvissa, jossa on käytössä `enableRbacAuthorization: false`. Käytä vaihtoehtoa 2 RBAC-yhteensopivalle holville; käyttöoikeuskäytännön lisääminen ei myönnä datatason käyttöoikeutta RBAC-tilassa.
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **Käytä RBACia pääsypolitiikkojen sijaan:**
+2. **Käytä RBAC:ia käyttöoikeuskäytäntöjen sijaan:**
+
+Holvissa on oltava käytössä `enableRbacAuthorization: true`; käyttöoikeusmallin vaihtaminen edellyttää olemassa olevien käyttöoikeuksien suunniteltua siirtoa.
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -449,7 +452,7 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 
 ## Mallin käyttöönoton epäonnistumiset
 
-### Ongelma: Mallin versio ei ole saatavilla
+### Ongelma: Malliversio ei ole käytettävissä
 
 **Oireet:**
 ```
@@ -458,81 +461,65 @@ Error: Model version 'gpt-4-32k' is not available
 
 **Ratkaisut:**
 
-1. **Tarkista saatavilla olevat mallit:**
+1. **Tarkista käytettävissä olevat mallit:**
 ```bash
-# Listaa saatavilla olevat mallit
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **Käytä varamalleja:**
+2. **Valitse käytettävissä oleva malli suoraan:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
 3. **Vahvista malli ennen käyttöönottoa:**
-```python
-# Mallin validointi ennen käyttöönottoa
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
 ## Suorituskyky- ja skaalausongelmat
 
-### Ongelma: Korkea viive vastauksissa
+### Ongelma: Vastaukset viipyvät pitkään
 
 **Oireet:**
-- Vastausajat yli 30 sekuntia
+- Vastausajat > 30 sekuntia
 - Aikakatkaisuvirheet
-- Heikko käyttäjäkokemus
+- Huono käyttökokemus
 
 **Ratkaisut:**
 
-1. **Ota pyyntöaikarajat käyttöön:**
+1. **Toteuta pyyntöjen aikakatkaisut:**
 ```python
-# Määritä sopivat aikakatkaisut
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **Lisää vastausten välimuisti:**
+2. **Lisää vastausten välimuistitus:**
 ```python
-# Redis-välimuisti vastauksille
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### Ongelma: Muisti loppui -virheet
+### Ongelma: Muisti loppuu
 
 **Oireet:**
 ```
@@ -608,7 +595,7 @@ Error: Container killed due to memory limit exceeded
 
 **Ratkaisut:**
 
-1. **Lisää muistin määrää:**
+1. **Kasvata muistin varausta:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -629,7 +616,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 2. **Optimoi muistin käyttö:**
 ```python
-# Muistitehokas mallin käsittely
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # Tarkista muistinkäyttö ennen käsittelyä
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # Pakota roskien keruu
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # Siivoa käsittelyn jälkeen
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## Kustannus- ja kiintiöhallinta
+## Kustannusten ja kiintiöiden hallinta
 
-### Ongelma: Odottamattoman korkeat kustannukset
+### Ongelma: Odottamattoman suuret kustannukset
 
 **Oireet:**
-- Azure-lasku korkeampi kuin odotettu
-- Token-käyttö ylittää arviot
-- Budjettihälytykset laukaistu
+- Azure-lasku on odotettua suurempi
+- Tunnusten käyttö ylittää arviot
+- Budjettihälytykset laukeavat
 
 **Ratkaisut:**
 
-1. **Ota kustannusvalvonta käyttöön:**
+1. **Ota kustannusten hallintakeinot käyttöön:**
 ```python
-# Tokenien käytön seuranta
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
+Tämä muistissa oleva laskuri on havainnollistava esimerkki, ei kuukausittainen kulutuksen hallintakeino: se nollautuu uudelleenkäynnistyksen yhteydessä, ei ole jaettu replikoiden kesken ja tarkistaa käytön vasta kutsun jälkeen. Todellinen raja edellyttää pysyvää kirjanpitoa, samanaikaisuuden huomioivia varauksia ennen pyyntöjä ja kuukausittaista nollauskäytäntöä. Säilön muistimittareissa on myös huomioitava cgroup-rajoitukset; `psutil.virtual_memory()` ei ole luotettava tapa mitata säilön rajaa, eikä roskienkeruu aseta muistirajaa.
+
 2. **Määritä kustannushälytykset:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **Optimoi mallivalinta:**
+Määritä `budgetStartDate` ja `budgetEndDate` mallissasi. Budjetit lähettävät ilmoituksia; ne eivät pysäytä resursseja eivätkä aseta kiinteää kulutusrajaa.
+
+3. **Optimoi mallin valinta:**
 ```python
-# Kustannustietoinen mallivalinta
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -722,55 +717,67 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
         return 'gpt-4.1'
 ```
 
-## Virheenkorjaustyökalut ja -menetelmät
+## Virheenkorjaustyökalut ja -tekniikat
 
 ### AZD:n virheenkorjauskomennot
 
 ```bash
-# Ota käyttöön yksityiskohtainen lokitus
+# Enable verbose logging
 azd up --debug
 
-# Tarkista käyttöönoton tila
+# Check deployment status
 azd show
 
-# Näytä sovelluksen lokit (avaa valvontapaneelin)
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# Näytä reaaliaikaiset mittarit
+# View live metrics
 azd monitor --live
 
-# Tarkista ympäristömuuttujat
+# Check environment variables
 azd env get-values
 ```
 
-### AZD AI -laajennuksen diagnostiset komennot
+### AZD:n AI-laajennuksen diagnostiikkakomennot
 
-Jos otit agentteja käyttöön käyttämällä `azd ai agent init`, nämä lisätyökalut ovat käytettävissä:
+Jos otit agentteja käyttöön komennolla `azd ai agent init`, nämä lisätyökalut ovat käytettävissä:
 
 ```bash
-# Varmista, että agents-laajennus on asennettu
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# Alusta uudelleen tai päivitä agentti manifestin perusteella
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# Käytä MCP-palvelinta, jotta tekoälytyökalut voivat kysyä projektin tilaa
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# Luo infrastruktuuritiedostot tarkastelua ja auditointia varten
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **Vinkki:** Käytä `azd infra generate` kirjoittaaksesi IaC:n levylle, jotta voit tarkastella tarkasti, mitä resursseja provisionoitiin. Tämä on korvaamatonta, kun virheenkorjaat resurssikonfiguraatio-ongelmia. Katso [AZD AI CLI -viite](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) täydellisiä yksityiskohtia varten.
+> **Vinkki:** Käytä komentoa `azd infra generate` kirjoittaaksesi IaC:n levylle, jotta voit tarkastaa tarkasti, mitkä resurssit otettiin käyttöön. Tämä on erittäin hyödyllistä resurssimääritysten ongelmien virheenkorjauksessa. Lisätietoja on ohjeessa [AZD AI CLI -viite](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) .
+
+**Yleisesti saatavilla olevan työnkulun diagnostiikka (2026-11-09):** Varmista, että `azd version` versio on vähintään 1.37.0, ja tarkasta `azd ext list --installed`. Päivitä ensin ydin-CLI komennolla `azd update` tai sen asennusohjelmalla ja päivitä sitten paketti komennolla `azd ext upgrade microsoft.foundry`. Paikallisten ongelmien selvittämiseksi tarkista käytössä olevat uv ja Python 3.13+ perusesimerkkiä varten, `PYTHONNOUSERSITE: "1"` sen palvelumäärityksessä sekä komennon `DefaultAzureCredential`käyttämät Azure-tunnistetiedot. Pidä `azd ai agent run` käynnissä, kun suoritat komennon `--local` projektihakemiston toisesta päätelaitteesta.
+
+Käyttöönoton onnistuminen ei todista, että kehittäjällä on datatason käyttöoikeudet. Tarkista RBAC-varoitukset ja [isännöityjen agenttien käyttöoikeusmatriisi](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions). Aikakatkaisu ei todista käyttöönoton epäonnistumista: tarkista yritetty versio ja lokit ennen uudelleenyritystä. Aiempi agenttien beta.23 paransi näitä varoituksia ja A2A-tulostetta; näistä historiallisista korjauksista kerrotaan [julkaisutiedoissa](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes), eikä kyseisen beetaversion asentaminen ole edellytys.
+
+Jos `azd ai eval` ei ole käytettävissä, asenna `azure.ai.evaluations` erikseen; GA-paketti ei sisällä sitä. Jos vanhemman opetusohjelman agenttien arviointikomento näyttää vain siirto-ohjeet, käytä erillistä `azd ai eval` työnkulkua. Optimoinnin komento `--config` ei enää hyväksy vanhoja arviointitiedostoja. Katso [arvioinnin siirto-ohjeet](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) ja [optimoinnin siirto-ohjeet](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
 
 ### Sovelluksen virheenkorjaus
 
-1. **Rakenteinen lokitus:**
+1. **Rakenteinen lokikirjaus:**
 ```python
 import logging
 import json
 
-# Määritä jäsennelty lokitus tekoälysovelluksille
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,36 +796,40 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **Terveystarkastuksen rajapinnat:**
+2. **Kuntotarkistuksen päätepisteet:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # Tarkista OpenAI-yhteys
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # Tarkista hakupalvelu
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
 
-3. **Suorituskyvyn valvonta:**
+3. **Suorituskyvyn seuranta:**
 ```python
 import time
 from functools import wraps
@@ -853,39 +864,39 @@ def monitor_performance(func):
 
 | Virhekoodi | Kuvaus | Ratkaisu |
 |------------|-------------|----------|
-| 401 | Valtuuttamaton | Tarkista API-avaimet ja hallitun identiteetin asetukset |
-| 403 | Kielletty | Varmista RBAC-roolimääritykset |
-| 429 | Rajoitettu | Ota uudelleenyrittomekanismi käyttöön eksponentiaalisella takaisinviiveellä |
+| 401 | Ei valtuutettu | Tarkista API-avaimet ja hallitun identiteetin määritykset |
+| 403 | Kielletty | Varmista RBAC-roolimäärittelyt |
+| 429 | Nopeusrajoitus saavutettu | Toteuta uudelleenyritys eksponentiaalisella viiveellä |
 | 500 | Sisäinen palvelinvirhe | Tarkista mallin käyttöönoton tila ja lokit |
-| 503 | Palvelu ei käytettävissä | Tarkista palvelun tila ja alueellinen saatavuus |
+| 503 | Palvelu ei ole käytettävissä | Varmista palvelun kunto ja alueellinen saatavuus |
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-1. **Käy läpi [AI-mallin käyttöönotto-opas](../chapter-02-ai-development/ai-model-deployment.md)** parhaiden käytäntöjen vuoksi
-2. **Suorita [Tuotannon AI-käytännöt](../chapter-08-production/production-ai-practices.md)** yritysvalmiiden ratkaisujen saamiseksi
-3. **Liity [Microsoft Foundry Discordiin](https://aka.ms/foundry/discord)** saadaksesi yhteisötukea
-4. **Lähetä ongelmat** [AZD:n GitHub-repositorioon](https://github.com/Azure/azure-dev) AZD-kohtaisissa ongelmissa
+1. **Tutustu oppaaseen [Tekoälymallien käyttöönotto-opas](../chapter-02-ai-development/ai-model-deployment.md)** käyttöönoton parhaista käytännöistä
+2. **Suorita [Tuotannon tekoälykäytännöt](../chapter-08-production/production-ai-practices.md)** yrityskäyttöön soveltuvia ratkaisuja varten
+3. **Liity [Microsoft Foundry Discord -palvelimeen](https://aka.ms/foundry/discord)** saadaksesi yhteisön tukea
+4. **Lähetä ongelmia** AZD:n [GitHub-repositorioon](https://github.com/Azure/azure-dev) AZD-kohtaisista ongelmista
 
 ## Resurssit
 
-- [Microsoft Foundry Models Service Troubleshooting](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Apps Troubleshooting](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Search Troubleshooting](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Diagnostics Agent -taito**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - Asenna Azure-vianmääritystaitoja editoriisi: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAI -kiintiöiden ja pyyntöjen rajoituksen vianmääritys](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Apps -vianmääritys](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Searchin vianmääritys](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure-diagnostiikka-agentin taito**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) – Asenna Azure-vianmääritystaidot editoriisi: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Lukuvalikko:**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 7 - Vianmääritys & Virheenkorjaus
+**Luvun navigointi:**
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../../README.md)
+- **📖 Nykyinen luku**: Luku 7 – Vianmääritys ja virheenkorjaus
 - **⬅️ Edellinen**: [Virheenkorjausopas](debugging.md)
-- **➡️ Seuraava luku**: [Luku 8: Tuotanto- ja yritysmallit](../chapter-08-production/production-ai-practices.md)
-- **🤖 Liittyvää**: [Luku 2: AI-ensimmäinen kehittäminen](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 Viite**: [Azure Developer CLI -vianmääritys](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+- **➡️ Seuraava luku**: [Luku 8: Tuotanto- ja yrityskäytännöt](../chapter-08-production/production-ai-practices.md)
+- **🤖 Aiheeseen liittyvää**: [Luku 2: Tekoäly ensin -kehitys](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 Viite**: [Azure Developer CLI:n vianmääritys](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, ole hyvä ja ota huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa mistään väärinymmärryksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

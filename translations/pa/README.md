@@ -1,24 +1,24 @@
-# AZD ਸਿੱਖਣ ਵਾਲਿਆਂ ਲਈ: ਇੱਕ ਸੰਰਚਿਤ ਸਿੱਖਣ ਯਾਤਰਾ
+# ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ AZD: ਸਿੱਖਣ ਦਾ ਇੱਕ ਵਿਵਸਥਿਤ ਸਫ਼ਰ
 
 ![AZD-for-beginners](../../translated_images/pa/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub ਦੇਖਣ ਵਾਲੇ](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub ਫੋਰਕ](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub ਸਟਾਰ](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### ਆਟੋਮੇਟਿਕ ਅਨੁਵਾਦ (ਹਮੇਸ਼ਾ ਅਪਡੇਟ ਰਹਿੰਦੇ)
+### ਸਵੈਚਲਿਤ ਅਨੁਵਾਦ (ਹਮੇਸ਼ਾਂ ਅੱਪ-ਟੂ-ਡੇਟ)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](./README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[ਅਰਬੀ](../ar/README.md) | [ਬੰਗਾਲੀ](../bn/README.md) | [ਬੁਲਗਾਰੀਆਈ](../bg/README.md) | [ਬਰਮੀ (ਮਿਆਂਮਾਰ)](../my/README.md) | [ਚੀਨੀ (ਸਰਲ)](../zh-CN/README.md) | [ਚੀਨੀ (ਪਰੰਪਰਾਗਤ, ਹਾਂਗਕਾਂਗ)](../zh-HK/README.md) | [ਚੀਨੀ (ਪਰੰਪਰਾਗਤ, ਮਕਾਊ)](../zh-MO/README.md) | [ਚੀਨੀ (ਪਰੰਪਰਾਗਤ, ਤਾਈਵਾਨ)](../zh-TW/README.md) | [ਕ੍ਰੋਏਸ਼ੀਆਈ](../hr/README.md) | [ਚੈੱਕ](../cs/README.md) | [ਡੈਨਿਸ਼](../da/README.md) | [ਡੱਚ](../nl/README.md) | [ਇਸਤੋਨੀਆਈ](../et/README.md) | [ਫਿਨਿਸ਼](../fi/README.md) | [ਫਰਾਂਸੀਸੀ](../fr/README.md) | [ਜਰਮਨ](../de/README.md) | [ਯੂਨਾਨੀ](../el/README.md) | [ਇਬਰਾਨੀ](../he/README.md) | [ਹਿੰਦੀ](../hi/README.md) | [ਹੰਗਰੀਆਈ](../hu/README.md) | [ਇੰਡੋਨੇਸ਼ੀਆਈ](../id/README.md) | [ਇਤਾਲਵੀ](../it/README.md) | [ਜਪਾਨੀ](../ja/README.md) | [ਕੰਨੜ](../kn/README.md) | [ਖਮੇਰ](../km/README.md) | [ਕੋਰੀਆਈ](../ko/README.md) | [ਲਿਥੁਆਨੀਆਈ](../lt/README.md) | [ਮਲਾਯ](../ms/README.md) | [ਮਲਿਆਲਮ](../ml/README.md) | [ਮਰਾਠੀ](../mr/README.md) | [ਨੇਪਾਲੀ](../ne/README.md) | [ਨਾਈਜੀਰੀਆਈ ਪਿਜਿਨ](../pcm/README.md) | [ਨਾਰਵੇਜੀਅਨ](../no/README.md) | [ਫ਼ਾਰਸੀ (ਫ਼ਾਰਸੀ)](../fa/README.md) | [ਪੋਲਿਸ਼](../pl/README.md) | [ਪੁਰਤਗਾਲੀ (ਬ੍ਰਾਜ਼ੀਲ)](../pt-BR/README.md) | [ਪੁਰਤਗਾਲੀ (ਪੁਰਤਗਾਲ)](../pt-PT/README.md) | [ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ)](./README.md) | [ਰੋਮਾਨੀਆਈ](../ro/README.md) | [ਰੂਸੀ](../ru/README.md) | [ਸਰਬੀਆਈ (ਸਿਰਿਲਿਕ)](../sr/README.md) | [ਸਲੋਵਾਕ](../sk/README.md) | [ਸਲੋਵੇਨੀਆਈ](../sl/README.md) | [ਸਪੇਨੀ](../es/README.md) | [ਸਵਾਹਿਲੀ](../sw/README.md) | [ਸਵੀਡਿਸ਼](../sv/README.md) | [ਤਾਗਾਲੋਗ (ਫਿਲੀਪੀਨੋ)](../tl/README.md) | [ਤਮਿਲ](../ta/README.md) | [ਤੇਲਗੂ](../te/README.md) | [ਥਾਈ](../th/README.md) | [ਤੁਰਕੀ](../tr/README.md) | [ਯੂਕਰੇਨੀ](../uk/README.md) | [ਉਰਦੂ](../ur/README.md) | [ਵੀਅਤਨਾਮੀ](../vi/README.md)
 
-> **ਕੀ ਤੁਸੀਂ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਕਲੋਨ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?**
+> **ਲੋਕਲ ਤੌਰ 'ਤੇ ਕਲੋਨ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?**
 >
-> ਇਹ ਰਿਪੋਜ਼ਿਟਰੀ 50+ ਭਾਸ਼ਾ ਅਨੁਵਾਦ ਸ਼ਾਮਿਲ ਕਰਦੀ ਹੈ ਜੋ ਡਾਊਨਲੋਡ ਦਾ ਆਕਾਰ ਕਾਫੀ ਵਧਾਉਂਦੇ ਹਨ। ਬਿਨਾਂ ਅਨੁਵਾਦਾਂ ਦੇ ਕਲੋਨ ਕਰਨ ਲਈ, sparse checkout ਵਰਤੋਂ:
+> ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਵਿੱਚ 50 ਤੋਂ ਵੱਧ ਭਾਸ਼ਾਵਾਂ ਦੇ ਅਨੁਵਾਦ ਹਨ, ਜਿਨ੍ਹਾਂ ਨਾਲ ਡਾਊਨਲੋਡ ਦਾ ਆਕਾਰ ਕਾਫ਼ੀ ਵੱਧ ਜਾਂਦਾ ਹੈ। ਅਨੁਵਾਦਾਂ ਤੋਂ ਬਿਨਾਂ ਕਲੋਨ ਕਰਨ ਲਈ sparse checkout ਵਰਤੋ:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,35 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> ਇਹ ਤੁਹਾਨੂੰ ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਲਈ ਸਭ ਕੁਝ ਤੇਜ਼ ਡਾਊਨਲੋਡ ਨਾਲ ਦਿੰਦਾ ਹੈ।
+> ਇਸ ਨਾਲ ਤੁਹਾਨੂੰ ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਲਈ ਲੋੜੀਂਦੀ ਹਰ ਚੀਜ਼ ਮਿਲ ਜਾਂਦੀ ਹੈ ਅਤੇ ਡਾਊਨਲੋਡ ਵੀ ਕਾਫ਼ੀ ਤੇਜ਼ ਹੁੰਦਾ ਹੈ।
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 azd ਵਿੱਚ ਅੱਜ ਕੀ ਨਵਾਂ ਹੈ
+## 🆕 ਅੱਜ azd ਵਿੱਚ ਨਵਾਂ ਕੀ ਹੈ
 
-> 📌 **AI CLI ਰਿਲੀਜ਼ ਸਮੀਖਿਆ (2026-11-04):** ਗਾਈਡਲਾਈਨ ਪ੍ਰਕਾਸ਼ਿਤ **`azd 1.37.2`**, **agents `1.0.0-beta.23`**, ਅਤੇ **evaluations `1.0.0-beta.2`** ਦਸਤਾਵੇਜ਼/ਸਰੋਤ ਦੇ ਸਾਹਮਣੇ ਚੈੱਕ ਕੀਤੀ ਗਈ। ਮਿਲੀ-जੁਲੀ ਵਰਕਫਲੋ ਲਈ `azd >= 1.37.0` ਵਰਤੋਂ ਕਰੋ। `azd version` ਚਲਾਓ ਅਤੇ ਐਕਸਟੇਂਸ਼ਨਾਂ ਤੋਂ ਪਹਿਲਾਂ [ਮੁੱਖ CLI ਨੂੰ ਅਪਡੇਟ ਕਰੋ](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)। ਵੇਖੋ [ਰਿਲੀਜ਼ ਬਦਲਾਵ ਅਤੇ ਫਿਕਸਾਂ](docs/chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)। ਇਹ ਪੂਰੇ ਕੋਰਸ ਦੀ ਲਾਈਵ ਡਿਪਲੌਇਮੈਂਟ ਵੈਰੀਫਿਕੇਸ਼ਨ ਨਹੀਂ ਹੈ।
+> 📌 **Foundry GA ਅੱਪਡੇਟ (2026-11-09):** ਇਹ **`microsoft.foundry` 1.0 ਬੰਡਲ ਆਮ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਹੈ**, ਜਿਸ ਦਾ ਐਲਾਨ [5 ਨਵੰਬਰ 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)ਨੂੰ ਹੋਇਆ ਸੀ। ਵਰਤੋ **`azd >= 1.37.0`** ਅਤੇ ਇਸਨੂੰ ਇੰਸਟਾਲ ਕਰੋ `azd ext install microsoft.foundry`ਨਾਲ। [ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਦੀ ਕਦਮ-ਦਰ-ਕਦਮ ਗਾਈਡ](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ਦੀ ਮਦਦ ਨਾਲ ਸੈੱਟਅੱਪ, ਲੋਕਲ ਟੈਸਟਿੰਗ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਕਰੋ। ਇਹ ਅੱਪਡੇਟ ਪ੍ਰਕਾਸ਼ਿਤ ਮਾਰਗਦਰਸ਼ਨ 'ਤੇ ਆਧਾਰਿਤ ਹੈ, ਕਿਸੇ ਲਾਈਵ Azure ਡਿਪਲੌਇਮੈਂਟ 'ਤੇ ਨਹੀਂ; ਬੰਡਲ ਦੀ GA ਸਥਿਤੀ ਨਾਲ ਹਰ ਵਿਕਲਪਿਕ ਵਿਸ਼ੇਸ਼ਤਾ, ਐਕਸਟੈਂਸ਼ਨ ਜਾਂ SDK ਆਮ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੋ ਜਾਂਦੀ।
 
-Azure Developer CLI ਕਈ ਐਪਲੀਕੇਸ਼ਨ ਕਿਸਮਾਂ ਦਾ ਸਹਿਯੋਗ ਕਰਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਵੈੱਬ ਐਪਸ, APIs, ਅਤੇ AI ਏਜੰਟ ਸ਼ਾਮਿਲ ਹਨ, ਸਹਿਯੋਗ ਪ੍ਰਾਪਤ ਹੋਸਟ, ਟੈਮਪਲੇਟਸ ਅਤੇ ਐਕਸਟੇਂਸ਼ਨਾਂ ਰਾਹੀਂ।
+Azure Developer CLI ਸਮਰਥਿਤ ਹੋਸਟਾਂ, ਟੈਂਪਲੇਟਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ ਰਾਹੀਂ ਵੈੱਬ ਐਪਾਂ, API ਅਤੇ AI ਏਜੰਟਾਂ ਸਮੇਤ ਕਈ ਕਿਸਮ ਦੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
 
-ਇਹ ਤੁਹਾਡੇ ਲਈ ਕੀ ਮਤਲਬ ਹੈ:
+ਤੁਹਾਡੇ ਲਈ ਇਸਦਾ ਮਤਲਬ ਇਹ ਹੈ:
 
-- **AI ਏਜੰਟ ਹੁਣ ਪਹਿਲੇ ਦਰਜੇ ਦੇ azd ਵਰਕਲੋਡ ਹਨ।** ਤੁਸੀਂ ਪਹਿਲਾਂ ਜਾਣੇ-ਪਛਾਣੇ `azd init` → `azd up` ਵਰਕਫਲੋ ਦੁਆਰਾ AI ਏਜੰਟ ਪ੍ਰਾਜੈਕਟ ਸ਼ੁਰੂ, ਡਿਪਲੌਇ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰ ਸਕਦੇ ਹੋ।
-- **ਦੋ ਐਕਸਟੇਂਸ਼ਨਾਂ ਵਿੱਚ ਏਜੰਟ ਲਾਈਫਸਾਈਕਲ।** ਏਜੰਟ ਸ਼ੁਰੂ ਕਰਨ, ਸੱਦਾ ਦੇਣ, ਅਪਟਿਮਾਈਜ਼ ਕਰਨ ਅਤੇ ਰਿਟਾਇਰ ਕਰਨ ਲਈ `azure.ai.agents` ਵਰਤੋਂ ਕਰੋ। **`azure.ai.evaluations`** ਕੁਝ ਅਲੱਗ ਪਰ `azd ai eval init`, `generate` ਅਤੇ `run start` ਲਈ ਇੰਸਟਾਲ ਕਰੋ। Agents beta.22 ਨੇ ਲੇਗੇਸੀ ਮੂਲਿਆੰਕਣ ਵਰਕਫਲੋ ਨੂੰ ਬਦਲਿਆ ਅਤੇ ਅਪਟਿਮਾਈਜ਼ੇਸ਼ਨ ਸੰਰਚਨਾ ਨੂੰ ਬਦਲਿਆ; [ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) ਨੂੰ ਫਾਲੋ ਕਰੋ।
-- **ਵੱਧ ਤੋਂ ਵੱਧ AI ਬਣਾਉਂਦੀ ਚੀਜ਼ਾਂ।** ਨਵੇਂ ਪ੍ਰੀਵਿਊ ਐਕਸਟੇਂਸ਼ਨ—`azure.ai.skills` ਅਤੇ `azure.ai.connections`—ਤੁਹਾਨੂੰ ਰੀਯੂਜ਼ੇਬਲ ਏਜੰਟ ਸਕਿਲਜ਼ ਅਤੇ Foundry ਕਨੈਕਸ਼ਨਾਂ ਨੂੰ ਸਿੱਧਾ azd ਨਾਲ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਦਿੰਦੇ ਹਨ।
-- **Microsoft Foundry ਇੰਟੀਗ੍ਰੇਸ਼ਨ** ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ, ਏਜੰਟ ਹੋਸਟਿੰਗ, ਅਤੇ AI ਸਰਵਿਸ ਸੰਰਚਨਾ ਨੂੰ ਸਿੱਧਾ azd ਟੈਮਪਲੇਟ ਇਕੋਸਿਸਟਮ ਵਿੱਚ ਲਿਆਉਂਦਾ ਹੈ।
-- **ਰੋਜ਼ਾਨਾ ਬੁਨਿਆਦੀ ਕੰਮ ਆਸਾਨ ਹੋਏ।** ਹਾਲੀਆ ਰਿਲੀਜ਼ਾਂ ਨੇ `azd init` ਨੂੰ ਆਈਡੈਂਪੋਟੈਂਟ (ਮੁੜ ਚਲਾਉਣ ਯੋਗ) ਬਣਾਇਆ, `azd auth login` ਸਟੇਲ ਟੋਕਨਾਂ ਨੂੰ ਆਪਣੇ ਆਪ ਸਾਫ਼ ਕਰਦਾ ਹੈ, ਅਤੇ ਜਵਾਬਦੇਹ `azd tool` ਪਹਿਲੀ ਵਾਰੀ ਸੈਟਅੱਪ ਪ੍ਰੰਪਟ ਸ਼ਾਮਿਲ ਕੀਤੀ।
-- **ਮੁੱਖ ਵਰਕਫਲੋ ਵਿੱਚ ਕੋਈ ਤਬਦੀਲੀ ਨਹੀਂ।** ਚਾਹੇ ਤੁਸੀਂ ਇੱਕ ਟੂਡੂ ਐਪ, ਮਾਇਕਰੋਸਰਵਿਸ, ਜਾਂ ਮਲਟੀ-ਏਜੰਟ AI ਹੱਲ ਡਿਪਲੌਇ ਕਰ ਰਹੇ ਹੋ, ਕਮਾਂਡ ਵਾਹੁਦੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।
+- **Foundry ਵਿਕਾਸ ਲਈ ਇੱਕ GA ਬੰਡਲ.** `microsoft.foundry` ਸੱਤ ਮੁੱਖ ਐਕਸਟੈਂਸ਼ਨਾਂ ਇੰਸਟਾਲ ਕਰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ agents, projects ਅਤੇ Agent Inspector ਸ਼ਾਮਲ ਹਨ। ਏਜੰਟ ਕੋਡ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਸੈਟਿੰਗਾਂ ਇਕੱਠੇ ਰਹਿੰਦੇ ਹਨ `azure.yaml`.
+- **ਲੋਕਲ ਟੈਸਟ ਕਰੋ, ਫਿਰ ਆਪਣਾ ਕੋਡ ਡਿਪਲੌਇ ਕਰੋ.** ਵਰਤੋ `azd ai agent init --deploy-mode code`, `azd provision`, ਅਤੇ `azd ai agent run` ਤਾਂ ਜੋ ਲੋਕਲ ਬੇਨਤੀਆਂ ਅਤੇ ਜਵਾਬਾਂ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਸਕੇ। ਫਿਰ ਵਰਤੋ `azd deploy` ਤਾਂ ਜੋ ਲੋਕਲ ਕੰਟੇਨਰ ਬਿਲਡ ਤੋਂ ਬਿਨਾਂ Foundry ਵਿੱਚ ਰਿਮੋਟ ਬਿਲਡ ਕੀਤਾ ਜਾ ਸਕੇ।
+- **ਗੁਣਵੱਤਾ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਮਾਪੋ.** ਇੰਸਟਾਲ ਕਰੋ **`azure.ai.evaluations`** ਇਨ੍ਹਾਂ ਲਈ: `azd ai eval generate`, `init`, ਅਤੇ `run start`; ਇਹ ਬੰਡਲ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ। ਸਮੀਖਿਆ ਕੀਤੇ ਡਾਟਾਸੈੱਟ ਅਤੇ ਮੁਲਾਂਕਣ ਮਾਪਦੰਡ ਆਪਣੇ ਕੋਡ ਨਾਲ ਰੱਖੋ। ਪੁਰਾਣੇ ਪ੍ਰੋਜੈਕਟਾਂ ਲਈ ਪਾਲਣਾ ਕਰੋ [ਮੁਲਾਂਕਣ ਅਤੇ ਅਨੁਕੂਲਨ ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **CI ਵਿੱਚ ਸੰਰਚਨਾ ਮੁੜ ਵਰਤੋ/CD.** ਸਫਲਤਾਪੂਰਵਕ `azd up`ਤੋਂ ਬਾਅਦ, ਪਾਈਪਲਾਈਨ ਕੌਂਫਿਗਰ ਕਰੋ `azd pipeline config`ਨਾਲ। ਰਨਰ 'ਤੇ ਬੰਡਲ ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ ਤਿਆਰ ਕੀਤੀਆਂ ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਵਾਤਾਵਰਣ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲ ਕੇ ਰੱਖੋ।
+- **ਰੋਜ਼ਾਨਾ ਦੇ ਕੰਮ ਹੋਰ ਸੁਖਾਲੇ.** ਹਾਲੀਆ ਰਿਲੀਜ਼ਾਂ ਨੇ `azd init` ਨੂੰ ਆਈਡੈਂਪੋਟੈਂਟ ਬਣਾਇਆ (ਮੁੜ ਚਲਾਉਣਾ ਸੁਰੱਖਿਅਤ), `azd auth login` ਨੂੰ ਪੁਰਾਣੇ ਟੋਕਨ ਆਪਣੇ ਆਪ ਸਾਫ਼ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਇਆ, ਅਤੇ ਇੱਕ ਸੌਖਾ `azd tool` ਪਹਿਲੀ ਵਾਰ ਚਲਾਉਣ ਦਾ ਸੈੱਟਅੱਪ ਪ੍ਰੌਮਪਟ ਜੋੜਿਆ।
+- **ਮੁੱਖ ਵਰਕਫ਼ਲੋ ਨਹੀਂ ਬਦਲਿਆ.** ਭਾਵੇਂ ਤੁਸੀਂ todo ਐਪ, ਮਾਈਕ੍ਰੋਸਰਵਿਸ ਜਾਂ ਮਲਟੀ-ਏਜੰਟ AI ਹੱਲ ਡਿਪਲੌਇ ਕਰ ਰਹੇ ਹੋਵੋ, ਕਮਾਂਡਾਂ ਉਹੀ ਹਨ।
 
-> **Aspire ਉਪਭੋਗਤਾਵਾਂ ਲਈ ਨੋਟ:** Microsoft ਹੁਣ ਇਹ ਉਤਪਾਦ ਸਧਾਰਨ ਤੌਰ 'ਤੇ **Aspire** (ਪਹਿਲਾਂ ".NET Aspire") ਕਹਿੰਦਾ ਹੈ। azd ਦੀ Aspire ਸਹਾਇਤਾ ਬਦਲੀ ਨਹੀਂ ਹੈ — ਸਿਰਫ਼ ਨਾਮ ਅਪਡੇਟ ਹੋਇਆ ਹੈ।
+> **Aspire ਵਰਤੋਂਕਾਰਾਂ ਲਈ ਨੋਟ:** Microsoft ਹੁਣ ਇਸ ਉਤਪਾਦ ਨੂੰ ਸਿਰਫ਼ **Aspire** (ਪਹਿਲਾਂ ".NET Aspire")ਕਹਿੰਦਾ ਹੈ। azd ਦਾ Aspire ਸਮਰਥਨ ਨਹੀਂ ਬਦਲਿਆ—ਸਿਰਫ਼ ਨਾਮ ਅੱਪਡੇਟ ਹੋਇਆ ਹੈ।
 
-ਜੇਕਰ ਤੁਸੀਂ ਪਹਿਲਾਂ azd ਵਰਤਿਆ ਹੈ, ਤਾਂ AI ਸਹਾਇਤਾ ਕੁਦਰਤੀ ਵਾਧਾ ਹੈ — ਇਹ ਕੋਈ ਵੱਖਰੀ ਟੂਲ ਜਾਂ ਉੱਨਤ ਪਾਠ ਨਹੀਂ। ਜੇਕਰ ਤੁਸੀਂ ਨਵਾਂ ਆਰੰਭ ਕਰ ਰਹੇ ਹੋ, ਤੁਸੀਂ ਇੱਕੇ ਵਰਕਫਲੋ ਸਿੱਖੋਗੇ ਜੋ ਸਭ ਕੁਝ ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ।
+ਜੇ ਤੁਸੀਂ ਪਹਿਲਾਂ azd ਵਰਤਿਆ ਹੈ, ਤਾਂ AI ਸਮਰਥਨ ਇਸਦਾ ਕੁਦਰਤੀ ਵਿਸਥਾਰ ਹੈ—ਕੋਈ ਵੱਖਰਾ ਟੂਲ ਜਾਂ ਉੱਨਤ ਪੱਧਰ ਨਹੀਂ। ਜੇ ਤੁਸੀਂ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ ਇੱਕ ਅਜਿਹਾ ਵਰਕਫ਼ਲੋ ਸਿੱਖੋਗੇ ਜੋ ਹਰ ਚੀਜ਼ ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ।
 
 ---
 
-## 🚀 Azure Developer CLI (azd) ਕੀ ਹੈ?
+## 🚀 Azure Developer CLI ਕੀ ਹੈ (azd)?
 
-**Azure Developer CLI (azd)** ਇੱਕ ਵਿਕਾਸਕਰਤਾ-ਮਿਤਰ ਕਮਾਂਡ-লাইন ਟੂਲ ਹੈ ਜੋ Azure 'ਤੇ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੌਇ ਕਰਨਾ ਸੌਖਾ ਬਣਾਉਂਦਾ ਹੈ। Azure ਦੇ ਦਰਜਨ ਭਰੀ ਤੇ ਜੁੜਦਾ ਹੱਥੋਂ-ਹੱਥ ਸਰੋਤ ਬਣਾ ਕੇ ਦੇਣ ਦੀ ਥਾਂ, ਤੁਸੀਂ ਇੱਕ ਕਮਾਂਡ ਨਾਲ ਪੂਰੇ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਡਿਪਲੌਇ ਕਰ ਸਕਦੇ ਹੋ।
+**Azure Developer CLI (azd)** ਡਿਵੈਲਪਰਾਂ ਲਈ ਸੌਖਾ ਕਮਾਂਡ-ਲਾਈਨ ਟੂਲ ਹੈ ਜੋ Azure 'ਤੇ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਡਿਪਲੌਇ ਕਰਨਾ ਆਸਾਨ ਬਣਾਉਂਦਾ ਹੈ। ਦਰਜਨਾਂ Azure ਸਰੋਤਾਂ ਨੂੰ ਹੱਥੀਂ ਬਣਾਉਣ ਅਤੇ ਜੋੜਨ ਦੀ ਬਜਾਏ, ਤੁਸੀਂ ਇੱਕੋ ਕਮਾਂਡ ਨਾਲ ਪੂਰੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰ ਸਕਦੇ ਹੋ।
 
-### `azd up` ਦਾ ਜਾਦੂ
+### ਦਾ ਜਾਦੂ: `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +74,40 @@ Azure Developer CLI ਕਈ ਐਪਲੀਕੇਸ਼ਨ ਕਿਸਮਾਂ ਦਾ
 azd up
 ```
 
-ਟੈਮਪਲੇਟ ਐਪਲੀਕੇਸ਼ਨ ਅਤੇ ਇੰਫ੍ਰਾਸਟਰੱਕਚਰ ਸੰਰਚਨਾ ਦਿੰਦਾ ਹੈ। ਸਫਲ ਡਿਪਲੌਇ ਲਈ ਸਹਿਯੋਗ ਪ੍ਰਾਪਤ ਸਰਵਿਸਾਂ/ਮਾਡਲਾਂ, ਕਾਫ਼ੀ ਕੋਟਾ ਅਤੇ ਅਧਿਕਾਰ, ਸਹੀ ਇਨਪੁਟ ਅਤੇ ਡਿਪਲੌਇ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ। `azd up` ਆਪਣੇ ਆਪ ਟੈਮਪਲੇਟ ਨੂੰ ਸੁਰੱਖਿਅਤ, ਅਨੁਕੂਲ ਜਾਂ ਪ੍ਰੋਡੱਕਸ਼ਨ-ਤਈਆਰ ਨਹੀਂ ਬਣਾਉਂਦਾ।
+ਟੈਂਪਲੇਟ ਐਪਲੀਕੇਸ਼ਨ ਅਤੇ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦੀ ਸੰਰਚਨਾ ਦਿੰਦਾ ਹੈ। ਸਫਲ ਡਿਪਲੌਇਮੈਂਟ ਲਈ ਫਿਰ ਵੀ ਸਮਰਥਿਤ ਸੇਵਾਵਾਂ/ਮਾਡਲ, ਲੋੜੀਂਦਾ ਕੋਟਾ ਅਤੇ ਇਜਾਜ਼ਤਾਂ, ਸਹੀ ਇਨਪੁੱਟ ਅਤੇ ਡਿਪਲੌਇ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਪੁਸ਼ਟੀ ਲਾਜ਼ਮੀ ਹੈ। `azd up` ਆਪਣੇ ਆਪ ਕਿਸੇ ਟੈਂਪਲੇਟ ਨੂੰ ਸੁਰੱਖਿਅਤ, ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਜਾਂ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ ਨਹੀਂ ਬਣਾਉਂਦਾ।
 
 ---
 
-## ❓ Azure Developer CLI ਅਤੇ Azure CLI ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?
+## ❓ Azure Developer CLI ਬਨਾਮ Azure CLI: ਕੀ ਫ਼ਰਕ ਹੈ?
 
-ਇਹ ਸੱਭ ਤੋਂ ਸਧਾਰਨ ਸਵਾਲ ਹੈ ਜੋ ਸ਼ੁਰੂਆਤੀ ਪੁੱਛਦੇ ਹਨ। ਇੱਥੇ ਸਧਾਰਨ ਜਵਾਬ ਹੈ:
+ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲੇ ਇਹ ਸਵਾਲ ਸਭ ਤੋਂ ਵੱਧ ਪੁੱਛਦੇ ਹਨ। ਸੌਖਾ ਜਵਾਬ ਇਹ ਹੈ:
 
 | ਵਿਸ਼ੇਸ਼ਤਾ | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **ਮਕਸਦ** | ਵੱਖ-ਵੱਖ Azure ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧਨ | ਪੂਰੇ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਡਿਪਲੌਇ ਕਰਨਾ |
-| **ਦ੍ਰਿਸ਼ਟਿਕੋਣ** | ਢਾਂਚਾਗਤ ਧਿਆਨ | ਐਪਲੀਕੇਸ਼ਨਧਾਰਿਤ ਧਿਆਨ |
+| **ਉਦੇਸ਼** | ਵੱਖ-ਵੱਖ Azure ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧਨ | ਪੂਰੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰਨਾ |
+| **ਦ੍ਰਿਸ਼ਟੀਕੋਣ** | ਬੁਨਿਆਦੀ ਢਾਂਚੇ 'ਤੇ ਕੇਂਦਰਿਤ | ਐਪਲੀਕੇਸ਼ਨ 'ਤੇ ਕੇਂਦਰਿਤ |
 | **ਉਦਾਹਰਨ** | `az webapp create --name myapp...` | `azd up` |
-| **ਸਿੱਖਣ ਦੀ ਲਹਿਰ** | Azure ਸਰਵਿਸਾਂ ਜਾਣਨੀ ਲਾਜ਼ਮੀ | ਆਪਣੀ ਐਪ ਜਾਣੋ |
-| **ਸਭ ਤੋਂ ਵਧੀਆ ਕਿਸ ਲਈ** | DevOps, ਢਾਂਚਾ | ਵਿਕਾਸਕਰਤਾ, ਪ੍ਰੋਟੋਟਾਇਪਿੰਗ |
+| **ਸਿੱਖਣ ਦੀ ਮੁਸ਼ਕਲ** | Azure ਸੇਵਾਵਾਂ ਦੀ ਜਾਣਕਾਰੀ ਲਾਜ਼ਮੀ ਹੈ | ਸਿਰਫ਼ ਆਪਣੀ ਐਪ ਦੀ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ |
+| **ਸਭ ਤੋਂ ਵਧੀਆ ਵਰਤੋਂ** | DevOps, ਬੁਨਿਆਦੀ ਢਾਂਚਾ | ਡਿਵੈਲਪਰ, ਪ੍ਰੋਟੋਟਾਈਪ ਬਣਾਉਣਾ |
 
-### ਸਧਾਰਨ ਤੁਲਨਾ
+### ਸੌਖੀ ਉਦਾਹਰਨ
 
-- **Azure CLI** ਇਸ ਤਰ੍ਹਾਂ ਹੈ ਜਿਵੇਂ ਤੁਹਾਡੇ ਕੋਲ ਘਰ ਬਣਾਉਣ ਲਈ ਸਾਰੇ ਸੰਦ ਹਨ - ਕੂਟੜੇ, ਆਰੀ, ਕੀਲਾਂ। ਤੁਸੀਂ ਕੁਝ ਵੀ ਬਣਾ ਸਕਦੇ ਹੋ, ਪਰ ਤੁਹਾਨੂੰ ਨਿਰਮਾਣ ਜਾਣਨਾ ਪੈਂਦਾ ਹੈ।
-- **Azure Developer CLI** ਇਸ ਤਰ੍ਹਾਂ ਹੈ ਜਿਵੇਂ ਤੁਸੀਂ ਇੱਕ ਠੇਕੈਦਾਰ ਨੂੰ ਭਾੜੇ 'ਤੇ ਲੈਂਦੇ ਹੋ - ਤੁਸੀਂ ਦੱਸਦੇ ਹੋ ਕਿ ਕੀ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ ਉਹ ਨਿਰਮਾਣ ਸੰਭਾਲਦਾ ਹੈ।
+- **Azure CLI** ਘਰ ਬਣਾਉਣ ਲਈ ਸਾਰੇ ਔਜ਼ਾਰ ਹੋਣ ਵਰਗਾ ਹੈ—ਹਥੌੜੇ, ਆਰੇ, ਕਿੱਲ। ਤੁਸੀਂ ਕੁਝ ਵੀ ਬਣਾ ਸਕਦੇ ਹੋ, ਪਰ ਤੁਹਾਨੂੰ ਉਸਾਰੀ ਦੀ ਜਾਣਕਾਰੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।
+- **Azure Developer CLI** ਠੇਕੇਦਾਰ ਰੱਖਣ ਵਰਗਾ ਹੈ—ਤੁਸੀਂ ਦੱਸਦੇ ਹੋ ਕਿ ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਉਹ ਉਸਾਰੀ ਸੰਭਾਲਦੇ ਹਨ।
 
-### ਕਦੋਂ ਕਿਹੜਾ ਵਰਤਣਾ ਹੈ
+### ਕਿਸਨੂੰ ਕਦੋਂ ਵਰਤਣਾ ਹੈ
 
-| ਸਥਿਤੀ | ਇਸਨੂੰ ਵਰਤੋ |
+| ਸਥਿਤੀ | ਇਹ ਵਰਤੋ |
 |----------|----------|
-| "ਮੈਂ ਆਪਣੀ ਵੈੱਬ ਐਪ ਤੇਜ਼ੀ ਨਾਲ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ" | `azd up` |
-| "ਮੈਨੂੰ ਸਿਰਫ ਇੱਕ ਸਟੋਰੇਜ ਖਾਤਾ ਬਣਾਉਣਾ ਹੈ" | `az storage account create` |
-| "ਮੈਂ ਪੂਰਾ AI ਐਪਲੀਕੇਸ਼ਨ ਬਣਾ ਰਿਹਾ ਹਾਂ" | `azd init --template azure-search-openai-demo` |
-| "ਮੈਨੂੰ ਇੱਕ ਨਿਰਦਿਸ਼ਟ Azure ਸਰੋਤ ਵਿੱਚ ਡੀਬੱਗ ਕਰਨਾ ਹੈ" | `az resource show` |
-| "ਮੈਂ ਆਪਣੀ ਟਿਕਾਣਾ ਬਣਾਈ ਉਤਪਾਦਨ ਵਾਤਾਵਰਣ ਵਿੱਚ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ" | ਸੰਰਚਨਾ, ਪਹੁੰਚ, ਲਾਗਤ, ਅਤੇ ਓਪਰੇਸ਼ਨਲ ਗੇਟਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਪਹਿਲਾਂ `azd up --environment production` |
+| "ਮੈਂ ਆਪਣੀ ਵੈੱਬ ਐਪ ਜਲਦੀ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ" | `azd up` |
+| "ਮੈਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਸਟੋਰੇਜ ਖਾਤਾ ਬਣਾਉਣ ਦੀ ਲੋੜ ਹੈ" | `az storage account create` |
+| "ਮੈਂ ਇੱਕ ਪੂਰੀ AI ਐਪਲੀਕੇਸ਼ਨ ਬਣਾ ਰਿਹਾ ਹਾਂ" | `azd init --template azure-search-openai-demo` |
+| "ਮੈਨੂੰ ਕਿਸੇ ਖਾਸ Azure ਸਰੋਤ ਦੀ ਡੀਬੱਗਿੰਗ ਕਰਨੀ ਹੈ" | `az resource show` |
+| "ਮੈਂ ਆਪਣੇ ਕੌਂਫਿਗਰ ਕੀਤੇ ਪ੍ਰੋਡਕਸ਼ਨ ਵਾਤਾਵਰਣ ਵਿੱਚ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ" | ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਸੰਰਚਨਾ, ਪਹੁੰਚ, ਲਾਗਤ ਅਤੇ ਸੰਚਾਲਨ ਸੰਬੰਧੀ ਮਨਜ਼ੂਰੀਆਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ: `azd up --environment production` |
 
-### ਇਹ ਦੋਵੇਂ ਮਿਲ ਕੇ ਕੰਮ ਕਰਦੇ ਹਨ!
+### ਇਹ ਇਕੱਠੇ ਕੰਮ ਕਰਦੇ ਹਨ!
 
-AZD ਅਤੇ Azure CLI ਦੀ ਅਲੱਗ-ਅਲੱਗ ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਸੰਰਚਨਾ ਹੈ। AZD ਲਈ `azd auth login` ਅਤੇ ਜਦੋਂ ਹਾਂਗ ਜਾਂ ਡਾਇਗਨੋਸਟਿਕ ਕਮਾਂਡ ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ Azure CLI ਦੀ ਲੋੜ ਹੈ ਤਾਂ `az login` ਵਰਤੋਂ। ਤੁਸੀਂ ਦੋਹਾਂ ਵਰਤ ਸਕਦੇ ਹੋ:
+AZD ਅਤੇ Azure CLI ਦੇ ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਸੰਰਚਨਾ ਵੱਖਰੇ ਹਨ। ਵਰਤੋ `azd auth login` AZD ਲਈ, ਅਤੇ `az login` ਜਦੋਂ ਕਿਸੇ ਹੂਕ ਜਾਂ ਜਾਂਚ ਕਮਾਂਡ ਨੂੰ ਖਾਸ ਤੌਰ 'ਤੇ Azure CLI ਦੀ ਲੋੜ ਹੋਵੇ। ਤੁਸੀਂ ਦੋਵੇਂ ਵਰਤ ਸਕਦੇ ਹੋ:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +118,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Awesome AZD ਵਿੱਚ ਟੈਮਪਲੇਟ ਲੱਭੋ
+## 🌟 Awesome AZD ਵਿੱਚ ਟੈਂਪਲੇਟ ਲੱਭੋ
 
-ਖਾਲੀ ਸ਼ੁਰੂਆਤ ਨਾ ਕਰੋ! **Awesome AZD** ਤਿਆਰ-ਕਰਨ ਵਾਲੇ ਟੈਮਪਲੇਟਸ ਦਾ ਕਮਿਊਨਿਟੀ ਕਲੈਕਸ਼ਨ ਹੈ:
+ਬਿਲਕੁਲ ਸ਼ੁਰੂ ਤੋਂ ਸ਼ੁਰੂ ਨਾ ਕਰੋ! **Awesome AZD** ਡਿਪਲੌਇ ਕਰਨ ਲਈ ਤਿਆਰ ਟੈਂਪਲੇਟਾਂ ਦਾ ਕਮਿਊਨਿਟੀ ਸੰਗ੍ਰਹਿ ਹੈ:
 
 | ਸਰੋਤ | ਵੇਰਵਾ |
 |----------|-------------|
-| 🔗 [**Awesome AZD ਗੈਲਰੀ**](https://azure.github.io/awesome-azd/) | 200+ ਟੈਮਪਲੇਟ ਇਕ ਕਲਿੱਕ ਨਾਲ ਡਿਪਲੌਇ ਕਰੋ |
-| 🔗 [**ਇੱਕ ਟੈਮਪਲੇਟ ਜਮ੍ਹਾਂ ਕਰੋ**](https://github.com/Azure/awesome-azd/issues) | ਆਪਣਾ ਟੈਮਪਲੇਟ ਕਮਿਊਨਿਟੀ ਨੂੰ ਦਿਓ |
-| 🔗 [**GitHub ਰਿਪੋਜ਼ਿਟਰੀ**](https://github.com/Azure/awesome-azd) | ਸਟਾਰ ਕਰੋ ਅਤੇ ਸਰੋਤ ਵੇਖੋ |
+| 🔗 [**Awesome AZD ਗੈਲਰੀ**](https://azure.github.io/awesome-azd/) | ਇੱਕ ਕਲਿੱਕ ਨਾਲ ਡਿਪਲੌਇ ਹੋਣ ਵਾਲੇ 200 ਤੋਂ ਵੱਧ ਟੈਂਪਲੇਟ ਦੇਖੋ |
+| 🔗 [**ਟੈਂਪਲੇਟ ਜਮ੍ਹਾਂ ਕਰੋ**](https://github.com/Azure/awesome-azd/issues) | ਕਮਿਊਨਿਟੀ ਵਿੱਚ ਆਪਣਾ ਟੈਂਪਲੇਟ ਯੋਗਦਾਨ ਵਜੋਂ ਦਿਓ |
+| 🔗 [**GitHub ਰਿਪੋਜ਼ਟਰੀ**](https://github.com/Azure/awesome-azd) | ਸਟਾਰ ਦਿਓ ਅਤੇ ਸਰੋਤ ਕੋਡ ਦੇਖੋ |
 
-### Awesome AZD ਤੋਂ ਲੋਕਪ੍ਰਿਯ AI ਟੈਮਪਲੇਟ
+### Awesome AZD ਦੇ ਪ੍ਰਸਿੱਧ AI ਟੈਂਪਲੇਟ
 
-ਇਕ ਟੈਮਪਲੇਟ ਨੂੰ ਉਸਦੇ ਆਪਣੇ ਖਾਲੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਚੁਣੋ; ਹੇਠਾਂ ਦਿੱਤੇ ਕਮਾਂਡ ਵਿਕਲਪ ਹਨ। ਆਖਰੀ `.` ਉਸ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।
+ਇੱਕ ਟੈਂਪਲੇਟ ਚੁਣੋ ਅਤੇ ਉਸ ਲਈ ਵੱਖਰੀ ਖਾਲੀ ਡਾਇਰੈਕਟਰੀ ਵਰਤੋ; ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕਮਾਂਡਾਂ ਇੱਕ-ਦੂਜੇ ਦੇ ਵਿਕਲਪ ਹਨ। ਅੰਤ ਵਿੱਚ ਦਿੱਤਾ `.` ਉਸ ਡਾਇਰੈਕਟਰੀ ਨੂੰ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -147,7 +147,7 @@ azd init --template get-started-with-ai-agents .
 
 ## 🎯 3 ਕਦਮਾਂ ਵਿੱਚ ਸ਼ੁਰੂਆਤ
 
-ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਇਹ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡਾ ਮਸ਼ੀਨ ਉਸ ਟੈਮਪਲੇਟ ਲਈ ਤਿਆਰ ਹੈ ਜਿਸਨੂੰ ਤੁਸੀਂ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ:
+ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡੀ ਮਸ਼ੀਨ ਉਸ ਟੈਂਪਲੇਟ ਲਈ ਤਿਆਰ ਹੈ ਜੋ ਤੁਸੀਂ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ:
 
 **Windows:**
 ```powershell
@@ -159,7 +159,7 @@ azd init --template get-started-with-ai-agents .
 bash ./validate-setup.sh
 ```
 
-ਜੇ ਕੋਈ ਵੀ ਜ਼ਰੂਰੀ ਚੈੱਕ ਫੇਲ੍ਹ ਹੁੰਦਾ ਹੈ, ਪਹਿਲਾਂ ਉਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਫਿਰ ਤੇਜ਼ ਸ਼ੁਰੂਆਤ ਨਾਲ ਜਾਰੀ ਰੱਖੋ।
+ਜੇ ਕੋਈ ਲੋੜੀਂਦੀ ਜਾਂਚ ਅਸਫਲ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਪਹਿਲਾਂ ਉਸਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਫਿਰ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ ਜਾਰੀ ਰੱਖੋ।
 
 ### ਕਦਮ 1: AZD ਇੰਸਟਾਲ ਕਰੋ (2 ਮਿੰਟ)
 
@@ -188,7 +188,7 @@ az login
 azd auth login
 ```
 
-ਜੇ ਤੁਹਾਨੂੰ ਪਤਾ ਨਹੀਂ ਕਿ ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਚਾਹੀਦਾ ਹੈ, ਤਾਂ [ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਸੈਟਅੱਪ](docs/chapter-01-foundation/installation.md#authentication-setup) ਵਿੱਚ ਪੂਰਾ ਸੈੱਟਅੱਪ ਪ੍ਰਕਿਰਿਆ ਫਾਲੋ ਕਰੋ।
+ਜੇ ਤੁਹਾਨੂੰ ਪੱਕਾ ਨਹੀਂ ਕਿ ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਚਾਹੀਦਾ ਹੈ, ਤਾਂ ਪੂਰੀ ਸੈੱਟਅੱਪ ਪ੍ਰਕਿਰਿਆ ਦੀ ਪਾਲਣਾ ਕਰੋ: [ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਸੈੱਟਅੱਪ](docs/chapter-01-foundation/installation.md#authentication-setup).
 
 ### ਕਦਮ 3: ਆਪਣੀ ਪਹਿਲੀ ਐਪ ਡਿਪਲੌਇ ਕਰੋ
 
@@ -200,9 +200,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**🎉 ਇਹ ਹੋਇਆ!** ਤੁਹਾਡੀ ਐਪ ਹੁਣ Azure 'ਤੇ ਲਾਈਵ ਹੈ।
+**🎉 ਬੱਸ ਹੋ ਗਿਆ!** ਤੁਹਾਡੀ ਐਪ ਹੁਣ Azure 'ਤੇ ਲਾਈਵ ਹੈ।
 
-### ਸਾਫ਼-ਸੁਥਰਾ (ਭੁੱਲਣਾ ਨਾ!)
+### ਸਰੋਤ ਸਾਫ਼ ਕਰੋ (ਭੁੱਲਣਾ ਨਹੀਂ!)
 
 ```bash
 # Remove all resources when done experimenting
@@ -213,114 +213,114 @@ azd down --force --purge
 
 ## 📚 ਇਸ ਕੋਰਸ ਨੂੰ ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ
 
-ਇਹ ਕੋਰਸ **ਪ੍ਰਗਤੀਸ਼ੀਲ ਸਿੱਖਣ** ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ - ਜਿੱਥੇ ਤੁਸੀਂ ਆਰਾਮਦਾਇਕ ਹੋ, ਉਥੋਂ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਅੱਗੇ ਵਧੋ:
+ਇਹ ਕੋਰਸ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ **ਕਦਮ-ਦਰ-ਕਦਮ ਸਿੱਖਣ ਲਈ** —ਜਿੱਥੇ ਤੁਸੀਂ ਸਹਿਜ ਮਹਿਸੂਸ ਕਰਦੇ ਹੋ ਉੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਹੌਲੀ-ਹੌਲੀ ਅੱਗੇ ਵਧੋ:
 
-| ਤੁਹਾਡਾ ਅਨੁਭਵ | ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ |
+| ਤੁਹਾਡਾ ਤਜਰਬਾ | ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ |
 |-----------------|------------|
-| **ਬਿਲਕੁਲ ਨਵਾਂ Azure ਲਈ** | [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ](#-chapter-1-foundation--quick-start) |
-| **Azure ਜਾਣਦਾ ਹੈ, AZD ਨਵਾਂ** | [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ](#-chapter-1-foundation--quick-start) |
-| **AI ਐਪ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ** | [ਅਧਿਆਇ 2: AI-ਪਹਿਲੀ ਵਿਕਾਸ](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **ਹٿਾਂ-ਤੋਂ-ਕੰਮ ਪ੍ਰੈਕਟਿਸ ਚਾਹੀਦੀ ਹੈ** | [🎓 ਇੰਟਰਐਕਟਿਵ ਵਰਕਸ਼ਾਪ](workshop/README.md) - 3-4 ਘੰਟੇ ਦੀ ਮਦਦਗਾਰ ਲੈਬ |
-| **ਪ੍ਰੋਡਕਸ਼ਨ ਪੈਟਰਨਸ ਚਾਹੀਦੇ ਹਨ** | [ਅਧਿਆਇ 8: ਉਤਪਾਦਨ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼](#-chapter-8-production--enterprise-patterns) |
+| **Azure ਲਈ ਬਿਲਕੁਲ ਨਵੇਂ** | [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ](#-chapter-1-foundation--quick-start) |
+| **Azure ਜਾਣਦੇ ਹੋ, AZD ਲਈ ਨਵੇਂ ਹੋ** | [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ](#-chapter-1-foundation--quick-start) |
+| **AI ਐਪਾਂ ਡਿਪਲੌਇ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ** | [ਅਧਿਆਇ 2: AI-ਪਹਿਲਾ ਵਿਕਾਸ](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **ਵਿਹਾਰਕ ਅਭਿਆਸ ਚਾਹੁੰਦੇ ਹੋ** | [🎓 ਇੰਟਰਐਕਟਿਵ ਵਰਕਸ਼ਾਪ](workshop/README.md) — 3-4 ਘੰਟੇ ਦੀ ਮਾਰਗਦਰਸ਼ਿਤ ਲੈਬ |
+| **ਪ੍ਰੋਡਕਸ਼ਨ ਪੈਟਰਨਾਂ ਦੀ ਲੋੜ ਹੈ** | [ਅਧਿਆਇ 8: ਪ੍ਰੋਡਕਸ਼ਨ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼](#-chapter-8-production--enterprise-patterns) |
 
-### ਤੇਜ਼ ਸੈਟਅੱਪ
+### ਤੁਰੰਤ ਸੈੱਟਅੱਪ
 
-1. **ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਨੂੰ ਫੋਰਕ ਕਰੋ**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **ਇਸ ਨੂੰ ਕਲੋਨ ਕਰੋ**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ**: [Azure Discord ਕਮਿਊਨਿਟੀ](https://discord.com/invite/ByRwuEEgH4)
+1. **ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਨੂੰ ਫੋਰਕ ਕਰੋ**: [![GitHub ਫੋਰਕ](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **ਇਸਨੂੰ ਕਲੋਨ ਕਰੋ**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **ਮਦਦ ਲਵੋ**: [Azure Discord ਕਮਿਊਨਿਟੀ](https://discord.com/invite/ByRwuEEgH4)
 
-> **ਕੀ ਤੁਸੀਂ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਕਲੋਨ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?**
+> **ਲੋਕਲ ਤੌਰ 'ਤੇ ਕਲੋਨ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?**
 
-> ਇਹ ਰਿਪੋਜ਼ਿਟਰੀ 50+ ਭਾਸ਼ਾ ਅਨੁਵਾਦ ਸ਼ਾਮਿਲ ਕਰਦੀ ਹੈ ਜੋ ਡਾਊਨਲੋਡ ਦਾ ਆਕਾਰ ਕਾਫੀ ਵਧਾਉਂਦੇ ਹਨ। ਬਿਨਾਂ ਅਨੁਵਾਦਾਂ ਦੇ ਕਲੋਨ ਕਰਨ ਲਈ, sparse checkout ਵਰਤੋਂ:
+> ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਵਿੱਚ 50 ਤੋਂ ਵੱਧ ਭਾਸ਼ਾਵਾਂ ਦੇ ਅਨੁਵਾਦ ਸ਼ਾਮਲ ਹਨ, ਜਿਸ ਨਾਲ ਡਾਊਨਲੋਡ ਦਾ ਆਕਾਰ ਕਾਫ਼ੀ ਵੱਧ ਜਾਂਦਾ ਹੈ। ਅਨੁਵਾਦਾਂ ਤੋਂ ਬਿਨਾਂ ਕਲੋਨ ਕਰਨ ਲਈ, sparse checkout ਵਰਤੋ:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> ਇਹ ਤੁਹਾਨੂੰ ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਲਈ ਸਭ ਕੁਝ ਤੇਜ਼ ਡਾਊਨਲੋਡ ਨਾਲ ਦਿੰਦਾ ਹੈ।
+> ਇਸ ਨਾਲ ਤੁਹਾਨੂੰ ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਲਈ ਲੋੜੀਂਦੀ ਹਰ ਚੀਜ਼ ਮਿਲੇਗੀ ਅਤੇ ਡਾਊਨਲੋਡ ਵੀ ਕਾਫ਼ੀ ਤੇਜ਼ ਹੋਵੇਗਾ।
 
 
-## ਕੋਰਸ ਦਾ ਝਲਕ
+## ਕੋਰਸ ਦੀ ਸੰਖੇਪ ਜਾਣਕਾਰੀ
 
-ਸਰਗਠਿਤ ਅਧਿਆਅਾਂ ਰਾਹੀਂ ਪ੍ਰਗਟਸ਼ੀਲ ਸਿੱਖਿਆ ਲਈ ਮਾਸਟਰ Azure Developer CLI (azd) ਪ੍ਰਾਪਤ ਕਰੋ। **ਮਾਈਕਰੋਸੌਫਟ ਫਾਊਂਡਰੀ ਇੰਟੀਗਰੇਸ਼ਨ ਨਾਲ AI ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇਮੈਂਟ 'ਤੇ ਖ਼ਾਸ ਧਿਆਨ।**
+ਕ੍ਰਮਵਾਰ ਸਿੱਖਣ ਲਈ ਬਣਾਏ ਅਧਿਆਇਆਂ ਰਾਹੀਂ Azure Developer CLI (azd) ਵਿੱਚ ਮੁਹਾਰਤ ਹਾਸਲ ਕਰੋ। **Microsoft Foundry ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਨਾਲ AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਦੀ ਡਿਪਲੌਇਮੈਂਟ 'ਤੇ ਵਿਸ਼ੇਸ਼ ਧਿਆਨ।**
 
-### ਆਧੁਨਿਕ ਡਿਵੈਲਪਰਾਂ ਲਈ ਇਹ ਕੋਰਸ ਜ਼ਰੂਰੀ ਕਿਉਂ ਹੈ
+### ਆਧੁਨਿਕ ਡਿਵੈਲਪਰਾਂ ਲਈ ਇਹ ਕੋਰਸ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ
 
-AI ਵਰਕਲੋਡਜ਼ ਨੂੰ ਡਿਪਲੋਇ ਕਰਨ ਵਾਲੇ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਆਮ ਤੌਰ 'ਤੇ ਸਹਾਇਤਾ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
-- ਗੁੰਝਲਦਾਰ ਬਹੁ-ਸੇਵਾ AI ਆਰਕੀਟੈਕਚਰ
-- ਉਤਪਾਦਨ AI ਡਿਪਲੋਇਮੈਂਟ ਸ੍ਰੇਸ਼ਠ ਅਭਿਆਸ  
-- Azure AI ਸੇਵਾ ਇੰਟੀਗਰੇਸ਼ਨ ਅਤੇ ਕਾਨਫਿਗਰੇਸ਼ਨ
-- AI ਵਰਕਲੋਡਜ਼ ਲਈ ਲਾਗਤ ਅਨੁਕੂਲਤਾ
-- AI-ਵਿਸ਼ੇਸ਼ ਡਿਪਲੋਇ ਮਸਲੇ ਹੱਲ ਕਰਨਾ
+AI ਵਰਕਲੋਡ ਡਿਪਲੌਇ ਕਰਨ ਵਾਲੇ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਆਮ ਤੌਰ 'ਤੇ ਇਨ੍ਹਾਂ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
+- ਜਟਿਲ, ਕਈ ਸੇਵਾਵਾਂ ਵਾਲੇ AI ਆਰਕੀਟੈਕਚਰ
+- ਪ੍ਰੋਡਕਸ਼ਨ ਵਿੱਚ AI ਡਿਪਲੌਇ ਕਰਨ ਦੇ ਸਭ ਤੋਂ ਵਧੀਆ ਤਰੀਕੇ  
+- Azure AI ਸੇਵਾਵਾਂ ਦਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਕੌਂਫਿਗਰੇਸ਼ਨ
+- AI ਵਰਕਲੋਡਾਂ ਲਈ ਲਾਗਤ ਅਨੁਕੂਲਨ
+- AI-ਵਿਸ਼ੇਸ਼ ਡਿਪਲੌਇਮੈਂਟ ਸਮੱਸਿਆਵਾਂ ਦਾ ਨਿਪਟਾਰਾ
 
-### ਸਿੱਖਣ ਦੇ ਲਕੜੀ
+### ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
 
-ਇਸ ਸਰਗਠਿਤ ਕੋਰਸ ਨੂੰ ਪੂਰਾ ਕਰਕੇ, ਤੁਸੀਂ:
-- **AZD ਬੁਨਿਆਦੀ ਗਿਆਨ ਵਿੱਚ ਮਾਹਰ ਬਣੋ**: ਮੁੱਖ ਧਾਰਾਵਾਂ, ਸਥਾਪਨਾ ਅਤੇ ਕਾਨਫਿਗਰੇਸ਼ਨ
-- **AI ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇ ਕਰੋ**: Microsoft Foundry ਸੇਵਾਵਾਂ ਨਾਲ AZD ਵਰਤੋਂ
-- **Infrastructure as Code ਲਾਗੂ ਕਰੋ**: Bicep ਟੈਮਪਲੇਟਾਂ ਨਾਲ Azure ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧਨ
-- **ਡਿਪਲੋਇਮੈਂਟ ਮੁਸ਼ਕਲਾਂ ਹੱਲ ਕਰੋ**: ਆਮ ਸਮੱਸਿਆਵਾਂ ਦਾ ਸਮਾਧਾਨ ਅਤੇ ਸਮੱਸਿਆਸ਼ੋਧਨ
-- **ਉਤਪਾਦਨ ਲਈ ਅਨੁਕੂਲ ਬਣਾਓ**: ਸੁਰੱਖਿਆ, ਸਕੇਲਿੰਗ, ਨਿਗਰਾਨੀ ਅਤੇ ਕਿਰਾਇਆ ਪ੍ਰਬੰਧਨ
-- **ਬਹੁ-ਏਜੰਟ ਹੱਲ ਬਣਾੳ਼**: ਗੁੰਝਲਦਾਰ AI ਆਰਕੀਟੈਕਚਰ ਡਿਪਲੋਇ ਕਰੋ
+ਇਸ ਕ੍ਰਮਬੱਧ ਕੋਰਸ ਨੂੰ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ:
+- **AZD ਦੇ ਬੁਨਿਆਦੀ ਸਿਧਾਂਤਾਂ ਵਿੱਚ ਮੁਹਾਰਤ ਹਾਸਲ ਕਰੋਗੇ**: ਮੁੱਖ ਧਾਰਨਾਵਾਂ, ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਕੌਂਫਿਗਰੇਸ਼ਨ
+- **AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰੋਗੇ**: Microsoft Foundry ਸੇਵਾਵਾਂ ਨਾਲ AZD ਵਰਤੋ
+- **Infrastructure as Code ਲਾਗੂ ਕਰੋਗੇ**: Bicep ਟੈਂਪਲੇਟਾਂ ਨਾਲ Azure ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ
+- **ਡਿਪਲੌਇਮੈਂਟਾਂ ਦੀ ਸਮੱਸਿਆ ਹੱਲ ਕਰੋਗੇ**: ਆਮ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰੋ ਅਤੇ ਗੜਬੜਾਂ ਦੀ ਜਾਂਚ ਕਰੋ
+- **ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਅਨੁਕੂਲਨ ਕਰੋਗੇ**: ਸੁਰੱਖਿਆ, ਸਕੇਲਿੰਗ, ਨਿਗਰਾਨੀ ਅਤੇ ਲਾਗਤ ਪ੍ਰਬੰਧਨ
+- **ਮਲਟੀ-ਏਜੰਟ ਹੱਲ ਬਣਾਓਗੇ**: ਜਟਿਲ AI ਆਰਕੀਟੈਕਚਰ ਡਿਪਲੌਇ ਕਰੋ
 
-## ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ: ਖਾਤੇ, ਪਹੁੰਚ ਅਤੇ ਧਾਰਣਾਵਾਂ
+## ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ: ਖਾਤੇ, ਪਹੁੰਚ ਅਤੇ ਮੁੱਢਲੀਆਂ ਧਾਰਨਾਵਾਂ
 
-ਪਹਿਲੇ ਚੈਪਟਰ ਤੋਂ ਪਹਿਲਾਂ, ਇਹ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡੇ ਕੋਲ ਹੇਠ ਲਿਖੀਆਂ ਚੀਜ਼ਾਂ ਹਨ। ਇਸ ਗਾਈਡ ਵਿੱਚ ਬਾਅਦ ਦੀਆਂ ਸਥਾਪਨਾ ਕਦਮ ਪਹਿਲਾਂ ਤੋਂ ਮੁੱਖ ਧਾਰਾਵਾਂ ਦੇ ਤੌਰ 'ਤੇ ਮੰਨੇ ਜਾ ਰਹੇ ਹਨ।
+ਅਧਿਆਇ 1 ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਚੀਜ਼ਾਂ ਤਿਆਰ ਹਨ। ਇਸ ਗਾਈਡ ਵਿੱਚ ਅੱਗੇ ਦਿੱਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ਕਦਮ ਇਹ ਮੰਨਦੇ ਹਨ ਕਿ ਇਹ ਮੁੱਢਲੀਆਂ ਤਿਆਰੀਆਂ ਪਹਿਲਾਂ ਹੀ ਪੂਰੀਆਂ ਹਨ।
 
-- **ਇੱਕ Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ**: ਤੁਸੀਂ ਆਪਣੇ ਕੰਮ ਜਾਂ ਖੁਦ ਦੇ ਖਾਤੇ ਤੋਂ ਮੌਜੂਦਾ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਰਤ ਸਕਦੇ ਹੋ, ਜਾਂ ਸ਼ੁਰੂਆਤ ਲਈ [ਫ਼ਰੀ ਟਰਾਇਲ](https://aka.ms/azurefreetrial) ਤਿਆਰ ਕਰ ਸਕਦੇ ਹੋ।
-- **Azure ਸਰੋਤੇ ਬਣਾਉਣ ਦੀ ਅਨੁਮਤੀ**: ਜ਼ਿਆਦਾਤਰ ਅਭਿਆਸਾਂ ਲਈ, ਤੁਹਾਡੇ ਕੋਲ ਨਿਸ਼ਾਨਾ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਸਰੋਤ ਸਮੂਹ 'ਤੇ ਘੱਟੋ-ਘੱਟ **ਕੰਟ੍ਰੀਬਿਊਟਰ** ਪਹੁੰਚ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ। ਕੁਝ ਚੈਪਟਰਾਂ ਵਿੱਚ ਇਹ ਮੰਨਿਆ ਜਾ ਸਕਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਸਰੋਤ ਸਮੂਹ, ਪਰਬੰਧਿਤ ਪਛਾਣਾਂ ਅਤੇ RBAC ਅਸਾਇਨਮੈਂਟ ਵੀ ਬਣਾਉਂਦੇ ਹੋ।
-- [**ਇੱਕ GitHub ਖਾਤਾ**](https://github.com): ਇਹ ਰਿਪੋਜ਼ਿਟਰੀ ਫੋਰਕ ਕਰਨ, ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਟ੍ਰੈਕ ਕਰਨ ਅਤੇ ਵਰਕਸ਼ਾਪ ਲਈ GitHub ਕੋਡਸਪੇਸ ਵਰਤੋਂ ਲਈ ਲੋੜੀਂਦਾ ਹੈ।
-- **ਟੈਮਪਲੇਟ ਰਨਟਾਈਮ ਲੋੜਾਂ**: ਕੁਝ ਟੈਮਪਲੇਟਾਂ ਨੂੰ Node.js, Python, Java, ਜਾਂ Docker ਵਰਗੇ ਸਥਾਨਕ ਔਜ਼ਾਰਾਂ ਦੀ ਲੋੜ ਹੈ। ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੈਟਅਪ ਵੈਧਤਾ ਜਾਂਚ ਚਲਾਓ ਤਾਂ ਜੋ ਦੇਰ ਨਾਲ ਕਮੀ ਨਾ ਆਵੇ।
-- **ਮੁਲ ਭਾਸ਼ਾ ਕਮਾਂਡ ਲਾਈਨ ਜਾਣੂ**: ਤੁਸੀਂ ਮਾਹਰ ਹੋਣ ਦੀ ਲੋੜ ਨਹੀਂ, ਪਰ ਤੁਹਾਨੂੰ ਢੰਗ ਨਾਲ ਕਮਾਂਡਾਂ ਜਿਵੇਂ ਕਿ `git clone`, `azd auth login`, ਅਤੇ `azd up` ਚਲਾਉਣਾ ਆਉਣਾ ਚਾਹੀਦਾ ਹੈ।
+- **ਇੱਕ Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ**: ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਤੁਸੀਂ ਕੰਮ ਵਾਲੀ ਮੌਜੂਦਾ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਆਪਣੇ ਖਾਤੇ ਦੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਰਤ ਸਕਦੇ ਹੋ, ਜਾਂ [ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼](https://aka.ms/azurefreetrial) ਬਣਾ ਸਕਦੇ ਹੋ।
+- **Azure ਸਰੋਤ ਬਣਾਉਣ ਦੀ ਇਜਾਜ਼ਤ**: ਜ਼ਿਆਦਾਤਰ ਅਭਿਆਸਾਂ ਲਈ, ਤੁਹਾਡੇ ਕੋਲ ਟਾਰਗੇਟ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਸਰੋਤ ਸਮੂਹ 'ਤੇ ਘੱਟੋ-ਘੱਟ **Contributor** ਪਹੁੰਚ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ। ਕੁਝ ਅਧਿਆਇ ਇਹ ਵੀ ਮੰਨ ਸਕਦੇ ਹਨ ਕਿ ਤੁਸੀਂ ਸਰੋਤ ਸਮੂਹ, managed identities ਅਤੇ RBAC ਅਸਾਈਨਮੈਂਟ ਬਣਾ ਸਕਦੇ ਹੋ।
+- [**ਇੱਕ GitHub ਖਾਤਾ**](https://github.com): ਇਹ ਰਿਪੋਜ਼ਟਰੀ ਦੀ ਆਪਣੀ fork ਬਣਾਉਣ, ਆਪਣੇ ਬਦਲਾਵਾਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖਣ ਅਤੇ ਵਰਕਸ਼ਾਪ ਲਈ GitHub Codespaces ਵਰਤਣ ਵਾਸਤੇ ਲਾਭਦਾਇਕ ਹੈ।
+- **ਟੈਂਪਲੇਟ ਚਲਾਉਣ ਲਈ ਲੋੜੀਂਦੀਆਂ ਚੀਜ਼ਾਂ**: ਕੁਝ ਟੈਂਪਲੇਟਾਂ ਲਈ Node.js, Python, Java ਜਾਂ Docker ਵਰਗੇ ਸਥਾਨਕ ਟੂਲਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੈਟਅੱਪ ਵੈਲੀਡੇਟਰ ਚਲਾਓ ਤਾਂ ਜੋ ਗੁੰਮ ਟੂਲਾਂ ਦਾ ਪਹਿਲਾਂ ਹੀ ਪਤਾ ਲੱਗ ਜਾਵੇ।
+- **ਟਰਮੀਨਲ ਦੀ ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ**: ਤੁਹਾਨੂੰ ਮਾਹਰ ਹੋਣ ਦੀ ਲੋੜ ਨਹੀਂ, ਪਰ ਤੁਹਾਨੂੰ `git clone`, `azd auth login` ਅਤੇ `azd up` ਵਰਗੀਆਂ ਕਮਾਂਡਾਂ ਚਲਾਉਣੀਆਂ ਆਉਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।
 
-> **ਕੰਪਨੀ ਦੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਿੱਚ ਕੰਮ ਕਰ ਰਹੇ ਹੋ?**
-> ਜੀਚեկ ਕਰੋ ਕਿ ਤੁਹਾਡੇ Azure ਮਾਹੌਲ ਨੂੰ ਪਰਬੰਧਿਤ ਕਰਨ ਵਾਲਾ ਪ੍ਰਸ਼ਾਸਕ ਅੱਗੇ ਤੋਂ ਜਾਣਦਾ ਹੋਵੇ ਕਿ ਤੁਸੀਂ ਉਕਤ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਸਰੋਤ ਸਮੂਹ ਵਿੱਚ ਸਰੋਤੇ ਡਿਪਲੋਇਮੈਂਟ ਕਰ ਸਕਦੇ ਹੋ। ਨਹੀਂ ਤਾਂ ਵਰਕਸ਼ਾਪ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੈਂਡਬਾਕਸ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਕੰਟ੍ਰੀਬਿਊਟਰ ਪਹੁੰਚ ਲਈ ਬੇਨਤੀ ਕਰੋ।
+> **ਕਿਸੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਿੱਚ ਕੰਮ ਕਰ ਰਹੇ ਹੋ?**
+> ਜੇ ਤੁਹਾਡੇ Azure ਵਾਤਾਵਰਣ ਦਾ ਪ੍ਰਬੰਧਕ ਕੋਈ ਐਡਮਿਨਿਸਟ੍ਰੇਟਰ ਕਰਦਾ ਹੈ, ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਪੁਸ਼ਟੀ ਕਰ ਲਓ ਕਿ ਤੁਸੀਂ ਆਪਣੀ ਚੁਣੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਸਰੋਤ ਸਮੂਹ ਵਿੱਚ ਸਰੋਤ ਡਿਪਲੌਇ ਕਰ ਸਕਦੇ ਹੋ। ਜੇ ਨਹੀਂ, ਤਾਂ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੈਂਡਬਾਕਸ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ Contributor ਪਹੁੰਚ ਮੰਗੋ।
 
-> **Azure ਲਈ ਨਵਾਂ?**
-> ਆਪਣੇ ਆਪ ਦਾ Azure ਟਰਾਇਲ ਜਾਂ ਪੇ-ਐਜ਼-ਯੂ-ਜੋ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ https://aka.ms/azurefreetrial ਤਾਂ ਜੋ ਤੁਸੀਂ ਵਰਕਸ਼ਾਪ ਬਿਨਾਂ ਕਿਰਪਾ ਪ੍ਰਤੀਕਸ਼ਾ ਦੇ ਖਤਮ ਕਰ ਸਕੋ।
+> **Azure ਲਈ ਨਵੇਂ ਹੋ?**
+> ਆਪਣੇ Azure ਅਜ਼ਮਾਇਸ਼ੀ ਜਾਂ ਵਰਤੋਂ ਅਨੁਸਾਰ ਭੁਗਤਾਨ ਵਾਲੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਾਲ https://aka.ms/azurefreetrial ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਟੈਨੈਂਟ-ਪੱਧਰੀ ਮਨਜ਼ੂਰੀਆਂ ਦੀ ਉਡੀਕ ਕੀਤੇ ਬਿਨਾਂ ਸ਼ੁਰੂ ਤੋਂ ਅੰਤ ਤੱਕ ਅਭਿਆਸ ਪੂਰੇ ਕਰ ਸਕੋ।
 
-## 🗺️ ਕੋਰਸ ਨਕਸ਼ਾ: ਚੈਪਟਰ ਅਨੁਸਾਰ ਤੇਜ਼ ਨੈਵੀਗੇਸ਼ਨ
+## 🗺️ ਕੋਰਸ ਦਾ ਨਕਸ਼ਾ: ਅਧਿਆਇ ਅਨੁਸਾਰ ਤੁਰੰਤ ਨੈਵੀਗੇਸ਼ਨ
 
-ਹਰ ਚੈਪਟਰ ਦੇ ਆਪਣੇ README ਹਨ, ਜਿੱਥੇ ਸਿੱਖਣ ਦੇ ਲਕੜੀ, ਜੀਵੰਤ ਸ਼ੁਰੂਆਤ ਅਤੇ ਅਭਿਆਸ ਦਿੱਤੇ ਗਏ ਹਨ:
+ਹਰ ਅਧਿਆਇ ਲਈ ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼ਾਂ, ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ ਅਤੇ ਅਭਿਆਸਾਂ ਵਾਲੀ ਸਮਰਪਿਤ README ਹੈ:
 
-| ਚੈਪਟਰ | ਵਿਸ਼ਾ | ਪਾਠ | ਸਮਾਂ | ਜਟਿਲਤਾ |
+| ਅਧਿਆਇ | ਵਿਸ਼ਾ | ਪਾਠ | ਮਿਆਦ | ਜਟਿਲਤਾ |
 |---------|-------|---------|----------|------------|
-| **[ਚੈਪਟਰ 1: ਬੁਨਿਆਦ](docs/chapter-01-foundation/README.md)** | ਸ਼ੁਰੂਆਤ | [AZD ਬੁਨਿਆਦੀ](docs/chapter-01-foundation/azd-basics.md) &#124; [ਸਥਾਪਨਾ](docs/chapter-01-foundation/installation.md) &#124; [ਪਹਿਲਾ ਪ੍ਰੋਜੈਕਟ](docs/chapter-01-foundation/first-project.md) | 30-45 ਮਿੰਟ | ⭐ |
-| **[ਚੈਪਟਰ 2: AI ਵਿਕਾਸ](docs/chapter-02-ai-development/README.md)** | AI-ਪਹਿਲੇ ਐਪ | [ਫਾਊਂਡਰੀ ਇੰਟੀਗਰੇਸ਼ਨ](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI ਏਜੰਟ](docs/chapter-02-ai-development/agents.md) &#124; [ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [ਵਰਕਸ਼ਾਪ](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ਘੰਟੇ | ⭐⭐ |
-| **[ਚੈਪਟਰ 3: ਕਾਨਫਿਗਰੇਸ਼ਨ](docs/chapter-03-configuration/README.md)** | ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਸੁਰੱਖਿਆ | [ਕਾਨਫਿਗਰੇਸ਼ਨ](docs/chapter-03-configuration/configuration.md) &#124; [ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਸੁਰੱਖਿਆ](docs/chapter-03-configuration/authsecurity.md) | 45-60 ਮਿੰਟ | ⭐⭐ |
-| **[ਚੈਪਟਰ 4: ਇੰਫ੍ਰਾਸਟ੍ਰਕਚਰ](docs/chapter-04-infrastructure/README.md)** | IaC ਅਤੇ ਡਿਪਲੋਇਮੈਂਟ | [ਡਿਪਲੋਇਮੈਂਟ ਗਾਈਡ](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ਘੰਟੇ | ⭐⭐⭐ |
-| **[ਚੈਪਟਰ 5: ਬਹੁ-ਏਜੰਟ](docs/chapter-05-multi-agent/README.md)** | AI ਏਜੰਟ ਹੱਲ | [ਰਿਟੇਲ ਸਕੇਨਾਰੀਓ](examples/retail-scenario.md) &#124; [ਸੰਯੋਜਨ ਪੈਟਰਨ](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ਘੰਟੇ | ⭐⭐⭐⭐ |
-| **[ਚੈਪਟਰ 6: ਪ੍ਰੀ-ਡਿਪਲੋਇਮੈਂਟ](docs/chapter-06-pre-deployment/README.md)** | ਯੋਜਨਾ ਅਤੇ ਵੈਧਤਾ | [ਪ੍ਰੀਫਲਾਈਟ ਚੈਕ](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [ਸੰਭਾਵਨਾ ਯੋਜਨਾ](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU ਚੋਣ](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [ਐਪ ਇਨਸਾਇਟਸ](docs/chapter-06-pre-deployment/application-insights.md) | 1 ਘੰ underlying| ⭐⭐ |
-| **[ਚੈਪਟਰ 7: ਮੁਸ਼ਕਿਲ ਹੱਲ](docs/chapter-07-troubleshooting/README.md)** | ਡਿਬੱਗ ਅਤੇ ਠੀਕ ਕਰੋ | [ਆਮ ਮੁਸ਼ਕਿਲਾਂ](docs/chapter-07-troubleshooting/common-issues.md) &#124; [ਡਿਬੱਗਿੰਗ](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI ਸਮੱਸਿਆਵਾਂ](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ਘੰਟੇ | ⭐⭐ |
-| **[ਚੈਪਟਰ 8: ਉਤਪਾਦਨ](docs/chapter-08-production/README.md)** | ਉਦਯੋਗਿਕ ਪੈਟਰਨ | [ਉਤਪਾਦਨ ਅਭਿਆਸ](docs/chapter-08-production/production-ai-practices.md) | 2-3 ਘੰਟੇ | ⭐⭐⭐⭐ |
-| **[🎓 ਵਰਕਸ਼ਾਪ](workshop/README.md)** | ਹੱਥ-ਨਾਲ ਲੈਬ | [ਪ੍ਰਸਤਾਵਨਾ](workshop/docs/instructions/0-Introduction.md) &#124; [ਚੋਣ](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [ਵੈਧਤਾ](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [ਵਿਚਾਰ](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [ਕਾਨਫਿਗਰੇਸ਼ਨ](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [ਟਿਅਰਡਾਊਨ](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [ਸੰਮੀਲਿਤ ਸਮਾਪਤੀ](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ਘੰਟੇ | ⭐⭐ |
+| **[ਅਧਿਆਇ 1: ਬੁਨਿਆਦ](docs/chapter-01-foundation/README.md)** | ਸ਼ੁਰੂਆਤ | [AZD ਦੇ ਬੁਨਿਆਦੀ ਸਿਧਾਂਤ](docs/chapter-01-foundation/azd-basics.md) &#124; [ਇੰਸਟਾਲੇਸ਼ਨ](docs/chapter-01-foundation/installation.md) &#124; [ਪਹਿਲਾ ਪ੍ਰੋਜੈਕਟ](docs/chapter-01-foundation/first-project.md) | 30-45 ਮਿੰਟ | ⭐ |
+| **[ਅਧਿਆਇ 2: AI ਵਿਕਾਸ](docs/chapter-02-ai-development/README.md)** | AI-ਪਹਿਲਾਂ ਐਪਾਂ | [Foundry ਇੰਟੀਗ੍ਰੇਸ਼ਨ](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI ਏਜੰਟ](docs/chapter-02-ai-development/agents.md) &#124; [ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [ਵਰਕਸ਼ਾਪ](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ਘੰਟੇ | ⭐⭐ |
+| **[ਅਧਿਆਇ 3: ਕੌਂਫਿਗਰੇਸ਼ਨ](docs/chapter-03-configuration/README.md)** | ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਸੁਰੱਖਿਆ | [ਕੌਂਫਿਗਰੇਸ਼ਨ](docs/chapter-03-configuration/configuration.md) &#124; [ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਸੁਰੱਖਿਆ](docs/chapter-03-configuration/authsecurity.md) | 45-60 ਮਿੰਟ | ⭐⭐ |
+| **[ਅਧਿਆਇ 4: ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ](docs/chapter-04-infrastructure/README.md)** | IaC ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ | [ਡਿਪਲੌਇਮੈਂਟ ਗਾਈਡ](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ਘੰਟੇ | ⭐⭐⭐ |
+| **[ਅਧਿਆਇ 5: ਮਲਟੀ-ਏਜੰਟ](docs/chapter-05-multi-agent/README.md)** | AI ਏਜੰਟ ਹੱਲ | [ਰਿਟੇਲ ਦ੍ਰਿਸ਼](examples/retail-scenario.md) &#124; [ਤਾਲਮੇਲ ਦੇ ਪੈਟਰਨ](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ਘੰਟੇ | ⭐⭐⭐⭐ |
+| **[ਅਧਿਆਇ 6: ਡਿਪਲੌਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ](docs/chapter-06-pre-deployment/README.md)** | ਯੋਜਨਾਬੰਦੀ ਅਤੇ ਵੈਲੀਡੇਸ਼ਨ | [ਪ੍ਰੀਫਲਾਈਟ ਜਾਂਚਾਂ](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [ਸਮਰੱਥਾ ਯੋਜਨਾਬੰਦੀ](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU ਚੋਣ](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [ਐਪ ਇਨਸਾਈਟਸ](docs/chapter-06-pre-deployment/application-insights.md) | 1 ਘੰਟਾ | ⭐⭐ |
+| **[ਅਧਿਆਇ 7: ਸਮੱਸਿਆ-ਨਿਵਾਰਣ](docs/chapter-07-troubleshooting/README.md)** | ਗੜਬੜ ਲੱਭੋ ਅਤੇ ਠੀਕ ਕਰੋ | [ਆਮ ਸਮੱਸਿਆਵਾਂ](docs/chapter-07-troubleshooting/common-issues.md) &#124; [ਡੀਬੱਗਿੰਗ](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI ਸਮੱਸਿਆਵਾਂ](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ਘੰਟੇ | ⭐⭐ |
+| **[ਅਧਿਆਇ 8: ਪ੍ਰੋਡਕਸ਼ਨ](docs/chapter-08-production/README.md)** | ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨ | [ਪ੍ਰੋਡਕਸ਼ਨ ਦੇ ਤਰੀਕੇ](docs/chapter-08-production/production-ai-practices.md) | 2-3 ਘੰਟੇ | ⭐⭐⭐⭐ |
+| **[🎓 ਵਰਕਸ਼ਾਪ](workshop/README.md)** | ਪ੍ਰਯੋਗਾਤਮਕ ਲੈਬ | [ਜਾਣ-ਪਛਾਣ](workshop/docs/instructions/0-Introduction.md) &#124; [ਚੋਣ](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [ਵੈਲੀਡੇਸ਼ਨ](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [ਵਿਸ਼ਲੇਸ਼ਣ](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [ਕੌਂਫਿਗਰੇਸ਼ਨ](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [ਸਮਾਪਤੀ](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [ਸਮੇਟਣਾ](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ਘੰਟੇ | ⭐⭐ |
 
-**ਕੁੱਲ ਕੋਰਸ ਦੀ ਮਿਆਦ:** ~10-14 ਘੰਟਿਆਂ | **ਕੁਸ਼ਲਤਾ ਪ੍ਰਗਟੀ:** ਸ਼ੁਰੂਆਤੀ → ਉਤਪਾਦਨ-ਤਿਆਰ
+**ਕੋਰਸ ਦੀ ਕੁੱਲ ਮਿਆਦ:** ~10-14 ਘੰਟੇ | **ਹੁਨਰ ਦੀ ਤਰੱਕੀ:** ਸ਼ੁਰੂਆਤੀ → ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ
 
 ---
 
-## 📚 ਸਿੱਖਣ ਵਾਲੇ ਅਧਿਆਅ
+## 📚 ਸਿੱਖਣ ਦੇ ਅਧਿਆਇ
 
-*ਆਪਣੇ ਤਜਰਬੇ ਦੇ ਪੱਧਰ ਅਤੇ ਲਕੜੀਆਂ ਦੇ ਅਧਾਰ 'ਤੇ ਆਪਣੀ ਸਿੱਖਣ ਵਾਲੀ ਰਾਹ ਚੁਣੋ*
+*ਆਪਣੇ ਤਜਰਬੇ ਦੇ ਪੱਧਰ ਅਤੇ ਟੀਚਿਆਂ ਅਨੁਸਾਰ ਸਿੱਖਣ ਦਾ ਰਾਹ ਚੁਣੋ*
 
-### 🚀 ਚੈਪਟਰ 1: ਬੁਨਿਆਦ ਅਤੇ ਤੇਜ਼ ਸ਼ੁਰੂਆਤ
-**ਪੂਰਵ-ਆਵਸ਼ਕਤਾ**: Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ, ਮੂਲ ਕਮਾਂਡ ਲਾਈਨ ਜਾਣਕਾਰੀ  
+### 🚀 ਅਧਿਆਇ 1: ਬੁਨਿਆਦ ਅਤੇ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ
+**ਪੂਰਵ-ਲੋੜਾਂ**: Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ, ਕਮਾਂਡ ਲਾਈਨ ਦੀ ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ  
 **ਮਿਆਦ**: 30-45 ਮਿੰਟ  
 **ਜਟਿਲਤਾ**: ⭐
 
 #### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
-- Azure Developer CLI ਬੁਨਿਆਦੀ ਗਿਆਨ ਦੀ ਸਮਝ
-- AZD ਨੂੰ ਆਪਣੇ ਪਲੇਟਫਾਰਮ 'ਤੇ ਸਥਾਪਿਤ ਕਰਨਾ
-- ਆਪਣੀ ਪਹਿਲੀ ਸਫਲ ਡਿਪਲੋਇਮੈਂਟ
+- Azure Developer CLI ਦੇ ਬੁਨਿਆਦੀ ਸਿਧਾਂਤਾਂ ਨੂੰ ਸਮਝਣਾ
+- ਆਪਣੇ ਪਲੇਟਫਾਰਮ 'ਤੇ AZD ਇੰਸਟਾਲ ਕਰਨਾ
+- ਆਪਣੀ ਪਹਿਲੀ ਸਫਲ ਡਿਪਲੌਇਮੈਂਟ ਕਰਨਾ
 
 #### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
-- **🎯 ਇੱਥੇ ਸ਼ੁਰੂ ਕਰੋ**: [Azure Developer CLI ਕੀ ਹੈ?](#-what-is-azure-developer-cli-azd)
-- **📖 ਸਿਧਾਂਤ**: [AZD ਬੁਨਿਆਦੀ](docs/chapter-01-foundation/azd-basics.md) - ਮੁੱਖ ਧਾਰਾਵਾਂ ਅਤੇ ਸ਼ਬਦਾਵਲੀ
-- **⚙️ ਸੈਟਅਪ**: [ਸਥਾਪਨਾ ਅਤੇ ਸੈਟਅਪ](docs/chapter-01-foundation/installation.md) - ਪਲੇਟਫਾਰਮ-ਖਾਸ ਮਾਰਗਦਰਸ਼ਕ
-- **🛠️ ਹੱਥ-ਨਾਲ**: [ਆਪਣਾ ਪਹਿਲਾ ਪ੍ਰੋਜੈਕਟ](docs/chapter-01-foundation/first-project.md) - ਕਦਮ-ਦਰ-ਕਦਮ ਟਿਊਟੋਰਿਯਲ
-- **📋 ਤੇਜ਼ ਸੰਦਰਭ**: [ਕਮਾਂਡ ਚੀਟ ਸ਼ੀਟ](resources/cheat-sheet.md)
+- **🎯 ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ**: [Azure Developer CLI ਕੀ ਹੈ?](#-what-is-azure-developer-cli-azd)
+- **📖 ਸਿਧਾਂਤ**: [AZD ਦੇ ਬੁਨਿਆਦੀ ਸਿਧਾਂਤ](docs/chapter-01-foundation/azd-basics.md) - ਮੁੱਖ ਧਾਰਨਾਵਾਂ ਅਤੇ ਸ਼ਬਦਾਵਲੀ
+- **⚙️ ਸੈਟਅੱਪ**: [ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਸੈਟਅੱਪ](docs/chapter-01-foundation/installation.md) - ਪਲੇਟਫਾਰਮ-ਵਿਸ਼ੇਸ਼ ਗਾਈਡਾਂ
+- **🛠️ ਅਭਿਆਸ**: [ਤੁਹਾਡਾ ਪਹਿਲਾ ਪ੍ਰੋਜੈਕਟ](docs/chapter-01-foundation/first-project.md) - ਕਦਮ-ਦਰ-ਕਦਮ ਟਿਊਟੋਰਿਅਲ
+- **📋 ਤੁਰੰਤ ਹਵਾਲਾ**: [ਕਮਾਂਡ ਚੀਟ ਸ਼ੀਟ](resources/cheat-sheet.md)
 
-#### ਪ੍ਰਾਇਗਮਿਕ ਅਭਿਆਸ
+#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
 ```bash
 # Quick installation check
 azd version
@@ -330,9 +330,9 @@ azd init --template todo-nodejs-mongo .
 azd up
 ```
 
-**💡 ਚੈਪਟਰ ਨਤੀਜਾ**: AZD ਦੀ ਵਰਤੋਂ ਨਾਲ ਸਧਾਰਨ ਵੈੱਬ ਐਪ ਲਈ ਸਫਲਤਾਪੂਰਵਕ ਡਿਪਲੋਇਮੈਂਟ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: AZD ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇੱਕ ਸਧਾਰਨ ਵੈੱਬ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ Azure 'ਤੇ ਸਫਲਤਾਪੂਰਵਕ ਡਿਪਲੌਇ ਕਰਨਾ
 
-**✅ ਸਫਲਤਾ ਸਨਦੀਕਰਨ:**
+**✅ ਸਫਲਤਾ ਦੀ ਜਾਂਚ:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
@@ -343,31 +343,31 @@ azd show                # Displays running app URL
 azd down --force --purge  # Cleans up resources
 ```
 
-**📊 ਸਮਾਂ ਨਿਵੇਸ਼:** 30-45 ਮਿੰਟ  
-**📈 ਸਿੱਖਣ ਦਾ ਪੱਧਰ ਬਾਅਦ ਵਿੱਚ:** ਸਧਾਰਨ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਖੁਦਮੁਖਤਿਆਰ ਤੌਰ 'ਤੇ ਡਿਪਲੋਇ ਕਰ ਸਕਦਾ ਹੈ
+**📊 ਲੱਗਣ ਵਾਲਾ ਸਮਾਂ:** 30-45 ਮਿੰਟ  
+**📈 ਇਸ ਤੋਂ ਬਾਅਦ ਹੁਨਰ ਦਾ ਪੱਧਰ:** ਬੁਨਿਆਦੀ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਸੁਤੰਤਰ ਤੌਰ 'ਤੇ ਡਿਪਲੌਇ ਕਰ ਸਕੋਗੇ
 
 ---
 
-### 🤖 ਚੈਪਟਰ 2: AI-ਪਹਿਲੇ ਵਿਕਾਸ (AI ਡਿਵੈਲਪਰਾਂ ਲਈ ਸਿਫ਼ਾਰਸ਼ੀ)
-**ਪੂਰਵ-ਆਵਸ਼ਕਤਾ**: ਚੈਪਟਰ 1 ਸੰਪੂਰਨ  
+### 🤖 ਅਧਿਆਇ 2: AI-ਪਹਿਲਾਂ ਵਿਕਾਸ (AI ਡਿਵੈਲਪਰਾਂ ਲਈ ਸਿਫ਼ਾਰਸ਼ੀ)
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਅਧਿਆਇ 1 ਪੂਰਾ ਕੀਤਾ ਹੋਵੇ  
 **ਮਿਆਦ**: 1-2 ਘੰਟੇ  
 **ਜਟਿਲਤਾ**: ⭐⭐
 
 #### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
-- AZD ਨਾਲ Microsoft Foundry ਇੰਟੀਗਰੇਸ਼ਨ
-- AI-ਪਾਵਰਡ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਡਿਪਲੋਇ ਕਰਨਾ
-- AI ਸੇਵਾ ਕਾਨਫਿਗਰੇਸ਼ਨਾਂ ਦੀ ਸਮਝ
+- AZD ਨਾਲ Microsoft Foundry ਇੰਟੀਗ੍ਰੇਸ਼ਨ
+- AI-ਸੰਚਾਲਿਤ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰਨਾ
+- AI ਸੇਵਾ ਕੌਂਫਿਗਰੇਸ਼ਨਾਂ ਨੂੰ ਸਮਝਣਾ
 
 #### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
-- **🎯 ਇੱਥੇ ਸ਼ੁਰੂ ਕਰੋ**: [Microsoft Foundry ਇੰਟੀਗਰੇਸ਼ਨ](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI ਏਜੰਟ**: [AI ਏਜੰਟ ਗਾਈਡ](docs/chapter-02-ai-development/agents.md) - AZD ਨਾਲ ਬੁੱਧੀਮਾਨ ਏਜੰਟਾਂ ਦਾ ਡਿਪਲੋਇ
-- **📖 ਪੈਟਰਨ**: [AI ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ](docs/chapter-02-ai-development/ai-model-deployment.md) - AI ਮਾਡਲ ਡਿਪਲੋਇ ਅਤੇ ਪ੍ਰਬੰਧਨ ਕਰੋ
-- **🛠️ ਵਰਕਸ਼ਾਪ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](docs/chapter-02-ai-development/ai-workshop-lab.md) - ਆਪਣੀ AI ਹੱਲਾਂ ਨੂੰ AZD ਤਿਆਰ ਬਣਾਓ
-- **🎥 ਇੰਟਰਐਕਟਿਵ ਗਾਈਡ**: [ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ](workshop/README.md) - MkDocs * DevContainer ਮਾਹੌਲ ਨਾਲ ਬ੍ਰਾਉਜ਼ਰ-ਅਧਾਰਤ ਸਿੱਖਿਆ
-- **📋 ਟੈਮਪਲੇਟ**: [Microsoft Foundry ਟੈਮਪਲੇਟ](#featured-microsoft-foundry-templates)
-- **📝 ਉਦਾਹਰਣਾਂ**: [AZD ਡਿਪਲੋਇਮੈਂਟ ਉਦਾਹਰਣ](examples/README.md)
+- **🎯 ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ**: [Microsoft Foundry ਇੰਟੀਗ੍ਰੇਸ਼ਨ](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 AI ਏਜੰਟ**: [AI ਏਜੰਟ ਗਾਈਡ](docs/chapter-02-ai-development/agents.md) - AZD ਨਾਲ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਡਿਪਲੌਇ ਕਰੋ
+- **📖 ਪੈਟਰਨ**: [AI ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ](docs/chapter-02-ai-development/ai-model-deployment.md) - AI ਮਾਡਲ ਡਿਪਲੌਇ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ
+- **🛠️ ਵਰਕਸ਼ਾਪ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](docs/chapter-02-ai-development/ai-workshop-lab.md) - ਆਪਣੇ AI ਹੱਲਾਂ ਨੂੰ AZD ਲਈ ਤਿਆਰ ਕਰੋ
+- **🎥 ਇੰਟਰਐਕਟਿਵ ਗਾਈਡ**: [ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ](workshop/README.md) - MkDocs * DevContainer Environment ਨਾਲ ਬ੍ਰਾਊਜ਼ਰ-ਅਧਾਰਿਤ ਸਿੱਖਿਆ
+- **📋 ਟੈਂਪਲੇਟ**: [Microsoft Foundry ਟੈਂਪਲੇਟ](#featured-microsoft-foundry-templates)
+- **📝 ਉਦਾਹਰਨਾਂ**: [AZD ਡਿਪਲੌਇਮੈਂਟ ਦੀਆਂ ਉਦਾਹਰਨਾਂ](examples/README.md)
 
-#### ਪ੍ਰਾਇਗਮਿਕ ਅਭਿਆਸ
+#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
 ```bash
 # Deploy your first AI application
 azd init --template azure-search-openai-demo .
@@ -378,9 +378,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 ਚੈਪਟਰ ਨਤੀਜਾ**: RAG ਸਮਰੱਥਾ ਵਾਲੀ AI-ਪਾਵਰਡ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇ ਅਤੇ ਕਾਨਫਿਗਰ ਕਰੋ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: RAG ਸਮਰੱਥਾਵਾਂ ਵਾਲੀ AI-ਸੰਚਾਲਿਤ ਚੈਟ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੌਇ ਅਤੇ ਕੌਂਫਿਗਰ ਕਰਨਾ
 
-**✅ ਸਫਲਤਾ ਸਨਦੀਕਰਨ:**
+**✅ ਸਫਲਤਾ ਦੀ ਜਾਂਚ:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,33 +392,33 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 ਸਮਾਂ ਨਿਵੇਸ਼:** 1-2 ਘੰਟੇ  
-**📈 ਸਿੱਖਣ ਦਾ ਪੱਧਰ ਬਾਅਦ ਵਿੱਚ:** AI ਸਿੱਖਣ ਵਾਲੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਡਿਪਲੋਇ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ ਵਾਧੂ ਉਤਪਾਦਨ ਤਯਾਰੀ ਮੰਗਾਂ ਸੂਚਿਤ ਕਰ ਸਕਦਾ ਹੈ
-**💰 ਲਾਗਤ ਦੀ ਜਾਣਕਾਰੀ:** $80-150/ਮਹੀਨਾ ਵਿਕਾਸ ਲਾਗਤ, $300-3500/ਮਹੀਨਾ ਉਤਪਾਦਨ ਲਾਗਤ ਨੂੰ ਸਮਝੋ
+**📊 ਲੱਗਣ ਵਾਲਾ ਸਮਾਂ:** 1-2 ਘੰਟੇ  
+**📈 ਇਸ ਤੋਂ ਬਾਅਦ ਹੁਨਰ ਦਾ ਪੱਧਰ:** AI ਸਿੱਖਣ ਵਾਲੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰ ਸਕੋਗੇ ਅਤੇ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰੀ ਦੀਆਂ ਵਾਧੂ ਲੋੜਾਂ ਪਛਾਣ ਸਕੋਗੇ
+**💰 ਲਾਗਤ ਦੀ ਜਾਣਕਾਰੀ:** ਵਿਕਾਸ ਲਈ $80-150/ਮਹੀਨਾ ਦੀ ਲਾਗਤ ਅਤੇ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ $300-3500/ਮਹੀਨਾ ਦੀ ਲਾਗਤ ਨੂੰ ਸਮਝੋ
 
-#### 💰 AI ਡਿਪਲੋਇਮੈਂਟ ਲਈ ਲਾਗਤ ਵਿਚਾਰ
+#### 💰 AI ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ ਲਾਗਤ ਸੰਬੰਧੀ ਗੱਲਾਂ
 
-**ਵਿਕਾਸ ਮਾਹੌਲ (ਅੰਦਾਜ਼ੇ $80-150/ਮਹੀਨਾ):**
-- Microsoft Foundry Models (ਪੇ-ਐਜ਼-ਤੁਸੀਂ-ਵਰਤੋਂ): $0-50/ਮਹੀਨਾ (ਟੋਕਨ ਵਰਤੋਂ ਦੇ ਅਧਾਰ 'ਤੇ)
-- AI ਖੋਜ (ਮੁੱਢਲਾ ਤੀਅਰ): $75/ਮਹੀਨਾ
-- ਕੰਟੇਨਰ ਐਪ (ਖਪਤ): $0-20/ਮਹੀਨਾ
-- ਸਟੋਰੇਜ (ਮਿਆਰੀ): $1-5/ਮਹੀਨਾ
+**ਵਿਕਾਸ ਵਾਤਾਵਰਣ (ਅੰਦਾਜ਼ਨ $80-150/ਮਹੀਨਾ):**
+- Microsoft Foundry ਮਾਡਲ (ਵਰਤੋਂ ਅਨੁਸਾਰ ਭੁਗਤਾਨ): $0-50/ਮਹੀਨਾ (ਟੋਕਨ ਦੀ ਵਰਤੋਂ ਦੇ ਆਧਾਰ 'ਤੇ)
+- AI Search (Basic ਪੱਧਰ): $75/ਮਹੀਨਾ
+- Container Apps (ਵਰਤੋਂ-ਅਧਾਰਿਤ): $0-20/ਮਹੀਨਾ
+- ਸਟੋਰੇਜ (Standard): $1-5/ਮਹੀਨਾ
 
-**ਉਤਪਾਦਨ ਮਾਹੌਲ (ਅੰਦਾਜ਼ੇ $300-3,500+/ਮਹੀਨਾ):**
-- Microsoft Foundry Models (PTU ਲਗਾਤਾਰ ਪ੍ਰਦਰਸ਼ਨ ਲਈ): $3,000+/ਮਹੀਨਾ ਜਾਂ ਵੱਡੇ ਵਾਲਿਊਮ ਨਾਲ ਪੇ-ਐਜ਼-ਜਾਓ
-- AI ਖੋਜ (ਮਿਆਰੀ ਤੀਅਰ): $250/ਮਹੀਨਾ
-- ਕੰਟੇਨਰ ਐਪ (ਸੰਪੂਰਣ): $50-100/ਮਹੀਨਾ
-- ਐਪ ਇਨਸਾਇਟਸ: $5-50/ਮਹੀਨਾ
-- ਸਟੋਰੇਜ (ਪ੍ਰੀਮੀਅਮ): $10-50/ਮਹੀਨਾ
+**ਪ੍ਰੋਡਕਸ਼ਨ ਵਾਤਾਵਰਣ (ਅੰਦਾਜ਼ਨ $300-3,500+/ਮਹੀਨਾ):**
+- Microsoft Foundry ਮਾਡਲ (ਇਕਸਾਰ ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ PTU): $3,000+/ਮਹੀਨਾ ਜਾਂ ਵੱਧ ਵਰਤੋਂ ਨਾਲ ਵਰਤੋਂ ਅਨੁਸਾਰ ਭੁਗਤਾਨ
+- AI Search (Standard ਪੱਧਰ): $250/ਮਹੀਨਾ
+- Container Apps (Dedicated): $50-100/ਮਹੀਨਾ
+- Application Insights: $5-50/ਮਹੀਨਾ
+- ਸਟੋਰੇਜ (Premium): $10-50/ਮਹੀਨਾ
 
-**💡 ਲਾਗਤ ਅਨੁਕੂਲਤਾ ਸੁਝਾਅ:**
-- ਮਾਡਲ ਇੰਫਰੰਸ ਪ੍ਰਾਈਸਿੰਗ ਅਤੇ ਖਾਤਾ-ਖਾਸ ਕਰੈਡਿਟਸ ਦੀ ਜਾਂਚ ਕਰੋ; Azure OpenAI ਵਿੱਚ ਸਾਰੀ ਦੁਨੀਆ ਲਈ 50,000-ਟੋਕਨ ਮਹੀਨਾਵਾਰੀ ਮੁਫ਼ਤ ਭੱਤਾ ਨਹੀਂ ਹੈ
-- ਸਰੋਤਾਂ ਨੂੰ ਹਟਾਉਣ ਲਈ `azd down` ਚਲਾਓ ਜਦੋਂ ਲੋੜ ਨਾ ਹੋਵੇ, ਚੁਣੇ ਗਏ ਵਾਤਾਵਰਣ ਦੀ ਜਾਂਚ ਕਰਨ ਤੋਂ ਬਾਦ
-- ਖਪਤ ਆਧਾਰਿਤ ਬਿਲਿੰਗ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ, ਸਿਰਫ ਉਤਪਾਦਨ ਲਈ PTU ਉੱਪਗਰੇਡ ਕਰੋ
-- `azd provision --preview` ਨਾਲ ਯੋਜਿਤ ਇੰਫ੍ਰਾਸਟ੍ਰਕਚਰ ਦੀ ਜਾਂਚ ਕਰੋ, ਫਿਰ Azure ਪ੍ਰਾਈਸਿੰਗ ਕੈਲਕੂਲੇਟਰ ਨਾਲ ਕੀਮਤ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਓ
-- ਆਟੋ-ਸਕੇਲਿੰਗ ਚਾਲੂ ਕਰੋ: ਸਿਰਫ ਅਸਲੀ ਵਰਤੋਂ ਲਈ ਭੁਗਤਾਨ ਕਰੋ
+**💡 ਲਾਗਤ ਅਨੁਕੂਲਨ ਲਈ ਸੁਝਾਅ:**
+- ਮਾਡਲ ਇਨਫ਼ਰੈਂਸ ਦੀਆਂ ਕੀਮਤਾਂ ਅਤੇ ਖਾਤੇ-ਵਿਸ਼ੇਸ਼ ਕ੍ਰੈਡਿਟ ਜਾਂਚੋ; Azure OpenAI ਵਿੱਚ ਹਰ ਕਿਸੇ ਲਈ ਲਾਗੂ ਹੋਣ ਵਾਲੀ 50,000 ਟੋਕਨਾਂ ਦੀ ਮਹੀਨਾਵਾਰ ਮੁਫ਼ਤ ਸਹੂਲਤ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ
+- ਜਦੋਂ ਸਰੋਤਾਂ ਦੀ ਹੋਰ ਲੋੜ ਨਾ ਰਹੇ, ਚੁਣੇ ਵਾਤਾਵਰਣ ਦੀ ਸਮੀਖਿਆ ਕਰਨ ਤੋਂ ਬਾਅਦ ਉਨ੍ਹਾਂ ਨੂੰ ਮਿਟਾਉਣ ਲਈ `azd down` ਚਲਾਓ
+- ਵਰਤੋਂ-ਅਧਾਰਿਤ ਬਿਲਿੰਗ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ; PTU 'ਤੇ ਸਿਰਫ਼ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਜਾਓ
+- ਯੋਜਨਾਬੱਧ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਦੀ ਜਾਂਚ ਲਈ `azd provision --preview` ਵਰਤੋ, ਫਿਰ Azure Pricing Calculator ਨਾਲ ਨਤੀਜੇ ਵਜੋਂ ਬਣੇ ਸਰੋਤਾਂ ਦੀ ਕੀਮਤ ਪਤਾ ਕਰੋ
+- ਆਟੋ-ਸਕੇਲਿੰਗ ਚਾਲੂ ਕਰੋ: ਸਿਰਫ਼ ਅਸਲ ਵਰਤੋਂ ਲਈ ਭੁਗਤਾਨ ਕਰੋ
 
-**ਲਾਗਤ ਨਿਗਰਾਨੀ:**
+**ਲਾਗਤ ਦੀ ਨਿਗਰਾਨੀ:**
 ```bash
 # Inspect planned resources (this does not calculate prices)
 azd provision --preview
@@ -429,70 +429,70 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ ਚੈਪਟਰ 3: ਕਾਨਫਿਗਰੇਸ਼ਨ ਅਤੇ ਪ੍ਰਮਾਣਿਕਤਾ
-**ਪੂਰਵ-ਆਵਸ਼ਕਤਾ**: ਚੈਪਟਰ 1 ਸੰਪੂਰਨ  
+### ⚙️ ਅਧਿਆਇ 3: ਕੌਂਫਿਗਰੇਸ਼ਨ ਅਤੇ ਪ੍ਰਮਾਣੀਕਰਨ
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਅਧਿਆਇ 1 ਪੂਰਾ ਕੀਤਾ ਹੋਵੇ  
 **ਮਿਆਦ**: 45-60 ਮਿੰਟ  
 **ਜਟਿਲਤਾ**: ⭐⭐
 
 #### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
-- ਵਾਤਾਵਰਣ ਦੀ ਕਾਨਫਿਗਰੇਸ਼ਨ ਅਤੇ ਪ੍ਰਬੰਧਨ
-- ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਸੁਰੱਖਿਆ ਸ੍ਰੇਸ਼ਠ ਅਭਿਆਸ
-- ਸਰੋਤ ਨਾਮਕਰਨ ਅਤੇ ਸੁਤੰਤਰਤਾ
+- ਵਾਤਾਵਰਣ ਦੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਅਤੇ ਪ੍ਰਬੰਧਨ
+- ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਸੁਰੱਖਿਆ ਦੇ ਸਭ ਤੋਂ ਵਧੀਆ ਤਰੀਕੇ
+- ਸਰੋਤਾਂ ਦੇ ਨਾਮਕਰਨ ਅਤੇ ਵਿਵਸਥਾ
 
 #### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
-- **📖 ਕਾਨਫਿਗਰੇਸ਼ਨ**: [ਕਾਨਫਿਗਰੇਸ਼ਨ ਗਾਈਡ](docs/chapter-03-configuration/configuration.md) - ਵਾਤਾਵਰਣ ਸੈਟਅਪ
-- **🔐 ਸੁਰੱਖਿਆ**: [ਪ੍ਰਮਾਣਿਕਤਾ ਪੈਟਰਨ ਅਤੇ ਪਰਬੰਧਿਤ ਪਛਾਣ](docs/chapter-03-configuration/authsecurity.md) - ਪ੍ਰਮਾਣਿਕਤਾ ਪੈਟਰਨ
-- **📝 ਉਦਾਹਰਣ**: [ਡੇਟਾਬੇਸ ਐਪ ਉਦਾਹਰਣ](examples/database-app/README.md) - AZD ਡੇਟਾਬੇਸ ਉਦਾਹਰਣ
+- **📖 ਕੌਂਫਿਗਰੇਸ਼ਨ**: [ਕੌਂਫਿਗਰੇਸ਼ਨ ਗਾਈਡ](docs/chapter-03-configuration/configuration.md) - ਵਾਤਾਵਰਣ ਸੈਟਅੱਪ
+- **🔐 ਸੁਰੱਖਿਆ**: [ਪ੍ਰਮਾਣੀਕਰਨ ਦੇ ਪੈਟਰਨ ਅਤੇ managed identity](docs/chapter-03-configuration/authsecurity.md) - ਪ੍ਰਮਾਣੀਕਰਨ ਦੇ ਪੈਟਰਨ
+- **📝 ਉਦਾਹਰਨਾਂ**: [ਡੇਟਾਬੇਸ ਐਪ ਦੀ ਉਦਾਹਰਨ](examples/database-app/README.md) - AZD ਡੇਟਾਬੇਸ ਉਦਾਹਰਨਾਂ
 
-#### ਪ੍ਰਾਇਗਮਿਕ ਅਭਿਆਸ
-- ਕਈ ਵਾਤਾਵਰਣਾਂ ਦਾ ਕਾਨਫਿਗਰੇਸ਼ਨ ਕਰੋ (ਵਿਕਾਸ, ਸਟੇਜਿੰਗ, ਉਤਪਾਦਨ)
-- ਪਰਬੰਧਿਤ ਪਛਾਣ ਪ੍ਰਮਾਣਿਕਤਾ ਸੈਟਅਪ ਕਰੋ
-- ਵਾਤਾਵਰਣ-ਖਾਸ ਕਾਨਫਿਗਰੇਸ਼ਨਾਂ ਨੂੰ ਲਾਗੂ ਕਰੋ
+#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
+- ਕਈ ਵਾਤਾਵਰਣਾਂ (dev, staging, prod) ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ
+- managed identity ਪ੍ਰਮਾਣੀਕਰਨ ਸੈੱਟ ਅੱਪ ਕਰੋ
+- ਵਾਤਾਵਰਣ-ਵਿਸ਼ੇਸ਼ ਕੌਂਫਿਗਰੇਸ਼ਨਾਂ ਲਾਗੂ ਕਰੋ
 
-**💡 ਚੈਪਟਰ ਨਤੀਜਾ**: ਠੀਕ ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਸੁਰੱਖਿਆ ਨਾਲ ਕਈ ਵਾਤਾਵਰਣਾਂ ਨੂੰ ਪ੍ਰਬੰਧਿਤ ਕਰੋ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: ਉਚਿਤ ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਸੁਰੱਖਿਆ ਨਾਲ ਕਈ ਵਾਤਾਵਰਣਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨਾ
 
 ---
 
-### 🏗️ ਚੈਪਟਰ 4: ਇੰਫ਼ਰਾਸਟ੍ਰਕਚਰ ਏਜ਼ ਕੋਡ ਅਤੇ ਡਿਪਲੋਇਮੈਂਟ
-**ਪੂਰਵ-ਆਵਸ਼ਕਤਾ**: ਚੈਪਟਰ 1-3 ਸੰਪੂਰਨ  
+### 🏗️ ਅਧਿਆਇ 4: Infrastructure as Code ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਅਧਿਆਇ 1-3 ਪੂਰੇ ਕੀਤੇ ਹੋਣ  
 **ਮਿਆਦ**: 1-1.5 ਘੰਟੇ  
 **ਜਟਿਲਤਾ**: ⭐⭐⭐
 
 #### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
-- ਉੱਚ ਪੱਧਰ ਡਿਪਲੋਇਮੈਂਟ ਪੈਟਰਨਜ਼
+- ਉੱਨਤ ਡਿਪਲੌਇਮੈਂਟ ਪੈਟਰਨ
 - Bicep ਨਾਲ Infrastructure as Code
-- ਸਰੋਤ ਪ੍ਰਦਾਨ ਕਰਨ ਦੀਆਂ ਰਣਨੀਤੀਆਂ
+- ਸਰੋਤ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ ਦੀਆਂ ਰਣਨੀਤੀਆਂ
 
 #### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
-- **📖 ਡਿਪਲੋਇਮੈਂਟ**: [ਡਿਪਲੋਇਮੈਂਟ ਗਾਈਡ](docs/chapter-04-infrastructure/deployment-guide.md) - ਪੂਰੇ ਕੰਮ ਪ੍ਰਵਾਹ
-- **🏗️ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ**: [ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ ਸਰੋਤੇ](docs/chapter-04-infrastructure/provisioning.md) - Azure ਸਰੋਤ ਪ੍ਰਬੰਧਨ
-- **📝 ਉਦਾਹਰਣਾਂ**: [ਕੰਟੇਨਰ ਐਪ ਉਦਾਹਰਣ](../../examples/container-app) - ਕੰਟੇਨਰਾਈਜ਼ਡ ਡਿਪਲੋਇਮੈਂਟ
+- **📖 ਡਿਪਲੌਇਮੈਂਟ**: [ਡਿਪਲੌਇਮੈਂਟ ਗਾਈਡ](docs/chapter-04-infrastructure/deployment-guide.md) - ਪੂਰੇ ਵਰਕਫਲੋ
+- **🏗️ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ**: [ਸਰੋਤਾਂ ਦੀ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ](docs/chapter-04-infrastructure/provisioning.md) - Azure ਸਰੋਤ ਪ੍ਰਬੰਧਨ
+- **📝 ਉਦਾਹਰਨਾਂ**: [Container App ਦੀ ਉਦਾਹਰਨ](../../examples/container-app) - ਕੰਟੇਨਰਾਈਜ਼ਡ ਡਿਪਲੌਇਮੈਂਟ
 
-#### ਪ੍ਰਾਇਗਮਿਕ ਅਭਿਆਸ
-- ਕਸਟਮ Bicep ਟੈਮਪਲੇਟ ਬਣਾਓ
-- ਬਹੁ-ਸੇਵਾ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਡਿਪਲੋਇ ਕਰੋ
-- ਨੀਲਾ-ਹਰਾ ਡਿਪਲੋਇਮੈਂਟ ਰਣਨੀਤੀਆਂ ਲਾਗੂ ਕਰੋ
+#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
+- ਕਸਟਮ Bicep ਟੈਂਪਲੇਟ ਬਣਾਓ
+- ਕਈ ਸੇਵਾਵਾਂ ਵਾਲੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰੋ
+- ਬਲੂ-ਗ੍ਰੀਨ ਡਿਪਲੌਇਮੈਂਟ ਰਣਨੀਤੀਆਂ ਲਾਗੂ ਕਰੋ
 
-**💡 ਚੈਪਟਰ ਨਤੀਜਾ**: ਕਸਟਮ ਢਾਂਚਾਗਤ ਟੈਮਪਲੇਟਾਂ ਨਾਲ ਗੁੰਝਲਦਾਰ ਬਹੁ-ਸੇਵਾ ਐਪਲੀਕੇਸ਼ਨਾਂ ਦਾ ਡਿਪਲੋਇ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: ਕਸਟਮ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਟੈਂਪਲੇਟਾਂ ਦੀ ਵਰਤੋਂ ਨਾਲ ਜਟਿਲ, ਕਈ ਸੇਵਾਵਾਂ ਵਾਲੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰਨਾ
 
 ---
 
-### 🎯 ਚੈਪਟਰ 5: ਬਹੁ-ਏਜੰਟ AI ਹੱਲ (ਉੱਚ ਪੱਧਰ)
-**ਪੂਰਵ-ਆਵਸ਼ਕਤਾ**: ਚੈਪਟਰ 1-2 ਸੰਪੂਰਨ  
+### 🎯 ਅਧਿਆਇ 5: ਮਲਟੀ-ਏਜੰਟ AI ਹੱਲ (ਉੱਨਤ)
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਅਧਿਆਇ 1-2 ਪੂਰੇ ਕੀਤੇ ਹੋਣ  
 **ਮਿਆਦ**: 2-3 ਘੰਟੇ  
 **ਜਟਿਲਤਾ**: ⭐⭐⭐⭐
 
 #### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
-- ਬਹੁ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਪੈਟਰਨਜ਼
-- ਏਜੰਟ ਆਰਕੀਸਟਰੈਸ਼ਨ ਅਤੇ ਸੰਯੋਜਨ
-- ਉਤਪਾਦਨ-ਤਿਆਰ AI ਡਿਪਲੋਇਮੈਂਟ
+- ਮਲਟੀ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਪੈਟਰਨ
+- ਏਜੰਟਾਂ ਦੀ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਤਾਲਮੇਲ
+- ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ AI ਡਿਪਲੌਇਮੈਂਟ
 
 #### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
-- **🤖 ਵਿਸ਼ੇਸ਼ ਡਿਜ਼ਾਈਨ**: [ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ](examples/retail-scenario.md) - ਆਰਕੀਟੈਕਚਰ ਨਕਸ਼ਾ, ਪੂਰਾ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ
-- **🛠️ ਏਆਰਐਮ ਟੇਂਪਲੇਟਸ**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - ਢਾਂਚਾ ਸਕੈਫੋਲਡ; ਪ੍ਰੀ-ਆਵਸ਼ਕਤਾਵਾਂ ਅਤੇ ਗੁੰਮਆਪੁਲੀ ਐਪਲੀਕੇਸ਼ਨ ਘਟਕਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ
-- **📖 ਵਾਸਤੁਕਲਾ**: [ਬਹੁ-ਏਜੰਟ ਕੋਆਰਡੀਨੇਸ਼ਨ ਪੈਟਰਨਸ](docs/chapter-06-pre-deployment/coordination-patterns.md) - ਪੈਟਰਨਸ
+- **🤖 ਵਿਸ਼ੇਸ਼ ਡਿਜ਼ਾਈਨ**: [ਰਿਟੇਲ ਮਲਟੀ-ਏਜੰਟ ਹੱਲ](examples/retail-scenario.md) - ਆਰਕੀਟੈਕਚਰ ਬਲੂਪ੍ਰਿੰਟ, ਪੂਰੀ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ
+- **🛠️ ARM ਟੈਂਪਲੇਟ**: [ARM ਟੈਂਪਲੇਟ ਪੈਕੇਜ](../../examples/retail-multiagent-arm-template) - ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਸਕੈਫੋਲਡ; ਪੂਰਵ-ਲੋੜਾਂ ਅਤੇ ਗੁੰਮ ਐਪਲੀਕੇਸ਼ਨ ਕੰਪੋਨੈਂਟਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ
+- **📖 ਆਰਕੀਟੈਕਚਰ**: [ਮਲਟੀ-ਏਜੰਟ ਤਾਲਮੇਲ ਪੈਟਰਨ](docs/chapter-06-pre-deployment/coordination-patterns.md) - ਪੈਟਰਨ
 
-#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
+#### ਵਿਹਾਰਕ ਅਭਿਆਸ
 ```bash
 # Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
@@ -502,114 +502,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 ਅਧਿਆਇ ਪ੍ਰਣਾਮ**: ਬਹੁ-ਏਜੰਟ ਡਿਜ਼ਾਈਨ ਨੂੰ ਸਮਝੋ ਅਤੇ ਢਾਂਚਾ ਸਕੈਫੋਲਡ ਤੋਂ ਬਾਹਰ ਲਾਗੂ ਕਰਨ, ਪ੍ਰਮਾਣਿਕਰਨ ਅਤੇ ਚਾਲੂ ਕਾਰਜਾਂ ਦੀ ਪਛਾਣ ਕਰੋ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: ਮਲਟੀ-ਏਜੰਟ ਡਿਜ਼ਾਈਨ ਨੂੰ ਸਮਝੋ ਅਤੇ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਸਕੈਫੋਲਡ ਤੋਂ ਅੱਗੇ ਲੋੜੀਂਦੇ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ, ਵੈਲੀਡੇਸ਼ਨ ਅਤੇ ਓਪਰੇਸ਼ਨਲ ਕੰਮਾਂ ਦੀ ਪਛਾਣ ਕਰੋ
 
 ---
 
-### 🔍 ਅਧਿਆਇ 6: ਪ੍ਰੀ-ਡਿਪਲੋਇਮੈਂਟ ਪ੍ਰਮਾਣਿਕਰਨ ਅਤੇ ਯੋਜਨਾ ਬਣਾਉਣਾ
-**ਪ੍ਰੀ-ਆਵਸ਼ਕਤਾਵਾਂ**: ਅਧਿਆਇ 4 ਮੁਕੰਮਲ  
-**ਸਮਾਂ**: 1 ਘੰਟਾ  
+### 🔍 ਅਧਿਆਇ 6: ਡਿਪਲੌਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਵੈਲੀਡੇਸ਼ਨ ਅਤੇ ਯੋਜਨਾਬੰਦੀ
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਅਧਿਆਇ 4 ਪੂਰਾ ਕੀਤਾ ਹੋਵੇ  
+**ਅਵਧੀ**: 1 ਘੰਟਾ  
 **ਜਟਿਲਤਾ**: ⭐⭐
 
-#### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਂਗੇ
-- ਸਮਰੱਥਾ ਯੋਜਨਾ ਬਣਾਉਣਾ ਅਤੇ ਸਰੋਤ ਪ੍ਰਮਾਣਿਕਰਨ
+#### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
+- ਸਮਰੱਥਾ ਯੋਜਨਾਬੰਦੀ ਅਤੇ ਸਰੋਤ ਵੈਲੀਡੇਸ਼ਨ
 - SKU ਚੋਣ ਰਣਨੀਤੀਆਂ
 - ਪ੍ਰੀ-ਫਲਾਈਟ ਜਾਂਚਾਂ ਅਤੇ ਆਟੋਮੇਸ਼ਨ
 
-#### ਸਿੱਖਣ ਲਈ ਸਰੋਤ
-- **📊 ਯੋਜਨਾ ਬਣਾਉਣਾ**: [ਸਮਰੱਥਾ ਯੋਜਨਾ](docs/chapter-06-pre-deployment/capacity-planning.md) - ਸਰੋਤ ਪ੍ਰਮਾਣਿਕਰਨ
-- **💰 ਚੋਣ**: [SKU ਚੋਣ](docs/chapter-06-pre-deployment/sku-selection.md) - ਲਾਗਤ-ਪ੍ਰਭਾਵਸ਼ালী ਚੋਣਾਂ
-- **✅ ਪ੍ਰਮਾਣਿਕਰਨ**: [ਪ੍ਰੀ-ਫਲਾਈਟ ਜਾਂਚਾਂ](docs/chapter-06-pre-deployment/preflight-checks.md) - ਆਟੋਮੈਟਿਕ ਸਕ੍ਰਿਪਟ
+#### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
+- **📊 ਯੋਜਨਾਬੰਦੀ**: [ਸਮਰੱਥਾ ਯੋਜਨਾਬੰਦੀ](docs/chapter-06-pre-deployment/capacity-planning.md) - ਸਰੋਤ ਵੈਲੀਡੇਸ਼ਨ
+- **💰 ਚੋਣ**: [SKU ਚੋਣ](docs/chapter-06-pre-deployment/sku-selection.md) - ਲਾਗਤ-ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਚੋਣਾਂ
+- **✅ ਵੈਲੀਡੇਸ਼ਨ**: [ਪ੍ਰੀ-ਫਲਾਈਟ ਜਾਂਚਾਂ](docs/chapter-06-pre-deployment/preflight-checks.md) - ਆਟੋਮੇਟਿਡ ਸਕ੍ਰਿਪਟਾਂ
 
-#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
-- ਸਮਰੱਥਾ ਪ੍ਰਮਾਣਿਕਰਨ ਸਕ੍ਰਿਪਟ ਚਲਾਓ
-- ਲਾਗਤ ਲਈ SKU ਚੋਣਾਂ ਨੂੰ ਵਧੀਆ ਬਨਾਓ
-- ਆਟੋਮੇਟਿਕ ਪ੍ਰੀ-ਡਿਪਲੋਇਮੈਂਟ ਜਾਂਚਾਂ ਲਾਗੂ ਕਰੋ
+#### ਵਿਹਾਰਕ ਅਭਿਆਸ
+- ਸਮਰੱਥਾ ਵੈਲੀਡੇਸ਼ਨ ਸਕ੍ਰਿਪਟਾਂ ਚਲਾਓ
+- ਲਾਗਤ ਲਈ SKU ਚੋਣਾਂ ਨੂੰ ਅਨੁਕੂਲ ਬਣਾਓ
+- ਡਿਪਲੌਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਦੀਆਂ ਆਟੋਮੇਟਿਡ ਜਾਂਚਾਂ ਲਾਗੂ ਕਰੋ
 
-**💡 ਅਧਿਆਇ ਪ੍ਰਣਾਮ**: ਡਿਪਲੋਇਮੈਂਟਾਂ ਨੂੰ ਲਾਗੂ ਕਰਣ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰਮਾਣਿਤ ਅਤੇ ਵਧੀਆ ਬਣਾਓ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: ਡਿਪਲੌਇਮੈਂਟ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਉਨ੍ਹਾਂ ਦੀ ਵੈਲੀਡੇਸ਼ਨ ਅਤੇ ਅਨੁਕੂਲਤਾ ਕਰੋ
 
 ---
 
-### 🚨 ਅਧਿਆਇ 7: ਸਮੱਸਿਆਹੱਲ ਅਤੇ ਡੀਬੱਗਿੰਗ
-**ਪ੍ਰੀ-ਆਵਸ਼ਕਤਾਵਾਂ**: ਕੋਈ ਵੀ ਡਿਪਲੋਇਮੈਂਟ ਅਧਿਆਇ ਮੁਕੰਮਲ  
-**ਸਮਾਂ**: 1-1.5 ਘੰਟੇ  
+### 🚨 ਅਧਿਆਇ 7: ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਅਤੇ ਡੀਬੱਗਿੰਗ
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਡਿਪਲੌਇਮੈਂਟ ਵਾਲਾ ਕੋਈ ਵੀ ਅਧਿਆਇ ਪੂਰਾ ਕੀਤਾ ਹੋਵੇ  
+**ਅਵਧੀ**: 1-1.5 ਘੰਟੇ  
 **ਜਟਿਲਤਾ**: ⭐⭐
 
-#### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਂਗੇ
-- ਸਿਸਟਮੈਟਿਕ ਡੀਬੱਗਿੰਗ ਪਹੁੰਚਾਂ
+#### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
+- ਵਿਵਸਥਿਤ ਡੀਬੱਗਿੰਗ ਦੇ ਤਰੀਕੇ
 - ਆਮ ਸਮੱਸਿਆਵਾਂ ਅਤੇ ਹੱਲ
-- ਏਆਈ-ਵਿਸ਼ੇਸ਼ ਸਮੱਸਿਆਹੱਲ
+- AI-ਖਾਸ ਸਮੱਸਿਆ-ਨਿਵਾਰਣ
 
-#### ਸਿੱਖਣ ਲਈ ਸਰੋਤ
-- **🔧 ਆਮ ਸਮੱਸਿਆਵਾਂ**: [ਆਮ ਸਮੱਸਿਆਵਾਂ](docs/chapter-07-troubleshooting/common-issues.md) - ਪ੍ਰਸ਼ਨ ਅਤੇ ਹੱਲ
-- **🕵️ ਡੀਬੱਗਿੰਗ**: [ਡੀਬੱਗਿੰਗ ਗਾਈਡ](docs/chapter-07-troubleshooting/debugging.md) - ਕਦਮ ਦਰ ਕਦਮ ਰਣਨੀਤੀਆਂ
-- **🤖 ਏਆਈ ਸਮੱਸਿਆਵਾਂ**: [ਏਆਈ-ਵਿਸ਼ੇਸ਼ ਸਮੱਸਿਆਹੱਲ](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - ਏਆਈ ਸਰਵਿਸ ਸਮੱਸਿਆਵਾਂ
+#### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
+- **🔧 ਆਮ ਸਮੱਸਿਆਵਾਂ**: [ਆਮ ਸਮੱਸਿਆਵਾਂ](docs/chapter-07-troubleshooting/common-issues.md) - ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ ਅਤੇ ਹੱਲ
+- **🕵️ ਡੀਬੱਗਿੰਗ**: [ਡੀਬੱਗਿੰਗ ਗਾਈਡ](docs/chapter-07-troubleshooting/debugging.md) - ਕਦਮ-ਦਰ-ਕਦਮ ਰਣਨੀਤੀਆਂ
+- **🤖 AI ਸਮੱਸਿਆਵਾਂ**: [AI-ਖਾਸ ਸਮੱਸਿਆ-ਨਿਵਾਰਣ](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - AI ਸੇਵਾ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ
 
-#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
-- ਡਿਪਲੋਇਮੈਂਟ ਫੇਲੀਆਂ ਦੀ ਪਛਾਣ ਕਰੋ
-- ਪ੍ਰਮਾਣਿਕਤਾ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰੋ
-- ਏਆਈ ਸਰਵਿਸ ਜੁੜਾਈ ਦੀ ਡੀਬੱਗਿੰਗ ਕਰੋ
+#### ਵਿਹਾਰਕ ਅਭਿਆਸ
+- ਡਿਪਲੌਇਮੈਂਟ ਦੀਆਂ ਅਸਫਲਤਾਵਾਂ ਦਾ ਨਿਦਾਨ ਕਰੋ
+- ਪ੍ਰਮਾਣੀਕਰਨ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰੋ
+- AI ਸੇਵਾ ਕਨੈਕਟੀਵਿਟੀ ਡੀਬੱਗ ਕਰੋ
 
-**💡 ਅਧਿਆਇ ਪ੍ਰਣਾਮ**: ਸੁਤੰਤਰ ਤੌਰ ਤੇ ਆਮ ਡਿਪਲੋਇਮੈਂਟ ਸਮੱਸਿਆਵਾਂ ਦੀ ਪਛਾਣ ਅਤੇ ਹੱਲ ਕਰੋ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: ਡਿਪਲੌਇਮੈਂਟ ਦੀਆਂ ਆਮ ਸਮੱਸਿਆਵਾਂ ਦਾ ਸੁਤੰਤਰ ਤੌਰ 'ਤੇ ਨਿਦਾਨ ਅਤੇ ਹੱਲ ਕਰੋ
 
 ---
 
-### 🏢 ਅਧਿਆਇ 8: ਉਤਪਾਦਨ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨਸ
-**ਪ੍ਰੀ-ਆਵਸ਼ਕਤਾਵਾਂ**: ਅਧਿਆਇ 1-4 ਮੁਕੰਮਲ  
-**ਸਮਾਂ**: 2-3 ਘੰਟੇ  
+### 🏢 ਅਧਿਆਇ 8: ਪ੍ਰੋਡਕਸ਼ਨ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨ
+**ਪੂਰਵ-ਲੋੜਾਂ**: ਅਧਿਆਇ 1-4 ਪੂਰੇ ਕੀਤੇ ਹੋਣ  
+**ਅਵਧੀ**: 2-3 ਘੰਟੇ  
 **ਜਟਿਲਤਾ**: ⭐⭐⭐⭐
 
-#### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਂਗੇ
-- ਉਤਪਾਦਨ ਡਿਪਲੋਇਮੈਂਟ ਰਣਨੀਤੀਆਂ
-- ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ ਪੈਟਰਨਸ
-- ਨਿਗਰਾਨੀ ਅਤੇ ਲਾਗਤ ਵਿੱਚ ਸੁਧਾਰ
+#### ਤੁਸੀਂ ਕੀ ਸਿੱਖੋਗੇ
+- ਪ੍ਰੋਡਕਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟ ਰਣਨੀਤੀਆਂ
+- ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ ਪੈਟਰਨ
+- ਨਿਗਰਾਨੀ ਅਤੇ ਲਾਗਤ ਅਨੁਕੂਲਤਾ
 
-#### ਸਿੱਖਣ ਲਈ ਸਰੋਤ
-- **🏭 ਉਤਪਾਦਨ**: [ਉਤਪਾਦਨ ਏਆਈ ਚੰਗੀਆਂ ਅਭਿਆਸਾਂ](docs/chapter-08-production/production-ai-practices.md) - ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨਸ
-- **📝 ਉਦਾਹਰਣਾਂ**: [ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼ ਉਦਾਹਰਣ](../../examples/microservices) - ਜਟਿਲ ਵਾਸਤੁਕਲਾ
-- **📊 ਨਿਗਰਾਨੀ**: [ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ ਇੰਟეგ੍ਰੇਸ਼ਨ](docs/chapter-06-pre-deployment/application-insights.md) - ਨਿਗਰਾਨੀ
+#### ਸਿੱਖਣ ਦੇ ਸਰੋਤ
+- **🏭 ਪ੍ਰੋਡਕਸ਼ਨ**: [ਪ੍ਰੋਡਕਸ਼ਨ AI ਦੀਆਂ ਸਭ ਤੋਂ ਵਧੀਆ ਪ੍ਰਥਾਵਾਂ](docs/chapter-08-production/production-ai-practices.md) - ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨ
+- **📝 ਉਦਾਹਰਨਾਂ**: [ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼ ਉਦਾਹਰਨ](../../examples/microservices) - ਜਟਿਲ ਆਰਕੀਟੈਕਚਰ
+- **📊 ਨਿਗਰਾਨੀ**: [Application Insights ਏਕੀਕਰਨ](docs/chapter-06-pre-deployment/application-insights.md) - ਨਿਗਰਾਨੀ
 
-#### ਪ੍ਰਯੋਗਾਤਮਕ ਅਭਿਆਸ
-- ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ ਪੈਟਰਨਸ ਲਾਗੂ ਕਰੋ
-- ਸਮਗ੍ਰ ਨਿਗਰਾਨੀ ਸੈੱਟਅਪ ਕਰੋ
-- ਠੀਕ ਸ਼ਾਸਨ ਨਾਲ ਉਤਪਾਦਨ ਵਿੱਚ ਡਿਪਲੋਇ ਕਰੋ
+#### ਵਿਹਾਰਕ ਅਭਿਆਸ
+- ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ ਪੈਟਰਨ ਲਾਗੂ ਕਰੋ
+- ਵਿਆਪਕ ਨਿਗਰਾਨੀ ਸੈੱਟ ਅੱਪ ਕਰੋ
+- ਢੁਕਵੇਂ ਗਵਰਨੈਂਸ ਨਾਲ ਪ੍ਰੋਡਕਸ਼ਨ ਵਿੱਚ ਡਿਪਲੌਇ ਕਰੋ
 
-**💡 ਅਧਿਆਇ ਪ੍ਰਣਾਮ**: ਪੂਰੀ ਉਤਪਾਦਨ ਸਮਰੱਥਾ ਨਾਲ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇਮੈਂਟ ਕਰੋ
+**💡 ਅਧਿਆਇ ਦਾ ਨਤੀਜਾ**: ਪੂਰੀਆਂ ਪ੍ਰੋਡਕਸ਼ਨ ਸਮਰੱਥਾਵਾਂ ਨਾਲ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਲਈ-ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰੋ
 
 ---
 
-## 🎓 ਵਰਕਸ਼ਾਪ ਓਵਰਵਿਊ: ਹੱਥ-ਵਾਲੀ ਸਿੱਖਣ ਦਾ ਅਨੁਭਵ
+## 🎓 ਵਰਕਸ਼ਾਪ ਦੀ ਝਲਕ: ਹੱਥੀਂ ਸਿੱਖਣ ਦਾ ਤਜਰਬਾ
 
-> **⚠️ ਵਰਕਸ਼ਾਪ ਸਥਿਤੀ: ਸਰਗਰਮ ਵਿਕਾਸ**  
-> ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ ਇਸ ਸਮੇਂ ਵਿਕਸਿਤ ਅਤੇ ਸੁਧਾਰ ਰਹੀ ਹੈ। ਮੁੱਖ ਮੋਡੀਊਲ ਕਾਰਗਰ ਹਨ, ਪਰ ਕੁਝ ਅਗਲੇ ਹਿੱਸੇ ਅਧੂਰੇ ਹਨ। ਅਸੀਂ ਸਾਰਾ ਸਮੱਗਰੀ ਪੂਰੀ ਕਰਨ ਲਈ ਸਰਗਰਮੀ ਨਾਲ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ। [ਤਰੱਕੀ ਟਰੈਕ ਕਰੋ →](workshop/README.md)
+> **⚠️ ਵਰਕਸ਼ਾਪ ਦੀ ਸਥਿਤੀ: ਸਰਗਰਮ ਵਿਕਾਸ ਅਧੀਨ**  
+> ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ ਇਸ ਵੇਲੇ ਤਿਆਰ ਅਤੇ ਸੁਧਾਰੀ ਜਾ ਰਹੀ ਹੈ। ਮੁੱਖ ਮੋਡੀਊਲ ਕਾਰਜਸ਼ੀਲ ਹਨ, ਪਰ ਕੁਝ ਉੱਨਤ ਭਾਗ ਅਧੂਰੇ ਹਨ। ਅਸੀਂ ਸਾਰੀ ਸਮੱਗਰੀ ਪੂਰੀ ਕਰਨ ਲਈ ਸਰਗਰਮੀ ਨਾਲ ਕੰਮ ਕਰ ਰਹੇ ਹਾਂ। [ਪ੍ਰਗਤੀ ਵੇਖੋ →](workshop/README.md)
 
-### ਇੰਟਰੈਕਟਿਵ ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ
-**ਬ੍ਰਾਉਜ਼ਰ ਅਧਾਰਿਤ ਟੂਲਾਂ ਅਤੇ ਮਾਰਗਦਰਸ਼ਿਤ ਅਭਿਆਸਾਂ ਨਾਲ ਵਿਆਪਕ ਹੱਥ-ਵਾਲੀ ਸਿੱਖਣ**
+### ਇੰਟਰਐਕਟਿਵ ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ
+**ਬ੍ਰਾਊਜ਼ਰ-ਆਧਾਰਿਤ ਟੂਲਾਂ ਅਤੇ ਰਹਿਨੁਮਾਈ ਵਾਲੇ ਅਭਿਆਸਾਂ ਨਾਲ ਵਿਆਪਕ, ਹੱਥੀਂ ਸਿੱਖਣਾ**
 
-ਸਾਡੇ ਵਰਕਸ਼ਾਪ ਦੇ ਸਮੱਗਰੀ ਚਾਪਟਰ ਅਧਾਰਿਤ ਪਾਠਕ੍ਰਮ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਸੰਰਚਿਤ, ਇੰਟਰੈਕਟਿਵ ਸਿੱਖਣ ਦਾ ਅਨੁਭਵ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ। ਵਰਕਸ਼ਾਪ ਸਵੈ-ਗਤੀ ਸਿੱਖਣ ਅਤੇ ਇਨਸਟਰਕਟਰ-ਨੇਤ੍ਰਿਤ ਸੈਸ਼ਨਾਂ ਲਈ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਗਿਆ ਹੈ।
+ਸਾਡੀ ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ ਇੱਕ ਵਿਵਸਥਿਤ, ਇੰਟਰਐਕਟਿਵ ਸਿੱਖਣ ਦਾ ਤਜਰਬਾ ਦਿੰਦੀ ਹੈ, ਜੋ ਉੱਪਰ ਦਿੱਤੇ ਅਧਿਆਇ-ਆਧਾਰਿਤ ਪਾਠਕ੍ਰਮ ਦੀ ਪੂਰਕ ਹੈ। ਵਰਕਸ਼ਾਪ ਨੂੰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਸਿੱਖਣ ਅਤੇ ਇੰਸਟ੍ਰਕਟਰ ਦੀ ਅਗਵਾਈ ਵਾਲੇ ਸੈਸ਼ਨਾਂ ਦੋਵਾਂ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ।
 
-#### 🛠️ ਵਰਕਸ਼ਾਪ ਫੀਚਰਸ
-- **ਬ੍ਰਾਉਜ਼ਰ ਅਧਾਰਿਤ ਇੰਟਰਫੇਸ**: ਖੋਜ, ਕਾਪੀ ਅਤੇ ਥੀਮ ਫੀਚਰਸ ਵਾਲਾ ਪੂਰਾ MkDocs-ਚਾਲਿਤ ਵਰਕਸ਼ਾਪ
-- **GitHub Codespaces ਇੰਟਿਗ੍ਰੇਸ਼ਨ**: ਇੱਕ-ਕਲਿੱਕ ਵਿਕਾਸ ਵਾਤਾਵਰਣ ਸੈਟਅਪ
-- **ਸੰਰਚਿਤ ਸਿੱਖਣ ਪੱਥ**: 8-ਮੋਡੀਊਲ ਮਾਰਗਦਰਸ਼ਿਤ ਅਭਿਆਸ (ਕੁੱਲ 3-4 ਘੰਟੇ)
-- **ਤਰੱਕੀਸ਼ੀਲ ਵਿਧੀ**: ਪ੍ਰਸਤਾਵਨਾ → ਚੋਣ → ਪ੍ਰਮਾਣਿਕਰਨ → ਵਿਗੜਨਾ → ਸੰਰਚਨਾ → ਵਿਅਕਤੀਗਤ ਕਰੋ → ਸਫਾਈ → ਸਮਾਪਤੀ
-- **ਇੰਟਰੈਕਟਿਵ ਡੇਵਕੰਟੇਨਰ ਵਾਤਾਵਰਣ**: ਪਹਿਲਾਂ ਤੋਂ ਸੰਰਚਿਤ ਟੂਲਾਂ ਅਤੇ ਨਿਰਭਰਤਾਵਾਂ
+#### 🛠️ ਵਰਕਸ਼ਾਪ ਦੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
+- **ਬ੍ਰਾਊਜ਼ਰ-ਆਧਾਰਿਤ ਇੰਟਰਫੇਸ**: ਖੋਜ, ਕਾਪੀ ਅਤੇ ਥੀਮ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਾਲੀ ਪੂਰੀ MkDocs-ਸੰਚਾਲਿਤ ਵਰਕਸ਼ਾਪ
+- **GitHub Codespaces ਏਕੀਕਰਨ**: ਇੱਕ ਕਲਿੱਕ ਨਾਲ ਵਿਕਾਸ ਵਾਤਾਵਰਣ ਸੈੱਟ ਅੱਪ ਕਰੋ
+- **ਵਿਵਸਥਿਤ ਸਿੱਖਣ ਦਾ ਮਾਰਗ**: ਰਹਿਨੁਮਾਈ ਵਾਲੇ 8-ਮੋਡੀਊਲ ਅਭਿਆਸ (ਕੁੱਲ 3-4 ਘੰਟੇ)
+- **ਪੜਾਅਵਾਰ ਵਿਧੀ**: ਜਾਣ-ਪਛਾਣ → ਚੋਣ → ਵੈਲੀਡੇਸ਼ਨ → ਢਾਂਚਾ ਸਮਝਣਾ → ਕੌਂਫਿਗਰੇਸ਼ਨ → ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ → ਹਟਾਉਣਾ → ਸਮਾਪਤੀ
+- **ਇੰਟਰਐਕਟਿਵ DevContainer ਵਾਤਾਵਰਣ**: ਪਹਿਲਾਂ ਤੋਂ ਕੌਂਫਿਗਰ ਕੀਤੇ ਟੂਲ ਅਤੇ ਨਿਰਭਰਤਾਵਾਂ
 
-#### 📚 ਵਰਕਸ਼ਾਪ ਮੋਡੀਊਲ ਸੰਰਚਨਾ
-ਵਰਕਸ਼ਾਪ ਇੱਕ **8-ਮੋਡੀਊਲ ਤਰੱਕੀਸ਼ੀਲ ਵਿਧੀ** ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ ਜੋ ਤੁਹਾਨੂੰ ਖੋਜ ਤੋਂ ਡਿਪਲੋਇਮੈਂਟ ਮਾਹਰਤਾ ਤੱਕ ਲੈ ਜਾਂਦੀ ਹੈ:
+#### 📚 ਵਰਕਸ਼ਾਪ ਮੋਡੀਊਲ ਦੀ ਬਣਤਰ
+ਵਰਕਸ਼ਾਪ **8-ਮੋਡੀਊਲ ਦੀ ਪੜਾਅਵਾਰ ਵਿਧੀ** ਅਪਣਾਉਂਦੀ ਹੈ, ਜੋ ਤੁਹਾਨੂੰ ਖੋਜ ਤੋਂ ਲੈ ਕੇ ਡਿਪਲੌਇਮੈਂਟ ਵਿੱਚ ਮਾਹਰਤਾ ਤੱਕ ਲੈ ਜਾਂਦੀ ਹੈ:
 
-| ਮੋਡੀਊਲ | ਵਿਸ਼ਾ | ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ | ਸਮਾਂ |
+| ਮੋਡੀਊਲ | ਵਿਸ਼ਾ | ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ | ਅਵਧੀ |
 |--------|-------|----------------|----------|
-| **0. ਪ੍ਰਸਤਾਵਨਾ** | ਵਰਕਸ਼ਾਪ ਓਵਰਵਿਊ | ਸਿੱਖਣ ਦੇ ਲਕੜੇ, ਪ੍ਰੀ-ਆਵਸ਼ਕਤਾਵਾਂ ਅਤੇ ਵਰਕਸ਼ਾਪ ਸੰਰਚਨਾ ਨੂੰ ਸਮਝੋ | 15 ਮਿੰਟ |
-| **1. ਚੋਣ** | ਟੇਂਪਲੇਟ ਖੋਜ | AZD ਟੇਂਪਲੇਟਾਂ ਦੀ ਖੋਜ ਕਰੋ ਅਤੇ ਆਪਣੀ ਸਥਿਤੀ ਲਈ ਸਹੀ ਏਆਈ ਟੇਂਪਲੇਟ ਚੁਣੋ | 20 ਮਿੰਟ |
-| **2. ਪ੍ਰਮਾਣਿਕਰਨ** | ਡਿਪਲੋਇ ਅਤੇ ਜਾਂਚੋ | `azd up` ਨਾਲ ਟੇਂਪਲੇਟ ਡਿਪਲੋਇ ਕਰੋ ਅਤੇ ਢਾਂਚਾ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ ਜਾਂ ਨਹੀਂ ਪ੍ਰਮਾਣਿਤ ਕਰੋ | 30 ਮਿੰਟ |
-| **3. ਵਿਗੜਨਾ** | ਸੰਰਚਨਾ ਨੂੰ ਸਮਝੋ | GitHub Copilot ਦੀ ਵਰਤੋਂ ਕਰੋ ਟੇਂਪਲੇਟ ਆਰਕੀਟੈਕਚਰ, ਬਾਇਸਪ ਫਾਈਲਾਂ ਅਤੇ ਕੋਡ ਸργάνਨਾ ਦੀ ਖੋਜ ਲਈ | 30 ਮਿੰਟ |
-| **4. ਸੰਰਚਨਾ** | azure.yaml ਦੀ ਡੂੰਘੀ ਜਾਣਕਾਰੀ | `azure.yaml` ਸੰਰਚਨਾ, ਲਾਈਫਸਾਈਕਲ ਹੁਕਾਂ ਅਤੇ ਵਾਤਾਵਰਣ ਚਲਕਾਂ ਮਾਹਰ ਬਣੋ | 30 ਮਿੰਟ |
-| **5. ਵਿਅਕਤੀਗਤ ਕਰੋ** | ਇਹ ਤੁਹਾਡੇ ਲਈ ਬਣਾਓ | ਏਆਈ ਖੋਜ, ਟਰੇਸਿੰਗ, ਮੁੱਲਾਂਕਣ ਨੂੰ ਸਥਾਪਿਤ ਕਰੋ ਅਤੇ ਆਪਣੀ ਸਥਿਤੀ ਲਈ ਵਿਅਕਤੀਗਤ ਬਣਾਓ | 45 ਮਿੰਟ |
-| **6. ਸਫਾਈ** | ਸਾਫ-ਸੁਥਰਾ ਕਰੋ | ਸੁਰੱਖਿਅਤ ਤਰੀਕੇ ਨਾਲ ਸਰੋਤਾਂ ਨੂੰ ਹਟਾਉਣ ਲਈ `azd down --purge` ਦੀ ਵਰਤੋਂ ਕਰੋ | 15 ਮਿੰਟ |
-| **7. ਸਮਾਪਤੀ** | ਅਗਲੇ ਕਦਮ | ਕਾਮਯਾਬੀਆਂ, ਮੁੱਖ ਧਾਰਣਾ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਆਪਣਾ ਸਿੱਖਣ ਜੋਰ ਜਾਰੀ ਰੱਖੋ | 15 ਮਿੰਟ |
+| **0. ਜਾਣ-ਪਛਾਣ** | ਵਰਕਸ਼ਾਪ ਦੀ ਝਲਕ | ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼ਾਂ, ਪੂਰਵ-ਲੋੜਾਂ ਅਤੇ ਵਰਕਸ਼ਾਪ ਦੀ ਬਣਤਰ ਨੂੰ ਸਮਝੋ | 15 ਮਿੰਟ |
+| **1. ਚੋਣ** | ਟੈਂਪਲੇਟ ਦੀ ਖੋਜ | AZD ਟੈਂਪਲੇਟਾਂ ਦੀ ਪੜਚੋਲ ਕਰੋ ਅਤੇ ਆਪਣੇ ਦ੍ਰਿਸ਼ ਲਈ ਸਹੀ AI ਟੈਂਪਲੇਟ ਚੁਣੋ | 20 ਮਿੰਟ |
+| **2. ਵੈਲੀਡੇਸ਼ਨ** | ਡਿਪਲੌਇ ਅਤੇ ਤਸਦੀਕ | `azd up` ਨਾਲ ਟੈਂਪਲੇਟ ਡਿਪਲੌਇ ਕਰੋ ਅਤੇ ਵੈਲੀਡੇਟ ਕਰੋ ਕਿ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਕੰਮ ਕਰਦਾ ਹੈ | 30 ਮਿੰਟ |
+| **3. ਢਾਂਚਾ ਸਮਝਣਾ** | ਬਣਤਰ ਸਮਝੋ | ਟੈਂਪਲੇਟ ਆਰਕੀਟੈਕਚਰ, Bicep ਫਾਈਲਾਂ ਅਤੇ ਕੋਡ ਸੰਗਠਨ ਦੀ ਪੜਚੋਲ ਕਰਨ ਲਈ GitHub Copilot ਵਰਤੋ | 30 ਮਿੰਟ |
+| **4. ਕੌਂਫਿਗਰੇਸ਼ਨ** | azure.yaml ਦੀ ਡੂੰਘੀ ਸਮਝ | `azure.yaml` ਕੌਂਫਿਗਰੇਸ਼ਨ, ਲਾਈਫਸਾਈਕਲ ਹੁੱਕਾਂ ਅਤੇ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਾਂ ਵਿੱਚ ਮਾਹਰ ਬਣੋ | 30 ਮਿੰਟ |
+| **5. ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ** | ਇਸਨੂੰ ਆਪਣੀ ਲੋੜ ਮੁਤਾਬਕ ਬਣਾਓ | AI Search, tracing ਅਤੇ evaluation ਚਾਲੂ ਕਰੋ ਅਤੇ ਆਪਣੇ ਦ੍ਰਿਸ਼ ਲਈ ਕਸਟਮਾਈਜ਼ ਕਰੋ | 45 ਮਿੰਟ |
+| **6. ਹਟਾਉਣਾ** | ਸਾਫ਼-ਸਫ਼ਾਈ | `azd down --purge` ਨਾਲ ਸਰੋਤਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਹਟਾਓ | 15 ਮਿੰਟ |
+| **7. ਸਮਾਪਤੀ** | ਅਗਲੇ ਕਦਮ | ਕੀਤੀਆਂ ਪ੍ਰਾਪਤੀਆਂ ਅਤੇ ਮੁੱਖ ਸੰਕਲਪਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਆਪਣੀ ਸਿੱਖਣ-ਯਾਤਰਾ ਜਾਰੀ ਰੱਖੋ | 15 ਮਿੰਟ |
 
-**ਵਰਕਸ਼ਾਪ ਪ੍ਰਵਾਹ:**
+**ਵਰਕਸ਼ਾਪ ਦਾ ਪ੍ਰਵਾਹ:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +618,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 ਵਰਕਸ਼ਾਪ ਦੀ ਸ਼ੁਰੂਆਤ
+#### 🚀 ਵਰਕਸ਼ਾਪ ਨਾਲ ਸ਼ੁਰੂਆਤ
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,158 +629,158 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 ਵਰਕਸ਼ਾਪ ਸਿੱਖਣ ਦੇ ਨਤੀਜੇ
-ਵਰਕਸ਼ਾਪ ਪੂਰਾ ਕਰਨ ਨਾਲ, ਭਾਗੀਦਾਰ:
-- **ਉਤਪਾਦਨ ਏਆਈ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇਮੈਂਟ ਕਰੋ**: Microsoft Foundry ਸੇਵਾਵਾਂ ਨਾਲ AZD ਦੀ ਵਰਤੋਂ ਕਰੋ
-- **ਬਹੁ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰਾਂ ਵਿੱਚ ਮਾਹਰ ਬਣੋ**: ਸਮਨਵਯਿਤ ਏਆਈ ਏਜੰਟ ਹੱਲ ਲਾਗੂ ਕਰੋ
-- **ਸੁਰੱਖਿਆ ਚੰਗੀਆਂ ਅਭਿਆਸਾਂ ਲਾਗੂ ਕਰੋ**: ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਐਕਸੈੱਸ ਕੰਟਰੋਲ ਕਨਫਿਗਰ ਕਰੋ
-- **ਪੈਮਾਨਾ ਲਈ ਤੇਜ਼ੀ ਨਾਲ ਸੰਚਾਲਨ**: ਲਾਗਤ-ਪ੍ਰਭਾਵਸ਼ਾਲੀ, ਪ੍ਰਦਰਸ਼ਨਯੋਗ ਡਿਪਲੋਇਮੈਂਟ ਡਿਜ਼ਾਈਨ ਕਰੋ
-- **ਡਿਪਲੋਇਮੈਂਟ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰੋ**: ਆਮ ਸਮੱਸਿਆਵਾਂ ਸੁਤੰਤਰ ਤੌਰ ਤੇ ਹੱਲ ਕਰੋ
+#### 🎯 ਵਰਕਸ਼ਾਪ ਦੇ ਸਿੱਖਣ ਨਤੀਜੇ
+ਵਰਕਸ਼ਾਪ ਪੂਰੀ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਭਾਗੀਦਾਰ:
+- **ਪ੍ਰੋਡਕਸ਼ਨ AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰਨਗੇ**: Microsoft Foundry ਸੇਵਾਵਾਂ ਨਾਲ AZD ਵਰਤਣਗੇ
+- **ਮਲਟੀ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਵਿੱਚ ਮਾਹਰ ਬਣਨਗੇ**: ਤਾਲਮੇਲ ਵਾਲੇ AI ਏਜੰਟ ਹੱਲ ਲਾਗੂ ਕਰਨਗੇ
+- **ਸੁਰੱਖਿਆ ਦੀਆਂ ਸਭ ਤੋਂ ਵਧੀਆ ਪ੍ਰਥਾਵਾਂ ਲਾਗੂ ਕਰਨਗੇ**: ਪ੍ਰਮਾਣੀਕਰਨ ਅਤੇ ਪਹੁੰਚ ਨਿਯੰਤਰਣ ਕੌਂਫਿਗਰ ਕਰਨਗੇ
+- **ਵੱਡੇ ਪੱਧਰ ਲਈ ਅਨੁਕੂਲ ਬਣਾਉਣਗੇ**: ਲਾਗਤ-ਪ੍ਰਭਾਵਸ਼ਾਲੀ, ਉੱਚ-ਕਾਰਗੁਜ਼ਾਰੀ ਵਾਲੇ ਡਿਪਲੌਇਮੈਂਟ ਡਿਜ਼ਾਈਨ ਕਰਨਗੇ
+- **ਡਿਪਲੌਇਮੈਂਟ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਦਾ ਨਿਵਾਰਣ ਕਰਨਗੇ**: ਆਮ ਸਮੱਸਿਆਵਾਂ ਨੂੰ ਸੁਤੰਤਰ ਤੌਰ 'ਤੇ ਹੱਲ ਕਰਨਗੇ
 
-#### 📖 ਵਰਕਸ਼ਾਪ ਸਰੋਤ
-- **🎥 ਇੰਟਰੈਕਟਿਵ ਗਾਈਡ**: [ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ](workshop/README.md) - ਬ੍ਰਾਉਜ਼ਰ ਅਧਾਰਿਤ ਸਿੱਖਣ ਵਾਤਾਵਰਣ
-- **📋 ਮੋਡੀਊਲ-ਬਾਈ-ਮੋਡੀਊਲ ਨਿਰਦੇਸ਼**:
-  - [0. ਪ੍ਰਸਤਾਵਨਾ](workshop/docs/instructions/0-Introduction.md) - ਵਰਕਸ਼ਾਪ ਓਵਰਵਿਊ ਅਤੇ ਲਕੜੇ
-  - [1. ਚੋਣ](workshop/docs/instructions/1-Select-AI-Template.md) - ਏਆਈ ਟੇਂਪਲੇਟ ਲੱਭੋ ਅਤੇ ਚੁਣੋ
-  - [2. ਪ੍ਰਮਾਣਿਕਰਨ](workshop/docs/instructions/2-Validate-AI-Template.md) - ਟੇਂਪਲੇਟ ਡਿਪਲੋਇ ਅਤੇ ਜਾਚ ਕਰੋ
-  - [3. ਵਿਗੜਨਾ](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - ਟੇਂਪਲੇਟ ਆਰਕੀਟੈਕਚਰ ਦੀ ਖੋਜ ਕਰੋ
-  - [4. ਸੰਰਚਨਾ](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml ਵਿੱਚ ਪਰ ਕਾਬੂ ਪਾਓ
-  - [5. ਵਿਅਕਤੀਗਤ ਕਰੋ](workshop/docs/instructions/5-Customize-AI-Template.md) - ਆਪਣੀ ਸਥਿਤੀ ਲਈ ਵਿਅਕਤੀਗਤ ਬਣਾਓ
-  - [6. ਸਫਾਈ](workshop/docs/instructions/6-Teardown-Infrastructure.md) - ਸਰੋਤ ਸਾਫ਼ ਕਰੋ
+#### 📖 ਵਰਕਸ਼ਾਪ ਦੇ ਸਰੋਤ
+- **🎥 ਇੰਟਰਐਕਟਿਵ ਗਾਈਡ**: [ਵਰਕਸ਼ਾਪ ਸਮੱਗਰੀ](workshop/README.md) - ਬ੍ਰਾਊਜ਼ਰ-ਆਧਾਰਿਤ ਸਿੱਖਣ ਦਾ ਵਾਤਾਵਰਣ
+- **📋 ਮੋਡੀਊਲ-ਦਰ-ਮੋਡੀਊਲ ਹਦਾਇਤਾਂ**:
+  - [0. ਜਾਣ-ਪਛਾਣ](workshop/docs/instructions/0-Introduction.md) - ਵਰਕਸ਼ਾਪ ਦੀ ਝਲਕ ਅਤੇ ਉਦੇਸ਼
+  - [1. ਚੋਣ](workshop/docs/instructions/1-Select-AI-Template.md) - AI ਟੈਂਪਲੇਟ ਲੱਭੋ ਅਤੇ ਚੁਣੋ
+  - [2. ਵੈਲੀਡੇਸ਼ਨ](workshop/docs/instructions/2-Validate-AI-Template.md) - ਟੈਂਪਲੇਟ ਡਿਪਲੌਇ ਅਤੇ ਤਸਦੀਕ ਕਰੋ
+  - [3. ਢਾਂਚਾ ਸਮਝਣਾ](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - ਟੈਂਪਲੇਟ ਆਰਕੀਟੈਕਚਰ ਦੀ ਪੜਚੋਲ ਕਰੋ
+  - [4. ਕੌਂਫਿਗਰੇਸ਼ਨ](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml ਵਿੱਚ ਮਾਹਰ ਬਣੋ
+  - [5. ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ](workshop/docs/instructions/5-Customize-AI-Template.md) - ਆਪਣੇ ਦ੍ਰਿਸ਼ ਲਈ ਕਸਟਮਾਈਜ਼ ਕਰੋ
+  - [6. ਹਟਾਉਣਾ](workshop/docs/instructions/6-Teardown-Infrastructure.md) - ਸਰੋਤ ਸਾਫ਼ ਕਰੋ
   - [7. ਸਮਾਪਤੀ](workshop/docs/instructions/7-Wrap-up.md) - ਸਮੀਖਿਆ ਅਤੇ ਅਗਲੇ ਕਦਮ
-- **🛠️ ਏਆਈ ਵਰਕਸ਼ਾਪ ਲੈਬ**: [ਏਆਈ ਵਰਕਸ਼ਾਪ ਲੈਬ](docs/chapter-02-ai-development/ai-workshop-lab.md) - ਏਆਈ-ਕੇਂਦਰਤ ਅਭਿਆਸ
-- **💡 ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ**: [ਵਰਕਸ਼ਾਪ ਸੈਟਅਪ ਗਾਈਡ](workshop/README.md#browser-based-guide) - ਵਾਤਾਵਰਣ ਸੰਰਚਨਾ
+- **🛠️ AI ਵਰਕਸ਼ਾਪ ਲੈਬ**: [AI ਵਰਕਸ਼ਾਪ ਲੈਬ](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI-ਕੇਂਦਰਿਤ ਅਭਿਆਸ
+- **💡 ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ**: [ਵਰਕਸ਼ਾਪ ਸੈੱਟਅੱਪ ਗਾਈਡ](workshop/README.md#browser-based-guide) - ਵਾਤਾਵਰਣ ਕੌਂਫਿਗਰੇਸ਼ਨ
 
-**ਇਹ ਬਿਲਕੁਲ ਮੌਕਾ ਹੈ**: ਕਾਰਪੋਰੇਟ ਟ੍ਰੇਨਿੰਗ, ਯੂਨੀਵਰਸਿਟੀ ਕੋਰਸ, ਸਵੈ-ਗਤੀ ਸਿੱਖਣ ਅਤੇ ਡਿਵੈਲਪਰ ਬੂਟਕੈਂਪ ਲਈ।
-
----
-
-## 📖 ਡੂੰਘੀ ਜਾਣਕਾਰੀ: AZD ਸਮਰੱਥਾਵਾਂ
-
-ਬੁਨਿਆਦੀ ਗੱਲਾਂ ਤੋਂ ਇਲਾਵਾ, AZD ਉਤਪਾਦਨ ਡਿਪਲੋਇਮੈਂਟ ਲਈ ਤਾਕਤਵਰ ਫੀਚਰ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ:
-
-- **ਟੇਂਪਲੇਟ-ਆਧਾਰਿਤ ਡਿਪਲੋਇਮੈਂਟ** - ਆਮ ਐਪਲੀਕੇਸ਼ਨ ਪੈਟਰਨ ਲਈ ਪਹਿਲਾਂ ਬਣਾਏ ਟੇਂਪਲੇਟ ਵਰਤੋ
-- **ਇੰਫਰਾਸਟਰਕਚਰ ਐਜ਼ ਕੋਡ** - ਬਾਇਸਪ ਜਾਂ ਟੇਰਾਫਾਰਮ ਦੀ ਵਰਤੋਂ ਨਾਲ ਐਜ਼ੁਰ ਸਰੋਤ ਪ੍ਰਬੰਧਿਤ ਕਰੋ  
-- **ਇੰਟਿਗ੍ਰੇਟਡ ਵਰਕਫਲੋਜ਼** - ਐਪਲੀਕੇਸ਼ਨ ਪ੍ਰੋਵਿਜ਼ਨ, ਡਿਪਲੋਇ ਅਤੇ ਨਿਗਰਾਨੀ ਬਿਨਾ ਰੁਕਾਵਟ
-- **ਡਿਵੈਲਪਰ-ਮਿੱਤਰ** - ਡਿਵੈਲਪਰ ਉਤਪਾਦਕਤਾ ਅਤੇ ਅਨੁਭਵ ਲਈ ਉਸਤਤ
-
-### **AZD + Microsoft Foundry: ਏਆਈ ਡਿਪਲੋਇਮੈਂਟ ਲਈ ਬਿਹਤਰੀਨ**
-
-**ਏਆਈ ਹੱਲਾਂ ਲਈ AZD ਕਿਉਂ?** AZD ਉਹਨਾਂ ਮੁੱਖ ਚੁਣੌਤੀਆਂ ਦਾ ਹੱਲ ਕਰਦਾ ਹੈ ਜੋ ਏਆਈ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਮਿਲਦੀਆਂ ਹਨ:
-
-- **ਏਆਈ-ਤਿਆਰ ਟੇਂਪਲੇਟ** - Microsoft Foundry ਮਾਡਲ, Azure AI ਸੇਵਾਵਾਂ ਅਤੇ ML ਵ੍ਯੋਂਜਨਾਂ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਸੰਰਚਿਤ ਟੇਂਪਲੇਟ
-- **ਸੁਰੱਖਿਅਤ ਏਆਈ ਡਿਪਲੋਇਮੈਂਟ** - ਏਆਈ ਸੇਵਾਵਾਂ, ਏਪੀਆਈ ਚਾਬੀਆਂ ਅਤੇ ਮਾਡਲ ਐਂਡਪੌਇੰਟ ਲਈ ਬਣੇ ਸੁਰੱਖਿਆ ਪੈਟਰਨ  
-- **ਉਤਪਾਦਨ ਏਆਈ ਪੈਟਰਨ** - ਪੈਮਾਨੇਯੋਗ, ਲਾਗਤ-ਪ੍ਰভাবਸ਼ালী ਏਆਈ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇਮੈਂਟ ਲਈ ਚੰਗੀਆਂ ਅਭਿਆਸਾਂ
-- **ਅੰਤ-ਤੱਕ ਏਆਈ ਵਰਕਫਲੋਜ਼** - ਮਾਡਲ ਵਿਕਾਸ ਤੋਂ ਉਤਪਾਦਨ ਡਿਪਲੋਇਮੈਂਟ ਤੱਕ ਸਹੀ ਨਿਗਰਾਨੀ ਦੇ ਨਾਲ
-- **ਲਾਗਤ ਵਿੱਚ ਸੁਧਾਰ** - ਏਆਈ ਵ੍ਰਕਲੋਡ ਲਈ ਸਮਾਰਟ ਸਰੋਤ ਵੰਡ ਅਤੇ ਸਕੇਲਿੰਗ ਰਣਨੀਤੀਆਂ
-- **Microsoft Foundry ਇੰਟਿਗ੍ਰੇਸ਼ਨ** - Microsoft Foundry ਮਾਡਲ ਕੈਟਲਾਗ ਅਤੇ ਐਂਡਪੌਇੰਟ ਨਾਲ ਸੀਧੀ ਕੁਨੈਕਸ਼ਨ
+**ਇਹਨਾਂ ਲਈ ਬਿਲਕੁਲ ਢੁਕਵਾਂ**: ਕਾਰਪੋਰੇਟ ਸਿਖਲਾਈ, ਯੂਨੀਵਰਸਿਟੀ ਕੋਰਸ, ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਸਿੱਖਣਾ ਅਤੇ ਡਿਵੈਲਪਰ ਬੂਟਕੈਂਪ।
 
 ---
 
-## 🎯 ਟੇਂਪਲੇਟ ਅਤੇ ਉਦਾਹਰਣ ਲਾਇਬ੍ਰੇਰੀ
+## 📖 ਡੂੰਘੀ ਜਾਣਕਾਰੀ: AZD ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ
 
-### ਮੁੱਖ: Microsoft Foundry ਟੈਂਪਲੇਟ
-**ਜੇ ਤੁਸੀਂ ਏਆਈ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੋਇ ਕਰ ਰਹੇ ਹੋ ਤਾਂ ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ!**
+ਮੁੱਢਲੀਆਂ ਗੱਲਾਂ ਤੋਂ ਇਲਾਵਾ, AZD ਪ੍ਰੋਡਕਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ ਸ਼ਕਤੀਸ਼ਾਲੀ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਿੰਦਾ ਹੈ:
 
-> **ਨੋਟ:** ਇਹ ਟੇਂਪਲੇਟ ਵੱਖ-ਵੱਖ ਏਆਈ ਪੈਟਰਨਸ ਦਿਖਾਉਂਦੇ ਹਨ। ਕੁਝ ਬਾਹਰੀ Azure ਛਾਂਟੀਆਂ ਹਨ, ਹੋਰ ਲੋਕਲ ਲਾਗੂ ਕਰਨ ਹਨ।
+- **ਟੈਂਪਲੇਟ-ਆਧਾਰਿਤ ਡਿਪਲੌਇਮੈਂਟ** - ਆਮ ਐਪਲੀਕੇਸ਼ਨ ਪੈਟਰਨਾਂ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਟੈਂਪਲੇਟ ਵਰਤੋ
+- **ਕੋਡ ਵਜੋਂ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ** - Bicep ਜਾਂ Terraform ਦੀ ਵਰਤੋਂ ਕਰਕੇ Azure ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ  
+- **ਏਕੀਕ੍ਰਿਤ ਵਰਕਫਲੋ** - ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਆਸਾਨੀ ਨਾਲ ਪ੍ਰੋਵਿਜ਼ਨ, ਡਿਪਲੌਇ ਅਤੇ ਮਾਨੀਟਰ ਕਰੋ
+- **ਡਿਵੈਲਪਰਾਂ ਲਈ ਸੁਵਿਧਾਜਨਕ** - ਡਿਵੈਲਪਰ ਉਤਪਾਦਕਤਾ ਅਤੇ ਤਜਰਬੇ ਲਈ ਅਨੁਕੂਲਿਤ
 
-| ਟੇਂਪਲੇਟ | ਅਧਿਆਇ | ਜਟਿਲਤਾ | ਸੇਵਾਵਾਂ | ਕਿਸਮ |
+### **AZD + Microsoft Foundry: AI ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ ਬਿਲਕੁਲ ਢੁਕਵਾਂ**
+
+**AI ਹੱਲਾਂ ਲਈ AZD ਕਿਉਂ?** AZD ਉਹਨਾਂ ਪ੍ਰਮੁੱਖ ਚੁਣੌਤੀਆਂ ਦਾ ਹੱਲ ਕਰਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਦਾ AI ਡਿਵੈਲਪਰ ਸਾਹਮਣਾ ਕਰਦੇ ਹਨ:
+
+- **AI-ਲਈ-ਤਿਆਰ ਟੈਂਪਲੇਟ** - Microsoft Foundry Models, Azure AI Services ਅਤੇ ML ਵਰਕਲੋਡਾਂ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਕੌਂਫਿਗਰ ਕੀਤੇ ਟੈਂਪਲੇਟ
+- **ਸੁਰੱਖਿਅਤ AI ਡਿਪਲੌਇਮੈਂਟ** - AI ਸੇਵਾਵਾਂ, API ਕੁੰਜੀਆਂ ਅਤੇ ਮਾਡਲ ਐਂਡਪੌਇੰਟਾਂ ਲਈ ਅੰਦਰੂਨੀ ਸੁਰੱਖਿਆ ਪੈਟਰਨ  
+- **ਪ੍ਰੋਡਕਸ਼ਨ AI ਪੈਟਰਨ** - ਸਕੇਲੇਬਲ, ਲਾਗਤ-ਪ੍ਰਭਾਵਸ਼ਾਲੀ AI ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਪ੍ਰਥਾਵਾਂ
+- **ਐਂਡ-ਟੂ-ਐਂਡ AI ਵਰਕਫਲੋ** - ਮਾਡਲ ਵਿਕਾਸ ਤੋਂ ਪ੍ਰੋਡਕਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟ ਤੱਕ, ਢੁਕਵੀਂ ਨਿਗਰਾਨੀ ਸਮੇਤ
+- **ਲਾਗਤ ਅਨੁਕੂਲਤਾ** - AI ਵਰਕਲੋਡਾਂ ਲਈ ਸਮਝਦਾਰ ਸਰੋਤ ਵੰਡ ਅਤੇ ਸਕੇਲਿੰਗ ਰਣਨੀਤੀਆਂ
+- **Microsoft Foundry ਏਕੀਕਰਨ** - Microsoft Foundry ਮਾਡਲ ਕੈਟਾਲੌਗ ਅਤੇ ਐਂਡਪੌਇੰਟਾਂ ਨਾਲ ਨਿਰਵਿਘਨ ਕਨੈਕਸ਼ਨ
+
+---
+
+## 🎯 ਟੈਂਪਲੇਟ ਅਤੇ ਉਦਾਹਰਨ ਲਾਇਬ੍ਰੇਰੀ
+
+### ਵਿਸ਼ੇਸ਼: Microsoft Foundry ਟੈਂਪਲੇਟ
+**ਜੇ ਤੁਸੀਂ AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੌਇ ਕਰ ਰਹੇ ਹੋ ਤਾਂ ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ!**
+
+> **ਨੋਟ:** ਇਹ ਟੈਂਪਲੇਟ ਵੱਖ-ਵੱਖ AI ਪੈਟਰਨ ਦਿਖਾਉਂਦੇ ਹਨ। ਕੁਝ ਬਾਹਰੀ Azure Samples ਹਨ, ਜਦਕਿ ਹੋਰ ਸਥਾਨਕ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਹਨ।
+
+| ਟੈਂਪਲੇਟ | ਅਧਿਆਇ | ਜਟਿਲਤਾ | ਸੇਵਾਵਾਂ | ਕਿਸਮ |
 |----------|---------|------------|----------|------|
-| [**ਏਆਈ ਚੈਟ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ**](https://github.com/Azure-Samples/get-started-with-ai-chat) | ਅਧਿਆਇ 2 | ⭐⭐ | AzureOpenAI + Azure AI ਮਾਡਲ ਇੰਫਰੈਂਸ API + Azure AI ਖੋਜ + Azure ਕੰਟੇਨਰ ਐਪਸ + ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ | ਬਾਹਰੀ |
-| [**ਏਆਈ ਏਜੰਟਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ**](https://github.com/Azure-Samples/get-started-with-ai-agents) | ਅਧਿਆਇ 2 | ⭐⭐ | Foundry ਏਜੰਟਸ + AzureOpenAI + Azure AI ਖੋਜ + Azure ਕੰਟੇਨਰ ਐਪਸ + ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ| ਬਾਹਰੀ |
-| [**Azure Search + OpenAI ਡੈਮੋ**](https://github.com/Azure-Samples/azure-search-openai-demo) | ਅਧਿਆਇ 2 | ⭐⭐ | Azure OpenAI + Azure AI ਖੋਜ + ਕੰਟੇਨਰ ਐਪਸ (ਮੂਲ) + ਸਟੋਰੇਜ | ਬਾਹਰੀ |
-| [**OpenAI ਚੈਟ ਐਪ ਤੁਰੰਤ ਸ਼ੁਰੂ**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | ਅਧਿਆਇ 2 | ⭐ | AzureOpenAI + ਕੰਟੇਨਰ ਐਪਸ + ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ | ਬਾਹਰੀ |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | ਅਧਿਆਇ 5 | ⭐⭐⭐ | AzureOpenAI + Azure ਫੰਕਸ਼ਨ + Prompty | ਬਾਹਰੀ |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | ਅਧਿਆਇ 8 | ⭐⭐⭐⭐ | AzureOpenAI + ਏਆਈ ਖੋਜ + Cosmos DB + ਕੰਟੇਨਰ ਐਪਸ | ਬਾਹਰੀ |
-| [**ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ**](examples/retail-scenario.md) | ਅਧਿਆਇ 5 | ⭐⭐⭐⭐ | ਪ੍ਰਸਤਾਵਿਤ ਆਰਕੀਟੈਕਚਰ ਅਤੇ ਢਾਂਚਾ ਸਕੈਫੋਲਡ; ਐਪਲੀਕੇਸ਼ਨ ਲਾਗੂ ਕਰਨਾ ਲਾਜ਼ਮੀ | **ਲੋਕਲ ਨਕਸ਼ਾ** |
+| [**AI ਚੈਟ ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ**](https://github.com/Azure-Samples/get-started-with-ai-chat) | ਅਧਿਆਇ 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | ਬਾਹਰੀ |
+| [**AI ਏਜੰਟਾਂ ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ**](https://github.com/Azure-Samples/get-started-with-ai-agents) | ਅਧਿਆਇ 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| ਬਾਹਰੀ |
+| [**Azure Search + OpenAI ਡੈਮੋ**](https://github.com/Azure-Samples/azure-search-openai-demo) | ਅਧਿਆਇ 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (ਡਿਫ਼ਾਲਟ) + Storage | ਬਾਹਰੀ |
+| [**OpenAI ਚੈਟ ਐਪ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | ਅਧਿਆਇ 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | ਬਾਹਰੀ |
+| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | ਅਧਿਆਇ 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | ਬਾਹਰੀ |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | ਅਧਿਆਇ 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | ਬਾਹਰੀ |
+| [**ਰਿਟੇਲ ਮਲਟੀ-ਏਜੰਟ ਹੱਲ**](examples/retail-scenario.md) | ਅਧਿਆਇ 5 | ⭐⭐⭐⭐ | ਪ੍ਰਸਤਾਵਿਤ ਆਰਕੀਟੈਕਚਰ ਅਤੇ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਸਕੈਫੋਲਡ; ਐਪਲੀਕੇਸ਼ਨ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਲੋੜੀਂਦੀ ਹੈ | **ਸਥਾਨਕ ਬਲੂਪ੍ਰਿੰਟ** |
 
-### ਮੁੱਖ: ਪੂਰੇ ਸਿੱਖਣ ਵਾਲੇ ਸਥਿਤੀਆਂ
-**ਪ੍ਰੋਡਕਸ਼ਨ-ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨ ਟੇਂਪਲੇਟਸ ਸਿੱਖਣ ਵਾਲੇ ਅਧਿਆਇ ਨਾਲ ਜੁੜੇ ਹੋਏ ਹਨ**
+### ਵਿਸ਼ੇਸ਼: ਸਿੱਖਣ ਦੇ ਪੂਰੇ ਦ੍ਰਿਸ਼
+**ਸਿੱਖਣ ਵਾਲੇ ਅਧਿਆਇਆਂ ਨਾਲ ਜੋੜੇ ਪ੍ਰੋਡਕਸ਼ਨ-ਲਈ-ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨ ਟੈਂਪਲੇਟ**
 
-| ਟੇਂਪਲੇਟ | ਸਿੱਖਣ ਅਧਿਆਇ | ਜਟਿਲਤਾ | ਮੁੱਖ ਸਿੱਖਣ |
+| ਟੈਂਪਲੇਟ | ਸਿੱਖਣ ਦਾ ਅਧਿਆਇ | ਜਟਿਲਤਾ | ਸਿੱਖਣ ਦੀ ਮੁੱਖ ਗੱਲ |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | ਅਧਿਆਇ 2 | ⭐ | ਮੂਲ ਏਆਈ ਡਿਪਲੋਇਮੈਂਟ ਪੈਟਰਨ |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | ਅਧਿਆਇ 2 | ⭐⭐ | Azure AI ਖੋਜ ਨਾਲ RAG ਲਾਗੂ ਕਰਨਾ |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | ਅਧਿਆਇ 2 | ⭐⭐ | ਏਜੰਟ-ਸਹਾਇਤ ਚੈਟ ਅਤੇ ਉਦਾਹਰਣ-ਵਿਸ਼ੇਸ਼ ਮੁੱਲਾਂਕਣ ਟੈਸਟ |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | ਅਧਿਆਇ 5 | ⭐⭐⭐ | ਏਜੰਟ ਫ੍ਰੇਮਵਰਕ ਅਤੇ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | ਅਧਿਆਇ 8 | ⭐⭐⭐ | ਐਂਟਰਪ੍ਰਾਈਜ਼ ਏਆਈ ਆਰਕੀਟੈਕਚਰ |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | ਅਧਿਆਇ 5 | ⭐⭐⭐⭐ | ਗਾਹਕ ਅਤੇ ਸਟਾਕ ਏਜੰਟਾਂ ਨਾਲ ਬਹੁ-ਏਜੰਟ ਬਣਤਰ |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | ਅਧਿਆਇ 2 | ⭐ | ਬੁਨਿਆਦੀ AI ਡਿਪਲੌਇਮੈਂਟ ਪੈਟਰਨ |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | ਅਧਿਆਇ 2 | ⭐⭐ | Azure AI Search ਨਾਲ RAG ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | ਅਧਿਆਇ 2 | ⭐⭐ | ਏਜੰਟ-ਆਧਾਰਿਤ ਚੈਟ ਅਤੇ ਨਮੂਨੇ-ਮੁਤਾਬਕ ਮੁਲਾਂਕਣ ਟੈਸਟ |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | ਅਧਿਆਇ 5 | ⭐⭐⭐ | ਏਜੰਟ ਫਰੇਮਵਰਕ ਅਤੇ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | ਅਧਿਆਇ 8 | ⭐⭐⭐ | ਐਂਟਰਪ੍ਰਾਈਜ਼ AI ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | ਅਧਿਆਇ 5 | ⭐⭐⭐⭐ | Customer ਅਤੇ Inventory ਏਜੰਟਾਂ ਵਾਲਾ ਮਲਟੀ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ |
 
-### ਉਦਾਹਰਣ ਦੀ ਕਿਸਮ ਅਨੁਸਾਰ ਸਿੱਖਣਾ
+### ਉਦਾਹਰਨ ਦੀ ਕਿਸਮ ਅਨੁਸਾਰ ਸਿੱਖਣਾ
 
-> **📌 ਲੋਕਲ ਬਨਾਮ ਬਾਹਰੀ ਉਦਾਹਰਣ:**  
-> **ਲੋਕਲ ਉਦਾਹਰਣ** (ਇਸ ਰੇਪੋ ਵਿੱਚ) = ਉਦਾਹਰਣ ਦੇ README ਵਿੱਚ ਲਾਗੂ ਕਰਨ ਦੀ ਸਥਿਤੀ ਅਤੇ ਪ੍ਰੀ-ਆਵਸ਼ਕਤਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ
-> **ਬਾਹਰੀ ਉਦਾਹਰਣਾਂ** (Azure ਛਾਂਟੀਆਂ) = ਸੰਬੰਧਤ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਤੋਂ ਕਲੋਨ ਕਰੋ
+> **📌 ਸਥਾਨਕ ਅਤੇ ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ:**  
+> **ਸਥਾਨਕ ਉਦਾਹਰਨਾਂ** (ਇਸ ਰਿਪੋ ਵਿੱਚ) = ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਦੀ ਸਥਿਤੀ ਅਤੇ ਪੂਰਵ-ਲੋੜਾਂ ਲਈ ਉਦਾਹਰਨ ਦੀ README ਵੇਖੋ
+> **ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ** (Azure Samples) = ਲਿੰਕ ਕੀਤੇ ਰਿਪੋਜ਼ਟਰੀਆਂ ਤੋਂ ਕਲੋਨ ਕਰੋ
 
-#### ਲੋਕਲ ਉਦਾਹਰਣ (ਤੁਹਾਡੇ ਵਰਤੋਂ ਲਈ ਤਿਆਰ)
-- [**ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ**](examples/retail-scenario.md) - ਆਰਕੀਟੈਕਚਰ ਨਕਸ਼ਾ ਅਤੇ ARM ਢਾਂਚਾ ਸਕੈਫੋਲਡ
-  - ਪ੍ਰਸਤਾਵਿਤ ਗਾਹਕ ਅਤੇ ਸਟਾਕ ਏਜੰਟ ਰੋਲ
-  - ਨਿਗਰਾਨੀ, ਮੁੱਲਾਂਕਣ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਕੋਡ ਲਾਗੂ ਅਤੇ ਸਤਿਆਪਿਤ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
-  - ਸਿਰਫ ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਾਿਣ ਕਰਨ ਨਾਲ ਕਾਰਜਕਾਰੀ ਰਿਟੇਲ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ ਬਣਦੀ
+#### ਸਥਾਨਕ ਉਦਾਹਰਨਾਂ (ਵਰਤਣ ਲਈ ਤਿਆਰ)
+- [**ਰਿਟੇਲ ਮਲਟੀ-ਏਜੰਟ ਹੱਲ**](examples/retail-scenario.md) - ARM ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਸਕੈਫੋਲਡ ਵਾਲਾ ਆਰਕੀਟੈਕਚਰ ਬਲੂਪ੍ਰਿੰਟ
+  - ਪ੍ਰਸਤਾਵਿਤ Customer ਅਤੇ Inventory ਏਜੰਟ ਭੂਮਿਕਾਵਾਂ
+  - ਨਿਗਰਾਨੀ, ਮੁਲਾਂਕਣ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਕੋਡ ਨੂੰ ਲਾਗੂ ਕਰਨਾ ਅਤੇ ਤਸਦੀਕ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ
+  - ਸਿਰਫ਼ ਸਰੋਤਾਂ ਦਾ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰਨਾ ਕਾਰਜਸ਼ੀਲ ਰਿਟੇਲ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ ਬਣਾਉਂਦਾ
 
-#### ਲੋਕਲ ਉਦਾਹਰਣ - ਕੰਟੇਨਰ ਐਪਲੀਕੇਸ਼ਨ (ਅਧਿਆਇ 2-5)
-**ਇਸ ਰਿਪੋ ਵਿੱਚ ਵਿਆਪਕ ਕੰਟੇਨਰ ਡਿਪਲੋਇਮੈਂਟ ਉਦਾਹਰਣਾਂ:**
-- [**ਕੰਟੇਨਰ ਐਪ ਉਦਾਹਰਣ**](examples/container-app/README.md) - ਕੰਟੇਨਰਾਈਜ਼ਡ ਡਿਪਲੋਇਮੈਂਟਾਂ ਲਈ ਪੂਰਾ ਮਾਰਗਦਰਸ਼ਨ
-  - [ਸਧਾਰਣ ਫਲਾਸਕ API](../../examples/container-app/simple-flask-api) - ਮੂਲ REST API ਨਾਲ ਸਕੇਲ-ਟੂ-ਜ਼ੀਰੋ
-  - [ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼ ਆਰਕੀਟੈਕਚਰ](../../examples/container-app/microservices) - ਦੋ-ਸੇਵਾ ਸਿੱਖਣ ਦਾ ਉਦਾਹਰਣ; ਉਤਪਾਦਨ ਸਖ਼ਤੀ ਅਤਿਰਿਕਤ ਕੰਮ ਹੈ
-  - ਤੇਜ਼ ਸ਼ੁਰੂਆਤ, ਉਤਪਾਦਨ ਅਤੇ ਅਗਲੇ ਪੱਧਰ ਦੇ ਡਿਪਲੋਇਮੈਂਟ ਪੈਟਰਨ
-  - ਨਿਗਰਾਨੀ, ਸੁਰੱਖਿਆ ਅਤੇ ਲਾਗਤ ਸੁਧਾਰ ਦੀ ਰਾਹਨੁਮਾ
+#### ਸਥਾਨਕ ਉਦਾਹਰਨਾਂ - ਕੰਟੇਨਰ ਐਪਲੀਕੇਸ਼ਨਾਂ (ਅਧਿਆਇ 2-5)
+**ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਵਿੱਚ ਕੰਟੇਨਰ ਡਿਪਲੌਇਮੈਂਟ ਦੀਆਂ ਵਿਆਪਕ ਉਦਾਹਰਨਾਂ:**
+- [**Container App ਦੀਆਂ ਉਦਾਹਰਨਾਂ**](examples/container-app/README.md) - ਕੰਟੇਨਰਾਈਜ਼ਡ ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ ਪੂਰੀ ਗਾਈਡ
+  - [ਸਧਾਰਨ Flask API](../../examples/container-app/simple-flask-api) - scale-to-zero ਵਾਲੀ ਬੁਨਿਆਦੀ REST API
+  - [ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼ ਆਰਕੀਟੈਕਚਰ](../../examples/container-app/microservices) - ਦੋ-ਸੇਵਾ ਵਾਲਾ ਸਿੱਖਣ ਨਮੂਨਾ; ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਮਜ਼ਬੂਤੀਕਰਨ ਵਾਧੂ ਕੰਮ ਹੈ
+  - ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ, ਪ੍ਰੋਡਕਸ਼ਨ ਅਤੇ ਉੱਨਤ ਡਿਪਲੌਇਮੈਂਟ ਪੈਟਰਨ
+  - ਨਿਗਰਾਨੀ, ਸੁਰੱਖਿਆ ਅਤੇ ਲਾਗਤ ਅਨੁਕੂਲਤਾ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ
 
-#### ਬਾਹਰੀ ਉਦਾਹਰਣ - ਸਧਾਰਣ ਐਪਲੀਕੇਸ਼ਨ (ਅਧਿਆਇ 1-2)
-**ਸ਼ੁਰੂਆਤ ਕਰਨ ਲਈ ਇਸ Azure ਛਾਂਟੀਆਂ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਨੂੰ ਕਲੋਨ ਕਰੋ:**
-- [ਸਧਾਰਣ ਵੈੱਬ ਐਪ - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - ਅਸਾਨ ਡਿਪਲੋਇਮੈਂਟ ਪੈਟਰਨ
-- [ਸਟੈਟਿਕ ਵੈੱਬਸਾਈਟ - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - ਸਟੈਟਿਕ ਸਮੱਗਰੀ ਡਿਪਲੋਇਮੈਂਟ
+#### ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ - ਸਧਾਰਨ ਐਪਲੀਕੇਸ਼ਨਾਂ (ਅਧਿਆਇ 1-2)
+**ਸ਼ੁਰੂਆਤ ਕਰਨ ਲਈ ਇਹ Azure Samples ਰਿਪੋਜ਼ਟਰੀਆਂ ਕਲੋਨ ਕਰੋ:**
+- [ਸਧਾਰਨ ਵੈੱਬ ਐਪ - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - ਬੁਨਿਆਦੀ ਡਿਪਲੌਇਮੈਂਟ ਪੈਟਰਨ
+- [ਸਟੈਟਿਕ ਵੈੱਬਸਾਈਟ - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - ਸਟੈਟਿਕ ਸਮੱਗਰੀ ਦਾ ਡਿਪਲੌਇਮੈਂਟ
 - [ਕੰਟੇਨਰ ਐਪ - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API ਡਿਪਲੋਇਮੈਂਟ
 
-#### ਬਾਹਰੀ ਉਦਾਹਰਣ - ਡੇਟਾਬੇਸ ਇੰਟਿਗ੍ਰੇਸ਼ਨ (ਅਧਿਆਇ 3-4)  
-- [ਡੇਟਾਬੇਸ ਐਪ - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - ਡੇਟਾਬੇਸ ਕਨੈਕਟਿਵਿਟੀ ਪੈਟਰਨ
-- [ਫੰਕਸ਼ਨ + ਕੋਸਮੋਜ਼ DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - ਸਰਵਰਲੈੱਸ ਡੇਟਾ ਵਰਕਫਲੋ
+#### ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ - ਡਾਟਾਬੇਸ ਏਕੀਕਰਨ (ਅਧਿਆਇ 3-4)  
+- [ਡਾਟਾਬੇਸ ਐਪ - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - ਡਾਟਾਬੇਸ ਕਨੈਕਟੀਵਿਟੀ ਦੇ ਤਰੀਕੇ
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - ਸਰਵਰਲੈੱਸ ਡਾਟਾ ਵਰਕਫਲੋ
 
-#### ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ - ਅਡਵਾਂਸਡ ਪੈਟਰਨ (ਅਧਿਆਏ 4-8)
-- [ਜਾਵਾ ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼](https://github.com/Azure-Samples/java-microservices-aca-lab) - ਬਹੁ-ਸੇਵਾ ਆਰਕੀਟੈਕਚਰ
-- [ਕੰਟੇਨਰ ਐਪ ਜੌਬ](https://github.com/Azure-Samples/container-apps-jobs) - ਪਿਛੋਕੜ ਪ੍ਰੋਸੈਸਿੰਗ  
-- [ਐਂਟਰਪਰਾਈਜ਼ ਐਮਐਲ ਪਾਈਪਲਾਈਨ](https://github.com/Azure/mlops-v2) - MLOps ਹਵਾਲਾ ਪੈਟਰਨ; ਡਰਾਪ ਇਨ AZD ਟੈਮਪਲੇਟ ਨਹੀਂ
+#### ਬਾਹਰੀ ਉਦਾਹਰਨਾਂ - ਉੱਨਤ ਤਰੀਕੇ (ਅਧਿਆਇ 4-8)
+- [Java ਮਾਈਕ੍ਰੋਸਰਵਿਸਿਜ਼](https://github.com/Azure-Samples/java-microservices-aca-lab) - ਬਹੁ-ਸੇਵਾ ਆਰਕੀਟੈਕਚਰ
+- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - ਬੈਕਗ੍ਰਾਊਂਡ ਪ੍ਰੋਸੈਸਿੰਗ  
+- [ਐਂਟਰਪ੍ਰਾਈਜ਼ ML ਪਾਈਪਲਾਈਨ](https://github.com/Azure/mlops-v2) - MLOps ਲਈ ਸੰਦਰਭ ਤਰੀਕੇ; ਸਿੱਧਾ ਵਰਤਣ ਯੋਗ AZD ਟੈਂਪਲੇਟ ਨਹੀਂ
 
-### ਬਾਹਰੀ ਟੈਮਪਲੇਟ ਸੰਗ੍ਰਹਿ
-- [**ਅਧਿਕਾਰਿਕ AZD ਟੈਮਪਲੇਟ ਗੈਲਰੀ**](https://azure.github.io/awesome-azd/) - ਅਧਿਕਾਰਿਕ ਅਤੇ ਸਮੁਦਾਇਕ ਟੈਮਪਲੇਟਾਂ ਦਾ ਚੁਣਿਆ ਹੋਇਆ ਸੰਗ੍ਰਹਿ
-- [**ਅਜੁਰ ਡਿਵੈਲਪਰ CLI ਟੈਮਪਲੇਟ**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - ਮਾਈਕ੍ਰੋਸਾਫਟ ਲਰਨ ਟੈਮਪਲੇਟ ਦਸਤਾਵੇਜ਼ਿਕਰਨ
-- [**ਉਦਾਹਰਨਾਂ ਡਾਇਰੈਕਟਰੀ**](examples/README.md) - ਵੇਰਵੇ ਨਾਲ ਸਥਾਨਕ ਸਿੱਖਣ ਵਾਲੀਆਂ ਉਦਾਹਰਨਾਂ
+### ਬਾਹਰੀ ਟੈਂਪਲੇਟ ਸੰਗ੍ਰਹਿ
+- [**ਅਧਿਕਾਰਤ AZD ਟੈਂਪਲੇਟ ਗੈਲਰੀ**](https://azure.github.io/awesome-azd/) - ਅਧਿਕਾਰਤ ਅਤੇ ਕਮਿਊਨਿਟੀ ਟੈਂਪਲੇਟਾਂ ਦਾ ਚੁਣਿਆ ਹੋਇਆ ਸੰਗ੍ਰਹਿ
+- [**Azure Developer CLI ਟੈਂਪਲੇਟ**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn ਟੈਂਪਲੇਟ ਦਸਤਾਵੇਜ਼
+- [**ਉਦਾਹਰਨਾਂ ਦੀ ਡਾਇਰੈਕਟਰੀ**](examples/README.md) - ਵਿਸਤ੍ਰਿਤ ਵਿਆਖਿਆਵਾਂ ਸਮੇਤ ਸਿੱਖਣ ਲਈ ਸਥਾਨਕ ਉਦਾਹਰਨਾਂ
 
 ---
 
-## 📚 ਸਿੱਖਣ ਵਾਲੇ ਸਰੋਤ ਅਤੇ ਹਵਾਲੇ
+## 📚 ਸਿੱਖਣ ਦੇ ਸਰੋਤ ਅਤੇ ਹਵਾਲੇ
 
-### ਤੇਜ਼ ਹਵਾਲੇ
-- [**ਕਮਾਂਡ ਸੀਟ**](resources/cheat-sheet.md) - ਅਧਿਆਏ ਅਨੁਸਾਰ ਜਰੂਰੀ azd ਕਮਾਂਡਾਂ ਦਾ ਸੰਘਟਨ
-- [**ਸ਼ਬਦਾਵਲੀ**](resources/glossary.md) - ਅਜ਼ੂਰ ਅਤੇ azd ਟਰਮੀਨੋਲੋਜੀ  
-- [**ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ**](resources/faq.md) - ਸਿੱਖਣ ਵਾਲੇ ਅਧਿਆਏਾਂ ਅਨੁਸਾਰ ਆਮ ਸਵਾਲ
-- [**ਅਧਿਐਨ ਗਾਈਡ**](resources/study-guide.md) - ਵਿਸਤ੍ਰਿਤ ਅਭਿਆਸ ਅਭਿਆਸ
+### ਤੁਰੰਤ ਹਵਾਲੇ
+- [**ਕਮਾਂਡ ਚੀਟ ਸ਼ੀਟ**](resources/cheat-sheet.md) - ਅਧਿਆਇ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ ਜ਼ਰੂਰੀ azd ਕਮਾਂਡਾਂ
+- [**ਸ਼ਬਦਾਵਲੀ**](resources/glossary.md) - Azure ਅਤੇ azd ਦੀ ਸ਼ਬਦਾਵਲੀ  
+- [**ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ**](resources/faq.md) - ਸਿੱਖਣ ਦੇ ਅਧਿਆਇ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ ਆਮ ਸਵਾਲ
+- [**ਅਧਿਐਨ ਗਾਈਡ**](resources/study-guide.md) - ਅਭਿਆਸ ਲਈ ਵਿਸਤ੍ਰਿਤ ਕਸਰਤਾਂ
 
-### ਹੱਥ-ਵਾਲੇ ਵਰਕਸ਼ਾਪ
-- [**ਏਆਈ ਵਰਕਸ਼ਾਪ ਲੈਬ**](docs/chapter-02-ai-development/ai-workshop-lab.md) - ਆਪਣੀਆਂ ਏਆਈ ਹੱਲਾਂ ਨੂੰ AZD-ਤਾਇਨਾਤ ਕਰਨ ਯੋਗ ਬਣਾਓ (2-3 ਘੰਟੇ)
-- [**ਇੰਟਰਐਕਟਿਵ ਵਰਕਸ਼ਾਪ**](workshop/README.md) - 8 ਮਾਡਿਊਲ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ਿਤ ਅਭਿਆਸ MkDocs ਅਤੇ GitHub Codespaces ਨਾਲ
-  - ਅਨੁਸਰਣ ਕਰਦਾ ਹੈ: ਜਾਣ-ਪਛਾਣ → ਚੋਣ → ਪ੍ਰਮਾਣਿਕਤਾ → ਵਿਸਥਾਰ → ਸੰਰਚਨਾ → ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ → ਟੀਅਰਡਾਊਨ → ਸੰਖੇਪ
+### ਅਮਲੀ ਵਰਕਸ਼ਾਪਾਂ
+- [**AI ਵਰਕਸ਼ਾਪ ਲੈਬ**](docs/chapter-02-ai-development/ai-workshop-lab.md) - ਆਪਣੇ AI ਹੱਲਾਂ ਨੂੰ AZD ਰਾਹੀਂ ਡਿਪਲੋਇ ਕਰਨ ਯੋਗ ਬਣਾਓ (2-3 ਘੰਟੇ)
+- [**ਇੰਟਰਐਕਟਿਵ ਵਰਕਸ਼ਾਪ**](workshop/README.md) - MkDocs ਅਤੇ GitHub Codespaces ਨਾਲ 8 ਮੌਡਿਊਲਾਂ ਵਾਲੇ ਮਾਰਗਦਰਸ਼ਿਤ ਅਭਿਆਸ
+  - ਇਸ ਕ੍ਰਮ ਵਿੱਚ: ਜਾਣ-ਪਛਾਣ → ਚੋਣ → ਪ੍ਰਮਾਣਿਕਤਾ → ਵਿਸ਼ਲੇਸ਼ਣ → ਸੰਰਚਨਾ → ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ → ਹਟਾਉਣਾ → ਸਮਾਪਤੀ
 
-### ਬਾਹਰੀ ਸਿੱਖਣ ਵਾਲੇ ਸਰੋਤ
-- [ਅਜ਼ੂਰ ਡਿਵੈਲਪਰ CLI ਦਸਤਾਵੇਜ਼ਿਕਰਨ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [ਅਜ਼ੂਰ ਆਰਕੀਟੈਕਚਰ ਸੈਂਟਰ](https://learn.microsoft.com/en-us/azure/architecture/)
-- [ਅਜ਼ੂਰ ਮੁੱਲ ਕੈਲਕੂਲੇਟਰ](https://azure.microsoft.com/pricing/calculator/)
-- [ਅਜ਼ੂਰ ਸਥਿਤੀ](https://status.azure.com/)
+### ਬਾਹਰੀ ਸਿੱਖਣ ਸਰੋਤ
+- [Azure Developer CLI ਦਸਤਾਵੇਜ਼](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure ਆਰਕੀਟੈਕਚਰ ਸੈਂਟਰ](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure ਕੀਮਤ ਕੈਲਕੁਲੇਟਰ](https://azure.microsoft.com/pricing/calculator/)
+- [Azure ਸਥਿਤੀ](https://status.azure.com/)
 
 ### ਤੁਹਾਡੇ ਐਡੀਟਰ ਲਈ AI ਏਜੰਟ ਹੁਨਰ
-- [**Microsoft Azure Skills on skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - ਅਜ਼ੂਰ ਏਆਈ, ਫਾਊਂਡਰੀ, ਤਾਇਨਾਤੀ, ਨਿਦਾਨ, ਲਾਗਤ ਸੁਧਾਰ, ਅਤੇ ਹੋਰ ਲਈ 37 ਖੁੱਲ੍ਹੇ ਏਜੰਟ ਹੁਨਰ। GitHub Copilot, Cursor, Claude Code ਜਾਂ ਕਿਸੇ ਵੀ ਸਮਰਥਿਤ ਏਜੰਟ ਵਿੱਚ ਇਹਨਾਂ ਨੂੰ ਇੰਸਟਾਲ ਕਰੋ:
+- [**skills.sh 'ਤੇ Microsoft Azure ਹੁਨਰ**](https://skills.sh/microsoft/github-copilot-for-azure) - Azure AI, Foundry, ਡਿਪਲੋਇਮੈਂਟ, ਡਾਇਗਨੌਸਟਿਕਸ, ਲਾਗਤ ਅਨੁਕੂਲਨ ਅਤੇ ਹੋਰ ਲਈ 37 ਖੁੱਲ੍ਹੇ ਏਜੰਟ ਹੁਨਰ। ਇਨ੍ਹਾਂ ਨੂੰ GitHub Copilot, Cursor, Claude Code ਜਾਂ ਕਿਸੇ ਵੀ ਸਮਰਥਿਤ ਏਜੰਟ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 ਤੇਜ਼ ਸਮੱਸਿਆ ਸੰਬੋਧਨ ਗਾਈਡ
+## 🔧 ਤੁਰੰਤ ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਗਾਈਡ
 
-**ਸ਼ੁਰੂਆਤੀ ਮੁੱਦੇ ਜੋ ਆਮ ਤੌਰ 'ਤੇ ਸਾਹਮਣਾ ਕਰਦੇ ਹਨ ਅਤੇ ਤੁਰੰਤ ਹੱਲ:**
+**ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਨੂੰ ਆਉਣ ਵਾਲੀਆਂ ਆਮ ਸਮੱਸਿਆਵਾਂ ਅਤੇ ਤੁਰੰਤ ਹੱਲ:**
 
 <details>
-<summary><strong>❌ "azd: ਕਮਾਂਡ ਨਹੀਂ ਮਿਲੀ"</strong></summary>
+<summary><strong>❌ "azd: command not found"</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +799,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "ਕੋਈ ਸਬਸکرਿਪਸ਼ਨ ਨਹੀਂ ਮਿਲੀ" ਜਾਂ "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਸੈੱਟ ਨਹੀਂ ਹੈ"</strong></summary>
+<summary><strong>❌ "No subscription found" ਜਾਂ "Subscription not set"</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +817,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "ਅਪਰਿਆਪਤ ਕੋਟਾ" ਜਾਂ "ਕੋਟਾ ਵੱਧ ਗਿਆ"</strong></summary>
+<summary><strong>❌ "InsufficientQuota" ਜਾਂ "Quota exceeded"</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +833,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" ਅੱਧੇ ਰਸਤੇ ਫੇਲ</strong></summary>
+<summary><strong>❌ "azd up" ਅੱਧ ਵਿਚਕਾਰ ਅਸਫਲ ਹੋ ਜਾਂਦਾ ਹੈ</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +852,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "ਪ੍ਰਮਾਣਿਕਤਾ ਫੇਲ" ਜਾਂ "ਟੋਕਨ ਮਿਆਦ ਖਤਮ"</strong></summary>
+<summary><strong>❌ "Authentication failed" ਜਾਂ "Token expired"</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +869,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "ਸੰસਾਧਨ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ" ਜਾਂ ਨਾਮਕਰਨ ਟਕਰਾਅ</strong></summary>
+<summary><strong>❌ "Resource already exists" ਜਾਂ ਨਾਮਕਰਨ ਟਕਰਾਅ</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +880,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ ਟੈਮਪਲੇਟ ਤਾਇਨਾਤੀ ਬਹੁਤ ਲੰਮੀ ਚੱਲ ਰਹੀ ਹੈ</strong></summary>
+<summary><strong>❌ ਟੈਂਪਲੇਟ ਡਿਪਲੋਇਮੈਂਟ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੱਗ ਰਿਹਾ ਹੈ</strong></summary>
 
 **ਆਮ ਉਡੀਕ ਸਮਾਂ:**
-- ਸਧਾਰਣ ਵੈੱਬ ਐਪ: 5-10 ਮਿੰਟ
-- ਡੇਟਾਬੇਸ ਵਾਲਾ ਐਪ: 10-15 ਮਿੰਟ
-- AI ਐਪਲੀਕੇਸ਼ਨ: 15-25 ਮਿੰਟ (OpenAI ਪ੍ਰੋਵੀਜ਼ਨਿੰਗ ਸੌਠੀ ਹੈ)
+- ਸਧਾਰਨ ਵੈੱਬ ਐਪ: 5-10 ਮਿੰਟ
+- ਡਾਟਾਬੇਸ ਵਾਲੀ ਐਪ: 10-15 ਮਿੰਟ
+- AI ਐਪਲੀਕੇਸ਼ਨਾਂ: 15-25 ਮਿੰਟ (OpenAI ਦੀ ਪ੍ਰੋਵੀਜ਼ਨਿੰਗ ਹੌਲੀ ਹੈ)
 
 ```bash
 # Check progress
@@ -898,7 +898,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "ਪ੍ਰਮਾਣ ਪੱਤਰ ਅਸਵੀਕਾਰ" ਜਾਂ "ਪਾਬੰਦੀ"</strong></summary>
+<summary><strong>❌ "Permission denied" ਜਾਂ "Forbidden"</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +912,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ ਤਾਇਨਾਤ ਐਪਲੀਕੇਸ਼ਨ URL ਨਹੀਂ ਮਿਲ ਸਕਿਆ</strong></summary>
+<summary><strong>❌ ਡਿਪਲੋਇ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ ਦਾ URL ਨਹੀਂ ਲੱਭ ਰਿਹਾ</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,135 +927,135 @@ azd env get-values
 ```
 </details>
 
-### 📚 ਪੂਰੀ ਸਮੱਸਿਆ ਸਮਾਧਾਨ ਸਰੋਤ
+### 📚 ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਦੇ ਪੂਰੇ ਸਰੋਤ
 
-- **ਆਮ ਸਮੱਸਿਆਵਾਂ ਗਾਈਡ:** [ਵਿਸਤਾਰ ਵਿੱਚ ਸਮਾਧਾਨ](docs/chapter-07-troubleshooting/common-issues.md)
-- **AI-ਖਾਸ ਸਮੱਸਿਆਵਾਂ:** [AI ਸਮੱਸਿਆ ਸਮਾਧਾਨ](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **ਡਿਬੱਗਿੰਗ ਗਾਈਡ:** [ਕਦਮ-ਬਾਈ-ਕਦਮ ਡਿਬੱਗਿੰਗ](docs/chapter-07-troubleshooting/debugging.md)
-- **ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ:** [ਅਜ਼ੂਰ ਡਿਸਕੋਰਡ](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **ਆਮ ਸਮੱਸਿਆਵਾਂ ਦੀ ਗਾਈਡ:** [ਵਿਸਤ੍ਰਿਤ ਹੱਲ](docs/chapter-07-troubleshooting/common-issues.md)
+- **AI ਨਾਲ ਸੰਬੰਧਿਤ ਸਮੱਸਿਆਵਾਂ:** [AI ਸਮੱਸਿਆ-ਨਿਵਾਰਣ](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **ਡੀਬੱਗਿੰਗ ਗਾਈਡ:** [ਕਦਮ-ਦਰ-ਕਦਮ ਡੀਬੱਗਿੰਗ](docs/chapter-07-troubleshooting/debugging.md)
+- **ਮਦਦ ਲਵੋ:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਅਤੇ ਸਰਟੀਫਿਕੇਸ਼ਨ
+## 🎓 ਕੋਰਸ ਪੂਰਾ ਕਰਨਾ ਅਤੇ ਪ੍ਰਮਾਣੀਕਰਨ
 
-### ਪ੍ਰਗਟੀ ਸਟਰੈਕਿੰਗ
-ਹਰੇਕ ਅਧਿਆਏ ਵਿੱਚ ਆਪਣੇ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਟੀ ਟਰੈਕ ਕਰੋ:
+### ਪ੍ਰਗਤੀ ਦੀ ਨਿਗਰਾਨੀ
+ਹਰੇਕ ਅਧਿਆਇ ਵਿੱਚ ਆਪਣੀ ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ ਟਰੈਕ ਕਰੋ:
 
-- [ ] **ਅਧਿਆਏ 1**: ਬੁਨਿਆਦ ਅਤੇ ਤੇਜ਼ ਸ਼ੁਰੂਆਤ ✅
-- [ ] **ਅਧਿਆਏ 2**: AI-ਪਹਿਲਾ ਵਿਕਾਸ ✅  
-- [ ] **ਅਧਿਆਏ 3**: ਸੰਰਚਨਾ ਅਤੇ ਪ੍ਰਮਾਣਿਕਤਾ ✅
-- [ ] **ਅਧਿਆਏ 4**: ਕੋਡ ਵਜੋਂ ਬੁਨਿਆਦ ਅਤੇ ਤਾਇਨਾਤੀ ✅
-- [ ] **ਅਧਿਆਏ 5**: ਬਹੁ-ਏਜੰਟ AI ਹੱਲ ✅
-- [ ] **ਅਧਿਆਏ 6**: ਤਾਇਨਾਤੀ ਤੋਂ ਪਹਿਲਾਂ ਸatyਾਬੰਧੀ ਅਤੇ ਯੋਜਨਾ ✅
-- [ ] **ਅਧਿਆਏ 7**: ਸਮੱਸਿਆ ਹੱਲ ਅਤੇ ਡਿਬੱਗਿੰਗ ✅
-- [ ] **ਅਧਿਆਏ 8**: ਉਤਪਾਦਨ ਅਤੇ ਉਦਯੋਗ ਪੈਟਰਨ ✅
+- [ ] **ਅਧਿਆਇ 1**: ਬੁਨਿਆਦ ਅਤੇ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ ✅
+- [ ] **ਅਧਿਆਇ 2**: AI-ਕੇਂਦਰਿਤ ਵਿਕਾਸ ✅  
+- [ ] **ਅਧਿਆਇ 3**: ਸੰਰਚਨਾ ਅਤੇ ਪ੍ਰਮਾਣੀਕਰਨ ✅
+- [ ] **ਅਧਿਆਇ 4**: ਕੋਡ ਵਜੋਂ ਇਨਫ੍ਰਾਸਟ੍ਰਕਚਰ ਅਤੇ ਡਿਪਲੋਇਮੈਂਟ ✅
+- [ ] **ਅਧਿਆਇ 5**: ਬਹੁ-ਏਜੰਟ AI ਹੱਲ ✅
+- [ ] **ਅਧਿਆਇ 6**: ਡਿਪਲੋਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਯੋਜਨਾਬੰਦੀ ✅
+- [ ] **ਅਧਿਆਇ 7**: ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਅਤੇ ਡੀਬੱਗਿੰਗ ✅
+- [ ] **ਅਧਿਆਇ 8**: ਪ੍ਰੋਡਕਸ਼ਨ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਤਰੀਕੇ ✅
 
 ### ਸਿੱਖਣ ਦੀ ਪੁਸ਼ਟੀ
-ਹਰੇਕ ਅਧਿਆਏ ਨੂੰ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਆਪਣਾ ਗਿਆਨ ਸਾਬਤ ਕਰੋ:
-1. **ਵਿਆਵਹਾਰਕ ਅਭਿਆਸ**: ਅਧਿਆਏ ਦੀ ਹੱਥ-ਵਾਲੀ ਤਾਇਨਾਤੀ ਪੂਰੀ ਕਰੋ
-2. **ਗਿਆਨ ਜਾਂਚ**: ਆਪਣੇ ਅਧਿਆਏ ਲਈ FAQ ਭਾਗ ਦੀ ਸਮੀਖਿਆ ਕਰੋ
-3. **ਕਮਿਊਨਿਟੀ ਚਰਚਾ**: ਆਪਣੇ ਤਜਰਬੇ ਨੂੰ ਅਜ਼ੂਰ ਡਿਸਕੋਰਡ ਵਿੱਚ ਸਾਂਝਾ ਕਰੋ
-4. **ਅਗਲਾ ਅਧਿਆਏ**: ਅਗਲੇ ਜਟਿਲਤਾ ਪੱਧਰ ਵੱਲ ਵਧੋ
+ਹਰੇਕ ਅਧਿਆਇ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਇਹ ਕਰਕੇ ਆਪਣੇ ਗਿਆਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ:
+1. **ਅਮਲੀ ਅਭਿਆਸ**: ਅਧਿਆਇ ਦਾ ਵਿਹਾਰਕ ਡਿਪਲੋਇਮੈਂਟ ਪੂਰਾ ਕਰੋ
+2. **ਗਿਆਨ ਦੀ ਜਾਂਚ**: ਆਪਣੇ ਅਧਿਆਇ ਲਈ ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲਾਂ ਵਾਲਾ ਭਾਗ ਪੜ੍ਹੋ
+3. **ਕਮਿਊਨਿਟੀ ਵਿਚਾਰ-ਵਟਾਂਦਰਾ**: Azure Discord ਵਿੱਚ ਆਪਣਾ ਤਜਰਬਾ ਸਾਂਝਾ ਕਰੋ
+4. **ਅਗਲਾ ਅਧਿਆਇ**: ਅਗਲੇ ਗੁੰਝਲਦਾਰ ਪੱਧਰ ਵੱਲ ਵਧੋ
 
-### ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਦੇ ਫ਼ਾਇਦੇ
-ਸਾਰੇ ਅਧਿਆਏ ਪੂਰੇ ਕਰਨ 'ਤੇ, ਤੁਹਾਡੇ ਕੋਲ ਹੋਣਗੇ:
-- **ਉਤਪਾਦਨ ਦਾ ਤਜ਼ਰਬਾ**: ਅਜ਼ੂਰ ਉੱਤੇ ਅਸਲੀ ਏਆਈ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਤਾਇਨਾਤ ਕੀਤਾ
-- **ਪ੍ਰੋਫੈਸ਼ਨਲ ਹੁਨਰ**: ਉਦਯੋਗ-ਤਿਆਰ ਤਾਇਨਾਤੀ ਦੀ ਯੋਗਤਾ  
-- **ਸਮੁਦਾਇਕ ਸਵੀਕਾਰਤਾ**: ਅज़ੂਰ ਦੇ ਵਿਕਾਸਕਾਰ ਸਮੁਦਾਇ ਦਾ ਸਰਗਰਮ ਮੈਂਬਰ
-- **ਕੈਰੀਅਰ ਤਰੱਕੀ**: ਮੰਗ ਵਿੱਚ AZD ਅਤੇ ਏਆਈ ਤਾਇਨਾਤੀ ਮਾਹਰਤਾ
+### ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਦੇ ਲਾਭ
+ਸਾਰੇ ਅਧਿਆਇ ਪੂਰੇ ਕਰਨ 'ਤੇ, ਤੁਹਾਡੇ ਕੋਲ ਇਹ ਹੋਵੇਗਾ:
+- **ਪ੍ਰੋਡਕਸ਼ਨ ਦਾ ਤਜਰਬਾ**: Azure 'ਤੇ ਅਸਲ AI ਐਪਲੀਕੇਸ਼ਨਾਂ ਡਿਪਲੋਇ ਕੀਤੀਆਂ ਹੋਣਗੀਆਂ
+- **ਪੇਸ਼ੇਵਰ ਹੁਨਰ**: ਐਂਟਰਪ੍ਰਾਈਜ਼ ਲਈ ਤਿਆਰ ਡਿਪਲੋਇਮੈਂਟ ਸਮਰੱਥਾਵਾਂ  
+- **ਕਮਿਊਨਿਟੀ ਵੱਲੋਂ ਪਛਾਣ**: Azure ਡਿਵੈਲਪਰ ਕਮਿਊਨਿਟੀ ਦੇ ਸਰਗਰਮ ਮੈਂਬਰ
+- **ਕਰੀਅਰ ਵਿੱਚ ਤਰੱਕੀ**: ਮੰਗ ਵਿੱਚ ਰਹਿਣ ਵਾਲੀ AZD ਅਤੇ AI ਡਿਪਲੋਇਮੈਂਟ ਮੁਹਾਰਤ
 
 ---
 
-## 🤝 ਸਮੁਦਾਇ ਅਤੇ ਸਹਾਇਤਾ
+## 🤝 ਕਮਿਊਨਿਟੀ ਅਤੇ ਸਹਾਇਤਾ
 
 ### ਮਦਦ ਅਤੇ ਸਹਾਇਤਾ ਪ੍ਰਾਪਤ ਕਰੋ
-- **ਤਕਨਕੀ ਸਮੱਸਿਆਵਾਂ**: [ਬੱਗ ਰਿਪੋਰਟ ਕਰੋ ਅਤੇ ਫੀਚਰ ਦੀ ਮੰਗ ਕਰੋ](https://github.com/microsoft/azd-for-beginners/issues)
-- **ਸਿੱਖਣ ਦੇ ਸਵਾਲ**: [ਮਾਈਕ੍ਰੋਸਾਫਟ ਅਜ਼ੂਰ ਡਿਸਕੋਰਡ ਸਮੁਦਾਇ](https://discord.gg/microsoft-azure) ਅਤੇ [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **ਏਆਈ-ਖਾਸ ਮਦਦ**: ਸ਼ਾਮਿਲ ਹੋਵੋ [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **ਦਸਤਾਵੇਜ਼ੀਕਰਨ**: [ਆਧਿਕਾਰਕ Azure Developer CLI ਦਸਤਾਵੇਜ਼ੀਕਰਨ](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- **ਤਕਨੀਕੀ ਸਮੱਸਿਆਵਾਂ**: [ਬੱਗ ਰਿਪੋਰਟ ਕਰੋ ਅਤੇ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੀ ਬੇਨਤੀ ਕਰੋ](https://github.com/microsoft/azd-for-beginners/issues)
+- **ਸਿੱਖਣ ਸੰਬੰਧੀ ਸਵਾਲ**: [Microsoft Azure Discord ਕਮਿਊਨਿਟੀ](https://discord.gg/microsoft-azure) ਅਤੇ [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **AI ਨਾਲ ਸੰਬੰਧਿਤ ਮਦਦ**: ਇਸ ਨਾਲ ਜੁੜੋ [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **ਦਸਤਾਵੇਜ਼**: [Azure Developer CLI ਦੇ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Microsoft Foundry Discord ਤੋਂ ਕਮੇਮਿਊਨਿਟੀ ਜਾਣਕਾਰੀਆਂ
+### Microsoft Foundry Discord ਕਮਿਊਨਿਟੀ ਦੇ ਵਿਚਾਰ
 
-**ਕਮਿਊਨਿਟੀ ਵੱਲੋਂ ਚਰਚਿਤ ਵਿਸ਼ੇ:**
-- ਬਹੁ-ਸੇਵਾ ਡਿਪਲੌਇਮੈਂਟ, ਕ੍ਰੈਡੈਂਸ਼ੀਅਲ ਪ੍ਰਬੰਧਨ, ਅਤੇ ਉਤਪਾਦਨ ਤਿਆਰਤਾ
-- ਏਆਈ-ਖਾਸ ਟੈਂਪਲੇਟ, ਸਮੱਸਿਆ-ਸੁਲਝਾਉ ਸਹਾਇਕ ਗਾਈਡ, ਅਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਅਭਿਆਸ
+**ਕਮਿਊਨਿਟੀ ਵਿੱਚ ਚਰਚਾ ਕੀਤੇ ਵਿਸ਼ੇ:**
+- ਬਹੁ-ਸੇਵਾ ਡਿਪਲੋਇਮੈਂਟ, ਕ੍ਰੈਡੈਂਸ਼ਲ ਪ੍ਰਬੰਧਨ ਅਤੇ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰੀ
+- AI-ਵਿਸ਼ੇਸ਼ ਟੈਂਪਲੇਟ, ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਗਾਈਡਾਂ ਅਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਤਰੀਕੇ
 
-**ਸਾਡੇ ਕਮਿਊਨਿਟੀ ਨਾਲ ਜੁੜੋ ਤਾਂ ਕਿ:**
-- ਆਪਣਾ AZD + ਏਆਈ ਤਜ਼ਰਬਾ ਸਾਂਝਾ ਕਰੋ ਅਤੇ ਮਦਦ ਹਾਸਲ ਕਰੋ
-- ਨਵੀਂ ਏਆਈ ਟੈਂਪਲੇਟਾਂ ਦੇ ਸ਼ੁਰੂਆਤੀ ਪ੍ਰੀ-ਵਿਊਜ਼ ਤੱਕ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋ
-- ਏਆਈ ਡਿਪਲੌਇਮੈਂਟ ਦੇ ਸਭ ਤੋਂ ਵਧੀਆ ਅਭਿਆਸਾਂ ਵਿੱਚ ਯੋਗਦਾਨ ਪਾਓ
-- ਭਵਿੱਖ ਦੇ ਏਆਈ + AZD ਫੀਚਰ ਵਿਕਾਸ 'ਤੇ ਪ੍ਰਭਾਵ ਪਾਓ
+**ਸਾਡੀ ਕਮਿਊਨਿਟੀ ਨਾਲ ਜੁੜੋ ਅਤੇ:**
+- AZD + AI ਦੇ ਆਪਣੇ ਤਜਰਬੇ ਸਾਂਝੇ ਕਰੋ ਅਤੇ ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ
+- ਨਵੇਂ AI ਟੈਂਪਲੇਟਾਂ ਦੇ ਸ਼ੁਰੂਆਤੀ ਪ੍ਰੀਵਿਊ ਤੱਕ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋ
+- AI ਡਿਪਲੋਇਮੈਂਟ ਦੇ ਸਭ ਤੋਂ ਵਧੀਆ ਤਰੀਕਿਆਂ ਵਿੱਚ ਯੋਗਦਾਨ ਪਾਓ
+- AI + AZD ਦੀਆਂ ਭਵਿੱਖੀ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੇ ਵਿਕਾਸ 'ਤੇ ਅਸਰ ਪਾਓ
 
 ### ਕੋਰਸ ਵਿੱਚ ਯੋਗਦਾਨ ਪਾਉਣਾ
-ਅਸੀਂ ਯੋਗਦਾਨਾਂ ਦਾ ਸਵਾਗਤ ਕਰਦੇ ਹਾਂ! ਕਿਰਪਾ ਕਰਕੇ ਵਿਸਥਾਰ ਲਈ ਸਾਡਾ [ਯੋਗਦਾਨ ਦਿਓ ਗਾਈਡ](CONTRIBUTING.md) ਪੜ੍ਹੋ:
-- **ਸਮੱਗਰੀ ਵਿਚ ਸੁਧਾਰ**: ਮੌਜੂਦਾ ਅਧਿਆਏ ਅਤੇ ਉਦਾਹਰਣਾਂ ਨੂੰ ਬਿਹਤਰ ਬਣਾਓ
-- **ਨਵੇਂ ਉਦਾਹਰਣ**: ਹਕੀਕਤੀ ਦ੍ਰਿਸ਼ ਅਤੇ ਟੈਮਪਲੇਟ ਸ਼ਾਮਲ ਕਰੋ  
-- **ਅਨੁਵਾਦ**: ਬਹੁ-ਭਾਸ਼ਾਈ ਸਹਾਇਤਾ ਬਣਾਈ ਰਖਣ ਵਿੱਚ ਮਦਦ ਕਰੋ
-- **ਬੱਗ ਰਿਪੋਰਟਾਂ**: ਸਹੀਤਾ ਅਤੇ ਸਪਸ਼ਟਤਾ ਵਿੱਚ ਸੁਧਾਰ ਕਰੋ
-- **ਕਮਿਊਨਿਟੀ ਮਿਆਰੀਆਂ**: ਸਾਡੀਆਂ ਸ਼ਾਮਿਲ ਕੁਮਿਊਨਿਟੀ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ
+ਅਸੀਂ ਤੁਹਾਡੇ ਯੋਗਦਾਨਾਂ ਦਾ ਸੁਆਗਤ ਕਰਦੇ ਹਾਂ! ਕਿਰਪਾ ਕਰਕੇ ਵੇਰਵਿਆਂ ਲਈ ਸਾਡੀ [ਯੋਗਦਾਨ ਗਾਈਡ](CONTRIBUTING.md) ਪੜ੍ਹੋ:
+- **ਸਮੱਗਰੀ ਵਿੱਚ ਸੁਧਾਰ**: ਮੌਜੂਦਾ ਅਧਿਆਇ ਅਤੇ ਉਦਾਹਰਨਾਂ ਨੂੰ ਬਿਹਤਰ ਬਣਾਓ
+- **ਨਵੀਆਂ ਉਦਾਹਰਨਾਂ**: ਅਸਲ-ਸੰਸਾਰ ਦੇ ਦ੍ਰਿਸ਼ ਅਤੇ ਟੈਂਪਲੇਟ ਸ਼ਾਮਲ ਕਰੋ  
+- **ਅਨੁਵਾਦ**: ਬਹੁ-ਭਾਸ਼ਾਈ ਸਹਾਇਤਾ ਕਾਇਮ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰੋ
+- **ਬੱਗ ਰਿਪੋਰਟਾਂ**: ਸ਼ੁੱਧਤਾ ਅਤੇ ਸਪਸ਼ਟਤਾ ਬਿਹਤਰ ਬਣਾਓ
+- **ਕਮਿਊਨਿਟੀ ਮਿਆਰ**: ਸਾਡੇ ਸਮਾਵੇਸ਼ੀ ਕਮਿਊਨਿਟੀ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ
 
 ---
 
-## 📄 ਕੋਰਸ ਜਾਣਕਾਰੀ
+## 📄 ਕੋਰਸ ਦੀ ਜਾਣਕਾਰੀ
 
-### ਲਾਇਸੰਸ
-ਇਹ ਪ੍ਰੋਜੈਕਟ MIT License ਹੇਠਾਂ ਲਾਇਸੰਸ ਕੀਤਾ ਗਿਆ ਹੈ - ਵਿਸਥਾਰ ਲਈ [LICENSE](../../LICENSE) ਫਾਈਲ ਵੇਖੋ।
+### ਲਾਇਸੈਂਸ
+ਇਹ ਪ੍ਰੋਜੈਕਟ MIT License ਅਧੀਨ ਲਾਇਸੈਂਸ ਕੀਤਾ ਗਿਆ ਹੈ - ਵੇਰਵਿਆਂ ਲਈ [LICENSE](../../LICENSE) ਫ਼ਾਈਲ ਵੇਖੋ।
 
-### ਸੰਬੰਧਿਤ Microsoft ਲਰਨਿੰਗ ਸਰੋਤ
+### Microsoft ਦੇ ਸੰਬੰਧਿਤ ਸਿੱਖਣ ਸਰੋਤ
 
-ਸਾਡੀ ਟੀਮ ਹੋਰ ਵਿਸਥਾਰਪੂਰਕ ਲਰਨਿੰਗ ਕੋਰਸ ਤਿਆਰ ਕਰਦੀ ਹੈ:
+ਸਾਡੀ ਟੀਮ ਸਿੱਖਣ ਦੇ ਹੋਰ ਵਿਸਤ੍ਰਿਤ ਕੋਰਸ ਤਿਆਰ ਕਰਦੀ ਹੈ:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![ਬਿੱਲੂਆਂ ਲਈ LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![ਬਿੱਲੂਆਂ ਲਈ LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### ਏਜ਼ੂਰ / ਐਜ / MCP / ਏਜੰਟ
-[![ਬਿੱਲੂਆਂ ਲਈ AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਬਿੱਲੂਆਂ ਲਈ ਐਜ ਏਆਈ](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਬਿੱਲੂਆਂ ਲਈ MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਬਿੱਲੂਆਂ ਲਈ ਏਆਈ ਏਜੰਟ](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
-
----
- 
-### ਜਨਰੇਟਿਵ ਏਆਈ ਸੀਰੀਜ਼
-[![ਬਿੱਲੂਆਂ ਲਈ ਜਨਰੇਟਿਵ ਏਆਈ](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਜਨਰੇਟਿਵ ਏਆਈ (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![ਜਨਰੇਟਿਵ ਏਆਈ (ਜਾਵਾ)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![ਜਨਰੇਟਿਵ ਏਆਈ (ਜਾਵਾਸਕ੍ਰਿਪਟ)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / ਏਜੰਟ
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ AI ਏਜੰਟ](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### ਕੋਰ ਸਿੱਖਿਆ
-[![ਬਿੱਲੂਆਂ ਲਈ ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਬਿੱਲੂਆਂ ਲਈ ਡਾਟਾ ਸਾਇੰਸ](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਬਿੱਲੂਆਂ ਲਈ ਏਆਈ](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਨਵੀਨ ਕਾਰਜ ਸੁਰੱਖਿਆ](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![ਨਵੀਨ ਕਾਰਜ ਵੈੱਬ ਵਿਕਾਸ](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਨਵੀਨ ਕਾਰਜ ਇੰਟਰਨੈੱਟ ਆਫ ਥਿੰਗਜ਼](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![ਨਵੀਨ ਕਾਰਜ XR ਵਿਕਾਸ](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### ਜਨਰੇਟਿਵ AI ਲੜੀ
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ਜਨਰੇਟਿਵ AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਜਨਰੇਟਿਵ AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![ਜਨਰੇਟਿਵ AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![ਜਨਰੇਟਿਵ AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### ਕੋਪਾਇਲਟ ਸੀਰੀਜ਼
-[![AI ਜੋੜੀ ਵਾਰ੍ਹੀ ਪ੍ਰੋਗ੍ਰਾਮਿੰਗ ਲਈ ਕੋਪਾਇਲਟ](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![C#/.NET ਲਈ ਕੋਪਾਇਲਟ](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![ਕੋਪਾਇਲਟ ਐਡਵੈਂਚਰ](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### ਮੁੱਖ ਸਿੱਖਿਆ
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ਡਾਟਾ ਸਾਇੰਸ](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ਸਾਈਬਰ ਸੁਰੱਖਿਆ](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ਵੈੱਬ ਵਿਕਾਸ](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ XR ਵਿਕਾਸ](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+
+---
+ 
+### Copilot ਲੜੀ
+[![AI ਨਾਲ ਜੋੜੀਦਾਰ ਪ੍ਰੋਗਰਾਮਿੰਗ ਲਈ Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C ਲਈ Copilot#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot ਐਡਵੈਂਚਰ](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ ਕੋਰਸ ਨੇਵੀਗੇਸ਼ਨ
+## 🗺️ ਕੋਰਸ ਵਿੱਚ ਨੈਵੀਗੇਸ਼ਨ
 
-**🚀 ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਤਿਆਰ?**
+**🚀 ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ?**
 
-**ਨਵੇਂ ਆਏ**: ਸ਼ੁਰੂ ਕਰੋ [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ ਅਤੇ ਤੇਜ਼ ਸ਼ੁਰੂਆਤ](#-chapter-1-foundation--quick-start)  
-**AI ਵਿਕਾਸਕਰਤਾ**: ਛਾਲ ਮਾਰੋ [ਅਧਿਆਇ 2: AI-ਪਹਿਲਾ ਵਿਕਾਸ](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**ਅਨੁਭਵੀ ਵਿਕਾਸਕਰਤਾ**: ਸ਼ੁਰੂ ਕਰੋ [ਅਧਿਆਇ 3: ਸੰਰਚਨਾ ਅਤੇ ਪ੍ਰਮਾਣਿਕਤਾ](#️-chapter-3-configuration--authentication)
+**ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲੇ**: ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ ਅਤੇ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](#-chapter-1-foundation--quick-start)  
+**AI ਡਿਵੈਲਪਰ**: ਸਿੱਧੇ ਇੱਥੇ ਜਾਓ [ਅਧਿਆਇ 2: AI-ਕੇਂਦਰਿਤ ਵਿਕਾਸ](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**ਤਜਰਬੇਕਾਰ ਡਿਵੈਲਪਰ**: ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ [ਅਧਿਆਇ 3: ਸੰਰਚਨਾ ਅਤੇ ਪ੍ਰਮਾਣੀਕਰਨ](#️-chapter-3-configuration--authentication)
 
-**ਅਗਲੇ ਕਦਮ**: [ਅਧਿਆਇ 1 ਸ਼ੁਰੂ ਕਰੋ - AZD ਮੂਲ ਤੱਤ](docs/chapter-01-foundation/azd-basics.md) →
+**ਅਗਲੇ ਕਦਮ**: [ਅਧਿਆਇ 1 ਸ਼ੁਰੂ ਕਰੋ - AZD ਦੀਆਂ ਬੁਨਿਆਦੀ ਗੱਲਾਂ](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

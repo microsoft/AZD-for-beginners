@@ -1,6 +1,7 @@
-# 6. Smantellare l’Infrastruttura
+# 6. Smantellamento dell'infrastruttura
 
-!!! tip "AL TERMINE DI QUESTO MODULO SARAI IN GRADO DI"
+> [!TIP]
+> **AL TERMINE DI QUESTO MODULO SARAI IN GRADO DI:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Esercizi Extra
+## Esercizi bonus
 
-Prima di smantellare il progetto, prenditi qualche minuto per un’esplorazione aperta.
+Prima di smantellare il progetto, dedica qualche minuto a esplorare liberamente.
 
-!!! info "Prova questi spunti di esplorazione"
+> [!NOTE]
+> **Prova questi spunti di esplorazione**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Prima di smantellare il progetto, prenditi qualche minuto per un’esplorazione 
 
 ---
 
-## Deprovisionare l'Infra
+## Deprovisioning dell'infrastruttura
 
-!!! warning "Se hai anche completato l’esercizio con l’hosted-agent GA"
+> [!WARNING]
+> **Se hai completato anche l'esercizio con l'agente ospitato da GA**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Smantellare l'infrastruttura è semplice come:
+1. Smantellare l'infrastruttura è semplice:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Conferma l'ambiente selezionato e rivedi le risorse da eliminare. Questo rimuove risorse Azure e può distruggere dati. Mantieni il prompt di conferma per questo workflow di apprendimento. Al termine vedrai un output simile a:
+1. Conferma l'ambiente selezionato e controlla le risorse che verranno eliminate. Questa operazione rimuove le risorse di Azure e può distruggere i dati. Per questo flusso di apprendimento, mantieni la richiesta di conferma. Al termine, vedrai un output simile a:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Prima di smantellare il progetto, prenditi qualche minuto per un’esplorazione 
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Verifica l'eliminazione nel portale e controlla risorse al di fuori dell'ambito della distribuzione. I report di costo e gli aggiornamenti di quota possono essere ritardati. La configurazione locale `.azure` rimane a meno che non venga esplicitamente rimossa.
+1. Verifica l'eliminazione nel portale e controlla che non ci siano risorse al di fuori dell'ambito della distribuzione. La rendicontazione dei costi e gli aggiornamenti delle quote possono subire ritardi. La configurazione locale `.azure` rimane, a meno che tu non la rimuova esplicitamente.
 
-1. `azd down --purge` richiede inoltre l'eliminazione permanente delle risorse soft-deleted supportate. Usalo solo quando il recupero non è necessario e conosci le politiche di retention/protezione dalla cancellazione. Non garantisce il rilascio immediato della quota.
+1. `azd down --purge` richiede inoltre l'eliminazione permanente delle risorse supportate contrassegnate per l'eliminazione temporanea. Usalo solo se non è necessario recuperarle e se comprendi i criteri di conservazione/e di protezione dalla cancellazione definitiva. Non garantisce il rilascio immediato delle quote.
 
-1. Non ridistribuire solo per verificare la pulizia. Una successiva `azd up` intenzionale può ricreare risorse usando gli input locali rimanenti, e genera di nuovo costi. Gli aggiornamenti del modello normalmente usano modifiche di provisioning supportate, non lo smantellamento.
+1. Non eseguire nuovamente la distribuzione solo per verificare la pulizia. Una successiva operazione intenzionale di distribuzione `azd up` può ricreare le risorse usando gli input locali rimanenti e comporta nuovamente dei costi. Gli aggiornamenti del modello normalmente utilizzano modifiche di provisioning supportate, non lo smantellamento.
 
 ---
 

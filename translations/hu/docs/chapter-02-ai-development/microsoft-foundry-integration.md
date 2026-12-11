@@ -1,50 +1,54 @@
-# Microsoft Foundry Integráció AZD-vel
+# A Microsoft Foundry integrációja az AZD-vel
 
-**Fejezet navigáció:**
-- **📚 Kurzus kezdőlap**: [AZD kezdőknek](../../README.md)
-- **📖 Jelenlegi fejezet**: 2. fejezet - AI-First fejlesztés
+**Fejezetnavigáció:**
+- **📚 A tanfolyam kezdőlapja**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 2. fejezet – AI-központú fejlesztés
 - **⬅️ Előző fejezet**: [1. fejezet: Az első projekted](../chapter-01-foundation/first-project.md)
-- **➡️ Következő**: [AI modell telepítés](ai-model-deployment.md)
+- **➡️ Következő**: [AI-ügynökök](agents.md)
 - **🚀 Következő fejezet**: [3. fejezet: Konfiguráció](../chapter-03-configuration/configuration.md)
 
 ## Áttekintés
 
-Ez az útmutató bemutatja, hogyan integráljuk a Microsoft Foundry szolgáltatásokat az Azure Developer CLI-vel (AZD) az AI alkalmazások gördülékeny telepítéséhez. A Microsoft Foundry átfogó platformot nyújt AI alkalmazások építéséhez, telepítéséhez és kezeléséhez, míg az AZD leegyszerűsíti az infrastruktúra és a telepítés folyamatát.
+Ez az útmutató bemutatja, hogyan integrálhatók a Microsoft Foundry szolgáltatásai az Azure Developer CLI-vel (AZD) az AI-alkalmazások egyszerűsített üzembe helyezéséhez. A Microsoft Foundry átfogó platformot biztosít az AI-alkalmazások létrehozásához, üzembe helyezéséhez és kezeléséhez, míg az AZD leegyszerűsíti az infrastruktúra és az üzembe helyezés folyamatát.
 
 ## Mi az a Microsoft Foundry?
 
-A Microsoft Foundry a Microsoft egységes AI fejlesztő platformja, amely magában foglalja:
+A Microsoft Foundry a Microsoft egységes AI-fejlesztési platformja, amely a következőket foglalja magában:
 
-- **Modell katalógus**: Hozzáférés a legkorszerűbb AI modellekhez
-- **Prompt Flow**: Vizualis tervező AI munkafolyamatokhoz
-- **Microsoft Foundry portál**: Integrált fejlesztői környezet AI alkalmazásokhoz
-- **Telepítési lehetőségek**: Többféle hosztolási és skálázási opció
-- **Biztonság és felelősség**: Beépített felelős AI funkciók
+- **Modellkatalógus**: Hozzáférés a legkorszerűbb AI-modellekhez
+- **Prompt Flow**: Vizuális tervező AI-munkafolyamatokhoz
+- **Microsoft Foundry Portal**: Integrált fejlesztőkörnyezet AI-alkalmazásokhoz
+- **Üzembehelyezési lehetőségek**: Többféle üzemeltetési és skálázási lehetőség
+- **Biztonság és védelem**: Beépített felelős AI-funkciók
 
-## AZD + Microsoft Foundry: Jobban együtt
+## AZD + Microsoft Foundry: együtt még jobb
 
-| Funkció | Microsoft Foundry | AZD integráció előnye |
+| Funkció | Microsoft Foundry | Az AZD-integráció előnye |
 |---------|-----------------|------------------------|
-| **Modell telepítés** | Kézi portál telepítés | Automatikus, ismételhető telepítések |
-| **Infrastruktúra** | Kattintásos provisioning | Infrastruktúra kód formájában (Bicep) |
-| **Környezeti menedzsment** | Egyetlen környezet fókusz | Többkörnyezetes (fejlesztés/staging/éles) |
-| **CI/CD integráció** | Korlátozott | Natív GitHub Actions támogatás |
-| **Költség menedzsment** | Alapvető monitorozás | Környezet-specifikus költségoptimalizáció |
+| **Modell üzembe helyezése** | Manuális üzembe helyezés a portálon | Automatizált, megismételhető üzembe helyezések |
+| **Infrastruktúra** | Projekt- és erőforrás-konfiguráció | Kiindulás innen: `azure.yaml`; szükség esetén Bicep- vagy Terraform-fájlokra válthat |
+| **Környezetkezelés** | Egyetlen környezetre összpontosít | Többkörnyezetes (fejlesztői/tesztelési/éles) |
+| **CI/CD-integráció** | Üzembehelyezési és értékelési szolgáltatások | A konfiguráció újrafelhasználása a GitHub Actionsben vagy az Azure DevOpsban |
+| **Költségkezelés** | Alapszintű monitorozás | Környezetenkénti költségoptimalizálás |
 
 ## Előfeltételek
 
-- Azure előfizetés megfelelő jogosultságokkal
-- Azure Developer CLI telepítve
-- Hozzáférés a Microsoft Foundry Modellek szolgáltatásaihoz
-- Alapvető ismeretek a Microsoft Foundry-val kapcsolatban
+- Megfelelő jogosultságokkal rendelkező Azure-előfizetés
+- Az Azure Developer CLI 1.37.0-s vagy újabb verziója a Foundry GA-munkafolyamatához
+- Hozzáférés a Microsoft Foundry Models szolgáltatásokhoz
+- Alapszintű jártasság a Microsoft Foundry használatában
 
-> **Jelenlegi AZD verzió:** Ezeket a példákat a `azd` `1.27.1` verzióval ellenőriztük. Az AI ügynök munkafolyamathoz az aktuális előzetes bővítmény verziót használd, és telepítés előtt ellenőrizd a verziódat.
+> **Foundry GA-frissítés (2026-11-09):** A `microsoft.foundry` bővítménycsomag elérte az 1.0-s verziót, és általánosan elérhetővé vált ekkor: [2026. november 5.](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Az alábbi útmutató ezt a bejelentést és a hivatkozott Microsoft Learn rövid útmutatót követi. Ez dokumentáció-ellenőrzés, nem éles üzembehelyezési teszt. Az opcionális előzetes verziójú funkciók és a külön kiadott bővítmények megőrzik saját kiadási állapotukat.
+
+**Tanulási eredmények:** Telepítsd a GA-csomagot, tekintsd át egy ügynök `azure.yaml`-ját, hasonlítsd össze a helyi és az üzembe helyezett válaszokat, és magyarázd el az értékelés, a CI/CD és a takarítás határait. Az ügynök üzembe helyezésének lépésenkénti bemutatásáért lásd a [üzemeltetett ügynökről szóló útmutatót](#hosted-agent-walkthrough-ga). Az alábbi erőforrás-részletek más integrációs mintákat mutatnak be.
 
 ## Alapvető integrációs minták
 
-### Minta 1: Microsoft Foundry Modellek Integrációja
+**A példák hatóköre:** Az alábbi Bicep-kód szemléltető erőforrás-részleteket tartalmaz, nem teljes, üzembe helyezhető sablont. A befoglaló sablonnak definiálnia kell a neveket, a `location`hivatkozott erőforrásokat, identitásokat, kimeneteket és az alkalmazás üzemeltetését. Kiindulásként használj egy hivatkozott mintát, amely futtatható. A Bash-példákhoz az Azure CLI-hitelesítés külön szükséges az `azd auth login`.
 
-**Használati eset**: Chat alkalmazások telepítése Microsoft Foundry Modellek modellekkel
+### 1. minta: Microsoft Foundry Models-integráció
+
+**Felhasználási eset**: Csevegőalkalmazások üzembe helyezése Microsoft Foundry-beli Azure OpenAI-modellekkel
 
 ```yaml
 # azure.yaml
@@ -54,8 +58,7 @@ services:
     project: ./api
     host: containerapp
     env:
-      - AZURE_OPENAI_ENDPOINT
-      - AZURE_OPENAI_API_KEY
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
 **Infrastruktúra (main.bicep):**
@@ -70,7 +73,7 @@ resource openAIAccount 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
   properties: {
     customSubDomainName: openAIAccountName
-    disableLocalAuth: false
+    disableLocalAuth: true
   }
 }
 
@@ -82,19 +85,21 @@ resource gptDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 30
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 30 // 30,000 TPM for this text-model deployment type
   }
 }
 ```
 
-### Minta 2: AI Keresés + RAG Integráció
+A hívónak csatolt felügyelt identitásra és `Cognitive Services OpenAI User` fiókszintű jogosultságra van szüksége; a kulcsok letiltása nem biztosít hozzáférést. Üzembe helyezés előtt ellenőrizd a régió/modell/és SKU-elérhetőségét, valamint a kvótát.
 
-**Használati eset**: Lekérdezés-alapú generálás (RAG) alkalmazások telepítése
+### 2. minta: AI Search + RAG-integráció
+
+**Felhasználási eset**: Visszakereséssel bővített generálási ((RAG)) alkalmazások üzembe helyezése
 
 ```bicep
 // Azure AI Search
@@ -111,20 +116,13 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   }
 }
 
-// Connect Search with OpenAI
-resource searchConnection 'Microsoft.Search/searchServices/dataConnections@2023-11-01' = {
-  parent: searchService
-  name: 'openai-connection'
-  properties: {
-    targetResourceId: openAIAccount.id
-    authenticationMethod: 'managedIdentity'
-  }
-}
 ```
 
-### Minta 3: Dokumentumintelligencia integráció
+Nincs ehhez az integrációhoz tartozó `Microsoft.Search/searchServices/dataConnections` ARM-erőforrás. A Search-adatsík támogatott API-jaival konfigurálj Search-indexet, adatforrást, indexelőt/és készletet vagy vektorizálót. Ha a Search beágyazási modellt hív meg, engedélyezd a felügyelt identitását, rendeld hozzá a megfelelő modell-szerepkört, és konfiguráld a beágyazási készletet/vagy vektorizálót. Lásd: [integrált vektorizálás](https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization).
 
-**Használati eset**: Dokumentumfeldolgozási és elemzési munkafolyamatok
+### 3. minta: Document Intelligence-integráció
+
+**Felhasználási eset**: Dokumentumfeldolgozási és -elemzési munkafolyamatok
 
 ```bicep
 // Document Intelligence service
@@ -159,31 +157,35 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 
 ### Környezeti változók beállítása
 
-**Éles konfiguráció:**
+A dokumentált AZD-beállításokon, például a(z) `AZURE_LOCATION`beállításon kívül ezek **egyéni sablonbemeneti nevek**. Csak akkor van hatásuk, ha a sablon/alkalmazásparamétereken és üzemeltetőkörnyezeti leképezéseken keresztül használja fel őket. A(z) `azure-search-openai-demo`esetében használd a tényleges neveket, például a(z) `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY` és a(z) `AZURE_SEARCH_SERVICE_SKU` neveket. A modellkapacitás nem a fiók SKU-ja.
+
+**Éles környezet konfigurációja:**
 ```bash
-# Alapvető MI szolgáltatások
+# Core AI services
 azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
 azd env set AZURE_SEARCH_ENDPOINT "https://your-search.search.windows.net"
 azd env set AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT "https://your-formrec.cognitiveservices.azure.com/"
 
-# Modell konfigurációk
+# Model configurations
 azd env set AZURE_OPENAI_MODEL "gpt-4.1-mini"
 azd env set AZURE_OPENAI_EMBEDDING_MODEL "text-embedding-3-large"
 
-# Teljesítmény beállítások
+# Performance settings
 azd env set AZURE_OPENAI_CAPACITY 30
 azd env set AZURE_SEARCH_SKU "standard"
 ```
 
-**Fejlesztői konfiguráció:**
+**Fejlesztői környezet konfigurációja:**
 ```bash
-# Költséghatékony beállítások fejlesztéshez
+# Cost-optimized settings for development
 azd env set AZURE_OPENAI_CAPACITY 10
 azd env set AZURE_SEARCH_SKU "basic"
-azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # Ingyenes szint
+azd env set AZURE_DOCUMENT_INTELLIGENCE_SKU "F0"  # Free tier
 ```
 
-### Biztonságos konfiguráció Key Vault-tal
+### Biztonságos konfiguráció Key Vaulttal
+
+Részesítsd előnyben az Entra ID-t, és tiltsd le a helyi kulcsalapú hitelesítést. Az alábbi megoldás csak egy **elavult kulcsalapú hitelesítési alternatíva** olyan alkalmazásokhoz, amelyeknek kulcsokra van szükségük: ehhez engedélyezni kell a kulcsalapú hitelesítést a fiókon, csatolni kell az alkalmazás identitását az üzemeltetőhöz, és működnie kell a Key Vault-hozzáférésnek/és a hálózatkezelésnek. Ne kombináld a kulcsok lekérését a(z) `disableLocalAuth: true` beállítással, arra számítva, hogy a kulcsalapú hívások működni fognak.
 
 ```bicep
 // Key Vault for secrets
@@ -192,6 +194,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   location: location
   properties: {
     tenantId: tenant().tenantId
+    enableRbacAuthorization: false // This fragment deliberately uses access policies
     sku: {
       family: 'A'
       name: 'standard'
@@ -218,71 +221,157 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
 }
 ```
 
-## Telepítési munkafolyamatok
+## Üzembehelyezési munkafolyamatok
 
-### AZD bővítmények Foundry-hoz
+### AZD-bővítmények a Foundryhoz
 
-Az AZD bővítményeket kínál, amelyek AI-specifikus képességeket adnak hozzá a Microsoft Foundry szolgáltatások kezeléséhez:
+A GA-munkafolyamathoz telepítsd a `microsoft.foundry` csomagot a központi bővítmények egyenkénti összeválogatása helyett:
 
 ```bash
-# Telepítse a Foundry ügynökök bővítményt
-azd extension install azure.ai.agents
+# Check the core CLI, then sign in and install the GA bundle
+azd version
+azd auth login
+azd ext install microsoft.foundry
 
-# Telepítse a finomhangolás bővítményt
-azd extension install azure.ai.finetune
-
-# Telepítse az egyedi modellek bővítményt
-azd extension install azure.ai.models
-
-# Telepítse a telepített bővítmények listáját
-azd extension list --installed
-
-# Vizsgálja meg az aktuálisan telepített ügynök bővítmény verzióját
-azd extension show azure.ai.agents
+# Verify installation and update the bundle when needed
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-Az AI bővítmények még gyorsan fejlődnek az előzetes verzióban. Ha egy parancs nem a leírtak szerint viselkedik, frissítsd a megfelelő bővítményt, mielőtt a projektet hibakeresnéd.
+A csomag telepíti az agents, connections, inspector, projects, routines, skills és toolboxes bővítményeket. Nem ad hozzá `microsoft.foundry` parancscsoportot. Az értékeléseket, adatkészleteket, finomhangolást és egyéni modelleket szükség esetén külön kell telepíteni. Lásd a(z) [bővítménycsomagolási hivatkozást](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions).
 
-### Ügynök-első telepítés `azd ai`-val
+### Üzemeltetett ügynök bemutatója (GA)
 
-Ha van ügynök manifest fájlod, használd az `azd ai agent init` parancsot, hogy Foundry Ügynök Szolgáltatáshoz kapcsolódó projektet állíts elő:
+Egy **üzemeltetett ügynök** az ügynökkódot a Foundry által kezelt számítási erőforráson futtatja. Ez a gyakorlat az upstream, alapszintű Python Agent Framework Responses API-mintát használja, nem a más leckékben szereplő klasszikus Agent Service SDK-részleteket.
 
-```bash
-# Inicializálás egy ügynök-manifesztből
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+#### 1. Előkészítés és inicializálás
 
-# Telepítés az Azure-ra
-azd up
+Használj egy üres könyvtárat a kurzus munkapéldányán kívül. Telepítsd a Python 3.13-as vagy újabb verzióját, valamint egy aktuális [uv-kiadást](https://docs.astral.sh/uv/getting-started/installation/). Az önálló uv-telepítések használhatják a(z) `uv self update`parancsot. Ellenőrizd [az üzemeltetett ügynökök használatához szükséges jogosultságokat](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions), a modell elérhetőségét és a kvótát az előfizetésedben és a régiódban az erőforrások létrehozása előtt. Az Azure-erőforrások és a helyi modellhívások költségekkel járnak.
+
+Végezd el a fenti `azd auth login` és csomagtelepítést. A helyi mintakód a következőt használja: `DefaultAzureCredential`; Azure CLI-hitelesítő adatok használatakor jelentkezz be a(z) `az login` használatával, ugyanazzal a fiókkal és bérlővel, mint az AZD-ben. Az AZD-be történő bejelentkezés önmagában nem jelent bejelentkezést az Azure CLI-be.
+
+Futtasd ezt az egysoros parancsot Bashben vagy PowerShellben:
+
+```text
+azd ai agent init --template https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml --deploy-mode code --src .
 ```
 
-A legfrissebb `azure.ai.agents` előzetes kiadások sablon-alapú inicializálást is támogatnak az `azd ai agent init` számára. Ha újabb ügynök mintákat követsz, ellenőrizd a bővítmény súgóját a telepített verziód elérhető kapcsolóiért.
+Válassz egy új vagy meglévő Foundry-projektet, valamint a kívánt előfizetést és régiót. Egy modellüzembehelyezés újrafelhasználásához add hozzá a(z) `--model-deployment <existing-deployment-name>` részt az inicializáló parancshoz **a futtatása előtt**, és válaszd ki a meglévő projektet. A további parancsokat abból a könyvtárból futtasd, amely a létrehozott `azure.yaml` fájlt tartalmazza.
 
-Lásd a [AZD AI CLI parancsokat](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) a teljes parancs referencia és kapcsolókért.
+#### 2. Az üzembehelyezési definíció áttekintése
 
-### Egyparancsos telepítés
+Nyisd meg a(z) `azure.yaml` fájlt, és keresd meg ezeket a beállításokat az [upstream mintában](https://github.com/microsoft-foundry/foundry-samples/blob/main/samples/python/hosted-agents/agent-framework/responses/01-basic/azure.yaml):
+
+| Beállítás | Ellenőrizendő |
+|---------|---------------|
+| `host: azure.ai.project` és `deployments` | A kívánt Foundry-projekt és modell neve, verziója, üzembehelyezési SKU-ja és kapacitása |
+| `host: azure.ai.agent` és `project` | Üzemeltetett ügynök, valamint a forráskódját tartalmazó könyvtár |
+| `codeConfiguration` | Python-futtatókörnyezet és belépési pont; az áttekintett minta a következőt használja: `python_3_13` és `main.py` |
+| `uses` | Függőség a Foundry projekt szolgáltatásától |
+| `container.resources` | CPU- és memória-hozzárendelés, annak ellenére, hogy a kód távolról épül fel |
+| `env` | Modellüzembehelyezési leképezés és a(z) `PYTHONNOUSERSITE: "1"` beállítás a felhasználói webhelycsomagok betöltésének letiltásához |
+| `infra.provider` | `microsoft.foundry`, amely létrehozza a szükséges infrastruktúrát |
+
+Véglegesítsd együtt az áttekintett `azure.yaml` fájlt és az ügynökkódot. A kezdéshez nem szükséges kézzel írt infrastruktúra; ha szerkeszthető kiépítési fájlokra van szükséged, kövesd az [infrastruktúra kinyerésére vonatkozó útmutatót](https://learn.microsoft.com/azure/foundry/agents/concepts/cli-infrastructure) Bicep- vagy Terraform-fájlokhoz, és folytasd a(z) `azd provision`használatával. Ne véglegesíts hitelesítő adatokat vagy `.azure/` környezeti állapotot.
+
+#### 3. Erőforrások kiépítése és helyi tesztelés
 
 ```bash
-# Mindent egy parancssal telepíts
+azd provision
+azd ai agent run
+```
+
+Az erőforrások kiépítése létrehozhat hiányzó modellüzembehelyezéseket **akkor is, ha egy meglévő projektet használsz újra**. Tekintsd át a modellparancsokat, és válassz egy elérhető online üzembehelyezési típust, például a Global Standardet vagy a Data Zone Standardet; a kvóta és a regionális támogatás változó.
+
+A helyi futtatás előkészíti a függőségeket, majd megnyitja az **Agent Inspectort**, , ahol megtekintheted a kéréseket, válaszokat és az eszközök/modelltevékenységét. Hagyd futni, és nyiss egy második terminált ugyanabban a projektkönyvtárban:
+
+```bash
+azd ai agent invoke --local "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+**Ellenőrzési pont:** Ellenőrizd, hogy releváns választ kapsz-e, és meg tudod-e tekinteni a kapcsolódó helyi tevékenységet. A helyi futtatás továbbra is az Azure-modellüzembehelyezést hívja meg; ez nem offline vagy ingyenes teszt. Használj szintetikus utasításokat, és kerüld a titkok vagy érzékeny adatok megjelenítését az Inspector kimenetében.
+
+#### 4. Üzembe helyezés és összehasonlítás
+
+Ha befejezted, állítsd le a helyi futtatást a Ctrl+C billentyűkombinációval. Távoli meghívás előtt konfiguráld vagy ellenőrizd a projekt [Application Insights-kapcsolatát és a nyomkövetések olvasásához szükséges hozzáférést](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources#connect-application-insights-for-agent-tracing).
+
+```bash
+azd deploy
+azd ai agent invoke "Explain one benefit of keeping agent deployment settings with application code."
+```
+
+Kódtelepítési módban az AZD feltölti a forráskódot egy távoli Foundry-buildhez; ehhez az útvonalhoz nem szükséges helyi tárolóképet készíteni. Az üzembehelyezési kimenet játszótérre és végpontra mutató hivatkozásokat biztosít. Ellenőrizd az üzembe helyezett ügynök válaszát és a felhőbeli nyomkövetését; a helyi Inspector-események önmagukban nem bizonyítják, hogy a felhőbeli nyomkövetés működik.
+
+A későbbi módosításokhoz tekintsd át a támogatott, üzemeltetett ügynökkonfigurációt a(z) `azd deploy --preview`segítségével. A naplók streameléséhez használd a(z) `azd ai agent monitor --follow`eszközt, a beállítási és hozzáférési problémák diagnosztizálásához pedig a(z) `azd ai agent doctor`eszközt. Az üzembehelyezési előnézet nem helyettesíti a teljes körű infrastruktúra- és biztonsági felülvizsgálatot.
+
+#### 5. Megismételhető minőségellenőrzés hozzáadása
+
+Telepítsd a külön kiadott értékelési bővítményt, majd hozz létre piszkozat teszteszközöket:
+
+```bash
+azd ext install azure.ai.evaluations
+azd ai eval generate
+```
+
+Írd le az ügynök kívánt viselkedését, és válaszd ki a(z) **Adatkészlet és értékelő**, lehetőséget, majd **kapcsold be a(z)**. lehetőséget. Tekintsd át és szerkeszd a létrehozott eseteket és az értékelési rubrikát, beleértve egy nem támogatott kérdésre vonatkozó esetet, mielőtt konfigurálod az értékelést:
+
+```bash
+azd ai eval init --name quality
+```
+
+Válaszd ki az áttekintett adatkészletet és rubrikát, és erősítsd meg a bíráló modell üzembe helyezését. Vizsgáld meg a(z) `evals/azure.eval.yaml` fájlt és az értékelési szolgáltatásra vonatkozó hivatkozását a(z) `azure.yaml`fájlban, majd regisztráld az eszközöket, és futtasd a következőt:
+
+```bash
+azd up
+azd ai eval run start --eval quality
+```
+
+Vizsgáld meg a pontszámokat, valamint a sikertelen vagy hibás eseteket; a befejezett értékelés nem jelent automatikusan megfelelő minőséget. A generálás és a pontozás szintén modellköltségekkel jár. Véglegesítsd a nem titkos konfigurációt, az adatkészleteket és az értékelési rubrikákat, hogy a csapattagok összehasonlíthassák a változásokat. `azd ai agent optimize` újra felhasználhat egy kompatibilis értékelést alapként, de a jelölteket tekintsd át, mielőtt kifejezetten üzembe helyeznél egyet. Lásd a(z) [minőségi kapukról és migrációról szóló útmutatót](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) régebbi projektekhez és CI-hez.
+
+#### 6. A munkafolyamat újrafelhasználása CI/CD-ben
+
+Sikeres `azd up`futtatás után futtasd a(z) `azd pipeline config` parancsot, és tekintsd át a létrehozott GitHub Actions- vagy Azure DevOps-munkafolyamatot. Telepítsd a(z) `microsoft.foundry` bővítményt a futtatóra, továbbá a(z) `azure.ai.evaluations` bővítményt is, ha értékeléseket futtatsz. Őrizd meg a generált checkout-, bejelentkezési és környezeti beállításokat; önmagában a telepítés nem hitelesíti a folyamatot.
+
+Minden szakaszhoz használj külön AZD-környezetet, add meg a folyamat identitásának a szükséges erőforrás- és Foundry-jogosultságokat, a hitelesítő adatokat pedig tárold a folyamat titkai között, vagy használj összevont identitást. Véglegesítsd az értékelési eszközöket, és ellenőrizd, hogy az identitás hozzáfér-e a hivatkozott adatkészletekhez/és értékelőkhöz. Lásd a(z) [kurzus folyamatára vonatkozó példát](../chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration) és a(z) [Foundry CI/CD-útmutatót](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli).
+
+#### 7. Körültekintő takarítás
+
+Egy **az ebben a környezetben létrehozott új projekt**, esetében tekintsd át a(z) `azd down` által felsorolt erőforrásokat a megerősítés előtt: törli az erőforráscsoportot és annak teljes tartalmát.
+
+Egy **újrafelhasznált projekt**, `azd down` esetén az AZD a helyén hagyja a projektet, az üzemeltetett ügynököt és a többi erőforrást. Csak a tulajdonodban lévő, nem kívánt erőforrásokat távolítsd el a(z) [rövid útmutató takarítási útmutatóját](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources)követve; egyetlen gyakorlat takarítása érdekében ne törölj megosztott erőforráscsoportot.
+
+**A feladat elvégzésének ellenőrzése:** Magyarázd el, mely beállítások szabályozzák a helyi és a felhőbeli működést, mutasd be a helyi és az üzembe helyezett válaszokat, tekints át egy értékelési eredményt, és azonosítsd, mely erőforrások maradnak meg a takarítás után.
+
+### Választható: váz létrehozása a Microsoft Foundry Skillel
+
+Telepítsd a(z) [Microsoft Foundry Skillt](https://learn.microsoft.com/azure/foundry/how-to/develop/use-microsoft-foundry-skill) a kódolóügynök-gazdagéphez, majd nyiss meg egy külön, üres mappát. Kérd meg, hogy hozza létre az alapszintű Python Agent Framework Responses API-mintát kódtelepítési módban, magyarázza el a létrehozott `azure.yaml`részt, és javasolja az előfizetést, a régiót, a projektet és a modell üzembe helyezését. Kérj jóváhagyást **az Azure-erőforrások létrehozása előtt**, , kérj helyi tesztet, és állítsd le a folyamatot az üzembe helyezés előtt. Tekintsd át a kimenetét, és csak akkor folytasd a fenti üzembehelyezési lépésekkel, ha készen állsz.
+
+Meglévő projektek esetén, `--template`/`-t` lecseréli az elavult `--manifest`/`-m` írásmódot; a jelző módosítása nem migrálja a régi manifesteket vagy a beágyazott ügynökkonfigurációt. Lásd az [AI CLI-referenciát](../chapter-08-production/production-ai-practices.md#initializing-agent-projects-with-azd-ai-agent-init).
+
+### Üzembe helyezés egyetlen paranccsal
+
+```bash
+# Deploy everything with one command
 azd up
 
-# Vagy telepíts lépésenként
-azd provision  # Csak infrastruktúra
-azd deploy     # Csak alkalmazás
+# Or deploy incrementally
+azd provision  # Infrastructure only
+azd deploy     # Application only
 
-# Hosszú ideig futó AI alkalmazástelepítésekhez az azd 1.23.11+ verzióban
+# For long-running AI app deployments in azd 1.23.11+
 azd deploy --timeout 1800
 ```
 
-### Környezet-specifikus telepítések
+### Környezetspecifikus üzembe helyezések
 
 ```bash
-# Fejlesztői környezet
+# Development environment
 azd env new development
 azd env set AZURE_LOCATION eastus
 azd env set ENVIRONMENT_TYPE dev
 azd up
 
-# Éles környezet
+# Production environment
 azd env new production
 azd env set AZURE_LOCATION westus2
 azd env set ENVIRONMENT_TYPE prod
@@ -292,7 +381,7 @@ azd up
 
 ## Monitorozás és megfigyelhetőség
 
-### Application Insights integráció
+### Application Insights-integráció
 
 ```bicep
 // Application Insights for AI application monitoring
@@ -307,34 +396,30 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 }
 
 // Custom metrics for AI operations
-resource customMetrics 'Microsoft.Insights/components/analyticsItems@2015-05-01' = {
-  parent: applicationInsights
-  name: 'AI-Metrics'
-  properties: {
-    name: 'AI Operations Metrics'
-    content: '''
-      requests
-      | where name contains "openai"
-      | summarize 
-          RequestCount = count(),
-          AvgDuration = avg(duration),
-          SuccessRate = countif(success == true) * 100.0 / count()
-      by bin(timestamp, 5m)
-    '''
-  }
-}
 ```
 
-### Költségfigyelés
+Ez egy Insights-erőforrást hoz létre, nem telemetriainstrumentálást. Miután az alkalmazás kimenő modellhívásokhoz tartozó spaneket bocsát ki, futtassa ezt a szemléltető lekérdezést az Application Insights Logs szolgáltatásban (a szűrőt igazítsa a tényleges spannevekhez):
+
+```kusto
+dependencies
+| where target contains "openai"
+| summarize RequestCount = count(), AvgDuration = avg(duration),
+    SuccessRate = countif(success == true) * 100.0 / count()
+  by bin(timestamp, 5m)
+```
+
+### Költségmonitorozás
 
 ```bicep
+// Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
+param budgetStartDate string
+
 // Budget alert for AI services
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-services-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 500
@@ -353,9 +438,11 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-## 🔐 Biztonsági legjobb gyakorlatok
+Valós címzettet használjon, és ellenőrizze a számlázási hatókörre vonatkozó engedélyeket. A költségkeret riasztásokat küld; nem korlátozza a költést.
 
-### Kezelt identitás konfiguráció
+## 🔐 Biztonsági ajánlott eljárások
+
+### Felügyelt identitás konfigurálása
 
 ```bicep
 // Managed identity for the web application
@@ -377,6 +464,8 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 ```
 
 ### Hálózati biztonság
+
+Ehhez a végponttöredékhez privát DNS-zónára is szükség van/csoportra, VNet-hivatkozásokra, az alkalmazás VNet-kapcsolatára és kifejezett nyilvános hozzáférési szabályzatra. Egy privát végpont létrehozása önmagában nem tiltja le a nyilvános hozzáférést.
 
 ```bicep
 // Private endpoints for AI services
@@ -400,7 +489,7 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
-## Teljesítmény optimalizálás
+## Teljesítményoptimalizálás
 
 ### Gyorsítótárazási stratégiák
 
@@ -411,12 +500,12 @@ services:
     project: ./api
     host: containerapp
     env:
-      - REDIS_CONNECTION_STRING
-      - CACHE_TTL=3600
+      REDIS_CONNECTION_STRING: ${REDIS_CONNECTION_STRING}
+      CACHE_TTL: "3600"
 ```
 
 ```bicep
-// Redis cache for AI responses
+// Existing Azure Cache for Redis example; use Azure Managed Redis for new designs.
 resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
   name: redisCacheName
   location: location
@@ -432,7 +521,11 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 }
 ```
 
-### Autómatikusskálázás konfiguráció
+Azure Cache for Redis Basic/Standard/A Premium kivezetés alatt áll [kivezetési ütemterven van](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq); új üzembe helyezésekhez használja az Azure Managed Redis szolgáltatást, és kövesse annak aktuális sablonjában szereplő/hitelesítési útmutatást. A gyorsítótárazott AI-válaszokat jogosultság, modell/utasítások és adatverzió szerint különítse el, és állítson be lejáratot; soha ne osszon meg privát válaszokat kizárólag a lekérdezés szövege alapján.
+
+### Automatikus skálázás konfigurálása
+
+**Részleges erőforrás:** egyesítse ezeket a skálázási/bejövő forgalmi beállításokat egy teljes Container App-alkalmazásba, amely felügyelt környezettel, konténerképpel és erőforráskorlátokkal rendelkezik. A replikák számának növelése nem növeli a modellkvótát.
 
 ```bicep
 // Container App with auto-scaling
@@ -466,245 +559,236 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-## Gyakori problémák hibaelhárítása
+## Gyakori problémák elhárítása
 
-### Probléma 1: OpenAI kvóta túllépés
+### 1. probléma: az OpenAI-kvóta túllépése
 
 **Tünetek:**
-- A telepítés kvóta hibákkal megszakad
-- 429-es hibák az alkalmazás naplókban
+- Az üzembe helyezés kvótahibák miatt meghiúsul
+- 429-es hibák az alkalmazásnaplókban
 
 **Megoldások:**
 ```bash
-# Ellenőrizze az aktuális kvótahasználatot
+# Check current quota usage
 az cognitiveservices usage list --location eastus
 
-# Próbáljon ki másik régiót
+# Try a different region in a NEW disposable environment, not by moving resources
+azd env new quota-region-test
 azd env set AZURE_LOCATION westus2
 azd up
 
-# Ideiglenesen csökkentse a kapacitást
+# Alternative: select the ORIGINAL environment before reducing its capacity
+# azd env select <original-environment>
 azd env set AZURE_OPENAI_CAPACITY 10
-azd deploy
+azd provision
 ```
 
-### Probléma 2: Hitelesítési hibák
+A fenti kapacitásváltozó csak olyan egyéni sablonra vonatkozik, amely fel van készítve a használatára. A RAG-mintához használja a `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`értéket. Ne módosítsa a `AZURE_LOCATION` beállítást a meglévő erőforrások helyben történő áthelyezéséhez; új régióhoz hozzon létre külön környezetet, és tervezze meg az áttelepítést és az erőforrások/eltávolítását.
+
+### 2. probléma: hitelesítési hibák
 
 **Tünetek:**
-- 401/403 hibák AI szolgáltatások hívásakor
-- "Hozzáférés megtagadva" üzenetek
+- 401/403-as hibák az AI-szolgáltatások hívásakor
+- „Hozzáférés megtagadva” üzenetek
 
 **Megoldások:**
 ```bash
-# Ellenőrizze a szerepkör-hozzárendeléseket
+# Verify role assignments
 az role assignment list --scope /subscriptions/YOUR_SUB/resourceGroups/YOUR_RG
 
-# Ellenőrizze a kezelt identitás konfigurációját
-az webapp identity show --name YOUR_APP --resource-group YOUR_RG
+# Check managed identity configuration
+az containerapp identity show --name YOUR_APP --resource-group YOUR_RG
 
-# Érvényesítse a Key Vault hozzáférést
-az keyvault secret show --vault-name YOUR_KV --name openai-api-key
+# Validate Key Vault access
+az keyvault secret show --vault-name YOUR_KV --name openai-api-key --query id -o tsv
 ```
 
-### Probléma 3: Modell telepítési problémák
+### 3. probléma: modellüzembe helyezési problémák
 
 **Tünetek:**
-- Modellek nem elérhetők a telepítésben
-- Egyes modell verziók hibáznak
+- Az üzembe helyezésben nem érhetők el modellek
+- Egyes modellverziók hibát jeleznek
 
 **Megoldások:**
 ```bash
-# A régió szerinti elérhető modellek listázása
+# List available models by region
 az cognitiveservices model list --location eastus
 
-# Modell verzió frissítése a bicep sablonban
-# Ellenőrizze a modell kapacitáskövetelményeit
+# Update model version in bicep template
+# Check model capacity requirements
 ```
 
-## Példa sablonok
+## Példasablonok
 
-### RAG csevegőalkalmazás (Python)
+Ezek alternatívák, nem egymást követő parancsok. Mindegyiket külön, üres könyvtárban indítsa el. A kifejezett `.` célútvonal gondoskodik arról, hogy az inicializálás az aktuális könyvtárban történjen; enélkül az AZD aktuális verziója létrehozhat egy sablon nevét viselő alkönyvtárat anélkül, hogy módosítaná a shell munkakönyvtárát.
 
-**Tárhely**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
+### RAG-csevegőalkalmazás (Python)
+
+**Adattár**: [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo)
 
 **Szolgáltatások**: Azure OpenAI + Azure AI Search + Azure Container Apps + Azure Blob Storage
 
-**Leírás**: A legnépszerűbb Azure AI példa — egy éles RAG csevegőalkalmazás, amely lehetővé teszi, hogy kérdéseket tegyél fel a saját dokumentumaidról. GPT-4.1-mini a csevegéshez, text-embedding-3-large az embeddingekhez, és Azure AI Search a kereséshez. Támogatja multimodális dokumentumokat, beszéd be- és kimenetet, Microsoft Entra hitelesítést és Application Insights nyomkövetést.
+**Leírás**: RAG-csevegési referenciaváltozat, amellyel Azure AI Search-alapú visszakereséssel lehet kérdéseket feltenni a dokumentumokról. Használat előtt tekintse át az aktuális minta által támogatott modelleket, opcionális funkciókat, költségútmutatót és éles környezetre való felkészítést; egy minta üzembe helyezése önmagában nem tesz egy alkalmazást éles használatra alkalmassá.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 azd up
 ```
 
-### RAG csevegőalkalmazás (.NET)
+### RAG-csevegőalkalmazás (.NET)
 
-**Tárhely**: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
+**Adattár**: [azure-search-openai-demo-csharp](https://github.com/Azure-Samples/azure-search-openai-demo-csharp)
 
 **Szolgáltatások**: Azure OpenAI + Azure AI Search + Azure Container Apps + Semantic Kernel
 
-**Leírás**: A Python RAG csevegőmintájának .NET/C# megfelelője. ASP.NET Core Minimal API és Blazor WebAssembly frontenddel építve. Tartalmaz hangcsevegést, GPT-4o-mini látássupportot, és egy .NET MAUI Blazor Hybrid asztali/mobil kliens társprogramot.
+**Leírás**: A .NET/C# megfelelője a Python-alapú RAG-csevegési mintának. ASP.NET Core Minimal API-val és Blazor WebAssembly felülettel készült. Hangalapú csevegést, GPT-4o-mini vision-támogatást és egy kiegészítő .NET MAUI Blazor Hybrid asztali/és mobilklienst is tartalmaz.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template azure-search-openai-demo-csharp
+azd init --template azure-search-openai-demo-csharp .
 azd up
 ```
 
-### RAG csevegőalkalmazás (Java)
+### RAG-csevegőalkalmazás (Java)
 
-**Tárhely**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
+**Adattár**: [azure-search-openai-demo-java](https://github.com/Azure-Samples/azure-search-openai-demo-java)
 
 **Szolgáltatások**: Azure OpenAI + Azure AI Search + Azure Container Apps / AKS + Langchain4J + Azure Cosmos DB
 
-**Leírás**: A RAG csevegő minta Java verziója, AI koordinációhoz Langchain4J-t használva. Támogatja a mikroszolgáltatás alapú eseményvezérelt architektúrát, több keresési stratégiát (szöveg, vektor, hibrid), dokumentumfeltöltést Azure Document Intelligence-n keresztül, és telepíthető Azure Container Apps-re vagy Azure Kubernetes Service-re.
+**Leírás**: A RAG-csevegési minta Java-változata, amely a Langchain4J-t használja az AI-folyamatok vezérléséhez. Támogatja a mikroszolgáltatások eseményvezérelt architektúráját és a különböző keresési stratégiákat (szöveges, vektoros, hibrid); dokumentumfeltöltés Azure Document Intelligence használatával; valamint az Azure Container Apps vagy az Azure Kubernetes Service szolgáltatásba történő üzembe helyezést.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template azure-search-openai-demo-java
+azd init --template azure-search-openai-demo-java .
 azd up
 ```
 
-### Enterprise Retail Copilot a Microsoft Foundry-val
+### Vállalati kiskereskedelmi Copilot Microsoft Foundryval
 
-**Tárhely**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
+**Adattár**: [contoso-chat](https://github.com/Azure-Samples/contoso-chat)
 
 **Szolgáltatások**: Azure OpenAI + Microsoft Foundry + Prompty + Azure AI Search + Azure Container Apps + Azure Cosmos DB
 
-**Leírás**: Teljes értékű retail RAG copilot a Microsoft Foundry és Prompty használatával. Contoso Outdoor kiskereskedelmi chatbot, amely a válaszokat a termékkatalógus és ügyfélrendelési adatok alapján generálja. Bemutatja a teljes GenAIOps munkafolyamatot — prototípuskészítés Prompty-val, értékelés AI-asszisztált értékelőkkel, és telepítés AZD-vel Container Apps-re.
+**Leírás**: Végpontok közötti, Microsoft Foundryt és Promptyt használó kiskereskedelmi RAG-copilot. A Contoso Outdoor kiskereskedő chatbotja, amely a termékkatalógusból és az ügyfélrendelési adatokból merít. Bemutatja a teljes GenAIOps-munkafolyamatot — prototípus készítése Promptyval, értékelés AI-alapú értékelőkkel, majd üzembe helyezés AZD-vel a Container Apps szolgáltatásban.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template contoso-chat
+azd init --template contoso-chat .
 azd up
 ```
 
-### Kreatív írás többügynökös alkalmazás
+### Kreatív írást segítő többügynökös alkalmazás
 
-**Tárhely**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
+**Adattár**: [contoso-creative-writer](https://github.com/Azure-Samples/contoso-creative-writer)
 
 **Szolgáltatások**: Azure OpenAI + Azure AI Agent Service + Bing Grounding + Azure AI Search + Azure Container Apps
 
-**Leírás**: Többügynökös minta, amely az AI ügynökök összehangolását demonstrálja Prompty-val. Tartalmaz egy kutató ügynököt (Bing Grounding az Azure AI Agent Service-ben), egy termék ügynököt (Azure AI Search), egy író ügynököt és egy szerkesztő ügynököt, akik együttműködve készítenek jól kutatott cikkeket. Tartalmaz CI/CD-t a GitHub Actions-ben történő értékeléssel.
+**Leírás**: Többügynökös minta, amely Promptyval szemlélteti az AI-ügynökök összehangolását. Egy kutatóügynököt használ (Bing Grounding az Azure AI Agent Service-ben)egy termékügynököt (Azure AI Search)egy íróügynököt és egy szerkesztőügynököt, amelyek együttműködve jól kutatott cikkeket készítenek. CI/CD-folyamatot is tartalmaz kiértékeléssel a GitHub Actionsben.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template contoso-creative-writer
+azd init --template contoso-creative-writer .
 azd up
 ```
 
-### Serverless RAG csevegő (JavaScript/TypeScript)
+### Kiszolgáló nélküli RAG-csevegés (JavaScript/TypeScript)
 
-**Tárhely**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
+**Adattár**: [serverless-chat-langchainjs](https://github.com/Azure-Samples/serverless-chat-langchainjs)
 
-**Szolgáltatások**: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB NoSQL + LangChain.js
+**Szolgáltatások**: Azure OpenAI + Azure Functions + Azure Static Web Apps + Azure Cosmos DB for NoSQL + LangChain.js
 
-**Leírás**: Teljesen szerver nélküli RAG chatbot LangChain.js használatával, Azure Functions API-val és Azure Static Web Apps hosztolással. Az Azure Cosmos DB szolgál vektor-tárolóként és csevegési előzmény adatbázisként. Támogatja a helyi fejlesztést Ollama-val költségmentes teszteléshez.
+**Leírás**: Teljesen kiszolgáló nélküli RAG-chatbot LangChain.js használatával; az API-t az Azure Functions, a tárhelyet pedig az Azure Static Web Apps biztosítja. Az Azure Cosmos DB-t vektortárként és a csevegési előzmények adatbázisaként is használja. Támogatja a helyi fejlesztést Ollamával, költségmentes teszteléshez.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template serverless-chat-langchainjs
+azd init --template serverless-chat-langchainjs .
 azd up
 ```
 
-### Chat a saját adatoddal megoldás gyorsító
+### Csevegés az adataival – megoldásgyorsító
 
-**Tárhely**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
+**Adattár**: [chat-with-your-data-solution-accelerator](https://github.com/Azure-Samples/chat-with-your-data-solution-accelerator)
 
-**Szolgáltatások**: Azure OpenAI + Azure AI Search + Azure App Service + Azure Document Intelligence + Azure Functions + Azure Cosmos DB / PostgreSQL
+**Szolgáltatások**: Microsoft Foundry + Azure Container Apps (webes felület/API/adatbetöltés) + Azure AI Search Cosmos DB-vel, vagy PostgreSQL pgvectorral
 
-**Leírás**: Vállalati szintű RAG megoldás gyorsító admin portállal dokumentum feltöltéshez/kezeléshez, többféle orchestrator opcióval (Semantic Kernel, LangChain, Prompt Flow), beszéd-szöveg funkcióval, Microsoft Teams integrációval, valamint PostgreSQL vagy Cosmos DB háttérrel. Testreszabható kiindulópont éles RAG forgatókönyvekhez.
+**Leírás**: Dokumentumokra alapozott, hivatkozásokat megjelenítő csevegési megoldásgyorsító. Az aktuális minta React-felületet, FastAPI-háttérrendszert és Functions-adatbetöltő feldolgozót futtat a Container Apps szolgáltatásban; a folyamatvezérlő lehet Agent Framework vagy LangGraph. Az adatbázis/alapú visszakeresési lehetőségek az üzembe helyezéskor választhatók ki. Kiindulási alap, nem kulcsrakész éles rendszer; ne feltételezze, hogy a régebbi App Service-, Semantic Kernel- vagy Prompt Flow-változatok írják le az aktuális alapértelmezést.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template chat-with-your-data-solution-accelerator
+azd init --template chat-with-your-data-solution-accelerator .
 azd up
 ```
 
-### AI utazási ügynökök — Többügynökös MCP koordináció
+### AI-utazási ügynökök — többügynökös MCP-folyamatvezérlés
 
-**Tárhely**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
+**Adattár**: [azure-ai-travel-agents](https://github.com/Azure-Samples/azure-ai-travel-agents)
 
-**Szolgáltatások**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP szerverek (.NET, Python, Java, TypeScript)
+**Szolgáltatások**: Azure OpenAI + Microsoft Foundry + Azure Container Apps + MCP-kiszolgálók (.NET, Python, Java, TypeScript)
 
-**Leírás**: Referencia alkalmazás többügynökös AI koordinációhoz három keretrendszerrel (LangChain.js, LlamaIndex.TS és Microsoft Agent Framework). Négy nyelven MCP (Model Context Protocol) szerverek, szerver nélküli Azure Container Apps-ben telepítve, OpenTelemetry monitorozással.
+**Leírás**: Referencialkalmazás többügynökös AI-folyamatvezérléshez, három keretrendszer használatával (LangChain.js, LlamaIndex.TS és Microsoft Agent Framework). MCP-funkciókkal (Model Context Protocol) kiszolgálókat tartalmaz négy nyelven; ezek kiszolgáló nélküli Azure Container Apps-példányokként, OpenTelemetry-monitorozással vannak üzembe helyezve.
 
-**Gyors kezdés**:
+**Első lépések**:
 ```bash
-azd init --template azure-ai-travel-agents
+azd init --template azure-ai-travel-agents .
 azd up
 ```
 
-### Azure AI Starter
-
-**Tárhely**: [azd-ai-starter](https://github.com/Azure/azd-ai-starter)
-
-**Szolgáltatások**: Azure AI szolgáltatások + Azure OpenAI
-
-**Leírás**: Minimalista Bicep sablon, amely Azure AI szolgáltatásokat telepít konfigurált gépi tanulási modellekkel. Közvetlen kiindulópont, amikor csak az Azure AI infrastruktúrát szeretnéd előkészíteni, teljes alkalmazás stack nélkül.
-
-**Gyors kezdés**:
-```bash
-azd init --template azd-ai-starter
-azd up
-```
-
-> **További sablonok böngészése**: Látogasd meg az [Awesome AZD AI Template Gallery](https://azure.github.io/awesome-azd/?tags=ai) oldalt, ahol 80+ AI-specifikus AZD sablon található különböző nyelveken és forgatókönyvekhez.
+> **További sablonok böngészése**: Látogassa meg az [Awesome AZD AI Template Gallery galériát](https://azure.github.io/awesome-azd/?tags=ai) az aktuálisan elérhető, különböző nyelvekhez és forgatókönyvekhez készült sablonokért. Minden hivatkozott példa külső adattár, nem a tananyag részeként helyben biztosított példa; üzembe helyezés előtt tekintse át az aktuális előfeltételeket és az éles környezetre vonatkozó útmutatást.
 
 ## Következő lépések
 
-1. **Próbáld ki a példákat**: Kezdd egy előre elkészített sablonnal, ami megfelel az esetednek
-2. **Személyre szabás**: Módosítsd az infrastruktúrát és az alkalmazáskódot
-3. **Monitorozás hozzáadása**: Kiterjedt megfigyelhetőség megvalósítása
-4. **Költségoptimalizálás**: Finomhangold a konfigurációt a költségvetésedhez
-5. **Biztonságos telepítés**: Vállalati biztonsági minták megvalósítása
-6. **Éles skálázás**: Több régió és magas rendelkezésre állás funkciók hozzáadása
+1. **Próbálja ki a példákat**: Kezdje az igényeinek megfelelő, előre elkészített sablonnal
+2. **Szabja testre az igényei szerint**: Módosítsa az infrastruktúrát és az alkalmazáskódot
+3. **Adjon hozzá monitorozást**: Valósítson meg átfogó megfigyelhetőséget
+4. **Optimalizálja a költségeket**: Finomhangolja a konfigurációkat a költségkeretéhez
+5. **Tegye biztonságossá az üzembe helyezést**: Valósítson meg vállalati biztonsági mintákat
+6. **Skálázza éles környezetre**: Adjon hozzá több régiót és magas rendelkezésre állást biztosító funkciókat
 
 ## 🎯 Gyakorlati feladatok
 
-### Feladat 1: Microsoft Foundry Modellek csevegőalkalmazás telepítése (30 perc)
-**Cél**: Telepíts és tesztelj egy éles AI csevegőalkalmazást
+### 1. gyakorlat: Microsoft Foundry Models csevegőalkalmazás üzembe helyezése (30 perc)
+**Cél**: AI-csevegési referencialkalmazás üzembe helyezése és tesztelése
 
 ```bash
-# Sablon inicializálása
+# Initialize template
 mkdir ai-chat-demo && cd ai-chat-demo
-azd init --template azure-search-openai-demo
+azd init --template azure-search-openai-demo .
 
-# Környezeti változók beállítása
+# Set environment variables
 azd env set AZURE_LOCATION eastus2
-azd env set AZURE_OPENAI_CAPACITY 30
+azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 30
 
-# Telepítés
+# Deploy
 azd up
 
-# Alkalmazás tesztelése
-WEB_URL=$(azd show --output json | jq -r '.services.web.endpoint')
-echo "Chat app: $WEB_URL"
+# Test the application
+azd show
+# Open the web endpoint shown; do not assume a service name/JSON shape.
 
-# Az AI műveletek figyelése
+# Monitor AI operations
 azd monitor
 
-# Takarítás
-azd down --force --purge
+# Review the listed resources and confirm cleanup
+azd down
 ```
 
-**Siker kritériumok:**
-- [ ] A telepítés kvóta hibák nélkül befejeződik
-- [ ] Böngészőben elérhető a csevegőfelület
-- [ ] Kérdéseket lehet feltenni és AI-vezérelt válaszokat kapni
-- [ ] Application Insights-ban látszik a telemetria adat
-- [ ] Sikeresen törlődtek az erőforrások
+**Sikerkritériumok:**
+- [ ] Az üzembe helyezés kvótahibák nélkül befejeződik
+- [ ] A csevegőfelület elérhető a böngészőben
+- [ ] Kérdéseket lehet feltenni, és AI-alapú válaszok érkeznek
+- [ ] Az Application Insights telemetriai adatokat jelenít meg
+- [ ] Az erőforrások sikeresen törölve
 
-**Becsült költség**: 5-10 USD 30 perces teszteléshez
+**Költség:** Üzembe helyezés előtt tekintse át a minta aktuális költségútmutatóját és a kiválasztott termékváltozatokat. A számlázás az erőforrások törléséig folytatódik; nem minden konfigurációra érvényes az egységes, 30 perces költségbecslés.
 
-### Feladat 2: Többmodell telepítés konfigurálása (45 perc)
-**Cél**: Több AI modell telepítése eltérő konfigurációkkal
+### 2. gyakorlat: Többmodellű üzembe helyezés konfigurálása (45 perc)
+**Cél**: Több AI-modell üzembe helyezése különböző konfigurációkkal
 
-```bash
-# Egyéni Bicep konfiguráció létrehozása
-cat > infra/ai-models.bicep << 'EOF'
+**Kiindulási pont:** Meglévő Azure OpenAI-fiók és egy AZD-erőforráscsoport-modul, amely meg tudja hívni ezt a fájlt. A szerkesztővel hozza létre a `infra/ai-models.bicep` fájlt az alábbi tartalommal. Nem kerül automatikusan üzembe pusztán azért, mert a `infra/`.
+
+```bicep
 param openAiAccountName string
-param location string
 
 resource openAi 'Microsoft.CognitiveServices/accounts@2023-05-01' existing = {
   name: openAiAccountName
@@ -718,12 +802,12 @@ resource gpt4omini 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 30
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 30
   }
 }
 
@@ -737,39 +821,53 @@ resource embedding 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01'
       name: 'text-embedding-3-large'
       version: '1'
     }
-    scaleSettings: {
-      scaleType: 'Standard'
-      capacity: 50
-    }
+  }
+  sku: {
+    name: 'Standard'
+    capacity: 50
   }
   dependsOn: [gpt4omini]
 }
-EOF
-
-# Telepítés és ellenőrzés
-azd provision
-azd show
 ```
 
-**Siker kritériumok:**
-- [ ] Több modell sikeresen telepítve
-- [ ] Különböző kapacitásbeállítások alkalmazva
-- [ ] Modellek elérhetők API-n keresztül
-- [ ] Mindkét modellt hívni tudja az alkalmazás
+fiókot tartalmazó, erőforráscsoport-hatókörű modulból adjon hozzá egy modulhívást (a szimbólum nevét igazítsa a tényleges fiókhoz):
 
-### Feladat 3: Költségfigyelő bevezetése (20 perc)
-**Cél**: Költségkeret-értesítések és költségkövetés beállítása
+```bicep
+module additionalModels 'ai-models.bicep' = {
+  name: 'additional-models'
+  params: {
+    openAiAccountName: openAIAccount.name
+  }
+}
+```
+
+Ne deklarálja ugyanazokat az üzembe helyezéseket mindkét modulban. Ha az AZD belépési pontja előfizetés-hatókörű, ezt az erőforráscsoport-hatókörű gyermekmodulból hívja meg, és módosítsa a relatív elérési utat. Ezt a befoglaló modult a következővel építse fel: `az bicep build --file <path-to-containing-module>`, majd:
 
 ```bash
-# Költségkeret-riasztás hozzáadása a Bicephez
-cat >> infra/main.bicep << 'EOF'
+azd provision
+az cognitiveservices account deployment list \
+  --name YOUR_OPENAI_ACCOUNT --resource-group YOUR_RG \
+  --query "[].{deployment:name,model:properties.model.name,version:properties.model.version,capacity:sku.capacity}" -o table
+```
 
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+**Sikerkritériumok:**
+- [ ] Több modell sikeresen üzembe helyezve
+- [ ] Eltérő kapacitásbeállítások alkalmazva
+- [ ] A modellek API-n keresztül elérhetők
+- [ ] Mindkét modell meghívható az alkalmazásból
+
+### 3. gyakorlat: Költségmonitorozás megvalósítása (20 perc)
+**Cél**: Költségkeret-riasztások és költségkövetés beállítása
+
+**Kiindulási pont:** A fenti költségkeret-minta és egy erőforráscsoport-hatókörű infrastruktúramodul. A szerkesztővel adja hozzá ezt az erőforrást; adja át a `budgetStartDate` paraméter-hozzárendelésből (ne deklarálja újra a paramétert, ha már szerepel)értéket. Cserélje le a címzettet, és ellenőrizze, hogy rendelkezik-e költségkeret-írási jogosultsággal.
+
+```bicep
+param budgetStartDate string
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-monthly-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2025-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
     amount: 200
@@ -790,106 +888,110 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
     }
   }
 }
-EOF
-
-# Költségkeret-riasztás telepítése
-azd provision
-
-# Aktuális költségek ellenőrzése
-az consumption usage list --start-date $(date -d '7 days ago' +%Y-%m-%d) --end-date $(date +%Y-%m-%d)
 ```
 
-**Siker kritériumok:**
-- [ ] Költségkeret értesítés létrehozva az Azure-ban
-- [ ] E-mail értesítések beállítva
-- [ ] Költségadatok megtekinthetők az Azure Portalon
-- [ ] Költségkeret küszöbértékek helyesen beállítva
+```bash
+# Deploy budget alert
+azd provision
+
+# Verify the budget at its resource-group scope
+az rest --method get \
+  --url "https://management.azure.com/subscriptions/YOUR_SUB/resourceGroups/YOUR_RG/providers/Microsoft.Consumption/budgets/ai-monthly-budget?api-version=2024-08-01"
+```
+
+Várt eredmény: a válasz tartalmazza a `amount: 200`értéket, mindkét küszöbértéket és a címzettet. A tényleges díjak megtekintéséhez ellenőrizze a Cost Managementet a portálon; a költségadatok késéssel érkeznek, és rövid gyakorlat alatt nem feltétlenül aktiválódik riasztás.
+
+**Sikerkritériumok:**
+- [ ] Költségkeret-riasztás létrehozva az Azure-ban
+- [ ] E-mail-értesítések konfigurálva
+- [ ] A költségadatok megtekinthetők az Azure Portalon
+- [ ] A költségkeret-küszöbértékek megfelelően beállítva
 
 ## 💡 Gyakran ismételt kérdések
 
 <details>
-<summary><strong>Hogyan csökkenthetem a Microsoft Foundry Modellek költségeit fejlesztés közben?</strong></summary>
+<summary><strong>Hogyan csökkenthetem a Microsoft Foundry Models költségeit fejlesztés közben?</strong></summary>
 
-1. **Használd az ingyenes réteget**: A Microsoft Foundry Modellek havi 50,000 token ingyenes
-2. **Csökkentsd a kapacitást**: Állítsd be a kapacitást 10 TPM-re a 30+ helyett fejlesztéshez
-3. **Használd az azd down parancsot**: Erőforrások felszabadítása, amikor nem fejlesztesz aktívan
-4. **Gyorsítótárazd a válaszokat**: Redis cache bevezetése ismétlődő lekérdezésekhez
-5. **Használj promt tervezést**: Csökkentsd a tokenhasználatot hatékony promptokkal
-
+1. **Ellenőrizze az árakat**: Nincs minden Azure OpenAI-modellre érvényes, havi 50 000 tokenes ingyenes keret
+2. **Válasszon megfelelő kapacitást**: A kapacitás `10` ezeknél a Standard szöveges modelleknél jellemzően 10 000 TPM-nek felel meg, nem 10 TPM-nek. Ennek a sebességkorlátnak a csökkentése nem mérsékli a tokenenkénti árat
+3. **Használja az azd down parancsot**: A nem használt fejlesztési erőforrásokat törölje (ez nem felszabadítás)
+4. **Válaszok gyorsítótárazása**: Ismétlődő lekérdezésekhez valósítson meg Redis-gyorsítótárat
+5. **Használjon prompttervezést**: Hatékony promptokkal csökkentse a tokenfelhasználást
 
 ```bash
-# Fejlesztési konfiguráció
-azd env set AZURE_OPENAI_CAPACITY 10
-azd env set ENABLE_RESPONSE_CACHE true
+# Development configuration
+azd env set AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY 10
+azd provision
+# Caching requires application code and infrastructure; no universal AZD toggle.
 ```
 </details>
 
 <details>
-<summary><strong>Mi a különbség a Microsoft Foundry modellek és az OpenAI API között?</strong></summary>
+<summary><strong>Mi a különbség a Microsoft Foundry Models és az OpenAI API között?</strong></summary>
 
-**Microsoft Foundry modellek**:
-- Vállalati szintű biztonság és megfelelőség
+**Microsoft Foundry Models**:
+- Vállalati biztonság és megfelelőség
 - Privát hálózati integráció
-- SLA garanciák
-- Kezelt azonosítók hitelesítése
-- Magasabb kvóták elérhetőek
+- SLA-garanciák
+- Felügyelt identitással történő hitelesítés
+- Magasabb kvóták érhetők el
 
-**OpenAI API**:
-- Gyorsabb hozzáférés az új modellekhez
-- Egyszerűbb beállítás
-- Alacsonyabb belépési korlát
-- Csak nyilvános internet
+**OpenAI API**: Külön szolgáltató/API-ajánlattal, amely saját modellkínálattal, árakkal, hitelesítéssel és vállalati kapcsolódási lehetőségekkel rendelkezik. A jelenlegi ajánlatokat hasonlítsa össze ahelyett, hogy feltételezné: kizárólag a nyilvános interneten érhető el, vagy mindig elsőként kapja meg a modelleket.
 
-Termelő alkalmazásokhoz **a Microsoft Foundry modellek ajánlottak**.
+A szervezet igényei alapján válasszon; a tananyag Azure-specifikus, felügyelt identitásra és privát hivatkozásokra vonatkozó példái az Azure-ban üzemeltetett szolgáltatásokra érvényesek, nem a Foundry-katalógus minden/szolgáltatójára.
 </details>
 
 <details>
-<summary><strong>Hogyan kezeljem a Microsoft Foundry modellek kvóta túllépési hibáit?</strong></summary>
+<summary><strong>Hogyan kezeljem a Microsoft Foundry Models kvótájának túllépésére vonatkozó hibákat?</strong></summary>
 
 ```bash
-# Aktuális kvóta ellenőrzése
+# Check current quota
 az cognitiveservices usage list --location eastus2
 
-# Próbáljon ki másik régiót
+# Try different region
+azd env new quota-region-test
 azd env set AZURE_LOCATION westus2
 azd up
 
-# Kapacitás ideiglenes csökkentése
+# Alternative: select the original environment before reducing capacity
+# azd env select <original-environment>
 azd env set AZURE_OPENAI_CAPACITY 10
 azd provision
 
-# Kvóta növelésének igénylése
-# Lépjen az Azure Portalra > Kvóták > Növelés igénylése
+# Request quota increase
+# Go to Azure Portal > Quotas > Request increase
 ```
 </details>
 
 <details>
-<summary><strong>Használhatom saját adataimat a Microsoft Foundry modellekkel?</strong></summary>
+<summary><strong>Használhatom a saját adataimat a Microsoft Foundry Models szolgáltatással?</strong></summary>
 
-Igen! Használd az **Azure AI Search** szolgáltatást RAG-hoz (Retrieval Augmented Generation):
+Igen! Használja az **Azure AI Search szolgáltatást** RAG-hoz (visszakereséssel bővített generáláshoz):
 
 ```yaml
 # azure.yaml
 services:
   ai:
+    project: ./api
+    host: containerapp
     env:
-      - AZURE_SEARCH_ENDPOINT
-      - AZURE_SEARCH_INDEX
-      - AZURE_OPENAI_ENDPOINT
+      AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT}
+      AZURE_SEARCH_INDEX: ${AZURE_SEARCH_INDEX}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
 ```
 
-Lásd a [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) sablont.
+Tekintse meg az [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) sablont.
 </details>
 
 <details>
-<summary><strong>Hogyan biztosítsam az AI modell végpontokat?</strong></summary>
+<summary><strong>Hogyan tehetem biztonságossá az AI-modellek végpontjait?</strong></summary>
 
-**Legjobb gyakorlatok**:
-1. Használj Kezelt Azonosítót (nincs szükség API kulcsokra)
-2. Kapcsold be a Privát Végpontokat
-3. Konfiguráld a hálózati biztonsági csoportokat
-4. Alkalmazz sebességkorlátozást
-5. Használd az Azure Key Vaultot a titkok kezelésére
+**Bevált gyakorlatok**:
+1. Használj felügyelt identitást (API-kulcsok nélkül)
+2. Engedélyezd a privát végpontokat
+3. Állítsd be a hálózati biztonsági csoportokat
+4. Vezess be sebességkorlátozást
+5. Használd az Azure Key Vaultot a titkos értékek tárolására
 
 ```bicep
 // Managed Identity authentication
@@ -911,21 +1013,21 @@ resource openAIRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 
 ## Közösség és támogatás
 
-- **Microsoft Foundry Discord**: [#Azure csatorna](https://discord.gg/microsoft-azure)
-- **AZD GitHub**: [Problémák és viták](https://github.com/Azure/azure-dev)
+- **Microsoft Foundry Discord**: [#Azure-csatorna](https://discord.gg/microsoft-azure)
+- **AZD GitHub**: [Hibák és beszélgetések](https://github.com/Azure/azure-dev)
 - **Microsoft Learn**: [Hivatalos dokumentáció](https://learn.microsoft.com/azure/ai-studio/)
-- **Agent Skills**: [Microsoft Foundry skill a skills.sh oldalon](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - Telepítsd az Azure + Foundry agent skilleket a szerkesztődbe a `npx skills add microsoft/github-copilot-for-azure` paranccsal
+- **Ügynökkészségek**: [Microsoft Foundry-készség a skills.sh oldalon](https://skills.sh/microsoft/github-copilot-for-azure/microsoft-foundry) - Telepítsd az Azure + Foundry ügynökkészségeket a szerkesztődbe a következővel: `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlap**: [AZD kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 2. fejezet - AI-első fejlesztés
+**Fejezetnavigáció:**
+- **📚 A kurzus főoldala**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 2. fejezet – AI-központú fejlesztés
 - **⬅️ Előző fejezet**: [1. fejezet: Az első projekted](../chapter-01-foundation/first-project.md)
-- **➡️ Következő**: [AI modell telepítése](ai-model-deployment.md)
+- **➡️ Következő**: [AI-ügynökök](agents.md)
 - **🚀 Következő fejezet**: [3. fejezet: Konfiguráció](../chapter-03-configuration/configuration.md)
 
-**Szükséged van segítségre?** Csatlakozz közösségi beszélgetéseinkhez, vagy nyiss hibajegyet a tárban. Az Azure AI + AZD közösség azért van, hogy segítsen neked sikeres lenni!
+**Segítségre van szükséged??** Csatlakozz a közösségi beszélgetéseinkhez, vagy nyiss egy hibajegyet a tárházban. Az Azure AI + AZD közösség segít, hogy sikeres legyél!!
 
 ---
 

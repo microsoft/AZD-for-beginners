@@ -1,67 +1,67 @@
-# 自己編寫 azd 範本
+# 建立自己的 azd 範本
 
-**章節導覽：**
-- **📚 課程首頁**：[AZD 入門](../../README.md)
-- **📖 本章節**：第四章 - 基礎架構即程式碼及部署
-- **⬅️ 上一章節**：[部署指南](deployment-guide.md)
-- **🚀 下一章節**：[第五章：多代理方案](../chapter-05-multi-agent/README.md)
+**章節導覽:**
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 4 章－基礎設施即程式碼與部署
+- **⬅️ 上一篇**: [部署指南](deployment-guide.md)
+- **🚀 下一章**: [第 5 章：多代理方案](../chapter-05-multi-agent/README.md)
 
-> 於 2026 年 7 月使用 `azd 1.27.1` 驗證。
+> 審核時所依據的版本： `azd 1.37.2` (2026 年 11 月)。這是一份 <strong>只含部分檔案的範本編寫教學</strong>, ，並非完整範本：部署前，你必須提供應用程式碼及 `modules/web.bicep` ，當中須包含環境、登錄服務、Container App 和輸出。本次審核並無執行 Azure 資源佈建。
 
-## 介紹
+## 簡介
 
-目前你已經透過 `azd init --template <name>` <em>使用</em> 範本。但一旦你有團隊喜歡的專案佈局——例如具有 Cosmos DB 和適當監控的容器應用程式，你就會想要將它變成自己的可重用範本。範本只是 azd 能讀取的具有可預測結構的 Git 儲存庫。本課程會示範如何從頭建立範本，測試它，並（可選）將其發佈到社群畫廊。
+到目前為止，你一直在 <em>使用</em> 範本，透過 `azd init --template <name>`。但當你有了團隊滿意的專案結構，例如包含 Cosmos DB 和適當監控的 Container App，就會想把它變成可重用的自家範本。範本其實就是一個具有固定結構、供 azd 讀取的 Git 儲存庫。本課會示範如何從零開始建立及測試範本，並 (按需要) 將它發佈到社群範本庫。
 
 ## 學習目標
 
-本課程結束時，你將能夠：
-- 了解什麼使資料夾成為「azd 範本」
-- 知道必需的檔案和資料夾佈局
-- 新增其他人可重用的 `azure.yaml` 和 `infra/`
+完成本課後，你將會：
+- 了解資料夾具備甚麼條件才算是「azd 範本」
+- 認識必需的檔案和資料夾結構
+- 加入其他人可重用的 `azure.yaml` 和 `infra/` 檔案
 - 在分享前於本機測試範本
-- 發佈範本並（可選）提交至 Awesome AZD
+- 發佈範本並 (按需要) 提交至 Awesome AZD
 
 ## 學習成果
 
-完成本課後，你將能：
-- 架構新的範本儲存庫
-- 參數化基礎架構，讓其可在任一訂閱中運作
-- 以 `azd init` 和 `azd up` 驗證範本
-- 新增社群畫廊所需的 metadata
+完成本課後，你將能夠：
+- 建立新範本儲存庫的基本結構
+- 將基礎設施參數化，使其適用於任何訂閱
+- 使用 `azd init` 和 `azd up`
+- 加入社群範本庫要求的中繼資料
 
 ---
 
-## 範本到底是什麼？
+## 範本究竟是甚麼？
 
-azd 範本是<strong>Git 儲存庫</strong>，至少包含：
+azd 範本是 **一個 Git 儲存庫** ，至少包含：
 
-| 檔案 / 資料夾 | 目的 | 必需？ |
+| 檔案 / 資料夾 | 用途 | 是否必需？ |
 |---------------|---------|-----------|
-| `azure.yaml` | 描述服務、主機與基礎架構供應者 | ✅ 是 |
-| `infra/` | 用 Bicep、Terraform 或 Pulumi 配置資源 | ✅ 是 |
-| `src/`（或你的程式碼） | azd 部署的應用程式程式碼 | ✅ 是 |
+| `azure.yaml` | 描述服務、主機和基礎設施提供者 | ✅ 是 |
+| `infra/` | Bicep 或 Terraform 佈建定義 | 本明確使用 IaC 的例子需要；使用產生式基礎設施的專案可省略 |
+| `src/` (或你的程式碼) | azd 部署的應用程式碼 | 以原始碼為基礎的服務需要；並非所有範本都包含應用程式碼 |
 | `README.md` | 如何使用範本 | ✅ 強烈建議 |
-| `.azdo/` 或 `.github/` | CI/CD 管線定義 | 選擇性 |
-| `.devcontainer/` | 可重現的開發環境 | 選擇性 |
-| `azure.yaml` 中的 `metadata` | 畫廊與遙測資訊 | 選擇性（發佈必需） |
+| `.azdo/` 或 `.github/` | CI/CD 管線定義 | 可選 |
+| `.devcontainer/` | 可重現的開發環境 | 可選 |
+| `azure.yaml` `metadata` | 範本識別資料/遙測資訊 | 建議提供；發佈 Git 儲存庫並不需要 |
 
-這裡沒有什麼神奇的：當你執行 `azd init --template you/your-repo` 時，azd 會將倉庫克隆並讀取 `azure.yaml`。
+這並沒有甚麼神奇之處：當你執行 `azd init --template you/your-repo`時，azd 會複製儲存庫並讀取 `azure.yaml`.
 
 ---
 
-## 第一步：架構儲存庫
+## 步驟 1：建立儲存庫基本結構
 
-可手動建立資料夾結構，或從最小範本開始編輯：
+手動建立資料夾結構，或從最簡範本開始修改：
 
 ```bash
 mkdir my-azd-template && cd my-azd-template
 git init
 
-# 建立標準佈局
+# Create the standard layout
 mkdir -p src infra
 ```
 
-一般完成的佈局長這樣：
+典型的完成結構如下：
 
 ```
 my-azd-template/
@@ -81,9 +81,9 @@ my-azd-template/
 
 ---
 
-## 第二步：編寫 `azure.yaml`
+## 步驟 2：編寫 `azure.yaml`
 
-這是範本的核心，告訴 azd 要部署什麼以及如何部署：
+這是範本的核心，告訴 azd 要部署甚麼以及如何部署：
 
 ```yaml
 # azure.yaml
@@ -92,7 +92,7 @@ name: my-azd-template
 metadata:
   template: my-azd-template@1.0.0   # name@version — used by the gallery and telemetry
 infra:
-  provider: bicep                   # or "terraform" / "pulumi"
+  provider: bicep                   # built-in alternative: terraform
   path: infra
 services:
   web:
@@ -101,21 +101,21 @@ services:
     host: containerapp              # appservice | containerapp | function | aks | staticwebapp
 ```
 
-> `metadata.template` 欄位是畫廊遙測計數使用的。請使用 `name@version` 命名規則。
+> 範本庫遙測功能會使用 `metadata.template` 欄位來統計使用次數。請使用 `name@version` 命名慣例。
 
 ---
 
-## 第三步：參數化基礎架構
+## 步驟 3：將基礎設施參數化
 
-<em>可重用</em> 範本最重要的規則：**絕不硬編碼名稱、區域、或訂閱特定的值**。使用參數與資源代幣模式，使同一個範本能用於任何人的訂閱。
+對於 <em>可重用</em> 範本，最重要的規則是： **切勿將名稱、區域或訂閱專屬的值硬編碼.** 使用參數和資源權杖模式，令同一範本適用於任何人的訂閱。
 
 ```bicep
 // infra/main.bicep
-targetScope = 'resourceGroup'
+targetScope = 'subscription'
 
 @minLength(1)
 @description('Primary location for all resources')
-param location string = resourceGroup().location
+param location string
 
 @minLength(1)
 @maxLength(64)
@@ -126,8 +126,15 @@ param environmentName string
 var resourceToken = uniqueString(subscription().id, environmentName, location)
 var tags = { 'azd-env-name': environmentName }
 
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+  name: 'rg-${environmentName}'
+  location: location
+  tags: tags
+}
+
 module web 'modules/web.bicep' = {
   name: 'web'
+  scope: rg
   params: {
     name: 'app-${resourceToken}'
     location: location
@@ -138,15 +145,18 @@ module web 'modules/web.bicep' = {
 output SERVICE_WEB_ENDPOINT_URL string = web.outputs.uri
 ```
 
-兩項讓此範本適合用作範本：
+以下兩點令範本更易重用：
 
-1. **`azd-env-name` 標籤** — azd 用它來追蹤與清理每個環境的資源。
-2. **`uniqueString(...)` 資源代幣** — 產生穩定且全球唯一的字尾以避免名稱衝突。
+1. **`azd-env-name` 標籤** — azd 用它按環境追蹤及清理資源。
+2. **`uniqueString(...)` 資源權杖** — 產生穩定的雜湊後綴以減少衝突，但不保證全域唯一。
 
-提供匹配的參數檔，讀取 azd 從環境注入的值：
+尚未提供的 `modules/web.bicep` 必須接受 `name`, `location`，以及 `tags`，佈建 Container Apps 環境/、登錄服務和應用程式，並以 `azd-service-name: web`標記應用程式，以及匯出 `uri`。它亦必須提供所選建置/部署流程所需的登錄服務值 (例如 `AZURE_CONTAINER_REGISTRY_ENDPOINT` ，來自根模組)。單靠端點輸出並不會連接服務探索、應用程式設定或登錄服務驗證。
+
+提供相應的參數檔案，以讀取 azd 從環境注入的值：
+
+將以下內容儲存為 `infra/main.parameters.json`:
 
 ```json
-// infra/main.parameters.json
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
@@ -157,87 +167,91 @@ output SERVICE_WEB_ENDPOINT_URL string = web.outputs.uri
 }
 ```
 
-azd 會自動替換目前環境中的 `${AZURE_ENV_NAME}` 與 `${AZURE_LOCATION}`。
+azd 會自動將 `${AZURE_ENV_NAME}` 和 `${AZURE_LOCATION}` 替換為目前環境中的值。
 
 ---
 
-## 第四步：在本機測試範本
+## 步驟 4：在本機測試範本
 
-分享之前，先證明範本從乾淨狀態起能正常運作。
+分享前，先確認範本可在全新狀態下運作。
 
-<strong>從本地資料夾測試</strong>（不需推送至 Git）：
+<strong>從本機資料夾測試</strong> (無須推送至 Git):
 
 ```bash
-# 從一個空目錄，使用你的本地模板路徑進行初始化
+# From an empty directory, initialize using your local template path
 mkdir /tmp/test-run && cd /tmp/test-run
-azd init --template /path/to/my-azd-template
+azd init --template /path/to/my-azd-template .
 
-# 端到端進行配置與部署
+# Provision + deploy end to end
 azd auth login
 azd up
 ```
 
-<strong>接著測試拆除</strong>——一個好的範本會完全清理：
+<strong>然後測試拆除流程</strong>—好的範本會徹底清理資源：
 
 ```bash
 azd down --force --purge
 ```
 
-若 `azd down` 留下資源，可能是某資源遺漏了 `azd-env-name` 標籤。
+如果 `azd down` 留下資源，請檢查環境/資源群組探索、外部/共用資源、權限、鎖定及清除保護。 `--purge` 不會刪除本機 `.azure/` 狀態。
 
-> **提示：** 先執行 `azd provision --preview`。它會模擬判斷，並顯示範本錯誤，避免預先建立資源。
+> **提示:** 提供所有缺少的檔案後，先執行 `azd provision --preview` 。預覽前請檢查掛鈎，因為它們可能執行有副作用的命令。預覽並非價格估算，亦不保證佈建會成功。
 
 ---
 
-## 第五步：發佈範本
+## 步驟 5：發佈範本
 
-將儲存庫推送到 GitHub（若想讓他人使用，請設為公開）：
+將儲存庫推送至 GitHub (若想讓其他人使用，請設為公開):
 
 ```bash
+# Return to the SOURCE template folder, not /tmp/test-run.
+# Review .gitignore and staged content; never commit .azure/ or secrets.
+git add azure.yaml infra src README.md .gitignore
+git commit -m "Add reusable azd template"
 gh repo create my-azd-template --public --source=. --push
 ```
 
-現在任何人都可以使用：
+現在任何人都可以使用它：
 
 ```bash
-azd init --template your-github-username/my-azd-template
+azd init --template your-github-username/my-azd-template .
 ```
 
 ---
 
-## 第六步（選擇性）：提交至 Awesome AZD
+## 步驟 6 (可選)：提交至 Awesome AZD
 
-[Awesome AZD 畫廊](https://azure.github.io/awesome-azd/) 列出社群範本。要被列入，儲存庫應包含：
+在 [Awesome AZD 範本庫](https://azure.github.io/awesome-azd/) 中列有社群範本。要獲收錄，你的儲存庫應包含：
 
-- ✅ 清楚的 `README.md`，包括前置條件、架構圖和成本說明
-- ✅ 有效運作的 `azure.yaml`，含 `metadata.template`
-- ✅ 可在全新訂閱中順利部署乾淨的基礎架構
-- ✅ `LICENSE` 檔
-- ✅（推薦）一鍵進入 Codespaces 的 `.devcontainer/`
+- ✅ 清晰的 `README.md` ，列明先決條件、架構圖和成本說明
+- ✅ 可運作的 `azure.yaml` ，包含 `metadata.template`
+- ✅ 能在全新訂閱中順利佈建的基礎設施
+- ✅ 一個 `LICENSE` 檔案
+- ✅ (建議) 一個 `.devcontainer/` ，以支援一鍵啟動 Codespaces
 
-請透過提 Pull Request 將您的範本新增到畫廊的資料檔，詳細指南請參考 [Awesome AZD 儲存庫](https://github.com/Azure/awesome-azd)。
+請按照 [Awesome AZD 儲存庫](https://github.com/Azure/awesome-azd).
 
 ---
 
-## 常見陷阱
+## 常見問題
 
-| 陷阱 | 解決方法 |
+| 問題 | 解決方法 |
 |---------|-----|
-| 硬編碼的資源名稱 | 使用 `uniqueString()` 資源代幣 |
-| `azd down` 後遺留資源 | 在每個資源（或資源群組）標注 `azd-env-name` 標籤 |
-| 範本對你有效，對他人失敗 | 移除訂閱 ID、租戶 ID 和區域假設 |
-| 輸出未連接至應用程式 | 輸出 `SERVICE_<NAME>_ENDPOINT_URL` 與其他 `AZURE_*` 輸出變數 |
-| 畫廊提交被拒 | 補充 `README.md`、`LICENSE` 與 `metadata.template` |
+| 硬編碼的資源名稱 | 使用 `uniqueString()` 資源權杖 |
+| `azd down` 留下資源 | 為每項資源 (或資源群組) 加上標籤 `azd-env-name` |
+| 範本對你有效，對其他人卻失效 | 移除訂閱 ID、租用戶 ID 和對區域的假設 |
+| 輸出未連接到應用程式 | 配合 `azd-service-name`/`resourceName` 進行部署，並明確將輸出對應至應用程式設定 |
+| 範本庫提交遭拒 | 加入 `README.md`, `LICENSE`和 `metadata.template` |
 
 ---
 
-## 小結
+## 總結
 
-- 範本只是帶 `azure.yaml`、`infra/` 與程式碼的 Git 儲存庫。
-- 參數化全部元素——名稱、區域和 ID——讓它能在任處執行。
-- 資源務必加上 `azd-env-name` 標籤，才可以順利使用 `azd down`。
-- 發佈前用 `azd init --template <local-path>` 在本機測試。
-- 加上 metadata 和 README，提交給 Awesome AZD。
+- 範本就是一個包含以下內容的 Git 儲存庫： `azure.yaml`, `infra/`，以及你的程式碼。
+- 將所有內容參數化，包括名稱、區域和 ID，令範本可在任何地方執行。
+- 務必用 `azd-env-name` 標記資源，讓 `azd down` 正常運作。
+- 發佈前先在本機使用 `azd init --template <local-path>` 測試。
+- 加入中繼資料和 README，然後提交至 Awesome AZD。
 
 ---
 
@@ -245,15 +259,15 @@ azd init --template your-github-username/my-azd-template
 
 | 方向 | 資源 |
 |-----------|----------|
-| <strong>上一頁</strong> | [部署指南](deployment-guide.md) |
-| <strong>本章首頁</strong> | [第四章：基礎架構即程式碼](README.md) |
-| <strong>下一頁</strong> | [第五章：多代理方案](../chapter-05-multi-agent/README.md) |
+| <strong>上一篇</strong> | [部署指南](deployment-guide.md) |
+| <strong>章節首頁</strong> | [第 4 章：基礎設施即程式碼](README.md) |
+| <strong>下一章</strong> | [第 5 章：多代理方案](../chapter-05-multi-agent/README.md) |
 
 ## 📖 相關資源
 
-- [資源佈署](provisioning.md)
-- [Awesome AZD 畫廊](https://azure.github.io/awesome-azd/)
-- [官方 azd 範本文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
+- [佈建資源](provisioning.md)
+- [Awesome AZD 範本庫](https://azure.github.io/awesome-azd/)
+- [azd 範本官方文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/make-azd-compatible)
 
 ---
 

@@ -1,59 +1,59 @@
-# 自攜應用程式 - 為現有專案新增 azd
+# 自備應用程式 — 將 azd 加入現有專案
 
-**章節導覽：**
+**章節導覽:**
 - **📚 課程首頁**: [AZD 初學者指南](../../README.md)
-- **📖 目前章節**: 章節 1 - 基礎與快速入門
-- **⬅️ 前一頁**: [你的第一個專案](first-project.md)
-- **➡️ 下一頁**: [開發容器與 Codespaces](dev-containers.md)
+- **📖 目前章節**: 第 1 章 — 基礎與快速入門
+- **⬅️ 上一章**: [你的第一個專案](first-project.md)
+- **➡️ 下一章**: [開發容器與 Codespaces](dev-containers.md)
 
-> 已於 2026 年 7 月針對 `azd 1.27.1` 驗證。
+> 命令與設定檢視目標： `azd 1.37.2` (2026 年 11 月)。產生的檔案取決於偵測到的應用程式；本次檢視並未執行 Azure 部署。
 
-## 介紹
+## 簡介
 
-在[你的第一個專案](first-project.md)中，你是從範本開始部署應用程式。但大多數時候你已經有一個應用程式——一個 Node.js API、Python Flask 服務、一個 .NET 網頁應用程式——放在你電腦的資料夾裡。本課程示範如何將 azd 新增到這些現有程式碼，以便你能用 `azd up` 部署，無須範本。
+在 [你的第一個專案](first-project.md) 一課中，你從範本開始部署了應用程式。但大多數時候，你已經有 <em>一個</em> 應用程式——例如 Node.js API、Python Flask 服務或 .NET 網頁應用程式——放在電腦上的某個資料夾中。本課將說明如何把 azd 加入現有程式碼，讓你可以部署該應用程式 `azd up`，無需使用範本。
 
 ## 學習目標
 
-完成本課後，你將：
-- 了解三種啟動 azd 專案的方法
-- 在現有程式碼庫中執行 `azd init`
-- 了解 `azure.yaml` 與 `infra/` 資料夾對你的應用程式的作用
-- 知道何時讓 azd 生成基礎設施，何時自己撰寫
-- 透過 `azd up` 部署你現有的應用程式到 Azure
+完成本課後，你將能夠：
+- 了解啟動 azd 專案的三種方式
+- 在現有程式碼庫中執行 `azd init` 了解
+- 以及 `azure.yaml` 資料夾對應用程式的用途 `infra/` 知道何時讓 azd 產生基礎架構，何時自行編寫
+- 使用
+- 將現有應用程式部署至 Azure `azd up`
 
 ## 學習成果
 
 完成本課後，你將能夠：
-- 在已有的專案中初始化 azd
-- 閱讀與編輯基本的 `azure.yaml` 檔案
-- 使用 `azd infra generate` 產生入門基礎設施
-- 選擇適合你的應用程式的 Azure 主機
-- 部署並清理你自己的應用程式
+- 在現有專案中初始化 azd
+- 讀取及編輯基本的 `azure.yaml` 檔案
+- 使用 `azd infra generate`
+- 為應用程式選擇合適的 Azure 託管服務
+- 部署及清理自己的應用程式
 
 ---
 
 ## 啟動 azd 專案的三種方式
 
-| 起點 | 指令 | 何時使用 |
+| 起點 | 命令 | 適用情況 |
 |----------------|---------|-------------|
-| <strong>從範本</strong> | `azd init --template <name>` | 學習或從已證明有效的範例開始新應用程式 |
-| <strong>從現有程式碼</strong> | 在專案資料夾中執行 `azd init` | 已有應用程式並想部署它 |
-| **從 Git 倉庫** | 在複製的倉庫中執行 `azd init --from-code` | 將 azd 用於現有的程式碼庫 |
+| <strong>使用範本</strong> | `azd init --template <name> .` (空目錄) | 學習，或以經驗證的範例開始建立新應用程式 |
+| <strong>使用現有程式碼</strong> | `azd init` (在你的專案資料夾中) | 你已有應用程式，並想部署它 |
+| **使用 Git 存放庫** | `azd init --from-code` (在複製的存放庫中) | 為現有存放庫採用 azd |
 
-你已經練習過第一種方式。本課程涵蓋第二種——最常見的真實世界情況。
+你已經練習過第一種方式。本課將介紹第二種方式——最常見的實際情境。
 
 ---
 
-## 第一步：在你的專案中執行 `azd init`
+## 步驟 1：在專案中執行 `azd init` 指令
 
-在<strong>你現有專案資料夾</strong>內打開終端機並執行：
+開啟終端機 <strong>並進入現有專案資料夾</strong> 然後執行：
 
 ```bash
 cd my-existing-app
 azd init
 ```
 
-azd 會詢問你如何初始化。選擇：
+azd 會詢問你想如何初始化。請選擇：
 
 ```
 ? How do you want to initialize your app?
@@ -61,40 +61,39 @@ azd 會詢問你如何初始化。選擇：
   Select a template
 ```
 
-選擇 **「使用目前目錄的程式碼。」** azd 會掃描你的資料夾，偵測你的語言與框架，並建議合適的主機。
+選擇 **"使用目前目錄中的程式碼."** 接著，azd 會掃描你的資料夾、偵測語言及架構，並建議一種託管服務。
 
-### azd 偵測了什麼
+### azd 會偵測甚麼
 
-azd 會尋找像 `package.json`、`requirements.txt`、`pom.xml`、`*.csproj` 或 `Dockerfile` 等信號，並建議相符的 Azure 主機：
+azd 會尋找應用程式訊號，例如 `package.json`, `requirements.txt`, `pom.xml`, `*.csproj`，或 `Dockerfile`。以程式碼初始化的流程並不是適用於所有支援部署目標的一般託管服務選擇精靈：
 
-| 你的應用程式 | 可能偵測到的主機 |
+| 你的應用程式 | 可能偵測到的託管服務 |
 |----------|----------------------|
-| Node.js / Python / .NET 網頁應用程式 | Azure App Service 或 Container Apps |
-| 容器化應用程式（`Dockerfile`） | Azure Container Apps |
-| 函數應用程式 | Azure Functions |
-| 靜態網站（React/Vue 編譯輸出） | Azure Static Web Apps |
+| 支援的 Node.js / Python / .NET 網頁應用程式 | 通常是 Azure Container Apps；請檢查產生的定義 |
+| 容器化應用程式 (`Dockerfile`) | Azure Container Apps |
+| Function App 或 Static Web Apps 專案 | 如果以程式碼初始化不支援你的配置，請使用相符的範本或自行編寫 `azure.yaml` 及基礎架構 |
 
-確認偵測到的服務，azd 隨即搭建你所需的檔案。
+確認偵測到的服務(項目)，azd 便會建立所需的檔案。
 
 ---
 
-## 第二步：了解 azd 建立了什麼
+## 步驟 2：了解 azd 建立的內容
 
-初始化後，你的專案會多兩樣東西：
+初始化後，請檢查 `azure.yaml`。在你執行 `azd infra generate`之前，產生基礎架構的流程可以讓基礎架構保持隱含狀態；不要假設 `infra/` 已經存在：
 
 ```
 my-existing-app/
 ├── azure.yaml          # ← NEW: tells azd what to deploy and where
-├── infra/              # ← NEW: Infrastructure as Code (Bicep by default)
+├── infra/              # Materialized with azd infra generate when using implicit infrastructure
 │   ├── main.bicep
 │   └── main.parameters.json
 ├── src/ (your code)    # unchanged
 └── ...                 # your existing files, untouched
 ```
 
-### `azure.yaml` — 專案定義檔
+### `azure.yaml` ——專案定義
 
-這是 azd 專案的核心。最簡單版本如下：
+這是 azd 專案的核心。以下的 **App Service 定義範例** 需要相符的 App Service 基礎架構；若不更改基礎架構，就不應因此改用不同於已產生的 Container Apps 託管服務：
 
 ```yaml
 # azure.yaml
@@ -106,70 +105,72 @@ services:
     host: appservice         # appservice | containerapp | function | staticwebapp
 ```
 
-`services` 區塊是關鍵：每個條目對應你的程式碼資料夾到 Azure 主機。如果你的應用有前端與 API，會有兩個服務。
+其中的 `services` 區塊是關鍵部分：每個項目都會將一個程式碼資料夾對應至 Azure 託管服務。如果你的應用程式同時有前端和 API，就會有兩個服務。
 
-### `infra/` — 你的 Azure 資源即程式碼
+### `infra/` ——以程式碼定義 Azure 資源
 
-`infra/` 資料夾內裝有定義 Azure 資源（App Service、資料庫等）的 Bicep 檔案。你不必手寫它們——azd 會產生一個可用的起點。你<em>可以</em>之後編輯它們，增加資源或加強安全性（詳見[章節4](../chapter-04-infrastructure/README.md)）。
+這個 `infra/` 資料夾內有定義應用程式所需 Azure 資源的 Bicep 檔案 (例如 App Service、資料庫等)。你不必手動編寫這些檔案——azd 會產生可用的初始版本。你 <em>可以</em> 稍後再編輯這些檔案，以新增資源或加強安全性 (詳情見 [第 4 章](../chapter-04-infrastructure/README.md)).
 
-> **提示：** 如果想在部署前查看或自訂產生的基礎設施，執行 `azd infra generate`（也可以用 `azd infra synth`）將基礎設施即程式碼寫入磁碟，方便審查與版本控管。
+> **提示:** 想在部署前查看或自訂產生的基礎架構？請執行 `azd infra generate` (亦可使用 `azd infra synth`) 將 IaC 寫入磁碟，以便檢視及進行版本控制。
 
 ---
 
-## 第三步：設定必要的組態
+## 步驟 3：設定必要組態
 
-如果你的應用需要設定或機密（連接字串、API 金鑰），不要寫死在程式碼裡。使用環境變數：
+如果你的應用程式需要設定或密碼 (例如連接字串、API 金鑰)，請勿將它們硬編碼。請使用環境變數：
 
 ```bash
-# 建立一個環境
+# Create an environment
 azd env new dev
 
-# 設定一個非保密值
+# Set a non-secret value
 azd env set API_VERSION 1.0.0
 ```
 
-真正的機密建議存放於 Key Vault，並從基礎設施引用——詳見[章節3：組態與認證](../chapter-03-configuration/authsecurity.md)。
+這只會儲存本機值。若要讓它影響應用程式，必須明確地在基礎架構參數、受支援的服務設定或 hook 中使用該值；設定任意變數並不會設定已部署的執行階段。
+
+如需儲存真正的密碼，請將它們存放在 Key Vault，並在基礎架構中引用——詳情請參閱 [第 3 章：組態與驗證](../chapter-03-configuration/authsecurity.md).
 
 ---
 
-## 第四步：部署
+## 步驟 4：部署
 
-現在使用你已熟悉的工作流程：
+現在使用你已熟悉的相同工作流程：
 
 ```bash
-# 驗證（azd 必需）
+# Authenticate (required for azd)
 azd auth login
 
-# 預覽將要建立的資源
+# Preview the resources that will be created
 azd provision --preview
 
-# 配置基礎設施並部署您的程式碼
+# Provision infrastructure and deploy your code
 azd up
 ```
 
-完成後，azd 會印出你應用程式的 URL。跟任何 azd 應用一樣進行驗證：
+完成後，azd 會顯示應用程式的 URL。請像驗證任何 azd 應用程式一樣進行驗證：
 
 ```bash
-azd show           # 顯示端點
-azd monitor --logs # 如有需要，檢查日誌
+azd show           # show endpoints
+azd monitor --logs # check logs if needed
 ```
 
 ---
 
-## 常見初次使用問題
+## 首次使用常見問題
 
-| 症狀 | 可能原因 | 解決方式 |
+| 症狀 | 可能原因 | 解決方法 |
 |---------|--------------|-----|
-| azd 沒偵測到我的應用 | 缺少描述檔（例如 `package.json`） | 新增描述檔，或在 `azd init` 時手動選擇主機 |
-| `azd up` 時建置失敗 | 應用需要建置步驟 | 在 `azure.yaml` 的服務項目下加入 `buildCommand`/`outputPath` |
-| 應用啟動後返回錯誤 | 缺少組態/機密 | 用 `azd env set` 設定值或設定 Key Vault |
-| 選錯主機 | 自動偵測錯誤 | 編輯 `azure.yaml` 裡的 `host:`，然後重新執行 `azd up` |
+| azd 沒有偵測到我的應用程式 | 缺少資訊清單 (例如， `package.json`) | 新增資訊清單，或在 `azd init` |
+| 期間手動選擇託管服務 `azd up` | 建置失敗 | 應用程式需要建置步驟 `prepackage` hook；使用 `dist` 輸出部署內容，而非 `buildCommand`/`outputPath` |
+| 應用程式已啟動，但回傳錯誤 | 缺少組態/密碼 | 將值連接至執行階段應用程式設定，或 Key Vault 參照；單靠 `azd env set` 並不足夠 |
+| 選錯託管服務 | 自動偵測結果不符合你的需求 | 修改 `host:` 及相應的基礎架構，或選擇相符的範本 |
 
-更多資訊請見[章節7：故障排除](../chapter-07-troubleshooting/README.md)。
+更多資訊請參閱 [第 7 章：疑難排解](../chapter-07-troubleshooting/README.md).
 
 ---
 
-## 清理
+## 清理資源
 
 ```bash
 azd down --force --purge
@@ -177,12 +178,12 @@ azd down --force --purge
 
 ---
 
-## 總結
+## 摘要
 
-- `azd init` → 選擇 **「使用目前目錄的程式碼」**，可為你已擁有的應用加入 azd。
-- `azure.yaml` 對應程式碼資料夾至 Azure 主機；`infra/` 用 Bicep 定義資源。
-- 使用 `azd infra generate` 可檢視或自訂產生的基礎設施。
-- 一旦初始化，你現有的應用程式就可用跟範本一路相同的 `azd up` / `azd down` 工作流程。
+- `azd init` → **"使用目前目錄中的程式碼"** 可將 azd 加入你已有的應用程式。
+- `azure.yaml` 會將程式碼資料夾對應至 Azure 託管服務； `infra/` 則會以 Bicep 定義資源。
+- `azd infra generate` 可讓你檢視或自訂產生的基礎架構。
+- 初始化後，你現有的應用程式便會使用與範本式應用程式 `azd up` / `azd down` 完全相同的工作流程。
 
 ---
 
@@ -190,15 +191,15 @@ azd down --force --purge
 
 | 方向 | 課程 |
 |-----------|--------|
-| <strong>前一篇</strong> | [你的第一個專案](first-project.md) |
-| <strong>下一篇</strong> | [開發容器與 Codespaces](dev-containers.md) |
+| <strong>上一章</strong> | [你的第一個專案](first-project.md) |
+| <strong>下一章</strong> | [開發容器與 Codespaces](dev-containers.md) |
 
 ## 📖 相關資源
 
-- [AZD 基本概念](azd-basics.md)
-- [章節4：基礎設施即程式碼](../chapter-04-infrastructure/README.md)
-- [組態與認證](../chapter-03-configuration/authsecurity.md)
-- [指令速查表](../../resources/cheat-sheet.md)
+- [AZD 基礎知識](azd-basics.md)
+- [第 4 章：基礎架構即程式碼](../chapter-04-infrastructure/README.md)
+- [組態與驗證](../chapter-03-configuration/authsecurity.md)
+- [命令速查表](../../resources/cheat-sheet.md)
 
 ---
 

@@ -1,6 +1,7 @@
 # 3. Nedbryd en Skabelon
 
-!!! tip "VED SLUTNINGEN AF DENNE MODUL VIL DU VÆRE I STAND TIL AT"
+> [!TIP]
+> **Ved afslutningen af dette modul vil du kunne:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

@@ -1,22 +1,24 @@
-# अध्याय २: AI-प्रथम विकास
+# प्रकरण 2: AI-प्रथम विकास
 
-**📚 कोर्स**: [AZD For Beginners](../../README.md) | **⏱️ कालावधी**: ४-५ तास कार्यशाळेसह | **⭐ गुंतागुंत**: मध्यम
+**📚 अभ्यासक्रम**: [नवशिक्यांसाठी AZD](../../README.md) | **⏱कालावधी**: कार्यशाळेसह 4-5 तास | **⭐ कठीणपणाची पातळी**: मध्यम
 
 ---
 
 ## आढावा
 
-हा अध्याय Azure Developer CLI आणि Microsoft Foundry सेवा वापरून AI-सक्षम अनुप्रयोग तैनात करण्यावर केंद्रित आहे. सोपी AI चॅट अॅप्स पासून साधने वापरणाऱ्या बुद्धिमान एजंटपर्यंत.
+या प्रकरणात Azure Developer CLI आणि Microsoft Foundry सेवा वापरून AI-सक्षम अनुप्रयोग तैनात करण्यावर भर दिला आहे. यात साध्या AI चॅट अॅप्सपासून साधनांसह बुद्धिमान एजंटपर्यंतचा समावेश आहे.
 
-> **रिलीज पुनरावलोकन (2026-11-04):** AI CLI मार्गदर्शन प्रकाशित `azd` `1.37.2`, `azure.ai.agents` `1.0.0-beta.23`, आणि `azure.ai.evaluations` `1.0.0-beta.2` दस्तऐवज/स्रोत यांच्याशी तपासले गेले. संयुक्त कार्यप्रवाहासाठी `azd >= 1.37.0` वापरा. मूल्यांकन आता वेगळ्या `azd ai eval` namespace वापरतात; पहा [रिलीज बदल आणि स्थलांतर मार्गदर्शन](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes). हे थेट तैनाती तपासणी नाही.
+> **Foundry GA अद्यतन (2026-11-09):** हे `microsoft.foundry` 1.0 बंडल [सर्वसाधारणपणे उपलब्ध आहे](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). वापरा: `azd >= 1.37.0`; मूल्यमापनांसाठी स्वतंत्र इन्स्टॉलेशन आवश्यक आहे. [होस्टेड एजंटचे मार्गदर्शक](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) स्थानिक Agent Inspector चाचणी आणि रिमोट कोड तैनाती यांचा समावेश करते. हे दस्तऐवजीकरणाचे पुनरावलोकन आहे, प्रत्यक्ष तैनातीचे प्रमाणीकरण नाही; पर्यायी पूर्वावलोकन वैशिष्ट्यांची स्थिती स्वतंत्र राहते.
 
-## शिक्षण उद्दिष्टे
+## शिकण्याची उद्दिष्टे
 
-हा अध्याय पूर्ण करून, तुम्ही:
-- पूर्व-निर्मित AZD टेम्पलेट्स वापरून AI अनुप्रयोग तैनात कराल
+हे प्रकरण पूर्ण केल्यावर तुम्ही:
+- आधीच तयार केलेले AZD टेम्पलेट वापरून AI अनुप्रयोग तैनात कराल
 - AZD सह Microsoft Foundry एकत्रीकरण समजून घ्याल
-- साधने वापरून AI एजंट कॉन्फिगर व सानुकूलित कराल
-- RAG (Retrieval-Augmented Generation) अनुप्रयोग तैनात कराल
+- GA बंडल इन्स्टॉल कराल आणि होस्टेड एजंटचा स्रोत Foundry वर तैनात करण्यापूर्वी त्याची स्थानिक चाचणी कराल
+- पुनरावलोकन करा: `azure.yaml`, मूल्यमापनासाठीच्या सामग्रीचे आणि नवीन व पुनर्वापर केलेल्या प्रकल्पांच्या साफसफाईचे
+- साधनांसह AI एजंट कॉन्फिगर आणि सानुकूलित कराल
+- RAG (पुनर्प्राप्ती-वर्धित निर्मिती) अनुप्रयोग तैनात कराल
 
 ---
 
@@ -24,16 +26,18 @@
 
 | # | धडा | वर्णन | वेळ |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry Integration](microsoft-foundry-integration.md) | AZD ला Foundry सेवांशी जोडणे | ३० मिनिटे |
-| 2 | [AI Agents Guide](agents.md) | साधनांसह बुद्धिमान एजंट तैनात करणे | ४५ मिनिटे |
-| 3 | [AI Model Deployment](ai-model-deployment.md) | AI मॉडेल तैनात आणि कॉन्फिगर करणे | ३० मिनिटे |
-| 4 | [AI Workshop Lab](ai-workshop-lab.md) | हाताळणी: एका टेम्पलेटची तपासणी आणि तुमचे रुपांतरण योजने तयार करणे | २-३ तास |
+| 1 | [Microsoft Foundry एकत्रीकरण](microsoft-foundry-integration.md) | GA बंडल, होस्टेड एजंटची स्थानिक ते क्लाउड कार्यप्रक्रिया आणि मूल्यमापने | 60 मिनिटे |
+| 2 | [AI एजंट मार्गदर्शक](agents.md) | साधनांसह बुद्धिमान एजंट तैनात करा | 45 मिनिटे |
+| 3 | [AI मॉडेल तैनाती](ai-model-deployment.md) | AI मॉडेल तैनात आणि कॉन्फिगर करा | 30 मिनिटे |
+| 4 | [AI कार्यशाळा प्रयोगशाळा](ai-workshop-lab.md) | प्रत्यक्ष सराव: टेम्पलेट तपासा आणि रूपांतरणाची योजना करा | 2-3 तास |
 
 ---
 
-## 🚀 जलद सुरुवात
+## 🚀 झटपट सुरुवात
 
-नवीन रिकाम्या निर्देशिकेत एक पर्याय निवडा. शेवटचा `.` चालू निर्देशिका प्रारंभित करतो; अन्यथा AZD तुमच्या शेलच्या कार्यरत निर्देशिकेत बदल न करता उपनिर्देशिका तयार करू शकतो.
+नवीन रिकाम्या डिरेक्टरीमध्ये एक पर्याय निवडा. शेवटी असलेले `.` सध्याची डिरेक्टरी आरंभित करते; अन्यथा AZD तुमच्या शेलची कार्यरत डिरेक्टरी न बदलता उपडिरेक्टरी तयार करू शकते.
+
+या पर्यायासाठी: **GA होस्टेड एजंट कोड तैनाती मार्ग**, सुरुवात करा: [मार्गदर्शित चरणवार सूचनांपासून](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). यासाठी AZD 1.37.0+, अद्ययावत uv, Python 3.13+, Foundry परवानग्या आणि मॉडेल कोटा आवश्यक आहे. खालील संपूर्ण अनुप्रयोग टेम्पलेट पर्यायी आहेत; त्या मार्गदर्शकासाठी पूर्वअटी नाहीत.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -51,27 +55,27 @@ azd up
 
 ---
 
-## 🤖 वैशिष्ट्यीकृत AI टेम्पलेट्स
+## 🤖 निवडक AI टेम्पलेट
 
 | टेम्पलेट | वर्णन | सेवा |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | दाखल्यांसह RAG चॅट | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | साधने वापरून AI एजंट | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | प्राथमिक AI चॅट | OpenAI + Container Apps |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | संदर्भांसह RAG चॅट | OpenAI + AI Search |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | साधनांसह AI एजंट | AI Agent Service |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | मूलभूत AI चॅट | OpenAI + Container Apps |
 
 ---
 
-## 💰 खर्चाची माहिती
+## 💰 खर्चाची जाणीव
 
-हे सूचक श्रेणी आहेत, कोट किंवा मर्यादा नाहीत; मॉडेल ट्रॅफिक, Search/compute SKUs, प्रदेश, आणि ऐच्छिक वैशिष्ट्ये यापेक्षा जास्त असू शकतात. तुमच्या निवडलेल्या नमुन्याच्या वर्तमान किंमती मार्गदर्शनाचे पुनरावलोकन तैनातीपूर्वी करा.
+या केवळ उदाहरणादाखल श्रेणी आहेत; त्या किंमत प्रस्ताव किंवा कमाल मर्यादा नाहीत. मॉडेल ट्रॅफिक, Search/compute SKU, प्रदेश आणि पर्यायी वैशिष्ट्यांमुळे खर्च त्यापेक्षा जास्त होऊ शकतो. संसाधने उपलब्ध करण्यापूर्वी निवडलेल्या नमुन्याचे सध्याचे किंमत मार्गदर्शन तपासा.
 
 | वातावरण | अंदाजे मासिक खर्च |
 |-------------|----------------------|
 | विकास | $80-150 |
-| टेस्टिंग | $150-300 |
-| उत्पादन | $300-3,500+ |
+| स्टेजिंग | $150-300 |
+| प्रोडक्शन | $300-3,500+ |
 
-**टीप:** शुल्क टाळण्यासाठी चाचणी नंतर `azd down` चालवा.
+**साफसफाई:** पुनरावलोकन करा: `azd down` पुष्टी करण्यापूर्वी हे तपासा: नवीन तयार केलेल्या Foundry प्रकल्पासाठी हे संसाधन गट आणि त्यातील सर्व काही हटवते. पुनर्वापर केलेल्या Foundry प्रकल्पासाठी ते प्रकल्प आणि एजंट संसाधने कायम ठेवते; नको असलेली संसाधने स्वतंत्रपणे काढण्यासाठी पुढील सूचनांचे पालन करा: [मार्गदर्शकातील साफसफाईच्या सूचना](microsoft-foundry-integration.md#7-clean-up-deliberately) यांचे पालन करा.
 
 ---
 
@@ -79,16 +83,16 @@ azd up
 
 | दिशा | प्रकरण |
 |-----------|---------|
-| **पूर्वीचे** | [Chapter 1: Foundation](../chapter-01-foundation/README.md) |
-| **पुढचे** | [Chapter 3: Configuration](../chapter-03-configuration/README.md) |
-| **थेट जा** | [Chapter 8: Production Patterns](../chapter-08-production/README.md) |
+| **मागील** | [प्रकरण 1: पायाभूत माहिती](../chapter-01-foundation/README.md) |
+| **पुढील** | [प्रकरण 3: कॉन्फिगरेशन](../chapter-03-configuration/README.md) |
+| **येथे जा** | [प्रकरण 8: प्रोडक्शन पॅटर्न](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 संबंधित स्रोत
+## 📖 संबंधित संसाधने
 
-- [AI Troubleshooting](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Production AI Practices](../chapter-08-production/production-ai-practices.md)
+- [AI समस्यानिवारण](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [प्रोडक्शनमधील AI पद्धती](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

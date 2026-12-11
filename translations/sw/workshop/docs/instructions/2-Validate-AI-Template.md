@@ -1,295 +1,153 @@
 # 2. Thibitisha Kiolezo
 
-> Imethibitishwa dhidi ya `azd 1.27.1` Julai 2026.
+> Mwongozo wa chanzo ulipitiwa kulingana na AZD 1.37.2 na mfano wa sasa tarehe 4 Novemba 2026. Picha za skrini ni za vielelezo; urambazaji kwenye tovuti, mipangilio chaguomsingi ya kiolezo na upatikanaji wa huduma unaweza kubadilika. Ukaguzi huu haukujumuisha usambazaji wa moja kwa moja kwenye Azure.
 
-!!! tip "MWISHONI MWA MODULI HII UTAPATA KUNAWEZA KUFANYA"
+> [!TIP]
+> **Mwisho wa moduli hii, utaweza:**
 
-    - [ ] Kuchambua Usanifu wa Suluhisho la AI
-    - [ ] Kuelewa Mchakato wa Utekelezaji wa AZD
-    - [ ] Kutumia GitHub Copilot kupata msaada juu ya matumizi ya AZD
-    - [ ] **Zo8602.:** Tengeneza na Thibitisha kiolezo cha Mawakala wa AI
-
----
-
-
-## 1. Utangulizi
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) au `azd` ni zana ya msimbo wa amri wazi inayorahisisha mchakato wa mtengenezaji wakati wa kujenga na kusambaza programu kwa Azure.
-
-[AZD Templates](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) ni hifadhidata zilizopangwa ambazo zinajumuisha msimbo wa programu mfano, mali za _miundombinu-kama-msimbo_, na faili za usanidi za `azd` kwa usanifu mzuri wa suluhisho. Utoaji wa miundombinu unakuwa rahisi kama amri ya `azd provision` - wakati kutumia `azd up` hukuruhusu kutoa miundombinu **na** kusambaza programu yako mara moja!
-
-Kwa hiyo, kuanza mchakato wa maendeleo ya programu yako inaweza kuwa rahisi kama kupata kiolezo sahihi cha _AZD Starter_ kinachokaribia mahitaji yako ya programu na miundombinu - kisha kubinafsisha hifadhidata ili kufaa mahitaji ya hali yako.
-
-Kabla ya kuanza, hebu tuhakikishe una Azure Developer CLI imewekwa.
-
-1. Fungua terminal ya VS Code na andika amri hii:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Unapaswa kuona kitu kama hiki!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Sasa uko tayari kuchagua na kusambaza kiolezo kwa kutumia azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Uchaguzi wa Kiolezo
+## 1. Angalia mahitaji ya awali
 
-Jukwaa la Microsoft Foundry linakuja na [seti ya violezo vya AZD vinavyopendekezwa](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started) vinavyojumuisha hali maarufu za suluhisho kama _utendaji kazi wa mawakala wengi_ na _uchakataji wa maudhui wa modal nyingi_. Pia unaweza kugundua violezo hivi kwa kutembelea lango la Microsoft Foundry.
+Zana ya [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) hudhibiti usambazaji wa programu kwa kutumia usanidi, miundombinu na msimbo wa kiolezo. Angalia toleo ulilosakinisha:
 
-1. Tembelea [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Ingia kwenye lango la Microsoft Foundry unapoombwa - utaona kitu kama hiki.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/sw/01-pick-template.60d2d5fff5ebc374.webp)
+Tumia [usakinishaji wa sasa/maelekezo ya kusasisha](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) ikihitajika. Mfano uliopitiwa unahitaji AZD `>=1.14.0`, lakini inashauriwa kutumia toleo la sasa linaloungwa mkono. Viendelezi vya AI vya hiari vina mahitaji tofauti ya matoleo; mtiririko wa kawaida wa `azd up` mfano huu hauhitaji kiendelezi cha mawakala.
 
+Kabla ya kuunda rasilimali, soma [usanidi wa akaunti ya Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) na [mwongozo wa usambazaji](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Thibitisha usajili wako, ruhusa, upatikanaji wa modeli, kiwango cha kikanda na gharama zinazotarajiwa. Akaunti ya Azure isiyolipishwa haihakikishi ufikiaji au matumizi yasiyolipishwa ya kila huduma inayohitajika.
 
-Chaguo la **Msingi** ni violezo vyako vya kuanzia:
+## 2. Fungua mfano uliochaguliwa
 
-1. [ ] [Anza na AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat) ambayo inasambaza programu ya mazungumzo ya msingi _na data yako_ kwa Azure Container Apps. Tumia hii kuchunguza hali rahisi ya AI chatbot.
-1. [X] [Anza na Mawakala wa AI](https://github.com/Azure-Samples/get-started-with-ai-agents) ambayo pia inasambaza Wakala wa AI wa kawaida (na Mawakala wa Foundry). Tumia hii kujifunza suluhisho za AI zinazohusisha zana na mifano.
+Tumia [Anza kutumia AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) hifadhi ya msimbo iliyoanzishwa katika Moduli ya 1. Ikiwa hujaianzisha, chagua mojawapo ya njia hizi mbadala:
 
-Tembelea kiungo cha pili katika kichupo kipya cha kivinjari (au bonyeza `Open in GitHub` kwa kadi inayohusiana). Unapaswa kuona hifadhidata ya Kiolezo cha AZD hiki. Chukua dakika kuchunguza README. Usanifu wa programu unaonekana kama huu:
+- Fungua [Codespace ya mfano](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Nakili mfano na ufuate usanidi wake wa ndani wa/dev-container.
+- Katika **saraka tupu**, tekeleza:
 
-![Arch](../../../../../translated_images/sw/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Usianzishe kiolezo cha pili juu ya mradi uliopo. Tekeleza amri zinazofuata ukiwa kwenye mzizi wa mfano ulio na `azure.yaml`, si mzizi wa hifadhi ya msimbo ya kozi.
 
-## 3. Uanzishaji wa Kiolezo
+Mfano huu huendesha programu ya gumzo inayotumia agent katika Container Apps na kuunda rasilimali za Foundry zinazoiunga mkono. Kagua usanifu wa sasa na huduma za hiari badala ya kuchukulia picha ya zamani ya skrini kuwa orodha kamili ya rasilimali.
 
-Tujaribu kusambaza kiolezo hiki na kuhakikisha ni halali. Tutaifuata mwongozo wa sehemu ya [Kuanzia](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started).
+![Mchoro wa usanifu wa mfano](../../../../../translated_images/sw/architecture.8cec470ec15c65c7.webp)
 
-1. Chagua mazingira ya kazi kwa ajili ya hifadhidata ya kiolezo:
+## 3. Sambaza kwa uangalifu
 
-      - **GitHub Codespaces**: Bonyeza [kiungo hiki](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) na thibitisha `Create codespace`
-      - **Kuchonga au kontena la maendeleo la mtaani**: Chonga `Azure-Samples/get-started-with-ai-agents` na uifungue katika VS Code
+```bash
+azd auth login
+azd up
+```
 
-1. Subiri hadi terminal ya VS Code itakapo kuwa tayari, kisha andika amri ifuatayo:
+Kagua vidokezo:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Chagua jina la kipekee la mazingira ya AZD.
+2. Chagua usajili unaokusudia kutumia, si usajili wowote unaotolewa kwanza tu.
+3. Chagua eneo linalotumia toleo la modeli/linalohitajika/na SKU yake pamoja na kiwango chako.
+4. Soma matokeo ya utoaji wa rasilimali, usambazaji na hook za baada ya usambazaji.
 
-Maliza hatua za mchakato ambazo hii itasababisha:
+Mipangilio chaguomsingi iliyopitiwa inajumuisha `gpt-5-mini`, toleo `2025-08-07`, na `GlobalStandard`. Kagua kiolezo ulichoanzisha na [miundo ya modeli inayoungwa mkono/pamoja na maeneo yake](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Hakuna eneo linalohakikishwa kufanya kazi katika hali zote.
 
-1. Utaombwa uingie kwenye Azure - fuata maelekezo kuthibitisha utambulisho
-1. Weka jina la mazingira la kipekee kwa ajili yako - mfano, nilitumia `nitya-mshack-azd`
-1. Hii itaunda folda la `.azure/` - utaona folda ndogo yenye jina la mazingira
-1. Utaombwa kuchagua jina la usajili - chagua chaguo la kawaida
-1. Utaombwa chaguzi ya eneo - tumia `East US 2`
+Muda wa usambazaji hutofautiana. Ikiwa utoaji wa rasilimali utashindwa, hifadhi ujumbe wa hitilafu na urekebishe kisababishi kabla ya kujaribu tena. Usifute usambazaji au kufuta rasilimali kabisa kama hatua ya jumla ya kutatua matatizo.
 
-Sasa, subiri hadi utoaji ukamilike. **Hii huchukua dakika 10-15**
+## 4. Thibitisha programu
 
-1. Ukitimiza, konsoli yako itaonyesha ujumbe wa MAFANIKIO kama huu:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Portal yako ya Azure sasa itakuwa na kundi la rasilimali lililotolewa na jina hilo la mazingira:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/sw/02-provisioned-infra.46c706b14f56e0bf.webp)
+Fungua anwani ya `api_and_frontend`, au tafuta Container App katika kikundi cha rasilimali cha usambazaji kwenye [tovuti ya Azure](https://portal.azure.com/). Fuata maelekezo ya ufikiaji na/uthibitishaji ya mfano ikiwa kuingia kunahitajika; usizime uthibitishaji ili tu kufanikisha jaribio la awali.
 
-1. **Sasa uko tayari kuthibitisha miundombinu iliyosambazwa na programu**.
+![Picha ya skrini ya programu ya mfano](../../../../../translated_images/sw/03-test-application.471910da12c3038e.webp)
 
----
+Jaribu maswali machache ya [mfano](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Uthibitishaji wa Kiolezo
+- Swali la jumla la ukweli.
+- Swali ambalo jibu lake linapaswa kupatikana kwenye nyaraka zilizopakiwa za mfano.
+- Swali ambalo haliwezi kujibiwa kutokana na nyaraka hizo.
 
-1. Tembelea ukurasa wa Azure Portal [Resource Groups](https://portal.azure.com/#browse/resourcegroups) - ingia unapoombwa
-1. Bonyeza kwenye RG la jina lako la mazingira - utaona ukurasa ulio hapo juu
+Thibitisha kwamba kiolesura kinafunguka, API inajibu, urejeshaji unatumia data inayotarajiwa, marejeo yanalingana na maudhui ya chanzo, na maswali yasiyoweza kujibiwa yanashughulikiwa ipasavyo. Ujumbe wa `azd up` mafanikio pekee hautoshi kuthibitisha matokeo haya.
 
-      - bonyeza kwenye rasilimali ya Azure Container Apps
-      - bonyeza kwenye Url ya Programu katika sehemu ya _Essentials_ (juu kulia)
+## 5. Kagua agent iliyosambazwa
 
-1. Unapaswa kuona UI ya mbele ya programu iliyohifadhiwa kama hii:
+Fungua mradi wako katika [tovuti ya Foundry](https://ai.azure.com/). Katika mtiririko wa tovuti uliopitiwa, chagua **Build**, kisha **Agents**, na utafute agent iliyoundwa na mfano. Majina ya vipengee vya urambazaji yanaweza kubadilika.
 
-   ![App](../../../../../translated_images/sw/03-test-application.471910da12c3038e.webp)
+Rekodi:
 
-1. Jaribu kuuliza maswali machache ya [mfano](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Jina na toleo la agent.
+- Usambazaji wa modeli uliosanidiwa kwa ajili yake.
+- Maagizo halisi na zana zilizowezeshwa.
+- Ni faili zipi au faharasa gani ya utafutaji imeunganishwa, na ikiwa usanidi umekamilika kwa mafanikio.
 
-      1. Uliza: ```What is the capital of France?``` 
-      1. Uliza: ```What's the best tent under $200 for two people, and what features does it include?```
+Mfano uliopitiwa hutumia kitambulisho cha agent katika muundo wa `agent_name:agent_version` kwa majaribio yake ya tathmini. Usinakili kitambulisho cha/thread cha agent ya zamani kutoka kwenye picha ya skrini na kukitumia katika mtiririko mpya wa API.
 
-1. Unapaswa kupata majibu yanayofanana na yaliyoonyeshwa hapa chini. _Lakini hii inafanya kazi vipi?_
+Linganisha nyaraka zilizopakiwa na `src/files/` katika toleo uliloanzisha. Picha za awali za skrini zilionyesha faili 32; idadi hiyo si mpangilio chaguomsingi wa sasa unaohakikishwa. Thibitisha majibu yoyote kuhusu wateja wa mfano/au bidhaa zake kwa kutumia data halisi ya chanzo ya kubuniwa, na usipakie data halisi ya wateja kwa zoezi hili.
 
-      ![App](../../../../../translated_images/sw/03-test-question.521c1e863cbaddb6.webp)
+## 6. Linganisha na playground
 
----
+Fungua playground ya agent uliyochagua katika Foundry na uulize swali lilelile la urejeshaji. Linganisha toleo la agent lililosanidiwa, zana, marejeo na ubora wa jibu na zile za programu iliyosambazwa.
 
-## 5. Uthibitishaji wa Wakala
+Majibu hutolewa kwa uwezekano; kufanana neno kwa neno si kigezo. Ikiwa matokeo yanatofautiana sana, hakikisha kuwa programu na playground vinatumia mradi, agent na toleo la/chanzo cha maarifa sawa.
 
-Azure Container App husambaza mshale unaounganisha na Wakala wa AI aliyetolewa kwenye mradi wa Microsoft Foundry kwa kiolezo hiki. Hebu tuchunguze maana yake.
+## 7. Angalia mahitaji ya awali ya ufuatiliaji
 
-1. Rudi kwenye ukurasa wa Azure Portal _Muhtasari_ wa kundi lako la rasilimali
+Mwongozo wa [ufuatiliaji wa mfano](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) ndio chanzo cha msingi cha maelekezo kuhusu usanidi wa ufuatiliaji, tathmini na red-teaming.
 
-1. Bonyeza kwenye rasilimali ya `Microsoft Foundry` kwenye orodha hiyo
+Katika mipangilio chaguomsingi ya miundombinu iliyopitiwa, Application Insights imewezeshwa lakini **ufuatiliaji wa mteja umezimwa** (`ENABLE_AZURE_MONITOR_TRACING=false`). Kuunda rasilimali ya ufuatiliaji hakuthibitishi kuwa programu inatuma ufuatiliaji. Moduli ya 5 inaeleza jinsi ya kuwezesha ufuatiliaji na kutuma ombi la majaribio.
 
-1. Unapaswa kuona hivi. Bonyeza kitufe cha `Go to Microsoft Foundry Portal`.
-   ![Foundry](../../../../../translated_images/sw/04-view-foundry-project.fb94ca41803f28f3.webp)
+Tumia kumbukumbu za programu za Container App kuchunguza hitilafu za uanzishaji/na hitilafu za API. Katika Foundry, kagua mitazamo ya ufuatiliaji na ufuatiliaji wa agent inayopatikana. Maingizo ya tathmini yanahitaji usanidi husika, eneo lenye tathmini zinazoungwa mkono/na maombi halisi; hayahakikishwi kuonekana kiotomatiki katika kila uendeshaji.
 
-1. Unapaswa kuona ukurasa wa Mradi wa Foundry kwa ajili ya programu yako ya AI
-   ![Project](../../../../../translated_images/sw/05-visit-foundry-portal.d734e98135892d7e.webp)
+Acha kunasa maudhui ya kidokezo na/jibu kumezimwa isipokuwa mahitaji yake ya faragha, muda wa kuhifadhi, ufikiaji na kuficha taarifa nyeti yamepitiwa.
 
-1. Bonyeza `Agents` - utaona Wakala wa chaguo ulioletwa kwenye mradi wako
-   ![Agents](../../../../../translated_images/sw/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Elewa thamani za mazingira
 
-1. Uchague - utaona maelezo ya Wakala. Angalia yafuatayo:
+AZD huhifadhi mazingira yaliyochaguliwa chini ya `.azure/<environment-name>/`. Ingizo zinazodumu na matokeo ya usambazaji yanaweza kusomwa kwa kutumia:
 
-      - Wakala hutumia Utafutaji wa Faili kama chaguo la msingi (daima)
-      - `Knowledge` ya wakala inaonyesha ina faili 32 zilizo upload (kwa utafutaji wa faili)
-      ![Agents](../../../../../translated_images/sw/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Tafuta chaguo la `Data+indexes` kwenye menyu ya kushoto na bonyeza kwa maelezo.
+`azd env get-values` huorodhesha thamani zote, ambazo zinaweza kujumuisha usanidi nyeti. Usibandike matokeo hayo kwenye masuala au kumbukumbu za umma.
 
-      - Unapaswa kuona faili 32 za data zilizopakiwa kwa maarifa.
-      - Hizi zitahusiana na faili 12 za wateja na faili 20 za bidhaa chini ya `src/files`
-      ![Data](../../../../../translated_images/sw/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD hutumia mazingira yaliyochaguliwa wakati wa kutekeleza amri zake/za hook, huku vigezo vya mazingira vya mchakato pia vikiweza kuathiri amri na violezo. Hii **haimaanishi** kwamba thamani zitasafirishwa kwenda kwenye ganda kuu au kila mchakato wa Python ulioanzishwa kivyake. Fuata [maelekezo ya usanidi wa ndani](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Umehakiki utendakazi wa Wakala!**
+Mipangilio chaguomsingi ya kiolezo inaweza kutumika katika `infra/main.parameters.json` bila kuonekana kama thamani za ndani zilizoainishwa wazi. Kuweka kigezo chochote tu hakubadilishi miundombinu isipokuwa kiolezo kikitumie kigezo hicho.
 
-1. Majibu ya wakala yanatokana na maarifa yaliyomo kwenye faili hizo. 
-1. Sasa unaweza kuuliza maswali yanayohusiana na data hiyo, na kupata majibu yaliyotangazwa.
-1. Mfano: `customer_info_10.json` inaelezea ununuzi 3 uliofanywa na "Amanda Perez"
+Kwa mfano, ili kuchagua wazi mipangilio chaguomsingi ya modeli iliyopitiwa:
 
-Rudi kwenye kichupo cha kivinjari chenye mshale wa Container App na uliza: `What products does Amanda Perez own?`. Unapaswa kuona kitu kama hiki:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/sw/09-ask-in-aca.4102297fc465a4d5.webp)
+Kagua uoanifu, uwezo, upatikanaji na mabadiliko yaliyopangwa kwanza. Mabadiliko ya miundombinu yanahitaji utoaji wa rasilimali; `azd deploy` peke yake haitoshi. Mabadiliko ya modeli zinazoungwa mkono kwa kawaida hayahitaji kuondoa programu nzima.
 
----
+`azd env refresh` hupata matokeo ya usambazaji kwa mazingira unayoweza kufikia; hairejeshi ingizo zote maalum, haisawazishi siri, wala haichukui nafasi ya usimamizi wa usanidi.
 
-## 6. Uwanja wa Mawakala
+## 9. Rekodi hali yako ya msingi
 
-Hebu tujenge ufahamu zaidi juu ya uwezo wa Microsoft Foundry, kwa kujaribu Wakala kwenye Uwanja wa Mawakala.
+- [ ] Mazingira, usajili, eneo na modeli sahihi vimethibitishwa.
+- [ ] Utoaji wa rasilimali, usambazaji na hook zinazohitajika za usanidi zimekamilika bila hitilafu zisizotatuliwa.
+- [ ] Ufikiaji wa programu, gumzo, urejeshaji na marejeo vimekaguliwa.
+- [ ] Toleo la/agent na chanzo cha maarifa vimetambuliwa.
+- [ ] Mahitaji ya awali ya ufuatiliaji na vizuizi vyovyote vilivyosalia vimerekodiwa.
 
-1. Rudi kwenye ukurasa wa `Agents` katika Microsoft Foundry - chagua wakala wa chaguo
-1. Bonyeza chaguo la `Try in Playground` - unapaswa kupata UI ya Uwanja kama huu
-1. Uliza swali lile lile: `What products does Amanda Perez own?`
-
-    ![Data](../../../../../translated_images/sw/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Unapata jibu sawa (au karibu sawa) - lakini pia unapata taarifa zaidi unazoweza kutumia kuelewa ubora, gharama, na utendaji wa programu yako ya wakala. Kwa mfano:
-
-1. Kumbuka kwamba jibu linataja faili za data zilizotumika "kutoa msingi" wa jibu
-1. Panda panya juu ya lebo yoyote ya faili hizi - je data inalingana na swali lako na jibu lililoonyeshwa?
-
-Pia unaona mstari wa _takwimu_ chini ya jibu.
-
-1. Panda panya juu ya kipimo chochote - mfano, Usalama. Unaona kitu kama hiki
-1. Je kiwango kilichopimwa kinaendana na hisia zako kuhusu kiwango cha usalama wa jibu?
-
-      ![Data](../../../../../translated_images/sw/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Uwezaji wa Kuonekanwa Kikiwa Kimejengwa
-
-Kuonekanwa ni kuhusu kuwekewa vifaa programu yako ili kutoa data inayoweza kutumika kuelewa, kubaini hitilafu, na kuboresha utendakazi wake. Ili kupata picha hii:
-
-1. Bonyeza kitufe cha `View Run Info` - unapaswa kuona mtazamo huu. Huu ni mfano wa [Kufuata wakala](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) ukiwa hai. _Unaweza pia kupata mtazamo huu kwa kubonyeza Thread Logs kwenye menyu ya juu_.
-
-   - Pata picha ya hatua za mchakato na zana zinazotumiwa na wakala
-   - Elewa hesabu jumla ya Token (ikilinganishwa na matumizi ya token za toleo) kwa jibu
-   - Elewa ucheleweshaji na wapi muda unatumika katika utekelezaji
-
-      ![Agent](../../../../../translated_images/sw/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Bonyeza kichupo cha `Metadata` kuona sifa za ziada kwa mchakato, ambazo zinaweza kutoa muktadha muhimu kwa kubaini hitilafu baadaye.
-
-      ![Agent](../../../../../translated_images/sw/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Bonyeza kichupo cha `Evaluations` kuona tathmini za moja kwa moja zilizofanywa juu ya majibu ya wakala. Hii ni pamoja na tathmini za usalama (mfano, Kujidhalilisha) na tathmini maalum za wakala (mfano, Utatuzi wa nia, Ufuataji wa kazi).
-
-      ![Agent](../../../../../translated_images/sw/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Mwisho lakini si wa mwisho, bonyeza kichupo cha `Monitoring` kwenye menyu ya pembeni.
-
-      - Chagua kichupo cha `Resource usage` kwenye ukurasa unaoonyeshwa - na tazama vipimo.
-      - Fuatilia matumizi ya programu kwa kuzingatia gharama (tokeni) na mzigo (maombi).
-      - Fuatilia ucheleweshaji wa programu hadi bayte ya kwanza (usindikaji wa ingizo) na bayte ya mwisho (matokeo).
-
-      ![Agent](../../../../../translated_images/sw/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Mabadiliko ya Mazingira
-
-Hadi sasa, tumepitia utoaji katika kivinjari - na kuthibitisha kuwa miundombinu yetu imetolewa na programu inafanya kazi. Lakini kufanya kazi na msimbo wa programu kwanza, tunahitaji kusanidi mazingira yetu ya maendeleo ya ndani na mabadiliko muhimu yanayohitajika kufanya kazi na rasilimali hizi. Kutumia `azd` kunarahisisha hili.
-
-1. Azure Developer CLI [hutumia mabadiliko ya mazingira](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash) kuhifadhi na kusimamia usanidi kwa ajili ya utoaji wa programu.
-
-1. Mabadiliko ya mazingira huhifadhiwa katika `.azure/<env-name>/.env` - hii huwazuia kwa mazingira ya `env-name` yaliyotumika wakati wa utoaji na kusaidia kutenganisha mazingira kwa malengo tofauti ya utoaji ndani ya hifadhidata moja.
-
-1. Mabadiliko ya mazingira huwa yanapakiwa moja kwa moja na amri ya `azd` kila wakati inapoendesha amri maalum (mfano, `azd up`). Kumbuka kwamba `azd` haisomei moja kwa moja mabadiliko ya mazingira ya _ngazi ya OS_ (mfano, yaliyo wekwa kwenye shell) - badala yake tumia `azd set env` na `azd get env` kuhamisha taarifa ndani ya scripts.
-
-
-Hebu tujaribu amri chache:
-
-1. Pata mabadiliko yote ya mazingira yaliyowekwa kwa `azd` katika mazingira haya:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Unaona kitu kama:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Pata thamani maalum - mfano, nataka kujua kama tumeweka thamani ya `AZURE_AI_AGENT_MODEL_NAME`
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Unaona kitu kama hiki - hakuwekwa kwa chaguo la kawaida!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Weka mabadiliko mapya ya mazingira kwa `azd`. Hapa, tunasasisha jina la modeli ya wakala. _Kumbuka: mabadiliko yoyote yatakayo wekwa yataonyeshwa moja kwa moja katika faili `.azure/<env-name>/.env`.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Sasa, tunapaswa kuona thamani imewekwa:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Kumbuka kuwa baadhi ya rasilimali ni endelevu (mfano, utoaji wa modeli) na zitahitaji zaidi ya `azd up` moja tu kufanikisha utoaji upya. Hebu tujaribu kuondoa utoaji wa awali na utoe upya na mabadiliko ya mabadiliko ya mazingira.
-
-1. **Sasisha tena** Ikiwa tayari ulitoa miundombinu kwa kutumia kiolezo cha azd - unaweza _kusasisha_ hali ya mabadiliko ya mazingira ya ndani kulingana na hali halisi ya utoaji wako wa Azure kwa kutumia amri hii:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      Huu ni njia yenye nguvu ya _sync_ mabadiliko ya mazingira katika mazingira mawili au zaidi ya maendeleo ya ndani (kwa mfano, timu yenye waendelezaji kadhaa) - kuruhusu miundombinu iliyowekwa kutumika kama ukweli wa msingi kwa hali ya mabadiliko ya mazingira. Wanachama wa timu wanahitaji tu _refresh_ mabadiliko kupata upatanisho tena.
-
----
-
-## 9. Hongera 🏆
-
-Umeumaliza mchakato wa kazi mzima ambapo:
-
-- [X] Umechagua Kiolezo cha AZD Unachotaka Kutumia
-- [X] Umefungua kiolezo katika mazingira yanayotegemewa ya maendeleo
-- [X] Umetumia Kiolezo na kuthibitisha kinafanya kazi
+Endelea kwenye [Changanua Kiolezo](3-Deconstruct-AI-Template.md).
 
 ---
 

@@ -1,111 +1,113 @@
-# Çok Ajanlı Koordinasyon Desenleri
+# Çoklu Aracı Koordinasyon Desenleri
 
-⏱️ **Tahmini Süre**: 60-75 dakika | 💰 **Tahmini Maliyet**: ~$100-300/ay | ⭐ **Zorluk**: İleri
+⏱️ **Tahmini Süre**: 60-75 dakika okuma; uygulamak için birkaç saat | 💰 **Tahmini Maliyet**: iş yüküne bağlı | ⭐ **Karmaşıklık**: İleri
 
 **📚 Öğrenme Yolu:**
-- ← Önceki: [Capacity Planning](capacity-planning.md) - Kaynak boyutlandırma ve ölçeklendirme stratejileri
-- 🎯 **Şu Anda Buradasınız**: Çok Ajanlı Koordinasyon Desenleri (Orkestrasyon, iletişim, durum yönetimi)
-- → Sonraki: [SKU Selection](sku-selection.md) - Doğru Azure hizmetlerini seçme
-- 🏠 [Kurs Anasayfası](../../README.md)
+- ← Önceki: [Kapasite Planlama](capacity-planning.md) - Kaynak boyutlandırma ve ölçeklendirme stratejileri
+- 🎯 **Şu An Buradasınız**: Çoklu Aracı Koordinasyon Desenleri (Orkestrasyon, iletişim, durum yönetimi)
+- → Sonraki: [SKU Seçimi](sku-selection.md) - Doğru Azure hizmetlerini seçme
+- 🏠 [Kurs Ana Sayfası](../../README.md)
 
 ---
 
 ## Neler Öğreneceksiniz
 
-Bu dersi tamamlayarak:
-- **Çok-ajan mimarisi** desenlerini ve ne zaman kullanılacağını anlayacaksınız
-- **Orkestrasyon desenlerini** (merkezi, merkezi olmayan, hiyerarşik) uygulayacaksınız
-- **Ajan iletişimi** stratejilerini tasarlayacaksınız (senkron, asincron, olay tabanlı)
-- Dağıtık ajanlar arasında **paylaşılan durumu** yöneteceksiniz
-- AZD ile Azure üzerinde **çok-ajan sistemlerini** dağıtacaksınız
-- Gerçek dünya AI senaryoları için **koordinasyon desenlerini** uygulayacaksınız
-- Dağıtık ajan sistemlerini izleyecek ve hata ayıklayacaksınız
+Bu dersi tamamladığınızda şunları yapabileceksiniz:
+- Anlama **çoklu aracı mimarisi** desenlerini ve bunların ne zaman kullanılacağını
+- Uygulama **orkestrasyon desenlerini** (merkezî, merkeziyetsiz, hiyerarşik)
+- Tasarlama **aracı iletişimi** stratejilerini (eşzamanlı, eşzamansız, olay güdümlü)
+- Yönetme **paylaşılan durumu** dağıtık aracılar genelinde
+- Dağıtma **çoklu aracı sistemlerini** Azure üzerinde AZD ile
+- Uygulama **koordinasyon desenlerini** gerçek dünyadaki yapay zekâ senaryolarına
+- Dağıtık aracı sistemlerini izleme ve hata ayıklama
 
-## Neden Çok Ajanlı Koordinasyon Önemli
+## Çoklu Aracı Koordinasyonu Neden Önemlidir?
 
-### Evrim: Tek Ajan’dan Çok Ajan’a
+### Evrim: Tek Aracıdan Çoklu Aracıya
 
-**Tek Ajan (Basit):**
+**Tek Aracı (Basit):**
 ```
 User → Agent → Response
 ```
-- ✅ Anlaşılması ve uygulanması kolay
-- ✅ Basit görevler için hızlı
-- ❌ Tek modelin yetenekleriyle sınırlı
+- ✅ Anlaması ve uygulaması kolay
+- ✅ Basit görevlerde hızlı
+- ❌ Tek bir modelin yetenekleriyle sınırlı
 - ❌ Karmaşık görevleri paralelleştiremez
 - ❌ Uzmanlaşma yok
 
-**Çok Ajanlı Sistem (İleri):**
+**Çoklu Aracı Sistemi (İleri):**
 ```mermaid
 graph TD
-    Orchestrator[Orkestratör] --> Agent1[Ajan1<br/>Planlama]
-    Orchestrator --> Agent2[Ajan2<br/>Kodlama]
-    Orchestrator --> Agent3[Ajan3<br/>İnceleme]
-```- ✅ Belirli görevler için uzman ajanlar
+    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>Plan]
+    Orchestrator --> Agent2[Agent2<br/>Code]
+    Orchestrator --> Agent3[Agent3<br/>Review]
+```
+- ✅ Belirli görevler için uzmanlaşmış aracılar
 - ✅ Hız için paralel yürütme
-- ✅ Modüler ve sürdürülebilir
-- ✅ Karmaşık iş akışlarında daha iyi
+- ✅ Modüler ve bakımı kolay
+- ✅ Karmaşık iş akışlarında daha başarılı
 - ⚠️ Koordinasyon mantığı gerektirir
 
-**Benzetme**: Tek ajan, tüm işleri yapan tek kişiye benzer. Çok ajanlı yapı ise her üyenin uzmanlaştığı (araştırmacı, geliştirici, gözden geçiren, yazar) bir ekip gibidir ve birlikte çalışır.
+**Benzetme**: Tek aracı, tüm işleri yapan tek bir kişi gibidir. Çoklu aracı ise her üyesinin uzmanlık becerileri olduğu bir ekip gibidir (araştırmacı, kodlayıcı, gözden geçiren, yazar) birlikte çalışır.
 
 ---
 
 ## Temel Koordinasyon Desenleri
 
-### Desen 1: Ardışık Koordinasyon (Sorumluluk Zinciri)
+### Desen 1: Sıralı Koordinasyon (Sorumluluk Zinciri)
 
-**Ne zaman kullanılır**: Görevler belirli bir sırayla tamamlanmalıdır, her ajan önceki çıktıya dayanır.
+**Ne zaman kullanılır**: Görevlerin belirli bir sırayla tamamlanması ve her aracının önceki çıktıyı temel alması gerektiğinde.
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Orchestrator
-    participant Agent1 as Araştırma Ajanı
-    participant Agent2 as Yazar Ajanı
-    participant Agent3 as Editör Ajanı
+    participant Agent1 as Research Agent
+    participant Agent2 as Writer Agent
+    participant Agent3 as Editor Agent
     
-    User->>Orchestrator: "Yapay zeka hakkında makale yaz"
-    Orchestrator->>Agent1: Konuyu araştır
-    Agent1-->>Orchestrator: Araştırma sonuçları
-    Orchestrator->>Agent2: Taslak yaz (araştırmayı kullanarak)
-    Agent2-->>Orchestrator: Taslak makale
-    Orchestrator->>Agent3: Düzelt ve geliştir
-    Agent3-->>Orchestrator: Nihai makale
-    Orchestrator-->>User: Düzeltilmiş makale
+    User->>Orchestrator: "Write article about AI"
+    Orchestrator->>Agent1: Research topic
+    Agent1-->>Orchestrator: Research results
+    Orchestrator->>Agent2: Write draft (using research)
+    Agent2-->>Orchestrator: Draft article
+    Orchestrator->>Agent3: Edit and improve
+    Agent3-->>Orchestrator: Final article
+    Orchestrator-->>User: Polished article
     
-    Note over User,Agent3: Sıralı: Her adım öncekinin tamamlanmasını bekler
+    Note over User,Agent3: Sequential: Each step waits for previous
 ```
-**Faydalar:**
-- ✅ Net veri akışı
+
+**Avantajlar:**
+- ✅ Veri akışı açık
 - ✅ Hata ayıklaması kolay
-- ✅ Öngörülebilir yürütme sırası
+- ✅ Yürütme sırası öngörülebilir
 
 **Sınırlamalar:**
 - ❌ Daha yavaş (paralellik yok)
-- ❌ Bir hata tüm zinciri engeller
-- ❌ Karşılıklı bağımlı görevleri yönetemez
+- ❌ Tek bir hata tüm zinciri durdurur
+- ❌ Birbirine bağlı görevleri işleyemez
 
-**Örnek Kullanım Durumları:**
-- İçerik oluşturma hattı (araştırma → yazma → düzenleme → yayınlama)
-- Kod üretimi (planlama → uygulama → test → dağıtım)
+**Örnek Kullanım Alanları:**
+- İçerik oluşturma hattı (araştır → yaz → düzenle → yayımla)
+- Kod üretimi (planla → uygula → test et → dağıt)
 - Rapor oluşturma (veri toplama → analiz → görselleştirme → özet)
 
 ---
 
-### Desen 2: Paralel Koordinasyon (Fan-Out/Fan-In)
+### Desen 2: Paralel Koordinasyon (Birden Çok Yöne Dağıtma/Tek Noktada Toplama)
 
-**Ne zaman kullanılır**: Bağımsız görevler aynı anda çalışabilir, sonuçlar sonunda birleştirilir.
+**Ne zaman kullanılır**: Bağımsız görevler eşzamanlı çalışabilir ve sonuçlar sonunda birleştirilebilir olduğunda.
 
 ```mermaid
 graph TB
-    User[Kullanıcı İsteği]
-    Orchestrator[Orkestratör]
-    Agent1[Analiz Ajanı]
-    Agent2[Araştırma Ajanı]
-    Agent3[Veri Ajanı]
-    Aggregator[Sonuç Toplayıcı]
-    Response[Birleştirilmiş Yanıt]
+    User[User Request]
+    Orchestrator[Orchestrator]
+    Agent1[Analysis Agent]
+    Agent2[Research Agent]
+    Agent3[Data Agent]
+    Aggregator[Result Aggregator]
+    Response[Combined Response]
     
     User --> Orchestrator
     Orchestrator --> Agent1
@@ -119,7 +121,8 @@ graph TB
     style Orchestrator fill:#2196F3,stroke:#1976D2,stroke-width:3px,color:#fff
     style Aggregator fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**Faydalar:**
+
+**Avantajlar:**
 - ✅ Hızlı (paralel yürütme)
 - ✅ Hata toleranslı (kısmi sonuçlar kabul edilebilir)
 - ✅ Yatay olarak ölçeklenir
@@ -129,26 +132,26 @@ graph TB
 - ⚠️ Toplama mantığı gerekir
 - ⚠️ Karmaşık durum yönetimi
 
-**Örnek Kullanım Durumları:**
-- Çok kaynaklı veri toplama (API'ler + veritabanları + web kazıma)
-- Rekabetçi analiz (birden çok model çözüm üretir, en iyisi seçilir)
-- Çeviri hizmetleri (aynı anda birden fazla dile çeviri)
+**Örnek Kullanım Alanları:**
+- Birden çok kaynaktan veri toplama (API'ler + veritabanları + web kazıma)
+- Rekabet analizi (birden çok model çözüm üretir, en iyisi seçilir)
+- Çeviri hizmetleri (birden çok dile eşzamanlı çeviri)
 
 ---
 
-### Desen 3: Hiyerarşik Koordinasyon (Yönetici-İşçi)
+### Desen 3: Hiyerarşik Koordinasyon (Yönetici-Çalışan)
 
-**Ne zaman kullanılır**: Alt görevleri olan karmaşık iş akışları, delege edilmesi gereken işler.
+**Ne zaman kullanılır**: Alt görevlere ayrılması ve yetki devri gereken karmaşık iş akışlarında.
 
 ```mermaid
 graph TB
-    Master[Ana Orkestratör]
-    Manager1[Araştırma Yöneticisi]
-    Manager2[İçerik Yöneticisi]
-    W1[Web Kazıyıcı]
-    W2[Makale Analizörü]
-    W3[Yazar]
-    W4[Editör]
+    Master[Master Orchestrator]
+    Manager1[Research Manager]
+    Manager2[Content Manager]
+    W1[Web Scraper]
+    W2[Paper Analyzer]
+    W3[Writer]
+    W4[Editor]
     
     Master --> Manager1
     Master --> Manager2
@@ -161,75 +164,77 @@ graph TB
     style Manager1 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style Manager2 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
 ```
-**Faydalar:**
+
+**Avantajlar:**
 - ✅ Karmaşık iş akışlarını yönetir
-- ✅ Modüler ve sürdürülebilir
-- ✅ Net sorumluluk sınırları
+- ✅ Modüler ve bakımı kolay
+- ✅ Sorumluluk sınırları açık
 
 **Sınırlamalar:**
 - ⚠️ Daha karmaşık mimari
 - ⚠️ Daha yüksek gecikme (birden çok koordinasyon katmanı)
-- ⚠️ Sofistike orkestrasyon gerektirir
+- ⚠️ Gelişmiş orkestrasyon gerektirir
 
-**Örnek Kullanım Durumları:**
+**Örnek Kullanım Alanları:**
 - Kurumsal belge işleme (sınıflandır → yönlendir → işle → arşivle)
-- Çok aşamalı veri boru hatları (al → temizle → dönüştür → analiz et → raporla)
+- Çok aşamalı veri hatları (al → temizle → dönüştür → analiz et → raporla)
 - Karmaşık otomasyon iş akışları (planlama → kaynak tahsisi → yürütme → izleme)
 
 ---
 
-### Desen 4: Olay Tabanlı Koordinasyon (Yayınla-Abone Ol)
+### Desen 4: Olay Güdümlü Koordinasyon (Yayımla-Abone Ol)
 
-**Ne zaman kullanılır**: Ajanlar olaylara tepki vermelidir, gevşek bağlılık istenir.
+**Ne zaman kullanılır**: Aracıların olaylara tepki vermesi ve gevşek bağlılığın istenmesi gerektiğinde.
 
 ```mermaid
 sequenceDiagram
-    participant Agent1 as Veri Toplayıcı
+    participant Agent1 as Data Collector
     participant EventBus as Azure Service Bus
-    participant Agent2 as Analizör
-    participant Agent3 as Bildirici
-    participant Agent4 as Arşivleyici
+    participant Agent2 as Analyzer
+    participant Agent3 as Notifier
+    participant Agent4 as Archiver
     
-    Agent1->>EventBus: Yayınla "VeriAlındı" olayı
-    EventBus->>Agent2: Abone ol: Veriyi analiz et
-    EventBus->>Agent3: Abone ol: Bildirim gönder
-    EventBus->>Agent4: Abone ol: Veriyi arşivle
+    Agent1->>EventBus: Publish "DataReceived" event
+    EventBus->>Agent2: Subscribe: Analyze data
+    EventBus->>Agent3: Subscribe: Send notification
+    EventBus->>Agent4: Subscribe: Archive data
     
-    Note over Agent1,Agent4: Tüm aboneler bağımsız olarak işler
+    Note over Agent1,Agent4: All subscribers process independently
     
-    Agent2->>EventBus: Yayınla "AnalizTamamlandı" olayı
-    EventBus->>Agent3: Abone ol: Analiz raporu gönder
+    Agent2->>EventBus: Publish "AnalysisComplete" event
+    EventBus->>Agent3: Subscribe: Send analysis report
 ```
-**Faydalar:**
-- ✅ Ajanlar arasında gevşek bağlılık
-- ✅ Yeni ajan eklemek kolay (sadece abone ol)
-- ✅ Asenkron işlem
-- ✅ Dayanıklı (mesaj kalıcılığı)
+
+**Avantajlar:**
+- ✅ Aracılar arasında gevşek bağlılık
+- ✅ Yeni aracı eklemek kolay (yalnızca abone ol)
+- ✅ Eşzamansız işleme
+- ✅ Dayanıklı (ileti kalıcılığı)
 
 **Sınırlamalar:**
 - ⚠️ Nihai tutarlılık
 - ⚠️ Karmaşık hata ayıklama
-- ⚠️ Mesaj sıralama zorlukları
+- ⚠️ İleti sıralama zorlukları
 
-**Örnek Kullanım Durumları:**
+**Örnek Kullanım Alanları:**
 - Gerçek zamanlı izleme sistemleri (uyarılar, panolar, günlükler)
-- Çok kanallı bildirimler (e-posta, SMS, push, Slack)
-- Veri işleme boru hatları (aynı verinin birden çok tüketicisi)
+- Çok kanallı bildirimler (e-posta, SMS, anlık bildirim, Slack)
+- Veri işleme hatları (aynı veriyi kullanan birden çok tüketici)
 
 ---
 
-### Desen 5: Konsensüs Tabanlı Koordinasyon (Oylama/Quorum)
+### Desen 5: Uzlaşma Tabanlı Koordinasyon (Oylama/Yeter Sayı)
 
-**Ne zaman kullanılır**: İlerlemeden önce birden çok ajanın anlaşması gerekir.
+**Ne zaman kullanılır**: Devam etmeden önce birden çok aracının uzlaşması gerektiğinde.
 
 ```mermaid
 graph TB
-    Input[Girdi Görevi]
-    Agent1[Ajan 1: gpt-4.1]
-    Agent2[Ajan 2: Claude]
-    Agent3[Ajan 3: Gemini]
-    Voter[Konsensüs Oylayıcısı]
-    Output[Uzlaşılan Çıktı]
+    Input[Input Task]
+    Agent1[Agent 1: gpt-4.1]
+    Agent2[Agent 2: Claude]
+    Agent3[Agent 3: Gemini]
+    Voter[Consensus Voter]
+    Output[Agreed Output]
     
     Input --> Agent1
     Input --> Agent2
@@ -241,42 +246,43 @@ graph TB
     
     style Voter fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
 ```
-**Faydalar:**
+
+**Avantajlar:**
 - ✅ Daha yüksek doğruluk (birden çok görüş)
-- ✅ Hata toleranslı (azınlık hataları kabul edilebilir)
-- ✅ Yerleşik kalite güvencesi
+- ✅ Hata toleranslı (azınlıktaki hatalar kabul edilebilir)
+- ✅ Kalite güvencesi yerleşik
 
 **Sınırlamalar:**
-- ❌ Pahalı (birden çok model çağrısı)
-- ❌ Daha yavaş (tüm ajanların beklenmesi)
+- ❌ Maliyetli (birden çok model çağrısı)
+- ❌ Daha yavaş (tüm aracıları bekleme)
 - ⚠️ Çatışma çözümü gerekir
 
-**Örnek Kullanım Durumları:**
-- İçerik moderasyonu (birden çok model içeriği inceler)
-- Kod incelemesi (birden çok linter/analyzer)
-- Tıbbi teşhis (birden çok AI modeli, uzman doğrulaması)
+**Örnek Kullanım Alanları:**
+- İçerik denetimi (birden çok model içeriği inceler)
+- Kod incelemesi (birden çok lint aracı/analiz aracı)
+- Tıbbi teşhis (birden çok yapay zekâ modeli, uzman doğrulaması)
 
 ---
 
-## Mimari Genel Bakış
+## Mimariye Genel Bakış
 
-### Azure Üzerinde Tam Çok Ajanlı Sistem
+### Azure'da Eksiksiz Çoklu Aracı Sistemi
 
 ```mermaid
 graph TB
-    User[Kullanıcı/API İstemcisi]
-    APIM[Azure API Yönetimi]
-    Orchestrator[Orkestratör Hizmeti<br/>Konteyner Uygulaması]
-    ServiceBus[Azure Service Bus<br/>Olay Hub]
+    User[User/API Client]
+    APIM[Azure API Management]
+    Orchestrator[Orchestrator Service<br/>Container App]
+    ServiceBus[Azure Service Bus<br/>Queues / Topics]
     
-    Agent1[Araştırma Ajanı<br/>Konteyner Uygulaması]
-    Agent2[Yazar Ajanı<br/>Konteyner Uygulaması]
-    Agent3[Analist Ajanı<br/>Konteyner Uygulaması]
-    Agent4[İnceleyici Ajanı<br/>Konteyner Uygulaması]
+    Agent1[Research Agent<br/>Container App]
+    Agent2[Writer Agent<br/>Container App]
+    Agent3[Analyst Agent<br/>Container App]
+    Agent4[Reviewer Agent<br/>Container App]
     
-    CosmosDB[(Cosmos DB<br/>Paylaşılan Durum)]
-    Storage[Azure Depolama<br/>Artefaktlar]
-    AppInsights[Application Insights<br/>İzleme]
+    CosmosDB[(Cosmos DB<br/>Shared State)]
+    Storage[Azure Storage<br/>Artifacts]
+    AppInsights[Application Insights<br/>Monitoring]
     
     User --> APIM
     APIM --> Orchestrator
@@ -307,17 +313,20 @@ graph TB
     style ServiceBus fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style CosmosDB fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**Ana Bileşenler:**
 
-| Component | Purpose | Azure Service |
+**Temel Bileşenler:**
+
+| Bileşen | Amaç | Azure Hizmeti |
 |-----------|---------|---------------|
-| **API Gateway** | Giriş noktası, hız sınırlandırma, kimlik doğrulama | API Management |
-| **Orchestrator** | Ajan iş akışlarını koordine eder | Container Apps |
-| **Message Queue** | Asenkron iletişim | Service Bus / Event Hubs |
-| **Agents** | Uzmanlaşmış AI çalışanları | Container Apps / Functions |
-| **State Store** | Paylaşılan durum, görev takibi | Cosmos DB |
-| **Artifact Storage** | Belgeler, sonuçlar, günlükler | Blob Storage |
-| **Monitoring** | Dağıtık izleme, günlükler | Application Insights |
+| **API Ağ Geçidi** | Giriş noktası, hız sınırlama, kimlik doğrulama | API Management |
+| **Orkestratör** | Aracı iş akışlarını koordine eder | Container Apps |
+| **İleti Kuyruğu** | Eşzamansız iletişim | Service Bus / Event Hubs |
+| **Aracılar** | Uzmanlaşmış yapay zekâ çalışanları | Container Apps / Functions |
+| **Durum Deposu** | Paylaşılan durum, görev izleme | Cosmos DB |
+| **Yapıt Depolama** | Belgeler, sonuçlar, günlükler | Blob Storage |
+| **İzleme** | Dağıtık izleme, günlükler | Application Insights |
+
+Service Bus kuyrukları/konular ve Event Hubs, farklı teslimat ve/tüketim modellerine sahip ayrı hizmetlerdir; Event Hubs, aşağıdaki Service Bus çalışan kodunun doğrudan yerine kullanılamaz. Paralellik, kalıcı iletiler ve model oylaması tek başına hata toleransını veya daha yüksek doğruluğu garanti etmez.
 
 ---
 
@@ -326,39 +335,45 @@ graph TB
 ### Gerekli Araçlar
 
 ```bash
-# Azure Developer CLI'yi doğrulayın
+# Verify Azure Developer CLI
 azd version
-# ✅ Beklenen: azd sürüm 1.0.0 veya daha yüksek
+# Command reference baseline: azd 1.37.2
 
-# Azure CLI'yi doğrulayın
+# Verify Azure CLI
 az --version
-# ✅ Beklenen: azure-cli 2.50.0 veya daha yüksek
+# ✅ Expected: azure-cli 2.50.0 or higher
 
-# Docker'ı doğrulayın (yerel test için)
+# Verify Docker (for local testing)
 docker --version
-# ✅ Beklenen: Docker sürüm 20.10 veya daha yüksek
+# ✅ Expected: Docker version 20.10 or higher
 ```
 
 ### Azure Gereksinimleri
 
-- Aktif Azure aboneliği
-- Oluşturma izinleri:
+- Etkin Azure aboneliği
+- Şunları oluşturma izinleri:
   - Container Apps
-  - Service Bus namespaces
+  - Service Bus ad alanları
   - Cosmos DB hesapları
-  - Storage hesapları
+  - Depolama hesapları
   - Application Insights
 
-### Bilgi Önkoşulları
+### Bilgi Ön Koşulları
 
-Tamamlamış olmalısınız:
-- [Configuration Management](../chapter-03-configuration/configuration.md)
-- [Authentication & Security](../chapter-03-configuration/authsecurity.md)
-- [Microservices Example](../../../../examples/microservices)
+Şunları tamamlamış olmanız gerekir:
+- [Yapılandırma Yönetimi](../chapter-03-configuration/configuration.md)
+- [Kimlik Doğrulama ve Güvenlik](../chapter-03-configuration/authsecurity.md)
+- [Mikro hizmet örneği](../../../../examples/microservices)
 
 ---
 
-## Uygulama Rehberi
+## Uygulama Kılavuzu
+
+> **Dağıtılabilir bir laboratuvar değil, tasarım parçaları:** Proje ağacı ve `File:` aşağıdaki etiketler, kendi projenizde oluşturmanız gereken dosyaları açıklar; bu depoda eksiksiz bir `multi-agent-system` uygulama bulunmaz. Eksik parçalar arasında ana/parametre şablonları, Container Apps ortamı/kayıt defteri, Dockerfile'lar ve bağımlılık kilit dosyaları, Cosmos veritabanı/kapsayıcı kurulumu, model dağıtımları, kimlik/rol yapılandırması, ölçeklendirme kuralları ve paralel çalışanların/kuyrukları yer alır. Bu dosyaların `azd init` oluşturulmasını veya parçacıkların değiştirilmeden `azd up` dağıtılmasını beklemeyin. Çalıştırılabilir bir başlangıç noktası için [Çoklu Aracı Temelleri](../chapter-05-multi-agent/multi-agent-basics.md).
+
+**Çalışma zamanı varsayımları:** Python 3.10+, `azure-servicebus`, `azure-cosmos`, `openai`, Flask ve (izleme için) `azure-monitor-opentelemetry`; her hizmet görüntüsünde Python içe aktarma yoluna ekleyin. Cosmos `shared` kapsayıcısı, bölüm anahtarıyla önceden oluşturulmuş olmalıdır `agent-state/tasks` . Anahtar tabanlı bağlantılar bu parçacıkları basitleştirir; ancak üretim için önerilen yöntem değildir: kapsamı sınırlandırılmış Service Bus ile yönetilen kimlikleri tercih edin `/id`ve Cosmos/OpenAI veri düzlemi rolleri. Anahtarları çıktılarda veya günlüklerde açığa çıkarmayın./Service Bus teslimatı
+
+en az bir kez yapılır **Her görev için idempotensi durumunu kalıcı olarak saklayın**. ve adımı **iyimser eşzamanlılık denetimi kullanın**, ETag'leri (durumu okuma) değiştirme/yazma işlemlerinde kullanın ve uzun süreli işlemler sırasında ileti kilitlerini yenileyin. Aşağıdaki basit durum yöneticisi yalnızca sıralı çalışmayı destekler ve bu üretim güvencelerini uygulamaz./Proje Yapısı
 
 ### Proje Yapısı
 
@@ -392,11 +407,11 @@ multi-agent-system/
 
 ---
 
-## Ders 1: Ardışık Koordinasyon Deseni
+## Ders 1: Sıralı Koordinasyon Deseni
 
-### Uygulama: İçerik Oluşturma İş Akışı
+### Uygulama: İçerik Oluşturma Hattı
 
-Şimdi ardışık bir iş akışı oluşturalım: Araştırma → Yazma → Düzenleme → Yayınlama
+Sıralı bir hat tasarlayalım: Araştır → Yaz → Düzenle. Yayımlama bu örneğin kapsamı dışındadır.
 
 ### 1. AZD Yapılandırması
 
@@ -483,7 +498,8 @@ resource editorQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'
 }
 
 output namespace string = serviceBusNamespace.name
-output connectionString string = listKeys('${serviceBusNamespace.id}/AuthorizationRules/RootManageSharedAccessKey', serviceBusNamespace.apiVersion).primaryConnectionString
+// Do not output RootManageSharedAccessKey. Resolve scoped credentials
+// securely or use managed identity in the application and scale rules.
 ```
 
 ### 3. Paylaşılan Durum Yöneticisi
@@ -492,7 +508,7 @@ output connectionString string = listKeys('${serviceBusNamespace.id}/Authorizati
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 class StateManager:
@@ -513,7 +529,7 @@ class StateManager:
             'type': task_type,
             'status': 'pending',
             'input': input_data,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'steps': []
         }
         self.container.create_item(task)
@@ -525,7 +541,7 @@ class StateManager:
         
         task['steps'].append({
             'name': step_name,
-            'completed_at': datetime.utcnow().isoformat(),
+            'completed_at': datetime.now(timezone.utc).isoformat(),
             'result': result
         })
         
@@ -537,7 +553,7 @@ class StateManager:
         task = self.container.read_item(task_id, partition_key=task_id)
         task['status'] = 'completed'
         task['result'] = final_result
-        task['completed_at'] = datetime.utcnow().isoformat()
+        task['completed_at'] = datetime.now(timezone.utc).isoformat()
         self.container.replace_item(task_id, task)
         return task
     
@@ -546,7 +562,7 @@ class StateManager:
         return self.container.read_item(task_id, partition_key=task_id)
 ```
 
-### 4. Orkestratör Servisi
+### 4. Orkestratör Hizmeti
 
 **Dosya: `src/orchestrator/app.py`**
 
@@ -561,7 +577,7 @@ from shared.state_manager import StateManager
 app = Flask(__name__)
 state_manager = StateManager()
 
-# Service Bus bağlantısı
+# Service Bus connection
 servicebus_connection_str = os.environ['SERVICEBUS_CONNECTION_STRING']
 servicebus_client = ServiceBusClient.from_connection_string(servicebus_connection_str)
 
@@ -572,15 +588,15 @@ def health():
 @app.route('/create-content', methods=['POST'])
 def create_content():
     """
-    Sequential workflow: Research → Write → Edit → Publish
+    Sequential workflow: Research → Write → Edit (returns a draft; no publishing)
     """
-    data = request.json
+    data = request.get_json(silent=True) or {}
     topic = data.get('topic')
     
     if not topic:
         return jsonify({'error': 'Topic required'}), 400
     
-    # Durum deposunda görev oluştur
+    # Create task in state store
     task_id = str(uuid.uuid4())
     task = state_manager.create_task(
         task_id=task_id,
@@ -588,13 +604,13 @@ def create_content():
         input_data={'topic': topic}
     )
     
-    # Araştırma ajanına mesaj gönder (ilk adım)
+    # Send message to research agent (first step)
     sender = servicebus_client.get_queue_sender('research-tasks')
     message = ServiceBusMessage(
         body=json.dumps({
             'task_id': task_id,
             'topic': topic,
-            'next_queue': 'writer-tasks'  # Sonuçlar nereye gönderilecek
+            'next_queue': 'writer-tasks'  # Where to send results
         }),
         content_type='application/json'
     )
@@ -606,7 +622,7 @@ def create_content():
         'task_id': task_id,
         'status': 'started',
         'workflow': 'sequential',
-        'steps': ['research', 'write', 'edit', 'publish'],
+        'steps': ['research', 'write', 'edit'],
         'message': 'Content creation pipeline initiated'
     }), 202
 
@@ -623,7 +639,7 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
 ```
 
-### 5. Araştırma Ajanı
+### 5. Araştırma Aracısı
 
 **Dosya: `src/agents/research/app.py`**
 
@@ -635,7 +651,7 @@ import os
 import time
 from shared.state_manager import StateManager
 
-# İstemcileri başlat
+# Initialize clients
 state_manager = StateManager()
 servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
@@ -643,7 +659,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -655,9 +671,9 @@ def process_research_task(message_data):
     
     print(f"🔬 Researching: {topic}")
     
-    # Araştırma için Microsoft Foundry modellerini çağır
+    # Call Microsoft Foundry Models for research
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a research assistant. Provide comprehensive research on the given topic."},
             {"role": "user", "content": f"Research this topic thoroughly: {topic}"}
@@ -667,14 +683,14 @@ def process_research_task(message_data):
     
     research_results = response.choices[0].message.content
     
-    # Durumu güncelle
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='research',
         result={'research': research_results}
     )
     
-    # Sonraki ajana (yazar) gönder
+    # Send to next agent (writer)
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -713,7 +729,7 @@ if __name__ == '__main__':
     main()
 ```
 
-### 6. Yazar Ajan
+### 6. Yazma Aracısı
 
 **Dosya: `src/agents/writer/app.py`**
 
@@ -731,7 +747,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -744,9 +760,9 @@ def process_writing_task(message_data):
     
     print(f"✍️ Writing article: {topic}")
     
-    # Makale yazması için Microsoft Foundry Modellerini çağır
+    # Call Microsoft Foundry Models to write article
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a professional writer. Write engaging, well-structured articles."},
             {"role": "user", "content": f"Based on this research:\n\n{research}\n\nWrite a comprehensive article about: {topic}"}
@@ -756,14 +772,14 @@ def process_writing_task(message_data):
     
     article_draft = response.choices[0].message.content
     
-    # Durumu güncelle
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='writing',
         result={'draft': article_draft}
     )
     
-    # Editöre gönder
+    # Send to editor
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -801,7 +817,7 @@ if __name__ == '__main__':
     main()
 ```
 
-### 7. Editör Ajan
+### 7. Düzenleme Aracısı
 
 **Dosya: `src/agents/editor/app.py`**
 
@@ -819,7 +835,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -831,9 +847,9 @@ def process_editing_task(message_data):
     
     print(f"📝 Editing article: {topic}")
     
-    # Düzenlemek için Microsoft Foundry Modellerini çağır
+    # Call Microsoft Foundry Models to edit
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are an expert editor. Improve grammar, clarity, and structure."},
             {"role": "user", "content": f"Edit and improve this article:\n\n{draft}"}
@@ -843,7 +859,7 @@ def process_editing_task(message_data):
     
     final_article = response.choices[0].message.content
     
-    # Görevi tamamlanmış olarak işaretle
+    # Mark task as complete
     state_manager.complete_task(
         task_id=task_id,
         final_result={
@@ -877,26 +893,27 @@ if __name__ == '__main__':
     main()
 ```
 
-### 8. Dağıtım ve Test
+### 8. Dağıtma ve Test Etme
+
+Bu komutlar **yalnızca eksik proje dosyalarını uyguladıktan sonra geçerlidir**. Etkileşimli Foundry aracı başlatma ayrı bir iş akışıdır; bu Service Bus tasarımını oluşturmaz.
 
 ```bash
-# Seçenek A: Şablon tabanlı dağıtım
-azd init
+# In your completed custom project
 azd up
 
-# Seçenek B: Ajan manifestiyle dağıtım (eklenti gerektirir)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Alternative in a SEPARATE empty folder (GA bundle workflow requires azd >= 1.37.0)
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> Bakınız [AZD AI CLI Komutları](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) tüm `azd ai` bayrakları ve seçenekleri için.
+> Tüm [AZD AI CLI Komutları](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) işaretleri ve seçenekleri için `azd ai` bkz.
 
 ```bash
-# Orkestratör URL'sini al
+# Get orchestrator URL
 ORCHESTRATOR_URL=$(azd env get-values | grep ORCHESTRATOR_URL | cut -d '=' -f2 | tr -d '"')
 
-# İçerik oluştur
+# Create content
 curl -X POST $ORCHESTRATOR_URL/create-content \
   -H "Content-Type: application/json" \
   -d '{"topic": "The Future of AI in Healthcare"}'
@@ -908,12 +925,12 @@ curl -X POST $ORCHESTRATOR_URL/create-content \
   "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "status": "started",
   "workflow": "sequential",
-  "steps": ["research", "write", "edit", "publish"],
+  "steps": ["research", "write", "edit"],
   "message": "Content creation pipeline initiated"
 }
 ```
 
-**Görev ilerlemesini kontrol et:**
+**Görev ilerlemesini denetle:**
 ```bash
 TASK_ID="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 curl $ORCHESTRATOR_URL/task/$TASK_ID
@@ -949,9 +966,9 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ## Ders 2: Paralel Koordinasyon Deseni
 
-### Uygulama: Çok Kaynaklı Araştırma Toplayıcı
+### Uygulama: Çok Kaynaklı Araştırma Toplayıcısı
 
-Çoklu kaynaklardan bilgiyi aynı anda toplayan bir paralel sistem oluşturalım.
+Birden çok kaynaktan eşzamanlı olarak bilgi toplayan paralel bir sistem oluşturalım.
 
 ### Paralel Orkestratör
 
@@ -990,7 +1007,7 @@ def research_parallel():
         }
     )
     
-    # Fan-out: Tüm ajanlara aynı anda gönder
+    # Fan-out: publish sequentially; workers may process concurrently.
     agents = [
         ('web-research-queue', 'web'),
         ('academic-research-queue', 'academic'),
@@ -1041,9 +1058,10 @@ servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
 )
 
-# Görev başına sonuçları takip et
-task_results = defaultdict(list)
-expected_agents = 4  # web, akademik, haber, sosyal
+# Single-process demo only: not durable or shared across replicas.
+# Production: use durable unique (task_id, agent_type) result records.
+task_results = defaultdict(dict)
+expected_agents = 4  # web, academic, news, social
 
 def process_result(message_data):
     """Aggregate results from parallel agents"""
@@ -1051,29 +1069,29 @@ def process_result(message_data):
     agent_type = message_data['agent_type']
     result = message_data['result']
     
-    # Sonucu depola
-    task_results[task_id].append({
+    # Store result
+    task_results[task_id][agent_type] = {
         'agent': agent_type,
         'data': result
-    })
+    }
     
     print(f"📊 Received result from {agent_type} agent ({len(task_results[task_id])}/{expected_agents})")
     
-    # Tüm ajanların tamamlayıp tamamlamadığını kontrol et (fan-in)
+    # Check if all agents completed (fan-in)
     if len(task_results[task_id]) == expected_agents:
         print(f"✅ All agents completed for task {task_id}. Aggregating...")
         
-        # Sonuçları birleştir
+        # Combine results
         aggregated = {
             'query': message_data['query'],
-            'sources': task_results[task_id],
-            'summary': generate_summary(task_results[task_id])
+            'sources': list(task_results[task_id].values()),
+            'summary': generate_summary(list(task_results[task_id].values()))
         }
         
-        # Tamamlandı olarak işaretle
+        # Mark complete
         state_manager.complete_task(task_id, aggregated)
         
-        # Temizle
+        # Clean up
         del task_results[task_id]
         
         print(f"✅ Aggregation complete for task {task_id}")
@@ -1105,129 +1123,94 @@ if __name__ == '__main__':
     main()
 ```
 
-**Paralel Desenin Faydaları:**
-- ⚡ **4x daha hızlı** (ajanlar eşzamanlı çalışır)
-- 🔄 **Hata toleranslı** (kısmi sonuçlar kabul edilebilir)
-- 📈 **Ölçeklenebilir** (daha fazla ajan kolayca eklenir)
+**Paralel Desenin Avantajları:**
+- ⚡ **Potansiyel olarak daha düşük gecikme** (en yavaş çalışanla koordinasyon ek yüküyle sınırlıdır)
+- 🔄 **Kısmi sonuçları destekleyebilir** açık son tarihler ve hata ilkesiyle (temel toplayıcıda uygulanmamıştır)
+- 📈 **Ölçeklenebilir** (kolayca daha fazla aracı ekleyin)
 
 ---
 
-## Pratik Alıştırmalar
+## Uygulamalı Alıştırmalar
 
-### Alıştırma 1: Zaman Aşımı İşleme Ekle ⭐⭐ (Orta)
+### Alıştırma 1: Zaman Aşımı İşleme Ekleyin ⭐⭐ (Orta)
 
-**Amaç**: Toplayıcının yavaş ajanlar için sonsuza kadar beklememesi için zaman aşımı mantığı uygulayın.
+**Hedef**: Yavaş çalışan aracıları sonsuza kadar beklememesi için toplayıcıya zaman aşımı mantığı ekleyin.
+
+**Başlangıç noktası:** Kuyruk çalışanına entegre etmeden önce bu yerel son tarih benzetimini çalıştırın. Yalnızca başka bir ileti geldiğinde denetlenen zaman aşımı, eksik çalışan hiçbir şey göndermezse tetiklenmez.
 
 **Adımlar**:
 
-1. **Toplayıcıya zaman aşımı takibi ekleyin:**
+1. **Toplayıcıya zaman aşımı izleme ekleyin:**
 
 ```python
-from datetime import datetime, timedelta
+import asyncio
 
-task_timeouts = {}  # görev_id -> sonlanma_zamanı
+async def simulated_agent(name, delay):
+    await asyncio.sleep(delay)
+    return {'agent': name, 'result': 'done'}
 
-def process_result(message_data):
-    task_id = message_data['task_id']
-    
-    # İlk sonuç için zaman aşımı ayarla
-    if task_id not in task_timeouts:
-        task_timeouts[task_id] = datetime.utcnow() + timedelta(seconds=30)
-    
-    task_results[task_id].append({
-        'agent': message_data['agent_type'],
-        'data': message_data['result']
-    })
-    
-    # Tamamlandı mı veya zaman aşımına uğradı mı kontrol et
-    if len(task_results[task_id]) == expected_agents or \
-       datetime.utcnow() > task_timeouts[task_id]:
-        
-        print(f"📊 Aggregating with {len(task_results[task_id])}/{expected_agents} results")
-        
-        aggregated = {
-            'query': message_data['query'],
-            'sources': task_results[task_id],
-            'completed_agents': len(task_results[task_id]),
-            'timed_out': len(task_results[task_id]) < expected_agents
-        }
-        
-        state_manager.complete_task(task_id, aggregated)
-        
-        # Temizlik
-        del task_results[task_id]
-        del task_timeouts[task_id]
+async def main():
+    tasks = [asyncio.create_task(simulated_agent(name, delay))
+             for name, delay in [('web', 0.1), ('academic', 0.2),
+                                 ('news', 0.3), ('social', 3)]]
+    done, pending = await asyncio.wait(tasks, timeout=1)
+    results = [task.result() for task in done]
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print({'completed_agents': len(results), 'timed_out': bool(pending)})
+    assert len(results) == 3 and pending
+
+asyncio.run(main())
 ```
 
-2. **Yapay gecikmelerle test edin:**
+2. **Beklenen çıktı:**
 
-```python
-# Bir ajan içinde, yavaş işlemi simüle etmek için gecikme ekleyin
-import time
-time.sleep(35)  # 30 saniyelik zaman aşımını aşıyor
+```text
+{'completed_agents': 3, 'timed_out': True}
 ```
 
-3. **Dağıtın ve doğrulayın:**
+3. **Kuyruk sistemiyle tümleştirme (tasarım görevi):** Görevi oluştururken dağıtım son tarihini ve beklenen aracıları kalıcı olarak kaydedin, gelen sonuçlardan bağımsız olarak düzenli bir son tarih taraması çalıştırın, kısmi sonuçları atomik olarak sonlandırın ve sonlandırılmış görevler için geç gelen/yinelenen iletileri yok sayın. Yerel zaman aşımı, uzak çalışanları iptal etmez.
+
+Yalnızca kendi uyguladığınız proje için:
 
 ```bash
 azd deploy aggregator
 
-# Görevi gönder
+# Submit task
 curl -X POST $ORCHESTRATOR_URL/research-parallel \
   -H "Content-Type: application/json" \
   -d '{"query": "AI safety research"}'
 
-# 30 saniye sonra sonuçları kontrol edin
+# Check results after 30 seconds
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ Başarı Kriterleri:**
-- ✅ Ajanlar eksik olsa bile görev 30 saniye sonra tamamlanır
-- ✅ Yanıt kısmi sonuçları gösterir (`"timed_out": true`)
-- ✅ Mevcut sonuçlar döndürülür (4 ajandan 3'ü)
+**✅ Başarı Ölçütleri:**
+- ✅ Bir aracı görevi tamamlamamış olsa bile yerel test bir saniyelik son tarihten sonra döner
+- ✅ Yanıt kısmi sonuçları belirtir (`"timed_out": true`)
+- ✅ Kullanılabilir sonuçlar döndürülür (4 aracının 3'ü)
 
 **Süre**: 20-25 dakika
 
 ---
 
-### Alıştırma 2: Yeniden Deneme Mantığını Uygula ⭐⭐⭐ (İleri)
+### Alıştırma 2: Yeniden Deneme Mantığı Uygulayın ⭐⭐⭐ (İleri)
 
-**Amaç**: Başarısız ajan görevlerini vazgeçmeden önce otomatik olarak yeniden deneyin.
+**Hedef**: Vazgeçmeden önce başarısız aracı görevlerini otomatik olarak yeniden deneyin.
 
 **Adımlar**:
 
-1. **Orkestratöre yeniden deneme takibi ekleyin:**
+1. **Özel yeniden deneme sayaçlarını yeniden kuyruğa eklemek yerine Service Bus teslim sayımlarını kullanın:**
 
 ```python
-from dataclasses import dataclass
-from typing import Dict
-
-@dataclass
-class RetryConfig:
-    max_retries: int = 3
-    backoff_seconds: int = 5
-
-retry_counts: Dict[str, int] = {}  # message_id -> yeniden_deneme_sayısı
-
-def send_with_retry(queue_name: str, message_data: dict, retry_config: RetryConfig):
-    """Send message with retry metadata"""
-    message_id = message_data.get('message_id', str(uuid.uuid4()))
-    message_data['message_id'] = message_id
-    message_data['retry_count'] = retry_counts.get(message_id, 0)
-    message_data['max_retries'] = retry_config.max_retries
-    
-    sender = servicebus_client.get_queue_sender(queue_name)
-    message = ServiceBusMessage(
-        body=json.dumps(message_data),
-        content_type='application/json',
-        message_id=message_id
-    )
-    
-    with sender:
-        sender.send_messages(message)
+import json
+import time
+# Integration fragment: use a live peek-lock ServiceBusReceiver.
+# Set queue maxDeliveryCount to 4 for one attempt + up to three retries.
 ```
 
-2. **Ajanlara yeniden deneme işleyicisi ekleyin:**
+2. **Aracılara yeniden deneme işleyicisi ekleyin:**
 
 ```python
 def process_with_retry(message, receiver, process_func):
@@ -1235,31 +1218,21 @@ def process_with_retry(message, receiver, process_func):
     try:
         message_data = json.loads(str(message))
         
-        # Mesajı işle
+        # Process the message
         process_func(message_data)
         
-        # Başarılı - tamamlandı
+        # Success - complete
         receiver.complete_message(message)
         
     except Exception as e:
-        message_id = message.message_id
-        retry_count = message_data.get('retry_count', 0)
-        max_retries = message_data.get('max_retries', 3)
-        
-        if retry_count < max_retries:
-            # Yeniden dene: bırak ve artırılmış sayıyla tekrar kuyruğa koy
-            print(f"⚠️ Retry {retry_count + 1}/{max_retries} for message {message_id}")
-            
-            message_data['retry_count'] = retry_count + 1
-            
-            # Gecikmeli olarak aynı kuyruğa geri gönder
-            time.sleep(5 * (retry_count + 1))  # Üstel bekleme
-            send_with_retry(queue_name, message_data, RetryConfig())
-            
-            receiver.complete_message(message)  # Orijinali sil
+        if message.delivery_count < 4:
+            # Bounded exponential delay: 5s, 10s, 20s.
+            # Renew the lock if processing + waiting can exceed its duration.
+            time.sleep(5 * 2 ** (message.delivery_count - 1))
+            receiver.abandon_message(message)
         else:
-            # Maksimum deneme sayısı aşıldı - ölü mesaj kuyruğuna taşı
-            print(f"❌ Max retries exceeded for message {message_id}")
+            # Max retries exceeded - move to dead letter queue
+            print(f"❌ Max attempts exceeded for message {message.message_id}")
             receiver.dead_letter_message(
                 message,
                 reason="MaxRetriesExceeded",
@@ -1267,13 +1240,13 @@ def process_with_retry(message, receiver, process_func):
             )
 ```
 
-3. **Dead letter kuyruğunu izleyin:**
+3. **Ölü mektup kuyruğunu izleyin:**
 
 ```python
 def monitor_dead_letters():
     """Check dead letter queue for failed messages"""
     receiver = servicebus_client.get_queue_receiver(
-        'research-queue',
+        'research-tasks',
         sub_queue='deadletter'
     )
     
@@ -1285,19 +1258,19 @@ def monitor_dead_letters():
             print(f"Description: {message.dead_letter_error_description}")
 ```
 
-**✅ Başarı Kriterleri:**
+**✅ Başarı Ölçütleri:**
 - ✅ Başarısız görevler otomatik olarak yeniden denenir (en fazla 3 kez)
-- ✅ Denemeler arasında üstel geri çekilme (5s, 10s, 15s)
-- ✅ Maksimum denemeden sonra mesajlar dead letter kuyruğuna gider
-- ✅ Dead letter kuyruğu izlenebilir ve tekrar oynatılabilir
+- ✅ Yeniden denemeler arasında üstel geri çekilme (5 sn, 10 sn, 20 sn), gerektiğinde ileti kilidi yenilenerek
+- ✅ En fazla yeniden deneme sayısından sonra iletiler ölü mektup kuyruğuna gider
+- ✅ Ölü mektup iletileri incelenebilir; yeniden oynatma için ayrı bir idempotent kurtarma iş akışı gerekir
 
 **Süre**: 30-40 dakika
 
 ---
 
-### Alıştırma 3: Devre Kesici Uygula ⭐⭐⭐ (İleri)
+### Alıştırma 3: Devre Kesici Uygulayın ⭐⭐⭐ (İleri)
 
-**Amaç**: Başarısız ajanlara yapılan istekleri durdurarak zincirleme hataları önleyin.
+**Hedef**: Başarısız aracıya yönelik istekleri durdurarak zincirleme hataları önleyin.
 
 **Adımlar**:
 
@@ -1305,12 +1278,12 @@ def monitor_dead_letters():
 
 ```python
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 class CircuitState(Enum):
-    CLOSED = "closed"      # Normal çalışma
-    OPEN = "open"          # Arızalı, istekleri reddet
-    HALF_OPEN = "half_open"  # Toparlanıp toparlanmadığını test et
+    CLOSED = "closed"      # Normal operation
+    OPEN = "open"          # Failing, reject requests
+    HALF_OPEN = "half_open"  # Testing if recovered
 
 class CircuitBreaker:
     def __init__(self, failure_threshold=5, timeout_seconds=60):
@@ -1323,8 +1296,8 @@ class CircuitBreaker:
     def call(self, func):
         """Execute function with circuit breaker protection"""
         if self.state == CircuitState.OPEN:
-            # Zaman aşımının dolup dolmadığını kontrol et
-            if datetime.utcnow() - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
+            # Check if timeout expired
+            if datetime.now(timezone.utc) - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
                 self.state = CircuitState.HALF_OPEN
                 print("🔄 Circuit breaker: HALF_OPEN (testing)")
             else:
@@ -1333,7 +1306,8 @@ class CircuitBreaker:
         try:
             result = func()
             
-            # Başarılı
+            # Success
+            self.failure_count = 0 # Count consecutive failures only
             if self.state == CircuitState.HALF_OPEN:
                 self.state = CircuitState.CLOSED
                 self.failure_count = 0
@@ -1343,19 +1317,19 @@ class CircuitBreaker:
             
         except Exception as e:
             self.failure_count += 1
-            self.last_failure_time = datetime.utcnow()
+            self.last_failure_time = datetime.now(timezone.utc)
             
             if self.failure_count >= self.failure_threshold:
                 self.state = CircuitState.OPEN
                 print(f"🔴 Circuit breaker: OPEN (too many failures)")
             
-            raise e
+            raise
 ```
 
-2. **Ajan çağrılarına uygulayın:**
+2. **Aracı çağrılarına uygulayın:**
 
 ```python
-# Orkestratörde
+# In orchestrator
 agent_circuits = {
     'web': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
     'academic': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
@@ -1371,33 +1345,34 @@ def send_to_agent(agent_type, message_data):
         circuit.call(lambda: send_message(agent_type, message_data))
     except Exception as e:
         print(f"⚠️ Skipping {agent_type} agent: {e}")
-        # Diğer ajanlarla devam edin
+        # Continue with other agents
 ```
 
-3. **Devre kesiciyi test edin:**
+Bu devre **gönderme işlemini**, uzak çalışan tarafından tamamlanmasını değil, korur: bir iletiyi başarıyla kuyruğa eklemek, bir aracının çalışır durumda olduğu anlamına gelmez. `send_message` uygulamanızın gönderici işlevidir. Yürütme devreleri için gözlemlenen görev hatalarını/zaman aşımlarını kalıcı bir koordinatöre iletin. Bu bellek içi sınıf, dağıtık bir devre kesici değil, tek işlemli bir gösterimdir.
 
-```bash
-# Tekrarlanan hataları simüle et (bir ajanı durdur)
-az containerapp stop --name web-research-agent --resource-group rg-agents
+3. **Devre kesiciyi yerel olarak test edin:**
 
-# Birden fazla istek gönder
-for i in {1..10}; do
-  curl -X POST $ORCHESTRATOR_URL/research-parallel \
-    -H "Content-Type: application/json" \
-    -d '{"query": "test query '$i'"}'
-  sleep 2
-done
-
-# Günlükleri kontrol et - 5 başarısızlıktan sonra devrenin açık olduğunu görmelisin
-# Container App günlükleri için Azure CLI'yi kullan:
-az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 50
+```python
+# Run after the class definition; no Azure changes required.
+circuit = CircuitBreaker(failure_threshold=5, timeout_seconds=0)
+def fail():
+    raise RuntimeError("simulated failure")
+for _ in range(5):
+    try:
+        circuit.call(fail)
+    except RuntimeError:
+        pass
+assert circuit.state == CircuitState.OPEN
+assert circuit.call(lambda: "recovered") == "recovered"
+assert circuit.state == CircuitState.CLOSED
+print("Circuit breaker recovery verified")
 ```
 
-**✅ Başarı Kriterleri:**
-- ✅ 5 başarısızlıktan sonra devre açılır (istekleri reddeder)
-- ✅ 60 saniye sonra devre yarı-açık olur (iyileşmeyi test eder)
-- ✅ Diğer ajanlar normal şekilde çalışmaya devam eder
-- ✅ Ajan iyileştiğinde devre otomatik olarak kapanır
+**✅ Başarı Ölçütleri:**
+- ✅ 5 hatadan sonra devre açılır (istekleri reddeder)
+- ✅ 60 saniye sonra devre yarı açık duruma geçer (kurtarma durumunu test eder)
+- ✅ Diğer aracılar normal şekilde çalışmaya devam eder
+- ✅ Aracı kurtarıldığında devre otomatik olarak kapanır
 
 **Süre**: 40-50 dakika
 
@@ -1410,50 +1385,49 @@ az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 5
 **Dosya: `src/shared/tracing.py`**
 
 ```python
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import config_integration
-from opencensus.trace.tracer import Tracer
-from opencensus.trace.samplers import AlwaysOnSampler
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
-# İzlemeyi yapılandırın
-config_integration.trace_integrations(['requests', 'logging'])
-
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
-# İzleyici oluşturun
-tracer = Tracer(
-    exporter=AzureExporter(connection_string=connection_string),
-    sampler=AlwaysOnSampler()
-)
+# Configure once per process. Message send/receive trace-context propagation
+# and agent attributes on exceptions need explicit instrumentation.
+if connection_string:
+    configure_azure_monitor(connection_string=connection_string, logger_name=__name__)
+tracer = trace.get_tracer(__name__)
 
-# Kayıtlamayı yapılandırın
+# Configure logging
 logger = logging.getLogger(__name__)
-logger.addHandler(AzureLogHandler(connection_string=connection_string))
 logger.setLevel(logging.INFO)
 
-def trace_agent_call(agent_name, task_id, operation):
+def trace_agent_call(agent_name, task_id, operation_name, operation):
     """Trace agent operations"""
-    with tracer.span(name=f'{agent_name}.{operation}') as span:
-        span.add_attribute('agent', agent_name)
-        span.add_attribute('task_id', task_id)
-        span.add_attribute('operation', operation)
+    with tracer.start_as_current_span(f'agent.{agent_name}.{operation_name}', kind=SpanKind.CLIENT) as span:
+        span.set_attribute('agent', agent_name)
+        span.set_attribute('task_id', task_id)
+        span.set_attribute('operation', operation_name)
         
         try:
             result = operation()
-            span.add_attribute('status', 'success')
+            span.set_attribute('status', 'success')
+            logger.info('Agent operation completed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             return result
         except Exception as e:
-            span.add_attribute('status', 'error')
-            span.add_attribute('error', str(e))
+            span.set_attribute('status', 'error')
+            logger.exception('Agent operation failed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             raise
 ```
 
 ### Application Insights Sorguları
 
-**Çok ajanlı iş akışlarını takip et:**
+**Çok aracılı iş akışlarını izleme:**
 
 ```kusto
 // Trace complete workflow for a task
@@ -1463,7 +1437,7 @@ traces
 | order by timestamp asc
 ```
 
-**Ajan performans karşılaştırması:**
+**Aracı performanslarını karşılaştırma:**
 
 ```kusto
 // Compare agent execution times
@@ -1494,22 +1468,24 @@ exceptions
 
 ## Maliyet Analizi
 
-### Çok Ajanlı Sistem Maliyetleri (Aylık Tahminler)
+### Çok Aracılı Sistem Maliyetleri (Aylık Tahminler)
 
-| Component | Configuration | Cost |
+Yalnızca örnek planlama rakamlarıdır, teklif değildir: aşağıdaki toplam **$240-565/aylık**. Geçerli bölgesel ücretleri, etkin/boştaki çoğaltma saatlerini, giriş/ve çıkış belirteci dağılımını, depolamayı ve telemetriyi doğrulayın. Sunucusuz kullanımda sağlanan aktarım hızı için asgari ücret yoktur, ancak istekler ve depolama için yine de ücret alınır.
+
+| Bileşen | Yapılandırma | Maliyet |
 |-----------|--------------|------|
-| **Orchestrator** | 1 Container App (1 vCPU, 2GB) | $30-50 |
-| **4 Agents** | 4 Container Apps (0.5 vCPU, 1GB each) | $60-120 |
-| **Service Bus** | Standard tier, 10M messages | $10-20 |
-| **Cosmos DB** | Serverless, 5GB storage, 1M RUs | $25-50 |
-| **Blob Storage** | 10GB storage, 100K operations | $5-10 |
-| **Application Insights** | 5GB ingestion | $10-15 |
-| **Microsoft Foundry Models** | gpt-4.1, 10M tokens | $100-300 |
-| **Toplam** | | **$240-565/month** |
+| **Düzenleyici** | 1 Container App (1 vCPU, 2 GB) | $30-50 |
+| **4 Aracı** | 4 Container Apps (Her biri 0,5 vCPU, 1 GB) | $60-120 |
+| **Service Bus** | Standart katman, 10 milyon ileti | $10-20 |
+| **Cosmos DB** | Sunucusuz, 5 GB depolama, 1 milyon RU | $25-50 |
+| **Blob Storage** | 10 GB depolama, 100 bin işlem | $5-10 |
+| **Application Insights** | 5 GB veri alımı | $10-15 |
+| **Microsoft Foundry Modelleri** | gpt-4.1, 10 milyon belirteç | $100-300 |
+| **Toplam** | | **$240-565/aylık** |
 
-### Maliyet Optimizasyon Stratejileri
+### Maliyet Optimizasyonu Stratejileri
 
-1. **Mümkün olduğunda serverless kullanın:**
+1. **Mümkün olduğunda sunucusuz kullanın:**
    ```bicep
    // Cosmos DB serverless (no minimum cost)
    properties: {
@@ -1518,23 +1494,23 @@ exceptions
    }
    ```
 
-2. **Ajanları boşta iken sıfıra ölçeklendirin:**
+2. **Boştayken aracıları sıfıra ölçeklendirin:**
    ```bicep
    scale: {
-     minReplicas: 0  // Scale to zero when no messages
+     minReplicas: 0  // Requires a Service Bus/KEDA scale rule to wake workers
      maxReplicas: 10
    }
    ```
 
-3. **Service Bus için toplu işlem kullanın:**
+3. **Service Bus için toplu işlemeyi kullanın:**
    ```python
-   # Mesajları toplu olarak gönderin (daha ucuz)
+   # Send messages in batches (cheaper)
    sender.send_messages([message1, message2, message3])
    ```
 
 4. **Sık kullanılan sonuçları önbelleğe alın:**
    ```python
-   # Azure Cache for Redis'i kullanın
+   # Use Azure Cache for Redis
    if cache.exists(query_hash):
        return cache.get(query_hash)
    ```
@@ -1547,106 +1523,106 @@ exceptions
 
 1. **İdempotent işlemler kullanın**
    ```python
-   # Ajan aynı mesajı birden çok kez güvenle işleyebilir
+   # Pseudocode: implement a durable, atomic per-step deduplication claim.
    def process_task(task_id):
-       if state_manager.task_exists(task_id):
-           print(f"Task {task_id} already processed, skipping")
-           return
-       # Görevi işliyor...
+       raise NotImplementedError("Claim (task_id, step) atomically, execute, persist outcome")
    ```
 
-2. **Kapsamlı günlükleme uygulayın**
+2. **Kapsamlı günlük kaydı uygulayın**
    ```python
    logger.info(f"Agent: {agent_name}, Task: {task_id}, Action: {action}")
    ```
 
 3. **Korelasyon kimlikleri kullanın**
    ```python
-   # task_id'yi tüm iş akışı boyunca iletin
+   # Pass task_id through entire workflow
    message_data = {
-       'task_id': task_id,  # Korelasyon Kimliği
+       'task_id': task_id,  # Correlation ID
        'timestamp': datetime.utcnow().isoformat()
    }
    ```
 
-4. **Mesaj TTL (time-to-live) ayarlayın**
+4. **İleti TTL'si ayarlayın (yaşam süresi)**
    ```bicep
    properties: {
      defaultMessageTimeToLive: 'PT1H'  // 1 hour max
    }
    ```
 
-5. **Dead letter kuyruklarını izleyin**
+5. **Ölü ileti kuyruklarını izleyin**
    ```python
-   # Başarısız mesajların düzenli olarak izlenmesi
+   # Regular monitoring of failed messages
    monitor_dead_letters()
    ```
 
 ### ❌ YAPMAYIN:
 
-1. **Dairesel bağımlılıklar oluşturmayın**
+1. **Döngüsel bağımlılıklar oluşturmayın**
    ```python
-   # ❌ KÖTÜ: Ajan A → Ajan B → Ajan A (sonsuz döngü)
-   # ✅ İYİ: Açık bir yönlü döngüsüz grafik (DAG) tanımlayın
+   # ❌ BAD: Agent A → Agent B → Agent A (infinite loop)
+   # ✅ GOOD: Define clear directed acyclic graph (DAG)
    ```
 
-2. **Ajan iş parçacıklarını engellemeyin**
+2. **Aracı iş parçacıklarını engellemeyin**
    ```python
-   # ❌ KÖTÜ: Eşzamanlı bekleme
+   # ❌ BAD: Synchronous wait
    while not task_complete:
        time.sleep(1)
    
-   # ✅ İYİ: Mesaj kuyruğu geri çağırmalarını kullanın
+   # ✅ GOOD: Use message queue callbacks
    ```
 
-3. **Kısmi hataları görmezden gelmeyin**
+3. **Kısmi hataları göz ardı etmeyin**
    ```python
-   # ❌ KÖTÜ: Bir ajan başarısız olursa tüm iş akışını başarısız saymak
-   # ✅ İYİ: Hata göstergeleriyle kısmi sonuçları döndürmek
+   # ❌ BAD: Fail entire workflow if one agent fails
+   # ✅ GOOD: Return partial results with error indicators
    ```
 
-4. **Sonsuz yeniden denemeleri kullanmayın**
+4. **Sonsuz yeniden denemeler kullanmayın**
    ```python
-   # ❌ KÖTÜ: sonsuza kadar yeniden dene
-   # ✅ İYİ: max_retries = 3, sonra dead-letter kuyruğuna
+   # ❌ BAD: retry forever
+   # ✅ GOOD: max_retries = 3, then dead letter
    ```
 
 ---
 
-## Sorun Giderme Rehberi
+## Sorun Giderme Kılavuzu
 
-### Sorun: Kuyruğa takılan mesajlar
+### Sorun: İletiler kuyrukta takılı kaldı
 
 **Belirtiler:**
-- Mesajlar kuyruğa birikiyor
-- Ajanlar işlemiyor
+- Kuyrukta ileti birikiyor
+- Aracılar ileti işlemiyor
 - Görev durumu "pending" olarak takılı kalıyor
 
-**Tanı:**
+**Tanılama:**
 ```bash
-# Kuyruk derinliğini kontrol et
+# Check queue depth
 az servicebus queue show \
+  --resource-group "$RG_NAME" \
   --namespace-name mybus \
   --name research-tasks \
   --query "countDetails"
 
-# Azure CLI kullanarak ajan günlüklerini kontrol et
+# Check agent logs using Azure CLI
 az containerapp logs show --name research-agent --resource-group $RG_NAME --tail 50
 ```
 
 **Çözümler:**
 
-1. **Ajan replika sayısını artırın:**
+1. **Aracı çoğaltmalarını artırın:**
    ```bash
    az containerapp update \
+     --resource-group "$RG_NAME" \
      --name research-agent \
      --min-replicas 3 \
      --max-replicas 10
    ```
 
-2. **Dead letter kuyruğunu kontrol edin:**
+2. **Ölü ileti kuyruğunu denetleyin:**
    ```bash
    az servicebus queue show \
+     --resource-group "$RG_NAME" \
      --namespace-name mybus \
      --name research-tasks \
      --query "countDetails.deadLetterMessageCount"
@@ -1654,36 +1630,36 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 
 ---
 
-### Sorun: Görev zaman aşımı/tamamlanmıyor
+### Sorun: Görev zaman aşımına uğruyor/hiç tamamlanmıyor
 
 **Belirtiler:**
-- Görev durumu "in_progress" olarak kalıyor
-- Bazı ajanlar tamamlıyor, diğerleri tamamlamıyor
-- Hata mesajı yok
+- Görev durumu " olarak kalıyorin_progress"
+- Bazı aracılar tamamlıyor, diğerleri tamamlamıyor
+- Hata iletisi yok
 
-**Tanı:**
+**Tanılama:**
 ```bash
-# Görev durumunu kontrol et
+# Check task state
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 
-# Application Insights'ı kontrol et
-# Sorguyu çalıştır: traces | where customDimensions.task_id == "..."
+# Check Application Insights
+# Run query: traces | where customDimensions.task_id == "..."
 ```
 
 **Çözümler:**
 
-1. **Toplayıcıda zaman aşımı uygulayın (Egzersiz 1)**
+1. **Toplayıcıda zaman aşımı uygulayın (Alıştırma 1)**
 
-2. **Azure Monitor kullanarak ajan hatalarını kontrol edin:**
+2. **Azure Monitor'u kullanarak aracı hatalarını denetleyin:**
    ```bash
-   # azd monitor ile günlükleri görüntüleyin
+   # View logs via azd monitor
    azd monitor --logs
    
-   # Veya belirli kapsayıcı uygulama günlüklerini kontrol etmek için Azure CLI'yi kullanın
+   # Or use Azure CLI to check specific container app logs
    az containerapp logs show --name <agent-name> --resource-group $RG_NAME --follow | grep "ERROR\|FAIL"
    ```
 
-3. **Tüm ajanların çalıştığını doğrulayın:**
+3. **Tüm aracıların çalıştığını doğrulayın:**
    ```bash
    az containerapp list \
      --resource-group rg-agents \
@@ -1694,11 +1670,11 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ## Daha Fazla Bilgi
 
-### Resmi Dokümantasyon
+### Resmî Belgeler
 - [Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview)
 - [Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/introduction)
 - [Container Apps DAPR](https://learn.microsoft.com/azure/container-apps/dapr-overview)
-- [Çok Ajanlı Tasarım Desenleri](https://learn.microsoft.com/azure/architecture/guide/ai/multi-agent-systems)
+- [Yapay Zekâ Aracısı Orkestrasyon Desenleri](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 
 ### Bu Kurstaki Sonraki Adımlar
 - ← Önceki: [Kapasite Planlaması](capacity-planning.md)
@@ -1706,36 +1682,36 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 - 🏠 [Kurs Ana Sayfası](../../README.md)
 
 ### İlgili Örnekler
-- [Mikroservis Örneği](../../../../examples/microservices) - Servis iletişim desenleri
-- [Microsoft Foundry Modelleri Örneği](../../../../examples/azure-openai-chat) - AI entegrasyonu
+- [Mikro hizmetler örneği](../../../../examples/microservices) - Hizmet iletişim desenleri
+- [Microsoft Foundry Modelleri örneği](../../../../examples/azure-openai-chat) - Yapay zekâ entegrasyonu
 
 ---
 
 ## Özet
 
 **Öğrendikleriniz:**
-- ✅ Beş koordinasyon deseni (ardışık, paralel, hiyerarşik, olay güdümlü, uzlaşma)
-- ✅ Azure üzerinde çok ajanlı mimari (Service Bus, Cosmos DB, Container Apps)
-- ✅ Dağıtık ajanlar arasında durum yönetimi
+- ✅ Beş koordinasyon deseni (sıralı, paralel, hiyerarşik, olay güdümlü, fikir birliği)
+- ✅ Azure üzerinde çok aracılı mimari (Service Bus, Cosmos DB, Container Apps)
+- ✅ Dağıtık aracılar arasında durum yönetimi
 - ✅ Zaman aşımı yönetimi, yeniden denemeler ve devre kesiciler
-- ✅ Dağıtık sistemlerin izlenmesi ve hata ayıklaması
+- ✅ Dağıtık sistemleri izleme ve hata ayıklama
 - ✅ Maliyet optimizasyonu stratejileri
 
-**Temel Çıkarımlar:**
-1. **Doğru deseni seçin** - Sıralı iş akışları için ardışık, hız için paralel, esneklik için olay güdümlü
-2. **Durumu dikkatle yönetin** - Paylaşılan durum için Cosmos DB veya benzeri kullanın
-3. **Hataları zarifçe yönetin** - Zaman aşımı, yeniden denemeler, devre kesiciler, dead letter kuyrukları
-4. **Her şeyi izleyin** - Dağıtık izleme hata ayıklama için hayati önem taşır
-5. **Maliyetleri optimize edin** - Sıfıra ölçekleyin, serverless kullanın, önbellekleme uygulayın
+**Önemli Çıkarımlar:**
+1. **Doğru deseni seçin** - Sıralı iş akışları için sıralı, hız için paralel, esneklik için olay güdümlü
+2. **Durumu dikkatle yönetin** - Paylaşılan durum için Cosmos DB veya benzerini kullanın
+3. **Hataları sorunsuz yönetin** - Zaman aşımları, yeniden denemeler, devre kesiciler, ölü ileti kuyrukları
+4. **Her şeyi izleyin** - Dağıtık izleme, hata ayıklama için gereklidir
+5. **Maliyetleri optimize edin** - Sıfıra ölçeklendirin, sunucusuz kullanın, önbelleğe alma uygulayın
 
 **Sonraki Adımlar:**
-1. Pratik egzersizleri tamamlayın
-2. Kullanım durumunuz için çok ajanlı bir sistem oluşturun
-3. Performans ve maliyeti optimize etmek için [SKU Seçimi](sku-selection.md) inceleyin
+1. Uygulamalı alıştırmaları tamamlayın
+2. Kullanım durumunuza yönelik çok aracılı bir sistem oluşturun
+3. Performansı ve maliyeti optimize etmek için [SKU Seçimi](sku-selection.md) konusunu inceleyin
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Feragatname**:
-Bu belge yapay zeka çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstermemize rağmen, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belge, kendi dilindeki sürümü esas kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel bir çevirmen tarafından yapılan çeviri önerilir. Bu çevirinin kullanımı sonucunda ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumdan sorumlu değiliz.
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

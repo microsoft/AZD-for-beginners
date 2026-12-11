@@ -1,6 +1,7 @@
 # 3. Desconstruir um Modelo
 
-!!! tip "NO FINAL DESTE MÓDULO IRÁ APRENDER A"
+> [!TIP]
+> **No final deste módulo, será capaz de:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

@@ -1,77 +1,77 @@
-# Atelier AZD pentru Dezvoltatori AI
+# Atelier AZD pentru dezvoltatori AI
 
-> Validat cu `azd 1.27.1` în iulie 2026.
+> Ghidul sursei a fost revizuit în raport cu AZD 1.37.2 la 4 noiembrie 2026. Capturile de ecran sunt ilustrative; disponibilitatea serviciilor, etichetele din portal și valorile implicite ale șabloanelor se pot modifica.
 
 > [!IMPORTANT]  
-> **Acest atelier este dotat cu un ghid de atelier pe care îl puteți previzualiza în browserul local. Pentru a începe, deschideți repo-ul în GitHub Codespaces, un container de dezvoltare sau o clonă locală cu MkDocs instalat—apoi așteptați până când vedeți un terminal activ VS Code și tastați:**  
-> `mkdocs serve > /dev/null 2>&1 &`  
-> **Ar trebui să vedeți un dialog pop-up pentru a deschide pagina de previzualizare în browser.**
+> **Acest atelier include un ghid pe care îl poți previzualiza în browserul local. Pentru a începe, deschide depozitul în GitHub Codespaces, într-un container de dezvoltare sau într-o clonă locală cu MkDocs instalat — apoi așteaptă până când vezi un terminal VS Code activ și tastează:**  
+> Din rădăcina depozitului cursului, instalează `requirements-dev.txt`, apoi rulează `python -m mkdocs serve --config-file workshop/mkdocs.yml` în prim-plan.
+> **Ar trebui să apară o fereastră pop-up care îți oferă opțiunea de a deschide pagina de previzualizare într-un browser.**
 
-Bine ați venit la atelierul practic pentru învățarea Azure Developer CLI (AZD) cu accent pe implementarea aplicațiilor AI. Acest atelier vă ajută să dobândiți o înțelegere aplicată a șabloanelor AZD în 3 pași:
+Bun venit la atelierul practic de învățare a Azure Developer CLI (AZD), axat pe implementarea aplicațiilor AI. Acest atelier te ajută să dobândești o înțelegere aplicată a șabloanelor AZD în 3 pași:
 
-1. **Descoperire** - găsiți șablonul potrivit pentru dvs.
-1. **Implementare** - implementați și validați că funcționează
-1. **Personalizare** - modificați și iterați pentru a-l face al vostru!
+1. **Descoperire** - găsește șablonul potrivit pentru tine.
+1. **Implementare** - implementează soluția și verifică dacă funcționează
+1. **Personalizare** - modifică și iterează pentru a o face să fie a ta!
 
-Pe parcursul acestui atelier, veți fi introdus și în instrumentele și fluxurile de lucru de bază pentru dezvoltatori, pentru a vă ajuta să vă simplificați călătoria de dezvoltare de la început până la sfârșit.
+Pe parcursul acestui atelier, vei face cunoștință și cu instrumentele și fluxurile de lucru esențiale pentru dezvoltatori, care te vor ajuta să-ți eficientizezi întregul parcurs de dezvoltare.
 
 | | | 
 |:---|:---|
-| **📚 Pagina cursului**| [AZD Pentru Începători](../README.md)|
-| **📖 Documentație** | [Începeți cu șabloanele AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
-| **🛠️ Șabloane AI** | [Șabloane Microsoft Foundry](https://ai.azure.com/templates) |
-|**🚀 Pașii următori** | [Acceptați Provocarea](#workshop-challenge) |
+| **📚 Pagina principală a cursului**| [AZD pentru începători](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md)|
+| **📖 Documentație** | [Începe cu șabloanele AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
+| **🛠️Șabloane AI** | [Șabloane Microsoft Foundry](https://ai.azure.com/templates) |
+|**🚀 Pașii următori** | [Acceptă provocarea](instructions/7-Wrap-up.md#4-workshop-challenge) |
 | | |
 
-## Prezentare Atelier
+## Prezentarea generală a atelierului
 
 **Durată:** 3-4 ore  
-**Nivel:** Începător până la Intermediar  
-**Precondiții:** Familiaritate cu Azure, concepte AI, VS Code și unelte de linie de comandă.
+**Nivel:** Începător spre intermediar  
+**Cerințe preliminare:** Familiaritate cu Azure, conceptele AI, VS Code și instrumentele de linie de comandă.
 
-Acesta este un atelier practic în care învățați făcând. După ce ați finalizat exercițiile, recomandăm să parcurgeți curriculumul AZD Pentru Începători pentru a continua călătoria dvs. de învățare către bune practici de Securitate și Productivitate.
+Acesta este un atelier practic în care înveți exersând. După ce finalizezi exercițiile, îți recomandăm să parcurgi programa AZD pentru începători, pentru a-ți continua parcursul de învățare privind cele mai bune practici de securitate și productivitate.
 
-| Timp| Modul  | Obiectiv |
+| Durată| Modul  | Obiectiv |
 |:---|:---|:---|
-| 15 minute | Introducere | Stabiliți cadrul, înțelegeți obiectivele |
-| 30 minute | Selectați șablonul AI | Explorați opțiunile și alegeți unul de început | 
-| 30 minute | Validați șablonul AI | Implementați soluția implicită în Azure |
-| 30 minute | Deconstruiți șablonul AI | Explorați structura și configurarea |
-| 30 minute | Configurați șablonul AI | Activați și încercați funcțiile disponibile |
-| 30 minute | Personalizați șablonul AI | Adaptați șablonul la nevoile dvs. |
-| 30 minute | Demontați infrastructura | Curățare și eliberare resurse |
-| 15 minute | Încheiere și pași următori | Resurse de învățare, provocarea atelierului |
+| 15 min | Introducere | Prezintă contextul și înțelege obiectivele |
+| 30 min | Selectarea șablonului AI | Explorează opțiunile și alege un șablon de pornire | 
+| 30 min | Validarea șablonului AI | Implementează soluția implicită în Azure |
+| 30 min | Analizarea șablonului AI | Explorează structura și configurația |
+| 30 min | Configurarea șablonului AI | Activează și încearcă funcțiile disponibile |
+| 30 min | Personalizarea șablonului AI | Adaptează șablonul la nevoile tale |
+| 30 min | Dezafectarea infrastructurii | Curăță și eliberează resursele |
+| 15 min | Concluzii și pașii următori | Resurse de învățare, provocarea atelierului |
 | | |
 
-## Ce veți învăța
+## Ce vei învăța
 
-Gândiți-vă la șablonul AZD ca la un spațiu de joacă pentru învățare, unde puteți explora diverse capabilități și unelte pentru dezvoltarea end-to-end pe Microsoft Foundry. Până la finalul acestui atelier, ar trebui să aveți o înțelegere intuitivă a diferitelor unelte și concepte în acest context.
+Gândește-te la șablonul AZD ca la un mediu de testare pentru învățare, în care poți explora diverse capacități și instrumente pentru dezvoltarea completă pe Microsoft Foundry. La sfârșitul acestui atelier, ar trebui să ai o înțelegere intuitivă a diverselor instrumente și concepte din acest context.
 
 | Concept  | Obiectiv |
 |:---|:---|
-| **Azure Developer CLI** | Înțelegerea comenzilor și fluxurilor de lucru ale uneltei |
-| **Șabloane AZD** | Înțelegerea structurii proiectului și configurarea |
-| **Agent Azure AI** | Provisionare și implementare proiect Microsoft Foundry |
-| **Căutare Azure AI** | Activarea ingineriei contextuale cu agenți |
-| **Observabilitate** | Explorarea tragerii, monitorizării și evaluărilor |
-| **Red Teaming** | Explorarea testării adversariale și a măsurilor |
+| **Azure Developer CLI** | Înțelege comenzile și fluxurile de lucru ale instrumentului|
+| **Șabloane AZD**| Înțelege structura proiectului și configurația|
+| **Agent Azure AI**| Furnizează și implementează un proiect Microsoft Foundry  |
+| **Azure AI Search**| Activează ingineria contextului cu agenți |
+| **Observabilitate**| Explorează urmărirea, monitorizarea și evaluările |
+| **Red teaming**| Explorează testarea adversarială și măsurile de atenuare |
 | | |
 
 ## Modulele atelierului
 
-Gata să începeți? Navigați prin modulele atelierului:
+Ești gata să începi? Parcurge modulele atelierului:
 
-- [Modul 1: Selectați șablonul AI](instructions/1-Select-AI-Template.md)
-- [Modul 2: Validați șablonul AI](instructions/2-Validate-AI-Template.md) 
-- [Modul 3: Deconstruiți șablonul AI](instructions/3-Deconstruct-AI-Template.md)
-- [Modul 4: Configurați șablonul AI](instructions/4-Configure-AI-Template.md)
-- [Modul 5: Personalizați șablonul AI](instructions/5-Customize-AI-Template.md)
-- [Modul 6: Demontați infrastructura](instructions/6-Teardown-Infrastructure.md)
-- [Modul 7: Încheiere și pașii următori](instructions/7-Wrap-up.md)
+- [Modulul 1: Selectarea șablonului AI](instructions/1-Select-AI-Template.md)
+- [Modulul 2: Validarea șablonului AI](instructions/2-Validate-AI-Template.md) 
+- [Modulul 3: Analizarea șablonului AI](instructions/3-Deconstruct-AI-Template.md)
+- [Modulul 4: Configurarea șablonului AI](instructions/4-Configure-AI-Template.md)
+- [Modulul 5: Personalizarea șablonului AI](instructions/5-Customize-AI-Template.md)
+- [Modulul 6: Dezafectarea infrastructurii](instructions/6-Teardown-Infrastructure.md)
+- [Modulul 7: Concluzii și pașii următori](instructions/7-Wrap-up.md)
 
-## Aveți feedback?
+## Ai feedback?
 
-Publicați o problemă în acest repo (etichetați-o `Workshop`) sau alăturați-vă nouă pe [Discord](https://aka.ms/foundry/discord) și postați în canalul nostru `#get-help`
+Deschide o problemă în acest depozit (eticheteaz-o cu `Workshop`) sau alătură-te nouă pe [Discord](https://aka.ms/foundry/discord) și postează pe canalul `#get-help`
 
 ---
 

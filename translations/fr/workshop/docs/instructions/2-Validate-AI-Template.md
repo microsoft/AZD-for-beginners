@@ -2,7 +2,8 @@
 
 > Orientation source revue avec AZD 1.37.2 et l'exemple actuel au 4 novembre 2026. Les captures d’écran sont illustratives ; la navigation dans le portail, les paramètres par défaut des modèles et la disponibilité des services peuvent changer. Cette revue n’a pas effectué de déploiement live Azure.
 
-!!! tip "À LA FIN DE CE MODULE, VOUS SAUREZ"
+> [!TIP]
+> **À la fin de ce module, vous serez capable de :**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

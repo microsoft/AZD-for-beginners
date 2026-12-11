@@ -1,6 +1,7 @@
 # 4. Налаштування шаблону
 
-!!! tip "У КІНЦІ ЦЬОГО МОДУЛЮ ВИ ЗМОЖЕТЕ"
+> [!TIP]
+> **Після завершення цього модуля ви зможете:**
 
     - [ ] Explain the purpose and structure of `azure.yaml`
     - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
@@ -86,7 +87,8 @@ azd env get-value AZURE_LOCATION
 
 ## 4. Лабораторна робота: увімкнення необов’язкового пошуку та трасування
 
-!!! warning "Ці налаштування можуть додати платні ресурси"
+> [!WARNING]
+> **Ці налаштування можуть додати ресурси, за які стягується плата**
 
     Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
 

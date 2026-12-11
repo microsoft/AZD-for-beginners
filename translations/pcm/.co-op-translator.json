@@ -330,44 +330,44 @@
     "language_code": "pcm"
   },
   "workshop/docs/instructions/1-Select-AI-Template.md": {
-    "original_hash": "cb2d2ea3d9bc193741d132adea22d503",
-    "translation_date": "2026-11-08T20:07:56+00:00",
+    "original_hash": "f20b004501b01555b17f29e9efa804c6",
+    "translation_date": "2026-12-10T22:27:16+00:00",
     "source_file": "workshop/docs/instructions/1-Select-AI-Template.md",
     "language_code": "pcm"
   },
   "workshop/docs/instructions/2-Validate-AI-Template.md": {
-    "original_hash": "08d94072fd61ef49bd86481689cb0484",
-    "translation_date": "2026-11-08T20:10:45+00:00",
+    "original_hash": "2cc4a4384ba19a19b1ba9a95b63745cc",
+    "translation_date": "2026-12-10T22:25:46+00:00",
     "source_file": "workshop/docs/instructions/2-Validate-AI-Template.md",
     "language_code": "pcm"
   },
   "workshop/docs/instructions/3-Deconstruct-AI-Template.md": {
-    "original_hash": "4cd857b094d9c67f2ec442e741880fcf",
-    "translation_date": "2026-11-08T20:10:55+00:00",
+    "original_hash": "21fe23b8de674098843df9b0164f9bdd",
+    "translation_date": "2026-12-10T22:27:53+00:00",
     "source_file": "workshop/docs/instructions/3-Deconstruct-AI-Template.md",
     "language_code": "pcm"
   },
   "workshop/docs/instructions/4-Configure-AI-Template.md": {
-    "original_hash": "3e735428a799a6f640ebdcc104fc6c21",
-    "translation_date": "2026-11-17T02:49:13+00:00",
+    "original_hash": "0a7300cae9a93a40e4836af62f277bff",
+    "translation_date": "2026-12-10T22:26:39+00:00",
     "source_file": "workshop/docs/instructions/4-Configure-AI-Template.md",
     "language_code": "pcm"
   },
   "workshop/docs/instructions/5-Customize-AI-Template.md": {
-    "original_hash": "410e2d90e99dd859ab507e0b479a5224",
-    "translation_date": "2026-11-17T02:49:34+00:00",
+    "original_hash": "f69fee352c338ad5d49112408910a0a1",
+    "translation_date": "2026-12-10T22:27:48+00:00",
     "source_file": "workshop/docs/instructions/5-Customize-AI-Template.md",
     "language_code": "pcm"
   },
   "workshop/docs/instructions/6-Teardown-Infrastructure.md": {
-    "original_hash": "f2aa918226e9dbeb7b96ebd4f013247f",
-    "translation_date": "2026-11-17T02:49:40+00:00",
+    "original_hash": "b57566ff4c0aa41b71466064ed131d1c",
+    "translation_date": "2026-12-10T22:28:11+00:00",
     "source_file": "workshop/docs/instructions/6-Teardown-Infrastructure.md",
     "language_code": "pcm"
   },
   "workshop/docs/instructions/7-Wrap-up.md": {
-    "original_hash": "df42692b5f631b684ee50df9016cd97f",
-    "translation_date": "2026-11-08T20:08:07+00:00",
+    "original_hash": "22f0fbf7858d34354c39f82f1244a388",
+    "translation_date": "2026-12-10T22:26:03+00:00",
     "source_file": "workshop/docs/instructions/7-Wrap-up.md",
     "language_code": "pcm"
   }

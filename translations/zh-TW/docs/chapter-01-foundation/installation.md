@@ -1,56 +1,58 @@
 # 安裝與設定指南
 
-**章節導航:**
-- **📚 課程首頁**：[AZD 初學者](../../README.md)
-- **📖 當前章節**：第 1 章 - 基礎與快速入門
-- **⬅️ 上一章**：[AZD 基礎](azd-basics.md)
-- **➡️ 下一章**：[你的第一個專案](first-project.md)
-- **🚀 下一章節**：[第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**章節導覽:**
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 1 章 - 基礎與快速入門
+- **⬅️ 上一章**: [AZD 基礎](azd-basics.md)
+- **➡️ 下一章**: [你的第一個專案](first-project.md)
+- **🚀 下一章**: [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## 介紹
+## 簡介
 
-本綜合指南將帶你逐步安裝及配置 Azure Developer CLI（azd）於你的系統。你將學到多種適用於不同作業系統的安裝方式、認證設定，以及初始配置，準備好你的開發環境以進行 Azure 部署。
+本完整指南將帶你逐步安裝並設定 Azure Developer CLI (azd) 在你的系統上。你將了解適用於不同作業系統的多種安裝方式、驗證設定，以及初始組態，為 Azure 部署準備好開發環境。
 
 ## 學習目標
 
-完成此課程後，你將能：
-- 成功於作業系統上安裝 Azure Developer CLI
-- 透過多種方式設定 Azure 認證
-- 建置具備必要前置作業之開發環境
-- 瞭解不同安裝選項及其適用時機
-- 排解常見安裝與設定問題
+完成本課程後，你將能夠：
+- 在你的作業系統上成功安裝 Azure Developer CLI
+- 使用多種方式設定 Azure 驗證
+- 準備好開發環境所需的先決條件
+- 了解不同的安裝選項，以及各選項的適用時機
+- 排除常見的安裝與設定問題
 
-## 學習成效
+## 學習成果
 
-完成課程後，你將能夠：
-- 使用適當的方法安裝 azd
-- 透過 `azd auth login` 進行與 Azure 的認證
-- 驗證安裝並測試基本的 azd 指令
-- 配置開發環境以最佳化 azd 使用
-- 獨立解決常見安裝問題
+完成本課程後，你將能夠：
+- 依照平台選擇適當的方法安裝 azd
+- 使用 azd auth login 向 Azure 進行驗證
+- 確認安裝成功並測試基本的 azd 命令
+- 設定開發環境，讓 azd 發揮最佳效能
+- 自行解決常見的安裝問題
 
-本指南將協助你無論使用何種作業系統或開發環境，都能安裝及設定 Azure Developer CLI。
+無論你使用哪種作業系統或開發環境，本指南都能協助你在系統上安裝並設定 Azure Developer CLI。
 
-## 前置需求
+## 先決條件
 
-安裝 azd 前，請確定你已具備：
-- **Azure 訂閱** - [建立免費帳號](https://azure.microsoft.com/free/)
-- **Azure CLI** - 用於認證與資源管理
-- **Git** - 用於複製範本與版本控管
-- **Docker**（選用）- 用於容器化應用程式
+安裝 azd 前，請確認你具備：
+- **Azure 訂用帳戶** - [建立免費帳戶](https://azure.microsoft.com/free/)
+- **Azure CLI** (選用) - 適用於明確執行 `az`；azd 會獨立進行驗證
+- **Git** - 用於複製範本及版本控制
+- **Docker** (選用) - 適用於容器化應用程式
 
-## 安裝方法
+**第 2 章 Foundry GA 路徑:** 使用 AZD **1.37.0 或更新版本**, 安裝套件組，並使用 `azd ext install microsoft.foundry`，以及使用 Python **3.13+** 和最新版 **uv** 執行代管代理程式範例。其程式碼部署模式會在遠端建置，因此不需要在本機使用 Docker 建置。仍須具備 Foundry 權限、區域模型可用性及配額；請參閱 [代管代理程式設定](../chapter-02-ai-development/microsoft-foundry-integration.md#1-prepare-and-initialize).
+
+## 安裝方式
 
 ### Windows
 
-#### 選項 1：Windows 套件管理員（推薦）
+#### 選項 1：Windows 套件管理員 (建議)
 ```cmd
 winget install microsoft.azd
 ```
 
-#### 選項 2：PowerShell 安裝腳本
+#### 選項 2：PowerShell 安裝指令碼
 ```powershell
-# 當 winget 無法使用時很有用
+# Useful when winget is unavailable
 powershell -ex AllSigned -c "Invoke-RestMethod 'https://aka.ms/install-azd.ps1' | Invoke-Expression"
 ```
 
@@ -60,77 +62,76 @@ choco install azd
 ```
 
 #### 選項 4：手動安裝
-1. 從 [GitHub](https://github.com/Azure/azure-dev/releases) 下載最新版本
+1. 從以下位置下載最新版本： [GitHub](https://github.com/Azure/azure-dev/releases)
 2. 解壓縮至 `C:\Program Files\azd\`
 3. 新增至 PATH 環境變數
 
 ### macOS
 
-#### 選項 1：Homebrew（推薦）
+#### 選項 1：Homebrew (建議)
 ```bash
 brew tap azure/azd
 brew install azd
 ```
 
-#### 選項 2：安裝腳本
+#### 選項 2：安裝指令碼
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
 #### 選項 3：手動安裝
-```bash
-# 下載並安裝
-curl -fsSL https://aka.ms/install-azd.sh | bash -s -- --base-url https://github.com/Azure/azure-dev/releases/latest/download --verbose
-```
+從以下位置下載適用於你的 macOS 架構的封存檔： [版本資產](https://github.com/Azure/azure-dev/releases)，解壓縮後，並將 `azd` 二進位檔新增至你的 `PATH`.
 
 ### Linux
 
-#### 選項 1：安裝腳本（推薦）
+#### 選項 1：安裝指令碼 (建議)
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-#### 選項 2：套件管理器
+#### 選項 2：套件管理員
 
-**從發行資產手動安裝：**
+**從版本資產手動安裝:**
 ```bash
-# 從以下位置下載適用於您 Linux 架構的最新壓縮檔：
+# Download the latest archive for your Linux architecture from:
 # https://github.com/Azure/azure-dev/releases
-# 然後解壓縮並將 azd 執行檔加入您的 PATH 中。
+# Then extract it and add the azd binary to your PATH.
 ```
 
 ### GitHub Codespaces
 
-部分 Codespaces 與開發容器環境已內建 `azd`，但仍建議確認而非假設此狀況：
+部分 Codespaces 和開發容器環境已包含 `azd`，但請務必確認，而不要想當然：
 
 ```bash
 azd version
 ```
 
-若缺少 `azd`，請使用環境適用的標準腳本安裝。
+如果 `azd` 不存在，請使用該環境的標準指令碼安裝。
 
 ### Docker
 
 ```bash
-# 在容器中執行 azd
-docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest
+# Run azd in a container
+docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest
 
-# 建立別名以便於使用
-alias azd='docker run --rm -it -v $(pwd):/workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
+# Create an alias for easier use
+alias azd='docker run --rm -it -v "$(pwd):/workspace" -w /workspace mcr.microsoft.com/azure-dev-cli-tools:latest azd'
 ```
 
-## ✅ 驗證安裝
+此暫時性容器不會在不同執行工作之間保留登入狀態。若要重複部署，請使用 [開發容器設定](dev-containers.md)；容器建置也需要能從容器內存取的 Docker 背景程式。
 
-安裝完成後，請確認 azd 運作正常：
+## ✅ 確認安裝
+
+安裝後，請確認 azd 正常運作：
 
 ```bash
-# 檢查版本
+# Check version
 azd version
 
-# 查看說明
+# View help
 azd --help
 
-# 列出可用範本
+# List available templates
 azd template list
 ```
 
@@ -139,70 +140,70 @@ azd template list
 azd version 1.x.x (commit xxxxxx)
 ```
 
-<strong>注意</strong>：實際版本號會有所不同。請參考 [Azure Developer CLI 版本發行](https://github.com/Azure/azure-dev/releases) 以取得最新版本。
+<strong>注意</strong>: 實際的版本號碼會有所不同。請查看 [Azure Developer CLI 版本](https://github.com/Azure/azure-dev/releases) 以取得最新版本。
 
-**✅ 安裝完成檢查清單：**
-- [ ] `azd version` 顯示版本號且無錯誤
-- [ ] `azd --help` 顯示指令說明
-- [ ] `azd template list` 顯示可用範本
-- [ ] 可建立測試資料夾並成功執行 `azd init`
+**✅ 安裝成功檢查清單:**
+- [ ] `azd version` 顯示版本號碼且沒有錯誤
+- [ ] `azd --help` 顯示命令說明文件
+- [ ] `azd template list` 顯示可用的範本
+- [ ] 你可以建立測試目錄並執行 `azd init` 且成功完成
 
-**請確保皆合格後，再繼續前往 [你的第一個專案](first-project.md)！**
+**如果所有檢查都通過，就可以繼續前往 [你的第一個專案](first-project.md)!**
 
-## 認證設定
+## 驗證設定
 
-### 推薦的初學者設定
+### 建議的初學者設定
 
-對於 AZD 為主的工作流程，請使用 `azd auth login` 登入。
+若要採用 AZD 優先的工作流程，請使用 `azd auth login`.
 
 ```bash
-# AZD 命令（例如 azd up）所需
+# Required for AZD commands such as azd up
 azd auth login
 
-# 驗證 AZD 認證狀態
+# Verify AZD authentication status
 azd auth login --check-status
 ```
 
-只有當你計劃在課程中自行執行 `az` 指令時，才使用 Azure CLI 登入。
+只有在課程中打算自行執行 `az` 命令時，才使用 Azure CLI 登入。
 
-### Azure CLI 認證（選用）
+### Azure CLI 驗證 (選用)
 ```bash
-# 如果尚未安裝，請安裝 Azure CLI
+# Install Azure CLI if not already installed
 # Windows: winget install Microsoft.AzureCLI
 # macOS: brew install azure-cli
-# Linux: 請參考您發行版本的 Azure CLI 安裝文件
+# Linux: see the Azure CLI install docs for your distribution
 
-# 登入 Azure
+# Login to Azure
 az login
 
-# 驗證身份驗證
+# Verify authentication
 az account show
 ```
 
-### 該使用哪種登入流程？
+### 應使用哪種登入流程？
 
-- 若你跟隨初學者的 AZD 路徑，且主要使用 `azd` 指令，請使用 `azd auth login`。
-- 想直接執行 Azure CLI 指令（如 `az account show`）或檢視資源，也可同時使用 `az login`。
-- 若任務同時包含 `azd` 與 `az` 指令，請在開始時各執行一次登入指令。
+- 如果你正依照 AZD 初學者路徑進行，且主要執行 `azd auth login` 命令，請使用 `azd` 。
+- 如果你也想執行 Azure CLI 命令，例如 `az login` ，或直接檢查資源，也請使用 `az account show` 。
+- 如果練習同時包含 `azd` 和 `az` 命令，請在開始時各執行一次登入命令。
 
-### 裝置代碼認證
-若你使用無頭系統或瀏覽器有問題：
+### 裝置碼驗證
+如果你使用無周邊系統，或遇到瀏覽器問題：
 ```bash
 azd auth login --use-device-code
 ```
 
-### 服務主體（CI/CD）
+### 服務主體 (CI/CD)
 適用於自動化環境：
 ```bash
 azd auth login \
-  --client-id <client-id> \
-  --client-secret <client-secret> \
-  --tenant-id <tenant-id>
+  --client-id "<client-id>" \
+  --client-secret "<client-secret>" \
+  --tenant-id "<tenant-id>"
 ```
 
-### 驗證完整設置
+### 驗證完整設定
 
-想在開始第 1 章前快速檢查準備狀態：
+如果你想在開始第 1 章前快速檢查是否已準備就緒：
 
 **Windows:**
 ```powershell
@@ -214,49 +215,48 @@ azd auth login \
 bash ./validate-setup.sh
 ```
 
-## 配置
+## 設定
 
 ### 全域設定
 ```bash
-# 設定預設訂閱
-azd config set defaults.subscription <subscription-id>
+# Set default subscription
+azd config set defaults.subscription "<subscription-id>"
 
-# 設定預設位置
+# Set default location
 azd config set defaults.location eastus2
 
-# 查看所有設定
+# View all configuration
 azd config show
 ```
 
 ### 環境變數
-加入至你的 shell 設定檔 (`.bashrc`, `.zshrc`, `.profile`):
+新增至你的 Shell 設定檔 (`.bashrc`, `.zshrc`, `.profile`):
 ```bash
-# Azure 設定
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 
-# azd 設定
-export AZD_ALPHA_ENABLE_APPSERVICE_REMOTE_DEBUGGING=true
-export AZD_DEBUG=true  # 啟用除錯日誌記錄
+# Enable diagnostics per command rather than relying on undocumented variables
+azd version --debug
 ```
 
 ## IDE 整合
 
 ### Visual Studio Code
-安裝 Azure Developer CLI 擴充套件：
+安裝 Azure Developer CLI 擴充功能：
 1. 開啟 VS Code
-2. 前往擴充套件（Ctrl+Shift+X）
+2. 前往擴充功能 (Ctrl+Shift+X)
 3. 搜尋「Azure Developer CLI」
-4. 安裝套件
+4. 安裝擴充功能
 
 功能：
-- azure.yaml 智慧提示
-- 內建終端機指令
-- 範本瀏覽
-- 部署監控
+- azure.yaml 的 IntelliSense
+- 整合式終端機命令
+- 瀏覽範本
+- 監控部署
 
 ### GitHub Codespaces
-建立 `.devcontainer/devcontainer.json`：
+建立一個 `.devcontainer/devcontainer.json`:
 ```json
 {
   "name": "Azure Developer CLI",
@@ -269,22 +269,22 @@ export AZD_DEBUG=true  # 啟用除錯日誌記錄
 ```
 
 ### IntelliJ/JetBrains
-1. 安裝 Azure 插件
+1. 安裝 Azure 外掛程式
 2. 設定 Azure 認證
-3. 使用內建終端機執行 azd 指令
+3. 使用整合式終端機執行 azd 命令
 
-## 🐛 安裝問題排解
+## 🐛 安裝疑難排解
 
 ### 常見問題
 
-#### 權限被拒（Windows）
+#### 權限遭拒 (Windows)
 ```powershell
-# 以系統管理員身分執行 PowerShell
+# Run PowerShell as Administrator
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 #### PATH 問題
-手動將 azd 加入 PATH：
+手動將 azd 新增至你的 PATH：
 
 **Windows:**
 ```cmd
@@ -297,61 +297,58 @@ echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-#### 網路/代理問題
+#### 網路/Proxy 問題
 ```bash
-# 配置代理
-azd config set http.proxy http://proxy:8080
-azd config set https.proxy https://proxy:8080
-
-# 跳過 SSL 驗證（不建議用於生產環境）
-azd config set http.insecure true
+# Configure standard proxy environment variables for the current Bash session
+export HTTP_PROXY="http://proxy:8080"
+export HTTPS_PROXY="http://proxy:8080"
+# Use your organization's trusted CA configuration; do not disable TLS validation.
 ```
 
 #### 版本衝突
 ```bash
-# 移除舊的安裝
-# Windows: winget 卸載 microsoft.azd
-# macOS: brew 卸載 azd
-# Linux: 重新安裝前請先移除之前的 azd 執行檔或符號連結
+# Remove old installations
+# Windows: winget uninstall microsoft.azd
+# macOS: brew uninstall azd
+# Linux: remove the previous azd binary or symlink before reinstalling
 
-# 清理設定
+# Clean configuration
 rm -rf ~/.azd
 ```
 
-### 尋求更多協助
+### 取得更多協助
 ```bash
-# 啟用除錯記錄
-export AZD_DEBUG=true
-azd <command> --debug
+# Enable debug logging
+azd show --debug
 
-# 查看目前設定
+# View current configuration
 azd config show
 
-# 查看目前部署狀態
+# View current deployment status
 azd show
 ```
 
 ## 更新 azd
 
-### 更新檢查
-當有新版發布時，azd 會提示，並可確認當前版本：
+### 檢查更新
+若有較新的版本，azd 會發出警告；你也可以使用以下命令確認目前的組建版本：
 ```bash
 azd version
 ```
 
 ### 手動更新
 
-**Windows（winget）：**
+**Windows (winget):**
 ```cmd
 winget upgrade microsoft.azd
 ```
 
-**macOS（Homebrew）：**
+**macOS (Homebrew):**
 ```bash
 brew upgrade azd
 ```
 
-**Linux：**
+**Linux:**
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
@@ -359,99 +356,101 @@ curl -fsSL https://aka.ms/install-azd.sh | bash
 ## 💡 常見問題
 
 <details>
-<summary><strong>azd 與 az CLI 有什麼差別？</strong></summary>
+<summary><strong>azd 和 az CLI 有什麼不同？</strong></summary>
 
-**Azure CLI (az)**：管理單一 Azure 資源的底層工具
-- `az webapp create`、`az storage account create`
-- 每次操作一個資源
-- 著重於基礎架構管理
+**Azure CLI (az)**: 用於管理個別 Azure 資源的低階工具
+- `az webapp create`, `az storage account create`
+- 一次管理一項資源
+- 著重於基礎結構管理
 
-**Azure Developer CLI (azd)**：針對完整應用部署的高階工具
-- `azd up` 部署整個應用及所有資源
-- 以範本驅動的工作流程
-- 聚焦開發者生產力
+**Azure Developer CLI (azd)**: 用於完整應用程式部署的高階工具
+- `azd up` 部署包含所有資源的整個應用程式
+- 以範本為基礎的工作流程
+- 著重於提升開發人員的工作效率
 
-<strong>兩者皆需</strong>：azd 使用 az CLI 做認證
+<strong>兩者彼此獨立</strong>: azd 預設使用自己的驗證。只有在需要執行 `az` 命令時才安裝並登入 Azure CLI，或明確選擇使用 `azd config set auth.useAzCliAuth true`.
 </details>
 
 <details>
-<summary><strong>我可以用 azd 管理既有的 Azure 資源嗎？</strong></summary>
+<summary><strong>我可以將 azd 用於現有的 Azure 資源嗎？</strong></summary>
 
-可以！你能：
-1. 將既有資源匯入 azd 環境
-2. 在 Bicep 範本中參考既有資源
-3. 與既有基礎架構併用 azd 進行新部署
+可以! 你可以：
+1. 將現有資源匯入 azd 環境
+2. 在 Bicep 範本中參照現有資源
+3. 使用 azd 在現有基礎結構旁部署新資源
 
-詳見[配置指南](configuration.md)。
+詳情請參閱 [設定指南](../chapter-03-configuration/configuration.md) 。
 </details>
 
 <details>
-<summary><strong>azd 支援 Azure Government 或 Azure China 嗎？</strong></summary>
+<summary><strong>azd 能搭配 Azure Government 或 Azure China 使用嗎？</strong></summary>
 
-支援，請設定雲端環境：
+可以，請設定雲端：
 ```bash
-# Azure 政府雲
-az cloud set --name AzureUSGovernment
-az login
+# Azure Government (azd)
+azd config set cloud.name AzureUSGovernment
+azd auth login
 
-# Azure 中國
-az cloud set --name AzureChinaCloud
-az login
+# Azure China (alternative)
+azd config set cloud.name AzureChinaCloud
+azd auth login
 ```
+
+如果你也使用 Azure CLI，請另外設定 `az cloud set --name ...` 。範本服務和模型可用性會因雲端而異。
 </details>
 
 <details>
-<summary><strong>azd 可以用在 CI/CD 管線中嗎？</strong></summary>
+<summary><strong>我可以在 CI/CD 管線中使用 azd 嗎？</strong></summary>
 
-完全可以！azd 為自動化設計：
-- 支援 GitHub Actions
+當然可以! azd 專為自動化而設計：
+- 整合 GitHub Actions
 - 支援 Azure DevOps
-- 服務主體認證
+- 服務主體驗證
 - 非互動模式
 
-詳見[部署指南](../chapter-04-infrastructure/deployment-guide.md)了解 CI/CD 模式。
+請參閱 [部署指南](../chapter-04-infrastructure/deployment-guide.md) ，了解 CI/CD 模式。
 </details>
 
 <details>
-<summary><strong>使用 azd 會產生費用嗎？</strong></summary>
+<summary><strong>使用 azd 的費用是多少？</strong></summary>
 
-azd 本身為 <strong>完全免費</strong> 且開源。你僅需支付：
-- 你部署的 Azure 資源費用
-- Azure 消耗成本（計算、儲存等）
+azd 本身 <strong>完全免費</strong> 且為開放原始碼。你只需支付：
+- 你部署的 Azure 資源
+- Azure 使用費用 (運算、儲存體等)
 
-部署前可使用 `azd provision --preview` 估算費用。
+使用 `azd provision --preview` 檢查建議部署的資源，再透過 [Azure 定價計算器](https://azure.microsoft.com/pricing/calculator/)估算費用。預覽功能不會計算價格。
 </details>
 
 ## 下一步
 
-1. <strong>完成認證</strong>：確保你能存取 Azure 訂閱
-2. <strong>嘗試首次部署</strong>：參考 [第一個專案指南](first-project.md)
-3. <strong>探索範本</strong>：使用 `azd template list` 瀏覽範本
-4. **設定 IDE**：建置開發環境
+1. <strong>完成驗證</strong>: 確認你可以存取 Azure 訂用帳戶
+2. <strong>嘗試首次部署</strong>: 依照 [第一個專案指南](first-project.md)
+3. <strong>探索範本</strong>: 使用以下方式瀏覽可用範本： `azd template list`
+4. **設定 IDE**: 設定你的開發環境
 
 ## 支援
 
-遇到問題時：
+如果遇到問題：
 - [官方文件](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [問題回報](https://github.com/Azure/azure-dev/issues)
+- [回報問題](https://github.com/Azure/azure-dev/issues)
 - [社群討論](https://github.com/Azure/azure-dev/discussions)
 - [Azure 支援](https://azure.microsoft.com/support/)
-- [**Azure Agent 技能**](https://skills.sh/microsoft/github-copilot-for-azure) - 在你的編輯器內直接獲得 Azure 指令導引，透過 `npx skills add microsoft/github-copilot-for-azure`
+- [**Azure Agent Skills**](https://skills.sh/microsoft/github-copilot-for-azure) - 在編輯器中直接取得 Azure 命令指引，使用 `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
-**章節導航:**
-- **📚 課程首頁**：[AZD 初學者](../../README.md)
-- **📖 當前章節**：第 1 章 - 基礎與快速入門
-- **⬅️ 上一章**：[AZD 基礎](azd-basics.md)
-- **➡️ 下一章**：[你的第一個專案](first-project.md)
-- **🚀 下一章節**：[第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**章節導覽:**
+- **📚 課程首頁**: [AZD 初學者指南](../../README.md)
+- **📖 目前章節**: 第 1 章 - 基礎與快速入門
+- **⬅️ 上一章**: [AZD 基礎](azd-basics.md) 
+- **➡️ 下一章**: [你的第一個專案](first-project.md)
+- **🚀 下一章**: [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-**✅ 安裝完成！** 請繼續前往 [你的第一個專案](first-project.md) 開始使用 azd 建置你的專案。
+**✅ 安裝完成!** 繼續前往 [你的第一個專案](first-project.md) ，開始使用 azd 建置。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件係使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於保持準確性，但請注意，機器翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威資料。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用本翻譯而產生的任何誤解或曲解概不負責。
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

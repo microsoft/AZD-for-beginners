@@ -1,41 +1,37 @@
-# AZD ile Üretim AI İş Yükü En İyi Uygulamaları
+# AZD ile Üretim Yapay Zekâ İş Yükleri için En İyi Uygulamalar
 
-**Chapter Navigation:**
-- **📚 Ders Ana Sayfası**: [AZD For Beginners](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 8 - Üretim ve Kurumsal Desenler
-- **⬅️ Previous Chapter**: [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Also Related**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🎯 Ders Tamamlandı**: [AZD For Beginners](../../README.md)
+**Bölüm Gezintisi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar için AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 8 - Üretim ve Kurumsal Kalıplar
+- **⬅️ Önceki Bölüm**: [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ Ayrıca İlgili**: [Yapay Zekâ Atölyesi Laboratuvarı](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Kurs Tamamlandı**: [Yeni Başlayanlar için AZD](../../README.md)
 
 ## Genel Bakış
 
-Bu rehber, Azure Developer CLI (AZD) kullanarak üretim hazır AI iş yükleri dağıtımı için kapsamlı en iyi uygulamaları sağlar. Microsoft Foundry Discord topluluğundan gelen geri bildirimler ve gerçek müşteri dağıtımlarına dayanarak, bu uygulamalar üretim AI sistemlerindeki en yaygın zorlukları ele alır.
+Bu kılavuz, Azure Developer CLI kullanarak üretim yapay zekâsı tasarım kalıplarını açıklar (AZD). Bu, dağıtılabilir bir uygulama veya üretim sertifikası değil, bir tasarım başvuru kaynağıdır.
+
+**Örneklerin kapsamı:** Eksiksiz olduğu açıkça belirtilmediği sürece Bicep parçacıkları, bir kapsayıcı şablondan gelen parametreleri ve başvurulan kaynakları varsayar. Barındırma görüntülerini/planları, kimlikleri, rol atamalarını, DNS'yi, çıktıları ve gerekli diğer tüm entegrasyonları içermez. YAML hizmet yolları ve hook/test betikleri, oluşturmanız için örnek dosyalardır **kendi uygulamanızda**; bu kurs tarafından sağlanmazlar. Temel olarak çalışan bir AZD örneği kullanın, altyapının tamamını derleyin ve üretime almadan önce yalıtılmış bir ortamda test edin.
 
 ## Ele Alınan Temel Zorluklar
 
-Topluluk anketi sonuçlarımıza göre geliştiricilerin karşılaştığı en önemli zorluklar şunlardır:
+Yaygın üretim kaygıları arasında çoklu hizmet dağıtımları, kimlik ve gizli dizi yönetimi, ölçeklendirme, maliyet denetimleri ve izleme yer alır. Burada ölçülmüş bir yaygınlık iddiasında bulunulmamaktadır.
 
-- **45%** çok servisli AI dağıtımlarıyla zorlanıyor
-- **38%** kimlik bilgileri ve gizli yönetimi ile ilgili sorunlar yaşıyor  
-- **35%** üretim hazır olma ve ölçeklendirmeyi zor buluyor
-- **32%** daha iyi maliyet optimizasyonu stratejilerine ihtiyaç duyuyor
-- **29%** izleme ve sorun giderme iyileştirmeleri istiyor
+## Üretim Yapay Zekâsı için Mimari Kalıplar
 
-## Üretim AI için Mimari Desenler
+### Kalıp 1: Mikro Hizmetler Yapay Zekâ Mimarisi
 
-### Desen 1: Mikroservis AI Mimarisi
-
-**Ne zaman kullanılır**: Birden çok yeteneğe sahip karmaşık AI uygulamaları
+**Ne zaman kullanılır**: Birden çok yeteneğe sahip karmaşık yapay zekâ uygulamaları
 
 ```mermaid
 graph TD
-    Frontend[Web Ön Uç] --- Gateway[API Ağ Geçidi] --- LB[Yük Dengeleyici]
-    Gateway --> Chat[Sohbet Servisi]
-    Gateway --> Image[Görüntü Servisi]
-    Gateway --> Text[Metin Servisi]
-    Chat --> OpenAI[Microsoft Foundry Modelleri]
-    Image --> Vision[Bilgisayarlı Görme]
-    Text --> DocIntel[Belge Zekâsı]
+    Frontend[Web Frontend] --- Gateway[API Gateway] --- LB[Load Balancer]
+    Gateway --> Chat[Chat Service]
+    Gateway --> Image[Image Service]
+    Gateway --> Text[Text Service]
+    Chat --> OpenAI[Microsoft Foundry Models]
+    Image --> Vision[Computer Vision]
+    Text --> DocIntel[Document Intelligence]
 ```
 
 **AZD Uygulaması**:
@@ -61,13 +57,13 @@ services:
     host: containerapp
 ```
 
-### Desen 2: Olay Tabanlı AI İşleme
+### Kalıp 2: Olay Tabanlı Yapay Zekâ İşleme
 
-**Ne zaman kullanılır**: Toplu işleme, belge analizi, asenkron iş akışları
+**Ne zaman kullanılır**: Toplu işleme, belge analizi, eşzamansız iş akışları
 
 ```bicep
 // Event Hub for AI processing pipeline
-resource eventHub 'Microsoft.EventHub/namespaces@2023-01-01-preview' = {
+resource eventHub 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubNamespaceName
   location: location
   sku: {
@@ -78,7 +74,7 @@ resource eventHub 'Microsoft.EventHub/namespaces@2023-01-01-preview' = {
 }
 
 // Service Bus for reliable message processing
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
+resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
   name: serviceBusNamespaceName
   location: location
   sku: {
@@ -110,46 +106,48 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
 }
 ```
 
-## AI Ajan Sağlığı Hakkında Düşünmek
+Bu, ad alanı parçacıkları oluşturur; hub, kuyruk, abonelik veya Function tetikleyicisi oluşturmaz. Çalıştırılabilir bir Function için ayrıca barındırma planı, çalışma zamanı/depolama yapılandırması, ekli bir kimlik, RBAC ve ağ erişimi gerekir. Key Vault başvurusunun gizli diziyi okuyabilmesi için izin gerekir; uç nokta URL'sinin kendisi bir kimlik bilgisi değildir.
 
-Geleneksel bir web uygulaması bozulduğunda belirtiler tanıdıktır: bir sayfa yüklenmez, bir API hata döner veya bir dağıtım başarısız olur. AI destekli uygulamalar da bu aynı şekillerde bozulabilir—ama ayrıca belirgin hata mesajları üretmeyen daha ince hatalar da gösterebilirler.
+## Yapay Zekâ Aracısı Sistem Durumunu Anlama
 
-Bu bölüm, AI iş yüklerini izlemek için bir zihinsel model oluşturmanıza yardımcı olur, böylece işler yolunda gitmediğinde nereye bakacağınızı bilirsiniz.
+Geleneksel bir web uygulaması bozulduğunda belirtiler tanıdıktır: bir sayfa yüklenmez, API hata döndürür veya dağıtım başarısız olur. Yapay zekâ destekli uygulamalar da tüm bu şekillerde bozulabilir; ancak açık hata mesajları üretmeyen, daha ince sorunlar da gösterebilirler.
 
-### Ajan Sağlığı Geleneksel Uygulama Sağlığından Nasıl Farklıdır
+Bu bölüm, bir şeyler yolunda görünmediğinde nereye bakacağınızı bilmeniz için yapay zekâ iş yüklerini izlemeye yönelik zihinsel bir model oluşturmanıza yardımcı olur.
 
-Geleneksel bir uygulama ya çalışır ya da çalışmaz. Bir AI ajanı çalışıyor gibi görünebilir ama kötü sonuçlar üretebilir. Ajan sağlığını iki katmanda düşünün:
+### Aracı Sistem Durumunun Geleneksel Uygulama Sistem Durumundan Farkı
 
-| Katman | Ne İzlenmeli | Nereye Bakılmalı |
+Geleneksel uygulamalarda da ince doğruluk sorunları olabilir. Yapay zekâ aracısı, olağan kullanılabilirlik ve doğruluk kaygılarına yanıt kalitesinin öngörülemezliğini ekler. Aracı sistem durumunu iki katmanda düşünün:
+
+| Katman | İzlenecekler | Bakılacak Yer |
 |-------|--------------|---------------|
-| **Altyapı sağlığı** | Hizmet çalışıyor mu? Kaynaklar sağlandı mı? Uç noktalar erişilebilir mi? | `azd monitor`, Azure Portal kaynak sağlığı, konteyner/uygulama günlükleri |
-| **Davranış sağlığı** | Ajan doğru yanıt veriyor mu? Yanıtlar zamanında mı? Model doğru şekilde çağrılıyor mu? | Application Insights izleri, model çağrısı gecikme metrikleri, yanıt kalite günlükleri |
+| **Altyapı durumu** | Hizmet çalışıyor mu? Kaynaklar sağlandı mı? Uç noktalara erişilebiliyor mu? | `azd monitor`, Azure portalında kaynak sistem durumu, kapsayıcı/uygulama günlükleri |
+| **Davranış durumu** | Aracı doğru yanıt veriyor mu? Yanıtlar zamanında mı? Model doğru şekilde çağrılıyor mu? | Application Insights izleri, model çağrısı gecikme ölçümleri, yanıt kalitesi günlükleri |
 
-Altyapı sağlığı tanıdık bir konudur—herhangi bir azd uygulaması için aynıdır. Davranış sağlığı ise AI iş yüklerinin getirdiği yeni katmandır.
+Altyapı durumu tanıdıktır; tüm azd uygulamalarında aynıdır. Davranış durumu ise yapay zekâ iş yüklerinin getirdiği yeni katmandır.
 
-### AI Uygulamaları Beklendiği Gibi Davranmadığında Nereye Bakılmalı
+### Yapay Zekâ Uygulamaları Beklendiği Gibi Davranmadığında Nereye Bakmalı?
 
-AI uygulamanız beklediğiniz sonuçları üretmiyorsa, işte kavramsal bir kontrol listesi:
+Yapay zekâ uygulamanız beklediğiniz sonuçları üretmiyorsa, işte kavramsal bir kontrol listesi:
 
-1. **Temellerle başlayın.** Uygulama çalışıyor mu? Bağımlılıklarına ulaşabiliyor mu? Herhangi bir uygulamada yapacağınız gibi `azd monitor` ve kaynak sağlığını kontrol edin.
-2. **Model bağlantısını kontrol edin.** Uygulamanız AI modeli başarıyla çağırıyor mu? Başarısız veya zaman aşımına uğrayan model çağrıları AI uygulaması sorunlarının en yaygın nedenidir ve uygulama günlüklerinizde görünecektir.
-3. **Modelin aldığı girişe bakın.** AI yanıtları girdiye (prompt ve alınan bağlam) bağlıdır. Çıktı yanlışsa genellikle girdi yanlıştır. Uygulamanızın modele doğru veriyi gönderip göndermediğini kontrol edin.
-4. **Yanıt gecikmesini inceleyin.** AI model çağrıları tipik API çağrılarından daha yavaştır. Uygulamanız yavaş hissediyorsa, model yanıt sürelerinin artıp artmadığını kontrol edin—bu, sınırlama, kapasite limitleri veya bölge düzeyinde tıkanıklık göstergesi olabilir.
-5. **Maliyet sinyallerine dikkat edin.** Token kullanımında veya API çağrılarında beklenmeyen artışlar bir döngü, yanlış yapılandırılmış bir prompt veya aşırı yeniden deneme olduğuna işaret edebilir.
+1. **Temel bilgilerle başlayın.** Uygulama çalışıyor mu? Bağımlılıklarına erişebiliyor mu? Herhangi bir uygulamada yapacağınız gibi `azd monitor` ve kaynak sistem durumunu kontrol edin.
+2. **Model bağlantısını kontrol edin.** Uygulamanız yapay zekâ modelini başarıyla çağırıyor mu? Başarısız olan veya zaman aşımına uğrayan model çağrıları, yapay zekâ uygulaması sorunlarının en yaygın nedenidir ve uygulama günlüklerinizde görünür.
+3. **Girdileri ve temellendirmeyi güvenli biçimde inceleyin.** Yanlış yanıtlar; bilgi getirme, yönergeler, model sınırlamaları veya araç yürütmesinden kaynaklanabilir. Erişimi denetlenen, hassas verileri ayıklanmış tanılama verileri kullanın; üretimde gelişigüzel istem/ve yanıt günlüklerini etkinleştirmeyin.
+4. **Yanıt gecikmesini inceleyin.** Yapay zekâ model çağrıları, tipik API çağrılarından daha yavaştır. Uygulamanız yavaş yanıt veriyorsa model yanıt sürelerinin artıp artmadığını kontrol edin; bu durum kısıtlamaya, kapasite sınırlarına veya bölge düzeyinde yoğunluğa işaret edebilir.
+5. **Maliyet göstergelerini izleyin.** Belirteç kullanımında veya API çağrılarında beklenmedik artışlar bir döngüye, yanlış yapılandırılmış bir isteme ya da aşırı yeniden denemelere işaret edebilir.
 
-Gözlemlenebilirlik araçlarını hemen ustaca kullanmanız gerekmez. Ana çıkarım, AI uygulamalarının izlenecek ekstra bir davranış katmanına sahip olmasıdır ve azd'nin yerleşik izleme aracı (`azd monitor`) her iki katmanı araştırmak için bir başlangıç noktası sunar.
+Gözlemlenebilirlik araçlarında hemen uzmanlaşmanız gerekmez. Önemli olan, yapay zekâ uygulamalarının izlenmesi gereken ek bir davranış katmanına sahip olduğunu ve azd'nin yerleşik izleme özelliklerinin (`azd monitor`) her iki katmanı da araştırmak için bir başlangıç noktası sunduğunu bilmektir.
 
 ---
 
-## Güvenlik En İyi Uygulamaları
+## Güvenlik için En İyi Uygulamalar
 
-### 1. Zero-Trust Güvenlik Modeli
+### 1. Sıfır Güven Güvenlik Modeli
 
 **Uygulama Stratejisi**:
-- Kimlik doğrulama olmadan hizmetten hizmete iletişim yok
-- Tüm API çağrıları yönetilen kimlikleri kullanır
-- Özel uç noktalar ile ağ izolasyonu
-- En az ayrıcalık prensibiyle erişim kontrolleri
+- Kimlik doğrulaması olmadan hizmetler arası iletişim kurmayın
+- Tüm API çağrılarında yönetilen kimlikler kullanın
+- Özel uç noktalarla ağ yalıtımı sağlayın
+- En az ayrıcalıklı erişim denetimleri uygulayın
 
 ```bicep
 // Managed Identity for each service
@@ -161,7 +159,7 @@ resource chatServiceIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2
 // Role assignments with minimal permissions
 resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: openAIAccount
-  name: guid(openAIAccount.id, chatServiceIdentity.id, openAIUserRoleDefinitionId)
+  name: guid(openAIAccount.id, chatServiceIdentity.id, '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
     principalId: chatServiceIdentity.properties.principalId
@@ -170,9 +168,9 @@ resource openAIUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 ```
 
-### 2. Güvenli Gizli Yönetimi
+### 2. Güvenli Gizli Dizi Yönetimi
 
-**Key Vault Entegrasyon Deseni**:
+**Key Vault Entegrasyon Kalıbı**:
 
 ```bicep
 // Key Vault with proper access policies
@@ -183,7 +181,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
     tenantId: tenant().tenantId
     sku: {
       family: 'A'
-      name: 'premium'  // Use premium for production
+      name: 'standard' // Premium is needed for HSM-backed keys, not ordinary secrets
     }
     enableRbacAuthorization: true  // Use RBAC instead of access policies
     enablePurgeProtection: true    // Prevent accidental deletion
@@ -192,7 +190,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   }
 }
 
-// Store all AI service credentials
+// Optional legacy key-auth alternative; omit when using Entra ID.
 resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
   parent: keyVault
   name: 'openai-api-key'
@@ -204,6 +202,8 @@ resource openAIKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-02-01' = {
   }
 }
 ```
+
+Çalışma zamanı kimliğini atayın `Key Vault Secrets User` uygun kapsamda ve barındırma kaynağına ekleyin; `enableRbacAuthorization` tek başına erişim sağlamaz. OpenAI için yönetilen kimlik kimlik doğrulamasını tercih edin: `disableLocalAuth: true`. İsteğe bağlı anahtar gizli dizisi yalnızca bilerek anahtar etkinleştirilmiş bir hesap için anlamlıdır; ayrıca sağlama sorumlusunun da gizli dizileri yazma izni olmalıdır.
 
 ### 3. Ağ Güvenliği
 
@@ -265,11 +265,13 @@ resource openAIPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' =
 }
 ```
 
+Özel uç noktalar ayrıca özel DNS bölgesi grupları/VNet bağlantıları ve uygulama VNet tümleştirmesi gerektirir. Bunlar genel erişimi otomatik olarak engellemez: Özel bağlantıyı ve dağıtım erişimini doğruladıktan sonra yapay zekâ hesabının genel ağ erişimini açıkça devre dışı bırakın.
+
 ## Performans ve Ölçeklendirme
 
 ### 1. Otomatik Ölçeklendirme Stratejileri
 
-**Container Apps Otomatik Ölçeklendirme**:
+**Container Apps Otomatik Ölçeklendirmesi**:
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
@@ -313,12 +315,12 @@ resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
 }
 ```
 
-### 2. Önbellekleme Stratejileri
+### 2. Önbelleğe Alma Stratejileri
 
-**AI Yanıtları için Redis Önbelleği**:
+**Yapay Zekâ Yanıtları için Redis Önbelleği**:
 
 ```bicep
-// Redis Premium for production workloads
+// Legacy Azure Cache for Redis example (not recommended for new deployments)
 resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
   name: redisCacheName
   location: location
@@ -333,8 +335,7 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
     redisConfiguration: {
       'maxmemory-policy': 'allkeys-lru'
     }
-    // Enable clustering for high availability
-    redisVersion: '6.0'
+    // Sharding distributes data; replication/failover provides availability.
     shardCount: 2
   }
 }
@@ -342,6 +343,8 @@ resource redisCache 'Microsoft.Cache/redis@2023-04-01' = {
 // Cache configuration in application
 var cacheConnectionString = '${redisCache.properties.hostName}:6380,password=${redisCache.listKeys().primaryKey},ssl=True,abortConnect=False'
 ```
+
+Azure Cache for Redis Basic/Standard/Premium, [kullanımdan kaldırılma sürecindedir](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq). Yeni tasarımlarda Azure Managed Redis'i ve belgelenmiş SKU, kimlik ve TLS yapılandırmasını kullanın; bu eski kaynağı yeni bir üretim sistemine kopyalamayın. Bağlantı dizesi satırı işlevsel olmayan bir yer tutucudur, kimlik bilgisi değildir. Önbellek anahtarlarını yetkilendirme, model/yönergeleri ve bilgi getirme sürümüne göre bölümlendirin ve süre sonu belirleyin; yalnızca sorguya dayalı ortak bir önbellek başka bir kullanıcının verilerini açığa çıkarabilir.
 
 ### 3. Yük Dengeleme ve Trafik Yönetimi
 
@@ -381,14 +384,18 @@ resource applicationGateway 'Microsoft.Network/applicationGateways@2023-04-01' =
 }
 ```
 
+Bu, kısmi bir ağ geçidi kaynağıdır: Gerçek bir dağıtımda ayrıca ağ geçidi alt ağı/IP yapılandırması, ön uç IP'leri ve bağlantı noktaları, TLS dinleyicileri/sertifikalar, arka uç HTTP ayarları/yoklamalar, yönlendirme kuralları ve öncelikleri ile incelenmiş bir WAF ilkesi gerekir. TLS ana bilgisayar adı/SNI ve kimlik doğrulaması, Container App arka uç ayarlarıyla eşleşmelidir.
+
 ## 💰 Maliyet Optimizasyonu
 
-### 1. Kaynakların Doğru Boyutlandırılması
+### 1. Kaynakları Doğru Boyutlandırma
 
-**Ortam Bazlı Yapılandırmalar**:
+**Ortama Özel Yapılandırmalar**:
+
+Bu adlar **örnek özel şablon girdileridir**, otomatik AZD ayarları değildir. Önce her birini `infra/main.parameters.json`/Bicep ve barındırma yapılandırmasına eşleyin. Örneğin RAG örneği `AZURE_SEARCH_SERVICE_SKU` ve `AZURE_OPENAI_CHATGPT_DEPLOYMENT_CAPACITY`kullanır; aşağıdaki genel adları değil. Container Apps belleği için gerçek kaynakta `1Gi` gibi desteklenen bir birim kullanın. Altyapı değişikliklerini `azd up` veya `azd provision`; `azd deploy` ile uygulayın; tek başına Bicep değişikliklerini uygulamaz.
 
 ```bash
-# Geliştirme ortamı
+# Development environment
 azd env new development
 azd env set AZURE_OPENAI_SKU "S0"
 azd env set AZURE_OPENAI_CAPACITY 10
@@ -396,7 +403,7 @@ azd env set AZURE_SEARCH_SKU "basic"
 azd env set CONTAINER_CPU 0.5
 azd env set CONTAINER_MEMORY 1.0
 
-# Üretim ortamı
+# Production environment  
 azd env new production
 azd env set AZURE_OPENAI_SKU "S0"
 azd env set AZURE_OPENAI_CAPACITY 100
@@ -408,16 +415,18 @@ azd env set CONTAINER_MEMORY 4.0
 ### 2. Maliyet İzleme ve Bütçeler
 
 ```bicep
+// Supply the first day of the current UTC month, e.g. 2026-11-01T00:00:00Z.
+param budgetStartDate string
+
 // Cost management and budgets
-resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
+resource budget 'Microsoft.Consumption/budgets@2024-08-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate
     }
     timeGrain: 'Monthly'
-    amount: 2000  // $2000 monthly budget
+    amount: 2000  // In the billing currency, not necessarily USD
     category: 'Cost'
     notifications: {
       warning: {
@@ -446,31 +455,42 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-### 3. Token Kullanım Optimizasyonu
+Örnek alıcıları değiştirin ve kapsamı kontrol edin/izinler. Bütçe uyarıları gecikmeli faturalama verilerini kullanır ve harcama üst sınırı uygulamaz.
+
+### 3. Belirteç Kullanımını Optimize Etme
 
 **OpenAI Maliyet Yönetimi**:
 
+Bu, yalnızca kullanıcı arayüzü önizlemesi için karakter tabanlı bir kestirim yöntemidir, **bir** model belirteç sınırı doğrulayıcısı değildir. Üretim kodu, dağıtılan modele uygun bir belirteçleyici kullanmalı ve sistem yönergelerini, araç şemalarını, geçmişi ve çıktı bütçesini hesaba katmalıdır. Aşırı uzun bir kullanıcı mesajını sessizce kısaltmak yerine reddedin.
+
 ```typescript
-// Uygulama düzeyinde token optimizasyonu
+// Application-level token optimization
 class TokenOptimizer {
   private readonly maxTokens = 4000;
   private readonly reserveTokens = 500;
   
   optimizePrompt(userInput: string, context: string): string {
     const availableTokens = this.maxTokens - this.reserveTokens;
-    const estimatedTokens = this.estimateTokens(userInput + context);
+    if (this.estimateTokens(userInput) + 8 >= availableTokens) {
+      throw new Error("User input exceeds the illustrative prompt budget");
+    }
+    const estimatedTokens = this.estimateTokens(userInput + context) + 8;
     
     if (estimatedTokens > availableTokens) {
-      // Bağlamı kısaltın, kullanıcı girdisini değil
-      context = this.truncateContext(context, availableTokens - this.estimateTokens(userInput));
+      // Truncate context, not user input
+      context = this.truncateContext(context, Math.max(0, availableTokens - this.estimateTokens(userInput) - 8));
     }
     
     return `${context}\n\nUser: ${userInput}`;
   }
   
   private estimateTokens(text: string): number {
-    // Yaklaşık tahmin: 1 token ≈ 4 karakter
+    // Rough estimation: 1 token ≈ 4 characters
     return Math.ceil(text.length / 4);
+  }
+
+  private truncateContext(text: string, estimatedBudget: number): string {
+    return text.slice(0, Math.max(0, estimatedBudget) * 4);
   }
 }
 ```
@@ -488,8 +508,8 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   properties: {
     Application_Type: 'web'
     WorkspaceResourceId: logAnalyticsWorkspace.id
-    SamplingPercentage: 100  // Full sampling for AI apps
-    DisableIpMasking: false  // Enable for security
+    SamplingPercentage: 100  // Ingestion setting; review cost and SDK sampling separately
+    DisableIpMasking: false  // Retain IP masking
   }
 }
 
@@ -498,7 +518,7 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
   name: 'ai-high-error-rate'
   location: 'global'
   properties: {
-    description: 'Alert when AI service error rate is high'
+    description: 'Alert when failed request count exceeds 10 in five minutes'
     severity: 2
     enabled: true
     scopes: [
@@ -522,23 +542,22 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 2. AI'ya Özel İzleme
+### 2. Yapay Zekâya Özgü İzleme
 
-**AI Metrikleri için Özel Panolar**:
+**Yapay Zekâ Ölçümleri için Özel Panolar**:
 
 ```json
-// Dashboard configuration for AI workloads
 {
   "dashboard": {
     "name": "AI Application Monitoring",
     "tiles": [
       {
         "name": "OpenAI Request Volume",
-        "query": "requests | where name contains 'openai' | summarize count() by bin(timestamp, 5m)"
+        "query": "dependencies | where target contains 'openai' | summarize count() by bin(timestamp, 5m)"
       },
       {
         "name": "AI Response Latency",
-        "query": "requests | where name contains 'openai' | summarize avg(duration) by bin(timestamp, 5m)"
+        "query": "dependencies | where target contains 'openai' | summarize avg(duration) by bin(timestamp, 5m)"
       },
       {
         "name": "Token Usage",
@@ -553,7 +572,9 @@ resource aiMetricAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = {
 }
 ```
 
-### 3. Sağlık Kontrolleri ve Çalışır Durum İzleme
+Bu JSON, uygulama tarafından tanımlanmış bir taslaktır; içe aktarılabilir bir Azure portalı pano şeması değildir. Belirteç/maliyeti sorguları, uygulamanızın bu tam özel ölçümleri yayımlamasını gerektirir; bunlar AZD tarafından oluşturulmaz. Bağımlılık filtrelerini gerçek model uç noktanıza göre uyarlayın/aralık adları.
+
+### 3. Sistem Durumu Denetimleri ve Çalışma Süresi İzleme
 
 ```bicep
 // Application Insights availability tests
@@ -570,7 +591,7 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
     Enabled: true
     Frequency: 300  // 5 minutes
     Timeout: 120    // 2 minutes
-    Kind: 'ping'
+    Kind: 'standard'
     Locations: [
       {
         Id: 'us-east-2-azr'
@@ -579,52 +600,26 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = {
         Id: 'us-west-2-azr'
       }
     ]
-    Configuration: {
-      WebTest: '''
-        <WebTest Name="AI Health Check" 
-                 Id="8d2de8d2-a2b0-4c2e-9a0d-8f9c9a0b8c8d" 
-                 Enabled="True" 
-                 CssProjectStructure="" 
-                 CssIteration="" 
-                 Timeout="120" 
-                 WorkItemIds="" 
-                 xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" 
-                 Description="" 
-                 CredentialUserName="" 
-                 CredentialPassword="" 
-                 PreAuthenticate="True" 
-                 Proxy="default" 
-                 StopOnError="False" 
-                 RecordedResultFile="" 
-                 ResultsLocale="">
-          <Items>
-            <Request Method="GET" 
-                     Guid="a5f10126-e4cd-570d-961c-cea43999a200" 
-                     Version="1.1" 
-                     Url="${webApp.properties.defaultHostName}/health" 
-                     ThinkTime="0" 
-                     Timeout="120" 
-                     ParseDependentRequests="True" 
-                     FollowRedirects="True" 
-                     RecordResult="True" 
-                     Cache="False" 
-                     ResponseTimeGoal="0" 
-                     Encoding="utf-8" 
-                     ExpectedHttpStatusCode="200" 
-                     ExpectedResponseUrl="" 
-                     ReportingName="" 
-                     IgnoreHttpStatusCode="False" />
-          </Items>
-        </WebTest>
-      '''
+    Request: {
+      RequestUrl: 'https://${webApp.properties.defaultHostName}/health'
+      HttpVerb: 'GET'
+      FollowRedirects: true
+      ParseDependentRequests: false
+    }
+    ValidationRules: {
+      ExpectedHttpStatusCode: 200
+      SSLCheck: true
+      SSLCertRemainingLifetimeCheck: 7
     }
   }
 }
 ```
 
-## Felaket Kurtarma ve Yüksek Erişilebilirlik
+## Olağanüstü Durum Kurtarma ve Yüksek Kullanılabilirlik
 
-### 1. Çok Bölge Dağıtımı
+Önceki test, mevcut bir App Service `webApp` ve Application Insights kaynağının bulunduğunu varsayar. Standart kullanılabilirlik testleri ücretlidir ve erişilebilir bir uç nokta gerektirir; yalnızca özel ağdan erişilebilen uygulamalar uygun bir özel izleme tasarımına ihtiyaç duyar. URL ping testleri kullanımdan kaldırılmıştır; bunun yerine [standart kullanılabilirlik testlerini](https://learn.microsoft.com/azure/azure-monitor/app/availability).
+
+### 1. Çok Bölgeli Dağıtım
 
 ```yaml
 # azure.yaml - Multi-region configuration
@@ -634,16 +629,16 @@ services:
     project: ./api
     host: containerapp
     env:
-      - AZURE_REGION=eastus
+      AZURE_REGION: eastus
   api-secondary:
     project: ./api
     host: containerapp
     env:
-      - AZURE_REGION=westus2
+      AZURE_REGION: westus2
 ```
 
 ```bicep
-// Traffic Manager for global load balancing
+// Separate App Service topology, not the Container Apps declarations above
 resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = {
   name: trafficManagerProfileName
   location: 'global'
@@ -686,6 +681,8 @@ resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = 
 }
 ```
 
+Ortam değişkenleri kaynak konumlarını seçmez. IaC, ayrı bölgesel barındırma kaynakları sağlamalı ve her hizmeti `resourceName` veya `azd-service-name` etiketleriyle bağlamalıdır. Traffic Manager örneği, **ayrı bir App Service topolojisidir** (`primaryAppService`/`secondaryAppService`), Container Apps tanımları için yönlendirme sağlamaz. Container Apps için uygun şekilde yapılandırılmış bir dış uç nokta/Front Door, TLS/özel etki alanı yönlendirmesi ve sistem durumu yoklamaları gerekir.
+
 ### 2. Veri Yedekleme ve Kurtarma
 
 ```bicep
@@ -706,36 +703,9 @@ resource backupVault 'Microsoft.DataProtection/backupVaults@2023-05-01' = {
   }
 }
 
-// Backup policy for AI models and data
-resource backupPolicy 'Microsoft.DataProtection/backupVaults/backupPolicies@2023-05-01' = {
-  parent: backupVault
-  name: 'ai-data-backup-policy'
-  properties: {
-    policyRules: [
-      {
-        backupParameters: {
-          backupType: 'Full'
-          objectType: 'AzureBackupParams'
-        }
-        trigger: {
-          schedule: {
-            repeatingTimeIntervals: [
-              'R/2024-01-01T02:00:00+00:00/P1D'  // Daily at 2 AM
-            ]
-          }
-          objectType: 'ScheduleBasedTriggerContext'
-        }
-        dataStore: {
-          datastoreType: 'VaultStore'
-          objectType: 'DataStoreInfoBase'
-        }
-        name: 'BackupDaily'
-        objectType: 'AzureBackupRule'
-      }
-    ]
-  }
-}
 ```
+
+Kasa tek başına hiçbir şeyi yedeklemez. Bir **iş yüküne özgü, desteklenen ilkeyi ve yedekleme örneğini**, kaynak izinleriyle yapılandırın; saklama süresi belirleyin ve geri yükleme testlerini [Azure Backup destek matrislerini](https://learn.microsoft.com/azure/backup/backup-support-matrix)kullanarak yapın. Barındırılan Azure OpenAI model dağıtımları için genel bir Azure Backup ilkesi yoktur. Altyapı/model dağıtım tanımlarını kaynak denetiminde tutun; karşılık gelen her hizmetin desteklenen yedekleme ve/dışa aktarma özelliklerini kullanarak yüklenen belgeleri, uygulama verilerini ve ince ayar yapılarını koruyun. RPO'yu tanımlayın ve test edin/RTO'yu açıkça belirtin.
 
 ## DevOps ve CI/CD Entegrasyonu
 
@@ -775,151 +745,123 @@ jobs:
           python scripts/test_ai_safety.py
           python scripts/validate_prompts.py
 
-  deploy-staging:
-    needs: test
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v2
-        
-      - name: Login to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-          
-      - name: Deploy to Staging
-        run: |
-          azd env select staging
-          azd deploy
-
-  deploy-production:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v2
-        
-      - name: Login to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-          
-      - name: Deploy to Production
-        run: |
-          azd env select production
-          azd deploy
-          
-      - name: Run Production Health Checks
-        run: |
-          python scripts/health_check.py --env production
 ```
 
-### 2. Altyapı Doğrulama
+Bu, bir iş akışının **yalnızca test bölümüdür** ve şu öğeleri oluşturduğunuzu varsayar: `requirements.txt`, `tests/`, ve iki güvenlik betiği. Kimliği doğrulanmış OIDC sağlama/dağıtım işlerini şuradan ekleyin: [CI/CD İşlem Hattı Yapılandırması](#cicd-pipeline-configuration), ile birlikte `needs: test`, güvenilir bir push/manuel tetikleyici ve korumalı GitHub ortamları kullanın. Bulut kimlik bilgileriyle güvenilmeyen pull request kodlarını dağıtmayın. Yeni bir çalıştırıcıda seçilmiş yerel bir AZD ortamı bulunmaz; ortamı sağlayın/abonelik/konum girdilerini ve yalnızca `azd auth login`değil, kullanın `azure/login`.
+
+### 2. Altyapı Doğrulaması
 
 ```bash
 # scripts/validate_infrastructure.sh
 #!/bin/bash
+set -euo pipefail
 
 echo "Validating AI infrastructure deployment..."
 
-# Gerekli tüm servislerin çalışıp çalışmadığını kontrol et
-services=("openai" "search" "storage" "keyvault")
-for service in "${services[@]}"; do
-    echo "Checking $service..."
-    if ! az resource list --resource-type "Microsoft.CognitiveServices/accounts" --query "[?contains(name, '$service')]" -o tsv; then
-        echo "ERROR: $service not found"
+# Requires Azure CLI login and the resource group selected explicitly.
+: "${AZURE_RESOURCE_GROUP:?Set AZURE_RESOURCE_GROUP}"
+: "${AZURE_OPENAI_NAME:?Set AZURE_OPENAI_NAME}"
+: "${AZURE_OPENAI_CHAT_DEPLOYMENT:?Set the actual deployment name}"
+
+# A successful empty list is not proof that resources exist.
+types=("Microsoft.CognitiveServices/accounts" "Microsoft.Search/searchServices"
+       "Microsoft.Storage/storageAccounts" "Microsoft.KeyVault/vaults")
+for resource_type in "${types[@]}"; do
+    count=$(az resource list --resource-group "$AZURE_RESOURCE_GROUP" \
+        --resource-type "$resource_type" --query "length(@)" -o tsv)
+    if [[ "$count" -lt 1 ]]; then
+        echo "ERROR: No $resource_type found in $AZURE_RESOURCE_GROUP"
         exit 1
     fi
 done
 
-# OpenAI model dağıtımlarını doğrula
+# Validate OpenAI model deployments
 echo "Validating OpenAI model deployments..."
-models=$(az cognitiveservices account deployment list --name $AZURE_OPENAI_NAME --resource-group $AZURE_RESOURCE_GROUP --query "[].name" -o tsv)
-if [[ ! $models == *"gpt-4.1-mini"* ]]; then
-  echo "ERROR: Required model gpt-4.1-mini not deployed"
+state=$(az cognitiveservices account deployment show \
+  --name "$AZURE_OPENAI_NAME" --resource-group "$AZURE_RESOURCE_GROUP" \
+  --deployment-name "$AZURE_OPENAI_CHAT_DEPLOYMENT" \
+  --query "properties.provisioningState" -o tsv)
+if [[ "$state" != "Succeeded" ]]; then
+    echo "ERROR: Required model deployment is not provisioned successfully"
     exit 1
 fi
-
-# Yapay zeka hizmeti bağlantısını test et
-echo "Testing AI service connectivity..."
-python scripts/test_connectivity.py
 
 echo "Infrastructure validation completed successfully!"
 ```
 
-## Üretim Hazır Olma Kontrol Listesi
+Beklenen sonuç: yalnızca beklenen tüm türler mevcutsa ve adı belirtilen model dağıtımı sağlanmışsa çıkış kodu sıfır olur ve tamamlanma mesajı görüntülenir. Bu, envanteri/sağlama durumunu **doğrular;** kaynak sistem durumunu, topolojinin tam olarak eşleşmesini, RBAC'yi, ağ erişilebilirliğini veya model davranışını değil. Beklenen türleri mimarinize uyarlayın ve ardından kimliği doğrulanmış ayrı bir uygulama hazırlık testi gerçekleştirin.
+
+## Üretime Hazırlık Kontrol Listesi
 
 ### Güvenlik ✅
-- [ ] Tüm servisler yönetilen kimlikleri kullanıyor
-- [ ] Gizli bilgiler Key Vault'ta saklanıyor
+- [ ] Tüm hizmetler yönetilen kimlik kullanıyor
+- [ ] Gizli diziler Key Vault'ta saklanıyor
 - [ ] Özel uç noktalar yapılandırıldı
-- [ ] Ağ güvenliği grupları uygulandı
-- [ ] En az ayrıcalıklı RBAC uygulandı
-- [ ] Genel uç noktalarda WAF etkinleştirildi
+- [ ] Ağ güvenlik grupları uygulandı
+- [ ] En az ayrıcalık ilkesiyle RBAC
+- [ ] Genel uç noktalarda WAF etkin
 
 ### Performans ✅
 - [ ] Otomatik ölçeklendirme yapılandırıldı
-- [ ] Önbellekleme uygulandı
-- [ ] Yük dengeleme kuruldu
-- [ ] Statik içerik için CDN yapılandırıldı
-- [ ] Veritabanı bağlantı havuzu yapılandırıldı
-- [ ] Token kullanım optimizasyonu yapıldı
+- [ ] Önbelleğe alma uygulandı
+- [ ] Yük dengeleme ayarlandı
+- [ ] Statik içerik için CDN
+- [ ] Veritabanı bağlantı havuzu
+- [ ] Belirteç kullanımı optimize edildi
 
 ### İzleme ✅
 - [ ] Application Insights yapılandırıldı
-- [ ] Özel metrikler tanımlandı
-- [ ] Uyarı kuralları oluşturuldu
+- [ ] Özel ölçümler tanımlandı
+- [ ] Uyarı kuralları ayarlandı
 - [ ] Pano oluşturuldu
-- [ ] Sağlık kontrolleri uygulandı
-- [ ] Günlük saklama politikaları
+- [ ] Sistem durumu denetimleri uygulandı
+- [ ] Günlük saklama ilkeleri
 
 ### Güvenilirlik ✅
-- [ ] Çok bölge dağıtımı yapılandırıldı
-- [ ] Yedekleme ve kurtarma planı hazırlandı
+- [ ] Çok bölgeli dağıtım
+- [ ] Yedekleme ve kurtarma planı
 - [ ] Devre kesiciler uygulandı
-- [ ] Yeniden deneme politikaları yapılandırıldı
-- [ ] Kademeli bozulma uygulandı
-- [ ] Sağlık kontrol uç noktaları uygulandı
+- [ ] Yeniden deneme ilkeleri yapılandırıldı
+- [ ] Sorunsuz çalışma düşüşü
+- [ ] Sistem durumu denetimi uç noktaları
 
 ### Maliyet Yönetimi ✅
 - [ ] Bütçe uyarıları yapılandırıldı
-- [ ] Kaynakların doğru boyutlandırılması yapıldı
-- [ ] Geliştirme/test indirimleri uygulandı
-- [ ] Rezerve edilmiş örnekler satın alındı
-- [ ] Maliyet izleme panosu oluşturuldu
-- [ ] Düzenli maliyet incelemeleri planlandı
+- [ ] Kaynaklar doğru boyutlandırıldı
+- [ ] Geliştirme ve/test indirimleri uygulandı
+- [ ] Ayrılmış örnekler satın alındı
+- [ ] Maliyet izleme panosu
+- [ ] Düzenli maliyet incelemeleri
 
 ### Uyumluluk ✅
-- [ ] Veri bulundurma gereksinimleri karşılandı
-- [ ] Denetim günlük kaydı etkinleştirildi
-- [ ] Uyumluluk politikaları uygulandı
-- [ ] Güvenlik temel yapılandırmaları uygulandı
-- [ ] Düzenli güvenlik değerlendirmeleri yapılıyor
-- [ ] Olay müdahale planı hazır
+- [ ] Veri yerleşimi gereksinimleri karşılandı
+- [ ] Denetim günlüğü etkinleştirildi
+- [ ] Uyumluluk ilkeleri uygulandı
+- [ ] Güvenlik temelleri uygulandı
+- [ ] Düzenli güvenlik değerlendirmeleri
+- [ ] Olay müdahale planı
 
-## Performans Ölçütleri
+## Performans Karşılaştırmaları
 
-### Tipik Üretim Metrikleri
+### Örnek Üretim Hedefleri
 
-| Metrik | Hedef | İzleme |
+Bunlar müzakere edilip yük testine tabi tutulacak örnek SLO'lardır; ölçülmüş karşılaştırma sonuçları veya garantiler değildir. Yanıt gecikmesi modele ve/çıktı uzunluğuna bağlıdır; aylık belirteç harcaması yalnızca belirteç sayısına değil, trafiğe ve fiyatlara bağlıdır.
+
+| Ölçüm | Hedef | İzleme |
 |--------|--------|------------|
-| **Yanıt Süresi** | < 2 seconds | Application Insights |
-| **Kullanılabilirlik** | 99.9% | Çalışır durum izleme |
+| **Yanıt Süresi** | < 2 saniye | Application Insights |
+| **Kullanılabilirlik** | 99.9% | Çalışma süresi izleme |
 | **Hata Oranı** | < 0.1% | Uygulama günlükleri |
-| **Token Kullanımı** | < $500/month | Maliyet yönetimi |
-| **Eşzamanlı Kullanıcılar** | 1000+ | Yük testleri |
-| **Kurtarma Süresi** | < 1 hour | Felaket kurtarma testleri |
+| **Model Harcaması** | < $500/ay (örnek bütçe) | Maliyet yönetimi |
+| **Eşzamanlı Kullanıcılar** | 1000+ | 1000+ |
+| **Kurtarma Süresi** | < 1 saat | Felaket kurtarma testleri |
 
 ### Yük Testi
 
+Aşağıda, bir yük testi betiği için arayüz taslağı verilmiştir **uygulamanız gerekir**; bu depo sağlamaz `scripts/load_test.py`. Çalıştırmadan önce seçtiğiniz yük testi aracında istek yüklerini, kimlik doğrulamayı, temsili iş yüklerini, yüzdelik dilim gecikmesini/hata iddialarını ve harcama sınırını tanımlayın:
+
 ```bash
-# Yapay zeka uygulamaları için yük testi betiği
+# Load testing script for AI applications
 python scripts/load_test.py \
   --endpoint https://your-ai-app.azurewebsites.net \
   --concurrent-users 100 \
@@ -929,129 +871,176 @@ python scripts/load_test.py \
 
 ## 🤝 Topluluk En İyi Uygulamaları
 
-Microsoft Foundry Discord topluluğu geri bildirimlerine dayanarak:
+Microsoft Foundry Discord topluluğundan gelen geri bildirimlere dayanarak:
 
-### Topluluğun Öne Çıkan Önerileri:
+### Topluluktan Öne Çıkan Öneriler:
 
-1. **Küçük Başlayın, Kademeli Ölçekleyin**: Temel SKU'larla başlayın ve gerçek kullanım temelinde ölçeklendirin
+1. **Küçük Başlayın, Kademeli Olarak Ölçeklendirin**: Temel SKU'larla başlayın ve gerçek kullanıma göre ölçeği artırın
 2. **Her Şeyi İzleyin**: İlk günden itibaren kapsamlı izleme kurun
 3. **Güvenliği Otomatikleştirin**: Tutarlı güvenlik için altyapıyı kod olarak kullanın
-4. **İyi Test Edin**: Pipeline'ınıza AI'ya özel testleri ekleyin
-5. **Maliyetleri Planlayın**: Token kullanımını izleyin ve erken bütçe uyarıları ayarlayın
+4. **Kapsamlı Test Edin**: İşlem hattınıza yapay zekâya özgü testleri ekleyin
+5. **Maliyetleri Planlayın**: Belirteç kullanımını izleyin ve bütçe uyarılarını erkenden ayarlayın
 
 ### Kaçınılması Gereken Yaygın Tuzaklar:
 
-- ❌ API anahtarlarını kod içinde sabitlemek
-- ❌ Uygun izlemeyi kurmamak
-- ❌ Maliyet optimizasyonunu görmezden gelmek
+- ❌ API anahtarlarını koda sabit kodlamak
+- ❌ Uygun izleme kurmamak
+- ❌ Maliyet optimizasyonunu göz ardı etmek
 - ❌ Hata senaryolarını test etmemek
-- ❌ Sağlık kontrolleri olmadan dağıtım yapmak
+- ❌ Sistem durumu denetimleri olmadan dağıtım yapmak
 
 ## AZD AI CLI Komutları ve Uzantıları
 
-AZD, üretim AI iş akışlarını sadeleştiren AI'ya özel komutlar ve uzantılar içeren büyüyen bir set içerir. Bu araçlar, yerel geliştirme ile üretim dağıtımı arasındaki boşluğu AI iş yükleri için kapatır.
+AZD, üretim ortamındaki yapay zekâ iş akışlarını kolaylaştıran, yapay zekâya özgü giderek büyüyen bir komut ve uzantı kümesi içerir. Bu araçlar, yapay zekâ iş yüklerinde yerel geliştirme ile üretim dağıtımı arasındaki boşluğu kapatır.
 
-### AI için AZD Uzantıları
+> **Foundry GA güncellemesi (2026-11-09):** Bu `microsoft.foundry` paket **1.0 / genel kullanıma sunuldu** tarihinde [5 Kasım 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Bu iş akışı için **`azd >= 1.37.0`** kullanın. Önceki `azd 1.37.2`, agents beta.23 ve evaluations beta.2 incelemesi, geçerli paket sürümü değil, geçiş geçmişi olarak aşağıda korunmuştur. Bu, bir belge/kaynaklarının incelenmesidir; canlı dağıtım doğrulaması değildir ve isteğe bağlı her uzantının, API'nin veya önizleme özelliğinin GA olduğu iddiasını taşımaz.
 
-AZD, AI'ya özel yetenekler eklemek için bir uzantı sistemi kullanır. Uzantıları kurun ve yönetin:
+### Yapay Zekâ için AZD Uzantıları
+
+AZD, yapay zekâya özgü özellikler eklemek için bir uzantı sistemi kullanır. Uzantıları şu komutla yükleyip yönetin:
 
 ```bash
-# Tüm kullanılabilir uzantıları listele (yapay zeka dahil)
+# List all available extensions (including AI)
 azd extension list
 
-# Yüklü uzantı ayrıntılarını incele
-azd extension show azure.ai.agents
+# Inspect installed versions
+azd version
+azd ext list --installed
 
-# Foundry agents uzantısını yükle
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle
+azd ext install microsoft.foundry
 
-# İnce ayar uzantısını yükle
+# Install the separate Foundry evaluations extension
+azd extension install azure.ai.evaluations
+
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# Özel modeller uzantısını yükle
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# Tüm yüklü uzantıları yükselt
-azd extension upgrade --all
+# Upgrade the Foundry bundle
+azd ext upgrade microsoft.foundry
 ```
 
-**Mevcut AI uzantıları:**
+**Kullanılabilir yapay zekâ uzantıları:**
 
 | Uzantı | Amaç | Durum |
 |-----------|---------|--------|
-| `azure.ai.agents` | Foundry Ajan Servisi yönetimi | Önizleme |
-| `azure.ai.skills` | Yeniden kullanılabilir ajan becerileri | Önizleme |
-| `azure.ai.connections` | Foundry bağlantıları (veri kaynakları, araçlar) | Önizleme |
-| `azure.ai.finetune` | Foundry model ince ayarı | Önizleme |
-| `azure.ai.models` | Foundry özel modeller | Önizleme |
-| `azure.coding-agent` | Kodlama ajanı yapılandırması | Mevcut |
+| `microsoft.foundry` | Aşağıdaki yedi temel uzantıyı yükleyen meta paket; kendine ait bir komut grubu yoktur | GA paketi 1.0 |
+| `azure.ai.agents` | `azd ai agent`: aracı kurma, yerel yürütme ve işlemler | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.connections` | `azd ai connection`: proje bağlantıları | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.inspector` | `azd ai inspector`: yerel Agent Inspector kullanıcı arayüzü | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.projects` | `azd ai project`: proje kaynakları ve model dağıtımları | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.routines` | `azd ai routine`: zamanlamalar ve tetikleyiciler | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.skills` | `azd ai skill`: yeniden kullanılabilir davranış yönergeleri | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.toolboxes` | `azd ai toolbox`: sürümlendirilmiş araç koleksiyonları | Dâhil; bağımsız olarak sürümlendirilir |
+| `azure.ai.evaluations` | Değerlendirme veri kümeleri, değerlendiriciler, değerlendirme grupları ve çalıştırmaları | Ayrı yükleme/sürümü |
+| `azure.ai.dataset` | Veri kümesi kaydı ve sürümlendirme | Ayrı yükleme/sürümü |
+| `azure.ai.finetune` | Foundry model ince ayarı | Ayrı yükleme/sürümü |
+| `azure.ai.models` | Foundry özel modelleri | Ayrı yükleme/sürümü |
 
-> `azure.ai.agents` uzantısı hızla gelişiyor. Bu kurs `0.1.40-preview` sürümü ile doğrulandı. En son komut kümesini almak için `azd extension upgrade --all` çalıştırın ve yüklü sürümünüzü doğrulamak için `azd extension show azure.ai.agents` çalıştırın.
+Yükleme işlemi `azure.ai.agents` tek tek hâlâ desteklenir ve bağımlılıklarını yükler; GA iş akışı için kursta varsayılan tercih pakettir. Paketin GA olması, bileşenlerinin isteğe bağlı özelliklerinin genel kullanıma sunulmuş olduğu anlamına gelmez. Bkz. [uzantı paketleme ve doğrulama](https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions) ve kullanmadan önce yüklenmiş komutların yardım bilgilerini inceleyin.
 
-**Yeni `skills` ve `connections` uzantıları nedir?**
+> Önce temel CLI'yi şu komutla yükseltin: `azd update` veya uygun [yükleme/güncelleme yöntemini](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd), ardından çalıştırın `azd ext upgrade microsoft.foundry`. Ayrı yüklenen evaluations uzantısını gerektiğinde şu komutla güncelleyin: `azd ext upgrade azure.ai.evaluations`. Temel bir `azd upgrade` komutu yoktur. Üretim otomasyonunda bağımsız olarak sürümlendirilen uzantıları kaydedip inceleyin; yükseltme eski yapılandırmayı otomatik olarak taşımaz.
 
-Ajan araçlarıyla birlikte iki önizleme uzantısı ortaya çıktı ve bunları bir acemi olarak bile anlamaya değer:
+### Son Sürüm Değişiklikleri ve Düzeltmeleri
 
-- **`azure.ai.skills`** — Bir **skill** tekrar kullanılabilir bir yetenektir (paketlenmiş bir araç veya davranış) ve her seferinde yeniden uygulamak yerine bir veya daha fazla ajana ekleyebilirsiniz. Bunu paylaşılan bir yapı taşı gibi düşünün: bir kez "dokümanlarda ara" veya "bir siparişi kontrol et" becerisini tanımlayın, sonra bunu ajanlar arasında yeniden kullanın. Bu, çok ajanlı sistemleri (Bölüm 5) tutarlı kılar ve kopyala-yapıştırı önler.
-- **`azure.ai.connections`** — Bir **connection**, Foundry projenizden ajanlarınızın ihtiyaç duyduğu harici bir kaynağa yönetilen bir bağlantıdır — bir veri kaynağı (ör. Azure AI Search), bir araç uç noktası veya başka bir hizmet. Connections, ajanların veriye *nereden* ve *nasıl* eriştiğini merkezileştirir, böylece kimlik bilgileri ve uç noktalar kodda dağıtılmış olmak yerine tek bir yönetilen yerde saklanır.
+| Sürüm | Bu kursta yapılan değişiklikler |
+|---------|------------------------------|
+| `microsoft.foundry` 1.0 GA (2026-11-05) | Yedi uzantılı paketi varsayılan kullanın, agent/dağıtım ayarlarını `azure.yaml`içinde tutun, Agent Inspector ile yerel olarak test edin ve uzaktaki bir Foundry derlemesi için kodu yükleyin. Evaluations uzantısını ayrı yükleyin ve CI çalıştırıcılarına gerekli uzantıları yeniden yükleyin. |
+| `azd 1.37.0` | Kararlı dağıtım önizleme API'leri ekler ve uzantı düzenlemelerinin ilgisiz `azure.yaml` ayarları yeniden yazması sorununu düzeltir. |
+| `azd 1.37.1` | Uzantılar genelinde Ctrl+C iletiminin sorununu giderir ve iptal/zaman aşımlarını genel hatalardan ayırır. |
+| `azd 1.37.2` | Hazırlama doğrulamasını iyileştirir: kritik uyarılar, katılımsız çalıştırmalarda varsayılan olarak **No**, değerine ayarlanarak onay olmadan başarısız olur ve iptal, hazırlama sonrası kancaları atlar. Ayrıca, alfa özelliği etkinleştirildiğinde Deployment Stacks izin listelerindeki çözümlenmemiş ortam değerlerini düzeltir. |
+| Agents `beta.22` | Değerlendirmeyi `azd ai eval`üzerine taşır, optimizasyonu GA v1 API'sine geçirir, çoğul `toolboxes`gerektirir ve yönetilen düzenek, ses ve uzun süreli önizleme özelliklerinin etkinleştirilmesini birbirinden ayırır. Ortama özgü model seçimi ve araç kutusu kimlik doğrulaması sorunlarını düzeltir. |
+| Agents `beta.23` | özelliğini kullanıma sunar; A2A 0.3 yanıt çıktısı, geçersiz prompt-agent yolları `init --harness`sorunlarını düzeltir/, altyapı katmanlarındaki modüller, etkinleştirme zaman aşımı tanılamaları ve korunan geliştirici RBAC uyarılarıyla ilgili düzeltmeler içerir. |
+| Evaluations `beta.2` | camelCase değerlendirme yapılandırmasını zorunlu kılar, statik/simüle edilmiş konuşma yazımını ve açık yerel dosya kaynaklarını ekler; veri kümesi kimliği/sürüm işleme, kalite eşiği sayıları ve başarısız çalıştırma tanılamalarını düzeltir. |
 
-İlk ajanlarınızı dağıtmak için bunlara ihtiyacınız yok—öğrenirken `azure.ai.agents` ile kalın. Aynı aracı ajanlar arasında çoğalttığınızı fark ettiğinizde `skills`'e, birkaç ajan aynı veri kaynağını paylaşıyorsa `connections`'a yönelin.
+Bir aracın etkinleştirme zaman aşımı **tek başına** dağıtımın başarısız olduğunu kanıtlamaz: yeniden denemeden önce denenmiş sürümü ve durumunu inceleyin. Hazırlama başarılı olsa bile geliştirici RBAC uyarıları devam edebilir; o geliştirici olarak çağırmadan önce eksik erişimi giderin.
 
-### `azd ai agent init` ile Ajan Projelerini Başlatma
+Yukarıdaki beta satırları, önceki düzeltmeleri ve geçiş sınırlarını açıklar; yeni projelerin bu sürümlere sabitlenmesi gerektiği anlamına gelmez.
 
-`azd ai agent init` komutu, Microsoft Foundry Agent Service ile entegre edilmiş üretim hazır bir AI ajan projesi iskeleti oluşturur:
+Kaynaklar: [Foundry GA duyurusu](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/), [AZD sürümleri](https://github.com/Azure/azure-dev/releases), [agents beta.23 sürümü](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.23), [agents beta.22 geçişi](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-agents_1.0.0-beta.22)ve [evaluations beta.2 sürümü](https://github.com/Azure/azure-dev/releases/tag/azd-ext-azure-ai-evaluations_1.0.0-beta.2).
+
+**Paketle birlikte gelen `skills` ve `connections` uzantılar nelerdir?**
+
+Bunlar temel paketle birlikte yüklenir, ancak farklı amaçlara hizmet eder:
+
+- **`azure.ai.skills`** — Bir **beceri** aracılar için yeniden kullanılabilir davranış yönergelerini paketler. İncelenmiş talimatları kopyalamak yerine aracılar arasında paylaşın. Bir beceri kendi başına bir araç uygulamaz veya verilere erişim izni vermez; araçların yürütülmesi için araç kutularını ve uygulama kodunu kullanın.
+- **`azure.ai.connections`** — Bir **bağlantı** Foundry projenizden, aracıların ihtiyaç duyduğu harici bir kaynağa (örneğin bir veri kaynağına) yönelik yönetilen bağlantıdır (Azure AI Search gibi), bir araç uç noktası veya başka bir hizmet. Bağlantılar, *aracıların verilere* nereden *ve* nasıl eriştiğini merkezileştirir; böylece kimlik bilgileri ve uç noktalar kodun içine dağılmak yerine yönetilen tek bir yerde tutulur.
+
+İlk aracınızı dağıtmak için paketlenmiş tüm özellikleri yapılandırmanız gerekmez. Aracılar davranış yönergelerini paylaşıyorsa becerileri, harici kaynakları paylaşıyorsa bağlantıları kullanın.
+
+### ile Agent Projelerini Başlatma `azd ai agent init`
+
+Bu `azd ai agent init` komutu, Microsoft Foundry aracı projesi için bir iskelet oluşturur. Python 3.13+ ve güncel uv kullanan, çalıştırılabilir bir kod dağıtımı örneği için [GA barındırılan aracı kılavuzunu](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)izleyin. Aşağıdaki komutlar bunun yerine **kendi** güncel `azure.yaml` proje şablonunuzu benimsemeyi gösterir; adı geçen yerel şablon bu kursta sağlanmamaktadır:
 
 ```bash
-# Bir ajan manifestosundan yeni bir ajan projesi başlatın
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize a new agent project from a local project template
+azd ai agent init --template ./templates/support-agent/azure.yaml
 
-# Belirli bir Foundry projesini başlatın ve hedefleyin
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Initialize and target a specific Foundry project
+azd ai agent init --template ./templates/support-agent/azure.yaml --project-id <foundry-project-id>
 
-# Özel bir kaynak dizini kullanarak başlatın
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
-
-# Container Apps'i ev sahibi olarak hedefleyin
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt the template into a different directory
+azd ai agent init --template ./templates/support-agent/azure.yaml --src ./agents/my-agent
 ```
 
-**Önemli bayraklar:**
+**Önemli işaretler:**
 
-| Bayrak | Açıklama |
+| İşaret | Açıklama |
 |------|-------------|
-| `-m, --manifest` | Projenize eklemek için bir ajan manifestinin yolunu veya URI'sini belirtir |
-| `-p, --project-id` | azd ortamınız için mevcut Microsoft Foundry Proje ID'si |
-| `-s, --src` | Ajan tanımının indirileceği dizin (varsayılan `src/<agent-id>`) |
-| `--host` | Varsayılan host'u geçersiz kılma (ör. `containerapp`) |
+| `-t, --template` | Bir `azure.yaml` proje belgesinin yolu veya desteklenen GitHub URI'si |
+| `-p, --project-id` | azd ortamınız için mevcut Microsoft Foundry Proje Kimliği |
+| `-s, --src` | Oluşturulan aracılar için kaynak dizini veya proje benimsenirken hedef dizin |
+| `--deploy-mode code` | Yerel kapsayıcı derlemek yerine uzaktaki bir Foundry derlemesi için kaynak kodunu yükler |
+| `--model-deployment` | Başlatma sırasında adı belirtilen mevcut model dağıtımını yeniden kullanır |
+| `--kind` | Bir `hosted`, `prompt`başlatır veya önizleme `prompt-voice` aracısı |
+| `--harness` | İsteğe bağlı yürütme düzeneği `--kind prompt`için; önizleme özelliğinin etkinleştirilmesi gerekir |
 | `-e, --environment` | Kullanılacak azd ortamı |
 
-**Üretim ipucu**: `--project-id` kullanarak mevcut bir Foundry projesine doğrudan bağlanın; böylece ajan kodunuz ve bulut kaynaklarınız baştan itibaren bağlı olur.
+`--manifest`/`-m` şunun kullanımdan kaldırılmış bir diğer adıdır: `--template`/`-t`; işaretin adını değiştirmek eski bir bildirimi güncel bir proje belgesine dönüştürmez. `--host containerapp` güncel bir agent-init işareti değildir. Sıradan bir Container Apps uygulaması için `azd init --template` bildiren bir şablonla birlikte kullanın `host: containerapp`.
 
-### Ajan Yaşam Döngüsünü Yönetme
+Tam olarak bir `azure.ai.project` hizmeti olan mevcut bir projede, `azd ai agent add support-agent --file ./agents/support-agent.yaml` hazırlama veya dağıtım yapmadan doğrudan agent tanımını ekler ya da günceller. Çalışma zamanı komutları, eski örtük `agent.yaml`/AgentManifest ve iç içe geçmiş hizmet `config:` tanımlarını reddeder; bunları güncel bir `azure.ai.agent` hizmetine taşıyın. init bir `cd` sonraki adımı yazdırdığında, `azd up`komutundan önce çalıştırın: init, kabuğun geçerli dizinini değiştirmez.
 
-`init`'in ötesinde, `azure.ai.agents` uzantısı barındırılan bir ajanın tüm yaşam döngüsü için komutlar sağlar—test etme, değerlendirme, iyileştirme ve emekliye ayırma:
+**Üretim ipucu**: Kullanarak `--project-id` mevcut bir Foundry projesine doğrudan bağlanın; böylece aracınızın kodu ile bulut kaynakları en başından itibaren bağlantılı olur.
+
+#### İsteğe Bağlı Önizleme Özellikleri
+
+Yönetilen düzenek, ses ve uzun süreli çağrı varsayılan olarak birbirinden bağımsız şekilde devre dışıdır. Yalnızca ihtiyacınız olan özellik için **kabuk/CI işlemi ortamında**, şununla değil: `azd env set`:
+
+| Özellik | İşlem ortamı değişkeni |
+|---------|------------------------------|
+| Yönetilen düzenek (`init --kind prompt --harness ...`) | `AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` |
+| Ses (`init --kind prompt-voice`) | `AZD_ALPHA_ENABLE_AGENTS_VOICE=true` |
+| Uzun süreli çağrı | `AZD_ALPHA_ENABLE_AGENTS_LONG_RUNNING=true` |
+
+Örneğin, ilgili komutu çalıştırmadan önce Bash'te `export AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS=true` veya PowerShell'de `$env:AZD_ALPHA_ENABLE_AGENTS_MANAGED_HARNESS = "true"` kullanın. Bir anahtar diğer özellikleri etkinleştirmez. Tüm önizleme anahtarları ve sınırlamalar için [yayımlanmış agents README dosyasına](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/README.md) bakın.
+
+### Agent Yaşam Döngüsünü Yönetme
+
+Paketin `azure.ai.agents` uzantısı yerel testleri ve dağıtılmış aracı işlemlerini destekler. Kaliteyi ölçmek için `azure.ai.evaluations` uzantısını ayrıca yükleyin:
 
 ```bash
-# Dağıtılmış bir ajanı çağırın ve sunucu yanıt sürelerini görüntüleyin
-# (toplam gecikme ve ilk bayta kadar geçen süre)
+# Start the local agent and Agent Inspector (leave running)
+azd ai agent run
+
+# From a second terminal in the project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Invoke a deployed agent and view server response timing
+# (total latency and time to first byte)
 azd ai agent invoke
 
-# Değiştirmeden önce canlı uç nokta yapılandırmasını gösterin
+# Show the live endpoint configuration before changing it
 azd ai agent endpoint show
 
-# Ajan için bir değerlendirme veri kümesi oluşturun
-azd ai agent eval generate --dataset ./eval/dataset.jsonl
-
-# Ajan yönergelerini değerlendirme verilerinize göre optimize edin
-# (ajan projesinde bir optimization_model gerektirir)
-azd ai agent optimize
-
-# Kod tabanlı bir barındırılan ajanın dağıtılmış kaynağını indirin
-# (SHA-256 doğrulamasıyla)
+# Download the deployed source of a code-based hosted agent
+# (with SHA-256 verification)
 azd ai agent code download
 
-# Bir barındırılan ajanı ve tüm sürümlerini silin
-# (--force etkin oturumları sonlandırır)
+# Delete a hosted agent and all of its versions
+# (--force terminates active sessions)
 azd ai agent delete --force
 ```
 
@@ -1059,50 +1048,117 @@ azd ai agent delete --force
 
 | Aşama | Komut | Üretimde kullanım |
 |-------|---------|----------------|
-| Test | `azd ai agent invoke` | Yayından önce yanıtları doğrulayın ve gecikmeyi ölçün |
-| İncele | `azd ai agent endpoint show` | Uç nokta kimlik doğrulamasını/yapılandırmasını gözden geçirin; erken kırılmalara dikkat edin |
-| Ölçüm | `azd ai agent eval generate` | Gerçek izlerden tekrar üretilebilir bir değerlendirme seti oluşturun |
-| İyileştir | `azd ai agent optimize` | Ölçülen kaliteye göre yönergeleri ayarlayın |
-| Kurtar | `azd ai agent code download` | Denetim/geri alma için tam dağıtılan kaynağı alın |
-| Emekliye ayır | `azd ai agent delete --force` | Bir ajanı ve sürümlerini temiz bir şekilde kaldırın |
+| Yerel test | `azd ai agent run`, ardından `azd ai agent invoke --local "Test prompt"` | Dağıtımdan önce istekleri ve yanıtları inceleyin; Azure model çağrıları yine ücretlendirilir |
+| Dağıt | `azd deploy` | Kod modunda, yüklenen kaynağı Foundry'de uzaktan derleyin |
+| Test et | `azd ai agent invoke` | Sürümden önce yanıtları doğrulayın ve gecikmeyi ölçün |
+| Tanıla | `azd ai agent doctor`, `azd ai agent monitor --follow` | Kurulumu denetleyin/izinleri ve agent günlüklerini akış yoluyla izleyin |
+| İncele | `azd ai agent endpoint show` | Uç nokta kimlik doğrulamasını gözden geçirin/yapılandırmasını; bozulmaya yol açan değişiklikleri erkenden belirleyin |
+| Ölç | `azd ai eval init`, `generate`, `run start` | Tekrarlanabilir değerlendirmeleri tanımlayın, dağıtın ve çalıştırın |
+| İyileştir | `azd ai agent optimize --eval <evaluation-name> --optimize-model <optimizer-deployment>` | Aracıyı optimize etmek için uyumlu bir değerlendirmeyi yeniden kullanın |
+| Kurtar | `azd ai agent code download` | Denetim için dağıtılmış kaynağın tam kopyasını alın/ve geri alın |
+| Emekliye ayır | `azd ai agent delete --force` | Agent'ı ve sürümlerini düzgün biçimde kaldırın |
 
-> Bunlar önizleme komutlarıdır ve uzantı sürümleri arasında değişebilir. Yüklü sürümünüzdeki tam alt komutları görmek için `azd ai agent --help` çalıştırın.
+> Çalıştırın `azd ai agent --help` yüklediğiniz sürümdeki komutları incelemek için. Paket GA'dır; bağımsız olarak etkinleştirilen önizleme özellikleri hâlâ isteğe bağlıdır. Temizlemeden önce agent'ı silmekle projeyi silmek arasındaki farkı gözetin: `azd down` yeni oluşturulmuş bir projenin kaynak grubunu siler, ancak yeniden kullanılan projelerin kaynaklarını olduğu gibi bırakır. Şu yönergeleri izleyin: [temizleme kılavuzu](../chapter-02-ai-development/microsoft-foundry-integration.md#7-clean-up-deliberately).
 
-### `azd mcp` ile Model Bağlam Protokolü (MCP)
-AZD includes built-in MCP server support (Alpha), enabling AI agents and tools to interact with your Azure resources through a standardized protocol:
+`endpoint show` barındırılan, prompt ve sesli aracıları destekler; ancak uç nokta güncellemeleri yalnızca barındırılan aracılarla sınırlıdır ve iş akışı aracıları desteklenmez. Kod indirme ve yukarıdaki barındırılan aracı kullanımdan kaldırma örneği, her tür agent için genel işlemler değildir.
+
+#### Değerlendirme Geçişi ve Kalite Denetimleri
+
+agents **1.0.0-beta.22 (2026-10-23)**, eski `azd ai agent eval` komutları, önceki değerlendirme iş akışı yerine geçiş yönergeleri sağlar. Eski `eval generate --dataset ...` örnekleri kopyalamayın: değerlendirme artık şunun altında yer alır: **`azd ai eval`**.
+
+Başlatılmış bir aracı projesinde şu komutla kimlik doğrulayın: `azd auth login`, seçili ortamı doğrulayın/Foundry projesi ve şu paketi yükleyin: `azure.ai.evaluations`. Model tabanlı puanlama için bir değerlendirici model dağıtımı gerekir; üretim ve konuşma simülasyonu için kendi model seçimleri gerekebilir ve ek ücretler doğabilir.
 
 ```bash
-# Projeniz için MCP sunucusunu başlatın
+# Generate a draft rubric and dataset from the deployed agent
+azd ai eval generate
+
+# After reviewing the assets, configure a named evaluation
+azd ai eval init --name quality
+
+# Review generated files, then register datasets, evaluators, and eval groups
+azd up
+
+# Start an evaluation and wait for its results
+azd ai eval run start --eval quality --wait
+
+# Inspect runs and available test-case output
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+```
+
+GA duyurusundaki örnek için **Dataset ve evaluator** ve **Turn** öğelerini üretim sırasında, ardından bu gözden geçirilmiş varlıkları ve bir değerlendirici modeli başlatma sırasında seçin. Üretilen varlıkların zaten kaydedildiğini varsaymak yerine yazdırılan sonraki adımları izleyin. Yeni veri üretmeden mevcut, gözden geçirilmiş bir veri kümesiyle de başlatabilirsiniz:/değerlendirme yapılandırması genellikle `evals/azure.eval.yaml`dosyasında bulunur; bu dosyaya `azure.ai.eval` içindeki hizmet başvurur `azure.yaml`. Anahtarlar **camelCase** (`evaluationLevel`, `maxSamples`, `initializationParameters`, `dataMapping`)biçimindedir; eski snake_case yapılandırma anahtarları reddedilir. Başvurulan yapılandırmadaki yollar depo köküne göre değil, o dosyaya göre çözümlenir.
+
+Konuşma değerlendirmelerinde **static** seçeneği, bir aracı çağırmadan tamamlanmış konuşma dökümlerini puanlamak için; **simulation** seçeneği ise senaryo tohumlarından konuşmalar üretmek için kullanılır. Simülasyon için bir aracı hedefi, simülatör modeli ve ayrı bir değerlendirici model seçimi gerekir. Gözetimsiz komutlarda, şu komutların istediği girdileri sağlayın: `azd ai eval init --help` ve `azd ai eval generate --help`; üretim modelinin aynı zamanda değerlendirici ya da simülatör olduğunu varsaymayın.
+
+CI için `azd ai eval run start --help` (`--fail-on`) kullanarak açık bir kalite ilkesi yapılandırın ve sıfır olmayan ana bilgisayar çıkış kodunu başarısızlık olarak değerlendirin. Tamamlanmış bir çalıştırma otomatik olarak kaliteyi geçtiği anlamına gelmez. Başarısız/ve hatalı satırları ve tanılamaları inceleyin; eksik veya tutarsız sonuç sayıları başarı göstergesi değildir. Kaydedilmiş veri kümeleri hizmet kimliklerini/ve sürümlerini korur; `--max-samples` kayıtlı bir veri kümesinden alt küme seçemez. Daha küçük bir veri kümesini bilinçli olarak yayımlayın veya desteklenen bir yerel dosya kaynağı kullanın.
+
+```bash
+# Example CI policy: at least 90% of all test cases must pass
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+Geçme oranı eşiği, geçen test durumlarının toplam test durumu sayısına bölünmesiyle hesaplanır; başarısız, hatalı, atlanan ve başka nedenlerle geçemeyen satırlar bu oranı düşürür. Bir karar verilmeden önce dönen `--no-wait`ile eşiği birlikte kullanmayın.
+
+#### Optimizasyon Yapılandırmasının Geçişi
+
+Optimizasyon artık GA v1 API'sini kullanıyor. Yeni iş akışında uyumlu bir **dönüş düzeyinde, veri kümesi tabanlı** değerlendirmeyi yeniden kullanmak için:
+
+```bash
+# Replace placeholders with the evaluation name and optimizer model deployment
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+`--eval` bir değerlendirme seçer; `--eval-config` yapılandırma dosyasını seçer (dosya tabanlı tanımlar da dahil olmak üzere). `--config` bunun yerine bir **bağımsız optimizasyon API isteği** YAML veya JSON biçiminde alır. Eski bir aracı `eval.yaml` ya da yeni `azure.eval.yaml` öğesini `--config`komutuna aktarmayın ve `--config` ile `--eval`/`--eval-config`öğelerini birlikte kullanmayın. Konuşma, iz tabanlı veya simülasyon değerlendirmeleri, veri kümesi tabanlı optimizasyon kısayolunun yerine kullanılamaz; bu senaryolarda desteklenen optimizasyon isteği biçimini kullanın. Adayları uygulamadan veya dağıtmadan önce inceleyin.
+
+Kesin seçenekler için [gözden geçirilmiş sürümün değerlendirme başvurusuna](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-evaluations_1.0.0-beta.2/cli/azd/extensions/azure.ai.evaluations/README.md) ve [gözden geçirilmiş sürümün optimizasyon komutu kaynağına](https://github.com/Azure/azure-dev/blob/azd-ext-azure-ai-agents_1.0.0-beta.23/cli/azd/extensions/azure.ai.agents/internal/cmd/optimize.go) bakın.
+
+#### Salt Okunur Barındırılan Aracı Dağıtım Önizlemesi
+
+Mevcut, Foundry'ye bağlı bir ortamda birleşik bir `azure.ai.agent` hizmetiyle `kind: hosted`dağıtımdan önce desteklenen yapılandırmayı karşılaştırın:
+
+```bash
+azd deploy <service-name> --preview --no-prompt
+```
+
+Bu önizleme aracıyı dağıtmaz. Eksiksiz bir altyapı/güvenlik farkı değildir: istem/sesi/iş akışı aracıları, eski yapılandırma düzenleri ve bazı barındırılan ayarlar kapsam dışındadır. Bir `unknown` sonucu dağıtım onayı anlamına gelmez. Bağımsız bir `azd ai agent deploy` veya aracı `--dry-run` komutu yoktur; temel dağıtım iş akışını kullanın.
+
+### Model Context Protocol (MCP) ile `azd mcp`
+
+AZD, yerleşik MCP sunucusu desteği içerir ((Alfa))ve yapay zekâ aracılarıyla araçların standart bir protokol üzerinden Azure kaynaklarınızla etkileşim kurmasını sağlar:
+
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# Araç yürütmesi için mevcut Copilot onay kurallarını gözden geçirin
+# Review current Copilot consent rules for tool execution
 azd copilot consent list
 ```
 
-The MCP server exposes your azd project context—environments, services, and Azure resources—to AI-powered development tools. This enables:
+MCP sunucusu, azd projenizin bağlamını (ortamları, hizmetleri ve Azure kaynaklarını) yapay zekâ destekli geliştirme araçlarına sunar. Bu sayede:
 
-- **AI-assisted deployment**: Let coding agents query your project state and trigger deployments
-- **Resource discovery**: AI tools can discover what Azure resources your project uses
-- **Environment management**: Agents can switch between dev/staging/production environments
+- **Yapay zekâ destekli dağıtım**: Kodlama aracıları proje durumunuzu sorgulayabilir ve dağıtımları başlatabilir
+- **Kaynak keşfi**: Yapay zekâ araçları projenizin hangi Azure kaynaklarını kullandığını keşfedebilir
+- **Ortam yönetimi**: Araçlar dev/staging/ve production ortamları arasında geçiş yapabilir
 
-### Infrastructure Generation with `azd infra generate`
+### ile Altyapı Üretimi `azd infra generate`
 
-For production AI workloads, you can generate and customize Infrastructure as Code rather than relying on automatic provisioning:
+Üretim yapay zekâ iş yüklerinde otomatik sağlama yöntemine güvenmek yerine Kod Olarak Altyapı'yı oluşturup özelleştirebilirsiniz:
 
 ```bash
-# Proje tanımınızdan Bicep/Terraform dosyaları oluşturun
+# Generate supported infrastructure for this project type
 azd infra generate
 ```
 
-This writes IaC to disk so you can:
-- Review and audit infrastructure before deploying
-- Add custom security policies (network rules, private endpoints)
-- Integrate with existing IaC review processes
-- Version control infrastructure changes separately from application code
+Destek, projeye/ana makinesine ve yüklü sağlayıcılara bağlıdır; bu, rastgele Azure kaynakları için genel amaçlı bir tersine mühendislik komutu değildir ve hem Bicep hem Terraform oluşturma garantisi vermez. Şunu çalıştırın: `azd infra generate --help` ve oluşturulan biçimi inceleyin. Desteklendiği durumlarda IaC'yi diske yazmak şunları yapmanızı sağlar:
+- Dağıtımdan önce altyapıyı inceleyip denetleme
+- Özel güvenlik ilkeleri ekleme (ağ kuralları, özel uç noktalar)
+- Mevcut IaC inceleme süreçleriyle tümleştirme
+- Altyapı değişikliklerini uygulama kodundan ayrı olarak sürüm denetiminde tutma
 
-### Production Lifecycle Hooks
+### Üretim Yaşam Döngüsü Kancaları
 
-AZD hooks let you inject custom logic at every stage of the deployment lifecycle—critical for production AI workflows:
+AZD kancaları, dağıtım yaşam döngüsünün her aşamasına özel mantık eklemenizi sağlar; bu, üretim yapay zekâ iş akışları için kritik önemdedir:
 
 ```yaml
 # azure.yaml - Production hooks example
@@ -1113,7 +1169,7 @@ hooks:
     run: scripts/validate-quotas.sh    # Check AI model quota before provisioning
   postprovision:
     shell: sh
-    run: scripts/configure-networking.sh  # Set up private endpoints
+    run: scripts/verify-networking.sh  # Verify IaC-provisioned private connectivity
   predeploy:
     shell: sh
     run: scripts/run-ai-safety-tests.sh  # Run prompt safety checks
@@ -1131,42 +1187,42 @@ services:
 ```
 
 ```bash
-# Geliştirme sırasında belirli bir kancayı manuel olarak çalıştır
+# Run a specific hook manually during development
 azd hooks run predeploy
 ```
 
-**Recommended production hooks for AI workloads:**
+**Yapay zekâ iş yükleri için önerilen üretim kancaları:**
 
-| Kanca | Kullanım Durumu |
+| Kanca | Kullanım Alanı |
 |------|----------|
-| `preprovision` | AI model kapasitesi için abonelik kotalarını doğrulayın |
-| `postprovision` | Özel uç noktaları yapılandırın, model ağırlıklarını dağıtın |
-| `predeploy` | AI güvenlik testlerini çalıştırın, prompt şablonlarını doğrulayın |
-| `postdeploy` | Ajan yanıtlarını hızlı test edin, model bağlantısını doğrulayın |
+| `preprovision` | Yapay zekâ modeli kapasitesi için abonelik kotalarını doğrulama |
+| `postprovision` | Özel bağlantıyı ve gerekli kaynak çıktılarını doğrulama |
+| `predeploy` | Yapay zekâ güvenlik testlerini çalıştırma, istem şablonlarını doğrulama |
+| `postdeploy` | Aracı yanıtlarını duman testiyle sınama, model bağlantısını doğrulama |
 
-### CI/CD Pipeline Configuration
+### CI/CD İş Akışı Yapılandırması
 
-Use `azd pipeline config` to connect your project to GitHub Actions or Azure Pipelines with secure Azure authentication:
+Önce projeyi yerel olarak doğrulayın ve başarılı bir `azd up`çalıştırmasını tamamlayın. Ardından `azd pipeline config` komutunu kullanarak güvenli Azure kimlik doğrulamasıyla GitHub Actions'a veya Azure Pipelines'a bağlayın:
 
 ```bash
-# CI/CD boru hattını yapılandır (etkileşimli)
+# Configure CI/CD pipeline (interactive)
 azd pipeline config
 
-# Belirli bir sağlayıcıyla yapılandır
+# Configure with a specific provider
 azd pipeline config --provider github
 ```
 
-This command:
-- Creates a service principal with least-privilege access
-- Configures federated credentials (no stored secrets)
-- Generates or updates your pipeline definition file
-- Sets required environment variables in your CI/CD system
+Bu komut:
+- Bir işlem hattı kimliği oluşturur veya yapılandırır; oluşturulan rol kapsamını/ve izinleri en az ayrıcalık varsayımıyla kabul etmek yerine inceleyin
+- Birleşik kimlik bilgilerini yapılandırır (saklanan gizli dizi yok)
+- İşlem hattı tanım dosyanızı oluşturur veya günceller
+- CI'nizde gerekli ortam değişkenlerini ayarlar/CD sisteminizde
 
-#### Step-by-step: your first GitHub Actions pipeline
+#### Adım adım: ilk GitHub Actions işlem hattınız
 
-Here's the full walkthrough from a working azd project to automated deployments on every push.
+Çalışan bir azd projesinden her gönderimde otomatik dağıtımlara kadar tüm süreci burada bulabilirsiniz.
 
-**1. Make sure your project is on GitHub**
+**1. Projenizin GitHub'da olduğundan emin olun**
 
 ```bash
 git init
@@ -1175,21 +1231,21 @@ git commit -m "Initial azd project"
 gh repo create my-ai-app --private --source=. --push
 ```
 
-**2. Run pipeline config**
+**2. İşlem hattı yapılandırmasını çalıştırın**
 
 ```bash
 azd pipeline config --provider github
 ```
 
-azd will, interactively:
-- Ask which Azure subscription and environment to target
-- Create an Entra **app registration + service principal** for the pipeline
-- Set up **federated credentials (OIDC)**—so GitHub authenticates to Azure with short-lived tokens and **no secrets are stored**
-- Push the required **variables** to your GitHub repo (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
+azd etkileşimli olarak şunları yapar:
+- Hedef Azure aboneliğini ve ortamını sorar
+- Bir Entra **uygulama kaydı + hizmet sorumlusu** oluşturur
+- İşlem hattı için **birleşik kimlik bilgilerini ((OIDC))**—kurar; böylece GitHub kısa ömürlü belirteçlerle Azure'da kimlik doğrulaması yapar ve **hiçbir gizli dizi saklanmaz**
+- Gerekli **değişkenleri** GitHub deponuza gönderir (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_ENV_NAME`, `AZURE_LOCATION`)
 
-**3. Understand the generated workflow**
+**3. Oluşturulan iş akışını anlayın**
 
-azd adds `.github/workflows/azure-dev.yml`. The key parts look like this:
+Desteklenen bir şablon için/gözden geçirerek `.github/workflows/azure-dev.yml`yapılandırın. Aşağıdaki Foundry örneğinde checkout, OIDC ile oturum açma ve hedef ortam ayarları korunur; GA paketiyle değerlendirmeler de çalıştırıcıya yüklenir. Uygulamanızın araç zinciri ve altyapı sağlayıcısı gereksinimlerini ekleyin; Terraform için oluşturulan kurulum, uzak durum ve kimlik doğrulama adımlarını koruyun. Gözden geçirilmiş ve 1.37.0 ya da üzeri bir AZD sürümü seçip sabitleyin; bu alıntı duyurudaki asgari sürümü kullanır.
 
 ```yaml
 # .github/workflows/azure-dev.yml
@@ -1201,6 +1257,10 @@ on:
 permissions:
   id-token: write           # required for OIDC federated login
   contents: read
+
+concurrency:
+  group: foundry-production-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -1215,67 +1275,77 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install azd
         uses: Azure/setup-azd@v2
+        with:
+          version: 1.37.0
+      - name: Install Foundry extensions
+        run: azd ext install microsoft.foundry azure.ai.evaluations
       - name: Log in with OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider "github" --tenant-id "$AZURE_TENANT_ID"
       - name: Provision infrastructure
         run: azd provision --no-prompt
       - name: Deploy application
         run: azd deploy --no-prompt
+      - name: Evaluate deployed agent
+        run: azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
 ```
 
-**4. Verify it works**
+Değerlendirme adımı, depoya eklenmiş bir `evals/azure.eval.yaml`dosyası, `azure.yaml`içindeki hizmet başvurusu, gözden geçirilmiş ve gizli bilgi içermeyen test varlıkları ile başvurulan veri kümelerine, değerlendiricilere ve model dağıtımlarına işlem hattı erişimi gerektirir. Bu adımı etkinleştirmeden önce `quality` değerlendirmesini yapılandırın; projeniz bunu kullanmıyorsa hem bu adımı hem de değerlendirme yüklemesini çıkarın. Tek başına tamamlanmış bir çalıştırma kalite eşiği değildir: bu örnek, tüm durumların en az %90'ının geçmesini zorunlu kılar.
+
+Her aşama için ayrı bir AZD ortamı ve uygun onaylar kullanın. Eşzamanlılık grubu yalnızca bu iş akışını sıraya koyar; aynı aracıyı güncelleyen diğer araçları veya depoları kapsamaz. İşlem hattı kimliğine gerekli kaynak ve Foundry izinlerini verin; gerekli çalışma zamanı kimlik bilgilerini depoya eklenen yapılandırmada değil, gizli dizilerde saklayın. Sağlayıcıya özgü gereksinimler için [eksiksiz Foundry CI/CD kılavuzuna](https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli) bakın.
+
+**4. Çalıştığını doğrulayın**
 
 ```bash
-# Pipeline'ı tetiklemek için bir değişiklik gönderin
+# Push a change to trigger the pipeline
 git commit -am "Trigger pipeline" --allow-empty
 git push
 ```
 
-Open the **Actions** tab in your GitHub repo and watch the workflow run `azd provision` and `azd deploy` automatically.
+GitHub deponuzdaki **Actions** sekmesini açın ve iş akışının çalışmasını izleyin `azd provision` ve `azd deploy` otomatik olarak.
 
-> **Why federated credentials matter:** older pipelines stored a client secret in GitHub. OIDC federated credentials remove that secret entirely—GitHub requests a short-lived token at runtime, which is both more secure and nothing to rotate or leak. This is the default `azd pipeline config` sets up.
+> **Birleşik kimlik bilgilerinin önemi:** Eski işlem hatları, istemci gizli dizisini GitHub'da saklıyordu. OIDC birleşik kimlik bilgileri bu gizli diziyi tamamen ortadan kaldırır: GitHub çalışma zamanında kısa ömürlü bir belirteç ister; bu hem daha güvenlidir hem de yenilemeniz veya sızdırmanız gereken bir şey kalmaz. Varsayılan `azd pipeline config` kurulumu bunu yapar.
 
-> **Secrets vs. variables:** non-sensitive identifiers (`AZURE_CLIENT_ID`, etc.) go in repo **variables**. If your app genuinely needs a secret at build time, add it as a GitHub **secret** and reference it with `${{ secrets.NAME }}`—but prefer Key Vault + managed identity at runtime (see [Chapter 3](../chapter-03-configuration/authsecurity.md)).
+> **Gizli diziler ve değişkenler:** Hassas olmayan tanımlayıcılar (`AZURE_CLIENT_ID`vb.) depo **değişkenlerine**. eklenir. Uygulamanız derleme sırasında gerçekten bir gizli diziye ihtiyaç duyuyorsa bunu GitHub'a **gizli dizisi** olarak ekleyip `${{ secrets.NAME }}`ile kullanın; ancak çalışma zamanında Key Vault + yönetilen kimliği tercih edin (bkz. [3. Bölüm](../chapter-03-configuration/authsecurity.md)).
 
-**Production workflow with pipeline config:**
+**İşlem hattı yapılandırmasıyla üretim iş akışı:**
 
 ```bash
-# 1. Üretim ortamını kurun
+# 1. Set up production environment
 azd env new production
 azd env set AZURE_OPENAI_CAPACITY 100
 
-# 2. pipeline'ı yapılandırın
+# 2. Configure the pipeline
 azd pipeline config --provider github
 
-# 3. pipeline, main dalına yapılan her push'ta azd deploy komutunu çalıştırır
+# 3. Review the generated trigger, provisioning/deployment steps, and approvals
 ```
 
-#### Step-by-step: Azure DevOps Pipelines
+#### Adım adım: Azure DevOps Pipelines
 
-Prefer Azure DevOps over GitHub Actions? azd supports it natively with the `azdo` provider. The flow is nearly identical—azd generates the pipeline file, creates a service connection, and wires up authentication.
+GitHub Actions yerine Azure DevOps'u mu tercih ediyorsunuz? azd bunu yerel olarak `azdo` sağlayıcısıyla destekler. Akış neredeyse aynıdır: azd işlem hattı dosyasını oluşturur, bir hizmet bağlantısı kurar ve kimlik doğrulamayı yapılandırır.
 
-**1. Make sure you have an Azure DevOps project**
+**1. Bir Azure DevOps projeniz olduğundan emin olun**
 
-You need an organization and a project at `https://dev.azure.com/<your-org>`. Generate a Personal Access Token (PAT) with **Build (Read & execute)**, **Code (Read & write)**, and **Service Connections (Read, query & manage)** scopes—azd will prompt you for it.
+Şurada bir kuruluş ve proje gerekir: `https://dev.azure.com/<your-org>`. Kişisel Erişim Belirteci ((PAT)) şu kapsamlarla oluşturun: **Build (Read & execute)**, **Code (Read & write)**, ve **Service Connections (Read, query & manage)** — azd bu belirteci sizden ister.
 
-**2. Configure the pipeline**
+**2. İşlem hattını yapılandırın**
 
 ```bash
 azd pipeline config --provider azdo
 ```
 
-azd will:
-- Ask for your Azure DevOps organization and project
-- Create (or reuse) a **service connection** to Azure using a service principal
-- Configure **workload identity federation (OIDC)** so no client secret is stored
-- Commit an `azure-dev.yml` pipeline definition to your repo
+azd şunları yapar:
+- Azure DevOps kuruluşunuzu ve projenizi sorar
+- Bir (hizmet bağlantısını) Azure'a bir hizmet sorumlusu kullanarak **oluşturur** veya yeniden kullanır
+- İş yükü kimliği federasyonunu **(OIDC) (yapılandırır)** böylece istemci gizli dizisi saklanmaz
+- Bir işlem hattı tanımını yapılandırır (genellikle `.azdo/pipelines/azure-dev.yml`) projenin işlem hattı şablonundan
 
-**3. Review the generated `azure-dev.yml`**
+**3. Oluşturulan işlem hattını inceleyin**
 
-azd writes a pipeline that provisions and deploys on every push to `main`:
+Projenin oluşturulan işlem hattını, şu adımlar da dahil olmak üzere kullanın: **Azure hizmet bağlantısı ve AZD kimlik doğrulama adımları**. Resmî [Azure Pipelines kurulum kılavuzu](https://learn.microsoft.com/azure/developer/azure-developer-cli/pipeline-azure-pipelines) aşağıdaki yükleyici parçasını gösterir; bu yalnızca **yükleme işlemidir**, kimliği doğrulanmış ve çalıştırılabilir bir dağıtım iş akışı değildir:
 
 ```yaml
-# azure-dev.yml
+# .azdo/pipelines/azure-dev.yml (installer fragment only)
 trigger:
   - main
 
@@ -1283,71 +1353,59 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-  - task: setup-azd@1
+  - task: setup-azd@0
     displayName: Install azd
-
-  - script: azd provision --no-prompt
-    displayName: Provision Infrastructure
-    env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
-      AZURE_ENV_NAME: $(AZURE_ENV_NAME)
-      AZURE_LOCATION: $(AZURE_LOCATION)
-
-  - script: azd deploy --no-prompt
-    displayName: Deploy Application
-    env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
-      AZURE_ENV_NAME: $(AZURE_ENV_NAME)
-      AZURE_LOCATION: $(AZURE_LOCATION)
 ```
 
-**4. Where the variables come from**
+Bu görev kuruluşunuzda yoksa AZD Azure DevOps uzantısını yükleyin. Foundry işleri için AZD 1.37.0 veya üzerini doğrulayın ve çalıştırıcıya `microsoft.foundry` yükleyin; değerlendirmeler gerekiyorsa `azure.ai.evaluations` da yükleyin. Kimlik doğrulaması olmadan yalnızca çıplak `azd provision`/`azd deploy` kabuk adımlarını kopyalamayın: bir hizmet bağlantısının yapılandırılmış olması her işlemin AZD'de otomatik olarak oturum açtığı anlamına gelmez. Oluşturulan şablonun OIDC ile oturum açma ve yetkilendirilmiş görev bağlamı adımlarını izleyin; seçili ortamı, aboneliği/ve/konumunu sağlayın.
 
-azd stores the environment values (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) as a **variable group** in Azure DevOps so the pipeline can read them. You can view and edit them under **Pipelines → Library**.
+**4. Değişkenlerin kaynağı**
 
-> **Same OIDC benefit as GitHub:** the `azdo` provider also configures workload identity federation by default, so there's no client secret stored in the service connection—Azure DevOps exchanges a short-lived token at runtime. Pass `--auth-type client-credentials` only if your organization can't use OIDC yet.
+azd ortam değerlerini (`AZURE_ENV_NAME`, `AZURE_LOCATION`, `AZURE_SUBSCRIPTION_ID`) Azure DevOps'ta bir **değişken grubu** olarak saklar; böylece işlem hattı bunları okuyabilir. Değerleri şu konumdan görüntüleyip düzenleyebilirsiniz: **Pipelines → Library**.
 
-**5. Run it**
+> **GitHub'dakiyle aynı OIDC avantajı:** Azure DevOps `azdo` sağlayıcısı da varsayılan olarak iş yükü kimliği federasyonunu yapılandırır; bu nedenle hizmet bağlantısında istemci gizli dizisi saklanmaz ve Azure DevOps çalışma zamanında kısa ömürlü bir belirteç kullanır. Şunu yalnızca `--auth-type client-credentials` kuruluşunuz henüz OIDC kullanamıyorsa aktarın.
+
+**5. Çalıştırın**
 
 ```bash
 git commit -am "Add Azure DevOps pipeline" --allow-empty
 git push
 ```
 
-Open **Pipelines** in Azure DevOps to watch `azd provision` and `azd deploy` run.
+Azure DevOps'ta **Pipelines** bölümünü açarak `azd provision` iş akışını izleyin `azd deploy` ve çalıştırın.
 
-### Adding Components with `azd add`
+### ile Bileşen Ekleme `azd add`
 
-Incrementally add Azure services to an existing project:
+Mevcut bir projeye Azure hizmetlerini aşamalı olarak ekleyin:
 
 ```bash
-# Etkileşimli olarak yeni bir servis bileşeni ekleyin
+# Add a new service component interactively
 azd add
 ```
 
-This is particularly useful for expanding production AI applications—for example, adding a vector search service, a new agent endpoint, or a monitoring component to an existing deployment.
+Bu, üretim yapay zekâ uygulamalarını genişletmek için özellikle kullanışlıdır; örneğin mevcut bir dağıtıma vektör arama hizmeti, yeni bir aracı uç noktası veya izleme bileşeni ekleyebilirsiniz.
 
-## Additional Resources
+## Ek Kaynaklar
 
-- **Azure Well-Architected Framework**: [AI workload guidance](https://learn.microsoft.com/azure/well-architected/ai/)
-- **Microsoft Foundry Documentation**: [Official docs](https://learn.microsoft.com/azure/ai-studio/)
-- **Community Templates**: [Azure Samples](https://github.com/Azure-Samples)
-- **Discord Community**: [#Azure channel](https://discord.gg/microsoft-azure)
-- **Agent Skills for Azure**: [microsoft/github-copilot-for-azure on skills.sh](https://skills.sh/microsoft/github-copilot-for-azure) - 37 open agent skills for Azure AI, Foundry, deployment, cost optimization, and diagnostics. Install in your editor:
+- **Azure Well-Architected Framework**: [yapay zekâ iş yükü kılavuzu](https://learn.microsoft.com/azure/well-architected/ai/)
+- **Microsoft Foundry Belgeleri**: [resmî belgeler](https://learn.microsoft.com/azure/ai-studio/)
+- **Topluluk Şablonları**: [Azure Örnekleri](https://github.com/Azure-Samples)
+- **Discord Topluluğu**: [#Azure kanalı](https://discord.gg/microsoft-azure)
+- **Azure için Agent Skills**: [microsoft/skills.sh üzerindeki github-copilot-for-azure](https://skills.sh/microsoft/github-copilot-for-azure) - Azure yapay zekâsı, Foundry, dağıtım, maliyet iyileştirme ve tanılama için yeniden kullanılabilir aracı becerileri. Düzenleyicinize yükleyin:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-**Chapter Navigation:**
-- **📚 Course Home**: [AZD Yeni Başlayanlar](../../README.md)
-- **📖 Current Chapter**: Bölüm 8 - Üretim ve Kurumsal Desenler
-- **⬅️ Previous Chapter**: [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/debugging.md)
-- **⬅️ Also Related**: [AI Workshop Lab](ai-workshop-lab.md)
-- **� Kurs Tamamlandı**: [AZD Yeni Başlayanlar](../../README.md)
+**Bölüm Gezinmesi:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 8 - Üretim ve Kurumsal Örüntüler
+- **⬅️ Önceki Bölüm**: [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/debugging.md)
+- **⬅️ İlgili Diğer İçerikler**: [Yapay Zekâ Atölye Laboratuvarı](../chapter-02-ai-development/ai-workshop-lab.md)
+- **🎯 Kurs Tamamlandı**: [Yeni Başlayanlar İçin AZD](../../README.md)
 
-**Remember**: Production AI workloads require careful planning, monitoring, and continuous optimization. Start with these patterns and adapt them to your specific requirements.
+**Unutmayın**: Üretim ortamındaki yapay zekâ iş yükleri dikkatli planlama, izleme ve sürekli optimizasyon gerektirir. Bu örüntülerle başlayın ve bunları kendi gereksinimlerinize göre uyarlayın.
 
 ---
 

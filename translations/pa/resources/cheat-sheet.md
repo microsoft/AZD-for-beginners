@@ -1,268 +1,275 @@
-# ਕਮਾਂਡ ਚੀਟ ਸੀਟ - ਮਹੱਤਵਪੂਰਨ AZD ਕਮਾਂਡ
+# ਕਮਾਂਡ ਚੀਟ ਸ਼ੀਟ - ਜ਼ਰੂਰੀ AZD ਕਮਾਂਡਾਂ
 
-**ਸਾਰੇ ਅਧਿਆਇਆਂ ਲਈ ਤੁਰੰਤ ਸੰਦਰਭ**
-- **📚 ਕੋਰਸ ਮੁੱਖ ਪੰਨਾ**: [ਆਰੰਭਿਕਾਂ ਲਈ AZD](../README.md)
-- **📖 ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ**: [ਅਧਿਆਏ 1: ਮੂਲ ਅਤੇ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI ਕਮਾਂਡਾਂ**: [ਅਧਿਆਏ 2: AI-ਪਹਿਲਾ ਵਿਕਾਸ](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 ਉੱਨਤ**: [ਅਧਿਆਏ 4: ਇੰਫਰਾਸਟਰੱਕਚਰ ਐਜ਼ ਕੋਡ](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**ਸਾਰੇ ਅਧਿਆਇਆਂ ਲਈ ਤੁਰੰਤ ਹਵਾਲਾ**
+- **📚 ਕੋਰਸ ਦਾ ਮੁੱਖ ਪੰਨਾ**: [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AZD](../README.md)
+- **📖 ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ**: [ਅਧਿਆਇ 1: ਬੁਨਿਆਦ ਅਤੇ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI ਕਮਾਂਡਾਂ**: [ਅਧਿਆਇ 2: AI-ਪਹਿਲਾਂ ਵਿਕਾਸ](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 ਉੱਨਤ**: [ਅਧਿਆਇ 4: ਕੋਡ ਵਜੋਂ ਬੁਨਿਆਦੀ ਢਾਂਚਾ](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
-## ਪਰਿਚਯ
+## ਜਾਣ-ਪਛਾਣ
 
-ਇਹ ਵਿਸਤ੍ਰਿਤ ਚੀਟ ਸੀਟ ਆਮ ਤੌਰ 'ਤੇ ਵਰਤੇ ਜਾਣ ਵਾਲੇ Azure Developer CLI ਕਮਾਂਡਾਂ ਲਈ ਤੁਰੰਤ ਸੰਦਰਭ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ, ਜੋ ਵਰਗਾਂ ਅਨੁਸਾਰ ਵਿਹਾਰਿਕ ਉਦਾਹਰਣਾਂ ਨਾਲ ਸੰਗਠਿਤ ਕੀਤੀਆਂ ਗਈਆਂ ਹਨ। azd ਪ੍ਰੋਜੈਕਟਾਂ ਦੇ ਵਿਕਾਸ, ਟਰਬਲਸ਼ੂਟਿੰਗ, ਅਤੇ ਰੋਜ਼ਾਨਾ ਓਪਰੇਸ਼ਨਾਂ ਦੌਰਾਨ ਤੇਜ਼ ਰੂਪ ਵਿੱਚ ਵੇਖਣ ਲਈ ਇਹ ਬਹੁਤ ਉਚਿਤ ਹੈ।
+ਇਹ ਵਿਸਤ੍ਰਿਤ ਚੀਟ ਸ਼ੀਟ Azure Developer CLI ਦੀਆਂ ਸਭ ਤੋਂ ਵੱਧ ਵਰਤੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਕਮਾਂਡਾਂ ਲਈ ਤੁਰੰਤ ਹਵਾਲਾ ਦਿੰਦੀ ਹੈ। ਕਮਾਂਡਾਂ ਨੂੰ ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਵਿਹਾਰਕ ਉਦਾਹਰਨਾਂ ਵੀ ਦਿੱਤੀਆਂ ਗਈਆਂ ਹਨ। ਵਿਕਾਸ, ਸਮੱਸਿਆ-ਨਿਪਟਾਰਾ ਅਤੇ azd ਪ੍ਰੋਜੈਕਟਾਂ ਦੇ ਰੋਜ਼ਾਨਾ ਕੰਮਾਂ ਦੌਰਾਨ ਜਲਦੀ ਜਾਣਕਾਰੀ ਲੱਭਣ ਲਈ ਇਹ ਬਹੁਤ ਲਾਭਦਾਇਕ ਹੈ।
 
-## ਸਿੱਖਣ ਦੇ ਲਕਸ਼
+## ਸਿੱਖਣ ਦੇ ਟੀਚੇ
 
-ਇਸ ਚੀਟ ਸੀਟ ਦੀ ਵਰਤੋਂ ਕਰਕੇ, ਤੁਸੀਂ:
-- ਅਹਿਮ Azure Developer CLI ਕਮਾਂਡਾਂ ਅਤੇ ਸਿੰਟੈਕਸ ਤੱਕ ਤੁਰੰਤ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋਗੇ
-- ਫੰਕਸ਼ਨਲ ਵਰਗਾਂ ਅਤੇ ਉਪਯੋਗ-ਕੇਸਾਂ ਅਨੁਸਾਰ ਕਮਾਂਡਾਂ ਦੀ ਵਿਵਸਥਾ ਸਮਝ ਸਕੋਗੇ
-- ਆਮ ਵਿਕਾਸ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਸਥਿਤੀਆਂ ਲਈ ਵਿਹਾਰਿਕ ਉਦਾਹਰਣਾਂ ਨੂੰ ਸੰਦਰਭ ਰੂਪ ਵਿੱਚ ਵੇਖ ਸਕੋਗੇ
-- ਤੇਜ਼ ਸਮੱਸਿਆ-ਨਿਰਾਕਰਨ ਲਈ ਟਰਬਲਸ਼ੂਟਿੰਗ ਕਮਾਂਡਾਂ ਤੱਕ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋਗੇ
-- ਉੱਨਤ ਕਨਫ਼ਿਗਰੇਸ਼ਨ ਅਤੇ ਕਸਟਮਾਈਜ਼ੇਸ਼ਨ ਵਿਕਲਪ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਢੰਗ ਨਾਲ ਲੱਭ ਸਕੋਗੇ
-- ਵਾਤਾਵਰਣ ਪ੍ਰਬੰਧਨ ਅਤੇ ਬਹੁ-ਵਾਤਾਵਰਣ ਵਰਕਫਲੋ ਕਮਾਂਡਾਂ ਨੂੰ ਲੱਭ ਅਤੇ ਵਰਤ ਸਕੋਗੇ
+ਇਸ ਚੀਟ ਸ਼ੀਟ ਦੀ ਵਰਤੋਂ ਕਰਕੇ, ਤੁਸੀਂ:
+- Azure Developer CLI ਦੀਆਂ ਜ਼ਰੂਰੀ ਕਮਾਂਡਾਂ ਅਤੇ ਸਿੰਟੈਕਸ ਤੱਕ ਤੁਰੰਤ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋਗੇ
+- ਕਾਰਜਾਤਮਕ ਸ਼੍ਰੇਣੀਆਂ ਅਤੇ ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਅਨੁਸਾਰ ਕਮਾਂਡਾਂ ਦੀ ਵਿਵਸਥਾ ਸਮਝੋਗੇ
+- ਵਿਕਾਸ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਦੇ ਆਮ ਦ੍ਰਿਸ਼ਾਂ ਲਈ ਵਿਹਾਰਕ ਉਦਾਹਰਨਾਂ ਵੇਖੋਗੇ
+- ਮਸਲਿਆਂ ਨੂੰ ਤੁਰੰਤ ਹੱਲ ਕਰਨ ਲਈ ਸਮੱਸਿਆ-ਨਿਪਟਾਰੇ ਦੀਆਂ ਕਮਾਂਡਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋਗੇ
+- ਉੱਨਤ ਸੰਰਚਨਾ ਅਤੇ ਅਨੁਕੂਲਤਾ ਦੇ ਵਿਕਲਪ ਕੁਸ਼ਲਤਾ ਨਾਲ ਲੱਭੋਗੇ
+- ਵਾਤਾਵਰਣ ਪ੍ਰਬੰਧਨ ਅਤੇ ਕਈ ਵਾਤਾਵਰਣਾਂ ਵਾਲੇ ਵਰਕਫਲੋ ਦੀਆਂ ਕਮਾਂਡਾਂ ਲੱਭੋਗੇ
 
 ## ਸਿੱਖਣ ਦੇ ਨਤੀਜੇ
 
-ਇਸ ਚੀਟ ਸੀਟ ਨੂੰ ਨਿਯਮਤ ਤੌਰ 'ਤੇ ਦੇਖਣ ਨਾਲ, ਤੁਸੀਂ ਸਮਰੱਥ ਹੋ ਜਾਵੋਗੇ:
-- ਪੂਰੀ ਡੌਕਯੁਮੈਂਟੇਸ਼ਨ ਦਾ ਸੰਦਰਭ ਲਈ ਬਿਨਾਂ azd ਕਮਾਂਡਾਂ ਨੂੰ ਆਤਮਵਿਸ਼ਵਾਸ ਨਾਲ ਚਲਾਉਣਾ
-- ਉਪਯੁਕਤ ਨਿਰੀਖਣ ਕਮਾਂਡਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਆਮ ਸਮੱਸਿਆਵਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਹੱਲ ਕਰਨਾ
-- ਕਈ ਵਾਤਾਵਰਣਾਂ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਪਰਿਦ੍ਰਸ਼ਾਂ ਨੂੰ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਢੰਗ ਨਾਲ ਪ੍ਰਬੰਧਿਤ ਕਰਨਾ
-- ਲੋੜ ਮੁਤਾਬਕ ਉੱਨਤ azd ਫੀਚਰਾਂ ਅਤੇ ਕਨਫ਼ਿਗਰੇਸ਼ਨ ਵਿਕਲਪਾਂ ਨੂੰ ਲਾਗੂ ਕਰਨਾ
-- ਸਿਸਟਮੈਟਿਕ ਕਮਾਂਡ ਲੜੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡਿਪਲੌਇਮੈਂਟ ਸਮੱਸਿਆਵਾਂ ਦੀ ਟਰਬਲਸ਼ੂਟਿੰਗ ਕਰਨਾ
-- azd ਸ਼ਾਰਟਕੱਟਸ ਅਤੇ ਵਿਕਲਪਾਂ ਦੀ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਵਰਤੋਂ ਰਾਹੀਂ ਵਰਕਫਲੋਜ਼ ਨੂੰ ਓਪਟੀਮਾਈਜ਼ ਕਰਨਾ
+ਇਸ ਚੀਟ ਸ਼ੀਟ ਨੂੰ ਨਿਯਮਿਤ ਤੌਰ 'ਤੇ ਵੇਖਣ ਨਾਲ, ਤੁਸੀਂ ਇਹ ਕਰ ਸਕੋਗੇ:
+- ਪੂਰੇ ਦਸਤਾਵੇਜ਼ ਵੇਖੇ ਬਿਨਾਂ ਭਰੋਸੇ ਨਾਲ azd ਕਮਾਂਡਾਂ ਚਲਾਉਣਾ
+- ਢੁਕਵੀਆਂ ਜਾਂਚ-ਪੜਤਾਲ ਕਮਾਂਡਾਂ ਵਰਤ ਕੇ ਆਮ ਸਮੱਸਿਆਵਾਂ ਜਲਦੀ ਹੱਲ ਕਰਨਾ
+- ਕਈ ਵਾਤਾਵਰਣਾਂ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ ਦ੍ਰਿਸ਼ਾਂ ਦਾ ਕੁਸ਼ਲਤਾ ਨਾਲ ਪ੍ਰਬੰਧਨ ਕਰਨਾ
+- ਲੋੜ ਅਨੁਸਾਰ azd ਦੀਆਂ ਉੱਨਤ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਤੇ ਸੰਰਚਨਾ ਵਿਕਲਪ ਲਾਗੂ ਕਰਨਾ
+- ਕਮਾਂਡਾਂ ਦੇ ਵਿਵਸਥਿਤ ਕ੍ਰਮ ਵਰਤ ਕੇ ਡਿਪਲੌਇਮੈਂਟ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਦਾ ਨਿਪਟਾਰਾ ਕਰਨਾ
+- azd ਦੇ ਸ਼ਾਰਟਕੱਟਾਂ ਅਤੇ ਵਿਕਲਪਾਂ ਦੀ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਵਰਤੋਂ ਰਾਹੀਂ ਵਰਕਫਲੋ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣਾ
 
 ## ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲੀਆਂ ਕਮਾਂਡਾਂ
 
 ### ਪ੍ਰਮਾਣੀਕਰਨ
 ```bash
-# AZD ਰਾਹੀਂ Azure ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLI ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ (AZD ਇਸਨੂੰ ਅੰਦਰੋਂ ਵਰਤਦਾ ਹੈ)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# ਮੌਜੂਦਾ ਖਾਤਾ ਜਾਂਚੋ
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# ਡਿਫੌਲਟ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਸੈੱਟ ਕਰੋ
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZD ਤੋਂ ਲੌਗਆਊਟ ਕਰੋ
+# Logout from AZD
 azd auth logout
 
-# Azure CLI ਤੋਂ ਲੌਗਆਊਟ ਕਰੋ
+# Logout from Azure CLI
 az logout
 ```
 
-### ਪ੍ਰੋਜੈਕਟ ਦੀ ਸ਼ੁਰੂਆਤ
+### ਪ੍ਰੋਜੈਕਟ ਦੀ ਸ਼ੁਰੂਆਤੀ ਸੰਰਚਨਾ
 ```bash
-# ਉਪਲਬਧ ਟੈਂਪਲੇਟ ਵੇਖੋ
+# Browse available templates
 azd template list
 
-# ਟੈਂਪਲੇਟ ਤੋਂ ਆਰੰਭ ਕਰੋ
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# ਮੌਜੂਦਾ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਆਰੰਭ ਕਰੋ
+# Initialize in current directory
 azd init .
 
-# ਕਸਟਮ ਨਾਮ ਨਾਲ ਆਰੰਭ ਕਰੋ
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
 ## ਮੁੱਖ ਡਿਪਲੌਇਮੈਂਟ ਕਮਾਂਡਾਂ
 
 ### ਪੂਰਾ ਡਿਪਲੌਇਮੈਂਟ ਵਰਕਫਲੋ
 ```bash
-# ਸਭ ਕੁਝ ਤਾਇਨਾਤ ਕਰੋ (ਪ੍ਰੋਵਿਜ਼ਨ + ਡਿਪਲੋਏ)
+# Deploy everything (provision + deploy)
 azd up
 
-# ਪੁਸ਼ਟੀ ਪ੍ਰਾਂਪਟ ਬੰਦ ਕਰਕੇ ਤਾਇਨਾਤ ਕਰੋ
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# ਨਿਰਧਾਰਿਤ ਵਾਤਾਵਰਣ ਵਿੱਚ ਤਾਇਨਾਤ ਕਰੋ
+# Deploy to specific environment
 azd up --environment production
 
-# ਕਸਟਮ ਪੈਰਾਮੀਟਰਾਂ ਨਾਲ ਤਾਇਨਾਤ ਕਰੋ
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### ਸਿਰਫ਼ ਢਾਂਚਾ
+### ਸਿਰਫ਼ ਬੁਨਿਆਦੀ ਢਾਂਚਾ
 ```bash
-# Azure ਸਰੋਤ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰੋ
+# Provision Azure resources
 azd provision
 
-# 🧪 ਇਨਫ੍ਰਾਸਟਰੱਕਚਰ ਵਿੱਚ ਹੋਣ ਵਾਲੇ ਬਦਲਾਵਾਂ ਦਾ ਪ੍ਰੀਵਿਊ
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# ਇਹ ਡ੍ਰਾਈ-ਰਨ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਕਿਹੜੇ ਸਰੋਤ ਬਣਾਏ, ਸੰਸ਼ੋਧਿਤ ਜਾਂ ਹਟਾਏ ਜਾਣਗੇ
-# ਇਹ 'terraform plan' ਜਾਂ 'bicep what-if' ਵਰਗਾ ਹੈ - ਚਲਾਉਣ ਲਈ ਸੁਰੱਖਿਅਤ, ਕੋਈ ਬਦਲਾਵ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦੇ
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
 ### ਸਿਰਫ਼ ਐਪਲੀਕੇਸ਼ਨ
 ```bash
-# ਐਪਲੀਕੇਸ਼ਨ ਕੋਡ ਨੂੰ ਤੈਨਾਤ ਕਰੋ
+# Deploy application code
 azd deploy
 
-# ਨਿਰਦਿਸ਼ਟ ਸੇਵਾ ਤੈਨਾਤ ਕਰੋ
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# ਸਭ ਸੇਵਾਵਾਂ ਤੈਨਾਤ ਕਰੋ
+# Deploy all services
 azd deploy --all
 ```
 
 ### ਬਿਲਡ ਅਤੇ ਪੈਕੇਜ
 ```bash
-# ਐਪਲੀਕੇਸ਼ਨ ਦੀਆਂ ਨਿਰਭਰਤਾਵਾਂ ਨੂੰ ਮੁੜ ਪ੍ਰਾਪਤ (ਡਾਊਨਲੋਡ) ਕਰੋ
+# Restore (download) application dependencies
 azd restore
 
-# ਨਿਰਧਾਰਿਤ ਸੇਵਾ ਨੂੰ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰੋ
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# ਇੱਕ ਤੈਨਾਤ ਕਰਨ ਯੋਗ ਆਰਟੀਫੈਕਟ ਬਣਾਓ ਬਿਨਾਂ ਤੈਨਾਤ ਕੀਤੇ
+# Build a deployable artifact without deploying
 azd package
 
-# ਨਿਰਧਾਰਿਤ ਸੇਵਾ ਬਣਾਓ
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`** ਤੁਹਾਡੇ ਐਪ ਦੀਆਂ ਡੀਪੈਂਡੇਨਸੀਜ਼ (npm, pip, NuGet, Maven, ਆਦਿ) ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ। ਇਹ ਆਪੋ-ਆਪ `azd package` ਅਤੇ `azd deploy` ਦੌਰਾਨ ਚੱਲਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਸਿੱਧਾ ਘੱਟ ਹੀ ਚਲਾਉਂਦੇ ਹੋ — ਇਸਨੂੰ ਮੈਨੂਅਲ ਤੌਰ 'ਤੇ ਚਲਾਓ ਤਾਂ ਕਿ ਡੀਪੈਂਡੇਨਸੀਜ਼ ਪਹਿਲਾਂ ਤੋਂ ਪ੍ਰੀ-ਫੈਚ ਹੋ ਜਾਣ (ਉਦਾਹਰਣ ਲਈ CI cache ਨੂੰ ਗਰਮ ਕਰਨ ਜਾਂ ਬਾਅਦ ਵਿੱਚ ਆਫਲਾਈਨ ਕੰਮ ਕਰਨ ਲਈ)।
+> **`azd restore`** ਤੁਹਾਡੀ ਐਪ ਦੀਆਂ ਨਿਰਭਰਤਾਵਾਂ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ (npm, pip, NuGet, Maven ਆਦਿ।). ਇਹ ਆਪਣੇ ਆਪ ਚੱਲਦਾ ਹੈ `azd package` ਅਤੇ `azd deploy`, ਇਸ ਲਈ ਤੁਸੀਂ ਇਸਨੂੰ ਸ਼ਾਇਦ ਹੀ ਸਿੱਧਾ ਚਲਾਉਂਦੇ ਹੋ—ਨਿਰਭਰਤਾਵਾਂ ਪਹਿਲਾਂ ਤੋਂ ਲੈਣ ਲਈ ਇਸਨੂੰ ਹੱਥੀਂ ਚਲਾਓ (ਮਿਸਾਲ ਵਜੋਂ, CI ਕੈਸ਼ ਪਹਿਲਾਂ ਹੀ ਭਰਨ ਜਾਂ ਬਾਅਦ ਵਿੱਚ ਔਫਲਾਈਨ ਕੰਮ ਕਰਨ ਲਈ).
 
-> **`azd package`** ਡਿਪਲੋਏ ਕਰਨ ਯੋਗ ਆਰਟੀਫੈਕਟ (ਇਕ ਕੰਟੇਨਰ ਇਮੇਜ ਜਾਂ zip) ਤਿਆਰ ਕਰਦਾ ਹੈ **ਬਿਨਾਂ** ਇਸਨੂੰ Azure 'ਤੇ ਪਹੁੰਚਾਏ। ਇਕੱਲੇ ਇਸਨੂੰ ਵਰਤੋ ਜੇਕਰ ਤੁਸੀਂ ਬਿਲਡ ਦੀ ਸਫਲਤਾ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨੀ ਹੋਵੇ, ਆਉਟਪੁੱਟ ਦੀ ਜਾਂਚ ਕਰਨੀ ਹੋਵੇ, ਜਾਂ ਐਸਾ ਆਰਟੀਫੈਕਟ ਬਣਾਉਣਾ ਹੋਵੇ ਜਿਸਨੂੰ ਕਿਸੇ ਵੱਖਰੀ ਪ੍ਰਕਿਰਿਆ ਦੁਆਰਾ ਬਾਅਦ ਵਿੱਚ ਡਿਪਲੌਇ ਕੀਤਾ ਜਾਵੇ। `azd deploy` ਆਪੋ-ਆਪ ਪੈਕੇਜ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਉਸ ਵੇਲੇ `azd package` ਦੀ ਲੋੜ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਡਿਪਲੌਯ ਕੀਤੇ ਬਿਨਾਂ ਆਰਟੀਫੈਕਟ ਚਾਹੁੰਦੇ ਹੋ।
+> **`azd package`** ਐਪਲੀਕੇਸ਼ਨ ਸੇਵਾ ਡਿਪਲੌਇ ਕੀਤੇ ਬਿਨਾਂ ਡਿਪਲੌਇਮੈਂਟ-ਯੋਗ ਆਰਟੀਫੈਕਟ ਤਿਆਰ ਕਰਦਾ ਹੈ। ਇਸਦਾ ਵਿਹਾਰ ਭਾਸ਼ਾ ਅਤੇ ਹੋਸਟ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ: ਕੰਟੇਨਰ ਪੈਕੇਜਿੰਗ Azure ਰਿਮੋਟ ਬਿਲਡਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇਮੇਜਾਂ ਨੂੰ ਰਜਿਸਟਰੀ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਲਾਜ਼ਮੀ ਨਹੀਂ ਕਿ ਔਫਲਾਈਨ ਹੋਵੇ ਜਾਂ Azure ਵਿੱਚ ਕੋਈ ਲਿਖਤ ਨਾ ਕਰੇ। `azd deploy` ਆਪਣੇ ਆਪ ਪੈਕੇਜ ਤਿਆਰ ਕਰ ਸਕਦਾ ਹੈ; ਜਦੋਂ ਤੁਹਾਨੂੰ ਆਰਟੀਫੈਕਟ ਜਾਂ ਬਿਲਡ ਜਾਂਚ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਵੱਖਰਾ ਪੈਕੇਜ ਪੜਾਅ ਵਰਤੋ।
+
 
 ## 🌍 ਵਾਤਾਵਰਣ ਪ੍ਰਬੰਧਨ
 
-### ਵਾਤਾਵਰਣ ਕਾਰਜ
+### ਵਾਤਾਵਰਣ ਸੰਚਾਲਨ
 ```bash
-# ਸਾਰੇ ਵਾਤਾਵਰਣਾਂ ਦੀ ਸੂਚੀ
+# List all environments
 azd env list
 
-# ਨਵਾਂ ਵਾਤਾਵਰਣ ਬਣਾਓ
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# ਵਾਤਾਵਰਣ ਚੁਣੋ
+# Select environment
 azd env select production
 
-# ਉਪਲਬਧ ਵਾਤਾਵਰਣਾਂ ਦਿਖਾਓ
+# Show available environments
 azd env list
 
-# ਵਾਤਾਵਰਣ ਦੀ ਸਥਿਤੀ ਤਾਜ਼ਾ ਕਰੋ
+# Refresh environment state
 azd env refresh
 ```
 
-### ਵਾਤਾਵਰਣ ਵੈਰੀਏਬਲ
+### ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ
 ```bash
-# ਇੰਵਾਇਰਨਮੈਂਟ ਵੈਰੀਏਬਲ ਸੈੱਟ ਕਰੋ
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# ਇੰਵਾਇਰਨਮੈਂਟ ਵੈਰੀਏਬਲ ਪ੍ਰਾਪਤ ਕਰੋ
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# ਸਾਰੇ ਇੰਵਾਇਰਨਮੈਂਟ ਵੈਰੀਏਬਲ ਦਿਖਾਓ
+# List all environment variables
 azd env get-values
 
-# ਇੰਵਾਇਰਨਮੈਂਟ ਵੈਰੀਏਬਲ ਹਟਾਓ
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
 
-## ⚙️ ਕੰਫ਼ਿਗਰੇਸ਼ਨ ਕਮਾਂਡਾਂ
+ਵਾਤਾਵਰਣ ਫ਼ਾਈਲਾਂ ਸਾਦਾ-ਟੈਕਸਟ ਹੁੰਦੀਆਂ ਹਨ। `azd env set` ਨੂੰ ਰਾਜ਼ਾਂ ਦੇ ਸਟੋਰੇਜ ਵਜੋਂ ਨਾ ਵਰਤੋ; ਲੋੜ ਅਨੁਸਾਰ Key Vault ਹਵਾਲੇ ਜਾਂ ਪ੍ਰਬੰਧਿਤ ਪਛਾਣ ਵਰਤੋ।
 
-### ਗਲੋਬਲ ਕੰਫ਼ਿਗਰੇਸ਼ਨ
+## ⚙️ ਸੰਰਚਨਾ ਕਮਾਂਡਾਂ
+
+### ਗਲੋਬਲ ਸੰਰਚਨਾ
 ```bash
-# ਸਾਰੀਆਂ ਕਨਫਿਗਰੇਸ਼ਨਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ
+# List all configuration
 azd config show
 
-# ਗਲੋਬਲ ਡਿਫੌਲਟ ਸੈੱਟ ਕਰੋ
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# ਕਨਫਿਗਰੇਸ਼ਨ ਹਟਾਓ
+# Remove configuration
 azd config unset defaults.location
 
-# ਸਾਰੀਆਂ ਕਨਫਿਗਰੇਸ਼ਨਾਂ ਨੂੰ ਰੀਸੈਟ ਕਰੋ
+# Reset all configuration
 azd config reset
 ```
 
-### ਪ੍ਰੋਜੈਕਟ ਕੰਫ਼ਿਗਰੇਸ਼ਨ
+### ਪ੍ਰੋਜੈਕਟ ਸੰਰਚਨਾ
 ```bash
-# azure.yaml ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# ਪ੍ਰੋਜੈਕਟ ਦੀ ਜਾਣਕਾਰੀ ਦਿਖਾਓ
+# Show project information
 azd show
 
-# ਸੇਵਾ ਐਂਡਪੌਇੰਟ ਪ੍ਰਾਪਤ ਕਰੋ
+# Get service endpoints
 azd show --output json
 ```
 
-## 📊 ਨਿਗਰਾਨੀ ਅਤੇ ਨਿਰੀਖਣ
+## 📊 ਨਿਗਰਾਨੀ ਅਤੇ ਜਾਂਚ-ਪੜਤਾਲ
 
 ### ਨਿਗਰਾਨੀ ਡੈਸ਼ਬੋਰਡ
 ```bash
-# Azure ਪੋਰਟਲ ਮਾਨੀਟਰਿੰਗ ਡੈਸ਼ਬੋਰਡ ਖੋਲੋ
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights ਦੀ ਲਾਈਵ ਮੈਟ੍ਰਿਕਸ ਖੋਲੋ
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights ਲੌਗਜ਼ ਬਲੇਡ ਖੋਲੋ
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights ਓਵਰਵਿਊ ਖੋਲੋ
+# Open Application Insights overview
 azd monitor --overview
 ```
 
+Application Insights ਨੂੰ ਟੈਂਪਲੇਟ ਰਾਹੀਂ ਸੰਰਚਿਤ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ। AZD ਦਾ Live Metrics ਵਿਕਲਪ ਇਸ ਵੇਲੇ Python ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ਝਲਕ, ਲੌਗ ਜਾਂ ਨਮੂਨੇ ਵਿੱਚ ਦਸਤਾਵੇਜ਼ਬੱਧ ਟ੍ਰੇਸਿੰਗ ਵਰਕਫਲੋ ਵਰਤੋ।
+
 ### ਕੰਟੇਨਰ ਲੌਗ ਵੇਖਣਾ
 ```bash
-# Azure CLI ਰਾਹੀਂ ਲੌਗ ਵੇਖੋ (ਕੰਟੇਨਰ ਐਪਸ ਲਈ)
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# ਲੌਗਾਂ ਨੂੰ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਫੋਲੋ ਕਰੋ
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure ਪੋਰਟਲ ਤੋਂ ਲੌਗ ਵੇਖੋ
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### ਲੌਗ ਐਨਾਲਿਟਿਕਸ ਕਵੇਰੀਆਂ
+### Log Analytics ਕਵੇਰੀਆਂ
 ```bash
-# Azure ਪੋਰਟਲ ਰਾਹੀਂ ਲੌਗ ਐਨਾਲਿਟਿਕਸ ਤੱਕ ਪਹੁੰਚ
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਲੌਗਾਂ ਤੇ ਕਵੈਰੀ ਚਲਾਓ
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ ਰੱਖ-ਰਖਾਵ ਕਮਾਂਡਾਂ
+## 🛠️ ਰੱਖ-ਰਖਾਅ ਕਮਾਂਡਾਂ
 
-### ਸਾਫ਼-ਸਫਾਈ
+### ਸਫ਼ਾਈ
 ```bash
-# ਸਾਰੇ ਐਜ਼ੂਰ ਸਰੋਤ ਹਟਾਓ
+# Remove all Azure resources
 azd down
 
-# ਪੁਸ਼ਟੀ ਦੇ ਬਿਨਾਂ ਜ਼ਬਰਦਸਤੀ ਮਿਟਾਓ
+# Force delete without confirmation
 azd down --force
 
-# ਸੌਫਟ-ਡਿਲੀਟ ਕੀਤੇ ਗਏ ਸਰੋਤਾਂ ਨੂੰ ਸਥਾਈ ਤੌਰ 'ਤੇ ਮਿਟਾਓ
+# Purge soft-deleted resources
 azd down --purge
 
-# ਮੁਕੰਮਲ ਸਫਾਈ
+# Complete cleanup
 azd down --force --purge
 ```
 
-### ਅੱਪਡੇਟਸ
+### ਅੱਪਡੇਟ
 ```bash
-# azd ਅੱਪਡੇਟਾਂ ਲਈ ਜਾਂਚ ਕਰੋ
+# Check for azd updates
 azd version
 
-# ਮੌਜੂਦਾ ਵਰਜਨ ਪ੍ਰਾਪਤ ਕਰੋ
+# Get current version
 azd version
 
-# ਮੌਜੂਦਾ ਸੰਰਚਨਾ ਵੇਖੋ
+# View current configuration
 azd config show
 ```
 
@@ -270,177 +277,234 @@ azd config show
 
 ### ਪਾਈਪਲਾਈਨ ਅਤੇ CI/CD
 ```bash
-# GitHub Actions ਨੂੰ ਸੰਰਚਿਤ ਕਰੋ
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOps ਨੂੰ ਸੰਰਚਿਤ ਕਰੋ
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# ਪਾਈਪਲਾਈਨ ਦੀ ਸੰਰਚਨਾ ਦਿਖਾਓ
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
-### ਇੰਫਰਾਸਟਰੱਕਚਰ ਪ੍ਰਬੰਧਨ
+### ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਪ੍ਰਬੰਧਨ
 ```bash
-# ਇੰਫਰਾਸਟ੍ਰਕਚਰ ਟੈਮਪਲੇਟ ਬਣਾਓ
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 ਇੰਫਰਾਸਟ੍ਰਕਚਰ ਪ੍ਰੀਵਿਊ ਅਤੇ ਯੋਜਨਾ
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# ਤੈਨਾਤ ਕੀਤੇ ਬਿਨਾਂ ਇੰਫਰਾਸਟ੍ਰਕਚਰ ਪ੍ਰੋਵਿਜ਼ਨਿੰਗ ਦੀ ਨਕਲ ਕਰਦਾ ਹੈ
-# Bicep/Terraform ਟੈਮਪਲੇਟਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਦਾ ਹੈ ਅਤੇ ਦਿਖਾਉਂਦਾ ਹੈ:
-# - ਸ਼ਾਮਲ ਕੀਤੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਰਿਸੋਰਸ (ਹਰਾ +)
-# - ਸੋਧ ਕੀਤੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਰਿਸੋਰਸ (ਪੀਲਾ ~)
-# - ਮਿਟਾਈਆਂ ਜਾਣ ਵਾਲੀਆਂ ਰਿਸੋਰਸ (ਲਾਲ -)
-# ਚਲਾਉਣ ਲਈ ਸੁਰੱਖਿਅਤ - Azure ਵਾਤਾਵਰਣ ਵਿੱਚ ਕੋਈ ਅਸਲ ਤਬਦੀਲੀ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml ਤੋਂ ਇੰਫਰਾਸਟ੍ਰਕਚਰ ਬਣਾਓ
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ### ਪ੍ਰੋਜੈਕਟ ਜਾਣਕਾਰੀ
 ```bash
-# ਪ੍ਰੋਜੈਕਟ ਦੀ ਸਥਿਤੀ ਅਤੇ ਐਂਡਪਾਇੰਟ ਦਿਖਾਓ
+# Show project status and endpoints
 azd show
 
-# ਵਿਸਤ੍ਰਿਤ ਪ੍ਰੋਜੈਕਟ ਜਾਣਕਾਰੀ ਨੂੰ JSON ਵਜੋਂ ਦਿਖਾਓ
+# Show detailed project info as JSON
 azd show --output json
 
-# ਸੇਵਾ ਦੇ ਐਂਡਪਾਇੰਟ ਪ੍ਰਾਪਤ ਕਰੋ
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
 ## 🤖 AI ਅਤੇ ਐਕਸਟੈਂਸ਼ਨ ਕਮਾਂਡਾਂ
 
 ### AZD ਐਕਸਟੈਂਸ਼ਨ
+
+Foundry GA ਹਵਾਲਾ 2026-11-09 ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ: `microsoft.foundry` 1.0 ਬੰਡਲ, ਜਿਸਦੀ ਘੋਸ਼ਣਾ [5 ਨਵੰਬਰ, 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)ਨੂੰ ਕੀਤੀ ਗਈ ਸੀ। ਵਰਤੋ `azd >= 1.37.0`; ਕੰਪੋਨੈਂਟਾਂ ਦੇ ਵਰਜਨ ਵੱਖ-ਵੱਖ ਤੌਰ 'ਤੇ ਨਿਰਧਾਰਤ ਹੁੰਦੇ ਹਨ ਅਤੇ ਵਿਕਲਪੀ ਪ੍ਰੀਵਿਊ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਾ ਆਪਣਾ ਵੱਖਰਾ ਸਥਿਤੀ-ਦਰਜਾ ਹੁੰਦਾ ਹੈ।
+
 ```bash
-# ਸਾਰੇ ਉਪਲਬਧ ਐਕਸਟੇਸ਼ਨ (ਏਆਈ ਸਮੇਤ) ਦਿਖਾਓ
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry ਏਜੰਟ ਐਕਸਟੇਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# ਏਜੰਟ ਕੌਸ਼ਲ ਐਕਸਟੇਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ (ਪ੍ਰੀਵਿਊ)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry ਕਨੈਕਸ਼ਨਜ਼ ਐਕਸਟੇਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ (ਪ੍ਰੀਵਿਊ)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# ਫਾਈਨ-ਟਿਊਨਿੰਗ ਐਕਸਟੇਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# ਕਸਟਮ ਮਾਡਲ ਐਕਸਟੇਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# ਸਾਰੇ ਇੰਸਟਾਲ ਕੀਤੇ ਐਕਸਟੇਸ਼ਨਾਂ ਨੂੰ ਅਪਗ੍ਰੇਡ ਕਰੋ
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI ਏਜਨਟ ਕਮਾਂਡਾਂ
+ਇਸ ਬੰਡਲ ਵਿੱਚ evaluations, datasets, fine-tuning ਜਾਂ custom models ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ। ਵੱਖ-ਵੱਖ core extensions ਇੰਸਟਾਲ ਕਰਨਾ ਹਾਲੇ ਵੀ ਸਮਰਥਿਤ ਹੈ। ਇਸਦੀ ਪਾਲਣਾ ਕਰੋ [GA hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13+, ਮੌਜੂਦਾ uv, permissions ਅਤੇ model quota ਵਾਲੇ ਚੱਲਣਯੋਗ ਨਮੂਨੇ ਲਈ।
+
+### AI ਏਜੰਟ ਕਮਾਂਡਾਂ
 ```bash
-# ਮੈਨਿਫੈਸਟ ਤੋਂ ਏਜੰਟ ਪ੍ਰੋਜੈਕਟ ਸ਼ੁਰੂ ਕਰੋ
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# ਕਿਸੇ ਨਿਰਦਿਸ਼ਟ Foundry ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਓ
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# ਏਜੰਟ ਸਰੋਤ ਡਾਇਰੈਕਟਰੀ ਨਿਰਧਾਰਤ ਕਰੋ
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# ਇੱਕ ਹੋਸਟਿੰਗ ਨਿਸ਼ਾਨਾ ਚੁਣੋ
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# ਡਿਪਲੋਇਡ ਕੀਤਾ ਗਿਆ ਏਜੰਟ ਟੈਸਟ ਕਰੋ (ਲੈਟੈਂਸੀ ਅਤੇ ਪਹਿਲੀ-ਬਾਈਟ ਤੱਕ ਦਾ ਸਮਾਂ ਪ੍ਰਿੰਟ ਕਰਦਾ ਹੈ)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# ਲਾਈਵ ਐਂਡਪੌਇੰਟ ਦੀ ਸੰਰਚਨਾ ਦਿਖਾਓ
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# ਇੱਕ ਮੁੱਲਾਂਕਣ ਡੇਟਾਸੈੱਟ ਬਣਾਓ, ਫਿਰ ਏਜੰਟ ਨੂੰ ਅਪਟੀਮਾਈਜ਼ ਕਰੋ
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# ਕੋਡ-ਆਧਾਰਿਤ ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਦਾ ਡਿਪਲੋਇਡ ਕੀਤਾ ਗਿਆ ਸਰੋਤ ਡਾਊਨਲੋਡ ਕਰੋ
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਅਤੇ ਇਸ ਦੇ ਸਾਰੇ ਵਰਜ਼ਨ ਮਿਟਾਓ (--force ਸਰਗਰਮ ਸੈਸ਼ਨਾਂ ਨੂੰ ਖਤਮ ਕਰਦਾ ਹੈ)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
-### MCP ਸਰਵਰ (ਅਲਫਾ)
+`--template`/`-t` ਪੁਰਾਣੇ ਪਏ `--manifest`/`-m` ਲਿਖਣ ਦੇ ਢੰਗ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ; ਪੁਰਾਣੇ ਮੈਨੀਫੈਸਟਾਂ ਨੂੰ ਮਾਈਗ੍ਰੇਟ ਕਰਨਾ ਲੋੜੀਂਦਾ ਹੈ। ਮੌਜੂਦਾ agent-init `--host containerapp` ਵਿਕਲਪ ਨਹੀਂ ਹੈ। Managed-harness, voice ਅਤੇ ਲੰਮੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਪ੍ਰੀਵਿਊ ਲਈ ਵੱਖਰੇ shell/CI ਵਾਤਾਵਰਣ opt-ins ਦੀ ਲੋੜ ਹੈ; ਵੇਖੋ [AI CLI ਹਵਾਲਾ](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+ਸਥਾਨਕ ਜਾਂਚ ਵਿੱਚ ਵੀ Azure model deployments ਵਰਤੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਖਰਚਾ ਲੱਗਦਾ ਹੈ। ਸਫ਼ਾਈ ਲਈ, `azd down` ਨਵੇਂ ਬਣਾਏ Foundry ਪ੍ਰੋਜੈਕਟ ਦਾ resource group ਮਿਟਾਉਂਦਾ ਹੈ, ਪਰ ਮੁੜ ਵਰਤੇ ਗਏ ਪ੍ਰੋਜੈਕਟ ਦੇ ਸਰੋਤ ਜਿਉਂ ਦੇ ਤਿਉਂ ਛੱਡਦਾ ਹੈ; ਸਿਰਫ਼ ਉਹ ਅਣਚਾਹੇ ਸਰੋਤ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਹਟਾਓ ਜਿਨ੍ਹਾਂ ਦੇ ਮਾਲਕ ਤੁਸੀਂ ਹੋ।
+
+### AI ਮੁਲਾਂਕਣ ਅਤੇ ਅਨੁਕੂਲਨ
 ```bash
-# ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਲਈ MCP ਸਰਵਰ ਸ਼ੁਰੂ ਕਰੋ
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22 ਨੇ ਪੁਰਾਣੀਆਂ evaluation ਕਮਾਂਡਾਂ ਦੀ ਥਾਂ `azd ai eval` ਵਰਤਿਆ `azure.ai.evaluations`ਨਾਲ ਲੈ ਲਈ। ਨਵੀਂ evaluation ਸੰਰਚਨਾ ਵਿੱਚ camelCase ਕੁੰਜੀਆਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। Optimization `--config` ਇੱਕ standalone optimization API ਬੇਨਤੀ ਲੈਂਦਾ ਹੈ, **ਨਾ ਕਿ** ਪੁਰਾਣੇ `eval.yaml` ਜਾਂ ਨਵੇਂ `azure.eval.yaml`ਦੀ; evaluation ਨੂੰ ਦੁਬਾਰਾ ਵਰਤਣ ਲਈ ਵਰਤੋ `--eval`/`--eval-config` । ਵੇਖੋ [evaluation ਦੀ ਸੈਟਅੱਪ ਵਿਧੀ](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) ਅਤੇ [optimization ਮਾਈਗ੍ਰੇਸ਼ਨ](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+runner ਦਾ ਇਹ ਹਿੱਸਾ ਪੂਰਾ ਵਰਕਫਲੋ ਨਹੀਂ ਹੈ। ਸਮੀਖਿਆ ਕੀਤੀ evaluation ਸੰਰਚਨਾ ਅਤੇ ਗੈਰ-ਗੁਪਤ ਐਸੈੱਟ commit ਕਰੋ, dataset ਨੂੰ ਪਹੁੰਚ ਦਿਓ/evaluator ਨੂੰ/ਅਤੇ model ਤੱਕ ਪਹੁੰਚ ਦਿਓ, ਅਤੇ ਹਰ ਪੜਾਅ ਲਈ ਵੱਖਰਾ ਵਾਤਾਵਰਣ ਵਰਤੋ। ਵੇਖੋ [ਪ੍ਰਮਾਣਿਤ CI/CD ਉਦਾਹਰਨ](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### MCP ਸਰਵਰ (ਅਲਫ਼ਾ)
+```bash
+# Start the MCP server for your project
 azd mcp start
 
-# MCP ਓਪਰੇਸ਼ਨਾਂ ਲਈ ਟੂਲ ਦੀ ਸਹਿਮਤੀ ਪ੍ਰਬੰਧ ਕਰੋ
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
-### ਇੰਫਰਾਸਟਰੱਕਚਰ ਜਨਰੇਸ਼ਨ
+### ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਤਿਆਰ ਕਰਨਾ
 ```bash
-# ਤੁਹਾਡੇ ਪ੍ਰੋਜੈਕਟ ਦੀ ਪਰਿਭਾਸ਼ਾ ਤੋਂ IaC ਫਾਈਲਾਂ ਤਿਆਰ ਕਰੋ
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yaml ਤੋਂ ਇਨਫਰਾਸਟ੍ਰੱਕਚਰ ਤਿਆਰ ਕਰੋ
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
 
-## 🎯 ਤੇਜ਼ ਵਰਕਫਲੋ
+## 🎯 ਤੁਰੰਤ ਵਰਕਫਲੋ
 
 ### ਵਿਕਾਸ ਵਰਕਫਲੋ
 ```bash
-# ਨਵਾਂ ਪ੍ਰੋਜੈਕਟ ਸ਼ੁਰੂ ਕਰੋ
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# ਡਿਵੈਲਪਮੈਂਟ ਮਾਹੌਲ 'ਤੇ ਤੈਨਾਤ ਕਰੋ
+# Deploy to development
 azd env new dev
 azd up
 
-# ਤਬਦੀਲੀਆਂ ਕਰੋ ਅਤੇ ਮੁੜ ਤੈਨਾਤ ਕਰੋ
+# Make changes and redeploy
 azd deploy
 
-# ਮਾਨੀਟਰਿੰਗ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### ਬਹੁ-ਵਾਤਾਵਰਣ ਵਰਕਫਲੋ
+### ਕਈ ਵਾਤਾਵਰਣਾਂ ਵਾਲਾ ਵਰਕਫਲੋ
 ```bash
-# ਵਾਤਾਵਰਣ ਸੈਟਅਪ ਕਰੋ
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# ਡੈਵ 'ਤੇ ਤੈਨਾਤ ਕਰੋ
+# Deploy to dev
 azd env select dev
 azd up
 
-# ਟੈਸਟ ਕਰੋ ਅਤੇ ਸਟੇਜਿੰਗ 'ਤੇ ਪ੍ਰੋਮੋਟ ਕਰੋ
+# Test and promote to staging
 azd env select staging
 azd up
 
-# ਉਤਪਾਦਨ 'ਤੇ ਤੈਨਾਤ ਕਰੋ
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### ਟਰਬਲਸ਼ੂਟਿੰਗ ਵਰਕਫਲੋ
+### ਸਮੱਸਿਆ-ਨਿਪਟਾਰਾ ਵਰਕਫਲੋ
 ```bash
-# ਡਿਬੱਗ ਮੋਡ ਚਾਲੂ ਕਰੋ
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# ਡਿਪਲੋਇਮੈਂਟ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ
-azd show
-
-# ਕਨਫਿਗਰੇਸ਼ਨ ਦੀ ਤਸਦੀਕ ਕਰੋ
+# Validate configuration
 azd config show
 
-# ਲੌਗਾਂ ਲਈ ਨਿਰੀਖਣ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# ਸੰਸਾਧਨਾਂ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ
+# Check resource status
 azd show --output json
 ```
 
@@ -448,186 +512,179 @@ azd show --output json
 
 ### ਡੀਬੱਗ ਜਾਣਕਾਰੀ
 ```bash
-# ਡੀਬੱਗ ਆਉਟਪੁੱਟ ਚਾਲੂ ਕਰੋ
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# ਸਾਫ਼ ਆਉਟਪੁੱਟ ਲਈ ਟੈਲੀਮੀਟਰੀ ਅਯੋਗ ਕਰੋ
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# ਮੌਜੂਦਾ ਸੰਰਚਨਾ ਜਾਂਚੋ
+# Check current configuration
 azd config show
 
-# ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
 ### ਟੈਂਪਲੇਟ ਡੀਬੱਗਿੰਗ
 ```bash
-# ਉਪਲਬਧ ਟੈਮਪਲੇਟਾਂ ਨੂੰ ਵਿਸਥਾਰ ਸਮੇਤ ਸੂਚੀਬੱਧ ਕਰੋ
+# List available templates with details
 azd template list --output json
 
-# ਟੈਮਪਲੇਟ ਦੀ ਜਾਣਕਾਰੀ ਦਿਖਾਓ
+# Show template information
 azd template show <template-name>
 
-# init ਤੋਂ ਪਹਿਲਾਂ ਟੈਮਪਲੇਟ ਦੀ ਜਾਂਚ ਕਰੋ
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
-## 📁 ਫਾਈਲ ਅਤੇ ਡਾਇਰੈਕਟਰੀ ਕਮਾਂਡਾਂ
+## 📁 ਫ਼ਾਈਲ ਅਤੇ ਡਾਇਰੈਕਟਰੀ ਕਮਾਂਡਾਂ
 
 ### ਪ੍ਰੋਜੈਕਟ ਦੀ ਬਣਤਰ
 ```bash
-# ਮੌਜੂਦਾ ਡਾਇਰੈਕਟਰੀ ਰਚਨਾ ਦਿਖਾਓ
-tree /f  # ਵਿੰਡੋਜ਼
-find . -type f  # ਲਿਨਕਸ/ਮੈਕਓਐਸ
+# Show current directory structure
+tree /f  # Windows
+find . -type f  # Linux/macOS
 
-# azd ਪ੍ਰੋਜੈਕਟ ਰੂਟ ਤੇ ਜਾਓ
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd ਸੰਰਚਨਾ ਡਾਇਰੈਕਟਰੀ ਦਿਖਾਓ
-echo $AZD_CONFIG_DIR  # ਆਮ ਤੌਰ ਤੇ ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
 ## 🎨 ਆਉਟਪੁੱਟ ਫਾਰਮੈਟਿੰਗ
 
 ### JSON ਆਉਟਪੁੱਟ
 ```bash
-# ਸਕ੍ਰਿਪਟਿੰਗ ਲਈ JSON ਆਉਟਪੁੱਟ ਪ੍ਰਾਪਤ ਕਰੋ
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jq ਨਾਲ ਪਾਰਸ ਕਰੋ
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
 ### ਟੇਬਲ ਆਉਟਪੁੱਟ
 ```bash
-# ਟੇਬਲ ਵਜੋਂ ਫਾਰਮੈਟ ਕਰੋ
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# ਤੈਨਾਤ ਕੀਤੀਆਂ ਸੇਵਾਵਾਂ ਵੇਖੋ
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 ਆਮ ਕਮਾਂਡਾਂ ਦੇ ਸੰਯੋਜਨ
+## 🔧 ਆਮ ਕਮਾਂਡ ਸੰਯੋਜਨ
 
-### ਹੈਲਥ ਚੈੱਕ ਸਕ੍ਰਿਪਟ
+### ਸਿਹਤ ਜਾਂਚ ਸਕ੍ਰਿਪਟ
 ```bash
 #!/bin/bash
-# ਤੇਜ਼ ਸਿਹਤ ਜਾਂਚ
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
 ```
 
-### ਡਿਪਲੌਇਮੈਂਟ ਦੀ ਜਾਂਚ
+### ਡਿਪਲੌਇਮੈਂਟ ਦੀ ਪੁਸ਼ਟੀ
 ```bash
 #!/bin/bash
-# ਡਿਪਲੋਇਮੈਂਟ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਤਸਦੀਕ
+# Pre-deployment validation
 azd show
-azd provision --preview  # ਲਾਗੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤਬਦੀਲੀਆਂ ਦਾ ਜਾਇਜ਼ਾ ਲਓ
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### ਵਾਤਾਵਰਣ ਤੁਲਨਾ
+### ਵਾਤਾਵਰਣਾਂ ਦੀ ਤੁਲਨਾ
 ```bash
 #!/bin/bash
-# ਮਾਹੌਲਾਂ ਦੀ ਤੁਲਨਾ
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
-### ਸਰੋਤ ਸਾਫ਼-ਸਫਾਈ ਸਕ੍ਰਿਪਟ
+### ਸਰੋਤਾਂ ਦੀ ਸਫ਼ਾਈ ਸਕ੍ਰਿਪਟ
 ```bash
 #!/bin/bash
-# ਪੁਰਾਣੇ ਮਾਹੌਲ ਸਾਫ਼ ਕਰੋ
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
-## 📝 ਵਾਤਾਵਰਣ ਵੈਰੀਏਬਲ
+## 📝 ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ
 
-### ਆਮ ਵਾਤਾਵਰਣ ਵੈਰੀਏਬਲ
+### ਆਮ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ
 ```bash
-# Azure ਸੰਰਚਨਾ
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD ਸੰਰਚਨਾ
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# ਐਪਲੀਕੇਸ਼ਨ ਸੰਰਚਨਾ
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
 ## 🚨 ਐਮਰਜੈਂਸੀ ਕਮਾਂਡਾਂ
 
-### ਤੇਜ਼ ਠੀਕ-ਕਰਨ
+### ਤੁਰੰਤ ਹੱਲ
 ```bash
-# ਪ੍ਰਮਾਣਿਕਤਾ ਰੀਸੈਟ ਕਰੋ
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# ਵਾਤਾਵਰਣ ਨੂੰ ਜ਼ਬਰਦਸਤੀ ਰੀਫ੍ਰੈਸ਼ ਕਰੋ
+# Force refresh environment
 azd env refresh
 
-# ਸਭ ਸੇਵਾਵਾਂ ਨੂੰ ਮੁੜ ਤੈਨਾਤ ਕਰੋ
+# Redeploy all services
 azd deploy
 
-# ਡਿਪਲੋਇਮੈਂਟ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ
+# Check deployment status
 azd show --output json
 ```
 
-### ਰਿਕਵਰੀ ਕਮਾਂਡਾਂ
+### ਮੁੜ-ਪ੍ਰਾਪਤੀ ਕਮਾਂਡਾਂ
 ```bash
-# ਅਸਫਲ ਡਿਪਲੋਇਮੈਂਟ ਤੋਂ ਬਹਾਲ ਕਰੋ - ਸਾਫ਼ ਕਰੋ ਅਤੇ ਮੁੜ ਡਿਪਲੋਇ ਕਰੋ
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# ਕੇਵਲ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਨੂੰ ਮੁੜ ਪ੍ਰੋਵਿਜ਼ਨ ਕਰੋ
+# Reprovision infrastructure only
 azd provision
 
-# ਕੇਵਲ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਮੁੜ ਡਿਪਲੋਇ ਕਰੋ
+# Redeploy application only
 azd deploy
 ```
 
-## 💡 ਪ੍ਰੋ ਸੁਝਾਅ
+## 💡 ਮਾਹਿਰ ਸੁਝਾਅ
 
-### ਤੇਜ਼ ਵਰਕਫਲੋ ਲਈ ਐਲਿਆਸ
+### ਵਰਕਫਲੋ ਤੇਜ਼ ਕਰਨ ਲਈ aliases
 ```bash
-# ਇਸਨੂੰ ਆਪਣੀ .bashrc ਜਾਂ .zshrc ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### ਫੰਕਸ਼ਨ ਸ਼ਾਰਟਕੱਟਸ
+### ਫੰਕਸ਼ਨ ਸ਼ਾਰਟਕੱਟ
 ```bash
-# ਮਾਹੌਲ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਬਦਲਣਾ
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# ਮਾਨੀਟਰਿੰਗ ਨਾਲ ਤੇਜ਼ ਤੌਰ ਤੇ ਡਿਪਲੌਇਮੈਂਟ
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# ਮਾਹੌਲ ਦੀ ਸਥਿਤੀ
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -636,46 +693,46 @@ azd-status() {
 }
 ```
 
-## 📖 ਸਹਾਇਤਾ ਅਤੇ ਡੌਕਯੂਮੈਂਟੇਸ਼ਨ
+## 📖 ਮਦਦ ਅਤੇ ਦਸਤਾਵੇਜ਼
 
-### ਮਦਦ ਪ੍ਰਾਪਤ ਕਰਨਾ
+### ਮਦਦ ਲਵੋ
 ```bash
-# ਆਮ ਮਦਦ
+# General help
 azd --help
 azd help
 
-# ਕਮਾਂਡ-ਖਾਸ ਮਦਦ
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# ਵਰਜ਼ਨ ਅਤੇ ਬਿਲਡ ਜਾਣਕਾਰੀ ਦਿਖਾਓ
+# Show version and build info
 azd version
 azd version --output json
 ```
 
-### ਡੌਕਯੂਮੈਂਟੇਸ਼ਨ ਲਿੰਕ
+### ਦਸਤਾਵੇਜ਼ੀ ਲਿੰਕ
 ```bash
-# ਦਸਤਾਵੇਜ਼ੀकरण ਨੂੰ ਬ੍ਰਾਉਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ
+# Open documentation in browser
 azd docs
 
-# ਟੈਮਪਲੇਟ ਦਸਤਾਵੇਜ਼ੀकरण ਦਿਖਾਓ
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-**ਟਿਪ**: ਇਸ ਚੀਟ ਸੀਟ ਨੂੰ ਬੁੱਕਮਾਰਕ ਕਰੋ ਅਤੇ ਜ਼ਰੂਰਤ ਵਾਲੀਆਂ ਕਮਾਂਡਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਲੱਭਣ ਲਈ `Ctrl+F` ਵਰਤੋਂ ਕਰੋ!
+**ਸੁਝਾਅ**: ਇਸ ਚੀਟ ਸ਼ੀਟ ਨੂੰ ਬੁੱਕਮਾਰਕ ਕਰੋ ਅਤੇ ਵਰਤੋ `Ctrl+F` ਤੁਹਾਨੂੰ ਲੋੜੀਂਦੀਆਂ ਕਮਾਂਡਾਂ ਜਲਦੀ ਲੱਭਣ ਲਈ!
 
 ---
 
 **ਨੈਵੀਗੇਸ਼ਨ**
-- **ਪਿਛਲਾ ਪਾਠ**: [ਪ੍ਰੀਫਲਾਈਟ ਜਾਂਚ](../docs/pre-deployment/preflight-checks.md)
+- **ਪਿਛਲਾ ਪਾਠ**: [ਪ੍ਰੀਫਲਾਈਟ ਜਾਂਚਾਂ](../docs/chapter-06-pre-deployment/preflight-checks.md)
 - **ਅਗਲਾ ਪਾਠ**: [ਸ਼ਬਦਾਵਲੀ](glossary.md)
 
 ---
 
-> **💡 ਕੀ ਤੁਸੀਂ ਆਪਣੇ ਐਡੀਟਰ ਵਿੱਚ Azure ਕਮਾਂਡ ਸਹਾਇਤਾ ਚਾਹੁੰਦੇ ਹੋ?** Install [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) with `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, ਡਿਪਲੌਇਮੈਂਟ, ਡਾਇਅਗਨੋਸਟਿਕਸ ਅਤੇ ਹੋਰ ਲਈ 37 ਸਕਿਲਾਂ।
+> **💡 ਕੀ ਤੁਸੀਂ ਆਪਣੇ ਐਡੀਟਰ ਵਿੱਚ Azure ਕਮਾਂਡਾਂ ਲਈ ਮਦਦ ਚਾਹੁੰਦੇ ਹੋ?** ਇੰਸਟਾਲ ਕਰੋ [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) ਨਾਲ `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, ਡਿਪਲੌਇਮੈਂਟ, ਜਾਂਚ-ਪੜਤਾਲ ਅਤੇ ਹੋਰ ਲਈ 37 ਸਕਿੱਲਾਂ।
 
 ---
 

@@ -1,36 +1,36 @@
-# कमांड चीट शीट - आवश्यक AZD कमांड्स
+# कमांड चीट शीट - आवश्यक AZD कमांड
 
 **सभी अध्यायों के लिए त्वरित संदर्भ**
-- **📚 कोर्स होम**: [शुरुआती के लिए AZD](../README.md)
-- **📖 त्वरित प्रारंभ**: [अध्याय 1: आधार और त्वरित प्रारंभ](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI कमांड्स**: [अध्याय 2: AI-प्रथम विकास](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 उन्नत**: [अध्याय 4: इन्फ्रास्ट्रक्चर एस कोड](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+- **📚 कोर्स का होम पेज**: [शुरुआती लोगों के लिए AZD](../README.md)
+- **📖 त्वरित शुरुआत**: [अध्याय 1: आधार और त्वरित शुरुआत](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI कमांड**: [अध्याय 2: AI-प्रथम विकास](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 उन्नत**: [अध्याय 4: कोड के रूप में इन्फ्रास्ट्रक्चर](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
 ## परिचय
 
-यह व्यापक चीट शीट सबसे अधिक उपयोग किए जाने वाले Azure Developer CLI कमांड्स का त्वरित संदर्भ प्रदान करता है, जिन्हें श्रेणी के अनुसार और व्यावहारिक उदाहरणों के साथ व्यवस्थित किया गया है। यह azd प्रोजेक्ट्स के साथ विकास, समस्या निवारण, और दैनिक कार्यों के दौरान त्वरित खोजों के लिए उत्तम है।
+यह व्यापक चीट शीट Azure Developer CLI के सबसे अधिक उपयोग किए जाने वाले कमांडों का त्वरित संदर्भ देती है। कमांड श्रेणी के अनुसार व्यवस्थित हैं और इनके साथ व्यावहारिक उदाहरण भी दिए गए हैं। विकास, समस्या-निवारण और azd प्रोजेक्ट के दैनिक संचालन के दौरान तुरंत जानकारी पाने के लिए यह उपयोगी है।
 
 ## सीखने के लक्ष्य
 
-इस चीट शीट का उपयोग करके, आप:
-- आवश्यक Azure Developer CLI कमांड्स और सिंटैक्स तक त्वरित पहुंच पाएंगे
-- कमांड को कार्यात्मक श्रेणियों और उपयोग मामलों के आधार पर समझेंगे
-- सामान्य विकास और तैनाती परिदृश्यों के लिए व्यावहारिक उदाहरण संदर्भित करेंगे
-- त्वरित समस्या समाधान के लिए समस्या निवारण कमांड्स तक पहुँचेंगे
-- उन्नत कॉन्फ़िगरेशन और अनुकूलन विकल्पों को कुशलता से पाएंगे
-- पर्यावरण प्रबंधन और बहु-पर्यावरण कार्यप्रवाह कमांड्स खोजेंगे
+इस चीट शीट का उपयोग करके आप:
+- आवश्यक Azure Developer CLI कमांड और सिंटैक्स तुरंत देख सकेंगे
+- कार्यात्मक श्रेणियों और उपयोग के मामलों के अनुसार कमांड का संगठन समझ सकेंगे
+- विकास और डिप्लॉयमेंट की सामान्य स्थितियों के लिए व्यावहारिक उदाहरण देख सकेंगे
+- समस्याओं का तुरंत समाधान करने के लिए समस्या-निवारण कमांड इस्तेमाल कर सकेंगे
+- उन्नत कॉन्फ़िगरेशन और अनुकूलन विकल्प कुशलता से ढूँढ़ सकेंगे
+- पर्यावरण प्रबंधन और बहु-पर्यावरण वर्कफ़्लो के कमांड ढूँढ़ सकेंगे
 
 ## सीखने के परिणाम
 
-इस चीट शीट को नियमित रूप से संदर्भित करके, आप सक्षम होंगे:
-- पूर्ण दस्तावेज़ीकरण के संदर्भ के बिना AZD कमांड्स का आत्मविश्वास से निष्पादन करें
-- उपयुक्त डायग्नोस्टिक कमांड्स का उपयोग करते हुए आम समस्याओं को त्वरित रूप से हल करें
-- कई पर्यावरण और तैनाती परिदृश्यों का कुशल प्रबंधन करें
-- जब आवश्यक हो, तो उन्नत azd सुविधाओं और कॉन्फ़िगरेशन विकल्पों को लागू करें
-- तैनाती समस्याओं का व्यवस्थित कमांड अनुक्रमों के माध्यम से निवारण करें
-- azd शॉर्टकट्स और विकल्पों के प्रभावी उपयोग के माध्यम से कार्यप्रवाहों को अनुकूलित करें
+इस चीट शीट को नियमित रूप से देखने पर आप:
+- पूरे दस्तावेज़ को देखे बिना azd कमांड आत्मविश्वास से चला सकेंगे
+- उपयुक्त डायग्नोस्टिक कमांड इस्तेमाल करके सामान्य समस्याओं का तुरंत समाधान कर सकेंगे
+- कई पर्यावरणों और डिप्लॉयमेंट परिदृश्यों को कुशलता से प्रबंधित कर सकेंगे
+- ज़रूरत पड़ने पर उन्नत azd सुविधाओं और कॉन्फ़िगरेशन विकल्पों का उपयोग कर सकेंगे
+- व्यवस्थित कमांड क्रमों का उपयोग करके डिप्लॉयमेंट की समस्याओं का निवारण कर सकेंगे
+- azd के शॉर्टकट और विकल्पों का प्रभावी उपयोग करके वर्कफ़्लो को बेहतर बना सकेंगे
 
-## आरंभ करने वाले कमांड्स
+## शुरुआत करने के कमांड
 
 ### प्रमाणीकरण
 ```bash
@@ -54,7 +54,7 @@ azd auth logout
 az logout
 ```
 
-### प्रोजेक्ट प्रारंभिकीकरण
+### प्रोजेक्ट की शुरुआत
 ```bash
 # Browse available templates
 azd template list
@@ -71,9 +71,9 @@ azd init --template todo-nodejs-mongo my-awesome-app
 cd my-awesome-app
 ```
 
-## मुख्य तैनाती कमांड्स
+## मुख्य डिप्लॉयमेंट कमांड
 
-### पूर्ण तैनाती कार्यप्रवाह
+### डिप्लॉयमेंट का पूरा वर्कफ़्लो
 ```bash
 # Deploy everything (provision + deploy)
 azd up
@@ -128,9 +128,9 @@ azd package
 azd package api
 ```
 
-> **`azd restore`** आपके ऐप की निर्भरताओं (npm, pip, NuGet, Maven, आदि) को डाउनलोड करता है। यह स्वचालित रूप से `azd package` और `azd deploy` के दौरान चलता है, इसलिए आप इसे सीधे चलाते नहीं हैं—इसे मैन्युअली चलाएँ यदि आप निर्भरताएँ पहले से प्राप्त करना चाहते हैं (उदाहरण के तौर पर, CI कैश को गर्म करने या बाद में ऑफ़लाइन काम करने के लिए)।
+> **`azd restore`** आपके ऐप की निर्भरताएँ डाउनलोड करता है (npm, pip, NuGet, Maven आदि). यह अपने-आप चलता है `azd package` और `azd deploy`के दौरान, इसलिए इसे सीधे चलाने की ज़रूरत शायद ही पड़ती है—निर्भरताएँ पहले से डाउनलोड करने के लिए इसे मैन्युअल रूप से चलाएँ (उदाहरण के लिए, CI कैश तैयार करने या बाद में ऑफ़लाइन काम करने के लिए).
 
-> **`azd package`** तैनाती से पहले एक डिप्लॉयबल आर्टिफैक्ट तैयार करता है बिना एप्लिकेशन सेवा को डिप्लॉय किए। व्यवहार भाषा और होस्ट पर निर्भर करता है: कंटेनर पैकेजिंग Azure रिमोट बिल्ड्स का उपयोग कर सकती है और इमेजेस को रजिस्ट्री में प्रकाशित कर सकती है, इसलिए यह जरूरी नहीं कि ऑफ़लाइन या Azure लेखन से मुक्त हो। `azd deploy` स्वतः पैकेज कर सकता है; जब आप एक आर्टिफैक्ट या बिल्ड जांच की जरूरत हो तब अलग पैकेज चरण का उपयोग करें।
+> **`azd package`** यह एप्लिकेशन सेवा को डिप्लॉय किए बिना डिप्लॉय करने योग्य आर्टिफ़ैक्ट तैयार करता है। इसका व्यवहार भाषा और होस्ट पर निर्भर करता है: कंटेनर पैकेजिंग में Azure के रिमोट बिल्ड का उपयोग करके इमेज को रजिस्ट्री में प्रकाशित किया जा सकता है, इसलिए यह ज़रूरी नहीं कि ऑफ़लाइन हो या Azure में कोई बदलाव न करे। `azd deploy` अपने-आप पैकेज कर सकता है; जब आपको आर्टिफ़ैक्ट या बिल्ड जाँच की ज़रूरत हो, तो अलग पैकेज चरण का उपयोग करें।
 
 
 ## 🌍 पर्यावरण प्रबंधन
@@ -154,7 +154,7 @@ azd env list
 azd env refresh
 ```
 
-### पर्यावरण चर
+### पर्यावरण वेरिएबल
 ```bash
 # Set environment variable
 azd env set LOG_LEVEL info
@@ -170,9 +170,9 @@ azd env get-values
 azd env unset DEBUG
 ```
 
-पर्यावरण फ़ाइलें पठन-साधारण होती हैं। `azd env set` को गुप्त संग्रहण के रूप में न लें; उपयुक्तता के अनुसार Key Vault संदर्भ या प्रबंधित पहचान का उपयोग करें।
+पर्यावरण फ़ाइलें सादा टेक्स्ट होती हैं। इन्हें `azd env set` सीक्रेट संग्रहीत करने की जगह न मानें; ज़रूरत के अनुसार Key Vault रेफ़रेंस या managed identity का उपयोग करें।
 
-## ⚙️ कॉन्फ़िगरेशन कमांड्स
+## ⚙️ कॉन्फ़िगरेशन कमांड
 
 ### वैश्विक कॉन्फ़िगरेशन
 ```bash
@@ -202,7 +202,7 @@ azd show
 azd show --output json
 ```
 
-## 📊 निगरानी और निदान
+## 📊 मॉनिटरिंग और डायग्नोस्टिक्स
 
 ### मॉनिटरिंग डैशबोर्ड
 ```bash
@@ -219,9 +219,9 @@ azd monitor --logs
 azd monitor --overview
 ```
 
-एप्लिकेशन इनसाइट्स टेम्पलेट द्वारा कॉन्फ़िगर किया जाना चाहिए। AZD के लाइव मेट्रिक्स विकल्प वर्तमान में Python एप्लिकेशन के लिए समर्थित नहीं हैं; इसके बजाय अवलोकन, लॉग्स या सैंपल की दस्तावेजीकृत ट्रेसिंग वर्कफ़्लो का उपयोग करें।
+Application Insights को टेम्पलेट में कॉन्फ़िगर करना आवश्यक है। AZD का Live Metrics विकल्प फ़िलहाल Python एप्लिकेशन के लिए समर्थित नहीं है; इसके बजाय overview, logs या सैंपल में दस्तावेज़ीकृत tracing वर्कफ़्लो का उपयोग करें।
 
-### कंटेनर लॉग्स देखना
+### कंटेनर लॉग देखना
 ```bash
 # View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
@@ -233,7 +233,7 @@ az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 azd monitor --logs
 ```
 
-### लॉग एनालिटिक्स क्वेरीज
+### Log Analytics क्वेरी
 ```bash
 # Access Log Analytics via Azure Portal
 azd monitor --logs
@@ -244,9 +244,9 @@ az monitor log-analytics query \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ रखरखाव कमांड्स
+## 🛠️ रखरखाव कमांड
 
-### सफाई
+### सफ़ाई
 ```bash
 # Remove all Azure resources
 azd down
@@ -261,7 +261,7 @@ azd down --purge
 azd down --force --purge
 ```
 
-### अपडेट्स
+### अपडेट
 ```bash
 # Check for azd updates
 azd version
@@ -273,7 +273,7 @@ azd version
 azd config show
 ```
 
-## 🔧 उन्नत कमांड्स
+## 🔧 उन्नत कमांड
 
 ### पाइपलाइन और CI/CD
 ```bash
@@ -305,7 +305,7 @@ azd provision --preview
 azd infra --help
 ```
 
-### प्रोजेक्ट जानकारी
+### प्रोजेक्ट की जानकारी
 ```bash
 # Show project status and endpoints
 azd show
@@ -317,27 +317,26 @@ azd show --output json
 azd show --output json | jq '.services'
 ```
 
-## 🤖 AI और एक्सटेंशंस कमांड्स
+## 🤖 AI और एक्सटेंशन कमांड
 
-### AZD एक्सटेंशंस
+### AZD एक्सटेंशन
 
-AI CLI संदर्भ समीक्षा 2026-11-04: `azd 1.37.2`, एजेंट्स `1.0.0-beta.23`, मूल्यांकन `1.0.0-beta.2`। संयुक्त कार्यप्रवाह के लिए `azd >= 1.37.0` का उपयोग करें; असंगत एक्सटेंशंस से पहले कोर CLI को अपग्रेड करें।
+Foundry GA संदर्भ 2026-11-09 को अपडेट किया गया: `microsoft.foundry` बंडल 1.0 की घोषणा [5 नवंबर, 2026 को की गई](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). इसका उपयोग करें `azd >= 1.37.0`; घटकों के संस्करण अलग-अलग जारी होते हैं और वैकल्पिक प्रीव्यू सुविधाओं की स्थिति अलग बनी रहती है।
 
 ```bash
 # List all available extensions (including AI)
 azd extension list
 
-# Install the Foundry agents extension
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
+
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
 # Install the separate evaluations extension
 azd extension install azure.ai.evaluations
-
-# Install the agent skills extension (preview)
-azd extension install azure.ai.skills
-
-# Install the Foundry connections extension (preview)
-azd extension install azure.ai.connections
 
 # Install the fine-tuning extension
 azd extension install azure.ai.finetune
@@ -345,11 +344,14 @@ azd extension install azure.ai.finetune
 # Install the custom models extension
 azd extension install azure.ai.models
 
-# Upgrade all installed extensions
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
 
-### AI एजेंट कमांड्स
+इस बंडल में evaluations, datasets, fine-tuning या custom models शामिल नहीं हैं। अलग-अलग core extensions इंस्टॉल करना अब भी समर्थित है। देखें [GA hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13+, वर्तमान uv, अनुमतियों और मॉडल कोटा वाले चलाए जा सकने वाले सैंपल के लिए।
+
+### AI एजेंट कमांड
 ```bash
 # Initialize an agent project interactively
 azd ai agent init
@@ -363,11 +365,27 @@ azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-
 # Adopt into a specified directory, then follow the printed cd next step
 azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
 # Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
 # Show the live endpoint configuration
 azd ai agent endpoint show
+
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
 # Download the deployed source of a code-based hosted agent
 azd ai agent code download
@@ -376,19 +394,21 @@ azd ai agent code download
 azd ai agent delete --force
 ```
 
-`--template`/`-t` पुरानी `--manifest`/`-m` स्पेलिंग को प्रतिस्थापित करता है; पुराने मैनिफेस्ट्स को माइग्रेट करना आवश्यक है। वर्तमान में कोई एजेंट-इनिट `--host containerapp` विकल्प नहीं है। मैनेज्ड-हार्नेस, वॉइस, और लंबी अवधि के पूर्वावलोकन में स्वतंत्र शेल/CI पर्यावरण ऑप्ट-इन की आवश्यकता होती है; देखें [AI CLI संदर्भ](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features)।
+`--template`/`-t` अब अप्रचलित `--manifest`/`-m` वर्तनी की जगह लेता है; पुराने manifests को माइग्रेट करना होगा। फ़िलहाल agent-init का कोई `--host containerapp` विकल्प नहीं है। Managed-harness, voice और लंबे समय तक चलने वाले प्रीव्यू के लिए अलग-अलग shell/CI environment opt-ins की ज़रूरत है; देखें [AI CLI संदर्भ](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+स्थानीय परीक्षण में अब भी Azure मॉडल डिप्लॉयमेंट का उपयोग होता है और शुल्क लगता है। सफ़ाई के लिए, `azd down` नए बनाए गए Foundry प्रोजेक्ट का resource group मिटाता है, लेकिन दोबारा उपयोग किए गए प्रोजेक्ट के संसाधनों को जस का तस छोड़ता है; अलग से केवल उन्हीं अवांछित संसाधनों को हटाएँ जिनके आप मालिक हैं।
 
 ### AI मूल्यांकन और अनुकूलन
 ```bash
-# In an initialized agent project, configure evaluation resources
-azd ai eval init
-
-# Optionally generate a rubric and dataset; review files and printed next steps
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
 azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
 
 # Register datasets/evaluators/eval groups, then run and inspect results
 azd up
-azd ai eval run start --wait
+azd ai eval run start --eval quality --wait
 azd ai eval run list
 azd ai eval run show <run-id>
 azd ai eval run output list <run-id>
@@ -397,9 +417,24 @@ azd ai eval run output list <run-id>
 azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
 ```
 
-एजेंट्स beta.22 ने पुराने मूल्यांकन कमांड्स को `azd ai eval` से बदल दिया जो `azure.ai.evaluations` से आते हैं। नया मूल्यांकन कॉन्फ़िगरेशन camelCase कुंजियां उपयोग करता है। अनुकूलन `--config` एक स्वतंत्र अनुकूलन API अनुरोध लेता है, **न कि** पुराना `eval.yaml` या नया `azure.eval.yaml`; पुन: उपयोग के लिए `--eval`/`--eval-config` का उपयोग करें। देखें [मूल्यांकन सेटअप](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) और [अनुकूलन माइग्रेशन](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration)।
+Agents beta.22 में पुराने evaluation कमांड की जगह `azd ai eval` का उपयोग किया गया `azure.ai.evaluations`से। नए evaluation कॉन्फ़िगरेशन में camelCase कुंजियाँ इस्तेमाल होती हैं। Optimization `--config` के लिए एक स्वतंत्र optimization API अनुरोध आवश्यक है, **न कि** पुराने `eval.yaml` या नए `azure.eval.yaml`; evaluations का दोबारा उपयोग करने के लिए इस्तेमाल करें `--eval`/`--eval-config` । देखें [evaluation सेटअप](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) और [optimization माइग्रेशन](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
 
-### MCP सर्वर (अल्फा)
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+runner का यह अंश पूरा वर्कफ़्लो नहीं है। समीक्षा किए गए evaluation कॉन्फ़िगरेशन और गैर-गोपनीय assets को commit करें, dataset को पहुँच दें/evaluator को/मॉडल तक पहुँच दें, और हर चरण के लिए एक environment इस्तेमाल करें। देखें [प्रमाणीकृत CI/CD उदाहरण](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
+### MCP सर्वर (Alpha)
 ```bash
 # Start the MCP server for your project
 azd mcp start
@@ -408,7 +443,7 @@ azd mcp start
 azd copilot consent list
 ```
 
-### इन्फ्रास्ट्रक्चर जेनरेशन
+### इन्फ्रास्ट्रक्चर जनरेशन
 ```bash
 # Generate IaC files from your project definition
 azd infra generate
@@ -419,9 +454,9 @@ azd infra --help
 
 ---
 
-## 🎯 त्वरित कार्यप्रवाह
+## 🎯 त्वरित वर्कफ़्लो
 
-### विकास कार्यप्रवाह
+### विकास वर्कफ़्लो
 ```bash
 # Start a new project in an explicit directory
 azd init --template todo-nodejs-mongo my-project
@@ -438,7 +473,7 @@ azd deploy
 azd monitor --live
 ```
 
-### बहु-पर्यावरण कार्यप्रवाह
+### बहु-पर्यावरण वर्कफ़्लो
 ```bash
 # Set up environments
 azd env new dev
@@ -458,7 +493,7 @@ azd env select production
 azd up
 ```
 
-### समस्या निवारण कार्यप्रवाह
+### समस्या-निवारण वर्कफ़्लो
 ```bash
 # Check deployment status
 azd show --debug
@@ -473,7 +508,7 @@ azd monitor --logs
 azd show --output json
 ```
 
-## 🔍 डिबगिंग कमांड्स
+## 🔍 डिबगिंग कमांड
 
 ### डिबग जानकारी
 ```bash
@@ -502,7 +537,7 @@ azd template show <template-name>
 azd template --help
 ```
 
-## 📁 फ़ाइल और निर्देशिका कमांड्स
+## 📁 फ़ाइल और डायरेक्टरी कमांड
 
 ### प्रोजेक्ट संरचना
 ```bash
@@ -517,7 +552,7 @@ cd /path/to/your/project
 echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 आउटपुट फॉर्मेटिंग
+## 🎨 आउटपुट फ़ॉर्मैटिंग
 
 ### JSON आउटपुट
 ```bash
@@ -531,7 +566,7 @@ azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### तालिका आउटपुट
+### टेबल आउटपुट
 ```bash
 # Human-readable environment table
 azd env list
@@ -540,9 +575,9 @@ azd env list
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 सामान्य कमांड संयोजन
+## 🔧 आम कमांड संयोजन
 
-### स्वास्थ्य जांच स्क्रिप्ट
+### स्वास्थ्य-जाँच स्क्रिप्ट
 ```bash
 #!/bin/bash
 # Quick health check
@@ -551,7 +586,7 @@ azd env get-values
 azd monitor --logs
 ```
 
-### तैनाती सत्यापन
+### डिप्लॉयमेंट की पुष्टि
 ```bash
 #!/bin/bash
 # Pre-deployment validation
@@ -560,7 +595,7 @@ azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
-### पर्यावरण तुलना
+### पर्यावरणों की तुलना
 ```bash
 #!/bin/bash
 # Compare environments
@@ -570,7 +605,7 @@ for env in dev staging production; do
 done
 ```
 
-### संसाधन सफाई स्क्रिप्ट
+### संसाधन सफ़ाई स्क्रिप्ट
 ```bash
 #!/bin/bash
 # Review environments, then explicitly select the one to remove
@@ -578,9 +613,9 @@ azd env list
 azd down --environment <environment-name>
 ```
 
-## 📝 पर्यावरण चर
+## 📝 पर्यावरण वेरिएबल
 
-### सामान्य पर्यावरण चर
+### आम पर्यावरण वेरिएबल
 ```bash
 # Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
@@ -596,7 +631,7 @@ export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
 
-## 🚨 आपातकालीन कमांड्स
+## 🚨 आपातकालीन कमांड
 
 ### त्वरित समाधान
 ```bash
@@ -613,7 +648,7 @@ azd deploy
 azd show --output json
 ```
 
-### पुनर्प्राप्ति कमांड्स
+### पुनर्प्राप्ति कमांड
 ```bash
 # Inspect before retrying; deletion/purge is not a routine recovery step
 azd show
@@ -626,9 +661,9 @@ azd provision
 azd deploy
 ```
 
-## 💡 प्रो टिप्स
+## 💡 उपयोगी सुझाव
 
-### तेज़ कार्यप्रवाह के लिए उपनाम
+### तेज़ वर्कफ़्लो के लिए aliases
 ```bash
 # Add to your .bashrc or .zshrc
 alias azdup='azd up'
@@ -637,7 +672,7 @@ alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### फ़ंक्शन शॉर्टकट्स
+### फ़ंक्शन शॉर्टकट
 ```bash
 # Quick environment switching
 azd-env() {
@@ -658,9 +693,9 @@ azd-status() {
 }
 ```
 
-## 📖 सहायता और दस्तावेज़ीकरण
+## 📖 सहायता और दस्तावेज़
 
-### सहायता प्राप्त करना
+### सहायता प्राप्त करें
 ```bash
 # General help
 azd --help
@@ -676,7 +711,7 @@ azd version
 azd version --output json
 ```
 
-### दस्तावेज़ीकरण लिंक
+### दस्तावेज़ के लिंक
 ```bash
 # Open documentation in browser
 azd docs
@@ -687,17 +722,17 @@ azd template show <template-name> --docs
 
 ---
 
-**संकेत**: इस चीट शीट को बुकमार्क करें और आवश्यक कमांड्स को जल्दी खोजने के लिए `Ctrl+F` का उपयोग करें!
+**सुझाव**: इस चीट शीट को बुकमार्क करें और इस्तेमाल करें `Ctrl+F` अपनी ज़रूरत के कमांड तुरंत ढूँढ़ने के लिए!
 
 ---
 
 **नेविगेशन**
-- **पिछला पाठ**: [प्रिफ़्लाइट चेक्स](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **पिछला पाठ**: [प्रीफ़्लाइट जाँच](../docs/chapter-06-pre-deployment/preflight-checks.md)
 - **अगला पाठ**: [शब्दावली](glossary.md)
 
 ---
 
-> **💡 अपने संपादक में Azure कमांड सहायता चाहते हैं?** 37 AI, Foundry, तैनाती, निदान, और अधिक कौशलों के साथ [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) को `npx skills add microsoft/github-copilot-for-azure` के साथ स्थापित करें।
+> **💡 क्या आप अपने एडिटर में Azure कमांड सहायता चाहते हैं?** इंस्टॉल करें [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure) के साथ `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, डिप्लॉयमेंट, डायग्नोस्टिक्स और अन्य विषयों के लिए 37 स्किल्स।
 
 ---
 

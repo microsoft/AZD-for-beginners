@@ -1,110 +1,111 @@
 # 7. Összefoglalás és következő lépések
 
-!!! tip "A LEGFŐBB TANULSÁGOK"
+> [!TIP]
+> **A LEGFONTOSABB TANULSÁGOK**
 
-    - [ ] Az AZD sablonok az AI alkalmazásfejlesztést napok helyett órákra gyorsítják fel
-    - [ ] A Felfedezés → Telepítés → Testreszabás módszertan struktúrált tanulási utat kínál
-    - [ ] A GitHub Copilot MCP szerverekkel természetes nyelvű keresést tesz lehetővé összetett kódbázisokban
-    - [ ] A Microsoft Foundry beépített megfigyelhetőséget, értékelést és biztonsági tesztelést biztosít
+    - [ ] AZD templates accelerate AI application development from days to hours
+    - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
+    - [ ] GitHub Copilot with MCP servers enables natural language exploration of complex codebases
+    - [ ] Microsoft Foundry provides built-in observability, evaluation, and security testing
 
 ---
 
 ## 1. Amit elértél
 
-Gratulálunk! Ebben a műhelymunkában sikeresen:
+Gratulálunk! Ezen a workshopon sikeresen:
 
 | Modul | Eredmény |
 |:---|:---|
-| **1. modul** | Megismerted az Azure Developer CLI-t és kiválasztottál egy AI sablont |
-| **2. modul** | Telepítettél és validáltál egy teljes AI ügynök megoldást |
-| **3. modul** | Szétszedted a sablont, hogy megértsd annak architektúráját |
-| **4. modul** | Felfedezted az `azure.yaml` konfigurációt és az életciklus műveleteket |
-| **5. modul** | Testreszabtad a sablont a saját esetedhez |
-| **6. modul** | Biztonságosan leszerelted az infrastruktúrát és kezelted az erőforrásokat |
+| **1. modul** | Megismerted az Azure Developer CLI-t, és kiválasztottál egy AI-sablont |
+| **2. modul** | Üzembe helyeztél és ellenőriztél egy teljes AI-ügynökmegoldást |
+| **3. modul** | Részekre bontottad a sablont, hogy megértsd az architektúráját |
+| **4. modul** | Megismerted a(z) `azure.yaml` konfigurációt és az életciklus-hookokat |
+| **5. modul** | A saját forgatókönyvedhez igazítottad a sablont |
+| **6. modul** | Biztonságosan lebontottad az infrastruktúrát és kezelted az erőforrásokat |
 
 ---
 
-## 2. Megszerzett kulcsfogalmak
+## 2. Elsajátított kulcsfogalmak
 
 ### Azure Developer CLI (azd)
-- `azd init` – Projektek inicializálása sablonokból
-- `azd up` – Egy parancsban történő előkészítés és telepítés
-- `azd env` – Környezeti változók kezelése
-- `azd down` – Erőforrások biztonságos eltávolítása
+- `azd init` - Projektek inicializálása sablonokból
+- `azd up` - Erőforrások létrehozása és üzembe helyezése egyetlen paranccsal
+- `azd env` - Környezeti változók kezelése
+- `azd down` - Erőforrások biztonságos eltávolítása
 
-### AZD sablon szerkezet
-- `azure.yaml` – Konfigurációs és telepítési műveletek
-- `infra/` – Bicep infrastruktúra-kód
-- `src/` – Alkalmazás forráskódja
-- `scripts/` – Automatizációs és beállító szkriptek
+### Az AZD-sablon felépítése
+- `azure.yaml` - Konfigurációs és üzembe helyezési hookok
+- `infra/` - Bicep-alapú infrastruktúra mint kód
+- `src/` - Alkalmazás forráskódja
+- `scripts/` - Automatizálási és beállítási szkriptek
 
-### Microsoft Foundry képességek
-- AI Agent Service az intelligens asszisztensekhez
-- Fájlkeresés és Azure AI Search a tudásbázis kezeléséhez
-- Beépített nyomkövetés, monitoring és értékelés
-- Red teaming az AI biztonsági validációhoz
+### A Microsoft Foundry képességei
+- AI Agent Service intelligens asszisztensek készítéséhez
+- File Search és Azure AI Search az ismeretek visszakereséséhez
+- Beépített nyomkövetés, monitorozás és kiértékelés
+- Red teaming az AI biztonságának ellenőrzéséhez
 
 ---
 
-## 3. Folytasd tanulási utadat
+## 3. Folytasd a tanulást
 
-### Ajánlott következő lépések
+### Javasolt következő lépések
 
-| Út | Erőforrás | Idő |
+| Útvonal | Erőforrás | Idő |
 |:---|:---|:---|
-| **Teljes kurzus** | [AZD kezdőknek tananyag](../../README.md) | 8-12 óra |
-| **Próbálj ki másik sablont** | [Microsoft Foundry sablonok](https://ai.azure.com/templates) | 1-2 óra |
-| **Mélyebb merülés** | [Azure Developer CLI dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Folyamatos |
-| **Közösség** | [Azure Discord](https://aka.ms/foundry/discord) | Csatlakozz ma! |
+| **A kurzus elvégzése** | [AZD kezdőknek tananyag](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Saját tempóban |
+| **Próbálj ki egy másik sablont** | [Microsoft Foundry-sablonok](https://ai.azure.com/templates) | 1–2 óra |
+| **Mélyebb betekintés** | [Azure Developer CLI-dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Folyamatos |
+| **Közösség** | [Azure Discord](https://aka.ms/foundry/discord) | Csatlakozz még ma! |
 
-### Ajánlott sablonok a folytatáshoz
+### Javasolt sablonok a folytatáshoz
 
-1. **[Kezdés AI csevegéssel](https://github.com/Azure-Samples/get-started-with-ai-chat)** – Alap chat az adataiddal
-2. **[Azure Search OpenAI demó](https://github.com/Azure-Samples/azure-search-openai-demo)** – Fejlett RAG minták
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** – Vállalati kereskedelmi forgatókönyvek
+1. **[Kezdj bele az AI-csevegésbe](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Egyszerű csevegés a saját adataiddal
+2. **[Azure Search OpenAI bemutató](https://github.com/Azure-Samples/azure-search-openai-demo)** - Fejlett RAG-minták
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Vállalati kiskereskedelmi forgatókönyvek
 
 ---
 
-## 4. Műhely kihívás
+## 4. Workshopfeladat
 
-Készen állsz tesztelni tudásod? Próbáld ki az alábbi kihívásokat:
+Készen állsz, hogy próbára tedd a tudásod? Próbáld ki ezeket a feladatokat:
 
-| Kihívás | Leírás | Nehézség |
+| Feladat | Leírás | Nehézség |
 |:---|:---|:---|
-| **1. Több ügynökös forgatókönyv** | Telepítsd és testreszabva egy más iparágra (pl. egészségügy, pénzügy) | ⭐⭐ |
-| **2. Egyedi tudásbázis** | Adj hozzá saját adatfájlokat és készíts egyedi keresőindexet | ⭐⭐⭐ |
-| **3. Éles üzembe helyezés** | Állíts be CI/CD-t GitHub Actions segítségével `azd pipeline config`-kal | ⭐⭐⭐⭐ |
+| **1. Többügynökös forgatókönyv** | Üzembe helyezés és testreszabás egy másik iparághoz (pl. egészségügy, pénzügy) | ⭐⭐ |
+| **2. Egyéni tudásbázis** | Add hozzá a saját adatfájljaidat, és hozz létre egy egyéni keresési indexet | ⭐⭐⭐ |
+| **3. Éles környezetbe történő üzembe helyezés** | Állítsd be a CI-t/és a CD-t GitHub Actions használatával `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Oszd meg visszajelzésed
+## 5. Oszd meg velünk a visszajelzésed
 
-Visszajelzésed segít nekünk a műhely fejlesztésében!
+A visszajelzésed segít nekünk továbbfejleszteni ezt a workshopot!
 
-- **GitHub Issues**: [Írj visszajelzést](https://github.com/microsoft/azd-for-beginners/issues) – címke: `Workshop`
-- **Discord**: Csatlakozz a [Microsoft Foundry Discordhoz](https://aka.ms/foundry/discord) – posztolj a `#get-help` csatornába
-- **Hozzájárulások**: Segíts fejleszteni a műhelyt pull requestekkel!
+- **GitHub-problémák**: [Visszajelzés közzététele](https://github.com/microsoft/azd-for-beginners/issues) - címkézd meg a következővel: `Workshop`
+- **Discord**: Csatlakozz [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - írj a következő csatornába: `#get-help`
+- **Közreműködés**: Segítsd a workshop fejlesztését pull requestek beküldésével!
 
 ---
 
 ## Köszönjük! 🎉
 
-Köszönjük, hogy elvégezted az AZD AI fejlesztőknek szóló műhelyt. Reméljük, tapasztalatod felvértez AI alkalmazások építéséhez és telepítéséhez az Azure-on.
+Köszönjük, hogy elvégezted az AZD AI-fejlesztőknek szóló workshopot. Reméljük, hogy ez az élmény felvértezett azokkal a készségekkel és önbizalommal, amelyekkel AI-alkalmazásokat készíthetsz és helyezhetsz üzembe az Azure-ban.
 
-**Építs tovább, tanulj tovább, és üdvözlünk az Azure AI fejlesztői közösségben!**
+**Építs tovább, tanulj tovább, és üdvözlünk az Azure AI-fejlesztők közösségében!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Kurzus kezdőlap** | [AZD kezdőknek](../../README.md) |
-| **📖 Dokumentáció** | [Azure Developer CLI dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI sablonok** | [Microsoft Foundry sablonok](https://ai.azure.com/templates) |
+| **📚 Kurzus kezdőlapja** | [AZD kezdőknek](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Dokumentáció** | [Azure Developer CLI-dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ AI-sablonok** | [Microsoft Foundry-sablonok](https://ai.azure.com/templates) |
 | **💬 Közösség** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Nyilatkozat**:
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Míg a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum a saját nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén professzionális emberi fordítást javaslunk. Nem vállalunk felelősséget az ebből eredő félreértésekért vagy helytelen értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

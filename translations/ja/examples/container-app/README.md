@@ -1,849 +1,134 @@
-# AZD を使ったコンテナ アプリのデプロイ例
+# AZD を使用した Container App デプロイの例
 
-このディレクトリには、Azure Developer CLI (AZD) を使用して Azure Container Apps にコンテナ化されたアプリケーションをデプロイするための包括的な例が含まれています。これらの例は実際のパターン、ベストプラクティス、および本番環境向けの設定を示します。
+このディレクトリには、ソースコード、Dockerfile、
+Bicep インフラストラクチャを含む 2 つの学習用サンプルがあり、 `azure.yaml`。どちらも本番環境向けに強化されていません。
 
-## 📚 目次
+## サンプルを選択
 
-- [概要](#overview)
-- [前提条件](#prerequisites)
-- [クイックスタートの例](#quick-start-examples)
-- [本番環境向けの例](#production-examples)
-- [高度なパターン](#advanced-patterns)
-- [ベストプラクティス](#best-practices)
+| サンプル | 実装内容 | 前提条件 |
+|---|---|---|
+| [シンプルな Flask API](../../../../examples/container-app/simple-flask-api) | 単一の Python CRUD API、インメモリ項目、ヘルスプローブ、HTTP スケーリング | CLI と HTTP の基本知識 |
+| [2 サービスのマイクロサービス](../../../../examples/container-app/microservices) | Node.js ゲートウェイ、内部専用の読み取り専用 Python 製品サービス、テレメトリとスケーリング | 先に単一サービスのサンプルを完了してください |
 
-## 概要
-
-Azure Container Apps は、インフラストラクチャを管理することなくマイクロサービスやコンテナ化されたアプリケーションを実行できるフルマネージドのサーバーレスコンテナプラットフォームです。AZD と組み合わせると、次の利点があります:
-
-- <strong>簡素化されたデプロイ</strong>: 単一コマンドでインフラ付きのコンテナをデプロイ
-- <strong>自動スケーリング</strong>: HTTP トラフィックやイベントに基づいてゼロからのスケールやスケールアウト
-- <strong>統合されたネットワーキング</strong>: 組み込みのサービスディスカバリとトラフィックスプリッティング
-- **マネージド ID**: Azure リソースへの安全な認証
-- <strong>コスト最適化</strong>: 使用したリソースに対してのみ課金
+セットアップと検証を含めて 30～60 分を見込んでください。Azure のプロビジョニングにかかる時間は異なります。
 
 ## 前提条件
 
-開始する前に、次を確認してください:
+- [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 検証コマンドで使用
+- これらのコンテナー イメージをビルドするため、Docker と実行中のデーモン
+- リソース作成権限と十分なリージョンクォータを持つ Azure サブスクリプション
+- シェルの例には Bash、または同等の PowerShell コマンド
 
 ```bash
-# AZD のインストールを確認
 azd version
-
-# Azure CLI のインストールを確認
 az version
-
-# Docker のインストールを確認 (カスタムイメージのビルド用)
-docker --version
-
-# AZD デプロイ用に認証を行う
+docker info
 azd auth login
-
-# オプション: az コマンドを直接実行する予定がある場合は Azure CLI にサインインしてください
 az login
 ```
 
-**必要な Azure リソース:**
-- 有効な Azure サブスクリプション
-- リソースグループ作成の権限
-- Container Apps 環境へのアクセス
+2 つのツールではログイン セッションが別々です。最新の安定版 azd を使用してください。レビュー時点での
+公開済みリリースは 1.37.2 です。以前に記載された最小バージョンは、
+互換性を保証するものではありません。
 
-## クイックスタートの例
+## クイック スタート
 
-### 1. シンプルな Web API (Python Flask)
-
-Azure Container Apps で基本的な REST API をデプロイします。
-
-**例: Python Flask API**
-
-```yaml
-# azure.yaml
-name: flask-api-demo
-metadata:
-  template: flask-api-demo@0.0.1-beta
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-```
-
-**デプロイ手順:**
+リポジトリのルートから実行します:
 
 ```bash
-# テンプレートから初期化
-azd init --template todo-python-mongo
-
-# インフラをプロビジョニングしてデプロイする
+cd examples/container-app/simple-flask-api
+azd env new flask-demo
 azd up
-
-# デプロイをテストする
-azd show
-curl $(azd show --output json | jq -r '.services.api.endpoint')/health
+API_URL=$(azd env get-value API_ENDPOINT)
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**主な機能:**
-- 0 から 10 レプリカへのオートスケーリング
-- ヘルスプローブとライヴネスチェック
-- 環境変数の注入
-- Application Insights との統合
+期待される結果: HTTP 200 と `"status": "healthy"`。サンプルの README に従って、項目の作成、
+読み取り、更新、削除を行い、ログを確認します。
 
-### 2. Node.js Express API
+```mermaid
+flowchart LR
+    Code[Source + Dockerfile] --> Build[azd builds and publishes image]
+    Bicep[Bicep infrastructure] --> Azure[Registry + Container Apps environment]
+    Build --> Deploy[Service Bicep deploys image, ingress and probes]
+    Azure --> Deploy
+    Deploy --> Verify[Test endpoint + inspect logs]
+```
 
-MongoDB 統合を伴う Node.js バックエンドをデプロイします。
+初回のプロビジョニングでは、ポート 80 で公開されている hello-world イメージを使用します。サービス固有の
+Bicep パラメーター ファイルを使用すると、 `azd deploy` これをビルド済みアプリケーション イメージに置き換え、
+正しいアプリ ポートと/プローブを指定できます (（Flask 製品では 8000、/ゲートウェイでは 8080）。).
+これらのファイルは、対応する `azure.yaml` `module` 設定とともに保持してください。
+
+## 構成: 何が何を変更するか
+
+`azure.yaml` ソース ディレクトリ、言語、ホスト、デプロイ モジュールを選択します。
+コンテナーの CPU/とメモリ、イングレス、プローブ、レプリカ数、スケール ルールは、
+次で定義します: **Bicep**, 任意の `resources`, `scale`または `regions` サービス プロパティではありません。
+
+`azd env set SOME_VALUE ...` 値をローカルに保存します。パラメーター、環境マッピング、またはフックが明示的に値を使用しない限り、デプロイ済みの
+リソースは変更されません。これらのサンプルでは、この
+値を使用しません。また、azd 環境値から `MAX_REPLICAS`, `SCALE_TO_ZERO_TIMEOUT`,
+`CONTAINER_APP_REPLICA_TYPE`やカスタムのカナリア設定を読み込みません。
+関連する Bicep を編集し、 `azd up` を実行して再プロビジョニングとデプロイを行います。
+
+アプリケーションのソースを `infra/`. `project` の下に置かないでください。Dockerfile と依存関係マニフェストを含むソース
+ディレクトリを指定する必要があります。
+
+## 監視とコスト
+
+- `azd monitor --logs` ポータルの画面を開きます。ターミナルのログ ストリームではありません。
+  実際のリソース名を指定して `az containerapp logs show --follow` を使用します。
+- シンプルな API は stdout ログを書き込み、Container Apps Log Analytics を通じて収集されます。/Log Analytics。
+  プロビジョニングされた Application Insights リソースは、自動的には計測されません。
+- マイクロサービスのゲートウェイでは Node.js Application Insights SDK を使用します。Python
+  サービスはアプリケーションのログ トレースをエクスポートします。Python のリクエスト全体の/依存関係トレース
+  は構成されていません。
+- ゼロへのスケーリングによりコンピューティング料金を削減できますが、レジストリとログ取り込みの/ストレージには
+  引き続き料金が発生する場合があります。マイクロサービスの既定値では、レプリカが実行状態に保たれます。
+  リージョンと使用量を
+  [Azure 料金計算ツール](https://azure.microsoft.com/pricing/calculator/).
+
+## で見積もってください。
+
+高度なパターン — 実装には含まれません
+
+- **永続データと認証:** インメモリ ストアを置き換え、
+  Microsoft Entra ID 認証と/認可を追加してから本番環境で使用します。
+- **ブルーグリーン/カナリア:** では Container Apps の複数リビジョン モード、リビジョン
+  ラベル、トラフィックの重み付け、ヘルス検証、ロールバック手順を使用します。
+  これらのサンプルには `deploymentStrategy: canary` azd の構成はありません。
+  こちらを参照してください: [リビジョン管理](https://learn.microsoft.com/azure/container-apps/revisions).
+- **マルチリージョン:** では、Bicep で個別の環境とアプリを作成し、
+  グローバル ルーティングとデータの一貫性を設計します。サービスの `regions` 一覧は azd の
+  デプロイ メカニズムではありません。
+- **キュー ワーカー:** では、ワーカーのソース、依存関係、キュー リソース、データ プレーンのロールを持つマネージド
+  ID、認証済みのスケール ルールを追加します。空の
+  パスをコピーしても、実行可能なプロジェクトには `src/worker` ならないので注意してください。
+- **Dapr:** では、コンポーネントをプロビジョニングし、サイドカーを構成し、対応する SDK をインストールして、
+  状態管理と/Pub/Sub のエラー処理を実装します。
+- **シークレット:** 可能な限りマネージド ID とロール割り当てを使用します。単に
+  Key Vault を作成しただけでは、アプリケーションにアクセス権が付与されたり、シークレットが読み込まれたりすることはありません。
+
+## クリーンアップ
+
+サンプルのディレクトリから実行します:
 
 ```bash
-# Node.js API テンプレートを初期化する
-azd init --template todo-nodejs-mongo
-
-# 環境変数を設定する
-azd env set DATABASE_NAME todosdb
-azd env set COLLECTION_NAME todos
-
-# デプロイする
-azd up
-
-# Azure Monitor を介してログを表示する
-azd monitor --logs
+azd down
 ```
 
-**インフラのハイライト:**
-```bicep
-// Bicep snippet from infra/main.bicep
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'api-${resourceToken}'
-  location: location
-  properties: {
-    managedEnvironmentId: containerEnv.id
-    configuration: {
-      ingress: {
-        external: true
-        targetPort: 3000
-        transport: 'auto'
-      }
-      secrets: [
-        {
-          name: 'mongodb-connection'
-          value: mongoConnection
-        }
-      ]
-    }
-    template: {
-      containers: [
-        {
-          name: 'api'
-          image: containerImage
-          env: [
-            {
-              name: 'DATABASE_URL'
-              secretRef: 'mongodb-connection'
-            }
-          ]
-        }
-      ]
-      scale: {
-        minReplicas: 0
-        maxReplicas: 10
-      }
-    }
-  }
-}
-```
-
-### 3. 静的フロントエンド + API バックエンド
-
-React フロントエンドと API バックエンドを備えたフルスタックアプリケーションをデプロイします。
-
-```bash
-# フルスタックテンプレートを初期化する
-azd init --template todo-csharp-sql-swa-func
-
-# 構成を確認する
-cat azure.yaml
-
-# 両方のサービスをデプロイする
-azd up
-
-# アプリケーションを開く
-azd show --output json | jq -r '.services.web.endpoint' | xargs start
-```
-
-## 構築事例
-
-### 事例1：マイクロサービスアーキテクチャ
-
-<strong>シナリオ</strong>: 複数のマイクロサービスを持つ E コマースアプリケーション
-
-**ディレクトリ構造:**
-```
-microservices-demo/
-├── azure.yaml
-├── infra/
-│   ├── main.bicep
-│   ├── app/
-│   │   ├── container-env.bicep
-│   │   ├── product-service.bicep
-│   │   ├── order-service.bicep
-│   │   └── payment-service.bicep
-│   └── core/
-│       ├── storage.bicep
-│       └── database.bicep
-└── src/
-    ├── product-service/
-    ├── order-service/
-    └── payment-service/
-```
-
-**azure.yaml の構成:**
-```yaml
-name: microservices-ecommerce
-services:
-  product-service:
-    project: ./src/product-service
-    language: python
-    host: containerapp
-    
-  order-service:
-    project: ./src/order-service
-    language: csharp
-    host: containerapp
-    
-  payment-service:
-    project: ./src/payment-service
-    language: nodejs
-    host: containerapp
-```
-
-**デプロイ:**
-```bash
-# プロジェクトを初期化する
-azd init
-
-# 本番環境を設定する
-azd env new production
-
-# 本番設定を構成する
-azd env set ENVIRONMENT production
-azd env set MIN_REPLICAS 2
-azd env set MAX_REPLICAS 50
-
-# すべてのサービスをデプロイする
-azd up
-
-# デプロイを監視する
-azd monitor --overview
-```
-
-### 例2：AIを活用したコンテナアプリ
-
-<strong>シナリオ</strong>: Microsoft Foundry Models と統合された AI チャットアプリケーション
-
-**ファイル: src/ai-chat/app.py**
-```python
-from flask import Flask, request, jsonify
-from azure.identity import DefaultAzureCredential
-from azure.keyvault.secrets import SecretClient
-import openai
-
-app = Flask(__name__)
-
-# 安全なアクセスのためにマネージド ID を使用する
-credential = DefaultAzureCredential()
-vault_url = "https://{vault-name}.vault.azure.net"
-client = SecretClient(vault_url=vault_url, credential=credential)
-
-@app.route('/api/chat', methods=['POST'])
-def chat():
-    user_message = request.json.get('message')
-    
-    # Key Vault から OpenAI キーを取得する
-    openai_key = client.get_secret("openai-api-key").value
-    openai.api_key = openai_key
-    
-    response = openai.ChatCompletion.create(
-        model="gpt-4.1",
-        messages=[{"role": "user", "content": user_message}]
-    )
-    
-    return jsonify({"response": response.choices[0].message.content})
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000)
-```
-
-**ファイル: azure.yaml**
-```yaml
-name: ai-chat-app
-services:
-  api:
-    project: ./src/ai-chat
-    language: python
-    host: containerapp
-```
-
-**ファイル: infra/main.bicep**
-```bicep
-param location string = resourceGroup().location
-param environmentName string
-
-var resourceToken = uniqueString(subscription().id, environmentName, location)
-
-// Container Apps Environment
-module containerEnv './app/container-env.bicep' = {
-  name: 'container-env-${resourceToken}'
-  params: {
-    location: location
-    environmentName: environmentName
-  }
-}
-
-// Key Vault for secrets
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
-  name: 'kv-${resourceToken}'
-  location: location
-  properties: {
-    sku: {
-      family: 'A'
-      name: 'standard'
-    }
-    tenantId: subscription().tenantId
-    enableRbacAuthorization: true
-  }
-}
-
-// Container App with Managed Identity
-module aiChatApp './app/container-app.bicep' = {
-  name: 'ai-chat-app-${resourceToken}'
-  params: {
-    location: location
-    environmentId: containerEnv.outputs.environmentId
-    containerImage: 'your-registry.azurecr.io/ai-chat:latest'
-    keyVaultName: keyVault.name
-  }
-}
-```
-
-**デプロイコマンド:**
-```bash
-# 環境を設定する
-azd init --template ai-chat-app
-azd env new dev
-
-# OpenAI を設定する
-azd env set AZURE_OPENAI_ENDPOINT "https://your-openai.openai.azure.com/"
-azd env set AZURE_OPENAI_DEPLOYMENT "gpt-4.1"
-
-# デプロイする
-azd up
-
-# APIをテストする
-curl -X POST $(azd show --output json | jq -r '.services.api.endpoint')/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message": "Hello, how are you?"}'
-```
-
-### 例3：キュー処理を行うバックグラウンドワーカー
-
-<strong>シナリオ</strong>: メッセージキューを使った注文処理システム
-
-**ディレクトリ構造:**
-```
-queue-worker/
-├── azure.yaml
-├── infra/
-│   ├── main.bicep
-│   ├── app/
-│   │   ├── api.bicep
-│   │   └── worker.bicep
-│   └── core/
-│       ├── storage-queue.bicep
-│       └── servicebus.bicep
-└── src/
-    ├── api/
-    └── worker/
-```
-
-**ファイル: src/worker/processor.py**
-```python
-import os
-from azure.storage.queue import QueueClient
-from azure.identity import DefaultAzureCredential
-
-def process_orders():
-    credential = DefaultAzureCredential()
-    queue_url = os.getenv('AZURE_QUEUE_URL')
-    
-    queue_client = QueueClient.from_queue_url(
-        queue_url=queue_url,
-        credential=credential
-    )
-    
-    while True:
-        messages = queue_client.receive_messages(max_messages=10)
-        for message in messages:
-            # 処理順序
-            print(f"Processing order: {message.content}")
-            
-            # 完了メッセージ
-            queue_client.delete_message(message)
-
-if __name__ == '__main__':
-    process_orders()
-```
-
-**ファイル: azure.yaml**
-```yaml
-name: order-processing
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-    
-  worker:
-    project: ./src/worker
-    language: python
-    host: containerapp
-```
-
-**デプロイ:**
-```bash
-# 初期化
-azd init
-
-# キュー構成でデプロイ
-azd up
-
-# キューの長さに応じてワーカーをスケールする
-az containerapp update \
-  --name worker \
-  --resource-group rg-order-processing \
-  --scale-rule-name queue-scaling \
-  --scale-rule-type azure-queue \
-  --scale-rule-metadata queueName=orders accountName=storageaccount
-```
-
-## 高度なパターン
-
-### パターン 1: ブルー/グリーンデプロイ
-
-```bash
-# トラフィックを割り当てずに新しいリビジョンを作成する
-azd deploy api --revision-suffix blue --no-traffic
-
-# 新しいリビジョンをテストする
-curl https://api--blue.nicegrass-12345.eastus.azurecontainerapps.io/health
-
-# トラフィックを分割する（青に20%、現行に80%）
-az containerapp ingress traffic set \
-  --name api \
-  --resource-group rg-myapp \
-  --revision-weight latest=80 blue=20
-
-# 青へ完全に切り替える
-az containerapp ingress traffic set \
-  --name api \
-  --resource-group rg-myapp \
-  --revision-weight blue=100
-```
-
-### パターン 2: AZD を使ったカナリアデプロイ
-
-**ファイル: .azure/dev/config.json**
-```json
-{
-  "deploymentStrategy": "canary",
-  "canary": {
-    "initialTrafficPercentage": 10,
-    "incrementPercentage": 10,
-    "intervalMinutes": 5
-  }
-}
-```
-
-**デプロイスクリプト:**
-```bash
-#!/bin/bash
-# deploy-canary.sh
-
-# トラフィックの10%で新しいリビジョンをデプロイする
-azd deploy api --revision-mode multiple
-
-# メトリクスを監視する
-azd monitor --service api --duration 5m
-
-# トラフィックを徐々に増やす
-for i in {20..100..10}; do
-  echo "Increasing traffic to $i%"
-  az containerapp revision set-traffic \
-    --name api \
-    --resource-group rg-myapp \
-    --revision-weight latest=$i
-  
-  sleep 300  # 5分待つ
-done
-```
-
-### パターン 3: マルチリージョンデプロイ
-
-**ファイル: azure.yaml**
-```yaml
-name: global-app
-services:
-  api:
-    project: ./src/api
-    language: python
-    host: containerapp
-    regions:
-      - eastus
-      - westeurope
-      - southeastasia
-```
-
-**ファイル: infra/multi-region.bicep**
-```bicep
-param regions array = ['eastus', 'westeurope', 'southeastasia']
-
-module containerApps './app/container-app.bicep' = [for region in regions: {
-  name: 'app-${region}'
-  params: {
-    location: region
-    environmentName: environmentName
-  }
-}]
-
-// Traffic Manager for global load balancing
-resource trafficManager 'Microsoft.Network/trafficManagerProfiles@2022-04-01' = {
-  name: 'tm-global-app'
-  location: 'global'
-  properties: {
-    trafficRoutingMethod: 'Performance'
-    endpoints: [for i in range(0, length(regions)): {
-      name: 'endpoint-${regions[i]}'
-      type: 'Microsoft.Network/trafficManagerProfiles/externalEndpoints'
-      properties: {
-        target: containerApps[i].outputs.fqdn
-        endpointStatus: 'Enabled'
-      }
-    }]
-  }
-}
-```
-
-**デプロイ:**
-```bash
-# すべてのリージョンにデプロイする
-azd up
-
-# エンドポイントを検証する
-azd show --output json | jq '.services.api.endpoints'
-```
-
-### パターン 4: Dapr 統合
-
-**ファイル: infra/app/dapr-enabled.bicep**
-```bicep
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'dapr-app'
-  properties: {
-    configuration: {
-      dapr: {
-        enabled: true
-        appId: 'order-service'
-        appPort: 8000
-        appProtocol: 'http'
-      }
-    }
-    template: {
-      containers: [
-        {
-          name: 'app'
-          image: containerImage
-        }
-      ]
-    }
-  }
-}
-```
-
-**Dapr を使ったアプリケーションコード:**
-```python
-from flask import Flask
-from dapr.clients import DaprClient
-
-app = Flask(__name__)
-
-@app.route('/orders', methods=['POST'])
-def create_order():
-    with DaprClient() as client:
-        # 状態を保存
-        client.save_state(
-            store_name='statestore',
-            key='order-123',
-            value={'status': 'pending'}
-        )
-        
-        # イベントを発行
-        client.publish_event(
-            pubsub_name='pubsub',
-            topic_name='orders',
-            data={'orderId': '123'}
-        )
-    
-    return {'status': 'created'}
-```
-
-## ベストプラクティス
-
-### 1. リソースの整理
-
-```bash
-# 一貫した命名規則を使用する
-azd env set AZURE_ENV_NAME "myapp-prod"
-azd env set AZURE_LOCATION "eastus"
-
-# コスト追跡のためにリソースにタグを付ける
-azd env set AZURE_TAGS "Environment=Production,CostCenter=Engineering"
-```
-
-### 2. セキュリティのベストプラクティス
-
-```bicep
-// Always use managed identity
-resource containerApp 'Microsoft.App/containerApps@2023-05-01' = {
-  identity: {
-    type: 'SystemAssigned'
-  }
-}
-
-// Store secrets in Key Vault
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
-  properties: {
-    enableRbacAuthorization: true
-    networkAcls: {
-      defaultAction: 'Deny'
-      bypass: 'AzureServices'
-    }
-  }
-}
-
-// Use private endpoints
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
-  properties: {
-    subnet: {
-      id: subnetId
-    }
-    privateLinkServiceConnections: [
-      {
-        name: 'containerapp-connection'
-        properties: {
-          privateLinkServiceId: containerApp.id
-        }
-      }
-    ]
-  }
-}
-```
-
-### 3. パフォーマンス最適化
-
-```yaml
-# azure.yaml with performance settings
-services:
-  api:
-    project: ./src/api
-    host: containerapp
-    resources:
-      cpu: 1.0
-      memory: 2Gi
-    scale:
-      minReplicas: 2
-      maxReplicas: 20
-      rules:
-        - name: http-rule
-          http:
-            concurrent: 100
-```
-
-### 4. モニタリングと可観測性
-
-```bash
-# Application Insights を有効にする
-azd env set APPLICATIONINSIGHTS_CONNECTION_STRING "InstrumentationKey=..."
-
-# ログをリアルタイムで表示する
-azd monitor --logs
-# または Container Apps 用の Azure CLI を使用する:
-az containerapp logs show --name api --resource-group rg-myapp --follow
-
-# メトリクスを監視する
-azd monitor --live
-
-# アラートを作成する
-az monitor metrics alert create \
-  --name high-cpu-alert \
-  --resource-group rg-myapp \
-  --scopes $(azd show --output json | jq -r '.services.api.resourceId') \
-  --condition "avg CPU > 80" \
-  --description "Alert when CPU exceeds 80%"
-```
-
-### 5. コスト最適化
-
-```bash
-# 使用していないときはスケールをゼロにする
-az containerapp update \
-  --name api \
-  --resource-group rg-myapp \
-  --min-replicas 0
-
-# 開発環境ではスポットインスタンスを使用する
-azd env set CONTAINER_APP_REPLICA_TYPE "Spot"
-
-# 予算アラートを設定する
-az consumption budget create \
-  --budget-name myapp-budget \
-  --amount 100 \
-  --time-grain Monthly \
-  --threshold 80
-```
-
-### 6. CI/CD 統合
-
-**GitHub Actions の例:**
-```yaml
-name: Deploy to Azure Container Apps
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup AZD
-        uses: Azure/setup-azd@v1
-      
-      - name: Login to Azure
-        run: |
-          azd auth login --client-id ${{ secrets.AZURE_CLIENT_ID }} \
-            --client-secret ${{ secrets.AZURE_CLIENT_SECRET }} \
-            --tenant-id ${{ secrets.AZURE_TENANT_ID }}
-      
-      - name: Deploy
-        run: azd up --no-prompt
-        env:
-          AZURE_ENV_NAME: ${{ secrets.AZURE_ENV_NAME }}
-          AZURE_LOCATION: ${{ secrets.AZURE_LOCATION }}
-```
-
-## 共通コマンドリファレンス
-
-```bash
-# 新しいコンテナ アプリ プロジェクトを初期化する
-azd init --template <template-name>
-
-# インフラとアプリケーションをデプロイする
-azd up
-
-# アプリケーションコードのみをデプロイする（インフラはスキップ）
-azd deploy
-
-# インフラのみをプロビジョニングする
-azd provision
-
-# デプロイ済みリソースを表示する
-azd show
-
-# azd monitor または Azure CLI を使ってログをストリーミングする
-azd monitor --logs
-# az containerapp logs show --name <service-name> --resource-group <rg-name> --follow
-
-# アプリケーションを監視する
-azd monitor --overview
-
-# リソースをクリーンアップする
-azd down --force --purge
-```
-
-## トラブルシューティング
-
-### 問題: コンテナが起動しない
-
-```bash
-# Azure CLIでログを確認する
-az containerapp logs show --name api --resource-group rg-myapp --tail 100
-
-# コンテナのイベントを表示する
-az containerapp revision show \
-  --name api \
-  --resource-group rg-myapp \
-  --revision latest
-
-# ローカルでテストする
-docker build -t api:local ./src/api
-docker run -p 8000:8000 api:local
-```
-
-### 問題: コンテナアプリのエンドポイントにアクセスできない
-
-```bash
-# Ingress の構成を確認する
-az containerapp show \
-  --name api \
-  --resource-group rg-myapp \
-  --query properties.configuration.ingress
-
-# 内部イングレスが有効かどうかを確認する
-az containerapp ingress update \
-  --name api \
-  --resource-group rg-myapp \
-  --external true
-```
-
-### 問題: パフォーマンスの問題
-
-```bash
-# リソースの使用状況を確認する
-az monitor metrics list \
-  --resource $(azd show --output json | jq -r '.services.api.resourceId') \
-  --metric "CPUPercentage,MemoryPercentage"
-
-# リソースをスケールアップする
-az containerapp update \
-  --name api \
-  --resource-group rg-myapp \
-  --cpu 2.0 \
-  --memory 4Gi
-```
-
-## 追加のリソースと例
-- [マイクロサービスの例](./microservices/README.md)
-- [シンプル Flash API の例](./simple-flask-api/README.md)
-- [Azure Container Apps ドキュメント](https://learn.microsoft.com/azure/container-apps/)
-- [AZD テンプレート ギャラリー](https://azure.github.io/awesome-azd/)
-- [Container Apps サンプル](https://github.com/Azure-Samples/container-apps-samples)
-- [Bicep テンプレート](https://learn.microsoft.com/azure/azure-resource-manager/bicep/)
-
-## 貢献方法
-
-新しいコンテナアプリの例を追加するには:
-
-1. 新しいサブディレクトリを作成して例を追加する
-2. 完全な `azure.yaml`、`infra/`、および `src/` ファイルを含める
-3. デプロイ手順を記載した包括的な README を追加する
-4. `azd up` でデプロイをテストする
-5. プルリクエストを送信する
-
----
-
-**お困りですか？** サポートや質問のために [Microsoft Foundry Discord](https://discord.gg/microsoft-azure) コミュニティに参加してください。
+削除の確認メッセージを確認し、専用のリソース グループが削除されることを確かめてください。
+追加の設計とテストを行わずに、これらのサンプルを本番環境のベースラインとして使用しないでください。
+
+[サンプル一覧](../README.md) · [コースのホーム](../../README.md) ·
+[Container Apps のドキュメント](https://learn.microsoft.com/azure/container-apps/) ·
+[問題を報告する](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-この文書は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性には努めていますが、自動翻訳には誤りや不正確な箇所が含まれる場合があることにご留意ください。原文（原言語）を正式な情報源と見なすべきです。重要な情報については、専門の人による翻訳をお勧めします。本翻訳の利用に起因する誤解や誤訳について、当方は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,7 +2,8 @@
 
 > Zdrojové vedenie bolo skontrolované voči AZD 1.37.2 a aktuálnemu príkladu 4. novembra 2026. Snímky obrazovky sú ilustračné; navigácia v portáli, prednastavenia šablóny a dostupnosť služieb sa môžu zmeniť. Táto kontrola nevykonala živé nasadenie Azure.
 
-!!! tip "NA KONCI TOHTO MODULU BUDETE SCHOPNÍ"
+> [!TIP]
+> **Na konci tohto modulu budete vedieť:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

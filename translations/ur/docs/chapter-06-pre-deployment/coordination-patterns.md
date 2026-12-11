@@ -1,111 +1,113 @@
-# ملٹی ایجنٹ کوآرڈینیشن پیٹرنز
+# ملٹی ایجنٹ کوآرڈینیشن کے طریقے
 
-⏱️ **متوقع وقت**: 60-75 منٹ | 💰 **متوقع لاگت**: تقریباً $100-300/ماہ | ⭐ **پیچیدگی**: اعلیٰ
+⏱️ **متوقع وقت**: مطالعے کے لیے 60–75 منٹ؛ نفاذ کے لیے کئی گھنٹے | 💰 **متوقع لاگت**: ورک لوڈ پر منحصر | ⭐ **پیچیدگی**: اعلیٰ
 
 **📚 سیکھنے کا راستہ:**
-- ← پچھلا: [کیپیسٹی پلاننگ](capacity-planning.md) - وسائل کی پیمائش اور توسیعی حکمت عملیاں
-- 🎯 **آپ یہاں ہیں**: ملٹی ایجنٹ کوآرڈینیشن پیٹرنز (اورکسٹریشن، ارتباط، ریاست کا انتظام)
-- → اگلا: [SKU سلیکشن](sku-selection.md) - مناسب Azure خدمات کا انتخاب
-- 🏠 [کورس ہوم](../../README.md)
+- ← پچھلا: [صلاحیت کی منصوبہ بندی](capacity-planning.md) - وسائل کے حجم کے تعین اور اسکیلنگ کی حکمتِ عملیاں
+- 🎯 **آپ یہاں ہیں**: ملٹی ایجنٹ کوآرڈینیشن کے طریقے (آرکیسٹریشن، مواصلات، اسٹیٹ مینجمنٹ)
+- → اگلا: [SKU کا انتخاب](sku-selection.md) - درست Azure سروسز کا انتخاب
+- 🏠 [کورس کا مرکزی صفحہ](../../README.md)
 
 ---
 
 ## آپ کیا سیکھیں گے
 
-اس سبق کو مکمل کرنے سے آپ:
-- **ملٹی ایجنٹ آرکیٹیکچر** پیٹرنز کو سمجھیں گے اور کب استعمال کرنا ہے
-- **اورکسٹریشن پیٹرنز** نافذ کریں گے (مرکزی، غیر مرکزی، درجہ بندی شدہ)
-- **ایجنٹ رابطہ کاری** حکمت عملیاں ڈیزائن کریں گے (ہم وقت، غیر ہم وقت، واقعہ پر مبنی)
-- تقسیم شدہ ایجنٹس کے درمیان **مشترکہ ریاست** کا انتظام کریں گے
-- AZD کے ساتھ Azure پر **ملٹی ایجنٹ سسٹمز** ڈیپلائے کریں گے
-- حقیقی دنیا کے AI مناظر کے لیے **کوآرڈینیشن پیٹرنز** لاگو کریں گے
-- تقسیم شدہ ایجنٹ سسٹمز کی مانیٹرنگ اور ڈیبگ کریں گے
+یہ سبق مکمل کرنے کے بعد، آپ یہ کر سکیں گے:
+- سمجھنا **ملٹی ایجنٹ آرکیٹیکچر** کے طریقے اور یہ کہ انہیں کب استعمال کرنا ہے
+- نافذ کرنا **آرکیسٹریشن کے طریقے** (مرکزی، غیر مرکزی، درجہ وار)
+- ڈیزائن کرنا **ایجنٹ مواصلات** کی حکمتِ عملیاں (ہم وقت، غیر ہم وقت، ایونٹ سے چلنے والے)
+- منظم کرنا **مشترکہ اسٹیٹ** تقسیم شدہ ایجنٹس کے درمیان
+- تعینات کرنا **ملٹی ایجنٹ سسٹمز** AZD کے ساتھ Azure پر
+- استعمال کرنا **کوآرڈینیشن کے طریقے** حقیقی دنیا کے AI منظرناموں کے لیے
+- تقسیم شدہ ایجنٹ سسٹمز کی نگرانی اور ڈیبگنگ کرنا
 
-## کیوں ملٹی ایجنٹ کوآرڈینیشن اہم ہے
+## ملٹی ایجنٹ کوآرڈینیشن کیوں اہم ہے
 
-### ارتقا: واحد ایجنٹ سے ملٹی ایجنٹ تک
+### ارتقا: سنگل ایجنٹ سے ملٹی ایجنٹ تک
 
-**واحد ایجنٹ (سادہ):**
+**سنگل ایجنٹ (سادہ):**
 ```
 User → Agent → Response
 ```
 - ✅ سمجھنے اور نافذ کرنے میں آسان
 - ✅ سادہ کاموں کے لیے تیز
-- ❌ واحد ماڈل کی صلاحیتوں سے محدود
-- ❌ پیچیدہ کاموں کو متوازی نہیں کر سکتا
+- ❌ ایک ہی ماڈل کی صلاحیتوں تک محدود
+- ❌ پیچیدہ کاموں کو متوازی طور پر انجام نہیں دے سکتا
 - ❌ تخصص نہیں
 
 **ملٹی ایجنٹ سسٹم (اعلیٰ):**
 ```mermaid
 graph TD
-    Orchestrator[آرکیسٹریٹر] --> Agent1[ایجنٹ1<br/>منصوبہ]
-    Orchestrator --> Agent2[ایجنٹ2<br/>کوڈ]
-    Orchestrator --> Agent3[ایجنٹ3<br/>جائزہ]
-```- ✅ مخصوص کاموں کے لیے تخصیص یافتہ ایجنٹس
+    Orchestrator[Orchestrator] --> Agent1[Agent1<br/>Plan]
+    Orchestrator --> Agent2[Agent2<br/>Code]
+    Orchestrator --> Agent3[Agent3<br/>Review]
+```
+- ✅ مخصوص کاموں کے لیے تخصص یافتہ ایجنٹس
 - ✅ رفتار کے لیے متوازی عمل درآمد
-- ✅ ماڈیولر اور قابل انتظام
-- ✅ پیچیدہ ورک فلو میں بہتر
-- ⚠️ کوآرڈینیشن منطق کی ضرورت
+- ✅ ماڈیولر اور برقرار رکھنے میں آسان
+- ✅ پیچیدہ ورک فلو کے لیے زیادہ مؤثر
+- ⚠️ کوآرڈینیشن کی منطق درکار ہے
 
-**مثال**: واحد ایجنٹ ایسا ہے جیسے ایک شخص تمام کام کر رہا ہو۔ ملٹی ایجنٹ ایک ٹیم کی طرح ہے جہاں ہر رکن کی مخصوص مہارتیں ہوتی ہیں (محقق، کوڈر، جائزہ نگار، مصنف) جو مل کر کام کرتے ہیں۔
+**مثال**: سنگل ایجنٹ ایسا ہے جیسے ایک شخص سارے کام کرے۔ ملٹی ایجنٹ ایسے لوگوں کی ٹیم ہے جس کا ہر رکن مخصوص مہارتیں رکھتا ہے (محقق، کوڈر، جائزہ لینے والا، مصنف) مل کر کام کرتے ہوئے۔
 
 ---
 
-## بنیادی کوآرڈینیشن پیٹرنز
+## کوآرڈینیشن کے بنیادی طریقے
 
-### پیٹرن 1: متواتر کوآرڈینیشن (ذمہ داری کی زنجیر)
+### طریقہ 1: سلسلہ وار کوآرڈینیشن (ذمہ داری کا سلسلہ)
 
-**کب استعمال کریں**: کام مخصوص ترتیب میں مکمل ہونے چاہئیں، ہر ایجنٹ پچھلے نتیجے پر کام کرتا ہے۔
+**کب استعمال کریں**: جب کام مخصوص ترتیب سے مکمل ہونے چاہییں اور ہر ایجنٹ پچھلے نتیجے کی بنیاد پر کام کرے۔
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Orchestrator
-    participant Agent1 as تحقیقی ایجنٹ
-    participant Agent2 as لکھاری ایجنٹ
-    participant Agent3 as ایڈیٹر ایجنٹ
+    participant Agent1 as Research Agent
+    participant Agent2 as Writer Agent
+    participant Agent3 as Editor Agent
     
-    User->>Orchestrator: "مصنوعی ذہانت کے بارے میں مضمون لکھیں"
-    Orchestrator->>Agent1: موضوع کی تحقیق کریں
-    Agent1-->>Orchestrator: تحقیق کے نتائج
-    Orchestrator->>Agent2: مسودہ لکھیں (تحقیق کے استعمال سے)
-    Agent2-->>Orchestrator: مسودہ مضمون
-    Orchestrator->>Agent3: ترمیم کریں اور بہتر بنائیں
-    Agent3-->>Orchestrator: آخری مضمون
-    Orchestrator-->>User: صاف کردہ مضمون
+    User->>Orchestrator: "Write article about AI"
+    Orchestrator->>Agent1: Research topic
+    Agent1-->>Orchestrator: Research results
+    Orchestrator->>Agent2: Write draft (using research)
+    Agent2-->>Orchestrator: Draft article
+    Orchestrator->>Agent3: Edit and improve
+    Agent3-->>Orchestrator: Final article
+    Orchestrator-->>User: Polished article
     
-    Note over User,Agent3: تسلسل: ہر قدم پچھلے کے انتظار میں ہے
+    Note over User,Agent3: Sequential: Each step waits for previous
 ```
+
 **فوائد:**
-- ✅ واضح ڈیٹا فلو
-- ✅ آسانی سے ڈیبگ کیا جا سکتا ہے
-- ✅ قابل پیش گوئی عمل درآمد کی ترتیب
+- ✅ ڈیٹا کا واضح بہاؤ
+- ✅ ڈیبگ کرنا آسان
+- ✅ عمل درآمد کی ترتیب قابلِ پیش گوئی
 
 **حدود:**
-- ❌ سست (کوئی متوازی عمل درآمد نہیں)
-- ❌ ایک ناکامی پوری زنجیر کو بلاک کر دیتی ہے
-- ❌ باہم انحصار والے کاموں کو سنبھال نہیں سکتا
+- ❌ زیادہ سست (متوازی عمل نہیں)
+- ❌ ایک ناکامی پورے سلسلے کو روک دیتی ہے
+- ❌ باہم منحصر کام سنبھال نہیں سکتا
 
-**مثال استعمال:**
-- مواد کی تیاری کا سلسلہ (تحقیق → لکھنا → تدوین → اشاعت)
-- کوڈ تخلیق (منصوبہ → نفاذ → جانچ → تعیناتی)
-- رپورٹ کی تیاری (ڈیٹا جمع کرنا → تجزیہ → بصری نمائندگی → خلاصہ)
+**مثالی استعمالات:**
+- مواد تخلیق کرنے کی پائپ لائن (تحقیق → تحریر → تدوین → اشاعت)
+- کوڈ کی تیاری (منصوبہ بندی → نفاذ → جانچ → تعیناتی)
+- رپورٹ کی تیاری (ڈیٹا جمع کرنا → تجزیہ → بصری شکل دینا → خلاصہ)
 
 ---
 
-### پیٹرن 2: متوازی کوآرڈینیشن (فین آؤٹ/فین اِن)
+### طریقہ 2: متوازی کوآرڈینیشن (متعدد شاخوں میں تقسیم/نتائج کو یکجا کرنا)
 
-**کب استعمال کریں**: آزاد کام بیک وقت چل سکتے ہیں، نتائج آخر میں جوڑے جاتے ہیں۔
+**کب استعمال کریں**: جب آزادانہ کام بیک وقت چل سکیں اور آخر میں نتائج یکجا کیے جائیں۔
 
 ```mermaid
 graph TB
-    User[صارف کی درخواست]
-    Orchestrator[آرکیسٹریٹر]
-    Agent1[تجزیہ ایجنٹ]
-    Agent2[تحقیقی ایجنٹ]
-    Agent3[ڈیٹا ایجنٹ]
-    Aggregator[نتائج کا تجمیع کنندہ]
-    Response[مجموعی جواب]
+    User[User Request]
+    Orchestrator[Orchestrator]
+    Agent1[Analysis Agent]
+    Agent2[Research Agent]
+    Agent3[Data Agent]
+    Aggregator[Result Aggregator]
+    Response[Combined Response]
     
     User --> Orchestrator
     Orchestrator --> Agent1
@@ -119,36 +121,37 @@ graph TB
     style Orchestrator fill:#2196F3,stroke:#1976D2,stroke-width:3px,color:#fff
     style Aggregator fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
+
 **فوائد:**
 - ✅ تیز (متوازی عمل درآمد)
-- ✅ نقص برداشت (جزوی نتائج قابل قبول)
-- ✅ افقی اسکیلنگ
+- ✅ خرابی برداشت کرنے والا (جزوی نتائج قابلِ قبول)
+- ✅ افقی طور پر اسکیل ہوتا ہے
 
 **حدود:**
-- ⚠️ نتائج غیر ترتیب کے آ سکتے ہیں
-- ⚠️ اجتماع کی منطق کی ضرورت
-- ⚠️ پیچیدہ ریاست کا انتظام
+- ⚠️ نتائج ترتیب سے ہٹ کر موصول ہو سکتے ہیں
+- ⚠️ نتائج یکجا کرنے کی منطق درکار ہے
+- ⚠️ اسٹیٹ مینجمنٹ پیچیدہ ہے
 
-**مثال استعمال:**
-- کثیر ذرائع سے ڈیٹا جمع کرنا (APIs + ڈیٹا بیس + ویب اسکریپنگ)
-- مقابلتی تجزیہ (متعدد ماڈلز حل تیار کرتے ہیں، بہترین منتخب کیا جاتا ہے)
-- ترجمہ خدمات (متعدد زبانوں میں بیک وقت ترجمہ)
+**مثالی استعمالات:**
+- متعدد ذرائع سے ڈیٹا جمع کرنا (APIs + ڈیٹا بیسز + ویب اسکریپنگ)
+- مسابقتی تجزیہ (متعدد ماڈلز حل تیار کرتے ہیں، پھر بہترین حل منتخب کیا جاتا ہے)
+- ترجمے کی خدمات (متعدد زبانوں میں بیک وقت ترجمہ)
 
 ---
 
-### پیٹرن 3: درجہ بندی شدہ کوآرڈینیشن (مینجر-ورکر)
+### طریقہ 3: درجہ وار کوآرڈینیشن (منیجر-ورکر)
 
-**کب استعمال کریں**: پیچیدہ ورک فلو جس میں ذیلی کام ہوں، تفویض کی ضرورت ہو۔
+**کب استعمال کریں**: ذیلی کاموں والے پیچیدہ ورک فلو، جن میں تفویض ضروری ہو۔
 
 ```mermaid
 graph TB
-    Master[ماسٹر آرکیسٹریٹر]
-    Manager1[ریسرچ مینیجر]
-    Manager2[مواد مینیجر]
-    W1[ویب اسکریپر]
-    W2[پیپر انالائزر]
-    W3[مصنف]
-    W4[ایڈیٹر]
+    Master[Master Orchestrator]
+    Manager1[Research Manager]
+    Manager2[Content Manager]
+    W1[Web Scraper]
+    W2[Paper Analyzer]
+    W3[Writer]
+    W4[Editor]
     
     Master --> Manager1
     Master --> Manager2
@@ -161,75 +164,77 @@ graph TB
     style Manager1 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
     style Manager2 fill:#2196F3,stroke:#1976D2,stroke-width:2px,color:#fff
 ```
+
 **فوائد:**
-- ✅ پیچیدہ ورک فلو کو سنبھالتا ہے
-- ✅ ماڈیولر اور قابل انتظام
-- ✅ واضح ذمہ داری کی حد بندی
+- ✅ پیچیدہ ورک فلو سنبھالتا ہے
+- ✅ ماڈیولر اور برقرار رکھنے میں آسان
+- ✅ ذمہ داری کی واضح حدود
 
 **حدود:**
 - ⚠️ زیادہ پیچیدہ آرکیٹیکچر
-- ⚠️ زیادہ تاخیر (متعدد کوآرڈینیشن لیئرز)
-- ⚠️ ماہر اورکسٹریشن کی ضرورت
+- ⚠️ زیادہ تاخیر (کوآرڈینیشن کی متعدد پرتیں)
+- ⚠️ جدید آرکیسٹریشن درکار ہے
 
-**مثال استعمال:**
-- ادارہ جاتی دستاویزات کی پراسیسنگ (درجہ بندی → راستہ → عمل → محفوظ کرنا)
-- کثیر مرحلے کے ڈیٹا پائپ لائنز (جمع آوری → صفائی → تبدیلی → تجزیہ → رپورٹ)
-- پیچیدہ خودکار ورک فلو (منصوبہ بندی → وسائل کی تقسیم → عمل درآمد → نگرانی)
+**مثالی استعمالات:**
+- انٹرپرائز دستاویزات کی پراسیسنگ (درجہ بندی → راستہ مقرر کرنا → پراسیس کرنا → محفوظ کرنا)
+- کئی مراحل والی ڈیٹا پائپ لائنز (ڈیٹا داخل کرنا → صاف کرنا → تبدیل کرنا → تجزیہ کرنا → رپورٹ بنانا)
+- پیچیدہ خودکاری کے ورک فلو (منصوبہ بندی → وسائل کی تقسیم → عمل درآمد → نگرانی)
 
 ---
 
-### پیٹرن 4: واقعہ پر مبنی کوآرڈینیشن (پبلش-سبسکرائب)
+### طریقہ 4: ایونٹ سے چلنے والی کوآرڈینیشن (پبلش-سبسکرائب)
 
-**کب استعمال کریں**: ایجنٹس کو واقعات پر ردعمل دینا ہو، کم جوڑتوڑ درکار ہو۔
+**کب استعمال کریں**: جب ایجنٹس کو ایونٹس پر ردِعمل دینا ہو اور ڈھیلا اتصال مطلوب ہو۔
 
 ```mermaid
 sequenceDiagram
-    participant Agent1 as ڈیٹا جمع کرنے والا
-    participant EventBus as آزور سروس بس
-    participant Agent2 as تجزیہ کار
-    participant Agent3 as اطلاع دینے والا
-    participant Agent4 as آرکائیور
+    participant Agent1 as Data Collector
+    participant EventBus as Azure Service Bus
+    participant Agent2 as Analyzer
+    participant Agent3 as Notifier
+    participant Agent4 as Archiver
     
-    Agent1->>EventBus: شائع کریں "ڈیٹا موصول ہوا" ایونٹ
-    EventBus->>Agent2: سبسکرائب کریں: ڈیٹا کا تجزیہ کریں
-    EventBus->>Agent3: سبسکرائب کریں: اطلاع بھیجیں
-    EventBus->>Agent4: سبسکرائب کریں: ڈیٹا محفوظ کریں
+    Agent1->>EventBus: Publish "DataReceived" event
+    EventBus->>Agent2: Subscribe: Analyze data
+    EventBus->>Agent3: Subscribe: Send notification
+    EventBus->>Agent4: Subscribe: Archive data
     
-    Note over Agent1,Agent4: تمام سبسکرائبرز آزادانہ طور پر عمل کرتے ہیں
+    Note over Agent1,Agent4: All subscribers process independently
     
-    Agent2->>EventBus: شائع کریں "تجزیہ مکمل" ایونٹ
-    EventBus->>Agent3: سبسکرائب کریں: تجزیہ رپورٹ بھیجیں
+    Agent2->>EventBus: Publish "AnalysisComplete" event
+    EventBus->>Agent3: Subscribe: Send analysis report
 ```
+
 **فوائد:**
-- ✅ ایجنٹس کے درمیان کم جوڑتوڑ
-- ✅ نئے ایجنٹس کا آسان اضافہ (بس سبسکرائب کریں)
-- ✅ غیر ہم وقت پروسیسنگ
-- ✅ مضبوط (پیغام کی مستقل مزاجی)
+- ✅ ایجنٹس کے درمیان ڈھیلا اتصال
+- ✅ نئے ایجنٹس شامل کرنا آسان (صرف سبسکرائب کریں)
+- ✅ غیر ہم وقت پراسیسنگ
+- ✅ مضبوطی (پیغامات کی پائیدار ذخیرہ کاری)
 
 **حدود:**
-- ⚠️ بالآخر مستقل مزاجی
-- ⚠️ پیچیدہ ڈیبگنگ
-- ⚠️ پیغام کی ترتیب میں چیلنجز
+- ⚠️ حتمی ہم آہنگی
+- ⚠️ ڈیبگنگ پیچیدہ
+- ⚠️ پیغامات کی ترتیب کے مسائل
 
-**مثال استعمال:**
-- حقیقی وقت کی نگرانی سسٹمز (الرٹس، ڈیش بورڈز، لاگز)
-- کثیر چینل اطلاعات (ای میل، SMS، پوش، سلیک)
-- ڈیٹا پراسیسنگ پائپ لائنز (اکی ڈیٹا کے متعدد صارفین)
+**مثالی استعمالات:**
+- ریئل ٹائم نگرانی کے نظام (الرٹس، ڈیش بورڈز، لاگز)
+- متعدد چینلز پر اطلاعات (ای میل، SMS، پش، Slack)
+- ڈیٹا پراسیسنگ پائپ لائنز (ایک ہی ڈیٹا کے متعدد صارفین)
 
 ---
 
-### پیٹرن 5: اتفاق رائے پر مبنی کوآرڈینیشن (ووٹنگ/کوام)
+### طریقہ 5: اتفاقِ رائے پر مبنی کوآرڈینیشن (ووٹنگ/کوارم)
 
-**کب استعمال کریں**: آگے بڑھنے سے پہلے متعدد ایجنٹس کی رضامندی ضروری ہو۔
+**کب استعمال کریں**: آگے بڑھنے سے پہلے متعدد ایجنٹس کا اتفاقِ رائے درکار ہو۔
 
 ```mermaid
 graph TB
-    Input[ان پٹ کا کام]
-    Agent1[ایجنٹ 1: gpt-4.1]
-    Agent2[ایجنٹ 2: Claude]
-    Agent3[ایجنٹ 3: Gemini]
-    Voter[رضامند ووٹر]
-    Output[متفقہ نتیجہ]
+    Input[Input Task]
+    Agent1[Agent 1: gpt-4.1]
+    Agent2[Agent 2: Claude]
+    Agent3[Agent 3: Gemini]
+    Voter[Consensus Voter]
+    Output[Agreed Output]
     
     Input --> Agent1
     Input --> Agent2
@@ -241,18 +246,19 @@ graph TB
     
     style Voter fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
 ```
+
 **فوائد:**
-- ✅ زیادہ درستگی (متعدد آراء)
-- ✅ نقص برداشت (اقلیت کی ناکامیاں قابل قبول)
-- ✅ معیار کی ضمانت شامل
+- ✅ زیادہ درستگی (متعدد آرا)
+- ✅ خرابی برداشت کرنے والا (اقلیتی ناکامیاں قابلِ قبول)
+- ✅ کوالٹی کی یقین دہانی پہلے سے شامل
 
 **حدود:**
-- ❌ مہنگا (متعدد ماڈل کالز)
-- ❌ سست (تمام ایجنٹس کے انتظار میں)
-- ⚠️ تصادم حل کی ضرورت
+- ❌ مہنگا (ماڈل کی متعدد کالز)
+- ❌ زیادہ سست (تمام ایجنٹس کا انتظار)
+- ⚠️ تنازعات کا حل درکار
 
-**مثال استعمال:**
-- مواد کی نگرانی (متعدد ماڈلز جائزہ لیتے ہیں)
+**مثالی استعمالات:**
+- مواد کی نگرانی (متعدد ماڈلز مواد کا جائزہ لیتے ہیں)
 - کوڈ کا جائزہ (متعدد لینٹرز/تجزیہ کار)
 - طبی تشخیص (متعدد AI ماڈلز، ماہر کی توثیق)
 
@@ -264,19 +270,19 @@ graph TB
 
 ```mermaid
 graph TB
-    User[صارف / API کلائنٹ]
+    User[User/API Client]
     APIM[Azure API Management]
-    Orchestrator[آرکیسٹریٹر سروس<br/>کنٹینر ایپ]
-    ServiceBus[Azure Service Bus<br/>ایونٹ ہب]
+    Orchestrator[Orchestrator Service<br/>Container App]
+    ServiceBus[Azure Service Bus<br/>Queues / Topics]
     
-    Agent1[ریسرچ ایجنٹ<br/>کنٹینر ایپ]
-    Agent2[رائٹر ایجنٹ<br/>کنٹینر ایپ]
-    Agent3[تجزیہ کار ایجنٹ<br/>کنٹینر ایپ]
-    Agent4[جائزہ لینے والا ایجنٹ<br/>کنٹینر ایپ]
+    Agent1[Research Agent<br/>Container App]
+    Agent2[Writer Agent<br/>Container App]
+    Agent3[Analyst Agent<br/>Container App]
+    Agent4[Reviewer Agent<br/>Container App]
     
-    CosmosDB[(Cosmos DB<br/>مشترکہ حالت)]
-    Storage[Azure Storage<br/>آرٹیفیکٹس]
-    AppInsights[Application Insights<br/>مانیٹرنگ]
+    CosmosDB[(Cosmos DB<br/>Shared State)]
+    Storage[Azure Storage<br/>Artifacts]
+    AppInsights[Application Insights<br/>Monitoring]
     
     User --> APIM
     APIM --> Orchestrator
@@ -307,58 +313,67 @@ graph TB
     style ServiceBus fill:#9C27B0,stroke:#7B1FA2,stroke-width:3px,color:#fff
     style CosmosDB fill:#4CAF50,stroke:#388E3C,stroke-width:3px,color:#fff
 ```
-**اہم اجزاء:**
+
+**اہم اجزا:**
 
 | جزو | مقصد | Azure سروس |
 |-----------|---------|---------------|
-| **API گیٹ وے** | انٹری پوائنٹ، ریٹ لمٹنگ، تصدیق | API Management |
-| **اورکسٹریٹر** | ایجنٹ ورک فلو کوآرڈینیٹ کرتا ہے | Container Apps |
-| **پیغام قطار** | غیر ہم وقت ارتباط | Service Bus / Event Hubs |
-| **ایجنٹس** | مخصوص AI کارکن | Container Apps / Functions |
-| **ریاست اسٹور** | شیئرڈ ریاست، کام کی ٹریکنگ | Cosmos DB |
+| **API گیٹ وے** | داخلے کا مقام، شرح کی حد بندی، توثیق | API Management |
+| **آرکیسٹریٹر** | ایجنٹ ورک فلو کو مربوط کرتا ہے | Container Apps |
+| **پیغام کی قطار** | غیر ہم وقت مواصلات | Service Bus / Event Hubs |
+| **ایجنٹس** | تخصص یافتہ AI ورکرز | Container Apps / Functions |
+| **اسٹیٹ اسٹور** | مشترکہ اسٹیٹ، کاموں کی نگرانی | Cosmos DB |
 | **آرٹیفیکٹ اسٹوریج** | دستاویزات، نتائج، لاگز | Blob Storage |
-| **مانیٹرنگ** | تقسیم شدہ ٹریسنگ، لاگز | Application Insights |
+| **نگرانی** | تقسیم شدہ ٹریسنگ، لاگز | Application Insights |
+
+Service Bus کی قطاریں/ٹاپکس اور Event Hubs الگ الگ سروسز ہیں جن کے ترسیلی/اور استعمال کے ماڈلز مختلف ہیں؛ Event Hubs ذیل میں دیے گئے Service Bus ورکر کوڈ کا متبادل نہیں ہے۔ متوازی عمل، پائیدار پیغامات، اور ماڈلز کی ووٹنگ بذاتِ خود خرابی برداشت کرنے یا زیادہ درستگی کی ضمانت نہیں دیتے۔
 
 ---
 
-## پیشگی ضروریات
+## پیشگی تقاضے
 
-### ضروری آلات
+### درکار ٹولز
 
 ```bash
-# ایزور ڈویلپر CLI کی تصدیق کریں
+# Verify Azure Developer CLI
 azd version
-# ✅ متوقع: azd ورژن 1.0.0 یا اس سے زیادہ
+# Command reference baseline: azd 1.37.2
 
-# ایزور CLI کی تصدیق کریں
+# Verify Azure CLI
 az --version
-# ✅ متوقع: azure-cli ورژن 2.50.0 یا اس سے زیادہ
+# ✅ Expected: azure-cli 2.50.0 or higher
 
-# ڈوکر کی تصدیق کریں (مقامی ٹیسٹنگ کے لیے)
+# Verify Docker (for local testing)
 docker --version
-# ✅ متوقع: ڈوکر ورژن 20.10 یا اس سے زیادہ
+# ✅ Expected: Docker version 20.10 or higher
 ```
 
-### Azure کی ضروریات
+### Azure کے تقاضے
 
 - فعال Azure سبسکرپشن
-- بنانا کی اجازت:
+- یہ تخلیق کرنے کی اجازتیں:
   - Container Apps
-  - Service Bus namespaces
+  - Service Bus کے نام‌فضا
   - Cosmos DB اکاؤنٹس
   - اسٹوریج اکاؤنٹس
   - Application Insights
 
-### علمی ضروریات
+### مطلوبہ پیشگی معلومات
 
-آپ نے مکمل کیا ہونا چاہیے:
+آپ کو یہ مکمل کر لینے چاہییں:
 - [کنفیگریشن مینجمنٹ](../chapter-03-configuration/configuration.md)
-- [تصدیق اور سیکیورٹی](../chapter-03-configuration/authsecurity.md)
+- [توثیق اور سیکیورٹی](../chapter-03-configuration/authsecurity.md)
 - [مائیکروسروسز کی مثال](../../../../examples/microservices)
 
 ---
 
-## نفاذ کی رہنمائی
+## نفاذ کی رہنما کتاب
+
+> **ڈیزائن کے خاکے، قابلِ تعیناتی لیب نہیں:** پروجیکٹ ٹری اور `File:` ذیل کے لیبلز ان فائلوں کی وضاحت کرتے ہیں جو آپ کو اپنے پروجیکٹ میں بنانی ہیں؛ اس ریپوزٹری میں مکمل `multi-agent-system` ایپلیکیشن موجود نہیں۔ غائب اجزا میں main/پیرامیٹر ٹیمپلیٹس، Container Apps کا ماحول/رجسٹری، Dockerfiles اور انحصار کی لاک فائلیں، Cosmos ڈیٹابیس/کنٹینر سیٹ اپ، ماڈل تعیناتیاں، شناخت/رول کنفیگریشن، اسکیلنگ کے قواعد، اور متوازی ورکرز/قطاریں شامل ہیں۔ یہ توقع نہ کریں کہ `azd init` ان فائلوں کو تیار کر دے گا یا `azd up` یہ کوڈ کے ٹکڑے بغیر تبدیلی کے تعینات ہو جائیں گے۔ قابلِ عمل نقطۂ آغاز کے لیے، مکمل کریں [ملٹی ایجنٹ کی بنیادی باتیں](../chapter-05-multi-agent/multi-agent-basics.md).
+
+**رن ٹائم کے مفروضے:** Python 3.10+، `azure-servicebus`, `azure-cosmos`, `openai`, Flask، اور (نگرانی کے لیے) `azure-monitor-opentelemetry`؛ ہر سروس کی امیج میں Python کے import path پر رکھیں۔ Cosmos `shared` کنٹینر پہلے سے موجود ہونا چاہیے، جس کی پارٹیشن کلید `agent-state/tasks` ہو۔ کلید پر مبنی کنکشن ان خاکوں کو آسان بناتے ہیں، مگر یہ پروڈکشن کے لیے رہنمائی نہیں: محدود دائرۂ اختیار والے Service Bus کے ساتھ managed identities کو ترجیح دیں `/id`کلیدوں کو آؤٹ پٹس یا لاگز میں ظاہر نہ کریں۔/Cosmos/OpenAI کے ڈیٹا پلین رولز۔
+
+Service Bus پیغامات کی ترسیل **کم از کم ایک بار**. ہر کام کے لیے idempotency برقرار رکھیں **اور مرحلے کے لیے**, optimistic concurrency استعمال کریں (ETags) ریڈ/ترمیم/اسٹیٹ لکھنے کے لیے، اور طویل پراسیسنگ کے دوران پیغام کے لاکس کی تجدید کریں۔ ذیل کا سادہ اسٹیٹ مینیجر صرف سلسلہ وار عمل کے لیے ہے اور پروڈکشن کی ان ضمانتوں کو نافذ نہیں کرتا۔
 
 ### پروجیکٹ کی ساخت
 
@@ -392,11 +407,11 @@ multi-agent-system/
 
 ---
 
-## سبق 1: متواتر کوآرڈینیشن پیٹرن
+## سبق 1: سلسلہ وار کوآرڈینیشن کا طریقہ
 
-### نفاذ: مواد کی تخلیق کا سلسلہ
+### نفاذ: مواد تخلیق کرنے کی پائپ لائن
 
-آئیے ایک متواتر سلسلہ بنائیں: تحقیق → لکھنا → تدوین → اشاعت
+آئیے ایک سلسلہ وار پائپ لائن بناتے ہیں: تحقیق → تحریر → تدوین۔ اشاعت اس مثال کا حصہ نہیں۔
 
 ### 1. AZD کنفیگریشن
 
@@ -429,7 +444,7 @@ services:
     host: containerapp
 ```
 
-### 2. انفراسٹرکچر: کوآرڈینیشن کے لیے سروس بس
+### 2. انفراسٹرکچر: کوآرڈینیشن کے لیے Service Bus
 
 **فائل: `infra/core/servicebus.bicep`**
 
@@ -483,16 +498,17 @@ resource editorQueue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'
 }
 
 output namespace string = serviceBusNamespace.name
-output connectionString string = listKeys('${serviceBusNamespace.id}/AuthorizationRules/RootManageSharedAccessKey', serviceBusNamespace.apiVersion).primaryConnectionString
+// Do not output RootManageSharedAccessKey. Resolve scoped credentials
+// securely or use managed identity in the application and scale rules.
 ```
 
-### 3. مشترکہ ریاست کا مینیجر
+### 3. مشترکہ اسٹیٹ مینیجر
 
 **فائل: `src/shared/state_manager.py`**
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 class StateManager:
@@ -513,7 +529,7 @@ class StateManager:
             'type': task_type,
             'status': 'pending',
             'input': input_data,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'steps': []
         }
         self.container.create_item(task)
@@ -525,7 +541,7 @@ class StateManager:
         
         task['steps'].append({
             'name': step_name,
-            'completed_at': datetime.utcnow().isoformat(),
+            'completed_at': datetime.now(timezone.utc).isoformat(),
             'result': result
         })
         
@@ -537,7 +553,7 @@ class StateManager:
         task = self.container.read_item(task_id, partition_key=task_id)
         task['status'] = 'completed'
         task['result'] = final_result
-        task['completed_at'] = datetime.utcnow().isoformat()
+        task['completed_at'] = datetime.now(timezone.utc).isoformat()
         self.container.replace_item(task_id, task)
         return task
     
@@ -546,7 +562,7 @@ class StateManager:
         return self.container.read_item(task_id, partition_key=task_id)
 ```
 
-### 4. اورکسٹریٹر سروس
+### 4. آرکیسٹریٹر سروس
 
 **فائل: `src/orchestrator/app.py`**
 
@@ -561,7 +577,7 @@ from shared.state_manager import StateManager
 app = Flask(__name__)
 state_manager = StateManager()
 
-# سروس بس کنکشن
+# Service Bus connection
 servicebus_connection_str = os.environ['SERVICEBUS_CONNECTION_STRING']
 servicebus_client = ServiceBusClient.from_connection_string(servicebus_connection_str)
 
@@ -572,15 +588,15 @@ def health():
 @app.route('/create-content', methods=['POST'])
 def create_content():
     """
-    Sequential workflow: Research → Write → Edit → Publish
+    Sequential workflow: Research → Write → Edit (returns a draft; no publishing)
     """
-    data = request.json
+    data = request.get_json(silent=True) or {}
     topic = data.get('topic')
     
     if not topic:
         return jsonify({'error': 'Topic required'}), 400
     
-    # اسٹیٹ اسٹور میں ٹاسک بنائیں
+    # Create task in state store
     task_id = str(uuid.uuid4())
     task = state_manager.create_task(
         task_id=task_id,
@@ -588,13 +604,13 @@ def create_content():
         input_data={'topic': topic}
     )
     
-    # ریسرچ ایجنٹ کو پیغام بھیجیں (پہلا مرحلہ)
+    # Send message to research agent (first step)
     sender = servicebus_client.get_queue_sender('research-tasks')
     message = ServiceBusMessage(
         body=json.dumps({
             'task_id': task_id,
             'topic': topic,
-            'next_queue': 'writer-tasks'  # نتائج کہاں بھیجنے ہیں
+            'next_queue': 'writer-tasks'  # Where to send results
         }),
         content_type='application/json'
     )
@@ -606,7 +622,7 @@ def create_content():
         'task_id': task_id,
         'status': 'started',
         'workflow': 'sequential',
-        'steps': ['research', 'write', 'edit', 'publish'],
+        'steps': ['research', 'write', 'edit'],
         'message': 'Content creation pipeline initiated'
     }), 202
 
@@ -623,7 +639,7 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
 ```
 
-### 5. تحقیق کا ایجنٹ
+### 5. تحقیقی ایجنٹ
 
 **فائل: `src/agents/research/app.py`**
 
@@ -635,7 +651,7 @@ import os
 import time
 from shared.state_manager import StateManager
 
-# کلائنٹس کی ابتدا کریں
+# Initialize clients
 state_manager = StateManager()
 servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
@@ -643,7 +659,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -655,9 +671,9 @@ def process_research_task(message_data):
     
     print(f"🔬 Researching: {topic}")
     
-    # تحقیق کے لیے مائیکروسافٹ فاؤنڈری ماڈلز کو کال کریں
+    # Call Microsoft Foundry Models for research
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a research assistant. Provide comprehensive research on the given topic."},
             {"role": "user", "content": f"Research this topic thoroughly: {topic}"}
@@ -667,14 +683,14 @@ def process_research_task(message_data):
     
     research_results = response.choices[0].message.content
     
-    # حالت کو اپ ڈیٹ کریں
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='research',
         result={'research': research_results}
     )
     
-    # اگلے ایجنٹ (مصنف) کو بھیجیں
+    # Send to next agent (writer)
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -731,7 +747,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -744,9 +760,9 @@ def process_writing_task(message_data):
     
     print(f"✍️ Writing article: {topic}")
     
-    # مضمون لکھنے کے لیے مائیکروسافٹ فاؤنڈری ماڈلز کو کال کریں
+    # Call Microsoft Foundry Models to write article
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are a professional writer. Write engaging, well-structured articles."},
             {"role": "user", "content": f"Based on this research:\n\n{research}\n\nWrite a comprehensive article about: {topic}"}
@@ -756,14 +772,14 @@ def process_writing_task(message_data):
     
     article_draft = response.choices[0].message.content
     
-    # حالت کو اپ ڈیٹ کریں
+    # Update state
     state_manager.update_task_step(
         task_id=task_id,
         step_name='writing',
         result={'draft': article_draft}
     )
     
-    # مدیر کو بھیجیں
+    # Send to editor
     sender = servicebus_client.get_queue_sender(next_queue)
     message = ServiceBusMessage(
         body=json.dumps({
@@ -801,7 +817,7 @@ if __name__ == '__main__':
     main()
 ```
 
-### 7. ایڈیٹر ایجنٹ
+### 7. مدیر ایجنٹ
 
 **فائل: `src/agents/editor/app.py`**
 
@@ -819,7 +835,7 @@ servicebus_client = ServiceBusClient.from_connection_string(
 
 openai_client = AzureOpenAI(
     api_key=os.environ['AZURE_OPENAI_API_KEY'],
-    api_version="2024-02-01",
+    api_version="2024-10-21",
     azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT']
 )
 
@@ -831,9 +847,9 @@ def process_editing_task(message_data):
     
     print(f"📝 Editing article: {topic}")
     
-    # مائیکروسافٹ فاؤنڈری ماڈلز کو ترمیم کے لیے کال کریں
+    # Call Microsoft Foundry Models to edit
     response = openai_client.chat.completions.create(
-        model="gpt-4.1",
+        model=os.environ['AZURE_OPENAI_DEPLOYMENT'],
         messages=[
             {"role": "system", "content": "You are an expert editor. Improve grammar, clarity, and structure."},
             {"role": "user", "content": f"Edit and improve this article:\n\n{draft}"}
@@ -843,7 +859,7 @@ def process_editing_task(message_data):
     
     final_article = response.choices[0].message.content
     
-    # کام کو مکمل کے طور پر نشان زد کریں
+    # Mark task as complete
     state_manager.complete_task(
         task_id=task_id,
         final_result={
@@ -877,26 +893,27 @@ if __name__ == '__main__':
     main()
 ```
 
-### 8. ڈیپلائے اور ٹیسٹ کریں
+### 8. تعینات کریں اور جانچیں
+
+یہ کمانڈز لاگو ہوتی ہیں **صرف اس وقت جب آپ پروجیکٹ کی غائب فائلیں نافذ کر لیں**. Foundry ایجنٹ کی انٹرایکٹو ابتدا ایک الگ ورک فلو ہے؛ یہ Service Bus کا یہ ڈیزائن تیار نہیں کرتی۔
 
 ```bash
-# اختیار A: ٹیمپلیٹ کی بنیاد پر تعیناتی
-azd init
+# In your completed custom project
 azd up
 
-# اختیار B: ایجنٹ مینیفیسٹ تعیناتی (درکار توسیع)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Alternative in a SEPARATE empty folder (GA bundle workflow requires azd >= 1.37.0)
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> تمام `azd ai` فلیگز اور اختیارات کے لیے [AZD AI CLI کمانڈز](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) دیکھیں۔
+> دیکھیں [AZD AI CLI کمانڈز](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) تمام `azd ai` فلیگز اور اختیارات کے لیے۔
 
 ```bash
-# آرکیسٹریٹر کا یو آر ایل حاصل کریں
+# Get orchestrator URL
 ORCHESTRATOR_URL=$(azd env get-values | grep ORCHESTRATOR_URL | cut -d '=' -f2 | tr -d '"')
 
-# مواد تخلیق کریں
+# Create content
 curl -X POST $ORCHESTRATOR_URL/create-content \
   -H "Content-Type: application/json" \
   -d '{"topic": "The Future of AI in Healthcare"}'
@@ -908,18 +925,18 @@ curl -X POST $ORCHESTRATOR_URL/create-content \
   "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "status": "started",
   "workflow": "sequential",
-  "steps": ["research", "write", "edit", "publish"],
+  "steps": ["research", "write", "edit"],
   "message": "Content creation pipeline initiated"
 }
 ```
 
-**ٹاسک کی پیش رفت چیک کریں:**
+**کام کی پیش رفت دیکھیں:**
 ```bash
 TASK_ID="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
-**✅ متوقع آؤٹ پٹ (مکمل شدہ):**
+**✅ متوقع آؤٹ پٹ (مکمل):**
 ```json
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -947,13 +964,13 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 
 ---
 
-## سبق 2: متوازی کوآرڈینیشن پیٹرن
+## سبق 2: متوازی کوآرڈینیشن کا طریقہ
 
-### نفاذ: کثیر ذرائع تحقیق ایکٹھا کرنے والا
+### نفاذ: متعدد ذرائع سے تحقیق جمع کرنے والا نظام
 
-آئیے ایک متوازی سسٹم بنائیں جو ایک وقت میں متعدد ذرائع سے معلومات جمع کرے۔
+آئیے ایک متوازی نظام بناتے ہیں جو بیک وقت متعدد ذرائع سے معلومات جمع کرے۔
 
-### متوازی اورکسٹریٹر
+### متوازی آرکیسٹریٹر
 
 **فائل: `src/orchestrator/parallel_workflow.py`**
 
@@ -990,7 +1007,7 @@ def research_parallel():
         }
     )
     
-    # وین-آؤٹ: تمام ایجنٹس کو بیک وقت بھیجیں
+    # Fan-out: publish sequentially; workers may process concurrently.
     agents = [
         ('web-research-queue', 'web'),
         ('academic-research-queue', 'academic'),
@@ -1025,7 +1042,7 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
 ```
 
-### اجتماع کی منطق
+### یکجا کرنے کی منطق
 
 **فائل: `src/agents/aggregator/app.py`**
 
@@ -1041,9 +1058,10 @@ servicebus_client = ServiceBusClient.from_connection_string(
     os.environ['SERVICEBUS_CONNECTION_STRING']
 )
 
-# ہر کام کے نتائج کا سراغ لگائیں
-task_results = defaultdict(list)
-expected_agents = 4  # ویب، تعلیمی، خبریں، سماجی
+# Single-process demo only: not durable or shared across replicas.
+# Production: use durable unique (task_id, agent_type) result records.
+task_results = defaultdict(dict)
+expected_agents = 4  # web, academic, news, social
 
 def process_result(message_data):
     """Aggregate results from parallel agents"""
@@ -1051,29 +1069,29 @@ def process_result(message_data):
     agent_type = message_data['agent_type']
     result = message_data['result']
     
-    # نتیجہ محفوظ کریں
-    task_results[task_id].append({
+    # Store result
+    task_results[task_id][agent_type] = {
         'agent': agent_type,
         'data': result
-    })
+    }
     
     print(f"📊 Received result from {agent_type} agent ({len(task_results[task_id])}/{expected_agents})")
     
-    # چیک کریں کہ آیا تمام ایجنٹ مکمل ہو گئے ہیں (فین اِن)
+    # Check if all agents completed (fan-in)
     if len(task_results[task_id]) == expected_agents:
         print(f"✅ All agents completed for task {task_id}. Aggregating...")
         
-        # نتائج کو یکجا کریں
+        # Combine results
         aggregated = {
             'query': message_data['query'],
-            'sources': task_results[task_id],
-            'summary': generate_summary(task_results[task_id])
+            'sources': list(task_results[task_id].values()),
+            'summary': generate_summary(list(task_results[task_id].values()))
         }
         
-        # مکمل نشان زد کریں
+        # Mark complete
         state_manager.complete_task(task_id, aggregated)
         
-        # صفائی کریں
+        # Clean up
         del task_results[task_id]
         
         print(f"✅ Aggregation complete for task {task_id}")
@@ -1105,129 +1123,94 @@ if __name__ == '__main__':
     main()
 ```
 
-**متوازی پیٹرن کے فوائد:**
-- ⚡ **4 گنا تیز** (ایجنٹس بیک وقت چلتے ہیں)
-- 🔄 **نقص برداشت** (جزوی نتائج قابل قبول)
-- 📈 **اسکیل ایبل** (آسانی سے مزید ایجنٹس شامل کریں)
+**متوازی طریقے کے فوائد:**
+- ⚡ **ممکنہ طور پر کم تاخیر** (جو سب سے سست ورکر کے وقت اور کوآرڈینیشن کے اضافی خرچ سے محدود ہوتی ہے)
+- 🔄 **جزوی نتائج کی معاونت ممکن ہے** واضح ڈیڈلائنز اور ناکامی کی پالیسی کے ساتھ (بنیادی ایگریگیٹر میں یہ نافذ نہیں)
+- 📈 **قابلِ توسیع** (آسانی سے مزید ایجنٹس شامل کریں)
 
 ---
 
 ## عملی مشقیں
 
-### مشق 1: ٹائم آؤٹ ہینڈلنگ شامل کریں ⭐⭐ (درمیانہ)
+### مشق 1: ٹائم آؤٹ ہینڈلنگ شامل کریں ⭐⭐ (درمیانی)
 
-**ہدف**: aggregator کے لیے ٹائم آؤٹ منطق نافذ کریں تاکہ وہ سست ایجنٹس کے لیے ہمیشہ انتظار نہ کرے۔
+**مقصد**: ٹائم آؤٹ کی منطق نافذ کریں تاکہ ایگریگیٹر سست ایجنٹس کے لیے ہمیشہ انتظار نہ کرتا رہے۔
 
-**قدم:**
+**آغاز کا نقطۂ:** اسے قطار کے ورکر میں شامل کرنے سے پہلے یہ مقامی ڈیڈلائن سیمولیشن چلائیں۔ اگر ٹائم آؤٹ صرف اس وقت جانچا جائے جب کوئی دوسرا پیغام آئے، تو غائب ورکر کے کچھ نہ بھیجنے کی صورت میں ٹائم آؤٹ کبھی متحرک نہیں ہوگا۔
 
-1. **aggregator میں ٹائم آؤٹ ٹریکنگ شامل کریں:**
+**مراحل**:
 
-```python
-from datetime import datetime, timedelta
-
-task_timeouts = {}  # task_id -> اختتامی وقت
-
-def process_result(message_data):
-    task_id = message_data['task_id']
-    
-    # پہلے نتیجہ پر وقت مقرر کریں
-    if task_id not in task_timeouts:
-        task_timeouts[task_id] = datetime.utcnow() + timedelta(seconds=30)
-    
-    task_results[task_id].append({
-        'agent': message_data['agent_type'],
-        'data': message_data['result']
-    })
-    
-    # چیک کریں کہ مکمل ہوا یا وقت ختم ہو گیا
-    if len(task_results[task_id]) == expected_agents or \
-       datetime.utcnow() > task_timeouts[task_id]:
-        
-        print(f"📊 Aggregating with {len(task_results[task_id])}/{expected_agents} results")
-        
-        aggregated = {
-            'query': message_data['query'],
-            'sources': task_results[task_id],
-            'completed_agents': len(task_results[task_id]),
-            'timed_out': len(task_results[task_id]) < expected_agents
-        }
-        
-        state_manager.complete_task(task_id, aggregated)
-        
-        # صفائی کریں
-        del task_results[task_id]
-        del task_timeouts[task_id]
-```
-
-2. **مصنوعی تاخیر کے ساتھ ٹیسٹ کریں:**
+1. **ایگریگیٹر میں ٹائم آؤٹ کی نگرانی شامل کریں:**
 
 ```python
-# ایک ایجنٹ میں، سست عمل درآمد کی نقل کرنے کے لیے تاخیر شامل کریں
-import time
-time.sleep(35)  # 30 سیکنڈ کی ٹائم آؤٹ سے تجاوز کرتا ہے
+import asyncio
+
+async def simulated_agent(name, delay):
+    await asyncio.sleep(delay)
+    return {'agent': name, 'result': 'done'}
+
+async def main():
+    tasks = [asyncio.create_task(simulated_agent(name, delay))
+             for name, delay in [('web', 0.1), ('academic', 0.2),
+                                 ('news', 0.3), ('social', 3)]]
+    done, pending = await asyncio.wait(tasks, timeout=1)
+    results = [task.result() for task in done]
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    print({'completed_agents': len(results), 'timed_out': bool(pending)})
+    assert len(results) == 3 and pending
+
+asyncio.run(main())
 ```
 
-3. **ڈیپلائے اور تصدیق کریں:**
+2. **متوقع آؤٹ پٹ:**
+
+```text
+{'completed_agents': 3, 'timed_out': True}
+```
+
+3. **قطار کے نظام کے ساتھ انضمام (ڈیزائن کا کام):** کام تخلیق کرتے وقت ارسال کی ڈیڈلائن اور متوقع ایجنٹس محفوظ کریں، آنے والے نتائج سے آزاد ہو کر وقتاً فوقتاً ڈیڈلائنز کی جانچ کریں، جزوی نتائج کو ایٹمی طور پر حتمی شکل دیں، اور حتمی کیے گئے کاموں کے لیے تاخیر سے آنے والے/نقل شدہ پیغامات نظرانداز کریں۔ مقامی ٹائم آؤٹ دور دراز ورکرز کو منسوخ نہیں کرتا۔
+
+صرف اپنے نافذ کردہ پروجیکٹ کے لیے:
 
 ```bash
 azd deploy aggregator
 
-# کام جمع کروائیں
+# Submit task
 curl -X POST $ORCHESTRATOR_URL/research-parallel \
   -H "Content-Type: application/json" \
   -d '{"query": "AI safety research"}'
 
-# 30 سیکنڈ کے بعد نتائج چیک کریں
+# Check results after 30 seconds
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 ```
 
 **✅ کامیابی کے معیار:**
-- ✅ کام 30 سیکنڈ کے بعد مکمل ہو جائے چاہے ایجنٹس مکمل نہ ہوں
-- ✅ جواب میں جزوی نتائج ظاہر ہوں (`"timed_out": true`)
-- ✅ دستیاب نتائج واپسی ہوں (4 میں سے 3 ایجنٹس)
+- ✅ مقامی ٹیسٹ ایک سیکنڈ کی ڈیڈلائن پر واپس آتا ہے، چاہے کوئی ایجنٹ نامکمل ہو
+- ✅ جواب میں جزوی نتائج کی نشاندہی ہوتی ہے (`"timed_out": true`)
+- ✅ دستیاب نتائج واپس کیے جاتے ہیں (4 میں سے 3 ایجنٹس)
 
-**وقت**: 20-25 منٹ
+**وقت**: 20–25 منٹ
 
 ---
 
-### مشق 2: ریٹری منطق نافذ کریں ⭐⭐⭐ (اعلیٰ)
+### مشق 2: دوبارہ کوشش کی منطق نافذ کریں ⭐⭐⭐ (اعلیٰ)
 
-**ہدف**: ناکام ایجنٹ کاموں کی خودکار ریٹری قبل از ترک کرنے کے۔
+**مقصد**: ہار ماننے سے پہلے ناکام ایجنٹ کے کام خودکار طور پر دوبارہ آزمائیں۔
 
-**قدم:**
+**مراحل**:
 
-1. **اورکسٹریٹر میں ریٹری ٹریکنگ شامل کریں:**
+1. **اپنے بنائے ہوئے retry counters کو دوبارہ قطار میں بھیجنے کے بجائے Service Bus کی ترسیل کی تعداد استعمال کریں:**
 
 ```python
-from dataclasses import dataclass
-from typing import Dict
-
-@dataclass
-class RetryConfig:
-    max_retries: int = 3
-    backoff_seconds: int = 5
-
-retry_counts: Dict[str, int] = {}  # message_id -> کوشش کی جانے کی تعداد
-
-def send_with_retry(queue_name: str, message_data: dict, retry_config: RetryConfig):
-    """Send message with retry metadata"""
-    message_id = message_data.get('message_id', str(uuid.uuid4()))
-    message_data['message_id'] = message_id
-    message_data['retry_count'] = retry_counts.get(message_id, 0)
-    message_data['max_retries'] = retry_config.max_retries
-    
-    sender = servicebus_client.get_queue_sender(queue_name)
-    message = ServiceBusMessage(
-        body=json.dumps(message_data),
-        content_type='application/json',
-        message_id=message_id
-    )
-    
-    with sender:
-        sender.send_messages(message)
+import json
+import time
+# Integration fragment: use a live peek-lock ServiceBusReceiver.
+# Set queue maxDeliveryCount to 4 for one attempt + up to three retries.
 ```
 
-2. **ایجنٹس میں ریٹری ہینڈلر شامل کریں:**
+2. **ایجنٹس میں retry handler شامل کریں:**
 
 ```python
 def process_with_retry(message, receiver, process_func):
@@ -1235,31 +1218,21 @@ def process_with_retry(message, receiver, process_func):
     try:
         message_data = json.loads(str(message))
         
-        # پیغام کو پروسیس کریں
+        # Process the message
         process_func(message_data)
         
-        # کامیابی - مکمل
+        # Success - complete
         receiver.complete_message(message)
         
     except Exception as e:
-        message_id = message.message_id
-        retry_count = message_data.get('retry_count', 0)
-        max_retries = message_data.get('max_retries', 3)
-        
-        if retry_count < max_retries:
-            # دوبارہ کوشش کریں: ترک کریں اور بڑھائی گئی گنتی کے ساتھ دوبارہ قطار میں ڈالیں
-            print(f"⚠️ Retry {retry_count + 1}/{max_retries} for message {message_id}")
-            
-            message_data['retry_count'] = retry_count + 1
-            
-            # تاخیر کے ساتھ اسی قطار میں واپس بھیجیں
-            time.sleep(5 * (retry_count + 1))  # تیزی سے بڑھتا ہوا انتظار
-            send_with_retry(queue_name, message_data, RetryConfig())
-            
-            receiver.complete_message(message)  # اصل کو ہٹا دیں
+        if message.delivery_count < 4:
+            # Bounded exponential delay: 5s, 10s, 20s.
+            # Renew the lock if processing + waiting can exceed its duration.
+            time.sleep(5 * 2 ** (message.delivery_count - 1))
+            receiver.abandon_message(message)
         else:
-            # زیادہ سے زیادہ کوششیں ختم ہو گئیں - مردہ خط کی قطار میں منتقل کریں
-            print(f"❌ Max retries exceeded for message {message_id}")
+            # Max retries exceeded - move to dead letter queue
+            print(f"❌ Max attempts exceeded for message {message.message_id}")
             receiver.dead_letter_message(
                 message,
                 reason="MaxRetriesExceeded",
@@ -1273,7 +1246,7 @@ def process_with_retry(message, receiver, process_func):
 def monitor_dead_letters():
     """Check dead letter queue for failed messages"""
     receiver = servicebus_client.get_queue_receiver(
-        'research-queue',
+        'research-tasks',
         sub_queue='deadletter'
     )
     
@@ -1286,31 +1259,31 @@ def monitor_dead_letters():
 ```
 
 **✅ کامیابی کے معیار:**
-- ✅ ناکام کام خودکار طور پر دوبارہ کوشش کیے جائیں (3 بار تک)
-- ✅ ریٹریز کے درمیان اکسپلونینشل بیک آف (5، 10، 15 سیکنڈ)
-- ✅ زیادہ سے زیادہ کوششوں کے بعد پیغامات ڈیڈ لیٹر قطار میں جائیں
-- ✅ ڈیڈ لیٹر قطار کی مانیٹرنگ اور ری پلے ممکن ہو
+- ✅ ناکام کام خودکار طور پر دوبارہ آزمائے جاتے ہیں (3 مرتبہ تک)
+- ✅ دوبارہ کوششوں کے درمیان ایکسپونینشل بیک آف (5s، 10s، 20s)، ضرورت پڑنے پر پیغام کے لاک کی تجدید کے ساتھ
+- ✅ زیادہ سے زیادہ دوبارہ کوششوں کے بعد، پیغامات ڈیڈ لیٹر قطار میں چلے جاتے ہیں
+- ✅ ڈیڈ لیٹر پیغامات کا معائنہ کیا جا سکتا ہے؛ انہیں دوبارہ چلانے کے لیے علیحدہ idempotent بحالی ورک فلو درکار ہے
 
-**وقت**: 30-40 منٹ
+**وقت**: 30–40 منٹ
 
 ---
 
 ### مشق 3: سرکٹ بریکر نافذ کریں ⭐⭐⭐ (اعلیٰ)
 
-**ہدف**: ناکام ایجنٹس کو درخواستیں روک کر زنجیر وار ناکامیوں کو روکنا۔
+**مقصد**: ناکام ایجنٹس کو درخواستیں روک کر پے در پے ناکامیوں کو روکیں۔
 
-**قدم:**
+**مراحل**:
 
 1. **سرکٹ بریکر کلاس بنائیں:**
 
 ```python
 from enum import Enum
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 class CircuitState(Enum):
-    CLOSED = "closed"      # معمول کا عمل
-    OPEN = "open"          # ناکامی، درخواستیں مسترد کریں
-    HALF_OPEN = "half_open"  # جانچ رہے ہیں کہ آیا بحال ہوا ہے
+    CLOSED = "closed"      # Normal operation
+    OPEN = "open"          # Failing, reject requests
+    HALF_OPEN = "half_open"  # Testing if recovered
 
 class CircuitBreaker:
     def __init__(self, failure_threshold=5, timeout_seconds=60):
@@ -1323,8 +1296,8 @@ class CircuitBreaker:
     def call(self, func):
         """Execute function with circuit breaker protection"""
         if self.state == CircuitState.OPEN:
-            # چیک کریں کہ آیا وقت ختم ہوا ہے
-            if datetime.utcnow() - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
+            # Check if timeout expired
+            if datetime.now(timezone.utc) - self.last_failure_time > timedelta(seconds=self.timeout_seconds):
                 self.state = CircuitState.HALF_OPEN
                 print("🔄 Circuit breaker: HALF_OPEN (testing)")
             else:
@@ -1333,7 +1306,8 @@ class CircuitBreaker:
         try:
             result = func()
             
-            # کامیابی
+            # Success
+            self.failure_count = 0 # Count consecutive failures only
             if self.state == CircuitState.HALF_OPEN:
                 self.state = CircuitState.CLOSED
                 self.failure_count = 0
@@ -1343,19 +1317,19 @@ class CircuitBreaker:
             
         except Exception as e:
             self.failure_count += 1
-            self.last_failure_time = datetime.utcnow()
+            self.last_failure_time = datetime.now(timezone.utc)
             
             if self.failure_count >= self.failure_threshold:
                 self.state = CircuitState.OPEN
                 print(f"🔴 Circuit breaker: OPEN (too many failures)")
             
-            raise e
+            raise
 ```
 
 2. **ایجنٹ کالز پر لاگو کریں:**
 
 ```python
-# اورکیسٹریٹر میں
+# In orchestrator
 agent_circuits = {
     'web': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
     'academic': CircuitBreaker(failure_threshold=5, timeout_seconds=60),
@@ -1371,89 +1345,89 @@ def send_to_agent(agent_type, message_data):
         circuit.call(lambda: send_message(agent_type, message_data))
     except Exception as e:
         print(f"⚠️ Skipping {agent_type} agent: {e}")
-        # دوسرے ایجنٹس کے ساتھ جاری رکھیں
+        # Continue with other agents
 ```
 
-3. **سرکٹ بریکر کا ٹیسٹ کریں:**
+یہ سرکٹ حفاظت کرتا ہے **بھیجنے کے عمل کو**, ریموٹ ورکر کے کام مکمل ہونے کی نہیں: پیغام کو کامیابی سے قطار میں شامل کرنے سے یہ ثابت نہیں ہوتا کہ کوئی ایجنٹ فعال ہے۔ `send_message` یہ آپ کی ایپلیکیشن کا بھیجنے والا فنکشن ہے۔ عمل درآمد کے سرکٹس کے لیے، کاموں کی مشاہدہ شدہ ناکامیوں کو/ٹائم آؤٹس کو ایک پائیدار کوآرڈینیٹر میں بھیجیں۔ یہ اِن میموری کلاس ایک واحد مشین پر مظاہرہ ہے، تقسیم شدہ سرکٹ بریکر نہیں۔
 
-```bash
-# متعدد ناکامیوں کی نقالی کریں (ایک ایجنٹ کو روکیں)
-az containerapp stop --name web-research-agent --resource-group rg-agents
+3. **سرکٹ بریکر کو مقامی طور پر آزمائیں:**
 
-# متعدد درخواستیں بھیجیں
-for i in {1..10}; do
-  curl -X POST $ORCHESTRATOR_URL/research-parallel \
-    -H "Content-Type: application/json" \
-    -d '{"query": "test query '$i'"}'
-  sleep 2
-done
-
-# لاگز چیک کریں - 5 ناکامیوں کے بعد سرکٹ کھلا دیکھنا چاہیے
-# کنٹینر ایپ لاگز کے لیے Azure CLI استعمال کریں:
-az containerapp logs show --name orchestrator --resource-group $RG_NAME --tail 50
+```python
+# Run after the class definition; no Azure changes required.
+circuit = CircuitBreaker(failure_threshold=5, timeout_seconds=0)
+def fail():
+    raise RuntimeError("simulated failure")
+for _ in range(5):
+    try:
+        circuit.call(fail)
+    except RuntimeError:
+        pass
+assert circuit.state == CircuitState.OPEN
+assert circuit.call(lambda: "recovered") == "recovered"
+assert circuit.state == CircuitState.CLOSED
+print("Circuit breaker recovery verified")
 ```
 
-**✅ کامیابی کے معیار:**
-- ✅ 5 ناکامیوں کے بعد سرکٹ کھل جائے (درخواستیں مسترد)
-- ✅ 60 سیکنڈ بعد سرکٹ نیم کھلا ہو جائے (بحالی کا ٹیسٹ)
-- ✅ دوسرے ایجنٹس معمول کے مطابق کام کرتے رہیں
-- ✅ ایجنٹ کی بحالی پر سرکٹ خود بخود بند ہو جائے
+**✅ کامیابی کے معیارات:**
+- ✅ 5 ناکامیوں کے بعد، سرکٹ کھل جاتا ہے (درخواستیں مسترد کرتا ہے)
+- ✅ 60 سیکنڈ کے بعد، سرکٹ نیم کھلی حالت میں آ جاتا ہے (بازیابی کی جانچ کرتا ہے)
+- ✅ دیگر ایجنٹ معمول کے مطابق کام جاری رکھتے ہیں
+- ✅ ایجنٹ کی بحالی پر سرکٹ خودکار طور پر بند ہو جاتا ہے
 
 **وقت**: 40-50 منٹ
 
 ---
 
-## مانیٹرنگ اور ڈیبگنگ
+## نگرانی اور ڈیبگنگ
 
 ### Application Insights کے ساتھ تقسیم شدہ ٹریسنگ
 
 **فائل: `src/shared/tracing.py`**
 
 ```python
-from opencensus.ext.azure.log_exporter import AzureLogHandler
-from opencensus.ext.azure.trace_exporter import AzureExporter
-from opencensus.trace import config_integration
-from opencensus.trace.tracer import Tracer
-from opencensus.trace.samplers import AlwaysOnSampler
+from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 import logging
 import os
 
-# ٹریسنگ کو تشکیل دیں
-config_integration.trace_integrations(['requests', 'logging'])
-
 connection_string = os.environ.get('APPLICATIONINSIGHTS_CONNECTION_STRING')
 
-# ٹریسر بنائیں
-tracer = Tracer(
-    exporter=AzureExporter(connection_string=connection_string),
-    sampler=AlwaysOnSampler()
-)
+# Configure once per process. Message send/receive trace-context propagation
+# and agent attributes on exceptions need explicit instrumentation.
+if connection_string:
+    configure_azure_monitor(connection_string=connection_string, logger_name=__name__)
+tracer = trace.get_tracer(__name__)
 
-# لاگنگ کو تشکیل دیں
+# Configure logging
 logger = logging.getLogger(__name__)
-logger.addHandler(AzureLogHandler(connection_string=connection_string))
 logger.setLevel(logging.INFO)
 
-def trace_agent_call(agent_name, task_id, operation):
+def trace_agent_call(agent_name, task_id, operation_name, operation):
     """Trace agent operations"""
-    with tracer.span(name=f'{agent_name}.{operation}') as span:
-        span.add_attribute('agent', agent_name)
-        span.add_attribute('task_id', task_id)
-        span.add_attribute('operation', operation)
+    with tracer.start_as_current_span(f'agent.{agent_name}.{operation_name}', kind=SpanKind.CLIENT) as span:
+        span.set_attribute('agent', agent_name)
+        span.set_attribute('task_id', task_id)
+        span.set_attribute('operation', operation_name)
         
         try:
             result = operation()
-            span.add_attribute('status', 'success')
+            span.set_attribute('status', 'success')
+            logger.info('Agent operation completed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             return result
         except Exception as e:
-            span.add_attribute('status', 'error')
-            span.add_attribute('error', str(e))
+            span.set_attribute('status', 'error')
+            logger.exception('Agent operation failed', extra={
+                'agent': agent_name, 'task_id': task_id, 'operation': operation_name
+            })
             raise
 ```
 
-### Application Insights کے سوالات
+### Application Insights کے استفسارات
 
-**ملٹی ایجنٹ ورک فلو ٹریک کریں:**
+**کثیر ایجنٹ ورک فلو کی نگرانی کریں:**
 
 ```kusto
 // Trace complete workflow for a task
@@ -1494,20 +1468,22 @@ exceptions
 
 ## لاگت کا تجزیہ
 
-### ملٹی ایجنٹ سسٹم کی لاگت (ماہانہ تخمینے)
+### کثیر ایجنٹ نظام کی لاگت (ماہانہ تخمینے)
+
+صرف منصوبہ بندی کے لیے مثالی اعدادوشمار، قیمت کی پیشکش نہیں: ذیل کا مجموعہ ہے **$240-565/مہینہ**. موجودہ علاقائی نرخ، فعال/غیر فعال ریپلیکا گھنٹے، اِن پٹ/آؤٹ پٹ ٹوکن مکس، اسٹوریج اور ٹیلیمیٹری کی تصدیق کریں۔ سرور لیس میں مختص تھروپٹ کے لیے کم از کم حد نہیں، لیکن درخواستوں اور اسٹوریج کے بل پھر بھی آتے ہیں۔
 
 | جزو | ترتیب | لاگت |
 |-----------|--------------|------|
-| **اورکسٹریٹر** | 1 کنٹینر ایپ (1 vCPU، 2GB) | $30-50 |
-| **4 ایجنٹس** | 4 کنٹینر ایپس (0.5 vCPU، 1GB ہر ایک) | $60-120 |
-| **سروس بس** | اسٹینڈرڈ ٹئیر، 10M پیغامات | $10-20 |
-| **کوزموس DB** | سرور لیس، 5GB اسٹوریج، 1M RUs | $25-50 |
-| **بلاب اسٹوریج** | 10GB اسٹوریج، 100K آپریشنز | $5-10 |
-| **Application Insights** | 5GB انٹیک | $10-15 |
+| **آرکیسٹریٹر** | 1 کنٹینر ایپ (1 vCPU، 2GB) | $30-50 |
+| **4 ایجنٹس** | 4 کنٹینر ایپس (ہر ایک 0.5 vCPU، 1GB) | $60-120 |
+| **Service Bus** | Standard درجۂ سروس، 10M پیغامات | $10-20 |
+| **Cosmos DB** | سرور لیس، 5GB اسٹوریج، 1M RUs | $25-50 |
+| **Blob Storage** | 10GB اسٹوریج، 100K آپریشنز | $5-10 |
+| **Application Insights** | 5GB اِن جیسشن | $10-15 |
 | **Microsoft Foundry Models** | gpt-4.1، 10M ٹوکنز | $100-300 |
-| **کل** | | **$240-565/ماہ** |
+| **کل** | | **$240-565/مہینہ** |
 
-### لاگت کی بچت کی حکمت عملیاں
+### لاگت بہتر بنانے کی حکمتِ عملیاں
 
 1. **جہاں ممکن ہو سرور لیس استعمال کریں:**
    ```bicep
@@ -1518,41 +1494,38 @@ exceptions
    }
    ```
 
-2. **ایجنٹس کو بیکار ہونے پر زیرو پر اسکیل کریں:**
+2. **غیر فعال ہونے پر ایجنٹس کو صفر تک اسکیل کریں:**
    ```bicep
    scale: {
-     minReplicas: 0  // Scale to zero when no messages
+     minReplicas: 0  // Requires a Service Bus/KEDA scale rule to wake workers
      maxReplicas: 10
    }
    ```
 
-3. **سروس بس کے لیے بیچنگ کا استعمال کریں:**
+3. **Service Bus کے لیے بیچنگ استعمال کریں:**
    ```python
-   # پیغامات کو بیچز میں بھیجیں (سستا)
+   # Send messages in batches (cheaper)
    sender.send_messages([message1, message2, message3])
    ```
 
 4. **اکثر استعمال ہونے والے نتائج کیش کریں:**
    ```python
-   # ازور کیش برائے ریڈس استعمال کریں
+   # Use Azure Cache for Redis
    if cache.exists(query_hash):
        return cache.get(query_hash)
    ```
 
 ---
 
-## بہترین طریقے
+## بہترین طریقۂ کار
 
 ### ✅ کریں:
 
-1. **آئیڈیمپوٹنٹ آپریشنز کا استعمال کریں**
+1. **آئیڈیمپو ٹینٹ آپریشنز استعمال کریں**
    ```python
-   # ایجنٹ ایک ہی پیغام کو کئی بار محفوظ طریقے سے پروسیس کر سکتا ہے
+   # Pseudocode: implement a durable, atomic per-step deduplication claim.
    def process_task(task_id):
-       if state_manager.task_exists(task_id):
-           print(f"Task {task_id} already processed, skipping")
-           return
-       # کام پر عملدرآمد کریں...
+       raise NotImplementedError("Claim (task_id, step) atomically, execute, persist outcome")
    ```
 
 2. **جامع لاگنگ نافذ کریں**
@@ -1560,93 +1533,96 @@ exceptions
    logger.info(f"Agent: {agent_name}, Task: {task_id}, Action: {action}")
    ```
 
-3. **کوریلیشن IDs کا استعمال کریں**
+3. **کوریلیشن IDs استعمال کریں**
    ```python
-   # پورے ورک فلو کے دوران task_id کو منتقل کریں
+   # Pass task_id through entire workflow
    message_data = {
-       'task_id': task_id,  # ارتباط شناختی نمبر
+       'task_id': task_id,  # Correlation ID
        'timestamp': datetime.utcnow().isoformat()
    }
    ```
 
-4. **پیغام TTL (وقت زندگی) سیٹ کریں**
+4. **پیغام کا TTL مقرر کریں (زندہ رہنے کا وقت)**
    ```bicep
    properties: {
      defaultMessageTimeToLive: 'PT1H'  // 1 hour max
    }
    ```
 
-5. **ڈیڈ لیٹر قطاروں کی مانیٹرنگ کریں**
+5. **ڈیڈ لیٹر قطاروں کی نگرانی کریں**
    ```python
-   # ناکام پیغامات کی باقاعدہ نگرانی
+   # Regular monitoring of failed messages
    monitor_dead_letters()
    ```
 
 ### ❌ نہ کریں:
 
-1. **سرکلر انحصارات پیدا نہ کریں**
+1. **چکری انحصارات نہ بنائیں**
    ```python
-   # ❌ برا: ایجنٹ A → ایجنٹ B → ایجنٹ A (لاانتہا لوپ)
-   # ✅ اچھا: واضح ہدایت شدہ غیر سائکلک گراف (DAG) کی تعریف کریں
+   # ❌ BAD: Agent A → Agent B → Agent A (infinite loop)
+   # ✅ GOOD: Define clear directed acyclic graph (DAG)
    ```
 
 2. **ایجنٹ تھریڈز کو بلاک نہ کریں**
    ```python
-   # ❌ خراب: ہم عصر انتظار
+   # ❌ BAD: Synchronous wait
    while not task_complete:
        time.sleep(1)
    
-   # ✅ اچھا: پیغام قطار کال بیک استعمال کریں
+   # ✅ GOOD: Use message queue callbacks
    ```
 
-3. **جزوی ناکامیوں کو نظرانداز نہ کریں**
+3. **جزوی ناکامیوں کو نظر انداز نہ کریں**
    ```python
-   # ❌ خراب: اگر ایک ایجنٹ ناکام ہو تو پورا ورک فلو فیل ہو جائے
-   # ✅ اچھا: جزوی نتائج کے ساتھ غلطی کے اشارے واپس کریں
+   # ❌ BAD: Fail entire workflow if one agent fails
+   # ✅ GOOD: Return partial results with error indicators
    ```
 
-4. **لا محدود دوبارہ کوششیں نہ کریں**
+4. **لامحدود دوبارہ کوششیں استعمال نہ کریں**
    ```python
-   # ❌ برا: ہمیشہ دوبارہ کوشش کریں
-   # ✅ اچھا: max_retries = 3، پھر dead letter
+   # ❌ BAD: retry forever
+   # ✅ GOOD: max_retries = 3, then dead letter
    ```
 
 ---
 
-## مسئلہ حل کرنے کی رہنمائی
+## مسائل حل کرنے کی رہنما
 
 ### مسئلہ: پیغامات قطار میں پھنس گئے ہیں
 
 **علامات:**
-- پیغامات قطار میں جمع ہو رہے ہیں
-- ایجنٹس پروسیس نہیں کر رہے
-- ٹاسک کی حالت "منتظر" پر پھنس گئی ہے
+- قطار میں پیغامات جمع ہو رہے ہیں
+- ایجنٹس کارروائی نہیں کر رہے
+- کام کی حالت "pending" پر اٹکی ہوئی ہے
 
 **تشخیص:**
 ```bash
-# قطار کی گہرائی چیک کریں
+# Check queue depth
 az servicebus queue show \
+  --resource-group "$RG_NAME" \
   --namespace-name mybus \
   --name research-tasks \
   --query "countDetails"
 
-# Azure CLI کا استعمال کرتے ہوئے ایجنٹ لاگز چیک کریں
+# Check agent logs using Azure CLI
 az containerapp logs show --name research-agent --resource-group $RG_NAME --tail 50
 ```
 
 **حل:**
 
-1. **ایجنٹ کی نقول بڑھائیں:**
+1. **ایجنٹ ریپلیکا کی تعداد بڑھائیں:**
    ```bash
    az containerapp update \
+     --resource-group "$RG_NAME" \
      --name research-agent \
      --min-replicas 3 \
      --max-replicas 10
    ```
 
-2. **ڈیڈ لیٹر قطار چیک کریں:**
+2. **ڈیڈ لیٹر قطار دیکھیں:**
    ```bash
    az servicebus queue show \
+     --resource-group "$RG_NAME" \
      --namespace-name mybus \
      --name research-tasks \
      --query "countDetails.deadLetterMessageCount"
@@ -1654,32 +1630,32 @@ az containerapp logs show --name research-agent --resource-group $RG_NAME --tail
 
 ---
 
-### مسئلہ: ٹاسک کا وقت ختم ہونا/کبھی مکمل نہ ہونا
+### مسئلہ: کام کا ٹائم آؤٹ/کبھی مکمل نہیں ہوتا
 
 **علامات:**
-- ٹاسک کی حالت "کام جاری ہے" پر رہتی ہے
-- کچھ ایجنٹس مکمل کر لیتے ہیں، بعض نہیں
-- کوئی ایرر میسجز نہیں
+- کام کی حالت یہ رہتی ہے "in_progress"
+- کچھ ایجنٹس کام مکمل کرتے ہیں، دوسرے نہیں
+- غلطی کے کوئی پیغامات نہیں
 
 **تشخیص:**
 ```bash
-# ٹاسک کی حالت چیک کریں
+# Check task state
 curl $ORCHESTRATOR_URL/task/$TASK_ID
 
-# اپلیکیشن انسائٹس چیک کریں
-# کوئری چلائیں: traces | جہاں customDimensions.task_id == "..."
+# Check Application Insights
+# Run query: traces | where customDimensions.task_id == "..."
 ```
 
 **حل:**
 
-1. **ایگریگیٹر میں ٹائم آؤٹ لاگو کریں (ورزش 1)**
+1. **ایگریگیٹر میں ٹائم آؤٹ نافذ کریں (مشق 1)**
 
-2. **ایجنٹ کی خرابیوں کے لیے Azure Monitor استعمال کریں:**
+2. **Azure Monitor کے ذریعے ایجنٹ کی ناکامیوں کی جانچ کریں:**
    ```bash
-   # azd monitor کے ذریعے لاگز دیکھیں
+   # View logs via azd monitor
    azd monitor --logs
    
-   # یا مخصوص کنٹینر ایپ لاگز چیک کرنے کے لیے Azure CLI استعمال کریں
+   # Or use Azure CLI to check specific container app logs
    az containerapp logs show --name <agent-name> --resource-group $RG_NAME --follow | grep "ERROR\|FAIL"
    ```
 
@@ -1698,44 +1674,44 @@ curl $ORCHESTRATOR_URL/task/$TASK_ID
 - [Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-messaging-overview)
 - [Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/introduction)
 - [Container Apps DAPR](https://learn.microsoft.com/azure/container-apps/dapr-overview)
-- [Multi-Agent Design Patterns](https://learn.microsoft.com/azure/architecture/guide/ai/multi-agent-systems)
+- [AI ایجنٹ آرکیسٹریشن کے پیٹرنز](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)
 
 ### اس کورس کے اگلے مراحل
-- ← پچھلا: [Capacity Planning](capacity-planning.md)
-- → اگلا: [SKU Selection](sku-selection.md)
-- 🏠 [کورس ہوم](../../README.md)
+- ← پچھلا: [صلاحیت کی منصوبہ بندی](capacity-planning.md)
+- → اگلا: [SKU کا انتخاب](sku-selection.md)
+- 🏠 [کورس کا مرکزی صفحہ](../../README.md)
 
 ### متعلقہ مثالیں
-- [Microservices Example](../../../../examples/microservices) - سروس کمیونیکیشن پیٹرن
-- [Microsoft Foundry Models Example](../../../../examples/azure-openai-chat) - AI انضمام
+- [مائیکروسروسز کی مثال](../../../../examples/microservices) - سروس مواصلات کے پیٹرنز
+- [Microsoft Foundry Models کی مثال](../../../../examples/azure-openai-chat) - AI انٹیگریشن
 
 ---
 
 ## خلاصہ
 
 **آپ نے سیکھا:**
-- ✅ پانچ ہم آہنگی کے نمونے (تسلسل، متوازی، درجی، واقعہ پر مبنی، اتفاق رائے)
-- ✅ Azure پر کثیر ایجنٹ فن تعمیر (سیروس بس، کاسموس ڈی بی، کنٹینر ایپس)
-- ✅ تقسیم شدہ ایجنٹس میں حالت کا انتظام
+- ✅ کوآرڈینیشن کے پانچ پیٹرنز (ترتیبی، متوازی، درجہ وار، ایونٹ پر مبنی، اتفاقِ رائے)
+- ✅ Azure پر کثیر ایجنٹ آرکیٹیکچر (Service Bus، Cosmos DB، Container Apps)
+- ✅ تقسیم شدہ ایجنٹس کے درمیان حالت کا انتظام
 - ✅ ٹائم آؤٹ ہینڈلنگ، دوبارہ کوششیں، اور سرکٹ بریکرز
-- ✅ تقسیم شدہ نظام کی نگرانی اور ڈیبگنگ
-- ✅ لاگت کی تخصیص کے طریقے
+- ✅ تقسیم شدہ نظاموں کی نگرانی اور ڈیبگنگ
+- ✅ لاگت بہتر بنانے کی حکمتِ عملیاں
 
 **اہم نکات:**
-1. **صحیح نمونہ منتخب کریں** - ترتیب وار ورک فلو کے لیے ترتیب، رفتار کے لیے متوازی، لچک کے لیے واقعہ پر مبنی
-2. **حالت کو احتیاط سے سنبھالیں** - مشترکہ حالت کے لیے Cosmos DB یا اسی طرح کا استعمال کریں
-3. **ناکامیوں کو مہربانی سے سنبھالیں** - ٹائم آؤٹ، دوبارہ کوششیں، سرکٹ بریکرز، ڈیڈ لیٹر قطاریں
-4. **ہر چیز کی نگرانی کریں** - ڈسٹری بیوٹڈ ٹریسنگ ڈیبگنگ کے لیے ضروری ہے
-5. **لاگت کو بہتر بنائیں** - صفر تک اسکیل کریں، سرورلیس استعمال کریں، کیشنگ نافذ کریں
+1. **درست پیٹرن منتخب کریں** - ترتیب وار ورک فلو کے لیے ترتیبی، رفتار کے لیے متوازی، اور لچک کے لیے ایونٹ پر مبنی
+2. **حالت کا احتیاط سے انتظام کریں** - مشترکہ حالت کے لیے Cosmos DB یا اس جیسی سروس استعمال کریں
+3. **ناکامیوں کو خوش اسلوبی سے سنبھالیں** - ٹائم آؤٹس، دوبارہ کوششیں، سرکٹ بریکرز، ڈیڈ لیٹر قطاریں
+4. **ہر چیز کی نگرانی کریں** - ڈیبگنگ کے لیے تقسیم شدہ ٹریسنگ ضروری ہے
+5. **لاگت بہتر بنائیں** - صفر تک اسکیل کریں، سرور لیس استعمال کریں، کیشنگ نافذ کریں
 
-**آگے کے اقدامات:**
+**اگلے مراحل:**
 1. عملی مشقیں مکمل کریں
-2. اپنے استعمال کے لیے کثیر ایجنٹ سسٹم بنائیں
-3. کارکردگی اور لاگت کو بہتر بنانے کے لیے [SKU Selection](sku-selection.md) کا مطالعہ کریں
+2. اپنے استعمال کے معاملے کے لیے کثیر ایجنٹ نظام بنائیں
+3. مطالعہ کریں [SKU کا انتخاب](sku-selection.md) کارکردگی اور لاگت بہتر بنانے کے لیے
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**تردید**:  
-اس دستاویز کا ترجمہ AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے کیا گیا ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہِ کرم جان لیں کہ خودکار تراجم میں غلطیاں یا نقائص ہو سکتے ہیں۔ اصل دستاویز اپنی مادری زبان میں ہی ماخذِ مستند سمجھی جانی چاہیے۔ اہم معلومات کے لیے، پیشہ ورانہ انسانی ترجمہ تجویز کیا جاتا ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تعبیرات کے لیے ہم ذمہ دار نہیں ہیں۔
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

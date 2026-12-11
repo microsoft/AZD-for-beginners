@@ -1,200 +1,204 @@
 # 명령어 요약표 - 필수 AZD 명령어
 
-**모든 챕터에 대한 빠른 참조**
-- **📚 코스 홈**: [AZD 초보자용](../README.md)
-- **📖 빠른 시작**: [챕터 1: 기초 및 빠른 시작](../README.md#-chapter-1-foundation--quick-start)
-- **🤖 AI 명령어**: [챕터 2: AI 우선 개발](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
-- **🔧 고급**: [챕터 4: 코드로서의 인프라](../README.md#️-chapter-4-infrastructure-as-code--deployment)
+**전체 챕터 빠른 참조**
+- **📚 강의 홈**: [AZD 초보자용](../README.md)
+- **📖 빠른 시작**: [1장: 기초 및 빠른 시작](../README.md#-chapter-1-foundation--quick-start)
+- **🤖 AI 명령어**: [2장: AI 우선 개발](../README.md#-chapter-2-ai-first-development-recommended-for-ai-developers)
+- **🔧 고급**: [4장: 코드형 인프라](../README.md#️-chapter-4-infrastructure-as-code--deployment)
 
 ## 소개
 
-이 포괄적인 요약표는 가장 일반적으로 사용되는 Azure Developer CLI 명령어를 카테고리별로 나누어 실용적인 예제와 함께 빠르게 참조할 수 있도록 제공합니다. azd 프로젝트와 함께 개발, 문제 해결 및 일상 운영 시 간편하게 확인하기에 적합합니다.
+이 종합 요약표는 가장 자주 사용하는 Azure Developer CLI 명령어를 범주별로 정리하고 실용적인 예시와 함께 제공합니다. azd 프로젝트로 개발, 문제 해결, 일상적인 작업을 수행할 때 빠르게 찾아볼 수 있습니다.
 
 ## 학습 목표
 
-이 요약표를 사용하여:
-- 필수 Azure Developer CLI 명령어 및 구문을 즉시 사용할 수 있습니다
-- 기능 카테고리 및 사용 사례별 명령어 구성을 이해합니다
-- 일반적인 개발 및 배포 시나리오에 대한 실용적인 예제를 참조합니다
-- 빠른 문제 해결을 위한 진단 명령어에 액세스합니다
-- 효율적으로 고급 구성 및 사용자 지정 옵션을 찾습니다
-- 환경 관리 및 다중 환경 워크플로우 명령어를 찾습니다
+이 요약표를 활용하면 다음을 할 수 있습니다:
+- 필수 Azure Developer CLI 명령어와 구문을 바로 확인
+- 기능 범주와 사용 사례별 명령어 구성 이해
+- 일반적인 개발 및 배포 시나리오의 실용적인 예시 참조
+- 문제를 신속하게 해결하기 위한 문제 해결 명령어 활용
+- 고급 구성 및 사용자 지정 옵션을 효율적으로 찾기
+- 환경 관리 및 다중 환경 워크플로 명령어 찾기
 
 ## 학습 성과
 
-이 요약표를 정기적으로 참조하면:
-- 전체 문서를 참고하지 않고도 azd 명령어를 자신 있게 실행할 수 있습니다
-- 적절한 진단 명령어를 사용해 일반적인 문제를 빠르게 해결할 수 있습니다
-- 여러 환경과 배포 시나리오를 효율적으로 관리할 수 있습니다
-- 필요에 따라 고급 azd 기능과 구성 옵션을 적용할 수 있습니다
-- 체계적인 명령어 순서를 사용하여 배포 문제를 해결할 수 있습니다
-- azd 단축키 및 옵션을 효과적으로 활용해 워크플로우를 최적화할 수 있습니다
+이 요약표를 정기적으로 참조하면 다음을 할 수 있습니다:
+- 전체 문서를 참조하지 않고도 azd 명령어를 자신 있게 실행
+- 적절한 진단 명령어를 사용해 일반적인 문제를 신속히 해결
+- 여러 환경과 배포 시나리오를 효율적으로 관리
+- 필요에 따라 고급 azd 기능과 구성 옵션 적용
+- 체계적인 명령어 순서로 배포 문제 해결
+- azd 단축키와 옵션을 효과적으로 활용해 워크플로 최적화
 
 ## 시작하기 명령어
 
 ### 인증
 ```bash
-# AZD를 통해 Azure에 로그인
+# Login to Azure via AZD
 azd auth login
 
-# Azure CLI에 로그인 (AZD는 내부적으로 이를 사용함)
+# Optional: login separately for exercises or hooks that run Azure CLI
 az login
 
-# 현재 계정 확인
+# Check Azure CLI's current account (not AZD's login)
 az account show
 
-# 기본 구독 설정
+# Set default subscription
 az account set --subscription "your-subscription-id"
 azd config set defaults.subscription "your-subscription-id"
 
-# AZD에서 로그아웃
+# Logout from AZD
 azd auth logout
 
-# Azure CLI에서 로그아웃
+# Logout from Azure CLI
 az logout
 ```
 
 ### 프로젝트 초기화
 ```bash
-# 사용 가능한 템플릿 탐색
+# Browse available templates
 azd template list
 
-# 템플릿에서 초기화
-azd init --template todo-nodejs-mongo
-azd init --template <template-name>
+# Initialize from a template in the current empty directory (alternatives)
+azd init --template todo-nodejs-mongo .
+azd init --template <template-name> .
 
-# 현재 디렉토리에서 초기화
+# Initialize in current directory
 azd init .
 
-# 사용자 지정 이름으로 초기화
+# Initialize with custom name
 azd init --template todo-nodejs-mongo my-awesome-app
+cd my-awesome-app
 ```
 
 ## 핵심 배포 명령어
 
-### 전체 배포 워크플로우
+### 전체 배포 워크플로
 ```bash
-# 모든 것을 배포합니다 (프로비저닝 + 배포)
+# Deploy everything (provision + deploy)
 azd up
 
-# 확인 프롬프트를 비활성화하고 배포합니다
-azd up --confirm-with-no-prompt
+# Deploy with confirmation prompts disabled
+azd up --no-prompt
 
-# 특정 환경에 배포합니다
+# Deploy to specific environment
 azd up --environment production
 
-# 맞춤 매개변수를 사용하여 배포합니다
-azd up --parameter location=westus2
+# Persist the region before deployment
+azd env set AZURE_LOCATION westus2
+azd up
 ```
 
-### 인프라 전용
+### 인프라만
 ```bash
-# Azure 리소스 프로비저닝
+# Provision Azure resources
 azd provision
 
-# 🧪 인프라 변경사항 미리보기
+# 🧪 Preview infrastructure changes
 azd provision --preview
-# 생성/수정/삭제될 리소스를 사전 실행에서 보여줌
-# 'terraform plan' 또는 'bicep what-if'와 유사 - 안전하게 실행 가능, 변경사항 적용 안 함
+# Uses provider-specific planning (Bicep what-if / Terraform plan)
+# It can require Azure reads and can run configured lifecycle hooks
 ```
 
-### 애플리케이션 전용
+### 애플리케이션만
 ```bash
-# 애플리케이션 코드 배포
+# Deploy application code
 azd deploy
 
-# 특정 서비스 배포
-azd deploy --service web
-azd deploy --service api
+# Deploy specific service
+azd deploy web
+azd deploy api
 
-# 모든 서비스 배포
+# Deploy all services
 azd deploy --all
 ```
 
-### 빌드 및 패키지
+### 빌드 및 패키징
 ```bash
-# 애플리케이션 종속성 복원(다운로드)
+# Restore (download) application dependencies
 azd restore
 
-# 특정 서비스 복원
-azd restore --service api
+# Restore a specific service
+azd restore api
 
-# 배포하지 않고 배포 가능한 아티팩트 빌드
+# Build a deployable artifact without deploying
 azd package
 
-# 특정 서비스 빌드
-azd package --service api
+# Build specific service
+azd package api
 ```
 
-> **`azd restore`**는 앱의 종속성(npm, pip, NuGet, Maven 등)을 다운로드합니다. `azd package` 및 `azd deploy` 중 자동으로 실행되므로 직접 호출할 일은 거의 없으며, 수동으로 실행하여 종속성을 미리 가져오고(CI 캐시를 예열하거나 오프라인 작업을 위해) 사용할 수 있습니다.
+> **`azd restore`** 앱의 종속성을 다운로드합니다 (npm, pip, NuGet, Maven 등). 자동으로 실행됩니다 `azd package` 및 `azd deploy`이므로 직접 호출하는 경우는 드뭅니다. 종속성을 미리 가져오려면 수동으로 실행하세요 (예를 들어 CI 캐시를 미리 채우거나 이후 오프라인으로 작업할 때).
 
-> **`azd package`**는 배포 가능한 아티팩트(컨테이너 이미지 또는 zip)를 Azure에 푸시하지 않고 빌드합니다. 빌드가 성공하는지 확인하거나 출력 결과를 검사하거나 별도의 프로세스에서 나중에 배포할 아티팩트를 생성할 때 단독으로 사용하세요. `azd deploy`가 자동으로 패키징하므로 아티팩트를 배포하지 않고 생성만 하려는 경우에만 `azd package`가 필요합니다.
+> **`azd package`** 애플리케이션 서비스를 배포하지 않고 배포 가능한 아티팩트를 준비합니다. 동작은 언어와 호스트에 따라 다릅니다. 컨테이너 패키징은 Azure 원격 빌드를 사용하고 이미지를 레지스트리에 게시할 수 있으므로, 반드시 오프라인으로 실행되거나 Azure에 쓰기 작업을 하지 않는 것은 아닙니다. `azd deploy` 자동으로 패키징할 수 있습니다. 아티팩트나 빌드 확인이 필요하면 별도의 패키징 단계를 사용하세요.
 
 
 ## 🌍 환경 관리
 
 ### 환경 작업
 ```bash
-# 모든 환경 목록
+# List all environments
 azd env list
 
-# 새 환경 생성
+# Create new environment
 azd env new development
 azd env new staging --location westus2
 
-# 환경 선택
+# Select environment
 azd env select production
 
-# 사용 가능한 환경 표시
+# Show available environments
 azd env list
 
-# 환경 상태 새로 고침
+# Refresh environment state
 azd env refresh
 ```
 
 ### 환경 변수
 ```bash
-# 환경 변수 설정
-azd env set API_KEY "your-secret-key"
+# Set environment variable
+azd env set LOG_LEVEL info
 azd env set DEBUG true
 
-# 환경 변수 가져오기
-azd env get API_KEY
+# Get environment variable
+azd env get-value LOG_LEVEL
 
-# 모든 환경 변수 목록
+# List all environment variables
 azd env get-values
 
-# 환경 변수 제거
+# Remove environment variable (beta in AZD 1.37.0+)
 azd env unset DEBUG
 ```
+
+환경 파일은 일반 텍스트입니다. 이것을 `azd env set` 비밀 정보 저장소로 취급하지 마세요. 적절한 경우 Key Vault 참조나 관리 ID를 사용하세요.
 
 ## ⚙️ 구성 명령어
 
 ### 전역 구성
 ```bash
-# 모든 구성 목록
+# List all configuration
 azd config show
 
-# 전역 기본값 설정
+# Set global defaults
 azd config set defaults.location eastus2
 azd config set defaults.subscription "sub-id"
 
-# 구성 제거
+# Remove configuration
 azd config unset defaults.location
 
-# 모든 구성 재설정
+# Reset all configuration
 azd config reset
 ```
 
 ### 프로젝트 구성
 ```bash
-# azure.yaml을 검증합니다
-azd config validate
+# Inspect user configuration (this is not azure.yaml validation)
+azd config show
 
-# 프로젝트 정보를 보여줍니다
+# Show project information
 azd show
 
-# 서비스 엔드포인트를 가져옵니다
+# Get service endpoints
 azd show --output json
 ```
 
@@ -202,68 +206,70 @@ azd show --output json
 
 ### 모니터링 대시보드
 ```bash
-# Azure 포털 모니터링 대시보드 열기
+# Open Azure portal monitoring dashboard
 azd monitor
 
-# Application Insights 실시간 메트릭 열기
+# Open Application Insights live metrics
 azd monitor --live
 
-# Application Insights 로그 블레이드 열기
+# Open Application Insights logs blade
 azd monitor --logs
 
-# Application Insights 개요 열기
+# Open Application Insights overview
 azd monitor --overview
 ```
 
+Application Insights는 템플릿에서 구성해야 합니다. AZD의 Live Metrics 옵션은 현재 Python 애플리케이션에서 지원되지 않습니다. 대신 개요, 로그 또는 샘플에 문서화된 추적 워크플로를 사용하세요.
+
 ### 컨테이너 로그 보기
 ```bash
-# Azure CLI를 통해 로그 보기 (컨테이너 앱용)
+# View logs via Azure CLI (for Container Apps)
 az containerapp logs show --name <app-name> --resource-group <rg-name>
 
-# 실시간으로 로그 따라가기
+# Follow logs in real-time
 az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 
-# Azure 포털에서 로그 보기
+# View logs from Azure Portal
 azd monitor --logs
 ```
 
-### 로그 분석 쿼리
+### Log Analytics 쿼리
 ```bash
-# Azure 포털을 통해 액세스 로그 분석
+# Access Log Analytics via Azure Portal
 azd monitor --logs
 
-# Azure CLI를 사용하여 로그 쿼리하기
+# Query logs using Azure CLI
 az monitor log-analytics query \
   --workspace <workspace-id> \
   --analytics-query "AppTraces | where TimeGenerated > ago(1h)"
 ```
 
-## 🛠️ 유지보수 명령어
+## 🛠️ 유지 관리 명령어
 
 ### 정리
 ```bash
-# 모든 Azure 리소스 제거
+# Remove all Azure resources
 azd down
 
-# 확인 없이 강제 삭제
+# Force delete without confirmation
 azd down --force
 
-# 소프트 삭제된 리소스 완전 삭제
+# Purge soft-deleted resources
 azd down --purge
 
-# 완전한 정리 완료
+# Complete cleanup
 azd down --force --purge
 ```
 
 ### 업데이트
 ```bash
-# azd 업데이트 확인
+# Check for azd updates
 azd version
 
-# 현재 버전 가져오기
+# Get current version
 azd version
 
-# 현재 구성 보기
+# View current configuration
 azd config show
 ```
 
@@ -271,177 +277,234 @@ azd config show
 
 ### 파이프라인 및 CI/CD
 ```bash
-# GitHub Actions 구성
+# Configure GitHub Actions
 azd pipeline config
 
-# Azure DevOps 구성
+# Configure Azure DevOps
 azd pipeline config --provider azdo
 
-# 파이프라인 구성 표시
-azd pipeline show
+# Inspect supported pipeline configuration options
+azd pipeline config --help
 ```
 
 ### 인프라 관리
 ```bash
-# 인프라 템플릿 생성
+# Generate infrastructure templates
 azd infra generate
 
-# 🧪 인프라 미리보기 및 계획
+# 🧪 Infrastructure Preview & Planning
 azd provision --preview
-# 배포 없이 인프라 프로비저닝 시뮬레이션
-# Bicep/Terraform 템플릿을 분석하고 다음을 표시:
-# - 추가될 리소스 (초록색 +)
-# - 수정될 리소스 (노란색 ~)
-# - 삭제될 리소스 (빨간색 -)
-# 실행해도 안전함 - Azure 환경에 실제 변경 없음
+# Simulates infrastructure provisioning without deploying
+# Analyzes Bicep/Terraform templates and shows:
+# - Resources to be added (green +)
+# - Resources to be modified (yellow ~) 
+# - Resources to be deleted (red -)
+# Review provider behavior and configured hooks before treating preview as read-only
 
-# azure.yaml에서 인프라 합성
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ### 프로젝트 정보
 ```bash
-# 프로젝트 상태 및 엔드포인트 표시
+# Show project status and endpoints
 azd show
 
-# JSON 형식의 상세 프로젝트 정보 표시
+# Show detailed project info as JSON
 azd show --output json
 
-# 서비스 엔드포인트 가져오기
+# Get service endpoints
 azd show --output json | jq '.services'
 ```
 
 ## 🤖 AI 및 확장 명령어
 
 ### AZD 확장
+
+Foundry GA 참조가 2026-11-09에 업데이트되었습니다: `microsoft.foundry` 발표된 bundle 1.0 [2026년 11월 5일](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). 사용하세요 `azd >= 1.37.0`구성 요소는 각각 독립적으로 버전이 관리되며 선택적 미리 보기 기능은 자체 상태를 유지합니다.
+
 ```bash
-# 사용 가능한 모든 확장 기능 나열 (AI 포함)
+# List all available extensions (including AI)
 azd extension list
 
-# Foundry 에이전트 확장 기능 설치
-azd extension install azure.ai.agents
+# Check/update the core CLI before updating extensions
+azd version
+azd update
 
-# 에이전트 스킬 확장 기능 설치 (미리보기)
-azd extension install azure.ai.skills
+# Install the GA bundle (agents, connections, inspector, projects,
+# routines, skills, and toolboxes)
+azd ext install microsoft.foundry
 
-# Foundry 연결 확장 기능 설치 (미리보기)
-azd extension install azure.ai.connections
+# Install the separate evaluations extension
+azd extension install azure.ai.evaluations
 
-# 미세 조정 확장 기능 설치
+# Install the fine-tuning extension
 azd extension install azure.ai.finetune
 
-# 맞춤형 모델 확장 기능 설치
+# Install the custom models extension
 azd extension install azure.ai.models
 
-# 설치된 모든 확장 기능 업그레이드
-azd extension upgrade --all
+# Inspect installed versions and upgrade the bundle
+azd ext list --installed
+azd ext upgrade microsoft.foundry
 ```
+
+이 번들에는 평가, 데이터 세트, 미세 조정 또는 사용자 지정 모델이 포함되지 않습니다. 개별 핵심 확장은 계속 설치할 수 있습니다. 다음을 참고하세요 [GA 호스팅 에이전트 안내](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Python 3.13 이상, 최신 uv, 권한 및 모델 할당량을 갖춘 실행 가능한 샘플입니다.
 
 ### AI 에이전트 명령어
 ```bash
-# 매니페스트에서 에이전트 프로젝트 초기화
-azd ai agent init -m <manifest-path-or-uri>
+# Initialize an agent project interactively
+azd ai agent init
 
-# 특정 Foundry 프로젝트 선택
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Or adopt a current azure.yaml agent project template
+azd ai agent init --template <path-to-azure.yaml>
 
-# 에이전트 소스 디렉토리 지정
-azd ai agent init -m agent-manifest.yaml --src ./agents/my-agent
+# Target a specific Foundry project
+azd ai agent init --template <path-to-azure.yaml> --project-id <foundry-project-id>
 
-# 호스팅 대상 선택
-azd ai agent init -m agent-manifest.yaml --host containerapp
+# Adopt into a specified directory, then follow the printed cd next step
+azd ai agent init --template <path-to-azure.yaml> --src ./agents/my-agent
 
-# 배포된 에이전트 테스트(지연 시간 + 첫 바이트 시간 출력)
+# For a code-based hosted agent, add --deploy-mode code during init
+# Review azure.yaml, then provision before running locally
+azd provision
+azd ai agent run
+
+# In a second terminal in the same project directory
+azd ai agent invoke --local "Explain how this agent is deployed."
+
+# Upload source for a remote Foundry build (code mode)
+azd deploy
+
+# Test a deployed agent (prints latency + time-to-first-byte)
 azd ai agent invoke
 
-# 라이브 엔드포인트 구성 표시
+# Show the live endpoint configuration
 azd ai agent endpoint show
 
-# 평가 데이터셋 생성 후 에이전트 최적화
-azd ai agent eval generate
-azd ai agent optimize
+# Review hosted-agent changes, stream logs, or diagnose permissions
+azd deploy --preview
+azd ai agent monitor --follow
+azd ai agent doctor
 
-# 코드 기반 호스팅 에이전트의 배포된 소스 다운로드
+# Download the deployed source of a code-based hosted agent
 azd ai agent code download
 
-# 호스팅 에이전트 및 모든 버전 삭제(--force는 활성 세션 종료)
+# Delete a hosted agent and all its versions (--force ends active sessions)
 azd ai agent delete --force
 ```
 
+`--template`/`-t` 더 이상 사용되지 않는 다음 표기를 대체합니다 `--manifest`/`-m` 기존 매니페스트는 마이그레이션해야 합니다. 현재 agent-init 옵션은 없습니다. 관리형 하네스, 음성 및 장기 실행 미리 보기 기능은 각각 별도의 셸 `--host containerapp` CI 환경 옵트인이 필요합니다. 다음을 참고하세요/참조 [AI CLI](../docs/chapter-08-production/production-ai-practices.md#optional-preview-features).
+
+로컬 테스트에서도 Azure 모델 배포를 사용하며 요금이 발생합니다. 정리할 때 `azd down` 새로 만든 Foundry 프로젝트의 리소스 그룹을 삭제하지만, 재사용한 프로젝트의 리소스는 그대로 둡니다. 별도로 직접 소유한 리소스 중 원치 않는 것만 제거하세요.
+
+### AI 평가 및 최적화
+```bash
+# Generate and review a draft dataset and rubric (Dataset and evaluator / Turn)
+azd ai eval generate
+
+# In the initialized agent project, select those assets and a judge model
+azd ai eval init --name quality
+
+# Register datasets/evaluators/eval groups, then run and inspect results
+azd up
+azd ai eval run start --eval quality --wait
+azd ai eval run list
+azd ai eval run show <run-id>
+azd ai eval run output list <run-id>
+
+# Reuse a compatible turn-level dataset evaluation for optimization
+azd ai agent optimize --eval-config ./evals/azure.eval.yaml --eval <evaluation-name> --optimize-model <optimizer-deployment>
+```
+
+Agents beta.22에서는 기존 평가 명령어가 다음으로 대체되었습니다 `azd ai eval` 다음 출처에서 `azure.ai.evaluations`새 평가 구성에서는 camelCase 키를 사용합니다. 최적화는 `--config` 독립형 최적화 API 요청을 받으며, <strong>아닙니다</strong> 기존 `eval.yaml` 또는 새 `azure.eval.yaml`; 평가를 재사용하려면 다음을 사용하세요 `--eval`/`--eval-config` 평가 재사용을 위해. 다음을 참고하세요 [평가 설정](../docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) 및 [최적화 마이그레이션](../docs/chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### Foundry CI/CD
+```bash
+# After a successful local deployment, generate and review the pipeline
+azd up
+azd pipeline config
+
+# Runner steps: install extensions, authenticate, then deploy
+azd ext install microsoft.foundry azure.ai.evaluations
+# Keep the generated OIDC sign-in and environment settings here
+azd up --no-prompt
+azd ai eval run start --eval quality --wait --no-prompt --fail-on "pass-rate=0.9"
+```
+
+러너 조각은 완전한 워크플로가 아닙니다. 검토를 마친 평가 구성과 비밀이 아닌 자산을 커밋하고, 데이터 세트에 대한 권한을 부여하세요/평가자에게/모델 액세스 권한을 부여하고 각 단계마다 환경을 사용하세요. 다음을 참고하세요 [인증된 CI/CD 예시](../docs/chapter-08-production/production-ai-practices.md#cicd-pipeline-configuration).
+
 ### MCP 서버 (알파)
 ```bash
-# 프로젝트용 MCP 서버 시작
+# Start the MCP server for your project
 azd mcp start
 
-# MCP 작업을 위한 도구 동의 관리
+# Manage tool consent for MCP operations
 azd copilot consent list
 ```
 
 ### 인프라 생성
 ```bash
-# 프로젝트 정의에서 IaC 파일 생성
+# Generate IaC files from your project definition
 azd infra generate
 
-# azure.yaml에서 인프라 합성
-azd infra synth
+# Inspect supported infrastructure operations
+azd infra --help
 ```
 
 ---
 
-## 🎯 빠른 워크플로우
+## 🎯 빠른 워크플로
 
-### 개발 워크플로우
+### 개발 워크플로
 ```bash
-# 새 프로젝트 시작
-azd init --template todo-nodejs-mongo
+# Start a new project in an explicit directory
+azd init --template todo-nodejs-mongo my-project
 cd my-project
 
-# 개발 환경에 배포
+# Deploy to development
 azd env new dev
 azd up
 
-# 변경 사항 적용 및 재배포
+# Make changes and redeploy
 azd deploy
 
-# 모니터링 대시보드 열기
+# Open monitoring dashboard
 azd monitor --live
 ```
 
-### 다중 환경 워크플로우
+### 다중 환경 워크플로
 ```bash
-# 환경 설정
+# Set up environments
 azd env new dev
 azd env new staging  
 azd env new production
 
-# 개발 환경에 배포
+# Deploy to dev
 azd env select dev
 azd up
 
-# 테스트 및 스테이징으로 승격
+# Test and promote to staging
 azd env select staging
 azd up
 
-# 운영 환경에 배포
+# Deploy to production
 azd env select production
 azd up
 ```
 
-### 문제 해결 워크플로우
+### 문제 해결 워크플로
 ```bash
-# 디버그 모드 활성화
-export AZD_DEBUG=true
+# Check deployment status
+azd show --debug
 
-# 배포 상태 확인
-azd show
-
-# 구성 검증
+# Validate configuration
 azd config show
 
-# 로그 용 모니터링 대시보드 열기
+# Open monitoring dashboard for logs
 azd monitor --logs
 
-# 리소스 상태 확인
+# Check resource status
 azd show --output json
 ```
 
@@ -449,76 +512,75 @@ azd show --output json
 
 ### 디버그 정보
 ```bash
-# 디버그 출력 활성화
-export AZD_DEBUG=true
+# Enable debug output for a command
 azd <command> --debug
 
-# 더 깔끔한 출력을 위해 텔레메트리 비활성화
-export AZD_DISABLE_TELEMETRY=true
+# Disable telemetry for cleaner output
+export AZURE_DEV_COLLECT_TELEMETRY=no
 
-# 현재 구성 확인
+# Check current configuration
 azd config show
 
-# 인증 상태 확인
-az account show
+# Reauthenticate AZD if needed (Azure CLI has a separate login)
+azd auth login
 ```
 
 ### 템플릿 디버깅
 ```bash
-# 세부 정보와 함께 사용 가능한 템플릿 목록
+# List available templates with details
 azd template list --output json
 
-# 템플릿 정보 표시
+# Show template information
 azd template show <template-name>
 
-# 초기화 전에 템플릿 유효성 검사
-azd template validate <template-name>
+# Inspect supported template operations
+azd template --help
 ```
 
 ## 📁 파일 및 디렉터리 명령어
 
 ### 프로젝트 구조
 ```bash
-# 현재 디렉터리 구조 표시
-tree /f  # 윈도우
-find . -type f  # 리눅스/macOS
+# Show current directory structure
+tree /f  # Windows
+find . -type f  # Linux/macOS
 
-# azd 프로젝트 루트로 이동
-cd $(azd root)
+# Navigate to your project's directory
+cd /path/to/your/project
 
-# azd 구성 디렉터리 표시
-echo $AZD_CONFIG_DIR  # 보통 ~/.azd
+# Show azd configuration directory
+echo $AZD_CONFIG_DIR  # Usually ~/.azd
 ```
 
-## 🎨 출력 형식 지정
+## 🎨 출력 형식
 
 ### JSON 출력
 ```bash
-# 스크립팅용 JSON 출력 가져오기
+# Get JSON output for scripting
 azd show --output json
 azd env list --output json
 azd config show --output json
 
-# jq로 파싱하기
-azd show --output json | jq '.services.web.endpoint'
+# Parse with jq
+azd show --output json | jq -r '.services.web.ingressUrl'
 azd env get-values --output json | jq -r '.DATABASE_URL'
 ```
 
-### 테이블 출력
+### 표 출력
 ```bash
-# 표로 형식 지정
-azd env list --output table
+# Human-readable environment table
+azd env list
 
-# 배포된 서비스 보기
+# View deployed services
 azd show --output json | jq '.services | keys'
 ```
 
-## 🔧 일반 명령어 조합
+## 🔧 자주 사용하는 명령어 조합
 
-### 상태 점검 스크립트
+### 상태 확인 스크립트
 ```bash
 #!/bin/bash
-# 빠른 상태 점검
+# Quick health check
 azd show
 azd env get-values
 azd monitor --logs
@@ -527,49 +589,44 @@ azd monitor --logs
 ### 배포 검증
 ```bash
 #!/bin/bash
-# 배포 전 검증
+# Pre-deployment validation
 azd show
-azd provision --preview  # 배포 전에 변경 사항 미리보기
+azd provision --preview  # Preview changes before deploying
 az account show
 ```
 
 ### 환경 비교
 ```bash
 #!/bin/bash
-# 환경 비교하기
+# Compare environments
 for env in dev staging production; do
     echo "=== $env ==="
-    azd env select $env
-    azd show --output json | jq '.services[].endpoint'
+    azd show --environment "$env" --output json | jq '.services'
 done
 ```
 
 ### 리소스 정리 스크립트
 ```bash
 #!/bin/bash
-# 오래된 환경 정리하기
-azd env list | grep -E "(dev-|test-)" | while read env; do
-    echo "Cleaning up $env"
-    azd env select $env
-    azd down --force --purge
-done
+# Review environments, then explicitly select the one to remove
+azd env list
+azd down --environment <environment-name>
 ```
 
 ## 📝 환경 변수
 
-### 공통 환경 변수
+### 일반적인 환경 변수
 ```bash
-# Azure 구성
+# Azure configuration
 export AZURE_SUBSCRIPTION_ID="your-subscription-id"
 export AZURE_LOCATION="eastus2"
 export AZURE_ENV_NAME="development"
 
-# AZD 구성
-export AZD_DEBUG=true
-export AZD_DISABLE_TELEMETRY=true
-export AZD_CONFIG_DIR="~/.azd"
+# AZD configuration
+export AZURE_DEV_COLLECT_TELEMETRY=no
+export AZD_CONFIG_DIR="$HOME/.azd"
 
-# 애플리케이션 구성
+# Application configuration
 export NODE_ENV="production"
 export LOG_LEVEL="info"
 ```
@@ -578,57 +635,56 @@ export LOG_LEVEL="info"
 
 ### 빠른 수정
 ```bash
-# 인증 재설정
-az account clear
-az login
+# Reauthenticate AZD without changing Azure CLI's account cache
+azd auth login
 
-# 환경 강제 새로 고침
+# Force refresh environment
 azd env refresh
 
-# 모든 서비스 재배포
+# Redeploy all services
 azd deploy
 
-# 배포 상태 확인
+# Check deployment status
 azd show --output json
 ```
 
 ### 복구 명령어
 ```bash
-# 실패한 배포에서 복구 - 정리 후 재배포
-azd down --force --purge
-azd up
+# Inspect before retrying; deletion/purge is not a routine recovery step
+azd show
+azd provision --debug
 
-# 인프라만 재프로비저닝
+# Reprovision infrastructure only
 azd provision
 
-# 애플리케이션만 재배포
+# Redeploy application only
 azd deploy
 ```
 
 ## 💡 전문가 팁
 
-### 더 빠른 워크플로우를 위한 별칭
+### 더 빠른 워크플로를 위한 별칭
 ```bash
-# .bashrc 또는 .zshrc에 추가하세요
+# Add to your .bashrc or .zshrc
 alias azdup='azd up'
 alias azdm='azd monitor --live'
 alias azds='azd show --output json'
 alias azde='azd env'
 ```
 
-### 함수 단축키
+### 함수 바로 가기
 ```bash
-# 빠른 환경 전환
+# Quick environment switching
 azd-env() {
-    azd env select $1 && azd show
+    azd env select "$1" && azd show
 }
 
-# 모니터링과 함께 빠른 배포
+# Quick deployment with monitoring
 azd-deploy-watch() {
-    azd deploy --service $1 && azd monitor --live
+    azd deploy "$1" && azd monitor --overview
 }
 
-# 환경 상태
+# Environment status
 azd-status() {
     echo "Current environment:"
     azd env get-values
@@ -639,44 +695,44 @@ azd-status() {
 
 ## 📖 도움말 및 문서
 
-### 도움말 받기
+### 도움말 보기
 ```bash
-# 일반 도움말
+# General help
 azd --help
 azd help
 
-# 명령어별 도움말
+# Command-specific help
 azd up --help
 azd env --help
 azd config --help
 
-# 버전 및 빌드 정보 표시
+# Show version and build info
 azd version
 azd version --output json
 ```
 
 ### 문서 링크
 ```bash
-# 브라우저에서 문서 열기
+# Open documentation in browser
 azd docs
 
-# 템플릿 문서 표시
+# Show template documentation
 azd template show <template-name> --docs
 ```
 
 ---
 
-<strong>팁</strong>: 이 요약표를 즐겨찾기에 추가하고 `Ctrl+F`를 사용해 필요한 명령어를 빠르게 찾아보세요!
+<strong>팁</strong>: 이 요약표를 북마크하고 `Ctrl+F` 필요한 명령어를 빠르게 찾는 데 사용하세요!
 
 ---
 
-<strong>내비게이션</strong>
-- **이전 수업**: [사전 점검](../docs/pre-deployment/preflight-checks.md)
-- **다음 수업**: [용어집](glossary.md)
+<strong>탐색</strong>
+- **이전 강의**: [사전 점검](../docs/chapter-06-pre-deployment/preflight-checks.md)
+- **다음 강의**: [용어집](glossary.md)
 
 ---
 
-> **💡 에디터에서 Azure 명령어 도움말을 원하시나요?** `npx skills add microsoft/github-copilot-for-azure`로 [Microsoft Azure Agent Skills](https://skills.sh/microsoft/github-copilot-for-azure)를 설치하세요 — AI, Foundry, 배포, 진단 등 37가지 스킬을 제공합니다.
+> **💡 편집기에서 Azure 명령어 도움말을 보시겠어요?** 다음을 설치하세요 [Microsoft Azure 에이전트 스킬](https://skills.sh/microsoft/github-copilot-for-azure) 와 함께 `npx skills add microsoft/github-copilot-for-azure` — AI, Foundry, 배포, 진단 등을 위한 스킬 37개.
 
 ---
 

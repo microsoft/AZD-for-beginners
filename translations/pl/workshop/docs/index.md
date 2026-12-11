@@ -1,77 +1,77 @@
-# Warsztat AZD dla deweloperów AI
+# Warsztaty AZD dla deweloperów AI
 
-> Zweryfikowano na `azd 1.27.1` w lipcu 2026.
+> Wytyczne dotyczące źródeł zweryfikowano na podstawie AZD 1.37.2 4 listopada 2026 r. Zrzuty ekranu mają charakter poglądowy; dostępność usług, etykiety w portalu i ustawienia domyślne szablonów mogą ulec zmianie.
 
 > [!IMPORTANT]  
-> **Ten warsztat jest wyposażony w przewodnik warsztatowy, który możesz przeglądać w lokalnej przeglądarce. Aby rozpocząć, otwórz repozytorium w GitHub Codespaces, kontenerze deweloperskim lub lokalnym klonie z zainstalowanym MkDocs — a następnie poczekaj, aż zobaczysz aktywny terminal VS Code i wpisz:**  
-> `mkdocs serve > /dev/null 2>&1 &`  
-> **Powinno pojawić się okno dialogowe z możliwością otwarcia podglądu strony w przeglądarce.**
+> **Warsztaty obejmują przewodnik, który możesz wyświetlić w lokalnej przeglądarce. Aby rozpocząć, otwórz repozytorium w GitHub Codespaces, kontenerze deweloperskim lub lokalnym klonie z zainstalowanym MkDocs, a następnie poczekaj, aż pojawi się aktywny terminal VS Code, i wpisz:**  
+> W katalogu głównym repozytorium kursu zainstaluj `requirements-dev.txt`następnie uruchom `python -m mkdocs serve --config-file workshop/mkdocs.yml` na pierwszym planie.
+> **Powinno pojawić się wyskakujące okno dialogowe z prośbą o otwarcie strony podglądu w przeglądarce.**
 
-Witamy na praktycznym warsztacie, na którym poznasz Azure Developer CLI (AZD) ze szczególnym uwzględnieniem wdrażania aplikacji AI. Ten warsztat pomoże Ci zdobyć praktyczną wiedzę na temat szablonów AZD w 3 krokach:
+Witamy na praktycznych warsztatach poświęconych nauce korzystania z Azure Developer CLI (AZD) ze szczególnym uwzględnieniem wdrażania aplikacji AI. Warsztaty pomogą Ci zdobyć praktyczną wiedzę na temat szablonów AZD w 3 krokach:
 
-1. **Odkrywanie** – znajdź szablon odpowiedni dla siebie.
-1. **Wdrażanie** – wdroż i zweryfikuj, czy działa
-1. **Dostosowywanie** – modyfikuj i iteruj, aby uczynić go swoim!
+1. **Poznawanie** — znajdź odpowiedni dla siebie szablon.
+1. **Wdrażanie** — wdróż rozwiązanie i sprawdź, czy działa
+1. **Dostosowywanie** — modyfikuj i rozwijaj rozwiązanie, aby dopasować je do siebie!
 
-W trakcie warsztatu poznasz również podstawowe narzędzia i przepływy pracy dla deweloperów, które pomogą usprawnić Twoją kompleksową ścieżkę rozwoju.
+Podczas tych warsztatów poznasz także podstawowe narzędzia i przepływy pracy dla deweloperów, które pomogą Ci usprawnić cały proces tworzenia oprogramowania.
 
 | | | 
 |:---|:---|
-| **📚 Strona kursu**| [AZD dla początkujących](../README.md)|
+| **📚 Strona główna kursu**| [AZD dla początkujących](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md)|
 | **📖 Dokumentacja** | [Rozpocznij pracę z szablonami AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
-| **🛠️ Szablony AI** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
-|**🚀 Kolejne kroki** | [Wykonaj wyzwanie](#workshop-challenge) |
+| **🛠️Szablony AI** | [Szablony Microsoft Foundry](https://ai.azure.com/templates) |
+|**🚀 Następne kroki** | [Podejmij wyzwanie](instructions/7-Wrap-up.md#4-workshop-challenge) |
 | | |
 
-## Przegląd warsztatu
+## Przegląd warsztatów
 
 **Czas trwania:** 3–4 godziny  
-**Poziom:** od początkującego do średniozaawansowanego  
-**Wymagania wstępne:** Znajomość Azure, koncepcji AI, VS Code i narzędzi wiersza poleceń.
+**Poziom:** Od początkującego do średniozaawansowanego  
+**Wymagania wstępne:** Podstawowa znajomość platformy Azure, pojęć związanych ze sztuczną inteligencją, VS Code i narzędzi wiersza poleceń.
 
-Jest to warsztat praktyczny, podczas którego uczysz się poprzez działanie. Po ukończeniu ćwiczeń zalecamy zapoznanie się z programem AZD dla początkujących, aby kontynuować naukę najlepszych praktyk dotyczących bezpieczeństwa i produktywności.
+To praktyczne warsztaty, podczas których uczysz się przez działanie. Po ukończeniu ćwiczeń zalecamy zapoznanie się z programem AZD dla początkujących, aby kontynuować naukę najlepszych praktyk w zakresie bezpieczeństwa i produktywności.
 
 | Czas| Moduł  | Cel |
 |:---|:---|:---|
-| 15 min | Wprowadzenie | Ustalenie ram, zrozumienie celów |
-| 30 min | Wybór szablonu AI | Poznaj opcje i wybierz startowy | 
-| 30 min | Walidacja szablonu AI | Wdróż domyślne rozwiązanie w Azure |
-| 30 min | Rozbiórka szablonu AI | Poznaj strukturę i konfigurację |
+| 15 min | Wprowadzenie | Wprowadzenie do tematu i omówienie celów |
+| 30 min | Wybór szablonu AI | Poznaj dostępne opcje i wybierz szablon początkowy | 
+| 30 min | Weryfikacja szablonu AI | Wdróż domyślne rozwiązanie na platformie Azure |
+| 30 min | Analiza szablonu AI | Poznaj strukturę i konfigurację |
 | 30 min | Konfiguracja szablonu AI | Aktywuj i wypróbuj dostępne funkcje |
-| 30 min | Dostosowanie szablonu AI | Dopasuj szablon do swoich potrzeb |
-| 30 min | Demontaż infrastruktury | Sprzątanie i zwolnienie zasobów |
-| 15 min | Podsumowanie i kolejne kroki | Zasoby edukacyjne, wyzwanie warsztatowe |
+| 30 min | Dostosowywanie szablonu AI | Dostosuj szablon do swoich potrzeb |
+| 30 min | Usuwanie infrastruktury | Wyczyść i zwolnij zasoby |
+| 15 min | Podsumowanie i następne kroki | Materiały do nauki, wyzwanie warsztatowe |
 | | |
 
 ## Czego się nauczysz
 
-Traktuj szablon AZD jako piaskownicę do nauki, w której możesz eksplorować różne możliwości i narzędzia do kompleksowego tworzenia na platformie Microsoft Foundry. Pod koniec warsztatu powinieneś mieć intuicyjne zrozumienie różnych narzędzi i koncepcji w tym kontekście.
+Potraktuj szablon AZD jako środowisko do nauki, w którym możesz poznawać różne możliwości i narzędzia do kompleksowego tworzenia rozwiązań w Microsoft Foundry. Po ukończeniu warsztatów powinieneś mieć intuicyjne rozeznanie w narzędziach i pojęciach związanych z tym obszarem.
 
-| Koncepcja  | Cel |
+| Pojęcie  | Cel |
 |:---|:---|
-| **Azure Developer CLI** | Zrozumienie poleceń narzędzia i przepływów pracy |
-| **Szablony AZD**| Zrozumienie struktury projektu i konfiguracji |
-| **Azure AI Agent**| Provisionowanie i wdrażanie projektu Microsoft Foundry |
-| **Azure AI Search**| Umożliwienie inżynierii kontekstu za pomocą agentów |
+| **Azure Developer CLI** | Poznaj polecenia i przepływy pracy narzędzia|
+| **Szablony AZD**| Poznaj strukturę projektu i konfigurację|
+| **Agent Azure AI**| Udostępnij i wdróż projekt Microsoft Foundry  |
+| **Azure AI Search**| Włącz inżynierię kontekstu z użyciem agentów |
 | **Obserwowalność**| Poznaj śledzenie, monitorowanie i ewaluacje |
-| **Red Teaming**| Poznaj testy adwersarzy i metody łagodzenia |
+| **Testy red team**| Poznaj testy adwersarialne i metody ograniczania ryzyka |
 | | |
 
-## Moduły warsztatu
+## Moduły warsztatów
 
-Gotowy, aby zacząć? Przejdź przez moduły warsztatu:
+Gotowy, aby rozpocząć? Przejdź do modułów warsztatów:
 
-- [Moduł 1: Wybierz szablon AI](instructions/1-Select-AI-Template.md)
-- [Moduł 2: Zweryfikuj szablon AI](instructions/2-Validate-AI-Template.md) 
-- [Moduł 3: Rozbierz szablon AI](instructions/3-Deconstruct-AI-Template.md)
-- [Moduł 4: Skonfiguruj szablon AI](instructions/4-Configure-AI-Template.md)
-- [Moduł 5: Dostosuj szablon AI](instructions/5-Customize-AI-Template.md)
-- [Moduł 6: Zdemontuj infrastrukturę](instructions/6-Teardown-Infrastructure.md)
-- [Moduł 7: Podsumowanie i kolejne kroki](instructions/7-Wrap-up.md)
+- [Moduł 1: Wybór szablonu AI](instructions/1-Select-AI-Template.md)
+- [Moduł 2: Weryfikacja szablonu AI](instructions/2-Validate-AI-Template.md) 
+- [Moduł 3: Analiza szablonu AI](instructions/3-Deconstruct-AI-Template.md)
+- [Moduł 4: Konfiguracja szablonu AI](instructions/4-Configure-AI-Template.md)
+- [Moduł 5: Dostosowywanie szablonu AI](instructions/5-Customize-AI-Template.md)
+- [Moduł 6: Usuwanie infrastruktury](instructions/6-Teardown-Infrastructure.md)
+- [Moduł 7: Podsumowanie i następne kroki](instructions/7-Wrap-up.md)
 
 ## Masz uwagi?
 
-Zgłoś problem w tym repozytorium (oznacz go `Workshop`) lub dołącz do nas na [Discordzie](https://aka.ms/foundry/discord) i napisz na kanale `#get-help`
+Zgłoś problem w tym repozytorium (oznacz go etykietą `Workshop`) lub dołącz do nas na [Discordzie](https://aka.ms/foundry/discord) i napisz na naszym kanale `#get-help` .
 
 ---
 

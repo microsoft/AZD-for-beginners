@@ -1,6 +1,7 @@
-# 5. Testreszabni egy sablont
+# 5. Sablon testreszabása
 
-!!! tip "A MODUL VÉGÉRE KÉPES LESZ"
+[!TIP]
+> **A MODUL VÉGÉRE KÉPES LESZ:**
 
     - [ ] Distinguish configuration changes from application implementation
     - [ ] Plan a grounded retrieval customization
@@ -10,17 +11,17 @@
 
 ---
 
-## 5.1 Alapvonal létrehozása
+## 5.1 Alapállapot rögzítése
 
-Használja a korábbi modulokból származó inicializált [Get Started with AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) tárolót. Rögzítse a sablon verzióját, az AZD verziót, a kiválasztott környezetet, a modell telepítését és a működő mintakérdéseket, mielőtt bármit megváltoztat.
+Használja az inicializált [Bevezetés az AI-ügynökök használatába](https://github.com/Azure-Samples/get-started-with-ai-agents) az előző modulokból származó tárházat. Mielőtt bármit módosítana, jegyezze fel a sablon verzióját, az AZD verzióját, a kiválasztott környezetet, a modelltelepítést és a működő mintakérdéseket.
 
-A minta egy ügynök által támogatott csevegőalkalmazást valósít meg. Ez **nem** válik két-ügynökös kiskereskedelmi rendszerré pusztán azzal, hogy környezeti változókat állít be vagy további utasításfájlokat ment el. Extra ügynökök, eszközkezelők, irányítás, engedélyezés és adat-hozzáférés alkalmazáskódot igényelnek.
+A minta egy ügynökalapú csevegőalkalmazást valósít meg. Ettől **nem** lesz kétügynökös kiskereskedelmi rendszer pusztán környezeti változók beállításával vagy további utasításfájlok mentésével. További ügynökökhöz, eszközkezelőkhöz, útválasztáshoz, jogosultságkezeléshez és adateléréshez alkalmazáskód szükséges.
 
-Vizsgálja meg a jelenleg telepített ügynök utasításait és eszközeit a Foundry-ban. Teszteljen egy tényszerű kérdést, egy visszakeresési kérdést, és egy olyan kérdést, amelyre a mintában található adatok nem tudnak választ adni. Ellenőrizze a hivatkozásokat a tényleges forrásdokumentumok alapján, ne feltételezze automatikusan, hogy a gördülékeny válasz helyes.
+Vizsgálja meg a Foundryban az aktuálisan telepített ügynök utasításait és eszközeit. Tegyen fel egy tényszerű kérdést, egy keresést igénylő kérdést, valamint egy olyat, amelyre a minta adatai nem adhatnak választ. Ellenőrizze a hivatkozásokat a tényleges forrásdokumentumok alapján, és ne feltételezze, hogy egy gördülékeny válasz helyes.
 
-## 5.2 Tudás-visszakeresés testreszabása
+## 5.2 A tudás-visszakeresés testreszabása
 
-A sablon támogatja a fájl alapú visszakeresést és az opcionális Azure AI Search integrációt. Kövesse a [aktuális AI Search útmutatót](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) az indexeléshez és az eszköz konfigurációhoz.
+A sablon fájlalapú keresést és opcionális Azure AI Search-integrációt támogat. Kövesse az [aktuális AI Search-útmutatót](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md) az indexeléshez és az eszköz konfigurálásához.
 
 ```bash
 # Infrastructure settings; these can add charges
@@ -29,103 +30,105 @@ azd provision --preview
 azd up
 ```
 
-A szolgáltatás engedélyezése csak az egyik része a visszakeresésnek. Mielőtt feltöltené a saját adatait:
+A szolgáltatás engedélyezése csak a keresés egyik lépése. Mielőtt feltöltené a saját adatait:
 
 1. Győződjön meg arról, hogy jogosult a dokumentumok használatára, és távolítsa el az érzékeny információkat.
-2. Válasszon az Ön régiójában támogatott beágyazó modellt, és állítsa be annak kompatibilis verzióját, telepítés típusát és vektordimenzióit.
-3. Hozza létre/töltse fel az indexet a mintában dokumentált folyamat szerint.
-4. Állítsa be az ügynök visszakeresési eszközét, hogy az az indexet használja.
-5. Tesztelje a visszakeresést, a hivatkozásokat, az engedélyezést és a viselkedést, ha nincs releváns dokumentum.
+2. Válasszon a régiójában támogatott beágyazási modellt, és állítsa be a kompatibilis verziót, az üzembehelyezési típust és a vektordimenziókat.
+3. Hozza létre/és töltse fel az indexet a mintában dokumentált eljárással.
+4. Állítsa be az ügynök keresőeszközét úgy, hogy ezt az indexet használja.
+5. Tesztelje a keresést, a hivatkozásokat, a jogosultságkezelést és azt, hogyan viselkedik a rendszer, ha nincs releváns dokumentum.
 
-Ne váltson `text-embedding-3-small` modellről másik beágyazó modellre anélkül, hogy ellenőrizné a dimenziókat és szükség esetén újraépítené/újraindexelné a vektorokat. Egy név, mint például `retail-products` nem megvalósított katalógus vagy hozzáférés-vezérlési szabályzat.
+Ne váltson a `text-embedding-3-small` modellről egy másik beágyazási modellre anélkül, hogy ellenőrizné a dimenziókat, és szükség szerint újjáépítené, illetve/újraindexelné a vektorokat. Egy olyan név, mint a `retail-products` nem jelent megvalósított katalógust vagy hozzáférés-vezérlési szabályzatot.
 
-## 5.3 Követés és megfigyelés
+## 5.3 Nyomkövetés és monitorozás
 
-Kövesse a [minta megfigyelhetőségi útmutatóját](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Győződjön meg róla, hogy a szükséges Application Insights erőforrás és kapcsolat már létezik; ha infrastruktúra beállításokat változtat, használja az `azd up` -t.
+Kövesse a [minta megfigyelhetőségi útmutatóját](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#tracing-and-monitoring). Győződjön meg arról, hogy a szükséges Application Insights-erőforrás és -kapcsolat már rendelkezésre áll; az infrastruktúra-beállítások módosításakor használja a `azd up`.
 
 ```bash
 azd env set ENABLE_AZURE_MONITOR_TRACING true
 azd up
 ```
 
-Küldjön tesztkérést, majd vizsgálja meg a Container App alkalmazásnaplóit és az ügynök követési nézetét a Foundry-ban. Ellenőrizze a késleltetést, az eszközhívásokat, a hibákat és a kérés és követés közötti összefüggést. Ne feltételezze, hogy a telemetria csatlakoztatva van pusztán azért, mert a telepítés sikeres volt.
+Küldjön tesztkérést, majd vizsgálja meg a Container App alkalmazásnaplóit és az ügynök nyomkövetési nézetét a Foundryban. Ellenőrizze a késleltetést, az eszközhívásokat, a hibákat, valamint a kérés és a nyomkövetés közötti korrelációt. Ne feltételezze, hogy a telemetria csatlakoztatva van pusztán azért, mert az üzembe helyezés sikerült.
 
-Hagyja az `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` letiltva, hacsak kifejezetten nem tekintette át a hozzájárulást, az eltávolítást, a megőrzést és a hozzáférés-vezérlést. A követések érzékeny eszközparamétereket vagy dokumentum tartalmat is tartalmazhatnak, még ha a szokásos alkalmazásnaplók ártalmatlannak is tűnnek.
+Hagyja a `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` beállítást letiltva, hacsak nem ellenőrizte kifejezetten a hozzájárulást, az adatok kitakarását, a megőrzést és a hozzáférés-vezérlést. A nyomkövetések érzékeny eszközargumentumokat vagy dokumentumtartalmat is tartalmazhatnak, még akkor is, ha a szokásos alkalmazásnaplók ártalmatlannak tűnnek.
 
-## 5.4 Ügynök értékelés
+## 5.4 Ügynökök értékelése
 
-A minta értékelési belépési pontja most [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py), nem pedig egy `evals/` könyvtár. A minta gyökérből használjon egy Python környezetet, amely megfelel a dokumentált követelményeknek:
+A minta értékelési belépési pontja most [`tests/test_evaluation.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_evaluation.py)nem egy `evals/` könyvtár. A minta gyökérkönyvtárából használjon a dokumentált követelményeknek megfelelő Python-környezetet:
 
 ```bash
 python -m pip install -r src/requirements.txt
 pytest tests/test_evaluation.py -s
 ```
 
-Futtatás előtt fejezze be a [értékelési előfeltételeket](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). A tesztek konfigurációt töltenek be a kiválasztott `.azure/<environment>/.env` -ból; ellenőrizze, hogy a kívánt környezet van-e kiválasztva. Fontos bemenetek:
+Futtatás előtt teljesítse az [értékelés előfeltételeit](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md). A tesztek a kiválasztott `.azure/<environment>/.env`konfigurációját töltik be; ellenőrizze, hogy a kívánt környezet van-e kiválasztva. Fontos bemenetek:
 
 - `AZURE_EXISTING_AIPROJECT_ENDPOINT`
-- `AZURE_EXISTING_AGENT_ID`, a mintában jelenleg használt formátumban (a felülvizsgált verzió `agent_name:agent_version` -t használ)
-- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, amelyet bíró modell telepítésként használnak
+- `AZURE_EXISTING_AGENT_ID`, az aktuális minta által megkövetelt formátumban (a felülvizsgált verzióban használt `agent_name:agent_version`)
+- `AZURE_AI_AGENT_DEPLOYMENT_NAME`, amely a bírálómodell üzembe helyezése
 
-Vizsgálja meg a teszteket az értékelő választásának, küszöbértékeknek, szükséges szerepköröknek és a modell költségeknek a megértéséhez. A végrehajtott futtatás nem automatikusan minőségi átjáró; ellenőrizze az eredményeket, a sikertelen/hibás eseteket és a kapcsolódó Foundry eredményeket.
+Vizsgálja meg a teszteket, hogy megértse az értékelő kiválasztását, a küszöbértékeket, a szükséges szerepköröket és a modellköltségeket. A sikeresen befejezett futtatás nem feltétlenül jelenti azt, hogy a minőségi kapu teljesült; vizsgálja meg a pontszámokat, a sikertelen/és hibás eseteket, valamint a hivatkozott Foundry-eredményeket.
 
-### Különálló AZD értékelések bővítmény
+### Különálló AZD evaluations-bővítmény
 
-A fenti Python teszt egy **minta-specifikus munkafolyamat**. Az opcionális `azure.ai.evaluations` bővítmény más munkafolyamatot jelent, saját `evals/azure.eval.yaml` konfigurációval. Ezt külön kell telepíteni, nem része az általánosan elérhető `microsoft.foundry` 1.0 csomagnak:
+A fenti Python-teszt egy **mintaspecifikus munkafolyamat**. Az opcionális `azure.ai.evaluations` bővítmény egy ettől eltérő munkafolyamat, saját `evals/azure.eval.yaml` konfigurációval. Külön kell telepíteni; nem része az általánosan elérhető `microsoft.foundry` 1.0-s csomagnak:
 
 ```bash
 azd extension install azure.ai.evaluations
 azd ai eval --help
 ```
 
-Teljes bővítmény beállításért lásd a [értékelési munkafolyamatok és migráció](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md) dokumentációt. Az agents bővítmény beta.22 verziójától ne használja a megszűnt `azd ai agent eval` parancsokat. Az értékelési bővítmény telepítése nem konvertálja a minta Python tesztjeit, és nem hoz létre automatikusan értékelési konfigurációt.
+A bővítmény teljes beállításához lásd az [értékelési munkafolyamatokról és az áttelepítésről szóló útmutatót](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-08-production/production-ai-practices.md). Az agents extension beta.22 óta ne használja az eltávolított `azd ai agent eval` parancsokat. Az evaluations-bővítmény telepítése nem alakítja át a minta Python-tesztjeit, és nem hoz létre automatikusan értékelési konfigurációt.
 
-Egy különálló **GA hosted-agent gyakorlat** esetén használjon egy üres mappát ezen a workshopon kívül, és kövesse a [Foundry helyi-tól-felhő bejárást](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Ez AZD 1.37.0+ -ot, a `microsoft.foundry` csomagot, Python 3.13+ -at és aktuális uv-t használ. Meg fogja vizsgálni az `azure.yaml` -t, helyben tesztel Agent Inspectorral, telepíti a forrást távoli Foundry buildhez, és létrehoz/megvizsgál egy adatkészletet és értékelő sablont, mielőtt konfigurálná az `azd ai eval init --name quality` -t. Ne helyettesítse a minta tesztjeit, és ne gondolja, hogy a csomag telepítése megváltoztatja a hosztolási modellt.
+Különálló **GA hosztoltügynök-gyakorlathoz**, használjon egy üres mappát a műhely mintáján kívül, és kövesse a [Foundry helyi környezetből felhőbe vezető útmutatóját](https://github.com/microsoft/AZD-for-beginners/blob/main/docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Ehhez AZD 1.37.0 vagy újabb verzió, a `microsoft.foundry` csomag, Python 3.13 vagy újabb verzió és az aktuális uv szükséges. Megvizsgálja a `azure.yaml`kódot, helyben teszteli az Agent Inspectorral, a forráskódot egy távoli Foundry-buildhez telepíti, majd létrehoz egy/adatkészletet és értékelési szempontsort, mielőtt beállítja a `azd ai eval init --name quality`beállítást. Ne cserélje le ezzel a minta tesztjeit, és ne feltételezze, hogy a csomag telepítése megváltoztatja a hosztolási modellt.
 
-## 5.5 Mesterséges intelligencia red teaming és folyamatos értékelés
+## 5.5 AI red teaming és folyamatos értékelés
 
-Az aktuális minta biztosítja a [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py) lehetőséget. Fejezze be az előfeltételeket, és tekintse át a célzott célt és költségeket futtatás előtt:
+Az aktuális minta a következőt biztosítja: [`tests/test_red_teaming.py`](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/tests/test_red_teaming.py). Futtatás előtt teljesítse az előfeltételeket, és tekintse át a megcélzott rendszert, valamint a költségeket:
 
 ```bash
 pytest tests/test_red_teaming.py -s
 ```
 
-Használjon engedélyezett teszt telepítést és szintetikus adatokat. Vizsgálja át a generált támadásokat és eredményeket; ez a vizsgálat nem bizonyítja, hogy a alkalmazás biztonságos vagy megfelel a követelményeknek.
+Engedélyezett teszttelepítést és szintetikus adatokat használjon. Tekintse át a létrehozott támadásokat és az eredményeket; ez a vizsgálat nem bizonyítja, hogy egy alkalmazás biztonságos vagy megfelel az előírásoknak.
 
-A [megfigyelhetőségi útmutató](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) a konténer indításakor konfigurált folyamatos értékelést is leírja. Ez valódi felhasználói interakciókat értékel, nem generált tesztforgalmat, és az értékelő támogatás régiónként változik. Nincs interakció, nincs értékelési bejegyzés. Ellenőrizze a telepített minta verziót és az értékelő konfigurációt, ne feltételezze, hogy minden telepítés ugyanazokat az alapbeállításokat használja.
+A [megfigyelhetőségi útmutató](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md#continuous-evaluation) a tároló indulásakor beállítható folyamatos értékelést is ismerteti. Ez valós felhasználói interakciókat értékel, nem generált tesztforgalmat, az értékelők támogatása pedig régiónként eltérő. Interakciók hiányában nem jönnek létre értékelési bejegyzések. Ellenőrizze a telepített minta verzióját és az értékelő konfigurációját, ne feltételezze, hogy minden telepítés alapértelmezése azonos.
 
-Az autentikáció különválik az értékeléstől. Kövesse a minta dokumentált azonosító/hozzáférési beállításait. Nincs dokumentált „alap hitelesítés visszatérés”, amire egy nyilvános végpont védelmében lehetne támaszkodni.
+A hitelesítés különálló az értékeléstől. Kövesse a minta dokumentált identitás- és/hozzáférés-beállítási útmutatóját. Nincs dokumentált „alapvető hitelesítési tartalékmegoldás”, amelyre egy nyilvános végpont védelmét alapozhatná.
 
 ## 5.6 Tervezési gyakorlat: kiskereskedelmi testreszabás
 
-!!! warning "Tervezési gyakorlat, nem egy kész telepítés"
+> [!WARNING]
+> **Tervezési gyakorlat, nem kész üzembe helyezés**
 
     The workshop does not provide a complete Shopper/Loyalty multi-agent implementation. Do not claim that additional agents, models, catalogs, or policies exist until you have implemented and verified them.
 
-Írjon egy rövid tervet, amely kitér:
+Készítsen rövid tervet a következőkről:
 
 | Terület | Döntés és összegyűjtendő bizonyítékok |
 |------|----------------------------------|
-| Ügynök felelősségek | Kezdje egy ügynökkel, vagy indokolja külön Vásárlói és Hűség ügynököket és az irányítás logikáját |
-| Adatok | Definiáljon egy szintetikus katalógus/jutalom adatkészletet és az frissítések tulajdonjogát |
-| Eszközök | Valósítson meg először csak-olvasó kezelőket; határozza meg az engedélyezést és az érvényesítést az írásokra |
-| Modellek | Válassza ki a rendelkezésre álló modell/verzió/SKU kombinációkat és ellenőrizze a kvótát; kerülje az nem használt modellek előkészítését |
-| Visszakeresés | Határozza meg az indexelést, beágyazási dimenziókat, hivatkozásokat, és a dokumentum szintű hozzáférés-vezérlést |
-| Értékelés | Adjon hozzá várható válasz, támogatatlan kérdés, eszköz használati és biztonsági eseteket explicit küszöbökkel |
-| Üzemeltetés | Definiálja a telemetriát, késleltetés/hiba költségvetést, költséglimitet és a takarítás felelősségét |
+| Ügynökök feladatai | Induljon egyetlen ügynökkel, vagy indokolja meg külön Vásárló és Hűségprogram ügynökök, valamint útválasztási logika használatát |
+| Adatok | Határozzon meg egy szintetikus katalógust/és jutalmazási adatkészletet, valamint a frissítések felelőseit |
+| Eszközök | Először csak olvasási műveleteket végző kezelőket valósítson meg; minden írási művelethez határozza meg a jogosultságkezelést és az ellenőrzést |
+| Modellek | Válasszon elérhető modell/verziót/és SKU-kombinációkat, majd ellenőrizze a kvótát; kerülje a nem használt modellek üzembe helyezését |
+| Keresés | Határozza meg az indexelést, a beágyazási dimenziókat, a hivatkozásokat és a dokumentumszintű hozzáférés-vezérlést |
+| Értékelés | Adjon hozzá elvárt válaszokra, megválaszolhatatlan kérdésekre, eszközhasználatra és biztonságra vonatkozó eseteket, egyértelmű küszöbértékekkel |
+| Üzemeltetés | Határozza meg a telemetriát, a késleltetést/és a hibakereteket, a költséghatárokat, valamint a takarításért felelősöket |
 
-A `custom-agents/shopper-agent-instructions.md` mentése nem okozza, hogy a minta betöltse azt. Keresse meg az alkalmazáskódot, amely létrehozza/frissíti az ügynököt, csatlakoztassa oda az átvizsgált utasításokat, és ellenőrizze az eredményül kapott ügynök verziót a tesztelés előtt. Az utasítások nem adhatnak hozzáférést olyan adatokhoz vagy eszközökhöz, amelyeket Ön nem valósított meg.
+A mentés `custom-agents/shopper-agent-instructions.md` nem tölti be automatikusan a mintába. Keresse meg azt az alkalmazáskódot, amely létrehozza/vagy frissíti az ügynököt, kapcsolja hozzá az átnézett utasításokat, majd tesztelés előtt ellenőrizze az eredményül kapott ügynökverziót. Az utasítások nem adhatnak hozzáférést olyan adatokhoz vagy eszközökhöz, amelyeket nem valósított meg.
 
-Egy változtatást alkalmazzon egyszerre, telepítse újra az érintett komponenseket, majd futtassa újra az alapvonal kérdéseket és értékeléseket. Tartson meg egy működő revíziót összehasonlítás céljából. Az architektúra inspirációért lásd a [kiskereskedelmi tervrajzot](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), amely szintén nem egy teljes kiskereskedelmi alkalmazás.
+Egyszerre csak egy módosítást alkalmazzon, telepítse újra az érintett összetevőket, majd futtassa újra az alapállapot kérdéseit és az értékeléseket. Az összehasonlításhoz őrizzen meg egy működő verziót. Architektúrával kapcsolatos ötletekért tekintse meg a [kiskereskedelmi tervrajzot](https://github.com/microsoft/AZD-for-beginners/blob/main/examples/retail-scenario.md), amely szintén nem teljes kiskereskedelmi alkalmazás.
 
-!!! quote "A LAB VÉGÉRE RENDELKEZNIE KELL"
+> [!NOTE]
+> **A LABOR VÉGÉRE RENDELKEZNIE KELL**
 
     - [ ] A documented customization scope and cost/region checks
     - [ ] Evidence that retrieval and tracing work for your selected environment
     - [ ] Reviewed evaluation/red-teaming results, or a clear explanation of unmet prerequisites
     - [ ] A list of missing implementation work rather than a claim of automatic production readiness
 
-Folytassa a [Infrastruktúra lebontásával](6-Teardown-Infrastructure.md).
+Folytatás ezzel: [Az infrastruktúra lebontása](6-Teardown-Infrastructure.md).
 
 ---
 

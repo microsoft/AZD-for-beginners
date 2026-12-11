@@ -1,22 +1,22 @@
-# ਅਧਿਆਇ 5: ਬਹੁ-ਏਜੰਟ ਏਆਈ ਹੱਲ
+# ਅਧਿਆਇ 5: ਬਹੁ-ਏਜੰਟ AI ਹੱਲ
 
-**📚 ਕੋਰਸ**: [AZD ਸਿਖਰਾਂ ਲਈ](../../README.md) | **⏱️ ਮਿਆਦ**: 2-3 ਘੰਟੇ | **⭐ ਜਟਿਲਤਾ**: ਉੱਚ ਦਰਜੇ ਦੀ
+**📚 ਕੋਰਸ**: [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AZD](../../README.md) | **⏱️ ਮਿਆਦ**: 2-3 ਘੰਟੇ | **⭐ ਜਟਿਲਤਾ**: ਉੱਨਤ
 
 ---
 
-## ਝਲਕ
+## ਸੰਖੇਪ ਜਾਣਕਾਰੀ
 
-ਇਹ ਅਧਿਆਇ ਉੱਚ ਦਰਜੇ ਦੇ ਬਹੁ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਦੇ ਪੈਟਰਨ, ਏਜੰਟ ਆਰਕੀਸਟ੍ਰੇਸ਼ਨ, ਅਤੇ ਕਠਿਨ ਸਥਿਤੀਆਂ ਲਈ ਉਤਪਾਦਨ-ਤਯਾਰ ਏਆਈ ਡਿਪਲਾਇਮੈਂਟ ਕਵਰ ਕਰਦਾ ਹੈ।
+ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਗੁੰਝਲਦਾਰ ਦ੍ਰਿਸ਼ਾਂ ਲਈ ਉੱਨਤ ਬਹੁ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਪੈਟਰਨਾਂ, ਏਜੰਟ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਉਤਪਾਦਨ ਲਈ ਤਿਆਰ AI ਤੈਨਾਤੀਆਂ ਬਾਰੇ ਦੱਸਿਆ ਗਿਆ ਹੈ।
 
-> ਜੁਲਾਈ 2026 ਵਿੱਚ `azd 1.27.1` ਨਾਲ ਪ੍ਰਮਾਣਿਤ।
+> ਕਮਾਂਡ ਮਾਰਗਦਰਸ਼ਨ ਜਾਰੀ ਕੀਤੇ `azd 1.37.2` ਹਵਾਲੇ ਨਾਲ ਜਾਂਚਿਆ ਗਿਆ ਹੈ। ਕਲਾਊਡ ਤੈਨਾਤੀਆਂ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ।
 
 ## ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
 
-ਇਸ ਅਧਿਆਇ ਨੂੰ ਪੂਰਾ ਕਰਕੇ, ਤੁਸੀਂ:
-- ਬਹੁ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਪੈਟਰਨ ਸ理解 ਕਰੋगे
-- ਸਹਿ-ਸੰਯੁਕਤ ਏਆਈ ਏਜੰਟ ਸਿਸਟਮ ਡਿਪਲੋ ਕਰੋਂਗੇ
-- ਏਜੰਟ-ਟੂ-ਏਜੰਟ ਸੰਚਾਰ ਲਾਗੂ ਕਰਨਗੇ
-- ਉਤਪਾਦਨ-ਤਯਾਰ ਬਹੁ-ਏਜੰਟ ਹੱਲ ਬਣਾਓਗੇ
+ਇਸ ਅਧਿਆਇ ਨੂੰ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ:
+- ਬਹੁ-ਏਜੰਟ ਆਰਕੀਟੈਕਚਰ ਪੈਟਰਨਾਂ ਨੂੰ ਸਮਝੋਗੇ
+- ਤਾਲਮੇਲ ਵਾਲੇ AI ਏਜੰਟ ਸਿਸਟਮ ਤੈਨਾਤ ਕਰੋਗੇ
+- ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਸੰਚਾਰ ਲਾਗੂ ਕਰੋਗੇ
+- ਉਤਪਾਦਨ ਲਈ ਤਿਆਰ ਬਹੁ-ਏਜੰਟ ਹੱਲ ਬਣਾਓਗੇ
 
 ---
 
@@ -24,28 +24,30 @@
 
 | # | ਪਾਠ | ਵੇਰਵਾ | ਸਮਾਂ |
 |---|--------|-------------|------|
-| 1 | [ਬਹੁ-ਏਜੰਟ ਬੁਨਿਆਦੀ ਜਾਣਕਾਰੀ](multi-agent-basics.md) | ਹੱਥ-ਵਾਲਾ: `azd up` ਨਾਲ ਕਾਰਜਕਾਰੀ ਬਹੁ ਏਜੰਟ ਐਪ ਡਿਪਲੋ ਕਰੋ | 45 ਮਿੰਟ |
-| 2 | [ਸਹੀ-ਸੰਯੋਜਨ ਪੈਟਰਨ](../chapter-06-pre-deployment/coordination-patterns.md) | ਏਜੰਟ ਆਰਕੀਸਟ੍ਰੇਸ਼ਨ ਦੀਆਂ ਰਣਨੀਤੀਆਂ (ਅੱਗੇ ਅਧਿਆਇ 6 ਵਿੱਚ ਜਾਰੀ) | 30 ਮਿੰਟ |
-| 3 | [ARM ਟੈਮਪਲੇਟ ਡਿਪਲੋਇਮੈਂਟ](../../examples/retail-multiagent-arm-template/README.md) | ਇਕ-ਕਲਿੱਕ ਡਿਪਲੋਇਮੈਂਟ ਉਦਾਹਰਨ | 30 ਮਿੰਟ |
+| 1 | [ਬਹੁ-ਏਜੰਟ ਦੇ ਮੂਲ ਸਿਧਾਂਤ](multi-agent-basics.md) | ਅਭਿਆਸ: `azd up` ਨਾਲ ਚੱਲ ਰਹੀ ਬਹੁ-ਏਜੰਟ ਐਪ ਤੈਨਾਤ ਕਰੋ | 45 ਮਿੰਟ |
+| 2 | [ਤਾਲਮੇਲ ਪੈਟਰਨ](../chapter-06-pre-deployment/coordination-patterns.md) | ਏਜੰਟ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ ਰਣਨੀਤੀਆਂ (ਅਧਿਆਇ 6 ਵਿੱਚ ਜਾਰੀ) | 30 ਮਿੰਟ |
+| 3 | [ARM ਟੈਂਪਲੇਟ ਤੈਨਾਤੀ](../../examples/retail-multiagent-arm-template/README.md) | ਇੱਕ-ਕਲਿੱਕ ਤੈਨਾਤੀ ਦੀ ਉਦਾਹਰਨ | 30 ਮਿੰਟ |
 
-> **ਪਾਠ 1 ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।** ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਇਹ ਇਕੋ ਇੱਕ ਪੂਰੀ ਤਰ੍ਹਾਂ ਹੱਥ-ਵਾਲਾ, ਡਿਪਲੋਇਮੈਂਟਯੋਗ ਪਾਠ ਹੈ। ਪਾਠ 2 ਅਧਿਆਇ 6 ਵਿੱਚ ਹੈ (ਇਹ ਪੂਰਵ-ਡਿਪਲੋਇਮੈਂਟ ਯੋਜਨਾ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ ਹੈ), ਅਤੇ [ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ](../../examples/retail-scenario.md) ਇੱਕ ਆਰਕੀਟੈਕਚਰ ਨਕਸ਼ਾ ਹੈ—ਇੱਕ ਡਿਜ਼ਾਇਨ ਸੰਦਰਭ, ਨਾ ਕਿ ਇਕ-ਕਮਾਂਡ ਟੈਮਪਲੇਟ।
+> **ਪਾਠ 1 ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।** ਇਹ ਇਸ ਅਧਿਆਇ ਦਾ ਇਕੱਲਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਅਭਿਆਸ-ਆਧਾਰਿਤ, ਤੈਨਾਤ ਕਰਨ ਯੋਗ ਪਾਠ ਹੈ। ਪਾਠ 2 ਅਧਿਆਇ 6 ਵਿੱਚ ਹੈ (ਇਹ ਤੈਨਾਤੀ-ਪੂਰਵ ਯੋਜਨਾਬੰਦੀ ਨਾਲ ਸਾਂਝਾ ਹੈ), ਅਤੇ [ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ](../../examples/retail-scenario.md) ਇੱਕ ਆਰਕੀਟੈਕਚਰ ਬਲੂਪ੍ਰਿੰਟ ਹੈ—ਇੱਕ ਡਿਜ਼ਾਈਨ ਹਵਾਲਾ, ਨਾ ਕਿ ਇੱਕ-ਕਮਾਂਡ ਟੈਂਪਲੇਟ।
 
 ---
 
-## 🚀 ਤੇਜ਼ ਸ਼ੁਰੂਆਤ
+## 🚀 ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ
 
 ```bash
-# ਵਿਕਲਪ 1: ਇੱਕ ਟੈਮਪਲੇਟ ਤੋਂ ਤਾਇਨਾਤ ਕਰੋ
-azd init --template agent-openai-python-prompty
+# Option 1: Deploy the multi-agent template used in Lesson 1
+azd init --template Azure-Samples/contoso-creative-writer .
 azd up
 
-# ਵਿਕਲਪ 2: ਇੱਕ ਏਜੰਟ ਮੈਨਿਫੈਸਟ ਤੋਂ ਤਾਇਨਾਤ ਕਰੋ (azure.ai.agents ਐਕਸਟੇਂਸ਼ਨ ਦੀ ਲੋੜ ਹੈ)
-azd extension install azure.ai.agents
-azd ai agent init -m agent-manifest.yaml
+# Option 2: Initialize a Foundry agent interactively with the GA bundle
+azd ext install microsoft.foundry
+azd ai agent init
 azd up
 ```
 
-> **ਕਿਹੜਾ ਤਰੀਕਾ?** ਵਰਤੀ ਕਰੋ `azd init --template` ਕਿਸੇ ਕਾਰਜਕਾਰੀ ਨਮੂਨੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰਨ ਲਈ। ਜਦੋਂ ਤੁਹਾਡੇ ਕੋਲ ਆਪਣਾ ਏਜੰਟ ਮੈਨਿਫੈਸਟ ਹੋਵੇ ਤਾਂ ਵਰਤੀ ਕਰੋ `azd ai agent init`। ਪੂਰੇ ਵੇਰਵੇ ਲਈ ਵੇਖੋ [AZD AI CLI ਸੰਦਰਭ](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)।
+> **ਕਿਹੜਾ ਤਰੀਕਾ?** ਕੰਮ ਕਰਦੇ ਨਮੂਨੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰਨ ਲਈ `azd init --template` ਵਰਤੋ। ਇੰਟਰੈਕਟਿਵ ਤਰੀਕੇ ਨਾਲ `azd ai agent init` ਵਰਤੋ, ਜਾਂ ਮੌਜੂਦਾ ਏਜੰਟ ਪ੍ਰੋਜੈਕਟ ਅਪਣਾਉਣ ਲਈ `azd ai agent init --template <path-to-azure.yaml>` ਵਰਤੋ। ਵਰਜਨ ਲੋੜਾਂ ਅਤੇ ਮੁਲਾਂਕਣ ਮਾਈਗ੍ਰੇਸ਼ਨ ਲਈ [AZD AI CLI ਹਵਾਲਾ](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) ਵੇਖੋ।
+
+ਇਹ ਵਿਕਲਪ ਵੱਖ-ਵੱਖ ਖਾਲੀ ਫੋਲਡਰਾਂ ਵਿੱਚ ਚਲਾਓ। GA Foundry ਵਰਕਫਲੋ ਲਈ `azd >= 1.37.0` ਲਾਜ਼ਮੀ ਹੈ; ਇਸਦਾ ਇੰਟਰੈਕਟਿਵ ਪ੍ਰਵਾਹ ਤਾਲਮੇਲ ਪਾਠ ਵਿੱਚ ਦਿੱਤੀ ਕਸਟਮ Service Bus ਪਾਈਪਲਾਈਨ ਤਿਆਰ ਨਹੀਂ ਕਰਦਾ। ਸਥਾਨਕ ਜਾਂਚ, ਕੋਡ ਤੈਨਾਤੀ ਅਤੇ ਨਵੇਂ ਜਾਂ ਮੁੜ ਵਰਤੇ ਪ੍ਰੋਜੈਕਟ ਦੀ ਸਫ਼ਾਈ ਲਈ, [ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਦੀ ਗਾਈਡ](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) ਦੀ ਪਾਲਣਾ ਕਰੋ।
 
 ---
 
@@ -53,28 +55,28 @@ azd up
 
 ```mermaid
 graph TD
-    Orchestrator[ਆਰਕੀਸਟਰੈਟਰ ਏਜੰਟ<br/>ਬੇਨਤੀਆਂ ਰੂਟ ਕਰਦਾ ਹੈ, ਵਰਕਫ਼ਲੋ ਪ੍ਰਬੰਧਿਤ ਕਰਦਾ ਹੈ] --> Customer[ਗਾਹਕ ਏਜੰਟ<br/>ਉਪਭੋਗਤਾ ਪੁੱਛਗਿੱਛ, ਪਸੰਦਾਂ]
-    Orchestrator --> Inventory[ਸਟਾਕ ਏਜੰਟ<br/>ਸਟਾਕ ਪੱਧਰ, ਆਰਡਰ]
+    Orchestrator[Orchestrator Agent<br/>Routes requests, manages workflow] --> Customer[Customer Agent<br/>User queries, preferences]
+    Orchestrator --> Inventory[Inventory Agent<br/>Stock levels, orders]
 ```
 
 ---
 
-## 🎯 ਵਿਸ਼ੇਸ਼ ਹੱਲ: ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ
+## 🎯 ਪ੍ਰਮੁੱਖ ਹੱਲ: ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ
 
-[ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ](../../examples/retail-scenario.md) ਦਰਸਾਉਂਦਾ ਹੈ:
+[ਰਿਟੇਲ ਬਹੁ-ਏਜੰਟ ਹੱਲ](../../examples/retail-scenario.md) ਇਹ ਦਰਸਾਉਂਦਾ ਹੈ:
 
-- **ਗਾਹਕ ਏਜੰਟ**: ਯੂਜ਼ਰ ਵਿਆਪਾਰ ਅਤੇ ਪਸੰਦਾਂ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ
-- **ਸਟਾਕ ਏਜੰਟ**: ਸਟਾਕ ਅਤੇ ਆਰਡਰ ਪ੍ਰਕਿਰਿਆ ਦਾ ਪ੍ਰਬੰਧ ਕਰਦਾ ਹੈ
-- **ਆਰਕੀਸਟ੍ਰੇਟਰ**: ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਸਹਿ-ਸੰਯੋਜਨ ਕਰਦਾ ਹੈ
-- **ਸ਼ੇਅਰ ਕੀਤੀ ਯਾਦਦਾਸ਼ਤ**: ਬਹੁ-ਏਜੰਟ ਪ੍ਰਸੰਗ ਪ੍ਰਬੰਧਨ
+- **ਗਾਹਕ ਏਜੰਟ**: ਵਰਤੋਂਕਾਰਾਂ ਨਾਲ ਗੱਲਬਾਤ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀਆਂ ਪਸੰਦਾਂ ਸੰਭਾਲਦਾ ਹੈ
+- **ਵਸਤੂ-ਸੂਚੀ ਏਜੰਟ**: ਸਟਾਕ ਅਤੇ ਆਰਡਰ ਪ੍ਰਕਿਰਿਆ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਦਾ ਹੈ
+- **ਆਰਕੈਸਟ੍ਰੇਟਰ**: ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਤਾਲਮੇਲ ਕਰਦਾ ਹੈ
+- **ਸਾਂਝੀ ਮੈਮੋਰੀ**: ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਸੰਦਰਭ ਦਾ ਪ੍ਰਬੰਧਨ
 
-### ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਸੇਵਾ
+### ਵਰਤੀਆਂ ਗਈਆਂ ਸੇਵਾਵਾਂ
 
-| ਸੇਵਾ | ਮਕਸਦ |
+| ਸੇਵਾ | ਉਦੇਸ਼ |
 |---------|---------|
-| Microsoft Foundry Models | ਭਾਸ਼ਾ ਸਮਝਣ |
-| Azure AI Search | ਉਤਪਾਦ ਕੈਟਾਲੌਗ |
-| Cosmos DB | ਏਜੰਟ ਦੀ ਸਥਿਤੀ ਅਤੇ ਯਾਦਦਾਸ਼ਤ |
+| Microsoft Foundry Models | ਭਾਸ਼ਾ ਦੀ ਸਮਝ |
+| Azure AI Search | ਉਤਪਾਦ ਕੈਟਾਲਾਗ |
+| Cosmos DB | ਏਜੰਟ ਦੀ ਸਥਿਤੀ ਅਤੇ ਮੈਮੋਰੀ |
 | Container Apps | ਏਜੰਟ ਹੋਸਟਿੰਗ |
 | Application Insights | ਨਿਗਰਾਨੀ |
 
@@ -82,18 +84,18 @@ graph TD
 
 ## 🔗 ਨੈਵੀਗੇਸ਼ਨ
 
-| ਦਿਸ਼ਾ | ਅਧਿਆਇ |
+| ਦਿਸ਼ਾ | ਅਧਿਆਇ |
 |-----------|---------|
-| **ਪਿਛਲਾ** | [ਅਧਿਆਇ 4: ਢਾਂਚਾ](../chapter-04-infrastructure/README.md) |
-| **ਅਗਲਾ** | [ਅਧਿਆਇ 6: ਪੂਰਵਿਤ ਤਿਆਰੀ](../chapter-06-pre-deployment/README.md) |
+| **ਪਿਛਲਾ** | [ਅਧਿਆਇ 4: ਬੁਨਿਆਦੀ ਢਾਂਚਾ](../chapter-04-infrastructure/README.md) |
+| **ਅਗਲਾ** | [ਅਧਿਆਇ 6: ਤੈਨਾਤੀ-ਪੂਰਵ](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 ਸਬੰਧਿਤ ਸਰੋਤ
+## 📖 ਸੰਬੰਧਿਤ ਸਰੋਤ
 
-- [ਏਆਈ ਏਜੰਟ ਗਾਈਡ](../chapter-02-ai-development/agents.md)
-- [ਉਤਪਾਦਨ ਏਆਈ ਅਭ್ಯಾಸ](../chapter-08-production/production-ai-practices.md)
-- [ਏਆਈ ਟ੍ਰਬਲਸ਼ੂਟਿੰਗ](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [AI ਏਜੰਟਾਂ ਲਈ ਗਾਈਡ](../chapter-02-ai-development/agents.md)
+- [ਉਤਪਾਦਨ AI ਦੇ ਅਮਲ](../chapter-08-production/production-ai-practices.md)
+- [AI ਸਮੱਸਿਆ-ਨਿਵਾਰਣ](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

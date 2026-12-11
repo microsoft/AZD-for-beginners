@@ -1,6 +1,7 @@
-# 6. Altyapıyı Sökme
+# 6. Altyapıyı Kaldırma
 
-!!! tip "BU MODÜLÜN SONUNDA YAPABİLECEKLERİNİZ"
+> [!TIP]
+> **BU MODÜLÜN SONUNDA ŞUNLARI YAPABİLECEKSİNİZ:**
 
     - [ ] Understand the importance of resource cleanup and cost management
     - [ ] Use `azd down` to deprovision infrastructure safely
@@ -9,11 +10,12 @@
 
 ---
 
-## Bonus Egzersizler
+## Ek Alıştırmalar
 
-Projeyi sökmeden önce, açık uçlu keşif yapmak için birkaç dakika ayırın.
+Projeyi kaldırmadan önce, birkaç dakikanızı serbestçe keşif yapmaya ayırın.
 
-!!! info "Bu Keşif Tavsiyelerini Deneyin"
+> [!NOTE]
+> **Şu Keşif Önerilerini Deneyin**
 
     **Experiment with GitHub Copilot:**
     
@@ -29,20 +31,21 @@ Projeyi sökmeden önce, açık uçlu keşif yapmak için birkaç dakika ayırı
 
 ---
 
-## Altyapıyı Hizmetten Kaldırma
+## Altyapının Sağlamasını Kaldırma
 
-!!! warning "Eğer ayrıca GA hosted-agent egzersizini tamamladıysanız"
+> [!WARNING]
+> **GA barındırılan aracı alıştırmasını da tamamladıysanız**
 
     Check that exercise's environment separately. For a new Foundry project created by its AZD environment, `azd down` deletes the resource group and everything in it. For a reused Foundry project, it leaves the project, hosted agent, and other resources in place; remove only unwanted resources you own separately. Do not delete a shared project or resource group to clean up one agent. See the [hosted-agent cleanup guidance](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd#clean-up-resources).
 
-1. Altyapıyı sökme işlemi şu kadar kolaydır:
+1. Altyapıyı kaldırmak şu kadar kolaydır:
       
       ```bash title="" linenums="0"
       azd env list
       azd show
       azd down
       ```
-1. Seçilen ortamı doğrulayın ve silinecek kaynakları gözden geçirin. Bu Azure kaynaklarını kaldırır ve verileri yok edebilir. Bu öğrenme iş akışı için doğrulama istemini tutun. Tamamlandıktan sonra benzer bir çıktı göreceksiniz:
+1. Seçili ortamı doğrulayın ve silinecek kaynakları gözden geçirin. Bu işlem Azure kaynaklarını kaldırır ve verileri yok edebilir. Bu öğrenme iş akışı için onay istemini koruyun. İşlem tamamlandığında aşağıdakine benzer bir çıktı görürsünüz:
       
       ```text title="" linenums="0"
       ? Total resources to delete: 11, are you sure you want to continue? Yes
@@ -52,11 +55,11 @@ Projeyi sökmeden önce, açık uçlu keşif yapmak için birkaç dakika ayırı
       SUCCESS: Your application was removed from Azure in 11 minutes 4 seconds.
       ```
 
-1. Portalda silmeyi doğrulayın ve dağıtım kapsamı dışındaki kaynakları kontrol edin. Maliyet raporlaması ve kota güncellemeleri gecikebilir. Yerel `.azure` yapılandırması, açıkça kaldırılmadıkça kalır.
+1. Portaldan silme işlemini doğrulayın ve dağıtımın kapsamı dışındaki kaynakları kontrol edin. Maliyet raporlaması ve kota güncellemeleri gecikebilir. Yerel `.azure` yapılandırma, siz açıkça kaldırmadığınız sürece kalır.
 
-1. `azd down --purge` ayrıca desteklenen yumuşak silinmiş kaynakların kalıcı silinmesini talep eder. Kurtarma gerekmiyorsa ve saklama/silinebilirlik politikalarını anlıyorsanız bunu kullanın. Hemen kota serbest bırakma garantisi vermez.
+1. `azd down --purge` ayrıca desteklenen, geçici olarak silinmiş kaynakların kalıcı olarak silinmesini talep eder. Bunu yalnızca kurtarma gerekmiyorsa ve saklama/ve temizleme koruması ilkelerini anlıyorsanız kullanın. Kotanın hemen serbest kalacağını garanti etmez.
 
-1. Temizliği doğrulamak için yeniden dağıtmayın. Daha sonra yapılacak kasıtlı bir `azd up` kalan yerel girdileri kullanarak kaynakları yeniden oluşturabilir ve tekrar ücretlendirme yapar. Model güncellemeleri genellikle desteklenen yapılandırma değişiklikleriyle yapılır, sökme ile değil.
+1. Temizliği doğrulamak için yeniden dağıtım yapmayın. Daha sonra bilinçli olarak çalıştırılan bir `azd up` kalan yerel girdileri kullanarak kaynakları yeniden oluşturabilir ve yeniden ücretlendirilmenize neden olabilir. Model güncellemelerinde normalde altyapıyı kaldırmak yerine desteklenen sağlama değişiklikleri kullanılır.
 
 ---
 

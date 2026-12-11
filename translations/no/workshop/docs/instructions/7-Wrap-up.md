@@ -1,6 +1,7 @@
-# 7. Oppsummering og neste skritt
+# 7. Oppsummering og neste steg
 
-!!! tip "DE VIKTIGSTE BUDSKAPENE ER"
+> [!TIP]
+> **DE VIKTIGSTE HOVEDPOENGENE ER**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,87 +10,87 @@
 
 ---
 
-## 1. Hva du har oppnådd
+## 1. Dette har du oppnådd
 
-Gratulerer! I denne workshopen har du med suksess:
+Gratulerer! I denne workshopen har du fullført:
 
 | Modul | Oppnåelse |
 |:---|:---|
 | **Modul 1** | Oppdaget Azure Developer CLI og valgt en AI-mal |
-| **Modul 2** | Distribuert og validert en komplett AI-agentløsning |
-| **Modul 3** | De-konstruert malen for å forstå arkitekturen |
-| **Modul 4** | Utforsket `azure.yaml` konfigurasjon og livssyklus-kroker |
+| **Modul 2** | Distribuert og validert en komplett løsning med AI-agenter |
+| **Modul 3** | Brutt ned malen for å forstå arkitekturen |
+| **Modul 4** | Utforsket `azure.yaml` konfigurasjon og livssykluskroker |
 | **Modul 5** | Tilpasset malen til ditt eget scenario |
-| **Modul 6** | Trygt demontert infrastruktur og håndtert ressurser |
+| **Modul 6** | Fjernet infrastrukturen på en trygg måte og administrert ressurser |
 
 ---
 
-## 2. Viktige konsepter mestret
+## 2. Viktige konsepter du har lært
 
 ### Azure Developer CLI (azd)
-- `azd init` - Initialiser prosjekter fra maler
-- `azd up` - Tilby og distribuer med én kommando
-- `azd env` - Administrer miljøvariabler
-- `azd down` - Rydd opp ressurser trygt
+- `azd init` – Initialisere prosjekter fra maler
+- `azd up` – Klargjøre og distribuere med én kommando
+- `azd env` – Administrere miljøvariabler
+- `azd down` – Rydde opp i ressurser på en trygg måte
 
-### AZD-malstruktur
-- `azure.yaml` - Konfigurasjons- og distribusjons-kroker
-- `infra/` - Bicep infrastruktur-som-kode
-- `src/` - Applikasjonskildekode
-- `scripts/` - Automatiserings- og oppsettskript
+### Strukturen til AZD-maler
+- `azure.yaml` – Konfigurasjons- og distribusjonskroker
+- `infra/` – Infrastruktur som kode med Bicep
+- `src/` – Kildekode for applikasjoner
+- `scripts/` – Skript for automatisering og oppsett
 
-### Microsoft Foundry-funksjoner
+### Funksjoner i Microsoft Foundry
 - AI Agent Service for intelligente assistenter
-- Fil-søk og Azure AI-søk for kunnskapsinnhenting
+- File Search og Azure AI Search for kunnskapshenting
 - Innebygd sporing, overvåking og evaluering
-- Red teaming for sikkerhetsvalidering av AI
+- Red teaming for validering av AI-sikkerhet
 
 ---
 
-## 3. Fortsett din læringsreise
+## 3. Fortsett læringsreisen
 
 ### Anbefalte neste steg
 
-| Vei | Ressurs | Tid |
+| Læringsløp | Ressurs | Tid |
 |:---|:---|:---|
-| **Fullfør kurs** | [AZD for nybegynnere-kurrikulum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Selvstyrt |
-| **Prøv en annen mal** | [Microsoft Foundry-maler](https://ai.azure.com/templates) | 1-2 timer |
-| **Fordypning** | [Azure Developer CLI-dokumentasjon](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Pågående |
+| **Fullfør kurset** | [AZD for Beginners-læreplanen](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Lær i eget tempo |
+| **Prøv en annen mal** | [Microsoft Foundry-maler](https://ai.azure.com/templates) | 1–2 timer |
+| **Gå i dybden** | [Dokumentasjon for Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Fortløpende |
 | **Fellesskap** | [Azure Discord](https://aka.ms/foundry/discord) | Bli med i dag! |
 
-### Forslåtte maler å prøve neste
+### Foreslåtte maler å prøve videre
 
-1. **[Kom i gang med AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Grunnleggende chat med dine data
-2. **[Azure Search OpenAI-demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Avanserte RAG-mønstre
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Enterprise retail-scenarier
+1. **[Kom i gang med AI-chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** – Grunnleggende chat med dataene dine
+2. **[Azure Search OpenAI-demo](https://github.com/Azure-Samples/azure-search-openai-demo)** – Avanserte RAG-mønstre
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** – Scenarier for detaljhandel i større virksomheter
 
 ---
 
-## 4. Workshop-utfordring
+## 4. Utfordring for workshopen
 
 Klar til å teste ferdighetene dine? Prøv disse utfordringene:
 
 | Utfordring | Beskrivelse | Vanskelighetsgrad |
 |:---|:---|:---|
-| **1. Multi-Agent Scenario** | Distribuer og tilpass for en annen bransje (f.eks. helsevesen, finans) | ⭐⭐ |
-| **2. Egendefinert kunnskapsbase** | Legg til dine egne datafiler og lag en egendefinert søkeindeks | ⭐⭐⭐ |
-| **3. Produksjonsdistribusjon** | Sett opp CI/CD med GitHub Actions ved bruk av `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Scenario med flere agenter** | Distribuer og tilpass for en annen bransje (f.eks. helsevesen, finans) | ⭐⭐ |
+| **2. Egendefinert kunnskapsbase** | Legg til dine egne datafiler og opprett en egendefinert søkeindeks | ⭐⭐⭐ |
+| **3. Produksjonsdistribusjon** | Sett opp CI/CD med GitHub Actions ved hjelp av `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Del din tilbakemelding
+## 5. Del tilbakemeldingene dine
 
-Din tilbakemelding hjelper oss å forbedre denne workshopen!
+Tilbakemeldingene dine hjelper oss med å forbedre denne workshopen!
 
-- **GitHub Issues**: [Legg inn tilbakemelding](https://github.com/microsoft/azd-for-beginners/issues) - tag med `Workshop`
-- **Discord**: Bli med i [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - legg ut i `#get-help`
-- **Bidrag**: Hjelp med å forbedre workshopen ved å sende inn pull requests!
+- **GitHub Issues**: [Legg ut tilbakemelding](https://github.com/microsoft/azd-for-beginners/issues) – merk med `Workshop`
+- **Discord**: Bli med i [Microsoft Foundry Discord](https://aka.ms/foundry/discord) – legg ut i `#get-help`
+- **Bidrag**: Hjelp oss med å forbedre workshopen ved å sende inn pull-forespørsler!
 
 ---
 
 ## Takk! 🎉
 
-Takk for at du fullførte AZD for AI-utviklerworkshopen. Vi håper denne opplevelsen har gitt deg ferdigheter og selvtillit til å bygge og distribuere AI-applikasjoner på Azure.
+Takk for at du fullførte workshopen AZD for AI Developers. Vi håper denne erfaringen har gitt deg ferdighetene og selvtilliten du trenger for å bygge og distribuere AI-applikasjoner på Azure.
 
 **Fortsett å bygge, fortsett å lære, og velkommen til Azure AI-utviklerfellesskapet!**
 
@@ -97,9 +98,9 @@ Takk for at du fullførte AZD for AI-utviklerworkshopen. Vi håper denne oppleve
 
 | | |
 |:---|:---|
-| **📚 Kurs Hjem** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 Dokumentasjon** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI-maler** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
+| **📚 Kursoversikt** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Dokumentasjon** | [Azure Developer CLI-dokumentasjon](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ AI-maler** | [Microsoft Foundry-maler](https://ai.azure.com/templates) |
 | **💬 Fellesskap** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---

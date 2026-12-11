@@ -1,221 +1,26 @@
-# 4. テンプレートの構成
+# 4. テンプレートを構成する
 
-!!! tip "このモジュールの終了時までにできること"
+> [!TIP]
+> **このモジュールを終えると、次のことができるようになります:**
 
-    - [ ] `azure.yaml` の目的を理解する
-    - [ ] `azure.yaml` の構造を理解する
-    - [ ] azd ライフサイクルの `hooks` の価値を理解する
-    - [ ] **ラボ 4:** 環境変数を調査して変更する
-
----
-
-!!! prompt "`azure.yaml` ファイルは何をしますか？コードフェンスを使って行ごとに説明してください"
-
-      `azure.yaml` ファイルは **Azure Developer CLI (azd) の構成ファイル** です。インフラストラクチャ、サービス、デプロイ用フック、環境変数など、アプリケーションを Azure にどのようにデプロイするかを定義します。
+    - [ ] Explain the purpose and structure of `azure.yaml`
+    - [ ] Distinguish application services, infrastructure parameters, and lifecycle hooks
+    - [ ] Configure the selected environment using inputs supported by the template
+    - [ ] **Lab 4:** Review a configuration change before provisioning it
 
 ---
 
-## 1. 目的と機能
+## 1. 実際のテンプレートから始める
 
-この `azure.yaml` ファイルは、AI エージェントアプリケーションのための <strong>デプロイの設計図</strong> として機能します。これにより以下を行います：
+初期化したリポジトリで、 [`azure.yaml` 「Get Started with AI Agents」にある](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/azure.yaml) を開きます。上流のテンプレートは、このワークショップとは独立して変更される場合があります。以下の <strong>抜粋</strong> は2026年11月4日時点で確認したもので、ファイル全体の代わりにはなりません。
 
-1. デプロイ前に環境を <strong>検証する</strong>
-2. Azure AI サービス（AI Hub、AI Project、Search など）を <strong>プロビジョニングする</strong>
-3. Python アプリケーションを **Azure Container Apps にデプロイする**
-4. チャットおよび埋め込み機能のための **AI モデルを構成する**
-5. AI アプリケーションのための <strong>監視とトレーシングを設定する</strong>
-6. 新規および既存の **Azure AI プロジェクトのシナリオの両方を処理する**
-
-このファイルにより、適切な検証、プロビジョニング、およびデプロイ後の構成を伴う完全な AI エージェントソリューションを、ワンコマンド（`azd up`）でデプロイできます。
-
-??? info "表示を展開: `azure.yaml`"
-
-      `azure.yaml` ファイルは、Azure Developer CLI がこの AI エージェントアプリケーションを Azure にどのようにデプロイおよび管理するかを定義します。行ごとに分解して説明します。
-
-      ```yaml title="" linenums="0"
-
-      # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-      # TODO: do we need hooks? 
-      # TODO: do we need all of the variables?
-
-      name: azd-get-started-with-ai-agents
-      metadata:
-      template: azd-get-started-with-ai-agents@1.0.2
-      requiredVersions:
-      azd: ">=1.14.0"
-
-      hooks:
-      preup:
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-            interactive: true
-            continueOnError: false
-      windows:
-            shell: pwsh
-            run: ./scripts/validate_env_vars.ps1
-            interactive: true
-            continueOnError: false      
-      postprovision:
-      windows:
-            shell: pwsh
-            run: ./scripts/write_env.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-            continueOnError: true
-            interactive: true
-      postdeploy:
-      windows:
-            shell: pwsh
-            run: ./scripts/postdeploy.ps1
-            continueOnError: true
-            interactive: true
-      posix:
-            shell: sh
-            run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-            continueOnError: true
-            interactive: true
-      services:
-      api_and_frontend:
-      project: ./src
-      language: py
-      host: containerapp
-      docker:
-            image: api_and_frontend
-            remoteBuild: true
-      pipeline:
-      variables:
-      - AZURE_RESOURCE_GROUP
-      - AZURE_AIHUB_NAME
-      - AZURE_AIPROJECT_NAME
-      - AZURE_AISERVICES_NAME
-      - AZURE_SEARCH_SERVICE_NAME
-      - AZURE_APPLICATION_INSIGHTS_NAME
-      - AZURE_CONTAINER_REGISTRY_NAME
-      - AZURE_KEYVAULT_NAME
-      - AZURE_STORAGE_ACCOUNT_NAME
-      - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-      - USE_CONTAINER_REGISTRY
-      - USE_APPLICATION_INSIGHTS
-      - USE_AZURE_AI_SEARCH_SERVICE
-      - AZURE_AI_AGENT_NAME
-      - AZURE_AI_AGENT_ID
-      - AZURE_AI_AGENT_DEPLOYMENT_NAME
-      - AZURE_AI_AGENT_DEPLOYMENT_SKU
-      - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-      - AZURE_AI_AGENT_MODEL_NAME
-      - AZURE_AI_AGENT_MODEL_FORMAT
-      - AZURE_AI_AGENT_MODEL_VERSION
-      - AZURE_AI_EMBED_DEPLOYMENT_NAME
-      - AZURE_AI_EMBED_DEPLOYMENT_SKU
-      - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-      - AZURE_AI_EMBED_MODEL_NAME
-      - AZURE_AI_EMBED_MODEL_FORMAT
-      - AZURE_AI_EMBED_MODEL_VERSION
-      - AZURE_AI_EMBED_DIMENSIONS
-      - AZURE_AI_SEARCH_INDEX_NAME
-      - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-      - AZURE_EXISTING_AIPROJECT_ENDPOINT
-      - AZURE_EXISTING_AGENT_ID
-      - ENABLE_AZURE_MONITOR_TRACING
-      - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-      ```
-
----
-
-## 2. ファイルの分解
-
-ファイルをセクションごとに見て、何をしているのか、そしてなぜそうするのかを理解しましょう。
-
-### 2.1 **ヘッダーとスキーマ (1-3)**
-
-```yaml title="" linenums="0"
+```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-```
-
-- **Line 1**: IDE サポートと IntelliSense のために YAML ランゲージサーバーのスキーマ検証を提供します
-
-### 2.2 プロジェクトのメタデータ (5-10)
-
-```yaml title="" linenums="0"
 name: azd-get-started-with-ai-agents
 metadata:
-  template: azd-get-started-with-ai-agents@1.0.2
+  template: azd-get-started-with-ai-agents@2.5.0
 requiredVersions:
   azd: ">=1.14.0"
-```
-
-- **Line 5**: Azure Developer CLI が使用するプロジェクト名を定義します
-- **Lines 6-7**: これはテンプレート バージョン 1.0.2 に基づいていることを指定します
-- **Lines 8-9**: Azure Developer CLI のバージョン 1.14.0 以上を要求します
-
-### 2.3 デプロイフック (11-40)
-
-```yaml title="" linenums="0"
-hooks:
-  preup:
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/validate_env_vars.sh; ./scripts/validate_env_vars.sh
-      interactive: true
-      continueOnError: false
-    windows:
-      shell: pwsh
-      run: ./scripts/validate_env_vars.ps1
-      interactive: true
-      continueOnError: false      
-```
-
-- **Lines 11-20**: <strong>事前デプロイフック</strong> - `azd up` の前に実行されます
-
-      - Unix/Linux 上: 検証スクリプトを実行可能にして実行します
-      - Windows 上: PowerShell の検証スクリプトを実行します
-      - どちらも対話型で、失敗した場合はデプロイを停止します
-
-```yaml  title="" linenums="0"
-  postprovision:
-    windows:
-      shell: pwsh
-      run: ./scripts/write_env.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/write_env.sh; ./scripts/write_env.sh;
-      continueOnError: true
-      interactive: true
-```
-- **Lines 21-30**: <strong>プロビジョニング後フック</strong> - Azure リソースが作成された後に実行されます
-
-  - 環境変数を書き込むスクリプトを実行します
-  - これらのスクリプトが失敗してもデプロイを継続します（`continueOnError: true`）
-
-```yaml title="" linenums="0"
-  postdeploy:
-    windows:
-      shell: pwsh
-      run: ./scripts/postdeploy.ps1
-      continueOnError: true
-      interactive: true
-    posix:
-      shell: sh
-      run: chmod u+r+x ./scripts/postdeploy.sh; ./scripts/postdeploy.sh;
-      continueOnError: true
-      interactive: true
-```
-- **Lines 31-40**: <strong>デプロイ後フック</strong> - アプリケーションのデプロイ後に実行されます
-
-  - 最終セットアップスクリプトを実行します
-  - スクリプトが失敗しても継続します
-
-### 2.4 サービス構成 (41-48)
-
-これはデプロイするアプリケーションサービスを構成します。
-
-```yaml title="" linenums="0"
 services:
   api_and_frontend:
     project: ./src
@@ -226,162 +31,110 @@ services:
       remoteBuild: true
 ```
 
-- **Line 42**: "api_and_frontend" という名前のサービスを定義します
-- **Line 43**: ソースコードとして `./src` ディレクトリを指します
-- **Line 44**: プログラミング言語として Python を指定します
-- **Line 45**: ホスティングプラットフォームに Azure Container Apps を使用します
-- **Lines 46-48**: Docker の構成
+- `name` AZDプロジェクトを識別し、 `metadata.template` テンプレートのバージョンを記録します。
+- `requiredVersions.azd` テンプレートが要求する最小バージョンであり、古いCLIを使い続けることを推奨するものではありません。現在サポートされているAZDリリースを使用してください。
+- `services` アプリケーションのデプロイ先を定義します。このテンプレートでは、Python APIとフロントエンドを1つのContainer Appsサービスとしてデプロイします。
+- `project` を基準とした相対パスで、 `azure.yaml`.
+- `remoteBuild` リモートコンテナビルドを要求します。IDには引き続き、必要なAzure権限が必要です。
 
-      - "api_and_frontend" をイメージ名として使用します
-      - Docker イメージをローカルではなく Azure 上でリモートにビルドします
+テンプレートのBicepファイルは、 `infra/`だけでなく、 `services` 一覧だけでもなく、Microsoft Foundry、モデルのデプロイ、ストレージ、オプションのAI Searchなどのリソースを宣言します。
 
-### 2.5 パイプライン変数 (49-76)
+## 2. ライフサイクルフックを理解する
 
-これらは自動化のために CI/CD パイプラインで `azd` を実行する際に役立つ変数です
+テンプレートの `hooks` セクションと、参照されているスクリプトを確認してからテンプレートを実行してください。確認したバージョンには、次のものが含まれています。
 
-```yaml title="" linenums="0"
-pipeline:
-  variables:
-    - AZURE_RESOURCE_GROUP
-    - AZURE_AIHUB_NAME
-    - AZURE_AIPROJECT_NAME
-    - AZURE_AISERVICES_NAME
-    - AZURE_SEARCH_SERVICE_NAME
-    - AZURE_APPLICATION_INSIGHTS_NAME
-    - AZURE_CONTAINER_REGISTRY_NAME
-    - AZURE_KEYVAULT_NAME
-    - AZURE_STORAGE_ACCOUNT_NAME
-    - AZURE_LOG_ANALYTICS_WORKSPACE_NAME
-    - USE_CONTAINER_REGISTRY
-    - USE_APPLICATION_INSIGHTS
-    - USE_AZURE_AI_SEARCH_SERVICE
-    - AZURE_AI_AGENT_NAME
-    - AZURE_AI_AGENT_ID
-    - AZURE_AI_AGENT_DEPLOYMENT_NAME
-    - AZURE_AI_AGENT_DEPLOYMENT_SKU
-    - AZURE_AI_AGENT_DEPLOYMENT_CAPACITY
-    - AZURE_AI_AGENT_MODEL_NAME
-    - AZURE_AI_AGENT_MODEL_FORMAT
-    - AZURE_AI_AGENT_MODEL_VERSION
-    - AZURE_AI_EMBED_DEPLOYMENT_NAME
-    - AZURE_AI_EMBED_DEPLOYMENT_SKU
-    - AZURE_AI_EMBED_DEPLOYMENT_CAPACITY
-    - AZURE_AI_EMBED_MODEL_NAME
-    - AZURE_AI_EMBED_MODEL_FORMAT
-    - AZURE_AI_EMBED_MODEL_VERSION
-    - AZURE_AI_EMBED_DIMENSIONS
-    - AZURE_AI_SEARCH_INDEX_NAME
-    - AZURE_EXISTING_AIPROJECT_RESOURCE_ID
-    - AZURE_EXISTING_AIPROJECT_ENDPOINT
-    - AZURE_EXISTING_AGENT_ID
-    - ENABLE_AZURE_MONITOR_TRACING
-    - AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED
-```
+| フック | 目的 | 重要な動作 |
+|------|---------|--------------------|
+| `preup` | テンプレートの環境入力を検証してから、 `up` ワークフローを実行する | プラットフォーム固有のシェルスクリプトは、失敗するとワークフローを停止する場合がある |
+| `postdeploy` | アプリケーションのデプロイ後に、テンプレート固有のセットアップを実行する | とスクリプトの出力を確認してください。デプロイが成功しても、すべてのセットアップタスクが成功したとは限りません `continueOnError` フック |
 
-このセクションでは、<strong>デプロイ中</strong> に使用される環境変数をカテゴリ別に定義しています:
+このバージョンには、以前の <strong>は</strong> フックが `postprovision` / `write_env` 含まれていません。以前のワークショップ資料に記載されているフックです。存在しなくなったスクリプトへのフック参照をコピーしないでください。
 
-- **Azure リソース名（Lines 51-60）**:
-      - リソース グループ、AI Hub、AI Project などのコア Azure サービスのリソース名
-- **機能フラグ（Lines 61-63）**:
-      - 特定の Azure サービスを有効/無効にするブール変数
-- **AI エージェント構成（Lines 64-71）**:
-      - 名前、ID、デプロイ設定、モデルの詳細を含むメイン AI エージェントの構成
-- **AI 埋め込み構成（Lines 72-79）**:
-      - ベクトル検索に使用される埋め込みモデルの構成
-- **検索と監視（Lines 80-84）**:
-      - 検索インデックス名、既存リソースの ID、および監視/トレーシング設定
+フックキーはライフサイクルイベントを選択し、 `posix` と `windows` はプラットフォームごとの実装を選択します。 `shell`, `run`, `interactive`、そして `continueOnError` が実行を制御します。これらはユーザーの権限で実行されるスクリプトなので、アプリケーションコードと同じように確認してください。
 
----
+ライフサイクル全体については、 [AZDのフックに関するドキュメント](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility) を参照してください。
 
-## 3. 環境変数を知る
-以下の環境変数は、主な目的別に整理されており、デプロイの構成や動作を制御します。ほとんどの変数には妥当なデフォルトが設定されていますが、既存の Azure リソースや要件に合わせてカスタマイズできます。
+## 3. 環境入力からインフラストラクチャまでを追う
 
-### 3.1 必須変数 
+初期化したサンプルリポジトリで、次のコマンドを実行します。
 
-```bash title="" linenums="0"
-# Azureのコア構成
-AZURE_ENV_NAME                    # 環境名（リソース命名に使用）
-AZURE_LOCATION                    # デプロイ先リージョン
-AZURE_SUBSCRIPTION_ID             # 対象サブスクリプション
-AZURE_RESOURCE_GROUP              # リソースグループ名
-AZURE_PRINCIPAL_ID                # RBAC用のユーザープリンシパル
-
-# リソース名（指定されていない場合は自動生成）
-AZURE_AIHUB_NAME                  # Microsoft Foundry ハブ名
-AZURE_AIPROJECT_NAME              # AIプロジェクト名
-AZURE_AISERVICES_NAME             # AIサービスアカウント名
-AZURE_STORAGE_ACCOUNT_NAME        # ストレージアカウント名
-AZURE_CONTAINER_REGISTRY_NAME     # コンテナレジストリ名
-AZURE_KEYVAULT_NAME               # Key Vault名（使用する場合）
-```
-
-### 3.2 モデル構成 
-```bash title="" linenums="0"
-# チャットモデルの構成
-AZURE_AI_AGENT_MODEL_NAME         # デフォルト: gpt-4.1-mini
-AZURE_AI_AGENT_MODEL_FORMAT       # デフォルト: OpenAI（または Microsoft）
-AZURE_AI_AGENT_MODEL_VERSION      # デフォルト: 利用可能な最新版
-AZURE_AI_AGENT_DEPLOYMENT_NAME    # チャットモデルのデプロイ名
-AZURE_AI_AGENT_DEPLOYMENT_SKU     # デフォルト: 標準
-AZURE_AI_AGENT_DEPLOYMENT_CAPACITY # デフォルト: 80（千単位のTPM）
-
-# 埋め込みモデルの構成
-AZURE_AI_EMBED_MODEL_NAME         # デフォルト: text-embedding-3-small
-AZURE_AI_EMBED_MODEL_FORMAT       # デフォルト: OpenAI
-AZURE_AI_EMBED_MODEL_VERSION      # デフォルト: 利用可能な最新版
-AZURE_AI_EMBED_DEPLOYMENT_NAME    # 埋め込み用のデプロイ名
-AZURE_AI_EMBED_DEPLOYMENT_SKU     # デフォルト: 標準
-AZURE_AI_EMBED_DEPLOYMENT_CAPACITY # デフォルト: 50（千単位のTPM）
-
-# エージェントの構成
-AZURE_AI_AGENT_NAME               # エージェントの表示名
-AZURE_EXISTING_AGENT_ID           # 既存のエージェントを使用（任意）
-```
-
-### 3.3 機能トグル
-```bash title="" linenums="0"
-# オプションサービス
-USE_APPLICATION_INSIGHTS         # デフォルト: true
-USE_AZURE_AI_SEARCH_SERVICE      # デフォルト: false
-USE_CONTAINER_REGISTRY           # デフォルト: true
-
-# 監視とトレーシング
-ENABLE_AZURE_MONITOR_TRACING     # デフォルト: false
-AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED # デフォルト: false
-
-# 検索設定
-AZURE_AI_SEARCH_INDEX_NAME       # 検索インデックス名
-AZURE_SEARCH_SERVICE_NAME        # 検索サービス名
-```
-
-### 3.4 AI プロジェクト構成 
-```bash title="" linenums="0"
-# 既存のリソースを使用する
-AZURE_EXISTING_AIPROJECT_RESOURCE_ID    # 既存のAIプロジェクトの完全なリソース ID
-AZURE_EXISTING_AIPROJECT_ENDPOINT       # 既存のプロジェクトのエンドポイント URL
-```
-
-### 3.5 変数の確認
-
-Azure Developer CLI を使用して、環境変数を表示および管理します:
-
-```bash title="" linenums="0"
-# 現在の環境のすべての環境変数を表示する
-azd env get-values
-
-# 特定の環境変数を取得する
+```bash
+azd env list
 azd env get-value AZURE_ENV_NAME
-
-# 環境変数を設定する
-azd env set AZURE_LOCATION eastus
-
-# .envファイルから複数の変数を設定する
-azd env set --from-file .env
+azd env get-value AZURE_LOCATION
 ```
+
+を確認すると、テンプレートが実際に使用する環境変数がわかります。任意の名前を `infra/main.parameters.json` で設定しても、Azureリソースが自動的に変更されるわけではありません。 `azd env set` を指定するだけでは、Azureリソースは自動的に変更されません。
+
+確認したデフォルト値は次のとおりです。
+
+| 入力 | デフォルト値 / の用途 |
+|-------|-------------------|
+| `AZURE_AI_AGENT_MODEL_NAME` | `gpt-5-mini` |
+| `AZURE_AI_AGENT_MODEL_VERSION` | `2025-08-07` |
+| `AZURE_AI_AGENT_DEPLOYMENT_SKU` | `GlobalStandard` |
+| `AZURE_AI_AGENT_DEPLOYMENT_CAPACITY` | `80`。クォータの単位はモデルとデプロイの種類によって異なります |
+| `AZURE_AI_EMBED_MODEL_NAME` | `text-embedding-3-small` |
+| `AZURE_AI_EMBED_DIMENSIONS` | `1536` |
+| `USE_APPLICATION_INSIGHTS` | `true` |
+| `USE_AZURE_AI_SEARCH_SERVICE` | `false` |
+| `ENABLE_AZURE_MONITOR_TRACING` | `false` |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false`。データの取り扱いを確認するまでは無効のままにしてください |
+
+これらはサンプル固有の入力であり、AZD全体に適用される設定ではありません。モデル、SKU、容量、場所を選ぶ前に、 [モデルとリージョンのサポートに関するドキュメント](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support) とサブスクリプションのクォータを確認してください。すべての容量単位が毎分1,000トークンを意味するわけではありません。
+
+別のチャットモデルを選択するには、互換性のある **名前、バージョン、形式、SKU、容量をまとめて**, 次に従って更新します。 [サンプルのカスタマイズガイド](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md)。名前だけを変更すると、バージョンやデプロイの種類に互換性がなくなる場合があります。
+
+## 4. 演習：オプションの検索とトレースを有効にする
+
+> [!WARNING]
+> **これらの設定を有効にすると、課金対象のリソースが追加される場合があります。**
+
+    Check the planned resources and current Azure prices first. Provisioning preview is not a cost estimator. Enabling search does not create your custom document index or ingest a product catalog automatically.
+
+```bash
+azd env set USE_AZURE_AI_SEARCH_SERVICE true
+azd env set USE_APPLICATION_INSIGHTS true
+azd env set ENABLE_AZURE_MONITOR_TRACING true
+
+# Inspect the infrastructure changes and any configured preview hooks
+azd provision --preview
+
+# Apply the resource changes and deploy the application
+azd up
+```
+
+インフラストラクチャの変更にはプロビジョニングが必要です。 `azd deploy` だけではアプリケーションサービスのみがデプロイされます。検索インデックス作成とサポートされている検索拡張オプションについては、 [AI Searchガイド](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/ai_search.md)に従ってください。モニタリングについては、 [可観測性ガイド](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md).
+
+プロンプト/と応答のコンテンツ記録は、必要な同意、アクセス制御、保持ポリシー、機密情報のマスキングがない状態で、実際の顧客データに対して有効にしないでください。
+
+## 5. 既存のリソースとCI/CD
+
+既存のFoundryプロジェクトを再利用するには、サンプルの [既存リソースに関する手順](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deploy_customization.md#use-existing-resources)に従ってください。 `AZURE_EXISTING_AIPROJECT_RESOURCE_ID` を設定するとデプロイ経路が変わります。この場合、テンプレートはApplication InsightsやAI Searchを作成しません。依存関係、ロールの割り当て、モデルのデプロイを明示的に確認してください。
+
+の `pipeline.variables` セクションは、生成されるパイプラインに渡す値を制御するものであり、シークレットの保管場所ではなく、Azureリソースも作成しません。アプリではマネージドIDを、CI/CDではOIDCを優先してください。AZDの環境ファイルは平文なので、コミットしないでください。
+
+AZDでは、信頼できるローカルで用意したdotenvファイルをインポートできます。
+
+```bash
+azd env set --file .env
+```
+
+インポートする前にそのファイルを確認してください。また、シークレットを含む環境ファイルを共有ターミナルやCIログに出力しないでください。
+
+## 6. 理解度を確認する
+
+- どの `azure.yaml` サービスがアプリケーションをデプロイしますか？
+- 変更した各値は、どのインフラストラクチャパラメーターに反映されますか？
+- どの変更に、デプロイだけでなくプロビジョニングが必要ですか？
+- 選択したリージョンとサブスクリプションは、そのモデルとクォータに対応していますか？
+- すべてのセットアップフックは成功しましたか。また、デプロイされたアプリケーションの動作を確認できますか？
+
+次は [テンプレートのカスタマイズ](5-Customize-AI-Template.md).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:
-この文書は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性には努めていますが、自動翻訳には誤りや不正確な表現が含まれる場合があることにご注意ください。原文（原語）の文書を権威ある情報源と見なしてください。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤訳について、当方は一切責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

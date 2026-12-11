@@ -1,6 +1,7 @@
 # 3. 解构模板
 
-!!! tip "在本模块结束时，您将能够"
+> [!TIP]
+> **完成本模块后，你将能够：**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

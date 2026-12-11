@@ -1,6 +1,7 @@
-# 1. Wählen Sie eine Vorlage aus
+# 1. Eine Vorlage auswählen
 
-!!! tip "AM ENDE DIESES MODULS WERDEN SIE IN DER LAGE SEIN"
+> [!TIP]
+> **Am Ende dieses Moduls können Sie:**
 
     - [ ] Describe what AZD templates are
     - [ ] Discover and use AZD templates for AI
@@ -9,35 +10,35 @@
 
 ---
 
-## 1. Eine Analogie zum Bau
+## 1. Eine Analogie zum Bauen
 
-Eine moderne, unternehmensgerechte KI-Anwendung _von Grund auf_ zu bauen, kann einschüchternd sein. Es ist ein bisschen so, als würde man sein neues Zuhause selbst Stein für Stein errichten. Ja, das ist machbar! Aber es ist nicht der effektivste Weg, um das gewünschte Endergebnis zu erzielen!
+Eine moderne, für Unternehmen geeignete KI-Anwendung zu entwickeln _von Grund auf_ kann überwältigend sein. Es ist ein bisschen so, als würde man sein neues Haus ganz allein Stein für Stein bauen. Ja, das ist möglich! aber nicht der effektivste Weg, um das gewünschte Ergebnis zu erzielen! 
 
-Stattdessen beginnen wir oft mit einem vorhandenen _Designplan_ und arbeiten mit einem Architekten zusammen, um diesen an unsere persönlichen Anforderungen anzupassen. Und genau das ist der Ansatz beim Erstellen intelligenter Anwendungen. Finden Sie zuerst eine gute Designarchitektur, die zu Ihrem Problemfeld passt. Arbeiten Sie dann mit einem Lösungsarchitekten zusammen, um die Lösung für Ihr spezifisches Szenario anzupassen und zu entwickeln.
+Stattdessen beginnen wir oft mit einem vorhandenen _Entwurfsplan_, und passen ihn gemeinsam mit einem Architekten an unsere persönlichen Anforderungen an. Genau so geht man auch bei der Entwicklung intelligenter Anwendungen vor. Zuerst sucht man eine geeignete Architektur, die zum eigenen Problem passt. Dann passt man die Lösung gemeinsam mit einem Lösungsarchitekten an das jeweilige Szenario an und entwickelt sie weiter.
 
-Aber wo finden wir diese Designpläne? Und wie finden wir einen Architekten, der bereit ist, uns zu lehren, wie wir diese Pläne selbst anpassen und bereitstellen können? In diesem Workshop beantworten wir diese Fragen, indem wir Ihnen drei Technologien vorstellen:
+Aber wo finden wir solche Entwurfspläne? Und wie finden wir einen Architekten, der uns beibringt, wie wir diese Pläne selbst anpassen und bereitstellen können? In diesem Workshop beantworten wir diese Fragen und stellen Ihnen drei Technologien vor:
 
-1. [Azure Developer CLI](https://aka.ms/azd) - ein Open-Source-Tool, das den Entwicklerpfad vom lokalen Entwickeln (build) bis zur Cloud-Bereitstellung (ship) beschleunigt.
-1. [Microsoft Foundry Templates](https://ai.azure.com/templates) - standardisierte Open-Source-Repositorien mit Beispielcode, Infrastruktur- und Konfigurationsdateien zur Bereitstellung einer KI-Lösungsarchitektur.
-1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) - ein coderfreundlicher Agent basierend auf Azure-Wissen, der uns mit natürlicher Sprache durch den Code navigiert und Änderungen vorschlägt.
+1. [Azure Developer CLI](https://aka.ms/azd) – ein Open-Source-Tool, das den Entwicklerweg von der lokalen Entwicklung (Build) bis zur Bereitstellung in der Cloud (Ship).
+1. [Microsoft Foundry Templates](https://ai.azure.com/templates) – standardisierte Open-Source-Repositories mit Beispielcode, Infrastruktur- und Konfigurationsdateien für die Bereitstellung einer KI-Lösungsarchitektur.
+1. [GitHub Copilot Agent Mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) – ein auf Azure-Wissen gestützter Programmieragent, der uns dabei unterstützt, uns in der Codebasis zurechtzufinden und Änderungen in natürlicher Sprache vorzunehmen.
 
-Mit diesen Werkzeugen können wir nun die passende Vorlage _entdecken_, sie _bereitstellen_, um zu prüfen, ob sie funktioniert, und sie _anpassen_, um sie auf unsere spezifischen Szenarien abzustimmen. Lassen Sie uns eintauchen und lernen, wie diese funktionieren.
+Mit diesen Tools können wir nun die passende Vorlage _finden_ , sie _bereitstellen_ , um ihre Funktionsfähigkeit zu überprüfen, und sie _anpassen_ , damit sie unseren spezifischen Szenarien entspricht. Sehen wir uns nun an, wie das funktioniert.
 
 
 ---
 
 ## 2. Azure Developer CLI
 
-Die [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (oder `azd`) ist ein Open-Source-Kommandozeilentool, das Ihre Code-zu-Cloud-Reise beschleunigt durch eine Reihe von entwicklerfreundlichen Befehlen, die konsistent in Ihrer IDE (Entwicklung) und CI/CD (DevOps) Umgebungen funktionieren.
+Die [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) (oder `azd`) ist ein Open-Source-Kommandozeilentool, das Ihren Weg vom Code bis zur Cloud mit einer Reihe entwicklerfreundlicher Befehle beschleunigen kann, die in Ihrer IDE (Entwicklungs-) und CI-/CD- (DevOps-) Umgebungen einheitlich funktionieren.
 
-Mit `azd` kann Ihre Bereitstellungsreise so einfach sein wie:
+Mit `azd`kann Ihr Bereitstellungsprozess ganz einfach sein:
 
-- `azd init` - Initialisiert ein neues KI-Projekt aus einer vorhandenen AZD-Vorlage.
-- `azd up` - Stellt Infrastruktur bereit und deployt Ihre Anwendung in einem Schritt.
-- `azd monitor` - Bietet Echtzeit-Überwachung und Diagnosen für Ihre bereitgestellte Anwendung.
-- `azd pipeline config` - Richtet CI/CD-Pipelines ein, um die Bereitstellung in Azure zu automatisieren.
+- `azd init` – Initialisiert ein neues KI-Projekt auf Grundlage einer vorhandenen AZD-Vorlage.
+- `azd up` – Stellt die Infrastruktur bereit und deployt Ihre Anwendung in einem Schritt.
+- `azd monitor` – Bietet Echtzeitüberwachung und Diagnose für Ihre bereitgestellte Anwendung.
+- `azd pipeline config` – Richtet CI-/CD-Pipelines ein, um die Bereitstellung in Azure zu automatisieren.
 
-**🎯 | ÜBUNG**: <br/> Erkunden Sie jetzt das Kommandozeilentool `azd` in Ihrer aktuellen Workshop-Umgebung. Dies kann GitHub Codespaces, ein Dev-Container oder ein lokales Klon mit den erforderlichen Voraussetzungen sein. Geben Sie diesen Befehl ein, um zu sehen, was das Tool kann:
+**🎯 | ÜBUNG**: <br/> Probieren Sie das `azd` Kommandozeilentool jetzt in Ihrer aktuellen Workshop-Umgebung aus. Das kann GitHub Codespaces, ein Dev Container oder ein lokaler Klon mit installierten Voraussetzungen sein. Geben Sie zunächst diesen Befehl ein, um zu sehen, was das Tool kann:
 
 ```bash title="" linenums="0"
 azd help
@@ -49,20 +50,20 @@ azd help
 
 ## 3. Die AZD-Vorlage
 
-Damit `azd` funktioniert, muss es wissen, welche Infrastruktur bereitzustellen ist, welche Konfigurationseinstellungen durchgesetzt werden und welche Anwendung bereitgestellt wird. Hier kommen die [AZD Vorlagen](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) ins Spiel.
+Damit `azd` dies gelingt, muss das Tool wissen, welche Infrastruktur bereitgestellt, welche Konfigurationseinstellungen angewendet und welche Anwendung deployt werden soll. Hier kommen [AZD-Vorlagen](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates?tabs=csharp) ins Spiel. 
 
-AZD-Vorlagen sind Open-Source-Repositorien, die Beispielcode mit Infrastruktur- und Konfigurationsdateien kombinieren, die für die Bereitstellung der Lösungsarchitektur erforderlich sind.
-Durch den Einsatz eines _Infrastructure-as-Code_ (IaC)-Ansatzes ermöglichen sie Versionskontrolle für Vorlagen-Ressourcendefinitionen und Konfigurationseinstellungen (genau wie beim Quellcode der App) – und schaffen so wiederverwendbare und konsistente Workflows für die Nutzer dieses Projekts.
+AZD-Vorlagen sind Open-Source-Repositories, die Beispielcode mit den Infrastruktur- und Konfigurationsdateien kombinieren, die für die Bereitstellung der Lösungsarchitektur erforderlich sind.
+Mit einem _Infrastructure-as-Code-_ ((IaC-)) Ansatz lassen sich Ressourcendefinitionen und Konfigurationseinstellungen der Vorlage wie der Quellcode der App versionsverwaltet (–) so entstehen wiederverwendbare und einheitliche Workflows für alle Nutzer dieses Projekts.
 
-Wenn Sie eine AZD-Vorlage für _Ihr_ Szenario erstellen oder wiederverwenden, bedenken Sie folgende Fragen:
+Wenn Sie eine AZD-Vorlage für _Ihr_ Szenario erstellen oder wiederverwenden, sollten Sie sich folgende Fragen stellen:
 
-1. Was bauen Sie? → Gibt es eine Vorlage, die Starter-Code für dieses Szenario enthält?
-1. Wie ist Ihre Lösung architektonisch gestaltet? → Gibt es eine Vorlage, die die notwendigen Ressourcen enthält?
-1. Wie wird Ihre Lösung bereitgestellt? → Denken Sie an `azd deploy` mit Pre/Post-Processing Hooks!
-1. Wie können Sie es weiter optimieren? → Denken Sie an eingebaute Überwachung und Automatisierungs-Pipelines!
+1. Was entwickeln Sie? → Gibt es eine Vorlage mit Startcode für dieses Szenario?
+1. Wie ist Ihre Lösung architektonisch aufgebaut? → Gibt es eine Vorlage mit den erforderlichen Ressourcen?
+1. Wie wird Ihre Lösung bereitgestellt? → Denken Sie an `azd deploy` Vor- und/Nachverarbeitungshooks!
+1. Wie lässt sich die Lösung weiter optimieren? → Denken Sie an integrierte Überwachung und Automatisierungspipelines!
 
 **🎯 | ÜBUNG**: <br/> 
-Besuchen Sie die [Awesome AZD](https://azure.github.io/awesome-azd/) Galerie und nutzen Sie die Filter, um die derzeit verfügbaren über 250 Vorlagen zu erkunden. Sehen Sie, ob Sie eine finden, die Ihren _szenariobezogenen_ Anforderungen entspricht.
+Besuchen Sie die [Awesome-AZD-](https://azure.github.io/awesome-azd/) Galerie und nutzen Sie die Filter, um die über 250 derzeit verfügbaren Vorlagen zu erkunden. Finden Sie eine Vorlage, die zu _Ihren_ Szenarioanforderungen passt?
 
 ![Code](../../../../../translated_images/de/azd-code-to-cloud.2d9503d69d3400da.webp)
 
@@ -70,33 +71,33 @@ Besuchen Sie die [Awesome AZD](https://azure.github.io/awesome-azd/) Galerie und
 
 ## 4. KI-App-Vorlagen
 
-Für KI-basierte Anwendungen stellt Microsoft spezialisierte Vorlagen mit **Microsoft Foundry** und **Foundry Agents** bereit. Diese Vorlagen beschleunigen Ihren Weg zum Bau intelligenter und produktionsreifer Anwendungen.
+Für KI-gestützte Anwendungen bietet Microsoft spezielle Vorlagen mit **Microsoft Foundry** und **Foundry Agents**. Diese Vorlagen beschleunigen die Entwicklung intelligenter, produktionsreifer Anwendungen.
 
-### Microsoft Foundry & Foundry Agents Vorlagen
+### Vorlagen für Microsoft Foundry und Foundry Agents
 
-Wählen Sie unten eine Vorlage zur Bereitstellung aus. Jede Vorlage ist auf [Awesome AZD](https://azure.github.io/awesome-azd/) verfügbar und kann mit einem einzigen Befehl initialisiert werden.
+Wählen Sie unten eine Vorlage für die Bereitstellung aus. Jede Vorlage ist auf [Awesome AZD](https://azure.github.io/awesome-azd/) verfügbar und lässt sich mit einem einzigen Befehl initialisieren.
 
 | Vorlage | Beschreibung | Bereitstellungsbefehl |
 |----------|-------------|----------------|
-| **[AI Chat mit RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Suchbasierte Chat-Anwendung | `azd init -t Azure-Samples/azure-search-openai-demo .` |
-| **[Erste Schritte mit KI-Agenten](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Agentgestützte Chat-Anwendung; im gesamten Workshop verwendet | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
-| **[Erste Schritte mit KI-Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Starter-KI-Chat-Anwendung | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
+| **[KI-Chat mit RAG](https://github.com/Azure-Samples/azure-search-openai-demo)** | Suchgestützte Chat-Anwendung | `azd init -t Azure-Samples/azure-search-openai-demo .` |
+| **[Erste Schritte mit KI-Agenten](https://github.com/Azure-Samples/get-started-with-ai-agents)** | Agentengestützte Chat-Anwendung; wird im gesamten Workshop verwendet | `azd init -t Azure-Samples/get-started-with-ai-agents .` |
+| **[Erste Schritte mit KI-Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** | Einfache KI-Chat-Anwendung | `azd init -t Azure-Samples/get-started-with-ai-chat .` |
 
-Diese sind Alternativen: Initialisieren Sie **eine** Vorlage in einem eigenen leeren Verzeichnis. Das nachgestellte `.` wählt dieses Verzeichnis aus; bei aktuellen AZD-Versionen ohne Angabe wird ein untergeordnetes Verzeichnis mit dem Namen der Vorlage erstellt. Die Initialisierung lädt ein Projekt herunter; `azd up` führt die kostenpflichtige Bereitstellung durch, nachdem Sie die Voraussetzungen, Ressourcen, Regionsunterstützung und Quote geprüft haben.
+Dies sind Alternativen: Initialisieren Sie jeweils **eine** Vorlage in einem eigenen, leeren Verzeichnis. Mit dem abschließenden `.` wird dieses Verzeichnis ausgewählt; wenn Sie es bei aktuellen AZD-Versionen weglassen, wird ein Unterverzeichnis mit dem Vorlagennamen erstellt. Bei der Initialisierung wird ein Projekt heruntergeladen; `azd up` führt die kostenpflichtige Bereitstellung aus, nachdem Sie Voraussetzungen, Ressourcen, Regionsunterstützung und Kontingent geprüft haben.
 
 ### Schnellstart
 
-1. **Durchsuchen Sie Vorlagen**: Besuchen Sie [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) und filtern Sie nach `AI`, `Agents` oder `Microsoft Foundry`
-2. **Wählen Sie Ihre Vorlage**: Wählen Sie eine aus, die zu Ihrem Anwendungsfall passt
-3. **Initialisieren**: Führen Sie den Befehl `azd init` für Ihre ausgewählte Vorlage aus
-4. **Bereitstellen**: Führen Sie `azd up` aus, um bereitzustellen und zu deployen
+1. **Vorlagen durchsuchen**: Besuchen Sie [https://azure.github.io/awesome-azd/](https://azure.github.io/awesome-azd/) und filtern Sie nach `AI`, `Agents`, oder `Microsoft Foundry`
+2. **Vorlage auswählen**: Wählen Sie eine Vorlage, die zu Ihrem Anwendungsfall passt
+3. **Initialisieren**: Führen Sie den `azd init` Befehl für die gewünschte Vorlage aus
+4. **Bereitstellen**: Führen Sie `azd up` aus, um die Ressourcen bereitzustellen und die Anwendung zu deployen
 
 **🎯 | ÜBUNG**: <br/>
-Wählen Sie eine der oben genannten Vorlagen basierend auf Ihrem Szenario aus:
+Wählen Sie je nach Szenario eine der obigen Vorlagen aus:
 
-- **Setzen Sie diesen Workshop fort?** → Wählen Sie **Erste Schritte mit KI-Agenten**
-- **Bauen Sie eine suchbasierte Chat-Anwendung?** → Erkunden Sie **AI Chat mit RAG** separat
-- **Benötigen Sie eine andere Architektur?** → Durchsuchen Sie die Galerie und prüfen Sie das tatsächliche Repository, Implementierungsstatus und Voraussetzungen
+- **Wenn Sie diesen Workshop fortsetzen?** → Wählen Sie **Erste Schritte mit KI-Agenten**
+- **Suchgestützten Chat entwickeln?** → Erkunden Sie **KI-Chat mit RAG** separat
+- **Eine andere Architektur erforderlich?** → Durchsuchen Sie die Galerie und prüfen Sie das tatsächliche Repository, den Implementierungsstatus und die Voraussetzungen
 
 ```bash title="Initialize the workshop template in an empty directory" linenums="0"
 azd init -t Azure-Samples/get-started-with-ai-agents .
@@ -104,8 +105,9 @@ azd auth login
 azd up
 ```
 
-!!! info "Weitere Vorlagen erkunden"
-    Die [Awesome AZD Galerie](https://azure.github.io/awesome-azd/) enthält über 250 Vorlagen. Nutzen Sie die Filter, um Vorlagen zu finden, die Ihren spezifischen Anforderungen an Sprache, Framework und Azure-Dienste entsprechen.
+> [!NOTE]
+> **Weitere Vorlagen entdecken**
+> Die [Awesome-AZD-Galerie](https://azure.github.io/awesome-azd/) enthält über 250 Vorlagen. Nutzen Sie die Filter, um Vorlagen zu finden, die Ihren spezifischen Anforderungen an Sprache, Framework und Azure-Dienste entsprechen.
 
 ---
 

@@ -1,8 +1,9 @@
-# 2. Xác thực một Mẫu
+# 2. Xác thực mẫu
 
-> Hướng dẫn nguồn được xem xét dựa trên AZD 1.37.2 và mẫu hiện tại vào ngày 4 tháng 11 năm 2026. Ảnh chụp màn hình mang tính minh họa; điều hướng cổng, mặc định mẫu và dịch vụ có thể thay đổi. Đánh giá này không thực hiện triển khai Azure trực tiếp.
+> Hướng dẫn nguồn đã được đối chiếu với AZD 1.37.2 và mẫu hiện tại vào ngày 4 tháng 11 năm 2026. Ảnh chụp màn hình chỉ mang tính minh họa; cách điều hướng trong cổng thông tin, giá trị mặc định của mẫu và khả năng cung cấp dịch vụ có thể thay đổi. Bản đánh giá này không thực hiện triển khai Azure trực tiếp.
 
-!!! tip "CUỐI MODULE NÀY BẠN SẼ CÓ KHẢ NĂNG"
+> [!TIP]
+> **Kết thúc mô-đun này, bạn sẽ có thể:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment
@@ -13,35 +14,35 @@
 
 ## 1. Kiểm tra điều kiện tiên quyết
 
-Công cụ [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) quản lý việc triển khai ứng dụng sử dụng cấu hình, hạ tầng và mã nguồn của mẫu. Kiểm tra phiên bản đã cài đặt của bạn:
+Azure Developer CLI [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) quản lý việc triển khai ứng dụng bằng cấu hình, cơ sở hạ tầng và mã của mẫu. Kiểm tra phiên bản đã cài đặt:
 
 ```bash
 azd version
 ```
 
-Sử dụng [hướng dẫn cài đặt/cập nhật hiện tại](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) nếu cần thiết. Mẫu được đánh giá khai báo AZD `>=1.14.0`, nhưng nên sử dụng phiên bản phát hành được hỗ trợ hiện tại. Các phần mở rộng AI tùy chọn có yêu cầu phiên bản riêng; quy trình `azd up` bình thường của mẫu này không yêu cầu phần mở rộng agents.
+Hãy dùng [hướng dẫn cài đặt hiện tại/hướng dẫn cập nhật](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) nếu cần. Mẫu được đánh giá khai báo AZD `>=1.14.0`, nhưng nên dùng bản phát hành hiện tại được hỗ trợ. Các tiện ích mở rộng AI tùy chọn có yêu cầu phiên bản riêng; quy trình `azd up` thông thường của mẫu này không cần tiện ích mở rộng agents.
 
-Trước khi cấp phát, hãy đọc [thiết lập tài khoản Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) và [hướng dẫn triển khai](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md) của mẫu. Xác nhận thuê bao, quyền, tính khả dụng mô hình, hạn mức khu vực và chi phí dự kiến. Tài khoản Azure miễn phí không đảm bảo truy cập hoặc sử dụng miễn phí cho mọi dịch vụ cần thiết.
+Trước khi cấp phát tài nguyên, hãy đọc [thiết lập tài khoản Azure](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) và [hướng dẫn triển khai](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Xác nhận đăng ký, quyền, khả năng cung cấp mô hình, hạn ngạch theo khu vực và chi phí dự kiến. Tài khoản Azure miễn phí không đảm bảo có quyền truy cập hoặc được sử dụng miễn phí mọi dịch vụ cần thiết.
 
 ## 2. Mở mẫu đã chọn
 
-Sử dụng kho lưu trữ [Bắt đầu với AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) đã khởi tạo trong Module 1. Nếu bạn chưa khởi tạo, chọn một trong các lựa chọn sau:
+Dùng kho lưu trữ [Bắt đầu với AI Agents](https://github.com/Azure-Samples/get-started-with-ai-agents) được khởi tạo trong Mô-đun 1. Nếu bạn chưa khởi tạo kho này, hãy chọn một trong các phương án sau:
 
 - Mở một [Codespace cho mẫu](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
-- Sao chép mẫu và làm theo hướng dẫn thiết lập tại chỗ/dev-container.
-- Trong một **thư mục trống**, chạy:
+- Sao chép mẫu và làm theo hướng dẫn thiết lập/dev-container cục bộ.
+- Trong một **thư mục trống**, hãy chạy:
 
 ```bash
 azd init --template Azure-Samples/get-started-with-ai-agents .
 ```
 
-Không khởi tạo một mẫu thứ hai lên dự án hiện có. Chạy các lệnh tiếp theo từ thư mục gốc của mẫu chứa `azure.yaml`, không phải thư mục gốc kho lưu trữ khóa học.
+Không khởi tạo mẫu thứ hai chồng lên một dự án hiện có. Chạy các lệnh tiếp theo từ thư mục gốc của mẫu có chứa `azure.yaml`, chứ không phải thư mục gốc của kho lưu trữ khóa học.
 
-Mẫu chứa ứng dụng chat hỗ trợ agent chạy trên Container Apps và cấp phát tài nguyên Foundry hỗ trợ. Xem lại kiến trúc hiện tại và các dịch vụ tùy chọn thay vì xem một ảnh chụp màn hình cũ như là danh mục chính xác của tài nguyên.
+Mẫu này lưu trữ ứng dụng trò chuyện dựa trên agent trong Container Apps và cấp phát các tài nguyên Foundry hỗ trợ. Hãy xem lại kiến trúc hiện tại và các dịch vụ tùy chọn, thay vì coi ảnh chụp màn hình cũ là danh sách tài nguyên chính xác.
 
 ![Kiến trúc minh họa](../../../../../translated_images/vi/architecture.8cec470ec15c65c7.webp)
 
-## 3. Triển khai một cách có chủ ý
+## 3. Triển khai có chủ đích
 
 ```bash
 azd auth login
@@ -50,14 +51,14 @@ azd up
 
 Xem lại các lời nhắc:
 
-1. Chọn một tên môi trường AZD duy nhất.
-2. Chọn thuê bao mong muốn, không đơn giản là thuê bao được đề xuất đầu tiên.
-3. Chọn một khu vực được hỗ trợ bởi mô hình/phiên bản/SKU yêu cầu và hạn mức của bạn.
-4. Đọc đầu ra của quá trình cấp phát, triển khai và hook sau triển khai.
+1. Chọn tên môi trường AZD duy nhất.
+2. Chọn đúng đăng ký dự định sử dụng, không chỉ chọn đăng ký được đề xuất đầu tiên.
+3. Chọn khu vực hỗ trợ phiên bản/mô hình/SKU cần thiết và hạn ngạch của bạn.
+4. Đọc đầu ra của các hook cấp phát, triển khai và sau triển khai.
 
-Các giá trị mặc định được đánh giá bao gồm `gpt-5-mini`, phiên bản `2025-08-07` và `GlobalStandard`. Kiểm tra mẫu đã khởi tạo của bạn và [các kết hợp mô hình/khu vực được hỗ trợ](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Không có khu vực nào được đảm bảo hoạt động toàn diện.
+Các giá trị mặc định được đánh giá bao gồm `gpt-5-mini`, phiên bản `2025-08-07`, và `GlobalStandard`. Kiểm tra mẫu đã khởi tạo của bạn và các tổ hợp [mô hình được hỗ trợ/khu vực](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Không có khu vực nào được đảm bảo luôn hoạt động.
 
-Thời gian triển khai có thể khác nhau. Nếu cấp phát thất bại, lưu giữ lỗi và sửa nguyên nhân trước khi thử lại. Không xóa triển khai hoặc xóa tài nguyên vĩnh viễn như một bước xử lý sự cố chung.
+Thời gian triển khai có thể khác nhau. Nếu cấp phát tài nguyên thất bại, hãy lưu lại lỗi và khắc phục nguyên nhân trước khi thử lại. Đừng xóa triển khai hoặc xóa vĩnh viễn tài nguyên như một bước khắc phục sự cố chung.
 
 ## 4. Xác thực ứng dụng
 
@@ -65,52 +66,52 @@ Thời gian triển khai có thể khác nhau. Nếu cấp phát thất bại, l
 azd show
 ```
 
-Mở điểm cuối cho `api_and_frontend`, hoặc tìm Container App trong nhóm tài nguyên triển khai trên [cổng Azure](https://portal.azure.com/). Làm theo hướng dẫn truy cập/xác thực của mẫu nếu yêu cầu đăng nhập; không vô hiệu hóa xác thực để làm cho kiểm tra nhanh thành công.
+Mở điểm cuối của `api_and_frontend`, hoặc tìm Container App trong nhóm tài nguyên của lần triển khai ở [cổng Azure](https://portal.azure.com/). Làm theo hướng dẫn truy cập/và xác thực của mẫu nếu cần đăng nhập; đừng tắt xác thực chỉ để kiểm tra nhanh thành công.
 
 ![Màn hình ứng dụng minh họa](../../../../../translated_images/vi/03-test-application.471910da12c3038e.webp)
 
 Thử một vài [câu hỏi mẫu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-- Một câu hỏi chung có tính thực tế.
-- Một câu hỏi có câu trả lời nên có trong các tài liệu tải lên của mẫu.
+- Một câu hỏi thực tế chung.
+- Một câu hỏi có câu trả lời nằm trong các tài liệu mẫu đã tải lên.
 - Một câu hỏi không thể trả lời từ các tài liệu đó.
 
-Xác minh rằng giao diện người dùng tải lên, API phản hồi, việc truy xuất sử dụng dữ liệu mong đợi, trích dẫn phù hợp với nội dung nguồn, và các câu hỏi không được hỗ trợ được xử lý đúng cách. Một tin nhắn `azd up` thành công một mình không đảm bảo những kết quả này.
+Xác minh giao diện người dùng tải được, API phản hồi, chức năng truy xuất sử dụng đúng dữ liệu dự kiến, trích dẫn khớp với nội dung nguồn và các câu hỏi không có căn cứ được xử lý phù hợp. Chỉ một `azd up` thông báo thành công không chứng minh được những điều này.
 
-## 5. Kiểm tra đại lý đã triển khai
+## 5. Kiểm tra agent đã triển khai
 
-Mở dự án của bạn trong [cổng Foundry](https://ai.azure.com/). Trong luồng cổng đã xem xét, chọn **Build**, sau đó **Agents**, và tìm đại lý được tạo bởi mẫu. Nhãn điều hướng có thể thay đổi.
+Mở dự án của bạn trong [cổng Foundry](https://ai.azure.com/). Trong quy trình trên cổng được đánh giá, chọn **Build**, rồi chọn **Agents**, và tìm agent do mẫu tạo. Tên mục điều hướng có thể thay đổi.
 
 Ghi lại:
 
-- Tên đại lý và phiên bản.
-- Việc triển khai mô hình được cấu hình.
-- Các hướng dẫn thực tế và công cụ được bật.
-- Các tệp hoặc chỉ mục tìm kiếm nào được kết nối, và liệu thiết lập có hoàn tất thành công hay không.
+- Tên và phiên bản agent.
+- Triển khai mô hình đã cấu hình cho agent.
+- Hướng dẫn thực tế và các công cụ được bật.
+- Các tệp hoặc chỉ mục tìm kiếm nào được kết nối, và việc thiết lập đã hoàn tất thành công hay chưa.
 
-Mẫu đã xem xét sử dụng định danh đại lý ở dạng `agent_name:agent_version` cho các bài kiểm tra đánh giá của nó. Không sao chép định danh đại lý/classic thread từ ảnh chụp màn hình cũ vào quy trình làm việc API mới hơn.
+Mẫu được đánh giá sử dụng mã định danh agent ở `agent_name:agent_version` dạng này cho các bài kiểm tra đánh giá. Đừng sao chép mã định danh/thread của agent kiểu cũ từ ảnh chụp màn hình cũ vào quy trình API mới hơn.
 
-So sánh các tài liệu đã tải lên với `src/files/` trong bản sửa đổi bạn đã khởi tạo. Các ảnh chụp màn hình trước đây cho thấy 32 tệp; con số đó không phải là mặc định hiện tại được đảm bảo. Xác minh bất kỳ câu trả lời nào về khách hàng/sản phẩm mẫu với dữ liệu nguồn tổng hợp thực tế, và không tải lên dữ liệu khách hàng thật cho bài tập này.
+So sánh các tài liệu đã tải lên với `src/files/` trong phiên bản đã khởi tạo của bạn. Ảnh chụp màn hình trước đây hiển thị 32 tệp; con số đó không phải giá trị mặc định hiện tại được đảm bảo. Hãy xác minh mọi câu trả lời về khách hàng mẫu/và sản phẩm dựa trên dữ liệu nguồn tổng hợp thực tế, đồng thời không tải dữ liệu khách hàng thật lên trong bài tập này.
 
-## 6. So sánh với khu vui chơi
+## 6. So sánh với playground
 
-Mở khu vui chơi của đại lý được chọn trong Foundry và đặt cùng câu hỏi truy xuất. So sánh phiên bản đại lý, công cụ, trích dẫn và chất lượng câu trả lời đã cấu hình với ứng dụng đã triển khai.
+Mở playground của agent đã chọn trong Foundry và đặt cùng câu hỏi truy xuất. So sánh phiên bản agent đã cấu hình, công cụ, trích dẫn và chất lượng câu trả lời với ứng dụng đã triển khai.
 
-Các câu trả lời mang tính xác suất; không yêu cầu trùng khớp từng từ một. Nếu kết quả khác biệt đáng kể, kiểm tra xem ứng dụng và khu vui chơi có cùng nhắm tới dự án, đại lý/phiên bản và nguồn kiến thức không.
+Các phản hồi có tính xác suất; tiêu chí không phải là khớp từng chữ. Nếu kết quả khác biệt đáng kể, hãy kiểm tra xem ứng dụng và playground có cùng trỏ đến một dự án, phiên bản/agent và nguồn kiến thức hay không.
 
-## 7. Kiểm tra các điều kiện tiên quyết quan sát được
+## 7. Kiểm tra điều kiện tiên quyết cho khả năng quan sát
 
-Hướng dẫn [quan sát](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) của mẫu là nguồn thông tin chính xác cho việc theo dõi, đánh giá và thiết lập red-teaming.
+Hướng dẫn về khả năng quan sát của [mẫu](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) là nguồn tham chiếu chính thức cho việc thiết lập theo dõi, đánh giá và kiểm thử red-team.
 
-Trong cấu hình cơ sở hạ tầng được xem xét, Application Insights được bật nhưng **theo dõi phía khách hàng bị vô hiệu hóa** (`ENABLE_AZURE_MONITOR_TRACING=false`). Việc tạo tài nguyên giám sát không chứng minh rằng ứng dụng đang xuất bản các dấu vết. Module 5 đề cập đến việc bật theo dõi và tạo yêu cầu thử nghiệm.
+Trong các giá trị mặc định của cơ sở hạ tầng được đánh giá, Application Insights được bật nhưng **theo dõi phía máy khách bị tắt** (`ENABLE_AZURE_MONITOR_TRACING=false`). Việc tạo tài nguyên giám sát không chứng minh rằng ứng dụng đang xuất dữ liệu theo dõi. Mô-đun 5 hướng dẫn bật tính năng theo dõi và tạo yêu cầu kiểm thử.
 
-Sử dụng nhật ký ứng dụng của Container App để điều tra lỗi khởi động/API. Trong Foundry, kiểm tra các chế độ xem theo dõi và giám sát có sẵn của đại lý. Các mục đánh giá yêu cầu cấu hình liên quan, các trình đánh giá/khu vực được hỗ trợ và các yêu cầu thực tế; chúng không đảm bảo sẽ xuất hiện tự động cho mọi lần chạy.
+Dùng nhật ký ứng dụng của Container App để điều tra lỗi khởi động/và lỗi API. Trong Foundry, kiểm tra các chế độ xem theo dõi và giám sát hiện có của agent. Các mục đánh giá cần có cấu hình liên quan, bộ đánh giá được hỗ trợ/theo khu vực và các yêu cầu thực tế; chúng không được đảm bảo tự động xuất hiện sau mỗi lần chạy.
 
-Giữ chế độ ghi lại nội dung nhắc/lời đáp tắt trừ khi các yêu cầu về quyền riêng tư, lưu giữ, truy cập và chỉnh sửa đã được xem xét.
+Để tính năng ghi lại nội dung lời nhắc/và phản hồi ở trạng thái tắt, trừ khi các yêu cầu về quyền riêng tư, thời hạn lưu giữ, quyền truy cập và biên tập dữ liệu đã được xem xét.
 
-## 8. Hiểu các giá trị môi trường
+## 8. Tìm hiểu các giá trị môi trường
 
-AZD lưu trữ môi trường được chọn trong `.azure/<environment-name>/`. Các đầu vào bền vững và đầu ra triển khai có thể được đọc bằng:
+AZD lưu môi trường đã chọn trong `.azure/<environment-name>/`. Có thể đọc các đầu vào được lưu lâu dài và đầu ra triển khai bằng lệnh:
 
 ```bash
 azd env list
@@ -118,13 +119,13 @@ azd env get-value AZURE_ENV_NAME
 azd env get-value AZURE_LOCATION
 ```
 
-`azd env get-values` liệt kê tất cả các giá trị, có thể bao gồm cấu hình nhạy cảm. Không dán kết quả đó vào các vấn đề hoặc nhật ký công khai.
+`azd env get-values` liệt kê tất cả giá trị, trong đó có thể bao gồm cấu hình nhạy cảm. Đừng dán đầu ra đó vào sự cố công khai hoặc nhật ký.
 
-AZD sử dụng môi trường được chọn khi chạy các lệnh/hooks của nó, trong khi các biến môi trường của quá trình cũng có thể ảnh hưởng đến các lệnh và mẫu. Điều này **không** xuất các giá trị ra shell cha mẹ của bạn hoặc mọi tiến trình Python được khởi động độc lập. Theo dõi hướng dẫn [phát triển cục bộ](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md) của mẫu.
+AZD dùng môi trường đã chọn khi chạy các lệnh/hook, trong khi biến môi trường của tiến trình cũng có thể ảnh hưởng đến lệnh và mẫu. Điều này **không** xuất các giá trị vào shell cha hoặc mọi tiến trình Python được khởi chạy độc lập. Làm theo [hướng dẫn phát triển cục bộ](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-Các mặc định mẫu có thể được áp dụng trong `infra/main.parameters.json` mà không xuất hiện như các giá trị cục bộ rõ ràng. Việc đặt một biến bất kỳ không thay đổi cơ sở hạ tầng trừ khi mẫu sử dụng nó.
+của mẫu. Giá trị mặc định của mẫu có thể được áp dụng trong `infra/main.parameters.json` mà không xuất hiện dưới dạng giá trị cục bộ tường minh. Đặt một biến tùy ý sẽ không thay đổi cơ sở hạ tầng trừ khi mẫu sử dụng biến đó.
 
-Ví dụ, để chọn rõ ràng các mặc định mô hình được xem xét:
+Ví dụ, để chọn rõ ràng các giá trị mặc định của mô hình đã đánh giá:
 
 ```bash
 azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
@@ -134,19 +135,19 @@ azd provision --preview
 azd up
 ```
 
-Đầu tiên hãy xem xét khả năng tương thích, dung lượng, tính khả dụng và các thay đổi đã lên kế hoạch. Cập nhật cơ sở hạ tầng đòi hỏi phải cung cấp tài nguyên; chỉ dùng `azd deploy` là chưa đủ. Thay đổi mô hình được hỗ trợ thường không cần phải phá hủy toàn bộ ứng dụng.
+Trước tiên, hãy xem xét khả năng tương thích, dung lượng, tính khả dụng và các thay đổi dự kiến. Cập nhật cơ sở hạ tầng cần được cấp phát lại; chỉ chạy `azd deploy` là chưa đủ. Việc thay đổi mô hình được hỗ trợ thường không đòi hỏi phải gỡ bỏ toàn bộ ứng dụng.
 
-`azd env refresh` lấy các kết quả triển khai cho một môi trường có thể truy cập; nó không xây dựng lại tất cả các đầu vào tùy chỉnh, đồng bộ hóa bí mật hoặc thay thế quản lý cấu hình.
+`azd env refresh` truy xuất đầu ra triển khai cho một môi trường mà bạn có quyền truy cập; lệnh này không khôi phục mọi đầu vào tùy chỉnh, đồng bộ hóa bí mật hoặc thay thế việc quản lý cấu hình.
 
-## 9. Ghi lại điểm chuẩn của bạn
+## 9. Ghi lại trạng thái cơ sở
 
-- [ ] Môi trường, đăng ký, khu vực và mô hình đã được xác minh đúng.
-- [ ] Cung cấp, triển khai và các hook cài đặt cần thiết đã hoàn tất mà không có lỗi chưa giải quyết.
-- [ ] Đã kiểm tra quyền truy cập ứng dụng, trò chuyện, truy xuất và trích dẫn.
-- [ ] Đã xác định đại lý/phiên bản và nguồn kiến thức.
-- [ ] Các điều kiện tiên quyết quan sát và bất kỳ chướng ngại còn lại đã được ghi chép.
+- [ ] Đã xác minh đúng môi trường, đăng ký, khu vực và mô hình.
+- [ ] Quá trình cấp phát, triển khai và các hook thiết lập bắt buộc đã hoàn tất mà không còn lỗi chưa được xử lý.
+- [ ] Đã kiểm tra quyền truy cập ứng dụng, chức năng trò chuyện, truy xuất và trích dẫn.
+- [ ] Đã xác định phiên bản/agent và nguồn kiến thức.
+- [ ] Đã ghi lại các điều kiện tiên quyết về khả năng quan sát và mọi trở ngại còn lại.
 
-Tiếp tục tới [Phá giải một Mẫu](3-Deconstruct-AI-Template.md).
+Tiếp tục đến [Phân tích cấu trúc của mẫu](3-Deconstruct-AI-Template.md).
 
 ---
 

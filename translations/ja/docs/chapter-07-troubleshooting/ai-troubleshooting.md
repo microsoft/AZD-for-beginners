@@ -1,28 +1,30 @@
 # AI固有のトラブルシューティングガイド
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD 入門](../../README.md)
-- **📖 現在の章**: 第7章 - トラブルシューティング＆デバッグ
+- **📚 コースのホーム**: [AZD初心者向け](../../README.md)
+- **📖 現在の章**: 第7章 - トラブルシューティングとデバッグ
 - **⬅️ 前へ**: [デバッグガイド](debugging.md)
-- **➡️ 次の章**: [第8章: プロダクション＆エンタープライズパターン](../chapter-08-production/production-ai-practices.md)
-- **🤖 関連**: [第2章: AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ 次の章**: [第8章：本番環境とエンタープライズのパターン](../chapter-08-production/production-ai-practices.md)
+- **🤖 関連項目**: [第2章：AIファーストの開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-この包括的なトラブルシューティングガイドは、AZDを用いたAIソリューションのデプロイ時に発生する一般的な問題に対処し、Azure AIサービス固有の解決策とデバッグ技術を提供します。
+この包括的なトラブルシューティングガイドでは、AZDを使用してAIソリューションをデプロイする際によく発生する問題を取り上げ、Azure AIサービスに特化した解決策とデバッグ手法を紹介します。
+
+> **対象範囲:** コマンドではリソース名の例を使用しています。実際の名前に置き換え、正しいサブスクリプションを選択してください。Bicepブロックは既存のテンプレートに統合するための断片であり、単独でデプロイするものではありません。Pythonのスニペットには、指定されたSDKとアプリケーションの構成が必要です。このレビューでは、Azureへのライブデプロイは実行していません。
 
 ## 目次
 
-- [Microsoft Foundry Modelsサービスの問題](#azure-openai-service-issues)
-- [Azure AI Searchの問題](#azure-ai-searchの問題)
-- [Container Appsのデプロイ問題](#container-appsのデプロイ問題)
-- [認証と権限のエラー](#認証と権限のエラー)
-- [モデルデプロイの失敗](#モデルデプロイの失敗)
-- [パフォーマンスとスケーリングの問題](#パフォーマンスとスケーリングの問題)
-- [コストとクォータ管理](#コストとクォータ管理)
-- [デバッグツールと手法](#デバッグツールと手法)
+- [Microsoft Foundry Modelsサービスの問題](#microsoft-foundry-models-service-issues)
+- [Azure AI Searchの問題](#azure-ai-search-problems)
+- [Container Appsのデプロイに関する問題](#container-apps-deployment-issues)
+- [認証とアクセス許可のエラー](#authentication-and-permission-errors)
+- [モデルのデプロイ失敗](#model-deployment-failures)
+- [パフォーマンスとスケーリングの問題](#performance-and-scaling-issues)
+- [コストとクォータの管理](#cost-and-quota-management)
+- [デバッグツールと手法](#debugging-tools-and-techniques)
 
 ## Microsoft Foundry Modelsサービスの問題
 
-### 問題: OpenAIサービスが地域で利用できない
+### 問題：リージョンでOpenAIサービスを利用できない
 
 **症状:**
 ```
@@ -30,35 +32,30 @@ Error: The requested resource type is not available in the location 'westus'
 ```
 
 **原因:**
-- 選択した地域でMicrosoft Foundry Modelsが利用不可
-- 優先地域でクォータが使い果たされている
-- 地域の容量制限
+- 選択したリージョンでMicrosoft Foundry Modelsを利用できない
+- 優先リージョンのクォータを使い切っている
+- リージョンの容量制限
 
 **解決策:**
 
-1. **地域の利用可能性を確認:**
+1. **リージョンの利用可能状況を確認する:**
 ```bash
-# OpenAIで利用可能なリージョンの一覧
-az cognitiveservices account list-skus \
-  --kind OpenAI \
-  --query "[].locations[]" \
-  --output table
+# Inspect model/deployment-type offerings in a candidate region
+az cognitiveservices model list --location eastus2 --output json
+# Availability in the catalog does not guarantee quota or physical capacity.
 ```
 
-2. **AZD構成を更新:**
-```yaml
-# azure.yaml - Force specific region
-infra:
-  provider: bicep
-  path: infra
-  module: main
-parameters:
-  location: "eastus2"  # Known working region
+2. **AZDの構成を更新する:**
+```bash
+# For a new environment: choose a supported region with available quota
+azd env set AZURE_LOCATION eastus2
+# Templates with a separate model-location parameter must wire that value
+# through infra/main.parameters.json as documented by the template.
 ```
 
-3. **代替地域を使用:**
+3. **代替リージョンを使用する:**
 ```bicep
-// infra/main.bicep - Multi-region fallback
+// infra/main.bicep - Explicit location selection, NOT automatic fallback
 @allowed([
   'eastus2'
   'francecentral'
@@ -68,7 +65,7 @@ parameters:
 param openAiLocation string = 'eastus2'
 ```
 
-### 問題: モデルのデプロイクォータ超過
+### 問題：モデルのデプロイクォータ超過
 
 **症状:**
 ```
@@ -77,43 +74,37 @@ Error: Deployment failed due to insufficient quota
 
 **解決策:**
 
-1. **現在のクォータを確認:**
+1. **現在のクォータを確認する:**
 ```bash
-# クォータ使用量を確認する
+# Check quota usage
 az cognitiveservices usage list \
-  --name YOUR_OPENAI_RESOURCE \
-  --resource-group YOUR_RG
+  --location eastus2 --output table
 ```
 
-2. **クォータ増加をリクエスト:**
-```bash
-# クォータ増加リクエストを提出する
-az support tickets create \
-  --ticket-name "OpenAI Quota Increase" \
-  --description "Need increased quota for production deployment" \
-  --severity "minimal" \
-  --problem-classification "/providers/Microsoft.Support/services/quota_service_guid/problemClassifications/quota_service_problemClassification_guid"
-```
+2. **クォータの増加を申請する:**
+対象のサブスクリプション、リージョン、モデル、デプロイの種類に対して、Foundryポータルのクォータ管理ワークフローを使用してください。 [公式のクォータに関するガイダンス](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)を参照してください。VMクォータの申請をしても、モデルのクォータは増加しません。
 
-3. **モデル容量の最適化:**
+3. **モデルの容量を最適化する:**
 ```bicep
 // Reduce initial capacity
 resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
+  parent: openAi // Existing account resource declared in your template
+  name: 'chat-model'
   properties: {
     model: {
       format: 'OpenAI'
       name: 'gpt-4.1-mini'
-      version: '2024-07-18'
+      version: '2025-04-14'
     }
   }
   sku: {
-    name: 'Standard'
-    capacity: 1  // Start with minimal capacity
+    name: 'GlobalStandard' // Verify this model/version/type in the target region
+    capacity: 1  // Capacity units are model/deployment-type specific
   }
 }
 ```
 
-### 問題: 無効なAPIバージョン
+### 問題：無効なAPIバージョン
 
 **症状:**
 ```
@@ -122,23 +113,18 @@ Error: The API version '2023-05-15' is not available for OpenAI
 
 **解決策:**
 
-1. **サポートされているAPIバージョンを使用:**
+1. **サポートされているAPIバージョンを使用する:**
 ```python
-# 最新のサポートされているバージョンを使用してください
-AZURE_OPENAI_API_VERSION = "2024-02-15-preview"
+# Stable dated Azure OpenAI data-plane API, where supported by your feature
+AZURE_OPENAI_API_VERSION = "2024-10-21"
 ```
 
-2. **APIバージョンの互換性を確認:**
-```bash
-# サポートされているAPIバージョンの一覧
-az rest --method get \
-  --url "https://management.azure.com/providers/Microsoft.CognitiveServices/operations?api-version=2023-05-01" \
-  --query "value[?name.value=='Microsoft.CognitiveServices/accounts/read'].properties.serviceSpecification.metricSpecifications[].supportedApiVersions[]"
-```
+2. **APIバージョンの互換性を確認する:**
+次を確認してください： [Azure OpenAI APIのライフサイクルに関するリファレンス](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)。ARMリソースプロバイダーのAPIバージョンには、推論用の **データプレーンのAPIバージョンは** 記載されていません。新しいv1クライアントでは、日付指定の/なしで使用します。 `/openai/v1/` クライアント構成を混在させないでください。 `api-version`。
 
 ## Azure AI Searchの問題
 
-### 問題: 検索サービスの価格帯が不十分
+### 問題：Searchサービスの価格レベルが不十分
 
 **症状:**
 ```
@@ -147,11 +133,14 @@ Error: Semantic search requires Basic tier or higher
 
 **解決策:**
 
-1. **価格帯をアップグレード:**
+1. **サポートされている価格レベルを使用する:**
+
+セマンティックランカーにはBasic以上が必要です。FreeからBasicに変更する場合、別のSearchサービスを作成してインデックスを再構築する必要があることがあります。SKUの編集で必ずインプレースアップグレードできるとは限りません。/セマンティック検索を無効にする
 ```bicep
 // infra/main.bicep - Use Basic tier
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
+  location: location
   location: location
   sku: {
     name: 'basic'  // Minimum for semantic search
@@ -165,7 +154,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-2. **セマンティック検索を無効化（開発目的）:**
+2. **開発 (環境):**
 ```bicep
 // For development environments
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
@@ -179,7 +168,7 @@ resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
 }
 ```
 
-### 問題: インデックス作成の失敗
+### 問題：インデックスの作成に失敗する
 
 **症状:**
 ```
@@ -188,22 +177,23 @@ Error: Cannot create index, insufficient permissions
 
 **解決策:**
 
-1. **検索サービスのキーを確認:**
+1. **Searchサービスのキーを確認する:**
 ```bash
-# 検索サービスの管理キーを取得する
+# Get search service admin key
 az search admin-key show \
   --service-name YOUR_SEARCH_SERVICE \
   --resource-group YOUR_RG
 ```
 
-2. **インデックススキーマをチェック:**
+2. **インデックスのスキーマを確認する:**
 ```python
-# インデックススキーマを検証する
+# Validate index schema
 from azure.search.documents.indexes import SearchIndexClient
 from azure.search.documents.indexes.models import SearchIndex
 
 def validate_index_schema(index_definition):
     """Validate index schema before creation."""
+    # These are this application's requirements, not universal Search fields.
     required_fields = ['id', 'content']
     field_names = [field.name for field in index_definition.fields]
     
@@ -212,23 +202,24 @@ def validate_index_schema(index_definition):
             raise ValueError(f"Missing required field: {required}")
 ```
 
-3. **マネージドIDを使用:**
+3. **マネージドIDを使用する:**
 ```bicep
-// Grant search permissions to managed identity
+// Grant index-definition management permissions to the managed identity.
+// Search Index Data Contributor manages documents, not index definitions.
 resource searchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: searchService
-  name: guid(searchService.id, containerApp.id, searchIndexDataContributorRole)
+  name: guid(searchService.id, containerApp.id, 'Search Service Contributor')
   properties: {
     principalId: containerApp.identity.principalId
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7')
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0')
     principalType: 'ServicePrincipal'
   }
 }
 ```
 
-## Container Appsのデプロイ問題
+## Container Appsのデプロイに関する問題
 
-### 問題: コンテナビルドの失敗
+### 問題：コンテナーのビルドに失敗する
 
 **症状:**
 ```
@@ -237,7 +228,7 @@ Error: Failed to build container image
 
 **解決策:**
 
-1. **Dockerfileの構文を確認:**
+1. **Dockerfileの構文を確認する:**
 ```dockerfile
 # Dockerfile - Python AI app example
 FROM python:3.11-slim
@@ -259,21 +250,22 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-2. **依存関係を検証:**
+2. **依存関係を検証する:**
 ```txt
-# requirements.txt - Pin versions for stability
-fastapi==0.104.1
-uvicorn==0.24.0
-openai==1.3.7
-azure-identity==1.14.1
-azure-keyvault-secrets==4.7.0
-azure-search-documents==11.4.0
-azure-cosmos==4.5.1
+# Dependency names for these snippets. Resolve supported versions in your
+# project's environment, test together, then commit a lock/pinned requirements file.
+fastapi
+uvicorn
+openai
+azure-identity
+azure-keyvault-secrets
+azure-search-documents
+azure-cosmos
 ```
 
-3. **ヘルスチェックを追加:**
+3. **ヘルスチェックを追加する:**
 ```python
-# main.py - ヘルスチェックエンドポイントを追加
+# main.py - Add health check endpoint
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -283,7 +275,7 @@ async def health_check():
     return {"status": "healthy"}
 ```
 
-### 問題: コンテナアプリの起動失敗
+### 問題：コンテナーアプリの起動に失敗する
 
 **症状:**
 ```
@@ -292,7 +284,7 @@ Error: Container failed to start within timeout period
 
 **解決策:**
 
-1. **起動タイムアウトを延長:**
+1. **起動タイムアウトを延長する:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -307,7 +299,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
           }
           probes: [
             {
-              type: 'startup'
+              type: 'Startup'
               httpGet: {
                 path: '/health'
                 port: 8000
@@ -325,11 +317,14 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **モデル読み込みの最適化:**
+2. **モデルの読み込みを最適化する:**
 ```python
-# 起動時間を短縮するためにモデルを遅延読み込みする
+# Lazy load models to reduce startup time
+# Illustrative skeleton: implement _initialize_client and synchronize concurrent
+# initialization before using this pattern in an application.
 import asyncio
 from contextlib import asynccontextmanager
+from fastapi import FastAPI
 
 class ModelManager:
     def __init__(self):
@@ -341,23 +336,23 @@ class ModelManager:
         return self._client
         
     async def _initialize_client(self):
-        # ここでAIクライアントを初期化する
+        # Initialize AI client here
         pass
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 起動
+    # Startup
     app.state.model_manager = ModelManager()
     yield
-    # シャットダウン
+    # Shutdown
     pass
 
 app = FastAPI(lifespan=lifespan)
 ```
 
-## 認証と権限のエラー
+## 認証とアクセス許可のエラー
 
-### 問題: マネージドIDの権限拒否
+### 問題：マネージドIDのアクセス許可が拒否される
 
 **症状:**
 ```
@@ -366,15 +361,15 @@ Error: Authentication failed for Microsoft Foundry Models Service
 
 **解決策:**
 
-1. **ロール割り当てを確認:**
+1. **ロールの割り当てを確認する:**
 ```bash
-# 現在のロール割り当てを確認する
+# Check current role assignments
 az role assignment list \
   --assignee YOUR_MANAGED_IDENTITY_ID \
   --scope /subscriptions/YOUR_SUBSCRIPTION/resourceGroups/YOUR_RG
 ```
 
-2. **必要なロールを割り当て:**
+2. **必要なロールを割り当てる:**
 ```bicep
 // Required role assignments for AI services
 var cognitiveServicesOpenAIUserRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')
@@ -391,22 +386,26 @@ resource openAiRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-0
 }
 ```
 
-3. **認証をテスト:**
+3. **認証をテストする:**
 ```python
-# マネージドID認証のテスト
+# Test managed identity authentication
 from azure.identity import DefaultAzureCredential
 from azure.core.exceptions import ClientAuthenticationError
 
-async def test_authentication():
+def test_authentication():
     try:
-        credential = DefaultAzureCredential()
-        token = await credential.get_token("https://cognitiveservices.azure.com/.default")
-        print(f"Authentication successful: {token.token[:10]}...")
+        with DefaultAzureCredential() as credential:
+            token = credential.get_token("https://cognitiveservices.azure.com/.default")
+            print(f"Token acquired; expires at Unix time {token.expires_on}")
     except ClientAuthenticationError as e:
         print(f"Authentication failed: {e}")
+
+test_authentication()
 ```
 
-### 問題: Key Vaultアクセス拒否
+トークンを取得できても、モデルを呼び出すアクセス許可があることの証明にはなりません。目的の操作を個別にテストしてください。ローカルでは `DefaultAzureCredential` 開発者の認証情報が使用される場合があります。Azureでは、目的のマネージドIDが選択されていることを確認してください。
+
+### 問題：Key Vaultへのアクセスが拒否される
 
 **症状:**
 ```
@@ -415,7 +414,9 @@ Error: The user, group or application does not have secrets get permission
 
 **解決策:**
 
-1. **Key Vaultの権限を付与:**
+1. **Key Vaultのアクセス許可を付与する:**
+
+次のアクセスポリシーの断片は、 `enableRbacAuthorization: false`のVaultに限り使用してください。RBACが有効なVaultでは、方法2を使用してください。RBACモードでは、アクセスポリシーを追加してもデータプレーンへのアクセスは許可されません。
 ```bicep
 resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   parent: keyVault
@@ -434,7 +435,9 @@ resource keyVaultAccessPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-
 }
 ```
 
-2. **アクセスポリシーの代わりにRBACを使用:**
+2. **アクセスポリシーの代わりにRBACを使用する:**
+
+Vaultは `enableRbacAuthorization: true`である必要があります。アクセス許可モデルを変更する場合は、既存のアクセスを計画的に移行する必要があります。
 ```bicep
 resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: keyVault
@@ -447,9 +450,9 @@ resource keyVaultSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-0
 }
 ```
 
-## モデルデプロイの失敗
+## モデルのデプロイ失敗
 
-### 問題: モデルバージョンが利用できない
+### 問題：モデルのバージョンを利用できない
 
 **症状:**
 ```
@@ -458,81 +461,65 @@ Error: Model version 'gpt-4-32k' is not available
 
 **解決策:**
 
-1. **利用可能なモデルを確認:**
+1. **利用可能なモデルを確認する:**
 ```bash
-# 利用可能なモデルを一覧表示する
+# List available models
 az cognitiveservices account list-models \
   --name YOUR_OPENAI_RESOURCE \
   --resource-group YOUR_RG \
-  --query "[].{name:model.name, version:model.version}" \
+  --query "[].{name:name, version:version}" \
   --output table
 ```
 
-2. **モデルのフォールバックを使用:**
+2. **利用可能なモデルを明示的に選択する:**
 ```bicep
-// Model deployment with fallback
+// Example model selection; verify version and deployment type in the catalog.
 @description('Primary model configuration')
 param primaryModel object = {
   name: 'gpt-4.1-mini'
-  version: '2024-07-18'
+  version: '2025-04-14'
 }
 
-@description('Fallback model configuration')
-param fallbackModel object = {
-  name: 'gpt-4.1'
-  version: '2024-08-06'
-}
-
-// Try primary model first, fallback if unavailable
+// Bicep does not catch provisioning failures and retry a fallback model.
 resource primaryDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
   name: 'chat-model'
   properties: {
-    model: primaryModel
+    model: {
+      format: 'OpenAI'
+      name: primaryModel.name
+      version: primaryModel.version
+    }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: 10
   }
 }
 ```
 
-3. **デプロイ前にモデルを検証:**
-```python
-# 展開前のモデル検証
-import httpx
-
-async def validate_model_availability(model_name: str, version: str) -> bool:
-    """Check if model is available before deployment."""
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"{AZURE_OPENAI_ENDPOINT}/openai/models",
-                headers={"api-key": AZURE_OPENAI_API_KEY}
-            )
-            models = response.json()
-            return any(
-                model["id"] == f"{model_name}-{version}"
-                for model in models.get("data", [])
-            )
-    except Exception:
-        return False
+3. **デプロイ前にモデルを検証する:**
+```bash
+# Management-plane catalog for the actual account
+az cognitiveservices account list-models \
+  --name YOUR_OPENAI_RESOURCE --resource-group YOUR_RG --output json
+# Inspect model/version and supported SKUs; check regional quota separately.
 ```
 
 ## パフォーマンスとスケーリングの問題
 
-### 問題: レイテンシの高い応答
+### 問題：応答のレイテンシが高い
 
 **症状:**
-- 応答時間が30秒超
+- 応答時間が > 30秒を超える
 - タイムアウトエラー
-- ユーザー体験の悪化
+- ユーザーエクスペリエンスの低下
 
 **解決策:**
 
-1. **リクエストタイムアウトを実装:**
+1. **リクエストのタイムアウトを設定する:**
 ```python
-# 適切なタイムアウトを設定する
+# Configure proper timeouts
 import httpx
 
 client = httpx.AsyncClient(
@@ -545,9 +532,9 @@ client = httpx.AsyncClient(
 )
 ```
 
-2. **レスポンスキャッシュを追加:**
+2. **応答をキャッシュする:**
 ```python
-# レスポンスのためのRedisキャッシュ
+# Redis cache for responses
 import redis.asyncio as redis
 import json
 
@@ -565,7 +552,7 @@ class ResponseCache:
         await self.redis.setex(f"ai_response:{query_hash}", ttl, response)
 ```
 
-3. **オートスケーリングを構成:**
+3. **自動スケーリングを構成する:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -599,7 +586,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### 問題: メモリ不足エラー
+### 問題：メモリ不足エラー
 
 **症状:**
 ```
@@ -608,7 +595,7 @@ Error: Container killed due to memory limit exceeded
 
 **解決策:**
 
-1. **メモリ割当を増加:**
+1. **メモリ割り当てを増やす:**
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
   properties: {
@@ -627,9 +614,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-2. **メモリ使用を最適化:**
+2. **メモリ使用量を最適化する:**
 ```python
-# メモリ効率の良いモデル処理
+# Memory-efficient model handling
 import gc
 import psutil
 
@@ -637,34 +624,37 @@ class MemoryOptimizedAI:
     def __init__(self):
         self.max_memory_percent = 80
         
+    async def _process_ai_request(self, request):
+        raise NotImplementedError("Supply the application's AI operation")
+
     async def process_request(self, request):
         """Process request with memory monitoring."""
-        # 処理前にメモリ使用量を確認
+        # Check memory usage before processing
         memory_percent = psutil.virtual_memory().percent
         if memory_percent > self.max_memory_percent:
-            gc.collect()  # ガベージコレクションを強制実行
+            gc.collect()  # Force garbage collection
             
         result = await self._process_ai_request(request)
         
-        # 処理後のクリーンアップ
+        # Clean up after processing
         gc.collect()
         return result
 ```
 
-## コストとクォータ管理
+## コストとクォータの管理
 
-### 問題: 予期せぬ高額コスト
+### 問題：予想外の高コスト
 
 **症状:**
-- Azure請求が予想より高い
-- トークン使用量が見積もりを超過
-- 予算アラートが発動
+- Azureの請求額が予想より高い
+- トークンの使用量が見積もりを超えている
+- 予算アラートが発報する
 
 **解決策:**
 
-1. **コスト管理を実装:**
+1. **コスト管理を実装する:**
 ```python
-# トークン使用状況の追跡
+# Token usage tracking
 class TokenTracker:
     def __init__(self, monthly_limit: int = 100000):
         self.monthly_limit = monthly_limit
@@ -681,23 +671,26 @@ class TokenTracker:
         return total_tokens
 ```
 
-2. **コストアラートを設定:**
+このメモリ内カウンターは説明用であり、月間支出を管理するものではありません。再起動するとリセットされ、レプリカ間で共有されず、呼び出し後にしか使用量を確認しません。実際に上限を設けるには、永続的な記録、リクエスト前の並行処理に安全な予約、月次リセットポリシーが必要です。コンテナーのメモリメトリックではcgroupの制限も考慮する必要があります。 `psutil.virtual_memory()` はコンテナーの制限を確実に測定できる方法ではなく、ガベージコレクションによってメモリ上限が適用されることもありません。
+
+2. **コストアラートを設定する:**
 ```bicep
 resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
   name: 'ai-workload-budget'
   properties: {
     timePeriod: {
-      startDate: '2024-01-01'
-      endDate: '2024-12-31'
+      startDate: budgetStartDate // Parameter: first day of a supported budget period
+      endDate: budgetEndDate     // Parameter: a future date
     }
     timeGrain: 'Monthly'
-    amount: 500  // $500 monthly limit
+    amount: 500  // Notification threshold in the subscription's billing currency
     category: 'Cost'
     notifications: {
       Actual_GreaterThan_80_Percent: {
         enabled: true
         operator: 'GreaterThan'
         threshold: 80
+        thresholdType: 'Actual'
         contactEmails: ['admin@company.com']
         contactRoles: ['Owner']
       }
@@ -706,9 +699,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2023-05-01' = {
 }
 ```
 
-3. **モデル選択を最適化:**
+テンプレートで `budgetStartDate` と `budgetEndDate` を宣言してください。予算は通知を行いますが、リソースを停止したり、支出に厳密な上限を設けたりはしません。
+
+3. **モデルの選択を最適化する:**
 ```python
-# コストを考慮したモデル選択
+# Cost-aware model selection
 MODEL_COST_TIERS = {
   'gpt-4.1-mini': 'low',
   'gpt-4.1': 'high'
@@ -724,53 +719,65 @@ def select_model_by_cost(complexity: str, budget_remaining: float) -> str:
 
 ## デバッグツールと手法
 
-### AZDデバッグコマンド
+### AZDのデバッグコマンド
 
 ```bash
-# 詳細ログを有効にする
+# Enable verbose logging
 azd up --debug
 
-# デプロイ状況を確認する
+# Check deployment status
 azd show
 
-# アプリケーションログを見る（監視ダッシュボードを開きます）
+# View application logs (opens monitoring dashboard)
 azd monitor --logs
 
-# ライブメトリクスを見る
+# View live metrics
 azd monitor --live
 
-# 環境変数を確認する
+# Check environment variables
 azd env get-values
 ```
 
-### 診断用AZD AI拡張コマンド
+### 診断用AZD AI拡張機能コマンド
 
-`azd ai agent init`でエージェントをデプロイしている場合、これらの追加ツールが利用可能です:
+エージェントをデプロイした場合、 `azd ai agent init`次の追加ツールを利用できます。
 
 ```bash
-# エージェント拡張機能がインストールされていることを確認してください
-azd extension install azure.ai.agents
+# Install the GA Foundry bundle (requires azd >= 1.37.0)
+azd ext install microsoft.foundry
 
-# マニフェストからエージェントを再初期化または更新する
-azd ai agent init -m agent-manifest.yaml --project-id <foundry-project-id>
+# Check project storage permissions and agent configuration
+azd ai agent doctor
 
-# MCPサーバーを使用してAIツールにプロジェクトの状態を照会させる
+# Inspect the deployed endpoint
+azd ai agent endpoint show
+
+# Stream hosted-agent logs
+azd ai agent monitor --follow
+
+# Use the MCP server to let AI tools query project state
 azd mcp start
 
-# レビューおよび監査のためにインフラファイルを生成する
+# Generate infrastructure files for review and audit
 azd infra generate
 ```
 
-> **ヒント:** `azd infra generate`を使用してIaCをディスクに書き出し、プロビジョニングされたリソースを正確に検査できます。これはリソース構成の問題をデバッグする際に非常に役立ちます。詳細は[AZD AI CLIリファレンス](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)を参照してください。
+> **ヒント:** を使用してIaCをディスクに書き出すと、プロビジョニングされたリソースを正確に確認できます。リソース構成の問題をデバッグする際に非常に役立ちます。詳しくは、 `azd infra generate` をご覧ください。 [AZD AI CLIのリファレンス](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 。
 
-### アプリケーションデバッグ
+**GAワークフローの診断 (2026-11-09):** が1.37.0以上であることを確認し、 `azd version` を調べてください。まずコアCLIを `azd ext list --installed`またはそのインストーラーで更新し、次にバンドルを `azd update` で更新します。ローカルで問題が発生する場合は、現在のuv、基本サンプル用のPython 3.13以降、サービス構成内の `azd ext upgrade microsoft.foundry`、および `PYTHONNOUSERSITE: "1"` が使用するAzure認証情報を確認してください。 `DefaultAzureCredential`を実行したままにし、プロジェクトディレクトリの別のターミナルから `azd ai agent run` を呼び出してください。 `--local` 。
 
-1. **構造化ログ:**
+プロビジョニングの成功は、開発者がデータプレーンにアクセスできることの証明にはなりません。RBACの警告と [ホステッドエージェントのアクセス許可マトリックス](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-permissions)を確認してください。タイムアウトが発生しても、デプロイの失敗が確定したわけではありません。再試行する前に、試行したバージョンとログを調べてください。以前のagents beta.23では、これらの警告とA2A出力が改善されました。こうした過去の修正は [リリースノート](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)に記載されていますが、そのベータ版のインストールは必須ではありません。
+
+が利用できない場合は、 `azd ai eval` を別途インストールしてください。GAバンドルには含まれていません。古いチュートリアルのエージェント評価コマンドが移行案内だけを表示する場合は、別個の `azure.ai.evaluations` ワークフローを使用してください。最適化の `azd ai eval` は、従来の評価ファイルを受け付けなくなりました。 `--config` を参照してください。 [評価の移行](../chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) と [最適化の移行](../chapter-08-production/production-ai-practices.md#optimization-configuration-migration).
+
+### 。
+
+1. **アプリケーションのデバッグ:**
 ```python
 import logging
 import json
 
-# AIアプリケーションのための構造化ログの設定
+# Configure structured logging for AI applications
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -789,36 +796,40 @@ def log_ai_request(model: str, tokens: int, latency: float, success: bool):
     }))
 ```
 
-2. **ヘルスチェックエンドポイント:**
+2. **構造化ログ:**
 ```python
+# Integration fragment: add to an existing FastAPI app, protect this diagnostic
+# endpoint, and configure AZURE_SEARCH_ENDPOINT. This tests Search index-list
+# authorization, not Azure OpenAI inference.
+import os
+from azure.identity.aio import DefaultAzureCredential
+from azure.search.documents.indexes.aio import SearchIndexClient
+from fastapi import Response
+
 @app.get("/debug/health")
-async def detailed_health_check():
+async def detailed_health_check(response: Response):
     """Comprehensive health check for debugging."""
     checks = {}
     
-    # OpenAI接続を確認する
+    # Check Search service
     try:
-        client = AsyncOpenAI(azure_endpoint=AZURE_OPENAI_ENDPOINT)
-        await client.models.list()
-        checks['openai'] = {'status': 'healthy'}
-    except Exception as e:
-        checks['openai'] = {'status': 'unhealthy', 'error': str(e)}
-    
-    # 検索サービスを確認する
-    try:
-        search_client = SearchIndexClient(
-            endpoint=AZURE_SEARCH_ENDPOINT,
-            credential=DefaultAzureCredential()
-        )
-        indexes = await search_client.list_index_names()
-        checks['search'] = {'status': 'healthy', 'indexes': list(indexes)}
-    except Exception as e:
-        checks['search'] = {'status': 'unhealthy', 'error': str(e)}
+        async with DefaultAzureCredential() as credential:
+            async with SearchIndexClient(
+                endpoint=os.environ['AZURE_SEARCH_ENDPOINT'],
+                credential=credential
+            ) as search_client:
+                # AsyncItemPaged is iterated asynchronously, not awaited as a list.
+                async for _ in search_client.list_index_names():
+                    break
+        checks['search'] = {'status': 'healthy'}
+    except Exception:
+        response.status_code = 503
+        checks['search'] = {'status': 'unhealthy'}
     
     return checks
 ```
 
-3. **パフォーマンスモニタリング:**
+3. **ヘルスチェックエンドポイント:**
 ```python
 import time
 from functools import wraps
@@ -849,43 +860,43 @@ def monitor_performance(func):
     return wrapper
 ```
 
-## よくあるエラーコードと解決策
+## パフォーマンスの監視
 
-| エラーコード | 説明 | 解決策 |
+| 一般的なエラーコードと解決策 | エラーコード | 説明 |
 |------------|-------------|----------|
-| 401 | 認証されていません | APIキーとマネージドIDの設定を確認 |
-| 403 | 禁止されています | RBACロールの割り当てを確認 |
-| 429 | レート制限 | 指数バックオフを用いたリトライロジックを実装 |
-| 500 | 内部サーバーエラー | モデルデプロイ状態とログを確認 |
-| 503 | サービス利用不可 | サービスの状態と地域の可用性を確認 |
+| 401 | 解決策 | 401 Unauthorized |
+| 403 | APIキーとマネージドIDの構成を確認する | 403 Forbidden |
+| 429 | RBACのロール割り当てを確認する | 429 レート制限 |
+| 500 | 指数バックオフを使用した再試行ロジックを実装する | 500 内部サーバーエラー |
+| 503 | モデルのデプロイ状態とログを確認する | 503 サービス利用不可 |
 
-## 次のステップ
+## サービスの正常性とリージョンの利用可能状況を確認する
 
-1. <strong>[AIモデルデプロイガイド](../chapter-02-ai-development/ai-model-deployment.md)を確認</strong>し、ベストプラクティスを学ぶ
-2. <strong>[プロダクションAIプラクティス](../chapter-08-production/production-ai-practices.md)を完了</strong>し、企業向けソリューションを準備
-3. <strong>[Microsoft Foundry Discord](https://aka.ms/foundry/discord)に参加</strong>してコミュニティサポートを得る
-4. **AZD固有の問題は[AZD GitHubリポジトリ](https://github.com/Azure/azure-dev)にissueを提出**
+1. **次のステップ [を確認して、](../chapter-02-ai-development/ai-model-deployment.md)** デプロイのベストプラクティスを学ぶ
+2. **を完了して、 [エンタープライズ対応ソリューション向けの](../chapter-08-production/production-ai-practices.md)** 本番環境向けAIの実践方法
+3. **コミュニティのサポートを受けるには、 [Microsoft Foundry Discord](https://aka.ms/foundry/discord)** に参加してください
+4. **AZD固有の問題については、** の [AZD GitHubリポジトリ](https://github.com/Azure/azure-dev) に問題を報告してください
 
 ## リソース
 
-- [Microsoft Foundry Modelsサービストラブルシューティング](https://learn.microsoft.com/azure/ai-services/openai/troubleshooting)
-- [Container Appsトラブルシューティング](https://learn.microsoft.com/azure/container-apps/troubleshooting)
-- [Azure AI Searchトラブルシューティング](https://learn.microsoft.com/azure/search/search-monitor-logs)
-- [**Azure Diagnostics Agent Skill**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - エディタにAzureトラブルシューティングスキルをインストール: `npx skills add microsoft/github-copilot-for-azure`
+- [Azure OpenAIのクォータとスロットリングのトラブルシューティング](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota)
+- [Container Appsのトラブルシューティング](https://learn.microsoft.com/azure/container-apps/troubleshooting)
+- [Azure AI Searchのトラブルシューティング](https://learn.microsoft.com/azure/search/search-monitor-logs)
+- [**Azure診断エージェントのスキル**](https://skills.sh/microsoft/github-copilot-for-azure/azure-diagnostics) - エディターにAzureのトラブルシューティングスキルをインストールする： `npx skills add microsoft/github-copilot-for-azure`
 
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD 入門](../../README.md)
-- **📖 現在の章**: 第7章 - トラブルシューティング＆デバッグ
+- **📚 コースのホーム**: [AZD初心者向け](../../README.md)
+- **📖 現在の章**: 第7章 - トラブルシューティングとデバッグ
 - **⬅️ 前へ**: [デバッグガイド](debugging.md)
-- **➡️ 次の章**: [第8章: プロダクション＆エンタープライズパターン](../chapter-08-production/production-ai-practices.md)
-- **🤖 関連**: [第2章: AIファースト開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
-- **📖 参考**: [Azure Developer CLIトラブルシューティング](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
+- **➡️ 次の章**: [第8章：本番環境とエンタープライズのパターン](../chapter-08-production/production-ai-practices.md)
+- **🤖 関連項目**: [第2章：AIファーストの開発](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 リファレンス**: [Azure Developer CLIのトラブルシューティング](https://learn.microsoft.com/azure/developer/azure-developer-cli/troubleshoot)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:  
-本書類はAI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を目指していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。原文はその言語での原版が権威ある情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じた誤解や誤訳について、一切の責任を負いかねます。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

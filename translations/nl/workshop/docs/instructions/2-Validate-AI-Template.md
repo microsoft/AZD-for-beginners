@@ -2,7 +2,8 @@
 
 > Bronrichtlijnen beoordeeld aan de hand van AZD 1.37.2 en het huidige voorbeeld op 4 november 2026. Schermafbeeldingen zijn illustratief; portaalnavigatie, sjabloonstandaarden en servicebeschikbaarheid kunnen wijzigen. Deze beoordeling voerde geen live Azure-implementatie uit.
 
-!!! tip "AAN HET EINDE VAN DEZE MODULE KUN JE"
+> [!TIP]
+> **Aan het einde van deze module kun je:**
 
     - [ ] Identify the sample's prerequisites and intended resources
     - [ ] Deploy the selected template into an intentional environment

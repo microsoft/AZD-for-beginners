@@ -1,59 +1,59 @@
-# Kendi Uygulamanı Getir - Mevcut Bir Projeye azd Ekleme
+# Kendi Uygulamanızı Getirin - Mevcut Bir Projeye azd Ekleyin
 
-**Bölüm Navigasyonu:**
-- **📚 Kurs Ana Sayfa**: [Başlangıç için AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 1 - Temel ve Hızlı Başlangıç
+**Bölüm Gezinme:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 1 - Temel Bilgiler ve Hızlı Başlangıç
 - **⬅️ Önceki**: [İlk Projeniz](first-project.md)
-- **➡️ Sonraki**: [Geliştirici Konteynerleri & Kod Alanları](dev-containers.md)
+- **➡️ Sonraki**: [Dev Containers ve Codespaces](dev-containers.md)
 
-> Temmuz 2026'da `azd 1.27.1` sürümüyle doğrulanmıştır.
+> Komut ve yapılandırma inceleme hedefi: `azd 1.37.2` (Kasım 2026). Oluşturulan dosyalar algılanan uygulamaya bağlıdır; bu inceleme sırasında Azure'a dağıtım yapılmamıştır.
 
 ## Giriş
 
-[İlk Projeniz](first-project.md) dersinde bir şablon kullanarak bir uygulama dağıttınız. Ancak çoğu zaman zaten elinizde bir uygulama olur—örneğin bir Node.js API, bir Python Flask servisi, bir .NET web uygulaması—bilgisayarınızda bir klasörde duruyordur. Bu ders, azd'yi mevcut koda nasıl ekleyeceğinizi gösterir, böylece `azd up` komutuyla dağıtabilirsiniz, herhangi bir şablon gerekmez.
+adlı [İlk Projeniz](first-project.md) dersinde bir şablonla başlayarak bir uygulama dağıttınız. Ancak çoğu zaman zaten *sahip olduğunuz* bir uygulama (Node.js API'si, Python Flask hizmeti veya .NET web uygulaması) makinenizdeki bir klasörde durur. Bu ders, şablon gerektirmeden uygulamanızı dağıtabilmeniz için mevcut kodunuza azd'yi nasıl ekleyeceğinizi gösterir `azd up`.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladığınızda:
-- azd projesi başlatmanın üç yolunu anlayacaksınız
-- Mevcut bir kod tabanı içinde `azd init` çalıştırabileceksiniz
-- `azure.yaml` dosyasının ve `infra/` klasörünün uygulamanız için ne işe yaradığını kavrayacaksınız
-- azd'nin altyapıyı ne zaman oluşturması gerektiğini ya da kendi altyapınızı yazmanız gerektiğini bileceksiniz
-- Mevcut uygulamanızı `azd up` ile Azure'a dağıtabileceksiniz
+Bu dersin sonunda şunları yapabileceksiniz:
+- azd projesi başlatmanın üç yolunu anlamak
+- komutunu mevcut bir kod tabanında çalıştırmak `azd init` içinde
+- ve `azure.yaml` klasörünün uygulamanız için ne işe yaradığını anlamak `infra/` klasörünün
+- Altyapıyı azd'ye oluşturtmak ile kendiniz yazmak arasında ne zaman seçim yapacağınızı bilmek
+- komutuyla mevcut uygulamanızı Azure'a dağıtmak `azd up`
 
 ## Öğrenme Çıktıları
 
-Bu dersi tamamladıktan sonra aşağıdakileri yapabileceksiniz:
-- Mevcut bir projede azd'yi başlatmak
-- Temel bir `azure.yaml` dosyasını okuyup düzenlemek
-- `azd infra generate` ile başlangıç altyapısı üretmek
-- Uygulamanız için uygun Azure barındırıcısını seçmek
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
+- Zaten sahip olduğunuz bir projede azd'yi başlatmak
+- Temel bir `azure.yaml` dosyasını okumak ve düzenlemek
+- ile başlangıç altyapısı oluşturmak `azd infra generate`
+- Uygulamanız için uygun bir Azure barındırıcısı seçmek
 - Kendi uygulamanızı dağıtmak ve temizlemek
 
 ---
 
 ## azd Projesi Başlatmanın Üç Yolu
 
-| Başlangıç noktası | Komut | Ne zaman kullanılır |
+| Başlangıç noktası | Komut | Kullanım amacı |
 |----------------|---------|-------------|
-| **Bir şablondan** | `azd init --template <name>` | Öğrenme veya kanıtlanmış bir örnekten yeni bir uygulama başlatma |
-| **Mevcut kodunuzdan** | `azd init` (proje klasörünüzde) | Zaten bir uygulamanız var ve dağıtmak istiyorsunuz |
-| **Bir Git deposundan** | `azd init --from-code` (klonlanmış depoda) | Var olan bir depoya azd'yi adapte etmek |
+| **Bir şablondan** | `azd init --template <name> .` (boş dizin) | Öğrenmek veya kanıtlanmış bir örnekten yeni bir uygulama başlatmak |
+| **Mevcut kodunuzdan** | `azd init` (proje klasörünüzde) | Zaten bir uygulamanız var ve onu dağıtmak istiyorsunuz |
+| **Bir Git deposundan** | `azd init --from-code` (klonlanmış depoda) | Mevcut bir depoya azd'yi dahil etmek |
 
-İlk seçeneği zaten denediniz. Bu ders ikinci seçeneği ele alır—en yaygın gerçek dünya senaryosu.
+İlk seçeneği zaten denediniz. Bu ders, ikinci seçeneği, yani gerçek dünyada en sık karşılaşılan senaryoyu ele alıyor.
 
 ---
 
-## Adım 1: Projenizde `azd init` Çalıştırın
+## 1. Adım: Çalıştırın `azd init` Projenizde
 
-Mevcut proje klasörünüzün **içinde bir terminal açın** ve şunu çalıştırın:
+Bir terminal açın **mevcut proje klasörünüzde** ve şunu çalıştırın:
 
 ```bash
 cd my-existing-app
 azd init
 ```
 
-azd, başlatmayı nasıl yapmak istediğinizi soracaktır. Şunu seçin:
+azd, nasıl başlatmak istediğinizi soracaktır. Şunu seçin:
 
 ```
 ? How do you want to initialize your app?
@@ -61,31 +61,30 @@ azd, başlatmayı nasıl yapmak istediğinizi soracaktır. Şunu seçin:
   Select a template
 ```
 
-**"Mevcut dizindeki kodu kullan."** seçeneğini seçin. azd klasörünüzü tarar, dili ve çerçeveyi algılar ve bir barındırıcı önerir.
+Şunu seçin: **"Geçerli dizindeki kodu kullan."** azd daha sonra klasörünüzü tarar, dilinizi ve çerçevenizi algılar ve bir barındırma seçeneği önerir.
 
 ### azd'nin Algıladıkları
 
-azd, `package.json`, `requirements.txt`, `pom.xml`, `*.csproj` veya `Dockerfile` gibi işaretler arar ve uygun Azure barındırıcısını önerir:
+azd, aşağıdakiler gibi uygulama sinyallerini arar: `package.json`, `requirements.txt`, `pom.xml`, `*.csproj`veya `Dockerfile`. Koddan başlatma akışı, desteklenen her dağıtım hedefi için genel amaçlı bir barındırma seçimi sihirbazı değildir:
 
-| Uygulamanız | Muhtemel algılanan barındırıcı |
-|----------|------------------------------|
-| Node.js / Python / .NET web uygulaması | Azure App Service veya Container Apps |
-| Konteynerleşmiş uygulama (`Dockerfile`) | Azure Container Apps |
-| Fonksiyon uygulaması | Azure Functions |
-| Statik site (React/Vue derleme çıktısı) | Azure Static Web Apps |
+| Uygulamanız | Muhtemelen algılanan barındırma seçeneği |
+|----------|----------------------|
+| Desteklenen Node.js uygulaması / Python uygulaması / .NET web uygulaması | Genellikle Azure Container Apps; oluşturulan tanımı inceleyin |
+| Konteynerleştirilmiş uygulama (`Dockerfile`) | Azure Container Apps |
+| Functions uygulaması veya Static Web Apps projesi | Eşleşen bir şablon kullanın ya da `azure.yaml` ve altyapıyı kendiniz yazın; koddan başlatma düzeninizi desteklemiyorsa bunu yapın |
 
-Algılanan hizmet(ler)i onaylayın, azd gerekli dosyaları hazırlar.
+Algılanan hizmeti onaylayın((ler)ini); azd ihtiyacınız olan dosyaları oluşturur.
 
 ---
 
-## Adım 2: azd'nin Oluşturduklarını Anlayın
+## 2. Adım: azd'nin Oluşturduklarını Anlayın
 
-`init` işleminden sonra projenizde iki yeni şey olacak:
+Başlatma işleminden sonra `azure.yaml`dosyasını inceleyin. Altyapı oluşturma akışında, siz çalıştırana kadar altyapı örtük kalabilir `azd infra generate`; varsaymayın `infra/` zaten mevcut olduğunu:
 
 ```
 my-existing-app/
 ├── azure.yaml          # ← NEW: tells azd what to deploy and where
-├── infra/              # ← NEW: Infrastructure as Code (Bicep by default)
+├── infra/              # Materialized with azd infra generate when using implicit infrastructure
 │   ├── main.bicep
 │   └── main.parameters.json
 ├── src/ (your code)    # unchanged
@@ -94,7 +93,7 @@ my-existing-app/
 
 ### `azure.yaml` — proje tanımı
 
-Bu, bir azd projesinin kalbidir. Minimal hali şöyle görünür:
+Bu, azd projesinin temelini oluşturur. Aşağıdaki **örnek App Service tanımı** eşleşen App Service altyapısı gerektirir; altyapıyı da değiştirmeden, oluşturulmuş bir Container Apps barındırıcısını değiştirmek için gerekçe değildir:
 
 ```yaml
 # azure.yaml
@@ -106,70 +105,72 @@ services:
     host: appservice         # appservice | containerapp | function | staticwebapp
 ```
 
-`services` bloğu en önemli kısımdır: her bir giriş, kod klasörünüzü bir Azure barındırıcısına eşler. Uygulamanız hem bir ön yüz hem de bir API içeriyorsa, iki hizmetiniz olur.
+şu `services` bölümü kilit noktadır: her girdi, kodunuzdaki bir klasörü bir Azure barındırıcısına eşler. Uygulamanızda hem ön yüz hem de API varsa iki hizmetiniz olur.
 
-### `infra/` — Azure kaynaklarınız kod olarak
+### `infra/` — Azure kaynaklarınızın kod olarak tanımı
 
-`infra/` klasörü, uygulamanızın ihtiyaç duyduğu Azure kaynaklarını (App Service, veritabanı vb.) tanımlayan Bicep dosyalarını tutar. Bunları elle yazmak zorunda değilsiniz—azd çalışan bir başlangıç noktası üretir. Daha sonra kaynak eklemek veya güvenliği sıkılaştırmak için düzenleyebilirsiniz (bu [Bölüm 4](../chapter-04-infrastructure/README.md)'te anlatılmıştır).
+şu `infra/` klasörü, uygulamanızın ihtiyaç duyduğu Azure kaynaklarını tanımlayan Bicep dosyalarını içerir ((App Service, veritabanı vb.)). Bunları elle yazmanız gerekmez; azd işlevsel bir başlangıç noktası oluşturur. Daha sonra bunları *düzenleyebilir* kaynak eklemek veya güvenliği sıkılaştırmak için değiştirebilirsiniz (konusu [Bölüm 4'te ele alınmaktadır](../chapter-04-infrastructure/README.md)).
 
-> **İpucu:** Dağıtmadan önce oluşturulan altyapıyı görmek veya özelleştirmek ister misiniz? `azd infra generate` (veya `azd infra synth`) komutunu çalıştırarak Bulut Altyapısını Kodu olarak (IaC) disk üzerine yazdırabilir, inceleyip sürüm kontrolüne alabilirsiniz.
+> **İpucu:** Dağıtımdan önce oluşturulan altyapıyı görmek veya özelleştirmek mi istiyorsunuz? Şunu çalıştırın: `azd infra generate` (şu seçenekle de kullanılabilir: `azd infra synth`) IaC dosyalarını diske yazdırarak inceleyebilir ve sürüm denetimine alabilirsiniz.
 
 ---
 
-## Adım 3: Gerekli Yapılandırmayı Belirleyin
+## 3. Adım: Gerekli Yapılandırmayı Ayarlayın
 
-Uygulamanız ayarlar veya gizli bilgiler (bir bağlantı dizesi, API anahtarı) gerektiriyorsa, bunları sabit kod olarak yazmayın. Ortam değerlerini kullanın:
+Uygulamanızın ayarlara veya gizli bilgilere ihtiyacı varsa (örneğin bir bağlantı dizesi veya API anahtarı), bunları kodda sabit değer olarak kullanmayın. Ortam değerlerini kullanın:
 
 ```bash
-# Bir ortam oluştur
+# Create an environment
 azd env new dev
 
-# Gizli olmayan bir değer ayarla
+# Set a non-secret value
 azd env set API_VERSION 1.0.0
 ```
 
-Gerçek gizli bilgileri Key Vault'ta depolayın ve altyapınızdan referans verin—detaylar için [Bölüm 3: Yapılandırma & Doğrulama](../chapter-03-configuration/authsecurity.md) bölümüne bakınız.
+Bu yalnızca yerel bir değer kaydeder. Uygulamayı etkilemesi için bu değeri altyapı parametrelerinde, desteklenen bir hizmet ayarında veya kancada açıkça kullanın; gelişigüzel bir değişken ayarlamak dağıtılan çalışma zamanını yapılandırmaz.
+
+Gerçek gizli bilgiler için bunları Key Vault'ta saklayın ve altyapınızdan başvurun; ayrıntılar için bkz. [Bölüm 3: Yapılandırma ve Kimlik Doğrulama](../chapter-03-configuration/authsecurity.md).
 
 ---
 
-## Adım 4: Dağıtım
+## 4. Adım: Dağıtın
 
-Artık bildiğiniz aynı iş akışını kullanabilirsiniz:
+Şimdi zaten bildiğiniz aynı iş akışını kullanın:
 
 ```bash
-# Kimlik doğrulama (azd için gerekli)
+# Authenticate (required for azd)
 azd auth login
 
-# Oluşturulacak kaynakları önizleyin
+# Preview the resources that will be created
 azd provision --preview
 
-# Altyapıyı sağlayın ve kodunuzu dağıtın
+# Provision infrastructure and deploy your code
 azd up
 ```
 
-İşlem bitince azd, uygulamanızın URL'sini gösterir. Diğer azd uygulamalarında olduğu gibi doğrulayın:
+İşlem tamamlandığında azd, uygulamanızın URL'sini yazdırır. Bunu diğer azd uygulamalarında yaptığınız gibi doğrulayın:
 
 ```bash
-azd show           # uç noktalarını göster
-azd monitor --logs # gerekirse günlükleri kontrol et
+azd show           # show endpoints
+azd monitor --logs # check logs if needed
 ```
 
 ---
 
-## Yaygın İlk Kez Karşılaşılan Sorunlar
+## İlk Kullanımda Sık Karşılaşılan Sorunlar
 
 | Belirti | Muhtemel neden | Çözüm |
-|---------|---------------|-------|
-| azd uygulamamı algılamadı | Manifest dosyası eksik (örneğin, `package.json`) | Manifest dosyasını ekleyin veya `azd init` sırasında barındırıcıyı manuel seçin |
-| `azd up` sırasında derleme başarısız oldu | Uygulama derleme adımı gerektiriyor | `azure.yaml` içinde hizmet altına `buildCommand`/`outputPath` ekleyin |
-| Uygulama başlıyor ama hata döndürüyor | Konfigürasyon/gizli bilgi eksik | Değerleri `azd env set` ile ayarlayın veya Key Vault'u bağlayın |
-| Yanlış barındırıcı seçildi | Otomatik algılamadan kaynaklı | `azure.yaml` dosyasındaki `host:` kısmını düzenleyip `azd up` yeniden çalıştırın |
+|---------|--------------|-----|
+| azd uygulamamı algılamadı | Bildirim dosyası eksik (ör. `package.json`) | Bildirimi ekleyin veya `azd init` |
+| sırasında barındırma seçeneğini elle belirleyin `azd up` | Derleme başarısız oluyor | Uygulama bir derleme adımına ihtiyaç duyuyor `prepackage` Uygulamanın paket betiklerini veya hizmet `dist` kancasını yapılandırın; dağıtım çıktısı için `buildCommand`/`outputPath` |
+| kullanın, | değil/Uygulama başlıyor ancak hatalar veriyor | Yapılandırma veya gizli bilgi eksik `azd env set` Değerleri çalışma zamanı uygulama ayarlarına veya bir Key Vault başvurusuna bağlayın; |
+| tek başına yeterli değildir | Yanlış barındırma seçildi | Otomatik algılama ihtiyaçlarınızla uyuşmuyor `host:` Hem |
 
-Daha fazlası için [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/README.md) bölümüne bakınız.
+hem de karşılık gelen altyapıyı değiştirin veya uygun bir şablon seçin [Daha fazla bilgi için bkz.](../chapter-07-troubleshooting/README.md).
 
 ---
 
-## Temizlik
+## Bölüm 7: Sorun Giderme
 
 ```bash
 azd down --force --purge
@@ -177,28 +178,28 @@ azd down --force --purge
 
 ---
 
-## Özet
+## Temizleme
 
-- `azd init` → **"Mevcut dizindeki kodu kullan"** seçeneği, zaten sahip olduğunuz bir uygulamaya azd ekler.
-- `azure.yaml` kod klasörlerinizi Azure barındırıcılara eşler; `infra/` kaynakları Bicep ile tanımlar.
-- `azd infra generate` oluşturulan altyapıyı incelemenize veya özelleştirmenize olanak tanır.
-- Başlatıldıktan sonra mevcut uygulamanız, şablon tabanlı bir uygulama ile tamamen aynı `azd up` / `azd down` iş akışını kullanır.
+- `azd init` → **"Özet"** Geçerli dizindeki kodu kullan
+- `azure.yaml` azd'yi zaten sahip olduğunuz bir uygulamaya ekler. `infra/` kod klasörlerinizi Azure barındırma seçenekleriyle eşler;
+- `azd infra generate` kaynakları Bicep ile tanımlar.
+- oluşturulan altyapıyı incelemenizi veya özelleştirmenizi sağlar. `azd up` / `azd down` Başlatma işleminden sonra mevcut uygulamanız, şablon tabanlı bir uygulamayla tamamen aynı
 
 ---
 
-## 🔗 Navigasyon
+## iş akışını kullanır.
 
-| Yön | Ders |
-|---|--------|
-| **Önceki** | [İlk Projeniz](first-project.md) |
-| **Sonraki** | [Geliştirici Konteynerleri & Kod Alanları](dev-containers.md) |
+| 🔗 Gezinme | Yön |
+|-----------|--------|
+| **Ders** | [Önceki](first-project.md) |
+| **İlk Projeniz** | [Sonraki](dev-containers.md) |
 
-## 📖 İlgili Kaynaklar
+## Dev Containers ve Codespaces
 
-- [AZD Temelleri](azd-basics.md)
-- [Bölüm 4: Altyapı Kod Olarak](../chapter-04-infrastructure/README.md)
-- [Yapılandırma & Doğrulama](../chapter-03-configuration/authsecurity.md)
-- [Komut Hile Sayfası](../../resources/cheat-sheet.md)
+- [📖 İlgili Kaynaklar](azd-basics.md)
+- [AZD Temelleri](../chapter-04-infrastructure/README.md)
+- [Bölüm 4: Kod Olarak Altyapı](../chapter-03-configuration/authsecurity.md)
+- [Yapılandırma ve Kimlik Doğrulama](../../resources/cheat-sheet.md)
 
 ---
 

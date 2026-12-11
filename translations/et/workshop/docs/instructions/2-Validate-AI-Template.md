@@ -1,295 +1,153 @@
 # 2. Malli valideerimine
 
-> Valideeritud `azd 1.27.1` vastu juulis 2026.
+> Allikmaterjalid vaadati üle AZD 1.37.2 ja praeguse näidise põhjal 4. novembril 2026. Ekraanipildid on illustratiivsed; portaali navigeerimine, malli vaikeväärtused ja teenuste saadavus võivad muutuda. Selle ülevaatuse käigus ei tehtud Azure'i reaalset juurutust.
 
-!!! tip "SELLE MOODULI LÕPUS OLETE VÕIMELINE"
+> [!TIP]
+> **Selle mooduli lõpuks oskad:**
 
-    - [ ] Analüüsima tehisintellekti lahenduse arhitektuuri
-    - [ ] Mõistma AZD juurutusprotsessi töövoogu
-    - [ ] Kasutama GitHub Copilotit, et saada abi AZD kasutamisel
-    - [ ] **Labor 2:** Juhtima ja valideerima AI Agentide malli
-
----
-
-
-## 1. Sissejuhatus
-
-[Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/) või `azd` on avatud lähtekoodiga käsureatööriist, mis lihtsustab arendajate töövoogu Azure'i rakenduste ehitamisel ja juurutamisel.
-
-[AZD mallid](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-templates) on standardiseeritud hoidlad, mis sisaldavad näidisrakenduse koodi, _infrastruktuuri kui koodi_ varasid ja `azd` konfiguratsioonifaile tervikliku lahendusarhitektuuri jaoks. Infrastruktuuri loomine muutub nii lihtsaks kui käsu `azd provision` käivitamine – samas võimaldab käsu `azd up` kasutamine infrastruktuuri loomist **ja** rakenduse juurutamist korraga!
-
-Seega võib rakenduse arendusprotsessi alustamine olla nii lihtne kui leida sobiv _AZD Starter_ mall, mis vastab teie rakenduse ja infrastruktuuri vajadustele, ning seejärel kohandada hoidlat vastavalt oma stsenaariumi nõuetele.
-
-Enne alustamist veendume, et teil oleks installitud Azure Developer CLI.
-
-1. Avage VS Code terminal ja sisestage järgmine käsk:
-
-      ```bash title="" linenums="0"
-      azd version
-      ```
-
-1. Peaksite nägema midagi sellist!
-
-      ```bash title="" linenums="0"
-      azd version 1.27.1 (commit <current-build>)
-      ```
-
-**Olete nüüd valmis valima ja juurutama malliga kasutades azd**
+    - [ ] Identify the sample's prerequisites and intended resources
+    - [ ] Deploy the selected template into an intentional environment
+    - [ ] Verify the application and agent behavior separately from deployment success
+    - [ ] **Lab 2:** Record evidence of a working baseline, or an actionable deployment blocker
 
 ---
 
-## 2. Malli valimine
+## 1. Kontrolli eeltingimusi
 
-Microsoft Foundry platvorm pakub [komplekti soovitatud AZD malle](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started), mis katavad populaarsed lahenduste stsenaariumid nagu _mitmeagendiline töövoo automatiseerimine_ ja _mitmemodaalne sisutöötlus_. Samuti saate neid malle avastada Microsoft Foundry portaalis.
+Tööriist [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) haldab rakenduse juurutamist, kasutades malli konfiguratsiooni, taristut ja koodi. Kontrolli installitud versiooni:
 
-1. Külastage [https://ai.azure.com/templates](https://ai.azure.com/templates)
-1. Logige sisse Microsoft Foundry portaali, kui seda soovitatakse – näete midagi sellist.
+```bash
+azd version
+```
 
-![Pick](../../../../../translated_images/et/01-pick-template.60d2d5fff5ebc374.webp)
+Vajaduse korral kasuta [praeguse installi/värskendamisjuhiseid](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd) vajaduse korral. Läbi vaadatud näidis deklareerib AZD `>=1.14.0`, kuid soovitatav on praegune toetatud väljalase. Valikulistel AI-laiendustel on eraldi versiooninõuded; selle näidise tavapärane `azd up` töövoog ei nõua agents-laiendust.
 
+Enne ressursside loomist tutvu näidise [Azure'i konto seadistamise](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/azure_account_setup.md) ja [juurutamisjuhendiga](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/deployment.md). Kinnita oma tellimus, õigused, mudeli kättesaadavus, piirkondlik kvoot ja eeldatavad kulud. Azure'i tasuta konto ei taga juurdepääsu kõigile nõutavatele teenustele ega nende tasuta kasutamist.
 
-**Basic** valikud on teie stardimallid:
+## 2. Ava valitud näidis
 
-1. [ ] [Alustage AI Chat'iga](https://github.com/Azure-Samples/get-started-with-ai-chat), mis juurutab lihtsa juturakenduse _teie andmetega_ Azure Container Apps'i. Kasutage seda, et uurida lihtsat tehisintellekti vestlusrobotit.
-1. [X] [Alustage AI Agentidega](https://github.com/Azure-Samples/get-started-with-ai-agents), mis samuti juurutab standardse AI Agendi (kasutades Foundry agente). Kasutage seda, et tutvuda agendipõhiste tehisintellekti lahendustega, mis hõlmavad tööriistu ja mudeleid.
+Kasuta [AI-agentidega alustamise](https://github.com/Azure-Samples/get-started-with-ai-agents) hoidlat, mis lähtestati moodulis 1. Kui sa pole seda lähtestanud, vali üks järgmistest alternatiividest:
 
-Külastage teist linki uues brauseri vahelehes (või klõpsake seotud kaardil nuppu `Open in GitHub`). Peaksite nägema selle AZD malli hoidlat. Võtke hetk, et uurida README-d. Rakenduse arhitektuur näeb välja selline:
+- Ava [näidise Codespace](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents).
+- Klooni näidis ja järgi selle kohaliku/dev-containeri seadistust.
+- Tühjas **kataloogis**, käivita:
 
-![Arch](../../../../../translated_images/et/architecture.8cec470ec15c65c7.webp)
+```bash
+azd init --template Azure-Samples/get-started-with-ai-agents .
+```
 
----
+Ära lähtesta olemasoleva projekti peale teist malli. Käivita järgnevad käsud näidise juurkataloogist, mis sisaldab `azure.yaml`, mitte kursuse hoidla juurkataloogist.
 
-## 3. Malli aktiveerimine
+Näidise agenti kasutav vestlusrakendus töötab Container Appsis ja loob toetavaid Foundry ressursse. Vaata üle praegune arhitektuur ja valikulised teenused, mitte ära käsitle vana ekraanipilti täpse ressursside loendina.
 
-Proovime seda malli juurutada ja veenduda, et see on kehtiv. Järgime juhiseid jaotises [Alustamine](https://github.com/Azure-Samples/get-started-with-ai-agents?tab=readme-ov-file#getting-started).
+![Näidislik arhitektuur](../../../../../translated_images/et/architecture.8cec470ec15c65c7.webp)
 
-1. Valige mallihalduri hoidla jaoks töökeskkond:
+## 3. Juuruta teadlikult
 
-      - **GitHub Codespaces**: Klõpsake [sellel lingil](https://github.com/codespaces/new/Azure-Samples/get-started-with-ai-agents) ja kinnitage `Create codespace`
-      - **Kohalik kloon või arenduskonteiner**: kloonige `Azure-Samples/get-started-with-ai-agents` ja avage see VS Codes
+```bash
+azd auth login
+azd up
+```
 
-1. Oodake, kuni VS Code terminal on valmis, seejärel tippige järgmine käsk:
+Vaata viibad üle:
 
-   ```bash title="" linenums="0"
-   azd up
-   ```
+1. Vali kordumatu AZD keskkonna nimi.
+2. Vali kavandatud tellimus, mitte lihtsalt esimene pakutav tellimus.
+3. Vali piirkond, kus nõutav mudel on toetatud/versiooni/SKU ja sinu kvoodi jaoks.
+4. Loe läbi ressursside ettevalmistamise, juurutamise ja juurutamisjärgsete konksude väljund.
 
-Täitke jooksvaid töövoo samme, mida see käivitab:
+Läbi vaadatud vaikeväärtused hõlmavad `gpt-5-mini`versiooni `2025-08-07`ja `GlobalStandard`. Kontrolli lähtestatud malli ning [toetatud mudeli/ja piirkonna kombinatsioone](https://learn.microsoft.com/azure/ai-services/agents/concepts/model-region-support). Ühegi piirkonna toimivus pole universaalselt garanteeritud.
 
-1. Teilt küsitakse Azure'i sisselogimist – järgige autentimise juhiseid
-1. Sisestage endale unikaalne keskkonna nimi – näiteks kasutasin `nitya-mshack-azd`
-1. See loob `.azure/` kausta – näete alamkausta keskkonna nimega
-1. Teilt küsitakse tellimuse nime valikut – valige vaikimisi
-1. Teilt küsitakse asukohta – kasutage `East US 2`
+Juurutuse kestus on erinev. Kui ressursside loomine nurjub, salvesta viga ja kõrvalda selle põhjus enne uuesti proovimist. Ära kustuta juurutust ega pühi ressursse jäädavalt üldise tõrkeotsingu võttena.
 
-Nüüd oodake, kuni infrastruktuuri loomine lõpetatakse. **See võtab 10-15 minutit**
+## 4. Valideeri rakendus
 
-1. Kui valmis, kuvatakse teie konsoolis EDU LÕPETAMISE (SUCCESS) sõnum nagu see:
-      ```bash title="" linenums="0"
-      SUCCESS: Your up workflow to provision and deploy to Azure completed in 10 minutes 17 seconds.
-      ```
-1. Azure Portal'is on nüüd loodud selle keskkonna nimega ressursigrupp:
+```bash
+azd show
+```
 
-      ![Infra](../../../../../translated_images/et/02-provisioned-infra.46c706b14f56e0bf.webp)
+Ava aadress `api_and_frontend`või leia Container App juurutuse ressursirühmast [Azure'i portaalis](https://portal.azure.com/). Kui sisselogimine on nõutav, järgi näidise juurdepääsu/autentimisjuhiseid; ära lülita autentimist välja, et suitsutest läbi läheks.
 
-1. **Olete nüüd valmis valideerima juurutatud infrastruktuuri ja rakendust**.
+![Näidislik rakenduse kuva](../../../../../translated_images/et/03-test-application.471910da12c3038e.webp)
 
----
+Proovi mõnda [näidisküsimust](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md):
 
-## 4. Malli valideerimine
+- Üldine faktiküsimus.
+- Küsimus, mille vastus peaks sisalduma näidises üles laaditud dokumentides.
+- Küsimus, millele ei saa nende dokumentide põhjal vastata.
 
-1. Minge Azure Portal [Ressursigrupid](https://portal.azure.com/#browse/resourcegroups) lehele – logige sisse, kui palutakse
-1. Klõpsake oma keskkonna nimega RG-l – näete ülaltoodud lehte
+Kontrolli, et kasutajaliides laaditakse, API vastab, otsing kasutab eeldatud andmeid, viited vastavad allika sisule ja vastamata küsimusi käsitletakse asjakohaselt. Edukas `azd up` sõnum üksi ei tõenda nende tulemuste saavutamist.
 
-      - klõpsake Azure Container Apps ressursil
-      - klõpsake jaotises _Olulised_ (paremal ülal) rakenduse URL-il
+## 5. Uuri juurutatud agenti
 
-1. Peaksite nägema majutatud rakenduse esipaneeli liidest nagu see:
+Ava oma projekt [Foundry portaalis](https://ai.azure.com/). Läbi vaadatud portaali töövoos vali **Build**, seejärel **Agents**, ja leia näidise loodud agent. Navigeerimissildid võivad muutuda.
 
-   ![App](../../../../../translated_images/et/03-test-application.471910da12c3038e.webp)
+Pane kirja:
 
-1. Proovige esitada paar [näidisküsimust](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/sample_questions.md)
+- Agendi nimi ja versioon.
+- Selle konfigureeritud mudelijuurutus.
+- Tegelikud juhised ja lubatud tööriistad.
+- Millised failid või otsinguindeks on ühendatud ning kas seadistamine õnnestus.
 
-      1. Küsi: ```Mis on Prantsusmaa pealinn?```
-      1. Küsi: ```Milline on parim kahe inimese telk kuni 200 dollari eest ja millised omadused see sisaldab?```
+Läbi vaadatud näidis kasutab hindamistestides agendi identifikaatorit `agent_name:agent_version` kujul. Ära kopeeri vanalt ekraanipildilt klassikalise agendi/lõime identifikaatorit uuemasse API töövoogu.
 
-1. Peaksite saama vastuseid, mis on sarnased allpool näidatule. _Kuid kuidas see töötab?_
+Võrdle üles laaditud dokumente failiga `src/files/` oma lähtestatud versioonis. Varasematel ekraanipiltidel oli 32 faili; see arv ei ole praeguse vaikeväärtusena garanteeritud. Kontrolli tegelike sünteetiliste lähteandmete põhjal kõiki näidisklientide/toodete kohta käivaid vastuseid ning ära laadi selle harjutuse jaoks üles päris kliendiandmeid.
 
-      ![App](../../../../../translated_images/et/03-test-question.521c1e863cbaddb6.webp)
+## 6. Võrdle mänguväljakuga
 
----
+Ava Foundrys valitud agendi mänguväljak ja esita sama otsinguküsimus. Võrdle konfigureeritud agendi versiooni, tööriistu, viiteid ja vastuste kvaliteeti juurutatud rakendusega.
 
-## 5. Agendi valideerimine
+Vastused on tõenäosuslikud; sõnasõnaline kokkulangevus pole kriteerium. Kui tulemused erinevad oluliselt, kontrolli, kas rakendus ja mänguväljak kasutavad sama projekti, agenti/versiooni ja teadmiste allikat.
 
-Azure Container App juurutab lõpp-punkti, mis ühendub selle malli Microsoft Foundry projektis juhitud AI Agendiga. Vaatame, mida see tähendab.
+## 7. Kontrolli jälgitavuse eeltingimusi
 
-1. Tagasi Azure Portaali _Ülevaate_ lehele oma ressursigrupi jaoks
+Näidise [jälgitavuse juhend](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/observability.md) on jälgede, hindamise ja punase meeskonna testimise seadistamise tõeallikas.
 
-1. Klõpsake selles nimekirjas `Microsoft Foundry` ressursil
+Läbi vaadatud taristu vaikeväärtustes on Application Insights lubatud, kuid **kliendi poole jälgimine on keelatud** (`ENABLE_AZURE_MONITOR_TRACING=false`). Seireresursi loomine ei tõenda, et rakendus ekspordib jälgi. Moodulis 5 käsitletakse jälgimise lubamist ja testpäringu tegemist.
 
-1. Peaksite nägema seda. Klõpsake nuppu `Mine Microsoft Foundry portaalile`. 
-   ![Foundry](../../../../../translated_images/et/04-view-foundry-project.fb94ca41803f28f3.webp)
+Kasuta Container Appi rakenduse logisid käivitamise ja/API vigade uurimiseks. Foundrys vaata agendi saadaolevaid jälgimis- ja seirevaateid. Hindamiskirjed nõuavad asjakohast konfiguratsiooni, toetatud hindajate/piirkonda ja tegelikke päringuid; nende automaatset ilmumist iga käituse puhul ei saa tagada.
 
-1. Peaksite nägema Foundry projekti lehte oma AI rakenduse jaoks
-   ![Project](../../../../../translated_images/et/05-visit-foundry-portal.d734e98135892d7e.webp)
+Jäta viiba-/ja vastuse sisu hõivamine keelatuks, välja arvatud juhul, kui privaatsus-, säilitus-, juurdepääsu- ja andmete redigeerimise nõuded on läbi vaadatud.
 
-1. Klõpsake `Agents` - näete selle projekti vaikimisi loodud Agenti
-   ![Agents](../../../../../translated_images/et/06-visit-agents.bccb263f77b00a09.webp)
+## 8. Mõista keskkonnaväärtusi
 
-1. Valige see - ja näete Agendi üksikasju. Pöörake tähelepanu järgmisele:
+AZD salvestab valitud keskkonna asukohta `.azure/<environment-name>/`. Püsivaid sisendeid ja juurutuse väljundeid saab lugeda käsuga:
 
-      - Agent kasutab vaikimisi failide otsingut (alati)
-      - Agendi `Knowledge` näitab, et on üles laaditud 32 faili (failiotsinguks)
-      ![Agents](../../../../../translated_images/et/07-view-agent-details.0e049f37f61eae62.webp)
+```bash
+azd env list
+azd env get-value AZURE_ENV_NAME
+azd env get-value AZURE_LOCATION
+```
 
-1. Otsige vasakpoolsest menüüst valikut `Data+indexes` ja klõpsake üksikasjade nägemiseks. 
+`azd env get-values` loetleb kõik väärtused, mis võivad sisaldada tundlikku konfiguratsiooni. Ära kleebi seda väljundit avalikesse probleemikirjeldustesse ega logidesse.
 
-      - Peaksite nägema 32 teadmiste faili, mis on üles laetud.
-      - Need vastavad `src/files` kausta 12 kliendi ja 20 toote failile
-      ![Data](../../../../../translated_images/et/08-visit-data-indexes.5a4cc1686fa0d19a.webp)
+AZD kasutab valitud keskkonda käskude/konksude käitamisel, samal ajal kui protsessi keskkonnamuutujad võivad samuti käske ja malle mõjutada. See **ei** ekspordi väärtusi sinu emakoorele ega igale eraldi käivitatud Pythoni protsessile. Järgi näidise [kohaliku arenduse juhiseid](https://github.com/Azure-Samples/get-started-with-ai-agents/blob/main/docs/local_development.md).
 
-**Olete valideerinud Agendi toimimise!** 
+Malli vaikeväärtusi saab rakendada `infra/main.parameters.json` ilma et need oleksid selgesõnaliste kohalike väärtustena nähtaval. Suvalise muutuja määramine ei muuda taristut, välja arvatud juhul, kui mall seda kasutab.
 
-1. Agendi vastused tuginevad nendele teadmusfailidele.
-1. Nüüd saate esitada küsimusi nende andmetega seoses ja saada põhjendatud vastuseid.
-1. Näide: `customer_info_10.json` kirjeldab kolme ostu, mille tegi "Amanda Perez"
+Näiteks vaadatud mudeli vaikeväärtuste selgesõnaliseks valimiseks:
 
-Minge tagasi brauseri vahelehele Container App lõpp-punktiga ja küsige: `Millised tooted kuuluvad Amanda Perezile?`. Peaksite nägema midagi sellist:
+```bash
+azd env set AZURE_AI_AGENT_MODEL_NAME gpt-5-mini
+azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-08-07
+azd env set AZURE_AI_AGENT_DEPLOYMENT_SKU GlobalStandard
+azd provision --preview
+azd up
+```
 
-![Data](../../../../../translated_images/et/09-ask-in-aca.4102297fc465a4d5.webp)
+Vaata esmalt üle ühilduvus, võimekus, kättesaadavus ja kavandatud muudatused. Taristu värskendamiseks on vaja ressursside ettevalmistamist; `azd deploy` üksi ei piisa. Toetatud mudelimuudatused ei nõua tavaliselt kogu rakenduse mahavõtmist.
 
----
+`azd env refresh` toob kättesaadava keskkonna juurutuse väljundid; see ei taasta kõiki kohandatud sisendeid, sünkrooni saladusi ega asenda konfiguratsioonihaldust.
 
-## 6. Agendi mänguväljak
+## 9. Pane algseis kirja
 
-Saame Microsoft Foundry võimekustest parema ülevaate, lastes Agendil proovida end Agents Playground'is.
+- [ ] Kinnita keskkond, tellimus, piirkond ja mudel.
+- [ ] Ressursside ettevalmistamine, juurutamine ja nõutavad seadistamiskonksud lõpetati lahendamata vigadeta.
+- [ ] Kontrolli rakendusele juurdepääsu, vestlust, otsingut ja viiteid.
+- [ ] Tuvasta agendi/versioon ja teadmiste allikas.
+- [ ] Pane kirja jälgitavuse eeltingimused ja kõik allesjäänud takistused.
 
-1. Minge Microsoft Foundry lehele `Agents` – valige vaikimisi agent
-1. Klõpsake valikut `Try in Playground` – peaksite nägema sellist mänguväljaku kasutajaliidest
-1. Küsi sama küsimust: `Millised tooted kuuluvad Amanda Perezile?`
-
-    ![Data](../../../../../translated_images/et/09-ask-in-playground.a1b93794f78fa676.webp)
-
-Saate sama (või sarnase) vastuse – kuid näete ka täiendavat teavet, mida saate kasutada agendi rakenduse kvaliteedi, hinna ja jõudluse mõistmiseks. Näiteks:
-
-1. Märkige, et vastus viitab andmefailidele, mida kasutati vastuse "maandumiseks"
-1. Hõljutage kursori mis tahes faili märgil – kas andmed vastavad teie päringule ja kuvatud vastusele?
-
-All vastuse all on ka _statistika_ rida.
-
-1. Hõljutage kursori mis tahes mõõdiku kohal – nt Safety. Näete midagi sellist
-1. Kas hinnang vastab teie tunnetusele vastuse ohutuse kohta?
-
-      ![Data](../../../../../translated_images/et/10-view-run-info-meter.6cdb89a0eea5531f.webp)
-
----
-
-## 7. Sisseehitatud jälgitavus
-
-Jälgitavus tähendab rakenduse varustamist vahenditega, mis võimaldavad genereerida andmeid, mida saab kasutada selle toimimise mõistmiseks, tõrkeotsinguks ja optimeerimiseks. Selle tunnetamiseks:
-
-1. Klõpsake nuppu `View Run Info` – peaksite nägema seda vaadet. See on näide [Agendi jälgimisest](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-agents-sdk#view-trace-results-in-the-azure-ai-foundry-agents-playground) tegevuses. _Seda vaadet saate ka Thread Logsi kaudu tippmenüüst._
-
-   - Saage ülevaade jooksust ja agendi kaasatud tööriistadest
-   - Mõistke koguarv Token'it (võrdluses väljundtokenitega) vastuses
-   - Mõistke latentsust ja kus täitmisele kulub aeg
-
-      ![Agent](../../../../../translated_images/et/10-view-run-info.b20ebd75fef6a1cc.webp)
-
-1. Klõpsake vahekaarti `Metadata`, et näha täiendavaid jooksu atribuute, mis võivad hilisemal tõrkeotsingul kasulikud olla.
-
-      ![Agent](../../../../../translated_images/et/11-view-run-info-metadata.7966986122c7c2df.webp)
-
-
-1. Klõpsake vahekaarti `Evaluations`, et näha automaatseid hinnanguid agendi vastusele. Neisse kuuluvad ohutuse hinnangud (nt enesevigastamine) ja agendispetsiifilised hinnangud (nt kavatsuse mõistmine, ülesannete järgimine).
-
-      ![Agent](../../../../../translated_images/et/12-view-run-info-evaluations.ef25e4577d70efeb.webp)
-
-1. Lõpuks klõpsake külgribal `Monitoring` vahekaarti.
-
-      - Valige ilmuvast lehelt `Resource usage` vahekaart - ja vaadake mõõdikuid.
-      - Jälgige rakenduse kasutust kulude (tokenite) ja koormuse (päringute) osas.
-      - Jälgige rakenduse latentsust esimese baidi (sisendi töötlemine) ja viimase baidi (väljundi) suhtes.
-
-      ![Agent](../../../../../translated_images/et/13-monitoring-resources.5148015f7311807f.webp)
-
----
-
-## 8. Keskkonnamuutujad
-
-Seni oleme läbinud juurutuse brauseris ja valideerinud, et infrastruktuur on loodud ning rakendus töötab. Kuid rakendusega töötamiseks _koodi eest_ peame seadistama oma kohalikus arenduskeskkonnas asjakohased muutujad, mis on vajalikud nendega töötamiseks. `azd` kasutamine muudab selle lihtsaks.
-
-1. Azure Developer CLI [kasutab keskkonnamuutujaid](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables?tabs=bash), et salvestada ja hallata seadistusi rakenduse juurutusteks.
-
-1. Keskkonnamuutujad on salvestatud faili `.azure/<keskkonna-nimi>/.env` – see piirab need `keskkonna-nimi` keskkonnale, mida kasutati juurutamisel, ning aitab teil eristada erinevaid juurutuse sihtkohti samas hoidlas.
-
-1. Keskkonnamuutujad laetakse automaatselt käsu `azd` poolt iga konkreetse käsu (nt `azd up`) täitmisel. Pange tähele, et `azd` ei loe automaatselt _OS-tasandi_ keskkonnamuutujaid (nt seadistatud terminalis) – selle asemel kasutage käsklusi `azd set env` ja `azd get env` info edastamiseks skriptides.
-
-
-Proovime mõnda käsku:
-
-1. Vaadake kõiki selles keskkonnas `azd` jaoks seadistatud keskkonnamuutujaid:
-
-      ```bash title="" linenums="0"
-      azd env get-values
-      ```
-      
-      Näete midagi sellist:
-
-      ```bash title="" linenums="0"
-      AZURE_AI_AGENT_DEPLOYMENT_NAME="gpt-4.1-mini"
-      AZURE_AI_AGENT_NAME="agent-template-assistant"
-      AZURE_AI_EMBED_DEPLOYMENT_NAME="text-embedding-3-small"
-      AZURE_AI_EMBED_DIMENSIONS=100
-      ...
-      ```
-
-1. Vaadake konkreetset väärtust – nt tahan teada, kas väärtus `AZURE_AI_AGENT_MODEL_NAME` on seadistatud
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-      
-      Näete midagi sellist – seda vaikimisi ei olnud seatud!
-
-      ```bash title="" linenums="0"
-      ERROR: key 'AZURE_AI_AGENT_MODEL_NAME' not found in the environment values
-      ```
-
-1. Seadistage `azd` jaoks uus keskkonnamuutuja. Siin uuendame agendi mudeli nime. _Märkus: kõik tehtud muudatused kajastuvad koheselt failis `.azure/<keskkonna-nimi>/.env`.
-
-      ```bash title="" linenums="0"
-      azd env set AZURE_AI_AGENT_MODEL_NAME gpt-4.1
-      azd env set AZURE_AI_AGENT_MODEL_VERSION 2025-04-14
-      azd env set AZURE_AI_AGENT_DEPLOYMENT_CAPACITY 150
-      ```
-
-      Nüüd peaks väärtus olema seatud:
-
-      ```bash title="" linenums="0"
-      azd env get-value AZURE_AI_AGENT_MODEL_NAME 
-      ```
-
-1. Pange tähele, et mõned ressursid on püsivad (nt mudeli juurutused) ja nõuavad rohkem kui lihtsalt `azd up`, et sundida uuesti juurutamist. Proovime eemaldada algse juurutuse ja juurutada uuesti muudetud keskkonnamuutujatega.
-
-1. **Värskendamine** Kui olete eelnevalt juurutanud infrastruktuuri azd malliga, saate oma kohalikus keskkonnas olevate keskkonnamuutujate seisundit värskendada vastavalt teie praegusele Azure'i juurutuse seisundile järgmise käsuga:
-
-      ```bash title="" linenums="0"
-      azd env refresh
-      ```
-
-
-      See on võimas viis sünkroonida keskkonnamuutujaid kahe või enama kohaliku arenduskeskkonna vahel (nt meeskond, kus on mitu arendajat) – võimaldades juurutatud infrastruktuuril toimida tõepõhjana keskkonnamuutujate oleku jaoks. Meeskonnaliikmed lihtsalt uuendavad muutujaid, et uuesti sünkroonis olla.
-
----
-
-## 9. Palju õnne 🏆
-
-Sa just lõpetasid täieliku töövoo, kus sa:
-
-- [X] Valisid AZD malli, mida soovid kasutada
-- [X] Avasid malli toetatud arenduskeskkonnas
-- [X] Juurdestasid malli ja kontrollisid, et see töötab
+Jätka teemaga [Malli lahtivõtmine](3-Deconstruct-AI-Template.md).
 
 ---
 

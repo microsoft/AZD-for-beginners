@@ -1,6 +1,7 @@
 # 3. टेम्पलेट डीकोड करा
 
-!!! tip "या मॉड्यूलच्या शेवटी तुम्ही सक्षम असाल"
+> [!TIP]
+> **या मॉड्यूलच्या अखेरीस, तुम्ही हे करू शकाल:**
 
     - [ ] Use GitHub Copilot and optional MCP tools for Azure documentation and read-only exploration
     - [ ] Identify the template's application, infrastructure, configuration, and test entry points

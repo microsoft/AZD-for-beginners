@@ -1,6 +1,7 @@
-# 7. Pagwawakas at Mga Susunod na Hakbang
+# 7. Pangwakas at mga Susunod na Hakbang
 
-!!! tip "ANG MGA PANGUNAHING MENSAHE NA DAPAT DALUHIN AY"
+> [!TIP]
+> **ANG MGA PANGUNAHING MENSAHE AY**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,98 +10,98 @@
 
 ---
 
-## 1. Ano ang Iyong Natapos
+## 1. Mga Nagawa Mo
 
-Binabati kita! Sa workshop na ito, matagumpay mong nagawa ang mga sumusunod:
+Binabati ka namin! Sa workshop na ito, matagumpay mong nagawa ang mga sumusunod:
 
-| Module | Natapos |
+| Module | Nagawa |
 |:---|:---|
-| **Module 1** | Natuklasan ang Azure Developer CLI at pumili ng AI template |
-| **Module 2** | Nai-deploy at na-validate ang kumpletong solusyon ng AI agents |
-| **Module 3** | Binuwag ang template upang maunawaan ang arkitektura nito |
-| **Module 4** | Na-explore ang `azure.yaml` configuration at lifecycle hooks |
-| **Module 5** | Na-customize ang template para sa iyong sariling scenario |
-| **Module 6** | Maingat na na-demolish ang infrastructure at na-manage ang mga resources |
+| **Module 1** | Natuklasan ang Azure Developer CLI at pumili ng template ng AI |
+| **Module 2** | Nag-deploy at nag-validate ng kumpletong solusyon ng mga AI agent |
+| **Module 3** | Sinuri ang template upang maunawaan ang arkitektura nito |
+| **Module 4** | Sinaliksik ang `azure.yaml` configuration at mga lifecycle hook |
+| **Module 5** | Inangkop ang template para sa sarili mong sitwasyon |
+| **Module 6** | Ligtas na inalis ang imprastraktura at pinamahalaan ang mga resource |
 
 ---
 
-## 2. Mga Pangunahing Konseptong Napag-aralan
+## 2. Mga Pangunahing Konseptong Natutuhan
 
 ### Azure Developer CLI (azd)
-- `azd init` - Mag-initialize ng mga proyekto mula sa mga template
-- `azd up` - Mag-provision at mag-deploy gamit ang isang utos
-- `azd env` - Mag-manage ng mga environment variables
-- `azd down` - Maglinis ng mga resources nang ligtas
+- `azd init` - Magsimula ng mga proyekto mula sa mga template
+- `azd up` - Maglaan ng mga resource at mag-deploy gamit ang iisang command
+- `azd env` - Pamahalaan ang mga variable ng kapaligiran
+- `azd down` - Ligtas na linisin ang mga resource
 
-### Strukturang AZD Template
-- `azure.yaml` - Mga configuration at deployment hooks
-- `infra/` - Bicep infrastructure-as-code
-- `src/` - Application source code
-- `scripts/` - Mga automation at setup scripts
+### Istruktura ng AZD Template
+- `azure.yaml` - Configuration at mga deployment hook
+- `infra/` - Infrastructure-as-code gamit ang Bicep
+- `src/` - Source code ng application
+- `scripts/` - Mga script para sa automation at pag-setup
 
 ### Mga Kakayahan ng Microsoft Foundry
-- AI Agent Service para sa mga intelligent assistants
+- Serbisyo ng AI Agent para sa mga matalinong assistant
 - File Search at Azure AI Search para sa pagkuha ng kaalaman
-- Built-in tracing, monitoring, at evaluation
-- Red teaming para sa AI safety validation
+- Mga built-in na kakayahan para sa tracing, pagsubaybay, at pagsusuri
+- Red teaming para sa pagpapatunay ng kaligtasan ng AI
 
 ---
 
-## 3. Ipagpatuloy ang Iyong Paglalakbay sa Pag-aaral
+## 3. Ipagpatuloy ang Iyong Paglalakbay sa Pagkatuto
 
-### Inirerekomendang Mga Susunod na Hakbang
+### Mga Inirerekomendang Susunod na Hakbang
 
-| Landas | Resource | Oras |
+| Landas | Resource | Tagal |
 |:---|:---|:---|
-| **Kumpletuhin ang Kurso** | [AZD for Beginners Curriculum](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Self-paced |
-| **Subukan ang Ibang Template** | [Microsoft Foundry Templates](https://ai.azure.com/templates) | 1-2 oras |
-| **Malalimang Pag-aaral** | [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Patuloy |
+| **Kumpletuhin ang Kurso** | [Kurikulum ng AZD for Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | Sariling bilis |
+| **Subukan ang Ibang Template** | [Mga Template ng Microsoft Foundry](https://ai.azure.com/templates) | 1–2 oras |
+| **Mas Malalim na Pag-aaral** | [Dokumentasyon ng Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Patuloy |
 | **Komunidad** | [Azure Discord](https://aka.ms/foundry/discord) | Sumali ngayon! |
 
-### Mga Template na Inirerekomendang Subukan Kasunod
+### Mga Iminumungkahing Template na Susunod na Susubukan
 
 1. **[Magsimula sa AI Chat](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Pangunahing chat gamit ang iyong data
-2. **[Azure Search OpenAI Demo](https://github.com/Azure-Samples/azure-search-openai-demo)** - Advanced na RAG patterns
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Mga enterprise retail na scenario
+2. **[Demo ng Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Mga advanced na pattern ng RAG
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Mga sitwasyon sa retail para sa mga negosyo
 
 ---
 
 ## 4. Hamon sa Workshop
 
-Handa ka na bang subukan ang iyong mga kasanayan? Subukan ang mga hamon na ito:
+Handa ka na bang subukan ang iyong mga kasanayan? Subukan ang mga hamong ito:
 
 | Hamon | Paglalarawan | Antas ng Hirap |
 |:---|:---|:---|
-| **1. Multi-Agent Scenario** | I-deploy at i-customize para sa ibang industriya (halimbawa, healthcare, finance) | ⭐⭐ |
-| **2. Custom Knowledge Base** | Magdagdag ng sarili mong mga data files at gumawa ng custom search index | ⭐⭐⭐ |
-| **3. Production Deployment** | Mag-setup ng CI/CD gamit ang GitHub Actions gamit ang `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Sitwasyon ng Maraming Agent** | I-deploy at i-customize para sa ibang industriya (hal., pangangalagang pangkalusugan, pananalapi) | ⭐⭐ |
+| **2. Pasadyang Knowledge Base** | Idagdag ang sarili mong mga data file at gumawa ng pasadyang search index | ⭐⭐⭐ |
+| **3. Deployment sa Produksyon** | I-set up ang CI/CD gamit ang GitHub Actions sa pamamagitan ng `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
 ## 5. Ibahagi ang Iyong Feedback
 
-Makakatulong ang iyong feedback sa pagpapabuti ng workshop na ito!
+Makakatulong ang iyong feedback na pagandahin namin ang workshop na ito!
 
-- **GitHub Issues**: [Mag-submit ng feedback](https://github.com/microsoft/azd-for-beginners/issues) - tag gamit ang `Workshop`
+- **Mga Isyu sa GitHub**: [Mag-post ng feedback](https://github.com/microsoft/azd-for-beginners/issues) - lagyan ng tag na `Workshop`
 - **Discord**: Sumali sa [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - mag-post sa `#get-help`
-- **Contributions**: Tumulong sa pagpapabuti ng workshop sa pamamagitan ng pagsusumite ng pull requests!
+- **Mga Kontribusyon**: Tulungan kaming pagandahin ang workshop sa pamamagitan ng pagsusumite ng mga pull request!
 
 ---
 
-## Maraming Salamat! 🎉
+## Salamat! 🎉
 
-Salamat sa pagtapos ng AZD for AI Developers Workshop. Sana ay nabigyan ka ng kasanayan at kumpiyansa para gumawa at mag-deploy ng AI applications sa Azure.
+Salamat sa pagkumpleto sa workshop na AZD for AI Developers. Umaasa kaming nagbigay sa iyo ang karanasang ito ng mga kasanayan at kumpiyansang kailangan upang bumuo at mag-deploy ng mga AI application sa Azure.
 
-**Patuloy na magtayo, patuloy na matuto, at maligayang pagdating sa Azure AI developer community!**
+**Patuloy na bumuo at matuto, at maligayang pagdating sa komunidad ng mga developer ng Azure AI!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Course Home** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
-| **📖 Documentation** | [Azure Developer CLI Docs](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ AI Templates** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
-| **💬 Community** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **📚 Pangunahing Pahina ng Kurso** | [AZD For Beginners](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📖 Dokumentasyon** | [Mga Dokumento ng Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
+| **🛠️ Mga Template ng AI** | [Mga Template ng Microsoft Foundry](https://ai.azure.com/templates) |
+| **💬 Komunidad** | [Azure Discord](https://aka.ms/foundry/discord) |
 
 ---
 

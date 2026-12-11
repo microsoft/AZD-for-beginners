@@ -1,6 +1,7 @@
-# 7. Conclusão e Próximos Passos
+# 7. Encerramento e próximos passos
 
-!!! tip "AS PRINCIPAIS MENSAGENS A RELEVAR SÃO"
+> [!TIP]
+> **AS PRINCIPAIS MENSAGENS SÃO**
 
     - [ ] AZD templates accelerate AI application development from days to hours
     - [ ] The Discovery → Deployment → Customization methodology provides a structured learning path
@@ -9,98 +10,98 @@
 
 ---
 
-## 1. O Que Você Conquistou
+## 1. O que você realizou
 
-Parabéns! Neste workshop, você conseguiu com sucesso:
+Parabéns! Neste workshop, você conseguiu:
 
-| Módulo | Conquista |
+| Módulo | Realização |
 |:---|:---|
-| **Módulo 1** | Descobriu o Azure Developer CLI e selecionou um template de IA |
+| **Módulo 1** | Descobriu o Azure Developer CLI e selecionou um modelo de IA |
 | **Módulo 2** | Implantou e validou uma solução completa de agentes de IA |
-| **Módulo 3** | Desconstruiu o template para entender sua arquitetura |
-| **Módulo 4** | Explorou a configuração e hooks de ciclo de vida do `azure.yaml` |
-| **Módulo 5** | Personalizou o template para seu próprio cenário |
-| **Módulo 6** | Desmontou infraestrutura com segurança e gerenciou recursos |
+| **Módulo 3** | Analisou o modelo para entender sua arquitetura |
+| **Módulo 4** | Explorou a configuração `azure.yaml` e os ganchos do ciclo de vida |
+| **Módulo 5** | Personalizou o modelo para seu próprio cenário |
+| **Módulo 6** | Desmontou a infraestrutura com segurança e gerenciou os recursos |
 
 ---
 
-## 2. Principais Conceitos Dominados
+## 2. Principais conceitos dominados
 
 ### Azure Developer CLI (azd)
-- `azd init` - Inicializar projetos a partir de templates
-- `azd up` - Provisionar e implantar em um único comando
-- `azd env` - Gerenciar variáveis de ambiente
-- `azd down` - Limpar recursos com segurança
+- `azd init` - Inicializa projetos a partir de modelos
+- `azd up` - Provisiona e implanta com um único comando
+- `azd env` - Gerencia variáveis de ambiente
+- `azd down` - Limpa recursos com segurança
 
-### Estrutura do Template AZD
-- `azure.yaml` - Hooks de configuração e implantação
-- `infra/` - Infraestrutura como código Bicep
-- `src/` - Código-fonte da aplicação
+### Estrutura do modelo AZD
+- `azure.yaml` - Configuração e ganchos de implantação
+- `infra/` - Infraestrutura como código com Bicep
+- `src/` - Código-fonte do aplicativo
 - `scripts/` - Scripts de automação e configuração
 
-### Capacidades da Microsoft Foundry
-- Serviço de Agente de IA para assistentes inteligentes
-- Pesquisa de Arquivos e Azure AI Search para recuperação de conhecimento
+### Recursos do Microsoft Foundry
+- Serviço de Agentes de IA para assistentes inteligentes
+- Pesquisa de arquivos e Azure AI Search para recuperação de conhecimento
 - Rastreamento, monitoramento e avaliação integrados
-- Teste de segurança ("Red teaming") para validação de segurança de IA
+- Red teaming para validação da segurança de IA
 
 ---
 
-## 3. Continue Sua Jornada de Aprendizado
+## 3. Continue sua jornada de aprendizado
 
-### Próximos Passos Recomendados
+### Próximas etapas recomendadas
 
 | Caminho | Recurso | Tempo |
 |:---|:---|:---|
-| **Curso Completo** | [Currículo AZD para Iniciantes](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | No seu ritmo |
-| **Experimente Outro Template** | [Templates Microsoft Foundry](https://ai.azure.com/templates) | 1-2 horas |
-| **Aprofundar Conhecimentos** | [Documentação do Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Contínuo |
-| **Comunidade** | [Azure Discord](https://aka.ms/foundry/discord) | Participe hoje! |
+| **Concluir o curso** | [Currículo AZD para iniciantes](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) | No seu ritmo |
+| **Experimentar outro modelo** | [Modelos do Microsoft Foundry](https://ai.azure.com/templates) | 1 a 2 horas |
+| **Aprofundar-se** | [Documentação do Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | Contínuo |
+| **Comunidade** | [Discord do Azure](https://aka.ms/foundry/discord) | Participe hoje! |
 
-### Templates Sugeridos para Experimentar a Seguir
+### Modelos sugeridos para experimentar em seguida
 
-1. **[Comece com Chat de IA](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Chat básico com seus dados
-2. **[Demonstração Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Padrões avançados RAG
-3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Cenários empresariais de varejo
+1. **[Comece a usar o chat com IA](https://github.com/Azure-Samples/get-started-with-ai-chat)** - Chat básico com seus dados
+2. **[Demonstração do Azure Search OpenAI](https://github.com/Azure-Samples/azure-search-openai-demo)** - Padrões avançados de RAG
+3. **[Contoso Chat](https://github.com/Azure-Samples/contoso-chat)** - Cenários de varejo empresarial
 
 ---
 
-## 4. Desafio do Workshop
+## 4. Desafio do workshop
 
-Pronto para testar suas habilidades? Experimente esses desafios:
+Pronto para testar suas habilidades? Experimente estes desafios:
 
 | Desafio | Descrição | Dificuldade |
 |:---|:---|:---|
-| **1. Cenário Multi-Agente** | Implante e personalize para uma indústria diferente (ex: saúde, finanças) | ⭐⭐ |
-| **2. Base de Conhecimento Personalizada** | Adicione seus próprios arquivos de dados e crie um índice de busca personalizado | ⭐⭐⭐ |
-| **3. Implantação em Produção** | Configure CI/CD com GitHub Actions usando `azd pipeline config` | ⭐⭐⭐⭐ |
+| **1. Cenário multiagente** | Implante e personalize para um setor diferente (por exemplo, saúde, finanças) | ⭐⭐ |
+| **2. Base de conhecimento personalizada** | Adicione seus próprios arquivos de dados e crie um índice de pesquisa personalizado | ⭐⭐⭐ |
+| **3. Implantação em produção** | Configure CI/CD com GitHub Actions usando `azd pipeline config` | ⭐⭐⭐⭐ |
 
 ---
 
-## 5. Compartilhe Seu Feedback
+## 5. Compartilhe seu feedback
 
 Seu feedback nos ajuda a melhorar este workshop!
 
-- **GitHub Issues**: [Enviar feedback](https://github.com/microsoft/azd-for-beginners/issues) - marque com `Workshop`
-- **Discord**: Participe do [Microsoft Foundry Discord](https://aka.ms/foundry/discord) - poste no `#get-help`
+- **Problemas do GitHub**: [Envie seu feedback](https://github.com/microsoft/azd-for-beginners/issues) - marque com `Workshop`
+- **Discord**: Entre no [Discord do Microsoft Foundry](https://aka.ms/foundry/discord) - publique em `#get-help`
 - **Contribuições**: Ajude a melhorar o workshop enviando pull requests!
 
 ---
 
 ## Obrigado! 🎉
 
-Obrigado por completar o Workshop AZD para Desenvolvedores de IA. Esperamos que esta experiência tenha lhe dado as habilidades e confiança para construir e implantar aplicações de IA no Azure.
+Obrigado por concluir o Workshop AZD para Desenvolvedores de IA. Esperamos que esta experiência tenha proporcionado as habilidades e a confiança necessárias para criar e implantar aplicativos de IA no Azure.
 
-**Continue construindo, continue aprendendo e bem-vindo à comunidade de desenvolvedores de IA do Azure!**
+**Continue criando, continue aprendendo e seja bem-vindo à comunidade de desenvolvedores de IA do Azure!**
 
 ---
 
 | | |
 |:---|:---|
-| **📚 Página do Curso** | [AZD para Iniciantes](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
+| **📚 Página inicial do curso** | [AZD para iniciantes](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md) |
 | **📖 Documentação** | [Documentação do Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/) |
-| **🛠️ Templates de IA** | [Templates Microsoft Foundry](https://ai.azure.com/templates) |
-| **💬 Comunidade** | [Azure Discord](https://aka.ms/foundry/discord) |
+| **🛠️ Modelos de IA** | [Modelos do Microsoft Foundry](https://ai.azure.com/templates) |
+| **💬 Comunidade** | [Discord do Azure](https://aka.ms/foundry/discord) |
 
 ---
 

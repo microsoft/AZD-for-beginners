@@ -1,77 +1,77 @@
-# AZD pro AI vývojáře Workshop
+# Workshop AZD pro vývojáře AI
 
-> Ověřeno na `azd 1.27.1` v červenci 2026.
+> Pokyny ke zdrojům byly ověřeny podle AZD 1.37.2 dne 4. listopadu 2026. Snímky obrazovky jsou pouze ilustrativní; dostupnost služeb, popisky na portálu a výchozí nastavení šablon se mohou změnit.
 
 > [!IMPORTANT]  
-> **Tento workshop je vybaven průvodcem workshopem, který si můžete zobrazit ve svém místním prohlížeči. Chcete-li začít, otevřete repozitář v GitHub Codespaces, vývojovém kontejneru nebo v místní kopii s nainstalovaným MkDocs — poté počkejte, až uvidíte aktivní terminál VS Code a napište:**  
-> `mkdocs serve > /dev/null 2>&1 &`  
-> **Měla by se zobrazit vyskakovací dialogová nabídka pro otevření náhledu stránky v prohlížeči.**
+> **Tento workshop obsahuje průvodce, jehož náhled si můžete zobrazit v místním prohlížeči. Začněte otevřením repozitáře v GitHub Codespaces, vývojovém kontejneru nebo místní kopii s nainstalovaným MkDocs – počkejte, až se zobrazí aktivní terminál VS Code, a zadejte:**  
+> V kořenovém adresáři repozitáře kurzu nainstalujte `requirements-dev.txt`, potom spusťte `python -m mkdocs serve --config-file workshop/mkdocs.yml` v popředí.
+> **Mělo by se zobrazit vyskakovací dialogové okno s možností otevřít stránku s náhledem v prohlížeči..**
 
-Vítejte na praktickém workshopu pro naučení se Azure Developer CLI (AZD) se zaměřením na nasazení AI aplikací. Tento workshop vám pomůže získat praktické pochopení AZD šablon ve 3 krocích:
+Vítejte na praktickém workshopu, kde se naučíte používat Azure Developer CLI (AZD) se zaměřením na nasazování aplikací AI. Tento workshop vám ve 3 krocích pomůže získat praktické znalosti o šablonách AZD:
 
-1. **Objevování** - najděte šablonu, která vám vyhovuje.
-1. **Nasazení** - nasaďte a ověřte, že funguje.
-1. **Přizpůsobení** - upravte a iterujte, aby byla vaše!
+1. **Objevování** – najděte šablonu, která vám vyhovuje.
+1. **Nasazení** – nasaďte řešení a ověřte, že funguje
+1. **Úpravy** – upravte si šablonu a postupně ji přizpůsobte svým potřebám!
 
-Během tohoto workshopu se také seznámíte s klíčovými vývojářskými nástroji a postupy, které vám pomohou zefektivnit vaši vývojářskou cestu od začátku do konce.
+Během tohoto workshopu se také seznámíte se základními vývojářskými nástroji a pracovními postupy, které vám pomohou zefektivnit celý vývojový proces.
 
 | | | 
 |:---|:---|
-| **📚 Domov kurzu**| [AZD pro začátečníky](../README.md)|
+| **📚 Domovská stránka kurzu**| [AZD pro začátečníky](https://github.com/microsoft/AZD-for-beginners/blob/main/README.md)|
 | **📖 Dokumentace** | [Začněte se šablonami AI](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/ai-template-get-started)|
-| **🛠️ AI šablony** | [Microsoft Foundry Templates](https://ai.azure.com/templates) |
-|**🚀 Další kroky** | [Přijměte výzvu](#workshop-challenge) |
+| **🛠️Šablony AI** | [Šablony Microsoft Foundry](https://ai.azure.com/templates) |
+|**🚀 Další kroky** | [Přijměte výzvu](instructions/7-Wrap-up.md#4-workshop-challenge) |
 | | |
 
 ## Přehled workshopu
 
-**Délka trvání:** 3-4 hodiny  
-**Úroveň:** Začátečník až středně pokročilý  
-**Předpoklady:** Znalost Azure, AI konceptů, VS Code a příkazových nástrojů.
+**Délka:** 3–4 hodiny  
+**Úroveň:** Od začátečníků po středně pokročilé  
+**Předpoklady:** Základní znalost Azure, konceptů AI, VS Code a nástrojů příkazového řádku.
 
-Jedná se o praktický workshop, kde se učíte praxí. Po dokončení cvičení doporučujeme zkontrolovat kurz AZD pro začátečníky a pokračovat ve své vzdělávací cestě směrem k osvědčeným postupům v oblasti bezpečnosti a produktivity.
+Jde o praktický workshop, při kterém se učíte vlastní činností. Po dokončení cvičení doporučujeme projít si kurikulum AZD pro začátečníky a pokračovat v učení o osvědčených postupech zabezpečení a produktivity.
 
-| Čas| Moduly  | Cíl |
+| Čas| Modul  | Cíl |
 |:---|:---|:---|
-| 15 minut | Úvod | Nastavit scénu, pochopit cíle |
-| 30 minut | Výběr AI šablony | Prozkoumat možnosti a vybrat startovní |
-| 30 minut | Validace AI šablony | Nasadit výchozí řešení do Azure |
-| 30 minut | Rozebrání AI šablony | Prozkoumat strukturu a nastavení |
-| 30 minut | Konfigurace AI šablony | Aktivovat a vyzkoušet dostupné funkce |
-| 30 minut | Přizpůsobení AI šablony | Přizpůsobit šablonu vašim potřebám |
-| 30 minut | Ukončení infrastruktury | Vyčištění a uvolnění zdrojů |
-| 15 minut | Závěr a další kroky | Vzdělávací zdroje, výzva workshopu |
+| 15 min | Úvod | Ujasnění kontextu a pochopení cílů |
+| 30 min | Výběr šablony AI | Prozkoumání možností a výběr výchozí šablony | 
+| 30 min | Ověření šablony AI | Nasazení výchozího řešení do Azure |
+| 30 min | Rozbor šablony AI | Prozkoumání struktury a konfigurace |
+| 30 min | Konfigurace šablony AI | Aktivace a vyzkoušení dostupných funkcí |
+| 30 min | Přizpůsobení šablony AI | Přizpůsobení šablony vašim potřebám |
+| 30 min | Odstranění infrastruktury | Vyčištění a uvolnění prostředků |
+| 15 min | Závěr a další kroky | Výukové zdroje, výzva workshopu |
 | | |
 
 ## Co se naučíte
 
-Považujte AZD šablonu za učební pískoviště pro objevování různých schopností a nástrojů pro kompletní vývoj na Microsoft Foundry. Na konci tohoto workshopu byste měli mít intuitivní přehled o různých nástrojích a konceptech v tomto kontextu.
+Představte si šablonu AZD jako výukové prostředí, ve kterém můžete prozkoumat různé možnosti a nástroje pro vývoj od začátku do konce v Microsoft Foundry. Na konci tohoto workshopu byste měli mít intuitivní představu o různých nástrojích a konceptech v této oblasti.
 
 | Koncept  | Cíl |
 |:---|:---|
-| **Azure Developer CLI** | Pochopit příkazy a pracovní postupy nástroje |
-| **AZD šablony**| Pochopit strukturu projektu a konfiguraci |
-| **Azure AI Agent**| Zprovoznit a nasadit projekt Microsoft Foundry  |
-| **Azure AI Search**| Umožnit kontextové inženýrství s agenty |
-| **Pozorovatelnost**| Prozkoumat trasování, monitorování a hodnocení |
-| **Red Teaming**| Prozkoumat adversariální testování a zmírnění |
+| **Azure Developer CLI** | Seznámení s příkazy nástroje a pracovními postupy|
+| **Šablony AZD**| Seznámení se strukturou projektu a konfigurací|
+| **Agent Azure AI**| Zřízení a nasazení projektu Microsoft Foundry  |
+| **Azure AI Search**| Povolení kontextového inženýrství pomocí agentů |
+| **Pozorovatelnost**| Prozkoumání trasování, monitorování a vyhodnocování |
+| **Red teaming**| Prozkoumání adversariálního testování a opatření ke zmírnění rizik |
 | | |
 
 ## Moduly workshopu
 
-Připraven začít? Procházejte moduly workshopu:
+Jste připraveni začít? Projděte si moduly workshopu:
 
-- [Modul 1: Výběr AI šablony](instructions/1-Select-AI-Template.md)
-- [Modul 2: Validace AI šablony](instructions/2-Validate-AI-Template.md) 
-- [Modul 3: Rozebrání AI šablony](instructions/3-Deconstruct-AI-Template.md)
-- [Modul 4: Konfigurace AI šablony](instructions/4-Configure-AI-Template.md)
-- [Modul 5: Přizpůsobení AI šablony](instructions/5-Customize-AI-Template.md)
-- [Modul 6: Ukončení infrastruktury](instructions/6-Teardown-Infrastructure.md)
+- [Modul 1: Výběr šablony AI](instructions/1-Select-AI-Template.md)
+- [Modul 2: Ověření šablony AI](instructions/2-Validate-AI-Template.md) 
+- [Modul 3: Rozbor šablony AI](instructions/3-Deconstruct-AI-Template.md)
+- [Modul 4: Konfigurace šablony AI](instructions/4-Configure-AI-Template.md)
+- [Modul 5: Přizpůsobení šablony AI](instructions/5-Customize-AI-Template.md)
+- [Modul 6: Odstranění infrastruktury](instructions/6-Teardown-Infrastructure.md)
 - [Modul 7: Závěr a další kroky](instructions/7-Wrap-up.md)
 
-## Máte zpětnou vazbu?
+## Máte připomínky?
 
-Založte issue v tomto repozitáři (označte jej `Workshop`) nebo se připojte k nám na [Discordu](https://aka.ms/foundry/discord) a pište do kanálu `#get-help`
+Vytvořte issue v tomto repozitáři (označte ho štítkem `Workshop`) nebo se k nám připojte na [Discordu](https://aka.ms/foundry/discord) a napište do našeho kanálu `#get-help` .
 
 ---
 
