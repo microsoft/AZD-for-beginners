@@ -1,34 +1,36 @@
-# Chương 5: Giải pháp AI đa tác nhân
+# Chương 5: Giải pháp AI đa tác tử
 
-**📚 Khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md) | **⏱️ Thời lượng**: 2-3 giờ | **⭐ Độ phức tạp**: Nâng cao
+**📚 Khóa học**: [AZD cho người mới bắt đầu](../../README.md) | **⏱Thời lượng**: 2–3 giờ | **⭐ Độ phức tạp**: Nâng cao
 
 ---
 
 ## Tổng quan
 
-Chương này bao gồm các mẫu kiến trúc đa tác nhân nâng cao, phối hợp tác nhân và triển khai AI sẵn sàng cho môi trường sản xuất trong các kịch bản phức tạp.
+Chương này trình bày các mẫu kiến trúc đa tác tử nâng cao, điều phối tác tử và công việc thiết kế cần thiết cho các triển khai trong môi trường sản xuất.
 
-> Hướng dẫn lệnh được xem xét dựa trên tham chiếu `azd 1.37.2` đã phát hành. Việc triển khai đám mây chưa được thực hiện.
+> **Phạm vi rà soát:** Hướng dẫn về lệnh trong chương đã được đối chiếu với `azd 1.37.2`
+> vào tháng 11. Bản [xác thực mẫu tháng 12](../../examples/VALIDATION.md)
+> sử dụng `azd 1.40.2`; các lệnh gọi mô hình bán lẻ không xác nhận rằng ứng dụng đa tác tử đang hoạt động.
 
 ## Mục tiêu học tập
 
-Hoàn thành chương này, bạn sẽ:
-- Hiểu các mẫu kiến trúc đa tác nhân
-- Triển khai hệ thống tác nhân AI phối hợp
-- Thực hiện giao tiếp giữa các tác nhân
-- Xây dựng giải pháp đa tác nhân sẵn sàng cho môi trường sản xuất
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Hiểu các mẫu kiến trúc đa tác tử
+- Triển khai các hệ thống tác tử AI phối hợp
+- Triển khai giao tiếp giữa các tác tử
+- Xác định các yêu cầu triển khai và vận hành trước khi đưa vào môi trường sản xuất
 
 ---
 
-## 📚 Các bài học
+## 📚 Bài học
 
 | # | Bài học | Mô tả | Thời gian |
 |---|--------|-------------|------|
-| 1 | [Cơ bản đa tác nhân](multi-agent-basics.md) | Thực hành: triển khai ứng dụng đa tác nhân hoạt động với `azd up` | 45 phút |
-| 2 | [Mẫu phối hợp](../chapter-06-pre-deployment/coordination-patterns.md) | Chiến lược điều phối tác nhân (tiếp tục trong Chương 6) | 30 phút |
-| 3 | [Triển khai Mẫu ARM](../../examples/retail-multiagent-arm-template/README.md) | Ví dụ triển khai một cú nhấp chuột | 30 phút |
+| 1 | [Kiến thức cơ bản về đa tác tử](multi-agent-basics.md) | Thực hành: triển khai ứng dụng đa tác tử đang hoạt động bằng `azd up` | 45 phút |
+| 2 | [Các mẫu điều phối](../chapter-06-pre-deployment/coordination-patterns.md) | Chiến lược điều phối tác tử (tiếp tục ở Chương 6) | 30 phút |
+| 3 | [Triển khai mẫu ARM](../../examples/retail-multiagent-arm-template/README.md) | Khung hạ tầng và kiểm tra mô hình tổng hợp; không có ứng dụng tác tử | Tùy thuộc vào kế hoạch |
 
-> **Bắt đầu với Bài học 1.** Đây là bài học duy nhất có thực hành đầy đủ và có thể triển khai trong chương này. Bài học 2 nằm trong Chương 6 (chia sẻ với kế hoạch tiền triển khai), và [Giải pháp đa tác nhân bán lẻ](../../examples/retail-scenario.md) là bản thiết kế kiến trúc — một tài liệu tham khảo thiết kế, không phải mẫu lệnh một cú nhấp.
+> **Bắt đầu với Bài học 1.** Đây là bài học thực hành duy nhất trong chương có thể triển khai đầy đủ. Bài học 2 nằm ở Chương 6 (vì nội dung này được dùng chung với phần lập kế hoạch trước khi triển khai), còn [Giải pháp đa tác tử bán lẻ](../../examples/retail-scenario.md) là bản thiết kế kiến trúc — tài liệu tham khảo về thiết kế, không phải mẫu có thể triển khai chỉ bằng một lệnh.
 
 ---
 
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Phương pháp nào?** Sử dụng `azd init --template` để bắt đầu từ một mẫu hoạt động. Dùng `azd ai agent init` tương tác, hoặc `azd ai agent init --template <path-to-azure.yaml>` để áp dụng dự án tác nhân hiện có. Xem [tham chiếu AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) để biết yêu cầu phiên bản và di chuyển đánh giá.
+> **Phương pháp nào?** Dùng `azd init --template` để bắt đầu từ một mẫu đang hoạt động. Dùng `azd ai agent init` theo cách tương tác, hoặc `azd ai agent init --template <path-to-azure.yaml>` để sử dụng một dự án tác tử hiện tại. Xem [tài liệu tham khảo AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) để biết yêu cầu về phiên bản và cách chuyển đổi quy trình đánh giá.
 
-Chạy các lựa chọn này trong các thư mục trống riêng biệt. Quy trình làm việc GA Foundry cần `azd >= 1.37.0`; quy trình tương tác không tạo ra pipeline Service Bus tùy chỉnh trong bài học phối hợp. Để kiểm thử cục bộ, triển khai mã và dọn dẹp dự án mới so với tái sử dụng, hãy làm theo [hướng dẫn agent được lưu trữ](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Chạy các phương án này trong những thư mục trống riêng biệt. Quy trình Foundry GA yêu cầu `azd >= 1.37.0`; quy trình tương tác không tạo ra pipeline Service Bus tùy chỉnh trong bài học về điều phối. Để kiểm thử cục bộ, triển khai mã và dọn dẹp dự án mới so với dự án được tái sử dụng, hãy làm theo [hướng dẫn từng bước về hosted-agent](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Kiến trúc đa tác nhân
+## 🤖 Kiến trúc đa tác tử
 
 ```mermaid
 graph TD
@@ -61,23 +63,25 @@ graph TD
 
 ---
 
-## 🎯 Giải pháp tiêu biểu: đa tác nhân bán lẻ
+## 🎯 Giải pháp nổi bật: Đa tác tử bán lẻ
 
-Giải pháp [Đa tác nhân Bán lẻ](../../examples/retail-scenario.md) trình bày:
+Giải pháp [Đa tác tử bán lẻ](../../examples/retail-scenario.md) đề xuất
+kiến trúc sau đây; các tác tử này không được triển khai bằng các
+container giữ chỗ:
 
-- **Tác nhân Khách hàng**: Xử lý tương tác và sở thích của người dùng
-- **Tác nhân Tồn kho**: Quản lý kho hàng và xử lý đơn đặt hàng
-- **Người Điều phối**: Phối hợp giữa các tác nhân
-- **Bộ nhớ Chung**: Quản lý bối cảnh giữa các tác nhân
+- **Tác tử khách hàng**: Xử lý tương tác và tùy chọn của người dùng
+- **Tác tử kho hàng**: Quản lý tồn kho và xử lý đơn hàng
+- **Bộ điều phối**: Điều phối giữa các tác tử
+- **Bộ nhớ dùng chung**: Quản lý ngữ cảnh giữa các tác tử
 
-### Các dịch vụ sử dụng
+### Các dịch vụ được sử dụng
 
 | Dịch vụ | Mục đích |
 |---------|---------|
-| Microsoft Foundry Models | Hiểu ngôn ngữ |
+| Các mô hình Microsoft Foundry | Hiểu ngôn ngữ |
 | Azure AI Search | Danh mục sản phẩm |
-| Cosmos DB | Trạng thái và bộ nhớ tác nhân |
-| Container Apps | Lưu trữ tác nhân |
+| Cosmos DB | Trạng thái và bộ nhớ của tác tử |
+| Container Apps | Lưu trữ tác tử |
 | Application Insights | Giám sát |
 
 ---
@@ -86,16 +90,16 @@ Giải pháp [Đa tác nhân Bán lẻ](../../examples/retail-scenario.md) trìn
 
 | Hướng | Chương |
 |-----------|---------|
-| **Trước** | [Chương 4: Cơ sở hạ tầng](../chapter-04-infrastructure/README.md) |
-| **Tiếp theo** | [Chương 6: Trước khi Triển khai](../chapter-06-pre-deployment/README.md) |
+| **Trước** | [Chương 4: Hạ tầng](../chapter-04-infrastructure/README.md) |
+| **Tiếp theo** | [Chương 6: Trước khi triển khai](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 Tài nguyên liên quan
 
-- [Hướng dẫn Tác nhân AI](../chapter-02-ai-development/agents.md)
-- [Thực hành AI trong Sản xuất](../chapter-08-production/production-ai-practices.md)
-- [Xử lý sự cố AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Hướng dẫn về tác tử AI](../chapter-02-ai-development/agents.md)
+- [Thực tiễn AI trong môi trường sản xuất](../chapter-08-production/production-ai-practices.md)
+- [Khắc phục sự cố AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

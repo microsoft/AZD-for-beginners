@@ -1,54 +1,61 @@
-# Dự Án Đầu Tiên Của Bạn - Hướng Dẫn Thực Hành
+# Dự án đầu tiên của bạn - Hướng dẫn thực hành
 
-**Điều Hướng Chương:**
-- **📚 Trang Chủ Khóa Học**: [AZD Cho Người Mới](../../README.md)
-- **📖 Chương Hiện Tại**: Chương 1 - Nền Tảng & Bắt Đầu Nhanh
-- **⬅️ Trước đó**: [Cài Đặt & Thiết Lập](installation.md)
-- **➡️ Tiếp theo**: [Mang Ứng Dụng Của Bạn](bring-your-own-app.md)
-- **🚀 Chương Kế Tiếp**: [Chương 2: Phát Triển Ưu Tiên AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD For Beginners](../../README.md)
+- **📖 Chương hiện tại**: Chương 1 - Nền tảng & Bắt đầu nhanh
+- **⬅️ Trước**: [Cài đặt & Thiết lập](installation.md)
+- **➡️ Tiếp**: [Mang ứng dụng của bạn vào](bring-your-own-app.md)
+- **🚀 Chương tiếp theo**: [Chương 2: Phát triển ưu tiên AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## Giới Thiệu
+## Giới thiệu
 
-Chào mừng bạn đến với dự án Azure Developer CLI đầu tiên! Bạn sẽ triển khai một ứng dụng todo với giao diện React, API Node.js và Azure Cosmos DB. Mẫu giữ lại tên lịch sử `todo-nodejs-mongo`; hạ tầng hiện tại sử dụng Cosmos DB cho NoSQL, vì vậy hãy kiểm tra README và `infra/` đã tải về thay vì suy luận API cơ sở dữ liệu từ tên.
+Chào mừng bạn đến với dự án Azure Developer CLI đầu tiên! Bạn sẽ triển khai một ứng dụng việc cần làm với giao diện React, API Node.js và Azure Cosmos DB. Mẫu này giữ nguyên tên gọi lịch sử `todo-nodejs-mongo`; cơ sở hạ tầng hiện tại sử dụng Cosmos DB for NoSQL, vì vậy hãy xem README đã tải xuống và `infra/` thay vì suy đoán API cơ sở dữ liệu dựa trên tên gọi.
 
-> Được xem xét dựa trên `azd 1.37.2` và mẫu công khai vào tháng 11 năm 2026. Các ví dụ dưới đây sử dụng Bash; trích xuất JSON cũng cần `jq`. Việc triển khai Azure phải trả phí và không được thực hiện trong quá trình xem xét này.
+> Được rà soát dựa trên `azd 1.37.2` và mẫu công khai vào tháng 11 năm 2026. Các ví dụ dưới đây dùng Bash; để trích xuất JSON cũng cần `jq`. Việc triển khai Azure phát sinh chi phí và không được thực hiện trong quá trình rà soát này.
 
-## Mục Tiêu Học Tập
+> **Thông báo về mẫu đã lưu trữ (2026-12-10):** Các kho lưu trữ bên ngoài `todo-*` được dùng trong hướng dẫn lịch sử này hiện đã được lưu trữ. Khả năng tương thích với các phiên bản phụ thuộc
+> và/thời gian chạy
+> không được xác minh bằng các bài kiểm thử mẫu hiện tại của khóa học này. Để triển khai lần đầu bằng mẫu
+> được duy trì, hãy làm theo hướng dẫn
+> [dùng API Flask cục bộ](../../examples/container-app/simple-flask-api/README.md).
+> Đừng xem các lệnh mẫu cũ dưới đây là quy trình được khuyến nghị hiện nay.
 
-Hoàn thành hướng dẫn này, bạn sẽ:
-- Thành thạo quy trình khởi tạo dự án azd bằng cách sử dụng các mẫu
-- Hiểu cấu trúc dự án Azure Developer CLI và các file cấu hình
-- Thực hiện triển khai ứng dụng đầy đủ lên Azure với việc cung cấp hạ tầng
-- Thực thi cập nhật ứng dụng và chiến lược triển khai lại
-- Quản lý nhiều môi trường cho phát triển và thử nghiệm
-- Áp dụng thực hành dọn dẹp tài nguyên và quản lý chi phí
+## Mục tiêu học tập
 
-## Kết Quả Học Tập
+Sau khi hoàn thành hướng dẫn này, bạn sẽ có thể:
+- Thành thạo quy trình khởi tạo dự án azd bằng các mẫu
+- Hiểu cấu trúc dự án Azure Developer CLI và các tệp cấu hình
+- Thực hiện triển khai ứng dụng hoàn chỉnh lên Azure cùng với việc cấp phát cơ sở hạ tầng
+- Triển khai các chiến lược cập nhật và triển khai lại ứng dụng
+- Quản lý nhiều môi trường để phát triển và thử nghiệm
+- Áp dụng các phương pháp dọn dẹp tài nguyên và quản lý chi phí
 
-Khi hoàn thành, bạn sẽ có khả năng:
-- Khởi tạo và cấu hình dự án azd từ mẫu một cách độc lập
-- Dẫn dắt và chỉnh sửa cấu trúc dự án azd hiệu quả
+## Kết quả học tập
+
+Sau khi hoàn thành, bạn sẽ có thể:
+- Tự khởi tạo và cấu hình các dự án azd từ mẫu
+- Điều hướng và chỉnh sửa cấu trúc dự án azd hiệu quả
 - Triển khai ứng dụng full-stack lên Azure bằng các lệnh đơn
-- Xử lý các vấn đề phổ biến khi triển khai và xác thực
+- Khắc phục các sự cố triển khai và xác thực thường gặp
 - Quản lý nhiều môi trường Azure cho các giai đoạn triển khai khác nhau
-- Triển khai quy trình liên tục cho các bản cập nhật ứng dụng
+- Triển khai quy trình triển khai liên tục để cập nhật ứng dụng
 
-## Bắt Đầu
+## Bắt đầu
 
-### Danh Sách Kiểm Tra Điều Kiện Cần Thiết
-- ✅ Đã cài đặt Azure Developer CLI ([Hướng Dẫn Cài Đặt](installation.md))
-- ✅ Đã thực hiện xác thực AZD với `azd auth login`
-- ✅ Đã cài đặt Git trên hệ thống của bạn
-- ✅ Node.js 22 LTS (hoặc phiên bản được mẫu tải về yêu cầu)
-- ✅ Có Visual Studio Code (khuyến nghị)
+### Danh sách kiểm tra điều kiện tiên quyết
+- ✅ Đã cài đặt Azure Developer CLI ([Hướng dẫn cài đặt](installation.md))
+- ✅ Đã hoàn tất xác thực AZD bằng `azd auth login`
+- ✅ Đã cài đặt Git trên hệ thống
+- ✅ Node.js 22 LTS (hoặc phiên bản được mẫu đã tải xuống hỗ trợ)
+- ✅ Visual Studio Code (được khuyến nghị)
 
-Trước khi tiếp tục, hãy chạy trình kiểm tra thiết lập từ thư mục gốc kho lưu trữ:
+Trước khi tiếp tục, hãy chạy công cụ xác thực thiết lập từ thư mục gốc của kho lưu trữ:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Xác Minh Thiết Lập
+### Xác minh thiết lập
 ```bash
 # Check azd installation
 azd version
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### Xác Minh xác thực Azure CLI tùy chọn
+### Xác minh xác thực Azure CLI (không bắt buộc)
 
 ```bash
 az account show
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## Bước 1: Chọn và Khởi Tạo Mẫu
+## Bước 1: Chọn và khởi tạo mẫu
 
-Hãy bắt đầu với mẫu ứng dụng todo phổ biến bao gồm frontend React và backend API Node.js.
+Hãy bắt đầu với một mẫu ứng dụng việc cần làm phổ biến, có giao diện React và phần phụ trợ API Node.js.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Điều Gì Vừa Xảy Ra?
-- Đã tải mã mẫu về thư mục cục bộ
-- Tạo file `azure.yaml` với các định nghĩa dịch vụ
-- Thiết lập mã hạ tầng trong thư mục `infra/`
-- Tạo cấu hình môi trường
+### Vừa xảy ra điều gì?
+- Đã tải mã mẫu xuống thư mục cục bộ của bạn
+- Đã tạo tệp `azure.yaml` chứa định nghĩa dịch vụ
+- Đã thiết lập mã cơ sở hạ tầng trong thư mục `infra/` directory
+- Đã tạo cấu hình môi trường
 
-## Bước 2: Khám Phá Cấu Trúc Dự Án
+## Bước 2: Khám phá cấu trúc dự án
 
-Hãy xem azd đã tạo gì cho chúng ta:
+Hãy xem những gì azd đã tạo cho chúng ta:
 
 ```bash
 # View the project structure
@@ -128,25 +135,25 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Các File Quan Trọng Cần Hiểu
+### Các tệp chính cần hiểu
 
-**azure.yaml** - Trung tâm của dự án azd của bạn:
+**azure.yaml** - Trọng tâm của dự án azd:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Định nghĩa hạ tầng:
+**infra/main.bicep** - Định nghĩa cơ sở hạ tầng:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Bước 3: Tùy Chỉnh Dự Án Của Bạn (Tùy Chọn)
+## Bước 3: Tùy chỉnh dự án (Không bắt buộc)
 
 Trước khi triển khai, bạn có thể tùy chỉnh ứng dụng:
 
-### Chỉnh Sửa Giao Diện Frontend
+### Chỉnh sửa giao diện người dùng
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -158,7 +165,7 @@ Thực hiện một thay đổi đơn giản:
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Cấu Hình Biến Môi Trường
+### Cấu hình biến môi trường
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Hai giá trị tùy chỉnh này chỉ minh họa lưu trữ cục bộ. Mẫu gốc không sử dụng `WEBSITE_TITLE` hay `API_VERSION`, nên không thay đổi ứng dụng. Việc chỉnh sửa nguồn rõ ràng phía trên làm thay đổi tiêu đề hiển thị.
+Hai giá trị tùy chỉnh này chỉ minh họa việc lưu trữ cục bộ. Mẫu gốc không sử dụng `WEBSITE_TITLE` hoặc `API_VERSION`, vì vậy chúng không làm thay đổi ứng dụng. Thay đổi trực tiếp mã nguồn ở trên sẽ làm đổi tiêu đề hiển thị.
 
-## Bước 4: Triển Khai Lên Azure
+## Bước 4: Triển khai lên Azure
 
-Giờ là phần thú vị - triển khai mọi thứ lên Azure!
+Đến phần thú vị nhất - triển khai mọi thứ lên Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Điều Gì Xảy Ra Trong Quá Trình Triển Khai?
+### Điều gì xảy ra trong quá trình triển khai?
 
-Quy trình cung cấp hạ tầng và đóng gói/triển khai mã. Thứ tự chính xác có thể tùy chỉnh qua `workflows.up` trong `azure.yaml`; mẫu này quy định provision trước, deploy sau. Đừng phụ thuộc vào một thứ tự giai đoạn chung cho mọi mẫu.
+Quy trình cấp phát cơ sở hạ tầng, đóng gói và/triển khai mã. Có thể tùy chỉnh thứ tự cụ thể thông qua `workflows.up` trong `azure.yaml`; mẫu này chỉ định cấp phát rồi mới triển khai. Đừng cho rằng mọi mẫu đều có cùng thứ tự các giai đoạn.
 
-### Kết Quả Mong Đợi
+### Kết quả dự kiến
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Bước 5: Kiểm Tra Ứng Dụng Của Bạn
+## Bước 5: Kiểm thử ứng dụng
 
-### Truy Cập Ứng Dụng
-Nhấp vào URL được cung cấp trong kết quả triển khai, hoặc lấy bất cứ lúc nào:
+### Truy cập ứng dụng
+Nhấp vào URL trong kết quả triển khai hoặc lấy URL bất cứ lúc nào:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Kiểm Tra Ứng Dụng Todo
-1. **Thêm một mục todo** - Nhấn "Add Todo" và nhập công việc
-2. **Đánh dấu hoàn thành** - Đánh dấu các mục đã xong
-3. **Xóa các mục** - Loại bỏ các todo không cần nữa
+### Kiểm thử ứng dụng việc cần làm
+1. **Thêm một mục việc cần làm** - Nhấp vào "Add Todo" và nhập một việc cần làm
+2. **Đánh dấu hoàn tất** - Đánh dấu các mục đã hoàn thành
+3. **Xóa mục** - Xóa những việc cần làm bạn không còn cần nữa
 
-### Theo Dõi Ứng Dụng Của Bạn
+### Giám sát ứng dụng
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Xác Minh Triển Khai
+### ✅ Xác minh triển khai
 
-Trước khi tiếp tục, hãy thực hiện danh sách kiểm tra nhanh này để xác nhận mọi thứ thực sự hoạt động — đừng nghĩ "triển khai thành công" nghĩa là "ứng dụng chạy tốt":
+Trước khi tiếp tục, hãy làm theo danh sách kiểm tra nhanh này để xác nhận mọi thứ thực sự hoạt động—đừng cho rằng “triển khai thành công” đồng nghĩa với “ứng dụng hoạt động”:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -248,16 +255,16 @@ curl --fail --show-error "$API_URL/lists"
 ```
 
 **Triển khai được xác minh khi:**
-- ✅ `azd show` liệt kê URL endpoint có thể truy cập
-- ✅ URL mở được trong trình duyệt mà không lỗi
-- ✅ Các tính năng chính hoạt động (thêm/hoàn thành/xóa todo)
-- ✅ `azd monitor --logs` hiển thị các yêu cầu đến mà không có lỗi không mong muốn
+- ✅ `azd show` liệt kê URL điểm cuối có thể truy cập
+- ✅ URL mở được trong trình duyệt mà không có lỗi
+- ✅ Các tính năng chính hoạt động (thêm/hoàn tất/xóa một việc cần làm)
+- ✅ `azd monitor --logs` hiển thị các yêu cầu đến mà không có lỗi bất ngờ
 
-Nếu bất kỳ kiểm tra nào thất bại, hãy chuyển đến [Chương 7: Xử Lý Sự Cố](../chapter-07-troubleshooting/README.md).
+Nếu mục kiểm tra nào không đạt, hãy xem [Chương 7: Khắc phục sự cố](../chapter-07-troubleshooting/README.md).
 
-## Bước 6: Thay Đổi và Triển Khai Lại
+## Bước 6: Thay đổi và triển khai lại
 
-Hãy cùng thay đổi một chút và xem việc cập nhật dễ dàng thế nào:
+Hãy thay đổi một chút và xem việc cập nhật dễ dàng thế nào:
 
 ### Chỉnh sửa API
 ```bash
@@ -265,13 +272,13 @@ Hãy cùng thay đổi một chút và xem việc cập nhật dễ dàng thế 
 code src/api/src/routes/lists.ts
 ```
 
-Thêm một header phản hồi tùy chỉnh:
+Thêm tiêu đề phản hồi tùy chỉnh:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Triển khai Chỉ Các Thay Đổi Mã
+### Chỉ triển khai các thay đổi về mã
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Bước 7: Quản Lý Nhiều Môi Trường
+## Bước 7: Quản lý nhiều môi trường
 
-Tạo một môi trường staging để kiểm tra thay đổi trước khi đưa lên production:
+Tạo môi trường staging để kiểm thử các thay đổi trước khi đưa lên production:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### So Sánh Các Môi Trường
+### So sánh môi trường
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Bước 8: Dọn Dẹp Tài Nguyên
+## Bước 8: Dọn dẹp tài nguyên
 
-Sau khi thử nghiệm xong, dọn dẹp để tránh phát sinh chi phí:
+Khi thử nghiệm xong, hãy dọn dẹp để tránh phát sinh chi phí liên tục:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Ứng Dụng Cổ Điển vs. Ứng Dụng AI: Cùng Quy Trình
+## Ứng dụng cổ điển và ứng dụng AI: cùng một quy trình
 
-Bạn vừa triển khai một ứng dụng web truyền thống. Nhưng nếu bạn muốn triển khai một ứng dụng AI — ví dụ, ứng dụng chat với Microsoft Foundry Models?
+Bạn vừa triển khai một ứng dụng web truyền thống. Nhưng nếu muốn triển khai ứng dụng có AI—chẳng hạn ứng dụng trò chuyện được hỗ trợ bởi Microsoft Foundry Models—thì sao?
 
 Tin vui là: **quy trình hoàn toàn giống nhau.**
 
-| Bước | Ứng Dụng Todo Cổ Điển | Ứng Dụng Chat AI |
+| Bước | Ứng dụng việc cần làm cổ điển | Ứng dụng trò chuyện AI |
 |------|-----------------|-------------|
-| Khởi tạo (thư mục rỗng) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Khởi tạo (thư mục trống) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Xác thực | `azd auth login` | `azd auth login` |
 | Triển khai | `azd up` | `azd up` |
-| Theo dõi | `azd monitor` | `azd monitor` |
+| Giám sát | `azd monitor` | `azd monitor` |
 | Dọn dẹp | `azd down --force --purge` | `azd down --force --purge` |
 
-Các lệnh vòng đời giống nhau, nhưng điều kiện tiên quyết khác nhau. Mẫu AI có thể đòi hỏi quyền truy cập mô hình, hạn ngạch vùng, nhập dữ liệu, và cấu hình thêm. Đọc README trước khi triển khai; `azd up` không thể cung cấp quyền hạn hoặc hạn ngạch còn thiếu.
+Các lệnh trong vòng đời giống nhau, nhưng điều kiện tiên quyết thì khác. Mẫu AI có thể yêu cầu quyền truy cập mô hình, hạn ngạch khu vực, nhập dữ liệu và cấu hình bổ sung. Hãy đọc README trước khi triển khai; `azd up` không thể cấp các quyền hoặc hạn ngạch còn thiếu.
 
-Đây là nguyên tắc cốt lõi của azd: **một quy trình, mọi loại workload.** Kỹ năng bạn luyện tập trong hướng dẫn này — khởi tạo, triển khai, theo dõi, triển khai lại, và dọn dẹp — áp dụng tương đương cho ứng dụng và tác nhân AI.
+Đây là nguyên tắc cốt lõi của azd: **một quy trình, mọi loại khối lượng công việc.** Các kỹ năng bạn thực hành trong hướng dẫn này—khởi tạo, triển khai, giám sát, triển khai lại và dọn dẹp—cũng áp dụng cho các ứng dụng và tác tử AI.
 
 ---
 
-## Những Gì Bạn Đã Học
+## Những điều bạn đã học
 
-Chúc mừng! Bạn đã thành công:
-- ✅ Khởi tạo dự án azd từ mẫu
-- ✅ Khám phá cấu trúc dự án và các file quan trọng
+Xin chúc mừng! Bạn đã hoàn thành thành công các việc sau:
+- ✅ Khởi tạo dự án azd từ một mẫu
+- ✅ Khám phá cấu trúc dự án và các tệp chính
 - ✅ Triển khai ứng dụng full-stack lên Azure
-- ✅ Thực hiện thay đổi mã và triển khai lại
+- ✅ Thay đổi mã và triển khai lại
 - ✅ Quản lý nhiều môi trường
 - ✅ Dọn dẹp tài nguyên
 
-## 🎯 Bài Tập Kiểm Tra Kỹ Năng
+## 🎯 Bài tập đánh giá kỹ năng
 
-### Bài Tập 1: Triển Khai Mẫu Khác (15 phút)
-**Mục Tiêu**: Chứng minh thành thạo azd init và quy trình triển khai
+### Bài tập 1: Triển khai một mẫu khác (15 phút)
+**Mục tiêu**: Thể hiện thành thạo quy trình azd init và triển khai
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Tiêu Chí Thành Công:**
-- [ ] Ứng dụng triển khai không lỗi
-- [ ] Có thể truy cập URL ứng dụng trên trình duyệt
-- [ ] Ứng dụng hoạt động đúng (thêm/xóa todo)
-- [ ] Đã dọn sạch toàn bộ tài nguyên thành công
+**Tiêu chí thành công:**
+- [ ] Ứng dụng được triển khai mà không có lỗi
+- [ ] Có thể truy cập URL ứng dụng trong trình duyệt
+- [ ] Ứng dụng hoạt động chính xác (thêm/xóa việc cần làm)
+- [ ] Đã dọn dẹp thành công tất cả tài nguyên
 
-### Bài Tập 2: Tùy Chỉnh Cấu Hình (20 phút)
-**Mục Tiêu**: Thực hành lưu trữ giá trị môi trường cục bộ mà không nhầm thành cấu hình chạy
+### Bài tập 2: Tùy chỉnh cấu hình (20 phút)
+**Mục tiêu**: Thực hành lưu trữ giá trị môi trường cục bộ mà không nhầm chúng với cấu hình thời gian chạy
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Tiêu Chí Thành Công:**
-- [ ] Môi trường tùy chỉnh tạo thành công
-- [ ] Biến môi trường được thiết lập và lấy ra
+**Tiêu chí thành công:**
+- [ ] Đã tạo môi trường tùy chỉnh thành công
+- [ ] Đã thiết lập và có thể truy xuất các biến môi trường
 - [ ] `azd env get-value APP_TITLE` in ra `My Custom Todo App`
-- [ ] Có thể giải thích vì sao các giá trị này không thay đổi ứng dụng mặc định trừ khi mã/hạ tầng sử dụng chúng
+- [ ] Có thể giải thích vì sao các giá trị này không làm thay đổi ứng dụng gốc nếu mã/hoặc cơ sở hạ tầng không sử dụng chúng
 
-### Bài Tập 3: Quy Trình Nhiều Môi Trường (25 phút)
-**Mục Tiêu**: Thành thạo quản lý môi trường và chiến lược triển khai
+### Bài tập 3: Quy trình làm việc nhiều môi trường (25 phút)
+**Mục tiêu**: Thành thạo việc quản lý môi trường và các chiến lược triển khai
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Tiêu Chí Thành Công:**
-- [ ] Tạo 2 môi trường với cấu hình khác nhau
-- [ ] Cả hai môi trường được triển khai thành công
+**Tiêu chí thành công:**
+- [ ] Đã tạo hai môi trường với cấu hình khác nhau
+- [ ] Cả hai môi trường đều được triển khai thành công
 - [ ] Có thể chuyển đổi giữa các môi trường bằng `azd env select`
-- [ ] Các biến môi trường khác nhau ở mỗi môi trường
+- [ ] Các biến môi trường khác nhau giữa các môi trường
 - [ ] Đã dọn dẹp thành công cả hai môi trường
 
-## 📊 Tiến Trình Của Bạn
+## 📊 Tiến độ của bạn
 
-**Thời Gian Đã Đầu Tư**: ~60-90 phút  
-**Kỹ Năng Đạt Được**:
+**Thời gian đã dành**: ~60-90 phút  
+**Kỹ năng đạt được**:
 - ✅ Khởi tạo dự án dựa trên mẫu
-- ✅ Cung cấp tài nguyên Azure
+- ✅ Cấp phát tài nguyên Azure
 - ✅ Quy trình triển khai ứng dụng
 - ✅ Quản lý môi trường
 - ✅ Quản lý cấu hình
 - ✅ Dọn dẹp tài nguyên và quản lý chi phí
 
-**Cấp Độ Tiếp Theo**: Bạn đã sẵn sàng cho [Hướng Dẫn Cấu Hình](../chapter-03-configuration/configuration.md) học các mẫu cấu hình nâng cao!
+**Cấp độ tiếp theo**: Bạn đã sẵn sàng tìm hiểu [Hướng dẫn cấu hình](../chapter-03-configuration/configuration.md) để tìm hiểu các mẫu cấu hình nâng cao!
 
-## Xử Lý Các Vấn Đề Phổ Biến
+## Khắc phục các sự cố thường gặp
 
-### Lỗi Xác Thực
+### Lỗi xác thực
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Triển Khai Thất Bại
+### Triển khai thất bại
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Trùng Tên Tài Nguyên
+### Xung đột tên tài nguyên
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Lỗi Cổng/Mạng
+### Cổng/Sự cố mạng
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Bước Tiếp Theo
+## Các bước tiếp theo
 
-Bây giờ bạn đã hoàn thành dự án đầu tiên, hãy khám phá các chủ đề nâng cao sau:
+Sau khi hoàn thành dự án đầu tiên, hãy khám phá các chủ đề nâng cao sau:
 
-### 1. Tùy Chỉnh Hạ Tầng
-- [Hạ Tầng Dưới Dạng Mã](../chapter-04-infrastructure/provisioning.md)
-- [Thêm hạ tầng cơ sở dữ liệu](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. Tùy chỉnh cơ sở hạ tầng
+- [Cơ sở hạ tầng dưới dạng mã](../chapter-04-infrastructure/provisioning.md)
+- [Thêm cơ sở hạ tầng cơ sở dữ liệu](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Thiết Lập CI/CD
-- [Hướng Dẫn Triển Khai](../chapter-04-infrastructure/deployment-guide.md) - Quy trình CI/CD hoàn chỉnh
-- [Tài liệu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Cấu hình pipeline
+### 2. Thiết lập CI/CD
+- [Hướng dẫn triển khai](../chapter-04-infrastructure/deployment-guide.md) - Quy trình CI/CD hoàn chỉnh
+- [Tài liệu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Cấu hình đường ống
 
-### 3. Thực Hành Tốt Nhất Cho Production
-- [Hướng Dẫn Triển Khai](../chapter-04-infrastructure/deployment-guide.md) - Bảo mật, hiệu năng, và giám sát
+### 3. Các phương pháp tốt nhất cho môi trường production
+- [Hướng dẫn triển khai](../chapter-04-infrastructure/deployment-guide.md) - Bảo mật, hiệu năng và giám sát
 
-### 4. Khám Phá Các Mẫu Khác
+### 4. Khám phá thêm các mẫu
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Tài Nguyên Bổ Sung
+## Tài nguyên bổ sung
 
-### Tài Liệu Học Tập
+### Tài liệu học tập
 - [Tài liệu Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Trung Tâm Kiến Trúc Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Khung Kiến Trúc Tốt Nhất Azure](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Trung tâm Kiến trúc Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Khung kiến trúc Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Cộng Đồng & Hỗ Trợ
-- [GitHub Azure Developer CLI](https://github.com/Azure/azure-dev)
-- [Cộng Đồng Người Phát Triển Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+### Cộng đồng & Hỗ trợ
+- [GitHub của Azure Developer CLI](https://github.com/Azure/azure-dev)
+- [Cộng đồng Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Mẫu & Ví Dụ
-- [Thư Viện Mẫu Chính Thức](https://azure.github.io/awesome-azd/)
-- [Đóng Góp Mẫu Cộng Đồng](https://github.com/Azure/awesome-azd)
-- [Nguồn Mẫu Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Mẫu & Ví dụ
+- [Thư viện mẫu chính thức](https://azure.github.io/awesome-azd/)
+- [Đóng góp mẫu từ cộng đồng](https://github.com/Azure/awesome-azd)
+- [Mã nguồn mẫu ứng dụng việc cần làm](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Chúc mừng bạn đã hoàn thành dự án azd đầu tiên!** Giờ bạn đã sẵn sàng xây dựng và triển khai các ứng dụng tuyệt vời trên Azure với sự tự tin.
+**Chúc mừng bạn đã hoàn thành dự án azd đầu tiên!** Giờ đây, bạn đã sẵn sàng tự tin xây dựng và triển khai các ứng dụng tuyệt vời trên Azure.
 
 ---
 
-**Điều Hướng Chương:**
-- **📚 Trang Chủ Khóa Học**: [AZD Cho Người Mới](../../README.md)
-- **📖 Chương Hiện Tại**: Chương 1 - Nền Tảng & Bắt Đầu Nhanh
-- **⬅️ Trước đó**: [Cài Đặt & Thiết Lập](installation.md)
-- **➡️ Tiếp theo**: [Mang Ứng Dụng Của Bạn](bring-your-own-app.md)
-- **🚀 Chương Kế Tiếp**: [Chương 2: Phát Triển Ưu Tiên AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD For Beginners](../../README.md)
+- **📖 Chương hiện tại**: Chương 1 - Nền tảng & Bắt đầu nhanh
+- **⬅️ Trước**: [Cài đặt & Thiết lập](installation.md)
+- **➡️ Tiếp**: [Mang ứng dụng của bạn vào](bring-your-own-app.md)
+- **🚀 Chương tiếp theo**: [Chương 2: Phát triển ưu tiên AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

@@ -1,51 +1,64 @@
-# פריסת מודלים של AI עם Azure Developer CLI
+# פריסת מודלי AI באמצעות Azure Developer CLI
 
 **ניווט בפרקים:**
 - **📚 דף הבית של הקורס**: [AZD למתחילים](../../README.md)
-- **📖 הפרק הנוכחי**: פרק 2 - פיתוח עם AI כראשון
-- **⬅️ קודם**: [סוכני AI](agents.md)
+- **📖 הפרק הנוכחי**: פרק 2 - פיתוח בגישה של AI תחילה
+- **⬅️ הקודם**: [סוכני AI](agents.md)
 - **➡️ הבא**: [מעבדת סדנת AI](ai-workshop-lab.md)
 - **🚀 הפרק הבא**: [פרק 3: תצורה](../chapter-03-configuration/configuration.md)
 
-מדריך זה מספק הוראות מקיפות לפריסת מודלים של AI תוך שימוש בתבניות AZD, ומכסה הכל מבחירת מודל ועד דפוסי פריסה לייצור.
+מדריך זה מספק הוראות מקיפות לפריסת מודלי AI באמצעות תבניות AZD, מבחירת המודל ועד לדפוסי פריסה בסביבת ייצור.
 
-> **בדיקת גרסה (2026-11-04):** שינויים קשורים ב-CLI נסקרו לעומת `azd` `1.37.2`; זמינות דגמים, גרסאות, ומכסת שימוש נשארות תלויות אזור ומנוי. `azd deploy --timeout <seconds>` מפקח על חלון פריסת השירות, לא מבטיח הפעלת הסוכן. ראו [הערות שחרור נוכחיות והנחיות מיגרציה ל-AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **סקירת המהדורה (2026-11-04):** השינויים הרלוונטיים ב-CLI נבדקו מול `azd` `1.37.2`; זמינות המודלים, הגרסאות והמכסות עדיין תלויות באזור ובמינוי. `azd deploy --timeout <seconds>` קובע את חלון הפריסה של השירות, ואינו מבטיח הפעלה של סוכן. ראו את [הערות המהדורה העדכניות וההנחיות להעברת AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **רענון מודלים (2026-12-10):** הדוגמאות שלהלן משתמשות במודלים GA שאומתו בקטלוג,
+> ולא בגרסאות GPT-4.1 שמסומנות כעת כ- `Legacy`. בדקו את מחזור החיים **ואת** ה-SKU/והמכסה לפני
+> כל פריסה; אל תכללו גרסאות מדור קודם, שהוצאו משימוש או שפרשו. לפרויקט מלא ללא סיסמה וללקוח v1 עדכני, השתמשו ב-
+> ב
+> [דוגמת הצ'אט המקומית](../../examples/azure-openai-chat/README.md).
 
 ## תוכן העניינים
 
 - [אסטרטגיית בחירת מודל](#model-selection-strategy)
-- [תצורת AZD עבור מודלים של AI](#azd-configuration-for-ai-models)
+- [תצורת AZD למודלי AI](#azd-configuration-for-ai-models)
 - [דפוסי פריסה](#deployment-patterns)
 - [ניהול מודלים](#model-management)
-- [שיקולים בייצור](#production-considerations)
-- [ניטור ותצפית](#monitoring-and-observability)
+- [שיקולים לסביבת ייצור](#production-considerations)
+- [ניטור ויכולת תצפית](#monitoring-and-observability)
 
 ## אסטרטגיית בחירת מודל
 
-### מודלים של Azure OpenAI ב-Microsoft Foundry
+### מודלי Azure OpenAI ב-Microsoft Foundry
 
-בחר את המודל המתאים למקרה השימוש שלך:
+בחרו את המודל המתאים לתרחיש השימוש שלכם:
 
-הכרז על פריסות מודלים ב-Bicep (להלן), לא בהגדרות `services.*.config.AZURE_OPENAI_MODELS` אקראיות. AZD אינה מפרשת הגדרה כזו כרשימת משאבי מודל. ה-`project` של שירות מצביע למקור היישום, לא לתיקיית ה-`infra/` שלו.
+הצהירו על פריסות מודלים ב-Bicep (להלן), ולא ב- `services.*.config.AZURE_OPENAI_MODELS` הגדרות שרירותיות. AZD אינו מפרש הגדרה כזו כרשימה של משאבי מודל. ה- `project` של שירות מפנה לקוד המקור של היישום, ולא ל- `infra/` ספרייה שלו.
 
-הדוגמאות משתמשות בגרסת `gpt-4.1-mini` שפורסמה **`2025-04-14`** ובגרסת ההטמעה **`1`**. אשר שהגרסה וה-SKU של הפריסה נתמכים באזור/חשבון היעד לפני ההקצאה.
+הדוגמאות משתמשות ב- `gpt-5.4-mini` גרסה **`2026-03-17`**, `gpt-6.1-sol` גרסה
+**`2026-09-29`**, וגרסה להטמעה **`1`**. הן הופיעו כ-
+`GenerallyAvailable` ב-East US 2 בעת הבדיקה. אשרו כל גרסת מודל מדויקת
+ואת ה-SKU של הפריסה באזור שלכם/ובחשבון שלכם לפני ההקצאה.
 
-### תכנון קיבולת המודל
+### תכנון קיבולת מודלים
 
-| סוג המודל | מקרה השימוש | דרישת סימנים משוערת | שיקולי עלות |
+| סוג מודל | תרחיש שימוש | דרישת אסימונים להמחשה | שיקולי עלות |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | צ'אט, שאלות ותשובות | 10,000-50,000 סימנים לדקה | הערכת עלות ואיכות לעומס העבודה שלך |
-| gpt-4.1 | משימות מורכבות | 20,000-100,000 סימנים לדקה | הערכת גידול איכות אל מול עלות הסימנים |
-| text-embedding-3-large | חיפוש, RAG | 30,000-120,000 סימנים לדקה | התחשבות בכניסה ובתעבורת שאילתות |
-| Whisper | דיבור לטקסט | תכנן לפי משך האודיו ומגבלות הבקשות | אל תיישם נוסחת קיבולת סימנים למודל טקסט |
+| gpt-5.4-mini | צ'אט, שאלות ותשובות | 10,000-50,000 אסימונים לדקה | בצעו השוואת עלות ואיכות עבור העומס שלכם |
+| gpt-6.1-sol | משימות מורכבות | 20,000-100,000 אסימונים לדקה | העריכו את שיפור האיכות מול עלות האסימונים |
+| text-embedding-3-large | חיפוש, RAG | 30,000-120,000 אסימונים לדקה | קחו בחשבון גם תעבורת קליטה וגם תעבורת שאילתות |
+| Whisper | דיבור לטקסט | תכננו לפי משך השמע ומגבלות הבקשות | אל תיישמו נוסחת קיבולת TPM של מודל טקסט |
 
-TPM פירושו סימנים לדקה. לפריסות טקסט סטנדרטיות אלה, `sku.capacity` ב-ARM הוא ב**יחידות של 1,000 TPM**, לא TPM בודדים (קיבולת `10` משמעותה 10,000 TPM). יחס RPM ל-TPM משתנה לפי סוג מודל/פריסה; אמת את שתי המגבלות מול [תיעוד המכסה](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). טווחים אלה הם דוגמאות, לא המלצות מימדי.
+TPM פירושו אסימונים לדקה. ARM `sku.capacity` משתמש ב- **יחידות ספציפיות למודל/ול-SKU**,
+ולא ב-TPM גולמי. אל תניחו שיחידה אחת תמיד שווה ל-1,000 TPM במודל הסקה מודרני
+. בדקו את TPM ליחידה ואת RPM ליחידה מול
+[תיעוד המכסות](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+הטווחים האלה מציגים דרישה להמחשה, ואינם המלצות לקביעת גודל.
 
-## תצורת AZD עבור מודלים של AI
+## תצורת AZD למודלי AI
 
 ### תצורת תבנית Bicep
 
-צור פריסות מודלים באמצעות תבניות Bicep:
+צרו פריסות מודלים באמצעות תבניות Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-זהו דוגמה לתשתית **בטווח קבוצת משאבים**, לא תבנית AZD מלאה. החשבון מאפשר גישה לרשת ציבורית ודורש אימות Entra ID/RBAC (`Cognitive Services OpenAI User` לבקשות). לייצור דרוש קצה פרטי, DNS, וחיבור יישום המת beschrieben בפרק 8. AZD זקוק גם למיפוי תבנית/פרמטר ראשי ומשאבי אירוח יישומים; השתמש בדוגמה עובדת לפריסה מלאה.
+זוהי דוגמה לתשתית **פיתוח בהיקף של קבוצת משאבים**, ולא תבנית יישום AZD מלאה. החשבון מאפשר גישה דרך הרשת הציבורית ודורש אימות RBAC של Entra ID/באמצעות (`Cognitive Services OpenAI User` עבור קוראים). סביבת ייצור דורשת נקודת קצה פרטית, DNS וקישוריות יישומים כמתואר בפרק 8. AZD זקוק גם למיפוי פרמטרים של תבנית ראשית/ולמשאבים של מארח היישום; השתמשו בדוגמה עובדת לצורך פריסה מלאה.
 
 ### משתני סביבה
 
-הגדר את סביבת האפליקציה שלך:
+הגדירו את סביבת היישום שלכם:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-אלו שמות שהוגדרו באפליקציה; חבר אותם לתצורת המארח שלך. נקודת הקצה של Azure OpenAI v1 המשמשת לבדיקה למטה אינה דורשת את פרמטר השאילתה המיושן `api-version`; לקוחות ישנים `AzureOpenAI` כן, לכן עקוב אחר גרסת ה-API בה האפליקציה שלך משתמשת.
+אלה שמות שהיישום מגדיר; חברו אותם לתצורת המארח שלכם. נקודת הקצה v1 של Azure OpenAI שבה נעשה שימוש בבדיקת התקינות שלהלן אינה דורשת את פרמטר השאילתה המתוארך `api-version` ; לקוחות ישנים יותר `AzureOpenAI` כן דורשים אותו, לכן פעלו לפי דור ה-API שבו משתמש היישום שלכם.
 
 ## דפוסי פריסה
 
-### דפוס 1: פריסה באיזור יחיד
+### דפוס 1: פריסה באזור יחיד
 
 ```yaml
 # azure.yaml - Single region
@@ -135,13 +148,13 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
 מתאים ל:
 - פיתוח ובדיקות
-- יישומים בשוק יחיד
-- אופטימיזציה של עלויות
+- יישומים לשוק יחיד
+- מיטוב עלויות
 
 ### דפוס 2: פריסה במספר אזורים
 
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-תכונות החשבון/SKU שהושמטו חייבות להינתן; קטע זה אינו ניתן לפריסה כפי שהוא. פרוס מודלים בכל חשבון ויישם הגדרות ניתוב/כשל ונתוני שהות בנפרד.
+מאפייני החשבון שהושמטו/יש לספק את ה-SKU; לא ניתן לפרוס את הקטע הזה כפי שהוא. פרסו מודלים בכל חשבון וממשו ניתוב/בקרות מעבר לגיבוי ושהיית נתונים בנפרד.
 
 מתאים ל:
 - יישומים גלובליים
-- דרישות זמינות גבוהה
-- פיזור עומסים
+- דרישות לזמינות גבוהה
+- חלוקת עומסים
 
-### דפוס 3: פריסה מעורבת
+### דפוס 3: פריסה היברידית
 
-שלב מודלים של Microsoft Foundry עם שירותי AI נוספים:
+שלבו מודלים של Microsoft Foundry עם שירותי AI אחרים:
 
-הקטעים הבאים מניחים ששמות ו-`location` ניתנים על ידי תבנית המכילה.
+הקטעים הבאים מניחים שהשמות וה- `location` מסופקים בתבנית המכילה אותם.
 
 ```bicep
 // Hybrid AI services
@@ -199,17 +212,17 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ## ניהול מודלים
 
-### בקרת גרסאות
+### ניהול גרסאות
 
-עקוב אחרי גרסאות המודל בתצורת האפליקציה או IaC. JSON זה הוא **דוגמה שהוגדרה באפליקציה**, לא סכמת מודל מובנית ב-AZD; יש ליישם ולפרוס מגנון גיבוי במפורש:
+עקבו אחר גרסאות המודלים בתצורת היישום או ב-IaC. JSON זה הוא דוגמה שהוגדרה על ידי היישום **להמחשה**, ולא סכמת מודלים מובנית של AZD; יש לממש ולפרוס במפורש אפשרות חלופית:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### עדכוני מודל
+### עדכוני מודלים
 
-השתמש בקוק ב-AZD לבדיקה לקריאה בלבד לזמינות, ואז עדכן IaC והקצה:
+השתמשו ב-hook של AZD לבדיקת זמינות לקריאה בלבד, ואז עדכנו את IaC והקצו את התשתית:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-הרץ את `azd up` **מחוץ** לקוק להחלת תשתית מודל מעודכנת ופריסת קוד. לעולם אל תקרא ל-`azd deploy` מתוך קוק `predeploy`: זה מפעיל מחדש רקורסיבית את אותו קוק. `azd deploy --timeout 1800` מאריך את זמן ההמתנה לפריסת אפליקציה; אינו מעדכן משאבי Bicep.
+הריצו את `azd up` **מחוץ ל-** hook כדי להחיל שינויים בתשתית המודלים ולפרוס קוד. לעולם אל תקראו ל- `azd deploy` מתוך `predeploy` hook: הוא מפעיל מחדש באופן רקורסיבי את אותו hook. `azd deploy --timeout 1800` מאריך את הזמן הקצוב לפריסת יישום; הוא אינו מעדכן משאבי Bicep.
 
-### בדיקות A/B
+### בדיקת/A/B
 
-משאב הדוגמה מטה בוחר שם פריסה וקיבולת; הוא יוצר **פריסה אחת**, לא ניסוי A/B. לניסוי אמיתי, הקצה שני משאבי פריסה נפרדים, נהל הפניה מבוקרת של בקשות לכל אחד, והשווה איכות, שהייה ועלות. הוא מניח `openAi` מדוגמת החשבון:
+המשאב להמחשה שלהלן בוחר שם פריסה וקיבולת; הוא יוצר **פריסה אחת** ולא בדיקת A//B. לצורך ניסוי אמיתי, הקצו שני משאבי פריסה נפרדים, נתחו חלק מבוקר מהבקשות לכל אחד מהם והשוו איכות, זמן השהיה ועלות. הוא מניח שימוש ב- `openAi` מדוגמת החשבון:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## שיקולים בייצור
+## שיקולים לסביבת ייצור
 
 ### תכנון קיבולת
 
-חשב את הקיבולת הדרושה בהתבסס על דפוסי שימוש:
+חשבו את הקיבולת הנדרשת על סמך דפוסי השימוש:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-פלט צפוי: `Required capacity: 9100 TPM`. עם יחידות קיבולת של 1,000 TPM, עגל למעלה לפחות ל-`10`, ואז אמת את ההערכה הספציפית של RPM ומגבלות שירות (כולל תקציב פלט מבוקש). הערכת דרישת סימנים זו אינה הבטחה נגד החסימה.
+תוצאה צפויה: `Required capacity: 9100 TPM`. חלקו ב-/של ה-SKU של המודל שנבחר,
+ב-TPM ליחידה המתועד, עגלו כלפי מעלה ואמתו את אומדן ה-RPM והגבלת קצב השירות,
+כולל תקציב הפלט המבוקש. אומדן זה אינו מבטיח שלא תחול הגבלת קצב.
 
-### תצורת קנה מידה אוטומטי
+### תצורת שינוי קנה מידה אוטומטי
 
-הגדר קנה מידה אוטומטי עבור Container Apps:
+הגדירו שינוי קנה מידה אוטומטי עבור Container Apps:
 
-**משאב חלקי:** שלב את הגדרות `template.scale` לתוך Container App מלא עם מיקום, סביבה מנוהלת, תמונת מכולה, משאבים וכניסה. הגדלת העתקים אינה מגדילה את מכסת המודל.
+**משאב חלקי:** מזגו את `template.scale` ההגדרות לתוך Container App מלא הכולל מיקום, סביבה מנוהלת, תמונת קונטיינר, משאבים וכניסה. שינוי קנה המידה של העתקים אינו מגדיל את מכסת המודל.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -333,11 +348,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### אופטימיזציית עלויות
+### מיטוב עלויות
 
-יישם ביקורות עלויות:
+הטמיעו בקרות עלויות:
 
-**משאב תקציב דוגמטי:** הגדר את `budgetStartDate` כראשון לחודש הנוכחי ב-UTC (לדוגמה `2026-11-01T00:00:00Z` לביקורת זו), והחלף את כתובת הקשר. ההתחלה חייבת לעמוד במגבלות התאריך הנוכחי של השירות. תקציבים מזהירים באיחור בנתוני חיוב; הם אינם מפסיקים את ההוצאה.
+**משאב תקציב להמחשה:** הגדירו את `budgetStartDate` כיום הראשון של החודש הנוכחי ב-UTC (לדוגמה `2026-11-01T00:00:00Z` עבור סקירה זו), והחליפו את כתובת איש הקשר. תאריך ההתחלה חייב לעמוד בדרישות התאריך העדכניות של השירות. תקציבים שולחים התראות על נתוני חיוב שמגיעים בעיכוב; הם אינם עוצרים הוצאות.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## ניטור ותצפית
+## ניטור ויכולת תצפית
 
-### אינטגרציה עם Application Insights
+### שילוב עם Application Insights
 
-הגדר ניטור לעומסי עבודה של AI:
+הגדירו ניטור עבור עומסי עבודה של AI:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-קטע המשאב מניח `applicationInsightsName`, `location`, ו-`logAnalyticsWorkspace` קיים. הוא מקצה ניטור, אך אינו מגדיר את האפליקציה ואינו יוצר מדדים מותאמים אישית.
+קטע המשאב מניח שקיים `applicationInsightsName`, `location`וכן `logAnalyticsWorkspace`. הוא מקצה משאבי ניטור, אך אינו מוסיף מכשור לאפליקציה ואינו יוצר מדדים מותאמים אישית.
 
 ### מדדים מותאמים אישית
 
-עקוב אחרי מדדים ייחודיים ל-AI:
+עקבו אחר מדדים ייחודיים ל-AI:
 
-השתמש ב[הפצת Azure Monitor OpenTelemetry הנתמכת](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), לא ב-SDK הפייתון `applicationinsights` הישן. התקן את `azure-monitor-opentelemetry`, הגדר את `APPLICATIONINSIGHTS_CONNECTION_STRING`, ואתחל פעם אחת בעת ההפעלה:
+השתמשו ב- [הפצת Azure Monitor OpenTelemetry הנתמכת](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ולא ב- `applicationinsights` ערכת ה-SDK של Python הישנה. התקינו את `azure-monitor-opentelemetry`, הגדירו את `APPLICATIONINSIGHTS_CONNECTION_STRING`, ואתחלו פעם אחת בעת ההפעלה:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-זה מדגים שליחת מאפיינים, לא כלים לקריאה ממשית למודל. עטוף את הבקשה האמיתית בבזק על מנת למדוד את משכה; בדוק ב-`dependencies`/`traces` ב-Application Insights. אל תשלח פקודות, תגובות, מפתחות, או הודעות שגיאה גולמיות עם נתונים רגישים.
+הדבר מדגים פליטת מאפיינים, ולא הוספת מכשור בפועל לקריאות מודל. עטפו את הבקשה האמיתית ב-span כדי למדוד את משכה; בדקו את `dependencies`/`traces` ב-Application Insights. אל תשלחו הנחיות, תגובות, מפתחות או הודעות חריגה גולמיות המכילות מידע רגיש.
 
-### בדיקות בריאות
+### בדיקות תקינות
 
-יישם ניטור בריאות שירות AI:
+הטמיעו ניטור תקינות של שירותי AI:
 
-התקן את `fastapi`, `uvicorn`, `httpx`, ו-`azure-identity`. הגדר למעלה את משתני ה-endpoint/הפריסה והענק לייצרן את `Cognitive Services OpenAI User`. זוהי **בדיקת מוכנות** המשתמשת במישור הנתונים Azure OpenAI v1 עם Entra ID; מבצעת קריאת מודל לחיוב. הרץ עם `uvicorn health:app` לאחר שמירת הקובץ כ-`health.py`. השתמש בבדיקת חיים נפרדת קלה, נהל הגבלה/מטמון לתוצאות המוכנות, ואל תחשוף נתיב זה בציבור ללא בקרות גישה.
+התקינו את `fastapi`, `uvicorn`, `httpx`, ואת `azure-identity`. הגדירו את נקודת הקצה/במשתני הפריסה שלעיל והעניקו למתקשר `Cognitive Services OpenAI User`. בדיקת **המוכנות** משתמשת במישור הנתונים v1 של Azure OpenAI עם Entra ID; היא מבצעת קריאה למודל הכרוכה בתשלום. הריצו באמצעות `uvicorn health:app` לאחר שמירת הקובץ בשם `health.py`. השתמשו בבדיקת חיות נפרדת וקלה, הגבילו קצב/ושמרו תוצאות בדיקת מוכנות במטמון; אל תחשפו את הנתיב הזה לציבור ללא בקרות גישה.
 
 ```python
 # health.py
@@ -441,38 +456,42 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-צפוי: `GET /health/ai-models` מחזיר `200 {"status":"healthy"}` כאשר פריסת הצ'ט שהוגדרה זמינה לשימוש, או `503` ללא חשיפת פרטים מקדימים. רשימת פריסות היא פעולה במישור הניהול ואינה מהווה בדיקת בריאות למישור הנתונים.
+צפוי: `GET /health/ai-models` מחזיר `200 {"status":"healthy"}` כאשר פריסת הצ'אט שהוגדרה זמינה לשימוש, או `503` מבלי לחשוף פרטים מהשירות במעלה הזרם. הצגת רשימת פריסות היא פעולת מישור הניהול ואינה בדיקת תקינות תקפה של מישור הנתונים.
 
 ## השלבים הבאים
 
-1. **סקור את [מדריך האינטגרציה של Microsoft Foundry](microsoft-foundry-integration.md)** לדפוסי אינטגרציה של שירות
-2. **סיים את [מעבדת הסדנה AI](ai-workshop-lab.md)** לניסיון מעשי
-3. **יישם [פרקטיקות AI לייצור](../chapter-08-production/production-ai-practices.md)** לפריסות ארגוניות
-4. **חקור את [מדריך פתרון בעיות AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** לבעיות נפוצות
+1. **עיינו ב- [מדריך השילוב של Microsoft Foundry](microsoft-foundry-integration.md)** לקבלת דפוסי שילוב שירותים
+2. **השלימו את [מעבדת סדנת AI](ai-workshop-lab.md)** כדי להתנסות באופן מעשי
+3. **הטמיעו את [שיטות העבודה המומלצות ל-AI בסביבת ייצור](../chapter-08-production/production-ai-practices.md)** לפריסות ארגוניות
+4. **עיינו ב- [מדריך לפתרון בעיות ב-AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** לקבלת פתרונות לבעיות נפוצות
 
 ## משאבים
 
-- [זמינות מודלים ב-Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [זמינות מודלי Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
 - [תיעוד Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [קנה מידה של Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [אופטימיזציית עלויות למודל AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [שינוי קנה מידה של Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [מיטוב עלויות של מודלי AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
 **ניווט בפרקים:**
 - **📚 דף הבית של הקורס**: [AZD למתחילים](../../README.md)
-- **📖 הפרק הנוכחי**: פרק 2 - פיתוח עם AI כראשון
-- **⬅️ קודם**: [סוכני AI](agents.md)
+- **📖 הפרק הנוכחי**: פרק 2 - פיתוח בגישה של AI תחילה
+- **⬅️ הקודם**: [סוכני AI](agents.md)
 - **➡️ הבא**: [מעבדת סדנת AI](ai-workshop-lab.md)
 - **🚀 הפרק הבא**: [פרק 3: תצורה](../chapter-03-configuration/configuration.md)
 

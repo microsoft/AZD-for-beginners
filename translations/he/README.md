@@ -1,9 +1,9 @@
 # AZD למתחילים: מסע למידה מובנה
 
-![AZD-for-beginners](../../translated_images/he/azdbeginners.5527441dd9f74068.webp) 
+![AZD למתחילים](../../translated_images/he/azdbeginners.5527441dd9f74068.webp) 
 
-[![משקיפים ב-GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![מסועפים ב-GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![עוקבים ב-GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![מזלגות ב-GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
 [![כוכבים ב-GitHub](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Discord של Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
@@ -11,14 +11,14 @@
 
 ---
 
-### תרגומים אוטומטיים (תמיד מעודכנים)
+### תרגומים אוטומטיים (תמיד מעודכן)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[ערבית](../ar/README.md) | [בנגלית](../bn/README.md) | [בולגרית](../bg/README.md) | [בורמזית (מיאנמר)](../my/README.md) | [סינית (מפושטת)](../zh-CN/README.md) | [סינית (מסורתית, הונג קונג)](../zh-HK/README.md) | [סינית (מסורתית, מאקאו)](../zh-MO/README.md) | [סינית (מסורתית, טייוואן)](../zh-TW/README.md) | [קרואטית](../hr/README.md) | [צ'כית](../cs/README.md) | [דנית](../da/README.md) | [הולנדית](../nl/README.md) | [אסטונית](../et/README.md) | [פינית](../fi/README.md) | [צרפתית](../fr/README.md) | [גרמנית](../de/README.md) | [יוונית](../el/README.md) | [עברית](./README.md) | [הינדי](../hi/README.md) | [הונגרית](../hu/README.md) | [אינדונזית](../id/README.md) | [איטלקית](../it/README.md) | [יפנית](../ja/README.md) | [קאנדה](../kn/README.md) | [חמר](../km/README.md) | [קוריאנית](../ko/README.md) | [ליטאית](../lt/README.md) | [מלאית](../ms/README.md) | [מליאלאם](../ml/README.md) | [מרטהי](../mr/README.md) | [נפאלית](../ne/README.md) | [פידג'ין ניגרי](../pcm/README.md) | [נורווגית](../no/README.md) | [פרסית (פרסי)](../fa/README.md) | [פולנית](../pl/README.md) | [פורטוגזית (ברזיל)](../pt-BR/README.md) | [פורטוגזית (פורטוגל)](../pt-PT/README.md) | [פנג'אבית (גורמוכי)](../pa/README.md) | [רומנית](../ro/README.md) | [רוסית](../ru/README.md) | [סרבית (קירילית)](../sr/README.md) | [סלובקית](../sk/README.md) | [סלובנית](../sl/README.md) | [ספרדית](../es/README.md) | [סווהילי](../sw/README.md) | [שוודית](../sv/README.md) | [טגלוג (פיליפינית)](../tl/README.md) | [טמילית](../ta/README.md) | [טלוגו](../te/README.md) | [תאית](../th/README.md) | [טורקית](../tr/README.md) | [אוקראינית](../uk/README.md) | [אורדו](../ur/README.md) | [וייטנאמית](../vi/README.md)
+[ערבית](../ar/README.md) | [בנגלית](../bn/README.md) | [בולגרית](../bg/README.md) | [בורמזית (מיאנמר)](../my/README.md) | [סינית (מפושטת)](../zh-CN/README.md) | [סינית (מסורתית, הונג קונג)](../zh-HK/README.md) | [סינית (מסורתית, מקאו)](../zh-MO/README.md) | [סינית (מסורתית, טאיוואן)](../zh-TW/README.md) | [קרואטית](../hr/README.md) | [צ'כית](../cs/README.md) | [דנית](../da/README.md) | [הולנדית](../nl/README.md) | [אסטונית](../et/README.md) | [פינית](../fi/README.md) | [צרפתית](../fr/README.md) | [גרמנית](../de/README.md) | [יוונית](../el/README.md) | [עברית](./README.md) | [הינדי](../hi/README.md) | [הונגרית](../hu/README.md) | [אינדונזית](../id/README.md) | [איטלקית](../it/README.md) | [יפנית](../ja/README.md) | [קנאדה](../kn/README.md) | [חמרית](../km/README.md) | [קוריאנית](../ko/README.md) | [ליטאית](../lt/README.md) | [מלאית](../ms/README.md) | [מלאיאלאם](../ml/README.md) | [מראטהית](../mr/README.md) | [נפאלית](../ne/README.md) | [פידג'ין ניגרי](../pcm/README.md) | [נורווגית](../no/README.md) | [פרסית (פרסית)](../fa/README.md) | [פולנית](../pl/README.md) | [פורטוגזית (ברזיל)](../pt-BR/README.md) | [פורטוגזית (פורטוגל)](../pt-PT/README.md) | [פונג'אבי (גורמוקי)](../pa/README.md) | [רומנית](../ro/README.md) | [רוסית](../ru/README.md) | [סרבית (קירילית)](../sr/README.md) | [סלובקית](../sk/README.md) | [סלובנית](../sl/README.md) | [ספרדית](../es/README.md) | [סווהילית](../sw/README.md) | [שוודית](../sv/README.md) | [טגאלוג (פיליפינית)](../tl/README.md) | [טמילית](../ta/README.md) | [טלוגו](../te/README.md) | [תאית](../th/README.md) | [טורקית](../tr/README.md) | [אוקראינית](../uk/README.md) | [אורדו](../ur/README.md) | [וייטנאמית](../vi/README.md)
 
-> **מעדיפים לשכפל מקומית?**
+> **מעדיפים לשכפל למחשב המקומי?**
 >
-> מאגר זה כולל למעלה מ-50 תרגומים בשפות שונות שמגדילים משמעותית את גודל ההורדה. כדי לשכפל בלי תרגומים, השתמשו בבדיקת sparse checkout:
+> המאגר הזה כולל תרגומים ליותר מ-50 שפות, מה שמגדיל משמעותית את נפח ההורדה. כדי לשכפל בלי התרגומים, השתמשו ב-sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,33 +34,57 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> זה נותן לכם את כל מה שצריך להשלמת הקורס עם הורדה מהירה הרבה יותר.
+> כך תקבלו את כל מה שנחוץ להשלמת הקורס, בהורדה מהירה בהרבה.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 ## 🆕 מה חדש ב-azd היום
 
-> 📌 **עדכון GA ל-Foundry (2026-11-09):** חבילת **`microsoft.foundry` 1.0 זמינה לכלל המשתמשים**, הוכרזה ב-[5 בנובמבר 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). השתמש ב-**`azd >= 1.37.0`** והתקן עם `azd ext install microsoft.foundry`. עקוב אחרי [מדריך הסוכן המתארח](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) להתקנה, בדיקות מקומיות ופריסה. עדכון זה מבוסס על הנחיות שפורסמו, לא פריסה חיה ב-Azure; חבילת GA לא הופכת כל תכונה, תוסף או SDK לזמינים באופן רשמי.
+> **קו בסיס לאימות הדוגמאות (2026-12-10):** הגרסה היציבה העדכנית ביותר של הליבה היא
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> בגרסה זו שונתה החלפת משתני סביבה כך שתשמר מרכאות, לוכסנים הפוכים,
+> ושורות חדשות בפרמטרים של Bicep/ו-Terraform. יש להריץ מחדש צינורות קיימים
+> `azd pipeline config` ולבדוק את השינויים שנוצרו. התמיכה החדשה ב-
+> `azd infra generate` ספקי הרחבות נותרת **בתצוגה מקדימה**.
+> עיינו ב- [רישום אימות הדוגמאות](examples/VALIDATION.md) כדי לראות מה נבדק בפועל
+> ; סקירת גרסה אינה הוכחה לפריסה מוצלחת בענן.
 
-Azure Developer CLI תומך בהרבה סוגי אפליקציות, כולל אפליקציות ווב, APIs ו-agents AI, דרך מארחים, תבניות ותוספים נתמכים.
+### מה מלמדות בדיקות הדוגמאות מדצמבר על הלמידה שלכם
 
-הנה מה שזה אומר בשבילך:
+התחילו עם [ארבע דוגמאות היישומים המקומיות](examples/README.md)שכוללות
+ראיות אימות מתוארכות המבוססות על Azure. גם מלאי קמעונאי וקריאות הטמעה
+עברו בהצלחה, אך הפריסה הקמעונאית המלאה בכמה אזורים עדיין חסומה;
+המכולות שלה הן מצייני מקום, ולא יישום רב-סוכני פעיל.
 
-- **חבילת GA לפיתוח Foundry.** `microsoft.foundry` מתקין שבעה תוספים עיקריים, כולל סוכנים, פרויקטים ו-Agent Inspector. קוד הסוכן והגדרות הפריסה נשמרים יחד בתוך `azure.yaml`.
-- **בדוק מקומית, ואז פרוס את הקוד שלך.** השתמש ב-`azd ai agent init --deploy-mode code`, `azd provision`, ו-`azd ai agent run` לבדיקת בקשות ותשובות מקומיות. אז השתמש ב-`azd deploy` לבניית מרחוק ב-Foundry, ללא בניית קונטיינר מקומית.
-- **מדוד איכות בנפרד.** התקן את **`azure.ai.evaluations`** עבור `azd ai eval generate`, `init` ו-`run start`; הוא לא כלול בחבילה. שמור מערכי נתונים ונקודות בדיקה עם הקוד שלך. פרויקטים ישנים צריכים לעקוב אחרי [מדריך ההגרלה להערכה ואופטימיזציה](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **שימוש חוזר בתצורה ב-CI/CD.** לאחר `azd up` מוצלח, הגדר צינור עם `azd pipeline config`. התקן את החבילה על הרצה ושמר את הגדרות האימות והסביבה שנוצרו.
-- **הבסיס היומי חלק יותר.** עדכונים אחרונים הפכו את `azd init` לאידמפטנטי (בטוח להרצה חוזרת), הפכו את `azd auth login` לנקות אסימונים ישנים באופן אוטומטי, והוסיפו בקשת הגדרה ידידותית `azd tool` להרצה ראשונה.
-- **זרימת העבודה הבסיסית לא השתנתה.** בין אם אתם מפרסים אפליקציית todo, שירות מיקרו, או פתרון AI מרובה סוכנים, הפקודות זהות.
+תמונת dev-container המלאה של Bookworm [של](docs/chapter-01-foundation/dev-containers.md)
+נבנית. ברירת המחדל של post-create נתקלה בכשלי TLS מול PyPI הציבורי ברשת האימות;
+מראה מפורש שאומת באמצעות אישור השלים את ההגדרה. מבין עשרה
+מאגרי קוד חיצוניים מקובעים, 11 מתוך 20 בדיקות בניית רכיבים/הושלמו ותשע
+עדיין חסומות. תוצאות אלה אינן מאשרות פריסות Azure חיצוניות.
+היעזרו ב- [מדריך הלימוד](resources/study-guide.md) למסלול תרגול וב-
+[רישום האימות](examples/VALIDATION.md) כדי לראות ראיות ומגבלות מדויקות.
 
-> **הערה למשתמשי Aspire:** מיקרוסופט כעת קוראת למוצר פשוט **Aspire** (בעבר ".NET Aspire"). התמיכה ב-azd עבור Aspire לא השתנתה—רק השם עודכן.
+> 📌 **עדכון זמינות כללית של Foundry (2026-11-09):** החבילה **`microsoft.foundry` 1.0 זמינה כעת באופן כללי**, הוכרז ב- [5 בנובמבר 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). השתמשו ב- **`azd >= 1.37.0`** והתקינו אותה באמצעות `azd ext install microsoft.foundry`. היעזרו ב- [מדריך העבודה עם סוכן מתארח](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) להגדרה, לבדיקה מקומית ולפריסה. עדכון זה מבוסס על הנחיות שפורסמו, ולא על פריסת Azure פעילה; זמינותה הכללית של החבילה אינה הופכת כל תכונה אופציונלית, הרחבה או SDK לזמינים באופן כללי.
 
-אם השתמשתם ב-azd בעבר, התמיכה ב-AI היא הרחבה טבעית—לא כלי נפרד או מסלול מתקדם. אם אתם מתחילים, תלמדו זרימת עבודה אחת שעובדת עבור הכל.
+Azure Developer CLI תומך בסוגי יישומים רבים, כולל אפליקציות אינטרנט, ממשקי API וסוכני AI, באמצעות מארחים, תבניות והרחבות נתמכים.
+
+הנה המשמעות עבורכם:
+
+- **חבילה זמינה כללית לפיתוח עם Foundry.** `microsoft.foundry` מתקינה שבע הרחבות ליבה, כולל סוכנים, פרויקטים ו-Agent Inspector. קוד הסוכן והגדרות הפריסה נשארים יחד בתוך `azure.yaml`.
+- **בדקו מקומית, ואז פרסו את הקוד.** השתמשו ב- `azd ai agent init --deploy-mode code`, `azd provision`, ב- `azd ai agent run` כדי לבדוק בקשות ותגובות מקומיות. לאחר מכן השתמשו ב- `azd deploy` לבנייה מרוחקת ב-Foundry, ללא צורך בבניית מכולה מקומית.
+- **מדדו איכות בנפרד.** התקינו את **`azure.ai.evaluations`** עבור `azd ai eval generate`, `init`, ואת `run start`; היא אינה כלולה בחבילה. שמרו מערכי נתונים ומדדי הערכה שעברו בדיקה יחד עם הקוד. בפרויקטים ישנים, פעלו לפי [מדריך ההעברה של הערכה ואופטימיזציה](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **השתמשו מחדש בהגדרות בתהליכי CI/ו-CD.** לאחר הצלחה של `azd up`, הגדירו צינור באמצעות `azd pipeline config`. התקינו את החבילה בסוכן הריצה ושמרו את הגדרות האימות והסביבה שנוצרו.
+- **שיפורים בשימוש היומיומי.** גרסאות אחרונות הפכו את `azd init` לניתנת להרצה חוזרת בבטחה (()), פינו אוטומטית אסימונים שפג תוקפם והוסיפו `azd auth login` הנחיית הגדרה ידידותית `azd tool` בהפעלה הראשונה.
+- **תהליך העבודה המרכזי לא השתנה.** בין אם אתם פורסים אפליקציית משימות, מיקרו-שירות או פתרון AI רב-סוכני, הפקודות זהות.
+
+> **הערה למשתמשי Aspire:** Microsoft מכנה כעת את המוצר בפשטות **Aspire** (שנקרא בעבר ".NET Aspire"). התמיכה של azd ב-Aspire לא השתנתה — עודכן רק השם.
+
+אם כבר השתמשתם ב-azd, התמיכה ב-AI היא הרחבה טבעית — לא כלי נפרד או מסלול מתקדם. אם אתם מתחילים מאפס, תלמדו תהליך עבודה אחד שמתאים לכל דבר.
 
 ---
 
-## 🚀 מה זה Azure Developer CLI (azd)?
+## 🚀 מהו Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** הוא כלי שורת פקודה ידידותי למפתח שמפשט את פריסת האפליקציות ל-Azure. במקום ליצור ולחבר עשרות משאבי Azure ידנית, ניתן לפרוס אפליקציות שלמות באמצעות פקודה אחת.
+**Azure Developer CLI (azd)** הוא כלי שורת פקודה נוח למפתחים, שמקל על פריסת יישומים ל-Azure. במקום ליצור ולחבר ידנית עשרות משאבי Azure, אפשר לפרוס יישומים שלמים בפקודה אחת.
 
 ### הקסם של `azd up`
 
@@ -74,40 +98,40 @@ Azure Developer CLI תומך בהרבה סוגי אפליקציות, כולל א
 azd up
 ```
 
-התבנית מספקת את תצורת האפליקציה והתשתית. פריסה מוצלחת דורשת שירותים/דגמים נתמכים, מספיק מכסה ושהרשאות, קלטים נכונים ואימות האפליקציה שפורסה. `azd up` אינו מוודא שהתבנית בטוחה, עומדת בדרישות או מוכנה לייצור.
+התבנית מספקת את היישום ואת תצורת התשתית. פריסה מוצלחת עדיין דורשת שירותים נתמכים,/מודלים, מכסה והרשאות מספקות, קלטים נכונים ואימות של היישום שנפרס. `azd up` אינה הופכת תבנית באופן אוטומטי למאובטחת, תואמת לתקנות או מוכנה לייצור.
 
 ---
 
-## ❓ Azure Developer CLI מול Azure CLI: מה ההבדל?
+## ❓ Azure Developer CLI לעומת Azure CLI: מה ההבדל?
 
-זו השאלה הנפוצה ביותר שמתחילים שואלים. ההסבר הפשוט:
+זו השאלה הנפוצה ביותר שמתחילים שואלים. הנה התשובה הפשוטה:
 
 | תכונה | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **מטרה** | ניהול משאבי Azure בודדים | פריסת אפליקציות שלמות |
-| **גישה** | ממוקדת תשתית | ממוקדת אפליקציה |
+| **מטרה** | ניהול של משאבי Azure בודדים | פריסת יישומים שלמים |
+| **גישה** | התמקדות בתשתית | התמקדות ביישום |
 | **דוגמה** | `az webapp create --name myapp...` | `azd up` |
-| **עקומת למידה** | חייב לדעת שירותי Azure | מספיק להכיר את האפליקציה שלך |
-| **מתאים ל-** | DevOps, תשתית | מפתחים, ניסויים |
+| **עקומת למידה** | צריך להכיר שירותי Azure | צריך להכיר רק את האפליקציה שלכם |
+| **מתאים במיוחד ל-** | DevOps ותשתיות | מפתחים ואבות-טיפוס |
 
 ### אנלוגיה פשוטה
 
-- **Azure CLI** זה כמו שיש לך את כל הכלים לבניית בית - פטישים, מסורים, מסמרים. אתה יכול לבנות הכל, אבל צריך להבין בנייה.
-- **Azure Developer CLI** זה כמו לשכור קבלן - אתה מתאר מה אתה רוצה, והוא מטפל בבנייה.
+- **Azure CLI** דומה להצטיידות בכל הכלים לבניית בית — פטישים, מסורים ומסמרים. אפשר לבנות כל דבר, אבל צריך להכיר את מלאכת הבנייה.
+- **Azure Developer CLI** דומה לשכירת קבלן — מתארים מה רוצים, והוא דואג לבנייה.
 
 ### מתי להשתמש בכל אחד
 
-| תרחיש | השתמש בזה |
+| תרחיש | השתמשו בזה |
 |----------|----------|
-| "אני רוצה לפרוס את אפליקציית הווב שלי במהירות" | `azd up` |
-| "אני צריך ליצור רק חשבון אחסון" | `az storage account create` |
-| "אני בונה אפליקציית AI מלאה" | `azd init --template azure-search-openai-demo` |
-| "אני צריך לנפות באג במשאב Azure מסוים" | `az resource show` |
-| "אני רוצה לפרוס לסביבת הייצור שהגדרתי" | בדוק תצורה, גישה, עלות ושערים תפעוליים לפני `azd up --environment production` |
+| ״אני רוצה לפרוס את אפליקציית האינטרנט שלי במהירות״ | `azd up` |
+| ״אני צריך ליצור חשבון אחסון בלבד״ | `az storage account create` |
+| ״אני בונה יישום AI מלא״ | `azd init --template azure-search-openai-demo` |
+| ״אני צריך לאתר בעיה במשאב Azure מסוים״ | `az resource show` |
+| ״אני רוצה לפרוס לסביבת הייצור שהגדרתי״ | בדקו את התצורה, הגישה, העלויות ותנאי התפעול לפני `azd up --environment production` |
 
-### הם עובדים ביחד!
+### הם עובדים יחד!
 
-AZD ו-Azure CLI הם עם אימות ותצורה נפרדים. השתמש ב-`azd auth login` ל-AZD, ו-`az login` כשרצון משתמש בצורה מפורשת בפקודת Azure CLI. ניתן להשתמש בשניהם:
+ל-AZD ול-Azure CLI יש אימות ותצורה נפרדים. השתמשו ב- `azd auth login` עבור AZD, וב- `az login` כאשר hook או פקודת אבחון דורשים במפורש את Azure CLI. אפשר להשתמש בשניהם:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 מצא תבניות ב-Awesome AZD
+## 🌟 מצאו תבניות ב-Awesome AZD
 
-אל תתחיל מאפס! **Awesome AZD** היא אוסף קהילתי של תבניות מוכנות לפריסה:
+אל תתחילו מאפס! **Awesome AZD** הוא אוסף קהילתי של תבניות מוכנות לפריסה:
 
 | משאב | תיאור |
 |----------|-------------|
-| 🔗 [**גלריית Awesome AZD**](https://azure.github.io/awesome-azd/) | דפדף ב-200+ תבניות עם פריסה בלחיצה אחת |
-| 🔗 [**שלח תבנית**](https://github.com/Azure/awesome-azd/issues) | תרום תבנית משלך לקהילה |
-| 🔗 [**מאגר GitHub**](https://github.com/Azure/awesome-azd) | תן כוכב וחקור את הקוד |
+| 🔗 [**הגלריה של Awesome AZD**](https://azure.github.io/awesome-azd/) | עיינו ביותר מ-200 תבניות עם פריסה בלחיצה אחת |
+| 🔗 [**שליחת תבנית**](https://github.com/Azure/awesome-azd/issues) | תרמו לקהילה תבנית משלכם |
+| 🔗 [**מאגר GitHub**](https://github.com/Azure/awesome-azd) | תנו כוכב ועיינו בקוד המקור |
 
 ### תבניות AI פופולריות מ-Awesome AZD
 
-בחר תבנית אחת בתיקייה ריקה משלה; הפקודות למטה הן חלופות. `.` בסוף מאתחל את התיקייה.
+בחרו תבנית אחת והפעילו אותה בספרייה ריקה משלה; הפקודות שלהלן הן חלופות. התו `.` מאתחל את הספרייה.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 התחלה ב-3 שלבים
+## 🎯 מתחילים בשלושה שלבים
 
-לפני שאתה מתחיל, ודא שהמחשב שלך מוכן לתבנית שברצונך לפרוס:
+לפני שמתחילים, ודאו שהמחשב שלכם מוכן לתבנית שברצונכם לפרוס:
 
 **Windows:**
 ```powershell
@@ -159,9 +183,9 @@ azd init --template get-started-with-ai-agents .
 bash ./validate-setup.sh
 ```
 
-אם בדיקה נדרשת נכשלת, תקן זאת תחילה ואז המשך להתחלה המהירה.
+אם בדיקה נדרשת כלשהי נכשלת, תקנו זאת תחילה ואז המשיכו להתחלה המהירה.
 
-### שלב 1: התקן את AZD (שתי דקות)
+### שלב 1: התקנת AZD (2 דקות)
 
 **Windows:**
 ```powershell
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### שלב 2: אתחל זיהוי עבור AZD
+### שלב 2: אימות עבור AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,184 +212,197 @@ az login
 azd auth login
 ```
 
-אם אינך בטוח מה אתה צריך, עקוב אחרי כל תהליך ההתקנה ב-[Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
+אם אינכם בטוחים באיזו אפשרות לבחור, פעלו לפי תהליך ההגדרה המלא שב- [התקנה והגדרה](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### שלב 3: פרוס את האפליקציה הראשונה שלך
+### שלב 3: פריסת האפליקציה הראשונה שלך
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 זהו!** האפליקציה שלך עכשיו חיה ב-Azure.
+צפוי: HTTP 200 עם `"status": "healthy"`. הודעה על השלמת הפריסה
+לבדה אינה הוכחה שהאפליקציה פועלת. התבנית הישנה `todo-nodejs-mongo`
+הועברה לארכיון; למדריך המהיר הזה השתמשו בדוגמה המקומית המתוחזקת.
 
-### נקה אחריך (אל תשכח!)
+### ניקוי משאבים (אל תשכחו!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+הפעילו את הניקוי מתוך תיקיית הדוגמה שנבחרה, ובדקו את הסביבה המדויקת
+ואת קבוצת המשאבים לפני האישור. ודאו שהמשאבים הוסרו ב-Azure; שליחת בקשת
+מחיקה אינה מעידה שהמחיקה הושלמה. למשאבי Foundry שנעשה בהם שימוש חוזר ולפריסות ARM של קמעונאות
+נדרשת בדיקת ניקוי [משלהם](examples/README.md#cleanup).
+אל תכללו אישורים, מזהי חשבונות פרטיים/ומזהי משאבים, או ייצואי סביבה
+בקומיטים, בדיווחי בעיות או בבקשות משיכה.
 
 ---
 
-## 📚 איך להשתמש בקורס הזה
+## 📚 כיצד להשתמש בקורס הזה
 
-הקורס הזה תוכנן ללמידה הדרגתית - התחל איפה שנוח לך ועבוד למעלה:
+הקורס הזה מיועד ללמידה **הדרגתית** - התחילו במקום שנוח לכם והתקדמו בקצב שלכם:
 
-| הרמה שלך | התחל כאן |
+| הניסיון שלכם | התחילו כאן |
 |-----------------|------------|
-| **חדש לגמרי ל-Azure** | [פרק 1: יסודות](#-chapter-1-foundation--quick-start) |
-| **יודע Azure, חדש ל-AZD** | [פרק 1: יסודות](#-chapter-1-foundation--quick-start) |
-| **רוצה לפרוס אפליקציות AI** | [פרק 2: פיתוח AI-ראשון](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **רוצה תרגול מעשי** | [🎓 סדנה אינטראקטיבית](workshop/README.md) - 3-4 שעות הכוונה |
-| **צריך דפוסי ייצור** | [פרק 8: ייצור וארגוני](#-chapter-8-production--enterprise-patterns) |
+| **חדשים לגמרי ב-Azure** | [פרק 1: יסודות](#-chapter-1-foundation--quick-start) |
+| **מכירים את Azure, חדשים ב-AZD** | [פרק 1: יסודות](#-chapter-1-foundation--quick-start) |
+| **רוצים לפרוס אפליקציות AI** | [פרק 2: פיתוח שמתמקד ב-AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **רוצים להתנסות מעשית** | [🎓 סדנה אינטראקטיבית](workshop/README.md) - מעבדה מודרכת של 3–4 שעות |
+| **זקוקים לדפוסים לסביבת ייצור** | [פרק 8: ייצור וארגונים](#-chapter-8-production--enterprise-patterns) |
 
-### הגדרת מהירה
+### הגדרה מהירה
 
-1. **פוצל את המאגר הזה**: [![מסועפים ב-GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **שכפל אותו**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **קבל עזרה**: [קהילת Azure Discord](https://discord.com/invite/ByRwuEEgH4)
+1. **צרו Fork למאגר הזה**: [![Forks של GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **שכפלו אותו**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **קבלו עזרה**: [קהילת Azure ב-Discord](https://discord.com/invite/ByRwuEEgH4)
 
-> **מעדיפים לשכפל מקומית?**
+> **מעדיפים לשכפל למחשב המקומי?**
 
-> מאגר זה כולל למעלה מ-50 תרגומים לשפות שונות, מה שמגדיל משמעותית את גודל ההורדה. כדי לשכפל ללא תרגומים, השתמש ב-sparse checkout:
+> המאגר הזה כולל יותר מ-50 תרגומים לשפות שונות, דבר שמגדיל משמעותית את גודל ההורדה. כדי לשכפל בלי התרגומים, השתמשו ב-sparse checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> זה נותן לך את כל מה שאתה צריך כדי להשלים את הקורס עם הורדה הרבה יותר מהירה.
+> כך תקבלו את כל הדרוש להשלמת הקורס, בהורדה מהירה הרבה יותר.
 
 
 ## סקירת הקורס
 
-שלוט ב-Azure Developer CLI (azd) דרך פרקים מובנים שנועדו ללמידה הדרגתית. **מיקוד מיוחד בפריסת יישומי AI עם אינטגרציה של Microsoft Foundry.**
+שלטו ב-Azure Developer CLI (azd) באמצעות פרקים מובנים שנועדו ללמידה הדרגתית. **דגש מיוחד על פריסת אפליקציות AI עם שילוב Microsoft Foundry.**
 
 ### מדוע הקורס הזה חיוני למפתחים מודרניים
 
-מפתחים שמפרסמים עומסי עבודה של AI נזקקים בדרך כלל להכוונה ב:
+מפתחים הפורסים עומסי עבודה של AI זקוקים לרוב להדרכה בנושאים הבאים:
 - ארכיטקטורות AI מורכבות מרובות שירותים
-- שיטות עבודה מומלצות לפריסת AI בפרודקשן  
-- אינטגרציה וקונפיגורציה של שירותי Azure AI
-- אופטימיזציה של עלויות לעומסי עבודה של AI
-- פתרון בעיות ספציפיות לפריסת AI
+- שיטות מומלצות לפריסת AI בסביבת ייצור  
+- שילוב והגדרה של שירותי Azure AI
+- מיטוב עלויות של עומסי עבודה של AI
+- פתרון בעיות פריסה ייחודיות ל-AI
 
-### מטרות הלמידה
+### יעדי למידה
 
-בסיום הקורס המובנה הזה, תוכל:
-- **לשלוט ביסודות AZD**: מושגים מרכזיים, התקנה וקונפיגורציה
-- **לפרוס יישומי AI**: שימוש ב-AZD עם שירותי Microsoft Foundry
-- **להטמיע תשתית כקוד**: ניהול משאבי Azure באמצעות תבניות Bicep
-- **לפתור בעיות בפריסה**: לזהות ולתקן בעיות נפוצות
-- **לאופטימיזציה לפרודקשן**: אבטחה, סקיילינג, ניטור וניהול עלויות
+לאחר השלמת הקורס המובנה הזה, תוכלו:
+- **לשלוט ביסודות AZD**: מושגי יסוד, התקנה והגדרה
+- **לפרוס אפליקציות AI**: להשתמש ב-AZD עם שירותי Microsoft Foundry
+- **ליישם תשתית כקוד**: לנהל משאבי Azure באמצעות תבניות Bicep
+- **לפתור בעיות בפריסות**: לפתור בעיות נפוצות ולאתר תקלות
+- **למטב לסביבת ייצור**: אבטחה, התאמה להיקף, ניטור וניהול עלויות
 - **לבנות פתרונות מרובי סוכנים**: לפרוס ארכיטקטורות AI מורכבות
 
 ## לפני שמתחילים: חשבונות, גישה והנחות
 
-לפני שתתחיל בפרק 1, ודא שיש לך את הדברים הבאים. שלבי ההתקנה בהמשך המדריך מניחים שהבסיסים האלה כבר מטופלים.
+לפני שתתחילו בפרק 1, ודאו שהדברים הבאים מוכנים. שלבי ההתקנה בהמשך המדריך מניחים שהיסודות האלה כבר טופלו.
 
-- **מנוי ל-Azure**: ניתן להשתמש במנוי קיים מעבודה או מחשבון אישי, או ליצור [מנוי נסיון חינמי](https://aka.ms/azurefreetrial) כדי להתחיל.
-- **הרשאה ליצור משאבי Azure**: ברוב התרגילים יש צורך בגישה לפחות כ-**Contributor** במנוי או בקבוצת משאבים היעד. חלק מהפרקים מניחים גם שניתן ליצור קבוצות משאבים, זהויות מנוהלות והקצאות RBAC.
-- [**חשבון GitHub**](https://github.com): שימושי לפיצול המאגר, לעקוב אחרי שינויים אישיים, ולהשתמש ב-GitHub Codespaces לסדנה.
-- **דרישות מקדימות לכלי זמן ריצה**: חלק מהתבניות זקוקות לכלים מקומיים כמו Node.js, Python, Java או Docker. הפעל את בודק ההתקנה לפני ההתחלה כדי לגלות חוסרים מוקדם.
-- **היכרות בסיסית עם טרמינל**: אין צורך להיות מומחה, אבל עליך להרגיש נוח בהרצת פקודות כגון `git clone`, `azd auth login`, ו-`azd up`.
+- **מינוי Azure**: אפשר להשתמש במינוי קיים מהעבודה או בחשבון האישי שלכם, או ליצור [גרסת ניסיון בחינם](https://aka.ms/azurefreetrial) כדי להתחיל.
+- **הרשאה ליצור משאבי Azure**: ברוב התרגילים, נדרשת לפחות הרשאת **Contributor** במינוי היעד או בקבוצת המשאבים. בפרקים מסוימים עשויה להידרש גם הרשאה ליצור קבוצות משאבים, זהויות מנוהלות והקצאות RBAC.
+- [**חשבון GitHub**](https://github.com): הוא שימושי ליצירת Fork של המאגר, למעקב אחר השינויים שלכם ולשימוש ב-GitHub Codespaces בסדנה.
+- **דרישות מקדימות להפעלת התבניות**: תבניות מסוימות זקוקות לכלים מקומיים, כמו Node.js,‏ Python,‏ Java או Docker. הפעילו את כלי אימות ההגדרה לפני שתתחילו, כדי לזהות כלים חסרים מבעוד מועד.
+- **היכרות בסיסית עם מסוף הפקודות**: אין צורך להיות מומחים, אבל כדאי להרגיש בנוח להריץ פקודות כגון `git clone`, `azd auth login`, וגם `azd up`.
 
-> **עובדים במנוי ארגוני?**
-> אם הסביבה שלך ב-Azure מנוהלת על ידי מנהל, ודא מראש כי אתה יכול לפרוס משאבים במנוי או בקבוצת המשאבים שאתה מתכוון להשתמש בהם. אם לא, בקש מנוי סנדבוקס או גישת Contributor לפני שתתחיל.
+> **עבודה במינוי ארגוני?**
+> אם סביבת Azure שלכם מנוהלת בידי מנהל מערכת, ודאו מראש שאתם יכולים לפרוס משאבים במינוי או בקבוצת המשאבים שבהם אתם מתכננים להשתמש. אם לא, בקשו מינוי ארגז חול או הרשאת Contributor לפני שתתחילו.
 
-> **חדש ל-Azure?**
-> התחל עם מנוי הניסיון האישי שלך או מנוי בתשלום לפי שימוש ב-https://aka.ms/azurefreetrial כדי שתוכל להשלים את התרגילים מקצה לקצה בלי להמתין לאישורים ברמת ה-tenant.
+> **חדשים ב-Azure?**
+> התחילו עם גרסת הניסיון של Azure או עם מינוי בתשלום לפי שימוש בכתובת https://aka.ms/azurefreetrial כדי שתוכלו להשלים את התרגילים מתחילתם ועד סופם בלי להמתין לאישורים ברמת הדייר.
 
-## 🗺️ מפת הקורס: ניווט מהיר לפי פרק
+## 🗺️ מפת הקורס: ניווט מהיר לפי פרקים
 
-לכל פרק יש קובץ README ייעודי עם מטרות למידה, התחלות מהירות ותרגילים:
+לכל פרק יש README ייעודי עם יעדי למידה, התחלה מהירה ותרגילים:
 
-| פרק | נושא | שיעורים | משך | מורכבות |
+| פרק | נושא | שיעורים | משך | רמת מורכבות |
 |---------|-------|---------|----------|------------|
-| **[פרק 1: יסודות](docs/chapter-01-foundation/README.md)** | התחלה | [יסודות AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [התקנה](docs/chapter-01-foundation/installation.md) &#124; [הפרויקט הראשון](docs/chapter-01-foundation/first-project.md) | 30-45 דקות | ⭐ |
-| **[פרק 2: פיתוח AI](docs/chapter-02-ai-development/README.md)** | יישומי AI ראשוניים | [אינטגרציה עם Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [סוכני AI](docs/chapter-02-ai-development/agents.md) &#124; [פריסת מודלים](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [סדנה](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 שעות | ⭐⭐ |
-| **[פרק 3: קונפיגורציה](docs/chapter-03-configuration/README.md)** | אימות ואבטחה | [קונפיגורציה](docs/chapter-03-configuration/configuration.md) &#124; [אימות ואבטחה](docs/chapter-03-configuration/authsecurity.md) | 45-60 דקות | ⭐⭐ |
-| **[פרק 4: תשתית](docs/chapter-04-infrastructure/README.md)** | IaC ופריסה | [מדריך פריסה](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [אספקה](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 שעות | ⭐⭐⭐ |
-| **[פרק 5: מרובי סוכנים](docs/chapter-05-multi-agent/README.md)** | פתרונות סוכני AI | [תסריט קמעונאות](examples/retail-scenario.md) &#124; [דפוסי ריכוז](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 שעות | ⭐⭐⭐⭐ |
-| **[פרק 6: לפני פריסה](docs/chapter-06-pre-deployment/README.md)** | תכנון ואימות | [בדיקות מוקדמות](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [תכנון קיבולת](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [בחירת SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [תובנות אפליקציה](docs/chapter-06-pre-deployment/application-insights.md) | שעה | ⭐⭐ |
-| **[פרק 7: פתרון בעיות](docs/chapter-07-troubleshooting/README.md)** | דיבוג ותיקון | [בעיות נפוצות](docs/chapter-07-troubleshooting/common-issues.md) &#124; [דיבוג](docs/chapter-07-troubleshooting/debugging.md) &#124; [בעיות AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 שעות | ⭐⭐ |
-| **[פרק 8: פרודקשן](docs/chapter-08-production/README.md)** | דפוסי ארגון | [שיטות עבודה בפרודקשן](docs/chapter-08-production/production-ai-practices.md) | 2-3 שעות | ⭐⭐⭐⭐ |
-| **[🎓 סדנה](workshop/README.md)** | מעבדה מעשית | [הקדמה](workshop/docs/instructions/0-Introduction.md) &#124; [בחירה](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [אימות](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [פירוק](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [קונפיגורציה](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [התאמה אישית](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [פירוק](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [סיכום](workshop/docs/instructions/7-Wrap-up.md) | 3-4 שעות | ⭐⭐ |
+| **[פרק 1: יסודות](docs/chapter-01-foundation/README.md)** | תחילת העבודה | [יסודות AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [התקנה](docs/chapter-01-foundation/installation.md) &#124; [פרויקט ראשון](docs/chapter-01-foundation/first-project.md) | 30–45 דקות | ⭐ |
+| **[פרק 2: פיתוח AI](docs/chapter-02-ai-development/README.md)** | אפליקציות שמתמקדות ב-AI | [שילוב Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [סוכני AI](docs/chapter-02-ai-development/agents.md) &#124; [פריסת מודלים](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [סדנה](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 שעות | ⭐⭐ |
+| **[פרק 3: הגדרה](docs/chapter-03-configuration/README.md)** | אימות ואבטחה | [הגדרה](docs/chapter-03-configuration/configuration.md) &#124; [אימות ואבטחה](docs/chapter-03-configuration/authsecurity.md) | 45–60 דקות | ⭐⭐ |
+| **[פרק 4: תשתית](docs/chapter-04-infrastructure/README.md)** | IaC ופריסה | [מדריך פריסה](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [הקצאת משאבים](docs/chapter-04-infrastructure/provisioning.md) | 1–1.5 שעות | ⭐⭐⭐ |
+| **[פרק 5: ריבוי סוכנים](docs/chapter-05-multi-agent/README.md)** | פתרונות סוכני AI | [תרחיש קמעונאות](examples/retail-scenario.md) &#124; [דפוסי תיאום](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 שעות | ⭐⭐⭐⭐ |
+| **[פרק 6: הכנות לפריסה](docs/chapter-06-pre-deployment/README.md)** | תכנון ואימות | [בדיקות מקדימות](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [תכנון קיבולת](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [בחירת SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | שעה אחת | ⭐⭐ |
+| **[פרק 7: פתרון בעיות](docs/chapter-07-troubleshooting/README.md)** | איתור באגים ותיקון | [בעיות נפוצות](docs/chapter-07-troubleshooting/common-issues.md) &#124; [איתור באגים](docs/chapter-07-troubleshooting/debugging.md) &#124; [בעיות AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1.5 שעות | ⭐⭐ |
+| **[פרק 8: ייצור](docs/chapter-08-production/README.md)** | דפוסים ארגוניים | [שיטות עבודה בסביבת ייצור](docs/chapter-08-production/production-ai-practices.md) | 2–3 שעות | ⭐⭐⭐⭐ |
+| **[🎓 סדנה](workshop/README.md)** | מעבדה מעשית | [מבוא](workshop/docs/instructions/0-Introduction.md) &#124; [בחירה](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [אימות](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [פירוק](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [הגדרה](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [התאמה אישית](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [הסרת משאבים](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [סיכום](workshop/docs/instructions/7-Wrap-up.md) | 3–4 שעות | ⭐⭐ |
 
-**משך כולל:** כ-10-14 שעות | **התפתחות מיומנות:** מתחיל → מוכן לפרודקשן
+**משך הקורס הכולל:** ~10–14 שעות | **התקדמות במיומנויות:** מתחילים → מוכנים לסביבת ייצור
 
 ---
 
-## 📚 פרקי למידה
+## 📚 פרקי הלימוד
 
-*בחר את מסלול הלמידה בהתאם לרמת הניסיון והמטרות שלך*
+*בחרו מסלול למידה בהתאם לניסיון ולמטרות שלכם*
 
 ### 🚀 פרק 1: יסודות והתחלה מהירה
-**דרישות מוקדמות**: מנוי Azure, ידע בסיסי בשורת הפקודה  
-**משך:** 30-45 דקות  
-**מורכבות:** ⭐
+**דרישות מקדימות**: מינוי Azure והיכרות בסיסית עם שורת הפקודה  
+**משך**: 30–45 דקות  
+**רמת מורכבות**: ⭐
 
-#### מה תלמד
+#### מה תלמדו
 - הבנת יסודות Azure Developer CLI
-- התקנת AZD בפלטפורמה שלך
-- הפריסה הראשונית המוצלחת שלך
+- התקנת AZD בפלטפורמה שלכם
+- הפריסה המוצלחת הראשונה שלכם
 
 #### משאבי למידה
-- **🎯 התחלה כאן**: [מה זה Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 תאוריה**: [יסודות AZD](docs/chapter-01-foundation/azd-basics.md) - מושגים מרכזיים ומונחים
-- **⚙️ התקנה**: [הדרכה להתקנה](docs/chapter-01-foundation/installation.md) - מדריכים בהתאם לפלטפורמה
-- **🛠️ מעשי**: [הפרויקט הראשון שלך](docs/chapter-01-foundation/first-project.md) - הדרכה שלב אחר שלב
-- **📋 הפניה מהירה**: [גיליון פקודות](resources/cheat-sheet.md)
+- **🎯 התחילו כאן**: [מהו Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
+- **📖 תיאוריה**: [יסודות AZD](docs/chapter-01-foundation/azd-basics.md) - מושגי יסוד ומינוח
+- **⚙️ הגדרה**: [התקנה והגדרה](docs/chapter-01-foundation/installation.md) - מדריכים ייעודיים לפלטפורמה
+- **🛠️ התנסות מעשית**: [הפרויקט הראשון שלכם](docs/chapter-01-foundation/first-project.md) - מדריך שלב אחר שלב
+- **📋 מדריך עזר מהיר**: [דף עזר לפקודות](resources/cheat-sheet.md)
 
 #### תרגילים מעשיים
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 תוצאת הפרק**: לפרוס בהצלחה יישום ווב פשוט ל-Azure באמצעות AZD
+**💡 תוצאת הפרק**: פריסה מוצלחת של אפליקציית אינטרנט פשוטה ל-Azure באמצעות AZD
 
 **✅ אימות הצלחה:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 זמן משוער:** 30-45 דקות  
-**📈 רמת מיומנות לאחר:** מסוגל לפרוס יישומים בסיסיים באופן עצמאי
+**📊 השקעת זמן:** 30–45 דקות  
+**📈 רמת המיומנות לאחר מכן:** יכולת לפרוס אפליקציות בסיסיות באופן עצמאי
 
 ---
 
-### 🤖 פרק 2: פיתוח AI-ראשוני (מומלץ למפתחי AI)
-**דרישות מוקדמות**: סיום פרק 1  
-**משך:** 1-2 שעות  
-**מורכבות:** ⭐⭐
+### 🤖 פרק 2: פיתוח שמתמקד ב-AI (מומלץ למפתחי AI)
+**דרישות מקדימות**: השלמת פרק 1  
+**משך**: 1–2 שעות  
+**רמת מורכבות**: ⭐⭐
 
-#### מה תלמד
-- אינטגרציה עם Microsoft Foundry ו- AZD
-- פריסת יישומים מופעלים ב-AI
-- הבנת קונפיגורציות שירותי AI
+#### מה תלמדו
+- שילוב Microsoft Foundry עם AZD
+- פריסת אפליקציות מבוססות AI
+- הבנת הגדרות שירותי AI
 
 #### משאבי למידה
-- **🎯 התחלה כאן**: [אינטגרציה עם Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 סוכני AI**: [מדריך סוכני AI](docs/chapter-02-ai-development/agents.md) - פריסת סוכנים אינטיליגנטים עם AZD
-- **📖 דפוסים**: [פריסת מודלי AI](docs/chapter-02-ai-development/ai-model-deployment.md) - פריסה וניהול של מודלים
-- **🛠️ סדנה**: [מעבדת סדנת AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - הפוך את פתרונות ה-AI שלך למוכנים ב-AZD
-- **🎥 מדריך אינטראקטיבי**: [חומרי סדנה](workshop/README.md) - למידה דפדפן עם MkDocs * סביבה עם DevContainer
+- **🎯 התחילו כאן**: [שילוב Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 סוכני AI**: [מדריך לסוכני AI](docs/chapter-02-ai-development/agents.md) - פריסת סוכנים חכמים באמצעות AZD
+- **📖 דפוסים**: [פריסת מודלי AI](docs/chapter-02-ai-development/ai-model-deployment.md) - פריסה וניהול של מודלי AI
+- **🛠️ סדנה**: [מעבדת סדנת AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - הכנת פתרונות ה-AI שלכם לעבודה עם AZD
+- **🎥 מדריך אינטראקטיבי**: [חומרי הסדנה](workshop/README.md) - למידה בדפדפן באמצעות MkDocs * סביבת DevContainer
 - **📋 תבניות**: [תבניות Microsoft Foundry](#featured-microsoft-foundry-templates)
-- **📝 דוגמאות**: [דוגמאות לפריסת AZD](examples/README.md)
+- **📝 דוגמאות**: [דוגמאות לפריסה באמצעות AZD](examples/README.md)
 
 #### תרגילים מעשיים
 ```bash
@@ -378,7 +415,7 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 תוצאת הפרק**: לפרוס ולתכנן יישום צ׳אט מופעל ב-AI עם יכולות RAG
+**💡 תוצאת הפרק**: פריסה והגדרה של אפליקציית צ'אט מבוססת AI עם יכולות RAG
 
 **✅ אימות הצלחה:**
 ```bash
@@ -392,31 +429,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 זמן משוער:** 1-2 שעות  
-**📈 רמת מיומנות לאחר:** מסוגל לפרוס יישומי למידה ב-AI ולזהות דרישות נוספות לפרודקשן
-**💰 מודעות לעלות:** מבין עלויות פיתוח $80-150 לחודש, ועלויות פרודקשן $300-3500 לחודש
+**📊 השקעת זמן:** 1–2 שעות  
+**📈 רמת המיומנות לאחר מכן:** יכולת לפרוס אפליקציות למידה מבוססות AI ולזהות דרישות נוספות למוכנות לסביבת ייצור
+**💰 מודעות לעלויות:** הבנת $80-150/עלויות הפיתוח לחודש, $300-3500/עלויות הייצור לחודש
 
-#### 💰 שיקולי עלות לפריסות AI
+#### 💰 שיקולי עלות בפריסות AI
 
-**סביבת פיתוח (משוער $80-150 לחודש):**
-- מודלים של Microsoft Foundry (תשלום לפי שימוש): $0-50 לחודש (תלוי בשימוש במטבעות)
-- חיפוש AI (רמת בסיס): $75 לחודש
-- אפליקציות מכולה (צריכה): $0-20 לחודש
-- אחסון (סטנדרטי): $1-5 לחודש
+**סביבת פיתוח (משוער $80-150/לחודש):**
+- מודלים של Microsoft Foundry (תשלום לפי שימוש): $0-50/לחודש (בהתאם לשימוש באסימונים)
+- AI Search (רמת Basic): $75/לחודש
+- Container Apps (צריכה): $0-20/לחודש
+- אחסון (Standard): $1-5/לחודש
 
-**סביבת פרודקשן (משוער $300-3,500+/חודש):**
-- מודלים של Microsoft Foundry (PTU לביצועים עקביים): $3,000+/חודש או תשלום לפי שימוש עם נפח גבוה
-- חיפוש AI (רמת סטנדרט): $250 לחודש
-- אפליקציות מכולה (ייעודי): $50-100 לחודש
-- Application Insights: $5-50 לחודש
-- אחסון (פרימיום): $10-50 לחודש
+**סביבת ייצור (משוער $300-3,500+/לחודש):**
+- מודלים של Microsoft Foundry (PTU לביצועים עקביים): $3,000+/לחודש או תשלום לפי שימוש בהיקף גבוה
+- AI Search (רמת Standard): $250/לחודש
+- Container Apps (ייעודי): $50-100/לחודש
+- Application Insights: $5-50/לחודש
+- אחסון (Premium): $10-50/לחודש
 
-**💡 טיפים לאופטימיזציה של עלויות:**
-- בדוק מחירי אינפרנס למודל וזיכויים ספציפיים לחשבון; Azure OpenAI לא כולל הקצבת טוקנים חופשית אוניברסלית של 50,000 טוקנים לחודש
-- הרץ `azd down` למחיקת משאבים כשכבר לא נצרכים, לאחר בדיקת הסביבה שנבחרה
-- התחל בחיוב לפי צריכה, שדרג ל-PTU רק לפרודקשן
-- השתמש ב-`azd provision --preview` לבדוק את התשתית המתוכננת, לאחר מכן חשב את המחיר של המשאבים עם מחשבון מחירי Azure
-- אפשר סקיילינג אוטומטי: שלם רק על השימוש האמיתי
+**💡 טיפים למיטוב עלויות:**
+- בדקו את תמחור הסקת המודלים ואת הזיכויים הספציפיים לחשבון שלכם; Azure OpenAI אינו כולל מכסה חודשית אוניברסלית של 50,000 אסימונים בחינם
+- הפעילו `azd down` כדי למחוק משאבים כשאין בהם עוד צורך, לאחר בדיקת הסביבה שנבחרה
+- התחילו בחיוב לפי צריכה, ושדרגו ל-PTU רק עבור סביבת ייצור
+- השתמשו ב- `azd provision --preview` כדי לבדוק את התשתית המתוכננת, ואז תמחור המשאבים שיתקבלו באמצעות מחשבון התמחור של Azure
+- הפעילו התאמה אוטומטית להיקף: שלמו רק על השימוש בפועל
 
 **ניטור עלויות:**
 ```bash
@@ -429,68 +466,68 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ פרק 3: קונפיגורציה ואימות
-**דרישות מוקדמות**: סיום פרק 1  
-**משך:** 45-60 דקות  
-**מורכבות:** ⭐⭐
+### ⚙️ פרק 3: הגדרה ואימות
+**דרישות מקדימות**: השלמת פרק 1  
+**משך**: 45–60 דקות  
+**רמת מורכבות**: ⭐⭐
 
-#### מה תלמד
-- קונפיגורציה וניהול סביבה
-- שיטות אימות ואבטחה מומלצות
-- שמות ומשאב ארגון
+#### מה תלמדו
+- הגדרה וניהול של סביבות
+- שיטות עבודה מומלצות לאימות ולאבטחה
+- מתן שמות וארגון של משאבים
 
 #### משאבי למידה
-- **📖 קונפיגורציה**: [מדריך קונפיגורציה](docs/chapter-03-configuration/configuration.md) - הגדרת סביבה
+- **📖 הגדרה**: [מדריך הגדרה](docs/chapter-03-configuration/configuration.md) - הגדרת סביבה
 - **🔐 אבטחה**: [דפוסי אימות וזהות מנוהלת](docs/chapter-03-configuration/authsecurity.md) - דפוסי אימות
-- **📝 דוגמאות**: [דוגמת אפליקציית בסיס נתונים](examples/database-app/README.md) - דוגמאות AZD לבסיס נתונים
+- **📝 דוגמאות**: [דוגמה לאפליקציית מסד נתונים](examples/database-app/README.md) - דוגמאות למסדי נתונים ב-AZD
 
 #### תרגילים מעשיים
-- קונפיגורציה של סביבות מרובות (פיתוח, בדיקה, פרודקשן)
-- הקמת אימות זהות מנוהלת
-- יישום קונפיגורציות ספציפיות לסביבה
+- הגדרת סביבות מרובות (פיתוח, הכנה וייצור)
+- הגדרת אימות באמצעות זהות מנוהלת
+- יישום הגדרות ייחודיות לסביבה
 
-**💡 תוצאת הפרק**: ניהול סביבות מרובות עם אימות ואבטחה נכונים
+**💡 תוצאת הפרק**: ניהול סביבות מרובות עם אימות ואבטחה מתאימים
 
 ---
 
 ### 🏗️ פרק 4: תשתית כקוד ופריסה
-**דרישות מוקדמות**: סיום פרקים 1-3  
-**משך:** 1-1.5 שעות  
-**מורכבות:** ⭐⭐⭐
+**דרישות קדם**: השלמת פרקים 1–3  
+**משך**: 1–1.5 שעות  
+**רמת מורכבות**: ⭐⭐⭐
 
-#### מה תלמד
+#### מה תלמדו
 - דפוסי פריסה מתקדמים
-- תשתית כקוד עם Bicep
-- אסטרטגיות לאספקת משאבים
+- תשתית כקוד באמצעות Bicep
+- אסטרטגיות להקצאת משאבים
 
 #### משאבי למידה
-- **📖 פריסה**: [מדריך פריסה](docs/chapter-04-infrastructure/deployment-guide.md) - זרימות עבודה מלאות
-- **🏗️ אספקה**: [ניהול משאבי Azure](docs/chapter-04-infrastructure/provisioning.md) - ניהול משאבים ב-Azure
-- **📝 דוגמאות**: [דוגמת אפליקציית מכולה](../../examples/container-app) - פריסות מוכלות
+- **📖 פריסה**: [מדריך פריסה](docs/chapter-04-infrastructure/deployment-guide.md) - תהליכי עבודה מלאים
+- **🏗הקצאה**: [הקצאת משאבים](docs/chapter-04-infrastructure/provisioning.md) - ניהול משאבי Azure
+- **📝 דוגמאות**: [דוגמה לאפליקציית Container App](../../examples/container-app) - פריסות מבוססות קונטיינרים
 
 #### תרגילים מעשיים
 - יצירת תבניות Bicep מותאמות אישית
-- פריסת יישומים רב-שירותיים
-- יישום אסטרטגיות פריסה כחול-ירוק
+- פריסת יישומים מרובי שירותים
+- יישום אסטרטגיות פריסה כחולה-ירוקה
 
-**💡 תוצאת הפרק**: לפרוס יישומים מורכבים רב-שירותיים באמצעות תבניות תשתית מותאמות אישית
+**💡 תוצאת הפרק**: פריסת יישומים מורכבים מרובי שירותים באמצעות תבניות תשתית מותאמות אישית
 
 ---
 
-### 🎯 פרק 5: פתרונות AI מרובי סוכנים (מתקדמים)
-**דרישות מוקדמות**: סיום פרקים 1-2  
-**משך:** 2-3 שעות  
-**מורכבות:** ⭐⭐⭐⭐
+### 🎯 פרק 5: פתרונות AI מרובי סוכנים (מתקדם)
+**דרישות קדם**: השלמת פרקים 1–2  
+**משך**: 2–3 שעות  
+**רמת מורכבות**: ⭐⭐⭐⭐
 
-#### מה תלמד
-- דפוסי ארכיטקטורה של סוכנים מרובים
-- תזמור ותיאום סוכנים
-- פריסות AI מוכנות לפרודקשן
+#### מה תלמדו
+- דפוסי ארכיטקטורה מרובת סוכנים
+- תזמור ותיאום של סוכנים
+- פריסות AI מוכנות לייצור
 
 #### משאבי למידה
-- **🤖 עיצוב מובלט**: [פתרון רב-סוכני קמעונאי](examples/retail-scenario.md) - תכנון ארכיטקטורה, לא יישום מלא
-- **🛠️ תבניות ARM**: [חבילת תבניות ARM](../../examples/retail-multiagent-arm-template) - תשתית; עיין בתנאים מוקדמים וברכיבי היישום החסרים
-- **📖 ארכיטקטורה**: [תבניות תיאום רב-סוכני](docs/chapter-06-pre-deployment/coordination-patterns.md) - תבניות
+- **🤖 תכנון נבחר**: [פתרון קמעונאי מרובה סוכנים](examples/retail-scenario.md) - תוכנית ארכיטקטורה, לא יישום מלא
+- **🛠תבניות ARM**: [חבילת תבניות ARM](../../examples/retail-multiagent-arm-template) - שלד תשתית; יש לבדוק את דרישות הקדם ואת רכיבי היישום החסרים
+- **📖 ארכיטקטורה**: [דפוסים לתיאום בין סוכנים מרובים](docs/chapter-06-pre-deployment/coordination-patterns.md) - דפוסים
 
 #### תרגילים מעשיים
 ```bash
@@ -502,18 +539,18 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 תוצאת הפרק**: להבין עיצוב רב-סוכני ולזהות את העבודה של יישום, אימות ותפעול הנדרשות מעבר לתשתית מבנית
+**💡 תוצאת הפרק**: הבנת תכנון של מערכות מרובות סוכנים וזיהוי עבודת היישום, האימות והתפעול הנדרשת מעבר לשלד תשתית
 
 ---
 
 ### 🔍 פרק 6: אימות ותכנון לפני פריסה
-**תנאים מוקדמים**: סיום פרק 4  
+**דרישות קדם**: השלמת פרק 4  
 **משך**: שעה אחת  
-**מורכבות**: ⭐⭐
+**רמת מורכבות**: ⭐⭐
 
 #### מה תלמדו
 - תכנון קיבולת ואימות משאבים
-- אסטרטגיות בחירת SKU
+- אסטרטגיות לבחירת SKU
 - בדיקות מקדימות ואוטומציה
 
 #### משאבי למידה
@@ -522,92 +559,92 @@ az deployment group show --resource-group <rg-name> --name <deployment-name>
 - **✅ אימות**: [בדיקות מקדימות](docs/chapter-06-pre-deployment/preflight-checks.md) - סקריפטים אוטומטיים
 
 #### תרגילים מעשיים
-- הפעלת סקריפטי אימות קיבולת
-- אופטימיזציה של בחירות SKU לחיסכון בעלויות
-- יישום בדיקות מקדימות אוטומטיות לפני פריסה
+- הרצת סקריפטים לאימות קיבולת
+- מיטוב בחירת SKU כדי לחסוך בעלויות
+- יישום בדיקות אוטומטיות לפני פריסה
 
-**💡 תוצאת הפרק**: לאמת ולאופטם פריסות לפני ביצוע
+**💡 תוצאת הפרק**: אימות ומיטוב של פריסות לפני ביצוען
 
 ---
 
-### 🚨 פרק 7: פתרון בעיות ודיבוג
-**תנאים מוקדמים**: סיום כל פרק פריסה  
-**משך**: שעה עד שעה וחצי  
-**מורכבות**: ⭐⭐
+### 🚨 פרק 7: פתרון בעיות וניפוי שגיאות
+**דרישות קדם**: השלמת פרק פריסה כלשהו  
+**משך**: 1–1.5 שעות  
+**רמת מורכבות**: ⭐⭐
 
 #### מה תלמדו
-- שיטות דיבוג שיטתיות
+- גישות שיטתיות לניפוי שגיאות
 - בעיות נפוצות ופתרונות
-- פתרון בעיות ספציפי לבינה מלאכותית
+- פתרון בעיות ייחודיות ל-AI
 
 #### משאבי למידה
 - **🔧 בעיות נפוצות**: [בעיות נפוצות](docs/chapter-07-troubleshooting/common-issues.md) - שאלות נפוצות ופתרונות
-- **🕵️ דיבוג**: [מדריך לדיבוג](docs/chapter-07-troubleshooting/debugging.md) - אסטרטגיות שלב אחר שלב
-- **🤖 בעיות AI**: [פתרון בעיות AI ספציפיות](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - בעיות שירותי AI
+- **🕵ניפוי שגיאות**: [מדריך לניפוי שגיאות](docs/chapter-07-troubleshooting/debugging.md) - שיטות עבודה שלב אחר שלב
+- **🤖 בעיות AI**: [פתרון בעיות ייחודיות ל-AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - בעיות בשירותי AI
 
 #### תרגילים מעשיים
 - אבחון כשלים בפריסה
 - פתרון בעיות אימות
-- דיבוג קישוריות לשירות AI
+- ניפוי שגיאות בקישוריות לשירותי AI
 
-**💡 תוצאת הפרק**: לאבחן ולפתור בעיות פריסה נפוצות באופן עצמאי
+**💡 תוצאת הפרק**: אבחון ופתרון עצמאי של בעיות פריסה נפוצות
 
 ---
 
-### 🏢 פרק 8: תבניות ייצור וארגוניות
-**תנאים מוקדמים**: סיום פרקים 1-4  
-**משך**: 2-3 שעות  
-**מורכבות**: ⭐⭐⭐⭐
+### 🏢 פרק 8: דפוסי ייצור וארגונים
+**דרישות קדם**: השלמת פרקים 1–4  
+**משך**: 2–3 שעות  
+**רמת מורכבות**: ⭐⭐⭐⭐
 
 #### מה תלמדו
-- אסטרטגיות פריסת ייצור
-- תבניות אבטחה ארגוניות
-- ניטור ואופטימיזציה של עלויות
+- אסטרטגיות פריסה לייצור
+- דפוסי אבטחה לארגונים
+- ניטור ומיטוב עלויות
 
 #### משאבי למידה
-- **🏭 ייצור**: [פרקטיקות AI מיטביות בייצור](docs/chapter-08-production/production-ai-practices.md) - תבניות ארגוניות
-- **📝 דוגמאות**: [דוגמת מיקרו-שירותים](../../examples/microservices) - ארכיטקטורות מורכבות
-- **📊 ניטור**: [אינטגרציית Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - ניטור
+- **🏭 ייצור**: [שיטות עבודה מומלצות ל-AI בייצור](docs/chapter-08-production/production-ai-practices.md) - דפוסים ארגוניים
+- **📝 דוגמאות**: [דוגמה לארכיטקטורת Microservices](../../examples/microservices) - ארכיטקטורות מורכבות
+- **📊 ניטור**: [שילוב Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - ניטור
 
 #### תרגילים מעשיים
-- יישום תבניות אבטחה ארגוניות
-- הקמת ניטור מקיף
-- פריסה לייצור עם ממשל תקין
+- יישום דפוסי אבטחה ארגוניים
+- הגדרת ניטור מקיף
+- פריסה לייצור עם ממשל מתאים
 
-**💡 תוצאת הפרק**: לפרוס יישומים מוכנים לארגון עם יכולות ייצור מלאות
+**💡 תוצאת הפרק**: פריסת יישומים מוכנים לארגונים עם יכולות ייצור מלאות
 
 ---
 
-## 🎓 סקירת סדנה: חוויית למידה מעשית
+## 🎓 סקירת הסדנה: חוויית למידה מעשית
 
-> **⚠️ מצב הסדנה: פיתוח פעיל**  
-> חומרי הסדנה נמצאים כעת בפיתוח ושיפור. המודולים הראשיים פעילים, אך חלק מהחלקים המתקדמים אינם שלמים. אנו עובדים באופן פעיל להשלמת כל התוכן. [מעקב התקדמות →](workshop/README.md)
+> **⚠סטטוס הסדנה: בפיתוח פעיל**  
+> חומרי הסדנה נמצאים כעת בפיתוח ובשיפור. מודולי הליבה פועלים, אך חלק מהפרקים המתקדמים עדיין אינם שלמים. אנו פועלים באופן פעיל להשלמת כל התוכן. [מעקב אחר ההתקדמות ←](workshop/README.md)
 
 ### חומרי סדנה אינטראקטיביים
-**למידה מקיפה מעשית עם כלים מבוססי דפדפן ותרגילים מודרכים**
+**למידה מעשית מקיפה באמצעות כלים בדפדפן ותרגילים מודרכים**
 
-חומרי הסדנה שלנו מספקים חוויית למידה מובנית ואינטראקטיבית שמ ergänzt את תוכנית הלימודים מבוססת הפרקים למעלה. הסדנה מיועדת ללמידה בקצב עצמאי וגם למפגשים בהנחיית מדריך.
+חומרי הסדנה שלנו מספקים חוויית למידה מובנית ואינטראקטיבית המשלימה את תוכנית הלימודים של הפרקים שלמעלה. הסדנה מיועדת ללמידה בקצב אישי וגם למפגשים בהנחיית מדריך.
 
-#### 🛠️ תכונות הסדנה
-- **ממשק מבוסס דפדפן**: סדנה שלמה מבוססת MkDocs עם חיפוש, העתקה ותכונות נושא
-- **אינטגרציית GitHub Codespaces**: הקמת סביבת פיתוח בלחיצה אחת
-- **נתיב למידה מובנה**: 8 מודולים של תרגילים מודרכים (3-4 שעות סה"כ)
-- **מתודולוגיה מתקדמת**: מבוא → בחירה → אימות → פירוק → תצורה → התאמה אישית → פירוק → סיכום
-- **סביבת DevContainer אינטראקטיבית**: כלים ותלויות מוגדרים מראש
+#### תכונות הסדנה
+- **ממשק מבוסס דפדפן**: סדנה מלאה המבוססת על MkDocs וכוללת חיפוש, העתקה וערכות נושא
+- **שילוב עם GitHub Codespaces**: הגדרת סביבת פיתוח בלחיצה אחת
+- **מסלול למידה מובנה**: תרגילים מודרכים ב-8 מודולים (3–4 שעות בסך הכול)
+- **מתודולוגיה הדרגתית**: מבוא → בחירה → אימות → פירוק → הגדרה → התאמה אישית → הסרה → סיכום
+- **סביבת DevContainer אינטראקטיבית**: כלים ותלויות שהוגדרו מראש
 
 #### 📚 מבנה מודולי הסדנה
-הסדנה עוקבת אחר **מתודולוגיה פרוגרסיבית עם 8 מודולים** שלוקחת אתכם מגילוי ועד התמחות בפריסה:
+הסדנה פועלת לפי **מתודולוגיה הדרגתית בת 8 מודולים** שמובילה אתכם משלב הגילוי ועד לשליטה בפריסה:
 
 | מודול | נושא | מה תעשו | משך |
 |--------|-------|----------------|----------|
-| **0. מבוא** | סקירת הסדנה | הבנת מטרות הלמידה, תנאים מוקדמים ומבנה הסדנה | 15 דקות |
-| **1. בחירה** | גילוי תבניות | חקור תבניות AZD ובחר את תבנית ה-AI המתאימה לתרחיש שלך | 20 דקות |
-| **2. אימות** | פריסה ואימות | פרוס את התבנית עם `azd up` ואמת את פעולת התשתית | 30 דקות |
-| **3. פירוק** | הבנת המבנה | השתמש ב-GitHub Copilot כדי לחקור ארכיטקטורת התבנית, קבצי Bicep וארגון הקוד | 30 דקות |
-| **4. תצורה** | עומק azure.yaml | שולט בתצורת `azure.yaml`, hooks במחזור חיים ומשתני סביבה | 30 דקות |
-| **5. התאמה אישית** | הפוך אותו לשלך | אפשר חיפוש AI, מעקב, הערכה והתאם לתרחיש שלך | 45 דקות |
-| **6. פירוק** | ניקוי | הורד משאבים בבטחה עם `azd down --purge` | 15 דקות |
-| **7. סיכום** | צעדים הבאים | סקור הישגים, מושגים מפתח והמשך מסע הלמידה שלך | 15 דקות |
+| **0. מבוא** | סקירת הסדנה | הבנת יעדי הלמידה, דרישות הקדם ומבנה הסדנה | 15 דקות |
+| **1. בחירה** | גילוי תבניות | בחינת תבניות AZD ובחירת תבנית ה-AI המתאימה לתרחיש שלכם | 20 דקות |
+| **2. אימות** | פריסה ואימות | פריסת התבנית באמצעות `azd up` ואימות שהתשתית פועלת | 30 דקות |
+| **3. פירוק** | הבנת המבנה | שימוש ב-GitHub Copilot כדי לבחון את ארכיטקטורת התבנית, קובצי Bicep וארגון הקוד | 30 דקות |
+| **4. הגדרה** | צלילה לעומק של azure.yaml | שליטה ב- `azure.yaml` בהגדרות, ב-hooks של מחזור החיים ובמשתני סביבה | 30 דקות |
+| **5. התאמה אישית** | התאימו אותה לצרכים שלכם | הפעלת חיפוש AI, מעקב והערכה, והתאמה לתרחיש שלכם | 45 דקות |
+| **6. הסרה** | ניקוי | ביטול הקצאת משאבים בטוח באמצעות `azd down --purge` | 15 דקות |
+| **7. סיכום** | השלבים הבאים | סקירת ההישגים והמושגים המרכזיים והמשך מסע הלמידה | 15 דקות |
 
 **מהלך הסדנה:**
 ```
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 התחלת הסדנה
+#### 🚀 תחילת העבודה עם הסדנה
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -630,157 +667,164 @@ cd azd-for-beginners/workshop
 ```
 
 #### 🎯 תוצאות הלמידה בסדנה
-עם סיום הסדנה, המשתתפים:
-- **יפרסו יישומי AI לייצור**: ישתמשו ב-AZD עם שירותי Microsoft Foundry
-- **ישלטו בארכיטקטורות רב-סוכניות**: יישום פתרונות סוכנים AI מתואמים
-- **יבצעו פרקטיקות אבטחה מיטביות**: הגדרת אימות ושליטה בגישה
-- **יאפטמו להיקף**: עיצוב פריסות חסכוניות וביצועיות
-- **יפתרו בעיות פריסה**: פתרון בעיות נפוצות באופן עצמאי
+בסיום הסדנה, המשתתפים יוכלו:
+- **לפרוס יישומי AI לייצור**: להשתמש ב-AZD עם שירותי Microsoft Foundry
+- **לשלוט בארכיטקטורות מרובות סוכנים**: ליישם פתרונות AI מתואמים המבוססים על סוכנים
+- **ליישם שיטות עבודה מומלצות לאבטחה**: להגדיר אימות ובקרת גישה
+- **למטב לצורך הרחבה**: לתכנן פריסות חסכוניות ובעלות ביצועים גבוהים
+- **לפתור בעיות בפריסות**: לפתור בעיות נפוצות באופן עצמאי
 
 #### 📖 משאבי הסדנה
-- **🎥 מדריך אינטראקטיבי**: [חומרי הסדנה](workshop/README.md) - סביבה ללמידה מבוססת דפדפן
-- **📋 הוראות מודול אחר מודול**:
-  - [0. מבוא](workshop/docs/instructions/0-Introduction.md) - סקירת הסדנה ומטרותיה
-  - [1. בחירה](workshop/docs/instructions/1-Select-AI-Template.md) - מצא ובחר תבניות AI
-  - [2. אימות](workshop/docs/instructions/2-Validate-AI-Template.md) - פרוס ואמת תבניות
-  - [3. פירוק](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - חקור ארכיטקטורת תבנית
-  - [4. תצורה](workshop/docs/instructions/4-Configure-AI-Template.md) - שלוט ב-azure.yaml
-  - [5. התאמה אישית](workshop/docs/instructions/5-Customize-AI-Template.md) - התאמה לתרחיש שלך
-  - [6. פירוק](workshop/docs/instructions/6-Teardown-Infrastructure.md) - ניקוי משאבים
-  - [7. סיכום](workshop/docs/instructions/7-Wrap-up.md) - סקירה וצעדים הבאים
-- **🛠️ מעבדת סדנת AI**: [מעבדת AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - תרגילים ממוקדי AI
-- **💡 התחלה מהירה**: [מדריך הקמת סדנה](workshop/README.md#browser-based-guide) - קונפיגורציית סביבה
+- **🎥 מדריך אינטראקטיבי**: [חומרי הסדנה](workshop/README.md) - סביבת למידה מבוססת דפדפן
+- **📋 הנחיות לפי מודולים**:
+  - [0. מבוא](workshop/docs/instructions/0-Introduction.md) - סקירת הסדנה ויעדיה
+  - [1. בחירה](workshop/docs/instructions/1-Select-AI-Template.md) - איתור ובחירת תבניות AI
+  - [2. אימות](workshop/docs/instructions/2-Validate-AI-Template.md) - פריסת תבניות ואימותן
+  - [3. פירוק](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - בחינת ארכיטקטורת התבנית
+  - [4. הגדרה](workshop/docs/instructions/4-Configure-AI-Template.md) - שליטה ב-azure.yaml
+  - [5. התאמה אישית](workshop/docs/instructions/5-Customize-AI-Template.md) - התאמה לתרחיש שלכם
+  - [6. הסרה](workshop/docs/instructions/6-Teardown-Infrastructure.md) - ניקוי המשאבים
+  - [7. סיכום](workshop/docs/instructions/7-Wrap-up.md) - סקירה והשלבים הבאים
+- **🛠מעבדת סדנת AI**: [מעבדת סדנת AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - תרגילים המתמקדים ב-AI
+- **💡 התחלה מהירה**: [מדריך להגדרת הסדנה](workshop/README.md#browser-based-guide) - הגדרת סביבה
 
-**מתאים ל**: הדרכות ארגוניות, קורסים אקדמיים, למידה בקצב עצמי וקמפי בוטקאראמפ למפתחים.
+**מתאים במיוחד ל**: הכשרה ארגונית, קורסים באוניברסיטה, למידה בקצב אישי ומחנות הכשרה למפתחים.
 
 ---
 
-## 📖 העמקה: יכולות AZD
+## 📖 צלילה לעומק: היכולות של AZD
 
-מעבר ליסודות, AZD מספק תכונות חזקה לפריסות ייצור:
+מעבר ליסודות, AZD מספק יכולות רבות עוצמה לפריסות ייצור:
 
-- **פריסות מבוססות תבניות** - השתמש בתבניות מוכנות מראש לדפוסי יישום נפוצים
-- **תשתית כסקריפט** - נהל משאבי Azure באמצעות Bicep או Terraform  
-- **זרימות עבודה משולבות** - אספקה, פריסה וניטור חלק של יישומים
-- **מפותח ידידותי** - מותאם לפרודוקטיביות וחוויית מפתח
+- **פריסות מבוססות תבניות** - שימוש בתבניות מוכנות מראש לדפוסי יישומים נפוצים
+- **תשתית כקוד** - ניהול משאבי Azure באמצעות Bicep או Terraform  
+- **תהליכי עבודה משולבים** - הקצאה, פריסה וניטור של יישומים בצורה חלקה
+- **ידידותי למפתחים** - מותאם להגברת הפרודוקטיביות ולשיפור חוויית המפתחים
 
-### **AZD + Microsoft Foundry: מושלם לפריסות AI**
+### **AZD ו-Microsoft Foundry: שילוב מושלם לפריסות AI**
 
-**למה AZD לפתרונות AI?** AZD מטפל באתגרים המרכזיים שמפתחים AI מתמודדים איתם:
+**למה לבחור ב-AZD לפתרונות AI?** AZD נותן מענה לאתגרים המרכזיים שמפתחים בתחום ה-AI מתמודדים איתם:
 
-- **תבניות מוכנות ל-AI** - תבניות מוגדרות מראש למודלים Microsoft Foundry, שירותי Azure AI ועומסי עבודה ML
-- **פריסות AI מאובטחות** - תבניות אבטחה מובנות לשירותי AI, מפתחות API וקצוות מודל  
-- **תבניות AI לייצור** - הפרקטיקות המיטביות לפריסות יישומי AI מדרגיות וחסכוניות
-- **זרימות עבודה מקצה לקצה ל-AI** - מפיתוח מודל ועד פריסה לייצור עם ניטור מתאים
-- **אופטימיזציה של עלויות** - הקצאת משאבים חכמה ואסטרטגיות סקיילינג לעומסי עבודה AI
-- **אינטגרציית Microsoft Foundry** - חיבור חלק עם קטלוג וממשקי Microsoft Foundry
+- **תבניות מוכנות ל-AI** - תבניות מוגדרות מראש עבור Microsoft Foundry Models, שירותי Azure AI ועומסי עבודה של ML
+- **פריסות AI מאובטחות** - דפוסי אבטחה מובנים לשירותי AI, למפתחות API ולנקודות קצה של מודלים  
+- **דפוסי AI לייצור** - שיטות עבודה מומלצות לפריסת יישומי AI ניתנים להרחבה וחסכוניים
+- **תהליכי עבודה מקצה לקצה של AI** - מפיתוח מודלים ועד לפריסה לייצור, עם ניטור מתאים
+- **מיטוב עלויות** - הקצאה חכמה של משאבים ואסטרטגיות הרחבה לעומסי עבודה של AI
+- **שילוב עם Microsoft Foundry** - חיבור חלק לקטלוג המודלים ולנקודות הקצה של Microsoft Foundry
 
 ---
 
 ## 🎯 ספריית תבניות ודוגמאות
 
-### מובלט: תבניות Microsoft Foundry
-**התחילו כאן אם אתם מפעילים יישומי AI!**
+### נבחר: תבניות Microsoft Foundry
+**התחילו כאן אם אתם פורסים יישומי AI!**
 
-> **הערה:** תבניות אלו מדגימות דפוסי AI שונים. חלקן דוגמאות Azure חיצוניות, אחרות מימושים מקומיים.
+> **הערה:** תבניות אלו מדגימות דפוסי AI שונים. חלקן דוגמאות Azure חיצוניות, ואחרות הן מימושים מקומיים.
 
-| תבנית | פרק | מורכבות | שירותים | סוג |
+| תבנית | פרק | רמת מורכבות | שירותים | סוג |
 |----------|---------|------------|----------|------|
-| [**התחלה עם צ׳אט AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | פרק 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | חיצוני |
-| [**התחלה עם סוכני AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | פרק 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| חיצוני |
-| [**דמו Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | פרק 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (ברירת מחדל) + Storage | חיצוני |
-| [**התחלה מהירה באפליקציית צ׳אט OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | פרק 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | חיצוני |
+| [**תחילת העבודה עם צ'אט AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | פרק 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | חיצוני |
+| [**תחילת העבודה עם סוכני AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | פרק 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| חיצוני |
+| [**הדגמת Azure Search ו-OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | פרק 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (ברירת מחדל) + אחסון | חיצוני |
+| [**התחלה מהירה של אפליקציית צ'אט OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | פרק 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | חיצוני |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | פרק 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | חיצוני |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | פרק 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | חיצוני |
-| [**פתרון רב-סוכני קמעונאי**](examples/retail-scenario.md) | פרק 5 | ⭐⭐⭐⭐ | מבנה ארכיטקטוני מוצע ותשתית מבנית; נדרש יישום אפליקציה | **שירטוט מקומי** |
+| [**פתרון קמעונאי מרובה סוכנים**](examples/retail-scenario.md) | פרק 5 | ⭐⭐⭐⭐ | ארכיטקטורה מוצעת ושלד תשתית; נדרש מימוש של היישום | **תוכנית מקומית** |
 
-### מובלט: תרחישי למידה מלאים
-**תבניות יישום מוכנות לייצור המשויכות לפרקי הלימוד**
+### נבחר: תרחישי למידה מלאים
+**תבניות למידה המשויכות לפרקים; יש לאמת את הסטטוס של כל פרויקט מקור**
 
-| תבנית | פרק למידה | מורכבות | למידה מרכזית |
+ה `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, ו `contoso-chat` המאגרים היו **בארכיון**
+בעת הבדיקה ב-10 בדצמבר 2026. הקישורים שלהלן הם הפניות היסטוריות,
+ולא המלצות לפריסה המתוחזקות כיום. השתמשו ב-
+[יישומים המקומיים](examples/README.md) או בתבנית פעילה שאת דרישות הקדם שלה
+בדקתם. אף תבנית חיצונית אינה מאושרת כאן לשימוש בסביבת ייצור.
+
+| תבנית | פרק לימוד | רמת מורכבות | מה לומדים |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | פרק 2 | ⭐ | דפוסי פריסה בסיסיים ל-AI |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | פרק 2 | ⭐⭐ | יישום RAG עם Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | פרק 2 | ⭐⭐ | צ׳אט מגובה סוכנים ומבחני הערכה ספציפיים לדוגמה |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | פרק 5 | ⭐⭐⭐ | מסגרת סוכנים וקריאות פונקציות |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | פרק 2 | ⭐ | תבניות בסיסיות לפריסת AI |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | פרק 2 | ⭐⭐ | מימוש RAG באמצעות Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | פרק 2 | ⭐⭐ | צ'אט המבוסס על סוכנים ובדיקות הערכה ייחודיות לדוגמה |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | פרק 5 | ⭐⭐⭐ | מסגרת עבודה לסוכנים וקריאה לפונקציות |
 | [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | פרק 8 | ⭐⭐⭐ | תזמור AI ארגוני |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | פרק 5 | ⭐⭐⭐⭐ | ארכיטקטורה רב-סוכנית עם סוכני לקוחות ומלאי |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | פרק 5 | ⭐⭐⭐⭐ | ארכיטקטורה מרובת סוכנים עם סוכני לקוחות ומלאי |
 
-### למידה לפי סוג דוגמה
+### סוג הלמידה באמצעות דוגמאות
 
 > **📌 דוגמאות מקומיות לעומת חיצוניות:**  
-> **דוגמאות מקומיות** (בריפו זה) = עיין ב-README של הדוגמה למצב היישום ותנאים מוקדמים
-> **דוגמאות חיצוניות** (Azure Samples) = שכפל מהריפוזיטוריות המקושרות
+> **דוגמאות מקומיות** (במאגר זה) = בדקו בקובץ README של הדוגמה את מצב המימוש ואת דרישות הקדם
+> **דוגמאות חיצוניות** (דוגמאות Azure) = שכפלו ממאגרים מקושרים
 
-#### דוגמאות מקומיות (מוכנות לשימוש)
-- [**פתרון רב-סוכני קמעונאי**](examples/retail-scenario.md) - תכנון ארכיטקטורה עם תשתית מבוססת ARM
-  - תפקידי סוכן לקוח וסוכן מלאי מוצעים
-  - ניטור, הערכה וקוד אפליקציה חייבים להיות ממומשים ומאומתים
-  - רק אספקת משאבים לא מייצרת אפליקציית קמעונאות עובדת
+#### דוגמאות מקומיות (מוכן לשימוש)
+- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - תוכנית אב לארכיטקטורה עם שלד תשתית של ARM
+  - תפקידים מוצעים לסוכני לקוחות ומלאי
+  - יש לממש ולאמת את קוד הניטור, ההערכה והיישום
+  - הקצאת משאבים בלבד אינה יוצרת יישום קמעונאי עובד
 
-#### דוגמאות מקומיות - אפליקציות מכולה (פרקים 2-5)
-**דוגמאות פריסה של מכולות מקיפות בריפוזיטור זה:**
-- [**דוגמאות אפליקציות מכולה**](examples/container-app/README.md) - מדריך מלא לפריסות מכולות
-  - [API Flask פשוט](../../examples/container-app/simple-flask-api) - REST API בסיסי עם סקייל-לאפס
-  - [ארכיטקטורת מיקרו-שירותים](../../examples/container-app/microservices) - דוגמת למידה עם שתי שירותים; חיזוק לייצור הוא עבודה נוספת
-  - דפוסי התחלה מהירה, ייצור, ופריסה מתקדמת
-  - הנחיות ניטור, אבטחה ואופטימיזציית עלויות
+#### דוגמאות מקומיות — יישומי Container (פרקים 2–5)
+**דוגמאות מקיפות לפריסת קונטיינרים במאגר זה:**
+- [**דוגמאות ליישומי Container**](examples/container-app/README.md) - מדריך מלא לפריסות מבוססות קונטיינרים
+  - [API פשוט של Flask](../../examples/container-app/simple-flask-api) - API REST בסיסי עם הגדלה לאפס
+  - [ארכיטקטורת מיקרו־שירותים](../../examples/container-app/microservices) - דוגמת לימוד הכוללת שני שירותים; הקשחה לשימוש בייצור היא עבודה נוספת
+  - תבניות פריסה להתחלה מהירה, לייצור ולמתקדמים
+  - הנחיות לניטור, לאבטחה ולאופטימיזציה של עלויות
 
-#### דוגמאות חיצוניות - אפליקציות פשוטות (פרקים 1-2)
-**שכפל את ריפוזיטוריות דוגמאות Azure אלו כדי להתחיל:**
-- [אפליקציית ווב פשוטה - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - דפוסי פריסה בסיסיים
-- [אתר סטטי - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - פריסת תוכן סטטי
-- [אפליקציית מכולות - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - פריסת REST API
+#### דוגמאות חיצוניות — יישומים פשוטים (פרקים 1–2)
+**מקורות היסטוריים ודוגמת קונטיינר פעילה (בדקו את המצב לפני השימוש):**
+- [יישום Web פשוט — Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - תבניות פריסה בסיסיות
+- [אתר סטטי — React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - פריסת תוכן סטטי
+- [יישום Container — Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - פריסת API REST
 
-#### דוגמאות חיצוניות - אינטגרציה עם בסיסי נתונים (פרקים 3-4)  
-- [אפליקציית בסיס נתונים - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - דפוסי חיבור לבסיס נתונים
-- [פונקציות + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - זרימת עבודה ללא שרת לאחסון נתונים
+#### דוגמאות חיצוניות — שילוב מסדי נתונים (פרקים 3–4)  
+- [יישום מסד נתונים — C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - תבניות להתחברות למסד נתונים
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - זרימת עבודה ללא שרת לעיבוד נתונים
 
-#### דוגמאות חיצוניות - דפוסים מתקדמים (פרקים 4-8)
-- [מיקרו-שירותים בג'אווה](https://github.com/Azure-Samples/java-microservices-aca-lab) - ארכיטקטורות מרובי שירותים
-- [עבודות אפליקציות מכולה](https://github.com/Azure-Samples/container-apps-jobs) - עיבוד ברקע  
-- [צינור ML ארגוני](https://github.com/Azure/mlops-v2) - דפוסי MLOps להמחשה; לא תבנית AZD מוכנה לשימוש מיידי
+#### דוגמאות חיצוניות — תבניות מתקדמות (פרקים 4–8)
+- [מיקרו־שירותים ב-Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - ארכיטקטורות מרובות שירותים
+- [משימות של Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - עיבוד ברקע  
+- [צינור עיבוד ML ארגוני](https://github.com/Azure/mlops-v2) - תבניות ייחוס ל-MLOps; לא תבנית AZD מוכנה לשימוש מיידי
 
 ### אוספי תבניות חיצוניים
-- [**גלריית התבניות הרשמית של AZD**](https://azure.github.io/awesome-azd/) - אוסף מתואם של תבניות רשמיות וקהילתיות
+- [**גלריית התבניות הרשמית של AZD**](https://azure.github.io/awesome-azd/) - אוסף נבחר של תבניות רשמיות ותבניות מהקהילה
 - [**תבניות Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - תיעוד תבניות של Microsoft Learn
-- [**ספריית דוגמאות**](examples/README.md) - דוגמאות למידה מקומיות עם הסברים מפורטים
+- [**ספריית הדוגמאות**](examples/README.md) - דוגמאות לימוד מקומיות עם הסברים מפורטים
 
 ---
 
-## 📚 משאבי למידה ו/או הפניות
+## 📚 משאבי למידה ומקורות עיון
 
-### הפניות מהירות
-- [**גיליון פקודות**](resources/cheat-sheet.md) - פקודות azd חיוניות מאורגנות לפי פרק
-- [**מונחים**](resources/glossary.md) - מונחי Azure ו-azd  
-- [**שאלות נפוצות**](resources/faq.md) - שאלות נפוצות מאורגנות לפי פרק למידה
-- [**מדריך לימוד**](resources/study-guide.md) - תרגולים מעשיים נרחבים
+### מדריכי עזר מהירים
+- [**דף עזר לפקודות**](resources/cheat-sheet.md) - פקודות azd חיוניות, מאורגנות לפי פרקים
+- [**מילון מונחים**](resources/glossary.md) - מונחים של Azure ושל azd  
+- [**שאלות נפוצות**](resources/faq.md) - שאלות נפוצות המאורגנות לפי פרקי הלמידה
+- [**מדריך לימוד**](resources/study-guide.md) - תרגילי תרגול מקיפים
 
-### סדנאות התנסות מעשית
-- [**מעבדת סדנת AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - הפוך את פתרונות AI שלך לפריסת AZD (2-3 שעות)
-- [**סדנה אינטראקטיבית**](workshop/README.md) - תרגילים מודולריים מונחים עם MkDocs ו-GitHub Codespaces
-  - עוקב אחרי: מבוא → בחירה → אימות → פירוק → תצורה → התאמה אישית → פירוק → סיכום
+### סדנאות מעשיות
+- [**מעבדת סדנת AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - הפכו את פתרונות ה-AI שלכם למוכנים לפריסה באמצעות AZD (2–3 שעות)
+- [**סדנה אינטראקטיבית**](workshop/README.md) - תרגילים מודרכים ב-8 מודולים באמצעות MkDocs ו-GitHub Codespaces
+  - כוללת את השלבים: מבוא → בחירה → אימות → פירוק → הגדרה → התאמה אישית → הסרה → סיכום
 
 ### משאבי למידה חיצוניים
 - [תיעוד Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [מרכז ארכיטקטורת Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [מחשבון תמחור Azure](https://azure.microsoft.com/pricing/calculator/)
-- [סטטוס Azure](https://status.azure.com/)
+- [מרכז הארכיטקטורה של Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [מחשבון התמחור של Azure](https://azure.microsoft.com/pricing/calculator/)
+- [מצב Azure](https://status.azure.com/)
 
-### כישורי סוכן AI לעורך שלך
-- [**כישורים של Microsoft Azure ב-skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 כישורי סוכן פתוחים ל-Azure AI, Foundry, פריסה, אבחון, אופטימיזציה לעלות ועוד. התקן אותם ב-GitHub Copilot, Cursor, Claude Code או בכל סוכן נתמך:
+### מיומנויות של סוכני AI לעורך שלכם
+- [**מיומנויות Microsoft Azure ב-skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 מיומנויות פתוחות לסוכנים בתחומי Azure AI, Foundry, פריסה, אבחון, אופטימיזציית עלויות ועוד. התקינו אותן ב-GitHub Copilot, ב-Cursor, ב-Claude Code או בכל סוכן נתמך:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 מדריך פתרון בעיות מהיר
+## 🔧 מדריך מהיר לפתרון בעיות
 
-**בעיות נפוצות של מתחילים ופתרונות מידיים:**
+**בעיות נפוצות למתחילים ופתרונות מיידיים:**
 
 <details>
-<summary><strong>❌ "azd: פקודה לא נמצאה"</strong></summary>
+<summary><strong>❌ "azd: command not found"</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "לא נמצא מנוי" או "המנוי לא הוגדר"</strong></summary>
+<summary><strong>❌ "No subscription found" או "Subscription not set"</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" או "מעל למניין המוקצב"</strong></summary>
+<summary><strong>❌ "InsufficientQuota" או "Quota exceeded"</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" נכשל באמצע התהליך</strong></summary>
+<summary><strong>❌ "azd up" נכשל באמצע</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "אימות נכשל" או "אסימון פג תוקף"</strong></summary>
+<summary><strong>❌ "Authentication failed" או "Token expired"</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "המשאב כבר קיים" או קונפליקטים בשמות</strong></summary>
+<summary><strong>❌ "Resource already exists" או התנגשויות שמות</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ פריסת תבנית ארוכה מדי</strong></summary>
+<summary><strong>❌ פריסת התבנית נמשכת זמן רב מדי</strong></summary>
 
 **זמני המתנה רגילים:**
-- אפליקציית רשת פשוטה: 5-10 דקות
-- אפליקציה עם בסיס נתונים: 10-15 דקות
-- יישומי AI: 15-25 דקות (ספק האספקה של OpenAI איטי)
+- יישום Web פשוט: 5–10 דקות
+- יישום עם מסד נתונים: 10–15 דקות
+- יישומי AI: 15–25 דקות (הקצאת OpenAI איטית)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "גישה נדחתה" או "אסור"</strong></summary>
+<summary><strong>❌ "Permission denied" או "Forbidden"</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ לא ניתן למצוא את כתובת ה-URL של האפליקציה שהופעלה</strong></summary>
+<summary><strong>❌ לא מצליחים למצוא את כתובת ה-URL של היישום שנפרס</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,83 +971,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 משאבים לפתרון בעיות מלא
+### 📚 משאבים מלאים לפתרון בעיות
 
-- **מדריך בעיות נפוצות:** [פתרונות מפורטים](docs/chapter-07-troubleshooting/common-issues.md)
-- **בעיות ספציפיות ל-AI:** [פתרון בעיות AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **מדריך לתיקון באגים:** [תיקון באגים שלב אחר שלב](docs/chapter-07-troubleshooting/debugging.md)
-- **קבלת עזרה:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **מדריך לבעיות נפוצות:** [פתרונות מפורטים](docs/chapter-07-troubleshooting/common-issues.md)
+- **בעיות ייחודיות ל-AI:** [פתרון בעיות ב-AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **מדריך לניפוי שגיאות:** [ניפוי שגיאות שלב אחר שלב](docs/chapter-07-troubleshooting/debugging.md)
+- **קבלת עזרה:** [Discord של Azure](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 סיום קורס ותעודה
+## 🎓 השלמת הקורס והסמכה
 
-### מעקב התקדמות
-עקוב אחר התקדמות הלמידה שלך בכל פרק:
+### מעקב אחר ההתקדמות
+עקבו אחר התקדמות הלמידה שלכם בכל פרק:
 
 - [ ] **פרק 1**: יסודות והתחלה מהירה ✅
-- [ ] **פרק 2**: פיתוח מוביל AI ✅  
-- [ ] **פרק 3**: תצורה ואימות ✅
+- [ ] **פרק 2**: פיתוח בגישת AI תחילה ✅  
+- [ ] **פרק 3**: הגדרה ואימות ✅
 - [ ] **פרק 4**: תשתית כקוד ופריסה ✅
 - [ ] **פרק 5**: פתרונות AI מרובי סוכנים ✅
-- [ ] **פרק 6**: תכנון ואימות לפני פריסה ✅
-- [ ] **פרק 7**: פתרון תקלות ותיקון באגים ✅
-- [ ] **פרק 8**: דפוסים להפקה וארגוניים ✅
+- [ ] **פרק 6**: אימות ותכנון לפני פריסה ✅
+- [ ] **פרק 7**: פתרון בעיות וניפוי שגיאות ✅
+- [ ] **פרק 8**: תבניות לייצור ולארגונים ✅
 
 ### אימות הלמידה
-לאחר סיום כל פרק, אמת את הידע שלך על ידי:
-1. **תרגול מעשי**: השלמת פריסת הפרק בהנחיה
-2. **בדיקת ידע**: סקור את קטע השאלות הנפוצות של הפרק
-3. **דיון קהילתי**: שתף את חוויותך ב-Azure Discord
-4. **המשך לפרק הבא**: עבור לרמת המורכבות הבאה
+לאחר השלמת כל פרק, אמתו את הידע שלכם באמצעות:
+1. **תרגיל מעשי**: השלימו את הפריסה המעשית של הפרק
+2. **בדיקת ידע**: עיינו בסעיף השאלות הנפוצות של הפרק
+3. **דיון קהילתי**: שתפו את החוויה שלכם ב-Discord של Azure
+4. **הפרק הבא**: המשיכו לרמת המורכבות הבאה
 
-### יתרונות סיום הקורס
-עם סיום כל הפרקים, יהיה לך:
-- **ניסיון בהפקה**: פריסת יישומי AI ממשיים ל-Azure
-- **כישורים מקצועיים**: יכולות פריסה מוכנות לארגון  
-- **הכרה קהילתית**: חבר פעיל בקהילת מפתחי Azure
-- **קידום קריירה**: מומחיות מבוקשת בפריסת AZD ו-AI
+### יתרונות השלמת הקורס
+לאחר השלמת כל הפרקים, יהיו לכם:
+- **ניסיון בסביבת ייצור**: פרסתם יישומי AI אמיתיים ב-Azure
+- **מיומנויות מקצועיות**: יכולות פריסה המוכנות לארגונים  
+- **הכרה בקהילה**: חברים פעילים בקהילת המפתחים של Azure
+- **קידום הקריירה**: מומחיות מבוקשת ב-AZD ובפריסת AI
 
 ---
 
 ## 🤝 קהילה ותמיכה
 
 ### קבלת עזרה ותמיכה
-- **בעיות טכניות**: [דווח על באגים ובקש תכונות](https://github.com/microsoft/azd-for-beginners/issues)
-- **שאלות לימוד**: [קהילת Microsoft Azure Discord](https://discord.gg/microsoft-azure) ו-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **עזרה ספציפית ל-AI**: הצטרף ל-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **תיעוד**: [תיעוד רשמי של Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- **בעיות טכניות**: [דווחו על באגים ובקשו תכונות](https://github.com/microsoft/azd-for-beginners/issues)
+- **שאלות על הלמידה**: [קהילת Microsoft Azure ב-Discord](https://discord.gg/microsoft-azure) ו- [![Microsoft Foundry ב-Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **עזרה בנושאי AI**: הצטרפו ל- [![Microsoft Foundry ב-Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **תיעוד**: [התיעוד הרשמי של Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### תובנות מהקהילה של Microsoft Foundry Discord
+### תובנות מהקהילה ב-Microsoft Foundry ב-Discord
 
-**נושאים שנדונו בקהילה:**
-- פריסות מרובי שירותים, ניהול אישורים, ומוכנות להפקה
-- תבניות AI ספציפיות, מדריכי פתרון תקלות, ושיטות עבודה מומלצות
+**נושאים שבהם הקהילה דנה:**
+- פריסות מרובות שירותים, ניהול אישורים ומוכנות לייצור
+- תבניות ייחודיות ל-AI, מדריכים לפתרון בעיות ושיטות עבודה מומלצות
 
-**הצטרף לקהילה שלנו כדי:**
-- לשתף את חוויות ה-AZD + AI שלך ולקבל עזרה
-- לקבל גישה מוקדמת לתבניות AI חדשות
-- לתרום לשיטות עבודה מומלצות לפריסת AI
-- להשפיע על פיתוח תכונות עתידיות של AI + AZD
+**הצטרפו לקהילה שלנו כדי:**
+- לשתף את החוויות שלכם עם AZD ו-AI ולקבל עזרה
+- לקבל גישה לתצוגות מקדימות מוקדמות של תבניות AI חדשות
+- לתרום לשיטות העבודה המומלצות לפריסת AI
+- להשפיע על פיתוח תכונות עתידיות של AI ו-AZD
 
 ### תרומה לקורס
-נשמח לתרומות! אנא קרא את [מדריך התרומה](CONTRIBUTING.md) לפרטים על:
-- **שיפורים בתכנים**: שיפור פרקים ודוגמאות קיימות
-- **דוגמאות חדשות**: הוספת תרחישים ותבניות מהעולם האמיתי  
-- **תרגום**: סיוע בשמירת תמיכה רב-שפתית
-- **דיווחי שגיאות**: שיפור דיוק ובהירות
-- **תקנות קהילה**: עקוב אחר קווי ההנחיה המקיפים שלנו
+נשמח לקבל תרומות! קראו בבקשה את [מדריך התרומה](CONTRIBUTING.md) לקבלת פרטים על:
+- **שיפורים בתוכן**: שפרו פרקים ודוגמאות קיימים
+- **דוגמאות חדשות**: הוסיפו תרחישים ותבניות מהעולם האמיתי  
+- **תרגום**: עזרו לתחזק תמיכה בריבוי שפות
+- **דיווח על באגים**: שפרו את הדיוק ואת הבהירות
+- **כללי הקהילה**: פעלו לפי הנחיות הקהילה המכילה שלנו
 
 ---
 
-## 📄 מידע על הקורס
+## 📄 פרטי הקורס
 
 ### רישיון
-פרויקט זה מורשה תחת רישיון MIT - ראה את הקובץ [LICENSE](../../LICENSE) לפרטים.
+הפרויקט הזה מופץ ברישיון MIT — עיינו בקובץ [LICENSE](../../LICENSE) לפרטים.
 
 ### משאבי למידה קשורים של Microsoft
 
-הצוות שלנו מייצר קורסים למידה אחרים מקיפים:
+הצוות שלנו מפיק קורסי למידה מקיפים נוספים:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1023,24 +1067,24 @@ azd env get-values
 ### סדרת AI גנרטיבי
 [![AI גנרטיבי למתחילים](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI גנרטיבי (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![AI גנרטיבי (ג'אווה)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![AI גנרטיבי (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
 [![AI גנרטיבי (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### למידה בסיסית
+### למידת יסודות
 [![ML למתחילים](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![מדע הנתונים למתחילים](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI למתחילים](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![סייברסקיוריטי למתחילים](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![פיתוח ווב למתחילים](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![אבטחת סייבר למתחילים](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![פיתוח Web למתחילים](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT למתחילים](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![פיתוח XR למתחילים](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### סדרת Copilot
-[![Copilot לתכנות זוגי ב-AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot לתכנות בזוג עם AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot ל-C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![הרפתקת Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
@@ -1049,13 +1093,13 @@ azd env get-values
 
 ## 🗺️ ניווט בקורס
 
-**🚀 מוכן להתחיל ללמוד?**
+**🚀 מוכנים להתחיל ללמוד?**
 
-**מתחילים**: התחל עם [פרק 1: יסודות והתחלה מהירה](#-chapter-1-foundation--quick-start)  
-**מפתחי AI**: דלג ל-[פרק 2: פיתוח מוביל AI](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**מפתחים מנוסים**: התחל עם [פרק 3: תצורה ואימות](#️-chapter-3-configuration--authentication)
+**למתחילים**: התחילו ב־ [פרק 1: יסודות והתחלה מהירה](#-chapter-1-foundation--quick-start)  
+**מפתחי AI**: עברו אל [פרק 2: פיתוח בגישת AI תחילה](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**מפתחים מנוסים**: התחילו ב־ [פרק 3: הגדרות ואימות](#️-chapter-3-configuration--authentication)
 
-**שלבים הבאים**: [התחל פרק 1 - יסודות AZD](docs/chapter-01-foundation/azd-basics.md) →
+**השלבים הבאים**: [התחילו בפרק 1 - יסודות AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

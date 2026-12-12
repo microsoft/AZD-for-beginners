@@ -1,22 +1,24 @@
-# Chương 4: Hạ Tầng Dưới Dạng Mã & Triển Khai
+# Chương 4: Cơ sở hạ tầng dưới dạng mã và triển khai
 
-**📚 Khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md) | **⏱️ Thời gian**: 2-3 giờ đọc; dành thêm thời gian cho bài tập triển khai | **⭐ Độ khó**: Trung cấp
+**📚 Khóa học**: [AZD cho người mới bắt đầu](../../README.md) | **⏱️ Thời lượng**: 2–3 giờ đọc; dành thêm thời gian cho các bài tập triển khai | **⭐ Độ phức tạp**: Trung cấp
 
 ---
 
 ## Tổng quan
 
-Chương này bao gồm các mẫu Hạ Tầng dưới dạng Mã (IaC) với template Bicep, cấp phát tài nguyên và chiến lược triển khai sử dụng Azure Developer CLI.
+Chương này trình bày về Cơ sở hạ tầng dưới dạng mã (IaC) cùng các mẫu Bicep, việc cấp phát tài nguyên và chiến lược triển khai bằng Azure Developer CLI.
 
-> Mục tiêu xem xét lệnh và cấu hình: `azd 1.37.2` (Tháng 11 năm 2026). Không chạy cấp phát Azure trực tiếp trong quá trình xem xét.
+> **Phạm vi rà soát:** Các lệnh trong chương đã được đối chiếu với `azd 1.37.2` vào tháng 11.
+> Bản [xác thực mẫu riêng vào tháng 12](../../examples/VALIDATION.md) sử dụng
+> `azd 1.40.2` và bao gồm một số lượt kiểm tra Azure trực tiếp được chọn, không phải mọi phần trong bài học.
 
 ## Mục tiêu học tập
 
-Sau khi hoàn thành chương này, bạn sẽ:
-- Hiểu cấu trúc và cú pháp template Bicep
-- Cấp phát tài nguyên Azure với `azd provision`
-- Triển khai ứng dụng với `azd deploy`
-- Thực hiện chiến lược triển khai xanh-xanh và tuần tự
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Hiểu cấu trúc và cú pháp của mẫu Bicep
+- Cấp phát tài nguyên Azure bằng `azd provision`
+- Triển khai ứng dụng bằng `azd deploy`
+- Triển khai các chiến lược triển khai xanh-lam và cuốn chiếu
 
 ---
 
@@ -24,20 +26,21 @@ Sau khi hoàn thành chương này, bạn sẽ:
 
 | # | Bài học | Mô tả | Thời gian |
 |---|--------|-------------|------|
-| 1 | [Cấp phát Tài nguyên](provisioning.md) | Quản lý tài nguyên Azure với AZD | 45 phút |
-| 2 | [Hướng dẫn Triển khai](deployment-guide.md) | Chiến lược triển khai ứng dụng | 45 phút |
-| 3 | [Tạo Template Riêng của Bạn](custom-templates.md) | Xây dựng và xuất bản template azd tái sử dụng | 30 phút |
+| 1 | [Cấp phát tài nguyên](provisioning.md) | Quản lý tài nguyên Azure bằng AZD | 45 phút |
+| 2 | [Hướng dẫn triển khai](deployment-guide.md) | Các chiến lược triển khai ứng dụng | 45 phút |
+| 3 | [Tự tạo mẫu của bạn](custom-templates.md) | Xây dựng và phát hành các mẫu azd có thể tái sử dụng | 30 phút |
 
 ---
 
-## 🚀 Bắt đầu Nhanh
+## 🚀 Bắt đầu nhanh
+
+Từ thư mục gốc của kho lưu trữ, hãy dùng mẫu Flask được duy trì và đảm bảo Docker đang chạy.
+Trước tiên hãy xem trước, sau đó chỉ cấp phát và triển khai trong môi trường học tập bạn đã chọn.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Ngoài ra, `azd up` kết hợp việc cấp phát và triển khai; đừng chạy lệnh này như
+một bước bắt buộc bổ sung. Sau khi xác minh, hãy xem xét `azd down` và xác nhận
+việc xóa tài nguyên của môi trường đã chọn.
 
 ---
 
-## 📁 Cấu trúc Dự án AZD
+## 📁 Cấu trúc dự án AZD
 
 ```
 my-project/
@@ -71,7 +79,7 @@ my-project/
 
 ---
 
-## 🔧 Lệnh Cơ bản
+## 🔧 Các lệnh thiết yếu
 
 | Lệnh | Mô tả |
 |---------|-------------|
@@ -79,7 +87,7 @@ my-project/
 | `azd provision` | Tạo tài nguyên Azure |
 | `azd deploy` | Triển khai mã ứng dụng |
 | `azd up` | cấp phát + triển khai |
-| `azd down` | Xóa tất cả tài nguyên |
+| `azd down` | Xem xét và xóa các tài nguyên do môi trường đã chọn quản lý |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Hướng | Chương |
 |-----------|---------|
 | **Trước** | [Chương 3: Cấu hình](../chapter-03-configuration/README.md) |
-| **Tiếp** | [Chương 5: Giải pháp Đa Tác nhân](../chapter-05-multi-agent/README.md) |
+| **Tiếp theo** | [Chương 5: Giải pháp đa tác tử](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 Tài nguyên Liên quan
+## 📖 Tài nguyên liên quan
 
-- [Kiểm tra Trước Triển khai](../chapter-06-pre-deployment/README.md)
-- [Ví dụ Ứng dụng Container](../../examples/container-app/README.md)
-- [Ví dụ Ứng dụng Cơ sở Dữ liệu](../../examples/database-app/README.md)
+- [Kiểm tra trước khi triển khai](../chapter-06-pre-deployment/README.md)
+- [Ví dụ về Container App](../../examples/container-app/README.md)
+- [Ví dụ về ứng dụng cơ sở dữ liệu](../../examples/database-app/README.md)
 
 ---
 

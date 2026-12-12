@@ -1,25 +1,29 @@
-# Hoofdstuk 8: Productie- & Enterprise Patronen
+# Hoofdstuk 8: productie- en enterprisepatronen
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 2-3 uur | **⭐ Complexiteit**: Geavanceerd
+**📚 Cursus**: [AZD For Beginners](../../README.md) | **⏱️ Duur**: 2-3 uur | **⭐ Complexiteit**: Gevorderd
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk behandelt enterprise-klare implementatiepatronen, beveiligingsversterking, monitoring en kostenoptimalisatie voor productie-AI workloads.
+Dit hoofdstuk behandelt implementatiepatronen die klaar zijn voor enterprisegebruik, beveiligingsversterking, monitoring en kostenoptimalisatie voor AI-workloads in productie.
 
-Dit is een architectuurrichtlijn, geen compleet implementeerbare productietemplate. Voorbeelden laten integratiedetails weg die u zelf moet aanleveren en testen in uw eigen toepassing; het doorlopen van de checklist betekent geen productieklaar certificaat.
+Dit is een architectuurreferentie, geen volledige implementeerbare productiesjabloon. Voorbeelden laten integratiedetails weg die je zelf in je toepassing moet aanleveren en testen; het lezen van de checklist bevestigt niet dat je toepassing klaar is voor productie.
 
-> **Foundry GA update (2026-11-09):** Gebruik `azd >= 1.37.0` en het algemeen beschikbare `microsoft.foundry` 1.0 pakket voor de Foundry workflow; evaluaties worden apart geïnstalleerd. Zie [release scope en migratie](production-ai-practices.md#recent-release-changes-and-fixes) en het [geauthenticeerde pipeline voorbeeld](production-ai-practices.md#cicd-pipeline-configuration). Dit is een documentatiereview, geen live implementatievalidatie of algemene GA-status voor optionele previewfuncties.
+> **Foundry GA-update (2026-11-09):** Gebruik `azd >= 1.37.0` en de algemeen beschikbare `microsoft.foundry` 1.0-bundel voor de Foundry-workflow; evaluaties worden afzonderlijk geïnstalleerd. Zie [releasescope en migratie](production-ai-practices.md#recent-release-changes-and-fixes) en het [voorbeeld van een geverifieerde pipeline](production-ai-practices.md#cicd-pipeline-configuration). Dit is een documentatiebeoordeling, geen validatie van een live-implementatie en ook geen algemene GA-status voor optionele previewfuncties.
+
+> **Voorbeeldevidence (2026-12-10):** Zie het [validatierecord van azd 1.40.2](../../examples/VALIDATION.md)
+> voor specifieke controles van live toepassingen en resterende hiaten. Deze controles
+> tonen niet aan dat de patronen hier klaar zijn voor productie of veerkrachtig zijn, noch dat ze zijn geïmplementeerd.
 
 ## Leerdoelen
 
-Na het doorlopen van dit hoofdstuk kun je:
-- Multi-regio veerkrachtige toepassingen implementeren
-- Enterprise beveiligingspatronen toepassen
+Na het voltooien van dit hoofdstuk kun je:
+- Veerkrachtige toepassingen in meerdere regio's implementeren
+- Enterprisebeveiligingspatronen toepassen
 - Uitgebreide monitoring configureren
 - Kosten op schaal optimaliseren
-- CI/CD pipelines opzetten met AZD
+- CI/CD-pipelines met AZD opzetten
 
 ---
 
@@ -27,25 +31,25 @@ Na het doorlopen van dit hoofdstuk kun je:
 
 | # | Les | Beschrijving | Tijd |
 |---|--------|-------------|------|
-| 1 | [Productie AI Praktijken](production-ai-practices.md) | Enterprise implementatiepatronen | 90 min |
+| 1 | [AI-praktijken voor productie](production-ai-practices.md) | Implementatiepatronen voor enterprisegebruik | 90 min |
 
 ---
 
-## 🚀 Productie Checklist
+## 🚀 Productiechecklist
 
-- [ ] Multi-regio implementatie voor veerkracht
-- [ ] Beheerde identiteit voor authenticatie (geen sleutels)
+- [ ] Implementatie in meerdere regio's voor veerkracht
+- [ ] Beheerde identiteit voor verificatie (geen sleutels)
 - [ ] Application Insights voor monitoring
 - [ ] Kostenbudgetten en waarschuwingen geconfigureerd
 - [ ] Beveiligingsscans ingeschakeld
-- [ ] CI/CD pipeline integratie
-- [ ] Rampenherstelplan
+- [ ] CI/CD-pipeline-integratie
+- [ ] Herstelplan bij calamiteiten
 
 ---
 
 ## 🏗️ Architectuurpatronen
 
-### Patroon 1: Microservices AI
+### Patroon 1: AI-microservices
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Patroon 2: Event-Driven AI
+### Patroon 2: gebeurtenisgestuurde AI
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Beveiligingspraktijken
+## 🔐 Aanbevolen procedures voor beveiliging
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -87,16 +91,16 @@ properties: {
 
 | Strategie | Belangrijkste beperking |
 |----------|---------|
-| Schalen naar nul (Container Apps) | Vereist een geschikte trigger; andere services veroorzaken nog steeds kosten |
-| Gebruik consumptietarieven voor dev | Vergelijk prijzing van geselecteerde service en werklast |
-| Geplande schaalvergroting | Schaal via ondersteunde infrastructuur/automatisering |
-| Reservaties/vooraf gereserveerde capaciteit | Alleen wanneer ondersteund; verplichtingen kunnen inactieve kosten verhogen |
+| Schalen naar nul (Container Apps) | Vereist een geschikte trigger; andere services blijven kosten met zich meebrengen |
+| Gebruik verbruiksniveaus voor ontwikkeling | Vergelijk de prijzen van geselecteerde services en de workload |
+| Geplande schaalvergroting | Schalen via ondersteunde infrastructuur/automatisering |
+| Reserveringen/ingerichte capaciteit | Alleen indien ondersteund; vastleggingen kunnen de kosten voor ongebruikte capaciteit verhogen |
 
-Gebruik het [volledige budgetresourcepatroon](production-ai-practices.md#2-cost-monitoring-and-budgets) met een geldige startdatum, factureringsscope, ontvangers en machtigingen. Een budget verstuurt waarschuwingen; het beperkt de uitgaven niet. Besparingen hangen af van gemeten gebruik en zijn geen gegarandeerde percentages.
+Gebruik het [volledige patroon voor budgetresources](production-ai-practices.md#2-cost-monitoring-and-budgets) met een geldige startdatum, factureringsbereik, ontvangers en machtigingen. Een budget verstuurt waarschuwingen; het beperkt de uitgaven niet. Besparingen zijn afhankelijk van het gemeten gebruik en percentages worden niet gegarandeerd.
 
 ---
 
-## 📊 Monitoringconfiguratie
+## 📊 Monitoring instellen
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -115,17 +119,17 @@ az monitor metrics list --resource <resource-id>
 
 | Richting | Hoofdstuk |
 |-----------|---------|
-| **Vorige** | [Hoofdstuk 7: Probleemoplossing](../chapter-07-troubleshooting/README.md) |
-| **Cursus voltooid** | [Cursus Startpagina](../../README.md) |
+| **Vorige** | [Hoofdstuk 7: Problemen oplossen](../chapter-07-troubleshooting/README.md) |
+| **Cursus voltooid** | [Startpagina van de cursus](../../README.md) |
 
 ---
 
-## 📖 Gerelateerde bronnen
+## 📖 Verwante bronnen
 
-- [AI Agents Gids](../chapter-02-ai-development/agents.md)
+- [Handleiding voor AI-agents](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Multi-Agent Oplossingen](../chapter-05-multi-agent/README.md)
-- [Microservices Voorbeeld](../../examples/microservices/README.md)
+- [Oplossingen met meerdere agents](../chapter-05-multi-agent/README.md)
+- [Microservices-voorbeeld](../../examples/microservices/README.md)
 
 ---
 

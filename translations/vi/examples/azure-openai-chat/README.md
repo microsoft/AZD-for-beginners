@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — CLI địa phương và Hạ tầng AZD
+# Trò chuyện Azure OpenAI không cần mật khẩu
 
-**Cấp độ:** Trung cấp · **Thời gian:** 35–60 phút bao gồm cả cài đặt
+Mẫu trung gian này tạo một **tài khoản Microsoft Foundry chuyên dụng, dự án,
+và bản triển khai mô hình**, sau đó chạy CLI trò chuyện Python trên máy của bạn. Mẫu sử dụng
+đăng nhập Microsoft Entra và **API Responses v1 của OpenAI**. Không cần khóa API, mật khẩu,
+bí mật trong Key Vault hoặc ứng dụng trò chuyện được lưu trữ.
 
-Mẫu này cung cấp một **tài nguyên Azure OpenAI và Key Vault**, sau đó chạy một
-CLI trò chuyện Python tương tác **trên máy của bạn**. Nó không lưu trữ ứng dụng web
-hoặc Container App. Mô hình mặc định là `gpt-4.1`, phiên bản `2025-04-14`, với
-công suất triển khai `GlobalStandard` là 20. Kiểm tra khả năng sẵn có và hạn mức hiện tại trong
-khu vực bạn chọn trước khi cung cấp; ngày vòng đời mô hình có thể thay đổi.
+Mặc định là `gpt-6.1-sol`, phiên bản `2026-09-29`, `GlobalStandard`, dung lượng 10.
+Danh mục mô hình Azure ghi nhận phiên bản này là `GenerallyAvailable` ở East US 2
+vào ngày 10 tháng 12 năm 2026. Tính khả dụng và hạn mức phụ thuộc vào đăng ký của bạn. Hãy kiểm tra
+danh mục hiện tại và [hướng dẫn vòng đời mô hình](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+trước khi triển khai; không chọn các phiên bản không còn được khuyến nghị hoặc đã ngừng cung cấp.
 
-## Mục tiêu học tập
+## Những gì bạn sẽ học
 
-- Cung cấp hạ tầng mô hình bằng Bicep và azd.
-- Lấy khóa API từ Key Vault mà không cần đưa nó vào đầu ra triển khai.
-- Gửi yêu cầu Chat Completions và duy trì lịch sử hội thoại.
-- Giải thích số lượng token và các giới hạn của ước tính chi phí.
+- Cấp phát một dự án Foundry và mô hình biệt lập bằng azd/Bicep.
+- Cấp quyền cho danh tính đã đăng nhập `Cognitive Services OpenAI User` truy cập.
+- Sử dụng tính năng tự động làm mới mã thông báo mà không lưu thông tin xác thực trong ứng dụng.
+- Lưu lịch sử hội thoại cục bộ và diễn giải mức sử dụng mà không tự bịa ra chi phí.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-Mẫu này không có tích hợp runtime managed-identity, chuyển đổi dự phòng đa khu vực, giới hạn tỉ lệ tùy chỉnh,
-chế độ phát trực tiếp, hoặc tính toán được lưu trữ. SDK OpenAI thực hiện tối đa hai lần thử lại cho các lỗi có thể thử lại;
-CLI báo cáo các lỗi còn lại.
 
 ## Yêu cầu trước
 
-- Phiên bản ổn định hiện tại của [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (phiên bản phát hành tại thời điểm xem xét: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (khuyến nghị 3.11) và một môi trường ảo.
-- Một đăng ký Azure với quyền tạo các dịch vụ Cognitive Services và Key Vault
-  tài nguyên, triển khai mô hình và đọc các bí mật trong vault.
-- Khả năng sẵn có theo vùng và hạn mức `GlobalStandard` cho `gpt-4.1`. Yêu cầu truy cập
-  phụ thuộc vào đăng ký và tính năng; không có thời gian phê duyệt được đảm bảo.
+Sử dụng bản ổn định hiện tại [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(bản phát hành đã kiểm tra: **1.40.2**), Azure CLI và Python **3.11+**. Tài khoản thực hiện
+việc triển khai phải được phép tạo tài nguyên Foundry, triển khai mô hình và
+gán vai trò. Hoạt động suy luận sử dụng danh tính đã đăng nhập, không chỉ dựa vào quyền
+quản lý tài nguyên.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-Đây là các phiên xác thực riêng biệt. Chọn cùng một subscription trong cả hai
-công cụ trước khi chạy các lệnh bên dưới.
+Chọn gói đăng ký phù hợp cho từng công cụ. Không sao chép mã thông báo hoặc thông tin tài khoản
+vào mã nguồn, ảnh chụp màn hình, báo cáo sự cố hoặc mô tả PR.
 
-## Bắt đầu nhanh (Bash)
+## Cung cấp và chạy
 
-Chạy từ thư mục gốc của kho lưu trữ:
+Từ thư mục gốc của kho mã, khởi tạo môi trường của mẫu:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Chọn một khu vực được hỗ trợ. Việc cung cấp tài nguyên tạo một nhóm tài nguyên, tài khoản OpenAI,
-triển khai mô hình, Key Vault, và các bí mật `openai-endpoint`/`openai-api-key`.
-Không có **dịch vụ nào để triển khai** trong `azure.yaml`.
+Xem xét các thay đổi về tài nguyên và phân công vai trò trước khi chấp nhận. Không có
+dịch vụ ứng dụng trong `azure.yaml`; `azd provision` tạo cơ sở hạ tầng.
+Dự án được đặt tên là `chat-learning` trong tài khoản mới được tạo.
 
-Tải các đầu ra không phải bí mật và lấy bí mật vào shell hiện tại của bạn:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-Trong PowerShell, kích hoạt với `.\.venv\Scripts\Activate.ps1` và gán biến môi trường
-với `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(và tương tự cho mô hình). Lấy khóa API sử dụng
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Đặt `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` trước.
+**PowerShell:**
 
-Không in ra, cam kết, hoặc dán khóa API vào các báo cáo sự cố. CLI đọc các biến môi trường của tiến trình;
-nó **không** lấy các bí mật từ Key Vault hoặc tải các tệp `.env`.
-`config.py` xác thực điểm cuối, giới hạn token, và nhiệt độ khi khởi động.
-
-Kết quả mong đợi (nội dung và sử dụng có thể khác nhau):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Các lệnh: `stats` hiển thị tổng, `clear` xóa lịch sử hội thoại, và
-`quit`/`exit` kết thúc phiên. Không có lệnh `--stream`, `--show-tokens`, `tokens`,
-hoặc `cost`.
+Mong đợi: tên mô hình và giới hạn token xuất hiện, tiếp theo là `You:`.
+lời chào ngắn. Phản hồi thành công bao gồm văn bản và số lượng token khác không.
+SDK sử dụng `DefaultAzureCredential` và tự động làm mới token.
+Tính năng xác thực bằng khóa cục bộ bị tắt trên tài khoản.
 
-## Xác minh việc triển khai
+Lệnh: `stats`, `clear`, và `quit`/`exit`. `clear` xóa lịch sử cuộc trò chuyện
+nhưng vẫn giữ nguyên tổng mức sử dụng của phiên. Các yêu cầu đặt `store=False`; ứng dụng
+chỉ lưu lịch sử trong bộ nhớ. Điều này không đảm bảo rằng dịch vụ không ghi nhật ký hoặc lưu giữ dữ liệu
+: hãy xem lại chính sách xử lý dữ liệu của dịch vụ.
 
-Sau khi tải các biến shell ở trên:
+## Cấu hình và chi phí
+
+| Biến thời gian chạy | Ý nghĩa |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | Điểm cuối tài nguyên HTTPS bắt buộc, không bao gồm đường dẫn API |
+| `AZURE_OPENAI_MODEL` | Tên triển khai; mặc định `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Ngân sách đầu ra bao gồm cả phần suy luận; mặc định 4096, phạm vi 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | Mức giá USD tùy chọn trên mỗi 1.000 token đầu vào |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | Mức giá USD tùy chọn trên mỗi 1.000 token đầu ra |
+
+Thiết lập **cả hai** mức giá hoặc không đặt mức nào. Nếu thiếu chúng, CLI sẽ báo cáo `not configured`,
+chứ không phải một ước tính 0 đô la gây hiểu lầm. Mức giá không bao giờ được suy ra từ
+tên triển khai. Các ước tính đã cấu hình không tính đến chiết khấu cho đầu vào được lưu trong bộ nhớ đệm, SKU/khu vực
+có khác biệt, các lần thử lại hoặc thuế; hãy xác minh [giá hiện hành](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+Để chọn một mô hình hiện tại khác, hãy thay đổi `openAIModelName`, `openAIModelVersion`,
+và `openAICapacity` trong `infra/main.bicep`, hãy kiểm tra vòng đời danh mục/SKU/hạn ngạch
+cấp phát lại. Biến mô hình trong thời gian chạy chỉ chọn một bản triển khai hiện có.
+Mẫu cố ý lược bỏ temperature, thông số không được hỗ trợ bởi mọi
+mô hình suy luận. Mẫu sử dụng `max_output_tokens` thay vì phiên bản cũ `max_tokens`.
+
+## Xác minh và khắc phục sự cố
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Thành công: API trả về HTTP 200 với `choices[0].message.content` và `usage`;
-kho lưu trữ liệt kê `openai-api-key` và `openai-endpoint`. Một triển khai ARM thành công
-một mình không xác minh được sự suy luận.
+Đây là các bài kiểm thử hồi quy mô phỏng, không phải bằng chứng về suy luận trên đám mây. Hãy xác minh suy luận trực tiếp
+bằng cách chạy CLI sau khi cấp phát. Kiểm tra khả năng ghi nhớ ngữ cảnh bằng cách yêu cầu nó ghi nhớ
+`cedar`, rồi hỏi từ nào bạn đã cung cấp. Cách diễn đạt chính xác của mô hình có thể khác nhau.
 
-## Tệp và cấu hình
+- **403:** kiểm tra tenant đã đăng nhập và `Cognitive Services OpenAI User` vai trò;
+  các lần gán vai trò mới có thể mất vài phút để có hiệu lực.
+- **404:** kiểm tra endpoint, tên deployment, trạng thái model và môi trường đã chọn.
+- **429:** chờ và xác minh hạn mức theo khu vực. Các lượt thất bại không được lưu vào lịch sử cục bộ.
+- **Phản hồi chưa hoàn chỉnh:** tăng ngân sách token đầu ra hoặc kiểm tra bộ lọc nội dung.
+- **Cuộc trò chuyện dài:** sử dụng `clear`; ví dụ không cắt bớt ngữ cảnh.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Các điểm cuối công khai được bật để phục vụ mục đích học tập. Hãy bổ sung xác thực ứng dụng và mạng
+các biện pháp kiểm soát, đánh giá, giám sát và lưu trữ trước khi xây dựng dịch vụ được lưu trữ.
+Dự án này không triển khai tác nhân, chuyển đổi dự phòng tự động hoặc các biện pháp gia cố để sẵn sàng cho môi trường sản xuất.
 
-Để thay đổi mô hình/phiên bản/công suất đã cấp, chỉnh sửa mặc định trong
-`infra/main.bicep` và chạy `azd provision`. Việc đặt `AZURE_OPENAI_MODEL` trong
-shell của bạn chỉ chọn **tên triển khai hiện có**; nó không triển khai mô hình khác.
+## Dọn dẹp
 
-| Biến thời gian chạy | Mặc định / nguồn |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Bắt buộc; đầu ra không bí mật azd |
-| `AZURE_OPENAI_API_KEY` | Bắt buộc; lấy từ Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; tên triển khai Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (phạm vi xác thực 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (phạm vi 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; tỷ lệ đầu vào chưa cache minh họa |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; tỷ lệ đầu ra minh họa |
-
-## Chi phí và giới hạn bảo mật
-
-Hiển thị chi phí là một **ước tính**, không phải hóa đơn Azure. Nó nhân lượng token API
-sử dụng với các tỷ lệ đã cấu hình và không tính đến giảm giá đầu vào đã được cache,
-khác biệt vùng/kích thước SKU, thuế, thay đổi giá hoặc các cuộc gọi thất bại/thử lại.
-Ghi đè **cả hai tỷ lệ** khi sử dụng mô hình hoặc SKU khác và xác minh
-[bảng giá Azure OpenAI hiện tại](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-Ví dụ minh họa, 100 yêu cầu sử dụng 500 token đầu vào chưa được lưu bộ nhớ đệm và 200 token đầu ra mỗi yêu cầu
-với mức phí mặc định là `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Các hoạt động Key Vault/lưu trữ chịu phí riêng. Không có phí cố định 50$/tháng
-cho CLI cục bộ này và không có máy chủ xử lý trong mẫu.
-
-Vault sử dụng chính sách truy cập cho chủ thể triển khai; đây không phải là ví dụ ứng dụng RBAC hoặc
-quản lý danh tính. Các điểm cuối công khai và xác thực bằng khóa API
-được sử dụng cho mục đích giảng dạy. Hạn chế quyền và thêm các kiểm soát danh tính/mạng phù hợp
-trước khi điều chỉnh cho môi trường sản xuất.
-
-## Các bài tập thực hành
-
-### 1. Xác minh ngữ cảnh và đặt lại nó
-
-**Bắt đầu:** chạy CLI. **Mục tiêu:** quan sát lịch sử.
-Nói “Nhớ từ cedar,” sau đó hỏi “Từ nào tôi đã yêu cầu bạn nhớ?”
-Chạy `stats`; hai lượt thành công nên tính là hai tin nhắn đã trao đổi.
-Chạy `clear` và `stats`; các tin nhắn đã trao đổi sẽ là không (tổng token vẫn giữ nguyên).
-Cách diễn đạt chính xác của mô hình không mang tính xác định.
-
-### 2. Thay đổi giới hạn phản hồi
-
-**Bắt đầu:** thoát CLI, giữ nguyên shell.
-Chạy `export AZURE_OPENAI_MAX_TOKENS=100`, khởi động lại `python src/chat.py`, và hỏi
-một lời giải thích ngắn gọn về azd. Kiểm tra rằng biểu ngữ hiển thị 100.
-Phục hồi với `unset AZURE_OPENAI_MAX_TOKENS`. Giới hạn phản hồi nhỏ hơn không
-làm giảm số token lịch sử đã gửi.
-
-### Các vấn đề phổ biến
-
-- **Thiếu biến môi trường:** việc cung cấp không xuất giá trị shell;
-  lặp lại các bước xuất. Một terminal mới cần các biến này lại.
-- **403 đọc Key Vault:** xác minh đăng ký/đăng nhập Azure CLI và chủ thể
-  trong chính sách truy cập kho. Việc thay đổi chính sách có thể mất thời gian để truyền đi.
-- **404 suy luận:** kiểm tra tên triển khai, điểm cuối và trạng thái triển khai.
-- **429 suy luận:** chờ giới hạn tần suất đặt lại; xác minh hạn ngạch mô hình theo khu vực.
-  CLI loại bỏ các lượt thất bại khỏi lịch sử nên việc thử lại sẽ không gây trùng lặp.
-- **Độ dài ngữ cảnh:** mẫu không cắt bớt các cuộc trò chuyện dài; sử dụng `clear`.
-- **Mô hình không khả dụng/ngưng sử dụng:** tham khảo tình trạng sẵn có của mô hình hiện tại và cập nhật
-  mô hình/phiên bản/SKU cùng nhau; phiên bản API và phiên bản mô hình là các thiết lập khác nhau.
-
-## Dọn dẹp và các bước tiếp theo
+Từ thư mục mẫu này, hãy xem xét các tài nguyên cụ thể trước khi xác nhận:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Giữ lại xóa mềm của Key Vault là bảy ngày; việc xoá hoàn toàn đòi hỏi quyền riêng biệt.
-Không có bộ kiểm thử cam kết; không chạy lệnh `pytest tests/` không tồn tại.
-Thêm kiểm thử API mô phỏng trước khi mở rộng mã.
+**Di chuyển:** các phiên bản cũ hơn đã tạo một tài khoản OpenAI dựa trên khóa API và Key
+Vault. Bản sửa đổi này tạo ra một tài khoản khác không cần mật khẩu/cấu trúc dự án.
+Sử dụng một **môi trường mới**, sau đó xem xét và xóa riêng mọi môi trường cũ;
+việc triển khai lại từng phần không tự động xóa các bí mật trong vault cũ/bí mật.
 
-[Ví dụ Container](../../../../examples/container-app) · [Kiến trúc bán lẻ mẫu](../retail-scenario.md) ·
-[Trang khóa học](../../README.md) · [Báo cáo sự cố](https://github.com/microsoft/AZD-for-beginners/issues)
+[API v1 và xác thực](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [Danh mục ví dụ](../README.md) · [Trang chủ khóa học](../../README.md)
 
 ---
 

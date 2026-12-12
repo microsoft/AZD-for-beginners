@@ -14,11 +14,11 @@ Có **bốn mẫu ứng dụng** và **một khung hạ tầng**:
 
 | Ví dụ | Triển khai cục bộ | Trọng tâm học tập | Cấp độ |
 |---|---|---|---|
-| [API Flask đơn giản](../../../examples/container-app/simple-flask-api) | API CRUD Flask, Dockerfile, Bicep, `azure.yaml` | Triển khai container, probes, nhật ký | Người mới bắt đầu |
-| [Microservices hai dịch vụ](../../../examples/container-app/microservices) | Gateway Node.js và dịch vụ sản phẩm Python chỉ đọc, Dockerfiles, Bicep, `azure.yaml` | Giao tiếp HTTPS nội bộ, mở rộng độc lập | Trung cấp |
-| [Ứng dụng cơ sở dữ liệu](../../../examples/database-app) | API đọc Flask, Azure SQL, App Service, Bicep, `azure.yaml` | Kết nối SQL, khởi tạo, nhật ký | Trung cấp |
-| [Chat Azure OpenAI](../../../examples/azure-openai-chat) | CLI Python cục bộ, Bicep Azure OpenAI và Key Vault, chỉ hạ tầng `azure.yaml` | Cung cấp mô hình, lịch sử trò chuyện, ước tính token | Trung cấp |
-| [Hạ tầng bán lẻ](../../../examples/retail-multiagent-arm-template) | Mẫu ARM, tham số, script triển khai Bash; chỉ **container hello-world** | Hạ tầng cho ứng dụng đa tác vụ trong tương lai | Nâng cao |
+| [API Flask đơn giản](../../../examples/container-app/simple-flask-api) | API CRUD bằng Flask, Dockerfile, Bicep, `azure.yaml` | Triển khai container, probe, nhật ký | Người mới bắt đầu |
+| [Vi dịch vụ gồm hai dịch vụ](../../../examples/container-app/microservices) | Cổng Node.js và dịch vụ sản phẩm Python chỉ đọc, Dockerfiles, Bicep, `azure.yaml` | Giao tiếp HTTPS nội bộ, mở rộng quy mô độc lập | Trung cấp |
+| [Ứng dụng cơ sở dữ liệu](../../../examples/database-app) | API đọc bằng Flask, Azure SQL, App Service, Bicep, `azure.yaml` | Kết nối SQL, khởi tạo, nhật ký | Trung cấp |
+| [Trò chuyện Azure OpenAI](../../../examples/azure-openai-chat) | CLI Python cục bộ, tài khoản Foundry không cần mật khẩu/dự án/Bicep mô hình, chỉ dành cho hạ tầng `azure.yaml` | Xác thực Entra, Responses v1, lịch sử trò chuyện | Trung cấp |
+| [Hạ tầng bán lẻ](../../../examples/retail-multiagent-arm-template) | Mẫu ARM, tham số, tập lệnh triển khai Bash; **chỉ gồm các container hello-world** | Hạ tầng cho một ứng dụng đa tác tử trong tương lai | Nâng cao |
 
 Kịch bản [bán lẻ](retail-scenario.md) là một **bản thiết kế kiến trúc**, không phải là
 triển khai đa tác nhân hoàn chỉnh. Không có mã đại lý bán lẻ, giao diện trò chuyện, bộ định tuyến
@@ -27,6 +27,20 @@ API, đường ống dữ liệu tìm kiếm, CLI đánh giá, failover tự đ�
 
 Tổng quan về [microservices](microservices/README.md) chỉ đến phần có thể chạy được
 mẫu hai dịch vụ; nó không phải là một thư mục triển khai khác.
+
+## Những gì đã được xác thực
+
+Bản [ghi xác thực ngày 10 tháng 12 năm 2026](VALIDATION.md) liệt kê các bước kiểm tra chính xác
+cho từng ứng dụng cục bộ sử dụng azd 1.40.2. Các bước này bao gồm kiểm tra HTTP thực tế,
+lời gọi mô hình không cần mật khẩu, kiểm tra tính bền vững của SQL và danh tính được quản lý, cùng
+dữ liệu đo từ xa liên dịch vụ ở những nơi đã triển khai. Ứng dụng trò chuyện vẫn là một
+CLI cục bộ gọi Azure, chứ không phải ứng dụng web được lưu trữ.
+
+Retail có bằng chứng về kiểm kê kho và suy luận embedding thành công, nhưng
+bộ khung đa vùng hoàn chỉnh vẫn bị chặn và không có ứng dụng agent hoạt động nào
+được cung cấp. Quá trình dựng đầy đủ image dev-container cũng thành công, cùng với hạn chế mạng gói mặc định sau khi tạo được ghi lại.
+Hãy xem bản dựng từ mã nguồn, bản dựng image, kiểm tra dịch vụ đang chạy và triển khai Azure hoàn chỉnh là các kết quả khác nhau.
+.
 
 ## Lộ trình học được đề xuất
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Mong đợi: HTTP 200 và JSON chứa `"status": "healthy"`.
 Bạn cần Docker đang chạy để xây dựng container cục bộ.
 
-Đối với chat, làm theo [chat README](azure-openai-chat/README.md): sử dụng
-`azd provision`, tải khóa API từ Key Vault vào shell hiện tại, cài đặt
-`src/requirements.txt`, và chạy `python src/chat.py`. Không có dịch vụ trò chuyện được lưu trữ.
+Để trò chuyện, hãy làm theo [README về chat](azure-openai-chat/README.md): sử dụng
+`azd provision`, tải endpoint không chứa thông tin bí mật/đầu ra triển khai, đăng nhập bằng
+Azure CLI, cài đặt `src/requirements.txt`, rồi chạy `python src/chat.py`.
+Không có dịch vụ chat được lưu trữ sẵn và cũng không có khóa API để truy xuất.
 
 Đối với bán lẻ, sử dụng [hướng dẫn ARM](retail-multiagent-arm-template/README.md).
 Nó không có `azure.yaml` và **không** được triển khai hoặc loại bỏ bởi `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Người quản lý của chúng chịu trách nhiệm hướng dẫn cài đặ
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Mẫu AI hội thoại |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Microservices Java |
 
+**Trạng thái upstream được kiểm tra ngày 10 tháng 12 năm 2026:** bốn `todo-*` kho lưu trữ
+và `contoso-chat` trong bảng này đã được **lưu trữ**. Chỉ giữ chúng làm
+tài liệu tham khảo lịch sử, không dùng làm điểm khởi đầu triển khai hiện tại. Năm kho lưu trữ còn lại
+không được lưu trữ. Bản [theo dõi được ghim](VALIDATION.md#external-source-pins-and-validation-scope)
+ghi nhận 11 lượt kiểm tra xây dựng thành phần/kiểm tra trên tổng số 20, bao gồm các phương thức vận chuyển gói công khai thay thế
+Đã có chín đơn vị vẫn bị chặn; không ứng dụng bên ngoài nào trong số này
+được triển khai mới trên Azure trong đợt kiểm tra này.
+
 Khám phá nhiều dự án hơn trong [thư viện mẫu AZD](https://azure.github.io/awesome-azd/).
 Đừng cho rằng một dự án bên ngoài hỗ trợ `azd` nếu không kiểm tra README hiện tại của nó.
 
@@ -127,9 +150,11 @@ chỉ mục này. Các tệp thực tế và ý tưởng mở rộng tùy chọn
 azd down
 ```
 
-Xem lại nhắc xóa. Với ngành bán lẻ, chỉ xóa nhóm tài nguyên riêng
-mà bạn đã tạo, sử dụng hướng dẫn trong tài liệu ARM của nó. Kiểm tra Quản lý Chi phí Azure
-sau khi dọn dẹp; dữ liệu thanh toán có thể đến muộn hơn.
+Xem lại lời nhắc xóa. Đối với môi trường bán lẻ, chỉ xóa nhóm tài nguyên chuyên dụng
+mà bạn đã tạo, theo hướng dẫn trong tài liệu ARM tương ứng. Kiểm tra Azure Cost Management
+sau khi dọn dẹp; dữ liệu thanh toán có thể đến muộn. Xác minh rằng việc xóa đã hoàn tất,
+chứ không chỉ mới được gửi đi. Đừng xóa các dự án Foundry được tái sử dụng hoặc xóa sạch
+các mục đã xóa mềm nếu chưa có đánh giá riêng về quyền sở hữu và phê duyệt rõ ràng.
 
 ## Đóng góp
 

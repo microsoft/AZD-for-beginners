@@ -27,13 +27,13 @@ flowchart LR
 
 ## דרישות מוקדמות
 
-- [azd היציבה הנוכחית](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (הגרסה שפורסמה בזמן הסקירה: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) לאימות.
-- Docker עם הדימון שלו פועל; נדרש לבניית תמונה מקומית ברירת מחדל.
-- מנוי Azure, הרשאות יצירת משאבים, ומכסת אזור אפליקציות מכולה.
-- Bash עבור הפקודות למטה (או PowerShell מקביל).
-- Python 3.11 לפיתוח מקומי אופציונלי.
+- [הגרסה היציבה הנוכחית של azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (גרסה מאומתת בעת הבדיקה, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) לצורך אימות.
+- Docker כשהדמון שלו פועל; הוא נדרש לבניית תמונה מקומית כברירת מחדל.
+- מינוי Azure, הרשאות ליצירת משאבים ולהקצאת תפקידים, ומכסת Container Apps אזורית.
+- Bash עבור הפקודות שלהלן (או PowerShell מקביל).
+- Python 3.15 לפיתוח מקומי אופציונלי.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ curl --fail-with-body "${API_URL}/health"
 שמשנה את התמונה, כניסה והבדיקות ל-port 8000.
 אל תמחק את פרמטרי הפריסה הללו.
 
+לצורך האינטגרציה, קלטי Bicep העיקריים נשארים `environmentName`, `location`,
+ואופציונליים `apiImage`. `main.parameters.json` מקשר אותם אל `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, וגם `SERVICE_API_IMAGE_NAME` (עם חלופת האתחול).
+פריסת השירות צורכת את הפלטים העיקריים `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, וגם `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+השתמשו ב־ `API_NAME`, `API_ENDPOINT`, וגם `AZURE_RESOURCE_GROUP` לאימות.
+אין פרטי אימות חדשים או פרמטרי הקצאה שהמשתמש צריך לספק.
+
 ## אימות CRUD
 
 הפעל את הפקודות הבאות ברצף כל עוד אותו שכפל פעיל:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-הצלחה: POST 201, קריאות/PUT 200, DELETE 204 ללא גוף, ואז פריט חסר 404.
-JSON עם פורמט שגוי/שאינו אובייקט או שם ריק מחזיר 400.
-אם פריט נעלם בין הבקשות, בדוק אתחול מחדש או קנה מידה לאפס;
-זו הגבלה מכוונת בזיכרון, לא אחסון מתמיד.
+הצלחה: POST 201, קריאות/PUT 200, DELETE 204 ללא גוף, ולאחר מכן פריט חסר 404.
+פגום/JSON שאינו אובייקט, שם ריק/שם שאינו מחרוזת, או תיאור שאינו מחרוזת
+מחזירים 400. בקשות לא תקינות אינן יוצרות פריטים או משנות אותם.
+אם פריט נעלם בין בקשות, בדקו אם הייתה הפעלה מחדש או מעבר לאפס מופעים;
+זוהי מגבלה מכוונת של אחסון בזיכרון, ולא בעיית התמדה.
 
 | נקודת קצה | מתודות |
 |---|---|
@@ -115,6 +124,12 @@ Application Insights מופעל אך **לא באינסטורומנטציה של 
 ערוך את `infra/app/api.bicep` עבור CPU/זיכרון, הגבלות שכפול, או כללי קנה מידה, ואז
 הרץ את `azd up`. ברירות המחדל הן 0.5 vCPU, 1 GiB, מינימום 0 / מקסימום 1 שכפל,
 וסף HTTP של 50 בקשות בו-זמנית. קנה מידה לאפס יכול להוסיף השהיית התחלה קרה.
+
+סיסמאות מנהל הרישום מושבתות. האפליקציה מושכת תמונות פרטיות באמצעות זהות מנוהלת משלה
+והקצאה המוגבלת לרישום `AcrPull` הקצאה.
+כשמתאימים את הדוגמה הזו, יש להשאיר את הזהות ואת הקצאת התפקיד עם מודול האפליקציה.
+שמות הסביבות מוגבלים ל־25 תווים, כדי שהשם שנוצר לאפליקציה יתאים למגבלת
+32 התווים של Container Apps.
 
 ערכי `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, או
 `SCALE_TO_ZERO_TIMEOUT` אקראיים **אינם מחוברים לתבנית או לאפליקציה זו**.
@@ -144,6 +159,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+תוצאת בדיקות המקור הצפויה: חמש בדיקות עוברות. הן מכסות CRUD, JSON פגום,
+קלט לא תקין ללא שינוי, בדיקת תקינות ונתיבים חסרים. התמונה פועלת כ־
+משתמש שאינו root עם worker יחיד של Gunicorn; אין להגדיל את מספר ה־workers בלי להחליף
+את המילון המקומי לתהליך. ראו את [מדריך בדיקות הגרסה ו־HTTP](../README.md#versions-and-local-regression-checks)
+למהדורות מקובעות, להפניות רשמיות, לתצורת מראה ולבדיקות במכולות אמיתיות.
 
 לשינויים בקוד בלבד לאחר הפריסה הראשונה, הרץ את `azd deploy api`.
 לשינויים ב-Bicep, הרץ את `azd up` כדי לפרוס מחדש ולפרסם.
