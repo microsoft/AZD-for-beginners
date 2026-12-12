@@ -27,13 +27,13 @@ krever delt vedvarende lagring. API-en har ingen autentisering eller autorisasjo
 
 ## Forutsetninger
 
-- [Nåværende stabile azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (utgitt versjon på vurderingstidspunkt: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for verifikasjon.
-- Docker med kjørende daemon; kreves for standard lokal bildebygging.
-- Azure-abonnement, tillatelser til å opprette ressurser, og Container Apps regional kvote.
+- [Gjeldende stabile azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (validert utgave på gjennomgangstidspunktet, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for verifisering.
+- Docker med daemonen kjørende; det kreves for standard lokal bygging av avbildninger.
+- Azure-abonnement, tillatelser til å opprette ressurser og tildele roller, samt regional kvote for Container Apps.
 - Bash for kommandoene nedenfor (eller tilsvarende PowerShell).
-- Python 3.11 for valgfri lokal utvikling.
+- Python 3.15 for valgfri lokal utvikling.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Første oppretting bruker et offentlig hello-world-bilde som lytter på port 80.
 tjenestedistribusjon, som bytter bilde, ingress og probes til port 8000.
 Ikke slett disse distribusjonsparameterne.
 
+For integrering forblir de viktigste Bicep-inndataene `environmentName`, `location`,
+og valgfrie `apiImage`. `main.parameters.json` binder disse til `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, og `SERVICE_API_IMAGE_NAME` (med reservealternativet for bootstrap).
+Tjenestedistribusjonen bruker hovedutdataene `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, og `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Bruk `API_NAME`, `API_ENDPOINT`, og `AZURE_RESOURCE_GROUP` for verifisering.
+Det kreves ingen nye legitimasjonsopplysninger eller klargjøringsparametere fra brukeren.
+
 ## Verifiser CRUD
 
 Kjør følgende sekvensielt mens samme replika er aktiv:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Suksess: POST 201, lese/PUT 200, DELETE 204 uten innhold, deretter manglende element 404.
-Feilformatert/ikke-objekt JSON eller tomt navn gir 400.
-Hvis et element forsvinner mellom forespørsler, sjekk omstart eller skalertil-null;
-dette er en bevisst in-memory begrensning, ikke varig lagring.
+Vellykket: POST 201, lesing/PUT 200, DELETE 204 uten body, deretter manglende element 404.
+Feilformatert/JSON som ikke er et objekt, en tom/navnstreng eller en beskrivelsesstreng som ikke er en streng
+returnerer 400. Ugyldige forespørsler oppretter eller endrer ikke elementer.
+Hvis et element forsvinner mellom forespørsler, bør du undersøke om det skyldes en omstart eller skalering til null;
+dette er en tilsiktet begrensning ved lagring i minnet, ikke vedvarende lagring.
 
 | Endepunkt | Metoder |
 |---|---|
@@ -115,6 +124,12 @@ bruk Container Apps/Log Analytics for stdout-logger.
 Rediger `infra/app/api.bicep` for CPU/minne, replika grenser, eller skaleringsregler, deretter
 kjør `azd up`. Standard er 0.5 vCPU, 1 GiB, minimum 0 / maksimum 1 replika, og en
 HTTP terskel på 50 samtidige forespørsler. Skalertil-null kan legge til kaldstart-latens.
+
+Passord for registeradministrator er deaktivert. Appen henter private avbildninger ved hjelp av sin
+egen administrerte identiteten og en registeravgrenset `AcrPull` tildeling. Behold identiteten
+og rolletildelingen sammen med appmodulen når du tilpasser dette eksemplet.
+Miljønavn er begrenset til 25 tegn, slik at det genererte appnavnet får plass innenfor
+grensen på 32 tegn for Container Apps.
 
 Vilkårlige `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, eller
 `SCALE_TO_ZERO_TIMEOUT` verdier er **ikke koblet til denne malen eller appen**.
@@ -144,6 +159,7 @@ Fra denne eksempel-mappen:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Eller bygg og kjør det faktiske bildet:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Forventet resultat fra kildetestene: fem tester består. De dekker CRUD, feilformatert JSON,
+ugyldige inndata uten endringer, helsesjekk og manglende ruter. Containerbildet kjører som en
+ikke-root-bruker med én Gunicorn-arbeider; ikke øk antallet arbeidere uten å erstatte
+den prosesslokale ordboken. Se [versjons- og HTTP-testveiledningen](../README.md#versions-and-local-regression-checks)
+for låste utgivelser, offisielle referanser, speilkonfigurasjon og tester i ekte containere.
 
 For kodeendringer etter første distribusjon, kjør `azd deploy api`.
 For Bicep-endringer, kjør `azd up` for å gjenopprette og distribuere.

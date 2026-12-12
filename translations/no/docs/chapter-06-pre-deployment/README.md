@@ -1,23 +1,26 @@
-# Kapittel 6: Forhåndsplanlegging og validering før distribusjon
+# Kapittel 6: Planlegging og validering før distribusjon
 
-**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varighet**: 2–4 timer lesing; ekstra tid for tilpassede laboratorier | **⭐ Vanskelighetsgrad**: Middels–Avansert
+**📚 Kurs**: [AZD for nybegynnere](../../README.md) | **⏱Varighet**: 2–4 timer lesing; ekstra tid til tilpassede laboratorieøvelser | **⭐ Kompleksitet**: Middels–avansert
 
 ---
 
 ## Oversikt
 
-Dette kapitlet dekker viktige planleggings- og valideringstrinn før distribusjon av applikasjonen din. Lær å unngå kostbare feil med riktig kapasitetsplanlegging, SKU-valg og forhåndssjekker.
+Dette kapittelet tar for seg viktige trinn for planlegging og validering før du distribuerer programmet ditt. Lær hvordan du unngår kostbare feil med god kapasitetsplanlegging, valg av SKU og forhåndskontroller.
 
-> Kommandoveiledning gjennomgått mot utgitt `azd 1.37.2` referanse. Sky-distribusjoner ble ikke utført. De lengre leksjonene inkluderer illustrerende fragmenter, ikke komplette lokale distribusjonsprosjekter.
+> **Omfang:** Veiledningen for kommandoene i kapittelet ble gjennomgått mot `azd 1.37.2`
+> i november. Den separate [valideringen av desembereksempelet](../../examples/VALIDATION.md)
+> bruker `azd 1.40.2` og viser at forhåndsvisninger og kvoter ikke er kapasitets
+> reservasjoner. Lengre leksjonsfragmenter er ikke komplette distribusjonsprosjekter.
 
 ## Læringsmål
 
-Ved å fullføre dette kapittelet vil du:
-- Kjøre forhåndssjekker før distribusjon
-- Planlegge kapasitet og estimere ressursbehov
-- Velge passende SKUs for kostnadsoptimalisering
+Når du har fullført dette kapittelet, kan du:
+- Kjøre forhåndskontroller før distribusjon
+- Planlegge kapasitet og anslå ressursbehov
+- Velge passende SKU-er for kostnadsoptimalisering
 - Konfigurere Application Insights for overvåking
-- Forstå mønstre for koordinering av flere agenter og deres distribusjonsbehov
+- Forstå mønstre for koordinering av flere agenter og kravene til distribusjon av dem
 
 ---
 
@@ -25,15 +28,15 @@ Ved å fullføre dette kapittelet vil du:
 
 | # | Leksjon | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Forhåndssjekker](preflight-checks.md) | Valider konfigurasjon før distribusjon | 15 min |
-| 2 | [Kapasitetsplanlegging](capacity-planning.md) | Estimer ressursbehov | 20 min |
-| 3 | [SKU-valg](sku-selection.md) | Velg passende prisskalaer | 15 min |
-| 4 | [Application Insights](application-insights.md) | Konfigurer overvåking | 20 min |
-| 5 | [Koordineringsmønstre](coordination-patterns.md) | Avansert orkestreringsdesign for flere agenter | 60–75 min |
+| 1 | [Forhåndskontroller](preflight-checks.md) | Validere konfigurasjonen før distribusjon | 15 min |
+| 2 | [Kapasitetsplanlegging](capacity-planning.md) | Anslå ressursbehov | 20 min |
+| 3 | [Valg av SKU](sku-selection.md) | Velge passende prisnivåer | 15 min |
+| 4 | [Application Insights](application-insights.md) | Konfigurere overvåking | 20 min |
+| 5 | [Koordineringsmønstre](coordination-patterns.md) | Avansert utforming av orkestrering med flere agenter | 60–75 min |
 
 ---
 
-## 🚀 Rask start
+## 🚀 Hurtigstart
 
 ```bash
 # Check subscription quotas
@@ -55,29 +58,29 @@ azd env get-values
 
 ### Før `azd provision`
 
-- [ ] Kvote verifisert for region
-- [ ] SKUs valgt passende
-- [ ] Kostnadsestimat gjennomgått
-- [ ] Navnekonvensjon konsistent
-- [ ] Sikkerhet/RBAC konfigurert
+- [ ] Kvoten er bekreftet for regionen
+- [ ] SKU-er er valgt på passende måte
+- [ ] Kostnadsoverslaget er gjennomgått
+- [ ] Navnekonvensjonen er konsekvent
+- [ ] Sikkerhet/RBAC er konfigurert
 
 ### Før `azd deploy`
 
-- [ ] Miljøvariabler satt
-- [ ] Hemmeligheter i Key Vault
-- [ ] Tilkoblingsstrenger verifisert
-- [ ] Helsekontroller konfigurert
+- [ ] Miljøvariabler er angitt
+- [ ] Hemmeligheter ligger i Key Vault
+- [ ] Tilkoblingsstrenger er bekreftet
+- [ ] Helsesjekker er konfigurert
 
 ---
 
-## 💰 Veiledning for SKU-valg
+## 💰 Veiledning for valg av SKU
 
 | Arbeidsbelastning | Utvikling | Produksjon |
 |----------|-------------|------------|
-| Container Apps | Consumption | Consumption eller dedikert arbeidsprofil, basert på målt belastning |
+| Container Apps | Forbruk | Forbruk eller dedikert arbeidsbelastningsprofil, basert på målt belastning |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI-modeller | Støttet betalingsmodell for bruk | Betaling etter bruk eller forhåndsallokert gjennomstrømning; avhengig av modell/region |
-| AI Search | Gratis/Basic innenfor grenser | Basic eller Standard-nivå tilpasset indeks, replikater og spørringsbelastning |
+| Azure OpenAI-modeller | Støttet distribusjonstype med betaling etter forbruk | Betaling etter forbruk eller klargjort gjennomstrømming; modell/avhengig av regionen |
+| AI Search | Gratis/Basic innenfor grensene | Basic- eller Standard-nivå dimensjonert etter indeks, replikaer og spørringsbelastning |
 
 ---
 

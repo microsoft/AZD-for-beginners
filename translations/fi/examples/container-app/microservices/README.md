@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 Tuotekatalogi sisältää viisi kiinteää tuotetta muistissa. **POST-, PUT- tai DELETE-käsittelijöitä ei ole**,
@@ -29,10 +29,10 @@ Portti ei tunnista käyttäjiä; sisäinen sisäänkäynti ei korvaa sovelluksen
 
 ## Ennen aloittamista
 
-Suorita ensin [single Flask API](../../../../../examples/container-app/simple-flask-api).
-Asenna nykyinen vakaa azd (julkaisu tarkastushetkellä: 1.37.2), Azure CLI
-ja Docker, jonka daemon on käynnissä. Tarvitset Azure-tilauksen, resurssien
-luontioikeudet ja Container Apps -aluekiintiön.
+Suorita [yksittäinen Flask-rajapinta](../../../../../examples/container-app/simple-flask-api) ensin.
+Asenna ajantasainen vakaa azd (10.12.2026 vahvistettu julkaisu: 1.40.1), Azure CLI,
+ja Docker, jonka taustaprosessi on käynnissä. Tarvitset Azure-tilauksen, resurssien
+luonti- ja roolimääritysoikeudet sekä Container Apps -palvelun alueellisen kiintiön.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ hakea olemattomia kuvia tyhjästä rekisteristä. Palvelukohtaiset Bicep-moduuli
 ja parametritiedostot korvaavat ne rakennetuilla kuville ja sovelluksen porteilla/tarkastuskojeilla aikana
 `azd deploy`. Pääparametrit säilyttävät julkaistut kuvanimet myöhempää käyttöönottoa varten.
 
+Integrointia varten tärkeimmät syötteet ovat edelleen `environmentName`, `location`,
+`apiGatewayImage`, ja `productServiceImage`. Kuvan arvot vastaavat
+`SERVICE_API_GATEWAY_IMAGE_NAME` ja `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Palvelun parametrit käyttävät `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, ja `PRODUCT_SERVICE_HOST` tulosteita. Rekisterin päätepiste
+on `AZURE_CONTAINER_REGISTRY_ENDPOINT`; julkinen varmennuksen päätepiste on
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` on sisäinen HTTPS-URL-osoite.
+Uusia käyttäjän antamia tunnistetietoja tai käyttöönoton parametreja ei ole.
+
 ## Palvelut ja verkotus
 
 | Palvelu | Altistettavat päätepisteet | Oletusresurssit |
@@ -85,9 +95,11 @@ uudelleenohjaus; HTTPS vastaa määritettyä ingressiä. Lyhyen DNS-nimen on vas
 **varsinaista Container Appin nimeä**, ei loogista palveluavainta `product-service`.
 Älä yritä kutsua sisäistä URL-osoitetta suoraan läppäriltäsi.
 
-Reitittimellä on viiden sekunnin aikakatkaisu tuotekutsuille. Puuttuvat tuote-ID:t
-näkyvät virhekoodina 404; kuljetusvirheet/muut taustajärjestelmän virheet palauttavat 503. Reititin
-`/health` tarkistaa vain reitittimen, ei taustajärjestelmän saatavuutta.
+Yhdyskäytävässä on viiden sekunnin aikakatkaisu tuotekutsuille. Puuttuvat tuotetunnukset
+välittyvät 404-virheinä; siirtovirheet/muut taustajärjestelmän virheet palauttavat 503. Yhdyskäytävä
+`/health` tarkistaa vain yhdyskäytävän, ei taustajärjestelmän käytettävyyttä.
+Vastaukset eivät paljasta taustajärjestelmien osoitteita tai poikkeusten tietoja. Virheellinen JSON
+palauttaa 400, liian suuri JSON-runko palauttaa 413, ja tuntemattomat reitit palauttavat JSON-muotoisen 404-virheen.
 
 ## Tiedostot ja asetukset
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Node-kuvassa käytetään Node 22:ta; Python-kuvassa käytetään Python 3.11:ta. Molemmat sitoutuvat
-`0.0.0.0`. Ingress/probes käyttävät portteja 8080 (gateway) ja 8000 (tuote) vastaavasti.
+Node-kuva käyttää Node 26 LTS:ää; Python-kuva käyttää Python 3.15:tä, joka täyttää
+Microsoft OpenTelemetry 1.6.0:n `Python >=3.10` vaatimuksen. Molemmat suoritetaan ei-root-käyttäjinä ja sidotaan osoitteeseen
+`0.0.0.0`Ingress/koettimet käyttävät porttia 8080 (yhdyskäytävä) ja porttia 8000 (tuote), vastaavasti.
+Yksityisten kuvien noutamiseen käytetään erillisiä hallittuja identiteettejä, joilla on rekisteriin rajatut `AcrPull`,
+eikä rekisterin järjestelmänvalvojan salasanoja. Rekisterin järjestelmänvalvojan tili on poistettu käytöstä.
+
+Käytä lähdekoodin regressiotesteihin paikallisesti Python 3.15:tä ja Node.js 26.12.1:tä tai uudempaa 26.x-versiota:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Odotettavissa: kuusi tuotetestiä ja kahdeksan Node-testitulosta menee läpi. Yhdyskäytävätestit
+testaavat paikallista testitaustajärjestelmää, mukaan lukien aikakatkaisun, yhteyden katkeamisen ja taustajärjestelmän 500-virheen,
+404-virheen, virheelliset tunnisteet, virheellisen JSONin ja liian suuren syötteen. Ne eivät tarvitse Azureen liittyviä
+tunnistetietoja. Käytössä olevan telemetrian regressiotestit testaavat myös oikeita SDK:ita uusissa
+prosesseissa ja tallentavat span-tiedot paikallisesti sen sijaan, että ne lähetettäisiin Azureen.
+Katso [versio- ja HTTP-testausoppaasta](../README.md#versions-and-local-regression-checks)
+tarkat vakaat julkaisuversiot, viralliset lähteet ja valinnaiset pakettipeilin koontiargumentit.
 
 ## Paikallinen kehitys Dockerin avulla
 
@@ -129,9 +164,10 @@ yhdestä säilöstä toiseen saapumiseksi**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` avaa portaalinäkymän; se ei suoratoista terminaalin lokeja.
-Node SDK kerää gateway-pyynnöt/riippuvuudet. Pythonin `AzureLogHandler`
-vie **lokijäljet**, ei automaattisia Flask-pyyntöjä, SQL-riippuvuuksia tai täydellisiä
-hajautettuja jälkiä. OpenCensus on vanhentunut SDK; suosittelemme Azure Monitor OpenTelemetryä
-tämän mallin laajentamiseen.
+`azd monitor --logs` avaa portaalinäkymän; se ei suoratoista päätelokin tietoja.
+Node SDK:n on käynnistyttävä **ennen kuin Express ja Axios ladataan**. Application
+Insights 3.17.1 tukee testattua Node.js 26.15.0 -suoritusaikaa (sen Node 26 -moottorin
+versioalue on `^26.12.1`). npm override -määritykset pitävät tarkoituksella sen viejän versiossa
+`1.0.0-beta.47`, joka vastaa Azure Monitor 1.21.0:n riippuvuutta, sekä OpenTelemetry API
+versiossa `1.9.1`, SDK 2.x:n vertaisriippuvuusalueen sisällä. Viejä `beta.48` tuo mukanaan SDK 3.x:n
+riippuvuuksia; molempien API-sukupolvien salliminen tässä riippuvuusgraafissa aiheutti rekisteröintivirheitä
+ja sai tracer-palveluntarjoajan olemaan tekemättä mitään. Pidä nämä yhteensopivuusrajoitukset voimassa, kunnes
+päivitys läpäisee käytössä olevan telemetrian regressiotestin.
+HTTP-instrumentoinnin override-määritys lukitsee `@opentelemetry/instrumentation-http` versioon
+`0.222.0` korjatakseen [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Tämä julkaisu peittää tunnetut arkaluonteiset kyselyparametrit, kuten allekirjoitettujen URL-osoitteiden
+tunnistetiedot, saapuvien pyyntöjen span-tiedoista. Telemetrian regressiotesti tarkistaa tämän
+peittämisen ja säilyttää samalla ei-arkaluonteiset kyselyparametrit.
+
+Node SDK kerää yhdyskäytävän pyyntöjä/riippuvuuksia. Python käyttää tuettua
+`microsoft-opentelemetry` jakelua, ei käytöstä poistettua OpenCensusia. Ennen Flaskin luomista,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+määrittää automaattisen Flask-pyyntöjen instrumentoinnin sekä tuettujen riippuvuuksien
+instrumentoinnin ja sovelluslokit. Tuo `Flask` **vasta** kyseisen kutsun jälkeen: instrumentointiohjelma
+korvaa `flask.Flask`, joten aiempi `from flask import Flask`
+säilyttää luokan ilman instrumentointia, vaikka lokitus ja HTTP-riippuvuudet toimisivat.
+Distro lukee
+`APPLICATIONINSIGHTS_CONNECTION_STRING` ympäristöstä, johon se lisätään
+Container Apps -salaisuutena Bicepin avulla. Telemetriaviejää ei käynnistetä, jos kyseinen arvo
+puuttuu, joten paikalliset testit toimivat ilman verkkoyhteyttä. Noden ja Pythonin instrumentoinnin pitäisi
+välittää standardin mukaista jäljityskontekstia; Azuren tietojen vastaanotto ja palvelujen välinen korrelaatio
+vaativat silti käyttöönoton varmistamista.
+
+Saapuvien HTTP SERVER -spanien pitäisi täyttää `requests`; lähtevien HTTP CLIENT -
+spanit täyttävät `dependencies`. Pythonin `logger.info` viestit täyttävät `traces`,
+eivät `requests`, vaikka niiden tekstissä lukisi ”Request”. Gatewayn `console.log`
+viestit pysyvät stdout-lokeina; konsolin telemetriaa ei ole otettu käyttöön. Otanta ja
+tiedon sisäänlukuviive tarkoittavat, ettei näissä taulukoissa välttämättä ole yhtä monta riviä.
+Asettamaton runtime-muuttuja `OTEL_SERVICE_NAME` tuottaa vararoolin, kuten
+`unknown_service:python3.15`; tämä ei yksin tarkoita, että pyyntöjen jäljitys olisi rikki.
+Kyseistä runtime-muuttujaa ei tällä hetkellä lisätä Bicepillä eikä yhdistetä azd env -arvoista.
 
 Application Insights Logsissa luo pyyntöjä ja tarkastele:
 
@@ -234,20 +302,24 @@ kopioiden tunnit, pyynnöt, rekisteri ja lokien säilytys
 [Azure-hinnoittelulaskin](https://azure.microsoft.com/pricing/calculator/).
 Poista oppimateriaali viipymättä.
 
-Tuotantotyö sisältää todennuksen/valtuutuksen, rajattuja hallittuja henkilöllisyyksiä,
-pysyvää dataa, syötteen/vastauksen validoinnin, tuetun havaittavuuden instrumentoinnin,
-kuormituksen/virheiden testauksen, CI/CD:n, hälytykset ja palautusmenettelyt. Tilauspalvelun,
-jonon tai tietokannan lisääminen on erillinen toteutustehtävä, ei valmis
-harjoitus tai täällä jo saatavilla oleva ominaisuus.
+Tuotantotyöhön kuuluu todennus/valtuutus, rajatut hallitut identiteetit,
+pysyvä data, syötteen/vastauksen validointi, havainnoitavuuden varmistaminen,
+kuormitus/vikatestaus, CI/CD, hälytykset ja palautumismenettelyt. Tilaus
+palvelun, jonon tai tietokannan lisääminen on erillinen toteutustehtävä, ei valmis
+harjoitus eikä ominaisuus, joka olisi jo täällä käytettävissä.
 
 ## Vianmääritys ja siivous
 
-- **Kuvaa ei löydy ensimmäisessä provisiossa:** aloituksen tulee käyttää julkista kuvaa;
-  tarkista pääkuvaparametrien oletukset ja käyttöönoton moduulimäärittelyt.
-- **503 tuotetta:** tarkista tuotelokit, kuvan revisio ja injektoitu sisäinen HTTPS URL.
-- **404 odottamaton polku:** tuotteen API on vain luku -tilassa; varmista reitti, ei olematonta CRUD-käsittelijää.
-- **Ei telemetriaa:** tarkista ajoajan yhteysmerkkijonot paljastamatta niitä ja
-  salli viive syötteessä. Pythonin pyyntötaulut eivät täyty sen lokikäsittelijällä.
+- **Kuvaa ei löytynyt ensimmäisen käyttöönoton aikana:** käynnistysprosessin tulisi käyttää julkista levykuvaa;
+  varmista, että pääkuvan parametrin oletusarvot ja käyttöönottomoduulin yhdistämismääritykset ovat oikein.
+- **Tuotteiden 503-virhe:** tarkista tuotteen lokit, levykuvan versio ja injektoitu sisäinen HTTPS-URL-osoite.
+- **404 odottamaton polku:** tuote-API on vain luku -tilassa; tarkista reitti, älä olematonta CRUD-käsittelijää.
+- **Ei telemetriaa:** tarkista suorituksenaikaiset yhteysmerkkijonot paljastamatta niitä ja
+  varaa aikaa tietojen vastaanotolle. Varmista, että yhteysmerkkijonon ympäristömuuttuja on
+  määritetty ennen käynnistystä; paikalliset ajot jättävät telemetrian tarkoituksella pois käytöstä.
+  Pidä SDK:n käynnistys ennen sovelluskehysten tuonteja ja asenna versionhallintaan tallennettu lukitustiedosto
+  komennolla `npm ci`; OpenTelemetry API:n eri sukupolvien yhdistelmä voi poistaa
+  Node-palveluntarjoajan käytöstä huomaamatta. Pelkät lokiin kirjatut jäljet eivät todista Flask-pyyntöjen instrumentoinnin toimivuutta.
 
 Tästä esimerkkihakemistosta:
 

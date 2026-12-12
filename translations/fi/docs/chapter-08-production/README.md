@@ -1,25 +1,29 @@
-# Luku 8: Tuotanto- ja yrityskäytännöt
+# Luku 8: Tuotanto- ja yritysmallit
 
-**📚 Kurssi**: [AZD Aloittelijoille](../../README.md) | **⏱️ Kesto**: 2-3 tuntia | **⭐ Vaativuus**: Edistynyt
+**📚 Kurssi**: [AZD For Beginners](../../README.md) | **⏱Kesto**: 2–3 tuntia | **⭐ Vaativuus**: Edistynyt
 
 ---
 
 ## Yleiskatsaus
 
-Tässä luvussa käsitellään yrityskäyttöön soveltuvia käyttöönottoja, turvallisuuden vahvistamista, valvontaa ja kustannusten optimointia tuotannon tekoälytyökuormille.
+Tässä luvussa käsitellään yrityskäyttöön soveltuvia käyttöönottomalleja, tietoturvan vahvistamista, valvontaa ja tuotantokäytön tekoälykuormien kustannusten optimointia.
 
-Tämä on arkkitehtuuriviite, ei täydellinen käyttöön sopiva tuotantomalli. Esimerkit jättävät pois integraatiotiedot, jotka tulee antaa ja testata omassa sovelluksessasi; tarkistuslistan lukeminen ei takaa tuotantovalmiutta.
+Tämä on arkkitehtuuriviite, ei täydellinen käyttöönotettava tuotantomalli. Esimerkeistä puuttuu integraatiotietoja, jotka sinun on lisättävä ja testattava omassa sovelluksessasi. Tarkistuslistan lukeminen ei takaa valmiutta tuotantokäyttöön.
 
-> **Foundryn GA-päivitys (2026-11-09):** Käytä `azd >= 1.37.0` ja yleisesti saatavilla olevaa `microsoft.foundry` 1.0 -pakettia Foundry-työnkuluille; arvioinnit asennetaan erikseen. Katso [julkaisun laajuus ja migraatio](production-ai-practices.md#recent-release-changes-and-fixes) sekä [valtuutettu putkiesimerkki](production-ai-practices.md#cicd-pipeline-configuration). Tämä on dokumentaation katsaus, ei suoran käyttöönoton vahvistus tai kattava GA-status valinnaisille esikatseluominaisuuksille.
+> **Foundryn GA-päivitys (2026-11-09):** Käytä `azd >= 1.37.0` ja yleisesti saatavilla olevaa `microsoft.foundry` 1.0-pakettia Foundry-työnkulkuun; arvioinnit asennetaan erikseen. Katso [julkaisun laajuus ja siirtyminen](production-ai-practices.md#recent-release-changes-and-fixes) sekä [todennettu pipeline-esimerkki](production-ai-practices.md#cicd-pipeline-configuration). Tämä on dokumentaation tarkistus, ei käynnissä olevan käyttöönoton validointi eikä kaikkien valinnaisten esikatseluominaisuuksien yleisen saatavuuden vahvistus.
+
+> **Esimerkkinäyttö (2026-12-10):** Katso [azd 1.40.2:n validointitietue](../../examples/VALIDATION.md)
+> yksittäisten käynnissä olevan sovelluksen tarkistusten ja jäljellä olevien puutteiden osalta. Nämä tarkistukset eivät
+> osoita tuotantovalmiutta, häiriönsietokykyä tai tässä kuvattujen mallien käyttöönottoa.
 
 ## Oppimistavoitteet
 
-Tässä luvussa opit:
-- Ottamaan käyttöön monialueiset vikasietoiset sovellukset
-- Toteuttamaan yritysturvallisuusmalleja
-- Konfiguroimaan kattava valvonta
-- Optimoimaan kustannuksia laajassa mittakaavassa
-- Määrittämään CI/CD-putket AZD:llä
+Tämän luvun suoritettuasi osaat:
+- ottaa käyttöön usean alueen häiriönsietokykyisiä sovelluksia
+- toteuttaa yritystason tietoturvamalleja
+- määrittää kattavan valvonnan
+- optimoida kustannuksia suuressa mittakaavassa
+- CI/CD-putket AZD:n avulla
 
 ---
 
@@ -27,25 +31,25 @@ Tässä luvussa opit:
 
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [Tuotannon tekoälykäytännöt](production-ai-practices.md) | Yrityskäyttöön soveltuvat mallit | 90 min |
+| 1 | [Tekoälyn tuotantokäytännöt](production-ai-practices.md) | Yritystason käyttöönottomallit | 90 min |
 
 ---
 
-## 🚀 Tuotannon tarkistuslista
+## 🚀 Tuotantokäytön tarkistuslista
 
-- [ ] Monialueinen käyttöönotto vikasietoisuutta varten
+- [ ] Usean alueen käyttöönotto häiriönsietokyvyn varmistamiseksi
 - [ ] Hallittu identiteetti todennukseen (ei avaimia)
 - [ ] Application Insights valvontaan
-- [ ] Kustannusbudjetit ja hälytykset konfiguroituina
-- [ ] Turvallisuusskannaus aktivoitu
-- [ ] CI/CD-putken integrointi
-- [ ] Varmuuskopiointisuunnitelma
+- [ ] Kustannusbudjetit ja hälytykset määritetty
+- [ ] Tietoturvatarkistus käytössä
+- [ ] CI/CD-putkien integrointi
+- [ ] Katastrofista palautumisen suunnitelma
 
 ---
 
 ## 🏗️ Arkkitehtuurimallit
 
-### Malli 1: Mikroserviisit AI
+### Malli 1: Tekoälyn mikropalvelut
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Malli 2: Tapahtumapohjainen AI
+### Malli 2: Tapahtumapohjainen tekoäly
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Turvallisuuden parhaat käytännöt
+## 🔐 Tietoturvan parhaat käytännöt
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,20 +87,20 @@ properties: {
 
 ---
 
-## 💰 Kustannusoptimointi
+## 💰 Kustannusten optimointi
 
-| Strategia | Päärajoitus |
+| Strategia | Keskeinen rajoite |
 |----------|---------|
-| Skaalaa nollaan (Container Apps) | Tarvitsee sopivan laukaisimen; muut palvelut tuottavat edelleen kustannuksia |
-| Käytä kulutustasoja kehityksessä | Vertaa valittua palvelun hinnoittelua ja työkuormaa |
-| Aikataulutettu skaalaus | Skaalaa tuetun infrastruktuurin/automaation kautta |
-| Varaus/provisioitu kapasiteetti | Vain kun tuettu; sitoumukset voivat lisätä käyttämättömiä kustannuksia |
+| Skaalaa nollaan (Container Apps) | Edellyttää soveltuvaa käynnistintä; muista palveluista aiheutuu silti kustannuksia |
+| Käytä kehitysympäristössä kulutukseen perustuvia tasoja | Vertaa valittujen palveluiden hinnoittelua ja kuormitusta |
+| Ajastettu skaalaus | Skaalaa tuetun infrastruktuurin/automaatiolla |
+| Varaussopimukset/varattu kapasiteetti | Vain tuen piirissä olevissa tilanteissa; sitoumukset voivat kasvattaa käyttämättömyyden kustannuksia |
 
-Käytä [täydellistä budjettimallia](production-ai-practices.md#2-cost-monitoring-and-budgets) kelvollisella aloituspäivällä, laskutusalueella, vastaanottajilla ja käyttöoikeuksilla. Budjetti lähettää hälytyksiä; se ei rajoita menoja. Säästöt riippuvat mitatusta käytöstä, eivätkä ole taattuja prosentteja.
+Käytä [täydellistä budjettiresurssimallia](production-ai-practices.md#2-cost-monitoring-and-budgets) ja anna kelvollinen aloituspäivä, laskutuslaajuus, vastaanottajat ja tarvittavat käyttöoikeudet. Budjetti lähettää hälytyksiä, mutta ei rajoita kulutusta. Säästöt riippuvat mitatusta käyttöasteesta, eikä niitä voida taata prosentteina.
 
 ---
 
-## 📊 Valvonnan asetukset
+## 📊 Valvonnan määritys
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -111,18 +115,18 @@ az monitor metrics list --resource <resource-id>
 
 ---
 
-## 🔗 Navigointi
+## 🔗 Siirtyminen
 
 | Suunta | Luku |
 |-----------|---------|
-| **Edellinen** | [Luku 7: Ongelmien ratkominen](../chapter-07-troubleshooting/README.md) |
-| **Kurssi valmis** | [Kurssin koti](../../README.md) |
+| **Edellinen** | [Luku 7: Vianmääritys](../chapter-07-troubleshooting/README.md) |
+| **Kurssi suoritettu** | [Kurssin etusivu](../../README.md) |
 
 ---
 
-## 📖 Aiheeseen liittyvät resurssit
+## 📖 Aiheeseen liittyviä resursseja
 
-- [AI-agenttien opas](../chapter-02-ai-development/agents.md)
+- [Tekoälyagenttien opas](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 - [Moniagenttiratkaisut](../chapter-05-multi-agent/README.md)
 - [Mikropalveluesimerkki](../../examples/microservices/README.md)

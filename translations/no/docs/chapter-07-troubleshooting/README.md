@@ -1,38 +1,41 @@
-# Kapittel 7: Feilsøking og Debugging
+# Kapittel 7: Feilsøking og avlusning
 
-**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varighet**: 1-1,5 timer | **⭐ Vanskelighetsgrad**: Middels
+**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Varighet**: 1–1,5 timer | **⭐ Vanskelighetsgrad**: Middels
 
 ---
 
 ## Oversikt
 
-Dette kapittelet hjelper deg med å diagnostisere og løse vanlige problemer ved bruk av Azure Developer CLI. Fra distribusjonsfeil til AI-spesifikke problemer.
+Dette kapittelet hjelper deg med å diagnostisere og løse vanlige problemer når du arbeider med Azure Developer CLI. Her ser vi på alt fra distribusjonsfeil til AI-spesifikke problemer.
 
-> Kommando-veiledning gjennomgått mot den utgitte `azd 1.37.2` referansen. Sky-distribusjoner ble ikke utført. Bytt ut eksempelressursnavn og IDer før du bruker kommandoene.
+> **Omfang for gjennomgang:** Veiledningen for kommandoer i kapittelet ble kontrollert mot `azd 1.37.2`
+> i november. Den separate [valideringen av eksempler i desember](../../examples/VALIDATION.md)
+> bruker `azd 1.40.2` og registrerer faktiske tjenestefeil og begrensninger.
+> Erstatt eksemplenes ressursnavn og ID-er; publiser aldri rå, private diagnostikkdata.
 
 ## Læringsmål
 
-Ved å fullføre dette kapitlet vil du:
-- Diagnostisere vanlige AZD distribusjonsfeil
-- Feilsøke autentiserings- og tillatelsesproblemer
-- Løse AI-tjeneste tilkoblingsproblemer
-- Bruke Azure Portal og CLI for feilsøking
+Når du har fullført dette kapittelet, kan du:
+- Diagnostisere vanlige AZD-distribusjonsfeil
+- Feilsøke problemer med autentisering og tillatelser
+- Løse problemer med tilkobling til AI-tjenester
+- Bruke Azure Portal og CLI til feilsøking
 
 ---
 
-## 📚 Lekser
+## 📚 Leksjoner
 
 | # | Leksjon | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Vanlige Problemer](common-issues.md) | Ofte møtte problemer | 30 min |
-| 2 | [Debuggingguide](debugging.md) | Trinn-for-trinn feilsøking | 45 min |
-| 3 | [AI Feilsøking](ai-troubleshooting.md) | AI-spesifikke problemer | 30 min |
+| 1 | [Vanlige problemer](common-issues.md) | Problemer som ofte oppstår | 30 min |
+| 2 | [Feilsøkingsveiledning](debugging.md) | Trinnvise strategier for feilsøking | 45 min |
+| 3 | [Feilsøking av AI](ai-troubleshooting.md) | AI-spesifikke problemer | 30 min |
 
 ---
 
-## 🚨 Rask Løsning
+## 🚨 Raske løsninger
 
-### Autentiseringsproblemer
+### Problemer med autentisering
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Problemer med Tilordning
+### Feil under klargjøring
 ```bash
 azd show
 azd monitor --logs
@@ -51,38 +54,38 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Ressurskonflikter
-Undersøk først eksisterende ressurs- og distribusjonsfeil. Ikke slett et delt eller produksjonsmiljø for å løse en navnekonflikt. For et **nytt disponibelt miljø**, bruk et unikt navn:
+Undersøk først den eksisterende ressursen og distribusjonsfeilene. Ikke slett et delt miljø eller produksjonsmiljø for å løse en navnekonflikt. For et **nytt, midlertidig miljø**, bruk et unikt navn:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Kvotebegrensning overskredet
+### Kvoten er overskredet
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Endring av `AZURE_LOCATION` flytter ikke eksisterende ressurser og kan forårsake lokasjonskonflikter ved redistribusjon.
+Hvis du endrer `AZURE_LOCATION` flyttes ikke eksisterende ressurser, og det kan føre til plasseringskonflikter ved ny distribusjon.
 
 ---
 
-## 📋 Feilkode Referanse
+## 📋 Referanse for feilkoder
 
 | Feil | Årsak | Løsning |
 |-------|-------|----------|
-| `AuthenticationError` | Ikke pålogget | `azd auth login` |
-| `ResourceNotFound` | Manglende ressurs | Sjekk ressursnavn |
-| `QuotaExceeded` | Abonnementsgrenser | Be om kvoteøkning |
-| `InvalidTemplate` | Bicep syntaksfeil | `az bicep build` |
-| `Conflict` | Ressurs eksisterer | Bruk nytt navn eller slett |
-| `Forbidden` | Utilstrekkelige tillatelser | Sjekk RBAC roller |
+| `AuthenticationError` | Ikke logget på | `azd auth login` |
+| `ResourceNotFound` | Ressurs mangler | Kontroller ressursnavnene |
+| `QuotaExceeded` | Abonnementsgrenser | Be om økt kvote |
+| `InvalidTemplate` | Syntaksfeil i Bicep | `az bicep build` |
+| `Conflict` | Ressursen finnes allerede | Bruk et nytt navn eller slett ressursen |
+| `Forbidden` | Utilstrekkelige tillatelser | Kontroller RBAC-rollene |
 
 ---
 
-## 🔄 Tilbakestilling og Gjenoppretting
+## 🔄 Tilbakestilling og gjenoppretting
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Hard tilbakestilling sletter data og kan endre endepunkter. Ta sikkerhetskopi først og gå gjennom interaktive sletteforespørsler. `--force --purge` er kun egnet for disponibelt miljø når irreversibel sletting er ønsket.
+En fullstendig tilbakestilling sletter data og kan endre endepunkter. Ta sikkerhetskopi først, og gå gjennom de interaktive spørsmålene om sletting. `--force --purge` er bare aktuelt for midlertidige miljøer når det er meningen å utføre en irreversibel sletting.
 
 ---
 
@@ -101,16 +104,16 @@ Hard tilbakestilling sletter data og kan endre endepunkter. Ta sikkerhetskopi f�
 
 | Retning | Kapittel |
 |-----------|---------|
-| **Forrige** | [Kapittel 6: Forutsatt distribusjon](../chapter-06-pre-deployment/README.md) |
+| **Forrige** | [Kapittel 6: Før distribusjon](../chapter-06-pre-deployment/README.md) |
 | **Neste** | [Kapittel 8: Produksjon](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Relaterte Ressurser
+## 📖 Relaterte ressurser
 
-- [Forhåndssjekker før distribusjon](../chapter-06-pre-deployment/preflight-checks.md)
+- [Kontroller før distribusjon](../chapter-06-pre-deployment/preflight-checks.md)
 - [Konfigurasjonsveiledning](../chapter-03-configuration/configuration.md)
-- [AZD GitHub Issues](https://github.com/Azure/azure-dev/issues)
+- [AZD-problemer på GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---
 
