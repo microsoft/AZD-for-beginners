@@ -11,19 +11,19 @@
 Dieses Verzeichnis enthält eine ARM-Vorlage, Parameter und ein Bash-Bereitstellungsskript.
 Es gibt **keinen `azure.yaml` oder Quellcode der Einzelhandelsanwendung**.
 
-| Ressource | Tatsächlicher Zustand nach Bereitstellung |
+| Ressource | Tatsächlicher Zustand nach der Bereitstellung |
 |---|---|
-| Primäres Azure OpenAI Konto | `gpt-4.1-chat` Bereitstellung mit `gpt-4.1` Version `2025-04-14`, `GlobalStandard` |
-| Sekundäres OpenAI Konto (optional) | `gpt-4.1-mini-inventory`, Modell `gpt-4.1-mini` Version `2025-04-14`, `GlobalStandard` |
-| Embeddings-Konto (optional) | `text-embedding-ada-002` Version `2`, `Standard`; keine Indexierungspipeline |
-| Grader OpenAI Konto | `gpt-4.1-grader`, Modell `gpt-4.1` Version `2025-04-14`, `GlobalStandard`; kein Evaluator |
-| KI-Suche | Leerer Dienst; kein Index oder Dokumente |
-| Speicher | Leere `documents` und `uploads` Blob-Container |
-| Cosmos DB | Serverloses Konto, `chathistory` Datenbank, `conversations` Container partitioniert nach `/userId`, 30-Tage-Item-TTL |
-| Container Apps | Router und Frontend laufen beide mit `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` auf Port 80 |
-| Key Vault (optional) | Leerer RBAC-aktivierter Tresor; **keine Geheimnisse oder Rollenzuweisungen** |
-| Application Insights / Log Analytics (optional) | Ressourcen- und Umgebungsprotokollsammlung; keine benutzerdefinierte App-Instrumentierung, Warnungen oder Dashboards |
-| Document Intelligence | S0-Konto; kein Dokumentverarbeitungs-Workflow |
+| Primäres Azure-OpenAI-Konto | `chat` Bereitstellung mit `gpt-6.1-sol` Version `2026-09-29`, `GlobalStandard` |
+| Sekundäres OpenAI-Konto (optional) | `inventory` Bereitstellung, Modell `gpt-5.4-mini` Version `2026-03-17`, `GlobalStandard` |
+| Embeddings-Konto (optional) | `embedding` Bereitstellung, `text-embedding-3-small` Version `1`, `GlobalStandard`; keine Indizierungspipeline |
+| Grader-OpenAI-Konto | `grader` Bereitstellung, Modell `gpt-6.1-sol` Version `2026-09-29`, `GlobalStandard`; kein Evaluator |
+| AI Search | Leerer Dienst; keine Indizes oder Dokumente |
+| Speicher | Leer `documents` und `uploads` Blob-Container |
+| Cosmos DB | Serverloses Konto, `chathistory` Datenbank, `conversations` Container, partitioniert nach `/userId`, TTL für Elemente von 30 Tagen |
+| Container Apps | Router und Frontend werden beide ausgeführt `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` auf Port 80 |
+| Key Vault (optional) | Leerer Tresor mit aktiviertem RBAC; **keine Geheimnisse oder Rollenzuweisungen** |
+| Application Insights / Log Analytics (optional) | Ressourcen- und Umgebungsprotokollerfassung; keine benutzerdefinierte App-Instrumentierung, Warnungen oder Dashboards |
+| Document Intelligence | S0-Konto; kein Dokumentverarbeitungsworkflow |
 
 Legacy Bing Search v7 wurde am 11. August 2025 eingestellt und wird **nicht bereitgestellt**.
 Es wurde keine Ersatz-Integration zur Web-Verankerung implementiert.
@@ -40,10 +40,12 @@ Anwendungsfunktionalität, Sicherheit, Verfügbarkeit oder Produktionsreife.
 
 - Bash (Git Bash/WSL unter Windows) und
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.11+**, verfügbar als `python3`, für den schreibgeschützten Modelllebenszyklus bei/SKU//Kontingent
+  -Vorabprüfung. Es verwendet ausschließlich die Python-Standardbibliothek.
 - Ein Abonnement mit Berechtigungen zum Erstellen aller aufgeführten Ressourcen.
-- Überprüfen Sie die Verfügbarkeit von **jedem Modell/Version/SKU in jeder ausgewählten Region** und
+- Prüfen Sie die Verfügbarkeit von **jedes Modell/versions-/SKU in jeder ausgewählten Region** und
   das Kontingent für Ihr Abonnement. Die Standardwerte sind Beispiele, keine Garantien.
-  Konsultieren Sie [Modellverfügbarkeit](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+  Konsultieren Sie [die Modellverfügbarkeit](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
 - Wählen Sie eine dedizierte Ressourcengruppe, die Sie nach dem Testen löschen können.
 
 ```bash
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Standard-Standorte: primär `eastus2`, sekundär `westus2`, Embeddings `francecentral`;
-der Grader verwendet standardmäßig die primäre Region, es sei denn `graderLocation` wird angegeben.
-`--no-multi-region` überspringt sekundäre und Embeddings-Konten; der
-Grader-Konto wird nicht übersprungen.
+Standardstandorte: primär `eastus2`, sekundär `westus3`, Einbettungen `francecentral`;
+der Grader verwendet standardmäßig die primäre Region, sofern nicht `graderLocation` angegeben wird.
+`--no-multi-region` überspringt Konten für sekundäre Regionen und Einbettungen; es überspringt nicht das
+Grader-Konto.
 
 Die Suche wird während der Bereitstellung berechnet, auch wenn sie leer ist. Mindestanzahl der Container-Replikate,
 Speicherredundanz, Cosmos DB Anfragen/Speicher, Modell-Token, Document Intelligence
@@ -80,6 +82,10 @@ Garantie. Premium aktiviert keine zonenredundanten Container Apps: dazu ist
 ein zusätzliches Netzwerkdesign erforderlich. Basic Search unterstützt Vektorsuche, unterliegt aber
 Dienstlimits; es ist nicht grundsätzlich unvereinbar mit Vektoren.
 
+`GlobalStandard` Die Verarbeitung ist nicht auf die Region des Kontos beschränkt. Wenn Sie
+Anforderungen an die Datenresidenz haben, wählen Sie eine unterstützte regionale/data-zone SKU aus und aktualisieren Sie
+sowohl die Bereitstellung als auch die zugehörigen Preflight-Prüfungen vor der Verwendung.
+
 ## 🚀 Schnelle Bereitstellung
 
 Lesen Sie zuerst `azuredeploy.json` und `azuredeploy.parameters.json`. Die untenstehenden Befehle
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Das Skript verwendet Pfade relativ zu seinem eigenen Verzeichnis, überprüft Anmeldung/Werkzeuge/Argumente,
-erstellt die Ressourcengruppe bei Abwesenheit, validiert die Bereitstellung, stellt bereit und
-zeigt nicht-geheime Ausgaben an. Es ist keine `jq`, Datenbefüllung, Geheimnisbeschaffung oder
-Anwendungseinrichtung nach der Bereitstellung erforderlich oder erfolgt.
+Das Skript verwendet Pfade relativ zu seinem eigenen Verzeichnis und prüft die Anmeldung/Tools/Argumente,
+weist Modelle zurück, die nicht als allgemein verfügbar für ihre Regions-/SKU aufgeführt sind, prüft
+die aggregierte Modellkapazität anhand des verfügbaren Kontingents und erstellt die Ressourcengruppe, falls sie
+nicht vorhanden ist, validiert die Bereitstellung, stellt sie bereit und
+zeigt nicht geheime Ausgaben. Es sind keine `jq`, Datenbefüllung, Geheimnisabruf oder
+Einrichtung der Anwendung nach der Bereitstellung erforderlich oder ausgeführt.
+
+Verwenden Sie `--subscription "$SUBSCRIPTION_ID"` um ein Abonnement anzusprechen, ohne
+gemeinsam genutzte Azure CLI-Standardeinstellungen zu ändern. Für eine schreibgeschützte Modellprüfung führen Sie
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Führen Sie dessen Offline-Regressionstests mit
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Die Standardbefehlszeilenwerte des Skripts überschreiben entsprechende Werte in der
 Parameterdatei. Bearbeiten Sie die Parameterdatei für Einstellungen wie sekundäre/tertiäre
@@ -118,18 +132,18 @@ Modellspezifischer Lebenszyklusbeschränkungen fehlschlagen. Versuchen Sie nicht
 
 ## Konfigurationsoptionen
 
-| Parameter | Standard in Vorlage | Bedeutung |
+| Parameter | Standardwert in der Vorlage | Bedeutung |
 |---|---|---|
-| `projectName` | Erforderlich (`retail` in Parameterdatei) | 3–10 Kleinbuchstaben/Ziffern |
-| `location` | Standort der Ressourcengruppe | Primäre Region (`eastus2` in Parameterdatei) |
-| `secondaryLocation` | `westus2` | Mini-Modell-Kontoregion |
-| `tertiaryLocation` | `francecentral` | Embeddings-Kontoregion |
-| `graderLocation` | Primäre Region | Unabhängige Grader-Kontoregion |
-| `environmentName` | `dev` | `dev`, `staging` oder `prod`; nur Name, kein Härtungsschalter |
+| `projectName` | Erforderlich (`retail` in der Parameterdatei) | 3–10 Kleinbuchstaben/Ziffern |
+| `location` | Standort der Ressourcengruppe | Primäre Region (`eastus2` in der Parameterdatei) |
+| `secondaryLocation` | `westus3` | Region des Mini-Modellkontos |
+| `tertiaryLocation` | `francecentral` | Region des Embeddings-Kontos |
+| `graderLocation` | Primäre Region | Region des unabhängigen Grader-Kontos |
+| `environmentName` | `dev` | `dev`, `staging`, oder `prod`; nur der Name, kein Hardening-Schalter |
 | `deploymentMode` | `standard` | SKU/Kapazitätsauswahl |
-| `enableMultiRegion` | `true` | Sekundäre und Embeddings-Konten hinzufügen |
-| `enableMonitoring` | `true` | Insights/Workspace und Umgebungsprotokollsammlung hinzufügen |
-| `enableSecurity` | `true` | Nur einen leeren RBAC-aktivierten Tresor erstellen |
+| `enableMultiRegion` | `true` | Sekundär- und Embeddings-Konten hinzufügen |
+| `enableMonitoring` | `true` | Insights hinzufügen/Workspace und Umgebung für die Protokollsammlung |
+| `enableSecurity` | `true` | Nur einen leeren Vault mit aktiviertem RBAC erstellen |
 
 Der irreführende `openAiApiVersion` Parameter wurde entfernt: eine Daten-Ebene API-Version
 steuert nicht ARM-Ressourcen-Versionen oder Modellversionen. Modellname/-versionspaare
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Erwartet: HTTP 200 Hello-World-Seite, **keine Chat-Antwort**. Ein HTTP-Fehler zählt
 nicht als erfolgreiche Verifizierung.
 
-Um die tatsächliche Primärmodell-Analyse zu testen (abrechenbar):
+Um alle vier Modellbereitstellungen mit **ausschließlich synthetischen Eingaben** (kostenpflichtig),
+verwenden Sie den kennwortlosen Smoke-Checker. Ihre angemeldete Identität benötigt eine Inferenz-
+Rolle wie **Cognitive Services OpenAI User**, mit Geltungsbereich für die neuen Konten oder
+deren dedizierte Gruppe. Eine Berechtigung auf der Verwaltungsebene gewährt allein keine Modell-
+Inferenz. Die Vorlage weist Ihnen diese Rolle nicht zu.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Erwartet: JSON mit `choices` und `usage`. Der Bereitstellungsname ist
-`gpt-4.1-chat`, nicht der zugrunde liegende Modellname `gpt-4.1`.
+Führen Sie dies aus diesem Beispielverzeichnis nach einer **mehrregionalen** Bereitstellung aus. Der
+Schnellstart für eine einzelne Region überspringt Inventar und Einbettungen absichtlich, sodass er
+diese Prüfung mit vier Bereitstellungen nicht bestehen kann. Legen Sie `SUBSCRIPTION_ID` und `RG` vertraulich fest;
+reichen Sie ihre Werte oder die Ausgabe der Bereitstellung nicht ein.
+
+Erwartet: abgeschlossener Chat/Inventar/Grader-Prüfungen mit positiver Token-Nutzung und
+zwei endliche, von null verschiedene Embedding-Vektoren mit 1.536 Dimensionen. Die Inventarprüfung verwendet
+ein erfundenes Produkt und überprüft dessen SKU. Der Prüfer verwendet kurzlebige Entra
+Tokens im Arbeitsspeicher, ruft niemals API-Schlüssel ab, lehnt Weiterleitungen ab und
+gibt keine Endpunkte, Ressourcenkennungen, Modelltexte oder Embedding-Werte aus.
+
+Responses-Anfragen setzen `store: false`; dadurch werden die geltenden Richtlinien von Azure für
+Azure erhält die synthetischen Test-
+Anfragen, und `GlobalStandard` die Verarbeitung kann außerhalb der Kontoregion erfolgen.
+Reasoning-Tokens zählen zum Ausgabelimit; eine unvollständige Antwort ist eine
+fehlgeschlagene Prüfung und kein erfolgreicher reiner HTTP-Test. Dies sind Smoke-Tests für die Bereitstellung,
+kein Nachweis für einen implementierten Agenten, eine Bestandsintegration, eine Retrieval-Pipeline
+oder ein regionsübergreifendes Failover.
 
 ## 🔧 Nach der Bereitstellung: Nächste Schritte
 
@@ -202,16 +228,21 @@ Siehe den [Architektur-Blueprint](../retail-scenario.md) für Entwurfsgrenzen.
 
 ## Fehlerbehebung und Sicherheitsgrenzen
 
-- **Modell nicht verfügbar:** Überprüfen Sie Modell/Version/SKU, Region und Abonnementkontingent;
-  das Skript überprüft Modellkataloge nicht vorab.
-- **Überwachung deaktiviert:** Das Ziel des Umgebungsprotokolls ist `none` und nicht eine
-  ungültige leere Log Analytics-Konfiguration.
-- **Nur Platzhalter:** `/chat`, Agentenauswertung und Datei-Einspeisung existieren nicht.
-- **Netzwerk/Identität:** Öffentliche Endpunkte und lokale Authentifizierung sind aktiviert.
-  Das bloße Aktivieren von Key Vault RBAC erstellt keine Rollenzuweisungen oder Identitäten.
-- **Produktiv:** Fügen Sie Authentifizierung, Bereichsidentitäten, Geheimnisverwaltung,
-  privates Netzwerk wo nötig, Verfügbarkeitsdesign und Betriebstests hinzu.
-  Multiregionale Modellkonten allein bieten kein Failover.
+- **Modell nicht verfügbar:** Modell aktualisieren/Version/SKU und Region gemeinsam. Das Skript
+  bricht vor der Ressourcenerstellung ab, wenn Lebenszyklus, SKU oder Kontingent nicht bestätigt werden können.
+  Direkte `az deployment` Befehle umgehen die Modellvorabprüfung des Skripts.
+- **Regionale Search-Kapazitätsprobleme:** `InsufficientResourcesAvailable` können sogar
+  nach erfolgreicher ARM-Validierung auftreten. Untersuche den fehlgeschlagenen Bereitstellungsvorgang; Modell-
+  kontingentprüfungen reservieren keine Search-Kapazität. Verwende eine genehmigte unterstützte Region
+  oder versuche es erst erneut, wenn sich die Kapazität geändert hat, und entferne teilweise erstellte Testressourcen.
+- **Überwachung deaktiviert:** das Protokollziel der Umgebung ist `none`, sondern keine
+  ungültige leere Log-Analytics-Konfiguration.
+- **Nur Platzhalter:** `/chat`, Agentenauswertung und Dateiaufnahme sind nicht vorhanden.
+- **Netzwerk/Identität:** öffentliche Endpunkte und lokale Authentifizierung sind aktiviert.
+  Allein durch das Aktivieren von Key Vault RBAC werden weder Rollenzuweisungen noch Identitäten erstellt.
+- **Produktion:** Füge Authentifizierung, auf den erforderlichen Bereich beschränkte Identitäten, Geheimnisverwaltung,
+  geeignete private Netzwerke, ein Verfügbarkeitskonzept und Betriebstests hinzu.
+  Modellkonten in mehreren Regionen allein stellen kein Failover bereit.
 
 ## Bereinigung
 

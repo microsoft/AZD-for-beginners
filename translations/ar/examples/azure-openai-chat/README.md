@@ -1,216 +1,153 @@
-# دردشة Azure OpenAI — CLI محلي وبنية تحتية لـ AZD
+# دردشة Azure OpenAI بدون كلمة مرور
 
-**المستوى:** متوسطة · **المدة:** 35-60 دقيقة بما في ذلك الإعداد
+ينشئ هذا المثال الوسيط **حسابًا ومشروعًا مخصصين في Microsoft Foundry،
+ونشرًا مخصصًا للنموذج**, ثم يشغّل واجهة سطر أوامر للدردشة بلغة Python على جهازك. ويستخدم
+تسجيل الدخول باستخدام Microsoft Entra وواجهة OpenAI **v1 Responses API**. لا يلزم مفتاح API أو كلمة مرور أو
+سرّ في Key Vault أو تطبيق دردشة مستضاف.
 
-يقوم هذا المثال بتوفير **موارد Azure OpenAI و Key Vault**، ثم يشغّل
-واجهة سطر أوامر تفاعلية للدردشة بلغة بايثون **على جهازك**. لا يستضيف تطبيق ويب
-أو تطبيق حاوية. النموذج الافتراضي هو `gpt-4.1`، الإصدار `2025-04-14`، مع
-قدرة نشر `GlobalStandard` 20. تحقق من التوافر والحصة الحالية في
-منطقتك المختارة قبل التوفير؛ يمكن أن تتغير تواريخ دورة حياة النموذج.
+الإعداد الافتراضي هو `gpt-6.1-sol`، الإصدار `2026-09-29`, `GlobalStandard`، السعة 10.
+أفاد كتالوج نماذج Azure بأن هذا الإصدار هو `GenerallyAvailable` في East US 2
+في 10 ديسمبر 2026. يعتمد التوفر والحصص على اشتراكك. راجع
+الكتالوج الحالي و [إرشادات دورة حياة النموذج](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+قبل النشر؛ لا تحدد إصدارات مهملة أو متقاعدة.
 
-## أهداف التعلم
+## ما ستتعلّمه
 
-- توفير بنية تحتية للنماذج باستخدام Bicep و azd.
-- استرداد مفتاح API من Key Vault دون وضعه في مخرجات النشر.
-- إرسال طلبات إكمالات الدردشة والحفاظ على سجل المحادثة.
-- تفسير عدد الرموز وقيود تقديرات التكلفة.
+- أنشئ مشروع Foundry ونموذجًا معزولين باستخدام azd/Bicep.
+- امنح الهوية التي سجّلت الدخول بها `Cognitive Services OpenAI User` إمكانية الوصول.
+- استخدم التحديث التلقائي للرموز دون حفظ بيانات الاعتماد في التطبيق.
+- احتفظ بسجل المحادثة محليًا، وفسّر الاستخدام دون اختلاق تكاليف.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-لا يوجد دمج وقت تشغيل بمعرف مُدار، أو تجاوز الفشل متعدد المناطق، أو محدد معدل مخصص،
-وضع البث، أو حوسبة مستضافة في هذا المثال. تقوم مكتبة OpenAI SDK
-بإجراء محاولتين إعادة محاولة على الأكثر للأخطاء القابلة لإعادة المحاولة؛ تقوم CLI بالإبلاغ عن الأخطاء المتبقية.
 
 ## المتطلبات المسبقة
 
-- إصدار مستقر حالي [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (الإصدار المنشور في وقت المراجعة: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- بايثون **3.10+** (يوصى بـ 3.11) وبيئة افتراضية.
-- اشتراك Azure مع أذونات لإنشاء موارد خدمات الإدراك وخزنة المفاتيح
-  ونشر النماذج وقراءة أسرار الخزنة.
-- التوافر الإقليمي وحصة `GlobalStandard` لـ `gpt-4.1`. تعتمد متطلبات الوصول
-  على الاشتراك والميزة؛ لا يوجد إطار زمني مضمون للموافقة.
+استخدم أحدث إصدار مستقر من [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+((الإصدار الذي تم التحقق منه: **1.40.2**)، وAzure CLI وPython **3.11+**. يجب أن يُسمح للحساب الذي يجري
+النشر بإنشاء موارد Foundry وعمليات نشر النماذج و
+تعيينات الأدوار. يستخدم الاستدلال الهوية التي تم تسجيل الدخول بها، وليس أذونات إدارة الموارد
+وحدها.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-هذه جلسات مصادقة منفصلة. اختر نفس الاشتراك في كلا الأداتين قبل
-تنفيذ الأوامر أدناه.
+اختر الاشتراك المقصود لكل أداة. لا تنسخ الرموز المميزة أو بيانات الحساب
+في الشيفرة المصدرية أو لقطات الشاشة أو تقارير المشكلات أو أوصاف طلبات السحب.
 
-## بداية سريعة (باش)
+## توفير وتشغيل
 
-نفّذ من جذر المستودع:
+من جذر المستودع، هيّئ بيئة العينة:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-اختر منطقة مدعومة. إنشاء الموارد ينشئ مجموعة موارد، حساب OpenAI،
-نشر النموذج، خزنة المفاتيح، وأسرار `openai-endpoint`/`openai-api-key`.
-لا توجد **خدمات لنشرها** في `azure.yaml`.
+راجع تغييرات الموارد وتعيينات الأدوار قبل القبول. لا توجد
+خدمات تطبيقات في `azure.yaml`; `azd provision` ينشئ البنية التحتية.
+اسم المشروع هو `chat-learning` ضمن الحساب الذي أُنشئ حديثًا.
 
-حمّل المخرجات غير السرية واسترجع السر في الصدفة الحالية الخاصة بك:
+**باش:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-في PowerShell، فعّل باستخدام `.\.venv\Scripts\Activate.ps1` وعَيّن متغيرات البيئة
-باستخدام `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(وبالمثل للنموذج). استخرج مفتاح API باستخدام
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-عيّن `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` أولًا.
+**PowerShell:**
 
-لا تطبع أو تدفع أو تلصق مفتاح API في تقارير المشكلات. يقرأ CLI متغيرات
-بيئة العملية؛ فهو **لا** يستخرج أسرار Key Vault أو يحمل ملفات `.env`.
-`config.py` يتحقق من نقطة النهاية، حد الرمز، والحرارة عند بدء التشغيل.
-
-الإخراج المتوقع (المحتوى والاستخدام يختلفان):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-الأوامر: `stats` تُظهر الإجماليات، `clear` يمسح سجل المحادثة، و
-`quit`/`exit` ينهي الجلسة. لا توجد أوامر `--stream`، `--show-tokens`، `tokens`،
-أو `cost`.
+المتوقع: ظهور اسم النموذج والحد الأقصى للرموز، متبوعًا بـ `You:`. اطلب
+تحية قصيرة. تتضمن الاستجابة الناجحة نصًا وعددًا غير صفري من الرموز.
+يستخدم SDK `DefaultAzureCredential` ويُحدّث الرموز تلقائيًا.
+تم تعطيل المصادقة باستخدام المفتاح المحلي على الحساب.
 
-## تحقق من النشر
+الأوامر: `stats`, `clear`، و `quit`/`exit`. `clear` يزيل سجل المحادثة
+لكن مع الاحتفاظ بإجمالي استخدام الجلسة. وتُعيّن الطلبات `store=False`؛ ويحتفظ التطبيق
+بسجله في الذاكرة فقط. وهذا لا يضمن انعدام التسجيل أو الاحتفاظ بالبيانات من جانب الخدمة
+: راجع سياسات خدمة التعامل مع البيانات.
 
-بعد تحميل متغيرات الصدفة أعلاه:
+## الإعدادات والتكاليف
+
+| متغير وقت التشغيل | المعنى |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | نقطة نهاية مورد HTTPS مطلوبة، من دون مسار API |
+| `AZURE_OPENAI_MODEL` | اسم النشر؛ الافتراضي `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | ميزانية المخرجات بما يشمل الاستدلال؛ الافتراضي 4096، النطاق 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | معدل اختياري بالدولار الأمريكي لكل 1,000 رمز إدخال |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | معدل اختياري بالدولار الأمريكي لكل 1,000 رمز إخراج |
+
+اضبط **كلتا** السعرين أو لا تضبط أيًّا منهما. بدونهما، تعرض واجهة سطر الأوامر `not configured`,
+تقديرًا مضللًا بتكلفة صفرية. ولا تُستنتج الأسعار مطلقًا من عملية نشر
+الاسم. ولا تراعي التقديرات المُهيأة خصومات المدخلات المخزنة مؤقتًا، أو SKU/المنطقة
+الاختلافات، أو إعادات المحاولة، أو الضرائب؛ تحقّق من [الأسعار الحالية](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+لاختيار نموذج حالي آخر، غيّر `openAIModelName`, `openAIModelVersion`,
+و `openAICapacity` في `infra/main.bicep`، تحقّق من دورة حياة الكتالوج/SKU/الحصة، و
+أعِد التوفير. لا يختار متغير نموذج وقت التشغيل سوى عملية نشر موجودة.
+يتعمّد المثال إغفال درجة الحرارة، التي لا يدعمها كل
+نموذج استدلال. ويستخدم `max_output_tokens` بدلاً من القديم `max_tokens`.
+
+## التحقق واستكشاف الأخطاء وإصلاحها
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-النجاح: تُرجع API حالة HTTP 200 مع `choices[0].message.content` و `usage`؛
-تسرد الخزنة `openai-api-key` و `openai-endpoint`. لا يكفي نجاح نشر ARM
-وحده للتحقق من الاستدلال.
+هذه اختبارات انحدار محاكاة، وليست دليلًا على الاستدلال السحابي. تحقّق من الاستدلال المباشر
+بتشغيل CLI بعد الإعداد. اختبر السياق بأن تطلب منه أن يتذكّر
+`cedar`، ثم اسأله عن الكلمة التي زوّدته بها. تختلف الصياغة الدقيقة للنموذج.
 
-## الملفات والتكوين
+- **403:** تحقّق من المستأجر الذي سجّلت الدخول إليه و `Cognitive Services OpenAI User` الدور؛
+  قد يستغرق انتشار تعيينات الأدوار الجديدة عدة دقائق.
+- **404:** تحقّق من نقطة النهاية واسم النشر وحالة النموذج والبيئة المحددة.
+- **429:** انتظر وتحقّق من الحصة الإقليمية. لا تُضاف المحاولات الفاشلة إلى السجل المحلي.
+- **استجابة غير مكتملة:** زِد الحد المخصّص لرموز الإخراج أو افحص عوامل تصفية المحتوى.
+- **محادثة طويلة:** استخدم `clear`؛ لا يقتطع المثال السياق.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+نقاط النهاية العامة مفعّلة لأغراض التعلّم. أضف مصادقة التطبيق والشبكة
+والضوابط والتقييم والمراقبة والتخزين الدائم قبل إنشاء خدمة مستضافة.
+هذا المشروع لا ينشر وكلاءً، ولا يوفّر تجاوزًا تلقائيًا للأعطال أو تحصينًا للبيئة الإنتاجية.
 
-لتغيير النموذج/الإصدار/السعة المخصصة، حرّر الافتراضات في
-`infra/main.bicep` وشغّل `azd provision`. تعيين `AZURE_OPENAI_MODEL` في الصدفة الخاصة بك
-يختار فقط **اسم نشر موجود**؛ لا ينشر نموذجًا آخر.
+## التنظيف
 
-| متغير وقت التشغيل | الافتراضي / المصدر |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | مطلوب؛ خروج azd غير السري |
-| `AZURE_OPENAI_API_KEY` | مطلوب؛ استرجع من Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`؛ اسم نشر Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (نطاق التحقق 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (النطاق 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 دولار أمريكي؛ معدل إدخال توضيحي غير مخزن مؤقتًا |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 دولار أمريكي؛ معدل إخراج توضيحي |
-
-## التكاليف والقيود الأمنية
-
-عرض التكلفة هو **تقدير**، وليس فوترة Azure. يتم ضرب استخدام رموز API
-بالمعدلات المُهيأة ولا يأخذ في الاعتبار خصومات الإدخال المخزن مؤقتًا،
-الاختلافات الإقليمية/وفقًا لنوع المنتج، الضرائب، تغييرات الأسعار، أو المكالمات الفاشلة/المعاد تجربتها.
-قم بتجاوز **كلا المعدلين** عند استخدام نموذج أو نوع منتج آخر وتحقق من
-[تسعير Azure OpenAI الحالي](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-كمثال، 100 طلب باستخدام 500 رمز إدخال غير مخزن مؤقت و200 رمز إخراج لكل منها
-بالمعدلات الافتراضية تكلف `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-عمليات/تخزين Key Vault تتكبد رسومًا منفصلة. لا توجد رسوم ثابتة بقيمة 50 دولارًا شهريًا
-لهذا الـ CLI المحلي ولا يوجد حوسبة مستضافة في القالب.
-
-يستخدم الخزانة سياسة وصول للمالك المُنَفذ؛ وليس مثالًا لتطبيق RBAC أو
-مع هوية مدارة. تستخدم نقاط نهاية عامة ومصادقة بمفتاح API
-لأغراض التعليم. قم بتقييد الأذونات وأضف الضوابط المناسبة للهوية/الشبكة
-قبل تكييفه للإنتاج.
-
-## تمارين عملية
-
-### 1. تحقق من السياق وأعد تعيينه
-
-**ابدأ:** تشغيل CLI. **الهدف:** ملاحظة السجل.
-قل "تذكر كلمة سيدر"، ثم اسأل "ما الكلمة التي طلبت مني تذكّرها؟"
-شغّل `stats`؛ يجب أن تُحتسب دورتان ناجحتان كرسائل متبادلة.
-شغّل `clear` و `stats`؛ يجب أن تكون الرسائل المتبادلة صفرًا (إجماليات الرموز تبقى).
-صياغة النموذج الدقيقة ليست حتمية.
-
-### 2. غيّر حد الاستجابة
-
-**ابدأ:** اخرج من CLI، مع الاحتفاظ بنفس الواجهة الطرفية.
-شغّل `export AZURE_OPENAI_MAX_TOKENS=100`، أعد تشغيل `python src/chat.py`، واطلب
-شرح قصير عن azd. تحقق من أن الشعار يعرض 100.
-استعادة باستخدام `unset AZURE_OPENAI_MAX_TOKENS`. حد الرد الأصغر لا
-يقلل من رموز التاريخ المرسلة بالفعل.
-
-### مشكلات شائعة
-
-- **عدم وجود متغيرات البيئة:** عملية التزويد لا تصدر قيم القشرة؛
-  كرر خطوات التصدير. يحتاج الطرف الجديد إلى هذه القيم مرة أخرى.
-- **403 قراءة Key Vault:** تحقق من اشتراك / تسجيل دخول Azure CLI والمالك
-  في سياسة الوصول للـ Vault. قد تستغرق تغييرات السياسة وقتًا للانتشار.
-- **404 الاستدلال:** تحقق من اسم النشر، ونقطة النهاية، وحالة النشر.
-- **429 الاستدلال:** انتظر إعادة تعيين حدود المعدل؛ تحقق من حصة النموذج الإقليمية.
-  يقوم CLI بإزالة المحاولات الفاشلة من التاريخ حتى لا يؤدي إعادة المحاولة إلى تكرارها.
-- **طول السياق:** العينة لا تقص المحادثات الطويلة؛ استخدم `clear`.
-- **النموذج غير متاح / متقاعد:** استشر توافر النموذج الحالي وقم بتحديث
-  النموذج / الإصدار / SKU معًا؛ إصدار API وإصدار النموذج إعدادات مختلفة.
-
-## التنظيف والخطوات التالية
+من هذا المجلد النموذجي، راجع الموارد المحددة بدقة قبل التأكيد:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-فترة الاحتفاظ بالحذف الناعم لـ Key Vault هي سبعة أيام؛ الحذف النهائي يتطلب أذونات منفصلة.
-لا يوجد مجموعة اختبارات ملتزمة؛ لا تقم بتشغيل أمر `pytest tests/` غير موجود.
-أضف اختبارات API وهمية قبل توسيع الكود.
+**الترحيل:** أنشأت المراجعات الأقدم حساب OpenAI قائمًا على مفتاح API وKey
+Vault. ينشئ هذا الإصدار حسابًا مختلفًا بلا كلمة مرور/بنية المشروع.
+استخدم **بيئة جديدة**, ثم راجع بشكل منفصل أي بيئة قديمة وأزلها؛
+لا يؤدي النشر المتزايد مجددًا إلى حذف الخزنة القديمة تلقائيًا/الأسرار.
 
-[أمثلة الحاويات](../../../../examples/container-app) · [مخطط هيكل البيع بالتجزئة](../retail-scenario.md) ·
-[الصفحة الرئيسية للدورة](../../README.md) · [الإبلاغ عن مشكلة](https://github.com/microsoft/AZD-for-beginners/issues)
+[واجهة API الإصدار v1 والمصادقة](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [فهرس الأمثلة](../README.md) · [الصفحة الرئيسية للدورة](../../README.md)
 
 ---
 

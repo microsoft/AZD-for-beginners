@@ -1,24 +1,24 @@
-# AZD für Anfänger: Eine strukturierte Lernreise
+# AZD für Einsteiger: Ein strukturierter Lernpfad
 
-![AZD-for-beginners](../../translated_images/de/azdbeginners.5527441dd9f74068.webp) 
+![AZD für Einsteiger](../../translated_images/de/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-Beobachter](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-Forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub-Sterne](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Automatisierte Übersetzungen (immer aktuell)
+### Automatische Übersetzungen (Immer aktuell)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabisch](../ar/README.md) | [Bengalisch](../bn/README.md) | [Bulgarisch](../bg/README.md) | [Birmanisch (Myanmar)](../my/README.md) | [Chinesisch (vereinfacht)](../zh-CN/README.md) | [Chinesisch (traditionell, Hongkong)](../zh-HK/README.md) | [Chinesisch (traditionell, Macau)](../zh-MO/README.md) | [Chinesisch (traditionell, Taiwan)](../zh-TW/README.md) | [Kroatisch](../hr/README.md) | [Tschechisch](../cs/README.md) | [Dänisch](../da/README.md) | [Niederländisch](../nl/README.md) | [Estnisch](../et/README.md) | [Finnisch](../fi/README.md) | [Französisch](../fr/README.md) | [Deutsch](./README.md) | [Griechisch](../el/README.md) | [Hebräisch](../he/README.md) | [Hindi](../hi/README.md) | [Ungarisch](../hu/README.md) | [Indonesisch](../id/README.md) | [Italienisch](../it/README.md) | [Japanisch](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreanisch](../ko/README.md) | [Litauisch](../lt/README.md) | [Malaiisch](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalesisch](../ne/README.md) | [Nigerianisches Pidgin](../pcm/README.md) | [Norwegisch](../no/README.md) | [Persisch (Farsi)](../fa/README.md) | [Polnisch](../pl/README.md) | [Portugiesisch (Brasilien)](../pt-BR/README.md) | [Portugiesisch (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumänisch](../ro/README.md) | [Russisch](../ru/README.md) | [Serbisch (Kyrillisch)](../sr/README.md) | [Slowakisch](../sk/README.md) | [Slowenisch](../sl/README.md) | [Spanisch](../es/README.md) | [Swahili](../sw/README.md) | [Schwedisch](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamilisch](../ta/README.md) | [Telugu](../te/README.md) | [Thailändisch](../th/README.md) | [Türkisch](../tr/README.md) | [Ukrainisch](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisch](../vi/README.md)
+[Arabisch](../ar/README.md) | [Bengalisch](../bn/README.md) | [Bulgarisch](../bg/README.md) | [Birmanisch (Myanmar)](../my/README.md) | [Chinesisch (Vereinfacht)](../zh-CN/README.md) | [Chinesisch (Traditionell, Hongkong)](../zh-HK/README.md) | [Chinesisch (Traditionell, Macau)](../zh-MO/README.md) | [Chinesisch (Traditionell, Taiwan)](../zh-TW/README.md) | [Kroatisch](../hr/README.md) | [Tschechisch](../cs/README.md) | [Dänisch](../da/README.md) | [Niederländisch](../nl/README.md) | [Estnisch](../et/README.md) | [Finnisch](../fi/README.md) | [Französisch](../fr/README.md) | [Deutsch](./README.md) | [Griechisch](../el/README.md) | [Hebräisch](../he/README.md) | [Hindi](../hi/README.md) | [Ungarisch](../hu/README.md) | [Indonesisch](../id/README.md) | [Italienisch](../it/README.md) | [Japanisch](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreanisch](../ko/README.md) | [Litauisch](../lt/README.md) | [Malaiisch](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalesisch](../ne/README.md) | [Nigerianisches Pidgin](../pcm/README.md) | [Norwegisch](../no/README.md) | [Persisch (Farsi)](../fa/README.md) | [Polnisch](../pl/README.md) | [Portugiesisch (Brasilien)](../pt-BR/README.md) | [Portugiesisch (Portugal)](../pt-PT/README.md) | [Panjabi (Gurmukhi)](../pa/README.md) | [Rumänisch](../ro/README.md) | [Russisch](../ru/README.md) | [Serbisch (Kyrillisch)](../sr/README.md) | [Slowakisch](../sk/README.md) | [Slowenisch](../sl/README.md) | [Spanisch](../es/README.md) | [Suaheli](../sw/README.md) | [Schwedisch](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thailändisch](../th/README.md) | [Türkisch](../tr/README.md) | [Ukrainisch](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisch](../vi/README.md)
 
-> **Möchten Sie lieber lokal klonen?**
+> **Lieber lokal klonen??**
 >
-> Dieses Repository enthält Übersetzungen in über 50 Sprachen, was die Downloadgröße erheblich erhöht. Um ohne Übersetzungen zu klonen, verwenden Sie Sparse-Checkout:
+> Dieses Repository enthält Übersetzungen in mehr als 50 Sprachen, wodurch der Download deutlich größer wird. Klone das Repository ohne Übersetzungen mit Sparse-Checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dadurch erhalten Sie alles, was Sie benötigen, um den Kurs abzuschließen – mit einem viel schnelleren Download.
+> Damit erhältst du alles, was du zum Abschließen des Kurses benötigst – und der Download geht deutlich schneller.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Was ist heute neu in azd
+## 🆕 Neues in azd heute
 
-> 📌 **Foundry GA-Update (09.11.2026):** Das **`microsoft.foundry` 1.0 Bundle ist allgemein verfügbar**, angekündigt am [5. November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Verwenden Sie **`azd >= 1.37.0`** und installieren Sie es mit `azd ext install microsoft.foundry`. Folgen Sie dem [hosted-agent Walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) für Einrichtung, lokalem Testen und Deployment. Dieses Update basiert auf veröffentlichten Anleitungen und nicht auf einer Live-Azure-Bereitstellung; die Bundle-GA macht nicht jede optionale Funktion, Erweiterung oder SDK allgemein verfügbar.
+> **Validierungsbaseline der Beispiele (2026-12-10):** Die neueste stabile Kernversion ist
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> In dieser Version werden bei der Ersetzung von Umgebungsvariablen Anführungszeichen und umgekehrte Schrägstriche beibehalten,
+> ebenso wie Zeilenumbrüche in Bicep-/und Terraform-Parametern. Bestehende Pipelines sollten erneut ausgeführt werden
+> `azd pipeline config` und die generierten Änderungen überprüft werden. Die neue
+> `azd infra generate` Unterstützung für Extension-Provider bleibt **eine Vorschau**.
+> Siehe den [Validierungsbericht der Beispiele](examples/VALIDATION.md) für die tatsächlich
+> überprüften Punkte; eine Release-Überprüfung ist kein Nachweis für eine erfolgreiche Cloudbereitstellung.
 
-Azure Developer CLI unterstützt viele Anwendungstypen, einschließlich Web-Apps, APIs und KI-Agenten, durch unterstützte Hosts, Vorlagen und Erweiterungen.
+### Was die Überprüfung der Dezember-Beispiele für deinen Lernpfad bedeutet
 
-Das bedeutet Folgendes für Sie:
+Beginne mit den [vier lokalen Anwendungsbeispielen](examples/README.md), für die
+datierte Azure-gestützte Prüfnachweise vorliegen. Auch die Aufrufe für Retail Inventory und Embeddings
+wurden erfolgreich getestet, aber die vollständige mehrregionale Retail-Bereitstellung ist weiterhin blockiert;
+ihre Container sind Platzhalter und keine funktionierende Multi-Agent-Anwendung.
 
-- **Ein GA-Bundle für die Foundry-Entwicklung.** `microsoft.foundry` installiert sieben Kern-Erweiterungen, einschließlich Agenten, Projekte und Agent Inspector. Agent-Code und Bereitstellungseinstellungen bleiben zusammen in `azure.yaml`.
-- **Lokal testen, dann Ihren Code bereitstellen.** Verwenden Sie `azd ai agent init --deploy-mode code`, `azd provision` und `azd ai agent run`, um lokale Anfragen und Antworten zu inspizieren. Verwenden Sie dann `azd deploy` für einen Remote-Build in Foundry, ohne lokale Container-Builds.
-- **Qualität separat messen.** Installieren Sie **`azure.ai.evaluations`** für `azd ai eval generate`, `init` und `run start`; es ist nicht im Bundle enthalten. Behalten Sie geprüfte Datensätze und Bewertungsraster mit Ihrem Code. Ältere Projekte sollten der [Evaluations- und Optimierungs-Migrationsanleitung](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks) folgen.
-- **Konfiguration in CI/CD wiederverwenden.** Nach einem erfolgreichen `azd up` konfigurieren Sie eine Pipeline mit `azd pipeline config`. Installieren Sie das Bundle auf dem Runner und behalten Sie die generierten Authentifizierungs- und Umgebungs-Einstellungen.
-- **Glattere alltägliche Grundlagen.** Kürzliche Veröffentlichungen machten `azd init` idempotent (sicher zum erneuten Ausführen), ließen `azd auth login` automatisch veraltete Tokens löschen und fügten eine freundliche `azd tool` Einrichtungsabfrage beim ersten Start hinzu.
-- **Der Kern-Workflow hat sich nicht geändert.** Egal, ob Sie eine Todo-App, einen Microservice oder eine Multi-Agent-KI-Lösung bereitstellen, die Befehle sind gleich.
+Das vollständige Bookworm- [Dev-Container-Image](docs/chapter-01-foundation/dev-containers.md)
+wird erstellt. Beim standardmäßigen Post-Create-Schritt kam es im Validierungsnetzwerk zu TLS-Fehlern bei der Verbindung mit der öffentlichen PyPI-Instanz;
+ein explizit angegebenes, zertifikatsgeprüftes Mirror schloss die Einrichtung ab. Bei zehn festgelegten
+externen Repositories wurden 11 von 20 Komponentenerstellungs-/und Testprüfungen abgeschlossen; neun
+sind weiterhin blockiert. Diese Ergebnisse bestätigen keine externen Azure-Bereitstellungen.
+Nutze den [Lernleitfaden](resources/study-guide.md) für einen Übungspfad und den
+[Validierungsbericht](examples/VALIDATION.md) für genaue Nachweise und Einschränkungen.
 
-> **Hinweis für Aspire-Nutzer:** Microsoft bezeichnet das Produkt jetzt einfach als **Aspire** (früher „.NET Aspire“). Die AZD Aspire-Unterstützung bleibt unverändert – nur der Name wurde aktualisiert.
+> 📌 **Foundry: GA-Update (2026-11-09):** Das **`microsoft.foundry` 1.0-Bundle ist allgemein verfügbar**, – angekündigt am [5. November 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Verwende **`azd >= 1.37.0`** und installiere es mit `azd ext install microsoft.foundry`. Folge der Anleitung für [gehostete Agents](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) zur Einrichtung, zum lokalen Testen und zur Bereitstellung. Dieses Update basiert auf veröffentlichten Anleitungen, nicht auf einer Live-Azure-Bereitstellung. Die allgemeine Verfügbarkeit des Bundles bedeutet nicht, dass alle optionalen Funktionen, Erweiterungen oder SDKs allgemein verfügbar sind.
 
-Wenn Sie azd bereits verwendet haben, ist die KI-Unterstützung eine natürliche Erweiterung – kein separates Tool oder ein fortgeschrittener Kurs. Wenn Sie neu anfangen, lernen Sie einen Workflow, der für alles funktioniert.
+Die Azure Developer CLI unterstützt viele Anwendungstypen, darunter Web-Apps, APIs und KI-Agents, über unterstützte Hosts, Vorlagen und Erweiterungen.
+
+Das bedeutet für dich:
+
+- **Ein GA-Bundle für die Foundry-Entwicklung.** `microsoft.foundry` installiert sieben zentrale Erweiterungen, darunter Agents, Projekte und Agent Inspector. Agent-Code und Bereitstellungseinstellungen bleiben zusammen in `azure.yaml`.
+- **Lokal testen und anschließend deinen Code bereitstellen.** Verwende `azd ai agent init --deploy-mode code`, `azd provision`, und `azd ai agent run` um lokale Anforderungen und Antworten zu untersuchen. Verwende anschließend `azd deploy` für einen Remote-Build in Foundry, ohne lokal ein Container-Image erstellen zu müssen.
+- **Qualität separat messen.** Installiere **`azure.ai.evaluations`** für `azd ai eval generate`, `init`, und `run start`; es ist nicht im Bundle enthalten. Bewahre geprüfte Datensätze und Bewertungsrubriken zusammen mit deinem Code auf. Für ältere Projekte folge dem [Migrationsleitfaden zu Evaluierung und Optimierung](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Konfiguration in CI/und CD wiederverwenden.** Nach einem erfolgreichen `azd up`konfiguriere eine Pipeline mit `azd pipeline config`. Installiere das Bundle auf dem Runner und bewahre die generierten Authentifizierungs- und Umgebungseinstellungen auf.
+- **Einfachere Grundlagen für den Alltag.** In neueren Versionen wurden `azd init` idempotent (und damit sicher wiederholbar gemacht), außerdem werden `azd auth login` veraltete Token automatisch gelöscht und eine hilfreiche `azd tool` Eingabeaufforderung zur Ersteinrichtung hinzugefügt.
+- **Der zentrale Workflow hat sich nicht geändert.** Ob du eine Todo-App, einen Microservice oder eine Multi-Agent-KI-Lösung bereitstellst – die Befehle sind dieselben.
+
+> **Hinweis für Aspire-Nutzer:** Microsoft bezeichnet das Produkt jetzt schlicht als **Aspire** (früher „.NET Aspire“). Die Aspire-Unterstützung in azd ist unverändert – nur der Name wurde aktualisiert.
+
+Wenn du azd bereits verwendet hast, ist die KI-Unterstützung eine naheliegende Erweiterung und kein separates Tool oder fortgeschrittener Lernpfad. Wenn du neu anfängst, lernst du einen Workflow kennen, der für alles funktioniert.
 
 ---
 
-## 🚀 Was ist Azure Developer CLI (azd)?
+## 🚀 Was ist die Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** ist ein entwicklerfreundliches Kommandozeilen-Tool, das das Bereitstellen von Anwendungen in Azure einfach macht. Anstatt manuell Dutzende Azure-Ressourcen zu erstellen und zu verbinden, können Sie ganze Anwendungen mit einem einzigen Befehl bereitstellen.
+**Azure Developer CLI (azd)** ist ein entwicklerfreundliches Befehlszeilentool, mit dem sich Anwendungen ganz einfach in Azure bereitstellen lassen. Anstatt Dutzende Azure-Ressourcen manuell zu erstellen und miteinander zu verbinden, kannst du ganze Anwendungen mit einem einzigen Befehl bereitstellen.
 
-### Das Zauberwort `azd up`
+### Der Zauber von `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@ Wenn Sie azd bereits verwendet haben, ist die KI-Unterstützung eine natürliche
 azd up
 ```
 
-Die Vorlage liefert die Anwendungs- und Infrastrukturkonfiguration. Erfolgreiche Bereitstellung erfordert dennoch unterstützte Dienste/Modelle, ausreichende Kontingente und Berechtigungen, korrekte Eingaben und Verifizierung der bereitgestellten Anwendung. `azd up` macht eine Vorlage nicht automatisch sicher, konform oder produktionsreif.
+Die Vorlage stellt die Anwendung und die Infrastrukturkonfiguration bereit. Für eine erfolgreiche Bereitstellung sind weiterhin unterstützte Dienste,/Modelle, ausreichende Kontingente und Berechtigungen, korrekte Eingaben und eine Überprüfung der bereitgestellten Anwendung erforderlich. `azd up` macht eine Vorlage nicht automatisch sicher, konform oder produktionsreif.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Was ist der Unterschied?
+## ❓ Azure Developer CLI vs. Azure CLI: Was ist der Unterschied?
 
-Das ist die häufigste Frage von Anfängern. Hier ist die einfache Antwort:
+Das ist die häufigste Frage von Einsteigern. Hier die einfache Antwort:
 
-| Feature | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Funktion | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Zweck** | Verwaltung einzelner Azure-Ressourcen | Bereitstellung kompletter Anwendungen |
-| **Denkweise** | Infrastruktur-orientiert | Anwendungs-orientiert |
+| **Zweck** | Einzelne Azure-Ressourcen verwalten | Vollständige Anwendungen bereitstellen |
+| **Denkweise** | Infrastrukturorientiert | Anwendungsorientiert |
 | **Beispiel** | `az webapp create --name myapp...` | `azd up` |
-| **Lernkurve** | Kenntnis von Azure-Diensten erforderlich | Nur Ihre App kennen |
-| **Bestens geeignet für** | DevOps, Infrastruktur | Entwickler, Prototyping |
+| **Lernkurve** | Azure-Dienste müssen bekannt sein | Du musst nur deine App kennen |
+| **Am besten geeignet für** | DevOps, Infrastruktur | Entwickler, Prototyping |
 
-### Einfaches Gleichnis
+### Einfacher Vergleich
 
-- **Azure CLI** ist wie alle Werkzeuge zu haben, um ein Haus zu bauen – Hammer, Sägen, Nägel. Man kann alles bauen, braucht aber Bauwissen.
-- **Azure Developer CLI** ist wie einen Bauunternehmer zu engagieren – Sie beschreiben, was Sie wollen, und er kümmert sich um den Bau.
+- **Azure CLI** ist wie ein Werkzeugkasten zum Hausbau – mit Hämmern, Sägen und Nägeln. Du kannst alles bauen, musst dich aber mit dem Bau auskennen.
+- **Azure Developer CLI** ist wie einen Bauunternehmer zu beauftragen: Du beschreibst, was du möchtest, und er kümmert sich um den Bau.
 
-### Wann man welches Tool verwendet
+### Wann welche CLI verwenden?
 
-| Szenario | Verwenden Sie dies |
+| Szenario | Verwende |
 |----------|----------|
 | „Ich möchte meine Web-App schnell bereitstellen“ | `azd up` |
 | „Ich muss nur ein Speicherkonto erstellen“ | `az storage account create` |
-| „Ich entwickle eine komplette KI-Anwendung“ | `azd init --template azure-search-openai-demo` |
+| „Ich entwickle eine vollständige KI-Anwendung“ | `azd init --template azure-search-openai-demo` |
 | „Ich muss eine bestimmte Azure-Ressource debuggen“ | `az resource show` |
-| „Ich möchte in meiner konfigurierten Produktionsumgebung bereitstellen“ | Überprüfen Sie Konfiguration, Zugriff, Kosten und Betriebsregeln vor `azd up --environment production` |
+| „Ich möchte in meiner konfigurierten Produktionsumgebung bereitstellen“ | Überprüfe Konfiguration, Zugriff, Kosten und Betriebsfreigaben, bevor du `azd up --environment production` |
 
-### Sie arbeiten zusammen!
+### Sie funktionieren zusammen!
 
-AZD und Azure CLI haben separate Authentifizierung und Konfiguration. Verwenden Sie `azd auth login` für AZD und `az login`, wenn ein Hook oder Diagnose-Befehl explizit Azure CLI benötigt. Sie können beide verwenden:
+AZD und Azure CLI verwenden getrennte Authentifizierungs- und Konfigurationseinstellungen. Verwende `azd auth login` für AZD und `az login` wenn ein Hook oder Diagnosebefehl ausdrücklich Azure CLI benötigt. Du kannst beide verwenden:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Finde Vorlagen in Awesome AZD
+## 🌟 Vorlagen in Awesome AZD finden
 
-Nicht von Grund auf neu starten! **Awesome AZD** ist die Community-Sammlung von einsatzbereiten Vorlagen:
+Fang nicht bei null an! **Awesome AZD** ist die Sammlung der Community mit sofort bereitstellbaren Vorlagen:
 
 | Ressource | Beschreibung |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Durchsuchen Sie 200+ Vorlagen mit Ein-Klick-Bereitstellung |
-| 🔗 [**Reichen Sie eine Vorlage ein**](https://github.com/Azure/awesome-azd/issues) | Tragen Sie Ihre eigene Vorlage zur Community bei |
-| 🔗 [**GitHub Repository**](https://github.com/Azure/awesome-azd) | Setzen Sie einen Stern und erkunden Sie den Quellcode |
+| 🔗 [**Awesome-AZD-Galerie**](https://azure.github.io/awesome-azd/) | Durchsuche über 200 Vorlagen und stelle sie mit einem Klick bereit |
+| 🔗 [**Eine Vorlage einreichen**](https://github.com/Azure/awesome-azd/issues) | Trage deine eigene Vorlage zur Community bei |
+| 🔗 [**GitHub-Repository**](https://github.com/Azure/awesome-azd) | Gib dem Projekt einen Stern und entdecke den Quellcode |
 
 ### Beliebte KI-Vorlagen aus Awesome AZD
 
-Wählen Sie eine Vorlage in einem eigenen leeren Verzeichnis; die folgenden Befehle sind Alternativen. Das nachfolgende `.` initialisiert dieses Verzeichnis.
+Wähle eine Vorlage in einem eigenen, leeren Verzeichnis aus; die folgenden Befehle sind Alternativen. Das abschließende `.` initialisiert dieses Verzeichnis.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 In 3 Schritten starten
+## 🎯 In 3 Schritten loslegen
 
-Bevor Sie starten, vergewissern Sie sich, dass Ihr Rechner für die Vorlage, die Sie bereitstellen wollen, bereit ist:
+Bevor du beginnst, stelle sicher, dass dein Computer für die Vorlage bereit ist, die du bereitstellen möchtest:
 
 **Windows:**
 ```powershell
@@ -159,9 +183,9 @@ Bevor Sie starten, vergewissern Sie sich, dass Ihr Rechner für die Vorlage, die
 bash ./validate-setup.sh
 ```
 
-Wenn eine erforderliche Prüfung fehlschlägt, beheben Sie dies zuerst und fahren Sie dann mit dem Schnellstart fort.
+Falls eine erforderliche Prüfung fehlschlägt, behebe das Problem zuerst und fahre anschließend mit dem Schnellstart fort.
 
-### Schritt 1: Installieren Sie AZD (2 Minuten)
+### Schritt 1: AZD installieren (2 Minuten)
 
 **Windows:**
 ```powershell
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Schritt 2: Authentifizieren für AZD
+### Schritt 2: Für AZD anmelden
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,184 +212,197 @@ az login
 azd auth login
 ```
 
-Wenn Sie nicht sicher sind, welches Sie benötigen, folgen Sie dem vollständigen Einrichtungsablauf in [Installation & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
+Wenn du nicht sicher bist, welche Option du benötigst, folge dem vollständigen Einrichtungsablauf unter [Installation und Einrichtung](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Schritt 3: Bereitstellen Ihrer ersten App
+### Schritt 3: Deine erste App bereitstellen
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Das war's!** Ihre App ist jetzt live auf Azure.
+Erwartet: HTTP 200 mit `"status": "healthy"`. Eine Meldung über den Abschluss der Bereitstellung
+allein ist kein Beweis dafür, dass die Anwendung funktioniert. Die ältere `todo-nodejs-mongo`
+Vorlage ist archiviert; verwende für diesen Schnellstart das gepflegte lokale Beispiel.
 
-### Aufräumen (Nicht vergessen!)
+### Bereinigen (Nicht vergessen!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Führe die Bereinigung aus dem Verzeichnis des ausgewählten Beispiels aus und überprüfe vor der Bestätigung die genaue Umgebung
+und Ressourcengruppe. Verifiziere die Entfernung in Azure; eine übermittelte
+Löschanforderung bedeutet nicht, dass tatsächlich gelöscht wurde. Wiederverwendete Foundry-Ressourcen und Retail-ARM
+Bereitstellungen erfordern eine eigene [Überprüfung der Bereinigung](examples/README.md#cleanup).
+Halte Anmeldedaten, private Konto-/Ressourcenkennungen und Umgebungsdaten
+aus Commits, Issues und Pull Requests heraus.
 
 ---
 
-## 📚 Wie Sie diesen Kurs verwenden
+## 📚 So verwendest du diesen Kurs
 
-Dieser Kurs ist für **progressives Lernen** konzipiert – beginnen Sie dort, wo Sie sich wohlfühlen und arbeiten sich nach oben:
+Dieser Kurs ist auf **schrittweises Lernen** ausgelegt – beginne dort, wo du dich sicher fühlst, und arbeite dich weiter vor:
 
-| Ihre Erfahrung | Hier beginnen |
+| Deine Erfahrung | Hier starten |
 |-----------------|------------|
-| **Neu bei Azure** | [Kapitel 1: Grundlagen](#-chapter-1-foundation--quick-start) |
-| **Kennt Azure, neu bei AZD** | [Kapitel 1: Grundlagen](#-chapter-1-foundation--quick-start) |
-| **Möchte KI-Apps bereitstellen** | [Kapitel 2: KI-orientierte Entwicklung](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Möchte praktische Übungen machen** | [🎓 Interaktiver Workshop](workshop/README.md) - 3-4 Stunden geführtes Labor |
-| **Benötigt Produktionsmuster** | [Kapitel 8: Produktion & Unternehmen](#-chapter-8-production--enterprise-patterns) |
+| **Ganz neu bei Azure** | [Kapitel 1: Grundlagen](#-chapter-1-foundation--quick-start) |
+| **Azure-Kenntnisse, neu bei AZD** | [Kapitel 1: Grundlagen](#-chapter-1-foundation--quick-start) |
+| **Möchtest KI-Apps bereitstellen** | [Kapitel 2: KI-orientierte Entwicklung](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Möchtest praktische Übungen** | [🎓 Interaktiver Workshop](workshop/README.md) – 3–4-stündiges angeleitetes Lab |
+| **Benötigst Produktionsmuster** | [Kapitel 8: Produktion & Unternehmen](#-chapter-8-production--enterprise-patterns) |
 
-### Schnelle Einrichtung
+### Schnelleinrichtung
 
-1. **Forken Sie dieses Repository**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Klonen Sie es**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Holen Sie sich Hilfe**: [Azure Discord Community](https://discord.com/invite/ByRwuEEgH4)
+1. **Dieses Repository forken**: [![GitHub-Forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Klonen**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **Hilfe erhalten**: [Azure-Discord-Community](https://discord.com/invite/ByRwuEEgH4)
 
-> **Möchten Sie lieber lokal klonen?**
+> **Lieber lokal klonen??**
 
-> Dieses Repository enthält über 50 Sprachübersetzungen, die die Downloadgröße erheblich erhöhen. Um ohne Übersetzungen zu klonen, verwenden Sie Sparse Checkout:
+> Dieses Repository umfasst mehr als 50 Sprachübersetzungen, wodurch die Downloadgröße deutlich zunimmt. Um ohne Übersetzungen zu klonen, verwende Sparse Checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Dies gibt Ihnen alles, was Sie benötigen, um den Kurs mit einem wesentlich schnelleren Download abzuschließen.
+> Damit erhältst du alles, was du zum Absolvieren des Kurses benötigst, und der Download ist deutlich schneller.
 
 
 ## Kursübersicht
 
-Beherrschen Sie Azure Developer CLI (azd) durch strukturierte Kapitel, die für fortschreitendes Lernen ausgelegt sind. **Besonderer Fokus auf die Bereitstellung von KI-Anwendungen mit Microsoft Foundry-Integration.**
+Beherrsche die Azure Developer CLI (azd) anhand strukturierter Kapitel, die auf schrittweises Lernen ausgelegt sind. **Besonderer Schwerpunkt auf der Bereitstellung von KI-Anwendungen mit Microsoft Foundry-Integration.**
 
-### Warum dieser Kurs für moderne Entwickler unerlässlich ist
+### Warum dieser Kurs für moderne Entwickler unverzichtbar ist
 
-Entwickler, die KI-Workloads bereitstellen, benötigen häufig Anleitung zu:
-- Komplexe mehrdienstliche KI-Architekturen
-- Best Practices für die Produktionsbereitstellung von KI  
-- Azure KI-Service-Integration und -Konfiguration
+Entwickler, die KI-Workloads bereitstellen, benötigen häufig Unterstützung bei folgenden Themen:
+- Komplexe KI-Architekturen mit mehreren Diensten
+- Bewährte Methoden für die Bereitstellung von KI in der Produktion  
+- Integration und Konfiguration von Azure-KI-Diensten
 - Kostenoptimierung für KI-Workloads
-- Fehlerbehebung bei KI-spezifischen Bereitstellungsproblemen
+- Behebung KI-spezifischer Bereitstellungsprobleme
 
 ### Lernziele
 
-Mit dem Abschluss dieses strukturierten Kurses werden Sie:
-- **AZD-Grundlagen meistern**: Kernkonzepte, Installation und Konfiguration
-- **KI-Anwendungen bereitstellen**: Nutzen Sie AZD mit Microsoft Foundry-Services
-- **Infrastructure as Code umsetzen**: Verwalten Sie Azure-Ressourcen mit Bicep-Vorlagen
-- **Bereitstellungen beheben**: Beheben Sie häufige Probleme und debuggen Sie Fehler
-- **Für die Produktion optimieren**: Sicherheit, Skalierung, Überwachung und Kostenmanagement
-- **Multi-Agent-Lösungen erstellen**: Bereitstellung komplexer KI-Architekturen
+Nach Abschluss dieses strukturierten Kurses kannst du:
+- **AZD-Grundlagen beherrschen**: Kernkonzepte, Installation und Konfiguration
+- **KI-Anwendungen bereitstellen**: AZD mit Microsoft Foundry-Diensten verwenden
+- **Infrastructure as Code implementieren**: Azure-Ressourcen mit Bicep-Vorlagen verwalten
+- **Bereitstellungen beheben**: Häufige Probleme lösen und Fehler debuggen
+- **Für den Produktiveinsatz optimieren**: Sicherheit, Skalierung, Überwachung und Kostenverwaltung
+- **Multi-Agent-Lösungen erstellen**: Komplexe KI-Architekturen bereitstellen
 
-## Bevor Sie beginnen: Konten, Zugriffe und Voraussetzungen
+## Vor dem Start: Konten, Zugriff und Voraussetzungen
 
-Bevor Sie mit Kapitel 1 starten, stellen Sie sicher, dass Sie Folgendes eingerichtet haben. Die Installationsschritte in diesem Leitfaden gehen davon aus, dass diese Grundlagen bereits vorhanden sind.
+Stelle vor Beginn von Kapitel 1 sicher, dass die folgenden Voraussetzungen erfüllt sind. Die später in diesem Leitfaden beschriebenen Installationsschritte setzen voraus, dass diese Grundlagen bereits eingerichtet sind.
 
-- **Ein Azure-Abonnement**: Sie können ein bestehendes Abonnement von der Arbeit oder Ihrem eigenen Konto verwenden oder eine [kostenlose Testversion](https://aka.ms/azurefreetrial) erstellen, um zu starten.
-- **Berechtigung zum Erstellen von Azure-Ressourcen**: Für die meisten Übungen sollten Sie mindestens **Mitwirkenden**-Zugriff auf das Zielabonnement oder die Ressourcengruppe haben. Einige Kapitel setzen voraus, dass Sie Ressourcengruppen, verwaltete Identitäten und RBAC-Zuweisungen erstellen können.
-- [**Ein GitHub-Konto**](https://github.com): Dies ist nützlich, um das Repository zu forken, Ihre eigenen Änderungen zu verfolgen und GitHub Codespaces für den Workshop zu nutzen.
-- **Voraussetzungen für die Template-Laufzeit**: Einige Vorlagen benötigen lokale Tools wie Node.js, Python, Java oder Docker. Führen Sie den Einrichtungsprüfer vor dem Start aus, um fehlende Tools frühzeitig zu erkennen.
-- **Grundkenntnisse im Terminal**: Sie müssen kein Experte sein, sollten aber in der Lage sein, Befehle wie `git clone`, `azd auth login` und `azd up` auszuführen.
+- **Ein Azure-Abonnement**: Du kannst ein vorhandenes Arbeitsabonnement oder dein eigenes Konto verwenden oder eine [kostenlose Testversion](https://aka.ms/azurefreetrial) erstellen, um loszulegen.
+- **Berechtigung zum Erstellen von Azure-Ressourcen**: Für die meisten Übungen benötigst du mindestens **Mitwirkenden-** Zugriff auf das Zielabonnement oder die Ressourcengruppe. In einigen Kapiteln wird außerdem vorausgesetzt, dass du Ressourcengruppen, verwaltete Identitäten und RBAC-Zuweisungen erstellen kannst.
+- [**Ein GitHub-Konto**](https://github.com): Das ist nützlich, um das Repository zu forken, deine eigenen Änderungen nachzuverfolgen und GitHub Codespaces für den Workshop zu verwenden.
+- **Voraussetzungen für die Laufzeit der Vorlagen**: Einige Vorlagen benötigen lokale Tools wie Node.js, Python, Java oder Docker. Führe vor dem Start den Einrichtungsvalidator aus, damit fehlende Tools frühzeitig erkannt werden.
+- **Grundlegende Vertrautheit mit dem Terminal**: Du musst kein Experte sein, solltest aber mit dem Ausführen von Befehlen wie `git clone`, `azd auth login`, und `azd up`.
 
-> **Arbeiten Sie in einem Unternehmenskonto?**
-> Wenn Ihre Azure-Umgebung von einem Administrator verwaltet wird, bestätigen Sie im Voraus, dass Sie Ressourcen in dem Abonnement oder der Ressourcengruppe bereitstellen können, die Sie verwenden möchten. Falls nicht, bitten Sie um ein Sandbox-Abonnement oder Contributor-Zugriff, bevor Sie beginnen.
+> **Arbeiten mit einem Unternehmensabonnement?**
+> Wenn deine Azure-Umgebung von einem Administrator verwaltet wird, bestätige frühzeitig, dass du Ressourcen im Abonnement oder in der Ressourcengruppe bereitstellen kannst, die du verwenden möchtest. Falls nicht, bitte vor dem Start um ein Sandbox-Abonnement oder Mitwirkendenzugriff.
 
 > **Neu bei Azure?**
-> Starten Sie mit Ihrem eigenen Azure-Testabonnement oder dem Abonnement "Pay-as-you-go" unter https://aka.ms/azurefreetrial, damit Sie die Übungen vollständig und ohne Wartezeiten auf Mandantenebene durchführen können.
+> Beginne mit deiner eigenen Azure-Testversion oder einem nutzungsbasierten Abonnement unter https://aka.ms/azurefreetrial damit du die Übungen vollständig absolvieren kannst, ohne auf Genehmigungen auf Mandantenebene warten zu müssen.
 
-## 🗺️ Kursübersicht: Schnelle Navigation nach Kapiteln
+## 🗺️ Kursübersicht: Schnelle Navigation nach Kapitel
 
-Jedes Kapitel hat eine eigene README mit Lernzielen, Schnellstarts und Übungen:
+Jedes Kapitel hat eine eigene README-Datei mit Lernzielen, Schnellstarts und Übungen:
 
 | Kapitel | Thema | Lektionen | Dauer | Komplexität |
 |---------|-------|---------|----------|------------|
-| **[Kap 1: Grundlagen](docs/chapter-01-foundation/README.md)** | Einstieg | [AZD Grundlagen](docs/chapter-01-foundation/azd-basics.md) &#124; [Installation](docs/chapter-01-foundation/installation.md) &#124; [Erstes Projekt](docs/chapter-01-foundation/first-project.md) | 30-45 Min. | ⭐ |
-| **[Kap 2: KI-Entwicklung](docs/chapter-02-ai-development/README.md)** | KI-first Apps | [Foundry-Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [KI-Agenten](docs/chapter-02-ai-development/agents.md) &#124; [Modellbereitstellung](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 Std. | ⭐⭐ |
-| **[Kap 3: Konfiguration](docs/chapter-03-configuration/README.md)** | Auth & Sicherheit | [Konfiguration](docs/chapter-03-configuration/configuration.md) &#124; [Auth & Sicherheit](docs/chapter-03-configuration/authsecurity.md) | 45-60 Min. | ⭐⭐ |
-| **[Kap 4: Infrastruktur](docs/chapter-04-infrastructure/README.md)** | IaC & Bereitstellung | [Bereitstellungsanleitung](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisionierung](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 Std. | ⭐⭐⭐ |
-| **[Kap 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | KI-Agenten-Lösungen | [Handelsszenario](examples/retail-scenario.md) &#124; [Koordinationsmuster](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 Std. | ⭐⭐⭐⭐ |
-| **[Kap 6: Vor-Bereitstellung](docs/chapter-06-pre-deployment/README.md)** | Planung & Validierung | [Preflight-Checks](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapazitätsplanung](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-Auswahl](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 Std. | ⭐⭐ |
-| **[Kap 7: Fehlerbehebung](docs/chapter-07-troubleshooting/README.md)** | Debugging & Fehlerbehebung | [Häufige Probleme](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [KI-Probleme](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 Std. | ⭐⭐ |
-| **[Kap 8: Produktion](docs/chapter-08-production/README.md)** | Unternehmensmuster | [Produktionspraktiken](docs/chapter-08-production/production-ai-practices.md) | 2-3 Std. | ⭐⭐⭐⭐ |
-| **[🎓 Workshop](workshop/README.md)** | Praxislabor | [Einführung](workshop/docs/instructions/0-Introduction.md) &#124; [Auswahl](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validierung](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Dekonstruktion](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfiguration](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Anpassung](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Abbau](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Abschluss](workshop/docs/instructions/7-Wrap-up.md) | 3-4 Std. | ⭐⭐ |
+| **[Kap. 1: Grundlagen](docs/chapter-01-foundation/README.md)** | Erste Schritte | [AZD-Grundlagen](docs/chapter-01-foundation/azd-basics.md) &#124; [Installation](docs/chapter-01-foundation/installation.md) &#124; [Erstes Projekt](docs/chapter-01-foundation/first-project.md) | 30–45 Min. | ⭐ |
+| **[Kap. 2: KI-Entwicklung](docs/chapter-02-ai-development/README.md)** | KI-orientierte Apps | [Foundry-Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [KI-Agenten](docs/chapter-02-ai-development/agents.md) &#124; [Modellbereitstellung](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 Std. | ⭐⭐ |
+| **[Kap. 3: Konfiguration](docs/chapter-03-configuration/README.md)** | Authentifizierung & Sicherheit | [Konfiguration](docs/chapter-03-configuration/configuration.md) &#124; [Authentifizierung & Sicherheit](docs/chapter-03-configuration/authsecurity.md) | 45–60 Min. | ⭐⭐ |
+| **[Kap. 4: Infrastruktur](docs/chapter-04-infrastructure/README.md)** | IaC & Bereitstellung | [Bereitstellungsleitfaden](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Bereitstellung](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 Std. | ⭐⭐⭐ |
+| **[Kap. 5: Multi-Agenten](docs/chapter-05-multi-agent/README.md)** | KI-Agentenlösungen | [Einzelhandelsszenario](examples/retail-scenario.md) &#124; [Koordinierungsmuster](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 Std. | ⭐⭐⭐⭐ |
+| **[Kap. 6: Vor der Bereitstellung](docs/chapter-06-pre-deployment/README.md)** | Planung & Validierung | [Vorabprüfungen](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Kapazitätsplanung](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-Auswahl](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 Std. | ⭐⭐ |
+| **[Kap. 7: Problembehandlung](docs/chapter-07-troubleshooting/README.md)** | Debuggen & Beheben | [Häufige Probleme](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [KI-Probleme](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 Std. | ⭐⭐ |
+| **[Kap. 8: Produktion](docs/chapter-08-production/README.md)** | Unternehmensmuster | [Praktiken für den Produktiveinsatz](docs/chapter-08-production/production-ai-practices.md) | 2–3 Std. | ⭐⭐⭐⭐ |
+| **[🎓 Workshop](workshop/README.md)** | Praktisches Lab | [Einführung](workshop/docs/instructions/0-Introduction.md) &#124; [Auswahl](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validierung](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Zerlegung](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfiguration](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Anpassung](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Außerbetriebnahme](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Abschluss](workshop/docs/instructions/7-Wrap-up.md) | 3–4 Std. | ⭐⭐ |
 
-**Gesamtdauer des Kurses:** ca. 10-14 Stunden | **Fähigkeitsfortschritt:** Anfänger → Produktionsreif
+**Gesamtdauer des Kurses:** ~10–14 Stunden | **Kompetenzentwicklung:** Anfänger → produktionsbereit
 
 ---
 
 ## 📚 Lernkapitel
 
-*Wählen Sie Ihren Lernpfad basierend auf Erfahrungsniveau und Zielen*
+*Wähle deinen Lernpfad entsprechend deiner Erfahrung und deinen Zielen aus*
 
 ### 🚀 Kapitel 1: Grundlagen & Schnellstart
-**Voraussetzungen**: Azure-Abonnement, Grundkenntnisse in der Kommandozeile  
-**Dauer**: 30-45 Minuten  
+**Voraussetzungen**: Azure-Abonnement, grundlegende Befehlszeilenkenntnisse  
+**Dauer**: 30–45 Minuten  
 **Komplexität**: ⭐
 
-#### Was Sie lernen werden
-- Grundlagen der Azure Developer CLI verstehen
-- AZD auf Ihrer Plattform installieren
-- Ihre erste erfolgreiche Bereitstellung
+#### Das lernst du
+- Die Grundlagen der Azure Developer CLI verstehen
+- AZD auf deiner Plattform installieren
+- Deine erste erfolgreiche Bereitstellung
 
 #### Lernressourcen
-- **🎯 Start hier**: [Was ist Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Theorie**: [AZD Grundlagen](docs/chapter-01-foundation/azd-basics.md) - Kernkonzepte und Terminologie
-- **⚙️ Einrichtung**: [Installation & Einrichtung](docs/chapter-01-foundation/installation.md) - Plattform-spezifische Anleitungen
-- **🛠️ Praxis**: [Ihr erstes Projekt](docs/chapter-01-foundation/first-project.md) - Schritt-für-Schritt-Anleitung
-- **📋 Schnelle Referenz**: [Befehlsübersicht](resources/cheat-sheet.md)
+- **🎯 Hier starten**: [Was ist die Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
+- **📖 Theorie**: [AZD-Grundlagen](docs/chapter-01-foundation/azd-basics.md) – Kernkonzepte und Terminologie
+- **⚙️ Einrichtung**: [Installation & Einrichtung](docs/chapter-01-foundation/installation.md) – Anleitungen für die jeweilige Plattform
+- **🛠️ Praktische Übungen**: [Dein erstes Projekt](docs/chapter-01-foundation/first-project.md) – Schritt-für-Schritt-Anleitung
+- **📋 Kurzübersicht**: [Befehls-Spickzettel](resources/cheat-sheet.md)
 
 #### Praktische Übungen
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Kapitel-Ergebnis**: Erfolgreiche Bereitstellung einer einfachen Webanwendung in Azure mit AZD
+**💡 Ergebnis des Kapitels**: Eine einfache Webanwendung mit AZD erfolgreich in Azure bereitstellen
 
 **✅ Erfolgskontrolle:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Zeitaufwand:** 30-45 Minuten  
-**📈 Fähigkeitsniveau danach:** Kann grundlegende Anwendungen selbstständig bereitstellen
+**📊 Zeitaufwand:** 30–45 Minuten  
+**📈 Kompetenzniveau danach:** Kann einfache Anwendungen selbstständig bereitstellen
 
 ---
 
-### 🤖 Kapitel 2: KI-first Entwicklung (Empfohlen für KI-Entwickler)
+### 🤖 Kapitel 2: KI-orientierte Entwicklung (Empfohlen für KI-Entwickler)
 **Voraussetzungen**: Kapitel 1 abgeschlossen  
-**Dauer**: 1-2 Stunden  
+**Dauer**: 1–2 Stunden  
 **Komplexität**: ⭐⭐
 
-#### Was Sie lernen werden
-- Microsoft Foundry Integration mit AZD
-- Bereitstellung KI-gestützter Anwendungen
-- Verständnis der KI-Service-Konfigurationen
+#### Das lernst du
+- Microsoft Foundry-Integration mit AZD
+- KI-gestützte Anwendungen bereitstellen
+- Konfigurationen für KI-Dienste verstehen
 
 #### Lernressourcen
-- **🎯 Start hier**: [Microsoft Foundry Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 KI-Agenten**: [KI-Agenten-Leitfaden](docs/chapter-02-ai-development/agents.md) - Intelligente Agenten mit AZD bereitstellen
-- **📖 Muster**: [Bereitstellung KI-Modelle](docs/chapter-02-ai-development/ai-model-deployment.md) - KI-Modelle bereitstellen und verwalten
-- **🛠️ Workshop**: [KI-Workshop-Labor](docs/chapter-02-ai-development/ai-workshop-lab.md) - Machen Sie Ihre KI-Lösungen AZD-bereit
-- **🎥 Interaktiver Leitfaden**: [Workshop-Materialien](workshop/README.md) - Browserbasiertes Lernen mit MkDocs * DevContainer-Umgebung
-- **📋 Vorlagen**: [Microsoft Foundry Vorlagen](#featured-microsoft-foundry-templates)
-- **📝 Beispiele**: [AZD Bereitstellungsbeispiele](examples/README.md)
+- **🎯 Hier starten**: [Microsoft Foundry-Integration](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 KI-Agenten**: [Leitfaden zu KI-Agenten](docs/chapter-02-ai-development/agents.md) – Intelligente Agenten mit AZD bereitstellen
+- **📖 Muster**: [Bereitstellung von KI-Modellen](docs/chapter-02-ai-development/ai-model-deployment.md) – KI-Modelle bereitstellen und verwalten
+- **🛠️ Workshop**: [KI-Workshop-Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) – Deine KI-Lösungen für AZD fit machen
+- **🎥 Interaktiver Leitfaden**: [Workshop-Materialien](workshop/README.md) – Browserbasiertes Lernen mit MkDocs * DevContainer-Umgebung
+- **📋 Vorlagen**: [Microsoft Foundry-Vorlagen](#featured-microsoft-foundry-templates)
+- **📝 Beispiele**: [AZD-Bereitstellungsbeispiele](examples/README.md)
 
 #### Praktische Übungen
 ```bash
@@ -378,7 +415,7 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Kapitel-Ergebnis**: Bereitstellung und Konfiguration einer KI-gestützten Chat-Anwendung mit RAG-Funktionalität
+**💡 Ergebnis des Kapitels**: Eine KI-gestützte Chat-Anwendung mit RAG-Funktionen bereitstellen und konfigurieren
 
 **✅ Erfolgskontrolle:**
 ```bash
@@ -392,31 +429,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Zeitaufwand:** 1-2 Stunden  
-**📈 Fähigkeitsniveau danach:** Kann KI-Lernanwendungen bereitstellen und zusätzliche Produktionsreife-Anforderungen identifizieren
-**💰 Kostenbewusstsein:** Verstehen von Entwicklerkosten ca. $80-150/Monat, Produktionskosten ca. $300-3500/Monat
+**📊 Zeitaufwand:** 1–2 Stunden  
+**📈 Kompetenzniveau danach:** Kann KI-Lernanwendungen bereitstellen und zusätzliche Anforderungen für den Produktiveinsatz erkennen
+**💰 Kostenbewusstsein:** Verstehe die $80-150/monatlichen Entwicklungskosten, $300-3500/monatlichen Produktionskosten
 
-#### 💰 Kostenüberlegungen für KI-Bereitstellungen
+#### 💰 Kostenaspekte bei KI-Bereitstellungen
 
-**Entwicklungsumgebung (geschätzt $80-150/Monat):**
-- Microsoft Foundry Modelle (Pay-as-you-go): $0-50/Monat (abhängig von Token-Nutzung)
-- KI-Suche (Basistarif): $75/Monat
-- Container-Apps (Consumption): $0-20/Monat
-- Speicher (Standard): $1-5/Monat
+**Entwicklungsumgebung (Geschätzt $80-150/pro Monat):**
+- Microsoft Foundry-Modelle (Nutzungsbasierte Abrechnung): $0-50/pro Monat (abhängig von der Token-Nutzung)
+- KI-Suche (Basic-Tarif): $75/pro Monat
+- Container Apps (Verbrauch): $0-20/pro Monat
+- Speicher (Standard): $1-5/pro Monat
 
-**Produktionsumgebung (geschätzt $300-3.500+/Monat):**
-- Microsoft Foundry Modelle (PTU für konstante Leistung): $3.000+/Monat ODER pay-as-you-go mit hohem Volumen
-- KI-Suche (Standardtarif): $250/Monat
-- Container-Apps (Dediziert): $50-100/Monat
-- Application Insights: $5-50/Monat
-- Speicher (Premium): $10-50/Monat
+**Produktionsumgebung (Geschätzt $300-3,500+/pro Monat):**
+- Microsoft Foundry-Modelle (PTU für konstante Leistung): $3,000+/pro Monat ODER nutzungsbasierte Abrechnung bei hohem Volumen
+- KI-Suche (Standardtarif): $250/pro Monat
+- Container Apps (Dediziert): $50-100/pro Monat
+- Application Insights: $5-50/pro Monat
+- Speicher (Premium): $10-50/pro Monat
 
 **💡 Tipps zur Kostenoptimierung:**
-- Prüfen Sie die Preisgestaltung für Modellinferenz und kontospezifische Credits; Azure OpenAI beinhaltet keine universelle 50.000-Token-monatliche kostenlose Freigrenze
-- Führen Sie `azd down` aus, um Ressourcen zu löschen, wenn sie nicht mehr benötigt werden, nachdem Sie die ausgewählte Umgebung überprüft haben
-- Beginnen Sie mit nutzungsabhängiger Abrechnung, upgraden Sie PTU nur für die Produktion
-- Verwenden Sie `azd provision --preview`, um die geplante Infrastruktur zu inspizieren und anschließend die entstehenden Ressourcen mit dem Azure-Preiskalkulator zu kalkulieren
-- Aktivieren Sie die automatische Skalierung: Zahlen Sie nur für die tatsächliche Nutzung
+- Prüfe die Preise für die Modellinferenz und kontospezifische Gutschriften; Azure OpenAI beinhaltet keine allgemein verfügbare monatliche Freikontingent von 50.000 Token
+- Führe `azd down` aus, um nicht mehr benötigte Ressourcen zu löschen, nachdem du die ausgewählte Umgebung überprüft hast
+- Beginne mit nutzungsbasierter Abrechnung und wechsle nur für den Produktiveinsatz zu PTU
+- Verwende `azd provision --preview` zum Prüfen der geplanten Infrastruktur und ermittle anschließend die Kosten der resultierenden Ressourcen mit dem Azure-Preisrechner
+- Aktiviere die automatische Skalierung: Bezahle nur für die tatsächliche Nutzung
 
 **Kostenüberwachung:**
 ```bash
@@ -431,66 +468,66 @@ az consumption budget list --resource-group <your-rg>
 
 ### ⚙️ Kapitel 3: Konfiguration & Authentifizierung
 **Voraussetzungen**: Kapitel 1 abgeschlossen  
-**Dauer**: 45-60 Minuten  
+**Dauer**: 45–60 Minuten  
 **Komplexität**: ⭐⭐
 
-#### Was Sie lernen werden
-- Umgebungs-Konfiguration und Verwaltung
-- Authentifizierungs- und Sicherheitsbest Practices
-- Benennung und Organisation von Ressourcen
+#### Das lernst du
+- Umgebungen konfigurieren und verwalten
+- Bewährte Verfahren für Authentifizierung und Sicherheit
+- Ressourcen benennen und organisieren
 
 #### Lernressourcen
-- **📖 Konfiguration**: [Konfigurationsleitfaden](docs/chapter-03-configuration/configuration.md) - Umgebungssetup
+- **📖 Konfiguration**: [Konfigurationsleitfaden](docs/chapter-03-configuration/configuration.md) - Umgebung einrichten
 - **🔐 Sicherheit**: [Authentifizierungsmuster und verwaltete Identität](docs/chapter-03-configuration/authsecurity.md) - Authentifizierungsmuster
-- **📝 Beispiele**: [Datenbank-Anwendungsbeispiel](examples/database-app/README.md) - AZD Datenbank-Beispiele
+- **📝 Beispiele**: [Datenbank-App-Beispiel](examples/database-app/README.md) - AZD-Datenbankbeispiele
 
 #### Praktische Übungen
-- Konfigurieren mehrerer Umgebungen (Dev, Staging, Prod)
-- Einrichten der Authentifizierung mit verwalteter Identität
-- Implementieren umgebungsspezifischer Konfigurationen
+- Mehrere Umgebungen konfigurieren (Entwicklung, Staging, Produktion)
+- Authentifizierung mit verwalteter Identität einrichten
+- Umgebungsspezifische Konfigurationen implementieren
 
-**💡 Kapitel-Ergebnis**: Verwaltung mehrerer Umgebungen mit korrekter Authentifizierung und Sicherheit
+**💡 Lernergebnis des Kapitels**: Mehrere Umgebungen mit geeigneter Authentifizierung und Sicherheit verwalten
 
 ---
 
-### 🏗️ Kapitel 4: Infrastructure as Code & Bereitstellung
-**Voraussetzungen**: Kapitel 1-3 abgeschlossen  
-**Dauer**: 1-1,5 Stunden  
+### 🏗️ Kapitel 4: Infrastruktur als Code und Bereitstellung
+**Voraussetzungen**: Kapitel 1–3 abgeschlossen  
+**Dauer**: 1–1,5 Stunden  
 **Komplexität**: ⭐⭐⭐
 
-#### Was Sie lernen werden
-- Erweiterte Bereitstellungsmuster
-- Infrastructure as Code mit Bicep
+#### Das lernst du
+- Fortgeschrittene Bereitstellungsmuster
+- Infrastruktur als Code mit Bicep
 - Strategien zur Ressourcenbereitstellung
 
 #### Lernressourcen
-- **📖 Bereitstellung**: [Bereitstellungsleitfaden](docs/chapter-04-infrastructure/deployment-guide.md) - Komplett-Workflows
-- **🏗️ Provisionierung**: [Ressourcenbereitstellung](docs/chapter-04-infrastructure/provisioning.md) - Azure-Ressourcenverwaltung
+- **📖 Bereitstellung**: [Bereitstellungsleitfaden](docs/chapter-04-infrastructure/deployment-guide.md) - Vollständige Workflows
+- **🏗️ Bereitstellung**: [Ressourcen bereitstellen](docs/chapter-04-infrastructure/provisioning.md) - Azure-Ressourcenverwaltung
 - **📝 Beispiele**: [Container-App-Beispiel](../../examples/container-app) - Containerisierte Bereitstellungen
 
 #### Praktische Übungen
-- Eigene Bicep-Vorlagen erstellen
-- Mehrdienstliche Anwendungen bereitstellen
+- Benutzerdefinierte Bicep-Vorlagen erstellen
+- Anwendungen mit mehreren Diensten bereitstellen
 - Blue-Green-Bereitstellungsstrategien implementieren
 
-**💡 Kapitel-Ergebnis**: Bereitstellung komplexer mehrdienstlicher Anwendungen mit eigenen Infrastrukturvorlagen
+**💡 Lernergebnis des Kapitels**: Komplexe Anwendungen mit mehreren Diensten mithilfe benutzerdefinierter Infrastrukturvorlagen bereitstellen
 
 ---
 
-### 🎯 Kapitel 5: Multi-Agent KI-Lösungen (Fortgeschritten)
-**Voraussetzungen**: Kapitel 1-2 abgeschlossen  
-**Dauer**: 2-3 Stunden  
+### 🎯 Kapitel 5: KI-Lösungen mit mehreren Agenten (Fortgeschritten)
+**Voraussetzungen**: Kapitel 1–2 abgeschlossen  
+**Dauer**: 2–3 Stunden  
 **Komplexität**: ⭐⭐⭐⭐
 
-#### Was Sie lernen werden
-- Multi-Agent-Architektur-Muster
-- Agenten-Orchestrierung und -Koordination
+#### Das lernst du
+- Architekturmuster für mehrere Agenten
+- Orchestrierung und Koordination von Agenten
 - Produktionsreife KI-Bereitstellungen
 
 #### Lernressourcen
-- **🤖 Vorgestelltes Design**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Architektur-Blueprint, keine vollständige Anwendung
-- **🛠️ ARM-Vorlagen**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastruktur-Grundgerüst; Voraussetzungen und fehlende Anwendungskomponenten überprüfen
-- **📖 Architektur**: [Multi-agent coordination patterns](docs/chapter-06-pre-deployment/coordination-patterns.md) - Muster
+- **🤖 Vorgestellter Entwurf**: [Multi-Agent-Lösung für den Einzelhandel](examples/retail-scenario.md) - Architekturentwurf, keine vollständige Anwendung
+- **🛠️ ARM-Vorlagen**: [ARM-Vorlagenpaket](../../examples/retail-multiagent-arm-template) - Infrastrukturgerüst; Voraussetzungen und fehlende Anwendungskomponenten prüfen
+- **📖 Architektur**: [Koordinationsmuster für mehrere Agenten](docs/chapter-06-pre-deployment/coordination-patterns.md) - Muster
 
 #### Praktische Übungen
 ```bash
@@ -502,112 +539,112 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Kapitelziel**: Multi-Agent-Design verstehen und die Implementierungs-, Validierungs- und Betriebsaufwände jenseits eines Infrastruktur-Gerüsts erkennen
+**💡 Lernergebnis des Kapitels**: Das Design mit mehreren Agenten verstehen und erkennen, welche Implementierungs-, Validierungs- und Betriebsarbeiten über ein Infrastrukturgerüst hinaus erforderlich sind
 
 ---
 
-### 🔍 Kapitel 6: Validierung & Planung vor der Bereitstellung
+### 🔍 Kapitel 6: Validierung und Planung vor der Bereitstellung
 **Voraussetzungen**: Kapitel 4 abgeschlossen  
 **Dauer**: 1 Stunde  
 **Komplexität**: ⭐⭐
 
-#### Das werden Sie lernen
+#### Das lernst du
 - Kapazitätsplanung und Ressourcenvalidierung
-- SKU-Auswahlstrategien
-- Vorab-Checks und Automatisierung
+- Strategien zur SKU-Auswahl
+- Vorabprüfungen und Automatisierung
 
 #### Lernressourcen
-- **📊 Planung**: [Capacity Planning](docs/chapter-06-pre-deployment/capacity-planning.md) - Ressourcenvalidierung
-- **💰 Auswahl**: [SKU Selection](docs/chapter-06-pre-deployment/sku-selection.md) - Kostenoptimierte Entscheidungen
-- **✅ Validierung**: [Pre-flight Checks](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatisierte Skripte
+- **📊 Planung**: [Kapazitätsplanung](docs/chapter-06-pre-deployment/capacity-planning.md) - Ressourcenvalidierung
+- **💰 Auswahl**: [SKU-Auswahl](docs/chapter-06-pre-deployment/sku-selection.md) - Kostengünstige Optionen
+- **✅ Validierung**: [Vorabprüfungen](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatisierte Skripts
 
 #### Praktische Übungen
-- Kapazitätsvalidierungsskripte ausführen
-- SKU-Auswahl für Kostenoptimierung anpassen
-- Automatisierte Vorbereitungsprüfungen implementieren
+- Skripts zur Kapazitätsvalidierung ausführen
+- SKU-Auswahl im Hinblick auf Kosten optimieren
+- Automatisierte Prüfungen vor der Bereitstellung implementieren
 
-**💡 Kapitelziel**: Bereitstellungen vor der Ausführung validieren und optimieren
+**💡 Lernergebnis des Kapitels**: Bereitstellungen vor ihrer Ausführung validieren und optimieren
 
 ---
 
-### 🚨 Kapitel 7: Fehlersuche & Debugging
-**Voraussetzungen**: Beliebiges Bereitstellungskapitel abgeschlossen  
-**Dauer**: 1-1,5 Stunden  
+### 🚨 Kapitel 7: Problembehandlung und Debugging
+**Voraussetzungen**: Beliebiges Kapitel zur Bereitstellung abgeschlossen  
+**Dauer**: 1–1,5 Stunden  
 **Komplexität**: ⭐⭐
 
-#### Das werden Sie lernen
-- Systematische Debugging-Ansätze
+#### Das lernst du
+- Systematische Ansätze zur Fehlersuche
 - Häufige Probleme und Lösungen
-- KI-spezifische Fehlerbehebung
+- KI-spezifische Problembehandlung
 
 #### Lernressourcen
-- **🔧 Häufige Probleme**: [Common Issues](docs/chapter-07-troubleshooting/common-issues.md) - FAQ und Lösungen
-- **🕵️ Debugging**: [Debugging Guide](docs/chapter-07-troubleshooting/debugging.md) - Schritt-für-Schritt-Strategien
-- **🤖 KI-Probleme**: [AI-Specific Troubleshooting](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - KI-Diensteprobleme
+- **🔧 Häufige Probleme**: [Häufige Probleme](docs/chapter-07-troubleshooting/common-issues.md) - FAQ und Lösungen
+- **🕵️ Debugging**: [Debugging-Leitfaden](docs/chapter-07-troubleshooting/debugging.md) - Schrittweise Strategien
+- **🤖 KI-Probleme**: [KI-spezifische Problembehandlung](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Probleme mit KI-Diensten
 
 #### Praktische Übungen
 - Fehler bei Bereitstellungen diagnostizieren
-- Authentifizierungsprobleme lösen
-- KI-Dienst-Verbindung debuggen
+- Authentifizierungsprobleme beheben
+- Konnektivität von KI-Diensten debuggen
 
-**💡 Kapitelziel**: Häufige Bereitstellungsprobleme selbständig diagnostizieren und beheben
+**💡 Lernergebnis des Kapitels**: Häufige Probleme bei Bereitstellungen selbstständig diagnostizieren und beheben
 
 ---
 
-### 🏢 Kapitel 8: Produktions- & Unternehmensmuster
-**Voraussetzungen**: Kapitel 1-4 abgeschlossen  
-**Dauer**: 2-3 Stunden  
+### 🏢 Kapitel 8: Muster für Produktion und Unternehmen
+**Voraussetzungen**: Kapitel 1–4 abgeschlossen  
+**Dauer**: 2–3 Stunden  
 **Komplexität**: ⭐⭐⭐⭐
 
-#### Das werden Sie lernen
-- Strategien für Produktionsbereitstellung
-- Unternehmenssicherheitsmuster
+#### Das lernst du
+- Strategien für Produktionsbereitstellungen
+- Sicherheitsmuster für Unternehmen
 - Überwachung und Kostenoptimierung
 
 #### Lernressourcen
-- **🏭 Produktion**: [Production AI Best Practices](docs/chapter-08-production/production-ai-practices.md) - Unternehmensmuster
-- **📝 Beispiele**: [Microservices Example](../../examples/microservices) - Komplexe Architekturen
-- **📊 Überwachung**: [Application Insights integration](docs/chapter-06-pre-deployment/application-insights.md) - Monitoring
+- **🏭 Produktion**: [Bewährte Verfahren für KI in der Produktion](docs/chapter-08-production/production-ai-practices.md) - Unternehmensmuster
+- **📝 Beispiele**: [Microservices-Beispiel](../../examples/microservices) - Komplexe Architekturen
+- **📊 Überwachung**: [Integration von Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Überwachung
 
 #### Praktische Übungen
-- Unternehmenssicherheitsmuster implementieren
+- Sicherheitsmuster für Unternehmen implementieren
 - Umfassende Überwachung einrichten
-- Produktion mit geeigneter Steuerung bereitstellen
+- Mit geeigneter Governance in der Produktionsumgebung bereitstellen
 
-**💡 Kapitelziel**: Produktionsbereite Unternehmensanwendungen mit vollständigen Produktionsfähigkeiten bereitstellen
+**💡 Lernergebnis des Kapitels**: Unternehmensreife Anwendungen mit umfassenden Produktionsfunktionen bereitstellen
 
 ---
 
-## 🎓 Workshop-Übersicht: Praxisorientiertes Lernerlebnis
+## 🎓 Workshop-Übersicht: Praxisnahes Lernerlebnis
 
-> **⚠️ WORKSHOP-STATUS: Aktive Entwicklung**  
-> Die Workshop-Materialien werden derzeit entwickelt und verbessert. Kernmodule sind funktionsfähig, aber einige fortgeschrittene Abschnitte sind unvollständig. Wir arbeiten aktiv daran, alle Inhalte abzuschließen. [Fortschritt verfolgen →](workshop/README.md)
+> **⚠️ WORKSHOP-STATUS: In aktiver Entwicklung**  
+> Die Workshop-Materialien werden derzeit entwickelt und überarbeitet. Die Kernmodule sind funktionsfähig, einige fortgeschrittene Abschnitte sind jedoch noch unvollständig. Wir arbeiten aktiv daran, alle Inhalte fertigzustellen. [Fortschritt verfolgen →](workshop/README.md)
 
 ### Interaktive Workshop-Materialien
-**Umfassendes praxisorientiertes Lernen mit browserbasierten Tools und geführten Übungen**
+**Umfassendes praxisnahes Lernen mit browserbasierten Tools und angeleiteten Übungen**
 
-Unsere Workshop-Materialien bieten ein strukturiertes, interaktives Lernerlebnis, das den kapitelbasierten Lehrplan oben ergänzt. Der Workshop ist für selbstgesteuertes Lernen sowie für betreute Sitzungen ausgelegt.
+Unsere Workshop-Materialien bieten ein strukturiertes, interaktives Lernerlebnis, das den kapitelbasierten Lehrplan oben ergänzt. Der Workshop eignet sich sowohl für selbstständiges Lernen als auch für von Kursleitenden geleitete Sitzungen.
 
-#### 🛠️ Workshop-Features
-- **Browserbasierte Oberfläche**: Vollständiger MkDocs-gestützter Workshop mit Suche, Kopier- und Theme-Funktionen
-- **GitHub Codespaces Integration**: Ein-Klick-Setup der Entwicklungsumgebung
-- **Strukturierter Lernpfad**: 8-module geführte Übungen (insgesamt 3-4 Stunden)
-- **Progressive Methodik**: Einführung → Auswahl → Validierung → Zerlegung → Konfiguration → Anpassung → Abbau → Abschluss
-- **Interaktive DevContainer-Umgebung**: Vorgefertigte Tools und Abhängigkeiten
+#### 🛠️ Workshop-Funktionen
+- **Browserbasierte Oberfläche**: Vollständiger, mit MkDocs erstellter Workshop mit Such-, Kopier- und Designfunktionen
+- **Integration mit GitHub Codespaces**: Entwicklungsumgebung mit einem Klick einrichten
+- **Strukturierter Lernpfad**: Angeleitete Übungen in 8 Modulen (Insgesamt 3–4 Stunden)
+- **Schrittweise Methodik**: Einführung → Auswahl → Validierung → Analyse → Konfiguration → Anpassung → Abbau → Abschluss
+- **Interaktive DevContainer-Umgebung**: Vorkonfigurierte Tools und Abhängigkeiten
 
-#### 📚 Workshop-Modulstruktur
-Der Workshop folgt einer **8-moduligen progressiven Methodik**, die Sie von der Entdeckung bis zur Beherrschung der Bereitstellung führt:
+#### 📚 Aufbau der Workshop-Module
+Der Workshop folgt einer **schrittweisen Methodik mit 8 Modulen** die dich von der Erkundung bis zur souveränen Bereitstellung führt:
 
-| Modul | Thema | Was Sie tun werden | Dauer |
-|--------|-------|------------------|--------|
-| **0. Einführung** | Workshop-Übersicht | Lernziele, Voraussetzungen und Workshop-Struktur verstehen | 15 Min |
-| **1. Auswahl** | Template-Erkundung | AZD-Vorlagen erkunden und die richtige KI-Vorlage für Ihr Szenario wählen | 20 Min |
-| **2. Validierung** | Bereitstellen & Überprüfen | Vorlage mit `azd up` bereitstellen und Infrastruktur validieren | 30 Min |
-| **3. Zerlegung** | Struktur verstehen | GitHub Copilot nutzen, um Template-Architektur, Bicep-Dateien und Codeorganisation zu erkunden | 30 Min |
-| **4. Konfiguration** | azure.yaml Deep Dive | `azure.yaml`-Konfiguration, Lifecycle-Hooks und Umgebungsvariablen beherrschen | 30 Min |
-| **5. Anpassung** | Anpassen | KI-Suche, Tracing, Evaluierung aktivieren und für Ihr Szenario anpassen | 45 Min |
-| **6. Abbau** | Aufräumen | Ressourcen sicher mit `azd down --purge` abbauen | 15 Min |
-| **7. Abschluss** | Nächste Schritte | Erreichte Ziele, Schlüsselkonzepte überprüfen und Lernreise fortsetzen | 15 Min |
+| Modul | Thema | Deine Aufgaben | Dauer |
+|--------|-------|----------------|----------|
+| **0. Einführung** | Workshop-Übersicht | Lernziele, Voraussetzungen und Workshop-Aufbau verstehen | 15 Min. |
+| **1. Auswahl** | Vorlagensuche | AZD-Vorlagen erkunden und die passende KI-Vorlage für dein Szenario auswählen | 20 Min. |
+| **2. Validierung** | Bereitstellen und überprüfen | Die Vorlage mit `azd up` bereitstellen und überprüfen, ob die Infrastruktur funktioniert | 30 Min. |
+| **3. Analyse** | Aufbau verstehen | GitHub Copilot verwenden, um die Vorlagenarchitektur, Bicep-Dateien und Codeorganisation zu erkunden | 30 Min. |
+| **4. Konfiguration** | azure.yaml im Detail | Konfiguration, Lebenszyklushooks und Umgebungsvariablen beherrschen `azure.yaml` 30 Min. | 5. Anpassung |
+| **Gestalte die Lösung nach deinen Wünschen** | KI-Suche, Tracing und Evaluierung aktivieren und die Lösung an dein Szenario anpassen | 45 Min. | 6. Abbau |
+| **Bereinigen** | Ressourcen sicher mit | außer Betrieb nehmen `azd down --purge` | 15 Min. |
+| **7. Abschluss** | Nächste Schritte | Erfolge und zentrale Konzepte wiederholen und den eigenen Lernweg fortsetzen | 15 Min. |
 
 **Workshop-Ablauf:**
 ```
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Einstieg in den Workshop
+#### 🚀 Mit dem Workshop beginnen
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,158 +666,165 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Workshop-Lernergebnisse
-Durch den Abschluss des Workshops werden die Teilnehmer:
-- **Produktionsfähige KI-Anwendungen bereitstellen**: AZD mit Microsoft Foundry Services verwenden
-- **Multi-Agent-Architekturen beherrschen**: Koordinierte KI-Agenten-Lösungen implementieren
-- **Sicherheitsbest Practices umsetzen**: Authentifizierung und Zugriffskontrolle konfigurieren
-- **Für Skalierung optimieren**: Kostenoptimierte, leistungsfähige Bereitstellungen entwerfen
-- **Bereitstellungsprobleme beheben**: Häufige Probleme selbständig lösen
+#### 🎯 Lernergebnisse des Workshops
+Nach Abschluss des Workshops können die Teilnehmenden:
+- **Produktionsreife KI-Anwendungen bereitstellen**: AZD mit Microsoft Foundry-Diensten verwenden
+- **Architekturen mit mehreren Agenten beherrschen**: Koordinierte KI-Agentenlösungen implementieren
+- **Bewährte Sicherheitsverfahren umsetzen**: Authentifizierung und Zugriffskontrolle konfigurieren
+- **Für Skalierung optimieren**: Kostengünstige und leistungsfähige Bereitstellungen entwerfen
+- **Probleme bei Bereitstellungen beheben**: Häufige Probleme selbstständig lösen
 
 #### 📖 Workshop-Ressourcen
-- **🎥 Interaktiver Leitfaden**: [Workshop Materials](workshop/README.md) - Browserbasiertes Lernumfeld
-- **📋 Modul-für-Modul-Anleitungen**:
+- **🎥 Interaktiver Leitfaden**: [Workshop-Materialien](workshop/README.md) - Browserbasierte Lernumgebung
+- **📋 Anleitungen zu den einzelnen Modulen**:
   - [0. Einführung](workshop/docs/instructions/0-Introduction.md) - Workshop-Übersicht und Ziele
   - [1. Auswahl](workshop/docs/instructions/1-Select-AI-Template.md) - KI-Vorlagen finden und auswählen
-  - [2. Validierung](workshop/docs/instructions/2-Validate-AI-Template.md) - Bereitstellen und Vorlagen überprüfen
-  - [3. Zerlegung](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Template-Architektur erkunden
-  - [4. Konfiguration](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml meistern
-  - [5. Anpassung](workshop/docs/instructions/5-Customize-AI-Template.md) - Anpassung für Ihr Szenario
-  - [6. Abbau](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Ressourcen aufräumen
+  - [2. Validierung](workshop/docs/instructions/2-Validate-AI-Template.md) - Vorlagen bereitstellen und überprüfen
+  - [3. Analyse](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Vorlagenarchitektur erkunden
+  - [4. Konfiguration](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml beherrschen
+  - [5. Anpassung](workshop/docs/instructions/5-Customize-AI-Template.md) - An das eigene Szenario anpassen
+  - [6. Abbau](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Ressourcen bereinigen
   - [7. Abschluss](workshop/docs/instructions/7-Wrap-up.md) - Rückblick und nächste Schritte
-- **🛠️ KI-Workshop-Labor**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - KI-spezifische Übungen
-- **💡 Schnellstart**: [Workshop Setup Guide](workshop/README.md#browser-based-guide) - Umfeldkonfiguration
+- **🛠️ KI-Workshop-Labor**: [KI-Workshop-Labor](docs/chapter-02-ai-development/ai-workshop-lab.md) - KI-orientierte Übungen
+- **💡 Schnellstart**: [Workshop-Einrichtungsleitfaden](workshop/README.md#browser-based-guide) - Umgebungskonfiguration
 
-**Perfekt für**: Unternehmensschulungen, Universitätskurse, Selbststudium und Entwickler-Bootcamps.
+**Ideal für**: Unternehmensschulungen, Hochschulkurse, selbstständiges Lernen und Entwickler-Bootcamps.
 
 ---
 
-## 📖 Vertiefung: AZD-Fähigkeiten
+## 📖 Vertiefung: AZD-Funktionen
 
-Über die Grundlagen hinaus bietet AZD leistungsfähige Funktionen für Produktionsbereitstellungen:
+Über die Grundlagen hinaus bietet AZD leistungsstarke Funktionen für Produktionsbereitstellungen:
 
-- **Vorlagenbasierte Bereitstellungen** - Vorgefertigte Vorlagen für gängige Anwendungsmuster nutzen
-- **Infrastructure as Code** - Azure-Ressourcen mit Bicep oder Terraform verwalten  
-- **Integrierte Workflows** - Anwendungen nahtlos bereitstellen, deployen und überwachen
-- **Entwicklerfreundlich** - Für Produktivität und Experience optimiert
+- **Vorlagenbasierte Bereitstellungen** - Vorgefertigte Vorlagen für gängige Anwendungsmuster verwenden
+- **Infrastruktur als Code** - Azure-Ressourcen mit Bicep oder Terraform verwalten  
+- **Integrierte Workflows** - Anwendungen nahtlos bereitstellen, veröffentlichen und überwachen
+- **Entwicklerfreundlich** - Auf Entwicklerproduktivität und Benutzererfahrung ausgelegt
 
 ### **AZD + Microsoft Foundry: Ideal für KI-Bereitstellungen**
 
-**Warum AZD für KI-Lösungen?** AZD adressiert die größten Herausforderungen von KI-Entwicklern:
+**Warum AZD für KI-Lösungen?** AZD begegnet den größten Herausforderungen von KI-Entwicklern:
 
-- **KI-fertige Vorlagen** - Vorgefertigte Vorlagen für Microsoft Foundry Modelle, Azure KI-Dienste und ML-Workloads
-- **Sichere KI-Bereitstellungen** - Eingebaute Sicherheitsmuster für KI-Dienste, API-Schlüssel und Modellendpunkte  
-- **Produktions-KI-Muster** - Best Practices für skalierbare, kosteneffiziente KI-Anwendungsbereitstellungen
-- **End-to-End KI-Workflows** - Vom Modell-Development bis zur Produktionsbereitstellung mit angemessenem Monitoring
-- **Kostenoptimierung** - Intelligente Ressourcenallokation und Skalierungsstrategien für KI-Workloads
-- **Microsoft Foundry Integration** - Nahtlose Verbindung zum Microsoft Foundry Modellkatalog und Endpunkten
+- **KI-fertige Vorlagen** - Vorkonfigurierte Vorlagen für Microsoft Foundry Models, Azure AI Services und ML-Workloads
+- **Sichere KI-Bereitstellungen** - Integrierte Sicherheitsmuster für KI-Dienste, API-Schlüssel und Modellendpunkte  
+- **KI-Muster für den Produktiveinsatz** - Bewährte Verfahren für skalierbare, kostengünstige Bereitstellungen von KI-Anwendungen
+- **Durchgängige KI-Workflows** - Von der Modellentwicklung bis zur Produktionsbereitstellung mit geeigneter Überwachung
+- **Kostenoptimierung** - Intelligente Ressourcenzuweisung und Skalierungsstrategien für KI-Workloads
+- **Microsoft Foundry-Integration** - Nahtlose Verbindung mit dem Modellkatalog und den Endpunkten von Microsoft Foundry
 
 ---
 
-## 🎯 Vorlagen- & Beispielbibliothek
+## 🎯 Vorlagen- und Beispielbibliothek
 
-### Vorgestellt: Microsoft Foundry Vorlagen
-**Hier starten, wenn Sie KI-Anwendungen bereitstellen!**
+### Vorgestellt: Microsoft Foundry-Vorlagen
+**Hier starten, wenn du KI-Anwendungen bereitstellst!**
 
-> **Hinweis:** Diese Vorlagen demonstrieren verschiedene KI-Muster. Einige sind externe Azure-Samples, andere lokale Implementierungen.
+> **Hinweis:** Diese Vorlagen veranschaulichen verschiedene KI-Muster. Einige stammen aus externen Azure Samples, andere sind lokale Implementierungen.
 
 | Vorlage | Kapitel | Komplexität | Dienste | Typ |
 |----------|---------|------------|----------|------|
-| [**Erste Schritte mit KI-Chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Kapitel 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Extern |
-| [**Erste Schritte mit KI-Agenten**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitel 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights | Extern |
-| [**Azure Search + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitel 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (Standard) + Storage | Extern |
-| [**OpenAI Chat App Schnellstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitel 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Extern |
+| [**Mit KI-Chat loslegen**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Kapitel 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Extern |
+| [**Mit KI-Agenten loslegen**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitel 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Extern |
+| [**Azure Search + OpenAI-Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitel 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (Standard) + Storage | Extern |
+| [**OpenAI-Chat-App-Schnellstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitel 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Extern |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapitel 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Extern |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Kapitel 8 | ⭐⭐⭐⭐ | AzureOpenAI + KI-Suche + Cosmos DB + Container Apps | Extern |
-| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Kapitel 5 | ⭐⭐⭐⭐ | Vorgeschlagene Architektur und Infrastruktur-Gerüst; Anwendungsimplementierung erforderlich | **Lokaler Blueprint** |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Kapitel 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Extern |
+| [**Multi-Agent-Lösung für den Einzelhandel**](examples/retail-scenario.md) | Kapitel 5 | ⭐⭐⭐⭐ | Vorgeschlagene Architektur und Infrastrukturgerüst; die Anwendungsimplementierung ist erforderlich | **Lokaler Entwurf** |
 
-### Vorgestellt: Komplett-Lernszenarien
-**Produktionsreife Anwendungsvorlagen passend zu den Lernkapiteln**
+### Vorgestellt: Vollständige Lernszenarien
+**Lernvorlagen den Kapiteln zugeordnet; Status der jeweiligen Upstream-Projekte überprüfen**
 
-| Vorlage | Lernkapitel | Komplexität | Schlüssel-Lernziel |
-|----------|------------------|------------|-------------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitel 2 | ⭐ | Grundlegende KI-Bereitstellungsmuster |
+Die `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, und `contoso-chat` Repositories wurden **archiviert**
+als dies am 10. Dezember 2026 überprüft wurde. Die folgenden Links sind historische Verweise,
+keine aktuellen Empfehlungen für Bereitstellungen. Verwende die
+[lokalen Anwendungen](examples/README.md) oder eine aktive Vorlage, deren Voraussetzungen
+du geprüft hast. Keine externe Vorlage ist hier als produktionsreif zertifiziert.
+
+| Vorlage | Lernkapitel | Komplexität | Wichtige Lerninhalte |
+|----------|------------------|------------|--------------|
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitel 2 | ⭐ | Grundlegende Muster für die KI-Bereitstellung |
 | [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitel 2 | ⭐⭐ | RAG-Implementierung mit Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitel 2 | ⭐⭐ | Agent-gestützter Chat und szenariospezifische Evaluierungstests |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitel 2 | ⭐⭐ | Agentengestützter Chat und beispielspezifische Evaluierungstests |
 | [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapitel 5 | ⭐⭐⭐ | Agentenframework und Funktionsaufrufe |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Kapitel 8 | ⭐⭐⭐ | Unternehmensweite KI-Orchestrierung |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Kapitel 8 | ⭐⭐⭐ | KI-Orchestrierung für Unternehmen |
 | [**retail-multi-agent-solution**](examples/retail-scenario.md) | Kapitel 5 | ⭐⭐⭐⭐ | Multi-Agenten-Architektur mit Kunden- und Bestandsagenten |
 
-### Lernen nach Beispieltyp
+### Lernen anhand von Beispielen
 
-> **📌 Lokale vs. Externe Beispiele:**  
-> **Lokale Beispiele** (in diesem Repo) = README des Beispiels für Implementierungsstatus und Voraussetzungen lesen
-> **Externe Beispiele** (Azure Samples) = Aus verlinkten Repositories klonen
+> **📌 Lokale vs. externe Beispiele:**  
+> **Lokale Beispiele** (in diesem Repository) = Lies die README des Beispiels, um den Implementierungsstatus und die Voraussetzungen zu prüfen
+> **Externe Beispiele** (Azure-Beispiele) = Klone die verknüpften Repositorys
 
-#### Lokale Beispiele (einsatzbereit)
-- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Architektur-Blueprint mit ARM-Infrastruktur-Grundgerüst
-  - Vorgeschlagene Kunden- und Bestandsagenten-Rollen
-  - Überwachung, Evaluierung und Anwendungs-Code müssen implementiert und geprüft werden
-  - Nur das Bereitstellen der Ressourcen erzeugt keine funktionierende Handelsanwendung
+#### Lokale Beispiele (Sofort einsatzbereit)
+- [**Multi-Agentenlösung für den Einzelhandel**](examples/retail-scenario.md) - Architekturentwurf mit ARM-Infrastrukturgerüst
+  - Vorgeschlagene Rollen für Kunden- und Bestandsagenten
+  - Überwachung, Evaluierung und Anwendungscode müssen implementiert und überprüft werden
+  - Das Bereitstellen von Ressourcen allein ergibt keine funktionsfähige Einzelhandelsanwendung
 
-#### Lokale Beispiele - Container-Anwendungen (Kapitel 2-5)
-**Umfassende Container-Bereitstellungsbeispiele in diesem Repository:**
-- [**Container App Beispiele**](examples/container-app/README.md) - Komplettanleitung zu containerisierten Bereitstellungen
-  - [Einfache Flask-API](../../examples/container-app/simple-flask-api) - Basis-REST-API mit Scale-to-Zero
-  - [Microservices-Architektur](../../examples/container-app/microservices) - Zwei-Service-Lernprobe; Produktionshärtung ist Zusatzarbeit
+#### Lokale Beispiele – Containeranwendungen (Kapitel 2–5)
+**Umfassende Beispiele für die Containerbereitstellung in diesem Repository:**
+- [**Beispiele für Container-Apps**](examples/container-app/README.md) - Vollständige Anleitung für containerisierte Bereitstellungen
+  - [Einfache Flask-API](../../examples/container-app/simple-flask-api) - Grundlegende REST-API mit Skalierung auf null
+  - [Microservices-Architektur](../../examples/container-app/microservices) - Lernbeispiel mit zwei Diensten; zusätzliche Maßnahmen sind für den Produktionseinsatz erforderlich
   - Schnellstart-, Produktions- und erweiterte Bereitstellungsmuster
-  - Überwachungs-, Sicherheits- und Kosten-Optimierungsanleitungen
+  - Anleitungen zu Überwachung, Sicherheit und Kostenoptimierung
 
-#### Externe Beispiele - Einfache Anwendungen (Kapitel 1-2)
-**Diese Azure Samples Repositories klonen, um zu starten:**
-- [Einfache Web App - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Grundlegende Bereitstellungsmuster
-- [Statische Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Statische Inhaltsbereitstellung
-- [Container-App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST-API-Bereitstellung
+#### Externe Beispiele – Einfache Anwendungen (Kapitel 1–2)
+**Historische Verweise und ein aktives Containerbeispiel (Status vor der Verwendung prüfen):**
+- [Einfache Web-App – Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Grundlegende Bereitstellungsmuster
+- [Statische Website – React-SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Bereitstellung statischer Inhalte
+- [Container-App – Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Bereitstellung einer REST-API
 
-#### Externe Beispiele - Datenbankintegration (Kapitel 3-4)  
-- [Datenbank-App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Datenbankkonnektivitätsmuster
+#### Externe Beispiele – Datenbankintegration (Kapitel 3–4)  
+- [Datenbank-App – C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Muster für die Datenbankverbindung
 - [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverloser Datenworkflow
 
-#### Externe Beispiele - Erweiterte Muster (Kapitel 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Mehrdienstarchitekturen
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Hintergrundverarbeitung  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - MLOps-Referenzmuster; keine einsatzbereite AZD-Vorlage
+#### Externe Beispiele – Erweiterte Muster (Kapitel 4–8)
+- [Java-Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Architekturen mit mehreren Diensten
+- [Container-Apps-Aufträge](https://github.com/Azure-Samples/container-apps-jobs) - Hintergrundverarbeitung  
+- [Unternehmensweite ML-Pipeline](https://github.com/Azure/mlops-v2) - MLOps-Referenzmuster; keine direkt einsetzbare AZD-Vorlage
 
-### Externe Vorlagen-Sammlungen
-- [**Offizielle AZD-Vorlagengalerie**](https://azure.github.io/awesome-azd/) - Kuratierte Sammlung offizieller und Community-Vorlagen
-- [**Azure Developer CLI Vorlagen**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn Vorlagendokumentation
-- [**Beispielverzeichnis**](examples/README.md) - Lokale Lernbeispiele mit detaillierten Erklärungen
+### Sammlungen externer Vorlagen
+- [**Offizielle AZD-Vorlagengalerie**](https://azure.github.io/awesome-azd/) - Zusammenstellung offizieller Vorlagen und Community-Vorlagen
+- [**Azure Developer CLI-Vorlagen**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn-Dokumentation zu Vorlagen
+- [**Beispielverzeichnis**](examples/README.md) - Lokale Lernbeispiele mit ausführlichen Erläuterungen
 
 ---
 
-## 📚 Lernressourcen & Referenzen
+## 📚 Lernressourcen und Referenzen
 
-### Schnelle Referenzen
-- [**Befehlsübersicht**](resources/cheat-sheet.md) - Wesentliche azd-Befehle nach Kapiteln geordnet
-- [**Glossar**](resources/glossary.md) - Azure- und azd-Terminologie  
-- [**FAQ**](resources/faq.md) - Häufige Fragen nach Lernkapiteln geordnet
-- [**Studienführer**](resources/study-guide.md) - Umfassende Übungsaufgaben
+### Kurzübersichten
+- [**Befehlsübersicht**](resources/cheat-sheet.md) - Wichtige azd-Befehle, nach Kapiteln geordnet
+- [**Glossar**](resources/glossary.md) - Azure- und azd-Begriffe  
+- [**FAQ**](resources/faq.md) - Häufige Fragen, nach Lernkapiteln geordnet
+- [**Lernleitfaden**](resources/study-guide.md) - Umfassende Übungsaufgaben
 
-### Praxis-Workshops
-- [**KI-Workshop-Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Machen Sie Ihre KI-Lösungen AZD-bereit (2-3 Stunden)
-- [**Interaktiver Workshop**](workshop/README.md) - 8 Module geführte Übungen mit MkDocs und GitHub Codespaces
-  - Folgt: Einführung → Auswahl → Validierung → Dekonstruktion → Konfiguration → Anpassung → Abbau → Abschluss
+### Praktische Workshops
+- [**KI-Workshop-Labor**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Mach deine KI-Lösungen mit AZD bereitstellbar (2–3 Stunden)
+- [**Interaktiver Workshop**](workshop/README.md) - Angeleitete Übungen in 8 Modulen mit MkDocs und GitHub Codespaces
+  - Ablauf: Einführung → Auswahl → Validierung → Analyse → Konfiguration → Anpassung → Abbau → Abschluss
 
 ### Externe Lernressourcen
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Dokumentation zu Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/)
-- [Azure Status](https://status.azure.com/)
+- [Azure-Preisrechner](https://azure.microsoft.com/pricing/calculator/)
+- [Azure-Status](https://status.azure.com/)
 
-### KI-Agenten-Fähigkeiten für Ihren Editor
-- [**Microsoft Azure Skills auf skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 offene Agentenfähigkeiten für Azure KI, Foundry, Bereitstellung, Diagnostik, Kostenoptimierung und mehr. Installieren Sie sie in GitHub Copilot, Cursor, Claude Code oder jedem unterstützten Agenten:
+### KI-Agenten-Skills für deinen Editor
+- [**Microsoft Azure Skills auf skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 offene Agenten-Skills für Azure KI, Foundry, Bereitstellung, Diagnose, Kostenoptimierung und mehr. Installiere sie in GitHub Copilot, Cursor, Claude Code oder einem beliebigen unterstützten Agenten:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Schnellhilfe bei Problemen
+## 🔧 Kurzanleitung zur Problembehandlung
 
-**Häufige Probleme, mit denen Anfänger konfrontiert sind, und sofortige Lösungen:**
+**Häufige Probleme von Einsteigern und sofortige Lösungen:**
 
 <details>
-<summary><strong>❌ "azd: Befehl nicht gefunden"</strong></summary>
+<summary><strong>❌ „azd: command not found“</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Kein Abonnement gefunden" oder "Abonnement nicht gesetzt"</strong></summary>
+<summary><strong>❌ „No subscription found“ oder „Subscription not set“</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" oder "Kontingent überschritten"</strong></summary>
+<summary><strong>❌ „InsufficientQuota“ oder „Quota exceeded“</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" schlägt in der Mitte fehl</strong></summary>
+<summary><strong>❌ „azd up“ schlägt während der Ausführung fehl</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Authentifizierung fehlgeschlagen" oder "Token abgelaufen"</strong></summary>
+<summary><strong>❌ „Authentication failed“ oder „Token expired“</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Ressource existiert bereits" oder Namenskonflikte</strong></summary>
+<summary><strong>❌ „Resource already exists“ oder Namenskonflikte</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Bereitstellung der Vorlage dauert zu lange</strong></summary>
+<summary><strong>❌ Die Vorlagenbereitstellung dauert zu lange</strong></summary>
 
-**Normale Wartezeiten:**
-- Einfache Web-App: 5-10 Minuten
-- App mit Datenbank: 10-15 Minuten
-- KI-Anwendungen: 15-25 Minuten (OpenAI-Bereitstellung ist langsam)
+**Übliche Wartezeiten:**
+- Einfache Web-App: 5–10 Minuten
+- App mit Datenbank: 10–15 Minuten
+- KI-Anwendungen: 15–25 Minuten (Die OpenAI-Bereitstellung dauert lange)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Zugriff verweigert" oder "Verboten"</strong></summary>
+<summary><strong>❌ „Permission denied“ oder „Forbidden“</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Kann URL der bereitgestellten Anwendung nicht finden</strong></summary>
+<summary><strong>❌ URL der bereitgestellten Anwendung nicht auffindbar</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,71 +971,71 @@ azd env get-values
 ```
 </details>
 
-### 📚 Umfassende Problemlösungsressourcen
+### 📚 Umfassende Ressourcen zur Problembehandlung
 
-- **Leitfaden zu häufigen Problemen:** [Detaillierte Lösungen](docs/chapter-07-troubleshooting/common-issues.md)
-- **KI-spezifische Probleme:** [KI-Fehlerbehebung](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Debugging-Leitfaden:** [Schritt-für-Schritt-Debugging](docs/chapter-07-troubleshooting/debugging.md)
+- **Leitfaden zu häufigen Problemen:** [Ausführliche Lösungen](docs/chapter-07-troubleshooting/common-issues.md)
+- **KI-spezifische Probleme:** [KI-Problembehandlung](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Debugging-Leitfaden:** [Schrittweises Debugging](docs/chapter-07-troubleshooting/debugging.md)
 - **Hilfe erhalten:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 Kursabschluss & Zertifizierung
+## 🎓 Kursabschluss und Zertifizierung
 
 ### Fortschrittsverfolgung
-Verfolgen Sie Ihren Lernfortschritt in jedem Kapitel:
+Verfolge deinen Lernfortschritt in den einzelnen Kapiteln:
 
-- [ ] **Kapitel 1**: Grundlagen & Schnellstart ✅
-- [ ] **Kapitel 2**: KI-zentrierte Entwicklung ✅  
-- [ ] **Kapitel 3**: Konfiguration & Authentifizierung ✅
-- [ ] **Kapitel 4**: Infrastructure as Code & Bereitstellung ✅
-- [ ] **Kapitel 5**: Multi-Agent KI-Lösungen ✅
-- [ ] **Kapitel 6**: Vorbereitungsvalidierung & Planung ✅
-- [ ] **Kapitel 7**: Fehlerbehebung & Debugging ✅
-- [ ] **Kapitel 8**: Produktions- & Enterprise-Muster ✅
+- [ ] **Kapitel 1**: Grundlagen und Schnellstart ✅
+- [ ] **Kapitel 2**: KI-orientierte Entwicklung ✅  
+- [ ] **Kapitel 3**: Konfiguration und Authentifizierung ✅
+- [ ] **Kapitel 4**: Infrastructure as Code und Bereitstellung ✅
+- [ ] **Kapitel 5**: KI-Lösungen mit mehreren Agenten ✅
+- [ ] **Kapitel 6**: Validierung und Planung vor der Bereitstellung ✅
+- [ ] **Kapitel 7**: Problembehandlung und Debugging ✅
+- [ ] **Kapitel 8**: Muster für Produktion und Unternehmen ✅
 
-### Lernüberprüfung
-Überprüfen Sie nach Abschluss jedes Kapitels Ihr Wissen durch:
-1. **Praktische Übung**: Führen Sie die praktische Bereitstellung des Kapitels durch
-2. **Wissensüberprüfung**: Sehen Sie sich den FAQ-Bereich Ihres Kapitels an
-3. **Community-Diskussion**: Teilen Sie Ihre Erfahrungen im Azure Discord
-4. **Nächstes Kapitel**: Wechseln Sie zur nächsten Komplexitätsstufe
+### Lernkontrolle
+Überprüfe nach Abschluss jedes Kapitels dein Wissen, indem du:
+1. **Praktische Übung**: die praktische Bereitstellung des Kapitels abschließt
+2. **Wissensüberprüfung**: den FAQ-Bereich für dein Kapitel durchgehst
+3. **Community-Diskussion**: deine Erfahrungen im Azure Discord teilst
+4. **Nächstes Kapitel**: zur nächsten Komplexitätsstufe übergehst
 
 ### Vorteile des Kursabschlusses
-Nach Abschluss aller Kapitel haben Sie:
-- **Produktionserfahrung**: Echt KI-Anwendungen in Azure bereitgestellt
-- **Professionelle Fähigkeiten**: Unternehmensbereite Bereitstellungsfähigkeiten  
-- **Community-Anerkennung**: Aktives Mitglied der Azure-Entwickler-Community
-- **Karrierefortschritt**: Gefragte AZD- und KI-Bereitstellungsexpertise
+Nach Abschluss aller Kapitel verfügst du über:
+- **Produktionserfahrung**: Bereitstellung echter KI-Anwendungen in Azure
+- **Berufliche Kompetenzen**: Bereitstellungsfähigkeiten auf Unternehmensniveau  
+- **Anerkennung in der Community**: Aktive Mitgliedschaft in der Azure-Entwicklercommunity
+- **Beruflicher Aufstieg**: Gefragte Expertise in AZD und der KI-Bereitstellung
 
 ---
 
-## 🤝 Gemeinschaft & Support
+## 🤝 Community und Support
 
-### Hilfe & Support erhalten
-- **Technische Probleme**: [Fehler melden und Funktionen anfordern](https://github.com/microsoft/azd-for-beginners/issues)
-- **Lernfragen**: [Microsoft Azure Discord Community](https://discord.gg/microsoft-azure) und [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **KI-spezifische Hilfe**: Treten Sie bei [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Dokumentation**: [Offizielle Azure Developer CLI Dokumentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### Hilfe und Support erhalten
+- **Technische Probleme**: [Fehler melden und Funktionen vorschlagen](https://github.com/microsoft/azd-for-beginners/issues)
+- **Fragen zum Lernen**: [Microsoft Azure Discord-Community](https://discord.gg/microsoft-azure) und [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **KI-spezifische Hilfe**: Tritt bei: [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Dokumentation**: [Offizielle Dokumentation zu Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Community-Einblicke aus Microsoft Foundry Discord
+### Einblicke aus der Community im Microsoft Foundry Discord
 
-**Von der Gemeinschaft diskutierte Themen:**
-- Mehrdienstbereitstellungen, Anmeldeinformationen-Verwaltung und Produktionsreife
-- KI-spezifische Vorlagen, Fehlerbehebungsleitfäden und Best Practices
+**Von der Community diskutierte Themen:**
+- Bereitstellungen mit mehreren Diensten, Anmeldeinformationsverwaltung und Produktionsreife
+- KI-spezifische Vorlagen, Anleitungen zur Problembehandlung und bewährte Methoden
 
-**Werden Sie Teil unserer Community, um:**
-- Ihre AZD + KI-Erfahrungen zu teilen und Hilfe zu erhalten
-- Frühzugang zu neuen KI-Vorlagen zu bekommen
-- Zu Best Practices für KI-Bereitstellungen beizutragen
-- Die zukünftige KI + AZD-Feature-Entwicklung zu beeinflussen
+**Tritt unserer Community bei, um:**
+- deine Erfahrungen mit AZD + KI zu teilen und Hilfe zu erhalten
+- frühen Zugriff auf neue KI-Vorlagen zu erhalten
+- zu bewährten Methoden für die KI-Bereitstellung beizutragen
+- die künftige Entwicklung von KI- und AZD-Funktionen mitzugestalten
 
-### Beitrag zum Kurs
-Beiträge sind willkommen! Bitte lesen Sie unseren [Beitragsleitfaden](CONTRIBUTING.md) für Details zu:
+### Zum Kurs beitragen
+Wir freuen uns über Beiträge! Bitte lies unseren [Leitfaden für Beiträge](CONTRIBUTING.md) für Einzelheiten zu:
 - **Inhaltsverbesserungen**: Bestehende Kapitel und Beispiele verbessern
-- **Neue Beispiele**: Reale Szenarien und Vorlagen hinzufügen  
-- **Übersetzung**: Unterstützung bei mehrsprachiger Pflege
-- **Fehlerberichte**: Genauigkeit und Klarheit verbessern
+- **Neue Beispiele**: Praxisnahe Szenarien und Vorlagen hinzufügen  
+- **Übersetzung**: Zur Unterstützung mehrsprachiger Inhalte beitragen
+- **Fehlerberichte**: Genauigkeit und Verständlichkeit verbessern
 - **Community-Standards**: Unsere inklusiven Community-Richtlinien befolgen
 
 ---
@@ -999,63 +1043,63 @@ Beiträge sind willkommen! Bitte lesen Sie unseren [Beitragsleitfaden](CONTRIBUT
 ## 📄 Kursinformationen
 
 ### Lizenz
-Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe die [LICENSE](../../LICENSE) Datei für Details.
+Dieses Projekt steht unter der MIT-Lizenz – siehe die Datei [LICENSE](../../LICENSE) für Einzelheiten.
 
-### Zugehörige Microsoft-Lernressourcen
+### Verwandte Microsoft-Lernressourcen
 
 Unser Team erstellt weitere umfassende Lernkurse:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j für Anfänger](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js für Anfänger](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain für Anfänger](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j für Einsteiger](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js für Einsteiger](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain für Einsteiger](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agenten
-[![AZD für Anfänger](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge KI für Anfänger](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP für Anfänger](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![KI-Agenten für Anfänger](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / Agents
+[![AZD für Einsteiger](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge-KI für Einsteiger](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP für Einsteiger](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![KI-Agenten für Einsteiger](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generative KI-Serie
-[![Generative KI für Anfänger](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Generative-KI-Reihe
+[![Generative KI für Einsteiger](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generative KI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generative KI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
 [![Generative KI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Kernthemen Lernen
-[![ML für Anfänger](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Datenwissenschaft für Anfänger](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![KI für Anfänger](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersicherheit für Anfänger](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Webentwicklung für Anfänger](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT für Anfänger](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR-Entwicklung für Anfänger](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Grundlagenkurse
+[![ML für Einsteiger](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Data Science für Einsteiger](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![KI für Einsteiger](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Cybersicherheit für Einsteiger](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Webentwicklung für Einsteiger](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT für Einsteiger](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![XR-Entwicklung für Einsteiger](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Copilot-Serie
-[![Copilot für KI-gestützte Paarprogrammierung](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### Copilot-Reihe
+[![Copilot für KI-gestütztes Programmieren im Team](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot für C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Abenteuer](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot-Abenteuer](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
 ## 🗺️ Kursnavigation
 
-**🚀 Bereit zum Lernen?**
+**🚀 Bereit, mit dem Lernen zu beginnen?**
 
-**Anfänger**: Starten Sie mit [Kapitel 1: Grundlagen & Schnellstart](#-chapter-1-foundation--quick-start)  
-**KI-Entwickler**: Springen Sie zu [Kapitel 2: KI-zentrierte Entwicklung](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Anfänger**: Beginnen Sie mit [Kapitel 1: Grundlagen & Schnellstart](#-chapter-1-foundation--quick-start)  
+**KI-Entwickler**: Springen Sie zu [Kapitel 2: KI-orientierte Entwicklung](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
 **Erfahrene Entwickler**: Beginnen Sie mit [Kapitel 3: Konfiguration & Authentifizierung](#️-chapter-3-configuration--authentication)
 
-**Nächste Schritte**: [Beginnen Sie Kapitel 1 - AZD-Grundlagen](docs/chapter-01-foundation/azd-basics.md) →
+**Nächste Schritte**: [Kapitel 1 beginnen – AZD-Grundlagen](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 
