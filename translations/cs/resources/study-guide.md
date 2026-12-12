@@ -1,4 +1,4 @@
-# Studijní průvodce – komplexní vzdělávací cíle
+# Studijní příručka – komplexní vzdělávací cíle
 
 **Navigace vzdělávací cestou**
 - **📚 Domovská stránka kurzu**: [AZD pro začátečníky](../README.md)
@@ -7,48 +7,63 @@
 
 ## Úvod
 
-Tento komplexní studijní průvodce obsahuje strukturované vzdělávací cíle, klíčové koncepty, praktická cvičení a hodnoticí materiály, které vám pomohou zvládnout Azure Developer CLI (azd). Pomocí tohoto průvodce můžete sledovat svůj pokrok a ověřit, že jste probrali všechna zásadní témata.
+Tato komplexní studijní příručka obsahuje strukturované vzdělávací cíle, klíčové pojmy, praktická cvičení a hodnoticí materiály, které vám pomohou zvládnout Azure Developer CLI (azd). Pomocí této příručky sledujte svůj pokrok a ujistěte se, že jste probrali všechna zásadní témata.
 
 ## Vzdělávací cíle
 
-Po dokončení tohoto studijního průvodce budete schopni:
-- Zvládnout všechny základní i pokročilé koncepty Azure Developer CLI
-- Rozvíjet praktické dovednosti při nasazování a správě aplikací Azure
-- Získat jistotu při řešení problémů a optimalizaci nasazení
-- Porozumět postupům nasazení připraveným pro produkční prostředí a bezpečnostním aspektům
+Po dokončení této studijní příručky budete:
+- ovládat všechny základní i pokročilé koncepty Azure Developer CLI
+- mít praktické dovednosti v nasazování a správě aplikací Azure
+- sebevědomě řešit potíže a optimalizovat nasazení
+- rozumět postupům nasazení připraveným pro produkční prostředí a bezpečnostním aspektům
 
-## Výsledky vzdělávání
+## Výsledky učení
 
-Po dokončení všech částí tohoto studijního průvodce budete schopni:
-- Navrhovat, nasazovat a spravovat kompletní architektury aplikací pomocí azd
-- Implementovat komplexní strategie monitorování, zabezpečení a optimalizace nákladů
-- Samostatně řešit složité problémy s nasazením
-- Vytvářet vlastní šablony a přispívat komunitě azd
+Po dokončení všech částí této studijní příručky budete schopni:
+- navrhovat, nasazovat a spravovat kompletní architektury aplikací pomocí azd
+- zavádět komplexní strategie monitorování, zabezpečení a optimalizace nákladů
+- samostatně řešit složité problémy s nasazením
+- vytvářet vlastní šablony a přispívat komunitě azd
 
-## Vzdělávací struktura v 8 kapitolách
+## Vzdělávací struktura o 8 kapitolách
+
+Používejte [datovaný záznam o ověření vzorku](../examples/VALIDATION.md) společně s
+touto příručkou. Prosincová výchozí verze je **azd 1.40.2**; minimální verze balíčku Foundry je
+**1.37.0** a nejde o tvrzení, že se jedná o nejnovější verzi. Smoke test je jednoduchá kontrola
+skutečně spuštěné služby, například její odpovědi na kontrolu stavu. Úspěšné sestavení
+samo o sobě nedokazuje, že se služba nasadí nebo funguje.
+
+Začněte [vzdělávací cestou pro místní aplikace](../examples/README.md#recommended-learning-path).
+Používejte generované vstupy a ověřování identity Microsoft Entra, nikoli uložené klíče API
+ani skutečná zákaznická data. Maloobchodní základní projekt a externí projekty mají
+samostatná omezení týkající se implementace, síťového přístupu balíčků a nasazení; podle
+zaznamenaných důkazů vyberte cvičení, místo abyste předpokládali, že každý příklad je
+připraven ke spuštění beze změn.
 
 ### Kapitola 1: Základy a rychlý start (1. týden)
-**Délka**: 30–45 minut | **Složitost**: ⭐
+**Délka**: 75–120 minut včetně prvního nasazení | **Složitost**: ⭐
 
 #### Vzdělávací cíle
 - Porozumět základním konceptům a terminologii Azure Developer CLI
 - Úspěšně nainstalovat a nakonfigurovat AZD na své vývojové platformě
-- Nasadit svou první aplikaci pomocí existující šablony
-- Efektivně pracovat s rozhraním příkazového řádku AZD
+- Nasadit první aplikaci pomocí existující šablony
+- Efektivně se orientovat v rozhraní příkazového řádku AZD
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Struktura a komponenty projektu AZD (azure.yaml, infra/, src/)
 - Postupy nasazení založené na šablonách
 - Základy konfigurace prostředí
 - Správa skupin prostředků a předplatných
 
 #### Praktická cvičení
-1. **Ověření instalace**: Nainstalujte AZD a ověřte instalaci pomocí `azd version`
-2. **První nasazení**: Úspěšně nasaďte šablonu todo-nodejs-mongo
+1. **Ověření instalace**: Nainstalujte AZD a ověřte instalaci příkazem `azd version`
+2. **První nasazení**: Nasaďte [místní Flask API](../../../examples/container-app/simple-flask-api) a ověřte jeho odpovědi na kontrolu stavu a CRUD požadavky; nezačínejte archivovanými šablonami todo
 3. **Nastavení prostředí**: Nakonfigurujte první proměnné prostředí
-4. **Prozkoumání prostředků**: Procházejte nasazené prostředky na webu Azure Portal
+4. **Prozkoumání prostředků**: Projděte nasazené prostředky na webu Azure Portal
+5. **Vývojové prostředí**: Zkontrolujte `azd version` v [vývojovém kontejneru](../docs/chapter-01-foundation/dev-containers.md); rozlišujte úspěšné sestavení image od následného nastavení a interaktivního spuštění
+6. **Ověření vyčištění**: Projděte si `azd down` pro zvolené prostředí a ověřte, že jeho prostředky zmizí; automaticky nemažte ani neodstraňujte opakovaně používané projekty
 
-#### Otázky k ověření znalostí
+#### Kontrolní otázky
 - Jaké jsou základní komponenty projektu AZD?
 - Jak inicializujete nový projekt ze šablony?
 - Jaký je rozdíl mezi `azd up` a `azd deploy`?
@@ -61,110 +76,111 @@ Po dokončení všech částí tohoto studijního průvodce budete schopni:
 
 #### Vzdělávací cíle
 - Integrovat služby Microsoft Foundry do pracovních postupů AZD
-- Používat GA `microsoft.foundry` balíček s AZD 1.37.0+ pro vývoj s hostovanými agenty
+- Používat obecně dostupný balíček `microsoft.foundry` s AZD 1.37.0 nebo novějším pro vývoj agentů hostovaných v cloudu
 - Nasazovat a konfigurovat aplikace využívající AI
-- Porozumět RAG (generování s rozšířeným vyhledáváním) a vzorům implementace
+- Porozumět RAG (generování rozšířenému o vyhledávání) a jeho implementačním vzorům
 - Spravovat nasazení modelů AI a jejich škálování
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Integrace služby Microsoft Foundry Models a správa rozhraní API
 - Konfigurace AI Search a vektorové indexování
-- Strategie nasazení modelů a plánování kapacity
+- Strategie nasazování modelů a plánování kapacity
 - Monitorování aplikací AI a optimalizace výkonu
-- Local Agent Inspector versus cloudové trasování, nasazení zdrojového kódu a prostředky pro vyhodnocování ve správě verzí
+- Local Agent Inspector versus cloudové trasování, nasazení zdrojového kódu a prostředky pro vyhodnocení ve správě verzí
 
 #### Praktická cvičení
-1. **Nasazení chatovací aplikace AI**: Nasaďte šablonu azure-search-openai-demo
-2. **Implementace RAG**: Nakonfigurujte indexování a vyhledávání dokumentů
-3. **Konfigurace modelů**: Nastavte několik modelů AI pro různé účely
-4. **Monitorování AI**: Implementujte Application Insights pro úlohy AI
-5. **Hostovaný agent GA**: Postupujte podle [návodu k hostovanému agentovi](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); porovnejte místní a cloudové odpovědi, prohlédněte si výsledek vyhodnocení a ověřte, kdo odpovídá za vyčištění prostředků
+1. **Chat bez hesla**: Postupujte podle návodu pro [místní chatovací CLI](../../../examples/azure-openai-chat) a zřiďte jeho vyhrazené prostředky a ověřte syntetickou odpověď a historii konverzace
+2. **Volitelný projekt RAG**: Před indexováním vygenerovaných dokumentů si projděte [plán nasazení Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) ; sestavení image backendu nepotvrzuje funkčnost celé aplikace
+3. **Konfigurace modelu**: Nastavte několik modelů AI pro různé účely
+4. **Monitorování AI**: Zaveďte Application Insights pro úlohy AI
+5. **Hostovaný agent ve verzi GA**: Postupujte podle návodu pro [hostovaného agenta](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); porovnejte místní a cloudové odpovědi, projděte výsledek vyhodnocení a ověřte, kdo odpovídá za vyčištění prostředků
 
-#### Otázky k ověření znalostí
+#### Kontrolní otázky
 - Jak nakonfigurujete služby Microsoft Foundry Models v šabloně AZD?
 - Jaké jsou klíčové komponenty architektury RAG?
 - Jak spravujete kapacitu a škálování modelů AI?
-- Které metriky monitorování jsou důležité pro aplikace AI?
+- Které metriky monitorování jsou pro aplikace AI důležité?
 - Která rozšíření jsou součástí `microsoft.foundry`a proč se vyhodnocování instaluje samostatně?
 - Proč místní testy agentů stále způsobují poplatky za modely Azure?
-- Co po sobě zanechá `azd down` při opětovném použití existujícího projektu Foundry?
+- Co po sobě zanechá příkaz `azd down` při opětovném použití existujícího projektu Foundry?
+- Proč funkční místní chatovací CLI nedokazuje, že byla nasazena aplikace hostovaného agenta nebo RAG?
 
 ---
 
 ### Kapitola 3: Konfigurace a ověřování (3. týden)
-**Délka**: 45–60 minut | **Složitost**: ⭐⭐
+**Délka**: 90–150 minut včetně integračního cvičení | **Složitost**: ⭐⭐
 
 #### Vzdělávací cíle
-- Zvládnout strategie konfigurace a správy prostředí
-- Implementovat bezpečné vzory ověřování a spravovanou identitu
-- Uspořádat prostředky pomocí vhodných konvencí pojmenování
+- Osvojit si strategie konfigurace a správy prostředí
+- Zavádět bezpečné vzory ověřování a spravovanou identitu
+- Organizovat prostředky pomocí vhodných konvencí pojmenování
 - Konfigurovat nasazení do více prostředí (dev, staging, prod)
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Hierarchie prostředí a priorita konfigurace
 - Ověřování pomocí spravované identity a instančního objektu
-- Integrace služby Key Vault pro správu tajných kódů
-- Správa parametrů specifických pro jednotlivá prostředí
+- Integrace služby Key Vault pro správu tajných údajů
+- Správa parametrů specifických pro prostředí
 
 #### Praktická cvičení
 1. **Nastavení více prostředí**: Nakonfigurujte prostředí dev, staging a prod
-2. **Konfigurace zabezpečení**: Implementujte ověřování pomocí spravované identity
-3. **Správa tajných kódů**: Integrujte Azure Key Vault pro citlivá data
-4. **Správa parametrů**: Vytvořte konfigurace specifické pro jednotlivá prostředí
+2. **Konfigurace zabezpečení**: Zaveďte ověřování pomocí spravované identity
+3. **Správa tajných údajů**: Integrujte Azure Key Vault pro citlivá data
+4. **Správa parametrů**: Vytvářejte konfigurace specifické pro jednotlivá prostředí
 
-#### Otázky k ověření znalostí
-- Jak pomocí AZD nakonfigurujete různá prostředí?
-- Jaké výhody má spravovaná identita oproti instančním objektům?
-- Jak bezpečně spravujete tajné kódy aplikace?
+#### Kontrolní otázky
+- Jak pomocí AZD konfigurujete různá prostředí?
+- Jaké výhody má použití spravované identity oproti instančním objektům?
+- Jak bezpečně spravujete tajné údaje aplikace?
 - Jaká je hierarchie konfigurace v AZD?
 
 ---
 
 ### Kapitola 4: Infrastruktura jako kód a nasazení (4.–5. týden)
-**Délka**: 1–1,5 hodiny | **Složitost**: ⭐⭐⭐
+**Délka**: 2–3 hodiny čtení; vyhraďte si více času na nasazení | **Složitost**: ⭐⭐⭐
 
 #### Vzdělávací cíle
 - Vytvářet a upravovat šablony infrastruktury Bicep
-- Implementovat pokročilé vzory a pracovní postupy nasazení
+- Zavádět pokročilé vzory a pracovní postupy nasazení
 - Porozumět strategiím zřizování prostředků
 - Navrhovat škálovatelné architektury s více službami
 
 - Nasazovat kontejnerizované aplikace pomocí Azure Container Apps a AZD
 
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Struktura šablon Bicep a osvědčené postupy
-- Závislosti prostředků a pořadí nasazování
+- Závislosti prostředků a pořadí nasazení
 - Soubory parametrů a modularita šablon
 - Vlastní hooky a automatizace nasazení
 - Vzory nasazení kontejnerových aplikací (rychlý start, produkční prostředí, mikroslužby)
 
 #### Praktická cvičení
 1. **Vytvoření vlastní šablony**: Vytvořte šablonu aplikace s více službami
-2. **Pokročilá práce s Bicep**: Vytvářejte modulární, opakovaně použitelné komponenty infrastruktury
-3. **Automatizace nasazení**: Implementujte hooky před nasazením a/po nasazení
+2. **Pokročilé zvládnutí Bicep**: Vytvářejte modulární a opakovaně použitelné komponenty infrastruktury
+3. **Automatizace nasazení**: Zaveďte hooky před/nasazením a po něm
 4. **Návrh architektury**: Nasaďte komplexní architekturu mikroslužeb
-5. **Nasazení kontejnerové aplikace**: Nasaďte příklady [Simple Flask API](../../../examples/container-app/simple-flask-api) a [Microservices Architecture](../../../examples/container-app/microservices) pomocí AZD
+5. **Nasazení kontejnerové aplikace**: Nasaďte [jednoduché Flask API](../../../examples/container-app/simple-flask-api) a [příklady architektury mikroslužeb](../../../examples/container-app/microservices) pomocí AZD
 
-#### Otázky k ověření znalostí
+#### Kontrolní otázky
 - Jak vytváříte vlastní šablony Bicep pro AZD?
 - Jaké jsou osvědčené postupy pro organizaci kódu infrastruktury?
-- Jak v šablonách řešíte závislosti mezi prostředky?
+- Jak v šablonách řešíte závislosti prostředků?
 - Které vzory nasazení podporují aktualizace bez výpadku?
 
 ---
 
-### Kapitola 5: Řešení AI s více agenty (6.–7. týden)
+### Kapitola 5: Řešení s více agenty AI (6.–7. týden)
 **Délka**: 2–3 hodiny | **Složitost**: ⭐⭐⭐⭐
 
 #### Vzdělávací cíle
-- Navrhovat a implementovat architektury AI s více agenty
+- Navrhovat a implementovat architektury s více agenty AI
 - Orchestrace koordinace a komunikace agentů
-- Nasazovat řešení AI připravená pro produkční prostředí a monitorovat je
+- Určit implementační a monitorovací práci potřebnou před produkčním nasazením
 - Porozumět specializaci agentů a vzorům pracovních postupů
 - Integrovat kontejnerizované mikroslužby jako součást řešení s více agenty
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Vzory architektur s více agenty a principy návrhu
 - Komunikační protokoly agentů a tok dat
 - Vyvažování zátěže a strategie škálování agentů AI
@@ -172,46 +188,49 @@ Po dokončení všech částí tohoto studijního průvodce budete schopni:
 - Komunikace mezi službami v kontejnerizovaných prostředích
 
 #### Praktická cvičení
-1. **Přehled maloobchodní architektury**: Analyzujte návrh maloobchodního řešení a určete, které komponenty aplikace je třeba implementovat před nasazením
-2. **Úpravy agentů**: Upravte chování agentů Customer a Inventory
-3. **Škálování architektury**: Implementujte vyvažování zátěže a automatické škálování
-4. **Monitorování produkčního prostředí**: Nastavte komplexní monitorování a upozorňování
-5. **Integrace mikroslužeb**: Rozšiřte příklad [Microservices Architecture](../../../examples/container-app/microservices) o podporu pracovních postupů založených na agentech
+1. **Revize maloobchodní architektury**: Analyzujte maloobchodní návrh a určete, které komponenty aplikace je nutné implementovat před nasazením
+2. **Návrh agentů**: Specifikujte chování agentů Customer a Inventory jako implementační úkol; maloobchodní kontejnery neobsahují žádný kód agentů
+3. **Škálování architektury**: Připravte návrhy testů vyvažování zátěže a převzetí služeb místo předpokladu, že jsou již připravené
+4. **Monitorování produkčního prostředí**: Definujte požadavky na monitorování a upozorňování; samotné zřízení Application Insights aplikaci neinstruuje
+5. **Integrace mikroslužeb**: Rozšiřte příklad [architektury mikroslužeb](../../../examples/container-app/microservices) o podporu pracovních postupů založených na agentech
+6. **Volitelný smoke test modelu**: Projděte si maloobchodní [syntetickou kontrolu inference](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) po samostatně schváleném zřízení prostředků; jsou nutná všechna čtyři nasazení a inference modelu není komplexním testem agenta
 
-#### Otázky k ověření znalostí
+#### Kontrolní otázky
 - Jak navrhujete efektivní vzory komunikace mezi agenty?
 - Jaké jsou klíčové aspekty škálování úloh agentů AI?
-- Jak monitorujete a ladíte systémy AI s více agenty?
+- Jak monitorujete a ladíte systémy s více agenty AI?
 - Které produkční vzory zajišťují spolehlivost agentů AI?
 
 ---
 
 ### Kapitola 6: Ověření a plánování před nasazením (8. týden)
-**Délka**: 1 hodina | **Složitost**: ⭐⭐
+**Délka**: 2–4 hodiny čtení; vyhraďte si více času na upravené laboratorní cvičení | **Složitost**: ⭐⭐
 
 #### Vzdělávací cíle
 - Provádět komplexní plánování kapacity a ověřování prostředků
 - Vybírat optimální SKU Azure s ohledem na nákladovou efektivitu
-- Implementovat automatizované předběžné kontroly a ověřování
-- Plánovat nasazení se strategiemi optimalizace nákladů
+- Zavádět automatizované předběžné kontroly a ověřování
+- Plánovat nasazení s ohledem na optimalizaci nákladů
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Kvóty prostředků Azure a omezení kapacity
 - Kritéria výběru SKU a optimalizace nákladů
 - Automatizované ověřovací skripty a testování
-- Plánování nasazení a posouzení rizik
+- Plánování nasazení a hodnocení rizik
 
 #### Praktická cvičení
 1. **Analýza kapacity**: Analyzujte požadavky aplikací na prostředky
 2. **Optimalizace SKU**: Porovnejte a vyberte cenově výhodné úrovně služeb
-3. **Automatizace ověřování**: Implementujte kontrolní skripty před nasazením
-4. **Plánování nákladů**: Vytvořte odhady nákladů na nasazení a rozpočty
+3. **Automatizace ověřování**: Zaveďte skripty pro kontroly před nasazením
+4. **Plánování nákladů**: Vytvářejte odhady nákladů a rozpočty nasazení
 
-#### Otázky k ověření znalostí
-- Jak ověřujete kapacitu Azure před nasazením?
+#### Kontrolní otázky
+- Jak ověříte kapacitu Azure před nasazením?
 - Jaké faktory ovlivňují výběr SKU?
 - Jak automatizujete ověřování před nasazením?
 - Jaké strategie pomáhají optimalizovat náklady na nasazení?
+- Proč může ověření ARM a dostupná kvóta modelu projít, přestože služba zřizování odmítne?
+- Co dělat, když Azure hlásí omezení zřizování na úrovni účtu, nikoli nedostatek kapacity?
 
 ---
 
@@ -219,25 +238,26 @@ Po dokončení všech částí tohoto studijního průvodce budete schopni:
 **Délka**: 1–1,5 hodiny | **Složitost**: ⭐⭐
 
 #### Vzdělávací cíle
-- Vytvořit systematické postupy ladění nasazení AZD
+- Vytvářet systematické přístupy k ladění nasazení AZD
 - Řešit běžné problémy s nasazením a konfigurací
-- Ladit problémy specifické pro AI a problémy s výkonem
-- Implementovat monitorování a upozorňování pro aktivní odhalování problémů
+- Ladit specifické problémy AI a potíže s výkonem
+- Zavádět monitorování a upozorňování pro proaktivní odhalování problémů
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Diagnostické techniky a strategie protokolování
 - Běžné vzory selhání a jejich řešení
 - Monitorování a optimalizace výkonu
 - Postupy reakce na incidenty a obnovy
 
 #### Praktická cvičení
-1. **Diagnostické dovednosti**: Procvičte si práci s nasazeními, která byla záměrně porušena
+1. **Diagnostické dovednosti**: Procvičte si práci se záměrně nefunkčními nasazeními
 2. **Analýza protokolů**: Efektivně používejte Azure Monitor a Application Insights
-3. **Vyladění výkonu**: Optimalizujte aplikace s nízkým výkonem
-4. **Postupy obnovy**: Implementujte zálohování a zotavení po havárii
+3. **Ladění výkonu**: Optimalizujte pomalé aplikace
+4. **Postupy obnovy**: Zaveďte zálohování a obnovu po havárii
+5. **Bezpečné řešení selhání**: Anonymizujte soukromé diagnostické údaje; pokud služba na straně Azure omezuje zřizování, zastavte se a obraťte se na podporu Azure místo změny identit, oblastí nebo rozhraní API za účelem obejití omezení
 
-#### Otázky k ověření znalostí
-- Jaká jsou nejběžnější selhání nasazení AZD?
+#### Kontrolní otázky
+- Které problémy s nasazením AZD jsou nejčastější?
 - Jak ladíte problémy s ověřováním a oprávněními?
 - Jaké strategie monitorování pomáhají předcházet problémům v produkčním prostředí?
 - Jak optimalizujete výkon aplikací v Azure?
@@ -248,36 +268,36 @@ Po dokončení všech částí tohoto studijního průvodce budete schopni:
 **Délka**: 2–3 hodiny | **Složitost**: ⭐⭐⭐⭐
 
 #### Vzdělávací cíle
-- Implementovat strategie nasazení na podnikové úrovni
-- Navrhovat vzory zabezpečení a rámce pro dodržování předpisů
-- Zavést monitorování, správu a řízení a správu nákladů
-- Vytvářet škálovatelné kanály CI/CD s integrací AZD
-- Uplatňovat osvědčené postupy při nasazování kontejnerových aplikací do produkčního prostředí (zabezpečení, monitorování, náklady, CI/CD)
+- Zavádět strategie nasazení na podnikové úrovni
+- Navrhovat bezpečnostní vzory a rámce pro dodržování předpisů
+- Zavádět monitorování, správu a řízení nákladů
+- Vytvářet škálovatelné kanály CI/CD integrované s AZD
+- Uplatňovat osvědčené postupy pro nasazování kontejnerových aplikací do produkčního prostředí (zabezpečení, monitorování, náklady, CI/CD)
 
-#### Klíčové koncepty k osvojení
+#### Klíčové pojmy k osvojení
 - Požadavky na podnikové zabezpečení a dodržování předpisů
-- Rámce správy a řízení a implementace zásad
+- Rámce správy a řízení a zavádění zásad
 - Pokročilé monitorování a správa nákladů
 - CI/CD integrace a automatizované kanály nasazení
 - Strategie blue-green a canary nasazení pro kontejnerizované úlohy
 
 #### Praktická cvičení
-1. **Podnikové zabezpečení**: Implementujte komplexní vzory zabezpečení
+1. **Podnikové zabezpečení**: Zaveďte komplexní bezpečnostní vzory
 2. **Rámec správy a řízení**: Nastavte Azure Policy a správu prostředků
-3. **Pokročilé monitorování**: Vytvořte řídicí panely a automatizované upozorňování
-4. **CI/CD integrace**: Vytvořte automatizované kanály nasazení
-5. **Kontejnerové aplikace v produkčním prostředí**: Uplatněte zabezpečení, monitorování a optimalizaci nákladů na příkladu [Microservices Architecture](../../../examples/container-app/microservices) příklad
+3. **Pokročilé monitorování**: Vytvářejte řídicí panely a automatizovaná upozornění
+4. **CI/CD integrace**: Vytvářejte automatizované kanály nasazení
+5. **Produkční Container Apps**: Použijte zabezpečení, monitorování a optimalizaci nákladů pro [Architektura mikroslužeb](../../../examples/container-app/microservices) příklad
 
 #### Otázky k ověření znalostí
-- Jak implementujete podnikové zabezpečení při nasazování pomocí AZD?
-- Které vzory správy a řízení zajišťují dodržování předpisů a kontrolu nákladů?
-- Jak navrhujete škálovatelné monitorování produkčních systémů?
-- Které vzory CI/CD nejlépe fungují s pracovními postupy AZD?
+- Jak implementujete zabezpečení na podnikové úrovni v nasazeních AZD?
+- Jaké vzory správy zajišťují dodržování předpisů a kontrolu nákladů?
+- Jak navrhnete škálovatelné monitorování produkčních systémů?
+- Jaké vzory CI/CD nejlépe fungují s pracovními postupy AZD?
 
-#### Vzdělávací cíle
-- Porozumět základům a klíčovým konceptům Azure Developer CLI
-- Úspěšně nainstalovat a nakonfigurovat azd ve svém vývojovém prostředí
-- Provést první nasazení pomocí existující šablony
+#### Cíle studia
+- Porozumět základům Azure Developer CLI a klíčovým konceptům
+- Úspěšně nainstalovat a nakonfigurovat azd ve vývojovém prostředí
+- Dokončit první nasazení pomocí existující šablony
 - Zorientovat se ve struktuře projektu azd a porozumět klíčovým komponentám
 
 #### Klíčové koncepty k osvojení
@@ -301,12 +321,12 @@ Po dokončení všech částí tohoto studijního průvodce budete schopni:
 
 **Cvičení 1.2: První nasazení**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Cvičení 1.3: Analýza struktury projektu**
@@ -322,7 +342,7 @@ Analyze the following components:
 1. Jaké jsou tři základní koncepty architektury azd?
 2. K čemu slouží soubor azure.yaml?
 3. Jak prostředí pomáhají spravovat různé cíle nasazení?
-4. Které metody ověřování lze použít s azd?
+4. Jaké metody ověřování lze použít s azd?
 5. Co se stane, když příkaz spustíte `azd up` poprvé?
 
 ---
@@ -357,24 +377,24 @@ Analyze the following components:
 
 #### Otázky k sebehodnocení
 1. Jak azd řeší prioritu proměnných prostředí?
-2. Co jsou hooky nasazení a kdy je používat?
-3. Jak nakonfigurujete různá SKU pro různá prostředí?
-4. Jaké jsou bezpečnostní dopady různých metod ověřování?
-5. Jak spravujete tajné kódy a citlivá konfigurační data?
+2. Co jsou háčky nasazení a kdy byste je měli použít?
+3. Jak nakonfigurujete různé SKU pro různá prostředí?
+4. Jaké jsou bezpečnostní důsledky různých metod ověřování?
+5. Jak spravujete tajné údaje a citlivá konfigurační data?
 
 ### Modul 3: Nasazení a zřizování (4. týden)
 
-#### Vzdělávací cíle
-- Zvládnout pracovní postupy nasazení a osvědčené postupy
+#### Cíle studia
+- Osvojit si pracovní postupy nasazení a osvědčené postupy
 - Porozumět infrastruktuře jako kódu pomocí šablon Bicep
 - Implementovat složité architektury s více službami
 - Optimalizovat výkon a spolehlivost nasazení
 
 #### Klíčové koncepty k osvojení
-- Struktura šablon Bicep a moduly
-- Závislosti prostředků a jejich pořadí
+- Struktura šablon a modulů Bicep
+- Závislosti a pořadí prostředků
 - Strategie nasazení (blue-green, průběžné aktualizace)
-- Nasazení do více oblastí
+- Nasazení ve více oblastech
 - Migrace databází a správa dat
 
 #### Praktická cvičení
@@ -409,18 +429,18 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Otázky pro sebehodnocení
+#### Otázky k sebehodnocení
 1. Jaké výhody má použití Bicep oproti šablonám ARM?
-2. Jak při nasazování pomocí azd řešíte migrace databází?
-3. Jaké strategie umožňují nasazení bez výpadku?
+2. Jak řešíte migrace databází v nasazeních azd?
+3. Jaké existují strategie nasazení bez výpadku?
 4. Jak spravujete závislosti mezi službami?
-5. Co je třeba zvážit při nasazování ve více oblastech?
+5. Co je třeba zvážit při nasazení ve více oblastech?
 
 ### Modul 4: Ověření před nasazením (5. týden)
 
-#### Cíle výuky
-- Provádět komplexní kontroly před nasazením
-- Zvládnout plánování kapacity a ověřování prostředků
+#### Cíle studia
+- Implementovat komplexní kontroly před nasazením
+- Osvojit si plánování kapacity a ověřování prostředků
 - Porozumět výběru SKU a optimalizaci nákladů
 - Vytvářet automatizované ověřovací kanály
 
@@ -463,8 +483,8 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Otázky pro sebehodnocení
-1. Jaké faktory by měly ovlivňovat rozhodování o výběru SKU?
+#### Otázky k sebehodnocení
+1. Jaké faktory by měly ovlivnit rozhodování o výběru SKU?
 2. Jak před nasazením ověříte dostupnost prostředků Azure?
 3. Jaké jsou klíčové součásti systému kontrol před nasazením?
 4. Jak odhadujete a řídíte náklady na nasazení?
@@ -472,11 +492,11 @@ Analyze the following components:
 
 ### Modul 5: Řešení potíží a ladění (6. týden)
 
-#### Cíle výuky
-- Zvládnout systematické metodiky řešení potíží
-- Získat odborné znalosti v ladění složitých problémů s nasazením
-- Zavést komplexní monitorování a upozorňování
-- Vytvořit postupy reakce na incidenty a obnovy
+#### Cíle studia
+- Osvojit si systematické metodiky řešení potíží
+- Rozvinout odborné znalosti v ladění složitých problémů s nasazením
+- Implementovat komplexní monitorování a upozorňování
+- Vytvářet postupy reakce na incidenty a obnovy
 
 #### Klíčové koncepty k osvojení
 - Běžné vzorce selhání nasazení
@@ -517,26 +537,26 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Otázky pro sebehodnocení
+#### Otázky k sebehodnocení
 1. Jaký je systematický přístup k řešení potíží s nasazeními azd?
-2. Jak korelujete protokoly napříč několika službami a prostředky?
+2. Jak korelujete protokoly napříč více službami a prostředky?
 3. Které metriky monitorování jsou nejdůležitější pro včasné odhalení problémů?
-4. Jak zavádíte účinné postupy obnovy po havárii?
+4. Jak implementujete účinné postupy obnovy po havárii?
 5. Jaké jsou klíčové součásti plánu reakce na incidenty?
 
 ### Modul 6: Pokročilá témata a osvědčené postupy (7.–8. týden)
 
-#### Cíle výuky
-- Zavádět vzory nasazení na podnikové úrovni
-- Zvládnout integraci CI/CD a automatizaci
-- Vytvářet vlastní šablony a přispívat komunitě
+#### Cíle studia
+- Implementovat vzory nasazení na podnikové úrovni
+- Osvojit si integraci CI/CD a automatizaci
+- Vyvíjet vlastní šablony a přispívat komunitě
 - Porozumět pokročilým požadavkům na zabezpečení a dodržování předpisů
 
 #### Klíčové koncepty k osvojení
 - CI/Vzory integrace kanálů CD
 - Vývoj a distribuce vlastních šablon
-- Správa a dodržování předpisů v podniku
-- Pokročilé konfigurace sítí a zabezpečení
+- Správa a dodržování předpisů v podnikovém prostředí
+- Pokročilá konfigurace sítí a zabezpečení
 - Optimalizace výkonu a správa nákladů
 
 #### Praktická cvičení
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Cvičení 6.3: Podniková implementace**
+**Cvičení 6.3: Implementace v podnikovém prostředí**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,20 +591,20 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Otázky pro sebehodnocení
-1. Jak integrujete azd do stávajících pracovních postupů CI/CD?
-2. Co je důležité zvážit při vývoji vlastních šablon?
-3. Jak při nasazování pomocí azd zavádíte správu a dodržování předpisů?
+#### Otázky k sebehodnocení
+1. Jak začleníte azd do stávajících pracovních postupů CI/CD?
+2. Jaké jsou klíčové aspekty vývoje vlastních šablon?
+3. Jak v nasazeních azd implementujete správu a dodržování předpisů?
 4. Jaké jsou osvědčené postupy pro nasazení v podnikovém měřítku?
-5. Jak efektivně přispívat komunitě azd?
+5. Jak můžete účinně přispívat komunitě azd?
 
 ## Praktické projekty
 
-### Projekt 1: Osobní portfolio
+### Projekt 1: Osobní portfolio web
 **Složitost**: Začátečník  
 **Doba trvání**: 1–2 týdny
 
-Vytvořte a nasaďte osobní portfolio pomocí:
+Vytvořte a nasaďte osobní portfolio web s využitím:
 - Hostování statického webu v Azure Storage
 - Konfigurace vlastní domény
 - Integrace CDN pro globální výkon
@@ -592,7 +612,7 @@ Vytvořte a nasaďte osobní portfolio pomocí:
 
 **Výstupy**:
 - Funkční web nasazený v Azure
-- Vlastní šablona azd pro nasazování portfolií
+- Vlastní šablona azd pro nasazení portfolia
 - Dokumentace procesu nasazení
 - Analýza nákladů a doporučení k optimalizaci
 
@@ -600,7 +620,7 @@ Vytvořte a nasaďte osobní portfolio pomocí:
 **Složitost**: Středně pokročilý  
 **Doba trvání**: 2–3 týdny
 
-Vytvořte plnohodnotnou aplikaci pro správu úkolů s těmito komponentami:
+Vytvořte full-stack aplikaci pro správu úkolů s těmito prvky:
 - Frontend React nasazený do App Service
 - Backendové rozhraní API v Node.js s ověřováním
 - Databáze PostgreSQL s migracemi
@@ -608,21 +628,21 @@ Vytvořte plnohodnotnou aplikaci pro správu úkolů s těmito komponentami:
 
 **Výstupy**:
 - Kompletní aplikace s ověřováním uživatelů
-- Schéma databáze a migrační skripty
-- Řídicí panely monitorování a pravidla upozornění
+- Schéma databáze a skripty migrace
+- Řídicí panely monitorování a pravidla upozorňování
 - Konfigurace nasazení pro více prostředí
 
-### Projekt 3: Platforma elektronického obchodu založená na mikroslužbách
+### Projekt 3: Platforma elektronického obchodování založená na mikroslužbách
 **Složitost**: Pokročilý  
 **Doba trvání**: 4–6 týdnů
 
-Navrhněte a implementujte platformu elektronického obchodu založenou na mikroslužbách:
+Navrhněte a implementujte platformu elektronického obchodování založenou na mikroslužbách:
 - Více služeb API (katalog, objednávky, platby, uživatelé)
 - Integrace front zpráv pomocí Service Bus
 - Mezipaměť Redis pro optimalizaci výkonu
 - Komplexní protokolování a monitorování
 
-**Referenční příklad**: Viz [Architektura mikroslužeb](../../../examples/container-app/microservices) pro ukázku se dvěma službami určenou k výuce a průvodce nasazením. Fronty, trvalé úložiště, ověřování, zpracování plateb a příprava pro produkční prostředí jsou samostatnou prací na projektu.
+**Referenční příklad**: Viz [Architektura mikroslužeb](../../../examples/container-app/microservices) s ukázkou pro výuku se dvěma službami a průvodcem nasazením. Fronty, trvalé ukládání, ověřování, zpracování plateb a posílení zabezpečení pro produkční prostředí jsou samostatnou projektovou prací.
 
 **Výstupy**:
 - Kompletní architektura mikroslužeb
@@ -634,22 +654,22 @@ Navrhněte a implementujte platformu elektronického obchodu založenou na mikro
 
 ### Ověření znalostí
 
-Po dokončení každého modulu proveďte tato hodnocení:
+Po každém modulu vypracujte tato hodnocení:
 
 **Hodnocení modulu 1**: Základní koncepty a instalace
-- Otázky s výběrem odpovědí na základní koncepty
+- Otázky s výběrem odpovědí zaměřené na základní koncepty
 - Praktické úlohy instalace a konfigurace
 - Jednoduché cvičení nasazení
 
 **Hodnocení modulu 2**: Konfigurace a prostředí
 - Scénáře správy prostředí
-- Cvičení zaměřená na řešení potíží s konfigurací
+- Cvičení na řešení problémů s konfigurací
 - Implementace konfigurace zabezpečení
 
 **Hodnocení modulu 3**: Nasazení a zřizování
 - Úlohy návrhu infrastruktury
 - Scénáře nasazení více služeb
-- Cvičení zaměřená na optimalizaci výkonu
+- Cvičení na optimalizaci výkonu
 
 **Hodnocení modulu 4**: Ověření před nasazením
 - Případové studie plánování kapacity
@@ -657,7 +677,7 @@ Po dokončení každého modulu proveďte tato hodnocení:
 - Implementace ověřovacího kanálu
 
 **Hodnocení modulu 5**: Řešení potíží a ladění
-- Cvičení diagnostiky problémů
+- Cvičení na diagnostiku problémů
 - Úlohy implementace monitorování
 - Simulace reakce na incidenty
 
@@ -681,21 +701,21 @@ Navrhněte a implementujte kompletní řešení, které prokáže zvládnutí v�
 **Kritéria hodnocení**:
 - Kvalita technické implementace
 - Úplnost dokumentace
-- Dodržování zásad zabezpečení a osvědčených postupů
+- Dodržování zabezpečení a osvědčených postupů
 - Optimalizace výkonu a nákladů
-- Efektivita řešení potíží a monitorování
+- Účinnost řešení potíží a monitorování
 
-## Studijní materiály a odkazy
+## Studijní zdroje a reference
 
 ### Oficiální dokumentace
 - [Dokumentace Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Dokumentace Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Centrum architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Komunitní zdroje
+### Zdroje komunity
 - [Galerie šablon AZD](https://azure.github.io/awesome-azd/)
 - [Organizace Azure-Samples na GitHubu](https://github.com/Azure-Samples)
-- [Repozitář Azure Developer CLI na GitHubu](https://github.com/Azure/azure-dev)
+- [Úložiště Azure Developer CLI na GitHubu](https://github.com/Azure/azure-dev)
 
 ### Prostředí pro procvičování
 - [Bezplatný účet Azure](https://azure.microsoft.com/free/)
@@ -729,118 +749,118 @@ Navrhněte a implementujte kompletní řešení, které prokáže zvládnutí v�
 
 ### Kontrolní seznam dokončení kapitol
 
-Sledujte svůj pokrok v každé kapitole pomocí těchto měřitelných výsledků:
+Pomocí těchto měřitelných výsledků sledujte svůj postup jednotlivými kapitolami:
 
 #### 📚 Kapitola 1: Základy a rychlý start
-- [ ] **Dokončení instalace**: AZD je na vaší platformě nainstalováno a ověřeno
+- [ ] **Dokončená instalace**: AZD je nainstalováno a ověřeno na vaší platformě
 - [ ] **První nasazení**: Úspěšně nasazena šablona todo-nodejs-mongo
 - [ ] **Nastavení prostředí**: Nakonfigurovány první proměnné prostředí
-- [ ] **Procházení prostředků**: Prozkoumány nasazené prostředky na webu Azure Portal
-- [ ] **Zvládnutí příkazů**: Jistota při používání základních příkazů AZD
+- [ ] **Procházení prostředků**: Prozkoumány nasazené prostředky na portálu Azure
+- [ ] **Zvládnutí příkazů**: Zvládáte základní příkazy AZD
 
-#### 🤖 Kapitola 2: Vývoj s AI na prvním místě  
+#### 🤖 Kapitola 2: Vývoj s důrazem na AI  
 - [ ] **Nasazení šablony AI**: Úspěšně nasazena šablona azure-search-openai-demo
-- [ ] **Implementace RAG**: Nakonfigurováno indexování a vyhledávání dokumentů
+- [ ] **Implementace RAG**: Nakonfigurováno indexování a načítání dokumentů
 - [ ] **Konfigurace modelů**: Nastaveno několik modelů AI pro různé účely
-- [ ] **Monitorování AI**: Pro úlohy AI implementováno Application Insights
+- [ ] **Monitorování AI**: Implementováno Application Insights pro úlohy AI
 - [ ] **Optimalizace výkonu**: Vyladěn výkon aplikace AI
 
 #### ⚙️ Kapitola 3: Konfigurace a ověřování
 - [ ] **Nastavení více prostředí**: Nakonfigurována prostředí dev, staging a prod
 - [ ] **Implementace zabezpečení**: Nastaveno ověřování pomocí spravované identity
-- [ ] **Správa tajných kódů**: Pro citlivá data integrován Azure Key Vault
+- [ ] **Správa tajných údajů**: Pro citlivá data byl integrován Azure Key Vault
 - [ ] **Správa parametrů**: Vytvořeny konfigurace pro jednotlivá prostředí
 - [ ] **Zvládnutí ověřování**: Implementovány vzory zabezpečeného přístupu
 
 #### 🏗️ Kapitola 4: Infrastruktura jako kód a nasazení
 - [ ] **Vytvoření vlastní šablony**: Vytvořena šablona aplikace s více službami
 - [ ] **Zvládnutí Bicep**: Vytvořeny modulární a opakovaně použitelné komponenty infrastruktury
-- [ ] **Automatizace nasazení**: Implementovány háky před nasazením/a po nasazení
+- [ ] **Automatizace nasazení**: Implementovány háčky před nasazením/a po něm
 - [ ] **Návrh architektury**: Nasazena složitá architektura mikroslužeb
 - [ ] **Optimalizace šablon**: Šablony optimalizovány z hlediska výkonu a nákladů
 
 #### 🎯 Kapitola 5: Řešení AI s více agenty
-- [ ] **Kontrola maloobchodní architektury**: Identifikovány chybějící komponenty aplikace a naplánována jejich implementace a ověření
+- [ ] **Revize maloobchodní architektury**: Identifikovány chybějící komponenty aplikace a naplánována jejich implementace a ověření
 - [ ] **Přizpůsobení agentů**: Upraveno chování agentů Customer a Inventory
-- [ ] **Škálování architektury**: Implementováno vyrovnávání zátěže a automatické škálování
+- [ ] **Škálování architektury**: Implementováno vyvažování zátěže a automatické škálování
 - [ ] **Monitorování produkčního prostředí**: Nastaveno komplexní monitorování a upozorňování
 - [ ] **Ladění výkonu**: Optimalizován výkon systému s více agenty
 
 #### 🔍 Kapitola 6: Ověření a plánování před nasazením
-- [ ] **Analýza kapacity**: Analyzovány požadavky aplikací na prostředky
-- [ ] **Optimalizace SKU**: Vybrány cenově výhodné úrovně služeb
-- [ ] **Automatizace ověřování**: Implementovány skripty kontrol před nasazením
-- [ ] **Plánování nákladů**: Vytvořeny odhady nákladů na nasazení a rozpočty
-- [ ] **Posouzení rizik**: Identifikována a zmírněna rizika nasazení
+- [ ] **Analýza kapacity**: Analyzovali jste požadavky aplikací na zdroje
+- [ ] **Optimalizace SKU**: Vybrali jste cenově výhodné úrovně služeb
+- [ ] **Automatizace ověřování**: Implementovali jste kontrolní skripty spouštěné před nasazením
+- [ ] **Plánování nákladů**: Vytvořili jste odhady nákladů na nasazení a rozpočty
+- [ ] **Posouzení rizik**: Identifikovali jste rizika nasazení a zmírnili jejich dopad
 
-#### 🚨 Kapitola 7: Řešení potíží a ladění
-- [ ] **Diagnostické dovednosti**: Úspěšně odladěna záměrně rozbitá nasazení
-- [ ] **Analýza protokolů**: Efektivně využity Azure Monitor a Application Insights
-- [ ] **Ladění výkonu**: Optimalizovány aplikace s nízkým výkonem
-- [ ] **Postupy obnovy**: Implementováno zálohování a obnova po havárii
-- [ ] **Nastavení monitorování**: Vytvořeno proaktivní monitorování a upozorňování
+#### 🚨 Kapitola 7: Řešení problémů a ladění
+- [ ] **Diagnostické dovednosti**: Úspěšně jste odladili záměrně rozbité nasazení
+- [ ] **Analýza protokolů**: Efektivně jste používali Azure Monitor a Application Insights
+- [ ] **Ladění výkonu**: Optimalizovali jste pomalu běžící aplikace
+- [ ] **Postupy obnovy**: Implementovali jste zálohování a zotavení po havárii
+- [ ] **Nastavení monitorování**: Nastavili jste proaktivní monitorování a upozorňování
 
-#### 🏢 Kapitola 8: Produkční a podnikové vzory
-- [ ] **Zabezpečení podniku**: Implementovány komplexní vzory zabezpečení
-- [ ] **Rámec správy**: Nastaveny Azure Policy a správa prostředků
-- [ ] **Pokročilé monitorování**: Vytvořeny řídicí panely a automatizované upozorňování
-- [ ] **CI/Integrace CD**: Vytvořeny automatizované kanály nasazení
-- [ ] **Implementace dodržování předpisů**: Splněny požadavky podniku na dodržování předpisů
+#### 🏢 Kapitola 8: Vzory pro produkční a podniková nasazení
+- [ ] **Zabezpečení pro podnikové prostředí**: Implementovali jste komplexní vzory zabezpečení
+- [ ] **Rámec správy**: Nastavili jste Azure Policy a správu prostředků
+- [ ] **Pokročilé monitorování**: Vytvořili jste řídicí panely a automatizované upozorňování
+- [ ] **CI/Integrace CD**: Vytvořili jste automatizované kanály nasazení
+- [ ] **Implementace souladu s předpisy**: Splnili jste požadavky na soulad s předpisy v podnikovém prostředí
 
-### Časový plán studia a milníky
+### Časová osa učení a milníky
 
 #### 1.–2. týden: Budování základů
-- **Milník**: Nasazení první aplikace AI pomocí AZD
-- **Ověření**: Funkční aplikace dostupná přes veřejnou adresu URL
+- **Milník**: Nasadit první aplikaci AI pomocí AZD
+- **Ověření**: Funkční aplikace dostupná prostřednictvím veřejné adresy URL
 - **Dovednosti**: Základní pracovní postupy AZD a integrace služeb AI
 
 #### 3.–4. týden: Zvládnutí konfigurace
-- **Milník**: Nasazení ve více prostředích se zabezpečeným ověřováním
-- **Ověření**: Stejná aplikace nasazená do prostředí dev/staging/prod
+- **Milník**: Nasazení do více prostředí se zabezpečeným ověřováním
+- **Ověření**: Stejná aplikace nasazená do vývojového prostředí/testovacího prostředí/produkčního prostředí
 - **Dovednosti**: Správa prostředí a implementace zabezpečení
 
-#### 5.–6. týden: Odborná znalost infrastruktury
-- **Milník**: Vlastní šablona pro složitou aplikaci s více službami
-- **Ověření**: Opakovaně použitelná šablona nasazená dalším členem týmu
-- **Dovednosti**: Zvládnutí Bicep a automatizace infrastruktury
+#### 5.–6. týden: Znalost infrastruktury
+- **Milník**: Vlastní šablona pro komplexní aplikaci s více službami
+- **Ověření**: Opakovaně použitelnou šablonu nasadil další člen týmu
+- **Dovednosti**: Mistrovské zvládnutí Bicep a automatizace infrastruktury
 
 #### 7.–8. týden: Pokročilá implementace AI
 - **Milník**: Produkčně připravené řešení AI s více agenty
-- **Ověření**: Systém zvládající reálné zatížení s monitorováním
+- **Ověření**: Systém zvládající reálnou zátěž s monitorováním
 - **Dovednosti**: Orchestrace více agentů a optimalizace výkonu
 
-#### 9.–10. týden: Připravenost pro produkční prostředí
-- **Milník**: Nasazení na podnikové úrovni s úplným dodržováním předpisů
-- **Ověření**: Úspěšně prošel kontrolou zabezpečení a auditem optimalizace nákladů
+#### 9.–10. týden: Příprava na produkční provoz
+- **Milník**: Nasazení na podnikové úrovni s úplným souladem s předpisy
+- **Ověření**: Projde bezpečnostní kontrolou a auditem optimalizace nákladů
 - **Dovednosti**: Správa, monitorování a CI/Integrace CD
 
 ### Hodnocení a certifikace
 
 #### Metody ověřování znalostí
 1. **Praktická nasazení**: Funkční aplikace pro každou kapitolu
-2. **Kontroly kódu**: Hodnocení kvality šablon a konfigurace
-3. **Řešení problémů**: Scénáře řešení potíží a jejich řešení
-4. **Výuka mezi účastníky**: Vysvětlete koncepty ostatním účastníkům
-5. **Přínos komunitě**: Sdílejte šablony nebo vylepšení
+2. **Kontrola kódu**: Posouzení kvality šablon a konfigurace
+3. **Řešení problémů**: Scénáře řešení problémů a jejich řešení
+4. **Vzájemné předávání znalostí**: Vysvětlete koncepty ostatním účastníkům
+5. **Příspěvky komunitě**: Sdílejte šablony nebo vylepšení
 
 #### Výsledky profesního rozvoje
-- **Projekty do portfolia**: Nasazení pro výuku a cvičení v oblasti architektury; připravenost pro produkční prostředí vyžaduje samostatnou implementaci a kontrolu
+- **Projekty do portfolia**: Nasazení v rámci výuky a cvičení návrhu architektury; připravenost na produkční provoz vyžaduje samostatnou implementaci a kontrolu
 - **Technické dovednosti**: Odborné znalosti AZD a nasazování AI podle oborových standardů
-- **Schopnosti řešit problémy**: Samostatné řešení potíží a optimalizace
+- **Schopnost řešit problémy**: Samostatné řešení problémů a optimalizace
 - **Uznání v komunitě**: Aktivní účast v komunitě vývojářů Azure
-- **Kariérní postup**: Dovednosti přímo využitelné v cloudových a AI rolích
+- **Kariérní postup**: Dovednosti přímo využitelné v pracovních rolích zaměřených na cloud a AI
 
 #### Ukazatele úspěchu
-- **Úspěšnost nasazení**: >95 % úspěšných nasazení
-- **Doba řešení potíží**: <30 minut u běžných problémů
+- **Úspěšnost nasazení**: >95% úspěšnost nasazení
+- **Doba řešení problémů**: <30 minut u běžných problémů
 - **Optimalizace výkonu**: Prokazatelné zlepšení nákladů a výkonu
-- **Kontrola zabezpečení**: Zdokumentujte opatření a zbývající nedostatky s ohledem na požadavky vaší organizace; absolvování kurzu nepotvrzuje shodu s předpisy
-- **Předávání znalostí**: Schopnost mentorovat ostatní vývojáře
+- **Kontrola zabezpečení**: Zdokumentujte kontroly a zbývající nedostatky vzhledem k požadavkům vaší organizace; dokončení kurzu nepotvrzuje soulad s předpisy
+- **Předávání znalostí**: Schopnost vést a podporovat ostatní vývojáře
 
 ### Průběžné vzdělávání a zapojení do komunity
 
 #### Držte krok s novinkami
-- **Aktualizace Azure**: Sledujte poznámky k vydání Azure Developer CLI
+- **Aktualizace Azure**: Sledujte poznámky k vydáním Azure Developer CLI
 - **Komunitní akce**: Účastněte se akcí pro vývojáře Azure a AI
 - **Dokumentace**: Přispívejte do komunitní dokumentace a příkladů
 - **Zpětná vazba**: Poskytujte zpětnou vazbu k obsahu kurzu a službám Azure
@@ -849,17 +869,17 @@ Sledujte svůj pokrok v každé kapitole pomocí těchto měřitelných výsledk
 - **Profesní síť**: Navazujte kontakty s odborníky na Azure a AI
 - **Příležitosti k přednášení**: Prezentujte své poznatky na konferencích nebo setkáních
 - **Příspěvky do open source**: Přispívejte do šablon a nástrojů AZD
-- **Mentorství**: Veďte ostatní vývojáře na jejich cestě k osvojení AZD
+- **Mentorství**: Pomáhejte ostatním vývojářům na jejich cestě ke zvládnutí AZD
 
 ---
 
-**Navigace mezi kapitolami:**
-- **📚 Domovská stránka kurzu**: [AZD For Beginners](../README.md)
-- **📖 Začněte se učit**: [Kapitola 1: Základy a rychlý start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Sledování pokroku**: Sledujte svůj postup v komplexním vzdělávacím programu o 8 kapitolách
+**Navigace v kapitolách:**
+- **📚 Domovská stránka kurzu**: [AZD pro začátečníky](../README.md)
+- **📖 Začít se učit**: [Kapitola 1: Základy a rychlý start](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Sledování pokroku**: Sledujte svůj postup v komplexním systému učení s 8 kapitolami
 - **🤝 Komunita**: [Azure Discord](https://discord.gg/microsoft-azure) pro podporu a diskusi
 
-**Sledování studijního pokroku**: Pomocí tohoto strukturovaného průvodce si postupným a praktickým učením osvojte Azure Developer CLI a dosahujte měřitelných výsledků i přínosů pro profesní rozvoj.
+**Sledování pokroku ve studiu**: Pomocí tohoto strukturovaného průvodce si postupným a praktickým učením osvojíte Azure Developer CLI a dosáhnete měřitelných výsledků i přínosů pro profesní rozvoj.
 
 ---
 

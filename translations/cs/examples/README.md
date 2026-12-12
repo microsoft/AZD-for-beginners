@@ -15,10 +15,10 @@ Existují **čtyři příklady aplikací** a **jedna infrastruktura scaffold**:
 | Příklad | Lokální implementace | Zaměření na učení | Úroveň |
 |---|---|---|---|
 | [Jednoduché Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Nasazení kontejneru, sondy, protokoly | Začátečník |
-| [Mikroslužby se dvěma službami](../../../examples/container-app/microservices) | Node.js gateway a read-only Python produktová služba, Dockerfiles, Bicep, `azure.yaml` | Vnitřní HTTPS komunikace, nezávislé škálování | Středně pokročilý |
-| [Databázová aplikace](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL konektivita, inicializace, protokoly | Středně pokročilý |
-| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Lokální Python CLI, Azure OpenAI a Key Vault Bicep, infrastruktura pouze `azure.yaml` | Poskytování modelu, historie chatu, odhady tokenů | Středně pokročilý |
-| [Retail infrastruktura](../../../examples/retail-multiagent-arm-template) | ARM šablona, parametry, Bash skript pro nasazení; **pouze kontejnery hello-world** | Infrastruktura pro budoucí multi-agentní aplikaci | Pokročilý |
+| [Mikroslužby se dvěma službami](../../../examples/container-app/microservices) | Brána Node.js a služba produktů v Pythonu pouze pro čtení, Dockerfile, Bicep, `azure.yaml` | Interní komunikace přes HTTPS, nezávislé škálování | Pokročilý |
+| [Databázová aplikace](../../../examples/database-app) | Rozhraní API Flask pro čtení, Azure SQL, App Service, Bicep, `azure.yaml` | Připojení k SQL, inicializace, protokoly | Pokročilý |
+| [Chat Azure OpenAI](../../../examples/azure-openai-chat) | Lokální Python CLI, účet Foundry bez hesla/projekt/model Bicep, pouze infrastruktura `azure.yaml` | Ověřování Entra, v1 Responses, historie chatu | Pokročilý |
+| [Maloobchodní infrastruktura](../../../examples/retail-multiagent-arm-template) | Šablona ARM, parametry, skript nasazení v Bash; **pouze kontejnery hello-world** | Infrastruktura pro budoucí aplikaci s více agenty | Pokročilý |
 
 Scénář [maloobchodu](retail-scenario.md) je **architektonický plán**, nikoli
 kompletní implementace multi-agentního systému. Neobsahuje žádný kód maloobchodního agenta, chat frontend, router
@@ -27,6 +27,20 @@ zabezpečení. Tyto musí být navrženy, postaveny a otestovány samostatně.
 
 Přehled [mikroslužeb](microservices/README.md) odkazuje na spustitelný
 dvouslužbový příklad; není to další adresář nasazení.
+
+## Co bylo ověřeno
+
+Tento [validační záznam z 10. prosince 2026](VALIDATION.md) uvádí přesné kontroly
+pro každou místní aplikaci s azd 1.40.2. Patří sem skutečné kontroly HTTP,
+volání modelů bez hesla, ukládání dat v SQL a kontroly spravované identity a
+telemetrie mezi službami tam, kde je implementována. Chatovací aplikace zůstává
+místním klientem CLI volajícím Azure, nikoli hostovanou webovou aplikací.
+
+Retail má doložené úspěšné inferování inventáře a embeddingů, ale jeho
+kompletní víceregionální kostra zůstává zablokovaná a není k dispozici žádná funkční aplikace agenta
+Projde také úplné sestavení obrazu dev-containeru, přičemž je zdokumentováno
+výchozí omezení síťového přístupu k balíčkům po vytvoření. Sestavení ze zdrojového kódu, sestavení obrazu
+kontrolu spuštěné služby a úplné nasazení v Azure považujte za různé výsledky.
 
 ## Doporučená cesta učení
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Očekává se: HTTP 200 a JSON obsahující `"status": "healthy"`.
 Pro lokální sestavení kontejneru musíte mít spuštěný Docker.
 
-Pro chat postupujte podle [chat README](azure-openai-chat/README.md): použijte
-`azd provision`, načtěte klíč API z Key Vault do aktuálního shellu, nainstalujte
-`src/requirements.txt` a spusťte `python src/chat.py`. Neexistuje žádná hostovaná chat služba.
+Pro chat postupujte podle [souboru README k chatu](azure-openai-chat/README.md): použijte
+`azd provision`, načtěte endpoint bez tajných údajů/výstupy nasazení, přihlaste se pomocí
+Azure CLI, nainstalujte `src/requirements.txt`a spusťte `python src/chat.py`.
+Neexistuje žádná hostovaná chatovací služba ani žádný API klíč, který by bylo možné získat.
 
 Pro maloobchod použijte [ARM příručku](retail-multiagent-arm-template/README.md).
 Nemá `azure.yaml` a **není** nasazována ani odstraňována pomocí `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Jejich správci zodpovídají za instalační instrukce, implementaci, závislos
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Ukázka konverzační AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java mikroservisy |
 
+**Stav upstreamu ověřen 10. prosince 2026:** čtyři `todo-*` repozitáře
+a `contoso-chat` v této tabulce jsou **archivovány**. Ponechte je pouze jako historické
+reference, nikoli jako aktuální výchozí body pro nasazení. Zbývajících pět repozitářů
+nebylo archivováno. Následující [připnutý následný záznam](VALIDATION.md#external-source-pins-and-validation-scope)
+zaznamenává 11 dokončených kontrol sestavení komponent/kontrol testů z 20, včetně alternativních
+veřejných způsobů distribuce balíčků. Devět jednotek zůstává blokováno; žádná z těchto externích
+aplikací v rámci tohoto auditu nedostala nové nasazení v Azure.
+
 Objevte více projektů v [galerii šablon AZD](https://azure.github.io/awesome-azd/).
 Nepředpokládejte, že externí projekt podporuje `azd` bez ověření v aktuálním README.
 
@@ -127,9 +150,11 @@ Pro čtyři ukázky AZD spusťte toto **z vybraného adresáře ukázky**:
 azd down
 ```
 
-Zkontrolujte výzvu k odstranění. Pro retail smažte pouze speciální skupinu prostředků,
-kterou jste vytvořili, dle pokynů v příručce ARM. Po vyčištění zkontrolujte Azure Cost Management;
-data o fakturaci mohou přijít později.
+Zkontrolujte výzvu k odstranění. V maloobchodním prostředí odstraňte pouze vyhrazenou skupinu prostředků
+kterou jste vytvořili, podle pokynů v její příručce ARM. Po vyčištění zkontrolujte Azure Cost Management
+; údaje o fakturaci mohou dorazit později. Ověřte, že odstranění bylo dokončeno,
+nikoli pouze odesláno. Neodstraňujte znovu používané projekty Foundry ani trvale nemažte
+položky odstraněné s možností obnovení bez samostatného posouzení vlastnictví a výslovného schválení.
 
 ## Přispívání
 

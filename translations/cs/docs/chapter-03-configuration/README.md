@@ -1,21 +1,23 @@
-# Kapitola 3: Konfigurace a Autentizace
+# Kapitola 3: Konfigurace a ověřování
 
-**📚 Kurz**: [AZD Pro Začátečníky](../../README.md) | **⏱️ Délka**: 90-150 minut včetně praxe integrace | **⭐ Složitost**: Středně pokročilý
+**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Doba trvání**: 90–150 minut včetně praktického cvičení integrace | **⭐ Složitost**: Středně pokročilá
 
 ---
 
 ## Přehled
 
-Tato kapitola pokrývá konfiguraci prostředí, vzory autentizace a nejlepší bezpečnostní postupy pro nasazení Azure Developer CLI.
+Tato kapitola se věnuje konfiguraci prostředí, způsobům ověřování a osvědčeným bezpečnostním postupům při nasazování pomocí Azure Developer CLI.
 
-> Cíl revize příkazů a konfigurace: `azd 1.37.2` (listopad 2026). Během revize nebylo provedeno živé Azure provisioning.
+> **Rozsah kontroly:** Příkazy v kapitole byly ověřeny vůči `azd 1.37.2` v listopadu.
+> Samostatná [prosincová validace ukázek](../../examples/VALIDATION.md) používá
+> `azd 1.40.2` a zahrnuje vybrané kontroly Azure za provozu, nikoli každý fragment lekcí.
 
-## Výukové Cíle
+## Cíle výuky
 
-Po dokončení této kapitoly budete:
-- Ovládat hierarchii konfigurace AZD
-- Spravovat více prostředí (vývoj, test, produkce)
-- Implementovat bezpečnou autentizaci s řízenými identitami
+Po dokončení této kapitoly budete umět:
+- Zvládnout hierarchii konfigurace AZD
+- Spravovat více prostředí (vývoj, příprava, produkce)
+- Zavést bezpečné ověřování pomocí spravovaných identit
 - Konfigurovat nastavení specifická pro prostředí
 
 ---
@@ -25,13 +27,13 @@ Po dokončení této kapitoly budete:
 | # | Lekce | Popis | Čas |
 |---|--------|-------------|------|
 | 1 | [Průvodce konfigurací](configuration.md) | Nastavení a správa prostředí | 30 min |
-| 2 | [Autentizace a Bezpečnost](authsecurity.md) | Vzory řízené identity a RBAC | 30 min |
+| 2 | [Ověřování a zabezpečení](authsecurity.md) | Vzory pro spravované identity a RBAC | 30 min |
 
 ---
 
-## 🚀 Rychlý Start
+## 🚀 Rychlý začátek
 
-Spusťte z kořene **již inicializované aplikace azd**, nikoli z repozitáře kurzu. Použijte nepoužité názvy prostředí, pokud tyto již existují.
+Spusťte z kořenového adresáře **již inicializované aplikace azd**, nikoli z úložiště kurzu. Pokud tato jména prostředí již existují, použijte nepoužívaná.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` je ilustrativní: ovlivní infrastrukturu pouze, pokud ji váš šablona explicitně používá. Běžné hodnoty `azd env set` jsou ukládány lokálně v prostém textu; nejsou bezpečným úložištěm tajemství.
+`SKU_NAME` je pouze ilustrativní: ovlivní infrastrukturu jen tehdy, pokud ji vaše šablona výslovně využívá. Běžné `azd env set` hodnoty se ukládají lokálně v prostém textu; nejde o bezpečné úložiště tajných údajů.
 
 ---
 
-## 🔧 Hierarchie Konfigurace
+## 🔧 Hierarchie konfigurace
 
-Udržujte tři různé konfigurační plochy oddělené: globální předvolby (`azd config`), strukturu projektu (`azure.yaml`) a hodnoty pro jednotlivá prostředí (`azd env`). Přepínače přepisují pouze nastavení, která skutečně podporují; neexistuje žádné univerzální překrytí libovolných proměnných prostředí na `azure.yaml` nebo Bicep.
+Rozlišujte tři různé oblasti konfigurace: globální předvolby (`azd config`), strukturu projektu (`azure.yaml`)a hodnoty pro jednotlivá prostředí (`azd env`). Příznaky přepisují pouze nastavení, která skutečně podporují; neexistuje žádné univerzální překrytí libovolných proměnných prostředí do `azure.yaml` ani Bicep.
 
 ---
 
-## 🔐 Nejlepší Bezpečnostní Postupy
+## 🔐 Osvědčené bezpečnostní postupy
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,12 +88,12 @@ az login
 
 | Směr | Kapitola |
 |-----------|---------|
-| **Předchozí** | [Kapitola 2: Vývoj AI](../chapter-02-ai-development/README.md) |
+| **Předchozí** | [Kapitola 2: Vývoj s umělou inteligencí](../chapter-02-ai-development/README.md) |
 | **Další** | [Kapitola 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Související Zdroje
+## 📖 Související zdroje
 
 - [Kontroly před nasazením](../chapter-06-pre-deployment/README.md)
 - [Řešení problémů](../chapter-07-troubleshooting/common-issues.md)

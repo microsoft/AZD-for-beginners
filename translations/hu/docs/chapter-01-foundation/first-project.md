@@ -1,54 +1,61 @@
-# Az első projekted – Gyakorlati útmutató
+# Első projekted – gyakorlati útmutató
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlap**: [AZD Kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 1. fejezet – Alapok & Gyors indulás
+**Fejezetnavigáció:**
+- **📚 Tanfolyam kezdőlapja**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 1. fejezet – Alapok és gyors kezdés
 - **⬅️ Előző**: [Telepítés és beállítás](installation.md)
-- **➡️ Következő**: [Vidd be a saját alkalmazásod](bring-your-own-app.md)
-- **🚀 Következő fejezet**: [2. fejezet: AI-első fejlesztés](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Következő**: [Saját alkalmazás használata](bring-your-own-app.md)
+- **🚀 Következő fejezet**: [2. fejezet: AI-központú fejlesztés](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Bevezetés
 
-Üdvözlünk az első Azure Developer CLI projektedben! Telepíteni fogsz egy todo alkalmazást React frontenddel, Node.js API-val és Azure Cosmos DB-vel. A sablon megőrizte a történelmi `todo-nodejs-mongo` nevet; az infrastruktúra jelenleg Cosmos DB-t használ NoSQL-hez, így a letöltött README-t és `infra/`-et tekintsd át, a névből ne következtess az adatbázis API-ra.
+Üdvözlünk az első Azure Developer CLI-projektedben! Egy teendőkezelő alkalmazást fogsz üzembe helyezni React frontenddel, Node.js API-val és Azure Cosmos DB-vel. A sablon megtartja a korábbi nevét `todo-nodejs-mongo`; a jelenlegi infrastruktúrája a Cosmos DB for NoSQL-t használja, ezért nézd meg a letöltött README-fájlt, és `infra/` ne következtess az adatbázis API-jára a névből.
 
-> 2026 novemberében ellenőrizve a `azd 1.37.2` és a nyilvános sablon alapján. Az alábbi példák Bash használatával készültek; JSON kinyeréshez szükséges a `jq` is. Az Azure telepítések költséggel járnak, ezért ez a felülvizsgálat során nem történtek meg.
+> Ellenőrizve a `azd 1.37.2` és a nyilvános sablon alapján 2026 novemberében. Az alábbi példák Bash-t használnak; a JSON-adatok kinyeréséhez szükség van a `jq`segédprogramra is. Az Azure-üzembe helyezések költségekkel járnak; az ellenőrzés során nem hajtottunk végre ilyeneket.
+
+> **Figyelmeztetés archivált sablonra (2026-12-10):** A jelen útmutatóban történetileg használt külső `todo-*` adattárak
+> már archiválva vannak. A függőségeik/futtatókörnyezetének
+> kompatibilitását a tanfolyam jelenlegi mintatesztjei nem ellenőrzik. Karbantartott, első üzembe helyezéshez
+> kövesd a
+> [helyi Flask API-útmutatót](../../examples/container-app/simple-flask-api/README.md).
+> Az alábbi régebbi sablonparancsokat ne tekintsd jelenleg ajánlott megoldásnak.
 
 ## Tanulási célok
 
-Ezt az útmutatót követve:
-- Elsajátítod az azd projekt inicializációs munkafolyamatát sablonokkal
-- Megismered az Azure Developer CLI projekt struktúráját és konfigurációs fájljait
-- Lépésről lépésre végrehajtod egy alkalmazás teljes telepítését Azure-ra, beleértve az infrastruktúra felállítását
+Az útmutató elvégzésével a következőkre leszel képes:
+- Elsajátítod az azd-projekt sablonokkal történő inicializálásának munkafolyamatát
+- Megérted az Azure Developer CLI projektstruktúráját és konfigurációs fájljait
+- Teljes alkalmazás-üzembe helyezést hajtasz végre az Azure-ban, az infrastruktúra kiépítésével együtt
 - Alkalmazásfrissítési és újratelepítési stratégiákat valósítasz meg
-- Több környezet (fejlesztési, staging) kezelését gyakorolod
-- Erőforrás takarítást és költséggazdálkodást alkalmazol
+- Több környezetet kezelsz fejlesztéshez és előkészítéshez
+- Erőforrás-törlési és költségkezelési gyakorlatokat alkalmazol
 
 ## Tanulási eredmények
 
-A végére képes leszel:
-- Azd projekteket sablonból önállóan inicializálni és konfigurálni
-- Az azd projekt struktúráját hatékonyan böngészni és módosítani
-- Teljeskörű alkalmazásokat egy parancssal telepíteni Azure-ra
-- Gyakori telepítési és hitelesítési hibákat diagnosztizálni
-- Több Azure környezetet kezelni különböző telepítési fázisokhoz
-- Folyamatos telepítési munkafolyamatot megvalósítani az alkalmazásfrissítésekhez
+A tananyag elvégzése után képes leszel a következőkre:
+- Önállóan inicializálod és konfigurálod az azd-projekteket sablonokból
+- Hatékonyan navigálsz az azd-projektstruktúrákban, és módosítod azokat
+- Teljes veremű alkalmazásokat helyezel üzembe az Azure-ban egyetlen paranccsal
+- Elhárítod a gyakori üzembehelyezési és hitelesítési problémákat
+- Több Azure-környezetet kezelsz az üzembe helyezés különböző szakaszaihoz
+- Folyamatos üzembehelyezési munkafolyamatokat valósítasz meg az alkalmazásfrissítésekhez
 
-## Kezdés
+## Első lépések
 
-### Előfeltételek ellenőrző lista
-- ✅ Azure Developer CLI telepítve ([Telepítési útmutató](installation.md))
-- ✅ Azd bejelentkezés kész `azd auth login`-gyel
-- ✅ Git telepítve a rendszereden
+### Előfeltételek ellenőrzőlistája
+- ✅ Az Azure Developer CLI telepítve van ([Telepítési útmutató](installation.md))
+- ✅ Az AZD-hitelesítés megtörtént ezzel: `azd auth login`
+- ✅ A Git telepítve van a rendszereden
 - ✅ Node.js 22 LTS (vagy a letöltött sablon által megkövetelt támogatott verzió)
 - ✅ Visual Studio Code (ajánlott)
 
-Mielőtt továbbmennél, futtasd le a beállítás ellenőrzőjét a tárház gyökeréből:
+A folytatás előtt futtasd a beállítás-ellenőrzőt az adattár gyökérkönyvtárából:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Ellenőrizd a beállításodat
+### A beállítás ellenőrzése
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Ellenőrizd az opcionális Azure CLI hitelesítést
+### Az opcionális Azure CLI-hitelesítés ellenőrzése
 
 ```bash
 az account show
 ```
 
-### Ellenőrizd a Node.js verzióját
+### A Node.js-verzió ellenőrzése
 ```bash
 node --version
 ```
 
-## 1. lépés: Válassz és inicializálj egy sablont
+## 1. lépés: Sablon kiválasztása és inicializálása
 
-Kezdjük egy népszerű todo alkalmazás sablonnal React frontenddel és Node.js API backenddel.
+Kezdjük egy népszerű teendőkezelő-alkalmazássablonnal, amely React frontenddel és Node.js API-backenddel rendelkezik.
 
 ```bash
 # Browse available templates
@@ -88,14 +95,14 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Mi történt?
-- Letöltötte a sablon kódját a helyi könyvtárba
-- Létrehozott egy `azure.yaml` fájlt szolgáltatás definíciókkal
-- Felállította az infrastruktúra kódot az `infra/` könyvtárban
-- Környezeti konfigurációt hozott létre
+- A sablonkód letöltődött a helyi könyvtáradba
+- Létrehozott egy `azure.yaml` fájlt, amely tartalmazza a szolgáltatásdefiníciókat
+- Beállította az infrastruktúra kódját az `infra/` könyvtárban
+- Létrehozott egy környezetkonfigurációt
 
-## 2. lépés: Fedezd fel a projekt struktúráját
+## 2. lépés: A projektstruktúra áttekintése
 
-Nézzük meg, mit készített az azd:
+Nézzük meg, mit hozott létre nekünk az azd:
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Látni kell:
+A következőket kell látnod:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,37 +135,37 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Fontos fájlok megértése
+### Fontos fájlok áttekintése
 
-**azure.yaml** – Az azd projekt központi eleme:
+**azure.yaml** – Az azd-projekted központi eleme:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Infrastruktúra definíció:
+**infra/main.bicep** – Infrastruktúra-definíció:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## 3. lépés: Testreszabhatod a projektet (opcionális)
+## 3. lépés: A projekt testreszabása (Nem kötelező)
 
-A telepítés előtt személyre szabhatod az alkalmazást:
+Az üzembe helyezés előtt testreszabhatod az alkalmazást:
 
-### Módosítsd a frontendet
+### A frontend módosítása
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Tegyél egy egyszerű változtatást:
+Végezz el egy egyszerű módosítást:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Állíts be környezeti változókat
+### Környezeti változók beállítása
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Ezek a két egyedi érték csak helyi tárolást demonstrál. A sablon nem használja a `WEBSITE_TITLE` vagy `API_VERSION`-t, így nem változtatja az alkalmazást. A fent explicit forrásmódosítás megváltoztatja a megjelenített címet.
+Ez a két egyéni érték csak a helyi tárolást szemlélteti. Az alapértelmezett sablon nem használja a `WEBSITE_TITLE` vagy a `API_VERSION`értékeket, ezért ezek nem módosítják az alkalmazást. A fenti, forráskódban végzett konkrét módosítás megváltoztatja a megjelenített címet.
 
-## 4. lépés: Telepíts Azure-ra
+## 4. lépés: Üzembe helyezés az Azure-ban
 
-Most jön az izgalmas rész – mindent telepítesz Azure-ra!
+Most jön az izgalmas rész – helyezzünk üzembe mindent az Azure-ban!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Mi történik a telepítés során?
+### Mi történik az üzembe helyezés során?
 
-A munkafolyamat az infrastruktúrát állítja fel, majd becsomagolja és telepíti a kódot. A pontos sorrend a `workflows.up`-en keresztül testreszabható a `azure.yaml`-ben; ennél a sablonnál előbb protvízió, majd telepítés történik. Ne támaszkodj egyetlen univerzális szakaszrendre minden sablonnál.
+A munkafolyamat kiépíti az infrastruktúrát, csomagolja, majd/üzembe helyezi a kódot. A pontos sorrend a következővel szabható testre: `workflows.up` a `azure.yaml`fájlban; ez a sablon először a kiépítést, majd az üzembe helyezést végzi. Ne feltételezd, hogy minden sablon ugyanazt a fázissorrendet használja.
 
-### Várt kimenet
+### Várható kimenet
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## 5. lépés: Teszteld az alkalmazásod
+## 5. lépés: Az alkalmazás tesztelése
 
-### Érj el az alkalmazásodhoz
-Kattints a telepítési kimenetben megadott URL-re, vagy kérd le bármikor:
+### Az alkalmazás megnyitása
+Kattints az üzembehelyezési kimenetben megadott URL-re, vagy kérd le bármikor:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Teszteld a todo alkalmazást
-1. **Adj hozzá egy tennivalót** – kattints az "Add Todo" gombra és írd be a feladatot
-2. **Jelöld késznek** – pipáld ki a befejezett feladatokat
-3. **Töröld a tételeket** – távolítsd el a felesleges feladatokat
+### A teendőkezelő alkalmazás tesztelése
+1. **Teendő hozzáadása** – Kattints a „Teendő hozzáadása” gombra, és írj be egy feladatot
+2. **Megjelölés késznek** – Jelöld be az elkészült feladatokat
+3. **Elemek törlése** – Távolítsd el a már nem szükséges teendőket
 
-### Figyeld az alkalmazásodat
+### Az alkalmazás figyelése
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Ellenőrizd a telepítést
+### ✅ Az üzembe helyezés ellenőrzése
 
-Mielőtt továbblépsz, fuss végig ezen a gyors ellenőrző listán, hogy biztosan minden működik – ne feltételezd, hogy a „telepítés sikeres” egyenlő azzal, hogy az alkalmazás működik:
+Mielőtt továbbmennél, végezd el ezt a gyors ellenőrzőlistát, hogy megbizonyosodj arról, valóban minden működik – ne feltételezd, hogy az „üzembe helyezés sikerült” azt jelenti, hogy „az alkalmazás működik”:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**A telepítés ellenőrzött, ha:**
-- ✅ `azd show` elérhető végpont URL-t mutat
-- ✅ Az URL hibamentesen nyílik meg a böngésződben
-- ✅ A fő funkciók működnek (todo hozzáadása/készre jelölése/törlése)
-- ✅ `azd monitor --logs` mutatja a sikeres lekéréseket hibák nélkül
+**Az üzembe helyezés akkor tekinthető ellenőrzöttnek, ha:**
+- ✅ `azd show` elérhető végpont URL-jét jeleníti meg
+- ✅ Az URL hiba nélkül megnyílik a böngésződben
+- ✅ Az alapvető funkciók működnek (hozzáadás/befejezés/egy teendő törlése)
+- ✅ `azd monitor --logs` hiba nélkül jelzi a beérkező kéréseket
 
-Ha bármelyik ellenőrzés sikertelen, ugorj a [7. fejezet: Hibakeresés](../chapter-07-troubleshooting/README.md) részre.
+Ha valamelyik ellenőrzés sikertelen, ugorj ide: [7. fejezet: Hibaelhárítás](../chapter-07-troubleshooting/README.md).
 
-## 6. lépés: Végezz módosításokat és telepíts újra
+## 6. lépés: Módosítások és újratelepítés
 
-Tegyünk egy változtatást, és nézzük meg, milyen egyszerű a frissítés:
+Végezzünk el egy módosítást, és nézzük meg, milyen egyszerű frissíteni az alkalmazást:
 
-### Módosítsd az API-t
+### Az API módosítása
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Adj hozzá egy egyedi válaszfejlécet:
+Egyéni válaszfejléc hozzáadása:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Telepítsd csak a kódváltozásokat
+### Csak a kódmódosítások üzembe helyezése
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## 7. lépés: Kezeld a több környezetet
+## 7. lépés: Több környezet kezelése
 
-Hozz létre egy staging környezetet a változások teszteléséhez élesítés előtt:
+Hozz létre egy előkészítési környezetet a módosítások élesítés előtti teszteléséhez:
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## 8. lépés: Erőforrások tisztítása
+## 8. lépés: Erőforrások törlése
 
-Ha befejezted a kísérletezést, töröld az erőforrásokat a fennmaradó költségek elkerülése érdekében:
+Ha befejezted a kísérletezést, töröld az erőforrásokat a további költségek elkerülése érdekében:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klasszikus alkalmazás vs. AI-alapú app: ugyanaz a munkafolyamat
+## Hagyományos és AI-alapú alkalmazás: ugyanaz a munkafolyamat
 
-Most egy hagyományos webalkalmazást telepítettél. De mi van, ha egy AI-alapú appot szeretnél telepíteni – például Microsoft Foundry Modellek által támogatott chat alkalmazást?
+Most üzembe helyeztél egy hagyományos webalkalmazást. De mi lenne, ha inkább egy AI-alapú alkalmazást szeretnél üzembe helyezni – például egy Microsoft Foundry-modellekre épülő csevegőalkalmazást?
 
-A jó hír: **a munkafolyamat ugyanaz.**
+A jó hír az, hogy **a munkafolyamat ugyanaz.**
 
-| Lépés | Klasszikus Todo App | AI Chat App |
+| Lépés | Hagyományos teendőkezelő alkalmazás | AI-csevegőalkalmazás |
 |------|-----------------|-------------|
 | Inicializálás (üres könyvtár) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Hitelesítés | `azd auth login` | `azd auth login` |
-| Telepítés | `azd up` | `azd up` |
+| Üzembe helyezés | `azd up` | `azd up` |
 | Figyelés | `azd monitor` | `azd monitor` |
-| Takarítás | `azd down --force --purge` | `azd down --force --purge` |
+| Törlés | `azd down --force --purge` | `azd down --force --purge` |
 
-Az életciklus parancsok azonosak, de az előfeltételek különböznek. Egy AI sablon megkövetelheti a modell elérést, regionális kvótát, adatbefogadást és további konfigurációkat. Olvasd el a README-t telepítés előtt; a `azd up` nem pótolja a hiányzó jogosultságokat vagy kvótát.
+Az életciklus-parancsok azonosak, de az előfeltételek eltérnek. Egy AI-sablonhoz modellhozzáférésre, regionális kvótára, adatbetöltésre és további konfigurációra lehet szükség. Üzembe helyezés előtt olvasd el a README-fájlt; az `azd up` nem tudja pótolni a hiányzó engedélyeket vagy kvótát.
 
-Ez az azd alapelve: **egy munkafolyamat, bármilyen terhelés.** A gyakorolt képességek – inicializálás, telepítés, figyelés, újratelepítés és takarítás – egyformán vonatkoznak AI alkalmazásokra és ügynökökre.
+Ez az azd alapelve: **egy munkafolyamat, bármilyen számítási feladat.** Az ebben az útmutatóban gyakorolt készségek – inicializálás, üzembe helyezés, figyelés, újratelepítés és törlés – ugyanúgy alkalmazhatók AI-alkalmazásokra és ügynökökre is.
 
 ---
 
-## Amit megtanultál
+## A tanultak összefoglalása
 
-Gratulálunk! Sikeresen:
-- ✅ Inicializáltál azd projektet sablonból
-- ✅ Megismerted a projekt szerkezetét és a kulcsfontosságú fájlokat
-- ✅ Teljeskörű alkalmazást telepítettél Azure-ra
-- ✅ Végeztél kódmódosításokat és újratelepítettél
-- ✅ Kezeltél több környezetet
-- ✅ Kitakarítottad az erőforrásokat
+Gratulálunk! Sikeresen elvégezted a következőket:
+- ✅ Inicializáltál egy azd-projektet sablonból
+- ✅ Áttekintetted a projektstruktúrát és a fontos fájlokat
+- ✅ Üzembe helyeztél egy teljes veremű alkalmazást az Azure-ban
+- ✅ Módosítottad a kódot, majd újra üzembe helyezted az alkalmazást
+- ✅ Több környezetet kezeltél
+- ✅ Törölted az erőforrásokat
 
-## 🎯 Készségellenőrző feladatok
+## 🎯 Készségek ellenőrzése – gyakorlatok
 
-### 1. feladat: Telepíts egy másik sablont (15 perc)
-**Cél**: Az azd init és telepítési munkafolyamat elsajátítása
+### 1. gyakorlat: Másik sablon üzembe helyezése (15 perc)
+**Cél**: Az azd init és az üzembehelyezési munkafolyamat magabiztos használatának bemutatása
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Siker kritériumok:**
-- [ ] Az alkalmazás hibamentesen települ
-- [ ] Az alkalmazás URL-je elérhető böngészőben
-- [ ] Az alkalmazás helyesen működik (todo hozzáadása/törlése)
-- [ ] Az összes erőforrás sikeresen törölve
+**Sikerkritériumok:**
+- [ ] Az alkalmazás hiba nélkül üzembe helyeződik
+- [ ] Az alkalmazás URL-je megnyitható a böngészőben
+- [ ] Az alkalmazás megfelelően működik (hozzáadni/teendőket törölni)
+- [ ] Minden erőforrást sikeresen töröltél
 
-### 2. feladat: Testreszabott konfiguráció (20 perc)
-**Cél**: Gyakorolni a helyi környezeti érték tárolását, nem összetévesztve az futásidejű konfigurációval
+### 2. gyakorlat: Konfiguráció testreszabása (20 perc)
+**Cél**: A helyi környezetiérték-tárolás gyakorlása anélkül, hogy összetévesztenéd a futásidejű konfigurációval
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Siker kritériumok:**
-- [ ] Egyedi környezet sikeresen létrehozva
-- [ ] Környezeti változók beállítva és lekérdezhetőek
-- [ ] `azd env get-value APP_TITLE` kiírja a `My Custom Todo App`-t
-- [ ] Meg tudja magyarázni, miért nem változtatják meg ezek az értékek az alap alkalmazást, hacsak a kód/infrastruktúra nem használja őket
+**Sikerkritériumok:**
+- [ ] Az egyéni környezet sikeresen létrejött
+- [ ] A környezeti változók be vannak állítva, és lekérdezhetők
+- [ ] `azd env get-value APP_TITLE` kiírja `My Custom Todo App`
+- [ ] Meg tudod magyarázni, hogy ezek az értékek miért nem módosítják az alapértelmezett alkalmazást, hacsak a kód vagy az/infrastruktúra nem használja őket
 
-### 3. feladat: Több környezetes munkafolyamat (25 perc)
-**Cél**: Környezetkezelés és telepítési stratégiák elsajátítása
+### 3. gyakorlat: Többkörnyezetes munkafolyamat (25 perc)
+**Cél**: A környezetkezelés és az üzembehelyezési stratégiák elsajátítása
 
 ```bash
 # Create dev environment
@@ -440,27 +447,27 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Siker kritériumok:**
-- [ ] Két környezet jött létre különböző konfigurációkkal
-- [ ] Mindkét környezet sikeresen telepítve
-- [ ] Átkapcsolás a környezetek között `azd env select` segítségével lehetséges
-- [ ] A környezeti változók különböznek a környezetek között
-- [ ] Mindkét környezet sikeresen le lett takarítva
+**Sikerkritériumok:**
+- [ ] Két környezetet hoztál létre eltérő konfigurációval
+- [ ] Mindkét környezet sikeresen üzembe helyeződött
+- [ ] A környezetek között a következővel tudsz váltani: `azd env select`
+- [ ] A környezeti változók eltérnek a környezetek között
+- [ ] Mindkét környezetet sikeresen törölted
 
 ## 📊 Haladásod
 
-**Ráfordított idő**: kb. 60-90 perc  
-**Sajátított készségek**:
-- ✅ Sablon alapú projekt inicializáció
-- ✅ Azure erőforrás biztosítás
-- ✅ Alkalmazás telepítési munkafolyamatok
-- ✅ Környezet kezelés
-- ✅ Konfiguráció kezelés
-- ✅ Erőforrás takarítás és költséggazdálkodás
+**Ráfordított idő**: ~60–90 perc  
+**Elsajátított készségek**:
+- ✅ Sablonalapú projektinicializálás
+- ✅ Azure-erőforrások kiépítése
+- ✅ Alkalmazás-üzembehelyezési munkafolyamatok
+- ✅ Környezetkezelés
+- ✅ Konfigurációkezelés
+- ✅ Erőforrások törlése és költségkezelés
 
-**Következő szint**: Készen állsz a [Konfigurációs útmutató](../chapter-03-configuration/configuration.md) tanulmányozására az előrehaladott konfigurációs mintákért!
+**Következő szint**: Készen állsz a következőre: [Konfigurációs útmutató](../chapter-03-configuration/configuration.md) a haladó konfigurációs minták megismeréséhez!
 
-## Gyakori problémák elhárítása
+## Gyakori problémák hibaelhárítása
 
 ### Hitelesítési hibák
 ```bash
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Telepítési hibák
+### Üzembehelyezési hibák
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,13 +490,13 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Erőforrás névütközések
+### Erőforrásnév-ütközések
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Port/hálózati problémák
+### Port- és/hálózati problémák
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,20 +505,20 @@ netstat -an | grep :3100
 
 ## Következő lépések
 
-Miután befejezted az első projektet, fedezd fel ezeket a haladó témaköröket:
+Most, hogy befejezted az első projektedet, ismerkedj meg ezekkel a haladó témakörökkel:
 
-### 1. Infrastruktúra személyre szabása
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [Adatbázis infrastruktúra hozzáadása](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. Az infrastruktúra testreszabása
+- [Infrastruktúra kódként](../chapter-04-infrastructure/provisioning.md)
+- [Adatbázis-infrastruktúra hozzáadása](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. CI/CD beállítása
-- [Telepítési útmutató](../chapter-04-infrastructure/deployment-guide.md) – Komplett CI/CD munkafolyamatok
-- [Azure Developer CLI dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Pipeline konfiguráció
+### 2. CI/CD/beállítása
+- [Üzembehelyezési útmutató](../chapter-04-infrastructure/deployment-guide.md) – Teljes CI/CD/munkafolyamatok
+- [Az Azure Developer CLI dokumentációja](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Folyamatkonfiguráció
 
-### 3. Éles üzem legjobb gyakorlatai
-- [Telepítési útmutató](../chapter-04-infrastructure/deployment-guide.md) – Biztonság, teljesítmény és monitorozás
+### 3. Éles környezetre vonatkozó bevált gyakorlatok
+- [Üzembehelyezési útmutató](../chapter-04-infrastructure/deployment-guide.md) – Biztonság, teljesítmény és figyelés
 
-### 4. Több sablon felfedezése
+### 4. További sablonok felfedezése
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -528,32 +535,32 @@ azd init --template todo-python-mongo .
 ## További források
 
 ### Tananyagok
-- [Azure Developer CLI dokumentáció](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Építészeti Központ](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Az Azure Developer CLI dokumentációja](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Közösség és támogatás
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Azure Developer CLI a GitHubon](https://github.com/Azure/azure-dev)
+- [Azure fejlesztői közösség](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Sablonok & Példák
-- [Hivatalos sablongyűjtemény](https://azure.github.io/awesome-azd/)
-- [Közösségi sablon hozzájárulások](https://github.com/Azure/awesome-azd)
-- [Todo sablon forrása](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Sablonok és példák
+- [Hivatalos sablongaléria](https://azure.github.io/awesome-azd/)
+- [Közösségi sablonhozzájárulások](https://github.com/Azure/awesome-azd)
+- [A teendőkezelő-sablon forráskódja](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Gratulálunk első azd projekted befejezéséhez!** Most már magabiztosan építhetsz és telepíthetsz nagyszerű alkalmazásokat Azure-on.
+**Gratulálunk az első azd-projekted befejezéséhez!** Most már magabiztosan készíthetsz és helyezhetsz üzembe lenyűgöző alkalmazásokat az Azure-ban.
 
 ---
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlap**: [AZD Kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 1. fejezet – Alapok & Gyors indulás
+**Fejezetnavigáció:**
+- **📚 Tanfolyam kezdőlapja**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 1. fejezet – Alapok és gyors kezdés
 - **⬅️ Előző**: [Telepítés és beállítás](installation.md)
-- **➡️ Következő**: [Vidd be a saját alkalmazásod](bring-your-own-app.md)
-- **🚀 Következő fejezet**: [2. fejezet: AI-első fejlesztés](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Következő**: [Saját alkalmazás használata](bring-your-own-app.md)
+- **🚀 Következő fejezet**: [2. fejezet: AI-központú fejlesztés](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

@@ -1,22 +1,25 @@
-# 7. fejezet: Hibakeresés és hibaelhárítás
+# 7. fejezet: Hibaelhárítás és hibakeresés
 
-**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱️ Időtartam**: 1-1,5 óra | **⭐ Bonyolultság**: Középhaladó
+**📚 Kurzus**: [AZD kezdőknek](../../README.md) | **⏱Időtartam**: 1–1,5 óra | **⭐ Nehézség**: Középhaladó
 
 ---
 
 ## Áttekintés
 
-Ez a fejezet segít diagnosztizálni és megoldani a gyakori problémákat az Azure Developer CLI használata közben. A telepítési hibáktól az AI-specifikus problémákig.
+Ez a fejezet segítséget nyújt az Azure Developer CLI használata során felmerülő gyakori problémák diagnosztizálásához és megoldásához. A telepítési hibáktól az AI-specifikus problémákig.
 
-> A parancsok útmutatása a kiadott `azd 1.37.2` referencia alapján készült. Felhőbe történő telepítések nem kerültek végrehajtásra. A parancsok használata előtt cseréld ki a példa erőforrásneveket és azonosítókat.
+> **Az ellenőrzés hatóköre:** A fejezet parancsaira vonatkozó útmutatást a(z) `azd 1.37.2`
+> alapján novemberben felülvizsgáltuk. A különálló [decemberi mintavizsgálat](../../examples/VALIDATION.md)
+> a(z) `azd 1.40.2` használatával rögzíti a tényleges szolgáltatáshibákat és korlátokat.
+> Cserélje le a példában szereplő erőforrásneveket és azonosítókat; soha ne tegyen közzé nyers, privát diagnosztikai adatokat.
 
 ## Tanulási célok
 
-Ennek a fejezetnek a befejezése után képes leszel:
-- Diagnosztizálni a gyakori AZD telepítési hibákat
-- Hibakeresni az autentikációs és engedélyezési problémákat
-- Megoldani az AI szolgáltatás kapcsolódási problémáit
-- Az Azure Portal és CLI használata hibakereséshez
+A fejezet elvégzése után képes leszel a következőkre:
+- A gyakori AZD-telepítési hibák diagnosztizálása
+- Hitelesítési és jogosultsági problémák hibakeresése
+- Az AI-szolgáltatások kapcsolódási problémáinak megoldása
+- Az Azure Portal és a CLI használata hibaelhárításhoz
 
 ---
 
@@ -24,15 +27,15 @@ Ennek a fejezetnek a befejezése után képes leszel:
 
 | # | Lecke | Leírás | Idő |
 |---|--------|-------------|------|
-| 1 | [Gyakori problémák](common-issues.md) | Gyakran előforduló gondok | 30 perc |
-| 2 | [Hibakeresési útmutató](debugging.md) | Lépésenkénti hibakeresési stratégiák | 45 perc |
-| 3 | [AI hibaelhárítás](ai-troubleshooting.md) | AI-specifikus problémák | 30 perc |
+| 1 | [Gyakori problémák](common-issues.md) | Gyakran előforduló problémák | 30 perc |
+| 2 | [Hibakeresési útmutató](debugging.md) | Lépésről lépésre követhető hibakeresési stratégiák | 45 perc |
+| 3 | [AI-hibaelhárítás](ai-troubleshooting.md) | AI-specifikus problémák | 30 perc |
 
 ---
 
-## 🚨 Gyors javítások
+## 🚨 Gyors megoldások
 
-### Autentikációs problémák
+### Hitelesítési problémák
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Telepítési hibák
+### Létrehozási hibák
 ```bash
 azd show
 azd monitor --logs
@@ -51,7 +54,7 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Erőforrás-ütközések
-Először vizsgáld meg a meglévő erőforrást és a telepítési hibákat. Ne törölj megosztott vagy éles környezetet egy névütközés megoldása érdekében. Egy **új, eldobható környezethez** használj egyedi nevet:
+Először vizsgálja meg a meglévő erőforrást és a telepítési hibákat. Elnevezési ütközés megoldásához ne töröljön megosztott vagy éles környezetet. Egy **új, eldobható környezethez**, használjon egyedi nevet:
 
 ```bash
 azd env new different-name
@@ -65,20 +68,20 @@ az vm list-usage --location eastus --output table
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Az `AZURE_LOCATION` módosítása nem mozgatja a meglévő erőforrásokat, és újratelepítéskor helyszínütközéseket okozhat.
+A(z) `AZURE_LOCATION` módosítása nem helyezi át a meglévő erőforrásokat, és újratelepítéskor helyütközéseket okozhat.
 
 ---
 
-## 📋 Hibakód referencia
+## 📋 Hibakódok referenciája
 
-| Hiba | Oka | Megoldás |
+| Hiba | Ok | Megoldás |
 |-------|-------|----------|
 | `AuthenticationError` | Nincs bejelentkezve | `azd auth login` |
-| `ResourceNotFound` | Hiányzó erőforrás | Ellenőrizd az erőforrásneveket |
-| `QuotaExceeded` | Előfizetési korlátok | Kérj kvótaemelést |
-| `InvalidTemplate` | Bicep szintaxis hiba | `az bicep build` |
-| `Conflict` | Erőforrás már létezik | Használj új nevet vagy töröld |
-| `Forbidden` | Nem elegendő jogosultság | Ellenőrizd az RBAC szerepköröket |
+| `ResourceNotFound` | Hiányzó erőforrás | Ellenőrizze az erőforrásneveket |
+| `QuotaExceeded` | Előfizetési korlátok | Kérjen kvótaemelést |
+| `InvalidTemplate` | Bicep-szintaktikai hiba | `az bicep build` |
+| `Conflict` | Az erőforrás már létezik | Használjon új nevet, vagy törölje |
+| `Forbidden` | Nem elegendő jogosultság | Ellenőrizze az RBAC-szerepköröket |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-A kemény visszaállítás törli az adatokat és megváltoztathatja a végpontokat. Először készíts biztonsági mentést és ellenőrizd az interaktív törlési megerősítéseket. Az `--force --purge` csak eldobható környezeteknél alkalmas, amikor visszafordíthatatlan törlés a cél.
+A teljes visszaállítás törli az adatokat, és módosíthatja a végpontokat. Előtte készítsen biztonsági másolatot, és tekintse át az interaktív törlési felszólításokat. `--force --purge` csak eldobható környezetek esetén megfelelő, ha visszafordíthatatlan törlés a cél.
 
 ---
 
@@ -101,16 +104,16 @@ A kemény visszaállítás törli az adatokat és megváltoztathatja a végponto
 
 | Irány | Fejezet |
 |-----------|---------|
-| **Előző** | [6. fejezet: Előtelepítés](../chapter-06-pre-deployment/README.md) |
+| **Előző** | [6. fejezet: Telepítés előtti ellenőrzések](../chapter-06-pre-deployment/README.md) |
 | **Következő** | [8. fejezet: Éles környezet](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Kapcsolódó források
 
-- [Előtelepítési ellenőrzések](../chapter-06-pre-deployment/preflight-checks.md)
+- [Telepítés előtti ellenőrzések](../chapter-06-pre-deployment/preflight-checks.md)
 - [Konfigurációs útmutató](../chapter-03-configuration/configuration.md)
-- [AZD GitHub problémák](https://github.com/Azure/azure-dev/issues)
+- [AZD GitHub-problémák](https://github.com/Azure/azure-dev/issues)
 
 ---
 

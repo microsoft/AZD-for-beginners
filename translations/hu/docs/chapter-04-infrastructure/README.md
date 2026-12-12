@@ -1,22 +1,24 @@
-# 4. fejezet: Infrastruktúra kódként és telepítés
+# 4. fejezet: Infrastruktúra kódként és üzembe helyezés
 
-**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱️ Időtartam**: 2-3 óra olvasás; extra idő a telepítési gyakorlatokhoz | **⭐ Nehézségi szint**: Középhaladó
+**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱Időtartam**: 2–3 óra olvasás; az üzembe helyezési gyakorlatokra szánj több időt | **⭐ Nehézség**: Középhaladó
 
 ---
 
 ## Áttekintés
 
-Ez a fejezet az Infrastruktúra kódként (IaC) mintákat tárgyalja Bicep sablonokkal, erőforrások előkészítésével és telepítési stratégiákkal az Azure Developer CLI használatával.
+Ez a fejezet az infrastruktúra kódként ((IaC)) megvalósításának mintáit tárgyalja Bicep-sablonokkal, az erőforrások kiépítésével és az Azure Developer CLI használatával megvalósított üzembe helyezési stratégiákkal.
 
-> Parancs- és konfiguráció-áttekintési cél: `azd 1.37.2` (2026 november). Élő Azure erőforrás-előkészítés áttekintéskor nem történt.
+> **Az ellenőrzés hatóköre:** A fejezet parancsait összevetettük a `azd 1.37.2` novemberben.
+> A különálló [decemberi mintavalidálás](../../examples/VALIDATION.md) a következőt használja:
+> `azd 1.40.2` és kiválasztott, éles Azure-ellenőrzéseket tartalmaz, nem minden lecke töredékét.
 
 ## Tanulási célok
 
-Ennek a fejezetnek a végére:
-- Megérted a Bicep sablon szerkezetét és szintaxisát
-- Azure erőforrásokat készítesz elő `azd provision` segítségével
-- Alkalmazásokat telepítesz `azd deploy` használatával
-- Megvalósítasz kék-zöld és gördülő telepítési stratégiákat
+A fejezet elvégzésével a következőkre leszel képes:
+- Megérteni a Bicep-sablonok felépítését és szintaxisát
+- Azure-erőforrásokat kiépíteni a következővel: `azd provision`
+- Alkalmazásokat üzembe helyezni a következővel: `azd deploy`
+- Kék-zöld és gördülő üzembe helyezési stratégiákat megvalósítani
 
 ---
 
@@ -24,20 +26,21 @@ Ennek a fejezetnek a végére:
 
 | # | Lecke | Leírás | Idő |
 |---|--------|-------------|------|
-| 1 | [Erőforrások előkészítése](provisioning.md) | Azure erőforráskezelés az AZD-vel | 45 perc |
-| 2 | [Telepítési útmutató](deployment-guide.md) | Alkalmazástelepítési stratégiák | 45 perc |
-| 3 | [Saját sablon készítése](custom-templates.md) | Újrahasználható azd sablonok készítése és közzététele | 30 perc |
+| 1 | [Erőforrások kiépítése](provisioning.md) | Azure-erőforrások kezelése AZD-vel | 45 perc |
+| 2 | [Üzembe helyezési útmutató](deployment-guide.md) | Alkalmazás-üzembehelyezési stratégiák | 45 perc |
+| 3 | [Saját sablon készítése](custom-templates.md) | Újrafelhasználható azd-sablonok létrehozása és közzététele | 30 perc |
 
 ---
 
 ## 🚀 Gyors kezdés
 
+A tár gyökérkönyvtárából használd a karbantartott Flask-mintát futó Dockerrel.
+Először készíts előnézetet, majd csak az általad kiválasztott tanulási környezetben építsd ki az erőforrásokat és telepítsd az alkalmazást.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Másik lehetőségként, `azd up` egyesíti az erőforrások kiépítését és az üzembe helyezést; ne futtasd
+további kötelező lépésként. Az ellenőrzés után tekintsd át `azd down` és erősítsd meg
+a kiválasztott környezet erőforrásainak eltávolítását.
 
 ---
 
-## 📁 AZD projekt szerkezete
+## 📁 AZD-projekt felépítése
 
 ```
 my-project/
@@ -71,15 +79,15 @@ my-project/
 
 ---
 
-## 🔧 Fontos parancsok
+## 🔧 Alapvető parancsok
 
 | Parancs | Leírás |
 |---------|-------------|
 | `azd init` | Projekt inicializálása |
-| `azd provision` | Azure erőforrások létrehozása |
-| `azd deploy` | Alkalmazáskód telepítése |
-| `azd up` | előkészítés + telepítés |
-| `azd down` | Összes erőforrás törlése |
+| `azd provision` | Azure-erőforrások létrehozása |
+| `azd deploy` | Alkalmazáskód üzembe helyezése |
+| `azd up` | kiépítés + üzembe helyezés |
+| `azd down` | A kiválasztott környezet által kezelt erőforrások áttekintése és törlése |
 
 ---
 
@@ -94,9 +102,9 @@ my-project/
 
 ## 📖 Kapcsolódó források
 
-- [Előkészítés előtti ellenőrzések](../chapter-06-pre-deployment/README.md)
-- [Konténeralkalmazás példák](../../examples/container-app/README.md)
-- [Adatbázis alkalmazás példa](../../examples/database-app/README.md)
+- [Üzembe helyezés előtti ellenőrzések](../chapter-06-pre-deployment/README.md)
+- [Container App-példák](../../examples/container-app/README.md)
+- [Adatbázis-alkalmazás példa](../../examples/database-app/README.md)
 
 ---
 

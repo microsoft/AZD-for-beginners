@@ -1,78 +1,100 @@
-# Változásnapló - AZD Kezdőknek
+# Változásnapló – AZD kezdőknek
 
 ## Bevezetés
 
-Ez a változásnapló dokumentálja az AZD Kezdőknek tároló összes lényeges változását, frissítését és fejlesztését. A szemantikus verziózási elveket követjük, és ezt a naplót vezetjük, hogy segítsük a felhasználókat megérteni, mi változott a verziók között.
+Ez a változásnapló az AZD kezdőknek adattár összes jelentős változását, frissítését és fejlesztését dokumentálja. A szemantikus verziószámozás elveit követjük, és azért vezetjük ezt a naplót, hogy segítsünk megérteni, mi változott az egyes verziók között.
 
 ## Tanulási célok
 
-A változásnapló átnézése után Ön:
-- Tájékozódik az új funkciókról és tartalmi bővítésekről
-- Megérti a meglévő dokumentáció javításait
-- Követi a hibajavításokat és korrekciókat a pontosság érdekében
-- Nyomon követi a tananyagtartalmak fejlődését időben
+A változásnapló áttekintésével Ön:
+- tájékozódik az új funkciókról és tartalmi kiegészítésekről
+- megismeri a meglévő dokumentáció fejlesztéseit
+- nyomon követi a hibajavításokat és korrekciókat, hogy az információk pontosak legyenek
+- figyelemmel kíséri a tananyag fejlődését
 
-## Tanulmányi eredmények
+## Tanulási eredmények
 
-A változásnapló bejegyzéseinek áttekintése után képes lesz:
-- Azonosítani az új tartalmakat és tanulási forrásokat
-- Megérteni, mely részek lettek frissítve vagy fejlesztve
-- Megtervezni tanulási útját a legfrissebb anyagok alapján
-- Visszajelzést és javaslatokat adni a jövőbeli fejlesztésekhez
+A változásnapló bejegyzéseinek áttekintése után Ön képes lesz:
+- azonosítani az új tananyagokat és a tanuláshoz elérhető forrásokat
+- megérteni, mely szakaszokat frissítették vagy fejlesztették
+- a legfrissebb anyagok alapján megtervezni a tanulási útvonalát
+- visszajelzést és javaslatokat adni a jövőbeli fejlesztésekhez
 
-## Verziótörténet
+## Verzióelőzmények
+
+### [Unreleased] - 2026-12-10
+
+#### Mintaprojekt korszerűsítése és ellenőrzése
+- Rögzített azd-verzió: **1.40.2**, az aktuális helyi alkalmazásfüggőségek, valamint az aktuális alapkiadás és a Foundry-csomag minimális verziója közötti különbség.
+- Korszerűsítettük a négy helyi alkalmazást, és ellenőriztük dokumentált, Azure-ra épülő működésüket: Flask CRUD, átjáró/termékkérések és korrelált telemetria, SQL-adattárolás a megfelelő felügyelt identitással, valamint jelszó nélküli csevegés beszélgetési előzményekkel.
+- Javítottuk a kiskereskedelmi modell/verzióját,/az SKU alapértelmezett értékeit, és hozzáadtunk egy szintetikus, Entra-alapú következtetési ellenőrzőt a teljes válaszra, a pontos válaszra, a beágyazások alakjára, az átirányításokra és a privát hibákra vonatkozó biztosítékokkal. A dokumentációs CI-ban tizenegy kiskereskedelmi regressziós teszt fut Azure-hitelesítő adatok nélkül.
+- Elkészítettük a Bookworm dev container teljes szolgáltatásokat tartalmazó lemezképét, és kijavítottuk a Docker-szolgáltatásokkal, az opcionális Node-csomagok telepítésével és az Azure CLI csomagolásával kapcsolatos problémákat.
+- Rögzítettük tíz külső adattár verzióját, és dokumentáltuk mind a 20 összetevő ellenőrzésének eredményét: négy lemezkép, két C# API-fordítás és öt Java-modul összeállítási/tesztellenőrzés készült el; kilenc egység ellenőrzése továbbra is blokkolt.
+
+#### Dokumentáció és tanulási útvonal
+- Hivatkozást adtunk a [minták ellenőrzési jelentésére](examples/VALIDATION.md) a kurzus és a fejezetek belépési pontjairól, a korábbi fejezetellenőrzéseket elkülönítve az újonnan végrehajtott mintaellenőrzésektől.
+- Frissítettük a [tanulási útmutatót](resources/study-guide.md) és a kezdőknek szóló gyorsútmutatókat, hogy archivált teendőlista-sablonok helyett a karbantartott Flask-mintát használják.
+- Megkülönböztettük a helyileg futtatható alkalmazásokat, a kiskereskedelmi helyőrzőket, a külső forrásból történő összeállításokat, a modellkövetkeztetést és az éles környezetre való felkészítéssel kapcsolatos munkát.
+- Dokumentáltunk öt különálló külső telepítési tervet, kizárólag szintetikus bemeneteket, jelszó nélküli hitelesítést és egyértelmű felelősségi köröket a takarításért.
+
+#### Korlátozások és adatvédelem
+- A teljes, több régióra kiterjedő kiskereskedelmi erőforrás-kiépítést a szolgáltatási kapacitás és egy szolgáltatásoldali kiépítési korlátozás akadályozza. A sikeres készlet/beágyazási következtetés nem igazolja a teljes kiskereskedelmi alkalmazás működőképességét.
+- Az alapértelmezett dev container létrehozás utáni lépései során nyilvános PyPI TLS-hibák léptek fel; a tanúsítványt ellenőrző, kifejezetten megadott tükörútvonal sikeres volt. A jogosultsággal futó Docker-in-Docker-környezetet és az interaktív Codespaces-indítást nem teszteltük.
+- A külső összeállítás-ellenőrzések tiszta, nyilvános forráskódot használtak; az alternatív, nyilvános csomagátviteli módokat kifejezetten feltüntettük. Nem használtunk külső felhőtelepítést, privát adatokat, eltárolt API-kulcsokat vagy jelszavakat.
+- A nyilvános jelentésekből kimaradnak a privát fiókok/erőforrás-azonosítói, végpontértékei, környezeti változóinak kiíratásai, tokenjei, modellkimenetei és vektorai. Az archivált hivatkozások és a változásnapló régebbi bejegyzései történeti információk, nem aktuális telepítési javaslatok.
+- A külön jóváhagyott kiskereskedelmi erőforrások törlése befejeződött, és kifejezetten ellenőriztük az erőforráscsoport hiányát. A dedikált csevegési Foundry-csoport megmaradt; az eredeti ideiglenes csoportok és a nem használt tartalékcsoport hiányoznak. A törlést nem kezdeményeztük újra, és nem töröltünk nem kapcsolódó erőforrásokat, illetve nem hajtottunk végre helyreállíthatatlan törlést.
 
 ### [v3.25.0] - 2026-11-09
 
-#### A Microsoft Foundry kiterjesztés 1.0 most már általánosan elérhető
+#### A Microsoft Foundry-bővítmény 1.0 általánosan elérhetővé vált
 
-A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint azt a [2026. november 5-én](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/) bejelentettük. A tanfolyam most már a kiadott GA munkafolyamatot tanítja, nem egy közelgő verziót. Kezdje az AZD **1.37.0 vagy újabb** verzióval és `azd ext install microsoft.foundry`.
+Az `microsoft.foundry` 1.0-s csomag **elérhetővé vált, és általánosan használható**, a [2026. november 5-i bejelentés szerint](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). A kurzus mostantól a kiadott GA-munkafolyamatot tanítja, nem egy közelgő kiadást. Kezdje az AZD **1.37.0-s vagy újabb verziójával** és `azd ext install microsoft.foundry`.
 
-#### Ebben a tanfolyamfrissítésben elérhető
-- Az angol útmutatás alapértelmezett telepítési útként a GA csomagot használja, és elmagyarázza a hét független verziózott alapkiterjesztést.
-- Egy [hostolt ügynök bemutató](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) lefedi az upstream Python Agent Framework Responses API mintát, jelenlegi uv-t, Python 3.13+-t, új/meglévő projekt kiválasztását, modell újrahasználatot és a `azure.yaml` áttekintését.
-- A helyi-felhős munkafolyamat lefedi az Agent Inspector tesztelést, az Azure-alapú modellhívási költségeket, távoli kódfordításokat, telepített meghívásokat, felhő nyomkövetést, telepítés előnézetet, naplókat és diagnosztikát.
-- Külön értékelési útmutatás tartalmazza az adatkészletek/értékelőskálák generálását és áttekintését, nevezzük el az értékelést, eszközök regisztrálását és az eredmények megtekintését. A régebbi értékelési/optimalizálási utasítások a migrációs előzmények között maradnak, nem a jelenlegi kiadási alap.
-- A Foundry CI/CD útmutatás tartalmazza a runner kiterjesztések telepítését, hitelesített telepítést, értékelési eszközöket/hozzáférést és egy explicit minőségi kaput.
-- A takarítási útmutatás megkülönbözteti az újonnan létrehozott és újrahasznált Foundry projekteket. A workshop a különálló GA gyakorlat linkjeit tartalmazza, anélkül, hogy lecserélné annak mintára szabott tesztjeit.
-- A tanfolyam navigációja, tanulási céljai, beállítási előfeltételek, gyorssegédlet, GYIK és tanulmányi útmutató tükrözi a GA munkafolyamatot. A generált fordításokat nem szerkesztik kézzel.
+#### A kurzusfrissítés tartalma
+- Az angol nyelvű útmutató az általánosan elérhető csomagot használja alapértelmezett telepítési módként, és ismerteti a hét, egymástól függetlenül verziózott alapbővítményt.
+- Egy [hostolt ügynököket bemutató útmutató](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) az upstream Python Agent Framework Responses API-mintát, az aktuális uv-verziót, a Python 3.13-as vagy újabb verzióját, az új/vagy meglévő projekt kiválasztását, a modellek újrafelhasználását és a felülvizsgálatot mutatja be. `azure.yaml`.
+- A helyitől a felhőig tartó munkafolyamat az Agent Inspectorral végzett tesztelést, az Azure-alapú modellhívások költségeit, a távoli kódösszeállításokat, a telepített alkalmazás meghívását, a felhőbeli nyomkövetést, a telepítés előnézetét, a naplókat és a diagnosztikát ismerteti.
+- A különálló értékelési útmutató bemutatja az adatkészletek létrehozását és áttekintését,/az értékelési szempontok beállítását, egy névvel ellátott értékelés konfigurálását, az eszközök regisztrálását és az eredmények vizsgálatát. A korábbi értékelési/optimalizálási útmutatások migrációs előzménynek számítanak, nem pedig az aktuális kiadás alapjának.
+- A Foundry CI/CD útmutatója kitér a futtatókörnyezeti bővítmények telepítésére, a hitelesített üzembe helyezésre, az értékelési eszközök/elérésére és egy kifejezett minőségi ellenőrzési kapura.
+- A takarítási útmutató megkülönbözteti az újonnan létrehozott és az újrafelhasznált Foundry-projekteket. A workshop külön hivatkozik a GA-gyakorlatra anélkül, hogy felváltaná a mintára jellemző teszteket.
+- A kurzus navigációja, tanulási céljai, előfeltételei, összefoglalója, GYIK-je és tanulási útmutatója tükrözi a GA-munkafolyamatot. A létrehozott fordításokat nem szerkesztjük kézzel.
 
-#### Áttekintés terjedelme
-- A GA bejelentés, a hivatkozott Microsoft Learn útmutatás és az upstream mintakonfiguráció alapján. Nem történt élő Azure szolgáltatás létrehozás, telepítés, modell meghívás vagy értékelés.
-- A csomag GA nem jelenti minden opcionális funkció, független kiterjesztés vagy SDK GA státuszát, és nem tanúsítja a példákat éles használatra.
+#### Az áttekintés hatóköre
+- A GA-bejelentés, a hivatkozott Microsoft Learn-útmutatás és az upstream mintakonfiguráció alapján. Nem történt élő Azure-erőforrás-kiépítés, telepítés, modellhívás vagy értékelés.
+- A csomag GA-státusza nem jelenti azt, hogy minden opcionális funkció, független bővítmény vagy SDK is GA-státuszú, és azt sem igazolja, hogy a példák éles környezetre alkalmasak.
 
 ### [v3.24.0]- 2026-11-04
 
 #### Javítva
-- JAVÍTOTTUK az angol tanfolyam navigációt, az áthelyezett oldalak elérési útjait, hiányzó horgonyokat, valamint elavult külső hivatkozásokat, beleértve a 2. fejezet linkjét a termelési AI útmutatóhoz.
-- ÁTNÉZÉSRE KERÜLT a jelenlegi útmutatás az AZD 1.37.2, az ügynökök 1.0.0-beta.23 és az értékelések 1.0.0-beta.2 kiadásokkal szemben. Dokumentáltuk a külön `azd ai eval` munkafolyamatot és az optimalizálási konfiguráció migrációját.
-- Helyesbítettük a nem támogatott CLI kapcsolókat, hitelesítési határokat, szöveg alapú környezet-/titoktárolási útmutatást, infrastruktúra frissítéseket, modell konfigurációt és destruktív helyreállítási példákat.
-- Frissítettük a workshopot a jelenlegi AI Ügynök minta alapján, beleértve valós horgonyokat, konfigurációs bemeneteket, értékelési teszteket, red-teaming belépési pontokat és megfigyelhetőséget.
-- Kijavítottuk a példafeladat megvalósítási állításait és javítottuk az alkalmazás/infrastruktúra/konfiguráció kapcsolódó problémáit. A kereskedelmi architektúra anyag kifejezetten elkülönül a teljes működő alkalmazástól.
-- Visszaállítottuk a CodeQL nyelvi mátrixot, a dev containerhez a Node.js 24-es támogatást választottuk ki, és a beállító validátorok most hibás verzióparancsokat jeleznek.
+- Javítottuk az angol kurzusnavigációt, az áthelyezett oldalak útvonalait, a hiányzó horgonyokat és az elavult külső hivatkozásokat, köztük a 2. fejezet éles környezetű AI-útmutatóra mutató hivatkozását.
+- A jelenlegi útmutatást összevetettük a közzétett AZD 1.37.2, agents 1.0.0-beta.23 és evaluations 1.0.0-beta.2 verziókkal. Dokumentáltuk a különálló `azd ai eval` munkafolyamatot és az optimalizálási konfiguráció migrációját.
+- Javítottuk a nem támogatott CLI-jelzőket, a hitelesítési határokat, a titkos környezeti változókra vonatkozó/egyszerű szöveges útmutatást, az infrastruktúra-frissítéseket, a modellkonfigurációt és a romboló hatású helyreállítási példákat.
+- A workshopot frissítettük az aktuális AI Agents-minta alapján; ez magában foglalja a tényleges hookokat, a konfigurációs bemeneteket, az értékelési teszteket, a red teaming belépési pontjait és a megfigyelhetőséget.
+- Javítottuk a példák megvalósítására vonatkozó állításokat, és kijavítottuk a kapcsolódó alkalmazás-/infrastruktúra-/konfigurációs problémákat. A kiskereskedelmi architektúrát bemutató anyag egyértelműen megkülönbözteti az architektúrát a teljesen működő alkalmazástól.
+- Visszaállítottuk a CodeQL nyelvi mátrixát, a dev containerhez a támogatott Node.js 24-et választottuk, a telepítés-ellenőrzők pedig mostantól jelzik a sikertelen verzióparancsokat.
 
-#### Hozzáadva
-- Egy csak angol offline link/horgonyellenőrző, regressziós tesztek és egy dokumentációs munkafolyamat, ami szigorú módban is építi a workshopot. A generált fordítások és a lefordított képek kizártak.
+#### Hozzáadtunk egy
+- angol nyelvű, offline hivatkozás-/horgony-ellenőrzőt, regressziós teszteket és egy dokumentációs munkafolyamatot, amely szigorú módban a workshopot is összeállítja. A létrehozott fordítások és a lefordított képek nem tartoznak ide.
 
-#### Érvényességi kör
-- A forrás, szintaxis, konfiguráció, helyi viselkedés és hálózati kapcsolat ellenőrzések nem biztosítanak élő Azure telepíthetőséget, kvótát, RBAC-ot, régió alapú modell elérhetőséget, számlázást, biztonsági megfelelést vagy éles üzemképességet.
-- Az alábbi régebbi bejegyzések történeti feljegyzések, nem a jelenlegi parancs- vagy kiadási utasítások.
+#### Az ellenőrzés hatóköre
+- A forráskód, a szintaxis, a konfiguráció, a helyi működés és a hálózati hivatkozások ellenőrzése nem igazolja az élő Azure-telepíthetőséget, a kvótákat, az RBAC-beállításokat, a regionális modell-elérhetőséget, a számlázást, a biztonsági megfelelőséget vagy az éles környezetre való felkészültséget.
+- Az alábbi régebbi bejegyzések történeti feljegyzések, nem aktuális parancs- vagy kiadási útmutatások.
 
 ### [v3.23.0] - 2026-07-13
 
-#### AZD 1.27.1 frissítés: Verzió naprakészségi frissítés
-**Ez a verzió újraellenőrzi a tanfolyamot az `azd` `1.27.1` (2026 július, legfrissebb stabil kiadás) és a jelenlegi előzetes AI ügynök kiterjesztés `azure.ai.agents` `1.0.0-beta.5` alapján, minden "validált" zászlót frissítve az 1.26.0, 1.27.0 és 1.27.1 kiadások után.**
+#### AZD 1.27.1 frissítés: verziók aktualizálása
+**Ez a verzió ismét ellenőrzi a kurzust a `azd` `1.27.1` (2026. júliusi legfrissebb stabil kiadással) és az aktuális előzetes AI-ügynökbővítménnyel `azure.ai.agents` `1.0.0-beta.5`összhangban, és az 1.26.0, 1.27.0 és 1.27.1 kiadás után minden „ellenőrizve a következővel” jelölést frissít.**
 
-#### Módosítva
-- **✅ Érvényességi alapértelmezett frissítve** `azd 1.25.6`-ről (2026 június) `azd 1.27.1`-re (2026 július), az összes fő README, a fejezetek README-jei, az 1. fejezet dev-container leckéje (beleértve a rögzített verzió példákat), a 4. fejezet egyedi sablonok leckéje, az 5. fejezet multi-ügynök leckéje és a workshop dokumentációja területén
-- **🤖 A 2. fejezet alapfrissítése** `azd 1.23.12`-ról (2026 március) `azd 1.27.1`-re `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` és `microsoft-foundry-integration.md` kapcsán; az érvényességi megjegyzések dátuma frissült 2026-07-13-ra
-- **🧩 AI ügynök kiterjesztés verzió emelkedése** `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview`-ról a jelenlegi `1.0.0-beta.5` kiadásra a 2. fejezet README-jében és `agents.md`
-- **🧪 Workshop érvényességi példa** (`azd version` kimenet) frissítve `1.27.1`-re
+#### Módosítások
+- **✅ Frissítettük az ellenőrzés alapját:** a `azd 1.25.6` (2026. júniusi állapotról) erre: `azd 1.27.1` (2026. júliusi állapot) a gyökérszintű README-ben, minden fejezet README-jében, az 1. fejezet dev containeres leckéjében (beleértve a rögzített verziójú példákat), a 4. fejezet egyéni sablonokról szóló leckéjében, az 5. fejezet többügynökös leckéjében és a workshop dokumentumaiban
+- **🤖 Frissítettük a 2. fejezet ellenőrzési alapját** erről: `azd 1.23.12` (2026. március) erre: `azd 1.27.1` az alábbiakban `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, valamint `microsoft-foundry-integration.md`a validálási megjegyzések dátumait 2026-07-13-ra frissítettük
+- **🧩 Frissítettük az AI-ügynökbővítményt** erről: `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` az aktuális `1.0.0-beta.5` kiadásra a 2. fejezet README-jében, valamint a `agents.md`
+- **🧪 workshop validálási példájának** (`azd version` kimenetét) erre frissítettük: `1.27.1`
 
-#### Megjegyzések a releváns azd kiadásokhoz (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Go támogatás az Azure Functions Flex Consumption-ön, `azd config sub-filter` bérlő szerinti előfizetés szűrők, önálló kiterjesztéscsomagok (`azd x pack --bundle`) és `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Modell Azure AI Foundry projektek/ügynökök közvetlenül `azure.yaml`-ban (Bicep nélküli/Terraform nélküli inicializálás), konténer telepítés támogatása App Service-hez (`host: appservice` + `language: docker`), közvetlen `-s/--source` `azd extension` parancsokhoz, és `azd tool uninstall`
-- **1.27.1 (2026-07-09):** `--no-dependencies` kapcsoló `azd extension install` számára, alapértelmezetten kizárva az elavult modelleket a katalógusból/kvóta kérésekből, és több hibajavítás
+#### Megjegyzések a releváns azd-kiadásokról (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Azure Functions-támogatás a Flex Consumption csomaghoz, `azd config sub-filter` bérlőnkénti előfizetésszűrők és önálló bővítménycsomagok (`azd x pack --bundle`), valamint `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Azure AI Foundry-projektek modellezése/az ügynökök közvetlenül a `azure.yaml` (Bicep nélküli/Terraform nélküli inicializálással), konténeres telepítés támogatása App Service-hez (`host: appservice` + `language: docker`), közvetlenül `-s/--source` a `azd extension` parancsokhoz, valamint `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` jelző a következőhöz: `azd extension install`, az elavult modellek alapértelmezés szerint kimaradnak a katalógusból/a kvótára vonatkozó kérdésekből, valamint számos hibajavítás
 
 #### Frissített fájlok
 - `README.md`
@@ -98,46 +120,46 @@ A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint a
 
 ### [v3.22.0] - 2026-06-16
 
-#### Kezdő Hiánypótlás #2: Sablonszerkesztés, Dev Containers, Pulumi, Azure DevOps, Szolgáltatási Szerepkörök és Továbbiak
-**Ez a verzió lezárja az azd-fedezet-elemzés által megmutatott köztes hiányosságokat: hogyan írjon és tegyen közzé saját sablont, reprodukálható dev-container/Codespaces környezeteket, a Pulumi infrastruktúra szolgáltatót, egy Azure DevOps CI/CD bemutatót, szolgáltatási szerepkör hitelesítést, hoszt kiválasztási útmutatást (AKS/Spring Apps), `azd restore`/`azd package` magyarázatokat, hook hiba kezelést és csapat/megosztott környezeti gyakorlatokat.**
+#### Hiánypótlás kezdőknek #2: Sablonkészítés, dev containerek, Pulumi, Azure DevOps, szolgáltatásnevek és egyebek
+**Ez a verzió megszünteti az azd-coverage elemzés által feltárt fennmaradó középhaladó hiányosságokat: saját sablon készítése és közzététele, reprodukálható dev containeres/és Codespaces-környezetek, a Pulumi infrastruktúra-szolgáltató, egy Azure DevOps CI/CD-útmutató, szolgáltatásnév-alapú hitelesítés, a gazdagép kiválasztására vonatkozó útmutatás (AKS/Spring Apps), `azd restore`/`azd package` magyarázatok, a hookok hibakezelése, valamint a csapatok/megosztott környezeteinek gyakorlatai.**
 
 #### Hozzáadva
-- **🧱 Új 4. fejezet lecke** `docs/chapter-04-infrastructure/custom-templates.md` — saját azd sablon létrehozása: szükséges struktúra (`azure.yaml`, `infra/`, `src/`), a `metadata.template` mező, infrastruktúra paraméterezése a `uniqueString()` erőforrás token és a `azd-env-name` címke segítségével, helyi tesztelés `azd init --template <local-path>`-val, GitHub-ra publikálás és benyújtás az Awesome AZD galériába
-- **📦 Új 1. fejezet lecke** `docs/chapter-01-foundation/dev-containers.md` — reprodukálható azd környezetek Dev Containers és GitHub Codespaces használatával: egy minimális `.devcontainer/devcontainer.json` az hivatalos `ghcr.io/azure/azure-dev/azd` funkció alkalmazásával, nyelvspecifikus funkciókkal, `docker-in-docker` konténer hosztokhoz és `azd auth login --use-device-code` távoli bejelentkezéshez
-- **🧩 Pulumi az azd-vel** szakasz a `docs/chapter-04-infrastructure/provisioning.md`-ban — `infra.provider: pulumi`, Pulumi mappa felépítés, halmazok leképezése az azd környezetekre, szükséges kimenetek/címkézés, és azonos `azd up` / `azd down` munkafolyamat
-- **🎯 Hoszt kiválasztási útmutató** a `docs/chapter-04-infrastructure/provisioning.md`-ban — kezdőknek szóló összehasonlítás `appservice`, `staticwebapp`, `function`, `containerapp`, `aks` és `springapp` között, útmutatással, mikor válasszuk az AKS-t vagy az Azure Spring Apps-t
-- **🛠️ Azure DevOps CI/CD bemutató** a `docs/chapter-08-production/production-ai-practices.md`-ban — `azd pipeline config --provider azdo`, szolgáltatáskapcsolat munka terhelési identitás szövetséggel (OIDC), a generált `azure-dev.yml` és változó csoport beállítása
-- **🔑 Szolgáltatás Szerepkörök (Minta 4)** hozzáadva a `docs/chapter-03-configuration/authsecurity.md`-hoz — `az ad sp create-for-rbac`, interakció nélküli `azd auth login` kliens titokkal vs. federált/OIDC hitelesítőkkel, mikor használjuk, és biztonságos hitelesítő tárolás
-- **🪝 Hook hiba-kezelés** alfejezet a `docs/chapter-04-infrastructure/deployment-guide.md`-ban — kilépési kódok és `set -e`, `continueOnError`, horgonyok izolált tesztelése `azd hooks run`-vel, operációs rendszer-specifikus shellek és `--debug`
-- **👥 Csapat/megosztott környezetek** rész a `docs/chapter-03-configuration/configuration.md`-ben — mi van a `.azure/`-ben, mit kell gitignore-olni, fejlesztői környezetenkénti beállítások, `azd env list`/`select` és környezeti értékek biztosítása CI/CD-ben
-- **🧰 `azd restore` és bővített `azd package`** magyarázatok a `resources/cheat-sheet.md`-ben — függőségek visszaállítása és egy telepíthető artefaktum építése telepítés nélkül
+- **🧱 Új lecke a 4. fejezetben** `docs/chapter-04-infrastructure/custom-templates.md` — saját azd-sablon készítése: kötelező struktúra (`azure.yaml`, `infra/`, `src/`), a `metadata.template` mező, az infrastruktúra paraméterezése a `uniqueString()` erőforrás-token és a `azd-env-name` címke használatával, helyi tesztelés a `azd init --template <local-path>`segítségével, közzététel GitHubon és beküldés az Awesome AZD-galériába
+- **📦 Új lecke az 1. fejezetben** `docs/chapter-01-foundation/dev-containers.md` — reprodukálható azd-környezetek Dev Containers és GitHub Codespaces használatával: minimális `.devcontainer/devcontainer.json` a hivatalos `ghcr.io/azure/azure-dev/azd` funkció használatával, nyelvspecifikus funkciókkal, `docker-in-docker` konténergazdákhoz és `azd auth login --use-device-code` távoli bejelentkezéshez
+- **🧩 Pulumi azd-vel** szakasz a következőben: `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, a Pulumi mappaszerkezete, az azd-környezetekhez rendelt veremek, kötelező kimenetek/címkézés és azonos `azd up` / `azd down` munkafolyamat
+- **🎯 Útmutatás a gazdagép kiválasztásához** a `docs/chapter-04-infrastructure/provisioning.md` — a `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`kezdők számára is könnyen követhető összehasonlítás `springapp`a következőkről, valamint
+- **🛠️ Azure DevOps CI/CD-útmutató** a következőben: `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, munkaterhelés-identitás-összevonást használó szolgáltatáskapcsolat (OIDC), a létrehozott `azure-dev.yml`, valamint a változócsoport beállítása
+- **🔑 Szolgáltatásnevek (4. minta)** hozzáadva ehhez: `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, interaktív beavatkozást nem igénylő `azd auth login` ügyféltitokkal vagy összevont/OIDC-hitelesítő adatokkal, a használatuk indokolt esetei és a hitelesítő adatok biztonságos tárolása
+- **🪝 Hookok hibakezelése** alfejezet a következőben: `docs/chapter-04-infrastructure/deployment-guide.md` — kilépési kódok és `set -e`, `continueOnError`, hookok elszigetelt tesztelése a következőkkel: `azd hooks run`, operációsrendszer-specifikus parancsértelmezők és `--debug`
+- **👥 Csapatok / megosztott környezetei** szakasz a következőben: `docs/chapter-03-configuration/configuration.md` — mi található a `.azure/`mappában, mit kell hozzáadni a gitignore-hoz, fejlesztőnkénti környezetek `azd env list`/`select`, valamint környezeti értékek megadása a CI/CD-ben
+- **🧰 `azd restore` és kibővített `azd package`** magyarázatok a `resources/cheat-sheet.md` — a függőségek visszaállításával és telepíthető artefaktum készítésével, telepítés nélkül
 
 #### Módosítva
-- **🧭 A 4. fejezet lecketáblája** frissítve az új „Saját sablon létrehozása” leckével (3. lecke)
-- **🧭 Az 1. fejezet lecketáblája** frissítve az új „Dev Containers & Codespaces” leckével (5. lecke); navigációs láblécek összekötve `bring-your-own-app.md` és `dev-containers.md` között
+- **🧭 A 4. fejezet leckéinek táblázata** frissítve az új „Saját sablon készítése” leckével (3. lecke)
+- **🧭 Az 1. fejezet leckéinek táblázata** frissítve az új „Dev Containers és Codespaces” leckével (5. lecke); a navigációs láblécek összekötve `bring-your-own-app.md` és `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Kezdő Hiánypótlás: Gyakorlati Multi-ügynök lecke, "Hozd a saját alkalmazásod", Terraform és CI/CD bemutató
-**Ez a verzió lezárja a kezdők teljes útmutatójának legnagyobb hiányosságait azáltal, hogy két új gyakorlati leckét ad hozzá (egy telepíthető multi-ügynök bemutatót és az azd hozzáadását egy meglévő alkalmazáshoz), kezdők számára készült hook bevezetőt, Terraform az azd-vel részt, lépésről lépésre GitHub Actions pipeline bemutatót, az új előzetes kiterjesztések magyarázatát és egy explicit telepítés-ellenőrzési listát.**
+#### Kezdő hiánypótló anyag: gyakorlati többügynökös lecke, „Hozd a saját alkalmazásodat”, Terraform és CI/CD-bemutató
+**Ez a verzió a kezdőknek szóló útmutató legnagyobb hiányosságait pótolja két új, gyakorlati leckével (egy telepíthető többügynökös bemutatóval és az azd hozzáadásával egy meglévő alkalmazáshoz), egy kezdőbarát bevezetővel a hookokhoz, egy Terraform az azd-vel szakasszal, egy lépésről lépésre bemutatott GitHub Actions-folyamattal, az új előzetes verziójú bővítmények magyarázatával és egy kifejezett telepítés-ellenőrzési ellenőrzőlistával.**
 
 #### Hozzáadva
-- **🤝 Új 5. fejezet lecke** `docs/chapter-05-multi-agent/multi-agent-basics.md` — teljesen gyakorlati, telepíthető két-ügynökös bemutató (orchestrátor + specialisták) valós sablonnal (`contoso-creative-writer`), lefedve, mikor használjuk a multi-ügynököt, a `azd up` munkafolyamatot, a telepített erőforrások megértését, kereszt-ügynök nyomkövetést, testreszabást és takarítást
-- **📦 Új 1. fejezet lecke** `docs/chapter-01-foundation/bring-your-own-app.md` — hogyan adjuk hozzá az azd-t meglévő projekthez `azd init` ("használja a jelenlegi könyvtár kódját"), `azure.yaml` és `infra/` megértése, `azd infra generate`, hoszt észlelés és telepítés `azd up` használatával
-- **🌐 Terraform az azd-vel** szakasz hozzáadva a `docs/chapter-04-infrastructure/provisioning.md`-hoz — `infra.provider: terraform` konfiguráció, `.tf` mappa felépítés, szükséges `AZURE_*` kimenetek és `azd-env-name` címkézés, és azonos `azd up` / `azd down` munkafolyamat (lezárja azt a hiányt, ahol Terraform támogatást ígértek, de csak Bicep került bemutatásra)
-- **⚙️ Lépésről lépésre GitHub Actions bemutató** `docs/chapter-08-production/production-ai-practices.md` — a GitHub repo-tól az automatikus telepítésekig: `azd pipeline config`, OIDC szövetségi hitelesítő adatok (nincs tárolt titok), a generált `azure-dev.yml` és a titkok vs. változók útmutató
-- **🪝 Kezdőknek "Új a hook-okban?" bevezető** `docs/chapter-04-infrastructure/deployment-guide.md` — mi az a hook, hook-stádium tábla, egy minimális első hook, és a hook-ok kézi futtatása `azd hooks run` segítségével
-- **✅ „Ellenőrizze a telepítését” ellenőrzőlista** hozzáadva az `docs/chapter-01-foundation/first-project.md` 5. lépéséhez — smoke test, egészség-ellenőrző végpont és egyértelmű siker kritériumok
-- **🧩 Magyarázat az új előnézeti kiterjesztésekhez** `azure.ai.skills` és `azure.ai.connections` (mik azok és mikor érdemes használni őket) az `docs/chapter-08-production/production-ai-practices.md` dokumentációban
+- **🤝 Új 5. fejezetbeli lecke** `docs/chapter-05-multi-agent/multi-agent-basics.md` — teljesen gyakorlati, telepíthető, kétügynökös bemutató (koordinátor + szakértők) egy valódi sablon használatával (`contoso-creative-writer`), kitérve arra, mikor érdemes többügynökös megoldást használni, a `azd up` munkafolyamatra, a telepített erőforrások megértésére, az ügynökök közötti nyomkövetésre, a testreszabásra és az eltávolításra
+- **📦 Új 1. fejezetbeli lecke** `docs/chapter-01-foundation/bring-your-own-app.md` — meglévő projekthez az azd hozzáadásának módja a `azd init` („kód használata az aktuális könyvtárban”)megértése `azure.yaml` és `infra/`, `azd infra generate`a gazdagép felismerése, valamint a telepítés a következővel: `azd up`
+- **🌐 Terraform az azd-vel** szakasz hozzáadva a következőhöz: `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfiguráció, `.tf` mappaszerkezet, szükséges `AZURE_*` kimenetek és `azd-env-name` címkézés, valamint azonos `azd up` / `azd down` munkafolyamat (pótolja azt a hiányt, hogy a Terraform támogatását állították, de csak a Bicep-et mutatták be)
+- **⚙️ Lépésről lépésre bemutatott GitHub Actions-munkafolyamat** a `docs/chapter-08-production/production-ai-practices.md` — a GitHub-adattártól az automatizált telepítésekig: `azd pipeline config`, OIDC összevont hitelesítő adatok (tárolt titkok nélkül), a generált `azure-dev.yml`és a titkok, illetve változók használatára vonatkozó útmutatás
+- **🪝 Kezdőknek szóló „Újak számodra a hookok?” bevezető** a `docs/chapter-04-infrastructure/deployment-guide.md` — mi az a hook, a hookfázisok táblázata, egy minimális első hook és hookok manuális futtatása a következővel: `azd hooks run`
+- **✅ "„Telepítés ellenőrzése” ellenőrzőlista** az 5. lépéshez hozzáadva a következőhöz: `docs/chapter-01-foundation/first-project.md` — füstteszt, állapotvégpont ellenőrzése és egyértelmű sikerfeltételek
+- **🧩 Magyarázat az új előzetes verziójú bővítményekről** `azure.ai.skills` és `azure.ai.connections` (mik ezek, és mikor érdemes használni őket) a `docs/chapter-08-production/production-ai-practices.md`
 
 #### Módosítva
-- **🧭 Az 5. fejezet tananyag táblázat** javítva: `multi-agent-basics.md` most már 1. lecke (az egyetlen teljes mértékben gyakorlati lecke), őszinte megjelöléssel, hogy a 2. lecke a 6. fejezetben van, és a Retail forgatókönyv egy architektúra tervrajz, nem egy parancs-alapú sablon
-- **🧭 Az 1. fejezet tananyag táblázata** most tartalmazza az új "Hozd a saját applikációdat" leckét (4. lecke)
-- **🔗 Navigációs láblécek** frissítve: `first-project.md` most tovább mutat a `bring-your-own-app.md`
+- **🧭 Az 5. fejezet leckéinek táblázata** javítva: `multi-agent-basics.md` mostantól az 1. lecke (az egyetlen teljesen gyakorlati lecke), egyértelműen jelezve, hogy a 2. lecke a 6. fejezetben található, a Retail-forgatókönyv pedig architektúratervezet, nem egyetlen paranccsal használható sablon
+- **🧭 Az 1. fejezet leckéinek táblázata** most már tartalmazza az új „Hozd a saját alkalmazásodat” leckét (4. lecke)
+- **🔗 Navigációs láblécek** frissítve: `first-project.md` mostantól előre mutató hivatkozás vezet ide: `bring-your-own-app.md`
 
 #### Javítva
-- **🧱 Bezárva az „állították, hogy van, de hiányzott” Terraform hiányosság** — a tanfolyam korábban említette a Terraform támogatást anélkül, hogy bemutatta volna azt
-- **🔀 Javított félrevezető 5. fejezetbeli kereszthivatkozások** amelyek arra utaltak, hogy van teljes multi-ügynök implementáció, miközben csak architektúra tervrajz készült
+- **🧱 Megszüntettük a Terraformmal kapcsolatos „állított, de hiányzik” problémát** — a tananyag korábban a Terraform támogatására hivatkozott, de nem mutatta be
+- **🔀 Javítottuk az 5. fejezet félrevezető kereszthivatkozásait** amelyek azt sugallták, hogy teljes többügynökös megvalósítás létezik, holott csak architektúratervezet volt
 
 #### Frissített fájlok
 - `changelog.md`
@@ -154,28 +176,28 @@ A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint a
 
 ### [v3.20.0] - 2026-06-16
 
-#### AZD 1.25.6 frissítés, Teljes Agent Életciklus parancsok & Aspire Rebrand
-**Ez a verzió újravalidálja a tanfolyamot a `azd` `1.25.6` (2026 június) és a `azure.ai.agents` `0.1.40-preview` kiterjesztés szerint, kibővíti az AI útmutatást a „agent felépítése” fázistól a teljes agent életciklusig (teszt → értékel → optimalizál → ellenőriz → töröl), bemutatja az új `azure.ai.skills` és `azure.ai.connections` előnézeti kiterjesztéseket, és megemlíti a „.NET Aspire” → „Aspire” termék arculatváltást.**
+#### AZD 1.25.6 frissítés, teljes ügynök-életciklus-parancsok és az Aspire márkanévváltása
+**Ez a verzió ismét ellenőrzi a tananyagot a következőhöz képest: `azd` `1.25.6` (2026. június) és a `azure.ai.agents` `0.1.40-preview` bővítmény, az AI-útmutatást pedig az „ügynök vázának létrehozása” témájától a teljes ügynök-életciklusig bővíti (tesztelés → értékelés → optimalizálás → vizsgálat → törlés), bemutatja az új `azure.ai.skills` és `azure.ai.connections` előzetes verziójú bővítményeket, és megjegyzi a „.NET Aspire” → „Aspire” terméknévváltást.**
 
 #### Hozzáadva
-- **🔁 Teljes agent életciklus lefedettség** a kezdőknek és AI mérnököknek az összes dokumentumban:
-  - `docs/chapter-01-foundation/azd-basics.md` — Életciklus tábla (felépít → teszt → mér → fejleszt → ellenőriz → takarít) hozzáadva a Kiterjesztések és AI Parancsok részhez
-  - `docs/chapter-08-production/production-ai-practices.md` — Új „Agent Életciklus kezelése” rész, lefedve `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, és `delete --force` témákat
-  - `resources/cheat-sheet.md` — Kibővített AI Agent parancsok `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, és `delete --force` hozzáadásával
-- **🧩 Új előnézeti kiterjesztések** dokumentáltak: `azure.ai.skills` (újrahasználható agent képességek) és `azure.ai.connections` (Foundry kapcsolatok) hozzáadva a kiterjesztés táblázathoz és a segédlethez
-- **⏱️ Válaszidő útmutató** — `azd ai agent invoke` példák most jelzik, hogy összes késleltetést és az első bájt idejét is kiírja
-- **📌 Verzió banner** a gyökér README fájlban az `azd version` és `azd upgrade` felé irányítja a tanulókat
+- **🔁 A teljes ügynök-életciklus bemutatása** kezdőknek és AI-mérnököknek a dokumentumokban:
+  - `docs/chapter-01-foundation/azd-basics.md` — életciklus-táblázat (váz létrehozása → tesztelés → mérés → fejlesztés → vizsgálat → eltávolítás) hozzáadva a Bővítmények és AI-parancsok részhez
+  - `docs/chapter-08-production/production-ai-practices.md` — Új „Az ügynök életciklusának kezelése” szakasz, amely a következőket tárgyalja: `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`és `delete --force`
+  - `resources/cheat-sheet.md` — Kibővített AI-ügynök-parancsok a következőkkel: `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`és `delete --force`
+- **🧩 Új előzetes verziójú bővítmények** dokumentálva: `azure.ai.skills` (újrafelhasználható ügynökkészségek) és `azure.ai.connections` (Foundry-kapcsolatok) hozzáadva a bővítménytáblázathoz és a puskához
+- **⏱️ Válaszidőre vonatkozó útmutatás** — `azd ai agent invoke` a példák most megjegyzik, hogy kiírja a teljes késleltetést és az első bájtig eltelt időt
+- **📌 Verziójelzés** a gyökér README-ben, amely a tanulókat a következőhöz irányítja: `azd version` és `azd upgrade`
 
 #### Módosítva
-- **✅ A validációs alapvonal frissítve** `azd 1.23.12`-ról (2026 március) `azd 1.25.6`-re (2026 június) minden fejezet README-jében és a workshop dokumentációkban
-- **🤖 2. fejezet kiegészítő jegyzet** frissítve `azure.ai.agents` `0.1.18-preview`-ról `0.1.40-preview`-re
-- **🧪 Workshop validációs példa** (`azd version` kimenet) frissítve `1.25.6`-re
-- **🧭 README "Mi újság ma az azd-ben"** felfrissítve, kiemelve az ügynök életciklusának teljes lefedettségét, az új AI kiterjesztéseket és a legutóbbi életminőség javításokat (`azd init` idempotencia, `azd auth login` elavult token törlése, `azd tool` első futtatás visszajelzése)
-- **📖 2. fejezet agents.md (4. opció)** most a telepítés utáni életciklus parancsokhoz irányítja a tanulókat `azd up`-nál való megállás helyett
+- **✅ Az ellenőrzési alapvonal frissítve** erről: `azd 1.23.12` (2026. március) erre: `azd 1.25.6` (2026. június) az összes fejezet README-fájljában és a workshop dokumentumaiban
+- **🤖 A 2. fejezet bővítményére vonatkozó megjegyzés** frissítve erről: `azure.ai.agents` `0.1.18-preview` erre: `0.1.40-preview`
+- **🧪 Workshop-ellenőrzési példa** (`azd version` kimenete) frissítve erre: `1.25.6`
+- **🧭 README „Mi újdonság az azd-ben ma”"** frissítve, hogy kiemelje a teljes körű ügynök-életciklust, az új AI-bővítményeket és a közelmúltbeli használhatósági javításokat (`azd init` idempotencia, `azd auth login` az elavult tokenek törlése, `azd tool` első futtatáskor megjelenő kérdés)
+- **📖 2. fejezet agents.md (4. lehetőség)** most már a telepítés utáni életciklus-parancsokhoz irányítja a tanulókat, nem áll meg ennél: `azd up`
 
 #### Javítva
-- **🏷️ Terméknév** — hozzáadva egy Aspire átnevezési megjegyzés (a ".NET Aspire" mostantól egyszerűen "Aspire"); az azd Aspire támogatása változatlan
-- **🔎 Élő kiadás validáció** megerősítve az Azure Developer CLI kiadási adatfolyamával: stabil CLI `1.25.6` (2026-06-12) és `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🏷️ Termékelnevezés** — hozzáadva az Aspire márkaváltására vonatkozó megjegyzés (a „.NET Aspire” neve mostantól egyszerűen „Aspire”); az azd Aspire-támogatása változatlan
+- **🔎 Élő kiadás-ellenőrzés** az Azure Developer CLI kiadási hírcsatornája alapján megerősítette, hogy stabil CLI-verzióról van szó: `1.25.6` (2026-06-12) és `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
 #### Frissített fájlok
 - `README.md`
@@ -199,23 +221,23 @@ A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint a
 
 ### [v3.19.1] - 2026-03-27
 
-#### Kezdő bevezetés tisztázása, telepítés validáció és végső AZD parancs takarítás
-**Ez a verzió az AZD 1.23 validációs áttanulmányozását követi egy kezdőknek szánt dokumentációs átnézéssel: tisztázza az AZD első hitelesítési irányelveket, helyi telepítés validációs szkripteket ad hozzá, ellenőrzi a kulcsfontosságú parancsokat az élő AZD CLI-vel, és eltávolítja az utolsó elavult angol parancs hivatkozásokat a verziókövetésen kívül.**
+#### A kezdő bevezetés pontosítása, a beállítás ellenőrzése és az AZD-parancsok végső tisztítása
+**Ez a verzió az AZD 1.23 ellenőrzési körét követő, kezdőkre összpontosító dokumentációs átdolgozás: pontosítja az AZD-első hitelesítési útmutatást, helyi beállítás-ellenőrző szkripteket ad hozzá, élő AZD CLI alapján ellenőrzi a fontos parancsokat, és eltávolítja a változásnaplón kívüli utolsó elavult angol forrású parancshivatkozásokat.**
 
 #### Hozzáadva
-- **🧪 Kezdő telepítés validációs szkriptek** `validate-setup.ps1` és `validate-setup.sh` segítségével, hogy a tanulók a 1. fejezet megkezdése előtt ellenőrizhessék a szükséges eszközöket
-- **✅ Kezdeti telepítés validációs lépések** a gyökér README-ben és az 1. fejezet README-ben, hogy a hiányzó előfeltételek elcsíphetők legyenek `azd up` előtt
+- **🧪 Kezdő beállítás-ellenőrző szkriptek** a következőkkel: `validate-setup.ps1` és `validate-setup.sh` hogy a tanulók az 1. fejezet megkezdése előtt ellenőrizhessék a szükséges eszközöket
+- **✅ Előzetes beállítás-ellenőrzési lépések** a gyökér README-ben és az 1. fejezet README-jében, hogy a hiányzó előfeltételek még azelőtt kiderüljenek, hogy a tanulók elkezdenék `azd up`
 
-#### Megváltoztatva
-- **🔐 Kezdő hitelesítési útmutatás** most következetesen kezeli `azd auth login`-t mint az elsődleges utat az AZD munkafolyamatokhoz, `az login` opcionálisként jelölve, kivéve ha közvetlenül Azure CLI parancsokat használnak
-- **📚 1. fejezet bevezető folyamata** most arra irányítja a tanulókat, hogy telepítés, hitelesítés és első telepítés előtt validálják a helyi környezetüket
-- **🛠️ Validátor üzenetek** most világosan elkülönítik a blokkoló követelményeket az opcionális Azure CLI figyelmeztetésektől az egyedüli AZD kezdő útvonal esetén
-- **📖 Konfigurációs, hibakeresési és példa dokumentációk** most különbséget tesznek a szükséges AZD hitelesítés és az opcionális Azure CLI bejelentkezés között, ahol eddig mindkettő kontextus nélkül volt bemutatva
+#### Módosítva
+- **🔐 Kezdőknek szóló hitelesítési útmutató** most következetesen a következőt tekinti `azd auth login` az AZD-munkafolyamatok elsődleges útjának, a következőt pedig `az login` opcionális lehetőségként említi, kivéve, ha közvetlenül Azure CLI-parancsokat használnak
+- **📚 Az 1. fejezet bevezető folyamata** most arra kéri a tanulókat, hogy a telepítés, hitelesítés és az első telepítési lépések előtt ellenőrizzék a helyi környezet beállításait
+- **🛠️ Az ellenőrző üzenetei** most egyértelműen megkülönböztetik a kötelező követelményeket az opcionális Azure CLI-figyelmeztetésektől az AZD-t önmagában használó kezdők útvonalán
+- **📖 Konfigurációs, hibaelhárítási és példákat bemutató dokumentumok** most különbséget tesznek a kötelező AZD-hitelesítés és az opcionális Azure CLI-bejelentkezés között, ott, ahol korábban mindkettőt kontextus nélkül mutatták be
 
 #### Javítva
-- **📋 Fennmaradó angol parancs hivatkozások** frissítve az aktuális AZD formákra, beleértve `azd config show` a gyorsreferencia táblázatban és `azd monitor --overview` ott, ahol az Azure Portál áttekintő útmutató volt cél
-- **🧭 Kezdő állítások az 1. fejezetben** enyhítve, hogy elkerüljék a garantált hibamentes vagy visszagörgetéses viselkedés túlígérkezését minden sablonra és Azure erőforrásra vonatkozóan
-- **🔎 Élő CLI validáció** megerősítette a jelenlegi támogatást `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`, és `azd down --force --purge` terén
+- **📋 Fennmaradó, angol forrásból származó parancshivatkozások** frissítve az aktuális AZD-formákra, többek között: `azd config show` a puskában, valamint `azd monitor --overview` ott, ahol az Azure Portal áttekintésére vonatkozó útmutatás volt szándékolva
+- **🧭 Kezdőknek tett állítások az 1. fejezetben** pontosítva, hogy ne ígérjenek garantált hibamentességet vagy visszaállítási viselkedést minden sablon és Azure-erőforrás esetén
+- **🔎 Élő CLI-ellenőrzés** megerősítette az aktuális támogatást a következőkhöz: `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`és `azd down --force --purge`
 
 #### Frissített fájlok
 - `README.md`
@@ -236,38 +258,38 @@ A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint a
 
 ### [v3.19.0] - 2026-03-26
 
-#### AZD 1.23.12 validáció, workshop környezet bővítés és AI modell frissítés
-**Ez a verzió dokumentáció-validációs átnézést végez `azd` `1.23.12` ellen, frissíti a régi AZD parancs példákat, frissíti az AI modell útmutatót az aktuális alapértelmezettre, és a workshop útmutatásokat bővíti a GitHub Codespaces-en túl dev container-ekre és helyi klónokra is.**
+#### AZD 1.23.12 ellenőrzése, a workshop-környezet bővítése és az AI-modellek frissítése
+**Ez a verzió dokumentáció-ellenőrzési kört végez a következővel szemben: `azd` `1.23.12`, frissíti az elavult AZD-parancspéldákat, az AI-modellekre vonatkozó útmutatást az aktuális alapértelmezésekhez igazítja, és a workshop-utasításokat a GitHub Codespacesen túlra is kiterjeszti, hogy támogassa a dev containereket és a helyi klónokat.**
 
 #### Hozzáadva
-- **✅ Validációs megjegyzések az alapvető fejezeteken és workshop dokumentumokon** hogy a tesztelt AZD alapvonal egyértelmű legyen a régebbi vagy újabb CLI verziókat használóknak
-- **⏱️ Telepítés időkorlát iránymutatás** hosszú futású AI alkalmazás telepítésekhez `azd deploy --timeout 1800` használatával
-- **🔎 Kiterjesztés ellenőrzési lépések** az AI munkafolyamat dokumentációkban `azd extension show azure.ai.agents` használatával
-- **🌐 Szélesebb workshop környezeti iránymutatások** a GitHub Codespaces, dev container-ek, és helyi klónok lefedésére MkDocs használatával
+- **✅ Ellenőrzési megjegyzések az alapvető fejezetekben és a workshop dokumentumaiban** hogy egyértelmű legyen a tanulók számára az újabb vagy régebbi CLI-verziókkal tesztelt AZD-alap
+- **⏱️ Telepítési időtúllépésre vonatkozó útmutatás** hosszan futó AI-alkalmazások telepítéséhez a következővel: `azd deploy --timeout 1800`
+- **🔎 Bővítmények vizsgálatának lépései** a következővel: `azd extension show azure.ai.agents` az AI-munkafolyamatok dokumentumaiban
+- **🌐 Kibővített útmutatás a workshop környezetéhez** a GitHub Codespaces, dev containerek és helyi klónok MkDocs-szal való használatáról
 
-#### Megváltoztatva
-- **📚 Fejezet bevezető README-k** most következetesen megjegyzik a validációt `azd 1.23.12` ellen az alap, konfigurációs, infrastruktúra, több-ügynök, telepítés előtti, hibakeresési és termelési szekciókban
-- **🛠️ AZD parancs hivatkozások** frissítve az aktuális formákra a dokumentációkban:
+#### Módosítva
+- **📚 Fejezetbevezető README-fájlok** most következetesen jelzik, hogy az ellenőrzés a következővel történt: `azd 1.23.12` az alapozó, konfigurációs, infrastruktúra-, többügynökös, telepítés előtti, hibaelhárítási és éles környezeti részekben
+- **🛠️ AZD-parancsokra való hivatkozások** frissítve az aktuális formákra a dokumentumokban:
   - `azd config list` → `azd config show`
   - `azd env show` → `azd env list` vagy `azd env get-value(s)` a kontextustól függően
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` ahol az Application Insights áttekintés a cél
-- **🧪 Telepítés előnézeti példák** egyszerűsítve az aktuálisan támogatott használatra mint `azd provision --preview` és `azd provision --preview -e production`
-- **🧭 Workshop folyamat** frissítve, hogy a tanulók elvégezhessék a labokat Codespaces-ben, dev containerben vagy helyi klónban, nemcsak Codespaces környezetben
-- **🔐 Hitelesítési útmutatás** most előnyben részesíti `azd auth login`-t az AZD munkafolyamatokhoz, `az login` opcionálisként, ha közvetlenül Azure CLI parancsokat használnak
+  - `azd monitor` → `azd monitor --overview` ott, ahol az Application Insights áttekintésére vonatkozó rész a cél
+- **🧪 Provision előzetes verziójú példák** egyszerűsítve a jelenleg támogatott használatra, például: `azd provision --preview` és `azd provision --preview -e production`
+- **🧭 Workshop-folyamat** frissítve, hogy a tanulók Codespacesben, dev containerben vagy helyi klónban is elvégezhessék a laborokat, ne csak Codespaces-futtatást feltételezzenek
+- **🔐 Hitelesítési útmutatás** most előnyben részesíti a következőt: `azd auth login` az AZD-munkafolyamatokhoz, a következőt pedig `az login` opcionális lehetőségként kezeli, ha közvetlenül Azure CLI-parancsokat használnak
 
 #### Javítva
-- **🪟 Windows telepítő parancsok** normalizálva az aktuális `winget` csomagnév helyesíráshoz a telepítési útmutatóban
-- **🐧 Linux telepítési útmutató** javítva, hogy elkerülje a nem támogatott disztribúció specifikus `azd` csomagkezelő parancsokat, helyette a kiadási csomagokra hivatkozzon megfelelő esetekben
-- **📦 AI modell példák** felfrissítve régi alapértelmezettekről mint `gpt-35-turbo` és `text-embedding-ada-002` aktuális példákra mint `gpt-4.1-mini`, `gpt-4.1`, és `text-embedding-3-large`
-- **📋 Telepítés és diagnosztika kódrészletek** korrigálva az aktuális környezeti és állapot parancsok használatával naplókban, szkriptekben és hibakeresési lépésekben
-- **⚙️ GitHub Actions útmutatás** frissítve `Azure/setup-azd@v1.0.0`-ról `Azure/setup-azd@v2`-re
-- **🤖 MCP/Copilot beleegyezés útmutatás** frissítve `azd mcp consent`-ról `azd copilot consent list`-re
+- **🪟 Windows-telepítési parancsok** egységesítve az aktuális `winget` csomagnév írásmódjára a telepítési útmutatóban
+- **🐧 Linux-telepítési útmutató** javítva, hogy elkerülje a nem támogatott disztribúció-specifikus `azd` csomagkezelői utasításokat, és ehelyett adott esetben a kiadási eszközökre mutasson
+- **📦 MI-modellpéldák** frissítve a régebbi alapértelmezésekről, például `gpt-35-turbo` és `text-embedding-ada-002` a jelenlegi példákra, például `gpt-4.1-mini`, `gpt-4.1`, valamint `text-embedding-3-large`
+- **📋 Telepítési és diagnosztikai kódrészletek** kijavítva, hogy a naplókban, szkriptekben és hibaelhárítási lépésekben a jelenlegi környezeti és állapotparancsokat használják
+- **⚙️ GitHub Actions útmutató** frissítve erről: `Azure/setup-azd@v1.0.0` erre: `Azure/setup-azd@v2`
+- **🤖 MCP/Copilot-hozzájárulási útmutató** frissítve erről: `azd mcp consent` erre: `azd copilot consent list`
 
-#### Fejlesztve
-- **🧠 AI fejezet útmutatás** most jobban magyarázza az előnézetre érzékeny `azd ai` viselkedést, bérlő-specifikus bejelentkezést, aktuális kiterjesztés használatot, és frissített modell telepítési ajánlásokat
-- **🧪 Workshop utasítások** most valósághűbb verzió példákat és tisztább környezet beállítási nyelvezetet használnak a gyakorlati labokhoz
-- **📈 Termelési és hibakeresési dokumentumok** most jobban igazodnak az aktuális megfigyelési, tartalék modell és költség szint példákhoz
+#### Fejlesztések
+- **🧠 MI-fejezet útmutatása** most részletesebben ismerteti az előzetes verziótól függő `azd ai` viselkedést, a bérlőspecifikus bejelentkezést, a bővítmény aktuális használatát és a modelltelepítési javaslatok frissítését
+- **🧪 Workshop-utasítások** most életszerűbb verziópéldákat és egyértelműbb környezetbeállítási szöveget használnak a gyakorlati laborokhoz
+- **📈 Éles környezeti és hibaelhárítási dokumentáció** most jobban igazodik az aktuális monitorozási, tartalékmodell- és költségszint-példákhoz
 
 #### Frissített fájlok
 - `docs/chapter-01-foundation/README.md`
@@ -302,44 +324,44 @@ A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint a
 
 ### [v3.18.0] - 2026-03-16
 
-#### AZD AI CLI parancsok, tartalom validáció és sablon bővítés
-**Ez a verzió hozzáadja az `azd ai`, `azd extension` és `azd mcp` parancsok lefedettségét az összes AI-val kapcsolatos fejezetben, javítja a törött hivatkozásokat és elavult kódot az agents.md-ben, frissíti a csalólapot, valamint átdolgozza a Példa sablonok szakaszt érvényesített leírásokkal és új Azure AI AZD sablonokkal.**
+#### AZD AI CLI-parancsok, tartalom-ellenőrzés és sablonbővítés
+**Ez a verzió hozzáadja a `azd ai`, `azd extension`, valamint a `azd mcp` parancsok lefedettségét az összes MI-vel kapcsolatos fejezetben, kijavítja az agents.md fájl hibás hivatkozásait és elavult kódját, frissíti a puskát, valamint átdolgozza az Example Templates szakaszt ellenőrzött leírásokkal és új Azure AI AZD-sablonokkal.**
 
 #### Hozzáadva
-- **🤖 AZD AI CLI lefedettség** 7 fájlban (korábban csak a 8. fejezetben):
-  - `docs/chapter-01-foundation/azd-basics.md` — Új „Extensions and AI Commands” szakasz, amely bemutatja az `azd extension`, `azd ai agent init` és `azd mcp` parancsokat
-  - `docs/chapter-02-ai-development/agents.md` — 4. opció: `azd ai agent init` összehasonlító táblázattal (sablon vs manifest megközelítés)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — „AZD Extensions for Foundry” és „Agent-First Deployment” alfejezetek
-  - `docs/chapter-05-multi-agent/README.md` — Gyors kezdés immár megmutatja mind a sablon, mind a manifest alapú telepítési útvonalakat
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — A Telepítés szakasz most tartalmazza az `azd ai agent init` opciót
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — „AZD AI Extension Commands for Diagnostics” alfejezet
-  - `resources/cheat-sheet.md` — Új „AI & Extensions Commands” szakasz az `azd extension`, `azd ai agent init`, `azd mcp` és `azd infra generate` parancsokkal
-- **📦 Új AZD AI példa sablonok** a `microsoft-foundry-integration.md`-ban:
-  - **azure-search-openai-demo-csharp** — .NET RAG chat Blazor WebAssembly-vel, Semantic Kernel-lel és hang alapú csevegés támogatással
-  - **azure-search-openai-demo-java** — Java RAG chat Langchain4J-vel ACA/AKS telepítési lehetőségekkel
-  - **contoso-creative-writer** — Többügynökös kreatív íróalkalmazás Azure AI Agent Service-szel, Bing Grounding-gel és Prompty-val
-  - **serverless-chat-langchainjs** — Serverless RAG Azure Functions + LangChain.js + Cosmos DB-vel, Ollama helyi fejlesztői támogatással
-  - **chat-with-your-data-solution-accelerator** — Vállalati RAG gyorsító admin portállal, Teams integrációval és PostgreSQL/Cosmos DB opciókkal
-  - **azure-ai-travel-agents** — Többügynökös MCP orchestrációs referenciaalkalmazás szerverekkel .NET-ben, Pythonban, Javaban és TypeScriptben
-  - **azd-ai-starter** — Minimális Azure AI infrastruktúra Bicep kezdősablon
-  - **🔗 Awesome AZD AI Gallery link** — Hivatkozás az [awesome-azd AI galériára](https://azure.github.io/awesome-azd/?tags=ai) (80+ sablon)
+- **🤖 AZD AI CLI-lefedettség** 7 fájlban (korábban csak a 8. fejezetben szerepelt):
+  - `docs/chapter-01-foundation/azd-basics.md` — Új „Bővítmények és MI-parancsok” szakasz, amely bemutatja a következőket: `azd extension`, `azd ai agent init`, valamint `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — 4. lehetőség: `azd ai agent init` összehasonlító táblázattal (sablonalapú vagy jegyzékfájl-alapú megközelítés)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — „AZD-bővítmények a Foundryhoz” és „Ügynökközpontú telepítés” alszakaszok
+  - `docs/chapter-05-multi-agent/README.md` — A rövid útmutató most a sablonalapú és a jegyzékfájl-alapú telepítési útvonalat is bemutatja
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — A telepítési szakasz most ezt a lehetőséget is tartalmazza: `azd ai agent init` lehetőség
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — „AZD AI-bővítmény parancsai diagnosztikához” alszakasz
+  - `resources/cheat-sheet.md` — Új „MI- és bővítményparancsok” szakasz, amely a következőket tartalmazza: `azd extension`, `azd ai agent init`, `azd mcp`, valamint `azd infra generate`
+- **📦 Új AZD MI-példasablonok** ebben: `microsoft-foundry-integration.md`:
+  - **azure-search-openai-demo-csharp** — .NET-alapú RAG-csevegés Blazor WebAssemblyvel, Semantic Kernellel és hangalapú csevegés támogatásával
+  - **azure-search-openai-demo-java** — Java-alapú RAG-csevegés Langchain4J használatával, ACA-val/AKS-telepítési lehetőségek
+  - **contoso-creative-writer** — Többügynökös kreatív íróalkalmazás Azure AI Agent Service, Bing Grounding és Prompty használatával
+  - **serverless-chat-langchainjs** — Kiszolgáló nélküli RAG Azure Functions + LangChain.js + Cosmos DB használatával, Ollama-alapú helyi fejlesztés támogatásával
+  - **chat-with-your-data-solution-accelerator** — Vállalati RAG-gyorsító adminisztrációs portállal, Teams-integrációval és PostgreSQL-lel/Cosmos DB-lehetőségek
+  - **azure-ai-travel-agents** — Többügynökös MCP-koordinációs referencialkalmazás .NET-, Python-, Java- és TypeScript-kiszolgálókkal
+  - **azd-ai-starter** — Minimális Azure AI-infrastruktúra-indítósablon Bicep használatával
+  - **🔗 Hivatkozás az Awesome AZD AI-galériára** — Hivatkozás a következőre: [awesome-azd MI-galéria](https://azure.github.io/awesome-azd/?tags=ai) (több mint 80 sablon)
 
 #### Javítva
-- **🔗 agents.md navigáció**: a Előző/Következő hivatkozások most már megfelelnek a 2. fejezet README leckeszámának (Microsoft Foundry Integration → Agents → AI Model Deployment)
-- **🔗 agents.md törött linkek**: az `production-ai-practices.md` javítva `../chapter-08-production/production-ai-practices.md`-re (3 előfordulás)
-- **📦 agents.md elavult kód**: Az `opencensus` lecserélve `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 agents.md érvénytelen API**: Az `max_tokens` áthelyezve `create_agent()`-ból `create_run()`-ba, mint `max_completion_tokens`
-- **🔢 agents.md token számlálás**: Az durva `len//4` becslés lecserélve `tiktoken.encoding_for_model()`-re
-- **azure-search-openai-demo**: A szolgáltatások kijavítva „Cognitive Search + App Service”-ről „Azure AI Search + Azure Container Apps”-ra (alapértelmezett host 2024 októberétől változott)
-- **contoso-chat**: A leírás frissítve, utalva az Azure AI Foundry + Prompty-ra, illeszkedve a repo tényleges címéhez és technológiai stackjéhez
+- **🔗 agents.md navigáció**: Az Előző és a Következő hivatkozások most a 2. fejezet README-fájljában lévő leckék sorrendjét követik/Microsoft Foundry-integráció → Ügynökök → MI-modelltelepítés (agents.md hibás hivatkozásai)
+- **🔗 Az agents.md hibás hivatkozásai**: `production-ai-practices.md` javítva erre: `../chapter-08-production/production-ai-practices.md` (3 előfordulás)
+- **📦 agents.md elavult kódja**: Lecserélve `opencensus` erre: `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 agents.md érvénytelen API-ja**: Áthelyezve `max_tokens` innen: `create_agent()` ide: `create_run()` ezzel: `max_completion_tokens`
+- **🔢 agents.md tokenek számlálása**: A durva `len//4` becslést lecseréltük erre: `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: A szolgáltatások javítva: „Cognitive Search + App Service” helyett „Azure AI Search + Azure Container Apps” (az alapértelmezett gazdagép 2024 októberében módosult)
+- **contoso-chat**: A leírás frissítve az Azure AI Foundry és a Prompty említésével, összhangban a tár tényleges címével és technológiai készletével
 
 #### Eltávolítva
-- **ai-document-processing**: Funkció nélküli sablon hivatkozás eltávolítva (a repo nem nyilvánosan elérhető AZD sablonként)
+- **ai-document-processing**: Eltávolítottuk a nem működő sablonhivatkozást (a tár nyilvánosan nem érhető el AZD-sablonként)
 
 #### Fejlesztve
-- **📝 agents.md gyakorlatok**: Az 1. gyakorlat most már mutatja az elvárt kimenetet és az `azd monitor` lépést; a 2. gyakorlat teljes `FunctionTool` regisztrációs kódot tartalmaz; a 3. gyakorlat homályos útmutatásokat konkrét `prepdocs.py` parancsokra cserél
-- **📚 agents.md erőforrások**: Dokumentációs hivatkozások frissítve a jelenlegi Azure AI Agent Service dokumentáció és gyorsindítás szerint
-- **📋 agents.md Következő lépések táblázat**: AI Workshop Lab hivatkozás hozzáadva a teljes fejezeti lefedettséghez
+- **📝 agents.md gyakorlatok**: Az 1. gyakorlat most tartalmazza a várt kimenetet és egy lépést; a 2. gyakorlat tartalmazza a teljes regisztrációs kódot; a 3. gyakorlat a homályos útmutatást konkrét parancsokra cseréli `azd monitor` lépés; a 2. gyakorlat tartalmazza a teljes `FunctionTool` regisztrációs kódot; a 3. gyakorlat a homályos útmutatást konkrét `prepdocs.py` parancsokra cseréli
+- **📚 agents.md források**: A dokumentációs hivatkozások frissítve az Azure AI Agent Service aktuális dokumentációjára és rövid útmutatójára
+- **📋 agents.md Következő lépések táblázat**: Az MI-workshop labor hivatkozásának hozzáadása a fejezet teljes lefedettségéért
 
 #### Frissített fájlok
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -354,50 +376,50 @@ A `microsoft.foundry` 1.0 csomag **élő és általánosan elérhető**, amint a
 
 ### [v3.17.0] - 2026-02-05
 
-#### Tanfolyam navigáció fejlesztése
-**Ez a verzió javítja a README.md fejezeti navigációját egy továbbfejlesztett táblázatos formátummal.**
+#### A kurzus navigációjának fejlesztése
+**Ez a verzió továbbfejleszti a README.md fejezetnavigációját egy bővített táblázatformátummal.**
 
 #### Módosítva
-- **Tanfolyam térkép táblázat**: Közvetlen leckehivatkozásokkal, időtartam becslésekkel és összetettségi értékelésekkel bővítve
-- **Mappa tisztítás**: Felesleges régi mappák eltávolítva (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Hivatkozás érvényesítés**: Az összes 21+ belső hivatkozás a Tanfolyam térkép táblázatban ellenőrizve
+- **Kurzustérkép táblázata**: Kibővítve közvetlen leckehivatkozásokkal, időtartam-becslésekkel és összetettségi besorolásokkal
+- **Mappák tisztítása**: Eltávolítottuk a felesleges régi mappákat (telepítés/, első lépések/, telepítés előtti teendők/, hibaelhárítás/)
+- **Hivatkozások ellenőrzése**: A kurzustérkép táblázatában szereplő több mint 21 belső hivatkozás ellenőrizve
 
 ### [v3.16.0] - 2026-02-05
 
-#### Termék neveinek frissítése
-**Ez a verzió frissíti a termékhivatkozásokat a Microsoft aktuális márkajelzésének megfelelően.**
+#### Terméknevek frissítése
+**Ez a verzió a termékhivatkozásokat a Microsoft jelenlegi márkaneveihez igazítja.**
 
 #### Módosítva
-- **Microsoft Foundry → Microsoft Foundry**: Minden hivatkozás frissítve a nem fordítandó fájlokban
-- **Azure AI Agent Service → Foundry Agents**: Szerviz név frissítve az aktuális márkajelzés szerint
+- **Microsoft Foundry → Microsoft Foundry**: Minden hivatkozás frissítve a nem fordításra szánt fájlokban
+- **Azure AI Agent Service → Foundry Agents**: A szolgáltatás neve frissítve a jelenlegi márkázásnak megfelelően
 
 #### Frissített fájlok
-- `README.md` - Fő tanfolyam kezdőoldal
-- `changelog.md` - Verziótörténet
-- `course-outline.md` - Tanfolyam struktúra
-- `docs/chapter-02-ai-development/agents.md` - AI ügynökök útmutatója
+- `README.md` - A kurzus fő kezdőlapja
+- `changelog.md` - Verzióelőzmények
+- `course-outline.md` - A kurzus felépítése
+- `docs/chapter-02-ai-development/agents.md` - MI-ügynökök útmutatója
 - `examples/README.md` - Példák dokumentációja
-- `workshop/README.md` - Workshop kezdőoldal
-- `workshop/docs/index.md` - Workshop index
-- `workshop/docs/instructions/*.md` - Minden workshop oktatófájl
+- `workshop/README.md` - A workshop kezdőlapja
+- `workshop/docs/index.md` - A workshop indexe
+- `workshop/docs/instructions/*.md` - Az összes workshop-utasításfájl
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Jelentős tároló átszervezés: Fejezetszám szerinti mappanevek
-**Ez a verzió az átláthatóbb navigáció érdekében dedikált fejezetszám szerinti mappákba szervezi a dokumentációt.**
+#### A tár jelentős átszervezése: fejezetszámot tartalmazó mappanevek
+**Ez a verzió külön fejezetmappákba rendezi át a dokumentációt az egyértelműbb navigáció érdekében.**
 
-#### Mappa átnevezések
-Régi mappák helyett fejezetszám szerinti mappák léptek életbe:
+#### Mappák átnevezése
+A régi mappákat fejezetszámmal ellátott mappák váltották fel:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
 - `docs/pre-deployment/` → `docs/chapter-06-pre-deployment/`
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
-- Újonnan hozzáadva: `docs/chapter-05-multi-agent/`
+- Új hozzáadva: `docs/chapter-05-multi-agent/`
 
-#### Fájlmigrációk
+#### Fájlok áthelyezése
 | Fájl | Innen | Ide |
 |------|------|---|
 | azd-basics.md | getting-started/ | chapter-01-foundation/ |
@@ -412,20 +434,20 @@ Régi mappák helyett fejezetszám szerinti mappák léptek életbe:
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Minden pre-deployment fájl | pre-deployment/ | chapter-06-pre-deployment/ |
-| Minden troubleshooting fájl | troubleshooting/ | chapter-07-troubleshooting/ |
+| Az összes telepítés előtti fájl | pre-deployment/ | chapter-06-pre-deployment/ |
+| Az összes hibaelhárítási fájl | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Hozzáadva
-- **📚 Fejezeti README fájlok**: README.md létrehozása minden fejezeti mappában az alábbiakkal:
+- **📚 Fejezet-README-fájlok**: README.md fájl létrehozva minden fejezetmappában, a következőkkel:
   - Tanulási célok és időtartam
-  - Leckétáblázat leírásokkal
-  - Gyorsindítási parancsok
-  - Navigáció más fejezetekhez
+  - Leírásokkal ellátott lecketáblázat
+  - Rövid útmutató parancsai
+  - Navigáció a többi fejezethez
 
 #### Módosítva
-- **🔗 Az összes belső hivatkozás frissítve**: 78+ útvonal módosult az összes dokumentációs fájlban
-- **🗺️ Fő README.md**: A Tanfolyam térkép frissítve az új fejezetszerkezettel
-- **📝 examples/README.md**: Frissített kereszthivatkozások a fejezeti mappákhoz
+- **🔗 Minden belső hivatkozás frissítve**: Több mint 78 útvonal frissítve az összes dokumentációs fájlban
+- **🗺️ Fő README.md**: A kurzustérkép frissítve az új fejezetstruktúrával
+- **📝 példák/README.md**: A fejezetmappákra mutató kereszthivatkozások frissítve
 
 #### Eltávolítva
 - Régi mappastruktúra (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -434,916 +456,916 @@ Régi mappák helyett fejezetszám szerinti mappák léptek életbe:
 
 ### [v3.14.0] - 2026-02-05
 
-#### Tárolószerkezet átszervezése: Fejezeti navigáció
-**Ez a verzió hozzáadta a fejezeti navigációt segítő README fájlokat (a v3.15.0 verzió váltotta fel).**
+#### A tár átszervezése: fejezetnavigáció
+**Ez a verzió fejezetnavigációs README-fájlokat adott hozzá (a v3.15.0 verzióval felváltva).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
-#### Új AI ügynökök útmutató
-**Ez a verzió átfogó útmutatót ad az AI ügynökök telepítéséhez az Azure Developer CLI használatával.**
+#### Új útmutató az MI-ügynökökhöz
+**Ez a verzió átfogó útmutatót ad az Azure Developer CLI használatával történő MI-ügynök-telepítéshez.**
 
 #### Hozzáadva
-- **🤖 docs/microsoft-foundry/agents.md**: Teljes körű útmutató:
-  - Mi az az AI ügynök és hogyan különböznek a chatbotoktól
-  - Három gyorsindítási ügynöksablon (Foundry Agents, Prompty, RAG)
-  - Ügynök architektúra minták (egy ügynök, RAG, több ügynök)
-  - Eszköz konfiguráció és testreszabás
-  - Megfigyelés és metrikák követése
-  - Költségszempontok és optimalizálás
-  - Gyakori hibakeresési szcenáriók
-  - Három gyakorlati feladat siker kritériumokkal
+- **🤖 docs/microsoft-foundry/agents.md**: Átfogó útmutató a következőkről:
+  - Mik az MI-ügynökök, és miben különböznek a csevegőrobotoktól
+  - Három ügynöksablon a gyors kezdéshez (Foundry Agents, Prompty, RAG)
+  - Ügynökarchitektúra-minták (egyetlen ügynök, RAG, több ügynök)
+  - Eszközök konfigurálása és testreszabása
+  - Monitorozás és metrikakövetés
+  - Költségmegfontolások és optimalizálás
+  - Gyakori hibaelhárítási esetek
+  - Három gyakorlati feladat sikerkritériumokkal
 
 #### Tartalmi felépítés
-- **Bevezető**: Ügynök fogalmak kezdőknek
-- **Gyors kezdés**: Ügynökök telepítése `azd init --template get-started-with-ai-agents`-fel
-- **Architektúra minták**: Ügynök minták vizuális ábrázolása
-- **Konfiguráció**: Eszköz beállítás és környezeti változók
-- **Megfigyelés**: Application Insights integráció
-- **Gyakorlatok**: Fokozatos gyakorlati tanulás (20-45 percenként)
+- **Bevezetés**: Ügynökkoncepciók kezdőknek
+- **Rövid útmutató**: Ügynökök telepítése ezzel: `azd init --template get-started-with-ai-agents`
+- **Architektúraminták**: Ügynökminták vizuális diagramjai
+- **Konfiguráció**: Eszközök beállítása és környezeti változók
+- **Monitorozás**: Application Insights-integráció
+- **Gyakorlatok**: Fokozatosan felépülő gyakorlati tanulás (Egyenként 20–45 perc)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
-#### DevContainer környezet frissítés
-**Ez a verzió frissíti a fejlesztői tároló konfigurációját modern eszközökkel és jobb alapértelmezett beállításokkal az AZD tanulási élményhez.**
+#### A DevContainer-környezet frissítése
+**Ez a verzió modern eszközökkel és jobb alapértelmezett beállításokkal frissíti a fejlesztői tároló konfigurációját az AZD-tanulási élmény javítása érdekében.**
 
 #### Módosítva
-- **🐳 Alapkép**: Frissítve `python:3.12-bullseye`-ről `python:3.12-bookworm`-re (legfrissebb Debian stabil)
-- **📛 Konténer neve**: Átnevezve a „Python 3”-ról „AZD for Beginners”-re az átláthatóságért
+- **🐳 Alaplemezkép**: Frissítve erről: `python:3.12-bullseye` erre: `python:3.12-bookworm` (a legújabb stabil Debian-verzió)
+- **📛 Tároló neve**: Az egyértelműség érdekében átnevezve „Python 3”-ról „AZD kezdőknek” névre
 
 #### Hozzáadva
-- **🔧 Új devcontainer funkciók**:
-  - `azure-cli` engedélyezett Bicep támogatással
-  - `node:20` (LTS verzió az AZD sablonokhoz)
-  - `github-cli` a sablonkezeléshez
-  - `docker-in-docker` a konténeralkalmazás telepítésekhez
+- **🔧 Új Dev Container-funkciók**:
+  - `azure-cli` Bicep-támogatással
+  - `node:20` (LTS-verzió AZD-sablonokhoz)
+  - `github-cli` sablonkezeléshez
+  - `docker-in-docker` konténeralkalmazások telepítéséhez
 
-- **🔌 Port továbbítás**: Előkonfigurált portok a gyakori fejlesztési igényekhez:
-  - 8000 (MkDocs előnézet)
+- **🔌 Porttovábbítás**: Előre konfigurált portok a gyakori fejlesztési feladatokhoz:
+  - 8000 (MkDocs-előnézet)
   - 3000 (Webalkalmazások)
   - 5000 (Python Flask)
   - 8080 (API-k)
 
-- **🧩 Új VS Code kiterjesztések**:
-  - `ms-python.vscode-pylance` - Fejlesztett Python IntelliSense
-  - `ms-azuretools.vscode-azurefunctions` - Azure Functions támogatás
-  - `ms-azuretools.vscode-docker` - Docker támogatás
+- **🧩 Új VS Code-bővítmények**:
+  - `ms-python.vscode-pylance` - Továbbfejlesztett Python IntelliSense
+  - `ms-azuretools.vscode-azurefunctions` - Azure Functions-támogatás
+  - `ms-azuretools.vscode-docker` - Docker-támogatás
   - `ms-azuretools.vscode-bicep` - Bicep nyelvi támogatás
-  - `ms-azure-devtools.azure-resource-groups` - Azure erőforrás kezelés
-  - `yzhang.markdown-all-in-one` - Markdown szerkesztés
-  - `DavidAnson.vscode-markdownlint` - Markdown linting
-  - `bierner.markdown-mermaid` - Mermaid diagram támogatás
-  - `redhat.vscode-yaml` - YAML támogatás (azure.yaml-hoz)
-  - `eamodio.gitlens` - Git vizualizáció
-  - `mhutchie.git-graph` - Git történelem
+  - `ms-azure-devtools.azure-resource-groups` - Azure-erőforrások kezelése
+  - `yzhang.markdown-all-in-one` - Markdown-szerkesztés
+  - `DavidAnson.vscode-markdownlint` - Markdown-lintelés
+  - `bierner.markdown-mermaid` - Mermaid-diagramok támogatása
+  - `redhat.vscode-yaml` - YAML-támogatás (az azure.yaml fájlhoz)
+  - `eamodio.gitlens` - Git-vizualizáció
+  - `mhutchie.git-graph` - Git-előzmények
 
-- **⚙️ VS Code beállítások**: Alapértelmezett beállítások hozzáadva a Python értelmezőhöz, automatikus formázás mentéskor és whitespace levágás
+- **⚙VS Code-beállítások**: Alapértelmezett beállításokat adtunk meg a Python-interpreterhez, mentéskori formázáshoz és a felesleges szóközök eltávolításához
 
-- **📦 Frissített requirements-dev.txt**:
-  - Hozzáadva MkDocs minify plugin
-  - Hozzáadva pre-commit a kódminőséghez
-  - Hozzáadva Azure SDK csomagok (azure-identity, azure-mgmt-resource)
+- **📦 A requirements-dev.txt frissítése**:
+  - Hozzáadtuk az MkDocs minify beépülő modult
+  - Hozzáadtuk a pre-commit eszközt a kódminőség biztosításához
+  - Azure SDK-csomagok hozzáadása (azure-identity, azure-mgmt-resource)
 
 #### Javítva
-- **Post-Create parancs**: Most ellenőrzi az AZD és Azure CLI telepítését konténer indításkor
+- **Létrehozás utáni parancs**: Mostantól ellenőrzi az AZD és az Azure CLI telepítését a konténer indításakor
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Kezdők számára barátságos README átdolgozás
-**Ez a verzió jelentősen javítja a README.md fájlt, hogy könnyebben érthető legyen kezdők számára, és alapvető erőforrásokat ad az AI fejlesztőknek.**
+#### Kezdőbarát README-átalakítás
+**Ez a verzió jelentősen hozzáférhetőbbé teszi a README.md fájlt a kezdők számára, és alapvető erőforrásokat ad az AI-fejlesztőknek.**
 
 #### Hozzáadva
-- **🆚 Azure CLI és AZD összehasonlítás**: Egyértelmű magyarázat, mikor melyik eszközt használjuk gyakorlati példákkal
-- **🌟 Awesome AZD linkek**: Közvetlen hivatkozások a közösségi sablongalériára és hozzájárulási erőforrásokra:
-  - [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) - 200+ készen álló telepítésre kész sablon
-  - [Sablon beküldése](https://github.com/Azure/awesome-azd/issues) - Közösségi hozzájárulás
-- **🎯 Gyors kezdési útmutató**: Egyszerűsített 3 lépéses kezdés (Telepítés → Bejelentkezés → Telepítés)
-- **📊 Tapasztalati alapú navigációs táblázat**: Világos útmutatás, honnan kezdjen a fejlesztő a tapasztalati szintje alapján
+- **🆚 Az Azure CLI és az AZD összehasonlítása**: Világos magyarázatot ad arra, mikor melyik eszközt érdemes használni, gyakorlati példákkal
+- **🌟 Hasznos AZD-hivatkozások**: Közvetlen hivatkozások a közösségi sablongalériához és a közreműködési erőforrásokhoz:
+  - [Hasznos AZD-sablonok galériája](https://azure.github.io/awesome-azd/) - Több mint 200, azonnal üzembe helyezhető sablon
+  - [Sablon beküldése](https://github.com/Azure/awesome-azd/issues) - Közösségi közreműködés
+- **🎯 Gyors útmutató az első lépésekhez**: Egyszerűsített, háromlépéses bevezető szakasz (Telepítés → Bejelentkezés → Üzembe helyezés)
+- **📊 Tapasztalat szerinti navigációs táblázat**: Egyértelmű útmutatás arról, hol érdemes kezdeni a fejlesztői tapasztalat alapján
 
 #### Módosítva
-- **README szerkezet**: Átszervezve a fokozatos felfedés érdekében - a legfontosabb információk először
-- **Bevezető szakasz**: Újraírásra került, hogy elmagyarázza „Az `azd up` varázsát” teljesen kezdőknek
-- **Ismétlődő tartalom eltávolítása**: Eltávolítva a duplikált hibakeresési szakasz
-- **Hibaelhárító parancsok**: Javított `azd logs` hivatkozás, hogy érvényes `azd monitor --logs`-t használjon
+- **A README felépítése**: Az információk fokozatos bemutatásához átrendeztük: előre kerültek a legfontosabbak
+- **Bevezető szakasz**: Átírtuk, hogy elmagyarázza „ `azd up`” fogalmát a teljesen kezdőknek
+- **Az ismétlődő tartalom eltávolítása**: Eltávolítottuk a hibaelhárítási szakasz ismétlődő példányát
+- **Hibaelhárítási parancsok**: Javítva `azd logs` hivatkozás érvényesre cserélve `azd monitor --logs`
 
 #### Javítva
-- **🔐 Hitelesítési parancsok**: Hozzáadva `azd auth login` és `azd auth logout` a cheat-sheet.md-hez
-- **Érvénytelen parancs hivatkozások**: Eltávolítva a fennmaradó `azd logs` a README hibaelhárítási szekcióból
+- **🔐 Hitelesítési parancsok**: Hozzáadtuk a következőt: `azd auth login` és a következőt: `azd auth logout` a cheat-sheet.md fájlhoz
+- **Érvénytelen parancsokra mutató hivatkozások**: Eltávolítottuk a README hibaelhárítási szakaszában még megmaradt következő elemeket: `azd logs` a README hibaelhárítási szakaszából
 
 #### Megjegyzések
-- **Hatókör**: Változtatások alkalmazva a fő README.md és resources/cheat-sheet.md fájlokon
-- **Célközönség**: Javítások kifejezetten az AZD-vel ismerkedő fejlesztők számára
+- **Hatókör**: A módosítások a fő README.md fájlra és a következő erőforrásra vonatkoznak:/cheat-sheet.md
+- **Célközönség**: A fejlesztések kifejezetten az AZD-ben még új fejlesztők igényeire készültek
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Azure Developer CLI parancs pontossági frissítés
-**Ez a kiadás kijavítja a nem létező AZD parancsokat az egész dokumentációban, biztosítva, hogy minden kódpélda érvényes Azure Developer CLI szintaxist használjon.**
+#### Az Azure Developer CLI-parancsok pontosságának frissítése
+**Ez a verzió kijavítja a dokumentációban szereplő, nem létező AZD-parancsokat, így minden kódpélda érvényes Azure Developer CLI-szintaxist használ.**
 
 #### Javítva
-- **🔧 Nem létező AZD parancsok eltávolítva**: Átfogó audit és javítás érvénytelen parancsokból:
-  - `azd logs` (nem létezik) → cserélve `azd monitor --logs`-re vagy Azure CLI alternatívákra
-  - `azd service` alparancsok (nem léteznek) → cserélve `azd show`-ra és Azure CLI-re
-  - `azd infra import/export/validate` (nem léteznek) → eltávolítva vagy érvényes alternatívával helyettesítve
-  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` zászlók (nem léteznek) → eltávolítva
-  - `azd provision --what-if/--rollback` zászlók (nem léteznek) → frissítve `--preview` használatára
-  - `azd config validate` (nem létezik) → cserélve `azd config list`-re
+- **🔧 A nem létező AZD-parancsok eltávolítva**: Az érvénytelen parancsok átfogó ellenőrzése és javítása:
+  - `azd logs` (nem létezik) → erre cserélve: `azd monitor --logs` vagy Azure CLI-alternatívák
+  - `azd service` alparancs nem létezik (nem léteznek) → erre cserélve: `azd show` és Azure CLI
+  - `azd infra import/export/validate` (nem léteznek) → eltávolítva vagy érvényes alternatívára cserélve
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` jelzők (nem léteznek) → eltávolítva
+  - `azd provision --what-if/--rollback` jelzők (nem léteznek) → frissítve a következő használatára: `--preview`
+  - `azd config validate` (nem létezik) → erre cserélve: `azd config list`
   - `azd info`, `azd history`, `azd metrics` (nem léteznek) → eltávolítva
 
-- **📚 Parancsjavításokkal frissített fájlok**:
-  - `resources/cheat-sheet.md`: Jelentős átdolgozás a parancsreferenciában
-  - `docs/deployment/deployment-guide.md`: Javított visszagörgetési és telepítési stratégiák
-  - `docs/troubleshooting/debugging.md`: Kijavított naplóelemző szekciók
-  - `docs/troubleshooting/common-issues.md`: Frissített hibaelhárító parancsok
-  - `docs/troubleshooting/ai-troubleshooting.md`: Javított AZD hibakeresési rész
-  - `docs/getting-started/azd-basics.md`: Kijavított monitorozási parancsok
-  - `docs/getting-started/first-project.md`: Frissített monitorozási és hibakeresési példák
-  - `docs/getting-started/installation.md`: Javított segítség és verzió példák
-  - `docs/pre-deployment/application-insights.md`: Kijavított naplómegtekintési parancsok
-  - `docs/pre-deployment/coordination-patterns.md`: Javított ügynök hibakereső parancsok
+- **📚 A parancsjavításokkal frissített fájlok**:
+  - `resources/cheat-sheet.md`: A parancsreferencia jelentős átdolgozása
+  - `docs/deployment/deployment-guide.md`: A visszaállítási és üzembe helyezési stratégiák javítása
+  - `docs/troubleshooting/debugging.md`: A naplóelemzési szakaszok javítása
+  - `docs/troubleshooting/common-issues.md`: A hibaelhárítási parancsok frissítése
+  - `docs/troubleshooting/ai-troubleshooting.md`: Az AZD-hibakeresési szakasz javítása
+  - `docs/getting-started/azd-basics.md`: A megfigyelési parancsok javítása
+  - `docs/getting-started/first-project.md`: A megfigyelési és hibakeresési példák frissítése
+  - `docs/getting-started/installation.md`: A súgó- és verziópéldák javítása
+  - `docs/pre-deployment/application-insights.md`: A naplók megtekintésére szolgáló parancsok javítása
+  - `docs/pre-deployment/coordination-patterns.md`: Az ügynökök hibakeresési parancsainak javítása
 
-- **📝 Verzióhivatkozás frissítve**: 
-  - `docs/getting-started/installation.md`: A keménykódolt `1.5.0` verziót generikus `1.x.x`-ra cseréltük, linkkel a kiadásokhoz
+- **📝 A verzióhivatkozás frissítve**: 
+  - `docs/getting-started/installation.md`: A rögzített `1.5.0` verzió általánosra cserélve: `1.x.x` a kiadásokra mutató hivatkozással
 
-#### Megváltozott
-- **Rollback stratégiák**: Dokumentáció frissítve Git-alapú rollback használatára (AZD nem támogatja natív rollback funkciót)
-- **Naplómegtekintés**: `azd logs` hivatkozások lecserélve `azd monitor --logs`, `azd monitor --live` és Azure CLI parancsokra
-- **Teljesítmény szekció**: Eltávolítva nem létező párhuzamos/incrementális telepítési zászlók, helyettesítve érvényes alternatívákkal
+#### Módosítva
+- **Visszaállítási stratégiák**: A dokumentáció frissítve Git-alapú visszaállítás használatára (Az AZD nem rendelkezik beépített visszaállítási funkcióval)
+- **Naplók megtekintése**: A következőkre mutató hivatkozásokat lecseréltük: `azd logs` a következőre: `azd monitor --logs`, `azd monitor --live`, valamint Azure CLI-parancsokra
+- **Teljesítményről szóló szakasz**: Eltávolítottuk a nem létező párhuzamos/és növekményes üzembe helyezési jelzőket, és érvényes alternatívákat adtunk meg
 
-#### Műszaki részletek
-- **Érvényes AZD parancsok**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
-- **Érvényes azd monitor zászlók**: `--live`, `--logs`, `--overview`
+#### Technikai részletek
+- **Érvényes AZD-parancsok**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
+- **Érvényes azd monitor jelzők**: `--live`, `--logs`, `--overview`
 - **Eltávolított funkciók**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
 #### Megjegyzések
-- **Ellenőrzés**: Parancsok validálva Azure Developer CLI v1.23.x verzióval
+- **Ellenőrzés**: A parancsokat az Azure Developer CLI v1.23.x verziójával ellenőriztük
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Műhely befejezése és dokumentáció minőségi frissítése
-**Ez a verzió befejezi az interaktív műhely modulokat, javítja a törött dokumentációs linkeket, és növeli az általános tartalom minőségét a Microsoft AZD-t használó MI fejlesztők számára.**
+#### A workshop befejezése és a dokumentáció minőségének javítása
+**Ez a verzió befejezi az interaktív workshopmodulokat, kijavítja az összes hibás dokumentációs hivatkozást, és javítja a Microsoft AZD-t használó AI-fejlesztőknek szóló tartalom általános minőségét.**
 
 #### Hozzáadva
-- **📝 CONTRIBUTING.md**: Új hozzájárulási útmutató dokumentum tartalommal:
-  - Egyértelmű utasítások hibák bejelentéséhez és módosítások javaslatához
-  - Dokumentációs szabványok új tartalomra
-  - Kódpéldák iránymutatásai és commit üzenet konvenciók
-  - Közösségi részvétel információk
+- **📝 CONTRIBUTING.md**: Új, közreműködési irányelveket tartalmazó dokumentum, amely a következőket tartalmazza:
+  - Egyértelmű útmutató a problémák bejelentéséhez és a módosítások javaslatához
+  - Dokumentációs szabványok az új tartalmakhoz
+  - Útmutató a kódpéldákhoz és a commitüzenetekre vonatkozó konvenciók
+  - Tájékoztatás a közösségi részvételről
 
 #### Befejezve
-- **🎯 Műhely modul 7 (Összefoglalás)**: Teljesen befejezett összefoglaló modul:
-  - Átfogó összefoglaló a műhely eredményeiről
-  - Fontos fogalmak magyarázata az AZD-ről, sablonokról és Microsoft Foundry-ról
-  - Tanulási út folytatási ajánlások
-  - Műhely kihívás gyakorlatok nehézségi besorolással
-  - Közösségi visszajelzések és támogatási linkek
+- **🎯 7. workshopmodul (Összegzés)**: Teljesen elkészült összegző modul, amely a következőket tartalmazza:
+  - A workshop eredményeinek átfogó összefoglalása
+  - A fő elsajátított fogalmakat bemutató szakasz az AZD-ről, a sablonokról és a Microsoft Foundryról
+  - Javaslatok a tanulási út folytatásához
+  - Workshop-kihívások nehézségi besorolással
+  - Közösségi visszajelzési és támogatási hivatkozások
 
-- **📚 Műhely modul 3 (Szétszedés)**: Frissített tanulási célok:
-  - GitHub Copilot aktiválás MCP szerverekkel
-  - AZD sablon mappa szerkezeti megértése
-  - Infrastructure-as-code (Bicep) szervezési minták
-  - Gyakorlati lab instrukciók
+- **📚 3. workshopmodul (Felépítés feltárása)**: Frissített tanulási célok, amelyek a következőket tartalmazzák:
+  - Útmutató a GitHub Copilot MCP-kiszolgálókkal való aktiválásához
+  - Az AZD-sablonok mappaszerkezetének megismerése
+  - Infrastruktúra kódként (Bicep) szervezési minták
+  - Gyakorlati labor útmutatója
 
-- **🔧 Műhely modul 6 (Lebontás)**: Befejezve:
-  - Erőforrás takarítás és költségmenedzsment célok
-  - `azd down` használata biztonságos infrastruktúra felszámoláshoz
-  - Puha törlésű kognitív szolgáltatások helyreállítási útmutató
-  - Bónusz felfedező feladatok GitHub Copilot és Azure Portal használatával
+- **🔧 6. workshopmodul (Erőforrások lebontása)**: Befejezve, többek között a következőkkel:
+  - Az erőforrások eltávolítására és a költségek kezelésére vonatkozó célkitűzések
+  - `azd down` használata az infrastruktúra biztonságos megszüntetéséhez
+  - Útmutató a logikailag törölt Cognitive Services-erőforrások helyreállításához
+  - Kiegészítő felfedező feladatok a GitHub Copilothoz és az Azure Portalhoz
 
 #### Javítva
-- **🔗 Törött linkek javítása**: Több mint 15 törött belső dokumentációs link javítva:
-  - `docs/ai-foundry/ai-model-deployment.md`: microsoft-foundry-integration.md útvonalak javítva
-  - `docs/troubleshooting/ai-troubleshooting.md`: ai-model-deployment.md és production-ai-practices.md útvonalak javítva
-  - `docs/getting-started/first-project.md`: Nem létező cicd-integration.md helyett deployment-guide.md
-  - `examples/retail-scenario.md`: FAQ és hibaelhárítási útmutató útvonalak javítva
-  - `examples/container-app/microservices/README.md`: Tanfolyam főoldal és deployment guide útvonalak javítva
-  - `resources/faq.md` és `resources/glossary.md`: AI fejezet hivatkozások frissítve
-  - `course-outline.md`: Oktatói útmutató és AI műhely lab hivatkozások javítva
+- **🔗 Hibás hivatkozások javítása**: Több mint 15 hibás belső dokumentációs hivatkozást javítottunk:
+  - `docs/ai-foundry/ai-model-deployment.md`: Javítottuk a microsoft-foundry-integration.md fájlra mutató útvonalakat
+  - `docs/troubleshooting/ai-troubleshooting.md`: Javítottuk az ai-model-deployment.md és a production-ai-practices.md fájlokra mutató útvonalakat
+  - `docs/getting-started/first-project.md`: A nem létező cicd-integration.md fájlt a deployment-guide.md fájlra cseréltük
+  - `examples/retail-scenario.md`: Javítottuk a GYIK-re és a hibaelhárítási útmutatóra mutató útvonalakat
+  - `examples/container-app/microservices/README.md`: Javítottuk a kurzus főoldalára és az üzembe helyezési útmutatóra mutató útvonalakat
+  - `resources/faq.md` és `resources/glossary.md`: Frissítettük az AI-fejezetre mutató hivatkozásokat
+  - `course-outline.md`: Javítottuk az oktatói útmutatóra és az AI-workshop laborára mutató hivatkozásokat
 
-- **📅 Műhely állapot banner**: Frissítve "Építés alatt" helyett aktív műhely státuszra, dátum: 2026 február
+- **📅 Workshopállapot-jelvény**: A „Folyamatban” állapotot aktív workshopállapotra frissítettük, 2026. februári dátummal
 
-- **🔗 Műhely navigáció**: Javított törött navigációs linkek a műhely README.md-ben, amelyek nem létező lab-1-azd-basics mappára mutattak
+- **🔗 Workshopnavigáció**: Javítottuk a workshop README.md fájljában található hibás navigációs hivatkozásokat, amelyek a nem létező lab-1-azd-basics mappára mutattak
 
-#### Megváltozott
-- **Műhely bemutató**: Eltávolítva az "építés alatt" figyelmeztetés, a műhely most már kész és használatra kész
-- **Navigációs konzisztencia**: Biztosítva, hogy minden műhely modul megfelelő modulközi navigációval rendelkezzen
-- **Tanulási útvonal hivatkozások**: Frissítve a fejezet áthivatkozások a helyes microsoft-foundry útvonalak használatára
+#### Módosítva
+- **Workshop bemutatója**: Eltávolítottuk a „folyamatban” figyelmeztetést; a workshop most már kész és használatra alkalmas
+- **A navigáció következetessége**: Biztosítottuk, hogy minden workshopmodul megfelelő modulközi navigációval rendelkezzen
+- **A tanulási út hivatkozásai**: A fejezetek közötti hivatkozásokat a helyes microsoft-foundry útvonalak használatára frissítettük
 
 #### Ellenőrizve
-- ✅ Minden angol markdown fájl érvényes belső linkekkel rendelkezik
-- ✅ A 0-7 műhely modulok teljesek a tanulási célokkal
+- ✅ Minden angol nyelvű Markdown-fájl belső hivatkozásai érvényesek
+- ✅ A 0–7. workshopmodul elkészült, tanulási célkitűzésekkel együtt
 - ✅ A fejezetek és modulok közötti navigáció megfelelően működik
-- ✅ Tartalom alkalmas Microsoft AZD-t használó AI fejlesztők számára
-- ✅ Kezdők számára is barátságos nyelvezet és struktúra
-- ✅ A CONTRIBUTING.md egyértelmű útmutatást nyújt a közösségi hozzájárulóknak
+- ✅ A tartalom megfelel a Microsoft AZD-t használó AI-fejlesztők igényeinek
+- ✅ Végig megőriztük a kezdőbarát nyelvezetet és felépítést
+- ✅ A CONTRIBUTING.md egyértelmű útmutatást ad a közösség közreműködőinek
 
-#### Műszaki megvalósítás
-- **Link ellenőrzés**: Automatizált PowerShell szkript ellenőrizte az összes .md belső linket
-- **Tartalom átvizsgálás**: Kézi áttekintés a műhely teljességére és kezdőbarátságára
-- **Navigációs rendszer**: Konzisztens fejezet és modul navigációs minták alkalmazva
+#### Technikai megvalósítás
+- **Hivatkozások ellenőrzése**: Egy automatizált PowerShell-szkript ellenőrizte az összes belső .md hivatkozást
+- **Tartalom-ellenőrzés**: A workshop teljességének és kezdőbarát jellegének kézi ellenőrzése
+- **Navigációs rendszer**: Következetes fejezet- és modulnavigációs minták alkalmazása
 
 #### Megjegyzések
-- **Hatókör**: Változtatások kizárólag az angol dokumentációban
-- **Fordítások**: Fordítási mappák ebben a verzióban nem frissültek (automatikus fordítás később szinkronizálva lesz)
-- **Műhely időtartam**: Mostantól a teljes műhely 3-4 órányi gyakorlatot biztosít
+- **Hatókör**: A módosítások csak az angol nyelvű dokumentációra vonatkoznak
+- **Fordítások**: Ebben a verzióban a fordítási mappák nem frissültek (az automatikus fordítás később szinkronizálja őket)
+- **A workshop időtartama**: A teljes workshop most 3–4 órányi gyakorlati tanulást biztosít
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Haladó dokumentáció: Monitorozás, biztonság és több ügynökös minták
-**Ez a verzió átfogó A kategóriás leckéket ad az Application Insights integrációról, hitelesítési mintákról és több ügynök kooperációról produkciós telepítésekhez.**
+#### Haladó dokumentáció: megfigyelés, biztonság és többügynökös minták
+**Ez a verzió átfogó, kiváló minőségű leckéket ad az Application Insights integrációjáról, a hitelesítési mintákról és az éles üzembe helyezések többügynökös koordinációjáról.**
 
 #### Hozzáadva
-- **📊 Application Insights integrációs lecke**: a `docs/pre-deployment/application-insights.md`-ban:
-  - AZD-központú telepítés automatikus előkészítéssel
-  - Teljes Bicep sablonok az Application Insights + Log Analytics számára
-  - Működő Python alkalmazások egyedi telemetriával (1,200+ sor)
-  - AI/LLM monitorozási minták (Microsoft Foundry Modellek token/költség nyomon követése)
-  - 6 Mermaid diagram (architektúra, elosztott lekövetés, telemetria folyamat)
-  - 3 gyakorlati feladat (riasztások, irányítópultok, AI monitorozás)
-  - Kusto lekérdezés példák és költségoptimalizációs stratégiák
-  - Élő mérőszám streaming és valós idejű hibakeresés
-  - 40-50 perces tanulási idő, produkcióra kész mintákkal
+- **📊 Application Insights-integrációs lecke**: az alábbiakban: `docs/pre-deployment/application-insights.md`:
+  - AZD-központú üzembe helyezés automatikus kiépítéssel
+  - Teljes Bicep-sablonok az Application Insights és a Log Analytics számára
+  - Működő Python-alkalmazások egyéni telemetriával (Több mint 1200 sor)
+  - AI- és/LLM-megfigyelési minták (Microsoft Foundry-modellek tokenjeinek/költségkövetése)
+  - 6 Mermaid-diagram (architektúra, elosztott nyomkövetés, telemetriai adatfolyam)
+  - 3 gyakorlati feladat (riasztások, irányítópultok, AI-megfigyelés)
+  - Kusto-lekérdezési példák és költségoptimalizálási stratégiák
+  - Élő metrikastreamelés és valós idejű hibakeresés
+  - 40–50 perces tanulási idő, éles környezetben alkalmazható mintákkal
 
-- **🔐 Hitelesítési és biztonsági minták leckéje**: a `docs/getting-started/authsecurity.md`-ben:
-  - 3 hitelesítési minta (kapcsolati stringek, Key Vault, kezelt azonosító)
-  - Teljes Bicep infrastruktúra-sablonok biztonságos telepítéshez
-  - Node.js alkalmazás-kód Azure SDK integrációval
-  - 3 teljes gyakorlat (kezelt azonosító engedélyezése, felhasználó hozzárendelt azonosító, Key Vault forgatás)
-  - Biztonsági legjobb gyakorlatok és RBAC konfigurációk
+- **🔐 Hitelesítési és biztonsági mintákról szóló lecke**: az alábbiakban: `docs/getting-started/authsecurity.md`:
+  - 3 hitelesítési minta (kapcsolati karakterláncok, Key Vault, felügyelt identitás)
+  - Teljes Bicep-infrastruktúrasablonok biztonságos üzembe helyezésekhez
+  - Node.js-alkalmazáskód Azure SDK-integrációval
+  - 3 teljes gyakorlat (felügyelt identitás, felhasználó által hozzárendelt identitás és Key Vault-forgatás beállítása)
+  - Biztonsági ajánlott eljárások és RBAC-konfigurációk
   - Hibaelhárítási útmutató és költségelemzés
-  - Produkcióra kész jelszó nélküli hitelesítési minták
+  - Éles használatra kész, jelszó nélküli hitelesítési minták
 
-- **🤖 Több ügynök együttműködési minták leckéje**: a `docs/pre-deployment/coordination-patterns.md`-ban:
-  - 5 koordinációs minta (sorozatos, párhuzamos, hierarchikus, eseményvezérelt, konszenzus)
-  - Teljes orchestrátor szolgáltatás implementáció (Python/Flask, 1,500+ sor)
-  - 3 specializált ügynök implementáció (Kutató, Író, Szerkesztő)
-  - Service Bus integráció üzenetsorozáshoz
-  - Cosmos DB állapotkezelés elosztott rendszerekhez
-  - 6 Mermaid diagram az ügynök interakciókról
-  - 3 haladó gyakorlat (timeout kezelés, újrapróbálkozási logika, áramkör megszakító)
-  - Költség lebontás (240-565 $/hónap) optimalizációs stratégiákkal
-  - Application Insights integráció monitorozáshoz
+- **🤖 Többügynökös koordinációs mintákról szóló lecke**: az alábbiakban: `docs/pre-deployment/coordination-patterns.md`:
+  - 5 koordinációs minta (szekvenciális, párhuzamos, hierarchikus, eseményvezérelt, konszenzusalapú)
+  - Teljes koordinátorszolgáltatás-megvalósítás (Python- és/Flask-kód, több mint 1500 sor)
+  - 3 specializált ügynök megvalósítása (Kutató, Író, Szerkesztő)
+  - Service Bus-integráció az üzenetek sorba állításához
+  - Cosmos DB-állapotkezelés elosztott rendszerekhez
+  - 6 Mermaid-diagram az ügynökök közötti interakciókról
+  - 3 haladó gyakorlat (időtúllépés kezelése, újrapróbálkozási logika, megszakítóáramkör-minta)
+  - Költségbontás ($240-565/hónap) optimalizálási stratégiákkal
+  - Application Insights-integráció a megfigyeléshez
 
-#### Fejlesztve
-- **Telepítés előtti fejezet**: Most átfogó monitorozási és koordinációs mintákat tartalmaz
-- **Kezdő lépések fejezet**: Fejlesztve professzionális hitelesítési mintákkal
-- **Produckiós érettség**: Teljes lefedettség biztonságtól megfigyelhetőségig
-- **Kurzus vázlat**: Frissítve az új leckék hivatkozására a 3. és 6. fejezetben
+#### Továbbfejlesztve
+- **Üzembe helyezés előtti fejezet**: Most már átfogó megfigyelési és koordinációs mintákat is tartalmaz
+- **Bevezető fejezet**: Professzionális hitelesítési mintákkal bővítve
+- **Éles környezetre való felkészültség**: Teljes körű lefedettség a biztonságtól a megfigyelhetőségig
+- **Kurzusvázlat**: Frissítve az új, 3. és 6. fejezetben szereplő leckékre mutató hivatkozásokkal
 
-#### Megváltozott
-- **Tanulási folyamat**: Jobb integráció a biztonság és monitorozás terén a kurzus során
-- **Dokumentáció minőség**: Következetes A kategóriás színvonal (95-97%) az új leckéknél
-- **Termelési minták**: Teljes körű lefedettség vállalati telepítésekhez
+#### Módosítva
+- **Tanulási folyamat**: A biztonság és a megfigyelés jobb integrációja a teljes kurzusban
+- **Dokumentáció minősége**: Az új leckék egységesen kiváló minőségűek (95-97%) az új leckékben
+- **Éles környezetre kész minták**: Teljes körű lefedettség a vállalati üzembe helyezésekhez
 
-#### Javítva
-- **Fejlesztői élmény**: Egyértelmű út a fejlesztéstől a termelési monitorozásig
-- **Biztonsági szabványok**: Professzionális hitelesítési és titokkezelési minták
-- **Megfigyelhetőség**: Teljes Application Insights integráció AZD-vel
-- **AI munkaterhelések**: Speciális monitorozás Microsoft Foundry Modelleknek és több ügynökös rendszereknek
+#### Továbbfejlesztve
+- **Fejlesztői élmény**: Egyértelmű út a fejlesztéstől az éles környezet megfigyeléséig
+- **Biztonsági szabványok**: Professzionális minták a hitelesítéshez és a titkok kezeléséhez
+- **Megfigyelhetőség**: Teljes Application Insights-integráció AZD-vel
+- **AI-munkaterhelések**: Specializált megfigyelés Microsoft Foundry-modellekhez és többügynökös rendszerekhez
 
 #### Ellenőrizve
-- ✅ Minden lecke teljes működő kódot tartalmaz (nem csak részleteket)
-- ✅ Mermaid diagramok a vizuális tanuláshoz (összesen 19 három leckében)
-- ✅ Gyakorlati feladatok ellenőrzési lépésekkel (összesen 9)
-- ✅ Produkcióra kész Bicep sablonok telepíthetők `azd up` használatával
-- ✅ Költségelemzés és optimalizációs stratégiák
-- ✅ Hibaelhárítási útmutatók és legjobb gyakorlatok
-- ✅ Tudásellenőrző pontok parancsokkal
+- ✅ Minden lecke teljes, működő kódot tartalmaz (nem csupán kódrészleteket)
+- ✅ Mermaid-diagramok a vizuális tanuláshoz (összesen 19 diagram a 3 leckében)
+- ✅ Gyakorlati feladatok ellenőrzési lépésekkel (összesen 9 feladat)
+- ✅ Éles környezetben használható Bicep-sablonok, amelyek a következővel telepíthetők: `azd up`
+- ✅ Költségelemzések és optimalizálási stratégiák
+- ✅ Hibaelhárítási útmutatók és ajánlott eljárások
+- ✅ Tudásellenőrző pontok ellenőrző parancsokkal
 
-#### Dokumentáció értékelési eredmények
-- **docs/pre-deployment/application-insights.md**: - Átfogó monitorozási útmutató
+#### Dokumentációértékelési eredmények
+- **docs/pre-deployment/application-insights.md**: - Átfogó megfigyelési útmutató
 - **docs/getting-started/authsecurity.md**: - Professzionális biztonsági minták
-- **docs/pre-deployment/coordination-patterns.md**: - Haladó több ügynök architektúrák
-- **Összesen új tartalom**: - Következetes magas minőségi színvonal
+- **docs/pre-deployment/coordination-patterns.md**: - Haladó többügynökös architektúrák
+- **Összességében új tartalom**: - Következetesen magas minőségi színvonal
 
-#### Műszaki megvalósítás
-- **Application Insights**: Log Analytics + egyedi telemetria + elosztott lekövetés
-- **Hitelesítés**: Kezelt azonosító + Key Vault + RBAC minták
-- **Több ügynök**: Service Bus + Cosmos DB + Container Apps + orchestráció
-- **Monitorozás**: Élő metríkák + Kusto lekérdezések + riasztások + irányítópultok
-- **Költségmenedzsment**: Mintavételi stratégiák, adatmegőrzési szabályok, költségkeret szabályozás
+#### Technikai megvalósítás
+- **Application Insights**: Log Analytics &#43; egyéni telemetria &#43; elosztott nyomkövetés
+- **Hitelesítés**: Felügyelt identitás &#43; Key Vault &#43; RBAC&#45;minták
+- **Többügynökös rendszer**: Service Bus &#43; Cosmos DB &#43; Container Apps &#43; vezénylés
+- **Felügyelet**: Élő metrikák &#43; Kusto&#45;lekérdezések &#43; riasztások &#43; irányítópultok
+- **Költségkezelés**: Mintavételezési stratégiák, megőrzési szabályzatok, költségkeret&#45;vezérlők
 
 ### [v3.7.0] - 2025-11-19
 
-#### Dokumentáció minőségjavítások és új Microsoft Foundry Models példa
-**Ez a verzió javítja a dokumentáció minőségét az egész tárolóban, és hozzáad egy teljes Microsoft Foundry Models telepítési példát gpt-4.1 csevegőfelülettel.**
+#### A dokumentáció minőségének javítása és új Microsoft Foundry Models&#45;példa
+**Ez a verzió javítja a tárház dokumentációjának minőségét, és egy teljes, gpt&#45;4&#46;1&#45;es csevegőfelülettel rendelkező Microsoft Foundry Models&#45;telepítési példával bővíti azt.**
 
 #### Hozzáadva
-- **🤖 Microsoft Foundry Models csevegő példa**: Teljes gpt-4.1 telepítés működő implementációval a `examples/azure-openai-chat/`-ban:
-  - Teljes Microsoft Foundry Models infrastruktúra (gpt-4.1 modell telepítés)
-  - Python parancssoros csevegőfelület beszélgetési előzményekkel
-  - Key Vault integráció biztonságos API kulcs tároláshoz
-  - Token használat követése és költségbecslés
-  - Korlátozás és hibakezelés
-  - Átfogó README 35-45 perces telepítési útmutatóval
-  - 11 produkcióra kész fájl (Bicep sablonok, Python alkalmazás, konfiguráció)
-- **📚 Dokumentációs gyakorlatok**: Hozzáadva gyakorlati feladatok a konfigurációs útmutatóhoz:
-  - 1. gyakorlat: Több környezet konfiguráció (15 perc)
-  - 2. gyakorlat: Titokkezelési gyakorlat (10 perc)
-  - Egyértelmű sikerkritériumok és ellenőrzési lépések
-- **✅ Telepítés ellenőrzése**: Hozzáadva ellenőrzési rész a telepítési útmutatóhoz:
-  - Állapotellenőrzési eljárások
-  - Sikerkritérium lista
-  - Minden telepítési parancs várható kimenetei
+- **🤖 Microsoft Foundry Models&#45;csevegőpélda**: Teljes gpt&#45;4&#46;1&#45;telepítés működő megvalósítással a következőben&#58; `examples/azure-openai-chat/`:
+  - Teljes Microsoft Foundry Models&#45;infrastruktúra (gpt&#45;4&#46;1&#45;modell telepítése)
+  - Python&#45;alapú parancssori csevegőfelület beszélgetési előzményekkel
+  - Key Vault&#45;integráció az API&#45;kulcs biztonságos tárolásához
+  - Tokenhasználat követése és költségbecslés
+  - Sebességkorlátozás és hibakezelés
+  - Átfogó README 35–45 perces telepítési útmutatóval
+  - 11 éles használatra kész fájl (Bicep&#45;sablonok, Python&#45;alkalmazás, konfiguráció)
+- **📚 Dokumentációs gyakorlatok**: Gyakorlati feladatok hozzáadva a konfigurációs útmutatóhoz&#58;
+  - 1&#46; gyakorlat&#58; Többkörnyezetes konfiguráció (15 perc)
+  - 2&#46; gyakorlat&#58; Titokkezelési gyakorlat (10 perc)
+  - Világos sikerkritériumok és ellenőrzési lépések
+- **✅ A telepítés ellenőrzése**: Ellenőrzési rész hozzáadva a telepítési útmutatóhoz&#58;
+  - Állapot&#45;ellenőrzési eljárások
+  - Sikerkritériumok ellenőrzőlistája
+  - Az összes telepítési parancs várt kimenete
   - Gyors hibaelhárítási referencia
 
-#### Fejlesztve
-- **examples/README.md**: Frissítve A kategóriás minőségre (93%):
-  - Hozzáadva azure-openai-chat az összes releváns szekcióhoz
-  - Egyedi példák száma 3-ról 4-re növelve
-  - Hozzáadva az AI Alkalmazás példák táblázatához
-  - Beillesztve az Intermedier felhasználóknak szóló Gyors indulásba
-  - Beillesztve a Microsoft Foundry Sablonok szekcióba
-  - Frissítve az Összehasonlító mátrix és technológiai keresések szekciók
-- **Dokumentáció minősége**: Javított B+ (87%) → A- (92%) a docs mappában:
-  - Várt kimenetek hozzáadva kritikus parancs példákhoz
-  - Ellenőrzési lépések beillesztve konfigurációs változásokhoz
-  - Gyakorlati feladatokkal bővített tapasztalati tanulás
+#### Továbbfejlesztve
+- **példák/README.md**: A minőség A fokozatra javítva (93%):
+  - Az azure&#45;openai&#45;chat hozzáadva minden releváns szakaszhoz
+  - A helyi példák száma 3&#45;ról 4&#45;re módosítva
+  - Hozzáadva az AI&#45;alkalmazáspéldák táblázatához
+  - Integrálva a középhaladó felhasználóknak szóló gyors üzembe helyezési útmutatóba
+  - Hozzáadva a Microsoft Foundry&#45;sablonok szakaszhoz
+  - Frissítve az összehasonlító mátrix és a technológiai áttekintés szakaszai
+- **A dokumentáció minősége**: Javítva&#58; B&#43; (87%) → A- (92%) a docs mappában&#58;
+  - Várt kimenetek hozzáadva a kritikus parancspéldákhoz
+  - Ellenőrzési lépések hozzáadva a konfiguráció módosításaihoz
+  - A gyakorlati feladatokkal továbbfejlesztett gyakorlati tanulás
 
-#### Megváltozott
-- **Tanulási előrehaladás**: Jobb AI példák integrációja középhaladó tanulók számára
-- **Dokumentációs struktúra**: Több cselekvőképes gyakorlat egyértelmű eredményekkel
-- **Ellenőrzési folyamat**: Nyilvánvaló sikerfeltételek hozzáadva kulcsfontosságú munkafolyamatokhoz
+#### Módosítva
+- **Tanulási folyamat**: Az AI&#45;példák jobb integrálása a középhaladó tanulók számára
+- **Dokumentációs struktúra**: Hasznosabb, egyértelmű eredményekkel záruló gyakorlatok
+- **Ellenőrzési folyamat**: Kifejezett sikerkritériumok hozzáadva a legfontosabb munkafolyamatokhoz
 
-#### Fejlesztett
-- **Fejlesztői élmény**: Microsoft Foundry Models telepítése most 35-45 perc (összetett alternatívákhoz képest 60-90)
-- **Költség átláthatóság**: Egyértelmű költségbecslés ($50-200/hónap) a Microsoft Foundry Models példához
-- **Tanulási út**: AI fejlesztők számára világos belépési pont az azure-openai-chat segítségével
+#### Továbbfejlesztve
+- **Fejlesztői élmény**: A Microsoft Foundry Models telepítése most 35–45 percet vesz igénybe (a bonyolult alternatívákra jellemző 60–90 perccel szemben)
+- **Költségek átláthatósága**: Egyértelmű költségbecslések ($50-200/hónap) a Microsoft Foundry Models&#45;példához
+- **Tanulási útvonal**: Az AI&#45;fejlesztők számára egyértelmű kiindulópontot kínál az azure&#45;openai&#45;chat
 - **Dokumentációs szabványok**: Következetes várt kimenetek és ellenőrzési lépések
 
-#### Ellenőrzött
-- ✅ Microsoft Foundry Models példa teljesen működőképes `azd up`-val
+#### Ellenőrizve
+- ✅ A Microsoft Foundry Models&#45;példa teljesen működőképes a következővel&#58; `azd up`
 - ✅ Mind a 11 megvalósítási fájl szintaktikailag helyes
-- ✅ README utasítások megfelelnek a tényleges telepítési tapasztalnak
-- ✅ Dokumentáció linkek frissítve több mint 8 helyen
-- ✅ Példa index pontosan tükrözi a 4 helyi példát
-- ✅ Nincsenek duplikált külső linkek a táblázatokban
+- ✅ A README utasításai megfelelnek a tényleges telepítési tapasztalatnak
+- ✅ A dokumentációs hivatkozások frissítve több mint 8 helyen
+- ✅ A példák indexe pontosan 4 helyi példát tartalmaz
+- ✅ Nincsenek ismétlődő külső hivatkozások a táblázatokban
 - ✅ Minden navigációs hivatkozás helyes
 
 #### Technikai megvalósítás
-- **Microsoft Foundry Models architektúra**: gpt-4.1 + Key Vault + Container Apps minta
-- **Biztonság**: Managed Identity használatra kész, titkok Key Vault-ban
-- **Monitorozás**: Application Insights integráció
-- **Költségkezelés**: Token követés és használat optimalizálása
+- **Microsoft Foundry&#45;architektúra**: gpt&#45;4&#46;1 &#43; Key Vault &#43; Container Apps&#45;minta
+- **Biztonság**: Felügyelt identitásra előkészítve, a titkok a Key Vaultban
+- **Felügyelet**: Application Insights&#45;integráció
+- **Költségkezelés**: Tokenkövetés és használatoptimalizálás
 - **Telepítés**: Egyetlen `azd up` parancs a teljes beállításhoz
 
 ### [v3.6.0] - 2025-11-19
 
-#### Nagy frissítés: Container App telepítési példák
-**Ez a verzió átfogó, éles használatra kész konténeralkalmazás telepítési példákat mutat be Azure Developer CLI (AZD) használatával, teljes dokumentációval és a tanulási útba történő integrációval.**
+#### Jelentős frissítés&#58; Container App&#45;telepítési példák
+**Ez a verzió átfogó, éles használatra kész példákat mutat be konténeralkalmazások telepítésére az Azure Developer CLI használatával (AZD), teljes dokumentációval és a tanulási útvonalba integrálva.**
 
 #### Hozzáadva
-- **🚀 Container App példák**: Új helyi példák a `examples/container-app/`-ban:
-  - [Master Guide](examples/container-app/README.md): Teljes áttekintés konténerizált telepítésekről, gyors indítás, éles környezet és fejlett minták
-  - [Simple Flask API](../../examples/container-app/simple-flask-api): Kezdőknek szánt REST API skálázáshoz nulláig, egészségvizsgálatokkal, monitorozással és hibakereséssel
-  - [Microservices Architecture](../../examples/container-app/microservices): Éles kész többszolgáltatásos telepítés (API Gateway, Product, Order, User, Notification), aszinkron üzenetküldés, Service Bus, Cosmos DB, Azure SQL, elosztott lekövetés, blue-green/canary telepítés
-- **Legjobb gyakorlatok**: Biztonság, monitorozás, költségoptimalizálás és CI/CD útmutató konténerizált munkaterhelésekhez
-- **Kód példák**: Teljes `azure.yaml`, Bicep sablonok és többnyelvű szolgáltatásmegvalósítások (Python, Node.js, C#, Go)
-- **Tesztelés és hibakeresés**: Végpontokat lefedő teszt forgatókönyvek, monitorozó parancsok, hibakeresési útmutató
+- **🚀 Container App&#45;példák**: Új helyi példák a következő helyen&#58; `examples/container-app/`:
+  - [Átfogó útmutató](examples/container-app/README.md)&#58; A konténeres telepítések, a gyors kezdés, az éles környezet és a haladó minták teljes áttekintése
+  - [Egyszerű Flask API](../../examples/container-app/simple-flask-api)&#58; Kezdőbarát REST API nullára skálázással, állapotpróbákkal, felügyelettel és hibaelhárítással
+  - [Mikroszolgáltatás&#45;architektúra](../../examples/container-app/microservices)&#58; Éles használatra kész, több szolgáltatásból álló telepítés (API&#45;átjáró, termék, rendelés, felhasználó, értesítés), aszinkron üzenetküldés, Service Bus, Cosmos DB, Azure SQL, elosztott nyomkövetés, kék&#45;zöld/kanáris telepítés
+- **Ajánlott eljárások**: Biztonság, felügyelet, költségoptimalizálás és CI/CD&#45;útmutatás konténeres számítási feladatokhoz
+- **Kódminták**: Teljes `azure.yaml`, Bicep&#45;sablonok és több programozási nyelven megvalósított szolgáltatások (Python, Node.js, C#, Go)
+- **Tesztelés és hibaelhárítás**: Végpontok közötti tesztforgatókönyvek, felügyeleti parancsok, hibaelhárítási útmutató
 
-#### Megváltozott
-- **README.md**: Frissítve, hogy a "Local Examples - Container Applications" alatt új konténer app példákat tartalmazzon és linkeljen
-- **examples/README.md**: Frissítve, hogy kiemelje a konténer app példákat, összehasonlító mátrix bejegyzéseket adjon hozzá, és frissítse a technológiai/architektúra hivatkozásokat
-- **Tanfolyam vázlat & tanulási útmutató**: Frissítve, hogy hivatkozzon az új konténer app példákra és telepítési mintákra a releváns fejezetekben
+#### Módosítva
+- **README.md**: Frissítve, hogy kiemelje és hivatkozza az új Container App&#45;példákat a „Helyi példák – konténeralkalmazások” részben
+- **példák/README.md**: Frissítve a Container App&#45;példák kiemelésével, az összehasonlító mátrix új elemeivel és a technológiai/architektúrára mutató hivatkozások frissítésével
+- **Kurzusvázlat és tanulási útmutató**: Frissítve, hogy a megfelelő fejezetekben hivatkozzon az új Container App&#45;példákra és telepítési mintákra
 
-#### Ellenőrzött
-- ✅ Minden új példa telepíthető `azd up`-val és követi a legjobb gyakorlatokat
-- ✅ Dokumentáció keresztlinkek és navigáció frissítve
-- ✅ A példák kezdőtől a fejlett forgatókönyvekig fednek le, éles mikroszolgáltatásokkal együtt
+#### Ellenőrizve
+- ✅ Minden új példa telepíthető a következővel&#58; `azd up` és megfelel az ajánlott eljárásoknak
+- ✅ A dokumentációk közötti hivatkozások és a navigáció frissítve
+- ✅ A példák a kezdő szinttől a haladó forgatókönyvekig terjednek, beleértve az éles mikroszolgáltatásokat is
 
 #### Megjegyzések
-- **Hatókör**: Csak angol dokumentáció és példák
-- **Következő lépések**: További fejlett konténer minták és CI/CD automatizálás bővítése a jövőbeli kiadásokban
+- **Hatókör**: Csak az angol nyelvű dokumentáció és példák
+- **Következő lépések**: További haladó konténermintákkal és CI/CD&#45;automatizálással bővül a későbbi kiadásokban
 
 ### [v3.5.0] - 2025-11-19
 
-#### Termék újranyitás: Microsoft Foundry
-**Ez a verzió átfogó terméknév váltást hajt végre a "Microsoft Foundry" névről "Microsoft Foundry" névre az összes angol dokumentációban, tükrözve a Microsoft hivatalos márkaváltását.**
+#### Termékmárka&#45;frissítés&#58; Microsoft Foundry
+**Ez a verzió az összes angol nyelvű dokumentációban átfogóan frissíti a termék nevét „Microsoft Foundry” névre, tükrözve a Microsoft hivatalos márkaváltását.**
 
-#### Megváltozott
-- **🔄 Terméknév frissítés**: Teljes újranyitás "Microsoft Foundry" névre
-  - Minden hivatkozás frissítve az összes angol dokumentumokban a `docs/` mappában
-  - Mappanév átnevezve: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-  - Fájlnév átnevezve: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Összesen: 23 tartalomhivatkozás frissítve 7 dokumentációs fájlban
+#### Módosítva
+- **🔄 Terméknév frissítése**: Teljes márkaváltás „Microsoft Foundry” névre
+  - Az angol nyelvű dokumentáció összes hivatkozása frissítve a következőben&#58; `docs/` mappa
+  - Mappa átnevezve&#58; `docs/ai-foundry/` → `docs/microsoft-foundry/`
+  - Fájl átnevezve&#58; `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+  - Összesen 23 tartalmi hivatkozás frissítve 7 dokumentációs fájlban
 
-- **📁 Mappastruktúra változások**:
-  - `docs/ai-foundry/` átnevezve `docs/microsoft-foundry/`-ra
-  - Minden kereszt-hivatkozás frissítve új mappastruktúra szerint
-  - Navigációs linkek ellenőrizve az összes dokumentációban
+- **📁 Mappastruktúra módosításai**:
+  - `docs/ai-foundry/` átnevezve erre&#58; `docs/microsoft-foundry/`
+  - Minden kereszthivatkozás frissítve az új mappastruktúrának megfelelően
+  - A navigációs hivatkozások ellenőrizve az összes dokumentációban
 
-- **📄 Fájl átnevezések**:
+- **📄 Fájlátnevezések**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Minden belső link frissítve az új fájlnévre
+  - Minden belső hivatkozás frissítve, hogy az új fájlnévre mutasson
 
 #### Frissített fájlok
-- **Fejezet dokumentáció** (7 fájl):
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 navigációs link frissítve
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 termék név hivatkozás frissítve
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Már Microsoft Foundry (korábbi frissítésekből)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 hivatkozás frissítve (áttekintés, közösségi visszajelzés, dokumentáció)
-  - `docs/getting-started/azd-basics.md` - 4 kereszt-hivatkozás frissítve
-  - `docs/getting-started/first-project.md` - 2 fejezeti navigációs link frissítve
-  - `docs/getting-started/installation.md` - 2 következő fejezet link frissítve
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 hivatkozás frissítve (navigáció, Discord közösség)
-  - `docs/troubleshooting/common-issues.md` - 1 navigációs link frissítve
-  - `docs/troubleshooting/debugging.md` - 1 navigációs link frissítve
+- **Fejezetek dokumentációja** (7 fájl):
+  - `docs/microsoft-foundry/ai-model-deployment.md` &#45; 3 navigációs hivatkozás frissítve
+  - `docs/microsoft-foundry/ai-workshop-lab.md` &#45; 4 terméknév&#45;hivatkozás frissítve
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` &#45; Már korábban is a Microsoft Foundry nevet használta (a korábbi frissítések óta)
+  - `docs/microsoft-foundry/production-ai-practices.md` &#45; 3 hivatkozás frissítve (áttekintés, közösségi visszajelzések, dokumentáció)
+  - `docs/getting-started/azd-basics.md` &#45; 4 kereszthivatkozás frissítve
+  - `docs/getting-started/first-project.md` &#45; 2 fejezetnavigációs hivatkozás frissítve
+  - `docs/getting-started/installation.md` &#45; 2 hivatkozás a következő fejezetre frissítve
+  - `docs/troubleshooting/ai-troubleshooting.md` &#45; 3 hivatkozás frissítve (navigáció, Discord&#45;közösség)
+  - `docs/troubleshooting/common-issues.md` &#45; 1 navigációs hivatkozás frissítve
+  - `docs/troubleshooting/debugging.md` &#45; 1 navigációs hivatkozás frissítve
 
-- **Tanfolyam struktúra fájlok** (2 fájl):
-  - `README.md` - 17 hivatkozás frissítve (tanfolyam áttekintés, fejezet címek, sablon rész, közösségi betekintés)
-  - `course-outline.md` - 14 hivatkozás frissítve (áttekintés, tanulási célok, fejezet erőforrások)
+- **Kurzusstruktúra fájljai** (2 fájl):
+  - `README.md` &#45; 17 hivatkozás frissítve (kurzusáttekintés, fejezetcímek, sablonok szakasz, közösségi tapasztalatok)
+  - `course-outline.md` &#45; 14 hivatkozás frissítve (áttekintés, tanulási célok, fejezetforrások)
 
-#### Ellenőrzött
-- ✅ Nulla megmaradt "ai-foundry" mappára utalás az angol doksikban
-- ✅ Nulla megmaradt "Microsoft Foundry" terméknévre utalás az angol doksikban
-- ✅ Minden navigációs link működik az új mappastruktúrával
-- ✅ Fájl- és mappa átnevezések sikeresen befejezve
-- ✅ Kereszt-hivatkozások a fejezetek között ellenőrizve
+#### Ellenőrizve
+- ✅ Nincs több „ai&#45;foundry” mappaútvonal&#45;hivatkozás az angol nyelvű dokumentumokban
+- ✅ Nincs több „Microsoft Foundry” terméknév&#45;hivatkozás az angol nyelvű dokumentumokban
+- ✅ Minden navigációs hivatkozás működik az új mappastruktúrával
+- ✅ A fájlok és mappák átnevezése sikeresen befejeződött
+- ✅ A fejezetek közötti kereszthivatkozások ellenőrizve
 
 #### Megjegyzések
-- **Hatókör**: Változások csak az angol dokumentációra érvényesek a `docs/` mappában
-- **Fordítások**: Fordítási mappák (`translations/`) nem frissültek ebben a verzióban
-- **Műhely**: Műhely anyagok (`workshop/`) nem frissültek ebben a verzióban
-- **Példák**: Példa fájlok még tartalmazhatnak régi névhasználatot (ezt jövőbeli frissítés kezeli)
-- **Külső linkek**: Külső URL-ek és GitHub tárház hivatkozások változatlanok maradnak
+- **Hatókör**: A módosítások csak az angol nyelvű dokumentációra vonatkoznak a következőben&#58; `docs/` mappa
+- **Fordítások**: A fordítási mappák (`translations/`) ebben a verzióban nem frissültek
+- **Workshop**: A workshop anyagai (`workshop/`) ebben a verzióban nem frissültek
+- **Példák**: A példafájlokban még szerepelhetnek korábbi elnevezések (ezeket egy későbbi frissítésben kezeljük)
+- **Külső hivatkozások**: A külső URL&#45;ek és a GitHub&#45;tárházra mutató hivatkozások változatlanok maradnak
 
-#### Migrációs útmutató közreműködőknek
-Ha helyi ágak vagy dokumentációk hivatkoznak a régi struktúrára:
-1. Frissítse a mappahivatkozásokat: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. Frissítse a fájl hivatkozásokat: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Cserélje a termék nevet: "Microsoft Foundry" → "Microsoft Foundry"
-4. Ellenőrizze, hogy minden belső dokumentációs link működik-e még
+#### Migrálási útmutató közreműködőknek
+Ha vannak helyi ágai vagy a régi struktúrára hivatkozó dokumentációi&#58;
+1. Frissítse a mappahivatkozásokat&#58; `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. Frissítse a fájlhivatkozásokat&#58; `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+3. Cserélje le a termék nevét&#58; „Microsoft Foundry” → „Microsoft Foundry”
+4. Ellenőrizze, hogy minden belső dokumentációs hivatkozás továbbra is működik&#45;e
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Infrastruktúra előnézet és érvényesítési fejlesztések
-**Ez a verzió átfogó támogatást vezet be az új Azure Developer CLI előnézeti funkciójához és javítja a műhely felhasználói élményét.**
+#### Az infrastruktúra előnézetének és ellenőrzésének továbbfejlesztése
+**Ez a verzió átfogó támogatást biztosít az Azure Developer CLI új előzetes funkciójához, és továbbfejleszti a workshop felhasználói élményét.**
 
 #### Hozzáadva
-- **🧪 azd provision --preview funkció dokumentáció**: Átfogó lefedettség az új infrastruktúra előnézeti képességhez
-  - Parancs referencia és használati példák a cheat sheet-ben
-  - Részletes integráció az előkészítési útmutatóban esettanulmányokkal és előnyökkel
-  - Pre-flight ellenőrzés integrációja a biztonságosabb telepítés érdekében
-  - Kezdő útmutató frissítése a biztonság központú telepítési gyakorlatokkal
-- **🚧 Műhely státusz banner**: Professzionális HTML banner a műhely fejlesztési állapotáról
-  - Gradiens dizájn építkezési jelekkel a világos felhasználói kommunikációért
-  - Utolsó frissítés időbélyeg a transzparenciáért
-  - Mobilra reszponzív dizájn minden eszköztípushoz
+- **🧪 azd provision &#45;&#45;preview funkció dokumentációja**: Az új infrastruktúra&#45;előnézeti képesség átfogó ismertetése
+  - Parancsreferencia és használati példák a segédletben
+  - Részletes integráció az erőforrások létrehozásáról szóló útmutatóban, használati esetekkel és előnyökkel
+  - Telepítés előtti ellenőrzések integrálása a biztonságosabb telepítés&#45;ellenőrzés érdekében
+  - Az első lépések útmutatójának frissítései a biztonságot előtérbe helyező telepítési gyakorlatokkal
+- **🚧 Workshop&#45;állapotsáv**: Professzionális HTML&#45;sáv, amely jelzi a workshop fejlesztési állapotát
+  - Színátmenetes kialakítás építési jelzésekkel az egyértelmű felhasználói tájékoztatáshoz
+  - Utolsó frissítés időbélyege az átláthatóság érdekében
+  - Minden eszköztípusra optimalizált, reszponzív mobilnézet
 
-#### Fejlesztett
-- **Infrastruktúra biztonság**: Előnézet funkció integrálva a telepítési dokumentációban
-- **Telepítés előtti érvényesítés**: Automatizált szkriptek most előnézeti teszteléssel is kiegészülnek
-- **Fejlesztői munkafolyamat**: Frissített parancssorozatok, az előnézet a legjobb gyakorlat része
-- **Műhely élmény**: Világos elvárások a tartalom fejlesztési állapotáról a felhasználóknak
+#### Továbbfejlesztve
+- **Infrastruktúra biztonsága**: Az előnézeti funkció beépítve a telepítési dokumentáció egészébe
+- **Telepítés előtti ellenőrzés**: Az automatizált szkriptek mostantól infrastruktúra&#45;előnézeti tesztelést is tartalmaznak
+- **Fejlesztői munkafolyamat**: A parancssorozatok frissítve, hogy az előnézetet ajánlott gyakorlatként tartalmazzák
+- **Workshopélmény**: A felhasználók egyértelmű tájékoztatást kapnak a tartalom fejlesztési állapotáról
 
-#### Megváltozott
-- **Telepítési legjobb gyakorlatok**: Az előnézet első munkafolyamat most ajánlott megközelítés
-- **Dokumentációs folyamat**: Infrastruktúra érvényesítés a tanulási folyamat korábbi szakaszába került
-- **Műhely prezentáció**: Professzionális állapot kommunikáció világos fejlesztési ütemtervvel
+#### Módosítva
+- **Ajánlott telepítési gyakorlatok**: Az előnézetet előtérbe helyező munkafolyamat mostantól az ajánlott megközelítés
+- **Dokumentációs folyamat**: Az infrastruktúra ellenőrzése előrébb került a tanulási folyamatban
+- **Workshop&#45;bemutató**: Professzionális állapottájékoztatás egyértelmű fejlesztési ütemtervvel
 
-#### Fejlesztett
-- **Biztonságközpontú megközelítés**: Az infrastruktúra változtatások most már telepítés előtt érvényesíthetőek
-- **Csapatmunka**: Az előnézeti eredmények megoszthatóak felülvizsgálat és jóváhagyás céljából
-- **Költségtudatosság**: Jobb erőforrásköltség megértés telepítés előtt
-- **Kockázatcsökkentés**: Telepítési hibák csökkentése előzetes érvényesítéssel
+#### Továbbfejlesztve
+- **Biztonságot előtérbe helyező megközelítés**: Az infrastruktúra módosításai mostantól telepítés előtt ellenőrizhetők
+- **Csapatmunka**: Az előnézet eredményei megoszthatók ellenőrzésre és jóváhagyásra
+- **Költségtudatosság**: Az erőforrások létrehozása előtti költségek jobb megértése
+- **Kockázatcsökkentés**: Kevesebb telepítési hiba az előzetes ellenőrzésnek köszönhetően
 
 #### Technikai megvalósítás
-- **Több dokumentum integráció**: Előnézet funkció dokumentálva 4 kulcs fájlban
-- **Parancs minták**: Következetes szintaxis és példák a dokumentációban
-- **Legjobb gyakorlat integráció**: Előnézet beépítve az érvényesítési munkafolyamatokba és szkriptekbe
-- **Vizualizációs jelölések**: Világos ÚJ funkció jelölések felfedezhetőséghez
+- **Integráció több dokumentumba**: Az előnézeti funkció dokumentálva 4 kulcsfontosságú fájlban
+- **Parancsminták**: Következetes szintaxis és példák a teljes dokumentációban
+- **Ajánlott gyakorlatok integrálása**: Az előnézet bekerült az ellenőrzési munkafolyamatokba és szkriptekbe
+- **Vizuális jelzések**: Egyértelmű „ÚJ” jelölések a funkció könnyű megtalálásához
 
-#### Műhely infrastruktúra
-- **Állapot kommunikáció**: Professzionális HTML banner gradiens stílusban
-- **Felhasználói élmény**: Egyértelmű fejlesztési státusz megelőzi a zavart
-- **Professzionális bemutatás**: Megőrzi a tárház hitelességét és egyben elvárásokat állít fel
-- **Idővonal transzparencia**: Október 2025 utolsó frissítés időbélyeg felelősségvállalásért
+#### Workshop&#45;infrastruktúra
+- **Állapottájékoztatás**: Professzionális HTML&#45;sáv színátmenetes stílussal
+- **Felhasználói élmény**: Az egyértelmű fejlesztési állapot megelőzi a félreértéseket
+- **Professzionális megjelenés**: Megőrzi a tárház hitelességét, miközben egyértelmű elvárásokat fogalmaz meg
+- **Az ütemterv átláthatósága**: 2025&#46; októberi utolsó frissítési időbélyeg az elszámoltathatóságért
 
 ### [v3.3.0] - 2025-09-24
 
-#### Fejlesztett műhely anyagok és interaktív tanulási élmény
-**Ez a verzió átfogó műhely anyagokat vezet be böngésző alapú interaktív útmutatókkal és strukturált tanulási utakkal.**
+#### Továbbfejlesztett workshopanyagok és interaktív tanulási élmény
+**Ez a verzió átfogó workshopanyagokat mutat be böngészőalapú interaktív útmutatókkal és strukturált tanulási útvonalakkal.**
 
 #### Hozzáadva
-- **🎥 Interaktív műhely útmutató**: Böngésző alapú műhely élmény MkDocs előnézeti képességgel
-- **📝 Strukturált műhely utasítások**: 7 lépéses végig vezető tanulási út az felfedezéstől a testreszabásig
-  - 0-Bevezetés: Műhely áttekintés és beállítás
-  - 1-AI sablon kiválasztás: Sablon felfedezés és kiválasztási folyamat
-  - 2-AI sablon validálás: Telepítési és ellenőrzési eljárások
-  - 3-AI sablon szétszerelés: Sablon architektúra megértése
-  - 4-AI sablon konfigurálás: Beállítás és testreszabás
-  - 5-AI sablon személyre szabás: Fejlett módosítások és iterációk
-  - 6-Infrastruktúra bontás: Takarítás és erőforrás menedzsment
-  - 7-Összefoglalás: Áttekintés és következő lépések
-- **🛠️ Műhely eszközök**: MkDocs konfiguráció Material témával a jobb tanulási élményért
-- **🎯 Gyakorlati tanulási út**: 3 lépéses módszertan (Felfedezés → Telepítés → Testreszabás)
-- **📱 GitHub Codespaces integráció**: Zökkenőmentes fejlesztői környezet beállítás
+- **🎥 Interaktív workshop&#45;útmutató**: Böngészőalapú workshopélmény MkDocs&#45;előnézeti lehetőséggel
+- **📝 Strukturált workshop&#45;utasítások**: 7 lépéses, irányított tanulási út a felfedezéstől a testreszabásig
+  - 0&#45;Bevezetés&#58; A workshop áttekintése és beállítása
+  - 1&#45;AI&#45;sablon&#45;kiválasztása&#58; Sablonok felfedezése és kiválasztása
+  - 2&#45;AI&#45;sablon&#45;ellenőrzése&#58; Telepítési és ellenőrzési eljárások
+  - 3&#45;AI&#45;sablon&#45;feltárása&#58; A sablonarchitektúra megértése
+  - 4&#45;AI&#45;sablon&#45;konfigurálása&#58; Konfigurálás és testreszabás
+  - 5&#45;AI&#45;sablon&#45;testreszabása&#58; Haladó módosítások és iterációk
+  - 6&#45;Infrastruktúra&#45;lebontása&#58; Takarítás és erőforrás&#45;kezelés
+  - 7&#45;Lezárás&#58; Összefoglaló és következő lépések
+- **🛠Workshop&#45;eszközök**: MkDocs&#45;konfiguráció Material&#45;témával a továbbfejlesztett tanulási élményért
+- **🎯 Gyakorlati tanulási útvonal**: 3 lépéses módszertan (Felfedezés → Telepítés → Testreszabás)
+- **📱 GitHub Codespaces&#45;integráció**: Zökkenőmentes fejlesztőkörnyezet&#45;beállítás
 
-#### Fejlesztett
-- **AI műhely labor**: Kibővített átfogó, 2-3 órás strukturált tanulási élménnyel
-- **Műhely dokumentáció**: Professzionális megjelenés navigációval és vizuális segédletekkel
-- **Tanulási előrehaladás**: Világos lépésről lépésre útmutatás a sablon kiválasztástól az éles telepítésig
-- **Fejlesztői élmény**: Integrált eszközök az egyszerűsített fejlesztői munkafolyamatokhoz
+#### Továbbfejlesztve
+- **AI Workshop Lab**: Átfogó, 2–3 órás, strukturált tanulási élménnyel bővítve
+- **Workshopdokumentáció**: Professzionális megjelenítés navigációval és vizuális segédanyagokkal
+- **Tanulási folyamat**: Világos, lépésenkénti útmutatás a sablon kiválasztásától az éles telepítésig
+- **Fejlesztői élmény**: Integrált eszközök a hatékonyabb fejlesztési munkafolyamatokért
 
-#### Javított
-- **Hozzáférhetőség**: Böngésző alapú felület kereséssel, másolási funkcióval, és téma váltással
-- **Önvezető tanulás**: Rugalmas műhely szerkezet a különböző tanulási sebességekhez igazodva
-- **Gyakorlati alkalmazás**: Valós AI sablon telepítési forgatókönyvek
-- **Közösségi integráció**: Discord integráció a műhely támogatás és együttműködés érdekében
+#### Továbbfejlesztve
+- **Hozzáférhetőség**: Böngészőalapú felület kereséssel, másolási lehetőséggel és témaváltóval
+- **Önálló ütemű tanulás**: Rugalmas workshopstruktúra, amely alkalmazkodik az eltérő tanulási tempókhoz
+- **Gyakorlati alkalmazás**: Valós AI&#45;sablonok telepítési forgatókönyvei
+- **Közösségi integráció**: Discord&#45;integráció a workshop támogatásához és az együttműködéshez
 
-#### Műhely jellemzők
-- **Beépített kereső**: Gyors kulcsszó és lecke felfedezés
-- **Kód blokkok másolása**: Minden kódpéldánál lebegtetésre megjelenő másolási funkció
-- **Téma váltás**: Sötét/fényes mód támogatás különböző preferenciákhoz
-- **Vizuális anyagok**: Képernyőképek és diagramok jobb megértéshez
-- **Segítség integráció**: Közvetlen Discord elérés a közösségi támogatáshoz
+#### Workshopfunkciók
+- **Beépített keresés**: Kulcsszavak és leckék gyors megtalálása
+- **Kódblokkok másolása**: Rámutatásra történő másolás minden kódpéldánál
+- **Témaváltó**: Sötét/világos téma támogatása az eltérő igényekhez
+- **Vizuális elemek**: Képernyőképek és diagramok a jobb megértésért
+- **Súgóintegráció**: Közvetlen Discord&#45;hozzáférés a közösségi támogatáshoz
 
 ### [v3.2.0] - 2025-09-17
 
-#### Jelentős navigációs átszervezés és fejezet alapú tanulási rendszer
-**Ez a verzió átfogó, fejezet alapú tanulási struktúrát vezet be, továbbá fejlett navigációt az egész tárházban.**
+#### Jelentős navigációs átalakítás és fejezetalapú tanulási rendszer
+**Ez a verzió átfogó, fejezetalapú tanulási struktúrát vezet be, továbbfejlesztett navigációval a teljes adattárban.**
 
 #### Hozzáadva
-- **📚 Fejezet alapú tanulási rendszer**: Az egész tanfolyam átalakítva 8 progresszív tanulási fejezetre
-  - 1. fejezet: Alapok & Gyors indítás (⭐ - 30-45 perc)
-  - 2. fejezet: AI-első fejlesztés (⭐⭐ - 1-2 óra)
-  - 3. fejezet: Konfiguráció & hitelesítés (⭐⭐ - 45-60 perc)
-  - 4. fejezet: Infrastruktúra mint kód & telepítés (⭐⭐⭐ - 1-1,5 óra)
-  - 5. fejezet: Több ügynökös AI megoldások (⭐⭐⭐⭐ - 2-3 óra)
-  - 6. fejezet: Telepítés előtti ellenőrzés & tervezés (⭐⭐ - 1 óra)
-  - 7. fejezet: Hibakeresés & debuggolás (⭐⭐ - 1-1,5 óra)
-  - 8. fejezet: Éles & vállalati minták (⭐⭐⭐⭐ - 2-3 óra)
-- **📚 Átfogó navigációs rendszer**: Következetes navigációs fejlécek és láblécek az összes dokumentációban
-- **🎯 Előrehaladás követése**: Tanfolyam befejezési ellenőrző lista és tanulás igazoló rendszer
-- **🗺️ Tanulási út szemléltetés**: Világos belépési pontok különböző tapasztalati szinteknek és céloknak
-- **🔗 Kereszt-hivatkozás navigáció**: Kapcsolódó fejezetek és előfeltételek világosan összekapcsolva
+- **📚 Fejezetalapú tanulási rendszer**: A teljes tanfolyam átszervezése 8, fokozatosan felépülő tanulási fejezetbe
+  - 1&#46; fejezet&#58; Alapok és gyors kezdés (⭐ – 30–45 perc)
+  - 2&#46; fejezet&#58; AI&#45;központú fejlesztés (⭐⭐ – 1–2 óra)
+  - 3&#46; fejezet&#58; Konfiguráció és hitelesítés (⭐⭐ – 45–60 perc)
+  - 4&#46; fejezet&#58; Infrastruktúra kódként és üzembe helyezés (⭐⭐⭐ – 1–1,5 óra)
+  - 5&#46; fejezet&#58; Többügynökös AI&#45;megoldások (⭐⭐⭐⭐ – 2–3 óra)
+  - 6&#46; fejezet&#58; Üzembe helyezés előtti ellenőrzés és tervezés (⭐⭐ – 1 óra)
+  - 7&#46; fejezet&#58; Hibaelhárítás és hibakeresés (⭐⭐ – 1–1,5 óra)
+  - 8&#46; fejezet&#58; Éles környezetre és vállalati használatra jellemző minták (⭐⭐⭐⭐ – 2–3 óra)
+- **📚 Átfogó navigációs rendszer**: Egységes navigációs fejlécek és láblécek a teljes dokumentációban
+- **🎯 Előrehaladás követése**: A tanfolyam elvégzését ellenőrző lista és tanulásellenőrző rendszer
+- **🗺️ Útmutató a tanulási útvonalhoz**: Egyértelmű kiindulópontok a különböző tapasztalati szintekhez és célokhoz
+- **🔗 Kereszthivatkozásos navigáció**: A kapcsolódó fejezetek és előfeltételek egyértelmű hivatkozásai
 
-#### Fejlesztett
-- **README felépítés**: Átalakítva strukturált tanulási platformmá fejezet alapú szerkezettel
-- **Dokumentáció navigáció**: Minden oldalon szerepel a fejezet kontextus és előrehaladási útmutató
-- **Sablon rendezés**: Példák és sablonok hozzárendelve a megfelelő tanulási fejezetekhez
-- **Erőforrás integráció**: Cheat sheet-ek, GYIK és tanulási segédletek kapcsolódnak az adott fejezetekhez
-- **Műhely integráció**: Gyakorlati labor feladatok hozzárendelve több fejezet tanulási céljaihoz
+#### Továbbfejlesztve
+- **A README felépítése**: Strukturált, fejezetalapú tanulási platformmá alakítva
+- **Dokumentációs navigáció**: Minden oldal tartalmazza a fejezetkörnyezetet és az előrehaladást segítő útmutatást
+- **Sablonok rendszerezése**: A példák és sablonok hozzárendelése a megfelelő tanulási fejezetekhez
+- **Erőforrás&#45;integráció**: A puskák, GYIK&#45;ek és tanulási útmutatók összekapcsolása a releváns fejezetekkel
+- **Workshop&#45;integráció**: A gyakorlati laborok hozzárendelése több fejezet tanulási céljaihoz
 
-#### Megváltozott
-- **Tanulási fejlődés**: Lineáris dokumentációról rugalmas fejezetalapú tanulásra váltás
-- **Konfiguráció elhelyezése**: Konfigurációs útmutató áthelyezése a 3. fejezetbe a jobb tanulási folyamat érdekében
-- **Mesterséges intelligencia tartalom integrációja**: AI-specifikus tartalmak jobb integrálása a tanulási folyamat során
-- **Produkcós tartalom**: Haladó minták összegzése a 8. fejezetben vállalati tanulók számára
+#### Módosítva
+- **A tanulás ütemezése**: Lineáris dokumentáció helyett rugalmas, fejezetalapú tanulásra váltottunk
+- **A konfiguráció elhelyezése**: A konfigurációs útmutató áthelyezése a 3&#46; fejezetbe a tanulási folyamat javítása érdekében
+- **AI&#45;tartalom integrációja**: Az AI&#45;specifikus tartalmak jobb beépítése a teljes tanulási folyamatba
+- **Éles környezetre vonatkozó tartalom**: A haladó minták összevonása a 8&#46; fejezetbe a vállalati tanulók számára
 
-#### Fejlesztve
-- **Felhasználói élmény**: Átlátható navigációs útvonalak és fejezet előrehaladás jelzők
-- **Akadálymentesség**: Következetes navigációs minták a tananyag könnyebb bejárásához
-- **Szakmai megjelenés**: Egyetemi stílusú tanfolyamfelépítés akadémiai és vállalati képzésekhez
-- **Tanulási hatékonyság**: Csökkentett idő a releváns tartalom eléréséhez az átgondoltabb szervezés révén
+#### Továbbfejlesztve
+- **Felhasználói élmény**: Átlátható navigációs útvonalak és fejezet&#45;előrehaladást jelző mutatók
+- **Akadálymentesség**: Egységes navigációs minták a tanfolyamon való könnyebb eligazodásért
+- **Professzionális megjelenés**: Egyetemi jellegű tanfolyamstruktúra, amely alkalmas akadémiai és vállalati képzésre
+- **Tanulási hatékonyság**: A releváns tartalmak megtalálásához szükséges idő csökkentése a jobb rendszerezéssel
 
 #### Műszaki megvalósítás
-- **Navigációs fejléc**: Szabványosított fejezeti navigáció több mint 40 dokumentációs fájlban
-- **Lábléc navigáció**: Következetes előrehaladási útmutatás és fejezetkész állapot jelzők
-- **Kereszt-hivatkozások**: Átfogó belső hivatkozási rendszer kapcsolódó fogalmak összekapcsolására
-- **Fejezet térkép**: Sablonok és példák egyértelmű összekapcsolása a tanulási célokkal
+- **Navigációs fejlécek**: Szabványosított fejezetnavigáció több mint 40 dokumentációs fájlban
+- **Láblécnavigáció**: Egységes útmutatás az előrehaladáshoz és a fejezetek befejezését jelző mutatók
+- **Kereszthivatkozások**: Átfogó belső hivatkozási rendszer a kapcsolódó fogalmak összekapcsolására
+- **Fejezetek megfeleltetése**: A sablonok és példák egyértelmű hozzárendelése a tanulási célokhoz
 
-#### Tanulási segédlet fejlesztés
-- **📚 Átfogó tanulási célok**: Átszervezett tanulmányi útmutató az 8 fejezetes rendszerhez igazítva
-- **🎯 Fejezetalapú értékelés**: Minden fejezet tartalmaz specifikus tanulási célokat és gyakorlati feladatokat
-- **📋 Előrehaladás nyomon követése**: Heti tanulási ütemterv mérhető eredményekkel és teljesítési listákkal
-- **❓ Értékelő kérdések**: Tudásvalidáló kérdések minden fejezethez szakmai eredményekkel
-- **🛠️ Gyakorlati feladatok**: Gyakorlati tevékenységek valós bevetési forgatókönyvekkel és hibakereséssel
-- **📊 Készségfejlődés**: Egyértelmű előrehaladás az alapfogalmaktól a vállalati mintákig, karrierfejlesztési fókusz mellett
+#### A tanulási útmutató továbbfejlesztése
+- **📚 Átfogó tanulási célok**: A tanulási útmutató átszervezése a 8 fejezetes rendszerhez igazítva
+- **🎯 Fejezetalapú felmérés**: Minden fejezet konkrét tanulási célokat és gyakorlati feladatokat tartalmaz
+- **📋 Előrehaladás követése**: Heti tanulási ütemterv mérhető eredményekkel és teljesítési ellenőrző listákkal
+- **❓ Felmérő kérdések**: Az egyes fejezetek ismereteit ellenőrző kérdések szakmai eredményekkel
+- **🛠️ Gyakorlati feladatok**: Gyakorlati tevékenységek valós üzembehelyezési helyzetekkel és hibaelhárítással
+- **📊 Készségfejlesztés**: Egyértelmű előrelépés az alapfogalmaktól a vállalati mintákig, a szakmai fejlődésre összpontosítva
 - **🎓 Tanúsítási keretrendszer**: Szakmai fejlődési eredmények és közösségi elismerési rendszer
-- **⏱️ Ütemterv kezelése**: Strukturált 10 hetes tanulási terv mérföldkő ellenőrzéssel
+- **⏱️ Ütemezés kezelése**: Strukturált, 10 hetes tanulási terv mérföldkövek ellenőrzésével
 
 ### [v3.1.0] - 2025-09-17
 
-#### Fejlesztett több ügynökös AI megoldások
-**Ez a verzió javítja a többrésztvevős kiskereskedelmi megoldást jobb ügynök elnevezésekkel és megerősített dokumentációval.**
+#### Továbbfejlesztett többügynökös AI&#45;megoldások
+**Ez a verzió jobb ügynökelnevezésekkel és továbbfejlesztett dokumentációval javítja a többügynökös kiskereskedelmi megoldást.**
 
-#### Változtatások
-- **Több ügynökös terminológia**: A "Cora ügynök" helyett "Vevő ügynök" kifejezésekre váltás az átláthatóság érdekében a kiskereskedelmi többrésztvevős megoldásban
-- **Ügynök architektúra**: Minden dokumentáció, ARM sablon és kódpélda egységes "Vevő ügynök" megnevezést kapott
-- **Konfigurációs példák**: Modernizált ügynök konfigurációs minták frissített névadási konvenciókkal
-- **Dokumentációs következetesség**: Minden hivatkozás szakmai, leíró ügynök neveket használ
+#### Módosítva
+- **Többügynökös terminológia**: A kiskereskedelmi többügynökös megoldásban mindenütt a „Cora agent” elnevezés helyett az érthetőbb „Customer agent” szerepel
+- **Ügynökarchitektúra**: Az összes dokumentáció, ARM&#45;sablon és kódpélda frissítve az egységes „Customer agent” elnevezés használatára
+- **Konfigurációs példák**: Korszerűsített ügynökkonfigurációs minták frissített elnevezési szabályokkal
+- **A dokumentáció egységessége**: Minden hivatkozás professzionális, leíró ügynökneveket használ
 
-#### Fejlesztve
-- **ARM sablon csomag**: frissített retail-multiagent-arm-template a Vevő ügynök hivatkozásokkal
-- **Architektúra rajzok**: Frissített Mermaid diagramok a megújított ügynök elnevezésekkel
-- **Kódpéldák**: Python osztályok és megvalósítási példák most VevőAgent névhasználattal
-- **Környezeti változók**: Minden telepítési szkript frissítve CUSTOMER_AGENT_NAME konvenciókra
+#### Továbbfejlesztve
+- **ARM&#45;sabloncsomag**: A retail&#45;multiagent&#45;arm&#45;template frissítve Customer agent hivatkozásokkal
+- **Architektúradiagramok**: A Mermaid&#45;diagramok frissítve az új ügynökelnevezésekkel
+- **Kódpéldák**: A Python&#45;osztályok és megvalósítási példák mostantól a CustomerAgent elnevezést használják
+- **Környezeti változók**: Az összes üzembe helyezési szkript frissítve a következő használatára&#58; CUSTOMER_AGENT_NAME elnevezési szabályok
 
-#### Fejlesztve
-- **Fejlesztői élmény**: Átláthatóbb ügynök szerepek és felelősségek a dokumentációban
-- **Termelési készség**: Jobb összhang vállalati névadási konvenciókkal
-- **Tananyagtartalmak**: Intuitívabb ügynök névhasználat oktatási célokra
-- **Sablon használhatóság**: Egyszerűsített ügynök funkciók és telepítési minták megértése
+#### Továbbfejlesztve
+- **Fejlesztői élmény**: Az ügynökszerepek és &#45;felelősségek világosabb leírása a dokumentációban
+- **Éles környezetre kész állapot**: Jobb összhang a vállalati elnevezési szabályokkal
+- **Tananyagok**: Intuitívabb ügynökelnevezés oktatási célokra
+- **A sablonok használhatósága**: Az ügynökfunkciók és üzembehelyezési minták egyszerűbb megértése
 
 #### Műszaki részletek
-- Frissített Mermaid architektúra diagramok CustomerAgent hivatkozásokkal
-- CoraAgent osztálynevek helyett Python példákban CustomerAgent használata
-- ARM sablon JSON konfigurációk módosítása "customer" ügynök típusra
-- Környezeti változók aktualizálása CORA_AGENT_* helyett CUSTOMER_AGENT_* mintákra
-- Frissített minden telepítési parancsot és konténer konfigurációt
+- A Mermaid&#45;architektúradiagramok frissítése CustomerAgent&#45;hivatkozásokkal
+- A Python&#45;példákban a CoraAgent osztálynevek lecserélése CustomerAgent névre
+- Az ARM&#45;sablon JSON&#45;konfigurációinak módosítása a „customer” ügynöktípus használatára
+- A környezeti változók frissítése a CORA_AGENT_* értékről CUSTOMER_AGENT_* mintákra
+- Az összes üzembehelyezési parancs és konténerkonfiguráció frissítése
 
 ### [v3.0.0] - 2025-09-12
 
-#### Jelentős változások - AI fejlesztő fókusz és Microsoft Foundry integráció
-**Ez a verzió teljesen átalakítja a tárhelyet AI-központú tanulási forrássá Microsoft Foundry integrációval.**
+#### Jelentős változások – AI&#45;fejlesztői fókusz és Microsoft Foundry&#45;integráció
+**Ez a verzió átfogó, AI&#45;központú tanulási forrássá alakítja az adattárat Microsoft Foundry&#45;integrációval.**
 
 #### Hozzáadva
-- **🤖 AI-első tanulási útvonal**: Teljes átstrukturálás AI fejlesztők és mérnökök prioritásával
-- **Microsoft Foundry Integrációs útmutató**: Átfogó dokumentáció az AZD és Microsoft Foundry szolgáltatások összekapcsolásához
-- **AI modell telepítési minták**: Részletes útmutató a modell kiválasztáshoz, konfigurációhoz és termelési bevetési stratégiákhoz
-- **AI Workshop Labor**: 2-3 órás gyakorlati műhely az AI alkalmazások AZD-vel telepíthető megoldássá alakításához
-- **Termelési AI bevált gyakorlatok**: Vállalati szintű minták AI munkaterhelések skálázásához, monitorozásához és biztonságához
-- **AI-specifikus hibakeresési útmutató**: Átfogó hibaelhárítás Microsoft Foundry modellekhez, kognitív szolgáltatásokhoz és AI telepítési problémákhoz
-- **AI sablongyűjtemény**: Kiemelt Microsoft Foundry sablonok komplexitási besorolással
-- **Műhely anyagok**: Teljes műhely szerkezet gyakorlati laborokkal és referencia anyagokkal
+- **🤖 AI&#45;központú tanulási útvonal**: Teljes átalakítás az AI&#45;fejlesztők és &#45;mérnökök előtérbe helyezésével
+- **Microsoft Foundry&#45;integrációs útmutató**: Átfogó dokumentáció az AZD Microsoft Foundry&#45;szolgáltatásokhoz való csatlakoztatásáról
+- **AI&#45;modellek üzembehelyezési mintái**: Részletes útmutató a modellválasztásról, a konfigurációról és az éles üzembe helyezési stratégiákról
+- **AI&#45;workshop labor**: 2–3 órás gyakorlati workshop AI&#45;alkalmazások AZD&#45;vel üzembe helyezhető megoldásokká alakításához
+- **Ajánlott AI&#45;gyakorlatok éles környezetben**: Vállalati használatra kész minták AI&#45;terhelések méretezéséhez, felügyeletéhez és biztonságossá tételéhez
+- **AI&#45;specifikus hibaelhárítási útmutató**: Átfogó hibaelhárítás a Microsoft Foundry Models, a Cognitive Services és az AI üzembehelyezési problémáihoz
+- **AI&#45;sablongaléria**: Kiemelt Microsoft Foundry&#45;sablonok gyűjteménye összetettségi besorolással
+- **Workshopanyagok**: Teljes workshopstruktúra gyakorlati laborokkal és referenciaanyagokkal
 
-#### Fejlesztve
-- **README felépítés**: AI fejlesztő központú, 45%-os közösségi érdeklődés adatokkal Microsoft Foundry Discord alapján
-- **Tanulási utak**: Dedikált AI fejlesztői útszakasz a hagyományos diákok és DevOps mérnökök mellett
-- **Sablon ajánlások**: Kiemelt AI sablonok, beleértve azure-search-openai-demo, contoso-chat és openai-chat-app-quickstart
-- **Közösségi integráció**: Fejlesztett Discord közösségi támogatás AI-specifikus csatornákkal és beszélgetésekkel
+#### Továbbfejlesztve
+- **A README felépítése**: AI&#45;fejlesztőkre szabva, a Microsoft Foundry Discord&#45;közösség 45%&#45;os érdeklődési adatára építve
+- **Tanulási útvonalak**: Külön AI&#45;fejlesztői tanulási út a diákok és DevOps&#45;mérnökök hagyományos útvonalai mellett
+- **Sablonajánlások**: Kiemelt AI&#45;sablonok, köztük az azure&#45;search&#45;openai&#45;demo, a contoso&#45;chat és az openai&#45;chat&#45;app&#45;quickstart
+- **Közösségi integráció**: Továbbfejlesztett Discord&#45;közösségi támogatás AI&#45;specifikus csatornákkal és beszélgetésekkel
 
-#### Biztonság és termelési fókusz
-- **Kezelt identitás minták**: AI-specifikus hitelesítési és biztonsági konfigurációk
-- **Költségoptimalizálás**: Tokenhasználat nyomon követése és költségkeret ellenőrzések AI munkaterhelésekhez
-- **Több régiós telepítés**: Globális AI alkalmazás bevetési stratégiák
-- **Teljesítmény monitorozása**: AI-specifikus metrikák és Application Insights integráció
+#### Biztonság és éles környezetre összpontosítás
+- **Felügyelt identitási minták**: AI&#45;specifikus hitelesítési és biztonsági konfigurációk
+- **Költségoptimalizálás**: A tokenhasználat követése és költségkeretek kezelése AI&#45;terhelésekhez
+- **Több régióra kiterjedő üzembe helyezés**: Globális AI&#45;alkalmazások üzembehelyezési stratégiái
+- **Teljesítményfelügyelet**: AI&#45;specifikus metrikák és Application Insights&#45;integráció
 
-#### Dokumentáció minősége
-- **Lineáris tanfolyam struktúra**: Logikus haladás kezdőtől haladó AI telepítési mintákig
-- **Ellenőrzött URL-ek**: Minden külső tárhely link ellenőrzött és elérhető
-- **Teljes referencia**: Minden belső dokumentációs link validált és működőképes
-- **Termelésre kész**: Vállalati telepítési minták valós példákkal
+#### A dokumentáció minősége
+- **Lineáris tanfolyamstruktúra**: Logikus előrehaladás a kezdő szinttől a haladó AI&#45;üzembehelyezési mintákig
+- **Ellenőrzött URL&#45;ek**: Az összes külső adattárhivatkozás ellenőrizve és elérhető
+- **Teljes referenciaanyag**: Az összes belső dokumentációs hivatkozás ellenőrizve és működik
+- **Éles környezetre kész**: Vállalati üzembehelyezési minták valós példákkal
 
 ### [v2.0.0] - 2025-09-09
 
-#### Jelentős változások - Tárhely átstrukturálás és szakmai fejlesztés
-**Ez a verzió jelentős átalakítást jelent a tárhely szerkezetében és tartalom megjelenítésében.**
+#### Jelentős változások – Az adattár átszervezése és professzionális továbbfejlesztése
+**Ez a verzió az adattár felépítésének és tartalmi megjelenítésének jelentős átdolgozását jelenti.**
 
 #### Hozzáadva
-- **Strukturált tanulási keret**: Minden dokumentációs oldal most tartalmaz Bevezetőt, Tanulási célokat és Tanulási eredményeket
-- **Navigációs rendszer**: Hozzáadott Előző/Következő lecke linkek az egész dokumentációban az irányított tanulási előrehaladáshoz
-- **Tanulmányi segédlet**: Átfogó study-guide.md tanulási célokkal, gyakorlati feladatokkal és értékelési anyagokkal
-- **Szakmai megjelenés**: Minden emoji ikon eltávolítása jobb akadálymentesség és professzionális megjelenés érdekében
-- **Fejlesztett tartalomszerkezet**: Javított tananyagszervezés és folyamat
+- **Strukturált tanulási keretrendszer**: Mostantól minden dokumentációs oldal tartalmaz Bevezetés, Tanulási célok és Tanulási eredmények szakaszt
+- **Navigációs rendszer**: Hozzáadva&#58; előző/és következő leckére mutató hivatkozások a teljes dokumentációban az irányított tanulási előrehaladásért
+- **Tanulási útmutató**: Átfogó study&#45;guide&#46;md tanulási célokkal, gyakorlófeladatokkal és felmérőanyagokkal
+- **Professzionális megjelenítés**: Az összes emojiikon eltávolítása a jobb akadálymentesség és a professzionálisabb megjelenés érdekében
+- **Továbbfejlesztett tartalmi struktúra**: A tananyagok rendszerezésének és felépítésének javítása
 
-#### Változtatás
-- **Dokumentáció formátum**: Minden dokumentáció egységes tanulásközpontú felépítéssel
-- **Navigációs folyamat**: Logikus előrehaladás megvalósítása az összes tananyagon át
-- **Tartalom megjelenítés**: Dekoratív elemek eltávolítása a tiszta, professzionális formázás érdekében
-- **Link struktúra**: Minden belső link frissítése az új navigációs rendszer támogatására
+#### Módosítva
+- **Dokumentációs formátum**: Az összes dokumentáció egységesítése következetes, tanulásközpontú struktúrával
+- **Navigációs folyamat**: Logikus előrehaladás kialakítása az összes tananyagon keresztül
+- **A tartalom megjelenítése**: A díszítőelemek eltávolítása az átlátható, professzionális formázás érdekében
+- **Hivatkozások felépítése**: Az összes belső hivatkozás frissítése az új navigációs rendszer támogatásához
 
-#### Fejlesztve
-- **Akadálymentesség**: Emoji függőségek eltávolítása jobb képernyőolvasó kompatibilitás érdekében
-- **Szakmai megjelenés**: Tiszta, akadémiai stílusú megjelenés vállalati tanuláshoz
-- **Tanulási élmény**: Strukturált megközelítés világos célokkal és eredményekkel minden leckéhez
-- **Tartalom szervezés**: Jobb logikai folyamat és kapcsolódás a témák között
+#### Továbbfejlesztve
+- **Akadálymentesség**: Az emoji&#45;függőségek megszüntetése a képernyőolvasókkal való jobb kompatibilitás érdekében
+- **Professzionális megjelenés**: Letisztult, akadémiai stílusú megjelenítés, amely vállalati tanuláshoz is megfelelő
+- **Tanulási élmény**: Strukturált megközelítés, minden leckénél egyértelmű célokkal és eredményekkel
+- **A tartalom rendszerezése**: Jobb logikai felépítés és kapcsolat a kapcsolódó témák között
 
 ### [v1.0.0] - 2025-09-09
 
-#### Első kiadás - Átfogó AZD tanulási tárhely
+#### Első kiadás – Átfogó AZD&#45;tanulási adattár
 
 #### Hozzáadva
-- **Alap dokumentáció szerkezet**
-  - Teljes kezdő útmutató sorozat
-  - Átfogó telepítési és előkészítési dokumentáció
-  - Részletes hibakeresési források és útmutatók
-  - Telepítés előtti ellenőrző eszközök és eljárások
+- **Alapvető dokumentációs struktúra**
+  - A kezdést segítő útmutatók teljes sorozata
+  - Átfogó üzembehelyezési és erőforrás&#45;létrehozási dokumentáció
+  - Részletes hibaelhárítási források és hibakeresési útmutatók
+  - Üzembe helyezés előtti ellenőrző eszközök és eljárások
 
-- **Kezdő modul**
-  - AZD alapok: Alapfogalmak és terminológia
-  - Telepítési útmutató: Platform-specifikus beállítási utasítások
-  - Konfigurációs útmutató: Környezet beállítás és hitelesítés
-  - Első projekt oktatóanyag: Lépésről lépésre kézzel fogható tanulás
+- **Kezdőmodul**
+  - AZD&#45;alapok&#58; alapfogalmak és terminológia
+  - Telepítési útmutató&#58; platformspecifikus telepítési utasítások
+  - Konfigurációs útmutató&#58; környezet beállítása és hitelesítés
+  - Első projekt oktatóanyaga&#58; lépésenkénti, gyakorlati tanulás
 
-- **Telepítés és előkészítés modul**
-  - Telepítési útmutató: Teljes munkafolyamat dokumentációja
-  - Előkészítési útmutató: Infrastructure as Code Biceppel
-  - Legjobb gyakorlatok termelési telepítésekhez
-  - Több szolgáltatásos architektúra minták
+- **Üzembehelyezési és erőforrás&#45;létrehozási modul**
+  - Üzembehelyezési útmutató&#58; teljes munkafolyamat&#45;dokumentáció
+  - Erőforrás&#45;létrehozási útmutató&#58; infrastruktúra kódként, Bicep használatával
+  - Ajánlott gyakorlatok éles környezetbe történő üzembe helyezéshez
+  - Többszolgáltatásos architektúraminták
 
-- **Telepítés előtti ellenőrző modul**
-  - Kapacitástervezés: Azure erőforrás elérhetőség validálása
-  - SKU kiválasztás: Átfogó szolgáltatási szint útmutató
-  - Pre-flight ellenőrzések: Automatikus validációs scriptek (PowerShell és Bash)
-  - Költségbecslés és költségvetés tervezési eszközök
+- **Üzembe helyezés előtti ellenőrzési modul**
+  - Kapacitástervezés&#58; az Azure&#45;erőforrások rendelkezésre állásának ellenőrzése
+  - SKU kiválasztása&#58; átfogó útmutató a szolgáltatási szintekhez
+  - Indítás előtti ellenőrzések&#58; automatizált ellenőrző szkriptek (PowerShell és Bash)
+  - Költségbecslési és költségvetés&#45;tervezési eszközök
 
-- **Hibakeresési modul**
-  - Gyakori hibák: Gyakran előforduló problémák és megoldások
-  - Hibakeresési útmutató: Rendszeres hibakeresési módszertanok
-  - Fejlett diagnosztikai technikák és eszközök
-  - Teljesítmény monitorozás és optimalizálás
+- **Hibaelhárítási modul**
+  - Gyakori problémák&#58; gyakran előforduló problémák és megoldásaik
+  - Hibakeresési útmutató&#58; rendszerezett hibaelhárítási módszerek
+  - Haladó diagnosztikai technikák és eszközök
+  - Teljesítményfelügyelet és &#45;optimalizálás
 
-- **Források és hivatkozások**
-  - Parancs összefoglaló: Gyors referencia lényeges parancsokról
-  - Szószedet: Kifejezések és rövidítések átfogó definíciói
-  - GYIK: Részletes válaszok gyakori kérdésekre
-  - Külső forrás linkek és közösségi kapcsolatok
+- **Erőforrások és referenciák**
+  - Parancsok puskája&#58; gyors referencia az alapvető parancsokhoz
+  - Szójegyzék&#58; átfogó terminológia&#45; és rövidítésjegyzék
+  - GYIK&#58; részletes válaszok a gyakori kérdésekre
+  - Külső forrásokra mutató hivatkozások és közösségi kapcsolatok
 
 - **Példák és sablonok**
-  - Egyszerű webalkalmazás példa
-  - Statikus weboldal telepítési sablon
-  - Konténeres alkalmazás konfiguráció
-  - Adatbázis integrációs minták
-  - Mikroszolgáltatás architektúra példák
-  - Serverless funkciók megvalósításai
+  - Egyszerű webalkalmazás&#45;példa
+  - Statikus webhely üzembehelyezési sablonja
+  - Konténeralkalmazás konfigurációja
+  - Adatbázis&#45;integrációs minták
+  - Mikroszolgáltatás&#45;architektúra példái
+  - Kiszolgáló nélküli függvények megvalósításai
 
 #### Funkciók
 - **Többplatformos támogatás**: Telepítési és konfigurációs útmutatók Windows, macOS és Linux rendszerekhez
-- **Több készségszint**: Tartalom diákoktól a szakmai fejlesztőkig tervezve
-- **Gyakorlati fókusz**: Gyakorlati példák és valós forgatókönyvek
-- **Átfogó lefedettség**: Alaptól haladó vállalati mintákig
-- **Biztonság-központú megközelítés**: Biztonsági legjobb gyakorlatok integrálva
-- **Költségoptimalizálás**: Útmutatás költséghatékony telepítésekhez és erőforrás-kezeléshez
+- **Többféle készségszint**: A tartalom a diákoktól a hivatásos fejlesztőkig mindenki számára készült
+- **Gyakorlatközpontú megközelítés**: Gyakorlati példák és valós helyzetek
+- **Átfogó lefedettség**: Az alapfogalmaktól a haladó vállalati mintákig
+- **Biztonságközpontú megközelítés**: A biztonsági ajánlott gyakorlatok a teljes anyagba beépítve
+- **Költségoptimalizálás**: Útmutatás a költséghatékony üzembe helyezéshez és az erőforrás&#45;kezeléshez
 
-#### Dokumentáció minősége
+#### A dokumentáció minősége
 - **Részletes kódpéldák**: Gyakorlati, tesztelt kódminták
-- **Lépésről lépésre útmutatók**: Világos, megvalósítható instrukciók
-- **Átfogó hibakezelés**: Gyakori problémák hibakeresése
-- **Legjobb gyakorlatok integrálása**: Iparági szabványok és ajánlások
-- **Verzió kompatibilitás**: Naprakész legújabb Azure szolgáltatásokkal és az azd funkciókkal
+- **Lépésenkénti utasítások**: Világos, azonnal alkalmazható útmutatás
+- **Átfogó hibakezelés**: Gyakori problémák hibaelhárítása
+- **Ajánlott gyakorlatok integrálása**: Iparági szabványok és ajánlások
+- **Verziókompatibilitás**: A legújabb Azure&#45;szolgáltatásokkal és az azd funkcióival naprakész
 
 ## Tervezett jövőbeli fejlesztések
 
-### Verzió 3.1.0 (tervezett)
-#### AI platform bővítés
-- **Többmodell támogatás**: Integrációs minták Hugging Face, Azure Machine Learning és egyedi modellek számára
-- **AI ügynök keretrendszerek**: Sablonok LangChain, Semantic Kernel és AutoGen telepítésekhez
-- **Fejlett RAG minták**: Vektor adatbázis lehetőségek az Azure AI Search mellett (Pinecone, Weaviate stb.)
-- **AI megfigyelhetőség**: Fejlett monitorozás modell teljesítményhez, tokenhasználathoz és válaszminőséghez
+### 3&#46;1&#46;0&#45;s verzió (Tervezett)
+#### Az AI&#45;platform bővítése
+- **Több modell támogatása**: Integrációs minták Hugging Face, Azure Machine Learning és egyéni modellek használatához
+- **AI&#45;ügynök&#45;keretrendszerek**: Sablonok LangChain&#45;, Semantic Kernel&#45; és AutoGen&#45;üzembe helyezésekhez
+- **Haladó RAG&#45;minták**: Az Azure AI Search szolgáltatáson kívüli vektoradatbázis&#45;lehetőségek (Pinecone, Weaviate stb&#46;)
+- **AI&#45;megfigyelhetőség**: Továbbfejlesztett felügyelet a modell teljesítményéhez, a tokenhasználathoz és a válaszok minőségéhez
 
 #### Fejlesztői élmény
-- **VS Code bővítmény**: Integrált AZD + Microsoft Foundry fejlesztési élmény
-- **GitHub Copilot integráció**: AI által támogatott AZD sablongenerálás
-- **Interaktív oktatóanyagok**: Gyakorlati kódolási feladatok automatizált validációval AI forgatókönyvekhez
-- **Videó tartalmak**: Kiegészítő videós oktatóanyagok vizuális tanulók számára AI telepítés témában
+- **VS Code&#45;bővítmény**: Integrált AZD &#43; Microsoft Foundry fejlesztői élmény
+- **GitHub Copilot&#45;integráció**: AI&#45;támogatású AZD&#45;sablongenerálás
+- **Interaktív oktatóanyagok**: Gyakorlati kódolási feladatok automatizált ellenőrzéssel AI&#45;helyzetekhez
+- **Videótartalom**: Kiegészítő videós oktatóanyagok vizuális tanulóknak, AI&#45;üzembe helyezésekre összpontosítva
 
-### Verzió 4.0.0 (tervezett)
-#### Vállalati AI minták
-- **Irányítási keretrendszer**: AI modell irányítás, megfelelőség és auditálási nyomvonalak
-- **Több bérlős AI**: Több ügyfelet kiszolgáló, izolált AI szolgáltatások mintái
-- **Edge AI telepítés**: Integráció Azure IoT Edge-del és konténer példányokkal
-- **Hibrid felhő AI**: Több felhős és hibrid telepítési minták AI munkaterhelésekhez
+### 4&#46;0&#46;0&#45;s verzió (Tervezett)
+#### Vállalati AI&#45;minták
+- **Irányítási keretrendszer**: AI&#45;modellek irányítása, megfelelőség és auditnyomvonalak
+- **Több&#45;bérlős AI**: Minták több ügyfél kiszolgálásához elkülönített AI&#45;szolgáltatásokkal
+- **AI üzembe helyezése peremhálózaton**: Integráció az Azure IoT Edge&#45;dzsel és konténerpéldányokkal
+- **Hibrid felhős AI**: Többfelhős és hibrid üzembehelyezési minták AI&#45;terhelésekhez
 
-#### Fejlett funkciók
-- **AI csővezeték automatizálás**: MLOps integráció Azure Machine Learning csővezetékkel
-- **Fejlett biztonság**: Zéró bizalom minták, privát végpontok és fejlett fenyegetésvédelem
-- **Teljesítmény optimalizálás**: Haladó hangolási és skálázási stratégiák nagy áteresztőképességű AI alkalmazásokhoz
-- **Globális terjesztés**: Tartalomkézbesítési és él szintű cache minták AI alkalmazásokhoz
+#### Speciális funkciók
+- **AI&#45;folyamatok automatizálása**: MLOps&#45;integráció Azure Machine Learning&#45;folyamatokkal
+- **Speciális biztonság**: Zéró bizalmi minták, privát végpontok és fejlett fenyegetésvédelem
+- **Teljesítményoptimalizálás**: Haladó hangolási és méretezési stratégiák nagy átbocsátóképességű AI&#45;alkalmazásokhoz
+- **Globális terjesztés**: Tartalomkézbesítési és peremhálózati gyorsítótárazási minták AI&#45;alkalmazásokhoz
 
-### Verzió 3.0.0 (tervezett) - Felülírva a jelenlegi kiadással
-#### Javasolt kiegészítések - Most megvalósítva v3.0.0
-- ✅ **AI-központú tartalom**: Átfogó Microsoft Foundry integráció (elkészült)
-- ✅ **Interaktív oktatóanyagok**: Gyakorlati AI workshop labor (elkészült)
-- ✅ **Fejlett biztonsági modul**: AI-specifikus biztonsági minták (elkészült)
-- ✅ **Teljesítmény optimalizálás**: AI munkaterhelés hangolási stratégiák (elkészült)
+### 3&#46;0&#46;0&#45;s verzió (Tervezett) – A jelenlegi kiadás felülírta
+#### Javasolt bővítések – már megvalósítva a v3&#46;0&#46;0&#45;ban
+- ✅ **AI&#45;központú tartalom**: Átfogó Microsoft Foundry&#45;integráció (Elkészült)
+- ✅ **Interaktív oktatóanyagok**: Gyakorlati AI&#45;workshop labor (Elkészült)
+- ✅ **Speciális biztonsági modul**: AI&#45;specifikus biztonsági minták (Elkészült)
+- ✅ **Teljesítményoptimalizálás**: AI-munkaterhelések hangolási stratégiái (Befejezve)
 
-### Verzió 2.1.0 (tervezett) - Részben megvalósítva v3.0.0-ban
-#### Kis fejlesztések - Néhány kész a jelenlegi kiadásban
-- ✅ **További példák**: AI-központú telepítési forgatókönyvek (elkészült)
-- ✅ **Bővített GYIK**: AI-specifikus kérdések és hibakezelés (elkészült)
-- **Eszköz integráció**: Fejlesztett IDE és szerkesztő integrációs útmutatók
-- ✅ **Monitorozás bővítés**: AI-specifikus monitorozási és riasztási minták (elkészült)
+### 2.1.0-s verzió (Tervezett) - Részben megvalósítva a 3.0.0-s verzióban
+#### Kisebb fejlesztések – néhány már elkészült a jelenlegi kiadásban
+- ✅ **További példák**: AI-központú üzembe helyezési forgatókönyvek (Befejezve)
+- ✅ **Bővített GYIK**: AI-specifikus kérdések és hibaelhárítás (Befejezve)
+- **Eszközintegráció**: Továbbfejlesztett útmutatók az IDE- és szerkesztőintegrációhoz
+- ✅ **A monitorozás bővítése**: AI-specifikus monitorozási és riasztási minták (Befejezve)
 
-#### Még tervezett a jövőbeli kiadáshoz
-- **Mobilbarát dokumentáció**: Reszponzív dizájn mobil tanuláshoz
+#### Egy későbbi kiadásra tervezve
+- **Mobilbarát dokumentáció**: Reszponzív kialakítás mobilon való tanuláshoz
 - **Offline hozzáférés**: Letölthető dokumentációs csomagok
-- **Fejlesztett IDE integráció**: VS Code bővítmény AZD + AI munkafolyamatokhoz
-- **Közösségi irányítópult**: Valós idejű közösségi metrikák és hozzájárulási nyomon követés
+- **Továbbfejlesztett IDE-integráció**: VS Code-bővítmény AZD + AI-munkafolyamatokhoz
+- **Közösségi irányítópult**: Valós idejű közösségi mutatók és a közreműködések nyomon követése
 
-## Hozzájárulás a változásnaplóhoz
+## Közreműködés a változásnaplóban
 
 ### Változások jelentése
-Amikor hozzájárulsz ehhez a tárhelyhez, kérjük, hogy a változásnapló bejegyzések tartalmazzák:
+Amikor közreműködsz ebben a tárházban, ügyelj arra, hogy a változásnapló bejegyzései tartalmazzák a következőket:
 
-1. **Verziószám**: A szemantikus verziózásnak megfelelően (major.minor.patch)
-2. **Dátum**: Kiadási vagy frissítési dátum YYYY-MM-DD formátumban
-3. **Kategória**: Hozzáadva, Megváltoztatva, Elavult, Eltávolítva, Javítva, Biztonság
-4. **Egyértelmű leírás**: Tömör összefoglaló a változásról
-5. **Hatáselemzés**: Hogyan befolyásolják a változások a meglévő felhasználókat
+1. **Verziószám**: A szemantikus verziózás szerint (major.minor.patch)
+2. **Dátum**: A kiadás vagy frissítés dátuma ÉÉÉÉ-HH-NN formátumban
+3. **Kategória**: Hozzáadva, módosítva, elavulttá téve, eltávolítva, javítva, biztonság
+4. **Egyértelmű leírás**: Tömör leírás a módosításról
+5. **Hatásértékelés**: Hogyan érintik a változások a meglévő felhasználókat
 
-### Változások kategóriái
+### Változási kategóriák
 
 #### Hozzáadva
 - Új funkciók, dokumentációs részek vagy képességek
-- Új példák, sablonok vagy tanulási források
-- További eszközök, scriptek vagy segédprogramok
+- Új példák, sablonok vagy tanulási segédanyagok
+- További eszközök, szkriptek vagy segédprogramok
 
-#### Megváltoztatva
-- Meglévő funkciók vagy dokumentáció módosításai
-- Pontosítások vagy világosabbá tételek frissítése
-- Tartalom vagy szervezet átalakítása
+#### Módosítva
+- A meglévő funkciók vagy dokumentáció módosításai
+- A közérthetőség vagy a pontosság javítását célzó frissítések
+- A tartalom vagy a szerkezet átrendezése
 
-#### Elavult
-- Fázisból kivont funkciók vagy megközelítések
-- Eltávolításra tervezett dokumentációs részek
-- Módszerek, amelyeknek jobb alternatívái vannak
+#### Elavulttá téve
+- Kivezetés alatt álló funkciók vagy megközelítések
+- Eltávolításra kijelölt dokumentációs részek
+- Olyan módszerek, amelyeknek jobb alternatívái vannak
 
 #### Eltávolítva
-- Funkciók, dokumentációk vagy példák, amelyek már nem relevánsak
-- Elavult információk vagy elavult megközelítések
+- Már nem releváns funkciók, dokumentáció vagy példák
+- Elavult információk vagy kivezetett megközelítések
 - Felesleges vagy összevont tartalom
 
 #### Javítva
-- Hibák javítása a dokumentációban vagy kódban
-- Jelentett problémák vagy hibák megoldása
-- Pontosság vagy működés javítása
+- A dokumentációban vagy a kódban található hibák javítása
+- A bejelentett problémák megoldása
+- A pontosság vagy a funkcionalitás javítása
 
 #### Biztonság
-- Biztonsági fejlesztések vagy javítások
-- Biztonsági legjobb gyakorlatok frissítései
+- Biztonsággal kapcsolatos fejlesztések vagy javítások
+- A biztonsági ajánlott eljárások frissítései
 - Biztonsági sérülékenységek megszüntetése
 
 ### Szemantikus verziózási irányelvek
 
-#### Fő verzió (X.0.0)
-- Olyan jelentős változások, amelyek felhasználói beavatkozást igényelnek
-- Jelentős tartalmi vagy szervezeti átalakítások
-- Alapvető megközelítést vagy módszertant megváltoztató módosítások
+#### Főverzió (X.0.0)
+- Törést okozó változások, amelyek felhasználói beavatkozást igényelnek
+- A tartalom vagy a szerkezet jelentős átalakítása
+- Az alapvető megközelítést vagy módszertant módosító változások
 
-#### Minor verzió (X.Y.0)
+#### Alverzió (X.Y.0)
 - Új funkciók vagy tartalmi kiegészítések
-- Visszafelé kompatibilis fejlesztések
-- További példák, eszközök vagy források
+- Visszafelé kompatibilitást megőrző fejlesztések
+- További példák, eszközök vagy segédanyagok
 
-#### Hibajavító verzió (X.Y.Z)
+#### Javítóverzió (X.Y.Z)
 - Hibajavítások és korrekciók
-- Kisebb fejlesztések a meglévő tartalomban
-- Pontosítások és apró fejlesztések
+- A meglévő tartalom kisebb fejlesztései
+- Pontosítások és kisebb fejlesztések
 
 ## Közösségi visszajelzések és javaslatok
 
-Aktívan ösztönözzük a közösségi visszajelzéseket a tananyagot javító fejlesztésekhez:
+Aktívan bátorítjuk a közösségi visszajelzéseket tanulási anyagaink fejlesztése érdekében:
 
-### Hogyan adj visszajelzést
-- **GitHub Issues**: Problémák jelentése vagy fejlesztési javaslatok (minden AI-specifikus probléma szívesen fogadva)
-- **Discord Beszélgetések**: Ossz meg ötleteket és vegyél részt a Microsoft Foundry közösségi beszélgetéseiben
-- **Pull Requestek**: Közvetlen tartalomfejlesztések beküldése, különösen AI sablonok és útmutatók esetében
-- **Microsoft Foundry Discord**: Vegyél részt az #Azure csatornán AZD + AI témákban
-- **Közösségi Fórumok**: Szélesebb körű Azure fejlesztői beszélgetésekben való részvétel
+### Visszajelzés küldése
+- **GitHub-problémák**: Jelents problémákat vagy javasolj fejlesztéseket (Az AI-specifikus problémákat is szívesen fogadjuk)
+- **Discord-beszélgetések**: Oszd meg ötleteidet, és kapcsolódj be a Microsoft Foundry közösségének beszélgetéseibe
+- **Pull requestek**: Közvetlenül járulj hozzá a tartalom fejlesztéséhez, különösen az AI-sablonokhoz és -útmutatókhoz
+- **Microsoft Foundry Discord**: Vegyél részt az #Azure-csatornán az AZD + AI témájú beszélgetésekben
+- **Közösségi fórumok**: Vegyél részt az Azure fejlesztői közösség tágabb beszélgetéseiben
 
 ### Visszajelzési kategóriák
-- **AI Tartalom Pontossága**: Javítások az AI szolgáltatás integrációjával és telepítésével kapcsolatban
-- **Tanulási élmény**: Javaslatok az AI fejlesztők tanulási folyamatának javítására
-- **Hiányzó AI Tartalom**: Kérések további AI sablonokra, mintákra vagy példákra
-- **Akadálymentesség**: Fejlesztések a különböző tanulási igényekhez
-- **AI Eszköz Integráció**: Javaslatok az AI fejlesztési munkafolyamat jobb integrációjára
-- **Produkcioni AI Minták**: Vállalati AI telepítési minta kérések
+- **Az AI-tartalom pontossága**: Az AI-szolgáltatások integrációjára és üzembe helyezésére vonatkozó információk javítása
+- **Tanulási élmény**: Javaslatok az AI-fejlesztők tanulási folyamatának fejlesztésére
+- **Hiányzó AI-tartalom**: További AI-sablonokra, mintákra vagy példákra vonatkozó kérések
+- **Akadálymentesség**: A változatos tanulási igényeket támogató fejlesztések
+- **AI-eszközök integrációja**: Javaslatok az AI-fejlesztési munkafolyamatok jobb integrációjára
+- **Éles AI-minták**: Vállalati AI-telepítési mintákra vonatkozó kérések
 
-### Válaszadási elkötelezettség
-- **Problémákra válaszadás**: 48 órán belül a bejelentett problémák esetén
-- **Funkciókérések**: Egy héten belüli értékelés
-- **Közösségi hozzájárulások**: Egy héten belüli átnézés
-- **Biztonsági problémák**: Kiemelt prioritás, gyorsított válaszadás
+### Válaszadási vállalás
+- **Problémák kezelése**: A bejelentett problémákra 48 órán belül válaszolunk
+- **Funkciókérések**: Értékelés egy héten belül
+- **Közösségi közreműködések**: Ellenőrzés egy héten belül
+- **Biztonsági problémák**: Azonnali prioritás és gyorsított válaszadás
 
 ## Karbantartási ütemterv
 
 ### Rendszeres frissítések
-- **Havi ellenőrzések**: Tartalom pontosságának és linkek érvényességének vizsgálata
-- **Negyedéves frissítések**: Jelentős tartalmi kiegészítések és fejlesztések
-- **Féléves ellenőrzések**: Átfogó átalakítás és fejlesztés
-- **Éves kiadások**: Jelentős verziófrissítések nagyobb fejlesztésekkel
+- **Havi felülvizsgálatok**: A tartalom pontosságának és a hivatkozások érvényességének ellenőrzése
+- **Negyedéves frissítések**: Jelentős tartalmi bővítések és fejlesztések
+- **Féléves felülvizsgálatok**: Átfogó átszervezés és továbbfejlesztés
+- **Éves kiadások**: Jelentős fejlesztéseket tartalmazó főverzió-frissítések
 
-### Megfigyelés és minőségbiztosítás
-- **Automatizált tesztelés**: Rendszeres kódpéldák és linkek ellenőrzése
-- **Közösségi visszajelzések beépítése**: Felhasználói javaslatok rendszeres integrálása
-- **Technológiai frissítések**: Legújabb Azure szolgáltatásokkal és az azd kiadásokkal való összehangolás
-- **Akadálymentességi auditok**: Rendszeres felülvizsgálat az inkluzív tervezési elvekhez
+### Monitorozás és minőségbiztosítás
+- **Automatizált tesztelés**: A kódpéldák és hivatkozások rendszeres ellenőrzése
+- **Közösségi visszajelzések beépítése**: A felhasználói javaslatok rendszeres beépítése
+- **Technológiai frissítések**: Összhang a legújabb Azure-szolgáltatásokkal és az azd kiadásaival
+- **Akadálymentességi auditok**: A befogadó tervezési alapelvek rendszeres felülvizsgálata
 
-## Verzió támogatási irányelv
+## Verziótámogatási szabályzat
 
-### Aktuális verzió támogatás
-- **Legújabb nagy verzió**: Teljes támogatás rendszeres frissítésekkel
-- **Előző nagy verzió**: Biztonsági frissítések és kritikus javítások 12 hónapig
+### A jelenlegi verzió támogatása
+- **Legújabb főverzió**: Teljes körű támogatás rendszeres frissítésekkel
+- **Előző főverzió**: Biztonsági frissítések és kritikus javítások 12 hónapon át
 - **Régi verziók**: Csak közösségi támogatás, hivatalos frissítések nélkül
 
-### Migrációs útmutatás
-Nagy verziók kiadása esetén biztosítjuk:
-- **Migrációs útmutatók**: Lépésről lépésre szóló átállási utasítások
-- **Kompatibilitási megjegyzések**: A megtörő változások részletei
-- **Eszköztámogatás**: Szkriptek vagy eszközök a migráció megkönnyítésére
-- **Közösségi támogatás**: Dedikált fórumok migrációs kérdésekhez
+### Útmutató a migrációhoz
+Főverziók kiadásakor a következőket biztosítjuk:
+- **Migrációs útmutatók**: Lépésről lépésre követhető átállási utasítások
+- **Kompatibilitási megjegyzések**: A törést okozó változások részletei
+- **Eszköztámogatás**: A migrációt segítő szkriptek vagy segédprogramok
+- **Közösségi támogatás**: Külön fórumok a migrációval kapcsolatos kérdésekhez
 
 ---
 
 **Navigáció**
-- **Előző lecke**: [Tanulási kalauz](resources/study-guide.md)
-- **Következő lecke**: Vissza a [Fő README-hez](README.md)
+- **Előző lecke**: [Tanulási útmutató](resources/study-guide.md)
+- **Következő lecke**: Vissza a(z) [Fő README](README.md)
 
-**Maradj naprakész**: Kövesd ezt a tárolót az értesítésekért az új kiadásokról és a tananyagot érintő fontos frissítésekről.
+**Maradj naprakész**: Kövesd ezt a tárházat, hogy értesítéseket kapj a tananyagok új kiadásairól és fontos frissítéseiről.
 
 ---
 

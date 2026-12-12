@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 Katalogi ya bidhaa ina bidhaa tano zilizowekwa katika kumbukumbu. Hakuna **wasimamizi wa POST,
@@ -29,10 +29,10 @@ idhini ya programu.
 
 ## Masharti ya awali
 
-Kamilisha [API ya Flask moja](../../../../../examples/container-app/simple-flask-api) kwanza.
-Sakinisha azd imara ya sasa (toleo lililotolewa wakati wa ukaguzi: 1.37.2), Azure CLI,
-na Docker ukiendesha daemon. Unahitaji usajili wa Azure, ruhusa za kuunda rasilimali,
-na kikomo cha mkoa cha Maombi ya Kontena.
+Kamilisha [API moja ya Flask](../../../../../examples/container-app/simple-flask-api) kwanza.
+Sakinisha toleo thabiti la sasa la azd (toleo lililothibitishwa tarehe 2026-12-10: 1.40.1), Azure CLI,
+na Docker ikiwa daemon inaendelea kufanya kazi. Unahitaji usajili wa Azure, ruhusa za kuunda rasilimali
+na kukabidhi majukumu, pamoja na mgao wa kikanda wa Container Apps.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ kuvuta picha zisizoipo kutoka rejista tupu. Moduli za Bicep maalum za huduma
 na faili za vigezo zinazibadilisha na picha zilizojengwa na bandari/probes za programu wakati wa
 `azd deploy`. Vigezo vikuu huhifadhi majina ya picha zilizochapishwa kwa usambazaji wa baadaye.
 
+Kwa ajili ya muunganisho, ingizo kuu bado ni `environmentName`, `location`,
+`apiGatewayImage`, na `productServiceImage`. Thamani za picha hufungamana na
+`SERVICE_API_GATEWAY_IMAGE_NAME` na `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Vigezo vya huduma hutumia `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, na `PRODUCT_SERVICE_HOST` matokeo. Mwisho wa usajili
+ni `AZURE_CONTAINER_REGISTRY_ENDPOINT`; mwisho wa uthibitishaji wa umma ni
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` ni URL ya ndani ya HTTPS.
+Hakuna vitambulisho vipya vinavyotolewa na mtumiaji wala vigezo vya utoaji.
+
 ## Huduma na mtandao
 
 | Huduma | Mifumo iliyo wazi | Rasilimali za kawaida |
@@ -85,9 +95,11 @@ HTTPS inalingana na ingizo iliyowekwa. Jina fupi la DNS lazima lilingane na
 **jina halisi la Maombi ya Kontena**, si muhimu wa huduma wa mantiki `product-service`.
 Usijaribu kuita URL ya ndani moja kwa moja kutoka kwenye kompyuta yako mpakato.
 
-Gateway ina muda wa sekunde tano kwa simu za bidhaa. Vitambulisho vya bidhaa vinavyokosa
-hurudisha 404; kushindwa kusafirishwa/kushindwa kwa backend hurudisha 503. Gateway
-`/health` inakagua gateway tu, si upatikanaji wa backend.
+Lango lina muda wa kuisha wa sekunde tano kwa maombi ya bidhaa. Vitambulisho vya bidhaa visivyopatikana
+hurudishwa kama 404; hitilafu za usafirishaji/hitilafu nyingine za mfumo wa nyuma hurudisha 503. Lango
+`/health` hukagua lango pekee, si upatikanaji wa mfumo wa nyuma.
+Majibu hayaonyeshi anwani za mifumo ya nyuma au maelezo ya vighairi. JSON yenye muundo usio sahihi
+hurudisha 400, mwili wa JSON ulio mkubwa kupita kiasi hurudisha 413, na njia zisizojulikana hurudisha JSON 404.
 
 ## Faili na usanidi
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Picha ya Node inatumia Node 22; picha ya Python inatumia Python 3.11. Zote zinaunganisha
-`0.0.0.0`. Ingizo/probes hutumia bandari 8080 (gateway) na 8000 (bidhaa), mtawalia.
+Picha ya Node hutumia Node 26 LTS; picha ya Python hutumia Python 3.15, ambayo inakidhi
+mahitaji ya Microsoft OpenTelemetry 1.6.0 `Python >=3.10` yanayohitajika.
+`0.0.0.0`. Ingress/uchunguzi hutumia porti 8080 (lango kuu) na 8000 (bidhaa), mtawalia.
+Upakuaji wa picha za faragha hutumia vitambulisho tofauti vinavyodhibitiwa vyenye ruhusa zinazohusu sajili `AcrPull`,
+si nywila za msimamizi wa sajili. Akaunti ya msimamizi wa sajili imezimwa.
+
+Kwa majaribio ya urejeshaji wa chanzo, tumia Python 3.15 na Node.js 26.12.1 au toleo jipya zaidi la 26.x kwenye mashine yako ya karibu:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Inatarajiwa: majaribio sita ya bidhaa na matokeo manane ya majaribio ya Node yapite. Majaribio ya Gateway
+hukagua backend ya majaribio ya ndani, ikijumuisha muda kuisha, kukatika kwa muunganisho, backend 500,
+404, vitambulisho batili, JSON iliyoumbizwa vibaya, na ingizo kubwa kupita kiasi. Hayahitaji vitambulisho vya Azure.
+Majaribio ya kurudi nyuma ya telemetry iliyowashwa pia hukagua SDK halisi katika
+michakato mipya, yakirekodi spans ndani badala ya kuzituma kwa Azure.
+Tazama [mwongozo wa majaribio ya toleo na HTTP](../README.md#versions-and-local-regression-checks)
+kwa matoleo thabiti kamili, vyanzo rasmi, na hoja za hiari za ujenzi wa kioo cha vifurushi.
 
 ## Maendeleo ya ndani na Docker
 
@@ -129,9 +164,10 @@ kutoka kontena moja kufikia nyingine**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` hufungua mtazamo wa lango; haisambazi majarida ya terminal.
-SDK ya Node inakusanya maombi/mategemeo ya gateway. `AzureLogHandler` ya Python
-hupeperusha **mfuatiliaji wa kumbukumbu**, si maombi ya Flask moja kwa moja, mategemeo ya SQL, wala mfuatiliaji wa ugawaji wa kikamilifu.
-OpenCensus ni SDK ya urithi; pendekeza Azure Monitor OpenTelemetry
-unapoongeza sampuli hii.
+`azd monitor --logs` hufungua mwonekano wa portal; haitiririshi kumbukumbu za terminal.
+Node SDK lazima ianze **kabla Express na Axios hazijapakiwa**. Application
+Insights 3.17.1 inasaidia mazingira ya utekelezaji ya Node.js 26.15.0 yaliyofanyiwa majaribio (injini yake ya Node 26
+ni `^26.12.1`). npm overrides huhakikisha kwa makusudi kwamba exporter yake inatumia
+`1.0.0-beta.47`, ikilingana na utegemezi wa Azure Monitor 1.21.0, na API ya OpenTelemetry
+katika `1.9.1`, ndani ya kiwango cha peer cha SDK 2.x. Exporter `beta.48` huleta utegemezi wa SDK 3.x
+; kuruhusu vizazi vyote viwili vya API katika grafu hii kulisababisha hitilafu za usajili
+na mtoa huduma wa tracer asiotenda chochote. Dumisha vizuizi hivi vya uoanifu hadi
+sasisho la SDK lipitishe jaribio la urekebishaji wa telemetry iliyowezeshwa.
+Ubatilishaji wa instrumentation ya HTTP hupachika `@opentelemetry/instrumentation-http` kwenye
+`0.222.0` ili kurekebisha [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Toleo hili huficha vigezo nyeti vya hoja za URL vinavyojulikana, kama vile vitambulisho
+vya URL zilizotiwa saini, kutoka kwenye spans za maombi yanayoingia. Jaribio la kurudi nyuma la telemetry hukagua ufichaji huu
+huku likihifadhi vigezo vya hoja za URL visivyo nyeti.
+
+SDK ya Node hukusanya maombi ya lango/na vitegemezi. Python hutumia distro
+`microsoft-opentelemetry` inayoungwa mkono, si OpenCensus iliyositishwa. Kabla Flask haijaundwa,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+husanidi uwekaji ala otomatiki wa maombi ya Flask, uwekaji ala wa vitegemezi vinavyoungwa mkono
+na uwekaji ala wa programu, pamoja na kumbukumbu za programu. Ingiza `Flask` **baada** ya mwito huo: kifaa cha
+uwekaji ala hubadilisha `flask.Flask`, kwa hiyo uingizaji wa mapema wa `from flask import Flask`
+hubakiza darasa lisilowekewa ala hata kama kumbukumbu na vitegemezi vya HTTP vinafanya kazi.
+Distro husoma
+`APPLICATIONINSIGHTS_CONNECTION_STRING` kutoka kwenye mazingira, ikiingizwa kama
+siri ya Container Apps kupitia Bicep. Hakuna kisafirishaji cha telemetry kinachoanzishwa thamani hiyo
+ikiwa haipo, kwa hiyo majaribio ya ndani hufanya kazi bila muunganisho wa mtandao. Uwekaji ala wa Node na Python unapaswa
+kueneza muktadha wa kawaida wa ufuatiliaji; upokeaji wa data katika Azure na uhusishaji kati ya huduma mbalimbali
+bado vinahitaji kuthibitishwa wakati wa kusambaza.
+
+Vipindi vya SERVER vya HTTP vinavyoingia vinapaswa kujaza `requests`; vinavyotoka vya HTTP CLIENT
+vipindi hujaza `dependencies`. Python `logger.info` ujumbe hujaza `traces`,
+si `requests`, hata kama maandishi yake yanasema “Request”. Gateway `console.log`
+ujumbe hubaki kuwa kumbukumbu za stdout; telemetry ya console haijawashwa. Sampuli na
+ucheleweshaji wa uingizaji humaanisha kuwa majedwali haya si lazima yawe na idadi sawa ya safu.
+Kigezo cha runtime kisichowekwa `OTEL_SERVICE_NAME` hutoa jukumu mbadala kama vile
+`unknown_service:python3.15`; hili pekee halimaanishi kuwa ufuatiliaji wa maombi umeharibika.
+Kigezo hicho cha runtime hakijaingizwa na Bicep kwa sasa wala kuunganishwa kutoka azd env.
 
 Katika Application Insights Logs, tengeneza maombi na kagua:
 
@@ -234,20 +302,24 @@ saa za nakala, maombi, rejista, na kuhifadhi kumbukumbu katika
 [kalkuleta ya bei ya Azure](https://azure.microsoft.com/pricing/calculator/).
 Futa rasilimali za kujifunza mara moja.
 
-Kazi ya uzalishaji inajumuisha uthibitishaji/uruhusu, vitambulisho vinavyosimamiwa vinavyolengwa,
-data ya kudumu, uthibitishaji wa pembejeo/majibu, vifaa vya mtazamo vinavyotumika,
-jaribio la mzigo/kushindwa, CI/CD, onyo, na taratibu za kupona. Kuongeza huduma ya agizo,
-foleni, au hifadhidata ni kazi tofauti ya utekelezaji, si zoezi lililo kamilika au kipengele kilichopo hapa.
-
+Kazi ya uzalishaji inajumuisha uthibitishaji/uidhinishaji, utambulisho unaosimamiwa wenye upeo,
+data endelevu, ingizo/uthibitishaji wa majibu, uhakiki wa ufuatiliaji,
+mzigo/majaribio ya kushindwa, CI/CD, arifa, na taratibu za urejeshaji. Kuongeza huduma ya agizo
+au foleni au hifadhidata ni kazi tofauti ya utekelezaji, si kitu kilichokamilika kama
+zoezi au kipengele ambacho tayari kinapatikana hapa.
 
 ## Kutatua matatizo na usafi
 
-- **Picha haipatikani wakati wa usambazaji wa awali:** kuanzisha inapaswa kutumia picha ya umma;
-  hakikisha vigezo vikuu vya picha na ramani za moduli za usambazaji.
-- ** bidhaa 503:** angalia majarida ya bidhaa, marekebisho ya picha, na URL ya HTTPS ya ndani iliyochomwa.
-- ** Njia isiyotarajiwa 404:** API ya bidhaa ni ya kusoma tu; hakikisha njia, si mshughulikiaji isiyeko wa CRUD.
-- ** Hakuna telemetry:** angalia kamba za muunganisho wa runtime bila kuzionyesha na
-  ruhusu ucheleweshaji wa ulaji. Jedwali za maombi za Python hazijaandikishwa na mshughulikiaji wake wa kumbukumbu.
+- **Picha haikupatikana wakati wa utoaji wa kwanza:** bootstrap inapaswa kutumia image ya umma;
+  thibitisha chaguo-msingi za kigezo kikuu cha image na ulinganifu wa moduli za deployment.
+- **Bidhaa za 503:** kagua kumbukumbu za bidhaa, toleo la image, na URL ya ndani ya HTTPS iliyoingizwa.
+- **Njia isiyotarajiwa ya 404:** API ya bidhaa ni ya kusoma tu; thibitisha route, si handler ya CRUD isiyokuwepo.
+- **Hakuna telemetry:** kagua connection strings za runtime bila kuzifichua na
+  ruhusu ucheleweshaji wa ingestion. Thibitisha kuwa kigezo cha mazingira cha connection string
+  kipo kabla ya startup; uendeshaji wa ndani huacha telemetry ikiwa imezimwa kimakusudi.
+  Dumisha uanzishaji wa SDK kabla ya imports za framework na usakinishe lockfile iliyowekwa kwenye commit
+  kwa `npm ci`; vizazi vilivyochanganywa vya API ya OpenTelemetry vinaweza kuzima kimyakimya
+  provider ya Node. Kuweka kumbukumbu za traces pekee hakuthibitishi instrumentation ya maombi ya Flask.
 
 Kutoka kwenye saraka hii ya sampuli:
 

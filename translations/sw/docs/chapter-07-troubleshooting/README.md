@@ -1,22 +1,25 @@
-# Sura ya 7: Kutatua Matatizo & Kufuatilia Hitilafu
+# Sura ya 7: Utatuzi wa Matatizo na Hitilafu
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: Saa 1-1.5 | **⭐ Ugumu**: Kiwiliwili
+**📚 Kozi**: [AZD Kwa Wanaoanza](../../README.md) | **⏱Muda**: Saa 1–1.5 | **⭐ Ugumu**: Wastani
 
 ---
 
 ## Muhtasari
 
-Sura hii inakusaidia kubaini na kutatua matatizo yanayotokea mara kwa mara unapofanya kazi na Azure Developer CLI. Kuanzia kushindwa kwa usambazaji hadi matatizo maalum ya AI.
+Sura hii inakusaidia kutambua na kutatua matatizo ya kawaida unapotumia Azure Developer CLI. Inashughulikia kila kitu kuanzia hitilafu za uwekaji hadi matatizo mahususi ya AI.
 
-> Mwongozo wa amri umeangaliwa dhidi ya marejeleo yaliyotolewa ya `azd 1.37.2`. Usambazaji wa wingu haukuendeshwa. Badilisha majina na vitambulisho vya rasilimali mfano kabla ya kutumia amri.
+> **Wigo wa ukaguzi:** Mwongozo wa amri katika sura hii ulikaguliwa kwa kuzingatia `azd 1.37.2`
+> mwezi Novemba. Uthibitishaji tofauti wa sampuli za [Desemba](../../examples/VALIDATION.md)
+> unatumia `azd 1.40.2` na kurekodi hitilafu halisi za huduma na mipaka yake.
+> Badilisha majina na vitambulisho vya rasilimali za mfano; usichapishe kamwe taarifa ghafi za uchunguzi wa faragha.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utaweza:
-- Kubaini kushindwa kwa usambazaji wa AZD
-- Kufuatilia hitilafu za uthibitishaji na ruhusa
+Baada ya kukamilisha sura hii, utaweza:
+- Kutambua hitilafu za kawaida za uwekaji wa AZD
+- Kutatua matatizo ya uthibitishaji na ruhusa
 - Kutatua matatizo ya muunganisho wa huduma za AI
-- Kutumia Azure Portal na CLI kwa ajili ya kutatua matatizo
+- Kutumia Azure Portal na CLI kutatua matatizo
 
 ---
 
@@ -24,9 +27,9 @@ Kwa kumaliza sura hii, utaweza:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Matatizo ya Kawaida](common-issues.md) | Matatizo yanayojitokeza mara kwa mara | Dakika 30 |
-| 2 | [Mwongozo wa Kufuatilia Hitilafu](debugging.md) | Mikakati ya kufuatilia hitilafu hatua kwa hatua | Dakika 45 |
-| 3 | [Kutatua Matatizo ya AI](ai-troubleshooting.md) | Matatizo maalum ya AI | Dakika 30 |
+| 1 | [Matatizo ya Kawaida](common-issues.md) | Matatizo yanayotokea mara nyingi | Dakika 30 |
+| 2 | [Mwongozo wa Utatuzi](debugging.md) | Mikakati ya hatua kwa hatua ya utatuzi | Dakika 45 |
+| 3 | [Utatuzi wa AI](ai-troubleshooting.md) | Matatizo mahususi ya AI | Dakika 30 |
 
 ---
 
@@ -43,46 +46,46 @@ az login
 azd auth login --check-status
 ```
 
-### Kushindwa kwa Utoaji
+### Hitilafu za Utoaji wa Rasilimali
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Migogoro ya Rasilimali
-Kagua rasilimali iliyopo na makosa ya usambazaji kwanza. Usifute mazingira yaliyoshirikiwa au ya uzalishaji ili kutatua mgogoro wa majina. Kwa **mazingira mapya yanayotumika mara moja**, tumia jina la kipekee:
+### Migongano ya Rasilimali
+Kagua kwanza rasilimali iliyopo na hitilafu za uwekaji. Usifute mazingira ya pamoja au ya uzalishaji ili kutatua mgongano wa majina. Kwa **mazingira mapya yanayoweza kutupwa**, tumia jina la kipekee:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Kiasi Kimezidiwa
+### Kikomo cha Kiasi Kimezidishwa
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Kubadilisha `AZURE_LOCATION` hakuhamishi rasilimali zilizopo na kunaweza kusababisha migogoro ya eneo katika usambazaji mpya.
+Kubadilisha `AZURE_LOCATION` hakuhamishi rasilimali zilizopo na kunaweza kusababisha migongano ya maeneo wakati wa kupeleka tena.
 
 ---
 
-## 📋 Marejeleo ya Msimbo wa Hitilafu
+## 📋 Marejeleo ya Misimbo ya Hitilafu
 
 | Hitilafu | Sababu | Suluhisho |
 |-------|-------|----------|
-| `AuthenticationError` | Haujajiingia | `azd auth login` |
-| `ResourceNotFound` | Rasilimali haipo | Angalia majina ya rasilimali |
-| `QuotaExceeded` | Mipaka ya usajili | Omba ongezeko la kiasi |
-| `InvalidTemplate` | Hitilafu ya sentensi ya Bicep | `az bicep build` |
-| `Conflict` | Rasilimali ipo | Tumia jina jipya au futa |
-| `Forbidden` | Ruhusa zisizotosheka | Angalia majukumu ya RBAC |
+| `AuthenticationError` | Hujaingia | `azd auth login` |
+| `ResourceNotFound` | Rasilimali haipo | Kagua majina ya rasilimali |
+| `QuotaExceeded` | Vikomo vya usajili | Omba ongezeko la kiwango |
+| `InvalidTemplate` | Hitilafu ya sintaksia ya Bicep | `az bicep build` |
+| `Conflict` | Rasilimali ipo | Tumia jina jipya au ufute |
+| `Forbidden` | Ruhusa hazitoshi | Kagua majukumu ya RBAC |
 
 ---
 
-## 🔄 Weka Upya na Uokoaji
+## 🔄 Kuweka Upya na Urejeshaji
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Weka upya mgumu hufuta data na inaweza kubadilisha vituo. Hifadhi nakala kwanza na pitia maelekezo ya kufuta ya mahiri. `--force --purge` inafaa tu kwa mazingira yanayotumika mara moja wakati kufuta kisizoweza kurekebishwa kunakusudiwa.
+Kuweka upya kwa nguvu hufuta data na kunaweza kubadilisha vituo vya mwisho. Hifadhi nakala kwanza na ukague vidokezo shirikishi vya ufutaji. `--force --purge` inafaa tu kwa mazingira yanayoweza kutupwa pale ambapo ufutaji usioweza kutenduliwa unakusudiwa.
 
 ---
 
@@ -101,16 +104,16 @@ Weka upya mgumu hufuta data na inaweza kubadilisha vituo. Hifadhi nakala kwanza 
 
 | Mwelekeo | Sura |
 |-----------|---------|
-| **Iliyotangulia** | [Sura ya 6: Kabla ya Usambazaji](../chapter-06-pre-deployment/README.md) |
-| **Ifuatayo** | [Sura ya 8: Uzalishaji](../chapter-08-production/README.md) |
+| **Iliyotangulia** | [Sura ya 6: Kabla ya Uwekaji](../chapter-06-pre-deployment/README.md) |
+| **Inayofuata** | [Sura ya 8: Uzalishaji](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Rasilimali Zinazohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Ukaguzi Kabla ya Usambazaji](../chapter-06-pre-deployment/preflight-checks.md)
+- [Ukaguzi wa Kabla ya Uwekaji](../chapter-06-pre-deployment/preflight-checks.md)
 - [Mwongozo wa Usanidi](../chapter-03-configuration/configuration.md)
-- [Matatizo ya AZD GitHub](https://github.com/Azure/azure-dev/issues)
+- [Masuala ya AZD kwenye GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---
 

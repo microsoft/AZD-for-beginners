@@ -1,295 +1,315 @@
-# Tanulmányi Útmutató - Átfogó Tanulási Célok
+# Tanulási útmutató – átfogó tanulási célok
 
-**Tanulási Útvonal Navigáció**
-- **📚 Kurzus Főoldal**: [AZD Kezdőknek](../README.md)
-- **📖 Tanulás Megkezdése**: [1. fejezet: Alapok és Gyors Kezdés](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Haladás Követése**: [Kurzus Teljesítés](../README.md#-course-completion--certification)
+**Tanulási útvonal navigációja**
+- **📚 Kurzus kezdőlapja**: [AZD kezdőknek](../README.md)
+- **📖 Tanulás megkezdése**: [1. fejezet: Alapok és gyors kezdés](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Haladás nyomon követése**: [Kurzus teljesítése](../README.md#-course-completion--certification)
 
 ## Bevezetés
 
-Ez az átfogó tanulmányi útmutató strukturált tanulási célokat, kulcsfontosságú fogalmakat, gyakorlati feladatokat és értékelési anyagokat tartalmaz, hogy segítsen elsajátítani az Azure Developer CLI-t (azd). Használd ezt az útmutatót a haladásod nyomon követésére, és biztosítsd, hogy minden alapvető témát lefedtél.
+Ez az átfogó tanulási útmutató rendszerezett tanulási célokat, kulcsfogalmakat, gyakorlófeladatokat és értékelési anyagokat kínál, hogy segítsen elsajátítani az Azure Developer CLI használatát (azd). Az útmutató segítségével nyomon követheti a haladását, és meggyőződhet arról, hogy minden fontos témát áttekintett.
 
-## Tanulási Célok
+## Tanulási célok
 
-Az útmutató elvégzése után képes leszel:
-- Az Azure Developer CLI alapvető és haladó fogalmainak teljes körű elsajátítása
-- Gyakorlati készségek fejlesztése Azure alkalmazások telepítésében és kezelésében
-- Magabiztosság építése hibakeresésben és telepítések optimalizálásában
-- Megérteni az éles környezetre készült telepítési gyakorlatokat és a biztonsági megfontolásokat
+Az útmutató elvégzésével Ön képes lesz:
+- Az Azure Developer CLI alapvető és haladó fogalmainak elsajátítására
+- Azure-alkalmazások üzembe helyezésére és kezelésére szolgáló gyakorlati készségek fejlesztésére
+- Magabiztosabbá válni az üzembe helyezések hibaelhárításában és optimalizálásában
+- Az éles környezetre kész üzembehelyezési gyakorlatok és biztonsági szempontok megértésére
 
-## Tanulási Eredmények
+## Tanulási eredmények
 
-Az útmutató minden szakaszának elvégzése után képes leszel:
-- Teljes alkalmazás architektúrák tervezése, telepítése és kezelése az azd használatával
-- Átfogó megfigyelési, biztonsági és költségoptimalizációs stratégiák megvalósítása
-- Önállóan hibakeresni összetett telepítési problémákat
-- Egyedi sablonok létrehozása és hozzájárulás az azd közösséghez
+A tanulási útmutató összes szakaszának elvégzése után Ön képes lesz:
+- Teljes alkalmazásarchitektúrák megtervezésére, üzembe helyezésére és kezelésére az azd használatával
+- Átfogó monitorozási, biztonsági és költségoptimalizálási stratégiák megvalósítására
+- Összetett üzembehelyezési problémák önálló elhárítására
+- Egyéni sablonok készítésére és az azd közösségéhez való hozzájárulásra
 
-## 8-fejezetes Tanulási Struktúra
+## A tanulás 8 fejezetből álló felépítése
 
-### 1. fejezet: Alapok és Gyors Kezdés (1. hét)
-**Időtartam**: 30-45 perc | **Nehezségi szint**: ⭐
+Használja az [dátummal ellátott mintarekord ellenőrzését](../examples/VALIDATION.md) ezen útmutató mellett.
+Az útmutató decemberi alapverziója **azd 1.40.2**; a Foundry csomag
+**1.37.0-s minimumkövetelménye** nem a legújabb verzióra vonatkozó állítás. A smoke teszt egy működő szolgáltatás egyszerű ellenőrzése,
+például az állapotválaszának vizsgálata. A sikeres build
+önmagában nem bizonyítja, hogy a szolgáltatás üzembe helyezhető vagy működik.
 
-#### Tanulási Célok
-- Megérteni az Azure Developer CLI fő fogalmait és terminológiáját
-- Sikeresen telepíteni és konfigurálni az AZD-t a fejlesztési környezeteden
-- Az első alkalmazás telepítése egy meglévő sablon segítségével
-- Hatékonyan navigálni az AZD parancssori felületén
+Kezdje a [helyi alkalmazások tanulási útvonalával](../examples/README.md#recommended-learning-path).
+Használjon generált bemeneteket és Microsoft Entra-hitelesítést, ne tárolt API-kulcsokat vagy valódi ügyféladatokat. A kiskereskedelmi váz és a külső projektek
+megvalósítási, csomaghálózati és üzembehelyezési korlátai különböznek; az
+rögzített bizonyítékok alapján válasszon gyakorlatot, és ne feltételezze, hogy
+minden példa változtatás nélkül
+futtatható.
 
-#### Megtanulandó Kulcsfogalmak
-- AZD projekt struktúrája és összetevői (azure.yaml, infra/, src/)
-- Sablon alapú telepítési munkafolyamatok
-- Környezet konfiguráció alapjai
-- Erőforráscsoport és előfizetés kezelése
+### 1. fejezet: Alapok és gyors kezdés (1. hét)
+**Időtartam**: 75–120 perc, az első üzembe helyezéssel együtt | **Nehézség**: ⭐
 
-#### Gyakorlati Feladatok
-1. **Telepítés Ellenőrzése**: Telepítsd az AZD-t és ellenőrizd a `azd version` segítségével
-2. **Első Telepítés**: Sikeresen telepítsd a todo-nodejs-mongo sablont
-3. **Környezet Beállítása**: Konfiguráld az első környezeti változóidat
-4. **Erőforrás Feltérképezés**: Navigálj a telepített erőforrások között az Azure Portalon
+#### Tanulási célok
+- Az Azure Developer CLI alapfogalmainak és terminológiájának megértése
+- Az AZD sikeres telepítése és konfigurálása a fejlesztői platformon
+- Az első alkalmazás üzembe helyezése meglévő sablon használatával
+- Az AZD parancssori felületének hatékony használata
 
-#### Értékelő Kérdések
-- Mik az AZD projekt legfontosabb összetevői?
-- Hogyan indítasz új projektet sablonból?
-- Mi a különbség `azd up` és `azd deploy` között?
-- Hogyan kezeled az AZD-vel a több környezetet?
+#### Elsajátítandó kulcsfogalmak
+- Az AZD-projekt felépítése és összetevői (azure.yaml, infra/, src/)
+- Sablonalapú üzembehelyezési munkafolyamatok
+- A környezetkonfiguráció alapjai
+- Erőforráscsoportok és előfizetések kezelése
 
----
+#### Gyakorlati feladatok
+1. **A telepítés ellenőrzése**: Telepítse az AZD-t, és ellenőrizze a következővel: `azd version`
+2. **Első üzembe helyezés**: Helyezze üzembe a [helyi Flask API-t](../../../examples/container-app/simple-flask-api) és ellenőrizze az állapotát, valamint a CRUD-válaszokat; ne az archivált todo-sablonokkal kezdje
+3. **Környezet beállítása**: Konfigurálja az első környezeti változóit
+4. **Erőforrások feltérképezése**: Tekintse meg az üzembe helyezett erőforrásokat az Azure Portalon
+5. **Fejlesztői környezet**: Ellenőrizze a `azd version` következőt a [dev containerben](../docs/chapter-01-foundation/dev-containers.md); különböztesse meg a lemezkép buildjének sikerét a létrehozás utáni beállításoktól és az interaktív indítástól
+6. **Törlés ellenőrzése**: Tekintse át a `azd down` kiválasztott környezethez tartozó beállítást, és erősítse meg, hogy az erőforrásai eltűnnek; ne törölje automatikusan vagy véglegesen az újrahasznált projekteket
 
-### 2. fejezet: AI-első Fejlesztés (2. hét)
-**Időtartam**: 4-5 óra, beleértve a workshopot | **Nehezségi szint**: ⭐⭐
-
-#### Tanulási Célok
-- Microsoft Foundry szolgáltatások integrálása az AZD munkafolyamatokba
-- GA `microsoft.foundry` csomag használata az AZD 1.37.0+ verzióval tárolt-ügynök fejlesztéshez
-- AI-alapú alkalmazások telepítése és konfigurálása
-- RAG (Retrieval-Augmented Generation) megvalósítási minták megértése
-- AI modellek telepítésének és skálázásának kezelése
-
-#### Megtanulandó Kulcsfogalmak
-- Microsoft Foundry Modellek szolgáltatás integráció és API-kezelés
-- AI Keresési konfiguráció és vektoralapú indexelés
-- Modell telepítési stratégiák és kapacitástervezés
-- AI alkalmazás megfigyelése és teljesítmény optimalizálása
-- Helyi Ügynök Ellenőr vs. felhő nyomkövetések, forráskód telepítés és értékelő eszközök verziókezelésben
-
-#### Gyakorlati Feladatok
-1. **AI Chat Telepítés**: Telepítsd az azure-search-openai-demo sablont
-2. **RAG Implementáció**: Dokumentumindexelés és lekérdezés konfigurálása
-3. **Modell Konfiguráció**: Több AI modell beállítása különböző célokra
-4. **AI Megfigyelés**: Alkalmazásfüggő Insights megvalósítása AI terhelésekhez
-5. **GA Tárolt Ügynök**: Kövesd a [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) útmutatót; hasonlítsd össze a helyi és felhőválaszokat, nézd át egy értékelési eredményt, és ellenőrizd a takarítási jogosultságokat
-
-#### Értékelő Kérdések
-- Hogyan konfigurálod a Microsoft Foundry Modellek szolgáltatásait egy AZD sablonban?
-- Mik az RAG architektúra kulcselemei?
-- Hogyan kezeled az AI modellek kapacitását és skálázását?
-- Mely megfigyelési mutatók fontosak AI alkalmazásoknál?
-- Mely kiterjesztések tartoznak az `microsoft.foundry`-hoz, és miért telepítik az értékeléseket külön?
-- Miért számítanak a helyi ügynöktesztek is Azure modell költségeket?
-- Mit hagy hátra `azd down`, amikor újrahasznosítasz egy meglévő Foundry projektet?
+#### Ellenőrző kérdések
+- Melyek az AZD-projekt alapvető összetevői?
+- Hogyan inicializálhat új projektet sablonból?
+- Mi a különbség a `azd up` és a `azd deploy`?
+- között? Hogyan kezelhet több környezetet az AZD-vel?
 
 ---
 
-### 3. fejezet: Konfiguráció és Hitelesítés (3. hét)
-**Időtartam**: 45-60 perc | **Nehezségi szint**: ⭐⭐
+### 2. fejezet: AI-központú fejlesztés (2. hét)
+**Időtartam**: 4–5 óra, a műhellyel együtt | **Nehézség**: ⭐⭐
 
-#### Tanulási Célok
-- Mesteri szintű környezet konfiguráció és menedzsment stratégiák elsajátítása
-- Biztonságos hitelesítési minták és kezelt identitás megvalósítása
-- Erőforrások szervezése megfelelő elnevezési konvenciókkal
-- Többkörnyezetes telepítések konfigurálása (fejlesztő, staging, éles)
+#### Tanulási célok
+- A Microsoft Foundry-szolgáltatások integrálása az AZD-munkafolyamatokba
+- Használja a GA `microsoft.foundry` csomagot AZD 1.37.0 vagy újabb verzióval hosztolt ügynökök fejlesztéséhez
+- AI-alapú alkalmazások üzembe helyezése és konfigurálása
+- A RAG (visszakereséssel támogatott generálás) megvalósítási mintáinak megértése
+- AI-modellek üzembe helyezése és méretezése
 
-#### Megtanulandó Kulcsfogalmak
-- Környezeti hierarchia és konfigurációs előzmények
-- Kezelt identitás és szolgáltatásazonosító hitelesítés
-- Key Vault integráció titkok kezelésére
-- Környezet-specifikus paraméterkezelés
+#### Elsajátítandó kulcsfogalmak
+- A Microsoft Foundry Models szolgáltatás integrálása és API-kezelés
+- Az AI Search konfigurálása és vektorindexelés
+- Modell-üzembehelyezési stratégiák és kapacitástervezés
+- AI-alkalmazások monitorozása és teljesítményoptimalizálása
+- A helyi Agent Inspector és a felhőbeli nyomkövetések, a forráskód üzembe helyezése, valamint az értékelési eszközök verziókezelése közötti különbség
 
-#### Gyakorlati Feladatok
-1. **Több Környezet Beállítása**: Konfiguráld a fejlesztő, staging és éles környezeteket
-2. **Biztonsági Konfiguráció**: Valósítsd meg a kezelt identitás hitelesítést
-3. **Titokkezelés**: Integráld az Azure Key Vault-ot érzékeny adatokhoz
-4. **Paraméterkezelés**: Készíts környezet-specifikus konfigurációkat
+#### Gyakorlati feladatok
+1. **Jelszó nélküli csevegés**: Kövesse a [helyi chat CLI](../../../examples/azure-openai-chat) útmutatóját a dedikált erőforrások létrehozásához, majd ellenőrizzen egy szintetikus választ és beszélgetési előzményt
+2. **Nem kötelező RAG-projekt**: Tekintse át a [Search + OpenAI üzembehelyezési tervet](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) a generált dokumentumok indexelése előtt; a háttérprogram-lemezkép buildje nem igazolja a teljes alkalmazás működését
+3. **Modellkonfiguráció**: Állítson be több, különböző célú AI-modellt
+4. **AI-monitorozás**: Valósítsa meg az Application Insights használatát AI-munkaterhelésekhez
+5. **GA hosztolt ügynök**: Kövesse a [hosztolt ügynökökhöz készült útmutatót](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); hasonlítsa össze a helyi és felhőbeli válaszokat, tekintsen át egy értékelési eredményt, és ellenőrizze a törlés felelősségi körét
 
-#### Értékelő Kérdések
-- Hogyan konfigurálsz különböző környezeteket az AZD-ben?
-- Milyen előnyei vannak a kezelt identitásnak a szolgáltatásazonosítókkal szemben?
-- Hogyan kezeled biztonságosan az alkalmazás titkait?
-- Mi a konfigurációs hierarchia az AZD-ben?
-
----
-
-### 4. fejezet: Infrastruktúra Kód formájában és Telepítés (4-5. hét)
-**Időtartam**: 1-1,5 óra | **Nehezségi szint**: ⭐⭐⭐
-
-#### Tanulási Célok
-- Bicep infrastruktúra sablonok létrehozása és testreszabása
-- Haladó telepítési minták és munkafolyamatok megvalósítása
-- Erőforrás-ellátási stratégiák megértése
-- Skálázható többszolgáltatásos architektúrák tervezése
-
-- Konténeres alkalmazások telepítése Azure Container Apps és AZD segítségével
-
-
-#### Megtanulandó Kulcsfogalmak
-- Bicep sablon szerkezete és bevált gyakorlatok
-- Erőforrásfüggőségek és telepítési sorrend
-- Paraméter fájlok és sablon modularitás
-- Egyedi horgok és telepítési automatizálás
-- Konténeralkalmazás telepítési minták (gyors indítás, éles, mikroservices)
-
-#### Gyakorlati Feladatok
-1. **Egyedi Sablon Készítése**: Építs többszolgáltatásos alkalmazás sablont
-2. **Bicep Jártasság**: Hozz létre moduláris, újrahasználható infrastruktúra komponenseket
-3. **Telepítési Automatizálás**: Valósíts meg elõ- és utótelepítési horgokat
-4. **Architektúra Tervezés**: Telepíts összetett mikroservices architektúrát
-5. **Konténeralkalmazás Telepítés**: Telepítsd a [Simple Flask API](../../../examples/container-app/simple-flask-api) és a [Microservices Architecture](../../../examples/container-app/microservices) példákat AZD-vel
-
-#### Értékelő Kérdések
-- Hogyan készítesz egyedi Bicep sablonokat AZD-hez?
-- Mik a legjobb gyakorlatok az infrastruktúra kód szervezésére?
-- Hogyan kezeled az erőforrás függőségeket sablonokban?
-- Mely telepítési minták támogatják a leállás nélküli frissítéseket?
+#### Ellenőrző kérdések
+- Hogyan konfigurálhatja a Microsoft Foundry Models szolgáltatásait egy AZD-sablonban?
+- Melyek a RAG-architektúra fő összetevői?
+- Hogyan kezelheti az AI-modellek kapacitását és méretezését?
+- Mely monitorozási mérőszámok fontosak az AI-alkalmazásoknál?
+- Mely bővítményeket tartalmazza a `microsoft.foundry`csomag, és miért külön telepítendők az értékelések?
+- Miért járnak továbbra is Azure-modellköltséggel a helyi ügynöktesztek?
+- Mit hagy hátra a `azd down` meglévő Foundry-projekt újrahasználatakor?
+- Miért nem bizonyítja egy működő helyi chat CLI, hogy hosztolt ügynök- vagy RAG-alkalmazást telepítettek?
 
 ---
 
-### 5. fejezet: Több Ügynökös AI Megoldások (6-7. hét)
-**Időtartam**: 2-3 óra | **Nehezségi szint**: ⭐⭐⭐⭐
+### 3. fejezet: Konfiguráció és hitelesítés (3. hét)
+**Időtartam**: 90–150 perc, az integrációs gyakorlattal együtt | **Nehézség**: ⭐⭐
 
-#### Tanulási Célok
-- Több ügynökös AI architektúrák tervezése és megvalósítása
-- Ügynökök közötti koordináció és kommunikáció orchestrálása
-- Élesbe kész AI megoldások telepítése megfigyeléssel
-- Ügynök specializáció és munkafolyamat minták megértése
-- Konténerizált mikroservices integrálása a több-ügynökös megoldásokba
+#### Tanulási célok
+- A környezetkonfigurációs és -kezelési stratégiák elsajátítása
+- Biztonságos hitelesítési minták és felügyelt identitás megvalósítása
+- Erőforrások rendszerezése megfelelő elnevezési konvenciókkal
+- Többkörnyezetes üzembe helyezések konfigurálása (dev, staging, prod)
 
-#### Megtanulandó Kulcsfogalmak
-- Több-ügynökös architektúra minták és tervezési elvek
-- Ügynök kommunikációs protokollok és adatfolyam
-- Terheléselosztási és skálázási stratégiák AI ügynökök számára
-- Éles megfigyelés több-ügynökös rendszerekhez
-- Szolgáltatás-szolgáltatás közötti kommunikáció konténerizált környezetben
+#### Elsajátítandó kulcsfogalmak
+- Környezeti hierarchia és a konfigurációk elsőbbségi sorrendje
+- Felügyelt identitással és szolgáltatásnévvel történő hitelesítés
+- A Key Vault integrálása titkok kezeléséhez
+- Környezetspecifikus paraméterek kezelése
 
-#### Gyakorlati Feladatok
-1. **Kiskereskedelmi Architektúra Áttekintése**: Elemezd a kiskereskedelmi tervet, és azonosítsd, mely alkalmazás komponenseket kell megvalósítani telepítés előtt
-2. **Ügynök Testreszabás**: Módosítsd az Ügyfél és Készlet ügynök viselkedéseket
-3. **Architektúra Skálázás**: Valósíts meg terheléselosztást és automatikus skálázást
-4. **Éles Megfigyelés**: Állíts be átfogó megfigyelést és riasztásokat
-5. **Mikroszolgáltatások Integrációja**: Bővítsd a [Microservices Architecture](../../../examples/container-app/microservices) példát ügynökalapú munkafolyamatok támogatására
+#### Gyakorlati feladatok
+1. **Több környezet beállítása**: Konfigurálja a dev, staging és prod környezeteket
+2. **Biztonsági konfiguráció**: Valósítsa meg a felügyelt identitással történő hitelesítést
+3. **Titkok kezelése**: Integrálja az Azure Key Vaultot az érzékeny adatok kezeléséhez
+4. **Paraméterek kezelése**: Hozzon létre környezetspecifikus konfigurációkat
 
-#### Értékelő Kérdések
-- Hogyan tervezel hatékony több-ügynökös kommunikációs mintákat?
-- Mik a kulcsfontosságú szempontok AI ügynök munkaterhelések skálázásánál?
-- Hogyan figyelsz és hibakeresel több-ügynökös AI rendszereket?
-- Milyen éles üzemmódbeli minták biztosítják az AI ügynökök megbízhatóságát?
+#### Ellenőrző kérdések
+- Hogyan konfigurálhat különböző környezeteket az AZD-vel?
+- Milyen előnyei vannak a felügyelt identitás használatának a szolgáltatásnevekkel szemben?
+- Hogyan kezelheti biztonságosan az alkalmazás titkait?
+- Mi az AZD konfigurációs hierarchiája?
 
 ---
 
-### 6. fejezet: Pre-Telepítési Érvényesítés és Tervezés (8. hét)
-**Időtartam**: 1 óra | **Nehezségi szint**: ⭐⭐
+### 4. fejezet: Infrastruktúra kódként és üzembe helyezés (4–5. hét)
+**Időtartam**: 2–3 óra olvasás; számoljon további üzembehelyezési idővel | **Nehézség**: ⭐⭐⭐
 
-#### Tanulási Célok
-- Átfogó kapacitástervezés és erőforrás érvényesítés végrehajtása
-- Optimális Azure SKU-k kiválasztása költséghatékonyság érdekében
-- Automatizált előzetes ellenőrzések és érvényesítések megvalósítása
-- Telepítési tervek készítése költségoptimalizációs stratégiákkal
+#### Tanulási célok
+- Bicep-infrastruktúrasablonok létrehozása és testreszabása
+- Haladó üzembehelyezési minták és munkafolyamatok megvalósítása
+- Az erőforrások kiépítési stratégiáinak megértése
+- Skálázható, több szolgáltatásból álló architektúrák tervezése
 
-#### Megtanulandó Kulcsfogalmak
-- Azure erőforrás kvóták és kapacitáskorlátok
-- SKU kiválasztási szempontok és költségoptimalizáció
-- Automatizált érvényesítő szkriptek és tesztelés
-- Telepítési tervezés és kockázatértékelés
+- Konténerizált alkalmazások üzembe helyezése az Azure Container Apps és az AZD használatával
 
-#### Gyakorlati Feladatok
-1. **Kapacitás Elemzés**: Elemezd az alkalmazásaid erőforrásigényeit
-2. **SKU Optimalizáció**: Hasonlítsd össze és válaszd ki a költséghatékony szolgáltatási szinteket
-3. **Érvényesítés Automatizálás**: Valósíts meg pre-telepítési ellenőrző szkripteket
-4. **Költségtervezés**: Készíts telepítési költségbecsléseket és költségvetést
 
-#### Értékelő Kérdések
-- Hogyan érvényesíted az Azure kapacitást telepítés előtt?
-- Milyen tényezők befolyásolják a SKU-k kiválasztását?
-- Hogyan automatizálod az előzetes telepítési érvényesítést?
-- Milyen stratégiák segítik a telepítési költségek optimalizálását?
+#### Elsajátítandó kulcsfogalmak
+- A Bicep-sablonok felépítése és bevált módszerek
+- Erőforrás-függőségek és az üzembe helyezés sorrendje
+- Paraméterfájlok és a sablonok modularitása
+- Egyéni hookok és üzembehelyezési automatizálás
+- Konténeralkalmazások üzembehelyezési mintái (gyors kezdés, éles környezet, mikroszolgáltatások)
+
+#### Gyakorlati feladatok
+1. **Egyéni sablon létrehozása**: Készítsen több szolgáltatásból álló alkalmazássablont
+2. **Bicep mesterfokon**: Hozzon létre moduláris, újrafelhasználható infrastruktúra-összetevőket
+3. **Üzembehelyezési automatizálás**: Valósítsa meg az üzembe helyezés előtti és/utáni hookokat
+4. **Architektúra tervezése**: Helyezzen üzembe összetett mikroszolgáltatás-architektúrát
+5. **Konténeralkalmazás üzembe helyezése**: Helyezze üzembe a [Simple Flask API](../../../examples/container-app/simple-flask-api) és a [Microservices Architecture](../../../examples/container-app/microservices) példákat az AZD használatával
+
+#### Ellenőrző kérdések
+- Hogyan hozhat létre egyéni Bicep-sablonokat az AZD-hez?
+- Melyek az infrastruktúrakód rendszerezésének bevált módszerei?
+- Hogyan kezelhetők az erőforrás-függőségek a sablonokban?
+- Mely üzembehelyezési minták támogatják a leállás nélküli frissítéseket?
 
 ---
 
-### 7. fejezet: Hibakeresés és Hibadiagnosztika (9. hét)
-**Időtartam**: 1-1,5 óra | **Nehezségi szint**: ⭐⭐
+### 5. fejezet: Többügynökös AI-megoldások (6–7. hét)
+**Időtartam**: 2–3 óra | **Nehézség**: ⭐⭐⭐⭐
 
-#### Tanulási Célok
-- Szisztematikus hibadiagnosztikai megközelítések fejlesztése AZD telepítésekhez
-- Gyakori telepítési és konfigurációs problémák megoldása
-- AI-specifikus problémák és teljesítményhibák hibakeresése
-- Megfigyelések és riasztások megvalósítása proaktív hibafelismeréshez
+#### Tanulási célok
+- Többügynökös AI-architektúrák tervezése és megvalósítása
+- Az ügynökök összehangolásának és kommunikációjának vezénylése
+- Az éles üzem előtt szükséges megvalósítási és monitorozási feladatok felismerése
+- Az ügynökök specializációjának és munkafolyamat-mintáinak megértése
+- Konténerizált mikroszolgáltatások integrálása többügynökös megoldások részeként
 
-#### Megtanulandó Kulcsfogalmak
+#### Elsajátítandó kulcsfogalmak
+- Többügynökös architektúraminták és tervezési alapelvek
+- Ügynökkommunikációs protokollok és adatáramlás
+- AI-ügynökök terheléselosztási és méretezési stratégiái
+- Többügynökös rendszerek éles környezeti monitorozása
+- Szolgáltatások közötti kommunikáció konténerizált környezetben
+
+#### Gyakorlati feladatok
+1. **Kiskereskedelmi architektúra áttekintése**: Elemezze a kiskereskedelmi tervet, és azonosítsa, mely alkalmazás-összetevőket kell megvalósítani az üzembe helyezés előtt
+2. **Ügynökök megtervezése**: Határozza meg a Customer és Inventory ügynökök működését megvalósítási feladatként; a kiskereskedelmi konténerek nem tartalmaznak ügynökkódot
+3. **Architektúra méretezése**: Készítsen terheléselosztási és feladatátvételi tesztterveket ahelyett, hogy feltételezné ezek meglétét
+4. **Éles környezeti monitorozás**: Határozza meg a monitorozási és riasztási követelményeket; az Application Insights kiépítése nem biztosítja egy alkalmazás műszerezését
+5. **Mikroszolgáltatások integrációja**: Bővítse ki a [Microservices Architecture](../../../examples/container-app/microservices) példát ügynökalapú munkafolyamatok támogatásával
+6. **Nem kötelező modellteszt**: Tekintse át a kiskereskedelmi [szintetikus következtetés-ellenőrzőt](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) külön jóváhagyott kiépítés után; mind a négy üzembe helyezés szükséges, a modellkövetkeztetés pedig nem teljes körű ügynökteszt
+
+#### Ellenőrző kérdések
+- Hogyan tervezhet hatékony kommunikációs mintákat több ügynök között?
+- Melyek az AI-ügynökök munkaterhelésének méretezésével kapcsolatos fő szempontok?
+- Hogyan monitorozhat és háríthat el hibákat többügynökös AI-rendszerekben?
+- Milyen éles környezeti minták biztosítják az AI-ügynökök megbízhatóságát?
+
+---
+
+### 6. fejezet: Üzembe helyezés előtti ellenőrzés és tervezés (8. hét)
+**Időtartam**: 2–4 óra olvasás; számoljon további idővel az átdolgozott laborfeladatokhoz | **Nehézség**: ⭐⭐
+
+#### Tanulási célok
+- Átfogó kapacitástervezés és erőforrás-ellenőrzés elvégzése
+- A költséghatékonyság szempontjából optimális Azure SKU-k kiválasztása
+- Automatizált előzetes ellenőrzések és validálás megvalósítása
+- Üzembe helyezések tervezése költségoptimalizálási stratégiákkal
+
+#### Elsajátítandó kulcsfogalmak
+- Azure-erőforráskvóták és kapacitáskorlátok
+- SKU-kiválasztási szempontok és költségoptimalizálás
+- Automatizált ellenőrző szkriptek és tesztelés
+- Üzembehelyezési tervezés és kockázatértékelés
+
+#### Gyakorlati feladatok
+1. **Kapacitáselemzés**: Elemezze alkalmazásai erőforrásigényét
+2. **SKU-optimalizálás**: Hasonlítsa össze, majd válassza ki a költséghatékony szolgáltatási szinteket
+3. **Validálás automatizálása**: Valósítson meg üzembe helyezés előtti ellenőrző szkripteket
+4. **Költségtervezés**: Készítsen üzembehelyezési költségbecsléseket és költségkereteket
+
+#### Ellenőrző kérdések
+- Hogyan ellenőrizheti az Azure-kapacitást üzembe helyezés előtt?
+- Milyen tényezők befolyásolják az SKU kiválasztását?
+- Hogyan automatizálhatja az üzembe helyezés előtti validálást?
+- Milyen stratégiákkal optimalizálhatók az üzembehelyezési költségek?
+- Miért fordulhat elő, hogy az ARM-validálás és a rendelkezésre álló modellkvóta rendben van, a szolgáltatás mégis elutasítja a kiépítést?
+- Mit kell tennie, ha az Azure kapacitáshiány helyett fiókszintű kiépítési korlátozást jelez?
+
+---
+
+### 7. fejezet: Hibaelhárítás és hibakeresés (9. hét)
+**Időtartam**: 1–1,5 óra | **Nehézség**: ⭐⭐
+
+#### Tanulási célok
+- Rendszeres hibakeresési megközelítések kidolgozása AZD-üzembe helyezésekhez
+- Gyakori üzembehelyezési és konfigurációs problémák megoldása
+- AI-specifikus problémák és teljesítményproblémák hibakeresése
+- Monitorozás és riasztás megvalósítása a problémák proaktív észleléséhez
+
+#### Elsajátítandó kulcsfogalmak
 - Diagnosztikai technikák és naplózási stratégiák
 - Gyakori hibaminták és megoldásaik
-- Teljesítmény figyelés és optimalizálás
-- Incidenskezelés és helyreállítási eljárások
+- Teljesítmény-monitorozás és -optimalizálás
+- Incidenskezelési és helyreállítási eljárások
 
-#### Gyakorlati Feladatok
-1. **Diagnosztikai Készségek**: Gyakorlat szándékosan hibás telepítésekkel
-2. **Naplóelemzés**: Az Azure Monitor és Application Insights hatékony használata
-3. **Teljesítményhangolás**: Lassú alkalmazások optimalizálása
-4. **Helyreállítási Eljárások**: Biztonsági mentés és katasztrófa utáni helyreállítás megvalósítása
+#### Gyakorlati feladatok
+1. **Diagnosztikai készségek**: Gyakoroljon szándékosan hibás üzembe helyezésekkel
+2. **Naplóelemzés**: Használja hatékonyan az Azure Monitort és az Application Insightst
+3. **Teljesítményhangolás**: Optimalizálja a lassan működő alkalmazásokat
+4. **Helyreállítási eljárások**: Valósítson meg biztonsági mentési és vészhelyreállítási megoldást
+5. **Biztonságos hibakezelés**: Távolítsa el a bizalmas adatokat a diagnosztikából; szolgáltatásoldali kiépítési korlátozás esetén álljon le, és forduljon az Azure ügyfélszolgálatához ahelyett, hogy identitás-, régió- vagy API-módosításokkal próbálná megkerülni azt
 
-#### Értékelő Kérdések
-- Mik a leggyakoribb AZD telepítési hibák?
-- Hogyan hibakeresed az azonosítással és jogosultságokkal kapcsolatos problémákat?
-- Milyen megfigyelési stratégiák segítenek a gyártási hibák megelőzésében?
-- Hogyan optimalizálod az alkalmazás teljesítményét Azure-ban?
+#### Ellenőrző kérdések
+- Melyek az AZD-üzembe helyezések leggyakoribb hibái?
+- Hogyan háríthatja el a hitelesítési és engedélyezési problémákat?
+- Milyen monitorozási stratégiák segítenek megelőzni az éles környezeti problémákat?
+- Hogyan optimalizálhatja az alkalmazások teljesítményét az Azure-ban?
 
 ---
 
-### 8. fejezet: Éles Üzem és Vállalati Minták (10-11. hét)
-**Időtartam**: 2-3 óra | **Nehezségi szint**: ⭐⭐⭐⭐
+### 8. fejezet: Éles környezeti és nagyvállalati minták (10–11. hét)
+**Időtartam**: 2–3 óra | **Nehézség**: ⭐⭐⭐⭐
 
-#### Tanulási Célok
-- Vállalati szintű telepítési stratégiák megvalósítása
+#### Tanulási célok
+- Nagyvállalati szintű üzembehelyezési stratégiák megvalósítása
 - Biztonsági minták és megfelelőségi keretrendszerek tervezése
-- Megfigyelési, kormányzási és költségkezelési stratégiák kialakítása
-- Skálázható CI/CD csövek létrehozása AZD integrációval
-- Legjobb gyakorlatok alkalmazása éles konténeralkalmazás telepítésekhez (biztonság, megfigyelés, költségek, CI/CD)
+- Monitorozás, irányítás és költségkezelés kialakítása
+- Skálázható CI/CD-folyamatok létrehozása AZD-integrációval
+- Bevált módszerek alkalmazása éles környezetű konténeralkalmazások üzembe helyezéséhez (biztonság, monitorozás, költség, CI/CD)
 
-#### Megtanulandó Kulcsfogalmak
-- Vállalati biztonsági és megfelelőségi követelmények
-- Kormányzási keretrendszerek és szabályzatok megvalósítása
-- Fejlett megfigyelés és költségkezelés
-- CI/CD integráció és automatizált telepítési folyamatok
-- Blue-green és kanári telepítési stratégiák konténeres terhelésekhez
+#### Elsajátítandó kulcsfogalmak
+- Nagyvállalati biztonsági és megfelelőségi követelmények
+- Irányítási keretrendszerek és szabályzatok megvalósítása
+- Haladó monitorozás és költségkezelés
+- CI/CD-integráció és automatizált üzembehelyezési folyamatok
+- Kék-zöld és kanári üzembehelyezési stratégiák konténerizált munkaterhelésekhez
 
-#### Gyakorlati Feladatok
-1. **Vállalati Biztonság**: Alkalmazz átfogó biztonsági mintákat
-2. **Kormányzási Keretrendszer**: Állítsd be az Azure Policy-t és erőforrás kezelést
-3. **Fejlett Megfigyelés**: Készíts dashboardokat és automatizált riasztásokat
-4. **CI/CD Integráció**: Építs automatizált telepítési folyamatokat
-5. **Éles Konténeralkalmazások**: Alkalmazz biztonságot, megfigyelést és költségoptimalizációt a [Microservices Architecture](../../../examples/container-app/microservices) példán
+#### Gyakorlati feladatok
+1. **Nagyvállalati biztonság**: Valósítson meg átfogó biztonsági mintákat
+2. **Irányítási keretrendszer**: Állítsa be az Azure Policyt és az erőforrás-kezelést
+3. **Haladó monitorozás**: Hozzon létre irányítópultokat és automatizált riasztásokat
+4. **CI/CD-integráció**: Készítsen automatizált üzembehelyezési folyamatokat
+5. **Éles üzemi Container Apps**: Alkalmazzon biztonsági, monitorozási és költségoptimalizálási megoldásokat a következő [Microservices Architecture](../../../examples/container-app/microservices) példára
 
-#### Értékelő Kérdések
-- Hogyan valósítasz meg vállalati biztonságot AZD telepítésekben?
-- Mely kormányzási minták biztosítják a megfelelést és a költségkontrollt?
-- Hogyan tervezel skálázható megfigyelést éles rendszerekhez?
-- Mely CI/CD minták működnek legjobban AZD munkafolyamatokban?
+#### Feladatok
+- Hogyan valósítható meg vállalati szintű biztonság az AZD-telepítésekben?
+- Milyen irányítási minták biztosítják a megfelelőséget és a költségkontrollt?
+- Hogyan tervezhető skálázható monitorozás éles rendszerekhez?
+- Milyen CI/CD-minták működnek a legjobban az AZD-munkafolyamatokkal?
 
-#### Tanulási Célok
-- Megérteni az Azure Developer CLI alapjait és fő fogalmait
-- Sikeresen telepíteni és konfigurálni az azd-t a fejlesztői környezetedben
-- Teljesíteni az első telepítést meglévő sablon segítségével
-- Navigálni az azd projekt struktúrájában és megérteni a kulcsösszetevőket
+#### Tanulási célok
+- Az Azure Developer CLI alapjainak és alapfogalmainak megértése
+- Az azd sikeres telepítése és konfigurálása a fejlesztői környezetben
+- Az első telepítés végrehajtása meglévő sablon használatával
+- Az azd projektstruktúrájának áttekintése és fő összetevőinek megértése
 
-#### Megtanulandó Kulcsfogalmak
+#### Elsajátítandó alapfogalmak
 - Sablonok, környezetek és szolgáltatások
-- azure.yaml konfigurációs struktúra
-- Alapvető azd parancsok (init, up, down, deploy)
-- Infrastruktúra kód formájában elvei
-- Azure hitelesítés és engedélyezés
+- Az azure.yaml konfigurációs struktúrája
+- Alapvető azd-parancsok (init, up, down, deploy)
+- Az infrastruktúra kódként (IaC) alapelvei
+- Azure-hitelesítés és -engedélyezés
 
-#### Gyakorlati Feladatok
+#### Gyakorlófeladatok
 
-**1.1 Feladat: Telepítés és Beállítás**
+**1.1. feladat: Telepítés és beállítás**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -299,17 +319,17 @@ Az útmutató minden szakaszának elvégzése után képes leszel:
 5. Explore available templates: azd template list
 ```
 
-**1.2 Feladat: Első Telepítés**
+**1.2. feladat: Első telepítés**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**1.3 Feladat: Projekt Struktúra Elemzés**
+**1.3. feladat: A projektstruktúra elemzése**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Önértékelő Kérdések
-1. Mik az azd architektúra három fő fogalmai?
-2. Mi a feladata az azure.yaml fájlnak?
-3. Hogyan segítik a környezetek a különböző telepítési célok kezelését?
+#### Önellenőrző kérdések
+1. Mi az azd architektúrájának három alapfogalma?
+2. Mi a azure.yaml fájl célja?
+3. Hogyan segítenek a környezetek a különböző telepítési célok kezelésében?
 4. Milyen hitelesítési módszerek használhatók az azd-vel?
-5. Mi történik, amikor először futtatod a `azd up`-ot?
+5. Mi történik, amikor először futtatja a `azd up` parancsot?
 
 ---
 
-## Haladás Követése és Értékelési Keretrendszer
+## Haladáskövetés és értékelési keretrendszer
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**2.2 Feladat: Haladó Konfiguráció**
+**2.2. feladat: Haladó konfiguráció**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -346,7 +366,7 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**2.3 Feladat: Biztonsági Konfiguráció**
+**2.3. feladat: Biztonsági konfiguráció**
 ```text
 # Implement security best practices:
 1. Configure managed identity for service authentication
@@ -355,31 +375,31 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Önértékelő Kérdések
-1. Hogyan kezeli az azd a környezeti változók előzményeit?
-2. Mik azok a telepítési horgok, és mikor érdemes használni őket?
-3. Hogyan konfigurálsz különféle SKU-kat különböző környezetekhez?
-4. Milyen biztonsági következményekkel járnak a különböző hitelesítési módszerek?
-5. Hogyan kezeled a titkokat és érzékeny konfigurációs adatokat?
+#### Önellenőrző kérdések
+1. Hogyan kezeli az azd a környezeti változók elsőbbségi sorrendjét?
+2. Mik azok a telepítési hookok, és mikor érdemes használni őket?
+3. Hogyan konfigurálhatók különböző SKU-k az egyes környezetekhez?
+4. Milyen biztonsági következményei vannak az egyes hitelesítési módszereknek?
+5. Hogyan kezelhetők a titkok és az érzékeny konfigurációs adatok?
 
-### 3. modul: Telepítés és Ellátás (4. hét)
+### 3. modul: Telepítés és erőforrás-létrehozás (4. hét)
 
-#### Tanulási Célok
-- Mesteri szintű telepítési munkafolyamatok és bevált gyakorlatok elsajátítása
-- Infrastrukturakód megértése Bicep sablonokkal
-- Összetett többszolgáltatásos architektúrák megvalósítása
-- Telepítési teljesítmény és megbízhatóság optimalizálása
+#### Tanulási célok
+- A telepítési munkafolyamatok és bevált gyakorlatok elsajátítása
+- Az infrastruktúra kódként történő kezelésének megértése Bicep-sablonokkal
+- Összetett, több szolgáltatásból álló architektúrák megvalósítása
+- A telepítési teljesítmény és megbízhatóság optimalizálása
 
-#### Megtanulandó Kulcsfogalmak
-- Bicep sablon szerkezete és modulok
-- Erőforrások függőségei és sorrendje
-- Telepítési stratégiák (blue-green, folyamatos frissítések)
-- Több régiós telepítések
-- Adatmigrációk és adatkezelés
+#### Elsajátítandó alapfogalmak
+- A Bicep-sablonok struktúrája és moduljai
+- Erőforrás-függőségek és -sorrend
+- Telepítési stratégiák (blue-green, fokozatos frissítések)
+- Több régióra kiterjedő telepítések
+- Adatbázis-migrációk és adatkezelés
 
-#### Gyakorlati Feladatok
+#### Gyakorlófeladatok
 
-**3.1. Gyakorlat: Egyedi infrastruktúra**
+**3.1. feladat: Egyéni infrastruktúra**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**3.2. Gyakorlat: Többszolgáltatásos alkalmazás**
+**3.2. feladat: Több szolgáltatásból álló alkalmazás**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -399,7 +419,7 @@ Analyze the following components:
 5. Background worker service
 ```
 
-**3.3. Gyakorlat: Adatbázis integráció**
+**3.3. feladat: Adatbázis-integráció**
 ```text
 # Implement database deployment patterns:
 1. Deploy PostgreSQL with connection pooling
@@ -409,31 +429,31 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Önálló értékelő kérdések
+#### Önellenőrző kérdések
 1. Milyen előnyei vannak a Bicep használatának az ARM-sablonokkal szemben?
-2. Hogyan kezelik az adatbázis migrációkat az azd telepítések során?
-3. Milyen stratégiák léteznek a nulla leállásos telepítésekre?
-4. Hogyan kezelik a szolgáltatások közötti függőségeket?
-5. Milyen szempontokat kell figyelembe venni a több régióra kiterjedő telepítések esetén?
+2. Hogyan kezelhetők az adatbázis-migrációk az azd-telepítésekben?
+3. Milyen stratégiák teszik lehetővé az állásidő nélküli telepítést?
+4. Hogyan kezelhetők a szolgáltatások közötti függőségek?
+5. Milyen szempontokat kell figyelembe venni a több régióra kiterjedő telepítéseknél?
 
-### 4. modul: Előzetes telepítési ellenőrzés (5. hét)
+### 4. modul: Telepítés előtti ellenőrzés (5. hét)
 
 #### Tanulási célok
-- Átfogó előtelepítési ellenőrzések megvalósítása
+- Átfogó, telepítés előtti ellenőrzések megvalósítása
 - Kapacitástervezés és erőforrás-ellenőrzés elsajátítása
-- SKU-kiválasztás és költségoptimalizálás megértése
-- Automatikus validációs munkafolyamatok építése
+- Az SKU-k kiválasztásának és a költségoptimalizálásnak a megértése
+- Automatizált ellenőrzési folyamatok kialakítása
 
-#### Fontos fogalmak elsajátítása
-- Azure erőforrás-kvóták és korlátok
-- SKU választási kritériumok és költséghatás
+#### Elsajátítandó alapfogalmak
+- Azure-erőforráskvóták és -korlátok
+- Az SKU kiválasztásának szempontjai és költségvonzatai
 - Automatizált ellenőrző szkriptek és eszközök
 - Kapacitástervezési módszertanok
 - Teljesítménytesztelés és optimalizálás
 
-#### Gyakorlati gyakorlatok
+#### Gyakorlófeladatok
 
-**4.1. Gyakorlat: Kapacitástervezés**
+**4.1. feladat: Kapacitástervezés**
 ```text
 # Implement capacity validation:
 1. Create scripts to check Azure quotas
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**4.2. Gyakorlat: Előzetes ellenőrzés**
+**4.2. feladat: Indítás előtti ellenőrzés**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -453,7 +473,7 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**4.3. Gyakorlat: SKU optimalizálás**
+**4.3. feladat: SKU-optimalizálás**
 ```text
 # Optimize service configurations:
 1. Compare performance characteristics of different SKUs
@@ -463,31 +483,31 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Önálló értékelő kérdések
-1. Milyen tényezők befolyásolják a SKU kiválasztási döntéseket?
-2. Hogyan ellenőrzik az Azure erőforrások elérhetőségét a telepítés előtt?
-3. Mik a kulcsfontosságú elemei egy előzetes ellenőrző rendszernek?
-4. Hogyan becsüljük és szabályozzuk a telepítési költségeket?
-5. Milyen monitorozás szükséges a kapacitástervezéshez?
+#### Önellenőrző kérdések
+1. Milyen tényezők befolyásolják az SKU kiválasztását?
+2. Hogyan ellenőrizhető az Azure-erőforrások rendelkezésre állása a telepítés előtt?
+3. Melyek az indítás előtti ellenőrzőrendszer fő összetevői?
+4. Hogyan becsülhetők meg és szabályozhatók a telepítési költségek?
+5. Milyen monitorozás nélkülözhetetlen a kapacitástervezéshez?
 
-### 5. modul: Hibakeresés és hibaelhárítás (6. hét)
+### 5. modul: Hibaelhárítás és hibakeresés (6. hét)
 
 #### Tanulási célok
-- Szisztematikus hibakeresési módszertanok elsajátítása
-- Komplex telepítési problémák hibakeresési gyakorlatának fejlesztése
-- Átfogó megfigyelés és riasztás bevezetése
-- Esetkezelési és helyreállítási eljárások kialakítása
+- A szisztematikus hibaelhárítási módszerek elsajátítása
+- Szakértelem szerzése az összetett telepítési problémák hibakeresésében
+- Átfogó monitorozás és riasztás megvalósítása
+- Incidenskezelési és helyreállítási eljárások kialakítása
 
-#### Fontos fogalmak elsajátítása
-- Gyakori telepítési hibák mintázatai
-- Naplóelemzési és összefüggéskeresési technikák
-- Teljesítménymonitorozás és optimalizálás
+#### Elsajátítandó alapfogalmak
+- Gyakori telepítési hibaminták
+- Naplóelemzési és korrelációs technikák
+- Teljesítmény-monitorozás és optimalizálás
 - Biztonsági incidensek észlelése és kezelése
-- Katasztrófa utáni helyreállítás, üzletmenet folytonosság
+- Katasztrófa-helyreállítás és üzletmenet-folytonosság
 
-#### Gyakorlati gyakorlatok
+#### Gyakorlófeladatok
 
-**5.1. Gyakorlat: Hibakeresési forgatókönyvek**
+**5.1. feladat: Hibaelhárítási helyzetek**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**5.2. Gyakorlat: Megfigyelési implementáció**
+**5.2. feladat: Monitorozás megvalósítása**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**5.3. Gyakorlat: Esetkezelési gyakorlat**
+**5.3. feladat: Incidenskezelés**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -517,31 +537,31 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Önálló értékelő kérdések
-1. Mi a szisztematikus megközelítés az azd telepítések hibáinak kereséséhez?
-2. Hogyan lehet naplókat összekapcsolni több szolgáltatás és erőforrás között?
-3. Mely monitorozási mutatók legfontosabbak a korai problémafelismeréshez?
-4. Hogyan valósítanak meg hatékony katasztrófavédelmi eljárásokat?
-5. Mik a kulcselemei egy esetkezelési tervnek?
+#### Önellenőrző kérdések
+1. Mi az azd-telepítések hibaelhárításának módszeres megközelítése?
+2. Hogyan korrelálhatók a naplók több szolgáltatás és erőforrás között?
+3. Mely monitorozási mérőszámok a legfontosabbak a problémák korai észleléséhez?
+4. Hogyan valósíthatók meg hatékony katasztrófa-helyreállítási eljárások?
+5. Melyek az incidenskezelési terv fő összetevői?
 
-### 6. modul: Haladó témák és bevált gyakorlatok (7-8. hét)
+### 6. modul: Haladó témák és bevált gyakorlatok (7–8. hét)
 
 #### Tanulási célok
-- Vállalati szintű telepítési minták alkalmazása
-- CI/CD integráció és automatizálás elsajátítása
-- Egyedi sablonok fejlesztése és közösségi hozzájárulás
-- Haladó biztonsági és megfelelőségi követelmények megértése
+- Vállalati szintű telepítési minták megvalósítása
+- A CI/CD-integráció és automatizálás elsajátítása
+- Egyéni sablonok fejlesztése és közösségi hozzájárulás
+- A haladó biztonsági és megfelelőségi követelmények megértése
 
-#### Fontos fogalmak elsajátítása
-- CI/CD munkafolyamat-integrációs minták
-- Egyedi sablonfejlesztés és terjesztés
+#### Elsajátítandó alapfogalmak
+- CI/CD-folyamatok integrációs mintái
+- Egyéni sablonok fejlesztése és terjesztése
 - Vállalati irányítás és megfelelőség
-- Haladó hálózat- és biztonsági konfigurációk
-- Teljesítményoptimalizálás és költségmenedzsment
+- Haladó hálózati és biztonsági konfigurációk
+- Teljesítményoptimalizálás és költségkezelés
 
-#### Gyakorlati gyakorlatok
+#### Gyakorlófeladatok
 
-**6.1. Gyakorlat: CI/CD integráció**
+**6.1. feladat: CI/CD-integráció**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**6.2. Gyakorlat: Egyedi sablonfejlesztés**
+**6.2. feladat: Egyéni sablon fejlesztése**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**6.3. Gyakorlat: Vállalati megvalósítás**
+**6.3. feladat: Vállalati megvalósítás**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -571,62 +591,62 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Önálló értékelő kérdések
-1. Hogyan integrálható az azd meglévő CI/CD munkafolyamatokba?
-2. Mik a legfontosabb szempontok az egyedi sablonfejlesztésnél?
-3. Hogyan valósítható meg irányítás és megfelelőség az azd telepítésekben?
-4. Melyek a legjobb gyakorlatok vállalati méretű telepítésekhez?
-5. Hogyan járulhat hozzá hatékonyan az azd közösséghez?
+#### Önellenőrző kérdések
+1. Hogyan integrálható az azd a meglévő CI/CD-munkafolyamatokba?
+2. Melyek az egyéni sablonok fejlesztésének legfontosabb szempontjai?
+3. Hogyan valósítható meg az irányítás és a megfelelőség az azd-telepítésekben?
+4. Melyek a vállalati méretű telepítések bevált gyakorlatai?
+5. Hogyan járulhat hozzá hatékonyan az azd közösségéhez?
 
 ## Gyakorlati projektek
 
-### 1. projekt: Személyes portfólió weboldal
-**Bonyolultság**: Kezdő  
-**Időtartam**: 1-2 hét
+### 1. projekt: Személyes portfóliówebhely
+**Nehézségi szint**: Kezdő  
+**Időtartam**: 1–2 hét
 
-Készítsen és telepítsen egy személyes portfólió weboldalt az alábbiak felhasználásával:
-- Statikus weboldal tárhely Azure Storage-on
-- Egyedi domain konfiguráció
-- CDN integráció a globális teljesítmény érdekében
-- Automatikus telepítési folyamat
+Készítsen és telepítsen személyes portfóliówebhelyet a következőkkel:
+- Statikus webhelyek üzemeltetése Azure Storage-ban
+- Egyéni tartomány konfigurálása
+- CDN-integráció a globális teljesítményért
+- Automatizált telepítési folyamat
 
-**Szállítandók**:
-- Működő weboldal, Azure-ban telepítve
-- Egyedi azd sablon portfólió telepítésekhez
-- Telepítési folyamat dokumentációja
-- Költségelemzés és optimalizálási ajánlások
+**Eredmények**:
+- Működő, Azure-ra telepített webhely
+- Egyéni azd-sablon portfóliók telepítéséhez
+- A telepítési folyamat dokumentációja
+- Költségelemzés és optimalizálási javaslatok
 
 ### 2. projekt: Feladatkezelő alkalmazás
-**Bonyolultság**: Középhaladó  
-**Időtartam**: 2-3 hét
+**Nehézségi szint**: Középhaladó  
+**Időtartam**: 2–3 hét
 
-Készítsen teljes körű feladatkezelő alkalmazást az alábbiakkal:
-- React frontend, App Service-re telepítve
-- Node.js API backend hitelesítéssel
-- PostgreSQL adatbázis migrációkkal
-- Application Insights monitorozás
+Készítsen teljes veremű feladatkezelő alkalmazást a következőkkel:
+- React frontend telepítése App Service-be
+- Node.js API-háttérrendszer hitelesítéssel
+- PostgreSQL-adatbázis migrációkkal
+- Application Insights-monitorozás
 
-**Szállítandók**:
+**Eredmények**:
 - Teljes alkalmazás felhasználói hitelesítéssel
-- Adatbázis sémák és migrációs szkriptek
-- Monitorozási műszerfalak és riasztási szabályok
-- Több környezetre konfigurált telepítés
+- Adatbázisséma és migrációs szkriptek
+- Monitorozási irányítópultok és riasztási szabályok
+- Több környezetet kezelő telepítési konfiguráció
 
-### 3. projekt: Microservices alapú e-kereskedelmi platform
-**Bonyolultság**: Haladó  
-**Időtartam**: 4-6 hét
+### 3. projekt: Mikroszolgáltatás-alapú e-kereskedelmi platform
+**Nehézségi szint**: Haladó  
+**Időtartam**: 4–6 hét
 
-Tervezzen és valósítson meg mikro-szolgáltatás alapú e-kereskedelmi platformot:
-- Több API szolgáltatás (katalógus, rendelések, fizetések, felhasználók)
-- Üzenetsor integráció Service Bus-szal
-- Redis cache a teljesítményért
+Tervezzen és valósítson meg mikroszolgáltatásokra épülő e-kereskedelmi platformot:
+- Több API-szolgáltatás (katalógus, rendelések, fizetések, felhasználók)
+- Üzenetsor-integráció a Service Bus használatával
+- Redis-gyorsítótár a teljesítmény optimalizálásához
 - Átfogó naplózás és monitorozás
 
-**Referencia példa**: Lásd a [Microservices Architecture](../../../examples/container-app/microservices) két szolgáltatásos tanulási mintát és telepítési útmutatót. Sorok, perzisztencia, hitelesítés, fizetésfeldolgozás és éles környezetre alkalmassá tétel külön projektfeladatok.
+**Referenciapélda**: Tekintse meg a [Microservices Architecture](../../../examples/container-app/microservices) oldalt egy kétszolgáltatásos tanulási példáért és telepítési útmutatóért. A várólisták, az adattárolás, a hitelesítés, a fizetésfeldolgozás és az éles környezetre való felkészítés külön projektmunkát igényel.
 
-**Szállítandók**:
-- Teljes mikro-szolgáltatás architektúra
-- Szolgáltatások közti kommunikációs minták
+**Eredmények**:
+- Teljes mikroszolgáltatás-architektúra
+- Szolgáltatások közötti kommunikációs minták
 - Teljesítménytesztelés és optimalizálás
 - Éles környezetre kész biztonsági megvalósítás
 
@@ -634,72 +654,72 @@ Tervezzen és valósítson meg mikro-szolgáltatás alapú e-kereskedelmi platfo
 
 ### Tudásellenőrzések
 
-Teljesítse ezeket az értékeléseket minden modul után:
+Minden modul után végezze el ezeket az értékeléseket:
 
-**1. modul értékelés**: Alapfogalmak és telepítés
-- Választós kérdések az alapfogalmakról
+**1. modul értékelése**: Alapfogalmak és telepítés
+- Feleletválasztós kérdések az alapfogalmakról
 - Gyakorlati telepítési és konfigurációs feladatok
 - Egyszerű telepítési gyakorlat
 
-**2. modul értékelés**: Konfiguráció és környezetek
-- Környezetkezelési szcenáriók
-- Konfigurációs hibakeresési gyakorlatok
-- Biztonsági konfiguráció implementálása
+**2. modul értékelése**: Konfiguráció és környezetek
+- Környezetkezelési helyzetek
+- Konfigurációs hibaelhárítási gyakorlatok
+- Biztonsági konfiguráció megvalósítása
 
-**3. modul értékelés**: Telepítés és működtetés
-- Infrastruktúra-tervezési feladatok
-- Többszolgáltatásos telepítési szcenáriók
-- Teljesítményoptimalizálási feladatok
+**3. modul értékelése**: Telepítés és erőforrás-létrehozás
+- Infrastruktúratervezési kihívások
+- Több szolgáltatás telepítését bemutató helyzetek
+- Teljesítményoptimalizálási gyakorlatok
 
-**4. modul értékelés**: Előzetes validáció
+**4. modul értékelése**: Telepítés előtti ellenőrzés
 - Kapacitástervezési esettanulmányok
-- Költségoptimalizálási szcenáriók
-- Validációs munkafolyamatok implementálása
+- Költségoptimalizálási helyzetek
+- Ellenőrzési folyamat megvalósítása
 
-**5. modul értékelés**: Hibakeresés és hibaelhárítás
-- Probléma diagnosztikai gyakorlatok
-- Monitorozás bevezetési feladatok
-- Esetkezelési szimulációk
+**5. modul értékelése**: Hibaelhárítás és hibakeresés
+- Problémadiagnosztikai gyakorlatok
+- Monitorozásmegvalósítási feladatok
+- Incidenskezelési szimulációk
 
-**6. modul értékelés**: Haladó témák
-- CI/CD munkafolyamat tervezés
-- Egyedi sablonfejlesztés
-- Vállalati architektúra szcenáriók
+**6. modul értékelése**: Haladó témák
+- CI/CD-folyamatok tervezése
+- Egyéni sablon fejlesztése
+- Vállalati architektúrával kapcsolatos helyzetek
 
-### Záró projekt
+### Záróprojekt
 
-Tervezzen és valósítson meg egy teljes megoldást, amely bizonyítja a szakértelmet minden témában:
+Tervezzen és valósítson meg olyan teljes megoldást, amely bizonyítja az összes fogalom elsajátítását:
 
 **Követelmények**:
-- Többrétegű alkalmazás architektúra
-- Több környezetre történő telepítés
+- Többrétegű alkalmazásarchitektúra
+- Több telepítési környezet
 - Átfogó monitorozás és riasztás
-- Biztonsági és megfelelőségi megvalósítás
+- Biztonság és megfelelőség megvalósítása
 - Költségoptimalizálás és teljesítményhangolás
-- Teljes dokumentáció és üzemeltetési kézikönyv
+- Teljes dokumentáció és üzemeltetési útmutatók
 
-**Értékelési kritériumok**:
-- Műszaki megvalósítás minősége
-- Dokumentáció teljessége
-- Biztonság és bevált gyakorlatok betartása
+**Értékelési szempontok**:
+- A technikai megvalósítás minősége
+- A dokumentáció teljessége
+- A biztonsági előírások és bevált gyakorlatok betartása
 - Teljesítmény- és költségoptimalizálás
-- Hibakeresés és monitorozás hatékonysága
+- A hibaelhárítás és a monitorozás hatékonysága
 
 ## Tanulási források és hivatkozások
 
-### Hivatalos dokumentációk
+### Hivatalos dokumentáció
 - [Azure Developer CLI dokumentáció](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep dokumentáció](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Bicep-dokumentáció](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### Közösségi források
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub szervezet](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub tároló](https://github.com/Azure/azure-dev)
+- [AZD-sablongyűjtemény](https://azure.github.io/awesome-azd/)
+- [Azure-Samples GitHub-szervezet](https://github.com/Azure-Samples)
+- [Azure Developer CLI GitHub-adattár](https://github.com/Azure/azure-dev)
 
-### Gyakorló környezetek
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps ingyenes szint](https://azure.microsoft.com/services/devops/)
+### Gyakorlókörnyezetek
+- [Azure ingyenes fiók](https://azure.microsoft.com/free/)
+- [Azure DevOps ingyenes csomag](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### További eszközök
@@ -707,159 +727,159 @@ Tervezzen és valósítson meg egy teljes megoldást, amely bizonyítja a szaké
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Tanulási ütemterv javaslatok
+## Javasolt tanulási ütemtervek
 
-### Teljes munkaidős tanulás (8 hét)
-- **1-2. hét**: 1-2. modul (Bevezetés, Konfiguráció)
-- **3-4. hét**: 3-4. modul (Telepítés, Előtelepítés)
-- **5-6. hét**: 5-6. modul (Hibakeresés, Haladó témák)
-- **7-8. hét**: Gyakorlati projektek és záró értékelés
+### Nappali tagozatos tanulás (8 hét)
+- **1–2. hét**: 1–2. modul (Bevezetés, konfiguráció)
+- **3–4. hét**: 3–4. modul (Telepítés, telepítés előtti ellenőrzés)
+- **5–6. hét**: 5–6. modul (Hibaelhárítás, haladó témák)
+- **7–8. hét**: Gyakorlati projektek és záróértékelés
 
 ### Részmunkaidős tanulás (16 hét)
-- **1-4. hét**: 1. modul (Bevezetés)
-- **5-7. hét**: 2. modul (Konfiguráció és környezetek)
-- **8-10. hét**: 3. modul (Telepítés és működtetés)
-- **11-12. hét**: 4. modul (Előzetes validáció)
-- **13-14. hét**: 5. modul (Hibakeresés és hibaelhárítás)
-- **15-16. hét**: 6. modul (Haladó témák és értékelés)
+- **1–4. hét**: 1. modul (Bevezetés)
+- **5–7. hét**: 2. modul (Konfiguráció és környezetek)
+- **8–10. hét**: 3. modul (Telepítés és erőforrás-létrehozás)
+- **11–12. hét**: 4. modul (Telepítés előtti ellenőrzés)
+- **13–14. hét**: 5. modul (Hibaelhárítás és hibakeresés)
+- **15–16. hét**: 6. modul (Haladó témák és értékelés)
 
 ---
 
-## Előrehaladás nyomon követése és értékelési keretrendszer
+## Haladáskövetési és értékelési keretrendszer
 
-### Fejezetzáró ellenőrző lista
+### Fejezetek teljesítési ellenőrzőlistája
 
-Kövesse nyomon előrehaladását minden fejezetben az alábbi mérhető eredmények alapján:
+Kövesse nyomon az egyes fejezetekben elért haladását ezekkel a mérhető eredményekkel:
 
-#### 📚 1. fejezet: Alapok & Gyors kezdés
-- [ ] **Telepítés befejezve**: AZD telepítve és ellenőrizve az Ön platformján
-- [ ] **Első telepítés**: Sikeresen telepítette a todo-nodejs-mongo sablont
-- [ ] **Környezet beállítása**: Első környezeti változók konfigurálva
-- [ ] **Erőforrás felfedezés**: Felfedezte a telepített erőforrásokat az Azure Portalon
-- [ ] **Parancsok elsajátítása**: Magabiztos az alap AZD parancsok használatában
+#### 📚 1. fejezet: Alapok és gyors kezdés
+- [ ] **Telepítés befejezve**: Az AZD telepítve és ellenőrizve az Ön platformján
+- [ ] **Első telepítés**: A todo-nodejs-mongo sablon sikeres telepítése
+- [ ] **Környezet beállítása**: Az első környezeti változók konfigurálása
+- [ ] **Erőforrások áttekintése**: A telepített erőforrások áttekintése az Azure Portalon
+- [ ] **Parancsok elsajátítása**: Az alapvető AZD-parancsok magabiztos használata
 
 #### 🤖 2. fejezet: AI-központú fejlesztés  
-- [ ] **AI Sablon telepítés**: Sikeresen telepítette az azure-search-openai-demo-t
-- [ ] **RAG megvalósítás**: Dokumentumindexelés és visszakeresés konfigurálva
-- [ ] **Modell konfiguráció**: Több AI modellt állított be különböző célokra
-- [ ] **AI monitorozás**: Application Insights bevezetése AI munkaterhelésekhez
-- [ ] **Teljesítményoptimalizálás**: Finomhangolta az AI alkalmazás teljesítményét
+- [ ] **AI-sablon telepítése**: Az azure-search-openai-demo sikeres telepítése
+- [ ] **RAG megvalósítása**: Dokumentumindexelés és -keresés konfigurálása
+- [ ] **Modellkonfiguráció**: Több, különböző célú AI-modell beállítása
+- [ ] **AI-monitorozás**: Application Insights bevezetése AI-munkaterhelésekhez
+- [ ] **Teljesítményoptimalizálás**: Az AI-alkalmazás teljesítményének hangolása
 
-#### ⚙️ 3. fejezet: Konfiguráció & Hitelesítés
-- [ ] **Több környezet létrehozása**: Fejlesztői, előkészítő és éles környezetek konfigurálva
-- [ ] **Biztonsági megvalósítás**: Kezelt identitás alapú hitelesítés beállítása
-- [ ] **Titkok kezelése**: Azure Key Vault integrálása érzékeny adatok kezelésére
-- [ ] **Paraméter kezelő**: Környezetspecifikus konfigurációk létrehozása
-- [ ] **Hitelesítés mesterfokon**: Biztonságos hozzáférési minták megvalósítása
+#### ⚙️ 3. fejezet: Konfiguráció és hitelesítés
+- [ ] **Több környezet beállítása**: Fejlesztői, teszt- és éles környezet konfigurálása
+- [ ] **Biztonság megvalósítása**: Felügyelt identitással történő hitelesítés beállítása
+- [ ] **Titkok kezelése**: Az Azure Key Vault integrálása érzékeny adatokhoz
+- [ ] **Paraméterek kezelése**: Környezetenkénti konfigurációk létrehozása
+- [ ] **Hitelesítés elsajátítása**: Biztonságos hozzáférési minták megvalósítása
 
-#### 🏗️ 4. fejezet: Infrastruktúra mint kód & Telepítés
-- [ ] **Egyedi sablon létrehozása**: Többszolgáltatásos alkalmazás sablon készítése
-- [ ] **Bicep mesterfokon**: Moduláris, újrahasználható infrastruktúra komponensek létrehozása
-- [ ] **Telepítési automatizáció**: Elő- és utótelepítési hook-ok alkalmazása
-- [ ] **Architektúra tervezés**: Komplex mikro-szolgáltatás architektúra telepítése
-- [ ] **Sablon optimalizálás**: Teljesítmény- és költségalapú optimalizálás végrehajtása
+#### 🏗️ 4. fejezet: Infrastruktúra kódként és telepítés
+- [ ] **Egyéni sablon létrehozása**: Több szolgáltatásból álló alkalmazássablon készítése
+- [ ] **Bicep elsajátítása**: Moduláris, újrafelhasználható infrastruktúra-összetevők létrehozása
+- [ ] **Telepítés automatizálása**: Előtelepítési/és utótelepítési hookok megvalósítása
+- [ ] **Architektúra tervezése**: Összetett mikroszolgáltatás-architektúra telepítése
+- [ ] **Sablon optimalizálása**: Sablonok teljesítményre és költségre optimalizálása
 
-#### 🎯 5. fejezet: Több-ügynökös AI megoldások
-- [ ] **Kiskereskedelmi architektúra áttekintése**: Hiányzó alkalmazás összetevők azonosítása, megvalósítási és ellenőrzési tervek készítése
-- [ ] **Ügynök testreszabás**: Vásárlói és készletügynök viselkedések módosítása
-- [ ] **Architektúra skálázás**: Terheléselosztás és automatikus skálázás megvalósítása
-- [ ] **Éles környezet monitorozás**: Átfogó megfigyelési és riasztási rendszer beállítása
-- [ ] **Teljesítményhangolás**: Több-ügynökös rendszer teljesítményének optimalizálása
+#### 🎯 5. fejezet: Többügynökös AI-megoldások
+- [ ] **Kiskereskedelmi architektúra áttekintése**: A hiányzó alkalmazás-összetevők azonosítása, valamint megvalósításuk és ellenőrzésük megtervezése
+- [ ] **Ügynökök testreszabása**: A Customer és Inventory ügynökök viselkedésének módosítása
+- [ ] **Architektúra skálázása**: Terheléselosztás és automatikus skálázás megvalósítása
+- [ ] **Éles környezet monitorozása**: Átfogó monitorozás és riasztás beállítása
+- [ ] **Teljesítményhangolás**: A többügynökös rendszer teljesítményének optimalizálása
 
-#### 🔍 6. fejezet: Előtelepítési validáció & Tervezés
-- [ ] **Kapacitáselemzés**: Alkalmazások erőforrásigényének elemzése
-- [ ] **SKU optimalizálás**: Költséghatékony szolgáltatási szintek kiválasztása
-- [ ] **Validáció automatizálás**: Előtelepítési ellenőrző szkriptek bevezetése
+#### 🔍 6. fejezet: Telepítés előtti ellenőrzés és tervezés
+- [ ] **Kapacitáselemzés**: Alkalmazások erőforrásigényeinek elemzése
+- [ ] **SKU-optimalizálás**: Költséghatékony szolgáltatási szintek kiválasztása
+- [ ] **Validáció automatizálása**: Telepítés előtti ellenőrző szkriptek megvalósítása
 - [ ] **Költségtervezés**: Telepítési költségbecslések és költségvetések készítése
-- [ ] **Kockázatértékelés**: Telepítési kockázatok azonosítása és csökkentése
+- [ ] **Kockázatértékelés**: Telepítési kockázatok azonosítása és mérséklése
 
-#### 🚨 7. fejezet: Hibakeresés & Hibaelhárítás
-- [ ] **Diagnosztikai képességek**: Szándékosan hibás telepítések sikeres hibakeresése
-- [ ] **Naplóelemzés**: Azure Monitor és Application Insights hatékony használata
-- [ ] **Teljesítményhangolás**: Lassú alkalmazások optimalizálása
-- [ ] **Helyreállítási eljárások**: Biztonsági mentés és katasztrófa utáni helyreállítás megvalósítása
-- [ ] **Monitorozás beállítása**: Proaktív megfigyelés és riasztás kialakítása
+#### 🚨 7. fejezet: Hibaelhárítás és hibakeresés
+- [ ] **Diagnosztikai készségek**: Szándékosan hibás telepítések sikeres hibakeresése
+- [ ] **Naplóelemzés**: Az Azure Monitor és az Application Insights hatékony használata
+- [ ] **Teljesítményhangolás**: Lassú alkalmazások teljesítményének optimalizálása
+- [ ] **Helyreállítási eljárások**: Biztonsági mentési és vészhelyreállítási megoldások megvalósítása
+- [ ] **Monitorozás beállítása**: Proaktív monitorozás és riasztás létrehozása
 
-#### 🏢 8. fejezet: Éles és vállalati minták
+#### 🏢 8. fejezet: Éles környezetek és vállalati minták
 - [ ] **Vállalati biztonság**: Átfogó biztonsági minták megvalósítása
-- [ ] **Irányítási keretrendszer**: Azure Policy és erőforrás-menedzsment bevezetése
-- [ ] **Haladó monitorozás**: Műszerfalak és automatizált riasztások létrehozása
-- [ ] **CI/CD integráció**: Automatizált telepítési munkafolyamatok építése
+- [ ] **Irányítási keretrendszer**: Az Azure Policy és az erőforrás-kezelés beállítása
+- [ ] **Speciális monitorozás**: Irányítópultok és automatizált riasztások létrehozása
+- [ ] **CI/CD-integráció**: Automatizált telepítési folyamatok kialakítása
 - [ ] **Megfelelőség megvalósítása**: Vállalati megfelelőségi követelmények teljesítése
 
-### Tanulási idővonal és mérföldkövek
+### Tanulási ütemterv és mérföldkövek
 
-#### 1-2. hét: Alapok lefektetése
-- **Mérföldkő**: Az első AI alkalmazás telepítése AZD használatával
-- **Ellenőrzés**: Működő alkalmazás, nyilvános URL-en elérhető
-- **Készségek**: Alap AZD munkafolyamatok és AI szolgáltatás integráció
+#### 1–2. hét: Az alapok elsajátítása
+- **Mérföldkő**: Az első AI-alkalmazás telepítése AZD használatával
+- **Ellenőrzés**: Nyilvános URL-en keresztül elérhető, működő alkalmazás
+- **Készségek**: Alapvető AZD-munkafolyamatok és AI-szolgáltatások integrálása
 
-#### 3-4. hét: Konfiguráció elsajátítása
-- **Mérföldkő**: Több környezetben történő telepítés biztonságos hitelesítéssel
-- **Ellenőrzés**: Ugyanaz az alkalmazás telepítve dev/staging/prod környezetekbe
-- **Készségek**: Környezetkezelés és biztonsági megvalósítás
+#### 3–4. hét: A konfiguráció mesteri szintű elsajátítása
+- **Mérföldkő**: Több környezetbe történő telepítés biztonságos hitelesítéssel
+- **Ellenőrzés**: Ugyanannak az alkalmazásnak a telepítése fejlesztői környezetbe/tesztkörnyezetbe/éles környezetbe
+- **Készségek**: Környezetkezelés és biztonság megvalósítása
 
-#### 5-6. hét: Infrastruktúra szakértelem
-- **Mérföldkő**: Egyedi sablon komplex többszolgáltatásos alkalmazáshoz
-- **Ellenőrzés**: Újrahasználható sablon telepítése más csapattag által
-- **Készségek**: Bicep mesterfok és infrastruktúra automatizáció
+#### 5–6. hét: Infrastruktúra-szakértelem
+- **Mérföldkő**: Egyedi sablon összetett, több szolgáltatásból álló alkalmazáshoz
+- **Ellenőrzés**: Másik csapattag által telepített, újrafelhasználható sablon
+- **Készségek**: A Bicep mesteri szintű használata és az infrastruktúra automatizálása
 
-#### 7-8. hét: Haladó AI megvalósítás
-- **Mérföldkő**: Éles környezetre kész több-ügynökös AI megoldás
-- **Ellenőrzés**: Valós terhelést kezelő rendszer monitorozással
-- **Készségek**: Több-ügynökös koordináció és teljesítményoptimalizálás
+#### 7–8. hét: Speciális AI-megvalósítás
+- **Mérföldkő**: Éles használatra kész, többügynökös AI-megoldás
+- **Ellenőrzés**: Valós terhelést kezelő, monitorozással ellátott rendszer
+- **Készségek**: Többügynökös vezénylés és teljesítményoptimalizálás
 
-#### 9-10. hét: Élesbe helyezési készültség
-- **Mérföldkő**: Vállalati szintű telepítés teljes megfeleléssel
-- **Ellenőrzés**: Biztonsági felülvizsgálaton és költségoptimalizáló auditon átesett rendszer
-- **Készségek**: Irányítás, monitorozás és CI/CD integráció
+#### 9–10. hét: Felkészülés az éles használatra
+- **Mérföldkő**: Vállalati szintű telepítés teljes körű megfelelőséggel
+- **Ellenőrzés**: Sikeres biztonsági felülvizsgálat és költségoptimalizálási audit
+- **Készségek**: Irányítás, monitorozás és CI/CD-integráció
 
-### Értékelés és tanúsítás
+### Felmérés és minősítés
 
-#### Tudásellenőrzési módszerek
-1. **Gyakorlati telepítések**: Működő alkalmazások minden fejezethez
-2. **Kódáttekintések**: Sablon és konfiguráció minőségi értékelése
-3. **Problémamegoldás**: Hibakeresési forgatókönyvek és megoldások
-4. **Társi tanítás**: Fogalmak magyarázata más tanulóknak
+#### A tudás ellenőrzésének módszerei
+1. **Gyakorlati telepítések**: Minden fejezethez működő alkalmazások
+2. **Kódellenőrzések**: A sablonok és konfigurációk minőségének felmérése
+3. **Problémamegoldás**: Hibaelhárítási helyzetek és megoldások
+4. **Társak oktatása**: Fogalmak magyarázata más tanulóknak
 5. **Közösségi hozzájárulás**: Sablonok vagy fejlesztések megosztása
 
-#### Szakmai fejlődési eredmények
-- **Portfólió projektek**: Telepítési és architektúra gyakorlatok tanulása; az éles környezetre való alkalmasság külön megvalósítást és áttekintést igényel
-- **Technikai készségek**: Iparág-szabványos AZD és mesterséges intelligencia telepítési szakértelem
-- **Problémamegoldó képesség**: Önálló hibakeresés és optimalizálás
-- **Közösségi elismerés**: Aktív részvétel az Azure fejlesztői közösségben
-- **Karrier fejlődés**: Felhő- és MI szerepkörökhöz közvetlenül alkalmazható készségek
+#### Szakmai fejlődés eredményei
+- **Portfólióprojektek**: Tanulási célú telepítések és architekturális gyakorlatok; az éles használatra való felkészítés külön megvalósítást és felülvizsgálatot igényel
+- **Technikai készségek**: Az AZD és az AI-telepítés iparági szabványoknak megfelelő szakértelme
+- **Problémamegoldó képességek**: Önálló hibaelhárítás és optimalizálás
+- **Közösségi elismerés**: Aktív részvétel az Azure-fejlesztők közösségében
+- **Karrierépítés**: A felhő- és AI-munkakörökben közvetlenül alkalmazható készségek
 
 #### Sikermutatók
-- **Telepítési sikeresség**: >95%-os sikeres telepítés
-- **Hibakeresési idő**: <30 perc általános problémák esetén
-- **Teljesítmény optimalizálás**: Költség- és teljesítményjavulás bemutatása
-- **Biztonsági áttekintés**: Dokumentált controls és a szervezet követelményeihez képesti fennmaradó hiányosságok; a tanfolyam elvégzése nem garantálja a megfelelést
-- **Tudásátadás**: Képesség más fejlesztők mentorálására
+- **A sikeres telepítések aránya**: >A telepítések 95%-a sikeres
+- **Hibaelhárítási idő**: <Gyakori problémák megoldása 30 perc alatt
+- **Teljesítményoptimalizálás**: Igazolható költség- és teljesítményjavulás
+- **Biztonsági felülvizsgálat**: Dokumentálja az ellenőrzéseket és a fennmaradó hiányosságokat a szervezete követelményeihez viszonyítva; a tanfolyam elvégzése nem igazolja a megfelelőséget
+- **Tudásátadás**: Más fejlesztők mentorálásának képessége
 
-### Folyamatos tanulás és közösségi részvétel
+### Folyamatos tanulás és közösségi szerepvállalás
 
-#### Maradj naprakész
-- **Azure frissítések**: Kövesd az Azure Developer CLI kiadási jegyzeteit
-- **Közösségi események**: Vegyél részt Azure és MI fejlesztői eseményeken
-- **Dokumentáció**: Hozzájárulás közösségi dokumentációkhoz és példákhoz
-- **Visszacsatolási kör**: Adj visszajelzést a tanfolyami tartalomról és az Azure szolgáltatásokról
+#### Legyen naprakész
+- **Azure-frissítések**: Kövesse az Azure Developer CLI kiadási megjegyzéseit
+- **Közösségi események**: Vegyen részt Azure- és AI-fejlesztőknek szóló eseményeken
+- **Dokumentáció**: Járuljon hozzá a közösségi dokumentációhoz és példákhoz
+- **Visszajelzési folyamat**: Adjon visszajelzést a tanfolyam anyagáról és az Azure-szolgáltatásokról
 
 #### Karrierfejlesztés
-- **Szakmai hálózat**: Kapcsolódj Azure és MI szakértőkhöz
-- **Előadási lehetőségek**: Mutasd be tanulmányaid konferenciákon vagy találkozókon
-- **Nyílt forráskódú hozzájárulás**: Adj hozzá AZD sablonokhoz és eszközökhöz
-- **Mentorálás**: Vezess más fejlesztőket AZD tanulási útjukon
+- **Szakmai kapcsolati háló**: Lépjen kapcsolatba Azure- és AI-szakértőkkel
+- **Előadási lehetőségek**: Mutassa be a tanultakat konferenciákon vagy találkozókon
+- **Hozzájárulás nyílt forráskódú projektekhez**: Járuljon hozzá AZD-sablonokhoz és -eszközökhöz
+- **Mentorálás**: Segítse más fejlesztők AZD-tanulását
 
 ---
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlap**: [AZD kezdőknek](../README.md)
+**Navigáció a fejezetek között:**
+- **📚 A tanfolyam kezdőlapja**: [AZD kezdőknek](../README.md)
 - **📖 Tanulás megkezdése**: [1. fejezet: Alapok és gyors kezdés](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Haladás követése**: Kövesd nyomon fejlődésed a részletes, 8 fejezetes tanulási rendszerben
-- **🤝 Közösség**: [Azure Discord](https://discord.gg/microsoft-azure) támogatásért és beszélgetésekért
+- **🎯 Haladás nyomon követése**: Kövesse nyomon előrehaladását az átfogó, 8 fejezetből álló tanulási programban
+- **🤝 Közösség**: [Azure Discord](https://discord.gg/microsoft-azure) segítségért és beszélgetésért
 
-**Tanulási előrehaladás követése**: Használd ezt a strukturált útmutatót az Azure Developer CLI gyakorlati, fokozatos elsajátításához mérhető eredményekkel és szakmai fejlődési előnyökkel.
+**A tanulási előrehaladás nyomon követése**: Ezzel a strukturált útmutatóval, fokozatos és gyakorlati tanulással, mérhető eredményekkel és szakmai fejlődési előnyökkel sajátíthatja el az Azure Developer CLI használatát.
 
 ---
 

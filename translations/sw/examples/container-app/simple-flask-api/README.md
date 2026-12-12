@@ -27,13 +27,13 @@ kunahitaji hifadhi ya kudumu inayoshirikiwa. API haina uthibitishaji au idhini.
 
 ## Mahitaji ya awali
 
-- [azd thabiti ya sasa](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (toleo lililotolewa wakati wa mapitio: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) kwa ajili ya uhakiki.
-- Docker ikiwa na daemon inayoendesha; inahitajika kwa kujenga picha ya ndani kama kawaida.
-- Usajili wa Azure, ruhusa za kuunda rasilimali, na kiwango cha kikanda cha Container Apps.
-- Bash kwa amri zilizo hapo chini (au PowerShell sawa).
-- Python 3.11 kwa maendeleo ya hiari ya ndani.
+- [Toleo thabiti la sasa la azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (toleo lililothibitishwa wakati wa ukaguzi, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) kwa uthibitishaji.
+- Docker ikiwa daemon yake inaendesha; inahitajika kwa uundaji wa picha wa ndani wa chaguomsingi.
+- Usajili wa Azure, ruhusa za kuunda rasilimali na kugawa majukumu, pamoja na mgao wa kikanda wa Container Apps.
+- Bash kwa amri zilizo hapa chini (au PowerShell inayolingana).
+- Python 3.15 kwa ajili ya uundaji wa ndani wa hiari.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Utekelezaji wa awali hutumia picha ya umma ya hello-world inayosikiliza bandari 
 utoaji wa huduma, ambayo hubadilisha picha, ingress, na vipimo hadi bandari 8000.
 Usifute parameta hizo za utoaji.
 
+Kwa ajili ya ujumuishaji, ingizo kuu za Bicep zinabaki `environmentName`, `location`,
+na za hiari `apiImage`. `main.parameters.json` huziunganisha na `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, na `SERVICE_API_IMAGE_NAME` (pamoja na mbadala wa bootstrap).
+Utekelezaji wa huduma hutumia matokeo makuu `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, na `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Tumia `API_NAME`, `API_ENDPOINT`, na `AZURE_RESOURCE_GROUP` kwa uthibitishaji.
+Hakuna taarifa mpya za uthibitishaji zinazotolewa na mtumiaji wala vigezo vya utoaji wa rasilimali.
+
 ## Thibitisha CRUD
 
 Endesha yafuatayo mfululizo huku nakala ile ile ikiwa hai:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Mafanikio: POST 201, usomaji/PUT 200, DELETE 204 bila mwili, kisha kipengee hakipo 404.
-JSON isiyo sahihi/si kitu au jina tupu hurejesha 400.
-Ikiwa kipengee kinapotea kati ya maombi, angalia kuanzisha upya au kupungua hadi sifuri;
-hii ni kikomo cha makusudi cha kumbukumbu ya ndani, si kuhifadhi daima.
+Mafanikio: POST 201, usomaji/PUT 200, DELETE 204 bila mwili, kisha kipengee kisichopatikana 404.
+Iliyoharibika/JSON ambayo si objekti, tupu/jina lisilo la maandishi, au maelezo yasiyo ya maandishi
+hurejesha 400. Maombi batili hayaundi wala kurekebisha vipengee.
+Ikiwa kipengee kitatoweka kati ya maombi, angalia kama kulikuwa na kuwashwa upya au kupunguzwa kwa kiwango hadi sufuri;
+hiki ni kizuizi cha makusudi cha kuhifadhi kwenye kumbukumbu tu, si uhifadhi wa kudumu.
 
 | Mwisho wa Malaa | Mbinu |
 |---|---|
@@ -115,6 +124,12 @@ tumia Container Apps/Log Analytics kwa kumbukumbu za stdout.
 Hariri `infra/app/api.bicep` kwa CPU/kumbukumbu, mipaka ya nakala, au sheria za mzigo, kisha
 endesha `azd up`. Chaguo-msingi ni 0.5 vCPU, 1 GiB, chini 0 / juu 1 nakala, na
 wigo wa HTTP wa maombi 50 sambamba. Kupungua hadi sifuri kunaweza kuongeza ucheleweshaji wa kuanzisha baridi.
+
+Nenosiri za msimamizi wa sajili zimezimwa. Programu hupakua picha za faragha kwa kutumia
+utambulisho wake unaodhibitiwa na mgao wenye upeo wa sajili wa `AcrPull` mgao huo. Hifadhi utambulisho
+na mgao wa jukumu pamoja na moduli ya programu unapobadilisha mfano huu.
+Majina ya mazingira yana kikomo cha herufi 25 ili jina la programu linalozalishwa litoshee
+kikomo cha herufi 32 cha Container Apps.
 
 Kanuni yoyote ya `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, au
 Thamani za `SCALE_TO_ZERO_TIMEOUT` **haziunganishwi na kiolezo hiki au programu hii**.
@@ -144,6 +159,7 @@ Kutoka kwenye saraka hii ya mfano:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Au tengeneza na endesha picha halisi:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Matokeo yanayotarajiwa ya majaribio ya source: majaribio matano yanafaulu. Yanashughulikia CRUD, JSON isiyoundwa vizuri,
+ingizo batili bila mabadiliko, hali ya afya, na njia ambazo hazipo. Picha inaendeshwa kama
+mtumiaji asiye root akiwa na worker mmoja wa Gunicorn; usiongeze workers bila kubadilisha
+kamusi ya ndani ya mchakato. Tazama [mwongozo wa majaribio ya toleo na HTTP](../README.md#versions-and-local-regression-checks)
+kwa matoleo yaliyobainishwa, marejeleo rasmi, usanidi wa mirror, na majaribio ya kontena halisi.
 
 Kwa mabadiliko ya msimbo tu baada ya upangaji wa kwanza, endesha `azd deploy api`.
 Kwa mabadiliko ya Bicep, endesha `azd up` kurekebisha na kupeleka tena.

@@ -1,24 +1,28 @@
-# Kapitola 2: Vývoj s prioritou AI
+# Kapitola 2: Vývoj s AI na prvním místě
 
-**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 4-5 hodin včetně workshopu | **⭐ Složitost**: Středně pokročilá
+**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 4–5 hodin včetně workshopu | **⭐ Obtížnost**: Středně pokročilá
 
 ---
 
 ## Přehled
 
-Tato kapitola se zaměřuje na nasazování aplikací využívajících umělou inteligenci pomocí Azure Developer CLI a služeb Microsoft Foundry. Od jednoduchých AI chatovacích aplikací až po inteligentní agenty s nástroji.
+Tato kapitola se zaměřuje na nasazování aplikací využívajících umělou inteligenci pomocí Azure Developer CLI a služeb Microsoft Foundry. Od jednoduchých chatovacích aplikací s AI až po inteligentní agenty s nástroji.
 
-> **Aktualizace Foundry GA (2026-11-09):** Balíček `microsoft.foundry` 1.0 je [obecně dostupný](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Použijte `azd >= 1.37.0`; hodnocení zůstávají samostatnou instalací. [Průvodce hostovaným agentem](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) zahrnuje testování agenta Inspector lokálně a vzdálené nasazení kódu. Tato dokumentace je jen přehledem, nikoliv ověřením živého nasazení; volitelné náhledové funkce si zachovávají svůj vlastní status.
+> **Aktualizace GA pro Foundry (2026-11-09):** Balíček `microsoft.foundry` verze 1.0 je [obecně dostupný](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Použijte `azd >= 1.37.0`; vyhodnocování se stále instaluje samostatně. Průvodce [hostovaným agentem](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) se věnuje místnímu testování pomocí Agent Inspector a nasazení kódu do vzdáleného prostředí. Jde o kontrolu dokumentace, nikoli o ověření živého nasazení; volitelné funkce ve verzi preview si zachovávají svůj vlastní stav.
 
-## Cíle učení
+> **Ukázkový důkaz (2026-12-10):** Záznam o ověření verze [azd 1.40.2](../../examples/VALIDATION.md)
+> zahrnuje místní odvozování odpovědí v chatovacím CLI bez hesla. To však neověřuje
+> průvodce hostovaným agentem, vyhodnocování ani kompletní externí aplikace RAG/s agenty.
 
-Dokončením této kapitoly budete umět:
-- Nasadit AI aplikace pomocí předpřipravených šablon AZD
+## Cíle vzdělávání
+
+Po dokončení této kapitoly budete umět:
+- Nasazovat aplikace s AI pomocí předpřipravených šablon AZD
 - Porozumět integraci Microsoft Foundry s AZD
-- Nainstalovat GA balíček a otestovat hostovaného agenta lokálně před nasazením jeho zdroje do Foundry
-- Projít `azure.yaml`, hodnotící aktiva a čištění projektu nového vs. znovupoužitého
-- Konfigurovat a přizpůsobit AI agenty s nástroji
-- Nasadit RAG (Retrieval-Augmented Generation) aplikace
+- Nainstalovat balíček GA a místně otestovat hostovaného agenta, než nasadíte jeho zdrojový kód do Foundry
+- Prověřit `azure.yaml`, podklady pro vyhodnocování a čištění nových projektů i projektů, které se znovu používají
+- Konfigurovat a přizpůsobovat agenty AI pomocí nástrojů
+- Nasazovat aplikace RAG (generování rozšířené o vyhledávání) aplikace
 
 ---
 
@@ -26,18 +30,18 @@ Dokončením této kapitoly budete umět:
 
 | # | Lekce | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Integrace Microsoft Foundry](microsoft-foundry-integration.md) | GA balíček, workflow hostovaného agenta z lokálu do cloudu a hodnocení | 60 min |
-| 2 | [Průvodce AI agenty](agents.md) | Nasazení inteligentních agentů s nástroji | 45 min |
-| 3 | [Nasazení AI modelu](ai-model-deployment.md) | Nasazení a konfigurace AI modelů | 30 min |
-| 4 | [Workshop AI laboratoř](ai-workshop-lab.md) | Prakticky: Prozkoumejte šablonu a naplánujte svou konverzi | 2-3 hodiny |
+| 1 | [Integrace Microsoft Foundry](microsoft-foundry-integration.md) | Balíček GA, pracovní postup hostovaného agenta od místního prostředí do cloudu a vyhodnocování | 60 min |
+| 2 | [Průvodce agenty AI](agents.md) | Nasazování inteligentních agentů s nástroji | 45 min |
+| 3 | [Nasazení modelu AI](ai-model-deployment.md) | Nasazování a konfigurace modelů AI | 30 min |
+| 4 | [Praktický workshop s AI](ai-workshop-lab.md) | Praktická část: prozkoumejte šablonu a naplánujte její převod | 2–3 hodiny |
 
 ---
 
-## 🚀 Rychlý start
+## 🚀 Rychlý začátek
 
-Vyberte jednu možnost v novém prázdném adresáři. Za příponou `.` se inicializuje aktuální adresář; jinak může AZD vytvořit podsložku, aniž by změnil pracovní adresář shellu.
+Vyberte jednu možnost v novém prázdném adresáři. Závěrečný `.` inicializuje aktuální adresář; jinak může AZD vytvořit podadresář, aniž by změnil pracovní adresář vašeho shellu.
 
-Pro **GA cestu nasazení kódu hostovaného agenta** začněte s [průvodcem krok za krokem](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Vyžaduje AZD 1.37.0+, aktuální uv, Python 3.13+, oprávnění Foundry a kvótu modelu. Plné šablony aplikací níže jsou alternativou, nikoliv předpokladem pro tento průvodce.
+Pro cestu nasazení kódu hostovaného agenta ve verzi **GA**, začněte s [podrobným průvodcem](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Vyžaduje AZD 1.37.0+, aktuální verzi uv, Python 3.13+, oprávnění ve Foundry a kvótu pro model. Níže uvedené úplné šablony aplikací jsou alternativami, nikoli předpoklady pro tento průvodce.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,27 +59,27 @@ azd up
 
 ---
 
-## 🤖 Doporučené AI šablony
+## 🤖 Doporučené šablony AI
 
 | Šablona | Popis | Služby |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG chat s citacemi | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI agent s nástroji | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Základní AI chat | OpenAI + Container Apps |
+| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Chat RAG s citacemi | OpenAI + AI Search |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agent AI s nástroji | Služba AI Agent |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Základní chat s AI | OpenAI + Container Apps |
 
 ---
 
-## 💰 Povědomí o nákladech
+## 💰 Informace o nákladech
 
-Toto jsou ilustrační rozpětí, nikoliv nabídky nebo limity; provoz modelů, SKU pro vyhledávání/výpočet, region a volitelné funkce je mohou překročit. Před nasazením si prostudujte aktuální cenové pokyny vybrané ukázky.
+Jde o orientační rozmezí, nikoli cenové nabídky nebo limity; provoz modelu, skladové jednotky výpočetních prostředků Search/a region i volitelné funkce je mohou překročit. Před zřízením prostředků si prostudujte aktuální pokyny k cenám pro vybranou ukázku.
 
 | Prostředí | Odhadované měsíční náklady |
 |-------------|----------------------|
 | Vývoj | $80-150 |
-| Příprava | $150-300 |
+| Přípravné prostředí | $150-300 |
 | Produkce | $300-3,500+ |
 
-**Čištění:** Před potvrzením si projděte `azd down`: pro nově vytvořený Foundry projekt odstraní skupinu zdrojů a vše v ní. Pro znovupoužitý Foundry projekt ponechá zdroje projektu a agenta; postupujte dle [návodu na čištění](microsoft-foundry-integration.md#7-clean-up-deliberately), abyste nechtěné zdroje odstranili zvlášť.
+**Vyčištění:** Před potvrzením si prostudujte `azd down` : u nově vytvořeného projektu Foundry se odstraní skupina prostředků i vše, co obsahuje. U znovu použitého projektu Foundry zůstanou projekt i prostředky agenta zachovány; nežádoucí prostředky odstraňte samostatně podle pokynů k vyčištění v [průvodci](microsoft-foundry-integration.md#7-clean-up-deliberately) .
 
 ---
 
@@ -85,14 +89,14 @@ Toto jsou ilustrační rozpětí, nikoliv nabídky nebo limity; provoz modelů, 
 |-----------|---------|
 | **Předchozí** | [Kapitola 1: Základy](../chapter-01-foundation/README.md) |
 | **Další** | [Kapitola 3: Konfigurace](../chapter-03-configuration/README.md) |
-| **Přeskočit na** | [Kapitola 8: Produkční vzory](../chapter-08-production/README.md) |
+| **Přejít na** | [Kapitola 8: Produkční postupy](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Související zdroje
 
 - [Řešení problémů s AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Produkční postupy AI](../chapter-08-production/production-ai-practices.md)
+- [Osvědčené postupy pro AI v produkčním prostředí](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
