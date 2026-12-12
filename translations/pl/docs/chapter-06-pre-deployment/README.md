@@ -1,23 +1,26 @@
-# Rozdział 6: Planowanie i weryfikacja przed wdrożeniem
+# Rozdział 6: Planowanie i walidacja przed wdrożeniem
 
-**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 2-4 godziny czytania; dodatkowy czas na dostosowane laboratoria | **⭐ Stopień trudności**: Średniozaawansowany–Zaawansowany
+**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 2–4 godziny czytania; dodatkowy czas na dostosowane laboratoria | **⭐ Poziom trudności**: Średnio zaawansowany–zaawansowany
 
 ---
 
 ## Przegląd
 
-Ten rozdział obejmuje kluczowe kroki planowania i weryfikacji przed wdrożeniem aplikacji. Naucz się unikać kosztownych błędów dzięki właściwemu planowaniu pojemności, wyborowi SKU i kontrolom przed wdrożeniem.
+W tym rozdziale omówiono najważniejsze czynności związane z planowaniem i walidacją, które należy wykonać przed wdrożeniem aplikacji. Dowiedz się, jak uniknąć kosztownych błędów dzięki właściwemu planowaniu pojemności, wyborowi jednostek SKU i kontrolom przed wdrożeniem.
 
-> Wskazówki dotyczące poleceń sprawdzane w odniesieniu do wydanego referencyjnego `azd 1.37.2`. Wdrożenia w chmurze nie były wykonywane. Dłuższe lekcje zawierają fragmenty ilustracyjne, a nie kompletne projekty wdrożenia lokalnego.
+> **Zakres przeglądu:** Wskazówki dotyczące poleceń w rozdziale zweryfikowano na podstawie `azd 1.37.2`
+> w listopadzie. Osobna [walidacja przykładu z grudnia](../../examples/VALIDATION.md)
+> korzysta z `azd 1.40.2` i pokazuje, że podglądy oraz limity przydziałów nie są rezerwacjami pojemności
+> Dłuższe fragmenty lekcji nie są kompletnymi projektami wdrożeniowymi.
 
-## Cele nauki
+## Cele nauczania
 
-Po ukończeniu tego rozdziału będziesz potrafił:
-- Przeprowadzać kontrole przed wdrożeniem
-- Planować pojemność i szacować wymagania zasobów
-- Wybierać odpowiednie SKU dla optymalizacji kosztów
-- Konfigurować Application Insights do monitorowania
-- Rozumieć wzorce koordynacji multi-agentów oraz ich wymagania wdrożeniowe
+Po ukończeniu tego rozdziału będziesz umieć:
+- przeprowadzać kontrole przed wdrożeniem
+- planować pojemność i szacować wymagania dotyczące zasobów
+- wybierać odpowiednie jednostki SKU w celu optymalizacji kosztów
+- konfigurować usługę Application Insights do monitorowania
+- rozumieć wzorce koordynacji wielu agentów i wymagania dotyczące ich wdrażania
 
 ---
 
@@ -26,10 +29,10 @@ Po ukończeniu tego rozdziału będziesz potrafił:
 | # | Lekcja | Opis | Czas |
 |---|--------|-------------|------|
 | 1 | [Kontrole przed wdrożeniem](preflight-checks.md) | Weryfikacja konfiguracji przed wdrożeniem | 15 min |
-| 2 | [Planowanie pojemności](capacity-planning.md) | Szacowanie wymagań zasobów | 20 min |
-| 3 | [Wybór SKU](sku-selection.md) | Dobór odpowiednich poziomów cenowych | 15 min |
+| 2 | [Planowanie pojemności](capacity-planning.md) | Szacowanie wymagań dotyczących zasobów | 20 min |
+| 3 | [Wybór jednostek SKU](sku-selection.md) | Wybór odpowiednich poziomów cenowych | 15 min |
 | 4 | [Application Insights](application-insights.md) | Konfiguracja monitorowania | 20 min |
-| 5 | [Wzorce koordynacji](coordination-patterns.md) | Zaawansowany projekt orkiestracji multi-agentów | 60-75 min |
+| 5 | [Wzorce koordynacji](coordination-patterns.md) | Zaawansowane projektowanie orkiestracji wielu agentów | 60–75 min |
 
 ---
 
@@ -55,29 +58,29 @@ azd env get-values
 
 ### Przed `azd provision`
 
-- [ ] Zweryfikowano limit dla regionu
-- [ ] Odpowiednio wybrane SKU
-- [ ] Przejrzano szacunek kosztów
-- [ ] Spójna konwencja nazewnictwa
-- [ ] Skonfigurowano zabezpieczenia/RBAC
+- [ ] Zweryfikowano limit przydziału dla regionu
+- [ ] Wybrano odpowiednie jednostki SKU
+- [ ] Sprawdzono szacunkowy koszt
+- [ ] Zastosowano spójną konwencję nazewnictwa
+- [ ] Bezpieczeństwo/skonfigurowano RBAC
 
 ### Przed `azd deploy`
 
-- [ ] Ustawione zmienne środowiskowe
-- [ ] Sekrety w Key Vault
-- [ ] Zweryfikowane łańcuchy połączeń
-- [ ] Skonfigurowane kontrole stanu
+- [ ] Ustawiono zmienne środowiskowe
+- [ ] Umieszczono wpisy tajne w Key Vault
+- [ ] Zweryfikowano parametry połączenia
+- [ ] Skonfigurowano kontrole kondycji
 
 ---
 
-## 💰 Przewodnik po wyborze SKU
+## 💰 Przewodnik po wyborze jednostek SKU
 
-| Obciążenie | Rozwój | Produkcja |
+| Obciążenie | Programowanie | Produkcja |
 |----------|-------------|------------|
-| Container Apps | Konsumpcja | Konsumpcja lub dedykowany profil obciążenia, w zależności od zmierzonego obciążenia |
+| Container Apps | Zużycie | Zużycie lub dedykowany profil obciążenia, zależnie od zmierzonego obciążenia |
 | App Service | B1/B2 | P1v3+ |
-| Modele Azure OpenAI | Obsługiwany typ wdrożenia pay-as-you-go | Pay-as-you-go lub przepustowość zarezerwowana; zależy od modelu/regionu |
-| AI Search | Darmowy/Podstawowy w limitach | Poziom Podstawowy lub Standardowy dostosowany do indeksu, replik i obciążenia zapytań |
+| Modele Azure OpenAI | Obsługiwany typ wdrożenia w modelu płatności za użycie | Płatność za użycie lub aprowizowana przepustowość; model/zależny od regionu |
+| AI Search | Bezpłatny/Basic w ramach limitów | Poziom Basic lub Standard dobrany do indeksu, replik i obciążenia zapytaniami |
 
 ---
 
@@ -85,16 +88,16 @@ azd env get-values
 
 | Kierunek | Rozdział |
 |-----------|---------|
-| **Poprzedni** | [Rozdział 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
+| **Poprzedni** | [Rozdział 5: Wielu agentów](../chapter-05-multi-agent/README.md) |
 | **Następny** | [Rozdział 7: Rozwiązywanie problemów](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Powiązane zasoby
+## 📖 Powiązane materiały
 
 - [Przewodnik konfiguracji](../chapter-03-configuration/configuration.md)
-- [Przewodnik wdrożenia](../chapter-04-infrastructure/deployment-guide.md)
-- [Częste problemy](../chapter-07-troubleshooting/common-issues.md)
+- [Przewodnik wdrażania](../chapter-04-infrastructure/deployment-guide.md)
+- [Typowe problemy](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

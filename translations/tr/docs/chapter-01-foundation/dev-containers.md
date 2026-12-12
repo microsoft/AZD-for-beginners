@@ -1,42 +1,42 @@
-# azd için Dev Konteynerleri ve GitHub Codespaces
+# azd için Dev Containers ve GitHub Codespaces
 
-**Bölüm Gezinme:**
-- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar için AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 1 - Temel ve Hızlı Başlangıç
-- **⬅️ Önceki**: [Kendi Uygulamanı Getir](bring-your-own-app.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 2: AI-Öncelikli Geliştirme](../chapter-02-ai-development/README.md)
+**Bölüm Navigasyonu:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Geçerli Bölüm**: Bölüm 1 - Temeller ve Hızlı Başlangıç
+- **⬅️ Önceki**: [Kendi Uygulamanızı Getirin](bring-your-own-app.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 2: Önce Yapay Zekâ Odaklı Geliştirme](../chapter-02-ai-development/README.md)
 
-> Komut ve yapılandırma inceleme hedefi: `azd 1.37.2` (Kasım 2026). Konteyner derlemeleri ve Azure dağıtımları bu incelemenin parçası olarak gerçekleştirilmedi.
+> Komut ve yapılandırma incelemesi hedefi: `azd 1.37.2` (Kasım 2026). Bu inceleme kapsamında kapsayıcı derlemeleri ve Azure dağıtımları çalıştırılmadı.
 
 ## Giriş
 
-azd, doğru dil çalışma zamanı, Docker ve Azure CLI'yi her makineye kurmak zahmetlidir—ve "makinemde çalışıyor" diyen bir öğreticinin başkası için başarısız olmasının bir numaralı sebebidir. **dev konteyner**, tüm araç zincirinizi bir dosyada tanımlayarak bunu çözer. Projeyi VS Code veya GitHub Codespaces'te açan herkes, azd önceden kurulmuş tam olarak aynı ortamı alır. Bu ders size nasıl bir tane ekleyeceğinizi gösterir.
+Her makineye azd, doğru dil çalışma zamanı, Docker ve Azure CLI'ı yüklemek zahmetlidir ve “benim makinemde çalışıyor” diyen bir öğreticinin başkasında başarısız olmasının bir numaralı nedenidir. Bir **geliştirme kapsayıcısı** tüm araç zincirinizi tek bir dosyada tanımlayarak bu sorunu çözer. Projeyi VS Code'da veya GitHub Codespaces'te açan herkes, azd önceden yüklenmiş olarak aynı ortamı elde eder. Bu derste nasıl ekleyeceğiniz gösterilir.
 
 ## Öğrenme Hedefleri
 
-Bu dersin sonunda:
-- Dev konteynerin ne olduğunu ve azd ile neden faydalı olduğunu anlayacaksınız
-- Bir projeye minimal `.devcontainer/devcontainer.json` ekleyeceksiniz
-- azd, Azure CLI ve Docker'ı Dev Konteyneri *özellikleri* ile dahil edeceksiniz
-- Projeyi GitHub Codespaces veya VS Code'da açacaksınız
+Bu dersin sonunda şunları yapabileceksiniz:
+- Geliştirme kapsayıcısının ne olduğunu ve azd kullanımına nasıl yardımcı olduğunu anlamak
+- Bir projeye temel bir `.devcontainer/devcontainer.json` eklemek
+- Dev Container özellikleri aracılığıyla azd, Azure CLI ve Docker'ı dahil etmek *özellikleri*
+- Projeyi GitHub Codespaces'te veya VS Code'da açmak
 
-## Öğrenme Kazanımları
+## Öğrenme Çıktıları
 
-Bu dersi tamamladıktan sonra:
-- Bir azd projesi için `devcontainer.json` yazabileceksiniz
-- Azd ve Azure araçları elle yüklemeden ekleyebileceksiniz
-- `azd up`'ü konteyner veya Codespace içinden çalıştırabileceksiniz
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
+- Bir azd projesi için `devcontainer.json` hazırlamak
+- Elle yükleme yapmadan azd ve Azure araçlarını eklemek
+- Bir kapsayıcının veya Codespace'in içinden `azd up` çalıştırmak
 
 ---
 
-## Dev Konteyner Nedir?
+## Geliştirme Kapsayıcısı Nedir?
 
-Dev konteyner, deponuzda bir `.devcontainer/devcontainer.json` dosyası ile tanımlanan Docker tabanlı bir geliştirme ortamıdır. Projeyi açtığınızda:
+Geliştirme kapsayıcısı, deponuzdaki bir `.devcontainer/devcontainer.json` dosyasıyla tanımlanan Docker tabanlı bir geliştirme ortamıdır. Projeyi açtığınızda:
 
-- **VS Code** (Dev Containers eklentisi ile) konteyneri oluşturur ve ona bağlanır.
-- **GitHub Codespaces** aynı konteyneri bulutta oluşturur ve size tarayıcı tabanlı bir editör sunar.
+- **VS Code** (Dev Containers uzantısıyla) kapsayıcıyı oluşturur ve ona bağlanır.
+- **GitHub Codespaces** aynı kapsayıcıyı bulutta oluşturur ve tarayıcı tabanlı bir düzenleyici sunar.
 
-Her iki durumda da, her katkıda bulunan herkes aynı araçlara sahip olur—"azd'yi yükledin mi?" sorun giderme yok.
+Her iki durumda da tüm katkıda bulunanlar aynı araçlara sahip olur; “azd'yi yükledin mi?” sorununu gidermeye gerek kalmaz.
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## 1. Adım: devcontainer Dosyasını Oluştur
+## Adım 1: devcontainer Dosyasını Oluşturun
 
-Projenizin kök dizininde `.devcontainer/devcontainer.json` dosyasını oluşturun:
+Oluşturun `.devcontainer/devcontainer.json` projenizin kök dizininde:
 
 ```json
 {
@@ -58,7 +58,7 @@ Projenizin kök dizininde `.devcontainer/devcontainer.json` dosyasını oluştur
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Projenizin kök dizininde `.devcontainer/devcontainer.json` dosyasını oluştur
 }
 ```
 
-Her bölümün ne yaptığı:
+Her bölümün yaptığı iş:
 
 | Anahtar | Amaç |
 |-----|---------|
-| `image` | Konteyner için temel işletim sistemi |
-| `features` | Önceden hazırlanmış yükleyiciler—burada: Azure CLI, **azd**, Docker ve Node.js |
-| `customizations.vscode.extensions` | azd ve Bicep VS Code eklentilerini otomatik yükler |
-| `forwardPorts` | Uygulamanızın portunu tarayıcınıza açar |
-| `postCreateCommand` | Konteyner oluşturulduktan sonra bir kez çalışır (burada, bir kontrol testi) |
+| `image` | Kapsayıcı için temel işletim sistemi |
+| `features` | Önceden oluşturulmuş yükleyiciler — burada: Azure CLI, **azd**, Docker ve Node.js |
+| `customizations.vscode.extensions` | azd ve Bicep VS Code uzantılarını otomatik olarak yükler |
+| `forwardPorts` | Uygulamanızın bağlantı noktasını tarayıcınıza açar |
+| `postCreateCommand` | Kapsayıcı oluşturulduktan sonra bir kez çalışır (burada, bir doğruluk denetimi) |
 
-> Özellik sürümü (`azd:0`) ve kurulu CLI sürümü farklıdır. CLI'yı sabitlemek için özelliğin `version` seçeneğini `"1.37.2"` olarak ayarlayın; CLI sürümünü özellik etiketi olarak kullanmayın.
+> Özelliğin sürümü (`azd:0`) ile yüklenen CLI sürümü farklıdır. Özelliğin `version` seçeneğini `"1.40.2"` CLI sürümünü sabitlemek için ayarlayın; özellik etiketi olarak CLI sürümü kullanmayın. Bu sabitleme 10 Aralık 2026'da yenilendi; yukarıdaki Kasım incelemesi tarihsel olarak geçerliliğini korur.
+
+Kurs deposu, yayımlanmış Python 3.15/Debian Bookworm geliştirme
+imajını ve Node.js 26 LTS'yi kullanır. Uygulama imajları ayrıca test edildi;
+bu, eksiksiz bir Codespaces veya Dev Containers özellik derlemesini onaylamaz.
 
 ---
 
-## 2. Adım: Özelliği Uygulamanızın Diline Uydurun
+## Adım 2: Özelliği Uygulamanızın Diline Uygun Hale Getirin
 
-`node` özelliğini uygulamanız ne kullanıyorsa onunla değiştirin:
+Uygulamanızın kullandığı dile uygun `node` özelliğiyle değiştirin:
 
 ```jsonc
 // Python project
@@ -107,71 +111,84 @@ Her bölümün ne yaptığı:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Yerel olarak imaj oluştururken `docker-in-docker` tutun. Yapılandırılmış uzak ACR yapımı (`docker.remoteBuild: true`) bir alternatiftir; sadece ana bilgisayar türü her zaman yerel Docker gerektirmez.
+Yerel olarak imaj oluştururken `docker-in-docker` kullanmaya devam edin. Yapılandırılmış bir uzak ACR derlemesi (`docker.remoteBuild: true`) alternatif olabilir; yalnızca ana makinenin türü her zaman yerel Docker gerektirmez.
 
 ---
 
-## 3. Adım: Açın
+## Adım 3: Açın
 
 **VS Code'da:**
-1. **Dev Containers** eklentisini yükleyin.
+1. uzantısını **Dev Containers** yükleyin.
 2. Proje klasörünü açın.
-3. İstek üzerine **Konteynerde Yeniden Aç** seçeneğine tıklayın (veya *Dev Containers: Reopen in Container* komutunu çalıştırın).
+3. İstendiğinde **Kapsayıcıda Yeniden Aç** 'a tıklayın (veya *Dev Containers: Kapsayıcıda Yeniden Aç*).
 
-**GitHub Codespaces'te:**
-1. Depoyu GitHub'a gönderin.
-2. **Code → Codespaces → main üzerinde codespace oluştur** seçeneğine tıklayın.
-3. Konteynerin oluşturulmasını bekleyin—azd terminalde hazır olacak.
+**komutunu çalıştırın:**
+1. GitHub Codespaces'te
+2. Depoyu GitHub'a gönderin. **Kod → Codespaces → main üzerinde codespace oluştur**.
+3. 'a tıklayın
+
+Kapsayıcının oluşturulmasını bekleyin; azd terminalde kullanıma hazırdır.
+Deponun oluşturma sonrası komutu, bir TLS el sıkışma hatası nedeniyle Python paketlerini indiremezse önce ağınızı ve kuruluşunuzun yönergelerini kontrol edin.
+Genel Tsinghua PyPI yansısını kullanmaya güveniyor ve kullanma izniniz varsa,
+kapsayıcı yapılandırmasını değiştirmeden komutu kapsayıcı terminalinde bir kez
+yeniden deneyebilirsiniz:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Bu, paket isteklerini üçüncü taraf yansı sunucusuna gönderir ve TLS
+doğrulamasını etkin tutar. Bu, isteğe bağlı bir geçici çözümdür; zorunlu değildir.
 
 ---
 
-## 4. Adım: Konteyner İçinden Dağıtım Yapın
+## Adım 4: Kapsayıcının İçinden Dağıtım Yapın
 
-Konteyner azd önceden kurulu olduğu için normal iş akışı sorunsuz çalışır:
+Kapsayıcıda azd önceden yüklüdür; bu nedenle normal iş akışı sorunsuz çalışır:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Neden `--use-device-code`?** Uzak bir konteyner veya Codespace içinde yerel bir tarayıcı olmadığından, cihaz kodu girişi güvenilir yoldur. Girişi tamamlamak için verilen kodu bir tarayıcı sekmesine yapıştırırsınız.
+> **Neden `--use-device-code`?** Uzak bir kapsayıcıda veya Codespace'te yönlendirme yapılacak yerel bir tarayıcı olmadığından, cihaz koduyla oturum açmak güvenilir yöntemdir. Oturum açmayı tamamlamak için bir kodu tarayıcı sekmesine yapıştırırsınız.
 
 ---
 
-## Yaygın Tuzaklar
+## Sık Karşılaşılan Sorunlar
 
-| Tuzak | Çözüm |
+| Sorun | Çözüm |
 |---------|-----|
-| `azd up` imaj oluşturamıyor | `docker-in-docker` özelliğini ekleyin |
-| Codespaces'te tarayıcı girişi takılıyor | `azd auth login --use-device-code` kullanın |
-| Takım arkadaşları arasında araçlar farklı | azd özelliğinin `version` seçeneğiyle CLI'yı sabitleyin ve dil çalışma zamanlarını sabitleyin |
-| Uygulama tarayıcıda erişilemez | `forwardPorts` portunu ekleyin |
+| `azd up` bir imaj oluşturamıyor | özelliğini `docker-in-docker` ekleyin |
+| Codespaces'te tarayıcıyla oturum açma takılıyor | kullanın `azd auth login --use-device-code` |
+| Ekip arkadaşlarının araçları farklı | CLI'ı azd özelliğinin `version` seçeneği aracılığıyla sabitleyin ve dil çalışma zamanlarını sabitleyin |
+| Uygulamaya tarayıcıdan erişilemiyor | Bağlantı noktasını `forwardPorts` |
 
 ---
 
-## Özet
+## bölümüne ekleyin
 
-- Bir dev konteyner, azd araç zincirinizi herkes için tekrar üretilebilir yapar.
-- azd, Azure CLI ve Docker'ı Dev Konteyneri *özellikleri*yle ekleyin.
-- Dil özelliğini uygulamanıza uygun seçin ve konteyner ana bilgisayarları için `docker-in-docker` tutun.
-- Codespaces içinde çalışırken cihaz kodu girişi kullanın.
+- Özet
+- Geliştirme kapsayıcısı, azd araç zincirinizi herkes için yeniden üretilebilir hale getirir. *Dev Container özellikleri aracılığıyla azd, Azure CLI ve Docker'ı ekleyin*.
+- Dil özelliğini uygulamanıza uygun hale getirin ve kapsayıcı ana makineleri için `docker-in-docker` kullanmaya devam edin.
+- Codespaces içinde çalışırken cihaz koduyla oturum açın.
 
 ---
 
-## 🔗 Gezinme
+## 🔗 Navigasyon
 
 | Yön | Kaynak |
 |-----------|----------|
-| **Önceki** | [Kendi Uygulamanı Getir](bring-your-own-app.md) |
-| **Bölüm Ana Sayfası** | [Bölüm 1: Temel ve Hızlı Başlangıç](README.md) |
-| **Sonraki Bölüm** | [Bölüm 2: AI-Öncelikli Geliştirme](../chapter-02-ai-development/README.md) |
+| **Önceki** | [Kendi Uygulamanızı Getirin](bring-your-own-app.md) |
+| **Bölüm Ana Sayfası** | [Bölüm 1: Temeller ve Hızlı Başlangıç](README.md) |
+| **Sonraki Bölüm** | [Bölüm 2: Önce Yapay Zekâ Odaklı Geliştirme](../chapter-02-ai-development/README.md) |
 
 ## 📖 İlgili Kaynaklar
 
-- [Kurulum ve Ayarlar](installation.md)
-- [Komut Hızlı Başvuru](../../resources/cheat-sheet.md)
-- [Resmi Dev Konteynerleri spesifikasyonu](https://containers.dev/)
-- [azd Dev Konteyner özelliği](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Kurulum ve Yapılandırma](installation.md)
+- [Komut Hızlı Başvuru Kılavuzu](../../resources/cheat-sheet.md)
+- [Resmî Dev Containers belirtimi](https://containers.dev/)
+- [azd Dev Container özelliği](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

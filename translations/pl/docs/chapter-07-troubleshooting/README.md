@@ -1,22 +1,25 @@
 # Rozdział 7: Rozwiązywanie problemów i debugowanie
 
-**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 1-1.5 godziny | **⭐ Poziom trudności**: Średniozaawansowany
+**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 1–1,5 godziny | **⭐ Poziom trudności**: Średnio zaawansowany
 
 ---
 
 ## Przegląd
 
-Ten rozdział pomaga zdiagnozować i rozwiązać typowe problemy podczas pracy z Azure Developer CLI. Od błędów wdrożeniowych po problemy specyficzne dla AI.
+W tym rozdziale dowiesz się, jak diagnozować i rozwiązywać typowe problemy podczas pracy z Azure Developer CLI. Omówimy zarówno błędy wdrażania, jak i problemy specyficzne dla AI.
 
-> Wskazówki dotyczące poleceń sprawdzone względem wydanego odniesienia `azd 1.37.2`. Nie wykonywano wdrożeń w chmurze. Przed użyciem poleceń zamień przykładowe nazwy zasobów i identyfikatory.
+> **Zakres weryfikacji:** Wskazówki dotyczące poleceń w rozdziale zweryfikowano na podstawie `azd 1.37.2`
+> w listopadzie. Oddzielna [walidacja grudniowych przykładów](../../examples/VALIDATION.md)
+> wykorzystuje `azd 1.40.2` i dokumentuje rzeczywiste awarie usług oraz ich ograniczenia.
+> Zastąp przykładowe nazwy i identyfikatory zasobów; nigdy nie publikuj nieoczyszczonych, prywatnych danych diagnostycznych.
 
 ## Cele nauki
 
-Po ukończeniu tego rozdziału będziesz potrafił:
-- Diagnozować typowe błędy wdrożeń AZD
-- Debugować problemy z uwierzytelnianiem i uprawnieniami
-- Rozwiązywać problemy z połączeniem usług AI
-- Korzystać z Azure Portal i CLI do rozwiązywania problemów
+Po ukończeniu tego rozdziału będziesz umieć:
+- Diagnozować typowe błędy wdrażania AZD
+- Rozwiązywać problemy z uwierzytelnianiem i uprawnieniami
+- Rozwiązywać problemy z łącznością usług AI
+- Korzystać z witryny Azure Portal i interfejsu wiersza poleceń w celu rozwiązywania problemów
 
 ---
 
@@ -24,13 +27,13 @@ Po ukończeniu tego rozdziału będziesz potrafił:
 
 | # | Lekcja | Opis | Czas |
 |---|--------|-------------|------|
-| 1 | [Typowe problemy](common-issues.md) | Często spotykane problemy | 30 min |
-| 2 | [Przewodnik po debugowaniu](debugging.md) | Strategie debugowania krok po kroku | 45 min |
+| 1 | [Typowe problemy](common-issues.md) | Często napotykane problemy | 30 min |
+| 2 | [Przewodnik debugowania](debugging.md) | Strategie debugowania krok po kroku | 45 min |
 | 3 | [Rozwiązywanie problemów z AI](ai-troubleshooting.md) | Problemy specyficzne dla AI | 30 min |
 
 ---
 
-## 🚨 Szybkie naprawy
+## 🚨 Szybkie poprawki
 
 ### Problemy z uwierzytelnianiem
 ```bash
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Błędy podczas provisionsowania
+### Błędy aprowizacji
 ```bash
 azd show
 azd monitor --logs
@@ -51,33 +54,33 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Konflikty zasobów
-Najpierw sprawdź istniejące zasoby i błędy wdrożenia. Nie usuwaj środowiska współdzielonego ani produkcyjnego, aby rozwiązać konflikt nazw. Dla **nowego środowiska jednorazowego** użyj unikalnej nazwy:
+Najpierw sprawdź istniejący zasób i błędy wdrażania. Nie usuwaj współdzielonego ani produkcyjnego środowiska, aby rozwiązać konflikt nazw. W przypadku **nowego, tymczasowego środowiska**, użyj unikatowej nazwy:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Przekroczony limit kwoty
+### Przekroczono limit przydziału
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Zmiana `AZURE_LOCATION` nie przenosi istniejących zasobów i może powodować konflikty lokalizacji przy ponownym wdrożeniu.
+Zmiana `AZURE_LOCATION` nie przenosi istniejących zasobów i może powodować konflikty lokalizacji podczas ponownego wdrażania.
 
 ---
 
-## 📋 Referencja kodów błędów
+## 📋 Informacje o kodach błędów
 
 | Błąd | Przyczyna | Rozwiązanie |
 |-------|-------|----------|
-| `AuthenticationError` | Brak zalogowania | `azd auth login` |
+| `AuthenticationError` | Nie zalogowano | `azd auth login` |
 | `ResourceNotFound` | Brak zasobu | Sprawdź nazwy zasobów |
-| `QuotaExceeded` | Limity subskrypcji | Złóż prośbę o zwiększenie kwoty |
+| `QuotaExceeded` | Limity subskrypcji | Złóż wniosek o zwiększenie limitu |
 | `InvalidTemplate` | Błąd składni Bicep | `az bicep build` |
-| `Conflict` | Zasób już istnieje | Użyj nowej nazwy lub usuń |
+| `Conflict` | Zasób już istnieje | Użyj nowej nazwy lub usuń zasób |
 | `Forbidden` | Niewystarczające uprawnienia | Sprawdź role RBAC |
 
 ---
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Twardy reset usuwa dane i może zmienić punkty końcowe. Najpierw wykonaj kopię zapasową i przejrzyj interaktywne monity usuwania. `--force --purge` jest odpowiedni tylko dla środowisk jednorazowych, gdy zamierzone jest nieodwracalne usunięcie.
+Twardy reset usuwa dane i może zmienić punkty końcowe. Najpierw utwórz kopię zapasową i uważnie przeczytaj interaktywne komunikaty dotyczące usuwania. `--force --purge` jest odpowiednie wyłącznie w przypadku środowisk tymczasowych, gdy zamierzasz nieodwracalnie usunąć dane.
 
 ---
 
@@ -102,15 +105,15 @@ Twardy reset usuwa dane i może zmienić punkty końcowe. Najpierw wykonaj kopi�
 | Kierunek | Rozdział |
 |-----------|---------|
 | **Poprzedni** | [Rozdział 6: Przygotowanie do wdrożenia](../chapter-06-pre-deployment/README.md) |
-| **Następny** | [Rozdział 8: Produkcja](../chapter-08-production/README.md) |
+| **Następny** | [Rozdział 8: Środowisko produkcyjne](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Powiązane zasoby
+## 📖 Powiązane materiały
 
 - [Kontrole przed wdrożeniem](../chapter-06-pre-deployment/preflight-checks.md)
 - [Przewodnik konfiguracji](../chapter-03-configuration/configuration.md)
-- [Zgłoszenia AZD na GitHubie](https://github.com/Azure/azure-dev/issues)
+- [Zgłoszenia AZD w serwisie GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---
 

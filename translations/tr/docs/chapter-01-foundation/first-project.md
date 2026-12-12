@@ -1,48 +1,55 @@
-# İlk Projeniz - Uygulamalı Eğitim
+# İlk Projeniz - Uygulamalı Öğretici
 
-**Bölüm Gezinme:**
-- **📚 Kurs Ana Sayfa**: [Yeni Başlayanlar için AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 1 - Temel ve Hızlı Başlangıç  
-- **⬅️ Önceki**: [Kurulum ve Ayarlar](installation.md)
-- **➡️ Sonraki**: [Kendi Uygulamanı Getir](bring-your-own-app.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 2: Yapay Zeka Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Bölüm Navigasyonu:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Mevcut Bölüm**: Bölüm 1 - Temeller ve Hızlı Başlangıç
+- **⬅️ Önceki**: [Kurulum ve Yapılandırma](installation.md)
+- **➡️ Sonraki**: [Kendi Uygulamanızı Getirin](bring-your-own-app.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 2: Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Giriş
 
-İlk Azure Developer CLI projenize hoş geldiniz! React ön yüz, Node.js API ve Azure Cosmos DB ile bir todo uygulaması dağıtacaksınız. Şablon tarihsel adı olan `todo-nodejs-mongo` ismini koruyor; mevcut altyapısı NoSQL için Cosmos DB kullanıyor, bu yüzden indirilen README ve `infra/` dosyasını inceleyin, veritabanı API’sini adı üzerinden varsaymayın.
+İlk Azure Developer CLI projenize hoş geldiniz! React ön uç, Node.js API'si ve Azure Cosmos DB içeren bir yapılacaklar uygulaması dağıtacaksınız. Şablon, geçmişteki adını `todo-nodejs-mongo`koruyor; güncel altyapısı NoSQL için Cosmos DB kullanıyor. Bu nedenle indirilen README dosyasını ve `infra/` veritabanı API'sini adından çıkarsamak yerine onu inceleyin.
 
-> Kasım 2026'da `azd 1.37.2` ve genel şablon ile gözden geçirilmiştir. Aşağıdaki örnekler Bash kullanır; JSON çıkarımı için ayrıca `jq` gereklidir. Azure dağıtımları ücretlendirildiğinden bu incelemede çalıştırılmamıştır.
+> Şu kaynaklarla karşılaştırılarak incelendi: `azd 1.37.2` ve Kasım 2026'da herkese açık olan şablon. Aşağıdaki örneklerde Bash kullanılır; JSON verilerini çıkarmak için ayrıca `jq`gerekir. Azure dağıtımları ücretlendirilir ve bu inceleme sırasında çalıştırılmamıştır.
+
+> **Arşivlenmiş şablon bildirimi (2026-12-10):** Bu geçmişe dönük anlatımda kullanılan harici `todo-*` depolar
+> artık arşivlenmiştir. Bu depoların bağımlılık/çalışma zamanı
+> uyumluluğu, bu kursun mevcut örnek testleriyle doğrulanmamıştır. Bakımı sürdürülen bir ilk dağıtım için
+> şu adımları izleyin:
+> [yerel Flask API anlatımı](../../examples/container-app/simple-flask-api/README.md).
+> Aşağıdaki eski şablon komutlarını şu anda önerilen yöntem olarak değerlendirmeyin.
 
 ## Öğrenme Hedefleri
 
-Bu eğitimi tamamlayarak:
-- Şablonları kullanarak azd proje başlatma iş akışını öğreneceksiniz
-- Azure Developer CLI proje yapısını ve yapılandırma dosyalarını anlayacaksınız
-- Altyapı temini ile Azure’a tam uygulama dağıtımı yapacaksınız
-- Uygulama güncellemeleri ve yeniden dağıtım stratejileri uygulayacaksınız
-- Geliştirme ve ön üretim için birden fazla ortam yöneteceksiniz
-- Kaynak temizliği ve maliyet yönetimi uygulayacaksınız
+Bu öğreticiyi tamamladığınızda şunları yapabileceksiniz:
+- Şablonları kullanarak azd proje başlatma iş akışında ustalaşmak
+- Azure Developer CLI proje yapısını ve yapılandırma dosyalarını anlamak
+- Altyapı hazırlığıyla birlikte uygulamanın Azure'a dağıtımını gerçekleştirmek
+- Uygulama güncelleme ve yeniden dağıtım stratejilerini uygulamak
+- Geliştirme ve hazırlık için birden fazla ortamı yönetmek
+- Kaynak temizleme ve maliyet yönetimi uygulamalarını kullanmak
 
-## Öğrenme Kazanımları
+## Öğrenme Çıktıları
 
-Tamamlandığında şunları yapabiliyor olacaksınız:
+Bu kursu tamamladığınızda şunları yapabileceksiniz:
 - Şablonlardan bağımsız olarak azd projelerini başlatmak ve yapılandırmak
-- azd proje yapılarını etkili şekilde gezmek ve değiştirmek
-- Tek komutlarla Azure’a tam yığın uygulamalar dağıtmak
-- Yaygın dağıtım sorunlarını ve kimlik doğrulama sorunlarını çözmek
-- Farklı dağıtım aşamaları için birden çok Azure ortamını yönetmek
+- azd proje yapılarında etkili biçimde gezinmek ve değişiklik yapmak
+- Tek komutlarla tam yığın uygulamaları Azure'a dağıtmak
+- Yaygın dağıtım sorunlarını ve kimlik doğrulama problemlerini gidermek
+- Dağıtımın farklı aşamaları için birden fazla Azure ortamını yönetmek
 - Uygulama güncellemeleri için sürekli dağıtım iş akışları uygulamak
 
 ## Başlarken
 
-### Gereksinimler Kontrol Listesi
+### Ön Koşullar Kontrol Listesi
 - ✅ Azure Developer CLI yüklü ([Kurulum Kılavuzu](installation.md))
-- ✅ `azd auth login` ile AZD kimlik doğrulaması tamamlandı
+- ✅ AZD kimlik doğrulaması tamamlandı: `azd auth login`
 - ✅ Sisteminizde Git yüklü
-- ✅ Node.js 22 LTS (veya indirilen şablonun gerektirdiği desteklenen sürüm)
+- ✅ Node.js 22 LTS (veya indirilen şablonun gerektirdiği desteklenen bir sürüm)
 - ✅ Visual Studio Code (önerilir)
 
-Devam etmeden önce, depo kökünden kurulum doğrulayıcısını çalıştırın:
+Devam etmeden önce depo kök dizininden kurulum doğrulayıcısını çalıştırın:
 
 **Windows:** `./validate-setup.ps1`
 
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## Adım 1: Bir Şablon Seçin ve Başlatın
+## 1. Adım: Bir Şablon Seçin ve Başlatın
 
-React ön yüz ve Node.js API arka uç içeren popüler bir todo uygulaması şablonuyla başlayalım.
+React ön ucu ve Node.js API arka ucu içeren popüler bir yapılacaklar uygulaması şablonuyla başlayalım.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Ne Oldu?
+### Az Önce Ne Oldu?
 - Şablon kodu yerel dizininize indirildi
 - Hizmet tanımlarını içeren bir `azure.yaml` dosyası oluşturuldu
-- `infra/` dizininde altyapı kodu ayarlandı
-- Ortam yapılandırması oluşturuldu
+- Altyapı kodu şu dizinde ayarlandı: `infra/` dizini
+- Bir ortam yapılandırması oluşturuldu
 
-## Adım 2: Proje Yapısını İnceleyin
+## 2. Adım: Proje Yapısını İnceleyin
 
-azd'nin bizim için neler oluşturduğuna bakalım:
+azd'nin bizim için oluşturduklarına bakalım:
 
 ```bash
 # View the project structure
@@ -142,11 +149,11 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## Adım 3: Projenizi Özelleştirin (İsteğe Bağlı)
+## 3. Adım: Projenizi Özelleştirin (İsteğe bağlı)
 
 Dağıtımdan önce uygulamayı özelleştirebilirsiniz:
 
-### Ön Yüzü Değiştirin
+### Ön Ucu Değiştirin
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Bu iki özel değer sadece yerel depolamayı gösterir. Stok şablon `WEBSITE_TITLE` veya `API_VERSION` kullanımına sahip değildir, bu nedenle uygulamayı değiştirmezler. Yukarıdaki açık kaynak düzenlemesi gösterilen başlığı değiştirir.
+Bu iki özel değer yalnızca yerel depolamayı gösterir. Standart şablon bunları kullanmaz: `WEBSITE_TITLE` ya da `API_VERSION`. Dolayısıyla bunlar uygulamayı değiştirmez. Yukarıdaki açık kaynak kodu düzenlemesi, görüntülenen başlığı değiştirir.
 
-## Adım 4: Azure’a Dağıtım Yapın
+## 4. Adım: Azure'a Dağıtın
 
-Şimdi heyecan verici bölüm - her şeyi Azure’a dağıtalım!
+Şimdi heyecan verici kısma geldik: her şeyi Azure'a dağıtın!!
 
 ```bash
 # Deploy infrastructure and application
@@ -186,7 +193,7 @@ azd up
 
 ### Dağıtım Sırasında Neler Oluyor?
 
-İş akışı altyapıyı tesis eder ve kodu paketleyip dağıtır. Kesin sıralama `workflows.up` içinde `azure.yaml` ile özelleştirilebilir; bu şablon önce tesis, sonra dağıtım belirtir. Her şablon için evrensel bir aşama sırasına güvenmeyin.
+İş akışı altyapıyı hazırlar ve/kodu paketleyip dağıtır. Tam sıralama şu dosya üzerinden özelleştirilebilir: `workflows.up` içinde `azure.yaml`; bu şablon önce sağlama, ardından dağıtım adımlarını belirtir. Her şablon için geçerli tek bir aşama sırası olduğunu varsaymayın.
 
 ### Beklenen Çıktı
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Adım 5: Uygulamanızı Test Edin
+## 5. Adım: Uygulamanızı Test Edin
 
 ### Uygulamanıza Erişin
-Dağıtım çıktısında verilen URL’ye tıklayın veya istediğiniz zaman edinin:
+Dağıtım çıktısında verilen URL'ye tıklayın veya istediğiniz zaman şu komutla alın:
 ```bash
 # Get application endpoints
 azd show
@@ -213,10 +220,10 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Todo Uygulamasını Test Edin
-1. **Bir todo öğesi ekleyin** - "Todo Ekle"ye tıklayın ve görev girin  
-2. **Tamamlandı olarak işaretleyin** - Bitmiş öğeleri işaretleyin  
-3. **Öğeleri silin** - Artık ihtiyacınız olmayan todoları kaldırın  
+### Yapılacaklar Uygulamasını Test Edin
+1. **Bir yapılacak iş ekleyin** - "Add Todo" düğmesine tıklayın ve bir görev girin
+2. **Tamamlandı olarak işaretleyin** - Tamamlanan görevleri işaretleyin
+3. **Öğeleri silin** - Artık ihtiyaç duymadığınız yapılacak işleri kaldırın
 
 ### Uygulamanızı İzleyin
 ```bash
@@ -232,7 +239,7 @@ azd monitor --live
 
 ### ✅ Dağıtımınızı Doğrulayın
 
-Devam etmeden önce, her şeyin gerçekten çalıştığını doğrulamak için bu hızlı kontrol listesini geçin—"dağıtım başarıyla tamamlandı" demek "uygulama çalışıyor" demek değildir:
+Devam etmeden önce her şeyin gerçekten çalıştığını doğrulamak için bu kısa kontrol listesini uygulayın; "dağıtım başarılı oldu" demek "uygulama çalışıyor" demek değildir:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,19 +254,19 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Dağıtım doğrulanırsa:**
-- ✅ `azd show` erişilebilir bir uç nokta URL’si listeler
-- ✅ URL tarayıcınızda hatasız açılır
-- ✅ Temel özellikler çalışır (todo ekle/tamamla/sil)
-- ✅ `azd monitor --logs` beklenmeyen hata olmadan istekleri gösterir
+**Dağıtımın doğrulandığını gösterenler::**
+- ✅ `azd show` erişilebilir bir uç nokta URL'si listeliyor
+- ✅ URL, tarayıcınızda hata vermeden açılıyor
+- ✅ Temel özellikler çalışıyor: (ekleme/tamamlama/bir yapılacak işi silme)
+- ✅ `azd monitor --logs` beklenmeyen hata olmadan isteklerin geldiğini gösteriyor
 
-Herhangi bir kontrol başarısız olursa, [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/README.md) kısmına atlayın.
+Kontrollerden biri başarısız olursa şu bölüme geçin: [Bölüm 7: Sorun Giderme](../chapter-07-troubleshooting/README.md).
 
-## Adım 6: Değişiklik Yapın ve Yeniden Dağıtın
+## 6. Adım: Değişiklik Yapın ve Yeniden Dağıtın
 
-Bir değişiklik yapalım ve güncellemenin ne kadar kolay olduğuna bakalım:
+Bir değişiklik yapalım ve güncellemenin ne kadar kolay olduğunu görelim:
 
-### API’yı Değiştirin
+### API'yi Değiştirin
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
@@ -271,7 +278,7 @@ code src/api/src/routes/lists.ts
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Sadece Kod Değişikliklerini Dağıtın
+### Yalnızca Kod Değişikliklerini Dağıtın
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Adım 7: Birden Fazla Ortam Yönetin
+## 7. Adım: Birden Fazla Ortamı Yönetin
 
-Üretime geçmeden önce değişiklikleri test etmek için ön üretim ortamı oluşturun:
+Değişiklikleri üretim ortamından önce test etmek için bir hazırlık ortamı oluşturun:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Ortam Karşılaştırması
+### Ortamları Karşılaştırma
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Adım 8: Kaynakları Temizleyin
+## 8. Adım: Kaynakları Temizleyin
 
-Denemeyi bitirdiğinizde, devam eden ücretlerden kaçınmak için temizleyin:
+Denemelerinizi bitirdiğinizde devam eden ücretlerden kaçınmak için kaynakları temizleyin:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klasik Uygulama vs. Yapay Zeka Destekli Uygulama: Aynı İş Akışı
+## Klasik Uygulama ve Yapay Zekâ Destekli Uygulama: Aynı İş Akışı
 
-Az önce geleneksel bir web uygulaması dağıttınız. Peki ya Microsoft Foundry Modelleri destekli bir sohbet uygulaması gibi yapay zeka destekli bir uygulama dağıtmak isteseydiniz?
+Az önce geleneksel bir web uygulaması dağıttınız. Peki bunun yerine Microsoft Foundry Models ile desteklenen bir sohbet uygulaması gibi yapay zekâ destekli bir uygulama dağıtmak isteseydiniz?
 
-İyi haber: **iş akışı aynıdır.**
+Güzel haber şu: **iş akışı tamamen aynı.**
 
-| Adım | Klasik Todo Uygulaması | Yapay Zeka Sohbet Uygulaması |
+| Adım | Klasik Yapılacaklar Uygulaması | Yapay Zekâ Sohbet Uygulaması |
 |------|-----------------|-------------|
-| Başlat (boş dizin) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Kimlik Doğrula | `azd auth login` | `azd auth login` |
-| Dağıt | `azd up` | `azd up` |
-| İzle | `azd monitor` | `azd monitor` |
-| Temizle | `azd down --force --purge` | `azd down --force --purge` |
+| Başlatma (boş dizin) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Kimlik doğrulama | `azd auth login` | `azd auth login` |
+| Dağıtma | `azd up` | `azd up` |
+| İzleme | `azd monitor` | `azd monitor` |
+| Temizleme | `azd down --force --purge` | `azd down --force --purge` |
 
-Yaşam döngüsü komutları aynıdır ama ön koşullar farklıdır. Bir yapay zeka şablonu model erişimi, bölgesel kota, veri yükleme ve ek yapılandırma isteyebilir. Dağıtımdan önce README dosyasını okuyun; `azd up` eksik izin veya kota sağlayamaz.
+Yaşam döngüsü komutları aynıdır ancak ön koşullar farklıdır. Bir yapay zekâ şablonu model erişimi, bölgesel kota, veri alımı ve ek yapılandırma gerektirebilir. Dağıtımdan önce README dosyasını okuyun; `azd up` eksik izinleri veya kotayı sağlayamaz.
 
-azd'nin temel ilkesi budur: **bir iş akışı, her iş yükü.** Bu eğitimde pratik yaptığınız beceriler—başlatma, dağıtım, izleme, yeniden dağıtım ve temizleme—yapay zeka uygulamaları ve ajanları için de geçerlidir.
+azd'nin temel ilkesi şudur: **tek iş akışı, her tür iş yükü.** Bu öğreticide uyguladığınız başlatma, dağıtma, izleme, yeniden dağıtma ve temizleme becerileri yapay zekâ uygulamaları ve aracıları için de geçerlidir.
 
 ---
 
 ## Öğrendikleriniz
 
-Tebrikler! Başarıyla:
+Tebrikler! Başarıyla şunları yaptınız:
 - ✅ Bir şablondan azd projesi başlattınız
 - ✅ Proje yapısını ve temel dosyaları incelediniz
-- ✅ Tam yığın uygulamayı Azure’a dağıttınız
-- ✅ Kod değişiklikleri yapıp yeniden dağıttınız
-- ✅ Birden çok ortamı yönettiniz
+- ✅ Azure'a tam yığın bir uygulama dağıttınız
+- ✅ Kod değişiklikleri yaptınız ve yeniden dağıttınız
+- ✅ Birden fazla ortamı yönettiniz
 - ✅ Kaynakları temizlediniz
 
-## 🎯 Becerileri Doğrulama Egzersizleri
+## 🎯 Beceri Doğrulama Alıştırmaları
 
-### Egzersiz 1: Farklı Bir Şablon Dağıtın (15 dakika)
-**Hedef**: azd init ve dağıtım iş akışında ustalığı gösterin
+### Alıştırma 1: Farklı Bir Şablon Dağıtın (15 dakika)
+**Hedef**: azd init ve dağıtım iş akışındaki yetkinliğinizi gösterin
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Başarı Kriterleri:**
+**Başarı Ölçütleri:**
 - [ ] Uygulama hatasız dağıtılır
-- [ ] Uygulama URL’sine tarayıcıdan erişilebilir
-- [ ] Uygulama düzgün çalışır (todo ekle/kaldır)
+- [ ] Uygulama URL'sine tarayıcıdan erişilebilir
+- [ ] Uygulama düzgün çalışır (ekleme/yapılacak işleri kaldırma)
 - [ ] Tüm kaynaklar başarıyla temizlenir
 
-### Egzersiz 2: Yapılandırmayı Özelleştirin (20 dakika)
-**Hedef**: Yerel ortam değeri depolamayı ve bunun çalışma zamanı yapılandırması olmadığını anlama pratiği yapın
+### Alıştırma 2: Yapılandırmayı Özelleştirin (20 dakika)
+**Hedef**: Yerel ortam değerlerini depolamayı, bunu çalışma zamanı yapılandırmasıyla karıştırmadan uygulayın
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,13 +405,13 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Başarı Kriterleri:**
-- [ ] Özel bir ortam başarıyla oluşturuldu
-- [ ] Ortam değişkenleri ayarlandı ve erişilebilir
-- [ ] `azd env get-value APP_TITLE`, `My Custom Todo App` yazdırır
-- [ ] Bu değerlerin kod/altyapı tarafından tüketilmediği sürece stok uygulamayı neden değiştirmediğini açıklayabilir
+**Başarı Ölçütleri:**
+- [ ] Özel ortam başarıyla oluşturulur
+- [ ] Ortam değişkenleri ayarlanabilir ve alınabilir
+- [ ] `azd env get-value APP_TITLE` çıktısını verir `My Custom Todo App`
+- [ ] Kod veya altyapı bu değerleri kullanmadığı sürece standart uygulamayı neden değiştirmediklerini açıklayabilme/bunları kullanmıyor
 
-### Egzersiz 3: Çok Ortamlı İş Akışı (25 dakika)
+### Alıştırma 3: Çoklu Ortam İş Akışı (25 dakika)
 **Hedef**: Ortam yönetimi ve dağıtım stratejilerinde ustalaşın
 
 ```bash
@@ -440,27 +447,27 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Başarı Kriterleri:**
-- [ ] Farklı yapılandırmalara sahip iki ortam oluşturuldu
-- [ ] Her iki ortam da başarıyla dağıtıldı
-- [ ] `azd env select` kullanarak ortamlar arasında geçiş yapılabilir
+**Başarı Ölçütleri:**
+- [ ] Farklı yapılandırmalara sahip iki ortam oluşturulur
+- [ ] Her iki ortam da başarıyla dağıtılır
+- [ ] Ortamlar arasında geçiş yapmak için şunu kullanabilme: `azd env select`
 - [ ] Ortam değişkenleri ortamlar arasında farklıdır
-- [ ] Her iki ortam da başarıyla temizlenmiştir
+- [ ] Her iki ortam da başarıyla temizlenir
 
-## 📊 İlerleyişiniz
+## 📊 İlerlemeniz
 
-**Harcanan Zaman**: ~60-90 dakika  
-**Kazandığınız Beceriler**:
+**Harcanan Süre**: ~60-90 dakika  
+**Edinilen Beceriler**:
 - ✅ Şablon tabanlı proje başlatma
-- ✅ Azure kaynak sağlama
+- ✅ Azure kaynaklarını sağlama
 - ✅ Uygulama dağıtım iş akışları
 - ✅ Ortam yönetimi
 - ✅ Yapılandırma yönetimi
-- ✅ Kaynak temizliği ve maliyet yönetimi
+- ✅ Kaynakları temizleme ve maliyet yönetimi
 
-**Sonraki Seviyeye Hazır**: Gelişmiş yapılandırma desenlerini öğrenmek için [Yapılandırma Rehberi](../chapter-03-configuration/configuration.md)’ne hazırsınız!
+**Bir Sonraki Seviye**: Şunlar için hazırsınız: [Yapılandırma Kılavuzu](../chapter-03-configuration/configuration.md) gelişmiş yapılandırma kalıplarını öğrenmek!
 
-## Yaygın Sorunların Çözümü
+## Yaygın Sorunları Giderme
 
 ### Kimlik Doğrulama Hataları
 ```bash
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Dağıtım Başarısızlıkları
+### Dağıtım Hataları
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,13 +490,13 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Kaynak Ad Çakışmaları
+### Kaynak Adı Çakışmaları
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Port/Ağ Sorunları
+### Bağlantı Noktası/Ağ Sorunları
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,17 +505,17 @@ netstat -an | grep :3100
 
 ## Sonraki Adımlar
 
-İlk projenizi tamamladığınıza göre, şu gelişmiş konuları keşfedin:
+İlk projenizi tamamladığınıza göre şu gelişmiş konuları inceleyin:
 
 ### 1. Altyapıyı Özelleştirin
 - [Kod Olarak Altyapı](../chapter-04-infrastructure/provisioning.md)
 - [Veritabanı altyapısı ekleyin](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. CI/CD Kurulumu
-- [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md) - Tam CI/CD iş akışları
-- [Azure Developer CLI Belgeleri](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipeline yapılandırması
+### 2. CI Kurun/CD
+- [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md) - Eksiksiz CI/CD iş akışları
+- [Azure Developer CLI Belgeleri](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - İşlem hattı yapılandırması
 
-### 3. Üretim En İyi Uygulamaları
+### 3. Üretim İçin En İyi Uygulamalar
 - [Dağıtım Kılavuzu](../chapter-04-infrastructure/deployment-guide.md) - Güvenlik, performans ve izleme
 
 ### 4. Daha Fazla Şablon Keşfedin
@@ -529,8 +536,8 @@ azd init --template todo-python-mongo .
 
 ### Öğrenme Materyalleri
 - [Azure Developer CLI Belgeleri](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Mimari Merkezi](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure İyi Tasarlanmış Çerçevesi](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Topluluk ve Destek
 - [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
@@ -538,22 +545,22 @@ azd init --template todo-python-mongo .
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Şablonlar ve Örnekler
-- [Resmi Şablon Galerisi](https://azure.github.io/awesome-azd/)
+- [Resmî Şablon Galerisi](https://azure.github.io/awesome-azd/)
 - [Topluluk Şablon Katkıları](https://github.com/Azure/awesome-azd)
-- [Todo Şablon Kaynağı](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Yapılacaklar Şablonu Kaynağı](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**İlk azd projenizi tamamladığınız için tebrikler!** Artık Azure’da harika uygulamalar oluşturup dağıtmaya hazır ve kendinizden emin durumdasınız.
+**İlk azd projenizi tamamladığınız için tebrikler!** Artık Azure'da harika uygulamaları güvenle oluşturup dağıtmaya hazırsınız.
 
 ---
 
-**Bölüm Gezinme:**
-- **📚 Kurs Ana Sayfa**: [Yeni Başlayanlar için AZD](../../README.md)
-- **📖 Mevcut Bölüm**: Bölüm 1 - Temel ve Hızlı Başlangıç  
-- **⬅️ Önceki**: [Kurulum ve Ayarlar](installation.md)
-- **➡️ Sonraki**: [Kendi Uygulamanı Getir](bring-your-own-app.md)
-- **🚀 Sonraki Bölüm**: [Bölüm 2: Yapay Zeka Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Bölüm Navigasyonu:**
+- **📚 Kurs Ana Sayfası**: [Yeni Başlayanlar İçin AZD](../../README.md)
+- **📖 Mevcut Bölüm**: Bölüm 1 - Temeller ve Hızlı Başlangıç
+- **⬅️ Önceki**: [Kurulum ve Yapılandırma](installation.md)
+- **➡️ Sonraki**: [Kendi Uygulamanızı Getirin](bring-your-own-app.md)
+- **🚀 Sonraki Bölüm**: [Bölüm 2: Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 
