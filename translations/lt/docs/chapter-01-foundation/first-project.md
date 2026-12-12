@@ -1,54 +1,61 @@
-# Jūsų pirmasis projektas – praktinis vadovas
+# Pirmasis jūsų projektas – praktinė pamoka
 
 **Skyriaus navigacija:**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
-- **📖 Dabartinis skyrius**: 1 skyrius – Pagrindai ir greitas pradėjimas
-- **⬅️ Ankstesnis**: [Įdiegimas ir nustatymai](installation.md)
-- **➡️ Tolimesnis**: [Pristatykite savo programėlę](bring-your-own-app.md)
-- **🚀 Kitas skyrius**: [2 skyrius: AI pirmumo kūrimas](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 Dabartinis skyrius**: 1 skyrius – pagrindai ir greita pradžia
+- **⬅️ Ankstesnis**: [Diegimas ir sąranka](installation.md)
+- **➡️ Kitas**: [Naudokite savo programą](bring-your-own-app.md)
+- **🚀 Kitas skyrius**: [2 skyrius: DI pirmiausia grindžiamas kūrimas](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Įvadas
 
-Sveiki atvykę į savo pirmąjį Azure Developer CLI projektą! Diegsite todo programą su React vartotojo sąsaja, Node.js API ir Azure Cosmos DB. Šablonas išlaiko istorinį pavadinimą `todo-nodejs-mongo`; dabartinė infrastruktūra naudoja Cosmos DB NoSQL, todėl peržiūrėkite atsisiųstą README ir `infra/` vietoje to, kad spėliotumėte apie duomenų bazės API pagal pavadinimą.
+Sveiki atvykę į pirmąjį „Azure Developer CLI“ projektą! Įdiegsite užduočių programą su „React“ sąsaja, „Node.js“ API ir „Azure Cosmos DB“. Šablonas išsaugo istorinį pavadinimą `todo-nodejs-mongo`; dabartinėje infrastruktūroje naudojama „Cosmos DB for NoSQL“, todėl peržiūrėkite atsisiųstą README ir `infra/` nebandykite spręsti apie duomenų bazės API pagal pavadinimą.
 
-> Peržiūrėta pagal `azd 1.37.2` ir viešąjį šabloną 2026 m. lapkritį. Toliau pateikti pavyzdžiai naudoja Bash; JSON išvedimui taip pat reikalingas `jq`. Azure diegimai sukelia išlaidas ir šio peržiūros metu nebuvo vykdyti.
+> Peržiūrėta pagal `azd 1.37.2` ir viešą šabloną 2026 m. lapkritį. Toliau pateikiamuose pavyzdžiuose naudojamas „Bash“; JSON ištraukimui taip pat reikia `jq`. Už „Azure“ diegimus taikomi mokesčiai, o šios peržiūros metu diegimai nebuvo vykdomi.
+
+> **Pranešimas apie archyvuotą šabloną (2026-12-10):** Išorinės `todo-*` saugyklos
+> naudotos šiame istoriniame vadove, dabar yra archyvuotos. Jų priklausomybių/vykdymo aplinkų
+> suderinamumas nepatvirtintas dabartiniais šio kurso pavyzdžių testais. Jei norite
+> naudoti prižiūrimą pirmojo diegimo būdą, vadovaukitės
+> [vietinio Flask API vadovu](../../examples/container-app/simple-flask-api/README.md).
+> Senesnių šablonų komandų toliau nelaikykite šiuo metu rekomenduojamu būdu.
 
 ## Mokymosi tikslai
 
-Baigę šį vadovą, jūs:
-- Išmoksite inicializuoti azd projektus naudodami šablonus
-- Suprasite Azure Developer CLI projekto struktūrą ir konfigūracijos failus
-- Atliksite pilną programos diegimą į Azure su infrastruktūros pateikimu
-- Įgyvendinsite programos atnaujinimo ir perdiegimo metodikas
-- Tvarkysite kelias aplinkas kūrimui ir testavimui
-- Naudosite išteklių valymo ir sąnaudų valdymo praktikas
+Baigę šią pamoką galėsite:
+- įvaldyti „azd“ projekto inicijavimo eigą naudojant šablonus
+- suprasti „Azure Developer CLI“ projekto struktūrą ir konfigūracijos failus
+- įdiegti visą programą „Azure“ aplinkoje kartu parengdami infrastruktūrą
+- įgyvendinti programos atnaujinimo ir pakartotinio diegimo strategijas
+- valdyti kelias kūrimo ir parengimo aplinkas
+- taikyti išteklių valymo ir išlaidų valdymo praktiką
 
-## Išmoktos kompetencijos
+## Mokymosi rezultatai
 
-Baigę mokymą, galėsite:
-- Nepriklausomai inicializuoti ir konfiguruti azd projektus iš šablonų
-- Efektyviai naršyti ir keisti azd projekto struktūras
-- Diegti pilnos pakopos programas į Azure vienu komandų rinkiniu
-- Spręsti dažniausias diegimo problemas ir autentifikacijos trikdžius
-- Valdyti kelias Azure aplinkas skirtingiems diegimo etapams
-- Įgyvendinti nuolatinio diegimo procesus programos atnaujinimams
+Baigę galėsite:
+- savarankiškai inicijuoti ir konfigūruoti „azd“ projektus iš šablonų
+- veiksmingai naršyti „azd“ projektų struktūrose ir jas keisti
+- viena komanda diegti visas programas „Azure“ aplinkoje
+- šalinti dažnas diegimo ir autentifikavimo problemas
+- valdyti kelias „Azure“ aplinkas skirtingiems diegimo etapams
+- įgyvendinti nuolatinio diegimo darbo eigas programoms atnaujinti
 
-## Pradžia
+## Darbo pradžia
 
-### Reikalingi komponentai
-- ✅ Įdiegtas Azure Developer CLI ([Įdiegimo vadovas](installation.md))
-- ✅ Baigta AZD autentifikacija su `azd auth login`
-- ✅ Git įdiegtas jūsų sistemoje
-- ✅ Node.js 22 LTS (arba pagal atsisiųsto šablono reikalavimus)
-- ✅ Visual Studio Code (rekomenduojama)
+### Būtinų sąlygų kontrolinis sąrašas
+- ✅ Įdiegtas „Azure Developer CLI“ ([Diegimo vadovas](installation.md))
+- ✅ Užbaigtas AZD autentifikavimas naudojant `azd auth login`
+- ✅ Sistemoje įdiegtas „Git“
+- ✅ „Node.js 22 LTS“ (arba atsisiųsto šablono palaikoma versija)
+- ✅ „Visual Studio Code“ (rekomenduojama)
 
-Prieš tęsdami, paleiskite nustatymo tikrintuvą iš saugyklos šaknies:
+Prieš tęsdami paleiskite sąrankos tikrintuvą iš saugyklos šakninio katalogo:
 
-**Windows:** `./validate-setup.ps1`
+**„Windows“:** `./validate-setup.ps1`
 
-**macOS / Linux:** `bash ./validate-setup.sh`
+**„macOS“ / „Linux“:** `bash ./validate-setup.sh`
 
-### Patikrinkite savo aplinką
+### Patikrinkite sąranką
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Patikrinkite pasirenkamą Azure CLI autentifikaciją
+### Patikrinkite pasirenkamą „Azure CLI“ autentifikavimą
 
 ```bash
 az account show
 ```
 
-### Patikrinkite Node.js versiją
+### Patikrinkite „Node.js“ versiją
 ```bash
 node --version
 ```
 
-## 1 žingsnis: Pasirinkite ir inicializuokite šabloną
+## 1 veiksmas: pasirinkite ir inicijuokite šabloną
 
-Pradėkime nuo populiaraus todo programos šablono su React frontendu ir Node.js API back-end'u.
+Pradėkime nuo populiaraus užduočių programos šablono, kuriame yra „React“ sąsaja ir „Node.js“ API serverio dalis.
 
 ```bash
 # Browse available templates
@@ -88,14 +95,14 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Kas ką tik įvyko?
-- Atsisiuntėte šablono kodą į savo vietinį katalogą
-- Sukūrėte `azure.yaml` failą su paslaugų apibrėžimais
-- Paruošėte infrastruktūros kodą `infra/` kataloge
-- Sukūrėte aplinkos konfigūraciją
+- Šablono kodas atsisiųstas į vietinį katalogą
+- Sukurtas `azure.yaml` failas su paslaugų aprašais
+- Infrastruktūros kodas parengtas kataloge `infra/` katalogas
+- Sukurta aplinkos konfigūracija
 
-## 2 žingsnis: Apžvelkite projekto struktūrą
+## 2 veiksmas: peržiūrėkite projekto struktūrą
 
-Pažiūrėkime, ką azd mums sukūrė:
+Panagrinėkime, ką „azd“ mums sukūrė:
 
 ```bash
 # View the project structure
@@ -128,25 +135,25 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Svarbūs failai suprasti
+### Svarbiausi failai, kuriuos reikia suprasti
 
-**azure.yaml** – Jūsų azd projekto širdis:
+**azure.yaml** – jūsų „azd“ projekto pagrindas:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** – Infrastruktūros aprašymas:
+**infra/main.bicep** – infrastruktūros aprašas:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## 3 žingsnis: Pasirinkite savo projekto konfigūraciją (pasirinktinai)
+## 3 veiksmas: tinkinkite projektą (Pasirenkama)
 
-Prieš diegiant, galite pritaikyti programą:
+Prieš diegdami galite tinkinti programą:
 
-### Keiskite front-end dalį
+### Keiskite sąsają
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Šie du pritaikyti kintamieji rodo tik vietinę saugyklą. Šablonas nevartoja `WEBSITE_TITLE` ar `API_VERSION`, todėl jie nekeičia programos. Aukščiau pateiktas tiesioginis šaltinio redagavimas keičia rodomą pavadinimą.
+Šios dvi tinkintos reikšmės parodo tik vietinį saugojimą. Standartinis šablonas jų nenaudoja `WEBSITE_TITLE` ar `API_VERSION`, todėl jos programos nekeičia. Aiškiai nurodytas pirminio kodo pakeitimas aukščiau keičia rodomą pavadinimą.
 
-## 4 žingsnis: Diegimas į Azure
+## 4 veiksmas: diekite „Azure“ aplinkoje
 
-O dabar įdomioji dalis – įdiekite viską į Azure!
+O dabar – įdomioji dalis: įdiekime viską „Azure“ aplinkoje!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Kas vyksta diegimo metu?
+### Kas vyksta diegiant?
 
-Procesas paruošia infrastruktūrą ir paketuose siunčia/kodą įdiegia. Tiksli eilės tvarka gali būti pritaikyta per `workflows.up` faile `azure.yaml`; šis šablonas nurodo pirmiau paruošti, tada diegti. Nesitikėkite vienodos tvarkos kiekvienam šablonui.
+Darbo eiga parengia infrastruktūrą ir supakuoja/kodą. Tikslią tvarką galima tinkinti naudojant `workflows.up` faile `azure.yaml`; šiame šablone pirmiausia parengiama infrastruktūra, o tada atliekamas diegimas. Nesitikėkite, kad visuose šablonuose etapai vyks ta pačia tvarka.
 
-### Numatyta išvestis
+### Numatoma išvestis
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## 5 žingsnis: Išbandykite programą
+## 5 veiksmas: išbandykite programą
 
-### Prieiga prie programos
-Spustelėkite URL, pateiktą diegimo išvestyje, arba įsigykite jį bet kada:
+### Atverkite programą
+Spustelėkite diegimo išvestyje pateiktą URL arba bet kada jį gaukite:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Išbandykite todo programą
+### Išbandykite užduočių programą
 1. **Pridėkite užduotį** – spustelėkite „Add Todo“ ir įveskite užduotį
-2. **Pažymėkite kaip atliktą** – pažymėkite įvykdytas užduotis
-3. **Ištrinkite užduotis** – pašalinkite nebereikalingas
+2. **Pažymėkite kaip atliktą** – pažymėkite atliktas užduotis
+3. **Šalinkite užduotis** – pašalinkite nebereikalingas užduotis
 
-### Stebėkite savo programą
+### Stebėkite programą
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -232,7 +239,7 @@ azd monitor --live
 
 ### ✅ Patikrinkite diegimą
 
-Prieš tęsdami, peržiūrėkite šį greitą sąrašą, kad įsitikintumėte, jog viskas tikrai veikia – nepriimkite „diegiama sėkmingai“ kaip „programa veikia“:
+Prieš tęsdami peržiūrėkite šį trumpą kontrolinį sąrašą ir įsitikinkite, kad viskas iš tikrųjų veikia – nemanykite, jog „diegimas pavyko“ reiškia „programa veikia“:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Diegimas patvirtinamas, kai:**
-- ✅ `azd show` išveda pasiekiamo galinio taško URL
-- ✅ URL atsidaro naršyklėje be klaidų
-- ✅ Pagrindinės funkcijos veikia (pridėti/užbaigti/ištrinti todo)
-- ✅ `azd monitor --logs` rodo atvykstančius užklausimus be nenumatytų klaidų
+**Diegimas patvirtintas, kai:**
+- ✅ `azd show` pateikia pasiekiamo galinio punkto URL
+- ✅ URL atidaromas naršyklėje be klaidų
+- ✅ Pagrindinės funkcijos veikia (pridėti/atlikti/pašalinti užduotį)
+- ✅ `azd monitor --logs` rodo gaunamas užklausas be netikėtų klaidų
 
-Jei kuris nors punktas nepavyksta, pereikite prie [7 skyriaus: trikčių šalinimas](../chapter-07-troubleshooting/README.md).
+Jei kuris nors patikrinimas nepavyksta, pereikite prie [7 skyriaus „Trikčių šalinimas“](../chapter-07-troubleshooting/README.md).
 
-## 6 žingsnis: Darykite pakeitimus ir perdiekite
+## 6 veiksmas: atlikite pakeitimus ir diekite iš naujo
 
-Padarykime pakeitimą ir pažiūrėkime, kaip paprasta atnaujinti:
+Atlikime pakeitimą ir pažiūrėkime, kaip paprasta jį atnaujinti:
 
-### Modifikuokite API
+### Keiskite API
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Pridėkite pasirinktą atsakymo antraštę:
+Pridėkite tinkintą atsakymo antraštę:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Diegkite tik kodo pakeitimus
+### Diekite tik kodo pakeitimus
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## 7 žingsnis: Tvarkykite kelias aplinkas
+## 7 veiksmas: valdykite kelias aplinkas
 
-Sukurkite testavimo aplinką pakeitimams bandyti prieš gamybą:
+Sukurkite parengimo aplinką pakeitimams išbandyti prieš perkeldami juos į gamybinę aplinką:
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## 8 žingsnis: Išvalykite išteklius
+## 8 veiksmas: išvalykite išteklius
 
-Kai baigsite eksperimentuoti, išvalykite, kad išvengtumėte nuolatinių mokesčių:
+Baigę eksperimentuoti, išvalykite išteklius, kad išvengtumėte nuolatinių išlaidų:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klasikinė programa prieš AI valdomą programą: ta pati eiga
+## Tradicinė programa ir DI pagrįsta programa: ta pati darbo eiga
 
-Jūs ką tik įdiegėte tradicinę internetinę programą. O jei norėtumėte įdiegti AI valdomą programą, pavyzdžiui, pokalbių programą, paremta Microsoft Foundry modeliais?
+Ką tik įdiegėte tradicinę žiniatinklio programą. O jei norėtumėte įdiegti DI pagrįstą programą, pavyzdžiui, pokalbių programą, naudojančią „Microsoft Foundry Models“?
 
-Gera naujiena: **veikimo eiga identiška.**
+Gera žinia: **darbo eiga yra tokia pati.**
 
-| Žingsnis | Klasikinė Todo programa | AI pokalbių programa |
+| Veiksmas | Tradicinė užduočių programa | DI pokalbių programa |
 |------|-----------------|-------------|
-| Inicializuoti (tuščias katalogas) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Autentifikuotis | `azd auth login` | `azd auth login` |
-| Diegti | `azd up` | `azd up` |
-| Stebėti | `azd monitor` | `azd monitor` |
-| Išvalyti | `azd down --force --purge` | `azd down --force --purge` |
+| Inicijavimas (tuščias katalogas) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Autentifikavimas | `azd auth login` | `azd auth login` |
+| Diegimas | `azd up` | `azd up` |
+| Stebėjimas | `azd monitor` | `azd monitor` |
+| Valymas | `azd down --force --purge` | `azd down --force --purge` |
 
-Komandos vykdymas tas pats, bet priešpriešos skiriasi. AI šablonas gali reikalauti modelio prieigos, regioninių kvotų, duomenų įvedimo ir papildomos konfigūracijos. Prieš diegiant perskaitykite README; `azd up` negali suteikti trūkstamų leidimų ar kvotų.
+Gyvavimo ciklo komandos yra tos pačios, tačiau būtinosios sąlygos skiriasi. DI šablonui gali reikėti prieigos prie modelio, regioninės kvotos, duomenų įtraukimo ir papildomos konfigūracijos. Prieš diegdami perskaitykite jo README; `azd up` negali suteikti trūkstamų teisių ar kvotos.
 
-Tai azd pagrindinė esmė: **viena eiga, bet koks darbo krūvis.** Įgūdžiai, kuriuos praktikavote šiame vadove – inicializavimas, diegimas, stebėjimas, perdiegimas ir išteklių valymas – taikomi tiek AI programoms, tiek agentams.
+Tai pagrindinis „azd“ principas: **viena darbo eiga – bet koks krūvis.** Šioje pamokoje įgyti įgūdžiai – inicijavimas, diegimas, stebėjimas, pakartotinis diegimas ir valymas – taip pat tinka DI programoms ir agentams.
 
 ---
 
-## Ko išmokote
+## Ką išmokote
 
-Sveikiname! Jūs sėkmingai:
-- ✅ Inicializavote azd projektą iš šablono
-- ✅ Išnagrinėjote projekto struktūrą ir svarbius failus
-- ✅ Įdiegėte pilnos pakopos programą Azure
-- ✅ Atlikote kodo pakeitimus ir perdiegėte
-- ✅ Tvarkėte kelias aplinkas
-- ✅ Išvalėte išteklius
+Sveikiname! Jums pavyko:
+- ✅ inicijuoti „azd“ projektą iš šablono
+- ✅ išnagrinėti projekto struktūrą ir pagrindinius failus
+- ✅ įdiegti visą programą „Azure“ aplinkoje
+- ✅ pakeisti kodą ir įdiegti jį iš naujo
+- ✅ valdyti kelias aplinkas
+- ✅ išvalyti išteklius
 
-## 🎯 Įgūdžių vertinimo pratimai
+## 🎯 Įgūdžių patikrinimo užduotys
 
-### 1 pratimas: Įdiekite kitą šabloną (15 minučių)
-**Tikslas**: parodyti, kad mokate naudoti azd init ir diegimo eigą
+### 1 užduotis: įdiekite kitą šabloną (15 minučių)
+**Tikslas**: Pademonstruoti „azd init“ ir diegimo darbo eigos įvaldymą
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Sėkmės kriterijai:**
-- [ ] Programa diegiama be klaidų
-- [ ] Galima pasiekti programą per URL naršyklėje
+- [ ] Programa įdiegiama be klaidų
+- [ ] Programos URL pasiekiamas naršyklėje
 - [ ] Programa veikia tinkamai (pridėti/pašalinti užduotis)
-- [ ] Sėkmingai išvalyti visi ištekliai
+- [ ] Visi ištekliai sėkmingai išvalyti
 
-### 2 pratimas: Konfigūracijos pritaikymas (20 minučių)
-**Tikslas**: praktikuoti vietinių aplinkos reikšmių saugojimą be klaidžiojimo su vartojimu vykdymo metu
+### 2 užduotis: tinkinkite konfigūraciją (20 minučių)
+**Tikslas**: Praktikuotis saugoti vietines aplinkos reikšmes ir nepainioti jų su vykdymo laiko konfigūracija
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -399,13 +406,13 @@ azd env get-value APP_TITLE
 ```
 
 **Sėkmės kriterijai:**
-- [ ] Pritaikyta aplinka sukurta sėkmingai
-- [ ] Aplinkos kintamieji nustatyti ir gaunami
+- [ ] Tinkinta aplinka sėkmingai sukurta
+- [ ] Aplinkos kintamieji nustatyti ir nuskaitomi
 - [ ] `azd env get-value APP_TITLE` išveda `My Custom Todo App`
-- [ ] Geba paaiškinti, kodėl šios reikšmės nekeičia šabloninės programos, jei kodas/infrastruktūra jų nevartoja
+- [ ] Galite paaiškinti, kodėl šios reikšmės nekeičia standartinės programos, nebent kodas/arba infrastruktūra jas naudoja
 
-### 3 pratimas: Daugialypės aplinkos eiga (25 minutės)
-**Tikslas**: mokėti valdyti aplinkas ir diegimo strategijas
+### 3 užduotis: kelių aplinkų darbo eiga (25 minutės)
+**Tikslas**: Įvaldyti aplinkų valdymą ir diegimo strategijas
 
 ```bash
 # Create dev environment
@@ -441,28 +448,28 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **Sėkmės kriterijai:**
-- [ ] Sukurtos dvi aplinkos su skirtinga konfigūracija
-- [ ] Abi aplinkos sėkmingai įdiegta
-- [ ] Gali keisti aplinkas naudojant `azd env select`
-- [ ] Aplinkos kintamieji skiriasi tarp aplinkų
-- [ ] Sėkmingai išvalytos abi aplinkos
+- [ ] Sukurtos dvi skirtingos konfigūracijos aplinkos
+- [ ] Abi aplinkos sėkmingai įdiegtos
+- [ ] Galite perjungti aplinkas naudodami `azd env select`
+- [ ] Aplinkose skiriasi aplinkos kintamieji
+- [ ] Abi aplinkos sėkmingai išvalytos
 
 ## 📊 Jūsų pažanga
 
 **Skirtas laikas**: ~60–90 minučių  
 **Įgyti įgūdžiai**:
-- ✅ Šabloninė projekto inicializacija
-- ✅ Azure išteklių suteikimas
-- ✅ Programos diegimo procesai
-- ✅ Aplinkos valdymas
+- ✅ Projektų inicijavimas pagal šablonus
+- ✅ „Azure“ išteklių parengimas
+- ✅ Programų diegimo darbo eigos
+- ✅ Aplinkų valdymas
 - ✅ Konfigūracijos valdymas
-- ✅ Išteklių valymas ir išlaidų kontrolė
+- ✅ Išteklių valymas ir išlaidų valdymas
 
-**Kitas žingsnis**: Esate pasiruošę [Konfigūracijos vadovas](../chapter-03-configuration/configuration.md) mokytis pažangių konfigūracijos modelių!
+**Kitas lygis**: Esate pasirengę peržiūrėti [Konfigūracijos vadovą](../chapter-03-configuration/configuration.md) ir išmokti pažangių konfigūravimo metodų!
 
-## Dažnos problemos ir jų sprendimas
+## Dažnų problemų šalinimas
 
-### Autentifikacijos klaidos
+### Autentifikavimo klaidos
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Diegimo nesėkmės
+### Diegimo triktis
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Išteklių vardų konfliktai
+### Išteklių pavadinimų konfliktai
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Prievado/tinklų problemos
+### Prievado/tinklo problemos
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Kiti žingsniai
+## Tolesni veiksmai
 
-Baigę pirmąjį projektą, tyrinėkite šias pažangias temas:
+Baigę pirmąjį projektą, susipažinkite su šiomis pažangiomis temomis:
 
-### 1. Pritaikykite infrastruktūrą
+### 1. Tinkinkite infrastruktūrą
 - [Infrastruktūra kaip kodas](../chapter-04-infrastructure/provisioning.md)
-- [Pridėti duomenų bazės infrastruktūrą](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+- [Pridėkite duomenų bazės infrastruktūrą](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Įdiekite CI/CD
-- [Diegimo vadovas](../chapter-04-infrastructure/deployment-guide.md) – visi CI/CD procesai
-- [Azure Developer CLI dokumentacija](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Vamzdyno konfigūravimas
+### 2. Nustatykite CI/CD
+- [Diegimo vadovas](../chapter-04-infrastructure/deployment-guide.md) – išsamios CI/CD darbo eigos
+- [„Azure Developer CLI“ dokumentacija](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – konvejerio konfigūracija
 
-### 3. Gamybos geriausios praktikos
-- [Diegimo vadovas](../chapter-04-infrastructure/deployment-guide.md) – saugumas, našumas ir stebėsena
+### 3. Gamybinės aplinkos geriausios praktikos
+- [Diegimo vadovas](../chapter-04-infrastructure/deployment-guide.md) – sauga, našumas ir stebėjimas
 
-### 4. Tyrinėkite kitus šablonus
+### 4. Išbandykite daugiau šablonų
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -528,32 +535,32 @@ azd init --template todo-python-mongo .
 ## Papildomi ištekliai
 
 ### Mokymosi medžiaga
-- [Azure Developer CLI dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure architektūros centras](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure gerosios architektūros sistema](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [„Azure Developer CLI“ dokumentacija](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [„Azure“ architektūros centras](https://learn.microsoft.com/en-us/azure/architecture/)
+- [„Azure Well-Architected Framework“](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Bendruomenė ir palaikymas
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure programuotojų bendruomenė](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [„Azure Developer CLI“ sistemoje „GitHub“](https://github.com/Azure/azure-dev)
+- [„Azure“ kūrėjų bendruomenė](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [„Stack Overflow“ – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Šablonai ir pavyzdžiai
 - [Oficialių šablonų galerija](https://azure.github.io/awesome-azd/)
-- [Bendruomenės šablonų prisidėjimai](https://github.com/Azure/awesome-azd)
-- [Todo šablono šaltinis](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Bendruomenės pateikti šablonai](https://github.com/Azure/awesome-azd)
+- [Užduočių šablono šaltinis](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Sveikiname baigus pirmą azd projektą!** Dabar galite drąsiai kurti ir diegti nuostabias programas Azure.
+**Sveikiname užbaigus pirmąjį „azd“ projektą!** Dabar esate pasirengę užtikrintai kurti ir diegti puikias programas „Azure“ aplinkoje.
 
 ---
 
 **Skyriaus navigacija:**
 - **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
-- **📖 Dabartinis skyrius**: 1 skyrius – Pagrindai ir greitas pradėjimas
-- **⬅️ Ankstesnis**: [Įdiegimas ir nustatymai](installation.md)
-- **➡️ Tolimesnis**: [Pristatykite savo programėlę](bring-your-own-app.md)
-- **🚀 Kitas skyrius**: [2 skyrius: AI pirmumo kūrimas](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📖 Dabartinis skyrius**: 1 skyrius – pagrindai ir greita pradžia
+- **⬅️ Ankstesnis**: [Diegimas ir sąranka](installation.md)
+- **➡️ Kitas**: [Naudokite savo programą](bring-your-own-app.md)
+- **🚀 Kitas skyrius**: [2 skyrius: DI pirmiausia grindžiamas kūrimas](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

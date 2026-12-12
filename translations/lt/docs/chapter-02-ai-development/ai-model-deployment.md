@@ -1,51 +1,64 @@
-# DI Modelių diegimas naudojant Azure Developer CLI
+# DI modelių diegimas naudojant Azure Developer CLI
 
 **Skyriaus navigacija:**
-- **📚 Kurso pradžia**: [AZD Pradedantiesiems](../../README.md)
-- **📖 Dabartinis skyrius**: 2 skyrius – DI pirma vystymas
-- **⬅️ Ankstesnis**: [DI Agentai](agents.md)
-- **➡️ Kitas**: [DI dirbtuvės laboratorija](ai-workshop-lab.md)
-- **🚀 Kitas skyrius**: [3 skyrius: Konfigūracija](../chapter-03-configuration/configuration.md)
+- **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
+- **📖 Dabartinis skyrius**: 2 skyrius – DI pirmiausia grindžiamas kūrimas
+- **⬅️ Ankstesnis**: [DI agentai](agents.md)
+- **➡️ Kitas**: [DI praktinis seminaras](ai-workshop-lab.md)
+- **🚀 Kitas skyrius**: [3 skyrius: konfigūracija](../chapter-03-configuration/configuration.md)
 
-Šiame vadove pateikiamos išsamios instrukcijos, kaip diegti DI modelius naudojant AZD šablonus – pradedant nuo modelio pasirinkimo ir baigiant gamybinio diegimo šablonais.
+Šiame vadove pateikiamos išsamios instrukcijos, kaip diegti DI modelius naudojant AZD šablonus – nuo modelio pasirinkimo iki gamybinio diegimo šablonų.
 
-> **Leidimo apžvalga (2026-11-04):** Susiję CLI pakeitimai buvo peržiūrėti su `azd` `1.37.2`; modelių prieinamumas, versijos ir kvotos priklauso nuo regiono ir prenumeratos. `azd deploy --timeout <seconds>` kontroliuoja paslaugos diegimo langą, ne garantiją agentui aktyvuotis. Žr. [dabartines išleidimo pastabas ir DI migracijos rekomendacijas](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Leidimo peržiūra (2026-11-04):** Susiję CLI pakeitimai buvo peržiūrėti pagal `azd` `1.37.2`; modelių prieinamumas, versijos ir kvotos priklauso nuo regiono ir prenumeratos. `azd deploy --timeout <seconds>` nustato paslaugos diegimo laikotarpį, bet negarantuoja agento aktyvinimo. Žr. [dabartines leidimo pastabas ir DI perkėlimo gaires](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Modelių atnaujinimas (2026-12-10):** Toliau pateiktuose pavyzdžiuose naudojami kataloge patikrinti GA modeliai,
+> o ne GPT-4.1 versijos, kurios dabar pažymėtos kaip `Legacy`. Patikrinkite gyvavimo ciklą **ir** SKU/kvotą prieš
+> kiekvieną diegimą; nenaudokite pasenusių, nebepalaikomų ar nutrauktų versijų. Jei reikia viso
+> projekto be slaptažodžio ir dabartinio v1 kliento, naudokite
+> [vietinio pokalbio pavyzdį](../../examples/azure-openai-chat/README.md).
 
 ## Turinys
 
-- [Modelių pasirinkimo strategija](#model-selection-strategy)
-- [AZD konfigūracija DI modeliams](#azd-configuration-for-ai-models)
+- [Modelio pasirinkimo strategija](#model-selection-strategy)
+- [DI modelių AZD konfigūracija](#azd-configuration-for-ai-models)
 - [Diegimo šablonai](#deployment-patterns)
 - [Modelių valdymas](#model-management)
-- [Gamybiniai svarstymai](#production-considerations)
-- [Stebėsena ir stebimumas](#monitoring-and-observability)
+- [Gamybinės aplinkos aspektai](#production-considerations)
+- [Stebėsena ir observabilumas](#monitoring-and-observability)
 
-## Modelių pasirinkimo strategija
+## Modelio pasirinkimo strategija
 
-### Azure OpenAI modeliai Microsoft Foundry aplinkoje
+### „Azure OpenAI“ modeliai „Microsoft Foundry“ platformoje
 
-Pasirinkite tinkamą modelį pagal savo naudojimo atvejį:
+Pasirinkite savo naudojimo atvejui tinkamą modelį:
 
-Modelių diegimus deklaruokite Bicep šablonuose (žemiau), o ne laisvuose `services.*.config.AZURE_OPENAI_MODELS` nustatymuose. AZD tokio nustatymo neinterpretina kaip modelių išteklių sąrašo. Paslaugos `project` nurodo programos šaltinį, o ne jos `infra/` katalogą.
+Bicep deklaruokite modelių diegimus (toliau), o ne bet kokiuose `services.*.config.AZURE_OPENAI_MODELS` parametruose. AZD tokio parametro nelaiko modelio išteklių sąrašu. Paslaugos `project` nurodo programos šaltinio, o ne jos `infra/` katalogą.
 
-Pavyzdžiuose naudojama paskelbta `gpt-4.1-mini` versija **`2025-04-14`** ir embedding versija **`1`**. Patikrinkite, ar modelio versija ir diegimo SKU palaikomi jūsų tikslinei regiono/paskyros vietai prieš diegiant.
+Pavyzdžiuose naudojama `gpt-5.4-mini` versija **`2026-03-17`**, `gpt-6.1-sol` versija
+**`2026-09-29`**, ir įterpinių versija **`1`**. Peržiūros metu jie buvo nurodyti kaip
+`GenerallyAvailable` Rytų JAV 2 regione. Prieš parengimą patikrinkite tikslią kiekvieno modelio versiją
+ir diegimo SKU savo regiono/paskyroje.
 
 ### Modelio talpos planavimas
 
-| Modelio tipas | Naudojimo atvejis | Iliustracinis požymių poreikis | Sąnaudų svarstymai |
-|--------------|------------------|----------------------------|-------------------|
-| gpt-4.1-mini  | Pokalbiai, klausimai-atsakymai | 10,000-50,000 TPM | Įvertinkite darbo krūvio sąnaudų ir kokybės santykį |
-| gpt-4.1       | Sudėtingos užduotys | 20,000-100,000 TPM | Įvertinkite kokybės augimą lyginant su požymių sąnaudomis |
-| text-embedding-3-large | Paieška, RAG | 30,000-120,000 TPM | Įvertinkite tiek įvedimo, tiek užklausų srautą |
-| Whisper      | Kalbos į tekstą | Planuokite pagal garso trukmę ir užklausų limitus | Nenaudokite TPM talpos formulės tekstiniams modeliams |
+| Modelio tipas | Naudojimo atvejis | Orientacinė žetonų paklausa | Sąnaudų aspektai |
+|------------|----------|---------------------|-------------------|
+| gpt-5.4-mini | Pokalbiai, klausimai ir atsakymai | 10 000–50 000 TPM | Įvertinkite sąnaudas ir kokybę pagal savo apkrovą |
+| gpt-6.1-sol | Sudėtingos užduotys | 20 000–100 000 TPM | Įvertinkite kokybės pagerėjimą, palyginti su žetonų sąnaudomis |
+| text-embedding-3-large | Paieška, RAG | 30 000–120 000 TPM | Atsižvelkite ir į duomenų įkėlimą, ir į užklausų srautą |
+| Whisper | Kalbos vertimas tekstu | Planuokite pagal garso trukmę ir užklausų limitus | Netaikykite tekstinio modelio TPM talpos formulės |
 
-TPM reiškia požymių per minutę. Šiems Standartiniams tekstiniams diegimams ARM `sku.capacity` yra **1,000-TPM vienetais**, ne pavieniais TPM (pavyzdžiui, talpa `10` reiškia 10,000 TPM). RPM ir TPM santykiai skiriasi priklausomai nuo modelio/diegimo tipo; patikrinkite abu limitus pagal [kvotų dokumentaciją](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Šie intervalai yra pavyzdžiai, ne dydžio rekomendacijos.
+TPM reiškia žetonus per minutę. ARM `sku.capacity` naudoja **modeliui/ir SKU būdingus vienetus**,
+o ne neapdorotą TPM. Nemanykite, kad vienas vienetas visada atitinka 1 000 TPM šiuolaikiniam samprotavimo
+modeliui. Patikrinkite ir TPM vienetui, ir RPM vienetui pagal
+[kvotų dokumentaciją](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Šie intervalai yra orientacinė paklausa, o ne talpos rekomendacijos.
 
-## AZD konfigūracija DI modeliams
+## DI modelių AZD konfigūracija
 
 ### Bicep šablono konfigūracija
 
-Kurkite modelių diegimus per Bicep šablonus:
+Kurkite modelių diegimus naudodami Bicep šablonus:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Tai yra išteklių grupės ribų **vystymo infrastruktūros pavyzdys**, ne pilnas AZD programos šablonas. Paskyroje leidžiamas viešasis tinklo prieigos būdas ir reikalaujama Entra ID/RBAC autentifikacija (`Cognitive Services OpenAI User` kvietėjams). Gamyboje reikalingas privatus taškas, DNS ir aprašytas programos ryšys 8 skyriuje. AZD taip pat reikalauja pagrindinio šablono/parametrų žemėlapio ir programos šeimininko išteklių; pilnam diegimui naudokite veikiančius pavyzdžius.
+Tai išteklių grupės aprėpties **kūrimo infrastruktūros pavyzdys**, o ne visas AZD programos šablonas. Paskyroje leidžiama viešojo tinklo prieiga, o autentifikavimui naudojamas „Entra ID“/RBAC autentifikavimas (`Cognitive Services OpenAI User` skambinantiesiems). Gamybinei aplinkai reikia privataus galinio punkto, DNS ir programos ryšio, aprašytų 8 skyriuje. AZD taip pat reikia pagrindinio šablono/parametrų susiejimo ir programos išteklių; visam diegimui naudokite veikiantį pavyzdį.
 
 ### Aplinkos kintamieji
 
-Konfigūruokite savo programos aplinką:
+Konfigūruokite programos aplinką:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Tai su programa susieti pavadinimai; susiekite juos su savo šeimininko konfigūracija. Apačioje naudojamas Azure OpenAI v1 galinis taškas sveikatos patikrinimui nereikalauja senosios `api-version` užklausos parametro; senesni `AzureOpenAI` klientai jo reikalauja, tad vadovaukitės API generavimo būdu pagal savo programą.
+Tai programos apibrėžti pavadinimai; susiekite juos su pagrindinio kompiuterio konfigūracija. Toliau sveikatos patikroje naudojamam „Azure OpenAI“ v1 galiniam punktui nereikia datos `api-version` užklausos parametro; senesniems `AzureOpenAI` klientams jo reikia, todėl vadovaukitės programos naudojama API karta.
 
 ## Diegimo šablonai
 
-### Šablonas 1: Vieno regiono diegimas
+### 1 šablonas: diegimas viename regione
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Geriausiai tinka:
-- Vystymui ir testavimui
+Tinka:
+- Kūrimui ir testavimui
 - Vienos rinkos programoms
-- Sąnaudų optimizavimui
+- Sąnaudoms optimizuoti
 
-### Šablonas 2: Daugregionis diegimas
+### 2 šablonas: diegimas keliuose regionuose
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Praleistos paskyros savybės/SKU turi būti nurodytos; šis fragmentas nepasiekiamas tiesiogiai. Diegkite modelius kiekvienoje paskyroje ir atskirai įgyvendinkite maršrutizavimą/atsarginį perkėlimą bei duomenų lokalizacijos kontrolę.
+Praleistos paskyros ypatybės/SKU turi būti nurodytas; toks fragmentas, koks parašytas, nėra tinkamas diegti. Diekite modelius kiekvienoje paskyroje, o maršrutizavimą/perjungimą į kitą regioną ir duomenų buvimo vietos valdiklius įgyvendinkite atskirai.
 
-Geriausiai tinka:
+Tinka:
 - Pasaulinėms programoms
-- Aukštą pasiekiamumo lygį reikalaujantiems sprendimams
+- Didelio pasiekiamumo reikalavimams
 - Apkrovos paskirstymui
 
-### Šablonas 3: Hibridinis diegimas
+### 3 šablonas: hibridinis diegimas
 
-Kombinuokite Microsoft Foundry modelius su kitomis DI paslaugomis:
+Derinkite „Microsoft Foundry“ modelius su kitomis DI paslaugomis:
 
-Toliau pateikti fragmentai numato, kad pavadinimai ir `location` yra pateikti didesnio šablono.
+Toliau pateiktuose fragmentuose daroma prielaida, kad pavadinimai ir `location` pateikiami juos apimančiame šablone.
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### Versijų valdymas
 
-Sekite modelių versijas savo programos konfigūracijoje arba infrastruktūroje kaip kodas. Šis JSON yra **su programa susieta pavyzdinė struktūra**, ne įmontuota AZD modelio schema; turi būti sukurta rezervinė sistema ir aiškiai išdiegta:
+Sekite modelių versijas programos konfigūracijoje arba IaC. Šis JSON yra **programos apibrėžtas pavyzdys**, o ne įtaisytosios AZD modelių schemos pavyzdys; atsarginį variantą reikia aiškiai įgyvendinti ir įdiegti:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Sekite modelių versijas savo programos konfigūracijoje arba infrastruktūroje 
 }
 ```
 
-### Modelių atnaujinimai
+### Modelių naujinimai
 
-Naudokite AZD kablį skaitymui skirtam prieinamumo patikrinimui, tada atnaujinkite infrastruktūrą kaip kodą ir įdiekite:
+Naudokite AZD kablį tik skaitomam prieinamumo patikrinimui, tada atnaujinkite IaC ir parenkite infrastruktūrą:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Vykdykite `azd up` **už** kablio ribų, kad pritaikytumėte pakeitimus modelio infrastruktūroje ir įdiegtumėte kodą. Niekada nekvieskite `azd deploy` iš `predeploy` kablio: tai rekursyviai suaktyvins tą patį kablį. `azd deploy --timeout 1800` pratęsia programos diegimo laiko limitą; jis neatnaujina Bicep išteklių.
+Paleiskite `azd up` **už** kabliuko ribų, kad pritaikytumėte pakeistą modelio infrastruktūrą ir įdiegtumėte kodą. Niekada nekvieskite `azd deploy` iš `predeploy` kabliuko: taip rekursyviai paleidžiamas tas pats kabliukas. `azd deploy --timeout 1800` pailgina programos diegimo skirtąjį laiką; jis neatnaujina Bicep išteklių.
 
 ### A/B testavimas
 
-Toliau pateiktas išteklius pasirenka diegimo pavadinimą ir talpą; jis sukuria **vieną** diegimą, ne A/B testą. Tikram eksperimentui sukurkite dvi atskiras diegimo karteles, nukreipkite kontroliuojamą užklausų dalį kiekvienai ir palyginkite kokybę, delsą bei sąnaudas. Jis remiasi `openAi` iš paskyros pavyzdžio:
+Toliau pateiktas orientacinis išteklius parenka diegimo pavadinimą ir talpą; jis sukuria **vieną** diegimą, o ne A/B testą. Tikram eksperimentui parenkite du atskirus diegimo išteklius, nukreipkite į kiekvieną jų kontroliuojamą užklausų dalį ir palyginkite kokybę, delsą bei sąnaudas. Daroma prielaida, kad `openAi` naudojama iš paskyros pavyzdžio:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Gamybiniai svarstymai
+## Gamybinės aplinkos aspektai
 
 ### Talpos planavimas
 
-Apskaičiuokite reikiamą talpą pagal naudojimo modelius:
+Apskaičiuokite reikiamą talpą pagal naudojimo šablonus:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Tikėtina išvestis: `Required capacity: 9100 TPM`. Turint 1,000-TPM talpos vienetus, apvalinkite į viršų bent iki `10`, po to patikrinkite modelio specifinius RPM ir paslaugų ribojimo skaičiavimus (įskaitant prašomą išvesties biudžetą). Šis požymių paklausos vertinimas nėra garantija prieš ribojimą.
+Numatomas rezultatas: `Required capacity: 9100 TPM`. Padalykite iš pasirinkto modelio/SKU
+dokumentuoto TPM vienetui rodiklio, suapvalinkite į didesnę pusę ir patikrinkite RPM bei paslaugos užklausų dažnio ribų įvertinimą,
+įskaitant prašomą išvesties biudžetą. Šis įvertis negarantuoja, kad užklausų ribojimas nebus taikomas.
 
-### Automatinio skalavimo konfigūravimas
+### Automatinio mastelio keitimo konfigūracija
 
-Konfigūruokite automatinį skalavimą Container Apps:
+Konfigūruokite „Container Apps“ automatinį mastelio keitimą:
 
-**Dalinis išteklius:** sujunkite `template.scale` nustatymus su pilnu Container App, apimančiu vietą, valdomą aplinką, konteinerio atvaizdą, išteklius ir įėjimą. Kartų skaičiaus didinimas nepadidina modelio kvotos.
+**Ne visas ištekliaus:** sujunkite šiuos `template.scale` parametrus su visa „Container App“ konfigūracija, nurodydami vietą, valdomą aplinką, konteinerio atvaizdą, išteklius ir gaunamą srautą. Replikų mastelio keitimas nedidina modelio kvotos.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Sąnaudų optimizavimas
 
-Įgyvendinkite sąnaudų kontrolę:
+Įgyvendinkite sąnaudų valdiklius:
 
-**Iliustracinis biudžeto išteklius:** apibrėžkite `budgetStartDate` kaip einamojo mėnesio pirmą dieną UTC laiku (pvz., `2026-11-01T00:00:00Z` šiai apžvalgai), ir pakeiskite kontaktinį adresą. Pradžia turi atitikti dabartinius paslaugos datos reikalavimus. Biudžetai signalizuoja apie atidėtas sąskaitų duomenų vėlavimus; jie nesustabdo išlaidų.
+**Orientacinio biudžeto išteklius:** apibrėžkite `budgetStartDate` kaip pirmąją einamojo mėnesio dieną pagal UTC (pavyzdžiui `2026-11-01T00:00:00Z` šiai peržiūrai), ir pakeiskite kontaktinį adresą. Pradžios data turi atitikti dabartinius paslaugos apribojimus. Biudžetų įspėjimai teikiami pagal vėluojančius atsiskaitymo duomenis; jie nesustabdo išlaidų.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Stebėsena ir stebimumas
+## Stebėsena ir observabilumas
 
-### Application Insights integracija
+### „Application Insights“ integravimas
 
-Konfigūruokite DI darbo krūvio stebėjimą:
+Konfigūruokite DI apkrovų stebėseną:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Išteklių fragmentas numato `applicationInsightsName`, `location` ir esamą `logAnalyticsWorkspace`. Jis įdiegtas stebėsenai, bet neprogramuoja programos ar sukuria pasirinktinius metrikas.
+Ištekliaus fragmente daroma prielaida, kad yra `applicationInsightsName`, `location`, ir egzistuojantis `logAnalyticsWorkspace`. Jis parengia stebėseną, bet neinstrumentuoja programos ir nesukuria tinkintų metrikų.
 
-### Pasirinktinės metrikos
+### Tinkintos metrikos
 
-Sekite DI specifines metrikas:
+Sekite DI būdingas metrikas:
 
-Naudokite palaikomą [Azure Monitor OpenTelemetry distribuciją](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ne senąjį `applicationinsights` Python SDK. Įdiekite `azure-monitor-opentelemetry`, sukonfigūruokite `APPLICATIONINSIGHTS_CONNECTION_STRING` ir inicializuokite vieną kartą paleidime:
+Naudokite palaikomą [„Azure Monitor OpenTelemetry“ platinamą paketą](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), o ne pasenusį `applicationinsights` Python SDK. Įdiekite `azure-monitor-opentelemetry`, sukonfigūruokite `APPLICATIONINSIGHTS_CONNECTION_STRING`ir inicijuokite vieną kartą paleidimo metu:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Tai iliustruoja atributų perdavimą, ne realią modelio kvietimų instrumentaciją. Apvyniokite tikrą užklausą laike, kad pamatuotumėte trukmę; patikrinkite `dependencies`/`traces` Application Insights. Nesiųskite raginimų, atsakymų, raktų ar žalių išimčių pranešimų su jautriais duomenimis.
+Tai parodo atributų siuntimą, o ne tikrą modelio iškvietimų instrumentavimą. Apgaubkite tikrąją užklausą seansu, kad išmatuotumėte jos trukmę; „Application Insights“ peržiūrėkite `dependencies`/`traces` . Nesiųskite raginimų, atsakymų, raktų ar neapdorotų išimčių pranešimų, kuriuose gali būti neskelbtinų duomenų.
 
 ### Sveikatos patikros
 
-Įgyvendinkite DI paslaugų sveikatos stebėseną:
+Įgyvendinkite DI paslaugos sveikatos stebėseną:
 
-Įdiekite `fastapi`, `uvicorn`, `httpx` ir `azure-identity`. Nustatykite aukščiau galinio taško/diegimo kintamuosius ir suteikite kvietėjui `Cognitive Services OpenAI User` teises. Ši **parengties patikra** naudoja Azure OpenAI v1 duomenų sritį su Entra ID; ji sukuria apmokestinamą modelio kvietimą. Vykdykite su `uvicorn health:app` įrašę kaip `health.py`. Naudokite atskirą lengvą gyvybingumo patikrą, ribokite spartą/saugokite parengties rezultatus ir neviešinkite šio maršruto be prieigos kontrolės.
+Įdiekite `fastapi`, `uvicorn`, `httpx`, ir `azure-identity`. Nustatykite galinio punkto/kintamuosius iš anksčiau pateikto diegimo ir suteikite skambinančiajam `Cognitive Services OpenAI User`. Ši **pasirengimo patikra** naudoja „Azure OpenAI“ v1 duomenų plokštumą su „Entra ID“; ji atlieka apmokestinamą modelio iškvietimą. Paleiskite naudodami `uvicorn health:app` išsaugoję kaip `health.py`. Naudokite atskirą lengvą veikimo patikrą, ribokite dažnį/talpinkite pasirengimo patikros rezultatus ir viešai neatskleiskite šio maršruto be prieigos valdiklių.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Tikėtina: `GET /health/ai-models` grąžina `200 {"status":"healthy"}`, kai sukonfigūruotas pokalbių diegimas yra naudojamas, arba `503` neatskleisdamas vidinių detalių. Diegimų sąrašas yra valdymo srities operacija ir nėra tinkama duomenų srities sveikatos patikra.
+Tikėtinas rezultatas: `GET /health/ai-models` grąžina `200 {"status":"healthy"}` kai sukonfigūruotas pokalbių diegimas yra tinkamas naudoti, arba `503` neatskleidžiant išsamios informacijos apie aukštesnio lygio paslaugą. Diegimų sąrašas yra valdymo plokštumos operacija, todėl netinka kaip duomenų plokštumos sveikatos patikra.
 
-## Tolimesni žingsniai
+## Tolesni veiksmai
 
-1. **Peržiūrėkite [Microsoft Foundry integracijos vadovą](microsoft-foundry-integration.md)** paslaugų integracijos šablonams
-2. **Baikite [DI dirbtuvių laboratoriją](ai-workshop-lab.md)** praktinei patirčiai
-3. **Įgyvendinkite [gamybinius DI sprendimus](../chapter-08-production/production-ai-practices.md)** įmonių diegimams
-4. **Tyrinėkite [DI trikčių šalinimo vadovą](../chapter-07-troubleshooting/ai-troubleshooting.md)** dažnoms problemoms
+1. **Peržiūrėkite [„Microsoft Foundry“ integravimo vadovą](microsoft-foundry-integration.md)** ir sužinokite apie paslaugų integravimo šablonus
+2. **Užbaikite [DI praktinį seminarą](ai-workshop-lab.md)** ir įgykite praktinės patirties
+3. **Įgyvendinkite [gamybinės DI aplinkos praktikas](../chapter-08-production/production-ai-practices.md)** įmonių diegimams
+4. **Peržiūrėkite [DI trikčių šalinimo vadovą](../chapter-07-troubleshooting/ai-troubleshooting.md)** ir susipažinkite su dažnomis problemomis
 
 ## Ištekliai
 
-- [Microsoft Foundry modelių prieinamumas](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI dokumentacija](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps skalavimas](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [„Microsoft Foundry“ modelių prieinamumas](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [„Azure Developer CLI“ dokumentacija](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [„Container Apps“ mastelio keitimas](https://learn.microsoft.com/azure/container-apps/scale-app)
 - [DI modelių sąnaudų optimizavimas](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
 **Skyriaus navigacija:**
-- **📚 Kurso pradžia**: [AZD Pradedantiesiems](../../README.md)
-- **📖 Dabartinis skyrius**: 2 skyrius – DI pirma vystymas
-- **⬅️ Ankstesnis**: [DI Agentai](agents.md)
-- **➡️ Kitas**: [DI dirbtuvės laboratorija](ai-workshop-lab.md)
-- **🚀 Kitas skyrius**: [3 skyrius: Konfigūracija](../chapter-03-configuration/configuration.md)
+- **📚 Kurso pradžia**: [AZD pradedantiesiems](../../README.md)
+- **📖 Dabartinis skyrius**: 2 skyrius – DI pirmiausia grindžiamas kūrimas
+- **⬅️ Ankstesnis**: [DI agentai](agents.md)
+- **➡️ Kitas**: [DI praktinis seminaras](ai-workshop-lab.md)
+- **🚀 Kitas skyrius**: [3 skyrius: konfigūracija](../chapter-03-configuration/configuration.md)
 
 ---
 

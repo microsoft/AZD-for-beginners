@@ -1,40 +1,42 @@
-# 1 skyrius: Pagrindai ir Greitas Pradžia
+# 1 skyrius: pagrindai ir greita pradžia
 
-**📚 Kursas**: [AZD Pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 75–120 minučių, įskaitant pirmąjį diegimą; papildomos užduotys gali užtrukti ilgiau | **⭐ Sudėtingumas**: Pradedančiųjų
+**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱Trukmė**: 75–120 minučių, įskaitant pirmąjį diegimą; papildomos užduotys užtrunka ilgiau | **⭐ Sudėtingumas**: Pradedantiesiems
 
 ---
 
 ## Apžvalga
 
-Šiame skyriuje bus pristatyti Azure Developer CLI (azd) pagrindai. Išmoksite pagrindines sąvokas, įdiegsite įrankius ir diegsite pirmąją programą Azure platformoje.
+Šiame skyriuje pristatomi Azure Developer CLI (azd) pagrindai. Sužinosite pagrindines sąvokas, įsidiegsite įrankius ir į Azure įdiegsite pirmąją programą.
 
-> Komandų ir konfigūracijos peržiūros tikslas: `azd 1.37.2` (2026 m. lapkritis). Gyvas Azure teikimas peržiūros metu nebuvo vykdomas.
+> **Peržiūros apimtis:** Šio skyriaus komandos buvo peržiūrėtos pagal `azd 1.37.2` lapkritį.
+> Atskiras [gruodžio pavyzdžio patvirtinimas](../../examples/VALIDATION.md) naudoja
+> `azd 1.40.2` ir apima pasirinktas tiesiogines Azure patikras, bet ne kiekvieną pamokos fragmentą.
 
 ## Mokymosi tikslai
 
-Baigę šį skyrių, jūs:
-- Suprasite, kas yra Azure Developer CLI ir kuo jis skiriasi nuo Azure CLI
-- Įdiegs ir sukonfigūruos AZD jūsų platformoje
-- Išleisite pirmąją programą į Azure su `azd up`
-- Pašalinsite resursus su `azd down`
+Baigę šį skyrių, gebėsite:
+- Suprasti, kas yra Azure Developer CLI ir kuo jis skiriasi nuo Azure CLI
+- Įdiegti ir sukonfigūruoti AZD savo platformoje
+- Įdiegti pirmąją programą į Azure naudojant `azd up`
+- Išvalyti išteklius naudojant `azd down`
 
 ---
 
 ## 📚 Pamokos
 
-| # | Pamoka | Aprašymas | Trukmė |
+| # | Pamoka | Aprašymas | Laikas |
 |---|--------|-------------|------|
-| 1 | [AZD Pagrindai](azd-basics.md) | Pagrindinės sąvokos, terminologija ir projekto struktūra | 15 min |
-| 2 | [Įdiegimas ir Paruošimas](installation.md) | Platformos specifinės įdiegimo instrukcijos | 10 min |
-| 3 | [Jūsų Pirmasis Projektas](first-project.md) | Praktinė užduotis: išleiskite interneto programą į Azure | 20 min |
-| 4 | [Pridėkite Savo Programą](bring-your-own-app.md) | Pridėkite azd prie jau turimo projekto | 15 min |
-| 5 | [Kūrimo Konteineriai ir Codespaces](dev-containers.md) | Atkuriamos azd aplinkos su kūrimo konteineriais | 15 min |
+| 1 | [AZD pagrindai](azd-basics.md) | Pagrindinės sąvokos, terminija ir projekto struktūra | 15 min. |
+| 2 | [Diegimas ir sąranka](installation.md) | Platformai skirti diegimo vadovai | 10 min. |
+| 3 | [Pirmasis projektas](first-project.md) | Praktinė užduotis: įdiekite žiniatinklio programą į Azure | 20 min. |
+| 4 | [Naudokite savo programą](bring-your-own-app.md) | Pridėkite azd prie jau turimo projekto | 15 min. |
+| 5 | [Dev konteineriai ir Codespaces](dev-containers.md) | Atkuriamos azd aplinkos naudojant dev konteinerius | 15 min. |
 
 ---
 
-## ✅ Pradėkite čia: Patikrinkite savo aplinką
+## ✅ Pradėkite čia: patikrinkite sąranką
 
-Prieš pradėdami, įsitikinkite, kad jūsų vietinis kompiuteris yra paruoštas 1 skyriui:
+Prieš pradėdami įsitikinkite, kad jūsų vietinis kompiuteris paruoštas 1 skyriaus šablonui:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Prieš pradėdami, įsitikinkite, kad jūsų vietinis kompiuteris yra paruoštas
 bash ./validate-setup.sh
 ```
 
-Jei scenarijus nurodo trūkstamus įrankius, pirmiausia juos įdiekite, tada tęskite skyrių.
+Jei scenarijus praneša apie trūkstamus įrankius, pirmiausia juos įdiekite ir tik tada tęskite skyrių.
 
 ---
 
-## 🚀 Greitas Pradžia
+## 🚀 Greita pradžia
+
+Vykdykite šias Bash komandas iš saugyklos šakninio katalogo, kai Docker veikia. Naudokite
+prižiūrimą vietinį Flask pavyzdį; senesni todo šablonai yra archyvuoti.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Numatomas sveikatos patikros atsakymas: HTTP 200 su `"status": "healthy"`. CRUD patikroms atlikti vadovaukitės
+[pavyzdžio vadovu](../../../../examples/container-app/simple-flask-api) .
+Patikrinkite, ar Azure ištekliai pašalinti; pagal numatytuosius nustatymus nenaudokite force ar purge.
 
 ---
 
 ## ✅ Sėkmės kriterijai
 
-Baigę šį skyrių, turėsite gebėti:
+Baigę šį skyrių, turėtumėte gebėti:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | Kryptis | Skyrius |
 |-----------|---------|
-| **Kitas** | [2 skyrius: AI pirmoji plėtra](../chapter-02-ai-development/README.md) |
-| **Praleisti iki** | [3 skyrius: Konfigūracija](../chapter-03-configuration/README.md) |
+| **Kitas** | [2 skyrius: kūrimas, pirmiausia pasitelkiant DI](../chapter-02-ai-development/README.md) |
+| **Pereiti į** | [3 skyrius: konfigūracija](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 Susiję ištekliai
 
-- [Komandų kortelė](../../resources/cheat-sheet.md)
+- [Komandų atmintinė](../../resources/cheat-sheet.md)
 - [DUK](../../resources/faq.md)
-- [Terminų žodynas](../../resources/glossary.md)
+- [Žodynėlis](../../resources/glossary.md)
 
 ---
 

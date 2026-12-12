@@ -28,12 +28,12 @@ reikalauja bendros nuolatinės atminties. API neturi autentifikacijos ar autoriz
 ## Prieš sąlygos
 
 - [Dabartinė stabili azd versija](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (peržiūros metu išleista versija: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) patikrinimui.
-- Veikiantis Docker su savo demonų; reikalinga numatytajam vietiniam vaizdo kūrimui.
-- Azure prenumerata, leidimai kurti išteklius ir Container Apps regiono kvota.
-- Bash komandoms žemiau (arba atitinkamas PowerShell).
-- Python 3.11 pasirenkamam vietiniam kūrimui.
+  (peržiūros metu patvirtinta versija, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) patikrai.
+- Docker su veikiančiu demonu; jis reikalingas numatytajam vietiniam atvaizdo kūrimui.
+- Azure prenumerata, išteklių kūrimo ir vaidmenų priskyrimo teisės bei Container Apps regioninė kvota.
+- Toliau pateiktoms komandoms – Bash (arba lygiavertė PowerShell aplinka).
+- Python 3.15 pasirinktiniam vietiniam kūrimui.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Pradinio diegimo metu naudojamas viešas hello-world vaizdas, klausantis 80 prie
 paslaugos diegimui, kas perjungia vaizdą, įeinančius srautus ir patikrinimus į 8000 prievadą.
 Šių diegimo parametrų naikinti negalima.
 
+Integruojant pagrindinės Bicep įvestys išlieka `environmentName`, `location`,
+ir pasirenkamasis `apiImage`. `main.parameters.json` susieja juos su `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, ir `SERVICE_API_IMAGE_NAME` (su atsarginiu įkrovos variantu).
+Paslaugos diegimas naudoja pagrindinius išvesties duomenis `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, ir `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Naudokite `API_NAME`, `API_ENDPOINT`, ir `AZURE_RESOURCE_GROUP` patikrai.
+Naujų naudotojo pateikiamų kredencialų ar parengimo parametrų nėra.
+
 ## Patikrinkite CRUD
 
 Vykdykite šią seką, kai aktyvi ta pati replika:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Sėkmė: POST 201, skaitymas/PUT 200, DELETE 204 be turinio, tada neegzistuojantis elementas 404.
-Netinkamai suformuotas/non-objektinis JSON arba tuščias pavadinimas grąžina 400.
-Jei elementas dingsta tarp užklausų, tikrinkite dėl perkrovimo ar mastelio sumažinimo iki nulio;
-tai sąmoninga atminties ribojimas, o ne nuolatinis saugojimas.
+Sėkmė: POST 201, skaitymai/PUT 200, DELETE 204 be turinio, tada nerastas elementas 404.
+Netaisyklingas/ne objektinis JSON, tuščias/ne tekstinis pavadinimas arba ne tekstinis aprašas
+grąžina 400. Netinkamos užklausos nesukuria elementų ir jų nekeičia.
+Jei elementas dingsta tarp užklausų, patikrinkite, ar neįvyko paleidimas iš naujo arba mastelio sumažinimas iki nulio;
+tai tyčinis apribojimas dėl saugojimo atmintyje, o ne nuolatinis saugojimas.
 
 | Galinis taškas | Metodai |
 |---|---|
@@ -115,6 +124,12 @@ naudokite Container Apps/Log Analytics stdout žurnalams.
 Redaguokite `infra/app/api.bicep` dėl CPU/atminties, replikų ribų ar mastelio taisyklių, tada
 paleiskite `azd up`. Numatytoji reikšmė yra 0.5 vCPU, 1 GiB, minimum 0 / maksimum 1 replika ir
 HTTP slenkstis 50 vienalaikių užklausų. Mastelio sumazinimas iki nulio gali pridėti šalto paleidimo delsą.
+
+Registro administratoriaus slaptažodžiai išjungti. Programa privačius atvaizdus atsisiunčia naudodama savo
+valdomą tapatybę ir registrui priskirtą `AcrPull` priskyrimą. Išlaikykite tapatybę
+ir vaidmens priskyrimą programos modulyje, kai pritaikote šį pavyzdį.
+Aplinkų pavadinimai negali būti ilgesni nei 25 simboliai, kad sugeneruotas programos pavadinimas tilptų
+į Container Apps 32 simbolių apribojimą.
 
 Bet kokios `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` ar
 `SCALE_TO_ZERO_TIMEOUT` reikšmės **nėra susietos su šia šablonu ar programa**.
@@ -144,6 +159,7 @@ Iš šio pavyzdžio katalogo:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Arba sukurkite ir paleiskite tikrąjį vaizdą:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Tikėtinas šaltinio testų rezultatas: penki testai sėkmingai įvykdyti. Jie apima CRUD, netaisyklingą JSON,
+negaliojančią įvestį be pakeitimų, sveikatos patikrą ir trūkstamus maršrutus. Atvaizdas veikia kaip
+ne root naudotojas su vienu Gunicorn darbuotoju; nedidinkite darbuotojų skaičiaus, kol nepakeisite
+proceso vietinio žodyno. Žr. [versijų ir HTTP testų vadovą](../README.md#versions-and-local-regression-checks)
+apie fiksuotas versijas, oficialius šaltinius, veidrodinių saugyklų konfigūraciją ir tikro konteinerio testus.
 
 Po pirmo diegimo tik kodo pakeitimams paleiskite `azd deploy api`.
 Bicep pakeitimams, paleiskite `azd up`, kad perkurtumėte ir įdiegtumėte.

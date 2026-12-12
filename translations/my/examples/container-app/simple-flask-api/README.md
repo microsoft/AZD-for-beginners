@@ -28,12 +28,12 @@ replicas များဖြင့် ကြီးပြင်းရန် shared
 ## ကြိုတင်လိုအပ်ချက်များ
 
 - [လက်ရှိတည်ငြိမ်သော azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (သုံးသပ်ချိန်တွင် ထုတ်ဝေထားသောဗားရှင်း: 1.37.2)။
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) ကို စစ်ဆေးရန်။
-- Docker နဲ့ daemon လည်ပတ်နေမှု; ဒါဟာ ပျမ်းမျှ ဒေသခံ image တည်ဆောက်မှုအတွက် လိုအပ်ပါတယ်။
-- Azure subscription, resource-creation ခွင့်ပြုချက်များ၊ နှင့် Container Apps ဒေသဆိုင်ရာ အနုတ်ထိန်းချုပ်မှု။
-- အောက်ပါ command များအတွက် Bash (သို့) PowerShell တူညီသောအသုံးပြုမှု။
-- ရွေးချယ်စရာ local development အတွက် Python 3.11။
+  (ပြန်လည်သုံးသပ်ချိန် 2026-12-10 တွင် အတည်ပြုထားသော ထုတ်ဝေမှု: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) အတည်ပြုရန်။
+- Docker နှင့် ၎င်း၏ daemon ကို လုပ်ဆောင်ထားရမည်။ မူလသတ်မှတ်ထားသော local image တည်ဆောက်မှုအတွက် ၎င်းကို လိုအပ်သည်။
+- Azure subscription၊ resource ဖန်တီးခွင့်နှင့် role သတ်မှတ်ပေးခွင့်များ၊ Container Apps ၏ ဒေသဆိုင်ရာ quota။
+- အောက်ပါ command များအတွက် Bash (သို့မဟုတ် အလားတူ PowerShell).
+- ရွေးချယ်နိုင်သော local development အတွက် Python 3.15။
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Provisioning နှင့် image တည်ဆောက်ခြင်းသည
 service deployment အတွက် ရွေးချယ်ပြီး image, ingress, နှင့် probes ကို port 8000 သို့ ပြောင်းသည်။
 ထို deployment parameters များကို ဖျက်မထားပေးရ။
 
+ပေါင်းစည်းအသုံးပြုရာတွင် ဆက်လက်အသုံးပြုမည့် အဓိက Bicep input များမှာ `environmentName`, `location`,
+နှင့် ရွေးချယ်နိုင်သော `apiImage`. `main.parameters.json` ၎င်းတို့ကို ချိတ်ဆက်ပေးသည် `AZURE_ENV_NAME`,
+`AZURE_LOCATION`၊ နှင့် `SERVICE_API_IMAGE_NAME` (bootstrap fallback ဖြင့်).
+Service deployment တွင် အဓိက output များကို အသုံးပြုသည် `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`၊ နှင့် `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+အသုံးပြုပါ `API_NAME`, `API_ENDPOINT`၊ နှင့် `AZURE_RESOURCE_GROUP` အတည်ပြုရန်အတွက်။
+အသုံးပြုသူက ပေးသွင်းရမည့် အထောက်အထားအချက်အလက်များ သို့မဟုတ် provision ပြုလုပ်ရန် ပါရာမီတာအသစ်များ မရှိပါ။
+
 ## CRUD ကို စစ်ဆေးခြင်း
 
 တူညီသော replica က အလုပ်လုပ်နေစဉ် အောက်ပါ အဆင့်များကို အဆက်မပြတ် လုပ်ဆောင်ပါ။
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-အောင်မြင်မှု: POST 201, reads/PUT 200, DELETE 204 မှာ body မရှိဘဲ၊ ထို့နောက် ပျောက်ဆုံး item 404။
-မမှန်ကန်သော/non-object JSON သို့မဟုတ် name ထည့်မထားခြင်းသည် 400 ပြန်ပေးသည်။
-အကြောင်းတစ်ခုခုကြောင့် item တစ်ခု တောင်းဆိုမှုတွေအကြားပျောက်ဆုံးပါက၊ restart သို့မဟုတ် scale-to-zero ကို စစ်ဆေးပါ။
-၎င်းမှာ အကုန်အကျဆုံး မှတ်ဉာဏ်ကန့်သတ်ချက်ဖြစ်ပြီး၊ persist မရှိပါ။
+အောင်မြင်မှု: POST 201၊ ဖတ်ရှုမှုများ/PUT 200၊ body မပါသော DELETE 204၊ ထို့နောက် မရှိတော့သော item အတွက် 404။
+ပုံစံမမှန်သော/object မဟုတ်သော JSON၊ ဗလာဖြစ်သော/string မဟုတ်သော name၊ သို့မဟုတ် string မဟုတ်သော description
+400 ကို ပြန်ပေးသည်။ မမှန်ကန်သော တောင်းဆိုမှုများသည် item များကို ဖန်တီးခြင်း သို့မဟုတ် ပြင်ဆင်ခြင်း မလုပ်ပါ။
+တောင်းဆိုမှုများကြားတွင် item တစ်ခု ပျောက်သွားပါက restart သို့မဟုတ် scale-to-zero ဖြစ်မဖြစ် စစ်ဆေးပါ။
+ဤသည် persistence မဟုတ်ဘဲ ရည်ရွယ်ချက်ရှိရှိ သတ်မှတ်ထားသော in-memory ကန့်သတ်ချက်ဖြစ်သည်။
 
 | Endpoint | Methods |
 |---|---|
@@ -115,6 +124,12 @@ stdout logs များအတွက် Container Apps/Log Analytics ကို �
 CPU/memory, replica ကန့်သတ်ချက်များ သို့မဟုတ် scale နည်းလမ်းများကို ပြင်ဆင်ရန် `infra/app/api.bicep` ကို ပြင်ဆင်ပြီး
 `azd up` ကို စတင်ပါ။ ပုံမှန်တန်ဖိုးများမှာ 0.5 vCPU, 1 GiB, အနည်းဆုံး 0 / အများဆုံး 1 replica နှင့်
 HTTP threshold တန်ဖိုးသည် တပြိုင်တည်း အတောင်းများ 50 ဖြစ်သည်။ Scale-to-zero သည် cold-start နောက်ကျချိန်ကို ထပ်မံဖြည့်စွက်နိုင်သည်။
+
+Registry admin စကားဝှက်များကို ပိတ်ထားသည်။ အက်ပ်သည် ၎င်း၏
+ကိုယ်ပိုင် စီမံခန့်ခွဲထားသော identity နှင့် registry အတွက် သတ်မှတ်ထားသော `AcrPull` တာဝန်ပေးအပ်မှုကို အသုံးပြု၍ သီးသန့် image များကို ရယူသည်။ identity ကို
+ဤဥပမာကို ပြင်ဆင်အသုံးပြုသည့်အခါ app module နှင့်အတူ role assignment ကိုလည်း ထားရှိပါ။
+ထုတ်ပေးလိုက်သော app အမည်သည်
+Container Apps ၏ အက္ခရာ ၃၂ လုံး ကန့်သတ်ချက်နှင့် ကိုက်ညီစေရန် ပတ်ဝန်းကျင်အမည်များကို အက္ခရာ ၂၅ လုံးအထိသာ သတ်မှတ်နိုင်သည်။
 
 မသက်ဆိုင်သော `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, သို့မဟုတ်
 `SCALE_TO_ZERO_TIMEOUT` တန်ဖိုးများကို **ဤအမျိုးအစား သို့မဟုတ် အက်ပ်နှင့် မချိတ်ဆက်ပါ**။
@@ -144,6 +159,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+မျှော်မှန်းထားသော source-test ရလဒ်မှာ စမ်းသပ်မှုငါးခု အောင်မြင်ခြင်းဖြစ်သည်။ ၎င်းတို့တွင် CRUD၊ ပုံစံမမှန်သော JSON၊
+အချက်အလက်မပြောင်းလဲစေဘဲ မမှန်ကန်သော input ကို ကိုင်တွယ်ခြင်း၊ health စစ်ဆေးခြင်းနှင့် မရှိသော route များ ပါဝင်သည်။ image သည်
+root မဟုတ်သော user တစ်ဦးဖြင့် Gunicorn worker တစ်ခုသာ အသုံးပြု၍ အလုပ်လုပ်သည်။ လုပ်ငန်းစဉ်တစ်ခုအတွင်းသာ အသုံးပြုသော dictionary ကို အစားထိုးခြင်းမရှိဘဲ
+ကိုးကားကြည့်ရှုရန် [version နှင့် HTTP စမ်းသပ်မှုလမ်းညွှန်](../README.md#versions-and-local-regression-checks)
+ပုံသေသတ်မှတ်ထားသော release များ၊ တရားဝင်ရင်းမြစ်များ၊ mirror configuration နှင့် အမှန်တကယ် container များတွင် စမ်းသပ်မှုများအကြောင်း ဖော်ပြထားသည်။
 
 ယုံကြည်မှုသာ ပြောင်းလဲမှုများအတွက် ပထမ deployment ပြီးနောက် `azd deploy api` ကို လည်ပတ်ပါ။
 Bicep ပြောင်းလဲမှုများအတွက် `azd up` ကို လည်ပတ်၍ ပြန်လည် provision နှင့် deploy လုပ်ပါ။
