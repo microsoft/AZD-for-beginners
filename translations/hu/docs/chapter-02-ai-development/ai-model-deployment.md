@@ -1,51 +1,64 @@
-# AI modell telepítése Azure Developer CLI-vel
+# AI-modellek üzembe helyezése az Azure Developer CLI-vel
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlapja**: [AZD kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 2. fejezet – AI-első fejlesztés
-- **⬅️ Előző**: [AI ügynökök](agents.md)
-- **➡️ Következő**: [AI Workshop Labor](ai-workshop-lab.md)
+**Fejezetnavigáció:**
+- **📚 A kurzus kezdőlapja**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 2. fejezet – AI-központú fejlesztés
+- **⬅️ Előző**: [AI-ügynökök](agents.md)
+- **➡️ Következő**: [AI Workshop Lab](ai-workshop-lab.md)
 - **🚀 Következő fejezet**: [3. fejezet: Konfiguráció](../chapter-03-configuration/configuration.md)
 
-Ez az útmutató átfogó utasításokat nyújt AI modellek telepítéséhez AZD sablonok használatával, a modell kiválasztásától a termelői telepítési mintákig.
+Ez az útmutató átfogó utasításokat nyújt az AI-modellek AZD-sablonokkal történő üzembe helyezéséhez, a modell kiválasztásától az éles környezetben alkalmazott üzembe helyezési mintákig.
 
-> **Kiadás áttekintés (2026-11-04):** A kapcsolódó CLI változásokat átnézték `azd` `1.37.2` ellen; a modell elérhetősége, verziói és kvóta régió- és előfizetésfüggő marad. `azd deploy --timeout <seconds>` a szolgáltatás telepítési ablakát szabályozza, nem garantálja az ügynök aktiválását. Lásd a [jelenlegi kiadási megjegyzéseket és AI migrációs útmutatót](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Kiadás-ellenőrzés (2026-11-04):** A kapcsolódó CLI-módosításokat összevetettük a következőkkel: `azd` `1.37.2`; a modellek elérhetősége, verziói és kvótái régiónként és előfizetésenként eltérhetnek. `azd deploy --timeout <seconds>` határozza meg a szolgáltatás üzembe helyezési időablakát, de nem garantálja az ügynök aktiválását. Lásd a következőt: [aktuális kiadási megjegyzések és az AI-migrációs útmutató](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Modellfrissítés (2026-12-10):** Az alábbi példák a katalógusban ellenőrzött, általánosan elérhető modelleket használják,
+> nem a jelenleg `Legacy`jelölésű GPT-4.1-verziókat. Ellenőrizze az életciklust **és a** termékváltozat/kvótáját minden
+> üzembe helyezés előtt; zárja ki a régi, elavult és kivezetett verziókat. Teljes
+> jelszó nélküli projekthez és aktuális v1-es klienshez használja a
+> [helyi csevegési mintát](../../examples/azure-openai-chat/README.md).
 
 ## Tartalomjegyzék
 
-- [Modell kiválasztási stratégia](#model-selection-strategy)
-- [AZD konfiguráció AI modellekhez](#azd-configuration-for-ai-models)
-- [Telepítési minták](#deployment-patterns)
-- [Modell menedzsment](#model-management)
-- [Termelői megfontolások](#production-considerations)
-- [Megfigyelés és észlelhetőség](#monitoring-and-observability)
+- [Modellválasztási stratégia](#model-selection-strategy)
+- [AI-modellek AZD-konfigurációja](#azd-configuration-for-ai-models)
+- [Üzembe helyezési minták](#deployment-patterns)
+- [Modellkezelés](#model-management)
+- [Éles környezeti szempontok](#production-considerations)
+- [Monitorozás és megfigyelhetőség](#monitoring-and-observability)
 
-## Modell kiválasztási stratégia
+## Modellválasztási stratégia
 
-### Azure OpenAI modellek a Microsoft Foundry-ban
+### Azure OpenAI-modellek a Microsoft Foundryban
 
-Válassza ki a megfelelő modellt az esete számára:
+Válassza ki a felhasználási céljának megfelelő modellt:
 
-Modell telepítéseket a Bicep-ben deklaráljon (lent), ne tetszőleges `services.*.config.AZURE_OPENAI_MODELS` beállításban. AZD nem értelmezi ezt a beállítást modell erőforrások listájaként. Egy szolgáltatás `project`je az alkalmazás forrására mutat, nem pedig a `infra/` könyvtárára.
+A modellüzembe helyezéseket a Bicepben deklarálja (alább), ne önkényes `services.*.config.AZURE_OPENAI_MODELS` beállításokban. Az AZD nem értelmezi az ilyen beállítást modell-erőforrások listájaként. Egy szolgáltatás `project` az alkalmazás forrására mutat, nem annak `infra/` könyvtárára.
 
-A példák a kiadott `gpt-4.1-mini` verziót használják, a **`2025-04-14`** verziót és az embed verziót **`1`**. Győződjön meg arról, hogy a modell verzió és a telepítési SKU támogatott a cél régióban/fiókban, mielőtt előkészíti.
+A példák ezt használják: `gpt-5.4-mini` verzió **`2026-03-17`**, `gpt-6.1-sol` verzió
+**`2026-09-29`**, és beágyazási verzió **`1`**. Ezeket a felülvizsgálat időpontjában az USA keleti 2 régiójában
+`GenerallyAvailable` értékként tüntették fel. A kiépítés előtt ellenőrizze a pontos modellverziót
+és az üzembehelyezési termékváltozatot a régiójában és a/fiókjában.
 
-### Modell kapacitás tervezés
+### Modellkapacitás tervezése
 
-| Modell típus | Használati eset | Illusztratív token igény | Költség megfontolások |
+| Modelltípus | Felhasználási cél | Szemléltető tokenigény | Költségszempontok |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Csevegés, Kérdés-válasz | 10,000-50,000 TPM | Munkaterhelésének költség és minőség benchmarkja |
-| gpt-4.1 | Komplex feladatok | 20,000-100,000 TPM | Értékelje a minőségjavulást a token költséggel szemben |
-| text-embedding-3-large | Keresés, RAG | 30,000-120,000 TPM | Számoljon az adatbevitel és lekérdezési forgalommal is |
-| Whisper | Beszéd szöveggé alakítás | Tervezze meg hanghossz alapján és kérés korlát szerint | Ne alkalmazzon szöveg-modell TPM kapacitás képletet |
+| gpt-5.4-mini | Csevegés, kérdések és válaszok | 10 000–50 000 TPM | Mérje fel a költséget és a minőséget a saját munkaterhelésénél |
+| gpt-6.1-sol | Összetett feladatok | 20 000–100 000 TPM | Értékelje a minőségjavulást a tokenköltséghez viszonyítva |
+| text-embedding-3-large | Keresés, RAG | 30 000–120 000 TPM | Számoljon a betöltési és a lekérdezési forgalommal is |
+| Whisper | Beszéd szöveggé alakítása | A hanganyag időtartama és a kérések korlátai alapján tervezzen | Ne alkalmazzon szövegmodellekre vonatkozó TPM-kapacitásképletet |
 
-A TPM tokenek percenkénti száma. Ezekhez az Standard szöveg telepítésekhez, az ARM `sku.capacity` egységek **1,000-TPM egységek**, nem egyéni TPM (kapacitás `10` jelentése 10,000 TPM). Az RPM-TPM arányok modell- és telepítés-típus szerint változnak; ellenőrizze mindkét korlátot a [kvóta dokumentációban](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Ezek a tartományok példák, nem méretezési ajánlások.
+A TPM jelentése: token percenként. Az ARM `sku.capacity` egységeket használ **modell-/termékváltozat-specifikus**,
+mennyiségként, nem nyers TPM-ként. Ne feltételezze, hogy egy egység mindig 1000 TPM-nek felel meg egy korszerű gondolkodó
+modell esetében. Ellenőrizze a TPM/egység és az RPM/egység értékét a
+[kvótadokumentációban](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Ezek az értékek szemléltető igényt jeleznek, nem méretezési ajánlások.
 
-## AZD konfiguráció AI modellekhez
+## AI-modellek AZD-konfigurációja
 
-### Bicep sablon konfiguráció
+### Bicep-sablon konfigurálása
 
-Modell telepítéseket készítsen Bicep sablonokon keresztül:
+Hozzon létre modellüzembe helyezéseket Bicep-sablonokkal:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,7 +121,7 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Ez egy erőforráscsoport szintű **fejlesztési infrastruktúra példa**, nem egy teljes AZD alkalmazás sablon. A fiók engedélyezi a nyilvános hálózati elérést és Entra ID/RBAC hitelesítést követel meg (a hívók számára `Cognitive Services OpenAI User`). Termelői környezethez a 8. fejezetben leírt privát végpont, DNS és alkalmazás kapcsolat szükséges. AZD-nek fő sablon/paraméter leképezésre és alkalmazás-host erőforrásokra is szüksége van; teljes telepítéshez használjon működő mintát.
+Ez egy erőforráscsoport-hatókörű **fejlesztési infrastruktúra-példa**, nem teljes AZD-alkalmazássablon. A fiók engedélyezi a nyilvános hálózati hozzáférést, és Entra ID/RBAC-hitelesítést (`Cognitive Services OpenAI User` igényel a hívóktól). Éles környezetben szükség van a 8. fejezetben ismertetett privát végpontra, DNS-re és alkalmazáskapcsolatra. Az AZD-nek fő sablonra/és paraméterleképezésre, valamint az alkalmazás gazdagép-erőforrásaira is szüksége van; teljes üzembe helyezéshez használjon működő mintát.
 
 ### Környezeti változók
 
@@ -117,15 +130,15 @@ Konfigurálja az alkalmazás környezetét:
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Ezek alkalmazás által definiált nevek; kösse be őket a host konfigurációba. Az alábbi egészség-ellenőrzéshez használt Azure OpenAI v1 végpont nem igényli a régi `api-version` lekérdezési paramétert; az régi `AzureOpenAI` ügyfelek azt igen, ezért kövesse az alkalmazás által generált API-t.
+Ezek az alkalmazás által meghatározott nevek; kösse be őket a gazdagép konfigurációjába. Az alábbi állapotellenőrzésben használt Azure OpenAI v1-végponthoz nincs szükség dátummal ellátott `api-version` lekérdezési paraméterre; régebbi `AzureOpenAI` kliensek viszont használnak ilyet, ezért kövesse az alkalmazás által használt API-generációt.
 
-## Telepítési minták
+## Üzembe helyezési minták
 
-### Minta 1: Egy régiós telepítés
+### 1. minta: egyetlen régióban történő üzembe helyezés
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Legalkalmasabb:
+A következőkre ajánlott:
 - Fejlesztés és tesztelés
-- Egypiacos alkalmazások
+- Egyetlen piacra szánt alkalmazások
 - Költségoptimalizálás
 
-### Minta 2: Több régiós telepítés
+### 2. minta: több régióban történő üzembe helyezés
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Az elhagyott fiók tulajdonságokat/SKU-kat meg kell adni; ez a töredék írás szerint nem telepíthető. Modelljeit minden egyes fiókban telepítse, és a routing/átkapcsolás, valamint adat-tartózkodási szabályokat külön kezelje.
+A kihagyott fióktulajdonságok/termékváltozatot meg kell adni; a töredék ebben a formában nem helyezhető üzembe. Helyezzen üzembe modelleket mindegyik fiókban, az útválasztást pedig valósítsa meg külön/a feladatátvételi és az adattárolási helyre vonatkozó szabályozással együtt.
 
-Legalkalmasabb:
+A következőkre ajánlott:
 - Globális alkalmazások
-- Magas rendelkezésre állás igénylése
+- Magas rendelkezésre állást igénylő rendszerek
 - Terheléselosztás
 
-### Minta 3: Hibrid telepítés
+### 3. minta: hibrid üzembe helyezés
 
-Kombinálja a Microsoft Foundry modelleket más AI szolgáltatásokkal:
+Kombinálja a Microsoft Foundry modelljeit más AI-szolgáltatásokkal:
 
-A következő töredékek feltételezik, hogy a neveket és a `location` a tartalmazó sablon szolgáltatja.
+A következő töredékek feltételezik, hogy a neveket és az `location` értékeket a befoglaló sablon adja meg.
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## Modell menedzsment
+## Modellkezelés
 
-### Verziókövetés
+### Verziókezelés
 
-Kövesse nyomon a modell verziókat az alkalmazás konfigurációjában vagy IaC-ben. Ez a JSON egy **alkalmazás által definiált példa**, nem beépített AZD modell séma; egy tartalék megoldást be kell vezetni és explicit telepíteni:
+Kövesse a modellverziókat az alkalmazás konfigurációjában vagy az IaC-ben. Ez a JSON-fájl egy **alkalmazás által meghatározott példa**, nem beépített AZD-modellséma; a tartalék modellt külön kell megvalósítani és üzembe helyezni:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Kövesse nyomon a modell verziókat az alkalmazás konfigurációjában vagy IaC
 }
 ```
 
-### Modell frissítések
+### Modellfrissítések
 
-Használjon AZD hook-ot csak olvasható elérhetőségi ellenőrzésre, majd frissítse az IaC-t és telepítse azt:
+Használjon AZD-hookot az elérhetőség csak olvasási célú ellenőrzésére, majd frissítse az IaC-t és futtassa a kiépítést:
 
 ```bash
 #!/bin/bash
@@ -231,39 +244,39 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Futtassa `azd up` **a hook kívül** a módosított modell infrastruktúra alkalmazásához és kód telepítéséhez. Soha ne hívja a `azd deploy`-t egy `predeploy` hook-ból: az rekurzívan ugyanazt a hook-ot indítja el. `azd deploy --timeout 1800` meghosszabbítja az alkalmazás telepítési időkorlátját; nem frissíti a Bicep erőforrásokat.
+Futtassa a `azd up` **hookon kívül** a módosított modellinfrastruktúra alkalmazásához és a kód üzembe helyezéséhez. Soha ne hívja meg a `azd deploy` parancsot egy `predeploy` hookból: az ugyanazt a hookot rekurzívan indítja el. `azd deploy --timeout 1800` meghosszabbítja az alkalmazás üzembe helyezésének időkorlátját; a Bicep-erőforrásokat nem frissíti.
 
-### A/B tesztelés
+### A/B-tesztelés
 
-Az alábbi illusztratív erőforrás kiválaszt egy telepítési nevet és kapacitást; **egy** telepítést hoz létre, nem A/B tesztet. Valódi kísérlethez készítsen két külön telepítési erőforrást, irányítson kontrollált arányban kéréseket mindkettőhöz, és hasonlítsa össze minőséget, késleltetést és költséget. Feltételezi a `openAi`-t a fiók példából:
+Az alábbi szemléltető erőforrás üzembehelyezési nevet és kapacitást választ ki; egyetlen **üzembe helyezést** hoz létre, nem A/B-tesztet. Valódi kísérlethez helyezzen üzembe két különálló üzembehelyezési erőforrást, irányítsa a kérések szabályozott hányadát mindegyikhez, majd hasonlítsa össze a minőséget, a késleltetést és a költséget. A példa a következő értéket feltételezi: `openAi` a fiókpéldából:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Termelői megfontolások
+## Éles környezeti szempontok
 
-### Kapacitás tervezés
+### Kapacitástervezés
 
 Számítsa ki a szükséges kapacitást a használati minták alapján:
 
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Várt kimenet: `Required capacity: 9100 TPM`. 1,000-TPM kapacitási egységgel kerekítsen fel legalább `10` értékre, majd ellenőrizze a modell specifikus RPM és szolgáltatás sebességkorlát becslést (beleértve a kért kimeneti költségkeretet). Ez a token kereslet becslés nem garancia a korlátozás ellen.
+Várható kimenet: `Required capacity: 9100 TPM`. Ossza el a kiválasztott modell/termékváltozatának
+dokumentált TPM/egység értékével, kerekítse felfelé, majd ellenőrizze az RPM-et és a szolgáltatás sebességkorlátjának becslését,
+beleértve a kért kimenet keretét is. Ez a becslés nem garantálja a korlátozás elkerülését.
 
-### Automatikus skálázás konfiguráció
+### Automatikus skálázás konfigurálása
 
-Konfigurálja az automatikus skálázást Container App-ekhez:
+Konfigurálja a Container Apps automatikus skálázását:
 
-**Részleges erőforrás:** Olvassza össze a `template.scale` beállításokat egy teljes Container App-el lokációval, kezelt környezettel, konténer képpel, erőforrásokkal és bejövő forgalommal. A replikák skálázása nem növeli a modell kvótát.
+**Részleges erőforrás-definíció:** egyesítse a `template.scale` beállításokat egy teljes Container App-erőforrással, amely tartalmazza a helyet, a felügyelt környezetet, a tárolólemezképet, az erőforrásokat és a bejövő forgalom konfigurációját. A replikák skálázása nem növeli a modellkvótát.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Költségoptimalizálás
 
-Valósítson meg költségkontrollokat:
+Valósítson meg költségszabályozást:
 
-**Illusztratív költségvetés erőforrás:** Állítsa be a `budgetStartDate` értéket az aktuális hónap első napjára UTC-ban (például `2026-11-01T00:00:00Z` ezen áttekintéshez) és cserélje ki a kapcsolattartó címet. A kezdési időnek meg kell felelnie a szolgáltatás jelenlegi dátum korlátainak. A költségvetések értesítenek a késleltetett számlázási adatokról, de nem állítják meg a kiadásokat.
+**Szemléltető költségvetési erőforrás:** a következő értékét `budgetStartDate` az aktuális hónap első napjaként adja meg UTC szerint (például `2026-11-01T00:00:00Z` ehhez a felülvizsgálathoz), és cserélje le a kapcsolattartó címét. A kezdődátumnak meg kell felelnie a szolgáltatás aktuális dátumkorlátozásainak. A költségvetések a késleltetett számlázási adatok alapján küldenek riasztásokat; a költést nem állítják le.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Megfigyelés és észlelhetőség
+## Monitorozás és megfigyelhetőség
 
-### Application Insights integráció
+### Application Insights-integráció
 
-Konfigurálja az AI munkaterhelések megfigyelését:
+Konfigurálja az AI-munkaterhelések monitorozását:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Az erőforrás töredék feltételezi a `applicationInsightsName`, `location` és egy létező `logAnalyticsWorkspace` használatát. Létrehozza a megfigyelést, de nem szereli fel az alkalmazást vagy hoz létre egyedi mérőszámokat.
+Az erőforrástöredék feltételezi a következőt: `applicationInsightsName`, `location`, valamint egy meglévő `logAnalyticsWorkspace`. Monitorozást biztosít, de nem látja el műszerezéssel az alkalmazást, és nem hoz létre egyéni metrikákat.
 
-### Egyedi mérőszámok
+### Egyéni metrikák
 
-Kövesse az AI-specifikus mérőszámokat:
+Kövesse nyomon az AI-specifikus metrikákat:
 
-Használja a támogatott [Azure Monitor OpenTelemetry disztribúciót](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ne a régi `applicationinsights` Python SDK-t. Telepítse `azure-monitor-opentelemetry`, konfigurálja `APPLICATIONINSIGHTS_CONNECTION_STRING`, és inicializálja egyszer az indításkor:
+Használja a támogatott [Azure Monitor OpenTelemetry-disztribúciót](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ne a régi `applicationinsights` Python SDK-t. Telepítse a következőt: `azure-monitor-opentelemetry`, konfigurálja a `APPLICATIONINSIGHTS_CONNECTION_STRING`beállítást, és inicializálja egyszer az indításkor:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Ez az attribútum kibocsátást mutatja be, nem a tényleges modell-hívás szerelést. Csomagolja a valós kérelmet egy span-be, hogy mérje a futási időt; vizsgálja meg `dependencies`/`traces` Application Insights-ban. Ne küldjön promptokat, választ, kulcsokat vagy nyers kivétel üzeneteket érzékeny adatokkal.
+Ez az attribútumok kibocsátását szemlélteti, nem a tényleges modellhívások műszerezését. A futásidő méréséhez foglalja spanbe a valódi kérést; vizsgálja meg a következőt: `dependencies`/`traces` az Application Insightsban. Ne küldjön érzékeny adatokat tartalmazó promptokat, válaszokat, kulcsokat vagy nyers kivételüzeneteket.
 
-### Egészség-ellenőrzések
+### Állapotellenőrzések
 
-Valósítson meg AI szolgáltatás egészség-ellenőrzést:
+Valósítsa meg az AI-szolgáltatás állapotának monitorozását:
 
-Telepítse `fastapi`, `uvicorn`, `httpx` és `azure-identity`. Állítsa be a fenti végpont/telepítés változókat és adjon hívói jogosultságot `Cognitive Services OpenAI User`. Ez az **állapotellenőrző próba** az Azure OpenAI v1 adatvezérlőt használja Entra ID-vel; ekkor modellhívás történik, ami számlázandó. Futtassa `uvicorn health:app` futtatva, `health.py` mentése után. Használjon külön könnyű életjelet, korlátozza/cserélje a készenléti eredményeket, és ne tegye közzé ezt az útvonalat nyilvánosan jogosultságkezelés nélkül.
+Telepítse a következőt: `fastapi`, `uvicorn`, `httpx`, valamint a `azure-identity`csomagot. Állítsa be a végpontot/a fenti üzembehelyezési változók alapján, és adjon a hívónak `Cognitive Services OpenAI User`jogosultságot. Ez a **készenléti ellenőrzés** az Azure OpenAI v1 adatsíkját használja Entra ID-hitelesítéssel; számlázott modellhívást kezdeményez. Futtassa a következővel: `uvicorn health:app` miután a fájlt a következő néven mentette: `health.py`. Használjon külön, könnyű életképesség-ellenőrzést, korlátozza a kérések gyakoriságát,/gyorsítótárazza a készenléti eredményeket, és hozzáférés-szabályozás nélkül ne tegye nyilvánosan elérhetővé ezt az útvonalat.
 
 ```python
 # health.py
@@ -441,39 +456,43 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Várható: `GET /health/ai-models` `200 {"status":"healthy"}`-t ad vissza, ha a konfigurált csevegő telepítés használható, vagy `503`-t anélkül, hogy az upstream részleteket felfedné. A telepítések listázása menedzsment sík művelet, nem érvényes adat sík egészség próba.
+Várt eredmény: `GET /health/ai-models` a következőt adja vissza: `200 {"status":"healthy"}` ha a konfigurált csevegési üzembe helyezés használható, egyébként pedig `503` anélkül, hogy felfedné a felsőbb rétegbeli részleteket. Az üzembe helyezések listázása felügyeleti síkbeli művelet, ezért nem megfelelő adatsíkbeli állapotellenőrzés.
 
 ## Következő lépések
 
-1. **Nézze át a [Microsoft Foundry Integrációs Útmutatót](microsoft-foundry-integration.md)** szolgáltatás integrációs mintákért
-2. **Teljesítse a [AI Workshop Lab](ai-workshop-lab.md)** gyakorlatot a gyakorlati tapasztalatért
-3. **Valósítsa meg a [Termelői AI Gyakorlatokat](../chapter-08-production/production-ai-practices.md)** vállalati telepítésekhez
-4. **Fedezze fel az [AI Hibaelhárítási Útmutatót](../chapter-07-troubleshooting/ai-troubleshooting.md)** gyakori problémákhoz
+1. **Tekintse át a következőt: [Microsoft Foundry-integrációs útmutató](microsoft-foundry-integration.md)** a szolgáltatások integrációs mintáiért
+2. **Végezze el az [AI Workshop Labot](ai-workshop-lab.md)** a gyakorlati tapasztalatszerzésért
+3. **Valósítsa meg a következőket: [éles AI-gyakorlatok](../chapter-08-production/production-ai-practices.md)** vállalati üzembe helyezésekhez
+4. **Fedezze fel a következőt: [AI-hibaelhárítási útmutató](../chapter-07-troubleshooting/ai-troubleshooting.md)** a gyakori problémák megoldásához
 
 ## Források
 
-- [Microsoft Foundry modellek elérhetősége](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps skálázás](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [AI modell költség optimalizálás](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Microsoft Foundry-modellek elérhetősége](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Azure Developer CLI-dokumentáció](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Container Apps skálázása](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [AI-modellek költségoptimalizálása](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlapja**: [AZD kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 2. fejezet – AI-első fejlesztés
-- **⬅️ Előző**: [AI ügynökök](agents.md)
-- **➡️ Következő**: [AI Workshop Labor](ai-workshop-lab.md)
+**Fejezetnavigáció:**
+- **📚 A kurzus kezdőlapja**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 2. fejezet – AI-központú fejlesztés
+- **⬅️ Előző**: [AI-ügynökök](agents.md)
+- **➡️ Következő**: [AI Workshop Lab](ai-workshop-lab.md)
 - **🚀 Következő fejezet**: [3. fejezet: Konfiguráció](../chapter-03-configuration/configuration.md)
 
 ---

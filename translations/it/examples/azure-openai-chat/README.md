@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — CLI locale e infrastruttura AZD
+# Chat con Azure OpenAI senza password
 
-**Livello:** Intermedio · **Tempo:** 35–60 minuti incluso il setup
+Questo esempio di livello intermedio crea un **account Microsoft Foundry dedicato, un progetto,
+e la distribuzione di un modello**, quindi esegue un'interfaccia CLI di chat Python sul tuo computer. Usa
+l'accesso Microsoft Entra e l'API **Responses v1 di OpenAI**. Non sono necessari una chiave API, una password,
+un segreto di Key Vault o un'applicazione di chat ospitata.
 
-Questo esempio predispone una **risorsa Azure OpenAI e Key Vault**, poi esegue una
-interfaccia chat Python CLI **sulla tua macchina**. Non ospita un'applicazione web
-o un Container App. Il modello predefinito è `gpt-4.1`, versione `2025-04-14`, con
-capacità di deployment `GlobalStandard` 20. Verifica la disponibilità attuale e la quota nella
-regione selezionata prima di effettuare il provisioning; le date di ciclo di vita del modello possono variare.
+Il valore predefinito è `gpt-6.1-sol`, versione `2026-09-29`, `GlobalStandard`, capacità 10.
+Il catalogo dei modelli Azure indicava questa versione come `GenerallyAvailable` nell'area East US 2
+il 10 dicembre 2026. La disponibilità e le quote dipendono dalla sottoscrizione. Consulta
+il catalogo aggiornato e [le indicazioni sul ciclo di vita del modello](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+prima della distribuzione; non selezionare versioni deprecate o ritirate.
 
-## Obiettivi di apprendimento
+## Cosa imparerai
 
-- Predisporre l'infrastruttura modello con Bicep e azd.
-- Recuperare una chiave API da Key Vault senza includerla negli output del deployment.
-- Inviare richieste di Chat Completions e mantenere la cronologia della conversazione.
-- Interpretare il conteggio dei token e i limiti delle stime di costo.
+- Effettua il provisioning di un progetto e di un modello Foundry isolati con azd/Bicep.
+- Concedi all'identità che ha effettuato l'accesso `Cognitive Services OpenAI User` l'accesso.
+- Usa il rinnovo automatico dei token senza salvare le credenziali nell'applicazione.
+- Conserva la cronologia delle conversazioni localmente e interpreta l'utilizzo senza inventare costi.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-Questo esempio non include integrazione runtime con identità gestite, failover multi-regione,
-limitatore di frequenza personalizzato, modalità streaming, o calcolo ospitato. L'SDK OpenAI
-esegue fino a due tentativi per errori ripetibili; la CLI segnala errori residui.
 
 ## Prerequisiti
 
-- Una versione stabile corrente di [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (versione rilasciata alla data di revisione: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (consigliato 3.11) e un ambiente virtuale.
-- Un abbonamento Azure con permessi per creare risorse Cognitive Services e Key Vault,
-  distribuire modelli e leggere i segreti del vault.
-- Disponibilità regionale e quota `GlobalStandard` per `gpt-4.1`. I requisiti di accesso
-  dipendono dall'abbonamento e dalla funzionalità; non c'è una tempistica garantita per l'approvazione.
+Usa la versione stabile corrente [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(versione verificata: **1.40.2**), Azure CLI e Python **3.11+**. L'account che esegue
+la distribuzione deve essere autorizzato a creare risorse Foundry, distribuzioni di modelli e
+assegnazioni di ruolo. L'inferenza usa l'identità autenticata, non le autorizzazioni di gestione delle risorse
+da sole.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-Queste sono sessioni di autenticazione separate. Seleziona lo stesso abbonamento in entrambi
-gli strumenti prima di eseguire i comandi seguenti.
+Seleziona l'abbonamento desiderato per ogni strumento. Non copiare token o dettagli dell'account
+nel codice sorgente, negli screenshot, nelle segnalazioni di problemi o nelle descrizioni delle PR.
 
-## Avvio rapido (Bash)
+## Fornire ed eseguire
 
-Esegui dalla radice del repository:
+Dalla radice del repository, inizializza l'ambiente dell'esempio:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Scegli una regione supportata. Il provisioning crea un gruppo di risorse, account OpenAI,
-deployment modello, Key Vault, e i segreti `openai-endpoint`/`openai-api-key`.
-Non ci sono **servizi da distribuire** in `azure.yaml`.
+Esamina le modifiche alle risorse e alle assegnazioni dei ruoli prima di accettarle. Non ci sono
+servizi applicativi in `azure.yaml`; `azd provision` crea l'infrastruttura.
+Il progetto si chiama `chat-learning` all'interno dell'account appena creato.
 
-Carica gli output non segreti e recupera il segreto nella tua shell corrente:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-In PowerShell, attiva con `.\.venv\Scripts\Activate.ps1` e assegna variabili d'ambiente
-con `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(e similmente per il modello). Recupera la chiave API usando
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Imposta prima `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME`.
+**PowerShell:**
 
-Non stampare, commettere o incollare la chiave API nei report delle issue. La CLI legge le variabili
-di ambiente del processo; **non** recupera segreti da Key Vault né carica file `.env`.
-`config.py` convalida endpoint, limite dei token e temperatura all'avvio.
-
-Output previsto (contenuto e utilizzo variano):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Comandi: `stats` mostra i totali, `clear` cancella la cronologia della conversazione e
-`quit`/`exit` termina la sessione. Non esistono comandi `--stream`, `--show-tokens`, `tokens`,
-o `cost`.
+Previsto: vengono visualizzati il nome del modello e il limite di token, seguiti da `You:`. Chiedi un
+breve saluto. Una risposta riuscita include testo e un conteggio di token diverso da zero.
+L'SDK usa `DefaultAzureCredential` e aggiorna automaticamente i token.
+L'autenticazione con chiave locale è disabilitata sull'account.
 
-## Verifica il deployment
+Comandi: `stats`, `clear`, e `quit`/`exit`. `clear` rimuove la cronologia della conversazione
+ma conserva i totali di utilizzo della sessione. Le richieste impostano `store=False`; l'applicazione
+conserva la cronologia solo in memoria. Ciò non garantisce l'assenza totale di attività del servizio quali
+la registrazione o la conservazione: consulta le norme del tuo servizio sul trattamento dei dati.
 
-Dopo aver caricato le variabili shell sopra:
+## Configurazione e costi
+
+| Variabile di runtime | Significato |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | Endpoint della risorsa HTTPS obbligatorio, senza un percorso API |
+| `AZURE_OPENAI_MODEL` | Nome della distribuzione; valore predefinito `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Budget di output, incluso il ragionamento; valore predefinito 4096, intervallo 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | Tariffa opzionale in USD per 1.000 token di input |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | Tariffa opzionale in USD per 1.000 token di output |
+
+Imposta **entrambi** i prezzi oppure nessuno dei due. In assenza di questi, la CLI segnala `not configured`,
+non una stima fuorviante di zero dollari. Le tariffe non vengono mai dedotte dal nome di un deployment
+nome. Le stime configurate non tengono conto degli sconti sugli input memorizzati nella cache, SKU/regione
+differenze, tentativi o tasse; verifica [i prezzi attuali](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+Per selezionare un altro modello attuale, modifica `openAIModelName`, `openAIModelVersion`,
+e `openAICapacity` in `infra/main.bicep`, verifica il ciclo di vita del catalogo/SKU/quota e
+esegui nuovamente il provisioning. Una variabile di modello in fase di runtime seleziona solo una distribuzione esistente.
+L'esempio omette intenzionalmente temperature, che non è supportato da tutti i
+modelli di ragionamento. Utilizza `max_output_tokens` anziché quello legacy `max_tokens`.
+
+## Verifica e risoluzione dei problemi
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Successo: l'API restituisce HTTP 200 con `choices[0].message.content` e `usage`;
-il vault elenca `openai-api-key` e `openai-endpoint`. Un deploy ARM riuscito
-da solo non verifica l'inferenza.
+Questi sono test di regressione simulati, non una prova dell’inferenza nel cloud. Verifica l’inferenza in tempo reale
+eseguendo la CLI dopo il provisioning. Verifica il contesto chiedendogli di ricordare
+`cedar`, poi chiedendogli quale parola hai fornito. La formulazione esatta del modello varia.
 
-## File e configurazione
+- **403:** controlla il tenant connesso e `Cognitive Services OpenAI User` il ruolo;
+  la propagazione delle nuove assegnazioni di ruolo può richiedere diversi minuti.
+- **404:** controlla l’endpoint, il nome della distribuzione, lo stato del modello e l’ambiente selezionato.
+- **429:** attendi e verifica la quota regionale. I turni non riusciti non vengono salvati nella cronologia locale.
+- **Risposta incompleta:** aumenta il budget di token di output o controlla i filtri dei contenuti.
+- **Conversazione lunga:** usa `clear`; l’esempio non tronca il contesto.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Gli endpoint pubblici sono abilitati per l'apprendimento. Aggiungi autenticazione dell'applicazione, controlli di rete
+valutazione, monitoraggio e persistenza prima di creare un servizio ospitato.
+Questo progetto non distribuisce agenti, failover automatico né misure di hardening per la produzione.
 
-Per modificare modello/versione/capacità forniti, modifica i valori di default in
-`infra/main.bicep` e lancia `azd provision`. Impostare `AZURE_OPENAI_MODEL` nella
-shell seleziona soltanto un **nome di deployment esistente**; non effettua il deployment di un altro modello.
+## Pulizia
 
-| Variabile di runtime | Default / origine |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Obbligatorio; output azd non segreto |
-| `AZURE_OPENAI_API_KEY` | Obbligatorio; recuperare da Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; nome del deployment Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (intervallo di validazione 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0,7 (intervallo 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0,002 USD; tariffa illustrativa per input non memorizzato nella cache |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0,008 USD; tariffa illustrativa per output |
-
-## Costi e limitazioni di sicurezza
-
-La visualizzazione dei costi è una **stima**, non la fatturazione Azure. Moltiplica l'uso
-dei token API per le tariffe configurate e non considera sconti per input in cache,
-differenze regionali/SKU, tasse, variazioni di prezzo o chiamate fallite/riprovate.
-Sovrascrivi **entrambe le tariffe** quando usi un altro modello o SKU e verifica l'attuale
-[prezzatura Azure OpenAI](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-Per illustrazione, 100 richieste usando 500 token input non memorizzati nella cache e 200 token output ciascuna
-ai tassi predefiniti costano `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Le operazioni/lo storage di Key Vault comportano costi separati. Non c'è una tariffa fissa di $50/mese
-per questa CLI locale e non c'è calcolo ospitato nel modello.
-
-Il vault usa una policy di accesso per il principale che effettua il deployment; non è un esempio di applicazione RBAC o
-con identità gestita. Vengono usati endpoint pubblici e autenticazione con chiave API
-a scopo didattico. Limita i permessi e aggiungi controlli appropriati su identità/rete
-prima di adattarlo per la produzione.
-
-## Esercizi pratici
-
-### 1. Verifica il contesto e resettalo
-
-**Inizio:** esecuzione CLI. **Obiettivo:** osservare la cronologia.
-Dì "Ricorda la parola cedro," poi chiedi "Quale parola ti ho chiesto di ricordare?"
-Esegui `stats`; due turni riusciti dovrebbero contare come due messaggi scambiati.
-Esegui `clear` e `stats`; i messaggi scambiati dovrebbero essere zero (totali di token rimangono).
-La formulazione esatta del modello non è deterministica.
-
-### 2. Cambiare il limite di risposta
-
-**Inizio:** esci dalla CLI, mantenendo la stessa shell.
-Esegui `export AZURE_OPENAI_MAX_TOKENS=100`, riavvia `python src/chat.py`, e chiedi
-una breve spiegazione di azd. Controlla che il banner mostri 100.
-Ripristina con `unset AZURE_OPENAI_MAX_TOKENS`. Un limite di risposta più piccolo non
-riduce i token di cronologia già inviati.
-
-### Problemi comuni
-
-- **Variabili d'ambiente mancanti:** il provisioning non esporta i valori della shell;
-  ripeti i passaggi di esportazione. Un nuovo terminale ne ha bisogno di nuovo.
-- **403 lettura di Key Vault:** verifica l'iscrizione/login di Azure CLI e il principale
-  nella policy di accesso al vault. Le modifiche alla policy possono impiegare tempo per propagarsi.
-- **404 inferenza:** controlla il nome del deployment, l'endpoint e lo stato del deployment.
-- **429 inferenza:** attendi il reset dei limiti di velocità; verifica la quota del modello regionale.
-  La CLI rimuove i turni falliti dalla cronologia quindi riprovare non li duplica.
-- **Lunghezza del contesto:** l'esempio non tronca conversazioni lunghe; usa `clear`.
-- **Modello non disponibile/ritirato:** consulta la disponibilità attuale del modello e aggiorna
-  modello/versione/SKU insieme; la versione API e la versione del modello sono impostazioni differenti.
-
-## Pulizia e passaggi successivi
+Da questa directory di esempio, esamina le risorse esatte prima di confermare:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-La conservazione del soft-delete di Key Vault è di sette giorni; la cancellazione definitiva richiede permessi separati.
-Non esiste una suite di test consolidata; non eseguire il comando `pytest tests/` inesistente.
-Aggiungi test API simulati prima di estendere il codice.
+**Migrazione:** le revisioni precedenti creavano un account OpenAI basato su chiave API e un Key
+Vault. Questa revisione crea una topologia diversa di account senza password/progetto.
+Usa un **nuovo ambiente**, quindi esamina separatamente ed elimina eventuali ambienti precedenti;
+una ridistribuzione incrementale non elimina automaticamente il vecchio vault/segreti.
 
-[Esempi di container](../../../../examples/container-app) · [Progetto architetturale retail](../retail-scenario.md) ·
-[Homepage del corso](../../README.md) · [Segnala un problema](https://github.com/microsoft/AZD-for-beginners/issues)
+[API v1 e autenticazione](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [Indice degli esempi](../README.md) · [Pagina iniziale del corso](../../README.md)
 
 ---
 

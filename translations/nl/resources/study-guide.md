@@ -1,295 +1,315 @@
-# Studiehandleiding - Uitgebreide Leerdoelen
+# Studiegids - Uitgebreide leerdoelen
 
-**Navigatie van het Leertraject**
-- **📚 Cursusstartpagina**: [AZD Voor Beginners](../README.md)
-- **📖 Begin met Leren**: [Hoofdstuk 1: Basis & Snelle Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Voortgang Bijhouden**: [Cursusafronding](../README.md#-course-completion--certification)
+**Navigatie door het leertraject**
+- **📚 Startpagina van de cursus**: [AZD voor beginners](../README.md)
+- **📖 Begin met leren**: [Hoofdstuk 1: Basis en snelle start](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Voortgang bijhouden**: [Cursus afronden](../README.md#-course-completion--certification)
 
-## Introductie
+## Inleiding
 
-Deze uitgebreide studiehandleiding biedt gestructureerde leerdoelen, kernconcepten, oefeningsoefeningen en beoordelingsmaterialen om je te helpen Azure Developer CLI (azd) te beheersen. Gebruik deze gids om je voortgang bij te houden en ervoor te zorgen dat je alle essentiële onderwerpen hebt behandeld.
+Deze uitgebreide studiegids biedt gestructureerde leerdoelen, kernbegrippen, oefenopgaven en beoordelingsmateriaal om je te helpen Azure Developer CLI onder de knie te krijgen (azd). Gebruik deze gids om je voortgang bij te houden en ervoor te zorgen dat je alle essentiële onderwerpen hebt behandeld.
 
 ## Leerdoelen
 
-Door deze studiehandleiding te voltooien, zul je:
-- Alle fundamentele en gevorderde concepten van Azure Developer CLI beheersen
-- Praktische vaardigheden ontwikkelen in het implementeren en beheren van Azure-toepassingen
-- Vertrouwen opbouwen in het oplossen van problemen en optimaliseren van implementaties
-- Productieklaar implementatiepraktijken en beveiligingsoverwegingen begrijpen
+Na het voltooien van deze studiegids kun je:
+- Alle basis- en geavanceerde concepten van Azure Developer CLI beheersen
+- Praktische vaardigheden ontwikkelen voor het implementeren en beheren van Azure-toepassingen
+- Vertrouwen opbouwen in het oplossen van problemen met en optimaliseren van implementaties
+- Inzicht krijgen in implementatiepraktijken die klaar zijn voor productie en in beveiligingsoverwegingen
 
 ## Leerresultaten
 
-Na voltooiing van alle onderdelen van deze studiehandleiding, zul je in staat zijn om:
-- Volledige applicatie-architecturen ontwerpen, implementeren en beheren met azd
-- Uitgebreide strategieën voor monitoring, beveiliging en kostenoptimalisatie implementeren
+Na het voltooien van alle onderdelen van deze studiegids kun je:
+- Volledige toepassingsarchitecturen ontwerpen, implementeren en beheren met azd
+- Uitgebreide strategieën voor bewaking, beveiliging en kostenoptimalisatie implementeren
 - Complexe implementatieproblemen zelfstandig oplossen
 - Aangepaste sjablonen maken en bijdragen aan de azd-community
 
-## Leerstructuur van 8 Hoofdstukken
+## Leerstructuur in 8 hoofdstukken
 
-### Hoofdstuk 1: Basis & Snelle Start (Week 1)
-**Duur**: 30-45 minuten | **Complexiteit**: ⭐
+Gebruik het [gedateerde voorbeeldvalidatierapport](../examples/VALIDATION.md) samen met
+deze gids. De decemberbasisversie is **azd 1.40.2**; de
+**minimumversie 1.37.0** van de Foundry-bundel is geen bewering over de nieuwste versie. Een rooktest is een kleine controle
+van een daadwerkelijk actieve service, zoals de gezondheidsstatusrespons. Een geslaagde build
+bewijst op zichzelf niet dat de service wordt geïmplementeerd of werkt.
+
+Begin met het [leertraject voor lokale toepassingen](../examples/README.md#recommended-learning-path).
+Gebruik gegenereerde invoer en Microsoft Entra-identiteitsverificatie, geen opgeslagen API-sleutels
+of echte klantgegevens. De retail-scaffold en externe projecten hebben
+afzonderlijke beperkingen voor implementatie, pakketnetwerken en deployment; gebruik het
+vastgelegde bewijs om een oefening te kiezen en ga er niet van uit dat elk voorbeeld
+zonder aanpassingen direct kan worden uitgevoerd.
+
+### Hoofdstuk 1: Basis en snelle start (Week 1)
+**Duur**: 75-120 minuten, inclusief de eerste implementatie | **Complexiteit**: ⭐
 
 #### Leerdoelen
-- Basisconcepten en terminologie van Azure Developer CLI begrijpen
-- AZD succesvol installeren en configureren op je ontwikkelplatform
-- Je eerste applicatie implementeren met een bestaande sjabloon
-- Effectief navigeren in de AZD commandoregelinterface
+- De belangrijkste concepten en terminologie van Azure Developer CLI begrijpen
+- AZD op je ontwikkelplatform installeren en configureren
+- Je eerste toepassing implementeren met een bestaande sjabloon
+- Effectief navigeren door de AZD-opdrachtregelinterface
 
-#### Kernconcepten om te Beheersen
-- AZD projectstructuur en componenten (azure.yaml, infra/, src/)
-- Sjabloon-gebaseerde implementatieworkflows
+#### Belangrijkste concepten om te beheersen
+- AZD-projectstructuur en -onderdelen (azure.yaml, infra/, src/)
+- Implementatieworkflows op basis van sjablonen
 - Basisprincipes van omgevingsconfiguratie
 - Beheer van resourcegroepen en abonnementen
 
-#### Praktische Oefeningen
-1. **Installatie Verificatie**: Installeer AZD en verifieer met `azd version`
-2. **Eerste Implementatie**: Implementeer de todo-nodejs-mongo sjabloon succesvol
-3. **Omgevingsinstelling**: Configureer je eerste omgevingsvariabelen
-4. **Resource Verkenning**: Navigeer door geïmplementeerde resources in Azure Portal
+#### Praktische oefeningen
+1. **Installatie controleren**: Installeer AZD en controleer de installatie met `azd version`
+2. **Eerste implementatie**: Implementeer de [lokale Flask-API](../../../examples/container-app/simple-flask-api) en controleer de gezondheidsstatus- en CRUD-responsen; begin niet met de gearchiveerde todo-sjablonen
+3. **Omgeving instellen**: Configureer je eerste omgevingsvariabelen
+4. **Resources verkennen**: Navigeer naar de geïmplementeerde resources in Azure Portal
+5. **Ontwikkelomgeving**: Controleer `azd version` in de [dev-container](../docs/chapter-01-foundation/dev-containers.md); maak onderscheid tussen een geslaagde imagebuild en de installatie na het aanmaken en interactief opstarten
+6. **Controleren of opschonen is gelukt**: Bekijk `azd down` voor de geselecteerde omgeving en bevestig dat de resources zijn verdwenen; verwijder of wis hergebruikte projecten niet automatisch
 
 #### Beoordelingsvragen
-- Wat zijn de kerncomponenten van een AZD-project?
-- Hoe initialiseert je een nieuw project vanuit een sjabloon?
+- Wat zijn de belangrijkste onderdelen van een AZD-project?
+- Hoe initialiseer je een nieuw project vanuit een sjabloon?
 - Wat is het verschil tussen `azd up` en `azd deploy`?
 - Hoe beheer je meerdere omgevingen met AZD?
 
 ---
 
-### Hoofdstuk 2: AI-First Ontwikkeling (Week 2)
-**Duur**: 4-5 uur inclusief workshop | **Complexiteit**: ⭐⭐
+### Hoofdstuk 2: AI-gerichte ontwikkeling (Week 2)
+**Duur**: 4-5 uur, inclusief de workshop | **Complexiteit**: ⭐⭐
 
 #### Leerdoelen
-- Microsoft Foundry-services integreren met AZD-workflows
-- Gebruik de GA `microsoft.foundry` bundel met AZD 1.37.0+ voor hosted-agent ontwikkeling
-- AI-aangedreven applicaties implementeren en configureren
-- RAG (Retrieval-Augmented Generation) implementatiepatronen begrijpen
-- AI model deployments en schaling beheren
+- Microsoft Foundry-services integreren in AZD-workflows
+- Gebruik de GA `microsoft.foundry` -bundel met AZD 1.37.0 of hoger voor ontwikkeling met gehoste agents
+- AI-toepassingen implementeren en configureren
+- RAG begrijpen (Retrieval-Augmented Generation) implementatiepatronen
+- Implementaties en schaling van AI-modellen beheren
 
-#### Kernconcepten om te Beheersen
-- Integratie van Microsoft Foundry Models-service en API-beheer
-- AI Search configuratie en vectorindexering
-- Modelimplementatiestrategieën en capaciteitsplanning
-- Monitoring van AI-toepassingen en prestatieoptimalisatie
-- Local Agent Inspector versus cloud-traces, broncode-implementatie en evaluatiematerialen in versiebeheer
+#### Belangrijkste concepten om te beheersen
+- Integratie van de Microsoft Foundry Models-service en API-beheer
+- AI Search configureren en vectorindexering
+- Strategieën voor modelimplementatie en capaciteitsplanning
+- Bewaking van AI-toepassingen en prestatieoptimalisatie
+- Lokale Agent Inspector versus cloudtraces, implementatie van broncode en evaluatie-assets in versiebeheer
 
-#### Praktische Oefeningen
-1. **AI Chat Implementatie**: Implementeer de azure-search-openai-demo sjabloon
-2. **RAG Implementatie**: Configureer documentindexering en ophalen
-3. **Modelconfiguratie**: Zet meerdere AI-modellen op met verschillende doeleinden
-4. **AI Monitoring**: Implementeer Application Insights voor AI-werkbelasting
-5. **GA Hosted Agent**: Volg de [hosted-agent walkthrough](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); vergelijk lokale en cloud-antwoorden, bekijk een evaluatieresultaat en verifieer schoonmaakrechten
+#### Praktische oefeningen
+1. **Chat zonder wachtwoord**: Volg de [lokale chat-CLI](../../../examples/azure-openai-chat) om de daarvoor bestemde resources in te richten en een synthetisch antwoord en de gespreksgeschiedenis te controleren
+2. **Optioneel RAG-project**: Bekijk het [implementatieplan voor Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) voordat je gegenereerde documenten indexeert; de imagebuild van de backend bevestigt niet dat de volledige toepassing werkt
+3. **Modelconfiguratie**: Stel meerdere AI-modellen in voor verschillende doeleinden
+4. **AI-bewaking**: Implementeer Application Insights voor AI-workloads
+5. **Gehoste GA-agent**: Volg de [handleiding voor gehoste agents](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); vergelijk lokale en cloudreacties, bekijk een evaluatieresultaat en controleer wie verantwoordelijk is voor het opschonen
 
 #### Beoordelingsvragen
 - Hoe configureer je Microsoft Foundry Models-services in een AZD-sjabloon?
-- Wat zijn de belangrijkste componenten van een RAG-architectuur?
-- Hoe beheer je capaciteit en schaling van AI-modellen?
-- Welke monitoringmetrieken zijn belangrijk voor AI-toepassingen?
-- Welke extensies zijn inbegrepen in `microsoft.foundry` en waarom worden evaluaties apart geïnstalleerd?
-- Waarom brengen lokale agenttests nog steeds Azure modelkosten met zich mee?
-- Wat laat `azd down` achter wanneer je een bestaande Foundry-project hergebruikt?
+- Wat zijn de belangrijkste onderdelen van een RAG-architectuur?
+- Hoe beheer je de capaciteit en schaling van AI-modellen?
+- Welke bewakingsmetingen zijn belangrijk voor AI-toepassingen?
+- Welke extensies zijn opgenomen in `microsoft.foundry`, en waarom worden evaluaties afzonderlijk geïnstalleerd?
+- Waarom brengen lokale agenttests nog steeds Azure-modelkosten met zich mee?
+- Wat laat `azd down` achter wanneer je een bestaand Foundry-project opnieuw gebruikt?
+- Waarom bewijst een werkende lokale chat-CLI niet dat een toepassing met gehoste agents of een RAG-toepassing is geïmplementeerd?
 
 ---
 
-### Hoofdstuk 3: Configuratie & Authenticatie (Week 3)
-**Duur**: 45-60 minuten | **Complexiteit**: ⭐⭐
+### Hoofdstuk 3: Configuratie en verificatie (Week 3)
+**Duur**: 90-150 minuten, inclusief integratieoefeningen | **Complexiteit**: ⭐⭐
 
 #### Leerdoelen
-- Beheers omgevingsconfiguratie en -beheerstrategieën
-- Implementeer veilige authenticatiepatronen en managed identity
-- Organiseer resources met correcte naamgevingsconventies
-- Configureer implementaties voor meerdere omgevingen (dev, staging, prod)
+- Strategieën voor omgevingsconfiguratie en -beheer beheersen
+- Veilige verificatiepatronen en beheerde identiteiten implementeren
+- Resources ordenen met de juiste naamgevingsconventies
+- Implementaties in meerdere omgevingen configureren (dev, staging, prod)
 
-#### Kernconcepten om te Beheersen
-- Omgevingshiërarchie en configuratievoorrang
-- Managed identity en service principal authenticatie
-- Key Vault-integratie voor secretsbeheer
-- Omgevingsspecifiek parametermanagement
+#### Belangrijkste concepten om te beheersen
+- Omgevingshiërarchie en prioriteit van configuratie
+- Verificatie met beheerde identiteit en service-principal
+- Integratie met Key Vault voor geheimenbeheer
+- Beheer van omgevingsspecifieke parameters
 
-#### Praktische Oefeningen
-1. **Multi-Omgeving Setup**: Configureer dev-, staging- en prod-omgevingen
-2. **Beveiligingsconfiguratie**: Implementeer managed identity authenticatie
-3. **Secrets Management**: Integreer Azure Key Vault voor gevoelige data
-4. **Parametermanagement**: Maak omgevingsspecifieke configuraties
+#### Praktische oefeningen
+1. **Omgevingen voor meerdere fasen instellen**: Configureer dev-, staging- en prod-omgevingen
+2. **Beveiliging configureren**: Verificatie met beheerde identiteit implementeren
+3. **Geheimen beheren**: Integreer Azure Key Vault voor gevoelige gegevens
+4. **Parameters beheren**: Omgevingsspecifieke configuraties maken
 
 #### Beoordelingsvragen
 - Hoe configureer je verschillende omgevingen met AZD?
-- Wat zijn de voordelen van het gebruik van managed identity ten opzichte van service principals?
-- Hoe beheer je applicatiegeheimen veilig?
+- Wat zijn de voordelen van beheerde identiteiten ten opzichte van service-principals?
+- Hoe beheer je toepassingsgeheimen op een veilige manier?
 - Wat is de configuratiehiërarchie in AZD?
 
 ---
 
-### Hoofdstuk 4: Infrastructure as Code & Implementatie (Week 4-5)
-**Duur**: 1-1,5 uur | **Complexiteit**: ⭐⭐⭐
+### Hoofdstuk 4: Infrastructuur als code en implementatie (Week 4-5)
+**Duur**: 2-3 uur lezen; houd rekening met extra tijd voor implementatie | **Complexiteit**: ⭐⭐⭐
 
 #### Leerdoelen
-- Maak en pas Bicep infrastructuursjablonen aan
-- Implementeer geavanceerde implementatiepatronen en workflows
-- Begrijp resource provisioning strategieën
-- Ontwerp schaalbare multi-service architecturen
+- Bicep-infrastructuursjablonen maken en aanpassen
+- Geavanceerde implementatiepatronen en workflows toepassen
+- Strategieën voor het inrichten van resources begrijpen
+- Schaalbare architecturen met meerdere services ontwerpen
 
-- Implementeer containerized applicaties met Azure Container Apps en AZD
+- Containerized toepassingen implementeren met Azure Container Apps en AZD
 
 
-#### Kernconcepten om te Beheersen
-- Bicep sjabloonstructuur en best practices
-- Resource afhankelijkheden en implementatievolgorde
+#### Belangrijkste concepten om te beheersen
+- Structuur en aanbevolen werkwijzen voor Bicep-sjablonen
+- Afhankelijkheden tussen resources en implementatievolgorde
 - Parameterbestanden en modulariteit van sjablonen
-- Aangepaste hooks en implementatie-automatisering
-- Implementatiepatronen voor containerapps (snelle start, productie, microservices)
+- Aangepaste hooks en automatisering van implementaties
+- Implementatiepatronen voor container-apps (snelstart, productie, microservices)
 
-#### Praktische Oefeningen
-1. **Aangepaste Sjablooncreatie**: Bouw een multi-service applicatiesjabloon
-2. **Bicep Beheersing**: Maak modulaire, herbruikbare infrastructuurcomponenten
-3. **Automatisering Implementatie**: Implementeer pre/post implementatie hooks
-4. **Architectuurontwerp**: Implementeer complexe microservices architectuur
-5. **Container App Implementatie**: Implementeer de [Simple Flask API](../../../examples/container-app/simple-flask-api) en [Microservices Architecture](../../../examples/container-app/microservices) voorbeelden met AZD
+#### Praktische oefeningen
+1. **Aangepaste sjabloon maken**: Bouw een sjabloon voor een toepassing met meerdere services
+2. **Bicep beheersen**: Maak modulaire, herbruikbare infrastructuuronderdelen
+3. **Implementatie automatiseren**: Implementeer hooks vóór/en na de implementatie
+4. **Architectuur ontwerpen**: Implementeer een complexe microservicesarchitectuur
+5. **Container-app implementeren**: Implementeer de [eenvoudige Flask-API](../../../examples/container-app/simple-flask-api) en [microservicesarchitectuur](../../../examples/container-app/microservices) -voorbeelden met AZD
 
 #### Beoordelingsvragen
 - Hoe maak je aangepaste Bicep-sjablonen voor AZD?
-- Wat zijn de beste praktijken voor het organiseren van infrastructuurcode?
-- Hoe ga je om met resource-afhankelijkheden in sjablonen?
-- Welke implementatiepatronen ondersteunen zero-downtime updates?
+- Wat zijn de aanbevolen werkwijzen voor het ordenen van infrastructuurcode?
+- Hoe verwerk je afhankelijkheden tussen resources in sjablonen?
+- Welke implementatiepatronen ondersteunen updates zonder downtime?
 
 ---
 
-### Hoofdstuk 5: Multi-Agent AI Oplossingen (Week 6-7)
-**Duur**: 2-3 uren | **Complexiteit**: ⭐⭐⭐⭐
+### Hoofdstuk 5: AI-oplossingen met meerdere agents (Week 6-7)
+**Duur**: 2-3 uur | **Complexiteit**: ⭐⭐⭐⭐
 
 #### Leerdoelen
-- Ontwerp en implementatie van multi-agent AI-architecturen
-- Orkestreer agentcoördinatie en communicatie
-- Implementeer productieklaar AI-oplossingen met monitoring
-- Begrijp agent-specialisatie en workflowpatronen
-- Integreer containerized microservices als onderdeel van multi-agent oplossingen
+- Architecturen met meerdere AI-agents ontwerpen en implementeren
+- De coördinatie en communicatie tussen agents orkestreren
+- Vaststellen welk implementatie- en bewakingswerk nodig is voordat de oplossing klaar is voor productie
+- Specialisatie van agents en workflowpatronen begrijpen
+- Microservices in containers integreren als onderdeel van oplossingen met meerdere agents
 
-#### Kernconcepten om te Beheersen
-- Multi-agent architectuurpatronen en ontwerpprincipes
-- Agentcommunicatieprotocollen en datastromen
-- Load balancing en schaalstrategieën voor AI-agents
-- Productiemonitoring voor multi-agent systemen
-- Service-to-service communicatie in containerized omgevingen
+#### Belangrijkste concepten om te beheersen
+- Architectuurpatronen voor meerdere agents en ontwerpprincipes
+- Communicatieprotocollen voor agents en gegevensstromen
+- Strategieën voor taakverdeling en schaling van AI-agents
+- Bewaking van systemen met meerdere agents in productie
+- Service-naar-servicecommunicatie in containeromgevingen
 
-#### Praktische Oefeningen
-1. **Retail Architectuur Review**: Analyseer het retail blueprint en identificeer welke applicatiecomponenten moeten worden geïmplementeerd vóór implementatie
-2. **Agent Aanpassing**: Pas het gedrag van Customer- en Inventory-agent aan
-3. **Architectuur Schalen**: Implementeer load balancing en auto-scaling
-4. **Productiemonitoring**: Stel uitgebreide monitoring en waarschuwingen in
-5. **Microservices Integratie**: Breid het [Microservices Architecture](../../../examples/container-app/microservices) voorbeeld uit om agentgebaseerde workflows te ondersteunen
+#### Praktische oefeningen
+1. **Retailarchitectuur beoordelen**: Analyseer de retail-blauwdruk en stel vast welke toepassingsonderdelen moeten worden geïmplementeerd voordat de oplossing kan worden uitgerold
+2. **Agents ontwerpen**: Beschrijf het gedrag van de Customer- en Inventory-agent als implementatiewerk; de retail-containers bevatten geen agentcode
+3. **Architectuur schalen**: Stel tests op voor taakverdeling en failover in plaats van aan te nemen dat deze al beschikbaar zijn
+4. **Productiebewaking**: Definieer vereisten voor bewaking en waarschuwingen; alleen Application Insights inrichten zorgt er niet voor dat een toepassing wordt geïnstrumenteerd
+5. **Microservices integreren**: Breid het [microservicesarchitectuur](../../../examples/container-app/microservices) -voorbeeld uit ter ondersteuning van workflows op basis van agents
+6. **Optionele modeltest**: Bekijk de retail- [synthetische inferentiecontrole](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) na afzonderlijk goedgekeurde inrichting; alle vier implementaties zijn vereist en modelinferentie is geen end-to-end-test van agents
 
 #### Beoordelingsvragen
-- Hoe ontwerp je effectieve multi-agent communicatiepatronen?
-- Wat zijn belangrijke overwegingen voor het schalen van AI-agent workloads?
-- Hoe monitor en debug je multi-agent AI-systemen?
-- Welke productiepatronen garanderen betrouwbaarheid voor AI-agents?
+- Hoe ontwerp je effectieve communicatiepatronen voor meerdere agents?
+- Wat zijn de belangrijkste aandachtspunten bij het schalen van AI-agentworkloads?
+- Hoe bewaak en debug je AI-systemen met meerdere agents?
+- Welke productiepatronen zorgen voor betrouwbaarheid van AI-agents?
 
 ---
 
-### Hoofdstuk 6: Validatie & Planning voor Implementatie (Week 8)
-**Duur**: 1 uur | **Complexiteit**: ⭐⭐
+### Hoofdstuk 6: Validatie en planning vóór implementatie (Week 8)
+**Duur**: 2-4 uur lezen; houd rekening met extra tijd voor aangepaste labs | **Complexiteit**: ⭐⭐
 
 #### Leerdoelen
-- Voer uitgebreide capaciteitsplanning en resourcevalidatie uit
-- Selecteer optimale Azure SKU's voor kosteneffectiviteit
-- Implementeer geautomatiseerde pre-flight controles en validatie
-- Plan implementaties met kostenoptimalisatiestrategieën
+- Uitgebreide capaciteitsplanning en resourcevalidatie uitvoeren
+- Optimale Azure-SKU's kiezen met het oog op kosteneffectiviteit
+- Geautomatiseerde controles en validatie vóór de implementatie toepassen
+- Implementaties plannen met strategieën voor kostenoptimalisatie
 
-#### Kernconcepten om te Beheersen
-- Azure resourcequota's en capaciteitslimieten
+#### Belangrijkste concepten om te beheersen
+- Quota en capaciteitsbeperkingen van Azure-resources
 - Criteria voor SKU-selectie en kostenoptimalisatie
-- Geautomatiseerde validatiescripts en testen
+- Geautomatiseerde validatiescripts en tests
 - Implementatieplanning en risicobeoordeling
 
-#### Praktische Oefeningen
-1. **Capaciteitsanalyse**: Analyseer resourcebehoeften voor je applicaties
-2. **SKU-optimalisatie**: Vergelijk en selecteer kosteneffectieve servicetiers
-3. **Validatie-automatisering**: Implementeer pre-implementatie controlescripts
-4. **Kostenplanning**: Maak kostenramingen en budgetten voor implementaties
+#### Praktische oefeningen
+1. **Capaciteit analyseren**: Analyseer de resourcevereisten voor je toepassingen
+2. **SKU's optimaliseren**: Vergelijk kosteneffectieve servicelagen en selecteer de juiste
+3. **Validatie automatiseren**: Implementeer controlescripts voor de implementatie
+4. **Kosten plannen**: Maak kostenramingen en budgetten voor implementaties
 
 #### Beoordelingsvragen
-- Hoe valideer je Azure-capaciteit vóór implementatie?
-- Welke factoren beïnvloeden SKU-selectiebeslissingen?
-- Hoe automatiseer je validatie vóór implementatie?
-- Welke strategieën helpen bij het optimaliseren van implementatiekosten?
+- Hoe valideer je de Azure-capaciteit vóór de implementatie?
+- Welke factoren beïnvloeden beslissingen over SKU-selectie?
+- Hoe automatiseer je validatie vóór de implementatie?
+- Welke strategieën helpen de implementatiekosten te optimaliseren?
+- Waarom kunnen ARM-validatie en beschikbare modelquota slagen, terwijl een service de inrichting toch weigert?
+- Wat moet je doen wanneer Azure een inrichtingsbeperking op accountniveau meldt in plaats van een capaciteitstekort?
 
 ---
 
-### Hoofdstuk 7: Probleemoplossing & Debugging (Week 9)
+### Hoofdstuk 7: Problemen oplossen en debuggen (Week 9)
 **Duur**: 1-1,5 uur | **Complexiteit**: ⭐⭐
 
 #### Leerdoelen
-- Ontwikkel systematische debugmethoden voor AZD-implementaties
-- Los veelvoorkomende implementatie- en configuratieproblemen op
-- Debug AI-specifieke problemen en prestatieproblemen
-- Implementeer monitoring en waarschuwingen voor proactieve probleemdetectie
+- Systematische benaderingen ontwikkelen voor het debuggen van AZD-implementaties
+- Veelvoorkomende problemen met implementatie en configuratie oplossen
+- AI-specifieke problemen en prestatieproblemen debuggen
+- Bewaking en waarschuwingen toepassen om problemen proactief te detecteren
 
-#### Kernconcepten om te Beheersen
-- Diagnostische technieken en logstrategieën
+#### Belangrijkste concepten om te beheersen
+- Diagnostische technieken en strategieën voor logboekregistratie
 - Veelvoorkomende foutpatronen en hun oplossingen
-- Prestatiemonitoring en optimalisatie
-- Incidentrespons en herstelprocedures
+- Prestatiebewaking en -optimalisatie
+- Procedures voor incidentrespons en herstel
 
-#### Praktische Oefeningen
-1. **Diagnosevaardigheden**: Oefen met opzettelijk gebroken implementaties
-2. **Loganalyse**: Gebruik Azure Monitor en Application Insights effectief
-3. **Prestatie-optimalisatie**: Optimaliseer langzaam presterende applicaties
-4. **Herstelprocedures**: Implementeer back-up en rampenherstel
+#### Praktische oefeningen
+1. **Diagnostische vaardigheden**: Oefen met opzettelijk defecte implementaties
+2. **Logboeken analyseren**: Azure Monitor en Application Insights effectief gebruiken
+3. **Prestaties afstemmen**: Traag werkende toepassingen optimaliseren
+4. **Herstelprocedures**: Back-up en herstel na calamiteiten implementeren
+5. **Veilig omgaan met fouten**: Verwijder privégegevens uit diagnostische gegevens; stop en neem contact op met Azure-ondersteuning bij een inrichtingsbeperking aan de servicekant, in plaats van identiteiten, regio's of API's te wijzigen om de beperking te omzeilen
 
 #### Beoordelingsvragen
-- Wat zijn de meest voorkomende AZD-implementatiefouten?
-- Hoe debug je authenticatie- en permissieproblemen?
-- Welke monitoringstrategieën helpen productieproblemen te voorkomen?
-- Hoe optimaliseer je applicatieprestaties in Azure?
+- Wat zijn de meest voorkomende fouten bij AZD-implementaties?
+- Hoe debug je problemen met verificatie en machtigingen?
+- Welke bewakingsstrategieën helpen productieproblemen te voorkomen?
+- Hoe optimaliseer je de prestaties van toepassingen in Azure?
 
 ---
 
-### Hoofdstuk 8: Productie- & Enterprisepatronen (Week 10-11)
-**Duur**: 2-3 uren | **Complexiteit**: ⭐⭐⭐⭐
+### Hoofdstuk 8: Productie- en enterprise-patronen (Week 10-11)
+**Duur**: 2-3 uur | **Complexiteit**: ⭐⭐⭐⭐
 
 #### Leerdoelen
-- Implementeer enterprise-grade implementatiestrategieën
-- Ontwerp beveiligingspatronen en compliance-kaders
-- Stel monitoring, governance en kostenbeheer in
-- Creëer schaalbare CI/CD pipelines met AZD-integratie
-- Pas best practices toe voor productie-containerapp-implementaties (beveiliging, monitoring, kosten, CI/CD)
+- Implementatiestrategieën op enterpriseniveau toepassen
+- Beveiligingspatronen en compliancekaders ontwerpen
+- Bewaking, governance en kostenbeheer opzetten
+- Schaalbare CI/CD-pijplijnen met AZD-integratie maken
+- Aanbevolen werkwijzen toepassen voor implementaties van container-apps in productie (beveiliging, bewaking, kosten, CI/CD)
 
-#### Kernconcepten om te Beheersen
-- Enterprise-beveiligings- en compliancevereisten
-- Governance-kaders en beleidsimplementatie
-- Geavanceerde monitoring en kostenbeheer
-- CI/CD-integratie en geautomatiseerde implementatiepipelines
-- Blue-green en canary implementatiestrategieën voor containerized workloads
+#### Belangrijkste concepten om te beheersen
+- Beveiligings- en complianc vereisten voor ondernemingen
+- Governancekaders en beleidsimplementatie
+- Geavanceerde bewaking en kostenbeheer
+- CI/CD-integratie en geautomatiseerde implementatiepijplijnen
+- Blue-green- en canary-implementatiestrategieën voor workloads in containers
 
-#### Praktische Oefeningen
-1. **Enterprise Beveiliging**: Implementeer uitgebreide beveiligingspatronen
-2. **Governance Kader**: Stel Azure Policy en resourcebeheer in
-3. **Geavanceerde Monitoring**: Maak dashboards en geautomatiseerde waarschuwingen
-4. **CI/CD Integratie**: Bouw geautomatiseerde implementatiepipelines
-5. **Productiecontainerapps**: Pas beveiliging, monitoring en kostenoptimalisatie toe op het [Microservices Architecture](../../../examples/container-app/microservices) voorbeeld
+#### Praktische oefeningen
+1. **Beveiliging voor ondernemingen**: Uitgebreide beveiligingspatronen implementeren
+2. **Governancekader**: Azure Policy en resourcebeheer instellen
+3. **Geavanceerde bewaking**: Dashboards en geautomatiseerde waarschuwingen maken
+4. **CI/CD-integratie**: Geautomatiseerde implementatiepijplijnen bouwen
+5. **Container Apps in productie**: Pas beveiliging, monitoring en kostenoptimalisatie toe op de [Microservices-architectuur](../../../examples/container-app/microservices) voorbeeld
 
 #### Beoordelingsvragen
-- Hoe implementeer je enterprise-beveiliging in AZD-implementaties?
-- Welke governancepatronen zorgen voor compliance en kostenbeheersing?
+- Hoe implementeer je beveiliging op ondernemingsniveau in AZD-implementaties?
+- Welke governancepatronen zorgen voor naleving en kostenbeheersing?
 - Hoe ontwerp je schaalbare monitoring voor productiesystemen?
-- Welke CI/CD-patronen werken het beste met AZD-workflows?
+- Welke CI/CD-patronen werken het best met AZD-workflows?
 
 #### Leerdoelen
-- Begrijp Azure Developer CLI fundamenten en kernconcepten
-- Installeer en configureer azd succesvol op je ontwikkelomgeving
-- Voltooi je eerste implementatie met een bestaande sjabloon
-- Navigeer door de azd projectstructuur en begrijp kerncomponenten
+- De basisprincipes en kernconcepten van Azure Developer CLI begrijpen
+- azd succesvol installeren en configureren in je ontwikkelomgeving
+- Je eerste implementatie uitvoeren met een bestaande sjabloon
+- De structuur van een azd-project verkennen en de belangrijkste onderdelen begrijpen
 
-#### Kernconcepten om te Beheersen
+#### Belangrijke concepten om te beheersen
 - Sjablonen, omgevingen en services
-- azure.yaml configuratiestructuur
-- Basis azd-commando's (init, up, down, deploy)
-- Infrastructure as Code principes
-- Azure authenticatie en autorisatie
+- Structuur van de configuratie in azure.yaml
+- Basisopdrachten van azd (init, up, down, deploy)
+- Principes van Infrastructure as Code
+- Verificatie en autorisatie in Azure
 
-#### Oefeningen
+#### Praktijkoefeningen
 
-**Oefening 1.1: Installatie en Setup**
+**Oefening 1.1: Installatie en configuratie**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -299,17 +319,17 @@ Na voltooiing van alle onderdelen van deze studiehandleiding, zul je in staat zi
 5. Explore available templates: azd template list
 ```
 
-**Oefening 1.2: Eerste Implementatie**
+**Oefening 1.2: Eerste implementatie**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**Oefening 1.3: Projectstructuuranalyse**
+**Oefening 1.3: Analyse van de projectstructuur**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -319,15 +339,15 @@ Analyze the following components:
 ```
 
 #### Zelfbeoordelingsvragen
-1. Wat zijn de drie kernconcepten van azd-architectuur?
-2. Wat is het doel van het azure.yaml-bestand?
+1. Wat zijn de drie kernconcepten van de azd-architectuur?
+2. Wat is het doel van het bestand azure.yaml?
 3. Hoe helpen omgevingen bij het beheren van verschillende implementatiedoelen?
-4. Welke authenticatiemethoden kunnen worden gebruikt met azd?
+4. Welke verificatiemethoden kun je gebruiken met azd?
 5. Wat gebeurt er wanneer je `azd up` voor het eerst uitvoert?
 
 ---
 
-## Voortgangsbewaking en Beoordelingskader
+## Voortgang bijhouden en beoordelingskader
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Oefening 2.2: Geavanceerde Configuratie**
+**Oefening 2.2: Geavanceerde configuratie**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -356,28 +376,28 @@ Analyze the following components:
 ```
 
 #### Zelfbeoordelingsvragen
-1. Hoe gaat azd om met de voorrang van omgevingsvariabelen?
-2. Wat zijn implementatiehooks en wanneer gebruik je ze?
+1. Hoe behandelt azd de prioriteit van omgevingsvariabelen?
+2. Wat zijn implementatiehooks en wanneer moet je ze gebruiken?
 3. Hoe configureer je verschillende SKU's voor verschillende omgevingen?
-4. Wat zijn de beveiligingsimplicaties van verschillende authenticatiemethoden?
+4. Wat zijn de beveiligingsimplicaties van de verschillende verificatiemethoden?
 5. Hoe beheer je geheimen en gevoelige configuratiegegevens?
 
-### Module 3: Implementatie en Provisioning (Week 4)
+### Module 3: Implementatie en inrichting (Week 4)
 
 #### Leerdoelen
-- Beheers implementatieworkflows en best practices
-- Begrijp Infrastructure as Code met Bicep-sjablonen
-- Implementeer complexe multi-service architecturen
-- Optimaliseer implementatieprestaties en betrouwbaarheid
+- Implementatieworkflows en best practices beheersen
+- Infrastructure as Code begrijpen met Bicep-sjablonen
+- Complexe architecturen met meerdere services implementeren
+- De prestaties en betrouwbaarheid van implementaties optimaliseren
 
-#### Kernconcepten om te Beheersen
-- Bicep-sjabloonstructuur en modules
-- Resource-afhankelijkheden en volgordebepaling
+#### Belangrijke concepten om te beheersen
+- Structuur en modules van Bicep-sjablonen
+- Afhankelijkheden en volgorde van resources
 - Implementatiestrategieën (blue-green, rolling updates)
-- Multi-regio implementaties
-- Database-migraties en databeheer
+- Implementaties in meerdere regio's
+- Databasemigraties en gegevensbeheer
 
-#### Oefeningen
+#### Praktijkoefeningen
 
 **Oefening 3.1: Aangepaste infrastructuur**
 ```text
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Oefening 3.2: Multi-service applicatie**
+**Oefening 3.2: Applicatie met meerdere services**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -410,28 +430,28 @@ Analyze the following components:
 ```
 
 #### Zelfbeoordelingsvragen
-1. Wat zijn de voordelen van het gebruik van Bicep boven ARM-templates?
-2. Hoe ga je om met databasemigraties bij azd-implementaties?
-3. Welke strategieën bestaan er voor zero-downtime deployments?
-4. Hoe beheer je afhankelijkheden tussen diensten?
-5. Wat zijn de overwegingen voor implementaties over meerdere regio's?
+1. Wat zijn de voordelen van Bicep ten opzichte van ARM-sjablonen?
+2. Hoe behandel je databasemigraties in azd-implementaties?
+3. Welke strategieën bestaan er voor implementaties zonder downtime?
+4. Hoe beheer je afhankelijkheden tussen services?
+5. Waar moet je rekening mee houden bij implementaties in meerdere regio's?
 
 ### Module 4: Validatie vóór implementatie (Week 5)
 
 #### Leerdoelen
-- Uitvoeren van uitgebreide controles vóór implementatie
-- Beheersen van capaciteitsplanning en resourcevalidatie
-- Begrijpen van SKU-selectie en kostenoptimalisatie
-- Bouwen van geautomatiseerde validatiepipelines
+- Uitgebreide controles vóór implementatie uitvoeren
+- Capaciteitsplanning en validatie van resources beheersen
+- SKU-selectie en kostenoptimalisatie begrijpen
+- Geautomatiseerde validatiepipelines bouwen
 
 #### Belangrijke concepten om te beheersen
-- Azure resource quota's en limieten
-- SKU-selectiecriteria en kostenimplicaties
-- Geautomatiseerde validatiescripts en tools
-- Methodologieën voor capaciteitsplanning
-- Prestatie testen en optimalisatie
+- Quota en limieten van Azure-resources
+- Criteria voor SKU-selectie en gevolgen voor de kosten
+- Geautomatiseerde validatiescripts en -hulpmiddelen
+- Methoden voor capaciteitsplanning
+- Prestatietests en optimalisatie
 
-#### Praktijkopdrachten
+#### Praktijkoefeningen
 
 **Oefening 4.1: Capaciteitsplanning**
 ```text
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Oefening 4.2: Voorafgaande validatie**
+**Oefening 4.2: Validatie vóór de implementatie**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -464,30 +484,30 @@ Analyze the following components:
 ```
 
 #### Zelfbeoordelingsvragen
-1. Welke factoren zouden SKU-selectiebeslissingen moeten beïnvloeden?
-2. Hoe valideer je de beschikbaarheid van Azure-resources vóór implementatie?
-3. Wat zijn de belangrijkste componenten van een pre-flight check-systeem?
-4. Hoe schat en beheers je implementatiekosten?
+1. Welke factoren moeten van invloed zijn op SKU-selectiebeslissingen?
+2. Hoe controleer je vóór de implementatie of Azure-resources beschikbaar zijn?
+3. Wat zijn de belangrijkste onderdelen van een controlesysteem vóór de implementatie?
+4. Hoe schat en beheers je de implementatiekosten?
 5. Welke monitoring is essentieel voor capaciteitsplanning?
 
-### Module 5: Probleemoplossing en debugging (Week 6)
+### Module 5: Problemen oplossen en debuggen (Week 6)
 
 #### Leerdoelen
-- Beheersen van systematische probleemoplossingsmethoden
+- Systematische methoden voor probleemoplossing beheersen
 - Expertise ontwikkelen in het debuggen van complexe implementatieproblemen
-- Uitvoeren van uitgebreide monitoring en waarschuwingen
-- Bouwen van incidentresponse- en herstelprocedures
+- Uitgebreide monitoring en waarschuwingen implementeren
+- Procedures voor incidentrespons en herstel opstellen
 
 #### Belangrijke concepten om te beheersen
-- Veelvoorkomende faalpatronen bij implementaties
+- Veelvoorkomende patronen van implementatiefouten
 - Technieken voor loganalyse en correlatie
-- Performance monitoring en optimalisatie
+- Prestatiemonitoring en optimalisatie
 - Detectie en respons bij beveiligingsincidenten
-- Rampenherstel en bedrijfscontinuïteit
+- Herstel na calamiteiten en bedrijfscontinuïteit
 
-#### Praktijkopdrachten
+#### Praktijkoefeningen
 
-**Oefening 5.1: Probleemoplossingsscenario's**
+**Oefening 5.1: Scenario's voor probleemoplossing**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Oefening 5.2: Monitoring implementatie**
+**Oefening 5.2: Monitoring implementeren**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -518,28 +538,28 @@ Analyze the following components:
 ```
 
 #### Zelfbeoordelingsvragen
-1. Wat is de systematische aanpak voor het oplossen van problemen bij azd-implementaties?
-2. Hoe correleer je logs over meerdere diensten en resources?
-3. Welke monitoringmetrics zijn het belangrijkst voor vroege probleemdetectie?
-4. Hoe implementeer je effectieve procedures voor rampenherstel?
-5. Wat zijn de belangrijkste componenten van een incidentresponsplan?
+1. Wat is de systematische aanpak voor het oplossen van problemen met azd-implementaties?
+2. Hoe correleer je logs van meerdere services en resources?
+3. Welke bewakingsmetingen zijn het belangrijkst voor vroege detectie van problemen?
+4. Hoe implementeer je effectieve procedures voor herstel na calamiteiten?
+5. Wat zijn de belangrijkste onderdelen van een incidentresponsplan?
 
 ### Module 6: Geavanceerde onderwerpen en best practices (Week 7-8)
 
 #### Leerdoelen
-- Implementeer enterprise-grade implementatiepatronen
-- Beheers CI/CD-integratie en automatisering
-- Ontwikkel aangepaste templates en draag bij aan de community
-- Begrijp geavanceerde beveiligings- en complianceregels
+- Implementatiepatronen op ondernemingsniveau toepassen
+- CI/CD-integratie en automatisering beheersen
+- Aangepaste sjablonen ontwikkelen en bijdragen aan de community
+- Geavanceerde beveiligings- en nalevingsvereisten begrijpen
 
 #### Belangrijke concepten om te beheersen
-- CI/CD-pijplijnintegratiepatronen
-- Ontwikkeling en distributie van aangepaste templates
-- Enterprise governance en compliance
-- Geavanceerde netwerk- en beveiligingsconfiguraties
+- CI/Patronen voor CD-pipeline-integratie
+- Ontwikkeling en distributie van aangepaste sjablonen
+- Governance en naleving binnen ondernemingen
+- Geavanceerde configuraties voor netwerken en beveiliging
 - Prestatieoptimalisatie en kostenbeheer
 
-#### Praktijkopdrachten
+#### Praktijkoefeningen
 
 **Oefening 6.1: CI/CD-integratie**
 ```text
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Oefening 6.2: Ontwikkeling van aangepaste templates**
+**Oefening 6.2: Ontwikkeling van aangepaste sjablonen**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Oefening 6.3: Enterprise-implementatie**
+**Oefening 6.3: Implementatie op ondernemingsniveau**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -573,293 +593,293 @@ Analyze the following components:
 
 #### Zelfbeoordelingsvragen
 1. Hoe integreer je azd in bestaande CI/CD-workflows?
-2. Wat zijn de belangrijkste overwegingen bij het ontwikkelen van aangepaste templates?
-3. Hoe implementeer je governance en compliance in azd-implementaties?
-4. Wat zijn de beste praktijken voor implementaties op ondernemingsniveau?
-5. Hoe draag je effectief bij aan de azd-community?
+2. Wat zijn de belangrijkste aandachtspunten bij de ontwikkeling van aangepaste sjablonen?
+3. Hoe implementeer je governance en naleving in azd-implementaties?
+4. Wat zijn de best practices voor implementaties op ondernemingsschaal?
+5. Hoe kun je effectief bijdragen aan de azd-community?
 
-## Praktische projecten
+## Praktijkprojecten
 
-### Project 1: Persoonlijke portfolio-website
+### Project 1: Persoonlijke portfoliowebsite
 **Complexiteit**: Beginner  
 **Duur**: 1-2 weken
 
-Bouw en implementeer een persoonlijke portfolio-website met:
-- Statistische website-hosting op Azure Storage
+Bouw en implementeer een persoonlijke portfoliowebsite met:
+- Statische websitehosting op Azure Storage
 - Configuratie van een aangepast domein
-- CDN-integratie voor globale prestaties
-- Geautomatiseerde implementatiepijplijn
+- CDN-integratie voor wereldwijde prestaties
+- Geautomatiseerde implementatiepipeline
 
-**Opleveringen**:
+**Op te leveren resultaten**:
 - Werkende website geïmplementeerd op Azure
-- Aangepaste azd-template voor portfolio-implementaties
+- Aangepaste azd-sjabloon voor portfolio-implementaties
 - Documentatie van het implementatieproces
 - Kostenanalyse en aanbevelingen voor optimalisatie
 
-### Project 2: Taakbeheerapplicatie
-**Complexiteit**: Gevorderd  
+### Project 2: Applicatie voor taakbeheer
+**Complexiteit**: Gemiddeld  
 **Duur**: 2-3 weken
 
-Maak een full-stack taakbeheerapplicatie met:
-- React frontend geïmplementeerd op App Service
-- Node.js API-backend met authenticatie
-- PostgreSQL database met migraties
-- Application Insights monitoring
+Maak een full-stackapplicatie voor taakbeheer met:
+- React-frontend geïmplementeerd op App Service
+- Node.js API-backend met verificatie
+- PostgreSQL-database met migraties
+- Application Insights-monitoring
 
-**Opleveringen**:
-- Volledige applicatie met gebruikersauthenticatie
-- Database-schema en migratiescripts
-- Monitoringdashboards en waarschuwingen
-- Implementatieconfiguratie voor meerdere omgevingen
+**Op te leveren resultaten**:
+- Volledige applicatie met gebruikersverificatie
+- Databaseschema en migratiescripts
+- Monitoringdashboards en waarschuwingsregels
+- Configuratie voor implementatie in meerdere omgevingen
 
-### Project 3: Microservices E-commerce platform
-**Complexiteit**: Geavanceerd  
+### Project 3: E-commerceplatform met microservices
+**Complexiteit**: Gevorderd  
 **Duur**: 4-6 weken
 
-Ontwerp en implementeer een microservices-gebaseerd e-commerce platform:
-- Meerdere API-diensten (catalogus, bestellingen, betalingen, gebruikers)
-- Integratie van berichtwachtrij met Service Bus
-- Redis cache voor prestatieoptimalisatie
+Ontwerp en implementeer een e-commerceplatform op basis van microservices:
+- Meerdere API-services (catalogus, bestellingen, betalingen, gebruikers)
+- Integratie van een berichtenwachtrij met Service Bus
+- Redis-cache voor prestatieoptimalisatie
 - Uitgebreide logging en monitoring
 
-**Voorbeeldreferentie**: Zie [Microservices Architecture](../../../examples/container-app/microservices) voor een leervoorbeeld met twee diensten en implementatiehandleiding. Wachtrijen, persistentie, authenticatie, betalingsverwerking en productiehardening zijn aparte projecttaken.
+**Referentievoorbeeld**: Zie [Microservices-architectuur](../../../examples/container-app/microservices) voor een leervoorbeeld met twee services en een implementatiehandleiding. Wachtrijen, persistentie, verificatie, betalingsverwerking en productieversteviging zijn afzonderlijke projectonderdelen.
 
-**Opleveringen**:
+**Op te leveren resultaten**:
 - Volledige microservices-architectuur
-- Communicatiepatronen tussen diensten
-- Prestatie testen en optimalisatie
-- Productieklaar beveiligingsimplementatie
+- Patronen voor communicatie tussen services
+- Prestatietests en optimalisatie
+- Beveiligingsimplementatie klaar voor productie
 
 ## Beoordeling en certificering
 
-### Kenniscontroles
+### Kennistoetsen
 
-Voltooi deze beoordelingen na elke module:
+Voer deze beoordelingen na elke module uit:
 
-**Module 1 Beoordeling**: Basisconcepten en installatie
+**Beoordeling van module 1**: Basisconcepten en installatie
 - Meerkeuzevragen over kernconcepten
 - Praktische installatie- en configuratietaken
 - Eenvoudige implementatieoefening
 
-**Module 2 Beoordeling**: Configuratie en omgevingen
-- Scenario’s voor omgevingsbeheer
-- Oefeningen voor probleemoplossing in configuratie
+**Beoordeling van module 2**: Configuratie en omgevingen
+- Scenario's voor omgevingsbeheer
+- Oefeningen voor het oplossen van configuratieproblemen
 - Implementatie van beveiligingsconfiguratie
 
-**Module 3 Beoordeling**: Implementatie en provisioning
-- Uitdagingen in infrastructuurontwerp
-- Scenario’s voor multi-service implementatie
+**Beoordeling van module 3**: Implementatie en inrichting
+- Uitdagingen op het gebied van infrastructuurontwerp
+- Scenario's voor implementaties met meerdere services
 - Oefeningen voor prestatieoptimalisatie
 
-**Module 4 Beoordeling**: Validatie vóór implementatie
-- Casestudies over capaciteitsplanning
-- Scenario’s voor kostenoptimalisatie
-- Implementatie van validatiepijplijnen
+**Beoordeling van module 4**: Validatie vóór implementatie
+- Casestudy's over capaciteitsplanning
+- Scenario's voor kostenoptimalisatie
+- Implementatie van een validatiepipeline
 
-**Module 5 Beoordeling**: Probleemoplossing en debugging
-- Oefeningen in probleemdiagnose
-- Taken voor monitoringimplementatie
+**Beoordeling van module 5**: Problemen oplossen en debuggen
+- Oefeningen voor probleemanalyse
+- Taken voor het implementeren van monitoring
 - Simulaties van incidentrespons
 
-**Module 6 Beoordeling**: Geavanceerde onderwerpen
-- Ontwerp van CI/CD-pijplijnen
-- Ontwikkeling van aangepaste templates
-- Scenario’s enterprise-architectuur
+**Beoordeling van module 6**: Geavanceerde onderwerpen
+- CI/Ontwerp van CD-pipelines
+- Ontwikkeling van aangepaste sjablonen
+- Scenario's voor bedrijfsarchitectuur
 
-### Eindproject
+### Afsluitend capstoneproject
 
-Ontwerp en implementeer een complete oplossing die beheersing van alle concepten aantoont:
+Ontwerp en implementeer een volledige oplossing die aantoont dat je alle concepten beheerst:
 
 **Vereisten**:
-- Multi-tier applicatiearchitectuur
+- Applicatiearchitectuur met meerdere lagen
 - Meerdere implementatieomgevingen
 - Uitgebreide monitoring en waarschuwingen
-- Implementatie van beveiliging en compliance
+- Implementatie van beveiliging en naleving
 - Kostenoptimalisatie en prestatieafstemming
-- Volledige documentatie en runbooks
+- Volledige documentatie en draaiboeken
 
-**Evaluatiecriteria**:
-- Kwaliteit van technische implementatie
-- Volledigheid van documentatie
-- Naleving van beveiliging en beste praktijken
+**Beoordelingscriteria**:
+- Kwaliteit van de technische implementatie
+- Volledigheid van de documentatie
+- Naleving van beveiligingsrichtlijnen en best practices
 - Prestatie- en kostenoptimalisatie
 - Effectiviteit van probleemoplossing en monitoring
 
-## Studiebronnen en referenties
+## Studiemateriaal en referenties
 
 ### Officiële documentatie
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Documentatie van Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Bicep-documentatie](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### Communitybronnen
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+- [Galerie met AZD-sjablonen](https://azure.github.io/awesome-azd/)
+- [GitHub-organisatie Azure-Samples](https://github.com/Azure-Samples)
+- [GitHub-repository van Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Oefenomgevingen
-- [Azure Free Account](https://azure.microsoft.com/free/)
-- [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
+- [Gratis Azure-account](https://azure.microsoft.com/free/)
+- [Gratis Azure DevOps-abonnement](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
-### Aanvullende tools
+### Aanvullende hulpmiddelen
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Studieplanningsaanbevelingen
+## Aanbevolen studieschema's
 
-### Voltijdstudie (8 weken)
-- **Weken 1-2**: Modules 1-2 (Aan de slag, Configuratie)
-- **Weken 3-4**: Modules 3-4 (Implementatie, Voorafgaande validatie)
-- **Weken 5-6**: Modules 5-6 (Probleemoplossing, Geavanceerde onderwerpen)
-- **Weken 7-8**: Praktische projecten en eindbeoordeling
+### Voltijds studeren (8 weken)
+- **Week 1-2**: Modules 1-2 (Aan de slag, configuratie)
+- **Week 3-4**: Modules 3-4 (Implementatie, validatie vóór implementatie)
+- **Week 5-6**: Modules 5-6 (Probleemoplossing, geavanceerde onderwerpen)
+- **Week 7-8**: Praktijkprojecten en eindbeoordeling
 
-### Deeltijdstudie (16 weken)
-- **Weken 1-4**: Module 1 (Aan de slag)
-- **Weken 5-7**: Module 2 (Configuratie en omgevingen)
-- **Weken 8-10**: Module 3 (Implementatie en provisioning)
-- **Weken 11-12**: Module 4 (Validatie vóór implementatie)
-- **Weken 13-14**: Module 5 (Probleemoplossing en debugging)
-- **Weken 15-16**: Module 6 (Geavanceerde onderwerpen en beoordeling)
+### Deeltijds studeren (16 weken)
+- **Week 1-4**: Module 1 (Aan de slag)
+- **Week 5-7**: Module 2 (Configuratie en omgevingen)
+- **Week 8-10**: Module 3 (Implementatie en inrichting)
+- **Week 11-12**: Module 4 (Validatie vóór implementatie)
+- **Week 13-14**: Module 5 (Problemen oplossen en debuggen)
+- **Week 15-16**: Module 6 (Geavanceerde onderwerpen en beoordeling)
 
 ---
 
-## Voortgangsregistratie en beoordelingskader
+## Voortgang bijhouden en beoordelingskader
 
-### Checklist hoofdstukafwerking
+### Checklist voor het afronden van hoofdstukken
 
-Volg je voortgang per hoofdstuk met deze meetbare resultaten:
+Houd je voortgang per hoofdstuk bij met deze meetbare resultaten:
 
-#### 📚 Hoofdstuk 1: Basis & snelle start
-- [ ] **Installatie voltooid**: AZD geïnstalleerd en gecontroleerd op jouw platform
-- [ ] **Eerste implementatie**: Template todo-nodejs-mongo succesvol geïmplementeerd
-- [ ] **Omgevingsconfiguratie**: Eerste omgevingsvariabelen geconfigureerd
-- [ ] **Resource navigatie**: Verkenning van geïmplementeerde resources in Azure Portal
-- [ ] **Beheersing commando's**: Vertrouwd met basis AZD-commando's
+#### 📚 Hoofdstuk 1: Basis en snelle start
+- [ ] **Installatie voltooid**: AZD geïnstalleerd en gecontroleerd op je platform
+- [ ] **Eerste implementatie**: De todo-nodejs-mongo-sjabloon succesvol geïmplementeerd
+- [ ] **Omgeving instellen**: De eerste omgevingsvariabelen geconfigureerd
+- [ ] **Resources verkennen**: Geïmplementeerde resources in Azure Portal verkend
+- [ ] **Opdrachten beheersen**: Vertrouwd met de basisopdrachten van AZD
 
-#### 🤖 Hoofdstuk 2: AI-first ontwikkeling  
-- [ ] **AI-template implementatie**: Azure-search-openai-demo succesvol geïmplementeerd
-- [ ] **RAG-implementatie**: Document indexering en ophalen geconfigureerd
-- [ ] **Modelconfiguratie**: Meerdere AI-modellen opgezet voor verschillende doeleinden
-- [ ] **AI-monitoring**: Application Insights geïmplementeerd voor AI workloads
-- [ ] **Prestatieoptimalisatie**: AI-applicatieprestaties geoptimaliseerd
+#### 🤖 Hoofdstuk 2: AI-gerichte ontwikkeling  
+- [ ] **Implementatie van AI-sjabloon**: azure-search-openai-demo succesvol geïmplementeerd
+- [ ] **RAG-implementatie**: Indexering en ophalen van documenten geconfigureerd
+- [ ] **Modelconfiguratie**: Meerdere AI-modellen met verschillende doelen ingesteld
+- [ ] **AI-monitoring**: Application Insights voor AI-workloads geïmplementeerd
+- [ ] **Prestatieoptimalisatie**: De prestaties van de AI-applicatie afgestemd
 
-#### ⚙️ Hoofdstuk 3: Configuratie & authenticatie
-- [ ] **Multi-omgeving opzet**: Dev, staging en prod omgevingen geconfigureerd
-- [ ] **Beveiligingsimplementatie**: Beheerde identiteit authenticatie opgezet
-- [ ] **Geheimenbeheer**: Integratie van Azure Key Vault voor gevoelige data
-- [ ] **Parameterbeheer**: Omgevingsspecifieke configuraties gemaakt
-- [ ] **Authenticatiemeester**: Veilige toegangs­patronen geïmplementeerd
+#### ⚙️ Hoofdstuk 3: Configuratie en verificatie
+- [ ] **Configuratie van meerdere omgevingen**: dev-, staging- en prod-omgevingen geconfigureerd
+- [ ] **Beveiliging implementeren**: Verificatie met beheerde identiteit ingesteld
+- [ ] **Geheimen beheren**: Azure Key Vault geïntegreerd voor gevoelige gegevens
+- [ ] **Parameters beheren**: Omgevingsspecifieke configuraties gemaakt
+- [ ] **Verificatie beheersen**: Veilige toegangspatronen geïmplementeerd
 
-#### 🏗️ Hoofdstuk 4: Infrastructure as Code & implementatie
-- [ ] **Creatie aangepaste templates**: Template voor multi-service applicatie gebouwd
-- [ ] **Bicep-meesterschap**: Modulaire, herbruikbare infrastructuurcomponenten gemaakt
-- [ ] **Automatisering implementatie**: Pre/post implementatie hooks geïmplementeerd
-- [ ] **Architectuurontwerp**: Complexe microservices architectuur geïmplementeerd
-- [ ] **Template-optimalisatie**: Templates geoptimaliseerd voor prestaties en kosten
+#### 🏗️ Hoofdstuk 4: Infrastructure as Code en implementatie
+- [ ] **Aangepaste sjabloon maken**: Een sjabloon voor een applicatie met meerdere services gebouwd
+- [ ] **Bicep beheersen**: Modulaire, herbruikbare infrastructuuronderdelen gemaakt
+- [ ] **Implementatie automatiseren**: Pre-/en post-implementatiehooks geïmplementeerd
+- [ ] **Architectuur ontwerpen**: Een complexe microservices-architectuur geïmplementeerd
+- [ ] **Sjablonen optimaliseren**: Sjablonen geoptimaliseerd voor prestaties en kosten
 
-#### 🎯 Hoofdstuk 5: Multi-agent AI-oplossingen
-- [ ] **Retail architectuuranalyse**: Ontbrekende applicatiecomponenten geïdentificeerd en planning voor implementatie en validatie gemaakt
-- [ ] **Agentaanpassing**: Gedrag van Customer- en Inventory-agent aangepast
-- [ ] **Architectuurschaling**: Load balancing en autoscaling geïmplementeerd
-- [ ] **Productiemonitoring**: Uitgebreide monitoring en waarschuwingen opgezet
-- [ ] **Prestatieafstemming**: Prestaties van multi-agent systeem geoptimaliseerd
+#### 🎯 Hoofdstuk 5: AI-oplossingen met meerdere agents
+- [ ] **Beoordeling van retailarchitectuur**: Ontbrekende applicatieonderdelen geïdentificeerd en de implementatie en validatie ervan gepland
+- [ ] **Agents aanpassen**: Het gedrag van de Customer- en Inventory-agents gewijzigd
+- [ ] **Architectuur schalen**: Taakverdeling en automatisch schalen geïmplementeerd
+- [ ] **Productiemonitoring**: Uitgebreide monitoring en waarschuwingen ingesteld
+- [ ] **Prestaties afstemmen**: De prestaties van het systeem met meerdere agents geoptimaliseerd
 
 #### 🔍 Hoofdstuk 6: Validatie en planning vóór implementatie
-- [ ] **Capaciteitsanalyse**: Brongegevens voor applicatievereisten geanalyseerd
+- [ ] **Capaciteitsanalyse**: Resourcevereisten voor toepassingen geanalyseerd
 - [ ] **SKU-optimalisatie**: Kosteneffectieve serviceniveaus geselecteerd
-- [ ] **Validatie-automatisering**: Voorafgaande controlescripts geïmplementeerd
-- [ ] **Kostenplanning**: Implementatiekostenramingen en budgetten gemaakt
-- [ ] **Risicobeoordeling**: Implementatierisico's geïdentificeerd en gemitigeerd
+- [ ] **Validatieautomatisering**: Scripts voor controles vóór implementatie geïmplementeerd
+- [ ] **Kostenplanning**: Kostenramingen en budgetten voor implementaties opgesteld
+- [ ] **Risicobeoordeling**: Implementatierisico's geïdentificeerd en beperkt
 
-#### 🚨 Hoofdstuk 7: Probleemoplossing & debugging
-- [ ] **Diagnostische vaardigheden**: Met succes opzettelijk kapotte implementaties gedebugd
-- [ ] **Loganalyse**: Effectief gebruik gemaakt van Azure Monitor en Application Insights
-- [ ] **Prestatieafstemming**: Trage applicaties geoptimaliseerd
-- [ ] **Herstelprocedures**: Backup- en rampenherstelprocessen geïmplementeerd
-- [ ] **Monitoringopzet**: Proactieve monitoring en waarschuwingen gemaakt
+#### 🚨 Hoofdstuk 7: Problemen oplossen en debuggen
+- [ ] **Diagnostische vaardigheden**: Opzettelijk defecte implementaties succesvol gedebugd
+- [ ] **Loganalyse**: Azure Monitor en Application Insights effectief gebruikt
+- [ ] **Prestatieafstemming**: Trage toepassingen geoptimaliseerd
+- [ ] **Herstelprocedures**: Back-up en herstel na noodgevallen geïmplementeerd
+- [ ] **Monitoring instellen**: Proactieve monitoring en waarschuwingen ingesteld
 
-#### 🏢 Hoofdstuk 8: Productie- & enterprise-patronen
+#### 🏢 Hoofdstuk 8: Productie- en enterprisepatronen
 - [ ] **Enterprisebeveiliging**: Uitgebreide beveiligingspatronen geïmplementeerd
-- [ ] **Governancekader**: Azure Policy en resourcebeheer opgezet
+- [ ] **Governancekader**: Azure Policy en resourcebeheer ingesteld
 - [ ] **Geavanceerde monitoring**: Dashboards en geautomatiseerde waarschuwingen gemaakt
 - [ ] **CI/CD-integratie**: Geautomatiseerde implementatiepijplijnen gebouwd
-- [ ] **Complianceimplementatie**: Voldoet aan enterprise-complianceregels
+- [ ] **Compliance-implementatie**: Voldaan aan de compliancevereisten van de onderneming
 
 ### Leertijdlijn en mijlpalen
 
-#### Week 1-2: Fundament leggen
-- **Mijlpaal**: Eerste AI-applicatie geïmplementeerd met AZD
-- **Validatie**: Werkende applicatie toegankelijk via publieke URL
-- **Vaardigheden**: Basis AZD-workflows en AI-service-integratie
+#### Week 1-2: De basis leggen
+- **Mijlpaal**: Eerste AI-toepassing implementeren met AZD
+- **Validatie**: Werkende toepassing bereikbaar via een openbare URL
+- **Vaardigheden**: Basisworkflows met AZD en integratie van AI-services
 
-#### Week 3-4: Beheersing van configuratie
-- **Mijlpaal**: Multi-omgeving implementatie met veilige authenticatie
-- **Validatie**: Zelfde applicatie geïmplementeerd in dev/staging/prod
+#### Week 3-4: Configuratie beheersen
+- **Mijlpaal**: Implementatie in meerdere omgevingen met veilige verificatie
+- **Validatie**: Dezelfde toepassing geïmplementeerd in dev/staging/prod
 - **Vaardigheden**: Omgevingsbeheer en beveiligingsimplementatie
 
 #### Week 5-6: Expertise in infrastructuur
-- **Mijlpaal**: Aangepaste template voor complexe multi-service applicatie
-- **Validatie**: Herbruikbare template geïmplementeerd door een teamlid
-- **Vaardigheden**: Bicep-meesterschap en infrastructuurautomatisering
+- **Mijlpaal**: Aangepaste sjabloon voor een complexe toepassing met meerdere services
+- **Validatie**: Herbruikbare sjabloon geïmplementeerd door een ander teamlid
+- **Vaardigheden**: Bicep beheersen en infrastructuur automatiseren
 
 #### Week 7-8: Geavanceerde AI-implementatie
-- **Mijlpaal**: Productieklaar multi-agent AI-oplossing
-- **Validatie**: Systeem verwerkt echte werklast met monitoring
-- **Vaardigheden**: Orkestratie van multi-agent systemen en prestatieoptimalisatie
+- **Mijlpaal**: Productierijpe AI-oplossing met meerdere agents
+- **Validatie**: Systeem dat een belasting uit de praktijk aankan en wordt gemonitord
+- **Vaardigheden**: Orkestratie van meerdere agents en prestatieoptimalisatie
 
-#### Week 9-10: Productieklaar maken
-- **Mijlpaal**: Implementatie op ondernemingsniveau met volledige compliance
-- **Validatie**: Behaald veiligheidsbeoordeling en audit kostenoptimalisatie
+#### Week 9-10: Klaar voor productie
+- **Mijlpaal**: Implementatie op enterpriseniveau die volledig aan de compliancevereisten voldoet
+- **Validatie**: Slaagt voor de beveiligingsbeoordeling en audit voor kostenoptimalisatie
 - **Vaardigheden**: Governance, monitoring en CI/CD-integratie
 
 ### Beoordeling en certificering
 
 #### Methoden voor kennisvalidatie
-1. **Praktische Implementaties**: Werkende applicaties voor elk hoofdstuk
-2. **Code Reviews**: Template- en configuratiekwaliteitsbeoordeling
-3. **Probleemoplossing**: Storingsscenario's en oplossingen
-4. **Peer Teaching**: Leg concepten uit aan andere leerlingen
-5. **Communitybijdrage**: Deel templates of verbeteringen
+1. **Praktische implementaties**: Werkende toepassingen voor elk hoofdstuk
+2. **Codebeoordelingen**: Beoordeling van de kwaliteit van sjablonen en configuraties
+3. **Probleemoplossing**: Scenario's voor probleemoplossing en oplossingen
+4. **Kennis delen met anderen**: Concepten uitleggen aan andere cursisten
+5. **Bijdragen aan de community**: Sjablonen of verbeteringen delen
 
-#### Resultaten voor Professionele Ontwikkeling
-- **Portfolio Projecten**: Leerimplementaties en architectuuroefeningen; productierijpheid vereist aparte implementatie en beoordeling
-- **Technische Vaardigheden**: Industrie-standaard AZD- en AI-implementatie-expertise
-- **Probleemoplossend Vermogen**: Onafhankelijke storingsdiagnose en optimalisatie
-- **Erkenning in de Community**: Actieve deelname aan de Azure ontwikkelaarscommunity
-- **Carrièrevooruitgang**: Vaardigheden direct toepasbaar voor cloud- en AI-functies
+#### Resultaten voor professionele ontwikkeling
+- **Portfolioprojecten**: Leerimplementaties en architectuuroefeningen; productiegereedheid vereist een afzonderlijke implementatie en beoordeling
+- **Technische vaardigheden**: Expertise in AZD en AI-implementatie volgens industriestandaarden
+- **Probleemoplossend vermogen**: Zelfstandig problemen oplossen en optimaliseren
+- **Erkenning binnen de community**: Actieve deelname aan de Azure-community voor ontwikkelaars
+- **Loopbaanontwikkeling**: Vaardigheden die direct toepasbaar zijn in cloud- en AI-functies
 
-#### Succesindicatoren
-- **Implementatiesuccespercentage**: >95% succesvolle implementaties
-- **Oplostijd Storingen**: <30 minuten voor veelvoorkomende problemen
+#### Successtatistieken
+- **Succespercentage van implementaties**: >95% succesvolle implementaties
+- **Tijd voor probleemoplossing**: <30 minuten voor veelvoorkomende problemen
 - **Prestatieoptimalisatie**: Aantoonbare verbeteringen in kosten en prestaties
-- **Beveiligingsbeoordeling**: Documenteer controles en resterende lacunes tegen de vereisten van uw organisatie; cursusafsluiting certificeert geen naleving
-- **Kennisoverdracht**: Vermogen om andere ontwikkelaars te begeleiden
+- **Beveiligingsbeoordeling**: Documenteer de maatregelen en resterende hiaten ten opzichte van de vereisten van uw organisatie; het voltooien van de cursus certificeert geen compliance
+- **Kennisoverdracht**: Andere ontwikkelaars kunnen begeleiden
 
-### Voortdurend Leren en Communitybetrokkenheid
+### Continu leren en betrokkenheid bij de community
 
-#### Blijf Actueel
-- **Azure Updates**: Volg de release-opmerkingen van Azure Developer CLI
-- **Community Evenementen**: Neem deel aan Azure- en AI-ontwikkelaarsbijeenkomsten
+#### Blijf op de hoogte
+- **Azure-updates**: Volg de releaseopmerkingen van Azure Developer CLI
+- **Community-evenementen**: Neem deel aan evenementen voor Azure- en AI-ontwikkelaars
 - **Documentatie**: Draag bij aan communitydocumentatie en voorbeelden
-- **Feedbackcyclus**: Geef feedback over cursusinhoud en Azure-diensten
+- **Feedbackcyclus**: Geef feedback over de cursusinhoud en Azure-services
 
 #### Loopbaanontwikkeling
-- **Professioneel Netwerk**: Verbind met Azure- en AI-experts
-- **Spreekmogelijkheden**: Presenteer inzichten op conferenties of bijeenkomsten
-- **Open Source Bijdrage**: Draag bij aan AZD-templates en tools
-- **Mentorschap**: Begeleid andere ontwikkelaars in hun AZD-leertraject
+- **Professioneel netwerk**: Kom in contact met Azure- en AI-experts
+- **Spreekmogelijkheden**: Deel wat u hebt geleerd op conferenties of bijeenkomsten
+- **Bijdragen aan opensourcesoftware**: Draag bij aan AZD-sjablonen en -hulpprogramma's
+- **Mentorschap**: Begeleid andere ontwikkelaars tijdens hun leertraject met AZD
 
 ---
 
 **Hoofdstuknavigatie:**
-- **📚 Cursus Startpagina**: [AZD Voor Beginners](../README.md)
-- **📖 Begin met Leren**: [Hoofdstuk 1: Basis & Snelle Start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Voortgangsbewaking**: Volg je voortgang door het uitgebreide 8-hoofdstukken leertraject
+- **📚 Startpagina van de cursus**: [AZD voor beginners](../README.md)
+- **📖 Begin met leren**: [Hoofdstuk 1: De basis en een snelle start](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Voortgang bijhouden**: Volg uw voortgang in het uitgebreide leertraject van 8 hoofdstukken
 - **🤝 Community**: [Azure Discord](https://discord.gg/microsoft-azure) voor ondersteuning en discussie
 
-**Studie Voortgangsbewaking**: Gebruik deze gestructureerde gids om Azure Developer CLI te beheersen via progressief, praktisch leren met meetbare resultaten en voordelen voor professionele ontwikkeling.
+**Studievoortgang bijhouden**: Gebruik deze gestructureerde gids om Azure Developer CLI onder de knie te krijgen met stapsgewijs, praktisch leren, meetbare resultaten en voordelen voor uw professionele ontwikkeling.
 
 ---
 

@@ -1,51 +1,55 @@
-# Chương 8: Mẫu Sản Xuất & Doanh Nghiệp
+# Chương 8: Mẫu hình sản xuất và doanh nghiệp
 
-**📚 Khóa học**: [AZD For Beginners](../../README.md) | **⏱️ Thời lượng**: 2-3 giờ | **⭐ Độ phức tạp**: Nâng cao
+**📚 Khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md) | **⏱️ Thời lượng**: 2-3 giờ | **⭐ Độ phức tạp**: Nâng cao
 
 ---
 
 ## Tổng quan
 
-Chương này đề cập đến các mẫu triển khai sẵn sàng cho doanh nghiệp, tăng cường bảo mật, giám sát và tối ưu chi phí cho khối lượng công việc AI trong môi trường sản xuất.
+Chương này trình bày các mẫu hình triển khai sẵn sàng cho doanh nghiệp, tăng cường bảo mật, giám sát và tối ưu hóa chi phí cho khối lượng công việc AI trong môi trường sản xuất.
 
-Đây là tài liệu tham khảo kiến trúc, không phải mẫu triển khai sản xuất hoàn chỉnh có thể dùng ngay. Các ví dụ bỏ qua các chi tiết tích hợp phải được cung cấp và kiểm thử trong ứng dụng của bạn; việc đọc checklist không chứng nhận sự sẵn sàng cho sản xuất.
+Đây là tài liệu tham khảo về kiến trúc, không phải mẫu triển khai sản xuất hoàn chỉnh. Các ví dụ chưa bao gồm những chi tiết tích hợp mà bạn cần bổ sung và kiểm thử trong ứng dụng của mình; việc đọc danh sách kiểm tra không chứng nhận rằng hệ thống đã sẵn sàng cho môi trường sản xuất.
 
-> **Cập nhật Foundry GA (2026-11-09):** Sử dụng `azd >= 1.37.0` và gói `microsoft.foundry` 1.0 đã phát hành cho workflow Foundry; các đánh giá được cài riêng. Xem [phạm vi phát hành và di cư](production-ai-practices.md#recent-release-changes-and-fixes) và [ví dụ pipeline có xác thực](production-ai-practices.md#cicd-pipeline-configuration). Đây là rà soát tài liệu, không phải xác nhận triển khai trực tiếp hay trạng thái GA cho các tính năng xem trước tùy chọn.
+> **Cập nhật Foundry GA (2026-11-09):** Sử dụng `azd >= 1.37.0` và `microsoft.foundry` gói 1.0 đã phát hành chính thức cho quy trình làm việc Foundry; các hoạt động đánh giá được cài đặt riêng. Xem [phạm vi phát hành và hướng dẫn di chuyển](production-ai-practices.md#recent-release-changes-and-fixes) và [ví dụ về pipeline có xác thực](production-ai-practices.md#cicd-pipeline-configuration). Đây là đánh giá tài liệu, không phải xác thực triển khai trực tiếp hay tuyên bố chung rằng các tính năng xem trước tùy chọn đã phát hành chính thức.
+
+> **Bằng chứng mẫu (2026-12-10):** Xem [bản ghi xác thực azd 1.40.2](../../examples/VALIDATION.md)
+> để biết các bước kiểm tra ứng dụng trực tiếp cụ thể và những thiếu sót còn lại. Các bước kiểm tra đó không
+> chứng minh hệ thống đã sẵn sàng cho môi trường sản xuất, có khả năng phục hồi hay đã triển khai các mẫu hình ở đây.
 
 ## Mục tiêu học tập
 
-Sau khi hoàn thành chương này, bạn sẽ:
-- Triển khai các ứng dụng đa khu vực để tăng độ bền vững
-- Thực hiện các mẫu bảo mật doanh nghiệp
-- Cấu hình giám sát toàn diện
-- Tối ưu hóa chi phí quy mô lớn
-- Thiết lập pipeline CI/CD với AZD
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Triển khai ứng dụng có khả năng phục hồi trên nhiều khu vực
+- Áp dụng các mẫu hình bảo mật cho doanh nghiệp
+- Cấu hình hoạt động giám sát toàn diện
+- Tối ưu hóa chi phí ở quy mô lớn
+- Thiết lập pipeline CI/CD bằng AZD
 
 ---
 
-## 📚 Các bài học
+## 📚 Bài học
 
 | # | Bài học | Mô tả | Thời gian |
 |---|--------|-------------|------|
-| 1 | [Thực hành AI trong sản xuất](production-ai-practices.md) | Mẫu triển khai doanh nghiệp | 90 phút |
+| 1 | [Thực hành AI trong môi trường sản xuất](production-ai-practices.md) | Mẫu hình triển khai cho doanh nghiệp | 90 phút |
 
 ---
 
-## 🚀 Checklist sản xuất
+## 🚀 Danh sách kiểm tra môi trường sản xuất
 
-- [ ] Triển khai đa khu vực để tăng độ bền
-- [ ] Nhận diện quản lý cho xác thực (không dùng khóa)
-- [ ] Application Insights để giám sát
-- [ ] Cấu hình ngân sách và cảnh báo chi phí
-- [ ] Kích hoạt quét bảo mật
-- [ ] Tích hợp pipeline CI/CD
-- [ ] Kế hoạch khôi phục thảm họa
+- [ ] Triển khai trên nhiều khu vực để tăng khả năng phục hồi
+- [ ] Sử dụng danh tính được quản lý để xác thực (không cần khóa)
+- [ ] Sử dụng Application Insights để giám sát
+- [ ] Đã cấu hình ngân sách và cảnh báo chi phí
+- [ ] Đã bật quét bảo mật
+- [ ] CI/Tích hợp pipeline CD
+- [ ] Kế hoạch khôi phục sau thảm họa
 
 ---
 
-## 🏗️ Mẫu kiến trúc
+## 🏗️ Mẫu hình kiến trúc
 
-### Mẫu 1: AI Microservices
+### Mẫu hình 1: AI vi dịch vụ
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Mẫu 2: AI theo sự kiện
+### Mẫu hình 2: AI hướng sự kiện
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Thực hành bảo mật tốt nhất
+## 🔐 Các biện pháp bảo mật tốt nhất
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,20 +87,20 @@ properties: {
 
 ---
 
-## 💰 Tối ưu chi phí
+## 💰 Tối ưu hóa chi phí
 
 | Chiến lược | Ràng buộc chính |
 |----------|---------|
-| Phóng to đến zero (Container Apps) | Đòi hỏi trình kích hoạt phù hợp; dịch vụ khác vẫn phát sinh chi phí |
-| Sử dụng tầng tiêu thụ cho phát triển | So sánh giá dịch vụ đã chọn và khối lượng công việc |
-| Tăng giảm theo lịch trình | Phóng to qua hạ tầng/tự động hóa được hỗ trợ |
-| Đặt chỗ/dung lượng cấp phát | Chỉ khi được hỗ trợ; cam kết có thể tăng chi phí không sử dụng |
+| Thu nhỏ về 0 (Container Apps) | Cần có trình kích hoạt phù hợp; các dịch vụ khác vẫn phát sinh chi phí |
+| Dùng các bậc tiêu thụ cho môi trường phát triển | So sánh giá của các dịch vụ đã chọn và khối lượng công việc |
+| Điều chỉnh quy mô theo lịch | Điều chỉnh quy mô thông qua hạ tầng được hỗ trợ/tự động hóa |
+| Gói đặt trước/dung lượng được cấp phát | Chỉ sử dụng khi được hỗ trợ; các cam kết có thể làm tăng chi phí nhàn rỗi |
 
-Sử dụng [mẫu tài nguyên ngân sách hoàn chỉnh](production-ai-practices.md#2-cost-monitoring-and-budgets) với ngày bắt đầu hợp lệ, phạm vi thanh toán, người nhận và quyền hạn. Ngân sách gửi cảnh báo; không giới hạn chi tiêu. Tiết kiệm dựa trên mức sử dụng đo được và không đảm bảo tỷ lệ phần trăm nào.
+Sử dụng [mẫu tài nguyên ngân sách hoàn chỉnh](production-ai-practices.md#2-cost-monitoring-and-budgets) với ngày bắt đầu hợp lệ, phạm vi thanh toán, người nhận và quyền phù hợp. Ngân sách gửi cảnh báo; không giới hạn chi tiêu. Mức tiết kiệm phụ thuộc vào mức sử dụng được đo lường và không đảm bảo theo tỷ lệ phần trăm cụ thể.
 
 ---
 
-## 📊 Cài đặt giám sát
+## 📊 Thiết lập giám sát
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -113,19 +117,19 @@ az monitor metrics list --resource <resource-id>
 
 ## 🔗 Điều hướng
 
-| Hướng đi | Chương |
+| Hướng | Chương |
 |-----------|---------|
 | **Trước** | [Chương 7: Khắc phục sự cố](../chapter-07-troubleshooting/README.md) |
-| **Hoàn thành Khóa học** | [Trang chính Khóa học](../../README.md) |
+| **Hoàn thành khóa học** | [Trang chủ khóa học](../../README.md) |
 
 ---
 
 ## 📖 Tài nguyên liên quan
 
-- [Hướng dẫn AI Agents](../chapter-02-ai-development/agents.md)
+- [Hướng dẫn về AI Agents](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Giải pháp đa tác nhân](../chapter-05-multi-agent/README.md)
-- [Ví dụ Microservices](../../examples/microservices/README.md)
+- [Giải pháp đa tác tử](../chapter-05-multi-agent/README.md)
+- [Ví dụ về vi dịch vụ](../../examples/microservices/README.md)
 
 ---
 

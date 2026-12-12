@@ -1,54 +1,61 @@
-# Tu Primer Proyecto - Tutorial Práctico
+# Tu primer proyecto: tutorial práctico
 
-**Navegación del Capítulo:**
-- **📚 Inicio del Curso**: [AZD Para Principiantes](../../README.md)
-- **📖 Capítulo Actual**: Capítulo 1 - Fundamentos y Inicio Rápido
-- **⬅️ Anterior**: [Instalación y Configuración](installation.md)
-- **➡️ Siguiente**: [Trae Tu Propia Aplicación](bring-your-own-app.md)
-- **🚀 Próximo Capítulo**: [Capítulo 2: Desarrollo AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Navegación del capítulo:**
+- **📚 Inicio del curso**: [AZD para principiantes](../../README.md)
+- **📖 Capítulo actual**: Capítulo 1: Fundamentos e inicio rápido
+- **⬅️ Anterior**: [Instalación y configuración](installation.md)
+- **➡️ Siguiente**: [Usa tu propia aplicación](bring-your-own-app.md)
+- **🚀 Capítulo siguiente**: [Capítulo 2: Desarrollo con IA como prioridad](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Introducción
 
-¡Bienvenido a tu primer proyecto con Azure Developer CLI! Desplegarás una aplicación de tareas con un frontend en React, una API en Node.js y Azure Cosmos DB. La plantilla conserva el nombre histórico `todo-nodejs-mongo`; su infraestructura actual usa Cosmos DB para NoSQL, así que revisa el README descargado y `infra/` en lugar de inferir la API de base de datos por el nombre.
+Te damos la bienvenida a tu primer proyecto de Azure Developer CLI! Implementarás una aplicación de tareas con un frontend de React, una API de Node.js y Azure Cosmos DB. La plantilla conserva el nombre histórico `todo-nodejs-mongo`; su infraestructura actual usa Cosmos DB for NoSQL, así que revisa el README descargado y `infra/` en lugar de deducir la API de base de datos a partir del nombre.
 
-> Revisado con `azd 1.37.2` y la plantilla pública en noviembre de 2026. Los ejemplos a continuación usan Bash; la extracción JSON también requiere `jq`. Los despliegues en Azure generan costos y no se ejecutaron durante esta revisión.
+> Revisado con `azd 1.37.2` y la plantilla pública en noviembre de 2026. Los ejemplos siguientes usan Bash; la extracción de JSON también requiere `jq`. Las implementaciones en Azure generan cargos y no se ejecutaron durante esta revisión.
 
-## Objetivos de Aprendizaje
+> **Aviso sobre la plantilla archivada (2026-12-10):** Los repositorios externos `todo-*` ahora están archivados. La compatibilidad de sus dependencias
+> y entornos de ejecución/no está verificada por las pruebas de ejemplo actuales de este curso. Para una
+> primera implementación con mantenimiento activo, sigue el
+> tutorial de la API local de Flask
+> [No consideres los comandos de la plantilla anterior que aparecen abajo como la ruta recomendada actualmente.](../../examples/container-app/simple-flask-api/README.md).
+> Objetivos de aprendizaje
 
-Al completar este tutorial, podrás:
-- Dominar el flujo de trabajo de inicialización de proyectos azd usando plantillas
-- Entender la estructura del proyecto Azure Developer CLI y sus archivos de configuración
-- Ejecutar el despliegue completo de la aplicación en Azure con aprovisionamiento de infraestructura
-- Implementar actualizaciones de la aplicación y estrategias de redepliegue
-- Gestionar múltiples entornos para desarrollo y pruebas
-- Aplicar prácticas de limpieza de recursos y gestión de costos
+## Al completar este tutorial, podrás:
 
-## Resultados del Aprendizaje
+Dominar el flujo de inicialización de proyectos de azd mediante plantillas
+- Comprender la estructura de los proyectos de Azure Developer CLI y sus archivos de configuración
+- Implementar aplicaciones completas en Azure, incluido el aprovisionamiento de infraestructura
+- Aplicar estrategias de actualización y nueva implementación de aplicaciones
+- Administrar varios entornos de desarrollo y pruebas
+- Aplicar prácticas de limpieza de recursos y administración de costos
+- Resultados de aprendizaje
 
-Al finalizar, serás capaz de:
-- Inicializar y configurar proyectos azd desde plantillas de forma independiente
-- Navegar y modificar efectivamente las estructuras de proyectos azd
-- Desplegar aplicaciones full-stack en Azure con comandos únicos
-- Diagnosticar problemas comunes de despliegue y autenticación
-- Administrar múltiples entornos de Azure para diferentes etapas de despliegue
-- Implementar flujos de trabajo de despliegue continuo para actualizaciones de aplicaciones
+## Al finalizar, podrás:
 
-## Comenzando
+Inicializar y configurar proyectos de azd a partir de plantillas de forma independiente
+- Explorar y modificar eficazmente las estructuras de proyectos de azd
+- Implementar aplicaciones de pila completa en Azure mediante comandos únicos
+- Solucionar problemas comunes de implementación y autenticación
+- Administrar varios entornos de Azure para distintas etapas de implementación
+- Implementar flujos de trabajo de implementación continua para actualizar aplicaciones
+- Primeros pasos
 
-### Lista de Requisitos Previos
-- ✅ Azure Developer CLI instalado ([Guía de Instalación](installation.md))
-- ✅ Autenticación en AZD completada con `azd auth login`
-- ✅ Git instalado en tu sistema
-- ✅ Node.js 22 LTS (o una versión compatible requerida por la plantilla descargada)
-- ✅ Visual Studio Code (recomendado)
+## Lista de requisitos previos
 
-Antes de continuar, ejecuta el validador de configuración desde la raíz del repositorio:
+### ✅ Azure Developer CLI instalado
+- Guía de instalación ([✅ Autenticación de AZD completada con](installation.md))
+- ✅ Git instalado en el sistema `azd auth login`
+- ✅ Node.js 22 LTS
+- o una versión compatible requerida por la plantilla descargada (✅ Visual Studio Code)
+- recomendado (Antes de continuar, ejecuta el validador de configuración desde la raíz del repositorio:)
 
-**Windows:** `./validate-setup.ps1`
+Windows
 
-**macOS / Linux:** `bash ./validate-setup.sh`
+**macOS:** `./validate-setup.ps1`
 
-### Verifica tu Configuración
+**Linux / Verifica tu configuración:** `bash ./validate-setup.sh`
+
+### Verifica la autenticación opcional de Azure CLI
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Verifica la autenticación opcional de Azure CLI
+### Comprueba la versión de Node.js
 
 ```bash
 az account show
 ```
 
-### Comprueba la versión de Node.js
+### Paso 1: Elige e inicializa una plantilla
 ```bash
 node --version
 ```
 
-## Paso 1: Elegir e Inicializar una Plantilla
+## Empecemos con una popular plantilla de aplicación de tareas que incluye un frontend de React y un backend de API de Node.js.
 
-Comencemos con una plantilla popular de aplicación de tareas que incluye frontend en React y backend API en Node.js.
+¿Qué acaba de ocurrir?
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### ¿Qué Acaba de Suceder?
-- Se descargó el código de la plantilla en tu directorio local
-- Se creó un archivo `azure.yaml` con definiciones de servicios
-- Se configuró el código de infraestructura en el directorio `infra/`
-- Se creó una configuración de entorno
+### Se descargó el código de la plantilla en el directorio local
+- Se creó un archivo
+- con las definiciones de los servicios `azure.yaml` Se configuró el código de infraestructura en el directorio
+- Se creó una configuración del entorno `infra/` Paso 2: Explora la estructura del proyecto
+- Examinemos lo que azd creó:
 
-## Paso 2: Explora la Estructura del Proyecto
+## Deberías ver:
 
-Examinemos lo que azd creó para nosotros:
+Archivos clave que debes conocer
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Deberías ver:
+azure.yaml
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,37 +135,37 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Archivos Clave para Entender
+### : el corazón de tu proyecto de azd:
 
-**azure.yaml** - El núcleo de tu proyecto azd:
+**infra** main.bicep
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Definición de infraestructura:
+**: definición de la infraestructura:/Paso 3: Personaliza tu proyecto** Opcional
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Paso 3: Personaliza tu Proyecto (Opcional)
+## Antes de implementar, puedes personalizar la aplicación: (Modifica el frontend)
 
-Antes de desplegar, puedes personalizar la aplicación:
+Haz un cambio sencillo:
 
-### Modifica el Frontend
+### Configura las variables de entorno
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Haz un cambio simple:
+Estos dos valores personalizados solo demuestran el almacenamiento local. La plantilla estándar no los utiliza
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Configura Variables de Entorno
+### ni
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Estos dos valores personalizados demuestran almacenamiento local únicamente. La plantilla base no consume `WEBSITE_TITLE` ni `API_VERSION`, por lo que no cambian la app. La edición explícita de la fuente arriba cambia el título mostrado.
+, por lo que no modifican la aplicación. La edición explícita del código anterior cambia el título que se muestra. `WEBSITE_TITLE` Paso 4: Implementa en Azure `API_VERSION`Ahora viene la parte emocionante: implementar todo en Azure
 
-## Paso 4: Despliega en Azure
+## ¿Qué ocurre durante la implementación?
 
-Ahora viene la parte emocionante: ¡desplegar todo en Azure!
+El flujo de trabajo aprovisiona la infraestructura y empaqueta!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### ¿Qué Está Pasando Durante el Despliegue?
+### e implementa el código. El orden exacto se puede personalizar mediante
 
-El flujo aprovisiona infraestructura y empaqueta/despliega el código. El orden exacto puede personalizarse mediante `workflows.up` en `azure.yaml`; esta plantilla especifica provisionar seguido de desplegar. No confíes en un orden universal de fases para todas las plantillas.
+en/; esta plantilla especifica primero el aprovisionamiento y luego la implementación. No des por sentado que todas las plantillas siguen un orden universal de fases. `workflows.up` Resultado esperado `azure.yaml`Paso 5: Prueba tu aplicación
 
-### Salida Esperada
+### Accede a tu aplicación
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Paso 5: Prueba tu Aplicación
+## Haz clic en la URL proporcionada en el resultado de la implementación o consúltala cuando quieras:
 
-### Accede a tu Aplicación
-Haz clic en la URL proporcionada en la salida del despliegue, o consíguela en cualquier momento:
+### Prueba la aplicación de tareas
+Añade un elemento de tarea
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Prueba la App de Tareas
-1. **Agrega un ítem a la lista** - Haz clic en "Agregar tarea" y escribe una tarea
-2. **Marca como completado** - Marca los ítems completados
-3. **Elimina ítems** - Borra las tareas que ya no necesites
+### : haz clic en «Add Todo» e introduce una tarea
+1. **Márcalo como completado** : marca las tareas completadas
+2. **Elimina elementos** : elimina las tareas que ya no necesites
+3. **Supervisa tu aplicación** ✅ Verifica tu implementación
 
-### Monitorea tu Aplicación
+### Antes de continuar, sigue esta breve lista de comprobación para confirmar que todo funciona realmente; no des por sentado que «la implementación se completó correctamente» significa que «la aplicación funciona»:
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Verifica tu Despliegue
+### La implementación se considera verificada cuando
 
-Antes de continuar, realiza esta rápida lista de verificación para confirmar que todo realmente funciona—no asumas que "despliegue exitoso" significa "app funciona":
+muestra una URL de punto de conexión accesible
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**El despliegue se verifica cuando:**
-- ✅ `azd show` lista una URL de endpoint accesible
-- ✅ La URL se abre en tu navegador sin errores
-- ✅ Las funciones principales funcionan (agregar/completar/eliminar una tarea)
-- ✅ `azd monitor --logs` muestra solicitudes llegando sin errores inesperados
+**✅ La URL se abre en el navegador sin errores:**
+- ✅ `azd show` ✅ Las funciones principales funcionan
+- añadir
+- completar (eliminar una tarea/muestra que llegan solicitudes sin errores inesperados/Si alguna comprobación falla, ve a)
+- ✅ `azd monitor --logs` Capítulo 7: Solución de problemas
 
-Si alguna verificación falla, dirígete a [Capítulo 7: Solución de Problemas](../chapter-07-troubleshooting/README.md).
+Paso 6: Haz cambios y vuelve a implementar [Hagamos un cambio y veamos lo fácil que es actualizar la aplicación:](../chapter-07-troubleshooting/README.md).
 
-## Paso 6: Haz Cambios y Redepliega
+## Modifica la API
 
-Hagamos un cambio y veamos qué tan fácil es actualizar:
+Añade un encabezado de respuesta personalizado:
 
-### Modifica la API
+### Implementa solo los cambios de código
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Agrega un encabezado de respuesta personalizado:
+Paso 7: Administra varios entornos
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Despliega Solo los Cambios de Código
+### Crea un entorno de pruebas para probar los cambios antes de producción:
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Paso 7: Gestiona Múltiples Entornos
+## Comparación de entornos
 
-Crea un entorno de staging para probar cambios antes de producción:
+Paso 8: Limpia los recursos
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Comparación de Entornos
+### Cuando termines de experimentar, limpia los recursos para evitar cargos continuos:
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Paso 8: Limpia Recursos
+## Aplicación clásica y aplicación con IA: el mismo flujo de trabajo
 
-Cuando termines de experimentar, limpia para evitar cargos continuos:
+Acabas de implementar una aplicación web tradicional. Pero ¿y si quisieras implementar una aplicación con IA, por ejemplo, una aplicación de chat respaldada por Microsoft Foundry Models?
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Aplicación Clásica vs. Aplicación con IA: Mismo Flujo de Trabajo
+## La buena noticia:
 
-Acabas de desplegar una aplicación web tradicional. Pero, ¿qué pasa si quieres desplegar una aplicación con IA—por ejemplo, una app de chat basada en Microsoft Foundry Models?
+el flujo de trabajo es idéntico
 
-La buena noticia: **el flujo es idéntico.**
+Paso **Aplicación clásica de tareas.**
 
-| Paso | App de Tareas Clásica | App de Chat con IA |
+| Aplicación de chat con IA | Inicializar | directorio vacío |
 |------|-----------------|-------------|
-| Inicializar (directorio vacío) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Autenticar | `azd auth login` | `azd auth login` |
-| Desplegar | `azd up` | `azd up` |
-| Monitorear | `azd monitor` | `azd monitor` |
-| Limpiar | `azd down --force --purge` | `azd down --force --purge` |
+| Autenticar (Implementar) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Supervisar | `azd auth login` | `azd auth login` |
+| Limpiar | `azd up` | `azd up` |
+| Los comandos del ciclo de vida son los mismos, pero los requisitos previos varían. Una plantilla de IA puede requerir acceso a modelos, cuota regional, ingesta de datos y configuración adicional. Lee su README antes de implementar; | `azd monitor` | `azd monitor` |
+| no puede proporcionar los permisos ni la cuota que falten. | `azd down --force --purge` | `azd down --force --purge` |
 
-Los comandos del ciclo de vida son iguales, pero los requisitos previos difieren. Una plantilla IA puede requerir acceso a modelos, cuota regional, ingestión de datos y configuración adicional. Lee su README antes del despliegue; `azd up` no puede suministrar permisos o cuotas faltantes.
+Este es el principio fundamental de azd: `azd up` un flujo de trabajo para cualquier carga de trabajo
 
-Este es el principio central de azd: **un flujo, cualquier carga de trabajo.** Las habilidades practicadas en este tutorial—inicialización, despliegue, monitoreo, redepliegue y limpieza—se aplican igual a aplicaciones y agentes de IA.
+Las habilidades que practicaste en este tutorial —inicializar, implementar, supervisar, volver a implementar y limpiar— se aplican por igual a las aplicaciones y los agentes de IA. **Lo que has aprendido.** ¡Felicidades
 
 ---
 
-## Lo Que Has Aprendido
+## Has logrado:
 
-¡Felicidades! Has:
-- ✅ Inicializado un proyecto azd desde plantilla
-- ✅ Exploraste la estructura del proyecto y archivos clave
-- ✅ Desplegado una aplicación full-stack en Azure
-- ✅ Realizado cambios de código y redeplegado
-- ✅ Gestionado múltiples entornos
-- ✅ Limpiado los recursos
+✅ Inicializar un proyecto de azd a partir de una plantilla! ✅ Explorar la estructura del proyecto y los archivos clave
+- ✅ Implementar una aplicación de pila completa en Azure
+- ✅ Hacer cambios en el código y volver a implementarlo
+- ✅ Administrar varios entornos
+- ✅ Limpiar los recursos
+- 🎯 Ejercicios de validación de habilidades
+- Ejercicio 1: Implementa otra plantilla
 
-## 🎯 Ejercicios para Validar Habilidades
+## 15 minutos
 
-### Ejercicio 1: Despliega una Plantilla Diferente (15 minutos)
-**Objetivo**: Demostrar dominio de azd init y flujo de despliegue
+### Objetivo (Demostrar dominio de azd init y del flujo de trabajo de implementación)
+**Criterios de éxito**: La aplicación se implementa sin errores
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Criterios de Éxito:**
-- [ ] La aplicación despliega sin errores
-- [ ] Se puede acceder a la URL de la aplicación en el navegador
-- [ ] La aplicación funciona correctamente (agregar/eliminar tareas)
-- [ ] Todos los recursos se limpian exitosamente
+**Se puede acceder a la URL de la aplicación desde el navegador:**
+- [ ] La aplicación funciona correctamente
+- [ ] añadir
+- [ ] eliminar tareas (Se limpiaron correctamente todos los recursos/Ejercicio 2: Personaliza la configuración)
+- [ ] 20 minutos
 
-### Ejercicio 2: Personaliza Configuración (20 minutos)
-**Objetivo**: Practicar almacenamiento de valores de entorno local sin confundirlo con configuración en tiempo de ejecución
+### Objetivo (Practicar el almacenamiento local de valores de entorno sin confundirlo con la configuración en tiempo de ejecución)
+**Criterios de éxito**: El entorno personalizado se creó correctamente
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Criterios de Éxito:**
-- [ ] Entorno personalizado creado exitosamente
-- [ ] Variables de entorno configuradas y recuperables
-- [ ] `azd env get-value APP_TITLE` imprime `My Custom Todo App`
-- [ ] Puede explicar por qué estos valores no cambian la app base a menos que el código/infraestructura los consuma
+**Las variables de entorno se establecieron y se pueden recuperar:**
+- [ ] muestra
+- [ ] Puedes explicar por qué estos valores no cambian la aplicación estándar, a menos que el código
+- [ ] `azd env get-value APP_TITLE` o la infraestructura los utilicen `My Custom Todo App`
+- [ ] Ejercicio 3: Flujo de trabajo con varios entornos/25 minutos
 
-### Ejercicio 3: Flujo Multi-Entorno (25 minutos)
-**Objetivo**: Dominar gestión de entornos y estrategias de despliegue
+### Objetivo (Dominar la administración de entornos y las estrategias de implementación)
+**Criterios de éxito**: Se crearon dos entornos con configuraciones distintas
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Criterios de Éxito:**
-- [ ] Se crean dos entornos con configuraciones diferentes
-- [ ] Ambos entornos desplegados exitosamente
-- [ ] Se puede cambiar entre entornos usando `azd env select`
-- [ ] Las variables de entorno difieren entre ambientes
-- [ ] Ambos entornos limpiados exitosamente
+**Ambos entornos se implementaron correctamente:**
+- [ ] Puedes cambiar de entorno mediante
+- [ ] Las variables de entorno difieren entre los entornos
+- [ ] Se limpiaron correctamente ambos entornos `azd env select`
+- [ ] 📊 Tu progreso
+- [ ] Tiempo invertido
 
-## 📊 Tu Progreso
+## 60-90 minutos
 
-**Tiempo Invertido**: ~60-90 minutos  
-**Habilidades Adquiridas**:
-- ✅ Inicialización de proyectos basado en plantillas
-- ✅ Aprovisionamiento de recursos Azure
-- ✅ Flujos de despliegue de aplicaciones
-- ✅ Gestión de entornos
-- ✅ Gestión de configuración
-- ✅ Limpieza de recursos y gestión de costos
+**Habilidades adquiridas**: ~✅ Inicialización de proyectos basada en plantillas  
+**✅ Aprovisionamiento de recursos de Azure**:
+- ✅ Flujos de trabajo de implementación de aplicaciones
+- ✅ Administración de entornos
+- ✅ Administración de la configuración
+- ✅ Limpieza de recursos y administración de costos
+- Siguiente nivel
+- Ya estás preparado para consultar
 
-**Siguiente Nivel**: ¡Estás listo para la [Guía de Configuración](../chapter-03-configuration/configuration.md) para aprender patrones avanzados de configuración!
+**Guía de configuración**: y aprender patrones de configuración avanzados [Solución de problemas comunes](../chapter-03-configuration/configuration.md) Errores de autenticación!
 
-## Solución de Problemas Comunes
+## Errores de implementación
 
-### Errores de Autenticación
+### Conflictos de nombres de recursos
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Fallos de Despliegue
+### Puerto
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Conflictos de Nombres de Recursos
+### Problemas de red
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Problemas de Puerto/Red
+### Pasos siguientes/Ahora que completaste tu primer proyecto, explora estos temas avanzados:
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Próximos Pasos
+## 1. Personaliza la infraestructura
 
-Ahora que completaste tu primer proyecto, explora estos temas avanzados:
+Infraestructura como código
 
-### 1. Personaliza Infraestructura
-- [Infraestructura como Código](../chapter-04-infrastructure/provisioning.md)
-- [Agregar infraestructura de base de datos](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### Añade infraestructura de base de datos
+- [2. Configura CI](../chapter-04-infrastructure/provisioning.md)
+- [CD](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Configura CI/CD
-- [Guía de Despliegue](../chapter-04-infrastructure/deployment-guide.md) - Flujos completos de CI/CD
-- [Documentación Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Configuración de pipelines
+### Guía de implementación/: flujos de trabajo completos de CI
+- [CD](../chapter-04-infrastructure/deployment-guide.md) Documentación de Azure Developer CLI/: configuración de canalizaciones
+- [3. Prácticas recomendadas para producción](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) Guía de implementación
 
-### 3. Mejores Prácticas en Producción
-- [Guía de Despliegue](../chapter-04-infrastructure/deployment-guide.md) - Seguridad, rendimiento y monitoreo
+### : seguridad, rendimiento y supervisión
+- [4. Explora más plantillas](../chapter-04-infrastructure/deployment-guide.md) Recursos adicionales
 
-### 4. Explora Más Plantillas
+### Materiales de aprendizaje
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Recursos Adicionales
+## Documentación de Azure Developer CLI
 
-### Materiales de Aprendizaje
-- [Documentación Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Centro de Arquitectura Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Marco Well-Architected de Azure](https://learn.microsoft.com/en-us/azure/well-architected/)
+### Centro de arquitectura de Azure
+- [Marco de buena arquitectura de Azure](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Comunidad y soporte](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Developer CLI en GitHub](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Comunidad y Soporte
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Comunidad Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+### Comunidad de desarrolladores de Azure
+- [Stack Overflow: azure-developer-cli](https://github.com/Azure/azure-dev)
+- [Plantillas y ejemplos](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Galería oficial de plantillas](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Plantillas y Ejemplos
-- [Galería Oficial de Plantillas](https://azure.github.io/awesome-azd/)
-- [Contribuciones de Plantillas de la Comunidad](https://github.com/Azure/awesome-azd)
-- [Origen Plantilla de Tareas](https://github.com/Azure-Samples/todo-nodejs-mongo)
-
----
-
-**¡Felicidades por completar tu primer proyecto azd!** Ahora estás listo para construir y desplegar aplicaciones increíbles en Azure con confianza.
+### Contribuciones de plantillas de la comunidad
+- [Código fuente de la plantilla de tareas](https://azure.github.io/awesome-azd/)
+- [¡Felicidades por completar tu primer proyecto de azd](https://github.com/Azure/awesome-azd)
+- [Ahora estás listo para crear e implementar aplicaciones increíbles en Azure con confianza.](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Navegación del Capítulo:**
-- **📚 Inicio del Curso**: [AZD Para Principiantes](../../README.md)
-- **📖 Capítulo Actual**: Capítulo 1 - Fundamentos y Inicio Rápido
-- **⬅️ Anterior**: [Instalación y Configuración](installation.md)
-- **➡️ Siguiente**: [Trae Tu Propia Aplicación](bring-your-own-app.md)
-- **🚀 Próximo Capítulo**: [Capítulo 2: Desarrollo AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Navegación del capítulo!** Inicio del curso
+
+---
+
+**AZD para principiantes:**
+- **📚 Capítulo actual**: [Capítulo 1: Fundamentos e inicio rápido](../../README.md)
+- **📖 ️ Anterior**: Instalación y configuración
+- **⬅️ Siguiente**: [Usa tu propia aplicación](installation.md)
+- **➡Capítulo siguiente**: [Capítulo 2: Desarrollo con IA como prioridad](bring-your-own-app.md)
+- **🚀 Siguiente capítulo**: [Capítulo 2: Desarrollo con IA como prioridad](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

@@ -27,13 +27,13 @@ megosztott perzisztens tárolót igényel. Az API nem rendelkezik hitelesítéss
 
 ## Előfeltételek
 
-- [Jelenlegi stabil azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (a vizsgálat idején kiadott verzió: 1.37.2).
+- [azd jelenlegi stabil verziója](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (az ellenőrzés idején validált kiadás, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) ellenőrzéshez.
-- Docker a daemon futtatásával; szükséges az alapértelmezett helyi képfelépítéshez.
-- Azure-előfizetés, erőforrás létrehozási jogosultságok, és Container Apps régiós kvóta.
-- Bash a lentebb használatos parancsokhoz (vagy PowerShell megfelelője).
-- Python 3.11 opcionális helyi fejlesztéshez.
+- Futó démonnal rendelkező Docker; ez szükséges az alapértelmezett helyi lemezkép-fordításhoz.
+- Azure-előfizetés, erőforrások létrehozásához és szerepkörök hozzárendeléséhez szükséges engedélyek, valamint a Container Apps régiókvótája.
+- Bash az alábbi parancsokhoz (vagy azzal egyenértékű PowerShell).
+- Python 3.15 az opcionális helyi fejlesztéshez.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Az első telepítés egy publikus hello-world képet használ, amely a 80-as por
 szolgáltatás telepítéséhez, ami a képet, ingress-t és probe-okat 8000-es portra váltja.
 Ne töröld ezeket a telepítési paramétereket.
 
+Az integrációhoz a fő Bicep-bemenetek továbbra is `environmentName`, `location`,
+és az opcionális `apiImage`. `main.parameters.json` ezeket a következőhöz rendeli: `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, valamint `SERVICE_API_IMAGE_NAME` (a bootstrap tartalékmegoldással).
+A szolgáltatás telepítése a fő kimeneteket használja fel `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, valamint `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Használja `API_NAME`, `API_ENDPOINT`, valamint `AZURE_RESOURCE_GROUP` ellenőrzéshez.
+Nincsenek új, felhasználó által megadott hitelesítő adatok vagy kiépítési paraméterek.
+
 ## CRUD ellenőrzése
 
 Futtasd a következőket egymás után, miközben ugyanaz a replika aktív marad:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Siker: POST 201, olvasás/PUT 200, DELETE 204 test nélkül, majd hiányzó elem 404.
-Hibás/ nem objektum JSON vagy üres név 400-as választ ad.
-Ha egy elem eltűnik a kérések között, ellenőrizd az újraindítást vagy a nulla skálázást;
-ez szándékos in-memory korlátozás, nem perzisztencia hiánya.
+Sikeres: POST 201, olvasás/PUT 200, DELETE 204 törzs nélkül, majd hiányzó elem esetén 404.
+Hibás/nem objektum típusú JSON, üres/nem karakterlánc típusú name vagy nem karakterlánc típusú description
+400-at ad vissza. A hibás kérések nem hoznak létre és nem módosítanak elemeket.
+Ha egy elem eltűnik a kérések között, ellenőrizze, történt-e újraindítás vagy nullára skálázás;
+ez szándékos, memóriában tárolási korlátozás, nem perzisztencia.
 
 | Endpoint | Módszerek |
 |---|---|
@@ -115,6 +124,12 @@ stdout naplókhoz használd a Container Apps/Log Analytics-et.
 Szerkeszd a `infra/app/api.bicep` fájlt CPU/memória, replika korlátok vagy skálázási szabályok miatt, majd
 futtassa `azd up`. Az alapértelmezett értékek 0,5 vCPU, 1 GiB, minimum 0 / maximum 1 replika,
 és az HTTP küszöbérték 50 egyidejű kérés. A skálázás nullára hidegindítási késleltetést okozhat.
+
+A tárolóregisztrációs adatbázis rendszergazdai jelszavai le vannak tiltva. Az alkalmazás a privát lemezképeket a saját
+felügyelt identitásával és egy, a tárolóregisztrációs adatbázis hatókörére korlátozott `AcrPull` hozzárendeléssel tölti le. Tartsa meg az identitást
+és a szerepkör-hozzárendelést az alkalmazásmodullal együtt, amikor ezt a példát átalakítja.
+A környezetnevek legfeljebb 25 karakter hosszúak lehetnek, hogy a létrehozott alkalmazás neve beleférjen a
+Container Apps 32 karakteres korlátjába.
 
 Tetszőleges `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` vagy
 `SCALE_TO_ZERO_TIMEOUT` értékek **nincsenek bekötve ehhez a sablonhoz vagy alkalmazáshoz**.
@@ -144,6 +159,7 @@ Ebben a példa könyvtárban:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Vagy építse meg és futtassa a tényleges képet:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+A forráskódteszt várt eredménye: öt teszt sikeres. Ezek a CRUD-műveleteket, a hibás JSON-t,
+az érvénytelen bemenet módosítás nélküli kezelését, az állapotellenőrzést és a hiányzó útvonalakat fedik le. A konténerkép nem root felhasználóként, egy
+Gunicorn workerrel fut; ne növeld a workerek számát a
+folyamaton belüli szótár lecserélése nélkül. Lásd a [verzió- és HTTP-tesztelési útmutatót](../README.md#versions-and-local-regression-checks)
+a rögzített kiadásokhoz, hivatalos hivatkozásokhoz, tükörkonfigurációhoz és valós konténeres tesztekhez.
 
 Csak kódváltoztatás esetén az első telepítés után futtassa az `azd deploy api`-ot.
 Bicep változásokhoz futtassa az `azd up`-et az újratervezéshez és telepítéshez.

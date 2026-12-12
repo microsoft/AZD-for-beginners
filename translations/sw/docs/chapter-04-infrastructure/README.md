@@ -1,22 +1,24 @@
-# Sura ya 4: Miundombinu kama Msimbo & Utekelezaji
+# Sura ya 4: Miundombinu kama Msimbo na Usambazaji
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: masaa 2-3 ya kusoma; ruhusu muda wa ziada kwa mazoezi ya utekelezaji | **⭐ Ugumu**: Kiwiliwili
+**📚 Kozi**: [AZD For Beginners](../../README.md) | **⏱️ Muda**: Saa 2–3 za kusoma; tenga muda wa ziada kwa mazoezi ya usambazaji | **⭐ Ugumu**: Wastani
 
 ---
 
 ## Muhtasari
 
-Sura hii inashughulikia mifumo ya Miundombinu kama Msimbo (IaC) kwa kutumia templeti za Bicep, utayarishaji wa rasilimali, na mikakati ya utekelezaji kwa kutumia Azure Developer CLI.
+Sura hii inahusu Miundombinu kama Msimbo (IaC) na miundo ya Bicep, utoaji wa rasilimali, na mikakati ya usambazaji kwa kutumia Azure Developer CLI.
 
-> Lengo la ukaguzi wa amri na usanidi: `azd 1.37.2` (Novemba 2026). Utoaji wa Azure wa moja kwa moja haukukamilishwa wakati wa ukaguzi.
+> **Wigo wa mapitio:** Amri za sura hii zilipitiwa kulingana na `azd 1.37.2` mnamo Novemba.
+> Uthibitishaji tofauti wa sampuli wa [Uthibitishaji wa sampuli wa Desemba](../../examples/VALIDATION.md) hutumia
+> `azd 1.40.2` na unajumuisha ukaguzi teule wa Azure wa moja kwa moja, si kila kipande cha somo.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utajua:
-- Kuelewa muundo na sintaksia ya templeti za Bicep
-- Kutayarisha rasilimali za Azure kwa kutumia `azd provision`
-- Kuweka programu kwenye mtandao kwa kutumia `azd deploy`
-- Kutekeleza mikakati ya utekelezaji ya blue-green na rolling
+Baada ya kukamilisha sura hii, utaweza:
+- Kuelewa muundo na sintaksia ya violezo vya Bicep
+- Kutoa rasilimali za Azure kwa kutumia `azd provision`
+- Kusambaza programu kwa kutumia `azd deploy`
+- Kutumia mikakati ya usambazaji ya blue-green na rolling
 
 ---
 
@@ -24,20 +26,21 @@ Kwa kumaliza sura hii, utajua:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Utayarishaji wa Rasilimali](provisioning.md) | Usimamizi wa rasilimali za Azure kwa kutumia AZD | Dakika 45 |
-| 2 | [Mwongozo wa Utekelezaji](deployment-guide.md) | Mikakati ya kuweka programu mtandaoni | Dakika 45 |
-| 3 | [Kuunda Templeti Yako](custom-templates.md) | Jenga na chapisha templeti za azd zinazoweza kutumika tena | Dakika 30 |
+| 1 | [Kutoa Rasilimali](provisioning.md) | Usimamizi wa rasilimali za Azure kwa AZD | Dakika 45 |
+| 2 | [Mwongozo wa Usambazaji](deployment-guide.md) | Mikakati ya usambazaji wa programu | Dakika 45 |
+| 3 | [Kuandika Kiolezo Chako Mwenyewe](custom-templates.md) | Kuunda na kuchapisha violezo vya azd vinavyoweza kutumika tena | Dakika 30 |
 
 ---
 
-## 🚀 Mwanzo wa Haraka
+## 🚀 Anza Haraka
+
+Kutoka kwenye mzizi wa hazina, tumia sampuli ya Flask inayotunzwa huku Docker ikiwa inaendeshwa.
+Kagua kwanza, kisha toa rasilimali na usambaze katika mazingira uliyochagua ya kujifunzia pekee.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Vinginevyo, `azd up` huunganisha utoaji wa rasilimali na usambazaji; usiiendeshe kama
+Hatua ya ziada inayohitajika. Baada ya uthibitishaji, kagua `azd down` na uthibitishe
+kuondolewa kwa rasilimali za mazingira yaliyochaguliwa.
 
 ---
 
@@ -76,27 +84,27 @@ my-project/
 | Amri | Maelezo |
 |---------|-------------|
 | `azd init` | Anzisha mradi |
-| `azd provision` | Tengeneza rasilimali za Azure |
-| `azd deploy` | Tekeleza msimbo wa programu |
-| `azd up` | andaa + tekeleza |
-| `azd down` | Futa rasilimali zote |
+| `azd provision` | Unda rasilimali za Azure |
+| `azd deploy` | Sambaza msimbo wa programu |
+| `azd up` | toa rasilimali + sambaza |
+| `azd down` | Kagua na ufute rasilimali zinazosimamiwa za mazingira yaliyochaguliwa |
 
 ---
 
-## 🔗 Uvukeji
+## 🔗 Urambazaji
 
 | Mwelekeo | Sura |
 |-----------|---------|
-| **Iliyopita** | [Sura ya 3: Usanidi](../chapter-03-configuration/README.md) |
-| **Inayofuata** | [Sura ya 5: Suluhisho za Wakala Wengi](../chapter-05-multi-agent/README.md) |
+| **Iliyotangulia** | [Sura ya 3: Usanidi](../chapter-03-configuration/README.md) |
+| **Inayofuata** | [Sura ya 5: Suluhisho za Mawakala Wengi](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 Rasilimali Zinazohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Ukaguzi Kabla ya Utekelezaji](../chapter-06-pre-deployment/README.md)
-- [Mifano ya Programu za Kontena](../../examples/container-app/README.md)
-- [Mfano wa Programu ya Database](../../examples/database-app/README.md)
+- [Ukaguzi Kabla ya Usambazaji](../chapter-06-pre-deployment/README.md)
+- [Mifano ya Container App](../../examples/container-app/README.md)
+- [Mfano wa Programu ya Hifadhidata](../../examples/database-app/README.md)
 
 ---
 

@@ -1,52 +1,67 @@
 # Przewodnik do nauki — kompleksowe cele edukacyjne
 
-**Nawigacja ścieżki nauki**
+**Nawigacja po ścieżce nauki**
 - **📚 Strona główna kursu**: [AZD dla początkujących](../README.md)
 - **📖 Rozpocznij naukę**: [Rozdział 1: Podstawy i szybki start](../README.md#-chapter-1-foundation--quick-start)
 - **🎯 Śledzenie postępów**: [Ukończenie kursu](../README.md#-course-completion--certification)
 
 ## Wprowadzenie
 
-Ten kompleksowy przewodnik do nauki zawiera uporządkowane cele edukacyjne, kluczowe pojęcia, ćwiczenia praktyczne i materiały do sprawdzania wiedzy, które pomogą Ci opanować Azure Developer CLI (azd). Korzystaj z tego przewodnika, aby śledzić postępy i upewnić się, że omówiono wszystkie istotne tematy.
+Ten kompleksowy przewodnik do nauki zawiera uporządkowane cele edukacyjne, kluczowe pojęcia, ćwiczenia praktyczne i materiały do oceny, które pomogą Ci opanować Azure Developer CLI (azd). Korzystaj z tego przewodnika, aby śledzić postępy i upewnić się, że omówiono wszystkie niezbędne zagadnienia.
 
 ## Cele nauki
 
-Po ukończeniu tego przewodnika będziesz potrafić:
-- Opanować wszystkie podstawowe i zaawansowane zagadnienia dotyczące Azure Developer CLI
-- Rozwinąć praktyczne umiejętności wdrażania aplikacji na platformie Azure i zarządzania nimi
-- Nabrać pewności w rozwiązywaniu problemów z wdrożeniami i ich optymalizacji
-- Zrozumieć praktyki wdrażania gotowe do użycia w środowisku produkcyjnym oraz kwestie bezpieczeństwa
+Po ukończeniu tego przewodnika do nauki będziesz potrafić:
+- Opanować wszystkie podstawowe i zaawansowane koncepcje Azure Developer CLI
+- Rozwijać praktyczne umiejętności wdrażania aplikacji platformy Azure i zarządzania nimi
+- Zyskać pewność w rozwiązywaniu problemów z wdrożeniami i ich optymalizacji
+- Rozumieć sprawdzone praktyki wdrażania produkcyjnego oraz zagadnienia związane z bezpieczeństwem
 
 ## Efekty nauki
 
-Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
-- Projektować, wdrażać i zarządzać kompletnymi architekturami aplikacji za pomocą azd
+Po ukończeniu wszystkich sekcji tego przewodnika do nauki będziesz potrafić:
+- Projektować, wdrażać i zarządzać kompletnymi architekturami aplikacji przy użyciu azd
 - Wdrażać kompleksowe strategie monitorowania, zabezpieczeń i optymalizacji kosztów
-- Samodzielnie rozwiązywać złożone problemy z wdrożeniami
+- Samodzielnie rozwiązywać złożone problemy z wdrażaniem
 - Tworzyć niestandardowe szablony i współtworzyć społeczność azd
 
 ## Struktura nauki obejmująca 8 rozdziałów
 
+Korzystaj z [datowanego przykładowego rekordu walidacji](../examples/VALIDATION.md) wraz z
+tym przewodnikiem. Grudniową wersją bazową jest **azd 1.40.2**; a minimalna wersja pakietu Foundry wynosi
+**1.37.0** — nie oznacza to, że jest to najnowsza wersja. Test dymny to proste sprawdzenie
+działającej usługi, na przykład sprawdzenie odpowiedzi na żądanie stanu. Samo pomyślne skompilowanie
+nie dowodzi, że usługa została wdrożona ani że działa.
+
+Rozpocznij od [ścieżki nauki dotyczącej aplikacji lokalnej](../examples/README.md#recommended-learning-path).
+Korzystaj z wygenerowanych danych wejściowych i uwierzytelniania tożsamością Microsoft Entra, a nie z zapisanych kluczy API
+ani rzeczywistych danych klientów. Szkielet aplikacji detalicznej i projekty zewnętrzne mają
+odrębne ograniczenia dotyczące implementacji, dostępu pakietów do sieci i wdrażania; korzystaj z
+zarejestrowanych dowodów, aby wybrać ćwiczenie, zamiast zakładać, że każdy przykład
+jest gotowy do uruchomienia bez zmian.
+
 ### Rozdział 1: Podstawy i szybki start (Tydzień 1)
-**Czas trwania**: 30–45 minut | **Poziom trudności**: ⭐
+**Czas trwania**: 75–120 minut, łącznie z pierwszym wdrożeniem | **Poziom trudności**: ⭐
 
 #### Cele nauki
-- Zrozumienie podstawowych pojęć i terminologii Azure Developer CLI
-- Pomyślna instalacja i konfiguracja AZD na używanej platformie deweloperskiej
-- Wdrożenie pierwszej aplikacji przy użyciu istniejącego szablonu
-- Sprawne poruszanie się po interfejsie wiersza poleceń AZD
+- Zrozumieć podstawowe pojęcia i terminologię Azure Developer CLI
+- Pomyślnie zainstalować i skonfigurować AZD na swojej platformie programistycznej
+- Wdrożyć pierwszą aplikację przy użyciu istniejącego szablonu
+- Sprawnie poruszać się po interfejsie wiersza polecenia AZD
 
 #### Kluczowe zagadnienia do opanowania
-- Struktura projektu AZD i jego składniki (azure.yaml, infra/, src/)
+- Struktura i składniki projektu AZD (azure.yaml, infra/, src/)
 - Przepływy pracy wdrażania oparte na szablonach
 - Podstawy konfiguracji środowiska
 - Zarządzanie grupami zasobów i subskrypcjami
 
 #### Ćwiczenia praktyczne
 1. **Weryfikacja instalacji**: Zainstaluj AZD i zweryfikuj instalację za pomocą `azd version`
-2. **Pierwsze wdrożenie**: Pomyślnie wdróż szablon todo-nodejs-mongo
+2. **Pierwsze wdrożenie**: Wdróż [lokalne API Flask](../../../examples/container-app/simple-flask-api) i zweryfikuj jego stan oraz odpowiedzi CRUD; nie zaczynaj od zarchiwizowanych szablonów aplikacji todo
 3. **Konfiguracja środowiska**: Skonfiguruj pierwsze zmienne środowiskowe
-4. **Przeglądanie zasobów**: Przeglądaj wdrożone zasoby w witrynie Azure Portal
+4. **Przeglądanie zasobów**: Przejrzyj wdrożone zasoby w witrynie Azure Portal
+5. **Środowisko programistyczne**: Sprawdź `azd version` w [kontenerze deweloperskim](../docs/chapter-01-foundation/dev-containers.md); rozróżnij pomyślne utworzenie obrazu od konfiguracji po utworzeniu i interaktywnego uruchomienia
+6. **Weryfikacja czyszczenia**: Przejrzyj `azd down` dla wybranego środowiska i potwierdź usunięcie jego zasobów; nie czyść ani nie usuwaj automatycznie ponownie wykorzystywanych projektów
 
 #### Pytania sprawdzające
 - Jakie są podstawowe składniki projektu AZD?
@@ -56,61 +71,62 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 
 ---
 
-### Rozdział 2: Programowanie z priorytetem AI (Tydzień 2)
-**Czas trwania**: 4–5 godzin z warsztatami | **Poziom trudności**: ⭐⭐
+### Rozdział 2: Programowanie z myślą o AI (Tydzień 2)
+**Czas trwania**: 4–5 godzin, łącznie z warsztatami | **Poziom trudności**: ⭐⭐
 
 #### Cele nauki
-- Integracja usług Microsoft Foundry z przepływami pracy AZD
-- Używanie pakietu GA `microsoft.foundry` z AZD 1.37.0+ do tworzenia aplikacji z agentami hostowanymi
-- Wdrażanie aplikacji opartych na AI i ich konfigurowanie
-- Zrozumienie RAG (generowanie wspomagane wyszukiwaniem) oraz wzorców implementacji
-- Zarządzanie wdrożeniami modeli AI i ich skalowaniem
+- Zintegrować usługi Microsoft Foundry z przepływami pracy AZD
+- Używać pakietu GA `microsoft.foundry` z AZD 1.37.0 lub nowszym do programowania agentów hostowanych
+- Wdrażać aplikacje oparte na AI i konfigurować je
+- Zrozumieć wzorce implementacji RAG (generowania wspomaganego wyszukiwaniem) Zarządzać wdrożeniami modeli AI i ich skalowaniem
+- Kluczowe zagadnienia do opanowania
 
-#### Kluczowe zagadnienia do opanowania
+#### Integracja usługi Microsoft Foundry Models i zarządzanie interfejsami API
 - Integracja usługi Microsoft Foundry Models i zarządzanie interfejsami API
-- Konfiguracja AI Search i indeksowania wektorowego
+- Konfiguracja AI Search i indeksowanie wektorowe
 - Strategie wdrażania modeli i planowanie pojemności
 - Monitorowanie aplikacji AI i optymalizacja wydajności
 - Lokalny Agent Inspector a ślady w chmurze, wdrażanie kodu źródłowego i zasoby ewaluacyjne w kontroli wersji
 
 #### Ćwiczenia praktyczne
-1. **Wdrożenie czatu AI**: Wdróż szablon azure-search-openai-demo
-2. **Implementacja RAG**: Skonfiguruj indeksowanie i pobieranie dokumentów
-3. **Konfiguracja modeli**: Skonfiguruj kilka modeli AI do różnych zastosowań
+1. **Czat bez hasła**: Postępuj zgodnie z instrukcjami [lokalnego interfejsu CLI czatu](../../../examples/azure-openai-chat) aby aprowizować przeznaczone dla niego zasoby i zweryfikować syntetyczną odpowiedź oraz historię konwersacji
+2. **Opcjonalny projekt RAG**: Zapoznaj się z [planem wdrożenia Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) przed indeksowaniem wygenerowanych dokumentów; utworzenie obrazu zaplecza nie potwierdza poprawności całej aplikacji
+3. **Konfiguracja modelu**: Skonfiguruj kilka modeli AI do różnych zastosowań
 4. **Monitorowanie AI**: Wdróż usługę Application Insights dla obciążeń AI
-5. **Hostowany agent GA**: Wykonaj instrukcje z przewodnika dotyczącego [hostowanego agenta](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); porównaj odpowiedzi lokalne i z chmury, sprawdź wynik ewaluacji i zweryfikuj, kto odpowiada za czyszczenie zasobów
+5. **Agent hostowany GA**: Postępuj zgodnie z instrukcjami [przewodnika dotyczącego agenta hostowanego](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); porównaj odpowiedzi lokalne i z chmury, przejrzyj wynik ewaluacji i zweryfikuj, kto odpowiada za czyszczenie zasobów
 
 #### Pytania sprawdzające
 - Jak skonfigurować usługi Microsoft Foundry Models w szablonie AZD?
 - Jakie są kluczowe składniki architektury RAG?
-- Jak zarządzać pojemnością modeli AI i ich skalowaniem?
+- Jak zarządzać pojemnością i skalowaniem modeli AI?
 - Jakie metryki monitorowania są istotne dla aplikacji AI?
-- Które rozszerzenia są zawarte w `microsoft.foundry`, i dlaczego ewaluacje są instalowane osobno?
+- Jakie rozszerzenia są zawarte w `microsoft.foundry`, i dlaczego ewaluacje instaluje się osobno?
 - Dlaczego lokalne testy agentów nadal generują opłaty za modele platformy Azure?
-- Co pozostawia po sobie `azd down` przy ponownym użyciu istniejącego projektu Foundry?
+- Co pozostawia `azd down` po ponownym użyciu istniejącego projektu Foundry?
+- Dlaczego działający lokalny interfejs CLI czatu nie potwierdza wdrożenia agenta hostowanego ani aplikacji RAG?
 
 ---
 
 ### Rozdział 3: Konfiguracja i uwierzytelnianie (Tydzień 3)
-**Czas trwania**: 45–60 minut | **Poziom trudności**: ⭐⭐
+**Czas trwania**: 90–150 minut, łącznie z ćwiczeniami integracyjnymi | **Poziom trudności**: ⭐⭐
 
 #### Cele nauki
-- Opanowanie strategii konfiguracji i zarządzania środowiskami
-- Wdrażanie bezpiecznych wzorców uwierzytelniania i tożsamości zarządzanej
-- Porządkowanie zasobów za pomocą właściwych konwencji nazewnictwa
-- Konfigurowanie wdrożeń w wielu środowiskach (dev, staging, prod)
+- Opanować strategie konfiguracji i zarządzania środowiskami
+- Wdrożyć bezpieczne wzorce uwierzytelniania i tożsamość zarządzaną
+- Uporządkować zasoby przy użyciu właściwych konwencji nazewnictwa
+- Skonfigurować wdrożenia w wielu środowiskach (dev, staging, prod)
 
 #### Kluczowe zagadnienia do opanowania
 - Hierarchia środowisk i pierwszeństwo konfiguracji
-- Uwierzytelnianie za pomocą tożsamości zarządzanej i jednostki usługi
-- Integracja z usługą Key Vault na potrzeby zarządzania wpisami tajnymi
+- Tożsamość zarządzana i uwierzytelnianie jednostki usługi
+- Integracja z Key Vault w celu zarządzania wpisami tajnymi
 - Zarządzanie parametrami specyficznymi dla środowiska
 
 #### Ćwiczenia praktyczne
 1. **Konfiguracja wielu środowisk**: Skonfiguruj środowiska dev, staging i prod
-2. **Konfiguracja zabezpieczeń**: Wdróż uwierzytelnianie za pomocą tożsamości zarządzanej
-3. **Zarządzanie wpisami tajnymi**: Zintegruj usługę Azure Key Vault z aplikacją, aby chronić poufne dane
-4. **Zarządzanie parametrami**: Utwórz konfiguracje specyficzne dla środowisk
+2. **Konfiguracja zabezpieczeń**: Wdróż uwierzytelnianie przy użyciu tożsamości zarządzanej
+3. **Zarządzanie wpisami tajnymi**: Zintegruj usługę Azure Key Vault do przechowywania danych wrażliwych
+4. **Zarządzanie parametrami**: Utwórz konfiguracje specyficzne dla środowiska
 
 #### Pytania sprawdzające
 - Jak skonfigurować różne środowiska za pomocą AZD?
@@ -121,34 +137,34 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 ---
 
 ### Rozdział 4: Infrastruktura jako kod i wdrażanie (Tydzień 4–5)
-**Czas trwania**: 1–1,5 godziny | **Poziom trudności**: ⭐⭐⭐
+**Czas trwania**: 2–3 godziny na czytanie; przeznacz dodatkowy czas na wdrażanie | **Poziom trudności**: ⭐⭐⭐
 
 #### Cele nauki
-- Tworzenie i dostosowywanie szablonów infrastruktury Bicep
-- Wdrażanie zaawansowanych wzorców i przepływów pracy wdrażania
-- Zrozumienie strategii aprowizacji zasobów
-- Projektowanie skalowalnych architektur obejmujących wiele usług
+- Tworzyć i dostosowywać szablony infrastruktury Bicep
+- Wdrażać zaawansowane wzorce i przepływy pracy wdrażania
+- Rozumieć strategie aprowizacji zasobów
+- Projektować skalowalne architektury obejmujące wiele usług
 
-- Wdrażanie aplikacji konteneryzowanych za pomocą Azure Container Apps i AZD
+- Wdrażać aplikacje konteneryzowane za pomocą Azure Container Apps i AZD
 
 
 #### Kluczowe zagadnienia do opanowania
-- Struktura szablonów Bicep i sprawdzone metody
+- Struktura szablonów Bicep i sprawdzone praktyki
 - Zależności między zasobami i kolejność wdrażania
 - Pliki parametrów i modularność szablonów
-- Niestandardowe punkty zaczepienia i automatyzacja wdrażania
+- Niestandardowe hooki i automatyzacja wdrażania
 - Wzorce wdrażania aplikacji kontenerowych (szybki start, produkcja, mikrousługi)
 
 #### Ćwiczenia praktyczne
-1. **Tworzenie niestandardowego szablonu**: Utwórz szablon aplikacji obejmującej wiele usług
-2. **Bicep — poziom zaawansowany**: Utwórz modułowe, wielokrotnego użytku składniki infrastruktury
-3. **Automatyzacja wdrażania**: Wdróż punkty zaczepienia przed/i po wdrożeniu
+1. **Tworzenie niestandardowych szablonów**: Utwórz szablon aplikacji obejmującej wiele usług
+2. **Bicep — poziom zaawansowany**: Utwórz modularne, wielokrotnego użytku składniki infrastruktury
+3. **Automatyzacja wdrażania**: Wdrożenie hooków przed/i po wdrożeniu
 4. **Projektowanie architektury**: Wdróż złożoną architekturę mikrousług
-5. **Wdrażanie aplikacji kontenerowej**: Wdróż przykłady [Simple Flask API](../../../examples/container-app/simple-flask-api) i [Microservices Architecture](../../../examples/container-app/microservices) za pomocą AZD
+5. **Wdrażanie aplikacji kontenerowych**: Wdróż [proste API Flask](../../../examples/container-app/simple-flask-api) oraz przykłady [architektury mikrousług](../../../examples/container-app/microservices) przy użyciu AZD
 
 #### Pytania sprawdzające
 - Jak tworzyć niestandardowe szablony Bicep dla AZD?
-- Jakie są sprawdzone metody porządkowania kodu infrastruktury?
+- Jakie są sprawdzone praktyki organizowania kodu infrastruktury?
 - Jak obsługiwać zależności między zasobami w szablonach?
 - Jakie wzorce wdrażania umożliwiają aktualizacje bez przestojów?
 
@@ -158,60 +174,63 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 **Czas trwania**: 2–3 godziny | **Poziom trudności**: ⭐⭐⭐⭐
 
 #### Cele nauki
-- Projektowanie i wdrażanie architektur AI z wieloma agentami
-- Orkiestracja współpracy i komunikacji agentów
-- Wdrażanie gotowych do użycia w środowisku produkcyjnym rozwiązań AI z monitorowaniem
-- Zrozumienie specjalizacji agentów i wzorców przepływu pracy
-- Integracja mikrousług konteneryzowanych jako części rozwiązań z wieloma agentami
+- Projektować i wdrażać architektury AI z wieloma agentami
+- Organizować koordynację i komunikację agentów
+- Określać zakres prac wdrożeniowych i monitorowania wymaganych przed produkcyjnym uruchomieniem
+- Rozumieć specjalizację agentów i wzorce przepływów pracy
+- Integrować mikrousługi konteneryzowane jako część rozwiązań wieloagentowych
 
 #### Kluczowe zagadnienia do opanowania
 - Wzorce architektur wieloagentowych i zasady projektowania
 - Protokoły komunikacji agentów i przepływ danych
-- Równoważenie obciążenia i strategie skalowania agentów AI
-- Monitorowanie systemów wieloagentowych w środowisku produkcyjnym
+- Strategie równoważenia obciążenia i skalowania agentów AI
+- Monitorowanie produkcyjne systemów wieloagentowych
 - Komunikacja między usługami w środowiskach konteneryzowanych
 
 #### Ćwiczenia praktyczne
-1. **Przegląd architektury handlu detalicznego**: Przeanalizuj plan architektury handlu detalicznego i określ, które składniki aplikacji należy zaimplementować przed wdrożeniem
-2. **Dostosowywanie agentów**: Zmodyfikuj zachowanie agentów Customer i Inventory
-3. **Skalowanie architektury**: Wdróż równoważenie obciążenia i automatyczne skalowanie
-4. **Monitorowanie środowiska produkcyjnego**: Skonfiguruj kompleksowe monitorowanie i alerty
-5. **Integracja mikrousług**: Rozszerz przykład [Microservices Architecture](../../../examples/container-app/microservices) o obsługę przepływów pracy opartych na agentach
+1. **Przegląd architektury handlu detalicznego**: Przeanalizuj projekt architektury handlu detalicznego i ustal, które składniki aplikacji trzeba zaimplementować przed wdrożeniem
+2. **Projektowanie agentów**: Określ zachowanie agentów Customer i Inventory jako prace implementacyjne; kontenery rozwiązania handlu detalicznego nie zawierają kodu agentów
+3. **Skalowanie architektury**: Opracuj testy równoważenia obciążenia i przełączania awaryjnego, zamiast zakładać, że są już dostarczone
+4. **Monitorowanie produkcyjne**: Określ wymagania dotyczące monitorowania i alertów; aprowizacja Application Insights nie zapewnia instrumentacji aplikacji
+5. **Integracja mikrousług**: Rozszerz przykład [architektury mikrousług](../../../examples/container-app/microservices) o obsługę przepływów pracy opartych na agentach
+6. **Opcjonalny test dymny modelu**: Przejrzyj detaliczny [kontroler syntetycznego wnioskowania](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) po odrębnie zatwierdzonej aprowizacji; wymagane są wszystkie cztery wdrożenia, a wnioskowanie modelu nie jest kompleksowym testem agenta
 
 #### Pytania sprawdzające
-- Jak projektować skuteczne wzorce komunikacji między agentami?
+- Jak projektować skuteczne wzorce komunikacji wieloagentowej?
 - Jakie kwestie należy uwzględnić przy skalowaniu obciążeń agentów AI?
 - Jak monitorować i debugować systemy AI z wieloma agentami?
 - Jakie wzorce produkcyjne zapewniają niezawodność agentów AI?
 
 ---
 
-### Rozdział 6: Weryfikacja i planowanie przed wdrożeniem (Tydzień 8)
-**Czas trwania**: 1 godzina | **Poziom trudności**: ⭐⭐
+### Rozdział 6: Walidacja i planowanie przed wdrożeniem (Tydzień 8)
+**Czas trwania**: 2–4 godziny na czytanie; przeznacz dodatkowy czas na dostosowanie laboratorium | **Poziom trudności**: ⭐⭐
 
 #### Cele nauki
-- Przeprowadzanie kompleksowego planowania pojemności i weryfikacji zasobów
-- Wybór optymalnych jednostek SKU platformy Azure pod kątem opłacalności
-- Wdrażanie zautomatyzowanych kontroli i weryfikacji przed wdrożeniem
-- Planowanie wdrożeń z uwzględnieniem strategii optymalizacji kosztów
+- Przeprowadzać kompleksowe planowanie pojemności i weryfikację zasobów
+- Wybierać optymalne jednostki SKU platformy Azure pod kątem opłacalności
+- Wdrażać automatyczne kontrole wstępne i walidację
+- Planować wdrożenia z uwzględnieniem strategii optymalizacji kosztów
 
 #### Kluczowe zagadnienia do opanowania
 - Limity przydziałów zasobów platformy Azure i ograniczenia pojemności
 - Kryteria wyboru jednostek SKU i optymalizacja kosztów
-- Zautomatyzowane skrypty weryfikacyjne i testowanie
-- Planowanie wdrożenia i ocena ryzyka
+- Zautomatyzowane skrypty walidacji i testowania
+- Planowanie wdrożeń i ocena ryzyka
 
 #### Ćwiczenia praktyczne
 1. **Analiza pojemności**: Przeanalizuj wymagania dotyczące zasobów swoich aplikacji
-2. **Optymalizacja jednostek SKU**: Porównaj i wybierz opłacalne warstwy usług
-3. **Automatyzacja weryfikacji**: Wdróż skrypty kontroli przed wdrożeniem
-4. **Planowanie kosztów**: Przygotuj szacunki kosztów wdrożenia i budżety
+2. **Optymalizacja SKU**: Porównaj i wybierz opłacalne warstwy usług
+3. **Automatyzacja walidacji**: Wdroż skrypty kontroli przed wdrożeniem
+4. **Planowanie kosztów**: Oszacuj koszty wdrożenia i zaplanuj budżety
 
 #### Pytania sprawdzające
 - Jak zweryfikować pojemność platformy Azure przed wdrożeniem?
-- Jakie czynniki wpływają na wybór jednostek SKU?
-- Jak zautomatyzować weryfikację przed wdrożeniem?
-- Jakie strategie pomagają optymalizować koszty wdrożeń?
+- Jakie czynniki wpływają na wybór jednostki SKU?
+- Jak zautomatyzować walidację przed wdrożeniem?
+- Jakie strategie pomagają optymalizować koszty wdrażania?
+- Dlaczego walidacja ARM i dostępny przydział limitu modelu mogą zakończyć się pomyślnie, mimo że usługa nadal odrzuca aprowizację?
+- Co zrobić, gdy platforma Azure zgłasza ograniczenie aprowizacji na poziomie konta, a nie niedobór pojemności?
 
 ---
 
@@ -219,10 +238,10 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 **Czas trwania**: 1–1,5 godziny | **Poziom trudności**: ⭐⭐
 
 #### Cele nauki
-- Opracowanie systematycznych metod debugowania wdrożeń AZD
-- Rozwiązywanie typowych problemów z wdrożeniami i konfiguracją
-- Debugowanie problemów związanych z AI i problemów z wydajnością
-- Wdrażanie monitorowania i alertów umożliwiających proaktywne wykrywanie problemów
+- Opracować systematyczne podejście do debugowania wdrożeń AZD
+- Rozwiązywać typowe problemy z wdrażaniem i konfiguracją
+- Debugować problemy specyficzne dla AI i problemy z wydajnością
+- Wdrażać monitorowanie i alerty w celu proaktywnego wykrywania problemów
 
 #### Kluczowe zagadnienia do opanowania
 - Techniki diagnostyczne i strategie rejestrowania
@@ -232,14 +251,15 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 
 #### Ćwiczenia praktyczne
 1. **Umiejętności diagnostyczne**: Ćwicz na celowo uszkodzonych wdrożeniach
-2. **Analiza dzienników**: Skutecznie korzystaj z Azure Monitor i Application Insights
-3. **Dostrajanie wydajności**: Optymalizuj aplikacje działające wolno
+2. **Analiza dzienników**: Efektywnie korzystaj z Azure Monitor i Application Insights
+3. **Dostrajanie wydajności**: Optymalizuj aplikacje działające powoli
 4. **Procedury odzyskiwania**: Wdróż tworzenie kopii zapasowych i odzyskiwanie po awarii
+5. **Bezpieczna obsługa awarii**: Usuwaj dane prywatne z diagnostyki; jeśli wystąpi ograniczenie aprowizacji po stronie usługi, przerwij działania i skontaktuj się z pomocą techniczną platformy Azure, zamiast obchodzić je przez zmianę tożsamości, regionów lub interfejsów API
 
 #### Pytania sprawdzające
 - Jakie są najczęstsze awarie wdrożeń AZD?
 - Jak debugować problemy z uwierzytelnianiem i uprawnieniami?
-- Jakie strategie monitorowania pomagają zapobiegać problemom w środowisku produkcyjnym?
+- Jakie strategie monitorowania pomagają zapobiegać problemom produkcyjnym?
 - Jak optymalizować wydajność aplikacji na platformie Azure?
 
 ---
@@ -248,44 +268,44 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 **Czas trwania**: 2–3 godziny | **Poziom trudności**: ⭐⭐⭐⭐
 
 #### Cele nauki
-- Wdrażanie strategii wdrażania klasy korporacyjnej
-- Projektowanie wzorców zabezpieczeń i ram zgodności
-- Ustanawianie monitorowania, ładu i zarządzania kosztami
-- Tworzenie skalowalnych potoków CI/CD z integracją AZD
-- Stosowanie sprawdzonych metod wdrażania aplikacji kontenerowych w środowisku produkcyjnym (zabezpieczenia, monitorowanie, koszty, CI/CD)
+- Wdrażać strategie wdrażania klasy korporacyjnej
+- Projektować wzorce zabezpieczeń i struktury zgodności
+- Ustanawiać monitorowanie, zarządzanie i kontrolę kosztów
+- Tworzyć skalowalne potoki CI/CD z integracją AZD
+- Stosować sprawdzone praktyki produkcyjnych wdrożeń aplikacji kontenerowych (zabezpieczenia, monitorowanie, koszty, CI/CD)
 
 #### Kluczowe zagadnienia do opanowania
-- Wymagania dotyczące zabezpieczeń i zgodności w przedsiębiorstwie
-- Ramy ładu i wdrażanie zasad
+- Wymagania korporacyjne dotyczące zabezpieczeń i zgodności
+- Struktury ładu i wdrażanie zasad
 - Zaawansowane monitorowanie i zarządzanie kosztami
-- CI/CD — integracja i zautomatyzowane potoki wdrażania
+- Integracja CI/CD i zautomatyzowane potoki wdrażania
 - Strategie wdrażania blue-green i canary dla obciążeń konteneryzowanych
 
 #### Ćwiczenia praktyczne
-1. **Zabezpieczenia w przedsiębiorstwie**: Wdróż kompleksowe wzorce zabezpieczeń
-2. **Ramy ładu**: Skonfiguruj Azure Policy i zarządzanie zasobami
+1. **Zabezpieczenia korporacyjne**: Wdróż kompleksowe wzorce zabezpieczeń
+2. **Struktura ładu**: Skonfiguruj Azure Policy i zarządzanie zasobami
 3. **Zaawansowane monitorowanie**: Utwórz pulpity nawigacyjne i zautomatyzowane alerty
-4. **CI/Integracja CD**: Zbuduj zautomatyzowane potoki wdrażania
-5. **Aplikacje kontenerowe w środowisku produkcyjnym**: Zastosuj zabezpieczenia, monitorowanie i optymalizację kosztów w przykładzie [Microservices Architecture](../../../examples/container-app/microservices) przykład
+4. **Integracja CI/CD**: Utwórz zautomatyzowane potoki wdrażania
+5. **Produkcyjne Container Apps**: Zastosuj zabezpieczenia, monitorowanie i optymalizację kosztów w [Architektura mikrousług](../../../examples/container-app/microservices) przykładzie
 
 #### Pytania sprawdzające
-- Jak wdrażać zabezpieczenia klasy korporacyjnej w rozwiązaniach wykorzystujących AZD?
-- Jakie wzorce ładu zapewniają zgodność i kontrolę kosztów?
-- Jak projektować skalowalne monitorowanie systemów produkcyjnych?
+- Jak wdrożyć zabezpieczenia klasy korporacyjnej we wdrożeniach AZD?
+- Jakie wzorce zarządzania zapewniają zgodność i kontrolę kosztów?
+- Jak zaprojektować skalowalne monitorowanie systemów produkcyjnych?
 - Jakie wzorce CI/CD najlepiej sprawdzają się w przepływach pracy AZD?
 
 #### Cele nauki
-- Zrozumienie podstaw i kluczowych pojęć Azure Developer CLI
-- Pomyślna instalacja i konfiguracja azd w środowisku deweloperskim
-- Wykonanie pierwszego wdrożenia przy użyciu istniejącego szablonu
-- Zapoznanie się ze strukturą projektu azd i jego kluczowymi składnikami
+- Poznaj podstawy i kluczowe koncepcje Azure Developer CLI
+- Zainstaluj i skonfiguruj azd w swoim środowisku programistycznym
+- Przeprowadź pierwsze wdrożenie, korzystając z istniejącego szablonu
+- Poznaj strukturę projektu azd i zrozum jego kluczowe składniki
 
-#### Kluczowe zagadnienia do opanowania
+#### Kluczowe koncepcje do opanowania
 - Szablony, środowiska i usługi
 - Struktura konfiguracji azure.yaml
 - Podstawowe polecenia azd (init, up, down, deploy)
 - Zasady infrastruktury jako kodu
-- Uwierzytelnianie i autoryzacja na platformie Azure
+- Uwierzytelnianie i autoryzacja Azure
 
 #### Ćwiczenia praktyczne
 
@@ -301,12 +321,12 @@ Po ukończeniu wszystkich części tego przewodnika będziesz potrafić:
 
 **Ćwiczenie 1.2: Pierwsze wdrożenie**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Ćwiczenie 1.3: Analiza struktury projektu**
@@ -319,11 +339,11 @@ Analyze the following components:
 ```
 
 #### Pytania do samooceny
-1. Jakie są trzy podstawowe pojęcia związane z architekturą azd?
-2. Do czego służy plik azure.yaml?
-3. Jak środowiska pomagają zarządzać różnymi celami wdrożeniowymi?
-4. Jakich metod uwierzytelniania można używać w azd?
-5. Co się stanie po pierwszym uruchomieniu `azd up` ?
+1. Jakie są trzy podstawowe pojęcia architektury azd?
+2. Jaki jest cel pliku azure.yaml?
+3. Jak środowiska pomagają zarządzać różnymi celami wdrożenia?
+4. Jakich metod uwierzytelniania można używać z azd?
+5. Co się dzieje przy pierwszym uruchomieniu `azd up` ?
 
 ---
 
@@ -356,25 +376,25 @@ Analyze the following components:
 ```
 
 #### Pytania do samooceny
-1. Jak azd obsługuje pierwszeństwo zmiennych środowiskowych?
-2. Czym są punkty zaczepienia wdrażania i kiedy należy ich używać?
-3. Jak skonfigurować różne jednostki SKU dla różnych środowisk?
+1. Jak azd obsługuje priorytety zmiennych środowiskowych?
+2. Czym są hooki wdrożeniowe i kiedy należy ich używać?
+3. Jak skonfigurować różne jednostki SKU dla poszczególnych środowisk?
 4. Jakie konsekwencje dla bezpieczeństwa mają różne metody uwierzytelniania?
 5. Jak zarządzać wpisami tajnymi i poufnymi danymi konfiguracyjnymi?
 
 ### Moduł 3: Wdrażanie i aprowizacja (Tydzień 4)
 
 #### Cele nauki
-- Opanowanie przepływów pracy wdrażania i sprawdzonych metod
-- Zrozumienie infrastruktury jako kodu z użyciem szablonów Bicep
-- Wdrażanie złożonych architektur obejmujących wiele usług
-- Optymalizacja wydajności i niezawodności wdrażania
+- Opanuj przepływy pracy wdrożeniowej i sprawdzone metody
+- Poznaj infrastrukturę jako kod z szablonami Bicep
+- Wdrażaj złożone architektury wielousługowe
+- Optymalizuj wydajność i niezawodność wdrożeń
 
-#### Kluczowe zagadnienia do opanowania
+#### Kluczowe koncepcje do opanowania
 - Struktura szablonów Bicep i moduły
-- Zależności między zasobami i kolejność ich wdrażania
+- Zależności i kolejność zasobów
 - Strategie wdrażania (blue-green, aktualizacje kroczące)
-- Wdrażanie w wielu regionach
+- Wdrożenia w wielu regionach
 - Migracje baz danych i zarządzanie danymi
 
 #### Ćwiczenia praktyczne
@@ -409,27 +429,27 @@ Analyze the following components:
 5. Implement data seeding for different environments
 ```
 
-#### Pytania samooceny
-1. Jakie są zalety korzystania z Bicep zamiast szablonów ARM?
-2. Jak obsługiwać migracje bazy danych we wdrożeniach azd?
+#### Pytania do samooceny
+1. Jakie są zalety Bicep w porównaniu z szablonami ARM?
+2. Jak obsługiwać migracje baz danych we wdrożeniach azd?
 3. Jakie strategie umożliwiają wdrożenia bez przestojów?
 4. Jak zarządzać zależnościami między usługami?
-5. Co należy uwzględnić przy wdrożeniach w wielu regionach?
+5. Co należy uwzględnić w przypadku wdrożeń w wielu regionach?
 
 ### Moduł 4: Weryfikacja przed wdrożeniem (Tydzień 5)
 
-#### Cele edukacyjne
-- Wdrażanie kompleksowych kontroli przed wdrożeniem
-- Opanowanie planowania pojemności i weryfikacji zasobów
-- Zrozumienie doboru jednostek SKU i optymalizacji kosztów
-- Tworzenie zautomatyzowanych potoków weryfikacji
+#### Cele nauki
+- Wdrażaj kompleksowe kontrole przed wdrożeniem
+- Opanuj planowanie pojemności i weryfikację zasobów
+- Poznaj wybór jednostek SKU i optymalizację kosztów
+- Twórz zautomatyzowane potoki weryfikacji
 
-#### Kluczowe zagadnienia do opanowania
-- Limity i przydziały zasobów platformy Azure
-- Kryteria doboru jednostek SKU i wpływ na koszty
+#### Kluczowe koncepcje do opanowania
+- Limity przydziału i ograniczenia zasobów Azure
+- Kryteria wyboru jednostek SKU i konsekwencje kosztowe
 - Zautomatyzowane skrypty i narzędzia weryfikacyjne
-- Metody planowania pojemności
-- Testowanie wydajności i optymalizacja
+- Metodyki planowania pojemności
+- Testowanie i optymalizacja wydajności
 
 #### Ćwiczenia praktyczne
 
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Ćwiczenie 4.2: Weryfikacja przed uruchomieniem**
+**Ćwiczenie 4.2: Weryfikacja przed wdrożeniem**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -463,25 +483,25 @@ Analyze the following components:
 5. Set up auto-scaling policies
 ```
 
-#### Pytania samooceny
-1. Jakie czynniki powinny wpływać na decyzje o wyborze jednostek SKU?
-2. Jak sprawdzić dostępność zasobów platformy Azure przed wdrożeniem?
-3. Jakie są kluczowe elementy systemu kontroli przed uruchomieniem?
-4. Jak szacować koszty wdrożenia i kontrolować je?
+#### Pytania do samooceny
+1. Jakie czynniki powinny wpływać na wybór jednostki SKU?
+2. Jak zweryfikować dostępność zasobów Azure przed wdrożeniem?
+3. Jakie są kluczowe elementy systemu kontroli przed wdrożeniem?
+4. Jak szacować i kontrolować koszty wdrożenia?
 5. Jakie monitorowanie jest niezbędne do planowania pojemności?
 
 ### Moduł 5: Rozwiązywanie problemów i debugowanie (Tydzień 6)
 
-#### Cele edukacyjne
-- Opanowanie systematycznych metod rozwiązywania problemów
-- Rozwijanie umiejętności debugowania złożonych problemów z wdrażaniem
-- Wdrażanie kompleksowego monitorowania i alertów
-- Tworzenie procedur reagowania na incydenty i odzyskiwania sprawności
+#### Cele nauki
+- Opanuj systematyczne metody rozwiązywania problemów
+- Rozwijaj umiejętności debugowania złożonych problemów wdrożeniowych
+- Wdrażaj kompleksowe monitorowanie i alerty
+- Twórz procedury reagowania na incydenty i odzyskiwania
 
-#### Kluczowe zagadnienia do opanowania
+#### Kluczowe koncepcje do opanowania
 - Typowe wzorce awarii wdrożeń
-- Techniki analizy i korelowania dzienników
-- Monitorowanie wydajności i optymalizacja
+- Analiza i korelowanie dzienników
+- Monitorowanie i optymalizacja wydajności
 - Wykrywanie incydentów bezpieczeństwa i reagowanie na nie
 - Odzyskiwanie po awarii i ciągłość działania
 
@@ -517,31 +537,31 @@ Analyze the following components:
 5. Document lessons learned and improvements
 ```
 
-#### Pytania samooceny
+#### Pytania do samooceny
 1. Jakie jest systematyczne podejście do rozwiązywania problemów z wdrożeniami azd?
 2. Jak korelować dzienniki z wielu usług i zasobów?
 3. Które metryki monitorowania są najważniejsze dla wczesnego wykrywania problemów?
 4. Jak wdrożyć skuteczne procedury odzyskiwania po awarii?
 5. Jakie są kluczowe elementy planu reagowania na incydenty?
 
-### Moduł 6: Zaawansowane zagadnienia i najlepsze praktyki (Tygodnie 7–8)
+### Moduł 6: Tematy zaawansowane i sprawdzone metody (Tydzień 7–8)
 
-#### Cele edukacyjne
-- Wdrażanie wzorców wdrażania klasy korporacyjnej
-- Integracja CI/i automatyzacja CD
-- Tworzenie niestandardowych szablonów i współtworzenie społeczności
-- Zrozumienie zaawansowanych wymagań dotyczących zabezpieczeń i zgodności
+#### Cele nauki
+- Wdrażaj wzorce wdrożeń klasy korporacyjnej
+- Opanuj integrację CI/CD i automatyzację
+- Opracowuj niestandardowe szablony i współtwórz społeczność
+- Poznaj zaawansowane wymagania dotyczące zabezpieczeń i zgodności
 
-#### Kluczowe zagadnienia do opanowania
-- Wzorce integracji potoków CI/i CD
+#### Kluczowe koncepcje do opanowania
+- CI/Wzorce integracji potoków CD
 - Tworzenie i dystrybucja niestandardowych szablonów
-- Zarządzanie i zgodność w przedsiębiorstwie
+- Zarządzanie korporacyjne i zgodność
 - Zaawansowane konfiguracje sieci i zabezpieczeń
 - Optymalizacja wydajności i zarządzanie kosztami
 
 #### Ćwiczenia praktyczne
 
-**Ćwiczenie 6.1: Integracja CI/i CD**
+**Ćwiczenie 6.1: Integracja CI/CD**
 ```text
 # Implement automated deployment pipelines:
 1. GitHub Actions workflow for azd deployments
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Ćwiczenie 6.2: Tworzenie niestandardowych szablonów**
+**Ćwiczenie 6.2: Tworzenie niestandardowego szablonu**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -571,117 +591,117 @@ Analyze the following components:
 5. Disaster recovery and business continuity
 ```
 
-#### Pytania samooceny
-1. Jak zintegrować azd z istniejącymi przepływami pracy CI/i CD?
+#### Pytania do samooceny
+1. Jak zintegrować azd z istniejącymi przepływami pracy CI/CD?
 2. Jakie kwestie należy uwzględnić przy tworzeniu niestandardowych szablonów?
-3. Jak wdrażać zarządzanie i zgodność w rozwiązaniach opartych na azd?
-4. Jakie są najlepsze praktyki wdrożeń na skalę przedsiębiorstwa?
+3. Jak wdrożyć zarządzanie i zgodność we wdrożeniach azd?
+4. Jakie są sprawdzone metody wdrożeń na skalę korporacyjną?
 5. Jak skutecznie współtworzyć społeczność azd?
 
 ## Projekty praktyczne
 
 ### Projekt 1: Osobista witryna portfolio
-**Poziom trudności**: Początkujący  
+**Poziom złożoności**: Początkujący  
 **Czas trwania**: 1–2 tygodnie
 
-Utwórz i wdróż osobistą witrynę portfolio, korzystając z:
-- Hostingu statycznej witryny w usłudze Azure Storage
+Zbuduj i wdroż osobistą witrynę portfolio, korzystając z:
+- Hostingu witryny statycznej w Azure Storage
 - Konfiguracji domeny niestandardowej
-- Integracji z siecią CDN w celu zapewnienia globalnej wydajności
-- Zautomatyzowanego potoku wdrażania
+- Integracji z CDN zapewniającej globalną wydajność
+- Zautomatyzowanego potoku wdrożeniowego
 
 **Rezultaty**:
 - Działająca witryna wdrożona na platformie Azure
 - Niestandardowy szablon azd do wdrażania portfolio
-- Dokumentacja procesu wdrażania
+- Dokumentacja procesu wdrożenia
 - Analiza kosztów i zalecenia dotyczące optymalizacji
 
 ### Projekt 2: Aplikacja do zarządzania zadaniami
-**Poziom trudności**: Średnio zaawansowany  
+**Poziom złożoności**: Średnio zaawansowany  
 **Czas trwania**: 2–3 tygodnie
 
-Utwórz pełnostosową aplikację do zarządzania zadaniami z:
-- Frontendem React wdrożonym w usłudze App Service
-- Backendowym interfejsem API Node.js z uwierzytelnianiem
-- Bazą danych PostgreSQL z migracjami
-- Monitorowaniem Application Insights
+Utwórz pełnostosową aplikację do zarządzania zadaniami, która obejmuje:
+- Frontend React wdrożony w App Service
+- Backend API Node.js z uwierzytelnianiem
+- Bazę danych PostgreSQL z migracjami
+- Monitorowanie za pomocą Application Insights
 
 **Rezultaty**:
 - Kompletna aplikacja z uwierzytelnianiem użytkowników
 - Schemat bazy danych i skrypty migracji
-- Pulpity nawigacyjne monitorowania i reguły alertów
-- Konfiguracja wdrożeń w wielu środowiskach
+- Pulpity monitorowania i reguły alertów
+- Konfiguracja wdrożenia w wielu środowiskach
 
 ### Projekt 3: Platforma e-commerce oparta na mikrousługach
-**Poziom trudności**: Zaawansowany  
+**Poziom złożoności**: Zaawansowany  
 **Czas trwania**: 4–6 tygodni
 
 Zaprojektuj i zaimplementuj platformę e-commerce opartą na mikrousługach:
-- Wiele usług API (katalogu, zamówień, płatności i użytkowników)
-- Integracja kolejki komunikatów z usługą Service Bus
-- Pamięć podręczna Redis w celu optymalizacji wydajności
+- Wiele usług API (katalog, zamówienia, płatności, użytkownicy)
+- Integracja kolejki komunikatów z Service Bus
+- Pamięć podręczna Redis optymalizująca wydajność
 - Kompleksowe rejestrowanie i monitorowanie
 
-**Przykład referencyjny**: Zobacz [architekturę mikrousług](../../../examples/container-app/microservices) aby zapoznać się z przykładowym rozwiązaniem edukacyjnym obejmującym dwie usługi i przewodnikiem wdrażania. Kolejki, trwałość danych, uwierzytelnianie, przetwarzanie płatności i przygotowanie do środowiska produkcyjnego to osobne zadania projektowe.
+**Przykład referencyjny**: Zobacz [Architektura mikrousług](../../../examples/container-app/microservices) — przykład edukacyjny obejmujący dwie usługi i przewodnik wdrożeniowy. Kolejki, trwałość danych, uwierzytelnianie, przetwarzanie płatności i przygotowanie do pracy produkcyjnej to osobne zadania projektowe.
 
 **Rezultaty**:
 - Kompletna architektura mikrousług
 - Wzorce komunikacji między usługami
-- Testowanie wydajności i optymalizacja
-- Implementacja zabezpieczeń gotowa do użycia w środowisku produkcyjnym
+- Testowanie i optymalizacja wydajności
+- Implementacja zabezpieczeń gotowa do produkcji
 
 ## Ocena i certyfikacja
 
 ### Testy wiedzy
 
-Po ukończeniu każdego modułu wykonaj następujące testy:
+Po każdym module wykonaj poniższe testy:
 
-**Test z modułu 1**: Podstawowe pojęcia i instalacja
+**Ocena modułu 1**: Podstawowe pojęcia i instalacja
 - Pytania wielokrotnego wyboru dotyczące podstawowych pojęć
-- Praktyczne zadania związane z instalacją i konfiguracją
+- Praktyczne zadania instalacyjne i konfiguracyjne
 - Proste ćwiczenie wdrożeniowe
 
-**Test z modułu 2**: Konfiguracja i środowiska
+**Ocena modułu 2**: Konfiguracja i środowiska
 - Scenariusze zarządzania środowiskami
 - Ćwiczenia z rozwiązywania problemów konfiguracyjnych
 - Implementacja konfiguracji zabezpieczeń
 
-**Test z modułu 3**: Wdrażanie i aprowizacja
+**Ocena modułu 3**: Wdrażanie i aprowizacja
 - Wyzwania związane z projektowaniem infrastruktury
 - Scenariusze wdrażania wielu usług
 - Ćwiczenia z optymalizacji wydajności
 
-**Test z modułu 4**: Weryfikacja przed wdrożeniem
+**Ocena modułu 4**: Weryfikacja przed wdrożeniem
 - Studia przypadków dotyczące planowania pojemności
 - Scenariusze optymalizacji kosztów
-- Implementacja potoku weryfikacji
+- Implementacja potoku weryfikacyjnego
 
-**Test z modułu 5**: Rozwiązywanie problemów i debugowanie
+**Ocena modułu 5**: Rozwiązywanie problemów i debugowanie
 - Ćwiczenia z diagnozowania problemów
 - Zadania związane z wdrażaniem monitorowania
 - Symulacje reagowania na incydenty
 
-**Test z modułu 6**: Zaawansowane zagadnienia
-- Projektowanie potoku CI/i CD
+**Ocena modułu 6**: Tematy zaawansowane
+- CI/Projektowanie potoków CD
 - Tworzenie niestandardowych szablonów
 - Scenariusze architektury korporacyjnej
 
-### Końcowy projekt podsumowujący
+### Końcowy projekt zaliczeniowy
 
-Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie wszystkich zagadnień:
+Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie wszystkich koncepcji:
 
 **Wymagania**:
 - Architektura aplikacji wielowarstwowej
 - Wiele środowisk wdrożeniowych
 - Kompleksowe monitorowanie i alerty
-- Implementacja zabezpieczeń i zgodności
+- Wdrożenie zabezpieczeń i zgodności
 - Optymalizacja kosztów i dostrajanie wydajności
 - Kompletna dokumentacja i instrukcje operacyjne
 
 **Kryteria oceny**:
 - Jakość implementacji technicznej
 - Kompletność dokumentacji
-- Przestrzeganie zasad bezpieczeństwa i najlepszych praktyk
+- Przestrzeganie zasad bezpieczeństwa i sprawdzonych metod
 - Optymalizacja wydajności i kosztów
 - Skuteczność rozwiązywania problemów i monitorowania
 
@@ -690,16 +710,16 @@ Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie
 ### Oficjalna dokumentacja
 - [Dokumentacja Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Dokumentacja Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
-- [Centrum architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Materiały społeczności
+### Zasoby społeczności
 - [Galeria szablonów AZD](https://azure.github.io/awesome-azd/)
 - [Organizacja Azure-Samples w serwisie GitHub](https://github.com/Azure-Samples)
 - [Repozytorium Azure Developer CLI w serwisie GitHub](https://github.com/Azure/azure-dev)
 
 ### Środowiska ćwiczeniowe
-- [Bezpłatne konto platformy Azure](https://azure.microsoft.com/free/)
-- [Bezpłatny plan Azure DevOps](https://azure.microsoft.com/services/devops/)
+- [Bezpłatne konto Azure](https://azure.microsoft.com/free/)
+- [Bezpłatny poziom Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Dodatkowe narzędzia
@@ -707,12 +727,12 @@ Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Pakiet rozszerzeń Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Zalecenia dotyczące harmonogramu nauki
+## Zalecane harmonogramy nauki
 
 ### Nauka w pełnym wymiarze (8 tygodni)
 - **Tygodnie 1–2**: Moduły 1–2 (Pierwsze kroki, konfiguracja)
-- **Tygodnie 3–4**: Moduły 3–4 (Wdrażanie, przygotowanie do wdrożenia)
-- **Tygodnie 5–6**: Moduły 5–6 (Rozwiązywanie problemów, zaawansowane zagadnienia)
+- **Tygodnie 3–4**: Moduły 3–4 (Wdrażanie, weryfikacja przed wdrożeniem)
+- **Tygodnie 5–6**: Moduły 5–6 (Rozwiązywanie problemów, tematy zaawansowane)
 - **Tygodnie 7–8**: Projekty praktyczne i ocena końcowa
 
 ### Nauka w niepełnym wymiarze (16 tygodni)
@@ -721,7 +741,7 @@ Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie
 - **Tygodnie 8–10**: Moduł 3 (Wdrażanie i aprowizacja)
 - **Tygodnie 11–12**: Moduł 4 (Weryfikacja przed wdrożeniem)
 - **Tygodnie 13–14**: Moduł 5 (Rozwiązywanie problemów i debugowanie)
-- **Tygodnie 15–16**: Moduł 6 (Zaawansowane zagadnienia i ocena)
+- **Tygodnie 15–16**: Moduł 6 (Tematy zaawansowane i ocena)
 
 ---
 
@@ -729,103 +749,103 @@ Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie
 
 ### Lista kontrolna ukończenia rozdziałów
 
-Śledź postępy w każdym rozdziale, korzystając z poniższych mierzalnych rezultatów:
+Śledź postępy w każdym rozdziale, korzystając z tych mierzalnych rezultatów:
 
 #### 📚 Rozdział 1: Podstawy i szybki start
-- [ ] **Ukończona instalacja**: AZD zainstalowano i sprawdzono na używanej platformie
+- [ ] **Ukończenie instalacji**: AZD zainstalowane i zweryfikowane na używanej platformie
 - [ ] **Pierwsze wdrożenie**: Pomyślnie wdrożono szablon todo-nodejs-mongo
 - [ ] **Konfiguracja środowiska**: Skonfigurowano pierwsze zmienne środowiskowe
-- [ ] **Nawigacja po zasobach**: Przejrzano wdrożone zasoby w witrynie Azure Portal
+- [ ] **Nawigacja po zasobach**: Zapoznano się z wdrożonymi zasobami w witrynie Azure Portal
 - [ ] **Opanowanie poleceń**: Swobodne korzystanie z podstawowych poleceń AZD
 
 #### 🤖 Rozdział 2: Programowanie z podejściem AI-first  
-- [ ] **Wdrażanie szablonów AI**: Pomyślnie wdrożono azure-search-openai-demo
+- [ ] **Wdrażanie szablonu AI**: Pomyślnie wdrożono azure-search-openai-demo
 - [ ] **Implementacja RAG**: Skonfigurowano indeksowanie i pobieranie dokumentów
-- [ ] **Konfiguracja modeli**: Skonfigurowano wiele modeli AI o różnych zastosowaniach
+- [ ] **Konfiguracja modeli**: Skonfigurowano wiele modeli AI do różnych zastosowań
 - [ ] **Monitorowanie AI**: Wdrożono Application Insights dla obciążeń AI
 - [ ] **Optymalizacja wydajności**: Dostrojono wydajność aplikacji AI
 
 #### ⚙️ Rozdział 3: Konfiguracja i uwierzytelnianie
-- [ ] **Konfiguracja wielu środowisk**: Skonfigurowano środowiska dev, staging i prod
-- [ ] **Implementacja zabezpieczeń**: Skonfigurowano uwierzytelnianie za pomocą tożsamości zarządzanej
-- [ ] **Zarządzanie wpisami tajnymi**: Zintegrowano usługę Azure Key Vault w celu ochrony poufnych danych
-- [ ] **Zarządzanie parametrami**: Utworzono konfiguracje specyficzne dla środowisk
-- [ ] **Opanowanie uwierzytelniania**: Zaimplementowano bezpieczne wzorce dostępu
+- [ ] **Konfiguracja wielu środowisk**: Skonfigurowano środowiska deweloperskie, testowe i produkcyjne
+- [ ] **Wdrożenie zabezpieczeń**: Skonfigurowano uwierzytelnianie za pomocą tożsamości zarządzanej
+- [ ] **Zarządzanie wpisami tajnymi**: Zintegrowano Azure Key Vault do przechowywania poufnych danych
+- [ ] **Zarządzanie parametrami**: Utworzono konfiguracje właściwe dla środowisk
+- [ ] **Opanowanie uwierzytelniania**: Wdrożono wzorce bezpiecznego dostępu
 
 #### 🏗️ Rozdział 4: Infrastruktura jako kod i wdrażanie
 - [ ] **Tworzenie niestandardowych szablonów**: Utworzono szablon aplikacji wielousługowej
-- [ ] **Opanowanie Bicep**: Utworzono modułowe komponenty infrastruktury wielokrotnego użytku
-- [ ] **Automatyzacja wdrażania**: Zaimplementowano haki przed wdrożeniem/i po wdrożeniu
+- [ ] **Opanowanie Bicep**: Utworzono modułowe, wielokrotnego użytku składniki infrastruktury
+- [ ] **Automatyzacja wdrażania**: Wdrożono hooki przed/i po wdrożeniu
 - [ ] **Projektowanie architektury**: Wdrożono złożoną architekturę mikrousług
 - [ ] **Optymalizacja szablonów**: Zoptymalizowano szablony pod kątem wydajności i kosztów
 
 #### 🎯 Rozdział 5: Wieloagentowe rozwiązania AI
-- [ ] **Przegląd architektury sprzedaży detalicznej**: Zidentyfikowano brakujące komponenty aplikacji oraz zaplanowano ich implementację i weryfikację
-- [ ] **Dostosowywanie agentów**: Zmodyfikowano zachowania agentów Customer i Inventory
-- [ ] **Skalowanie architektury**: Wdrożono równoważenie obciążenia i automatyczne skalowanie
-- [ ] **Monitorowanie środowiska produkcyjnego**: Skonfigurowano kompleksowe monitorowanie i alerty
+- [ ] **Przegląd architektury handlu detalicznego**: Zidentyfikowano brakujące składniki aplikacji oraz zaplanowano ich implementację i weryfikację
+- [ ] **Dostosowywanie agentów**: Zmodyfikowano zachowanie agentów Customer i Inventory
+- [ ] **Skalowanie architektury**: Wdrożono równoważenie obciążenia i autoskalowanie
+- [ ] **Monitorowanie produkcyjne**: Skonfigurowano kompleksowe monitorowanie i alerty
 - [ ] **Dostrajanie wydajności**: Zoptymalizowano wydajność systemu wieloagentowego
 
 #### 🔍 Rozdział 6: Weryfikacja i planowanie przed wdrożeniem
 - [ ] **Analiza pojemności**: Przeanalizowano wymagania aplikacji dotyczące zasobów
-- [ ] **Optymalizacja jednostek SKU**: Wybrano ekonomiczne warstwy usług
-- [ ] **Automatyzacja weryfikacji**: Zaimplementowano skrypty kontroli przed wdrożeniem
+- [ ] **Optymalizacja SKU**: Wybrano ekonomiczne warstwy usług
+- [ ] **Automatyzacja walidacji**: Wdrożono skrypty sprawdzające przed wdrożeniem
 - [ ] **Planowanie kosztów**: Przygotowano szacunki kosztów wdrożenia i budżety
-- [ ] **Ocena ryzyka**: Zidentyfikowano ryzyko wdrożenia i ograniczono je
+- [ ] **Ocena ryzyka**: Zidentyfikowano ryzyka wdrożenia i ograniczono je
 
 #### 🚨 Rozdział 7: Rozwiązywanie problemów i debugowanie
-- [ ] **Umiejętności diagnostyczne**: Pomyślnie zdebugowano celowo uszkodzone wdrożenia
-- [ ] **Analiza dzienników**: Skutecznie użyto usług Azure Monitor i Application Insights
+- [ ] **Umiejętności diagnostyczne**: Skutecznie zdebugowano celowo uszkodzone wdrożenia
+- [ ] **Analiza dzienników**: Efektywnie korzystano z Azure Monitor i Application Insights
 - [ ] **Dostrajanie wydajności**: Zoptymalizowano wolno działające aplikacje
-- [ ] **Procedury odzyskiwania**: Wdrożono tworzenie kopii zapasowych i odzyskiwanie po awarii
-- [ ] **Konfiguracja monitorowania**: Utworzono proaktywne monitorowanie i alerty
+- [ ] **Procedury odzyskiwania**: Wdrożono kopie zapasowe i odzyskiwanie po awarii
+- [ ] **Konfiguracja monitorowania**: Skonfigurowano proaktywne monitorowanie i alerty
 
 #### 🏢 Rozdział 8: Wzorce produkcyjne i korporacyjne
-- [ ] **Zabezpieczenia korporacyjne**: Zaimplementowano kompleksowe wzorce zabezpieczeń
-- [ ] **Ramy zarządzania**: Skonfigurowano usługę Azure Policy i zarządzanie zasobami
+- [ ] **Bezpieczeństwo korporacyjne**: Wdrożono kompleksowe wzorce zabezpieczeń
+- [ ] **Ramy ładu organizacyjnego**: Skonfigurowano Azure Policy i zarządzanie zasobami
 - [ ] **Zaawansowane monitorowanie**: Utworzono pulpity nawigacyjne i zautomatyzowane alerty
-- [ ] **Integracja CI/i CD**: Utworzono zautomatyzowane potoki wdrażania
-- [ ] **Wdrażanie zgodności**: Spełniono wymagania dotyczące zgodności w przedsiębiorstwie
+- [ ] **CI/Integracja CD**: Zbudowano zautomatyzowane potoki wdrożeniowe
+- [ ] **Wdrożenie zgodności**: Spełniono wymagania dotyczące zgodności obowiązujące w przedsiębiorstwie
 
 ### Harmonogram nauki i kamienie milowe
 
-#### Tydzień 1–2: Budowanie podstaw
+#### Tydzień 1–2: budowanie podstaw
 - **Kamień milowy**: Wdrożenie pierwszej aplikacji AI przy użyciu AZD
 - **Weryfikacja**: Działająca aplikacja dostępna pod publicznym adresem URL
 - **Umiejętności**: Podstawowe przepływy pracy AZD i integracja usług AI
 
-#### Tydzień 3–4: Opanowanie konfiguracji
+#### Tydzień 3–4: opanowanie konfiguracji
 - **Kamień milowy**: Wdrożenie w wielu środowiskach z bezpiecznym uwierzytelnianiem
-- **Weryfikacja**: Ta sama aplikacja wdrożona w środowiskach dev/staging/prod
+- **Weryfikacja**: Ta sama aplikacja wdrożona w środowisku deweloperskim/testowym/produkcyjnym
 - **Umiejętności**: Zarządzanie środowiskami i wdrażanie zabezpieczeń
 
-#### Tydzień 5–6: Ekspertyza w zakresie infrastruktury
+#### Tydzień 5–6: wiedza ekspercka w zakresie infrastruktury
 - **Kamień milowy**: Niestandardowy szablon złożonej aplikacji wielousługowej
-- **Weryfikacja**: Wielokrotnego użytku szablon wdrożony przez innego członka zespołu
-- **Umiejętności**: Biegła znajomość Bicep i automatyzacji infrastruktury
+- **Weryfikacja**: Szablon wielokrotnego użytku wdrożony przez innego członka zespołu
+- **Umiejętności**: Biegłość w Bicep i automatyzacja infrastruktury
 
-#### Tydzień 7–8: Zaawansowana implementacja AI
-- **Kamień milowy**: Gotowe do środowiska produkcyjnego rozwiązanie AI oparte na wielu agentach
-- **Weryfikacja**: System obsługujący rzeczywiste obciążenie i monitorowany
+#### Tydzień 7–8: zaawansowane wdrażanie AI
+- **Kamień milowy**: Gotowe do produkcji wieloagentowe rozwiązanie AI
+- **Weryfikacja**: System obsługujący rzeczywiste obciążenie z monitorowaniem
 - **Umiejętności**: Orkiestracja wielu agentów i optymalizacja wydajności
 
-#### Tydzień 9–10: Gotowość do środowiska produkcyjnego
+#### Tydzień 9–10: przygotowanie do produkcji
 - **Kamień milowy**: Wdrożenie klasy korporacyjnej z pełną zgodnością
 - **Weryfikacja**: Pozytywny wynik przeglądu zabezpieczeń i audytu optymalizacji kosztów
-- **Umiejętności**: Zarządzanie, monitorowanie i CI/Integracja CD
+- **Umiejętności**: Ład organizacyjny, monitorowanie i CI/Integracja CD
 
 ### Ocena i certyfikacja
 
 #### Metody weryfikacji wiedzy
-1. **Praktyczne wdrożenia**: Działające aplikacje dla każdego rozdziału
+1. **Wdrożenia praktyczne**: Działające aplikacje dla każdego rozdziału
 2. **Przeglądy kodu**: Ocena jakości szablonów i konfiguracji
-3. **Rozwiązywanie problemów**: Scenariusze rozwiązywania problemów i rozwiązania
-4. **Nauczanie innych uczestników**: Wyjaśniaj zagadnienia innym osobom uczącym się
-5. **Wkład w społeczność**: Udostępniaj szablony lub ulepszenia
+3. **Rozwiązywanie problemów**: Scenariusze rozwiązywania problemów i ich rozwiązania
+4. **Nauczanie innych**: Wyjaśnianie pojęć innym osobom uczącym się
+5. **Wkład w społeczność**: Udostępnianie szablonów lub ulepszeń
 
-#### Efekty rozwoju zawodowego
-- **Projekty do portfolio**: Wdrożenia edukacyjne i ćwiczenia z architektury; gotowość do produkcji wymaga osobnej implementacji i przeglądu
-- **Umiejętności techniczne**: Znajomość AZD i wdrażania rozwiązań AI zgodna ze standardami branżowymi
+#### Rezultaty rozwoju zawodowego
+- **Projekty do portfolio**: Wdrożenia edukacyjne i ćwiczenia z architektury; gotowość do produkcji wymaga osobnego wdrożenia i przeglądu
+- **Umiejętności techniczne**: Znajomość AZD i wdrażania AI zgodna ze standardami branżowymi
 - **Umiejętność rozwiązywania problemów**: Samodzielne rozwiązywanie problemów i optymalizacja
 - **Uznanie społeczności**: Aktywny udział w społeczności deweloperów Azure
 - **Rozwój kariery**: Umiejętności bezpośrednio przydatne na stanowiskach związanych z chmurą i AI
@@ -834,32 +854,32 @@ Zaprojektuj i zaimplementuj kompletne rozwiązanie, które potwierdzi opanowanie
 - **Wskaźnik powodzenia wdrożeń**: >95% wdrożeń zakończonych powodzeniem
 - **Czas rozwiązywania problemów**: <30 minut w przypadku typowych problemów
 - **Optymalizacja wydajności**: Możliwe do wykazania usprawnienia kosztów i wydajności
-- **Przegląd zabezpieczeń**: Udokumentuj mechanizmy kontroli i pozostałe braki w odniesieniu do wymagań swojej organizacji; ukończenie kursu nie stanowi potwierdzenia zgodności
-- **Przekazywanie wiedzy**: Umiejętność wspierania rozwoju innych programistów
+- **Przegląd zabezpieczeń**: Udokumentuj mechanizmy kontroli i pozostałe luki względem wymagań swojej organizacji; ukończenie kursu nie potwierdza zgodności
+- **Przekazywanie wiedzy**: Umiejętność mentorowania innym deweloperom
 
 ### Ciągła nauka i zaangażowanie w społeczność
 
 #### Bądź na bieżąco
-- **Aktualizacje Azure**: Śledź informacje o wydaniach Azure Developer CLI
-- **Wydarzenia społeczności**: Bierz udział w wydarzeniach dla programistów Azure i AI
-- **Dokumentacja**: Współtwórz dokumentację i przykłady dla społeczności
-- **Pętla informacji zwrotnej**: Przekazuj opinie na temat treści kursu i usług Azure
+- **Aktualizacje platformy Azure**: Śledź informacje o wydaniach Azure Developer CLI
+- **Wydarzenia społeczności**: Bierz udział w wydarzeniach dla deweloperów Azure i AI
+- **Dokumentacja**: Współtwórz dokumentację społeczności i przykłady
+- **Pętla informacji zwrotnych**: Przekazuj opinie na temat treści kursu i usług Azure
 
 #### Rozwój kariery
-- **Sieć kontaktów zawodowych**: Nawiąż kontakty z ekspertami Azure i AI
+- **Sieć kontaktów zawodowych**: Nawiązuj kontakty z ekspertami Azure i AI
 - **Możliwości wystąpień**: Prezentuj zdobytą wiedzę na konferencjach lub spotkaniach
-- **Wkład w projekty open source**: Współtwórz szablony i narzędzia AZD
-- **Mentoring**: Wspieraj innych programistów w nauce AZD
+- **Wkład w oprogramowanie open source**: Współtwórz szablony i narzędzia AZD
+- **Mentoring**: Pomagaj innym deweloperom w nauce AZD
 
 ---
 
 **Nawigacja po rozdziałach:**
 - **📚 Strona główna kursu**: [AZD dla początkujących](../README.md)
 - **📖 Rozpocznij naukę**: [Rozdział 1: Podstawy i szybki start](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Śledzenie postępów**: Śledź swoje postępy w kompleksowym systemie nauki obejmującym 8 rozdziałów
-- **🤝 Społeczność**: [Azure Discord](https://discord.gg/microsoft-azure) — wsparcie i dyskusje
+- **🎯 Śledzenie postępów**: Śledź swoje postępy w kompleksowym, 8-rozdziałowym programie nauki
+- **🤝 Społeczność**: [Azure Discord](https://discord.gg/microsoft-azure) — pomoc i dyskusje
 
-**Śledzenie postępów w nauce**: Skorzystaj z tego uporządkowanego przewodnika, aby opanować Azure Developer CLI poprzez stopniową, praktyczną naukę, która przynosi mierzalne efekty i wspiera rozwój zawodowy.
+**Śledzenie postępów w nauce**: Skorzystaj z tego uporządkowanego przewodnika, aby opanować Azure Developer CLI poprzez stopniową, praktyczną naukę z mierzalnymi rezultatami i korzyściami dla rozwoju zawodowego.
 
 ---
 

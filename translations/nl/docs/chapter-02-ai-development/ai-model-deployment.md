@@ -1,49 +1,62 @@
-# AI Model Deployment met Azure Developer CLI
+# Implementatie van AI-modellen met Azure Developer CLI
 
-**Hoofdstuk Navigatie:**
-- **📚 Cursus Home**: [AZD Voor Beginners](../../README.md)
-- **📖 Huidig Hoofdstuk**: Hoofdstuk 2 - AI-First Ontwikkeling
-- **⬅️ Vorige**: [AI Agents](agents.md)
-- **➡️ Volgende**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Volgend Hoofdstuk**: [Hoofdstuk 3: Configuratie](../chapter-03-configuration/configuration.md)
+**Hoofdstuknavigatie:**
+- **📚 Cursusstartpagina**: [AZD voor beginners](../../README.md)
+- **📖 Huidig hoofdstuk**: Hoofdstuk 2 - AI-firstontwikkeling
+- **⬅️ Vorige**: [AI-agents](agents.md)
+- **➡️ Volgende**: [AI-workshoplab](ai-workshop-lab.md)
+- **🚀 Volgend hoofdstuk**: [Hoofdstuk 3: Configuratie](../chapter-03-configuration/configuration.md)
 
-Deze gids biedt uitgebreide instructies voor het implementeren van AI-modellen met behulp van AZD-sjablonen, waarbij alles wordt behandeld van modelkeuze tot productiedistributiepatronen.
+Deze handleiding biedt uitgebreide instructies voor het implementeren van AI-modellen met AZD-sjablonen, van modelselectie tot implementatiepatronen voor productie.
 
-> **Release review (2026-11-04):** Gerelateerde CLI-wijzigingen zijn beoordeeld aan de hand van `azd` `1.37.2`; modelbeschikbaarheid, versies en quota blijven regio- en abonnement-afhankelijk. `azd deploy --timeout <seconds>` regelt het service-implementatievenster, niet de garantie voor agentactivatie. Zie [huidige release-opmerkingen en AI-migratierichtlijnen](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Releasecontrole (2026-11-04):** Gerelateerde CLI-wijzigingen zijn gecontroleerd aan de hand van `azd` `1.37.2`; modelbeschikbaarheid, versies en quota blijven afhankelijk van de regio en het abonnement. `azd deploy --timeout <seconds>` bepaalt het implementatievenster van de service, maar garandeert niet dat de agent wordt geactiveerd. Zie de [actuele releaseopmerkingen en migratierichtlijnen voor AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Modelvernieuwing (2026-12-10):** De onderstaande voorbeelden gebruiken GA-modellen die in de catalogus zijn geverifieerd,
+> niet de GPT-4.1-versies die nu zijn gemarkeerd als `Legacy`. Controleer de levenscyclus **en** SKU-/quota vóór
+> elke implementatie; sluit verouderde, afgeschafte en buiten gebruik gestelde versies uit. Gebruik voor een compleet
+> project zonder wachtwoorden en de actuele v1-client het
+> [lokale chatvoorbeeld](../../examples/azure-openai-chat/README.md).
 
 ## Inhoudsopgave
 
-- [Model Selectiestrategie](#model-selection-strategy)
-- [AZD Configuratie voor AI Modellen](#azd-configuration-for-ai-models)
+- [Strategie voor modelselectie](#model-selection-strategy)
+- [AZD-configuratie voor AI-modellen](#azd-configuration-for-ai-models)
 - [Implementatiepatronen](#deployment-patterns)
 - [Modelbeheer](#model-management)
-- [Productie Overwegingen](#production-considerations)
-- [Monitoring en Observeerbaarheid](#monitoring-and-observability)
+- [Productieoverwegingen](#production-considerations)
+- [Monitoring en waarneembaarheid](#monitoring-and-observability)
 
-## Model Selectiestrategie
+## Strategie voor modelselectie
 
-### Azure OpenAI Modellen in Microsoft Foundry
+### Azure OpenAI-modellen in Microsoft Foundry
 
-Kies het juiste model voor je gebruikssituatie:
+Kies het juiste model voor uw gebruikssituatie:
 
-Verklaar modelimplementaties in Bicep (hieronder), niet in willekeurige `services.*.config.AZURE_OPENAI_MODELS` instellingen. AZD interpreteert zo'n instelling niet als een lijst van modelbronnen. De `project` van een service verwijst naar de applicatiebron, niet naar de `infra/` directory.
+Declareer modelimplementaties in Bicep (hieronder), niet in willekeurige `services.*.config.AZURE_OPENAI_MODELS` instellingen. AZD interpreteert zo'n instelling niet als een lijst met modelresources. De `project` van een service verwijst naar de toepassingsbroncode, niet naar de `infra/` directory.
 
-De voorbeelden gebruiken de gepubliceerde `gpt-4.1-mini` versie **`2025-04-14`** en embed-versie **`1`**. Bevestig dat de modelversie en implementatie-SKU worden ondersteund in je doellocatie/account voordat je deze provisioneert.
+In de voorbeelden wordt `gpt-5.4-mini` versie **`2026-03-17`**, `gpt-6.1-sol` versie
+**`2026-09-29`**, en versie van de embedding **`1`**. Deze werden ten tijde van de beoordeling vermeld als
+`GenerallyAvailable` in East US 2. Controleer de exacte modelversie
+en implementatie-SKU voor uw regio en/account voordat u resources inricht.
 
-### Model Capaciteitsplanning
+### Capaciteitsplanning voor modellen
 
-| Modeltype | Gebruikssituatie | Illustratieve Token-vraag | Kostenaandachtspunten |
+| Modeltype | Gebruikssituatie | Indicatieve tokenvraag | Kostenoverwegingen |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, V&A | 10.000-50.000 TPM | Benchmark kosten en kwaliteit voor je workload |
-| gpt-4.1 | Complexe taken | 20.000-100.000 TPM | Evalueer kwaliteitswinst ten opzichte van tokencost |
-| text-embedding-3-large | Zoeken, RAG | 30.000-120.000 TPM | Houd rekening met ingestie en queryverkeer |
-| Whisper | Spraak-naar-tekst | Plan met audioduurtijd en aanvraaglimieten | Pas geen text-model TPM capaciteit formule toe |
+| gpt-5.4-mini | Chat, vraag en antwoord | 10.000-50.000 TPM | Vergelijk kosten en kwaliteit voor uw workload |
+| gpt-6.1-sol | Complexe taken | 20.000-100.000 TPM | Beoordeel kwaliteitswinst tegenover tokenkosten |
+| text-embedding-3-large | Zoeken, RAG | 30.000-120.000 TPM | Houd rekening met zowel opname- als zoekverkeer |
+| Whisper | Spraak-naar-tekst | Plan op basis van audioduur en aanvraaglimieten | Pas geen TPM-capaciteitsformule voor tekstmodellen toe |
 
-TPM betekent tokens per minuut. Voor deze standaard tekstimplementaties is ARM `sku.capacity` in **1.000-TPM eenheden**, niet individuele TPM (capaciteit `10` betekent 10.000 TPM). RPM-tot-TPM verhoudingen variëren per model/implementatietype; verifieer beide limieten aan de hand van de [quotadocumentatie](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Deze bereiken dienen als voorbeelden, geen maatwerkaanbevelingen.
+TPM betekent tokens per minuut. ARM `sku.capacity` gebruikt **model-/SKU-specifieke eenheden**,
+geen ruwe TPM. Ga er niet van uit dat één eenheid altijd 1.000 TPM betekent voor een modern redeneer-
+model. Controleer zowel TPM per eenheid als RPM per eenheid aan de hand van de
+[quotadocumentatie](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Deze bereiken zijn indicatieve vraag, geen aanbevelingen voor capaciteitsplanning.
 
-## AZD Configuratie voor AI Modellen
+## AZD-configuratie voor AI-modellen
 
-### Bicep Sjabloon Configuratie
+### Bicep-sjabloonconfiguratie
 
 Maak modelimplementaties via Bicep-sjablonen:
 
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Dit is een resourcegroep-gescopeerd **ontwikkelingsinfrastructuurvoorbeeld**, geen volledig AZD-applicatiesjabloon. Het account staat openbaar netwerktoegang toe en vereist Entra ID/RBAC authenticatie (`Cognitive Services OpenAI User` voor aanroepers). Productie vereist het private endpoint, DNS en applicatieconnectiviteit beschreven in Hoofdstuk 8. AZD heeft ook een hoofdtemplate/parameter-mapping en applicatie-hostresources nodig; gebruik een werkend voorbeeld voor een volledige implementatie.
+Dit is een voorbeeld van infrastructuur met bereik op resourcegroepniveau voor **ontwikkelomgevingen**, geen volledig AZD-toepassingssjabloon. Het account staat openbare netwerktoegang toe en vereist Entra ID-/RBAC-verificatie (`Cognitive Services OpenAI User` voor aanroepers). Voor productie zijn het privé-eindpunt, DNS en de toepassingsconnectiviteit nodig die in hoofdstuk 8 worden beschreven. AZD heeft ook een hoofdsjabloon/met parametertoewijzing en resources voor de toepassingshost nodig; gebruik een werkend voorbeeld voor een volledige implementatie.
 
 ### Omgevingsvariabelen
 
-Configureer je applicatieomgeving:
+Configureer de toepassingsomgeving:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Dit zijn applicatie-gedefinieerde namen; verbind ze met je hostconfiguratie. De Azure OpenAI v1 endpoint gebruikt door de onderstaande gezondheidscontrole vereist niet de verouderde `api-version` queryparameter; oudere `AzureOpenAI` clients wel, dus volg de door je applicatie gebruikte API-generatie.
+Dit zijn door de toepassing gedefinieerde namen; koppel ze aan uw hostconfiguratie. Het Azure OpenAI v1-eindpunt dat hieronder door de statuscontrole wordt gebruikt, vereist de gedateerde `api-version` queryparameter niet; oudere `AzureOpenAI` clients wel, dus volg de API-generatie die uw toepassing gebruikt.
 
 ## Implementatiepatronen
 
-### Patroon 1: Single-Region Implementatie
+### Patroon 1: Implementatie in één regio
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Het beste voor:
+Geschikt voor:
 - Ontwikkeling en testen
-- Single-market applicaties
+- Toepassingen voor één markt
 - Kostenoptimalisatie
 
-### Patroon 2: Multi-Region Implementatie
+### Patroon 2: Implementatie in meerdere regio's
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-De weggelaten accounteigenschappen/SKU moeten worden aangeleverd; dit fragment is niet zoals geschreven implementeerbaar. Implementeer modellen in elk account en implementeer routing/failover en dataresidentiebeheer afzonderlijk.
+De weggelaten accounteigenschappen/De SKU moet worden opgegeven; dit fragment kan niet zonder aanpassingen worden geïmplementeerd. Implementeer modellen in elk account en realiseer routering,/failover en gegevensresidentiecontroles afzonderlijk.
 
-Het beste voor:
-- Globale applicaties
-- Hoge beschikbaarheidseisen
-- Verdeling van belastingen
+Geschikt voor:
+- Wereldwijde toepassingen
+- Hoge beschikbaarheid
+- Verdeling van belasting
 
-### Patroon 3: Hybride Implementatie
+### Patroon 3: Hybride implementatie
 
-Combineer Microsoft Foundry Modellen met andere AI-services:
+Combineer Microsoft Foundry-modellen met andere AI-services:
 
-De volgende fragmenten veronderstellen dat namen en `location` worden geleverd door de omringende template.
+De volgende fragmenten gaan ervan uit dat namen en `location` door het omvattende sjabloon worden aangeleverd.
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### Versiebeheer
 
-Volg modelversies in de configuratie van je applicatie of IaC. Deze JSON is een **applicatie-gedefinieerd voorbeeld**, geen ingebouwd AZD-modelschema; een fallback moet expliciet worden geïmplementeerd en uitgerold:
+Houd modelversies bij in de configuratie of IaC van uw toepassing. Deze JSON is een **door de toepassing gedefinieerd voorbeeld**, geen ingebouwd AZD-modelschema; een terugvaloptie moet expliciet worden geïmplementeerd en geïmplementeerd:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -221,7 +234,7 @@ Volg modelversies in de configuratie van je applicatie of IaC. Deze JSON is een 
 
 ### Modelupdates
 
-Gebruik een AZD-hook voor een alleen-lezen beschikbaarheidscontrole, werk vervolgens IaC bij en provisioneer het:
+Gebruik een AZD-hook voor een alleen-lezen beschikbaarheidscontrole en werk vervolgens IaC bij en richt de resources in:
 
 ```bash
 #!/bin/bash
@@ -231,37 +244,37 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Voer `azd up` **buiten** de hook uit om gewijzigde modelinfrastructuur toe te passen en code te implementeren. Nooit `azd deploy` aanroepen vanuit een `predeploy` hook: dit veroorzaakt recursieve activering van dezelfde hook. `azd deploy --timeout 1800` verlengt een applicatie-implementatietimeout; het werkt geen Bicep-resources bij.
+Voer `azd up` **buiten** de hook uit om gewijzigde modelinfrastructuur toe te passen en code te implementeren. Roep `azd deploy` nooit aan vanuit een `predeploy` hook: hiermee wordt dezelfde hook recursief gestart. `azd deploy --timeout 1800` verlengt een time-out voor de toepassingsimplementatie; het werkt geen Bicep-resources bij.
 
-### A/B Testing
+### Een/B-test
 
-De illustratieve resource hieronder selecteert een implementatienaam en capaciteit; het creëert **één** implementatie, geen A/B test. Voor een echt experiment, provisioneer twee afzonderlijke implementatieresources, routeer een gecontroleerd deel van de aanvragen naar elk, en vergelijk kwaliteit, latentie en kosten. Het gaat uit van `openAi` uit het accountvoorbeeld:
+De onderstaande illustratieve resource selecteert een implementatienaam en capaciteit; deze maakt **één** implementatie, geen A/B-test. Richt voor een echt experiment twee afzonderlijke implementatieresources in, stuur een gecontroleerd deel van de aanvragen naar elk ervan en vergelijk kwaliteit, latentie en kosten. Hierbij wordt uitgegaan van `openAi` uit het accountvoorbeeld:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Productie Overwegingen
+## Productieoverwegingen
 
 ### Capaciteitsplanning
 
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Verwachte output: `Required capacity: 9100 TPM`. Met 1.000-TPM capaciteitsunits, rond je af naar minstens `10`, controleer daarna model-specifieke RPM en service rate-limit schatting (inclusief gevraagde outputbudget). Deze schatting van tokenvraag is geen garantie tegen throttling.
+Verwachte uitvoer: `Required capacity: 9100 TPM`. Deel dit door de/SKU van het geselecteerde model
+gedocumenteerde TPM per eenheid, rond naar boven af en controleer de RPM en de schatting van de servicelimieten,
+inclusief het aangevraagde uitvoerbudget. Deze schatting garandeert niet dat throttling uitblijft.
 
-### Auto-scaling Configuratie
+### Configuratie voor automatisch schalen
 
-Configureer auto-scaling voor Container Apps:
+Configureer automatisch schalen voor Container Apps:
 
-**Gedeeltelijke resource:** voeg de `template.scale` instellingen samen in een complete Container App met locatie, beheerde omgeving, container image, bronnen en ingress. Schalen van replica’s verhoogt de modelquota niet.
+**Gedeeltelijke resource:** voeg de `template.scale` instellingen samen in een volledige Container App met locatie, beheerde omgeving, containerimage, resources en ingress. Het schalen van replica's verhoogt het modelquotum niet.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -337,7 +352,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 Implementeer kostenbeheersing:
 
-**Illustratieve budget-resource:** definieer `budgetStartDate` als de eerste dag van de huidige maand in UTC (bijvoorbeeld `2026-11-01T00:00:00Z` voor deze review), en vervang het contactadres. De start moet voldoen aan de huidige datumvereisten van de service. Budgetten waarschuwen bij vertragingsfacturatie; ze stoppen het uitgeven niet.
+**Illustratieve budgetresource:** stel `budgetStartDate` in op de eerste dag van de huidige maand in UTC (bijvoorbeeld `2026-11-01T00:00:00Z` voor deze beoordeling)en vervang het contactadres. De startdatum moet voldoen aan de actuele datumvereisten van de service. Budgetten geven waarschuwingen op basis van vertraagde factureringsgegevens; ze stoppen de uitgaven niet.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Monitoring en Observeerbaarheid
+## Monitoring en waarneembaarheid
 
-### Application Insights Integratie
+### Integratie met Application Insights
 
-Configureer monitoring voor AI workloads:
+Configureer monitoring voor AI-workloads:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Het resourcefragment veronderstelt `applicationInsightsName`, `location`, en een bestaand `logAnalyticsWorkspace`. Het voorziet in monitoring, maar instrumenteert de app niet en creëert geen aangepaste statistieken.
+Het resourcefragment gaat ervan uit dat `applicationInsightsName`, `location`aanwezig is, evenals een bestaande `logAnalyticsWorkspace`. Het richt monitoring in, maar instrumenteert de app niet en maakt geen aangepaste metrische gegevens aan.
 
-### Aangepaste Statistieken
+### Aangepaste metrische gegevens
 
-Volg AI-specifieke statistieken:
+Houd AI-specifieke metrische gegevens bij:
 
-Gebruik de ondersteunde [Azure Monitor OpenTelemetry distribution](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), niet de legacy `applicationinsights` Python SDK. Installeer `azure-monitor-opentelemetry`, configureer `APPLICATIONINSIGHTS_CONNECTION_STRING`, en initialiseer eenmaal bij opstarten:
+Gebruik de ondersteunde [Azure Monitor OpenTelemetry-distributie](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), niet de verouderde `applicationinsights` Python SDK. Installeer `azure-monitor-opentelemetry`, configureer `APPLICATIONINSIGHTS_CONNECTION_STRING`en initialiseer één keer bij het opstarten:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Dit illustreert het uitzenden van attributen, geen daadwerkelijke model-call instrumentatie. Wikkel het echte verzoek in een span om de duur ervan te meten; inspecteer `dependencies`/`traces` in Application Insights. Verstuur geen prompt- of antwoorddata, sleutels, of ruwe exceptieberichten met gevoelige informatie.
+Dit illustreert het verzenden van attributen, geen daadwerkelijke instrumentatie van modelaanroepen. Plaats de echte aanvraag in een span om de duur ervan te meten; bekijk `dependencies`/`traces` in Application Insights. Verstuur geen prompts, antwoorden, sleutels of onbewerkte uitzonderingsberichten die gevoelige gegevens bevatten.
 
-### Gezondheidscontroles
+### Statuscontroles
 
-Implementeer AI service gezondheidsmonitoring:
+Implementeer statusmonitoring voor AI-services:
 
-Installeer `fastapi`, `uvicorn`, `httpx`, en `azure-identity`. Stel de endpoint-/implementatievariabelen hierboven in en verleen de aanroeper `Cognitive Services OpenAI User`. Deze **readiness probe** gebruikt Azure OpenAI v1 data plane met Entra ID; het doet een factureerbare modelcall. Voer uit met `uvicorn health:app` na opslaan als `health.py`. Gebruik een aparte lichte liveness check, rate-limit/cache de readiness resultaten, en publiceer deze route niet zonder toegangscontrole.
+Installeer `fastapi`, `uvicorn`, `httpx`en `azure-identity`. Stel het eindpunt in/op de bovenstaande implementatievariabelen en verleen de aanroeper `Cognitive Services OpenAI User`. Deze **gereedheidscontrole** gebruikt het Azure OpenAI v1-dataplane met Entra ID; er wordt een factureerbare modelaanroep uitgevoerd. Voer dit uit met `uvicorn health:app` nadat u het bestand hebt opgeslagen als `health.py`. Gebruik een afzonderlijke, lichte liveness-controle, beperk het aantal aanvragen,/cache gereedheidsresultaten en stel deze route niet zonder toegangsbeheer openbaar beschikbaar.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Verwacht: `GET /health/ai-models` retourneert `200 {"status":"healthy"}` wanneer de geconfigureerde chatimplementatie bruikbaar is, of `503` zonder upstreamdetails prijs te geven. Het opnoemen van implementaties is een management-plane operatie en geen geldige data-plane gezondheidsprobe.
+Verwacht: `GET /health/ai-models` geeft `200 {"status":"healthy"}` terug wanneer de geconfigureerde chatimplementatie bruikbaar is, of `503` zonder details van de upstream-service prijs te geven. Het weergeven van implementaties is een bewerking op het beheervlak en is geen geldige statuscontrole voor het dataplane.
 
-## Volgende Stappen
+## Volgende stappen
 
-1. **Bekijk de [Microsoft Foundry Integratiehandleiding](microsoft-foundry-integration.md)** voor service-integratiepatronen
-2. **Voltooi de [AI Workshop Lab](ai-workshop-lab.md)** voor praktijkervaring
-3. **Implementeer [Productie AI Praktijken](../chapter-08-production/production-ai-practices.md)** voor enterprise implementaties
-4. **Verken de [AI Probleemoplossingsgids](../chapter-07-troubleshooting/ai-troubleshooting.md)** voor veelvoorkomende problemen
+1. **Raadpleeg de [integratiehandleiding voor Microsoft Foundry](microsoft-foundry-integration.md)** voor patronen voor service-integratie
+2. **Voltooi het [AI-workshoplab](ai-workshop-lab.md)** voor praktijkervaring
+3. **Implementeer [AI-praktijken voor productie](../chapter-08-production/production-ai-practices.md)** voor bedrijfsimplementaties
+4. **Verken de [handleiding voor probleemoplossing bij AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** voor veelvoorkomende problemen
 
 ## Bronnen
 
-- [Microsoft Foundry Modellen Modelbeschikbaarheid](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI Documentatie](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps Schaling](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [AI Model Kostenoptimalisatie](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Beschikbaarheid van Microsoft Foundry-modellen](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Documentatie van Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Schalen van Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Kostenoptimalisatie voor AI-modellen](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Hoofdstuk Navigatie:**
-- **📚 Cursus Home**: [AZD Voor Beginners](../../README.md)
-- **📖 Huidig Hoofdstuk**: Hoofdstuk 2 - AI-First Ontwikkeling
-- **⬅️ Vorige**: [AI Agents](agents.md)
-- **➡️ Volgende**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Volgend Hoofdstuk**: [Hoofdstuk 3: Configuratie](../chapter-03-configuration/configuration.md)
+**Hoofdstuknavigatie:**
+- **📚 Cursusstartpagina**: [AZD voor beginners](../../README.md)
+- **📖 Huidig hoofdstuk**: Hoofdstuk 2 - AI-firstontwikkeling
+- **⬅️ Vorige**: [AI-agents](agents.md)
+- **➡️ Volgende**: [AI-workshoplab](ai-workshop-lab.md)
+- **🚀 Volgend hoofdstuk**: [Hoofdstuk 3: Configuratie](../chapter-03-configuration/configuration.md)
 
 ---
 

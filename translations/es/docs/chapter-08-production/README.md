@@ -1,51 +1,55 @@
-# Capítulo 8: Patrones de Producción y Empresariales
+# Capítulo 8: Patrones de producción y empresariales
 
-**📚 Curso**: [AZD Para Principiantes](../../README.md) | **⏱️ Duración**: 2-3 horas | **⭐ Complejidad**: Avanzado
+**📚 Curso**: [AZD For Beginners](../../README.md) | **⏱Duración**: 2-3 horas | **⭐ Complejidad**: Avanzado
 
 ---
 
-## Resumen
+## Descripción general
 
-Este capítulo cubre patrones de despliegue preparados para empresas, fortalecimiento de la seguridad, monitoreo y optimización de costos para cargas de trabajo de IA en producción.
+Este capítulo abarca patrones de implementación listos para empresas, refuerzo de la seguridad, supervisión y optimización de costos para cargas de trabajo de IA en producción.
 
-Esta es una referencia arquitectónica, no una plantilla completa para producción desplegable. Los ejemplos omiten detalles de integración que deben ser proporcionados y probados en su propia aplicación; leer la lista de verificación no certifica estar listo para producción.
+Esta es una referencia arquitectónica, no una plantilla de producción completa lista para implementar. Los ejemplos omiten detalles de integración que deberá proporcionar y probar en su propia aplicación; leer la lista de verificación no certifica que esté lista para producción.
 
-> **Actualización GA de Foundry (2026-11-09):** Use `azd >= 1.37.0` y el paquete `microsoft.foundry` 1.0 generalmente disponible para el flujo de trabajo Foundry; las evaluaciones se instalan por separado. Vea [alcance de la versión y migración](production-ai-practices.md#recent-release-changes-and-fixes) y el [ejemplo de pipeline autenticado](production-ai-practices.md#cicd-pipeline-configuration). Esta es una revisión de documentación, no una validación de despliegue en vivo ni un estado GA general para funciones opcionales en vista previa.
+> **Actualización de Foundry GA (2026-11-09):** Utilice `azd >= 1.37.0` y el paquete 1.0 de disponibilidad general `microsoft.foundry` para el flujo de trabajo de Foundry; las evaluaciones se instalan por separado. Consulte [el alcance de la versión y la migración](production-ai-practices.md#recent-release-changes-and-fixes) y el [ejemplo de canalización autenticada](production-ai-practices.md#cicd-pipeline-configuration). Esta es una revisión de la documentación, no una validación de una implementación activa ni una declaración general de disponibilidad para las características opcionales en versión preliminar.
 
-## Objetivos de Aprendizaje
+> **Evidencia de ejemplo (2026-12-10):** Consulte el [registro de validación de azd 1.40.2](../../examples/VALIDATION.md)
+> para ver comprobaciones específicas de aplicaciones activas y las brechas restantes. Estas comprobaciones no
+> demuestran que esté lista para producción, su resiliencia ni la implementación de los patrones aquí descritos.
 
-Al completar este capítulo, usted podrá:
-- Desplegar aplicaciones resilientes multi-región
-- Implementar patrones de seguridad empresarial
-- Configurar monitoreo integral
-- Optimizar costos a escala
-- Configurar pipelines CI/CD con AZD
+## Objetivos de aprendizaje
+
+Al completar este capítulo, podrá:
+- Implementar aplicaciones resilientes en varias regiones
+- Implementar patrones de seguridad empresariales
+- Configurar una supervisión integral
+- Optimizar los costos a escala
+- Configurar canalizaciones de CI/CD con AZD
 
 ---
 
 ## 📚 Lecciones
 
-| # | Lección | Descripción | Tiempo |
+| # | Lección | Descripción | Duración |
 |---|--------|-------------|------|
-| 1 | [Prácticas de IA en Producción](production-ai-practices.md) | Patrones de despliegue empresarial | 90 min |
+| 1 | [Prácticas de IA para producción](production-ai-practices.md) | Patrones de implementación empresarial | 90 min |
 
 ---
 
-## 🚀 Lista de Verificación para Producción
+## 🚀 Lista de verificación para producción
 
-- [ ] Despliegue multi-región para resiliencia
-- [ ] Identidad administrada para autenticación (sin claves)
-- [ ] Application Insights para monitoreo
+- [ ] Implementación en varias regiones para mayor resiliencia
+- [ ] Identidad administrada para la autenticación (sin claves)
+- [ ] Application Insights para la supervisión
 - [ ] Presupuestos y alertas de costos configurados
-- [ ] Escaneo de seguridad habilitado
-- [ ] Integración de pipeline CI/CD
+- [ ] Análisis de seguridad habilitado
+- [ ] Canalización de CI/Integración de canalizaciones de CD
 - [ ] Plan de recuperación ante desastres
 
 ---
 
-## 🏗️ Patrones Arquitectónicos
+## 🏗️ Patrones de arquitectura
 
-### Patrón 1: IA basada en Microservicios
+### Patrón 1: IA de microservicios
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Patrón 2: IA orientada a Eventos
+### Patrón 2: IA basada en eventos
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Mejores Prácticas de Seguridad
+## 🔐 Prácticas recomendadas de seguridad
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,20 +87,20 @@ properties: {
 
 ---
 
-## 💰 Optimización de Costos
+## 💰 Optimización de costos
 
-| Estrategia | Restricción Principal |
+| Estrategia | Restricción principal |
 |----------|---------|
-| Escalado a cero (Container Apps) | Requiere un disparador adecuado; otros servicios aún generan costos |
-| Uso de niveles de consumo para desarrollo | Comparar precios del servicio seleccionado y carga de trabajo |
-| Escalado programado | Escalar mediante infraestructura/automatización soportada |
-| Reservas/capacidad provisionada | Solo cuando está soportado; compromisos pueden aumentar costos ociosos |
+| Escalado a cero (Container Apps) | Requiere un desencadenador adecuado; otros servicios siguen generando costos |
+| Usar niveles de consumo para desarrollo | Comparar los precios de los servicios seleccionados y la carga de trabajo |
+| Escalado programado | Escalado mediante la infraestructura admitida/automatización |
+| Reservas/capacidad aprovisionada | Solo cuando sea compatible; los compromisos pueden aumentar los costos por capacidad inactiva |
 
-Use el [patrón completo de recurso de presupuesto](production-ai-practices.md#2-cost-monitoring-and-budgets) con una fecha de inicio válida, alcance de facturación, destinatarios y permisos. Un presupuesto envía alertas; no limita el gasto. Los ahorros dependen de la utilización medida y no son porcentajes garantizados.
+Utilice el [patrón completo de recurso de presupuesto](production-ai-practices.md#2-cost-monitoring-and-budgets) con una fecha de inicio válida, un ámbito de facturación, destinatarios y permisos. Un presupuesto envía alertas; no limita el gasto. Los ahorros dependen de la utilización medida y no se garantizan porcentajes de ahorro.
 
 ---
 
-## 📊 Configuración de Monitoreo
+## 📊 Configuración de la supervisión
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -115,17 +119,17 @@ az monitor metrics list --resource <resource-id>
 
 | Dirección | Capítulo |
 |-----------|---------|
-| **Anterior** | [Capítulo 7: Resolución de Problemas](../chapter-07-troubleshooting/README.md) |
-| **Curso Completo** | [Inicio del Curso](../../README.md) |
+| **Anterior** | [Capítulo 7: Solución de problemas](../chapter-07-troubleshooting/README.md) |
+| **Curso completado** | [Inicio del curso](../../README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Guía de Agentes de IA](../chapter-02-ai-development/agents.md)
+- [Guía de agentes de IA](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Soluciones Multi-Agente](../chapter-05-multi-agent/README.md)
-- [Ejemplo de Microservicios](../../examples/microservices/README.md)
+- [Soluciones multiagente](../chapter-05-multi-agent/README.md)
+- [Ejemplo de microservicios](../../examples/microservices/README.md)
 
 ---
 

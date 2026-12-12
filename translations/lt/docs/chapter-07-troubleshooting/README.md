@@ -1,38 +1,41 @@
-# 7 skyrius: Trikčių šalinimas ir derinimas
+# 7 skyrius: trikčių šalinimas ir derinimas
 
-**📚 Kursas**: [AZD Pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 1–1,5 valandos | **⭐ Sudėtingumas**: Vidutinis
+**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 1–1,5 val. | **⭐ Sudėtingumas**: Vidutinis
 
 ---
 
 ## Apžvalga
 
-Šis skyrius padeda diagnozuoti ir spręsti dažnas problemas, dirbant su Azure Developer CLI. Nuo diegimo klaidų iki dirbtinio intelekto specifinių problemų.
+Šiame skyriuje sužinosite, kaip diagnozuoti ir spręsti dažniausias problemas dirbant su „Azure Developer CLI“ – nuo diegimo trikčių iki su DI susijusių problemų.
 
-> Komandų gairės patikrintos pagal išleistą `azd 1.37.2` referenciją. Debesų diegimo nepaleisti. Prieš naudojant komandas, pakeiskite pavyzdinius išteklių pavadinimus ir ID.
+> **Peržiūros apimtis:** Šiame skyriuje pateiktos komandų naudojimo gairės buvo patikrintos pagal `azd 1.37.2`
+> lapkritį. Atskirai [gruodžio mėnesio pavyzdžių patikra](../../examples/VALIDATION.md)
+> naudoja `azd 1.40.2` ir užfiksuoja faktinius paslaugų sutrikimus bei apribojimus.
+> Pakeiskite pavyzdinius išteklių pavadinimus ir ID; niekada neskelbkite neapdorotų privačios diagnostikos duomenų.
 
 ## Mokymosi tikslai
 
-Užbaigus šį skyrių, Jūs:
-- Diagnozuosite dažnas AZD diegimo klaidas
-- Derinsite autentifikacijos ir leidimų problemas
-- Išspręsite AI paslaugų ryšio problemas
-- Naudosite Azure Portal ir CLI trikčių šalinimui
+Baigę šį skyrių, gebėsite:
+- Diagnozuoti dažniausias AZD diegimo triktis
+- Derinti autentifikavimo ir teisių problemas
+- Spręsti prisijungimo prie DI paslaugų problemas
+- Naudoti „Azure“ portalą ir CLI trikčių šalinimui
 
 ---
 
 ## 📚 Pamokos
 
-| # | Pamoka | Aprašymas | Laikas |
+| # | Pamoka | Aprašymas | Trukmė |
 |---|--------|-------------|------|
-| 1 | [Dažnos problemos](common-issues.md) | Dažnai pasitaikančios problemos | 30 min |
-| 2 | [Derinimo vadovas](debugging.md) | Žingsnis po žingsnio derinimo strategijos | 45 min |
-| 3 | [AI trikčių šalinimas](ai-troubleshooting.md) | AI specifinės problemos | 30 min |
+| 1 | [Dažniausios problemos](common-issues.md) | Dažnai pasitaikančios problemos | 30 min. |
+| 2 | [Derinimo vadovas](debugging.md) | Nuoseklios derinimo strategijos | 45 min. |
+| 3 | [DI trikčių šalinimas](ai-troubleshooting.md) | Su DI susijusios problemos | 30 min. |
 
 ---
 
 ## 🚨 Greiti sprendimai
 
-### Autentifikacijos problemos
+### Autentifikavimo problemos
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Diegimo klaidos
+### Išteklių parengimo nesėkmės
 ```bash
 azd show
 azd monitor --logs
@@ -51,38 +54,38 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Išteklių konfliktai
-Pirmiausia patikrinkite esamą išteklių ir diegimo klaidų būseną. Nešalinkite dalijamo ar gamybos aplinkos, kad išspręstumėte pavadinimų konfliktą. Naujam **vienkartiniam aplinkui** naudokite unikalų pavadinimą:
+Pirmiausia patikrinkite esamą išteklių ir diegimo klaidas. Nespręskite pavadinimų konflikto ištrindami bendro naudojimo ar gamybinę aplinką. Jei norite sukurti **naują laikiną aplinką**, naudokite unikalų pavadinimą:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Kvotos viršijimas
+### Viršyta kvota
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Keisti `AZURE_LOCATION` nerekomenduojama, nes tai nepersiūlo esamų išteklių ir gali sukelti vietos konfliktų diegiant iš naujo.
+Pakeitus `AZURE_LOCATION` esami ištekliai neperkeliami, o iš naujo diegiant gali kilti vietos konfliktų.
 
 ---
 
-## 📋 Klaidos kodų žinynas
+## 📋 Klaidų kodų žinynas
 
 | Klaida | Priežastis | Sprendimas |
-|-------|-----------|-----------|
-| `AuthenticationError` | Nepasirinktas prisijungimas | `azd auth login` |
-| `ResourceNotFound` | Išteklis nerastas | Patikrinkite išteklių pavadinimus |
-| `QuotaExceeded` | Prenumeratos ribos | Prašykite kvotos padidinimo |
-| `InvalidTemplate` | Bicep sintaksės klaida | `az bicep build` |
-| `Conflict` | Išteklis jau yra | Naudokite naują pavadinimą arba pašalinkite |
-| `Forbidden` | Nepakankamos teisės | Patikrinkite RBAC vaidmenis |
+|-------|-------|----------|
+| `AuthenticationError` | Neprisijungta | `azd auth login` |
+| `ResourceNotFound` | Trūksta ištekliaus | Patikrinkite išteklių pavadinimus |
+| `QuotaExceeded` | Prenumeratos apribojimai | Prašykite padidinti kvotą |
+| `InvalidTemplate` | „Bicep“ sintaksės klaida | `az bicep build` |
+| `Conflict` | Išteklius jau yra | Naudokite naują pavadinimą arba ištrinkite |
+| `Forbidden` | Nepakanka teisių | Patikrinkite RBAC vaidmenis |
 
 ---
 
-## 🔄 Atstatymas ir atkūrimas
+## 🔄 Atkūrimas ir pradinis nustatymas iš naujo
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,24 +96,24 @@ azd down
 azd up
 ```
 
-Griežtas atstatymas ištrina duomenis ir gali pakeisti galinius taškus. Pirmiausia kurkite atsarginę kopiją ir peržiūrėkite interaktyvius ištrynimo pranešimus. `--force --purge` tinka tik vienkartinėms aplinkoms, kai numatytas negrįžtamas ištrynimas.
+Atliekant visišką nustatymą iš naujo, duomenys ištrinami, o galiniai punktai gali pasikeisti. Pirmiausia sukurkite atsarginę kopiją ir atidžiai perskaitykite interaktyvius ištrynimo raginimus. `--force --purge` tinka tik laikinoms aplinkoms, kai sąmoningai ketinama atlikti negrįžtamą ištrynimą.
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Naršymas
 
 | Kryptis | Skyrius |
-|---------|---------|
-| **Ankstesnis** | [6 skyrius: Prieš diegiant](../chapter-06-pre-deployment/README.md) |
-| **Kitas** | [8 skyrius: Gamyba](../chapter-08-production/README.md) |
+|-----------|---------|
+| **Ankstesnis** | [6 skyrius: parengimas prieš diegimą](../chapter-06-pre-deployment/README.md) |
+| **Kitas** | [8 skyrius: gamybinė aplinka](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Susiję ištekliai
 
-- [Prieš diegimą tikrinimai](../chapter-06-pre-deployment/preflight-checks.md)
-- [Konfigūracijos vadovas](../chapter-03-configuration/configuration.md)
-- [AZD GitHub problemos](https://github.com/Azure/azure-dev/issues)
+- [Patikros prieš diegimą](../chapter-06-pre-deployment/preflight-checks.md)
+- [Konfigūravimo vadovas](../chapter-03-configuration/configuration.md)
+- [AZD problemos „GitHub“ platformoje](https://github.com/Azure/azure-dev/issues)
 
 ---
 

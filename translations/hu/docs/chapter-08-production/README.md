@@ -1,51 +1,55 @@
-# 8. fejezet: Termelési & Vállalati minták
+# 8. fejezet: Éles környezet és nagyvállalati minták
 
-**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱️ Időtartam**: 2-3 óra | **⭐ Bonyolultság**: Haladó
+**📚 Tanfolyam**: [AZD kezdőknek](../../README.md) | **⏱Időtartam**: 2–3 óra | **⭐ Komplexitás**: Haladó
 
 ---
 
 ## Áttekintés
 
-Ez a fejezet vállalati szintű üzembe helyezési mintákat, biztonsági megerősítést, monitorozást és költségoptimalizálást tárgyal a termelési AI munkaterhelésekhez.
+Ez a fejezet az éles környezetben használható telepítési mintákat, a biztonság megerősítését, a monitorozást és az éles környezetben futó AI-munkaterhelések költségoptimalizálását tárgyalja.
 
-Ez egy architekturális referencia, nem egy teljesen telepíthető termelési sablon. A példák mellőzik az integrációs részleteket, amelyeket a saját alkalmazásában kell szolgáltatni és tesztelni; a lista elolvasása nem igazolja a termelési készenlétet.
+Ez egy architekturális referencia, nem pedig teljes, éles környezetbe telepíthető sablon. A példák nem tartalmazzák azokat az integrációs részleteket, amelyeket a saját alkalmazásodban kell megadnod és tesztelned; az ellenőrzőlista elolvasása nem igazolja az éles környezetre való alkalmasságot.
 
-> **Foundry GA frissítés (2026-11-09):** Használja az `azd >= 1.37.0` -t és a széles körben elérhető `microsoft.foundry` 1.0 csomagot a Foundry munkafolyamathoz; az értékelések külön kerülnek telepítésre. Lásd a [kiadás terjedelme és migráció](production-ai-practices.md#recent-release-changes-and-fixes) és az [azonosított pipeline példa](production-ai-practices.md#cicd-pipeline-configuration). Ez dokumentációs áttekintés, nem élő telepítési érvényesítés vagy átfogó GA státusz az opcionális előzetes funkciókról.
+> **Foundry GA-frissítés (2026-11-09):** Használd a `azd >= 1.37.0` és az általánosan elérhető `microsoft.foundry` 1.0-s csomagot a Foundry-munkafolyamathoz; az értékelések külön telepíthetők. Lásd: [a kiadás hatóköre és az átállás](production-ai-practices.md#recent-release-changes-and-fixes) valamint a [hitelesített folyamat példája](production-ai-practices.md#cicd-pipeline-configuration). Ez dokumentáció-ellenőrzés, nem élő telepítés érvényesítése, és nem jelent általános GA-státuszt az opcionális előzetes verziójú funkciókra.
+
+> **Mintavizsgálati bizonyítékok (2026-12-10):** Lásd a [azd 1.40.2 érvényesítési jegyzőkönyvét](../../examples/VALIDATION.md)
+> a konkrét, élő alkalmazáson végzett ellenőrzésekért és a fennmaradó hiányosságokért. Ezek az ellenőrzések nem
+> igazolják az éles környezetre való alkalmasságot, a rugalmasságot vagy az itt bemutatott minták telepítését.
 
 ## Tanulási célok
 
-E fejezet elvégzése után képes lesz:
-- Több régióban reziliens alkalmazásokat telepíteni
-- Vállalati biztonsági mintákat megvalósítani
-- Átfogó monitorozást konfigurálni
-- Költségeket nagy méretekben optimalizálni
-- CI/CD pipeline-okat beállítani AZD-vel
+A fejezet elvégzése után képes leszel:
+- Több régióra kiterjedő, hibatűrő alkalmazásokat telepíteni
+- Nagyvállalati biztonsági mintákat megvalósítani
+- Átfogó monitorozást beállítani
+- Nagy léptékben optimalizálni a költségeket
+- CI/CD-folyamatokat beállítani AZD-vel
 
 ---
 
-## 📚 Tanórák
+## 📚 Leckék
 
-| # | Tanóra | Leírás | Idő |
+| # | Lecke | Leírás | Idő |
 |---|--------|-------------|------|
-| 1 | [Termelési AI gyakorlatok](production-ai-practices.md) | Vállalati üzembe helyezési minták | 90 perc |
+| 1 | [Éles AI-gyakorlatok](production-ai-practices.md) | Nagyvállalati telepítési minták | 90 perc |
 
 ---
 
-## 🚀 Termelési ellenőrző lista
+## 🚀 Éles környezeti ellenőrzőlista
 
-- [ ] Több régióban történő üzembe helyezés a reziliencia érdekében
-- [ ] Kezelt identitás hitelesítéshez (nincs kulcs)
+- [ ] Több régióra kiterjedő telepítés a hibatűrésért
+- [ ] Felügyelt identitás használata hitelesítéshez (kulcsok nélkül)
 - [ ] Application Insights monitorozáshoz
-- [ ] Költségkeretek és riasztások beállítása
-- [ ] Biztonsági szkennelés engedélyezve
-- [ ] CI/CD pipeline integráció
-- [ ] Katasztrófa-helyreállítási terv
+- [ ] Költségkeretek és riasztások beállítva
+- [ ] Biztonsági vizsgálat engedélyezve
+- [ ] CI/CD-folyamat integrációja
+- [ ] Katasztrófa utáni helyreállítási terv
 
 ---
 
-## 🏗️ Architektúra minták
+## 🏗️ Architektúraminták
 
-### Minta 1: Microservices AI
+### 1. minta: mikroszolgáltatás-alapú AI
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Minta 2: Eseményvezérelt AI
+### 2. minta: eseményvezérelt AI
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Biztonsági legjobb gyakorlatok
+## 🔐 Biztonsági bevált módszerek
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -87,16 +91,16 @@ properties: {
 
 | Stratégia | Fő korlátozás |
 |----------|---------|
-| Nullára skálázás (Container Apps) | Megfelelő kiváltó esemény szükséges; más szolgáltatások továbbra is költséget okoznak |
-| Fogyasztási szintek használata fejlesztéshez | Választott szolgáltatás árazásának és munkaterhelés összevetése |
-| Ütemezett skálázás | Támogatott infrastruktúrával/automatizálással skáláz |
-| Foglalások/kijelölt kapacitás | Csak ha támogatott; kötelezettségek növelhetik az inaktív költségeket |
+| Nullára skálázás (Container Apps) | Megfelelő eseményindító szükséges; más szolgáltatások továbbra is költséggel járnak |
+| Fejlesztéshez használj fogyasztási szinteket | Hasonlítsd össze a kiválasztott szolgáltatások díjszabását és a munkaterhelést |
+| Ütemezett skálázás | Skálázás támogatott infrastruktúrán keresztül/automatizálás |
+| Lefoglalt kapacitás/kiépített kapacitás | Csak támogatás esetén; a kötelezettségvállalások növelhetik a kihasználatlan kapacitás költségeit |
 
-Használja a [teljes költségvetési erőforrás mintát](production-ai-practices.md#2-cost-monitoring-and-budgets) érvényes kezdő dátummal, számlázási hatállyal, címzettekkel és jogosultságokkal. Egy költségvetés riasztásokat küld; nem korlátozza a kiadásokat. A megtakarítások a mért kihasználtságtól függenek, és nem garantált százalékok.
+Használd a [teljes költségkeret-erőforrás mintáját](production-ai-practices.md#2-cost-monitoring-and-budgets) érvényes kezdési dátummal, számlázási hatókörrel, címzettekkel és engedélyekkel. A költségkeret riasztásokat küld, de nem korlátozza a kiadásokat. A megtakarítás a mért kihasználtságtól függ, és nem garantálható százalékos értékben.
 
 ---
 
-## 📊 Monitorozási beállítás
+## 📊 Monitorozás beállítása
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,16 +120,16 @@ az monitor metrics list --resource <resource-id>
 | Irány | Fejezet |
 |-----------|---------|
 | **Előző** | [7. fejezet: Hibaelhárítás](../chapter-07-troubleshooting/README.md) |
-| **Tanfolyam befejezve** | [Tanfolyam kezdőlap](../../README.md) |
+| **A tanfolyam véget ért** | [A tanfolyam kezdőlapja](../../README.md) |
 
 ---
 
 ## 📖 Kapcsolódó források
 
-- [AI ügynökök útmutató](../chapter-02-ai-development/agents.md)
+- [AI-ügynökök útmutatója](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Több ügynök megoldások](../chapter-05-multi-agent/README.md)
-- [Microservices példa](../../examples/microservices/README.md)
+- [Többügynökös megoldások](../chapter-05-multi-agent/README.md)
+- [Mikroszolgáltatás-példa](../../examples/microservices/README.md)
 
 ---
 

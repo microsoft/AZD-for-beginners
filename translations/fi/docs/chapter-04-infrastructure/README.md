@@ -1,22 +1,24 @@
-# Luku 4: Infrastruktuuri koodina & käyttöönotto
+# Luku 4: Infrastruktuuri koodina ja käyttöönotto
 
-**📚 Kurssi**: [AZD Aloittelijoille](../../README.md) | **⏱️ Kesto**: 2-3 tuntia lukemista; varaa lisäaikaa käyttöönottoharjoituksiin | **⭐ Vaativuus**: Keskitaso
+**📚 Kurssi**: [AZD For Beginners](../../README.md) | **⏱️ Kesto**: 2–3 tuntia lukemista; varaa lisäaikaa käyttöönottotehtäviin | **⭐ Vaativuus**: Keskitaso
 
 ---
 
 ## Yleiskatsaus
 
-Tämä luku käsittelee Infrastructure as Code (IaC) -malleja Bicep-mallipohjien, resurssien provisioinnin ja käyttöönottojen strategioiden avulla Azure Developer CLI:llä.
+Tässä luvussa käsitellään infrastruktuuria koodina (IaC) -malleja Bicep-mallipohjilla, resurssien provisiointia ja käyttöönottostrategioita Azure Developer CLI:n avulla.
 
-> Komento- ja konfiguraatiotarkistus kohdistuu: `azd 1.37.2` (marraskuu 2026). Elävää Azuren provisiointia ei suoritettu tarkistuksen aikana.
+> **Tarkastelun laajuus:** Luvun komennot tarkistettiin version mukaisesti `azd 1.37.2` marraskuussa.
+> Erillinen [joulukuun esimerkkien validointi](../../examples/VALIDATION.md) käyttää
+> `azd 1.40.2` ja sisältää valikoituja live-tarkistuksia Azureen, ei jokaisen oppitunnin katkelman tarkistusta.
 
 ## Oppimistavoitteet
 
-Tämän luvun suorittamalla sinä:
-- Ymmärrät Bicep-mallipohjan rakenteen ja syntaksin
-- Provisionoit Azure-resursseja `azd provision` avulla
-- Otat sovellukset käyttöön `azd deploy` avulla
-- Toteutat blue-green- ja rolling-käyttöönottostrategiat
+Suorittamalla tämän luvun voit:
+- Ymmärtää Bicep-mallipohjien rakenteen ja syntaksin
+- Provisionoida Azure-resursseja komennolla `azd provision`
+- Ottaa sovelluksia käyttöön komennolla `azd deploy`
+- Toteuttaa sinivihreitä ja vaiheittaisia käyttöönottostrategioita
 
 ---
 
@@ -24,20 +26,21 @@ Tämän luvun suorittamalla sinä:
 
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [Resurssien provisiointi](provisioning.md) | Azuren resurssien hallinta AZD:llä | 45 min |
-| 2 | [Käyttöönottoguide](deployment-guide.md) | Sovellusten käyttöönoton strategiat | 45 min |
-| 3 | [Oman mallipohjan kirjoittaminen](custom-templates.md) | Rakenna ja julkaise uudelleenkäytettäviä azd-malleja | 30 min |
+| 1 | [Resurssien provisiointi](provisioning.md) | Azure-resurssien hallinta AZD:llä | 45 min |
+| 2 | [Käyttöönotto-opas](deployment-guide.md) | Sovellusten käyttöönottostrategiat | 45 min |
+| 3 | [Oman mallipohjan laatiminen](custom-templates.md) | Rakenna ja julkaise uudelleenkäytettäviä azd-mallipohjia | 30 min |
 
 ---
 
-## 🚀 Pikakäynnistys
+## 🚀 Pika-aloitus
+
+Käytä repositorion juuresta käsin ylläpidettyä Flask-esimerkkiä Dockerin ollessa käynnissä.
+Esikatsele ensin, ja provisioi ja ota käyttöön vasta valitsemassasi oppimisympäristössä.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Vaihtoehtoisesti, `azd up` yhdistää provisioinnin ja käyttöönoton; älä suorita sitä
+lisävaadittuna vaiheena. Tarkistuksen jälkeen tarkastele `azd down` ja varmista
+valitun ympäristön resurssien poistaminen.
 
 ---
 
@@ -71,15 +79,15 @@ my-project/
 
 ---
 
-## 🔧 Tärkeimmät komennot
+## 🔧 Keskeiset komennot
 
 | Komento | Kuvaus |
 |---------|-------------|
 | `azd init` | Alusta projekti |
-| `azd provision` | Luo Azure-resursseja |
+| `azd provision` | Luo Azure-resurssit |
 | `azd deploy` | Ota sovelluskoodi käyttöön |
-| `azd up` | provisioi + ota käyttöön |
-| `azd down` | Poista kaikki resurssit |
+| `azd up` | provisiointi + käyttöönotto |
+| `azd down` | Tarkastele ja poista valitun ympäristön hallittuja resursseja |
 
 ---
 
@@ -87,14 +95,14 @@ my-project/
 
 | Suunta | Luku |
 |-----------|---------|
-| **Edellinen** | [Luku 3: Konfiguraatio](../chapter-03-configuration/README.md) |
-| **Seuraava** | [Luku 5: Moni-agenttiset ratkaisut](../chapter-05-multi-agent/README.md) |
+| **Edellinen** | [Luku 3: Määritys](../chapter-03-configuration/README.md) |
+| **Seuraava** | [Luku 5: Moniagenttiratkaisut](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 Liittyvät resurssit
+## 📖 Aiheeseen liittyviä resursseja
 
-- [Ennen käyttöönottoa tehtävät tarkistukset](../chapter-06-pre-deployment/README.md)
+- [Käyttöönottoa edeltävät tarkistukset](../chapter-06-pre-deployment/README.md)
 - [Container App -esimerkit](../../examples/container-app/README.md)
 - [Tietokantasovelluksen esimerkki](../../examples/database-app/README.md)
 

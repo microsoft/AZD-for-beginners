@@ -1,22 +1,24 @@
-# Chapitre 4 : Infrastructure en tant que Code & Déploiement
+# Chapitre 4 : Infrastructure en tant que code et déploiement
 
-**📚 Cours** : [AZD Pour Débutants](../../README.md) | **⏱️ Durée** : 2-3 heures de lecture ; prévoir du temps supplémentaire pour les exercices de déploiement | **⭐ Complexité** : Intermédiaire
+**📚 Cours**: [AZD pour débutants](../../README.md) | **⏱️ Durée**: 2 à 3 heures de lecture ; prévoyez du temps supplémentaire pour les exercices de déploiement | **⭐ Complexité**: Intermédiaire
 
 ---
 
-## Aperçu
+## Vue d’ensemble
 
-Ce chapitre couvre les modèles Infrastructure en tant que Code (IaC) avec des templates Bicep, l'approvisionnement des ressources, et les stratégies de déploiement utilisant Azure Developer CLI.
+Ce chapitre présente les modèles d’infrastructure en tant que code (IaC) avec des modèles Bicep, le provisionnement des ressources et des stratégies de déploiement à l’aide d’Azure Developer CLI.
 
-> Objectif de la revue de commande et configuration : `azd 1.37.2` (Novembre 2026). L’approvisionnement live Azure n’a pas été exécuté durant la revue.
+> **Périmètre de la vérification:** Les commandes du chapitre ont été vérifiées par rapport à `azd 1.37.2` en novembre.
+> La validation distincte [de l’échantillon de décembre](../../examples/VALIDATION.md) utilise
+> `azd 1.40.2` et comprend certaines vérifications en direct sur Azure, et non chaque fragment de leçon.
 
 ## Objectifs d’apprentissage
 
-En complétant ce chapitre, vous allez :
-- Comprendre la structure et la syntaxe des templates Bicep
-- Approvisionner les ressources Azure avec `azd provision`
+À la fin de ce chapitre, vous serez en mesure de :
+- Comprendre la structure et la syntaxe des modèles Bicep
+- Provisionner des ressources Azure avec `azd provision`
 - Déployer des applications avec `azd deploy`
-- Mettre en œuvre des stratégies de déploiement blue-green et rolling
+- Mettre en œuvre des stratégies de déploiement bleu-vert et progressif
 
 ---
 
@@ -24,20 +26,21 @@ En complétant ce chapitre, vous allez :
 
 | # | Leçon | Description | Durée |
 |---|--------|-------------|------|
-| 1 | [Approvisionnement des ressources](provisioning.md) | Gestion des ressources Azure avec AZD | 45 min |
+| 1 | [Provisionnement des ressources](provisioning.md) | Gestion des ressources Azure avec AZD | 45 min |
 | 2 | [Guide de déploiement](deployment-guide.md) | Stratégies de déploiement d’applications | 45 min |
-| 3 | [Création de votre propre template](custom-templates.md) | Construire et publier des templates azd réutilisables | 30 min |
+| 3 | [Créer votre propre modèle](custom-templates.md) | Créer et publier des modèles azd réutilisables | 30 min |
 
 ---
 
 ## 🚀 Démarrage rapide
 
+Depuis la racine du dépôt, utilisez l’exemple Flask maintenu, avec Docker en cours d’exécution.
+Commencez par prévisualiser, puis provisionnez et déployez uniquement dans l’environnement d’apprentissage de votre choix.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Sinon, `azd up` combine le provisionnement et le déploiement ; ne l’exécutez pas comme
+une étape supplémentaire obligatoire. Après vérification, examinez `azd down` et confirmez
+la suppression des ressources de l’environnement sélectionné.
 
 ---
 
@@ -76,10 +84,10 @@ my-project/
 | Commande | Description |
 |---------|-------------|
 | `azd init` | Initialiser le projet |
-| `azd provision` | Créer les ressources Azure |
+| `azd provision` | Créer des ressources Azure |
 | `azd deploy` | Déployer le code de l’application |
-| `azd up` | provision + déploiement |
-| `azd down` | Supprimer toutes les ressources |
+| `azd up` | provisionner + déployer |
+| `azd down` | Examiner et supprimer les ressources gérées de l’environnement sélectionné |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Direction | Chapitre |
 |-----------|---------|
 | **Précédent** | [Chapitre 3 : Configuration](../chapter-03-configuration/README.md) |
-| **Suivant** | [Chapitre 5 : Solutions Multi-Agents](../chapter-05-multi-agent/README.md) |
+| **Suivant** | [Chapitre 5 : Solutions multi-agents](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Ressources associées
 
-- [Vérifications pré-déploiement](../chapter-06-pre-deployment/README.md)
-- [Exemples d'applications Container](../../examples/container-app/README.md)
-- [Exemple d'application Base de données](../../examples/database-app/README.md)
+- [Vérifications préalables au déploiement](../chapter-06-pre-deployment/README.md)
+- [Exemples d’applications conteneurisées](../../examples/container-app/README.md)
+- [Exemple d’application de base de données](../../examples/database-app/README.md)
 
 ---
 

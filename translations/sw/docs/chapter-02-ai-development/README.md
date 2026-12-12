@@ -1,24 +1,28 @@
-# Sura ya 2: Uendelezaji wa AI-Kwanza
+# Sura ya 2: Uendelezaji unaoanza na AI
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: Masaa 4-5 ikijumuisha warsha | **⭐ Ugumu**: Kati
+**📚 Kozi**: [AZD kwa Wanaoanza](../../README.md) | **⏱️ Muda**: Saa 4-5, ikijumuisha warsha | **⭐ Utata**: Wastani
 
 ---
 
 ## Muhtasari
 
-Sura hii inalenga katika kutekeleza programu zinazotumia AI kwa kutumia Azure Developer CLI na huduma za Microsoft Foundry. Kuanzia programu rahisi za mazungumzo za AI hadi mawakala werevu wenye zana.
+Sura hii inalenga kusambaza programu zinazotumia AI kwa kutumia Azure Developer CLI na huduma za Microsoft Foundry. Kuanzia programu rahisi za mazungumzo za AI hadi mawakala mahiri wenye zana.
 
-> **Mabadiliko ya Foundry GA (2026-11-09):** Kifurushi cha `microsoft.foundry` 1.0 kipo [kupanuliwa kwa ujumla](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Tumia `azd >= 1.37.0`; tathmini bado ni usakinishaji tofauti. [Mapitio ya mwongozo wa mwenyeji](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) yanahusu upimaji wa Agent Inspector wa ndani na kuweka msimbo mbali. Hii ni ukaguzi wa nyaraka, sio uthibitisho wa kuweka moja kwa moja; vipengele vya awali vya hiari vinaendelea na hadhi zao.
+> **Sasisho la Foundry GA (2026-11-09):** Kifurushi cha `microsoft.foundry` 1.0 sasa kinapatikana [kwa wote](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Tumia `azd >= 1.37.0`; tathmini bado husakinishwa kando. Mchakato wa [mwongozo wa wakala mwenyeji](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) unajumuisha majaribio ya ndani kwa kutumia Agent Inspector na usambazaji wa msimbo wa mbali. Huu ni uhakiki wa nyaraka, si uthibitishaji wa usambazaji wa moja kwa moja; vipengele vya hiari vya onyesho la kuchungulia vina hali zao wenyewe.
+
+> **Ushahidi wa mfano (2026-12-10):** Rekodi ya uthibitishaji ya [azd 1.40.2](../../examples/VALIDATION.md)
+> inajumuisha makisio ya ndani ya CLI ya mazungumzo bila nenosiri. Hilo halithibitishi
+> mwongozo wa wakala mwenyeji, tathmini, au programu kamili za wakala za RAG ya nje/.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utaweza:
-- Kutekeleza programu za AI kwa kutumia templeti za AZD zilizojengwa tayari
-- Kuelewa muunganiko wa Microsoft Foundry na AZD
-- Kusakinisha kifurushi cha GA na kupima jwakala wa mwenyeji ndani kabla ya kuweka chanzo chake Foundry
-- Kukagua `azure.yaml`, mali za tathmini, na usafishaji wa mradi mpya dhidi ya mradi uliotumika tena
-- Kusanidi na kubinafsisha mawakala wa AI wenye zana
-- Kutekeleza programu za RAG (Kizazi Kilichoongezwa kwa Kurejea)
+Baada ya kukamilisha sura hii, utaweza:
+- Kusambaza programu za AI kwa kutumia violezo vilivyotayarishwa awali vya AZD
+- Kuelewa muunganisho wa Microsoft Foundry na AZD
+- Kusakinisha kifurushi cha GA na kujaribu wakala mwenyeji katika mazingira ya ndani kabla ya kusambaza msimbo wake wa chanzo kwenye Foundry
+- Kukagua `azure.yaml`, vipengee vya tathmini na usafishaji wa miradi mipya dhidi ya iliyotumika tena
+- Kusanidi na kubinafsisha mawakala wa AI kwa kutumia zana
+- Kusambaza programu za RAG (Uzalishaji Ulioboreshwa kwa Urejeshaji) za programu
 
 ---
 
@@ -26,18 +30,18 @@ Kwa kumaliza sura hii, utaweza:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Muunganiko wa Microsoft Foundry](microsoft-foundry-integration.md) | Kifurushi cha GA, mtiririko wa kazi wa mwenda mwenyeji wa ndani-kwa-wingu, na tathmini | 60 dakika |
-| 2 | [Mwongozo wa Wakala wa AI](agents.md) | Weka mawakala werevu wenye zana | 45 dakika |
-| 3 | [Kuweka Mfano wa AI](ai-model-deployment.md) | Weka na usanidi wa mifano ya AI | 30 dakika |
-| 4 | [Maabara ya Warsha ya AI](ai-workshop-lab.md) | Vitendo: Chunguza templeti na panga uongofu wako | Masaa 2-3 |
+| 1 | [Muunganisho wa Microsoft Foundry](microsoft-foundry-integration.md) | Kifurushi cha GA, mtiririko wa kazi wa wakala mwenyeji kutoka mazingira ya ndani hadi wingu, na tathmini | Dakika 60 |
+| 2 | [Mwongozo wa Mawakala wa AI](agents.md) | Sambaza mawakala mahiri wenye zana | Dakika 45 |
+| 3 | [Usambazaji wa Miundo ya AI](ai-model-deployment.md) | Sambaza na usanidi miundo ya AI | Dakika 30 |
+| 4 | [Warsha ya AI](ai-workshop-lab.md) | Mazoezi ya vitendo: Chunguza kiolezo na upange ubadilishaji wake | Saa 2-3 |
 
 ---
 
 ## 🚀 Anza Haraka
 
-Chagua chaguo moja katika saraka mpya tupu. Kifurushi cha `.` kinanzisha saraka ya sasa; vinginevyo AZD inaweza kuunda saraka ndogo bila kubadilisha saraka ya kazi ya shell yako.
+Chagua chaguo moja katika saraka mpya tupu. Herufi ya mwisho `.` huanzisha saraka ya sasa; la sivyo, AZD inaweza kuunda saraka ndogo bila kubadilisha saraka inayotumika kwenye shell yako.
 
-Kwa **njia ya kuweka msimbo wa mwakilishi mwenyeji wa GA**, anza na [mwongozo ulioongozwa](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Inahitaji AZD 1.37.0+, uv wa sasa, Python 3.13+, ruhusa za Foundry, na kikomo cha mfano. Templeti kamili za programu hapa chini ni mbadala, sio vigezo vya mwongozo huo.
+Kwa njia ya **usambazaji wa msimbo wa wakala mwenyeji wa GA**, anza na [mwongozo wa hatua kwa hatua](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Inahitaji AZD 1.37.0+, uv ya sasa, Python 3.13+, ruhusa za Foundry na mgao wa modeli. Violezo kamili vya programu vilivyo hapa chini ni mbadala, si sharti la mwongozo huo.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,27 +59,27 @@ azd up
 
 ---
 
-## 🤖 Templeti Maarufu za AI
+## 🤖 Violezo Maarufu vya AI
 
-| Templeti | Maelezo | Huduma |
+| Kiolezo | Maelezo | Huduma |
 |----------|-------------|----------|
 | [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Mazungumzo ya RAG yenye marejeleo | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Mwakala wa AI mwenye zana | Huduma ya Mwakala wa AI |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Wakala wa AI wenye zana | Huduma ya Wakala wa AI |
 | [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Mazungumzo ya msingi ya AI | OpenAI + Container Apps |
 
 ---
 
-## 💰 Uelewa wa Gharama
+## 💰 Ufahamu wa Gharama
 
-Hizi ni anuwai za maelezo, si nukuu au viwango; trafiki ya mfano, SKUs za Tafutiza/uhesabu, eneo, na vipengele vya hiari vinaweza kuzidi. Pitia mwongozo wa bei wa sampuli uliyochagua kabla ya kuanzisha.
+Haya ni makadirio ya mfano, si bei rasmi wala vikomo; matumizi ya modeli, viwango vya/kompyuta vya Search, eneo na vipengele vya hiari vinaweza kuzidi makadirio hayo. Kagua mwongozo wa sasa wa bei wa mfano uliochagua kabla ya kuandaa rasilimali.
 
-| Mazingira | Gharama ya Kila Mwezi Inakadiriwa |
+| Mazingira | Gharama ya Kila Mwezi Inayokadiriwa |
 |-------------|----------------------|
-| Maendeleo | $80-150 |
-| Kujaribu | $150-300 |
+| Uendelezaji | $80-150 |
+| Majaribio | $150-300 |
 | Uzalishaji | $300-3,500+ |
 
-**Usafishaji:** Kagua `azd down` kabla ya kuthibitisha: kwa mradi mpya wa Foundry huondoa kikundi cha rasilimali na kila kitu ndani yake. Kwa mradi uliotumika tena wa Foundry, huacha rasilimali za mradi na wakala mahali; fuata [maelekezo ya usafishaji wa mwongozo](microsoft-foundry-integration.md#7-clean-up-deliberately) kuondoa rasilimali zisizohitajika tofauti.
+**Usafishaji:** Kagua `azd down` kabla ya kuthibitisha: kwa mradi mpya wa Foundry ulioundwa, kitafuta kikundi cha rasilimali na kila kitu kilichomo. Kwa mradi wa Foundry uliotumika tena, huacha mradi na rasilimali za wakala zikiwa mahali pake; fuata [mwongozo wa usafishaji wa hatua kwa hatua](microsoft-foundry-integration.md#7-clean-up-deliberately) ili kuondoa kando rasilimali zisizohitajika.
 
 ---
 
@@ -83,17 +87,17 @@ Hizi ni anuwai za maelezo, si nukuu au viwango; trafiki ya mfano, SKUs za Tafuti
 
 | Mwelekeo | Sura |
 |-----------|---------|
-| **Iliyopita** | [Sura ya 1: Msingi](../chapter-01-foundation/README.md) |
-| **Ifuatayo** | [Sura ya 3: Usanidi](../chapter-03-configuration/README.md) |
-| **Ruka kwa** | [Sura ya 8: Mifumo ya Uzalishaji](../chapter-08-production/README.md) |
+| **Iliyotangulia** | [Sura ya 1: Misingi](../chapter-01-foundation/README.md) |
+| **Inayofuata** | [Sura ya 3: Usanidi](../chapter-03-configuration/README.md) |
+| **Ruka hadi** | [Sura ya 8: Miundo ya Uzalishaji](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Rasilimali Zinazohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Kutatua Tatizo la AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Mazingira ya AI ya Uzalishaji](../chapter-08-production/production-ai-practices.md)
-- [Uchambuzi wa Programu](../chapter-06-pre-deployment/application-insights.md)
+- [Utatuzi wa Matatizo ya AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Mbinu Bora za AI katika Mazingira ya Uzalishaji](../chapter-08-production/production-ai-practices.md)
+- [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
 

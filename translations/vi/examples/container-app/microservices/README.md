@@ -1,38 +1,38 @@
-# Microservices Hai Dịch Vụ — Azure Container Apps
+# Kiến trúc vi dịch vụ hai dịch vụ — Azure Container Apps
 
-**Cấp độ:** Trung cấp · **Thời gian:** 45–60 phút bao gồm thiết lập
+**Cấp độ:** Trung cấp · **Thời lượng:** 45–60 phút, bao gồm thiết lập
 
-Mẫu học này triển khai **Node.js API Gateway** và **Dịch vụ Sản phẩm Python chỉ đọc**. Bao gồm mã nguồn, Dockerfiles, Bicep và cấu hình azd.
+Mẫu học tập này triển khai một **Cổng API Node.js** và một dịch vụ **Python chỉ đọc
+Dịch vụ sản phẩm**. Bao gồm mã nguồn, Dockerfile, Bicep và cấu hình azd.
+Đây không phải là hệ thống được gia cố bảo mật để dùng trong môi trường production.
 
-Đây không phải là hệ thống đã được củng cố cho sản xuất.
+## Bạn sẽ học được
 
-## Những gì bạn sẽ học
-
-- Triển khai hai dịch vụ độc lập.
-- Sử dụng FQDN backend nội bộ qua HTTPS.
-- Xác nhận các phản hồi thành công, không tìm thấy và dịch vụ không khả dụng.
-- Hiểu về phép đo và giới hạn mở rộng độc lập.
+- Triển khai độc lập hai dịch vụ.
+- Sử dụng FQDN nội bộ của backend qua HTTPS.
+- Xác minh phản hồi thành công, không tìm thấy và dịch vụ không khả dụng.
+- Tìm hiểu về telemetry và ranh giới mở rộng quy mô độc lập.
 
 ```mermaid
 flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
-Danh mục sản phẩm chứa năm sản phẩm cố định trong bộ nhớ. Không có **bộ xử lý POST,
-PUT, hoặc DELETE**, cơ sở dữ liệu, Service Bus, dịch vụ đơn hàng/người dùng/thông báo,
-mã C# hoặc Go. Đó là các ý tưởng phát triển trong tương lai, không phải tính năng được bao gồm.
-Cổng không xác thực người dùng; luồng vào nội bộ không thay thế
-cho việc ủy quyền ứng dụng.
+Danh mục sản phẩm chứa năm sản phẩm cố định trong bộ nhớ. Không có **trình xử lý POST,
+PUT hoặc DELETE**, cơ sở dữ liệu, Service Bus, dịch vụ đơn hàng/người dùng/dịch vụ thông báo,
+mã C#, hoặc Go. Đó là các ý tưởng phát triển trong tương lai, không phải tính năng được bao gồm.
+Cổng API không xác thực người dùng; ingress nội bộ không thay thế
+cho việc phân quyền ở cấp ứng dụng.
 
-## Yêu cầu trước
+## Điều kiện tiên quyết
 
-Hoàn thành [API Flask đơn](../../../../../examples/container-app/simple-flask-api) trước.
-Cài đặt azd ổn định hiện tại (phiên bản phát hành tại thời điểm đánh giá: 1.37.2), Azure CLI,
-và Docker với daemon đang chạy. Bạn cần một đăng ký Azure, quyền tạo tài nguyên,
-và hạn ngạch khu vực Container Apps.
+Trước tiên, hãy hoàn thành [API Flask đơn](../../../../../examples/container-app/simple-flask-api) .
+Cài đặt bản phát hành ổn định hiện tại của azd (bản phát hành đã được xác thực vào ngày 2026-12-10: 1.40.1), Azure CLI,
+và Docker với daemon đang chạy. Bạn cần đăng ký Azure, quyền
+tạo tài nguyên và gán vai trò, cùng hạn mức khu vực cho Container Apps.
 
 ```bash
 azd version
@@ -42,11 +42,11 @@ azd auth login
 az login
 ```
 
-Sử dụng cùng một đăng ký trong cả hai công cụ CLI. Các lệnh dưới đây dùng Bash.
+Sử dụng cùng một đăng ký trong cả hai công cụ CLI. Các lệnh bên dưới dùng Bash.
 
 ## Triển khai và xác minh
 
-Từ thư mục gốc kho lưu trữ:
+Từ thư mục gốc của kho lưu trữ:
 
 ```bash
 cd examples/container-app/microservices
@@ -63,33 +63,45 @@ curl --fail-with-body "${GATEWAY_URL}/api/products/1"
 curl -i "${GATEWAY_URL}/api/products/999"
 ```
 
-**Thành công:** health 200; list 200 với **năm** sản phẩm; sản phẩm 1 là Laptop
-với giá 999.99 và tồn kho 50; sản phẩm không tồn tại trả về 404.
-Mô tả được bao gồm trong phản hồi; dấu thời gian khác nhau.
+**Thành công:** health trả về 200; danh sách trả về 200 với **năm** sản phẩm; sản phẩm 1 là Laptop
+có giá 999.99 và tồn kho 50; sản phẩm không xác định trả về 404.
+Phản hồi có kèm mô tả; dấu thời gian có thể khác nhau.
 
-Việc cung cấp ban đầu sử dụng hình ảnh hello-world công khai trên cổng 80 để không cố gắng
-kéo các hình ảnh không tồn tại từ đăng ký rỗng. Các mô-đun Bicep dịch vụ cụ thể
-và tập tin tham số thay thế chúng bằng hình ảnh đã xây dựng và cổng/đảm bảo ứng dụng trong
-`azd deploy`. Các tham số chính giữ nguyên tên hình ảnh đã xuất bản cho việc cung cấp sau này.
+Lần cấp phát ban đầu sử dụng các image hello-world công khai trên cổng 80 để không
+thử kéo image không tồn tại từ registry trống. Các mô-đun Bicep dành riêng cho dịch vụ
+và tệp tham số thay thế chúng bằng image đã build và cổng ứng dụng/cùng các probe trong
+`azd deploy`. Tham số chính giữ nguyên tên image đã công bố để dùng trong lần cấp phát sau.
+
+Để tích hợp, các đầu vào chính vẫn là `environmentName`, `location`,
+`apiGatewayImage`, và `productServiceImage`. Các giá trị image được liên kết với
+`SERVICE_API_GATEWAY_IMAGE_NAME` và `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Các tham số dịch vụ sử dụng `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, và `PRODUCT_SERVICE_HOST` đầu ra. Endpoint của registry
+là `AZURE_CONTAINER_REGISTRY_ENDPOINT`; endpoint xác minh công khai là
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` là URL HTTPS nội bộ.
+Không có thông tin xác thực hay tham số cấp phát mới do người dùng cung cấp.
 
 ## Dịch vụ và mạng
 
-| Dịch vụ | Điểm cuối được phơi bày | Tài nguyên mặc định |
+| Dịch vụ | Endpoint được mở | Tài nguyên mặc định |
 |---|---|---|
 | Gateway | GET `/`, `/health`, `/api/products`, `/api/products/:id` | 1 vCPU, 2 GiB, 2–20 bản sao |
 | Product | GET `/`, `/health`, `/products`, `/products/<id>` | 0.5 vCPU, 1 GiB, 1–10 bản sao |
 
-Luồng vào sản phẩm có `external: false` và `allowInsecure: false`. Bicep tiêm
+Ingress của Product có `external: false` và `allowInsecure: false`. Bicep đưa
 `PRODUCT_SERVICE_URL=https://<actual-internal-fqdn>` vào gateway. HTTP sẽ
-chuyển hướng; HTTPS khớp với luồng vào đã cấu hình. Tên DNS ngắn phải khớp với
-**tên Container App thực tế**, không phải khóa dịch vụ logic `product-service`.
-Không cố gắng gọi URL nội bộ trực tiếp từ máy tính xách tay của bạn.
+chuyển hướng; HTTPS phù hợp với ingress đã cấu hình. Tên DNS ngắn phải khớp với
+**tên Container App thực tế**, chứ không phải khóa dịch vụ logic `product-service`.
+Không thử gọi trực tiếp URL nội bộ từ máy tính xách tay của bạn.
 
-Gateway có thời gian chờ năm giây cho các cuộc gọi sản phẩm. ID sản phẩm thiếu
-được chuyển tiếp như 404; lỗi vận chuyển/lỗi backend khác trả về 503. Gateway
-`/health` chỉ kiểm tra gateway, không kiểm tra tính khả dụng backend.
+Gateway đặt thời gian chờ năm giây cho các lệnh gọi đến product. ID sản phẩm không có
+được chuyển tiếp dưới dạng 404; lỗi truyền tải/các lỗi backend khác trả về 503. Gateway
+`/health` chỉ kiểm tra gateway, không kiểm tra tình trạng khả dụng của backend.
+Phản hồi không tiết lộ địa chỉ backend hay chi tiết ngoại lệ. JSON sai định dạng
+trả về 400, phần nội dung JSON quá lớn trả về 413 và route không xác định trả về JSON 404.
 
-## Tập tin và cấu hình
+## Tệp và cấu hình
 
 ```text
 azure.yaml
@@ -102,40 +114,64 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
-Tăng giảm quy mô, CPU/bộ nhớ, cổng và kiểm tra được đặt trong `infra/app/*.bicep`. Thay đổi các
-tập tin đó và chạy `azd up` để áp dụng hạ tầng và triển khai lại. Không có
-tham số biến môi trường `GATEWAY_MAX_REPLICAS` trong mẫu này.
+Tính năng mở rộng quy mô, CPU/bộ nhớ, cổng và probe được thiết lập trong `infra/app/*.bicep`. Thay đổi các
+tệp đó rồi chạy `azd up` để áp dụng hạ tầng và triển khai lại. Mẫu này không có tham số
+`GATEWAY_MAX_REPLICAS` biến môi trường.
 
-Đối với các thay đổi chỉ mã:
+Đối với thay đổi chỉ liên quan đến mã nguồn:
 
 ```bash
 azd deploy product-service
 azd deploy api-gateway
 ```
 
-Hình ảnh Node sử dụng Node 22; hình ảnh Python sử dụng Python 3.11. Cả hai đều liên kết với
-`0.0.0.0`. Luồng vào/kiểm tra sử dụng cổng 8080 (gateway) và 8000 (product), tương ứng.
+Image Node sử dụng Node 26 LTS; image Python sử dụng Python 3.15, đáp ứng
+yêu cầu của Microsoft OpenTelemetry 1.6.0. Cả hai đều `Python >=3.10` chạy bằng người dùng không phải root và liên kết với
+`0.0.0.0`. Các probe/ingress sử dụng cổng 8080 (cho gateway) và cổng 8000 (cho product)tương ứng.
+Việc kéo image riêng tư sử dụng các danh tính được quản lý tách biệt, giới hạn theo registry, `AcrPull`,
+không dùng mật khẩu quản trị registry. Tài khoản quản trị registry bị vô hiệu hóa.
+
+Để chạy kiểm thử hồi quy mã nguồn, hãy dùng Python 3.15 và Node.js 26.12.1 hoặc phiên bản 26.x mới hơn trên máy cục bộ:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Kết quả mong đợi: sáu kiểm thử product và tám kết quả kiểm thử Node đều đạt. Các kiểm thử gateway
+kiểm tra một backend kiểm thử cục bộ, bao gồm hết thời gian chờ, ngắt kết nối, backend trả 500,
+404, ID không hợp lệ, JSON sai định dạng và đầu vào quá lớn. Không cần thông tin xác thực Azure.
+Các kiểm thử hồi quy bật telemetry cũng kiểm tra SDK thực trong các tiến trình mới,
+thu thập span cục bộ thay vì gửi chúng đến Azure.
+Xem [hướng dẫn kiểm thử phiên bản và HTTP](../README.md#versions-and-local-regression-checks)
+để biết chính xác các bản phát hành ổn định, nguồn chính thức và các đối số build tùy chọn cho package mirror.
 
 ## Phát triển cục bộ với Docker
 
-Chạy từ thư mục ví dụ này. Sử dụng mạng do người dùng định nghĩa, **không phải `localhost`
-từ một container để kết nối với container khác**:
+Chạy từ thư mục ví dụ này. Sử dụng mạng do người dùng xác định, **không `localhost`
+kết nối từ container này sang container kia**:
 
 ```bash
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
-Mong đợi: năm sản phẩm. HTTP chỉ được dùng cho mạng Docker cục bộ này.
+Kết quả mong đợi: năm sản phẩm. HTTP chỉ được sử dụng cho mạng Docker cục bộ này.
 
 ```bash
 docker stop azd-product azd-gateway
@@ -151,13 +187,45 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` mở một trang cổng; nó không phát trực tiếp nhật ký terminal.
-SDK Node thu thập yêu cầu/phụ thuộc gateway. SDK `AzureLogHandler` Python
-xuất **theo dõi nhật ký**, không phải yêu cầu Flask tự động, phụ thuộc SQL, hoặc theo dõi phân phối đầy đủ.
-OpenCensus là SDK cũ; ưu tiên Azure Monitor OpenTelemetry
-khi mở rộng mẫu này.
+`azd monitor --logs` mở chế độ xem trên portal; không truyền trực tiếp log ra terminal.
+SDK Node phải khởi động **trước khi tải Express và Axios**. Application
+Insights 3.17.1 hỗ trợ runtime Node.js 26.15.0 đã được kiểm thử (dải phiên bản engine Node 26 của nó
+là `^26.12.1`). Các ghi đè npm cố ý giữ exporter ở phiên bản
+`1.0.0-beta.47`, tương thích với phần phụ thuộc của Azure Monitor 1.21.0, và OpenTelemetry API
+ở phiên bản `1.9.1`, nằm trong dải peer 2.x của SDK. Exporter `beta.48` đưa vào các phần phụ thuộc SDK 3.x
+; cho phép cả hai thế hệ API trong đồ thị phần phụ thuộc này gây ra lỗi đăng ký
+và một tracer provider không hoạt động. Giữ các ràng buộc tương thích này cho đến khi
+bản cập nhật SDK vượt qua kiểm thử hồi quy bật telemetry.
+Ghi đè HTTP instrumentation ghim phiên bản `@opentelemetry/instrumentation-http` thành
+`0.222.0` để khắc phục [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Bản phát hành này loại bỏ các tham số truy vấn nhạy cảm đã biết, chẳng hạn như thông tin xác thực
+URL có chữ ký, khỏi span của các yêu cầu gửi đến. Kiểm thử hồi quy telemetry xác minh
+việc loại bỏ này đồng thời giữ lại các tham số truy vấn không nhạy cảm.
 
-Trong Application Insights Logs, tạo yêu cầu và kiểm tra:
+SDK Node thu thập các yêu cầu gateway/và dependency. Python sử dụng
+`microsoft-opentelemetry` bản distro được hỗ trợ, không dùng OpenCensus đã ngừng hỗ trợ. Trước khi tạo Flask,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+cấu hình tự động instrumentation cho yêu cầu Flask, instrumentation dependency được hỗ trợ
+và log ứng dụng. Hãy import `Flask` **sau** lệnh gọi đó: instrumentor
+thay thế `flask.Flask`, vì vậy một lệnh gọi `from flask import Flask`
+trước đó sẽ giữ lại lớp chưa được instrument, ngay cả khi logging và HTTP dependency hoạt động.
+Distro đọc
+`APPLICATIONINSIGHTS_CONNECTION_STRING` từ môi trường, được Bicep đưa vào dưới dạng secret của
+Container Apps. Nếu không có giá trị này thì exporter telemetry sẽ không khởi chạy,
+do đó kiểm thử cục bộ hoạt động ngoại tuyến. Instrumentation của Node và Python cần
+truyền tiếp trace context tiêu chuẩn; vẫn cần xác minh việc Azure tiếp nhận dữ liệu và tương quan liên dịch vụ
+sau khi triển khai.
+
+Các span HTTP SERVER gửi đến sẽ điền dữ liệu vào `requests`; span HTTP CLIENT gửi đi
+sẽ điền dữ liệu vào `dependencies`. Thông điệp Python `logger.info` được ghi vào `traces`,
+chứ không phải `requests`, ngay cả khi nội dung của chúng ghi “Request”. Thông điệp gateway `console.log`
+vẫn là log stdout; console telemetry chưa được bật. Lấy mẫu và
+độ trễ tiếp nhận có nghĩa là số hàng trong các bảng này không nhất thiết bằng nhau.
+Runtime chưa được thiết lập `OTEL_SERVICE_NAME` sẽ tạo ra vai trò dự phòng như
+`unknown_service:python3.15`; điều này tự nó không có nghĩa là tính năng tracing yêu cầu bị hỏng.
+Biến runtime đó hiện chưa được Bicep đưa vào hoặc ánh xạ từ azd env.
+
+Trong Application Insights Logs, hãy tạo các yêu cầu rồi kiểm tra:
 
 ```kusto
 requests
@@ -166,7 +234,7 @@ requests
 | summarize RequestCount=count(), AvgDuration=avg(duration) by bin(timestamp, 5m)
 ```
 
-Đối với các thông điệp ứng dụng Python:
+Đối với thông điệp ứng dụng Python:
 
 ```kusto
 traces
@@ -175,44 +243,44 @@ traces
 | project timestamp, message, severityLevel
 ```
 
-Cho phép trễ thu thập và lấy mẫu; không mong đợi số lượng yêu cầu chính xác hoặc
-độ trễ được đảm bảo. Không có cảnh báo tùy chỉnh hoặc bảng điều khiển nào được cấu hình.
+Chờ thời gian tiếp nhận và tính đến việc lấy mẫu; không kỳ vọng số lượng yêu cầu chính xác hay
+độ trễ được đảm bảo. Không cấu hình cảnh báo hoặc bảng điều khiển tùy chỉnh.
 
 ## Bài tập thực hành
 
 ### Bài tập 1: Sửa đổi danh mục
 
-**Điểm xuất phát:** `src/product-service/main.py`.
-**Mục tiêu:** xác minh triển khai dịch vụ độc lập.
-Thay đổi số lượng Laptop trong kho từ 50 xuống 49 trong danh sách cố định `products`, chạy
-`azd deploy product-service`, sau đó yêu cầu `${GATEWAY_URL}/api/products/1`.
+**Điểm bắt đầu:** `src/product-service/main.py`.
+**Mục tiêu:** xác minh việc triển khai dịch vụ độc lập.
+Thay đổi tồn kho của Laptop từ 50 thành 49 trong danh sách cố định `products` , chạy
+`azd deploy product-service`, rồi gửi yêu cầu `${GATEWAY_URL}/api/products/1`.
 
-**Tiêu chí thành công / giải pháp:** HTTP 200 với `"stock":49`. Khôi phục về 50 và triển khai lại.
-**Vấn đề phổ biến:** chỉnh sửa gateway thay vì dịch vụ sở hữu danh mục.
-Điều này thay đổi dữ liệu nguồn, không phải cơ sở dữ liệu tồn kho có tính bền vững.
+**Tiêu chí thành công / giải pháp:** HTTP 200 với `"stock":49`. Khôi phục về 50 rồi triển khai lại.
+**Vấn đề thường gặp:** chỉnh sửa gateway thay vì dịch vụ sở hữu danh mục.
+Thao tác này thay đổi dữ liệu nguồn, không phải cơ sở dữ liệu tồn kho lâu dài.
 
 ### Bài tập 2: Xác minh cấu hình bản sao
 
-**Điểm xuất phát:** `infra/app/product-service.bicep`.
-**Mục tiêu:** quan sát thay đổi hạ tầng mà không đoán mò về autoscaling.
-Thay đổi `minReplicas: 1` thành `minReplicas: 2`, chạy `azd up`, sau đó:
+**Điểm bắt đầu:** `infra/app/product-service.bicep`.
+**Mục tiêu:** quan sát thay đổi hạ tầng mà không phỏng đoán về tự động mở rộng quy mô.
+Thay đổi `minReplicas: 1` thành `minReplicas: 2`, chạy `azd up`, rồi:
 
 ```bash
 az containerapp show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" \
   --query properties.template.scale -o json
 ```
 
-**Tiêu chí thành công:** cấu hình tối thiểu là 2 và tối đa vẫn giữ 10.
-Khôi phục tối thiểu 1 và chạy `azd up`.
-**Vấn đề phổ biến:** `azd deploy` một mình không áp dụng thay đổi cho hạ tầng chia sẻ không liên quan.
-Không đặt `maxReplicas` thành zero như mô phỏng lỗi.
-Điều này xác minh cấu hình, không phải bài kiểm tra tải hoặc số lượng bản sao tức thời được đảm bảo.
+**Tiêu chí thành công:** giá trị tối thiểu được cấu hình là 2 và giá trị tối đa vẫn là 10.
+Khôi phục giá trị tối thiểu về 1 rồi chạy `azd up`.
+**Vấn đề thường gặp:** `azd deploy` chỉ riêng lệnh này không áp dụng thay đổi cho hạ tầng dùng chung không liên quan.
+Không đặt `maxReplicas` thành 0 để mô phỏng lỗi.
+Thao tác này xác minh cấu hình, không phải kiểm thử tải hay số lượng bản sao tức thời được đảm bảo.
 
-### Bài tập 3: Thử kiểm tra xử lý dịch vụ không khả dụng cục bộ
+### Bài tập 3: Kiểm tra cách xử lý dịch vụ không khả dụng tại máy cục bộ
 
-**Điểm xuất phát:** cả hai container Docker cục bộ bên trên đang chạy.
-**Mục tiêu:** phân biệt lỗi backend với sản phẩm không tồn tại.
-Dừng chỉ container sản phẩm:
+**Điểm bắt đầu:** cả hai container Docker cục bộ ở trên đều đang chạy.
+**Mục tiêu:** phân biệt lỗi backend với trường hợp không tìm thấy sản phẩm.
+Chỉ dừng container product:
 
 ```bash
 docker stop azd-product
@@ -221,33 +289,37 @@ docker start azd-product
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
-**Tiêu chí thành công:** trong khi dừng, gateway trả về 503 với
+**Tiêu chí thành công:** khi đang dừng, gateway trả về 503 với
 `"error":"Product service unavailable"`; sau khi khởi động lại, danh sách trả về 200.
-Thử lại sau một độ trễ khởi động ngắn nếu cần.
-**Vấn đề phổ biến:** dừng gateway thử nghiệm lỗi khác (không phản hồi HTTP).
+Nếu cần, hãy thử lại sau một khoảng chờ ngắn để dịch vụ khởi động.
+**Vấn đề thường gặp:** dừng gateway sẽ kiểm tra một loại lỗi khác (không có phản hồi HTTP).
 
-## Chi phí và khoảng cách sản xuất
+## Chi phí và những điểm còn thiếu để dùng trong production
 
-Các bản sao tối thiểu mặc định giữ cho máy tính chạy. Registry và giám sát cũng phát sinh
-chi phí. Không có tổng cố định đã xác thực $50/tháng: ước tính CPU/bộ nhớ khu vực,
-giờ bản sao, yêu cầu, registry và lưu trữ nhật ký trong
-[bộ tính giá Azure](https://azure.microsoft.com/pricing/calculator/).
-Xóa tài nguyên học tập kịp thời.
+Số bản sao tối thiểu mặc định khiến tài nguyên tính toán luôn hoạt động. Registry và giám sát cũng phát sinh
+chi phí. Không có tổng chi phí cố định theo tháng đã được xác thực là $50/$50/tháng: hãy ước tính chi phí CPU theo khu vực/và bộ nhớ,
+giờ chạy bản sao, yêu cầu, registry và thời gian lưu giữ log bằng
+[công cụ tính giá Azure](https://azure.microsoft.com/pricing/calculator/).
+. Hãy xóa tài nguyên học tập ngay khi có thể.
 
-Công việc sản xuất bao gồm xác thực/ủy quyền, danh tính được quản lý theo phạm vi,
-dữ liệu bền vững, xác thực đầu vào/phản hồi, công cụ đo khả năng quan sát được hỗ trợ,
-kiểm tra tải/lỗi, CI/CD, cảnh báo, và quy trình khôi phục. Thêm dịch vụ đặt hàng,
-hàng đợi hoặc cơ sở dữ liệu là một nhiệm vụ thực hiện riêng biệt, không phải bài tập hoàn chỉnh
-hoặc tính năng đã có sẵn ở đây.
+Công việc cần làm cho production bao gồm xác thực/và phân quyền, danh tính được quản lý với phạm vi giới hạn,
+dữ liệu lâu dài, xác thực đầu vào/và phản hồi, xác minh khả năng quan sát,
+kiểm thử/tải và lỗi, CI/và CD, cảnh báo cùng quy trình khôi phục. Việc thêm dịch vụ đơn hàng,
+hàng đợi hoặc cơ sở dữ liệu là một tác vụ triển khai riêng, không phải bài tập đã hoàn thành
+hay tính năng hiện có ở đây.
 
-## Xử lý sự cố và dọn dẹp
+## Khắc phục sự cố và dọn dẹp
 
-- **Không tìm thấy ảnh trong lần cung cấp đầu tiên:** bootstrap nên sử dụng ảnh công khai;
-  kiểm tra các tham số ảnh chính mặc định và ánh xạ mô-đun triển khai.
-- **503 sản phẩm:** kiểm tra nhật ký sản phẩm, phiên bản ảnh, và URL HTTPS nội bộ được tiêm.
-- **404 đường dẫn không mong đợi:** API sản phẩm chỉ đọc; xác thực tuyến đường, không phải trình xử lý CRUD không tồn tại.
-- **Không có dữ liệu điều khiển:** kiểm tra chuỗi kết nối thời gian chạy mà không làm lộ chúng và
-  cho phép trễ thu thập. Bảng yêu cầu Python không được bảng ghi nhật ký của nó điền.
+- **Không tìm thấy image trong lần cấp phát đầu tiên:** quá trình khởi tạo cần sử dụng image công khai;
+  hãy xác minh giá trị mặc định của tham số image chính và ánh xạ mô-đun triển khai.
+- **503 từ product:** kiểm tra log product, revision image và URL HTTPS nội bộ được đưa vào.
+- **404 với đường dẫn bất ngờ:** API product chỉ đọc; hãy xác minh route, không phải một trình xử lý CRUD không tồn tại.
+- **Không có telemetry:** kiểm tra connection string runtime mà không để lộ chúng và
+  chờ dữ liệu được tiếp nhận. Xác nhận biến môi trường connection string
+  có mặt trước khi khởi động; các lần chạy cục bộ cố ý tắt telemetry.
+  Giữ cho SDK khởi động trước khi import framework và cài đặt lockfile đã commit
+  bằng `npm ci`; các thế hệ OpenTelemetry API không đồng nhất có thể âm thầm vô hiệu hóa
+  Node provider. Chỉ log trace không chứng minh instrumentation yêu cầu Flask đang hoạt động.
 
 Từ thư mục mẫu này:
 
@@ -255,11 +327,11 @@ Từ thư mục mẫu này:
 azd down
 ```
 
-Xem lại các lời nhắc xóa và xác minh nhóm tài nguyên chuyên dụng đã được xóa.
+Xem kỹ các lời nhắc xác nhận xóa và kiểm tra rằng resource group chuyên dụng đã được xóa.
 
-[Trước: Flask API](../../../../../examples/container-app/simple-flask-api) · [Tiếp: Ứng dụng cơ sở dữ liệu](../../../../../examples/database-app) ·
+[Trước: API Flask](../../../../../examples/container-app/simple-flask-api) · [Tiếp theo: Ứng dụng cơ sở dữ liệu](../../../../../examples/database-app) ·
 [Phát triển AI](../../../docs/chapter-02-ai-development/README.md) ·
-[Trang khóa học](../../../README.md) · [Báo cáo sự cố](https://github.com/microsoft/AZD-for-beginners/issues)
+[Trang chủ khóa học](../../../README.md) · [Báo cáo sự cố](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
 

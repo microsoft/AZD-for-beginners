@@ -1,21 +1,23 @@
-# Hoofdstuk 3: Configuratie & Authenticatie
+# Hoofdstuk 3: Configuratie en authenticatie
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 90-150 minuten inclusief integratiepraktijk | **⭐ Complexiteit**: Gemiddeld
+**📚 Cursus**: [AZD For Beginners](../../README.md) | **⏱Duur**: 90-150 minuten, inclusief integratieoefeningen | **⭐ Complexiteit**: Gemiddeld
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk behandelt omgevingsconfiguratie, authenticatiepatronen en beveiligingsbest practices voor Azure Developer CLI-implementaties.
+In dit hoofdstuk komen omgevingsconfiguratie, authenticatiepatronen en aanbevolen beveiligingsmethoden voor implementaties met Azure Developer CLI aan bod.
 
-> Doel van commando- en configuratiereview: `azd 1.37.2` (november 2026). Live Azure-provisioning is niet uitgevoerd tijdens de review.
+> **Reikwijdte van de controle:** De opdrachten in dit hoofdstuk zijn gecontroleerd aan de hand van `azd 1.37.2` in november.
+> De afzonderlijke [validatie van het voorbeeld in december](../../examples/VALIDATION.md) gebruikt
+> `azd 1.40.2` en bevat geselecteerde livecontroles in Azure, niet elk lesfragment.
 
 ## Leerdoelen
 
-Door dit hoofdstuk te voltooien, zul je:
+Na het voltooien van dit hoofdstuk kun je:
 - De AZD-configuratiehiërarchie beheersen
-- Meerdere omgevingen beheren (dev, staging, prod)
-- Veilige authenticatie implementeren met beheerde identiteiten
+- Meerdere omgevingen beheren (ontwikkeling, staging, productie)
+- Beveiligde authenticatie met beheerde identiteiten implementeren
 - Omgevingsspecifieke instellingen configureren
 
 ---
@@ -24,14 +26,14 @@ Door dit hoofdstuk te voltooien, zul je:
 
 | # | Les | Beschrijving | Tijd |
 |---|--------|-------------|------|
-| 1 | [Configuratiegids](configuration.md) | Omgevingsopzet en beheer | 30 min |
-| 2 | [Authenticatie & Beveiliging](authsecurity.md) | Patronen voor beheerde identiteit en RBAC | 30 min |
+| 1 | [Configuratiehandleiding](configuration.md) | Omgevingen instellen en beheren | 30 min |
+| 2 | [Authenticatie en beveiliging](authsecurity.md) | Patronen voor beheerde identiteiten en RBAC | 30 min |
 
 ---
 
-## 🚀 Snel Starten
+## 🚀 Snel aan de slag
 
-Voer uit vanuit de root van een **al geïnitialiseerde azd-applicatie**, niet vanuit de cursusrepository. Gebruik ongebruikte omgevingsnamen als deze al bestaan.
+Voer dit uit vanuit de hoofdmap van een **reeds geïnitialiseerde azd-applicatie**, en niet vanuit de cursusrepository. Gebruik ongebruikte omgevingsnamen als deze al bestaan.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` is illustratief: het beïnvloedt alleen infrastructuur als je sjabloon het expliciet gebruikt. Gewone `azd env set` waarden worden lokaal in platte tekst opgeslagen; ze zijn geen veilige geheime opslag.
+`SKU_NAME` is bedoeld ter illustratie: het heeft alleen invloed op de infrastructuur als je sjabloon deze expliciet gebruikt. Gewone `azd env set` waarden worden lokaal in platte tekst opgeslagen; dit is geen veilige opslag voor geheimen.
 
 ---
 
 ## 🔧 Configuratiehiërarchie
 
-Houd drie verschillende configuratievlakken gescheiden: globale voorkeuren (`azd config`), projectstructuur (`azure.yaml`), en omgevingsspecifieke waarden (`azd env`). Flags overschrijven alleen de instellingen die ze daadwerkelijk ondersteunen; er is geen universele overlay van willekeurige omgevingsvariabelen op `azure.yaml` of Bicep.
+Houd drie verschillende configuratieoppervlakken gescheiden: globale voorkeuren (`azd config`), de projectstructuur (`azure.yaml`)en waarden per omgeving (`azd env`). Vlaggen overschrijven alleen de instellingen waarvoor ze daadwerkelijk ondersteuning bieden; er is geen universele overlay van willekeurige omgevingsvariabelen op `azure.yaml` of Bicep.
 
 ---
 
-## 🔐 Beveiligingsbest practices
+## 🔐 Aanbevolen beveiligingsmethoden
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,14 +88,14 @@ az login
 
 | Richting | Hoofdstuk |
 |-----------|---------|
-| **Voorgaand** | [Hoofdstuk 2: AI-ontwikkeling](../chapter-02-ai-development/README.md) |
-| **Volgend** | [Hoofdstuk 4: Infrastructuur](../chapter-04-infrastructure/README.md) |
+| **Vorige** | [Hoofdstuk 2: AI-ontwikkeling](../chapter-02-ai-development/README.md) |
+| **Volgende** | [Hoofdstuk 4: Infrastructuur](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Gerelateerde Bronnen
+## 📖 Gerelateerde bronnen
 
-- [Pre-deployment Checks](../chapter-06-pre-deployment/README.md)
+- [Controles vóór implementatie](../chapter-06-pre-deployment/README.md)
 - [Probleemoplossing](../chapter-07-troubleshooting/common-issues.md)
 
 ---

@@ -1,22 +1,24 @@
-# Luku 1: Perusta & Pikakäynnistys
+# Luku 1: Perusteet ja pika-aloitus
 
-**📚 Kurssi**: [AZD Aloittelijoille](../../README.md) | **⏱️ Kesto**: 75-120 minuuttia, mukaan lukien ensimmäinen käyttöönotto; lisäharjoitukset vievät enemmän aikaa | **⭐ Vaikeustaso**: Aloittelija
+**📚 Kurssi**: [AZD aloittelijoille](../../README.md) | **⏱️ Kesto**: 75–120 minuuttia ensimmäinen käyttöönotto mukaan lukien; lisäharjoitukset vievät kauemmin | **⭐ Vaativuus**: Aloittelija
 
 ---
 
 ## Yleiskatsaus
 
-Tässä luvussa tutustutaan Azure Developer CLI:n (azd) perusteisiin. Opit keskeiset käsitteet, asennat työkalut ja otat ensimmäisen sovelluksesi käyttöön Azureen.
+Tässä luvussa esitellään Azure Developer CLI:n (azd) perusteet. Opit keskeiset käsitteet, asennat työkalut ja otat ensimmäisen sovelluksesi käyttöön Azuressa.
 
-> Komentojen ja asetusten tarkastelun kohde: `azd 1.37.2` (marraskuu 2026). Live Azure -provisiointia ei suoritettu tarkastuksen aikana.
+> **Tarkistuksen laajuus:** Luvun komennot tarkistettiin `azd 1.37.2` marraskuussa.
+> Erillinen [joulukuun esimerkkien validointi](../../examples/VALIDATION.md) käyttää
+> `azd 1.40.2` ja sisältää valikoituja reaaliaikaisia Azure-tarkistuksia, ei kaikkia oppituntien osia.
 
 ## Oppimistavoitteet
 
-Tässä luvussa opit:
-- Mitä Azure Developer CLI on ja miten se eroaa Azure CLI:stä
-- Kuinka asentaa ja konfiguroida AZD omalle alustallesi
-- Kuinka ottaa ensimmäinen sovelluksesi käyttöön Azureen `azd up` avulla
-- Kuinka siivota resurssit `azd down` avulla
+Kun olet suorittanut tämän luvun, osaat:
+- ymmärtää, mikä Azure Developer CLI on ja miten se eroaa Azure CLI:stä
+- asentaa ja määrittää AZD:n omalle alustallesi
+- ottaa ensimmäisen sovelluksesi käyttöön Azuressa komennolla `azd up`
+- siivota resurssit komennolla `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ Tässä luvussa opit:
 
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [AZD:n Perusteet](azd-basics.md) | Keskeiset käsitteet, termistö ja projektin rakenne | 15 min |
-| 2 | [Asennus & Asetukset](installation.md) | Alustakohtaiset asennusohjeet | 10 min |
-| 3 | [Ensimmäinen Projektisi](first-project.md) | Käytännön harjoitus: verkkosovelluksen käyttöönotto Azureen | 20 min |
-| 4 | [Ota Oma Sovelluksesi Mukaan](bring-your-own-app.md) | Lisää azd jo olemassa olevaan projektiisi | 15 min |
-| 5 | [Kehitysämpärit & Codespaces](dev-containers.md) | Toistettavat azd-ympäristöt kehitysämpäreiden avulla | 15 min |
+| 1 | [AZD:n perusteet](azd-basics.md) | Keskeiset käsitteet, terminologia ja projektin rakenne | 15 min |
+| 2 | [Asennus ja käyttöönotto](installation.md) | Alustakohtaiset asennusohjeet | 10 min |
+| 3 | [Ensimmäinen projektisi](first-project.md) | Käytännössä: ota verkkosovellus käyttöön Azuressa | 20 min |
+| 4 | [Oma sovelluksesi](bring-your-own-app.md) | Lisää azd jo olemassa olevaan projektiisi | 15 min |
+| 5 | [Kehityssäiliöt ja Codespaces](dev-containers.md) | Toistettavat azd-ympäristöt kehityssäiliöiden avulla | 15 min |
 
 ---
 
-## ✅ Aloita tästä: Vahvista Asennuksesi
+## ✅ Aloita tästä: vahvista määrityksesi toimivuus
 
-Ennen aloittamista varmista, että paikallinen koneesi on valmis Luvun 1 mallipohjaa varten:
+Varmista ennen aloittamista, että paikallinen koneesi on valmis luvun 1 mallia varten:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Ennen aloittamista varmista, että paikallinen koneesi on valmis Luvun 1 mallipo
 bash ./validate-setup.sh
 ```
 
-Jos skripti ilmoittaa puuttuvista työkaluista, korjaa ne ensin ja jatka sitten luvun parissa.
+Jos komentosarja ilmoittaa puuttuvista työkaluista, asenna ne ensin ja jatka sitten lukua.
 
 ---
 
-## 🚀 Pikakäynnistys
+## 🚀 Pika-aloitus
+
+Suorita nämä Bash-komennot repositorion juurihakemistosta Dockerin ollessa käynnissä. Käytä
+ylläpidettyä paikallista Flask-esimerkkiä; vanhemmat todo-mallit on arkistoitu.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Terveystarkistuksen odotettu vastaus: HTTP 200 ja `"status": "healthy"`. Tutustu
+[esimerkkioppaaseen](../../../../examples/container-app/simple-flask-api) CRUD-tarkistuksia varten.
+Varmista, että resurssit on poistettu Azuresta; älä käytä force- tai purge-toimintoja oletusarvoisesti.
 
 ---
 
-## ✅ Onnistumisen Kriteerit
+## ✅ Onnistumiskriteerit
 
-Luvun suorittamisen jälkeen sinun tulisi osata:
+Kun olet suorittanut tämän luvun, sinun pitäisi osata:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,15 +101,15 @@ azd down --force --purge # Cleans up resources
 
 | Suunta | Luku |
 |-----------|---------|
-| **Seuraava** | [Luku 2: AI-Ensimmäinen Kehitys](../chapter-02-ai-development/README.md) |
-| **Siirry** | [Luku 3: Konfigurointi](../chapter-03-configuration/README.md) |
+| **Seuraava** | [Luku 2: Tekoäly edellä -kehitys](../chapter-02-ai-development/README.md) |
+| **Siirry lukuun** | [Luku 3: Määritykset](../chapter-03-configuration/README.md) |
 
 ---
 
-## 📖 Liittyvät Resurssit
+## 📖 Aiheeseen liittyviä resursseja
 
-- [Komentojen Pikatuki](../../resources/cheat-sheet.md)
-- [UKK](../../resources/faq.md)
+- [Komentojen pikaopas](../../resources/cheat-sheet.md)
+- [Usein kysytyt kysymykset](../../resources/faq.md)
 - [Sanasto](../../resources/glossary.md)
 
 ---

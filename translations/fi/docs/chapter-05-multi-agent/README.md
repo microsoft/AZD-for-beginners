@@ -1,22 +1,24 @@
 # Luku 5: Moniagenttiset tekoälyratkaisut
 
-**📚 Kurssi**: [AZD Aloittelijoille](../../README.md) | **⏱️ Kesto**: 2-3 tuntia | **⭐ Vaativuus**: Edistynyt
+**📚 Kurssi**: [AZD For Beginners](../../README.md) | **⏱Kesto**: 2–3 tuntia | **⭐ Vaativuus**: Edistynyt
 
 ---
 
 ## Yleiskatsaus
 
-Tässä luvussa käsitellään edistyneitä moniagenttiarkkitehtuurimalleja, agenttien orkestrointia sekä tuotantovalmiita tekoälysovelluksia monimutkaisiin tilanteisiin.
+Tässä luvussa käsitellään edistyneitä moniagenttiarkkitehtuurin malleja, agenttien orkestrointia ja tuotantokäyttöönottojen edellyttämää suunnittelutyötä.
 
-> Komentoriviohjeistus tarkistettu julkaistua `azd 1.37.2` viitetta vastaan. Pilvijakelut eivät toteutettu.
+> **Tarkistuksen laajuus:** Luvun komentojen ohjeistus tarkistettiin suhteessa `azd 1.37.2`
+> marraskuussa. Joulukuun [esimerkin validointi](../../examples/VALIDATION.md)
+> käyttää `azd 1.40.2`; vähittäiskaupan mallikutsut eivät todista toimivan moniagenttisovelluksen olemassaoloa.
 
 ## Oppimistavoitteet
 
-Tämän luvun suorittamalla opit:
-- Ymmärtämään moniagenttiarkkitehtuurimalleja
-- Käyttämään koordinoituja tekoälyagenttijärjestelmiä
-- Toteuttamaan agenttien välistä viestintää
-- Rakentamaan tuotantovalmiita moniagenttiratkaisuja
+Tämän luvun suoritettuasi osaat:
+- ymmärtää moniagenttiarkkitehtuurin malleja
+- ottaa käyttöön koordinoituja tekoälyagenttijärjestelmiä
+- toteuttaa agenttien välistä viestintää
+- tunnistaa toteutukseen ja käyttöön liittyvät vaatimukset ennen tuotantokäyttöä
 
 ---
 
@@ -24,15 +26,15 @@ Tämän luvun suorittamalla opit:
 
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [Moni-agenttijärjestelmän perusteet](multi-agent-basics.md) | Käytännön harjoitus: ota käyttöön toimiva moni-agenttisovellus käyttämällä `azd up` | 45 min |
+| 1 | [Moniagenttien perusteet](multi-agent-basics.md) | Käytännön harjoitus: ota käyttöön toimiva moniagenttisovellus käyttäen `azd up` | 45 min |
 | 2 | [Koordinointimallit](../chapter-06-pre-deployment/coordination-patterns.md) | Agenttien orkestrointistrategiat (jatkuu luvussa 6) | 30 min |
-| 3 | [ARM-mallin käyttöönotto](../../examples/retail-multiagent-arm-template/README.md) | Yhden napsautuksen käyttöönottoesimerkki | 30 min |
+| 3 | [ARM-mallin käyttöönotto](../../examples/retail-multiagent-arm-template/README.md) | Infrastruktuurin runko ja synteettiset mallintarkistukset; ei agenttisovellusta | Suunnitelmasta riippuva |
 
-> **Aloita oppitunnista 1.** Se on tämän luvun ainoa täysin käytännönläheinen ja otettavissa käyttöön sopiva oppitunti. Oppitunti 2 löytyy luvusta 6 (se liittyy esiasennuksen suunnitteluun), ja [Retail Multi-Agent Solution](../../examples/retail-scenario.md) on arkkitehtuurisuunnitelma – suunnittelun viite, ei yhden käskyn mallipohja.
+> **Aloita oppitunnista 1.** Se on luvun ainoa kokonaan käytännönläheinen, käyttöönotettava oppitunti. Oppitunti 2 on luvussa 6 ((se on yhteinen käyttöönottoa edeltävän suunnittelun kanssa)), ja [Retail Multi-Agent Solution](../../examples/retail-scenario.md) on arkkitehtuurikuvaus – suunnittelun viite, ei yhdellä komennolla käyttöön otettava mallipohja.
 
 ---
 
-## 🚀 Nopean aloituksen opas
+## 🚀 Pika-aloitus
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Mikä lähestymistapa?** Käytä `azd init --template` aloittaaksesi toimivasta mallista. Käytä `azd ai agent init` vuorovaikutteisesti tai `azd ai agent init --template <path-to-azure.yaml>` nykyisen agenttiprojektin omaksumiseen. Katso [AZD AI CLI -viite](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) versiovaatimuksista ja evaluoinnin siirrosta.
+> **Mikä lähestymistapa?** Käytä `azd init --template` aloittaaksesi toimivasta esimerkistä. Käytä `azd ai agent init` vuorovaikutteisesti tai `azd ai agent init --template <path-to-azure.yaml>` ottaaksesi käyttöön nykyisen agenttiprojektin. Katso [AZD AI CLI -viite](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) versiovaatimukset ja arvioinnin siirtäminen uuteen käytäntöön.
 
-Suorita nämä vaihtoehdot erillisissä tyhjissä kansioissa. GA Foundry -työnkulku vaatii `azd >= 1.37.0`; sen vuorovaikutteinen toiminto ei luo mukautettua Service Bus -putkea koordinointitehtävässä. Paikalliseen testaukseen, koodin käyttöönottoon ja uusien-versus-uudelleenkäytettyjen-projektien siivoukseen noudata [isäntäagentin läpikäyntiä](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Suorita nämä vaihtoehdot erillisissä tyhjissä kansioissa. GA Foundryn työnkulku edellyttää `azd >= 1.37.0`; sen vuorovaikutteinen työnkulku ei luo koordinointia käsittelevän oppitunnin mukautettua Service Bus -putkea. Noudata paikallista testausta, koodin käyttöönottoa sekä uuden ja uudelleenkäytetyn projektin siivousta varten [isännöityjen agenttien vaiheittaista opasta](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Moniagenttinen arkkitehtuuri
+## 🤖 Moniagenttiarkkitehtuuri
 
 ```mermaid
 graph TD
@@ -61,41 +63,43 @@ graph TD
 
 ---
 
-## 🎯 Esitelty ratkaisu: Retail Multi-Agent
+## 🎯 Esittelyratkaisu: Retail Multi-Agent
 
-Ratkaisu [Retail Multi-Agent Solution](../../examples/retail-scenario.md) esittelee:
+Seuraava [Retail Multi-Agent Solution](../../examples/retail-scenario.md) esittää
+seuraavan arkkitehtuurin; sen paikkamerkkien
+säilöt eivät toteuta näitä agentteja:
 
 - **Asiakasagentti**: Käsittelee käyttäjän vuorovaikutuksia ja mieltymyksiä
 - **Varastoagentti**: Hallinnoi varastoa ja tilausten käsittelyä
-- **Orkestroija**: Koordinoi agenttien välillä
-- **Jaettu muisti**: Agenttien välinen kontekstinhallinta
+- **Orkestroija**: Koordinoi agenttien välistä toimintaa
+- **Jaettu muisti**: Agenttien välisen kontekstin hallinta
 
 ### Käytetyt palvelut
 
 | Palvelu | Tarkoitus |
 |---------|---------|
 | Microsoft Foundry Models | Kielen ymmärtäminen |
-| Azure AI Search | Tuotekatalogi |
+| Azure AI Search | Tuoteluettelo |
 | Cosmos DB | Agentin tila ja muisti |
-| Container Apps | Agentin isännöinti |
-| Application Insights | Seuranta |
+| Container Apps | Agenttien isännöinti |
+| Application Insights | Valvonta |
 
 ---
 
-## 🔗 Navigointi
+## 🔗 Siirtyminen
 
 | Suunta | Luku |
 |-----------|---------|
 | **Edellinen** | [Luku 4: Infrastruktuuri](../chapter-04-infrastructure/README.md) |
-| **Seuraava** | [Luku 6: Esiasennus](../chapter-06-pre-deployment/README.md) |
+| **Seuraava** | [Luku 6: Käyttöönottoa edeltävät valmistelut](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Liittyvät resurssit
+## 📖 Aiheeseen liittyvät resurssit
 
-- [AI Agents Guide](../chapter-02-ai-development/agents.md)
-- [Production AI Practices](../chapter-08-production/production-ai-practices.md)
-- [AI Troubleshooting](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Tekoälyagenttien opas](../chapter-02-ai-development/agents.md)
+- [Tekoälyn tuotantokäytännöt](../chapter-08-production/production-ai-practices.md)
+- [Tekoälyn vianmääritys](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

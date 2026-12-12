@@ -1,22 +1,24 @@
-# Kapittel 5: Multi-Agent AI-løsninger
+# Kapittel 5: Multiagentbaserte AI-løsninger
 
-**📚 Kurs**: [AZD For Nybegynnere](../../README.md) | **⏱️ Varighet**: 2-3 timer | **⭐ Vanskelighetsgrad**: Avansert
+**📚 Kurs**: [AZD for nybegynnere](../../README.md) | **⏱️ Varighet**: 2–3 timer | **⭐ Kompleksitet**: Avansert
 
 ---
 
 ## Oversikt
 
-Dette kapittelet dekker avanserte multi-agent arkitektur-mønstre, agentorchestrering og produksjonsklare AI-distribusjoner for komplekse scenarier.
+Dette kapittelet dekker avanserte arkitekturmønstre for multiagentsystemer, orkestrering av agenter og designarbeidet som kreves for produksjonsdistribusjoner.
 
-> Kommandoanvisninger gjennomgått mot den utgitte `azd 1.37.2` referansen. Sky-distribusjoner ble ikke utført.
+> **Gjennomgangens omfang:** Veiledningen for kapittelkommandoer ble gjennomgått mot `azd 1.37.2`
+> i november. Eksempelvalideringen fra [desember](../../examples/VALIDATION.md)
+> bruker `azd 1.40.2`; modellkall for detaljhandel bekrefter ikke at en fungerende multiagentapplikasjon er på plass.
 
 ## Læringsmål
 
-Ved å fullføre dette kapittelet vil du:
-- Forstå multi-agent arkitektur-mønstre
-- Distribuere koordinerte AI-agent systemer
-- Implementere agent-til-agent kommunikasjon
-- Bygge produksjonsklare multi-agent løsninger
+Når du har fullført dette kapittelet, vil du kunne:
+- Forstå arkitekturmønstre for multiagentsystemer
+- Distribuere koordinerte AI-agentsystemer
+- Implementere kommunikasjon mellom agenter
+- Identifisere krav til implementering og drift før produksjonssetting
 
 ---
 
@@ -24,15 +26,15 @@ Ved å fullføre dette kapittelet vil du:
 
 | # | Leksjon | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Multi-Agent Grunnleggende](multi-agent-basics.md) | Praktisk: distribuer en fungerende multi-agent app med `azd up` | 45 min |
-| 2 | [Koordineringsmønstre](../chapter-06-pre-deployment/coordination-patterns.md) | Agentorchestreringsstrategier (fortsetter i Kapittel 6) | 30 min |
-| 3 | [ARM Template Distribusjon](../../examples/retail-multiagent-arm-template/README.md) | Ett-klikks distribusjonseksempel | 30 min |
+| 1 | [Grunnleggende om multiagentsystemer](multi-agent-basics.md) | Praktisk: distribuer en fungerende multiagentapp med `azd up` | 45 min |
+| 2 | [Koordineringsmønstre](../chapter-06-pre-deployment/coordination-patterns.md) | Strategier for agentorkestrering (fortsetter i kapittel 6) | 30 min |
+| 3 | [Distribusjon med ARM-mal](../../examples/retail-multiagent-arm-template/README.md) | Infrastrukturskjelett og syntetiske modellkontroller; ingen agentapplikasjon | Avhenger av planen |
 
-> **Start med Leksjon 1.** Det er den eneste fullstendig praktiske og deploybare leksjonen i dette kapittelet. Leksjon 2 finnes i Kapittel 6 (den deles med forhåndsdistribusjonsplanlegging), og [Retail Multi-Agent Solution](../../examples/retail-scenario.md) er en arkitektur-blåkopi — en designreferanse, ikke en ett-kommando mal.
+> **Begynn med leksjon 1.** Dette er den eneste fullt praktiske leksjonen i dette kapittelet som kan distribueres. Leksjon 2 er i kapittel 6 (den deles med planlegging før distribusjon), og [Retail Multi-Agent Solution](../../examples/retail-scenario.md) er en arkitekturplan – en designreferanse, ikke en mal som kan kjøres med én kommando.
 
 ---
 
-## 🚀 Rask Start
+## 🚀 Hurtigstart
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Hvilken tilnærming?** Bruk `azd init --template` for å starte fra et fungerende eksempel. Bruk `azd ai agent init` interaktivt, eller `azd ai agent init --template <path-to-azure.yaml>` for å adoptere et pågående agentprosjekt. Se [AZD AI CLI referansen](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for versjonskrav og migrering av evaluering.
+> **Hvilken tilnærming?** Bruk `azd init --template` for å ta utgangspunkt i et fungerende eksempel. Bruk `azd ai agent init` interaktivt, eller `azd ai agent init --template <path-to-azure.yaml>` for å ta i bruk et nåværende agentprosjekt. Se [referansen for AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for versjonskrav og migrering av evalueringer.
 
-Kjør disse alternativene i separate tomme mapper. GA Foundry-arbeidsflyten krever `azd >= 1.37.0`; dens interaktive flyt genererer ikke den tilpassede Service Bus-pipelinen i koordineringsleksjonen. For lokal testing, kode-distribusjon og opprydding av nye versus gjenbrukte prosjekter, følg [hosted-agent gjennomgangen](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Kjør disse alternativene i separate, tomme mapper. GA Foundry-arbeidsflyten krever `azd >= 1.37.0`; den interaktive flyten genererer ikke den tilpassede Service Bus-pipelinen i koordineringsleksjonen. Følg [gjennomgangen av vertsbaserte agenter](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Multi-Agent Arkitektur
+## 🤖 Multiagentarkitektur
 
 ```mermaid
 graph TD
@@ -63,21 +65,23 @@ graph TD
 
 ## 🎯 Utvalgt løsning: Retail Multi-Agent
 
-The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demonstrerer:
+Den [Retail Multi-Agent Solution](../../examples/retail-scenario.md) foreslår
+følgende arkitektur; disse agentene er ikke implementert av plassholder-
+containerne:
 
 - **Kundeagent**: Håndterer brukerinteraksjoner og preferanser
-- **Lageragent**: Administrerer lager og ordrebehandling
+- **Lageragent**: Administrerer lagerbeholdning og ordrebehandling
 - **Orkestrator**: Koordinerer mellom agenter
-- **Delt Minne**: Tverragents kontekststyring
+- **Delt minne**: Håndtering av kontekst på tvers av agenter
 
-### Tjenester brukt
+### Brukte tjenester
 
 | Tjeneste | Formål |
 |---------|---------|
 | Microsoft Foundry Models | Språkforståelse |
 | Azure AI Search | Produktkatalog |
 | Cosmos DB | Agenttilstand og minne |
-| Container Apps | Agenthosting |
+| Container Apps | Vertsdrift for agenter |
 | Application Insights | Overvåking |
 
 ---
@@ -87,14 +91,14 @@ The [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demonstrere
 | Retning | Kapittel |
 |-----------|---------|
 | **Forrige** | [Kapittel 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
-| **Neste** | [Kapittel 6: Forhåndsdistribusjon](../chapter-06-pre-deployment/README.md) |
+| **Neste** | [Kapittel 6: Før distribusjon](../chapter-06-pre-deployment/README.md) |
 
 ---
 
 ## 📖 Relaterte ressurser
 
-- [AI-agenter Veiledning](../chapter-02-ai-development/agents.md)
-- [Praksis for produksjons-AI](../chapter-08-production/production-ai-practices.md)
+- [Veiledning for AI-agenter](../chapter-02-ai-development/agents.md)
+- [Beste praksis for AI i produksjon](../chapter-08-production/production-ai-practices.md)
 - [Feilsøking av AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---

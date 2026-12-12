@@ -1,22 +1,24 @@
-# Bölüm 1: Temel & Hızlı Başlangıç
+# Bölüm 1: Temeller ve Hızlı Başlangıç
 
-**📚 Kurs**: [Başlangıç İçin AZD](../../README.md) | **⏱️ Süre**: İlk dağıtım dahil 75-120 dakika; ek alıştırmalar daha uzun sürer | **⭐ Zorluk**: Başlangıç
+**📚 Kurs**: [Yeni Başlayanlar İçin AZD](../../README.md) | **⏱️ Süre**: İlk dağıtım dâhil 75-120 dakika; ek alıştırmalar daha uzun sürer | **⭐ Zorluk**: Başlangıç
 
 ---
 
 ## Genel Bakış
 
-Bu bölüm Azure Developer CLI (azd) temellerini tanıtır. Temel kavramları öğrenecek, araçları kuracak ve ilk uygulamanızı Azure'a dağıtacaksınız.
+Bu bölüm, Azure Developer CLI (azd) temellerini tanıtır. Temel kavramları öğrenecek, araçları kuracak ve ilk uygulamanızı Azure'a dağıtacaksınız.
 
-> Komut ve yapılandırma inceleme hedefi: `azd 1.37.2` (Kasım 2026). İnceleme sırasında canlı Azure sağlama çalıştırılmadı.
+> **İnceleme kapsamı:** Bölüm komutları, `azd 1.37.2` sürümüne göre Kasım ayında gözden geçirildi.
+> Ayrı [Aralık örnek doğrulaması](../../examples/VALIDATION.md) şunu kullanır:
+> `azd 1.40.2` ve her ders parçasını değil, seçilmiş canlı Azure kontrollerini içerir.
 
 ## Öğrenme Hedefleri
 
-Bu bölümü tamamlayarak:
-- Azure Developer CLI'nin ne olduğunu ve Azure CLI'dan nasıl farklılaştığını anlayacaksınız
-- Platformunuzda AZD'yi kurup yapılandıracaksınız
-- İlk uygulamanızı Azure'a `azd up` ile dağıtacaksınız
-- `azd down` ile kaynakları temizleyeceksiniz
+Bu bölümü tamamladığınızda şunları yapabileceksiniz:
+- Azure Developer CLI'ın ne olduğunu ve Azure CLI'dan farkını anlamak
+- AZD'yi platformunuza yüklemek ve yapılandırmak
+- Azure'a ilk uygulamanızı dağıtmak için `azd up`
+- Kaynakları temizlemek için `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ Bu bölümü tamamlayarak:
 
 | # | Ders | Açıklama | Süre |
 |---|--------|-------------|------|
-| 1 | [AZD Temelleri](azd-basics.md) | Temel kavramlar, terminoloji ve proje yapısı | 15 dk |
-| 2 | [Kurulum & Ayarlar](installation.md) | Platforma özgü kurulum rehberleri | 10 dk |
-| 3 | [İlk Projeniz](first-project.md) | Uygulamalı: Azure'a web uygulaması dağıtımı | 20 dk |
-| 4 | [Mevcut Uygulamanızı Getirin](bring-your-own-app.md) | Sahip olduğunuz mevcut bir projeye azd ekleyin | 15 dk |
-| 5 | [Geliştirici Konteynerleri & Codespaces](dev-containers.md) | Geliştirici konteynerleri ile çoğaltılabilir azd ortamları | 15 dk |
+| 1 | [AZD'nin Temelleri](azd-basics.md) | Temel kavramlar, terminoloji ve proje yapısı | 15 dk |
+| 2 | [Kurulum ve Yapılandırma](installation.md) | Platforma özel kurulum kılavuzları | 10 dk |
+| 3 | [İlk Projeniz](first-project.md) | Uygulamalı: Azure'a bir web uygulaması dağıtma | 20 dk |
+| 4 | [Kendi Uygulamanızı Getirin](bring-your-own-app.md) | azd'yi mevcut bir projenize ekleyin | 15 dk |
+| 5 | [Dev Container'lar ve Codespaces](dev-containers.md) | Dev Container'larla tekrarlanabilir azd ortamları | 15 dk |
 
 ---
 
 ## ✅ Buradan Başlayın: Kurulumunuzu Doğrulayın
 
-Başlamadan önce, yerel bilgisayarınızın Bölüm 1 şablonuna hazır olduğundan emin olun:
+Başlamadan önce, yerel makinenizin Bölüm 1 şablonunu kullanmaya hazır olduğunu doğrulayın:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Başlamadan önce, yerel bilgisayarınızın Bölüm 1 şablonuna hazır olduğu
 bash ./validate-setup.sh
 ```
 
-Komut dosyası eksik araçları bildirirse, önce bunları düzeltin ve ardından bölüme devam edin.
+Komut dosyası eksik araçlar bildirirse önce bunları yükleyin, ardından bölüme devam edin.
 
 ---
 
 ## 🚀 Hızlı Başlangıç
+
+Docker çalışırken, depodaki kök dizinden bu Bash komutlarını çalıştırın. Bakımı sürdürülen yerel Flask örneğini kullanın;
+eski todo şablivları arşivlenmiştir.
 
 ```bash
 # Check installation
@@ -60,45 +65,51 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Beklenen sağlık yanıtı: HTTP 200 ve `"status": "healthy"`. CRUD kontrolleri için şu kılavuzu izleyin:
+[örnek kılavuzu](../../../../examples/container-app/simple-flask-api) CRUD kontrolleri için.
+Azure'da kaynakların kaldırıldığını doğrulayın; varsayılan olarak force veya purge kullanmayın.
 
 ---
 
-## ✅ Başarı Kriterleri
+## ✅ Başarı Ölçütleri
 
-Bu bölümü tamamladıktan sonra şunları yapabilmelisiniz:
+Bu bölümü tamamladıktan sonra şunları yapabiliyor olmalısınız:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
 
-## 🔗 Navigasyon
+## 🔗 Gezinme
 
 | Yön | Bölüm |
 |-----------|---------|
-| **Sonraki** | [Bölüm 2: AI-İlk Geliştirme](../chapter-02-ai-development/README.md) |
-| **Atla** | [Bölüm 3: Yapılandırma](../chapter-03-configuration/README.md) |
+| **Sonraki** | [Bölüm 2: Yapay Zekâ Öncelikli Geliştirme](../chapter-02-ai-development/README.md) |
+| **Şuraya atla** | [Bölüm 3: Yapılandırma](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 İlgili Kaynaklar
 
-- [Komut Hile Sayfası](../../resources/cheat-sheet.md)
-- [SSS](../../resources/faq.md)
+- [Komut Hızlı Başvuru Kılavuzu](../../resources/cheat-sheet.md)
+- [Sıkça Sorulan Sorular](../../resources/faq.md)
 - [Sözlük](../../resources/glossary.md)
 
 ---

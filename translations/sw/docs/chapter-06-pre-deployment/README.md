@@ -1,23 +1,26 @@
-# Sura ya 6: Mipango na Uhakiki Kabla ya Utekelezaji
+# Sura ya 6: Upangaji na Uthibitishaji Kabla ya Usambazaji
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: Masaa 2-4 kusoma; muda wa ziada kwa maabara zilizobadilishwa | **⭐ Ugumu**: Kati–Kiwango cha Juu
+**📚 Kozi**: [AZD kwa Wanaoanza](../../README.md) | **⏱Muda**: Saa 2–4 za kusoma; muda wa ziada kwa maabara yaliyorekebishwa | **⭐ Utata**: Wastani–Juu
 
 ---
 
 ## Muhtasari
 
-Sura hii inashughulikia hatua muhimu za kupanga na kuthibitisha kabla ya kupeleka programu yako. Jifunze kuepuka makosa ya gharama kubwa kwa kupanga uwezo ipasavyo, kuchagua SKU, na ukaguzi wa awali.
+Sura hii inashughulikia hatua muhimu za upangaji na uthibitishaji kabla ya kusambaza programu yako. Jifunze kuepuka makosa ya gharama kubwa kwa kupanga uwezo ipasavyo, kuchagua SKU, na kufanya ukaguzi wa awali.
 
-> Mwongozo wa amri umepitiwa kulingana na rejea iliyoachiliwa ya `azd 1.37.2`. Utekelezaji wa wingu haukujumuishwa. Masomo marefu yana vipande vinavyoonyesha, si miradi kamili ya utekelezaji wa ndani.
+> **Wigo wa mapitio:** Mwongozo wa amri za sura ulipitiwa kulingana na `azd 1.37.2`
+> mwezi wa Novemba. Uthibitishaji tofauti wa sampuli ya [Desemba](../../examples/VALIDATION.md)
+> hutumia `azd 1.40.2` na unaonyesha kuwa hakikisho na mgao wa kiasi si nafasi zilizohifadhiwa za uwezo. Vipande virefu vya masomo si miradi kamili ya usambazaji.
+> Vipande virefu vya masomo si miradi kamili ya usambazaji.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utaweza:
-- Kufanya ukaguzi wa awali kabla ya utekelezaji
+Baada ya kukamilisha sura hii, utaweza:
+- Kufanya ukaguzi wa awali kabla ya usambazaji
 - Kupanga uwezo na kukadiria mahitaji ya rasilimali
-- Kuchagua SKU zinazofaa kwa uboreshaji wa gharama
+- Kuchagua SKU zinazofaa ili kuboresha gharama
 - Kusanidi Application Insights kwa ajili ya ufuatiliaji
-- Kuelewa mifumo ya uratibu wa mawakala wengi na mahitaji yao ya utekelezaji
+- Kuelewa mifumo ya uratibu wa mawakala wengi na mahitaji yake ya usambazaji
 
 ---
 
@@ -25,11 +28,11 @@ Kwa kumaliza sura hii, utaweza:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Ukaguzi wa Awali](preflight-checks.md) | Thibitisha usanidi kabla ya utekelezaji | Dakika 15 |
-| 2 | [Upangaji Uwezo](capacity-planning.md) | Kadiria mahitaji ya rasilimali | Dakika 20 |
-| 3 | [Uchaguzi wa SKU](sku-selection.md) | Chagua ngazi za bei zinazofaa | Dakika 15 |
-| 4 | [Application Insights](application-insights.md) | Kusanidi ufuatiliaji | Dakika 20 |
-| 5 | [Mifumo ya Uratibu](coordination-patterns.md) | Ubunifu wa uratibu wa mawakala wengi wa hali ya juu | Dakika 60-75 |
+| 1 | [Ukaguzi wa Awali](preflight-checks.md) | Thibitisha usanidi kabla ya usambazaji | Dakika 15 |
+| 2 | [Upangaji wa Uwezo](capacity-planning.md) | Kadiria mahitaji ya rasilimali | Dakika 20 |
+| 3 | [Uteuzi wa SKU](sku-selection.md) | Chagua viwango vya bei vinavyofaa | Dakika 15 |
+| 4 | [Application Insights](application-insights.md) | Sanidi ufuatiliaji | Dakika 20 |
+| 5 | [Mifumo ya Uratibu](coordination-patterns.md) | Muundo wa hali ya juu wa upangaji wa mawakala wengi | Dakika 60–75 |
 
 ---
 
@@ -51,49 +54,49 @@ azd env get-values
 
 ---
 
-## ☑️ Orodha ya Kukagua Kabla ya Utekelezaji
+## ☑️ Orodha Hakiki ya Kabla ya Usambazaji
 
 ### Kabla ya `azd provision`
 
-- [ ] Kikomo kimehakikiwa kwa eneo
+- [ ] Mgao wa kiasi wa eneo umethibitishwa
 - [ ] SKU zimechaguliwa ipasavyo
-- [ ] Makadirio ya gharama yamepitwa
-- [ ] Mkataba wa majina umezingatiwa
-- [ ] Usalama/RBAC umewekwa
+- [ ] Makadirio ya gharama yamepitiwa
+- [ ] Mkataba wa majina unatumika kwa uthabiti
+- [ ] Usalama/RBAC imesanidiwa
 
 ### Kabla ya `azd deploy`
 
-- [ ] Mabadiliko ya mazingira yamewekwa
-- [ ] Siri ziko Key Vault
-- [ ] Mifumo ya muunganisho imehakikiwa
-- [ ] Ukaguzi wa afya umewekwa
+- [ ] Vigezo vya mazingira vimewekwa
+- [ ] Siri zimehifadhiwa kwenye Key Vault
+- [ ] Mifuatano ya muunganisho imethibitishwa
+- [ ] Ukaguzi wa hali umesanidiwa
 
 ---
 
-## 💰 Mwongozo wa Uchaguzi wa SKU
+## 💰 Mwongozo wa Uteuzi wa SKU
 
-| Mzigo wa Kazi | Maendeleo | Uzalishaji |
+| Mzigo wa kazi | Uendelezaji | Uzalishaji |
 |----------|-------------|------------|
-| Container Apps | Matumizi | Matumizi au profaili ya mzigo maalum, kulingana na mzigo uliopimwa |
-| Huduma ya Programu | B1/B2 | P1v3+ |
-| Mifano ya Azure OpenAI | Aina ya utekelezaji inayoendeshwa kwa malipo kwa matumizi | Malipo kwa matumizi au njia ya upitishaji wa kuagizwa; hutegemea mfano/eneo |
-| AI Search | Bure/Msingi ndani ya mipaka | Ngazi ya Msingi au Kawaida iliyopimwa kwa ajili ya fahirisi, nakala, na mzigo wa maswali |
+| Container Apps | Matumizi | Matumizi au wasifu maalum wa mzigo wa kazi, kulingana na mzigo uliopimwa |
+| App Service | B1/B2 | P1v3+ |
+| Miundo ya Azure OpenAI | Aina ya usambazaji inayotumika ya malipo kulingana na matumizi | Malipo kulingana na matumizi au upitishaji uliotengwa; modeli hutegemea/eneo |
+| AI Search | Bila malipo/Basic ndani ya vikomo | Kiwango cha Basic au Standard kilichopimwa kulingana na faharasa, nakala na mzigo wa hoja |
 
 ---
 
-## 🔗 Uelekezaji
+## 🔗 Urambazaji
 
 | Mwelekeo | Sura |
 |-----------|---------|
-| **Iliyopita** | [Sura 5: Mawakala Wengi](../chapter-05-multi-agent/README.md) |
-| **Inayofuata** | [Sura 7: Utatuzi wa Matatizo](../chapter-07-troubleshooting/README.md) |
+| **Iliyotangulia** | [Sura ya 5: Mawakala Wengi](../chapter-05-multi-agent/README.md) |
+| **Inayofuata** | [Sura ya 7: Utatuzi wa Matatizo](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Vyanzo Vinavyohusiana
+## 📖 Nyenzo Zinazohusiana
 
 - [Mwongozo wa Usanidi](../chapter-03-configuration/configuration.md)
-- [Mwongozo wa Utekelezaji](../chapter-04-infrastructure/deployment-guide.md)
+- [Mwongozo wa Usambazaji](../chapter-04-infrastructure/deployment-guide.md)
 - [Matatizo ya Kawaida](../chapter-07-troubleshooting/common-issues.md)
 
 ---

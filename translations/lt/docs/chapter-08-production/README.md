@@ -1,25 +1,29 @@
-# 8 skyrius: Gamyba ir įmonių modeliai
+# 8 skyrius: Gamyba ir įmonių šablonai
 
-**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 2-3 valandos | **⭐ Sudėtingumas**: Pažengęs
+**📚 Kursas**: [AZD For Beginners](../../README.md) | **⏱Trukmė**: 2–3 val. | **⭐ Sudėtingumas**: Pažengusiems
 
 ---
 
 ## Apžvalga
 
-Šiame skyriuje aptariami įmonėms pritaikyti diegimo modeliai, saugumo stiprinimas, stebėjimas ir kaštų optimizavimas gamybinėms AI apkrovoms.
+Šiame skyriuje aptariami įmonėms tinkami diegimo šablonai, saugumo stiprinimas, stebėsena ir gamybinėms DI apkrovoms skirtas išlaidų optimizavimas.
 
-Tai architektūrinė nuoroda, nebaigtas diegimo šablonas gamybai. Pavyzdžiai neprideda integracijos detalių, kurias turite patys įdiegti ir ištestuoti savo programoje; perskaičius kontrolinį sąrašą, negalima laikyti, kad gamyba yra paruošta.
+Tai architektūros vadovas, o ne visas paruoštas gamybinis šablonas, kurį galima iškart įdiegti. Pavyzdžiuose nepateikiama integracijos informacija, kurią turite pateikti ir išbandyti savo programoje; kontrolinio sąrašo perskaitymas nepatvirtina, kad sistema paruošta gamybai.
 
-> **Foundry GA atnaujinimas (2026-11-09):** Naudokite `azd >= 1.37.0` ir viešai prieinamą `microsoft.foundry` 1.0 paketą Foundry darbo eigai; įvertinimai diegiami atskirai. Žr. [išleidimo apimtis ir migracija](production-ai-practices.md#recent-release-changes-and-fixes) bei [autentifikuoto proceso pavyzdį](production-ai-practices.md#cicd-pipeline-configuration). Tai dokumentacijos peržiūra, ne tiesioginio diegimo patvirtinimas ar bendras GA statusas pasirenkamoms peržiūros funkcijoms.
+> **Foundry GA naujinys (2026-11-09):** Naudokite `azd >= 1.37.0` ir visuotinai prieinamą `microsoft.foundry` 1.0 paketą, skirtą Foundry darbo eigai; vertinimai įdiegiami atskirai. Žr. [leidimo apimtį ir perkėlimą](production-ai-practices.md#recent-release-changes-and-fixes) ir [autentifikuoto konvejerio pavyzdį](production-ai-practices.md#cicd-pipeline-configuration). Tai dokumentacijos peržiūra, o ne tiesioginis diegimo patvirtinimas ar bendras pasirenkamų peržiūros funkcijų GA statuso patvirtinimas.
+
+> **Pavyzdiniai įrodymai (2026-12-10):** Žr. [azd 1.40.2 patvirtinimo įrašą](../../examples/VALIDATION.md)
+> konkrečius tiesioginius programos patikrinimus ir likusius trūkumus. Šie patikrinimai nepatvirtina, kad sistema
+> paruošta gamybai, atspari trikdžiams ar kad čia pateikti šablonai yra įdiegti.
 
 ## Mokymosi tikslai
 
-Užbaigus šį skyrių, jūs:
-- Išdėstysite daugregiones atsparias programas
-- Įgyvendinsite įmonių saugumo modelius
-- Konfigūruosite išsamų stebėjimą
-- Optimizuosite išlaidas mastu
-- Įkursite CI/CD dujotiekio sistemas su AZD
+Baigę šį skyrių, galėsite:
+- Diegti atsparias kelių regionų programas
+- Taikyti įmonėms skirtus saugumo šablonus
+- Konfigūruoti išsamią stebėseną
+- Optimizuoti išlaidas dideliu mastu
+- Nustatyti CI/ir CD konvejerius naudojant AZD
 
 ---
 
@@ -27,25 +31,25 @@ Užbaigus šį skyrių, jūs:
 
 | # | Pamoka | Aprašymas | Laikas |
 |---|--------|-------------|------|
-| 1 | [Gamybinės AI praktikos](production-ai-practices.md) | Įmonių diegimo modeliai | 90 min |
+| 1 | [DI taikymo gamyboje praktika](production-ai-practices.md) | Įmonių diegimo šablonai | 90 min. |
 
 ---
 
-## 🚀 Gamybinis kontrolinis sąrašas
+## 🚀 Gamybinės aplinkos kontrolinis sąrašas
 
-- [ ] Daugregionis diegimas atsparumui
-- [ ] Valdomas identitetas autentifikavimui (be raktų)
-- [ ] Application Insights stebėjimui
-- [ ] Nustatyti kaštų biudžetai ir įspėjimai
-- [ ] Įgalintas saugumo skenavimas
-- [ ] CI/CD dujotiekio integracija
-- [ ] Atsparumo avariniams atvejams planas
+- [ ] Diegimas keliuose regionuose siekiant atsparumo
+- [ ] Autentifikavimui naudoti valdomąją tapatybę (be raktų)
+- [ ] Stebėsenai naudoti Application Insights
+- [ ] Konfigūruoti išlaidų biudžetus ir įspėjimus
+- [ ] Įjungti saugumo skenavimą
+- [ ] CI/ir CD konvejerio integracija
+- [ ] Atkūrimo po nelaimės planas
 
 ---
 
-## 🏗️ Architektūriniai modeliai
+## 🏗️ Architektūros šablonai
 
-### Modelis 1: Microservices AI
+### 1 šablonas: mikroservisais pagrįstas DI
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Modelis 2: Įvykių valdomas AI
+### 2 šablonas: įvykiais pagrįstas DI
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Saugumo gerosios praktikos
+## 🔐 Geriausios saugumo praktikos
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,20 +87,20 @@ properties: {
 
 ---
 
-## 💰 Kaštų optimizavimas
+## 💰 Išlaidų optimizavimas
 
 | Strategija | Pagrindinis apribojimas |
 |----------|---------|
-| Skalavimas iki nulio (Container Apps) | Reikia tinkamo paleidiklio; kitos paslaugos vis tiek sukelia kaštus |
-| Naudoti vartojimo lygius kūrimui | Palyginkite paslaugos kainodarą ir apkrovą |
-| Tvarkaraščio skalavimas | Skalavimas per palaikomą infrastruktūrą/automatizavimą |
-| Rezervacijos / priskirta talpa | Tik jei palaikoma; įsipareigojimai gali didinti neveikimo kaštus |
+| Mastelio sumažinimas iki nulio (Container Apps) | Reikalingas tinkamas aktyviklis; kitos paslaugos vis tiek kainuoja |
+| Kūrimo aplinkoms naudoti vartojimo lygius | Palyginti pasirinktų paslaugų kainas ir apkrovą |
+| Suplanuotas mastelio keitimas | Keisti mastelį naudojant palaikomą infrastruktūros/automatizavimą |
+| Rezervacijos/paruošta talpa | Tik jei palaikoma; įsipareigojimai gali padidinti neveikimo išlaidas |
 
-Naudokite [pilną biudžeto išteklių modelį](production-ai-practices.md#2-cost-monitoring-and-budgets) su galiojančia pradžios data, apskaitos sritimi, gavėjais ir leidimais. Biudžetas siunčia įspėjimus; jis neriboja išlaidų. Taupymas priklauso nuo išmatuoto naudojimo ir nėra garantuotas procentas.
+Naudokite [išsamų biudžeto išteklių šabloną](production-ai-practices.md#2-cost-monitoring-and-budgets) su galiojančia pradžios data, atsiskaitymo apimtimi, gavėjais ir teisėmis. Biudžetas siunčia įspėjimus, bet neriboja išlaidų. Sutaupymas priklauso nuo išmatuoto panaudojimo ir nėra garantuojamas procentais.
 
 ---
 
-## 📊 Stebėjimo nustatymas
+## 📊 Stebėsenos konfigūravimas
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -111,21 +115,21 @@ az monitor metrics list --resource <resource-id>
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Naršymas
 
 | Kryptis | Skyrius |
 |-----------|---------|
-| **Ankstesnis** | [7 skyrius: trikčių šalinimas](../chapter-07-troubleshooting/README.md) |
-| **Kurso pabaiga** | [Kurso pradžia](../../README.md) |
+| **Ankstesnis** | [7 skyrius: Trikčių šalinimas](../chapter-07-troubleshooting/README.md) |
+| **Kursas baigtas** | [Kurso pradžios puslapis](../../README.md) |
 
 ---
 
 ## 📖 Susiję ištekliai
 
-- [AI agentų vadovas](../chapter-02-ai-development/agents.md)
+- [DI agentų vadovas](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Daugagentinės sprendimai](../chapter-05-multi-agent/README.md)
-- [Microservices pavyzdys](../../examples/microservices/README.md)
+- [Kelių agentų sprendimai](../chapter-05-multi-agent/README.md)
+- [Mikroservisų pavyzdys](../../examples/microservices/README.md)
 
 ---
 

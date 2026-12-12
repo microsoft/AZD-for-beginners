@@ -27,13 +27,13 @@ flowchart LR
 
 ## គន្លឹះមុន
 
-- [Current stable azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (ចេញផ្សាយ release ពេលមើលវិចារ៖ 1.37.2)។
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) សម្រាប់ការត្រួតពិនិត្យ។
-- Docker ជាមួយ daemon របស់វាដំណើរការ; ត្រូវការសម្រាប់ការបង្កើតរូបភាពផ្ទាល់ខ្លួនផ្ទាល់។
-- អាជ្ញាប័ណ្ណ Azure, អនុញ្ញាតបង្កើតធនធាន, និងកំណត់ចំណុច Container Apps តំបន់។
-- Bash សម្រាប់ពាក្យបញ្ជាខាងក្រោម (ឬ PowerShell ស្មើ)។
-- Python 3.11 សម្រាប់ការអភិវឌ្ឍន៍ផ្ទាល់ជាជម្រើស។
+- [azd ជំនាន់ស្ថិរភាពបច្ចុប្បន្ន](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (ការចេញផ្សាយដែលបានផ្ទៀងផ្ទាត់នៅពេលពិនិត្យ គឺថ្ងៃទី 2026-12-10៖ 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) សម្រាប់ការផ្ទៀងផ្ទាត់។
+- Docker ដែល daemon របស់វាកំពុងដំណើរការ; វាចាំបាច់សម្រាប់ការបង្កើត image មូលដ្ឋានតាមលំនាំដើម។
+- ការជាវ Azure សិទ្ធិបង្កើតធនធាន និងផ្ដល់តួនាទី ព្រមទាំងកូតាក្នុងតំបន់របស់ Container Apps។
+- Bash សម្រាប់ពាក្យបញ្ជាខាងក្រោម (ឬ PowerShell ដែលមានមុខងារស្មើគ្នា).
+- Python 3.15 សម្រាប់ការអភិវឌ្ឍក្នុងមូលដ្ឋានដែលជាជម្រើស។
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ curl --fail-with-body "${API_URL}/health"
 ការដេញថោនសេវាកម្ម ដែលផ្លាស់ប្តូររូបភាព ingress, និង probes ទៅ port 8000។
 មិនត្រូវលុបប៉ារ៉ាម៉ែត្រដេញថោនទាំងនោះ។
 
+សម្រាប់ការរួមបញ្ចូល ធាតុបញ្ចូល Bicep សំខាន់ៗនៅតែជា `environmentName`, `location`,
+និងធាតុបញ្ចូលស្រេចចិត្ត `apiImage`. `main.parameters.json` ភ្ជាប់ធាតុទាំងនោះទៅនឹង `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, និង `SERVICE_API_IMAGE_NAME` (ជាមួយនឹងជម្រើសបម្រុង bootstrap).
+ការដាក់ឱ្យប្រើប្រាស់សេវាកម្មប្រើប្រាស់លទ្ធផលសំខាន់ៗ `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, និង `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+ប្រើ `API_NAME`, `API_ENDPOINT`, និង `AZURE_RESOURCE_GROUP` សម្រាប់ការផ្ទៀងផ្ទាត់។
+មិនមានព័ត៌មានសម្ងាត់ ឬប៉ារ៉ាម៉ែត្រសម្រាប់ការផ្គត់ផ្គង់ធនធានថ្មីណាមួយដែលអ្នកប្រើផ្តល់ឱ្យទេ។
+
 ## ផ្ទៀងផ្ទាត់ CRUD
 
 បើកបង្ហាញជាលំដាប់ ខណៈដែល replica ដូចគ្នាអនុវត្តន៍។
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-ជោគជ័យ: POST 201, អាន/PUT 200, DELETE 204 គ្មានខ្លឹមសារក្រោយ, បន្ទាប់មកឥវ៉ាន់ខ្វះ 404។
-JSON ឥតត្រឹមត្រូវ ឬឈ្មោះទទេ ។ ត្រូវតែតប 400។
-ប្រសិនបើឥវ៉ាន់បាត់បង់នៅចន្លោះសំណើ, សូមពិនិត្យការចាប់ផ្តើមឡើងវិញ ឬការត្រួបត្រាស់ scale-to-zero;
-នេះគឺជាកំណត់អនុញ្ញាតក្នុង-memory មិនមែន persistence ទេ។
+ជោគជ័យ៖ POST 201, ការអាន/PUT 200, DELETE 204 ដោយគ្មាន body បន្ទាប់មកធាតុដែលបាត់ 404។
+មិនត្រឹមត្រូវ/JSON ដែលមិនមែនជា object, ឈ្មោះទទេមួយ,/ឈ្មោះដែលមិនមែនជាខ្សែអក្សរ ឬការពិពណ៌នាដែលមិនមែនជាខ្សែអក្សរ
+ត្រឡប់ 400។ សំណើមិនត្រឹមត្រូវមិនបង្កើត ឬកែប្រែធាតុទេ។
+ប្រសិនបើធាតុមួយបាត់ទៅក្នុងចន្លោះពេលរវាងសំណើ សូមពិនិត្យមើលថាតើមានការចាប់ផ្ដើមឡើងវិញ ឬ scale-to-zero ឬអត់;
+នេះជាដែនកំណត់ក្នុង memory ដោយចេតនា មិនមែនជាការរក្សាទុកទិន្នន័យទេ។
 
 | Endpoint | វិធីសាស្រ្ត |
 |---|---|
@@ -115,6 +124,12 @@ Application Insights ត្រូវបានតំឡើង តែកូដ Fla
 កែប្រែ `infra/app/api.bicep` សម្រាប់ CPU/memory, កំណត់ replica ឬ scale rules, បន្ទាប់មក
 ប្រតិបត្តិ `azd up`។ ផ្ទួរពេញលេញគឺ 0.5 vCPU, 1 GiB, កំណត់ទាប 0 /ខ្ពស់ 1 replica, និង
 HTTP threshold 50 សំណើសមិទ្ធិ concurrent។ Scale-to-zero អាចបន្ថែមភាពយឺត cold-start។
+
+ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង Registry ត្រូវបានបិទ។ កម្មវិធីទាញយករូបភាពឯកជនដោយប្រើ
+អត្តសញ្ញាណដែលគ្រប់គ្រងដោយខ្លួនឯង និងការកំណត់ដែលមានវិសាលភាពកំណត់តាម Registry `AcrPull` ការចាត់តាំង។ រក្សាអត្តសញ្ញាណ
+និងការចាត់តាំងតួនាទីជាមួយម៉ូឌុលកម្មវិធី នៅពេលកែសម្រួលឧទាហរណ៍នេះ។
+ឈ្មោះបរិស្ថានត្រូវបានកំណត់មិនឱ្យលើសពី 25 តួអក្សរ ដើម្បីឱ្យឈ្មោះកម្មវិធីដែលបានបង្កើតសមនឹងដែនកំណត់
+32 តួអក្សររបស់ Container Apps។
 
 តម្លៃ `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, ឬ
 `SCALE_TO_ZERO_TIMEOUT` គឺ **មិនបានភ្ជាប់ជាមួយប្លង់ឬកម្មវិធីនេះ**។
@@ -144,6 +159,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+លទ្ធផលតេស្ត source ដែលរំពឹងទុក៖ តេស្តចំនួនប្រាំឆ្លងកាត់។ តេស្តទាំងនេះគ្របដណ្តប់លើ CRUD, JSON ដែលមានទម្រង់មិនត្រឹមត្រូវ,
+ការបញ្ចូលដែលមិនត្រឹមត្រូវដោយមិនធ្វើការផ្លាស់ប្តូរ, សុខភាព និង route ដែលបាត់។ អ៊ីមేజ్ដំណើរការជាអ្នកប្រើប្រាស់មិនមែន root ដោយមាន Gunicorn worker មួយ; កុំបង្កើនចំនួន worker ដោយមិនជំនួស
+dictionary ដែលស្ថិតក្នុងដំណើរការ។ សូមមើល
+សៀវភៅណែនាំអំពីកំណែ និងតេស្ត HTTP [សៀវភៅណែនាំអំពីកំណែ និងតេស្ត HTTP](../README.md#versions-and-local-regression-checks)
+សម្រាប់ការចេញផ្សាយដែលបានកំណត់កំណែជាក់លាក់, ឯកសារយោងផ្លូវការ, ការកំណត់រចនាសម្ព័ន្ធ mirror និងតេស្តក្នុង container ពិត។
 
 សម្រាប់កំណែបក្សកូដបន្ទាប់ពីដេញថោនដំបូង, ប្រើ `azd deploy api`។
 សម្រាប់កែប្រែ Bicep, ប្រើ `azd up` ដើម្បីតំឡើងឡើងវិញ និងដេញថោន។

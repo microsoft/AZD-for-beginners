@@ -11,19 +11,19 @@
 Tento adresář obsahuje ARM šablonu, parametry a nasazovací skript v Bash.
 Neexistuje zde **`azure.yaml` ani zdroj maloobchodní aplikace**.
 
-| Zdroj | Skutečný stav po nasazení |
+| Prostředek | Skutečný stav po zřízení |
 |---|---|
-| Primární účet Azure OpenAI | `gpt-4.1-chat` nasazení pomocí `gpt-4.1` verze `2025-04-14`, `GlobalStandard` |
-| Sekundární OpenAI účet (volitelný) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` verze `2025-04-14`, `GlobalStandard` |
-| Účet pro vkládání (volitelný) | `text-embedding-ada-002` verze `2`, `Standard`; žádný indexovací pipeline |
-| Grader OpenAI účet | `gpt-4.1-grader`, model `gpt-4.1` verze `2025-04-14`, `GlobalStandard`; žádný hodnotitel |
-| AI Search | Prázdná služba; žádný index nebo dokumenty |
-| Úložiště | Prázdné kontejnery blobů `documents` a `uploads` |
-| Cosmos DB | Serverless účet, databáze `chathistory`, kontejner `conversations` rozdělený podle `/userId`, 30denní TTL položek |
-| Container Apps | Router i frontend běží na `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na portu 80 |
-| Key Vault (volitelný) | Prázdný trezor s povoleným RBAC; **žádná tajemství nebo role přiřazení** |
-| Application Insights / Log Analytics (volitelný) | Zdroje a sběr protokolů prostředí; žádná vlastní instrumentace aplikace, upozornění nebo dashboardy |
-| Document Intelligence | S0 účet; žádný procesní workflow dokumentů |
+| Primární účet Azure OpenAI | `chat` nasazení používající `gpt-6.1-sol` verzi `2026-09-29`, `GlobalStandard` |
+| Sekundární účet OpenAI (volitelný) | `inventory` nasazení, model `gpt-5.4-mini` verzi `2026-03-17`, `GlobalStandard` |
+| Účet embeddings (volitelný) | `embedding` nasazení, `text-embedding-3-small` verzi `1`, `GlobalStandard`; bez indexovacího kanálu |
+| Účet OpenAI pro hodnocení | `grader` nasazení, model `gpt-6.1-sol` verzi `2026-09-29`, `GlobalStandard`; bez evaluátoru |
+| AI Search | Prázdná služba; žádný index ani dokumenty |
+| Storage | Prázdné `documents` a `uploads` kontejnery objektů blob |
+| Cosmos DB | Bezserverový účet, `chathistory` databáze, `conversations` kontejner rozdělený podle `/userId`, TTL položek 30 dní |
+| Container Apps | Router i frontend běží `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na portu 80 |
+| Key Vault (volitelný) | Prázdný trezor s povoleným RBAC; **žádná tajemství ani přiřazení rolí** |
+| Application Insights / Log Analytics (volitelné) | Prostředky a shromažďování protokolů prostředí; bez vlastní instrumentace aplikace, upozornění nebo řídicích panelů |
+| Document Intelligence | Účet úrovně S0; žádný pracovní postup zpracování dokumentů |
 
 Legacy Bing Search v7 byl ukončen 11. srpna 2025 a **není poskytován**.
 Žádná náhradní integrace webového podkladu není implementována.
@@ -38,13 +38,15 @@ funkčnost aplikace, bezpečnost, dostupnost ani připravenost do produkce.
 
 ## Předpoklady a náklady
 
-- Bash (Git Bash/WSL na Windows) a
+- Bash (Git Bash/WSL v systému Windows) a
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Předplatné s oprávněními pro vytvoření všech uvedených zdrojů.
-- Zkontrolujte dostupnost **každého modelu/verze/SKU v každém vybraném regionu** a
-  kvótu vašeho předplatného. Výchozí hodnoty jsou příklady, nikoli záruky.
-  Konzultujte [dostupnost modelu](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Vyberte dedikovanou skupinu zdrojů, kterou můžete po testování smazat.
+- Python **3.11+**, k dispozici od verze `python3`, pro/SKU/a kvót
+  při předběžné kontrole životního cyklu modelů pouze pro čtení. Používá pouze standardní knihovnu Pythonu.
+- Předplatné s oprávněními k vytvoření všech uvedených prostředků.
+- Ověřte dostupnost **každého modelu/verze/SKU v každém vybraném regionu** a
+  kvótu pro vaše předplatné. Výchozí hodnoty jsou příklady, nikoli záruky.
+  Viz [dostupnost modelů](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Zvolte vyhrazenou skupinu prostředků, kterou můžete po testování odstranit.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Výchozí lokace: primární `eastus2`, sekundární `westus2`, embeddings `francecentral`;
-graderský účet používá výchozí primární region, pokud není dodán `graderLocation`.
-`--no-multi-region` přeskočí sekundární a embeddings účty; nepřeskočí
-graderský účet.
+Výchozí umístění: primární `eastus2`, sekundární `westus3`, embeddingy `francecentral`;
+Hodnoticí systém ve výchozím nastavení používá primární oblast, pokud není `graderLocation` zadán.
+`--no-multi-region` přeskakuje sekundární a embeddingové účty; nepřeskakuje účet
+hodnoticího systému.
 
 Search je účtován, dokud je poskytován, i když je prázdný. Minimální repliky kontejneru,
 redundance úložiště, požadavky/uložení Cosmos DB, tokeny modelů, volání Document Intelligence
@@ -80,6 +82,10 @@ záruku. Premium neumožňuje zónově redundantní Container Apps: to vyžaduje
 další návrh sítě. Základní Vyhledávání podporuje vektorové vyhledávání, s výhradou
 limitů služby; není inherentně nekompatibilní s vektory.
 
+`GlobalStandard` zpracování není omezeno na oblast účtu. Pokud máte
+požadavky na umístění dat, vyberte podporovanou regionální/SKU datové zóny a aktualizujte
+před použitím nasazení i odpovídající předběžné kontroly.
+
 ## 🚀 Rychlé nasazení
 
 Nejprve si přečtěte `azuredeploy.json` a `azuredeploy.parameters.json`. Níže uvedené příkazy
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skript používá cesty relativní k vlastnímu adresáři, kontroluje přihlášení/nástroje/argumenty,
-vytváří skupinu prostředků, pokud chybí, ověřuje nasazení, poskytuje a
-zobrazuje ne-tajné výstupy. Nejsou vyžadovány ani prováděny žádné `jq`, naplnění dat,
-získávání tajemství nebo nastavení aplikace po nasazení.
+Skript používá cesty relativní ke svému vlastnímu adresáři a kontroluje přihlašovací/nástroje/argumenty,
+odmítá modely, které nejsou pro SKU daného regionu uvedeny jako obecně dostupné/SKU a kontroluje
+celkovou kapacitu modelu vůči dostupné kvótě a v případě potřeby vytvoří skupinu prostředků
+pokud neexistuje, ověří nasazení, zajistí jeho zřízení a
+zobrazí výstupy, které neobsahují tajné údaje. Žádné `jq`, naplňování dat, získávání tajných údajů ani
+nastavení aplikace po nasazení není vyžadováno ani se neprovádí.
+
+Použijte `--subscription "$SUBSCRIPTION_ID"` k výběru předplatného, aniž byste měnili
+sdílená výchozí nastavení Azure CLI. Pro kontrolu modelu pouze pro čtení spusťte
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Jeho offline regresní testy spusťte pomocí
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Výchozí hodnoty příkazového řádku skriptu přepisují odpovídající hodnoty v
 souboru parametrů. Upravte soubor parametrů pro nastavení jako sekundární/terciární
@@ -120,16 +134,16 @@ omezením životního cyklu modelu. Neopakujte slepě: nejdříve si přečtěte
 
 | Parametr | Výchozí hodnota v šabloně | Význam |
 |---|---|---|
-| `projectName` | Povinný (`retail` v souboru parametrů) | 3–10 malých písmen/cifer |
-| `location` | Umístění skupiny prostředků | Primární region (`eastus2` v souboru parametrů) |
-| `secondaryLocation` | `westus2` | Region účtu modelu Mini |
-| `tertiaryLocation` | `francecentral` | Region účtu embeddings |
-| `graderLocation` | Primární region | Region účtu nezávislého hodnotitele |
-| `environmentName` | `dev` | `dev`, `staging` nebo `prod`; pouze název, ne přepínač zpevnění |
-| `deploymentMode` | `standard` | Výběr SKU / kapacity |
-| `enableMultiRegion` | `true` | Přidejte sekundární a embeddings účty |
-| `enableMonitoring` | `true` | Přidat Insights/pracovní prostor a sběr protokolů prostředí |
-| `enableSecurity` | `true` | Vytvořit pouze prázdný trezor s povolením RBAC |
+| `projectName` | Povinné (`retail` v souboru parametrů) | 3–10 malých písmen/číslic |
+| `location` | Umístění skupiny prostředků | Primární oblast (`eastus2` v souboru parametrů) |
+| `secondaryLocation` | `westus3` | Oblast účtu mini modelu |
+| `tertiaryLocation` | `francecentral` | Oblast účtu embeddings |
+| `graderLocation` | Primární oblast | Oblast účtu nezávislého hodnotitele |
+| `environmentName` | `dev` | `dev`, `staging`, nebo `prod`; pouze název, nikoli přepínač zesílení zabezpečení |
+| `deploymentMode` | `standard` | SKU/výběr kapacity |
+| `enableMultiRegion` | `true` | Přidat sekundární účty a účty embeddings |
+| `enableMonitoring` | `true` | Přidat Insights/pracovní prostor a shromažďování protokolů prostředí |
+| `enableSecurity` | `true` | Vytvořit pouze prázdný trezor s povoleným RBAC |
 
 Zavádějící parametr `openAiApiVersion` byl odstraněn: verze API datové roviny
 nekontroluje verze zdrojů ARM ani verze modelu. Pár názvu/verze modelu
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Očekáváno: HTTP 200 stránka hello-world, **nikoli odpověď chatu**. HTTP chyba
 se nepovažuje za úspěšné ověření.
 
-Pro testování skutečného inferování primárního modelu (zpoplatněno):
+Chcete-li otestovat všechna čtyři nasazení modelů pomocí **pouze syntetických vstupů** (zpoplatněných),
+použijte bezheslový kontrolní nástroj pro smoke testy. Vaše přihlášená identita potřebuje oprávnění k inferenci
+jako například **Cognitive Services OpenAI User**, s přiřazením k novým účtům nebo
+k jejich vyhrazené skupině. Samotné oprávnění k rovině správy nezajišťuje inferenci
+modelu. Šablona vám tuto roli nepřiřazuje.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Očekáváno: JSON s `choices` a `usage`. Název nasazení je
-`gpt-4.1-chat`, nikoli základní název modelu `gpt-4.1`.
+Spusťte jej z adresáře této ukázky po **víceregionálním** nasazení. Jednoregionální
+rychlý start záměrně vynechává inventář a embeddingy, takže
+neprojde touto kontrolou čtyř nasazení. Nastavte `SUBSCRIPTION_ID` a `RG` soukromě;
+jejich hodnoty ani výstup nasazení necommitujte.
+
+Očekává se: dokončený chat/inventář/kontroly hodnotitele s kladným využitím tokenů a
+dva konečné, nenulové vektory embeddingů o 1 536 dimenzích. Kontrola inventáře používá
+vymyšlený produkt a ověřuje jeho SKU. Kontrolní mechanismus používá krátkodobé tokeny Entra
+uložené v paměti, nikdy nezískává klíče API, odmítá přesměrování a nevypisuje
+koncové body, identifikátory prostředků, text modelu ani hodnoty embeddingů.
+
+Požadavky Responses nastavují `store: false`; tím se nevypínají příslušné zásady Azure pro
+protokolování služby ani zásady sledování zneužití. Azure přijímá syntetické testovací
+požadavky a `GlobalStandard` zpracování může probíhat mimo oblast účtu.
+Tokeny uvažování se započítávají do limitu výstupu; neúplná odpověď je
+neúspěšnou kontrolou, nikoli úspěšným testem pouze přes HTTP. Jde o rychlé testy nasazení,
+nikoli o důkaz implementovaného agenta, integrace inventáře, kanálu načítání informací
+ani převzetí služeb při selhání mezi oblastmi.
 
 ## 🔧 Po nasazení: další kroky
 
@@ -202,16 +228,21 @@ Viz [architektonický plán](../retail-scenario.md) pro hranice návrhu.
 
 ## Řešení problémů a bezpečnostní hranice
 
-- **Model nedostupný:** ověřte model/verzi/SKU, region a kvótu předplatného;
-  skript nekontroluje katalogy modelů předem.
-- **Monitorování zakázáno:** cílové místo protokolů prostředí je `none`, nikoli
+- **Model není k dispozici:** aktualizujte model/verzi/SKU a oblast společně. Skript
+  se zastaví před vytvořením prostředků, pokud nelze potvrdit životní cyklus, SKU nebo kvótu.
+  Přímé `az deployment` příkazy obcházejí předběžnou kontrolu modelu ve skriptu.
+- **Kapacita služby Search v regionu:** `InsufficientResourcesAvailable` může být problémem i
+  poté, co ověření ARM proběhne úspěšně. Prohlédněte si neúspěšnou operaci nasazení; ověřování kvót modelu
+  nevyhrazuje kapacitu služby Search. Použijte schválený podporovaný region
+  nebo zkuste akci znovu až po změně kapacity a odstraňte částečně vytvořené testovací prostředky.
+- **Monitorování zakázáno:** cílem protokolů prostředí je `none`, nikoli
   neplatná prázdná konfigurace Log Analytics.
-- **Pouze zástupné znaky:** `/chat`, vyhodnocení agenta a ingestování souborů neexistují.
-- **Síť/identita:** veřejné koncové body a místní ověřování jsou povoleny.
-  Pouhé povolení RBAC v Key Vault nevytváří přiřazení rolí ani identity.
-- **Produkce:** přidejte autentizaci, omezené identity, správu tajemství,
-  soukromou síť tam, kde je to vhodné, návrh dostupnosti a operační testy.
-  Účty s modelem více regionů samy o sobě nezajišťují přepnutí při selhání.
+- **Pouze zástupné symboly:** `/chat`, vyhodnocování agentů a příjem souborů neexistují.
+- **Síť/identita:** jsou povoleny veřejné koncové body a místní ověřování.
+  Pouhé povolení RBAC služby Key Vault nevytvoří přiřazení rolí ani identity.
+- **Produkce:** přidejte ověřování, identity s vymezenými oprávněními, správu tajných údajů,
+  soukromou síť tam, kde je to vhodné, návrh dostupnosti a provozní testy.
+  Účty modelů ve více regionech samy o sobě nezajišťují převzetí služeb při selhání.
 
 ## Vyčištění
 

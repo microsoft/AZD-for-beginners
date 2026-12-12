@@ -1,22 +1,24 @@
-# Kapitel 5: Multi-Agent AI-løsninger
+# Kapitel 5: AI-løsninger med flere agenter
 
-**📚 Kursus**: [AZD For Beginners](../../README.md) | **⏱️ Varighed**: 2-3 timer | **⭐ Kompleksitet**: Avanceret
+**📚 Kursus**: [AZD for begyndere](../../README.md) | **⏱Varighed**: 2-3 timer | **⭐ Sværhedsgrad**: Avanceret
 
 ---
 
 ## Oversigt
 
-Dette kapitel dækker avancerede multi-agent arkitekturmodeller, agentorkestrering og AI-udrulninger klar til produktion til komplekse scenarier.
+Dette kapitel gennemgår avancerede arkitekturmønstre med flere agenter, orkestrering af agenter og det designarbejde, der kræves til produktionsimplementeringer.
 
-> Kommando-vejledning gennemgået mod den frigivne `azd 1.37.2` reference. Cloud-udrulninger blev ikke udført.
+> **Omfang af gennemgangen:** Vejledningen til kommandoer i kapitlet blev gennemgået i forhold til `azd 1.37.2`
+> i november. Den [validering af decembereksemplet](../../examples/VALIDATION.md)
+> bruger `azd 1.40.2`; modelkald til detailhandel bekræfter ikke, at en fungerende applikation med flere agenter er implementeret.
 
 ## Læringsmål
 
-Ved at gennemføre dette kapitel vil du:
-- Forstå multi-agent arkitekturmodeller
-- Udrulle koordinerede AI-agent systemer
-- Implementere agent-til-agent kommunikation
-- Bygge produktionsklar multi-agent løsninger
+Når du har gennemført dette kapitel, kan du:
+- Forstå arkitekturmønstre med flere agenter
+- Implementere koordinerede AI-agentsystemer
+- Implementere kommunikation mellem agenter
+- Identificere implementeringsmæssige og driftsmæssige krav før produktion
 
 ---
 
@@ -24,15 +26,15 @@ Ved at gennemføre dette kapitel vil du:
 
 | # | Lektion | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Multi-Agent Basics](multi-agent-basics.md) | Praktisk: udrul en fungerende multi-agent app med `azd up` | 45 min |
-| 2 | [Coordination Patterns](../chapter-06-pre-deployment/coordination-patterns.md) | Agentorkestreringsstrategier (fortsætter i Kapitel 6) | 30 min |
-| 3 | [ARM Template Deployment](../../examples/retail-multiagent-arm-template/README.md) | Et-klik udrulningseksempel | 30 min |
+| 1 | [Grundlæggende om flere agenter](multi-agent-basics.md) | Praktisk øvelse: Implementer en fungerende app med flere agenter ved hjælp af `azd up` | 45 min. |
+| 2 | [Koordineringsmønstre](../chapter-06-pre-deployment/coordination-patterns.md) | Strategier for orkestrering af agenter (fortsætter i kapitel 6) | 30 min. |
+| 3 | [Implementering af ARM-skabelon](../../examples/retail-multiagent-arm-template/README.md) | Infrastrukturskelet og syntetiske modelkontroller; ingen agentapplikation | Afhænger af planen |
 
-> **Start med Lektion 1.** Det er den eneste fuldt praktiske, udrulningsklare lektion i dette kapitel. Lektion 2 findes i Kapitel 6 (den deles med præ-udrulningsplanlægning), og [Retail Multi-Agent Solution](../../examples/retail-scenario.md) er en arkitektur-blåtryk—et designreference, ikke en ét-kommando skabelon.
+> **Begynd med lektion 1.** Det er den eneste lektion i dette kapitel, der er helt praktisk og kan implementeres. Lektion 2 findes i kapitel 6 (den deles med planlægningen før implementering), og [Retail Multi-Agent Solution](../../examples/retail-scenario.md) er en arkitekturplan – en designreference, ikke en skabelon, der kan køres med én kommando.
 
 ---
 
-## 🚀 Hurtigstart
+## 🚀 Hurtig start
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Hvilken tilgang?** Brug `azd init --template` for at starte fra et fungerende eksempel. Brug `azd ai agent init` interaktivt, eller `azd ai agent init --template <path-to-azure.yaml>` for at adoptere et aktuelt agentprojekt. Se [AZD AI CLI reference](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for versionskrav og evalueringsmigrering.
+> **Hvilken fremgangsmåde?** Brug `azd init --template` for at tage udgangspunkt i et fungerende eksempel. Brug `azd ai agent init` interaktivt, eller `azd ai agent init --template <path-to-azure.yaml>` for at tage et aktuelt agentprojekt i brug. Se [AZD AI CLI-referencen](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) for versionskrav og migrering af evalueringer.
 
-Kør disse alternativer i separate tomme mapper. GA Foundry workflow kræver `azd >= 1.37.0`; dets interaktive flow genererer ikke den tilpassede Service Bus pipeline i koordineringslektion. For lokal test, kodeudrulning og oprydning mellem nyt og genbrugt projekt, følg [hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Kør disse alternativer i hver sin tomme mappe. GA Foundry-arbejdsforløbet kræver `azd >= 1.37.0`; dets interaktive forløb genererer ikke den tilpassede Service Bus-pipeline i koordineringslektionen. Følg [vejledningen til hostede agenter](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Multi-Agent Arkitektur
+## 🤖 Arkitektur med flere agenter
 
 ```mermaid
 graph TD
@@ -61,22 +63,24 @@ graph TD
 
 ---
 
-## 🎯 Fremhævet Løsning: Retail Multi-Agent
+## 🎯 Udvalgt løsning: Retail Multi-Agent
 
-Løsningen [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demonstrerer:
+Den [Retail Multi-Agent Solution](../../examples/retail-scenario.md) foreslår
+følgende arkitektur; disse agenter er ikke implementeret i løsningens pladsholder-
+containere:
 
 - **Kundeagent**: Håndterer brugerinteraktioner og præferencer
-- **Lageragent**: Styrer lagerbeholdning og ordrebehandling
+- **Lageragent**: Administrerer lagerbeholdning og ordrebehandling
 - **Orkestrator**: Koordinerer mellem agenter
-- **Delt Hukommelse**: Kontekststyring på tværs af agenter
+- **Delt hukommelse**: Håndtering af kontekst på tværs af agenter
 
-### Brugte tjenester
+### Anvendte tjenester
 
-| Service | Formål |
+| Tjeneste | Formål |
 |---------|---------|
-| Microsoft Foundry Models | Sprogforståelse |
+| Microsoft Foundry-modeller | Sprogforståelse |
 | Azure AI Search | Produktkatalog |
-| Cosmos DB | Agenttilstand og hukommelse |
+| Cosmos DB | Agenttilstand og -hukommelse |
 | Container Apps | Agenthosting |
 | Application Insights | Overvågning |
 
@@ -87,15 +91,15 @@ Løsningen [Retail Multi-Agent Solution](../../examples/retail-scenario.md) demo
 | Retning | Kapitel |
 |-----------|---------|
 | **Forrige** | [Kapitel 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
-| **Næste** | [Kapitel 6: Forud for Udrulning](../chapter-06-pre-deployment/README.md) |
+| **Næste** | [Kapitel 6: Før implementering](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Relaterede Ressourcer
+## 📖 Relaterede ressourcer
 
-- [AI Agent Guide](../chapter-02-ai-development/agents.md)
-- [Produktions AI Praksis](../chapter-08-production/production-ai-practices.md)
-- [AI Fejlfinding](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Vejledning til AI-agenter](../chapter-02-ai-development/agents.md)
+- [Praksis for AI i produktion](../chapter-08-production/production-ai-practices.md)
+- [Fejlfinding af AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

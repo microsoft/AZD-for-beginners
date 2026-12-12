@@ -28,12 +28,12 @@ lisääminen vaatii jaetun pysyvän tallennustilan. API:lla ei ole autentikointi
 ## Edellytykset
 
 - [Nykyinen vakaa azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (julkaistu arviointiajankohtana: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) varmennukseen.
-- Docker ja sen daemon käynnissä; vaaditaan oletuksena paikalliseen kuvan rakentamiseen.
-- Azure-tilaus, resurssien luontioikeudet ja Container Apps -alueen kiintiö.
-- Bash alla oleville komennoille (tai vastaava PowerShell).
-- Python 3.11 valinnaiseen paikalliseen kehitykseen.
+  (tarkistushetkellä vahvistettu julkaisu, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) varmennusta varten.
+- Docker ja sen käynnissä oleva daemon; sitä tarvitaan oletusarvoisen paikallisen konttikuvan rakentamiseen.
+- Azure-tilaus, resurssien luontiin ja roolien määritykseen tarvittavat oikeudet sekä Container Apps -palvelun alueellinen kiintiö.
+- Alla olevien komentojen suorittamiseen Bash (tai vastaava PowerShell).
+- Python 3.15 valinnaiseen paikalliseen kehitykseen.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Alustuksessa käytetään julkista hello-world-kuvaa, joka kuuntelee portissa 80
 palvelun käyttöönottoa varten, mikä vaihtaa kuvan, ingressin ja probe:t porttiin 8000.
 Älä poista näitä käyttöönoton parametreja.
 
+Integrointia varten Bicepin tärkeimmät syötteet pysyvät `environmentName`, `location`,
+ja valinnainen `apiImage`. `main.parameters.json` sitoo ne kohteeseen `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, ja `SERVICE_API_IMAGE_NAME` (bootstrap-vararatkaisun kanssa).
+Palvelun käyttöönotto käyttää tärkeimpiä tulosteita `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, ja `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Käytä `API_NAME`, `API_ENDPOINT`, ja `AZURE_RESOURCE_GROUP` varmennusta varten.
+Uusia käyttäjän toimittamia tunnistetietoja tai käyttöönoton parametreja ei ole.
+
 ## Vahvista CRUD
 
 Suorita seuraavat peräkkäin samalla aktiivisella replikalla:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Onnistuminen: POST 201, luku/PUT 200, DELETE 204 ilman sisältöä, sitten puuttuva kohde 404.
-Virheellinen/ei-olio JSON tai tyhjä nimi palauttaa 400.
-Jos kohde katoaa pyyntöjen välillä, tarkista uudelleenkäynnistys tai skaalaus nollaan;
-tämä on tarkoituksellinen muistirajoitus, ei pysyvyyden puute.
+Onnistuminen: POST 201, lukupyynnöt/PUT 200, DELETE 204 ilman vastausrunkoa, ja sen jälkeen puuttuva kohde 404.
+Virheellinen/JSON, joka ei ole objekti, tyhjä/nimi, joka ei ole merkkijono, tai kuvaus, joka ei ole merkkijono
+palauttaa 400. Virheelliset pyynnöt eivät luo kohteita eivätkä muokkaa niitä.
+Jos kohde katoaa pyyntöjen välillä, tarkista, onko palvelu käynnistetty uudelleen tai skaalattu nollaan;
+tämä on tarkoituksellinen muistipohjaisen tallennuksen rajoitus, ei pysyvän tallennuksen ongelma.
 
 | Päätepiste | Menetelmät |
 |---|---|
@@ -115,6 +124,12 @@ käytä Container Apps/Log Analytics stdout-lokeihin.
 Muokkaa `infra/app/api.bicep` CPU/muistin, replikan rajojen tai skaalaussääntöjen osalta, sen jälkeen
 suorita `azd up`. Oletuksena 0.5 vCPU, 1 GiB, vähintään 0 / enintään 1 replikaa, ja
 HTTP-kynnys 50 samanaikaista pyyntöä. Skaalaus nollaan voi lisätä kylmän käynnistyksen viivettä.
+
+Rekisterin järjestelmänvalvojan salasanat on poistettu käytöstä. Sovellus noutaa yksityiset kuvat käyttämällä sen
+omaa hallittua identiteettiään ja rekisteriin rajattua `AcrPull` määritystä. Säilytä identiteetti
+ja roolimäärititys sovellusmoduulin yhteydessä tätä esimerkkiä mukauttaessasi.
+Ympäristönimien enimmäispituus on 25 merkkiä, jotta luotu sovelluksen nimi mahtuu
+Container Apps -palvelun 32 merkin rajoihin.
 
 Mielivaltaiset `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`, tai
 `SCALE_TO_ZERO_TIMEOUT` arvot eivät ole **kytkettyjä tähän malliin tai sovellukseen**.
@@ -144,6 +159,7 @@ Tästä esimerkkihakemistosta:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Tai rakenna ja suorita varsinainen kuva:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Odotettu lähdetestien tulos: viisi testiä läpäistään. Ne kattavat CRUD-toiminnot, virheellisen JSON:n,
+virheellisen syötteen ilman muutoksia, terveystarkistuksen ja puuttuvat reitit. Konttikuva suoritetaan
+ei-root-käyttäjänä yhden Gunicorn-työntekijän kanssa; älä lisää työntekijöitä korvaamatta
+prosessikohtaista sanakirjaa. Katso [versio- ja HTTP-testien opas](../README.md#versions-and-local-regression-checks)
+lukittuja julkaisuversioita, virallisia viitteitä, peilipalvelimen määritystä ja testejä oikeissa konteissa varten.
 
 Koodimuutosten jälkeen ensimmäisen käyttöönoton jälkeen suorita `azd deploy api`.
 Bicep-muutoksille suorita `azd up` uudelleenkäyttöönottoa ja käyttöönottoa varten.

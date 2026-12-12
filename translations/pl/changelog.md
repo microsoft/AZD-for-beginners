@@ -1,78 +1,100 @@
-# Dziennik zmian - AZD dla początkujących
+# Dziennik zmian — AZD dla początkujących
 
 ## Wprowadzenie
 
-Ten dziennik zmian dokumentuje wszystkie znaczące zmiany, aktualizacje i ulepszenia w repozytorium AZD dla początkujących. Stosujemy zasady wersjonowania semantycznego i utrzymujemy ten log, aby pomóc użytkownikom zrozumieć, co się zmieniło między wersjami.
+Ten dziennik zmian opisuje wszystkie istotne zmiany, aktualizacje i ulepszenia repozytorium AZD dla początkujących. Stosujemy zasady wersjonowania semantycznego i prowadzimy ten rejestr, aby ułatwić użytkownikom zrozumienie zmian wprowadzonych między wersjami.
 
 ## Cele nauki
 
-Przeglądając ten dziennik zmian, będziesz:
-- Na bieżąco z nowymi funkcjami i dodatkami do treści
-- Rozumieć ulepszenia w istniejącej dokumentacji
-- Śledzić poprawki błędów i korekty, aby zapewnić dokładność
-- Śledzić rozwój materiałów edukacyjnych w czasie
+Po zapoznaniu się z tym dziennikiem zmian:
+- będziesz na bieżąco z nowymi funkcjami i dodaną zawartością
+- poznasz ulepszenia istniejącej dokumentacji
+- prześledzisz poprawki błędów i korekty zwiększające dokładność
+- zobaczysz, jak materiały edukacyjne ewoluowały w czasie
 
 ## Efekty nauki
 
-Po przeglądzie wpisów dziennika zmian będziesz w stanie:
-- Zidentyfikować nowe treści i dostępne zasoby do nauki
-- Zrozumieć, które sekcje zostały zaktualizowane lub ulepszone
-- Zaplanować swoją ścieżkę nauki na podstawie najnowszych materiałów
-- Wnieść opinie i sugestie dotyczące przyszłych ulepszeń
+Po zapoznaniu się z wpisami w dzienniku zmian będziesz w stanie:
+- wskazać nowe treści i zasoby dostępne do nauki
+- zrozumieć, które sekcje zostały zaktualizowane lub ulepszone
+- zaplanować ścieżkę nauki na podstawie najbardziej aktualnych materiałów
+- przekazywać opinie i sugestie dotyczące przyszłych ulepszeń
 
 ## Historia wersji
+
+### [Unreleased] - 2026-12-10
+
+#### Modernizacja i weryfikacja przykładów
+- Zarejestrowano wersję azd **1.40.2**, aktualne lokalne zależności aplikacji oraz różnicę między bieżącym wydaniem podstawowym a minimalną wersją wymaganą przez pakiet Foundry.
+- Zmodernizowano cztery lokalne aplikacje i zweryfikowano udokumentowane zachowanie oparte na platformie Azure: operacje CRUD we Flask, żądania produktów przez bramę/oraz skorelowaną telemetrię, trwałość danych SQL z właściwą tożsamością zarządzaną i czat bez haseł z historią rozmów.
+- Skorygowano model handlu detalicznego/wersję/domyślne wartości SKU oraz dodano syntetyczny weryfikator wnioskowania oparty na Entra z kontrolami kompletności odpowiedzi, dokładności odpowiedzi, kształtu embeddingów, przekierowań i błędów prywatnych. Jedenaście testów regresyjnych dla handlu detalicznego uruchamia się w CI dokumentacji bez poświadczeń platformy Azure.
+- Zbudowano kompletny obraz funkcji kontenera deweloperskiego Bookworm i naprawiono problemy z funkcją Dockera, opcjonalną instalacją pakietów Node oraz pakowaniem Azure CLI.
+- Przypięto dziesięć zewnętrznych repozytoriów i udokumentowano wyniki wszystkich 20 komponentów: cztery obrazy, dwie kompilacje C# API i pięć kompilacji modułów Java/zakończono testy weryfikacyjne; dziewięć jednostek nadal jest zablokowanych.
+
+#### Dokumentacja i ścieżka nauki
+- Dodano odnośnik do [przykładowego rekordu weryfikacji](examples/VALIDATION.md) z punktów wejścia kursu i rozdziałów, zachowując oddzielenie historycznych przeglądów rozdziałów od nowo przeprowadzonych kontroli przykładów.
+- Zaktualizowano [przewodnik do nauki](resources/study-guide.md) i krótkie wprowadzenia dla początkujących, aby korzystały z utrzymywanego przykładu Flask zamiast zarchiwizowanych szablonów zadań do wykonania.
+- Rozróżniono uruchamialne aplikacje lokalne, przykładowe elementy zastępcze dla handlu detalicznego, kompilacje zewnętrznych źródeł, wnioskowanie modelu i prace nad gotowością do użycia produkcyjnego.
+- Udokumentowano pięć odrębnych zewnętrznych planów wdrożenia, wyłącznie syntetyczne dane wejściowe, uwierzytelnianie bez haseł i jasno określoną odpowiedzialność za czyszczenie zasobów.
+
+#### Ograniczenia i prywatność
+- Pełne, wieloregionowe udostępnianie zasobów handlu detalicznego pozostaje zablokowane z powodu ograniczeń pojemności usługi i ograniczenia po stronie usługi. Pomyślne wnioskowanie dotyczące osadzania w zasobach magazynowych/nie potwierdza działania całej aplikacji handlu detalicznego.
+- Domyślne działanie po utworzeniu kontenera deweloperskiego napotkało błędy TLS publicznego PyPI; jawnie wskazana ścieżka z weryfikacją certyfikatu zakończyła się powodzeniem. Nie testowano uprzywilejowanego środowiska uruchomieniowego Docker-in-Docker ani interaktywnego uruchamiania Codespaces.
+- Kontrole kompilacji zewnętrznych projektów korzystały z czystego publicznego kodu źródłowego, a alternatywne publiczne metody pobierania pakietów wyraźnie oznaczono; nie używano zewnętrznych wdrożeń w chmurze, danych prywatnych, zapisanych kluczy API ani haseł.
+- Publiczne rekordy nie zawierają prywatnych identyfikatorów kont/ani zasobów, wartości punktów końcowych, zrzutów środowiska, tokenów, wyników modeli ani wektorów. Zarchiwizowane odwołania i starsze wpisy dziennika zmian mają charakter historyczny i nie są aktualnymi zaleceniami dotyczącymi wdrożenia.
+- Osobno zatwierdzone czyszczenie zasobów handlu detalicznego zostało zakończone, a brak grupy zasobów wyraźnie zweryfikowano. Dedykowana grupa Foundry dla czatu nadal istnieje i jest zachowana; pierwotne grupy tymczasowe oraz nieużywana grupa awaryjna nie istnieją. Nie ponowiono żądania usunięcia i nie usunięto żadnych niezwiązanych zasobów ani nie przeprowadzono trwałego usuwania z zasobów soft-delete.
 
 ### [v3.25.0] - 2026-11-09
 
 #### Rozszerzenie Microsoft Foundry 1.0 jest już ogólnie dostępne
 
-Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**, jak ogłoszono  [5 listopada 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurs uczy teraz opublikowanego workflow GA, a nie nadchodzącej wersji. Zacznij od AZD **1.37.0 lub nowszej** i `azd ext install microsoft.foundry`.
+Pakiet `microsoft.foundry` 1.0 jest **wydany i ogólnie dostępny**, zgodnie z komunikatem z [5 listopada 2026 r.](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Kurs opisuje teraz wydany przepływ pracy GA, a nie nadchodzące wydanie. Rozpocznij od AZD **1.37.0 lub nowszej** oraz `azd ext install microsoft.foundry`.
 
 #### Dostępne w tej aktualizacji kursu
-- Angielskie wskazówki używają pakietu GA jako domyślnej ścieżki instalacji i wyjaśniają jego siedem niezależnie wersjonowanych rozszerzeń rdzeniowych.
-- [Przewodnik po hostowanym agencie](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) obejmuje przykładowe API Python Agent Framework Responses upstream, aktualny uv, Python 3.13+, wybór nowego/istniejącego projektu, ponowne użycie modelu i przegląd `azure.yaml`.
-- Workflow lokalny do chmury obejmuje testowanie Agent Inspector, koszty wywołań modeli oparte na Azure, zdalne budowanie kodu, wdrożone wywołania, śledzenie w chmurze, podgląd wdrożenia, logi i diagnostykę.
-- Osobne wskazówki dotyczące oceny obejmują generowanie i przeglądanie zestawów danych/kryteriów, konfigurowanie nazwanego oceniania, rejestrowanie zasobów i analizę wyników. Starsze instrukcje oceny/optymalizacji pozostają historią migracji, a nie podstawą obecnej wersji.
-- Wskazówki dotyczące CI/CD Foundry obejmują instalację rozszerzenia runnera, uwierzytelnione wdrożenie, dostęp/zasoby oceny i wyraźną bramę jakości.
-- Wskazówki dotyczące sprzątania rozróżniają nowo utworzone i ponownie używane projekty Foundry. Warsztat linkuje do oddzielnego ćwiczenia GA bez zastępowania jego testów specyficznych dla próbek.
-- Nawigacja kursu, cele nauki, wymagania wstępne dotyczące konfiguracji, ściągawka, FAQ i przewodnik po nauce odzwierciedlają workflow GA. Wygenerowane tłumaczenia nie są ręcznie edytowane.
+- Anglojęzyczne materiały zalecają pakiet GA jako domyślną ścieżkę instalacji i wyjaśniają, że jego siedem podstawowych rozszerzeń ma niezależne wersjonowanie.
+- Przewodnik [po hostowanym agencie](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) obejmuje przykład upstreamu Python Agent Framework Responses API, aktualną wersję uv, Python 3.13 lub nowszy, nowy/i wybór istniejącego projektu, ponowne użycie modelu oraz przegląd `azure.yaml`.
+- Przepływ pracy od środowiska lokalnego do chmury obejmuje testowanie za pomocą Agent Inspector, koszty wywołań modeli obsługiwanych przez platformę Azure, zdalne kompilacje kodu, wywoływanie wdrożonej aplikacji, śledzenie w chmurze, podgląd wdrożenia, dzienniki i diagnostykę.
+- Osobne wskazówki dotyczące ewaluacji obejmują generowanie i przeglądanie zestawów danych/rubryk, konfigurowanie nazwanej ewaluacji, rejestrowanie zasobów i analizowanie wyników. Starsze instrukcje dotyczące optymalizacji ewaluacji/pozostają historią migracji, a nie podstawą bieżącego wydania.
+- CI Foundry/Wskazówki CD obejmują instalację rozszerzenia w executorze, uwierzytelnione wdrażanie, dostęp do zasobów ewaluacyjnych/oraz jawny próg jakości.
+- Wskazówki dotyczące czyszczenia zasobów rozróżniają nowo utworzone i ponownie używane projekty Foundry. Warsztat zawiera odnośnik do osobnego ćwiczenia GA, nie zastępując testów specyficznych dla przykładu.
+- Nawigacja kursu, cele nauki, wymagania wstępne, ściągawka, FAQ i przewodnik do nauki odzwierciedlają przepływ pracy GA. Wygenerowane tłumaczenia nie są ręcznie edytowane.
 
 #### Zakres przeglądu
-- Opiera się na ogłoszeniu GA, powiązanej dokumentacji Microsoft Learn oraz konfiguracji próbek upstream. Nie wykonano rzeczywistego provisionowania, wdrożenia, wywołania modelu ani oceny w Azure.
-- Pakiet GA nie oznacza GA dla każdej opcjonalnej funkcji, niezależnego rozszerzenia lub SDK ani nie certyfikuje przykładów do produkcji.
+- Na podstawie ogłoszenia GA, powiązanych wskazówek Microsoft Learn i konfiguracji przykładu upstreamu. Nie przeprowadzono rzeczywistego udostępniania zasobów na platformie Azure, wdrażania, wywoływania modeli ani ewaluacji.
+- GA pakietu nie oznacza, że wszystkie opcjonalne funkcje, niezależne rozszerzenia ani zestawy SDK są ogólnie dostępne, ani nie potwierdza gotowości przykładów do użycia produkcyjnego.
 
 ### [v3.24.0]- 2026-11-04
 
-#### Poprawione
-- Naprawiono angielską nawigację kursu, przesunięte ścieżki stron, brakujące kotwice i przestarzałe odniesienia zewnętrzne, w tym link do rozdziału 2 przewodnika AI produkcyjnego.
-- Przejrzano aktualne wskazówki względem opublikowanego AZD 1.37.2, agentów 1.0.0-beta.23 i ocen 1.0.0-beta.2. Udokumentowano oddzielny workflow `azd ai eval` i migrację konfiguracji optymalizacji.
-- Skorygowano nieobsługiwane flagi CLI, granice uwierzytelniania, wskazówki dotyczące jawnego środowiska/sekretów, aktualizacje infrastruktury, konfigurację modeli i przykłady destrukcyjnej naprawy.
-- Odświeżono warsztat względem aktualnej próbki AI Agents, łącznie z aktualnymi hookami, wejściami konfiguracji, testami oceny, punktami wejścia do red-teamingu oraz obserwowalnością.
-- Poprawiono twierdzenia dotyczące implementacji przykładowych i naprawiono powiązane problemy aplikacji/infrastruktury/konfiguracji. Materiały architektury detalicznej są wyraźnie rozróżnione od kompletnej działającej aplikacji.
-- Przywrócono matrycę językową CodeQL, wybrano obsługiwany Node.js 24 dla kontenera developerskiego oraz zmodyfikowano walidatory konfiguracji, by raportowały nieudane polecenia wersji.
+#### Naprawiono
+- Poprawiono angielską nawigację kursu, ścieżki do przeniesionych stron, brakujące kotwice i nieaktualne odnośniki zewnętrzne, w tym odnośnik z rozdziału 2 do przewodnika po produkcyjnej AI.
+- Zweryfikowano aktualne wskazówki względem opublikowanych wersji AZD 1.37.2, agents 1.0.0-beta.23 i evaluations 1.0.0-beta.2. Udokumentowano odrębny przepływ pracy `azd ai eval` oraz migrację konfiguracji optymalizacji.
+- Skorygowano nieobsługiwane flagi CLI, granice uwierzytelniania, wskazówki dotyczące sekretów w postaci jawnego tekstu w środowisku/oraz aktualizacje infrastruktury, konfigurację modeli i przykłady destrukcyjnego odzyskiwania.
+- Zaktualizowano warsztat zgodnie z bieżącym przykładem AI Agents, uwzględniając rzeczywiste hooki, dane wejściowe konfiguracji, testy ewaluacyjne, punkty wejścia do red teamingu i obserwowalność.
+- Skorygowano twierdzenia dotyczące implementacji przykładów i naprawiono powiązane problemy z/infrastrukturą/aplikacji. Materiały dotyczące architektury handlu detalicznego wyraźnie odróżniono od kompletnej, działającej aplikacji.
+- Przywrócono macierz języków CodeQL, wybrano obsługiwany Node.js 24 dla kontenera deweloperskiego i skonfigurowano walidatory instalacji tak, aby zgłaszały niepowodzenia poleceń sprawdzających wersje.
 
 #### Dodano
-- Tylko po angielsku offline sprawdzacz linków/kotwic, testy regresji i workflow dokumentacji, który też buduje warsztat w trybie ścisłym. Wygenerowane tłumaczenia i przetłumaczone obrazy są wyłączone.
+- narzędzie do sprawdzania odnośników działające offline i tylko w języku angielskim/, testy regresyjne oraz przepływ pracy dokumentacji, który buduje również warsztat w trybie ścisłym. Wygenerowane tłumaczenia i przetłumaczone obrazy są pomijane.
 
-#### Zakres walidacji
-- Sprawdzenia źródła, składni, konfiguracji, lokalnego zachowania i łączy sieciowych nie potwierdzają rzeczywistej zdolności wdrożeniowej Azure, limitów, RBAC, regionalnej dostępności modeli, rozliczeń, zgodności z bezpieczeństwem ani gotowości produkcyjnej.
-- Starsze wpisy poniżej są zapisami historycznymi, a nie aktualnymi instrukcjami poleceń czy wydań.
+#### Zakres weryfikacji
+- Kontrole źródeł, składni, konfiguracji, działania lokalnego i odnośników sieciowych nie potwierdzają możliwości wdrożenia na żywo na platformie Azure, limitów, RBAC, regionalnej dostępności modeli, rozliczeń, zgodności z wymogami bezpieczeństwa ani gotowości do użycia produkcyjnego.
+- Poniższe starsze wpisy są zapisami historycznymi, a nie aktualnymi instrukcjami dotyczącymi poleceń ani wydań.
 
 ### [v3.23.0] - 2026-07-13
 
-#### Odświeżenie AZD 1.27.1: Aktualizacja wersji wersji
-**Ta wersja ponownie waliduje kurs względem `azd` `1.27.1` (lipiec 2026, najnowsze stabilne wydanie) oraz aktualnego rozszerzenia AI agenta w wersji podglądowej `azure.ai.agents` `1.0.0-beta.5`, aktualizując każdą banerę „walidowano względem” po wydaniach 1.26.0, 1.27.0 oraz 1.27.1.**
+#### Odświeżenie AZD 1.27.1: aktualizacja zgodności wersji
+**W tej wersji ponownie zweryfikowano kurs względem `azd` `1.27.1` (najnowszego stabilnego wydania z lipca 2026 r.) oraz aktualnego rozszerzenia AI agent w wersji zapoznawczej `azure.ai.agents` `1.0.0-beta.5`, aktualizując wszystkie banery „zweryfikowano względem” po wydaniach 1.26.0, 1.27.0 i 1.27.1.**
 
-#### Zmiany
-- **✅ Zaktualizowano linię bazową walidacji** z `azd 1.25.6` (czerwiec 2026) do `azd 1.27.1` (lipiec 2026) w głównym README, wszystkich README rozdziałów, lekcji dev-container w Rozdziale 1 (łącznie z przykładami z przypiętymi wersjami), lekcji szablonów niestandardowych z Rozdziału 4, lekcji multi-agenta z Rozdziału 5 oraz dokumentacji warsztatu
-- **🤖 Zaktualizowano linię bazową rozdziału 2** z `azd 1.23.12` (marzec 2026) do `azd 1.27.1` w `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md` oraz `microsoft-foundry-integration.md`; zaktualizowano daty notatek walidacyjnych na 2026-07-13
-- **🧩 Podniesiono wersję rozszerzenia AI agenta** z `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` do aktualnej wersji `1.0.0-beta.5` w README Rozdziału 2 oraz `agents.md`
-- **🧪 Zaktualizowano przykład walidacji warsztatu** (wyjście `azd version`) do `1.27.1`
+#### Zmieniono
+- **✅ Zaktualizowano podstawę weryfikacji** z `azd 1.25.6` (czerwca 2026 r.) na `azd 1.27.1` (lipiec 2026 r.) w głównym pliku README, plikach README wszystkich rozdziałów, lekcji o kontenerze deweloperskim w rozdziale 1 (w tym przykładach z przypiętymi wersjami), lekcji o szablonach niestandardowych w rozdziale 4, lekcji o wielu agentach w rozdziale 5 oraz dokumentacji warsztatu
+- **🤖 Zaktualizowano podstawę weryfikacji dla rozdziału 2** z `azd 1.23.12` (marca 2026 r.) na `azd 1.27.1` we wszystkich odpowiednich materiałach `agents.md`, `ai-model-deployment.md`, `ai-workshop-lab.md`, a także `microsoft-foundry-integration.md`; daty not weryfikacyjnych zaktualizowano do 2026-07-13
+- **🧩 Zaktualizowano rozszerzenie AI agent** z `azure.ai.agents` `0.1.40-preview`/`0.1.18-preview` do aktualnego `1.0.0-beta.5` wydania w pliku README rozdziału 2 oraz `agents.md`
+- **🧪 przykład weryfikacji warsztatu** (`azd version` wynik) zaktualizowano do `1.27.1`
 
-#### Uwagi dotyczące związanych wydań azd (1.26.0 → 1.27.1)
-- **1.26.0 (2026-06-24):** Obsługa Go dla Azure Functions na Flex Consumption, `azd config sub-filter` filtry subskrypcji na poziomie najemcy, samodzielne paczki rozszerzeń (`azd x pack --bundle`) oraz `azd tool install azure-skills`
-- **1.27.0 (2026-06-30):** Modelowanie projektów/agentów Azure AI Foundry bezpośrednio w `azure.yaml` (inicjalizacja bez Bicep/Terraform), wsparcie dla wdrożeń kontenerów w App Service (`host: appservice` + `language: docker`), bezpośrednie `-s/--source` dla poleceń `azd extension`, oraz `azd tool uninstall`
-- **1.27.1 (2026-07-09):** Flaga `--no-dependencies` dla `azd extension install`, modele zdeprecjonowane domyślnie wyłączone z katalogu/podpowiedzi limitów, oraz kilka poprawek błędów
+#### Uwagi dotyczące istotnych wydań azd (1.26.0 → 1.27.1)
+- **1.26.0 (2026-06-24):** Obsługa Go dla Azure Functions w planie Flex Consumption, `azd config sub-filter` filtry subskrypcji dla poszczególnych dzierżaw, samodzielne pakiety rozszerzeń (`azd x pack --bundle`)oraz `azd tool install azure-skills`
+- **1.27.0 (2026-06-30):** Modelowanie projektów Azure AI Foundry/agentów bezpośrednio w `azure.yaml` (bez Bicep/inicjowanie bez Terraform), obsługa wdrażania kontenerów w App Service (`host: appservice` + `language: docker`), bezpośrednie `-s/--source` dla `azd extension` poleceń oraz `azd tool uninstall`
+- **1.27.1 (2026-07-09):** `--no-dependencies` flaga dla `azd extension install`, domyślne wykluczanie z katalogu przestarzałych modeli/z podpowiedziami dotyczącymi limitów oraz kilkoma poprawkami błędów
 
 #### Zaktualizowane pliki
 - `README.md`
@@ -98,46 +120,46 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 
 ### [v3.22.0] - 2026-06-16
 
-#### Uzupełnienie dla początkujących #2: Tworzenie szablonów, Dev Containers, Pulumi, Azure DevOps, Service Principals i więcej
-**Ta wersja zamyka pozostałe luki średniozaawansowanego poziomu wykryte przez analizę azd-coverage: jak tworzyć i publikować własny szablon, powtarzalne środowiska dev-container/Codespaces, dostawcę infrastruktury Pulumi, przebieg CI/CD w Azure DevOps, uwierzytelnianie przez service-principal, wskazówki dotyczące wyboru hosta (AKS/Spring Apps), wyjaśnienia `azd restore`/`azd package`, obsługę błędów hooków oraz praktyki dotyczące środowisk zespołowych/wspólnych.**
+#### Uzupełnienie braków dla początkujących #2: tworzenie szablonów, kontenery deweloperskie, Pulumi, Azure DevOps, jednostki usługi i nie tylko
+**Ta wersja uzupełnia pozostałe braki na poziomie średniozaawansowanym wskazane w analizie azd-coverage: tworzenie i publikowanie własnego szablonu, powtarzalne środowiska deweloperskie w kontenerach/i Codespaces, dostawca infrastruktury Pulumi, samouczek CI/CD dla Azure DevOps, uwierzytelnianie jednostki usługi, wskazówki dotyczące wyboru hosta (AKS/Spring Apps), `azd restore`/`azd package` wyjaśnienia, obsługa błędów w hookach oraz praktyki dotyczące środowisk zespołowych/i współdzielonych.**
 
 #### Dodano
-- **🧱 Nowa lekcja Rozdziału 4** `docs/chapter-04-infrastructure/custom-templates.md` — tworzenie własnego szablonu azd: wymagana struktura (`azure.yaml`, `infra/`, `src/`), pole `metadata.template`, parametryzacja infrastruktury przy pomocy `uniqueString()` tokena zasobu i znacznika `azd-env-name`, testy lokalne z `azd init --template <local-path>`, publikacja na GitHub oraz zgłaszanie do galerii Awesome AZD
-- **📦 Nowa lekcja Rozdziału 1** `docs/chapter-01-foundation/dev-containers.md` — powtarzalne środowiska azd z Dev Containers i GitHub Codespaces: minimalny `.devcontainer/devcontainer.json` wykorzystujący oficjalną funkcję `ghcr.io/azure/azure-dev/azd`, funkcje specyficzne dla języków, `docker-in-docker` dla hostów kontenerów oraz `azd auth login --use-device-code` dla zdalnego logowania
-- **🧩 Pulumi z azd** sekcja w `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, układ folderów Pulumi, mapowanie stosów na środowiska azd, wymagane outputy/znaczniki i identyczny przepływ pracy `azd up` / `azd down`
-- **🎯 Wskazówki dotyczące wyboru hosta** w `docs/chapter-04-infrastructure/provisioning.md` — przyjazne dla początkujących porównanie `appservice`, `staticwebapp`, `function`, `containerapp`, `aks` i `springapp`, oraz wskazówki kiedy wybrać AKS lub Azure Spring Apps
-- **🛠️ Przewodnik Azure DevOps CI/CD** w `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, połączenie serwisowe z federacją tożsamości obciążenia (OIDC), wygenerowany `azure-dev.yml` oraz konfiguracja grup zmiennych
-- **🔑 Service Principals (Wzorzec 4)** dodane do `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, nieinteraktywny `azd auth login` z tajnym kluczem klienta vs poświadczenia federowane/OIDC, kiedy używać oraz bezpieczne przechowywanie poświadczeń
-- **🪝 Obsługa błędów hooków** podsekcja w `docs/chapter-04-infrastructure/deployment-guide.md` — kody wyjścia i `set -e`, `continueOnError`, testowanie hooków w izolacji przy pomocy `azd hooks run`, powłoki specyficzne dla systemu operacyjnego oraz `--debug`
-- **👥 Zespołowe / wspólne środowiska** sekcja w `docs/chapter-03-configuration/configuration.md` — co znajduje się w `.azure/`, co ignorować w git, środowiska per-developer, `azd env list`/`select` oraz dostarczanie wartości środowiska w CI/CD
-- **🧰 `azd restore` i rozszerzone wyjaśnienia `azd package`** w `resources/cheat-sheet.md` — przywracanie zależności i budowa artefaktu do wdrożenia bez faktycznego wdrożenia
+- **🧱 Nowa lekcja w rozdziale 4** `docs/chapter-04-infrastructure/custom-templates.md` — tworzenie własnego szablonu azd: wymagana struktura (`azure.yaml`, `infra/`, `src/`), `metadata.template` pole `uniqueString()` token zasobu i `azd-env-name` tag `azd init --template <local-path>`, lokalne testowanie za pomocą oraz publikowanie w GitHub i przesyłanie do galerii Awesome AZD
+- **📦 Nowa lekcja w rozdziale 1** `docs/chapter-01-foundation/dev-containers.md` — powtarzalne środowiska azd z Dev Containers i GitHub Codespaces: minimalna konfiguracja `.devcontainer/devcontainer.json` z użyciem oficjalnej funkcji `ghcr.io/azure/azure-dev/azd` , funkcje specyficzne dla języków, `docker-in-docker` dla hostów kontenerów oraz `azd auth login --use-device-code` do zdalnego logowania
+- **🧩 Pulumi z azd** sekcja w `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: pulumi`, układ folderów Pulumi, stosy przypisane do środowisk azd, wymagane dane wyjściowe/tagowanie oraz identyczny przepływ pracy `azd up` / `azd down` przepływ pracy
+- **🎯 Wskazówki dotyczące wyboru hosta** w `docs/chapter-04-infrastructure/provisioning.md` — porównanie dla początkujących obejmujące `appservice`, `staticwebapp`, `function`, `containerapp`, `aks`oraz `springapp`, ze wskazówkami, kiedy wybrać AKS lub Azure Spring Apps
+- **🛠️ Samouczek CI/CD dla Azure DevOps** w `docs/chapter-08-production/production-ai-practices.md` — `azd pipeline config --provider azdo`, połączenie usługi z federacją tożsamości obciążenia (OIDC), wygenerowany `azure-dev.yml`oraz konfiguracja grup zmiennych
+- **🔑 Jednostki usługi (wzorzec 4)** dodano do `docs/chapter-03-configuration/authsecurity.md` — `az ad sp create-for-rbac`, nieinteraktywne `azd auth login` z użyciem wpisu tajnego klienta lub federacyjnych/poświadczeń OIDC, wskazówki dotyczące wyboru metody i bezpiecznego przechowywania poświadczeń
+- **🪝 Obsługa błędów w hookach** podsekcja w `docs/chapter-04-infrastructure/deployment-guide.md` — kody zakończenia i `set -e`, `continueOnError`, izolowane testowanie hooków za pomocą `azd hooks run`, powłoki specyficzne dla systemu operacyjnego oraz `--debug`
+- **👥 Zespoły / i środowiska współdzielone** sekcja w `docs/chapter-03-configuration/configuration.md` — co znajduje się w `.azure/`, co należy umieścić w pliku gitignore, środowiska poszczególnych programistów, `azd env list`/`select`oraz przekazywanie wartości środowiskowych w CI/CD
+- **🧰 `azd restore` i rozszerzono `azd package`** objaśnienia w `resources/cheat-sheet.md` — przywracając zależności i tworząc artefakt gotowy do wdrożenia bez jego wdrażania
 
 #### Zmieniono
-- **🧭 Tabela lekcji Rozdziału 4** zaktualizowana o nową lekcję "Tworzenie własnego szablonu" (Lekcja 3)
-- **🧭 Tabela lekcji Rozdziału 1** zaktualizowana o nową lekcję "Dev Containers & Codespaces" (Lekcja 5); stopki nawigacyjne połączone pomiędzy `bring-your-own-app.md` i `dev-containers.md`
+- **🧭 tabelę lekcji w rozdziale 4** zaktualizowano, dodając nową lekcję „Tworzenie własnego szablonu” (Lekcja 3)
+- **🧭 tabelę lekcji w rozdziale 1** zaktualizowano, dodając nową lekcję „Dev Containers i Codespaces” (Lekcja 5); stopki nawigacyjne połączono między `bring-your-own-app.md` i `dev-containers.md`
 
 ### [v3.21.0] - 2026-06-16
 
-#### Uzupełnienie dla początkujących: Lekcja praktyczna multi-agent, „Przynieś własną aplikację”, Terraform i przewodnik CI/CD
-**Ta wersja zamyka największe luki w przewodniku dla zupełnych początkujących, dodając dwie nowe lekcje praktyczne (wdrożalne multi-agent i dodanie azd do istniejącej aplikacji), wprowadzenie do hooków przyjazne początkującym, sekcję Terraform z azd, krok po kroku przewodnik po pipeline GitHub Actions, wyjaśnienie nowych rozszerzeń w wersji zapoznawczej oraz eksplicytną listę kontrolną weryfikacji wdrożenia.**
+#### Uzupełnienie braków dla początkujących: praktyczna lekcja o wielu agentach, „Użyj własnej aplikacji”, Terraform i CI/CD — przewodnik krok po kroku
+**Ta wersja uzupełnia największe braki w kompletnym przewodniku dla początkujących, dodając dwie nowe praktyczne lekcje (praktyczny przewodnik po wdrażaniu wielu agentów oraz dodanie azd do istniejącej aplikacji), przystępne wprowadzenie do hooków, sekcję o Terraformie z azd, szczegółowy przewodnik po potoku GitHub Actions, wyjaśnienie nowych rozszerzeń w wersji zapoznawczej oraz jawną listę kontrolną weryfikacji wdrożenia.**
 
 #### Dodano
-- **🤝 Nowa lekcja Rozdziału 5** `docs/chapter-05-multi-agent/multi-agent-basics.md` — w pełni praktyczny, wdrożalny przewodnik z dwoma agentami (orchestrator + specjaliści) wykorzystujący prawdziwy szablon (`contoso-creative-writer`), obejmujący kiedy używać multi-agent, przepływ pracy `azd up`, zrozumienie wdrożonych zasobów, śledzenie między agentami, personalizację i czyszczenie
-- **📦 Nowa lekcja Rozdziału 1** `docs/chapter-01-foundation/bring-your-own-app.md` — jak dodać azd do istniejącego projektu za pomocą `azd init` ("użyj kodu w bieżącym katalogu"), zrozumienie `azure.yaml` i `infra/`, `azd infra generate`, wykrywanie hosta i wdrażanie z `azd up`
-- **🌐 Terraform z azd** sekcja dodana do `docs/chapter-04-infrastructure/provisioning.md` — konfiguracja `infra.provider: terraform`, układ folderów `.tf`, wymagane outputy `AZURE_*` i znacznik `azd-env-name` oraz identyczny przepływ pracy `azd up` / `azd down` (zamyka lukę, w której wsparcie Terraform było deklarowane, ale pokazywano tylko Bicep)
-- **⚙️ Szczegółowy przewodnik krok po kroku po GitHub Actions** w `docs/chapter-08-production/production-ai-practices.md` — od repozytorium GitHub do automatycznych wdrożeń: `azd pipeline config`, federacyjne poświadczenia OIDC (bez przechowywanych sekretów), wygenerowany `azure-dev.yml` oraz wskazówki dotyczące sekretów kontra zmienne
-- **🪝 Wprowadzenie dla początkujących "Nowy w hookach?"** w `docs/chapter-04-infrastructure/deployment-guide.md` — czym jest hook, tabela etapów hooka, minimalny pierwszy hook oraz ręczne uruchamianie hooków za pomocą `azd hooks run`
-- **✅ Lista kontrolna "Zweryfikuj swoje wdrożenie"** dodana do Kroku 5 w `docs/chapter-01-foundation/first-project.md` — test podstawowy, sprawdzenie punktu końcowego zdrowia oraz wyraźne kryteria sukcesu
-- **🧩 Objaśnienie nowych rozszerzeń podglądu** `azure.ai.skills` oraz `azure.ai.connections` (czym są i kiedy z nich korzystać) w `docs/chapter-08-production/production-ai-practices.md`
+- **🤝 Nowa lekcja w rozdziale 5** `docs/chapter-05-multi-agent/multi-agent-basics.md` — w pełni praktyczny przewodnik po wdrażaniu dwóch agentów (koordynatora i agentów specjalistycznych) z użyciem rzeczywistego szablonu (`contoso-creative-writer`), omawiający, kiedy stosować wielu agentów, `azd up` przepływ pracy, zrozumienie wdrożonych zasobów, śledzenie między agentami, dostosowywanie i czyszczenie
+- **📦 Nowa lekcja w rozdziale 1** `docs/chapter-01-foundation/bring-your-own-app.md` — jak dodać azd do istniejącego projektu, używając opcji `azd init` („użyj kodu z bieżącego katalogu”), zrozumienie `azure.yaml` i `infra/`, `azd infra generate`, wykrywanie hosta oraz wdrażanie za pomocą `azd up`
+- **🌐 Terraform z azd** dodana sekcja dotycząca `docs/chapter-04-infrastructure/provisioning.md` — `infra.provider: terraform` konfiguracji, `.tf` układu folderów, wymaganych `AZURE_*` danych wyjściowych i `azd-env-name` tagowania oraz identycznego `azd up` / `azd down` przepływu pracy (uzupełnia lukę: wcześniej deklarowano obsługę Terraforma, ale pokazywano tylko Bicep)
+- **⚙️ Szczegółowy przewodnik po GitHub Actions** w `docs/chapter-08-production/production-ai-practices.md` — od repozytorium GitHub po automatyczne wdrożenia: `azd pipeline config`, federacyjne poświadczenia OIDC (brak zapisanych sekretów), wygenerowane `azure-dev.yml`oraz wskazówki dotyczące sekretów i zmiennych
+- **🪝 Wprowadzenie dla początkujących „Nie znasz hooków?”** w `docs/chapter-04-infrastructure/deployment-guide.md` — czym jest hook, tabela etapów hooków, pierwszy minimalny hook oraz ręczne uruchamianie hooków za pomocą `azd hooks run`
+- **✅ "lista kontrolna „Weryfikacja wdrożenia”** dodana do kroku 5 w `docs/chapter-01-foundation/first-project.md` — test dymny, sprawdzenie punktu końcowego kondycji i jawne kryteria powodzenia
+- **🧩 Wyjaśnienie nowych rozszerzeń w wersji zapoznawczej** `azure.ai.skills` i `azure.ai.connections` (czym są i kiedy warto z nich skorzystać) w `docs/chapter-08-production/production-ai-practices.md`
 
 #### Zmieniono
-- **🧭 Poprawiona tabela lekcji rozdziału 5**: `multi-agent-basics.md` to teraz Lekcja 1 (jedyna w pełni praktyczna lekcja), ze szczerym oznaczeniem, że Lekcja 2 znajduje się w Rozdziale 6, a scenariusz Retail to blueprint architektury, nie szablon jednego polecenia
-- **🧭 Tabela lekcji rozdziału 1** teraz zawiera nową lekcję "Przynieś swoją własną aplikację" (Lekcja 4)
-- **🔗 Aktualizacja stopki nawigacji**: `first-project.md` teraz linkuje do przodu do `bring-your-own-app.md`
+- **🧭 tabelę lekcji w rozdziale 5** poprawiono: `multi-agent-basics.md` jest teraz lekcją 1 (jedyną w pełni praktyczną lekcją), uczciwie zaznaczając, że lekcja 2 znajduje się w rozdziale 6, a scenariusz Retail to plan architektury, a nie szablon wdrażany jednym poleceniem
+- **🧭 tabelę lekcji w rozdziale 1** teraz uwzględnia nową lekcję „Użyj własnej aplikacji” (Lekcja 4)
+- **🔗 Stopki nawigacyjne** zaktualizowano: `first-project.md` teraz prowadzą dalej do `bring-your-own-app.md`
 
 #### Naprawiono
-- **🧱 Zamknięto lukę "twierdzoną, ale brakującą" Terraform** — kurs wcześniej odnosił się do wsparcia Terraform bez jego pokazania
-- **🔀 Poprawiono wprowadzające w błąd krzyżowe odnośniki w rozdziale 5**, które sugerowały istnienie pełnej implementacji wielu agentów, podczas gdy istniał tylko blueprint architektury
+- **🧱 Uzupełniono lukę dotyczącą deklarowanej, ale brakującej obsługi Terraforma** — wcześniej w kursie wspominano o obsłudze Terraforma, ale jej nie pokazywano
+- **🔀 Poprawiono mylące odsyłacze w rozdziale 5** które sugerowały istnienie pełnej implementacji wielu agentów, choć dostępny był jedynie plan architektury
 
 #### Zaktualizowane pliki
 - `changelog.md`
@@ -154,28 +176,28 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 
 ### [v3.20.0] - 2026-06-16
 
-#### Odświeżenie AZD 1.25.6, pełne polecenia cyklu życia agenta i rebranding Aspire
-**Ta wersja ponownie weryfikuje kurs względem `azd` `1.25.6` (czerwiec 2026) oraz rozszerzenia `azure.ai.agents` `0.1.40-preview`, rozszerza wskazówki AI od "szkieletu agenta" do pełnego cyklu życia agenta (test → ocena → optymalizacja → inspekcja → usunięcie), prezentuje nowe rozszerzenia podglądu `azure.ai.skills` i `azure.ai.connections` oraz informuje o rebrandingu produktu z ".NET Aspire" na "Aspire".**
+#### Odświeżenie AZD 1.25.6, pełny zestaw poleceń cyklu życia agenta i zmiana nazwy Aspire
+**Ta wersja ponownie weryfikuje kurs pod kątem `azd` `1.25.6` (czerwca 2026 r.) oraz `azure.ai.agents` `0.1.40-preview` rozszerza wskazówki dotyczące AI od „utwórz szkielet agenta” po pełny cykl życia agenta (testowanie → ocena → optymalizacja → inspekcja → usunięcie), uwzględnia nowe rozszerzenia `azure.ai.skills` i `azure.ai.connections` w wersji zapoznawczej oraz odnotowuje zmianę nazwy produktu z „.NET Aspire” na „Aspire”.**
 
 #### Dodano
-- **🔁 Pełne pokrycie cyklu życia agenta** dla początkujących i inżynierów AI w całej dokumentacji:
-  - `docs/chapter-01-foundation/azd-basics.md` — Tabela cyklu życia (szkielet → test → pomiar → poprawa → inspekcja → sprzątanie) dodana do sekcji Rozszerzenia i Polecenia AI
-  - `docs/chapter-08-production/production-ai-practices.md` — Nowa sekcja "Zarządzanie cyklem życia agenta" obejmująca `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download` oraz `delete --force`
-  - `resources/cheat-sheet.md` — Rozszerzone polecenia agentów AI o `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download` oraz `delete --force`
-- **🧩 Nowe rozszerzenia podglądu** udokumentowane: `azure.ai.skills` (wielokrotnego użytku umiejętności agentów) oraz `azure.ai.connections` (połączenia Foundry) dodane do tabeli rozszerzeń i ściągawki
-- **⏱️ Wskazówki dotyczące czasu odpowiedzi** — przykłady `azd ai agent invoke` teraz pokazują całkowite opóźnienie i czas do pierwszego bajtu
-- **📌 Baner wersji** w głównym README wskazujący uczących się na `azd version` i `azd upgrade`
+- **🔁 Pełny zakres zagadnień dotyczących cyklu życia agenta** dla początkujących i inżynierów AI w całej dokumentacji:
+  - `docs/chapter-01-foundation/azd-basics.md` — tabela cyklu życia (utworzenie szkieletu → testowanie → pomiar → ulepszanie → inspekcja → czyszczenie) dodana do sekcji Rozszerzenia i polecenia AI
+  - `docs/chapter-08-production/production-ai-practices.md` — nowa sekcja „Zarządzanie cyklem życia agenta”, omawiająca `azd ai agent invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`, oraz `delete --force`
+  - `resources/cheat-sheet.md` — rozszerzony zestaw poleceń AI Agent o `invoke`, `endpoint show`, `eval generate`, `optimize`, `code download`i `delete --force`
+- **🧩 Nowe rozszerzenia w wersji zapoznawczej** opisane: `azure.ai.skills` (wielokrotnego użytku umiejętności agentów) i `azure.ai.connections` (połączenia Foundry) dodane do tabeli rozszerzeń i ściągawki
+- **⏱️ Wskazówki dotyczące czasu odpowiedzi** — `azd ai agent invoke` przykłady informują teraz, że wyświetlane są całkowite opóźnienie i czas do pierwszego bajtu
+- **📌 Baner wersji** w głównym pliku README, wskazujący uczącym się `azd version` i `azd upgrade`
 
 #### Zmieniono
-- **✅ Zaktualizowano bazę walidacyjną** z `azd 1.23.12` (marzec 2026) do `azd 1.25.6` (czerwiec 2026) we wszystkich README rozdziałów i dokumentacji warsztatowej
-- **🤖 Zaktualizowano uwagę dot. rozszerzenia w rozdziale 2** z `azure.ai.agents` `0.1.18-preview` do `0.1.40-preview`
-- **🧪 Zaktualizowano przykład walidacji warsztatowej** (wyjście `azd version`) do `1.25.6`
-- **🧭 Odświeżono README "Co nowego w dzisiejszym azd"** aby podkreślić pełny cykl życia agenta, nowe rozszerzenia AI oraz ostatnie poprawki jakości użytkowania (`azd init` idempotencja, `azd auth login` czyszczenie przeterminowanych tokenów, `azd tool` zachęta pierwszego uruchomienia)
-- **📖 Rozdział 2 agents.md (Opcja 4)** teraz wskazuje uczących na polecenia cyklu życia post-deploy, zamiast zatrzymywać się na `azd up`
+- **✅ Zaktualizowano punkt odniesienia dla weryfikacji** z `azd 1.23.12` (marca 2026 r.) na `azd 1.25.6` (czerwiec 2026 r.) we wszystkich plikach README rozdziałów i dokumentach warsztatowych
+- **🤖 Informację o rozszerzeniu w rozdziale 2** zaktualizowano z `azure.ai.agents` `0.1.18-preview` na `0.1.40-preview`
+- **🧪 Przykład weryfikacji warsztatu** (`azd version` danych wyjściowych) zaktualizowano, aby `1.25.6`
+- **🧭 README „Co nowego w azd dzisiaj”"** odświeżono, aby podkreślić kompleksowy cykl życia agenta, nowe rozszerzenia AI oraz najnowsze usprawnienia (`azd init` idempotencję, `azd auth login` czyszczenie nieaktualnych tokenów `azd tool` i monit wyświetlany przy pierwszym uruchomieniu)
+- **📖 Plik agents.md w rozdziale 2 (Opcja 4)** kieruje teraz uczących się do poleceń cyklu życia po wdrożeniu, zamiast kończyć się na `azd up`
 
 #### Naprawiono
-- **🏷️ Nazewnictwo produktu** — dodano notę o rebrandingu Aspire (".NET Aspire" to teraz po prostu "Aspire"); wsparcie azd dla Aspire pozostaje bez zmian
-- **🔎 Walidacja wydania na żywo** potwierdzona względem kanału wydań Azure Developer CLI: stabilne CLI `1.25.6` (2026-06-12) oraz `azure.ai.agents` `0.1.40-preview` (2026-06-15)
+- **🏷️ Nazewnictwo produktów** — dodano informację o zmianie nazwy Aspire („.NET Aspire” to teraz po prostu „Aspire”); obsługa Aspire w azd pozostaje bez zmian
+- **🔎 Weryfikacja bieżących wydań** potwierdzona na podstawie kanału wydań Azure Developer CLI: stabilny interfejs CLI `1.25.6` (2026-06-12) i `azure.ai.agents` `0.1.40-preview` (2026-06-15)
 
 #### Zaktualizowane pliki
 - `README.md`
@@ -199,23 +221,23 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 
 ### [v3.19.1] - 2026-03-27
 
-#### Wyjaśnienie onboardingu dla początkujących, walidacja środowiska i ostateczne porządki w poleceniach AZD
-**Ta wersja kontynuuje przegląd walidacyjny AZD 1.23, skupiając się na dokumentacji dla początkujących: wyjaśnia wskazówki dotyczące autoryzacji preferującej AZD, dodaje lokalne skrypty walidacji środowiska, weryfikuje kluczowe polecenia względem działającego AZD CLI oraz usuwa ostatnie przestarzałe anglojęzyczne odniesienia do poleceń poza changelogiem.**
+#### Doprecyzowanie wprowadzenia dla początkujących, weryfikacja konfiguracji i końcowe porządki w poleceniach AZD
+**Ta wersja jest kontynuacją przeglądu weryfikacyjnego AZD 1.23 i aktualizuje dokumentację z myślą o początkujących: doprecyzowuje zalecenia dotyczące uwierzytelniania w pierwszej kolejności za pomocą AZD, dodaje skrypty lokalnej weryfikacji konfiguracji, sprawdza kluczowe polecenia w bieżącym AZD CLI i usuwa ostatnie nieaktualne odwołania do poleceń z angielskiego źródła poza dziennikiem zmian.**
 
 #### Dodano
-- **🧪 Skrypty walidacji środowiska dla początkujących** przy użyciu `validate-setup.ps1` i `validate-setup.sh`, aby uczący się mogli potwierdzić wymagane narzędzia przed rozpoczęciem Rozdziału 1
-- **✅ Wstępne kroki walidacji środowiska** w głównym README i README Rozdziału 1, aby brakujące wymagania były wykrywane przed `azd up`
+- **🧪 Skrypty weryfikacji konfiguracji dla początkujących** z `validate-setup.ps1` i `validate-setup.sh` dzięki czemu uczący się mogą sprawdzić wymagane narzędzia przed rozpoczęciem rozdziału 1
+- **✅ Wstępne kroki weryfikacji konfiguracji** w głównym pliku README i pliku README rozdziału 1, aby wykrywać brakujące wymagania wstępne przed `azd up`
 
 #### Zmieniono
-- **🔐 Wskazówki dotyczące autoryzacji dla początkujących** teraz konsekwentnie traktują `azd auth login` jako główną ścieżkę dla workflow AZD, z `az login` jako opcjonalnym, chyba że bezpośrednio używane są polecenia Azure CLI
-- **📚 Przepływ onboardingu w Rozdziale 1** teraz wskazuje uczącym się na walidację lokalnego środowiska przed instalacją, autoryzacją i pierwszymi krokami wdrożenia
-- **🛠️ Komunikaty walidatora** teraz wyraźnie oddzielają wymagania blokujące od opcjonalnych ostrzeżeń Azure CLI dla ścieżki AZD-only dla początkujących
-- **📖 Dokumentacja konfiguracyjna, rozwiązywania problemów i przykłady** teraz rozróżnia wymaganą autoryzację AZD i opcjonalne logowanie do Azure CLI tam, gdzie wcześniej oba były prezentowane bez kontekstu
+- **🔐 Wskazówki dotyczące uwierzytelniania dla początkujących** teraz konsekwentnie przedstawiają `azd auth login` jako podstawową ścieżkę pracy z AZD, a `az login` wskazują jako opcjonalne, chyba że polecenia Azure CLI są używane bezpośrednio
+- **📚 Przebieg wprowadzenia w rozdziale 1** kieruje teraz uczących się do sprawdzenia konfiguracji lokalnej przed instalacją, uwierzytelnianiem i pierwszym wdrożeniem
+- **🛠️ Komunikaty walidatora** teraz wyraźnie rozróżniają wymagania blokujące od opcjonalnych ostrzeżeń Azure CLI w ścieżce dla początkujących korzystających wyłącznie z AZD
+- **📖 Dokumentacja konfiguracji, rozwiązywania problemów i przykłady** teraz rozróżniają wymagane uwierzytelnianie AZD od opcjonalnego logowania do Azure CLI, gdy wcześniej przedstawiano je bez kontekstu
 
 #### Naprawiono
-- **📋 Pozostałe anglojęzyczne odniesienia do poleceń** zaktualizowane do obecnych form AZD, w tym `azd config show` w ściągawce i `azd monitor --overview` tam, gdzie wskazywano na ogólne przewodniki w Azure Portal
-- **🧭 Twierdzenia początkujących w rozdziale 1** złagodzone tak, aby unikać gwarantowanego bezbłędnego lub rollbackowego zachowania dla wszystkich szablonów i zasobów Azure
-- **🔎 Walidacja CLI na żywo** potwierdziła aktualne wsparcie dla `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs` oraz `azd down --force --purge`
+- **📋 Pozostałe odwołania do poleceń z angielskiego źródła** zaktualizowano do bieżących form AZD, w tym `azd config show` w ściądze i `azd monitor --overview` tam, gdzie chodziło o ogólne informacje w witrynie Azure Portal
+- **🧭 Stwierdzenia dla początkujących w rozdziale 1** złagodzono, aby nie obiecywać bezbłędnego działania ani wycofania zmian we wszystkich szablonach i zasobach platformy Azure
+- **🔎 Weryfikacja bieżącego CLI** potwierdziła aktualną obsługę `azd env get-values`, `azd template list`, `azd extension list --installed`, `azd copilot consent list`, `azd mcp start`, `azd provision --preview`, `azd monitor --logs`i `azd down --force --purge`
 
 #### Zaktualizowane pliki
 - `README.md`
@@ -236,38 +258,38 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 
 ### [v3.19.0] - 2026-03-26
 
-#### Walidacja AZD 1.23.12, rozszerzenie środowiska warsztatowego i odświeżenie modelu AI
-**Ta wersja wykonuje przegląd walidacyjny dokumentacji względem `azd` `1.23.12`, aktualizuje przestarzałe przykłady poleceń AZD, odświeża wskazówki dotyczące modeli AI do aktualnych wartości domyślnych oraz rozszerza instrukcje warsztatowe poza GitHub Codespaces, aby obejmowały także kontenery deweloperskie i lokalne kopie.**
+#### Weryfikacja AZD 1.23.12, rozszerzenie środowiska warsztatowego i aktualizacja modeli AI
+**Ta wersja obejmuje przegląd dokumentacji w odniesieniu do `azd` `1.23.12`, aktualizuje nieaktualne przykłady poleceń AZD, odświeża wskazówki dotyczące modeli AI, dostosowując je do bieżących wartości domyślnych, oraz rozszerza instrukcje warsztatowe poza GitHub Codespaces, tak aby obsługiwały również kontenery deweloperskie i lokalne klony.**
 
 #### Dodano
-- **✅ Notatki walidacyjne w głównych rozdziałach i dokumentach warsztatowych** w celu wyraźnego wskazania testowanej bazy AZD dla uczących się korzystających z nowszych lub starszych buildów CLI
-- **⏱️ Wskazówki dotyczące limitu czasu wdrożenia** długotrwałych wdrożeń aplikacji AI z użyciem `azd deploy --timeout 1800`
-- **🔎 Kroki inspekcji rozszerzeń** z `azd extension show azure.ai.agents` w dokumentacji workflow AI
-- **🌐 Szersze wskazówki środowiskowe warsztatu** obejmujące GitHub Codespaces, kontenery deweloperskie i lokalne kopie z MkDocs
+- **✅ Informacje o weryfikacji w głównych rozdziałach i dokumentach warsztatowych** aby jasno wskazać uczącym się, z jaką wersją AZD przeprowadzono testy, gdy korzystają z nowszych lub starszych kompilacji CLI
+- **⏱️ Wskazówki dotyczące limitu czasu wdrażania** dla długo wdrażanych aplikacji AI korzystających z `azd deploy --timeout 1800`
+- **🔎 Kroki inspekcji rozszerzeń** z `azd extension show azure.ai.agents` w dokumentacji przepływów pracy AI
+- **🌐 Szersze wskazówki dotyczące środowiska warsztatowego** obejmujące GitHub Codespaces, kontenery deweloperskie i lokalne klony z MkDocs
 
 #### Zmieniono
-- **📚 README wprowadzające do rozdziałów** teraz konsekwentnie podkreślają walidację względem `azd 1.23.12` w sekcjach fundamentów, konfiguracji, infrastruktury, multi-agentów, przed wdrożeniem, rozwiązywania problemów i produkcji
-- **🛠️ Odniesienia do poleceń AZD** zaktualizowane do aktualnych form w dokumentacji:
+- **📚 Pliki README wprowadzające do rozdziałów** teraz konsekwentnie informują o weryfikacji względem `azd 1.23.12` w sekcjach dotyczących podstaw, konfiguracji, infrastruktury, wielu agentów, przygotowania do wdrożenia, rozwiązywania problemów i środowiska produkcyjnego
+- **🛠️ Odwołania do poleceń AZD** zaktualizowano w całej dokumentacji do bieżących form:
   - `azd config list` → `azd config show`
   - `azd env show` → `azd env list` lub `azd env get-value(s)` w zależności od kontekstu
   - `azd auth whoami` → `azd auth status`
-  - `azd monitor` → `azd monitor --overview` tam, gdzie przewidziano przegląd Application Insights
-- **🧪 Upraszczanie przykładów provision preview** do aktualnie wspieranych form jak `azd provision --preview` i `azd provision --preview -e production`
-- **🧭 Aktualizacja przepływu warsztatowego** tak, aby uczący mogli ukończyć laby w Codespaces, kontenerze deweloperskim lub lokalnej kopii, zamiast zakładać wyłącznie wykonanie w Codespaces
-- **🔐 Wskazówki dotyczące autoryzacji** preferują teraz `azd auth login` dla workflow AZD, z `az login` jako opcjonalnym gdy bezpośrednio używane są polecenia Azure CLI
+  - `azd monitor` → `azd monitor --overview` tam, gdzie chodziło o ogólne informacje o Application Insights
+- **🧪 Przykłady przygotowywania wdrożeń w wersji zapoznawczej** uproszczono, dostosowując je do obecnie obsługiwanych zastosowań, takich jak `azd provision --preview` i `azd provision --preview -e production`
+- **🧭 Przebieg warsztatu** zaktualizowano, aby uczący się mogli wykonać ćwiczenia w Codespaces, kontenerze deweloperskim lub lokalnym klonie, zamiast zakładać korzystanie wyłącznie z Codespaces
+- **🔐 Wskazówki dotyczące uwierzytelniania** teraz zalecają `azd auth login` do pracy z AZD, a `az login` przedstawiają jako opcjonalne, gdy polecenia Azure CLI są używane bezpośrednio
 
 #### Naprawiono
-- **🪟 Normalizacja poleceń instalacyjnych Windows** do aktualnej wielkości liter pakietu `winget` w przewodniku instalacyjnym
-- **🐧 Korekta wskazówek instalacji na Linuxie** aby uniknąć nieobsługiwanych instrukcji menadżera pakietów specyficznych dla dystrybucji `azd`, zamiast tego kierując do zasobów wydań tam, gdzie to stosowne
-- **📦 Odświeżenie przykładów modeli AI** z dawnych domyślnych jak `gpt-35-turbo` i `text-embedding-ada-002` do aktualnych np. `gpt-4.1-mini`, `gpt-4.1` oraz `text-embedding-3-large`
-- **📋 Poprawa snippetów wdrożenia i diagnostyki** tak, aby wykorzystywały aktualne polecenia środowiskowe i statusowe w logach, skryptach i instrukcjach rozwiązywania problemów
-- **⚙️ Aktualizacja wskazówek GitHub Actions** z `Azure/setup-azd@v1.0.0` do `Azure/setup-azd@v2`
-- **🤖 Aktualizacja wskazówek zgody MCP/Copilot** z `azd mcp consent` do `azd copilot consent list`
+- **🪟 Polecenia instalacji w systemie Windows** ujednolicono z bieżącą `winget` wielkością liter w nazwie pakietu w przewodniku instalacji
+- **🐧 Wskazówki dotyczące instalacji w systemie Linux** poprawiono, aby uniknąć nieobsługiwanych, specyficznych dla dystrybucji instrukcji użycia `azd` menedżera pakietów; zamiast tego, w stosownych przypadkach, odsyłają do plików wydania
+- **📦 Przykłady modeli AI** zaktualizowano ze starszych wartości domyślnych, takich jak `gpt-35-turbo` i `text-embedding-ada-002` do aktualnych przykładów, takich jak `gpt-4.1-mini`, `gpt-4.1`, oraz `text-embedding-3-large`
+- **📋 Fragmenty dotyczące wdrażania i diagnostyki** poprawiono, aby w logach, skryptach i instrukcjach rozwiązywania problemów używały aktualnych poleceń środowiska i stanu
+- **⚙️ Wskazówki dotyczące GitHub Actions** zaktualizowano z `Azure/setup-azd@v1.0.0` do `Azure/setup-azd@v2`
+- **🤖 MCP/wskazówki dotyczące zgody Copilot** zaktualizowano z `azd mcp consent` do `azd copilot consent list`
 
 #### Ulepszono
-- **🧠 Wskazówki rozdziału AI** lepiej tłumaczące zachowanie `azd ai` zależne od podglądu, logowanie konkretnego dzierżawcy, obecne wykorzystanie rozszerzeń oraz zaktualizowane rekomendacje wdrożeń modeli
-- **🧪 Instrukcje warsztatowe** korzystające teraz z bardziej realistycznych przykładów wersji i jaśniejszego języka konfiguracji środowiska w ćwiczeniach praktycznych
-- **📈 Dokumentacja produkcji i rozwiązywania problemów** lepiej dopasowana do aktualnego monitoringu, modelu zapasowego i przykładów poziomów kosztów
+- **🧠 wskazówki w rozdziale poświęconym AI** teraz lepiej wyjaśniają zachowanie `azd ai` zależne od wersji zapoznawczej, logowanie specyficzne dla dzierżawy, aktualne użycie rozszerzeń oraz zaktualizowane zalecenia dotyczące wdrażania modeli
+- **🧪 Instrukcje warsztatowe** teraz zawierają bardziej realistyczne przykłady wersji i jaśniejsze wskazówki dotyczące konfiguracji środowiska na potrzeby laboratoriów praktycznych
+- **📈 Dokumentacja produkcyjna i rozwiązywanie problemów** jest teraz lepiej dostosowana do aktualnych przykładów monitorowania, zapasowych modeli i poziomów kosztów
 
 #### Zaktualizowane pliki
 - `docs/chapter-01-foundation/README.md`
@@ -303,43 +325,43 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 ### [v3.18.0] - 2026-03-16
 
 #### Polecenia AZD AI CLI, walidacja treści i rozszerzenie szablonów
-**Ta wersja dodaje pokrycie poleceń `azd ai`, `azd extension` i `azd mcp` we wszystkich rozdziałach związanych ze sztuczną inteligencją, naprawia uszkodzone linki i przestarzały kod w agents.md, aktualizuje ściągawkę i całkowicie przebudowuje sekcję szablonów przykładowych z zweryfikowanymi opisami oraz nowymi szablonami Azure AI AZD.**
+**Ta wersja dodaje `azd ai`, `azd extension`, a także `azd mcp` obsługę poleceń w rozdziałach dotyczących AI, naprawia niedziałające linki i przestarzały kod w agents.md, aktualizuje ściągawkę oraz gruntownie przebudowuje sekcję Example Templates, dodając zweryfikowane opisy i nowe szablony Azure AI AZD.**
 
 #### Dodano
-- **🤖 Pokrycie AZD AI CLI** w 7 plikach (wcześniej tylko w Rozdziale 8):
-  - `docs/chapter-01-foundation/azd-basics.md` — Nowa sekcja "Rozszerzenia i polecenia AI" wprowadzająca `azd extension`, `azd ai agent init` i `azd mcp`
-  - `docs/chapter-02-ai-development/agents.md` — Opcja 4: `azd ai agent init` z tabelą porównawczą (szablon vs podejście manifestu)
-  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Podsekcje "Rozszerzenia AZD dla Foundry" oraz "Wdrażanie Agent-First"
-  - `docs/chapter-05-multi-agent/README.md` — Szybki start pokazuje teraz oba sposoby wdrożenia: oparte na szablonie i na manifeście
-  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Sekcja wdrażania zawiera teraz opcję `azd ai agent init`
-  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Podsekcja "Polecenia rozszerzenia AZD AI do diagnostyki"
-  - `resources/cheat-sheet.md` — Nowa sekcja "Polecenia AI i rozszerzeń" z `azd extension`, `azd ai agent init`, `azd mcp` i `azd infra generate`
+- **🤖 obsługę poleceń AZD AI CLI** w 7 plikach (wcześniej tylko w rozdziale 8):
+  - `docs/chapter-01-foundation/azd-basics.md` — Nowa sekcja „Rozszerzenia i polecenia AI”, wprowadzająca `azd extension`, `azd ai agent init`, a także `azd mcp`
+  - `docs/chapter-02-ai-development/agents.md` — Opcja 4: `azd ai agent init` z tabelą porównawczą (podejścia opartego na szablonie i manifeście)
+  - `docs/chapter-02-ai-development/microsoft-foundry-integration.md` — Podsekcje „Rozszerzenia AZD dla Foundry” i „Wdrażanie z agentem na pierwszym miejscu”
+  - `docs/chapter-05-multi-agent/README.md` — Szybki start pokazuje teraz ścieżki wdrażania oparte na szablonie i manifeście
+  - `docs/chapter-06-pre-deployment/coordination-patterns.md` — Sekcja wdrażania zawiera teraz opcję `azd ai agent init` —
+  - `docs/chapter-07-troubleshooting/ai-troubleshooting.md` — Podsekcja „Polecenia rozszerzenia AZD AI do diagnostyki”
+  - `resources/cheat-sheet.md` — Nowa sekcja „Polecenia AI i rozszerzeń” z poleceniami `azd extension`, `azd ai agent init`, `azd mcp`, a także `azd infra generate`
 - **📦 Nowe przykładowe szablony AZD AI** w `microsoft-foundry-integration.md`:
-  - **azure-search-openai-demo-csharp** — czat RAG .NET z Blazor WebAssembly, Semantic Kernel i obsługą czatu głosowego
-  - **azure-search-openai-demo-java** — czat RAG w Javie korzystający z Langchain4J z opcjami wdrożenia ACA/AKS
-  - **contoso-creative-writer** — wieloagentowa aplikacja do kreatywnego pisania wykorzystująca Azure AI Agent Service, Bing Grounding i Prompty
-  - **serverless-chat-langchainjs** — bezserwerowy RAG z Azure Functions + LangChain.js + Cosmos DB z lokalnym wsparciem Ollama
-  - **chat-with-your-data-solution-accelerator** — enterprise'owy akcelerator RAG z panelem administracyjnym, integracją z Teams i opcjami PostgreSQL/Cosmos DB
-  - **azure-ai-travel-agents** — referencyjna aplikacja orkiestracji MCP multi-agentów z serwerami w .NET, Python, Java i TypeScript
+  - **azure-search-openai-demo-csharp** — czat RAG w .NET z Blazor WebAssembly, Semantic Kernel i obsługą czatu głosowego
+  - **azure-search-openai-demo-java** — czat RAG w Javie korzystający z Langchain4J i ACA/oraz opcjami wdrażania w AKS
+  - **contoso-creative-writer** — aplikacja do kreatywnego pisania z wieloma agentami, wykorzystująca Azure AI Agent Service, Bing Grounding i Prompty
+  - **serverless-chat-langchainjs** — bezserwerowe RAG z Azure Functions, LangChain.js i Cosmos DB, z obsługą lokalnego środowiska programistycznego Ollama
+  - **chat-with-your-data-solution-accelerator** — akcelerator korporacyjnego RAG z portalem administratora, integracją z Teams i PostgreSQL/oraz opcjami Cosmos DB
+  - **azure-ai-travel-agents** — aplikacja referencyjna do orkiestracji MCP z wieloma agentami, z serwerami w .NET, Pythonie, Javie i TypeScript
   - **azd-ai-starter** — minimalny szablon startowy infrastruktury Azure AI w Bicep
-  - **🔗 Link do Awesome AZD AI Gallery** — odniesienie do [awesome-azd AI gallery](https://azure.github.io/awesome-azd/?tags=ai) (ponad 80 szablonów)
+  - **🔗 Link do galerii Awesome AZD AI** — odnośnik do galerii [awesome-azd AI](https://azure.github.io/awesome-azd/?tags=ai) (ponad 80 szablonów)
 
 #### Naprawiono
-- **🔗 Nawigacja w agents.md**: Linki Poprzedni/Następny teraz odpowiadają kolejności lekcji w Rozdziale 2 README (Integracja Microsoft Foundry → Agenci → Wdrażanie AI Modeli)
-- **🔗 Uszkodzone linki w agents.md**: `production-ai-practices.md` poprawiono na `../chapter-08-production/production-ai-practices.md` (3 wystąpienia)
-- **📦 Przestarzały kod w agents.md**: Zastąpiono `opencensus` przez `azure-monitor-opentelemetry` + OpenTelemetry SDK
-- **🐛 Nieprawidłowe API w agents.md**: Przeniesiono `max_tokens` z `create_agent()` do `create_run()` jako `max_completion_tokens`
-- **🔢 Liczenie tokenów w agents.md**: Zastąpiono przybliżoną wartość `len//4` szacunkiem `tiktoken.encoding_for_model()`
-- **azure-search-openai-demo**: Poprawiono usługi z "Cognitive Search + App Service" na "Azure AI Search + Azure Container Apps" (domyślny host zmieniony na październik 2024)
-- **contoso-chat**: Zaktualizowano opis, aby odnosił się do Azure AI Foundry + Prompty, zgodnie z faktycznym tytułem i stosowaną technologią repozytorium
+- **🔗 nawigację w agents.md**: Poprzedni i/Następny link odpowiadają teraz kolejności lekcji w pliku README rozdziału 2 (Integracja z Microsoft Foundry → Agenci → Wdrażanie modeli AI)
+- **🔗 niedziałające linki w agents.md**: `production-ai-practices.md` poprawiono `../chapter-08-production/production-ai-practices.md` (3 wystąpienia)
+- **📦 przestarzały kod w agents.md**: Zastąpiono `opencensus` przez `azure-monitor-opentelemetry` + OpenTelemetry SDK
+- **🐛 nieprawidłowy interfejs API w agents.md**: Przeniesiono `max_tokens` z `create_agent()` do `create_run()` jako `max_completion_tokens`
+- **🔢 zliczanie tokenów w agents.md**: Zastąpiono przybliżone `len//4` oszacowanie przez `tiktoken.encoding_for_model()`
+- **azure-search-openai-demo**: Poprawiono opis usług z „Cognitive Search + App Service” na „Azure AI Search + Azure Container Apps” (domyślny host zmieniono w październiku 2024 r.)
+- **contoso-chat**: Zaktualizowano opis, aby wskazywał Azure AI Foundry i Prompty, zgodnie z rzeczywistym tytułem i stosem technologicznym repozytorium
 
 #### Usunięto
-- **ai-document-processing**: Usunięto odwołanie do nieaktywnego szablonu (repozytorium nie jest publicznie dostępne jako szablon AZD)
+- **ai-document-processing**: Usunięto odwołanie do niefunkcjonalnego szablonu (repozytorium nie jest publicznie dostępne jako szablon AZD)
 
 #### Ulepszono
-- **📝 Ćwiczenia w agents.md**: Ćwiczenie 1 pokazuje teraz oczekiwany wynik i krok `azd monitor`; Ćwiczenie 2 zawiera pełny kod rejestracji `FunctionTool`; Ćwiczenie 3 zastępuje niejasne wskazówki konkretnymi poleceniami `prepdocs.py`
-- **📚 Zasoby w agents.md**: Zaktualizowano linki do dokumentacji do aktualnych dokumentów Azure AI Agent Service i szybki start
-- **📋 Tabela kolejnych kroków w agents.md**: Dodano link do AI Workshop Lab dla kompleksowego omówienia rozdziału
+- **📝 ćwiczenia w agents.md**: Ćwiczenie 1 zawiera teraz oczekiwane dane wyjściowe i `azd monitor` krok; ćwiczenie 2 zawiera pełny kod `FunctionTool` rejestracji; w ćwiczeniu 3 niejasne wskazówki zastąpiono konkretnymi `prepdocs.py` poleceniami
+- **📚 zasoby w agents.md**: Zaktualizowano linki do dokumentacji, aby prowadziły do aktualnych dokumentów i przewodnika szybkiego startu usługi Azure AI Agent Service
+- **📋 tabelę kolejnych kroków w agents.md**: Dodano link do laboratorium warsztatowego AI, aby zapewnić kompletne pokrycie rozdziału
 
 #### Zaktualizowane pliki
 - `docs/chapter-01-foundation/azd-basics.md`
@@ -355,21 +377,21 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 ### [v3.17.0] - 2026-02-05
 
 #### Ulepszenie nawigacji kursu
-**Ta wersja poprawia nawigację rozdziałów w README.md dzięki ulepszonemu formatowi tabeli.**
+**Ta wersja usprawnia nawigację między rozdziałami w pliku README.md, dodając ulepszony format tabeli.**
 
-#### Zmiany
-- **Tabela mapy kursu**: Ulepszona o bezpośrednie linki do lekcji, szacunkowy czas trwania i ocenę złożoności
-- **Czyszczenie folderów**: Usunięto zduplikowane stare foldery (deployment/, getting-started/, pre-deployment/, troubleshooting/)
-- **Weryfikacja linków**: Zweryfikowano wszystkie 21+ linków wewnętrznych w tabeli mapy kursu
+#### Zmieniono
+- **Tabela mapy kursu**: Ulepszono, dodając bezpośrednie linki do lekcji, szacowany czas trwania i ocenę poziomu trudności
+- **Porządkowanie folderów**: Usunięto zbędne stare foldery (wdrażanie/, wprowadzenie/, przed wdrożeniem/, rozwiązywanie problemów/)
+- **Weryfikacja linków**: Zweryfikowano ponad 21 wewnętrznych linków w tabeli mapy kursu
 
 ### [v3.16.0] - 2026-02-05
 
 #### Aktualizacje nazw produktów
-**Ta wersja aktualizuje odniesienia do produktów zgodnie z aktualnym brandingiem Microsoft.**
+**Ta wersja aktualizuje odniesienia do produktów, dostosowując je do aktualnego nazewnictwa Microsoft.**
 
-#### Zmiany
-- **Microsoft Foundry → Microsoft Foundry**: Wszystkie odniesienia zaktualizowane we wszystkich plikach poza tłumaczeniami
-- **Azure AI Agent Service → Foundry Agents**: Nazwa usługi zaktualizowana zgodnie z aktualnym brandingiem
+#### Zmieniono
+- **Microsoft Foundry → Microsoft Foundry**: Zaktualizowano wszystkie odniesienia w plikach innych niż tłumaczenia
+- **Azure AI Agent Service → Foundry Agents**: Zaktualizowano nazwę usługi, aby odzwierciedlała aktualne nazewnictwo
 
 #### Zaktualizowane pliki
 - `README.md` - Główna strona kursu
@@ -377,25 +399,25 @@ Pakiet `microsoft.foundry` 1.0 jest **dostępny na żywo i ogólnie dostępny**,
 - `course-outline.md` - Struktura kursu
 - `docs/chapter-02-ai-development/agents.md` - Przewodnik po agentach AI
 - `examples/README.md` - Dokumentacja przykładów
-- `workshop/README.md` - Strona startowa warsztatu
-- `workshop/docs/index.md` - Indeks warsztatu
-- `workshop/docs/instructions/*.md` - Wszystkie pliki instrukcji warsztatu
+- `workshop/README.md` - Strona główna warsztatów
+- `workshop/docs/index.md` - Indeks warsztatów
+- `workshop/docs/instructions/*.md` - Wszystkie pliki z instrukcjami warsztatowymi
 
 ---
 
 ### [v3.15.0] - 2026-02-05
 
-#### Główna restrukturyzacja repozytorium: foldery nazwane według rozdziałów
-**Ta wersja restrukturyzuje dokumentację w dedykowane foldery rozdziałów dla czytelniejszej nawigacji.**
+#### Gruntowna reorganizacja repozytorium: nazwy folderów oparte na rozdziałach
+**Ta wersja porządkuje dokumentację w dedykowanych folderach rozdziałów, ułatwiając nawigację.**
 
 #### Zmiany nazw folderów
-Stare foldery zostały zastąpione folderami ponumerowanymi według rozdziałów:
+Stare foldery zastąpiono folderami z numerami rozdziałów:
 - `docs/getting-started/` → `docs/chapter-01-foundation/` + `docs/chapter-03-configuration/`
 - `docs/microsoft-foundry/` → `docs/chapter-02-ai-development/` + `docs/chapter-08-production/`
 - `docs/deployment/` → `docs/chapter-04-infrastructure/`
 - `docs/pre-deployment/` → `docs/chapter-06-pre-deployment/`
 - `docs/troubleshooting/` → `docs/chapter-07-troubleshooting/`
-- Dodano nowy: `docs/chapter-05-multi-agent/`
+- Dodano: `docs/chapter-05-multi-agent/`
 
 #### Migracje plików
 | Plik | Z | Do |
@@ -412,20 +434,20 @@ Stare foldery zostały zastąpione folderami ponumerowanymi według rozdziałów
 | production-ai-practices.md | microsoft-foundry/ | chapter-08-production/ |
 | deployment-guide.md | deployment/ | chapter-04-infrastructure/ |
 | provisioning.md | deployment/ | chapter-04-infrastructure/ |
-| Wszystkie pliki pre-deployment | pre-deployment/ | chapter-06-pre-deployment/ |
-| Wszystkie pliki troubleshooting | troubleshooting/ | chapter-07-troubleshooting/ |
+| Wszystkie pliki dotyczące etapu przed wdrożeniem | pre-deployment/ | chapter-06-pre-deployment/ |
+| Wszystkie pliki dotyczące rozwiązywania problemów | troubleshooting/ | chapter-07-troubleshooting/ |
 
 #### Dodano
-- **📚 Pliki README rozdziałów**: Stworzono README.md w każdym folderze rozdziału, zawierające:
+- **📚 Pliki README rozdziałów**: Utworzono plik README.md w każdym folderze rozdziału, zawierający:
   - Cele nauki i czas trwania
-  - Tabela lekcji z opisami
+  - Tabelę lekcji z opisami
   - Polecenia szybkiego startu
   - Nawigację do innych rozdziałów
 
-#### Zmiany
-- **🔗 Zaktualizowano wszystkie linki wewnętrzne**: Ponad 78 ścieżek zaktualizowanych w całej dokumentacji
-- **🗺️ Główne README.md**: Zaktualizowano mapę kursu z nową strukturą rozdziałów
-- **📝 examples/README.md**: Zaktualizowano odwołania do folderów rozdziałów
+#### Zmieniono
+- **🔗 Zaktualizowano wszystkie linki wewnętrzne**: Zaktualizowano ponad 78 ścieżek w całej dokumentacji
+- **🗺️ Główny plik README.md**: Zaktualizowano mapę kursu, dodając nową strukturę rozdziałów
+- **📝 examples/README.md**: Zaktualizowano odsyłacze do folderów rozdziałów
 
 #### Usunięto
 - Starą strukturę folderów (getting-started/, microsoft-foundry/, deployment/, pre-deployment/, troubleshooting/, ai-foundry/)
@@ -434,914 +456,914 @@ Stare foldery zostały zastąpione folderami ponumerowanymi według rozdziałów
 
 ### [v3.14.0] - 2026-02-05
 
-#### Restrukturyzacja repozytorium: Nawigacja rozdziałowa
-**Ta wersja dodała pliki README nawigacji rozdziałowej (zastąpione przez v3.15.0).**
+#### Reorganizacja repozytorium: nawigacja między rozdziałami
+**Ta wersja dodała pliki README do nawigacji między rozdziałami (zastąpione przez wersję v3.15.0).**
 
 ---
 
 ### [v3.13.0] - 2026-02-05
 
-#### Nowy Przewodnik po Agentach AI
-**Ta wersja dodaje kompleksowy przewodnik po wdrażaniu agentów AI za pomocą Azure Developer CLI.**
+#### Nowy przewodnik po agentach AI
+**Ta wersja dodaje kompleksowy przewodnik wdrażania agentów AI za pomocą Azure Developer CLI.**
 
 #### Dodano
-- **🤖 docs/microsoft-foundry/agents.md**: Kompletny przewodnik obejmujący:
+- **🤖 docs/microsoft-foundry/agents.md**: Kompleksowy przewodnik obejmujący:
   - Czym są agenci AI i czym różnią się od chatbotów
-  - Trzy szablony szybkiego startu agentów (Foundry Agents, Prompty, RAG)
-  - Wzorce architektury agentów (pojedynczy agent, RAG, multi-agent)
-  - Konfiguracja i dostosowanie narzędzi
+  - Trzy szablony agentów do szybkiego startu (Foundry Agents, Prompty, RAG)
+  - Wzorce architektury agentów (pojedynczy agent, RAG, wielu agentów)
+  - Konfiguracja i dostosowywanie narzędzi
   - Monitorowanie i śledzenie metryk
-  - Aspekty kosztowe i optymalizacja
+  - Koszty i ich optymalizacja
   - Typowe scenariusze rozwiązywania problemów
-  - Trzy ćwiczenia praktyczne z kryteriami sukcesu
+  - Trzy ćwiczenia praktyczne z kryteriami powodzenia
 
-#### Struktura zawartości
-- **Wprowadzenie**: Koncepcje agentów dla początkujących
+#### Struktura treści
+- **Wprowadzenie**: Podstawowe pojęcia dotyczące agentów
 - **Szybki start**: Wdrażanie agentów za pomocą `azd init --template get-started-with-ai-agents`
-- **Wzorce architektury**: Wizualne diagramy wzorców agentów
-- **Konfiguracja**: Ustawienia narzędzi i zmienne środowiskowe
+- **Wzorce architektury**: Diagramy wizualne wzorców agentów
+- **Konfiguracja**: Konfiguracja narzędzi i zmiennych środowiskowych
 - **Monitorowanie**: Integracja z Application Insights
-- **Ćwiczenia**: Stopniowa nauka praktyczna (20-45 minut każde)
+- **Ćwiczenia**: Stopniowa nauka przez praktykę (po 20–45 minut każde)
 
 ---
 
 ### [v3.12.0] - 2026-02-05
 
 #### Aktualizacja środowiska DevContainer
-**Ta wersja aktualizuje konfigurację kontenera rozwojowego z nowoczesnymi narzędziami i lepszymi domyślnymi ustawieniami dla doświadczenia nauki AZD.**
+**Ta wersja aktualizuje konfigurację kontenera deweloperskiego, dodając nowoczesne narzędzia i lepsze ustawienia domyślne, które usprawniają naukę AZD.**
 
-#### Zmiany
-- **🐳 Obraz bazowy**: Zaktualizowano z `python:3.12-bullseye` na `python:3.12-bookworm` (najnowszy stabilny Debian)
-- **📛 Nazwa kontenera**: Zmieniono z "Python 3" na "AZD for Beginners" dla jasności
+#### Zmieniono
+- **🐳 Obraz bazowy**: Zaktualizowano z `python:3.12-bullseye` na `python:3.12-bookworm` (najnowszą stabilną wersję Debiana)
+- **📛 Nazwa kontenera**: Zmieniono nazwę z „Python 3” na „AZD dla początkujących”, aby była bardziej zrozumiała
 
 #### Dodano
-- **🔧 Nowe funkcje Dev Container**:
-  - `azure-cli` z włączonym wsparciem dla Bicep
-  - `node:20` (wersja LTS dla szablonów AZD)
+- **🔧 Nowe funkcje kontenera deweloperskiego**:
+  - `azure-cli` z włączoną obsługą Bicep
+  - `node:20` (wersję LTS dla szablonów AZD)
   - `github-cli` do zarządzania szablonami
-  - `docker-in-docker` do wdrożeń aplikacji kontenerowych
+  - `docker-in-docker` do wdrażania aplikacji kontenerowych
 
-- **🔌 Przekierowanie portów**: Wstępnie skonfigurowane porty dla typowego developmentu:
-  - 8000 (podgląd MkDocs)
-  - 3000 (aplikacje webowe)
+- **🔌 Przekierowanie portów**: Wstępnie skonfigurowane porty do typowych zastosowań programistycznych:
+  - 8000 (Podgląd MkDocs)
+  - 3000 (Aplikacje internetowe)
   - 5000 (Python Flask)
-  - 8080 (API)
+  - 8080 (Interfejsy API)
 
 - **🧩 Nowe rozszerzenia VS Code**:
-  - `ms-python.vscode-pylance` - ulepszone IntelliSense dla Pythona
-  - `ms-azuretools.vscode-azurefunctions` - wsparcie Azure Functions
-  - `ms-azuretools.vscode-docker` - wsparcie Docker
-  - `ms-azuretools.vscode-bicep` - wsparcie języka Bicep
-  - `ms-azure-devtools.azure-resource-groups` - zarządzanie zasobami Azure
-  - `yzhang.markdown-all-in-one` - edycja Markdown
-  - `DavidAnson.vscode-markdownlint` - linting Markdown
-  - `bierner.markdown-mermaid` - wsparcie diagramów Mermaid
-  - `redhat.vscode-yaml` - wsparcie YAML (dla azure.yaml)
-  - `eamodio.gitlens` - wizualizacja Git
-  - `mhutchie.git-graph` - historia Git
+  - `ms-python.vscode-pylance` - Ulepszone uzupełnianie kodu Python IntelliSense
+  - `ms-azuretools.vscode-azurefunctions` - Obsługa Azure Functions
+  - `ms-azuretools.vscode-docker` - Obsługa Dockera
+  - `ms-azuretools.vscode-bicep` - Obsługa języka Bicep
+  - `ms-azure-devtools.azure-resource-groups` - Zarządzanie zasobami Azure
+  - `yzhang.markdown-all-in-one` - Edycja Markdown
+  - `DavidAnson.vscode-markdownlint` - Lintowanie Markdown
+  - `bierner.markdown-mermaid` - Obsługa diagramów Mermaid
+  - `redhat.vscode-yaml` - Obsługa YAML (dla azure.yaml)
+  - `eamodio.gitlens` - Wizualizacja Git
+  - `mhutchie.git-graph` - Historia Git
 
-- **⚙️ Ustawienia VS Code**: Dodano domyślne ustawienia dla interpretera Pythona, formatowania przy zapisie i usuwania nadmiarowych spacji
+- **⚙️ Ustawienia VS Code**: Dodano domyślne ustawienia interpretera Pythona, formatowania przy zapisie i usuwania końcowych białych znaków
 
 - **📦 Zaktualizowano requirements-dev.txt**:
-  - Dodano wtyczkę MkDocs minify
-  - Dodano pre-commit dla jakości kodu
+  - Dodano wtyczkę minify dla MkDocs
+  - Dodano pre-commit na potrzeby jakości kodu
   - Dodano pakiety Azure SDK (azure-identity, azure-mgmt-resource)
 
 #### Naprawiono
-- **Polecenie Post-Create**: Teraz weryfikuje instalację AZD i Azure CLI przy starcie kontenera
+- **Polecenie po utworzeniu**: Teraz podczas uruchamiania kontenera weryfikuje instalację AZD i Azure CLI
 
 ---
 
 ### [v3.11.0] - 2026-02-05
 
-#### Przeprojektowanie README przyjazne dla początkujących
-**Ta wersja znacznie poprawia README.md, czyniąc je bardziej przystępnym dla początkujących i dodaje kluczowe zasoby dla twórców AI.**
+#### Przebudowa pliku README z myślą o początkujących
+**Ta wersja znacznie ulepsza plik README.md, aby był bardziej przystępny dla początkujących, i dodaje niezbędne zasoby dla programistów AI.**
 
 #### Dodano
-- **🆚 Porównanie Azure CLI vs AZD**: Jasne wyjaśnienie, kiedy używać którego narzędzia wraz z praktycznymi przykładami
-- **🌟 Linki do Awesome AZD**: Bezpośrednie linki do galerii szablonów społeczności oraz zasobów do współtworzenia:
-  - [Awesome AZD Gallery](https://azure.github.io/awesome-azd/) - ponad 200 gotowych do wdrożenia szablonów
-  - [Zgłoś szablon](https://github.com/Azure/awesome-azd/issues) - Wkład społeczności
-- **🎯 Przewodnik szybkiego startu**: Uproszczona sekcja startowa w 3 krokach (Instalacja → Logowanie → Wdrożenie)
-- **📊 Tabela nawigacji oparta na doświadczeniu**: Jasne wskazówki, od czego zacząć w zależności od poziomu programisty
+- **🆚 Porównanie Azure CLI i AZD**: Jasne wyjaśnienie, kiedy używać każdego narzędzia, wraz z praktycznymi przykładami
+- **🌟 Przydatne linki AZD**: Bezpośrednie linki do galerii szablonów społeczności i zasobów dla współtwórców:
+  - [Galeria Awesome AZD](https://azure.github.io/awesome-azd/) - Ponad 200 szablonów gotowych do wdrożenia
+  - [Prześlij szablon](https://github.com/Azure/awesome-azd/issues) - Współtworzenie przez społeczność
+- **🎯 Przewodnik szybkiego startu**: Uproszczona sekcja wprowadzająca w 3 krokach (Zainstaluj → Zaloguj się → Wdróż)
+- **📊 Tabela nawigacji oparta na doświadczeniu**: Jasne wskazówki, od czego zacząć, zależnie od doświadczenia programisty
 
-#### Zmiany
-- **Struktura README**: Przeorganizowane dla stopniowego ujawniania informacji - najważniejsze na początku
-- **Sekcja Wprowadzenie**: Przepisana, by wyjaśnić "Magia `azd up`" dla całkowitych początkujących
-- **Usunięto zduplikowaną zawartość**: Usunięto powieloną sekcję rozwiązywania problemów
-- **Komendy rozwiązywania problemów**: Naprawiono odwołanie do `azd logs`, aby używać prawidłowego `azd monitor --logs`
+#### Zmieniono
+- **Struktura pliku README**: Zmieniono kolejność treści, aby stopniowo wprowadzać czytelnika — najpierw przedstawiono najważniejsze informacje
+- **Sekcja wprowadzająca**: Przepisano, aby wyjaśnić „Magię `azd up`” zupełnym początkującym
+- **Usunięto zduplikowaną treść**: Usunięto zduplikowaną sekcję rozwiązywania problemów
+- **Polecenia rozwiązywania problemów**: Poprawiono `azd logs` odwołanie, aby używać prawidłowego `azd monitor --logs`
 
 #### Naprawiono
-- **🔐 Komendy uwierzytelniania**: Dodano `azd auth login` i `azd auth logout` do cheat-sheet.md
-- **Nieprawidłowe odwołania do komend**: Usunięto pozostałe `azd logs` z sekcji rozwiązywania problemów w README
+- **🔐 Polecenia uwierzytelniania**: Dodano `azd auth login` i `azd auth logout` do cheat-sheet.md
+- **Nieprawidłowe odwołania do poleceń**: Usunięto pozostałe wystąpienia `azd logs` z sekcji rozwiązywania problemów w pliku README
 
-#### Notatki
-- **Zakres**: Zmiany zastosowane w głównym README.md oraz resources/cheat-sheet.md
-- **Docelowa grupa odbiorców**: Ulepszenia skierowane specjalnie do programistów nowych w AZD
+#### Uwagi
+- **Zakres**: Zmiany wprowadzono w głównym pliku README.md i w zasobach/cheat-sheet.md
+- **Grupa docelowa**: Ulepszenia są przeznaczone w szczególności dla programistów, którzy dopiero poznają AZD
 
 ---
 
 ### [v3.10.0] - 2026-02-05
 
-#### Aktualizacja poprawności komend Azure Developer CLI
-**Ta wersja koryguje nieistniejące polecenia AZD w całej dokumentacji, zapewniając, że wszystkie przykłady kodu używają prawidłowej składni Azure Developer CLI.**
+#### Aktualizacja poprawności poleceń Azure Developer CLI
+**Ta wersja poprawia nieistniejące polecenia AZD w całej dokumentacji i zapewnia, że wszystkie przykłady kodu używają prawidłowej składni Azure Developer CLI.**
 
 #### Naprawiono
-- **🔧 Usunięto nieistniejące komendy AZD**: Kompleksowy przegląd i korekta nieprawidłowych komend:
-  - `azd logs` (nie istnieje) → zastąpiono `azd monitor --logs` lub alternatywami Azure CLI
-  - Podkomendy `azd service` (nie istnieją) → zastąpiono `azd show` i Azure CLI
+- **🔧 Usunięto nieistniejące polecenia AZD**: Kompleksowy przegląd i poprawa nieprawidłowych poleceń:
+  - `azd logs` (nie istnieje) → zastąpiono przez `azd monitor --logs` lub alternatywy Azure CLI
+  - `azd service` podpolecenia (nie istnieją) → zastąpiono przez `azd show` i Azure CLI
   - `azd infra import/export/validate` (nie istnieją) → usunięto lub zastąpiono prawidłowymi alternatywami
-  - Flagi `azd deploy --rollback/--incremental/--parallel/--detect-changes` (nie istnieją) → usunięto
-  - Flagi `azd provision --what-if/--rollback` (nie istnieją) → zaktualizowano na użycie `--preview`
-  - `azd config validate` (nie istnieje) → zastąpiono `azd config list`
+  - `azd deploy --rollback/--incremental/--parallel/--detect-changes` flagi (nie istnieją) → usunięto
+  - `azd provision --what-if/--rollback` flagi (nie istnieją) → zaktualizowano, aby używały `--preview`
+  - `azd config validate` (nie istnieje) → zastąpiono przez `azd config list`
   - `azd info`, `azd history`, `azd metrics` (nie istnieją) → usunięto
 
-- **📚 Pliki zaktualizowane z korektami komend**:
-  - `resources/cheat-sheet.md`: Kompleksowa aktualizacja referencji komend
-  - `docs/deployment/deployment-guide.md`: Naprawiono strategie wycofywania i wdrażania
-  - `docs/troubleshooting/debugging.md`: Poprawione sekcje analizy logów
-  - `docs/troubleshooting/common-issues.md`: Zaktualizowano komendy rozwiązywania problemów
-  - `docs/troubleshooting/ai-troubleshooting.md`: Naprawiono sekcję debugowania AZD
-  - `docs/getting-started/azd-basics.md`: Poprawione komendy monitorowania
-  - `docs/getting-started/first-project.md`: Zaktualizowane przykłady monitorowania i debugowania
-  - `docs/getting-started/installation.md`: Naprawione przykłady pomocy i wersji
-  - `docs/pre-deployment/application-insights.md`: Poprawione komendy przeglądu logów
-  - `docs/pre-deployment/coordination-patterns.md`: Naprawione komendy debugowania agenta
+- **📚 Zaktualizowane pliki z poprawionymi poleceniami**:
+  - `resources/cheat-sheet.md`: Znacznie poprawiono zestawienie poleceń
+  - `docs/deployment/deployment-guide.md`: Poprawiono strategie przywracania i wdrażania
+  - `docs/troubleshooting/debugging.md`: Skorygowano sekcje analizy dzienników
+  - `docs/troubleshooting/common-issues.md`: Zaktualizowano polecenia rozwiązywania problemów
+  - `docs/troubleshooting/ai-troubleshooting.md`: Poprawiono sekcję debugowania AZD
+  - `docs/getting-started/azd-basics.md`: Skorygowano polecenia monitorowania
+  - `docs/getting-started/first-project.md`: Zaktualizowano przykłady monitorowania i debugowania
+  - `docs/getting-started/installation.md`: Poprawiono przykłady pomocy i wersji
+  - `docs/pre-deployment/application-insights.md`: Skorygowano polecenia wyświetlania dzienników
+  - `docs/pre-deployment/coordination-patterns.md`: Poprawiono polecenia debugowania agentów
 
-- **📝 Zaktualizowano odniesienia wersji**: 
-  - `docs/getting-started/installation.md`: Zmieniono twardo zakodowaną wersję `1.5.0` na ogólną `1.x.x` z linkiem do wydań
+- **📝 Zaktualizowano odwołanie do wersji**: 
+  - `docs/getting-started/installation.md`: Zastąpiono wpisaną na stałe wersję `1.5.0` wersją ogólną `1.x.x` z linkiem do wydań
 
-#### Zmiany
-- **Strategie wycofywania**: Zaktualizowano dokumentację, aby używać wycofywania opartego na Git (AZD nie posiada natywnego wycofywania)
-- **Przegląd logów**: Zastąpiono odwołania `azd logs` komendami `azd monitor --logs`, `azd monitor --live` i Azure CLI
-- **Sekcja wydajności**: Usunięto nieistniejące flagi wdrożeń równoległych/przyrostowych, podano prawidłowe alternatywy
+#### Zmieniono
+- **Strategie przywracania**: Zaktualizowano dokumentację, aby opisywała przywracanie oparte na Git (AZD nie ma natywnej funkcji przywracania)
+- **Wyświetlanie dzienników**: Zastąpiono odwołania do `azd logs` przez `azd monitor --logs`, `azd monitor --live`, a także polecenia Azure CLI
+- **Sekcja dotycząca wydajności**: Usunięto nieistniejące flagi równoległego/i przyrostowego wdrażania oraz podano prawidłowe alternatywy
 
 #### Szczegóły techniczne
-- **Prawidłowe komendy AZD**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
+- **Prawidłowe polecenia AZD**: `init`, `up`, `auth`, `deploy`, `down`, `provision`, `publish`, `completion`, `config`, `env`, `show`, `version`, `monitor`
 - **Prawidłowe flagi azd monitor**: `--live`, `--logs`, `--overview`
 - **Usunięte funkcje**: `azd logs`, `azd service`, `azd infra import/export/validate`, `azd history`, `azd metrics`, `azd info`, `azd config validate`
 
-#### Notatki
-- **Weryfikacja**: Komendy zweryfikowane względem Azure Developer CLI v1.23.x
+#### Uwagi
+- **Weryfikacja**: Polecenia zweryfikowano dla Azure Developer CLI w wersji 1.23.x
 
 ---
 
 ### [v3.9.0] - 2026-02-05
 
-#### Zakończenie warsztatów i poprawa jakości dokumentacji
-**Ta wersja kończy interaktywne moduły warsztatowe, naprawia wszystkie uszkodzone linki w dokumentacji oraz poprawia ogólną jakość treści dla deweloperów AI korzystających z Microsoft AZD.**
+#### Ukończenie warsztatów i aktualizacja jakości dokumentacji
+**Ta wersja uzupełnia interaktywne moduły warsztatów, naprawia wszystkie niedziałające linki w dokumentacji i poprawia ogólną jakość treści dla programistów AI korzystających z Microsoft AZD.**
 
 #### Dodano
-- **📝 CONTRIBUTING.md**: Nowy dokument z wytycznymi dotyczącymi wkładu:
+- **📝 CONTRIBUTING.md**: Nowy dokument z wytycznymi dla współtwórców, zawierający:
   - Jasne instrukcje zgłaszania problemów i proponowania zmian
-  - Standardy dokumentacji dla nowej zawartości
-  - Wytyczne dotyczące przykładów kodu i konwencji komunikatów commit
-  - Informacje na temat zaangażowania społeczności
+  - Standardy dokumentacji dla nowych treści
+  - Wytyczne dotyczące przykładów kodu i konwencji komunikatów zatwierdzeń
+  - Informacje o zaangażowaniu społeczności
 
 #### Ukończono
-- **🎯 Moduł warsztatowy 7 (Podsumowanie)**: Całkowicie ukończony moduł podsumowujący z:
-  - Kompleksowym podsumowaniem osiągnięć warsztatu
-  - Sekcją kluczowych opanowanych pojęć dotyczących AZD, szablonów i Microsoft Foundry
-  - Rekomendacjami dalszej nauki
-  - Ćwiczeniami warsztatowymi z oceną trudności
-  - Informacjami zwrotnymi od społeczności i linkami wsparcia
+- **🎯 Moduł warsztatów 7 (Podsumowanie)**: W pełni ukończony moduł podsumowujący, obejmujący:
+  - Kompleksowe podsumowanie osiągnięć warsztatowych
+  - Sekcję opanowanych kluczowych zagadnień obejmującą AZD, szablony i Microsoft Foundry
+  - Zalecenia dotyczące dalszej ścieżki nauki
+  - Ćwiczenia-wyzwania warsztatowe z oceną poziomu trudności
+  - Linki do opinii i pomocy społeczności
 
-- **📚 Moduł warsztatowy 3 (Rozbiórka)**: Zaktualizowane cele nauki z:
-  - Wskazówkami aktywacji GitHub Copilot z serwerami MCP
-  - Zrozumieniem struktury folderów szablonów AZD
-  - Wzorcami organizacji infrastruktury jako kod (Bicep)
-  - Instrukcjami praktycznych laboratoriów
+- **📚 Moduł warsztatów 3 (Analiza składowych)**: Zaktualizowane cele nauki obejmują:
+  - Wskazówki dotyczące aktywowania GitHub Copilot z serwerami MCP
+  - Zrozumienie struktury folderów szablonu AZD
+  - Infrastruktura jako kod (Bicep) wzorce organizacji
+  - Instrukcje laboratorium praktycznego
 
-- **🔧 Moduł warsztatowy 6 (Demontaż)**: Ukończony z:
-  - Celami sprzątania zasobów i zarządzania kosztami
-  - Użyciem `azd down` do bezpiecznego usuwania infrastruktury
-  - Wskazówkami odzyskiwania usług kognitywnych po miękkim usunięciu
-  - Bonusowymi propozycjami eksploracji GitHub Copilot i Azure Portal
+- **🔧 Moduł warsztatów 6 (Usuwanie wdrożenia)**: Ukończono, uwzględniając:
+  - Cele dotyczące czyszczenia zasobów i zarządzania kosztami
+  - `azd down` użycie na potrzeby bezpiecznego wycofywania infrastruktury
+  - Wskazówki dotyczące odzyskiwania usuniętych nietrwale usług kognitywnych
+  - Dodatkowe propozycje eksploracji GitHub Copilot i Azure Portal
 
 #### Naprawiono
-- **🔗 Naprawa uszkodzonych linków**: Rozwiązano ponad 15 uszkodzonych linków wewnętrznych dokumentacji:
-  - `docs/ai-foundry/ai-model-deployment.md`: Naprawiono ścieżki do microsoft-foundry-integration.md
-  - `docs/troubleshooting/ai-troubleshooting.md`: Poprawiono ścieżki ai-model-deployment.md i production-ai-practices.md
-  - `docs/getting-started/first-project.md`: Zastąpiono nieistniejący cicd-integration.md plikiem deployment-guide.md
-  - `examples/retail-scenario.md`: Naprawiono ścieżki do FAQ i przewodnika rozwiązywania problemów
-  - `examples/container-app/microservices/README.md`: Poprawiono ścieżki do strony głównej kursu i przewodnika wdrożenia
-  - `resources/faq.md` i `resources/glossary.md`: Zaktualizowano odniesienia do rozdziałów AI
-  - `course-outline.md`: Naprawiono przewodnik instruktora i odniesienia do laboratoriów warsztatu AI
+- **🔗 Naprawione niedziałające linki**: Naprawiono ponad 15 niedziałających wewnętrznych linków do dokumentacji:
+  - `docs/ai-foundry/ai-model-deployment.md`: Poprawiono ścieżki do microsoft-foundry-integration.md
+  - `docs/troubleshooting/ai-troubleshooting.md`: Skorygowano ścieżki do ai-model-deployment.md i production-ai-practices.md
+  - `docs/getting-started/first-project.md`: Zastąpiono nieistniejący plik cicd-integration.md plikiem deployment-guide.md
+  - `examples/retail-scenario.md`: Poprawiono ścieżki do FAQ i przewodnika rozwiązywania problemów
+  - `examples/container-app/microservices/README.md`: Skorygowano ścieżki do strony głównej kursu i przewodnika wdrażania
+  - `resources/faq.md` i `resources/glossary.md`: Zaktualizowano odwołania do rozdziałów o AI
+  - `course-outline.md`: Poprawiono odwołania do przewodnika dla instruktorów i laboratorium warsztatowego AI
 
-- **📅 Baner statusu warsztatu**: Aktualizacja z "W budowie" na aktywny status warsztatu z datą luty 2026
+- **📅 Baner statusu warsztatów**: Zmieniono status z „W budowie” na aktywne warsztaty z datą z lutego 2026 r.
 
-- **🔗 Nawigacja warsztatu**: Naprawiono uszkodzone linki nawigacyjne w README.md warsztatu wskazujące na nieistniejący folder lab-1-azd-basics
+- **🔗 Nawigacja po warsztatach**: Naprawiono niedziałające linki nawigacyjne w pliku README.md warsztatów, które prowadziły do nieistniejącego folderu lab-1-azd-basics
 
-#### Zmiany
-- **Prezentacja warsztatu**: Usunięto ostrzeżenie „w budowie”, warsztat jest teraz ukończony i gotowy do użycia
-- **Spójność nawigacji**: Zapewniono właściwą nawigację między modułami warsztatu
-- **Odwołania ścieżki nauki**: Zaktualizowano odniesienia rozdziałów, aby używały poprawnych ścieżek microsoft-foundry
+#### Zmieniono
+- **Prezentacja warsztatów**: Usunięto ostrzeżenie „w budowie”; warsztaty są teraz ukończone i gotowe do użycia
+- **Spójność nawigacji**: Zadbano o właściwą nawigację między modułami we wszystkich modułach warsztatów
+- **Odwołania do ścieżki nauki**: Zaktualizowano odwołania między rozdziałami, aby używały prawidłowych ścieżek microsoft-foundry
 
 #### Zweryfikowano
-- ✅ Wszystkie angielskie pliki markdown zawierają prawidłowe linki wewnętrzne
-- ✅ Moduły warsztatów 0-7 są kompletne z celami nauki
-- ✅ Nawigacja między rozdziałami i modułami działa poprawnie
-- ✅ Treść jest odpowiednia dla deweloperów AI korzystających z Microsoft AZD
-- ✅ Utrzymano język i strukturę przyjazną dla początkujących
-- ✅ CONTRIBUTING.md zapewnia jasne wskazówki dla współtwórców społeczności
+- ✅ Wszystkie angielskie pliki Markdown zawierają prawidłowe linki wewnętrzne
+- ✅ Moduły warsztatów 0–7 są ukończone i zawierają cele nauki
+- ✅ Nawigacja między rozdziałami i modułami działa prawidłowo
+- ✅ Treści są odpowiednie dla programistów AI korzystających z Microsoft AZD
+- ✅ W całym materiale zachowano język i strukturę przyjazne dla początkujących
+- ✅ Plik CONTRIBUTING.md zawiera jasne wskazówki dla osób współtworzących projekt
 
 #### Implementacja techniczna
-- **Weryfikacja linków**: Zautomatyzowany skrypt PowerShell zweryfikował wszystkie wewnętrzne linki .md
-- **Audyt zawartości**: Ręczna analiza kompletności warsztatu i użyteczności dla początkujących
-- **System nawigacji**: Stosowane spójne wzory nawigacji rozdziałów i modułów
+- **Weryfikacja linków**: Zautomatyzowany skrypt PowerShell sprawdził wszystkie wewnętrzne linki do plików .md
+- **Przegląd treści**: Ręcznie sprawdzono kompletność warsztatów i ich przystępność dla początkujących
+- **System nawigacji**: Zastosowano spójne wzorce nawigacji między rozdziałami i modułami
 
-#### Notatki
-- **Zakres**: Zmiany zastosowane tylko do dokumentacji w języku angielskim
-- **Tłumaczenia**: Foldery tłumaczeń nie zostały zaktualizowane w tej wersji (automatyczne tłumaczenie zostanie zsynchronizowane później)
-- **Czas trwania warsztatu**: Kompletny warsztat teraz oferuje 3-4 godziny praktycznej nauki
+#### Uwagi
+- **Zakres**: Zmiany wprowadzono wyłącznie w dokumentacji angielskiej
+- **Tłumaczenia**: Foldery z tłumaczeniami nie zostały zaktualizowane w tej wersji (automatyczna synchronizacja tłumaczeń nastąpi później)
+- **Czas trwania warsztatów**: Ukończone warsztaty zapewniają teraz 3–4 godziny nauki praktycznej
 
 ---
 
 ### [v3.8.0] - 2025-11-19
 
-#### Zaawansowana dokumentacja: Monitorowanie, bezpieczeństwo i wzorce multi-agent
-**Ta wersja dodaje kompleksowe lekcje na poziomie A dotyczące integracji Application Insights, wzorców uwierzytelniania oraz koordynacji multi-agent dla wdrożeń produkcyjnych.**
+#### Zaawansowana dokumentacja: monitorowanie, bezpieczeństwo i wzorce wieloagentowe
+**Ta wersja dodaje kompleksowe lekcje na najwyższym poziomie dotyczące integracji Application Insights, wzorców uwierzytelniania i koordynacji wielu agentów na potrzeby wdrożeń produkcyjnych.**
 
 #### Dodano
 - **📊 Lekcja integracji Application Insights**: w `docs/pre-deployment/application-insights.md`:
-  - Wdrożenie skoncentrowane na AZD z automatycznym provisioningiem
-  - Kompletny szablon Bicep dla Application Insights + Log Analytics
-  - Działające aplikacje Python z niestandardową telemetrią (ponad 1,200 linii)
-  - Wzorce monitorowania AI/LLM (śledzenie tokenów/kosztów modeli Microsoft Foundry)
-  - 6 diagramów Mermaid (architektura, rozproszony tracing, przepływ telemetrii)
-  - 3 ćwiczenia praktyczne (alerty, pulpity, monitorowanie AI)
+  - wdrażanie ukierunkowane na AZD z automatycznym aprowizowaniem
+  - Kompletne szablony Bicep dla Application Insights i Log Analytics
+  - Działające aplikacje Python z niestandardową telemetrią (Ponad 1200 wierszy)
+  - AI/wzorce monitorowania LLM (tokeny modeli Microsoft Foundry/śledzenie kosztów)
+  - 6 diagramów Mermaid (architektura, śledzenie rozproszone, przepływ telemetrii)
+  - 3 ćwiczenia praktyczne (alerty, pulpity nawigacyjne, monitorowanie AI)
   - Przykłady zapytań Kusto i strategie optymalizacji kosztów
-  - Strumieniowe metryki na żywo oraz debugowanie w czasie rzeczywistym
-  - Czas nauki 40-50 minut z wzorcami gotowymi do produkcji
+  - Strumieniowanie metryk na żywo i debugowanie w czasie rzeczywistym
+  - 40–50 minut nauki z wzorcami gotowymi do użycia w środowisku produkcyjnym
 
-- **🔐 Lekcja wzorców uwierzytelniania i bezpieczeństwa**: w `docs/getting-started/authsecurity.md`:
-  - 3 wzorce uwierzytelniania (connection strings, Key Vault, zarządzana tożsamość)
-  - Kompletny szablon infrastruktury Bicep dla bezpiecznych wdrożeń
+- **🔐 Lekcja dotycząca wzorców uwierzytelniania i bezpieczeństwa**: w `docs/getting-started/authsecurity.md`:
+  - 3 wzorce uwierzytelniania (parametry połączenia, Key Vault, tożsamość zarządzana)
+  - Kompletne szablony infrastruktury Bicep do bezpiecznych wdrożeń
   - Kod aplikacji Node.js z integracją Azure SDK
-  - 3 kompletne ćwiczenia (włączenie zarządzanej tożsamości, tożsamość przypisana do użytkownika, rotacja Key Vault)
+  - 3 kompletne ćwiczenia (włączanie tożsamości zarządzanej, tożsamości przypisanej przez użytkownika, rotacja Key Vault)
   - Najlepsze praktyki bezpieczeństwa i konfiguracje RBAC
   - Przewodnik rozwiązywania problemów i analiza kosztów
-  - Gotowe do produkcji wzorce uwierzytelniania bezhasłowego
+  - Gotowe do środowiska produkcyjnego wzorce uwierzytelniania bez haseł
 
-- **🤖 Lekcja wzorców koordynacji multi-agent**: w `docs/pre-deployment/coordination-patterns.md`:
-  - 5 wzorców koordynacji (sekwencyjny, równoległy, hierarchiczny, zdarzeniowy, konsensus)
-  - Kompletny implementacja serwisu orkiestratora (Python/Flask, ponad 1,500 linii)
-  - 3 specjalistyczne implementacje agentów (Research, Writer, Editor)
-  - Integracja z Service Bus dla kolejkowania wiadomości
-  - Zarządzanie stanem w Cosmos DB dla systemów rozproszonych
-  - 6 diagramów Mermaid pokazujących interakcje agentów
-  - 3 zaawansowane ćwiczenia (obsługa limitu czasu, logika ponawiania, obwód zabezpieczający)
-  - Analiza kosztów ($240-565/miesiąc) wraz ze strategiami optymalizacji
-  - Integracja Application Insights do monitorowania
+- **🤖 Lekcja dotycząca wzorców koordynacji wielu agentów**: w `docs/pre-deployment/coordination-patterns.md`:
+  - 5 wzorców koordynacji (sekwencyjny, równoległy, hierarchiczny, sterowany zdarzeniami, konsensus)
+  - Kompletna implementacja usługi orkiestratora (Python/Flask, ponad 1500 wierszy)
+  - 3 wyspecjalizowane implementacje agentów (Badacz, Autor, Redaktor)
+  - Integracja z Service Bus do kolejkowania komunikatów
+  - Zarządzanie stanem systemów rozproszonych za pomocą Cosmos DB
+  - 6 diagramów Mermaid przedstawiających interakcje agentów
+  - 3 zaawansowane ćwiczenia (obsługa limitu czasu, logika ponawiania prób, wyłącznik obwodu)
+  - Zestawienie kosztów ($240-565/miesiąc) ze strategiami optymalizacji
+  - Integracja Application Insights na potrzeby monitorowania
 
 #### Ulepszono
-- **Rozdział pre-deployment**: Teraz zawiera kompleksowe wzorce monitorowania i koordynacji
-- **Rozdział rozpoczęcia pracy**: Wzbogacony o profesjonalne wzorce uwierzytelniania
-- **Gotowość produkcyjna**: Pełne omówienie od bezpieczeństwa po obserwowalność
-- **Plan kursu**: Zaktualizowany o odniesienia do nowych lekcji w Rozdziałach 3 i 6
+- **Rozdział przygotowania do wdrożenia**: Zawiera teraz kompleksowe wzorce monitorowania i koordynacji
+- **Rozdział wprowadzający**: Rozszerzono o profesjonalne wzorce uwierzytelniania
+- **Gotowość do środowiska produkcyjnego**: Kompleksowe omówienie zagadnień od bezpieczeństwa po obserwowalność
+- **Plan kursu**: Zaktualizowano, aby uwzględnić nowe lekcje w rozdziałach 3 i 6
 
-#### Zmiany
-- **Postęp nauki**: Lepsza integracja bezpieczeństwa i monitorowania w całym kursie
-- **Jakość dokumentacji**: Spójne standardy poziomu A (95-97%) w nowych lekcjach
-- **Wzorce produkcyjne**: Pełne pokrycie end-to-end dla wdrożeń korporacyjnych
+#### Zmieniono
+- **Postępy w nauce**: Lepsze uwzględnienie bezpieczeństwa i monitorowania w całym kursie
+- **Jakość dokumentacji**: Spójne standardy najwyższej jakości (95-97%) w nowych lekcjach
+- **Wzorce produkcyjne**: Kompleksowe omówienie wdrożeń korporacyjnych od początku do końca
 
-#### Usprawnienia
-- **Doświadczenie dewelopera**: Jasna ścieżka od rozwoju do monitorowania produkcji
-- **Standardy bezpieczeństwa**: Profesjonalne wzorce uwierzytelniania i zarządzania sekretami
-- **Obserwowalność**: Pełna integracja Application Insights z AZD
-- **Obciążenia AI**: Specjalistyczne monitorowanie modeli Microsoft Foundry i systemów multi-agent
+#### Ulepszono
+- **Doświadczenie programisty**: Jasna ścieżka od programowania do monitorowania produkcyjnego
+- **Standardy bezpieczeństwa**: Profesjonalne wzorce uwierzytelniania i zarządzania wpisami tajnymi
+- **Obserwowalność**: Kompletna integracja Application Insights z AZD
+- **Obciążenia AI**: Wyspecjalizowane monitorowanie modeli Microsoft Foundry i systemów wieloagentowych
 
 #### Zweryfikowano
-- ✅ Wszystkie lekcje zawierają kompletny działający kod (nie tylko fragmenty)
-- ✅ Diagramy Mermaid do nauki wizualnej (łącznie 19 w 3 lekcjach)
-- ✅ Ćwiczenia praktyczne z krokami weryfikacji (łącznie 9)
-- ✅ Gotowe do produkcji szablony Bicep wdrażalne przez `azd up`
+- ✅ Wszystkie lekcje zawierają kompletny, działający kod (a nie fragmenty kodu)
+- ✅ Diagramy Mermaid ułatwiające naukę wizualną (łącznie 19 w 3 lekcjach)
+- ✅ Ćwiczenia praktyczne z etapami weryfikacji (łącznie 9)
+- ✅ Gotowe do środowiska produkcyjnego szablony Bicep możliwe do wdrożenia za pomocą `azd up`
 - ✅ Analiza kosztów i strategie optymalizacji
 - ✅ Przewodniki rozwiązywania problemów i najlepsze praktyki
-- ✅ Punkty kontrolne wiedzy z komendami weryfikującymi
+- ✅ Sprawdziany wiedzy z poleceniami weryfikacyjnymi
 
 #### Wyniki oceny dokumentacji
-- **docs/pre-deployment/application-insights.md**: - Kompleksowy przewodnik po monitorowaniu
+- **docs/pre-deployment/application-insights.md**: - Kompleksowy przewodnik monitorowania
 - **docs/getting-started/authsecurity.md**: - Profesjonalne wzorce bezpieczeństwa
-- **docs/pre-deployment/coordination-patterns.md**: - Zaawansowane architektury multi-agent
-- **Całkowita nowa zawartość**: - Spójne standardy wysokiej jakości
+- **docs/pre-deployment/coordination-patterns.md**: - Zaawansowane architektury wieloagentowe
+- **Ogólnie: nowa zawartość**: - Spójne, wysokie standardy jakości
 
 #### Implementacja techniczna
-- **Application Insights**: Log Analytics + niestandardowa telemetria + rozproszony tracing
-- **Uwierzytelnianie**: Zarządzana tożsamość + Key Vault + wzorce RBAC
-- **Multi-Agent**: Service Bus + Cosmos DB + Container Apps + orkiestracja
-- **Monitorowanie**: Metryki na żywo + zapytania Kusto + alerty + pulpity
-- **Zarządzanie kosztami**: Strategie próbkowania, polityki retencji, kontrola budżetu
+- **Application Insights**: Log Analytics + niestandardowa telemetria + śledzenie rozproszone
+- **Uwierzytelnianie**: Tożsamość zarządzana + Key Vault + wzorce RBAC
+- **Wielu agentów**: Service Bus + Cosmos DB + Container Apps + orkiestracja
+- **Monitorowanie**: Metryki na żywo + zapytania Kusto + alerty + pulpity nawigacyjne
+- **Zarządzanie kosztami**: Strategie próbkowania, zasady przechowywania, kontrola budżetu
 
 ### [v3.7.0] - 2025-11-19
 
-#### Poprawa jakości dokumentacji i nowy przykład Microsoft Foundry Models
-**Ta wersja poprawia jakość dokumentacji w całym repozytorium oraz dodaje kompletny przykład wdrożenia Microsoft Foundry Models z interfejsem czatu gpt-4.1.**
+#### Udoskonalenia jakości dokumentacji i przykład wykorzystujący nowe modele Microsoft Foundry
+**Ta wersja poprawia jakość dokumentacji w całym repozytorium i dodaje kompletny przykład wdrożenia Microsoft Foundry Models z interfejsem czatu gpt-4.1.**
 
 #### Dodano
-- **🤖 Przykład czatu Microsoft Foundry Models**: Kompletny deployment gpt-4.1 z działającą implementacją w `examples/azure-openai-chat/`:
-  - Kompletną infrastrukturę Microsoft Foundry Models (wdrożenie modelu gpt-4.1)
-  - Interfejs chat w wierszu poleceń Python z historią konwersacji
-  - Integrację Key Vault do bezpiecznego przechowywania kluczy API
-  - Śledzenie użycia tokenów i szacowanie kosztów
-  - Ograniczanie szybkości i obsługa błędów
-  - Kompleksowy README z przewodnikiem wdrożenia 35-45 minut
-  - 11 plików gotowych do produkcji (szablony Bicep, aplikacja Python, konfiguracja)
-- **📚 Ćwiczenia dokumentacyjne**: Dodano praktyczne ćwiczenia do przewodnika konfiguracyjnego:
-  - Ćwiczenie 1: Konfiguracja wielośrodowiskowa (15 minut)
+- **🤖 Przykład czatu Microsoft Foundry Models**: Kompletne wdrożenie gpt-4.1 z działającą implementacją w `examples/azure-openai-chat/`:
+  - Kompletna infrastruktura Microsoft Foundry Models (Wdrożenie modelu gpt-4.1)
+  - Interfejs czatu wiersza poleceń w Pythonie z historią konwersacji
+  - Integracja z Key Vault w celu bezpiecznego przechowywania klucza API
+  - Śledzenie wykorzystania tokenów i szacowanie kosztów
+  - Ograniczanie szybkości żądań i obsługa błędów
+  - Kompleksowy plik README z przewodnikiem wdrożeniowym na 35–45 minut
+  - 11 plików gotowych do użycia w środowisku produkcyjnym (Szablony Bicep, aplikacja w Pythonie, konfiguracja)
+- **📚 Ćwiczenia dokumentacyjne**: Dodano praktyczne ćwiczenia do przewodnika konfiguracji:
+  - Ćwiczenie 1: Konfiguracja wielu środowisk (15 minut)
   - Ćwiczenie 2: Praktyka zarządzania sekretami (10 minut)
-  - Jasne kryteria sukcesu i kroki weryfikacyjne
-- **✅ Weryfikacja wdrożenia**: Dodano sekcję w przewodniku wdrożenia:
-  - Procedury kontroli stanu zdrowia
-  - Lista kryteriów sukcesu
-  - Oczekiwane wyniki dla wszystkich poleceń wdrożenia
-  - Szybkie odniesienie do rozwiązywania problemów
+  - Jasne kryteria powodzenia i kroki weryfikacji
+- **✅ Weryfikacja wdrożenia**: Dodano sekcję weryfikacji do przewodnika wdrażania:
+  - Procedury sprawdzania kondycji
+  - Lista kontrolna kryteriów powodzenia
+  - Oczekiwane wyniki wszystkich poleceń wdrażania
+  - Skrócona instrukcja rozwiązywania problemów
 
-#### Ulepszono
-- **examples/README.md**: Zaktualizowano do jakości poziomu A (93%):
+#### Udoskonalono
+- **Przykłady/README.md**: Zaktualizowano do jakości na poziomie A (93%):
   - Dodano azure-openai-chat do wszystkich odpowiednich sekcji
   - Zaktualizowano liczbę lokalnych przykładów z 3 do 4
   - Dodano do tabeli przykładów aplikacji AI
-  - Zintegrowano z szybkim startem dla użytkowników średniozaawansowanych
-  - Dodano do sekcji szablonów Microsoft Foundry
-  - Zaktualizowano macierz porównawczą i sekcje wyszukiwania technologii
-- **Jakość dokumentacji**: Poprawiona B+ (87%) → A- (92%) w całym folderze z dokumentacją:
-  - Dodano oczekiwane wyniki do krytycznych przykładów poleceń
-  - Uwzględniono kroki weryfikacyjne dla zmian konfiguracji
-  - Ulepszono naukę praktyczną za pomocą ćwiczeń praktycznych
+  - Zintegrowano z sekcją Szybki start dla użytkowników średnio zaawansowanych
+  - Dodano do sekcji Szablony Microsoft Foundry
+  - Zaktualizowano macierz porównawczą i sekcje dotyczące wyszukiwania technologii
+- **Jakość dokumentacji**: Ulepszono z B+ (87%) → A- (92%) w folderze docs:
+  - Dodano oczekiwane wyniki do przykładów najważniejszych poleceń
+  - Uwzględniono kroki weryfikacji zmian konfiguracji
+  - Ulepszono naukę przez praktyczne ćwiczenia
 
-#### Zmiany
-- **Postęp w nauce**: Lepsza integracja przykładów AI dla użytkowników na poziomie średniozaawansowanym
-- **Struktura dokumentacji**: Bardziej praktyczne ćwiczenia z jasnymi efektami
-- **Proces weryfikacji**: Dodano wyraźne kryteria sukcesu do kluczowych procesów
+#### Zmieniono
+- **Ścieżka nauki**: Lepsza integracja przykładów AI dla osób uczących się na poziomie średnio zaawansowanym
+- **Struktura dokumentacji**: Bardziej praktyczne ćwiczenia z jasno określonymi rezultatami
+- **Proces weryfikacji**: Dodano jawne kryteria powodzenia do kluczowych procesów
 
-#### Ulepszenia
-- **Doświadczenie dewelopera**: Wdrożenie Microsoft Foundry Models zajmuje teraz 35-45 minut (w porównaniu do 60-90 minut w przypadku złożonych alternatyw)
-- **Przejrzystość kosztów**: Jasne szacunki kosztów (50-200 USD/miesiąc) dla przykładu Microsoft Foundry Models
-- **Ścieżka nauki**: Deweloperzy AI mają wyraźny punkt startu z azure-openai-chat
-- **Standardy dokumentacji**: Spójne oczekiwane wyniki i kroki weryfikacyjne
+#### Udoskonalono
+- **Doświadczenie dewelopera**: Wdrożenie Microsoft Foundry Models trwa teraz 35–45 minut (w porównaniu z 60–90 minutami w przypadku złożonych alternatyw)
+- **Przejrzystość kosztów**: Jasne szacunki kosztów ($50-200/miesiąc) dla przykładu Microsoft Foundry Models
+- **Ścieżka nauki**: Deweloperzy AI mają jasny punkt startowy dzięki azure-openai-chat
+- **Standardy dokumentacji**: Spójne oczekiwane wyniki i kroki weryfikacji
 
 #### Zweryfikowano
-- ✅ Przykład Microsoft Foundry Models w pełni funkcjonalny z `azd up`
-- ✅ Wszystkie 11 plików implementacyjnych poprawne składniowo
-- ✅ Instrukcje w README zgodne z rzeczywistym doświadczeniem wdrożenia
-- ✅ Linki dokumentacji zaktualizowane w ponad 8 miejscach
-- ✅ Indeks przykładów dokładnie odzwierciedla 4 lokalne przykłady
-- ✅ Brak zduplikowanych linków zewnętrznych w tabelach
-- ✅ Wszystkie odniesienia nawigacyjne poprawne
+- ✅ Przykład Microsoft Foundry Models działa w pełni z `azd up`
+- ✅ Wszystkie 11 plików implementacji jest poprawnych składniowo
+- ✅ Instrukcje w pliku README odpowiadają rzeczywistemu przebiegowi wdrożenia
+- ✅ Zaktualizowano odnośniki do dokumentacji w ponad 8 miejscach
+- ✅ Indeks przykładów poprawnie odzwierciedla 4 lokalne przykłady
+- ✅ W tabelach nie ma zduplikowanych zewnętrznych odnośników
+- ✅ Wszystkie odnośniki nawigacyjne są poprawne
 
-#### Wdrożenie techniczne
-- **Architektura Microsoft Foundry Models**: wzorzec gpt-4.1 + Key Vault + Container Apps
-- **Bezpieczeństwo**: Obsługa Managed Identity, sekretów w Key Vault
-- **Monitorowanie**: integracja Application Insights
-- **Zarządzanie kosztami**: śledzenie tokenów i optymalizacja zużycia
-- **Wdrożenie**: pojedyncze polecenie `azd up` do pełnej konfiguracji
+#### Implementacja techniczna
+- **Architektura Microsoft Foundry Models**: Wzorzec gpt-4.1 + Key Vault + Container Apps
+- **Zabezpieczenia**: Gotowość do użycia tożsamości zarządzanej, sekrety w Key Vault
+- **Monitorowanie**: Integracja z Application Insights
+- **Zarządzanie kosztami**: Śledzenie tokenów i optymalizacja wykorzystania
+- **Wdrażanie**: Pojedyncze `azd up` polecenie do pełnej konfiguracji
 
 ### [v3.6.0] - 2025-11-19
 
-#### Główna aktualizacja: Przykłady wdrożeń aplikacji kontenerowych
-**Ta wersja wprowadza kompleksowe, gotowe do produkcji przykłady wdrożeń aplikacji kontenerowych za pomocą Azure Developer CLI (AZD), z pełną dokumentacją i integracją w ścieżce nauki.**
+#### Duża aktualizacja: przykłady wdrażania aplikacji kontenerowych
+**Ta wersja wprowadza kompleksowe, gotowe do użycia w środowisku produkcyjnym przykłady wdrażania aplikacji kontenerowych za pomocą Azure Developer CLI (AZD), wraz z pełną dokumentacją i integracją ze ścieżką nauki.**
 
 #### Dodano
-- **🚀 Przykłady aplikacji kontenerowych**: nowe lokalne przykłady w `examples/container-app/`:
-  - [Przewodnik główny](examples/container-app/README.md): Kompleksowy przegląd wdrożeń kontenerowych, szybki start, produkcja i zaawansowane wzorce
-  - [Prosty API Flask](../../examples/container-app/simple-flask-api): Przyjazny dla początkujących REST API z funkcją skalowania do zera, sondami zdrowia, monitorowaniem i rozwiązywaniem problemów
-  - [Architektura mikroserwisów](../../examples/container-app/microservices): Gotowe do produkcji wdrożenie multi-serwisowe (API Gateway, Produkt, Zamówienie, Użytkownik, Powiadomienie), asynchroniczne przesyłanie wiadomości, Service Bus, Cosmos DB, Azure SQL, rozproszone śledzenie, wdrożenia blue-green/canary
-- **Najlepsze praktyki**: bezpieczeństwo, monitorowanie, optymalizacja kosztów i zalecenia CI/CD dla obciążeń kontenerowych
-- **Przykładowy kod**: kompletny `azure.yaml`, szablony Bicep i implementacje usług w wielu językach (Python, Node.js, C#, Go)
-- **Testowanie i rozwiązywanie problemów**: scenariusze testowe end-to-end, polecenia monitorowania, wskazówki rozwiązywania problemów
+- **🚀 Przykłady aplikacji kontenerowych**: Nowe lokalne przykłady w `examples/container-app/`:
+  - [Główny przewodnik](examples/container-app/README.md): Kompleksowy przegląd wdrożeń konteneryzowanych, szybki start, wzorce produkcyjne i zaawansowane
+  - [Proste API Flask](../../examples/container-app/simple-flask-api): Przyjazne dla początkujących REST API z możliwością skalowania do zera, sondami kondycji, monitorowaniem i rozwiązywaniem problemów
+  - [Architektura mikrousług](../../examples/container-app/microservices): Wdrożenie wielu usług gotowe do użycia w środowisku produkcyjnym (brama API, Product, Order, User, Notification), komunikacja asynchroniczna, Service Bus, Cosmos DB, Azure SQL, śledzenie rozproszone, wdrożenia blue-green/kanarkowe
+- **Najlepsze praktyki**: Zabezpieczenia, monitorowanie, optymalizacja kosztów oraz CI/CD dla obciążeń konteneryzowanych
+- **Przykłady kodu**: Kompletne `azure.yaml`, szablony Bicep i implementacje usług w wielu językach (Python, Node.js, C#, Go)
+- **Testowanie i rozwiązywanie problemów**: Scenariusze testów kompleksowych, polecenia monitorowania, wskazówki dotyczące rozwiązywania problemów
 
-#### Zmiany
-- **README.md**: zaktualizowano o funkcję i linki do nowych przykładów aplikacji kontenerowych w sekcji "Local Examples - Container Applications"
-- **examples/README.md**: zaktualizowano, aby podkreślić przykłady aplikacji kontenerowych, dodać wpisy do macierzy porównawczej i zaktualizować odniesienia do technologii/architektury
-- **Zarys kursu i przewodnik nauki**: zaktualizowano o odniesienia do nowych przykładów aplikacji kontenerowych i wzorców wdrożeniowych w odpowiednich rozdziałach
+#### Zmieniono
+- **README.md**: Zaktualizowano, aby uwzględnić nowe przykłady aplikacji kontenerowych i odsyłać do nich w sekcji „Przykłady lokalne — aplikacje kontenerowe”
+- **Przykłady/README.md**: Zaktualizowano, aby wyróżnić przykłady aplikacji kontenerowych, dodać pozycje do macierzy porównawczej i zaktualizować informacje o technologiach/odnośniki do architektury
+- **Konspekt kursu i przewodnik do nauki**: Zaktualizowano, aby odwoływać się do nowych przykładów aplikacji kontenerowych i wzorców wdrażania w odpowiednich rozdziałach
 
 #### Zweryfikowano
-- ✅ Wszystkie nowe przykłady wdrażalne za pomocą `azd up` i zgodne z najlepszymi praktykami
-- ✅ Linki krzyżowe w dokumentacji i nawigacja zaktualizowane
-- ✅ Przykłady obejmują scenariusze od początkujących do zaawansowanych, w tym mikroserwisy produkcyjne
+- ✅ Wszystkie nowe przykłady można wdrożyć za pomocą `azd up` i są zgodne z najlepszymi praktykami
+- ✅ Zaktualizowano odnośniki między dokumentami i nawigację
+- ✅ Przykłady obejmują scenariusze od początkujących po zaawansowane, w tym produkcyjne mikrousługi
 
 #### Uwagi
-- **Zakres**: Tylko dokumentacja i przykłady w języku angielskim
-- **Kolejne kroki**: Rozszerzenie o dodatkowe zaawansowane wzorce kontenerowe i automatyzację CI/CD w przyszłych wydaniach
+- **Zakres**: Tylko angielska dokumentacja i przykłady
+- **Następne kroki**: Rozszerzenie o dodatkowe zaawansowane wzorce kontenerowe i automatyzację/CI/CD w przyszłych wydaniach
 
 ### [v3.5.0] - 2025-11-19
 
-#### Rebranding produktu: Microsoft Foundry
-**Ta wersja wprowadza kompleksową zmianę nazwy produktu z "Microsoft Foundry" na "Microsoft Foundry" we wszystkich anglojęzycznych materiałach, odzwierciedlając oficjalny rebranding Microsoft.**
+#### Zmiana nazwy produktu: Microsoft Foundry
+**Ta wersja wprowadza kompleksową zmianę nazwy produktu z „Microsoft Foundry” na „Microsoft Foundry” w całej angielskiej dokumentacji, odzwierciedlając oficjalną zmianę nazwy wprowadzoną przez Microsoft.**
 
-#### Zmiany
-- **🔄 Aktualizacja nazwy produktu**: Kompletny rebranding z "Microsoft Foundry" na "Microsoft Foundry"
-  - Zaktualizowano wszystkie odniesienia w anglojęzycznej dokumentacji w folderze `docs/`
+#### Zmieniono
+- **🔄 Aktualizacja nazwy produktu**: Pełna zmiana nazwy z „Microsoft Foundry” na „Microsoft Foundry”
+  - Zaktualizowano wszystkie odwołania w angielskiej dokumentacji w folderze `docs/` folderze
   - Zmieniono nazwę folderu: `docs/ai-foundry/` → `docs/microsoft-foundry/`
   - Zmieniono nazwę pliku: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Łącznie: 23 odniesienia w treści zaktualizowane w 7 plikach dokumentacji
+  - Łącznie: zaktualizowano 23 odwołania w treści w 7 plikach dokumentacji
 
 - **📁 Zmiany w strukturze folderów**:
-  - `docs/ai-foundry/` zmieniono na `docs/microsoft-foundry/`
-  - Wszystkie odniesienia krzyżowe zaktualizowane, aby odzwierciedlić nową strukturę folderów
-  - Linki nawigacyjne zweryfikowane we wszystkich dokumentach
+  - `docs/ai-foundry/` zmieniono nazwę na `docs/microsoft-foundry/`
+  - Zaktualizowano wszystkie odnośniki między dokumentami, aby odzwierciedlały nową strukturę folderów
+  - Zweryfikowano odnośniki nawigacyjne w całej dokumentacji
 
 - **📄 Zmiany nazw plików**:
   - `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-  - Wszystkie linki wewnętrzne zaktualizowane, aby wskazywały nową nazwę pliku
+  - Zaktualizowano wszystkie linki wewnętrzne, aby wskazywały nową nazwę pliku
 
 #### Zaktualizowane pliki
 - **Dokumentacja rozdziałów** (7 plików):
-  - `docs/microsoft-foundry/ai-model-deployment.md` - 3 aktualizacje linków nawigacyjnych
-  - `docs/microsoft-foundry/ai-workshop-lab.md` - 4 odniesienia nazwy produktu zaktualizowane
-  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Już używa Microsoft Foundry (z poprzednich aktualizacji)
-  - `docs/microsoft-foundry/production-ai-practices.md` - 3 odniesienia zaktualizowane (przegląd, opinie społeczności, dokumentacja)
-  - `docs/getting-started/azd-basics.md` - 4 linki krzyżowe zaktualizowane
-  - `docs/getting-started/first-project.md` - 2 linki nawigacji rozdziałów zaktualizowane
-  - `docs/getting-started/installation.md` - 2 linki do następnego rozdziału zaktualizowane
-  - `docs/troubleshooting/ai-troubleshooting.md` - 3 odniesienia zaktualizowane (nawigacja, społeczność Discord)
-  - `docs/troubleshooting/common-issues.md` - 1 link nawigacji zaktualizowany
-  - `docs/troubleshooting/debugging.md` - 1 link nawigacji zaktualizowany
+  - `docs/microsoft-foundry/ai-model-deployment.md` - Zaktualizowano 3 odnośniki nawigacyjne
+  - `docs/microsoft-foundry/ai-workshop-lab.md` - Zaktualizowano 4 odwołania do nazwy produktu
+  - `docs/microsoft-foundry/microsoft-foundry-integration.md` - Już używa nazwy Microsoft Foundry (z poprzednich aktualizacji)
+  - `docs/microsoft-foundry/production-ai-practices.md` - Zaktualizowano 3 odwołania (przegląd, opinie społeczności, dokumentacja)
+  - `docs/getting-started/azd-basics.md` - Zaktualizowano 4 odnośniki między dokumentami
+  - `docs/getting-started/first-project.md` - Zaktualizowano 2 odnośniki nawigacyjne do rozdziałów
+  - `docs/getting-started/installation.md` - Zaktualizowano 2 odnośniki do kolejnego rozdziału
+  - `docs/troubleshooting/ai-troubleshooting.md` - Zaktualizowano 3 odwołania (nawigacja, społeczność Discord)
+  - `docs/troubleshooting/common-issues.md` - Zaktualizowano 1 odnośnik nawigacyjny
+  - `docs/troubleshooting/debugging.md` - Zaktualizowano 1 odnośnik nawigacyjny
 
 - **Pliki struktury kursu** (2 pliki):
-  - `README.md` - 17 odniesień zaktualizowanych (przegląd kursu, tytuły rozdziałów, sekcja szablonów, wnioski społeczności)
-  - `course-outline.md` - 14 odniesień zaktualizowanych (przegląd, cele nauki, zasoby rozdziału)
+  - `README.md` - Zaktualizowano 17 odwołań (przegląd kursu, tytuły rozdziałów, sekcja szablonów, informacje od społeczności)
+  - `course-outline.md` - Zaktualizowano 14 odwołań (przegląd, cele nauki, materiały do rozdziałów)
 
 #### Zweryfikowano
-- ✅ Brak pozostałych odniesień do folderu "ai-foundry" w dokumentacji angielskiej
-- ✅ Brak pozostałych odniesień nazwy produktu "Microsoft Foundry" w dokumentacji angielskiej
-- ✅ Wszystkie linki nawigacyjne działają z nową strukturą folderów
-- ✅ Zmiany nazw plików i folderów zakończone pomyślnie
-- ✅ Zweryfikowano odniesienia krzyżowe między rozdziałami
+- ✅ W angielskiej dokumentacji nie pozostały żadne odwołania do ścieżki folderu „ai-foundry”
+- ✅ W angielskiej dokumentacji nie pozostały żadne odwołania do nazwy produktu „Microsoft Foundry”
+- ✅ Wszystkie odnośniki nawigacyjne działają z nową strukturą folderów
+- ✅ Pomyślnie zmieniono nazwy plików i folderów
+- ✅ Zweryfikowano odnośniki między rozdziałami
 
 #### Uwagi
-- **Zakres**: Zmiany zastosowano tylko w anglojęzycznej dokumentacji w folderze `docs/`
-- **Tłumaczenia**: Foldery tłumaczeń (`translations/`) nie zostały zaktualizowane w tej wersji
+- **Zakres**: Zmiany zastosowano tylko w angielskiej dokumentacji w folderze `docs/` folderze
+- **Tłumaczenia**: Foldery z tłumaczeniami (`translations/`) nie zostały zaktualizowane w tej wersji
 - **Warsztaty**: Materiały warsztatowe (`workshop/`) nie zostały zaktualizowane w tej wersji
-- **Przykłady**: Pliki przykładów mogą nadal odwoływać się do poprzedniej nazwy (do rozwiązania w kolejnej aktualizacji)
-- **Linki zewnętrzne**: Zewnętrzne adresy URL i odniesienia do repozytorium GitHub pozostają niezmienione
+- **Przykłady**: Pliki przykładów mogą nadal zawierać poprzednie nazewnictwo (zostanie to uwzględnione w przyszłej aktualizacji)
+- **Linki zewnętrzne**: Zewnętrzne adresy URL i odwołania do repozytorium GitHub pozostają bez zmian
 
-#### Przewodnik migracji dla współautorów
-Jeśli masz lokalne gałęzie lub dokumentację odwołującą się do starej struktury:
-1. Zaktualizuj odniesienia do folderów: `docs/ai-foundry/` → `docs/microsoft-foundry/`
-2. Zaktualizuj odniesienia do plików: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
-3. Zamień nazwę produktu: "Microsoft Foundry" → "Microsoft Foundry"
-4. Sprawdź, czy wszystkie wewnętrzne linki w dokumentacji działają poprawnie
+#### Przewodnik migracji dla współtwórców
+Jeśli masz lokalne gałęzie lub dokumentację odwołującą się do poprzedniej struktury:
+1. Zaktualizuj odwołania do folderów: `docs/ai-foundry/` → `docs/microsoft-foundry/`
+2. Zaktualizuj odwołania do plików: `azure-ai-foundry-integration.md` → `microsoft-foundry-integration.md`
+3. Zastąp nazwę produktu: „Microsoft Foundry” → „Microsoft Foundry”
+4. Sprawdź, czy wszystkie wewnętrzne odnośniki do dokumentacji nadal działają
 
 ---
 
 ### [v3.4.0] - 2025-10-24
 
-#### Poprawki i usprawnienia podglądu infrastruktury oraz walidacji
-**Ta wersja wprowadza kompleksowe wsparcie dla nowej funkcji podglądu Azure Developer CLI oraz poprawia doświadczenia użytkowników warsztatów.**
+#### Udoskonalenia podglądu infrastruktury i weryfikacji
+**Ta wersja wprowadza kompleksową obsługę nowej funkcji podglądu w Azure Developer CLI i poprawia komfort korzystania z warsztatów.**
 
 #### Dodano
 - **🧪 Dokumentacja funkcji azd provision --preview**: Kompleksowe omówienie nowej funkcji podglądu infrastruktury
-  - Odniesienia do poleceń i przykłady użycia w ściągawce
-  - Szczegóły integracji w przewodniku provisioningowym z przypadkami użycia i korzyściami
-  - Integracja kontroli wstępnej dla bezpieczniejszej walidacji wdrożenia
-  - Aktualizacje przewodnika startowego z praktykami zapewniającymi bezpieczeństwo wdrożenia
-- **🚧 Baner statusu warsztatu**: Profesjonalny baner HTML wskazujący status rozwoju warsztatu
-  - Gradientowy wzór z wskaźnikami postępu dla jasnej komunikacji z użytkownikiem
-  - Znacznik czasu ostatniej aktualizacji dla przejrzystości
-  - Responsywny design dla urządzeń mobilnych
+  - Informacje o poleceniu i przykłady użycia w ściągawce
+  - Szczegółowa integracja z przewodnikiem aprowizacji wraz z przypadkami użycia i korzyściami
+  - Integracja kontroli przed wdrożeniem na potrzeby bezpieczniejszej weryfikacji wdrożenia
+  - Aktualizacje przewodnika dla początkujących, obejmujące praktyki wdrażania stawiające bezpieczeństwo na pierwszym miejscu
+- **🚧 Baner informujący o stanie warsztatów**: Profesjonalny baner HTML informujący o stanie prac nad warsztatami
+  - Gradientowy projekt ze wskaźnikami prac, ułatwiający jasne przekazywanie informacji użytkownikom
+  - Znacznik czasu ostatniej aktualizacji zapewniający przejrzystość
+  - Responsywny projekt dostosowany do urządzeń mobilnych
 
-#### Ulepszenia
-- **Bezpieczeństwo infrastruktury**: Funkcja podglądu zintegrowana we wszystkich dokumentach wdrożeniowych
-- **Walidacja przed wdrożeniem**: Skrypty automatyczne teraz zawierają testy podglądu infrastruktury
-- **Przepływ pracy dewelopera**: Zaktualizowane sekwencje poleceń uwzględniające podgląd jako najlepszą praktykę
-- **Doświadczenie warsztatu**: Jasne komunikaty o statusie rozwoju treści dla użytkowników
+#### Ulepszono
+- **Bezpieczeństwo infrastruktury**: Funkcję podglądu zintegrowano z dokumentacją wdrażania
+- **Weryfikacja przed wdrożeniem**: Zautomatyzowane skrypty obejmują teraz testowanie podglądu infrastruktury
+- **Przepływ pracy dewelopera**: Zaktualizowano sekwencje poleceń, aby uwzględnić podgląd jako najlepszą praktykę
+- **Korzystanie z warsztatów**: Jasno określono oczekiwania użytkowników dotyczące stanu prac nad materiałami
 
-#### Zmiany
-- **Najlepsze praktyki wdrożeniowe**: Zalecany obecnie przepływ pracy rozpoczynający się od podglądu
-- **Przepływ dokumentacji**: Walidacja infrastruktury przeniesiona na wcześniejszy etap nauki
-- **Prezentacja warsztatu**: Profesjonalna komunikacja statusu z jasnym harmonogramem rozwoju
+#### Zmieniono
+- **Najlepsze praktyki wdrażania**: Zalecanym podejściem jest teraz przepływ pracy z podglądem na pierwszym miejscu
+- **Przebieg dokumentacji**: Walidację infrastruktury przeniesiono na wcześniejszy etap nauki
+- **Prezentacja warsztatów**: Profesjonalna informacja o stanie prac z jasno określonym harmonogramem
 
-#### Ulepszenia
-- **Podejście bezpieczeństwa**: Zmiany infrastruktury można teraz zweryfikować przed wdrożeniem
-- **Współpraca zespołowa**: Wyniki podglądu można udostępniać do przeglądu i zatwierdzenia
-- **Świadomość kosztów**: Lepsze zrozumienie kosztów zasobów przed provisioningiem
-- **Minimalizacja ryzyka**: Mniej niepowodzeń wdrożenia dzięki wcześniejszej walidacji
+#### Udoskonalono
+- **Podejście stawiające bezpieczeństwo na pierwszym miejscu**: Zmiany w infrastrukturze można teraz zweryfikować przed wdrożeniem
+- **Współpraca zespołowa**: Można udostępniać wyniki podglądu do przeglądu i zatwierdzenia
+- **Świadomość kosztów**: Lepsze zrozumienie kosztów zasobów przed ich aprowizacją
+- **Ograniczanie ryzyka**: Mniej nieudanych wdrożeń dzięki wcześniejszej weryfikacji
 
 #### Implementacja techniczna
-- **Integracja wielu dokumentów**: Funkcja podglądu opisana w 4 kluczowych plikach
+- **Integracja z wieloma dokumentami**: Funkcję podglądu opisano w 4 kluczowych plikach
 - **Wzorce poleceń**: Spójna składnia i przykłady w całej dokumentacji
-- **Integracja najlepszych praktyk**: Podgląd uwzględniony w procesach walidacji i skryptach
-- **Wskaźniki wizualne**: Wyraźne oznaczenia NOWEJ funkcji dla łatwiejszego znalezienia
+- **Integracja najlepszych praktyk**: Podgląd uwzględniono w przepływach pracy i skryptach weryfikacyjnych
+- **Wskaźniki wizualne**: Wyraźne oznaczenia NOWOŚCI ułatwiające odnalezienie funkcji
 
-#### Infrastruktura warsztatu
-- **Komunikacja statusu**: Profesjonalny baner HTML z gradientowym stylem
-- **Doświadczenie użytkownika**: Jasny komunikat o statusie rozwoju zapobiega nieporozumieniom
-- **Profesjonalna prezentacja**: Utrzymuje wiarygodność repozytorium i ustawia oczekiwania
-- **Przejrzystość harmonogramu**: Znacznik czasu ostatniej aktualizacji październik 2025 dla odpowiedzialności
+#### Infrastruktura warsztatów
+- **Przekazywanie informacji o stanie**: Profesjonalny baner HTML ze stylizacją gradientową
+- **Doświadczenie użytkownika**: Jasno przedstawiony stan prac zapobiega nieporozumieniom
+- **Profesjonalna prezentacja**: Utrzymuje wiarygodność repozytorium, a zarazem jasno określa oczekiwania
+- **Przejrzystość harmonogramu**: Znacznik ostatniej aktualizacji: październik 2025 r., zapewniający rozliczalność
 
 ### [v3.3.0] - 2025-09-24
 
-#### Rozszerzone materiały warsztatowe i interaktywne doświadczenie nauki
-**Ta wersja wprowadza kompleksowe materiały warsztatowe z przeglądem w przeglądarce oraz ustrukturyzowane ścieżki nauki.**
+#### Udoskonalone materiały warsztatowe i interaktywna nauka
+**Ta wersja wprowadza kompleksowe materiały warsztatowe z interaktywnymi przewodnikami w przeglądarce i uporządkowanymi ścieżkami nauki.**
 
 #### Dodano
-- **🎥 Interaktywny przewodnik warsztatowy**: Doświadczenie warsztatowe w przeglądarce z możliwością podglądu MkDocs
-- **📝 Ustrukturyzowane instrukcje warsztatowe**: 7-etapowa ścieżka nauki od odkrycia do dostosowania
-  - 0-Wprowadzenie: Przegląd i konfiguracja warsztatu
-  - 1-Wybór-szablonu-AI: Proces odkrywania i wyboru szablonu
-  - 2-Walidacja-szablonu-AI: Procedury wdrożenia i walidacji
-  - 3-Dekonstrukcja-szablonu-AI: Zrozumienie architektury szablonu
-  - 4-Konfiguracja-szablonu-AI: Konfiguracja i personalizacja
-  - 5-Dostosowanie-szablonu-AI: Zaawansowane modyfikacje i iteracje
-  - 6-Zakończenie-infrastruktury: Sprzątanie i zarządzanie zasobami
-  - 7-Podsumowanie: Streszczenie i kolejne kroki
-- **🛠️ Narzędzia warsztatowe**: Konfiguracja MkDocs z motywem Material dla lepszego doświadczenia nauki
-- **🎯 Praktyczna ścieżka nauki**: Metodologia 3 kroków (Odkrycie → Wdrożenie → Dostosowanie)
-- **📱 Integracja GitHub Codespaces**: Płynne środowisko programistyczne
+- **🎥 Interaktywny przewodnik warsztatowy**: Warsztaty w przeglądarce z możliwością podglądu w MkDocs
+- **📝 Uporządkowane instrukcje warsztatowe**: 7-etapowa ścieżka nauki, od poznawania po dostosowywanie
+  - 0-Wprowadzenie: Omówienie warsztatów i konfiguracja
+  - 1-Wybór-szablonu-AI: Wyszukiwanie i wybór szablonu
+  - 2-Weryfikacja-szablonu-AI: Procedury wdrażania i weryfikacji
+  - 3-Analiza-szablonu-AI: Poznawanie architektury szablonu
+  - 4-Konfiguracja-szablonu-AI: Konfiguracja i dostosowywanie
+  - 5-Dostosowywanie-szablonu-AI: Zaawansowane modyfikacje i iteracje
+  - 6-Usuwanie-infrastruktury: Czyszczenie i zarządzanie zasobami
+  - 7-Podsumowanie: Podsumowanie i kolejne kroki
+- **🛠️ Narzędzia warsztatowe**: Konfiguracja MkDocs z motywem Material zapewniająca lepsze doświadczenie nauki
+- **🎯 Praktyczna ścieżka nauki**: 3-etapowa metodyka (Poznawanie → Wdrażanie → Dostosowywanie)
+- **📱 Integracja z GitHub Codespaces**: Bezproblemowa konfiguracja środowiska deweloperskiego
 
-#### Ulepszenia
-- **Laboratorium AI na warsztacie**: Rozszerzone o kompleksowe doświadczenie nauki trwające 2-3 godziny
-- **Dokumentacja warsztatowa**: Profesjonalna prezentacja z nawigacją i pomocy wizualnej
-- **Postęp w nauce**: Jasne wskazówki krok po kroku od wyboru szablonu do produkcyjnego wdrożenia
-- **Doświadczenie dewelopera**: Zintegrowane narzędzia usprawniające przepływ pracy przy tworzeniu
+#### Ulepszono
+- **Laboratorium warsztatowe AI**: Rozszerzono o kompleksową, uporządkowaną ścieżkę nauki trwającą 2–3 godziny
+- **Dokumentacja warsztatów**: Profesjonalna prezentacja z nawigacją i materiałami wizualnymi
+- **Postępy w nauce**: Jasne instrukcje krok po kroku — od wyboru szablonu po wdrożenie produkcyjne
+- **Doświadczenie dewelopera**: Zintegrowane narzędzia usprawniające przepływy pracy deweloperskiej
 
-#### Ulepszenia
-- **Dostępność**: Interfejs przeglądarki z wyszukiwaniem, funkcją kopiowania i przełącznikiem motywów
-- **Nauka we własnym tempie**: Elastyczna struktura warsztatu dostosowująca się do różnych prędkości nauki
-- **Praktyczne zastosowanie**: Realistyczne scenariusze wdrożeń szablonów AI
-- **Integracja społeczności**: Integracja Discord do wsparcia i współpracy podczas warsztatu
+#### Udoskonalono
+- **Dostępność**: Interfejs w przeglądarce z wyszukiwaniem, funkcją kopiowania i przełączaniem motywu
+- **Nauka we własnym tempie**: Elastyczna struktura warsztatów dostosowana do różnego tempa nauki
+- **Zastosowanie praktyczne**: Scenariusze wdrażania szablonów AI z życia wzięte
+- **Integracja ze społecznością**: Integracja z Discordem na potrzeby wsparcia i współpracy podczas warsztatów
 
-#### Funkcje warsztatu
-- **Wbudowane wyszukiwanie**: Szybkie znajdowanie słów kluczowych i lekcji
-- **Kopiowanie bloków kodu**: Funkcja kopiowania najechania na kody do wszystkich przykładów
-- **Przełącznik motywu**: Obsługa trybu ciemnego/jasnego dla różnych preferencji
-- **Zasoby wizualne**: Zrzuty ekranu i diagramy dla lepszego zrozumienia
-- **Integracja pomocy**: Bezpośredni dostęp do Discord dla wsparcia społecznościowego
+#### Funkcje warsztatów
+- **Wbudowane wyszukiwanie**: Szybkie wyszukiwanie słów kluczowych i lekcji
+- **Kopiowanie bloków kodu**: Funkcja kopiowania po najechaniu kursorem dla wszystkich przykładów kodu
+- **Przełączanie motywu**: Ciemny/obsługa trybu jasnego, dostosowana do różnych preferencji
+- **Materiały wizualne**: Zrzuty ekranu i diagramy ułatwiające zrozumienie
+- **Integracja pomocy**: Bezpośredni dostęp do Discorda, gdzie można uzyskać pomoc społeczności
 
 ### [v3.2.0] - 2025-09-17
 
-#### Duża restrukturyzacja nawigacji i system nauki oparty na rozdziałach
-**Ta wersja wprowadza kompleksową strukturę nauki opartą na rozdziałach z ulepszoną nawigacją w całym repozytorium.**
+#### Znacząca przebudowa nawigacji i system nauki oparty na rozdziałach
+**Ta wersja wprowadza kompleksową strukturę nauki opartą na rozdziałach oraz usprawnioną nawigację w całym repozytorium.**
 
 #### Dodano
-- **📚 System nauki oparty na rozdziałach**: Przekształcono cały kurs w 8 progresywnych rozdziałów nauki
-  - Rozdział 1: Podstawy i szybki start (⭐ - 30-45 minut)
-  - Rozdział 2: Programowanie AI w pierwszej kolejności (⭐⭐ - 1-2 godziny)
-  - Rozdział 3: Konfiguracja i uwierzytelnianie (⭐⭐ - 45-60 minut)
-  - Rozdział 4: Infrastruktura jako kod i wdrożenie (⭐⭐⭐ - 1-1,5 godziny)
-  - Rozdział 5: Wieloagentowe rozwiązania AI (⭐⭐⭐⭐ - 2-3 godziny)
-  - Rozdział 6: Walidacja i planowanie przed wdrożeniem (⭐⭐ - 1 godzina)
-  - Rozdział 7: Rozwiązywanie problemów i debugowanie (⭐⭐ - 1-1,5 godziny)
-  - Rozdział 8: Wzorce produkcyjne i korporacyjne (⭐⭐⭐⭐ - 2-3 godziny)
-- **📚 Kompleksowy system nawigacji**: Spójne nagłówki i stopki nawigacyjne we wszystkich dokumentach
-- **🎯 Śledzenie postępów**: Lista kontrolna ukończenia kursu i system weryfikacji nauki
-- **🗺️ Wskazówki dotyczące ścieżki nauki**: Jasne punkty startu dla różnych poziomów doświadczenia i celów
-- **🔗 Nawigacja krzyżowa**: Powiązane rozdziały i wymagania wstępne wyraźnie powiązane
+- **📚 System nauki oparty na rozdziałach**: Przebudowano cały kurs, dzieląc go na 8 kolejnych rozdziałów nauki
+  - Rozdział 1: Podstawy i szybki start (⭐ - 30–45 min)
+  - Rozdział 2: Programowanie z podejściem AI-first (⭐⭐ - 1–2 godz.)
+  - Rozdział 3: Konfiguracja i uwierzytelnianie (⭐⭐ - 45–60 min)
+  - Rozdział 4: Infrastruktura jako kod i wdrażanie (⭐⭐⭐ - 1–1,5 godz.)
+  - Rozdział 5: Rozwiązania wieloagentowe AI (⭐⭐⭐⭐ - 2–3 godz.)
+  - Rozdział 6: Weryfikacja i planowanie przed wdrożeniem (⭐⭐ - 1 godz.)
+  - Rozdział 7: Rozwiązywanie problemów i debugowanie (⭐⭐ - 1–1,5 godz.)
+  - Rozdział 8: Wzorce produkcyjne i korporacyjne (⭐⭐⭐⭐ - 2–3 godz.)
+- **📚 Kompleksowy system nawigacji**: Spójne nagłówki i stopki nawigacyjne w całej dokumentacji
+- **🎯 Śledzenie postępów**: Lista kontrolna ukończenia kursu i system weryfikacji wiedzy
+- **🗺Wskazówki dotyczące ścieżki nauki**: Jasno określone punkty rozpoczęcia dla różnych poziomów doświadczenia i celów
+- **🔗 Nawigacja z odsyłaczami**: Powiązane rozdziały i wymagania wstępne są wyraźnie połączone
 
-#### Ulepszenia
-- **Struktura README**: Przekształcona w ustrukturyzowaną platformę nauki z organizacją opartą na rozdziałach
-- **Nawigacja w dokumentacji**: Każda strona zawiera teraz kontekst rozdziału i wskazówki dotyczące postępu
-- **Organizacja szablonów**: Przykłady i szablony przypisane do odpowiednich rozdziałów nauki
-- **Integracja zasobów**: Ściągawki, FAQ i przewodniki nauki połączone z odpowiednimi rozdziałami
-- **Integracja warsztatów**: Laboratoria praktyczne przypisane do wielu celów nauki rozdziałów
+#### Ulepszono
+- **Strukturę README**: Przekształcono w uporządkowaną platformę nauki z organizacją opartą na rozdziałach
+- **Nawigację po dokumentacji**: Każda strona zawiera teraz informacje o rozdziale i wskazówki dotyczące dalszej nauki
+- **Organizację szablonów**: Przykłady i szablony przypisano do odpowiednich rozdziałów nauki
+- **Integrację zasobów**: Ściągi, często zadawane pytania i przewodniki do nauki powiązano z odpowiednimi rozdziałami
+- **Integrację warsztatów**: Ćwiczenia praktyczne powiązano z celami nauki wielu rozdziałów
 
-#### Zmiany
-- **Postęp w nauce**: Przesunięcie z liniowej dokumentacji do elastycznej nauki opartej na rozdziałach
-- **Umiejscowienie konfiguracji**: Przesunięcie przewodnika konfiguracyjnego do Rozdziału 3 dla lepszego przepływu nauki
-- **Integracja treści AI**: Lepsza integracja treści specyficznych dla AI w całej ścieżce nauki
-- **Treści produkcyjne**: Zaawansowane wzorce zgromadzone w Rozdziale 8 dla uczących się na poziomie korporacyjnym
+#### Zmieniono
+- **Kolejność nauki**: Zamiast liniowej dokumentacji wprowadzono elastyczną naukę opartą na rozdziałach
+- **Umiejscowienie konfiguracji**: Przeniesiono przewodnik konfiguracji do rozdziału 3, aby zapewnić lepszy tok nauki
+- **Integrację treści AI**: Lepiej zintegrowano treści dotyczące AI w całym procesie nauki
+- **Treści produkcyjne**: Zaawansowane wzorce zebrano w rozdziale 8 z myślą o osobach uczących się rozwiązań korporacyjnych
 
-#### Ulepszone
-- **Doświadczenie użytkownika**: Jasne ścieżki nawigacyjne i wskaźniki postępu w rozdziałach
-- **Dostępność**: Spójne wzorce nawigacji ułatwiające poruszanie się po kursie
-- **Profesjonalna prezentacja**: Struktura kursu w stylu uniwersyteckim, odpowiednia dla celów akademickich i korporacyjnych szkoleń
-- **Efektywność nauki**: Skrócony czas znajdowania odpowiednich treści dzięki ulepszonej organizacji
+#### Ulepszono
+- **Doświadczenie użytkownika**: Dodano czytelne ścieżki nawigacyjne i wskaźniki postępów w rozdziałach
+- **Dostępność**: Ujednolicono wzorce nawigacji, aby ułatwić poruszanie się po kursie
+- **Profesjonalną prezentację**: Wprowadzono strukturę kursu na wzór uniwersytecki, odpowiednią do szkoleń akademickich i korporacyjnych
+- **Efektywność nauki**: Skrócono czas wyszukiwania odpowiednich treści dzięki lepszej organizacji
 
 #### Implementacja techniczna
-- **Nagłówki nawigacji**: Ustandaryzowana nawigacja rozdziałowa w ponad 40 plikach dokumentacji
-- **Nawigacja w stopce**: Spójne wskazówki dotyczące postępu i wskaźniki ukończenia rozdziałów
-- **Linkowanie krzyżowe**: Kompleksowy system linków wewnętrznych łączący powiązane koncepcje
-- **Mapowanie rozdziałów**: Szablony i przykłady ściśle powiązane z celami nauki
+- **Nagłówki nawigacyjne**: Ujednolicono nawigację po rozdziałach w ponad 40 plikach dokumentacji
+- **Nawigację w stopce**: Ujednolicono wskazówki dotyczące dalszej nauki i wskaźniki ukończenia rozdziałów
+- **Linkowanie**: Wdrożono kompleksowy system linków wewnętrznych łączący powiązane zagadnienia
+- **Mapowanie rozdziałów**: Szablony i przykłady wyraźnie powiązano z celami nauki
 
-#### Ulepszenie przewodnika nauki
-- **📚 Kompleksowe cele nauki**: Przebudowany przewodnik naukowy dostosowany do systemu 8 rozdziałów
-- **🎯 Ocena oparta na rozdziałach**: Każdy rozdział zawiera konkretne cele nauki i praktyczne ćwiczenia
-- **📋 Śledzenie postępów**: Tygodniowy harmonogram nauki z mierzalnymi rezultatami i listami kontrolnymi ukończenia
-- **❓ Pytania oceniające**: Pytania weryfikujące wiedzę dla każdego rozdziału z profesjonalnymi rezultatami
-- **🛠️ Ćwiczenia praktyczne**: Ćwiczenia praktyczne z rzeczywistymi scenariuszami wdrożeń i rozwiązywania problemów
-- **📊 Postęp umiejętności**: Wyraźne przejście od podstawowych koncepcji do wzorców korporacyjnych ze skupieniem na rozwoju kariery
-- **🎓 Ramy certyfikacji**: Profesjonalne wyniki rozwoju i system uznania w społeczności
-- **⏱️ Zarządzanie harmonogramem**: Uporządkowany plan nauki na 10 tygodni z weryfikacją kamieni milowych
+#### Ulepszenie przewodnika do nauki
+- **📚 Kompleksowe cele nauki**: Przebudowano przewodnik do nauki, dostosowując go do systemu 8 rozdziałów
+- **🎯 Ocena oparta na rozdziałach**: Każdy rozdział zawiera konkretne cele nauki i ćwiczenia praktyczne
+- **📋 Śledzenie postępów**: Tygodniowy harmonogram nauki z mierzalnymi wynikami i listami kontrolnymi ukończenia
+- **❓ Pytania sprawdzające**: Pytania sprawdzające wiedzę dla każdego rozdziału, powiązane z profesjonalnymi efektami nauki
+- **🛠Ćwiczenia praktyczne**: Zajęcia praktyczne z rzeczywistymi scenariuszami wdrażania i rozwiązywania problemów
+- **📊 Rozwój umiejętności**: Jasna ścieżka od podstawowych koncepcji do wzorców korporacyjnych, z naciskiem na rozwój kariery
+- **🎓 System certyfikacji**: Efekty rozwoju zawodowego i system wyróżnień społeczności
+- **⏱Zarządzanie harmonogramem**: Ustrukturyzowany, 10-tygodniowy plan nauki z weryfikacją kamieni milowych
 
 ### [v3.1.0] - 2025-09-17
 
-#### Ulepszone rozwiązania AI z wieloma agentami
-**Ta wersja poprawia wieloagentowe rozwiązanie detaliczne dzięki lepszemu nazewnictwu agentów i ulepszonej dokumentacji.**
+#### Ulepszone rozwiązania wieloagentowe AI
+**Ta wersja udoskonala wieloagentowe rozwiązanie dla handlu detalicznego, zapewniając lepsze nazewnictwo agentów i ulepszoną dokumentację.**
 
-#### Zmiany
-- **Terminologia wieloagentowa**: Zastąpiono "agent Cora" nazwą "agent klienta" w całym rozwiązaniu wieloagentowym dla detalu dla lepszego zrozumienia
-- **Architektura agentów**: Zaktualizowano całą dokumentację, szablony ARM oraz przykłady kodu, aby używać spójnej nazwy "agent klienta"
-- **Przykłady konfiguracji**: Zmodernizowano wzorce konfiguracji agentów z nowymi konwencjami nazewnictwa
-- **Spójność dokumentacji**: Zapewniono, że wszystkie odniesienia używają profesjonalnych i opisowych nazw agentów
+#### Zmieniono
+- **Terminologię wieloagentową**: W całym wieloagentowym rozwiązaniu dla handlu detalicznego zastąpiono określenie „agent Cora” określeniem „agent Customer”, aby ułatwić zrozumienie
+- **Architekturę agentów**: Zaktualizowano całą dokumentację, szablony ARM i przykłady kodu, aby stosowały spójne nazewnictwo „Customer agent”
+- **Przykłady konfiguracji**: Unowocześniono wzorce konfiguracji agentów, stosując zaktualizowane konwencje nazewnictwa
+- **Spójność dokumentacji**: Zadbano o to, aby we wszystkich odwołaniach stosowano profesjonalne i opisowe nazwy agentów
 
-#### Ulepszenia
-- **Pakiet szablonów ARM**: Zaktualizowano retail-multiagent-arm-template z odniesieniami do agenta klienta
-- **Diagramy architektury**: Odświeżone diagramy Mermaid z nowym nazewnictwem agentów
-- **Przykłady kodu**: Klasy i przykłady implementacji w Python teraz używają nazwy CustomerAgent
-- **Zmienne środowiskowe**: Zaktualizowano wszystkie skrypty wdrożeniowe, by używały wzorców CUSTOMER_AGENT_NAME
+#### Ulepszono
+- **Pakiet szablonów ARM**: Zaktualizowano retail-multiagent-arm-template, dodając odwołania do agenta Customer
+- **Diagramy architektury**: Odświeżono diagramy Mermaid, aktualizując nazewnictwo agentów
+- **Przykłady kodu**: Klasy Pythona i przykłady implementacji używają teraz nazwy CustomerAgent
+- **Zmienne środowiskowe**: Zaktualizowano wszystkie skrypty wdrożeniowe, aby stosowały konwencje CUSTOMER_AGENT_NAME nazewnictwa
 
-#### Ulepszone
-- **Doświadczenie programisty**: Bardziej klarowne role i odpowiedzialności agentów w dokumentacji
-- **Gotowość produkcyjna**: Lepsze dostosowanie do korporacyjnych konwencji nazewnictwa
-- **Materiały edukacyjne**: Intuicyjniejsze nazewnictwo agentów na potrzeby edukacyjne
-- **Użyteczność szablonów**: Uproszczone rozumienie funkcji agentów i wzorców wdrożeniowych
+#### Ulepszono
+- **Doświadczenie programisty**: Dokumentacja jaśniej opisuje role i zakresy odpowiedzialności agentów
+- **Gotowość do wdrożeń produkcyjnych**: Lepsze dostosowanie do korporacyjnych konwencji nazewnictwa
+- **Materiały edukacyjne**: Bardziej intuicyjne nazewnictwo agentów na potrzeby nauki
+- **Użyteczność szablonów**: Uproszczono zrozumienie funkcji agentów i wzorców wdrażania
 
 #### Szczegóły techniczne
-- Zaktualizowano diagramy architektury Mermaid z odniesieniami do CustomerAgent
-- Zmieniono nazwy klas CoraAgent na CustomerAgent w przykładach Pythona
+- Zaktualizowano diagramy architektury Mermaid, dodając odwołania do CustomerAgent
+- W przykładach w Pythonie zastąpiono nazwy klas CoraAgent nazwami CustomerAgent
 - Zmieniono konfiguracje JSON szablonów ARM, aby używały typu agenta „customer”
-- Zaktualizowano zmienne środowiskowe z wzorców CORA_AGENT_* na CUSTOMER_AGENT_*
+- Zaktualizowano zmienne środowiskowe z CORA_AGENT_* na CUSTOMER_AGENT_* wzorce
 - Odświeżono wszystkie polecenia wdrożeniowe i konfiguracje kontenerów
 
 ### [v3.0.0] - 2025-09-12
 
-#### Duże zmiany - Skupienie na deweloperach AI i integracja Microsoft Foundry
-**Ta wersja przekształca repozytorium w kompleksowe źródło nauki zorientowane na AI z integracją Microsoft Foundry.**
+#### Najważniejsze zmiany — koncentracja na programistach AI i integracja z Microsoft Foundry
+**Ta wersja przekształca repozytorium w kompleksowy zasób edukacyjny poświęcony AI, zintegrowany z Microsoft Foundry.**
 
 #### Dodano
-- **🤖 Ścieżka nauki AI-first**: Całkowita przebudowa z priorytetem dla deweloperów i inżynierów AI
-- **Przewodnik integracji Microsoft Foundry**: Kompleksowa dokumentacja połączenia AZD z usługami Microsoft Foundry
-- **Wzorce wdrażania modeli AI**: Szczegółowy przewodnik wyboru modeli, konfiguracji i strategii produkcyjnego wdrożenia
-- **Laboratorium warsztatowe AI**: 2-3 godziny praktycznych warsztatów konwersji aplikacji AI na rozwiązania wdrażalne za pomocą AZD
-- **Najlepsze praktyki produkcji AI**: Wzorce gotowe na wdrożenia korporacyjne obejmujące skalowanie, monitorowanie i zabezpieczenia AI
-- **Specjalistyczny przewodnik rozwiązywania problemów AI**: Kompleksowe rozwiązywanie problemów z modelami Microsoft Foundry, Cognitive Services i wdrożeniami AI
-- **Galeria szablonów AI**: Zaprezentowana kolekcja szablonów Microsoft Foundry z oceną trudności
-- **Materiały warsztatowe**: Kompletny plan warsztatów z ćwiczeniami praktycznymi i materiałami referencyjnymi
+- **🤖 Ścieżkę nauki AI-first**: Całkowicie przebudowano, nadając priorytet programistom i inżynierom AI
+- **Przewodnik integracji z Microsoft Foundry**: Kompleksowa dokumentacja dotycząca łączenia AZD z usługami Microsoft Foundry
+- **Wzorce wdrażania modeli AI**: Szczegółowy przewodnik obejmujący wybór modeli, konfigurację i strategie wdrożeń produkcyjnych
+- **Warsztat AI**: Praktyczne, 2–3-godzinne warsztaty dotyczące przekształcania aplikacji AI w rozwiązania gotowe do wdrożenia za pomocą AZD
+- **Najlepsze praktyki dotyczące produkcyjnego AI**: Wzorce gotowe do zastosowań korporacyjnych, służące do skalowania, monitorowania i zabezpieczania obciążeń AI
+- **Przewodnik rozwiązywania problemów dotyczących AI**: Kompleksowe wskazówki dotyczące rozwiązywania problemów z modelami Microsoft Foundry, Cognitive Services i wdrażaniem AI
+- **Galeria szablonów AI**: Wyróżniona kolekcja szablonów Microsoft Foundry z ocenami złożoności
+- **Materiały warsztatowe**: Kompletna struktura warsztatów z ćwiczeniami praktycznymi i materiałami referencyjnymi
 
-#### Ulepszone
-- **Struktura README**: Skoncentrowana na deweloperach AI z 45% danych zainteresowania społeczności Microsoft Foundry Discord
-- **Ścieżki nauki**: Dedykowana ścieżka dewelopera AI obok tradycyjnych ścieżek dla studentów i inżynierów DevOps
-- **Rekomendacje szablonów**: Polecane szablony AI, w tym azure-search-openai-demo, contoso-chat i openai-chat-app-quickstart
-- **Integracja społecznościowa**: Ulepszona obsługa społeczności na Discord z kanałami i dyskusjami specyficznymi dla AI
+#### Ulepszono
+- **Strukturę README**: Skoncentrowano na programistach AI, uwzględniając dane o zainteresowaniu społeczności Microsoft Foundry na Discordzie, wynoszącym 45%
+- **Ścieżki nauki**: Oprócz tradycyjnych ścieżek dla studentów i inżynierów DevOps dodano osobną ścieżkę dla programistów AI
+- **Rekomendacje szablonów**: Wyróżniono szablony AI, w tym azure-search-openai-demo, contoso-chat i openai-chat-app-quickstart
+- **Integrację ze społecznością**: Rozszerzono pomoc społeczności na Discordzie, dodając kanały i dyskusje poświęcone AI
 
-#### Skupienie na bezpieczeństwie i produkcji
-- **Wzorce zarządzania tożsamością**: Specyficzne dla AI konfiguracje uwierzytelniania i bezpieczeństwa
-- **Optymalizacja kosztów**: Monitorowanie zużycia tokenów i kontrola budżetu dla obciążeń AI
-- **Wielo-regionowe wdrożenia**: Strategie globalnego wdrażania aplikacji AI
-- **Monitorowanie wydajności**: Specyficzne dla AI metryki i integracja z Application Insights
+#### Bezpieczeństwo i gotowość produkcyjna
+- **Wzorce tożsamości zarządzanej**: Konfiguracje uwierzytelniania i zabezpieczeń specyficzne dla AI
+- **Optymalizacja kosztów**: Śledzenie użycia tokenów i kontrola budżetu dla obciążeń AI
+- **Wdrażanie w wielu regionach**: Strategie globalnego wdrażania aplikacji AI
+- **Monitorowanie wydajności**: Metryki specyficzne dla AI i integracja z Application Insights
 
 #### Jakość dokumentacji
-- **Liniowa struktura kursu**: Logiczna progresja od podstawowych do zaawansowanych wzorców wdrażania AI
-- **Zweryfikowane URL**: Wszystkie zewnętrzne linki do repozytoriów sprawdzone i dostępne
-- **Kompletne odniesienia**: Wszystkie linki wewnętrzne w dokumentacji zweryfikowane i działające
-- **Gotowość produkcyjna**: Wzorce wdrożeń korporacyjnych z przykładami z życia
+- **Liniowa struktura kursu**: Logiczna kolejność nauki: od podstaw po zaawansowane wzorce wdrażania AI
+- **Zweryfikowane adresy URL**: Sprawdzono, czy wszystkie linki do zewnętrznych repozytoriów są poprawne i dostępne
+- **Kompletne materiały referencyjne**: Sprawdzono poprawność i działanie wszystkich linków do dokumentacji wewnętrznej
+- **Gotowość produkcyjna**: Korporacyjne wzorce wdrażania wraz z przykładami z rzeczywistych zastosowań
 
 ### [v2.0.0] - 2025-09-09
 
-#### Duże zmiany - Restrukturyzacja repozytorium i ulepszenie profesjonalizmu
-**Ta wersja to znacząca przebudowa struktury repozytorium i prezentacji treści.**
+#### Najważniejsze zmiany — przebudowa repozytorium i profesjonalne ulepszenia
+**Ta wersja wprowadza znaczącą przebudowę struktury repozytorium i sposobu prezentacji treści.**
 
 #### Dodano
-- **Struktura uczenia się**: Wszystkie strony dokumentacji zawierają teraz sekcje Wprowadzenie, Cele nauki i Wyniki nauki
-- **System nawigacji**: Dodano linki Poprzednia/Następna lekcja we wszystkich dokumentach dla ukierunkowanego postępu nauki
-- **Przewodnik nauki**: Kompleksowy study-guide.md z celami nauki, ćwiczeniami praktycznymi i materiałami do oceny
-- **Profesjonalna prezentacja**: Usunięto wszystkie ikony emoji dla lepszej dostępności i profesjonalnego wyglądu
-- **Ulepszona struktura treści**: Poprawiona organizacja i przepływ materiałów edukacyjnych
+- **Ustrukturyzowane ramy nauki**: Wszystkie strony dokumentacji zawierają teraz sekcje Wprowadzenie, Cele nauki i Efekty nauki
+- **System nawigacji**: Dodano linki do poprzedniej/i następnej lekcji w całej dokumentacji, aby ułatwić naukę według wskazanej kolejności
+- **Przewodnik do nauki**: Dodano kompleksowy plik study-guide.md z celami nauki, ćwiczeniami i materiałami do oceny
+- **Profesjonalną prezentację**: Usunięto wszystkie ikony emoji, aby poprawić dostępność i profesjonalny wygląd
+- **Ulepszoną strukturę treści**: Udoskonalono organizację i układ materiałów edukacyjnych
 
-#### Zmiany
-- **Format dokumentacji**: Ustandaryzowano całą dokumentację z jednolitą strukturą skupioną na nauce
-- **Przepływ nawigacji**: Wdrożono logiczną kolejność przez wszystkie materiały szkoleniowe
-- **Prezentacja treści**: Usunięto ozdobniki na rzecz jasnego, profesjonalnego formatowania
-- **Struktura linków**: Zaktualizowano wszystkie linki wewnętrzne w celu wsparcia nowego systemu nawigacji
+#### Zmieniono
+- **Format dokumentacji**: Ujednolicono format całej dokumentacji, stosując spójną strukturę ukierunkowaną na naukę
+- **Przebieg nawigacji**: Wprowadzono logiczną kolejność przechodzenia przez wszystkie materiały edukacyjne
+- **Prezentację treści**: Zastąpiono elementy dekoracyjne przejrzystym, profesjonalnym formatowaniem
+- **Strukturę linków**: Zaktualizowano wszystkie linki wewnętrzne, aby obsługiwały nowy system nawigacji
 
-#### Ulepszone
-- **Dostępność**: Usunięto zależności od emoji dla lepszej kompatybilności z czytnikami ekranu
-- **Profesjonalny wygląd**: Czysta prezentacja w stylu akademickim, odpowiednia dla nauki akademickiej i korporacyjnej
-- **Doświadczenie nauki**: Ustrukturyzowane podejście z jasnymi celami i wynikami dla każdej lekcji
-- **Organizacja treści**: Lepszy logiczny przepływ i połączenia między powiązanymi tematami
+#### Ulepszono
+- **Dostępność**: Usunięto zależność od emoji, aby poprawić zgodność z czytnikami ekranu
+- **Profesjonalny wygląd**: Wprowadzono przejrzystą prezentację w stylu akademickim, odpowiednią do nauki w środowisku korporacyjnym
+- **Doświadczenie edukacyjne**: Zastosowano ustrukturyzowane podejście z jasno określonymi celami i efektami każdej lekcji
+- **Organizację treści**: Usprawniono logiczny układ i powiązania między pokrewnymi tematami
 
 ### [v1.0.0] - 2025-09-09
 
-#### Wydanie początkowe - Kompleksowe repozytorium nauki AZD
+#### Pierwsze wydanie — kompleksowe repozytorium materiałów edukacyjnych AZD
 
 #### Dodano
-- **Podstawowa struktura dokumentacji**
-  - Kompletny przewodnik rozpoczynający
-  - Kompletna dokumentacja wdrożeń i provisioningu
-  - Szczegółowe zasoby rozwiązywania problemów i przewodniki debugowania
+- **Podstawową strukturę dokumentacji**
+  - Kompletną serię przewodników dla początkujących
+  - Kompleksową dokumentację wdrażania i aprowizacji
+  - Szczegółowe materiały dotyczące rozwiązywania problemów i debugowania
   - Narzędzia i procedury weryfikacji przed wdrożeniem
 
-- **Moduł rozpoczynający**
-  - Podstawy AZD: podstawowe koncepcje i terminologia
-  - Przewodnik instalacji: instrukcje konfiguracji specyficzne dla platformy
-  - Przewodnik konfiguracyjny: konfiguracja środowiska i uwierzytelnianie
-  - Pierwszy projekt: krok po kroku nauka praktyczna
+- **Moduł dla początkujących**
+  - Podstawy AZD: kluczowe pojęcia i terminologia
+  - Przewodnik instalacji: instrukcje konfiguracji właściwe dla danej platformy
+  - Przewodnik konfiguracji: konfiguracja środowiska i uwierzytelnianie
+  - Samouczek pierwszego projektu: praktyczna nauka krok po kroku
 
-- **Moduł wdrożenia i provisioningu**
-  - Przewodnik wdrożenia: dokumentacja kompletnego przepływu pracy
-  - Przewodnik provisioningu: infrastruktura jako kod z użyciem Bicep
-  - Najlepsze praktyki wdrożeń produkcyjnych
+- **Moduł wdrażania i aprowizacji**
+  - Przewodnik wdrażania: pełna dokumentacja przepływu pracy
+  - Przewodnik aprowizacji: infrastruktura jako kod z użyciem Bicep
+  - Najlepsze praktyki dotyczące wdrożeń produkcyjnych
   - Wzorce architektury wielousługowej
 
 - **Moduł weryfikacji przed wdrożeniem**
-  - Planowanie pojemności: weryfikacja dostępności zasobów Azure
-  - Wybór SKU: kompleksowe wskazówki dotyczące poziomów usług
-  - Kontrole wstępne: automatyczne skrypty weryfikacyjne (PowerShell i Bash)
+  - Planowanie pojemności: weryfikacja dostępności zasobów platformy Azure
+  - Wybór jednostki SKU: kompleksowe wskazówki dotyczące poziomów usług
+  - Kontrole przed wdrożeniem: zautomatyzowane skrypty weryfikacyjne (PowerShell i Bash)
   - Narzędzia do szacowania kosztów i planowania budżetu
 
 - **Moduł rozwiązywania problemów**
-  - Najczęstsze problemy: często napotykane błędy i ich rozwiązania
+  - Typowe problemy: często napotykane trudności i ich rozwiązania
   - Przewodnik debugowania: systematyczne metody rozwiązywania problemów
-  - Zaawansowane techniki diagnostyczne i narzędzia
-  - Monitorowanie wydajności i optymalizacja
+  - Zaawansowane techniki i narzędzia diagnostyczne
+  - Monitorowanie i optymalizacja wydajności
 
-- **Zasoby i odniesienia**
-  - Cheat Sheet poleceń: szybkie odwołanie do podstawowych poleceń
-  - Glosariusz: pełne definicje terminów i akronimów
-  - FAQ: szczegółowe odpowiedzi na często zadawane pytania
-  - Linki do zasobów zewnętrznych i połączenia ze społecznością
+- **Materiały i źródła**
+  - Ściąga poleceń: szybkie zestawienie najważniejszych poleceń
+  - Słowniczek: kompleksowe definicje terminów i skrótów
+  - Często zadawane pytania: szczegółowe odpowiedzi na typowe pytania
+  - Linki do zewnętrznych zasobów i kontakty ze społecznością
 
 - **Przykłady i szablony**
-  - Przykład prostej aplikacji internetowej
-  - Szablon wdrożenia statycznej strony WWW
+  - Przykładowa prosta aplikacja internetowa
+  - Szablon wdrożenia witryny statycznej
   - Konfiguracja aplikacji kontenerowej
-  - Wzorce integracji baz danych
-  - Przykłady architektury mikroserwisów
+  - Wzorce integracji z bazą danych
+  - Przykłady architektury mikrousług
   - Implementacje funkcji bezserwerowych
 
-#### Cechy
-- **Wsparcie wieloplatformowe**: Przewodniki instalacji i konfiguracji dla Windows, macOS i Linux
-- **Różne poziomy umiejętności**: Treści przeznaczone dla studentów i profesjonalnych programistów
-- **Praktyczne podejście**: Przykłady praktyczne i scenariusze z życia
-- **Kompleksowe pokrycie**: Od podstawowych koncepcji do zaawansowanych wzorców korporacyjnych
-- **Bezpieczeństwo na pierwszym miejscu**: Najlepsze praktyki bezpieczeństwa w całym materiale
-- **Optymalizacja kosztów**: Wskazówki dotyczące efektywnych kosztowo wdrożeń i zarządzania zasobami
+#### Funkcje
+- **Obsługa wielu platform**: Przewodniki instalacji i konfiguracji dla systemów Windows, macOS i Linux
+- **Różne poziomy umiejętności**: Treści przeznaczone dla odbiorców od studentów po zawodowych programistów
+- **Praktyczne podejście**: Ćwiczenia praktyczne i scenariusze z rzeczywistego świata
+- **Kompleksowy zakres**: Od podstawowych pojęć po zaawansowane wzorce korporacyjne
+- **Podejście stawiające bezpieczeństwo na pierwszym miejscu**: Najlepsze praktyki dotyczące bezpieczeństwa uwzględniono w całym materiale
+- **Optymalizacja kosztów**: Wskazówki dotyczące ekonomicznych wdrożeń i zarządzania zasobami
 
 #### Jakość dokumentacji
-- **Szczegółowe przykłady kodu**: Praktyczne, przetestowane fragmenty kodu
-- **Instrukcje krok po kroku**: Jasne, wykonalne wskazówki
-- **Kompleksowe obsługiwanie błędów**: Rozwiązywanie problemów z typowymi błędami
-- **Integracja najlepszych praktyk**: Standardy branżowe i rekomendacje
-- **Kompatybilność wersji**: Aktualne zgodne z najnowszymi usługami Azure i funkcjami azd
+- **Szczegółowe przykłady kodu**: Praktyczne, przetestowane przykłady kodu
+- **Instrukcje krok po kroku**: Jasne, praktyczne wskazówki
+- **Kompleksowa obsługa błędów**: Rozwiązywanie typowych problemów
+- **Uwzględnienie najlepszych praktyk**: Standardy i zalecenia branżowe
+- **Zgodność wersji**: Aktualne informacje o najnowszych usługach platformy Azure i funkcjach azd
 
 ## Planowane przyszłe ulepszenia
 
-### Wersja 3.1.0 (planowana)
-#### Rozszerzenie platformy AI
-- **Wsparcie wielu modeli**: Wzorce integracji dla Hugging Face, Azure Machine Learning i modeli niestandardowych
-- **Frameworki agentów AI**: Szablony wdrożeń LangChain, Semantic Kernel i AutoGen
-- **Zaawansowane wzorce RAG**: Opcje baz danych wektorowych poza Azure AI Search (Pinecone, Weaviate itp.)
-- **Obserwowalność AI**: Ulepszone monitorowanie wydajności modeli, zużycia tokenów i jakości odpowiedzi
+### Wersja 3.1.0 (Planowane)
+#### Rozszerzenie platform AI
+- **Obsługa wielu modeli**: Wzorce integracji z Hugging Face, Azure Machine Learning i modelami niestandardowymi
+- **Platformy agentów AI**: Szablony wdrożeń LangChain, Semantic Kernel i AutoGen
+- **Zaawansowane wzorce RAG**: Opcje baz danych wektorowych wykraczające poza Azure AI Search (Pinecone, Weaviate itp.)
+- **Obserwowalność AI**: Ulepszone monitorowanie wydajności modeli, użycia tokenów i jakości odpowiedzi
 
-#### Doświadczenie dewelopera
-- **Rozszerzenie VS Code**: Zintegrowane środowisko programistyczne AZD + Microsoft Foundry
-- **Integracja GitHub Copilot**: AI wspomagane generowanie szablonów AZD
-- **Interaktywne samouczki**: Ćwiczenia kodowania z automatyczną walidacją dla scenariuszy AI
-- **Materiały wideo**: Dodatkowe tutoriale wideo dla wzrokowych uczniów skoncentrowane na wdrożeniach AI
+#### Doświadczenie programisty
+- **Rozszerzenie dla VS Code**: Zintegrowane środowisko programistyczne AZD i Microsoft Foundry
+- **Integracja z GitHub Copilot**: Generowanie szablonów AZD wspomagane przez AI
+- **Interaktywne samouczki**: Praktyczne ćwiczenia programistyczne ze zautomatyzowaną weryfikacją scenariuszy AI
+- **Materiały wideo**: Uzupełniające samouczki wideo dla osób uczących się wizualnie, koncentrujące się na wdrażaniu AI
 
-### Wersja 4.0.0 (planowana)
-#### Wzorce AI dla przedsiębiorstw
-- **Ramowy system zarządzania**: Zarządzanie modelami AI, zgodność i ścieżki audytu
-- **Wielo-tenantowe AI**: Wzorce obsługi wielu klientów z izolowanymi usługami AI
-- **Wdrożenie Edge AI**: Integracja z Azure IoT Edge i instancjami kontenerów
-- **Hybydowe i multi-chmurowe AI**: Wzorce wdrożeń wielochmurowych i hybrydowych dla obciążeń AI
+### Wersja 4.0.0 (Planowane)
+#### Korporacyjne wzorce AI
+- **Struktura zarządzania**: Zarządzanie modelami AI, zgodność z przepisami i ścieżki audytu
+- **Wielodostępne AI**: Wzorce obsługi wielu klientów przy użyciu odizolowanych usług AI
+- **Wdrażanie AI na brzegu sieci**: Integracja z Azure IoT Edge i wystąpieniami kontenerów
+- **Hybrydowe AI w chmurze**: Wzorce wdrażania obciążeń AI w wielu chmurach i środowiskach hybrydowych
 
 #### Zaawansowane funkcje
 - **Automatyzacja potoków AI**: Integracja MLOps z potokami Azure Machine Learning
-- **Zaawansowane zabezpieczenia**: Wzorce zero-trust, prywatne punkty końcowe i zaawansowana ochrona przed zagrożeniami
-- **Optymalizacja wydajności**: Zaawansowane strategie strojenia i skalowania dla aplikacji AI o wysokim przepływie
-- **Globalna dystrybucja**: Wzorce dostarczania treści i cache edge dla aplikacji AI
+- **Zaawansowane zabezpieczenia**: Wzorce modelu zerowego zaufania, prywatne punkty końcowe i zaawansowana ochrona przed zagrożeniami
+- **Optymalizacja wydajności**: Zaawansowane strategie dostrajania i skalowania aplikacji AI o dużej przepustowości
+- **Globalna dystrybucja**: Wzorce dostarczania treści i buforowania na brzegu sieci dla aplikacji AI
 
-### Wersja 3.0.0 (planowana) - zastąpiona przez bieżące wydanie
-#### Proponowane dodatki - już wdrożone w v3.0.0
-- ✅ **Treści zorientowane na AI**: Kompleksowa integracja Microsoft Foundry (ukończone)
-- ✅ **Interaktywne samouczki**: Warsztat AI z ćwiczeniami praktycznymi (ukończone)
-- ✅ **Moduł zaawansowanego bezpieczeństwa**: Specyficzne wzorce bezpieczeństwa AI (ukończone)
-- ✅ **Optymalizacja wydajności**: Strategie strojenia obciążeń AI (ukończone)
+### Wersja 3.0.0 (Planowane) — Zastąpione przez bieżące wydanie
+#### Proponowane dodatki — wdrożone już w wersji v3.0.0
+- ✅ **Treści poświęcone AI**: Kompleksowa integracja z Microsoft Foundry (Ukończono)
+- ✅ **Interaktywne samouczki**: Praktyczny warsztat AI (Ukończono)
+- ✅ **Moduł zaawansowanych zabezpieczeń**: Wzorce zabezpieczeń specyficzne dla AI (Ukończono)
+- ✅ **Optymalizacja wydajności**: Strategie dostrajania obciążeń AI (Ukończono)
 
-### Wersja 2.1.0 (planowana) - częściowo wdrożona w v3.0.0
-#### Mniejsze ulepszenia - niektóre ukończone w bieżącym wydaniu
-- ✅ **Dodatkowe przykłady**: Scenariusze wdrożeniowe skupione na AI (ukończone)
-- ✅ **Rozszerzone FAQ**: Pytania i rozwiązywanie problemów specyficzne dla AI (ukończone)
-- **Integracja narzędzi**: Ulepszone przewodniki integracji IDE i edytorów
-- ✅ **Rozszerzone monitorowanie**: Wzorce monitorowania i alarmów specyficzne dla AI (ukończone)
+### Wersja 2.1.0 (Planowane) - Częściowo wdrożono w wersji 3.0.0
+#### Drobne ulepszenia — część ukończona w bieżącym wydaniu
+- ✅ **Dodatkowe przykłady**: Scenariusze wdrażania skoncentrowane na AI (Ukończono)
+- ✅ **Rozszerzone FAQ**: Pytania dotyczące AI i rozwiązywanie problemów (Ukończono)
+- **Integracja narzędzi**: Rozszerzone przewodniki dotyczące integracji z IDE i edytorami
+- ✅ **Rozszerzenie monitorowania**: Wzorce monitorowania i alertów dotyczące AI (Ukończono)
 
 #### Nadal planowane na przyszłe wydanie
-- **Dokumentacja przyjazna mobilnym**: Responsywny design dla nauki mobilnej
-- **Dostęp offline**: Pobieralne pakiety dokumentacji
-- **Rozszerzona integracja IDE**: Rozszerzenie VS Code dla AZD + przepływów AI
-- **Panel społecznościowy**: Metryki społeczności w czasie rzeczywistym i śledzenie wkładów
+- **Dokumentacja przyjazna urządzeniom mobilnym**: Responsywny projekt z myślą o nauce na urządzeniach mobilnych
+- **Dostęp offline**: Pakiety dokumentacji do pobrania
+- **Rozszerzona integracja z IDE**: Rozszerzenie VS Code do pracy z AZD + AI
+- **Panel społeczności**: Bieżące statystyki społeczności i śledzenie wkładu
 
-## Wkład do changelogu
+## Współtworzenie dziennika zmian
 
 ### Zgłaszanie zmian
-Wnosząc wkład do tego repozytorium, proszę upewnić się, że wpisy w changelogu zawierają:
+Współtworząc to repozytorium, pamiętaj, aby wpisy w dzienniku zmian zawierały:
 
-1. **Numer wersji**: zgodnie z semantycznym wersjonowaniem (major.minor.patch)
-2. **Data**: data wydania lub aktualizacji w formacie RRRR-MM-DD
-3. **Kategoria**: Dodano, Zmieniono, Przestarzałe, Usunięte, Naprawione, Bezpieczeństwo
-4. **Jasny opis**: Zwięzły opis dokonanych zmian
-5. **Ocena wpływu**: Jak zmiany wpływają na istniejących użytkowników
+1. **Numer wersji**: Zgodny z semantycznym wersjonowaniem (major.minor.patch)
+2. **Data**: Data wydania lub aktualizacji w formacie YYYY-MM-DD
+3. **Kategoria**: Dodano, Zmieniono, Wycofano, Usunięto, Naprawiono, Bezpieczeństwo
+4. **Jasny opis**: Zwięzły opis wprowadzonych zmian
+5. **Ocena wpływu**: Wpływ zmian na dotychczasowych użytkowników
 
 ### Kategorie zmian
 
 #### Dodano
 - Nowe funkcje, sekcje dokumentacji lub możliwości
-- Nowe przykłady, szablony lub zasoby edukacyjne
-- Dodatkowe narzędzia, skrypty lub utils
+- Nowe przykłady, szablony lub materiały edukacyjne
+- Dodatkowe narzędzia, skrypty lub programy użytkowe
 
 #### Zmieniono
-- Modyfikacje istniejącej funkcjonalności lub dokumentacji
-- Aktualizacje poprawiające jasność lub dokładność
-- Restrukturyzacja treści lub organizacji
+- Modyfikacje istniejących funkcji lub dokumentacji
+- Aktualizacje poprawiające przejrzystość lub dokładność
+- Zmiany struktury treści lub jej organizacji
 
-#### Przestarzałe
-- Funkcje lub podejścia wycofywane
+#### Wycofano
+- Funkcje lub podejścia stopniowo wycofywane z użycia
 - Sekcje dokumentacji zaplanowane do usunięcia
-- Metody, dla których są lepsze alternatywy
+- Metody, dla których istnieją lepsze alternatywy
 
-#### Usunięte
-- Funkcje, dokumentacja lub przykłady, które nie są już istotne
-- Nieaktualne informacje lub przestarzałe podejścia
-- Nadmiarowa lub scalona zawartość
+#### Usunięto
+- Funkcje, dokumentacja lub przykłady, które straciły aktualność
+- Nieaktualne informacje lub wycofane podejścia
+- Zduplikowane lub scalone treści
 
-#### Naprawione
+#### Naprawiono
 - Poprawki błędów w dokumentacji lub kodzie
-- Rozwiązania zgłoszonych problemów
-- Ulepszenia dokładności lub funkcjonalności
+- Rozwiązanie zgłoszonych problemów i usterek
+- Poprawa dokładności lub funkcjonalności
 
 #### Bezpieczeństwo
 - Ulepszenia lub poprawki związane z bezpieczeństwem
-- Aktualizacje najlepszych praktyk bezpieczeństwa
-- Usuwanie luk bezpieczeństwa
+- Aktualizacje dotyczące najlepszych praktyk w zakresie bezpieczeństwa
+- Usunięcie luk w zabezpieczeniach
 
-### Wytyczne semantycznego wersjonowania
+### Wytyczne dotyczące semantycznego wersjonowania
 
-#### Główna wersja (X.0.0)
-- Zmiany łamiące wymagające działania użytkownika
-- Znacząca przebudowa treści lub organizacji
-- Zmiany, które zmieniają podstawowe podejście lub metodologię
+#### Wersja główna (X.0.0)
+- Zmiany niezgodne, które wymagają działania ze strony użytkownika
+- Znaczące zmiany struktury treści lub jej organizacji
+- Zmiany modyfikujące podstawowe podejście lub metodologię
 
-#### Wersja mniejsza (X.Y.0)
-- Nowe funkcje lub dodatki do treści
-- Ulepszenia utrzymujące zgodność wsteczną
+#### Wersja pomniejsza (X.Y.0)
+- Nowe funkcje lub dodatkowe treści
+- Ulepszenia zachowujące zgodność wsteczną
 - Dodatkowe przykłady, narzędzia lub zasoby
 
 #### Wersja poprawkowa (X.Y.Z)
 - Poprawki błędów i korekty
-- Drobne ulepszenia istniejącej treści
-- Wyjaśnienia i drobne ulepszenia
+- Drobne ulepszenia istniejących treści
+- Doprecyzowania i niewielkie ulepszenia
 
 ## Opinie i sugestie społeczności
 
-Aktywnie zachęcamy do opinii społeczności, aby ulepszyć to źródło nauki:
+Aktywnie zachęcamy społeczność do przekazywania opinii, które pomogą ulepszyć ten materiał edukacyjny:
 
-### Jak przekazać opinię
-- **GitHub Issues**: Zgłaszaj problemy lub proponuj ulepszenia (problemy specyficzne dla AI są mile widziane)
-- **Dyskusje na Discordzie**: Dziel się pomysłami i angażuj się w społeczność Microsoft Foundry
-- **Pull Requesty**: Wnoś bezpośrednie ulepszenia do treści, zwłaszcza szablonów i przewodników AI
-- **Microsoft Foundry Discord**: Bierz udział w kanale #Azure w dyskusjach o AZD i AI
-- **Forum społeczności**: Bierz udział w szerszych dyskusjach dla deweloperów Azure
+### Jak przekazywać opinie
+- **Zgłoszenia GitHub**: Zgłaszaj problemy lub proponuj ulepszenia (Zgłoszenia dotyczące AI mile widziane)
+- **Dyskusje na Discordzie**: Dziel się pomysłami i angażuj się w życie społeczności Microsoft Foundry
+- **Pull requesty**: Wprowadzaj bezpośrednie ulepszenia treści, zwłaszcza szablonów i przewodników dotyczących AI
+- **Discord Microsoft Foundry**: Dołącz do #kanału Azure poświęconego dyskusjom o AZD + AI
+- **Fora społeczności**: Bierz udział w szerszych dyskusjach dla deweloperów Azure
 
 ### Kategorie opinii
-- **Dokładność treści AI**: Poprawki informacji o integracji i wdrożeniu usług AI
-- **Doświadczenie nauki**: Sugestie dla lepszego przebiegu nauki dla deweloperów AI
-- **Brakujące treści AI**: Prośby o dodatkowe szablony, wzorce lub przykłady AI
-- **Dostępność**: Ulepszenia dla różnych potrzeb edukacyjnych
-- **Integracja narzędzi AI**: Sugestie dotyczące lepszej integracji przepływu pracy deweloperskiej AI
-- **Wzorce produkcyjne AI**: Prośby o wzorce wdrożeń AI dla przedsiębiorstw
+- **Poprawność treści dotyczących AI**: Korekty informacji o integracji usług AI i wdrażaniu
+- **Doświadczenie edukacyjne**: Sugestie dotyczące ulepszenia ścieżki nauki dla deweloperów AI
+- **Brakujące treści dotyczące AI**: Prośby o dodatkowe szablony, wzorce lub przykłady dotyczące AI
+- **Dostępność**: Ulepszenia z myślą o zróżnicowanych potrzebach edukacyjnych
+- **Integracja narzędzi AI**: Sugestie dotyczące lepszej integracji z przepływem pracy przy tworzeniu rozwiązań AI
+- **Wzorce AI w środowisku produkcyjnym**: Prośby o wzorce wdrażania AI w przedsiębiorstwach
 
-### Zobowiązania do odpowiedzi
-- **Odpowiedź na zgłoszenie**: W ciągu 48 godzin na zgłoszone problemy
-- **Wnioski o funkcje**: Ocena w ciągu tygodnia
-- **Wkład społeczności**: Przegląd w ciągu tygodnia
-- **Problemy bezpieczeństwa**: Priorytet natychmiastowy z przyspieszoną reakcją
+### Zobowiązania dotyczące odpowiedzi
+- **Odpowiedź na zgłoszenie**: W ciągu 48 godzin w przypadku zgłoszonych problemów
+- **Prośby o nowe funkcje**: Ocena w ciągu jednego tygodnia
+- **Wkład społeczności**: Weryfikacja w ciągu jednego tygodnia
+- **Problemy z bezpieczeństwem**: Natychmiastowy priorytet i przyspieszona odpowiedź
 
-## Harmonogram utrzymania
+## Harmonogram konserwacji
 
 ### Regularne aktualizacje
-- **Przeglądy miesięczne**: Dokładność treści i weryfikacja linków
-- **Aktualizacje kwartalne**: Główne dodatki i ulepszenia treści
-- **Przeglądy półroczne**: Kompleksowa restrukturyzacja i ulepszenia
-- **Wydania roczne**: Główne aktualizacje wersji z istotnymi ulepszeniami
+- **Comiesięczne przeglądy**: Weryfikacja poprawności treści i linków
+- **Aktualizacje kwartalne**: Znaczące uzupełnienia i ulepszenia treści
+- **Przeglądy półroczne**: Kompleksowa reorganizacja i ulepszenia
+- **Wydania roczne**: Aktualizacje wersji głównej z istotnymi ulepszeniami
 
-### Monitorowanie i zapewnienie jakości
-- **Testy automatyczne**: Regularna weryfikacja przykładów kodu i linków
-- **Integracja opinii społeczności**: Regularne uwzględnianie sugestii użytkowników
-- **Aktualizacje technologiczne**: Dostosowanie do najnowszych usług Azure i wydań azd
-- **Audyt dostępności**: Regularne przeglądy pod kątem zasad projektowania inkluzywnego
+### Monitorowanie i zapewnianie jakości
+- **Testowanie automatyczne**: Regularna weryfikacja przykładów kodu i linków
+- **Uwzględnianie opinii społeczności**: Regularne wprowadzanie sugestii użytkowników
+- **Aktualizacje technologii**: Dostosowanie do najnowszych usług Azure i wydań azd
+- **Audyty dostępności**: Regularny przegląd pod kątem zasad projektowania uwzględniającego różnorodność
 
-## Polityka wsparcia wersji
+## Zasady wsparcia wersji
 
-### Wsparcie bieżących wersji
-- **Najnowsza wersja główna**: Pełne wsparcie z regularnymi aktualizacjami
-- **Poprzednia wersja główna**: Aktualizacje bezpieczeństwa i krytyczne poprawki przez 12 miesięcy
-- **Wersje starsze**: Wsparcie społecznościowe tylko, bez oficjalnych aktualizacji
+### Wsparcie bieżącej wersji
+- **Najnowsza wersja główna**: Pełne wsparcie i regularne aktualizacje
+- **Poprzednia wersja główna**: Aktualizacje zabezpieczeń i krytyczne poprawki przez 12 miesięcy
+- **Starsze wersje**: Wyłącznie wsparcie społeczności, bez oficjalnych aktualizacji
 
 ### Wskazówki dotyczące migracji
-Po wydaniu wersji głównych zapewniamy:
-- **Przewodniki migracyjne**: Instrukcje krok po kroku przejścia
-- **Uwagi o kompatybilności**: Szczegóły dotyczące zmian łamiących
-- **Wsparcie narzędzi**: Skrypty lub narzędzia pomagające w migracji
-- **Wsparcie społeczności**: Dedykowane fora do pytań o migrację
+Wraz z wydaniem wersji głównych udostępniamy:
+- **Przewodniki migracji**: Instrukcje przejścia krok po kroku
+- **Uwagi dotyczące zgodności**: Szczegóły zmian niezgodnych
+- **Wsparcie narzędzi**: Skrypty lub programy użytkowe ułatwiające migrację
+- **Wsparcie społeczności**: Dedykowane fora z pytaniami dotyczącymi migracji
 
 ---
 
 **Nawigacja**
-- **Poprzednia lekcja**: [Przewodnik nauki](resources/study-guide.md)
-- **Następna lekcja**: Powrót do [Głównego README](README.md)
+- **Poprzednia lekcja**: [Przewodnik do nauki](resources/study-guide.md)
+- **Następna lekcja**: Przejdź do [głównego pliku README](README.md)
 
 **Bądź na bieżąco**: Obserwuj to repozytorium, aby otrzymywać powiadomienia o nowych wydaniach i ważnych aktualizacjach materiałów edukacyjnych.
 

@@ -1,22 +1,24 @@
-# Hoofdstuk 5: Multi-Agent AI Oplossingen
+# Hoofdstuk 5: Multi-agent-AI-oplossingen
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 2-3 uur | **⭐ Complexiteit**: Geavanceerd
+**📚 Cursus**: [AZD voor beginners](../../README.md) | **⏱️ Duur**: 2-3 uur | **⭐ Complexiteit**: Gevorderd
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk behandelt geavanceerde multi-agent architectuurpatronen, agentorchestratie en productie-klare AI-implementaties voor complexe scenario’s.
+Dit hoofdstuk behandelt geavanceerde architectuurpatronen voor meerdere agents, orkestratie van agents en het ontwerpwerk dat nodig is voor productie-implementaties.
 
-> Commandorichtlijnen beoordeeld aan de hand van de vrijgegeven `azd 1.37.2` referentie. Cloud-implementaties zijn niet uitgevoerd.
+> **Beoordelingsomvang:** De richtlijnen voor hoofdstukopdrachten zijn gecontroleerd aan de hand van `azd 1.37.2`
+> in november. De [validatie van het voorbeeld van december](../../examples/VALIDATION.md)
+> maakt gebruik van `azd 1.40.2`; modelaanroepen voor retail bevestigen niet dat een werkende multi-agenttoepassing is gerealiseerd.
 
 ## Leerdoelen
 
-Door dit hoofdstuk af te ronden, zal je:
-- Multi-agent architectuurpatronen begrijpen
-- Gecoördineerde AI-agent systemen implementeren
-- Agent-naar-agent communicatie implementeren
-- Productie-klare multi-agent oplossingen bouwen
+Na afronding van dit hoofdstuk kun je:
+- Architectuurpatronen voor meerdere agents begrijpen
+- Gecoördineerde AI-agentsystemen implementeren
+- Communicatie tussen agents implementeren
+- Implementatie- en operationele vereisten vaststellen voordat je naar productie gaat
 
 ---
 
@@ -24,15 +26,15 @@ Door dit hoofdstuk af te ronden, zal je:
 
 | # | Les | Beschrijving | Tijd |
 |---|--------|-------------|------|
-| 1 | [Multi-Agent Basisprincipes](multi-agent-basics.md) | Praktijk: implementeer een werkende multi-agent app met `azd up` | 45 min |
-| 2 | [Coördinatiepatronen](../chapter-06-pre-deployment/coordination-patterns.md) | Agentorchestratie strategieën (gaat door in Hoofdstuk 6) | 30 min |
-| 3 | [ARM Sjabloon Implementatie](../../examples/retail-multiagent-arm-template/README.md) | Voorbeeld met één-klik implementatie | 30 min |
+| 1 | [Basisprincipes van multi-agent-systemen](multi-agent-basics.md) | Praktisch: implementeer een werkende multi-agent-app met `azd up` | 45 min |
+| 2 | [Coördinatiepatronen](../chapter-06-pre-deployment/coordination-patterns.md) | Strategieën voor agentorkestratie (wordt vervolgd in hoofdstuk 6) | 30 min |
+| 3 | [ARM-sjabloonimplementatie](../../examples/retail-multiagent-arm-template/README.md) | Infrastructuursjabloon en synthetische modelcontroles; geen agenttoepassing | Afhankelijk van het abonnement |
 
-> **Begin met Les 1.** Dit is de enige volledig hands-on, implementeerbare les in dit hoofdstuk. Les 2 staat in Hoofdstuk 6 (gedeeld met planning voor implementatie), en de [Retail Multi-Agent Oplossing](../../examples/retail-scenario.md) is een architectuur blauwdruk — een ontwerpreferentie, geen één-commando sjabloon.
+> **Begin met les 1.** Dit is de enige volledig praktische les in dit hoofdstuk die je kunt implementeren. Les 2 staat in hoofdstuk 6 (wordt gedeeld met de planning vóór de implementatie), en de [Retail Multi-Agent-oplossing](../../examples/retail-scenario.md) is een architectuurblauwdruk: een ontwerp als referentie, geen sjabloon dat je met één opdracht implementeert.
 
 ---
 
-## 🚀 Snelstart
+## 🚀 Snel aan de slag
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Welke aanpak?** Gebruik `azd init --template` om te starten met een werkend voorbeeld. Gebruik `azd ai agent init` interactief, of `azd ai agent init --template <path-to-azure.yaml>` om een huidig agentproject over te nemen. Zie de [AZD AI CLI referentie](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) voor versievereisten en evaluatiemigratie.
+> **Welke aanpak?** Gebruik `azd init --template` om te beginnen met een werkend voorbeeld. Gebruik `azd ai agent init` interactief, of `azd ai agent init --template <path-to-azure.yaml>` om een actueel agentproject te gebruiken. Raadpleeg de [referentie voor de AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) voor versievereisten en de migratie van evaluaties.
 
-Voer deze opties uit in aparte lege mappen. De GA Foundry workflow vereist `azd >= 1.37.0`; de interactieve flow genereert de aangepaste Service Bus-pijplijn in de coördinatieles niet. Voor lokale tests, code-implementatie en opruiming van nieuwe versus hergebruikte projecten, volg de [hosted-agent walkthrough](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Voer deze alternatieven uit in afzonderlijke, lege mappen. De GA Foundry-workflow vereist `azd >= 1.37.0`; de interactieve flow genereert de aangepaste Service Bus-pijplijn uit de coördinatieles niet. Volg voor lokaal testen, code-implementatie en het opschonen van nieuwe of hergebruikte projecten de [stapsgewijze uitleg voor gehoste agents](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Multi-Agent Architectuur
+## 🤖 Multi-agent-architectuur
 
 ```mermaid
 graph TD
@@ -61,23 +63,25 @@ graph TD
 
 ---
 
-## 🎯 Uitgelichte Oplossing: Retail Multi-Agent
+## 🎯 Uitgelichte oplossing: Retail Multi-Agent
 
-De [Retail Multi-Agent Oplossing](../../examples/retail-scenario.md) demonstreert:
+De [Retail Multi-Agent-oplossing](../../examples/retail-scenario.md) stelt de volgende architectuur voor; deze agents zijn niet geïmplementeerd in de tijdelijke
+containers:
+containers:
 
-- **Klantagent**: Behandelt gebruikersinteracties en voorkeuren
+- **Klantagent**: Verwerkt gebruikersinteracties en voorkeuren
 - **Voorraadagent**: Beheert voorraad en orderverwerking
-- **Orchestrator**: Coördineert tussen agenten
-- **Gedeeld Geheugen**: Contextbeheer tussen agenten
+- **Orkestrator**: Coördineert de communicatie tussen agents
+- **Gedeeld geheugen**: Beheer van context tussen agents
 
-### Gebruikte Services
+### Gebruikte services
 
 | Service | Doel |
 |---------|---------|
-| Microsoft Foundry Modellen | Taalbegrip |
+| Microsoft Foundry-modellen | Taalbegrip |
 | Azure AI Search | Productcatalogus |
 | Cosmos DB | Agentstatus en geheugen |
-| Container Apps | Agenthosting |
+| Container Apps | Hosting van agents |
 | Application Insights | Monitoring |
 
 ---
@@ -87,15 +91,15 @@ De [Retail Multi-Agent Oplossing](../../examples/retail-scenario.md) demonstreer
 | Richting | Hoofdstuk |
 |-----------|---------|
 | **Vorige** | [Hoofdstuk 4: Infrastructuur](../chapter-04-infrastructure/README.md) |
-| **Volgende** | [Hoofdstuk 6: Pre-implementatie](../chapter-06-pre-deployment/README.md) |
+| **Volgende** | [Hoofdstuk 6: Voorbereiding op implementatie](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Gerelateerde Bronnen
+## 📖 Gerelateerde bronnen
 
-- [AI Agenten Gids](../chapter-02-ai-development/agents.md)
-- [Productie AI Praktijken](../chapter-08-production/production-ai-practices.md)
-- [AI Probleemoplossing](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Handleiding voor AI-agents](../chapter-02-ai-development/agents.md)
+- [AI-praktijken voor productie](../chapter-08-production/production-ai-practices.md)
+- [Problemen met AI oplossen](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

@@ -1,22 +1,24 @@
-# 3 skyrius: Konfigūracija ir autentifikacija
+# 3 skyrius: konfigūracija ir autentifikavimas
 
-**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 90-150 minučių įskaitant integracijos praktiką | **⭐ Sudėtingumas**: Vidutinis
+**📚 Kursas**: [AZD pradedantiesiems](../../README.md) | **⏱️ Trukmė**: 90–150 minučių, įskaitant integravimo praktiką | **⭐ Sudėtingumas**: Vidutinis
 
 ---
 
 ## Apžvalga
 
-Šiame skyriuje aptariama aplinkos konfigūracija, autentifikacijos modeliai ir geriausios saugumo praktikos Azure Developer CLI diegimams.
+Šiame skyriuje aptariama aplinkos konfigūracija, autentifikavimo modeliai ir geriausios „Azure Developer CLI“ diegimų saugos praktikos.
 
-> Komandų ir konfigūracijos peržiūros tikslas: `azd 1.37.2` (2026 m. lapkritis). Veikianti Azure tiekimo sistema peržiūros metu nebuvo paleista.
+> **Peržiūros aprėptis:** Skyriaus komandos buvo patikrintos pagal `azd 1.37.2` lapkritį.
+> Atskiras [gruodžio pavyzdžio patvirtinimas](../../examples/VALIDATION.md) naudoja
+> `azd 1.40.2` ir apima pasirinktas tiesiogines „Azure“ patikras, bet ne kiekvieną pamokos fragmentą.
 
 ## Mokymosi tikslai
 
-Užbaigę šį skyrių jūs:
-- Įvaldysite AZD konfigūracijos hierarchiją
-- Valdysite kelias aplinkas (dev, staging, prod)
-- Įgyvendinsite saugią autentifikaciją su valdomais identitetais
-- Sukonfigūruosite aplinkai specifinius nustatymus
+Baigę šį skyrių, gebėsite:
+- Puikiai išmanyti AZD konfigūracijos hierarchiją
+- Tvarkyti kelias aplinkas (kūrimo, parengiamąją, gamybinę)
+- Įdiegti saugų autentifikavimą naudojant valdomas tapatybes
+- Konfigūruoti konkrečiai aplinkai skirtus parametrus
 
 ---
 
@@ -24,14 +26,14 @@ Užbaigę šį skyrių jūs:
 
 | # | Pamoka | Aprašymas | Trukmė |
 |---|--------|-------------|------|
-| 1 | [Konfigūracijos vadovas](configuration.md) | Aplinkos nustatymas ir valdymas | 30 min |
-| 2 | [Autentifikacija ir saugumas](authsecurity.md) | Valdomo identiteto ir RBAC modeliai | 30 min |
+| 1 | [Konfigūracijos vadovas](configuration.md) | Aplinkos nustatymas ir tvarkymas | 30 min. |
+| 2 | [Autentifikavimas ir sauga](authsecurity.md) | Valdomos tapatybės ir RBAC modeliai | 30 min. |
 
 ---
 
-## 🚀 Greitas pradžia
+## 🚀 Greitoji pradžia
 
-Vykdykite iš **jau inicializuotos azd programos** šaknies, o ne iš kurso saugyklos. Jei tokios aplinkos jau egzistuoja, naudokite nenaudojamus aplinkų pavadinimus.
+Vykdykite iš **jau inicijuotos azd programos šakninio katalogo**, o ne iš kurso saugyklos. Jei šie aplinkų pavadinimai jau naudojami, pasirinkite kitus.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` yra iliustracinis: jis daro įtaką infrastruktūrai tik tuomet, kai jūsų šablonas jį tiesiogiai naudoja. Paprasti `azd env set` reikšmės saugomos lokaliai paprastu tekstu; jos nėra saugi slapta saugykla.
+`SKU_NAME` yra tik pavyzdys: jis paveikia infrastruktūrą tik tuo atveju, jei jūsų šablone jis aiškiai naudojamas. Įprastos `azd env set` reikšmės išsaugomos vietoje paprastu tekstu; jos nėra saugi slaptų duomenų saugykla.
 
 ---
 
 ## 🔧 Konfigūracijos hierarchija
 
-Palaikykite tris skirtingas konfigūracijos sritis atskirtas: globalius nustatymus (`azd config`), projekto struktūrą (`azure.yaml`) ir aplinkos reikšmes (`azd env`). Flagai perrašo tik tuos nustatymus, kuriuos jie palaiko; nėra universalaus atsitiktinių aplinkos kintamųjų persidengimo `azure.yaml` ar Bicep.
+Atskirai tvarkykite tris skirtingas konfigūracijos sritis: visuotines nuostatas (`azd config`), projekto struktūrą (`azure.yaml`)ir kiekvienos aplinkos reikšmes (`azd env`). Vėliavėlės pakeičia tik tuos parametrus, kuriuos iš tikrųjų palaiko; nėra universalaus savavališkų aplinkos kintamųjų taikymo ant `azure.yaml` arba Bicep.
 
 ---
 
-## 🔐 Geriausios saugumo praktikos
+## 🔐 Geriausios saugos praktikos
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,15 +88,15 @@ az login
 
 | Kryptis | Skyrius |
 |-----------|---------|
-| **Ankstesnis** | [2 skyrius: DI vystymas](../chapter-02-ai-development/README.md) |
-| **Kitas** | [4 skyrius: Infrastruktūra](../chapter-04-infrastructure/README.md) |
+| **Ankstesnis** | [2 skyrius: DI kūrimas](../chapter-02-ai-development/README.md) |
+| **Kitas** | [4 skyrius: infrastruktūra](../chapter-04-infrastructure/README.md) |
 
 ---
 
 ## 📖 Susiję ištekliai
 
-- [Patikrinimai prieš diegimą](../chapter-06-pre-deployment/README.md)
-- [Klaidų šalinimas](../chapter-07-troubleshooting/common-issues.md)
+- [Patikros prieš diegimą](../chapter-06-pre-deployment/README.md)
+- [Trikčių šalinimas](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

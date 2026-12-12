@@ -1,216 +1,153 @@
-# Azure OpenAI Sohbeti — Yerel CLI ve AZD Altyapısı
+# Parolasız Azure OpenAI Sohbeti
 
-**Seviye:** Orta · **Süre:** Kurulum dâhil 35–60 dakika
+Bu orta düzey örnek bir **özel Microsoft Foundry hesabı, projesi
+ve model dağıtımı oluşturur**, ardından makinenizde bir Python sohbet CLI'si çalıştırır. Şunları kullanır:
+Microsoft Entra oturum açma ve OpenAI **v1 Responses API'sini**. API anahtarı, parola,
+Key Vault gizli bilgisi veya barındırılan sohbet uygulaması gerekmez.
 
-Bu örnek bir **Azure OpenAI kaynağı ve Key Vault**, oluşturur, ardından
-etkileşimli bir Python sohbet CLI’ını **makinenizde çalıştırır**. Bir web uygulaması barındırmaz
-veya Container App. Varsayılan model `gpt-4.1`, sürüm `2025-04-14`, ve
-`GlobalStandard` dağıtım kapasitesi 20’dir. Sağlama işleminden önce seçtiğiniz bölgedeki güncel kullanılabilirliği ve kotayı kontrol edin; model yaşam döngüsü tarihleri değişebilir.
-sağlama işleminden önce; model yaşam döngüsü tarihleri değişebilir.
+Varsayılan değer `gpt-6.1-sol`, sürüm `2026-09-29`, `GlobalStandard`, kapasite 10.
+Azure model kataloğu bu sürümü şu bölgede kullanılabilir olarak bildirdi: `GenerallyAvailable` East US 2'de
+10 Aralık 2026 tarihinde. Kullanılabilirlik ve kotalar aboneliğinize bağlıdır. Dağıtımdan önce
+güncel kataloğu ve [model yaşam döngüsü yönergelerini](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+kontrol edin; kullanım dışı bırakılmış veya kullanımdan kaldırılmış sürümleri seçmeyin.
 
-## Öğrenme hedefleri
+## Neler öğreneceksiniz?
 
-- Bicep ve azd ile model altyapısını sağlayın.
-- Dağıtım çıktılarında yer vermeden Key Vault’tan bir API anahtarı alın.
-- Chat Completions istekleri gönderin ve konuşma geçmişini koruyun.
-- Token sayılarını ve maliyet tahminlerinin sınırlamalarını yorumlayın.
+- azd/Bicep ile yalıtılmış bir Foundry projesi ve modeli oluşturma.
+- Oturum açmış kimliğe `Cognitive Services OpenAI User` erişim verme.
+- Uygulamada kimlik bilgilerini kaydetmeden otomatik belirteç yenilemeyi kullanma.
+- Sohbet geçmişini yerel olarak tutma ve maliyet uydurmadan kullanımı yorumlama.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
 
-Bu örnekte yönetilen kimlik için çalışma zamanı entegrasyonu, çok bölgeli yük devretme, özel bir
-hız sınırlayıcı, akış modu veya barındırılan işlem altyapısı yoktur. OpenAI SDK’sı
-yeniden denenebilir hatalar için en fazla iki kez yeniden deneme yapar; CLI kalan hataları bildirir.
+## Ön koşullar
 
-## Önkoşullar
-
-- Güncel kararlı bir [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (inceleme sırasında yayımlanmış sürüm: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (3.11 önerilir) ve bir sanal ortam.
-- Cognitive Services ve Key Vault
-  kaynakları oluşturma, modelleri dağıtma ve kasanın gizli dizilerini okuma iznine sahip bir Azure aboneliği.
-- Bölgesel kullanılabilirlik ve `GlobalStandard` kota `gpt-4.1`için. Erişim gereksinimleri
-  aboneliğe ve özelliğe bağlıdır; onay için garantili bir zaman aralığı yoktur.
+Güncel kararlı [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(sürümü denetlendi: **1.40.2**), Azure CLI ve Python **3.11+**. Dağıtımı gerçekleştiren hesabın
+Foundry kaynakları, model dağıtımları ve rol atamaları oluşturmasına izin verilmelidir. Çıkarım işlemi, yalnızca kaynak yönetimi izinlerini değil,
+oturum açmış kimliği kullanır.
+Her araçta kullanmak istediğiniz aboneliği seçin. Belirteçleri veya hesap
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-Bunlar ayrı kimlik doğrulama oturumlarıdır. Aşağıdaki komutları çalıştırmadan önce her iki
-araçta da aynı aboneliği seçin.
+bilgilerini kaynak koda, ekran görüntülerine, sorun raporlarına veya PR açıklamalarına kopyalamayın.
+Dağıtma ve çalıştırma
 
-## Hızlı başlangıç (Bash)
+## Sağlama ve çalıştırma
 
-Depo kök dizininden çalıştırın:
+Depo kök dizininden örneğin ortamını başlatın:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-Desteklenen bir bölge seçin. Sağlama işlemi bir kaynak grubu, OpenAI hesabı,
-model dağıtımı, Key Vault ve `openai-endpoint`/`openai-api-key` gizli dizilerini oluşturur.
-Dağıtılacak **hiçbir hizmet** yoktur `azure.yaml`.
+Onaylamadan önce kaynak ve rol ataması değişikliklerini gözden geçirin. Uygulama hizmeti bulunmaz:
+komutu `azure.yaml`; `azd provision` altyapıyı oluşturur.
+Proje şu adla oluşturulur: `chat-learning` yeni oluşturulan hesapta.
 
-Gizli olmayan çıktıları yükleyin ve gizli diziyi geçerli kabuğunuza alın:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-PowerShell’de şu komutla etkinleştirin: `.\.venv\Scripts\Activate.ps1` ve ortam
-değişkenlerini şu komutla atayın: `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(ve model için de benzer şekilde). API anahtarını şu komutla alın:
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-Ayarlayın `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` önce.
+**PowerShell:**
 
-API anahtarını yazdırmayın, işlemeye almayın veya sorun bildirimlerine yapıştırmayın. CLI, işlem
-ortam değişkenlerini okur; Key Vault gizli dizilerini almaz veya **bunları** dosyalarını yüklemez. `.env` dosyalarını yüklemez.
-`config.py` başlangıçta uç noktayı, token sınırını ve sıcaklığı doğrular.
-
-Beklenen çıktı (içeriği ve kullanımı değişebilir):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Komutlar: `stats` toplamları gösterir, `clear` konuşma geçmişini temizler ve
-`quit`/`exit` oturumu sonlandırır. Şu komutlar `--stream`, `--show-tokens`, `tokens`,
-veya `cost` yoktur.
+Beklenen: model adı ve belirteç sınırı görünür, ardından `You:`görünür. Kısa bir selamlama isteyin. Başarılı yanıt metin ve sıfırdan büyük bir belirteç sayısı içerir.
+SDK,
+kullanır `DefaultAzureCredential` ve belirteçleri otomatik olarak yeniler.
+Hesapta yerel anahtarla kimlik doğrulama devre dışıdır.
 
-## Dağıtımı doğrulama
+Komutlar: `stats`, `clear`, ve `quit`/`exit`. `clear` sohbet geçmişini siler
+ancak oturum kullanım toplamlarını korur. İstekler şu ayarı kullanır: `store=False`; uygulama
+geçmişini yalnızca bellekte tutar. Bu, hizmet tarafında hiçbir günlük tutulmayacağı veya veri saklanmayacağı anlamına gelmez: hizmetinizin veri işleme politikalarını inceleyin.
+yapılandırma ve maliyetler
 
-Yukarıdaki kabuk değişkenlerini yükledikten sonra:
+## Yapılandırma ve maliyetler
+
+| Çalışma zamanı değişkeni | Anlamı |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | API yolu içermeyen, HTTPS kullanan gerekli kaynak uç noktası |
+| `AZURE_OPENAI_MODEL` | Dağıtım adı; varsayılan değer `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | Akıl yürütme dahil çıktı sınırı; varsayılan 4096, aralık 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 1.000 giriş belirteci başına isteğe bağlı USD ücreti |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 1.000 çıkış belirteci başına isteğe bağlı USD ücreti |
+
+Her **iki** fiyatı da girin ya da hiçbirini girmeyin. Girilmezlerse CLI `not configured`,
+yanıltıcı bir sıfır dolar tahmini yerine bir tahmin bildirmez. Ücretler dağıtım
+adından çıkarılmaz. Yapılandırılan tahminler önbelleğe alınmış giriş indirimlerini, SKU/bölgesel
+farklarını, yeniden denemeleri veya vergileri hesaba katmaz; [güncel fiyatlandırmayı](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+kontrol edin. Başka bir güncel model seçmek için `openAIModelName`, `openAIModelVersion`,
+ve `openAICapacity` değerlerini `infra/main.bicep`değiştirin, katalogdaki yaşam döngüsünü kontrol edin/SKU/kotasını ve
+kaynakları yeniden sağlayın. Çalışma zamanı model değişkeni yalnızca mevcut bir dağıtımı seçer.
+Örnek, her akıl yürütme modeli tarafından desteklenmeyen temperature parametresini özellikle kullanmaz.
+Bunun yerine `max_output_tokens` eski `max_tokens`.
+
+## Doğrulama ve sorun giderme
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Başarılı: API, HTTP 200 ve `choices[0].message.content` ile yanıt verir; `usage`;
-kasada `openai-api-key` ve `openai-endpoint`listelenir. ARM dağıtımının başarılı olması
-tek başına çıkarımın çalıştığını doğrulamaz.
+Bunlar, bulutta çıkarım yapıldığını kanıtlayan testler değil, taklit edilmiş regresyon testleridir. Canlı çıkarımı doğrulamak için kaynakları sağladıktan sonra CLI'yi çalıştırın. Bağlamı sınamak için modele
+hatırlamasını istediğiniz bir şey sorun
+`cedar`ardından hangi kelimeyi verdiğinizi sorun. Modelin kullandığı ifadeler değişebilir.
 
-## Dosyalar ve yapılandırma
+- **403:** oturum açmış kiracıyı ve `Cognitive Services OpenAI User` rolü kontrol edin;
+  yeni rol atamalarının geçerli olması birkaç dakika sürebilir.
+- **404:** uç noktayı, dağıtım adını, model durumunu ve seçili ortamı kontrol edin.
+- **429:** bekleyin ve bölgesel kotayı doğrulayın. Başarısız turlar yerel geçmişe eklenmez.
+- **Eksik yanıt:** çıktı belirteci bütçesini artırın veya içerik filtrelerini inceleyin.
+- **Uzun sohbet:** kullanın `clear`; örnek bağlamı kısaltmaz.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+Öğrenme amacıyla genel uç noktalar etkinleştirilmiştir. Barındırılan bir hizmet oluşturmadan önce uygulama kimlik doğrulaması, ağ
+denetimleri, değerlendirme, izleme ve kalıcı depolama ekleyin.
+Bu proje aracıları, otomatik yük devretmeyi veya üretim ortamına yönelik sağlamlaştırmayı dağıtmaz.
 
-Sağlanan modelin/sürümünü veya/kapasitesini değiştirmek için varsayılanları şu dosyada düzenleyin:
-`infra/main.bicep` ve şu komutu çalıştırın: `azd provision`Ayarlamak `AZURE_OPENAI_MODEL` değerini
-kabuğunuzda yalnızca bir **mevcut dağıtım adını seçer;**; başka bir model dağıtmaz.
+## Temizleme
 
-| Çalışma zamanı değişkeni | Varsayılan / kaynak |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | Gerekli; azd’nin gizli olmayan çıktısı |
-| `AZURE_OPENAI_API_KEY` | Gerekli; Key Vault’tan alın |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure dağıtım adı |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (doğrulama aralığı 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (aralık 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0,002 USD; örnek niteliğinde önbelleğe alınmamış girdi ücreti |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0,008 USD; örnek niteliğinde çıktı ücreti |
-
-## Maliyetler ve güvenlik sınırlamaları
-
-Maliyet gösterimi bir **tahmindir**, Azure faturası değildir. API token
-kullanımını yapılandırılmış ücretlerle çarpar; önbelleğe alınmış girdi indirimlerini,
-bölgesel/SKU farklılıklarını, vergileri, fiyat değişikliklerini veya başarısız/yeniden denenen çağrıları hesaba katmaz.
-Başka bir model veya SKU kullanırken **her iki ücreti de** geçersiz kılın ve güncel
-[Azure OpenAI fiyatlandırmasını](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-doğrulayın. Örnek olarak, varsayılan ücretlerle her biri 500 önbelleğe alınmamış girdi ve 200 çıktı token’ı kullanan 100 isteğin maliyeti
-şu kadardır: `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Key Vault işlemleri ve/depolama ayrıca ücretlendirilir. Sabit bir $50/aylık
-ücret yoktur; şablonda bu yerel CLI için barındırılan işlem altyapısı da bulunmaz.
-
-Kasa, dağıtımı yapan sorumlu için bir erişim ilkesi kullanır; bu, RBAC veya
-yönetilen kimlik kullanan bir uygulama örneği değildir. Öğretim amacıyla herkese açık uç noktalar ve API anahtarı kimlik doğrulaması
-kullanılır. Üretime uyarlamadan önce izinleri sınırlayın ve uygun kimlik/ağı
-denetimlerini ekleyin.
-
-## Uygulamalı alıştırmalar
-
-### 1. Bağlamı doğrulayın ve sıfırlayın
-
-**CLI’ı:** çalıştırarak başlayın. **Amaç::** geçmişi gözlemlemek.
-“Cedar kelimesini hatırla” deyin, ardından “Senden hangi kelimeyi hatırlamanı istemiştim?” diye sorun.
-Çalıştırın `stats`; başarılı iki tur, gidip gelen iki mesaj olarak sayılmalıdır.
-Çalıştırın `clear` ve `stats`; gidip gelen mesaj sayısı sıfır olmalıdır (token toplamları korunur).
-Modelin kullandığı tam ifade belirli değildir.
-
-### 2. Yanıt sınırını değiştirin
-
-**Başlayın::** aynı kabuğu koruyarak CLI’dan çıkın.
-Çalıştırın `export AZURE_OPENAI_MAX_TOKENS=100`, yeniden başlatın `python src/chat.py`ve
-azd hakkında kısa bir açıklama isteyin. Başlıkta 100 değerinin gösterildiğini kontrol edin.
-Şu komutla eski değere dönün: `unset AZURE_OPENAI_MAX_TOKENS`. Daha küçük bir yanıt sınırı, önceden gönderilmiş
-geçmiş token’larını azaltmaz.
-
-### Sık karşılaşılan sorunlar
-
-- **Eksik ortam değişkenleri:** sağlama işlemi kabuk değişkenlerini dışa aktarmaz;
-  dışa aktarma adımlarını yineleyin. Yeni bir terminalde bunları yeniden ayarlamanız gerekir.
-- **Key Vault okunurken 403 hatası:** Azure CLI aboneliğini ve/oturum açma durumunu, ayrıca sorumlunun
-  kasadaki erişim ilkesinde yer aldığını doğrulayın. İlke değişikliklerinin etkili olması zaman alabilir.
-- **Çıkarım sırasında 404 hatası:** dağıtım adını, uç noktayı ve dağıtım durumunu kontrol edin.
-- **Çıkarım sırasında 429 hatası:** hız sınırlarının sıfırlanmasını bekleyin; bölgesel model kotasını doğrulayın.
-  CLI, başarısız turları geçmişten çıkarır; böylece yeniden denemek yinelenen girişlere neden olmaz.
-- **Bağlam uzunluğu:** örnek uzun konuşmaları kısaltmaz; `clear`.
-- **Model kullanılamıyor/veya kullanım dışı:** mevcut model kullanılabilirliğini kontrol edin ve
-  modeli/sürümünü/ve SKU’yu birlikte güncelleyin; API sürümü ile model sürümü farklı ayarlardır.
-
-## Temizleme ve sonraki adımlar
+Bu örnek dizininden, onaylamadan önce tam olarak hangi kaynakların silineceğini gözden geçirin:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Key Vault’un geçici silme saklama süresi yedi gündür; kalıcı olarak silmek için ayrı izinler gerekir.
-Depoda bir test paketi yoktur; mevcut olmayan bir `pytest tests/` komutunu çalıştırmayın.
-Kodu genişletmeden önce API için taklit kullanan testler ekleyin.
+**Geçiş:** Önceki sürümlerde API anahtarı tabanlı bir OpenAI hesabı ve Key
+Vault oluşturuluyordu. Bu sürüm farklı, parolasız bir hesap//proje topolojisi oluşturur.
+Bir **yeni ortam**, kullanın; ardından eski ortamları ayrıca inceleyip kaldırın;
+artımlı bir yeniden dağıtım eski kasadaki/gizli bilgileri otomatik olarak silmez.
 
-[Container örnekleri](../../../../examples/container-app) · [Perakende mimarisi taslağı](../retail-scenario.md) ·
-[Kurs ana sayfası](../../README.md) · [Sorun bildirin](https://github.com/microsoft/AZD-for-beginners/issues)
+[v1 API'si ve kimlik doğrulama](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [Örnekler dizini](../README.md) · [Kurs ana sayfası](../../README.md)
 
 ---
 

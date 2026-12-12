@@ -1,37 +1,39 @@
-# Chapitre 3 : Configuration & Authentification
+# Chapitre 3 : Configuration et authentification
 
-**📚 Cours** : [AZD Pour Débutants](../../README.md) | **⏱️ Durée** : 90-150 minutes incluant la pratique d'intégration | **⭐ Complexité** : Intermédiaire
+**📚 Cours**: [AZD pour débutants](../../README.md) | **⏱️ Durée**: 90 à 150 minutes, pratique de l’intégration comprise | **⭐ Complexité**: Intermédiaire
 
 ---
 
-## Aperçu
+## Vue d’ensemble
 
-Ce chapitre traite de la configuration de l'environnement, des modèles d'authentification et des meilleures pratiques de sécurité pour les déploiements avec Azure Developer CLI.
+Ce chapitre traite de la configuration des environnements, des modèles d’authentification et des bonnes pratiques de sécurité pour les déploiements avec Azure Developer CLI.
 
-> Cible de la revue des commandes et de la configuration : `azd 1.37.2` (novembre 2026). Un provisionnement Azure en direct n'a pas été effectué lors de la revue.
+> **Périmètre de la vérification:** Les commandes du chapitre ont été vérifiées par rapport à `azd 1.37.2` en novembre.
+> La validation distincte de [l’exemple de décembre](../../examples/VALIDATION.md) utilise
+> `azd 1.40.2` et comprend certaines vérifications Azure en direct, mais pas chaque fragment de leçon.
 
-## Objectifs d'apprentissage
+## Objectifs d’apprentissage
 
-En complétant ce chapitre, vous allez :
-- Maîtriser la hiérarchie de configuration AZD
+À la fin de ce chapitre, vous pourrez :
+- Maîtriser la hiérarchie de configuration d’AZD
 - Gérer plusieurs environnements (dev, staging, prod)
-- Mettre en œuvre une authentification sécurisée avec des identités gérées
-- Configurer des paramètres spécifiques à l'environnement
+- Mettre en œuvre une authentification sécurisée avec des identités managées
+- Configurer des paramètres propres à chaque environnement
 
 ---
 
 ## 📚 Leçons
 
 | # | Leçon | Description | Durée |
-|---|--------|-------------|-------|
-| 1 | [Guide de Configuration](configuration.md) | Mise en place et gestion de l'environnement | 30 min |
-| 2 | [Authentification & Sécurité](authsecurity.md) | Modèles d'identité gérée et RBAC | 30 min |
+|---|--------|-------------|------|
+| 1 | [Guide de configuration](configuration.md) | Configuration et gestion des environnements | 30 min |
+| 2 | [Authentification et sécurité](authsecurity.md) | Modèles d’identité managée et de RBAC | 30 min |
 
 ---
 
-## 🚀 Démarrage Rapide
+## 🚀 Démarrage rapide
 
-Lancez depuis la racine d'une **application azd déjà initialisée**, pas depuis le dépôt du cours. Utilisez des noms d'environnement non utilisés si ceux-ci existent déjà.
+Exécutez la commande depuis la racine d’une application **azd déjà initialisée**, et non depuis le dépôt du cours. Utilisez des noms d’environnement inutilisés si ceux-ci existent déjà.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` est illustratif : il affecte l'infrastructure seulement si votre modèle le consomme explicitement. Les valeurs `azd env set` ordinaires sont enregistrées localement en clair ; ce n'est pas un stockage sécurisé des secrets.
+`SKU_NAME` est donné à titre d’illustration : il n’affecte l’infrastructure que si votre modèle l’utilise explicitement. Les valeurs ordinaires `azd env set` sont enregistrées localement en texte brut ; elles ne constituent pas un stockage sécurisé des secrets.
 
 ---
 
-## 🔧 Hiérarchie de Configuration
+## 🔧 Hiérarchie de configuration
 
-Gardez trois surfaces de configuration distinctes : préférences globales (`azd config`), structure du projet (`azure.yaml`) et valeurs par environnement (`azd env`). Les options ne remplacent que les paramètres qu'elles supportent réellement ; il n'existe pas de superposition universelle arbitraire de variables d'environnement sur `azure.yaml` ou Bicep.
+Distinguez bien trois surfaces de configuration : les préférences globales (`azd config`), la structure du projet (`azure.yaml`), et les valeurs propres à chaque environnement (`azd env`). Les indicateurs ne remplacent que les paramètres qu’ils prennent effectivement en charge ; il n’existe pas de mécanisme universel qui superpose des variables d’environnement arbitraires à `azure.yaml` ou à Bicep.
 
 ---
 
-## 🔐 Meilleures Pratiques de Sécurité
+## 🔐 Bonnes pratiques de sécurité
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,14 +88,14 @@ az login
 
 | Direction | Chapitre |
 |-----------|---------|
-| **Précédent** | [Chapitre 2 : Développement IA](../chapter-02-ai-development/README.md) |
+| **Précédent** | [Chapitre 2 : Développement avec l’IA](../chapter-02-ai-development/README.md) |
 | **Suivant** | [Chapitre 4 : Infrastructure](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Ressources Associées
+## 📖 Ressources connexes
 
-- [Vérifications Avant Déploiement](../chapter-06-pre-deployment/README.md)
+- [Vérifications préalables au déploiement](../chapter-06-pre-deployment/README.md)
 - [Dépannage](../chapter-07-troubleshooting/common-issues.md)
 
 ---

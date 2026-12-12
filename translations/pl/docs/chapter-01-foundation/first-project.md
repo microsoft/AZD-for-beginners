@@ -1,54 +1,61 @@
-# Twój Pierwszy Projekt - Praktyczny Kurs
+# Twój pierwszy projekt — samouczek praktyczny
 
-**Nawigacja po rozdziale:**
-- **📚 Strona główna kursu**: [AZD Dla Początkujących](../../README.md)
-- **📖 Bieżący rozdział**: Rozdział 1 - Podstawy i szybki start
+**Nawigacja po rozdziałach:**
+- **📚 Strona główna kursu**: [AZD dla początkujących](../../README.md)
+- **📖 Bieżący rozdział**: Rozdział 1 — Podstawy i szybki start
 - **⬅️ Poprzedni**: [Instalacja i konfiguracja](installation.md)
-- **➡️ Następny**: [Przynieś własną aplikację](bring-your-own-app.md)
-- **🚀 Następny rozdział**: [Rozdział 2: Rozwój AI-Pierwszy](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Następny**: [Użyj własnej aplikacji](bring-your-own-app.md)
+- **🚀 Następny rozdział**: [Rozdział 2: Programowanie z priorytetem AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Wprowadzenie
 
-Witamy w Twoim pierwszym projekcie Azure Developer CLI! Wdrożysz aplikację todo z frontendem React, API Node.js i bazą danych Azure Cosmos DB. Szablon zachowuje historyczną nazwę `todo-nodejs-mongo`; jego aktualna infrastruktura korzysta z Cosmos DB jako NoSQL, więc zapoznaj się z pobranym plikiem README i `infra/` zamiast wywnioskować API bazy danych na podstawie nazwy.
+Witamy w Twoim pierwszym projekcie Azure Developer CLI! Wdrożysz aplikację do zarządzania zadaniami z interfejsem React, interfejsem API Node.js i usługą Azure Cosmos DB. Szablon zachowuje historyczną nazwę `todo-nodejs-mongo`; obecna infrastruktura korzysta z usługi Cosmos DB for NoSQL, dlatego sprawdź pobrany plik README i `infra/` zamiast wnioskować o używanym API bazy danych na podstawie nazwy.
 
-> Przejrzano w oparciu o `azd 1.37.2` i publiczny szablon w listopadzie 2026. Poniższe przykłady używają Basha; wyodrębnianie JSON wymaga także `jq`. Wdrożenia Azure wiążą się z opłatami i nie były wykonywane podczas tej recenzji.
+> Sprawdzono pod kątem zgodności z `azd 1.37.2` i publicznym szablonem w listopadzie 2026 r. Przykłady poniżej używają Bash; wyodrębnianie danych JSON wymaga również `jq`. Wdrożenia na platformie Azure wiążą się z opłatami i nie były wykonywane podczas tej weryfikacji.
+
+> **Informacja o zarchiwizowanym szablonie (2026-12-10):** Zewnętrzne `todo-*` repozytoria
+> używane w tym historycznym przewodniku są teraz zarchiwizowane. Zgodność ich zależności z/środowiskiem uruchomieniowym
+> nie jest weryfikowana przez bieżące testy przykładowe tego kursu. Aby wykonać
+> utrzymywane wdrożenie wprowadzające, skorzystaj z przewodnika
+> [dotyczącego lokalnego interfejsu API Flask](../../examples/container-app/simple-flask-api/README.md).
+> Nie traktuj poniższych poleceń starszego szablonu jako obecnie zalecanej ścieżki.
 
 ## Cele nauki
 
-Realizując ten kurs, nauczysz się:
-- Opanować workflow inicjalizacji projektu azd z wykorzystaniem szablonów
-- Zrozumieć strukturę projektu Azure Developer CLI i pliki konfiguracyjne
-- Wykonać pełne wdrożenie aplikacji do Azure wraz z provisioningiem infrastruktury
-- Wdrażać aktualizacje aplikacji i strategie ponownego wdrażania
-- Zarządzać wieloma środowiskami dla rozwoju i testów
-- Stosować praktyki czyszczenia zasobów i zarządzania kosztami
+Po ukończeniu tego samouczka będziesz potrafić:
+- Opanować inicjowanie projektu azd za pomocą szablonów
+- Rozumieć strukturę projektu Azure Developer CLI i pliki konfiguracyjne
+- Wykonać pełne wdrożenie aplikacji na platformie Azure wraz z udostępnieniem infrastruktury
+- Wprowadzać aktualizacje aplikacji i ponownie ją wdrażać
+- Zarządzać wieloma środowiskami programistycznymi i testowymi
+- Stosować praktyki usuwania zasobów i zarządzania kosztami
 
-## Rezultaty nauki
+## Efekty nauki
 
-Po ukończeniu będziesz potrafił:
-- Samodzielnie inicjalizować i konfigurować projekty azd ze szablonów
-- Sprawnie nawigować i modyfikować struktury projektów azd
-- Wdrażać aplikacje full-stack do Azure jednym poleceniem
-- Rozwiązywać typowe problemy z wdrożeniem i uwierzytelnianiem
+Po ukończeniu będziesz potrafić:
+- Samodzielnie inicjować i konfigurować projekty azd na podstawie szablonów
+- Sprawnie poruszać się po strukturach projektów azd i je modyfikować
+- Wdrażać kompletne aplikacje na platformie Azure za pomocą pojedynczych poleceń
+- Rozwiązywać typowe problemy z wdrażaniem i uwierzytelnianiem
 - Zarządzać wieloma środowiskami Azure na różnych etapach wdrożenia
-- Wprowadzać ciągłe procesy wdrażania dla aktualizacji aplikacji
+- Wdrażać ciągłe wdrażanie aktualizacji aplikacji
 
-## Rozpoczęcie pracy
+## Pierwsze kroki
 
 ### Lista wymagań wstępnych
-- ✅ Zainstalowany Azure Developer CLI ([Przewodnik instalacji](installation.md))
-- ✅ Uwierzytelnienie AZD zakończone z użyciem `azd auth login`
-- ✅ Git zainstalowany na Twoim systemie
-- ✅ Node.js 22 LTS (lub wersja zgodna z pobranym szablonem)
+- ✅ Zainstalowany interfejs wiersza poleceń Azure Developer CLI ([Przewodnik instalacji](installation.md))
+- ✅ Uwierzytelniono AZD za pomocą `azd auth login`
+- ✅ Git zainstalowany w systemie
+- ✅ Node.js 22 LTS (lub obsługiwana wersja wymagana przez pobrany szablon)
 - ✅ Visual Studio Code (zalecane)
 
-Zanim przejdziesz dalej, uruchom validator konfiguracji z katalogu głównego repozytorium:
+Zanim przejdziesz dalej, uruchom narzędzie weryfikujące konfigurację z katalogu głównego repozytorium:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Sprawdź swoją konfigurację
+### Sprawdź konfigurację
 ```bash
 # Check azd installation
 azd version
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### Sprawdź opcjonalne uwierzytelnienie Azure CLI
+### Sprawdź opcjonalne uwierzytelnianie interfejsu wiersza poleceń Azure
 
 ```bash
 az account show
@@ -70,7 +77,7 @@ node --version
 
 ## Krok 1: Wybierz i zainicjuj szablon
 
-Zacznijmy od popularnego szablonu aplikacji todo z frontendem React i backendem API w Node.js.
+Zacznijmy od popularnego szablonu aplikacji do zarządzania zadaniami, który zawiera interfejs React i zaplecze API Node.js.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Co się właśnie stało?
-- Pobranie kodu szablonu do lokalnego katalogu
+### Co się właśnie wydarzyło?
+- Pobrano kod szablonu do katalogu lokalnego
 - Utworzono plik `azure.yaml` z definicjami usług
-- Skonfigurowano kod infrastruktury w katalogu `infra/`
+- Skonfigurowano kod infrastruktury w katalogu `infra/` directory
 - Utworzono konfigurację środowiska
 
-## Krok 2: Zbadaj strukturę projektu
+## Krok 2: Poznaj strukturę projektu
 
-Przyjrzyjmy się, co utworzył azd:
+Sprawdźmy, co utworzyło dla nas azd:
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Powinieneś zobaczyć:
+Powinny być widoczne:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,25 +135,25 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Kluczowe pliki do zrozumienia
+### Ważne pliki, które warto poznać
 
-**azure.yaml** - Serce twojego projektu azd:
+**azure.yaml** — serce projektu azd:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Definicja infrastruktury:
+**infra/main.bicep** — definicja infrastruktury:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Krok 3: Dostosuj swój projekt (opcjonalnie)
+## Krok 3: Dostosuj projekt (Opcjonalnie)
 
 Przed wdrożeniem możesz dostosować aplikację:
 
-### Zmodyfikuj frontend
+### Zmodyfikuj interfejs użytkownika
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Te dwie niestandardowe wartości demonstrują wyłącznie lokalne przechowywanie. Domyślny szablon nie korzysta z `WEBSITE_TITLE` ani `API_VERSION`, więc nie zmieniają one aplikacji. Wyraźna edycja źródła powyżej zmienia wyświetlany tytuł.
+Te dwie własne wartości demonstrują wyłącznie lokalne przechowywanie. Standardowy szablon nie korzysta z `WEBSITE_TITLE` ani z `API_VERSION`, więc nie wpływają one na aplikację. Powyższa jawna zmiana kodu źródłowego zmienia wyświetlany tytuł.
 
-## Krok 4: Wdrożenie do Azure
+## Krok 4: Wdróż na platformie Azure
 
-Teraz ekscytująca część - wdroż wszystko do Azure!
+Teraz najciekawsza część — wdrożenie wszystkiego na platformie Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,9 +191,9 @@ azd up
 # 4. Display the application URL
 ```
 
-### Co dzieje się podczas wdrożenia?
+### Co dzieje się podczas wdrażania?
 
-Workflow zapewnia provisioning infrastruktury oraz pakietowanie/wdrożenie kodu. Kolejność można dostosować za pomocą `workflows.up` w `azure.yaml`; ten szablon określa provisioning, a następnie deploy. Nie polegaj na jednej uniwersalnej kolejności faz dla każdego szablonu.
+Proces udostępnia infrastrukturę, pakuje/i wdraża kod. Dokładną kolejność można dostosować za pomocą `workflows.up` w `azure.yaml`; ten szablon określa najpierw udostępnienie zasobów, a następnie wdrożenie. Nie zakładaj, że wszystkie szablony zawsze stosują tę samą kolejność etapów.
 
 ### Oczekiwany wynik
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Krok 5: Przetestuj swoją aplikację
+## Krok 5: Przetestuj aplikację
 
-### Uzyskaj dostęp do aplikacji
-Kliknij na URL podany w wyniku wdrożenia lub uzyskaj go w dowolnym momencie:
+### Otwórz aplikację
+Kliknij adres URL widoczny w danych wyjściowych wdrożenia albo pobierz go w dowolnym momencie:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Przetestuj aplikację Todo
-1. **Dodaj zadanie do listy** - Kliknij „Dodaj Todo” i wpisz zadanie
-2. **Oznacz jako ukończone** - Zaznacz wykonane zadania
-3. **Usuń zadania** - Usuń todo, których już nie potrzebujesz
+### Przetestuj aplikację do zarządzania zadaniami
+1. **Dodaj zadanie** — kliknij „Add Todo” i wpisz zadanie
+2. **Oznacz jako ukończone** — zaznacz ukończone elementy
+3. **Usuń elementy** — usuń zadania, których już nie potrzebujesz
 
-### Monitoruj swoją aplikację
+### Monitoruj aplikację
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Zweryfikuj swoje wdrożenie
+### ✅ Sprawdź wdrożenie
 
-Zanim przejdziesz dalej, przejdź szybko przez tę listę kontrolną, aby potwierdzić, że wszystko faktycznie działa — nie zakładaj, że „wdrożenie powiodło się” oznacza „aplikacja działa”:
+Zanim przejdziesz dalej, wykonaj tę krótką listę kontrolną, aby potwierdzić, że wszystko faktycznie działa — nie zakładaj, że „wdrożenie zakończone powodzeniem” oznacza „aplikacja działa”:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -248,24 +255,24 @@ curl --fail --show-error "$API_URL/lists"
 ```
 
 **Wdrożenie jest zweryfikowane, gdy:**
-- ✅ `azd show` listuje osiągalny URL punktu końcowego
-- ✅ URL otwiera się w przeglądarce bez błędów
-- ✅ Kluczowe funkcje działają (dodawanie/ukończenie/usuwanie todo)
+- ✅ `azd show` wyświetla osiągalny adres URL punktu końcowego
+- ✅ Adres URL otwiera się w przeglądarce bez błędów
+- ✅ Główne funkcje działają (dodawanie/oznaczanie jako ukończone/usuwanie zadań)
 - ✅ `azd monitor --logs` pokazuje przychodzące żądania bez nieoczekiwanych błędów
 
-Jeśli którykolwiek test nie powiódł się, przejdź do [Rozdziału 7: Rozwiązywanie problemów](../chapter-07-troubleshooting/README.md).
+Jeśli którykolwiek punkt nie działa, przejdź do [Rozdziału 7: Rozwiązywanie problemów](../chapter-07-troubleshooting/README.md).
 
-## Krok 6: Wprowadź zmiany i wdroż ponownie
+## Krok 6: Wprowadź zmiany i wdróż ponownie
 
-Wprowadźmy zmianę i zobaczmy, jak łatwo ją zaktualizować:
+Wprowadźmy zmianę i sprawdźmy, jak łatwo ją zaktualizować:
 
-### Zmodyfikuj API
+### Zmodyfikuj interfejs API
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Dodaj niestandardowy nagłówek odpowiedzi:
+Dodaj własny nagłówek odpowiedzi:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
@@ -281,7 +288,7 @@ azd deploy
 
 ## Krok 7: Zarządzaj wieloma środowiskami
 
-Utwórz środowisko staging do testów przed produkcją:
+Utwórz środowisko testowe, aby sprawdzać zmiany przed wdrożeniem produkcyjnym:
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Krok 8: Posprzątaj zasoby
+## Krok 8: Usuń zasoby
 
-Po zakończeniu eksperymentów posprzątaj, aby uniknąć dalszych opłat:
+Po zakończeniu eksperymentów usuń zasoby, aby uniknąć dalszych opłat:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klasyczna aplikacja vs. aplikacja zasilana AI: Ten sam workflow
+## Klasyczna aplikacja a aplikacja oparta na AI: ten sam proces
 
-Właśnie wdrożyłeś tradycyjną aplikację webową. A co, gdybyś chciał wdrożyć aplikację wspieraną AI — np. aplikację czatu opartą na modelach Microsoft Foundry?
+Właśnie wdrożono tradycyjną aplikację internetową. A co, jeśli zamiast tego chcesz wdrożyć aplikację opartą na AI — na przykład czat korzystający z modeli Microsoft Foundry Models?
 
-Dobra wiadomość: **workflow jest identyczny.**
+Dobra wiadomość: **proces jest identyczny.**
 
-| Krok | Klasyczna aplikacja Todo | Aplikacja czatu AI |
-|------|-------------------------|------------------|
-| Inicjalizacja (pusty katalog) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Krok | Klasyczna aplikacja do zadań | Aplikacja czatu AI |
+|------|-----------------|-------------|
+| Inicjowanie (pusty katalog) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Uwierzytelnianie | `azd auth login` | `azd auth login` |
-| Wdrożenie | `azd up` | `azd up` |
+| Wdrażanie | `azd up` | `azd up` |
 | Monitorowanie | `azd monitor` | `azd monitor` |
-| Sprzątanie | `azd down --force --purge` | `azd down --force --purge` |
+| Czyszczenie | `azd down --force --purge` | `azd down --force --purge` |
 
-Polecenia cyklu życia są takie same, ale wymagania wstępne różnią się. Szablon AI może wymagać dostępu do modeli, limitów regionalnych, przetwarzania danych i dodatkowej konfiguracji. Przeczytaj jego README przed wdrożeniem; `azd up` nie może dostarczyć brakujących uprawnień ani limitów.
+Polecenia cyklu życia są takie same, ale wymagania wstępne się różnią. Szablon AI może wymagać dostępu do modeli, limitu regionalnego, pozyskiwania danych i dodatkowej konfiguracji. Przed wdrożeniem przeczytaj plik README; `azd up` nie może zapewnić brakujących uprawnień ani limitu.
 
-To jest podstawowa zasada azd: **jeden workflow, każdy rodzaj pracy.** Umiejętności, które ćwiczyłeś w tym kursie — inicjalizacja, wdrażanie, monitorowanie, redeploy i sprzątanie — mają takie samo zastosowanie do aplikacji i agentów AI.
+To podstawowa zasada azd: **jeden proces, dowolne obciążenie.** Umiejętności przećwiczone w tym samouczku — inicjowanie, wdrażanie, monitorowanie, ponowne wdrażanie i czyszczenie — mają zastosowanie również do aplikacji i agentów AI.
 
 ---
 
-## Czego się nauczyłeś
+## Czego się nauczysz
 
 Gratulacje! Udało Ci się:
-- ✅ Zainicjalizować projekt azd ze szablonu
-- ✅ Poznać strukturę projektu i kluczowe pliki
-- ✅ Wdrożyć aplikację full-stack do Azure
-- ✅ Wprowadzić zmiany w kodzie i wdrożyć je ponownie
+- ✅ Zainicjować projekt azd na podstawie szablonu
+- ✅ Poznać strukturę projektu i najważniejsze pliki
+- ✅ Wdrożyć kompletną aplikację na platformie Azure
+- ✅ Zmienić kod i ponownie wdrożyć aplikację
 - ✅ Zarządzać wieloma środowiskami
-- ✅ Posprzątać zasoby
+- ✅ Usunąć zasoby
 
-## 🎯 Ćwiczenia walidujące umiejętności
+## 🎯 Ćwiczenia sprawdzające umiejętności
 
-### Ćwiczenie 1: Wdrożenie innego szablonu (15 minut)
-**Cel**: Udowodnij opanowanie azd init i workflow wdrożenia
+### Ćwiczenie 1: Wdróż inny szablon (15 minut)
+**Cel**: Wykazać się znajomością azd init i procesu wdrażania
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Kryteria sukcesu:**
+**Kryteria powodzenia:**
 - [ ] Aplikacja wdraża się bez błędów
-- [ ] Można uzyskać dostęp do aplikacji poprzez URL w przeglądarce
-- [ ] Aplikacja działa poprawnie (dodawanie/usuwanie todo)
-- [ ] Wszystkie zasoby zostały prawidłowo posprzątane
+- [ ] Można otworzyć adres URL aplikacji w przeglądarce
+- [ ] Aplikacja działa prawidłowo (dodawanie/usuwanie zadań)
+- [ ] Wszystkie zasoby zostały pomyślnie usunięte
 
-### Ćwiczenie 2: Dostosowanie konfiguracji (20 minut)
-**Cel**: Ćwicz przechowywanie wartości lokalnych środowiska bez mylenia ich z konfiguracją uruchomieniową
+### Ćwiczenie 2: Dostosuj konfigurację (20 minut)
+**Cel**: Przećwiczyć lokalne przechowywanie wartości środowiska, nie myląc ich z konfiguracją środowiska uruchomieniowego
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Kryteria sukcesu:**
-- [ ] Utworzenie niestandardowego środowiska zakończone powodzeniem
-- [ ] Zmienne środowiskowe ustawione i możliwe do odczytu
-- [ ] `azd env get-value APP_TITLE` wypisuje `My Custom Todo App`
-- [ ] Potrafi wyjaśnić, dlaczego wartości te nie zmieniają domyślnej aplikacji bez konsumowania ich przez kod/infrastrukturę
+**Kryteria powodzenia:**
+- [ ] Utworzono własne środowisko
+- [ ] Ustawiono zmienne środowiskowe i można je odczytać
+- [ ] `azd env get-value APP_TITLE` wyświetla `My Custom Todo App`
+- [ ] Można wyjaśnić, dlaczego te wartości nie zmieniają standardowej aplikacji, jeśli kod/ani infrastruktura z nich nie korzystają
 
-### Ćwiczenie 3: Workflow wielośrodowiskowy (25 minut)
-**Cel**: Opanuj zarządzanie środowiskami i strategie wdrożeniowe
+### Ćwiczenie 3: Praca z wieloma środowiskami (25 minut)
+**Cel**: Opanować zarządzanie środowiskami i strategie wdrażania
 
 ```bash
 # Create dev environment
@@ -440,25 +447,25 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Kryteria sukcesu:**
-- [ ] Utworzono dwa środowiska o różnych konfiguracjach
+**Kryteria powodzenia:**
+- [ ] Utworzono dwa środowiska z różnymi konfiguracjami
 - [ ] Oba środowiska wdrożono pomyślnie
-- [ ] Możliwość przełączania się między środowiskami za pomocą `azd env select`
+- [ ] Można przełączać się między środowiskami za pomocą `azd env select`
 - [ ] Zmienne środowiskowe różnią się między środowiskami
-- [ ] Pomyślnie posprzątano oba środowiska
+- [ ] Pomyślnie usunięto oba środowiska
 
 ## 📊 Twój postęp
 
-**Czas poświęcony**: ~60-90 minut  
-**Nabyte umiejętności**:
-- ✅ Inicjalizacja projektu na podstawie szablonu
-- ✅ Provisioning zasobów Azure
-- ✅ Workflow wdrożeń aplikacji
+**Poświęcony czas**: ~60–90 minut  
+**Zdobyte umiejętności**:
+- ✅ Inicjowanie projektów na podstawie szablonów
+- ✅ Udostępnianie zasobów Azure
+- ✅ Procesy wdrażania aplikacji
 - ✅ Zarządzanie środowiskami
 - ✅ Zarządzanie konfiguracją
-- ✅ Sprzątanie zasobów i zarządzanie kosztami
+- ✅ Usuwanie zasobów i zarządzanie kosztami
 
-**Następny poziom**: Jesteś gotowy na [Przewodnik konfiguracji](../chapter-03-configuration/configuration.md), aby poznać zaawansowane wzorce konfiguracji!
+**Kolejny poziom**: Możesz przejść do [Przewodnika konfiguracji](../chapter-03-configuration/configuration.md) i poznać zaawansowane wzorce konfiguracji!
 
 ## Rozwiązywanie typowych problemów
 
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Niepowodzenia wdrożeń
+### Niepowodzenia wdrażania
 ```bash
 # Enable debug logging
 azd up --debug
@@ -489,7 +496,7 @@ azd monitor --logs
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Problemy z portami/siecią
+### Porty/Problemy z siecią
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,18 +505,18 @@ netstat -an | grep :3100
 
 ## Następne kroki
 
-Teraz, gdy ukończyłeś swój pierwszy projekt, poznaj te zaawansowane tematy:
+Po ukończeniu pierwszego projektu poznaj te zaawansowane zagadnienia:
 
 ### 1. Dostosuj infrastrukturę
 - [Infrastruktura jako kod](../chapter-04-infrastructure/provisioning.md)
 - [Dodaj infrastrukturę bazy danych](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. Skonfiguruj CI/CD
-- [Przewodnik wdrożeń](../chapter-04-infrastructure/deployment-guide.md) - Kompletny workflow CI/CD
-- [Dokumentacja Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Konfiguracja pipeline
+- [Przewodnik wdrażania](../chapter-04-infrastructure/deployment-guide.md) — kompletne procesy CI/CD
+- [Dokumentacja Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) — konfiguracja potoku
 
 ### 3. Najlepsze praktyki produkcyjne
-- [Przewodnik wdrożeń](../chapter-04-infrastructure/deployment-guide.md) - Bezpieczeństwo, wydajność i monitorowanie
+- [Przewodnik wdrażania](../chapter-04-infrastructure/deployment-guide.md) — bezpieczeństwo, wydajność i monitorowanie
 
 ### 4. Poznaj więcej szablonów
 ```bash
@@ -529,31 +536,31 @@ azd init --template todo-python-mongo .
 
 ### Materiały edukacyjne
 - [Dokumentacja Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Centrum Architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Centrum architektury Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Platforma Microsoft Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Społeczność i wsparcie
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
+### Społeczność i pomoc techniczna
+- [Azure Developer CLI w serwisie GitHub](https://github.com/Azure/azure-dev)
 - [Społeczność Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [Stack Overflow — azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Szablony i przykłady
 - [Oficjalna galeria szablonów](https://azure.github.io/awesome-azd/)
-- [Społecznościowe szablony](https://github.com/Azure/awesome-azd)
+- [Szablony dodane przez społeczność](https://github.com/Azure/awesome-azd)
 - [Źródło szablonu Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Gratulacje z ukończenia swojego pierwszego projektu azd!** Jesteś teraz gotów, aby zbudować i wdrożyć niesamowite aplikacje na Azure z pełnym przekonaniem.
+**Gratulacje z okazji ukończenia pierwszego projektu azd!** Możesz teraz śmiało tworzyć i wdrażać niesamowite aplikacje na platformie Azure.
 
 ---
 
-**Nawigacja po rozdziale:**
-- **📚 Strona główna kursu**: [AZD Dla Początkujących](../../README.md)
-- **📖 Bieżący rozdział**: Rozdział 1 - Podstawy i szybki start
+**Nawigacja po rozdziałach:**
+- **📚 Strona główna kursu**: [AZD dla początkujących](../../README.md)
+- **📖 Bieżący rozdział**: Rozdział 1 — Podstawy i szybki start
 - **⬅️ Poprzedni**: [Instalacja i konfiguracja](installation.md)
-- **➡️ Następny**: [Przynieś własną aplikację](bring-your-own-app.md)
-- **🚀 Następny rozdział**: [Rozdział 2: Rozwój AI-Pierwszy](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Następny**: [Użyj własnej aplikacji](bring-your-own-app.md)
+- **🚀 Następny rozdział**: [Rozdział 2: Programowanie z priorytetem AI](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

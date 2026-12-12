@@ -1,54 +1,61 @@
-# Dit Første Projekt - Praktisk Vejledning
+# Dit første projekt – praktisk vejledning
 
 **Kapitelnavigation:**
-- **📚 Kursusforside**: [AZD For Begyndere](../../README.md)
-- **📖 Nuværende Kapitel**: Kapitel 1 - Grundlag & Hurtig Start
-- **⬅️ Forrige**: [Installation & Opsætning](installation.md)
-- **➡️ Næste**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Næste Kapitel**: [Kapitel 2: AI-Første Udvikling](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 Kursusforside**: [AZD for begyndere](../../README.md)
+- **📖 Aktuelt kapitel**: Kapitel 1 – Grundlag og hurtig start
+- **⬅️ Forrige**: [Installation og konfiguration](installation.md)
+- **➡️ Næste**: [Medbring din egen app](bring-your-own-app.md)
+- **🚀 Næste kapitel**: [Kapitel 2: AI-først-udvikling](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Introduktion
 
-Velkommen til dit første Azure Developer CLI-projekt! Du skal implementere en todo-applikation med en React-frontend, Node.js API og Azure Cosmos DB. Skabelonen bevarer det historiske navn `todo-nodejs-mongo`; dens nuværende infrastruktur bruger Cosmos DB til NoSQL, så undersøg den hentede README og `infra/` i stedet for at antage database-API'en ud fra navnet.
+Velkommen til dit første Azure Developer CLI-projekt! Du implementerer en todo-applikation med en React-frontend, en Node.js-API og Azure Cosmos DB. Skabelonen har beholdt sit historiske navn `todo-nodejs-mongo`; dens aktuelle infrastruktur bruger Cosmos DB for NoSQL, så undersøg den downloadede README-fil og `infra/` i stedet for at udlede database-API'en ud fra navnet.
 
-> Gennemgået mod `azd 1.37.2` og den offentlige skabelon i november 2026. Eksemplerne nedenfor bruger Bash; JSON-udtræk kræver også `jq`. Azure-implementeringer medfører omkostninger og blev ikke udført under denne gennemgang.
+> Gennemgået i forhold til `azd 1.37.2` og den offentlige skabelon i november 2026. Eksemplerne nedenfor bruger Bash; JSON-udtræk kræver også `jq`. Azure-implementeringer medfører omkostninger og blev ikke udført under denne gennemgang.
+
+> **Bemærkning om arkiverede skabeloner (2026-12-10):** De eksterne `todo-*` repositories
+> brugt i denne historiske gennemgang er nu arkiveret. Deres afhængigheders/runtime-
+> kompatibilitet er ikke verificeret af dette kursus' aktuelle eksempeltests. Følg
+> for en vedligeholdt første implementering
+> [den lokale Flask API-gennemgang](../../examples/container-app/simple-flask-api/README.md).
+> Betragt ikke de ældre skabelonkommandoer nedenfor som den aktuelt anbefalede fremgangsmåde.
 
 ## Læringsmål
 
-Ved at gennemføre denne vejledning vil du:
-- Mestre azd-projektinitialiseringsarbejdsgangen ved brug af skabeloner
-- Forstå Azure Developer CLI projektstruktur og konfigurationsfiler
-- Udføre komplet applikationsimplementering til Azure med infrastrukturprovisionering
-- Implementere applikationsopdateringer og genudrulningsstrategier
+Når du har gennemført denne vejledning, kan du:
+- Mestre arbejdsgangen for initialisering af et azd-projekt ved hjælp af skabeloner
+- Forstå Azure Developer CLI-projektstrukturen og konfigurationsfilerne
+- Udføre en komplet implementering af en applikation i Azure med klargøring af infrastruktur
+- Implementere strategier for applikationsopdateringer og genimplementering
 - Administrere flere miljøer til udvikling og test
-- Anvende praksis for ressourceoprydning og omkostningsstyring
+- Anvende praksisser for oprydning af ressourcer og omkostningsstyring
 
-## Læringsresultater
+## Læringsudbytte
 
-Når du er færdig, vil du kunne:
-- Initialisere og konfigurere azd-projekter fra skabeloner selvstændigt
-- Navigere og modificere azd-projektstrukturer effektivt
-- Implementere full-stack applikationer til Azure med enkeltkommandoer
-- Fejlfinde almindelige implementeringsproblemer og autentificeringsproblemer
-- Administrere flere Azure-miljøer til forskellige udgivelsesstadier
-- Implementere kontinuerlige implementeringsarbejdsgange til applikationsopdateringer
+Når du har gennemført forløbet, kan du:
+- Initialisere og konfigurere azd-projekter fra skabeloner på egen hånd
+- Navigere i og effektivt ændre azd-projektstrukturer
+- Implementere full-stack-applikationer i Azure med enkeltkommandoer
+- Fejlsøge almindelige implementeringsproblemer og godkendelsesproblemer
+- Administrere flere Azure-miljøer til forskellige implementeringsfaser
+- Implementere arbejdsgange for kontinuerlig implementering af applikationsopdateringer
 
 ## Kom godt i gang
 
-### Forudsætningskontrolliste
-- ✅ Azure Developer CLI installeret ([Installationsvejledning](installation.md))
-- ✅ AZD-autentificering fuldført med `azd auth login`
-- ✅ Git installeret på dit system
-- ✅ Node.js 22 LTS (eller en understøttet version krævet af den hentede skabelon)
-- ✅ Visual Studio Code (anbefalet)
+### Tjekliste over forudsætninger
+- ✅ Azure Developer CLI er installeret ([Installationsvejledning](installation.md))
+- ✅ AZD-godkendelse er gennemført med `azd auth login`
+- ✅ Git er installeret på dit system
+- ✅ Node.js 22 LTS (eller en understøttet version, som den downloadede skabelon kræver)
+- ✅ Visual Studio Code (anbefales)
 
-Før du fortsætter, kør opsætningsvalideringen fra repository-roden:
+Kør opsætningsvalidatoren fra repository-roden, før du fortsætter:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Bekræft din opsætning
+### Kontrollér din opsætning
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Bekræft valgfri Azure CLI-autentificering
+### Bekræft valgfri godkendelse med Azure CLI
 
 ```bash
 az account show
 ```
 
-### Tjek Node.js-version
+### Kontrollér Node.js-versionen
 ```bash
 node --version
 ```
 
-## Trin 1: Vælg og initialiser en skabelon
+## Trin 1: Vælg og initialisér en skabelon
 
-Lad os starte med en populær todo-applikationsskabelon, der inkluderer en React-frontend og Node.js API-backend.
+Lad os begynde med en populær skabelon til en todo-applikation, der indeholder en React-frontend og en Node.js-API-backend.
 
 ```bash
 # Browse available templates
@@ -87,10 +94,10 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Hvad skete der netop?
-- Downloadede skabelonkoden til din lokale mappe
-- Oprettede en `azure.yaml`-fil med servicedefinitioner
-- Opsatte infrastrukturkode i `infra/`-mappen
+### Hvad skete der lige?
+- Skabelonkoden blev downloadet til din lokale mappe
+- Oprettede en `azure.yaml` fil med servicedefinitioner
+- Konfigurerede infrastrukturkode i mappen `infra/` mappen
 - Oprettede en miljøkonfiguration
 
 ## Trin 2: Udforsk projektstrukturen
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Du burde se:
+Du bør se:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,37 +135,37 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Centrale filer at forstå
+### Vigtige filer at kende
 
-**azure.yaml** - Hjertet i dit azd-projekt:
+**azure.yaml** – Hjertet i dit azd-projekt:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Infrastrukturdefinition:
+**infra/main.bicep** – Infrastrukturdefinition:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Trin 3: Tilpas dit projekt (valgfrit)
+## Trin 3: Tilpas dit projekt (Valgfrit)
 
-Før implementering kan du tilpasse applikationen:
+Du kan tilpasse applikationen, før du implementerer den:
 
-### Ændr frontend
+### Redigér frontend'en
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Foretag en simpel ændring:
+Foretag en enkel ændring:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Konfigurer miljøvariabler
+### Konfigurér miljøvariabler
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Disse to brugerdefinerede værdier demonstrerer kun lokal lagring. Standard-skabelonen bruger ikke `WEBSITE_TITLE` eller `API_VERSION`, så de ændrer ikke appen. Den eksplicitte kildeændring ovenfor ændrer den viste titel.
+Disse to brugerdefinerede værdier demonstrerer kun lokal lagring. Standardskabelonen bruger ikke `WEBSITE_TITLE` eller `API_VERSION`, så de ændrer ikke appen. Den eksplicitte kildekodeændring ovenfor ændrer den viste titel.
 
-## Trin 4: Implementer til Azure
+## Trin 4: Implementér i Azure
 
-Nu til den spændende del - implementer alt til Azure!
+Nu kommer den spændende del – implementér det hele i Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -186,7 +193,7 @@ azd up
 
 ### Hvad sker der under implementeringen?
 
-Arbejdsgangen provisionerer infrastruktur og pakker/implementerer kode. Den nøjagtige rækkefølge kan tilpasses via `workflows.up` i `azure.yaml`; denne skabelon angiver provision først efterfulgt af implementering. Stol ikke på én universel faseorden for hver skabelon.
+Arbejdsgangen klargør infrastrukturen og pakker/implementerer kode. Den præcise rækkefølge kan tilpasses via `workflows.up` i `azure.yaml`; denne skabelon angiver klargøring efterfulgt af implementering. Gå ikke ud fra, at faserne altid følger samme rækkefølge i alle skabeloner.
 
 ### Forventet output
 ```
@@ -203,8 +210,8 @@ https://app-web-abc123def.azurewebsites.net
 
 ## Trin 5: Test din applikation
 
-### Adgang til din applikation
-Klik på URL'en givet i implementeringsoutputtet, eller hent den når som helst:
+### Åbn din applikation
+Klik på den URL, der vises i implementeringsoutputtet, eller hent den når som helst:
 ```bash
 # Get application endpoints
 azd show
@@ -213,10 +220,10 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Test Todo-app'en
-1. **Tilføj en todo** - Klik "Add Todo" og indtast en opgave
-2. **Markér som fuldført** - Afkryds fuldførte opgaver
-3. **Slet opgaver** - Fjern todo’er du ikke længere behøver
+### Test Todo-appen
+1. **Tilføj et todo-element** – Klik på "Add Todo", og indtast en opgave
+2. **Markér som fuldført** – Markér fuldførte elementer
+3. **Slet elementer** – Fjern todos, du ikke længere har brug for
 
 ### Overvåg din applikation
 ```bash
@@ -232,7 +239,7 @@ azd monitor --live
 
 ### ✅ Bekræft din implementering
 
-Før du går videre, gennemgå denne hurtige tjekliste for at bekræfte, at alting faktisk virker – antag ikke at "implementering lykkedes" betyder "app virker":
+Gennemgå denne hurtige tjekliste, før du fortsætter, for at bekræfte, at alt faktisk virker – gå ikke ud fra, at "implementeringen lykkedes" betyder, at "appen virker":
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Implementering er bekræftet, når:**
-- ✅ `azd show` viser en tilgængelig endepunkt-URL
+**Implementeringen er verificeret, når:**
+- ✅ `azd show` viser en URL til et tilgængeligt endpoint
 - ✅ URL'en åbner i din browser uden fejl
-- ✅ Kernefunktionerne virker (tilføj/færdiggør/slet en todo)
-- ✅ `azd monitor --logs` viser ankomne forespørgsler uden uventede fejl
+- ✅ Kernefunktionerne virker (tilføj/fuldfør/slet et todo-element)
+- ✅ `azd monitor --logs` viser, at forespørgsler modtages uden uventede fejl
 
-Hvis nogen tjek fejler, gå til [Kapitel 7: Fejlfinding](../chapter-07-troubleshooting/README.md).
+Hvis en kontrol mislykkes, kan du gå direkte til [Kapitel 7: Fejlfinding](../chapter-07-troubleshooting/README.md).
 
-## Trin 6: Foretag ændringer og genimplementer
+## Trin 6: Foretag ændringer, og implementér igen
 
 Lad os foretage en ændring og se, hvor nemt det er at opdatere:
 
-### Ændr API'en
+### Redigér API'en
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Tilføj en brugerdefineret responsheader:
+Tilføj et brugerdefineret svarheader:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Implementer kun kodeændringerne
+### Implementér kun kodeændringerne
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,7 +286,7 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Trin 7: Administrer flere miljøer
+## Trin 7: Administrér flere miljøer
 
 Opret et staging-miljø for at teste ændringer før produktion:
 
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Miljøsammenligning
+### Sammenligning af miljøer
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Trin 8: Ryd op i ressourcer
+## Trin 8: Ryd op i ressourcerne
 
-Når du er færdig med at eksperimentere, ryd op for at undgå løbende omkostninger:
+Når du er færdig med at eksperimentere, skal du rydde op for at undgå løbende omkostninger:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klassisk app vs. AI-drevet app: Samme arbejdsgang
+## Klassisk app kontra AI-drevet app: Samme arbejdsgang
 
-Du har netop implementeret en traditionel webapplikation. Men hvad hvis du ville implementere en AI-drevet app i stedet – fx en chatapplikation drevet af Microsoft Foundry Models?
+Du har netop implementeret en traditionel webapplikation. Men hvad nu, hvis du i stedet ville implementere en AI-drevet app – for eksempel en chatapplikation baseret på Microsoft Foundry Models?
 
 Den gode nyhed: **arbejdsgangen er identisk.**
 
-| Trin | Klassisk Todo App | AI Chat App |
+| Trin | Klassisk Todo-app | AI-chatapp |
 |------|-----------------|-------------|
-| Initialiser (tom mappe) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Autentificer | `azd auth login` | `azd auth login` |
-| Implementer | `azd up` | `azd up` |
+| Initialisér (tom mappe) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Godkend | `azd auth login` | `azd auth login` |
+| Implementér | `azd up` | `azd up` |
 | Overvåg | `azd monitor` | `azd monitor` |
 | Ryd op | `azd down --force --purge` | `azd down --force --purge` |
 
-Livscykluskommandoerne er de samme, men forudsætningerne varierer. En AI-skabelon kan kræve modeladgang, regional kvote, dataindsamling og yderligere konfiguration. Læs dens README før implementering; `azd up` kan ikke sørge for manglende tilladelser eller kvoter.
+Livscykluskommandoerne er de samme, men forudsætningerne er forskellige. En AI-skabelon kan kræve modeladgang, regional kvote, dataindlæsning og yderligere konfiguration. Læs dens README før implementering; `azd up` kan ikke give manglende tilladelser eller kvote.
 
-Dette er det grundlæggende princip for azd: **én arbejdsgang, enhver arbejdsbyrde.** De færdigheder, du øvede i denne vejledning – initialisering, implementering, overvågning, genimplementering og oprydning – gælder lige så godt for AI-applikationer og agenter.
+Dette er azd's grundprincip: **én arbejdsgang, enhver type arbejdsbelastning.** De færdigheder, du har øvet i denne vejledning – initialisering, implementering, overvågning, genimplementering og oprydning – gælder lige så godt for AI-applikationer og agenter.
 
 ---
 
-## Hvad du har lært
+## Det har du lært
 
-Tillykke! Du har succesfuldt:
+Tillykke! Du har gennemført følgende:
 - ✅ Initialiseret et azd-projekt fra en skabelon
-- ✅ Udforsket projektstrukturen og centrale filer
-- ✅ Implementeret en full-stack applikation til Azure
-- ✅ Foretaget kodeændringer og genimplementeret
+- ✅ Udforsket projektstrukturen og de vigtigste filer
+- ✅ Implementeret en full-stack-applikation i Azure
+- ✅ Foretaget kodeændringer og implementeret igen
 - ✅ Administreret flere miljøer
 - ✅ Ryddet op i ressourcer
 
-## 🎯 Færdighedsvalideringsøvelser
+## 🎯 Øvelser til validering af færdigheder
 
-### Øvelse 1: Implementer en anden skabelon (15 minutter)
-**Mål**: Demonstrer mestring af azd init og implementeringsarbejdsgangen
+### Øvelse 1: Implementér en anden skabelon (15 minutter)
+**Mål**: Demonstrér, at du mestrer azd init og implementeringsarbejdsgangen
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Succes kriterier:**
-- [ ] Applikationen implementerer uden fejl
-- [ ] Kan tilgå applikations-URL i browser
-- [ ] Applikationen fungerer korrekt (tilføj/fjern todos)
-- [ ] Ryddet succesfuldt op i alle ressourcer
+**Succeskriterier:**
+- [ ] Applikationen implementeres uden fejl
+- [ ] Du kan åbne applikationens URL i en browser
+- [ ] Applikationen fungerer korrekt (tilføj/fjern todo-elementer)
+- [ ] Alle ressourcer er ryddet op uden problemer
 
-### Øvelse 2: Tilpas konfiguration (20 minutter)
-**Mål**: Øv lokal miljøværdi-lagring uden at forveksle det med runtime-konfiguration
+### Øvelse 2: Tilpas konfigurationen (20 minutter)
+**Mål**: Øv dig i at gemme lokale miljøværdier uden at forveksle dem med runtime-konfiguration
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Succes kriterier:**
-- [ ] Brugerdefineret miljø oprettet succesfuldt
-- [ ] Miljøvariabler sat og hentet korrekt
-- [ ] `azd env get-value APP_TITLE` printer `My Custom Todo App`
-- [ ] Kan forklare, hvorfor disse værdier ikke ændrer standardappen, medmindre kode/infrastruktur bruger dem
+**Succeskriterier:**
+- [ ] Brugerdefineret miljø oprettet uden problemer
+- [ ] Miljøvariabler angivet og kan hentes
+- [ ] `azd env get-value APP_TITLE` udskriver `My Custom Todo App`
+- [ ] Du kan forklare, hvorfor disse værdier ikke ændrer standardappen, medmindre kode eller infrastruktur/bruger dem
 
-### Øvelse 3: Multi-miljø arbejdsgang (25 minutter)
-**Mål**: Mest miljøstyring og implementeringsstrategier
+### Øvelse 3: Arbejdsgang med flere miljøer (25 minutter)
+**Mål**: Mestre miljøstyring og implementeringsstrategier
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Succes kriterier:**
+**Succeskriterier:**
 - [ ] To miljøer oprettet med forskellige konfigurationer
-- [ ] Begge miljøer succesfuldt implementeret
-- [ ] Kan skifte mellem miljøer ved brug af `azd env select`
-- [ ] Miljøvariabler varierer mellem miljøer
-- [ ] Ryddet op i begge miljøer med succes
+- [ ] Begge miljøer implementeret uden problemer
+- [ ] Du kan skifte mellem miljøer ved hjælp af `azd env select`
+- [ ] Miljøvariablerne er forskellige mellem miljøerne
+- [ ] Begge miljøer ryddet op uden problemer
 
-## 📊 Din Fremgang
+## 📊 Dit fremskridt
 
-**Investering af tid**: ~60-90 minutter  
-**Erhvervede færdigheder**:
-- ✅ Skabelonbaseret projektinitialisering
-- ✅ Azure-ressourceprovisionering
-- ✅ Applikationsimplementeringsarbejdsgange
+**Tidsforbrug**: ~60-90 minutter  
+**Opnåede færdigheder**:
+- ✅ Initialisering af projekter baseret på skabeloner
+- ✅ Klargøring af Azure-ressourcer
+- ✅ Arbejdsgange for applikationsimplementering
 - ✅ Miljøstyring
-- ✅ Konfigurationshåndtering
-- ✅ Rengøring af ressourcer og omkostningsstyring
+- ✅ Konfigurationsstyring
+- ✅ Oprydning af ressourcer og omkostningsstyring
 
 **Næste niveau**: Du er klar til [Konfigurationsvejledning](../chapter-03-configuration/configuration.md) for at lære avancerede konfigurationsmønstre!
 
 ## Fejlfinding af almindelige problemer
 
-### Autentificeringsfejl
+### Godkendelsesfejl
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -483,33 +490,33 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Ressourcenavn-konflikter
+### Konflikter om ressourcenavne
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Port-/Netværksproblemer
+### Port- og/netværksproblemer
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Næste skridt
+## Næste trin
 
-Nu hvor du har gennemført dit første projekt, kan du udforske disse avancerede emner:
+Nu, hvor du har gennemført dit første projekt, kan du udforske disse avancerede emner:
 
-### 1. Tilpas Infrastruktur
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [Tilføj databasinfrastruktur](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. Tilpas infrastrukturen
+- [Infrastruktur som kode](../chapter-04-infrastructure/provisioning.md)
+- [Tilføj databaseinfrastruktur](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Opsæt CI/CD
-- [Implementeringsvejledning](../chapter-04-infrastructure/deployment-guide.md) - Færdige CI/CD-arbejdsgange
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipelinekonfiguration
+### 2. Konfigurér CI/CD
+- [Implementeringsvejledning](../chapter-04-infrastructure/deployment-guide.md) – Komplette CI/CD-arbejdsgange
+- [Azure Developer CLI-dokumentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – Konfiguration af pipelines
 
-### 3. Produktions bedste praksis
-- [Implementeringsvejledning](../chapter-04-infrastructure/deployment-guide.md) - Sikkerhed, ydeevne og overvågning
+### 3. Bedste praksis for produktion
+- [Implementeringsvejledning](../chapter-04-infrastructure/deployment-guide.md) – Sikkerhed, ydeevne og overvågning
 
 ### 4. Udforsk flere skabeloner
 ```bash
@@ -528,32 +535,32 @@ azd init --template todo-python-mongo .
 ## Yderligere ressourcer
 
 ### Læringsmaterialer
-- [Azure Developer CLI Dokumentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Arkitekturcenter](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Azure Developer CLI-dokumentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Community & Support
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+### Fællesskab og support
+- [Azure Developer CLI på GitHub](https://github.com/Azure/azure-dev)
+- [Azure Developer-fællesskabet](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Skabeloner & Eksempler
-- [Officiel Skabelongalleri](https://azure.github.io/awesome-azd/)
-- [Community Skabelonbidrag](https://github.com/Azure/awesome-azd)
-- [Todo Skabelonkilde](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Skabeloner og eksempler
+- [Officielt skabelongalleri](https://azure.github.io/awesome-azd/)
+- [Bidrag fra fællesskabet til skabeloner](https://github.com/Azure/awesome-azd)
+- [Todo-skabelonens kildekode](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Tillykke med at have gennemført dit første azd-projekt!** Du er nu klar til at bygge og implementere fantastiske applikationer på Azure med tillid.
+**Tillykke med at have gennemført dit første azd-projekt!** Nu er du klar til trygt at bygge og implementere fantastiske applikationer i Azure.
 
 ---
 
 **Kapitelnavigation:**
-- **📚 Kursusforside**: [AZD For Begyndere](../../README.md)
-- **📖 Nuværende Kapitel**: Kapitel 1 - Grundlag & Hurtig Start
-- **⬅️ Forrige**: [Installation & Opsætning](installation.md)
-- **➡️ Næste**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Næste Kapitel**: [Kapitel 2: AI-Første Udvikling](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **📚 Kursusforside**: [AZD for begyndere](../../README.md)
+- **📖 Aktuelt kapitel**: Kapitel 1 – Grundlag og hurtig start
+- **⬅️ Forrige**: [Installation og konfiguration](installation.md)
+- **➡️ Næste**: [Medbring din egen app](bring-your-own-app.md)
+- **🚀 Næste kapitel**: [Kapitel 2: AI-først-udvikling](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

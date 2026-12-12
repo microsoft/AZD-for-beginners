@@ -27,13 +27,13 @@ flowchart LR
 
 ## المتطلبات الأساسية
 
-- [azd المستقر الحالي](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (الإصدار المنشور عند وقت المراجعة: 1.37.2).
+- [إصدار azd المستقر الحالي](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (الإصدار الذي تم التحقق منه وقت المراجعة، 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) للتحقق.
-- Docker مع تشغيل الخادم الخاص به؛ مطلوب لبناء الصورة المحلية الافتراضية.
-- اشتراك Azure، أذونات إنشاء الموارد، وحصة إقليمية لتطبيقات الحاويات.
+- Docker مع تشغيل البرنامج الخفي الخاص به؛ وهو مطلوب لإنشاء الصور محليًا بالطريقة الافتراضية.
+- اشتراك Azure، وأذونات إنشاء الموارد وتعيين الأدوار، وحصة إقليمية لـ Container Apps.
 - Bash للأوامر أدناه (أو PowerShell مكافئ).
-- Python 3.11 للتطوير المحلي الاختياري.
+- Python 3.15 للتطوير المحلي الاختياري.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ curl --fail-with-body "${API_URL}/health"
 لنشر الخدمة، والذي يبدل الصورة، الدخول، والفحوصات إلى المنفذ 8000.
 لا تحذف معلمات النشر تلك.
 
+للتكامل، تظل مدخلات Bicep الرئيسية `environmentName`, `location`,
+والاختيارية `apiImage`. `main.parameters.json` يربطها بـ `AZURE_ENV_NAME`,
+`AZURE_LOCATION`، و `SERVICE_API_IMAGE_NAME` (مع البديل الاحتياطي للتهيئة الأولية).
+يستهلك نشر الخدمة المخرجات الرئيسية `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`، و `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+استخدم `API_NAME`, `API_ENDPOINT`، و `AZURE_RESOURCE_GROUP` للتحقق.
+لا توجد بيانات اعتماد أو معلمات توفير جديدة يقدّمها المستخدم.
+
 ## تحقق من CRUD
 
 شغّل ما يلي بالتسلسل بينما يكون نفس النسخ نشطًا:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-النجاح: POST 201، القراءة/PUT 200، DELETE 204 بدون جسم، ثم عنصر مفقود 404.
-JSON معطوب / غير كائن أو اسم فارغ يعيد 400.
-إذا اختفى عنصر بين الطلبات، تحقق من إعادة التشغيل أو التوسع إلى الصفر؛
-هذا قيد متعمد في الذاكرة وليس تخزينًا دائمًا.
+النجاح: POST 201، وعمليات القراءة/PUT 200، وDELETE 204 بلا متن، ثم 404 للعنصر غير الموجود.
+غير صالح/JSON غير كائني، أو اسمًا فارغًا، أو/اسمًا غير نصي، أو وصفًا غير نصي
+تعيد 400. الطلبات غير الصالحة لا تنشئ العناصر ولا تعدّلها.
+إذا اختفى عنصر بين الطلبات، فتحقق من حدوث إعادة تشغيل أو التوسع إلى الصفر؛
+فهذا قيد مقصود للتخزين في الذاكرة، وليس تخزينًا دائمًا.
 
 | نقطة النهاية | الطرق |
 |---|---|
@@ -115,6 +124,12 @@ az containerapp logs show --name "$API_NAME" --resource-group "$RG_NAME" --follo
 حرر `infra/app/api.bicep` لوحدة المعالجة المركزية/الذاكرة، حدود النسخ، أو قواعد التوسع، ثم
 شغل `azd up`. القيم الافتراضية هي 0.5 vCPU، 1 جيجابايت، الحد الأدنى 0 / الحد الأقصى 1 نسخة،
 وحاجز HTTP بـ 50 طلب متزامن. التوسع إلى الصفر قد يضيف زمن استجابة بداية باردة.
+
+كلمات مرور مسؤول السجل معطّلة. يجلب التطبيق الصور الخاصة باستخدام
+هويته المُدارة الخاصة وتعيين `AcrPull` على مستوى السجل. احتفظ بالهوية
+ودور التعيين مع وحدة التطبيق عند تكييف هذا المثال.
+يقتصر طول أسماء البيئات على 25 حرفًا كي يتوافق اسم التطبيق المُنشأ مع
+حدّ 32 حرفًا في Container Apps.
 
 قيم `azd env set MAX_REPLICAS`، `API_KEY`، `LOG_LEVEL`، أو
 `SCALE_TO_ZERO_TIMEOUT` العشوائية ليست **موصولة إلى هذا القالب أو التطبيق**.
@@ -144,6 +159,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+نتيجة اختبارات المصدر المتوقعة: تنجح خمسة اختبارات. وهي تغطي عمليات CRUD، وJSON غير الصالح،
+والمدخلات غير الصالحة دون إجراء أي تغيير، وفحص الصحة، والمسارات غير الموجودة. تعمل الصورة كمستخدم غير root مع عامل Gunicorn واحد؛ لا تزد عدد العمال دون استبدال
+القاموس المحلي للعملية. راجع
+دليل [الإصدارات واختبارات HTTP](../README.md#versions-and-local-regression-checks)
+للإصدارات المثبتة، والمراجع الرسمية، وإعداد المرآة، واختبارات الحاويات الفعلية.
 
 لتغييرات الشفرة فقط بعد النشر الأول، شغل `azd deploy api`.
 لتغييرات Bicep، شغل `azd up` لإعادة الإعداد والنشر.

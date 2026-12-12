@@ -12,13 +12,13 @@ uruchamianie poleceń. Należy sprawdzić dostępność i limity zasobów Azure 
 
 Istnieją **cztery przykładowe aplikacje** oraz **jeden szkielet infrastruktury**:
 
-| Przykład | Lokalna implementacja | Tematyka nauki | Poziom |
+| Przykład | Implementacja lokalna | Zakres nauki | Poziom |
 |---|---|---|---|
-| [Proste API Flask](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Wdrażanie kontenera, sondy, logi | Początkujący |
-| [Mikroserwisy dwusystemowe](../../../examples/container-app/microservices) | Brama Node.js i serwis produktu do odczytu Python, Dockerfiles, Bicep, `azure.yaml` | Wewnętrzna komunikacja HTTPS, niezależne skalowanie | Średnio zaawansowany |
-| [Aplikacja bazodanowa](../../../examples/database-app) | API do odczytu Flask, Azure SQL, App Service, Bicep, `azure.yaml` | Łączność SQL, inicjalizacja, logi | Średnio zaawansowany |
-| [Czat Azure OpenAI](../../../examples/azure-openai-chat) | Lokalny CLI Python, Azure OpenAI i Key Vault Bicep, tylko infrastruktura `azure.yaml` | Udostępnianie modelu, historia czatu, estymacje tokenów | Średnio zaawansowany |
-| [Infrastruktura retailowa](../../../examples/retail-multiagent-arm-template) | Szablon ARM, parametry, skrypt wdrożeniowy Bash; **tylko kontenery hello-world** | Infrastruktura dla przyszłej aplikacji wieloagentowej | Zaawansowany |
+| [Proste API Flask](../../../examples/container-app/simple-flask-api) | API CRUD we Flasku, Dockerfile, Bicep, `azure.yaml` | Wdrażanie kontenerów, sondy, dzienniki | Początkujący |
+| [Mikrousługi złożone z dwóch usług](../../../examples/container-app/microservices) | Brama Node.js i tylko do odczytu usługa produktowa w Pythonie, Dockerfile, Bicep, `azure.yaml` | Wewnętrzna komunikacja HTTPS, niezależne skalowanie | Średnio zaawansowany |
+| [Aplikacja bazodanowa](../../../examples/database-app) | Interfejs API Flask do odczytu, Azure SQL, App Service, Bicep, `azure.yaml` | Łączność z SQL, inicjalizacja, dzienniki | Średnio zaawansowany |
+| [Czat Azure OpenAI](../../../examples/azure-openai-chat) | Lokalny interfejs CLI w Pythonie, konto Foundry bez hasła/projekt/model Bicep, wyłącznie infrastruktura `azure.yaml` | Uwierzytelnianie Entra, Responses v1, historia czatu | Średnio zaawansowany |
+| [Infrastruktura handlu detalicznego](../../../examples/retail-multiagent-arm-template) | Szablon ARM, parametry, skrypt wdrożeniowy Bash; **tylko kontenery hello-world** | Infrastruktura dla przyszłej aplikacji wieloagentowej | Zaawansowany |
 
 Scenariusz [detaliczny](retail-scenario.md) jest **projektem architektury**, a nie
 kompletną implementacją wieloagentową. Nie zawiera kodu agenta detalicznego, frontendu czatu,
@@ -27,6 +27,20 @@ zabezpieczeń produkcyjnych. Wszystkie te elementy muszą być zaprojektowane, z
 
 Przegląd [mikroserwisów](microservices/README.md) wskazuje na przykład działania dwóch serwisów;
 nie jest to kolejny katalog wdrożeniowy.
+
+## Co zostało zweryfikowane
+
+W [rekordzie walidacji z 10 grudnia 2026 r.](VALIDATION.md) wymieniono dokładne kontrole
+dla każdej lokalnej aplikacji korzystającej z azd 1.40.2. Obejmują one rzeczywiste kontrole HTTP,
+bezhasłowe wywołania modeli, sprawdzanie trwałości danych SQL i tożsamości zarządzanej oraz
+telemetrię między usługami tam, gdzie została zaimplementowana. Aplikacja czatu pozostaje
+lokalnym klientem CLI wywołującym Azure, a nie hostowaną aplikacją internetową.
+
+Retail ma potwierdzone sukcesy w zakresie inwentaryzacji i wnioskowania z użyciem embeddingów, ale jego
+kompletny szkielet obsługi wielu regionów nadal jest zablokowany i nie udostępniono działającej aplikacji agenta.
+Pełne budowanie obrazu dev-container również kończy się powodzeniem, a udokumentowano
+domyślne ograniczenie dostępu do sieci pakietów po utworzeniu. Kompilację ze źródeł, budowanie obrazu
+działającego sprawdzenia usługi i kompletnego wdrożenia na platformie Azure należy traktować jako różne rezultaty.
 
 ## Zalecana ścieżka nauki
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Oczekiwane: HTTP 200 oraz JSON zawierający `"status": "healthy"`.
 Do lokalnego budowania kontenera potrzebny jest działający Docker.
 
-Aby korzystać z czatu, postępuj zgodnie z [README czatu](azure-openai-chat/README.md): użyj
-`azd provision`, załaduj klucz API z Key Vault do obecnej powłoki, zainstaluj
-`src/requirements.txt` i uruchom `python src/chat.py`. Nie ma usług czatu hostowanych.
+W przypadku czatu postępuj zgodnie z [README czatu](azure-openai-chat/README.md): użyj
+`azd provision`, wczytaj niepoufny punkt końcowy/dane wyjściowe wdrożenia, zaloguj się za pomocą
+Azure CLI, zainstaluj `src/requirements.txt`, a następnie uruchom `python src/chat.py`.
+Nie ma hostowanej usługi czatu ani klucza API do pobrania.
 
 Dla detalicznego użyj [przewodnika ARM](retail-multiagent-arm-template/README.md).
 Nie zawiera on `azure.yaml` i **nie** jest wdrażany ani usuwany przez `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Ich opiekunowie odpowiadają za instrukcje konfiguracji, implementację, zależn
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Przykład konwersacyjnej AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Mikrousługi Java |
 
+**Stan upstream sprawdzono 10 grudnia 2026 r.:** cztery `todo-*` repozytoria
+i `contoso-chat` w tej tabeli są **zarchiwizowane**. Zachowaj je wyłącznie jako historyczne
+odniesienia, a nie aktualne punkty wyjścia do wdrożeń. Pozostałe pięć repozytoriów
+nie zostało zarchiwizowanych. Ten [przypięty wpis uzupełniający](VALIDATION.md#external-source-pins-and-validation-scope)
+odnotowuje 11 ukończonych kontroli kompilacji komponentów i/testów spośród 20, w tym alternatywnych
+publicznych kanałów dystrybucji pakietów. Dziewięć jednostek pozostaje zablokowanych; żadna z tych zewnętrznych
+aplikacji nie otrzymała nowego wdrożenia Azure w ramach tego audytu.
+
 Odkryj więcej projektów w [galerii szablonów AZD](https://azure.github.io/awesome-azd/).
 Nie zakładaj, że zewnętrzny projekt obsługuje `azd` bez sprawdzenia aktualnego README.
 
@@ -127,9 +150,11 @@ Dla czterech przykładów AZD uruchom to **z katalogu wybranego przykładu**:
 azd down
 ```
 
-Przejrzyj monit usuwania. W przypadku retail usuń tylko dedykowaną grupę zasobów,
-którą utworzyłeś, korzystając z instrukcji w przewodniku ARM. Sprawdź Azure Cost Management
-po oczyszczeniu; dane rozliczeniowe mogą nadejść później.
+Sprawdź monit o usunięcie. W przypadku sprzedaży detalicznej usuń tylko dedykowaną grupę zasobów
+utworzoną przez Ciebie, postępując zgodnie z instrukcjami w jej przewodniku ARM. Sprawdź usługę Azure Cost Management
+po zakończeniu czyszczenia; dane rozliczeniowe mogą pojawić się później. Upewnij się, że usuwanie zostało ukończone,
+a nie tylko zlecone. Nie usuwaj ponownie wykorzystywanych projektów Foundry ani nie czyść
+elementów usuniętych nietrwale bez odrębnej weryfikacji własności i wyraźnej zgody.
 
 ## Wkład w projekt
 

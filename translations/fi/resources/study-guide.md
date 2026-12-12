@@ -1,295 +1,315 @@
-# Opas - Laajat oppimistavoitteet
+# Opinto-opas – kattavat oppimistavoitteet
 
 **Oppimispolun navigointi**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../README.md)
-- **📖 Aloita oppiminen**: [Luku 1: Perusteet & Nopeasti alkuun](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Edistymisen seuranta**: [Kurssin suoritus](../README.md#-course-completion--certification)
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../README.md)
+- **📖 Aloita oppiminen**: [Luku 1: Perusteet ja pika-aloitus](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Edistymisen seuranta**: [Kurssin suorittaminen](../README.md#-course-completion--certification)
 
 ## Johdanto
 
-Tämä laaja opas tarjoaa jäsennellyt oppimistavoitteet, keskeiset käsitteet, harjoitustehtävät ja arviointimateriaalit auttaakseen sinua hallitsemaan Azure Developer CLI:n (azd) käytön. Käytä opasta seurataksesi edistymistäsi ja varmistaaksesi, että olet katsonut kaikki olennaiset aihealueet.
+Tämä kattava opinto-opas sisältää jäsennellyt oppimistavoitteet, keskeiset käsitteet, harjoitukset ja arviointimateriaalit, joiden avulla voit oppia Azure Developer CLI:n (azd)-työkalun hallinnan. Seuraa oppaasta edistymistäsi ja varmista, että olet käsitellyt kaikki olennaiset aiheet.
 
 ## Oppimistavoitteet
 
-Tämän oppaan suorittamalla sinä:
-- Hallitset kaikki Azure Developer CLI:n perus- ja edistyneet käsitteet
-- Kehität käytännön taitoja Azure-sovellusten käyttöönotossa ja hallinnassa
-- Saat itsevarmuutta vianmääritykseen ja käyttöönottojen optimointiin
-- Ymmärrät tuotantovalmiiden käyttöönottojen käytännöt ja turvallisuusnäkökohdat
+Kun olet suorittanut tämän opinto-oppaan, osaat:
+- hallita Azure Developer CLI:n perusteet ja edistyneet käsitteet
+- kehittää käytännön taitoja Azure-sovellusten käyttöönotossa ja hallinnassa
+- saada varmuutta käyttöönottojen vianmääritykseen ja optimointiin
+- ymmärtää tuotantovalmiit käyttöönottokäytännöt ja tietoturvanäkökohdat
 
-## Oppimisen tulokset
+## Oppimistulokset
 
-Kun olet suorittanut kaikki tämän oppaan osiot, osaat:
-- Suunnitella, ottaa käyttöön ja hallita täydellisiä sovellusarkkitehtuureja azd:llä
-- Toteuttaa kattavan seurannan, turvallisuuden ja kustannusten optimoinnin strategiat
-- Vianmäärittää monimutkaisia käyttöönotto-ongelmia itsenäisesti
-- Luoda räätälöityjä malleja ja osallistua azd-yhteisöön
+Kun olet suorittanut kaikki tämän opinto-oppaan osiot, osaat:
+- suunnitella, ottaa käyttöön ja hallita kokonaisia sovellusarkkitehtuureja azd:n avulla
+- toteuttaa kattavia valvonta-, tietoturva- ja kustannusten optimointistrategioita
+- selvittää itsenäisesti monimutkaisia käyttöönotto-ongelmia
+- luoda mukautettuja malleja ja osallistua azd-yhteisön toimintaan
 
-## 8 luvun oppimisrakenne
+## Oppimiskokonaisuus: 8 lukua
 
-### Luku 1: Perusteet & Nopeasti alkuun (Viikko 1)
-**Kesto**: 30-45 minuuttia | **Vaativuus**: ⭐
+Käytä [päivättyä esimerkin validointitietuetta](../examples/VALIDATION.md) tämän oppaan rinnalla.
+Oppaan joulukuun perustaso on **azd 1.40.2**; Foundry-paketin
+**vähimmäisversio 1.37.0** ei ole väite uusimmasta versiosta. Savutesti on pieni tarkistus
+käynnissä olevalle oikealle palvelulle, kuten sen terveystarkistuksen vastaukselle. Onnistunut koonti
+ei yksin todista, että palvelu otetaan käyttöön tai toimii.
+
+Aloita [paikallisen sovelluksen oppimispolusta](../examples/README.md#recommended-learning-path).
+Käytä luotuja syötteitä ja Microsoft Entra -identiteettitodennusta, älä tallennettuja API
+avaimia tai oikeita asiakastietoja. Vähittäiskaupan runkoprojektilla ja ulkoisilla projekteilla on
+erilliset toteutus-, pakettiverkko- ja käyttöönottorajoitukset; valitse harjoitus niiden
+dokumentoidun näytön perusteella sen sijaan, että olettaisit kaikkien esimerkkien olevan
+valmiita suoritettaviksi sellaisinaan.
+
+### Luku 1: Perusteet ja pika-aloitus (Viikko 1)
+**Kesto**: 75–120 minuuttia, mukaan lukien ensimmäinen käyttöönotto | **Vaativuus**: ⭐
 
 #### Oppimistavoitteet
-- Ymmärtää Azure Developer CLI:n ydinkäsitteet ja terminologia
-- Onnistuneesti asentaa ja konfiguroida AZD kehitysympäristöllesi
-- Ottaa käyttöön ensimmäinen sovelluksesi valmiin mallin avulla
-- Hallita AZD komentorivikäyttöliittymän navigointi tehokkaasti
+- Ymmärrä Azure Developer CLI:n keskeiset käsitteet ja terminologia
+- Asenna ja määritä AZD onnistuneesti kehitysalustallesi
+- Ota ensimmäinen sovelluksesi käyttöön valmiin mallin avulla
+- Käytä AZD:n komentorivikäyttöliittymää sujuvasti
 
 #### Hallittavat keskeiset käsitteet
-- AZD-projektin rakenne ja komponentit (azure.yaml, infra/, src/)
-- Mallipohjaiset käyttöönoton työnkulut
-- Ympäristöasetusten perusteet
-- Resurssiryhmien ja tilauksen hallinta
+- AZD-projektin rakenne ja osat (azure.yaml, infra/, src/)
+- Mallipohjaiset käyttöönottotyönkulut
+- Ympäristön määrityksen perusteet
+- Resurssiryhmien ja tilausten hallinta
 
 #### Käytännön harjoitukset
-1. **Asennuksen tarkistus**: Asenna AZD ja varmista `azd version` kanssa
-2. **Ensimmäinen käyttöönotto**: Ota käyttöön todo-nodejs-mongo-malli onnistuneesti
+1. **Asennuksen tarkistus**: Asenna AZD ja varmista asennus komennolla `azd version`
+2. **Ensimmäinen käyttöönotto**: Ota käyttöön [paikallinen Flask-rajapinta](../../../examples/container-app/simple-flask-api) ja tarkista sen terveystarkistus- ja CRUD-vastaukset; älä aloita arkistoiduista todo-malleista
 3. **Ympäristön määritys**: Määritä ensimmäiset ympäristömuuttujasi
-4. **Resurssien selailu**: Tutki otettuja resursseja Azure-portaalissa
+4. **Resurssien tarkastelu**: Tutustu käyttöönotettuihin resursseihin Azure-portaalissa
+5. **Kehitysympäristö**: Tarkista `azd version` -säilössä ja [dev container](../docs/chapter-01-foundation/dev-containers.md)-ympäristössä; erota kuvan koonnin onnistuminen käyttöönoton jälkeisistä määrityksistä ja vuorovaikutteisesta käynnistyksestä
+6. **Siivouksen tarkistus**: Tarkista `azd down` valitsemassasi ympäristössä ja varmista, että sen resurssit poistuvat; älä tyhjennä tai poista uudelleenkäytettyjä projekteja automaattisesti
 
 #### Arviointikysymykset
-- Mitkä ovat AZD-projektin ydinkomponentit?
-- Kuinka aloitat uuden projektin mallin pohjalta?
-- Mikä on ero `azd up` ja `azd deploy` välillä?
-- Kuinka hallitset useita ympäristöjä AZD:llä?
+- Mitkä ovat AZD-projektin keskeiset osat?
+- Miten alustat uuden projektin mallista?
+- Mitä eroa on komennoilla `azd up` ja `azd deploy`?
+- Miten hallitset useita ympäristöjä AZD:llä?
 
 ---
 
 ### Luku 2: Tekoälylähtöinen kehitys (Viikko 2)
-**Kesto**: 4-5 tuntia sisältäen työpajan | **Vaativuus**: ⭐⭐
+**Kesto**: 4–5 tuntia, mukaan lukien työpaja | **Vaativuus**: ⭐⭐
 
 #### Oppimistavoitteet
 - Integroi Microsoft Foundry -palvelut AZD-työnkulkuihin
-- Käytä GA-pakettia `microsoft.foundry` versiosta 1.37.0+ isännöityä agenttikehitystä varten
-- Ota käyttöön ja konfiguroi tekoälyyn perustuvia sovelluksia
-- Ymmärrä RAG:n (Retrieval-Augmented Generation) toteutusmallit
-- Hallitse tekoälymallien käyttöönottoa ja skaalausta
+- Käytä GA- `microsoft.foundry` pakettia hosted-agent-kehitykseen AZD 1.37.0+:lla
+- Ota tekoälypohjaisia sovelluksia käyttöön ja määritä ne
+- Ymmärrä RAG:n (hakuun perustuvan täydennetyn generoinnin) toteutusmallit
+- Hallitse tekoälymallien käyttöönottoja ja skaalausta
 
 #### Hallittavat keskeiset käsitteet
 - Microsoft Foundry Models -palvelun integrointi ja API-hallinta
-- AI-haun määritys ja vektorihakemisto
-- Mallien käyttöönotto ja kapasiteettisuunnittelu
-- AI-sovellusten seuranta ja suorituskyvyn optimointi
-- Paikallinen Agent Inspector verrattuna pilvijäljityksiin, lähdekoodin käyttöönotto ja arviointiaineistot versionhallinnassa
+- AI Searchin määritys ja vektori-indeksointi
+- Mallien käyttöönottostrategiat ja kapasiteetin suunnittelu
+- Tekoälysovellusten valvonta ja suorituskyvyn optimointi
+- Local Agent Inspector verrattuna pilvipalvelun jäljitystietoihin, lähdekoodin käyttöönottoon ja versionhallinnassa oleviin arviointiresursseihin
 
 #### Käytännön harjoitukset
-1. **AI Chat Käyttöönotto**: Ota käyttöön azure-search-openai-demo-malli
-2. **RAG-toteutus**: Määritä dokumenttien indeksointi ja hakutoiminnot
-3. **Mallin määritys**: Aseta useita tekoälymalleja eri tarkoituksiin
-4. **AI-seuranta**: Toteuta Application Insights tekoälykuormituksille
-5. **GA Isännöity Agentti**: Seuraa [hosted-agent walkthroughia](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); vertaa paikallisia ja pilvivastauksia, tarkastele arviointitulosta ja varmista siivouksen omistajuus
+1. **Salasanaton keskustelu**: Noudata ohjeita [paikallisen chat-CLI:n](../../../examples/azure-openai-chat) resurssien käyttöönottoon ja synteettisen vastauksen sekä keskusteluhistorian tarkistamiseen
+2. **Valinnainen RAG-projekti**: Tutustu [Search + OpenAI -käyttöönottosuunnitelmaan](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) ennen luotujen asiakirjojen indeksointia; sen taustajärjestelmän kuvan koonti ei vahvista koko sovelluksen toimivuutta
+3. **Mallin määritys**: Määritä useita tekoälymalleja eri käyttötarkoituksiin
+4. **Tekoälyn valvonta**: Ota Application Insights käyttöön tekoälykuormille
+5. **GA Hosted Agent**: Noudata ohjeita [hosted-agent-oppaassa](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)vertaa paikallisia ja pilvivastauksia, tarkastele arviointitulosta ja varmista, kuka vastaa siivouksesta
 
 #### Arviointikysymykset
-- Kuinka Microsoft Foundry Models -palvelut määritellään AZD-mallissa?
+- Miten Microsoft Foundry Models -palvelut määritetään AZD-mallissa?
 - Mitkä ovat RAG-arkkitehtuurin keskeiset osat?
-- Kuinka hallitset tekoälymallien kapasiteetin ja skaalaamisen?
-- Mitkä seurantamittarit ovat tärkeitä tekoälysovelluksille?
-- Mitä laajennuksia sisältyy `microsoft.foundry`, ja miksi arvioinnit asennetaan erikseen?
-- Miksi paikalliset agenttitestit aiheuttavat silti Azure-mallimaksuja?
+- Miten hallitset tekoälymallien kapasiteettia ja skaalausta?
+- Mitkä valvontamittarit ovat tärkeitä tekoälysovelluksille?
+- Mitä laajennuksia sisältyy pakettiin `microsoft.foundry`, ja miksi arvioinnit asennetaan erikseen?
+- Miksi paikalliset agenttitestit aiheuttavat silti Azure-mallikustannuksia?
 - Mitä `azd down` jättää jälkeensä, kun käytät olemassa olevaa Foundry-projektia uudelleen?
+- Miksi toimiva paikallinen chat-CLI ei todista, että hosted-agent- tai RAG-sovellus on otettu käyttöön?
 
 ---
 
-### Luku 3: Määritys & Todentaminen (Viikko 3)
-**Kesto**: 45-60 minuuttia | **Vaativuus**: ⭐⭐
+### Luku 3: Määritykset ja todennus (Viikko 3)
+**Kesto**: 90–150 minuuttia, mukaan lukien integrointiharjoitukset | **Vaativuus**: ⭐⭐
 
 #### Oppimistavoitteet
 - Hallitse ympäristön määritys- ja hallintastrategiat
-- Toteuta turvalliset todennuskäytännöt ja hallittu identiteetti
-- Järjestä resurssit asianmukaisin nimeämiskäytännöin
-- Määritä moniympäristöiset käyttöönotot (kehitystila, testi, tuotanto)
+- Toteuta suojatut todennusmallit ja hallittu identiteetti
+- Järjestä resurssit asianmukaisten nimeämiskäytäntöjen avulla
+- Määritä usean ympäristön käyttöönotot (dev, staging, prod)
 
 #### Hallittavat keskeiset käsitteet
-- Ympäristön hierarkia ja määrityksen priorisointi
-- Hallittu identiteetti ja palveluperiaate-todennus
-- Key Vault -integrointi salaisuuksien hallintaan
-- Ympäristökohtainen parametrien hallinta
+- Ympäristöhierarkia ja määritysten etusijajärjestys
+- Hallittu identiteetti ja palveluperiaatetodennus
+- Key Vaultin integrointi salaisuuksien hallintaan
+- Ympäristökohtaisten parametrien hallinta
 
 #### Käytännön harjoitukset
-1. **Moniympäristön määritys**: Konfiguroi kehitys-, testi- ja tuotantoympäristöt
-2. **Turvallisuusmääritys**: Toteuta hallitun identiteetin todennus
-3. **Salaisuuksien hallinta**: Integroi Azure Key Vault arkaluonteisille tiedoille
+1. **Usean ympäristön määritys**: Määritä dev-, staging- ja prod-ympäristöt
+2. **Tietoturvan määritys**: Toteuta hallitun identiteetin todennus
+3. **Salaisuuksien hallinta**: Integroi Azure Key Vault arkaluonteisia tietoja varten
 4. **Parametrien hallinta**: Luo ympäristökohtaiset määritykset
 
 #### Arviointikysymykset
-- Kuinka määrität erilaiset ympäristöt AZD:llä?
-- Mitkä ovat hallitun identiteetin edut verrattuna palveluperiaatteisiin?
-- Kuinka hallitset sovelluksen salaisuudet turvallisesti?
-- Mikä on määrityksen hierarkia AZD:ssä?
+- Miten määrität eri ympäristöjä AZD:llä?
+- Mitä etuja hallitun identiteetin käytöllä on palveluperiaatteisiin verrattuna?
+- Miten sovelluksen salaisuuksia hallitaan suojatusti?
+- Mikä on AZD:n määrityshierarkia?
 
 ---
 
-### Luku 4: Infrastruktuuri koodina & käyttöönotto (Viikko 4-5)
-**Kesto**: 1-1,5 tuntia | **Vaativuus**: ⭐⭐⭐
+### Luku 4: Infrastruktuuri koodina ja käyttöönotto (Viikot 4–5)
+**Kesto**: 2–3 tuntia lukemista; varaa lisäksi aikaa käyttöönotolle | **Vaativuus**: ⭐⭐⭐
 
 #### Oppimistavoitteet
-- Luo ja räätälöi Bicep-infrastruktuurimalleja
-- Toteuta edistyneitä käyttöönotto- ja työnkulkuja
-- Ymmärrä resurssien varausstrategiat
-- Suunnittele skaalautuvia monipalveluarkkitehtuureja
+- Luo ja mukauta Bicep-infrastruktuurimalleja
+- Toteuta edistyneitä käyttöönottomalleja ja työnkulkuja
+- Ymmärrä resurssien provisiointistrategiat
+- Suunnittele skaalautuvia usean palvelun arkkitehtuureja
 
-- Ota käyttöön konttipohjaiset sovellukset Azure Container Appin ja AZD:n avulla
+- Ota konttisovelluksia käyttöön Azure Container Appsilla ja AZD:llä
 
 
 #### Hallittavat keskeiset käsitteet
-- Bicep-mallin rakenne ja parhaat käytännöt
-- Resurssiriippuvuudet ja käyttöönottojärjestyksen hallinta
-- Parametritiedostot ja mallin moduularisuus
-- Räätälöidyt koukut ja käyttöönottoautomaatiot
-- Konttisovellusten käyttöönotto-mallit (pikakäynnistys, tuotanto, mikropalvelut)
+- Bicep-mallien rakenne ja parhaat käytännöt
+- Resurssiriippuvuudet ja käyttöönottojärjestys
+- Parametritiedostot ja mallien modulaarisuus
+- Mukautetut koukut ja käyttöönoton automatisointi
+- Konttisovellusten käyttöönottomallit (pika-aloitus, tuotanto, mikropalvelut)
 
 #### Käytännön harjoitukset
-1. **Räätälöidyn mallin luonti**: Rakenna monipalvelusovellusmalli
-2. **Bicep-hallinta**: Luo moduulirakenteisia uudelleenkäytettäviä infrastruktuurikomponentteja
-3. **Käyttöönottoautomaatiot**: Toteuta ennalta/jälkeen käynnistyvät koukut
-4. **Arkkitehtuurin suunnittelu**: Käytä monimutkaista mikropalveluarkkitehtuuria käyttöönotossa
-5. **Konttisovelluksen käyttöönotto**: Ota käyttöön esimerkit [Simple Flask API](../../../examples/container-app/simple-flask-api) ja [Microservices Architecture](../../../examples/container-app/microservices) AZD:llä
+1. **Mukautetun mallin luominen**: Rakenna usean palvelun sovellusmalli
+2. **Bicepin hallinta**: Luo modulaarisia, uudelleenkäytettäviä infrastruktuurikomponentteja
+3. **Käyttöönoton automatisointi**: Toteuta käyttöönottoa edeltävät/ja sen jälkeiset koukut
+4. **Arkkitehtuurin suunnittelu**: Ota käyttöön monimutkainen mikropalveluarkkitehtuuri
+5. **Konttisovelluksen käyttöönotto**: Ota käyttöön [yksinkertainen Flask-rajapinta](../../../examples/container-app/simple-flask-api) ja [mikropalveluarkkitehtuurin](../../../examples/container-app/microservices) esimerkit AZD:n avulla
 
 #### Arviointikysymykset
-- Kuinka luot räätälöityjä Bicep-malleja AZD:lle?
-- Mitkä ovat parhaat käytännöt infrastruktuurikoodin järjestämiseen?
-- Kuinka käsittelet resurssiriippuvuuksia malleissa?
-- Mitkä käyttöönotto-mallit tukevat katkottomia päivityksiä?
+- Miten luot mukautettuja Bicep-malleja AZD:lle?
+- Mitkä ovat infrastruktuurikoodin järjestämisen parhaat käytännöt?
+- Miten käsittelet resurssiriippuvuuksia malleissa?
+- Mitkä käyttöönottomallit tukevat päivityksiä ilman käyttökatkoja?
 
 ---
 
-### Luku 5: Moniagenttiset tekoälyratkaisut (Viikko 6-7)
-**Kesto**: 2-3 tuntia | **Vaativuus**: ⭐⭐⭐⭐
+### Luku 5: Usean agentin tekoälyratkaisut (Viikot 6–7)
+**Kesto**: 2–3 tuntia | **Vaativuus**: ⭐⭐⭐⭐
 
 #### Oppimistavoitteet
-- Suunnittele ja toteuta moniagenttisia tekoälyarkkitehtuureja
-- Orkestroi agenttien koordinointi ja viestintä
-- Ota käyttöön tuotantovalmiita tekoälyratkaisuja valvonnalla
-- Ymmärrä agenttien erikoistuminen ja työnkulkujen mallit
-- Integroi konttipohjaiset mikropalvelut moniagenttiratkaisuihin
+- Suunnittele ja toteuta usean agentin tekoälyarkkitehtuureja
+- Orkestroi agenttien yhteistoimintaa ja viestintää
+- Tunnista ennen tuotantokäyttöä tarvittavat toteutus- ja valvontatyöt
+- Ymmärrä agenttien erikoistuminen ja työnkulkumallit
+- Integroi konttipohjaisia mikropalveluja osaksi usean agentin ratkaisuja
 
 #### Hallittavat keskeiset käsitteet
-- Moniagenttisten arkkitehtuurien mallit ja suunnitteluperiaatteet
-- Agenttien viestintäprotokollat ja datavirrat
-- Kuormantasaus ja skaalausstrategiat tekoälyagentteihin
-- Tuotantovalvonta moniagenttijärjestelmissä
-- Palveluiden välinen viestintä konttipohjaisessa ympäristössä
+- Usean agentin arkkitehtuurimallit ja suunnitteluperiaatteet
+- Agenttien viestintäprotokollat ja tietovirta
+- Tekoälyagenttien kuormantasaus- ja skaalausstrategiat
+- Usean agentin järjestelmien tuotantovalvonta
+- Palvelujen välinen viestintä konttiympäristöissä
 
 #### Käytännön harjoitukset
-1. **Vähittäiskaupan arkkitehtuurin tarkastelu**: Analysoi vähittäiskaupan suunnitelmaa ja tunnista sovelluskomponentit, jotka on toteutettava ennen käyttöönottoa
-2. **Agenttien räätälöinti**: Muokkaa asiakas- ja varastoagenttien käyttäytymistä
-3. **Arkkitehtuurin skaalaus**: Toteuta kuormantasauksen ja automaattisen skaalaamisen ratkaisut
-4. **Tuotantovalvonta**: Määritä kattava valvonta ja hälytykset
-5. **Mikropalveluintegraatio**: Laajenna [Microservices Architecture](../../../examples/container-app/microservices) -esimerkkiä tukemaan agenttikohtaisia työnkulkuja
+1. **Vähittäiskaupan arkkitehtuurin tarkastelu**: Analysoi vähittäiskaupan arkkitehtuuriluonnosta ja tunnista, mitkä sovelluskomponentit on toteutettava ennen käyttöönottoa
+2. **Agenttien suunnittelu**: Määrittele Customer- ja Inventory-agenttien toiminta toteutustyönä; vähittäiskaupan konteissa ei ole agenttikoodia
+3. **Arkkitehtuurin skaalaus**: Laadi kuormantasaus- ja vikasietoisuustestit sen sijaan, että olettaisit niiden sisältyvän toimitukseen
+4. **Tuotantovalvonta**: Määrittele valvonta- ja hälytysvaatimukset; Application Insightsin provisiointi ei instrumentoi sovellusta
+5. **Mikropalvelujen integrointi**: Laajenna [mikropalveluarkkitehtuurin](../../../examples/container-app/microservices) esimerkkiä tukemaan agenttipohjaisia työnkulkuja
+6. **Valinnainen mallin savutesti**: Tutustu vähittäiskaupan [synteettisen päättelyn tarkistimeen](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) erikseen hyväksytyn provisioinnin jälkeen; kaikki neljä käyttöönottoa vaaditaan, eikä mallipäättely ole agentin päästä päähän -testi
 
 #### Arviointikysymykset
-- Kuinka suunnittelet tehokkaat moniagenttien viestintämallit?
-- Mitkä ovat keskeiset näkökohdat tekoälyagenttien kuormituksen skaalaamisessa?
-- Kuinka seuraat ja debuggaat moniagenttisia tekoälyjärjestelmiä?
-- Mitkä tuotantomallit takaavat luotettavuuden tekoälyagenteille?
+- Miten suunnittelet tehokkaita usean agentin viestintämalleja?
+- Mitkä ovat tekoälyagenttikuormien skaalaamisen keskeiset näkökohdat?
+- Miten valvot ja selvität usean agentin tekoälyjärjestelmien ongelmia?
+- Mitkä tuotantomallit varmistavat tekoälyagenttien luotettavuuden?
 
 ---
 
-### Luku 6: Ennen käyttöönottoa tehtävä validointi & suunnittelu (Viikko 8)
-**Kesto**: 1 tunti | **Vaativuus**: ⭐⭐
+### Luku 6: Käyttöönottoa edeltävä validointi ja suunnittelu (Viikko 8)
+**Kesto**: 2–4 tuntia lukemista; varaa lisää aikaa sovitettuun laboratorioharjoitukseen | **Vaativuus**: ⭐⭐
 
 #### Oppimistavoitteet
-- Suorita kattava kapasiteettisuunnittelu ja resurssien validointi
-- Valitse kustannustehokkaat Azure SKU:t
-- Toteuta automatisoidut valmiustarkistukset ja validoinnit
-- Suunnittele käyttöönotot kustannusten optimointistrategioilla
+- Tee kattavaa kapasiteettisuunnittelua ja resurssien validointia
+- Valitse kustannustehokkaat Azure-SKU:t
+- Toteuta automatisoidut ennakkotarkistukset ja validointi
+- Suunnittele käyttöönotot kustannusten optimointistrategioiden avulla
 
 #### Hallittavat keskeiset käsitteet
-- Azuren resurssien kvotat ja kapasiteettirajoitukset
-- SKU-valinnan kriteerit ja kustannusten hallinta
+- Azure-resurssien kiintiöt ja kapasiteettirajoitukset
+- SKU:n valintaperusteet ja kustannusten optimointi
 - Automaattiset validointiskriptit ja testaus
-- Käyttöönoton suunnittelu ja riskin arviointi
+- Käyttöönoton suunnittelu ja riskien arviointi
 
 #### Käytännön harjoitukset
-1. **Kapasiteettianalyysi**: Arvioi sovellustesi resurssitarpeet
-2. **SKU-optimointi**: Vertaa ja valitse kustannustehokkaat palvelut
-3. **Validointiautomaatiot**: Toteuta tarkistusohjelmat ennen käyttöönottoa
-4. **Kustannussuunnittelu**: Laadi käyttöönoton kustannusarviot ja budjetit
+1. **Kapasiteetin analysointi**: Analysoi sovellustesi resurssivaatimuksia
+2. **SKU-optimointi**: Vertaa palvelutasoja ja valitse kustannustehokkaat vaihtoehdot
+3. **Validoinnin automatisointi**: Toteuta käyttöönottoa edeltäviä tarkistusskriptejä
+4. **Kustannussuunnittelu**: Laadi käyttöönoton kustannusarvioita ja budjetteja
 
 #### Arviointikysymykset
-- Kuinka validoit Azure-kapasiteetin ennen käyttöönottoa?
-- Mitkä tekijät vaikuttavat SKU-valintaan?
-- Kuinka automatisoit valmiustarkistuksen?
-- Mitkä strategiat auttavat optimoimaan käyttöönoton kustannukset?
+- Miten validoit Azure-kapasiteetin ennen käyttöönottoa?
+- Mitkä tekijät vaikuttavat SKU:n valintaan?
+- Miten automatisoit käyttöönottoa edeltävän validoinnin?
+- Millä strategioilla käyttöönoton kustannuksia voidaan optimoida?
+- Miksi ARM-validointi ja käytettävissä oleva mallikiintiö voivat läpäistä tarkistukset, vaikka palvelu silti hylkää provisioinnin?
+- Mitä pitäisi tehdä, kun Azure ilmoittaa tilitason provisiointirajoituksesta kapasiteettipulan sijaan?
 
 ---
 
-### Luku 7: Vianmääritys & Debuggaus (Viikko 9)
-**Kesto**: 1-1,5 tuntia | **Vaativuus**: ⭐⭐
+### Luku 7: Vianmääritys ja virheenkorjaus (Viikko 9)
+**Kesto**: 1–1,5 tuntia | **Vaativuus**: ⭐⭐
 
 #### Oppimistavoitteet
-- Kehitä systemaattiset debuggausmenetelmät AZD-käyttöönotoille
-- Ratkaise yleisimmät käyttöönotto- ja määritysvirheet
-- Debuggaa tekoälyyn liittyvät ongelmat ja suorituskykyhaitat
-- Toteuta valvonta ja hälytykset ongelmien ennakoivaan havaitsemiseen
+- Kehitä järjestelmällisiä AZD-käyttöönottojen virheenkorjaustapoja
+- Ratkaise yleisiä käyttöönotto- ja määritysongelmia
+- Selvitä tekoälyyn liittyviä ongelmia ja suorituskykyongelmia
+- Toteuta valvonta ja hälytykset ongelmien ennakoivaa havaitsemista varten
 
 #### Hallittavat keskeiset käsitteet
-- Diagnostiikkatekniikat ja lokitusstrategiat
-- Yleisimmät virhemallit ja niiden ratkaisut
-- Suorituskyvyn seuranta ja optimointi
-- Tapahtumien hallinta ja palautusmenettelyt
+- Diagnostiikkatekniikat ja lokituskäytännöt
+- Yleiset virhetilanteet ja niiden ratkaisut
+- Suorituskyvyn valvonta ja optimointi
+- Häiriötilanteisiin reagointi ja palautumismenettelyt
 
 #### Käytännön harjoitukset
-1. **Diagnostiikkataidot**: Harjoittele tahallisesti rikkinäisillä käyttöönoidoilla
-2. **Lokianalyysi**: Käytä Azure Monitoria ja Application Insightsia tehokkaasti
-3. **Suorituskyvyn hienosäätö**: Optimoi hitaita sovelluksia
-4. **Palautusmenettelyt**: Toteuta varmuuskopiointi ja katastrofipalautus
+1. **Diagnostiikkataidot**: Harjoittele tarkoituksella rikkinäisillä käyttöönotoilla
+2. **Lokien analysointi**: Käytä Azure Monitoria ja Application Insightsia tehokkaasti
+3. **Suorituskyvyn viritys**: Optimoi hitaasti toimivia sovelluksia
+4. **Palautumismenettelyt**: Toteuta varmuuskopiointi ja palautuminen katastrofitilanteista
+5. **Virhetilanteiden turvallinen käsittely**: Poista yksityisistä diagnostiikkatiedoista tunnistetiedot; keskeytä ja ota yhteyttä Azure-tukeen palvelupuolen provisiointirajoituksen vuoksi sen sijaan, että yrittäisit kiertää sitä muuttamalla identiteettejä, alueita tai API-rajapintoja
 
 #### Arviointikysymykset
 - Mitkä ovat yleisimmät AZD-käyttöönottojen virheet?
-- Kuinka debuggaat todennukseen ja käyttöoikeuksiin liittyviä ongelmia?
-- Mitkä valvontastrategiat ehkäisevät tuotanto-ongelmia?
-- Kuinka optimoit sovelluksen suorituskyvyn Azurella?
+- Miten selvität todennus- ja käyttöoikeusongelmia?
+- Millaiset valvontastrategiat auttavat ehkäisemään tuotanto-ongelmia?
+- Miten optimoit sovellusten suorituskykyä Azuressa?
 
 ---
 
-### Luku 8: Tuotanto- ja yritysmallit (Viikko 10-11)
-**Kesto**: 2-3 tuntia | **Vaativuus**: ⭐⭐⭐⭐
+### Luku 8: Tuotanto- ja yrityskäytännöt (Viikot 10–11)
+**Kesto**: 2–3 tuntia | **Vaativuus**: ⭐⭐⭐⭐
 
 #### Oppimistavoitteet
-- Toteuta yritystason käyttöönotto-strategioita
-- Suunnittele turvallisuusmallit ja vaatimustenmukaisuuskäytännöt
-- Perusta seuranta, hallinta ja kustannusten hallinta
-- Luo skaalautuvat CI/CD-putket AZD-integraatiolla
-- Sovella parhaita käytäntöjä tuotantokonttisovellusten käyttöönottoon (turvallisuus, seuranta, kustannukset, CI/CD)
+- Toteuta yritystason käyttöönottostrategioita
+- Suunnittele tietoturvakäytäntöjä ja vaatimustenmukaisuuskehyksiä
+- Luo valvonta-, hallinta- ja kustannustenhallintakäytännöt
+- Luo skaalautuvia CI/CD-putkia AZD-integroinnilla
+- Sovella tuotannon konttisovellusten parhaita käytäntöjä (tietoturva, valvonta, kustannukset, CI/CD)
 
 #### Hallittavat keskeiset käsitteet
-- Yritystason turvallisuus- ja vaatimustenmukaisuusvaatimukset
-- Hallintakehykset ja politiikkojen toteutus
-- Edistynyt seuranta ja kustannusten hallinta
-- CI/CD-integraatio ja automatisoidut käyttöönotto-putket
-- Blue-green ja kanarialähetyskäytännöt konttikuormille
+- Yritystason tietoturva- ja vaatimustenmukaisuusvaatimukset
+- Hallintakehykset ja käytäntöjen toteutus
+- Edistynyt valvonta ja kustannusten hallinta
+- CI/CD-integrointi ja automatisoidut käyttöönottoputket
+- Sinivihreät ja kanarialintujulkaisut konttikuormille
 
 #### Käytännön harjoitukset
-1. **Yritysturvallisuus**: Toteuta kattavia turvallisuusmalleja
+1. **Yritystason tietoturva**: Toteuta kattavia tietoturvakäytäntöjä
 2. **Hallintakehys**: Määritä Azure Policy ja resurssien hallinta
-3. **Edistynyt seuranta**: Luo kojetaulut ja automatisoidut hälytykset
-4. **CI/CD-integraatio**: Rakenna automatisoidut käyttöönotto-putket
-5. **Tuotantokonttisovellukset**: Sovella turvallisuus-, seuranta- ja kustannusoptimointia [Microservices Architecture](../../../examples/container-app/microservices) -esimerkissä
+3. **Edistynyt valvonta**: Luo koontinäyttöjä ja automatisoituja hälytyksiä
+4. **CI/CD-integrointi**: Rakenna automatisoituja käyttöönottoputkia
+5. **Tuotannon Container Apps**: Toteuta tietoturva, valvonta ja kustannusten optimointi [Mikropalveluarkkitehtuuri](../../../examples/container-app/microservices) -esimerkin pohjalta
 
 #### Arviointikysymykset
-- Kuinka toteutat yritysturvallisuuden AZD-käyttöönotossa?
-- Mitkä hallintamallit takaavat vaatimustenmukaisuuden ja kustannusten hallinnan?
-- Kuinka suunnittelet skaalautuvan seurannan tuotantojärjestelmissä?
-- Mitkä CI/CD-mallit toimivat parhaiten AZD-työnkulkujen kanssa?
+- Miten toteutat yritystason tietoturvan AZD-käyttöönotossa?
+- Millaiset hallintamallit varmistavat vaatimustenmukaisuuden ja kustannusten hallinnan?
+- Miten suunnittelet skaalautuvan valvonnan tuotantojärjestelmille?
+- Mitkä CI/CD-mallit sopivat parhaiten AZD-työnkulkuihin?
 
 #### Oppimistavoitteet
-- Ymmärrä Azure Developer CLI:n perusteet ja ydinkäsitteet
-- Asenna ja konfiguroi azd kehitysympäristöösi onnistuneesti
-- Suorita ensimmäinen käyttöönotto valmiin mallin avulla
-- Tutustu azd-projektin rakenteeseen ja avainkomponentteihin
+- Azure Developer CLI:n perusteiden ja keskeisten käsitteiden ymmärtäminen
+- azd:n asentaminen ja määrittäminen kehitysympäristöösi
+- Ensimmäisen käyttöönoton tekeminen olemassa olevan mallin avulla
+- azd-projektirakenteessa navigointi ja keskeisten osien ymmärtäminen
 
-#### Hallittavat keskeiset käsitteet
+#### Keskeiset hallittavat käsitteet
 - Mallit, ympäristöt ja palvelut
-- azure.yaml-konfiguraatiorakenne
-- Perus azd-komennot (init, up, down, deploy)
+- azure.yaml-määrityksen rakenne
+- azd:n peruskomennot (init, up, down, deploy)
 - Infrastruktuuri koodina -periaatteet
 - Azure-todennus ja -valtuutus
 
-#### Harjoitustehtävät
+#### Harjoitukset
 
-**Harjoitus 1.1: Asennus ja määritys**
+**Harjoitus 1.1: Asennus ja käyttöönotto**
 ```text
 # Complete these tasks:
 1. Install azd using your preferred method
@@ -301,15 +321,15 @@ Kun olet suorittanut kaikki tämän oppaan osiot, osaat:
 
 **Harjoitus 1.2: Ensimmäinen käyttöönotto**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
-**Harjoitus 1.3: Projektin rakenteen analyysi**
+**Harjoitus 1.3: Projektirakenteen analysointi**
 ```
 Analyze the following components:
 1. azure.yaml - service definitions and hooks
@@ -319,15 +339,15 @@ Analyze the following components:
 ```
 
 #### Itsearviointikysymykset
-1. Mitkä ovat azd-arkkitehtuurin kolme ydinkäsitettä?
+1. Mitkä ovat azd-arkkitehtuurin kolme keskeistä käsitettä?
 2. Mikä on azure.yaml-tiedoston tarkoitus?
-3. Kuinka ympäristöt auttavat hallitsemaan erilaisia käyttöönottoja?
+3. Miten ympäristöt auttavat hallitsemaan eri käyttöönottokohteita?
 4. Mitä todennusmenetelmiä azd:n kanssa voi käyttää?
-5. Mitä tapahtuu, kun suoritat `azd up` ensimmäistä kertaa?
+5. Mitä tapahtuu, kun suoritat komennon `azd up` ensimmäistä kertaa?
 
 ---
 
-## Edistymisen seuranta ja arviointi
+## Edistymisen seuranta- ja arviointikehys
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -337,7 +357,7 @@ Analyze the following components:
 5. Deploy the same application to different environments
 ```
 
-**Harjoitus 2.2: Edistynyt konfiguraatio**
+**Harjoitus 2.2: Lisämääritykset**
 ```text
 # Modify azure.yaml to include:
 1. Multiple services with different configurations
@@ -346,7 +366,7 @@ Analyze the following components:
 4. Custom resource naming patterns
 ```
 
-**Harjoitus 2.3: Turvallisuusmääritys**
+**Harjoitus 2.3: Tietoturvan määritys**
 ```text
 # Implement security best practices:
 1. Configure managed identity for service authentication
@@ -356,30 +376,30 @@ Analyze the following components:
 ```
 
 #### Itsearviointikysymykset
-1. Kuinka azd käsittelee ympäristömuuttujien priorisointia?
-2. Mitä ovat käyttöönotto-koukut ja milloin niitä tulisi käyttää?
-3. Kuinka määrität eri SKU:t eri ympäristöille?
-4. Mitkä ovat erilaisten todennusmenetelmien turvallisuusvaikutukset?
-5. Kuinka hallitset salaisuuksia ja herkkiä määritystietoja?
+1. Miten azd käsittelee ympäristömuuttujien etusijajärjestystä?
+2. Mitä käyttöönoton koukut ovat ja milloin niitä kannattaa käyttää?
+3. Miten määrität eri SKU:t eri ympäristöille?
+4. Mitä tietoturvavaikutuksia eri todennusmenetelmiin liittyy?
+5. Miten hallitset salaisuuksia ja arkaluonteisia määritystietoja?
 
-### Moduuli 3: Käyttöönotto ja varaus (Viikko 4)
+### Moduuli 3: Käyttöönotto ja resurssien provisiointi (Viikko 4)
 
 #### Oppimistavoitteet
-- Hallitse käyttöönoton työnkulkuja ja parhaita käytäntöjä
-- Ymmärrä Infrastructure as Code -periaatteet Bicep-mallien avulla
-- Toteuta monimutkaisia monipalveluarkkitehtuureja
-- Optimoi käyttöönoton suorituskyky ja luotettavuus
+- Käyttöönoton työnkulkujen ja parhaiden käytäntöjen hallinta
+- Infrastruktuuri koodina -ratkaisujen ymmärtäminen Bicep-mallien avulla
+- Monimutkaisten usean palvelun arkkitehtuurien toteuttaminen
+- Käyttöönoton suorituskyvyn ja luotettavuuden optimointi
 
-#### Hallittavat keskeiset käsitteet
-- Bicep-mallin rakenne ja moduulit
-- Resurssiriippuvuudet ja käyttöönottojärjestys
-- Käyttöönotto-strategiat (blue-green, asteittainen päivitys)
-- Monialueiset käyttöönotot
-- Tietokantamigraatiot ja datanhallinta
+#### Keskeiset hallittavat käsitteet
+- Bicep-mallien rakenne ja moduulit
+- Resurssien riippuvuudet ja järjestys
+- Käyttöönoton strategiat (sinivihreä käyttöönotto, vaiheittaiset päivitykset)
+- Usean alueen käyttöönotot
+- Tietokantojen migraatiot ja tietojen hallinta
 
-#### Harjoitustehtävät
+#### Harjoitukset
 
-**Harjoitus 3.1: Räätälöity infrastruktuuri**
+**Harjoitus 3.1: Mukautettu infrastruktuuri**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Harjoitus 3.2: Monipalvelusovellus**
+**Harjoitus 3.2: Usean palvelun sovellus**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -410,25 +430,25 @@ Analyze the following components:
 ```
 
 #### Itsearviointikysymykset
-1. Mitkä ovat Bicepin käytön edut ARM-mallipohjiin verrattuna?
-2. Miten käsittelet tietokantamigraatiossa azd-julkaisuissa?
-3. Mitä strategioita on olemassa nollakatkoksen julkaisuihin?
-4. Miten hallitset riippuvuuksia palveluiden välillä?
-5. Mitkä ovat monialuejulkaisun huomioon otettavat seikat?
+1. Mitä etuja Bicepin käytössä on ARM-malleihin verrattuna?
+2. Miten tietokantamigraatiot käsitellään azd-käyttöönotossa?
+3. Millaisia nollakatkon käyttöönoton strategioita on olemassa?
+4. Miten hallitset palvelujen välisiä riippuvuuksia?
+5. Mitä usean alueen käyttöönotossa on huomioitava?
 
-### Moduuli 4: Julkaisua edeltävä validointi (viikko 5)
+### Moduuli 4: Käyttöönottoa edeltävä validointi (Viikko 5)
 
 #### Oppimistavoitteet
-- Toteuta kattavat julkaisua edeltävät tarkastukset
-- Hallitse kapasiteettisuunnittelu ja resurssien validointi
-- Ymmärrä SKU-valinnan ja kustannusoptimoinnin perusteet
-- Rakenna automatisoidut validointiputket
+- Kattavien käyttöönottoa edeltävien tarkistusten toteuttaminen
+- Kapasiteettisuunnittelun ja resurssien validoinnin hallinta
+- SKU-valintojen ja kustannusten optimoinnin ymmärtäminen
+- Automaattisten validointiputkien rakentaminen
 
-#### Keskeiset opittavat käsitteet
-- Azuren resurssikiintiöt ja rajoitukset
-- SKU-valinnan kriteerit ja kustannusvaikutukset
-- Automaattiset validointiskriptit ja työkalut
-- Kapasiteettisuunnittelumenetelmät
+#### Keskeiset hallittavat käsitteet
+- Azure-resurssien kiintiöt ja rajoitukset
+- SKU-valintaperusteet ja kustannusvaikutukset
+- Automaattiset validointikomentosarjat ja työkalut
+- Kapasiteettisuunnittelun menetelmät
 - Suorituskyvyn testaus ja optimointi
 
 #### Harjoitukset
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Harjoitus 4.2: Julkaisua edeltävä validointi**
+**Harjoitus 4.2: Käyttöönottoa edeltävä validointi**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -465,29 +485,29 @@ Analyze the following components:
 
 #### Itsearviointikysymykset
 1. Mitkä tekijät vaikuttavat SKU-valintoihin?
-2. Miten validoit Azure-resurssien saatavuuden ennen julkaisua?
-3. Mitkä ovat julkaisua edeltävän tarkistuksen järjestelmän keskeiset osat?
-4. Miten arvioit ja hallitset julkaisukustannuksia?
-5. Mikä valvonta on olennaista kapasiteettisuunnittelussa?
+2. Miten varmistat Azure-resurssien saatavuuden ennen käyttöönottoa?
+3. Mitkä ovat käyttöönottotarkistusten järjestelmän keskeiset osat?
+4. Miten arvioit ja hallitset käyttöönoton kustannuksia?
+5. Millainen valvonta on olennaista kapasiteettisuunnittelussa?
 
-### Moduuli 5: Vianetsintä ja debuggaus (viikko 6)
+### Moduuli 5: Vianmääritys ja virheenkorjaus (Viikko 6)
 
 #### Oppimistavoitteet
-- Hallitse järjestelmälliset vianetsintämenetelmät
-- Kehitä osaamista monimutkaisten julkaisujen ongelmien debuggaamisessa
-- Toteuta kattava monitorointi ja hälytys
-- Rakenna häiriötilanteisiin reagoinnin ja palautumisen prosessit
+- Järjestelmällisten vianmääritysmenetelmien hallinta
+- Monimutkaisten käyttöönotto-ongelmien virheenkorjauksen asiantuntemuksen kehittäminen
+- Kattavan valvonnan ja hälytysten toteuttaminen
+- Häiriötilanteisiin reagointi- ja palautumismenettelyjen rakentaminen
 
-#### Keskeiset opittavat käsitteet
-- Yleiset julkaisun epäonnistumismallit
-- Lokien analysointi ja korrelaatiotekniikat
+#### Keskeiset hallittavat käsitteet
+- Yleiset käyttöönoton epäonnistumismallit
+- Lokien analysointi- ja korrelaatiotekniikat
 - Suorituskyvyn valvonta ja optimointi
-- Turvallisuushäiriöiden havaitseminen ja reagointi
-- Katastrofipalautus ja liiketoiminnan jatkuvuus
+- Tietoturvahäiriöiden tunnistus ja niihin reagointi
+- Katastrofista palautuminen ja liiketoiminnan jatkuvuus
 
 #### Harjoitukset
 
-**Harjoitus 5.1: Vianetsintätilanteet**
+**Harjoitus 5.1: Vianmääritystilanteet**
 ```text
 # Practice resolving common issues:
 1. Authentication and authorization failures
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Harjoitus 5.2: Monitoroinnin toteutus**
+**Harjoitus 5.2: Valvonnan toteuttaminen**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Harjoitus 5.3: Häiriötilannevastaus**
+**Harjoitus 5.3: Häiriötilanteisiin reagointi**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -518,25 +538,25 @@ Analyze the following components:
 ```
 
 #### Itsearviointikysymykset
-1. Mikä on järjestelmällinen lähestymistapa azd-julkaisujen vianetsintään?
-2. Miten korreloit lokeja useiden palveluiden ja resurssien välillä?
-3. Mitkä monitorointimittarit ovat kriittisimpiä ongelmien varhaisessa havaitsemisessa?
-4. Miten toteutat tehokkaat katastrofipalautusmenettelyt?
-5. Mitkä ovat incident response -suunnitelman keskeiset osat?
+1. Millainen on järjestelmällinen lähestymistapa azd-käyttöönottojen vianmääritykseen?
+2. Miten korreloit useiden palvelujen ja resurssien lokit?
+3. Mitkä valvontamittarit ovat tärkeimpiä ongelmien varhaisessa havaitsemisessa?
+4. Miten toteutat tehokkaat katastrofista palautumisen menettelyt?
+5. Mitkä ovat häiriötilanteisiin reagointisuunnitelman keskeiset osat?
 
-### Moduuli 6: Edistyneet aiheet ja parhaat käytännöt (viikko 7-8)
+### Moduuli 6: Edistyneet aiheet ja parhaat käytännöt (Viikot 7–8)
 
 #### Oppimistavoitteet
-- Toteuta yritystason julkaisumallit
-- Hallitse CI/CD-integraatio ja automaatio
-- Kehitä räätälöityjä mallipohjia ja osallistu yhteisöön
-- Ymmärrä edistyneet turvallisuus- ja säädösvaatimukset
+- Yritystason käyttöönottomallien toteuttaminen
+- CI:n/CD-integraation ja automaation hallinta
+- Mukautettujen mallien kehittäminen ja yhteisöön osallistuminen
+- Edistyneiden tietoturva- ja vaatimustenmukaisuusvaatimusten ymmärtäminen
 
-#### Keskeiset opittavat käsitteet
-- CI/CD-putkiston integraatiomallit
-- Räätälöity mallipohjakehitys ja jakelu
-- Yrityshallinto ja säädösten noudattaminen
-- Edistyneet verkkoyhteydet ja turvallisuusasetukset
+#### Keskeiset hallittavat käsitteet
+- CI/CD-putken integrointimallit
+- Mukautettujen mallien kehittäminen ja jakelu
+- Yritystason hallinta ja vaatimustenmukaisuus
+- Edistyneet verkko- ja tietoturvamääritykset
 - Suorituskyvyn optimointi ja kustannusten hallinta
 
 #### Harjoitukset
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Harjoitus 6.2: Räätälöidyn mallipohjan kehitys**
+**Harjoitus 6.2: Mukautetun mallin kehittäminen**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Harjoitus 6.3: Yrityssovellus**
+**Harjoitus 6.3: Yritystason toteutus**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -573,131 +593,131 @@ Analyze the following components:
 
 #### Itsearviointikysymykset
 1. Miten integroit azd:n nykyisiin CI/CD-työnkulkuihin?
-2. Mitkä ovat keskeiset huomioon otettavat asiat räätälöityä mallipohjaa kehitettäessä?
-3. Miten toteutat hallinnon ja säädösten vaatimusten mukaisuuden azd-julkaisuissa?
-4. Mitkä ovat parhaat käytännöt yritystason julkaisuissa?
-5. Miten myötävaikutat tehokkaasti azd-yhteisöön?
+2. Mitkä ovat mukautettujen mallien kehittämisen keskeiset huomioitavat asiat?
+3. Miten toteutat hallinnan ja vaatimustenmukaisuuden azd-käyttöönotossa?
+4. Mitkä ovat yritystason käyttöönottojen parhaat käytännöt?
+5. Miten osallistut tehokkaasti azd-yhteisön toimintaan?
 
 ## Käytännön projektit
 
 ### Projekti 1: Henkilökohtainen portfoliosivusto
 **Vaativuus**: Aloittelija  
-**Kesto**: 1-2 viikkoa
+**Kesto**: 1–2 viikkoa
 
-Rakenna ja julkaise henkilökohtainen portfoliosivusto käyttäen:
-- Staattinen verkkosivusto Azuren Storage-palvelussa
-- Räätälöidyn verkkotunnuksen konfigurointi
-- CDN-integraatio maailmanlaajuiseen suorituskykyyn
-- Automaattinen julkaisuputki
+Rakenna ja ota käyttöön henkilökohtainen portfoliosivusto käyttämällä seuraavia:
+- Staattisen verkkosivuston isännöinti Azure Storagessa
+- Mukautetun toimialueen määritys
+- CDN-integraatio maailmanlaajuisen suorituskyvyn parantamiseksi
+- Automaattinen käyttöönottoputki
 
-**Tulokset**:
-- Toimiva verkkosivusto julkaistuna Azureen
-- Räätälöity azd-mallipohja portfoliosovelluksille
-- Dokumentaatio julkaisuprosessista
+**Tuotokset**:
+- Toimiva Azureen käyttöönotettu verkkosivusto
+- Mukautettu azd-malli portfoliosivustojen käyttöönottoon
+- Käyttöönottoprosessin dokumentaatio
 - Kustannusanalyysi ja optimointisuositukset
 
 ### Projekti 2: Tehtävienhallintasovellus
 **Vaativuus**: Keskitaso  
-**Kesto**: 2-3 viikkoa
+**Kesto**: 2–3 viikkoa
 
-Luo täysiverinen tehtävienhallintasovellus, jossa on:
-- React-käyttöliittymä julkaistuna App Serviceen
-- Node.js API-taustapalvelu autentikoinnilla
+Luo täyden pinon tehtävienhallintasovellus, jossa on seuraavat:
+- App Serviceen käyttöönotettu React-käyttöliittymä
+- Node.js-API-taustajärjestelmä todennuksella
 - PostgreSQL-tietokanta migraatioineen
 - Application Insights -valvonta
 
-**Tulokset**:
-- Valmis sovellus käyttäjätunnistuksella
-- Tietokantakaavio ja migraatiot
-- Monitorointinäkymät ja hälytyssäännöt
-- Moniympäristöjulkaisun konfigurointi
+**Tuotokset**:
+- Täydellinen sovellus käyttäjätodennuksella
+- Tietokantaskeema ja migraatiokomentosarjat
+- Valvontanäkymät ja hälytyssäännöt
+- Usean ympäristön käyttöönottomääritys
 
-### Projekti 3: Mikropalveluiden verkkokauppa-alusta
+### Projekti 3: Mikropalveluihin perustuva verkkokauppa-alusta
 **Vaativuus**: Edistynyt  
-**Kesto**: 4-6 viikkoa
+**Kesto**: 4–6 viikkoa
 
-Suunnittele ja toteuta mikropalveluarkkitehtuuri verkkokauppa-alustalle:
-- Useita API-palveluita (katalogi, tilaukset, maksut, käyttäjät)
-- Viestijonointegratio Service Busin kautta
+Suunnittele ja toteuta mikropalveluihin perustuva verkkokauppa-alusta:
+- Useita API-palveluita (luettelo, tilaukset, maksut, käyttäjät)
+- Viestijonointegraatio Service Busin kanssa
 - Redis-välimuisti suorituskyvyn optimointiin
-- Kattava lokitus ja monitorointi
+- Kattava lokitus ja valvonta
 
-**Vertailuesimerkki**: Katso [Microservices Architecture](../../../examples/container-app/microservices) kaksipalveluinen oppimismalli ja julkaisuesimerkki. Jonot, pysyvyys, autentikointi, maksujen käsittely ja tuotantovakaus ovat omia projektejaan.
+**Viite-esimerkki**: Katso [Mikropalveluarkkitehtuuri](../../../examples/container-app/microservices) kahden palvelun oppimisesimerkkiä ja käyttöönotto-opasta varten. Jonot, pysyvä tallennus, todennus, maksujen käsittely ja tuotantokäyttöön viimeistely ovat erillisiä projektitöitä.
 
-**Tulokset**:
-- Valmis mikropalveluarkkitehtuuri
-- Palveluiden välisten viestintämallien toteutus
+**Tuotokset**:
+- Täydellinen mikropalveluarkkitehtuuri
+- Palvelujen väliset viestintämallit
 - Suorituskyvyn testaus ja optimointi
-- Tuotantovalmiiden turvallisuusratkaisujen toteutus
+- Tuotantokäyttöön valmis tietoturvan toteutus
 
 ## Arviointi ja sertifiointi
 
 ### Tietotarkistukset
 
-Suorita nämä arvioinnit jokaisen moduulin jälkeen:
+Suorita nämä arvioinnit kunkin moduulin jälkeen:
 
-**Moduuli 1 Arviointi**: Peruskäsitteet ja asennus
-- Monivalintakysymykset ydinkäsitteistä
-- Käytännön asennus- ja konfigurointitehtävät
-- Yksinkertainen julkaisu
+**Moduulin 1 arviointi**: Peruskäsitteet ja asennus
+- Monivalintakysymyksiä keskeisistä käsitteistä
+- Käytännön asennus- ja määritystehtäviä
+- Yksinkertainen käyttöönottotehtävä
 
-**Moduuli 2 Arviointi**: Konfigurointi ja ympäristöt
-- Ympäristöhallinnan skenaariot
-- Konfiguroinnin vianetsintäharjoitukset
-- Turvallisuusasetusten toteutus
+**Moduulin 2 arviointi**: Määritykset ja ympäristöt
+- Ympäristönhallinnan tilanteita
+- Määritysten vianmääritysharjoituksia
+- Tietoturvamääritysten toteutus
 
-**Moduuli 3 Arviointi**: Julkaisu ja provisiointi
-- Infrastruktuurin suunnittelutehtävät
-- Monipalvelujulkaisu skenaariot
-- Suorituskyvyn optimointiharjoitukset
+**Moduulin 3 arviointi**: Käyttöönotto ja resurssien provisiointi
+- Infrastruktuurin suunnitteluhaasteita
+- Usean palvelun käyttöönoton tilanteita
+- Suorituskyvyn optimointiharjoituksia
 
-**Moduuli 4 Arviointi**: Julkaisua edeltävä validointi
-- Kapasiteettisuunnittelun tapaustutkimukset
-- Kustannusoptimointiskenaariot
+**Moduulin 4 arviointi**: Käyttöönottoa edeltävä validointi
+- Kapasiteettisuunnittelun tapaustutkimuksia
+- Kustannusten optimointiin liittyviä tilanteita
 - Validointiputken toteutus
 
-**Moduuli 5 Arviointi**: Vianetsintä ja debuggaus
-- Ongelman diagnosointiharjoitukset
-- Monitoroinnin toteutustehtävät
-- Häiriötilanneharjoitukset
+**Moduulin 5 arviointi**: Vianmääritys ja virheenkorjaus
+- Ongelmien diagnosointiharjoituksia
+- Valvonnan toteutustehtäviä
+- Häiriötilanteisiin reagoinnin simulaatioita
 
-**Moduuli 6 Arviointi**: Edistyneet aiheet
+**Moduulin 6 arviointi**: Edistyneet aiheet
 - CI/CD-putken suunnittelu
-- Räätälöityjen mallipohjien kehitys
-- Yritysarkkitehtuurin skenaariot
+- Mukautetun mallin kehittäminen
+- Yritysarkkitehtuurin tilanteita
 
 ### Lopputyöprojekti
 
-Suunnittele ja toteuta kokonaisvaltainen ratkaisu, joka osoittaa kaikkien käsitteiden hallinnan:
+Suunnittele ja toteuta kokonaisratkaisu, joka osoittaa kaikkien käsitteiden hallinnan:
 
 **Vaatimukset**:
-- Monikerroksinen sovellusarkkitehtuuri
-- Useita julkaisuympäristöjä
-- Kattava monitorointi ja hälytykset
-- Turvallisuuden ja säädösten noudattaminen
-- Kustannusoptimointi ja suorituskyvyn hienosäätö
-- Täydellinen dokumentaatio ja käyttöohjeet
+- Monitasoinen sovellusarkkitehtuuri
+- Useita käyttöönottoympäristöjä
+- Kattava valvonta ja hälytykset
+- Tietoturvan ja vaatimustenmukaisuuden toteutus
+- Kustannusten optimointi ja suorituskyvyn hienosäätö
+- Kattava dokumentaatio ja toimintaohjeet
 
-**Arviointikriteerit**:
+**Arviointiperusteet**:
 - Teknisen toteutuksen laatu
 - Dokumentaation kattavuus
-- Turvallisuus ja parhaat käytännöt
-- Suorituskyky ja kustannusoptimointi
-- Vianetsinnän ja monitoroinnin tehokkuus
+- Tietoturvan ja parhaiden käytäntöjen noudattaminen
+- Suorituskyvyn ja kustannusten optimointi
+- Vianmäärityksen ja valvonnan tehokkuus
 
-## Opiskelu- ja viitelähteet
+## Opiskeluresurssit ja lähteet
 
 ### Virallinen dokumentaatio
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Bicep Documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Bicep-dokumentaatio](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
-### Yhteisön resurssit
-- [AZD Template Gallery](https://azure.github.io/awesome-azd/)
-- [Azure-Samples GitHub Organization](https://github.com/Azure-Samples)
-- [Azure Developer CLI GitHub Repository](https://github.com/Azure/azure-dev)
+### Yhteisöresurssit
+- [AZD-malligalleria](https://azure.github.io/awesome-azd/)
+- [Azure-Samples GitHub -organisaatio](https://github.com/Azure-Samples)
+- [Azure Developer CLI GitHub -tietovarasto](https://github.com/Azure/azure-dev)
 
-### Harjoitusympäristöt
+### Harjoitteluympäristöt
 - [Azure Free Account](https://azure.microsoft.com/free/)
 - [Azure DevOps Free Tier](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
@@ -707,159 +727,159 @@ Suunnittele ja toteuta kokonaisvaltainen ratkaisu, joka osoittaa kaikkien käsit
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Azure Tools Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Opintoaikataulusuositukset
+## Opiskeluaikataulusuositukset
 
-### Kokopäiväopiskelu (8 viikkoa)
-- **Viikot 1-2**: Moduulit 1-2 (Aloitus, konfigurointi)
-- **Viikot 3-4**: Moduulit 3-4 (Julkaisu, julkaisua edeltävä validointi)
-- **Viikot 5-6**: Moduulit 5-6 (Vianetsintä, edistyneet aiheet)
-- **Viikot 7-8**: Käytännön projektit ja lopputentti
+### Päätoiminen opiskelu (8 viikkoa)
+- **Viikot 1–2**: Moduulit 1–2 (Aloittaminen, määritykset)
+- **Viikot 3–4**: Moduulit 3–4 (Käyttöönotto, käyttöönottoa edeltävät tehtävät)
+- **Viikot 5–6**: Moduulit 5–6 (Vianmääritys, edistyneet aiheet)
+- **Viikot 7–8**: Käytännön projektit ja loppuarviointi
 
 ### Osa-aikainen opiskelu (16 viikkoa)
-- **Viikot 1-4**: Moduuli 1 (Aloitus)
-- **Viikot 5-7**: Moduuli 2 (Konfigurointi ja ympäristöt)
-- **Viikot 8-10**: Moduuli 3 (Julkaisu ja provisiointi)
-- **Viikot 11-12**: Moduuli 4 (Julkaisua edeltävä validointi)
-- **Viikot 13-14**: Moduuli 5 (Vianetsintä ja debuggaus)
-- **Viikot 15-16**: Moduuli 6 (Edistyneet aiheet ja arviointi)
+- **Viikot 1–4**: Moduuli 1 (Aloittaminen)
+- **Viikot 5–7**: Moduuli 2 (Määritykset ja ympäristöt)
+- **Viikot 8–10**: Moduuli 3 (Käyttöönotto ja resurssien provisiointi)
+- **Viikot 11–12**: Moduuli 4 (Käyttöönottoa edeltävä validointi)
+- **Viikot 13–14**: Moduuli 5 (Vianmääritys ja virheenkorjaus)
+- **Viikot 15–16**: Moduuli 6 (Edistyneet aiheet ja arviointi)
 
 ---
 
-## Edistymisen seuranta ja arviointikehys
+## Edistymisen seuranta- ja arviointikehys
 
-### Lukukappaleen suorittamisen tarkistuslista
+### Lukujen suorituslista
 
-Seuraa edistymistäsi jokaisen kappaleen kohdalla näillä mitattavilla tavoitteilla:
+Seuraa edistymistäsi kussakin luvussa näiden mitattavien tulosten avulla:
 
-#### 📚 Kappale 1: Perusta & nopea aloitus
-- [ ] **Asennus valmis**: AZD asennettu ja vahvistettu alustallasi
-- [ ] **Ensimmäinen julkaisu**: Todo-nodejs-mongo-malli onnistuneesti julkaistu
-- [ ] **Ympäristön asetus**: Ensimmäiset ympäristömuuttujat konfiguroitu
-- [ ] **Resurssien selaus**: Tutkinut julkaistuja resursseja Azure-portaalissa
-- [ ] **Komentojen hallinta**: Tuttu perus-AZD-komentoihin
+#### 📚 Luku 1: Perusteet ja pika-aloitus
+- [ ] **Asennus valmis**: AZD asennettu ja toiminta tarkistettu omalla alustallasi
+- [ ] **Ensimmäinen käyttöönotto**: todo-nodejs-mongo-malli otettu onnistuneesti käyttöön
+- [ ] **Ympäristön määritys**: Ensimmäiset ympäristömuuttujat määritetty
+- [ ] **Resurssien selaaminen**: Käyttöönotetut resurssit tutkittu Azure-portaalissa
+- [ ] **Komentojen hallinta**: AZD:n peruskomentojen käyttö sujuu
 
-#### 🤖 Kappale 2: AI-ensimmäinen kehitys  
-- [ ] **AI-mallin julkaisu**: Azure-search-openai-demo mallin julkaisu onnistui
-- [ ] **RAG-toteutus**: Asiakirjojen indeksointi ja haku konfiguroitu
-- [ ] **Mallin konfigurointi**: Useita AI-malleja eri tarkoituksiin asetettu
-- [ ] **AI-valvonta**: Application Insights toteutettu AI-kuormille
-- [ ] **Suorituskyvyn optimointi**: AI-sovelluksen suorituskykyä viritetty
+#### 🤖 Luku 2: Tekoälylähtöinen kehitys  
+- [ ] **Tekoälymallin käyttöönotto**: azure-search-openai-demo otettu onnistuneesti käyttöön
+- [ ] **RAG-toteutus**: Asiakirjojen indeksointi ja haku määritetty
+- [ ] **Mallien määritys**: Useita tekoälymalleja määritetty eri käyttötarkoituksiin
+- [ ] **Tekoälyn valvonta**: Application Insights otettu käyttöön tekoälykuormia varten
+- [ ] **Suorituskyvyn optimointi**: Tekoälysovelluksen suorituskykyä hienosäädetty
 
-#### ⚙️ Kappale 3: Konfiguraatio & autentikointi
-- [ ] **Moniympäristöasetus**: Kehitys-, testi- ja tuotantoympäristöt konfiguroitu
-- [ ] **Turvallisuuden toteutus**: Hallittu identiteetti -autentikointi otettu käyttöön
-- [ ] **Salaisuuksien hallinta**: Azure Key Vault integroituna arkaluontoisiin tietoihin
-- [ ] **Parametrien hallinta**: Ympäristökohtaiset asetukset luotu
-- [ ] **Autentikoinnin hallinta**: Turvallinen pääsynhallinta toteutettu
+#### ⚙️ Luku 3: Määritykset ja todennus
+- [ ] **Usean ympäristön määritys**: Kehitys-, testi- ja tuotantoympäristöt määritetty
+- [ ] **Tietoturvan toteutus**: Hallittuun identiteettiin perustuva todennus määritetty
+- [ ] **Salaisuuksien hallinta**: Azure Key Vault yhdistetty arkaluonteisia tietoja varten
+- [ ] **Parametrien hallinta**: Ympäristökohtaiset määritykset luotu
+- [ ] **Todennuksen hallinta**: Suojatut käyttömallit toteutettu
 
-#### 🏗️ Kappale 4: Infrastruktuuri koodina & julkaisu
-- [ ] **Räätälöity mallipohjan luonti**: Rakennettu monipalvelusovellusten mallipohja
-- [ ] **Bicep-osaaminen**: Moduulirakenteiset ja uudelleenkäytettävät infrastruktuurikomponentit luotu
-- [ ] **Julkaisun automaatio**: Julkaisun esivalmistelut ja jälkitoimet toteutettu
-- [ ] **Arkkitehtuurin suunnittelu**: Julkaistu monimutkainen mikropalveluarkkitehtuuri
-- [ ] **Mallipohjan optimointi**: Optimoitu mallipohjat suorituskyvyn ja kustannusten mukaan
+#### 🏗️ Luku 4: Infrastruktuuri koodina ja käyttöönotto
+- [ ] **Mukautetun mallin luominen**: Usean palvelun sovellusmalli rakennettu
+- [ ] **Bicepin hallinta**: Modulaarisia, uudelleenkäytettäviä infrastruktuurikomponentteja luotu
+- [ ] **Käyttöönoton automatisointi**: Käyttöönottoa edeltävät/ja sen jälkeiset koukut toteutettu
+- [ ] **Arkkitehtuurin suunnittelu**: Monimutkainen mikropalveluarkkitehtuuri otettu käyttöön
+- [ ] **Mallien optimointi**: Mallit optimoitu suorituskyvyn ja kustannusten osalta
 
-#### 🎯 Kappale 5: Moniedustainen AI-ratkaisu
-- [ ] **Jälleenmyyntiarkkitehtuurin tarkistus**: Tunnistettu puuttuvat sovellusosat ja suunniteltu niiden toteutus ja validointi
-- [ ] **Agenttien mukautus**: Muokattu Asiakas- ja Varastoagenttien käyttäytymistä
-- [ ] **Arkkitehtuurin skaalaus**: Toteutettu kuormantasapainotus ja automaattinen skaalautuvuus
-- [ ] **Tuotannon monitorointi**: Rakennettu kattava monitorointi ja hälytys
-- [ ] **Suorituskyvyn hionn**: Optimoitu moniedustaisen järjestelmän suorituskyky
+#### 🎯 Luku 5: Usean agentin tekoälyratkaisut
+- [ ] **Vähittäiskaupan arkkitehtuurin arviointi**: Puuttuvat sovelluskomponentit tunnistettu ja niiden toteutus sekä validointi suunniteltu
+- [ ] **Agenttien mukauttaminen**: Customer- ja Inventory-agenttien toimintaa muokattu
+- [ ] **Arkkitehtuurin skaalaus**: Kuormantasaus ja automaattinen skaalaus toteutettu
+- [ ] **Tuotannon valvonta**: Kattava valvonta ja hälytykset määritetty
+- [ ] **Suorituskyvyn hienosäätö**: Usean agentin järjestelmän suorituskykyä optimoitu
 
-#### 🔍 Kappale 6: Julkaisua edeltävä validointi & suunnittelu
-- [ ] **Kapasiteettianalyysi**: Analysoitu sovellusten resurssivaatimukset
+#### 🔍 Luku 6: Käyttöönottoa edeltävä validointi ja suunnittelu
+- [ ] **Kapasiteettianalyysi**: Sovellusten resurssivaatimukset analysoitu
 - [ ] **SKU-optimointi**: Valittu kustannustehokkaat palvelutasot
-- [ ] **Validoinnin automaatio**: Toteutettu julkaisua edeltävät tarkistusskriptit
-- [ ] **Kustannussuunnittelu**: Laadittu julkaisukustannusten arvioinnit ja budjetit
-- [ ] **Riskienhallinta**: Tunnistettu ja hallittu julkaisuriskiä
+- [ ] **Validoinnin automatisointi**: Toteutettu käyttöönottoa edeltävät tarkistusskriptit
+- [ ] **Kustannussuunnittelu**: Laadittu käyttöönoton kustannusarviot ja budjetit
+- [ ] **Riskien arviointi**: Tunnistettu käyttöönottoon liittyvät riskit ja pienennetty niitä
 
-#### 🚨 Kappale 7: Vianetsintä & debuggaus
-- [ ] **Diagnostiikka**: Debuggannut onnistuneesti tahallaan rikottuja julkaisuja
-- [ ] **Lokien analyysi**: Käyttänyt Azure Monitoria ja Application Insightsia tehokkaasti
-- [ ] **Suorituskyvyn optimointi**: Optimoitu hitaasti toimivia sovelluksia
-- [ ] **Palautusprosessit**: Toteuttanut varmuuskopioinnin ja katastrofipalautuksen
-- [ ] **Monitorointiasetus**: Luonut ennakoivan monitoroinnin ja hälytykset
+#### 🚨 Luku 7: Vianmääritys ja virheenkorjaus
+- [ ] **Diagnosointitaidot**: Virheellisesti rikotut käyttöönotot saatu onnistuneesti toimimaan
+- [ ] **Lokien analysointi**: Azure Monitoria ja Application Insightsia käytetty tehokkaasti
+- [ ] **Suorituskyvyn viritys**: Hitaasti toimivien sovellusten suorituskykyä optimoitu
+- [ ] **Palautusmenettelyt**: Varmuuskopiointi ja palautuminen katastrofitilanteista toteutettu
+- [ ] **Valvonnan määrittäminen**: Ennakoiva valvonta ja hälytykset määritetty
 
-#### 🏢 Kappale 8: Tuotanto & yritysratkaisut
-- [ ] **Yritysturvallisuus**: Toteuttanut kattavat turvallisuusmallit
-- [ ] **Hallintakehys**: Konfiguroinut Azure Policy ja resurssien hallinnan
-- [ ] **Edistynyt monitorointi**: Luonut kojelaudat ja automatisoidut hälytykset
-- [ ] **CI/CD-integraatio**: Rakentanut automatisoidut julkaisuputket
-- [ ] **Säädösten noudattaminen**: Täyttää yrityksen vaatimukset
+#### 🏢 Luku 8: Tuotanto- ja yritystason toimintamallit
+- [ ] **Yritystason tietoturva**: Kattavat tietoturvakäytännöt toteutettu
+- [ ] **Hallintamalli**: Azure Policy ja resurssienhallinta otettu käyttöön
+- [ ] **Edistynyt valvonta**: Koontinäytöt ja automaattiset hälytykset luotu
+- [ ] **CI/CD-integraatio**: Automaattiset käyttöönottoputket rakennettu
+- [ ] **Vaatimustenmukaisuuden toteutus**: Yritystason vaatimustenmukaisuusvaatimukset täytetty
 
-### Oppimisen aikajana ja virstanpylväät
+### Oppimisen aikajana ja välitavoitteet
 
-#### Viikot 1-2: Perustusten rakentaminen
-- **Virstanpylväs**: Julkaissut ensimmäisen AI-sovelluksen AZD:llä
-- **Validointi**: Toimiva sovellus saatavilla julkisella URL-osoitteella
-- **Taidot**: Perustiedot AZD-työnkuluista ja AI-palveluiden integroinnista
+#### Viikot 1–2: Perustan rakentaminen
+- **Välitavoite**: Ensimmäisen tekoälysovelluksen käyttöönotto AZD:n avulla
+- **Validointi**: Toimiva sovellus käytettävissä julkisen URL-osoitteen kautta
+- **Taidot**: AZD:n perustyönkulut ja tekoälypalveluihin integrointi
 
-#### Viikot 3-4: Konfigurointiosaaminen
-- **Virstanpylväs**: Moniympäristöinen julkaisu turvallisella autentikoinnilla
-- **Validointi**: Sama sovellus julkaistu dev/testi/tuotanto-ympäristöihin
-- **Taidot**: Ympäristöhallinta ja turvallisuusasetusten toteutus
+#### Viikot 3–4: Määritysten hallinta
+- **Välitavoite**: Käyttöönotto useissa ympäristöissä suojattua tunnistautumista käyttäen
+- **Validointi**: Sama sovellus otettu käyttöön dev-ympäristössä/staging-ympäristössä/prod-ympäristössä
+- **Taidot**: Ympäristöjen hallinta ja tietoturvan toteutus
 
-#### Viikot 5-6: Infrastruktuuriasiantuntijuus
-- **Virstanpylväs**: Räätälöity mallipohja monipalvelusovellukselle
-- **Validointi**: Uudelleenkäytettävä mallipohja julkaistu toisen tiimin jäsenen toimesta
-- **Taidot**: Bicep-osaaminen ja infrastruktuurin automaatio
+#### Viikot 5–6: Infrastruktuurin asiantuntemus
+- **Välitavoite**: Mukautettu malli monimutkaiselle, useita palveluita sisältävälle sovellukselle
+- **Validointi**: Toinen tiimin jäsen ottanut uudelleenkäytettävän mallin käyttöön
+- **Taidot**: Bicepin hallinta ja infrastruktuurin automatisointi
 
-#### Viikot 7-8: Edistynyt AI-toteutus
-- **Virstanpylväs**: Tuotantovalmiit moniedustaiset AI-ratkaisut
-- **Validointi**: Järjestelmä käsittelee reaalimaailman kuormaa monitoroinnin alaisena
-- **Taidot**: Moniedustajien orkestrointi ja suorituskyvyn optimointi
+#### Viikot 7–8: Edistynyt tekoälyn toteutus
+- **Välitavoite**: Tuotantovalmis usean agentin tekoälyratkaisu
+- **Validointi**: Järjestelmä käsittelee todellista kuormitusta valvonnan ollessa käytössä
+- **Taidot**: Usean agentin orkestrointi ja suorituskyvyn optimointi
 
-#### Viikot 9-10: Tuotantovalmius
-- **Virstanpylväs**: Yritystason julkaisu täysillä säädösten mukaisuuksilla
-- **Validointi**: Läpäisee turvallisuustarkastuksen ja kustannusoptimoinnin auditoinnin
-- **Taidot**: Hallinto, monitorointi ja CI/CD-integraatio
+#### Viikot 9–10: Tuotantovalmius
+- **Välitavoite**: Yritystason käyttöönotto, joka täyttää kaikki vaatimukset
+- **Validointi**: Läpäisee tietoturvatarkastuksen ja kustannusoptimoinnin auditoinnin
+- **Taidot**: Hallinta, valvonta ja CI/CD-integraatio
 
 ### Arviointi ja sertifiointi
 
-#### Tiedon vahvistusmenetelmät
-1. **Käytännön käyttöönotot**: Toimivat sovellukset jokaiseen lukuun
-2. **Koodikatselmukset**: Mallipohjan ja konfiguraation laadunarviointi
-3. **Ongelmanratkaisu**: Vianmääritystilanteet ja ratkaisut
-4. **Vertaisopetus**: Selitä käsitteitä muille oppijoille
-5. **Yhteisön panos**: Jaa mallipohjia tai parannuksia
+#### Osaamisen arviointimenetelmät
+1. **Käytännön käyttöönotot**: Toimivat sovellukset jokaista lukua varten
+2. **Koodikatselmoinnit**: Mallien ja määritysten laadun arviointi
+3. **Ongelmanratkaisu**: Vianmääritystilanteet ja niiden ratkaisut
+4. **Vertaisopetus**: Käsitteiden selittäminen muille oppijoille
+5. **Yhteisön toimintaan osallistuminen**: Mallien tai parannusten jakaminen
 
-#### Ammatillisen kehityksen tulokset
-- **Portfoliohankkeet**: Oppimisen käyttöönotot ja arkkitehtuuriharjoitukset; tuotantovalmius vaatii erillisen toteutuksen ja arvion
-- **Tekniset taidot**: Alan standardin mukaiset AZD- ja tekoälyn käyttöönoton asiantuntijuudet
-- **Ongelmanratkaisukyky**: Itsenäinen vianetsintä ja optimointi
+#### Ammatillisen kehittymisen tulokset
+- **Portfolioprojektit**: Oppimiseen liittyvät käyttöönotot ja arkkitehtuuriharjoitukset; tuotantovalmius edellyttää erillistä toteutusta ja arviointia
+- **Tekniset taidot**: Alan standardien mukainen AZD- ja tekoälykäyttöönottojen asiantuntemus
+- **Ongelmanratkaisutaidot**: Itsenäinen vianmääritys ja optimointi
 - **Yhteisön tunnustus**: Aktiivinen osallistuminen Azure-kehittäjäyhteisöön
-- **Uraedistys**: Taidot soveltuvat suoraan pilvi- ja tekoälytehtäviin
+- **Uralla eteneminen**: Taidot soveltuvat suoraan pilvi- ja tekoälyalan tehtäviin
 
-#### Menestysmittarit
-- **Käyttöönoton onnistumisprosentti**: >95 % onnistuneista käyttöönotosta
-- **Vianetsintäaika**: <30 minuuttia yleisimmissä ongelmissa
-- **Suorituskyvyn optimointi**: Näytettävissä olevat parannukset kustannuksissa ja suorituskyvyssä
-- **Turvallisuusarvio**: Kirjaa ohjaimet ja jäljellä olevat puutteet organisaatiosi vaatimuksiin; kurssin suoritus ei takaa vaatimustenmukaisuutta
-- **Tiedonsiirto**: Kyky mentorointiin muille kehittäjille
+#### Menestymisen mittarit
+- **Käyttöönottojen onnistumisprosentti**: >95 % käyttöönotosta onnistuu
+- **Vianmääritykseen kuluva aika**: <30 minuuttia yleisissä ongelmatilanteissa
+- **Suorituskyvyn optimointi**: Osoitettavissa olevat parannukset kustannuksissa ja suorituskyvyssä
+- **Tietoturvatarkastus**: Dokumentoi hallintakeinot ja jäljellä olevat puutteet organisaatiosi vaatimuksiin nähden; kurssin suorittaminen ei sertifioi vaatimustenmukaisuutta
+- **Tiedon jakaminen**: Kyky ohjata muita kehittäjiä
 
-### Jatkuva oppiminen ja yhteisön osallistuminen
+### Jatkuva oppiminen ja yhteisöön osallistuminen
 
 #### Pysy ajan tasalla
-- **Azure-päivitykset**: Seuraa Azure Developer CLI:n julkaisumuistiinpanoja
-- **Yhteisötapahtumat**: Osallistu Azure- ja tekoälykehittäjien tapahtumiin
-- **Dokumentaatio**: Osallistu yhteisön dokumentaatioon ja esimerkkeihin
-- **Palauteprosessi**: Anna palautetta kurssisisällöstä ja Azure-palveluista
+- **Azure-päivitykset**: Seuraa Azure Developer CLI:n julkaisutietoja
+- **Yhteisötapahtumat**: Osallistu Azuren ja tekoälyn kehittäjätapahtumiin
+- **Dokumentaatio**: Osallistu yhteisön dokumentaation ja esimerkkien laatimiseen
+- **Palautesilmukka**: Anna palautetta kurssin sisällöstä ja Azure-palveluista
 
-#### Ura kehitys
-- **Ammatillinen verkosto**: Yhdisty Azure- ja tekoälyasiantuntijoihin
-- **Puhujamahdollisuudet**: Esittele oppimiasi asioita konferensseissa tai tapaamisissa
-- **Avoimen lähdekoodin panos**: Panosta AZD-mallipohjiin ja työkaluihin
+#### Uran kehittäminen
+- **Ammatillinen verkosto**: Luo yhteyksiä Azure- ja tekoälyasiantuntijoihin
+- **Esiintymismahdollisuudet**: Esittele oppimaasi konferensseissa tai tapaamisissa
+- **Avoimen lähdekoodin kehittäminen**: Osallistu AZD-mallien ja -työkalujen kehittämiseen
 - **Mentorointi**: Ohjaa muita kehittäjiä heidän AZD-oppimispolullaan
 
 ---
 
-**Lukujen navigointi:**
-- **📚 Kurssin koti**: [AZD Aloittelijoille](../README.md)
-- **📖 Aloita oppiminen**: [Luku 1: Perusta & Pikakäynnistys](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Edistymisen seuranta**: Seuraa etenemistäsi kattavan 8-luvun oppimisjärjestelmän kautta
+**Lukujen selaus:**
+- **📚 Kurssin etusivu**: [AZD aloittelijoille](../README.md)
+- **📖 Aloita opiskelu**: [Luku 1: Perusteet ja pika-aloitus](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Edistymisen seuranta**: Seuraa etenemistäsi kattavassa kahdeksan luvun oppimiskokonaisuudessa
 - **🤝 Yhteisö**: [Azure Discord](https://discord.gg/microsoft-azure) tukea ja keskustelua varten
 
-**Opiskelun edistymisen seuranta**: Käytä tätä jäsenneltyä opasta hallitaksesi Azure Developer CLI:tä vaiheittaisen, käytännönläheisen oppimisen kautta mitattavilla tuloksilla ja ammatillisen kehityksen hyödyillä.
+**Opintojen edistymisen seuranta**: Käytä tätä jäsenneltyä opasta Azure Developer CLI:n hallintaan vaiheittaisen ja käytännönläheisen oppimisen kautta, jonka tulokset ja ammatillisen kehittymisen hyödyt ovat mitattavissa.
 
 ---
 

@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 ထုတ်ကုန် ကတ်တလာတွင် မှတ်ဉာဏ်ထဲတွင် သတ်မှတ်ထားသော ထုတ်ကုန်ငါးခု ပါဝင်သည်။ **POST, 
@@ -29,10 +29,10 @@ C# သို့မဟုတ် Go ကုတ်များ မပါဝင်ပ
 
 ## လိုအပ်ချက်များ
 
-ပထမဦးဆုံး [single Flask API](../../../../../examples/container-app/simple-flask-api) ကို ပြီးမြောက်ပါ။
-လတ်တလောတည်ငြိမ်သော azd (သုံးသပ်ချိန်တွင် ထုတ်ပြန်ထားသော version: 1.37.2), Azure CLI,
-နှင့် Docker ကို daemon chạy နေစေ၍ 설치ပါ။ သင်သည် Azure subscription, resource
-ဖန်တီးခွင့်များနှင့် Container Apps တိုင်းဒေသအလိုက် အရေအတွက်ကန့်သတ်ချက်လိုအပ်သည်။
+အရင်ဆုံး ပြီးစီးအောင်လုပ်ပါ [Flask API တစ်ခုတည်း](../../../../../examples/container-app/simple-flask-api) ကို။
+လက်ရှိတည်ငြိမ်သော azd ကို ထည့်သွင်းပါ (2026-12-10 တွင် အတည်ပြုထားသော ထုတ်ဝေမှု: 1.40.1)၊ Azure CLI၊
+နှင့် daemon လည်ပတ်နေသော Docker။ Azure subscription တစ်ခု၊ resource
+ဖန်တီးခွင့်နှင့် role သတ်မှတ်ခွင့်များ၊ ထို့အပြင် Container Apps ဒေသဆိုင်ရာ quota လိုအပ်သည်။
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ curl -i "${GATEWAY_URL}/api/products/999"
 ဝန်ဆောင်မှုအလိုက် Bicep module များနှင့် parameter ဖိုင်များသည် ဘေးကင်း image နှင့် app port/probes များဖြင့်
 `azd deploy` အတွင်း ပြောင်းလဲ ထားသည်။ အဓိက parameter များမှာ ထုတ်ပြန်ထားသော image အမည်များကို နောက်ဆုံးအတွက်
 
+ပေါင်းစည်းမှုအတွက် အဓိကထည့်သွင်းချက်များမှာ ယခင်အတိုင်း `environmentName`, `location`,
+`apiGatewayImage`၊ နှင့် `productServiceImage`။ ပုံတန်ဖိုးများ၏ ချိတ်ဆက်ရမည့်နေရာများမှာ
+`SERVICE_API_GATEWAY_IMAGE_NAME` နှင့် `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+ဝန်ဆောင်မှု ပါရာမီတာများသည် `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`၊ နှင့် `PRODUCT_SERVICE_HOST` အထွက်များဖြစ်သည်။ မှတ်ပုံတင်စာရင်း endpoint
+မှာ `AZURE_CONTAINER_REGISTRY_ENDPOINT`ဖြစ်သည်။ အများပြည်သူသုံး အတည်ပြုစစ်ဆေးရေး endpoint သည်
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` သည် အတွင်းပိုင်း HTTPS URL ဖြစ်သည်။
+အသုံးပြုသူက ပေးအပ်ရမည့် အထောက်အထားများ သို့မဟုတ် provision လုပ်ရန် ပါရာမီတာအသစ်များ မရှိပါ။
+
 ## ဝန်ဆောင်မှုများနှင့် ကွန်ယက်ဆက်သွယ်မှု
 
 | ဝန်ဆောင်မှု | ထွက်ရှိသည့် endpoint များ | မူရင်း အရင်းအမြစ်များ |
@@ -85,9 +95,11 @@ Product ingress တွင် `external: false` နှင့် `allowInsecure: f
 **အစစ်ဖြစ်သော Container App အမည်နှင့်ကိုက်ညီရမည်**၊ မရှိမှ logical service key `product-service` မဟုတ်ပါ။
 သင့် laptop မှ အတွင်းပိုင်း URL ကို တိုက်ရိုက်ခေါ်ရန် မကြိုးစားပါနှင့်။
 
-Gateway တွင် product ခေါ်ဆိုမှုများတွင် ၅ စက္ကန့် timeout ရှိသည်။ ပစ္စည်း ID မရှိခြင်းသည် 404 ပြန်လည်ပေးသည်။
-သယ်ယူပို့ဆောင်မှု မအောင်မြင်ခြင်း/နောက်ခံ server မအောင်မြင်ခြင်းသည် 503 ပြန်လည်ပေးသည်။ Gateway
-`/health` သည် gateway ကိုသာ စစ်ဆေးပြီး နောက်ခံရရှိနိုင်မှုကို မစစ်ဆေးပါ။
+ဂိတ်ဝေးတွင် product ခေါ်ဆိုမှုများအတွက် ၅ စက္ကန့် timeout ရှိသည်။ မရှိသော product ID များ
+404 အဖြစ် ပြန်လည်ပို့ဆောင်သည်။ သယ်ယူပို့ဆောင်ရေး ချို့ယွင်းမှုများ/အခြား backend ချို့ယွင်းမှုများသည် 503 ကို ပြန်ပေးသည်။ ဂိတ်ဝေး
+`/health` သည် ဂိတ်ဝေးကိုသာ စစ်ဆေးပြီး backend ရရှိနိုင်မှုကို မစစ်ဆေးပါ။
+တုံ့ပြန်ချက်များတွင် backend လိပ်စာများ သို့မဟုတ် exception အသေးစိတ်များကို မဖော်ပြပါ။ ပုံစံမမှန်သော JSON
+သည် 400 ကို ပြန်ပေးပြီး၊ အရွယ်အစားကန့်သတ်ချက်ကျော်သော JSON body သည် 413 ကို ပြန်ပေးကာ၊ မသိသော route များသည် JSON 404 ကို ပြန်ပေးသည်။
 
 ## ဖိုင်များနှင့် ဖွဲ့စည်းမှု
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Node image သည် Node 22 ကို အသုံးပြုသည်; Python image သည် Python 3.11 ကို အသုံးပြုသည်။ နှစ်ခုစလုံးသည် တပ်ဆင်ထားသည်
-`0.0.0.0`။ Ingress/probes များသည် port 8080 (gateway) နှင့် 8000 (product) ကို လိုက်လံအသုံးပြုပါသည်။
+Node image တွင် Node 26 LTS ကို အသုံးပြုပြီး၊ Python image တွင် Python 3.15 ကို အသုံးပြုထားကာ Microsoft OpenTelemetry ၏ သတ်မှတ်ချက်နှင့် ကိုက်ညီသည်
+Microsoft OpenTelemetry 1.6.0 ၏ `Python >=3.10` လိုအပ်ချက်။ နှစ်ခုလုံးသည် root မဟုတ်သော အသုံးပြုသူများအဖြစ် လုပ်ဆောင်ပြီး
+`0.0.0.0`. Ingress/စစ်ဆေးမှုများတွင် port 8080 ကို အသုံးပြုသည် (ဂိတ်ဝေး) နှင့် 8000 (ထုတ်ကုန်)အသီးသီး။
+သီးသန့် image များကို ဆွဲယူရာတွင် registry အလိုက် ကန့်သတ်ထားသော သီးခြား managed identity များကို အသုံးပြုပြီး `AcrPull`,
+registry စီမံခန့်ခွဲသူ စကားဝှက်များကို အသုံးမပြုပါ။ Registry စီမံခန့်ခွဲသူ အကောင့်ကို ပိတ်ထားသည်။
+
+source regression tests များအတွက်၊ စက်တွင်းတွင် Python 3.15 နှင့် Node.js 26.12.1 သို့မဟုတ် 26.x ၏ ပိုမိုသစ်လွင်သော ဗားရှင်းကို အသုံးပြုပါ:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+မျှော်မှန်းချက် - ထုတ်ကုန်စမ်းသပ်မှု ၆ ခုနှင့် Node စမ်းသပ်မှုရလဒ် ၈ ခု အောင်မြင်သည်။ Gateway စမ်းသပ်မှုများ
+သည် အချိန်ကုန်ဆုံးခြင်း၊ ချိတ်ဆက်မှုပြတ်တောက်ခြင်း၊ backend 500
+၊ 404၊ ID မမှန်ခြင်း၊ JSON ပုံစံမမှန်ခြင်းနှင့် အရွယ်အစားကြီးလွန်းသော input တို့အပါအဝင် local test backend ကို စမ်းသပ်သည်။ Azure
+အထောက်အထားများ မလိုအပ်ပါ။ ဖွင့်ထားသော telemetry ဆိုင်ရာ regression စမ်းသပ်မှုများတွင်လည်း အသစ်စတင်ထားသော process များအတွင်း အစစ်အမှန် SDK များကို စမ်းသပ်ပြီး
+span များကို Azure သို့ ပို့မည့်အစား local တွင် ဖမ်းယူသည်။
+ကြည့်ရှုရန် [ဗားရှင်းနှင့် HTTP စမ်းသပ်မှုလမ်းညွှန်](../README.md#versions-and-local-regression-checks)
+တိကျသော stable release များ၊ တရားဝင်ရင်းမြစ်များနှင့် ရွေးချယ်နိုင်သော package-mirror build arguments များအတွက်။
 
 ## Docker ဖြင့် ဒေသဆိုင်ရာ ဖွံ့ဖြိုးတိုးတက်မှု
 
@@ -129,9 +164,10 @@ Node image သည် Node 22 ကို အသုံးပြုသည်; Python
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` သည် ပေါ်တယ်ပြတင်းပေါ်ကို ဖွင့်ပေးသည်။ ၎င်းသည် terminal မှတ်တမ်းများကို မစီးဆင်းပေးပါ။
-Node SDK သည် မေကိုင်တံခါး ငြိမ်ငွေ့/လိုအပ်ချက်များကို စုဆောင်းပေးသည်။ Python ၏ `AzureLogHandler`
-သည် **မှတ်တမ်းလွှာများကို တင်ပေးသည်၊ မဟုတ်ပေ - အလိုအလျောက် Flask မေကိုင်တံခါး၊ SQL လိုအပ်ချက်များ သို့မဟုတ် ပြည့်စုံသော
-ဖြန့်ဝေသည့် မှတ်တမ်းများကို မတင်ပေးပါ။ OpenCensus သည် အရင် SDK တစ်ခုဖြစ်သည်။ ဤဥပမာကို ဆက်လက်တိုးချဲ့ရန်အတွက် Azure Monitor OpenTelemetry ကို ဦးစားပေးသုံးစွဲပါ။
+`azd monitor --logs` portal မြင်ကွင်းကို ဖွင့်ပေးသည်၊ terminal မှတ်တမ်းများကို stream လုပ်ပေးခြင်း မဟုတ်ပါ။
+Node SDK ကို စတင်ရမည် **Express နှင့် Axios ကို load မလုပ်မီ**. Application
+Insights 3.17.1 သည် စမ်းသပ်အတည်ပြုထားသော Node.js 26.15.0 runtime ကို ပံ့ပိုးသည် (၎င်း၏ Node 26 engine
+အပိုင်းအခြားမှာ `^26.12.1`). npm overrides များက ၎င်း၏ exporter ကို ရည်ရွယ်ချက်ရှိရှိ
+`1.0.0-beta.47`, Azure Monitor 1.21.0 ၏ dependency နှင့် ကိုက်ညီစေရန်၊ OpenTelemetry API ကိုလည်း
+တွင် `1.9.1`, SDK 2.x peer အပိုင်းအခြားအတွင်း ဖြစ်သည်။ Exporter `beta.48` သည် SDK 3.x
+dependencies များကို မိတ်ဆက်ပေးသည်။ ဤ dependency graph တွင် API မျိုးဆက်နှစ်ခုလုံးကို ခွင့်ပြုခြင်းကြောင့် registration
+အမှားများနှင့် အလုပ်မလုပ်သော tracer provider ဖြစ်ပေါ်ခဲ့သည်။ ဤ compatibility ကန့်သတ်ချက်များကို အောက်ပါအချိန်အထိ ထိန်းသိမ်းထားပါ—
+SDK အပ်ဒိတ်တစ်ခုက ဖွင့်ထားသော telemetry regression စမ်းသပ်မှုကို အောင်မြင်သည်အထိ။
+HTTP instrumentation override သည် `@opentelemetry/instrumentation-http` သို့
+`0.222.0` ကို ဖြေရှင်းရန် [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+ဤ release သည် signed URL ကဲ့သို့သော သိရှိထားသည့် အထိခိုက်မခံ query parameter များကို
+ဝင်လာသော request span များမှ ဖယ်ရှားပေးသည်။ telemetry regression စမ်းသပ်မှုသည် ဤ
+ဖယ်ရှားမှုကို အထိခိုက်မခံသော query parameter များကို မပြောင်းလဲဘဲ ထိန်းသိမ်းထားစဉ် စစ်ဆေးသည်။
 
+Node SDK သည် gateway request များကို စုဆောင်းသည်/dependency များ။ Python သည် ပံ့ပိုးထားသော
+`microsoft-opentelemetry` distro ကို အသုံးပြုပြီး၊ သက်တမ်းကုန်သွားသော OpenCensus ကို မသုံးပါ။ Flask ကို မဖန်တီးမီ၊
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+အလိုအလျောက် Flask request instrumentation နှင့် ပံ့ပိုးထားသော dependency
+instrumentation၊ application logs များကို စီစဉ်သတ်မှတ်သည်။ Import `Flask` **ပြီးနောက်** ထိုခေါ်ဆိုမှုကို: ထို
+instrumentor သည် အစားထိုးသည် `flask.Flask`, ထို့ကြောင့် ယခင်က `from flask import Flask`
+ထားရှိခဲ့သော class သည် logging နှင့် HTTP dependencies များ အလုပ်လုပ်နေသော်လည်း instrumentation မလုပ်ထားသည့်အတိုင်း ဆက်ရှိနေသည်။
+distro သည် ဖတ်ယူသည်
+`APPLICATIONINSIGHTS_CONNECTION_STRING` environment မှ ရယူထားပြီး၊ Bicep က
+Container Apps secret အဖြစ် ထည့်သွင်းပေးထားသည်။ telemetry exporter ကို မစတင်သည့်အချိန်တွင် ထိုတန်ဖိုး
+မရှိသည့်အတွက် local tests များကို offline အနေဖြင့် လုပ်ဆောင်နိုင်သည်။ Node နှင့် Python instrumentation တို့သည်
+ပုံမှန် trace context ကို ဆက်လက်ပို့ဆောင်သင့်သည်။ Azure ingestion နှင့် service များအကြား correlation
+တို့ကို deployment ပြုလုပ်ရာတွင် စစ်ဆေးအတည်ပြုရန် လိုအပ်နေသေးသည်။
+
+ဝင်လာသော HTTP SERVER span များက ဖြည့်သွင်းသင့်သော `requests`; ထွက်သွားသော HTTP CLIENT
+span များက ဖြည့်သွင်းသည် `dependencies`. Python `logger.info` message များက ဖြည့်သွင်းသည် `traces`,
+မဟုတ်ဘဲ `requests`, ၎င်းတို့၏စာသားတွင် “Request” ဟု ဖော်ပြထားသည့်အခါတွင်ပင်။ Gateway `console.log`
+message များသည် stdout log များအဖြစ်သာ ကျန်ရှိသည်။ console telemetry ကို ဖွင့်မထားပါ။ Sampling နှင့်
+ingestion ကြန့်ကြာမှုတို့ကြောင့် ဤဇယားများတွင် row အရေအတွက် တူညီမည်ဟု မဆိုနိုင်ပါ။
+မသတ်မှတ်ထားသော runtime `OTEL_SERVICE_NAME` သည်
+`unknown_service:python3.15`ကဲ့သို့သော fallback role တစ်ခုကို ဖြစ်ပေါ်စေသည်။ ၎င်းတစ်ခုတည်းကြောင့် request tracing ပျက်နေသည်ဟု မဆိုလိုပါ။
+ထို runtime variable ကို လက်ရှိတွင် Bicep က inject လုပ်ပေးထားခြင်းမရှိသကဲ့သို့ azd env မှလည်း map လုပ်ထားခြင်းမရှိပါ။
 
 Application Insights Logs တွင်၊ requests များ ပြုလုပ်ပြီး စစ်ဆေးပါ။
 
@@ -234,20 +302,24 @@ curl --fail-with-body http://localhost:8080/api/products
 [Azure စျေးနူန်းတွက်ချက်သူ](https://azure.microsoft.com/pricing/calculator/) တွင် ခန့်မှန်းပါ။
 သင်ယူမှုအရင်းအမြစ်များကို အမြန် ဖျက်ပစ်ပါ။
 
-ထုတ်လုပ်မှုပြုလုပ်မှုများတွင် မှန်ကန်မှု/ခွင့်ပြုချက်, အတည်ပြုသတ်မှတ်ထားသော စီမံခန့်ခွဲထားသော မှတ်ပုံတင်ခွင့်များ,
-တည်ငြိမ်သော ဒေတာ, ထည့်သွင်းမှု/ပြန်ကြားရေး စစ်ဆေးခြင်း, ထောက်ခံမှု ရှိသော ကြည့်ရှုနိုင်မှုကိရိယာများ,
-အခွန်/ပျက်ကွက် စမ်းသပ်ခြင်း, CI/CD, သတိပေးချက်များ, ပြန်လည် ကုသဖြေရှင်းနည်းများ များပါဝင်သည်။ အော်ဒါဝန်ဆောင်မှု,
-လိုင်း၊ ဒေတာအခြေခံကို ထည့်ရန် သော အလုပ် များသည် သဘောတူညီမှုလုပ်ငန်းမဟုတ်၊ ဒီနေရာမှာ အသုံးပြုနိုင်သော အင်္ဂါရပ် မဟုတ်ပါ။
-
+ထုတ်လုပ်ရေးလုပ်ငန်းတွင် အထောက်အထားစစ်ဆေးခြင်း ပါဝင်ပြီး/ခွင့်ပြုချက်စစ်ဆေးခြင်း၊ scope သတ်မှတ်ထားသော managed identities များ၊
+တည်မြဲသောဒေတာ၊ ထည့်သွင်းမှု/တုံ့ပြန်မှု အတည်ပြုစစ်ဆေးခြင်း၊ စောင့်ကြည့်နိုင်မှု အတည်ပြုခြင်း၊
+ဝန်ပမာဏ/နှင့် ပျက်ကွက်မှု စမ်းသပ်ခြင်း၊ CI/CD၊ သတိပေးချက်များနှင့် ပြန်လည်ရယူရေး လုပ်ထုံးလုပ်နည်းများ။ အော်ဒါ
+ဝန်ဆောင်မှု၊ queue သို့မဟုတ် database တစ်ခုကို ထည့်သွင်းခြင်းသည် သီးခြားအကောင်အထည်ဖော်ရေးလုပ်ငန်းတစ်ခုဖြစ်ပြီး ပြီးဆုံးပြီးသား
+လေ့ကျင့်ခန်းမဟုတ်ဘဲ ဤနေရာတွင် ရရှိပြီးသား အင်္ဂါရပ်လည်း မဟုတ်ပါ။
 
 ## ဆုံးဖြတ်ရန်အခက်အခဲများနှင့် ရှင်းလင်းရေး
 
-- **ပုံရိပ်ကို ပထမအကြိမ် တပ်ဆင်စဉ် တွက်မတွေ့ခြင်း:** bootstrap သည် ပြည်သူများ အသုံးပြုနိုင်သော ပုံရိပ်ကို အသုံးပြုသင့်သည်;
-  အဓိကပုံရိပ် parameter မူလတန်ဖိုးများနှင့် တပ်ဆင်မှု module များကို စစ်ဆေးပါ။
-- **503 ပစ္စည်းများ:** ပစ္စည်းမှတ်တမ်းများ၊ ပုံရိပ်ပြုပြင်မှုနှင့် ထိုးထွင်းသွင်းထားသော မူရင်း HTTPS URL ကို စစ်ဆေးပါ။
-- **404 မမှန်မကန်သော လမ်းကြောင်း:** ပစ္စည်း API သည် ဖတ်သက်သာသာဖြစ်သည်; လမ်းကြောင်းကို စစ်ဆေးပါ၊ မရှိသော CRUD handler မဟုတ်ရန်
-- **တယ်လီမီထရီ မရှိခြင်း:** runtime ချိတ်ဆက်မှုစာကြောင်းများကို ဖော်ထုတ်ခြင်းမပြုဘဲ စောင့်ကြည့်ပြီး နှောင့်နှေးမှု ခွင့်ပြုပါ။
-  Python request စာရင်းဇယားများကို၎င်း၏ မှတ်တမ်းဝန်ဆောင်မှုပို့ခံ မပြုပါ။
+- **ပထမဆုံး provision လုပ်စဉ် Image မတွေ့ပါ:** bootstrap သည် အများသုံး image ကို အသုံးပြုသင့်သည်။
+  အဓိက image parameter ၏ မူလတန်ဖိုးများနှင့် deployment module mapping များကို စစ်ဆေးပါ။
+- **503 ထုတ်ကုန်များ:** ထုတ်ကုန်မှတ်တမ်းများ၊ image revision နှင့် ထည့်သွင်းထားသော internal HTTPS URL ကို စစ်ဆေးပါ။
+- **404 မမျှော်လင့်ထားသော လမ်းကြောင်း:** ထုတ်ကုန် API သည် ဖတ်ရန်သာဖြစ်သည်။ မရှိသော CRUD handler ကိုမဟုတ်ဘဲ route ကို စစ်ဆေးပါ။
+- **Telemetry မရှိပါ:** runtime connection string များကို မဖော်ပြဘဲ စစ်ဆေးပြီး
+  ingestion နှောင့်နှေးမှုကို ခွင့်ပြုပါ။ connection-string environment variable သည်
+  စတင်မှုမတိုင်မီ ရှိနေကြောင်း အတည်ပြုပါ။ local run များတွင် telemetry ကို ရည်ရွယ်ချက်ရှိရှိ ပိတ်ထားသည်။
+  SDK စတင်မှုကို framework import များမတိုင်မီထားပြီး commit လုပ်ထားသော lockfile ကို
+  ဖြင့် `npm ci`ထည့်သွင်းပါ။ OpenTelemetry API မျိုးဆက်များ ရောနှောနေပါက
+  Node provider ကို တိတ်တဆိတ် ပိတ်သွားစေနိုင်သည်။ trace မှတ်တမ်းများရှိရုံဖြင့် Flask request instrumentation ကို သက်သေမပြနိုင်ပါ။
 
 ဤ နမူနာ ဖိုင်လမ်းကြောင်းမှ။
 

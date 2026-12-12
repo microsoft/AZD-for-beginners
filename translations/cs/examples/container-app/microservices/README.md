@@ -1,38 +1,38 @@
 # Mikroslužby se dvěma službami — Azure Container Apps
 
-**Úroveň:** Středně pokročilý · **Čas:** 45–60 minut včetně nastavení
+**Úroveň:** Středně pokročilá · **Doba:** 45–60 minut včetně nastavení
 
-Tento výukový vzorek implementuje **Node.js API Gateway** a **read-only Python Product Service**. Zahrnuty jsou zdrojové kódy, Dockerfiles, Bicep a konfigurace azd.
-
-Nejedná se o systém připravený pro produkční nasazení.
+Tato výuková ukázka implementuje **Bránu API v Node.js** a **službu
+Produkt v Pythonu, pouze pro čtení**. Ukázka obsahuje zdrojový kód, soubory Dockerfile, konfiguraci Bicep a azd.
+Nejde o systém zabezpečený pro produkční prostředí.
 
 ## Co se naučíte
 
-- Nezávislé nasazení dvou služeb.
-- Použití interního backendového FQDN přes HTTPS.
-- Ověření odpovědí úspěchu, nenalezení a nedostupnosti služby.
-- Porozumění telemetrii a nezávislému škálování.
+- Nasazovat dvě služby nezávisle.
+- Používat interní FQDN backendu přes HTTPS.
+- Ověřit úspěšné odpovědi, odpovědi pro nenalezené položky a odpovědi při nedostupnosti služby.
+- Porozumět telemetrii a hranicím nezávislého škálování.
 
 ```mermaid
 flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
-Katalog produktů obsahuje pět pevných produktů v paměti. Nejsou zde žádné **POST,
-PUT ani DELETE handlery**, databáze, Service Bus, služby objednávek/uživatelů/oznámení,
-kód v C# nebo Go. To jsou nápady pro budoucí vývoj, ne zahrnuté funkce.
-Brána neautentizuje uživatele; interní přístup není náhradou
-za autorizaci aplikace.
+Katalog produktů obsahuje pět pevných produktů uložených v paměti. Nejsou zde **žádné obslužné rutiny POST,
+PUT ani DELETE**, databáze, Service Bus, objednávkové/uživatelské/ani oznamovací služby,
+kód v jazyce C#ani Go. Jde o náměty na budoucí vývoj, nikoli o zahrnuté funkce.
+Brána neověřuje uživatele; interní příchozí provoz není náhradou
+za autorizaci na úrovni aplikace.
 
 ## Požadavky
 
-Nejprve dokončete [jednoduché Flask API](../../../../../examples/container-app/simple-flask-api).
-Nainstalujte aktuální stabilní azd (v době revize vydaná verze: 1.37.2), Azure CLI,
-a Docker s běžícím démonem. Potřebujete předplatné Azure, oprávnění pro tvorbu zdrojů
-a regionální kvótu Container Apps.
+Nejprve dokončete [jednoduché Flask API](../../../../../examples/container-app/simple-flask-api) .
+Nainstalujte aktuální stabilní verzi azd (ověřená verze k 10. 12. 2026: 1.40.1), Azure CLI
+a Docker se spuštěným démonem. Potřebujete předplatné Azure, oprávnění k vytváření
+prostředků a přiřazování rolí a kvótu pro Container Apps v dané oblasti.
 
 ```bash
 azd version
@@ -42,11 +42,11 @@ azd auth login
 az login
 ```
 
-Použijte stejné předplatné v obou CLI nástrojích. Níže uvedené příkazy používají Bash.
+V obou nástrojích CLI použijte stejné předplatné. Níže uvedené příkazy používají Bash.
 
 ## Nasazení a ověření
 
-Z kořenového adresáře repozitáře:
+Z kořenové složky úložiště spusťte:
 
 ```bash
 cd examples/container-app/microservices
@@ -63,31 +63,43 @@ curl --fail-with-body "${GATEWAY_URL}/api/products/1"
 curl -i "${GATEWAY_URL}/api/products/999"
 ```
 
-**Úspěch:** health 200; list 200 s **pěti** produkty; produkt 1 je notebook
-za cenu 999,99 s dostupností 50; neznámý produkt vrací 404.
-Popisy jsou zahrnuty v odpovědích; časová razítka se liší.
+**Úspěšný výsledek:** stavová kontrola 200; seznam 200 s **pěti** produkty; produktem 1 je notebook
+s cenou 999.99 a zásobou 50; neznámý produkt vrátí 404.
+Odpovědi obsahují popisy; časová razítka se liší.
 
-Počáteční nasazení používá veřejné obrázky hello-world na portu 80, takže se nesnaží
-stahovat neexistující obrázky z prázdného registru. Service-specifické Bicep moduly
-a parametrické soubory je nahrazují sestavenými obrazy a porty/probami aplikací během
-`azd deploy`. Hlavní parametry zachovávají zveřejněné názvy obrazů pro pozdější provisioning.
+Počáteční zřízení používá veřejné obrazy hello-world na portu 80, aby se systém nepokoušel
+stahovat neexistující obrazy z prázdného registru. Moduly Bicep specifické pro jednotlivé služby
+a soubory parametrů je nahradí sestavenými obrazy a porty aplikací/a kontrolami
+`azd deploy`. Hlavní parametry zachovávají názvy publikovaných obrazů pro pozdější zřízení.
 
-## Služby a síťování
+Pro integraci zůstávají hlavní vstupy `environmentName`, `location`,
+`apiGatewayImage`, a `productServiceImage`. Hodnoty obrazů se přiřazují k
+`SERVICE_API_GATEWAY_IMAGE_NAME` a `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Parametry služeb využívají `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, a `PRODUCT_SERVICE_HOST` výstupy. Koncový bod registru
+je `AZURE_CONTAINER_REGISTRY_ENDPOINT`; veřejný koncový bod pro ověření
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` je interní adresa URL HTTPS.
+Nejsou zde žádné nové přihlašovací údaje dodávané uživatelem ani parametry zřizování.
 
-| Služba | Exponované koncové body | Výchozí zdroje |
+## Služby a síťové propojení
+
+| Služba | Zpřístupněné koncové body | Výchozí prostředky |
 |---|---|---|
 | Brána | GET `/`, `/health`, `/api/products`, `/api/products/:id` | 1 vCPU, 2 GiB, 2–20 replik |
-| Produkt | GET `/`, `/health`, `/products`, `/products/<id>` | 0.5 vCPU, 1 GiB, 1–10 replik |
+| Produkt | GET `/`, `/health`, `/products`, `/products/<id>` | 0,5 vCPU, 1 GiB, 1–10 replik |
 
-Produktový ingress má `external: false` a `allowInsecure: false`. Bicep injektuje
+Příchozí provoz produktu má `external: false` a `allowInsecure: false`. Bicep vkládá
 `PRODUCT_SERVICE_URL=https://<actual-internal-fqdn>` do brány. HTTP by
-přesměrovalo; HTTPS odpovídá nakonfigurovanému ingressu. Krátké DNS jméno musí odpovídat
-**skutečnému názvu Container App**, ne logickému klíči služby `product-service`.
-Nepokoušejte se volat interní URL přímo z vašeho notebooku.
+přesměrovalo; HTTPS odpovídá nakonfigurovanému příchozímu provozu. Krátký název DNS musí odpovídat
+**skutečnému názvu aplikace Container App**, nikoli logickému klíči služby `product-service`.
+Nepokoušejte se volat interní adresu URL přímo ze svého notebooku.
 
-Brána má pětisekundový timeout pro volání produktu. Chybějící ID produktů
-propagují jako 404; selhání přenosu/jiné backendové chyby vracejí 503. Brána
-`/health` kontroluje pouze bránu, ne dostupnost backendu.
+Brána má pro volání produktu pětisekundový časový limit. Chybějící ID produktu
+se vracejí jako 404; chyby přenosu/a jiné chyby backendu vracejí 503. Brána
+`/health` kontroluje pouze bránu, nikoli dostupnost backendu.
+Odpovědi nezpřístupňují adresy backendu ani podrobnosti výjimek. Neplatný JSON
+vrací 400, příliš velké tělo JSON vrací 413 a neznámé trasy vracejí JSON 404.
 
 ## Soubory a konfigurace
 
@@ -102,40 +114,64 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
-Škálování, CPU/paměť, porty a proby jsou nastaveny v `infra/app/*.bicep`. Změňte tyto
-soubory a spusťte `azd up` pro aplikaci infrastruktury a redeploy. V tomto vzorku
-není parametr `GATEWAY_MAX_REPLICAS` proměnné prostředí.
+Škálování, procesor/a paměť, porty a kontroly jsou nastaveny v souboru `infra/app/*.bicep`. Upravte tyto
+soubory a spusťte `azd up` pro použití infrastruktury a opětovné nasazení. Tato ukázka nemá žádný parametr
+`GATEWAY_MAX_REPLICAS` proměnné prostředí.
 
-Pro změny pouze kódu:
+Pouze při změnách kódu:
 
 ```bash
 azd deploy product-service
 azd deploy api-gateway
 ```
 
-Node obraz používá Node 22; Python obraz používá Python 3.11. Oba naslouchají
-`0.0.0.0`. Ingress/proby používají port 8080 (brána) a 8000 (produkt).
+Obraz Node používá Node 26 LTS; obraz Python používá Python 3.15, který splňuje
+požadavky Microsoft OpenTelemetry 1.6.0. Oba běží jako uživatelé bez oprávnění root a naslouchají na `Python >=3.10` portu
+`0.0.0.0`. Kontroly příchozího provozu/používají port 8080 (pro bránu) a port 8000 (pro produkt)v uvedeném pořadí.
+Soukromé stahování obrazů používá samostatné spravované identity s oprávněním omezeným na registr, `AcrPull`,
+nikoli hesla správce registru. Účet správce registru je zakázán.
 
-## Lokální vývoj s Dockerem
+Pro regresní testy zdrojového kódu použijte místně Python 3.15 a Node.js 26.12.1 nebo novější verzi 26.x:
 
-Spusťte z tohoto ukázkového adresáře. Použijte uživatelsky definovanou síť, **ne `localhost`
-pro přístup jednoho kontejneru k druhému**:
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Očekávaný výsledek: projde šest testů produktů a osm výsledků testů Node.
+Testy brány používají místní testovací backend a zahrnují časový limit, odpojení, chybu backendu 500,
+404, neplatná ID, neplatný JSON a příliš velký vstup. Nepotřebují přihlašovací údaje Azure.
+Regresní testy se zapnutou telemetrií také testují skutečné sady SDK v nových
+procesech a zachycují trasování místně, aniž by je odesílaly do Azure.
+Přesné stabilní verze, oficiální zdroje a volitelné argumenty sestavení pro zrcadlo balíčků najdete v [příručce k verzím a testování HTTP](../README.md#versions-and-local-regression-checks)
+.
+
+## Místní vývoj s Dockerem
+
+Spusťte z adresáře této ukázky. Použijte uživatelem definovanou síť, **nikoli `localhost`
+přístup z jednoho kontejneru do druhého**:
 
 ```bash
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
-Očekává se: pět produktů. HTTP se používá pouze pro tuto lokální Docker síť.
+Očekávaný výsledek: pět produktů. HTTP se používá pouze pro tuto místní síť Docker.
 
 ```bash
 docker stop azd-product azd-gateway
@@ -151,13 +187,45 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` otevírá portálový pohled; nesleduje přenos logů terminálu.
-Node SDK sbírá požadavky/závislosti brány. Pythonův `AzureLogHandler`
-exportuje **logové stopy**, nikoli automatické Flask požadavky, SQL závislosti nebo úplné
-distribuované stopy. OpenCensus je legacy SDK; při rozšiřování tohoto vzorku upřednostněte Azure Monitor OpenTelemetry.
+`azd monitor --logs` otevře zobrazení na portálu; nepřenáší výpisy protokolu do terminálu.
+Sada SDK Node se musí spustit **před načtením Express a Axios**. Aplikace
+Insights 3.17.1 podporuje testované běhové prostředí Node.js 26.15.0 (jeho rozsah verzí enginu Node 26
+je `^26.12.1`). Přepsání npm záměrně ponechávají jeho exportér na verzi
+`1.0.0-beta.47`, která odpovídá závislosti Azure Monitor 1.21.0, a OpenTelemetry API
+na verzi `1.9.1`, v rámci rozsahu peer závislostí sady SDK 2.x. Exportér `beta.48` zavádí závislosti sady SDK 3.x
+. Povolení obou generací API v tomto grafu způsobilo chyby registrace
+a nefunkčního poskytovatele trasování. Tato omezení kompatibility zachovejte, dokud
+aktualizace sady SDK neprojde regresním testem se zapnutou telemetrií.
+Přepsání instrumentace HTTP připíná verzi `@opentelemetry/instrumentation-http` na
+`0.222.0` kvůli opravě chyby [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Tato verze odstraňuje známé citlivé parametry dotazu, například přihlašovací údaje
+podepsané adresy URL, z trasování příchozích požadavků. Regresní test telemetrie toto
+odstranění ověřuje a zároveň zachovává necitlivé parametry dotazu.
 
+Sada SDK Node shromažďuje požadavky brány/a závislosti. Python používá podporovanou
+`microsoft-opentelemetry` distribuci, nikoli vyřazený OpenCensus. Před vytvořením aplikace Flask
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+konfiguruje automatickou instrumentaci požadavků Flask, podporovanou instrumentaci
+závislostí a protokoly aplikace. Importujte `Flask` **až po** tomto volání: instrumentor
+nahrazuje `flask.Flask`, takže dřívější `from flask import Flask`
+zachová neinstruovanou třídu, i když protokolování a závislosti HTTP fungují.
+Distribuce čte hodnotu
+`APPLICATIONINSIGHTS_CONNECTION_STRING` z prostředí, kam ji Bicep vkládá jako tajný klíč
+Container Apps. Pokud tato hodnota chybí, nespustí se žádný exportér telemetrie,
+takže místní testy fungují bez připojení k síti. Instrumentace Node a Pythonu by měla
+přenášet standardní kontext trasování; příjem dat v Azure a korelaci mezi službami je
+stále nutné ověřit nasazením.
 
+Příchozí HTTP SERVER spany by měly vyplnit pole `requests`; odchozí HTTP CLIENT
+spany vyplňují pole `dependencies`. Zprávy Pythonu `logger.info` vyplňují pole `traces`,
+nikoli `requests`, i když jejich text obsahuje slovo „Request“. Zprávy brány zůstávají v protokolech stdout; telemetrie konzole není povolena. Vzorkování a `console.log`
+zpoždění příjmu dat znamenají, že tyto tabulky nemusí mít stejný počet řádků.
+Počty řádků se proto nemusí shodovat.
+Nenastavená proměnná běhového prostředí `OTEL_SERVICE_NAME` vytvoří záložní roli, například
+`unknown_service:python3.15`; samo o sobě to neznamená, že trasování požadavků nefunguje.
+Tato proměnná běhového prostředí se momentálně nevkládá pomocí Bicep ani nemapuje z prostředí azd.
 
+V protokolech Application Insights vygenerujte požadavky a zkontrolujte:
 
 ```kusto
 requests
@@ -166,7 +234,7 @@ requests
 | summarize RequestCount=count(), AvgDuration=avg(duration) by bin(timestamp, 5m)
 ```
 
-Pro zprávy v Python aplikaci:
+Zprávy aplikace Python:
 
 ```kusto
 traces
@@ -175,26 +243,26 @@ traces
 | project timestamp, message, severityLevel
 ```
 
-Povolit zpoždění přijímání a vzorkování; neočekávejte přesný počet požadavků ani
-garantovanou latenci. Není nakonfigurováno žádné vlastní upozornění nebo přehledy.
+Počítejte se zpožděním příjmu dat a vzorkováním; neočekávejte přesný počet požadavků ani
+zaručenou latenci. Nejsou nakonfigurována žádná vlastní upozornění ani řídicí panely.
 
-## Praktické cvičení
+## Praktická cvičení
 
-### Cvičení 1: Upravte katalog
+### Cvičení 1: Úprava katalogu
 
-**Výchozí bod:** `src/product-service/main.py`.
+**Výchozí stav:** `src/product-service/main.py`.
 **Cíl:** ověřit nezávislé nasazení služby.
-Změňte zásobu Laptopu z 50 na 49 ve pevně daném seznamu `products`, spusťte
-`azd deploy product-service`, poté vyžádejte `${GATEWAY_URL}/api/products/1`.
+Změňte zásobu notebooku z 50 na 49 v pevně daném `products` seznamu, spusťte
+`azd deploy product-service`, poté požádejte o `${GATEWAY_URL}/api/products/1`.
 
-**Kritéria úspěchu / řešení:** HTTP 200 s `"stock":49`. Obnovte 50 a znovu nasaďte.
-**Častý problém:** úprava gateway místo služby, která vlastní katalog.
-Tím se mění zdrojová data, nikoli trvalá databáze inventáře.
+**Kritéria úspěchu / řešení:** HTTP 200 s `"stock":49`. Obnovte hodnotu 50 a znovu nasaďte.
+**Častý problém:** úprava brány místo služby, která vlastní katalog.
+Tímto se mění zdrojová data, nikoli trvalá databáze skladových zásob.
 
-### Cvičení 2: Ověřte konfiguraci repliky
+### Cvičení 2: Ověření konfigurace replik
 
-**Výchozí bod:** `infra/app/product-service.bicep`.
-**Cíl:** pozorovat změnu infrastruktury bez hádání o autoskalování.
+**Výchozí stav:** `infra/app/product-service.bicep`.
+**Cíl:** pozorovat změnu infrastruktury bez odhadování automatického škálování.
 Změňte `minReplicas: 1` na `minReplicas: 2`, spusťte `azd up`, poté:
 
 ```bash
@@ -203,14 +271,14 @@ az containerapp show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" \
 ```
 
 **Kritéria úspěchu:** nastavené minimum je 2 a maximum zůstává 10.
-Obnovte minimum na 1 a spusťte `azd up`.
-**Častý problém:** samotný `azd deploy` neaplikuje změny na nesouvisející sdílenou
-infrastrukturu. Nenastavujte `maxReplicas` na nulu jako simulaci selhání.
-Toto ověřuje konfiguraci, nikoli zátěžový test nebo garantovaný okamžitý počet replik.
+Obnovte minimální hodnotu 1 a spusťte `azd up`.
+**Častý problém:** `azd deploy` samostatně nepoužije změny nesouvisející sdílené
+infrastruktury. Nenastavujte `maxReplicas` na nulu jako simulaci selhání.
+Tím se ověřuje konfigurace, nikoli zátěžový test nebo zaručený okamžitý počet replik.
 
-### Cvičení 3: Otestujte zpracování nedostupné služby lokálně
+### Cvičení 3: Místní test obsluhy nedostupné služby
 
-**Výchozí bod:** oba lokální Docker kontejnery výše běží.
+**Výchozí stav:** oba výše uvedené místní kontejnery Docker jsou spuštěné.
 **Cíl:** rozlišit selhání backendu od chybějícího produktu.
 Zastavte pouze kontejner produktu:
 
@@ -221,44 +289,48 @@ docker start azd-product
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
-**Kritéria úspěchu:** během zastavení vrací gateway 503 s
-`"error":"Product service unavailable"`; po restartu seznam vrací 200.
-V případě potřeby opakujte po krátkém startovním zpoždění.
-**Častý problém:** zastavení gateway testuje jiné selhání (žádná HTTP odpověď).
+**Kritéria úspěchu:** během zastavení vrací brána 503 s
+`"error":"Product service unavailable"`; po restartu vrátí seznam 200.
+V případě potřeby to po krátké prodlevě při spouštění zkuste znovu.
+**Častý problém:** zastavení brány testuje jiný typ selhání (bez odpovědi HTTP).
 
-## Náklady a mezery v produkci
+## Náklady a nedostatky pro produkční prostředí
 
-Výchozí minimální repliky udržují běh výpočetní kapacity. Registry a monitorování také
-představují náklady. Neexistuje ověřený pevný celkový poplatek 50 $/měsíc: odhadněte regionální CPU/paměť,
-hodiny replik, požadavky, registry a uchovávání záznamů v
-[Azure kalkulačce cen](https://azure.microsoft.com/pricing/calculator/).
-Zdroje pro výuku smažte ihned po použití.
+Výchozí minimální počet replik udržuje výpočetní prostředky v provozu. Náklady vznikají také za
+registr a monitorování. Ověřená pevná měsíční $50/celková částka neexistuje: odhadněte náklady na procesor v dané oblasti/paměť,
+hodiny provozu replik, požadavky, registr a dobu uchovávání protokolů v nástroji
+[Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/).
+. Výukové prostředky co nejdříve odstraňte.
 
-Produkční práce zahrnuje autentizaci/autorizaci, řízené identity s omezenými právy,
-trvalá data, validaci vstupu/odpovědi, podporované monitorovací nástroje,
-testování zátěže/selhání, CI/CD, upozornění a postupy obnovy. Přidání objednávkové
-služby, fronty nebo databáze je samostatný implementační úkol, nikoli hotové
-cvičení nebo funkce již zde dostupné.
+Produkční nasazení vyžaduje autentizaci,/autorizaci, spravované identity s omezenými oprávněními,
+trvalá data, ověřování vstupů/a odpovědí, ověření pozorovatelnosti,
+zátěžové/a testování selhání, CI//CD, upozornění a postupy obnovy. Přidání služby pro objednávky,
+fronty nebo databáze je samostatná implementační úloha, nikoli hotové
+cvičení nebo funkce, která je již k dispozici.
 
 ## Řešení problémů a úklid
 
-- **Obrázek nenalezen při prvním nasazení:** bootstrap by měl použít veřejný obrázek;
-  ověřte výchozí parametry hlavního obrázku a mapování modulu nasazení.
-- **503 produkty:** zkontrolujte záznamy produktu, revizi obrázku a vloženou interní HTTPS URL.
-- **404 nečekaná cesta:** produktové API je pouze pro čtení; ověřte trasu, nikoli neexistující CRUD handler.
-- **Žádná telemetrie:** zkontrolujte běhové připojovací řetězce bez jejich vystavení a
-  povolte zpoždění příjmu. Tabulky požadavků Pythonu nejsou naplněny jeho logovacím handlerem.
+- **Obraz nebyl při prvním zřízení nalezen:** bootstrap by měl používat veřejný obraz;
+  ověřte výchozí hodnoty parametrů hlavního obrazu a mapování modulů nasazení.
+- **Produkty vracejí 503:** zkontrolujte protokoly produktu, revizi obrazu a vloženou interní adresu URL HTTPS.
+- **Neočekávaná odpověď 404 na cestu:** API produktu je pouze pro čtení; ověřte trasu, nikoli neexistující obslužnou rutinu CRUD.
+- **Žádná telemetrie:** zkontrolujte připojovací řetězce běhového prostředí, aniž byste je zpřístupnili, a
+  počkejte na příjem dat. Před spuštěním ověřte, že je k dispozici proměnná prostředí s připojovacím řetězcem;
+  místní běhy mají telemetrii záměrně vypnutou.
+  Spouštění sady SDK musí předcházet importům frameworku; nainstalujte zamčené závislosti
+  pomocí `npm ci`; smíšené generace OpenTelemetry API mohou poskytovatele Node
+  nepozorovaně vypnout. Samotné protokoly trasování nedokazují, že funguje instrumentace požadavků Flask.
 
-Z tohoto ukázkového adresáře:
+Z adresáře této ukázky spusťte:
 
 ```bash
 azd down
 ```
 
-Zkontrolujte výzvy ke smazání a ověřte odebrání vyhrazené skupiny zdrojů.
+Projděte si výzvy k potvrzení odstranění a ověřte, že byla vyhrazená skupina prostředků odebrána.
 
 [Předchozí: Flask API](../../../../../examples/container-app/simple-flask-api) · [Další: Databázová aplikace](../../../../../examples/database-app) ·
-[Vývoj AI](../../../docs/chapter-02-ai-development/README.md) ·
+[Vývoj s AI](../../../docs/chapter-02-ai-development/README.md) ·
 [Domovská stránka kurzu](../../../README.md) · [Nahlásit problém](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---
