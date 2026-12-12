@@ -10,6 +10,10 @@ This chapter focuses on deploying AI-powered applications using Azure Developer 
 
 > **Foundry GA update (2026-11-09):** The `microsoft.foundry` 1.0 bundle is [generally available](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Use `azd >= 1.37.0`; evaluations remain a separate installation. The [hosted-agent walkthrough](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) covers local Agent Inspector testing and remote code deployment. This is a documentation review, not a live deployment validation; optional preview features retain their own status.
 
+> **Sample evidence (2026-12-10):** The [azd 1.40.2 validation record](../../examples/VALIDATION.md)
+> includes passwordless local chat CLI inference. That does not validate the
+> hosted-agent walkthrough, evaluations, or complete external RAG/agent applications.
+
 ## Learning Objectives
 
 By completing this chapter, you will:

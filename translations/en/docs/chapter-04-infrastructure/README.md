@@ -8,7 +8,9 @@
 
 This chapter covers Infrastructure as Code (IaC) patterns with Bicep templates, resource provisioning, and deployment strategies using Azure Developer CLI.
 
-> Command and configuration review target: `azd 1.37.2` (November 2026). Live Azure provisioning was not run during review.
+> **Review scope:** Chapter commands were reviewed against `azd 1.37.2` in November.
+> The separate [December sample validation](../../examples/VALIDATION.md) uses
+> `azd 1.40.2` and includes selected live Azure checks, not every lesson fragment.
 
 ## Learning Objectives
 
@@ -32,12 +34,13 @@ By completing this chapter, you will:
 
 ## 🚀 Quick Start
 
+From the repository root, use the maintained Flask sample with Docker running.
+Preview first, then provision and deploy only in your chosen learning environment.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Alternatively, `azd up` combines provisioning and deployment; do not run it as
+an additional required step. After verification, review `azd down` and confirm
+removal of the selected environment's resources.
 
 ---
 
@@ -79,7 +87,7 @@ my-project/
 | `azd provision` | Create Azure resources |
 | `azd deploy` | Deploy application code |
 | `azd up` | provision + deploy |
-| `azd down` | Delete all resources |
+| `azd down` | Review and delete the selected environment's managed resources |
 
 ---
 

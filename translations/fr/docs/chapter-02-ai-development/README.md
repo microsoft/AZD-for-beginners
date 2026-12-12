@@ -1,24 +1,28 @@
-# Chapitre 2 : Développement AI-First
+# Chapitre 2 : Développement axé sur l’IA
 
-**📚 Cours** : [AZD Pour Débutants](../../README.md) | **⏱️ Durée** : 4-5 heures incluant l'atelier | **⭐ Complexité** : Intermédiaire
+**📚 Cours**: [AZD pour les débutants](../../README.md) | **⏱️ Durée**: 4 à 5 heures, atelier compris | **⭐ Complexité**: Intermédiaire
 
 ---
 
-## Vue d'ensemble
+## Présentation
 
-Ce chapitre se concentre sur le déploiement d’applications alimentées par l’IA utilisant Azure Developer CLI et les services Microsoft Foundry. Des simples applications de chat IA aux agents intelligents avec des outils.
+Ce chapitre porte sur le déploiement d’applications basées sur l’IA à l’aide d’Azure Developer CLI et des services Microsoft Foundry. Des simples applications de chat avec l’IA aux agents intelligents dotés d’outils.
 
-> **Mise à jour GA Foundry (2026-11-09) :** Le bundle `microsoft.foundry` 1.0 est [disponible en général](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Utilisez `azd >= 1.37.0` ; les évaluations restent une installation séparée. Le [guide de l'agent hébergé](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) couvre les tests locaux dans Agent Inspector et le déploiement de code à distance. Ceci est une revue documentaire, pas une validation de déploiement en direct ; les fonctionnalités en aperçu restent dans leur propre statut.
+> **Mise à jour sur la disponibilité générale de Foundry (2026-11-09):** Le `microsoft.foundry` bundle 1.0 est [disponible de manière générale](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Utilisez `azd >= 1.37.0`; les évaluations restent une installation distincte. Le [parcours de déploiement d’agents hébergés](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) couvre les tests locaux avec Agent Inspector et le déploiement de code à distance. Il s’agit d’une revue de la documentation, et non d’une validation d’un déploiement en direct ; les fonctionnalités facultatives en préversion conservent leur propre statut.
 
-## Objectifs d'apprentissage
+> **Exemple de preuve (2026-12-10):** Le [rapport de validation d’azd 1.40.2](../../examples/VALIDATION.md)
+> inclut l’inférence locale sans mot de passe via l’interface CLI de chat. Cela ne valide pas le
+> parcours des agents hébergés, les évaluations ni les applications complètes d’agents RAG externes/d’agent.
 
-En complétant ce chapitre, vous allez :
-- Déployer des applications IA à l’aide de templates AZD préconçus
-- Comprendre l’intégration Microsoft Foundry avec AZD
-- Installer le bundle GA et tester un agent hébergé localement avant de déployer son code source sur Foundry
-- Revoir `azure.yaml`, les ressources d’évaluation, et la gestion des projets nouveaux contre réutilisés
-- Configurer et personnaliser des agents IA avec des outils
-- Déployer des applications RAG (Retrieval-Augmented Generation)
+## Objectifs d’apprentissage
+
+À la fin de ce chapitre, vous pourrez :
+- Déployer des applications d’IA à l’aide de modèles AZD prédéfinis
+- Comprendre l’intégration de Microsoft Foundry à AZD
+- Installer le bundle disponible de manière générale et tester un agent hébergé localement avant de déployer son code source dans Foundry
+- Examiner `azure.yaml`, les ressources d’évaluation et le nettoyage des projets nouveaux ou réutilisés
+- Configurer et personnaliser des agents d’IA avec des outils
+- Déployer des applications RAG (Génération augmentée par récupération) applications
 
 ---
 
@@ -26,18 +30,18 @@ En complétant ce chapitre, vous allez :
 
 | # | Leçon | Description | Durée |
 |---|--------|-------------|------|
-| 1 | [Intégration Microsoft Foundry](microsoft-foundry-integration.md) | Bundle GA, workflow local-à-cloud de l’agent hébergé, et évaluations | 60 min |
-| 2 | [Guide des Agents IA](agents.md) | Déployer des agents intelligents avec outils | 45 min |
-| 3 | [Déploiement de modèle IA](ai-model-deployment.md) | Déployer et configurer des modèles IA | 30 min |
-| 4 | [Atelier Laboratoire IA](ai-workshop-lab.md) | Pratique : Explorer un template et planifier votre conversion | 2-3 heures |
+| 1 | [Intégration de Microsoft Foundry](microsoft-foundry-integration.md) | Bundle en disponibilité générale, parcours local-vers-cloud pour les agents hébergés et évaluations | 60 min |
+| 2 | [Guide des agents d’IA](agents.md) | Déployer des agents intelligents dotés d’outils | 45 min |
+| 3 | [Déploiement de modèles d’IA](ai-model-deployment.md) | Déployer et configurer des modèles d’IA | 30 min |
+| 4 | [Atelier pratique sur l’IA](ai-workshop-lab.md) | Pratique : explorer un modèle et planifier sa conversion | 2 à 3 heures |
 
 ---
 
 ## 🚀 Démarrage rapide
 
-Choisissez une option dans un nouveau répertoire vide. Le suffixe `.` initialise le répertoire courant ; sinon AZD peut créer un sous-répertoire sans changer le répertoire de travail de votre shell.
+Choisissez une option dans un nouveau répertoire vide. Le `.` initialise le répertoire actuel ; sinon, AZD peut créer un sous-répertoire sans modifier le répertoire de travail de votre shell.
 
-Pour le **chemin de déploiement de code agent hébergé GA**, commencez avec le [guide pas-à-pas](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Il nécessite AZD 1.37.0+, uv actuel, Python 3.13+, permissions Foundry, et quota de modèle. Les templates complets d’application ci-dessous sont des alternatives, non des prérequis pour ce guide.
+Pour le **parcours de déploiement de code d’agents hébergés en disponibilité générale**, commencez par le [parcours guidé](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Il nécessite AZD 1.37.0 ou une version ultérieure, une version actuelle d’uv, Python 3.13 ou une version ultérieure, des autorisations Foundry et un quota de modèles. Les modèles d’application complets ci-dessous sont des solutions alternatives, et non des prérequis pour ce parcours.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,27 +59,27 @@ azd up
 
 ---
 
-## 🤖 Templates IA phares
+## 🤖 Modèles d’IA à la une
 
-| Template | Description | Services |
+| Modèle | Description | Services |
 |----------|-------------|----------|
 | [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Chat RAG avec citations | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agent IA avec outils | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Chat IA basique | OpenAI + Container Apps |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agent d’IA avec outils | AI Agent Service |
+| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Chat IA élémentaire | OpenAI + Container Apps |
 
 ---
 
-## 💰 Sensibilisation aux coûts
+## 💰 Coûts à prévoir
 
-Ce sont des plages illustratives, pas des devis ni des plafonds ; le trafic modèle, les SKU Search/compute, la région, et les fonctionnalités optionnelles peuvent les dépasser. Consultez la tarification actuelle de votre échantillon choisi avant de provisionner.
+Il s’agit de fourchettes indicatives, et non de devis ou de plafonds ; le trafic des modèles, les références de calcul de Search/et la région, ainsi que les fonctionnalités facultatives, peuvent entraîner des coûts supérieurs. Consultez les informations tarifaires à jour de l’exemple choisi avant le provisionnement.
 
-| Environnement | Coût Mensuel Estimé |
+| Environnement | Coût mensuel estimé |
 |-------------|----------------------|
-| Développement | 80-150 $ |
-| Préproduction | 150-300 $ |
-| Production | 300-3 500+ $ |
+| Développement | $80-150 |
+| Préproduction | $150-300 |
+| Production | $300-3,500+ |
 
-**Nettoyage :** Consultez `azd down` avant de confirmer : pour un projet Foundry nouvellement créé, il supprime le groupe de ressources et tout ce qu’il contient. Pour un projet Foundry réutilisé, il laisse en place les ressources du projet et de l’agent ; suivez les [instructions de nettoyage du guide](microsoft-foundry-integration.md#7-clean-up-deliberately) pour supprimer séparément les ressources indésirables.
+**Nettoyage:** Examinez `azd down` avant de confirmer : pour un projet Foundry nouvellement créé, cette action supprime le groupe de ressources et tout ce qu’il contient. Pour un projet Foundry réutilisé, elle laisse le projet et les ressources de l’agent en place ; suivez les [instructions de nettoyage du parcours](microsoft-foundry-integration.md#7-clean-up-deliberately) pour supprimer séparément les ressources dont vous ne voulez plus.
 
 ---
 
@@ -83,16 +87,16 @@ Ce sont des plages illustratives, pas des devis ni des plafonds ; le trafic mod�
 
 | Direction | Chapitre |
 |-----------|---------|
-| **Précédent** | [Chapitre 1 : Fondation](../chapter-01-foundation/README.md) |
+| **Précédent** | [Chapitre 1 : Fondements](../chapter-01-foundation/README.md) |
 | **Suivant** | [Chapitre 3 : Configuration](../chapter-03-configuration/README.md) |
-| **Aller à** | [Chapitre 8 : Modèles de Production](../chapter-08-production/README.md) |
+| **Passer à** | [Chapitre 8 : Modèles de production](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Ressources associées
 
-- [Dépannage IA](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Pratiques IA en Production](../chapter-08-production/production-ai-practices.md)
+- [Dépannage de l’IA](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Bonnes pratiques pour l’IA en production](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---
