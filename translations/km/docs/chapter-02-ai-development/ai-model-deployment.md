@@ -1,51 +1,64 @@
-# ការ​ដាក់​បង្ហាញម៉ូដែល AI ជាមួយ Azure Developer CLI
+# ការដាក់ពង្រាយម៉ូដែល AI ដោយប្រើ Azure Developer CLI
 
-**ការស្វែងរកជាប់បំណង៖**
-- **📚 ផ្ទះមុខវិជ្ជា**: [AZD សម្រាប់អ្នកចាប់ផ្តើម](../../README.md)
-- **📖 បទយកការបច្ចុប្បន្ន**: បទ ២ - ការ​អភិវឌ្ឍន៍ផ្ដើមដោយ AI
-- **⬅️ មុន**: [ភ្នាក់ងារ AI](agents.md)
-- **➡️ បន្ទាប់**: [ហ្វេនយ៍មុខងារ AI](ai-workshop-lab.md)
-- **🚀 បទបន្ទាប់**: [បទ ៣: ការកំណត់រចនាសម្ព័ន្ធ](../chapter-03-configuration/configuration.md)
+**ការរុករកជំពូក:**
+- **📚 ទំព័រដើមវគ្គសិក្សា**: [AZD សម្រាប់អ្នកចាប់ផ្តើម](../../README.md)
+- **📖 ជំពូកបច្ចុប្បន្ន**: ជំពូកទី 2 - ការអភិវឌ្ឍន៍ផ្តោតលើ AI
+- **⬅មុន**: [AI Agents](agents.md)
+- **➡បន្ទាប់**: [មន្ទីរពិសោធន៍សិក្ខាសាលា AI](ai-workshop-lab.md)
+- **🚀 ជំពូកបន្ទាប់**: [ជំពូកទី 3៖ ការកំណត់រចនាសម្ព័ន្ធ](../chapter-03-configuration/configuration.md)
 
-មគ្គុទ្ទេសក៏នេះផ្ដល់នូវកម្មវិធីដាំបង្ហាញម៉ូដែល AI ដោយប្រើសំព័ន្ធ AZD ដែលគ្របដណ្តប់ពីការជ្រើសរើសម៉ូដែលទៅវិធីសាស្រ្តដាក់បង្ហាញសម្រាប់ផលិតកម្ម។
+មគ្គុទ្ទេសក៍នេះផ្តល់ការណែនាំយ៉ាងទូលំទូលាយសម្រាប់ការដាក់ពង្រាយម៉ូដែល AI ដោយប្រើគំរូ AZD ដោយគ្របដណ្តប់អ្វីៗទាំងអស់ចាប់ពីការជ្រើសរើសម៉ូដែល រហូតដល់លំនាំដាក់ពង្រាយក្នុងបរិស្ថានផលិតកម្ម។
 
-> **ការត្រួតពិនិត្យការចេញផ្សាយ (2026-11-04):** ការផ្លាស់ប្តូរយោងទៅ CLI ត្រូវបានពិនិត្យប្រៀបធៀបនឹង `azd` `1.37.2`; ការចូលដំណើរការម៉ូដែល, ប្រភាជីវភាព, និងគណនេយ្យ តែងតែមានឥទ្ធិពលផ្អែកលើតំបន់ និងការជាវសាវបំណង។ `azd deploy --timeout <seconds>` គ្រប់គ្រងវដ្តដាក់បង្ហាញសេវាកម្ម មិនមែនធានាបានថាភ្នាក់ងារនឹងដំណើរការ។ សូមមើល [ចំណាំចេញផ្សាយបច្ចុប្បន្ន និងការណែនាំអំពីការផ្លាស់ប្តូរ AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes)។
+> **ការពិនិត្យកំណែចេញផ្សាយ (2026-11-04):** ការផ្លាស់ប្តូរ CLI ពាក់ព័ន្ធត្រូវបានពិនិត្យផ្ទៀងផ្ទាត់ធៀបនឹង `azd` `1.37.2`; ភាពអាចរកបានរបស់ម៉ូដែល កំណែ និងកូតា អាស្រ័យលើតំបន់ និងការជាវ។ `azd deploy --timeout <seconds>` កំណត់រយៈពេលដាក់ពង្រាយសេវាកម្ម មិនមែនជាការធានាថា agent នឹងដំណើរការទេ។ សូមមើល [កំណត់ចំណាំកំណែចេញផ្សាយបច្ចុប្បន្ន និងការណែនាំអំពីការផ្លាស់ប្តូរ AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
-## តារាង​ចំណងជើង
+> **ការធ្វើបច្ចុប្បន្នភាពម៉ូដែល (2026-12-10):** ឧទាហរណ៍ខាងក្រោមប្រើម៉ូដែល GA ដែលបានផ្ទៀងផ្ទាត់ក្នុងកាតាឡុក
+> មិនមែនកំណែ GPT-4.1 ដែលឥឡូវនេះត្រូវបានដាក់ស្លាកថា `Legacy`ទេ។ ពិនិត្យវដ្តជីវិត **និង** SKU/កូតា មុនពេល
+> ដាក់ពង្រាយនីមួយៗ; កុំប្រើកំណែចាស់ កំណែដែលត្រូវបានបញ្ឈប់ ឬកំណែដែលចូលនិវត្តន៍។ ដើម្បីទទួលបានគម្រោងដែលមិនត្រូវការពាក្យសម្ងាត់ និង client v1 បច្ចុប្បន្ន សូមប្រើ
+> គំរូជជែកក្នុងមូលដ្ឋាន
+> [គំរូជជែកក្នុងមូលដ្ឋាន](../../examples/azure-openai-chat/README.md).
 
-- [យុទ្ធសាស្រ្តជ្រើសរើសម៉ូដែល](#model-selection-strategy)
-- [ការកំណត់ AZD សម្រាប់ម៉ូដែល AI](#azd-configuration-for-ai-models)
-- [គំរូដាក់បង្ហាញ](#deployment-patterns)
+## តារាងមាតិកា
+
+- [យុទ្ធសាស្ត្រជ្រើសរើសម៉ូដែល](#model-selection-strategy)
+- [ការកំណត់រចនាសម្ព័ន្ធ AZD សម្រាប់ម៉ូដែល AI](#azd-configuration-for-ai-models)
+- [លំនាំដាក់ពង្រាយ](#deployment-patterns)
 - [ការគ្រប់គ្រងម៉ូដែល](#model-management)
-- [ការត្រួតពិនិត្យផលិតកម្ម](#production-considerations)
-- [ការតាមដាន និងការយល់ដឹង](#monitoring-and-observability)
+- [ការពិចារណាសម្រាប់បរិស្ថានផលិតកម្ម](#production-considerations)
+- [ការត្រួតពិនិត្យ និងការសង្កេតមើល](#monitoring-and-observability)
 
-## យុទ្ធសាស្រ្តជ្រើសរើសម៉ូដែល
+## យុទ្ធសាស្ត្រជ្រើសរើសម៉ូដែល
 
 ### ម៉ូដែល Azure OpenAI ក្នុង Microsoft Foundry
 
-ជ្រើសរើសម៉ូដែលឲ្យសមរម្យសម្រាប់ករណីប្រើរបស់អ្នក៖
+ជ្រើសរើសម៉ូដែលដែលសមស្របនឹងករណីប្រើប្រាស់របស់អ្នក៖
 
-ជម្រាបម៉ូដែលដាក់បង្ហាញនៅក្នុង Bicep (ខាងក្រោម), មិនមែនក្នុងកំណត់ `services.*.config.AZURE_OPENAI_MODELS` ដែលមានភាពចៃដន្យទេ។ AZD មិនពិចារណាកំណត់ភាគនេះជាបញ្ជីធនធានម៉ូដែលទេ។ `project` នៃសេវាកម្មបង្ហាញទៅកាន់ប្រភពកម្មវិធី មិនមែនថត `infra/` របស់វាទេ។
+ប្រកាសការដាក់ពង្រាយម៉ូដែលក្នុង Bicep (ខាងក្រោម)មិនមែនក្នុង `services.*.config.AZURE_OPENAI_MODELS` settings តាមអំពើចិត្តទេ។ AZD មិនបកស្រាយ setting បែបនេះថាជាបញ្ជីធនធានម៉ូដែលឡើយ។ `project` របស់សេវាកម្មមួយ សំដៅទៅកាន់កូដប្រភពកម្មវិធី មិនមែនទៅកាន់ថត `infra/` ទេ។
 
-ឧទាហរណ៍ប្រើ `gpt-4.1-mini` ដែលបានផ្សាយចេញជាសមាសភាគ **`2025-04-14`** និងសមាសភាគបញ្ចូល **`1`**។ សូមបញ្ជាក់ថា ម៉ូដែល និង SKU ដាក់បង្ហាញ គាំទ្រនៅតំបន់/គណនីគោលដៅរបស់អ្នក មុនពេលផ្គត់ផ្គង់។
+ឧទាហរណ៍ទាំងនេះប្រើ `gpt-5.4-mini` កំណែ **`2026-03-17`**, `gpt-6.1-sol` កំណែ
+**`2026-09-29`**, និងកំណែ embedding **`1`**. វាត្រូវបានរាយបញ្ជីជា
+`GenerallyAvailable` នៅ East US 2 នៅពេលពិនិត្យ។ សូមបញ្ជាក់កំណែម៉ូដែលជាក់លាក់នីមួយៗ
+និង SKU ដាក់ពង្រាយក្នុងតំបន់របស់អ្នក/និងគណនីរបស់អ្នក មុនពេលផ្តល់ធនធាន។
 
-### ការរៀបចំសមត្ថភាពម៉ូដែល
+### ការរៀបចំផែនការសមត្ថភាពម៉ូដែល
 
-| ប្រភេទម៉ូដែល | ករណីប្រើ | តម្រូវការតូកិនឧទាហរណ៍ | ការពិចារណាគិតថ្លៃ |
+| ប្រភេទម៉ូដែល | ករណីប្រើប្រាស់ | តម្រូវការថូខិនជាឧទាហរណ៍ | ការពិចារណាអំពីថ្លៃដើម |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | ការជជែក, សំណួរ-ចម្លើយ | 10,000-50,000 TPM | វាយតម្លៃថ្លៃ និងគុណភាពសម្រាប់ការងាររបស់អ្នក |
-| gpt-4.1 | ធ្វើបញ្ហាពិបាក | 20,000-100,000 TPM | ប៉ាន់ប្រមាណផលវិនិយោគគុណភាពទៅប្រឆាំងតម្លៃតូកិន |
-| text-embedding-3-large | ស្វែងរក, RAG | 30,000-120,000 TPM | គណនារួមចំណូលនិងចរាចរលេខសំណើ |
-| Whisper | ពីសំឡេងទៅអត្ថបទ | រៀបចំដោយអផ្ទាំងរយៈពេលសំឡេង និងកំណត់សំណើ | កុំអនុវត្តរូបមន្តសមត្ថភាព TPM របស់ម៉ូដែលអត្ថបទ |
+| gpt-5.4-mini | ការជជែក សំណួរ-ចម្លើយ | 10,000-50,000 TPM | វាយតម្លៃថ្លៃដើម និងគុណភាពសម្រាប់បន្ទុកការងាររបស់អ្នក |
+| gpt-6.1-sol | កិច្ចការស្មុគស្មាញ | 20,000-100,000 TPM | វាយតម្លៃការកើនឡើងគុណភាពធៀបនឹងថ្លៃដើមថូខិន |
+| text-embedding-3-large | ការស្វែងរក, RAG | 30,000-120,000 TPM | គិតគូរទាំងចរាចរណ៍បញ្ចូលទិន្នន័យ និងចរាចរណ៍សំណួរ |
+| Whisper | សំឡេងទៅជាអត្ថបទ | រៀបចំផែនការដោយផ្អែកលើរយៈពេលសំឡេង និងដែនកំណត់សំណើ | កុំប្រើរូបមន្តគណនាសមត្ថភាព TPM របស់ម៉ូដែលអត្ថបទ |
 
-TPM មានន័យថាតូកិនក្នុងមួយនាទី។ សម្រាប់ការដាក់បង្ហាញអត្ថបទស្តង់ដារ ARM `sku.capacity` គឺក្នុង​ឯកតា **1,000 TPM** មិនមែនជា TPM រាយនាក់ឡើយ (សមត្ថភាព `10` បង្ហាញថា 10,000 TPM)។ អត្រា RPM ទៅ TPM នឹងខុសគ្នាតាមប្រភេទម៉ូដែល/ដាក់បង្ហាញ; សូមបញ្ជាក់ពីដែនកំណត់ទាំងពីរនៅតាមទីតាំង [ឯកសារគណនេយ្យ](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic)។ កម្រិតទាំងនេះគឺជាឧទាហរណ៍ មិនមែនជាការផ្ដល់អនុសាសន៍ទំហំឡើយ។
+TPM មានន័យថាចំនួនថូខិនក្នុងមួយនាទី។ ARM `sku.capacity` ប្រើ **ម៉ូដែល/ឯកតាជាក់លាក់តាម SKU**,
+មិនមែន TPM ឆៅទេ។ កុំសន្មតថាឯកតាមួយតែងតែមានន័យថា 1,000 TPM សម្រាប់ម៉ូដែល reasoning ទំនើប
+។ ផ្ទៀងផ្ទាត់ទាំង TPM ក្នុងមួយឯកតា និង RPM ក្នុងមួយឯកតា ធៀបនឹងឯកសារ
+[អំពីកូតា](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+ជួរទាំងនេះគ្រាន់តែបង្ហាញតម្រូវការជាឧទាហរណ៍ មិនមែនជាអនុសាសន៍កំណត់ទំហំទេ។
 
-## ការកំណត់ AZD សម្រាប់ម៉ូដែល AI
+## ការកំណត់រចនាសម្ព័ន្ធ AZD សម្រាប់ម៉ូដែល AI
 
-### ការកំណត់សំព័ន្ធ Bicep
+### ការកំណត់រចនាសម្ព័ន្ធគំរូ Bicep
 
-បង្កើតដាក់បង្ហាញម៉ូដែលតាមរយៈសំព័ន្ធ Bicep៖
+បង្កើតការដាក់ពង្រាយម៉ូដែលតាមរយៈគំរូ Bicep៖
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-នេះគឺជាគំរូ **ហេដ្ឋារចនាសម្ព័ន្ធអភិវឌ្ឍន៍ដែលមានជំនាន់កម្រិតក្រុមធនធាន**, មិនមែនជាគំរូកម្មវិធី AZD ទាំងមូលទេ។ គណនីនេះអនុញ្ញាតការចូលប្រើបណ្តាញសាធារណៈ និងតម្រូវឱ្យមានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ Entra ID/RBAC (`Cognitive Services OpenAI User` សម្រាប់អ្នកហៅ)។ ការផលិតតម្រូវឲ្យមានចំណុចបញ្ចប់ឯកជន, DNS, និងការតភ្ជាប់កម្មវិធីដូចបានពិពណ៌នានៅជំពូក 8។ AZD ក៏ត្រូវការគំរូដ៏សំខាន់/ផែនទីប៉ារ៉ាម៉ែត្រ និងធនធានម៉ាស៊ីនបម្រើកម្មវិធី; ប្រើគំរូដែលមានស្រាប់សម្រាប់ការតំឡើងពេញលេញ។
+នេះជាឧទាហរណ៍ហេដ្ឋារចនាសម្ព័ន្ធដែលកំណត់វិសាលភាពត្រឹម resource group សម្រាប់ **ការអភិវឌ្ឍន៍**, មិនមែនជាគំរូកម្មវិធី AZD ពេញលេញទេ។ គណនីនេះអនុញ្ញាតឱ្យចូលប្រើបណ្តាញសាធារណៈ ហើយតម្រូវឱ្យប្រើ Entra ID/សម្រាប់ការផ្ទៀងផ្ទាត់ RBAC (`Cognitive Services OpenAI User` សម្រាប់អ្នកហៅ)។ បរិស្ថានផលិតកម្មត្រូវការឯកជន endpoint, DNS និងការតភ្ជាប់កម្មវិធីដែលបានពិពណ៌នាក្នុងជំពូកទី 8។ AZD ក៏ត្រូវការការផ្គូផ្គងប៉ារ៉ាម៉ែត្រគំរូមេ/និងធនធានម៉ាស៊ីនផ្ទុកកម្មវិធីផងដែរ; ប្រើគំរូដែលដំណើរការបានសម្រាប់ការដាក់ពង្រាយពេញលេញ។
 
-### បរិយាកាសអថេរ
+### អថេរបរិស្ថាន
 
-កំណត់បរិយាកាសកម្មវិធីរបស់អ្នក៖
+កំណត់រចនាសម្ព័ន្ធបរិស្ថានកម្មវិធីរបស់អ្នក៖
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-នេះគឺជាឈ្មោះដែលកំណត់ដោយកម្មវិធី; បញ្ចូលវាចូលក្នុងការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើរបស់អ្នក។ ចំណុចបញ្ចប់ Azure OpenAI v1 ដែលប្រើសម្រាប់ត្រួតពិនិត្យសុខភាពខាងក្រោម មិនទៅប្រើប៉ារ៉ាម៉ែត្រ `api-version` ដែលចាស់ទេ; អតិថិជន `AzureOpenAI` ចាស់ៗកម្រិតត្រូវការតាមដង ហើយដូច្នេះណែនាំអោយធ្វើតាមការបង្កើត API ដែលកម្មវិធីរបស់អ្នកប្រើ។
+ទាំងនេះជាឈ្មោះដែលកម្មវិធីកំណត់; ភ្ជាប់វាទៅក្នុងការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនផ្ទុករបស់អ្នក។ Azure OpenAI v1 endpoint ដែលប្រើដោយការត្រួតពិនិត្យសុខភាពខាងក្រោម មិនត្រូវការ `api-version` ប៉ារ៉ាម៉ែត្រសំណួរដែលមានកាលបរិច្ឆេទទេ; client ចាស់ៗ `AzureOpenAI` ត្រូវការ ដូច្នេះសូមអនុវត្តតាមជំនាន់ API ដែលកម្មវិធីរបស់អ្នកប្រើ។
 
-## រៀបចំការតំឡើង
+## លំនាំដាក់ពង្រាយ
 
-### លំនាំ 1: ការតំឡើងតំបន់តែមួយ
+### លំនាំទី 1៖ ការដាក់ពង្រាយក្នុងតំបន់តែមួយ
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-ហើយសន្សំសំចៃសម្រាប់៖
+សាកសមបំផុតសម្រាប់៖
 - ការអភិវឌ្ឍន៍ និងការធ្វើតេស្ត
-- កម្មវិធីទីផ្សារតែមួយ
-- ការបន្ថយថ្លៃចំណាយ
+- កម្មវិធីសម្រាប់ទីផ្សារតែមួយ
+- ការបង្កើនប្រសិទ្ធភាពថ្លៃដើម
 
-### លំនាំ 2: ការតំឡើងច្រើនតំបន់
+### លំនាំទី 2៖ ការដាក់ពង្រាយច្រើនតំបន់
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-គុណលក្ខណៈគណនី/SKU ដែលខ្វះត្រូវត្រូវបញ្ចូល; រង្វង់នេះមិនអាចតំឡើងបានតាមដែលបានសរសេរទេ។ តំឡើងម៉ូឌែលនៅក្នុងគណនីនីមួយៗ ហើយអនុវត្តការចែកចាយ/ការបរាជ័យ និងការគ្រប់គ្រងទីតាំងទិន្នន័យដាច់ដោយឡែក។
+លក្ខណៈសម្បត្តិគណនីដែលបានលុបចេញ/តម្រូវឱ្យផ្គត់ផ្គង់ SKU; ឃ្លាបំណែកនេះមិនអាចដាក់ពង្រាយតាមទម្រង់ដែលបានសរសេរនេះបានទេ។ ដាក់ពង្រាយម៉ូដែលក្នុងគណនីនីមួយៗ ហើយអនុវត្តការបញ្ជូនសំណើ/ការបរាជ័យបម្រុង និងការគ្រប់គ្រងទីតាំងទិន្នន័យដោយឡែកពីគ្នា។
 
-ហើយសម្រាប់៖
+សាកសមបំផុតសម្រាប់៖
 - កម្មវិធីសកល
-- តម្រូវការស្រោចស្រង់ខ្ពស់
-- ការបែងចែក​ដំណើរការ
+- តម្រូវការភាពអាចប្រើបានខ្ពស់
+- ការចែកចាយបន្ទុក
 
-### លំនាំ 3: ការតំឡើងផ្សំ
+### លំនាំទី 3៖ ការដាក់ពង្រាយបែប Hybrid
 
-បញ្ចូលម៉ូឌែលក្រុមហ៊ុន Microsoft Foundry ជាមួយសេវ AI ផ្សេងៗ៖
+ផ្សំម៉ូដែល Microsoft Foundry ជាមួយសេវាកម្ម AI ផ្សេងៗ៖
 
-រង្វង់ខាងក្រោមសន្មតឈ្មោះ និង `location` ត្រូវបានផ្គត់ផ្គង់ដោយគំរូដែលជារង្វង់។
+ឃ្លាបំណែកខាងក្រោមសន្មតថាឈ្មោះ និង `location` ត្រូវបានផ្គត់ផ្គង់ដោយគំរូដែលរួមបញ្ចូលវា។
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## ការគ្រប់គ្រងម៉ូឌែល
+## ការគ្រប់គ្រងម៉ូដែល
 
-### ការត្រួតពិនិត្យជំនួស
+### ការគ្រប់គ្រងកំណែ
 
-តាមដានជំនាន់ម៉ូឌែលនៅក្នុងការកំណត់រចនាសម្ព័ន្ធកម្មវិធីរបស់អ្នក ឬ IaC។ JSON នេះគឺជាគំរូដែលកំណត់ដោយកម្មវិធីមិនមែនជាស្កីម៉ាទិន្នន័យម៉ូឌែល AZD built-in ទេ; ត្រូវអនុវត្តន៍ និងតំឡើង fallback ដោយច្បាស់សូវ៉ែៈ
+តាមដានកំណែម៉ូដែលក្នុងការកំណត់រចនាសម្ព័ន្ធកម្មវិធី ឬ IaC របស់អ្នក។ JSON នេះជាឧទាហរណ៍ដែលកំណត់ដោយ **កម្មវិធី**, មិនមែនជាគ្រោងការណ៍ម៉ូដែល AZD ដែលមានស្រាប់ទេ; ត្រូវអនុវត្ត និងដាក់ពង្រាយ fallback ដោយច្បាស់លាស់៖
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-### ការអាប់ដេតម៉ូឌែល
+### ការធ្វើបច្ចុប្បន្នភាពម៉ូដែល
 
-ប្រើ AZD hook សម្រាប់ត្រួតពិនិត្យភាពមានរដ្ឋបាលដែលអាចអានតែតែម្តងបន្ទាប់មកធ្វើអាប់ដេត IaC ហើយ provision វា៖
+ប្រើ AZD hook ដើម្បីពិនិត្យភាពអាចប្រើបានដោយមិនកែប្រែអ្វី បន្ទាប់មកធ្វើបច្ចុប្បន្នភាព IaC ហើយផ្តល់ធនធាន៖
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-ប្រតិបត្តិ `azd up` **ក្រៅ** នៃ hook ដើម្បីអនុវត្តការផ្លាស់ប្ដូរហេដ្ឋារចនាសម្ព័ន្ធម៉ូឌែល និងតំឡើងកូដ។ មិនធ្វើការហៅ `azd deploy` ពី hook `predeploy` ទេ៖ វាអាចធ្វើឲ្យហៅ hook ម្តងទៀត។ `azd deploy --timeout 1800` ពង្រីកពេលវេលាកំណត់សម្រាប់ការតំឡើងកម្មវិធី; វាមិនធ្វើអាប់ដេតធនធាន Bicep ទេ។
+ដំណើរការ `azd up` **នៅខាងក្រៅ** hook ដើម្បីអនុវត្តហេដ្ឋារចនាសម្ព័ន្ធម៉ូដែលដែលបានផ្លាស់ប្តូរ និងដាក់ពង្រាយកូដ។ កុំហៅ `azd deploy` ពី `predeploy` hook៖ វានឹងបង្កឱ្យ hook ដដែលដំណើរការឡើងវិញដោយវដ្ត។ `azd deploy --timeout 1800` ពង្រីករយៈពេលអស់ពេលនៃការដាក់ពង្រាយកម្មវិធី; វាមិនធ្វើបច្ចុប្បន្នភាពធនធាន Bicep ទេ។
 
-### ការធ្វើតេស្ត A/B
+### ការសាកល្បង/B
 
-ឧបករណ៍ធនធានបង្ហាញខាងក្រោមជ្រើសរើសឈ្មោះ និងសមត្ថភាពតំឡើង; វាបង្កើត **តែមួយ** ការតំឡើង មិនមែនជាការធ្វើតេស្ត A/B ទេ។ សម្រាប់ការជំពាក់ការពិត provision ទ្រទ្រង់តំឡើងពីរដែលដាច់ជិតគ្នា បែបផែនផ្លូវការសំណើបញ្ជាការទៅកាន់រៀងៗខ្លួន ហើយប្រៀបធៀបគុណភាព, ពេលពិត, និងថ្លៃដើម។ វាសន្មតជាមួយ `openAi` ពីគំរូគណនី៖
+ធនធានជាឧទាហរណ៍ខាងក្រោមជ្រើសរើសឈ្មោះការដាក់ពង្រាយ និងសមត្ថភាព; វាបង្កើត **ការដាក់ពង្រាយមួយ** មិនមែនការសាកល្បង A/B ទេ។ សម្រាប់ការសាកល្បងពិត សូមផ្តល់ធនធានដាក់ពង្រាយពីរដាច់ដោយឡែក បញ្ជូនសំណើមួយចំណែកដែលបានគ្រប់គ្រងទៅកាន់ធនធាននីមួយៗ ហើយប្រៀបធៀបគុណភាព ភាពយឺតយ៉ាវ និងថ្លៃដើម។ វាសន្មតថាមាន `openAi` ពីឧទាហរណ៍គណនី៖
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## ការពិចារណាសម្រាប់ការផលិត
+## ការពិចារណាសម្រាប់បរិស្ថានផលិតកម្ម
 
-### ការធ្វើផែនការការសមត្ថភាព
+### ការរៀបចំផែនការសមត្ថភាព
 
-គណនាសមត្ថភាពត្រូវការតាមបែបបទប្រើប្រាស់៖
+គណនាសមត្ថភាពដែលត្រូវការដោយផ្អែកលើលំនាំប្រើប្រាស់៖
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-លទ្ធផលរំពឹងទុក៖ `Required capacity: 9100 TPM`។ ជាមួយសមត្ថភាព 1,000-TPM សូមបត់ពងទៅយ៉ាងហោចណាស់បន្ទាប់ពី `10` ហើយបន្ទាប់មកពិនិត្យការប៉ាន់ស្មាន RPM និងកម្រិតសេវាកម្មជាក់លាក់ (រួមបញ្ចូលថវិការចេញផលលទ្ធផលដែលបានស្នើសុំ)។ ការប៉ាន់ស្មានតម្រូវការ token នេះមិនមែនជាការធានាថាមិនរងការកាត់កំលាំងទេ។
+លទ្ធផលរំពឹងទុក៖ `Required capacity: 9100 TPM`. ចែកនឹង/SKU របស់ម៉ូដែលដែលបានជ្រើសរើស
+TPM ក្នុងមួយឯកតាដែលបានចងក្រងជាឯកសារ បង្គត់ឡើង ហើយផ្ទៀងផ្ទាត់ RPM និងការប៉ាន់ប្រមាណអត្រាកំណត់របស់សេវាកម្ម
+រួមទាំងថវិកាលទ្ធផលដែលបានស្នើសុំផងដែរ។ ការប៉ាន់ប្រមាណនេះមិនធានាថានឹងមិនមានការកាត់បន្ថយល្បឿនទេ។
 
-### ការកំណត់តម្លៃ Auto-scaling
+### ការកំណត់រចនាសម្ព័ន្ធធ្វើមាត្រដ្ឋានស្វ័យប្រវត្តិ
 
-កំណត់ Auto-scaling សម្រាប់ Container Apps៖
+កំណត់រចនាសម្ព័ន្ធការធ្វើមាត្រដ្ឋានស្វ័យប្រវត្តិសម្រាប់ Container Apps៖
 
-**ធនធានអំបិល៖** បញ្ចូលការកំណត់ `template.scale` ទៅក្នុង Container App ពេញលេញជាមួយទីតាំង, បរិយាកាសគ្រប់គ្រង, រូបភាព container, ធនធាន និង ingress ។ កំណើនរូបភាពមិនបន្ថែមកំណត់ត្រាម៉ូឌែលឡើយ។
+**ធនធានមួយផ្នែក:** បញ្ចូល `template.scale` ការកំណត់ទាំងនេះទៅក្នុង Container App ពេញលេញដែលមានទីតាំង បរិស្ថានដែលគ្រប់គ្រង រូបភាព container ធនធាន និង ingress។ ការធ្វើមាត្រដ្ឋានចំនួន replica មិនបង្កើនកូតាម៉ូដែលទេ។
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -333,11 +348,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### ការបន្ថយថ្លៃ
+### ការបង្កើនប្រសិទ្ធភាពថ្លៃដើម
 
-អនុវត្តការគ្រប់គ្រងថ្លៃ៖
+អនុវត្តការគ្រប់គ្រងថ្លៃដើម៖
 
-**ធនធានថវិកាបង្ហាញ៖** កំណត់ `budgetStartDate` ជាថ្ងៃទីមួយនៃខែបច្ចុប្បន្នក្នុង UTC (ឧទាហរណ៍ `2026-11-01T00:00:00Z` សម្រាប់ការពិនិត្យនេះ), ហើយជំនួសអាសយដ្ឋានទំនាក់ទំនង។ ការចាប់ផ្តើមត្រូវបំពេញលក្ខខណ្ឌកាលបរិច្ឆេទបច្ចុប្បន្នរបស់សេវា។ ថវិកាធ្វើការជូនដំណឹងពីទិន្នន័យចំណាយយឺត; វាមិនដើម្បីបញ្ឈប់ការចំណាយទេ។
+**ធនធានថវិកាជាឧទាហរណ៍:** កំណត់ `budgetStartDate` ជាថ្ងៃដំបូងនៃខែបច្ចុប្បន្នតាម UTC (ឧទាហរណ៍ `2026-11-01T00:00:00Z` សម្រាប់ការពិនិត្យនេះ)ហើយជំនួសអាសយដ្ឋានទំនាក់ទំនង។ ថ្ងៃចាប់ផ្តើមត្រូវតែបំពេញតាមលក្ខខណ្ឌកាលបរិច្ឆេទបច្ចុប្បន្នរបស់សេវាកម្ម។ ថវិកាផ្ញើការជូនដំណឹងដោយផ្អែកលើទិន្នន័យវិក្កយបត្រដែលមកយឺត; វាមិនបញ្ឈប់ការចំណាយទេ។
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## ការត្រួតពិនិត្យ និងចុះមើល
+## ការត្រួតពិនិត្យ និងការសង្កេតមើល
 
-### ចូលរួម Application Insights
+### ការរួមបញ្ចូល Application Insights
 
-កំណត់ការត្រួតពិនិត្យសម្រាប់ការងារ AI៖
+កំណត់ការត្រួតពិនិត្យសម្រាប់បន្ទុកការងារ AI៖
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-រង្វង់ធនធាននោះសន្មត `applicationInsightsName`, `location`, និង `logAnalyticsWorkspace` ដែលមានស្រាប់។ វាបង្កើតការត្រួតពិនិត្យប៉ុន្តាមិនចាក់បញ្ចូលកម្មវិធីឬបង្កើតម៉េត្រិកផ្ទាល់ខ្លួនទេ។
+ឃ្លាបំណែកធនធាននេះសន្មតថាមាន `applicationInsightsName`, `location`និង `logAnalyticsWorkspace`ដែលមានស្រាប់។ វាផ្តល់ធនធានសម្រាប់ការត្រួតពិនិត្យ ប៉ុន្តែមិនដាក់ instrumentation ក្នុងកម្មវិធី ឬបង្កើត metric ផ្ទាល់ខ្លួនទេ។
 
-### ម៉េត្រិកផ្ទាល់ខ្លួន
+### ម៉ែត្រផ្ទាល់ខ្លួន
 
-តាមដានម៉េត្រិកជាក់លាក់សម្រាប់ AI៖
+តាមដានម៉ែត្រជាក់លាក់របស់ AI៖
 
-ប្រើ [ការចែកចាយ Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python) ដែលគាំទ្រ, មិនប្រើ SDK Python `applicationinsights` ចាស់។ តំឡើង `azure-monitor-opentelemetry`, កំណត់ `APPLICATIONINSIGHTS_CONNECTION_STRING`, ហើយចាប់ផ្តើមម្តងនៅពេលចាប់ផ្តើមកម្មវិធី៖
+ប្រើ [Azure Monitor OpenTelemetry distribution ដែលគាំទ្រ](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)មិនមែន `applicationinsights` Python SDK ចាស់ទេ។ ដំឡើង `azure-monitor-opentelemetry`កំណត់រចនាសម្ព័ន្ធ `APPLICATIONINSIGHTS_CONNECTION_STRING`ហើយចាប់ផ្ដើមប្រើតែម្តងនៅពេលចាប់ផ្ដើមកម្មវិធី៖
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-នេះបង្ហាញការបញ្ចេញ Attribute មិនមែនជាការចាក់បញ្ចូលពេលហៅម៉ូឌែលពិតទេ។ រមួសសំណើពិតជាមួយ span ដើម្បីវាស់រយៈពេលរបស់វា; ពិនិត្យ `dependencies`/`traces` នៅក្នុង Application Insights។ កុំផ្ញើ prompt, ប្រតិកម្ម, key, ឬសារ exception ដើមដែលមានទិន្នន័យទន់ភ្លន់។
+នេះបង្ហាញពីការបញ្ចេញ attribute មិនមែនការដាក់ instrumentation លើការហៅម៉ូដែលពិតប្រាកដទេ។ រុំព័ទ្ធសំណើពិតក្នុង span ដើម្បីវាស់រយៈពេលរបស់វា; ពិនិត្យ `dependencies`/`traces` ក្នុង Application Insights។ កុំផ្ញើ prompt ចម្លើយ key ឬសារកំហុសដើមដែលមានទិន្នន័យរសើប។
 
 ### ការត្រួតពិនិត្យសុខភាព
 
-អនុវត្តការត្រួតពិនិត្យសុខភាពសេវ AI៖
+អនុវត្តការត្រួតពិនិត្យសុខភាពសេវាកម្ម AI៖
 
-តំឡើង `fastapi`, `uvicorn`, `httpx`, និង `azure-identity`។ កំណត់អថេរចំណុចបញ្ចប់/ការតំឡើងខាងលើនិងផ្តល់សិទ្ធិ `Cognitive Services OpenAI User` សម្រាប់អ្នកហៅ។ នេះគឺជា **probe readiness** ប្រើ Azure OpenAI v1 data plane ជាមួយ Entra ID; វាធ្វើឲ្យហៅម៉ូឌែលដែលគិតថ្លៃបាន។ ប្រតិបត្តិដោយ `uvicorn health:app` បន្ទាប់ពីរក្សាទុកជា `health.py`។ ប្រើការត្រួតពិនិត្យ liveness ស្រាលៗផ្សេងទៀត កំណត់ rate-limit/cache លទ្ធផល readiness ហើយកុំបង្ហាញផ្លូវនេះសាធារណៈដោយគ្មានការត្រួតពិនិត្យចូល។
+ដំឡើង `fastapi`, `uvicorn`, `httpx`និង `azure-identity`. កំណត់ endpoint/ទៅកាន់អថេរដាក់ពង្រាយខាងលើ ហើយផ្តល់សិទ្ធិឱ្យអ្នកហៅ `Cognitive Services OpenAI User`. ការត្រួតពិនិត្យ **ភាពរួចរាល់** នេះប្រើ data plane របស់ Azure OpenAI v1 ជាមួយ Entra ID; វាហៅម៉ូដែលដែលមានការគិតថ្លៃ។ ដំណើរការជាមួយ `uvicorn health:app` បន្ទាប់ពីរក្សាទុកជា `health.py`។ ប្រើការត្រួតពិនិត្យ liveness ស្រាលដាច់ដោយឡែក កំណត់អត្រា/ទុកលទ្ធផលភាពរួចរាល់ក្នុងឃ្លាំងសម្ងាត់ ហើយកុំបង្ហាញ route នេះជាសាធារណៈ ដោយគ្មានការគ្រប់គ្រងការចូលប្រើ។
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-រំពឹងថា: `GET /health/ai-models` ត្រឡប់ `200 {"status":"healthy"}` នៅពេលតំឡើង chat ត្រូវបានកំណត់អាចប្រើបាន, ឬ `503` ដោយមិនបង្ហាញព័ត៌មាន upstream។ ការបញ្ជីការតំឡើងគឺជាសកម្មភាពការគ្រប់គ្រង ហើយមិនមែនជា probe សុខភាព data-plane ត្រឹមត្រូវទេ។
+លទ្ធផលរំពឹងទុក៖ `GET /health/ai-models` ត្រឡប់ `200 {"status":"healthy"}` នៅពេលការដាក់ពង្រាយ chat ដែលបានកំណត់រចនាសម្ព័ន្ធអាចប្រើបាន ឬ `503` ដោយមិនបង្ហាញព័ត៌មានលម្អិតពីប្រព័ន្ធខាងលើ។ ការរាយបញ្ជីការដាក់ពង្រាយគឺជាប្រតិបត្តិការលើ management plane ហើយមិនមែនជាការត្រួតពិនិត្យសុខភាព data plane ដែលត្រឹមត្រូវទេ។
 
 ## ជំហានបន្ទាប់
 
-1. **ពិនិត្យមើល [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md)** សម្រាប់លំនាំបញ្ចូលសេវា
-2. **បញ្ចប់ [AI Workshop Lab](ai-workshop-lab.md)** សម្រាប់បទពិសោធន៍អនុវត្តន៍
-3. **អនុវត្ត [Production AI Practices](../chapter-08-production/production-ai-practices.md)** សម្រាប់ការតំឡើងសហគ្រាស
-4. **ស្វែងយល់ [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md)** សម្រាប់បញ្ហានិងដំណោះស្រាយទូទៅ
+1. **ពិនិត្យ [មគ្គុទ្ទេសក៍ការរួមបញ្ចូល Microsoft Foundry](microsoft-foundry-integration.md)** សម្រាប់លំនាំរួមបញ្ចូលសេវាកម្ម
+2. **បញ្ចប់ [មន្ទីរពិសោធន៍សិក្ខាសាលា AI](ai-workshop-lab.md)** ដើម្បីទទួលបានបទពិសោធន៍អនុវត្តផ្ទាល់
+3. **អនុវត្ត [ការអនុវត្ត AI សម្រាប់បរិស្ថានផលិតកម្ម](../chapter-08-production/production-ai-practices.md)** សម្រាប់ការដាក់ពង្រាយក្នុងសហគ្រាស
+4. **ស្វែងយល់ពី [មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** សម្រាប់បញ្ហាដែលជួបញឹកញាប់
 
 ## ធនធាន
 
-- [Microsoft Foundry Models Model Availability](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps Scaling](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [AI Model Cost Optimization](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [ភាពអាចរកបានរបស់ម៉ូដែល Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [ឯកសារ Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [ការធ្វើមាត្រដ្ឋាន Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [ការបង្កើនប្រសិទ្ធភាពថ្លៃដើមម៉ូដែល AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
 **ការរុករកជំពូក:**
 - **📚 ទំព័រដើមវគ្គសិក្សា**: [AZD សម្រាប់អ្នកចាប់ផ្តើម](../../README.md)
-- **📖 ជំពូកបច្ចុប្បន្ន**: ជំពូក 2 - ការអភិវឌ្ឍ AI ជាមុន
-- **⬅️ មុន**: [AI Agents](agents.md)
-- **➡️ បន្ទាប់**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 ជំពូកបន្ទាប់**: [ជំពូក 3: ការកំណត់រចនាសម្ព័ន្ធ](../chapter-03-configuration/configuration.md)
+- **📖 ជំពូកបច្ចុប្បន្ន**: ជំពូកទី 2 - ការអភិវឌ្ឍន៍ផ្តោតលើ AI
+- **⬅មុន**: [AI Agents](agents.md)
+- **➡បន្ទាប់**: [មន្ទីរពិសោធន៍សិក្ខាសាលា AI](ai-workshop-lab.md)
+- **🚀 ជំពូកបន្ទាប់**: [ជំពូកទី 3៖ ការកំណត់រចនាសម្ព័ន្ធ](../chapter-03-configuration/configuration.md)
 
 ---
 
