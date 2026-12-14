@@ -1,40 +1,42 @@
-# Capítulo 1: Fundamentos y Comienzo Rápido
+# Capítulo 1: Fundamentos e inicio rápido
 
-**📚 Curso**: [AZD Para Principiantes](../../README.md) | **⏱️ Duración**: 75-120 minutos incluyendo el primer despliegue; ejercicios adicionales tardan más | **⭐ Complejidad**: Principiante
+**📚 Curso**: [AZD para principiantes](../../README.md) | **⏱️ Duración**: 75-120 minutos, incluido el primer despliegue; los ejercicios adicionales llevan más tiempo | **⭐ Complejidad**: Principiante
 
 ---
 
-## Resumen
+## Descripción general
 
-Este capítulo introduce los fundamentos de Azure Developer CLI (azd). Aprenderás conceptos básicos, instalarás las herramientas y desplegarás tu primera aplicación en Azure.
+Este capítulo presenta Azure Developer CLI (azd) y sus conceptos fundamentales. Aprenderás los conceptos básicos, instalarás las herramientas y desplegarás tu primera aplicación en Azure.
 
-> Objetivo de revisión de comandos y configuración: `azd 1.37.2` (noviembre 2026). No se ejecutó provisión en vivo de Azure durante la revisión.
+> **Alcance de la revisión:** Los comandos del capítulo se revisaron con `azd 1.37.2` en noviembre.
+> La [validación independiente de los ejemplos de diciembre](../../examples/VALIDATION.md) usa
+> `azd 1.40.2` e incluye algunas comprobaciones en Azure en vivo, no todos los fragmentos de las lecciones.
 
-## Objetivos de Aprendizaje
+## Objetivos de aprendizaje
 
 Al completar este capítulo, podrás:
-- Entender qué es Azure Developer CLI y cómo se diferencia de Azure CLI
+- Entender qué es Azure Developer CLI y en qué se diferencia de Azure CLI
 - Instalar y configurar AZD en tu plataforma
 - Desplegar tu primera aplicación en Azure con `azd up`
-- Limpiar recursos con `azd down`
+- Limpiar los recursos con `azd down`
 
 ---
 
 ## 📚 Lecciones
 
-| # | Lección | Descripción | Tiempo |
+| # | Lección | Descripción | Duración |
 |---|--------|-------------|------|
-| 1 | [Conceptos Básicos de AZD](azd-basics.md) | Conceptos clave, terminología y estructura del proyecto | 15 min |
-| 2 | [Instalación y Configuración](installation.md) | Guías de instalación específicas por plataforma | 10 min |
-| 3 | [Tu Primer Proyecto](first-project.md) | Práctica: Desplegar una aplicación web en Azure | 20 min |
-| 4 | [Agrega Tu Propia App](bring-your-own-app.md) | Añadir azd a un proyecto existente que ya tienes | 15 min |
-| 5 | [Contenedores de Desarrollo y Codespaces](dev-containers.md) | Entornos azd reproducibles con contenedores de desarrollo | 15 min |
+| 1 | [Conceptos básicos de AZD](azd-basics.md) | Conceptos básicos, terminología y estructura del proyecto | 15 min |
+| 2 | [Instalación y configuración](installation.md) | Guías de instalación específicas para cada plataforma | 10 min |
+| 3 | [Tu primer proyecto](first-project.md) | Práctica: desplegar una aplicación web en Azure | 20 min |
+| 4 | [Usa tu propia aplicación](bring-your-own-app.md) | Añade azd a un proyecto existente | 15 min |
+| 5 | [Contenedores de desarrollo y Codespaces](dev-containers.md) | Entornos azd reproducibles con contenedores de desarrollo | 15 min |
 
 ---
 
-## ✅ Empieza Aquí: Valida Tu Configuración
+## ✅ Empieza aquí: valida tu configuración
 
-Antes de comenzar, confirma que tu máquina local esté lista para la plantilla del Capítulo 1:
+Antes de empezar, confirma que tu equipo local está listo para la plantilla del capítulo 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Antes de comenzar, confirma que tu máquina local esté lista para la plantilla 
 bash ./validate-setup.sh
 ```
 
-Si el script informa de herramientas faltantes, soluciona eso primero y luego continúa con el capítulo.
+Si el script indica que faltan herramientas, instálalas primero y luego continúa con el capítulo.
 
 ---
 
-## 🚀 Comienzo Rápido
+## 🚀 Inicio rápido
+
+Ejecuta estos comandos de Bash desde la raíz del repositorio con Docker en ejecución. Usa el
+ejemplo local de Flask mantenido; las plantillas antiguas de tareas pendientes están archivadas.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Respuesta de estado esperada: HTTP 200 con `"status": "healthy"`. Sigue la
+[guía del ejemplo](../../../../examples/container-app/simple-flask-api) para comprobar las operaciones CRUD.
+Confirma la eliminación de los recursos en Azure; no uses force ni purge como opción predeterminada.
 
 ---
 
-## ✅ Criterios de Éxito
+## ✅ Criterios de éxito
 
-Después de completar este capítulo, deberías ser capaz de:
+Al completar este capítulo, deberías poder:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,15 +101,15 @@ azd down --force --purge # Cleans up resources
 
 | Dirección | Capítulo |
 |-----------|---------|
-| **Siguiente** | [Capítulo 2: Desarrollo con IA Primero](../chapter-02-ai-development/README.md) |
-| **Saltar a** | [Capítulo 3: Configuración](../chapter-03-configuration/README.md) |
+| **Siguiente** | [Capítulo 2: Desarrollo con IA como prioridad](../chapter-02-ai-development/README.md) |
+| **Ir a** | [Capítulo 3: Configuración](../chapter-03-configuration/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Hoja de Referencia de Comandos](../../resources/cheat-sheet.md)
-- [Preguntas Frecuentes](../../resources/faq.md)
+- [Hoja de referencia de comandos](../../resources/cheat-sheet.md)
+- [Preguntas frecuentes](../../resources/faq.md)
 - [Glosario](../../resources/glossary.md)
 
 ---

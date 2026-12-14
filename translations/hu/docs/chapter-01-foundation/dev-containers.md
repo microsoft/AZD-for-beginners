@@ -1,42 +1,42 @@
-# Dev konténerek és GitHub Codespaces az azd-hez
+# Dev Containerek és GitHub Codespaces az azd-hez
 
-**Fejezet navigáció:**
-- **📚 Tanfolyam kezdőlap**: [AZD kezdőknek](../../README.md)
-- **📖 Aktuális fejezet**: 1. fejezet - Alapok és gyors kezdet
-- **⬅️ Előző**: [Hozd a saját alkalmazásod](bring-your-own-app.md)
-- **🚀 Következő fejezet**: [2. fejezet: AI-első fejlesztés](../chapter-02-ai-development/README.md)
+**Fejezetnavigáció:**
+- **📚 A kurzus főoldala**: [AZD kezdőknek](../../README.md)
+- **📖 Aktuális fejezet**: 1. fejezet – Alapok és gyors kezdés
+- **⬅️ Előző**: [Hozd a saját alkalmazásodat](bring-your-own-app.md)
+- **🚀 Következő fejezet**: [2. fejezet: AI-központú fejlesztés](../chapter-02-ai-development/README.md)
 
-> Parancs- és konfiguráció-ellenőrzés célpontja: `azd 1.37.2` (2026. november). Konténerépítések és Azure telepítések nem voltak végrehajtva ezen ellenőrzés részeként.
+> A parancsok és a konfiguráció felülvizsgálatának célja: `azd 1.37.2` (2026. november). A felülvizsgálat részeként nem futtattunk konténerbuildeket és Azure-környezetbe történő telepítéseket.
 
 ## Bevezetés
 
-Az azd, a megfelelő nyelvi futtatókörnyezet, a Docker és az Azure CLI telepítése minden gépen nehézkes — és ez az első számú oka annak, hogy egy "nálam működik" oktatóanyag nem működik másnál. Egy **dev konténer** ezt úgy oldja meg, hogy az egész eszközláncodat egy fájlban írja le. Bárki, aki megnyitja a projektet VS Code-ban vagy GitHub Codespaces-ben, pontosan ugyanazt a környezetet kapja, az azd már telepítve van. Ez a lecke megmutatja, hogyan adj hozzá egyet.
+Az azd, a megfelelő nyelvi futtatókörnyezet, a Docker és az Azure CLI telepítése minden gépre macerás – és ez az első számú oka annak, hogy egy „nálam működik” oktatóanyag másoknál kudarcot vall. Egy **fejlesztői konténer** oldja meg ezt azzal, hogy egy fájlban leírja a teljes eszközkészletet. Bárki, aki VS Code-ban vagy GitHub Codespacesben nyitja meg a projektet, pontosan ugyanazt a környezetet kapja, az előre telepített azd-vel együtt. Ebben a leckében megmutatjuk, hogyan adhatsz hozzá egyet.
 
 ## Tanulási célok
 
-A lecke végére:
-- Megérted, mi az a dev konténer és miért segít az azd-vel
-- Hozzáadsz egy minimális `.devcontainer/devcontainer.json` fájlt egy projekthez
-- Beilleszted az azd-t, az Azure CLI-t és a Dockert Dev Container *funkcióként*
-- Megnyitod a projektet GitHub Codespaces-ben vagy VS Code-ban
+A lecke végére képes leszel:
+- megérteni, mi az a fejlesztői konténer, és miért hasznos az azd-hez
+- hozzáadni egy minimális `.devcontainer/devcontainer.json` elemet egy projekthez
+- azd-t, az Azure CLI-t és a Dockert tartalmazni Dev Container *feature-ökön keresztül*
+- megnyitni a projektet GitHub Codespacesben vagy VS Code-ban
 
 ## Tanulási eredmények
 
 A lecke elvégzése után képes leszel:
-- Szerződni egy `devcontainer.json` fájlt egy azd projekthez
-- Az azd és az Azure eszközöket telepítés nélkül hozzáadni
-- `azd up` futtatása konténerből vagy Codespace-ből
+- létrehozni egy `devcontainer.json` fájlt egy azd-projekthez
+- azd-t és Azure-eszközöket hozzáadni kézi telepítés nélkül
+- futtatni az `azd up` parancsot egy konténerből vagy Codespace-ből
 
 ---
 
-## Mi az a Dev konténer?
+## Mi az a fejlesztői konténer?
 
-A dev konténer egy Docker-alapú fejlesztőkörnyezet, amelyet egy `.devcontainer/devcontainer.json` fájl definiál a repódban. Ha megnyitod a projektet:
+A fejlesztői konténer egy Docker-alapú fejlesztői környezet, amelyet a tárolóban lévő `.devcontainer/devcontainer.json` fájl határoz meg. A projekt megnyitásakor:
 
-- **VS Code** (a Dev Containers kiegészítővel) felépíti a konténert és kapcsolódik hozzá.
-- **GitHub Codespaces** ugyanazt a konténert építi fel a felhőben, és böngésző-alapú szerkesztőt biztosít.
+- **a VS Code** (a Dev Containers bővítménnyel) felépíti a konténert, majd csatlakozik hozzá.
+- **a GitHub Codespaces** ugyanazt a konténert építi fel a felhőben, és böngészőalapú szerkesztőt biztosít.
 
-Akárhogy is, minden közreműködő azonos eszközöket kap — nincs "telepítetted az azd-t?" hibaelhárítás.
+Mindkét esetben minden közreműködő ugyanazokat az eszközöket kapja – nincs szükség a „telepítetted az azd-t?” jellegű hibakeresésre.
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## 1. lépés: Készítsd el a devcontainer fájlt
+## 1. lépés: A devcontainer fájl létrehozása
 
-Készítsd el a `.devcontainer/devcontainer.json` fájlt a projekt gyökerében:
+Hozd létre a `.devcontainer/devcontainer.json` fájlt a projekt gyökérkönyvtárában:
 
 ```json
 {
@@ -58,7 +58,7 @@ Készítsd el a `.devcontainer/devcontainer.json` fájlt a projekt gyökerében:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Készítsd el a `.devcontainer/devcontainer.json` fájlt a projekt gyökerében:
 }
 ```
 
-Mit csinál mindegyik rész:
+Az egyes részek feladata:
 
-| Kulcs | Cél |
+| Kulcs | Rendeltetés |
 |-----|---------|
-| `image` | A konténer alap operációs rendszere |
-| `features` | Előre összeállított telepítők — itt: Azure CLI, **azd**, Docker, és Node.js |
-| `customizations.vscode.extensions` | Automatikusan telepíti az azd és Bicep VS Code kiegészítőket |
-| `forwardPorts` | Kinyitja az alkalmazás portját a böngésződnek |
-| `postCreateCommand` | Egyszer lefut a konténerépítés után (itt egy egészségellenőrzés) |
+| `image` | A konténer alapjául szolgáló operációs rendszer |
+| `features` | Előre elkészített telepítők – itt: Azure CLI, **azd**, Docker és Node.js |
+| `customizations.vscode.extensions` | Automatikusan telepíti az azd és a Bicep VS Code-bővítményeket |
+| `forwardPorts` | Elérhetővé teszi az alkalmazás portját a böngésző számára |
+| `postCreateCommand` | A konténer felépítése után egyszer fut le (itt egy alapvető ellenőrzés) |
 
-> A funkció verziója (`azd:0`) és a telepített CLI verzió eltérő. Állítsd be a funkció `version` opcióját `"1.37.2"`-ra a CLI rögzítéséhez; ne használj CLI verziót címkeként.
+> A feature verziója (`azd:0`) és a telepített CLI-verzió nem azonos. Állítsd be a feature `version` beállítását erre: `"1.40.2"` a CLI-verzió rögzítéséhez; a feature címkéjeként ne használj CLI-verziót. Ezt a rögzített verziót 2026. december 10-én frissítettük; a fenti, novemberi felülvizsgálat továbbra is történeti adat.
+
+A kurzus tárolója a közzétett Python 3.15-ös/Debian Bookworm fejlesztői
+lemezképet és a Node.js 26 LTS-t használja. Az alkalmazás lemezképeit külön teszteltük;
+ez nem tanúsítja a Codespaces- vagy Dev Containers-feature-ök teljes körű buildjét.
 
 ---
 
-## 2. lépés: Illeszd a funkciót az alkalmazásod nyelvéhez
+## 2. lépés: A feature alkalmazás nyelvéhez igazítása
 
-Cseréld le a `node` funkciót arra, amit az alkalmazásod használ:
+Cseréld le a `node` feature-t arra, amelyet az alkalmazásod használ:
 
 ```jsonc
 // Python project
@@ -107,34 +111,47 @@ Cseréld le a `node` funkciót arra, amit az alkalmazásod használ:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Tartsd meg a `docker-in-docker`-t, amikor helyben készítesz képeket. Egy konfigurált távoli ACR build (`docker.remoteBuild: true`) alternatíva; az hoszttípus önmagában nem mindig igényel helyi Dockert.
+Tartsd meg a `docker-in-docker` beállítást, amikor helyben építesz lemezképeket. A távoli ACR-build konfigurálása (`docker.remoteBuild: true`) alternatíva; a gazdagép típusa önmagában nem minden esetben teszi szükségessé a helyi Dockert.
 
 ---
 
-## 3. lépés: Nyisd meg
+## 3. lépés: Megnyitás
 
 **VS Code-ban:**
-1. Telepítsd a **Dev Containers** kiegészítőt.
+1. Telepítsd a **Dev Containers** bővítményt.
 2. Nyisd meg a projekt mappáját.
-3. Kattints a **Reopen in Container**-re, amikor kéri (vagy futtasd a *Dev Containers: Reopen in Container* parancsot).
+3. Kattints a **Újranyitás konténerben** lehetőségre, amikor megjelenik (vagy futtasd a *Dev Containers: Újranyitás konténerben*).
 
-**GitHub Codespaces-ben:**
-1. Pushold a repót GitHubra.
-2. Kattints a **Code → Codespaces → Create codespace on main** lehetőségre.
-3. Várd meg, míg a konténer összeáll — az azd használatra kész a terminálban.
+**A GitHub Codespacesben:**
+1. Told fel a repót a GitHubra.
+2. Kattints a **Code → Codespaces → Create codespace on main**.
+3. Várd meg, amíg felépül a konténer – az azd már használatra kész a terminálban.
+
+Ha a tároló létrehozás utáni parancsa TLS-kézfogási hiba miatt nem tudja letölteni a Python-csomagokat,
+először ellenőrizd a hálózati kapcsolatot, és tájékozódj a szervezeted útmutatásairól.
+Ha megbízol a nyilvános Tsinghua PyPI-tükörben, és jogosult vagy használni,
+próbáld meg egyszer újra futtatni a parancsot a konténer termináljában, a konténer
+konfigurációjának módosítása nélkül:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Ez a harmadik fél tükréhez küldi a csomagkéréseket, és bekapcsolva hagyja a TLS
+ellenőrzését. Ez egy választható kerülőmegoldás, nem követelmény.
 
 ---
 
 ## 4. lépés: Telepítés a konténerből
 
-A konténer előre telepíti az azd-t, így a normál munkafolyamat egyszerűen működik:
+Az azd előre telepítve van a konténerben, így a szokásos munkafolyamat egyszerűen működik:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Miért `--use-device-code`?** Egy távoli konténerben vagy Codespace-ben nincs helyi böngésző átirányításhoz, ezért az eszközkódos bejelentkezés a megbízható út. Egy kódot fogsz beilleszteni egy böngészőfülbe a bejelentkezés befejezéséhez.
+> **Miért `--use-device-code`?** Távoli konténerben vagy Codespace-ben nincs helyi böngésző, amelyre át lehetne irányítani, ezért az eszközkóddal történő bejelentkezés a megbízható megoldás. A bejelentkezés befejezéséhez egy kódot kell beillesztened a böngésző egyik lapjára.
 
 ---
 
@@ -142,19 +159,19 @@ azd up
 
 | Buktató | Megoldás |
 |---------|-----|
-| `azd up` nem tud képet építeni | Add hozzá a `docker-in-docker` funkciót |
-| Böngészős bejelentkezés beragad Codespaces-ben | Használd a `azd auth login --use-device-code` |
-| Az eszközök különböznek a csapattagok között | Rögzítsd a CLI-t az azd funkció `version` opcióján keresztül és rögzítsd a nyelvi futtatókörnyezeteket |
-| Az alkalmazás nem érhető el a böngészőben | Add hozzá a portot az `forwardPorts`-hez |
+| `azd up` nem tud lemezképet építeni | Add hozzá az `docker-in-docker` feature-t |
+| A böngészős bejelentkezés elakad Codespacesben | Használd a következőt: `azd auth login --use-device-code` |
+| Eltérnek az eszközök a csapattagok között | Rögzítsd a CLI-verziót az azd feature `version` beállításával, a nyelvi futtatókörnyezetek verzióját pedig külön rögzítsd |
+| Az alkalmazás nem érhető el a böngészőben | Add hozzá a portot a `forwardPorts` |
 
 ---
 
 ## Összefoglalás
 
-- Egy dev konténer reprodukálhatóvá teszi az azd eszközláncodat mindenki számára.
-- Add hozzá az azd-t, az Azure CLI-t és a Dockert Dev Container *funkciókon* keresztül.
-- Illeszd a nyelvi funkciót az alkalmazásodhoz, és tartsd meg a `docker-in-docker`-t konténer hosztoknak.
-- Használj eszközkódos bejelentkezést Codespaces alatt.
+- A fejlesztői konténer mindenki számára reprodukálhatóvá teszi az azd eszközkészletét.
+- Add hozzá az azd-t, az Azure CLI-t és a Dockert a Dev Container *feature-ökön keresztül*.
+- Igazítsd a nyelvi feature-t az alkalmazásodhoz, és tartsd meg a `docker-in-docker` beállítást konténeres gazdagépeken.
+- Codespacesben futtatva használj eszközkódos bejelentkezést.
 
 ---
 
@@ -162,16 +179,16 @@ azd up
 
 | Irány | Erőforrás |
 |-----------|----------|
-| **Előző** | [Hozd a saját alkalmazásod](bring-your-own-app.md) |
-| **Fejezet kezdőlap** | [1. fejezet: Alapok és gyors kezdet](README.md) |
-| **Következő fejezet** | [2. fejezet: AI-első fejlesztés](../chapter-02-ai-development/README.md) |
+| **Előző** | [Hozd a saját alkalmazásodat](bring-your-own-app.md) |
+| **A fejezet főoldala** | [1. fejezet: Alapok és gyors kezdés](README.md) |
+| **Következő fejezet** | [2. fejezet: AI-központú fejlesztés](../chapter-02-ai-development/README.md) |
 
 ## 📖 Kapcsolódó források
 
 - [Telepítés és beállítás](installation.md)
-- [Parancs gyors referenciasheet](../../resources/cheat-sheet.md)
-- [Hivatalos Dev Containers specifikáció](https://containers.dev/)
-- [azd Dev Container funkció](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Parancsok gyors áttekintése](../../resources/cheat-sheet.md)
+- [A Dev Containers hivatalos specifikációja](https://containers.dev/)
+- [azd Dev Container feature](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

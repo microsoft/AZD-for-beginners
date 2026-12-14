@@ -12,8 +12,8 @@
     "language_code": "kn"
   },
   "README.md": {
-    "original_hash": "7d76d299c366c5dc2fda84482bcaab5b",
-    "translation_date": "2026-12-10T18:45:04+00:00",
+    "original_hash": "8fb1a35bdc258c093c8e56fbaff4f724",
+    "translation_date": "2026-12-12T03:14:13+00:00",
     "source_file": "README.md",
     "language_code": "kn"
   },
@@ -30,8 +30,8 @@
     "language_code": "kn"
   },
   "changelog.md": {
-    "original_hash": "45f2542dffc811fc8e0c6cf7f4ab083b",
-    "translation_date": "2026-12-10T18:53:28+00:00",
+    "original_hash": "e9d006de429f913504ad41ee0c4bbf90",
+    "translation_date": "2026-12-12T03:20:16+00:00",
     "source_file": "changelog.md",
     "language_code": "kn"
   },
@@ -42,8 +42,8 @@
     "language_code": "kn"
   },
   "docs/chapter-01-foundation/README.md": {
-    "original_hash": "4d8c632d428c659c0bc2aa5be0c37792",
-    "translation_date": "2026-11-07T23:57:42+00:00",
+    "original_hash": "10fd0e5eb4a9e4e1babc88225539b8bb",
+    "translation_date": "2026-12-12T03:27:34+00:00",
     "source_file": "docs/chapter-01-foundation/README.md",
     "language_code": "kn"
   },
@@ -60,14 +60,14 @@
     "language_code": "kn"
   },
   "docs/chapter-01-foundation/dev-containers.md": {
-    "original_hash": "39ed05544aa414353f6c5abb07e40a9d",
-    "translation_date": "2026-11-08T00:02:21+00:00",
+    "original_hash": "06b0e8f0317de2c26ab62b3807160347",
+    "translation_date": "2026-12-12T03:28:05+00:00",
     "source_file": "docs/chapter-01-foundation/dev-containers.md",
     "language_code": "kn"
   },
   "docs/chapter-01-foundation/first-project.md": {
-    "original_hash": "a02b512d16367f948363b2cd4d0512f0",
-    "translation_date": "2026-11-07T23:54:32+00:00",
+    "original_hash": "efa8dcdb5c2aaacdb7049b94e8d27907",
+    "translation_date": "2026-12-12T03:27:20+00:00",
     "source_file": "docs/chapter-01-foundation/first-project.md",
     "language_code": "kn"
   },
@@ -78,8 +78,8 @@
     "language_code": "kn"
   },
   "docs/chapter-02-ai-development/README.md": {
-    "original_hash": "1fd1cacdbeb46c66a77669e2bf598ec3",
-    "translation_date": "2026-12-10T19:09:21+00:00",
+    "original_hash": "75f3f64c9f99f7202930604e21625d4f",
+    "translation_date": "2026-12-12T03:25:30+00:00",
     "source_file": "docs/chapter-02-ai-development/README.md",
     "language_code": "kn"
   },
@@ -90,8 +90,8 @@
     "language_code": "kn"
   },
   "docs/chapter-02-ai-development/ai-model-deployment.md": {
-    "original_hash": "a90a5e8b15533bae7df5feb7675b073a",
-    "translation_date": "2026-12-10T19:15:28+00:00",
+    "original_hash": "40d124751a19fd2a7af1579bf020f28a",
+    "translation_date": "2026-12-12T03:26:13+00:00",
     "source_file": "docs/chapter-02-ai-development/ai-model-deployment.md",
     "language_code": "kn"
   },
@@ -108,8 +108,8 @@
     "language_code": "kn"
   },
   "docs/chapter-03-configuration/README.md": {
-    "original_hash": "f36eecda6a798bb2c817436462a691de",
-    "translation_date": "2026-11-07T23:53:51+00:00",
+    "original_hash": "87da148629a1835c6f263cb9a2651b8d",
+    "translation_date": "2026-12-12T03:23:53+00:00",
     "source_file": "docs/chapter-03-configuration/README.md",
     "language_code": "kn"
   },
@@ -126,8 +126,8 @@
     "language_code": "kn"
   },
   "docs/chapter-04-infrastructure/README.md": {
-    "original_hash": "047082d5c9a97c4947646fd1b5e6f6a8",
-    "translation_date": "2026-11-08T00:52:54+00:00",
+    "original_hash": "8c5faa7a43283cb9bc29fdc134a6b788",
+    "translation_date": "2026-12-12T03:24:13+00:00",
     "source_file": "docs/chapter-04-infrastructure/README.md",
     "language_code": "kn"
   },
@@ -150,8 +150,8 @@
     "language_code": "kn"
   },
   "docs/chapter-05-multi-agent/README.md": {
-    "original_hash": "5bbef9555e34f6ebdc22ea9a3e666f32",
-    "translation_date": "2026-12-10T19:06:54+00:00",
+    "original_hash": "2aff83c0cc8925454e865916f6afd2e8",
+    "translation_date": "2026-12-12T03:24:39+00:00",
     "source_file": "docs/chapter-05-multi-agent/README.md",
     "language_code": "kn"
   },
@@ -162,8 +162,8 @@
     "language_code": "kn"
   },
   "docs/chapter-06-pre-deployment/README.md": {
-    "original_hash": "b15d54054233a401323b0193e9de2df6",
-    "translation_date": "2026-11-07T23:32:43+00:00",
+    "original_hash": "73a077ac1dd31423f3c394f4863bf1d0",
+    "translation_date": "2026-12-12T03:26:36+00:00",
     "source_file": "docs/chapter-06-pre-deployment/README.md",
     "language_code": "kn"
   },
@@ -198,8 +198,8 @@
     "language_code": "kn"
   },
   "docs/chapter-07-troubleshooting/README.md": {
-    "original_hash": "2e9e7554805d195e10123113b87acdc6",
-    "translation_date": "2026-11-07T23:41:12+00:00",
+    "original_hash": "75d86398e0701a099a12b028607bbd8d",
+    "translation_date": "2026-12-12T03:24:55+00:00",
     "source_file": "docs/chapter-07-troubleshooting/README.md",
     "language_code": "kn"
   },
@@ -222,8 +222,8 @@
     "language_code": "kn"
   },
   "docs/chapter-08-production/README.md": {
-    "original_hash": "9ce42d1a39b37055cc2782efbfbda23c",
-    "translation_date": "2026-11-17T07:46:45+00:00",
+    "original_hash": "a6660e4d014edf2a47f629838d153126",
+    "translation_date": "2026-12-12T03:23:40+00:00",
     "source_file": "docs/chapter-08-production/README.md",
     "language_code": "kn"
   },
@@ -234,38 +234,44 @@
     "language_code": "kn"
   },
   "examples/README.md": {
-    "original_hash": "55ebabb511ae0cd2fb23c899b4dc8839",
-    "translation_date": "2026-12-10T18:56:46+00:00",
+    "original_hash": "49cafeab0478089df4d086430e92f135",
+    "translation_date": "2026-12-12T03:23:20+00:00",
     "source_file": "examples/README.md",
     "language_code": "kn"
   },
+  "examples/VALIDATION.md": {
+    "original_hash": "0a93ae15bbb3d898945b36269e1fc21b",
+    "translation_date": "2026-12-12T03:52:17+00:00",
+    "source_file": "examples/VALIDATION.md",
+    "language_code": "kn"
+  },
   "examples/azure-openai-chat/README.md": {
-    "original_hash": "e14a657c0896c4ad83ef83b2b8236e23",
-    "translation_date": "2026-12-10T19:26:42+00:00",
+    "original_hash": "1e3c8c6ff1753694f2293162a3a342d5",
+    "translation_date": "2026-12-12T03:40:09+00:00",
     "source_file": "examples/azure-openai-chat/README.md",
     "language_code": "kn"
   },
   "examples/container-app/README.md": {
-    "original_hash": "8ea904cae0e223f66fb33328bb4e6b96",
-    "translation_date": "2026-12-10T19:24:46+00:00",
+    "original_hash": "4434589c10a3cc8d6fce0d1c7eca182f",
+    "translation_date": "2026-12-12T03:29:36+00:00",
     "source_file": "examples/container-app/README.md",
     "language_code": "kn"
   },
   "examples/container-app/microservices/README.md": {
-    "original_hash": "d20100bdf1a817cbe289a15a97735e7c",
-    "translation_date": "2026-11-08T02:11:24+00:00",
+    "original_hash": "08d6e3f8f451c07a7dee056d9acf5f5d",
+    "translation_date": "2026-12-12T03:43:10+00:00",
     "source_file": "examples/container-app/microservices/README.md",
     "language_code": "kn"
   },
   "examples/container-app/simple-flask-api/README.md": {
-    "original_hash": "d2c0058a4aae34b96af91eeec3240cfe",
-    "translation_date": "2026-11-08T02:02:26+00:00",
+    "original_hash": "eeedee2a91dcf25e7bf84ab4ee3f6727",
+    "translation_date": "2026-12-12T03:43:55+00:00",
     "source_file": "examples/container-app/simple-flask-api/README.md",
     "language_code": "kn"
   },
   "examples/database-app/README.md": {
-    "original_hash": "6e4a05002613f86826171566f2b9a78f",
-    "translation_date": "2026-11-08T01:57:06+00:00",
+    "original_hash": "a07bcaf45a2a69e698957208185d1a30",
+    "translation_date": "2026-12-12T03:39:38+00:00",
     "source_file": "examples/database-app/README.md",
     "language_code": "kn"
   },
@@ -276,8 +282,8 @@
     "language_code": "kn"
   },
   "examples/retail-multiagent-arm-template/README.md": {
-    "original_hash": "80936e5750a2fff54e85231c0053f6ff",
-    "translation_date": "2026-12-10T19:25:49+00:00",
+    "original_hash": "95c05f9b4da7e98708bc9273549c9176",
+    "translation_date": "2026-12-12T03:31:08+00:00",
     "source_file": "examples/retail-multiagent-arm-template/README.md",
     "language_code": "kn"
   },
@@ -306,8 +312,8 @@
     "language_code": "kn"
   },
   "resources/study-guide.md": {
-    "original_hash": "01c1623df4017722e09e7293cf75a45c",
-    "translation_date": "2026-11-23T00:42:47+00:00",
+    "original_hash": "379b30f37714990243114a31bf06c3e0",
+    "translation_date": "2026-12-12T03:22:44+00:00",
     "source_file": "resources/study-guide.md",
     "language_code": "kn"
   },

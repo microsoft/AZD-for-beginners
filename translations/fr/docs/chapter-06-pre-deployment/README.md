@@ -1,18 +1,21 @@
-# Chapitre 6 : Planification et Validation Avant Déploiement
+# Chapitre 6 : Planification et validation avant le déploiement
 
-**📚 Cours** : [AZD Pour Débutants](../../README.md) | **⏱️ Durée** : 2-4 heures de lecture ; temps supplémentaire pour les laboratoires adaptés | **⭐ Complexité** : Intermédiaire–Avancé
+**📚 Cours**: [AZD pour débutants](../../README.md) | **⏱Durée**: 2 à 4 heures de lecture ; temps supplémentaire pour les ateliers adaptés | **⭐ Complexité**: Intermédiaire–avancé
 
 ---
 
 ## Aperçu
 
-Ce chapitre couvre les étapes essentielles de planification et de validation avant de déployer votre application. Apprenez à éviter les erreurs coûteuses grâce à une planification de capacité appropriée, une sélection de SKU, et des vérifications préalables.
+Ce chapitre présente les étapes essentielles de planification et de validation à effectuer avant de déployer votre application. Apprenez à éviter les erreurs coûteuses grâce à une planification adéquate de la capacité, au choix des SKU et aux vérifications préalables.
 
-> Instruction des commandes vérifiées par rapport à la référence `azd 1.37.2` publiée. Aucun déploiement cloud n’a été exécuté. Les leçons plus longues incluent des fragments illustratifs, pas des projets de déploiement local complets.
+> **Périmètre de la révision:** Les instructions de commande du chapitre ont été vérifiées par rapport à `azd 1.37.2`
+> en novembre. La validation distincte de l’échantillon de [validation de décembre](../../examples/VALIDATION.md)
+> utilise `azd 1.40.2` et montre que les aperçus et les quotas ne constituent pas des réservations de capacité
+> Les fragments de leçon plus longs ne sont pas des projets de déploiement complets.
 
 ## Objectifs d’apprentissage
 
-En terminant ce chapitre, vous serez capable de :
+À l’issue de ce chapitre, vous pourrez :
 - Effectuer des vérifications préalables avant le déploiement
 - Planifier la capacité et estimer les besoins en ressources
 - Choisir les SKU appropriés pour optimiser les coûts
@@ -24,12 +27,12 @@ En terminant ce chapitre, vous serez capable de :
 ## 📚 Leçons
 
 | # | Leçon | Description | Durée |
-|---|--------|-------------|--------|
+|---|--------|-------------|------|
 | 1 | [Vérifications préalables](preflight-checks.md) | Valider la configuration avant le déploiement | 15 min |
 | 2 | [Planification de la capacité](capacity-planning.md) | Estimer les besoins en ressources | 20 min |
-| 3 | [Sélection des SKU](sku-selection.md) | Choisir les niveaux tarifaires appropriés | 15 min |
+| 3 | [Choix des SKU](sku-selection.md) | Choisir les niveaux tarifaires appropriés | 15 min |
 | 4 | [Application Insights](application-insights.md) | Configurer la surveillance | 20 min |
-| 5 | [Modèles de coordination](coordination-patterns.md) | Conception avancée d’orchestration multi-agent | 60-75 min |
+| 5 | [Modèles de coordination](coordination-patterns.md) | Conception avancée de l’orchestration multi-agents | 60 à 75 min |
 
 ---
 
@@ -51,22 +54,22 @@ azd env get-values
 
 ---
 
-## ☑️ Liste de vérification avant déploiement
+## ☑️ Liste de vérification avant le déploiement
 
 ### Avant `azd provision`
 
 - [ ] Quota vérifié pour la région
-- [ ] SKU sélectionnés de manière appropriée
-- [ ] Estimation des coûts revue
+- [ ] SKU choisis de manière appropriée
+- [ ] Estimation des coûts examinée
 - [ ] Convention de nommage cohérente
 - [ ] Sécurité/RBAC configuré
 
 ### Avant `azd deploy`
 
 - [ ] Variables d’environnement définies
-- [ ] Secrets dans Key Vault
+- [ ] Secrets stockés dans Key Vault
 - [ ] Chaînes de connexion vérifiées
-- [ ] Vérifications de santé configurées
+- [ ] Vérifications d’intégrité configurées
 
 ---
 
@@ -74,10 +77,10 @@ azd env get-values
 
 | Charge de travail | Développement | Production |
 |----------|-------------|------------|
-| Container Apps | Consommation | Consommation ou profil de charge dédié, selon la charge mesurée |
+| Container Apps | Consommation | Consommation ou profil de charge de travail dédié, selon la charge mesurée |
 | App Service | B1/B2 | P1v3+ |
-| Modèles Azure OpenAI | Type de déploiement paiement à l’usage supporté | Paiement à l’usage ou débit provisionné ; dépendant du modèle/région |
-| AI Search | Gratuit/Basique dans les limites | Niveau Basique ou Standard dimensionné pour l’index, les réplicas, et la charge de requête |
+| Modèles Azure OpenAI | Type de déploiement à l’usage pris en charge | À l’usage ou débit provisionné ; modèle/selon la région |
+| AI Search | Gratuit/Basic dans les limites | Niveau Basic ou Standard dimensionné selon l’index, les réplicas et la charge de requêtes |
 
 ---
 
@@ -85,12 +88,12 @@ azd env get-values
 
 | Direction | Chapitre |
 |-----------|---------|
-| **Précédent** | [Chapitre 5 : Multi-Agent](../chapter-05-multi-agent/README.md) |
+| **Précédent** | [Chapitre 5 : Multi-agents](../chapter-05-multi-agent/README.md) |
 | **Suivant** | [Chapitre 7 : Dépannage](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Ressources associées
+## 📖 Ressources connexes
 
 - [Guide de configuration](../chapter-03-configuration/configuration.md)
 - [Guide de déploiement](../chapter-04-infrastructure/deployment-guide.md)

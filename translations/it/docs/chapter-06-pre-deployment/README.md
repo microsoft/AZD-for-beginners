@@ -1,23 +1,26 @@
-# Capitolo 6: Pianificazione e Validazione Pre-Distribuzione
+# Capitolo 6: Pianificazione e convalida pre-distribuzione
 
-**📚 Corso**: [AZD per Principianti](../../README.md) | **⏱️ Durata**: 2-4 ore di lettura; tempo aggiuntivo per laboratori adattati | **⭐ Complessità**: Intermedio–Avanzato
+**📚 Corso**: [AZD per principianti](../../README.md) | **⏱Durata**: 2-4 ore di lettura; tempo aggiuntivo per i laboratori adattati | **⭐ Complessità**: Intermedio-avanzato
 
 ---
 
 ## Panoramica
 
-Questo capitolo copre i passaggi essenziali di pianificazione e validazione prima di distribuire la tua applicazione. Impara a evitare errori costosi con una corretta pianificazione della capacità, selezione degli SKU e controlli pre-volo.
+Questo capitolo illustra le fasi essenziali di pianificazione e convalida da completare prima di distribuire l'applicazione. Scopri come evitare errori costosi pianificando correttamente la capacità, scegliendo gli SKU e svolgendo i controlli preliminari.
 
-> Indicazioni sui comandi riviste rispetto al riferimento rilasciato `azd 1.37.2`. Le distribuzioni cloud non sono state eseguite. Le lezioni più lunghe includono frammenti illustrativi, non progetti completi di distribuzione locale.
+> **Ambito della revisione:** Le indicazioni sui comandi del capitolo sono state verificate rispetto a `azd 1.37.2`
+> a novembre. La convalida separata dell'esempio di [dicembre](../../examples/VALIDATION.md)
+> utilizza `azd 1.40.2` e dimostra che le anteprime e le quote non costituiscono riserve di
+> capacità. I frammenti delle lezioni più lunghe non sono progetti di distribuzione completi.
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Completando questo capitolo, sarai in grado di:
-- Eseguire controlli pre-volo prima della distribuzione
+Al termine di questo capitolo, sarai in grado di:
+- Eseguire i controlli preliminari prima della distribuzione
 - Pianificare la capacità e stimare i requisiti delle risorse
-- Selezionare SKU appropriate per l'ottimizzazione dei costi
+- Selezionare gli SKU appropriati per ottimizzare i costi
 - Configurare Application Insights per il monitoraggio
-- Comprendere i modelli di coordinamento multi-agente e i loro requisiti di distribuzione
+- Comprendere i modelli di coordinamento multi-agente e i relativi requisiti di distribuzione
 
 ---
 
@@ -25,15 +28,15 @@ Completando questo capitolo, sarai in grado di:
 
 | # | Lezione | Descrizione | Tempo |
 |---|--------|-------------|------|
-| 1 | [Controlli Pre-Vol](preflight-checks.md) | Validare la configurazione prima della distribuzione | 15 min |
-| 2 | [Pianificazione della Capacità](capacity-planning.md) | Stimare i requisiti delle risorse | 20 min |
-| 3 | [Selezione SKU](sku-selection.md) | Scegliere livelli di prezzo appropriati | 15 min |
+| 1 | [Controlli preliminari](preflight-checks.md) | Convalidare la configurazione prima della distribuzione | 15 min |
+| 2 | [Pianificazione della capacità](capacity-planning.md) | Stimare i requisiti delle risorse | 20 min |
+| 3 | [Selezione degli SKU](sku-selection.md) | Scegliere i livelli tariffari appropriati | 15 min |
 | 4 | [Application Insights](application-insights.md) | Configurare il monitoraggio | 20 min |
-| 5 | [Modelli di Coordinamento](coordination-patterns.md) | Progettazione avanzata di orchestrazione multi-agente | 60-75 min |
+| 5 | [Modelli di coordinamento](coordination-patterns.md) | Progettazione avanzata dell'orchestrazione multi-agente | 60-75 min |
 
 ---
 
-## 🚀 Avvio Rapido
+## 🚀 Avvio rapido
 
 ```bash
 # Check subscription quotas
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Checklist Pre-Distribuzione
+## ☑️ Checklist pre-distribuzione
 
-### Prima di `azd provision`
+### Prima della distribuzione `azd provision`
 
-- [ ] Quota verificata per regione
-- [ ] SKU selezionati correttamente
-- [ ] Stima dei costi revisionata
+- [ ] Verifica della quota per l'area geografica
+- [ ] SKU selezionati in modo appropriato
+- [ ] Stima dei costi esaminata
 - [ ] Convenzione di denominazione coerente
-- [ ] Sicurezza/RBAC configurata
+- [ ] Sicurezza/RBAC configurato
 
-### Prima di `azd deploy`
+### Prima della distribuzione `azd deploy`
 
-- [ ] Variabili d'ambiente impostate
-- [ ] Segreti in Key Vault
+- [ ] Variabili di ambiente impostate
+- [ ] Segreti archiviati in Key Vault
 - [ ] Stringhe di connessione verificate
-- [ ] Controlli di salute configurati
+- [ ] Controlli di integrità configurati
 
 ---
 
-## 💰 Guida alla Selezione SKU
+## 💰 Guida alla selezione degli SKU
 
 | Carico di lavoro | Sviluppo | Produzione |
 |----------|-------------|------------|
-| Container Apps | Consumo | Consumo o profilo di carico dedicato, basato sul carico misurato |
-| App Service | B1/B2 | P1v3+ |
-| Modelli Azure OpenAI | Tipo di distribuzione a consumo supportato | Consumo o throughput provvisto; dipendente da modello/regione |
-| AI Search | Free/Base nei limiti | Tier Base o Standard dimensionato per indice, repliche e carico query |
+| Container Apps | A consumo | A consumo o profilo di carico di lavoro dedicato, in base al carico misurato |
+| App Service | B1/B2 | P1v3 o superiore |
+| Modelli Azure OpenAI | Tipo di distribuzione a consumo supportato | A consumo o con velocità effettiva con provisioning; il modello/dipende dall'area geografica |
+| AI Search | Gratuito/Basic entro i limiti | Livello Basic o Standard dimensionato in base all'indice, alle repliche e al carico di query |
 
 ---
 
@@ -85,16 +88,16 @@ azd env get-values
 
 | Direzione | Capitolo |
 |-----------|---------|
-| **Precedente** | [Capitolo 5: Multi-Agente](../chapter-05-multi-agent/README.md) |
-| **Successivo** | [Capitolo 7: Risoluzione dei Problemi](../chapter-07-troubleshooting/README.md) |
+| **Precedente** | [Capitolo 5: Multi-agente](../chapter-05-multi-agent/README.md) |
+| **Successivo** | [Capitolo 7: Risoluzione dei problemi](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Risorse Correlate
+## 📖 Risorse correlate
 
-- [Guida alla Configurazione](../chapter-03-configuration/configuration.md)
-- [Guida alla Distribuzione](../chapter-04-infrastructure/deployment-guide.md)
-- [Problemi Comuni](../chapter-07-troubleshooting/common-issues.md)
+- [Guida alla configurazione](../chapter-03-configuration/configuration.md)
+- [Guida alla distribuzione](../chapter-04-infrastructure/deployment-guide.md)
+- [Problemi comuni](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

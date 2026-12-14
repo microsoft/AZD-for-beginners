@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 A termékkatalógus öt rögzített terméket tartalmaz a memóriában. **Nincsenek POST,
@@ -29,10 +29,10 @@ az alkalmazás jogosultságkezelését.
 
 ## Előfeltételek
 
-Először fejezze be az [egyszerű Flask API](../../../../../examples/container-app/simple-flask-api) használatát.
-Telepítsen egy aktuális stabil azd verziót (a felülvizsgálat idején kiadott verzió: 1.37.2), Azure CLI-t,
-és Dockert a futó démonnal. Szüksége van Azure előfizetésre, erőforrás
-létrehozási jogosultságokra és Container Apps régiós kvótára.
+Fejezd be az [egyetlen Flask API-t](../../../../../examples/container-app/simple-flask-api) először.
+Telepítsd az azd aktuális stabil verzióját (a 2026-12-10-én ellenőrzött kiadás: 1.40.1), az Azure CLI-t,
+és a Dockert, amelynek démonja fut. Szükséged lesz egy Azure-előfizetésre, erőforrás-
+létrehozási és szerepkör-hozzárendelési jogosultságokra, valamint a Container Appshez tartozó regionális kvótára.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ nem létező képeket lehúzni egy üres tárolóból. A szolgáltatás-specifik
 és paraméter fájlok a beépített képekkel és alkalmazás portokkal/probírókkal helyettesítik ezeket a
 `azd deploy` során. A fő paraméterek megőrzik a közzétett képek neveit a későbbi üzembe helyezéshez.
 
+Az integrációhoz a fő bemenetek továbbra is `environmentName`, `location`,
+`apiGatewayImage`, valamint `productServiceImage`. A képfájl értékei a
+`SERVICE_API_GATEWAY_IMAGE_NAME` és `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+A szolgáltatás paraméterei a következőket használják fel `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, valamint `PRODUCT_SERVICE_HOST` kimeneteket. A regisztrációs végpont
+a `AZURE_CONTAINER_REGISTRY_ENDPOINT`; a nyilvános ellenőrzési végpont
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` egy belső HTTPS-URL.
+Nincsenek új, felhasználó által megadott hitelesítő adatok vagy kiépítési paraméterek.
+
 ## Szolgáltatások és hálózat
 
 | Szolgáltatás | Kitettségi végpontok | Alapértelmezett erőforrások |
@@ -85,9 +95,11 @@ A Product belépési pont rendelkezik `external: false` és `allowInsecure: fals
 **valódi Container App névvel**, nem a logikai szolgáltatáskulccsal `product-service`.
 Ne próbáld meg közvetlenül hívni a belső URL-t a laptopodról.
 
-A gateway-nek öt másodperces időkorlátja van a termékhívásokra. Az hiányzó termékazonosítók
-404-ként terjednek tovább; szállítási hibák/más háttérrendszeri hibák 503-at adnak vissza. A gateway
-`/health` csak a gateway-t ellenőrzi, nem a háttérrendszer elérhetőségét.
+Az átjáró termékhívásoknál öt másodperces időkorlátot alkalmaz. A hiányzó termékazonosítók
+404-es hibaként továbbítódnak; a hálózati hibák/az egyéb háttérrendszer-hibák pedig 503-as választ adnak. Az átjáró
+`/health` csak magát az átjárót ellenőrzi, a háttérrendszer elérhetőségét nem.
+A válaszok nem fedik fel a háttérrendszerek címeit vagy a kivételek részleteit. A hibás JSON
+400-as választ eredményez, a túlméretes JSON-törzs 413-at, az ismeretlen útvonalak pedig JSON-formátumú 404-es választ adnak.
 
 ## Fájlok és konfiguráció
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-A Node képfájl a Node 22-t használja; a Python képfájl a Python 3.11-et használja. Mindkettő a
-`0.0.0.0`-hez kötődik. Az ingressz/probák rendre a 8080-as (átjáró) és 8000-es (termék) portokat használják.
+A Node-lemezkép a Node 26 LTS-t használja; a Python-lemezkép a Python 3.15-öt használja, amely megfelel
+a Microsoft OpenTelemetry 1.6.0 `Python >=3.10` követelményének.
+`0.0.0.0`. Az Ingress/próbák a 8080-as portot használják (átjáró) és a 8000-es portot használják (termék)esetén.
+A privát lemezképek letöltéséhez külön felügyelt identitásokat használnak, amelyek regiszterszintű `AcrPull`,
+nem pedig regiszter-rendszergazdai jelszavakat. A regiszter rendszergazdai fiókja le van tiltva.
+
+A forrásregressziós tesztek helyi futtatásához használjon Python 3.15-öt és Node.js 26.12.1-et vagy újabb 26.x-es verziót:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Elvárás: hat termékteszt és nyolc Node-teszteredmény sikeres. Az átjárótesztek
+egy helyi tesztháttérrendszert tesztelnek, beleértve az időtúllépést, a kapcsolat megszakadását, az 500-as háttérrendszerhibát,
+a 404-es hibát, az érvénytelen azonosítókat, a hibás JSON-t és a túlméretes bemenetet. Nincs szükségük Azure-
+hitelesítő adatokra. Az engedélyezett telemetriához tartozó regressziós tesztek az éles SDK-kat is friss
+folyamatokban tesztelik, a nyomkövetési adatokat helyben rögzítve ahelyett, hogy az Azure-ba küldenék őket.
+Lásd a [verzió- és HTTP-tesztelési útmutatót](../README.md#versions-and-local-regression-checks)
+a pontos stabil kiadásokért, a hivatalos forrásokért és az opcionális csomagtükör-összeállítás argumentumaiért.
 
 ## Helyi fejlesztés Dockerral
 
@@ -129,9 +164,10 @@ az egyik tárolóból a másik eléréséhez**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-Az `azd monitor --logs` portál nézetet nyit; nem streameli a terminál logokat.
-A Node SDK gyűjti a gateway kéréseket/függőségeket. A Python `AzureLogHandler`
-**log trace-eket** exportál, nem automatikus Flask kéréseket, SQL függőségeket, vagy teljes
-elosztott trace-eket. Az OpenCensus egy régi SDK; ehelyett a Azure Monitor OpenTelemetry használata ajánlott,
-amikor ezt a példát bővíted.
+`azd monitor --logs` portálnézetet nyit meg; nem továbbít terminálnaplókat.
+A Node SDK-nek el kell indulnia **mielőtt az Express és az Axios betöltődne**. Application
+Insights 3.17.1 támogatja a tesztelt Node.js 26.15.0 futtatókörnyezetet (a Node 26-os motorjának
+verziótartománya `^26.12.1`). Az npm-felülbírálások szándékosan a következő verzión rögzítik az exportert
+`1.0.0-beta.47`, összhangban az Azure Monitor 1.21.0 függőségével, valamint az OpenTelemetry API
+verzióját pedig `1.9.1`, az SDK 2.x peer-függőségi tartományán belül. Az Exporter `beta.48` SDK 3.x-függőségeket vezet be
+függőségeket; mindkét API-generáció engedélyezése ebben a függőségi gráfban regisztrációs
+hibákat és egy no-op tracer providert okozott. Tartsa be ezeket a kompatibilitási korlátozásokat, amíg
+egy SDK-frissítés sikeresen át nem megy az engedélyezett telemetria regressziós tesztjén.
+A HTTP-instrumentációs felülbírálás a `@opentelemetry/instrumentation-http` verzióját
+`0.222.0` értékre rögzíti, hogy kijavítsa [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Ez a kiadás kitakarja az ismert érzékeny lekérdezési paramétereket, például az aláírt URL-ek
+hitelesítő adatait a bejövő kérések spanjeiből. A telemetriai regressziós teszt ellenőrzi ezt a
+kitakarást, miközben megőrzi a nem érzékeny lekérdezési paramétereket.
+
+A Node SDK átjárókéréseket gyűjt össze/függőségeket. A Python a támogatott
+`microsoft-opentelemetry` distro-t használja, nem az elavult OpenCensus-t. A Flask létrehozása előtt,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+automatikus Flask-kérésinstrumentálást és a támogatott függőségek
+instrumentálását, valamint az alkalmazásnaplókat konfigurálja. Importáld `Flask` **a** hívás után: az
+instrumentor lecseréli `flask.Flask`, így egy korábbi `from flask import Flask`
+importálás egy nem instrumentált osztályt tart meg akkor is, ha a naplózás és a HTTP-függőségek működnek.
+A distro beolvassa
+`APPLICATIONINSIGHTS_CONNECTION_STRING` a környezetből; ezt a Bicep egy
+Container Apps secretként injektálja. Telemetria-exportáló nem indul el, ha ez az érték
+hiányzik, ezért a helyi tesztek offline működnek. A Node- és Python-instrumentálásnak
+tovább kell adnia a szabványos trace contextet; az Azure-adatbetöltést és a szolgáltatások közötti korrelációt
+a telepítéskor még ellenőrizni kell.
+
+A bejövő HTTP SERVER spaneknek a `requests`táblát kell feltölteniük; a kimenő HTTP CLIENT
+spanek töltik fel `dependencies`. A Python `logger.info` üzenetek töltik fel `traces`,
+nem `requests`, még akkor sem, ha a szövegükben „Request” szerepel. A Gateway `console.log`
+üzenetek stdout-naplók maradnak; a konzoltelemetria nincs engedélyezve. A mintavételezés és a
+betöltési késleltetés miatt ezeknek a tábláknak nem feltétlenül azonos a sorszámuk.
+Egy be nem állított futásidejű `OTEL_SERVICE_NAME` olyan tartalék szerepkört eredményez, mint
+`unknown_service:python3.15`; ez önmagában nem jelenti azt, hogy a kérések nyomkövetése hibás.
+Ezt a futásidejű változót jelenleg sem a Bicep nem injektálja, sem az azd env értékéből nincs leképezve.
 
 Az Application Insights Logs-ban generálj kéréseket és vizsgáld meg azokat:
 
@@ -234,20 +302,24 @@ replika órák, lekérések, registry és log megőrzést az
 [Azure árkalkulátor](https://azure.microsoft.com/pricing/calculator/) segítségével.
 Töröld időben a tanulási erőforrásokat.
 
-A gyártási munka magában foglalja a hitelesítést/engedélyezést, környezetre szabott kezelt identitásokat,
-tartós adatokat, bemenet/válasz validálást, támogatott megfigyelhetőségi eszközöket,
-terhelési/hiba teszteket, CI/CD-t, riasztásokat és helyreállítási eljárásokat. Egy rendelési
-szolgáltatás, sor vagy adatbázis hozzáadása külön implementációs feladat, nem kész
-gyakorlat vagy már itt elérhető funkció.
+A produkciós munka magában foglalja a hitelesítést/az engedélyezést, a hatókörhöz kötött felügyelt identitásokat,
+a tartós adatokat, a bemeneti//válaszellenőrzést, a megfigyelhetőség ellenőrzését,
+terheléses/hibatesztelést, CI/CD-t, riasztásokat és helyreállítási eljárásokat. Egy rendelési
+szolgáltatás, üzenetsor vagy adatbázis hozzáadása külön megvalósítási feladat, nem egy kész
+gyakorlat vagy egy itt már elérhető funkció.
 
 ## Hibakeresés és takarítás
 
-- **Kép nem található az első telepítéskor:** a bootstrapnak a nyilvános képet kell használni;
-  ellenőrizd az alapértelmezett fő kép paramétereket és a telepítési modul leképezéseket.
-- **503-as termékek:** ellenőrizd a termék logokat, a kép verzióját és a befecskendezett belső HTTPS URL-t.
-- **404 váratlan útvonal:** a termék API csak olvasható; ellenőrizd az útvonalat, ne egy nem létező CRUD kezelőt.
-- **Nincs telemetria:** vizsgáld meg a futási kapcsolatot sztringeket anélkül, hogy azok nyilvánosak lennének és
-  engedd meg a késleltetett feldolgozást. A Python kérés táblák nem töltődnek a log kezelője által.
+- **A lemezkép nem található az első kiépítés során:** a bootstrapnek a nyilvános lemezképet kell használnia;
+  ellenőrizze a fő lemezkép-paraméter alapértelmezett értékeit és a telepítési modulok leképezéseit.
+- **503-as válasz a termékeknél:** ellenőrizze a terméknaplókat, a lemezkép verzióját és a beinjektált belső HTTPS-URL-t.
+- **404-es váratlan útvonal:** a termék-API csak olvasható; az útvonalat ellenőrizze, ne egy nem létező CRUD-kezelőt.
+- **Nincs telemetria:** vizsgálja meg a futásidejű kapcsolati karakterláncokat anélkül, hogy felfedné őket, és
+  hagyjon időt az adatgyűjtésre. Indulás előtt ellenőrizze, hogy a kapcsolati karakterláncot tartalmazó környezeti változó
+  jelen van-e; a helyi futtatásoknál szándékosan le van tiltva a telemetria.
+  Az SDK indítását tartsa a keretrendszerimportok előtt, és telepítse a commitolt lockfile-t
+  paranccsal `npm ci`; az OpenTelemetry API-generációk keveredése észrevétlenül letilthatja a
+  Node-szolgáltatót. A naplózott trace-ek önmagukban nem bizonyítják a Flask-kérések instrumentálását.
 
 Innen a példa könyvtárból:
 

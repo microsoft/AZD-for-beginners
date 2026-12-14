@@ -1,22 +1,25 @@
-# Chapitre 7 : Dépannage et Debugging
+# Chapitre 7 : Dépannage et débogage
 
-**📚 Cours** : [AZD pour débutants](../../README.md) | **⏱️ Durée** : 1-1,5 heures | **⭐ Complexité** : Intermédiaire
+**📚 Cours**: [AZD pour débutants](../../README.md) | **⏱️ Durée**: 1 à 1,5 heure | **⭐ Difficulté**: Intermédiaire
 
 ---
 
-## Vue d'ensemble
+## Aperçu
 
-Ce chapitre vous aide à diagnostiquer et résoudre les problèmes courants lors de l’utilisation de l’Azure Developer CLI. Des échecs de déploiement aux problèmes spécifiques à l’IA.
+Ce chapitre vous aide à diagnostiquer et à résoudre les problèmes courants rencontrés avec Azure Developer CLI, des échecs de déploiement aux problèmes propres à l’IA.
 
-> Les instructions de commande ont été vérifiées par rapport à la référence publiée `azd 1.37.2`. Les déploiements cloud n’ont pas été exécutés. Remplacez les noms et ID d’exemple des ressources avant d’utiliser les commandes.
+> **Périmètre de la vérification:** Les instructions de commande du chapitre ont été vérifiées par rapport à `azd 1.37.2`
+> en novembre. La validation distincte des exemples de [décembre](../../examples/VALIDATION.md)
+> utilise `azd 1.40.2` et consigne les défaillances réelles des services ainsi que leurs limites.
+> Remplacez les noms et les ID des ressources par des valeurs d’exemple ; ne publiez jamais de diagnostics privés bruts.
 
 ## Objectifs d’apprentissage
 
-En complétant ce chapitre, vous allez :
+À la fin de ce chapitre, vous pourrez :
 - Diagnostiquer les échecs courants de déploiement AZD
-- Debugger les problèmes d’authentification et de permissions
-- Résoudre les problèmes de connectivité aux services IA
-- Utiliser Azure Portal et CLI pour le dépannage
+- Déboguer les problèmes d’authentification et d’autorisations
+- Résoudre les problèmes de connectivité des services d’IA
+- Utiliser le portail Azure et l’interface CLI pour le dépannage
 
 ---
 
@@ -25,12 +28,12 @@ En complétant ce chapitre, vous allez :
 | # | Leçon | Description | Durée |
 |---|--------|-------------|------|
 | 1 | [Problèmes courants](common-issues.md) | Problèmes fréquemment rencontrés | 30 min |
-| 2 | [Guide de debugging](debugging.md) | Stratégies de debugging pas à pas | 45 min |
-| 3 | [Dépannage IA](ai-troubleshooting.md) | Problèmes spécifiques à l’IA | 30 min |
+| 2 | [Guide de débogage](debugging.md) | Stratégies de débogage étape par étape | 45 min |
+| 3 | [Dépannage de l’IA](ai-troubleshooting.md) | Problèmes propres à l’IA | 30 min |
 
 ---
 
-## 🚨 Correctifs rapides
+## 🚨 Solutions rapides
 
 ### Problèmes d’authentification
 ```bash
@@ -51,7 +54,7 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Conflits de ressources
-Inspectez d’abord les erreurs existantes de ressources et de déploiement. Ne supprimez pas un environnement partagé ou de production pour résoudre un conflit de nom. Pour un **nouvel environnement jetable**, utilisez un nom unique :
+Examinez d’abord la ressource existante et les erreurs de déploiement. Ne supprimez pas un environnement partagé ou de production pour résoudre un conflit de nommage. Pour un **nouvel environnement éphémère**, utilisez un nom unique :
 
 ```bash
 azd env new different-name
@@ -65,7 +68,7 @@ az vm list-usage --location eastus --output table
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Modifier `AZURE_LOCATION` ne déplace pas les ressources existantes et peut provoquer des conflits de localisation lors du redéploiement.
+Modifier `AZURE_LOCATION` ne déplace pas les ressources existantes et peut entraîner des conflits d’emplacement lors d’un nouveau déploiement.
 
 ---
 
@@ -77,8 +80,8 @@ Modifier `AZURE_LOCATION` ne déplace pas les ressources existantes et peut prov
 | `ResourceNotFound` | Ressource manquante | Vérifiez les noms des ressources |
 | `QuotaExceeded` | Limites d’abonnement | Demandez une augmentation de quota |
 | `InvalidTemplate` | Erreur de syntaxe Bicep | `az bicep build` |
-| `Conflict` | Ressource existante | Utilisez un nouveau nom ou supprimez |
-| `Forbidden` | Permissions insuffisantes | Vérifiez les rôles RBAC |
+| `Conflict` | La ressource existe | Utilisez un nouveau nom ou supprimez la ressource |
+| `Forbidden` | Autorisations insuffisantes | Vérifiez les rôles RBAC |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-La réinitialisation complète supprime les données et peut modifier les points de terminaison. Sauvegardez d’abord et consultez les invites de suppression interactive. `--force --purge` convient uniquement aux environnements jetables lorsque la suppression irréversible est prévue.
+La réinitialisation complète supprime les données et peut modifier les points de terminaison. Effectuez une sauvegarde au préalable et examinez les invites de suppression interactives. `--force --purge` ne convient que pour les environnements éphémères lorsqu’une suppression irréversible est souhaitée.
 
 ---
 
@@ -101,16 +104,16 @@ La réinitialisation complète supprime les données et peut modifier les points
 
 | Direction | Chapitre |
 |-----------|---------|
-| **Précédent** | [Chapitre 6 : Pré-déploiement](../chapter-06-pre-deployment/README.md) |
+| **Précédent** | [Chapitre 6 : Avant le déploiement](../chapter-06-pre-deployment/README.md) |
 | **Suivant** | [Chapitre 8 : Production](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Ressources associées
+## 📖 Ressources connexes
 
-- [Vérifications pré-déploiement](../chapter-06-pre-deployment/preflight-checks.md)
+- [Vérifications préalables au déploiement](../chapter-06-pre-deployment/preflight-checks.md)
 - [Guide de configuration](../chapter-03-configuration/configuration.md)
-- [Problèmes GitHub AZD](https://github.com/Azure/azure-dev/issues)
+- [Problèmes GitHub d’AZD](https://github.com/Azure/azure-dev/issues)
 
 ---
 

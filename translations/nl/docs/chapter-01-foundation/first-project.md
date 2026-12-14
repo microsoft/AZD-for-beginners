@@ -1,54 +1,61 @@
-# Je Eerste Project - Praktische Handleiding
+# Je eerste project - Praktische zelfstudie
 
-**Hoofdstuk Navigatie:**
-- **📚 Cursus Home**: [AZD Voor Beginners](../../README.md)
-- **📖 Huidig Hoofdstuk**: Hoofdstuk 1 - Basis & Snelle Start
-- **⬅️ Vorige**: [Installatie & Setup](installation.md)
-- **➡️ Volgende**: [Breng Je Eigen App](bring-your-own-app.md)
-- **🚀 Volgend Hoofdstuk**: [Hoofdstuk 2: AI-First Ontwikkeling](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Hoofdstuknavigatie:**
+- **📚 Cursusstartpagina**: [AZD voor beginners](../../README.md)
+- **📖 Huidig hoofdstuk**: Hoofdstuk 1 - Basis en snelle start
+- **⬅️ Vorige**: [Installatie en configuratie](installation.md)
+- **➡️ Volgende**: [Je eigen app gebruiken](bring-your-own-app.md)
+- **🚀 Volgend hoofdstuk**: [Hoofdstuk 2: AI-eerst ontwikkelen](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## Introductie
+## Inleiding
 
-Welkom bij je eerste Azure Developer CLI-project! Je zet een todo-applicatie uit met een React frontend, Node.js API, en Azure Cosmos DB. De template behoudt de historische naam `todo-nodejs-mongo`; de huidige infrastructuur gebruikt Cosmos DB voor NoSQL, dus bekijk de gedownloade README en `infra/` in plaats van de database-API uit de naam af te leiden.
+Welkom bij je eerste Azure Developer CLI-project! Je gaat een todo-app implementeren met een React-frontend, een Node.js-API en Azure Cosmos DB. De sjabloon heeft nog steeds de historische naam `todo-nodejs-mongo`; de huidige infrastructuur gebruikt Cosmos DB voor NoSQL. Bekijk daarom de gedownloade README en `infra/` in plaats van op basis van de naam de database-API af te leiden.
 
-> Gecontroleerd tegen `azd 1.37.2` en de publieke template in november 2026. Voorbeelden hieronder gebruiken Bash; JSON-extractie vereist ook `jq`. Azure-implementaties brengen kosten met zich mee en zijn tijdens deze controle niet uitgevoerd.
+> Beoordeeld aan de hand van `azd 1.37.2` en de openbare sjabloon in november 2026. De voorbeelden hieronder gebruiken Bash; voor JSON-extractie is ook `jq`vereist. Aan Azure-implementaties zijn kosten verbonden; deze zijn tijdens deze beoordeling niet uitgevoerd.
+
+> **Melding over gearchiveerde sjabloon (2026-12-10):** De externe `todo-*` repositories
+> die in deze historische rondleiding worden gebruikt, zijn inmiddels gearchiveerd. De compatibiliteit van hun afhankelijkheden en/runtime
+> is niet geverifieerd door de huidige voorbeeldtests van deze cursus. Volg voor een
+> onderhouden eerste implementatie de
+> [rondleiding van de lokale Flask-API](../../examples/container-app/simple-flask-api/README.md).
+> Beschouw de oudere sjabloonopdrachten hieronder niet als de huidige aanbevolen aanpak.
 
 ## Leerdoelen
 
-Door deze handleiding te voltooien, zul je:
-- Het azd project initialisatieproces beheersen via templates
-- Begrijpen hoe Azure Developer CLI projectstructuur en configuratiebestanden werken
-- Volledige applicatie-implementatie naar Azure uitvoeren inclusief infrastructuur provisioning
-- Strategieën voor applicatie-updates en herimplementatie toepassen
+Na het voltooien van deze zelfstudie kun je:
+- De initialisatieworkflow voor azd-projecten met sjablonen beheersen
+- De projectstructuur en configuratiebestanden van Azure Developer CLI begrijpen
+- Een volledige applicatie implementeren in Azure, inclusief het inrichten van infrastructuur
+- Strategieën voor applicatie-updates en nieuwe implementaties toepassen
 - Meerdere omgevingen beheren voor ontwikkeling en staging
-- Praktijken voor resource cleanup en kostenbeheer toepassen
+- Praktijken toepassen voor het opruimen van resources en kostenbeheer
 
 ## Leerresultaten
 
-Na voltooiing kun je:
-- Azd-projecten vanuit templates zelfstandig initialiseren en configureren
-- Effectief navigeren en wijzigen van azd projectstructuren
-- Full-stack applicaties naar Azure implementeren met één commando
-- Veelvoorkomende problemen met deployment en authenticatie oplossen
-- Meerdere Azure-omgevingen beheren voor verschillende deployment fasen
-- Workflows voor continue deployment van applicatie-updates implementeren
+Na afloop kun je:
+- Zelfstandig azd-projecten vanuit sjablonen initialiseren en configureren
+- AzD-projectstructuren effectief doorlopen en aanpassen
+- Full-stack-applicaties met één opdracht in Azure implementeren
+- Veelvoorkomende implementatieproblemen en authenticatieproblemen oplossen
+- Meerdere Azure-omgevingen beheren voor verschillende implementatiefasen
+- Workflows voor continue implementatie van applicatie-updates toepassen
 
-## Aan de Slag
+## Aan de slag
 
-### Checklist Vereisten
+### Checklist met vereisten
 - ✅ Azure Developer CLI geïnstalleerd ([Installatiehandleiding](installation.md))
 - ✅ AZD-authenticatie voltooid met `azd auth login`
 - ✅ Git geïnstalleerd op je systeem
-- ✅ Node.js 22 LTS (of een ondersteunde versie vereist door de gedownloade template)
+- ✅ Node.js 22 LTS (of een ondersteunde versie die vereist is door de gedownloade sjabloon)
 - ✅ Visual Studio Code (aanbevolen)
 
-Voer voordat je verdergaat de setup-validator uit vanaf de root van de repository:
+Voer voordat je verdergaat de configuratievalidator uit vanuit de hoofdmap van de repository:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Controleer Je Setup
+### Je configuratie controleren
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Optionele Azure CLI authenticatie controleren
+### Optionele Azure CLI-authenticatie controleren
 
 ```bash
 az account show
 ```
 
-### Controleer Node.js versie
+### Node.js-versie controleren
 ```bash
 node --version
 ```
 
-## Stap 1: Kies en Initialiseer een Template
+## Stap 1: Kies een sjabloon en initialiseer deze
 
-Laten we beginnen met een populaire todo-applicatie-template die een React frontend en Node.js API backend bevat.
+We beginnen met een populaire sjabloon voor een todo-app met een React-frontend en een Node.js-API-backend.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### Wat Is Er Zojuist Gebeurt?
-- De templatecode is gedownload naar je lokale map
-- Een `azure.yaml` bestand is gemaakt met service-definities
-- Infrastructuurcode is opgezet in de `infra/` map
-- Een omgevingsconfiguratie is aangemaakt
+### Wat is er zojuist gebeurd?
+- De sjablooncode is gedownload naar je lokale map
+- Er is een bestand `azure.yaml` gemaakt met servicedefinities
+- Infrastructuurcode is ingesteld in de map `infra/` directory
+- Er is een omgevingsconfiguratie gemaakt
 
-## Stap 2: Verken de Projectstructuur
+## Stap 2: De projectstructuur verkennen
 
-Laten we bekijken wat azd voor ons heeft aangemaakt:
+Laten we bekijken wat azd voor ons heeft gemaakt:
 
 ```bash
 # View the project structure
@@ -128,7 +135,7 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Belangrijke Bestanden om te Begrijpen
+### Belangrijke bestanden om te begrijpen
 
 **azure.yaml** - Het hart van je azd-project:
 ```bash
@@ -136,29 +143,29 @@ my-first-azd-app/
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Definitie van de infrastructuur:
+**infra/main.bicep** - Infrastructuurdefinitie:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## Stap 3: Pas Je Project Aan (optioneel)
+## Stap 3: Je project aanpassen (Optioneel)
 
-Voordat je gaat deployen, kun je de applicatie aanpassen:
+Voordat je implementeert, kun je de applicatie aanpassen:
 
-### Wijzig de Frontend
+### De frontend aanpassen
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Maak een eenvoudige wijziging:
+Breng een eenvoudige wijziging aan:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Configureer Omgevingsvariabelen
+### Omgevingsvariabelen configureren
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Deze twee aangepaste waarden demonstreren alleen lokale opslag. De standaardtemplate verbruikt `WEBSITE_TITLE` of `API_VERSION` niet, dus ze veranderen de app niet. De expliciete bronwijziging hierboven wijzigt de weergegeven titel.
+Deze twee aangepaste waarden laten alleen lokale opslag zien. De standaardsjabloon gebruikt `WEBSITE_TITLE` of `API_VERSION`niet; ze veranderen de app dus niet. De expliciete broncodewijziging hierboven verandert de weergegeven titel.
 
-## Stap 4: Implementeer naar Azure
+## Stap 4: Implementeren in Azure
 
-Nu het spannende deel - alles naar Azure deployen!
+Nu komt het spannende deel: alles implementeren in Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Wat Gebeurt Er Tijdens de Deployment?
+### Wat gebeurt er tijdens de implementatie?
 
-De workflow voorziet infrastructuur en pakket/implementeert code. Precieze volgorde kan worden aangepast via `workflows.up` in `azure.yaml`; deze template specificeert eerst provision en daarna deploy. Vertrouw niet op één universele fasevolgorde voor elke template.
+De workflow richt de infrastructuur in en verpakt de/code en implementeert deze. De exacte volgorde kan worden aangepast via `workflows.up` in `azure.yaml`; deze sjabloon geeft aan dat eerst de infrastructuur wordt ingericht en daarna de implementatie plaatsvindt. Ga er niet van uit dat elke sjabloon dezelfde fasenvolgorde gebruikt.
 
-### Verwachte Uitvoer
+### Verwachte uitvoer
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Stap 5: Test Je Applicatie
+## Stap 5: Je applicatie testen
 
-### Toegang tot Je Applicatie
-Klik op de URL die in de deployment-uitvoer staat, of haal deze op elk moment op:
+### Je applicatie openen
+Klik op de URL in de implementatie-uitvoer of haal deze op wanneer je maar wilt:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Test de Todo App
-1. **Voeg een todo-item toe** - Klik op "Add Todo" en voer een taak in
-2. **Markeer als voltooid** - Vink voltooide items aan
-3. **Verwijder items** - Verwijder todos die je niet meer nodig hebt
+### De todo-app testen
+1. **Een todo-item toevoegen** - Klik op 'Add Todo' en voer een taak in
+2. **Als voltooid markeren** - Vink voltooide items aan
+3. **Items verwijderen** - Verwijder todo-items die je niet meer nodig hebt
 
-### Monitor Je Applicatie
+### Je applicatie controleren
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Verifieer Je Deployment
+### ✅ Je implementatie verifiëren
 
-Loop voordat je verdergaat deze korte checklist door om te bevestigen dat alles daadwerkelijk werkt — ga er niet van uit dat "deploy is geslaagd" betekent "app werkt":
+Loop deze korte checklist na voordat je verdergaat om te controleren of alles echt werkt—ga er niet van uit dat 'implementatie geslaagd' betekent dat 'de app werkt':
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,31 +254,31 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Deployment is geverifieerd wanneer:**
-- ✅ `azd show` een bereikbare eindpunt-URL toont
-- ✅ De URL opent zonder fouten in je browser
-- ✅ Kernfuncties werken (toevoegen/voltooien/verwijderen van een todo)
-- ✅ `azd monitor --logs` laat aantallen verzoeken binnenkomen zonder onverwachte fouten
+**De implementatie is geverifieerd wanneer:**
+- ✅ `azd show` een bereikbare eindpunt-URL vermeldt
+- ✅ De URL wordt zonder fouten geopend in je browser
+- ✅ De belangrijkste functies werken (toevoegen/voltooien/een todo verwijderen)
+- ✅ `azd monitor --logs` aangeeft dat er verzoeken binnenkomen zonder onverwachte fouten
 
-Als een controle mislukt, ga dan naar [Hoofdstuk 7: Problemen Oplossen](../chapter-07-troubleshooting/README.md).
+Als een controle mislukt, ga dan naar [Hoofdstuk 7: Problemen oplossen](../chapter-07-troubleshooting/README.md).
 
-## Stap 6: Breng Wijzigingen aan en Redeploy
+## Stap 6: Wijzigingen aanbrengen en opnieuw implementeren
 
-Laten we een wijziging aanbrengen en zien hoe makkelijk het is om bij te werken:
+Laten we een wijziging aanbrengen en bekijken hoe eenvoudig je de app kunt bijwerken:
 
-### Wijzig de API
+### De API aanpassen
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-Voeg een aangepaste response-header toe:
+Voeg een aangepaste antwoordheader toe:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Deploy Alleen de Code Wijzigingen
+### Alleen de codewijzigingen implementeren
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Stap 7: Beheer Meerdere Omgevingen
+## Stap 7: Meerdere omgevingen beheren
 
-Maak een staging-omgeving om wijzigingen te testen vóór productie:
+Maak een stagingomgeving om wijzigingen te testen voordat je ze in productie neemt:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Omgevingsvergelijking
+### Omgevingen vergelijken
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Stap 8: Ruim Resources Op
+## Stap 8: Resources opruimen
 
-Wanneer je klaar bent met experimenteren, ruim dan op om doorlopende kosten te voorkomen:
+Ruim alles op wanneer je klaar bent met experimenteren, zodat er geen doorlopende kosten ontstaan:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klassieke App versus AI-Aangedreven App: Zelfde Workflow
+## Klassieke app versus AI-app: dezelfde workflow
 
-Je hebt net een traditionele webapplicatie gedeployed. Maar wat als je een AI-aangedreven app wilt deployen — bijvoorbeeld een chatapplicatie ondersteund door Microsoft Foundry Models?
+Je hebt zojuist een traditionele webapplicatie geïmplementeerd. Maar wat als je in plaats daarvan een AI-app wilde implementeren, bijvoorbeeld een chatapp die wordt aangedreven door Microsoft Foundry Models?
 
 Het goede nieuws: **de workflow is identiek.**
 
-| Stap | Klassieke Todo App | AI Chat App |
+| Stap | Klassieke todo-app | AI-chatapp |
 |------|-----------------|-------------|
 | Initialiseren (lege map) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Authenticeren | `azd auth login` | `azd auth login` |
-| Deployen | `azd up` | `azd up` |
-| Monitoren | `azd monitor` | `azd monitor` |
+| Implementeren | `azd up` | `azd up` |
+| Controleren | `azd monitor` | `azd monitor` |
 | Opruimen | `azd down --force --purge` | `azd down --force --purge` |
 
-De lifecycle-commando’s zijn hetzelfde, maar de vereisten verschillen. Een AI-template kan modeltoegang, regionale quota, data-inname en extra configuratie vereisen. Lees de README voor deployment; `azd up` kan ontbrekende toestemmingen of quota niet leveren.
+De lifecycle-opdrachten zijn hetzelfde, maar de vereisten verschillen. Voor een AI-sjabloon kunnen toegang tot modellen, regionale quota, gegevensinvoer en aanvullende configuratie nodig zijn. Lees de README voordat je implementeert; `azd up` kan ontbrekende machtigingen of quota niet leveren.
 
-Dit is het kernprincipe van azd: **één workflow, elke workload.** De vaardigheden die je in deze tutorial hebt geoefend — initialiseren, deployen, monitoren, herdeployen en opruimen — zijn even toepasbaar op AI-applicaties en -agents.
+Dit is het kernprincipe van azd: **één workflow, elke workload.** De vaardigheden die je in deze zelfstudie hebt geoefend—initialiseren, implementeren, controleren, opnieuw implementeren en opruimen—zijn net zo goed van toepassing op AI-applicaties en agents.
 
 ---
 
-## Wat Je Hebt Geleerd
+## Wat je hebt geleerd
 
-Gefeliciteerd! Je hebt succesvol:
-- ✅ Een azd-project vanuit een template geïnitieerd
+Gefeliciteerd! Je hebt met succes:
+- ✅ Een azd-project vanuit een sjabloon geïnitialiseerd
 - ✅ De projectstructuur en belangrijke bestanden verkend
-- ✅ Een full-stack applicatie naar Azure gedeployed
-- ✅ Code-veranderingen gemaakt en opnieuw gedeployed
+- ✅ Een full-stack-applicatie in Azure geïmplementeerd
+- ✅ Codewijzigingen aangebracht en opnieuw geïmplementeerd
 - ✅ Meerdere omgevingen beheerd
 - ✅ Resources opgeruimd
 
-## 🎯 Vaardigheidsvalidatie Oefeningen
+## 🎯 Vaardigheden valideren met oefeningen
 
-### Oefening 1: Deploy een Andere Template (15 minuten)
-**Doel**: Beheersing aantonen van azd init en deployment workflow
+### Oefening 1: Een andere sjabloon implementeren (15 minuten)
+**Doel**: Aantonen dat je de workflow voor azd-initialisatie en -implementatie beheerst
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **Succescriteria:**
-- [ ] Applicatie deployt zonder fouten
-- [ ] Toegang tot applicatie URL in browser mogelijk
-- [ ] Applicatie functioneert correct (todos toevoegen/verwijderen)
-- [ ] Succesvol alle resources opgeruimd
+- [ ] De applicatie wordt zonder fouten geïmplementeerd
+- [ ] Je kunt de URL van de applicatie openen in een browser
+- [ ] De applicatie werkt correct (toevoegen/todo-items verwijderen)
+- [ ] Alle resources zijn met succes opgeruimd
 
-### Oefening 2: Pas Configuratie Aan (20 minuten)
-**Doel**: Oefen in lokale opslag van omgevingswaarden zonder deze te verwarren met runtime-configuratie
+### Oefening 2: Configuratie aanpassen (20 minuten)
+**Doel**: Oefenen met het lokaal opslaan van omgevingswaarden zonder dit te verwarren met runtimeconfiguratie
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -399,13 +406,13 @@ azd env get-value APP_TITLE
 ```
 
 **Succescriteria:**
-- [ ] Aangepaste omgeving succesvol aangemaakt
-- [ ] Omgevingsvariabelen ingesteld en opvraagbaar
-- [ ] `azd env get-value APP_TITLE` print `My Custom Todo App`
-- [ ] Kan uitleggen waarom deze waarden de standaardapp niet veranderen tenzij code/infrastructuur ze gebruikt
+- [ ] De aangepaste omgeving is gemaakt
+- [ ] Omgevingsvariabelen zijn ingesteld en kunnen worden opgehaald
+- [ ] `azd env get-value APP_TITLE` toont `My Custom Todo App`
+- [ ] Je kunt uitleggen waarom deze waarden de standaardsjabloon niet wijzigen, tenzij de code of/infrastructuur ze gebruikt
 
-### Oefening 3: Multi-Environment Workflow (25 minuten)
-**Doel**: Beheer van omgevingen en deployment strategieën beheersen
+### Oefening 3: Workflow met meerdere omgevingen (25 minuten)
+**Doel**: Omgevingsbeheer en implementatiestrategieën beheersen
 
 ```bash
 # Create dev environment
@@ -441,26 +448,26 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **Succescriteria:**
-- [ ] Twee omgevingen gemaakt met verschillende configuraties
-- [ ] Beide omgevingen succesvol gedeployed
-- [ ] Kan wisselen tussen omgevingen met `azd env select`
-- [ ] Omgevingsvariabelen verschillen tussen omgevingen
-- [ ] Beide omgevingen succesvol opgeruimd
+- [ ] Er zijn twee omgevingen gemaakt met verschillende configuraties
+- [ ] Beide omgevingen zijn met succes geïmplementeerd
+- [ ] Je kunt met `azd env select`
+- [ ] tussen omgevingen schakelen
+- [ ] Omgevingsvariabelen verschillen per omgeving
 
-## 📊 Je Voortgang
+## 📊 Je voortgang
 
-**Bestede Tijd**: ~60-90 minuten  
-**Verkregen Vaardigheden**:
-- ✅ Template-gebaseerde projectinitialisatie
-- ✅ Azure resource provisioning
-- ✅ Applicatie deployment workflows
-- ✅ Omgevingsbeheer
-- ✅ Configuratiebeheer
-- ✅ Resource cleanup en kostenbeheer
+**Bestede tijd**: ~60–90 minuten  
+**Verworven vaardigheden**:
+- ✅ Projecten initialiseren op basis van sjablonen
+- ✅ Azure-resources inrichten
+- ✅ Workflows voor applicatie-implementatie
+- ✅ Omgevingen beheren
+- ✅ Configuratie beheren
+- ✅ Resources opruimen en kosten beheren
 
-**Volgend Niveau**: Je bent klaar voor de [Configuratiehandleiding](../chapter-03-configuration/configuration.md) om geavanceerde configuratiepatronen te leren!
+**Volgende niveau**: Je bent klaar voor [Configuratiehandleiding](../chapter-03-configuration/configuration.md) om geavanceerde configuratiepatronen te leren!
 
-## Veelvoorkomende Problemen Oplossen
+## Veelvoorkomende problemen oplossen
 
 ### Authenticatiefouten
 ```bash
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Deploymentfouten
+### Implementatiefouten
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,7 +490,7 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Resource Naamconflicten
+### Conflicten met resourcenamen
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
@@ -496,22 +503,22 @@ netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Volgende Stappen
+## Volgende stappen
 
-Nu je je eerste project hebt voltooid, verken deze geavanceerde onderwerpen:
+Nu je je eerste project hebt voltooid, kun je deze geavanceerde onderwerpen verkennen:
 
-### 1. Pas Infrastructuur Aan
-- [Infrastructure as Code](../chapter-04-infrastructure/provisioning.md)
-- [Voeg database-infrastructuur toe](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. Infrastructuur aanpassen
+- [Infrastructuur als code](../chapter-04-infrastructure/provisioning.md)
+- [Database-infrastructuur toevoegen](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. Stel CI/CD In
-- [Deploymenthandleiding](../chapter-04-infrastructure/deployment-guide.md) - Compleet CI/CD workflows
-- [Azure Developer CLI Documentatie](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipelineconfiguratie
+### 2. CI/CD instellen
+- [Implementatiehandleiding](../chapter-04-infrastructure/deployment-guide.md) - Volledige CI/CD-workflows
+- [Documentatie van Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Pipelineconfiguratie
 
-### 3. Best Practices voor Productie
-- [Deploymenthandleiding](../chapter-04-infrastructure/deployment-guide.md) - Beveiliging, prestaties en monitoring
+### 3. Best practices voor productie
+- [Implementatiehandleiding](../chapter-04-infrastructure/deployment-guide.md) - Beveiliging, prestaties en bewaking
 
-### 4. Verken Meer Templates
+### 4. Meer sjablonen verkennen
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Extra Bronnen
+## Aanvullende bronnen
 
-### Leermaterialen
-- [Azure Developer CLI Documentatie](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architectuur Centrum](https://learn.microsoft.com/en-us/azure/architecture/)
+### Leermateriaal
+- [Documentatie van Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Gemeenschap & Ondersteuning
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Azure Developer Community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+### Community en ondersteuning
+- [Azure Developer CLI op GitHub](https://github.com/Azure/azure-dev)
+- [Azure Developer-community](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Templates & Voorbeelden
-- [Officiële Template Gallery](https://azure.github.io/awesome-azd/)
-- [Community Template Bijdragen](https://github.com/Azure/awesome-azd)
-- [Todo Template Broncode](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Sjablonen en voorbeelden
+- [Officiële sjabloongalerie](https://azure.github.io/awesome-azd/)
+- [Bijdragen van de community aan sjablonen](https://github.com/Azure/awesome-azd)
+- [Broncode van de todo-sjabloon](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Gefeliciteerd met het voltooien van je eerste azd-project!** Je bent nu klaar om geweldige applicaties op Azure te bouwen en met vertrouwen te deployen.
+**Gefeliciteerd met het voltooien van je eerste azd-project!** Je bent nu klaar om vol vertrouwen geweldige applicaties op Azure te bouwen en te implementeren.
 
 ---
 
-**Hoofdstuk Navigatie:**
-- **📚 Cursus Home**: [AZD Voor Beginners](../../README.md)
-- **📖 Huidig Hoofdstuk**: Hoofdstuk 1 - Basis & Snelle Start
-- **⬅️ Vorige**: [Installatie & Setup](installation.md)
-- **➡️ Volgende**: [Breng Je Eigen App](bring-your-own-app.md)
-- **🚀 Volgend Hoofdstuk**: [Hoofdstuk 2: AI-First Ontwikkeling](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Hoofdstuknavigatie:**
+- **📚 Cursusstartpagina**: [AZD voor beginners](../../README.md)
+- **📖 Huidig hoofdstuk**: Hoofdstuk 1 - Basis en snelle start
+- **⬅️ Vorige**: [Installatie en configuratie](installation.md)
+- **➡️ Volgende**: [Je eigen app gebruiken](bring-your-own-app.md)
+- **🚀 Volgend hoofdstuk**: [Hoofdstuk 2: AI-eerst ontwikkelen](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

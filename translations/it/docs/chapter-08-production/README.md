@@ -1,51 +1,55 @@
-# Capitolo 8: Pattern di Produzione e Aziendali
+# Capitolo 8: modelli per la produzione e le aziende
 
-**📚 Corso**: [AZD Per Principianti](../../README.md) | **⏱️ Durata**: 2-3 ore | **⭐ Complessità**: Avanzato
+**📚 Corso**: [AZD For Beginners](../../README.md) | **⏱️ Durata**: 2-3 ore | **⭐ Complessità**: Avanzato
 
 ---
 
 ## Panoramica
 
-Questo capitolo tratta modelli di distribuzione pronti per l'impresa, rafforzamento della sicurezza, monitoraggio e ottimizzazione dei costi per carichi di lavoro AI in produzione.
+Questo capitolo illustra modelli di distribuzione pronti per le aziende, il rafforzamento della sicurezza, il monitoraggio e l'ottimizzazione dei costi per i carichi di lavoro IA in produzione.
 
-Questo è un riferimento architetturale, non un template completo distribuibile in produzione. Gli esempi omettono dettagli di integrazione che devono essere forniti e testati nella vostra applicazione; la lettura della checklist non certifica la prontezza per la produzione.
+Questo è un riferimento architetturale, non un modello completo distribuibile in produzione. Gli esempi omettono dettagli di integrazione che dovrai fornire e testare nella tua applicazione; leggere la checklist non certifica la prontezza per la produzione.
 
-> **Aggiornamento Foundry GA (2026-11-09):** Usare `azd >= 1.37.0` e il bundle `microsoft.foundry` 1.0 generalmente disponibile per il workflow Foundry; le valutazioni si installano separatamente. Vedere [ambito del rilascio e migrazione](production-ai-practices.md#recent-release-changes-and-fixes) e l'[esempio di pipeline autenticata](production-ai-practices.md#cicd-pipeline-configuration). Questa è una revisione della documentazione, non una convalida di distribuzione live o uno status GA generale per funzionalità di anteprima opzionali.
+> **Aggiornamento GA di Foundry (2026-11-09):** Usa `azd >= 1.37.0` e il bundle 1.0 generalmente disponibile `microsoft.foundry` per il flusso di lavoro di Foundry; le valutazioni si installano separatamente. Consulta [l'ambito della versione e la migrazione](production-ai-practices.md#recent-release-changes-and-fixes) e l'esempio di pipeline [autenticata](production-ai-practices.md#cicd-pipeline-configuration). Si tratta di una revisione della documentazione, non di una convalida di distribuzioni live né di uno status GA generalizzato per le funzionalità opzionali in anteprima.
 
-## Obiettivi di Apprendimento
+> **Evidenze di esempio (2026-12-10):** Consulta il [record di convalida di azd 1.40.2](../../examples/VALIDATION.md)
+> per controlli specifici sulle applicazioni live e sulle lacune rimanenti. Tali controlli non
+> dimostrano la prontezza per la produzione, la resilienza o la distribuzione dei modelli descritti qui.
 
-Completando questo capitolo, sarete in grado di:
-- Distribuire applicazioni resilienti multi-regione
-- Implementare pattern di sicurezza aziendale
+## Obiettivi di apprendimento
+
+Al termine di questo capitolo, sarai in grado di:
+- Distribuire applicazioni resilienti multi-area
+- Implementare modelli di sicurezza aziendale
 - Configurare un monitoraggio completo
 - Ottimizzare i costi su larga scala
-- Impostare pipeline CI/CD con AZD
+- Configurare pipeline di CI/CD con AZD
 
 ---
 
 ## 📚 Lezioni
 
-| # | Lezione | Descrizione | Tempo |
+| # | Lezione | Descrizione | Durata |
 |---|--------|-------------|------|
-| 1 | [Pratiche AI in Produzione](production-ai-practices.md) | Pattern di distribuzione aziendale | 90 min |
+| 1 | [Pratiche IA per la produzione](production-ai-practices.md) | Modelli di distribuzione aziendale | 90 min |
 
 ---
 
-## 🚀 Checklist di Produzione
+## 🚀 Checklist per la produzione
 
-- [ ] Distribuzione multi-regione per resilienza
-- [ ] Identità gestita per autenticazione (senza chiavi)
-- [ ] Application Insights per monitoraggio
+- [ ] Distribuzione multi-area per la resilienza
+- [ ] Identità gestita per l'autenticazione (senza chiavi)
+- [ ] Application Insights per il monitoraggio
 - [ ] Budget e avvisi di costo configurati
-- [ ] Scansione di sicurezza abilitata
-- [ ] Integrazione pipeline CI/CD
-- [ ] Piano di disaster recovery
+- [ ] Analisi di sicurezza abilitate
+- [ ] Integrazione della pipeline di CI/CD
+- [ ] Piano di ripristino di emergenza
 
 ---
 
-## 🏗️ Pattern Architetturali
+## 🏗️ Modelli architetturali
 
-### Pattern 1: Microservizi AI
+### Modello 1: IA a microservizi
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Pattern 2: AI basata su Eventi
+### Modello 2: IA basata su eventi
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Best Practice di Sicurezza
+## 🔐 Procedure consigliate per la sicurezza
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,20 +87,20 @@ properties: {
 
 ---
 
-## 💰 Ottimizzazione dei Costi
+## 💰 Ottimizzazione dei costi
 
-| Strategia | Vincolo Principale |
+| Strategia | Vincolo principale |
 |----------|---------|
-| Scala a zero (Container Apps) | Richiede un trigger adatto; altri servizi continuano a generare costi |
-| Usare livelli a consumo per dev | Confronta i prezzi del servizio selezionato e il carico di lavoro |
-| Scalatura programmata | Scala tramite infrastruttura/automazione supportata |
-| Prenotazioni/capacità provvista | Solo se supportato; impegni possono aumentare i costi inattivi |
+| Ridimensionamento a zero (Container Apps) | Richiede un trigger adatto; gli altri servizi continuano a generare costi |
+| Usa i piani a consumo per lo sviluppo | Confronta i prezzi dei servizi selezionati e il carico di lavoro |
+| Ridimensionamento pianificato | Ridimensiona tramite l'infrastruttura supportata/automazione |
+| Prenotazioni/capacità con provisioning | Solo se supportato; gli impegni possono aumentare i costi delle risorse inattive |
 
-Usate il [pattern completo di risorsa budget](production-ai-practices.md#2-cost-monitoring-and-budgets) con una data di inizio valida, ambito di fatturazione, destinatari e permessi. Un budget invia avvisi; non limita la spesa. Il risparmio dipende dall'utilizzo misurato e non è garantito in percentuali.
+Usa il [modello completo di risorsa budget](production-ai-practices.md#2-cost-monitoring-and-budgets) con una data di inizio valida, un ambito di fatturazione, destinatari e autorizzazioni. Un budget invia avvisi; non limita la spesa. I risparmi dipendono dall'utilizzo misurato e non sono garantiti in percentuali.
 
 ---
 
-## 📊 Configurazione del Monitoraggio
+## 📊 Configurazione del monitoraggio
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -115,17 +119,17 @@ az monitor metrics list --resource <resource-id>
 
 | Direzione | Capitolo |
 |-----------|---------|
-| **Precedente** | [Capitolo 7: Risoluzione dei Problemi](../chapter-07-troubleshooting/README.md) |
-| **Corso Completo** | [Home del Corso](../../README.md) |
+| **Precedente** | [Capitolo 7: Risoluzione dei problemi](../chapter-07-troubleshooting/README.md) |
+| **Corso completato** | [Home del corso](../../README.md) |
 
 ---
 
-## 📖 Risorse Correlate
+## 📖 Risorse correlate
 
-- [Guida Agenti AI](../chapter-02-ai-development/agents.md)
+- [Guida agli agenti IA](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [Soluzioni Multi-Agente](../chapter-05-multi-agent/README.md)
-- [Esempio Microservizi](../../examples/microservices/README.md)
+- [Soluzioni multi-agente](../chapter-05-multi-agent/README.md)
+- [Esempio di microservizi](../../examples/microservices/README.md)
 
 ---
 

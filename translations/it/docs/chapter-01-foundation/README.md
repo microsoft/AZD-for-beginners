@@ -1,40 +1,42 @@
-# Capitolo 1: Fondamenti & Avvio Rapido
+# Capitolo 1: Fondamenti e avvio rapido
 
-**📚 Corso**: [AZD per Principianti](../../README.md) | **⏱️ Durata**: 75-120 minuti incluso il primo deployment; esercizi aggiuntivi richiedono più tempo | **⭐ Complessità**: Principiante
+**📚 Corso**: [AZD per principianti](../../README.md) | **⏱Durata**: 75-120 minuti, compreso il primo deployment; gli esercizi aggiuntivi richiedono più tempo | **⭐ Complessità**: Principiante
 
 ---
 
 ## Panoramica
 
-Questo capitolo introduce i fondamenti di Azure Developer CLI (azd). Imparerai i concetti base, installerai gli strumenti e distribuirai la tua prima applicazione su Azure.
+Questo capitolo introduce Azure Developer CLI (azd) e i suoi concetti fondamentali. Imparerai i concetti chiave, installerai gli strumenti e distribuirai la tua prima applicazione in Azure.
 
-> Obiettivo revisione comandi e configurazioni: `azd 1.37.2` (novembre 2026). La provisioning live di Azure non è stata eseguita durante la revisione.
+> **Ambito della revisione:** I comandi del capitolo sono stati verificati rispetto a `azd 1.37.2` a novembre.
+> La convalida separata degli esempi di [dicembre](../../examples/VALIDATION.md) utilizza
+> `azd 1.40.2` e include controlli selezionati e live su Azure, non tutti i frammenti delle lezioni.
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Completando questo capitolo, sarai in grado di:
-- Comprendere cos’è Azure Developer CLI e come si differenzia da Azure CLI
+Al termine di questo capitolo, sarai in grado di:
+- Capire cos'è Azure Developer CLI e in che cosa differisce da Azure CLI
 - Installare e configurare AZD sulla tua piattaforma
-- Distribuire la tua prima applicazione su Azure con `azd up`
+- Distribuire la tua prima applicazione in Azure con `azd up`
 - Pulire le risorse con `azd down`
 
 ---
 
 ## 📚 Lezioni
 
-| # | Lezione | Descrizione | Tempo |
+| # | Lezione | Descrizione | Durata |
 |---|--------|-------------|------|
-| 1 | [Nozioni di base AZD](azd-basics.md) | Concetti base, terminologia e struttura del progetto | 15 min |
-| 2 | [Installazione & Configurazione](installation.md) | Guide all’installazione specifiche per piattaforma | 10 min |
-| 3 | [Il tuo primo progetto](first-project.md) | Pratico: Distribuire un’app web su Azure | 20 min |
-| 4 | [Porta la tua app](bring-your-own-app.md) | Aggiungi azd a un progetto esistente che hai già | 15 min |
-| 5 | [Container di sviluppo & Codespaces](dev-containers.md) | Ambienti azd riproducibili con container di sviluppo | 15 min |
+| 1 | [Fondamenti di AZD](azd-basics.md) | Concetti fondamentali, terminologia e struttura del progetto | 15 min |
+| 2 | [Installazione e configurazione](installation.md) | Guide all'installazione specifiche per piattaforma | 10 min |
+| 3 | [Il tuo primo progetto](first-project.md) | Pratica: distribuisci un'app web in Azure | 20 min |
+| 4 | [Usa la tua app](bring-your-own-app.md) | Aggiungi azd a un progetto esistente | 15 min |
+| 5 | [Dev Container e Codespaces](dev-containers.md) | Ambienti azd riproducibili con dev container | 15 min |
 
 ---
 
-## ✅ Inizia Qui: Valida la tua Configurazione
+## ✅ Inizia qui: verifica la configurazione
 
-Prima di iniziare, conferma che la tua macchina locale sia pronta per il template del Capitolo 1:
+Prima di iniziare, verifica che il tuo computer sia pronto per il modello del Capitolo 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Prima di iniziare, conferma che la tua macchina locale sia pronta per il templat
 bash ./validate-setup.sh
 ```
 
-Se lo script segnala strumenti mancanti, risolvili prima e poi continua con il capitolo.
+Se lo script segnala strumenti mancanti, installali prima di continuare con il capitolo.
 
 ---
 
-## 🚀 Avvio Rapido
+## 🚀 Avvio rapido
+
+Esegui questi comandi Bash dalla directory principale del repository, con Docker in esecuzione. Usa l'esempio Flask locale
+mantenuto; i vecchi modelli todo sono archiviati.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Risposta di stato prevista: HTTP 200 con `"status": "healthy"`. Segui la
+[guida dell'esempio](../../../../examples/container-app/simple-flask-api) per i controlli CRUD.
+Verifica la rimozione delle risorse in Azure; non usare force o purge come opzione predefinita.
 
 ---
 
-## ✅ Criteri di Successo
+## ✅ Criteri di riuscita
 
-Dopo aver completato questo capitolo, dovresti essere in grado di:
+Al termine di questo capitolo, dovresti essere in grado di:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,15 +101,15 @@ azd down --force --purge # Cleans up resources
 
 | Direzione | Capitolo |
 |-----------|---------|
-| **Successivo** | [Capitolo 2: Sviluppo AI-First](../chapter-02-ai-development/README.md) |
-| **Salta a** | [Capitolo 3: Configurazione](../chapter-03-configuration/README.md) |
+| **Successivo** | [Capitolo 2: Sviluppo AI-first](../chapter-02-ai-development/README.md) |
+| **Vai a** | [Capitolo 3: Configurazione](../chapter-03-configuration/README.md) |
 
 ---
 
-## 📖 Risorse Correlate
+## 📖 Risorse correlate
 
-- [Scheda Rapida Comandi](../../resources/cheat-sheet.md)
-- [FAQ](../../resources/faq.md)
+- [Promemoria dei comandi](../../resources/cheat-sheet.md)
+- [Domande frequenti](../../resources/faq.md)
 - [Glossario](../../resources/glossary.md)
 
 ---

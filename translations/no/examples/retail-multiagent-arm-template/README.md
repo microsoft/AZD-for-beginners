@@ -11,19 +11,19 @@
 Denne mappen inneholder en ARM-mal, parametere og et Bash utrullingsskript.
 Det finnes **ingen `azure.yaml` eller kildemateriale for detaljhandel-applikasjon**.
 
-| Ressurs | Faktisk tilstand etter utrulling |
+| Ressurs | Faktisk tilstand etter klargjøring |
 |---|---|
-| Primær Azure OpenAI-konto | `gpt-4.1-chat` distribusjon med `gpt-4.1` versjon `2025-04-14`, `GlobalStandard` |
-| Sekundær OpenAI-konto (valgfritt) | `gpt-4.1-mini-inventory`, modell `gpt-4.1-mini` versjon `2025-04-14`, `GlobalStandard` |
-| Embeddings-konto (valgfritt) | `text-embedding-ada-002` versjon `2`, `Standard`; ingen indekseringspipeline |
-| Grader OpenAI-konto | `gpt-4.1-grader`, modell `gpt-4.1` versjon `2025-04-14`, `GlobalStandard`; ingen evaluator |
+| Primær Azure OpenAI-konto | `chat` distribusjon ved hjelp av `gpt-6.1-sol` versjon `2026-09-29`, `GlobalStandard` |
+| Sekundær OpenAI-konto (valgfri) | `inventory` distribusjon, modell `gpt-5.4-mini` versjon `2026-03-17`, `GlobalStandard` |
+| Embedding-konto (valgfri) | `embedding` distribusjon, `text-embedding-3-small` versjon `1`, `GlobalStandard`; ingen indekseringspipeline |
+| OpenAI-konto for grader | `grader` distribusjon, modell `gpt-6.1-sol` versjon `2026-09-29`, `GlobalStandard`; ingen evaluator |
 | AI Search | Tom tjeneste; ingen indeks eller dokumenter |
-| Lagring | Tomme `documents` og `uploads` blobbeholdere |
-| Cosmos DB | Serverløs konto, `chathistory` database, `conversations` beholder partisjonert etter `/userId`, 30 dagers gjenstand TTL |
-| Container Apps | Router og frontend kjører begge `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` på port 80 |
-| Key Vault (valgfritt) | Tom RBAC-aktivert hvelv; **ingen hemmeligheter eller rolleoppdrag** |
-| Application Insights / Log Analytics (valgfritt) | Ressurser og miljølogginnsamling; ingen egendefinert app-instrumentering, varsler eller dashbord |
-| Document Intelligence | S0-konto; ingen dokumentbehandlingsflyt |
+| Lagring | Tom `documents` og `uploads` blob-beholdere |
+| Cosmos DB | Serverløs konto, `chathistory` database, `conversations` beholder partisjonert etter `/userId`, TTL på 30 dager for elementer |
+| Container Apps | Både ruteren og frontend kjører `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` på port 80 |
+| Key Vault (valgfri) | Tomt hvelv med RBAC aktivert; **ingen hemmeligheter eller rolletilordninger** |
+| Application Insights / Log Analytics (valgfri) | Ressurser og innsamling av miljølogger; ingen egendefinert appinstrumentering, varsler eller instrumentbord |
+| Document Intelligence | S0-konto; ingen arbeidsflyt for dokumentbehandling |
 
 Legacy Bing Search v7 ble avsluttet 11. august 2025 og er **ikke utplassert**.
 Ingen erstatning for web-grounding integrasjon er implementert.
@@ -40,10 +40,12 @@ applikasjonsfunksjonalitet, sikkerhet, tilgjengelighet eller produksjonsklarhet.
 
 - Bash (Git Bash/WSL på Windows) og
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Et abonnement med tillatelser til å opprette alle listede ressurser.
-- Sjekk tilgjengelighet for **hver modell/versjon/SKU i hver valgt region** og
-  kvote for abonnementet ditt. Standardverdiene er eksempler, ikke garantier.
-  Konsulter [modelltilgjengelighet](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Python **3.11+**, tilgjengelig som `python3`, for skrivebeskyttet modellens livssyklus-/SKU-/kvote-
+  forhåndskontroll. Den bruker bare Pythons standardbibliotek.
+- Et abonnement med tillatelser til å opprette alle de oppførte ressursene.
+- Kontroller tilgjengeligheten av **hver modell-/versjons-/SKU i hver valgt region** og
+  kvoten for abonnementet ditt. Standardverdiene er eksempler, ikke garantier.
+  Se [tilgjengeligheten for modeller](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
 - Velg en dedikert ressursgruppe som du kan slette etter testing.
 
 ```bash
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Standard lokasjoner: primær `eastus2`, sekundær `westus2`, embeddings `francecentral`;
-grader standardiseres til primærregionen med mindre `graderLocation` leveres.
-`--no-multi-region` hopper over sekundære og embeddings kontoer; den hopper ikke over
-grader-kontoen.
+Standardplasseringer: primær `eastus2`, sekundær `westus3`, embeddings `francecentral`;
+graderen bruker primærregionen som standard med mindre `graderLocation` oppgis.
+`--no-multi-region` hopper over sekundær- og embeddings-kontoene; den hopper ikke over
+graderkontoen.
 
 Search belastes mens den er utplassert, selv når den er tom. Container minimum replikaer,
 lagringsredundans, Cosmos DB forespørsler/lagring, modell tokens, Document Intelligence
@@ -80,6 +82,10 @@ garanti. Premium aktiverer ikke sone-redundante Container Apps: det krever
 ekstra nettverksdesign. Basic Search støtter vektorsøk, underlagt
 tjenestebegrensninger; det er ikke iboende inkompatibelt med vektorer.
 
+`GlobalStandard` Behandlingen er ikke begrenset til kontoens region. Hvis du har
+krav til dataresidens, velger du en støttet regional/data-zone SKU og oppdaterer
+både utrullingen og de tilhørende forhåndskontrollene før bruk.
+
 ## 🚀 Rask distribusjon
 
 Gjennomgå `azuredeploy.json` og `azuredeploy.parameters.json` først. Kommandoene
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skriptet bruker sti relativ til sin egen mappe, sjekker innlogging/verktøy/argumenter,
-oppretter ressursgruppen hvis fraværende, validerer utrullingen, rullerer ut og
-viser ikke-hemmelige utdata. Ingen `jq`, datainnbefolkning, hemmeligheterinnhenting, eller
-applikasjonsoppsett etter distribusjon kreves eller utføres.
+Skriptet bruker baner relative til sin egen katalog, kontrollerer pålogging/verktøy/argumenter,
+avviser modeller som ikke er oppført som generelt tilgjengelige for regionens/SKU, kontrollerer
+samlede modellkapasitet opp mot tilgjengelig kvote, oppretter ressursgruppen hvis
+den mangler, validerer distribusjonen, klargjør den og
+viser ikke-hemmelige utdata. Ingen `jq`, datapopulering, henting av hemmeligheter eller
+oppsett av applikasjonen etter distribusjon er nødvendig eller utføres.
+
+Bruk `--subscription "$SUBSCRIPTION_ID"` for å velge et abonnement uten å endre
+delte standardinnstillinger for Azure CLI. For en skrivebeskyttet modellkontroll, kjør
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Kjør regresjonstestene uten nett med
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Skriptets standard kommandolinjeverdier overskriver tilsvarende verdier i
 parameterfilen. Rediger parameterfilen for innstillinger som sekundære/tertiære
@@ -120,16 +134,16 @@ modell livssyklusbegrensninger. Ikke prøv på nytt blindt: les den mislykkede o
 
 | Parameter | Standard i malen | Betydning |
 |---|---|---|
-| `projectName` | Krevd (`retail` i parameterfil) | 3–10 små bokstaver/siffer |
-| `location` | Ressursgruppe lokasjon | Primærregion (`eastus2` i parameterfil) |
-| `secondaryLocation` | `westus2` | Mini modell kontoregion |
-| `tertiaryLocation` | `francecentral` | Embeddings-kontoregion |
-| `graderLocation` | Primærregion | Uavhengig grader kontoregion |
-| `environmentName` | `dev` | `dev`, `staging`, eller `prod`; kun navn, ikke en harding-toggle |
+| `projectName` | Påkrevd (`retail` i parameterfilen) | 3–10 små bokstaver/sifre |
+| `location` | Plassering for ressursgruppen | Primærregion (`eastus2` i parameterfilen) |
+| `secondaryLocation` | `westus3` | Region for minimodellkontoen |
+| `tertiaryLocation` | `francecentral` | Region for embeddings-kontoen |
+| `graderLocation` | Primærregion | Region for den uavhengige grader-kontoen |
+| `environmentName` | `dev` | `dev`, `staging`, eller `prod`; bare navn, ikke en innstilling for herding |
 | `deploymentMode` | `standard` | SKU/kapasitetsvalg |
-| `enableMultiRegion` | `true` | Legg til sekundære og embeddings kontoer |
-| `enableMonitoring` | `true` | Legg til Insights/arbeidsområde og miljøloggsamling |
-| `enableSecurity` | `true` | Opprett kun et tomt RBAC-aktivert hvelv |
+| `enableMultiRegion` | `true` | Legg til sekundærkontoer og embeddings-kontoer |
+| `enableMonitoring` | `true` | Legg til Insights/arbeidsområde og innsamling av miljølogger |
+| `enableSecurity` | `true` | Opprett bare et tomt hvelv med RBAC aktivert |
 
 Den misvisende `openAiApiVersion` parameteren ble fjernet: en dataflyt API-versjon
 kontrollerer ikke ARM ressursversjoner eller modellversjoner. Modellnavn/versjonspar
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Forventet: HTTP 200 hello-world side, **ikke et chat-svar**. En HTTP-feil
 regnes ikke som vellykket verifisering.
 
-For å teste faktisk primær modells inferens (fakturerbart):
+For å teste alle fire modelldistribusjonene med **utelukkende syntetiske inndata** (fakturerbare),
+bruk det passordløse smoke-testverktøyet. Den påloggede identiteten din må ha en inferensrolle
+for eksempel **Cognitive Services OpenAI User**, med omfang begrenset til de nye kontoene eller
+den dedikerte gruppen deres. En tillatelse på administrasjonsplanet alene gir ikke modell
+inferens. Malen tildeler ikke denne rollen for deg.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Forventet: JSON med `choices` og `usage`. Distribusjonsnavnet er
-`gpt-4.1-chat`, ikke underliggende modellnavn `gpt-4.1`.
+Kjør dette fra denne eksempelkatalogen etter en **flerregions-** distribusjon. Hurtigstarten for én region
+hopper med vilje over inventar og embeddings, så den
+kan ikke bestå denne kontrollen med fire distribusjoner. Angi `SUBSCRIPTION_ID` og `RG` privat;
+ikke sjekk inn verdiene eller utdataene fra distribusjonen.
+
+Forventet: fullført chat/lagerbeholdning/grader-kontroller med positivt tokenforbruk og
+to endelige, ikke-null embeddingvektorer med 1 536 dimensjoner. Lagerbeholdningskontrollen bruker
+et oppdiktet produkt og verifiserer SKU-en. Kontrolleren bruker kortlivede Entra
+token i minnet, henter aldri API-nøkler, avviser viderekoblinger og
+skriver ikke ut endepunkter, ressursidentifikatorer, modelltekst eller embeddingverdier.
+
+Responses-forespørsler setter `store: false`; dette deaktiverer ikke Azures gjeldende
+Azure mottar de syntetiske testforespørslene,
+og `GlobalStandard` behandling kan foregå utenfor kontoens region.
+Resonneringstokener teller mot utdata-grensen; et ufullstendig svar er en
+mislykket kontroll, ikke en vellykket test som bare kontrollerer HTTP. Dette er røykprøver for utrulling,
+ikke bevis på en implementert agent, lagerintegrasjon, gjenfinningspipeline,
+eller failover på tvers av regioner.
 
 ## 🔧 Etter distribusjon: neste steg
 
@@ -202,16 +228,21 @@ Se [arkitektur blåkopi](../retail-scenario.md) for designgrenser.
 
 ## Feilsøking og sikkerhetsgrenser
 
-- **Modell utilgjengelig:** verifiser modell/versjon/SKU, region og abonnementskvote;
-  skriptet forhåndssjekker ikke modellkataloger.
-- **Overvåking deaktivert:** miljøloggdestinasjon er `none`, ikke en
+- **Modell utilgjengelig:** oppdater modell/versjon/SKU og region samlet. Skriptet
+  stopper før ressursoppretting hvis livssyklus, SKU eller kvote ikke kan bekreftes.
+  Direkte `az deployment` kommandoer omgår skriptets forhåndskontroll av modellen.
+- **Search-kapasitet i regionen:** `InsufficientResourcesAvailable` kan oppstå selv
+  etter at ARM-valideringen er vellykket. Undersøk den mislykkede distribusjonsoperasjonen; modell-
+  og kvotekontroller reserverer ikke Search-kapasitet. Bruk en godkjent, støttet region
+  eller prøv på nytt først når kapasiteten endres, og fjern delvise testressurser.
+- **Overvåking deaktivert:** målloggen for miljøet er `none`, ikke en
   ugyldig tom Log Analytics-konfigurasjon.
-- **Kun plassholdere:** `/chat`, agentevaluering og filinntak eksisterer ikke.
+- **Bare plassholdere:** `/chat`, agentevaluering og filinnlesing finnes ikke.
 - **Nettverk/identitet:** offentlige endepunkter og lokal autentisering er aktivert.
-  Bare å aktivere Key Vault RBAC oppretter ikke rolleoppdrag eller identiteter.
-- **Produksjon:** legg til autentisering, avgrensede identiteter, hemmelighetshåndtering,
-  privat nettverksstøtte der det er passende, tilgjengelighetsdesign, og operasjonelle tester.
-  Multi-region modellkonti alene gir ikke failover.
+  Bare det å aktivere Key Vault RBAC oppretter ikke rolletildelinger eller identiteter.
+- **Produksjon:** legg til autentisering, avgrensede identiteter, håndtering av hemmeligheter,
+  privat nettverk der det er hensiktsmessig, tilgjengelighetsdesign og driftstester.
+  Modellkontoer i flere regioner gir ikke alene reserveovergang.
 
 ## Opprydding
 

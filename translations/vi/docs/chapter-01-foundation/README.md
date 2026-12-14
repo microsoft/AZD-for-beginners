@@ -1,40 +1,42 @@
 # Chương 1: Nền tảng & Bắt đầu nhanh
 
-**📚 Khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md) | **⏱️ Thời lượng**: 75-120 phút bao gồm triển khai đầu tiên; bài tập bổ sung sẽ mất nhiều thời gian hơn | **⭐ Độ phức tạp**: Người mới bắt đầu
+**📚 Khóa học**: [AZD dành cho người mới bắt đầu](../../README.md) | **⏱️ Thời lượng**: 75–120 phút, bao gồm lần triển khai đầu tiên; các bài tập bổ sung sẽ mất nhiều thời gian hơn | **⭐ Độ phức tạp**: Người mới bắt đầu
 
 ---
 
 ## Tổng quan
 
-Chương này giới thiệu các kiến thức cơ bản về Azure Developer CLI (azd). Bạn sẽ học các khái niệm cốt lõi, cài đặt công cụ và triển khai ứng dụng đầu tiên lên Azure.
+Chương này giới thiệu Azure Developer CLI (azd) và các kiến thức cơ bản. Bạn sẽ tìm hiểu các khái niệm cốt lõi, cài đặt công cụ và triển khai ứng dụng đầu tiên lên Azure.
 
-> Mục tiêu xem xét lệnh và cấu hình: `azd 1.37.2` (Tháng 11 năm 2026). Việc cung cấp Azure trực tiếp không được chạy trong quá trình đánh giá.
+> **Phạm vi rà soát:** Các lệnh trong chương đã được đối chiếu với `azd 1.37.2` vào tháng 11.
+> Bản [xác thực mẫu riêng vào tháng 12](../../examples/VALIDATION.md) sử dụng
+> `azd 1.40.2` và bao gồm một số kiểm tra Azure trực tiếp đã chọn, không phải mọi nội dung bài học.
 
 ## Mục tiêu học tập
 
-Sau khi hoàn thành chương này, bạn sẽ:
-- Hiểu Azure Developer CLI là gì và nó khác Azure CLI như thế nào
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Hiểu Azure Developer CLI là gì và khác với Azure CLI như thế nào
 - Cài đặt và cấu hình AZD trên nền tảng của bạn
 - Triển khai ứng dụng đầu tiên lên Azure bằng `azd up`
 - Dọn dẹp tài nguyên bằng `azd down`
 
 ---
 
-## 📚 Các bài học
+## 📚 Bài học
 
 | # | Bài học | Mô tả | Thời gian |
 |---|--------|-------------|------|
-| 1 | [Cơ bản về AZD](azd-basics.md) | Các khái niệm cốt lõi, thuật ngữ và cấu trúc dự án | 15 phút |
-| 2 | [Cài đặt & Thiết lập](installation.md) | Hướng dẫn cài đặt theo nền tảng | 10 phút |
+| 1 | [Kiến thức cơ bản về AZD](azd-basics.md) | Các khái niệm cốt lõi, thuật ngữ và cấu trúc dự án | 15 phút |
+| 2 | [Cài đặt & Thiết lập](installation.md) | Hướng dẫn cài đặt dành riêng cho từng nền tảng | 10 phút |
 | 3 | [Dự án đầu tiên của bạn](first-project.md) | Thực hành: Triển khai ứng dụng web lên Azure | 20 phút |
-| 4 | [Mang ứng dụng của bạn đến](bring-your-own-app.md) | Thêm azd vào dự án hiện có của bạn | 15 phút |
-| 5 | [Dev Containers & Codespaces](dev-containers.md) | Môi trường azd có thể tái lập với dev containers | 15 phút |
+| 4 | [Mang ứng dụng của bạn vào](bring-your-own-app.md) | Thêm azd vào dự án hiện có của bạn | 15 phút |
+| 5 | [Dev Containers & Codespaces](dev-containers.md) | Môi trường azd có thể tái lập bằng dev containers | 15 phút |
 
 ---
 
-## ✅ Bắt đầu tại đây: Xác nhận Cấu hình của bạn
+## ✅ Bắt đầu tại đây: Xác thực thiết lập
 
-Trước khi bắt đầu, hãy xác nhận máy cục bộ của bạn đã sẵn sàng cho mẫu Chapter 1:
+Trước khi bắt đầu, hãy xác nhận máy tính của bạn đã sẵn sàng cho mẫu của Chương 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Trước khi bắt đầu, hãy xác nhận máy cục bộ của bạn đã s�
 bash ./validate-setup.sh
 ```
 
-Nếu script báo thiếu công cụ, hãy sửa lỗi đó trước rồi tiếp tục với chương.
+Nếu tập lệnh báo thiếu công cụ, hãy khắc phục trước rồi tiếp tục chương này.
 
 ---
 
 ## 🚀 Bắt đầu nhanh
+
+Chạy các lệnh Bash này từ thư mục gốc của kho lưu trữ khi Docker đang chạy. Sử dụng
+mẫu Flask cục bộ đang được duy trì; các mẫu todo cũ đã được lưu trữ.
 
 ```bash
 # Check installation
@@ -60,46 +65,52 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Phản hồi tình trạng hoạt động dự kiến: HTTP 200 với `"status": "healthy"`. Xem
+[hướng dẫn mẫu](../../../../examples/container-app/simple-flask-api) để kiểm tra CRUD.
+Xác nhận việc xóa tài nguyên trong Azure; không dùng force hoặc purge làm lựa chọn mặc định.
 
 ---
 
-## ✅ Tiêu chí thành công
+## ✅ Tiêu chí hoàn thành
 
-Sau khi hoàn thành chương này, bạn cần có khả năng:
+Sau khi hoàn thành chương này, bạn sẽ có thể:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
 
 ## 🔗 Điều hướng
 
-| Hướng đi | Chương |
+| Hướng | Chương |
 |-----------|---------|
-| **Tiếp theo** | [Chương 2: Phát triển AI-First](../chapter-02-ai-development/README.md) |
+| **Tiếp theo** | [Chương 2: Phát triển ưu tiên AI](../chapter-02-ai-development/README.md) |
 | **Bỏ qua đến** | [Chương 3: Cấu hình](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 Tài nguyên liên quan
 
-- [Bảng tóm tắt lệnh](../../resources/cheat-sheet.md)
+- [Tờ hướng dẫn nhanh về lệnh](../../resources/cheat-sheet.md)
 - [Câu hỏi thường gặp](../../resources/faq.md)
-- [Thuật ngữ](../../resources/glossary.md)
+- [Bảng thuật ngữ](../../resources/glossary.md)
 
 ---
 

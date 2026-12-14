@@ -1,21 +1,23 @@
-# Kapitel 3: Konfiguration & Autentificering
+# Kapitel 3: Konfiguration og godkendelse
 
-**📚 Kursus**: [AZD For Begyndere](../../README.md) | **⏱️ Varighed**: 90-150 minutter inklusiv integrationsøvelser | **⭐ Sværhedsgrad**: Mellem
+**📚 Kursus**: [AZD for begyndere](../../README.md) | **⏱️ Varighed**: 90-150 minutter inklusive integrationsøvelse | **⭐ Kompleksitet**: Mellemniveau
 
 ---
 
 ## Oversigt
 
-Dette kapitel dækker miljøkonfiguration, autentificeringsmønstre og sikkerheds bedste praksis for Azure Developer CLI-implementeringer.
+Dette kapitel gennemgår konfiguration af miljøer, mønstre for godkendelse og bedste praksis for sikkerhed i forbindelse med implementeringer med Azure Developer CLI.
 
-> Kommando- og konfigurationsgennemgang mål: `azd 1.37.2` (November 2026). Live Azure-provisionering blev ikke kørt under gennemgangen.
+> **Gennemgangens omfang:** Kapitlets kommandoer blev gennemgået i forhold til `azd 1.37.2` i november.
+> Den separate [validering af decembereksemplet](../../examples/VALIDATION.md) bruger
+> `azd 1.40.2` og omfatter udvalgte livekontroller i Azure, ikke alle lektionsfragmenter.
 
 ## Læringsmål
 
-Ved at gennemføre dette kapitel vil du:
-- Mestre AZD konfigurationshierarkiet
+Når du har gennemført dette kapitel, kan du:
+- Få styr på AZD-konfigurationshierarkiet
 - Administrere flere miljøer (udvikling, staging, produktion)
-- Implementere sikker autentificering med administrerede identiteter
+- Implementere sikker godkendelse med administrerede identiteter
 - Konfigurere miljøspecifikke indstillinger
 
 ---
@@ -24,14 +26,14 @@ Ved at gennemføre dette kapitel vil du:
 
 | # | Lektion | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Konfigurationsguide](configuration.md) | Miljøopsætning og administration | 30 min |
-| 2 | [Autentificering & Sikkerhed](authsecurity.md) | Administrerede identitets- og RBAC-mønstre | 30 min |
+| 1 | [Konfigurationsvejledning](configuration.md) | Opsætning og administration af miljøer | 30 min. |
+| 2 | [Godkendelse og sikkerhed](authsecurity.md) | Mønstre for administrerede identiteter og RBAC | 30 min. |
 
 ---
 
-## 🚀 Kom hurtigt i gang
+## 🚀 Hurtig start
 
-Kør fra roden af en **allerede initialiseret azd-applikation**, ikke kursus-repositoriet. Brug ikke-brugte miljønavne, hvis disse allerede findes.
+Kør fra roden af en **allerede initialiseret azd-applikation**, ikke kursuslageret. Brug ubrugte miljønavne, hvis disse allerede findes.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` er illustrativ: den påvirker kun infrastrukturen, hvis din skabelon eksplicit bruger den. Almindelige `azd env set` værdier gemmes lokalt i klartekst; de er ikke sikker hemmelig opbevaring.
+`SKU_NAME` er kun illustrativt: det påvirker kun infrastrukturen, hvis din skabelon udtrykkeligt bruger det. Almindelige `azd env set` værdier gemmes lokalt i klartekst; de er ikke sikker opbevaring af hemmeligheder.
 
 ---
 
 ## 🔧 Konfigurationshierarki
 
-Hold tre forskellige konfigurationsflader adskilte: globale præferencer (`azd config`), projektstruktur (`azure.yaml`) og værdier per miljø (`azd env`). Flag tilsidesætter kun de indstillinger, de faktisk understøtter; der findes ingen universel overlejring af vilkårlige miljøvariabler på `azure.yaml` eller Bicep.
+Hold tre forskellige konfigurationsområder adskilt: globale præferencer (`azd config`), projektstruktur (`azure.yaml`), og værdier pr. miljø (`azd env`). Flag tilsidesætter kun de indstillinger, de rent faktisk understøtter; der findes ingen universel overlejring af vilkårlige miljøvariabler på `azure.yaml` eller Bicep.
 
 ---
 
@@ -86,14 +88,14 @@ az login
 
 | Retning | Kapitel |
 |-----------|---------|
-| **Forrige** | [Kapitel 2: AI Udvikling](../chapter-02-ai-development/README.md) |
+| **Forrige** | [Kapitel 2: AI-udvikling](../chapter-02-ai-development/README.md) |
 | **Næste** | [Kapitel 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Relaterede Ressourcer
+## 📖 Relaterede ressourcer
 
-- [Pre-Deployment Checks](../chapter-06-pre-deployment/README.md)
+- [Kontroller før implementering](../chapter-06-pre-deployment/README.md)
 - [Fejlfinding](../chapter-07-troubleshooting/common-issues.md)
 
 ---

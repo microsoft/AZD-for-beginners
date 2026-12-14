@@ -1,43 +1,46 @@
-# Kapitel 4: Infrastruktur als Code & Bereitstellung
+# Kapitel 4: Infrastructure as Code und Deployment
 
-**📚 Kurs**: [AZD Für Anfänger](../../README.md) | **⏱️ Dauer**: 2-3 Stunden Lesezeit; zusätzliche Zeit für Bereitstellungsübungen einplanen | **⭐ Komplexität**: Mittelstufe
+**📚 Kurs**: [AZD für Einsteiger](../../README.md) | **⏱️ Dauer**: 2–3 Stunden Lesezeit; plane zusätzliche Zeit für Deployment-Übungen ein | **⭐ Komplexität**: Mittel
 
 ---
 
 ## Überblick
 
-Dieses Kapitel behandelt Infrastructure as Code (IaC) Muster mit Bicep-Vorlagen, Ressourcenbereitstellung und Bereitstellungsstrategien mit dem Azure Developer CLI.
+Dieses Kapitel behandelt Infrastructure-as-Code (IaC) -Muster mit Bicep-Vorlagen, die Bereitstellung von Ressourcen und Deployment-Strategien mit der Azure Developer CLI.
 
-> Ziel der Befehls- und Konfigurationsüberprüfung: `azd 1.37.2` (November 2026). Eine Live-Azure-Bereitstellung wurde während der Überprüfung nicht ausgeführt.
+> **Prüfungsumfang:** Die Befehle des Kapitels wurden abgeglichen mit `azd 1.37.2` im November.
+> Die separate [Validierung des Beispiels im Dezember](../../examples/VALIDATION.md) verwendet
+> `azd 1.40.2` und umfasst ausgewählte Live-Prüfungen in Azure, jedoch nicht jedes Fragment der Lektionen.
 
 ## Lernziele
 
-Nach Abschluss dieses Kapitels werden Sie:
-- Die Struktur und Syntax von Bicep-Vorlagen verstehen
-- Azure-Ressourcen mit `azd provision` bereitstellen
-- Anwendungen mit `azd deploy` bereitstellen
-- Blue-Green- und Rolling-Bereitstellungsstrategien implementieren
+Nach Abschluss dieses Kapitels kannst du:
+- die Struktur und Syntax von Bicep-Vorlagen verstehen
+- Azure-Ressourcen bereitstellen mit `azd provision`
+- Anwendungen deployen mit `azd deploy`
+- Blue-Green- und Rolling-Deployment-Strategien implementieren
 
 ---
 
 ## 📚 Lektionen
 
-| # | Lektion | Beschreibung | Zeit |
+| # | Lektion | Beschreibung | Dauer |
 |---|--------|-------------|------|
-| 1 | [Ressourcen bereitstellen](provisioning.md) | Azure-Ressourcenverwaltung mit AZD | 45 Min |
-| 2 | [Bereitstellungsleitfaden](deployment-guide.md) | Anwendungsbereitstellungsstrategien | 45 Min |
-| 3 | [Erstellen Ihrer eigenen Vorlage](custom-templates.md) | Wiederverwendbare azd-Vorlagen erstellen und veröffentlichen | 30 Min |
+| 1 | [Ressourcen bereitstellen](provisioning.md) | Verwaltung von Azure-Ressourcen mit AZD | 45 Min. |
+| 2 | [Deployment-Leitfaden](deployment-guide.md) | Strategien für das Anwendungsdeployment | 45 Min. |
+| 3 | [Eigene Vorlage erstellen](custom-templates.md) | Wiederverwendbare azd-Vorlagen erstellen und veröffentlichen | 30 Min. |
 
 ---
 
 ## 🚀 Schnellstart
 
+Verwende im Stammverzeichnis des Repositorys das gepflegte Flask-Beispiel und stelle sicher, dass Docker läuft.
+Führe zuerst eine Vorschau aus und stelle dann Ressourcen bereit und deploye die Anwendung ausschließlich in der von dir gewählten Lernumgebung.
+
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Alternativ `azd up` fasst die Ressourcenbereitstellung und das Anwendungsdeployment zusammen; führe es nicht als
+zusätzlichen erforderlichen Schritt aus. Überprüfe nach der Verifizierung `azd down` und bestätige
+das Entfernen der Ressourcen der ausgewählten Umgebung.
 
 ---
 
@@ -77,9 +85,9 @@ my-project/
 |---------|-------------|
 | `azd init` | Projekt initialisieren |
 | `azd provision` | Azure-Ressourcen erstellen |
-| `azd deploy` | Anwendungs-Code bereitstellen |
-| `azd up` | bereitstellen + deployen |
-| `azd down` | Alle Ressourcen löschen |
+| `azd deploy` | Anwendungscode deployen |
+| `azd up` | Bereitstellung + Deployment |
+| `azd down` | Die verwalteten Ressourcen der ausgewählten Umgebung überprüfen und löschen |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Richtung | Kapitel |
 |-----------|---------|
 | **Vorheriges** | [Kapitel 3: Konfiguration](../chapter-03-configuration/README.md) |
-| **Nächstes** | [Kapitel 5: Multi-Agenten-Lösungen](../chapter-05-multi-agent/README.md) |
+| **Nächstes** | [Kapitel 5: Multi-Agent-Lösungen](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Verwandte Ressourcen
 
-- [Pre-Deployment-Checks](../chapter-06-pre-deployment/README.md)
-- [Container-App-Beispiele](../../examples/container-app/README.md)
-- [Datenbank-App-Beispiel](../../examples/database-app/README.md)
+- [Prüfungen vor dem Deployment](../chapter-06-pre-deployment/README.md)
+- [Beispiele für Container-Apps](../../examples/container-app/README.md)
+- [Beispiel für eine Datenbank-App](../../examples/database-app/README.md)
 
 ---
 

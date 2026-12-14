@@ -1,22 +1,24 @@
-# Sura ya 3: Usanidi & Uthibitishaji
+# Sura ya 3: Usanidi na Uthibitishaji
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: Dakika 90-150 ikijumuisha mazoezi ya kuunganisha | **⭐ Ugumu**: Wastani
+**📚 Kozi**: [AZD kwa Wanaoanza](../../README.md) | **⏱Muda**: Dakika 90–150, pamoja na mazoezi ya ujumuishaji | **⭐ Ugumu**: Wastani
 
 ---
 
 ## Muhtasari
 
-Sura hii inashughulikia usanidi wa mazingira, mifumo ya uthibitishaji, na mbinu bora za usalama kwa usambazaji wa Azure Developer CLI.
+Sura hii inashughulikia usanidi wa mazingira, mbinu za uthibitishaji na mbinu bora za usalama kwa matumizi ya Azure Developer CLI.
 
-> Lengo la mapitio ya amri na usanidi: `azd 1.37.2` (Novemba 2026). Utoaji halisi wa Azure haukufanyika wakati wa mapitio.
+> **Wigo wa mapitio:** Amri za sura zilihakikiwa dhidi ya `azd 1.37.2` mnamo Novemba.
+> Uthibitishaji tofauti wa sampuli wa [Desemba](../../examples/VALIDATION.md) hutumia
+> `azd 1.40.2` na unajumuisha ukaguzi teule wa moja kwa moja wa Azure, si kila kipande cha somo.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utakuwa umeweza:
-- Kufahamu mlinganyo wa usanidi wa AZD
-- Kudhibiti mazingira mbalimbali (dev, staging, prod)
-- Kutekeleza uthibitishaji salama kwa kutumia utambulisho ulioendeshwa
-- Kusanidi mipangilio maalum kwa mazingira
+Ukimaliza sura hii, utaweza:
+- Kumudu mpangilio wa vipaumbele wa usanidi wa AZD
+- Kusimamia mazingira mengi (maendeleo, majaribio, uzalishaji)
+- Kutumia uthibitishaji salama kwa kutumia vitambulisho vinavyosimamiwa
+- Kusanidi mipangilio mahususi kwa kila mazingira
 
 ---
 
@@ -24,14 +26,14 @@ Kwa kumaliza sura hii, utakuwa umeweza:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Mwongozo wa Usanidi](configuration.md) | Usanidi na usimamizi wa mazingira | Dak 30 |
-| 2 | [Uthibitishaji & Usalama](authsecurity.md) | Mfano wa utambulisho ulioendeshwa na RBAC | Dak 30 |
+| 1 | [Mwongozo wa Usanidi](configuration.md) | Kuweka na kusimamia mazingira | Dakika 30 |
+| 2 | [Uthibitishaji na Usalama](authsecurity.md) | Mbinu za vitambulisho vinavyosimamiwa na RBAC | Dakika 30 |
 
 ---
 
 ## 🚀 Anza Haraka
 
-Endesha kutoka mzizi wa **programu ya azd tayari kusanidiwa**, sio hifadhi ya kozi. Tumia majina ya mazingira ambayo hayajatumika kama haya tayari yapo.
+Tekeleza kutoka kwenye mzizi wa programu ya azd **ambayo tayari imeanzishwa**, si kutoka kwenye hazina ya kozi. Tumia majina ya mazingira ambayo hayajatumiwa ikiwa haya tayari yapo.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` ni mfano: huathiri miundombinu tu ikiwa templeti yako inaitumia waziwazi. Thamani za kawaida za `azd env set` huhifadhiwa mahali pa karibu wazi; si hifadhi salama ya siri.
+`SKU_NAME` ni ya mfano: huathiri miundombinu tu ikiwa kiolezo chako kitaitumia waziwazi. Thamani za kawaida za `azd env set` huhifadhiwa kwenye kifaa chako zikiwa maandishi ya kawaida; si hifadhi salama ya siri.
 
 ---
 
-## 🔧 Mlinganyo wa Usanidi
+## 🔧 Mpangilio wa Vipaumbele vya Usanidi
 
-Hifadhi uso tatu tofauti wa usanidi kwa mbali: mapendeleo ya ulimwengu (`azd config`), muundo wa mradi (`azure.yaml`), na thamani kwa kila mazingira (`azd env`). Bendera huondoa mipangilio wanayoidhinisha tu; hakuna utupu wa ulimwengu wa vigezo vya mazingira chochote juu ya `azure.yaml` au Bicep.
+Weka kando maeneo matatu tofauti ya usanidi: mapendeleo ya jumla (`azd config`), muundo wa mradi (`azure.yaml`), na thamani za kila mazingira (`azd env`). Bendera hubatilisha mipangilio inayoiunga mkono tu; hakuna mfumo wa jumla wa kufunika vigezo holela vya mazingira juu ya `azure.yaml` au Bicep.
 
 ---
 
@@ -86,12 +88,12 @@ az login
 
 | Mwelekeo | Sura |
 |-----------|---------|
-| **Iliyopita** | [Sura ya 2: Maendeleo ya AI](../chapter-02-ai-development/README.md) |
-| **Ifuatayo** | [Sura ya 4: Miundombinu](../chapter-04-infrastructure/README.md) |
+| **Iliyotangulia** | [Sura ya 2: Uendelezaji wa AI](../chapter-02-ai-development/README.md) |
+| **Inayofuata** | [Sura ya 4: Miundombinu](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Rasilimali Zilizohusiana
+## 📖 Nyenzo Zinazohusiana
 
 - [Ukaguzi Kabla ya Usambazaji](../chapter-06-pre-deployment/README.md)
 - [Utatuzi wa Matatizo](../chapter-07-troubleshooting/common-issues.md)

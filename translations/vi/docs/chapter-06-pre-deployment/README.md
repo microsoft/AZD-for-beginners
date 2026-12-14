@@ -1,39 +1,42 @@
-# Chương 6: Kế Hoạch & Xác Thực Trước Triển Khai
+# Chương 6: Lập kế hoạch và xác thực trước khi triển khai
 
-**📚 Khóa học**: [AZD Dành cho Người Mới](../../README.md) | **⏱️ Thời lượng**: 2-4 giờ đọc; thêm thời gian cho các phòng lab điều chỉnh | **⭐ Độ phức tạp**: Trung cấp–Nâng cao
+**📚 Khóa học**: [AZD dành cho người mới bắt đầu](../../README.md) | **⏱️ Thời lượng**: Đọc trong 2–4 giờ; cần thêm thời gian cho các bài thực hành đã điều chỉnh | **⭐ Độ phức tạp**: Trung cấp–Nâng cao
 
 ---
 
-## Tổng Quan
+## Tổng quan
 
-Chương này bao gồm các bước kế hoạch và xác thực cần thiết trước khi triển khai ứng dụng của bạn. Học cách tránh những sai lầm tốn kém với kế hoạch năng lực đúng đắn, chọn SKU và kiểm tra trước khi bay.
+Chương này trình bày các bước lập kế hoạch và xác thực thiết yếu trước khi triển khai ứng dụng. Tìm hiểu cách tránh những sai lầm tốn kém bằng việc lập kế hoạch dung lượng, chọn SKU và thực hiện các bước kiểm tra trước khi triển khai đúng cách.
 
-> Hướng dẫn lệnh được rà soát đối chiếu với tài liệu tham khảo `azd 1.37.2` đã phát hành. Các triển khai trên đám mây không được thực hiện. Các bài học dài hơn bao gồm các đoạn minh họa, không phải dự án triển khai địa phương hoàn chỉnh.
+> **Phạm vi đánh giá:** Hướng dẫn lệnh trong chương đã được đối chiếu với `azd 1.37.2`
+> vào tháng 11. Bản xác thực mẫu riêng vào tháng [12](../../examples/VALIDATION.md)
+> sử dụng `azd 1.40.2` và cho thấy rằng bản xem trước và hạn ngạch không phải là cam kết dành riêng dung lượng
+> Các phần bài học dài hơn không phải là những dự án triển khai hoàn chỉnh.
 
-## Mục Tiêu Học Tập
+## Mục tiêu học tập
 
-Sau khi hoàn thành chương này, bạn sẽ:
-- Thực hiện kiểm tra trước khi triển khai
-- Lập kế hoạch năng lực và ước tính yêu cầu tài nguyên
-- Chọn SKU phù hợp để tối ưu chi phí
+Sau khi hoàn thành chương này, bạn sẽ có thể:
+- Chạy các bước kiểm tra trước khi triển khai
+- Lập kế hoạch dung lượng và ước tính yêu cầu tài nguyên
+- Chọn SKU phù hợp để tối ưu hóa chi phí
 - Cấu hình Application Insights để giám sát
 - Hiểu các mẫu phối hợp đa tác nhân và yêu cầu triển khai của chúng
 
 ---
 
-## 📚 Các Bài Học
+## 📚 Bài học
 
-| # | Bài Học | Mô Tả | Thời Gian |
+| # | Bài học | Mô tả | Thời gian |
 |---|--------|-------------|------|
-| 1 | [Kiểm Tra Trước Bay](preflight-checks.md) | Xác thực cấu hình trước khi triển khai | 15 phút |
-| 2 | [Lập Kế Hoạch Năng Lực](capacity-planning.md) | Ước tính yêu cầu tài nguyên | 20 phút |
-| 3 | [Chọn SKU](sku-selection.md) | Lựa chọn cấp giá phù hợp | 15 phút |
-| 4 | [Application Insights](application-insights.md) | Cấu hình giám sát | 20 phút |
-| 5 | [Mẫu Phối Hợp](coordination-patterns.md) | Thiết kế điều phối đa tác nhân nâng cao | 60-75 phút |
+| 1 | [Kiểm tra trước khi triển khai](preflight-checks.md) | Xác thực cấu hình trước khi triển khai | 15 phút |
+| 2 | [Lập kế hoạch dung lượng](capacity-planning.md) | Ước tính yêu cầu tài nguyên | 20 phút |
+| 3 | [Chọn SKU](sku-selection.md) | Chọn bậc giá phù hợp | 15 phút |
+| 4 | [Application Insights](application-insights.md) | Cấu hình tính năng giám sát | 20 phút |
+| 5 | [Các mẫu phối hợp](coordination-patterns.md) | Thiết kế điều phối đa tác nhân nâng cao | 60–75 phút |
 
 ---
 
-## 🚀 Bắt Đầu Nhanh
+## 🚀 Bắt đầu nhanh
 
 ```bash
 # Check subscription quotas
@@ -51,50 +54,50 @@ azd env get-values
 
 ---
 
-## ☑️ Danh Sách Kiểm Tra Trước Triển Khai
+## ☑️ Danh sách kiểm tra trước khi triển khai
 
-### Trước `azd provision`
+### Trước khi triển khai `azd provision`
 
-- [ ] Đã xác minh hạn mức cho khu vực
-- [ ] SKU được chọn phù hợp
-- [ ] Ước tính chi phí đã được rà soát
+- [ ] Đã xác minh hạn ngạch cho khu vực
+- [ ] Đã chọn SKU phù hợp
+- [ ] Đã xem xét ước tính chi phí
 - [ ] Quy ước đặt tên nhất quán
-- [ ] Đã cấu hình bảo mật/RBAC
+- [ ] Bảo mật/Đã cấu hình RBAC
 
-### Trước `azd deploy`
+### Trước khi triển khai `azd deploy`
 
-- [ ] Thiết lập biến môi trường
-- [ ] Bí mật trong Key Vault
-- [ ] Chuỗi kết nối đã được kiểm tra
-- [ ] Đã cấu hình kiểm tra sức khỏe
+- [ ] Đã thiết lập biến môi trường
+- [ ] Thông tin bí mật được lưu trong Key Vault
+- [ ] Đã xác minh chuỗi kết nối
+- [ ] Đã cấu hình kiểm tra tình trạng hoạt động
 
 ---
 
-## 💰 Hướng Dẫn Chọn SKU
+## 💰 Hướng dẫn chọn SKU
 
-| Khối Lượng Công Việc | Phát Triển | Sản Xuất |
+| Khối lượng công việc | Phát triển | Sản xuất |
 |----------|-------------|------------|
-| Container Apps | Tiêu thụ | Tiêu thụ hoặc cấu hình tải chuyên dụng, dựa trên tải đo được |
-| App Service | B1/B2 | P1v3+ |
-| Mô hình Azure OpenAI | Hỗ trợ triển khai trả theo dùng | Trả theo dùng hoặc thông lượng được cấp; tùy thuộc mô hình/khu vực |
-| AI Search | Miễn phí/Cơ bản trong giới hạn | Cơ bản hoặc tiêu chuẩn tùy kích cỡ chỉ mục, bản sao, và tải truy vấn |
+| Container Apps | Mức tiêu thụ | Mức tiêu thụ hoặc hồ sơ khối lượng công việc chuyên dụng, dựa trên tải đã đo được |
+| App Service | B1/B2 | P1v3 trở lên |
+| Các mô hình Azure OpenAI | Loại triển khai trả tiền theo mức sử dụng được hỗ trợ | Trả tiền theo mức sử dụng hoặc thông lượng được cấp trước; mô hình/phụ thuộc vào khu vực |
+| AI Search | Miễn phí/Basic trong giới hạn cho phép | Bậc Basic hoặc Standard được định cỡ phù hợp với chỉ mục, bản sao và tải truy vấn |
 
 ---
 
-## 🔗 Điều Hướng
+## 🔗 Điều hướng
 
 | Hướng | Chương |
 |-----------|---------|
-| **Trước** | [Chương 5: Đa Tác Nhân](../chapter-05-multi-agent/README.md) |
-| **Tiếp** | [Chương 7: Xử Lý Sự Cố](../chapter-07-troubleshooting/README.md) |
+| **Trước** | [Chương 5: Đa tác nhân](../chapter-05-multi-agent/README.md) |
+| **Tiếp theo** | [Chương 7: Khắc phục sự cố](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Tài Nguyên Liên Quan
+## 📖 Tài nguyên liên quan
 
-- [Hướng Dẫn Cấu Hình](../chapter-03-configuration/configuration.md)
-- [Hướng Dẫn Triển Khai](../chapter-04-infrastructure/deployment-guide.md)
-- [Các Vấn Đề Thường Gặp](../chapter-07-troubleshooting/common-issues.md)
+- [Hướng dẫn cấu hình](../chapter-03-configuration/configuration.md)
+- [Hướng dẫn triển khai](../chapter-04-infrastructure/deployment-guide.md)
+- [Các sự cố thường gặp](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

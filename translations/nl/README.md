@@ -1,24 +1,24 @@
-# AZD Voor Beginners: Een Gestructureerde Leerreis
+# AZD voor beginners: een gestructureerd leertraject
 
-![AZD-voor-beginners](../../translated_images/nl/azdbeginners.5527441dd9f74068.webp) 
+![AZD voor beginners](../../translated_images/nl/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-volgers](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![GitHub-forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![GitHub-sterren](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Geautomatiseerde Vertalingen (Altijd Actueel)
+### Automatische vertalingen (Altijd bijgewerkt)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabisch](../ar/README.md) | [Bengaals](../bn/README.md) | [Bulgaars](../bg/README.md) | [Birmaans (Myanmar)](../my/README.md) | [Chinees (Vereenvoudigd)](../zh-CN/README.md) | [Chinees (Traditioneel, Hong Kong)](../zh-HK/README.md) | [Chinees (Traditioneel, Macau)](../zh-MO/README.md) | [Chinees (Traditioneel, Taiwan)](../zh-TW/README.md) | [Kroatisch](../hr/README.md) | [Tsjechisch](../cs/README.md) | [Deens](../da/README.md) | [Nederlands](./README.md) | [Estisch](../et/README.md) | [Fins](../fi/README.md) | [Frans](../fr/README.md) | [Duits](../de/README.md) | [Grieks](../el/README.md) | [Hebreeuws](../he/README.md) | [Hindi](../hi/README.md) | [Hongaars](../hu/README.md) | [Indonesisch](../id/README.md) | [Italiaans](../it/README.md) | [Japans](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreaans](../ko/README.md) | [Litouws](../lt/README.md) | [Maleis](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalees](../ne/README.md) | [Nigeriaans Pidgin](../pcm/README.md) | [Noors](../no/README.md) | [Perzisch (Farsi)](../fa/README.md) | [Pools](../pl/README.md) | [Portugees (Brazilië)](../pt-BR/README.md) | [Portugees (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Roemeens](../ro/README.md) | [Russisch](../ru/README.md) | [Servisch (Cyrillisch)](../sr/README.md) | [Slowaaks](../sk/README.md) | [Sloveens](../sl/README.md) | [Spaans](../es/README.md) | [Swahili](../sw/README.md) | [Zweeds](../sv/README.md) | [Tagalog (Filipijns)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turks](../tr/README.md) | [Oekraïens](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamees](../vi/README.md)
+[Arabisch](../ar/README.md) | [Bengaals](../bn/README.md) | [Bulgaars](../bg/README.md) | [Birmees (Myanmar)](../my/README.md) | [Chinees (Vereenvoudigd)](../zh-CN/README.md) | [Chinees (Traditioneel, Hongkong)](../zh-HK/README.md) | [Chinees (Traditioneel, Macau)](../zh-MO/README.md) | [Chinees (Traditioneel, Taiwan)](../zh-TW/README.md) | [Kroatisch](../hr/README.md) | [Tsjechisch](../cs/README.md) | [Deens](../da/README.md) | [Nederlands](./README.md) | [Ests](../et/README.md) | [Fins](../fi/README.md) | [Frans](../fr/README.md) | [Duits](../de/README.md) | [Grieks](../el/README.md) | [Hebreeuws](../he/README.md) | [Hindi](../hi/README.md) | [Hongaars](../hu/README.md) | [Indonesisch](../id/README.md) | [Italiaans](../it/README.md) | [Japans](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreaans](../ko/README.md) | [Litouws](../lt/README.md) | [Maleis](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalees](../ne/README.md) | [Nigeriaans Pidgin](../pcm/README.md) | [Noors](../no/README.md) | [Perzisch (Farsi)](../fa/README.md) | [Pools](../pl/README.md) | [Portugees (Brazilië)](../pt-BR/README.md) | [Portugees (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Roemeens](../ro/README.md) | [Russisch](../ru/README.md) | [Servisch (Cyrillisch)](../sr/README.md) | [Slowaaks](../sk/README.md) | [Sloveens](../sl/README.md) | [Spaans](../es/README.md) | [Swahili](../sw/README.md) | [Zweeds](../sv/README.md) | [Tagalog (Filipijns)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turks](../tr/README.md) | [Oekraïens](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamees](../vi/README.md)
 
-> **Liever lokaal klonen?**
+> **Liever lokaal klonen??**
 >
-> Deze repository bevat meer dan 50 taalvertalingen wat de downloadgrootte aanzienlijk verhoogt. Om te klonen zonder vertalingen, gebruik sparse checkout:
+> Deze repository bevat vertalingen in meer dan 50 talen, waardoor de download aanzienlijk groter wordt. Gebruik sparse checkout om zonder vertalingen te klonen:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dit geeft je alles wat je nodig hebt om de cursus te voltooien met een veel snellere download.
+> Zo beschik je over alles wat je nodig hebt om de cursus te voltooien, met een veel snellere download.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Wat is er Vandaag Nieuw in azd
+## 🆕 Wat is er nieuw in azd vandaag
 
-> 📌 **Foundry GA update (2026-11-09):** Het **`microsoft.foundry` 1.0 pakket is algemeen beschikbaar**, aangekondigd op [5 november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gebruik **`azd >= 1.37.0`** en installeer het met `azd ext install microsoft.foundry`. Volg de [hosted-agent walkthrough](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) voor setup, lokaal testen en deployment. Deze update is gebaseerd op gepubliceerde richtlijnen, niet op een live Azure deployment; pakket GA maakt niet elke optionele feature, extensie of SDK algemeen beschikbaar.
+> **Basislijn voor voorbeeldvalidatie (2026-12-10):** De nieuwste stabiele kernrelease is
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Deze release past de vervanging van omgevingsvariabelen aan, zodat aanhalingstekens, backslashes
+> en regeleinden in Bicep- en Terraform-parameters behouden blijven. Bestaande pipelines moeten opnieuw worden uitgevoerd/en de gegenereerde wijzigingen moeten worden gecontroleerd. De nieuwe ondersteuning voor
+> `azd pipeline config` extensieproviders blijft een
+> `azd infra generate` previewfunctie **preview**.
+> Bekijk het [validatierecord van het voorbeeld](examples/VALIDATION.md) voor wat daadwerkelijk
+> is gecontroleerd; een releasebeoordeling bewijst niet dat een cloudimplementatie succesvol is.
 
-Azure Developer CLI ondersteunt veel type applicaties, waaronder webapps, API's, en AI-agenten, via ondersteunde hosts, templates en extensies.
+### Wat de voorbeeldcontroles van december betekenen voor je leertraject
+
+Begin met de [vier lokale toepassingsvoorbeelden](examples/README.md), waarvoor
+gedateerd verificatiebewijs op basis van Azure beschikbaar is. De retailinventaris en de embeddingaanroepen
+zijn ook geslaagd, maar de volledige retailimplementatie in meerdere regio's blijft geblokkeerd;
+de containers zijn tijdelijke placeholders, geen werkende toepassing met meerdere agents.
+
+De volledige Bookworm- [dev-containerimage](docs/chapter-01-foundation/dev-containers.md)
+wordt gebouwd. De standaardinstellingen voor post-create liepen op het validatienetwerk tegen TLS-fouten van openbare PyPI aan;
+een expliciete, op certificaten geverifieerde mirror voltooide de installatie. Van tien vastgezette
+externe repositories zijn 11 van de 20 controles voor componentbuilds/geslaagd en negen
+blijven geblokkeerd. Deze resultaten certificeren geen externe Azure-implementaties.
+Gebruik de [studiegids](resources/study-guide.md) voor een oefentraject en het
+[validatierecord](examples/VALIDATION.md) voor het exacte bewijs en de beperkingen.
+
+> 📌 **Update over Foundry GA (2026-11-09):** De **`microsoft.foundry` 1.0-bundel is algemeen beschikbaar**, aangekondigd op [5 november 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Gebruik **`azd >= 1.37.0`** en installeer deze met `azd ext install microsoft.foundry`. Volg de [stapsgewijze handleiding voor de gehoste agent](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) voor installatie, lokaal testen en implementatie. Deze update is gebaseerd op gepubliceerde richtlijnen, niet op een live Azure-implementatie; de GA-status van de bundel betekent niet dat elke optionele functie, extensie of SDK algemeen beschikbaar is.
+
+Azure Developer CLI ondersteunt veel soorten toepassingen, waaronder webapps, API's en AI-agents, via ondersteunde hosts, sjablonen en extensies.
 
 Dit betekent het volgende voor jou:
 
-- **Een GA pakket voor Foundry ontwikkeling.** `microsoft.foundry` installeert zeven kernextensies, inclusief agenten, projecten, en Agent Inspector. Agent code en deployment instellingen blijven samen in `azure.yaml`.
-- **Test lokaal, en zet dan je code uit.** Gebruik `azd ai agent init --deploy-mode code`, `azd provision`, en `azd ai agent run` om lokale requests en responses te inspecteren. Gebruik dan `azd deploy` voor een remote build in Foundry, zonder lokale container build.
-- **Meet kwaliteit apart.** Installeer **`azure.ai.evaluations`** voor `azd ai eval generate`, `init`, en `run start`; het is niet inbegrepen in het pakket. Bewaar beoordeelde datasets en rubrieken bij je code. Oudere projecten volgen de [evaluatie- en optimalisatie migratiehandleiding](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Herbruik configuratie in CI/CD.** Na een succesvolle `azd up`, configureer een pipeline met `azd pipeline config`. Installeer het pakket op de runner en bewaar de gegenereerde authenticatie- en omgevingsinstellingen.
-- **Vlottere dagelijkse basics.** Recente releases maakten `azd init` idempotent (veilig heruit te voeren), verzorgden dat `azd auth login` automatisch verouderde tokens wist, en voegden een vriendelijke `azd tool` first-run setup prompt toe.
-- **De kernworkflow is niet veranderd.** Of je nu een todo app, een microservice, of een multi-agent AI oplossing uitrolt, de commando’s zijn hetzelfde.
+- **Een GA-bundel voor Foundry-ontwikkeling.** `microsoft.foundry` installeert zeven kerne extensies, waaronder agents, projecten en Agent Inspector. De agentcode en implementatie-instellingen blijven bij elkaar in `azure.yaml`.
+- **Test lokaal en implementeer daarna je code.** Gebruik `azd ai agent init --deploy-mode code`, `azd provision`, en `azd ai agent run` om lokale aanvragen en antwoorden te inspecteren. Gebruik daarna `azd deploy` voor een externe build in Foundry, zonder lokaal een containerbuild uit te voeren.
+- **Meet de kwaliteit afzonderlijk.** Installeer **`azure.ai.evaluations`** voor `azd ai eval generate`, `init`, en `run start`; dit is niet inbegrepen in de bundel. Bewaar beoordeelde datasets en rubrieken bij je code. Volg voor oudere projecten de [migratiehandleiding voor evaluatie en optimalisatie](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Configuratie hergebruiken in CI/CD.** Configureer na een geslaagde `azd up`een pipeline met `azd pipeline config`. Installeer de bundel op de runner en behoud de gegenereerde verificatie- en omgevingsinstellingen.
+- **Soepeler dagelijks gebruik.** Recente releases hebben `azd init` idempotent gemaakt (veilig opnieuw uit te voeren), hebben `azd auth login` verouderde tokens automatisch verwijderd en een gebruiksvriendelijke `azd tool` installatieprompt voor de eerste keer toegevoegd.
+- **De kernworkflow is niet veranderd.** Of je nu een todo-app, een microservice of een AI-oplossing met meerdere agents implementeert, de opdrachten zijn hetzelfde.
 
-> **Notitie voor Aspire gebruikers:** Microsoft verwijst nu naar het product simpelweg als **Aspire** (voorheen ".NET Aspire"). azd's Aspire ondersteuning is ongewijzigd—alleen de naam is bijgewerkt.
+> **Opmerking voor Aspire-gebruikers:** Microsoft verwijst nu naar het product simpelweg als **Aspire** (voorheen ".NET Aspire"). De ondersteuning van azd voor Aspire is ongewijzigd; alleen de naam is aangepast.
 
-Als je azd eerder hebt gebruikt, is AI-ondersteuning een natuurlijke uitbreiding—niet een aparte tool of een geavanceerd spoor. Als je nieuw begint, leer je één workflow die voor alles werkt.
+Als je azd al eerder hebt gebruikt, is AI-ondersteuning een vanzelfsprekende uitbreiding—geen afzonderlijke tool of geavanceerd leertraject. Begin je helemaal opnieuw, dan leer je één workflow die voor alles werkt.
 
 ---
 
 ## 🚀 Wat is Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** is een ontwikkelaarsvriendelijke command-line tool die het simpel maakt om applicaties naar Azure te deployen. In plaats van handmatig tientallen Azure resources te maken en verbinden, kun je volledige applicaties uitrollen met één commando.
+**Azure Developer CLI (azd)** is een gebruiksvriendelijke opdrachtregeltool voor ontwikkelaars waarmee je eenvoudig toepassingen naar Azure implementeert. In plaats van handmatig tientallen Azure-resources te maken en met elkaar te verbinden, kun je complete toepassingen met één opdracht implementeren.
 
-### De Magie van `azd up`
+### De magie van `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@ Als je azd eerder hebt gebruikt, is AI-ondersteuning een natuurlijke uitbreiding
 azd up
 ```
 
-De template levert de applicatie- en infrastructuurconfiguratie. Succesvolle deployment vereist nog steeds ondersteunde services/modellen, voldoende quota en permissies, correcte invoer, en verificatie van de gedeployde applicatie. `azd up` maakt een template niet automatisch veilig, compliant of productieklaar.
+De sjabloon bevat de configuratie voor de toepassing en de infrastructuur. Voor een geslaagde implementatie zijn nog steeds ondersteunde services/modellen, voldoende quota en machtigingen, de juiste invoer en verificatie van de geïmplementeerde toepassing vereist. `azd up` zorgt er niet automatisch voor dat een sjabloon veilig, compliant of klaar voor productie is.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Wat is het Verschil?
+## ❓ Azure Developer CLI versus Azure CLI: wat is het verschil?
 
-Dit is de meest gestelde vraag van beginners. Hier is het eenvoudige antwoord:
+Dit is de vraag die beginners het vaakst stellen. Het eenvoudige antwoord is:
 
-| Kenmerk | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Functie | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Doel** | Beheer van individuele Azure resources | Deploy complete applicaties |
-| **Mentaliteit** | Infrastructuurgericht | Applicatiegericht |
+| **Doel** | Afzonderlijke Azure-resources beheren | Complete toepassingen implementeren |
+| **Insteek** | Gericht op infrastructuur | Gericht op toepassingen |
 | **Voorbeeld** | `az webapp create --name myapp...` | `azd up` |
-| **Leercurve** | Moet Azure services kennen | Ken alleen je app |
-| **Beste Voor** | DevOps, Infrastructuur | Ontwikkelaars, Prototyping |
+| **Leercurve** | Je moet Azure-services kennen | Je hoeft alleen je app te kennen |
+| **Het meest geschikt voor** | DevOps, infrastructuur | Ontwikkelaars, prototyping |
 
-### Eenvoudige Vergelijking
+### Eenvoudige vergelijking
 
-- **Azure CLI** is als alle gereedschappen hebben om een huis te bouwen - hamers, zagen, spijkers. Je kunt alles bouwen, maar je moet bouwkunde kennen.
-- **Azure Developer CLI** is als het inhuren van een aannemer - je beschrijft wat je wilt, en zij regelen de bouw.
+- **Azure CLI** is alsof je al het gereedschap hebt om een huis te bouwen: hamers, zagen en spijkers. Je kunt alles bouwen, maar je moet wel verstand hebben van bouwen.
+- **Azure Developer CLI** is alsof je een aannemer inhuurt: jij beschrijft wat je wilt en zij regelen de bouw.
 
-### Wanneer Welke te Gebruik
+### Wanneer gebruik je welke?
 
-| Scenario | Gebruik Dit |
+| Scenario | Gebruik dit |
 |----------|----------|
-| "Ik wil snel mijn webapp uitrollen" | `azd up` |
-| "Ik moet alleen een opslagaccount maken" | `az storage account create` |
-| "Ik bouw een volledige AI-applicatie" | `azd init --template azure-search-openai-demo` |
-| "Ik moet een specifieke Azure resource debuggen" | `az resource show` |
-| "Ik wil deployen naar mijn geconfigureerde productieomgeving" | Controleer configuratie, toegang, kosten en operationele poorten voor `azd up --environment production` |
+| "Ik wil mijn webapp snel implementeren" | `azd up` |
+| "Ik hoef alleen een opslagaccount te maken" | `az storage account create` |
+| "Ik bouw een volledige AI-toepassing" | `azd init --template azure-search-openai-demo` |
+| "Ik moet een specifieke Azure-resource debuggen" | `az resource show` |
+| "Ik wil implementeren naar mijn geconfigureerde productieomgeving" | Controleer de configuratie, toegang, kosten en operationele voorwaarden voordat je `azd up --environment production` |
 
-### Ze Werken Samen!
+### Ze werken samen!
 
-AZD en Azure CLI hebben aparte authenticatie en configuratie. Gebruik `azd auth login` voor AZD, en `az login` wanneer een hook of diagnostisch commando expliciet Azure CLI nodig heeft. Je kunt beide gebruiken:
+AZD en Azure CLI hebben afzonderlijke verificatie en configuratie. Gebruik `azd auth login` voor AZD en `az login` wanneer een hook of diagnostische opdracht expliciet Azure CLI nodig heeft. Je kunt beide gebruiken:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Vind Templates in Awesome AZD
+## 🌟 Sjablonen vinden in Awesome AZD
 
-Begin niet vanaf nul! **Awesome AZD** is de community verzameling van direct inzetbare templates:
+Begin niet vanaf nul! **Awesome AZD** is de verzameling kant-en-klare sjablonen van de community:
 
-| Resource | Beschrijving |
+| Bron | Beschrijving |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Blader door 200+ templates met één-klik deploy |
-| 🔗 [**Dien een Template in**](https://github.com/Azure/awesome-azd/issues) | Draag je eigen template bij aan de community |
-| 🔗 [**GitHub Repository**](https://github.com/Azure/awesome-azd) | Star en verken de broncode |
+| 🔗 [**Awesome AZD-galerie**](https://azure.github.io/awesome-azd/) | Bekijk meer dan 200 sjablonen die je met één klik kunt implementeren |
+| 🔗 [**Een sjabloon indienen**](https://github.com/Azure/awesome-azd/issues) | Draag je eigen sjabloon bij aan de community |
+| 🔗 [**GitHub-repository**](https://github.com/Azure/awesome-azd) | Geef de bron een ster en bekijk deze |
 
-### Populaire AI Templates van Awesome AZD
+### Populaire AI-sjablonen uit Awesome AZD
 
-Kies één template in zijn eigen lege map; onderstaande commando’s zijn alternatieven. De afsluitende `.` initialiseert die map.
+Kies één sjabloon in een eigen lege map; de onderstaande opdrachten zijn alternatieven. De afsluitende `.` initialiseert die map.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Aan de Slag in 3 Stappen
+## 🎯 Aan de slag in 3 stappen
 
-Voordat je begint, zorg dat je machine klaar is voor de template die je wilt uitrollen:
+Controleer voordat je begint of je machine klaar is voor de sjabloon die je wilt implementeren:
 
 **Windows:**
 ```powershell
@@ -159,9 +183,9 @@ Voordat je begint, zorg dat je machine klaar is voor de template die je wilt uit
 bash ./validate-setup.sh
 ```
 
-Als een vereiste controle faalt, los dat dan eerst op en ga dan verder met de snelle start.
+Als een vereiste controle mislukt, los dat dan eerst op en ga daarna verder met de snelle start.
 
-### Stap 1: Installeer AZD (2 minuten)
+### Stap 1: AZD installeren (2 minuten)
 
 **Windows:**
 ```powershell
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Stap 2: Authenticatie voor AZD
+### Stap 2: Verifiëren voor AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,184 +212,197 @@ az login
 azd auth login
 ```
 
-Als je niet zeker weet welke je nodig hebt, volg dan de volledige setup flow in [Installatie & Setup](docs/chapter-01-foundation/installation.md#authentication-setup).
+Als je niet zeker weet welke je nodig hebt, volg dan de volledige installatiestappen in [Installatie en configuratie](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Stap 3: Deploy je Eerste App
+### Stap 3: Implementeer je eerste app
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Dat is het!** Je app is nu live op Azure.
+Verwacht: HTTP 200 met `"status": "healthy"`. Een melding dat de implementatie is voltooid
+is op zichzelf geen bewijs dat de toepassing werkt. De oudere `todo-nodejs-mongo`
+sjabloon is gearchiveerd; gebruik voor deze snelstart het onderhouden lokale voorbeeld.
 
-### Opruimen (Niet Vergeten!)
+### Opschonen (Vergeet dit niet!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Voer de opschoning uit vanuit de geselecteerde voorbeeldmap en controleer vóór bevestiging de exacte omgevings-
+en resourcegroep. Controleer in Azure of de resources zijn verwijderd; een ingediende
+verwijdering is nog geen voltooide verwijdering. Hergebruikte Foundry-resources en retail-ARM-
+implementaties vereisen een eigen [controle van de opschoning](examples/README.md#cleanup).
+Neem referenties, privéaccount-/resource-id's en omgevingsdumps niet op
+in commits, issues en pull-aanvragen.
 
 ---
 
-## 📚 Hoe Gebruik je Deze Cursus
+## 📚 Deze cursus gebruiken
 
-Deze cursus is ontworpen voor **progressief leren** - begin waar je je prettig voelt en werk jezelf omhoog:
+Deze cursus is ontworpen voor **stapsgewijs leren** - begin waar je je prettig bij voelt en werk van daaruit verder:
 
-| Jouw Ervaring | Begin Hier |
+| Je ervaring | Begin hier |
 |-----------------|------------|
-| **Helemaal nieuw met Azure** | [Hoofdstuk 1: Basis](#-chapter-1-foundation--quick-start) |
-| **Ken Azure, nieuw met AZD** | [Hoofdstuk 1: Basis](#-chapter-1-foundation--quick-start) |
-| **Wil AI-apps deployen** | [Hoofdstuk 2: AI-Eerst Ontwikkeling](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Wil praktijkervaring** | [🎓 Interactieve Workshop](workshop/README.md) - 3-4 uur begeleide lab |
-| **Heeft productiepatronen nodig** | [Hoofdstuk 8: Productie & Enterprise](#-chapter-8-production--enterprise-patterns) |
+| **Nieuw bij Azure** | [Hoofdstuk 1: De basis](#-chapter-1-foundation--quick-start) |
+| **Ken je Azure, maar ben je nieuw met AZD** | [Hoofdstuk 1: De basis](#-chapter-1-foundation--quick-start) |
+| **AI-apps implementeren** | [Hoofdstuk 2: AI-first-ontwikkeling](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Praktisch aan de slag** | [🎓 Interactieve workshop](workshop/README.md) - begeleid practicum van 3-4 uur |
+| **Productiepatronen nodig** | [Hoofdstuk 8: Productie en enterprise](#-chapter-8-production--enterprise-patterns) |
 
-### Snelle Setup
+### Snelle installatie
 
-1. **Fork deze Repository**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Kloon hem**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Zoek Hulp**: [Azure Discord Community](https://discord.com/invite/ByRwuEEgH4)
+1. **Fork deze repository**: [![GitHub-forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Kloon de repository**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **Hulp nodig**: [Azure Discord-community](https://discord.com/invite/ByRwuEEgH4)
 
-> **Lieber lokaal klonen?**
+> **Liever lokaal klonen??**
 
-> Deze repository bevat meer dan 50 taalvertalingen, wat de downloadgrootte aanzienlijk vergroot. Om te klonen zonder vertalingen, gebruik je sparse checkout:
+> Deze repository bevat meer dan 50 taalvertalingen, waardoor de download aanzienlijk groter wordt. Gebruik sparse checkout om de repository zonder vertalingen te klonen:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Dit geeft je alles wat je nodig hebt om de cursus te voltooien met een veel snellere download.
+> Zo krijg je alles wat je nodig hebt om de cursus te volgen, maar is de download veel sneller.
 
 
 ## Cursusoverzicht
 
-Beheers Azure Developer CLI (azd) via gestructureerde hoofdstukken die ontworpen zijn voor progressief leren. **Speciale focus op AI-toepassingsimplementatie met Microsoft Foundry-integratie.**
+Beheers de Azure Developer CLI (azd) aan de hand van gestructureerde hoofdstukken die zijn ontworpen om stapsgewijs te leren. **Speciale aandacht voor het implementeren van AI-toepassingen met Microsoft Foundry-integratie.**
 
 ### Waarom deze cursus essentieel is voor moderne ontwikkelaars
 
-Ontwikkelaars die AI-workloads implementeren hebben vaak begeleiding nodig bij:
+Ontwikkelaars die AI-workloads implementeren, hebben vaak begeleiding nodig bij:
 - Complexe AI-architecturen met meerdere services
 - Best practices voor AI-implementatie in productie  
-- Integratie en configuratie van Azure AI-diensten
+- Integratie en configuratie van Azure AI-services
 - Kostenoptimalisatie voor AI-workloads
-- Probleemoplossing bij AI-specifieke implementatieproblemen
+- Problemen met AI-specifieke implementaties oplossen
 
 ### Leerdoelen
 
-Door deze gestructureerde cursus te voltooien, zul je:
-- **AZD Basics beheersen**: Kernconcepten, installatie en configuratie
-- **AI-applicaties implementeren**: Gebruik AZD met Microsoft Foundry-diensten
-- **Infrastructure as Code toepassen**: Beheer Azure-resources met Bicep-templates
-- **Implementaties troubleshooten**: Los veelvoorkomende problemen op en debug fouten
-- **Optimaliseren voor productie**: Beveiliging, schaalvergroting, monitoring en kostenbeheer
-- **Multi-Agent oplossingen bouwen**: Implementeer complexe AI-architecturen
+Na het voltooien van deze gestructureerde cursus kun je:
+- **De basisprincipes van AZD beheersen**: Basisconcepten, installatie en configuratie
+- **AI-toepassingen implementeren**: AZD gebruiken met Microsoft Foundry-services
+- **Infrastructure as Code implementeren**: Azure-resources beheren met Bicep-sjablonen
+- **Implementaties oplossen**: Veelvoorkomende problemen verhelpen en fouten opsporen
+- **Optimaliseren voor productie**: Beveiliging, schaling, bewaking en kostenbeheer
+- **Oplossingen met meerdere agents bouwen**: Complexe AI-architecturen implementeren
 
-## Voordat je begint: Accounts, toegang en aannames
+## Voordat je begint: accounts, toegang en aannames
 
-Voordat je aan Hoofdstuk 1 begint, zorg dat het volgende geregeld is. De installatiestappen later in deze handleiding gaan ervan uit dat deze basis al is geregeld.
+Zorg dat je het volgende geregeld hebt voordat je aan hoofdstuk 1 begint. Bij de installatiestappen verderop in deze handleiding wordt ervan uitgegaan dat deze basiszaken al zijn afgehandeld.
 
-- **Een Azure-abonnement**: Je kunt een bestaand abonnement van je werk of eigen account gebruiken, of een [gratis proefversie](https://aka.ms/azurefreetrial) aanmaken om te starten.
-- **Toestemming om Azure-resources te creëren**: Voor de meeste oefeningen moet je minstens **Medewerker**-toegang hebben op het doelabonnement of resourcegroep. Sommige hoofdstukken nemen ook aan dat je resourcegroepen, beheerde identiteiten en RBAC-toewijzingen kunt maken.
-- [**Een GitHub-account**](https://github.com): Dit is handig voor het forken van de repository, het bijhouden van je eigen wijzigingen en het gebruiken van GitHub Codespaces voor de workshop.
-- **Runtime-vereisten voor templates**: Sommige templates hebben lokale tools nodig zoals Node.js, Python, Java of Docker. Voer de setup-validator uit voordat je begint zodat je ontbrekende tools vroegtijdig ontdekt.
-- **Basiskennis van de terminal**: Je hoeft geen expert te zijn, maar je moet comfortabel zijn met het uitvoeren van commando's zoals `git clone`, `azd auth login` en `azd up`.
+- **Een Azure-abonnement**: Je kunt een bestaand werkabonnement of je eigen account gebruiken, of een [gratis proefversie](https://aka.ms/azurefreetrial) aanmaken om aan de slag te gaan.
+- **Machtiging om Azure-resources aan te maken**: Voor de meeste oefeningen heb je ten minste **Contributor** toegang tot het doelabonnement of de doelresourcegroep nodig. In sommige hoofdstukken wordt er ook van uitgegaan dat je resourcegroepen, beheerde identiteiten en RBAC-toewijzingen kunt aanmaken.
+- [**Een GitHub-account**](https://github.com): Dit is handig om de repository te forken, je eigen wijzigingen bij te houden en GitHub Codespaces voor de workshop te gebruiken.
+- **Vereisten voor de runtime van sjablonen**: Voor sommige sjablonen zijn lokale hulpprogramma's nodig, zoals Node.js, Python, Java of Docker. Voer de installatievalidator uit voordat je begint, zodat je ontbrekende hulpprogramma's tijdig ontdekt.
+- **Basiskennis van de terminal**: Je hoeft geen expert te zijn, maar je moet wel vertrouwd zijn met het uitvoeren van opdrachten zoals `git clone`, `azd auth login`en `azd up`.
 
-> **Werk je in een enterprise-abonnement?**
-> Als je Azure-omgeving beheerd wordt door een beheerder, controleer dan van tevoren of je resources kunt implementeren in het abonnement of de resourcegroep die je wilt gebruiken. Zo niet, vraag dan om een sandbox-abonnement of Medewerker-toegang voordat je begint.
+> **Werken met een enterprise-abonnement?**
+> Als je Azure-omgeving door een beheerder wordt beheerd, controleer dan van tevoren of je resources kunt implementeren in het abonnement of de resourcegroep die je wilt gebruiken. Zo niet, vraag dan om een sandbox-abonnement of Contributor-toegang voordat je begint.
 
-> **Nieuw in Azure?**
-> Begin met je eigen Azure proefversie of pay-as-you-go-abonnement op https://aka.ms/azurefreetrial zodat je de oefeningen van begin tot eind kunt voltooien zonder te wachten op goedkeuringen op tenantniveau.
+> **Nieuw bij Azure?**
+> Begin met je eigen Azure-proefabonnement of een abonnement met betalen naar gebruik op https://aka.ms/azurefreetrial zodat je de oefeningen van begin tot eind kunt uitvoeren zonder te hoeven wachten op goedkeuringen op tenantniveau.
 
-## 🗺️ Cursusoverzicht: Snelle navigatie per hoofdstuk
+## 🗺️ Cursusoverzicht: snel navigeren per hoofdstuk
 
-Elk hoofdstuk heeft een aparte README met leerdoelen, snelle starts en oefeningen:
+Elk hoofdstuk heeft een eigen README met leerdoelen, snelstarts en oefeningen:
 
-| Hoofdstuk | Onderwerp | Lessen | Duur | Complexiteit |
+| Hoofdstuk | Onderwerp | Lessen | Duur | Moeilijkheidsgraad |
 |---------|-------|---------|----------|------------|
-| **[Hoofdstuk 1: Basis](docs/chapter-01-foundation/README.md)** | Aan de slag | [AZD Basics](docs/chapter-01-foundation/azd-basics.md) &#124; [Installatie](docs/chapter-01-foundation/installation.md) &#124; [Eerste Project](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Hoofdstuk 2: AI-ontwikkeling](docs/chapter-02-ai-development/README.md)** | AI-First Apps | [Foundry-integratie](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI-agenten](docs/chapter-02-ai-development/agents.md) &#124; [Modelimplementatie](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 uur | ⭐⭐ |
-| **[Hoofdstuk 3: Configuratie](docs/chapter-03-configuration/README.md)** | Authenticatie & Beveiliging | [Configuratie](docs/chapter-03-configuration/configuration.md) &#124; [Authenticatie & Beveiliging](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Hoofdstuk 4: Infrastructuur](docs/chapter-04-infrastructure/README.md)** | IaC & Implementatie | [Implementatiehandleiding](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 uur | ⭐⭐⭐ |
-| **[Hoofdstuk 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | AI Agent-oplossingen | [Retail Scenario](examples/retail-scenario.md) &#124; [Coördinatiepatronen](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 uur | ⭐⭐⭐⭐ |
-| **[Hoofdstuk 6: Pre-implementatie](docs/chapter-06-pre-deployment/README.md)** | Planning & Validatie | [Preflight-controles](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Capaciteitsplanning](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-selectie](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 uur | ⭐⭐ |
-| **[Hoofdstuk 7: Probleemoplossing](docs/chapter-07-troubleshooting/README.md)** | Debuggen & Repareren | [Veelvoorkomende problemen](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugging](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI-specifieke problemen](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 uur | ⭐⭐ |
-| **[Hoofdstuk 8: Productie](docs/chapter-08-production/README.md)** | Enterprise-patronen | [Productiepraktijken](docs/chapter-08-production/production-ai-practices.md) | 2-3 uur | ⭐⭐⭐⭐ |
-| **[🎓 Workshop](workshop/README.md)** | Praktische lab | [Introductie](workshop/docs/instructions/0-Introduction.md) &#124; [Selectie](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validatie](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Ontmanteling](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Configuratie](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Aanpassing](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Afbreken](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Afronding](workshop/docs/instructions/7-Wrap-up.md) | 3-4 uur | ⭐⭐ |
+| **[Hfdst. 1: De basis](docs/chapter-01-foundation/README.md)** | Aan de slag | [AZD-basisprincipes](docs/chapter-01-foundation/azd-basics.md) &#124; [Installatie](docs/chapter-01-foundation/installation.md) &#124; [Eerste project](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
+| **[Hfdst. 2: AI-ontwikkeling](docs/chapter-02-ai-development/README.md)** | AI-first-apps | [Foundry-integratie](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI-agents](docs/chapter-02-ai-development/agents.md) &#124; [Modelimplementatie](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 uur | ⭐⭐ |
+| **[Hfdst. 3: Configuratie](docs/chapter-03-configuration/README.md)** | Verificatie en beveiliging | [Configuratie](docs/chapter-03-configuration/configuration.md) &#124; [Verificatie en beveiliging](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
+| **[Hfdst. 4: Infrastructuur](docs/chapter-04-infrastructure/README.md)** | IaC en implementatie | [Implementatiehandleiding](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Inrichten](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 uur | ⭐⭐⭐ |
+| **[Hfdst. 5: Meerdere agents](docs/chapter-05-multi-agent/README.md)** | AI-agentoplossingen | [Retailscenario](examples/retail-scenario.md) &#124; [Coördinatiepatronen](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 uur | ⭐⭐⭐⭐ |
+| **[Hfdst. 6: Voorbereiding op implementatie](docs/chapter-06-pre-deployment/README.md)** | Planning en validatie | [Controles vooraf](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Capaciteitsplanning](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [SKU-selectie](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 uur | ⭐⭐ |
+| **[Hfdst. 7: Problemen oplossen](docs/chapter-07-troubleshooting/README.md)** | Fouten opsporen en verhelpen | [Veelvoorkomende problemen](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Foutopsporing](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI-problemen](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 uur | ⭐⭐ |
+| **[Hfdst. 8: Productie](docs/chapter-08-production/README.md)** | Enterprise-patronen | [Praktijken voor productie](docs/chapter-08-production/production-ai-practices.md) | 2-3 uur | ⭐⭐⭐⭐ |
+| **[🎓 Workshop](workshop/README.md)** | Praktisch practicum | [Inleiding](workshop/docs/instructions/0-Introduction.md) &#124; [Selectie](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validatie](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Ontleding](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Configuratie](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Aanpassing](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Afbreken](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Afsluiting](workshop/docs/instructions/7-Wrap-up.md) | 3-4 uur | ⭐⭐ |
 
-**Totale cursusduur:** ~10-14 uur | **Vaardigheidsprogressie:** Beginneling → Productieklaar
+**Totale cursusduur:** ~10-14 uur | **Vaardigheidsontwikkeling:** Beginner → klaar voor productie
 
 ---
 
 ## 📚 Leerhoofdstukken
 
-*Selecteer jouw leerpad op basis van ervaringsniveau en doelen*
+*Kies je leertraject op basis van je ervaringsniveau en doelen*
 
-### 🚀 Hoofdstuk 1: Basis & Snelle Start
-**Vereisten**: Azure-abonnement, basiskennis commandoregel  
+### 🚀 Hoofdstuk 1: De basis en snel aan de slag
+**Vereisten**: Azure-abonnement, basiskennis van de opdrachtregel  
 **Duur**: 30-45 minuten  
-**Complexiteit**: ⭐
+**Moeilijkheidsgraad**: ⭐
 
 #### Wat je leert
-- Inzicht in Azure Developer CLI-grondbeginselen
-- AZD installeren op je platform
-- Je eerste succesvolle implementatie
+- De basisprincipes van de Azure Developer CLI begrijpen
+- AZD installeren op jouw platform
+- Je eerste geslaagde implementatie
 
-#### Leermiddelen
-- **🎯 Begin hier**: [Wat is Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Theorie**: [AZD Basics](docs/chapter-01-foundation/azd-basics.md) - Kernconcepten en terminologie
-- **⚙️ Setup**: [Installatie & Setup](docs/chapter-01-foundation/installation.md) - Platform-specifieke handleidingen
-- **🛠️ Praktijk**: [Je eerste project](docs/chapter-01-foundation/first-project.md) - Stapsgewijze tutorial
-- **📋 Snelle referentie**: [Command Cheat Sheet](resources/cheat-sheet.md)
+#### Leermateriaal
+- **🎯 Begin hier**: [Wat is de Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
+- **📖 Theorie**: [AZD-basisprincipes](docs/chapter-01-foundation/azd-basics.md) - Basisconcepten en terminologie
+- **⚙️ Installatie**: [Installatie en configuratie](docs/chapter-01-foundation/installation.md) - Handleidingen per platform
+- **🛠️ Praktisch aan de slag**: [Je eerste project](docs/chapter-01-foundation/first-project.md) - Stapsgewijze zelfstudie
+- **📋 Naslaggids**: [Spiekbriefje met opdrachten](resources/cheat-sheet.md)
 
 #### Praktische oefeningen
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Resultaat hoofdstuk**: Succesvol een eenvoudige webapplicatie implementeren naar Azure met AZD
+**💡 Resultaat van het hoofdstuk**: Implementeer met AZD met succes een eenvoudige webtoepassing in Azure
 
-**✅ Succesvalidatie:**
+**✅ Succes controleren:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
 **📊 Tijdsinvestering:** 30-45 minuten  
-**📈 Vaardigheidsniveau daarna:** Kan basisapplicaties zelfstandig implementeren
+**📈 Vaardigheidsniveau na afloop:** Kan zelfstandig basisapplicaties implementeren
 
 ---
 
-### 🤖 Hoofdstuk 2: AI-First Development (Aanbevolen voor AI-ontwikkelaars)
-**Vereisten**: Hoofdstuk 1 voltooid  
+### 🤖 Hoofdstuk 2: AI-first-ontwikkeling (Aanbevolen voor AI-ontwikkelaars)
+**Vereisten**: Hoofdstuk 1 afgerond  
 **Duur**: 1-2 uur  
-**Complexiteit**: ⭐⭐
+**Moeilijkheidsgraad**: ⭐⭐
 
 #### Wat je leert
-- Microsoft Foundry-integratie met AZD
-- Implementeren van AI-gestuurde applicaties
-- Begrijpen van AI-serviceconfiguraties
+- Microsoft Foundry integreren met AZD
+- AI-aangedreven toepassingen implementeren
+- Configuraties van AI-services begrijpen
 
-#### Leermiddelen
+#### Leermateriaal
 - **🎯 Begin hier**: [Microsoft Foundry-integratie](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI-Agenten**: [AI Agenten Gids](docs/chapter-02-ai-development/agents.md) - Implementeer intelligente agenten met AZD
-- **📖 Patronen**: [AI Modelimplementatie](docs/chapter-02-ai-development/ai-model-deployment.md) - Implementeren en beheren van AI-modellen
-- **🛠️ Workshop**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Maak je AI-oplossingen AZD-klaar
-- **🎥 Interactieve gids**: [Workshop-materialen](workshop/README.md) - Browser-gebaseerd leren met MkDocs * DevContainer-omgeving
-- **📋 Templates**: [Microsoft Foundry-templates](#featured-microsoft-foundry-templates)
-- **📝 Voorbeelden**: [AZD-implementatievoorbeelden](examples/README.md)
+- **🤖 AI-agents**: [Handleiding voor AI-agents](docs/chapter-02-ai-development/agents.md) - Implementeer intelligente agents met AZD
+- **📖 Patronen**: [AI-modelimplementatie](docs/chapter-02-ai-development/ai-model-deployment.md) - AI-modellen implementeren en beheren
+- **🛠️ Workshop**: [Practicum voor de AI-workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) - Maak je AI-oplossingen geschikt voor AZD
+- **🎥 Interactieve handleiding**: [Workshopmateriaal](workshop/README.md) - Browsergebaseerd leren met MkDocs * DevContainer-omgeving
+- **📋 Sjablonen**: [Microsoft Foundry-sjablonen](#featured-microsoft-foundry-templates)
+- **📝 Voorbeelden**: [Voorbeelden van AZD-implementaties](examples/README.md)
 
 #### Praktische oefeningen
 ```bash
@@ -378,9 +415,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Resultaat hoofdstuk**: Een AI-gestuurde chatapplicatie implementeren en configureren met RAG-mogelijkheden
+**💡 Resultaat van het hoofdstuk**: Implementeer en configureer een AI-aangedreven chattoepassing met RAG-mogelijkheden
 
-**✅ Succesvalidatie:**
+**✅ Succes controleren:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -393,32 +430,32 @@ azd down --force --purge
 ```
 
 **📊 Tijdsinvestering:** 1-2 uur  
-**📈 Vaardigheidsniveau daarna:** Kan AI-leerapplicaties implementeren en extra productieklaarheidseisen herkennen
-**💰 Kostenbewustzijn:** Begrijp ontwikkelkosten van $80-150/maand, productiekosten van $300-3500/maand
+**📈 Vaardigheidsniveau na afloop:** Kan AI-leertoepassingen implementeren en aanvullende vereisten voor productiegereedheid herkennen
+**💰 Kostenbewustzijn:** Inzicht hebben in $80-150/maandelijkse ontwikkelkosten, $300-3500/maandelijkse productiekosten
 
 #### 💰 Kostenoverwegingen voor AI-implementaties
 
-**Ontwikkelomgeving (geschat $80-150/maand):**
-- Microsoft Foundry-modellen (Pay-as-you-go): $0-50/maand (afhankelijk van token gebruik)
-- AI Search (basisniveau): $75/maand
-- Container Apps (consumptie): $0-20/maand
-- Opslag (standaard): $1-5/maand
+**Ontwikkelomgeving (Geschat $80-150/maand):**
+- Microsoft Foundry-modellen (Betalen naar gebruik): $0-50/maand (op basis van tokengebruik)
+- AI Search (Basistarief): $75/maand
+- Container Apps (Verbruik): $0-20/maand
+- Opslag (Standaard): $1-5/maand
 
-**Productieomgeving (geschat $300-3.500+/maand):**
-- Microsoft Foundry-modellen (PTU voor consistente prestaties): $3.000+/maand OF Pay-as-you-go bij hoog volume
-- AI Search (standaardniveau): $250/maand
-- Container Apps (dedicated): $50-100/maand
+**Productieomgeving (Geschat $300-3,500+/maand):**
+- Microsoft Foundry-modellen (PTU voor consistente prestaties): $3,000+/maand OF betalen naar gebruik bij een hoog volume
+- AI Search (Standaardtarief): $250/maand
+- Container Apps (Toegewezen): $50-100/maand
 - Application Insights: $5-50/maand
-- Opslag (premium): $10-50/maand
+- Opslag (Premium): $10-50/maand
 
 **💡 Tips voor kostenoptimalisatie:**
-- Controleer modelinference prijzen en account-specifieke credits; Azure OpenAI bevat geen universele gratis maandelijkse toelage van 50.000 tokens
-- Voer `azd down` uit om resources te verwijderen als ze niet meer nodig zijn, na controle van de geselecteerde omgeving
-- Begin met facturatie op verbruik, upgrade naar PTU alleen voor productie
-- Gebruik `azd provision --preview` om de geplande infrastructuur te inspecteren, prijs vervolgens de resulterende resources met de Azure Prijscalculator
-- Schakel auto-scaling in: betaal alleen voor daadwerkelijk gebruik
+- Controleer de kosten voor modelinferentie en de tegoeden die specifiek voor je account gelden; Azure OpenAI biedt geen universele gratis maandelijkse tegoedlimiet van 50.000 tokens
+- Voer `azd down` uit om resources te verwijderen wanneer je ze niet meer nodig hebt, nadat je de geselecteerde omgeving hebt gecontroleerd
+- Begin met facturering op basis van verbruik en stap alleen voor productie over op PTU
+- Gebruik `azd provision --preview` om de geplande infrastructuur te inspecteren en bereken vervolgens de kosten van de resulterende resources met de Azure-prijscalculator
+- Schakel automatisch schalen in: betaal alleen voor daadwerkelijk gebruik
 
-**Kostenmonitoring:**
+**Kosten bewaken:**
 ```bash
 # Inspect planned resources (this does not calculate prices)
 azd provision --preview
@@ -429,70 +466,70 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Hoofdstuk 3: Configuratie & Authenticatie
-**Vereisten**: Hoofdstuk 1 voltooid  
+### ⚙️ Hoofdstuk 3: Configuratie en verificatie
+**Vereisten**: Hoofdstuk 1 afgerond  
 **Duur**: 45-60 minuten  
 **Complexiteit**: ⭐⭐
 
 #### Wat je leert
-- Omgevingsconfiguratie en beheer
-- Authenticatie- en beveiligingsbest practices
-- Naamgeving en organisatie van resources
+- Omgevingen configureren en beheren
+- Aanbevolen werkwijzen voor verificatie en beveiliging
+- Resources benoemen en organiseren
 
-#### Leermiddelen
-- **📖 Configuratie**: [Configuratiehandleiding](docs/chapter-03-configuration/configuration.md) - Omgevingsopzet
-- **🔐 Beveiliging**: [Authenticatiepatronen en managed identity](docs/chapter-03-configuration/authsecurity.md) - Authenticatiepatronen
-- **📝 Voorbeelden**: [Database-app voorbeeld](examples/database-app/README.md) - AZD Database-voorbeelden
+#### Leermaterialen
+- **📖 Configuratie**: [Configuratiehandleiding](docs/chapter-03-configuration/configuration.md) - Omgeving instellen
+- **🔐 Beveiliging**: [Verificatiepatronen en beheerde identiteit](docs/chapter-03-configuration/authsecurity.md) - Verificatiepatronen
+- **📝 Voorbeelden**: [Voorbeeld van een database-app](examples/database-app/README.md) - AZD-databasevoorbeelden
 
 #### Praktische oefeningen
-- Configureer meerdere omgevingen (dev, staging, prod)
-- Stel managed identity authenticatie in
-- Implementeer omgevingsspecifieke configuraties
+- Meerdere omgevingen configureren (dev, staging, prod)
+- Verificatie met beheerde identiteit instellen
+- Omgevingsspecifieke configuraties implementeren
 
-**💡 Resultaat hoofdstuk**: Beheer meerdere omgevingen met correcte authenticatie en beveiliging
+**💡 Resultaat van dit hoofdstuk**: Meerdere omgevingen beheren met de juiste verificatie en beveiliging
 
 ---
 
-### 🏗️ Hoofdstuk 4: Infrastructure as Code & Implementatie
-**Vereisten**: Hoofdstukken 1-3 voltooid  
+### 🏗️ Hoofdstuk 4: Infrastructuur als code en implementatie
+**Vereisten**: Hoofdstukken 1-3 afgerond  
 **Duur**: 1-1,5 uur  
 **Complexiteit**: ⭐⭐⭐
 
 #### Wat je leert
 - Geavanceerde implementatiepatronen
-- Infrastructure as Code met Bicep
-- Strategieën voor resourceprovisioning
+- Infrastructuur als code met Bicep
+- Strategieën voor het beschikbaar stellen van resources
 
-#### Leermiddelen
-- **📖 Implementatie**: [Implementatiehandleiding](docs/chapter-04-infrastructure/deployment-guide.md) - Volledige workflows
-- **🏗️ Provisioning**: [Provisioning van resources](docs/chapter-04-infrastructure/provisioning.md) - Beheer van Azure-resources
-- **📝 Voorbeelden**: [Container App Voorbeeld](../../examples/container-app) - Containerimplementaties
+#### Leermaterialen
+- **📖 Implementatie**: [Implementatiehandleiding](docs/chapter-04-infrastructure/deployment-guide.md) - Complete workflows
+- **🏗️ Inrichting**: [Resources inrichten](docs/chapter-04-infrastructure/provisioning.md) - Azure-resourcebeheer
+- **📝 Voorbeelden**: [Voorbeeld van een Container App](../../examples/container-app) - Implementaties met containers
 
 #### Praktische oefeningen
-- Maak aangepaste Bicep-templates
-- Implementeer multi-service applicaties
-- Implementeer blue-green deployment-strategieën
+- Aangepaste Bicep-sjablonen maken
+- Applicaties met meerdere services implementeren
+- Blauw-groene implementatiestrategieën implementeren
 
-**💡 Resultaat hoofdstuk**: Implementeer complexe multi-service applicaties met aangepaste infrastructuur-templates
+**💡 Resultaat van dit hoofdstuk**: Complexe applicaties met meerdere services implementeren met aangepaste infrastructuursjablonen
 
 ---
 
-### 🎯 Hoofdstuk 5: Multi-Agent AI Oplossingen (Gevorderd)
-**Vereisten**: Hoofdstukken 1-2 voltooid  
+### 🎯 Hoofdstuk 5: AI-oplossingen met meerdere agents (Gevorderd)
+**Vereisten**: Hoofdstukken 1-2 afgerond  
 **Duur**: 2-3 uur  
 **Complexiteit**: ⭐⭐⭐⭐
 
 #### Wat je leert
-- Multi-agent architectuurpatronen
-- Agentorkestratie en coördinatie
-- Productieklare AI-implementaties
+- Architectuurpatronen voor meerdere agents
+- Orkestratie en coördinatie van agents
+- AI-implementaties die klaar zijn voor productie
 
-#### Leermiddelen
-- **🤖 Uitgelicht Ontwerp**: [Retail Multi-Agent Oplossing](examples/retail-scenario.md) - Architectuur blauwdruk, geen complete applicatie
-- **🛠️ ARM-sjablonen**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastructuurraamwerk; bekijk vereisten en ontbrekende applicatiecomponenten
-- **📖 Architectuur**: [Multi-agent coördinatiepatronen](docs/chapter-06-pre-deployment/coordination-patterns.md) - Patronen
+#### Leermaterialen
+- **🤖 Uitgelicht ontwerp**: [Retailoplossing met meerdere agents](examples/retail-scenario.md) - Architectuurblauwdruk, geen complete applicatie
+- **🛠️ ARM-sjablonen**: [ARM-sjabloonpakket](../../examples/retail-multiagent-arm-template) - Infrastructuurskelet; controleer de vereisten en ontbrekende applicatieonderdelen
+- **📖 Architectuur**: [Coördinatiepatronen voor meerdere agents](docs/chapter-06-pre-deployment/coordination-patterns.md) - Patronen
 
-#### Praktische Oefeningen
+#### Praktische oefeningen
 ```bash
 # Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
@@ -502,114 +539,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Hoofdstukresultaat**: Begrijp multi-agent ontwerp en identificeer de implementatie-, validatie- en operationele werkzaamheden die nodig zijn bovenop een infrastructuurraamwerk
+**💡 Resultaat van dit hoofdstuk**: Inzicht krijgen in het ontwerp van oplossingen met meerdere agents en vaststellen welke implementatie-, validatie- en operationele werkzaamheden nodig zijn naast een infrastructuurskelet
 
 ---
 
-### 🔍 Hoofdstuk 6: Validatie & Planning Voorafgaand aan Deployatie
-**Vereisten**: Hoofdstuk 4 voltooid  
+### 🔍 Hoofdstuk 6: Validatie en planning vóór implementatie
+**Vereisten**: Hoofdstuk 4 afgerond  
 **Duur**: 1 uur  
 **Complexiteit**: ⭐⭐
 
-#### Wat Je Zal Leren
-- Capaciteitsplanning en resource-validatie
-- SKU-selectiestrategieën
-- Pre-flight controles en automatisering
+#### Wat je leert
+- Capaciteitsplanning en resourcevalidatie
+- Strategieën voor SKU-selectie
+- Controles vooraf en automatisering
 
 #### Leermaterialen
-- **📊 Planning**: [Capaciteitsplanning](docs/chapter-06-pre-deployment/capacity-planning.md) - Resource-validatie
+- **📊 Planning**: [Capaciteitsplanning](docs/chapter-06-pre-deployment/capacity-planning.md) - Resourcevalidatie
 - **💰 Selectie**: [SKU-selectie](docs/chapter-06-pre-deployment/sku-selection.md) - Kosteneffectieve keuzes
-- **✅ Validatie**: [Pre-flight controles](docs/chapter-06-pre-deployment/preflight-checks.md) - Geautomatiseerde scripts
+- **✅ Validatie**: [Controles vooraf](docs/chapter-06-pre-deployment/preflight-checks.md) - Geautomatiseerde scripts
 
-#### Praktische Oefeningen
-- Voer scripts voor capaciteitsvalidatie uit
-- Optimaliseer SKU-selecties voor kostenbesparing
-- Implementeer geautomatiseerde pre-deployatie controles
+#### Praktische oefeningen
+- Scripts voor capaciteitsvalidatie uitvoeren
+- SKU-selecties optimaliseren om kosten te besparen
+- Geautomatiseerde controles vóór implementatie uitvoeren
 
-**💡 Hoofdstukresultaat**: Valideer en optimaliseer deployaties voorafgaand aan uitvoering
+**💡 Resultaat van dit hoofdstuk**: Implementaties valideren en optimaliseren voordat ze worden uitgevoerd
 
 ---
 
-### 🚨 Hoofdstuk 7: Probleemoplossing & Debugging
-**Vereisten**: Elk deployment-hoofdstuk voltooid  
+### 🚨 Hoofdstuk 7: Problemen oplossen en debuggen
+**Vereisten**: Een hoofdstuk over implementatie afgerond  
 **Duur**: 1-1,5 uur  
 **Complexiteit**: ⭐⭐
 
-#### Wat Je Zal Leren
-- Systematische debugging benaderingen
+#### Wat je leert
+- Systematische aanpakken voor foutopsporing
 - Veelvoorkomende problemen en oplossingen
-- AI-specifieke probleemoplossing
+- Problemen met AI oplossen
 
 #### Leermaterialen
-- **🔧 Veelvoorkomende Problemen**: [Veelvoorkomende Problemen](docs/chapter-07-troubleshooting/common-issues.md) - FAQ en oplossingen
-- **🕵️ Debugging**: [Debugging Gids](docs/chapter-07-troubleshooting/debugging.md) - Stapsgewijze strategieën
-- **🤖 AI Problemen**: [AI-specifieke Probleemoplossing](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problemen met AI-diensten
+- **🔧 Veelvoorkomende problemen**: [Veelvoorkomende problemen](docs/chapter-07-troubleshooting/common-issues.md) - Veelgestelde vragen en oplossingen
+- **🕵️ Foutopsporing**: [Handleiding voor foutopsporing](docs/chapter-07-troubleshooting/debugging.md) - Stapsgewijze strategieën
+- **🤖 AI-problemen**: [Problemen met AI oplossen](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problemen met AI-services
 
-#### Praktische Oefeningen
-- Diagnoseer deployatiefouten
-- Los authenticatieproblemen op
-- Debug AI service connectiviteit
+#### Praktische oefeningen
+- Mislukte implementaties diagnosticeren
+- Verificatieproblemen oplossen
+- Connectiviteitsproblemen met AI-services opsporen
 
-**💡 Hoofdstukresultaat**: Diagnoseer en los zelfstandig veelvoorkomende deploymentproblemen op
+**💡 Resultaat van dit hoofdstuk**: Veelvoorkomende implementatieproblemen zelfstandig diagnosticeren en oplossen
 
 ---
 
-### 🏢 Hoofdstuk 8: Productie & Enterprise Patronen
-**Vereisten**: Hoofdstukken 1-4 voltooid  
+### 🏢 Hoofdstuk 8: Patronen voor productie en ondernemingen
+**Vereisten**: Hoofdstukken 1-4 afgerond  
 **Duur**: 2-3 uur  
 **Complexiteit**: ⭐⭐⭐⭐
 
-#### Wat Je Zal Leren
-- Productie deployment strategieën
-- Enterprise beveiligingspatronen
-- Monitoring en kostenoptimalisatie
+#### Wat je leert
+- Strategieën voor productie-implementaties
+- Beveiligingspatronen voor ondernemingen
+- Bewaking en kostenoptimalisatie
 
 #### Leermaterialen
-- **🏭 Productie**: [Beste praktijken voor AI in productie](docs/chapter-08-production/production-ai-practices.md) - Enterprise patronen
-- **📝 Voorbeelden**: [Microservices Voorbeeld](../../examples/microservices) - Complexe architecturen
-- **📊 Monitoring**: [Application Insights integratie](docs/chapter-06-pre-deployment/application-insights.md) - Monitoring
+- **🏭 Productie**: [Aanbevolen werkwijzen voor AI in productie](docs/chapter-08-production/production-ai-practices.md) - Patronen voor ondernemingen
+- **📝 Voorbeelden**: [Voorbeeld van microservices](../../examples/microservices) - Complexe architecturen
+- **📊 Bewaking**: [Integratie met Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Bewaking
 
-#### Praktische Oefeningen
-- Implementeer enterprise beveiligingspatronen
-- Zet uitgebreide monitoring op
-- Deployment naar productie met goede governance
+#### Praktische oefeningen
+- Beveiligingspatronen voor ondernemingen implementeren
+- Uitgebreide bewaking instellen
+- Implementeren in productie met passend beheer
 
-**💡 Hoofdstukresultaat**: Deploy zakelijke-ready applicaties met volledige productiecapaciteiten
+**💡 Resultaat van dit hoofdstuk**: Applicaties implementeren die klaar zijn voor ondernemingen, met volledige productiemogelijkheden
 
 ---
 
-## 🎓 Workshop Overzicht: Praktische Leerervaring
+## 🎓 Overzicht van de workshop: praktisch leren
 
-> **⚠️ WORKSHOP STATUS: Actieve Ontwikkeling**  
-> De workshop materialen worden momenteel ontwikkeld en verfijnd. Kernmodules zijn functioneel, maar sommige geavanceerde secties zijn incompleet. We werken actief aan de voltooiing van alle content. [Volg voortgang →](workshop/README.md)
+> **⚠️ WORKSHOPSTATUS: In ontwikkeling**  
+> Het workshopmateriaal wordt momenteel ontwikkeld en verfijnd. De kernmodules werken, maar sommige geavanceerde onderdelen zijn nog niet compleet. We werken actief aan het voltooien van alle inhoud. [Voortgang bekijken →](workshop/README.md)
 
-### Interactieve Workshop Materialen
-**Uitgebreide hands-on learning met browser-gebaseerde tools en begeleide oefeningen**
+### Interactief workshopmateriaal
+**Uitgebreid praktijkgericht leren met browsergebaseerde hulpmiddelen en begeleide oefeningen**
 
-Onze workshop materialen bieden een gestructureerde, interactieve leerervaring die het hoofdstukgebaseerde curriculum hierboven aanvult. De workshop is ontworpen voor zowel zelfgestuurd leren als sessies onder leiding van een instructeur.
+Ons workshopmateriaal biedt een gestructureerde, interactieve leerervaring als aanvulling op het hoofdstukgerichte curriculum hierboven. De workshop is ontworpen voor zelfstandig leren en sessies onder leiding van een docent.
 
-#### 🛠️ Workshop Kenmerken
-- **Browser-gebaseerde Interface**: Volledige MkDocs aangedreven workshop met zoek-, kopieer- en themafuncties
-- **GitHub Codespaces Integratie**: Een-klik ontwikkelomgeving setup
-- **Gestructureerde Leerroute**: 8-module begeleide oefeningen (3-4 uur totaal)
-- **Progressieve Methodiek**: Introductie → Selectie → Validatie → Demontage → Configuratie → Aanpassing → Afbreken → Afronding
-- **Interactieve DevContainer Omgeving**: Vooraf geconfigureerde tools en dependencies
+#### 🛠️ Workshopfuncties
+- **Browsergebaseerde interface**: Complete workshop op basis van MkDocs, met zoek-, kopieer- en themafuncties
+- **Integratie met GitHub Codespaces**: Ontwikkelomgeving met één klik instellen
+- **Gestructureerd leertraject**: Begeleide oefeningen in 8 modules (In totaal 3-4 uur)
+- **Progressieve methode**: Introductie → Selectie → Validatie → Ontleding → Configuratie → Aanpassing → Afbreken → Afronding
+- **Interactieve DevContainer-omgeving**: Vooraf geconfigureerde hulpprogramma's en afhankelijkheden
 
-#### 📚 Workshop Module Structuur
-De workshop volgt een **8-module progressieve methodiek** die je van ontdekking tot deployatie beheersing brengt:
+#### 📚 Opbouw van de workshopmodules
+De workshop volgt een **progressieve methode met 8 modules** die je van ontdekking naar beheersing van implementaties brengt:
 
-| Module | Onderwerp | Wat Je Zal Doen | Duur |
-|--------|----------|----------------|-------|
-| **0. Introductie** | Workshop Overzicht | Begrijp leerdoelen, vereisten en workshop structuur | 15 min |
-| **1. Selectie** | Template Ontdekking | Verken AZD-sjablonen en selecteer de juiste AI-template voor jouw scenario | 20 min |
-| **2. Validatie** | Deploy & Verifieer | Deploy de template met `azd up` en valideer dat de infrastructuur werkt | 30 min |
-| **3. Demontage** | Begrijp Structuur | Gebruik GitHub Copilot om template-architectuur, Bicep-bestanden en codeorganisatie te verkennen | 30 min |
-| **4. Configuratie** | azure.yaml Diepgaande Verkenning | Beheers `azure.yaml` configuratie, lifecycle hooks en omgevingsvariabelen | 30 min |
-| **5. Aanpassing** | Maak Het Van Jou | Activeer AI Search, tracing, evaluatie, en pas aan voor jouw scenario | 45 min |
-| **6. Afbreken** | Opruimen | Voer veilig resource deprovisioning uit met `azd down --purge` | 15 min |
-| **7. Afronding** | Volgende Stappen | Beoordeel prestaties, sleutelconcepten, en zet je leertraject voort | 15 min |
+| Module | Onderwerp | Wat je gaat doen | Duur |
+|--------|-------|----------------|----------|
+| **0. Introductie** | Workshopoverzicht | Leerdoelen, vereisten en de opbouw van de workshop begrijpen | 15 min |
+| **1. Selectie** | Sjablonen ontdekken | AZD-sjablonen verkennen en het juiste AI-sjabloon voor jouw scenario kiezen | 20 min |
+| **2. Validatie** | Implementeren en controleren | Het sjabloon implementeren met `azd up` en controleren of de infrastructuur werkt | 30 min |
+| **3. Ontleding** | De structuur begrijpen | GitHub Copilot gebruiken om de sjabloonarchitectuur, Bicep-bestanden en codeorganisatie te verkennen | 30 min |
+| **4. Configuratie** | azure.yaml grondig bekijken | De `azure.yaml` configuratie, lifecycle-hooks en omgevingsvariabelen beheersen | 30 min |
+| **5. Aanpassing** | Maak het eigen | AI Search, tracering en evaluatie inschakelen en het geheel aanpassen aan jouw scenario | 45 min |
+| **6. Afbreken** | Opruimen | Resources veilig buiten gebruik stellen met `azd down --purge` | 15 min |
+| **7. Afronding** | Volgende stappen | Resultaten en kernbegrippen doornemen en je leertraject voortzetten | 15 min |
 
-**Workshop Stroom:**
+**Workshopverloop:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Aan de Slag met de Workshop
+#### 🚀 Aan de slag met de workshop
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,155 +666,162 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Workshop Leerresultaten
-Door de workshop te voltooien, zullen deelnemers:
-- **Productie AI Applicaties Deployen**: Gebruik AZD met Microsoft Foundry services
-- **Beheers Multi-Agent Architecturen**: Implementeer gecoördineerde AI-agent oplossingen
-- **Implementeer Beveiligingsbest Practices**: Configureer authenticatie en toegangscontrole
-- **Optimaliseer voor Schaal**: Ontwerp kosteneffectieve, performante deployments
-- **Los Deploymentproblemen op**: Los veelvoorkomende problemen zelfstandig op
+#### 🎯 Leerresultaten van de workshop
+Na afloop van de workshop kunnen deelnemers:
+- **AI-applicaties voor productie implementeren**: AZD gebruiken met Microsoft Foundry-services
+- **Architecturen met meerdere agents beheersen**: Gecoördineerde AI-agentoplossingen implementeren
+- **Aanbevolen beveiligingsprocedures implementeren**: Verificatie en toegangsbeheer configureren
+- **Optimaliseren voor schaal**: Kosteneffectieve, goed presterende implementaties ontwerpen
+- **Problemen met implementaties oplossen**: Veelvoorkomende problemen zelfstandig oplossen
 
-#### 📖 Workshop Bronnen
-- **🎥 Interactieve Gids**: [Workshop Materialen](workshop/README.md) - Browser-gebaseerde leeromgeving
-- **📋 Module-voor-Module Instructies**:
-  - [0. Introductie](workshop/docs/instructions/0-Introduction.md) - Workshop overzicht en doelen
-  - [1. Selectie](workshop/docs/instructions/1-Select-AI-Template.md) - Vind en selecteer AI sjablonen
-  - [2. Validatie](workshop/docs/instructions/2-Validate-AI-Template.md) - Deploy en verifieer sjablonen
-  - [3. Demontage](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Verken template architectuur
-  - [4. Configuratie](workshop/docs/instructions/4-Configure-AI-Template.md) - Beheers azure.yaml
-  - [5. Aanpassing](workshop/docs/instructions/5-Customize-AI-Template.md) - Pas aan voor jouw scenario
-  - [6. Afbreken](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Ruim resources op
-  - [7. Afronding](workshop/docs/instructions/7-Wrap-up.md) - Beoordeling en volgende stappen
+#### 📖 Workshopbronnen
+- **🎥 Interactieve handleiding**: [Workshopmateriaal](workshop/README.md) - Browsergebaseerde leeromgeving
+- **📋 Instructies per module**:
+  - [0. Introductie](workshop/docs/instructions/0-Introduction.md) - Workshopoverzicht en doelstellingen
+  - [1. Selectie](workshop/docs/instructions/1-Select-AI-Template.md) - AI-sjablonen vinden en selecteren
+  - [2. Validatie](workshop/docs/instructions/2-Validate-AI-Template.md) - Sjablonen implementeren en controleren
+  - [3. Ontleding](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - De sjabloonarchitectuur verkennen
+  - [4. Configuratie](workshop/docs/instructions/4-Configure-AI-Template.md) - azure.yaml beheersen
+  - [5. Aanpassing](workshop/docs/instructions/5-Customize-AI-Template.md) - Aanpassen aan jouw scenario
+  - [6. Afbreken](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Resources opruimen
+  - [7. Afronding](workshop/docs/instructions/7-Wrap-up.md) - Terugblik en volgende stappen
 - **🛠️ AI Workshop Lab**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - AI-gerichte oefeningen
-- **💡 Snelle Start**: [Workshop Setup Gids](workshop/README.md#browser-based-guide) - Omgevingsconfiguratie
+- **💡 Snel aan de slag**: [Handleiding voor het instellen van de workshop](workshop/README.md#browser-based-guide) - Omgeving configureren
 
-**Perfect voor**: Bedrijfsopleidingen, universitaire cursussen, zelfstudie, en developer bootcamps.
-
----
-
-## 📖 Diepgaand: AZD Mogelijkheden
-
-Naast de basis biedt AZD krachtige functies voor productiedeployaties:
-
-- **Template-gebaseerde deployaties** - Gebruik vooraf gebouwde sjablonen voor veelvoorkomende applicatiepatronen
-- **Infrastructure as Code** - Beheer Azure resources met Bicep of Terraform  
-- **Geïntegreerde workflows** - Naadloos provisioneren, deployen en monitoren van applicaties
-- **Ontwikkelaarvriendelijk** - Geoptimaliseerd voor ontwikkelaarproductiviteit en ervaring
-
-### **AZD + Microsoft Foundry: Perfect voor AI Deployaties**
-
-**Waarom AZD voor AI-oplossingen?** AZD adresseert de grootste uitdagingen van AI-ontwikkelaars:
-
-- **AI-Klare Sjablonen** - Vooraf geconfigureerde sjablonen voor Microsoft Foundry-modellen, Azure AI-diensten, en ML workloads
-- **Veilige AI Deployaties** - Ingebouwde beveiligingspatronen voor AI-diensten, API-sleutels, en modelendpoints  
-- **Productie AI Patronen** - Beste praktijken voor schaalbare, kosteneffectieve AI applicatiedeployaties
-- **End-to-End AI Workflows** - Van modelontwikkeling tot productiedeployatie met correcte monitoring
-- **Kostenoptimalisatie** - Slimme resourceallocatie en schaalstrategieën voor AI workloads
-- **Microsoft Foundry Integratie** - Naadloze koppeling met Microsoft Foundry model catalogus en endpoints
+**Ideaal voor**: Bedrijfstrainingen, universitaire cursussen, zelfstandig leren en bootcamps voor ontwikkelaars.
 
 ---
 
-## 🎯 Sjablonen & Voorbeeldenbibliotheek
+## 📖 Diepgaande verkenning: AZD-mogelijkheden
 
-### Uitgelicht: Microsoft Foundry Sjablonen
-**Begin hier als je AI applicaties gaat deployen!**
+Naast de basis biedt AZD krachtige functies voor productie-implementaties:
 
-> **Opmerking:** Deze sjablonen demonstreren diverse AI patronen. Sommige zijn externe Azure Samples, andere zijn lokale implementaties.
+- **Implementaties op basis van sjablonen** - Voorgebouwde sjablonen gebruiken voor veelvoorkomende toepassingspatronen
+- **Infrastructuur als code** - Azure-resources beheren met Bicep of Terraform  
+- **Geïntegreerde workflows** - Applicaties naadloos inrichten, implementeren en bewaken
+- **Ontwikkelaarsvriendelijk** - Geoptimaliseerd voor de productiviteit en ervaring van ontwikkelaars
 
-| Sjabloon | Hoofdstuk | Complexiteit | Diensten | Type |
-|---------|-----------|-------------|----------|------|
-| [**Begin met AI chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Hoofdstuk 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Extern |
-| [**Begin met AI-agenten**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Hoofdstuk 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Extern |
-| [**Azure Search + OpenAI Demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Hoofdstuk 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (standaard) + Storage | Extern |
-| [**OpenAI Chat App Quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Hoofdstuk 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Extern |
+### **AZD + Microsoft Foundry: ideaal voor AI-implementaties**
+
+**Waarom AZD voor AI-oplossingen?** AZD biedt oplossingen voor de belangrijkste uitdagingen waar AI-ontwikkelaars mee te maken krijgen:
+
+- **Sjablonen geschikt voor AI** - Vooraf geconfigureerde sjablonen voor Microsoft Foundry Models, Azure AI Services en ML-workloads
+- **Veilige AI-implementaties** - Ingebouwde beveiligingspatronen voor AI-services, API-sleutels en modeleindpunten  
+- **AI-patronen voor productie** - Aanbevolen werkwijzen voor schaalbare, kosteneffectieve implementaties van AI-applicaties
+- **AI-workflows van begin tot eind** - Van modelontwikkeling tot implementatie in productie, met passende bewaking
+- **Kostenoptimalisatie** - Slimme strategieën voor resourcetoewijzing en schaling van AI-workloads
+- **Integratie met Microsoft Foundry** - Naadloze verbinding met de modelcatalogus en eindpunten van Microsoft Foundry
+
+---
+
+## 🎯 Bibliotheek met sjablonen en voorbeelden
+
+### Uitgelicht: Microsoft Foundry-sjablonen
+**Begin hier als je AI-applicaties implementeert!**
+
+> **Opmerking:** Deze sjablonen laten verschillende AI-patronen zien. Sommige zijn afkomstig uit externe Azure Samples; andere zijn lokaal geïmplementeerd.
+
+| Sjabloon | Hoofdstuk | Complexiteit | Services | Type |
+|----------|---------|------------|----------|------|
+| [**Aan de slag met AI-chat**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Hoofdstuk 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Extern |
+| [**Aan de slag met AI-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Hoofdstuk 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Extern |
+| [**Azure Search + OpenAI-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Hoofdstuk 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (standaard) + Storage | Extern |
+| [**Snelstart voor OpenAI-chatapp**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Hoofdstuk 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Extern |
 | [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Hoofdstuk 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Extern |
 | [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Hoofdstuk 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Extern |
-| [**Retail Multi-Agent Oplossing**](examples/retail-scenario.md) | Hoofdstuk 5 | ⭐⭐⭐⭐ | Voorgestelde architectuur en infrastructuurraamwerk; applicatie-implementatie vereist | **Lokale blauwdruk** |
+| [**Retailoplossing met meerdere agents**](examples/retail-scenario.md) | Hoofdstuk 5 | ⭐⭐⭐⭐ | Voorgestelde architectuur en infrastructuurskelet; applicatie moet nog worden geïmplementeerd | **Lokale blauwdruk** |
 
-### Uitgelicht: Volledige Leerscenario's
-**Productiebe-ready applicatiesjablonen gekoppeld aan leerscenario hoofdstukken**
+### Uitgelicht: complete leerscenario's
+**Leersjablonen gekoppeld aan hoofdstukken; controleer de status van elk upstream-project**
 
-| Sjabloon | Leerhoofdstuk | Complexiteit | Belangrijkste Lering |
-|---------|--------------|-------------|--------------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Hoofdstuk 2 | ⭐ | Basis AI deployment patronen |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Hoofdstuk 2 | ⭐⭐ | RAG implementatie met Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Hoofdstuk 2 | ⭐⭐ | Agent-ondersteunde chat en scenario-specifieke evaluatietests |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Hoofdstuk 5 | ⭐⭐⭐ | Agentframework en functie-aanroepen |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Hoofdstuk 8 | ⭐⭐⭐ | Enterprise AI orchestratie |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Hoofdstuk 5 | ⭐⭐⭐⭐ | Multi-agent architectuur met Customer en Inventory agents |
+De `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, en `contoso-chat` repositories zijn **gearchiveerd**
+toen dit op 10 december 2026 werd gecontroleerd. De onderstaande koppelingen zijn historische verwijzingen,
+geen actuele aanbevelingen voor implementaties. Gebruik de
+[lokale applicaties](examples/README.md) of een actief sjabloon waarvan je de vereisten
+hebt gecontroleerd. Geen enkel extern sjabloon is hier gecertificeerd als klaar voor productie.
 
-### Leren via Voorbeeldtype
+| Sjabloon | Leerhoofdstuk | Complexiteit | Belangrijkste leerpunt |
+|----------|------------------|------------|--------------|
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Hoofdstuk 2 | ⭐ | Basispatronen voor AI-implementatie |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Hoofdstuk 2 | ⭐⭐ | RAG-implementatie met Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Hoofdstuk 2 | ⭐⭐ | Agentgestuurde chat en evaluatietests voor specifieke voorbeelden |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Hoofdstuk 5 | ⭐⭐⭐ | Agentframework en functieaanroepen |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Hoofdstuk 8 | ⭐⭐⭐ | Orkestratie van bedrijfs-AI |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Hoofdstuk 5 | ⭐⭐⭐⭐ | Multi-agentarchitectuur met klant- en voorraadagents |
 
-> **📌 Lokale vs. Externe Voorbeelden:**  
-> **Lokale Voorbeelden** (in deze repo) = Bekijk de README van het voorbeeld voor implementatiestatus en vereisten
-> **Externe Voorbeelden** (Azure Samples) = Clone via gelinkte repositories
+### Leren aan de hand van voorbeeldtypen
 
-#### Lokale Voorbeelden (Klaar voor gebruik)
-- [**Retail Multi-Agent Oplossing**](examples/retail-scenario.md) - Architectuur blauwdruk met ARM infrastructuurraamwerk
-  - Voorgestelde Customer en Inventory agentrollen
-  - Monitoring, evaluatie, en applicatiecode moeten geïmplementeerd en geverifieerd worden
-  - Alleen provisioning van resources levert geen werkende retail applicatie
+> **📌 Lokale versus externe voorbeelden:**  
+> **Lokale voorbeelden** (in deze repo) = Bekijk de README van het voorbeeld voor de implementatiestatus en vereisten
+> **Externe voorbeelden** (Azure-voorbeelden) = Kloon vanuit de gekoppelde repositories
 
-#### Lokale Voorbeelden - Container Applicaties (Hoofdstukken 2-5)
-**Uitgebreide container deployment voorbeelden in deze repository:**
-- [**Container App Voorbeelden**](examples/container-app/README.md) - Compleet gids voor containerized deployments
-  - [Eenvoudige Flask API](../../examples/container-app/simple-flask-api) - Basis REST API met scale-to-zero
-  - [Microservices Architectuur](../../examples/container-app/microservices) - Twee-service leersample; productie verharde extra werk
-  - Quick Start, Productie, en geavanceerde deployment patronen
-  - Monitoring, beveiliging, en kostenoptimalisatie begeleiding
+#### Lokale voorbeelden (Klaar voor gebruik)
+- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Architectuurblauwdruk met een ARM-infrastructuursjabloon
+  - Voorgestelde rollen voor klant- en voorraadagents
+  - Bewaking, evaluatie en toepassingscode moeten worden geïmplementeerd en gecontroleerd
+  - Alleen resources inrichten levert geen werkende retailtoepassing op
 
-#### Externe Voorbeelden - Eenvoudige Applicaties (Hoofdstukken 1-2)
-**Clone deze Azure Samples repositories om te starten:**
-- [Eenvoudige Web App - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Basis deployment patronen
-- [Statische Website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Statische content deployment
+#### Lokale voorbeelden - containertoepassingen (Hoofdstukken 2-5)
+**Uitgebreide voorbeelden van containerimplementaties in deze repository:**
+- [**Voorbeelden van Container Apps**](examples/container-app/README.md) - Volledige handleiding voor implementaties in containers
+  - [Eenvoudige Flask-API](../../examples/container-app/simple-flask-api) - Basis-REST-API met schalen naar nul
+  - [Microservicesarchitectuur](../../examples/container-app/microservices) - Voorbeeld met twee services om te leren; aanvullende werkzaamheden zijn nodig om dit geschikt te maken voor productie
+  - Implementatiepatronen voor Quick Start, productie en geavanceerd gebruik
+  - Richtlijnen voor bewaking, beveiliging en kostenoptimalisatie
+
+#### Externe voorbeelden - eenvoudige toepassingen (Hoofdstukken 1-2)
+**Historische verwijzingen en een actief container voorbeeld (controleer de status voordat je het gebruikt):**
+- [Eenvoudige web-app - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Basispatronen voor implementatie
+- [Statische website - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Implementatie van statische inhoud
 - [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - REST API-implementatie
 
-#### Externe Voorbeelden - Database-integratie (Hoofdstuk 3-4)  
-- [Database App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Database verbindingspatronen
-- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverloze datastroom
+#### Externe voorbeelden - database-integratie (Hoofdstuk 3-4)  
+- [Database-app - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Patronen voor databaseconnectiviteit
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverloze gegevensworkflow
 
-#### Externe Voorbeelden - Geavanceerde Patronen (Hoofdstukken 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Multi-service architecturen
+#### Externe voorbeelden - geavanceerde patronen (Hoofdstukken 4-8)
+- [Java-microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Architecturen met meerdere services
 - [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Achtergrondverwerking  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - MLOps referentiepatronen; geen plug-in AZD-template
+- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - MLOps-referentiepatronen; geen kant-en-klaar AZD-sjabloon
 
-### Externe Sjablooncollecties
-- [**Officiële AZD Sjabloongalerij**](https://azure.github.io/awesome-azd/) - Gecureerde collectie van officiële en community-sjablonen
-- [**Azure Developer CLI Sjablonen**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn sjabloondocumentatie
-- [**Voorbeeldenmap**](examples/README.md) - Lokale leer voorbeelden met gedetailleerde uitleg
+### Collecties met externe sjablonen
+- [**Officiële AZD-sjabloongalerie**](https://azure.github.io/awesome-azd/) - Samengestelde collectie van officiële en communitysjablonen
+- [**Azure Developer CLI-sjablonen**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Microsoft Learn-documentatie over sjablonen
+- [**Voorbeeldenmap**](examples/README.md) - Lokale leervoorbeelden met gedetailleerde uitleg
 
 ---
 
-## 📚 Leerbronnen & Referenties
+## 📚 Leermiddelen en referenties
 
-### Snelle Referenties
-- [**Command Cheat Sheet**](resources/cheat-sheet.md) - Essentiële azd-commando's gesorteerd per hoofdstuk
-- [**Woordenlijst**](resources/glossary.md) - Azure en azd terminologie  
-- [**FAQ**](resources/faq.md) - Veelgestelde vragen per leerhoofdstuk
-- [**Studiegids**](resources/study-guide.md) - Uitgebreide oefenopdrachten
+### Naslaggidsen
+- [**Spiekbriefje met opdrachten**](resources/cheat-sheet.md) - Essentiële azd-opdrachten, geordend per hoofdstuk
+- [**Woordenlijst**](resources/glossary.md) - Terminologie van Azure en azd  
+- [**Veelgestelde vragen**](resources/faq.md) - Veelgestelde vragen, geordend per leerhoofdstuk
+- [**Studiegids**](resources/study-guide.md) - Uitgebreide oefenopgaven
 
-### Hands-on Workshops
-- [**AI Workshop Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Maak je AI-oplossingen AZD-deployable (2-3 uur)
-- [**Interactieve Workshop**](workshop/README.md) - 8-module begeleide oefeningen met MkDocs en GitHub Codespaces
-  - Volgt: Introductie → Selectie → Validatie → Deconstructie → Configuratie → Aanpassing → Afbouw → Afronding
+### Praktijkworkshops
+- [**AI Workshop Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Maak je AI-oplossingen implementeerbaar met AZD (2-3 uur)
+- [**Interactieve workshop**](workshop/README.md) - Oefeningen met begeleiding in 8 modules, met MkDocs en GitHub Codespaces
+  - Volgt: Introductie → Selectie → Validatie → Ontleding → Configuratie → Aanpassing → Afbouw → Afronding
 
-### Externe Leerbronnen
-- [Azure Developer CLI Documentatie](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### Externe leermiddelen
+- [Documentatie van Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Prijscalculator](https://azure.microsoft.com/pricing/calculator/)
-- [Azure Status](https://status.azure.com/)
+- [Azure-prijscalculator](https://azure.microsoft.com/pricing/calculator/)
+- [Azure-status](https://status.azure.com/)
 
-### AI Agent Vaardigheden voor je Editor
-- [**Microsoft Azure Vaardigheden op skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 open agent-vaardigheden voor Azure AI, Foundry, deployment, diagnostiek, kostenoptimalisatie en meer. Installeer ze in GitHub Copilot, Cursor, Claude Code, of elke ondersteunde agent:
+### AI-agentvaardigheden voor je editor
+- [**Microsoft Azure Skills op skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 open agentvaardigheden voor Azure AI, Foundry, implementatie, diagnostiek, kostenoptimalisatie en meer. Installeer ze in GitHub Copilot, Cursor, Claude Code of een andere ondersteunde agent:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Snelle Probleemoplossinggids
+## 🔧 Beknopte gids voor probleemoplossing
 
-**Veelvoorkomende problemen voor beginners en onmiddellijke oplossingen:**
+**Veelvoorkomende problemen voor beginners en directe oplossingen:**
 
 <details>
 <summary><strong>❌ "azd: command not found"</strong></summary>
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Authenticatie mislukt" of "Token verlopen"</strong></summary>
+<summary><strong>❌ "Authentication failed" of "Token expired"</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Resource bestaat al" of naamsconflicten</strong></summary>
+<summary><strong>❌ "Resource already exists" of naamgevingsconflicten</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Sjabloonimplementatie duurt te lang</strong></summary>
+<summary><strong>❌ De implementatie van de sjabloon duurt te lang</strong></summary>
 
 **Normale wachttijden:**
-- Eenvoudige webapp: 5-10 minuten
+- Eenvoudige web-app: 5-10 minuten
 - App met database: 10-15 minuten
-- AI-toepassingen: 15-25 minuten (OpenAI-provisioning is traag)
+- AI-toepassingen: 15-25 minuten (Het inrichten van OpenAI duurt lang)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Toestemming geweigerd" of "Verboden"</strong></summary>
+<summary><strong>❌ "Permission denied" of "Forbidden"</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Kan URL van gedeployde applicatie niet vinden</strong></summary>
+<summary><strong>❌ De URL van de geïmplementeerde toepassing is niet te vinden</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,135 +971,135 @@ azd env get-values
 ```
 </details>
 
-### 📚 Volledige Probleemoplossingsbronnen
+### 📚 Uitgebreide bronnen voor probleemoplossing
 
-- **Gids voor Veelvoorkomende Problemen:** [Gedetailleerde Oplossingen](docs/chapter-07-troubleshooting/common-issues.md)
-- **AI-specifieke Problemen:** [AI Probleemoplossing](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Debugging Gids:** [Stap-voor-stap Debugging](docs/chapter-07-troubleshooting/debugging.md)
-- **Hulp Krijgen:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
-
----
-
-## 🎓 Cursus Voltooiing & Certificering
-
-### Voortgang Bijhouden
-Volg je leertraject door elk hoofdstuk:
-
-- [ ] **Hoofdstuk 1**: Fundament & Snelle Start ✅
-- [ ] **Hoofdstuk 2**: AI-Eerst Ontwikkeling ✅  
-- [ ] **Hoofdstuk 3**: Configuratie & Authenticatie ✅
-- [ ] **Hoofdstuk 4**: Infrastructure as Code & Implementatie ✅
-- [ ] **Hoofdstuk 5**: Multi-Agent AI Oplossingen ✅
-- [ ] **Hoofdstuk 6**: Pre-Deployment Validatie & Planning ✅
-- [ ] **Hoofdstuk 7**: Probleemoplossing & Debugging ✅
-- [ ] **Hoofdstuk 8**: Productie & Enterprise Patronen ✅
-
-### Leercontrole
-Na afronding van elk hoofdstuk verifieer je je kennis door:
-1. **Praktische Oefening**: Voltooi de hands-on implementatie van het hoofdstuk
-2. **Kennischeck**: Bekijk het FAQ-gedeelte voor je hoofdstuk
-3. **Community Discussie**: Deel je ervaringen in Azure Discord
-4. **Volgend Hoofdstuk**: Ga naar het volgende complexiteitsniveau
-
-### Cursus Voltooien Voordelen
-Na voltooiing van alle hoofdstukken heb je:
-- **Productie-ervaring**: Realistische AI-applicaties geïmplementeerd in Azure
-- **Professionele Vaardigheden**: Enterprise-waardige implementatiecapaciteiten  
-- **Gemeenschapsherkenning**: Actief lid van de Azure ontwikkelaarscommunity
-- **Carrière Vooruitgang**: Gevraagd AZD- en AI-implementatie-expertise
+- **Gids voor veelvoorkomende problemen:** [Gedetailleerde oplossingen](docs/chapter-07-troubleshooting/common-issues.md)
+- **Problemen specifiek voor AI:** [Probleemoplossing voor AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Gids voor foutopsporing:** [Stapsgewijze foutopsporing](docs/chapter-07-troubleshooting/debugging.md)
+- **Hulp krijgen:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🤝 Community & Ondersteuning
+## 🎓 Cursus afronden en certificering
 
-### Krijg Hulp & Ondersteuning
-- **Technische Problemen**: [Rapporteer bugs en vraag functies aan](https://github.com/microsoft/azd-for-beginners/issues)
-- **Leer Vragen**: [Microsoft Azure Discord Community](https://discord.gg/microsoft-azure) en [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **AI-specifieke Hulp**: Word lid van de [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Documentatie**: [Officiële Azure Developer CLI documentatie](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### Voortgang bijhouden
+Houd je leerproces bij voor elk hoofdstuk:
 
-### Community Inzichten van Microsoft Foundry Discord
+- [ ] **Hoofdstuk 1**: Basis en snelle start ✅
+- [ ] **Hoofdstuk 2**: AI-gerichte ontwikkeling ✅  
+- [ ] **Hoofdstuk 3**: Configuratie en verificatie ✅
+- [ ] **Hoofdstuk 4**: Infrastructuur als code en implementatie ✅
+- [ ] **Hoofdstuk 5**: AI-oplossingen met meerdere agents ✅
+- [ ] **Hoofdstuk 6**: Validatie en planning vóór implementatie ✅
+- [ ] **Hoofdstuk 7**: Probleemoplossing en foutopsporing ✅
+- [ ] **Hoofdstuk 8**: Patronen voor productie en ondernemingen ✅
 
-**Onderwerpen besproken door de community:**
-- Multi-service implementaties, credentiebeheer en productierijpheid
-- AI-specifieke sjablonen, probleemoplossingsgidsen en best practices
+### Kennis toetsen
+Controleer na elk hoofdstuk je kennis door:
+1. **Praktische oefening**: De praktijkimplementatie van het hoofdstuk uit te voeren
+2. **Kennistoets**: De veelgestelde vragen voor je hoofdstuk door te nemen
+3. **Communitygesprek**: Je ervaring te delen op Azure Discord
+4. **Volgend hoofdstuk**: Door te gaan naar het volgende complexiteitsniveau
+
+### Voordelen van het afronden van de cursus
+Na afronding van alle hoofdstukken heb je:
+- **Productie-ervaring**: Echte AI-toepassingen op Azure geïmplementeerd
+- **Professionele vaardigheden**: Implementatiemogelijkheden die geschikt zijn voor ondernemingen  
+- **Erkenning in de community**: Actief lid van de Azure-ontwikkelaarscommunity
+- **Carrièreontwikkeling**: Veelgevraagde expertise in AZD en AI-implementatie
+
+---
+
+## 🤝 Community en ondersteuning
+
+### Hulp en ondersteuning krijgen
+- **Technische problemen**: [Bugs melden en functies aanvragen](https://github.com/microsoft/azd-for-beginners/issues)
+- **Vragen over leren**: [Microsoft Azure Discord-community](https://discord.gg/microsoft-azure) en [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Hulp specifiek voor AI**: Word lid van [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Documentatie**: [Officiële documentatie van Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+
+### Inzichten van de community op Microsoft Foundry Discord
+
+**Onderwerpen die de community bespreekt:**
+- Implementaties met meerdere services, referentiegegevensbeheer en gereedheid voor productie
+- AI-specifieke sjablonen, handleidingen voor probleemoplossing en best practices
 
 **Word lid van onze community om:**
-- Deel je AZD + AI ervaringen en krijg hulp
-- Toegang tot vroege previews van nieuwe AI-sjablonen
-- Bijdragen aan AI-implementatie best practices
-- Invloed uitoefenen op toekomstige AI + AZD feature-ontwikkeling
+- Je AZD- en AI-ervaringen te delen en hulp te krijgen
+- Vroege previews van nieuwe AI-sjablonen te bekijken
+- Bij te dragen aan best practices voor AI-implementatie
+- Invloed uit te oefenen op toekomstige AI- en AZD-functies
 
-### Bijdragen aan de Cursus
-We verwelkomen bijdrages! Lees onze [Bijdragegids](CONTRIBUTING.md) voor details over:
-- **Inhoud Verbeteringen**: Verfijn bestaande hoofdstukken en voorbeelden
-- **Nieuwe Voorbeelden**: Voeg reële scenario's en sjablonen toe  
-- **Vertaling**: Help bij het onderhouden van meertalige ondersteuning
-- **Bugrapporten**: Verbeter nauwkeurigheid en duidelijkheid
-- **Community Normen**: Volg onze inclusieve community-richtlijnen
+### Bijdragen aan de cursus
+Bijdragen zijn welkom! Lees onze [Handleiding voor bijdragen](CONTRIBUTING.md) voor meer informatie over:
+- **Verbeteringen aan de inhoud**: Bestaande hoofdstukken en voorbeelden verbeteren
+- **Nieuwe voorbeelden**: Praktijkscenario's en sjablonen toevoegen  
+- **Vertaling**: Meertalige ondersteuning helpen onderhouden
+- **Bugmeldingen**: De nauwkeurigheid en duidelijkheid verbeteren
+- **Communityrichtlijnen**: Onze inclusieve communityrichtlijnen volgen
 
 ---
 
 ## 📄 Cursusinformatie
 
 ### Licentie
-Dit project is gelicentieerd onder de MIT-licentie - zie het [LICENSE](../../LICENSE) bestand voor details.
+Dit project is gelicentieerd onder de MIT-licentie. Zie het bestand [LICENSE](../../LICENSE) voor meer informatie.
 
-### Gerelateerde Microsoft Leerbronnen
+### Gerelateerde Microsoft-leermiddelen
 
-Ons team produceert andere uitgebreide leer cursussen:
+Ons team maakt ook andere uitgebreide leercursussen:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j voor Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js voor Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain voor Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j voor beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js voor beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain voor beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
 ### Azure / Edge / MCP / Agents
-[![AZD voor Beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI voor Beginners](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP voor Beginners](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents voor Beginners](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AZD voor beginners](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI voor beginners](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP voor beginners](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI-agents voor beginners](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Generatieve AI Serie
-[![Generatieve AI voor Beginners](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Generatieve AI-reeks
+[![Generatieve AI voor beginners](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generatieve AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generatieve AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
 [![Generatieve AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Kernleren
-[![ML voor Beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Datawetenschap voor Beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI voor Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersecurity voor Beginners](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Webontwikkeling voor Beginners](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT voor Beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR-ontwikkeling voor Beginners](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Kernonderwerpen
+[![ML voor beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Datawetenschap voor beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI voor beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Cyberbeveiliging voor beginners](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Webontwikkeling voor beginners](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT voor beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![XR-ontwikkeling voor beginners](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Copilot Serie
-[![Copilot voor AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### Copilot-reeks
+[![Copilot voor AI-programmeren in duo's](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot voor C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Avontuur](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot-avontuur](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Cursus Navigatie
+## 🗺️ Cursusnavigatie
 
 **🚀 Klaar om te beginnen met leren?**
 
-**Beginners**: Begin met [Hoofdstuk 1: Fundament & Snelle Start](#-chapter-1-foundation--quick-start)  
-**AI Ontwikkelaars**: Spring naar [Hoofdstuk 2: AI-Eerst Ontwikkeling](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Ervaren Ontwikkelaars**: Begin met [Hoofdstuk 3: Configuratie & Authenticatie](#️-chapter-3-configuration--authentication)
+**Beginners**: Begin met [Hoofdstuk 1: Fundament en snelle start](#-chapter-1-foundation--quick-start)  
+**AI-ontwikkelaars**: Ga naar [Hoofdstuk 2: AI-firstontwikkeling](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Ervaren ontwikkelaars**: Begin met [Hoofdstuk 3: Configuratie en authenticatie](#️-chapter-3-configuration--authentication)
 
-**Volgende Stappen**: [Begin Hoofdstuk 1 - AZD Basics](docs/chapter-01-foundation/azd-basics.md) →
+**Volgende stappen**: [Begin aan hoofdstuk 1 - AZD-basisbeginselen](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

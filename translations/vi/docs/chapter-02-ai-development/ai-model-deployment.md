@@ -1,51 +1,64 @@
-# Triển khai Mô hình AI với Azure Developer CLI
+# Triển khai mô hình AI bằng Azure Developer CLI
 
-**Điều hướng Chương:**
-- **📚 Trang khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md)
-- **📖 Chương Hiện Tại**: Chương 2 - Phát Triển Ưu Tiên AI
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD cho người mới bắt đầu](../../README.md)
+- **📖 Chương hiện tại**: Chương 2 - Phát triển ưu tiên AI
 - **⬅️ Trước**: [Tác nhân AI](agents.md)
-- **➡️ Tiếp theo**: [Phòng thí nghiệm AI Workshop](ai-workshop-lab.md)
-- **🚀 Chương Tiếp Theo**: [Chương 3: Cấu Hình](../chapter-03-configuration/configuration.md)
+- **➡️ Tiếp**: [Phòng thực hành AI](ai-workshop-lab.md)
+- **🚀 Chương tiếp theo**: [Chương 3: Cấu hình](../chapter-03-configuration/configuration.md)
 
-Hướng dẫn này cung cấp chỉ dẫn toàn diện về triển khai các mô hình AI sử dụng các mẫu AZD, bao gồm từ lựa chọn mô hình đến các mẫu triển khai trong sản xuất.
+Hướng dẫn này cung cấp chỉ dẫn toàn diện về cách triển khai mô hình AI bằng các mẫu AZD, bao gồm mọi thứ từ lựa chọn mô hình đến các phương thức triển khai trong môi trường production.
 
-> **Đánh giá phát hành (2026-11-04):** Các thay đổi CLI liên quan đã được xem xét so với `azd` `1.37.2`; tính khả dụng mô hình, phiên bản và hạn ngạch vẫn phụ thuộc vào khu vực và tài khoản đăng ký. `azd deploy --timeout <seconds>` kiểm soát cửa sổ triển khai dịch vụ, không phải là đảm bảo kích hoạt tác nhân. Xem [ghi chú phát hành hiện tại và hướng dẫn di cư AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Rà soát bản phát hành (2026-11-04):** Các thay đổi CLI liên quan đã được rà soát dựa trên `azd` `1.37.2`; khả năng cung cấp mô hình, phiên bản và hạn mức vẫn phụ thuộc vào khu vực và gói đăng ký. `azd deploy --timeout <seconds>` kiểm soát khoảng thời gian triển khai dịch vụ, chứ không đảm bảo tác nhân được kích hoạt. Xem [ghi chú phát hành hiện tại và hướng dẫn di chuyển AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
-## Mục Lục
+> **Cập nhật mô hình (2026-12-10):** Các ví dụ bên dưới sử dụng những mô hình GA đã được xác minh trong danh mục,
+> không phải các phiên bản GPT-4.1 hiện được gắn nhãn `Legacy`. Kiểm tra vòng đời **và** SKU/và hạn mức trước
+> mỗi lần triển khai; loại trừ các phiên bản cũ, không dùng nữa và đã ngừng phát hành. Để có một dự án không cần mật khẩu và client v1 hiện tại, hãy dùng
+> mẫu trò chuyện cục bộ
+> [mẫu trò chuyện cục bộ](../../examples/azure-openai-chat/README.md).
 
-- [Chiến Lược Lựa Chọn Mô Hình](#model-selection-strategy)
-- [Cấu Hình AZD cho Mô Hình AI](#azd-configuration-for-ai-models)
-- [Mẫu Triển Khai](#deployment-patterns)
-- [Quản Lý Mô Hình](#model-management)
-- [Xem Xét Trong Sản Xuất](#production-considerations)
-- [Giám Sát và Khả Năng Quan Sát](#monitoring-and-observability)
+## Mục lục
 
-## Chiến Lược Lựa Chọn Mô Hình
+- [Chiến lược lựa chọn mô hình](#model-selection-strategy)
+- [Cấu hình AZD cho mô hình AI](#azd-configuration-for-ai-models)
+- [Phương thức triển khai](#deployment-patterns)
+- [Quản lý mô hình](#model-management)
+- [Các cân nhắc cho môi trường production](#production-considerations)
+- [Giám sát và khả năng quan sát](#monitoring-and-observability)
 
-### Mô Hình Azure OpenAI trong Microsoft Foundry
+## Chiến lược lựa chọn mô hình
 
-Chọn mô hình phù hợp cho trường hợp sử dụng của bạn:
+### Các mô hình Azure OpenAI trong Microsoft Foundry
 
-Khai báo triển khai mô hình trong Bicep (dưới đây), không trong các cài đặt `services.*.config.AZURE_OPENAI_MODELS` tuỳ ý. AZD không giải thích cài đặt đó như danh sách tài nguyên mô hình. `project` của dịch vụ trỏ đến nguồn ứng dụng, không phải thư mục `infra/` của nó.
+Chọn mô hình phù hợp với trường hợp sử dụng của bạn:
 
-Ví dụ sử dụng phiên bản `gpt-4.1-mini` đã xuất bản **`2025-04-14`** và phiên bản embedding **`1`**. Xác nhận rằng phiên bản mô hình và SKU triển khai được hỗ trợ ở khu vực/tài khoản mục tiêu của bạn trước khi cấp phát.
+Khai báo các lượt triển khai mô hình trong Bicep (bên dưới), chứ không phải trong các `services.*.config.AZURE_OPENAI_MODELS` cài đặt tùy ý. AZD không diễn giải cài đặt như vậy thành danh sách tài nguyên mô hình. Thuộc tính `project` trỏ đến mã nguồn ứng dụng, không phải `infra/` thư mục.
 
-### Lập Kế Hoạch Công Suất Mô Hình
+Các ví dụ sử dụng `gpt-5.4-mini` phiên bản **`2026-03-17`**, `gpt-6.1-sol` phiên bản
+**`2026-09-29`**, và phiên bản embedding **`1`**. Chúng được liệt kê là
+`GenerallyAvailable` ở East US 2 tại thời điểm rà soát. Xác nhận chính xác phiên bản mô hình
+và SKU triển khai trong khu vực/và tài khoản của bạn trước khi cấp phát.
 
-| Loại Mô Hình | Trường Hợp Sử Dụng | Yêu Cầu Token Minh Họa | Cân Nhắc Chi Phí |
+### Lập kế hoạch dung lượng mô hình
+
+| Loại mô hình | Trường hợp sử dụng | Nhu cầu token minh họa | Các cân nhắc về chi phí |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Trò chuyện, Hỏi & Đáp | 10,000-50,000 TPM | So sánh chi phí và chất lượng cho khối lượng công việc của bạn |
-| gpt-4.1 | Nhiệm vụ phức tạp | 20,000-100,000 TPM | Đánh giá cải tiến chất lượng so với chi phí token |
-| text-embedding-3-large | Tìm kiếm, RAG | 30,000-120,000 TPM | Tính toán cho cả lưu lượng ingest và truy vấn |
-| Whisper | Chuyển đổi giọng nói thành văn bản | Lập kế hoạch dựa trên thời lượng âm thanh và giới hạn yêu cầu | Không áp dụng công thức công suất TPM của mô hình văn bản |
+| gpt-5.4-mini | Trò chuyện, Hỏi đáp | 10.000-50.000 TPM | Đánh giá chi phí và chất lượng theo khối lượng công việc của bạn |
+| gpt-6.1-sol | Tác vụ phức tạp | 20.000-100.000 TPM | Đánh giá mức cải thiện chất lượng so với chi phí token |
+| text-embedding-3-large | Tìm kiếm, RAG | 30.000-120.000 TPM | Tính cả lưu lượng nhập dữ liệu lẫn truy vấn |
+| Whisper | Chuyển giọng nói thành văn bản | Lập kế hoạch dựa trên thời lượng âm thanh và giới hạn yêu cầu | Không áp dụng công thức dung lượng TPM của mô hình văn bản |
 
-TPM có nghĩa là token mỗi phút. Đối với các triển khai Standard text này, ARM `sku.capacity` là đơn vị **1,000-TPM**, không phải TPM riêng lẻ (công suất `10` nghĩa là 10,000 TPM). Tỷ lệ RPM-to-TPM thay đổi theo loại mô hình/triển khai; kiểm tra cả hai giới hạn với [tài liệu hạn ngạch](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Các phạm vi này chỉ là ví dụ, không phải khuyến nghị kích thước.
+TPM nghĩa là số token mỗi phút. ARM `sku.capacity` sử dụng **đơn vị dành riêng cho/SKU mô hình**,
+chứ không phải TPM thô. Không nên giả định một đơn vị luôn tương đương 1.000 TPM đối với một
+mô hình suy luận hiện đại. Xác minh cả TPM trên mỗi đơn vị và RPM trên mỗi đơn vị dựa trên tài liệu về
+[hạn mức](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Các khoảng này chỉ minh họa nhu cầu, không phải khuyến nghị về quy mô.
 
-## Cấu Hình AZD cho Mô Hình AI
+## Cấu hình AZD cho mô hình AI
 
-### Cấu Hình Mẫu Bicep
+### Cấu hình mẫu Bicep
 
-Tạo triển khai mô hình thông qua mẫu Bicep:
+Tạo các lượt triển khai mô hình thông qua mẫu Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Đây là ví dụ **hạ tầng phát triển phạm vi nhóm tài nguyên**, không phải mẫu ứng dụng AZD hoàn chỉnh. Tài khoản cho phép truy cập mạng công cộng và yêu cầu xác thực Entra ID/RBAC (`Cognitive Services OpenAI User` cho bên gọi). Sản xuất cần endpoint riêng tư, DNS, và kết nối ứng dụng mô tả trong Chương 8. AZD cũng cần mẫu chính/bản đồ tham số và tài nguyên host ứng dụng; dùng mẫu hoạt động cho triển khai đầy đủ.
+Đây là ví dụ hạ tầng có phạm vi nhóm tài nguyên dành cho **môi trường phát triển**, chứ không phải mẫu ứng dụng AZD hoàn chỉnh. Tài khoản cho phép truy cập mạng công cộng và yêu cầu xác thực Entra ID/bằng RBAC (`Cognitive Services OpenAI User` đối với bên gọi). Môi trường production cần có private endpoint, DNS và kết nối ứng dụng như mô tả trong Chương 8. AZD cũng cần ánh xạ tham số cho mẫu chính/và tài nguyên lưu trữ ứng dụng; hãy dùng một mẫu hoạt động được để triển khai đầy đủ.
 
-### Biến Môi Trường
+### Biến môi trường
 
 Cấu hình môi trường ứng dụng của bạn:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Đây là tên do ứng dụng định nghĩa; kết nối chúng vào cấu hình host của bạn. Endpoint Azure OpenAI v1 dùng trong kiểm tra sức khỏe dưới đây không cần tham số truy vấn `api-version` đã lỗi thời; các client `AzureOpenAI` cũ hơn thì cần, vì vậy hãy tuân theo phiên bản API ứng dụng bạn dùng.
+Đây là các tên do ứng dụng định nghĩa; hãy nối chúng với cấu hình máy chủ của bạn. Endpoint Azure OpenAI v1 được health check bên dưới sử dụng không yêu cầu tham số truy vấn `api-version` ; các `AzureOpenAI` client cũ thì có, vì vậy hãy làm theo thế hệ API mà ứng dụng của bạn sử dụng.
 
-## Mẫu Triển Khai
+## Phương thức triển khai
 
-### Mẫu 1: Triển Khai Một Khu Vực
+### Phương thức 1: Triển khai một khu vực
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Phù hợp cho:
+Phù hợp nhất cho:
 - Phát triển và kiểm thử
-- Ứng dụng một thị trường
-- Tối ưu chi phí
+- Ứng dụng phục vụ một thị trường
+- Tối ưu hóa chi phí
 
-### Mẫu 2: Triển Khai Đa Khu Vực
+### Phương thức 2: Triển khai nhiều khu vực
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Các thuộc tính tài khoản/SKU bị bỏ qua phải được cung cấp; đoạn mã này không thể triển khai như viết. Triển khai mô hình trong mỗi tài khoản và thực hiện định tuyến/chuyển đổi sự cố và kiểm soát dữ liệu cư trú riêng biệt.
+Các thuộc tính tài khoản bị lược bỏ/SKU phải được cung cấp; đoạn này không thể triển khai nguyên trạng. Triển khai mô hình trong từng tài khoản và tự triển khai riêng việc định tuyến/chuyển đổi dự phòng và kiểm soát vị trí lưu trú dữ liệu.
 
-Phù hợp cho:
+Phù hợp nhất cho:
 - Ứng dụng toàn cầu
 - Yêu cầu tính sẵn sàng cao
 - Phân phối tải
 
-### Mẫu 3: Triển Khai Hybrid
+### Phương thức 3: Triển khai kết hợp
 
-Kết hợp Mô hình Microsoft Foundry với các dịch vụ AI khác:
+Kết hợp các mô hình Microsoft Foundry với những dịch vụ AI khác:
 
-Các đoạn mã sau giả sử tên và `location` được cung cấp bởi mẫu chứa.
+Các đoạn sau giả định rằng tên và `location` được cung cấp bởi mẫu chứa chúng.
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## Quản Lý Mô Hình
+## Quản lý mô hình
 
-### Kiểm Soát Phiên Bản
+### Kiểm soát phiên bản
 
-Theo dõi phiên bản mô hình trong cấu hình ứng dụng hoặc IaC. JSON này là **ví dụ do ứng dụng định nghĩa**, không phải lược đồ mô hình tích hợp AZD; cần triển khai một phương án dự phòng rõ ràng:
+Theo dõi phiên bản mô hình trong cấu hình ứng dụng hoặc IaC. JSON này là một ví dụ **do ứng dụng định nghĩa**, không phải lược đồ mô hình tích hợp sẵn của AZD; phải triển khai và hiện thực hóa rõ ràng phương án dự phòng:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Theo dõi phiên bản mô hình trong cấu hình ứng dụng hoặc IaC. JSON
 }
 ```
 
-### Cập Nhật Mô Hình
+### Cập nhật mô hình
 
-Sử dụng hook AZD để kiểm tra khả dụng chỉ đọc, sau đó cập nhật IaC và cấp phát:
+Dùng hook AZD để kiểm tra tình trạng khả dụng chỉ đọc, sau đó cập nhật IaC và cấp phát:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Chạy `azd up` **bên ngoài** hook để áp dụng thay đổi hạ tầng mô hình và triển khai mã. Không bao giờ gọi `azd deploy` từ hook `predeploy`: nó sẽ kích hoạt đệ quy hook đó. `azd deploy --timeout 1800` mở rộng timeout triển khai ứng dụng; nó không cập nhật tài nguyên Bicep.
+Chạy `azd up` **bên ngoài** hook để áp dụng các thay đổi đối với hạ tầng mô hình và triển khai mã. Tuyệt đối không gọi `azd deploy` từ một `predeploy` hook: thao tác này sẽ kích hoạt lại chính hook đó theo cách đệ quy. `azd deploy --timeout 1800` kéo dài thời gian chờ triển khai ứng dụng; lệnh này không cập nhật tài nguyên Bicep.
 
-### Kiểm thử A/B
+### Kiểm thử/A/B
 
-Tài nguyên minh họa dưới đây chọn tên và công suất triển khai; nó tạo **một** triển khai, không phải thử nghiệm A/B. Với thí nghiệm thực, cấp phát hai tài nguyên triển khai riêng biệt, định tuyến một phần kiểm soát yêu cầu tới mỗi cái, và so sánh chất lượng, độ trễ, và chi phí. Nó giả sử `openAi` từ ví dụ tài khoản:
+Tài nguyên minh họa bên dưới chọn tên lượt triển khai và dung lượng; tài nguyên này tạo **một** lượt triển khai, chứ không phải thử nghiệm A/B. Để thực hiện thử nghiệm thực tế, hãy cấp phát hai tài nguyên lượt triển khai riêng biệt, định tuyến một tỷ lệ yêu cầu có kiểm soát đến từng tài nguyên, rồi so sánh chất lượng, độ trễ và chi phí. Giả định rằng/được lấy từ ví dụ tài khoản: `openAi` từ ví dụ tài khoản:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Xem Xét Trong Sản Xuất
+## Các cân nhắc cho môi trường production
 
-### Lập Kế Hoạch Công Suất
+### Lập kế hoạch dung lượng
 
-Tính toán công suất cần thiết dựa trên mẫu sử dụng:
+Tính dung lượng cần thiết dựa trên các kiểu sử dụng:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Kết quả dự kiến: `Required capacity: 9100 TPM`. Với đơn vị công suất 1,000 TPM, làm tròn lên tối thiểu `10`, sau đó kiểm tra ước tính RPM theo mô hình và giới hạn tốc độ dịch vụ (bao gồm ngân sách đầu ra yêu cầu). Ước tính nhu cầu token này không bảo đảm tránh nghẽn.
+Đầu ra dự kiến: `Required capacity: 9100 TPM`. Chia cho/SKU mô hình
+TPM trên mỗi đơn vị được ghi nhận, làm tròn lên và xác minh RPM cùng ước tính giới hạn tốc độ của dịch vụ,
+bao gồm cả ngân sách đầu ra được yêu cầu. Ước tính này không đảm bảo sẽ không bị giới hạn lưu lượng.
 
-### Cấu Hình Tự Động Mở Rộng
+### Cấu hình tự động điều chỉnh quy mô
 
-Cấu hình auto-scaling cho Container Apps:
+Cấu hình tự động điều chỉnh quy mô cho Container Apps:
 
-**Tài nguyên một phần:** kết hợp cài đặt `template.scale` thành Container App đầy đủ với vị trí, môi trường quản lý, ảnh container, tài nguyên, và ingress. Tăng số bản sao không làm tăng hạn ngạch mô hình.
+**Tài nguyên một phần:** hợp nhất các `template.scale` cài đặt này vào Container App hoàn chỉnh có vị trí, môi trường được quản lý, ảnh container, tài nguyên và ingress. Tăng số bản sao không làm tăng hạn mức mô hình.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -333,11 +348,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### Tối Ưu Chi Phí
+### Tối ưu hóa chi phí
 
-Thực hiện kiểm soát chi phí:
+Triển khai các biện pháp kiểm soát chi phí:
 
-**Tài nguyên ngân sách minh họa:** định nghĩa `budgetStartDate` là ngày đầu tiên của tháng hiện tại theo UTC (ví dụ `2026-11-01T00:00:00Z` cho đánh giá này), và thay thế địa chỉ liên hệ. Ngày bắt đầu phải đáp ứng giới hạn ngày hiện tại của dịch vụ. Ngân sách cảnh báo khi dữ liệu thanh toán bị trễ; nó không ngăn chi tiêu.
+**Tài nguyên ngân sách minh họa:** xác định `budgetStartDate` là ngày đầu tiên của tháng hiện tại theo UTC (ví dụ `2026-11-01T00:00:00Z` trong lần rà soát này), và thay địa chỉ liên hệ. Ngày bắt đầu phải đáp ứng các giới hạn ngày hiện hành của dịch vụ. Ngân sách gửi cảnh báo dựa trên dữ liệu thanh toán bị trễ; chúng không ngăn chi tiêu.
 
 ```bicep
 param budgetStartDate string
@@ -368,9 +383,9 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Giám Sát và Khả Năng Quan Sát
+## Giám sát và khả năng quan sát
 
-### Tích Hợp Application Insights
+### Tích hợp Application Insights
 
 Cấu hình giám sát cho khối lượng công việc AI:
 
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Đoạn tài nguyên giả định `applicationInsightsName`, `location`, và `logAnalyticsWorkspace` hiện có. Nó thiết lập giám sát, nhưng không tạo công cụ trong app hoặc tạo chỉ số tùy chỉnh.
+Đoạn tài nguyên giả định có `applicationInsightsName`, `location`và một `logAnalyticsWorkspace`. Đoạn này cấp phát tài nguyên giám sát, nhưng không thiết lập đo lường cho ứng dụng hoặc tạo chỉ số tùy chỉnh.
 
-### Chỉ Số Tùy Chỉnh
+### Chỉ số tùy chỉnh
 
-Theo dõi chỉ số đặc thù AI:
+Theo dõi các chỉ số dành riêng cho AI:
 
-Dùng [phân phối OpenTelemetry Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python) được hỗ trợ, không dùng SDK Python `applicationinsights` cũ. Cài `azure-monitor-opentelemetry`, cấu hình `APPLICATIONINSIGHTS_CONNECTION_STRING`, và khởi tạo một lần khi khởi động:
+Sử dụng bản phân phối [Azure Monitor OpenTelemetry được hỗ trợ](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), không dùng `applicationinsights` Python SDK cũ. Cài đặt `azure-monitor-opentelemetry`, cấu hình `APPLICATIONINSIGHTS_CONNECTION_STRING`, rồi khởi tạo một lần khi khởi động:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Đây minh họa phát ra thuộc tính, không phải công cụ gọi mô hình thực tế. Đóng gói yêu cầu thực trong span để đo thời lượng; kiểm tra `dependencies`/`traces` trong Application Insights. Không gửi prompt, phản hồi, khoá, hoặc thông điệp ngoại lệ thô chứa dữ liệu nhạy cảm.
+Đây là ví dụ minh họa việc phát thuộc tính, không phải đo lường thực tế các lệnh gọi mô hình. Bọc yêu cầu thực trong một span để đo thời lượng; kiểm tra `dependencies`/`traces` trong Application Insights. Không gửi lời nhắc, phản hồi, khóa hoặc thông báo ngoại lệ thô có chứa dữ liệu nhạy cảm.
 
-### Kiểm Tra Sức Khỏe
+### Kiểm tra tình trạng
 
-Thực hiện giám sát sức khỏe dịch vụ AI:
+Triển khai giám sát tình trạng dịch vụ AI:
 
-Cài đặt `fastapi`, `uvicorn`, `httpx`, và `azure-identity`. Đặt các biến endpoint/triển khai ở trên và cấp quyền `Cognitive Services OpenAI User` cho bên gọi. Đây là **probe readiness** sử dụng Azure OpenAI v1 data plane với Entra ID; nó thực hiện cuộc gọi mô hình có phí. Chạy với `uvicorn health:app` sau khi lưu thành `health.py`. Dùng một kiểm tra liveness nhẹ riêng biệt, giới hạn tốc độ/bộ nhớ cache kết quả readiness, và không mở công khai tuyến đường này nếu không có kiểm soát truy cập.
+Cài đặt `fastapi`, `uvicorn`, `httpx`, và `azure-identity`. Đặt endpoint/theo các biến triển khai ở trên và cấp quyền cho bên gọi `Cognitive Services OpenAI User`. Phép kiểm tra **mức sẵn sàng** này sử dụng data plane Azure OpenAI v1 cùng Entra ID; nó thực hiện một lệnh gọi mô hình có tính phí. Chạy bằng `uvicorn health:app` sau khi lưu thành `health.py`. Dùng một kiểm tra liveness nhẹ riêng, giới hạn tần suất/và lưu vào bộ nhớ đệm kết quả kiểm tra readiness; không công khai route này nếu chưa có biện pháp kiểm soát truy cập.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Dự kiến: `GET /health/ai-models` trả về `200 {"status":"healthy"}` khi triển khai chat được cấu hình có thể sử dụng, hoặc `503` mà không tiết lộ chi tiết bên trên. Liệt kê các triển khai là thao tác quản lý dịch vụ, không phải probe sức khỏe data plane hợp lệ.
+Kết quả dự kiến: `GET /health/ai-models` trả về `200 {"status":"healthy"}` khi lượt triển khai trò chuyện được cấu hình có thể sử dụng, hoặc `503` mà không tiết lộ chi tiết từ hệ thống phía sau. Liệt kê các lượt triển khai là thao tác trên management plane, không phải phép kiểm tra tình trạng hợp lệ trên data plane.
 
-## Các Bước Tiếp Theo
+## Các bước tiếp theo
 
-1. **Xem xét [Hướng Dẫn Tích Hợp Microsoft Foundry](microsoft-foundry-integration.md)** cho các mẫu tích hợp dịch vụ
-2. **Hoàn thành [Phòng Thí Nghiệm AI Workshop](ai-workshop-lab.md)** để có trải nghiệm thực hành
-3. **Triển khai [Thực Hành AI Sản Xuất](../chapter-08-production/production-ai-practices.md)** cho các triển khai doanh nghiệp
-4. **Khám phá [Hướng Dẫn Khắc Phục Sự Cố AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** cho các vấn đề phổ biến
+1. **Xem [Hướng dẫn tích hợp Microsoft Foundry](microsoft-foundry-integration.md)** để biết các phương thức tích hợp dịch vụ
+2. **Hoàn thành [Phòng thực hành AI](ai-workshop-lab.md)** để có trải nghiệm thực hành
+3. **Triển khai [Các thực tiễn AI cho môi trường production](../chapter-08-production/production-ai-practices.md)** cho các lượt triển khai doanh nghiệp
+4. **Khám phá [Hướng dẫn khắc phục sự cố AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** để tìm hiểu các vấn đề thường gặp
 
-## Tài Nguyên
+## Tài nguyên
 
-- [Khả Dụng Mô Hình Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Tài Liệu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps Scaling](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Tối Ưu Chi Phí Mô Hình AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Tình trạng khả dụng của mô hình Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Tài liệu Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Tự động điều chỉnh quy mô Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Tối ưu hóa chi phí mô hình AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Điều hướng Chương:**
-- **📚 Trang khóa học**: [AZD Cho Người Mới Bắt Đầu](../../README.md)
-- **📖 Chương Hiện Tại**: Chương 2 - Phát Triển Ưu Tiên AI
+**Điều hướng chương:**
+- **📚 Trang chủ khóa học**: [AZD cho người mới bắt đầu](../../README.md)
+- **📖 Chương hiện tại**: Chương 2 - Phát triển ưu tiên AI
 - **⬅️ Trước**: [Tác nhân AI](agents.md)
-- **➡️ Tiếp theo**: [Phòng thí nghiệm AI Workshop](ai-workshop-lab.md)
-- **🚀 Chương Tiếp Theo**: [Chương 3: Cấu Hình](../chapter-03-configuration/configuration.md)
+- **➡️ Tiếp**: [Phòng thực hành AI](ai-workshop-lab.md)
+- **🚀 Chương tiếp theo**: [Chương 3: Cấu hình](../chapter-03-configuration/configuration.md)
 
 ---
 

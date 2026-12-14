@@ -11,19 +11,19 @@
 Hii saraka ina templeti ya ARM, vigezo, na skiripti ya usambazaji ya Bash.
 Hakuna **chanzo cha `azure.yaml` au programu ya malzi**.
 
-| Rasilimali | Hali halisi baada ya kuweka |
+| Rasilimali | Hali halisi baada ya utoaji wa rasilimali |
 |---|---|
-| Akaunti kuu ya Azure OpenAI | usambazaji wa `gpt-4.1-chat` ukitumia toleo la `gpt-4.1` `2025-04-14`, `GlobalStandard` |
-| Akaunti ya pili ya OpenAI (hiari) | `gpt-4.1-mini-inventory`, mfano `gpt-4.1-mini` toleo `2025-04-14`, `GlobalStandard` |
-| Akaunti ya embeddings (hiari) | `text-embedding-ada-002` toleo `2`, `Standard`; hakuna bomba la uorodheshaji |
-| Akaunti ya Grader OpenAI | `gpt-4.1-grader`, mfano `gpt-4.1` toleo `2025-04-14`, `GlobalStandard`; hakuna mtathmini |
-| AI Search | Huduma tupu; hakuna orodha wala nyaraka |
-| Hifadhi | Vyombo vya blob vya tupu vya `documents` na `uploads` |
-| Cosmos DB | Akaunti isiyohitaji seva, hifadhidata ya `chathistory`, kontena ya `conversations` inayogawanyika kwa `/userId`, muda wa kuhifadhi vitu wa siku 30 |
-| Programu za Kontena | Kituo cha mawasiliano na sehemu ya mbele zote zinaendesha `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` kwenye mlango wa 80 |
-| Key Vault (hiari) | Kifungu cha usalama chenye RBAC; **hakuna siri wala uteuzi wa majukumu** |
-| Application Insights / Log Analytics (hiari) | Rasilimali na ukusanyaji wa kumbukumbu za mazingira; hakuna uingizaji maalum wa programu, tahadhari, au dashibodi |
-| Document Intelligence | Akaunti ya S0; hakuna mtiririko wa usindikaji wa nyaraka |
+| Akaunti kuu ya Azure OpenAI | `chat` usambazaji unaotumia `gpt-6.1-sol` toleo `2026-09-29`, `GlobalStandard` |
+| Akaunti ya pili ya OpenAI (hiari) | `inventory` usambazaji, modeli `gpt-5.4-mini` toleo `2026-03-17`, `GlobalStandard` |
+| Akaunti ya embeddings (hiari) | `embedding` usambazaji, `text-embedding-3-small` toleo `1`, `GlobalStandard`; hakuna mchakato wa kuorodhesha |
+| Akaunti ya OpenAI ya tathmini | `grader` usambazaji, modeli `gpt-6.1-sol` toleo `2026-09-29`, `GlobalStandard`; hakuna kitathmini |
+| AI Search | Huduma tupu; hakuna faharasa wala hati |
+| Hifadhi | Tupu `documents` na `uploads` kontena za blob |
+| Cosmos DB | Akaunti isiyo na seva, `chathistory` hifadhidata, `conversations` kontena iliyogawanywa kulingana na `/userId`, TTL ya kipengee ya siku 30 |
+| Container Apps | Kielekezaji na kiolesura cha mbele vyote vinaendeshwa `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` kwenye mlango wa 80 |
+| Key Vault (hiari) | Vault tupu iliyowezeshwa kwa RBAC; **hakuna siri wala majukumu yaliyokabidhiwa** |
+| Application Insights / Log Analytics (hiari) | Ukusanyaji wa kumbukumbu za rasilimali na mazingira; hakuna uwekaji maalum wa vifaa vya programu, arifa au dashibodi |
+| Document Intelligence | Akaunti ya S0; hakuna mtiririko wa kazi wa uchakataji wa hati |
 
 Utafutaji wa Legacy Bing v7 ulisitishwa Agosti 11, 2025 na **haujaundwa**.
 Hakuna utekelezaji wa mchakato wa uunganisho wa mtandao wa kubadilisha.
@@ -40,11 +40,13 @@ utendaji kazi wa programu, usalama, upatikanaji, au utayari wa uzalishaji.
 
 - Bash (Git Bash/WSL kwenye Windows) na
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Usajili wenye ruhusa za kuunda rasilimali zote zilizoonyeshwa.
-- Angalia upatikanaji wa **kila mfano/toleo/SKU katika kila kanda iliyochaguliwa** na
-  kikwazo cha usajili wako. Mifano ni kwa maonyesho, si dhamana.
-  Angalia [upatikanaji wa mfano](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Chagua kikundi cha rasilimali ulilengwa ambacho unaweza kufuta baada ya majaribio.
+- Python **3.11+**, inapatikana kama `python3`, kwa ukaguzi wa awali wa SKU na kikomo cha modeli za kusoma pekee/SKU/kikomo
+  kwa ukaguzi wa awali. Hutumia maktaba ya kawaida ya Python pekee.
+- Usajili wenye ruhusa za kuunda rasilimali zote zilizoorodheshwa.
+- Angalia upatikanaji wa **kila modeli/toleo/SKU katika kila eneo lililochaguliwa** na
+  kikomo cha usajili wako. Chaguo-msingi ni mifano, si dhamana.
+  Rejelea [upatikanaji wa modeli](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Chagua kikundi maalum cha rasilimali unachoweza kufuta baada ya majaribio.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Maeneo ya msingi: kuu `eastus2`, ya pili `westus2`, embeddings `francecentral`;
-grader hutumia kanda kuu isipokuwa `graderLocation` itolewe.
-`--no-multi-region` hupita akaunti za sekondari na embeddings; haipitii akaunti ya
-grader.
+Maeneo chaguomsingi: msingi `eastus2`, ya pili `westus3`, embeddings `francecentral`;
+mkadiriaji hutumia eneo la msingi kwa chaguomsingi isipokuwa `graderLocation` imetolewa.
+`--no-multi-region` hupuuza akaunti za pili na za embeddings; haipuuzi akaunti ya
+mkadiriaji.
 
 Huduma ya Utafutaji hulipishwa wakati imewekwa hata ikiwa tupu. Nakala ndogo za kontena,
 wingi wa hifadhi, ombi la Cosmos DB/hifadhi, tokeni za mfano, simu za Document Intelligence,
@@ -80,6 +82,10 @@ Kitengo cha uwezo wa modeli ni maalum kwa modeli/SKU; usiongeze kama dhamana ya 
 muundo zaidi wa mtandao. Utafutaji wa Msingi unasaidia utafutaji wa vekta, ukitegemea
 vikwazo vya huduma; si kinyume kabisa na vekta.
 
+`GlobalStandard` uchakataji hauzuiliwi kwenye eneo la akaunti. Ikiwa una
+mahitaji ya ukaazi wa data, chagua SKU inayotumika ya kikanda/ya data-zone na usasishe
+utekelezaji na ukaguzi wake wa awali unaolingana kabla ya matumizi.
+
 ## 🚀 Uenezaji wa Haraka
 
 Hakiki `azuredeploy.json` na `azuredeploy.parameters.json` kwanza. Amri
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skripti hutumia njia kulingana na saraka yake, hukagua kuingia/vifaa/hoja,
-huunda kundi la rasilimali kama halipo, hudhibitisha uenezaji, hutayarisha, na
-huonyesha matokeo yasiyo ya siri. Hakuna `jq`, uingizaji wa data, uvujaji wa siri, au
-usanidi wa programu baada ya uenezaji unahitajika au kufanywa.
+Scripti hutumia njia zinazohusiana na saraka yake yenyewe, hukagua hali ya kuingia/zana/hoja,
+hukataa modeli ambazo hazijaorodheshwa kuwa zinapatikana kwa jumla katika eneo lao/SKU, hukagua
+uwezo wa jumla wa modeli ukilinganishwa na mgao unaopatikana, huunda kikundi cha rasilimali ikiwa
+hakipo, huthibitisha uwekaji, huandaa, na
+huonyesha matokeo yasiyo siri. Hakuna `jq`, ujazaji wa data, urejeshaji wa siri, au
+usanidi wa programu baada ya uwekaji hauhitajiki wala haufanywi.
+
+Tumia `--subscription "$SUBSCRIPTION_ID"` ili kulenga usajili bila kubadilisha
+mipangilio chaguomsingi ya pamoja ya Azure CLI. Kwa ukaguzi wa modeli wa kusoma pekee, endesha
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Endesha majaribio yake ya regresheni ya nje ya mtandao kwa kutumia
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Thamani za amri za mstari wa amri za skripti husababisha kuzidi thamani zinazolingana katika
 faili ya vigezo. Hariri faili ya vigezo kwa mipangilio kama maeneo ya pili/tatizo;
@@ -118,18 +132,18 @@ vizuizi vya mzunguko wa maisha wa modeli. Usijaribu tena kwa upumbavu: soma oper
 
 ## Chaguzi za usanidi
 
-| Kigezo | Chaguo-msingi katika template | Maana |
+| Kigezo | Chaguomsingi katika kiolezo | Maana |
 |---|---|---|
-| `projectName` | Lazima (`retail` katika faili la vigezo) | Herufi/dhigit 3–10 za herufi ndogo |
-| `location` | Mahali pa kundi la rasilimali | Eneo kuu (`eastus2` katika faili la vigezo) |
-| `secondaryLocation` | `westus2` | Eneo la akaunti ya mini modeli |
-| `tertiaryLocation` | `francecentral` | Eneo la akaunti za embeddings |
-| `graderLocation` | Eneo kuu | Eneo la akaunti huru ya grader |
-| `environmentName` | `dev` | `dev`, `staging`, au `prod`; jina tu, si swichi ya kuimarisha |
-| `deploymentMode` | `standard` | Uchaguzi wa SKU/uwezo |
-| `enableMultiRegion` | `true` | Ongeza akaunti za sekondari na embeddings |
-| `enableMonitoring` | `true` | Ongeza Insights/ukusanyaji wa log wa eneo la kazi na mazingira |
-| `enableSecurity` | `true` | Tengeneza hazina iliyo wazi tu yenye uwezo wa RBAC |
+| `projectName` | Inahitajika (`retail` katika faili ya vigezo) | herufi ndogo 3–10/tarakimu |
+| `location` | Eneo la kikundi cha rasilimali | Eneo msingi (`eastus2` katika faili ya vigezo) |
+| `secondaryLocation` | `westus3` | Eneo la akaunti ya modeli ndogo |
+| `tertiaryLocation` | `francecentral` | Eneo la akaunti ya embeddings |
+| `graderLocation` | Eneo msingi | Eneo la akaunti ya mkadiriaji huru |
+| `environmentName` | `dev` | `dev`, `staging`, au `prod`; jina pekee, si chaguo la kuimarisha usalama |
+| `deploymentMode` | `standard` | SKU/uteuzi wa uwezo |
+| `enableMultiRegion` | `true` | Ongeza akaunti za ziada na za embeddings |
+| `enableMonitoring` | `true` | Ongeza Insights/ukusanyaji wa kumbukumbu za workspace na mazingira |
+| `enableSecurity` | `true` | Unda vault tupu yenye RBAC pekee |
 
 Kigezo cha `openAiApiVersion` kilichozua mkanganyiko kimeondolewa: toleo la API la data-plane
 halidhibiti toleo za rasilimali za ARM au toleo za modeli. Majina/toleo za modeli
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Kinachotarajiwa: ukurasa wa HTTP 200 wa hello-world, **si jibu la chat**. Hitilafu ya HTTP
 haihesabiwi kama kuthibitisha kwa mafanikio.
 
-Ili kujaribu uelewa halisi wa modeli kuu (unaolipishwa):
+Ili kujaribu usambazaji wote wanne wa modeli kwa **ingizo sanisi pekee** (zinazotozwa),
+tumia kikagua majaribio ya haraka kisichohitaji nenosiri. Utambulisho wako ulioingia unahitaji jukumu la
+inferensi kama vile **Cognitive Services OpenAI User**, linalotumika kwa akaunti mpya au
+kikundi chao maalum. Ruhusa ya usimamizi pekee haitoi uwezo wa
+kufanya inferensi ya modeli. Kiolezo hakikupi jukumu hilo.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Inatarajiwa: JSON yenye `choices` na `usage`. Jina la usambazaji ni
-`gpt-4.1-chat`, si jina la mfano ulio chini `gpt-4.1`.
+Endesha hili kutoka kwenye saraka hii ya sampuli baada ya utekelezaji **wa maeneo mengi** . Mwongozo wa
+kuanza haraka wa eneo moja huruka kimakusudi orodha ya rasilimali na viwakilishi vya vekta, kwa hiyo
+hauwezi kufaulu ukaguzi huu wa utekelezaji mara nne. Weka `SUBSCRIPTION_ID` na `RG` kwa faragha;
+usihifadhi thamani zake au matokeo ya utekelezaji kwenye hifadhi ya msimbo.
+
+Inatarajiwa: mazungumzo yaliyokamilika/orodha ya bidhaa/ukaguzi wa mfumo wa tathmini wenye matumizi chanya ya tokeni na
+vekta mbili za embedding zenye vipimo 1,536, zenye thamani finiti na zisizo sifuri. Ukaguzi wa orodha ya bidhaa hutumia
+bidhaa iliyobuniwa na huthibitisha SKU yake. Kikagua hutumia tokeni za Entra za muda mfupi
+zilizo kwenye kumbukumbu, hakipati kamwe funguo za API, hukataa uelekezaji upya, na hakichapishi
+miisho, vitambulisho vya rasilimali, maandishi ya modeli, au thamani za embedding.
+
+Maombi ya Responses huweka `store: false`; hii haizimi sera zinazotumika za Azure kuhusu
+Azure hupokea maombi ya majaribio sintetiki
+maombi, na `GlobalStandard` uchakataji unaweza kufanyika nje ya eneo la akaunti.
+Tokeni za kufikiri huhesabiwa kwenye kikomo cha matokeo; jibu lisilokamilika ni
+ukaguzi uliofeli, si jaribio la HTTP pekee lililofaulu. Haya ni majaribio ya awali ya utendakazi wa uenezaji,
+si ushahidi wa kuwepo kwa wakala aliyetekelezwa, muunganisho wa orodha ya bidhaa, mkondo wa urejeshaji,
+au uwezo wa kuhamia eneo jingine.
 
 ## 🔧 Baada ya Usambazaji: Hatua Zifuatazo
 
@@ -202,16 +228,21 @@ Tazama [bango la usanifu](../retail-scenario.md) kwa mipaka ya muundo.
 
 ## Utatuzi wa matatizo na mipaka ya usalama
 
-- **Mfano haupatikani:** hakiki mfano/toleo/SKU, eneo, na kiwango cha usajili;
-  hati ya maelekezo haisambazi daftari za mfano mapema.
-- **Ufuatiliaji umezimwa:** eneo la kumbukumbu za mazingira ni `none`, si
-  usanidi batili wa Log Analytics ambao ni tupu.
-- **Nafasi za kuingiza tu:** `/chat`, tathmini ya wakala, na usindikaji wa faili havipo.
-- **Mtandao/utambulisho:** milango ya umma na uthibitishaji wa ndani vimewezeshwa.
-  Kuanzisha Key Vault RBAC pekee hakutengenezi maamuzi ya majukumu au vitambulisho.
-- **Uzalishaji:** ongeza uthibitishaji, vitambulisho vilivyo na upeo maalum, usimamizi wa siri,
-  mtandao wa kibinafsi inapofaa, usanifu wa upatikanaji, na majaribio ya uendeshaji.
-  Akaunti za mfano zilizo katika maeneo mengi pekee hazitoi kushindwa-kufanyika.
+- **Modeli haipatikani:** sasisha modeli/toleo/SKU na eneo kwa pamoja. Hati
+  husitisha utekelezaji kabla ya kuunda rasilimali ikiwa mzunguko wa maisha, SKU au mgao hauwezi kuthibitishwa.
+  Amri za moja kwa moja `az deployment` hupita ukaguzi wa awali wa modeli wa hati.
+- **Tafuta uwezo wa Search katika eneo:** `InsufficientResourcesAvailable` unaweza kutokea hata
+  baada ya uthibitishaji wa ARM kufanikiwa. Kagua operesheni ya utumaji iliyoshindwa; ukaguzi wa mgao wa modeli
+  hauhifadhi uwezo wa Search. Tumia eneo linaloungwa mkono lililoidhinishwa
+  au ujaribu tena tu baada ya uwezo kubadilika, na uondoe rasilimali za majaribio zilizobaki.
+- **Ufuatiliaji umezimwa:** mahali pa kumbukumbu za mazingira ni `none`, si usanidi wa
+  Log Analytics ulio tupu na batili.
+- **Vishikilia nafasi pekee:** `/chat`, tathmini ya wakala na uingizaji wa faili havipo.
+- **Mtandao/utambulisho:** ncha za umma na uthibitishaji wa ndani zimewashwa.
+  Kuwasha RBAC ya Key Vault pekee hakuundi ugawaji wa majukumu au vitambulisho.
+- **Uzalishaji:** ongeza uthibitishaji, vitambulisho vyenye upeo maalum, usimamizi wa siri,
+  mtandao wa faragha inapofaa, usanifu wa upatikanaji, na majaribio ya uendeshaji.
+  Akaunti za modeli za maeneo mengi pekee hazitoi uwezo wa kuhamia kwenye mfumo mbadala.
 
 ## Usafishaji
 

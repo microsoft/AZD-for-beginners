@@ -1,22 +1,25 @@
-# 7. Bölüm: Sorun Giderme ve Hata Ayıklama
+# Bölüm 7: Sorun Giderme ve Hata Ayıklama
 
-**📚 Kurs**: [Başlangıç Seviyesi AZD](../../README.md) | **⏱️ Süre**: 1-1.5 saat | **⭐ Zorluk**: Orta Seviye
+**📚 Kurs**: [Yeni Başlayanlar İçin AZD](../../README.md) | **⏱️ Süre**: 1-1,5 saat | **⭐ Karmaşıklık**: Orta
 
 ---
 
 ## Genel Bakış
 
-Bu bölüm, Azure Developer CLI ile çalışırken karşılaşılan yaygın sorunları teşhis edip çözmenize yardımcı olur. Dağıtım hatalarından AI özgü problemlere kadar.
+Bu bölüm, Azure Developer CLI ile çalışırken karşılaşılan yaygın sorunları tanılamanıza ve çözmenize yardımcı olur. Dağıtım hatalarından yapay zekâya özgü sorunlara kadar.
 
-> Komut rehberi, yayımlanmış `azd 1.37.2` referansı ile karşılaştırılarak incelenmiştir. Bulut dağıtımları gerçekleştirilmemiştir. Komutları kullanmadan önce örnek kaynak adları ve kimliklerini değiştirin.
+> **İnceleme kapsamı:** Bölümdeki komut yönergeleri şu kaynak temel alınarak incelenmiştir: `azd 1.37.2`
+> Kasım ayında. Ayrı [Aralık ayı örnek doğrulaması](../../examples/VALIDATION.md)
+> kullanır `azd 1.40.2` ve gerçek hizmet hatalarını ve sınırlarını kaydeder.
+> Örnek kaynak adlarını ve kimliklerini değiştirin; özel tanılama verilerini asla olduğu gibi yayımlamayın.
 
 ## Öğrenme Hedefleri
 
-Bu bölümü tamamlayarak:
-- Yaygın AZD dağıtım hatalarını teşhis edebileceksiniz
-- Kimlik doğrulama ve izin sorunlarını hata ayıklayabileceksiniz
-- AI servis bağlantı problemlerini çözebileceksiniz
-- Sorun giderme için Azure Portal ve CLI kullanabileceksiniz
+Bu bölümü tamamlayarak şunları yapabileceksiniz:
+- Yaygın AZD dağıtım hatalarını tanılama
+- Kimlik doğrulama ve izin sorunlarında hata ayıklama
+- Yapay zekâ hizmeti bağlantı sorunlarını çözme
+- Sorun gidermek için Azure portalını ve CLI'yi kullanma
 
 ---
 
@@ -24,9 +27,9 @@ Bu bölümü tamamlayarak:
 
 | # | Ders | Açıklama | Süre |
 |---|--------|-------------|------|
-| 1 | [Yaygın Sorunlar](common-issues.md) | Sık karşılaşılan problemler | 30 dk |
-| 2 | [Hata Ayıklama Rehberi](debugging.md) | Adım adım hata ayıklama stratejileri | 45 dk |
-| 3 | [AI Sorun Giderme](ai-troubleshooting.md) | AI özgü sorunlar | 30 dk |
+| 1 | [Yaygın Sorunlar](common-issues.md) | Sık karşılaşılan sorunlar | 30 dk |
+| 2 | [Hata Ayıklama Kılavuzu](debugging.md) | Adım adım hata ayıklama stratejileri | 45 dk |
+| 3 | [Yapay Zekâ Sorunlarını Giderme](ai-troubleshooting.md) | Yapay zekâya özgü sorunlar | 30 dk |
 
 ---
 
@@ -51,34 +54,34 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Kaynak Çakışmaları
-Öncelikle mevcut kaynak ve dağıtım hatalarını inceleyin. İsim çakışmasını çözmek için paylaşılan veya üretim ortamını silmeyin. **Yeni bir geçici ortam** için benzersiz bir ad kullanın:
+Önce mevcut kaynağı ve dağıtım hatalarını inceleyin. Adlandırma çakışmasını çözmek için paylaşılan veya üretim ortamını silmeyin. Bir **yeni, geçici ortam**, için benzersiz bir ad kullanın:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Kota Aşıldı
+### Kota Aşımı
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-`AZURE_LOCATION` değerini değiştirmek mevcut kaynakları taşımayacak ve yeniden dağıtımda konum çakışmalarına neden olabilir.
+Değiştirmek `AZURE_LOCATION` mevcut kaynakları taşımaz ve yeniden dağıtım sırasında konum çakışmalarına neden olabilir.
 
 ---
 
 ## 📋 Hata Kodu Referansı
 
-| Hata | Sebep | Çözüm |
+| Hata | Neden | Çözüm |
 |-------|-------|----------|
-| `AuthenticationError` | Giriş yapılmamış | `azd auth login` |
-| `ResourceNotFound` | Kaynak eksik | Kaynak adlarını kontrol edin |
-| `QuotaExceeded` | Abonelik sınırları | Kota artışı talep edin |
-| `InvalidTemplate` | Bicep sözdizimi hatası | `az bicep build` |
-| `Conflict` | Kaynak mevcut | Yeni isim kullanın veya silin |
-| `Forbidden` | Yetersiz izinler | RBAC rollerini kontrol edin |
+| `AuthenticationError` | Oturum açılmamış | `azd auth login` |
+| `ResourceNotFound` | Kaynak eksik | Kaynak adlarını denetleyin |
+| `QuotaExceeded` | Abonelik sınırları | Kota artışı isteyin |
+| `InvalidTemplate` | Bicep söz dizimi hatası | `az bicep build` |
+| `Conflict` | Kaynak mevcut | Yeni bir ad kullanın veya silin |
+| `Forbidden` | Yetersiz izinler | RBAC rollerini denetleyin |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Zorunlu sıfırlama verileri siler ve uç noktaları değiştirebilir. Önce yedek alın ve interaktif silme istemlerini gözden geçirin. `--force --purge` yalnızca geri dönüşü olmayan silme amaçlandığında geçici ortamlar için uygundur.
+Tam sıfırlama verileri siler ve uç noktaları değiştirebilir. Önce yedek alın ve etkileşimli silme istemlerini inceleyin. `--force --purge` yalnızca geri alınamaz silme işleminin amaçlandığı, geçici ortamlar için uygundur.
 
 ---
 
@@ -101,15 +104,15 @@ Zorunlu sıfırlama verileri siler ve uç noktaları değiştirebilir. Önce yed
 
 | Yön | Bölüm |
 |-----------|---------|
-| **Önceki** | [6. Bölüm: Dağıtımdan Önce](../chapter-06-pre-deployment/README.md) |
-| **Sonraki** | [8. Bölüm: Üretim](../chapter-08-production/README.md) |
+| **Önceki** | [Bölüm 6: Dağıtım Öncesi](../chapter-06-pre-deployment/README.md) |
+| **Sonraki** | [Bölüm 8: Üretim](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 İlgili Kaynaklar
 
-- [Dağıtımdan Önce Kontroller](../chapter-06-pre-deployment/preflight-checks.md)
-- [Yapılandırma Rehberi](../chapter-03-configuration/configuration.md)
+- [Dağıtım Öncesi Denetimler](../chapter-06-pre-deployment/preflight-checks.md)
+- [Yapılandırma Kılavuzu](../chapter-03-configuration/configuration.md)
 - [AZD GitHub Sorunları](https://github.com/Azure/azure-dev/issues)
 
 ---

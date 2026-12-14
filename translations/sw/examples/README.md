@@ -14,11 +14,11 @@ Kuna **sampuli nne za programu** na **mfiti mmoja wa miundombinu**:
 
 | Mfano | Utekelezaji wa ndani | Lengo la kujifunza | Kiwango |
 |---|---|---|---|
-| [API Rahisi ya Flask](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Uwekaji wa kontena, vipimo, rekodi | Mwanzo |
-| [Huduma mbili za microservices](../../../examples/container-app/microservices) | Kiwango cha Node.js na huduma ya bidhaa ya Python ya kusoma tu, Dockerfiles, Bicep, `azure.yaml` | Mawasiliano ya ndani ya HTTPS, upanuzi huru | Kati |
-| [Programu ya hifadhidata](../../../examples/database-app) | API ya kufungua ya Flask, Azure SQL, Huduma ya Programu, Bicep, `azure.yaml` | Muunganisho wa SQL, uanzishaji, rekodi | Kati |
-| [Mazungumzo ya Azure OpenAI](../../../examples/azure-openai-chat) | CLI ya Python ya sehemu, Azure OpenAI na Key Vault Bicep, miundombinu tu `azure.yaml` | Utayarishaji wa modeli, historia za mazungumzo, makadirio ya tokeni | Kati |
-| [Miundombinu ya rejareja](../../../examples/retail-multiagent-arm-template) | Kiolezo cha ARM, vigezo, skiripti ya usambazaji ya Bash; **kontena za hello-world tu** | Miundombinu kwa programu yajayo yenye waagizaji wengi | Juu |
+| [API rahisi ya Flask](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Uwekaji wa kontena, uchunguzi, logi | Mwanzo |
+| [Microservices za huduma mbili](../../../examples/container-app/microservices) | Gateway ya Node.js na huduma ya bidhaa ya Python ya kusoma pekee, Dockerfiles, Bicep, `azure.yaml` | Mawasiliano ya ndani ya HTTPS, upanuzi huru | Kati |
+| [Programu ya hifadhidata](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | Muunganisho wa SQL, uanzishaji, logi | Kati |
+| [Mazungumzo ya Azure OpenAI](../../../examples/azure-openai-chat) | CLI ya Python ya ndani, akaunti ya Foundry isiyohitaji nenosiri/mradi/modeli ya Bicep, miundombinu pekee `azure.yaml` | Uthibitishaji wa Entra, Responses v1, historia ya mazungumzo | Kati |
+| [Miundombinu ya rejareja](../../../examples/retail-multiagent-arm-template) | Kiolezo cha ARM, vigezo, hati ya Bash ya uwekaji; **kontena za hello-world pekee** | Miundombinu ya programu ya baadaye ya mawakala wengi | Juu |
 
 Hali ya [rejareja](retail-scenario.md) ni **mfano wa usanifu**, si
 utekelezaji kamili wa wakala wengi. Hakuna msimbo wa wakala wa rejareja, mbele ya mazungumzo, kipokeaji
@@ -27,6 +27,20 @@ Hizi lazima ziundwe, zijengwe, na zijaribiwe kivyake.
 
 Muhtasari wa [microservices](microservices/README.md) unaelekeza kwenye inayoweza kuendeshwa
 sampuli ya huduma mbili; si saraka nyingine ya uenezi.
+
+## Kilichothibitishwa ni nini
+
+Hiyo [rekodi ya uthibitishaji ya Desemba 10, 2026](VALIDATION.md) inaorodhesha ukaguzi hususa
+kwa kila programu ya ndani inayotumia azd 1.40.2. Hizi zinajumuisha ukaguzi halisi wa HTTP,
+miito ya modeli bila nenosiri, uhifadhi endelevu wa SQL na ukaguzi wa utambulisho unaodhibitiwa, na
+telemetria ya huduma mbalimbali pale ilipotekelezwa. Programu ya gumzo inasalia kuwa
+CLI ya ndani inayowasiliana na Azure, si programu ya wavuti inayopangishwa.
+
+Retail ina ushahidi wa mafanikio wa hesabu ya bidhaa na ukisiaji wa embedding, lakini
+kiunzi chake kamili cha maeneo mengi bado kimezuiwa na hakuna programu ya wakala inayofanya kazi
+iliyotolewa. Ujenzi kamili wa picha ya dev-container pia unafaulu, huku
+kizuizi chaguomsingi cha mtandao wa vifurushi baada ya uundaji kikiwa kimeandikwa. Chukulia ujenzi wa chanzo, ujenzi wa picha,
+ukaguzi wa huduma inayoendeshwa, na uwekaji kamili kwenye Azure kuwa matokeo tofauti.
 
 ## Njia iliyopendekezwa ya kujifunza
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Kinachotarajiwa: HTTP 200 na JSON yenye `"status": "healthy"`.
 Unahitaji Docker ikifanyakazi kwa ajili ya kujenga kontena la eneo hilo.
 
-Kwa mazungumzo, fuata [chat README](azure-openai-chat/README.md): tumia
-`azd provision`, pakua ufunguo wa API kutoka Key Vault kwenye shell ya sasa, sanidi
-`src/requirements.txt`, na kuendesha `python src/chat.py`. Hakuna huduma ya mazungumzo inayohudumiwa.
+Kwa mazungumzo, fuata [README ya mazungumzo](azure-openai-chat/README.md): tumia
+`azd provision`, pakia endpoint isiyo ya siri/matokeo ya uwekaji, ingia ukitumia
+Azure CLI, sakinisha `src/requirements.txt`, kisha utekeleze `python src/chat.py`.
+Hakuna huduma ya mazungumzo iliyopangishwa, na hakuna ufunguo wa API wa kupata.
 
 Kwa rejareja, tumia [mwongozo wa ARM](retail-multiagent-arm-template/README.md).
 Haijumuishi `azure.yaml` na **siyo** imewekwa au kuondolewa na `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Wamiliki wake wana mikondo ya maelekezo, utekelezaji, utegemezi, na gharama.
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Mfano wa mazungumzo ya AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Microservices za Java |
 
+**Hali ya upstream ilikaguliwa tarehe 10 Desemba 2026:** nne `todo-*` hazina
+na `contoso-chat` zilizo kwenye jedwali hili zime **wekwa kwenye kumbukumbu**. Zitumie tu kama
+marejeleo ya kihistoria, si sehemu za kuanzia za sasa za uwekaji. Hazina nyingine tano
+hazikuwekwa kwenye kumbukumbu. [ufuatiliaji uliobandikwa](VALIDATION.md#external-source-pins-and-validation-scope)
+unaonyesha ukaguzi 11 wa ujenzi wa vipengele na majaribio uliokamilika kati ya 20, ikijumuisha njia mbadala za/usafirishaji wa vifurushi vya umma.
+Vipengee tisa vimesalia vimezuiwa; hakuna kati ya programu hizi za nje
+iliyopokea uwekaji mpya wa Azure katika ukaguzi huu.
+
 Gundua miradi zaidi katika [gallerii ya templeti ya AZD](https://azure.github.io/awesome-azd/).
 Usidhani mradi wa nje unaunga mkono `azd` bila kukagua README yake ya sasa.
 
@@ -127,9 +150,11 @@ Kwa sampuli nne za AZD, endesha hii **kutoka kwenye saraka ya sampuli iliyochagu
 azd down
 ```
 
-Kagua agizo la kufuta. Kwa rejareja, futa kikundi cha rasilimali ulichounda tu,
-ukitumia maelekezo katika mwongozo wa ARM. Angalia Azure Cost Management
-baada ya usafishaji; data za bili zinweza kuja baadaye.
+Kagua kidokezo cha ufutaji. Kwa rejareja, futa tu kikundi maalum cha rasilimali
+ulichounda, kwa kutumia maagizo katika mwongozo wake wa ARM. Angalia Azure Cost Management
+baada ya usafishaji; data ya bili inaweza kuwasili baadaye. Thibitisha kuwa ufutaji umekamilika,
+si kwamba umewasilishwa tu. Usiondoe miradi ya Foundry iliyotumiwa tena wala kufuta kabisa vipengee
+vilivyofutwa kwa muda bila ukaguzi tofauti wa umiliki na idhini ya wazi.
 
 ## Kuchangia
 

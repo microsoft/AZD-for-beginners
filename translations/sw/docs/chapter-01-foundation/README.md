@@ -1,21 +1,23 @@
-# Sura 1: Msingi & Mwanzo wa Haraka
+# Sura ya 1: Misingi na Mwanzo wa Haraka
 
-**📚 Kozi**: [AZD Kwa Waanzilishi](../../README.md) | **⏱️ Muda**: Dakika 75-120 ikiwa ni pamoja na utoaji wa kwanza; mazoezi ya ziada huchukua muda mrefu zaidi | **⭐ Ugumu**: Mwanzo
+**📚 Kozi**: [AZD kwa Wanaoanza](../../README.md) | **⏱Muda**: Dakika 75–120, ikijumuisha utumaji wa kwanza; mazoezi ya ziada huchukua muda zaidi | **⭐ Ugumu**: Mwanzo
 
 ---
 
 ## Muhtasari
 
-Sura hii inatambulisha misingi ya Azure Developer CLI (azd). Utajifunza dhana za msingi, kusanidi zana, na kutoa programu yako ya kwanza kwenye Azure.
+Sura hii inatanguliza Azure Developer CLI (azd) na misingi yake. Utajifunza dhana kuu, kusakinisha zana, na kupeleka programu yako ya kwanza kwenye Azure.
 
-> Lengo la mapitio ya amri na usanidi: `azd 1.37.2` (Novemba 2026). Utoaji wa moja kwa moja wa Azure haukufanyika wakati wa mapitio.
+> **Wigo wa ukaguzi:** Amri za sura hii zilikaguliwa kwa kutumia `azd 1.37.2` mnamo Novemba.
+> Uthibitishaji tofauti wa sampuli wa [Desemba](../../examples/VALIDATION.md) unatumia
+> `azd 1.40.2` na unajumuisha ukaguzi teule wa moja kwa moja wa Azure, si kila kipande cha somo.
 
 ## Malengo ya Kujifunza
 
-Kwa kumaliza sura hii, utakuwa na uwezo wa:
-- Kuelewa Azure Developer CLI ni nini na inatofautianaje na Azure CLI
-- Kusakinisha na kusanidi AZD kwenye jukwaa lako
-- Kutoa programu yako ya kwanza kwenye Azure kwa kutumia `azd up`
+Baada ya kukamilisha sura hii, utaweza:
+- Kuelewa Azure Developer CLI ni nini na jinsi inavyotofautiana na Azure CLI
+- Kusakinisha na kusanidi AZD kwenye mfumo wako
+- Kupeleka programu yako ya kwanza kwenye Azure kwa kutumia `azd up`
 - Kusafisha rasilimali kwa kutumia `azd down`
 
 ---
@@ -24,17 +26,17 @@ Kwa kumaliza sura hii, utakuwa na uwezo wa:
 
 | # | Somo | Maelezo | Muda |
 |---|--------|-------------|------|
-| 1 | [Misingi ya AZD](azd-basics.md) | Dhana za msingi, istilahi, na muundo wa mradi | Dakika 15 |
-| 2 | [Usakinishaji & Usanidi](installation.md) | Mwongozo wa usakinishaji maalum kwa jukwaa | Dakika 10 |
-| 3 | [Mradi Wako wa Kwanza](first-project.md) | Kwa vitendo: Toa programu ya wavuti kwenye Azure | Dakika 20 |
-| 4 | [Leta Programu Yako](bring-your-own-app.md) | Ongeza azd kwenye mradi uliopo tayari | Dakika 15 |
-| 5 | [Makonteina ya Maendeleo & Codespaces](dev-containers.md) | Mazingira ya azd yanayorejelewa na makonteina ya maendeleo | Dakika 15 |
+| 1 | [Misingi ya AZD](azd-basics.md) | Dhana kuu, istilahi na muundo wa mradi | Dakika 15 |
+| 2 | [Usakinishaji na Usanidi](installation.md) | Miongozo ya usakinishaji mahususi kwa kila mfumo | Dakika 10 |
+| 3 | [Mradi Wako wa Kwanza](first-project.md) | Mazoezi ya vitendo: Peleka programu ya wavuti kwenye Azure | Dakika 20 |
+| 4 | [Leta Programu Yako Mwenyewe](bring-your-own-app.md) | Ongeza azd kwenye mradi uliopo tayari | Dakika 15 |
+| 5 | [Dev Containers na Codespaces](dev-containers.md) | Mazingira ya azd yanayoweza kuundwa upya kwa kutumia dev containers | Dakika 15 |
 
 ---
 
 ## ✅ Anza Hapa: Thibitisha Usanidi Wako
 
-Kabla ya kuanza, thibitisha kuwa kompyuta yako ya eneo la mbali iko tayari kwa kiolezo cha Sura 1:
+Kabla ya kuanza, hakikisha kuwa mashine yako ya ndani iko tayari kutumia kiolezo cha Sura ya 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Kabla ya kuanza, thibitisha kuwa kompyuta yako ya eneo la mbali iko tayari kwa k
 bash ./validate-setup.sh
 ```
 
-Ikiwa script inaripoti zana zinazokosekana, rekebisha hizo kwanza kisha endelea na sura.
+Ikiwa hati ya amri inaripoti kuwa zana hazipo, zisakinishe kwanza kisha uendelee na sura hii.
 
 ---
 
 ## 🚀 Mwanzo wa Haraka
+
+Tekeleza amri hizi za Bash kutoka kwenye mzizi wa hazina huku Docker ikiendeshwa. Tumia
+sampuli ya Flask ya ndani inayodumishwa; violezo vya zamani vya todo vimehifadhiwa kwenye kumbukumbu.
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Jibu la afya linalotarajiwa: HTTP 200 na `"status": "healthy"`. Fuata
+[mwongozo wa sampuli](../../../../examples/container-app/simple-flask-api) kwa ukaguzi wa CRUD.
+Thibitisha kuwa rasilimali zimeondolewa kwenye Azure; usitumie force au purge kama chaguo-msingi.
 
 ---
 
 ## ✅ Vigezo vya Mafanikio
 
-Baada ya kumaliza sura hii, unapaswa kuwa na uwezo wa:
+Baada ya kukamilisha sura hii, unapaswa kuweza:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | Mwelekeo | Sura |
 |-----------|---------|
-| **Ifuatayo** | [Sura 2: Maendeleo ya AI-Kwanza](../chapter-02-ai-development/README.md) |
-| **Ruka hadi** | [Sura 3: Usanidi](../chapter-03-configuration/README.md) |
+| **Inayofuata** | [Sura ya 2: Uendelezaji Unaotanguliza AI](../chapter-02-ai-development/README.md) |
+| **Ruka hadi** | [Sura ya 3: Usanidi](../chapter-03-configuration/README.md) |
 
 ---
 
-## 📖 Rasilimali Zinazohusiana
+## 📖 Nyenzo Zinazohusiana
 
-- [Karatasi ya Amri](../../resources/cheat-sheet.md)
+- [Muhtasari wa Amri](../../resources/cheat-sheet.md)
 - [Maswali Yanayoulizwa Mara kwa Mara](../../resources/faq.md)
-- [Kamusi](../../resources/glossary.md)
+- [Kamusi ya Istilahi](../../resources/glossary.md)
 
 ---
 

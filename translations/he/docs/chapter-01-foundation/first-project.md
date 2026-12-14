@@ -1,54 +1,61 @@
-# הפרויקט הראשון שלך - מדריך מעשי
+# הפרויקט הראשון שלכם - מדריך מעשי
 
-**ניווט בפרק:**
-- **📚 עמוד הקורס**: [AZD למתחילים](../../README.md)
+**ניווט בפרקים:**
+- **📚 דף הבית של הקורס**: [AZD למתחילים](../../README.md)
 - **📖 הפרק הנוכחי**: פרק 1 - יסודות והתחלה מהירה
-- **⬅️ הקודם**: [התקנה והגדרות](installation.md)
-- **➡️ הבא**: [הבא את האפליקציה שלך](bring-your-own-app.md)
-- **🚀 הפרק הבא**: [פרק 2: פיתוח AI-קודם](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **⬅️ הקודם**: [התקנה והגדרה](installation.md)
+- **➡️ הבא**: [שימוש באפליקציה משלכם](bring-your-own-app.md)
+- **🚀 הפרק הבא**: [פרק 2: פיתוח בגישת AI תחילה](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## הקדמה
+## מבוא
 
-ברוכים הבאים לפרויקט הראשון שלך עם Azure Developer CLI! תפרוס אפליקציית todo עם ממשק React, API ב-Node.js ו-Azure Cosmos DB. התבנית שומרת על השם ההיסטורי `todo-nodejs-mongo`; התשתית הנוכחית שלה משתמשת ב-Cosmos DB עבור NoSQL, לכן בדוק את קובץ ה-README שהורדת ואת `infra/` במקום להסיק את ממשק ה-API של מסד הנתונים מהשם.
+ברוכים הבאים לפרויקט הראשון שלכם עם Azure Developer CLI! תפרסו אפליקציית משימות עם ממשק React, API של Node.js ו-Azure Cosmos DB. התבנית שומרת על השם ההיסטורי `todo-nodejs-mongo`; התשתית הנוכחית שלה משתמשת ב-Cosmos DB for NoSQL, לכן בדקו את קובץ README שהורדתם ואת `infra/` במקום להסיק מהשם באיזה API של מסד הנתונים מדובר.
 
-> נבדק מול `azd 1.37.2` והתבנית הציבורית בנובמבר 2026. דוגמאות מטה משתמשות ב-Bash; חילוץ JSON דורש גם `jq`. פריסות ב-Azure גורמות לחיובים ולא בוצעו במהלך סקירה זו.
+> נבדק מול `azd 1.37.2` והתבנית הציבורית בנובמבר 2026. הדוגמאות שלהלן משתמשות ב-Bash; חילוץ JSON מחייב גם את `jq`. פריסות Azure כרוכות בחיובים, ולא בוצעו במהלך הבדיקה.
+
+> **הודעה על תבנית שהוצאה משימוש (2026-12-10):** המאגרים החיצוניים `todo-*` מאגרים
+> שבהם נעשה שימוש במדריך ההיסטורי הזה הועברו לארכיון. התאימות של התלויות שלהם/וזמני הריצה
+> אינה מאומתת בבדיקות הדוגמאות הנוכחיות של הקורס. לפריסה ראשונה מתוחזקת, פעלו לפי
+> המדריך המקומי ל-API של Flask
+> [מדריך מקומי ל-API של Flask](../../examples/container-app/simple-flask-api/README.md).
+> אל תתייחסו לפקודות התבנית הישנות שלהלן כאל הנתיב המומלץ כיום.
 
 ## מטרות למידה
 
-בסיום מדריך זה, תלמד:
+לאחר השלמת המדריך הזה תוכלו:
 - לשלוט בתהליך אתחול פרויקט azd באמצעות תבניות
-- להבין את מבנה פרויקט Azure Developer CLI וקבצי הקונפיגורציה
-- לבצע פריסת אפליקציה מלאה ל-Azure עם פריסת תשתית
-- ליישם עדכוני אפליקציה ואסטרטגיות לפריסה מחדש
-- לנהל סביבות מרובות עבור פיתוח ובדיקות
-- ליישם ניקוי משאבים והקפדה על ניהול עלויות
+- להבין את מבנה הפרויקט וקובצי ההגדרות של Azure Developer CLI
+- לבצע פריסה מלאה של אפליקציה ל-Azure, כולל הקצאת תשתית
+- ליישם אסטרטגיות לעדכון אפליקציות ולפריסה מחדש
+- לנהל כמה סביבות לפיתוח ולהיערכות
+- ליישם שיטות לניקוי משאבים ולניהול עלויות
 
-## תוצאות למידה
+## תוצרי למידה
 
-לאחר ההשלמה תוכל:
+עם סיום המדריך תוכלו:
 - לאתחל ולהגדיר פרויקטים של azd מתבניות באופן עצמאי
-- לנווט ולשנות מבני פרויקטים של azd ביעילות
+- לנווט במבני פרויקטים של azd ולשנות אותם ביעילות
 - לפרוס אפליקציות מלאות ל-Azure באמצעות פקודות יחידות
 - לפתור בעיות פריסה נפוצות ובעיות אימות
-- לנהל סביבות Azure מרובות לשלבי פריסה שונים
-- ליישם תהליכי פריסה רציפה לעדכוני אפליקציה
+- לנהל כמה סביבות Azure לשלבים שונים של הפריסה
+- ליישם תהליכי פריסה רציפה לעדכוני אפליקציות
 
-## התחלה
+## תחילת העבודה
 
-### רשימת תנאים מוקדמים
+### רשימת בדיקה לתנאים המוקדמים
 - ✅ Azure Developer CLI מותקן ([מדריך התקנה](installation.md))
-- ✅ התחברות AZD הושלמה עם `azd auth login`
-- ✅ Git מותקן במערכת שלך
-- ✅ Node.js 22 LTS (או גרסה נתמכת לפי התבנית שהורדת)
+- ✅ אימות AZD הושלם באמצעות `azd auth login`
+- ✅ Git מותקן במערכת שלכם
+- ✅ Node.js 22 LTS (או גרסה נתמכת שנדרשת לתבנית שהורדתם)
 - ✅ Visual Studio Code (מומלץ)
 
-לפני שתמשיך, הרץ את מאמת ההתקנה משורש המאגר:
+לפני שתמשיכו, הפעילו את כלי אימות ההגדרה מתיקיית השורש של המאגר:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### אמת את ההתקנה שלך
+### אימות ההגדרה
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### אמת התחברות אופציונלית ב-Azure CLI
+### אימות אופציונלי של Azure CLI
 
 ```bash
 az account show
 ```
 
-### בדוק גרסת Node.js
+### בדיקת גרסת Node.js
 ```bash
 node --version
 ```
 
-## שלב 1: בחר ואתחל תבנית
+## שלב 1: בחירת תבנית ואתחולה
 
-נתחיל עם תבנית פופולרית של אפליקציית todo הכוללת ממשק React ו-API ב-Node.js.
+נתחיל בתבנית פופולרית של אפליקציית משימות, הכוללת ממשק React ושרת API עורפי של Node.js.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### מה בדיוק קרה?
-- קוד התבנית הורד לתיקייה המקומית שלך
-- נוצר קובץ `azure.yaml` עם הגדרות שירות
-- הוגדר קוד התשתית בתיקיית `infra/`
-- נוצר קונפיגורציית סביבה
+### מה קרה עכשיו?
+- קוד התבנית הורד לתיקייה המקומית שלכם
+- נוצר קובץ `azure.yaml` עם הגדרות שירותים
+- קוד התשתית הוגדר בתיקייה `infra/` ספרייה
+- נוצרה הגדרת סביבה
 
-## שלב 2: חקור את מבנה הפרויקט
+## שלב 2: היכרות עם מבנה הפרויקט
 
-בוא נבחן מה יצא מ-azd:
+נבדוק מה azd יצר עבורנו:
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-תראה:
+אתם אמורים לראות:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,37 +135,37 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### קבצים מרכזיים להבנה
+### קובצי מפתח שכדאי להכיר
 
-**azure.yaml** - לב פרויקט ה-azd שלך:
+**azure.yaml** - הליבה של פרויקט azd שלכם:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - הגדרת תשתית:
+**infra/main.bicep** - הגדרת התשתית:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## שלב 3: התאם אישית את הפרויקט שלך (אופציונלי)
+## שלב 3: התאמת הפרויקט (אופציונלי)
 
-לפני הפריסה, תוכל להתאים אישית את האפליקציה:
+לפני הפריסה, תוכלו להתאים את האפליקציה:
 
-### שנה את הממשק קדמי
+### שינוי הממשק הקדמי
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-בצע שינוי פשוט:
+בצעו שינוי פשוט:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### הגדר משתני סביבה
+### הגדרת משתני סביבה
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-שני ערכים מותאמים אלו מדגימים אחסון מקומי בלבד. תבנית המלאי אינה צורכת `WEBSITE_TITLE` או `API_VERSION`, ולכן הם אינם משנים את האפליקציה. העריכה המפורשת למקור שלמעלה משנה את הכותרת המוצגת.
+שני הערכים המותאמים האלה מדגימים אחסון מקומי בלבד. התבנית המקורית אינה משתמשת ב- `WEBSITE_TITLE` או ב- `API_VERSION`, ולכן הם לא משנים את האפליקציה. עריכת המקור המפורשת שלמעלה משנה את הכותרת המוצגת.
 
-## שלב 4: פרוס ל-Azure
+## שלב 4: פריסה ל-Azure
 
-עכשיו לחלק המרגש - פרוס הכל ל-Azure!
+ועכשיו לחלק המלהיב - פריסת הכול ל-Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -186,7 +193,7 @@ azd up
 
 ### מה קורה במהלך הפריסה?
 
-תהליך העבודה מספק תשתית ומארז/מפזר קוד. סדר מדויק ניתן להתאמה דרך `workflows.up` ב-`azure.yaml`; תבנית זו מציינת תחילה אספקה ואחריה פריסה. אל תיתן אמון בסדר שלב אוניברסלי לכל תבנית.
+תהליך העבודה מקצה תשתית ואורז/את הקוד ופורס אותו. ניתן להתאים את סדר הפעולות המדויק באמצעות `workflows.up` ב- `azure.yaml`; התבנית הזאת מציינת הקצאה ולאחר מכן פריסה. אל תניחו שסדר השלבים אחיד בכל התבניות.
 
 ### פלט צפוי
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## שלב 5: בדוק את האפליקציה שלך
+## שלב 5: בדיקת האפליקציה
 
-### גש לאפליקציה שלך
-לחץ על כתובת ה-URL שסופקה בפלט הפריסה, או קבל אותה בכל עת:
+### גישה לאפליקציה
+לחצו על כתובת ה-URL שמופיעה בפלט הפריסה, או קבלו אותה בכל עת:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### בדוק את אפליקציית Todo
-1. **הוסף פריט todo** - לחץ "Add Todo" והזן משימה
-2. **סמן כהושלם** - סמן פריטים שהושלמו
-3. **מחק פריטים** - הסר todos שאינך צריך עוד
+### בדיקת אפליקציית המשימות
+1. **הוספת פריט משימה** - לחצו על "Add Todo" והזינו משימה
+2. **סימון כהושלם** - סמנו את המשימות שהושלמו
+3. **מחיקת פריטים** - הסירו משימות שאינכם צריכים עוד
 
-### פקח על האפליקציה שלך
+### ניטור האפליקציה
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ אמת את הפריסה שלך
+### ✅ אימות הפריסה
 
-לפני שממשיכים, עבור רשימת בדיקה מהירה זו כדי לאשר שהכל באמת עובד - אל תניח ש"פריסה הצליחה" משמעותה "האפליקציה עובדת":
+לפני שתמשיכו, עברו על רשימת הבדיקה הקצרה הזאת כדי לוודא שהכול אכן עובד—אל תניחו ש"הפריסה הצליחה" פירושו ש"האפליקציה עובדת":
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -248,30 +255,30 @@ curl --fail --show-error "$API_URL/lists"
 ```
 
 **הפריסה מאומתת כאשר:**
-- ✅ `azd show` מציג כתובת URL לנקודת קצה נגישה
-- ✅ כתובת ה-URL נפתחת בדפדפן שלך ללא שגיאות
-- ✅ הפונקציות המרכזיות עובדות (הוסף/סמן כהושלם/מחק todo)
-- ✅ `azd monitor --logs` מציג בקשות עם ללא שגיאות בלתי צפויות
+- ✅ `azd show` מציג כתובת URL נגישה של נקודת קצה
+- ✅ כתובת ה-URL נפתחת בדפדפן ללא שגיאות
+- ✅ התכונות העיקריות פועלות (הוספה/השלמה/מחיקת משימה)
+- ✅ `azd monitor --logs` מציג בקשות נכנסות ללא שגיאות בלתי צפויות
 
-אם בדיקה כלשהי נכשלה, עבור אל [פרק 7: פתרון בעיות](../chapter-07-troubleshooting/README.md).
+אם אחת הבדיקות נכשלת, עברו אל [פרק 7: פתרון בעיות](../chapter-07-troubleshooting/README.md).
 
-## שלב 6: בצע שינויים ופרוס מחדש
+## שלב 6: ביצוע שינויים ופריסה מחדש
 
-בוא נעשה שינוי ונראה כמה קל לעדכן:
+נבצע שינוי ונראה כמה קל לעדכן:
 
-### שנה את ה-API
+### שינוי ה-API
 ```bash
 # Edit the API code
 code src/api/src/routes/lists.ts
 ```
 
-הוסף כותרת תגובה מותאמת:
+הוסיפו כותרת תגובה מותאמת אישית:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### פרוס רק את שינויים בקוד
+### פריסת שינויי הקוד בלבד
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## שלב 7: נהל סביבות מרובות
+## שלב 7: ניהול כמה סביבות
 
-צור סביבה לבדיקות לפני ייצור:
+צרו סביבת staging כדי לבדוק שינויים לפני העברה לייצור:
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## שלב 8: נקה משאבים
+## שלב 8: ניקוי משאבים
 
-כשסיימת להתנסות, נקה כדי למנוע חיובים מתמשכים:
+לאחר שתסיימו להתנסות, נקו את המשאבים כדי להימנע מחיובים מתמשכים:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## אפליקציה קלאסית מול אפליקציית AI: אותו תהליך עבודה
+## אפליקציה קלאסית לעומת אפליקציה מבוססת AI: אותו תהליך עבודה
 
-הרגע פרסת אפליקציית רשת מסורתית. אבל מה אם תרצה לפרוס אפליקציית AI — למשל, אפליקציית צ\'אט שמגובה במודלים של Microsoft Foundry?
+הרגע פרסתם אפליקציית אינטרנט מסורתית. אבל מה אם תרצו לפרוס אפליקציה מבוססת AI במקום זאת—למשל, אפליקציית צ'אט שמגובה ב-Microsoft Foundry Models?
 
 החדשות הטובות: **תהליך העבודה זהה.**
 
-| שלב | אפליקציית Todo קלאסית | אפליקציית צ\'אט AI |
+| שלב | אפליקציית משימות קלאסית | אפליקציית צ'אט מבוססת AI |
 |------|-----------------|-------------|
 | אתחול (תיקייה ריקה) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | אימות | `azd auth login` | `azd auth login` |
 | פריסה | `azd up` | `azd up` |
-| פיקוח | `azd monitor` | `azd monitor` |
+| ניטור | `azd monitor` | `azd monitor` |
 | ניקוי | `azd down --force --purge` | `azd down --force --purge` |
 
-פקודות מחזור החיים הן אותו דבר, אך התנאים המוקדמים שונים. תבנית AI יכולה לדרוש גישה למודל, מכסת אזור, אינג\'סטיה של נתונים, וקונפיגורציה נוספת. קרא את קובץ ה-README שלה לפני הפריסה; `azd up` אינו יכול לספק הרשאות או מכסה חסרות.
+פקודות מחזור החיים זהות, אך התנאים המוקדמים שונים. תבנית AI עשויה לדרוש גישה למודלים, מכסה אזורית, קליטת נתונים והגדרות נוספות. קראו את קובץ README שלה לפני הפריסה; `azd up` אינו יכול לספק הרשאות או מכסה חסרות.
 
-זוהי העיקרון המרכזי של azd: **תהליך עבודה אחד, כל עומס עבודה.** הכישורים שהתאמנת עליהם במדריך זה — איתחול, פריסה, פיקוח, פריסה מחדש וניקוי — חלים במידה שווה על יישומי AI וסוכנים.
+זהו עקרון הליבה של azd: **תהליך עבודה אחד, כל עומס עבודה.** המיומנויות שתרגלתם במדריך הזה—אתחול, פריסה, ניטור, פריסה מחדש וניקוי—ישימות באותה מידה גם לאפליקציות AI ולסוכנים.
 
 ---
 
-## מה שלמדת
+## מה למדתם
 
-מזל טוב! הצלחת:
+כל הכבוד! הצלחתם:
 - ✅ לאתחל פרויקט azd מתבנית
-- ✅ לחקור את מבנה הפרויקט והקבצים המרכזיים
-- ✅ לפרוס אפליקציית full-stack ל-Azure
-- ✅ לבצע שינויים בקוד ולפרוס מחדש
-- ✅ לנהל סביבות מרובות
+- ✅ להכיר את מבנה הפרויקט ואת קובצי המפתח
+- ✅ לפרוס אפליקציה מלאה ל-Azure
+- ✅ לשנות קוד ולפרוס מחדש
+- ✅ לנהל כמה סביבות
 - ✅ לנקות משאבים
 
-## 🎯 תרגילי אימות מיומנות
+## 🎯 תרגילי אימות מיומנויות
 
-### תרגיל 1: פרוס תבנית שונה (15 דקות)
-**מטרה**: להראות שליטה בתהליך init ופריסת azd
+### תרגיל 1: פריסת תבנית אחרת (15 דקות)
+**מטרה**: להפגין שליטה בתהליך האתחול והפריסה של azd
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,13 +379,13 @@ azd down --force --purge
 ```
 
 **קריטריוני הצלחה:**
-- [ ] האפליקציה פרוסה ללא שגיאות
-- [ ] יכול לגשת לכתובת האפליקציה בדפדפן
-- [ ] האפליקציה מתפקדת כראוי (הוסף/הסר todos)
-- [ ] ניקיון מלא של כל המשאבים בוצע בהצלחה
+- [ ] האפליקציה נפרסת ללא שגיאות
+- [ ] ניתן לגשת לכתובת ה-URL של האפליקציה בדפדפן
+- [ ] האפליקציה פועלת כראוי (הוספה/הסרת משימות)
+- [ ] כל המשאבים נוקו בהצלחה
 
-### תרגיל 2: התאם אישית קונפיגורציה (20 דקות)
-**מטרה**: לתרגל אחסון ערך לסביבה מקומית מבלי לבלבל אותו עם קונפיגורציית זמן ריצה
+### תרגיל 2: התאמת ההגדרות (20 דקות)
+**מטרה**: לתרגל אחסון מקומי של ערכי סביבה בלי לבלבל בינו לבין הגדרות זמן ריצה
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -399,13 +406,13 @@ azd env get-value APP_TITLE
 ```
 
 **קריטריוני הצלחה:**
-- [ ] סביבה מותאמת נוצרה בהצלחה
-- [ ] משתני סביבה הוגדרו וניתן לשליפה
-- [ ] `azd env get-value APP_TITLE` מדפיס `My Custom Todo App`
-- [ ] יכול להסביר מדוע ערכים אלה לא משנים את האפליקציה אלא אם כן הקוד/תשתית צורכים אותם
+- [ ] הסביבה המותאמת אישית נוצרה בהצלחה
+- [ ] משתני הסביבה הוגדרו וניתן לאחזר אותם
+- [ ] `azd env get-value APP_TITLE` מציג `My Custom Todo App`
+- [ ] אפשר להסביר מדוע הערכים האלה אינם משנים את האפליקציה המקורית, אלא אם הקוד/או התשתית משתמשים בהם
 
-### תרגיל 3: תהליך עבודה עם סביבות מרובות (25 דקות)
-**מטרה**: לשלוט בניהול סביבות ואסטרטגיות פריסה
+### תרגיל 3: תהליך עבודה עם כמה סביבות (25 דקות)
+**מטרה**: לשלוט בניהול סביבות ובאסטרטגיות פריסה
 
 ```bash
 # Create dev environment
@@ -441,24 +448,24 @@ azd env select staging-$(whoami) && azd down --force --purge
 ```
 
 **קריטריוני הצלחה:**
-- [ ] שתי סביבות נוצרו עם קונפיגורציות שונות
-- [ ] שתי הסביבות פרוסו בהצלחה
-- [ ] ניתן לעבור בין סביבות באמצעות `azd env select`
-- [ ] משתני סביבה שונים בין הסביבות
-- [ ] ניקוי משאבים של שתי הסביבות בוצע בהצלחה
+- [ ] נוצרו שתי סביבות עם הגדרות שונות
+- [ ] שתי הסביבות נפרסו בהצלחה
+- [ ] אפשר לעבור בין סביבות באמצעות `azd env select`
+- [ ] משתני הסביבה שונים בין הסביבות
+- [ ] שתי הסביבות נוקו בהצלחה
 
-## 📊 ההתקדמות שלך
+## 📊 ההתקדמות שלכם
 
-**זמן מושקע**: ~60-90 דקות  
+**הזמן שהושקע**: ~60-90 דקות  
 **מיומנויות שנרכשו**:
-- ✅ אתחול פרויקט מתבנית
-- ✅ פריסת משאבים ב-Azure
-- ✅ תהליכי פריסת אפליקציה
-- ✅ ניהול סביבה
-- ✅ ניהול קונפיגורציה
+- ✅ אתחול פרויקט מבוסס תבנית
+- ✅ הקצאת משאבי Azure
+- ✅ תהליכי פריסת אפליקציות
+- ✅ ניהול סביבות
+- ✅ ניהול הגדרות
 - ✅ ניקוי משאבים וניהול עלויות
 
-**שלב הבא**: אתה מוכן ל[מדריך הקונפיגורציה](../chapter-03-configuration/configuration.md) ללמידת דפוסי קונפיגורציה מתקדמים!
+**השלב הבא**: אתם מוכנים ל [מדריך ההגדרות](../chapter-03-configuration/configuration.md) כדי ללמוד תבניות הגדרה מתקדמות!
 
 ## פתרון בעיות נפוצות
 
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### כשלונות בפריסה
+### כשלים בפריסה
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### קונפליקטים בשמות משאבים
+### התנגשויות בשמות משאבים
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### בעיות פורטים/רשת
+### יציאה/בעיות רשת
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## צעדים הבאים
+## השלבים הבאים
 
-עכשיו כשסיימת את הפרויקט הראשון שלך, חקור את הנושאים המתקדמים הבאים:
+כעת, לאחר שהשלמתם את הפרויקט הראשון, תוכלו להעמיק בנושאים המתקדמים האלה:
 
-### 1. התאמה אישית של תשתית
+### 1. התאמת התשתית
 - [תשתית כקוד](../chapter-04-infrastructure/provisioning.md)
-- [הוסף תשתית למסד נתונים](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+- [הוספת תשתית למסד נתונים](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
-### 2. הגדרת CI/CD
-- [מדריך פריסה](../chapter-04-infrastructure/deployment-guide.md) - תהליכי CI/CD מלאים
-- [מסמכי Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - קונפיגורציית פייפליין
+### 2. הגדרת CI/ו-CD
+- [מדריך פריסה](../chapter-04-infrastructure/deployment-guide.md) - תהליכי CI/ו-CD מלאים
+- [התיעוד של Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - הגדרת צינורות
 
 ### 3. שיטות עבודה מומלצות לייצור
-- [מדריך פריסה](../chapter-04-infrastructure/deployment-guide.md) - אבטחה, ביצועים ופיקוח
+- [מדריך פריסה](../chapter-04-infrastructure/deployment-guide.md) - אבטחה, ביצועים וניטור
 
-### 4. חקור עוד תבניות
+### 4. היכרות עם תבניות נוספות
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -528,32 +535,32 @@ azd init --template todo-python-mongo .
 ## משאבים נוספים
 
 ### חומרי למידה
-- [מסמכי Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [מרכז אדריכלות Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [מסגרת עבודה של Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [התיעוד של Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [מרכז הארכיטקטורה של Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [מסגרת Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### קהילה ותמיכה
-- [GitHub של Azure Developer CLI](https://github.com/Azure/azure-dev)
-- [קהילת Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Azure Developer CLI ב-GitHub](https://github.com/Azure/azure-dev)
+- [קהילת המפתחים של Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### תבניות ודוגמאות
-- [גלריית תבניות רשמית](https://azure.github.io/awesome-azd/)
-- [תרומות תבניות קהילה](https://github.com/Azure/awesome-azd)
-- [מקור תבנית Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [גלריית התבניות הרשמית](https://azure.github.io/awesome-azd/)
+- [תרומות תבניות מהקהילה](https://github.com/Azure/awesome-azd)
+- [מקור תבנית המשימות](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**מזל טוב על השלמת פרויקט azd הראשון שלך!** אתה עכשיו מוכן לבנות ולפרוס אפליקציות מדהימות על Azure בביטחון.
+**כל הכבוד על השלמת פרויקט azd הראשון שלכם!** אתם מוכנים כעת לבנות ולפרוס אפליקציות מדהימות ב-Azure בביטחון.
 
 ---
 
-**ניווט בפרק:**
-- **📚 עמוד הקורס**: [AZD למתחילים](../../README.md)
+**ניווט בפרקים:**
+- **📚 דף הבית של הקורס**: [AZD למתחילים](../../README.md)
 - **📖 הפרק הנוכחי**: פרק 1 - יסודות והתחלה מהירה
-- **⬅️ הקודם**: [התקנה והגדרות](installation.md)
-- **➡️ הבא**: [הבא את האפליקציה שלך](bring-your-own-app.md)
-- **🚀 הפרק הבא**: [פרק 2: פיתוח AI-קודם](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **⬅️ הקודם**: [התקנה והגדרה](installation.md)
+- **➡️ הבא**: [שימוש באפליקציה משלכם](bring-your-own-app.md)
+- **🚀 הפרק הבא**: [פרק 2: פיתוח בגישת AI תחילה](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

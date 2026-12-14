@@ -1,216 +1,153 @@
-# Azure OpenAI Chat — စက်တွင်း CLI နှင့် AZD အခြေခံအဆောက်အအုံ
+# စကားဝှက်မလိုသော Azure OpenAI Chat
 
-**အဆင့်:** အလယ်အလတ် · **ကြာချိန်:** စတင်ပြင်ဆင်ချိန်အပါအဝင် ၃၅–၆၀ မိနစ်
+ဤအလယ်အလတ်အဆင့် နမူနာသည် **သီးခြား Microsoft Foundry အကောင့်၊ ပရောဂျက်၊
+နှင့် မော်ဒယ်ဖြန့်ချိမှုတစ်ခုကို**, ထို့နောက် သင့်စက်ပေါ်တွင် Python chat CLI ကို လုပ်ဆောင်သည်။ ၎င်းသည်
+Microsoft Entra ဖြင့် ဝင်ရောက်ခြင်းနှင့် OpenAI **v1 Responses API ကို အသုံးပြုသည်**. API key၊ စကားဝှက်၊
+Key Vault လျှို့ဝှက်ချက် သို့မဟုတ် hosted chat အက်ပ် မလိုအပ်ပါ။
 
-ဤနမူနာသည် **Azure OpenAI resource နှင့် Key Vault**, ကို စီစဉ်ပေးပြီးနောက်
-အပြန်အလှန်အသုံးပြုနိုင်သော Python chat CLI **ကို သင့်စက်တွင်**. အသုံးပြုသည်။ ဝဘ်အက်ပ်တစ်ခုကို လက်ခံဝန်ဆောင်မှုပေးခြင်း မရှိပါ
-သို့မဟုတ် Container App ကိုလည်း မဖန်တီးပါ။ ပုံမှန်မော်ဒယ်မှာ `gpt-4.1`၊ ဗားရှင်း `2025-04-14`၊ နှင့်
-`GlobalStandard` ဖြန့်ကျက်မှုစွမ်းရည် 20 ကို အသုံးပြုသည်။ Provisioning မလုပ်မီ
-သင်ရွေးချယ်ထားသော ဒေသရှိ လက်ရှိရရှိနိုင်မှုနှင့် quota ကို စစ်ဆေးပါ။ မော်ဒယ်သက်တမ်းဆိုင်ရာ ရက်စွဲများ ပြောင်းလဲနိုင်သည်။
+ပုံမှန်သတ်မှတ်ချက်မှာ `gpt-6.1-sol`၊ ဗားရှင်း `2026-09-29`, `GlobalStandard`၊ စွမ်းရည် 10 ဖြစ်သည်။
+Azure မော်ဒယ်ကတ်တလောက်တွင် ဤဗားရှင်းကို `GenerallyAvailable` East US 2 တွင်
+2026 ဒီဇင်ဘာ 10 ရက်နေ့တွင် ရရှိနိုင်ကြောင်း ဖော်ပြထားသည်။ ရရှိနိုင်မှုနှင့် quota များသည် သင့် subscription ပေါ် မူတည်သည်။ ဖြန့်ချိမီ
+လက်ရှိကတ်တလောက်နှင့် [မော်ဒယ်သက်တမ်းဆိုင်ရာ လမ်းညွှန်ချက်](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+ကို စစ်ဆေးပါ။ ပယ်ဖျက်ရန် သတ်မှတ်ထားသော သို့မဟုတ် ရပ်ဆိုင်းထားသော ဗားရှင်းများကို မရွေးချယ်ပါနှင့်။
 
-## သင်ယူရမည့် ရည်မှန်းချက်များ
+## သင်လေ့လာရမည့်အရာများ
 
-- Bicep နှင့် azd ကို အသုံးပြုပြီး မော်ဒယ်အခြေခံအဆောက်အအုံကို provisioning လုပ်ပါ။
-- API key ကို deployment outputs ထဲတွင် မထည့်ဘဲ Key Vault မှ ရယူပါ။
-- Chat Completions တောင်းဆိုချက်များ ပေးပို့ပြီး စကားဝိုင်းမှတ်တမ်းကို ထိန်းသိမ်းပါ။
-- တိုကင်အရေအတွက်နှင့် ကုန်ကျစရိတ်ခန့်မှန်းချက်များ၏ ကန့်သတ်ချက်များကို နားလည်ပါ။
+- azd ဖြင့် သီးခြား Foundry ပရောဂျက်နှင့် မော်ဒယ်ကို ပြင်ဆင်သတ်မှတ်ရန်/Bicep။
+- ဝင်ရောက်ထားသော identity ကို `Cognitive Services OpenAI User` အသုံးပြုခွင့်ပေးရန်။
+- အက်ပ်တွင် အထောက်အထားများ မသိမ်းဆည်းဘဲ တိုကင်များကို အလိုအလျောက် ပြန်လည်သက်တမ်းတိုးခြင်းကို အသုံးပြုရန်။
+- စကားဝိုင်းမှတ်တမ်းကို စက်တွင်းတွင် ထိန်းသိမ်းပြီး ကုန်ကျစရိတ်များကို မဖန်တီးခန့်မှန်းဘဲ အသုံးပြုမှုကို အဓိပ္ပာယ်ဖော်ရန်။
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
 
-ဤနမူနာတွင် managed identity runtime ပေါင်းစည်းမှု၊ ဒေသများစွာအကြား failover၊ စိတ်ကြိုက်
-နှုန်းကန့်သတ်စနစ်၊ streaming mode သို့မဟုတ် လက်ခံဝန်ဆောင်မှုပေးထားသော compute မပါဝင်ပါ။ OpenAI SDK သည် ပြန်လည်ကြိုးစားနိုင်သော အမှားများအတွက်
-အများဆုံး နှစ်ကြိမ်အထိ ပြန်လည်ကြိုးစားသည်။ ကျန်ရှိနေသော အမှားများကို CLI က ဖော်ပြသည်။
+## ကြိုတင်လိုအပ်ချက်များ
 
-## လိုအပ်ချက်များ
-
-- လက်ရှိတည်ငြိမ်သော [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (ပြန်လည်သုံးသပ်ချိန်တွင် ထုတ်ဝေထားသည့် ဗားရှင်း: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Python **3.10+** (3.11 ကို အကြံပြုသည်) နှင့် virtual environment တစ်ခု။
-- Cognitive Services နှင့် Key Vault
-  ရင်းမြစ်များ ဖန်တီးရန်၊ မော်ဒယ်များ ဖြန့်ကျက်ရန်နှင့် vault ၏ လျှို့ဝှက်ချက်များကို ဖတ်ရန် ခွင့်ပြုချက်ရှိသော Azure subscription တစ်ခု
-- ဒေသအလိုက် ရရှိနိုင်မှုနှင့် `GlobalStandard` quota ကို `gpt-4.1`။ ဝင်ရောက်အသုံးပြုခွင့် လိုအပ်ချက်များ
-  သည် subscription နှင့် feature ပေါ်မူတည်သည်။ အတည်ပြုချက်ရမည့် အချိန်ကာလကို အာမခံမထားပါ။
+လက်ရှိတည်ငြိမ်သော [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(ထုတ်ဝေမှုကို စစ်ဆေးထားသည်- **1.40.2**)၊ Azure CLI နှင့် Python **3.11+**. ဖြန့်ချိမှုကို လုပ်ဆောင်မည့် အကောင့်သည်
+Foundry ရင်းမြစ်များ၊ မော်ဒယ်ဖြန့်ချိမှုများနှင့်
+role assignment များကို ဖန်တီးခွင့်ရှိရမည်။ Inference သည် ဝင်ရောက်ထားသော identity ကို အသုံးပြုပြီး၊ ရင်းမြစ်စီမံခန့်ခွဲမှု
+ခွင့်ပြုချက်များသာဖြင့် မလုံလောက်ပါ။
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-ဤအရာများသည် သီးခြား authentication session များဖြစ်သည်။ အောက်ပါ command များ မလုပ်ဆောင်မီ tool နှစ်ခုစလုံးတွင်
-တူညီသော subscription ကို ရွေးချယ်ပါ။
+ကိရိယာတစ်ခုစီအတွက် ရည်ရွယ်ထားသော subscription ကို ရွေးပါ။ တိုကင်များ သို့မဟုတ် အကောင့်
+အသေးစိတ်များကို source၊ screenshot၊ issue report သို့မဟုတ် PR ဖော်ပြချက်များထဲသို့ မကူးထည့်ပါနှင့်။
 
-## အမြန်စတင်ရန် (Bash)
+## ပြင်ဆင်သတ်မှတ်ပြီး လုပ်ဆောင်ခြင်း
 
-repository ၏ root မှ လုပ်ဆောင်ပါ။
+repository ၏ root မှ နမူနာ၏ environment ကို စတင်သတ်မှတ်ပါ-
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-ပံ့ပိုးပေးထားသော ဒေသတစ်ခုကို ရွေးပါ။ Provisioning လုပ်သည့်အခါ resource group၊ OpenAI account၊
-မော်ဒယ် deployment၊ Key Vault နှင့် `openai-endpoint`/`openai-api-key` လျှို့ဝှက်ချက်များကို ဖန်တီးမည်။
-တွင် **ဖြန့်ကျက်ရန် service များ** မရှိပါ `azure.yaml`.
+လက်ခံမီ ရင်းမြစ်နှင့် role assignment ပြောင်းလဲမှုများကို စစ်ဆေးပါ။ မည်သည့်
+အတွင်း အက်ပ်ဝန်ဆောင်မှုမျှ မရှိပါ `azure.yaml`; `azd provision` သည် အခြေခံအဆောက်အအုံကို ဖန်တီးသည်။
+ပရောဂျက်အမည်ကို `chat-learning` အသစ်ဖန်တီးထားသော အကောင့်အတွင်း သတ်မှတ်ထားသည်။
 
-လျှို့ဝှက်မဟုတ်သော output များကို ဖတ်ပြီး လျှို့ဝှက်ချက်ကို လက်ရှိ shell ထဲသို့ ရယူပါ။
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-PowerShell တွင် အသက်သွင်းရန် `.\.venv\Scripts\Activate.ps1` ကို အသုံးပြုပြီး environment
-variable များကို `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(နှင့် အလားတူ သတ်မှတ်ပါ။ မော်ဒယ်)ကိုလည်း သတ်မှတ်ပါ။ API key ကို ရယူရန်
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-ကို `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` အရင် သတ်မှတ်ပါ။
+**PowerShell:**
 
-API key ကို မျက်နှာပြင်ပေါ်တွင် မပြပါနှင့်၊ commit မလုပ်ပါနှင့်၊ issue report ထဲသို့လည်း မကူးထည့်ပါနှင့်။ CLI သည် process
-environment variable များကို ဖတ်ပြီး **မ** Key Vault လျှို့ဝှက်ချက်များကို ရယူခြင်း သို့မဟုတ် `.env` ဖိုင်များကို ဖတ်ခြင်း မလုပ်ပါ။
-`config.py` စတင်ချိန်တွင် endpoint၊ တိုကင်ကန့်သတ်ချက်နှင့် temperature ကို စစ်ဆေးသည်။
-
-မျှော်မှန်းရလဒ် (အကြောင်းအရာနှင့် အသုံးပြုမှုသည် ကွဲပြားနိုင်သည်):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-Command များ: `stats` စုစုပေါင်းကို ပြသသည်၊ `clear` စကားဝိုင်းမှတ်တမ်းကို ရှင်းလင်းပြီး
-`quit`/`exit` session ကို အဆုံးသတ်သည်။ `--stream`, `--show-tokens`, `tokens`,
-သို့မဟုတ် `cost` command များ မရှိပါ။
+မျှော်မှန်းထားသည့်ရလဒ်- မော်ဒယ်အမည်နှင့် တိုကင်ကန့်သတ်ချက် ပေါ်လာပြီးနောက် `You:`။ နှုတ်ဆက်စကားတိုတစ်ခုကို
+မေးပါ။ အောင်မြင်သောတုံ့ပြန်မှုတွင် စာသားနှင့် သုညမဟုတ်သော တိုကင်အရေအတွက် ပါဝင်သည်။
+SDK သည် `DefaultAzureCredential` ကို အသုံးပြုပြီး တိုကင်များကို အလိုအလျောက် ပြန်လည်သက်တမ်းတိုးသည်။
+အကောင့်တွင် စက်တွင်း key ဖြင့် အထောက်အထားပြခြင်းကို ပိတ်ထားသည်။
 
-## Deployment ကို စစ်ဆေးပါ
+ညွှန်ကြားချက်များ- `stats`, `clear`၊ နှင့် `quit`/`exit`. `clear` စကားဝိုင်းမှတ်တမ်းကို ဖယ်ရှားပေးသည်
+သို့သော် session အသုံးပြုမှုစုစုပေါင်းကို ထိန်းသိမ်းထားသည်။ တောင်းဆိုမှုများတွင် `store=False`ကို သတ်မှတ်ထားပြီး၊ အက်ပ်သည်
+၎င်း၏မှတ်တမ်းကို မမ်မိုရီထဲတွင်သာ ထိန်းသိမ်းသည်။ ၎င်းသည် ဝန်ဆောင်မှုဘက်တွင် မှတ်တမ်းတင်ခြင်း သို့မဟုတ် ထိန်းသိမ်းခြင်း လုံးဝမရှိကြောင်း အာမခံခြင်းမဟုတ်ပါ-
+သင့်ဝန်ဆောင်မှု၏ ဒေတာကိုင်တွယ်မှု မူဝါဒများကို စစ်ဆေးပါ။
 
-အထက်တွင် ဖော်ပြထားသည့် shell variable များကို တင်သွင်းပြီးနောက်-
+## ဖွဲ့စည်းပုံနှင့် ကုန်ကျစရိတ်များ
+
+| Runtime variable | အဓိပ္ပာယ် |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | API လမ်းကြောင်းမပါသော လိုအပ်သည့် HTTPS ရင်းမြစ် endpoint |
+| `AZURE_OPENAI_MODEL` | ဖြန့်ချိမှုအမည်၊ ပုံမှန်တန်ဖိုး `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | reasoning ပါဝင်သည့် output ဘတ်ဂျက်၊ ပုံမှန်တန်ဖိုး 4096၊ အပိုင်းအခြား 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | ထည့်သွင်းတိုကင် 1,000 လျှင် ရွေးချယ်နိုင်သော USD နှုန်း |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | ထုတ်ပေးတိုကင် 1,000 လျှင် ရွေးချယ်နိုင်သော USD နှုန်း |
+
+သတ်မှတ်ပါ **နှုန်းထားနှစ်ခုလုံးကို** သို့မဟုတ် တစ်ခုမှမသတ်မှတ်ပါနှင့်။ ၎င်းတို့မရှိပါက CLI သည် `not configured`,
+သုညဒေါ်လာဟု အထင်မှားစေသော ခန့်မှန်းချက်ကို မဖော်ပြပါ။ နှုန်းထားများကို ဖြန့်ချိမှု
+အမည်မှ ခန့်မှန်းမယူပါ။ သတ်မှတ်ထားသော ခန့်မှန်းချက်များတွင် cached-input လျှော့စျေးများ၊ SKU/ဒေသ
+ကွဲပြားမှုများ၊ ထပ်မံကြိုးစားမှုများ သို့မဟုတ် အခွန်များ မပါဝင်ပါ။ စစ်ဆေးရန် [လက်ရှိစျေးနှုန်း](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+အခြား လက်ရှိမော်ဒယ်တစ်ခုကို ရွေးရန် `openAIModelName`, `openAIModelVersion`,
+နှင့် `openAICapacity` ကို ပြောင်းပါ `infra/main.bicep`၊ ကတ်တလောက်ရှိ သက်တမ်းအခြေအနေကို စစ်ဆေးပါ/SKU/quota နှင့်
+ထို့နောက် ပြန်လည်ပြင်ဆင်သတ်မှတ်ပါ။ Runtime model variable သည် ရှိပြီးသား deployment ကိုသာ ရွေးချယ်သည်။
+အချို့ reasoning မော်ဒယ်များတွင် မပံ့ပိုးသော temperature ကို ဤနမူနာတွင် ရည်ရွယ်ချက်ရှိရှိ မထည့်ထားပါ။
+၎င်းသည် `max_output_tokens` ဟောင်းနွမ်းသောအစား အသုံးပြုသည် `max_tokens`.
+
+## အတည်ပြုခြင်းနှင့် ပြဿနာဖြေရှင်းခြင်း
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-အောင်မြင်ပါက API သည် HTTP 200 ဖြင့် `choices[0].message.content` နှင့် `usage`;
-vault တွင် `openai-api-key` နှင့် `openai-endpoint`တို့ကို ဖော်ပြရမည်။ ARM deployment အောင်မြင်ရုံဖြင့်
-inference အလုပ်လုပ်ကြောင်း အတည်ပြုနိုင်ခြင်း မရှိပါ။
+၎င်းတို့သည် တုပထားသော regression စမ်းသပ်မှုများသာဖြစ်ပြီး cloud inference ကို သက်သေပြခြင်းမဟုတ်ပါ။ ဖြန့်ချိပြီးနောက် CLI ကို လုပ်ဆောင်ခြင်းဖြင့် တိုက်ရိုက် inference ကို အတည်ပြုပါ။ မှတ်မိနိုင်မှုကို စမ်းသပ်ရန် ၎င်းအား
+CLI ကို ဖြန့်ချိပြီးနောက် လုပ်ဆောင်ပါ။ မှတ်မိနိုင်မှုကို စမ်းသပ်ရန် ၎င်းအား စကားလုံးတစ်လုံးကို မှတ်မိစေရန် ပြောပါ
+`cedar`၊ ထို့နောက် သင်ပေးခဲ့သော စကားလုံးမှာ ဘာလဲဟု မေးပါ။ မော်ဒယ်၏ တိကျသော စကားအသုံးအနှုန်း ကွဲပြားနိုင်သည်။
 
-## ဖိုင်များနှင့် ဖွဲ့စည်းပုံ
+- **403:** ဝင်ရောက်ထားသော tenant နှင့် `Cognitive Services OpenAI User` role ကို စစ်ဆေးပါ။
+  role assignment အသစ်များ ပျံ့နှံ့သက်ရောက်ရန် မိနစ်အနည်းငယ် ကြာနိုင်သည်။
+- **404:** endpoint၊ deployment အမည်၊ မော်ဒယ်အခြေအနေနှင့် ရွေးထားသော environment ကို စစ်ဆေးပါ။
+- **429:** စောင့်ပြီး ဒေသဆိုင်ရာ quota ကို စစ်ဆေးပါ။ မအောင်မြင်သော turn များသည် စက်တွင်းမှတ်တမ်းထဲသို့ မဝင်ပါ။
+- **မပြည့်စုံသော တုံ့ပြန်မှု:** output-token ဘတ်ဂျက်ကို တိုးမြှင့်ပါ သို့မဟုတ် content filter များကို စစ်ဆေးပါ။
+- **ရှည်လျားသော စကားဝိုင်း:** ကို အသုံးပြုပါ `clear`။ နမူနာသည် context ကို ဖြတ်တောက်မထားပါ။
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+သင်ယူရန်အတွက် public endpoint များကို ဖွင့်ထားသည်။ hosted service တစ်ခု တည်ဆောက်မီ အက်ပ်အထောက်အထားပြခြင်း၊ ကွန်ရက်
+ထိန်းချုပ်မှုများ၊ အကဲဖြတ်ခြင်း၊ စောင့်ကြည့်ခြင်းနှင့် တည်မြဲသိမ်းဆည်းခြင်းတို့ကို ထည့်သွင်းပါ။
+ဤပရောဂျက်တွင် agent များ၊ အလိုအလျောက် failover သို့မဟုတ် production အတွက် အားဖြည့်ပြင်ဆင်မှုများ မပါဝင်ပါ။
 
-Provision လုပ်ထားသော မော်ဒယ်/ဗားရှင်းနှင့်/စွမ်းရည်ကို ပြောင်းလဲရန်၊ ပုံမှန်တန်ဖိုးများကို
-`infra/main.bicep` တွင် ပြင်ဆင်ပြီး `azd provision`ကို လုပ်ဆောင်ပါ။ `AZURE_OPENAI_MODEL` သင့်
-shell တွင် သတ်မှတ်ခြင်းသည် **ရှိပြီးသား deployment အမည်ကိုသာ**; ရွေးချယ်ပေးသည်။ အခြားမော်ဒယ်တစ်ခုကို ဖြန့်ကျက်ပေးခြင်း မဟုတ်ပါ။
+## ရှင်းလင်းဖယ်ရှားခြင်း
 
-| Runtime variable | ပုံမှန်တန်ဖိုး / ရင်းမြစ် |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | လိုအပ်သည်။ azd ၏ လျှို့ဝှက်မဟုတ်သော output |
-| `AZURE_OPENAI_API_KEY` | လိုအပ်သည်။ Key Vault မှ ရယူပါ |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`; Azure deployment အမည် |
-| `AZURE_OPENAI_MAX_TOKENS` | 800 (စစ်ဆေးမှုအပိုင်းအခြား 1–4096) |
-| `AZURE_OPENAI_TEMPERATURE` | 0.7 (အပိုင်းအခြား 0–2) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | 0.002 USD; ဥပမာအနေဖြင့် မသိမ်းဆည်းထားသော input နှုန်း |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | 0.008 USD; ဥပမာအနေဖြင့် output နှုန်း |
-
-## ကုန်ကျစရိတ်နှင့် လုံခြုံရေးဆိုင်ရာ ကန့်သတ်ချက်များ
-
-ကုန်ကျစရိတ်ပြသချက်သည် **ခန့်မှန်းချက်**, သာဖြစ်ပြီး Azure billing မဟုတ်ပါ။ API တိုကင်
-အသုံးပြုမှုကို သတ်မှတ်ထားသော နှုန်းများဖြင့် မြှောက်တွက်ပြီး cached input လျှော့စျေးများ၊
-ဒေသအလိုက်/SKU ကွာခြားမှုများ၊ အခွန်များ၊ ဈေးနှုန်းပြောင်းလဲမှုများ သို့မဟုတ် မအောင်မြင်ဘဲ/ပြန်လည်ကြိုးစားခဲ့သော ခေါ်ဆိုမှုများကို ထည့်သွင်းတွက်ချက်ခြင်း မရှိပါ။
-အခြားမော်ဒယ် သို့မဟုတ် SKU ကို အသုံးပြုသည့်အခါ **နှုန်းနှစ်ခုစလုံးကို** အစားထိုးသတ်မှတ်ပြီး လက်ရှိ
-[Azure OpenAI ဈေးနှုန်းများ](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
-
-ကို စစ်ဆေးပါ။ ဥပမာအနေဖြင့် တောင်းဆိုချက် ၁၀၀ ခုစီတွင် cache မထားသော input တိုကင် ၅၀၀ နှင့် output တိုကင် ၂၀၀ ကို အသုံးပြုလျှင်
-ပုံမှန်နှုန်းများအရ ကုန်ကျစရိတ်မှာ `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26`.
-Key Vault လုပ်ဆောင်ချက်များနှင့်/သိုလှောင်မှုအတွက် သီးခြားကျသင့်ငွေများရှိသည်။ ပုံသေ $50/လစဉ်
-ကြေးမရှိသလို၊ ဤ template တွင် လက်ခံဝန်ဆောင်မှုပေးထားသော compute လည်း မရှိပါ။
-
-Vault သည် deployment ပြုလုပ်သူ principal အတွက် access policy ကို အသုံးပြုသည်။ ၎င်းသည် RBAC သို့မဟုတ်
-managed identity အက်ပ်လီကေးရှင်း ဥပမာ မဟုတ်ပါ။ သင်ကြားရေးအတွက် public endpoint များနှင့် API key authentication ကို
-အသုံးပြုထားသည်။ ခွင့်ပြုချက်များကို ကန့်သတ်ပြီး ထုတ်လုပ်ရေးအတွက် ပြင်ဆင်အသုံးပြုမီ သင့်လျော်သော identity/နှင့် ကွန်ရက်
-ထိန်းချုပ်မှုများကို ထည့်သွင်းပါ။
-
-## လက်တွေ့လေ့ကျင့်ခန်းများ
-
-### ၁။ Context ကို စစ်ဆေးပြီး ပြန်စပါ
-
-**CLI ကို:** စတင်အသုံးပြုပါ။ **ရည်မှန်းချက်:** မှတ်တမ်းကို လေ့လာပါ။
-“cedar ဆိုတဲ့ စကားလုံးကို မှတ်ထားပါ” ဟု ပြောပြီးနောက် “ဘယ်စကားလုံးကို မှတ်ခိုင်းခဲ့တာလဲ” ဟု မေးပါ။
-ကို လုပ်ဆောင်ပါ `stats`; အောင်မြင်သော အလှည့်နှစ်ခုတွင် အပြန်အလှန်ပေးပို့ထားသော မက်ဆေ့ချ်နှစ်ခုအဖြစ် ရေတွက်သင့်သည်။
-ကို လုပ်ဆောင်ပြီး `clear` နှင့် `stats`ကိုလည်း လုပ်ဆောင်ပါ။ အပြန်အလှန်ပေးပို့ထားသော မက်ဆေ့ချ်အရေအတွက်သည် သုညဖြစ်သင့်ပြီး (တိုကင်စုစုပေါင်းမှာ).
-မော်ဒယ်၏ တိကျသော စကားအသုံးအနှုန်းသည် အမြဲတူညီမည် မဟုတ်ပါ။
-
-### ၂။ တုံ့ပြန်မှုကန့်သတ်ချက်ကို ပြောင်းပါ
-
-**CLI ကို ပိတ်ပါ၊ တူညီသော shell ကို ဆက်လက်အသုံးပြုပါ။:** CLI မှ ထွက်ပါ။
-ကို လုပ်ဆောင်ပြီး `export AZURE_OPENAI_MAX_TOKENS=100`ကို ပြန်စကာ `python src/chat.py`ကို တောင်းဆိုပါ။
-azd အကြောင်း အတိုချုံး ရှင်းပြချက်တစ်ခု မေးပါ။ Banner တွင် 100 ဟု ပြထားကြောင်း စစ်ဆေးပါ။
-ဖြစ်အောင် ပြန်ထားပါ။ `unset AZURE_OPENAI_MAX_TOKENS`တုံ့ပြန်မှုကန့်သတ်ချက်ကို လျှော့ခြင်းသည်
-ပေးပို့ပြီးသား မှတ်တမ်းတိုကင်များကို လျှော့ချပေးမည် မဟုတ်ပါ။
-
-### အဖြစ်များသော ပြဿနာများ
-
-- **Environment variable များ မရှိခြင်း:** provisioning လုပ်ခြင်းသည် shell တန်ဖိုးများကို export မလုပ်ပေးပါ။
-  export အဆင့်များကို ထပ်လုပ်ပါ။ Terminal အသစ်တစ်ခုတွင်လည်း ထပ်မံသတ်မှတ်ရမည်။
-- **Key Vault ကို ဖတ်ရာတွင် 403 အမှား:** Azure CLI ၏ subscription ကို စစ်ဆေးပါ၊/login ဝင်ထားကြောင်းနှင့် principal ကိုလည်း
-  vault access policy ထဲတွင် ထည့်ထားကြောင်း စစ်ဆေးပါ။ Policy ပြောင်းလဲမှုများ အသက်ဝင်ရန် အချိန်ယူနိုင်သည်။
-- **Inference တွင် 404 အမှား:** deployment အမည်၊ endpoint နှင့် deployment အခြေအနေကို စစ်ဆေးပါ။
-- **Inference တွင် 429 အမှား:** နှုန်းကန့်သတ်ချက် ပြန်လည်သတ်မှတ်သည်အထိ စောင့်ပါ။ ဒေသဆိုင်ရာ မော်ဒယ် quota ကို စစ်ဆေးပါ။
-  CLI သည် မအောင်မြင်သော အလှည့်များကို မှတ်တမ်းမှ ဖယ်ရှားပေးသဖြင့် ပြန်ကြိုးစားရာတွင် ၎င်းတို့ကို ထပ်မပွားစေပါ။
-- **Context အရှည်:** ဤနမူနာသည် ရှည်လျားသော စကားဝိုင်းများကို အတိုချုံ့မပေးပါ။ အသုံးပြုရန် `clear`.
-- **မော်ဒယ် မရရှိနိုင်ခြင်း/သက်တမ်းကုန်သွားခြင်း:** လက်ရှိမော်ဒယ်ရရှိနိုင်မှုကို စစ်ဆေးပြီး
-  မော်ဒယ်/ဗားရှင်းနှင့်/SKU ကို အတူတကွ ပြင်ဆင်ပါ။ API ဗားရှင်းနှင့် မော်ဒယ်ဗားရှင်းသည် မတူညီသော သတ်မှတ်ချက်များဖြစ်သည်။
-
-## ရှင်းလင်းခြင်းနှင့် နောက်တစ်ဆင့်များ
+ဤနမူနာ၏ လမ်းညွှန်မှ အတည်မပြုမီ ဖယ်ရှားမည့် ရင်းမြစ်အတိအကျကို စစ်ဆေးပါ-
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-Key Vault ၏ soft-delete ထိန်းသိမ်းကာလမှာ ခုနစ်ရက်ဖြစ်သည်။ Purge လုပ်ရန် သီးခြားခွင့်ပြုချက် လိုအပ်သည်။
-Commit လုပ်ထားသော စမ်းသပ်မှုအစုံ မရှိပါ။ မရှိသော `pytest tests/` command ကို မလုပ်ဆောင်ပါနှင့်။
-ကုဒ်ကို တိုးချဲ့ခြင်းမပြုမီ mocked API စမ်းသပ်မှုများ ထည့်ပါ။
+**ပြောင်းရွှေ့ခြင်း:** ယခင် revision များတွင် API key သုံးသော OpenAI အကောင့်နှင့် Key
+Vault တစ်ခုကို ဖန်တီးခဲ့သည်။ ဤ revision သည် မတူညီသော စကားဝှက်မလိုသော အကောင့်/နှင့် ပရောဂျက် topology ကို ဖန်တီးသည်။
+အသုံးပြုပါ **environment အသစ်တစ်ခု**, ထို့နောက် ပတ်ဝန်းကျင်အဟောင်းကို သီးခြားစစ်ဆေးပြီး ဖယ်ရှားပါ။
+တိုးမြှင့်ပြန်လည်ဖြန့်ချိခြင်းသည် အဟောင်း vault ထဲရှိ/secrets များကို အလိုအလျောက် မဖျက်ပါ။
 
-[Container နမူနာများ](../../../../examples/container-app) · [Retail architecture blueprint](../retail-scenario.md) ·
-[သင်တန်း ပင်မစာမျက်နှာ](../../README.md) · [ပြဿနာတစ်ခု တင်ပြရန်](https://github.com/microsoft/AZD-for-beginners/issues)
+[v1 API နှင့် အထောက်အထားပြခြင်း](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [နမူနာများ အညွှန်း](../README.md) · [သင်တန်း ပင်မစာမျက်နှာ](../../README.md)
 
 ---
 

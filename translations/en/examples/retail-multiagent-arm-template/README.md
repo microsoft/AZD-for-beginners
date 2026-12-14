@@ -13,10 +13,10 @@ There is **no `azure.yaml` or retail application source**.
 
 | Resource | Actual state after provisioning |
 |---|---|
-| Primary Azure OpenAI account | `gpt-4.1-chat` deployment using `gpt-4.1` version `2025-04-14`, `GlobalStandard` |
-| Secondary OpenAI account (optional) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` version `2025-04-14`, `GlobalStandard` |
-| Embeddings account (optional) | `text-embedding-ada-002` version `2`, `Standard`; no indexing pipeline |
-| Grader OpenAI account | `gpt-4.1-grader`, model `gpt-4.1` version `2025-04-14`, `GlobalStandard`; no evaluator |
+| Primary Azure OpenAI account | `chat` deployment using `gpt-6.1-sol` version `2026-09-29`, `GlobalStandard` |
+| Secondary OpenAI account (optional) | `inventory` deployment, model `gpt-5.4-mini` version `2026-03-17`, `GlobalStandard` |
+| Embeddings account (optional) | `embedding` deployment, `text-embedding-3-small` version `1`, `GlobalStandard`; no indexing pipeline |
+| Grader OpenAI account | `grader` deployment, model `gpt-6.1-sol` version `2026-09-29`, `GlobalStandard`; no evaluator |
 | AI Search | Empty service; no index or documents |
 | Storage | Empty `documents` and `uploads` blob containers |
 | Cosmos DB | Serverless account, `chathistory` database, `conversations` container partitioned by `/userId`, 30-day item TTL |
@@ -40,6 +40,8 @@ application functionality, security, availability, or production readiness.
 
 - Bash (Git Bash/WSL on Windows) and
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.11+**, available as `python3`, for read-only model lifecycle/SKU/quota
+  preflight. It uses only Python's standard library.
 - A subscription with permissions to create all listed resources.
 - Check availability of **each model/version/SKU in each selected region** and
   quota for your subscription. The defaults are examples, not guarantees.
@@ -53,7 +55,7 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Default locations: primary `eastus2`, secondary `westus2`, embeddings `francecentral`;
+Default locations: primary `eastus2`, secondary `westus3`, embeddings `francecentral`;
 the grader defaults to the primary region unless `graderLocation` is supplied.
 `--no-multi-region` skips secondary and embeddings accounts; it does not skip the
 grader account.
@@ -80,6 +82,10 @@ guarantee. Premium does not enable zone-redundant Container Apps: that requires
 additional networking design. Basic Search supports vector search, subject to
 service limits; it is not inherently incompatible with vectors.
 
+`GlobalStandard` processing is not confined to the account's region. If you have
+data-residency requirements, select a supported regional/data-zone SKU and update
+both the deployment and its matching preflight checks before use.
+
 ## 🚀 Quick Deployment
 
 Review `azuredeploy.json` and `azuredeploy.parameters.json` first. The commands
@@ -94,9 +100,17 @@ bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
 The script uses paths relative to its own directory, checks login/tools/arguments,
-creates the resource group if absent, validates the deployment, provisions, and
+rejects models not listed as generally available for their region/SKU, checks
+aggregate model capacity against available quota, creates the resource group if
+absent, validates the deployment, provisions, and
 shows non-secret outputs. No `jq`, data population, secret retrieval, or
 post-deployment application setup is required or performed.
+
+Use `--subscription "$SUBSCRIPTION_ID"` to target a subscription without changing
+shared Azure CLI defaults. For a read-only model check, run
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Run its offline regressions with
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 The script's default command-line values override corresponding values in the
 parameters file. Edit the parameters file for settings such as secondary/tertiary
@@ -122,7 +136,7 @@ model lifecycle restrictions. Do not retry blindly: read the failed operation fi
 |---|---|---|
 | `projectName` | Required (`retail` in parameters file) | 3–10 lowercase letters/digits |
 | `location` | Resource group location | Primary region (`eastus2` in parameters file) |
-| `secondaryLocation` | `westus2` | Mini model account region |
+| `secondaryLocation` | `westus3` | Mini model account region |
 | `tertiaryLocation` | `francecentral` | Embeddings account region |
 | `graderLocation` | Primary region | Independent grader account region |
 | `environmentName` | `dev` | `dev`, `staging`, or `prod`; name only, not a hardening toggle |
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Expected: HTTP 200 hello-world page, **not a chat response**. An HTTP error does
 not count as successful verification.
 
-To test actual primary model inference (billable):
+To test all four model deployments with **synthetic inputs only** (billable),
+use the passwordless smoke checker. Your signed-in identity needs an inference
+role such as **Cognitive Services OpenAI User**, scoped to the new accounts or
+their dedicated group. Management-plane permission alone does not grant model
+inference. The template does not assign that role for you.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Expected: JSON with `choices` and `usage`. The deployment name is
-`gpt-4.1-chat`, not the underlying model name `gpt-4.1`.
+Run this from this sample directory after a **multi-region** deployment. The
+single-region quick start intentionally skips inventory and embeddings, so it
+cannot pass this four-deployment check. Set `SUBSCRIPTION_ID` and `RG` privately;
+do not commit their values or deployment output.
+
+Expected: completed chat/inventory/grader checks with positive token usage and
+two finite, nonzero, 1,536-dimension embedding vectors. The inventory check uses
+a made-up product and verifies its SKU. The checker uses short-lived Entra
+tokens in memory, never retrieves API keys, refuses redirects, and does not
+print endpoints, resource identifiers, model text, or embedding values.
+
+Responses requests set `store: false`; this does not disable Azure's applicable
+service logging or abuse-monitoring policies. Azure receives the synthetic test
+requests, and `GlobalStandard` processing can occur outside the account region.
+Reasoning tokens count toward the output limit; an incomplete response is a
+failed check, not a successful HTTP-only test. These are deployment smoke tests,
+not evidence of an implemented agent, inventory integration, retrieval pipeline,
+or cross-region failover.
 
 ## 🔧 Post-Deployment: Next Steps
 
@@ -202,8 +228,13 @@ See the [architecture blueprint](../retail-scenario.md) for design boundaries.
 
 ## Troubleshooting and security boundaries
 
-- **Model unavailable:** verify model/version/SKU, region, and subscription quota;
-  the script does not preflight model catalogs.
+- **Model unavailable:** update model/version/SKU and region together. The script
+  stops before resource creation if lifecycle, SKU, or quota cannot be confirmed.
+  Direct `az deployment` commands bypass the script's model preflight.
+- **Search regional capacity:** `InsufficientResourcesAvailable` can occur even
+  after ARM validation succeeds. Inspect the failed deployment operation; model
+  quota checks do not reserve Search capacity. Use an approved supported region
+  or retry only after capacity changes, and remove partial test resources.
 - **Monitoring disabled:** the environment log destination is `none`, not an
   invalid empty Log Analytics configuration.
 - **Placeholders only:** `/chat`, agent evaluation, and file ingestion do not exist.

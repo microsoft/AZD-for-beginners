@@ -1,37 +1,39 @@
-# Luku 3: Konfigurointi ja todennus
+# Luku 3: Määritys ja todennus
 
-**📚 Kurssi**: [AZD Aloittelijoille](../../README.md) | **⏱️ Kesto**: 90-150 minuuttia sisältäen integraatioharjoituksen | **⭐ Vaativuus**: Keskitaso
+**📚 Kurssi**: [AZD for Beginners](../../README.md) | **⏱️ Kesto**: 90–150 minuuttia, sisältäen integraatioharjoituksen | **⭐ Vaativuus**: Keskitaso
 
 ---
 
 ## Yleiskatsaus
 
-Tässä luvussa käsitellään ympäristön konfigurointia, todennusmalleja ja turvallisuuden parhaita käytäntöjä Azure Developer CLI:n käyttöönotossa.
+Tässä luvussa käsitellään ympäristön määritystä, todennusmalleja ja Azure Developer CLI -käyttöönottojen tietoturvan parhaita käytäntöjä.
 
-> Komento- ja konfiguraatiotarkastelun kohde: `azd 1.37.2` (marraskuu 2026). Tarkastelun aikana ei suoritettu live-Azure-järjestelmän käyttöönottoa.
+> **Tarkastelun laajuus:** Luvun komennot tarkistettiin suhteessa `azd 1.37.2` marraskuussa.
+> Erillinen [joulukuun esimerkkien validointi](../../examples/VALIDATION.md) käyttää
+> `azd 1.40.2` ja sisältää valikoituja Azure-ympäristössä tehtäviä tarkistuksia, ei jokaista oppitunnin osaa.
 
 ## Oppimistavoitteet
 
-Kun olet suorittanut tämän luvun, osaat:
-- Hallita AZD-konfiguraation hierarkiaa
-- Hallita useita ympäristöjä (kehitys, testi, tuotanto)
-- Toteuttaa turvallinen todennus hallituilla identiteeteillä
-- Konfiguroida ympäristökohtaiset asetukset
+Tämän luvun suoritettuasi osaat:
+- Hallitse AZD-määrityshierarkiaa
+- Hallitse useita ympäristöjä (kehitys, staging, tuotanto)
+- Ota käyttöön suojattu todennus hallituilla identiteeteillä
+- Määritä ympäristökohtaiset asetukset
 
 ---
 
 ## 📚 Oppitunnit
 
-| # | Oppitunti | Kuvaus | Kesto |
+| # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
-| 1 | [Konfigurointiohje](configuration.md) | Ympäristön asetus ja hallinta | 30 min |
-| 2 | [Todennus ja turvallisuus](authsecurity.md) | Hallitun identiteetin ja RBAC-mallit | 30 min |
+| 1 | [Määritysopas](configuration.md) | Ympäristöjen käyttöönotto ja hallinta | 30 min |
+| 2 | [Todennus ja tietoturva](authsecurity.md) | Hallittujen identiteettien ja RBAC:n mallit | 30 min |
 
 ---
 
-## 🚀 Nopeasti alkuun
+## 🚀 Pika-aloitus
 
-Suorita komennot **jo alustetun azd-sovelluksen** juurihakemistosta, ei kurssin repositoriosta. Käytä vapaana olevia ympäristönimiä, jos ne ovat jo käytössä.
+Suorita komento **jo alustetun azd-sovelluksen juuresta**, älä kurssin tietovarastosta. Käytä käyttämättömiä ympäristönimiä, jos nämä nimet ovat jo käytössä.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` on havainnollistava: se vaikuttaa infrastruktuuriin vain, jos mallipohjasi käyttää sitä nimenomaisesti. Tavalliset `azd env set` arvot tallennetaan paikallisesti selväkielisinä; ne eivät ole turvallista salasanavarastoa.
+`SKU_NAME` on havainnollistava: se vaikuttaa infrastruktuuriin vain, jos mallisi käyttää sitä nimenomaisesti. Tavalliset `azd env set` arvot tallennetaan paikallisesti selkokielisinä; ne eivät ole turvallinen salaisuuksien tallennuspaikka.
 
 ---
 
-## 🔧 Konfiguraation hierarkia
+## 🔧 Määrityshierarkia
 
-Pidä kolme eri konfiguraatiotasoa erillään: globaalit asetukset (`azd config`), projektirakenne (`azure.yaml`) ja ympäristökohtaiset arvot (`azd env`). Liput ohittavat vain ne asetukset, joita ne tukevat; ei ole olemassa yleistä päällekkäistä kerrosta, joka asettaisi mielivaltaisia ympäristömuuttujia `azure.yaml`:n tai Bicepin päälle.
+Pidä kolme erillistä määrityspintaa erillään: yleiset asetukset (`azd config`), projektin rakenne (`azure.yaml`), ja ympäristökohtaiset arvot (`azd env`). Liput ohittavat vain ne asetukset, joita ne todella tukevat; mielivaltaisia ympäristömuuttujia ei voi siirtää yleisesti `azure.yaml` tai Bicepiin.
 
 ---
 
-## 🔐 Turvallisuuden parhaat käytännöt
+## 🔐 Tietoturvan parhaat käytännöt
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -82,18 +84,18 @@ az login
 
 ---
 
-## 🔗 Navigointi
+## 🔗 Siirtyminen
 
 | Suunta | Luku |
 |-----------|---------|
-| **Edellinen** | [Luku 2: tekoälyn kehitys](../chapter-02-ai-development/README.md) |
+| **Edellinen** | [Luku 2: Tekoälykehitys](../chapter-02-ai-development/README.md) |
 | **Seuraava** | [Luku 4: Infrastruktuuri](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Aiheeseen liittyvät materiaalit
+## 📖 Aiheeseen liittyviä resursseja
 
-- [Esijakelutarkastukset](../chapter-06-pre-deployment/README.md)
+- [Käyttöönottoa edeltävät tarkistukset](../chapter-06-pre-deployment/README.md)
 - [Vianmääritys](../chapter-07-troubleshooting/common-issues.md)
 
 ---

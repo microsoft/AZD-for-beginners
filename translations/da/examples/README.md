@@ -1,50 +1,64 @@
-# Eksempler — engelsk kildetekst og Azure-eksempler
+# Eksempler — engelsk kilde og Azure-eksempler
 
 Dette er læringseksempler, ikke produktionsgodkendte applikationer. Læs hvert
-eksempels forudsætninger, begrænsninger, omkostninger og instruktioner til oprydning, før du
-kører kommandoer. Tilgængelighed og kvoter i Azure skal kontrolleres i dit abonnement.
+eksempels forudsætninger, begrænsninger, omkostninger og oprydningsinstruktioner, før du
+kører kommandoer. Tjek tilgængelighed og kvoter for Azure i dit abonnement.
 
-- [Kursusoversigt](../README.md)
+- [Kursusforside](../README.md)
 - [Installation](../docs/chapter-01-foundation/installation.md)
 - [Fejlfinding](../docs/chapter-07-troubleshooting/common-issues.md)
 
 ## Hvad der faktisk findes lokalt
 
-Der er **fire applikationseksempler** og **ét infrastrukturskelet**:
+Der findes **fire applikationseksempler** og **ét infrastrukturskelet**:
 
 | Eksempel | Lokal implementering | Læringsfokus | Niveau |
 |---|---|---|---|
-| [Enkel Flask-API](../../../examples/container-app/simple-flask-api) | Flask CRUD-API, Dockerfile, Bicep, `azure.yaml` | Containerudrulning, probes, logfiler | Begynder |
+| [Enkel Flask-API](../../../examples/container-app/simple-flask-api) | Flask CRUD-API, Dockerfile, Bicep, `azure.yaml` | Containerudrulning, prober, logfiler | Begynder |
 | [Mikrotjenester med to tjenester](../../../examples/container-app/microservices) | Node.js-gateway og skrivebeskyttet Python-produkttjeneste, Dockerfiles, Bicep, `azure.yaml` | Intern HTTPS-kommunikation, uafhængig skalering | Mellemniveau |
 | [Databaseapp](../../../examples/database-app) | Flask-læse-API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL-forbindelse, initialisering, logfiler | Mellemniveau |
-| [Azure OpenAI-chat](../../../examples/azure-openai-chat) | Lokal Python-CLI, Azure OpenAI- og Key Vault-Bicep, kun infrastruktur `azure.yaml` | Klargøring af model, chathistorik, estimater af antal tokens | Mellemniveau |
-| [Detailhandelsinfrastruktur](../../../examples/retail-multiagent-arm-template) | ARM-skabelon, parametre, Bash-udrulningsscript; **kun hello-world-containere** | Infrastruktur til en fremtidig multiagentapplikation | Avanceret |
+| [Azure OpenAI-chat](../../../examples/azure-openai-chat) | Lokal Python-CLI, adgangskodefri Foundry-konto/projekt/model-Bicep, kun infrastruktur `azure.yaml` | Entra-godkendelse, v1 Responses, chathistorik | Mellemniveau |
+| [Detailhandelsinfrastruktur](../../../examples/retail-multiagent-arm-template) | ARM-skabelon, parametre, Bash-udrulningsscript; **kun hello-world-containere** | Infrastruktur til en fremtidig applikation med flere agenter | Avanceret |
 
-Det [detailhandelsscenarie](retail-scenario.md) er en **arkitekturplan**, og ikke en
-komplet multiagentimplementering. Der medfølger ingen detailhandelsagentkode, chatfrontend, router-
-API, søgedatapipeline, evaluerings-CLI, automatisk failover eller produktions-
-hærdning. Disse dele skal designes, bygges og testes separat.
+Det [detailhandelsscenarie](retail-scenario.md) er en **arkitekturplan**, ikke en
+komplet implementering med flere agenter. Ingen kode til detailhandelsagenter, chatfrontend, router
+API, datapipeline til søgning, evaluerings-CLI, automatisk failover eller produktionsmæssig
+hærdning er inkluderet. Dette skal designes, bygges og testes separat.
 
 Den [mikrotjenesteoversigt](microservices/README.md) henviser til det kørbare
 eksempel med to tjenester; det er ikke en ekstra udrulningsmappe.
 
+## Hvad der er blevet valideret
+
+Valideringsrapporten fra [10. december 2026](VALIDATION.md) angiver de præcise kontroller
+for hver lokal applikation med azd 1.40.2. De omfatter reelle HTTP-kontroller,
+modelkald uden adgangskode, SQL-persistens- og administreret identitet-kontroller samt
+telemetri på tværs af tjenester, hvor dette er implementeret. Chatapplikationen er fortsat en
+lokal CLI, der kalder Azure, ikke en hostet webapplikation.
+
+Detailhandelsløsningen har dokumentation for vellykket inferens af lagerbeholdning og indlejringer, men dens
+komplette scaffold til flere regioner er stadig blokeret, og der leveres ingen fungerende agentapplikation
+Der gennemføres også en fuld bygning af dev-container-afbildningen, med en dokumenteret
+standardbegrænsning for pakkenetværket efter oprettelsen. Betragt en kildebygning, en afbildningsbygning,
+en kontrol af en aktiv tjeneste og en komplet Azure-udrulning som forskellige resultater.
+
 ## Anbefalet læringsforløb
 
-1. Udrul Flask-API'et, og verificer `/health` og CRUD-handlinger.
-2. Udrul databaseappen, og verificer de fem forudindlæste produkter.
-3. Udrul eksemplet med to tjenester, og verificer forespørgsler fra gateway til produkt.
+1. Udrul Flask-API'en, og kontrollér `/health` og CRUD-handlinger.
+2. Udrul databaseappen, og kontrollér dens fem forhåndsindlæste produkter.
+3. Udrul eksemplet med to tjenester, og kontrollér forespørgsler fra gateway til produkt.
 4. Klargør chatressourcerne, og kør den interaktive CLI **lokalt**.
 5. Undersøg detailhandelsplanen, når du har gennemført de fungerende eksempler.
 
 Afsæt cirka 30–60 minutter pr. applikationseksempel, inklusive forudsætninger og
 verifikation. Implementering af detailhandelsløsningen er et separat udviklingsprojekt, ikke en
 workshop på 30 minutter. Det tager cirka 2–3 timer at læse om arkitekturen; implementering
-og klargøring til produktion kan tage betydeligt længere end de vejledende
+og produktionsklargøring kan tage betydeligt længere end de vejledende
 80–120 udviklingstimer, der er angivet i vejledningen.
 
 ## Hurtig start
 
-Kør følgende fra roden af repository'et for det første containereksempel:
+Fra rodmappen i repository'et for det første containereksempel:
 
 ```bash
 cd examples/container-app/simple-flask-api
@@ -56,53 +70,62 @@ curl --fail-with-body "${API_URL}/health"
 ```
 
 Forventet: HTTP 200 og JSON, der indeholder `"status": "healthy"`.
-Du skal have Docker kørende for at bygge den lokale container.
+Du skal have Docker kørende for at bygge containeren lokalt.
 
-Følg [chat-README-filen](azure-openai-chat/README.md)for chat: brug
-`azd provision`, indlæs API-nøglen fra Key Vault i den aktuelle shell, installér
-`src/requirements.txt`og kør `python src/chat.py`. Der findes ingen hostet chattjeneste.
+For chat skal du følge [chat-README-filen](azure-openai-chat/README.md): brug
+`azd provision`, indlæs endpointet, som ikke er hemmeligt, fra/udrulningens outputs, log ind med
+Azure CLI, installér `src/requirements.txt`og kør `python src/chat.py`.
+Der findes ingen hostet chattjeneste og ingen API-nøgle, der skal hentes.
 
-Brug [ARM-vejledningen](retail-multiagent-arm-template/README.md).
-til detailhandelsløsningen. `azure.yaml` Den har ingen **og bliver** hverken udrullet eller fjernet med `azd up`/`azd down`.
+For detailhandelsløsningen skal du bruge [ARM-vejledningen](retail-multiagent-arm-template/README.md).
+Den har ingen `azure.yaml` og er **ikke** udrullet eller fjernet med `azd up`/`azd down`.
 
 ## Omkostninger og begrænsninger
 
-- Alle udrulninger opretter Azure-ressourcer, der faktureres for. Skalering til nul gælder kun
+- Alle udrulninger opretter Azure-ressourcer, der faktureres. Skalering til nul gælder kun for
   appens beregningsressourcer; den fjerner ikke omkostninger til registre, databaser, lager, søgning eller logfiler.
 - De præcise priser afhænger af region, valuta, trafik, model-/SKU og opbevaringsperiode.
   Brug [Azuress prisberegner](https://azure.microsoft.com/pricing/calculator/)
   før udrulning, og konfigurer et budget i Azure Cost Management.
-- Flask CRUD-data gemmes i hukommelsen, er begrænset til én worker og som standard højst én replika.
-  Dataene forsvinder ved genstart eller skalering til nul. Dette er ikke persistent lagring.
-- Produktsmikrotjenesten eksponerer kun GET-slutpunkter. Der medfølger ingen ordre- eller bruger-
-  tjeneste, database, Service Bus, C#, eller Go-implementering.
+- Flask CRUD-dataene ligger i hukommelsen, er begrænset til én worker og som standard
+  højst én replika. Dataene forsvinder ved genstart eller skalering til nul. Dette er ikke varig lagring.
+- Der er ingen ordre- eller bruger
+  tjeneste, database, Service Bus, C##- eller Go-implementering inkluderet.
 - Application Insights-ressourcer instrumenterer ikke automatisk alle applikationer.
-  Se det enkelte eksempel for at få oplysninger om den telemetri, der faktisk udsendes.
+  Se hvert eksempel for oplysninger om den telemetri, der faktisk udsendes.
 - Eksemplerne implementerer ikke applikationsgodkendelse. Tilføj identitet, autorisation,
   persistent lagring, netværkskontroller, tests og driftsprocedurer før produktion.
 
-## Eksterne Azure-eksempler — klones separat
+## Eksterne Azure-eksempler — klon separat
 
-Disse links henviser til separate repositories, **ikke lokale eksempler**.
-Deres vedligeholdere står for instruktioner til opsætning, implementering, afhængigheder og omkostninger.
+Disse links henviser til separate repositories, **ikke til lokale eksempler**.
+Vedligeholderne af dem står for installationsvejledninger, implementering, afhængigheder og omkostninger.
 
 | Eksempel | Fokus |
 |---|---|
-| [Node.js + MongoDB-opgaveliste](https://github.com/Azure-Samples/todo-nodejs-mongo) | Node.js-applikation med database |
-| [C# + SQL-opgaveliste](https://github.com/Azure-Samples/todo-csharp-sql) | C# og Azure SQL |
+| [Todo-app med Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) | Node.js-applikation med database |
+| [C# + SQL-todo](https://github.com/Azure-Samples/todo-csharp-sql) | C# og Azure SQL |
 | [Static Web Apps + Functions](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) | Statisk frontend med C# Functions og SQL |
-| [Python Functions + MongoDB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | Python-serverløs applikation |
-| [Container Apps-butik-API](https://github.com/Azure-Samples/container-apps-store-api-microservice) | Containeriseret butiksbackend |
-| [Hurtig start med AI-chat](https://github.com/Azure-Samples/get-started-with-ai-chat) | AI-chatapplikation |
-| [Hurtig start med AI-agenter](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agentapplikation |
+| [Python Functions + MongoDB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) | Serverløs Python-applikation |
+| [Container Apps-butik-API](https://github.com/Azure-Samples/container-apps-store-api-microservice) | Containeriseret backend til butik |
+| [Hurtig start på AI-chat](https://github.com/Azure-Samples/get-started-with-ai-chat) | AI-chatapplikation |
+| [Hurtig start på AI-agenter](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agentapplikation |
 | [Søge- og OpenAI-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG med søgning og kildehenvisninger |
-| [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Eksempel på samtalebaseret AI |
+| [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Eksempel på konversations-AI |
 | [Java på Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java-mikrotjenester |
 
-Find flere projekter i [AZD-skabelongalleriet](https://azure.github.io/awesome-azd/).
-Antag ikke, at et eksternt projekt understøtter `azd` uden at kontrollere dets aktuelle README-fil.
+**Status i de oprindelige repositories kontrolleret 10. december 2026:** de fire `todo-*` repositories
+og `contoso-chat` i denne tabel er **arkiveret**. Behold dem kun som historiske
+referencer, ikke som aktuelle udgangspunkter for udrulning. De fem andre repositories
+er ikke arkiveret. Den [fastlåste opfølgning](VALIDATION.md#external-source-pins-and-validation-scope)
+registrerer 11 gennemførte kontroller af komponentbygninger og/tests ud af 20, herunder alternative
+offentlige pakkeoverførsler. Ni enheder er fortsat blokeret; ingen af disse eksterne
+applikationer fik en ny Azure-udrulning i denne revision.
 
-## Repositorystruktur
+Find flere projekter i [AZD-skabelongalleriet](https://azure.github.io/awesome-azd/).
+Gå ikke ud fra, at et eksternt projekt understøtter `azd` uden at kontrollere dets aktuelle README-fil.
+
+## Repository-struktur
 
 ```text
 examples/
@@ -116,29 +139,31 @@ examples/
 └── retail-scenario.md               # Architecture blueprint
 ```
 
-Der findes ingen fælles `configurations/`, `scripts/`, eller testmappe, som denne oversigt lover
-. Faktiske filer og forslag til valgfrie udvidelser er angivet i hver vejledning.
+Der findes ingen fælles `configurations/`, `scripts/`, eller testmappe, som dette indeks lover
+. De faktiske filer og forslag til valgfrie udvidelser beskrives i hver vejledning.
 
 ## Oprydning
 
-Kør denne kommando for de fire AZD-eksempler **fra den valgte eksempels mappe**:
+For de fire AZD-eksempler skal du køre dette **fra den valgte eksempelmapp**:
 
 ```bash
 azd down
 ```
 
-Gennemgå bekræftelsen på sletning. For detailhandelsløsningen skal du kun slette den dedikerede ressourcegruppe,
+Gennemgå bekræftelsesprompten for sletning. For detailhandelsløsningen skal du kun slette den dedikerede ressourcegruppe
 du har oprettet, ved at følge instruktionerne i dens ARM-vejledning. Kontrollér Azure Cost Management
-efter oprydning; faktureringsdata kan blive tilgængelige senere.
+efter oprydningen; faktureringsdata kan ankomme senere. Kontrollér, at sletningen er fuldført,
+og ikke blot indsendt. Fjern ikke genbrugte Foundry-projekter, og ryd ikke
+soft-slettede elementer uden særskilt ejerskabsgennemgang og udtrykkelig godkendelse.
 
 ## Bidrag
 
-Medtag kildekode, infrastruktur, udrulningskonfiguration, brugbare trin til opsætning og
-verifikation, begrænsninger og instruktioner til oprydning for hvert applikations-
-eksempel. Markér tydeligt materiale, der kun beskriver arkitekturen, og ufuldstændige kodestykker.
+Medtag kildekode, infrastruktur, udrulningskonfiguration, brugbare installations- og
+verifikationstrin, begrænsninger og oprydningsinstruktioner for hvert applikations-
+eksempel. Mærk tydeligt materiale, der kun beskriver arkitekturen, og ufuldstændige kodestumper.
 Påstå ikke, at noget er produktionsklart, uden udrulnings-, funktions- og driftstests.
 
-[Ofte stillede spørgsmål](../resources/faq.md) · [Studievejledning](../resources/study-guide.md) ·
+[OSS](../resources/faq.md) · [Studievejledning](../resources/study-guide.md) ·
 [Rapportér et problem](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---

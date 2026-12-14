@@ -1,22 +1,24 @@
 # Kapitola 4: Infrastruktura jako kód a nasazení
 
-**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 2-3 hodiny čtení; vyhraďte si více času na cvičení s nasazením | **⭐ Složitost**: Středně pokročilý
+**📚 Kurz**: [AZD pro začátečníky](../../README.md) | **⏱️ Délka**: 2–3 hodiny čtení; na cvičení s nasazením si vyhraďte více času | **⭐ Složitost**: Středně pokročilá
 
 ---
 
 ## Přehled
 
-Tato kapitola pokrývá vzory Infrastruktury jako kódu (IaC) s šablonami Bicep, poskytování zdrojů a strategie nasazení pomocí Azure Developer CLI.
+Tato kapitola se zabývá infrastrukturou jako kódem (IaC) – vzory s šablonami Bicep, zřizováním prostředků a strategiemi nasazení pomocí Azure Developer CLI.
 
-> Cíl přezkumu příkazů a konfigurací: `azd 1.37.2` (listopad 2026). Naživo nebylo během přezkumu provedeno poskytování služby Azure.
+> **Rozsah kontroly:** Příkazy v této kapitole byly zkontrolovány oproti `azd 1.37.2` v listopadu.
+> Samostatná [prosincová validace ukázek](../../examples/VALIDATION.md) používá
+> `azd 1.40.2` a zahrnuje vybrané živé kontroly Azure, nikoli každý fragment lekce.
 
-## Cíle učení
+## Cíle výuky
 
-Po dokončení této kapitoly budete:
-- Rozumět struktuře a syntaxi šablon Bicep
-- Poskytovat zdroje Azure s použitím `azd provision`
+Po dokončení této kapitoly budete umět:
+- Porozumět struktuře a syntaxi šablon Bicep
+- Zřizovat prostředky Azure pomocí `azd provision`
 - Nasazovat aplikace pomocí `azd deploy`
-- Implementovat strategie modrozeleného (blue-green) a postupného (rolling) nasazení
+- Implementovat strategie nasazení blue-green a postupného nasazování
 
 ---
 
@@ -24,20 +26,21 @@ Po dokončení této kapitoly budete:
 
 | # | Lekce | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Zajištění zdrojů](provisioning.md) | Správa zdrojů Azure s AZD | 45 min |
-| 2 | [Průvodce nasazením](deployment-guide.md) | Strategie nasazení aplikací | 45 min |
-| 3 | [Vytváření vlastní šablony](custom-templates.md) | Vytváření a publikování opakovaně použitelných azd šablon | 30 min |
+| 1 | [Zřizování prostředků](provisioning.md) | Správa prostředků Azure pomocí AZD | 45 min |
+| 2 | [Průvodce nasazením](deployment-guide.md) | Strategie nasazování aplikací | 45 min |
+| 3 | [Vytvoření vlastní šablony](custom-templates.md) | Vytváření a publikování opakovaně použitelných šablon azd | 30 min |
 
 ---
 
-## 🚀 Rychlý start
+## 🚀 Rychlý začátek
+
+V kořenovém adresáři úložiště použijte udržovanou ukázkovou aplikaci Flask se spuštěným Dockerem.
+Nejprve zobrazte náhled a poté zřiďte prostředky a nasaďte aplikaci pouze ve vámi zvoleném výukovém prostředí.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,9 +51,14 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Případně, `azd up` kombinuje zřizování a nasazení; nespouštějte jej jako
+další povinný krok. Po ověření zkontrolujte `azd down` a potvrďte
+odstranění prostředků vybraného prostředí.
 
 ---
 
@@ -76,10 +84,10 @@ my-project/
 | Příkaz | Popis |
 |---------|-------------|
 | `azd init` | Inicializovat projekt |
-| `azd provision` | Vytvořit zdroje Azure |
+| `azd provision` | Vytvořit prostředky Azure |
 | `azd deploy` | Nasadit kód aplikace |
-| `azd up` | poskytování + nasazení |
-| `azd down` | Odstranit všechny zdroje |
+| `azd up` | zřizování + nasazení |
+| `azd down` | Zkontrolovat a odstranit spravované prostředky vybraného prostředí |
 
 ---
 
@@ -88,14 +96,14 @@ my-project/
 | Směr | Kapitola |
 |-----------|---------|
 | **Předchozí** | [Kapitola 3: Konfigurace](../chapter-03-configuration/README.md) |
-| **Další** | [Kapitola 5: Víceagentní řešení](../chapter-05-multi-agent/README.md) |
+| **Další** | [Kapitola 5: Řešení s více agenty](../chapter-05-multi-agent/README.md) |
 
 ---
 
 ## 📖 Související zdroje
 
 - [Kontroly před nasazením](../chapter-06-pre-deployment/README.md)
-- [Příklady kontejnerových aplikací](../../examples/container-app/README.md)
+- [Příklady aplikací Container Apps](../../examples/container-app/README.md)
 - [Příklad databázové aplikace](../../examples/database-app/README.md)
 
 ---

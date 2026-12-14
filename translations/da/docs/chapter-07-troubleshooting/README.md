@@ -1,21 +1,24 @@
-# Kapitel 7: Fejlfinding & Debugging
+# Kapitel 7: Fejlfinding og debugging
 
-**📚 Kursus**: [AZD for Begyndere](../../README.md) | **⏱️ Varighed**: 1-1,5 timer | **⭐ Sværhedsgrad**: Mellem
+**📚 Kursus**: [AZD for begyndere](../../README.md) | **⏱️ Varighed**: 1-1,5 timer | **⭐ Sværhedsgrad**: Mellemniveau
 
 ---
 
 ## Oversigt
 
-Dette kapitel hjælper dig med at diagnosticere og løse almindelige problemer, når du arbejder med Azure Developer CLI. Fra implementeringsfejl til AI-specifikke problemer.
+Dette kapitel hjælper dig med at diagnosticere og løse almindelige problemer, når du arbejder med Azure Developer CLI. Fra fejl under udrulning til AI-specifikke problemer.
 
-> Kommando vejledning gennemgået i forhold til den udgivne `azd 1.37.2` reference. Cloud-implementeringer blev ikke udført. Erstat eksempler på ressource-navne og ID'er før brug af kommandoer.
+> **Gennemgangens omfang:** Kapitlets vejledning om kommandoer blev gennemgået i forhold til `azd 1.37.2`
+> i november. Den separate [validering af eksempler i december](../../examples/VALIDATION.md)
+> bruger `azd 1.40.2` og registrerer faktiske tjenestefejl og begrænsninger.
+> Erstat eksempler på ressourcenavne og id'er; offentliggør aldrig rå private diagnosticeringsdata.
 
 ## Læringsmål
 
-Ved at gennemføre dette kapitel vil du:
-- Diagnosticere almindelige AZD implementeringsfejl
-- Debugge godkendelses- og tilladelsesproblemer
-- Løse AI service-forbindelsesproblemer
+Når du har gennemført dette kapitel, kan du:
+- Diagnosticere almindelige fejl ved AZD-udrulning
+- Fejlfinde problemer med godkendelse og tilladelser
+- Løse problemer med forbindelsen til AI-tjenester
 - Bruge Azure Portal og CLI til fejlfinding
 
 ---
@@ -24,15 +27,15 @@ Ved at gennemføre dette kapitel vil du:
 
 | # | Lektion | Beskrivelse | Tid |
 |---|--------|-------------|------|
-| 1 | [Almindelige Problemer](common-issues.md) | Hyppigt forekommende problemer | 30 min |
-| 2 | [Debugging Guide](debugging.md) | Trin-for-trin debugging strategier | 45 min |
-| 3 | [AI Fejlfinding](ai-troubleshooting.md) | AI-specifikke problemer | 30 min |
+| 1 | [Almindelige problemer](common-issues.md) | Ofte forekommende problemer | 30 min. |
+| 2 | [Fejlfindingsvejledning](debugging.md) | Trinvis fejlfindingsstrategi | 45 min. |
+| 3 | [Fejlfinding af AI](ai-troubleshooting.md) | AI-specifikke problemer | 30 min. |
 
 ---
 
-## 🚨 Hurtige Løsninger
+## 🚨 Hurtige løsninger
 
-### Godkendelsesproblemer
+### Problemer med godkendelse
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Implementeringsfejl
+### Fejl ved klargøring
 ```bash
 azd show
 azd monitor --logs
@@ -51,7 +54,7 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Ressourcekonflikter
-Undersøg først den eksisterende ressource og implementeringsfejl. Slet ikke et delt eller produktionsmiljø for at løse en navnekonflikt. For et **nyt engangs-miljø**, brug et unikt navn:
+Undersøg først den eksisterende ressource og fejlene ved udrulningen. Slet ikke et delt produktionsmiljø for at løse en navnekonflikt. Til et **nyt, midlertidigt miljø**, skal du bruge et entydigt navn:
 
 ```bash
 azd env new different-name
@@ -65,24 +68,24 @@ az vm list-usage --location eastus --output table
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Ændring af `AZURE_LOCATION` flytter ikke eksisterende ressourcer og kan forårsage lokalitetskonflikter ved genimplementering.
+Ændring af `AZURE_LOCATION` flytter ikke eksisterende ressourcer og kan medføre placeringskonflikter ved genudrulning.
 
 ---
 
-## 📋 Fejlkode Reference
+## 📋 Reference over fejlkoder
 
 | Fejl | Årsag | Løsning |
 |-------|-------|----------|
 | `AuthenticationError` | Ikke logget ind | `azd auth login` |
-| `ResourceNotFound` | Manglende ressource | Tjek ressourcenavne |
-| `QuotaExceeded` | Abonnementsgrænser | Anmod om forøgelse af kvote |
-| `InvalidTemplate` | Bicep syntaksfejl | `az bicep build` |
-| `Conflict` | Ressource eksisterer | Brug nyt navn eller slet |
-| `Forbidden` | Utilstrækkelige tilladelser | Tjek RBAC-roller |
+| `ResourceNotFound` | Ressource mangler | Kontrollér ressourcenavne |
+| `QuotaExceeded` | Abonnementsgrænser | Anmod om en kvoteforøgelse |
+| `InvalidTemplate` | Bicep-syntaksfejl | `az bicep build` |
+| `Conflict` | Ressourcen findes | Brug et nyt navn, eller slet ressourcen |
+| `Forbidden` | Utilstrækkelige tilladelser | Kontrollér RBAC-roller |
 
 ---
 
-## 🔄 Nulstilling og Gendannelse
+## 🔄 Nulstilling og gendannelse
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-En hård nulstilling sletter data og kan ændre endpoints. Lav backup først og gennemgå de interaktive slettemeldinger. `--force --purge` er kun passende for engangs-miljøer, når irreversible sletninger er tilsigtede.
+En fuld nulstilling sletter data og kan ændre slutpunkter. Tag en sikkerhedskopi først, og gennemgå de interaktive sletteprompter. `--force --purge` er kun passende for midlertidige miljøer, hvor det er hensigten at foretage en uigenkaldelig sletning.
 
 ---
 
@@ -101,16 +104,16 @@ En hård nulstilling sletter data og kan ændre endpoints. Lav backup først og 
 
 | Retning | Kapitel |
 |-----------|---------|
-| **Forrige** | [Kapitel 6: Forud-implementering](../chapter-06-pre-deployment/README.md) |
+| **Forrige** | [Kapitel 6: Før udrulning](../chapter-06-pre-deployment/README.md) |
 | **Næste** | [Kapitel 8: Produktion](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Relaterede Ressourcer
+## 📖 Relaterede ressourcer
 
-- [Forud-implementeringskontroller](../chapter-06-pre-deployment/preflight-checks.md)
-- [Konfigurationsguide](../chapter-03-configuration/configuration.md)
-- [AZD GitHub Issues](https://github.com/Azure/azure-dev/issues)
+- [Kontroller før udrulning](../chapter-06-pre-deployment/preflight-checks.md)
+- [Konfigurationsvejledning](../chapter-03-configuration/configuration.md)
+- [AZD-problemer på GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---
 

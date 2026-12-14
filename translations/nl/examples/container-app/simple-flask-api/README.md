@@ -28,12 +28,12 @@ vraagt om gedeelde persistente opslag. De API heeft geen authenticatie of autori
 ## Vereisten
 
 - [Huidige stabiele azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (uitgebrachte versie ten tijde van review: 1.37.2).
+  (gevalideerde release ten tijde van beoordeling, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) voor verificatie.
-- Docker met draaiende daemon; vereist voor de standaard lokale image-build.
-- Azure-abonnement, rechten voor resource-creatie en regionaal quotum Container Apps.
-- Bash voor onderstaande commando’s (of gelijkwaardige PowerShell).
-- Python 3.11 voor optionele lokale ontwikkeling.
+- Docker met de daemon actief; dit is vereist voor de standaard lokale imagebuild.
+- Azure-abonnement, machtigingen voor het maken van resources en het toewijzen van rollen, en regionale quota voor Container Apps.
+- Bash voor de onderstaande opdrachten (of gelijkwaardige PowerShell).
+- Python 3.15 voor optionele lokale ontwikkeling.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Aanvangsprovisioning gebruikt een publieke hello-world image die luistert op poo
 service-uitrol, hiermee wordt de image, ingress en probes op poort 8000 gezet.
 Verwijder die uitrolparameters niet.
 
+Voor integratie blijven de belangrijkste Bicep-invoerwaarden `environmentName`, `location`,
+en optioneel `apiImage`. `main.parameters.json` koppelt deze aan `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, en `SERVICE_API_IMAGE_NAME` (met de bootstrap-fallback).
+De implementatie van de service gebruikt de belangrijkste uitvoerwaarden `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, en `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Gebruik `API_NAME`, `API_ENDPOINT`, en `AZURE_RESOURCE_GROUP` ter verificatie.
+Er zijn geen nieuwe door de gebruiker aangeleverde inloggegevens of provisioningparameters.
+
 ## Verifieer CRUD
 
 Voer de volgende commando’s achtereenvolgens uit terwijl dezelfde replica actief blijft:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Succes: POST 201, leest/PUT 200, DELETE 204 zonder body, dan ontbrekend item 404.
-Foutieve/niet-object JSON of een lege naam geeft 400 terug.
-Als een item tussen requests verdwijnt, controleer op herstart of scale-to-zero;
-dit is een opzet voor een in-memory beperking, geen persistentie.
+Succes: POST 201, leesbewerkingen/PUT 200, DELETE 204 zonder inhoud, en daarna ontbrekend item 404.
+Ongeldig/JSON dat geen object is, een lege/naam die geen tekenreeks is, of een beschrijving die geen tekenreeks is
+resulteert in 400. Ongeldige verzoeken maken geen items aan en wijzigen ze niet.
+Als een item tussen verzoeken verdwijnt, controleer dan of er een herstart of schaalverkleining naar nul heeft plaatsgevonden;
+dit is een bewuste beperking van opslag in het geheugen, geen persistentie.
 
 | Endpoint | Methoden |
 |---|---|
@@ -115,6 +124,12 @@ gebruik Container Apps/Log Analytics voor stdout logs.
 Bewerk `infra/app/api.bicep` voor CPU/geheugen, replica limits of schaalregels, en voer dan
 `azd up` uit. Standaard zijn 0,5 vCPU, 1 GiB, minimaal 0 / maximaal 1 replica, en een
 HTTP-drempel van 50 gelijktijdige aanvragen. Scale-to-zero kan koude-start vertraging toevoegen.
+
+Wachtwoorden voor registerbeheerders zijn uitgeschakeld. De app haalt privéafbeeldingen op met zijn
+eigen beheerde identiteit en een registergebonden `AcrPull` toewijzing. Behoud de identiteit
+en de roltoewijzing bij de app-module wanneer u dit voorbeeld aanpast.
+Omgevingsnamen zijn beperkt tot 25 tekens, zodat de gegenereerde appnaam voldoet aan
+de limiet van 32 tekens van Container Apps.
 
 Willekeurige `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` of
 `SCALE_TO_ZERO_TIMEOUT` waarden zijn **niet aangesloten op deze template of app**.
@@ -144,6 +159,7 @@ Vanuit deze voorbeeldmap:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Of bouw en draai de daadwerkelijke image:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Verwacht resultaat van de brontests: vijf tests slagen. Ze omvatten CRUD, ongeldige JSON,
+ongeldige invoer zonder mutatie, healthchecks en ontbrekende routes. De image draait als een
+niet-rootgebruiker met één Gunicorn-worker; verhoog het aantal workers niet zonder
+de proceslokale dictionary te vervangen. Zie de [handleiding voor versies en HTTP-tests](../README.md#versions-and-local-regression-checks)
+voor vastgezette releases, officiële referenties, mirrorconfiguratie en tests in echte containers.
 
 Voor alleen codewijzigingen na de eerste uitrol, voer `azd deploy api` uit.
 Voor Bicep-wijzigingen, voer `azd up` uit om opnieuw te provisioneren en uit te rollen.

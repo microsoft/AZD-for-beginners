@@ -6,19 +6,23 @@
 
 ## Yleiskatsaus
 
-Tässä luvussa keskitytään tekoälypohjaisten sovellusten käyttöönottoon Azure Developer CLI:n ja Microsoft Foundry -palveluiden avulla. Esimerkkeinä ovat yksinkertaiset tekoälychat-sovellukset ja työkaluja käyttävät älykkäät agentit.
+Tässä luvussa keskitytään tekoälypohjaisten sovellusten käyttöönottoon Azure Developer CLI:n ja Microsoft Foundry -palveluiden avulla. Yksinkertaisista tekoälychat-sovelluksista älykkäisiin työkalujen avulla toimiviin agentteihin.
 
-> **Foundryn yleiseen saatavuuteen liittyvä päivitys (2026-11-09):** Koko `microsoft.foundry` 1.0-paketti on [yleisesti saatavilla](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Käytä `azd >= 1.37.0`; arvioinnit asennetaan edelleen erikseen. [Isännöidyn agentin opas](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) käsittelee paikallista testausta Agent Inspectorilla ja koodin käyttöönottoa etänä. Tämä on dokumentaation tarkistus, ei käyttöönoton reaaliaikainen validointi; valinnaisilla esikatselutoiminnoilla on edelleen oma tilansa.
+> **Foundryn GA-päivitys (2026-11-09):** 1.0-paketti on `microsoft.foundry` yleisesti saatavilla [. Käytä](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/); arvioinnit asennetaan edelleen erikseen. `azd >= 1.37.0`Isännöidyn agentin esittely [kattaa paikallisen Agent Inspector -testauksen ja koodin käyttöönoton etäympäristössä. Tämä on dokumentaation katselmointi, ei käyttöönoton reaaliaikainen validointi; valinnaisilla esikatseluominaisuuksilla on edelleen oma tilansa.](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Esimerkkiaineisto
+
+> **Esimerkkinäyttö (2026-12-10):** Validoitu [azd 1.40.2 -tietue](../../examples/VALIDATION.md)
+> sisältää salasanattoman paikallisen chatin CLI-päättelyn. Se ei validoi
+> isännöidyn agentin esittelyä, arviointeja tai kattavia ulkoista RAG-tekniikkaa hyödyntäviä/agenttisovelluksia.
 
 ## Oppimistavoitteet
 
 Tämän luvun suoritettuasi osaat:
-- ottaa tekoälysovelluksia käyttöön valmiiden AZD-mallien avulla
-- ymmärtää Microsoft Foundryn ja AZD:n integroinnin
-- asentaa GA-paketin ja testata isännöityä agenttia paikallisesti ennen sen lähdekoodin käyttöönottoa Foundryssa
-- Tarkistaa `azure.yaml`, arviointiresurssit sekä uuden ja uudelleenkäytetyn projektin siivouksen
-- määrittää ja mukauttaa työkaluja käyttäviä tekoälyagentteja
-- ottaa käyttöön RAG- (hakuun perustuvan täydennetyn generoinnin) sovelluksia
+- Ottaa tekoälysovelluksia käyttöön valmiiden AZD-mallien avulla
+- Ymmärtää Microsoft Foundry -integraation AZD:n kanssa
+- Asentaa GA-paketin ja testata isännöityä agenttia paikallisesti ennen sen lähdekoodin käyttöönottoa Foundryssa
+- Tarkastella `azure.yaml`-arviointeja, arviointiaineistoja sekä uuden ja uudelleenkäytetyn projektin siivousta
+- Määrittää ja mukauttaa tekoälyagentteja työkalujen avulla
+- Ottaa käyttöön RAG- (hakua hyödyntävä generointi) -sovelluksia
 
 ---
 
@@ -27,9 +31,9 @@ Tämän luvun suoritettuasi osaat:
 | # | Oppitunti | Kuvaus | Aika |
 |---|--------|-------------|------|
 | 1 | [Microsoft Foundry -integraatio](microsoft-foundry-integration.md) | GA-paketti, isännöidyn agentin paikallisesta pilveen -työnkulku ja arvioinnit | 60 min |
-| 2 | [Tekoälyagenttien opas](agents.md) | Ota käyttöön työkaluja käyttäviä älykkäitä agentteja | 45 min |
-| 3 | [Tekoälymallin käyttöönotto](ai-model-deployment.md) | Ota käyttöön ja määritä tekoälymalleja | 30 min |
-| 4 | [Tekoälytyöpaja](ai-workshop-lab.md) | Käytännön harjoitus: tutustu malliin ja suunnittele sen muuntaminen | 2–3 tuntia |
+| 2 | [Tekoälyagenttien opas](agents.md) | Ota älykkäitä työkaluja käyttäviä agentteja käyttöön | 45 min |
+| 3 | [Tekoälymallin käyttöönotto](ai-model-deployment.md) | Ota tekoälymalleja käyttöön ja määritä niitä | 30 min |
+| 4 | [Tekoälytyöpajan laboratorio](ai-workshop-lab.md) | Käytännön harjoitus: tutustu malliin ja suunnittele sen muuntaminen | 2–3 tuntia |
 
 ---
 
@@ -37,7 +41,7 @@ Tämän luvun suoritettuasi osaat:
 
 Valitse yksi vaihtoehto uudessa tyhjässä hakemistossa. Lopussa oleva `.` alustaa nykyisen hakemiston; muussa tapauksessa AZD voi luoda alihakemiston muuttamatta komentotulkin työhakemistoa.
 
-Käytä **GA-tasoista isännöidyn agentin koodin käyttöönottopolkua varten**, lähtökohtana [ohjattua opasta](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Se edellyttää AZD-versiota 1.37.0 tai uudempaa, ajantasaista uv-versiota, Python-versiota 3.13 tai uudempaa, Foundry-käyttöoikeuksia ja mallikiintiötä. Alla olevat täydelliset sovellusmallit ovat vaihtoehtoja, eivät oppaan edellytyksiä.
+GA-isännöidyn agentin koodin käyttöönottopolkua varten **aloita**, opastetusta esittelystä [. Se edellyttää AZD-versiota 1.37.0 tai uudempaa, ajantasaista uv-versiota, Python 3.13:a tai uudempaa, Foundry-käyttöoikeuksia ja mallikiintiötä. Alla olevat täydelliset sovellusmallit ovat vaihtoehtoja, eivät tämän esittelyn edellytyksiä.](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)🤖 Suositellut tekoälymallit
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,44 +59,44 @@ azd up
 
 ---
 
-## 🤖 Esittelyssä olevat tekoälymallit
+## Malli
 
-| Malli | Kuvaus | Palvelut |
+| Kuvaus | Palvelut | azure-search-openai-demo |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG-chat viitteineen | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Työkaluja käyttävä tekoälyagentti | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Perustason tekoälychat | OpenAI + Container Apps |
+| [RAG-chat viittauksineen](https://github.com/Azure-Samples/azure-search-openai-demo) | OpenAI + AI Search | get-started-with-ai-agents |
+| [Työkaluja käyttävä tekoälyagentti](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI Agent Service | openai-chat-app-quickstart |
+| [Perustason tekoälychat](https://github.com/Azure-Samples/openai-chat-app-quickstart) | OpenAI + Container Apps | 💰 Kustannustietoisuus |
 
 ---
 
-## 💰 Kustannusten huomioiminen
+## Nämä ovat suuntaa-antavia vaihteluvälejä, eivät tarjouksia tai ylärajoja; mallin käyttömäärät, Searchin
 
-Nämä ovat suuntaa antavia vaihteluvälejä, eivät tarjouksia tai ylärajoja; mallin liikenne ja Search-/laskentayksiköiden SKU:t, alue ja valinnaiset ominaisuudet voivat nostaa kustannukset niiden yli. Tarkista valitsemasi esimerkin ajantasaiset hinnoitteluohjeet ennen resurssien käyttöönottoa.
+laskentayksiköt, alue ja valinnaiset ominaisuudet voivat nostaa kustannuksia niiden yli. Tarkista valitsemasi esimerkin ajantasaiset hinnoitteluohjeet ennen resurssien käyttöönottoa./Ympäristö
 
-| Ympäristö | Arvioitu kuukausikustannus |
+| Arvioitu kuukausikustannus | Kehitys |
 |-------------|----------------------|
-| Kehitys | $80-150 |
-| Esituotanto | $150-300 |
-| Tuotanto | $300-3,500+ |
+| Testaus | $80-150 |
+| Tuotanto | $150-300 |
+| Siivous | $300-3,500+ |
 
-**Siivous:** Tarkista `azd down` ennen vahvistamista: jos Foundry-projekti on luotu uutena, tämä poistaa resurssiryhmän ja kaiken sen sisällön. Jos Foundry-projekti on uudelleenkäytössä, projekti ja agenttiresurssit säilyvät; poista tarpeettomat resurssit erikseen noudattamalla [oppaan siivousohjeita](microsoft-foundry-integration.md#7-clean-up-deliberately) .
+**Tarkista:** ennen vahvistamista: jos Foundry-projekti on luotu uutena, tämä poistaa resurssiryhmän ja kaiken sen sisällön. Jos Foundry-projektia käytetään uudelleen, projekti ja agenttiresurssit säilyvät; poista tarpeettomat resurssit erikseen noudattamalla `azd down` esittelyn siivousohjeita [.](microsoft-foundry-integration.md#7-clean-up-deliberately) 🔗 Siirtyminen
 
 ---
 
-## 🔗 Siirtyminen
+## Suunta
 
-| Suunta | Luku |
+| Luku | Edellinen |
 |-----------|---------|
-| **Edellinen** | [Luku 1: Perusteet](../chapter-01-foundation/README.md) |
-| **Seuraava** | [Luku 3: Määritys](../chapter-03-configuration/README.md) |
-| **Siirry lukuun** | [Luku 8: Tuotantomallit](../chapter-08-production/README.md) |
+| **Luku 1: Perusteet** | [Seuraava](../chapter-01-foundation/README.md) |
+| **Luku 3: Määritykset** | [Siirry lukuun](../chapter-03-configuration/README.md) |
+| **Luku 8: Tuotantokäytännöt** | [📖 Aiheeseen liittyvät resurssit](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Aiheeseen liittyvät resurssit
+## Tekoälyn vianmääritys
 
-- [Tekoälyn vianmääritys](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Tekoälyn tuotantokäytännöt](../chapter-08-production/production-ai-practices.md)
+- [Tekoälyn tuotantokäytännöt](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Application Insights](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

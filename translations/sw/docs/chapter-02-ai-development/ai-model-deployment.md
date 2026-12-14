@@ -1,51 +1,64 @@
-# Utekelezaji wa Mfano wa AI kwa kutumia Azure Developer CLI
+# Usambazaji wa Miundo ya AI kwa kutumia Azure Developer CLI
 
-**Uelekezaji wa Sura:**
-- **📚 Kwanza ya Kozi**: [AZD Kwa Anwani](../../README.md)
-- **📖 Sura ya Sasa**: Sura ya 2 - Maendeleo ya AI-Kwanza
-- **⬅️ Iliyopita**: [Maajenti wa AI](agents.md)
-- **➡️ Ifuatayo**: [Soma Warsha ya AI](ai-workshop-lab.md)
-- **🚀 Sura Ifuatayo**: [Sura ya 3: Usanidi](../chapter-03-configuration/configuration.md)
+**Urambazaji wa Sura:**
+- **📚 Ukurasa Mkuu wa Kozi**: [AZD kwa Wanaoanza](../../README.md)
+- **📖 Sura ya Sasa**: Sura ya 2 - Ukuzaji Unaotanguliza AI
+- **⬅️ Iliyotangulia**: [Wakala wa AI](agents.md)
+- **➡️ Inayofuata**: [Maabara ya Warsha ya AI](ai-workshop-lab.md)
+- **🚀 Sura Inayofuata**: [Sura ya 3: Usanidi](../chapter-03-configuration/configuration.md)
 
-Mwongozo huu unatoa maelekezo kamili ya kutekeleza mifano ya AI kwa kutumia templeti za AZD, ukifunika kila kitu kutoka kwenye uchaguzi wa mfano hadi mifumo ya utekelezaji wa uzalishaji.
+Mwongozo huu unatoa maelekezo ya kina ya kusambaza miundo ya AI kwa kutumia violezo vya AZD, ukijumuisha kila kitu kuanzia kuchagua modeli hadi mifumo ya usambazaji wa uzalishaji.
 
-> **Mapitio ya toleo (2026-11-04):** Mabadiliko yanayohusiana ya CLI yalipitiwa dhidi ya `azd` `1.37.2`; upatikaji wa mfano, matoleo, na kanda bado hutegemea mkoa na akaunti ya usajili. `azd deploy --timeout <seconds>` inadhibiti dirisha la utekelezaji wa huduma, si dhamana ya kuwashwa kwa maajenti. Angalia [maelezo ya sasa ya toleo na mwongozo wa uhamisho wa AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Mapitio ya toleo (2026-11-04):** Mabadiliko yanayohusiana ya CLI yalipitiwa kwa kulinganisha na `azd` `1.37.2`; upatikanaji wa modeli, matoleo na mgao hutegemea eneo na usajili. `azd deploy --timeout <seconds>` hudhibiti kipindi cha usambazaji wa huduma, si hakikisho la kuwezesha wakala. Tazama [maelezo ya sasa ya toleo na mwongozo wa uhamishaji wa AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
-## Jedwali la Yaliyomo
+> **Usasishaji wa modeli (2026-12-10):** Mifano iliyo hapa chini hutumia modeli za GA zilizothibitishwa kwenye katalogi,
+> si matoleo ya GPT-4.1 ambayo sasa yamewekewa lebo ya `Legacy`. Angalia mzunguko wa maisha **na** SKU/mgao kabla ya
+> kila usambazaji; usijumuishe matoleo ya zamani, yaliyoacha kutumika au yaliyostaafishwa. Kwa mradi kamili usiotumia nenosiri na mteja wa sasa wa v1, tumia
+> sampuli ya mazungumzo ya ndani
+> [sampuli ya mazungumzo ya ndani](../../examples/azure-openai-chat/README.md).
 
-- [Mkakati wa Uchaguzi wa Mfano](#model-selection-strategy)
-- [Usanidi wa AZD kwa Mifano ya AI](#azd-configuration-for-ai-models)
-- [Mifumo ya Utekelezaji](#deployment-patterns)
-- [Usimamizi wa Mfano](#model-management)
-- [Mazingira ya Uzalishaji](#production-considerations)
-- [Ufuatiliaji na Uonekano](#monitoring-and-observability)
+## Yaliyomo
 
-## Mkakati wa Uchaguzi wa Mfano
+- [Mkakati wa Kuchagua Modeli](#model-selection-strategy)
+- [Usanidi wa AZD kwa Miundo ya AI](#azd-configuration-for-ai-models)
+- [Miundo ya Usambazaji](#deployment-patterns)
+- [Usimamizi wa Modeli](#model-management)
+- [Mambo ya Kuzingatia kwa Uzalishaji](#production-considerations)
+- [Ufuatiliaji na Uangalizi](#monitoring-and-observability)
 
-### Mifano ya Azure OpenAI katika Microsoft Foundry
+## Mkakati wa Kuchagua Modeli
 
-Chagua mfano sahihi kwa matumizi yako:
+### Miundo ya Azure OpenAI katika Microsoft Foundry
 
-Taja utekelezaji wa mifano katika Bicep (chini), sio katika mipangilio isiyo rasmi ya `services.*.config.AZURE_OPENAI_MODELS`. AZD haisemi mipangilio hiyo kama orodha ya rasilimali za mfano. `project` ya huduma inaelekeza kwenye chanzo cha programu, sio saraka ya `infra/`.
+Chagua modeli inayofaa kwa matumizi yako:
 
-Mifano hutumia toleo lililotangazwa la `gpt-4.1-mini` **`2025-04-14`** na toleo la embedding **`1`**. Thibitisha kuwa toleo la mfano na SKU ya utekelezaji vinaungwa mkono katika mkoa/akaunti yako lengwa kabla ya kuanzisha.
+Tangaza usambazaji wa modeli katika Bicep (hapa chini), si katika `services.*.config.AZURE_OPENAI_MODELS` mipangilio isiyo maalum. AZD haitafsiri mpangilio huo kama orodha ya rasilimali za modeli. Ya `project` huduma huelekeza kwenye msimbo chanzo wa programu, si kwenye `infra/` saraka yake.
 
-### Mipango ya Uwezo wa Mfano
+Mifano hutumia `gpt-5.4-mini` version **`2026-03-17`**, `gpt-6.1-sol` version
+**`2026-09-29`**, na toleo la embedding **`1`**. Ziliorodheshwa kama
+`GenerallyAvailable` katika East US 2 wakati wa mapitio. Thibitisha kila toleo halisi la modeli
+na SKU ya usambazaji katika eneo lako/na akaunti kabla ya kutoa rasilimali.
 
-| Aina ya Mfano | Matumizi | Mahitaji ya Tokeni kwa Mfano | Madhumuni ya Gharama |
+### Upangaji wa Uwezo wa Modeli
+
+| Aina ya Modeli | Matumizi | Mahitaji ya Tokeni ya Mfano | Mazingatio ya Gharama |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Mazungumzo, Maswali na Majibu | 10,000-50,000 TPM | Pima gharama na ubora kwa kazi yako |
-| gpt-4.1 | Kazi ngumu | 20,000-100,000 TPM | Tathmini faida za ubora dhidi ya gharama ya tokeni |
-| text-embedding-3-large | Utafutaji, RAG | 30,000-120,000 TPM | Fikiria kuhusu ulaji pamoja na trafiki ya maswali |
-| Whisper | Hotuba-kuandikwa | Panga kwa kutumia muda wa sauti na mipaka ya maombi | Usitumie formula ya uwezo wa TPM wa mfano wa maandishi |
+| gpt-5.4-mini | Mazungumzo, Maswali na Majibu | TPM 10,000-50,000 | Pima gharama na ubora kwa mzigo wako wa kazi |
+| gpt-6.1-sol | Kazi changamano | TPM 20,000-100,000 | Tathmini ongezeko la ubora dhidi ya gharama ya tokeni |
+| text-embedding-3-large | Utafutaji, RAG | TPM 30,000-120,000 | Zingatia ulaji wa data pamoja na msongamano wa hoja |
+| Whisper | Hotuba hadi maandishi | Panga kwa kutumia muda wa sauti na vikomo vya maombi | Usitumie fomula ya uwezo wa TPM ya modeli ya maandishi |
 
-TPM ina maana tokeni kwa dakika. Kwa utekelezaji huu wa maandishi wa Standard, ARM `sku.capacity` iko katika **vifaa vya 1,000-TPM**, si TPM moja moja (uwezo wa `10` una maana 10,000 TPM). Uwiano wa RPM hadi TPM hubadilika kulingana na aina ya mfano/utekelezaji; hakikisha mipaka yote ikilinganishwa na [nyaraka za quota](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Mipaka hii ni mifano, si mapendekezo ya ukubwa.
+TPM humaanisha tokeni kwa dakika. ARM `sku.capacity` hutumia **modeli/vizio maalum vya SKU**,
+si TPM ghafi. Usidhani kuwa kizio kimoja kila mara humaanisha TPM 1,000 kwa modeli ya kisasa ya
+kuwaza. Thibitisha TPM kwa kila kizio na RPM kwa kila kizio kwa kutumia
+[hati za mgao](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Viwango hivi ni mifano ya mahitaji, si mapendekezo ya ukubwa.
 
-## Usanidi wa AZD kwa Mifano ya AI
+## Usanidi wa AZD kwa Miundo ya AI
 
-### Usanidi wa Templeti ya Bicep
+### Usanidi wa Kiolezo cha Bicep
 
-Unda utekelezaji wa mfano kupitia templeti za Bicep:
+Unda usambazaji wa modeli kupitia violezo vya Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Hii ni mfano wa **miundombinu ya maendeleo iliyoko ndani ya kundi la rasilimali**, si templeti kamili ya programu ya AZD. Akaunti inaruhusu upatikanaji wa mtandao wa umma na inahitaji uthibitishaji wa Entra ID/RBAC (`Cognitive Services OpenAI User` kwa wito). Uzalishaji unahitaji sehemu ya binafsi, DNS, na muunganisho wa programu ulioelezewa katika Sura ya 8. AZD pia inahitaji templeti kuu/mwandiko wa vigezo na rasilimali za mwenyeji wa programu; tumia mfano unaofanya kazi kwa utekelezaji kamili.
+Huu ni mfano wa miundombinu unaohusu **kikundi cha rasilimali cha ukuzaji**, si kiolezo kamili cha programu ya AZD. Akaunti inaruhusu ufikiaji wa mtandao wa umma na inahitaji uthibitishaji wa Entra ID/wa RBAC (`Cognitive Services OpenAI User` kwa wapigaji). Mazingira ya uzalishaji yanahitaji endpoint ya faragha, DNS na muunganisho wa programu ulioelezwa katika Sura ya 8. AZD pia inahitaji ulinganishaji wa vigezo vya kiolezo kikuu/na rasilimali za mwenyeji wa programu; tumia sampuli inayofanya kazi kwa usambazaji kamili.
 
-### Mabadiliko ya Mazingira
+### Vigeu vya Mazingira
 
 Sanidi mazingira ya programu yako:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Haya ni majina yaliyotengwa na programu; yaunganishe katika usanidi wa mwenyeji wako. Sehemu ya Azure OpenAI v1 inayotumika kwa ukaguzi wa afya hapa chini haina hitaji la vigezo vya uchunguzi vya zamani vya `api-version`; wateja wa zamani `AzureOpenAI` wanahitaji, hivyo fuata kizazi cha API kinachotumika na programu yako.
+Haya ni majina yaliyobainishwa na programu; yaunganishe na usanidi wa mwenyeji wako. Endpoint ya Azure OpenAI v1 inayotumiwa na ukaguzi wa afya ulio hapa chini haihitaji kigezo cha hoja `api-version` cha tarehe; wateja wa zamani `AzureOpenAI` wanahitaji, kwa hiyo fuata kizazi cha API kinachotumiwa na programu yako.
 
-## Mifumo ya Utekelezaji
+## Miundo ya Usambazaji
 
-### Mfano 1: Utekelezaji wa Mkoa Mmoja
+### Muundo wa 1: Usambazaji wa Eneo Moja
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Bora kwa:
-- Maendeleo na majaribio
+Unafaa zaidi kwa:
+- Ukuzaji na majaribio
 - Programu za soko moja
 - Uboreshaji wa gharama
 
-### Mfano 2: Utekelezaji wa Mikoa Mingi
+### Muundo wa 2: Usambazaji wa Maeneo Mengi
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Mali zilizokosewa za akaunti/SKU lazima ziwasilishwe; kipande hiki hakiwezi kutekelezwa kama kilivyoandikwa. Tekeleza mifano katika kila akaunti na tekeleza usambazaji/uhamisho wa mtiririko na udhibiti wa makazi ya data kando.
+Sifa za akaunti zilizoachwa/SKU lazima itolewe; kipande hiki hakiwezi kusambazwa kama kilivyoandikwa. Sambaza modeli katika kila akaunti na utekeleze uelekezaji/na vidhibiti vya kuhamia kwenye njia mbadala na makazi ya data kando.
 
-Bora kwa:
+Unafaa zaidi kwa:
 - Programu za kimataifa
-- Mahitaji ya upatikanaji mkubwa
-- Ugawaji mzigo
+- Mahitaji ya upatikanaji wa juu
+- Usambazaji wa mzigo
 
-### Mfano 3: Utekelezaji Mchanganyiko
+### Muundo wa 3: Mseto
 
-Changanya Mifano ya Microsoft Foundry na huduma zingine za AI:
+Changanya Miundo ya Microsoft Foundry na huduma nyingine za AI:
 
-Vipande vifuatavyo vinadhani majina na `location` vinatolewa na templeti yenyewe.
+Vipande vifuatavyo vinadhania kuwa majina na `location` vimetolewa na kiolezo kinachovijumuisha.
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## Usimamizi wa Mfano
+## Usimamizi wa Modeli
 
 ### Udhibiti wa Matoleo
 
-Fuata matoleo ya mfano katika usanidi wa programu yako au IaC. JSON hii ni **mfano ulioainishwa na programu**, si dumbe la mfano lililojengwa la AZD; suluhisho la dharura lazima litekelezwe na kutekelezwa wazi:
+Fuatilia matoleo ya modeli katika usanidi wa programu yako au IaC. JSON hii ni mfano **uliobainishwa na programu**, si skima ya modeli ya AZD iliyojengewa ndani; utaratibu wa kutumia modeli mbadala lazima utekelezwe na kusambazwa waziwazi:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Fuata matoleo ya mfano katika usanidi wa programu yako au IaC. JSON hii ni **mfa
 }
 ```
 
-### Mabadiliko ya Mfano
+### Masasisho ya Modeli
 
-Tumia hook ya AZD kwa ukaguzi wa upatikanaji wa kusoma tu, kisha sasisha IaC na uitenge:
+Tumia hook ya AZD kwa ukaguzi wa upatikanaji wa kusoma pekee, kisha sasisha IaC na utoe rasilimali:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Endesha `azd up` **nje** ya hook ili kutekeleza mabadiliko ya miundombinu ya mfano na kusambaza msimbo. Usitoe wito `azd deploy` kutoka hook ya `predeploy`: inalazimisha tena hook hiyo hiyo. `azd deploy --timeout 1800` hupanua muda wa utekelezaji wa programu; haibadili rasilimali za Bicep.
+Tekeleza `azd up` **nje ya** hook ili kutumia miundombinu ya modeli iliyobadilishwa na kusambaza msimbo. Usipige kamwe `azd deploy` kutoka ndani ya `predeploy` hook: itawasha hook hiyo hiyo tena kwa kujirudia. `azd deploy --timeout 1800` huongeza muda wa kuisha kwa usambazaji wa programu; haisasishi rasilimali za Bicep.
 
-### Mtihani wa A/B
+### A/B ya majaribio
 
-Rasilimali ya mfano hapa chini huchagua jina la utekelezaji na uwezo; hutengeneza utekelezaji **mmoja**, si mtihani wa A/B. Kwa jaribio halisi, toa rasilimali mbili tofauti za utekelezaji, pelekesha sehemu inayodhibitiwa ya maombi kwa kila moja, na linganisha ubora, ucheleweshaji, na gharama. Inahesabu `openAi` kutoka kwenye mfano wa akaunti:
+Rasilimali ya mfano iliyo hapa chini huchagua jina la usambazaji na uwezo; inaunda **usambazaji** mmoja, si jaribio la A/B. Kwa jaribio halisi, toa rasilimali mbili tofauti za usambazaji, elekeza sehemu iliyodhibitiwa ya maombi kwa kila moja, na ulinganishe ubora, ucheleweshaji na gharama. Inadhania kuwa `openAi` imetoka kwenye mfano wa akaunti:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Mazingira ya Uzalishaji
+## Mambo ya Kuzingatia kwa Uzalishaji
 
-### Mipango ya Uwezo
+### Upangaji wa Uwezo
 
-Hesabu uwezo unaohitajika kulingana na mifumo ya matumizi:
+Kokotoa uwezo unaohitajika kulingana na mifumo ya matumizi:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Matokeo yanayotarajiwa: `Required capacity: 9100 TPM`. Kwa vipimo vya uwezo vya 1,000-TPM, zungusha hadi angalau `10`, kisha thibitisha makadirio ya RPM na kiwango cha huduma cha mfano (pamoja na bajeti ya maombi ya matokeo). Makadirio haya ya mahitaji ya tokeni si dhamana dhidi ya kupunguzwa kasi.
+Matokeo yanayotarajiwa: `Required capacity: 9100 TPM`. Gawanya kwa/SKU ya
+modeli iliyochaguliwa, kisha zungusha kwenda juu na uthibitishe RPM pamoja na makadirio ya kikomo cha kasi cha huduma,
+ikiwemo bajeti ya matokeo iliyoombwa. Makadirio haya hayahakikishi kutokuwepo kwa udhibiti wa kasi.
 
-### Usanidi wa Ujipachiko wa Kihuo
+### Usanidi wa Upanuzi Otomatiki
 
-Sanidi ujipachiko wa kioto kwa Container Apps:
+Sanidi upanuzi otomatiki kwa Container Apps:
 
-**Rasilimali ya sehemu:** ungana mipangilio ya `template.scale` ndani ya Container App kamili yenye eneo, mazingira yaliyosimamiwa, picha ya kontena, rasilimali, na kuingilia. Kuongeza nakala hakuongezi quota ya mfano.
+**Rasilimali isiyokamilika:** unganisha `template.scale` mipangilio hiyo kwenye Container App kamili yenye eneo, mazingira yanayosimamiwa, picha ya kontena, rasilimali na ingress. Kuongeza nakala hakuzidishi mgao wa modeli.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Uboreshaji wa Gharama
 
-Tekeleza udhibiti wa gharama:
+Tekeleza vidhibiti vya gharama:
 
-**Rasilimali ya bajeti ya mfano:** fafanua `budgetStartDate` kama siku ya kwanza ya mwezi huu kwa UTC (kwa mfano `2026-11-01T00:00:00Z` kwa mapitio haya), na badilisha anwani ya mawasiliano. Mwanzo lazima uzingatie vikwazo vya tarehe za sasa za huduma. Bajeti huvutia tahadhari kwa takwimu zinazo chelewa za bili; hazizuizi matumizi.
+**Rasilimali ya bajeti ya mfano:** fafanua `budgetStartDate` kama siku ya kwanza ya mwezi wa sasa katika UTC (kwa mfano `2026-11-01T00:00:00Z` kwa ajili ya mapitio haya), na ubadilishe anwani ya mawasiliano. Tarehe ya kuanza lazima itimize masharti ya sasa ya huduma. Bajeti hutuma arifa kuhusu data ya malipo inayochelewa; hazizuii matumizi.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Ufuatiliaji na Uonekano
+## Ufuatiliaji na Uangalizi
 
-### Muungano wa Application Insights
+### Muunganisho wa Application Insights
 
-Sanidi ufuatiliaji kwa mizigo ya AI:
+Sanidi ufuatiliaji wa mizigo ya kazi ya AI:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Kipande cha rasilimali kinadhani `applicationInsightsName`, `location`, na `logAnalyticsWorkspace` iliyopo. Hutoa ufuatiliaji, lakini haisimami programu wala haitengenezi vipimo maalum.
+Kipande cha rasilimali kinadhania `applicationInsightsName`, `location`, na kwamba kuna `logAnalyticsWorkspace`iliyopo. Kinatoa rasilimali za ufuatiliaji, lakini hakiweki vifaa vya ufuatiliaji kwenye programu wala kuunda vipimo maalum.
 
 ### Vipimo Maalum
 
-Fuata vipimo maalum vya AI:
+Fuatilia vipimo mahususi vya AI:
 
-Tumia [mgawanyo wa Azure Monitor OpenTelemetry unaoungwa mkono](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), si SDK ya Python ya zamani ya `applicationinsights`. Sakinisha `azure-monitor-opentelemetry`, sanidi `APPLICATIONINSIGHTS_CONNECTION_STRING`, na anzisha mara moja wakati wa kuanzishwa:
+Tumia [usambazaji wa Azure Monitor OpenTelemetry unaotumika](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), si `applicationinsights` SDK ya Python ya zamani. Sakinisha `azure-monitor-opentelemetry`, sanidi `APPLICATIONINSIGHTS_CONNECTION_STRING`, na uanzishe mara moja wakati wa kuanza:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Hii inaonyesha utoaji wa sifa, si uendeshaji halisi wa wito wa mfano. Funga ombi halisi katika kipengele cha span kupima muda wake; angalia `dependencies`/`traces` katika Application Insights. Usitume vidokezo, majibu, funguo, au ujumbe wa makosa ghafi zenye data nyeti.
+Huu ni mfano wa utoaji wa sifa, si uwekaji wa vifaa vya kufuatilia miito halisi ya modeli. Funga ombi halisi ndani ya span ili kupima muda wake; kagua `dependencies`/`traces` katika Application Insights. Usitume vidokezo, majibu, funguo au ujumbe ghafi wa makosa ulio na data nyeti.
 
 ### Ukaguzi wa Afya
 
 Tekeleza ufuatiliaji wa afya ya huduma za AI:
 
-Sakinisha `fastapi`, `uvicorn`, `httpx`, na `azure-identity`. Weka vigezo vya endpoint/utekelezaji hapo juu na mruhusu mwito `Cognitive Services OpenAI User`. Hii **kaguzi la tayari** hutumia Azure OpenAI v1 data plane na Entra ID; hufanya wito wa mfano unao biliwa. Endesha kwa `uvicorn health:app` baada ya kuhifadhi kama `health.py`. Tumia ukaguzi wa uzito tofauti, tumia viwango ya kupunguza/kumbukumbu za matokeo ya tayari, na usione njia hii kwa umma bila udhibiti wa upatikanaji.
+Sakinisha `fastapi`, `uvicorn`, `httpx`, na `azure-identity`. Weka endpoint/kwenye vigeu vya usambazaji vilivyo hapo juu na umpe mpigaji `Cognitive Services OpenAI User`. Hii **probe ya utayari** hutumia data plane ya Azure OpenAI v1 pamoja na Entra ID; hufanya mwito wa modeli unaotozwa. Tekeleza kwa kutumia `uvicorn health:app` baada ya kuhifadhi kama `health.py`. Tumia ukaguzi mwepesi tofauti wa uhai, weka kikomo cha kasi/na uhifadhi matokeo ya utayari kwenye akiba, wala usifichue njia hii hadharani bila vidhibiti vya ufikiaji.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Inatarajiwa: `GET /health/ai-models` hurudisha `200 {"status":"healthy"}` wakati utekelezaji wa gumzo ulio sanidiwa unafaa, au `503` bila kufichua maelezo ya hodi za juu. Kuweka orodha za utekelezaji ni operesheni ya usimamizi wa ndege na sio ukaguzi halali wa afya za ndege za data.
+Matokeo yanayotarajiwa: `GET /health/ai-models` hurejesha `200 {"status":"healthy"}` wakati usambazaji wa mazungumzo uliosanidiwa unaweza kutumika, au `503` bila kufichua maelezo ya mfumo wa juu. Kuorodhesha usambazaji ni operesheni ya usimamizi wa ndege na si uchunguzi halali wa afya wa ndege ya data.
 
 ## Hatua Zinazofuata
 
-1. **Pitia [Mwongozo wa Muungano wa Microsoft Foundry](microsoft-foundry-integration.md)** kwa mifumo ya muungano wa huduma
-2. **Kamilisha [Soma Warsha ya AI](ai-workshop-lab.md)** kwa uzoefu wa vitendo
-3. **Tekeleza [Mazingira ya AI ya Uzalishaji](../chapter-08-production/production-ai-practices.md)** kwa utekelezaji wa biashara
-4. **Gundua [Mwongozo wa Utatuzi wa AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** kwa matatizo ya kawaida
+1. **Pitia [Mwongozo wa Muunganisho wa Microsoft Foundry](microsoft-foundry-integration.md)** kwa mifumo ya muunganisho wa huduma
+2. **Kamilisha [Maabara ya Warsha ya AI](ai-workshop-lab.md)** ili kupata uzoefu wa vitendo
+3. **Tekeleza [Mbinu Bora za AI ya Uzalishaji](../chapter-08-production/production-ai-practices.md)** kwa usambazaji wa biashara
+4. **Chunguza [Mwongozo wa Utatuzi wa Matatizo ya AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** kwa matatizo ya kawaida
 
-## Rasilimali
+## Nyenzo
 
-- [Upatikanaji wa Mifano ya Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Nyaraka za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Upatikanaji wa Modeli za Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Hati za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
 - [Upanuzi wa Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Uboreshaji wa Gharama za Mfano wa AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Uboreshaji wa Gharama za Modeli za AI](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Uelekezaji wa Sura:**
-- **📚 Kwanza ya Kozi**: [AZD Kwa Anwani](../../README.md)
-- **📖 Sura ya Sasa**: Sura ya 2 - Maendeleo ya AI-Kwanza
-- **⬅️ Iliyopita**: [Maajenti wa AI](agents.md)
-- **➡️ Ifuatayo**: [Soma Warsha ya AI](ai-workshop-lab.md)
-- **🚀 Sura Ifuatayo**: [Sura ya 3: Usanidi](../chapter-03-configuration/configuration.md)
+**Urambazaji wa Sura:**
+- **📚 Ukurasa Mkuu wa Kozi**: [AZD kwa Wanaoanza](../../README.md)
+- **📖 Sura ya Sasa**: Sura ya 2 - Ukuzaji Unaotanguliza AI
+- **⬅️ Iliyotangulia**: [Wakala wa AI](agents.md)
+- **➡️ Inayofuata**: [Maabara ya Warsha ya AI](ai-workshop-lab.md)
+- **🚀 Sura Inayofuata**: [Sura ya 3: Usanidi](../chapter-03-configuration/configuration.md)
 
 ---
 

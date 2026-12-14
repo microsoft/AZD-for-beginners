@@ -1,50 +1,52 @@
-# Infrastructure de Scaffold Multi-Agent pour le Commerce de Détail
+# Infrastructure multi-agent pour le commerce de détail — squelette
 
-**Exemple d'architecture avancée — pas une application multi-agent fonctionnelle.**
+**Exemple d’architecture avancée — pas une application multi-agent fonctionnelle.**
 
 [Accueil du cours](../../README.md) ·
 [Chapitre 5](../../docs/chapter-05-multi-agent/README.md) ·
-[Plan d'architecture](../retail-scenario.md)
+[Plan d’architecture](../retail-scenario.md)
 
-## Ce que cela déploie
+## Ce qui est déployé
 
 Ce répertoire contient un modèle ARM, des paramètres et un script de déploiement Bash.
-Il n'y a **aucun `azure.yaml` ni source d'application retail**.
+Il n’y a **aucun `azure.yaml` code source d’application de vente au détail**.
 
-| Ressource | État réel après provisionnement |
+| Ressource | État réel après le provisionnement |
 |---|---|
-| Compte Azure OpenAI principal | déploiement `gpt-4.1-chat` utilisant `gpt-4.1` version `2025-04-14`, `GlobalStandard` |
-| Compte OpenAI secondaire (optionnel) | `gpt-4.1-mini-inventory`, modèle `gpt-4.1-mini` version `2025-04-14`, `GlobalStandard` |
-| Compte d'Embeddings (optionnel) | `text-embedding-ada-002` version `2`, `Standard` ; pas de pipeline d'indexation |
-| Compte OpenAI pour le Grader | `gpt-4.1-grader`, modèle `gpt-4.1` version `2025-04-14`, `GlobalStandard` ; pas d’évaluateur |
-| Recherche IA | Service vide ; pas d’index ou de documents |
-| Stockage | Conteneurs blob `documents` et `uploads` vides |
-| Cosmos DB | Compte serverless, base de données `chathistory`, conteneur `conversations` partitionné par `/userId`, TTL des éléments 30 jours |
-| Container Apps | Router et frontend tournent tous deux sur `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` au port 80 |
-| Key Vault (optionnel) | Coffre RBAC activé vide ; **pas de secrets ni d'affectations de rôle** |
-| Application Insights / Log Analytics (optionnel) | Collecte des logs des ressources et de l’environnement ; pas d’instrumentation personnalisée, d’alertes ou de tableaux de bord |
-| Document Intelligence | Compte S0 ; pas de workflow de traitement documentaire |
+| Compte Azure OpenAI principal | `chat` déploiement utilisant `gpt-6.1-sol` version `2026-09-29`, `GlobalStandard` |
+| Compte OpenAI secondaire (facultatif) | `inventory` déploiement, modèle `gpt-5.4-mini` version `2026-03-17`, `GlobalStandard` |
+| Compte d’incorporations (facultatif) | `embedding` déploiement, `text-embedding-3-small` version `1`, `GlobalStandard`; aucun pipeline d’indexation |
+| Compte OpenAI du système d’évaluation | `grader` déploiement, modèle `gpt-6.1-sol` version `2026-09-29`, `GlobalStandard`; aucun évaluateur |
+| AI Search | Service vide ; aucun index ni document |
+| Stockage | Vide `documents` et `uploads` conteneurs d’objets blob |
+| Cosmos DB | Compte serverless, `chathistory` base de données, `conversations` conteneur partitionné par `/userId`, durée de vie des éléments de 30 jours |
+| Container Apps | Le routeur et le frontend s’exécutent tous deux `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` sur le port 80 |
+| Key Vault (facultatif) | Coffre vide avec RBAC activé ; **aucun secret ni attribution de rôle** |
+| Application Insights / Log Analytics (facultatif) | Ressources et collecte des journaux de l’environnement ; aucune instrumentation d’application personnalisée, alerte ou tableau de bord |
+| Document Intelligence | Compte S0 ; aucun flux de traitement de documents |
 
-Legacy Bing Search v7 a été retiré le 11 août 2025 et n'est **pas provisionné**.
-Aucune intégration web-grounding de remplacement n'est mise en œuvre.
+Bing Search v7, ancien service, a été retiré le 11 août 2025 et n’est **pas provisionné**.
+Aucune intégration de remplacement pour l’ancrage Web n’est implémentée.
 
-**Non inclus :** agents clients/inventaire, API router `/chat`, interface de chat frontend,
-schéma de recherche ou scripts d’ingestion, Azure Container Registry, points de terminaison privés,
-identités managées, affectations RBAC, bascule automatique, Front Door, scanner red-team,
-CLI d'évaluation, authentification ou CI/CD.
+**Non inclus:** clients/agents d’inventaire, routeur `/chat` API, interface de clavardage frontend,
+schéma de recherche ou scripts d’ingestion, registre Azure Container Registry, points de terminaison privés,
+identités managées, attributions RBAC, basculement automatique, Front Door, analyseur red team
+CLI d’évaluation, authentification ou intégration continue/CD.
 
-Un message de succès ARM confirme uniquement le provisionnement des ressources. Il ne certifie ni
-la fonctionnalité de l’application, ni la sécurité, la disponibilité ou la préparation à la production.
+Un message de réussite ARM confirme uniquement le provisionnement des ressources. Il ne certifie pas
+les fonctionnalités, la sécurité ou la disponibilité de l’application, ni son état de préparation pour la production.
 
 ## Prérequis et coûts
 
 - Bash (Git Bash/WSL sous Windows) et
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Un abonnement avec les permissions pour créer toutes les ressources listées.
-- Vérifiez la disponibilité de **chaque modèle/version/SKU dans chaque région choisie** et
-  les quotas pour votre abonnement. Les valeurs par défaut sont des exemples, pas des garanties.
-  Consultez [disponibilité des modèles](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Choisissez un groupe de ressources dédié que vous pouvez supprimer après les tests.
+- Python **3.11+**, disponible en tant que `python3`, pour la vérification préalable en lecture seule du cycle de vie des modèles/SKU/quota
+  Il utilise uniquement la bibliothèque standard de Python.
+- Un abonnement disposant des autorisations nécessaires pour créer toutes les ressources répertoriées.
+- Vérifiez la disponibilité de **chaque modèle/version/SKU de modèle dans chaque région sélectionnée** et
+  le quota de votre abonnement. Les valeurs par défaut sont des exemples, pas des garanties.
+  Consultez [la disponibilité des modèles](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Choisissez un groupe de ressources dédié que vous pourrez supprimer après les tests.
 
 ```bash
 az version
@@ -53,37 +55,41 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Emplacements par défaut : principal `eastus2`, secondaire `westus2`, embeddings `francecentral` ;
-le grader utilise la région principale sauf si `graderLocation` est fourni.
-`--no-multi-region` ignore les comptes secondaire et embeddings ; il ne saute pas le
-compte grader.
+Régions par défaut : principale `eastus2`, secondaire `westus3`, incorporations `francecentral`;
+l’évaluateur utilise par défaut la région principale, sauf si `graderLocation` est fourni.
+`--no-multi-region` ignore les comptes secondaires et d’incorporations ; il n’ignore pas le
+compte de l’évaluateur.
 
-La recherche est facturée tant qu'elle est provisionnée même si elle est vide. Les réplicas minimaux des conteneurs,
-la redondance du stockage, les requêtes/contenus Cosmos DB, les tokens des modèles, les appels Document Intelligence
-et l'ingestion/le stockage des logs peuvent engendrer des coûts. Il n’y a **aucun total mensuel fixe ou validé**.
-Estimez les SKU exacts dans le
+Search est facturé pendant qu’il est provisionné, même s’il est vide. Le nombre minimal de réplicas de Container Apps,
+la redondance du stockage, les requêtes Cosmos DB/le stockage, les jetons de modèle, les appels à Document Intelligence
+et l’ingestion des journaux/de stockage peuvent entraîner des frais. Il n’existe **aucun total mensuel fixe ou validé
+mensuel**. Estimez les SKU exacts dans le
 [calculateur de prix Azure](https://azure.microsoft.com/pricing/calculator/) et
 configurez un budget avant le déploiement.
 
 ### Modes de déploiement
 
-Ces réglages sont des tailles de ressources, **pas des certifications de production ou SLA** :
+Ces paramètres définissent la taille des ressources ; ce ne sont **ni des certifications de production ni des certifications SLA**:
 
-| Mode | Unités de capacité Chat / mini / embedding / grader | Réplicas du router | Réplicas frontend | Niveau de recherche | Stockage |
+| Mode | Chat / mini / incorporations / unités de capacité de l’évaluateur | Réplicas du routeur | Réplicas du frontend | Niveau Search | Stockage |
 |---|---|---|---|---|---|
-| minimal | 10 / 10 / 20 / 5 | 0–3 | 1–2 | basique, 1 réplique | Standard_LRS |
-| standard | 20 / 15 / 30 / 15 | 1–3 | 1–2 | standard, 1 réplique | Standard_ZRS |
-| premium | 40 / 30 / 60 / 30 | 1–10 | 1–5 | standard2, 2 répliques | Standard_GRS |
+| minimal | 10 / 10 / 20 / 5 | 0–3 | 1–2 | basic, 1 réplica | Standard_LRS |
+| standard | 20 / 15 / 30 / 15 | 1–3 | 1–2 | standard, 1 réplica | Standard_ZRS |
+| premium | 40 / 30 / 60 / 30 | 1–10 | 1–5 | standard2, 2 réplicas | Standard_GRS |
 
-Les unités de capacité des modèles sont spécifiques au modèle/SKU ; ne les additionnez pas comme une garantie universelle TPM.
-Premium n’active pas la redondance zone pour Container Apps : cela nécessite
-un design réseau supplémentaire. La recherche basique supporte les recherches vectorielles, sous réserve
-des limites du service ; elle n’est pas incompatible par nature avec les vecteurs.
+Les unités de capacité des modèles sont spécifiques au SKU du modèle ;/ne les additionnez pas comme s’il s’agissait d’une garantie universelle de TPM
+garantie. Le niveau Premium n’active pas la redondance interzone de Container Apps : celle-ci nécessite une conception réseau supplémentaire. Basic Search prend en charge la recherche vectorielle, sous réserve des limites du
+service ; il n’est pas intrinsèquement incompatible avec les vecteurs.
+le traitement n’est pas limité à la région du compte. Si vous avez des
 
-## 🚀 Déploiement Rapide
+`GlobalStandard` exigences de résidence des données, sélectionnez un SKU régional de zone de données pris en charge
+et mettez à jour/le déploiement et les vérifications préalables correspondantes avant utilisation.
+les deux
 
-Consultez `azuredeploy.json` et `azuredeploy.parameters.json` d'abord. Les commandes
-ci-dessous **créent des ressources Azure facturables** ; ce ne sont pas des vérifications hors ligne.
+## 🚀 Déploiement rapide
+
+Examinez `azuredeploy.json` et `azuredeploy.parameters.json` d’abord. Les commandes
+ci-dessous **créent des ressources Azure facturables ;**; elles ne constituent pas des vérifications hors ligne.
 
 Depuis la racine du dépôt :
 
@@ -93,14 +99,22 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Le script utilise des chemins relatifs à son propre répertoire, vérifie la connexion/outils/arguments,
-crée le groupe de ressources si absent, valide le déploiement, provisionne, et
-affiche les sorties non confidentielles. Aucune `jq`, population de données, récupération de secrets, ou
-configuration post-déploiement d’application n’est requise ou effectuée.
+Le script utilise des chemins relatifs à son propre répertoire, vérifie la connexion, les outils,/les arguments,/rejette les modèles qui ne sont pas répertoriés comme étant en disponibilité générale pour leur région et leur
+SKU, vérifie/la capacité totale des modèles par rapport au quota disponible, crée le groupe de ressources s’il est absent, valide le déploiement, provisionne les ressources et
+affiche les résultats non secrets. Aucun
+renseignement de données, récupération de secrets ni
+configuration d’application après le déploiement n’est nécessaire ou effectué. `jq`Il n’y a pas de
+étape de configuration de l’application après le déploiement, requise ou exécutée.
 
-Les valeurs par défaut en ligne de commande du script remplacent les valeurs correspondantes dans le
-fichier de paramètres. Éditez ce fichier pour les réglages tels que régions secondaires/tertiaires ;
-utilisez le déploiement CLI direct si vous avez besoin de surcharges arbitraires de paramètres :
+Utilisez `--subscription "$SUBSCRIPTION_ID"` pour cibler un abonnement sans modifier
+les paramètres Azure CLI partagés. Pour vérifier les modèles en lecture seule, exécutez
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Exécutez ses tests de régression hors ligne avec
+`python3 -m unittest discover -s . -p "test_*.py"`.
+
+Les valeurs par défaut des arguments de ligne de commande du script remplacent les valeurs correspondantes dans le
+fichier de paramètres. Modifiez ce fichier pour définir des paramètres tels que les régions secondaire/et tertiaire ;
+utilisez un déploiement CLI direct si vous avez besoin de remplacements de paramètres arbitraires :
 
 ```bash
 az group create --name retail-learning-rg --location eastus2
@@ -113,31 +127,31 @@ az deployment group create \
     deploymentMode=minimal enableMultiRegion=false
 ```
 
-Le provisionnement peut prendre entre 15 et 45 minutes ou plus, et peut échouer à cause de quotas régionaux ou
-de restrictions de cycle de vie des modèles. Ne réessayez pas aveuglément : lisez d'abord l’erreur.
+Le provisionnement peut prendre 15 à 45 minutes, voire davantage, et échouer en raison des quotas régionaux ou
+des restrictions du cycle de vie des modèles. Ne relancez pas aveuglément : examinez d’abord l’opération ayant échoué.
 
 ## Options de configuration
 
-| Paramètre | Valeur par défaut dans le modèle | Signification |
+| Paramètre | Valeur par défaut du modèle | Signification |
 |---|---|---|
-| `projectName` | Obligatoire (`retail` dans le fichier paramètres) | 3–10 lettres minuscules/chiffres |
-| `location` | Emplacement du groupe de ressources | Région principale (`eastus2` dans le fichier paramètres) |
-| `secondaryLocation` | `westus2` | Région du compte mini modèle |
-| `tertiaryLocation` | `francecentral` | Région du compte embeddings |
-| `graderLocation` | Région principale | Région indépendante du compte grader |
-| `environmentName` | `dev` | `dev`, `staging`, ou `prod` ; nom uniquement, pas un interrupteur de durcissement |
-| `deploymentMode` | `standard` | Sélection du SKU/capacité |
-| `enableMultiRegion` | `true` | Ajouter des comptes secondaires et des embeddings |
-| `enableMonitoring` | `true` | Ajouter Insights/espace de travail et collecte des logs d'environnement |
-| `enableSecurity` | `true` | Créer uniquement un coffre-fort vide avec RBAC activé |
+| `projectName` | Obligatoire (`retail` dans le fichier de paramètres) | 3 à 10 lettres minuscules/chiffres |
+| `location` | Emplacement du groupe de ressources | Région principale (`eastus2` dans le fichier de paramètres) |
+| `secondaryLocation` | `westus3` | Région du compte du modèle Mini |
+| `tertiaryLocation` | `francecentral` | Région du compte d’incorporations |
+| `graderLocation` | Région principale | Région du compte indépendant de l’évaluateur |
+| `environmentName` | `dev` | `dev`, `staging`, ou `prod`; nom uniquement, pas un paramètre de renforcement de la sécurité |
+| `deploymentMode` | `standard` | SKU/sélection de capacité |
+| `enableMultiRegion` | `true` | Ajouter des comptes secondaires et d’incorporations |
+| `enableMonitoring` | `true` | Ajouter Insights/espace de travail et collecte des journaux de l’environnement |
+| `enableSecurity` | `true` | Créer uniquement un coffre vide avec RBAC activé |
 
-Le paramètre trompeur `openAiApiVersion` a été supprimé : une version API du plan de données
-ne contrôle pas les versions des ressources ARM ou des modèles. Les paires nom/version de modèles
-sont dans `variables.modelDeployments` ; vérifiez-les conjointement avec le SKU de déploiement.
+Le paramètre trompeur `openAiApiVersion` a été supprimé : une version d’API du plan de données
+ne contrôle ni les versions des ressources ARM ni celles des modèles. Les paires nom de modèle/et version
+se trouvent dans `variables.modelDeployments`; vérifiez-les avec le SKU de déploiement.
 
 ## Vérifier le provisionnement
 
-Utilisez le nom du déploiement issu de la sortie du script ou `az deployment group list`.
+Utilisez le nom de déploiement indiqué dans la sortie du script ou `az deployment group list`.
 Pour le déploiement direct ci-dessus :
 
 ```bash
@@ -149,10 +163,10 @@ az deployment operation group list -g "$RG" -n "$DEPLOYMENT" -o table
 az resource list -g "$RG" -o table
 ```
 
-Attendu : état du déploiement `Succeeded`. En cas d'échec, inspectez les détails de l'erreur d'opération.
-La sortie de la liste des ressources seule n'est pas un contrôle fiable de l'état du provisionnement.
+Attendu : état du déploiement `Succeeded`. En cas d’échec, examinez les détails de l’erreur de l’opération
+. La sortie de la liste des ressources ne permet pas à elle seule de vérifier de façon fiable l’état du provisionnement.
 
-Testez le placeholder **root**, pas un point de terminaison d'agent inexistant :
+Tester le placeholder **racine**, et non un point de terminaison d’agent inexistant :
 
 ```bash
 ROUTER_URL=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
@@ -160,62 +174,79 @@ ROUTER_URL=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
 curl --fail-with-body "$ROUTER_URL"
 ```
 
-Attendu : page hello-world HTTP 200, **pas une réponse de chat**. Une erreur HTTP
-ne compte pas comme une vérification réussie.
+Attendu : page HTTP 200 hello-world, **pas une réponse de clavardage**. Une erreur HTTP ne
+compte pas comme une vérification réussie.
 
-Pour tester l'inférence du modèle primaire réelle (facturable) :
+Pour tester les quatre déploiements de modèles avec **uniquement des entrées synthétiques** (facturables),
+utilisez le vérificateur de test rapide sans mot de passe. Votre identité connectée doit disposer d’un rôle d’inférence,
+tel que **Cognitive Services OpenAI User**, attribué aux nouveaux comptes ou
+à leur groupe dédié. Les autorisations du plan de gestion ne donnent pas à elles seules accès à l’inférence des modèles. Le modèle ne vous attribue pas ce rôle.
+Le modèle ne vous attribue pas ce rôle.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Attendu : JSON avec `choices` et `usage`. Le nom du déploiement est
-`gpt-4.1-chat`, pas le nom du modèle sous-jacent `gpt-4.1`.
+Exécutez cette commande depuis le répertoire de cet exemple après un déploiement **multirégion** . Le
+démarrage rapide monorégion ignore volontairement l’inventaire et les incorporations ; il
+ne peut donc pas réussir cette vérification des quatre déploiements. Définissez `SUBSCRIPTION_ID` et `RG` de façon privée ;
+ne validez pas leurs valeurs ni la sortie du déploiement.
 
-## 🔧 Après le déploiement : Prochaines étapes
+Résultat attendu : vérifications terminées pour le clavardage,/l’inventaire et/l’évaluateur, avec une utilisation positive de jetons et
+deux vecteurs d’incorporation finis, non nuls et de 1 536 dimensions. La vérification de l’inventaire utilise
+un produit fictif et vérifie son SKU. Le vérificateur utilise des jetons Entra de courte durée
+en mémoire, ne récupère jamais de clés API, refuse les redirections et n’affiche pas
+les points de terminaison, les identifiants de ressources, le texte des modèles ni les valeurs d’incorporation.
 
-Ceci est un **arrière-plan de développement**, pas un exercice finalisé :
+Les requêtes de réponse définissent `store: false`; cela ne désactive pas les politiques de journalisation de service ou de surveillance des abus d’Azure applicables. Azure reçoit les requêtes de test synthétiques, et
+le traitement peut avoir lieu en dehors de la région du compte.
+Les jetons de raisonnement sont comptabilisés dans la limite de sortie ; une réponse incomplète constitue un `GlobalStandard` échec de la vérification, et non un test HTTP réussi uniquement. Il s’agit de tests rapides du déploiement,
+et non de preuves qu’un agent, une intégration d’inventaire, un pipeline de récupération
+ou un basculement interrégional a été implémenté.
+ni d’un
+pipeline de récupération ou basculement interrégional.
 
-1. Implémenter des agents client/inventaire authentifiés et le contrat de routeur.
+## 🔧 Après le déploiement : prochaines étapes
+
+Il s’agit d’un **arriéré de développement**, et non d’un exercice terminé :
+
+1. Implémenter des agents d’inventaire client authentifiés/et le contrat du routeur.
 2. Implémenter le frontend et valider sa configuration.
-3. Créer et peupler un index de recherche avec une dimension/profil correspondant à votre
-   modèle d'embedding, et gérer les échecs et mises à jour des documents.
-4. Créer un registre et configurer l'identité/permissions d'extraction d'images.
-5. Construire et pousser de vraies images. Modifier les ports d'entrée et les sondes de Container App
-   pour correspondre à ces images avant les tests ; le port 80 ici appartient aux placeholders.
-6. Configurer les secrets ou les identités gérées et les rôles limités au plan de données. Ne
-   faites pas référence à des noms de secrets imaginaires : ce modèle ne crée aucun secret d'application.
-7. Instrumenter les applications, configurer les alertes, tester les pannes/récupérations, et évaluer
-   les résultats avec des données de vérité terrain représentatives et une revue humaine.
+3. Créer et alimenter un index de recherche avec un profil de dimension/correspondant à votre modèle
+   d’incorporation, et gérer les échecs et les mises à jour des documents.
+4. Créer un registre et configurer les autorisations/d’identité pour extraire les images.
+5. Générer et envoyer de vraies images. Modifier les ports d’entrée et les sondes de Container App pour
+   qu’ils correspondent à ces images avant les tests ; le port 80 correspond ici aux placeholders.
+6. Configurer les secrets ou les identités managées et les rôles de plan de données à portée limitée. Ne
+   faites pas référence à des noms de secrets imaginaires : ce modèle ne crée aucun secret d’application.
+7. Instrumenter les applications, configurer les alertes, tester la reprise/après défaillance et évaluer
+   les résultats à l’aide de données de référence représentatives et d’une vérification humaine.
 
-Voir le [plan d’architecture](../retail-scenario.md) pour les limites de conception.
+Consultez le [plan d’architecture](../retail-scenario.md) pour connaître les limites de conception.
 
 ## Dépannage et limites de sécurité
 
-- **Modèle indisponible :** vérifier le modèle/version/SKU, la région, et le quota d’abonnement ;
-  le script ne contrôle pas les catalogues de modèles avant le vol.
-- **Surveillance désactivée :** la destination des logs d'environnement est `none`, pas une
-  configuration Log Analytics invalide et vide.
-- **Placeholders uniquement :** `/chat`, évaluation d’agent et ingestion de fichiers n’existent pas.
-- **Réseau/identité :** les points d’accès publics et l’authentification locale sont activés.
-  Simplement activer RBAC sur Key Vault ne crée pas d’assignations de rôles ni d’identités.
-- **Production :** ajouter authentification, identités limitées, gestion des secrets,
-  réseau privé où approprié, conception de disponibilité, et tests opérationnels.
-  Les comptes multi-région de modèles seuls ne fournissent pas de basculement.
+- **Modèle indisponible:** Mettez à jour conjointement le/version/SKU et la région du modèle. Le script
+  s’arrête avant la création des ressources si le cycle de vie, le SKU ou le quota ne peuvent être confirmés.
+  Les commandes `az deployment` directes contournent la vérification préalable des modèles du script.
+- **La capacité régionale de Search:** `InsufficientResourcesAvailable` peut être insuffisante, même
+  après la validation ARM. Examinez l’opération de déploiement ayant échoué ; les vérifications de quota des modèles ne réservent pas de capacité Search. Utilisez une région prise en charge et approuvée
+  ou ne réessayez qu’après une modification de capacité, puis supprimez les ressources de test partielles.
+  puis supprimez les ressources de test partielles.
+- **Surveillance désactivée:** la destination des journaux de l’environnement est `none`, et non une configuration Log Analytics vide
+  non valide.
+- **Placeholders uniquement:** `/chat`, l’évaluation des agents et l’ingestion de fichiers n’existent pas.
+- **Réseau/et identité:** les points de terminaison publics et l’authentification locale sont activés.
+  Activer RBAC pour Key Vault ne crée à lui seul ni attribution de rôle ni identité.
+- **Production:** ajoutez l’authentification, des identités à portée limitée, la gestion des secrets,
+  un réseau privé le cas échéant, une conception de disponibilité et des tests opérationnels.
+  Des comptes de modèles multirégionaux ne fournissent pas à eux seuls le basculement.
 
 ## Nettoyage
 
-Il n’y a pas de projet AZD ici ; `azd down` n’est pas la commande de nettoyage.
+Il n’y a aucun projet AZD ici ; `azd down` n’est pas la commande de nettoyage.
 Après avoir vérifié que le groupe ne contient que vos ressources d’apprentissage :
 
 ```bash
@@ -223,9 +254,9 @@ az group delete --name retail-learning-rg --yes
 az group exists --name retail-learning-rg
 ```
 
-Attendu après la fin de la suppression : `false`. Les ressources Key Vault et Cognitive Services
-supprimées en soft-delete peuvent conserver leur nom ; la purge nécessite les permissions appropriées.
-Vérifiez la Gestion des Coûts pour les frais d’utilisation différés.
+Résultat attendu une fois la suppression terminée : `false`. Les ressources Key Vault et Cognitive Services
+supprimées de façon réversible peuvent conserver leurs noms ; leur purge nécessite les autorisations appropriées.
+Vérifiez les frais d’utilisation différés dans Cost Management.
 
 [Signaler un problème](https://github.com/microsoft/AZD-for-beginners/issues) ·
 [Azure AI Search](https://learn.microsoft.com/azure/search/) ·

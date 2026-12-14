@@ -28,12 +28,12 @@ Replika sayısını artırmak paylaşılan kalıcı depolama gerektirir. API'nin
 ## Önkoşullar
 
 - [Güncel kararlı azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (inceleme sırasında yayınlanmış sürüm: 1.37.2).
-- Doğrulama için [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Docker ve daemonu çalışır durumda; varsayılan yerel imaj oluşturma için gereklidir.
-- Azure aboneliği, kaynak oluşturma izinleri ve Container Apps bölgesel kota.
-- Aşağıdaki komutlar için Bash (veya eşdeğer PowerShell).
-- İsteğe bağlı yerel geliştirme için Python 3.11.
+  (inceleme sırasında doğrulanmış sürüm, 2026-12-10: 1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) doğrulama için.
+- Docker ve daemon'ı çalışır durumda; varsayılan yerel görüntü derlemesi için gereklidir.
+- Azure aboneliği, kaynak oluşturma ve rol atama izinleri ve Container Apps bölgesel kotası.
+- aşağıdaki komutlar için Bash (veya eşdeğer PowerShell).
+- isteğe bağlı yerel geliştirme için Python 3.15.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Sağlama ve imaj oluşturma genellikle birkaç dakika sürer; süreler değişik
 bu da imajı, ingress'i ve testleri 8000 numaralı porta geçirir.
 Bu dağıtım parametrelerini silmeyin.
 
+Entegrasyon için ana Bicep girdileri ... olarak kalır `environmentName`, `location`,
+ve isteğe bağlı `apiImage`. `main.parameters.json` bunları ... bağlar `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, ve `SERVICE_API_IMAGE_NAME` (bootstrap yedeğiyle).
+Hizmet dağıtımı ana çıktıları kullanır `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, ve `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Kullanın `API_NAME`, `API_ENDPOINT`, ve `AZURE_RESOURCE_GROUP` doğrulama amacıyla.
+Kullanıcı tarafından sağlanan yeni kimlik bilgileri veya sağlama parametreleri yoktur.
+
 ## CRUD Doğrulaması
 
 Aynı replika aktifken aşağıdakileri sırasıyla çalıştırın:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Başarı: POST 201, okuma/PUT 200, gövdesiz DELETE 204 ve ardından eksik öğe 404.
-Yanlış biçimlendirilmiş/nesne olmayan JSON veya boş bir isim 400 döner.
-Bir öğe istekler arasında kaybolursa, yeniden başlatma veya sıfıra ölçekleme olup olmadığını kontrol edin;
-bu, kalıcılık değil kasıtlı bir bellek içi sınırlamadır.
+Başarılı: POST 201, okuma işlemleri/PUT 200, gövdesiz DELETE 204 ve ardından öğe bulunamazsa 404.
+Hatalı biçimlendirilmiş/nesne olmayan JSON, boş bir/dize olmayan ad veya dize olmayan açıklama
+400 döndürür. Geçersiz istekler öğeleri oluşturmaz veya değiştirmez.
+Bir öğe istekler arasında kaybolursa yeniden başlatma veya sıfıra ölçeklendirme olup olmadığını kontrol edin;
+bu, kalıcılık değil, kasıtlı bir bellek içi sınırlamadır.
 
 | Uç Nokta | Metodlar |
 |---|---|
@@ -115,6 +124,12 @@ stdout günlükleri için Container Apps/Log Analytics kullanın.
 CPU/bellek, replika sınırları veya ölçek kuralları için `infra/app/api.bicep` dosyasını düzenleyin, sonra
 `azd up` çalıştırın. Varsayılanlar 0.5 vCPU, 1 GiB, minimum 0 / maksimum 1 replika ve
 50 eşzamanlı istek için HTTP eşik değeridir. Sıfıra ölçekleme soğuk başlatma gecikmesi ekleyebilir.
+
+Kayıt defteri yönetici parolaları devre dışı bırakılmıştır. Uygulama, özel görüntüleri kendi
+yönetilen kimliğini ve kayıt defteri kapsamındaki bir `AcrPull` atamasını kullanarak çeker. Kimliği
+ve rol atamasını bu örneği uyarlarken uygulama modülüyle birlikte tutun.
+Ortam adları, oluşturulan uygulama adının sığması için 25 karakterle sınırlıdır; böylece
+Container Apps'in 32 karakterlik sınırına uyar.
 
 Keyfi `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` veya
 `SCALE_TO_ZERO_TIMEOUT` değerleri **bu şablona veya uygulamaya bağlı değildir**.
@@ -144,6 +159,7 @@ Bu örnek dizininden:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Ya da gerçek görüntüyü oluşturup çalıştırın:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Beklenen kaynak testi sonucu: beş test geçer. Bu testler CRUD işlemlerini, hatalı JSON'u,
+değişiklik yapmadan geçersiz girdiyi, sağlık denetimini ve bulunmayan yolları kapsar. Görüntü,
+tek bir Gunicorn worker'ıyla root olmayan bir kullanıcı olarak çalışır;
+işlem yerelindeki sözlüğü değiştirmeden worker sayısını artırmayın. Şuraya bakın: [sürüm ve HTTP test kılavuzu](../README.md#versions-and-local-regression-checks)
+sabitlenmiş sürümler, resmî başvurular, ayna yapılandırması ve gerçek kapsayıcı testleri için.
 
 İlk dağıtımdan sonra sadece kod değişiklikleri için `azd deploy api` çalıştırın.
 Bicep değişiklikleri için `azd up` çalıştırarak yeniden sağlama ve dağıtım yapın.

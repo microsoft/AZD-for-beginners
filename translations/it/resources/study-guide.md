@@ -1,147 +1,163 @@
 # Guida allo studio - Obiettivi di apprendimento completi
 
 **Navigazione del percorso di apprendimento**
-- **📚 Pagina iniziale del corso**: [AZD per principianti](../README.md)
+- **📚 Home del corso**: [AZD per principianti](../README.md)
 - **📖 Inizia a imparare**: [Capitolo 1: Fondamenti e avvio rapido](../README.md#-chapter-1-foundation--quick-start)
 - **🎯 Monitoraggio dei progressi**: [Completamento del corso](../README.md#-course-completion--certification)
 
 ## Introduzione
 
-Questa guida completa allo studio presenta obiettivi di apprendimento strutturati, concetti chiave, esercizi pratici e materiali di valutazione per aiutarti a padroneggiare Azure Developer CLI (azd). Usa questa guida per monitorare i tuoi progressi e assicurarti di aver trattato tutti gli argomenti essenziali.
+Questa guida completa allo studio fornisce obiettivi di apprendimento strutturati, concetti chiave, esercizi pratici e materiali di valutazione per aiutarti a padroneggiare Azure Developer CLI (azd). Usa questa guida per monitorare i tuoi progressi e assicurarti di aver trattato tutti gli argomenti essenziali.
 
 ## Obiettivi di apprendimento
 
 Al termine di questa guida allo studio, sarai in grado di:
 - Padroneggiare tutti i concetti fondamentali e avanzati di Azure Developer CLI
-- Sviluppare competenze pratiche nella distribuzione e nella gestione di applicazioni Azure
+- Sviluppare competenze pratiche per distribuire e gestire applicazioni Azure
 - Acquisire sicurezza nella risoluzione dei problemi e nell'ottimizzazione delle distribuzioni
-- Comprendere le procedure di distribuzione pronte per la produzione e le considerazioni sulla sicurezza
+- Comprendere le pratiche di distribuzione pronte per la produzione e le considerazioni sulla sicurezza
 
-## Risultati dell'apprendimento
+## Risultati di apprendimento
 
-Dopo aver completato tutte le sezioni di questa guida allo studio, sarai in grado di:
+Al termine di tutte le sezioni di questa guida allo studio, sarai in grado di:
 - Progettare, distribuire e gestire architetture applicative complete usando azd
 - Implementare strategie complete di monitoraggio, sicurezza e ottimizzazione dei costi
 - Risolvere autonomamente problemi complessi di distribuzione
 - Creare modelli personalizzati e contribuire alla community di azd
 
-## Percorso di apprendimento in 8 capitoli
+## Struttura di apprendimento in 8 capitoli
+
+Usa il [record di convalida campione datato](../examples/VALIDATION.md) insieme a
+questa guida. La sua baseline di dicembre è **azd 1.40.2**; il
+**minimo 1.37.0 del bundle Foundry** non è un'affermazione sulla versione più recente. Uno smoke test è un piccolo controllo
+di un servizio reale in esecuzione, ad esempio la risposta di integrità. Una compilazione riuscita
+da sola non dimostra che il servizio venga distribuito o funzioni.
+
+Inizia dal [percorso di apprendimento dell'applicazione locale](../examples/README.md#recommended-learning-path).
+Usa input generati e l'autenticazione con identità Microsoft Entra, non chiavi API
+salvate né dati reali dei clienti. Lo scaffold retail e i progetti esterni hanno
+limiti distinti di implementazione, rete dei pacchetti e distribuzione; usa le
+prove registrate per scegliere un esercizio, senza presumere che ogni esempio sia
+pronto per essere eseguito senza modifiche.
 
 ### Capitolo 1: Fondamenti e avvio rapido (Settimana 1)
-**Durata**: 30-45 minuti | **Complessità**: ⭐
+**Durata**: 75-120 minuti, inclusa la prima distribuzione | **Complessità**: ⭐
 
 #### Obiettivi di apprendimento
-- Comprendere i concetti fondamentali e la terminologia di Azure Developer CLI
+- Comprendere i concetti e la terminologia fondamentali di Azure Developer CLI
 - Installare e configurare correttamente AZD sulla propria piattaforma di sviluppo
 - Distribuire la prima applicazione usando un modello esistente
-- Usare con efficacia l'interfaccia della riga di comando di AZD
+- Orientarsi con efficacia nell'interfaccia della riga di comando di AZD
 
 #### Concetti chiave da padroneggiare
 - Struttura e componenti di un progetto AZD (azure.yaml, infra/, src/)
 - Flussi di lavoro di distribuzione basati su modelli
-- Nozioni di base sulla configurazione degli ambienti
-- Gestione dei gruppi di risorse e delle sottoscrizioni
+- Nozioni di base sulla configurazione dell'ambiente
+- Gestione del gruppo di risorse e della sottoscrizione
 
 #### Esercizi pratici
 1. **Verifica dell'installazione**: Installa AZD e verifica con `azd version`
-2. **Prima distribuzione**: Distribuisci correttamente il modello todo-nodejs-mongo
+2. **Prima distribuzione**: Distribuisci l' [API Flask locale](../../../examples/container-app/simple-flask-api) e verifica le risposte di integrità e CRUD; non partire dai modelli todo archiviati
 3. **Configurazione dell'ambiente**: Configura le prime variabili di ambiente
 4. **Esplorazione delle risorse**: Esplora le risorse distribuite nel portale di Azure
+5. **Ambiente di sviluppo**: Controlla `azd version` nel [contenitore di sviluppo](../docs/chapter-01-foundation/dev-containers.md); distingui la compilazione corretta dell'immagine dalla configurazione successiva alla creazione e dall'avvio interattivo
+6. **Verifica della pulizia**: Esamina `azd down` per l'ambiente selezionato e conferma che le relative risorse scompaiano; non eseguire automaticamente il purge o l'eliminazione di progetti riutilizzati
 
 #### Domande di valutazione
 - Quali sono i componenti fondamentali di un progetto AZD?
-- Come si inizializza un nuovo progetto da un modello?
+- Come si inizializza un nuovo progetto partendo da un modello?
 - Qual è la differenza tra `azd up` e `azd deploy`?
 - Come si gestiscono più ambienti con AZD?
 
 ---
 
-### Capitolo 2: Sviluppo orientato all'IA (Settimana 2)
-**Durata**: 4-5 ore, workshop incluso | **Complessità**: ⭐⭐
+### Capitolo 2: Sviluppo basato sull'IA (Settimana 2)
+**Durata**: 4-5 ore, incluso il workshop | **Complessità**: ⭐⭐
 
 #### Obiettivi di apprendimento
-- Integrare i servizi Microsoft Foundry nei flussi di lavoro di AZD
+- Integrare i servizi Microsoft Foundry nei flussi di lavoro AZD
 - Usare il bundle GA `microsoft.foundry` con AZD 1.37.0+ per lo sviluppo di agenti ospitati
 - Distribuire e configurare applicazioni basate sull'IA
-- Comprendere RAG (Generazione aumentata dal recupero) modelli di implementazione
-- Gestire le distribuzioni e la scalabilità dei modelli di IA
+- Comprendere (la generazione aumentata tramite recupero (RAG)) i modelli di implementazione
+- Gestire le distribuzioni e il ridimensionamento dei modelli di IA
 
 #### Concetti chiave da padroneggiare
 - Integrazione del servizio Microsoft Foundry Models e gestione delle API
 - Configurazione di AI Search e indicizzazione vettoriale
 - Strategie di distribuzione dei modelli e pianificazione della capacità
 - Monitoraggio delle applicazioni di IA e ottimizzazione delle prestazioni
-- Agent Inspector locale a confronto con le tracce cloud, distribuzione del codice sorgente e risorse di valutazione nel controllo della versione
+- Local Agent Inspector rispetto alle tracce cloud, distribuzione del codice sorgente e risorse di valutazione nel controllo delle versioni
 
 #### Esercizi pratici
-1. **Distribuzione di un'applicazione di chat con IA**: Distribuisci il modello azure-search-openai-demo
-2. **Implementazione di RAG**: Configura l'indicizzazione e il recupero dei documenti
-3. **Configurazione dei modelli**: Configura più modelli di IA con finalità diverse
+1. **Chat senza password**: Segui [l'interfaccia CLI della chat locale](../../../examples/azure-openai-chat) per effettuare il provisioning delle risorse dedicate e verificare una risposta sintetica e la cronologia delle conversazioni
+2. **Progetto RAG facoltativo**: Esamina il [piano di distribuzione Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) prima di indicizzare documenti generati; la compilazione dell'immagine backend non certifica l'intera applicazione
+3. **Configurazione dei modelli**: Configura più modelli di IA con scopi diversi
 4. **Monitoraggio dell'IA**: Implementa Application Insights per i carichi di lavoro di IA
-5. **Agente ospitato GA**: Segui la [guida dettagliata agli agenti ospitati](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); confronta le risposte locali e cloud, esamina un risultato di valutazione e verifica chi è responsabile della pulizia
+5. **Agente ospitato GA**: Segui la [guida dettagliata per l'agente ospitato](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); confronta le risposte locali e cloud, esamina un risultato di valutazione e verifica chi è responsabile della pulizia
 
 #### Domande di valutazione
 - Come si configurano i servizi Microsoft Foundry Models in un modello AZD?
 - Quali sono i componenti chiave di un'architettura RAG?
-- Come si gestiscono la capacità e la scalabilità dei modelli di IA?
+- Come si gestiscono capacità e scalabilità dei modelli di IA?
 - Quali metriche di monitoraggio sono importanti per le applicazioni di IA?
 - Quali estensioni sono incluse in `microsoft.foundry`, e perché le valutazioni vengono installate separatamente?
-- Perché i test degli agenti locali comportano comunque costi per i modelli Azure?
-- Che cosa `azd down` lascia quando si riutilizza un progetto Foundry esistente?
+- Perché i test locali degli agenti comportano comunque costi per i modelli Azure?
+- Che cosa `azd down` lascia dopo il riutilizzo di un progetto Foundry esistente?
+- Perché una CLI di chat locale funzionante non dimostra che sia stata distribuita un'applicazione di agente ospitato o RAG?
 
 ---
 
 ### Capitolo 3: Configurazione e autenticazione (Settimana 3)
-**Durata**: 45-60 minuti | **Complessità**: ⭐⭐
+**Durata**: 90-150 minuti, inclusa la pratica di integrazione | **Complessità**: ⭐⭐
 
 #### Obiettivi di apprendimento
 - Padroneggiare le strategie di configurazione e gestione degli ambienti
-- Implementare modelli di autenticazione sicuri e identità gestite
-- Organizzare le risorse usando convenzioni di denominazione appropriate
-- Configurare distribuzioni in più ambienti (sviluppo, staging, produzione)
+- Implementare modelli di autenticazione sicuri e identità gestita
+- Organizzare le risorse con convenzioni di denominazione appropriate
+- Configurare distribuzioni multiambiente (sviluppo, staging, produzione)
 
 #### Concetti chiave da padroneggiare
 - Gerarchia degli ambienti e precedenza della configurazione
-- Autenticazione tramite identità gestita e entità servizio
-- Integrazione con Key Vault per la gestione dei segreti
+- Autenticazione con identità gestita e entità servizio
+- Integrazione di Key Vault per la gestione dei segreti
 - Gestione dei parametri specifici per ambiente
 
 #### Esercizi pratici
-1. **Configurazione di più ambienti**: Configura gli ambienti di sviluppo, staging e produzione
-2. **Configurazione della sicurezza**: Implementa l'autenticazione tramite identità gestita
+1. **Configurazione multiambiente**: Configura gli ambienti di sviluppo, staging e produzione
+2. **Configurazione della sicurezza**: Implementa l'autenticazione con identità gestita
 3. **Gestione dei segreti**: Integra Azure Key Vault per i dati sensibili
 4. **Gestione dei parametri**: Crea configurazioni specifiche per ambiente
 
 #### Domande di valutazione
 - Come si configurano ambienti diversi con AZD?
-- Quali sono i vantaggi dell'uso delle identità gestite rispetto alle entità servizio?
+- Quali sono i vantaggi dell'uso dell'identità gestita rispetto alle entità servizio?
 - Come si gestiscono in modo sicuro i segreti delle applicazioni?
 - Qual è la gerarchia di configurazione in AZD?
 
 ---
 
 ### Capitolo 4: Infrastruttura come codice e distribuzione (Settimane 4-5)
-**Durata**: 1-1,5 ore | **Complessità**: ⭐⭐⭐
+**Durata**: 2-3 ore di lettura; prevedi tempo aggiuntivo per la distribuzione | **Complessità**: ⭐⭐⭐
 
 #### Obiettivi di apprendimento
 - Creare e personalizzare modelli di infrastruttura Bicep
 - Implementare modelli e flussi di lavoro di distribuzione avanzati
 - Comprendere le strategie di provisioning delle risorse
-- Progettare architetture scalabili con più servizi
+- Progettare architetture scalabili multi-servizio
 
-- Distribuire applicazioni containerizzate con Azure Container Apps e AZD
+- Distribuire applicazioni containerizzate usando Azure Container Apps e AZD
 
 
 #### Concetti chiave da padroneggiare
 - Struttura dei modelli Bicep e procedure consigliate
-- Dipendenze delle risorse e ordine di distribuzione
+- Dipendenze tra risorse e ordine di distribuzione
 - File di parametri e modularità dei modelli
 - Hook personalizzati e automazione della distribuzione
 - Modelli di distribuzione di app container (avvio rapido, produzione, microservizi)
 
 #### Esercizi pratici
-1. **Creazione di un modello personalizzato**: Crea un modello per un'applicazione con più servizi
-2. **Padronanza di Bicep**: Crea componenti di infrastruttura modulari e riutilizzabili
+1. **Creazione di modelli personalizzati**: Crea un modello per un'applicazione multi-servizio
+2. **Padronanza di Bicep**: Crea componenti infrastrutturali modulari e riutilizzabili
 3. **Automazione della distribuzione**: Implementa hook pre/e post-distribuzione
 4. **Progettazione dell'architettura**: Distribuisci un'architettura complessa a microservizi
 5. **Distribuzione di app container**: Distribuisci gli esempi [Simple Flask API](../../../examples/container-app/simple-flask-api) e [Microservices Architecture](../../../examples/container-app/microservices) usando AZD
@@ -149,69 +165,72 @@ Dopo aver completato tutte le sezioni di questa guida allo studio, sarai in grad
 #### Domande di valutazione
 - Come si creano modelli Bicep personalizzati per AZD?
 - Quali sono le procedure consigliate per organizzare il codice dell'infrastruttura?
-- Come si gestiscono le dipendenze delle risorse nei modelli?
+- Come si gestiscono le dipendenze tra risorse nei modelli?
 - Quali modelli di distribuzione supportano gli aggiornamenti senza tempi di inattività?
 
 ---
 
-### Capitolo 5: Soluzioni di IA multiagente (Settimane 6-7)
+### Capitolo 5: Soluzioni IA multiagente (Settimane 6-7)
 **Durata**: 2-3 ore | **Complessità**: ⭐⭐⭐⭐
 
 #### Obiettivi di apprendimento
-- Progettare e implementare architetture di IA multiagente
+- Progettare e implementare architetture IA multiagente
 - Orchestrare il coordinamento e la comunicazione tra agenti
-- Distribuire soluzioni di IA pronte per la produzione con monitoraggio
+- Individuare le attività di implementazione e monitoraggio necessarie prima della produzione
 - Comprendere la specializzazione degli agenti e i modelli di flusso di lavoro
-- Integrare microservizi containerizzati nelle soluzioni multiagente
+- Integrare microservizi containerizzati come parte delle soluzioni multiagente
 
 #### Concetti chiave da padroneggiare
-- Modelli architetturali multiagente e principi di progettazione
+- Modelli di architettura multiagente e principi di progettazione
 - Protocolli di comunicazione tra agenti e flusso dei dati
-- Bilanciamento del carico e strategie di scalabilità per gli agenti di IA
+- Strategie di bilanciamento del carico e scalabilità per gli agenti di IA
 - Monitoraggio in produzione dei sistemi multiagente
 - Comunicazione tra servizi in ambienti containerizzati
 
 #### Esercizi pratici
-1. **Revisione dell'architettura retail**: Analizza il blueprint retail e individua i componenti applicativi da implementare prima della distribuzione
-2. **Personalizzazione degli agenti**: Modifica il comportamento degli agenti Customer e Inventory
-3. **Scalabilità dell'architettura**: Implementa il bilanciamento del carico e la scalabilità automatica
-4. **Monitoraggio in produzione**: Configura un sistema completo di monitoraggio e avvisi
+1. **Revisione dell'architettura retail**: Analizza il blueprint retail e individua quali componenti applicativi devono essere implementati prima della distribuzione
+2. **Progettazione degli agenti**: Specifica il comportamento degli agenti Customer e Inventory come attività di implementazione; i container retail non contengono codice agente
+3. **Scalabilità dell'architettura**: Definisci test di bilanciamento del carico e failover invece di presumere che siano già forniti
+4. **Monitoraggio in produzione**: Definisci i requisiti di monitoraggio e avviso; il provisioning di Application Insights non strumenta un'applicazione
 5. **Integrazione dei microservizi**: Estendi l'esempio [Microservices Architecture](../../../examples/container-app/microservices) per supportare flussi di lavoro basati su agenti
+6. **Test smoke facoltativo dei modelli**: Esamina il retail [controllo sintetico dell'inferenza](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) dopo aver ottenuto separatamente l'approvazione per il provisioning; sono necessarie tutte e quattro le distribuzioni e l'inferenza del modello non è un test end-to-end di un agente
 
 #### Domande di valutazione
-- Come si progettano modelli efficaci di comunicazione tra agenti?
-- Quali sono le considerazioni chiave per scalare i carichi di lavoro degli agenti di IA?
-- Come si monitorano e si sottopongono a debug i sistemi di IA multiagente?
-- Quali modelli di produzione garantiscono l'affidabilità degli agenti di IA?
+- Come si progettano efficaci modelli di comunicazione multiagente?
+- Quali sono le considerazioni principali per scalare i carichi di lavoro degli agenti IA?
+- Come si monitorano e si correggono i problemi dei sistemi IA multiagente?
+- Quali modelli di produzione garantiscono l'affidabilità degli agenti IA?
 
 ---
 
-### Capitolo 6: Pianificazione e convalida prima della distribuzione (Settimana 8)
-**Durata**: 1 ora | **Complessità**: ⭐⭐
+### Capitolo 6: Convalida e pianificazione pre-distribuzione (Settimana 8)
+**Durata**: 2-4 ore di lettura; prevedi tempo aggiuntivo per adattare il laboratorio | **Complessità**: ⭐⭐
 
 #### Obiettivi di apprendimento
-- Eseguire una pianificazione completa della capacità e convalidare le risorse
-- Selezionare gli SKU di Azure ottimali per contenere i costi
+- Eseguire una pianificazione completa della capacità e la convalida delle risorse
+- Selezionare gli SKU Azure ottimali per contenere i costi
 - Implementare controlli preliminari e convalide automatizzati
 - Pianificare le distribuzioni con strategie di ottimizzazione dei costi
 
 #### Concetti chiave da padroneggiare
 - Quote delle risorse Azure e limiti di capacità
 - Criteri di selezione degli SKU e ottimizzazione dei costi
-- Script di convalida e test automatizzati
+- Script di convalida automatizzati e test
 - Pianificazione della distribuzione e valutazione dei rischi
 
 #### Esercizi pratici
-1. **Analisi della capacità**: Analizza i requisiti di risorse delle tue applicazioni
-2. **Ottimizzazione degli SKU**: Confronta e seleziona livelli di servizio convenienti
+1. **Analisi della capacità**: Analizza i requisiti delle risorse per le tue applicazioni
+2. **Ottimizzazione degli SKU**: Confronta e seleziona piani di servizio convenienti
 3. **Automazione della convalida**: Implementa script di controllo pre-distribuzione
-4. **Pianificazione dei costi**: Crea stime dei costi e budget per la distribuzione
+4. **Pianificazione dei costi**: Crea stime dei costi e budget di distribuzione
 
 #### Domande di valutazione
 - Come si convalida la capacità di Azure prima della distribuzione?
-- Quali fattori influenzano la scelta degli SKU?
-- Come si automatizza la convalida prima della distribuzione?
+- Quali fattori influenzano le decisioni di selezione degli SKU?
+- Come si automatizza la convalida pre-distribuzione?
 - Quali strategie aiutano a ottimizzare i costi di distribuzione?
+- Perché la convalida ARM e la quota di modelli disponibile possono risultare positive mentre un servizio continua a rifiutare il provisioning?
+- Che cosa si dovrebbe fare quando Azure segnala una restrizione di provisioning a livello di account anziché una carenza di capacità?
 
 ---
 
@@ -221,25 +240,26 @@ Dopo aver completato tutte le sezioni di questa guida allo studio, sarai in grad
 #### Obiettivi di apprendimento
 - Sviluppare approcci sistematici al debug delle distribuzioni AZD
 - Risolvere i problemi comuni di distribuzione e configurazione
-- Eseguire il debug di problemi specifici dell'IA e di prestazioni
-- Implementare monitoraggio e avvisi per rilevare proattivamente i problemi
+- Eseguire il debug dei problemi specifici dell'IA e delle prestazioni
+- Implementare monitoraggio e avvisi per individuare proattivamente i problemi
 
 #### Concetti chiave da padroneggiare
-- Tecniche diagnostiche e strategie di registrazione
+- Tecniche diagnostiche e strategie di logging
 - Modelli di errore comuni e relative soluzioni
 - Monitoraggio e ottimizzazione delle prestazioni
 - Procedure di risposta agli incidenti e ripristino
 
 #### Esercizi pratici
-1. **Competenze diagnostiche**: Fai pratica con distribuzioni intenzionalmente malfunzionanti
-2. **Analisi dei log**: Usa Azure Monitor e Application Insights con efficacia
-3. **Ottimizzazione delle prestazioni**: Ottimizza le applicazioni lente
+1. **Competenze diagnostiche**: Esercitati con distribuzioni volutamente danneggiate
+2. **Analisi dei log**: Usa Azure Monitor e Application Insights in modo efficace
+3. **Ottimizzazione delle prestazioni**: Ottimizza le applicazioni con prestazioni lente
 4. **Procedure di ripristino**: Implementa backup e ripristino di emergenza
+5. **Gestione sicura degli errori**: Oscura le informazioni diagnostiche private; interrompi le attività e contatta il supporto Azure in caso di restrizione di provisioning lato servizio, anziché modificare identità, aree o API per aggirarla
 
 #### Domande di valutazione
 - Quali sono gli errori di distribuzione AZD più comuni?
-- Come si esegue il debug dei problemi di autenticazione e autorizzazioni?
-- Quali strategie di monitoraggio aiutano a prevenire i problemi in produzione?
+- Come si esegue il debug dei problemi di autenticazione e autorizzazione?
+- Quali strategie di monitoraggio aiutano a prevenire problemi in produzione?
 - Come si ottimizzano le prestazioni delle applicazioni in Azure?
 
 ---
@@ -251,14 +271,14 @@ Dopo aver completato tutte le sezioni di questa guida allo studio, sarai in grad
 - Implementare strategie di distribuzione di livello aziendale
 - Progettare modelli di sicurezza e framework di conformità
 - Definire monitoraggio, governance e gestione dei costi
-- Creare pipeline CI/CD scalabili con integrazione AZD
-- Applicare le procedure consigliate per la distribuzione di app container in produzione (sicurezza, monitoraggio, costi, CI/CD)
+- Creare pipeline CI/CD con integrazione AZD
+- Applicare le procedure consigliate per le distribuzioni di app container in produzione (sicurezza, monitoraggio, costi, CI/CD)
 
 #### Concetti chiave da padroneggiare
-- Requisiti aziendali di sicurezza e conformità
-- Framework di governance e implementazione delle policy
+- Requisiti di sicurezza e conformità aziendali
+- Framework di governance e implementazione dei criteri
 - Monitoraggio avanzato e gestione dei costi
-- CI/CD: integrazione e pipeline di distribuzione automatizzate
+- CI/CD e pipeline di distribuzione automatizzate
 - Strategie di distribuzione blue-green e canary per carichi di lavoro containerizzati
 
 #### Esercizi pratici
@@ -266,28 +286,28 @@ Dopo aver completato tutte le sezioni di questa guida allo studio, sarai in grad
 2. **Framework di governance**: Configura Azure Policy e la gestione delle risorse
 3. **Monitoraggio avanzato**: Crea dashboard e avvisi automatizzati
 4. **CI/Integrazione CD**: Crea pipeline di distribuzione automatizzate
-5. **App container in produzione**: Applica sicurezza, monitoraggio e ottimizzazione dei costi all'esempio [Microservices Architecture](../../../examples/container-app/microservices) di
+5. **Container Apps di produzione**: Applica sicurezza, monitoraggio e ottimizzazione dei costi all'esempio di [Architettura a microservizi](../../../examples/container-app/microservices) di
 
 #### Domande di valutazione
-- Come si implementa la sicurezza aziendale nelle distribuzioni AZD?
-- Quali modelli di governance garantiscono conformità e controllo dei costi?
+- Come si implementa la sicurezza aziendale nelle distribuzioni azd?
+- Quali modelli di governance garantiscono la conformità e il controllo dei costi?
 - Come si progetta un monitoraggio scalabile per i sistemi di produzione?
-- Quali modelli CI/CD funzionano meglio con i flussi di lavoro AZD?
+- Quali modelli di CI/CD funzionano meglio con i flussi di lavoro azd?
 
 #### Obiettivi di apprendimento
 - Comprendere i fondamenti e i concetti chiave di Azure Developer CLI
-- Installare e configurare correttamente azd nel proprio ambiente di sviluppo
-- Completare la prima distribuzione usando un modello esistente
-- Esplorare la struttura del progetto azd e comprenderne i componenti chiave
+- Installare e configurare correttamente azd nell'ambiente di sviluppo
+- Completare la prima distribuzione utilizzando un modello esistente
+- Esplorare la struttura del progetto azd e comprenderne i componenti principali
 
 #### Concetti chiave da padroneggiare
 - Modelli, ambienti e servizi
 - Struttura di configurazione di azure.yaml
 - Comandi azd di base (init, up, down, deploy)
 - Principi dell'infrastruttura come codice
-- Autenticazione e autorizzazione Azure
+- Autenticazione e autorizzazione di Azure
 
-#### Esercizi pratici
+#### Esercitazioni pratiche
 
 **Esercizio 1.1: Installazione e configurazione**
 ```text
@@ -301,12 +321,12 @@ Dopo aver completato tutte le sezioni di questa guida allo studio, sarai in grad
 
 **Esercizio 1.2: Prima distribuzione**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Esercizio 1.3: Analisi della struttura del progetto**
@@ -320,14 +340,14 @@ Analyze the following components:
 
 #### Domande di autovalutazione
 1. Quali sono i tre concetti fondamentali dell'architettura di azd?
-2. Qual è lo scopo del file azure.yaml?
+2. A cosa serve il file azure.yaml?
 3. In che modo gli ambienti aiutano a gestire diverse destinazioni di distribuzione?
-4. Quali metodi di autenticazione si possono usare con azd?
-5. Che cosa succede quando si esegue `azd up` per la prima volta?
+4. Quali metodi di autenticazione si possono utilizzare con azd?
+5. Cosa succede quando esegui `azd up` per la prima volta?
 
 ---
 
-## Monitoraggio dei progressi e framework di valutazione
+## Monitoraggio dei progressi e quadro di valutazione
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -356,9 +376,9 @@ Analyze the following components:
 ```
 
 #### Domande di autovalutazione
-1. In che modo azd gestisce la precedenza delle variabili di ambiente?
-2. Che cosa sono gli hook di distribuzione e quando è opportuno usarli?
-3. Come si configurano SKU diversi per ambienti diversi?
+1. Come gestisce azd la precedenza delle variabili d'ambiente?
+2. Cosa sono gli hook di distribuzione e quando dovresti usarli?
+3. Come si configurano SKU diverse per ambienti diversi?
 4. Quali sono le implicazioni sulla sicurezza dei diversi metodi di autenticazione?
 5. Come si gestiscono i segreti e i dati di configurazione sensibili?
 
@@ -368,16 +388,16 @@ Analyze the following components:
 - Padroneggiare i flussi di lavoro di distribuzione e le procedure consigliate
 - Comprendere l'infrastruttura come codice con i modelli Bicep
 - Implementare architetture complesse con più servizi
-- Ottimizzare le prestazioni e l'affidabilità della distribuzione
+- Ottimizzare le prestazioni e l'affidabilità delle distribuzioni
 
 #### Concetti chiave da padroneggiare
 - Struttura e moduli dei modelli Bicep
 - Dipendenze e ordine delle risorse
 - Strategie di distribuzione (blue-green, aggiornamenti progressivi)
-- Distribuzioni in più aree geografiche
+- Distribuzioni multiregione
 - Migrazioni di database e gestione dei dati
 
-#### Esercizi pratici
+#### Esercitazioni pratiche
 
 **Esercizio 3.1: Infrastruttura personalizzata**
 ```text
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Esercizio 3.2: Applicazione multi-servizio**
+**Esercizio 3.2: Applicazione con più servizi**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -410,11 +430,11 @@ Analyze the following components:
 ```
 
 #### Domande di autovalutazione
-1. Quali sono i vantaggi dell'utilizzo di Bicep rispetto ai modelli ARM?
-2. Come si gestiscono le migrazioni del database nelle distribuzioni azd?
-3. Quali strategie esistono per le distribuzioni senza tempi di inattività?
+1. Quali vantaggi offre Bicep rispetto ai modelli ARM?
+2. Come si gestiscono le migrazioni di database nelle distribuzioni azd?
+3. Quali strategie consentono distribuzioni senza tempi di inattività?
 4. Come si gestiscono le dipendenze tra i servizi?
-5. Quali aspetti occorre considerare per le distribuzioni in più aree geografiche?
+5. Quali aspetti vanno considerati per le distribuzioni multiregione?
 
 ### Modulo 4: Convalida prima della distribuzione (Settimana 5)
 
@@ -431,7 +451,7 @@ Analyze the following components:
 - Metodologie di pianificazione della capacità
 - Test delle prestazioni e ottimizzazione
 
-#### Esercizi pratici
+#### Esercitazioni pratiche
 
 **Esercizio 4.1: Pianificazione della capacità**
 ```text
@@ -464,11 +484,11 @@ Analyze the following components:
 ```
 
 #### Domande di autovalutazione
-1. Quali fattori dovrebbero influenzare le decisioni di selezione degli SKU?
+1. Quali fattori dovrebbero influenzare la scelta degli SKU?
 2. Come si verifica la disponibilità delle risorse di Azure prima della distribuzione?
 3. Quali sono i componenti chiave di un sistema di controlli preliminari?
 4. Come si stimano e controllano i costi di distribuzione?
-5. Quali attività di monitoraggio sono essenziali per la pianificazione della capacità?
+5. Quale monitoraggio è essenziale per la pianificazione della capacità?
 
 ### Modulo 5: Risoluzione dei problemi e debug (Settimana 6)
 
@@ -483,9 +503,9 @@ Analyze the following components:
 - Tecniche di analisi e correlazione dei log
 - Monitoraggio e ottimizzazione delle prestazioni
 - Rilevamento e risposta agli incidenti di sicurezza
-- Ripristino di emergenza e continuità operativa
+- Ripristino di emergenza e continuità aziendale
 
-#### Esercizi pratici
+#### Esercitazioni pratiche
 
 **Esercizio 5.1: Scenari di risoluzione dei problemi**
 ```text
@@ -520,7 +540,7 @@ Analyze the following components:
 #### Domande di autovalutazione
 1. Qual è l'approccio sistematico per risolvere i problemi delle distribuzioni azd?
 2. Come si correlano i log tra più servizi e risorse?
-3. Quali metriche di monitoraggio sono fondamentali per individuare tempestivamente i problemi?
+3. Quali metriche di monitoraggio sono più importanti per rilevare tempestivamente i problemi?
 4. Come si implementano procedure efficaci di ripristino di emergenza?
 5. Quali sono i componenti chiave di un piano di risposta agli incidenti?
 
@@ -528,7 +548,7 @@ Analyze the following components:
 
 #### Obiettivi di apprendimento
 - Implementare modelli di distribuzione di livello aziendale
-- Padroneggiare l'integrazione CI/CD e l'automazione
+- Padroneggiare l'integrazione e l'automazione CI/CD
 - Sviluppare modelli personalizzati e contribuire alla community
 - Comprendere i requisiti avanzati di sicurezza e conformità
 
@@ -539,7 +559,7 @@ Analyze the following components:
 - Configurazioni avanzate di rete e sicurezza
 - Ottimizzazione delle prestazioni e gestione dei costi
 
-#### Esercizi pratici
+#### Esercitazioni pratiche
 
 **Esercizio 6.1: Integrazione CI/CD**
 ```text
@@ -573,58 +593,58 @@ Analyze the following components:
 
 #### Domande di autovalutazione
 1. Come si integra azd nei flussi di lavoro CI/CD esistenti?
-2. Quali sono le considerazioni chiave per lo sviluppo di modelli personalizzati?
+2. Quali sono gli aspetti chiave da considerare nello sviluppo di modelli personalizzati?
 3. Come si implementano governance e conformità nelle distribuzioni azd?
 4. Quali sono le procedure consigliate per le distribuzioni su scala aziendale?
-5. Come si contribuisce efficacemente alla community di azd?
+5. Come si può contribuire efficacemente alla community azd?
 
 ## Progetti pratici
 
-### Progetto 1: Sito web portfolio personale
+### Progetto 1: Sito web per portfolio personale
 **Complessità**: Principiante  
 **Durata**: 1-2 settimane
 
-Creare e distribuire un sito web portfolio personale utilizzando:
+Crea e distribuisci un sito web per portfolio personale utilizzando:
 - Hosting di siti web statici in Azure Storage
 - Configurazione di un dominio personalizzato
 - Integrazione CDN per prestazioni globali
 - Pipeline di distribuzione automatizzata
 
-**Risultati finali**:
+**Risultati da consegnare**:
 - Sito web funzionante distribuito in Azure
 - Modello azd personalizzato per la distribuzione di portfolio
 - Documentazione del processo di distribuzione
-- Analisi dei costi e raccomandazioni per l'ottimizzazione
+- Analisi dei costi e consigli per l'ottimizzazione
 
 ### Progetto 2: Applicazione per la gestione delle attività
 **Complessità**: Intermedio  
 **Durata**: 2-3 settimane
 
-Creare un'applicazione completa per la gestione delle attività con:
+Crea un'applicazione completa per la gestione delle attività con:
 - Frontend React distribuito in App Service
 - Backend API Node.js con autenticazione
 - Database PostgreSQL con migrazioni
 - Monitoraggio con Application Insights
 
-**Risultati finali**:
-- Applicazione completa con autenticazione utente
+**Risultati da consegnare**:
+- Applicazione completa con autenticazione degli utenti
 - Schema del database e script di migrazione
 - Dashboard di monitoraggio e regole di avviso
-- Configurazione di distribuzione multi-ambiente
+- Configurazione di distribuzione mult ambiente
 
-### Progetto 3: Piattaforma e-commerce basata su microservizi
+### Progetto 3: Piattaforma e-commerce a microservizi
 **Complessità**: Avanzato  
 **Durata**: 4-6 settimane
 
-Progettare e implementare una piattaforma e-commerce basata su microservizi:
+Progetta e implementa una piattaforma e-commerce basata su microservizi:
 - Più servizi API (catalogo, ordini, pagamenti, utenti)
 - Integrazione di code di messaggi con Service Bus
-- Cache Redis per l'ottimizzazione delle prestazioni
+- Cache Redis per ottimizzare le prestazioni
 - Registrazione e monitoraggio completi
 
-**Esempio di riferimento**: Vedere [Architettura a microservizi](../../../examples/container-app/microservices) per un esempio didattico con due servizi e una guida alla distribuzione. Code, persistenza, autenticazione, elaborazione dei pagamenti e rafforzamento per la produzione sono attività progettuali separate.
+**Esempio di riferimento**: Consulta [Architettura a microservizi](../../../examples/container-app/microservices) per un esempio didattico con due servizi e una guida alla distribuzione. Code, persistenza, autenticazione, elaborazione dei pagamenti e rafforzamento per la produzione sono attività di progetto distinte.
 
-**Risultati finali**:
+**Risultati da consegnare**:
 - Architettura completa a microservizi
 - Modelli di comunicazione tra servizi
 - Test e ottimizzazione delle prestazioni
@@ -634,9 +654,9 @@ Progettare e implementare una piattaforma e-commerce basata su microservizi:
 
 ### Verifiche delle conoscenze
 
-Completare queste valutazioni dopo ogni modulo:
+Completa queste verifiche al termine di ciascun modulo:
 
-**Valutazione del modulo 1**: Concetti fondamentali e installazione
+**Valutazione del modulo 1**: Concetti di base e installazione
 - Domande a scelta multipla sui concetti fondamentali
 - Attività pratiche di installazione e configurazione
 - Semplice esercizio di distribuzione
@@ -648,13 +668,13 @@ Completare queste valutazioni dopo ogni modulo:
 
 **Valutazione del modulo 3**: Distribuzione e provisioning
 - Sfide di progettazione dell'infrastruttura
-- Scenari di distribuzione multi-servizio
+- Scenari di distribuzione con più servizi
 - Esercizi di ottimizzazione delle prestazioni
 
 **Valutazione del modulo 4**: Convalida prima della distribuzione
 - Casi di studio sulla pianificazione della capacità
 - Scenari di ottimizzazione dei costi
-- Implementazione della pipeline di convalida
+- Implementazione di pipeline di convalida
 
 **Valutazione del modulo 5**: Risoluzione dei problemi e debug
 - Esercizi di diagnosi dei problemi
@@ -666,22 +686,22 @@ Completare queste valutazioni dopo ogni modulo:
 - Sviluppo di modelli personalizzati
 - Scenari di architettura aziendale
 
-### Progetto finale di sintesi
+### Progetto finale
 
-Progettare e implementare una soluzione completa che dimostri la padronanza di tutti i concetti:
+Progetta e implementa una soluzione completa che dimostri la padronanza di tutti i concetti:
 
 **Requisiti**:
-- Architettura applicativa multi-livello
+- Architettura applicativa a più livelli
 - Più ambienti di distribuzione
 - Monitoraggio e avvisi completi
-- Implementazione della sicurezza e della conformità
-- Ottimizzazione dei costi e delle prestazioni
-- Documentazione e procedure operative complete
+- Implementazione di sicurezza e conformità
+- Ottimizzazione dei costi e regolazione delle prestazioni
+- Documentazione completa e manuali operativi
 
 **Criteri di valutazione**:
 - Qualità dell'implementazione tecnica
 - Completezza della documentazione
-- Rispetto della sicurezza e delle procedure consigliate
+- Conformità alla sicurezza e alle procedure consigliate
 - Ottimizzazione delle prestazioni e dei costi
 - Efficacia della risoluzione dei problemi e del monitoraggio
 
@@ -698,7 +718,7 @@ Progettare e implementare una soluzione completa che dimostri la padronanza di t
 - [Repository GitHub di Azure Developer CLI](https://github.com/Azure/azure-dev)
 
 ### Ambienti di esercitazione
-- [Account gratuito di Azure](https://azure.microsoft.com/free/)
+- [Account gratuito Azure](https://azure.microsoft.com/free/)
 - [Piano gratuito di Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
@@ -707,11 +727,11 @@ Progettare e implementare una soluzione completa che dimostri la padronanza di t
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Pacchetto di estensioni Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Consigli sul programma di studio
+## Consigli per il programma di studio
 
 ### Studio a tempo pieno (8 settimane)
 - **Settimane 1-2**: Moduli 1-2 (Introduzione, configurazione)
-- **Settimane 3-4**: Moduli 3-4 (Distribuzione, preparazione alla distribuzione)
+- **Settimane 3-4**: Moduli 3-4 (Distribuzione, convalida preliminare)
 - **Settimane 5-6**: Moduli 5-6 (Risoluzione dei problemi, argomenti avanzati)
 - **Settimane 7-8**: Progetti pratici e valutazione finale
 
@@ -727,139 +747,139 @@ Progettare e implementare una soluzione completa che dimostri la padronanza di t
 
 ## Monitoraggio dei progressi e quadro di valutazione
 
-### Checklist di completamento dei capitoli
+### Elenco di controllo per il completamento dei capitoli
 
-Monitora i progressi in ogni capitolo con questi risultati misurabili:
+Monitora i progressi in ciascun capitolo con questi risultati misurabili:
 
 #### 📚 Capitolo 1: Fondamenti e avvio rapido
 - [ ] **Installazione completata**: AZD installato e verificato sulla piattaforma
 - [ ] **Prima distribuzione**: Modello todo-nodejs-mongo distribuito correttamente
-- [ ] **Configurazione dell'ambiente**: Prime variabili di ambiente configurate
+- [ ] **Configurazione dell'ambiente**: Prime variabili d'ambiente configurate
 - [ ] **Esplorazione delle risorse**: Risorse distribuite esplorate nel portale di Azure
 - [ ] **Padronanza dei comandi**: Uso sicuro dei comandi AZD di base
 
 #### 🤖 Capitolo 2: Sviluppo incentrato sull'IA  
-- [ ] **Distribuzione di modelli IA**: azure-search-openai-demo distribuito correttamente
+- [ ] **Distribuzione di un modello IA**: azure-search-openai-demo distribuito correttamente
 - [ ] **Implementazione RAG**: Indicizzazione e recupero dei documenti configurati
-- [ ] **Configurazione dei modelli**: Più modelli IA configurati per finalità diverse
-- [ ] **Monitoraggio IA**: Application Insights implementato per i carichi di lavoro IA
+- [ ] **Configurazione dei modelli**: Più modelli IA configurati con finalità diverse
+- [ ] **Monitoraggio dell'IA**: Application Insights implementato per i carichi di lavoro IA
 - [ ] **Ottimizzazione delle prestazioni**: Prestazioni dell'applicazione IA ottimizzate
 
 #### ⚙️ Capitolo 3: Configurazione e autenticazione
-- [ ] **Configurazione multi-ambiente**: Ambienti dev, staging e prod configurati
+- [ ] **Configurazione di più ambienti**: Ambienti dev, staging e prod configurati
 - [ ] **Implementazione della sicurezza**: Autenticazione con identità gestita configurata
 - [ ] **Gestione dei segreti**: Azure Key Vault integrato per i dati sensibili
 - [ ] **Gestione dei parametri**: Configurazioni specifiche per ambiente create
 - [ ] **Padronanza dell'autenticazione**: Modelli di accesso sicuro implementati
 
 #### 🏗️ Capitolo 4: Infrastruttura come codice e distribuzione
-- [ ] **Creazione di modelli personalizzati**: Modello di applicazione multi-servizio realizzato
+- [ ] **Creazione di modelli personalizzati**: Modello di applicazione con più servizi realizzato
 - [ ] **Padronanza di Bicep**: Componenti infrastrutturali modulari e riutilizzabili creati
-- [ ] **Automazione della distribuzione**: Hook pre-/e post-distribuzione implementati
+- [ ] **Automazione della distribuzione**: Hook pre/post-distribuzione implementati
 - [ ] **Progettazione dell'architettura**: Architettura complessa a microservizi distribuita
 - [ ] **Ottimizzazione dei modelli**: Modelli ottimizzati per prestazioni e costi
 
-#### 🎯 Capitolo 5: Soluzioni IA multi-agente
-- [ ] **Revisione dell'architettura retail**: Componenti applicativi mancanti individuati e relativa implementazione e convalida pianificate
+#### 🎯 Capitolo 5: Soluzioni IA multiagente
+- [ ] **Revisione dell'architettura retail**: Componenti applicativi mancanti identificati e relativa implementazione e convalida pianificate
 - [ ] **Personalizzazione degli agenti**: Comportamenti degli agenti Customer e Inventory modificati
 - [ ] **Scalabilità dell'architettura**: Bilanciamento del carico e scalabilità automatica implementati
 - [ ] **Monitoraggio della produzione**: Monitoraggio e avvisi completi configurati
-- [ ] **Ottimizzazione delle prestazioni**: Prestazioni del sistema multi-agente ottimizzate
+- [ ] **Ottimizzazione delle prestazioni**: Prestazioni del sistema multiagente ottimizzate
 
 #### 🔍 Capitolo 6: Convalida e pianificazione prima della distribuzione
-- [ ] **Analisi della capacità**: Requisiti delle risorse delle applicazioni analizzati
-- [ ] **Ottimizzazione degli SKU**: Piani di servizio convenienti selezionati
-- [ ] **Automazione della convalida**: Script di controllo prima della distribuzione implementati
-- [ ] **Pianificazione dei costi**: Stime dei costi di distribuzione e budget creati
-- [ ] **Valutazione dei rischi**: Rischi di distribuzione individuati e mitigati
+- [ ] **Analisi della capacità**: Analizzati i requisiti di risorse delle applicazioni
+- [ ] **Ottimizzazione degli SKU**: Selezionati livelli di servizio convenienti
+- [ ] **Automazione della convalida**: Implementati script di verifica pre-distribuzione
+- [ ] **Pianificazione dei costi**: Create stime dei costi e budget di distribuzione
+- [ ] **Valutazione dei rischi**: Identificati e mitigati i rischi di distribuzione
 
 #### 🚨 Capitolo 7: Risoluzione dei problemi e debug
-- [ ] **Competenze diagnostiche**: Distribuzioni intenzionalmente non funzionanti sottoposte a debug con successo
-- [ ] **Analisi dei log**: Azure Monitor e Application Insights utilizzati efficacemente
-- [ ] **Ottimizzazione delle prestazioni**: Applicazioni lente ottimizzate
-- [ ] **Procedure di ripristino**: Backup e ripristino di emergenza implementati
-- [ ] **Configurazione del monitoraggio**: Monitoraggio proattivo e avvisi creati
+- [ ] **Competenze diagnostiche**: Eseguito correttamente il debug di distribuzioni intenzionalmente compromesse
+- [ ] **Analisi dei log**: Utilizzati efficacemente Azure Monitor e Application Insights
+- [ ] **Ottimizzazione delle prestazioni**: Ottimizzate applicazioni con prestazioni lente
+- [ ] **Procedure di ripristino**: Implementati backup e ripristino di emergenza
+- [ ] **Configurazione del monitoraggio**: Creati monitoraggio proattivo e avvisi
 
 #### 🏢 Capitolo 8: Modelli per la produzione e le aziende
-- [ ] **Sicurezza aziendale**: Modelli di sicurezza completi implementati
-- [ ] **Struttura di governance**: Azure Policy e gestione delle risorse configurate
-- [ ] **Monitoraggio avanzato**: Dashboard e avvisi automatizzati creati
-- [ ] **CI/Integrazione CD**: Pipeline di distribuzione automatizzate realizzate
-- [ ] **Implementazione della conformità**: Requisiti di conformità aziendale soddisfatti
+- [ ] **Sicurezza aziendale**: Implementati modelli di sicurezza completi
+- [ ] **Framework di governance**: Configurati Azure Policy e la gestione delle risorse
+- [ ] **Monitoraggio avanzato**: Creati dashboard e avvisi automatizzati
+- [ ] **CI/Integrazione CD**: Create pipeline di distribuzione automatizzate
+- [ ] **Implementazione della conformità**: Soddisfatti i requisiti di conformità aziendale
 
-### Calendario di apprendimento e tappe fondamentali
+### Percorso di apprendimento e traguardi
 
-#### Settimane 1-2: costruire le basi
-- **Tappa fondamentale**: Prima applicazione IA distribuita con AZD
+#### Settimane 1-2: costruzione delle basi
+- **Traguardo**: Distribuire la prima applicazione di IA utilizzando AZD
 - **Convalida**: Applicazione funzionante accessibile tramite URL pubblico
-- **Competenze**: Flussi di lavoro AZD di base e integrazione dei servizi IA
+- **Competenze**: Flussi di lavoro AZD di base e integrazione dei servizi di IA
 
 #### Settimane 3-4: padronanza della configurazione
-- **Tappa fondamentale**: Distribuzione multi-ambiente con autenticazione sicura
-- **Convalida**: Stessa applicazione distribuita in dev/staging/prod
+- **Traguardo**: Distribuzione in più ambienti con autenticazione sicura
+- **Convalida**: La stessa applicazione distribuita in/preproduzione/produzione
 - **Competenze**: Gestione degli ambienti e implementazione della sicurezza
 
 #### Settimane 5-6: competenze infrastrutturali
-- **Tappa fondamentale**: Modello personalizzato per un'applicazione complessa multi-servizio
+- **Traguardo**: Modello personalizzato per un'applicazione complessa con più servizi
 - **Convalida**: Modello riutilizzabile distribuito da un altro membro del team
 - **Competenze**: Padronanza di Bicep e automazione dell'infrastruttura
 
-#### Settimane 7-8: implementazione IA avanzata
-- **Tappa fondamentale**: Soluzione IA multi-agente pronta per la produzione
+#### Settimane 7-8: implementazione avanzata dell'IA
+- **Traguardo**: Soluzione di IA multi-agente pronta per la produzione
 - **Convalida**: Sistema in grado di gestire carichi reali con monitoraggio
 - **Competenze**: Orchestrazione multi-agente e ottimizzazione delle prestazioni
 
 #### Settimane 9-10: preparazione alla produzione
-- **Tappa fondamentale**: Distribuzione di livello aziendale con conformità completa
-- **Convalida**: Revisione della sicurezza e audit di ottimizzazione dei costi superati
-- **Competenze**: Governance, monitoraggio e CI/Integrazione CD
+- **Traguardo**: Distribuzione di livello aziendale con conformità completa
+- **Convalida**: Supera la revisione della sicurezza e la verifica dell'ottimizzazione dei costi
+- **Competenze**: Governance, monitoraggio e CI/integrazione CD
 
 ### Valutazione e certificazione
 
-#### Metodi di verifica delle conoscenze
+#### Metodi di convalida delle conoscenze
 1. **Distribuzioni pratiche**: Applicazioni funzionanti per ogni capitolo
 2. **Revisioni del codice**: Valutazione della qualità di modelli e configurazioni
-3. **Risoluzione dei problemi**: Scenari e soluzioni per la risoluzione dei problemi
-4. **Insegnamento tra pari**: Spiega i concetti ad altri studenti
-5. **Contributo alla community**: Condividi modelli o miglioramenti
+3. **Risoluzione dei problemi**: Scenari di risoluzione dei problemi e relative soluzioni
+4. **Insegnamento tra pari**: Spiegare i concetti ad altri partecipanti
+5. **Contributo alla community**: Condividere modelli o miglioramenti
 
 #### Risultati dello sviluppo professionale
-- **Progetti per il portfolio**: Distribuzioni di apprendimento ed esercizi di architettura; la prontezza per la produzione richiede un'implementazione e una revisione separate
-- **Competenze tecniche**: Competenza in AZD e nelle distribuzioni di IA secondo gli standard di settore
-- **Capacità di risolvere i problemi**: Risoluzione dei problemi e ottimizzazione in autonomia
-- **Riconoscimento nella community**: Partecipazione attiva alla community degli sviluppatori Azure
-- **Avanzamento professionale**: Competenze direttamente applicabili ai ruoli nel cloud e nell'IA
+- **Progetti per il portfolio**: Distribuzioni didattiche ed esercizi di architettura; la preparazione per la produzione richiede un'implementazione e una revisione separate
+- **Competenze tecniche**: Competenze AZD e di distribuzione dell'IA conformi agli standard del settore
+- **Capacità di risolvere i problemi**: Risoluzione autonoma dei problemi e ottimizzazione
+- **Riconoscimento della community**: Partecipazione attiva alla community di sviluppatori Azure
+- **Avanzamento di carriera**: Competenze direttamente applicabili ai ruoli nel cloud e nell'IA
 
 #### Metriche di successo
-- **Percentuale di successo delle distribuzioni**: >95% di distribuzioni riuscite
+- **Percentuale di distribuzioni riuscite**: >95% di distribuzioni riuscite
 - **Tempo di risoluzione dei problemi**: <30 minuti per i problemi più comuni
 - **Ottimizzazione delle prestazioni**: Miglioramenti dimostrabili in termini di costi e prestazioni
-- **Revisione della sicurezza**: Documenta i controlli e le lacune rimanenti rispetto ai requisiti della tua organizzazione; il completamento del corso non certifica la conformità
+- **Revisione della sicurezza**: Documenta i controlli e le lacune ancora presenti rispetto ai requisiti della tua organizzazione; il completamento del corso non certifica la conformità
 - **Trasferimento delle conoscenze**: Capacità di fare da mentore ad altri sviluppatori
 
 ### Apprendimento continuo e partecipazione alla community
 
 #### Rimani aggiornato
 - **Aggiornamenti di Azure**: Segui le note di rilascio di Azure Developer CLI
-- **Eventi della community**: Partecipa agli eventi per sviluppatori Azure e IA
+- **Eventi della community**: Partecipa agli eventi per sviluppatori dedicati ad Azure e all'IA
 - **Documentazione**: Contribuisci alla documentazione e agli esempi della community
 - **Ciclo di feedback**: Fornisci feedback sui contenuti del corso e sui servizi Azure
 
 #### Sviluppo professionale
 - **Rete professionale**: Entra in contatto con esperti di Azure e IA
-- **Opportunità di intervento**: Presenta ciò che hai imparato a conferenze o incontri
+- **Occasioni per tenere presentazioni**: Presenta ciò che hai imparato a conferenze o incontri
 - **Contributi open source**: Contribuisci ai modelli e agli strumenti AZD
 - **Mentoring**: Guida altri sviluppatori nel loro percorso di apprendimento di AZD
 
 ---
 
 **Navigazione dei capitoli:**
-- **📚 Pagina iniziale del corso**: [AZD For Beginners](../README.md)
+- **📚 Pagina iniziale del corso**: [AZD per principianti](../README.md)
 - **📖 Inizia a imparare**: [Capitolo 1: Fondamenti e avvio rapido](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Monitoraggio dei progressi**: Monitora i tuoi progressi nel percorso formativo completo di 8 capitoli
-- **🤝 Community**: [Azure Discord](https://discord.gg/microsoft-azure) per ricevere supporto e partecipare alle discussioni
+- **🎯 Monitoraggio dei progressi**: Monitora i tuoi progressi nel percorso di apprendimento completo, articolato in 8 capitoli
+- **🤝 Community**: [Discord di Azure](https://discord.gg/microsoft-azure) per assistenza e discussioni
 
-**Monitoraggio dei progressi di studio**: Usa questa guida strutturata per padroneggiare Azure Developer CLI attraverso un apprendimento progressivo e pratico, con risultati misurabili e vantaggi per lo sviluppo professionale.
+**Monitoraggio dei progressi nello studio**: Usa questa guida strutturata per acquisire padronanza di Azure Developer CLI attraverso un percorso di apprendimento progressivo e pratico, con risultati misurabili e vantaggi per lo sviluppo professionale.
 
 ---
 

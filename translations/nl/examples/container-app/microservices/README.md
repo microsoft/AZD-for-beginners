@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 De productcatalogus bevat vijf vaste producten in het geheugen. Er zijn **geen POST,
@@ -29,10 +29,10 @@ applicatie-autorisatie.
 
 ## Vereisten
 
-Voltooi eerst de [single Flask API](../../../../../examples/container-app/simple-flask-api).
-Installeer een actuele stabiele azd (uitgave bij beoordeling: 1.37.2), Azure CLI,
-en Docker met draaiende daemon. Je hebt een Azure-abonnement, permissies voor
-resource creatie en Container Apps regionale quota nodig.
+Voltooi de [enkele Flask-API](../../../../../examples/container-app/simple-flask-api) eerst.
+Installeer een actuele stabiele versie van azd (gevalideerde release op 2026-12-10: 1.40.1), Azure CLI,
+en Docker met de daemon actief. Je hebt een Azure-abonnement en machtigingen voor resource
+aanmaak en roltoewijzing, en regionale quota voor Container Apps.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ afbeeldingen van een lege registry te trekken. Service-specifieke Bicep-modules
 en parameterbestanden vervangen deze door gebouwde images en app-poorten/probes tijdens
 `azd deploy`. De hoofparameters behouden gepubliceerde image-namen voor latere provisioning.
 
+Voor integratie blijven de belangrijkste invoerwaarden `environmentName`, `location`,
+`apiGatewayImage`, en `productServiceImage`. De afbeeldingswaarden worden gekoppeld aan
+`SERVICE_API_GATEWAY_IMAGE_NAME` en `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Serviceparameters gebruiken `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, en `PRODUCT_SERVICE_HOST` uitvoer. Het register-eindpunt
+is `AZURE_CONTAINER_REGISTRY_ENDPOINT`; het openbare verificatie-eindpunt is
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` is een interne HTTPS-URL.
+Er zijn geen nieuwe door de gebruiker aangeleverde inloggegevens of provisioningparameters.
+
 ## Services en netwerken
 
 | Service | Blootgestelde eindpunten | Standaard resources |
@@ -86,8 +96,10 @@ redirecten; HTTPS komt overeen met de geconfigureerde ingress. Een korte DNS-naa
 Probeer de interne URL niet rechtstreeks vanaf je laptop te bereiken.
 
 De gateway heeft een time-out van vijf seconden voor productaanroepen. Ontbrekende product-ID's
-resulteren in 404; transport/falen van backend geeft 503. Gateway
-`/health` controleert alleen de gateway, niet de backend beschikbaarheid.
+leiden tot 404; transportfouten/andere backendfouten leiden tot 503. De gateway
+`/health` controleert alleen de gateway, niet de beschikbaarheid van de backend.
+Antwoorden geven geen backendadressen of uitzonderingsdetails weer. Ongeldige JSON
+resulteert in 400, een te grote JSON-body resulteert in 413 en onbekende routes geven JSON 404 terug.
 
 ## Bestanden en configuratie
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-De Node image gebruikt Node 22; de Python image gebruikt Python 3.11. Beide binden aan
-`0.0.0.0`. Ingress/probes gebruiken respectievelijk poort 8080 (gateway) en 8000 (product).
+die voldoet aan
+de vereiste van Microsoft OpenTelemetry 1.6.0 `Python >=3.10` . Beide draaien als niet-rootgebruikers en binden aan
+`0.0.0.0`Ingress/probes gebruiken poort 8080 (gateway) en 8000 (product), respectievelijk.
+Voor het ophalen van privé-images worden afzonderlijke beheerde identiteiten gebruikt met registerspecifieke `AcrPull`,
+niet met wachtwoorden voor registerbeheerders. Het beheerdersaccount van het register is uitgeschakeld.
+
+Gebruik voor regressietests van de broncode lokaal Python 3.15 en Node.js 26.12.1 of een nieuwere versie van 26.x:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Verwacht: de zes producttests en de acht Node-testresultaten slagen. Gatewaytests
+testen een lokale testbackend, waaronder time-outs, verbroken verbindingen, backendfouten 500,
+404-fouten, ongeldige ID's, ongeldige JSON en te grote invoer. Hiervoor zijn geen Azure-
+referenties nodig. Regressietests voor ingeschakelde telemetrie testen ook de echte SDK's in nieuwe
+processen, waarbij spans lokaal worden vastgelegd in plaats van naar Azure te worden verzonden.
+Zie de [gids voor versies en HTTP-tests](../README.md#versions-and-local-regression-checks)
+voor exacte stabiele releases, officiële bronnen en de optionele buildargumenten voor de pakketmirror.
 
 ## Lokale ontwikkeling met Docker
 
@@ -129,9 +164,10 @@ om van de ene container naar de andere te bereiken**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` opent een portaalweergave; het streamt geen terminallogs.
-De Node SDK verzamelt gateway-aanvragen/afhankelijkheden. Python's `AzureLogHandler`
-exporteert **logsporen**, geen automatische Flask-aanvragen, SQL-afhankelijkheden of volledige
-gedistribueerde sporen. OpenCensus is een legacy SDK; gebruik Azure Monitor OpenTelemetry
-bij het uitbreiden van deze sample.
+`azd monitor --logs` opent een portalweergave; het streamt geen terminallogboeken.
+De Node-SDK moet worden gestart **voordat Express en Axios worden geladen**. Application
+Insights 3.17.1 ondersteunt de geteste Node.js 26.15.0-runtime (de engine voor Node 26
+heeft als bereik `^26.12.1`). De npm-overrides houden de exporter ervan bewust op
+`1.0.0-beta.47`, overeenkomstig de afhankelijkheid van Azure Monitor 1.21.0, en de OpenTelemetry API
+op `1.9.1`, binnen het peerbereik van SDK 2.x. De exporter `beta.48` introduceert SDK 3.x
+afhankelijkheden; het toestaan van beide API-generaties in deze grafiek leidde tot registratie
+fouten en een tracerprovider die niets doet. Houd deze compatibiliteitsbeperkingen aan totdat
+een SDK-update slaagt voor de regressietest voor ingeschakelde telemetrie.
+De override voor HTTP-instrumentatie stelt `@opentelemetry/instrumentation-http` in op
+`0.222.0` om [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Deze release maskeert bekende gevoelige queryparameters, zoals verificatiegegevens voor ondertekende URL's
+uit spans van binnenkomende verzoeken. De telemetrieregressietest controleert deze
+maskering met behoud van niet-gevoelige queryparameters.
+
+De Node-SDK verzamelt gatewayverzoeken/afhankelijkheden. Python gebruikt de ondersteunde
+`microsoft-opentelemetry` distro, niet het verouderde OpenCensus. Voordat Flask wordt aangemaakt,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+configureert automatische instrumentatie van Flask-verzoeken, ondersteunde afhankelijkheids-
+instrumentatie en applicatielogboeken. Importeer `Flask` **na** die aanroep: de
+instrumentor vervangt `flask.Flask`, zodat een eerdere `from flask import Flask`
+behoudt een niet-geïnstrumenteerde klasse, zelfs als logging en HTTP-afhankelijkheden werken.
+De distro leest
+`APPLICATIONINSIGHTS_CONNECTION_STRING` uit de omgeving, geïnjecteerd als een
+Container Apps-geheim door Bicep. Er wordt geen telemetrie-exporter gestart wanneer die waarde
+ontbreekt, zodat lokale tests offline werken. De instrumentatie van Node en Python moet
+standaard tracecontext doorgeven; Azure-opname en correlatie tussen services
+moeten nog tijdens de implementatie worden geverifieerd.
+
+Inkomende HTTP SERVER-spans moeten worden opgenomen in `requests`; uitgaande HTTP CLIENT-
+spans vullen `dependencies`. Python `logger.info` berichten vullen `traces`,
+niet `requests`, zelfs wanneer hun tekst “Request” zegt. Gateway `console.log`
+berichten blijven stdout-logboeken; consoletelemetrie is niet ingeschakeld. Sampling en
+de vertraging bij het opnemen betekent dat deze tabellen niet noodzakelijk evenveel rijen bevatten.
+Een niet-ingestelde runtimevariabele `OTEL_SERVICE_NAME` levert een fallbackrol op, zoals
+`unknown_service:python3.15`; dit betekent op zichzelf niet dat requesttracing defect is.
+Die runtimevariabele wordt momenteel niet door Bicep geïnjecteerd of vanuit azd env toegewezen.
 
 In Application Insights Logs, genereer aanvragen en inspecteer:
 
@@ -234,20 +302,24 @@ replica-uren, aanvragen, registry en logretentie in de
 [Azure-prijscalculator](https://azure.microsoft.com/pricing/calculator/).
 Verwijder leerresources direct.
 
-Productiewerk omvat authenticatie/autorisatie, gescopeerde beheerde identiteiten,
-persistente data, input-/responsevalidatie, ondersteunde observability-instrumentatie,
-load-/fouttesten, CI/CD, waarschuwingen en herstelprocedures. Het toevoegen van een order
-dienst, queue of database is een aparte implementatietaak, geen afgeronde
-oefening of functie die hier al beschikbaar is.
+Productiewerk omvat authenticatie/autorisatie, beheerde identiteiten met een afgebakende scope,
+persistente gegevens, invoer/validatie van reacties, verificatie van waarneembaarheid,
+belasting/fouttesten, CI/CD, waarschuwingen en herstelprocedures. Het toevoegen van een order
+service, wachtrij of database is een afzonderlijke implementatietaak, geen afgeronde
+oefening of een functie die hier al beschikbaar is.
 
 ## Probleemoplossing en opruimen
 
-- **Image niet gevonden bij eerste provisioning:** bootstrap zou de publieke image moeten gebruiken;
-  controleer de standaardwaarden van de hoofdimage parameter en deployment module mappings.
-- **503 producten:** controleer productlogs, image-revisie, en geïnjecteerde interne HTTPS-URL.
-- **404 onverwacht pad:** product API is alleen-lezen; controleer de route, niet een niet-bestaande CRUD-handler.
-- **Geen telemetrie:** inspecteer runtime connection strings zonder ze bloot te stellen en
-  houd rekening met vertragingsvertraging. Python-aanvraagtabel wordt niet gevuld door de log-handler.
+- **Afbeelding niet gevonden tijdens de eerste provisioning:** bootstrap moet de openbare image gebruiken;
+  controleer de standaardwaarden van de hoofdimageparameter en de toewijzingen van de implementatiemodule.
+- **503-producten:** controleer de productlogboeken, de imagerevisie en de geïnjecteerde interne HTTPS-URL.
+- **404 onverwacht pad:** de product-API is alleen-lezen; controleer de route, niet een niet-bestaande CRUD-handler.
+- **Geen telemetrie:** inspecteer de runtime-verbindingsreeksen zonder ze bloot te leggen en
+  houd rekening met vertraging bij de ingestie. Bevestig dat de omgevingsvariabele voor de verbindingsreeks
+  vóór het opstarten aanwezig is; lokale uitvoeringen laten telemetrie bewust uitgeschakeld.
+  Houd de SDK-opstart vóór de frameworkimports en installeer het vastgelegde lockfile
+  met `npm ci`; gemengde generaties van de OpenTelemetry-API kunnen de
+  Node-provider stilzwijgend uitschakelen. Alleen traces in de logs bewijzen niet dat de Flask-requestinstrumentatie werkt.
 
 Vanuit deze samplemap:
 

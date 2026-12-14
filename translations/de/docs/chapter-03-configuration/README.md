@@ -1,37 +1,39 @@
-# Kapitel 3: Konfiguration & Authentifizierung
+# Kapitel 3: Konfiguration und Authentifizierung
 
-**📚 Kurs**: [AZD für Einsteiger](../../README.md) | **⏱️ Dauer**: 90-150 Minuten inklusive Integrationspraxis | **⭐ Komplexität**: Mittelstufe
+**📚 Kurs**: [AZD für Anfänger](../../README.md) | **⏱️ Dauer**: 90–150 Minuten einschließlich Integrationsübung | **⭐ Komplexität**: Mittel
 
 ---
 
-## Übersicht
+## Überblick
 
-Dieses Kapitel behandelt Umgebungs-Konfiguration, Authentifizierungsmuster und Sicherheits-Best-Practices für Azure Developer CLI-Deployments.
+Dieses Kapitel behandelt die Umgebungskonfiguration, Authentifizierungsmuster und bewährte Sicherheitspraktiken für Bereitstellungen mit Azure Developer CLI.
 
-> Ziel der Befehls- und Konfigurationsüberprüfung: `azd 1.37.2` (November 2026). Live Azure-Bereitstellung wurde während der Überprüfung nicht ausgeführt.
+> **Prüfungsumfang:** Die Befehle in diesem Kapitel wurden anhand von `azd 1.37.2` im November überprüft.
+> Die separate [Validierung des Beispiels im Dezember](../../examples/VALIDATION.md) verwendet
+> `azd 1.40.2` und umfasst ausgewählte Live-Überprüfungen in Azure, nicht jedes Fragment der Lektionen.
 
 ## Lernziele
 
-Nach Abschluss dieses Kapitels werden Sie:
+Nach Abschluss dieses Kapitels kannst du:
 - Die AZD-Konfigurationshierarchie beherrschen
 - Mehrere Umgebungen verwalten (Entwicklung, Staging, Produktion)
 - Sichere Authentifizierung mit verwalteten Identitäten implementieren
-- Umgebungs-spezifische Einstellungen konfigurieren
+- Umgebungsspezifische Einstellungen konfigurieren
 
 ---
 
 ## 📚 Lektionen
 
-| # | Lektion | Beschreibung | Zeit |
+| # | Lektion | Beschreibung | Dauer |
 |---|--------|-------------|------|
-| 1 | [Konfigurationsanleitung](configuration.md) | Umgebungseinrichtung und -verwaltung | 30 Min |
-| 2 | [Authentifizierung & Sicherheit](authsecurity.md) | Verwaltete Identität und RBAC-Muster | 30 Min |
+| 1 | [Konfigurationsleitfaden](configuration.md) | Einrichtung und Verwaltung von Umgebungen | 30 Min. |
+| 2 | [Authentifizierung und Sicherheit](authsecurity.md) | Muster für verwaltete Identitäten und RBAC | 30 Min. |
 
 ---
 
 ## 🚀 Schnellstart
 
-Führen Sie den Befehl vom Stammverzeichnis einer **bereits initialisierten azd-Anwendung** aus, nicht vom Kurs-Repository. Verwenden Sie ungenutzte Umgebungsnamen, falls diese bereits existieren.
+Führe den Befehl im Stammverzeichnis einer **bereits initialisierten azd-Anwendung**, aus, nicht im Kurs-Repository. Verwende ungenutzte Umgebungsnamen, falls diese bereits existieren.
 
 ```bash
 # Create multiple environments
@@ -50,17 +52,17 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` ist illustrativ: Es beeinflusst die Infrastruktur nur, wenn Ihre Vorlage es explizit verwendet. Gewöhnliche `azd env set`-Werte werden lokal im Klartext gespeichert; sie sind kein sicherer Geheimnisspeicher.
+`SKU_NAME` ist nur ein Beispiel: Es wirkt sich nur dann auf die Infrastruktur aus, wenn deine Vorlage es ausdrücklich verwendet. Gewöhnliche `azd env set` Werte werden lokal im Klartext gespeichert; sie sind keine sichere Speicherung für Geheimnisse.
 
 ---
 
 ## 🔧 Konfigurationshierarchie
 
-Halten Sie drei verschiedene Konfigurationsbereiche getrennt: globale Präferenzen (`azd config`), Projektstruktur (`azure.yaml`) und umgebungsspezifische Werte (`azd env`). Flags überschreiben nur die Einstellungen, die sie tatsächlich unterstützen; es gibt keine universelle Überlagerung beliebiger Umgebungsvariablen auf `azure.yaml` oder Bicep.
+Halte drei verschiedene Konfigurationsbereiche auseinander: globale Einstellungen (`azd config`), die Projektstruktur (`azure.yaml`), und Werte pro Umgebung (`azd env`). Flags überschreiben nur die Einstellungen, die sie tatsächlich unterstützen; es gibt keine universelle Überlagerung beliebiger Umgebungsvariablen für `azure.yaml` oder Bicep.
 
 ---
 
-## 🔐 Sicherheits-Best-Practices
+## 🔐 Bewährte Sicherheitspraktiken
 
 ```bash
 # Runtime managed identity must be enabled in infrastructure and granted RBAC.
@@ -86,14 +88,14 @@ az login
 
 | Richtung | Kapitel |
 |-----------|---------|
-| **Vorheriges** | [Kapitel 2: KI-Entwicklung](../chapter-02-ai-development/README.md) |
-| **Nächstes** | [Kapitel 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
+| **Zurück** | [Kapitel 2: KI-Entwicklung](../chapter-02-ai-development/README.md) |
+| **Weiter** | [Kapitel 4: Infrastruktur](../chapter-04-infrastructure/README.md) |
 
 ---
 
 ## 📖 Verwandte Ressourcen
 
-- [Pre-Deployment-Prüfungen](../chapter-06-pre-deployment/README.md)
+- [Prüfungen vor der Bereitstellung](../chapter-06-pre-deployment/README.md)
 - [Fehlerbehebung](../chapter-07-troubleshooting/common-issues.md)
 
 ---

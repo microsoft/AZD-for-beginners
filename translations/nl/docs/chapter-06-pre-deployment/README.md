@@ -1,23 +1,26 @@
-# Hoofdstuk 6: Planning & Validatie Voorafgaand aan Implementatie
+# Hoofdstuk 6: Planning en validatie vóór de implementatie
 
-**📚 Cursus**: [AZD Voor Beginners](../../README.md) | **⏱️ Duur**: 2-4 uur lezen; extra tijd voor aangepaste labs | **⭐ Complexiteit**: Gemiddeld–Geavanceerd
+**📚 Cursus**: [AZD For Beginners](../../README.md) | **⏱Duur**: 2-4 uur lezen; extra tijd voor aangepaste labs | **⭐ Complexiteit**: Gemiddeld–gevorderd
 
 ---
 
 ## Overzicht
 
-Dit hoofdstuk behandelt essentiële planning en validatiestappen vóór het implementeren van je applicatie. Leer kostbare fouten te voorkomen met correcte capaciteitsplanning, SKU-selectie en preflight-controles.
+Dit hoofdstuk behandelt essentiële plannings- en validatiestappen vóór de implementatie van je toepassing. Leer kostbare fouten te voorkomen met een goede capaciteitsplanning, SKU-selectie en controles voorafgaand aan de implementatie.
 
-> Commandoregelinstructies beoordeeld aan de hand van de vrijgegeven `azd 1.37.2` referentie. Cloudimplementaties zijn niet uitgevoerd. De langere lessen bevatten illustratieve fragmenten, geen complete lokale implementatieprojecten.
+> **Reikwijdte van de beoordeling:** De opdrachtinstructies in dit hoofdstuk zijn gecontroleerd aan de hand van `azd 1.37.2`
+> in november. De afzonderlijke [voorbeeldvalidatie van december](../../examples/VALIDATION.md)
+> gebruikt `azd 1.40.2` en laat zien dat previews en quota geen capaciteits
+> reserveringen zijn. Langere lesfragmenten zijn geen volledige implementatieprojecten.
 
 ## Leerdoelen
 
-Door dit hoofdstuk te voltooien zul je:
-- Preflight-controles uitvoeren vóór implementatie
+Na het voltooien van dit hoofdstuk kun je:
+- Controles voorafgaand aan de implementatie uitvoeren
 - Capaciteit plannen en resourcevereisten schatten
-- Geschikte SKUs selecteren voor kostenoptimalisatie
-- Application Insights configureren voor monitoring
-- Inzicht krijgen in multi-agent coördinatiepatronen en hun implementatievereisten
+- Geschikte SKU's selecteren om kosten te optimaliseren
+- Application Insights configureren voor bewaking
+- Patronen voor coördinatie tussen meerdere agents en de vereisten voor hun implementatie begrijpen
 
 ---
 
@@ -25,15 +28,15 @@ Door dit hoofdstuk te voltooien zul je:
 
 | # | Les | Beschrijving | Tijd |
 |---|--------|-------------|------|
-| 1 | [Preflight-controles](preflight-checks.md) | Validatie van configuratie vóór implementatie | 15 min |
+| 1 | [Controles voorafgaand aan de implementatie](preflight-checks.md) | Configuratie valideren vóór de implementatie | 15 min |
 | 2 | [Capaciteitsplanning](capacity-planning.md) | Resourcevereisten schatten | 20 min |
-| 3 | [SKU-selectie](sku-selection.md) | Keuze van passende prijsklassen | 15 min |
-| 4 | [Application Insights](application-insights.md) | Monitoring configureren | 20 min |
-| 5 | [Coördinatiepatronen](coordination-patterns.md) | Geavanceerd ontwerp voor multi-agent orkestratie | 60-75 min |
+| 3 | [SKU-selectie](sku-selection.md) | Geschikte prijscategorieën kiezen | 15 min |
+| 4 | [Application Insights](application-insights.md) | Bewaking configureren | 20 min |
+| 5 | [Coördinatiepatronen](coordination-patterns.md) | Geavanceerd ontwerp voor orkestratie met meerdere agents | 60-75 min |
 
 ---
 
-## 🚀 Snelstart
+## 🚀 Snel aan de slag
 
 ```bash
 # Check subscription quotas
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Controlelijst Voorafgaand aan Implementatie
+## ☑️ Checklist vóór de implementatie
 
-### Voor `azd provision`
+### Vóór `azd provision`
 
-- [ ] Quotum geverifieerd voor regio
-- [ ] SKUs passend geselecteerd
+- [ ] Quota voor de regio gecontroleerd
+- [ ] SKU's op de juiste manier geselecteerd
 - [ ] Kostenraming beoordeeld
 - [ ] Naamgevingsconventie consistent
 - [ ] Beveiliging/RBAC geconfigureerd
 
-### Voor `azd deploy`
+### Vóór `azd deploy`
 
 - [ ] Omgevingsvariabelen ingesteld
 - [ ] Geheimen in Key Vault
-- [ ] Verbindingsreeksen geverifieerd
-- [ ] Health checks geconfigureerd
+- [ ] Verbindingsreeksen gecontroleerd
+- [ ] Healthchecks geconfigureerd
 
 ---
 
-## 💰 SKU-selectiegids
+## 💰 Handleiding voor SKU-selectie
 
-| Werklast | Ontwikkeling | Productie |
+| Workload | Ontwikkeling | Productie |
 |----------|-------------|------------|
-| Container Apps | Consumption | Consumption of toegewijde werklastprofiel, afhankelijk van gemeten belasting |
+| Container Apps | Verbruik | Verbruik of een toegewezen workloadprofiel, gebaseerd op gemeten belasting |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI modellen | Ondersteunde pay-as-you-go-implementatietype | Pay-as-you-go of voorzien van doorvoer; afhankelijk van model/regio |
-| AI Search | Gratis/Basis binnen limieten | Basis- of Standaardlaag aangepast voor index, replica’s en querybelasting |
+| Azure OpenAI-modellen | Ondersteund implementatietype met betalen per gebruik | Betalen per gebruik of ingerichte doorvoer; model/afhankelijk van regio |
+| AI Search | Gratis/Basic binnen de limieten | Basic- of Standard-categorie, afgestemd op de index, replica's en querybelasting |
 
 ---
 
@@ -85,12 +88,12 @@ azd env get-values
 
 | Richting | Hoofdstuk |
 |-----------|---------|
-| **Vorige** | [Hoofdstuk 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
-| **Volgende** | [Hoofdstuk 7: Probleemoplossing](../chapter-07-troubleshooting/README.md) |
+| **Vorige** | [Hoofdstuk 5: Meerdere agents](../chapter-05-multi-agent/README.md) |
+| **Volgende** | [Hoofdstuk 7: Problemen oplossen](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Gerelateerde Bronnen
+## 📖 Gerelateerde bronnen
 
 - [Configuratiehandleiding](../chapter-03-configuration/configuration.md)
 - [Implementatiehandleiding](../chapter-04-infrastructure/deployment-guide.md)

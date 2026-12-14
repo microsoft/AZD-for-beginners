@@ -1,51 +1,64 @@
-# AI-mallin käyttöönotto Azure Developer CLI:llä
+# Tekoälymallien käyttöönotto Azure Developer CLI:llä
 
-**Luku Navigointi:**
-- **📚 Kurssin etusivu**: [AZD Aloittelijoille](../../README.md)
-- **📖 Nykyinen luku**: Luku 2 - AI-Ensimmäinen Kehitys
-- **⬅️ Edellinen**: [AI-agentit](agents.md)
-- **➡️ Seuraava**: [AI-työpajan laboratorio](ai-workshop-lab.md)
-- **🚀 Seuraava luku**: [Luku 3: Konfigurointi](../chapter-03-configuration/configuration.md)
+**Luvun navigointi:**
+- **📚 Kurssin etusivu**: [AZD For Beginners](../../README.md)
+- **📖 Nykyinen luku**: Luku 2 – Tekoäly ensin -kehitys
+- **⬅️ Edellinen**: [Tekoälyagentit](agents.md)
+- **➡️ Seuraava**: [Tekoälytyöpaja](ai-workshop-lab.md)
+- **🚀 Seuraava luku**: [Luku 3: Määritys](../chapter-03-configuration/configuration.md)
 
-Tämä opas tarjoaa kattavat ohjeet AI-mallien käyttöönottoon käyttämällä AZD-malleja, kattaen kaiken mallin valinnasta tuotantoon käyttöönoton malleihin.
+Tämä opas sisältää kattavat ohjeet tekoälymallien käyttöönottoon AZD-mallien avulla. Siinä käsitellään kaikkea mallien valinnasta tuotantokäyttöönoton malleihin.
 
-> **Julkaisun tarkistus (2026-11-04):** Liittyviä CLI-muutoksia on tarkasteltu `azd` `1.37.2` suhteessa; mallien saatavuus, versiot ja määrärahat ovat alue- ja tilauskohtaisia. `azd deploy --timeout <seconds>` hallitsee palvelun käyttöönottoikkunaa, ei ole takuu agentin aktivoinnista. Katso [nykyiset julkaisumuistiinpanot ja AI-siirtymäohjeet](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Julkaisun tarkistus (2026-11-04):** Aiheeseen liittyvät CLI-muutokset tarkistettiin suhteessa versioon `azd` `1.37.2`; mallien saatavuus, versiot ja kiintiöt riippuvat edelleen alueesta ja tilauksesta. `azd deploy --timeout <seconds>` määrittää palvelun käyttöönottoikkunan, mutta ei takaa agentin aktivointia. Katso [viimeisimmät julkaisutiedot ja tekoälysiirtymän ohjeet](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Mallien päivitys (2026-12-10):** Alla olevissa esimerkeissä käytetään luettelosta varmennettuja yleisesti saatavilla olevia malleja,
+> ei GPT-4.1-versioita, jotka on nyt merkitty `Legacy`. Tarkista elinkaari **ja** SKU-/kiintiö ennen
+> jokaista käyttöönottoa; jätä pois vanhat, vanhentuneet ja käytöstä poistetut versiot. Täydellistä
+> salasanatonta projektia ja nykyistä v1-asiakasohjelmaa varten käytä
+> [paikallista chat-esimerkkiä](../../examples/azure-openai-chat/README.md).
 
 ## Sisällysluettelo
 
 - [Mallin valintastrategia](#model-selection-strategy)
-- [AZD-konfigurointi AI-malleille](#azd-configuration-for-ai-models)
-- [Käyttöönoton mallit](#deployment-patterns)
+- [Tekoälymallien AZD-määritys](#azd-configuration-for-ai-models)
+- [Käyttöönottomallit](#deployment-patterns)
 - [Mallien hallinta](#model-management)
-- [Tuotannon näkökohdat](#production-considerations)
-- [Valvonta ja havainnointi](#monitoring-and-observability)
+- [Tuotantoon liittyvät näkökohdat](#production-considerations)
+- [Valvonta ja havainnoitavuus](#monitoring-and-observability)
 
 ## Mallin valintastrategia
 
 ### Azure OpenAI -mallit Microsoft Foundryssa
 
-Valitse oikea malli käyttötarkoitukseesi:
+Valitse käyttötarkoitukseesi sopiva malli:
 
-Määritä mallien käyttöönotot Bicepissä (alla), älä satunnaisissa `services.*.config.AZURE_OPENAI_MODELS`-asetuksissa. AZD ei tulkitse tällaista asetusta malliresurssien listaksi. Palvelun `project` viittaa sovelluksen lähteeseen, ei sen `infra/`-hakemistoon.
+Määritä mallien käyttöönotot Bicepissä (alla), älä mielivaltaisissa `services.*.config.AZURE_OPENAI_MODELS` asetuksissa. AZD ei tulkitse tällaista asetusta malliresurssien luetteloksi. Palvelun `project` osoittaa sovelluksen lähdekoodiin, ei sen `infra/` hakemistoon.
 
-Esimerkeissä käytetään julkaistua `gpt-4.1-mini` versiota **`2025-04-14`** ja upotuksen versiota **`1`**. Varmista, että malliversio ja käyttöönoton SKU ovat tuettuja kohdealueellasi/tililläsi ennen käyttöönottoa.
+Esimerkeissä käytetään `gpt-5.4-mini` versiota **`2026-03-17`**, `gpt-6.1-sol` versiota
+**`2026-09-29`**, ja upotusmallin versiota **`1`**. Ne oli lueteltu muodossa
+`GenerallyAvailable` East US 2 -alueella tarkistushetkellä. Varmista kunkin malliversion tarkka versio
+ja käyttöönoton SKU omalla alueellasi/olevassa tilissä ennen resurssien luontia.
 
 ### Mallikapasiteetin suunnittelu
 
-| Mallin tyyppi | Käyttötapaus | Havainnollistava token-vaatimus | Kustannusnäkökohdat |
+| Mallityyppi | Käyttötarkoitus | Suuntaa-antava tokenien kysyntä | Kustannuksiin liittyvät näkökohdat |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Keskustelu, Kysymykset ja vastaukset | 10 000-50 000 TPM | Testaa kustannus ja laatu työkuormallesi |
-| gpt-4.1 | Monimutkaiset tehtävät | 20 000-100 000 TPM | Arvioi laadun parannukset token-kustannuksiin nähden |
-| text-embedding-3-large | Haku, RAG | 30 000-120 000 TPM | Huomioi sisäänsyöttö sekä kyselyliikenne |
-| Whisper | Puhe tekstiksi | Suunnittele äänitallenteen keston ja pyyntilukujen mukaan | Älä käytä tekstimallin TPM-kapasiteetin kaavaa |
+| gpt-5.4-mini | Chat, kysymykset ja vastaukset | 10 000–50 000 TPM | Vertaa työkuormasi kustannuksia ja laatua |
+| gpt-6.1-sol | Monimutkaiset tehtävät | 20 000–100 000 TPM | Arvioi laadun paranemista suhteessa tokenikustannuksiin |
+| text-embedding-3-large | Haku, RAG | 30 000–120 000 TPM | Huomioi sekä sisäänotto- että kyselyliikenne |
+| Whisper | Puhe tekstiksi | Suunnittele äänitiedostojen keston ja pyyntörajoitusten perusteella | Älä sovella tekstimallien TPM-kapasiteettikaavaa |
 
-TPM tarkoittaa tokeneita minuutissa. Näissä Standard-tekstikäyttöönotossa ARM `sku.capacity` on **1 000 TPM -yksiköissä**, ei yksittäisissä TPM-yksiköissä (kapasiteetti `10` tarkoittaa 10 000 TPM). RPM-TPM-suhteet vaihtelevat mallin/käyttöönoton mukaan; tarkista molemmat rajat [määrärahadokumentaatiosta](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Nämä vaihteluvälit ovat esimerkkejä, eivät kokoa suosituksia.
+TPM tarkoittaa tokeneita minuutissa. ARM `sku.capacity` käyttää **mallin/SKU-kohtaisia yksiköitä,**,
+ei raakaa TPM-arvoa. Älä oleta, että yksi yksikkö tarkoittaa aina 1 000 TPM:ää nykyaikaisessa päättelymallissa
+. Varmista sekä TPM-yksikköä kohti että RPM-yksikköä kohti -arvot
+[kiintiödokumentaatiosta](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Nämä vaihteluvälit kuvaavat suuntaa-antavaa kysyntää, eivät suosituksia kapasiteetin mitoitukseen.
 
-## AZD-konfigurointi AI-malleille
+## Tekoälymallien AZD-määritys
 
-### Bicep-mallipohjan konfigurointi
+### Bicep-mallin määritys
 
-Luo mallien käyttöönotot Bicep-mallipohjien avulla:
+Luo mallien käyttöönotot Bicep-mallien avulla:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Tämä on resurssiryhmän laajuinen **kehitysinfrastruktuurin esimerkki**, ei täydellinen AZD-sovelluksen malli. Tili sallii julkisen verkon pääsyn ja edellyttää Entra ID / RBAC -todennusta (`Cognitive Services OpenAI User` kutsujille). Tuotannossa tarvitaan yksityinen päätepiste, DNS ja sovellusyhteydet, jotka on kuvattu luvussa 8. AZD tarvitsee myös päämallipohjan/parametrien kartoituksen ja sovelluksen isäntäresurssit; käytä toimivaa esimerkkiä täyteen käyttöönottoon.
+Tämä on resurssiryhmään rajattu **kehitysinfrastruktuurin esimerkki,**, ei täydellinen AZD-sovellusmalli. Tili sallii julkisen verkkokäytön ja edellyttää soittajilta Entra ID/RBAC-todennusta (`Cognitive Services OpenAI User` käyttäjiltä). Tuotantokäyttö edellyttää luvussa 8 kuvattuja yksityistä päätepistettä, DNS:ää ja sovelluksen yhteyksiä. AZD tarvitsee myös päämallin/parametrien määritykset ja sovelluksen isäntäresurssit; käytä toimivaa esimerkkiä täydelliseen käyttöönottoon.
 
 ### Ympäristömuuttujat
 
-Konfiguroi sovellusympäristösi:
+Määritä sovelluksen ympäristö:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Nämä ovat sovelluksen määrittelemiä nimiä; liitä ne isäntäkoneen kokoonpanoon. Azure OpenAI v1 -päätepistettä, jota käytetään alla olevassa terveyden tarkistuksessa, ei tarvitse vanhentunutta `api-version` kyselyparametriä; vanhemmat `AzureOpenAI`-asiakkaat tarvitsevat, joten noudata sovelluksesi käyttämää API-generointia.
+Nämä ovat sovelluksessa määritettyjä nimiä; liitä ne isäntäympäristön määrityksiin. Alla olevassa kuntotarkistuksessa käytetty Azure OpenAI v1 -päätepiste ei edellytä päivämäärällistä `api-version` kyselyparametria; vanhemmat `AzureOpenAI` asiakasohjelmat edellyttävät sitä, joten noudata sovelluksesi käyttämää API-sukupolvea.
 
-## Käyttöönoton mallit
+## Käyttöönottomallit
 
-### Malli 1: Yhden alueen käyttöönotto
+### Malli 1: käyttöönotto yhdellä alueella
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Paras:
-- Kehitykseen ja testaukseen
-- Yhden markkinan sovelluksiin
-- Kustannusten optimointiin
+Sopii parhaiten seuraaviin:
+- Kehitys ja testaus
+- Yhden markkina-alueen sovellukset
+- Kustannusten optimointi
 
-### Malli 2: Monialueen käyttöönotto
+### Malli 2: käyttöönotto useilla alueilla
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Poistetut tilin ominaisuudet/SKU:t on toimitettava; tämä katkelma ei ole suoraan käytettävissä. Ota mallit käyttöön jokaisessa tilissä ja toteuta reititys/vikavalvonta sekä datan sijainnin hallinta erikseen.
+Pois jätetyt tilin ominaisuudet/SKU on määritettävä; tätä fragmenttia ei voi ottaa käyttöön sellaisenaan. Ota mallit käyttöön kussakin tilissä ja toteuta reititys/sekä vikasietoisuus- ja tietojen sijaintirajoitukset erikseen.
 
-Paras:
-- Globaaleihin sovelluksiin
-- Korkean käytettävyyden vaatimuksiin
-- Kuorman jakeluun
+Sopii parhaiten seuraaviin:
+- Globaalit sovellukset
+- Korkean käytettävyyden vaatimukset
+- Kuormituksen jakaminen
 
-### Malli 3: Hybridikäyttöönotto
+### Malli 3: hybridi käyttöönotto
 
-Yhdistä Microsoft Foundry -mallit muihin AI-palveluihin:
+Yhdistä Microsoft Foundry -mallit muihin tekoälypalveluihin:
 
-Seuraavat katkelmat olettavat, että nimet ja `location` ovat mallipohjan määrittelemiä.
+Seuraavissa fragmenteissa oletetaan, että nimet ja `location` annetaan sisältävässä mallissa.
 
 ```bicep
 // Hybrid AI services
@@ -199,17 +212,17 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ## Mallien hallinta
 
-### Versionhallinta
+### Versiohallinta
 
-Seuraa malliversioita sovelluksen konfiguraatiossa tai IaC:ssä. Tämä JSON on **sovelluksen määrittelemä esimerkki**, ei sisäänrakennettu AZD-mallikaava; takaporras on toteutettava ja otettava käyttöön erikseen:
+Seuraa malliversioita sovelluksesi määrityksissä tai IaC:ssä. Tämä JSON on **sovelluksessa määritetty esimerkki,**, ei AZD:n sisäänrakennettu malliskeema; varamalli on toteutettava ja otettava käyttöön erikseen:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Seuraa malliversioita sovelluksen konfiguraatiossa tai IaC:ssä. Tämä JSON on 
 }
 ```
 
-### Mallipäivitykset
+### Mallien päivitykset
 
-Käytä AZD-hookia vain-lukuiseen saatavuustarkistukseen ja päivitä sitten IaC ja ota käyttöön:
+Käytä AZD-koukkua vain luku -tilassa tehtävään saatavuustarkistukseen ja päivitä sitten IaC ja ota se käyttöön:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Suorita `azd up` **hookin ulkopuolella** soveltaaksesi muutettuja mallin infrastruktuureja ja käyttöönotto-koodia. Älä koskaan kutsu `azd deploy`:a `predeploy`-hookista: se laukaisee rekursiivisesti saman hookin. `azd deploy --timeout 1800` jatkaa sovelluksen käyttöönoton aikakatkaisua; se ei päivitä Bicep-resursseja.
+Suorita `azd up` **koukun ulkopuolella** muuttuneen malliinfrastruktuurin käyttöönottamiseksi ja koodin julkaisemiseksi. Älä koskaan kutsu komentoa `azd deploy` koukusta `predeploy` : se käynnistää saman koukun rekursiivisesti. `azd deploy --timeout 1800` pidentää sovelluksen käyttöönoton aikakatkaisua; se ei päivitä Bicep-resursseja.
 
-### A/B-testaus
+### A/B-/testaus
 
-Alla oleva kuvaava resurssi valitsee käyttöönoton nimen ja kapasiteetin; se luo **yhden** käyttöönoton, ei A/B-testiä. Todellista koetta varten varaa kaksi erillistä käyttöönottoresurssia, ohjaa hallittu osuus pyynnöistä kumpaankin ja vertaa laatua, viivettä ja kustannuksia. Se olettaa `openAi` tiliesimerkistä:
+Alla oleva suuntaa-antava resurssi valitsee käyttöönoton nimen ja kapasiteetin; se luo **yhden** käyttöönoton, ei A/B-testiä. Oikeaa koetta varten luo kaksi erillistä käyttöönott-resurssia, ohjaa hallittu osuus pyynnöistä kumpaankin ja vertaa laatua, viivettä ja kustannuksia. Esimerkissä oletetaan, että/on määritetty `openAi` tiliesimerkissä:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -265,7 +278,7 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-0
 
 ### Kapasiteetin suunnittelu
 
-Laske tarvittava kapasiteetti käyttömalleihin perustuen:
+Laske tarvittava kapasiteetti käyttötapojen perusteella:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Odotettu tulos: `Required capacity: 9100 TPM`. 1000 TPM -kapasiteettiyksiköllä pyöristä ylöspäin vähintään `10`:een, ja tarkista sitten mallikohtainen RPM- ja palvelun nopeusrajoitusarvio (sisältäen pyydetyn tulosbudjetin). Tämä tokenien kysynnän arvio ei takaa rajoittamisen puuttumista.
+Odotettu tulos: `Required capacity: 9100 TPM`. Jaa arvo valitun mallin/SKU:n
+dokumentoidulla TPM-yksikköä kohti -arvolla, pyöristä ylöspäin ja tarkista RPM sekä palvelun nopeusrajoitusten arvio. Huomioi myös pyydetty tulostebudjetti.
+Tämä arvio ei takaa, ettei pyyntöjä rajoiteta.
 
-### Automaattisen skaalaamisen asetukset
+### Automaattisen skaalauksen määritys
 
-Määritä automaattinen skaalaus Container Apps -sovelluksille:
+Määritä Container Appsin automaattinen skaalaus:
 
-**Osittainen resurssi:** yhdistä `template.scale` asetukset täydelliseen Container Appiin, jossa on sijainti, hallittu ympäristö, konttikuvake, resurssit ja sisääntulo. Kopioiden skaalaus ei lisää mallin kiintiötä.
+**Osittainen resurssi:** yhdistä `template.scale` asetukset täydelliseen Container Appsiin, jossa on sijainti, hallittu ympäristö, säilön näköistiedosto, resurssit ja sisääntuloliikenne. Replikoiden skaalaaminen ei lisää mallikiintiötä.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Kustannusten optimointi
 
-Toteuta kustannusten valvonta:
+Toteuta kustannusten hallinta:
 
-**Kuvaava budjettivaraus:** määritä `budgetStartDate` nykykuukauden ensimmäiseksi päiväksi UTC-ajassa (esimerkiksi `2026-11-01T00:00:00Z` tätä tarkastelua varten), ja vaihda yhteystiedot. Alkamispäivän on täytettävä palvelun nykyiset päivämäärärajoitukset. Budjetit hälyttävät viivästyneestä laskutusaineistosta; ne eivät pysäytä kulutusta.
+**Suuntaa-antava budjettiresurssi:** määritä `budgetStartDate` kuluvan kuukauden ensimmäiseksi päiväksi UTC-aikana (esimerkiksi `2026-11-01T00:00:00Z` tätä tarkistusta varten)ja korvaa yhteysosoite. Aloituspäivän on täytettävä palvelun nykyiset päivämäärävaatimukset. Budjetit ilmoittavat viiveellä päivittyvistä laskutustiedoista; ne eivät pysäytä kulutusta.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Seuranta ja havainnointi
+## Valvonta ja havainnoitavuus
 
-### Application Insights -integraatio
+### Application Insights -integrointi
 
-Määritä seuranta AI-kuormille:
+Määritä tekoälytyökuormien valvonta:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Resurssifragmentti olettaa `applicationInsightsName`, `location`, ja olemassa olevan `logAnalyticsWorkspace`. Se ottaa käyttöön seurannan, mutta ei instrumentoi sovellusta tai luo mukautettuja mittareita.
+Resurssifragmentissa oletetaan, että käytössä on `applicationInsightsName`, `location`ja olemassa oleva `logAnalyticsWorkspace`. Se ottaa valvonnan käyttöön, mutta ei instrumentoi sovellusta eikä luo mukautettuja mittareita.
 
 ### Mukautetut mittarit
 
-Seuraa AI-spesifisiä mittareita:
+Seuraa tekoälykohtaisia mittareita:
 
-Käytä tuettua [Azure Monitor OpenTelemetry -jakelua](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ei legacy `applicationinsights` Python SDK:ta. Asenna `azure-monitor-opentelemetry`, määritä `APPLICATIONINSIGHTS_CONNECTION_STRING`, ja alusta kerran käynnistyksessä:
+Käytä tuettua [Azure Monitorin OpenTelemetry-jakelua](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), älä vanhaa `applicationinsights` Python SDK:ta. Asenna `azure-monitor-opentelemetry`, määritä `APPLICATIONINSIGHTS_CONNECTION_STRING`ja alusta kerran käynnistyksen yhteydessä:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Tämä havainnollistaa attribuuttien lähettämistä, ei varsinaista mallikutsun instrumentointia. Kiedo varsinainen pyyntö spanin sisään mitataksesi keston; tarkasta `dependencies`/`traces` Application Insightsissa. Älä lähetä kehoteviestejä, vastauksia, avaimia tai raakoja poikkeusviestejä, jotka sisältävät arkaluontoisia tietoja.
+Tämä havainnollistaa määritteiden lähettämistä, ei varsinaisten mallikutsujen instrumentointia. Mittaa kesto ympäröimällä todellinen pyyntö spanilla; tarkastele tuloksia `dependencies`/`traces` Application Insightsissa. Älä lähetä kehotteita, vastauksia, avaimia tai raakoja poikkeusviestejä, jotka sisältävät arkaluonteisia tietoja.
 
-### Terveystarkastukset
+### Kuntotarkistukset
 
-Toteuta AI-palvelun terveysvalvonta:
+Toteuta tekoälypalvelun kunnon valvonta:
 
-Asenna `fastapi`, `uvicorn`, `httpx` ja `azure-identity`. Aseta yllä olevan palvelupisteen/käyttöönoton muuttujat ja myönnä kutsujalle `Cognitive Services OpenAI User`. Tämä **valmiusprofiili** käyttää Azure OpenAI:n v1 data planea Entra ID:llä; se tekee laskutettavan mallikutsun. Suorita `uvicorn health:app`:lla tallennuksen jälkeen `health.py`. Käytä erillistä kevyttä elinkelpoisuustarkistusta, rajoita/nojaa valmiustuloksiin välimuistia, äläkä paljasta tätä reittiä julkisesti ilman pääsynvalvontaa.
+Asenna `fastapi`, `uvicorn`, `httpx`ja `azure-identity`. Määritä päätepiste/yllä olevissa käyttöönoton muuttujissa ja anna kutsujalle käyttöoikeus `Cognitive Services OpenAI User`. Tämä **valmiustarkistus** käyttää Azure OpenAI v1 -tietotasoa Entra ID:n kanssa; se tekee laskutettavan mallikutsun. Suorita komento `uvicorn health:app` kun olet tallentanut tiedoston nimellä `health.py`. Käytä erillistä kevyttä elossaolotarkistusta, rajoita kutsutiheyttä/ja välimuistita valmiustarkistuksen tulokset. Älä julkaise tätä reittiä ilman käyttöoikeuksien hallintaa.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Odotettu: `GET /health/ai-models` palauttaa `200 {"status":"healthy"}`, kun määritetty chat-käyttöönotto on käytettävissä, tai `503` ilman yläpuolisten yksityiskohtien paljastamista. Käyttöönottolistaus on hallintaplaneerausoperaatio eikä ole kelvollinen data-plane-terveystarkastus.
+Odotettu tulos: `GET /health/ai-models` palauttaa `200 {"status":"healthy"}` kun määritetty chat-käyttöönotto on käytettävissä, tai `503` ilmaisematta taustapalvelun tietoja. Käyttöönottojen luettelointi on hallintatason toiminto, eikä se sovellu tietotason kuntotarkistukseksi.
 
-## Seuraavat askeleet
+## Seuraavat vaiheet
 
-1. **Tutustu [Microsoft Foundry Integration Guide](microsoft-foundry-integration.md)** palvelun integrointimalleihin
-2. **Suorita [AI Workshop Lab](ai-workshop-lab.md)** käytännön kokemusta varten
-3. **Ota käyttöön [Production AI Practices](../chapter-08-production/production-ai-practices.md)** yrityskäyttöön
-4. **Tutki [AI Troubleshooting Guide](../chapter-07-troubleshooting/ai-troubleshooting.md)** yleisten ongelmien varalta
+1. **Tutustu oppaaseen [Microsoft Foundry -integrointiopas](microsoft-foundry-integration.md)** palveluiden integrointimalleista
+2. **Suorita [tekoälytyöpaja](ai-workshop-lab.md)** saadaksesi käytännön kokemusta
+3. **Toteuta [tuotantokäytön tekoälykäytännöt](../chapter-08-production/production-ai-practices.md)** yrityskäyttöönottoja varten
+4. **Tutustu oppaaseen [tekoälyn vianmääritysopas](../chapter-07-troubleshooting/ai-troubleshooting.md)** yleisten ongelmien varalta
 
 ## Resurssit
 
-- [Microsoft Foundry Models Model Availability](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Azure Developer CLI Documentation](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Container Apps Scaling](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [AI Model Cost Optimization](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Microsoft Foundry -mallien saatavuus](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Azure Developer CLI -dokumentaatio](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Container Appsin skaalaus](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Tekoälymallien kustannusten optimointi](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Lukujen navigointi:**
+**Luvun navigointi:**
 - **📚 Kurssin etusivu**: [AZD For Beginners](../../README.md)
-- **📖 Nykyinen luku**: Luku 2 - AI-Ensimmäinen kehitys
-- **⬅️ Edellinen**: [AI Agents](agents.md)
-- **➡️ Seuraava**: [AI Workshop Lab](ai-workshop-lab.md)
-- **🚀 Seuraava luku**: [Luku 3: Konfigurointi](../chapter-03-configuration/configuration.md)
+- **📖 Nykyinen luku**: Luku 2 – Tekoäly ensin -kehitys
+- **⬅️ Edellinen**: [Tekoälyagentit](agents.md)
+- **➡️ Seuraava**: [Tekoälytyöpaja](ai-workshop-lab.md)
+- **🚀 Seuraava luku**: [Luku 3: Määritys](../chapter-03-configuration/configuration.md)
 
 ---
 

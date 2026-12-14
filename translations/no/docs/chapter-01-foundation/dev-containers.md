@@ -1,42 +1,42 @@
-# Dev Containers & GitHub Codespaces for azd
+# Dev-containere og GitHub Codespaces for azd
 
 **Kapittelnavigasjon:**
-- **📚 Kurs Hjem**: [AZD For Beginners](../../README.md)
-- **📖 Nåværende kapittel**: Kapittel 1 - Grunnlag & Kjapp start
-- **⬅️ Forrige**: [Bring Your Own App](bring-your-own-app.md)
-- **🚀 Neste kapittel**: [Kapittel 2: AI-First Development](../chapter-02-ai-development/README.md)
+- **📚 Kursets startside**: [AZD for nybegynnere](../../README.md)
+- **📖 Gjeldende kapittel**: Kapittel 1 – Grunnlag og rask start
+- **⬅️ Forrige**: [Ta med din egen app](bring-your-own-app.md)
+- **🚀 Neste kapittel**: [Kapittel 2: AI-først-utvikling](../chapter-02-ai-development/README.md)
 
-> Kommando- og konfigurasjonsgjennomgang mål: `azd 1.37.2` (november 2026). Container builds og Azure-distribusjoner ble ikke utført som en del av denne gjennomgangen.
+> Kommandoer og konfigurasjon gjennomgått: `azd 1.37.2` (November 2026). Containerbygging og Azure-distribusjoner ble ikke utført som en del av denne gjennomgangen.
 
-## Innledning
+## Introduksjon
 
-Å installere azd, riktig språk-runtime, Docker og Azure CLI på hver maskin er en plage—og det er den største grunnen til at et tutorial som "fungerer på min maskin" feiler for noen andre. En **dev container** løser dette ved å beskrive hele verktøykjeden i en fil. Alle som åpner prosjektet i VS Code eller GitHub Codespaces får nøyaktig samme miljø, med azd allerede installert. Denne leksjonen viser deg hvordan du legger til en.
+Det er et ork å installere azd, riktig språkkjøremiljø, Docker og Azure CLI på hver maskin – og det er den viktigste grunnen til at en veiledning som «fungerer på maskinen min», ikke fungerer for andre. En **utviklingscontainer** løser dette ved å beskrive hele verktøykjeden din i en fil. Alle som åpner prosjektet i VS Code eller GitHub Codespaces, får nøyaktig det samme miljøet, med azd allerede installert. I denne leksjonen viser vi hvordan du legger til en slik.
 
 ## Læringsmål
 
-Innen slutten av denne leksjonen vil du:
-- Forstå hva en dev container er og hvorfor det hjelper med azd
-- Legge til en minimal `.devcontainer/devcontainer.json` til et prosjekt
-- Inkludere azd, Azure CLI og Docker via Dev Container *funksjoner*
+Når du er ferdig med denne leksjonen, kan du:
+- Forstå hva en utviklingscontainer er, og hvorfor den er nyttig med azd
+- Legge til en minimal `.devcontainer/devcontainer.json` i et prosjekt
+- Inkludere azd, Azure CLI og Docker via Dev Container-funksjoner *funksjoner*
 - Åpne prosjektet i GitHub Codespaces eller VS Code
 
 ## Læringsutbytte
 
-Etter å ha fullført denne leksjonen vil du kunne:
+Når du har fullført denne leksjonen, kan du:
 - Lage en `devcontainer.json` for et azd-prosjekt
-- Legge til azd og Azure-verktøy uten manuelle installasjoner
-- Kjør `azd up` fra inne i en container eller Codespace
+- Legge til azd og Azure-verktøy uten manuell installasjon
+- Kjøre `azd up` fra innsiden av en container eller et Codespace
 
 ---
 
-## Hva er en Dev Container?
+## Hva er en utviklingscontainer?
 
-En dev container er et Docker-basert utviklingsmiljø definert av en `.devcontainer/devcontainer.json` fil i ditt repository. Når du åpner prosjektet:
+En utviklingscontainer er et Docker-basert utviklingsmiljø som defineres av en `.devcontainer/devcontainer.json` fil i repositoriet ditt. Når du åpner prosjektet:
 
-- **VS Code** (med Dev Containers-utvidelsen) bygger containeren og kobler til den.
-- **GitHub Codespaces** bygger samme container i skyen og gir deg en nettleserbasert editor.
+- **VS Code** (med utvidelsen Dev Containers) bygger containeren og kobler seg til den.
+- **GitHub Codespaces** bygger den samme containeren i skyen og gir deg et nettleserbasert redigeringsprogram.
 
-Uansett får alle bidragsytere identiske verktøy—ingen «har du installert azd?» feilsøking.
+Uansett får alle som bidrar, de samme verktøyene – ingen feilsøking av typen «har du installert azd?»
 
 ```mermaid
 graph LR
@@ -58,7 +58,7 @@ Opprett `.devcontainer/devcontainer.json` i roten av prosjektet ditt:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,23 +75,27 @@ Opprett `.devcontainer/devcontainer.json` i roten av prosjektet ditt:
 }
 ```
 
-Hva hver del gjør:
+Dette gjør de ulike delene:
 
 | Nøkkel | Formål |
 |-----|---------|
-| `image` | Basen OS for containeren |
-| `features` | Ferdigbygde installatører—her: Azure CLI, **azd**, Docker og Node.js |
-| `customizations.vscode.extensions` | Auto-installerer azd og Bicep VS Code-utvidelsene |
-| `forwardPorts` | Eksponerer appens port til nettleseren din |
-| `postCreateCommand` | Kjører en gang etter at containeren er bygget (her, en helsesjekk) |
+| `image` | Basisoperativsystemet for containeren |
+| `features` | Forhåndsbygde installasjonsprogrammer – her: Azure CLI, **azd**, Docker og Node.js |
+| `customizations.vscode.extensions` | Installerer VS Code-utvidelsene azd og Bicep automatisk |
+| `forwardPorts` | Gjør appens port tilgjengelig i nettleseren |
+| `postCreateCommand` | Kjøres én gang etter at containeren er bygget (her: en rimelighetssjekk) |
 
-> Funksjonsversjonen (`azd:0`) og den installerte CLI-versjonen er forskjellige. Sett funksjonens `version`-alternativ til `"1.37.2"` for å feste CLI-versjonen; ikke bruk en CLI-versjon som funksjonstagg.
+> Funksjonsversjonen (`azd:0`) og den installerte CLI-versjonen er forskjellige. Sett funksjonens `version` alternativ til `"1.40.2"` for å låse CLI-versjonen; ikke bruk en CLI-versjon som funksjonstagg. Denne låste versjonen ble oppdatert 10. desember 2026; gjennomgangen fra november ovenfor er fortsatt historisk.
+
+Kursrepositoriet bruker det publiserte utviklings/avbildet for Python 3.15 og Debian Bookworm
+og Node.js 26 LTS. Applikasjonsavbildene ble testet separat;
+dette bekrefter ikke at et fullstendig Codespaces- eller Dev Containers-funksjonsbygg fungerer.
 
 ---
 
 ## Trinn 2: Tilpass funksjonen til appens språk
 
-Bytt ut `node`-funksjonen med det språket appen din bruker:
+Bytt ut `node` funksjonen med den som passer til appen din:
 
 ```jsonc
 // Python project
@@ -107,54 +111,67 @@ Bytt ut `node`-funksjonen med det språket appen din bruker:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Behold `docker-in-docker` når du bygger images lokalt. En konfigurert ekstern ACR-build (`docker.remoteBuild: true`) er et alternativ; vertstypen alene krever ikke alltid lokal Docker.
+Behold `docker-in-docker` når du bygger avbilder lokalt. Et konfigurert eksternt ACR-bygg (`docker.remoteBuild: true`) er et alternativ; vertstypen alene krever ikke alltid lokal Docker.
 
 ---
 
 ## Trinn 3: Åpne den
 
 **I VS Code:**
-1. Installer **Dev Containers**-utvidelsen.
+1. Installer **Dev Containers** -utvidelsen.
 2. Åpne prosjektmappen.
-3. Klikk på **Reopen in Container** når du blir spurt (eller kjør *Dev Containers: Reopen in Container*).
+3. Klikk på **Åpne på nytt i container** når du blir bedt om det (eller kjør *Dev Containers: Åpne på nytt i container*).
 
 **I GitHub Codespaces:**
-1. Push repoet til GitHub.
+1. Push repositoriet til GitHub.
 2. Klikk på **Code → Codespaces → Create codespace on main**.
-3. Vent på at containeren bygges—azd er klart i terminalen.
+3. Vent til containeren er bygget – azd er klart i terminalen.
+
+Hvis kommandoen som kjøres etter opprettelsen av repositoriet, ikke kan laste ned Python-pakker på grunn
+av en feil under TLS-håndtrykket, bør du først sjekke nettverket og organisasjonens retningslinjer.
+Hvis du stoler på og har tillatelse til å bruke det offentlige PyPI-speilet ved Tsinghua, kan du
+prøve kommandoen på nytt én gang i containerterminalen uten å endre containerens
+konfigurasjon:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Dette sender pakkeforespørsler til dette tredjepartsspeilet og beholder TLS-
+verifisering aktivert. Dette er en valgfri midlertidig løsning, ikke et krav.
 
 ---
 
-## Trinn 4: Distribuer fra inne i containeren
+## Trinn 4: Distribuer fra innsiden av containeren
 
-Containeren har azd forhåndsinstallert, så normal arbeidsflyt fungerer bare:
+azd er forhåndsinstallert i containeren, så den vanlige arbeidsflyten fungerer som den skal:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Hvorfor `--use-device-code`?** I en ekstern container eller Codespace finnes ingen lokal nettleser å omdirigere til, så device-code login er pålitelig. Du limer inn en kode i en nettleserfane for å fullføre innlogging.
+> **Hvorfor `--use-device-code`?** I en ekstern container eller et Codespace finnes det ingen lokal nettleser å omdirigere til, så pålogging med enhetskode er den pålitelige metoden. Du limer inn en kode i en nettleserfane for å fullføre påloggingen.
 
 ---
 
-## Vanlige fallgruver
+## Vanlige problemer
 
-| Fallgruve | Løsning |
+| Problem | Løsning |
 |---------|-----|
-| `azd up` kan ikke bygge et image | Legg til `docker-in-docker`-funksjonen |
-| Nettleserinnlogging henger i Codespaces | Bruk `azd auth login --use-device-code` |
-| Verktøyene varierer mellom teammedlemmer | Fest CLI via azd-funksjonens `version`-alternativ og fest språk-runtime |
-| Appen er ikke tilgjengelig i nettleser | Legg til porten i `forwardPorts` |
+| `azd up` kan ikke bygge et avbilde | Legg til `docker-in-docker` funksjonen |
+| Pålogging i nettleseren henger i Codespaces | Bruk `azd auth login --use-device-code` |
+| Verktøyene er ulike mellom teammedlemmer | Lås CLI-versjonen gjennom azd-funksjonens `version` alternativ, og lås versjonene av språkkjøremiljøene |
+| Appen er ikke tilgjengelig i nettleseren | Legg porten til i `forwardPorts` |
 
 ---
 
 ## Oppsummering
 
-- En dev container gjør azd-verktøykjeden din reproduserbar for alle.
-- Legg til azd, Azure CLI og Docker via Dev Container *funksjoner*.
-- Tilpass språkfunksjonen til appen din og behold `docker-in-docker` for container-verter.
-- Bruk device-code login når du kjører inne i Codespaces.
+- En utviklingscontainer gjør azd-verktøykjeden reproduserbar for alle.
+- Legg til azd, Azure CLI og Docker gjennom Dev Container *funksjoner*.
+- Tilpass språkfunksjonen til appen din, og behold `docker-in-docker` for containerverter.
+- Bruk pålogging med enhetskode når du kjører i Codespaces.
 
 ---
 
@@ -162,16 +179,16 @@ azd up
 
 | Retning | Ressurs |
 |-----------|----------|
-| **Forrige** | [Bring Your Own App](bring-your-own-app.md) |
-| **Kapittel Hjem** | [Kapittel 1: Grunnlag & Kjapp start](README.md) |
-| **Neste kapittel** | [Kapittel 2: AI-First Development](../chapter-02-ai-development/README.md) |
+| **Forrige** | [Ta med din egen app](bring-your-own-app.md) |
+| **Kapitlets startside** | [Kapittel 1: Grunnlag og rask start](README.md) |
+| **Neste kapittel** | [Kapittel 2: AI-først-utvikling](../chapter-02-ai-development/README.md) |
 
 ## 📖 Relaterte ressurser
 
-- [Installasjon & oppsett](installation.md)
-- [Kommandooversikt](../../resources/cheat-sheet.md)
-- [Offisiell Dev Containers-spesifikasjon](https://containers.dev/)
-- [azd Dev Container-funksjon](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
+- [Installasjon og oppsett](installation.md)
+- [Hurtigreferanse for kommandoer](../../resources/cheat-sheet.md)
+- [Den offisielle Dev Containers-spesifikasjonen](https://containers.dev/)
+- [azd Dev Container-funksjonen](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---
 

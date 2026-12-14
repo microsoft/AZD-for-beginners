@@ -1,25 +1,29 @@
-# Rozdział 8: Wzorce produkcyjne i korporacyjne
+# Rozdział 8: Wzorce produkcyjne i dla przedsiębiorstw
 
-**📚 Kurs**: [AZD For Beginners](../../README.md) | **⏱️ Czas trwania**: 2-3 godziny | **⭐ Złożoność**: Zaawansowany
+**📚 Kurs**: [AZD dla początkujących](../../README.md) | **⏱️ Czas trwania**: 2–3 godziny | **⭐ Poziom trudności**: Zaawansowany
 
 ---
 
 ## Przegląd
 
-Ten rozdział obejmuje wzorce wdrożeń gotowych na potrzeby przedsiębiorstw, utwardzanie zabezpieczeń, monitorowanie oraz optymalizację kosztów dla produkcyjnych obciążeń AI.
+W tym rozdziale omówiono wzorce wdrażania gotowe dla przedsiębiorstw, wzmacnianie zabezpieczeń, monitorowanie oraz optymalizację kosztów produkcyjnych obciążeń AI.
 
-Jest to odniesienie architektoniczne, a nie kompletny wzór wdrożeniowy gotowy do produkcji. Przykłady pomijają szczegóły integracji, które muszą być dostarczone i przetestowane w Twojej aplikacji; przeczytanie listy kontrolnej nie potwierdza gotowości do produkcji.
+To materiał referencyjny dotyczący architektury, a nie kompletny szablon produkcyjny gotowy do wdrożenia. W przykładach pominięto szczegóły integracji, które należy uzupełnić i przetestować we własnej aplikacji; zapoznanie się z listą kontrolną nie potwierdza gotowości do wdrożenia produkcyjnego.
 
-> **Aktualizacja Foundry GA (2026-11-09):** Używaj `azd >= 1.37.0` i ogólnie dostępnego pakietu `microsoft.foundry` 1.0 dla przepływu pracy Foundry; oceny są instalowane osobno. Zobacz [zakres wydania i migracja](production-ai-practices.md#recent-release-changes-and-fixes) oraz [przykład uwierzytelnionego pipeline](production-ai-practices.md#cicd-pipeline-configuration). To jest przegląd dokumentacji, a nie walidacja wdrożenia na żywo lub ogólny status GA dla opcjonalnych funkcji podglądu.
+> **Aktualizacja dotycząca ogólnej dostępności Foundry (2026-11-09):** Użyj `azd >= 1.37.0` oraz ogólnie dostępnego `microsoft.foundry` pakietu 1.0 dla przepływu pracy Foundry; ewaluacje są instalowane osobno. Zobacz [zakres wydania i informacje o migracji](production-ai-practices.md#recent-release-changes-and-fixes) oraz [przykład uwierzytelnionego potoku](production-ai-practices.md#cicd-pipeline-configuration). To przegląd dokumentacji, a nie weryfikacja wdrożenia na żywo ani ogólne potwierdzenie ogólnej dostępności opcjonalnych funkcji w wersji zapoznawczej.
 
-## Cele nauki
+> **Przykładowe dowody (2026-12-10):** Zobacz [zapis walidacji azd 1.40.2](../../examples/VALIDATION.md)
+> zawierający konkretne kontrole działającej aplikacji i pozostałe luki. Kontrole te nie
+> potwierdzają gotowości produkcyjnej, odporności ani wdrożenia opisanych tu wzorców.
 
-Ukończenie tego rozdziału pozwoli Ci:
-- Wdrożyć odporne aplikacje wieloregionalne
-- Wdrożyć korporacyjne wzorce zabezpieczeń
-- Skonfigurować kompleksowy monitoring
-- Optymalizować koszty na dużą skalę
-- Ustawić pipeline CI/CD z AZD
+## Cele edukacyjne
+
+Po ukończeniu tego rozdziału będziesz umieć:
+- Wdrażać odporne aplikacje w wielu regionach
+- Wdrażać wzorce zabezpieczeń dla przedsiębiorstw
+- Konfigurować kompleksowe monitorowanie
+- Optymalizować koszty przy dużej skali
+- Konfigurować CI/i potoki CD z AZD
 
 ---
 
@@ -27,25 +31,25 @@ Ukończenie tego rozdziału pozwoli Ci:
 
 | # | Lekcja | Opis | Czas |
 |---|--------|-------------|------|
-| 1 | [Praktyki AI produkcyjnego](production-ai-practices.md) | Korporacyjne wzorce wdrożeniowe | 90 min |
+| 1 | [Praktyki produkcyjne AI](production-ai-practices.md) | Wzorce wdrażania dla przedsiębiorstw | 90 min |
 
 ---
 
-## 🚀 Lista kontrolna produkcji
+## 🚀 Produkcyjna lista kontrolna
 
-- [ ] Wieloregionalne wdrożenie dla odporności
-- [ ] Zarządzana tożsamość do uwierzytelniania (bez kluczy)
+- [ ] Wdrożenie w wielu regionach w celu zwiększenia odporności
+- [ ] Uwierzytelnianie za pomocą tożsamości zarządzanej (bez kluczy)
 - [ ] Application Insights do monitorowania
-- [ ] Konfiguracja budżetów kosztów i alertów
+- [ ] Skonfigurowane budżety kosztów i alerty
 - [ ] Włączone skanowanie zabezpieczeń
-- [ ] Integracja pipeline CI/CD
+- [ ] Integracja potoku CI/CD
 - [ ] Plan odzyskiwania po awarii
 
 ---
 
-## 🏗️ Wzorce architektoniczne
+## 🏗️ Wzorce architektury
 
-### Wzorzec 1: Mikrousługi AI
+### Wzorzec 1: AI w mikrousługach
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### Wzorzec 2: AI sterowane zdarzeniami
+### Wzorzec 2: AI sterowana zdarzeniami
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 Najlepsze praktyki bezpieczeństwa
+## 🔐 Najlepsze praktyki dotyczące zabezpieczeń
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -87,16 +91,16 @@ properties: {
 
 | Strategia | Główne ograniczenie |
 |----------|---------|
-| Skalowanie do zera (Container Apps) | Wymaga odpowiedniego wyzwalacza; inne usługi nadal generują koszty |
-| Użycie poziomów konsumpcyjnych na dev | Porównaj ceny wybranej usługi i obciążenie |
-| Planowane skalowanie | Skaluj za pomocą wspieranej infrastruktury/automatyzacji |
-| Rezerwacje/zarezerwowana pojemność | Tylko gdy wspierane; zobowiązania mogą zwiększać koszty bezczynności |
+| Skalowanie do zera (Container Apps) | Wymaga odpowiedniego wyzwalacza; pozostałe usługi nadal generują koszty |
+| Używaj warstw rozliczanych za użycie w środowisku deweloperskim | Porównaj ceny wybranych usług z charakterystyką obciążenia |
+| Skalowanie według harmonogramu | Skalowanie za pomocą obsługiwanej infrastruktury/automatyzacja |
+| Rezerwacje/zarezerwowana pojemność | Tylko jeśli jest obsługiwana; zobowiązania mogą zwiększyć koszty bezczynności |
 
-Użyj [pełnego wzorca zasobu budżetu](production-ai-practices.md#2-cost-monitoring-and-budgets) ze poprawną datą rozpoczęcia, zakresem rozliczeniowym, odbiorcami i uprawnieniami. Budżet wysyła alerty; nie ogranicza wydatków. Oszczędności zależą od zmierzonego wykorzystania i nie są gwarantowane procentowo.
+Użyj [kompletnego wzorca zasobu budżetu](production-ai-practices.md#2-cost-monitoring-and-budgets) z prawidłową datą rozpoczęcia, zakresem rozliczeń, odbiorcami i uprawnieniami. Budżet wysyła alerty; nie ogranicza wydatków. Oszczędności zależą od zmierzonego wykorzystania i nie są gwarantowane ani wyrażone gwarantowanymi wartościami procentowymi.
 
 ---
 
-## 📊 Konfiguracja monitoringu
+## 📊 Konfiguracja monitorowania
 
 ```bash
 # Open the Application Insights logs view (requires configured monitoring)
@@ -116,11 +120,11 @@ az monitor metrics list --resource <resource-id>
 | Kierunek | Rozdział |
 |-----------|---------|
 | **Poprzedni** | [Rozdział 7: Rozwiązywanie problemów](../chapter-07-troubleshooting/README.md) |
-| **Kurs zakończony** | [Strona główna kursu](../../README.md) |
+| **Kurs ukończony** | [Strona główna kursu](../../README.md) |
 
 ---
 
-## 📖 Powiązane zasoby
+## 📖 Powiązane materiały
 
 - [Przewodnik po agentach AI](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
