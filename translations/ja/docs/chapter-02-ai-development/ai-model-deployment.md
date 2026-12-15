@@ -1,7 +1,7 @@
 # Azure Developer CLI を使った AI モデルのデプロイ
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第2章 - AI ファースト開発
 - **⬅️ 前へ**: [AI エージェント](agents.md)
 - **➡️ 次へ**: [AI ワークショップラボ](ai-workshop-lab.md)
@@ -470,7 +470,7 @@ async def check_ai_models():
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第2章 - AI ファースト開発
 - **⬅️ 前へ**: [AI エージェント](agents.md)
 - **➡️ 次へ**: [AI ワークショップラボ](ai-workshop-lab.md)
