@@ -1,7 +1,7 @@
 # AI Workshop Lab: AI ソリューションを AZD でデプロイ可能にする
 
 **章ナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第2章 - AI ファースト開発
 - **⬅️ 前へ**: [AI モデルのデプロイ](ai-model-deployment.md)
 - **➡️ 次へ**: [本番環境向け AI のベストプラクティス](../chapter-08-production/production-ai-practices.md)
@@ -679,7 +679,7 @@ az consumption usage list --start-date YYYY-MM-DD --end-date YYYY-MM-DD
 ---
 
 **章のナビゲーション:**
-- **📚 コース ホーム**: [AZD 初心者向け](../../README.md)
+- **📚 コース ホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第 2 章 - AI ファースト開発
 - **⬅️ 前へ**: [AI モデルのデプロイ](ai-model-deployment.md)
 - **➡️ 次へ**: [本番環境の AI ベスト プラクティス](../chapter-08-production/production-ai-practices.md)
