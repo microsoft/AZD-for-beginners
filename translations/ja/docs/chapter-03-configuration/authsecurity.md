@@ -92,7 +92,7 @@ sequenceDiagram
     DB->>DB: Check SQL permissions
     DB-->>App: Return results
     
-    Note over App,DB: Request a separate token for each service audience;<br/>SDK credentials handle caching and renewal
+    App、DBに関する注記：サービス（対象）ごとに個別のトークンを取得すること。<br/>Azure SDKの資格情報（クレデンシャル）が、キャッシュおよび自動更新を処理する。
 ```
 
 ### マネージド IDの種類
