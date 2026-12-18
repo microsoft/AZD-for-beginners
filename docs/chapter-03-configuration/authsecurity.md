@@ -92,7 +92,7 @@ sequenceDiagram
     DB->>DB: Check SQL permissions
     DB-->>App: Return results
     
-    Note over App,DB: Request a separate token for each service audience;<br/>SDK credentials handle caching and renewal
+    Note over App,DB: Acquire a separate token per service audience.<br/>Azure SDK credentials handle caching and automatic refresh.
 ```
 
 ### Types of Managed Identities
