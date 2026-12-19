@@ -1,7 +1,7 @@
 # 構成ガイド
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第3章 - 構成と認証
 - **⬅️ 前へ**: [最初のプロジェクト](../chapter-01-foundation/first-project.md)
 - **➡️ 次へ**: [デプロイガイド](../chapter-04-infrastructure/deployment-guide.md)
@@ -694,7 +694,7 @@ azd env set DB_NAME "production_db"
 ---
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD 初心者向け](../../README.md)
+- **📚 コースホーム**: [初心者向け AZD](../../README.md)
 - **📖 現在の章**: 第3章 - 構成と認証
 - **⬅️ 前へ**: [最初のプロジェクト](../chapter-01-foundation/first-project.md)
 - **➡️ 次の章**: [第4章: Infrastructure as Code](../chapter-04-infrastructure/deployment-guide.md)
