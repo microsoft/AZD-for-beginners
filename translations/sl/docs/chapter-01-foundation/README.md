@@ -1,22 +1,24 @@
-# Poglavje 1: Temelji in hitri začetek
+# Poglavje 1: Osnove in hitri začetek
 
-**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱️ Trajanje**: 75-120 minut vključno s prvo namestitvijo; dodatne vaje trajajo dlje | **⭐ Kompleksnost**: Začetnik
+**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱Trajanje**: 75–120 minut, vključno s prvo uvedbo; dodatne vaje zahtevajo več časa | **⭐ Zahtevnost**: Začetna
 
 ---
 
 ## Pregled
 
-To poglavje uvaja osnove Azure Developer CLI (azd). Naučili se boste osnovnih pojmov, namestili orodja in namestili svojo prvo aplikacijo v Azure.
+V tem poglavju so predstavljene osnove orodja Azure Developer CLI (azd) . Spoznali boste ključne koncepte, namestili orodja in uvedli svojo prvo aplikacijo v Azure.
 
-> Cilj pregleda ukazov in konfiguracije: `azd 1.37.2` (November 2026). Med pregledom ni bila izvedena živa namestitev Azure.
+> **Obseg pregleda:** Ukazi v poglavju so bili preverjeni glede na `azd 1.37.2` novembra.
+> Ločeno [preverjanje vzorca iz decembra](../../examples/VALIDATION.md) uporablja
+> `azd 1.40.2` in vključuje izbrane preglede v živo v Azure, ne pa vseh delov lekcij.
 
 ## Cilji učenja
 
-S tem, ko boste dokončali to poglavje, boste:
-- Razumeli, kaj je Azure Developer CLI in kako se razlikuje od Azure CLI
-- Namestili in konfigurirali AZD na svoji platformi
-- Namestili svojo prvo aplikacijo v Azure z `azd up`
-- Počistili vire z `azd down`
+Po zaključku tega poglavja boste znali:
+- razumeti, kaj je Azure Developer CLI in kako se razlikuje od Azure CLI
+- namestiti in konfigurirati AZD na svoji platformi
+- uvesti svojo prvo aplikacijo v Azure z orodjem `azd up`
+- počistiti vire z orodjem `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ S tem, ko boste dokončali to poglavje, boste:
 
 | # | Lekcija | Opis | Čas |
 |---|--------|-------------|------|
-| 1 | [Osnove AZD](azd-basics.md) | Osnovni koncepti, terminologija in struktura projekta | 15 min |
-| 2 | [Namestitev in nastavitev](installation.md) | Navodila za namestitev na specifičnih platformah | 10 min |
-| 3 | [Tvoj prvi projekt](first-project.md) | Praktično: Namestitev spletne aplikacije v Azure | 20 min |
-| 4 | [Uporabi svojo aplikacijo](bring-your-own-app.md) | Dodaj azd v obstoječi projekt, ki ga že imaš | 15 min |
-| 5 | [Razvojni kontejnerji in Codespaces](dev-containers.md) | Reproducibilna azd okolja z razvojnimi kontejnerji | 15 min |
+| 1 | [Osnove AZD](azd-basics.md) | Ključni koncepti, terminologija in struktura projekta | 15 min |
+| 2 | [Namestitev in nastavitev](installation.md) | Navodila za namestitev za posamezne platforme | 10 min |
+| 3 | [Vaš prvi projekt](first-project.md) | Praktična vaja: uvedite spletno aplikacijo v Azure | 20 min |
+| 4 | [Uporabite svojo aplikacijo](bring-your-own-app.md) | Dodajte azd v obstoječi projekt | 15 min |
+| 5 | [Razvojni vsebniki in Codespaces](dev-containers.md) | Ponovljiva okolja azd z razvojnimi vsebniki | 15 min |
 
 ---
 
-## ✅ Začni tukaj: Preveri svojo nastavitev
+## ✅ Začnite tukaj: preverite nastavitev
 
-Pred začetkom preveri, da je tvoj lokalni računalnik pripravljen za predlogo Poglavja 1:
+Pred začetkom preverite, ali je vaš računalnik pripravljen za predlogo iz 1. poglavja:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Pred začetkom preveri, da je tvoj lokalni računalnik pripravljen za predlogo P
 bash ./validate-setup.sh
 ```
 
-Če skripta javi manjkajoča orodja, jih najprej odpravi in nato nadaljuj s poglavjem.
+Če skript sporoči, da manjkajo orodja, jih najprej namestite, nato pa nadaljujte s poglavjem.
 
 ---
 
-## 🚀 Hiter začetek
+## 🚀 Hitri začetek
+
+Te ukaze Bash zaženite iz korenske mape repozitorija, medtem ko Docker deluje. Uporabite
+vzdrževani lokalni vzorec Flask; starejše predloge todo so arhivirane.
 
 ```bash
 # Check installation
@@ -60,44 +65,50 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Pričakovani zdravstveni odziv: HTTP 200 z vrednostjo `"status": "healthy"`. Za preverjanje operacij CRUD upoštevajte
+[navodila za vzorec](../../../../examples/container-app/simple-flask-api) .
+V Azure preverite, ali so bili viri odstranjeni; kot privzeto možnost ne uporabljajte prisilnega brisanja ali trajnega izbrisa.
 
 ---
 
 ## ✅ Merila uspeha
 
-Po končanem tem poglavju boš lahko:
+Po zaključku tega poglavja boste znali:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Krmarjenje
 
 | Smer | Poglavje |
 |-----------|---------|
-| **Naslednje** | [Poglavje 2: AI-prvi razvoj](../chapter-02-ai-development/README.md) |
+| **Naslednje** | [Poglavje 2: Razvoj z umetno inteligenco na prvem mestu](../chapter-02-ai-development/README.md) |
 | **Preskoči na** | [Poglavje 3: Konfiguracija](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 Povezani viri
 
-- [Previdnica ukazov](../../resources/cheat-sheet.md)
+- [Kratek pregled ukazov](../../resources/cheat-sheet.md)
 - [Pogosta vprašanja](../../resources/faq.md)
 - [Slovar](../../resources/glossary.md)
 

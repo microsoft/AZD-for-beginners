@@ -1,22 +1,24 @@
-# Poglavje 3: Konfiguracija in avtentikacija
+# Poglavje 3: Konfiguracija in preverjanje pristnosti
 
-**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱️ Trajanje**: 90–150 minut vključno s prakso integracije | **⭐ Kompleksnost**: Srednja
+**📚 Tečaj**: [AZD For Beginners](../../README.md) | **⏱⏱ Trajanje**: 90–150 minut, vključno z vajami integracije | **⭐ ⭐ Zahtevnost**: Srednja
 
 ---
 
 ## Pregled
 
-To poglavje zajema konfiguracijo okolja, vzorce avtentikacije in varnostne dobre prakse za uvajanje z Azure Developer CLI.
+To poglavje obravnava konfiguracijo okolij, vzorce preverjanja pristnosti in najboljše varnostne prakse za uvajanje z Azure Developer CLI.
 
-> Cilj pregleda ukazov in konfiguracije: `azd 1.37.2` (november 2026). Med pregledom ni bilo izvedeno dejansko uvajanje na Azure.
+> **Obseg pregleda:** Ukazi v poglavju so bili preverjeni glede na `azd 1.37.2` novembra.
+> Ločeno [decembrsko preverjanje vzorcev](../../examples/VALIDATION.md) uporablja
+> `azd 1.40.2` in vključuje izbrane preverbe v živo v Azure, ne pa vseh delov lekcij.
 
 ## Cilji učenja
 
-Po dokončanju tega poglavja boste:
-- Obvladovali hierarhijo konfiguracije AZD
-- Upravili več okolij (dev, staging, prod)
-- Izvedli varno avtentikacijo z upravljanimi identitetami
-- Konfigurirali nastavitve specifične za okolje
+Po zaključku tega poglavja boste znali:
+- Obvladati hierarhijo konfiguracije AZD
+- Upravljati več okolij (razvojno, pripravljalno, produkcijsko)
+- Izvajati varno preverjanje pristnosti z upravljanimi identitetami
+- Konfigurirati nastavitve za posamezna okolja
 
 ---
 
@@ -25,13 +27,13 @@ Po dokončanju tega poglavja boste:
 | # | Lekcija | Opis | Čas |
 |---|--------|-------------|------|
 | 1 | [Vodnik za konfiguracijo](configuration.md) | Nastavitev in upravljanje okolja | 30 min |
-| 2 | [Avtentikacija in varnost](authsecurity.md) | Vzorec upravljanih identitet in RBAC | 30 min |
+| 2 | [Preverjanje pristnosti in varnost](authsecurity.md) | Vzorci upravljane identitete in RBAC | 30 min |
 
 ---
 
-## 🚀 Hiter začetek
+## 🚀 Hitri začetek
 
-Zaženite iz korena **že inicializirane azd aplikacije**, ne iz repozitorija tečaja. Uporabite neuporabljena imena okolij, če ta že obstajajo.
+Zaženite iz korenske mape **že inicializirane aplikacije azd**, ne pa iz repozitorija tečaja. Če ta imena okolij že obstajajo, uporabite neuporabljena imena.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` je ilustrativen: vpliva na infrastrukturo le, če ga vaš predloga izrecno uporablja. Običajne vrednosti `azd env set` se shranjujejo lokalno v jasnem besedilu in niso varno skrivno shranjevanje.
+`SKU_NAME` je zgolj ponazoritev: vpliva na infrastrukturo samo, če jo vaša predloga izrecno uporablja. Običajne `azd env set` vrednosti se shranijo lokalno v navadnem besedilu; niso varno mesto za shranjevanje skrivnosti.
 
 ---
 
 ## 🔧 Hierarhija konfiguracije
 
-Ohranite ločene tri različne ravni konfiguracije: globalne nastavitve (`azd config`), strukturo projekta (`azure.yaml`) in vrednosti posameznega okolja (`azd env`). Zastavice preglasijo le tiste nastavitve, ki jih dejansko podpirajo; ni univerzalnega prekrivanja poljubnih okoljskih spremenljivk na `azure.yaml` ali Bicep.
+Ločujte tri različne konfiguracijske površine: globalne nastavitve (`azd config`), strukturo projekta (`azure.yaml`)in vrednosti za posamezna okolja (`azd env`). Zastavice preglasijo samo nastavitve, ki jih dejansko podpirajo; ni univerzalnega prekrivanja poljubnih spremenljivk okolja z `azure.yaml` ali Bicep.
 
 ---
 
@@ -82,16 +84,16 @@ az login
 
 ---
 
-## 🔗 Navigacija
+## 🔗 Krmarjenje
 
 | Smer | Poglavje |
 |-----------|---------|
-| **Prejšnje** | [Poglavje 2: Razvoj umetne inteligence](../chapter-02-ai-development/README.md) |
+| **Prejšnje** | [Poglavje 2: Razvoj z UI](../chapter-02-ai-development/README.md) |
 | **Naslednje** | [Poglavje 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
 
 ---
 
-## 📖 Sorodni viri
+## 📖 Povezani viri
 
 - [Preverjanja pred uvajanjem](../chapter-06-pre-deployment/README.md)
 - [Odpravljanje težav](../chapter-07-troubleshooting/common-issues.md)

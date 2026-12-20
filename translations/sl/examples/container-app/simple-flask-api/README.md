@@ -27,13 +27,13 @@ zahteva skupno trajno shrambo. API nima avtentikacije ali avtoritacije.
 
 ## Predpogoji
 
-- [Trenutno stabilni azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (objavljena različica ob pregledu: 1.37.2).
+- [Trenutna stabilna različica azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (preverjena izdaja v času pregleda, 2026-12-10: 1.40.1).
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) za preverjanje.
-- Docker z zagnanim demonom; potreben je za privzeto lokalno gradnjo slike.
-- Azure naročnina, dovoljenja za ustvarjanje virov in regionalna kvota za Container Apps.
-- Bash za spodnje ukaze (ali ustrezni PowerShell).
-- Python 3.11 za opcijski lokalni razvoj.
+- Docker z delujočim demonom; potreben je za privzeto lokalno gradnjo slike.
+- Naročnina Azure, dovoljenja za ustvarjanje virov in dodeljevanje vlog ter regionalna kvota za Container Apps.
+- Bash za spodnje ukaze (ali enakovredni PowerShell).
+- Python 3.15 za neobvezni lokalni razvoj.
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ Začetna postavitev uporablja javno hello-world sliko, ki posluša na vratih 80.
 namestitev storitve, ki preklopi sliko, vhod in preglede na vrata 8000.
 Ne brišite teh parametrov namestitve.
 
+Za integracijo ostajajo glavni vhodi Bicep `environmentName`, `location`,
+in neobvezni `apiImage`. `main.parameters.json` jih poveže z `AZURE_ENV_NAME`,
+`AZURE_LOCATION`, in `SERVICE_API_IMAGE_NAME` (z nadomestno možnostjo bootstrap).
+Razmestitev storitve uporablja glavne izhode `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`, in `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+Uporabite `API_NAME`, `API_ENDPOINT`, in `AZURE_RESOURCE_GROUP` za preverjanje.
+Ni novih poverilnic ali parametrov za zagotavljanje, ki bi jih moral posredovati uporabnik.
+
 ## Preverite CRUD
 
 Izvedite spodnje zaporedno, medtem ko ostaja aktivna ista replika:
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-Uspeh: POST 201, branje/PUT 200, DELETE 204 brez telesa, nato manjkajoči element 404.
-Napačen/nerazumski JSON ali prazno ime vrne 400.
-Če predmet izgine med zahtevami, preverite ponovni zagon ali skaliranje na ničlo;
-to je namerna omejitev v pomnilniku, ne trajnosti.
+Uspeh: POST 201, branja/PUT 200, DELETE 204 brez telesa, nato manjkajoči element 404.
+Napačno oblikovan/JSON, ki ni objekt, prazno/ime, ki ni niz, ali opis, ki ni niz
+vrne 400. Neveljavne zahteve ne ustvarijo ali spremenijo elementov.
+Če element izgine med zahtevami, preverite, ali je prišlo do ponovnega zagona ali skaliranja na nič;
+to je namerna omejitev shranjevanja v pomnilniku, ne pa trajnega shranjevanja.
 
 | Končna točka | Metode |
 |---|---|
@@ -115,6 +124,12 @@ uporabite Container Apps/Log Analytics za dnevnike stdout.
 Uredite `infra/app/api.bicep` za CPU/ram, omejitve replik ali pravila skaliranja, nato
 zaženite `azd up`. Privzete vrednosti so 0.5 vCPU, 1 GiB, najmanj 0 / največ 1 replika in
 HTTP prag 50 sočasnih zahtev. Skaliranje na ničlo lahko povzroči zamik ob hladnem zagonu.
+
+Gesla skrbnika registra so onemogočena. Aplikacija pridobiva zasebne slike z uporabo
+lastne upravljane identitete in dodelitvijo vloge `AcrPull` v obsegu registra. Identiteto
+in dodelitev vloge ohranite skupaj z modulom aplikacije, ko prilagajate ta primer.
+Imena okolij so omejena na 25 znakov, da se ustvarjeno ime aplikacije prilega
+32-mestni omejitvi storitve Container Apps.
 
 Poljubne vrednosti `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL` ali
 `SCALE_TO_ZERO_TIMEOUT` niso **povezane s to predlogo ali aplikacijo**.
@@ -144,6 +159,7 @@ Iz tega primernega imenika:
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +170,12 @@ Ali zgradite in zaženite dejansko sliko:
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+Pričakovani rezultat izvornih testov: pet testov uspe. Pokrivajo CRUD, nepravilno oblikovan JSON,
+neveljaven vhod brez sprememb, stanje zdravja in manjkajoče poti. Slika se izvaja kot
+uporabnik, ki ni root, z enim delavcem Gunicorn; števila delavcev ne povečujte, ne da bi zamenjali
+slovar v lokalnem procesu. Oglejte si [vodič za različice in testiranje HTTP](../README.md#versions-and-local-regression-checks)
+za fiksne izdaje, uradne reference, konfiguracijo zrcalnega strežnika in teste v resničnem vsebniku.
 
 Za spremembe samo kode po prvi namestitvi zaženite `azd deploy api`.
 Za spremembe Bicep zaženite `azd up` za ponovno postavitev in namestitev.

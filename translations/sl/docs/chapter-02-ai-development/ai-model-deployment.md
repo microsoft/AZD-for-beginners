@@ -1,51 +1,64 @@
-# Uporaba AI modelov z Azure Developer CLI
+# Uvajanje modelov umetne inteligence z Azure Developer CLI
 
-**Navigacija po poglavjih:**
-- **📚 Domača stran tečaja**: [AZD Za začetnike](../../README.md)
-- **📖 Trenutno poglavje**: Poglavje 2 - Razvoj z AI v ospredju
-- **⬅️ Prejšnje**: [AI agenti](agents.md)
-- **➡️ Naslednje**: [Delavnica AI laboratorij](ai-workshop-lab.md)
+**Krmarjenje po poglavjih:**
+- **📚 Domača stran tečaja**: [AZD za začetnike](../../README.md)
+- **📖 Trenutno poglavje**: Poglavje 2 – razvoj z umetno inteligenco na prvem mestu
+- **⬅️ Prejšnje**: [Agenti umetne inteligence](agents.md)
+- **➡️ Naslednje**: [Delavnica o umetni inteligenci](ai-workshop-lab.md)
 - **🚀 Naslednje poglavje**: [Poglavje 3: Konfiguracija](../chapter-03-configuration/configuration.md)
 
-Ta vodič nudi celovita navodila za uporabo AI modelov z uporabo AZD predlog, pri čemer zajema vse od izbire modela do vzorcev uporabe v produkciji.
+Ta vodnik vsebuje izčrpna navodila za uvajanje modelov umetne inteligence s predlogami AZD, od izbire modela do vzorcev uvajanja v produkcijo.
 
-> **Pregled izdaje (2026-11-04):** Pri povezani spremembi CLI smo preverili `azd` `1.37.2`; razpoložljivost modelov, različice in kvote so še vedno odvisne od regije in naročnine. `azd deploy --timeout <seconds>` nadzira časovni okvir uvedbe storitve, ne zagotavlja aktivacije agenta. Oglejte si [trenutne opombe k izdaji in smernice za migracijo AI](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Pregled izdaje (2026-11-04):** Povezane spremembe CLI so bile pregledane glede na `azd` `1.37.2`; razpoložljivost modelov, različice in kvote so še vedno odvisne od regije in naročnine. `azd deploy --timeout <seconds>` nadzoruje časovno okno uvajanja storitve, ne zagotavlja pa aktiviranja agenta. Glejte [trenutne opombe ob izdaji in navodila za migracijo umetne inteligence](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
 
-## Kazalo
+> **Osvežitev modelov (2026-12-10):** Spodnji primeri uporabljajo splošno dostopne modele, preverjene v katalogu,
+> ne različic GPT-4.1, ki so zdaj označene kot `Legacy`. Preverite življenjski cikel **in** SKU/kvoto pred
+> vsakim uvajanjem; izključite starejše, zastarele in umaknjene različice. Za projekt brez gesel in trenutnega odjemalca v1 uporabite
+> primer lokalnega klepeta
+> [lokalni primer klepeta](../../examples/azure-openai-chat/README.md).
+
+## Kazalo vsebine
 
 - [Strategija izbire modela](#model-selection-strategy)
-- [Konfiguracija AZD za AI modele](#azd-configuration-for-ai-models)
-- [Vzorec uvedbe](#deployment-patterns)
+- [Konfiguracija AZD za modele umetne inteligence](#azd-configuration-for-ai-models)
+- [Vzorci uvajanja](#deployment-patterns)
 - [Upravljanje modelov](#model-management)
 - [Premisleki za produkcijo](#production-considerations)
-- [Nadzor in opazovanje](#monitoring-and-observability)
+- [Spremljanje in opazljivost](#monitoring-and-observability)
 
 ## Strategija izbire modela
 
-### Azure OpenAI modeli v Microsoft Foundry
+### Modeli Azure OpenAI v Microsoft Foundry
 
-Izberite pravilen model za vašo uporabo:
+Izberite pravi model za svoj primer uporabe:
 
-Izpostavite uvedbe modelov v Bicep (spodaj), ne v poljubnih `services.*.config.AZURE_OPENAI_MODELS` nastavitvah. AZD ne interpretira takšne nastavitve kot seznam virov modelov. `project` storitve kaže na izvor aplikacije, ne na njen `infra/` imenik.
+Uvajanja modelov določite v Bicepu (spodaj), ne pa v poljubnih `services.*.config.AZURE_OPENAI_MODELS` nastavitvah. AZD takšne nastavitve ne razume kot seznama virov modelov. Storitev `project` kaže na izvorno kodo aplikacije, ne na njen `infra/` imenik.
 
-Primeri uporabljajo objavljeno različico `gpt-4.1-mini` **`2025-04-14`** in verzijo vdelave **`1`**. Pred zagonom preverite, da sta različica modela in SKU uvedbe podprta v vaši ciljni regiji/naročnini.
+Primeri uporabljajo `gpt-5.4-mini` različico **`2026-03-17`**, `gpt-6.1-sol` različica
+**`2026-09-29`**, in različico vdelav **`1`**. Ob pregledu so bili navedeni kot
+`GenerallyAvailable` v regiji East US 2. Pred zagotavljanjem preverite natančno različico modela
+in SKU uvajanja v svoji regiji/in računu.
 
 ### Načrtovanje zmogljivosti modela
 
-| Vrsta modela | Uporaba | Približna potreba po tokenih | Stroškovni premisleki |
+| Vrsta modela | Primer uporabe | Okvirna potreba po žetonih | Premisleki glede stroškov |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Klepet, vprašanja in odgovori | 10.000-50.000 TPM | Preizkus stroškov in kakovosti za vaše delo |
-| gpt-4.1 | Kompleksne naloge | 20.000-100.000 TPM | Ocenite izboljšave kakovosti glede na stroške tokenov |
-| text-embedding-3-large | Iskanje, RAG | 30.000-120.000 TPM | Upoštevajte tudi prenos podatkov in promet poizvedb |
-| Whisper | Govor v besedilo | Načrtujte glede na trajanje avdio posnetka in omejitve zahtev | Ne uporabljajte formule zmogljivosti TPM za tekstovne modele |
+| gpt-5.4-mini | Klepet, vprašanja in odgovori | 10.000–50.000 TPM | Ocenite stroške in kakovost glede na svojo obremenitev |
+| gpt-6.1-sol | Zahtevna opravila | 20.000–100.000 TPM | Ocenite izboljšanje kakovosti glede na stroške žetonov |
+| text-embedding-3-large | Iskanje, RAG | 30.000–120.000 TPM | Upoštevajte tako promet za vnos podatkov kot promet poizvedb |
+| Whisper | Pretvorba govora v besedilo | Načrtujte glede na trajanje zvoka in omejitve zahtev | Ne uporabljajte formule za zmogljivost TPM besedilnih modelov |
 
-TPM pomeni število tokenov na minuto. Za te standardne tekstovne uvedbe je ARM `sku.capacity` v enotah **1000 TPM**, ne posameznih TPM (kapaciteta `10` pomeni 10.000 TPM). Razmerja med RPM in TPM se razlikujejo glede na model/vrsto uvedbe; preverite oba limita glede na [dokumentacijo za kvote](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Ti primeri so ilustrativni, ne priporočila za velikost.
+TPM pomeni žetone na minuto. ARM `sku.capacity` uporablja **enote, specifične za model/in SKU**,
+ne pa surovih TPM. Ne predpostavljajte, da ena enota vedno pomeni 1.000 TPM pri sodobnem modelu za sklepanje
+. V dokumentaciji za
+[kvote](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+so prikazani okvirni razponi potreb, ne priporočila za določitev velikosti.
 
-## Konfiguracija AZD za AI modele
+## Konfiguracija AZD za modele umetne inteligence
 
 ### Konfiguracija predloge Bicep
 
-Ustvarite uvedbe modelov prek predlog Bicep:
+Uvajanja modelov ustvarite s predlogami Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-To je primer **razvojne infrastrukture**, omejene na skupino virov, ne popolna predloga aplikacije AZD. Naročnina dovoljuje javni dostop do omrežja in zahteva Overjanje Entra ID/RBAC (za klice uporabite `Cognitive Services OpenAI User`). Za produkcijo potrebujete zasebni končni točki, DNS in povezljivost aplikacije, opisano v poglavju 8. AZD potrebuje tudi glavno predlogo/mapiranje parametrov in vire gostitelja aplikacije; uporabite delujoč primer za popolno uvedbo.
+To je primer razvojne infrastrukture z obsegom skupine virov **in ne popolna predloga aplikacije AZD**, Račun dovoljuje dostop prek javnega omrežja in za klicatelje zahteva preverjanje pristnosti Entra ID/z RBAC (`Cognitive Services OpenAI User` za klicatelje). Produkcija potrebuje zasebno končno točko, DNS in povezljivost aplikacije, opisane v 8. poglavju. AZD potrebuje tudi preslikavo parametrov glavne predloge/in vire gostitelja aplikacije; za celovito uvajanje uporabite delujoč primer.
 
 ### Spremenljivke okolja
 
-Konfigurirajte okolje vaše aplikacije:
+Konfigurirajte okolje aplikacije:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-To so imena, določena v aplikaciji; povežite jih v konfiguracijo gostitelja. Azure OpenAI v1 končna točka, uporabljena za spodnji zdravstveni pregled, ne zahteva zastarelega parametra poizvedbe `api-version`; starejši odjemalci `AzureOpenAI` pa, zato sledite API specifikaciji, ki jo uporablja vaša aplikacija.
+To so imena, določena v aplikaciji; povežite jih s konfiguracijo gostitelja. Končna točka Azure OpenAI v1, ki jo uporablja spodnji pregled stanja, ne potrebuje časovno označenega `api-version` parametra poizvedbe; starejše `AzureOpenAI` stranke ga potrebujejo, zato upoštevajte generacijo API-ja, ki jo uporablja vaša aplikacija.
 
-## Vzorec uvedbe
+## Vzorci uvajanja
 
-### Vzorec 1: Uvedba v eni regiji
+### Vzorec 1: uvajanje v eni regiji
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Najbolj primerno za:
+Najprimernejše za:
 - Razvoj in testiranje
-- Aplikacije na enem trgu
-- Optimizacija stroškov
+- Aplikacije za en trg
+- Optimizacijo stroškov
 
-### Vzorec 2: Uvedba v več regijah
+### Vzorec 2: uvajanje v več regijah
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-Izpuščene lastnosti naročnine/SKU morate dodati; ta fragment ni uporaben kot je. Uvedite modele v vsaki naročnini in izvedite usmerjanje/preklop ter kontrole naselitve podatkov ločeno.
+Izpuščene lastnosti računa/SKU je treba navesti; ta fragment v zapisani obliki ni primeren za uvajanje. Modele uvedite v vsakem računu, usmerjanje zahtev/preklop ob odpovedi in nadzor lokacije podatkov pa izvedite ločeno.
 
-Najbolj primerno za:
+Najprimernejše za:
 - Globalne aplikacije
-- Zahteve po visoki razpoložljivosti
-- Razpršitev obremenitve
+- Zahteve glede visoke razpoložljivosti
+- Porazdelitev obremenitve
 
-### Vzorec 3: Hibridna uvedba
+### Vzorec 3: hibridno uvajanje
 
-Združite Microsoft Foundry modele z drugimi AI storitvami:
+Združite modele Microsoft Foundry z drugimi storitvami umetne inteligence:
 
-Naslednji fragmenti predpostavljajo, da imena in `location` določi vsebovana predloga.
+Spodnji fragmenti predvidevajo, da sta imeni in `location` določeni v nadrejeni predlogi.
 
 ```bicep
 // Hybrid AI services
@@ -201,15 +214,15 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 
 ### Nadzor različic
 
-Spremljajte različice modelov v konfiguraciji vaše aplikacije ali infrastrukturi kot kodi. Ta JSON je **primer, določen z aplikacijo**, ne vgrajena AZD shema modela; treba je uvesti rezervno možnost in jo izrecno uvesti:
+Različice modelov spremljajte v konfiguraciji aplikacije ali IaC. Ta JSON je **primer, določen v aplikaciji**, in ne vgrajena shema modelov AZD; nadomestni model je treba izrecno implementirati in uvesti:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Spremljajte različice modelov v konfiguraciji vaše aplikacije ali infrastruktu
 }
 ```
 
-### Posodobitve modela
+### Posodobitve modelov
 
-Uporabite AZD hook za preverjanje razpoložljivosti samo za branje, nato posodobite infrastrukturo kot kodo in jo uvedite:
+Uporabite kavelj AZD za preverjanje razpoložljivosti samo za branje, nato posodobite IaC in ga zagotovite:
 
 ```bash
 #!/bin/bash
@@ -231,31 +244,31 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Zaženite `azd up` **izven** hooka za uporabo spremenjene infrastrukture modela in uvedbo kode. Nikoli ne kličite `azd deploy` iz hooka `predeploy`: sproži isto hook rekurzivno. `azd deploy --timeout 1800` podaljša časovno omejitev uvedbe aplikacije; ne posodablja virov Bicepa.
+Zaženite `azd up` **zunaj** kavlja, da uveljavite spremenjeno infrastrukturo modela in uvedete kodo. Nikoli ne kličite `azd deploy` iz `predeploy` kavlja: to rekurzivno sproži isti kavelj. `azd deploy --timeout 1800` podaljša časovno omejitev uvajanja aplikacije; ne posodobi virov Bicep.
 
 ### A/B testiranje
 
-Spodnji primer vira izbere ime uvedbe in kapaciteto; ustvari **eno** uvedbo, ne A/B testa. Za pravi eksperiment uvedite dva ločena vira uvedbe, usmerjajte nadzorovan delež zahtev vsaki in primerjajte kakovost, zakasnitev in stroške. Predpostavlja `openAi` iz primera naročnine:
+Spodnji ponazoritveni vir izbere ime uvajanja in zmogljivost; ustvari **eno** uvajanje, ne pa A/B testa. Za pravi poskus zagotovite dva ločena vira uvajanja, usmerite nadzorovan delež zahtev k vsakemu in primerjajte kakovost, zakasnitev ter stroške. Predpostavlja, da je `openAi` iz primera računa:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Pričakovan izhod: `Required capacity: 9100 TPM`. Z enotami zmogljivosti 1000 TPM zaokrožite na vsaj `10`, nato preverite ocene RPM in omejitve hitrosti storitve specifične za model (vključno z zahtevanim proračunom izpisa). Ta ocena potrebe po tokenih ni zagotovilo proti dušenju.
+Pričakovani rezultat: `Required capacity: 9100 TPM`. Delite z dokumentiranim številom TPM na enoto za izbrani model/SKU-ja,
+zaokrožite navzgor ter preverite oceno omejitev RPM in hitrosti storitve,
+vključno z zahtevanim proračunom za izhodne žetone. Ta ocena ne zagotavlja, da ne bo prišlo do omejevanja.
 
-### Konfiguracija samodejnega skaliranja
+### Konfiguracija samodejnega prilagajanja
 
-Konfigurirajte samodejno skaliranje za Container Apps:
+Konfigurirajte samodejno prilagajanje za Container Apps:
 
-**Delni vir:** združite nastavitve `template.scale` v celovit Container App z lokacijo, upravljanim okoljem, slikami kontejnerjev, viri in vhodom. Povečanje števila replik ne poveča kvote modela.
+**Delni vir:** združite `template.scale` nastavitve s popolno aplikacijo Container App, ki vključuje lokacijo, upravljano okolje, sliko vsebnika, vire in vhodni promet. Prilagajanje števila replik ne poveča kvote modela.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -335,9 +350,9 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 
 ### Optimizacija stroškov
 
-Uvedite kontrole stroškov:
+Uvedite nadzor stroškov:
 
-**Primer vira proračuna:** določite `budgetStartDate` kot prvi dan tekočega meseca v UTC (na primer `2026-11-01T00:00:00Z` za ta pregled) in zamenjajte kontaktni naslov. Začetek mora ustrezati trenutnim omejitvam datuma storitve. Proračuni opozarjajo o zamujenih podatkih o obračunu; ne ustavijo porabe.
+**Ponazoritveni vir proračuna:** določite `budgetStartDate` kot prvi dan trenutnega meseca v UTC (na primer `2026-11-01T00:00:00Z` za ta pregled), in zamenjajte kontaktni naslov. Začetni datum mora ustrezati trenutnim datumskim omejitvam storitve. Opozorila o proračunu temeljijo na zakasnjenih podatkih za obračun; porabe ne ustavijo.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Nadzor in opazovanje
+## Spremljanje in opazljivost
 
-### Integracija Application Insights
+### Integracija z Application Insights
 
-Konfigurirajte nadzor za AI obremenitve:
+Konfigurirajte spremljanje obremenitev umetne inteligence:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-Ta fragment virov predpostavlja `applicationInsightsName`, `location` in obstoječi `logAnalyticsWorkspace`. Uvedbo nadzora opravi, vendar ne instrumentira aplikacije ali ustvari lastnih metrik.
+Fragment vira predpostavlja `applicationInsightsName`, `location`, in obstoječi `logAnalyticsWorkspace`. Zagotovi spremljanje, vendar ne instrumentira aplikacije in ne ustvari meritev po meri.
 
-### Lastne metrike
+### Meritve po meri
 
-Spremljajte metrike, specifične za AI:
+Spremljajte meritve, značilne za umetno inteligenco:
 
-Uporabljajte podprto [Azure Monitor OpenTelemetry distribucijo](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ne zastarelega `applicationinsights` Python SDK. Namestite `azure-monitor-opentelemetry`, konfigurirajte `APPLICATIONINSIGHTS_CONNECTION_STRING` in inicializirajte enkrat ob zagonu:
+Uporabite podprto distribucijo [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), ne zastarelega `applicationinsights` kompleta SDK za Python. Namestite `azure-monitor-opentelemetry`, konfigurirajte `APPLICATIONINSIGHTS_CONNECTION_STRING`in inicializirajte enkrat ob zagonu:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-To prikazuje oddajo atributov, ne dejansko instrumentacijo klica modela. Ovoj pravi zahtevek v span za merjenje trajanja; preglejte `dependencies`/`traces` v Application Insights. Ne pošiljajte pozivov, odgovorov, ključev ali surovih sporočil napak, ki vsebujejo občutljive podatke.
+To prikazuje oddajanje atributov, ne pa dejanske instrumentacije klicev modela. Za merjenje trajanja zahteve ovijte pravi klic v razpon; v Application Insights preverite `dependencies`/`traces` . Ne pošiljajte pozivov, odgovorov, ključev ali neobdelanih sporočil izjem, ki vsebujejo občutljive podatke.
 
-### Preverjanje zdravja
+### Preverjanja stanja
 
-Uvedite nadzor zdravja AI storitve:
+Uvedite spremljanje stanja storitve umetne inteligence:
 
-Namestite `fastapi`, `uvicorn`, `httpx` in `azure-identity`. Nastavite zgornje spremenljivke za končno točko/uvedbo in dodelite kličevalcu `Cognitive Services OpenAI User`. Ta **preverjanje pripravljenosti** uporablja Azure OpenAI v1 podatkovno plast z Entra ID; gre za zaračunljiv klic modela. Zaženite z `uvicorn health:app` po shranjevanju kot `health.py`. Uporabite ločeno lahkotno preverjanje delovanja, omejite hitrost/shranjujte rezultate pripravljenosti in ne izpostavite te poti javno brez kontrol dostopa.
+Namestite `fastapi`, `uvicorn`, `httpx`, in `azure-identity`. Nastavite končno točko/na zgornje spremenljivke uvajanja ter klicatelju dodelite `Cognitive Services OpenAI User`. Ta **preverjanje pripravljenosti** uporablja ravnino podatkov Azure OpenAI v1 s storitvijo Entra ID; sproži obračunljiv klic modela. Zaženite ga z `uvicorn health:app` po shranjevanju kot `health.py`. Uporabite ločeno, lahko preverjanje živosti, omejite pogostost zahtev/in predpomnite rezultate preverjanja pripravljenosti; te poti ne izpostavljajte javno brez nadzora dostopa.
 
 ```python
 # health.py
@@ -441,39 +456,43 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Pričakovano: `GET /health/ai-models` vrne `200 {"status":"healthy"}`, ko je nameščena uvedba klepetalnega modela uporabna, ali `503` brez razkrivanja podrobnosti flere. Seznam uvedb je upravljavska operacija in ni veljavni zdravstveni pregled podatkovne plasti.
+Pričakovano: `GET /health/ai-models` vrne `200 {"status":"healthy"}` , ko je konfigurirano uvajanje klepeta uporabno, ali `503` brez razkrivanja podrobnosti o zaledni storitvi. Prikaz uvajanj je operacija ravnine za upravljanje in ni veljavno preverjanje stanja ravnine podatkov.
 
 ## Naslednji koraki
 
-1. **Preglejte [Microsoft Foundry Integracijski vodič](microsoft-foundry-integration.md)** za vzorce integracije storitev
-2. **Dokončajte [Delavnico AI laboratorij](ai-workshop-lab.md)** za praktične izkušnje
-3. **Izvedite [Prakse AI za produkcijo](../chapter-08-production/production-ai-practices.md)** za uvedbe v podjetjih
-4. **Raziščite [Vodič za odpravljanje težav z AI](../chapter-07-troubleshooting/ai-troubleshooting.md)** za pogoste težave
+1. **Oglejte si [vodnik za integracijo Microsoft Foundry](microsoft-foundry-integration.md)** za vzorce integracije storitev
+2. **Opravite [delavnico o umetni inteligenci](ai-workshop-lab.md)** za praktične izkušnje
+3. **Uvedite [prakse za produkcijsko umetno inteligenco](../chapter-08-production/production-ai-practices.md)** za uvajanja v podjetjih
+4. **Raziščite [vodnik za odpravljanje težav z umetno inteligenco](../chapter-07-troubleshooting/ai-troubleshooting.md)** za pogoste težave
 
 ## Viri
 
 - [Razpoložljivost modelov Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Razširjanje Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Optimizacija stroškov AI modelov](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Dokumentacija za Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Prilagajanje Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Optimizacija stroškov modelov umetne inteligence](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Navigacija po poglavjih:**
-- **📚 Domača stran tečaja**: [AZD Za začetnike](../../README.md)
-- **📖 Trenutno poglavje**: Poglavje 2 - Razvoj z AI v ospredju
-- **⬅️ Prejšnje**: [AI agenti](agents.md)
-- **➡️ Naslednje**: [Delavnica AI laboratorij](ai-workshop-lab.md)
+**Krmarjenje po poglavjih:**
+- **📚 Domača stran tečaja**: [AZD za začetnike](../../README.md)
+- **📖 Trenutno poglavje**: Poglavje 2 – razvoj z umetno inteligenco na prvem mestu
+- **⬅️ Prejšnje**: [Agenti umetne inteligence](agents.md)
+- **➡️ Naslednje**: [Delavnica o umetni inteligenci](ai-workshop-lab.md)
 - **🚀 Naslednje poglavje**: [Poglavje 3: Konfiguracija](../chapter-03-configuration/configuration.md)
 
 ---

@@ -1,21 +1,23 @@
-# Poglavlje 3: Konfiguracija i autentikacija
+# Poglavlje 3: konfiguracija i autentifikacija
 
-**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 90-150 minuta uključujući praksu integracije | **⭐ Kompleksnost**: Srednja
+**📚 Tečaj**: [AZD For Beginners](../../README.md) | **⏱️ Trajanje**: 90–150 minuta, uključujući praktičnu integraciju | **⭐ Složenost**: Srednja razina
 
 ---
 
 ## Pregled
 
-Ovo poglavlje pokriva konfiguraciju okruženja, obrasce autentikacije i najbolje sigurnosne prakse za Azure Developer CLI implementacije.
+Ovo poglavlje obrađuje konfiguraciju okruženja, obrasce autentifikacije i najbolje sigurnosne prakse za implementacije uz Azure Developer CLI.
 
-> Pregled naredbi i konfiguracije cilj: `azd 1.37.2` (studeni 2026.). Nije izvršena stvarna Azure provisija tijekom pregleda.
+> **Opseg pregleda:** Naredbe poglavlja provjerene su u odnosu na `azd 1.37.2` u studenome.
+> Zasebna provjera uzorka [iz prosinca](../../examples/VALIDATION.md) koristi
+> `azd 1.40.2` i uključuje odabrane provjere u aktivnom okruženju Azurea, a ne svaki fragment lekcije.
 
 ## Ciljevi učenja
 
-Završetkom ovog poglavlja ćete:
-- Savladati hijerarhiju konfiguracije AZD-a
-- Upravljati s više okruženja (dev, staging, prod)
-- Implementirati sigurnu autentikaciju pomoću upravljanih identiteta
+Po završetku ovog poglavlja moći ćete:
+- Usvojiti hijerarhiju konfiguracije AZD-a
+- Upravljati višestrukim okruženjima (razvojno, pripremno, produkcijsko)
+- Implementirati sigurnu autentifikaciju pomoću upravljanih identiteta
 - Konfigurirati postavke specifične za okruženje
 
 ---
@@ -25,13 +27,13 @@ Završetkom ovog poglavlja ćete:
 | # | Lekcija | Opis | Vrijeme |
 |---|--------|-------------|------|
 | 1 | [Vodič za konfiguraciju](configuration.md) | Postavljanje i upravljanje okruženjem | 30 min |
-| 2 | [Autentikacija i sigurnost](authsecurity.md) | Obrasci upravljanih identiteta i RBAC-a | 30 min |
+| 2 | [Autentifikacija i sigurnost](authsecurity.md) | Obrasci upravljanih identiteta i RBAC-a | 30 min |
 
 ---
 
 ## 🚀 Brzi početak
 
-Pokrenite iz korijena **već inicijalizirane azd aplikacije**, a ne iz repozitorija tečaja. Koristite neiskorištena imena okruženja ako ova već postoje.
+Pokrenite iz korijenske mape **već inicijalizirane aplikacije azd**, a ne iz repozitorija tečaja. Ako ta imena okruženja već postoje, upotrijebite neiskorištena.
 
 ```bash
 # Create multiple environments
@@ -50,13 +52,13 @@ azd env set SKU_NAME P1v3
 azd env get-values
 ```
 
-`SKU_NAME` je ilustrativan: utječe na infrastrukturu samo ako ga vaš predložak eksplicitno koristi. Uobičajene vrijednosti `azd env set` se spremaju lokalno u običnom tekstu; nisu sigurna pohrana tajni.
+`SKU_NAME` služi kao primjer: utječe na infrastrukturu samo ako ga vaš predložak izričito upotrebljava. Uobičajene `azd env set` vrijednosti pohranjuju se lokalno kao otvoreni tekst; to nije sigurna pohrana tajni.
 
 ---
 
 ## 🔧 Hijerarhija konfiguracije
 
-Držite tri različite površine konfiguracije odvojeno: globalne postavke (`azd config`), strukturu projekta (`azure.yaml`), i vrijednosti po okruženju (`azd env`). Zastavice nadjačavaju samo one postavke koje zapravo podržavaju; ne postoji univerzalni sloj proizvoljnih varijabli okruženja preko `azure.yaml` ili Bicep-a.
+Razlikujte tri različita područja konfiguracije: globalne postavke (`azd config`), strukturu projekta (`azure.yaml`), i vrijednosti za pojedino okruženje (`azd env`). Zastavice nadjačavaju samo postavke koje doista podržavaju; ne postoji univerzalni sloj koji proizvoljne varijable okruženja prenosi na `azure.yaml` ili Bicep.
 
 ---
 
@@ -86,8 +88,8 @@ az login
 
 | Smjer | Poglavlje |
 |-----------|---------|
-| **Prethodno** | [Poglavlje 2: AI razvoj](../chapter-02-ai-development/README.md) |
-| **Sljedeće** | [Poglavlje 4: Infrastruktura](../chapter-04-infrastructure/README.md) |
+| **Prethodno** | [Poglavlje 2: razvoj uz AI](../chapter-02-ai-development/README.md) |
+| **Sljedeće** | [Poglavlje 4: infrastruktura](../chapter-04-infrastructure/README.md) |
 
 ---
 

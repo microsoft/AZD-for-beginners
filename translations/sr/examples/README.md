@@ -12,13 +12,13 @@
 
 Постоје **четири примерка апликација** и **једна скелетна инфраструктура**:
 
-| Пример | Локална имплементација | Фокус учења | Ниво |
+| Primer | Lokalna implementacija | Fokus učenja | Nivo |
 |---|---|---|---|
-| [Једноставан Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Деплојмент контејнера, probes, лога | Почетник |
-| [Двосервизни микросервиси](../../../examples/container-app/microservices) | Node.js gateway и read-only Python product service, Dockerfiles, Bicep, `azure.yaml` | Интерна HTTPS комуникација, независно скалирање | Средњи |
-| [Апликација база података](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL конекција, иницијализација, лога | Средњи |
-| [Azure OpenAI чет](../../../examples/azure-openai-chat) | Локални Python CLI, Azure OpenAI и Key Vault Bicep, само инфраструктура `azure.yaml` | Провизија модела, историја чета, процене токена | Средњи |
-| [Малопродајна инфраструктура](../../../examples/retail-multiagent-arm-template) | ARM шаблон, параметри, Баш скрипта за имплементацију; **само hello-world контејнери** | Инфраструктура за будућу мулти-агент апликацију | Напредно |
+| [Jednostavan Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Primena kontejnera, probe, evidencije | Početni |
+| [Mikroservisi sa dve usluge](../../../examples/container-app/microservices) | Node.js prolaz i Python servis za proizvode samo za čitanje, Dockerfiles, Bicep, `azure.yaml` | Interna HTTPS komunikacija, nezavisno skaliranje | Srednji |
+| [Aplikacija sa bazom podataka](../../../examples/database-app) | Flask API za čitanje, Azure SQL, App Service, Bicep, `azure.yaml` | SQL povezivanje, inicijalizacija, evidencije | Srednji |
+| [Azure OpenAI ćaskanje](../../../examples/azure-openai-chat) | Lokalni Python CLI, Foundry nalog bez lozinke/projekat/model Bicep, samo infrastruktura `azure.yaml` | Entra autentifikacija, v1 Responses, istorija ćaskanja | Srednji |
+| [Maloprodajna infrastruktura](../../../examples/retail-multiagent-arm-template) | ARM predložak, parametri, Bash skripta za primenu; **samo hello-world kontejneri** | Infrastruktura za buduću aplikaciju sa više agenata | Napredni |
 
 Сценарио [малопродаје](retail-scenario.md) је **архитектонски план**, а не
 комплетна мултиагентна имплементација. Не укључује се код малопродајног агента, фронтенд за ћаскање, API рутера,
@@ -27,6 +27,20 @@ pipeline за претраживање података, CLI за евалуац
 
 Преглед [микросервиса](microservices/README.md) упућује на пример са два сервиса који се може покренути;
 то није још један директоријум за деплојмент.
+
+## Шта је потврђено
+
+Овај [записник о валидацији од 10. децембра 2026.](VALIDATION.md) наводи тачне провере
+за сваку локалну апликацију која користи azd 1.40.2. Оне обухватају стварне HTTP провере,
+позиве модела без лозинке, провере SQL чувања података и управљаног идентитета, као и
+телеметрију између сервиса тамо где је имплементирана. Апликација за ћаскање остаје
+локални CLI који позива Azure, а не хостована веб-апликација.
+
+Retail има потврде о успешној инференцији залиха и ембединга, али његов
+потпуни вишерегионални оквир и даље је блокиран и није обезбеђена функционална апликација агента.
+Такође пролази комплетна изградња слике dev-container-а, уз документовано
+подразумевано ограничење мрежног приступа пакетима након креирања. Третирајте изградњу изворног кода, изградњу слике
+проверу активне услуге и комплетну Azure примену као различите резултате.
 
 ## Препоручени пут учења
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Очекује се: HTTP 200 и JSON који садржи `"status": "healthy"`.
 Потребно је да Docker ради за локалну изградњу контејнера.
 
-За ћаскање, пратите [chat README](azure-openai-chat/README.md): користите
-`azd provision`, учитајте API кључ из Key Vault-а у тренутни shell, инсталирајте
-`src/requirements.txt`, и покрените `python src/chat.py`. Нема услуге хостованог ћаскања.
+За ћаскање пратите [README за ћаскање](azure-openai-chat/README.md): користите
+`azd provision`, учитајте крајњу тачку која није тајна/излазне податке распоређивања, пријавите се помоћу
+Azure CLI, инсталирајте `src/requirements.txt`, и покрените `python src/chat.py`.
+Не постоји хостована услуга за ћаскање нити API кључ који треба да преузмете.
 
 За малопродају, користите [ARM водич](retail-multiagent-arm-template/README.md).
 Нема `azure.yaml` и **није** распоређен или уклоњен помоћу `azd up`/`azd down`.
@@ -99,6 +114,14 @@ curl --fail-with-body "${API_URL}/health"
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Пример конверзацијског AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java микросервиси |
 
+**Статус узводног пројекта проверен 10. децембра 2026.:** четири `todo-*` репозиторијума
+и `contoso-chat` у овој табели су **архивирани**. Чувајте их само као историјске
+референце, а не као тренутне полазне тачке за постављање. Преосталих пет репозиторијума
+нису архивирани. [Закачена накнадна објава](VALIDATION.md#external-source-pins-and-validation-scope)
+бележи 11 успешно завршених провера изградње компоненти/и тестирања од укупно 20, укључујући алтернативне
+јавне канале за пренос пакета. Девет јединица је и даље блокирано; ниједна од ових спољних
+апликација није добила нову примену у Azure-у у овој ревизији.
+
 Откријте више пројеката у [AZD template gallery](https://azure.github.io/awesome-azd/).
 Немојте претпостављати да спољни пројекат подржава `azd` без провере његовог тренутног README-а.
 
@@ -127,9 +150,11 @@ examples/
 azd down
 ```
 
-Прегледајте упит за брисање. За малопродају, обришите само посебну resource групу
-коју сте креирали, користећи упутства у његовом ARM водичу. Проверите Azure Cost Management
-након чишћења; подаци о наплати могу стићи касније.
+Прегледајте упит за брисање. За малопродајне случајеве, избришите само наменску групу ресурса
+коју сте креирали, пратећи упутства у њеном ARM водичу. Проверите Azure Cost Management
+након чишћења; подаци о обрачуну могу стићи касније. Проверите да ли је брисање завршено,
+а не само да је захтев за њега поднет. Не уклањајте поново коришћене пројекте Foundry нити трајно бришите
+ставке у стању меког брисања без посебне провере власништва и изричитог одобрења.
 
 ## Допринос
 

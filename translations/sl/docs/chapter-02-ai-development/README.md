@@ -1,24 +1,28 @@
-# Poglavje 2: Razvoj z umetno inteligenco v ospredju
+# Poglavje 2: Razvoj z umetno inteligenco na prvem mestu
 
-**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱️ Trajanje**: 4-5 ur vključno z delavnico | **⭐ Zapletenost**: Srednja
+**📚 Tečaj**: [AZD za začetnike](../../README.md) | **⏱️ Trajanje**: 4–5 ur, vključno z delavnico | **⭐ Zahtevnost**: Srednja
 
 ---
 
 ## Pregled
 
-To poglavje se osredotoča na uvajanje aplikacij z umetno inteligenco z uporabo Azure Developer CLI in storitev Microsoft Foundry. Od preprostih klepetalnih aplikacij z umetno inteligenco do inteligentnih agentov z orodji.
+To poglavje obravnava uvajanje aplikacij z umetno inteligenco z uporabo Azure Developer CLI in storitev Microsoft Foundry. Od preprostih aplikacij za klepet z umetno inteligenco do inteligentnih agentov z orodji.
 
-> **Posodobitev Foundry GA (2026-11-09):** Paket `microsoft.foundry` 1.0 je [splošno dostopen](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Uporabite `azd >= 1.37.0`; evalvacije ostajajo ločena namestitev. [Vodnik za gostovanega agenta](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) pokriva lokalno testiranje Agent Inšpektorja in oddaljeno uvajanje kode. To je pregled dokumentacije, ne potrjevanje živega uvajanja; izbirne predogledne funkcije ohranjajo svoj status.
+> **Posodobitev GA za Foundry (2026-11-09):** Paket `microsoft.foundry` 1.0 je [splošno na voljo](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Uporabite `azd >= 1.37.0`; evalvacije je treba namestiti ločeno. V [vodenem postopku za gostujočega agenta](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) so prikazani lokalno preizkušanje z Agent Inspectorjem in uvajanje kode na daljavo. To je pregled dokumentacije, ne preverjanje delujoče uvedbe; izbirne funkcije v predogledu ohranijo svoj status.
 
-## Cilji učenja
+> **Primer dokazila (2026-12-10):** Zapis o preverjanju za [azd 1.40.2](../../examples/VALIDATION.md)
+> vključuje lokalno izvajanje sklepanja v CLI-ju za klepet brez gesla. To ne potrjuje
+> vodenega postopka za gostujočega agenta, evalvacij ali celovitih zunanjih aplikacij RAG/za agente.
 
-Z zaključkom tega poglavja boste:
-- Uvajali AI aplikacije z uporabo vnaprej izdelanih AZD predlog
-- Razumeli integracijo Microsoft Foundry z AZD
-- Namestili GA paket in preizkusili gostovanega agenta lokalno, preden uvajate njegovo izvorno kodo v Foundry
-- Pregledali `azure.yaml`, evalvacijske vsebine in čiščenje novih proti ponovno uporabljenim projektom
-- Konfigurirali in prilagodili AI agente z orodji
-- Uvajali RAG (Generiranje z nadgradnjo z iskanjem) aplikacije
+## Učni cilji
+
+Po zaključku tega poglavja boste znali:
+- Uvajati aplikacije z umetno inteligenco z uporabo vnaprej pripravljenih predlog AZD
+- Razumeti integracijo Microsoft Foundry z AZD
+- Namestiti paket GA in lokalno preizkusiti gostujočega agenta, preden njegovo izvorno kodo uvedete v Foundry
+- Preglejte `azure.yaml`, sredstva za evalvacijo in čiščenje novih oziroma ponovno uporabljenih projektov
+- Konfigurirati in prilagajati agente umetne inteligence z orodji
+- Uvajati aplikacije RAG (generiranje z razširjenim priklicem) aplikacije
 
 ---
 
@@ -26,18 +30,18 @@ Z zaključkom tega poglavja boste:
 
 | # | Lekcija | Opis | Čas |
 |---|--------|-------------|------|
-| 1 | [Microsoft Foundry integracija](microsoft-foundry-integration.md) | GA paket, delovni tok gostovanega agenta od lokalnega do oblaka in evalvacije | 60 min |
-| 2 | [Vodnik za AI agente](agents.md) | Uvajanje inteligentnih agentov z orodji | 45 min |
-| 3 | [Uvajanje AI modelov](ai-model-deployment.md) | Uvajanje in konfiguracija AI modelov | 30 min |
-| 4 | [Delavnica AI laboratorija](ai-workshop-lab.md) | Praktično: Raziskujte predlogo in načrtujte svojo pretvorbo | 2-3 ure |
+| 1 | [Integracija Microsoft Foundry](microsoft-foundry-integration.md) | Paket GA, potek dela gostujočega agenta od lokalnega okolja do oblaka in evalvacije | 60 min |
+| 2 | [Vodnik za agente umetne inteligence](agents.md) | Uvajanje inteligentnih agentov z orodji | 45 min |
+| 3 | [Uvajanje modelov umetne inteligence](ai-model-deployment.md) | Uvajanje in konfiguriranje modelov umetne inteligence | 30 min |
+| 4 | [Praktična delavnica o umetni inteligenci](ai-workshop-lab.md) | Praktično delo: raziščite predlogo in načrtujte pretvorbo | 2–3 ure |
 
 ---
 
-## 🚀 Hiter začetek
+## 🚀 Hitri začetek
 
-Izberite eno možnost v novi prazni mapi. Zaključni `.` inicializira trenutno mapo; sicer lahko AZD ustvari podmapo, ne da bi spremenil delovno mapo vašega terminala.
+Izberite eno možnost v novem, praznem imeniku. Zaključni `.` inicializira trenutni imenik; sicer lahko AZD ustvari podimenik, ne da bi spremenil delovni imenik lupine.
 
-Za **GA pot uvajanja kode gostovanega agenta** začnite z [vodnikom](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Zahteva AZD 1.37.0+, trenutno uv, Python 3.13+, dovoljenja Foundry in kvoto modela. Polne predloge aplikacij spodaj so alternative, ne pa pogoji za ta vodnik.
+Za pot uvajanja kode gostujočega agenta GA **začnite z**, vodenim postopkom [. Zanj potrebujete AZD 1.37.0 ali novejši, aktualno različico uv, Python 3.13 ali novejši, dovoljenja za Foundry in kvoto za modele. Spodnje celovite predloge aplikacij so alternativa temu vodenemu postopku, ne pa njegov predpogoj.](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)🤖 Izbrane predloge za umetno inteligenco
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,44 +59,44 @@ azd up
 
 ---
 
-## 🤖 Izpostavljene AI predloge
+## Predloga
 
-| Predloga | Opis | Storitve |
+| Opis | Storitve | azure-search-openai-demo |
 |----------|-------------|----------|
-| [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | RAG klepet z navedbami | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | AI agent z orodji | AI Agent Service |
-| [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Osnovni AI klepet | OpenAI + Container Apps |
+| [Klepet RAG s citati](https://github.com/Azure-Samples/azure-search-openai-demo) | OpenAI + AI Search | get-started-with-ai-agents |
+| [Agent umetne inteligence z orodji](https://github.com/Azure-Samples/get-started-with-ai-agents) | Storitev agentov AI | openai-chat-app-quickstart |
+| [Osnovni klepet z umetno inteligenco](https://github.com/Azure-Samples/openai-chat-app-quickstart) | OpenAI + Container Apps | 💰 Stroški |
 
 ---
 
-## 💰 Ozaveščenost o stroških
+## To so ponazoritveni razponi, ne ponudbe ali zgornje meje; promet modela in računske enote Search
 
-To so ilustrativni razponi, ne ponudbe ali omejitve; promet modela, Search/compute SKU-ji, regija in izbirne funkcije jih lahko presegajo. Pred zagonom vedno preverite trenutna cenovna navodila izbranega vzorca.
+ter regija in izbirne funkcije lahko povzročijo višje stroške. Pred zagotavljanjem virov preverite aktualna priporočila za določanje cen izbranega vzorca./Okolje
 
-| Okolje | Ocenjeni mesečni strošek |
+| Ocenjeni mesečni stroški | Razvoj |
 |-------------|----------------------|
-| Razvoj | 80-150 $ |
-| Preizkus | 150-300 $ |
-| Produkcija | 300-3 500+ $ |
+| Testno okolje | $80-150 |
+| Produkcija | $150-300 |
+| Čiščenje | $300-3,500+ |
 
-**Čiščenje:** Pred potrditvijo preglejte `azd down`: za novo ustvarjen Foundry projekt briše skupino virov in vse v njej. Za ponovno uporabljen Foundry projekt pusti projekt in vire agenta; sledite [navodilom za čiščenje vodnika](microsoft-foundry-integration.md#7-clean-up-deliberately), da ločeno odstranite nezaželene vire.
+**Pred potrditvijo preglejte:** : za novo ustvarjen projekt Foundry se izbrišejo skupina virov in vsi viri v njej. Če projekt Foundry ponovno uporabite, projekt in vire agenta ohranite; za ločeno odstranitev neželenih virov upoštevajte `azd down` navodila za čiščenje vodenega postopka [.](microsoft-foundry-integration.md#7-clean-up-deliberately) 🔗 Krmarjenje
 
 ---
 
-## 🔗 Navigacija
+## Smer
 
-| Smer | Poglavje |
+| Poglavje | Prejšnje |
 |-----------|---------|
-| **Prejšnje** | [Poglavje 1: Osnove](../chapter-01-foundation/README.md) |
-| **Naslednje** | [Poglavje 3: Konfiguracija](../chapter-03-configuration/README.md) |
-| **Preskoči na** | [Poglavje 8: Produkcijski vzorci](../chapter-08-production/README.md) |
+| **Poglavje 1: Osnove** | [Naslednje](../chapter-01-foundation/README.md) |
+| **Poglavje 3: Konfiguracija** | [Preskoči na](../chapter-03-configuration/README.md) |
+| **Poglavje 8: Produkcijski vzorci** | [📖 Povezani viri](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Sorodni viri
+## Odpravljanje težav z umetno inteligenco
 
-- [Reševanje težav z AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Produkcijske prakse AI](../chapter-08-production/production-ai-practices.md)
+- [Prakse za umetno inteligenco v produkciji](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Application Insights](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

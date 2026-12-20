@@ -1,19 +1,19 @@
 # AZD za razvijalce umetne inteligence
 
-!!! info "CILJNA SKUPINA DELAVNICE"
+!!! info "CILJNA SKUPINA TE DELAVNICE"
    
-    Ta delavnica je namenjena vsakomur, ki želi graditi agentne AI aplikacije na Microsoft Foundry z uporabo najboljših orodij in potekov dela. Delavnica je primerna tako za začetnike kot tudi za izkušene razvijalce, ki imajo nekaj znanja o Azure, konceptih AI in Python kodi. Pred začetkom preverite predpogoje.
+    This workshop is for anyone looking to build AI Agentic applications on Microsoft Foundry by leveraging best-in-class tools and workflows. The workshop is suited to both beginners and experienced developers who have some familiarity with Azure, AI concepts and Python code. Please check the pre-requisites before you begin.
 
-    **Trajanje:** 3-4 ure  
-    **Raven:** Začetna do vmesna  
+    **Duration:** 3-4 hours  
+    **Level:** Beginner to Intermediate  
 
 ---
 
 
 ## Predpogoji
 
-- Osebni GitHub račun → [Ustvarite brezplačen račun](https://github.com/signup)
-- Aktiven Azure račun → [Ustvarite brezplačen račun](https://aka.ms/free)
+- Osebni račun GitHub → [Ustvarite ga brezplačno](https://github.com/signup)
+- Aktiven račun Azure → [Ustvarite ga brezplačno](https://aka.ms/free)
 - Poznavanje konceptov umetne inteligence, razvoja v Pythonu in orodij ukazne vrstice
 - Izkušnje z VS Code ter orodji in poteki dela GitHub.
 
@@ -21,40 +21,40 @@
 
 ## Cilji učenja
 
-Po koncu delavnice boste znali:
+Ob koncu te delavnice boste znali:
 
-- [X] **Delo z Azure Developer CLI** → za zagotavljanje, nameščanje in upravljanje vaših Azure virov.
-- [X] **Uporaba predlog AI aplikacij** → za hiter začetek projektov AI agentov na Microsoft Foundry.
-- [X] **Konfiguracija predlog** → za funkcije, kot so Red Teaming, ocenjevanja, sledenje in nadzor
-- [X] **Dekonstruiranje in raziskovanje** → AZD predlog in potekov dela z uporabo GitHub Copilot
-- [X] **Prilagajanje in ponovno nameščanje** → začetne predloge AI agenta z vašimi prilagojenimi zahtevami
+- [X] **Delo z Azure Developer CLI** → za omogočanje, uvajanje in upravljanje virov Azure.
+- [X] **Uporaba predlog za aplikacije umetne inteligence** → za hiter začetek projektov agentov umetne inteligence v Microsoft Foundry.
+- [X] **Konfiguriranje predlog** → za funkcije, kot so Red Teaming, vrednotenja, sledenje in spremljanje
+- [X] **Razčlenitev in raziskovanje** → predlog in potekov dela AZD z uporabo GitHub Copilot
+- [X] **Prilagoditev in ponovna uvedba** → začetne predloge za agenta umetne inteligence glede na vaše zahteve po meri
 
 ---
 
-## Načrt delavnice
+## Oris delavnice
 
-Delavnica je strukturirana v module, vsak temelji na praktični laboratorijski vaji:
+Delavnica je razdeljena na module, od katerih je vsak zasnovan okoli praktične laboratorijske vaje:
 
-1. **Uvod** - Pridobite razumevanje, kaj so AZD predloge in kako delujejo
-1. **Izbor** - Odkrijte pravo "začetno" predlogo za vaš naslednji AI projekt
-1. **Validacija** - Namestite in raziščite predlogo, da preverite, ali deluje kot je oglaševano
-1. **Dekonstrukcija** - Razstavite predlogo, da razumete njene komponente in konfiguracijo
+1. **Uvod** - Spoznajte, kaj so predloge AZD in kako delujejo
+1. **Izbira** - Odkrijte ustrezno »začetno« predlogo za svoj naslednji projekt umetne inteligence
+1. **Preverjanje** - Uvedite predlogo in jo raziščite, da preverite, ali deluje, kot je obljubljeno
+1. **Razčlenitev** - Razčlenite predlogo, da boste razumeli njene komponente in konfiguracijo
 1. **Konfiguracija** - Naučite se aktivirati in uporabljati različne funkcije Microsoft Foundry
-1. **Prilagoditev** - Preoblikujte aplikacijo z upoštevanjem vaših podatkov in zahtev
-1. **Razstavljanje** - Naučite se deprovisionirati infrastrukturo in obnoviti mehko izbrisane vire
+1. **Prilagoditev** - Znova sestavite aplikacijo ob upoštevanju svojih podatkov in zahtev
+1. **Odstranitev** - Naučite se odstraniti infrastrukturo in obnoviti mehko izbrisane vire
 
 ---
 
 ## Povratne informacije in težave
 
-Zagotavljamo stalne posodobitve gradiva, da zagotovimo najboljšo izkušnjo učenja za začetnike. Vaše povratne informacije so dobrodošle.
+Učne programe aktivno posodabljamo, da zagotovimo najboljšo učno izkušnjo za začetnike. Vaše povratne informacije so dobrodošle.
 
-1. Objavite težavo v tem repozitoriju - označite jo z `Workshop` za lažjo obravnavo.
-1. Pridružite se Microsoft Foundry Discordu - povežite se z drugimi udeleženci!
+1. Objavite težavo v tem repozitoriju – označite jo `Workshop` za lažje iskanje.
+1. Pridružite se strežniku Discord Microsoft Foundry – povežite se z drugimi udeleženci!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Izjava o omejitvi odgovornosti:
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v izvorni jeziku velja za avtoritativni vir. Za ključne informacije priporočamo strokovni prevod, opravljen s strani človeka. Ne odgovarjamo za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -11,19 +11,19 @@
 Ova mapa sadrži ARM predložak, parametre i Bash skriptu za implementaciju.
 Ne postoji **izvorni kod `azure.yaml` ili maloprodajne aplikacije**.
 
-| Resurs | Stvarno stanje nakon provisioniranja |
+| Resurs | Stvarno stanje nakon dodjele resursa |
 |---|---|
-| Primarni Azure OpenAI račun | `gpt-4.1-chat` implementacija koristeći verziju `gpt-4.1` `2025-04-14`, `GlobalStandard` |
-| Sekundarni OpenAI račun (opcionalno) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` verzija `2025-04-14`, `GlobalStandard` |
-| Račun za ugrađivanje (opcionalno) | `text-embedding-ada-002` verzija `2`, `Standard`; bez indeksirajućeg toka |
-| Grader OpenAI račun | `gpt-4.1-grader`, model `gpt-4.1` verzija `2025-04-14`, `GlobalStandard`; bez evaluatora |
-| AI Pretraživanje | Prazna usluga; bez indeksa ili dokumenata |
-| Skladište | Prazni `documents` i `uploads` blob spremnici |
-| Cosmos DB | Serverless račun, `chathistory` baza podataka, `conversations` spremnik particioniran po `/userId`, stavke imaju 30-dnevni TTL |
-| Container aplikacije | Router i frontend rade `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na portu 80 |
-| Key Vault (opcionalno) | Prazni RBAC-om omogućeni vault; **bez tajni ili dodjela uloga** |
-| Application Insights / Log Analytics (opcionalno) | Resursi i prikupljanje dnevnika okoline; bez prilagođene aplikacijske instrumentacije, upozorenja ili nadzornih ploča |
-| Document Intelligence | S0 račun; bez tijeka rada obrade dokumenata |
+| Primarni račun za Azure OpenAI | `chat` implementaciju koja koristi `gpt-6.1-sol` verziju `2026-09-29`, `GlobalStandard` |
+| Sekundarni OpenAI račun (neobavezan) | `inventory` implementaciju, model `gpt-5.4-mini` verziju `2026-03-17`, `GlobalStandard` |
+| Račun za ugrađivanja (neobavezan) | `embedding` implementaciju, `text-embedding-3-small` verziju `1`, `GlobalStandard`; nema cjevovoda za indeksiranje |
+| OpenAI račun za ocjenjivanje | `grader` implementaciju, model `gpt-6.1-sol` verziju `2026-09-29`, `GlobalStandard`; nema evaluatora |
+| AI Search | Prazna usluga; nema indeksa ni dokumenata |
+| Pohrana | Prazni `documents` i `uploads` blob spremnici |
+| Cosmos DB | Račun bez poslužitelja, `chathistory` baza podataka, `conversations` spremnik particioniran prema `/userId`, TTL stavki od 30 dana |
+| Container Apps | Usmjerivač i sučelje oboje rade `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na priključku 80 |
+| Key Vault (neobavezan) | Prazan trezor s omogućenim RBAC-om; **nema tajni ni dodjela uloga** |
+| Application Insights / Log Analytics (neobavezni) | Prikupljanje zapisnika resursa i okruženja; nema prilagođene instrumentacije aplikacije, upozorenja ni nadzornih ploča |
+| Document Intelligence | Račun razine S0; nema tijeka obrade dokumenata |
 
 Legacy Bing Search v7 je povučen 11. kolovoza 2025. i **nije implementiran**.
 Nije implementirana zamjena za web-grounding integraciju.
@@ -38,13 +38,15 @@ funkcionalnost aplikacije, sigurnost, dostupnost ili spremnost za produkciju.
 
 ## Preduvjeti i troškovi
 
-- Bash (Git Bash/WSL na Windows-u) i
+- Bash (Git Bash/WSL u sustavu Windows) i
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- Pretplata s dopuštenjima za stvaranje svih navedenih resursa.
-- Provjerite dostupnost **svakog modela/verzije/SKU u odabranoj regiji** i
-  kvotu za vašu pretplatu. Zadane vrijednosti su primjeri, ne jamstva.
-  Konzultirajte [dostupnost modela](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
-- Odaberite posvećenu grupu resursa koju možete izbrisati nakon testiranja.
+- Python **3.11+**, dostupan kao `python3`, za provjeru životnog ciklusa modela samo za čitanje/SKU/kvote
+  provjeru prije pokretanja. Koristi samo Pythonovu standardnu biblioteku.
+- Pretplata s dozvolama za stvaranje svih navedenih resursa.
+- Provjerite dostupnost **svakog modela/verzije/SKU-a u svakoj odabranoj regiji** i
+  kvotu za vašu pretplatu. Zadane vrijednosti su primjeri, a ne jamstvo.
+  Pogledajte [dostupnost modela](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Odaberite namjensku grupu resursa koju možete izbrisati nakon testiranja.
 
 ```bash
 az version
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Zadane lokacije: primarni `eastus2`, sekundarni `westus2`, embeddings `francecentral`;
-grader koristi primarnu regiju osim ako nije dostavljen `graderLocation`.
-`--no-multi-region` preskače sekundarne i embeddings račune; ne preskače
-grader račun.
+Zadane lokacije: primarna `eastus2`, sekundarna `westus3`, embeddings `francecentral`;
+grader prema zadanim postavkama koristi primarnu regiju, osim ako `graderLocation` nije navedeno.
+`--no-multi-region` preskače sekundarne račune i račune za embeddings; ne preskače
+račun ocjenjivača.
 
 Pretraživanje se naplaćuje dok je implementirano iako je prazno. Minimalni broj replika kontejnera,
 redundancija skladišta, zahtjevi i skladištenje Cosmos DB-a, tokeni modela, pozivi Document Intelligence
@@ -80,6 +82,10 @@ garanciju. Premium ne omogućuje zona-redundantne Container Apps: to zahtijeva
 dodatni mrežni dizajn. Basic Search podržava vektorsko pretraživanje, podložno
 ograničenjima usluge; nije inherentno nekompatibilan s vektorima.
 
+`GlobalStandard` obrada nije ograničena na regiju računa. Ako imate
+zahtjeve za rezidentnost podataka, odaberite podržani regionalni/SKU podatkovne zone i ažurirajte
+i implementaciju i odgovarajuće prethodne provjere prije upotrebe.
+
 ## 🚀 Brza implementacija
 
 Najprije pregledajte `azuredeploy.json` i `azuredeploy.parameters.json`. Sljedeće naredbe
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skripta koristi putanje relativne na svoj direktorij, provjerava prijavu/alate/argumente,
-stvara grupu resursa ako ne postoji, validira implementaciju, implementira i
-prikazuje izlaze bez tajni. Nije potrebna ni izvršena nijedna `jq`, popunjavanje podataka, dohvat tajni ili
-post-implementacijska konfiguracija aplikacije.
+Skripta upotrebljava putanje relativne u odnosu na vlastiti direktorij, provjerava/alate za prijavu/argumente,
+odbacuje modele koji nisu navedeni kao općenito dostupni za svoju regiju/SKU, provjerava
+ukupni kapacitet modela u odnosu na dostupnu kvotu, stvara grupu resursa ako
+ne postoji, provjerava valjanost implementacije, dodjeljuje resurse i
+prikazuje izlaze koji ne sadrže tajne. Ne `jq`, popunjavanje podataka, dohvaćanje tajni ni
+postavljanje aplikacije nakon implementacije nije potrebno niti se provodi.
+
+Upotrijebite `--subscription "$SUBSCRIPTION_ID"` za odabir pretplate bez promjene
+zajedničkih zadanih postavki Azure CLI-ja. Za provjeru modela samo za čitanje pokrenite
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Pokrenite njegove izvanmrežne regresijske testove pomoću
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Zadane vrijednosti naredbenog retka skripte nadjačavaju odgovarajuće vrijednosti u
 datoteci parametara. Uredite datoteku parametara za postavke poput sekundarnih/tercijarnih
@@ -120,16 +134,16 @@ ograničenja životnog ciklusa modela. Nemojte slijepo ponavljati: prvo pročita
 
 | Parametar | Zadano u predlošku | Značenje |
 |---|---|---|
-| `projectName` | Obvezno (`retail` u datoteci parametara) | 3–10 malih slova/brojeva |
+| `projectName` | Obavezno (`retail` u datoteci parametara) | 3–10 malih slova/znamenki |
 | `location` | Lokacija grupe resursa | Primarna regija (`eastus2` u datoteci parametara) |
-| `secondaryLocation` | `westus2` | Regija računa mini modela |
-| `tertiaryLocation` | `francecentral` | Regija računa za embeddings |
-| `graderLocation` | Primarna regija | Regija neovisnog računa za grader |
-| `environmentName` | `dev` | `dev`, `staging` ili `prod`; samo ime, ne prekidač za sigurnost |
-| `deploymentMode` | `standard` | Odabir SKU/kapaciteta |
-| `enableMultiRegion` | `true` | Dodaj sekundarne i embeddings račune |
-| `enableMonitoring` | `true` | Dodaj Insights/workspace i prikupljanje dnevnika okoline |
-| `enableSecurity` | `true` | Stvori samo prazan RBAC-om omogućen vault |
+| `secondaryLocation` | `westus3` | Regija računa za mini model |
+| `tertiaryLocation` | `francecentral` | Regija računa za ugrađivanja |
+| `graderLocation` | Primarna regija | Regija neovisnog računa za ocjenjivanje |
+| `environmentName` | `dev` | `dev`, `staging`, ili `prod`; samo naziv, ne prekidač za pojačavanje sigurnosti |
+| `deploymentMode` | `standard` | SKU/odabir kapaciteta |
+| `enableMultiRegion` | `true` | Dodajte sekundarne račune i račune za ugrađivanja |
+| `enableMonitoring` | `true` | Dodajte radni prostor Insights/i prikupljanje zapisnika okruženja |
+| `enableSecurity` | `true` | Stvorite samo prazan trezor s omogućenim RBAC-om |
 
 Zavodni `openAiApiVersion` parametar je uklonjen: API verzija ravnine podataka
 ne upravlja ARM verzijama resursa ili verzijama modela. Parovi imena/verzije modela
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Očekivano: HTTP 200 hello-world stranica, **ne chat odgovor**. HTTP greška
 se ne računa kao uspješna provjera.
 
-Za testiranje stvarnog glavnog modelnog zaključivanja (naplativo):
+Za testiranje svih četiriju implementacija modela koristeći **isključivo sintetičke ulaze** (uz naplatu),
+upotrijebite alat za brzu provjeru bez lozinke. Vaš prijavljeni identitet treba ulogu za inferenciju
+kao što je **Cognitive Services OpenAI User**, dodijeljenu novim računima ili
+njihovoj namjenskoj grupi. Samo dopuštenje na upravljačkoj ravnini ne omogućuje modelsku
+inferenciju. Predložak vam ne dodjeljuje tu ulogu.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Očekivano: JSON s `choices` i `usage`. Ime implementacije je
-`gpt-4.1-chat`, ne ime osnovnog modela `gpt-4.1`.
+Pokrenite ovo iz ovog direktorija primjera nakon **višeregijske** implementacije. Brzi početak za
+jednu regiju namjerno preskače inventar i ugradnje, pa
+ne može proći ovu provjeru s četiri implementacije. Postavite `SUBSCRIPTION_ID` i `RG` kao privatne vrijednosti;
+nemojte dodavati njihove vrijednosti ni izlaz implementacije u commit.
+
+Očekivano: dovršen razgovor/inventar/provjere ocjenjivača s pozitivnom potrošnjom tokena i
+dva konačna, nenulta vektora za ugradnju dimenzije 1.536. Provjera inventara koristi
+izmišljeni proizvod i provjerava njegov SKU. Provjerivač koristi kratkotrajne Entra
+tokene u memoriji, nikad ne dohvaća API ključeve, odbija preusmjeravanja i ne
+ispisuje krajnje točke, identifikatore resursa, tekst modela ni vrijednosti vektora za ugradnju.
+
+Zahtjevi za Responses postavljaju `store: false`; to ne onemogućuje primjenjiva pravila Azurea o
+usluzi, evidentiranju ili praćenju zlouporabe. Azure prima zahtjeve sintetičkog testa
+zahtjeve, a `GlobalStandard` obrada se može odvijati izvan regije računa.
+Tokeni za razmišljanje ulaze u ograničenje izlaza; nepotpun odgovor predstavlja
+neuspjelu provjeru, a ne uspješan test koji provjerava samo HTTP. Ovo su testovi za provjeru ispravnosti implementacije pri uvođenju,
+a ne dokaz postojanja implementiranog agenta, integracije s inventarom, procesa dohvaćanja podataka
+ili prebacivanja u slučaju kvara između regija.
 
 ## 🔧 Nakon implementacije: sljedeći koraci
 
@@ -202,16 +228,21 @@ Pogledajte [dijagram arhitekture](../retail-scenario.md) za granice dizajna.
 
 ## Rješavanje problema i sigurnosne granice
 
-- **Model nedostupan:** provjerite model/verziju/SKU, regiju i kvotu pretplate;
-  skripta ne provjerava unaprijed kataloge modela.
-- **Praćenje onemogućeno:** odredište dnevnoga zapisa okoline je `none`, ne
-  nevažeća prazna Log Analytics konfiguracija.
-- **Samo rezervna mjesta:** `/chat`, evaluacija agenta i unos datoteka ne postoje.
-- **Mreža/identitet:** javne krajnje točke i lokalna autentikacija su omogućeni.
-  Samo omogućavanje Key Vault RBAC-a ne stvara dodjele uloga ili identitete.
-- **Produkcija:** dodajte autentikaciju, ograničene identitete, upravljanje tajnama,
-  privatnu mrežu gdje je prikladno, dizajn dostupnosti i operativne testove.
-  Samo računi modela preko regija ne pružaju failover.
+- **Model nije dostupan:** ažurirajte model/verziju/SKU i regiju zajedno. Skripta
+  zaustavlja se prije stvaranja resursa ako nije moguće potvrditi životni ciklus, SKU ili kvotu.
+  Izravne `az deployment` naredbe zaobilaze prethodnu provjeru modela u skripti.
+- **Regionalni kapacitet usluge Search:** `InsufficientResourcesAvailable` može se pojaviti čak
+  i nakon uspješne provjere ARM-a. Pregledajte neuspjelu operaciju implementacije; što se tiče modela,
+  provjere kvote ne rezerviraju kapacitet usluge Search. Upotrijebite odobrenu podržanu regiju
+  ili pokušajte ponovno tek nakon promjene kapaciteta te uklonite djelomično stvorene testne resurse.
+- **Nadzor onemogućen:** odredište zapisnika okruženja jest `none`, a ne
+  neispravna prazna konfiguracija usluge Log Analytics.
+- **Samo rezervirana mjesta:** `/chat`, evaluacija agenta i unos datoteka ne postoje.
+- **Mreža/identitet:** javne krajnje točke i lokalna autentifikacija omogućene su.
+  Samo uključivanje RBAC-a za Key Vault ne stvara dodjele uloga ni identitete.
+- **Produkcija:** dodajte autentifikaciju, identitete ograničenog opsega, upravljanje tajnama,
+  privatno umrežavanje gdje je prikladno, planiranje dostupnosti i operativna testiranja.
+  Sami računi modela u više regija ne osiguravaju prebacivanje u slučaju kvara.
 
 ## Čišćenje
 

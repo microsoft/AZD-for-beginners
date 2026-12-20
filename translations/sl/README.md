@@ -1,24 +1,24 @@
-# AZD za začetnike: strukturirano učno potovanje
+# AZD za začetnike: strukturirana učna pot
 
-![AZD-za-zacetnike](../../translated_images/sl/azdbeginners.5527441dd9f74068.webp) 
+![AZD za začetnike](../../translated_images/sl/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub opazovalci](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub vilice](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub zvezdice](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![Opazovalci na GitHubu](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Razcepi na GitHubu](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![Zvezdice na GitHubu](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
 [![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Avtomatizirani prevodi (vedno posodobljeni)
+### Samodejni prevodi (Vedno posodobljeno)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabščina](../ar/README.md) | [Bengalščina](../bn/README.md) | [Bolgarščina](../bg/README.md) | [Burmanski (Mjanmar)](../my/README.md) | [Kitajščina (poenostavljena)](../zh-CN/README.md) | [Kitajščina (tradicionalna, Hong Kong)](../zh-HK/README.md) | [Kitajščina (tradicionalna, Macao)](../zh-MO/README.md) | [Kitajščina (tradicionalna, Tajvan)](../zh-TW/README.md) | [Hrvaščina](../hr/README.md) | [Češčina](../cs/README.md) | [Danščina](../da/README.md) | [Nizozemščina](../nl/README.md) | [Estonščina](../et/README.md) | [Finščina](../fi/README.md) | [Francoščina](../fr/README.md) | [Nemščina](../de/README.md) | [Grščina](../el/README.md) | [Hebrejščina](../he/README.md) | [Hindi](../hi/README.md) | [Madžarščina](../hu/README.md) | [Indonezijščina](../id/README.md) | [Italijanščina](../it/README.md) | [Japonščina](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korejščina](../ko/README.md) | [Litovščina](../lt/README.md) | [Malajščina](../ms/README.md) | [Malajalamščina](../ml/README.md) | [Maratščina](../mr/README.md) | [Nepalščina](../ne/README.md) | [Nigerijski pidgin](../pcm/README.md) | [Norveščina](../no/README.md) | [Perzijščina (Farsi)](../fa/README.md) | [Poljščina](../pl/README.md) | [Portugalščina (Brazilija)](../pt-BR/README.md) | [Portugalščina (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romunščina](../ro/README.md) | [Ruščina](../ru/README.md) | [Srbščina (cirilica)](../sr/README.md) | [Slovaščina](../sk/README.md) | [Slovenščina](./README.md) | [Španščina](../es/README.md) | [Svahili](../sw/README.md) | [Švedščina](../sv/README.md) | [Tagalog (Filipini)](../tl/README.md) | [Tamilščina](../ta/README.md) | [Telugujščina](../te/README.md) | [Tajščina](../th/README.md) | [Turščina](../tr/README.md) | [Ukrajinščina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamščina](../vi/README.md)
+[Arabščina](../ar/README.md) | [Bengalščina](../bn/README.md) | [Bolgarščina](../bg/README.md) | [Burmanščina (Mjanmar)](../my/README.md) | [Kitajščina (Poenostavljena)](../zh-CN/README.md) | [Kitajščina (Tradicionalna, Hongkong)](../zh-HK/README.md) | [Kitajščina (Tradicionalna, Makav)](../zh-MO/README.md) | [Kitajščina (Tradicionalna, Tajvan)](../zh-TW/README.md) | [Hrvaščina](../hr/README.md) | [Češčina](../cs/README.md) | [Danščina](../da/README.md) | [Nizozemščina](../nl/README.md) | [Estonščina](../et/README.md) | [Finščina](../fi/README.md) | [Francoščina](../fr/README.md) | [Nemščina](../de/README.md) | [Grščina](../el/README.md) | [Hebrejščina](../he/README.md) | [Hindijščina](../hi/README.md) | [Madžarščina](../hu/README.md) | [Indonezijščina](../id/README.md) | [Italijanščina](../it/README.md) | [Japonščina](../ja/README.md) | [Kanadščina](../kn/README.md) | [Kmerščina](../km/README.md) | [Korejščina](../ko/README.md) | [Litovščina](../lt/README.md) | [Malajščina](../ms/README.md) | [Malajalamščina](../ml/README.md) | [Maratščina](../mr/README.md) | [Nepalščina](../ne/README.md) | [Nigerijska pidžinščina](../pcm/README.md) | [Norveščina](../no/README.md) | [Perzijščina (Farsi)](../fa/README.md) | [Poljščina](../pl/README.md) | [Portugalščina (Brazilija)](../pt-BR/README.md) | [Portugalščina (Portugalska)](../pt-PT/README.md) | [Pandžabščina (Gurmuki)](../pa/README.md) | [Romunščina](../ro/README.md) | [Ruščina](../ru/README.md) | [Srbščina (Cirilica)](../sr/README.md) | [Slovaščina](../sk/README.md) | [Slovenščina](./README.md) | [Španščina](../es/README.md) | [Svahilščina](../sw/README.md) | [Švedščina](../sv/README.md) | [Tagaloščina (Filipinščina)](../tl/README.md) | [Tamilščina](../ta/README.md) | [Telugu](../te/README.md) | [Tajščina](../th/README.md) | [Turščina](../tr/README.md) | [Ukrajinščina](../uk/README.md) | [Urdujščina](../ur/README.md) | [Vietnamščina](../vi/README.md)
 
 > **Raje klonirate lokalno?**
 >
-> Ta repozitorij vključuje prevode v več kot 50 jezikov, kar znatno poveča velikost prenosa. Za kloniranje brez prevodov uporabite sparse checkout:
+> To skladišče vključuje več kot 50 jezikovnih prevodov, kar znatno poveča velikost prenosa. Če želite klonirati brez prevodov, uporabite delni prevzem:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> To vam zagotovi vse, kar potrebujete za dokončanje tečaja s precej hitrejšim prenosom.
+> Tako dobite vse, kar potrebujete za dokončanje tečaja, prenos pa je precej hitrejši.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Kaj je danes novega v azd
+## 🆕 Novosti v azd danes
 
-> 📌 **Posodobitev Foundry GA (2026-11-09):** Paket **`microsoft.foundry` 1.0 je splošno na voljo**, napovedano 5. novembra 2026 na [novembrski konferenci](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Uporabite **`azd >= 1.37.0`** in ga namestite z `azd ext install microsoft.foundry`. Sledite [vodniku za gostitelja agenta](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) za namestitev, lokalno testiranje in uvajanje. Ta posodobitev temelji na objavljenih navodilih in ne na živi Azure namestitvi; paket GA ne naredi vseh izbirnih funkcij, razširitev ali SDK splošno dostopnih.
+> **Osnovni podatki o preverjanju vzorcev (2026-12-10):** Najnovejša stabilna osrednja izdaja je
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Ta izdaja spremeni zamenjavo okolij tako, da ohrani narekovaje, poševnice nazaj
+> in prelome vrstic v Bicep/in parametrih Terraform. Obstoječe cevovode je treba znova zagnati
+> `azd pipeline config` in pregledati ustvarjene spremembe. Nova podpora za
+> `azd infra generate` ponudnike razširitev ostaja v **predogledu**.
+> Oglejte si [zapis o preverjanju vzorcev](examples/VALIDATION.md) za podatke o tem, kaj je bilo dejansko
+> preverjeno; pregled izdaje ni dokaz uspešne uvedbe v oblak.
 
-Azure Developer CLI podpira številne vrste aplikacij, vključno s spletnimi aplikacijami, API-ji in AI agenti, skozi podprte gostitelje, predloge in razširitve.
+### Kaj za vaše učenje pomenijo decembrska preverjanja vzorcev
 
-Tukaj je, kaj to pomeni za vas:
+Začnite s [štirimi lokalnimi vzorci aplikacij](examples/README.md), za katere obstajajo
+datirani dokazi preverjanja v Azure. Preizkusi maloprodajnega inventarja in klicev za vdelave
+so bili prav tako uspešni, vendar je celotna maloprodajna uvedba v več regij še vedno blokirana;
+njeni vsebniki so označbe mesta, ne delujoča aplikacija z več agenti.
 
-- **Paket GA za Foundry razvoj.** `microsoft.foundry` namesti sedem osnovnih razširitev, vključno z agenti, projekti in Agent Inspectorjem. Koda agenta in nastavitve uvajanja so skupaj v `azure.yaml`.
-- **Testirajte lokalno, nato uvajajte svojo kodo.** Uporabite `azd ai agent init --deploy-mode code`, `azd provision` in `azd ai agent run` za pregled lokalnih zahtevkov in odgovorov. Nato uporabite `azd deploy` za oddaljeno sestavo v Foundry brez lokalne sestave kontejnerja.
-- **Merite kakovost ločeno.** Namestite **`azure.ai.evaluations`** za `azd ai eval generate`, `init` in `run start`; ni vključeno v paket. Ohranite pregledane nabor podatkov in kriterije s svojo kodo. Starejši projekti naj sledijo [vodniku za migracijo ocenjevanja in optimizacije](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Ponovna uporaba konfiguracije v CI/CD.** Po uspešnem `azd up` nastavite pipeline z `azd pipeline config`. Namestite paket na izvajalca in ohranite ustvarjene nastavitve pristnosti in okolja.
-- **Bolj gladke osnovne dnevne naloge.** Nedavne različice so naredile `azd init` idempotenten (varno ponovni zagon), `azd auth login` samodejno počisti zastarele žetone in dodal prijazno `azd tool` poziv ob prvem zagonu.
-- **Osnovni potek dela se ni spremenil.** Ne glede na to, ali uvajate todo aplikacijo, mikrostoritev ali večagentno AI rešitev, so ukazi enaki.
+Celotna slika Bookworm [vsebnika za razvoj](docs/chapter-01-foundation/dev-containers.md)
+se zgradi. Privzeti korak po ustvarjanju ni uspel zaradi napak TLS javnega PyPI v omrežju za preverjanje;
+izrecna zrcalna kopija s preverjanjem potrdila je dokončala nastavitev. Med desetimi pripetimi
+zunanjimi skladišči je bilo uspešno opravljenih 11 od 20 preverjanj gradnje/komponent, devet pa jih
+ostaja blokiranih. Ti rezultati ne potrjujejo uvedb v zunanje storitve Azure.
+Za [učni priročnik](resources/study-guide.md) uporabite pot za vajo, za točne dokaze in omejitve pa
+[zapis o preverjanju](examples/VALIDATION.md) .
 
-> **Opomba za uporabnike Aspire:** Microsoft zdaj izdelek imenuje preprosto **Aspire** (prej ".NET Aspire"). Podpora za Aspire v azd je nespremenjena – posodobljeno je bilo samo ime.
+> 📌 **Posodobitev splošne razpoložljivosti Foundry (2026-11-09):** Paket **`microsoft.foundry` 1.0 je splošno razpoložljiv**, je bila objavljena [5. novembra 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Uporabite **`azd >= 1.37.0`** in ga namestite z `azd ext install microsoft.foundry`. Za nastavitev, lokalno testiranje in uvedbo sledite [vodniku za gostujočega agenta](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) . Ta posodobitev temelji na objavljenih navodilih, ne na aktivni uvedbi v Azure; splošna razpoložljivost paketa ne pomeni, da so vse izbirne funkcije, razširitve ali SDK-ji splošno razpoložljivi.
 
-Če ste že uporabljali azd, je podpora AI naravna razširitev – ne ločeno orodje ali napredna steza. Če začnete iz nič, boste spoznali en potek dela, ki deluje za vse.
+Azure Developer CLI podpira številne vrste aplikacij, vključno s spletnimi aplikacijami, API-ji in agenti umetne inteligence, prek podprtih gostiteljev, predlog in razširitev.
+
+Kaj to pomeni za vas:
+
+- **Paket za razvoj Foundry s splošno razpoložljivostjo.** `microsoft.foundry` namesti sedem osnovnih razširitev, med njimi Agents, Projects in Agent Inspector. Koda agentov in nastavitve uvajanja ostanejo skupaj v `azure.yaml`.
+- **Najprej testirajte lokalno, nato uvedite svojo kodo.** Uporabite `azd ai agent init --deploy-mode code`, `azd provision`, in `azd ai agent run` za pregled lokalnih zahtev in odgovorov. Nato uporabite `azd deploy` za oddaljeno gradnjo v Foundry, brez lokalne gradnje vsebnika.
+- **Kakovost merite ločeno.** Namestite **`azure.ai.evaluations`** za `azd ai eval generate`, `init`, in `run start`; ni vključen v paket. Pregledane nabore podatkov in merila ocenjevanja hranite skupaj s kodo. Pri starejših projektih upoštevajte [vodnik za prehod na vrednotenje in optimizacijo](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Znova uporabite konfiguracijo v CI/in CD.** Po uspešnem `azd up`nastavite cevovod z uporabo `azd pipeline config`. Namestite paket v izvajalno okolje in ohranite ustvarjene nastavitve za preverjanje pristnosti in okolje.
+- **Preprostejša vsakodnevna opravila.** Nedavne izdaje so poskrbele, da so ukazi `azd init` idempotentni (in jih je varno znova zagnati), omogočile `azd auth login` samodejno odstranjevanje zastarelih žetonov ter dodale prijazen `azd tool` poziv za prvo nastavitev.
+- **Osnovni potek dela se ni spremenil.** Ukazi so enaki ne glede na to, ali uvajate aplikacijo za opravila, mikrostoritev ali rešitev umetne inteligence z več agenti.
+
+> **Opomba za uporabnike Aspire:** Microsoft izdelek zdaj imenuje preprosto **Aspire** (prej » .NET Aspire «). Podpora za Aspire v azd ostaja nespremenjena – spremenilo se je samo ime.
+
+Če ste azd že uporabljali, je podpora za umetno inteligenco naravna nadgradnja – ne ločeno orodje ali napredna učna pot. Če začenjate na novo, se boste naučili enega poteka dela, ki deluje za vse.
 
 ---
 
 ## 🚀 Kaj je Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** je prijazen ukazni pripomoček za razvijalce, ki poenostavi uvajanje aplikacij v Azure. Namesto ročnega ustvarjanja in povezovanja ducatov Azure virov lahko uvajate celotne aplikacije z enim ukazom.
+**Azure Developer CLI (azd)** je razvijalcem prijazno orodje ukazne vrstice, ki poenostavi uvajanje aplikacij v Azure. Namesto ročnega ustvarjanja in povezovanja več deset virov Azure lahko celotne aplikacije uvedete z enim samim ukazom.
 
-### Čarobnost `azd up`
+### Čarobnost ukaza `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@ Tukaj je, kaj to pomeni za vas:
 azd up
 ```
 
-Predloga zagotavlja konfiguracijo aplikacije in infrastrukture. Uspešna namestitev še vedno zahteva podprte storitve/modeli, zadostne kvote in dovoljenja, pravilne vhodne podatke ter preverjanje nameščene aplikacije. `azd up` ne naredi predloge samodejno varne, skladne ali primerne za produkcijo.
+Predloga zagotovi aplikacijo in konfiguracijo infrastrukture. Za uspešno uvedbo so še vedno potrebne podprte storitve,/modeli, zadostna kvota in dovoljenja, pravilni vnosi ter preverjanje uvedene aplikacije. `azd up` ne zagotavlja samodejno, da je predloga varna, skladna s predpisi ali pripravljena za produkcijo.
 
 ---
 
-## ❓ Azure Developer CLI proti Azure CLI: Kakšna je razlika?
+## ❓ Azure Developer CLI in Azure CLI: v čem se razlikujeta?
 
-To je najpogostejše vprašanje začetnikov. Tukaj je preprost odgovor:
+To je najpogostejše vprašanje, ki ga zastavljajo začetniki. Preprost odgovor je:
 
-| Značilnost | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Funkcija | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Namen** | Upravljanje posameznih Azure virov | Uvajanje popolnih aplikacij |
-| **Razmišljanje** | Osredotočeno na infrastrukturo | Osredotočeno na aplikacije |
+| **Namen** | Upravljanje posameznih virov Azure | Uvajanje celotnih aplikacij |
+| **Pristop** | Osredotočenost na infrastrukturo | Osredotočenost na aplikacije |
 | **Primer** | `az webapp create --name myapp...` | `azd up` |
-| **Učna krivulja** | Mora poznati Azure storitve | Pozna le svojo aplikacijo |
-| **Najbolj za** | DevOps, infrastrukturo | Razvijalce, prototipiranje |
+| **Učna krivulja** | Poznati morate storitve Azure | Poznati morate samo svojo aplikacijo |
+| **Najprimernejše za** | DevOps, infrastrukturo | Razvijalce, izdelavo prototipov |
 
 ### Preprosta primerjava
 
-- **Azure CLI** je kot imeti vsa orodja za gradnjo hiše - kladiva, žage, žeblje. Lahko zgradite karkoli, vendar morate poznati gradbeništvo.
-- **Azure Developer CLI** je kot najeti izvajalca - vi opisujete, kaj želite, in oni poskrbijo za gradnjo.
+- **Azure CLI** je kot komplet orodij za gradnjo hiše – kladiva, žage in žeblji. Z njim lahko zgradite karkoli, vendar morate poznati gradnjo.
+- **Azure Developer CLI** je kot najem izvajalca – opišete, kaj želite, on pa poskrbi za gradnjo.
 
-### Kdaj uporabiti katerega
+### Kdaj uporabiti posamezno orodje
 
-| Scenarij | Uporabite to |
+| Primer | Uporabite |
 |----------|----------|
-| "Želim hitro uvajati svojo spletno aplikacijo" | `azd up` |
-| "Potrebujem ustvariti samo račun za shranjevanje" | `az storage account create` |
-| "Gradim celotno AI aplikacijo" | `azd init --template azure-search-openai-demo` |
-| "Moram odpravljati napake na določenem Azure viru" | `az resource show` |
-| "Želim uvajati v svoje nastavljeno produkcijsko okolje" | Preverite konfiguracijo, dostop, stroške in operativne omejitve pred `azd up --environment production` |
+| »Svojo spletno aplikacijo želim hitro uvesti« | `azd up` |
+| »Ustvariti moram samo račun za shranjevanje« | `az storage account create` |
+| »Gradim celotno aplikacijo umetne inteligence« | `azd init --template azure-search-openai-demo` |
+| »Odpraviti moram napako v določenem viru Azure« | `az resource show` |
+| »Uvesti želim aplikacijo v svoje konfigurirano produkcijsko okolje« | Pred uporabo preglejte konfiguracijo, dostop, stroške in operativne omejitve `azd up --environment production` |
 
 ### Delujeta skupaj!
 
-AZD in Azure CLI imata ločeno avtentikacijo in konfiguracijo. Za AZD uporabite `azd auth login`, za Azure CLI pa `az login`, kadar ukaz ali diagnostični ukaz posebej zahteva Azure CLI. Lahko uporabljate oba:
+AZD in Azure CLI imata ločeni nastavitvi preverjanja pristnosti in konfiguracije. Za AZD uporabite `azd auth login` za AZD, za Azure CLI pa `az login` kadar kavelj ali diagnostični ukaz izrecno zahteva Azure CLI. Uporabite lahko obe orodji:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Najdite predloge v Awesome AZD
+## 🌟 Poiščite predloge v zbirki Awesome AZD
 
-Ne začnite iz nič! **Awesome AZD** je skupnostna zbirka predlog pripravljenih za uvajanje:
+Ne začenjajte od začetka! **Awesome AZD** je skupnostna zbirka predlog, pripravljenih za uvedbo:
 
 | Vir | Opis |
 |----------|-------------|
-| 🔗 [**Awesome AZD galerija**](https://azure.github.io/awesome-azd/) | Brskajte med 200+ predlog z enim klikom za uvajanje |
-| 🔗 [**Oddajte predlogo**](https://github.com/Azure/awesome-azd/issues) | Prispevajte svojo predlogo skupnosti |
-| 🔗 [**GitHub repozitorij**](https://github.com/Azure/awesome-azd) | Dajte zvezdico in raziščite izvorno kodo |
+| 🔗 [**Galerija Awesome AZD**](https://azure.github.io/awesome-azd/) | Prebrskajte več kot 200 predlog in jih uvedite z enim klikom |
+| 🔗 [**Predložite predlogo**](https://github.com/Azure/awesome-azd/issues) | Prispevajte svojo predlogo skupnosti |
+| 🔗 [**Skladišče GitHub**](https://github.com/Azure/awesome-azd) | Označite z zvezdico in raziščite izvorno kodo |
 
-### Priljubljene AI predloge iz Awesome AZD
+### Priljubljene predloge umetne inteligence iz zbirke Awesome AZD
 
-Izberite eno predlogo v lastnem praznem imeniku; spodnji ukazi so alternative. Zadnji `.` inicializira ta imenik.
+Izberite eno predlogo in jo uporabite v njeni lastni prazni mapi; spodnji ukazi so alternativne možnosti. Končni `.` ustvari to mapo.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Začetek v 3 korakih
+## 🎯 Začnite v treh korakih
 
-Pred začetkom se prepričajte, da je vaš računalnik pripravljen za predlogo, ki jo želite uvesti:
+Pred začetkom preverite, ali je vaš računalnik pripravljen za predlogo, ki jo želite uvesti:
 
 **Windows:**
 ```powershell
@@ -159,9 +183,9 @@ Pred začetkom se prepričajte, da je vaš računalnik pripravljen za predlogo, 
 bash ./validate-setup.sh
 ```
 
-Če kateri koli zahtevan pregled ne uspe, ga najprej popravite, nato nadaljujte s hitrim začetkom.
+Če katero od zahtevanih preverjanj ne uspe, to najprej odpravite, nato pa nadaljujte s hitrim začetkom.
 
-### Korak 1: Namestite AZD (2 minuti)
+### 1. korak: Namestite AZD (2 minuti)
 
 **Windows:**
 ```powershell
@@ -178,7 +202,7 @@ brew tap azure/azd && brew install azd
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Korak 2: Avtentikacija za AZD
+### 2. korak: Prijavite se za AZD
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,184 +212,197 @@ az login
 azd auth login
 ```
 
-Če niste prepričani, katerega potrebujete, sledite celotnemu postopku v [Namestitev in nastavitev](docs/chapter-01-foundation/installation.md#authentication-setup).
+Če niste prepričani, katero možnost potrebujete, sledite celotnemu postopku nastavitve v razdelku [Namestitev in nastavitev](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Korak 3: Uvajanje vaše prve aplikacije
+### 3. korak: uvedite svojo prvo aplikacijo
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 To je to!** Vaša aplikacija je zdaj aktivna na Azure.
+Pričakovano: HTTP 200 z `"status": "healthy"`. Sporočilo o dokončanem uvajanju
+samo po sebi ni dokaz, da aplikacija deluje. Starejša predloga `todo-nodejs-mongo`
+je arhivirana; za ta hitri začetek uporabite vzdrževani lokalni primer.
 
-### Počistite (ne pozabite!)
+### Čiščenje (Ne pozabite!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Čiščenje zaženite iz imenika izbranega vzorca in pred potrditvijo preverite točno okolje
+in skupino virov. Odstranitev preverite v Azure; oddana zahteva za
+brisanje še ne pomeni, da je brisanje dokončano. Ponovno uporabljeni viri Foundry in uvedbe ARM za maloprodajo
+zahtevajo lasten [pregled čiščenja](examples/README.md#cleanup).
+Poverilnice, zasebne identifikatorje računa/virov in izpise okolja
+hranite zunaj objav, prijav težav in zahtev za spajanje.
 
 ---
 
 ## 📚 Kako uporabljati ta tečaj
 
-Ta tečaj je zasnovan za **postopno učenje** - začnite tam, kjer ste udobni, in napredujte:
+Ta tečaj je zasnovan za **postopno učenje** – začnite tam, kjer vam ustreza, in nadaljujte po korakih:
 
 | Vaše izkušnje | Začnite tukaj |
 |-----------------|------------|
-| **Popoln začetnik v Azure** | [1. poglavje: osnove](#-chapter-1-foundation--quick-start) |
-| **Poznam Azure, nov v AZD** | [1. poglavje: osnove](#-chapter-1-foundation--quick-start) |
-| **Želim uvajati AI aplikacije** | [2. poglavje: AI-prvo programiranje](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Želim praktične vaje** | [🎓 Interaktivna delavnica](workshop/README.md) - 3-4 ure vodene vaje |
-| **Potrebujem produkcijske vzorce** | [8. poglavje: produkcija in podjetje](#-chapter-8-production--enterprise-patterns) |
+| **Azure vam je povsem nov** | [Poglavje 1: Osnove](#-chapter-1-foundation--quick-start) |
+| **Poznate Azure, AZD pa ne** | [Poglavje 1: Osnove](#-chapter-1-foundation--quick-start) |
+| **Želite uvajati aplikacije z UI** | [Poglavje 2: Razvoj z UI v ospredju](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Želite praktično vadbo** | [🎓 Interaktivna delavnica](workshop/README.md) – vodena laboratorijska vaja, 3–4 ure |
+| **Potrebujete vzorce za produkcijo** | [Poglavje 8: Produkcija in podjetja](#-chapter-8-production--enterprise-patterns) |
 
-### Hitro nastavljanje
+### Hitra nastavitev
 
-1. **Forkajte ta repozitorij**: [![GitHub vilice](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+1. **Razvejite to skladišče**: [![razvejitve GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
 2. **Klonirajte ga**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Poiščite pomoč**: [Azure Discord skupnost](https://discord.com/invite/ByRwuEEgH4)
+3. **Poiščite pomoč**: [Skupnost Azure Discord](https://discord.com/invite/ByRwuEEgH4)
 
-> **Raje klonirate lokalno?**
+> **Raje klonirate lokalno??**
 
-> To skladišče vključuje prevode v več kot 50 jezikih, kar pomembno poveča velikost prenosa. Če želite klonirati brez prevodov, uporabite sparse checkout:
+> To skladišče vključuje več kot 50 jezikovnih prevodov, kar znatno poveča velikost prenosa. Če želite klonirati brez prevodov, uporabite delni checkout:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Tako dobite vse, kar potrebujete za dokončanje tečaja, z veliko hitrejšim prenosom.
+> Tako boste dobili vse, kar potrebujete za dokončanje tečaja, prenos pa bo precej hitrejši.
 
 
 ## Pregled tečaja
 
-Obvladajte Azure Developer CLI (azd) skozi strukturirane poglavja, zasnovana za postopno učenje. **Poseben poudarek na uvajanju AI aplikacij z integracijo Microsoft Foundry.**
+Obvladajte Azure Developer CLI (azd) skozi strukturirana poglavja, zasnovana za postopno učenje. **Poseben poudarek je na uvajanju aplikacij z UI in integraciji Microsoft Foundry.**
 
-### Zakaj je ta tečaj ključnega pomena za sodobne razvijalce
+### Zakaj je ta tečaj bistven za sodobne razvijalce
 
-Razvijalci, ki uvajajo AI delovne obremenitve, pogosto potrebujejo smernice za:
-- Kompleksne večstorivne AI arhitekture
-- Najboljše prakse uvajanja AI v produkcijo  
-- Integracijo in konfiguracijo Azure AI storitev
-- Optimizacijo stroškov za AI delovne obremenitve
-- Odpravljanje težav pri uvajanju specifičnih za AI
+Razvijalci, ki uvajajo delovne obremenitve z UI, pogosto potrebujejo smernice za:
+- kompleksne večstoritvene arhitekture UI
+- najboljše prakse za produkcijsko uvajanje UI  
+- integracijo in konfiguracijo storitev Azure UI
+- optimizacijo stroškov za delovne obremenitve z UI
+- odpravljanje težav, značilnih za uvajanje UI
 
 ### Cilji učenja
 
-Z dokončanjem tega strukturiranega tečaja boste:
-- **Obvladali AZD osnove**: Osnovni pojmi, namestitev in konfiguracija
-- **Uvajali AI aplikacije**: Uporabili AZD z Microsoft Foundry storitvami
-- **Implementirali infrastrukturo kot kodo**: Upravljali Azure vire z Bicep predlogami
-- **Odpravljali težave pri uvajanju**: Reševali pogoste težave in odpravljali napake
-- **Optimizirali za produkcijo**: Varnost, skaliranje, nadzor in upravljanje stroškov
-- **Gradili večagentne rešitve**: Uvajali kompleksne AI arhitekture
+Po zaključku tega strukturiranega tečaja boste znali:
+- **Obvladati osnove AZD**: osnovne koncepte, namestitev in konfiguracijo
+- **Uvajati aplikacije z UI**: uporabljati AZD s storitvami Microsoft Foundry
+- **Uvesti infrastrukturo kot kodo**: upravljati vire Azure s predlogami Bicep
+- **Odpravljati težave pri uvajanju**: reševati pogoste težave in odpravljati napake
+- **Optimizirati za produkcijo**: varnost, prilagajanje obsega, spremljanje in upravljanje stroškov
+- **Ustvarjati rešitve z več agenti**: uvajati kompleksne arhitekture UI
 
-## Pred začetkom: računi, dostop in predpostavke
+## Preden začnete: računi, dostop in predpostavke
 
-Pred začetkom 1. poglavja poskrbite, da imate naslednje elemente. Koraki namestitve kasneje v tem priročniku predvidevajo, da so osnovne stvari že uredjene.
+Preden začnete 1. poglavje, poskrbite, da imate pripravljeno naslednje. Koraki namestitve v nadaljevanju tega vodnika predpostavljajo, da so te osnovne zahteve že izpolnjene.
 
-- **Azure naročnina**: Uporabite lahko obstoječo naročnino z dela ali svoj račun, ali pa ustvarite [brezplačni preizkus](https://aka.ms/azurefreetrial) za začetek.
-- **Dovoljenje za ustvarjanje Azure virov**: Za večino vaj morate imeti vsaj dostop **Contributor** do ciljne naročnine ali skupine virov. Nekatera poglavja lahko predpostavljajo tudi, da lahko ustvarjate skupine virov, upravljane identitete in RBAC dodelitve.
-- [**GitHub račun**](https://github.com): Uporaben za vilice skladišča, sledenje lastnim spremembam in uporabo GitHub Codespaces za delavnico.
-- **Pogoj za izvajanje predlog**: Nekatere predloge zahtevajo lokalna orodja, kot so Node.js, Python, Java ali Docker. Pred začetkom zaženite validator namestitve, da zgodaj odkrijete manjkajoča orodja.
-- **Osnovno znanje terminala**: Ni potrebno biti strokovnjak, vendar morate biti udobni pri izvajanju ukazov kot so `git clone`, `azd auth login`, in `azd up`.
+- **Naročnina Azure**: Uporabite lahko obstoječo službeno ali osebno naročnino oziroma ustvarite [brezplačno preskusno naročnino](https://aka.ms/azurefreetrial) za začetek.
+- **Dovoljenje za ustvarjanje virov Azure**: Za večino vaj potrebujete vsaj dostop z vlogo **Contributor** v ciljni naročnini ali skupini virov. V nekaterih poglavjih se lahko predpostavlja tudi, da lahko ustvarjate skupine virov, upravljane identitete in dodelitve RBAC.
+- [**Račun GitHub**](https://github.com): Uporaben je za razvejanje skladišča, spremljanje lastnih sprememb in uporabo GitHub Codespaces za delavnico.
+- **Predpogoji za izvajanje predlog**: Nekatere predloge zahtevajo lokalna orodja, kot so Node.js, Python, Java ali Docker. Pred začetkom zaženite preverjevalnik nastavitev, da pravočasno odkrijete manjkajoča orodja.
+- **Osnovno poznavanje terminala**: Ni vam treba biti strokovnjak, vendar morate znati izvajati ukaze, kot sta `git clone`, `azd auth login`, in `azd up`.
 
-> **Delate v večji naročnini?**
-> Če vaš Azure okolje upravlja administrator, vnaprej preverite, ali lahko uvajate vire v naročnini ali skupini virov, ki jo nameravate uporabiti. Če ne, zahtevajte naročnino za testiranje (sandbox) ali dostop Contributor pred začetkom.
+> **Delo v naročnini podjetja?**
+> Če okolje Azure upravlja skrbnik, vnaprej preverite, ali lahko uvajate vire v naročnino ali skupino virov, ki jo nameravate uporabiti. Če ne, pred začetkom zaprosite za preskusno naročnino ali dostop z vlogo Contributor.
 
-> **Novinec v Azure?**
-> Začnite z lastno preizkusno naročnino ali naročnino po porabi na https://aka.ms/azurefreetrial, da lahko opravite vaje od začetka do konca brez čakanja na odobritve na nivoju najemnika.
+> **Ste novi v Azure??**
+> Začnite z lastno preskusno naročnino Azure ali naročnino s plačilom po porabi na https://aka.ms/azurefreetrial tako boste lahko dokončali vaje od začetka do konca, ne da bi čakali na odobritve na ravni najemnika.
 
-## 🗺️ Zemljevid tečaja: Hitro krmarjenje po poglavjih
+## 🗺️ Zemljevid tečaja: hitra navigacija po poglavjih
 
-Vsako poglavje ima namenski README z učnimi cilji, hitrimi začetki in vajami:
+Vsako poglavje ima namensko datoteko README s cilji učenja, hitrimi začetki in vajami:
 
-| Poglavje | Tema | Lekcije | Trajanje | Kompleksnost |
+| Poglavje | Tema | Lekcije | Trajanje | Zahtevnost |
 |---------|-------|---------|----------|------------|
-| **[Pogl 1: Osnove](docs/chapter-01-foundation/README.md)** | Začetek | [AZD osnove](docs/chapter-01-foundation/azd-basics.md) &#124; [Namestitev](docs/chapter-01-foundation/installation.md) &#124; [Prvi projekt](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Pogl 2: AI razvoj](docs/chapter-02-ai-development/README.md)** | AI-prve aplikacije | [Integracija Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI agenti](docs/chapter-02-ai-development/agents.md) &#124; [Uvajanje modelov](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Delavnica](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ura | ⭐⭐ |
-| **[Pogl 3: Konfiguracija](docs/chapter-03-configuration/README.md)** | Avtentikacija in varnost | [Konfiguracija](docs/chapter-03-configuration/configuration.md) &#124; [Avtentikacija in varnost](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Pogl 4: Infrastruktura](docs/chapter-04-infrastructure/README.md)** | IaC in uvajanje | [Priročnik za uvajanje](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ura | ⭐⭐⭐ |
-| **[Pogl 5: Večagentno](docs/chapter-05-multi-agent/README.md)** | AI agentne rešitve | [Scenarij trgovine](examples/retail-scenario.md) &#124; [Vzorec usklajevanja](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ura | ⭐⭐⭐⭐ |
-| **[Pogl 6: Pred uvajanjem](docs/chapter-06-pre-deployment/README.md)** | Načrtovanje in preverjanje | [Preflight kontrole](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Načrtovanje kapacitet](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Izbira SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ura | ⭐⭐ |
-| **[Pogl 7: Odpravljanje težav](docs/chapter-07-troubleshooting/README.md)** | Razhroščevanje in popravki | [Pogoste težave](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Razhroščevanje](docs/chapter-07-troubleshooting/debugging.md) &#124; [Težave AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ura | ⭐⭐ |
-| **[Pogl 8: Produkcija](docs/chapter-08-production/README.md)** | Podjetniški vzorci | [Prakse za produkcijo](docs/chapter-08-production/production-ai-practices.md) | 2-3 ura | ⭐⭐⭐⭐ |
-| **[🎓 Delavnica](workshop/README.md)** | Praktična delavnica | [Uvod](workshop/docs/instructions/0-Introduction.md) &#124; [Izbira](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validacija](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Razstavljanje](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfiguracija](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Prilagoditev](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Demontaža](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Zaključek](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ura | ⭐⭐ |
+| **[Pogl. 1: Osnove](docs/chapter-01-foundation/README.md)** | Uvod | [Osnove AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Namestitev](docs/chapter-01-foundation/installation.md) &#124; [Prvi projekt](docs/chapter-01-foundation/first-project.md) | 30–45 min | ⭐ |
+| **[Pogl. 2: Razvoj UI](docs/chapter-02-ai-development/README.md)** | Aplikacije z UI v ospredju | [Integracija Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agenti UI](docs/chapter-02-ai-development/agents.md) &#124; [Uvajanje modelov](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Delavnica](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 uri | ⭐⭐ |
+| **[Pogl. 3: Konfiguracija](docs/chapter-03-configuration/README.md)** | Preverjanje pristnosti in varnost | [Konfiguracija](docs/chapter-03-configuration/configuration.md) &#124; [Preverjanje pristnosti in varnost](docs/chapter-03-configuration/authsecurity.md) | 45–60 min | ⭐⭐ |
+| **[Pogl. 4: Infrastruktura](docs/chapter-04-infrastructure/README.md)** | IaC in uvajanje | [Vodnik za uvajanje](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Zagotavljanje virov](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 ure | ⭐⭐⭐ |
+| **[Pogl. 5: Več agentov](docs/chapter-05-multi-agent/README.md)** | Rešitve z agenti UI | [Maloprodajni scenarij](examples/retail-scenario.md) &#124; [Vzorci usklajevanja](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 ure | ⭐⭐⭐⭐ |
+| **[Pogl. 6: Pred uvajanjem](docs/chapter-06-pre-deployment/README.md)** | Načrtovanje in preverjanje | [Predhodna preverjanja](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Načrtovanje zmogljivosti](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Izbira SKU-ja](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [Application Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 ura | ⭐⭐ |
+| **[Pogl. 7: Odpravljanje težav](docs/chapter-07-troubleshooting/README.md)** | Odpravljanje napak in popravki | [Pogoste težave](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Odpravljanje napak](docs/chapter-07-troubleshooting/debugging.md) &#124; [Težave z UI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 ure | ⭐⭐ |
+| **[Pogl. 8: Produkcija](docs/chapter-08-production/README.md)** | Vzorci za podjetja | [Prakse za produkcijo](docs/chapter-08-production/production-ai-practices.md) | 2–3 ure | ⭐⭐⭐⭐ |
+| **[🎓 Delavnica](workshop/README.md)** | Praktična laboratorijska vaja | [Uvod](workshop/docs/instructions/0-Introduction.md) &#124; [Izbira](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Preverjanje](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Razčlenitev](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfiguracija](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Prilagoditev](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Odstranitev](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Zaključek](workshop/docs/instructions/7-Wrap-up.md) | 3–4 ure | ⭐⭐ |
 
-**Skupno trajanje tečaja:** ~10-14 ur | **Napredovanje veščin:** Začetnik → Pripravljen za produkcijo
+**Skupno trajanje tečaja:** ~10–14 ur | **Napredovanje v znanju:** Od začetnika do pripravljenosti za produkcijo
 
 ---
 
 ## 📚 Učna poglavja
 
-*Izberite svojo pot učenja glede na izkušnje in cilje*
+*Učno pot izberite glede na izkušnje in cilje*
 
 ### 🚀 Poglavje 1: Osnove in hitri začetek
-**Predpogoji**: Azure naročnina, osnovno znanje ukazne vrstice  
-**Trajanje**: 30-45 minut  
-**Kompleksnost**: ⭐
+**Predpogoji**: Naročnina Azure, osnovno poznavanje ukazne vrstice  
+**Trajanje**: 30–45 minut  
+**Zahtevnost**: ⭐
 
-#### Kaj boste naučili
-- Razumevanje osnov Azure Developer CLI
-- Namestitev AZD na vašo platformo
-- Vaša prva uspešna namestitev
+#### Kaj se boste naučili
+- Razumeti osnove Azure Developer CLI
+- Namestiti AZD na svoji platformi
+- Uspešno izvesti prvo uvajanje
 
 #### Učni viri
 - **🎯 Začnite tukaj**: [Kaj je Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teorija**: [AZD osnove](docs/chapter-01-foundation/azd-basics.md) - Osnovni pojmi in terminologija
-- **⚙️ Namestitev**: [Namestitev in nastavitev](docs/chapter-01-foundation/installation.md) - Vodniki specifični za platformo
-- **🛠️ Praktično**: [Vaš prvi projekt](docs/chapter-01-foundation/first-project.md) - Korak po korak vadnica
-- **📋 Hiter pregled**: [Prikaz ukazov](resources/cheat-sheet.md)
+- **📖 Teorija**: [Osnove AZD](docs/chapter-01-foundation/azd-basics.md) – osnovni koncepti in terminologija
+- **⚙️ Nastavitev**: [Namestitev in nastavitev](docs/chapter-01-foundation/installation.md) – vodniki za posamezne platforme
+- **🛠️ Praktično delo**: [Vaš prvi projekt](docs/chapter-01-foundation/first-project.md) – vadnica po korakih
+- **📋 Hitri priročnik**: [Pregled ukazov](resources/cheat-sheet.md)
 
 #### Praktične vaje
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Izid poglavja**: Uspešno uvedite preprosto spletno aplikacijo na Azure z uporabo AZD
+**💡 Rezultat poglavja**: Uspešno uvedite preprosto spletno aplikacijo v Azure z uporabo AZD
 
-**✅ Potrditev uspeha:**
+**✅ Preverjanje uspešnosti:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Časovna investicija:** 30-45 minut  
-**📈 Stopnja znanja po:** Lahko samostojno uvajate osnovne aplikacije
+**📊 Vloženi čas:** 30–45 minut  
+**📈 Raven znanja po zaključku:** Zna samostojno uvajati osnovne aplikacije
 
 ---
 
-### 🤖 Poglavje 2: AI-vodni razvoj (Priporočeno za AI razvijalce)
-**Predpogoji**: Zaključeno poglavje 1  
-**Trajanje**: 1-2 uri  
-**Kompleksnost**: ⭐⭐
+### 🤖 Poglavje 2: Razvoj z UI v ospredju (Priporočeno za razvijalce UI)
+**Predpogoji**: Zaključeno 1. poglavje  
+**Trajanje**: 1–2 uri  
+**Zahtevnost**: ⭐⭐
 
-#### Kaj boste naučili
+#### Kaj se boste naučili
 - Integracija Microsoft Foundry z AZD
-- Uvajanje AI-poganjanih aplikacij
-- Razumevanje konfiguracij AI storitev
+- Uvajanje aplikacij, ki jih poganja UI
+- Razumevanje konfiguracij storitev UI
 
 #### Učni viri
 - **🎯 Začnite tukaj**: [Integracija Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI agenti**: [Vodnik AI agentov](docs/chapter-02-ai-development/agents.md) - Uvajajte inteligentne agente z AZD
-- **📖 Vzorci**: [Uvajanje AI modelov](docs/chapter-02-ai-development/ai-model-deployment.md) - Uvajajte in upravljajte AI modele
-- **🛠️ Delavnica**: [AI delavnica](docs/chapter-02-ai-development/ai-workshop-lab.md) - Pripravite svoje AI rešitve za AZD
-- **🎥 Interaktivni vodič**: [Materiali delavnice](workshop/README.md) - Učenje preko brskalnika z MkDocs * DevContainer okolje
-- **📋 Predloge**: [Microsoft Foundry predloge](#featured-microsoft-foundry-templates)
-- **📝 Primeri**: [Primeri uvedbe AZD](examples/README.md)
+- **🤖 Agenti UI**: [Vodnik za agente UI](docs/chapter-02-ai-development/agents.md) – uvajanje inteligentnih agentov z AZD
+- **📖 Vzorci**: [Uvajanje modelov UI](docs/chapter-02-ai-development/ai-model-deployment.md) – uvajanje in upravljanje modelov UI
+- **🛠️ Delavnica**: [Laboratorijska vaja za UI](docs/chapter-02-ai-development/ai-workshop-lab.md) – pripravite rešitve UI za AZD
+- **🎥 Interaktivni vodnik**: [Gradivo za delavnico](workshop/README.md) – učenje v brskalniku z MkDocs * Okolje DevContainer
+- **📋 Predloge**: [Predloge Microsoft Foundry](#featured-microsoft-foundry-templates)
+- **📝 Primeri**: [Primeri uvajanja z AZD](examples/README.md)
 
 #### Praktične vaje
 ```bash
@@ -378,9 +415,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Izid poglavja**: Uvedite in konfigurirajte AI-poganjan klepetalni program z zmožnostmi RAG
+**💡 Rezultat poglavja**: Uvedite in konfigurirajte aplikacijo za klepet, ki jo poganja UI in podpira zmožnosti RAG
 
-**✅ Potrditev uspeha:**
+**✅ Preverjanje uspešnosti:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,33 +429,33 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Časovna investicija:** 1-2 uri  
-**📈 Stopnja znanja po:** Lahko uvajate AI učne aplikacije in določite dodatne zahteve za produkcijsko pripravo
-**💰 Zavedanje stroškov:** Razumete stroške razvoja 80-150 $/mesec, produkcijske stroške 300-3500 $/mesec
+**📊 Vloženi čas:** 1–2 uri  
+**📈 Raven znanja po zaključku:** Zna uvajati aplikacije za učenje z UI in prepoznati dodatne zahteve za pripravljenost na produkcijo
+**💰 Upoštevanje stroškov:** Razumite $80-150/stroške razvoja na mesec, $300-3500/stroške produkcije na mesec
 
-#### 💰 Stroški uvajanja AI
+#### 💰 Stroški uvajanja UI
 
-**Razvojno okolje (ocenjeno 80-150 $/mesec):**
-- Microsoft Foundry modeli (po porabi): 0-50 $/mesec (glede na uporabo žetonov)
-- AI Search (osnovni razred): 75 $/mesec
-- Container Apps (poraba): 0-20 $/mesec
-- Shranjevanje (standardno): 1-5 $/mesec
+**Razvojno okolje (Ocenjeno $80-150/mesec):**
+- Modeli Microsoft Foundry (Plačilo po porabi): $0-50/mesec (glede na porabo žetonov)
+- AI Search (Osnovna raven): $75/mesec
+- Container Apps (Poraba): $0-20/mesec
+- Shramba (Standardna): $1-5/mesec
 
-**Produkcijsko okolje (ocenjeno 300-3500+ $/mesec):**
-- Microsoft Foundry modeli (PTU za stabilno zmogljivost): 3000+ $/mesec ALI po porabi z velikim obsegom
-- AI Search (standardni razred): 250 $/mesec
-- Container Apps (namensko): 50-100 $/mesec
-- Application Insights: 5-50 $/mesec
-- Shranjevanje (premium): 10-50 $/mesec
+**Produkcijsko okolje (Ocenjeno $300-3,500+/mesec):**
+- Modeli Microsoft Foundry (PTU za dosledno zmogljivost): $3,000+/mesec ALI plačilo po porabi ob veliki količini
+- AI Search (Raven Standard): $250/mesec
+- Container Apps (Namenski): $50-100/mesec
+- Application Insights: $5-50/mesec
+- Shramba (Premium): $10-50/mesec
 
 **💡 Nasveti za optimizacijo stroškov:**
-- Preverite cenik inferenc modelov in specifične kredite za račun; Azure OpenAI ne vključuje univerzalnega mesečnega brezplačnega limita 50.000 žetonov
-- Zaženite `azd down` za brisanje virov, ko jih ne potrebujete več, po preverjanju izbranega okolja
-- Začnite z obračunom po porabi, PTU nadgradite samo za produkcijo
-- Uporabite `azd provision --preview` za pregled načrtovane infrastrukture, nato ocenite stroške virov z Azure Kalkulatorjem cen
-- Omogočite samodejno skaliranje: plačajte samo za dejansko uporabo
+- Preverite cene izvajanja modelov in dobropise za svoj račun; Azure OpenAI ne vključuje univerzalnega brezplačnega mesečnega dodatka 50.000 žetonov
+- Zaženite `azd down` za brisanje virov, ko jih ne potrebujete več, potem ko pregledate izbrano okolje
+- Začnite z obračunavanjem glede na porabo; na PTU preidite le za produkcijo
+- Uporabite `azd provision --preview` za pregled načrtovane infrastrukture, nato pa cene nastalih virov preverite v kalkulatorju cen Azure
+- Omogočite samodejno prilagajanje obsega: plačajte samo za dejansko porabo
 
-**Nadzor stroškov:**
+**Spremljanje stroškov:**
 ```bash
 # Inspect planned resources (this does not calculate prices)
 azd provision --preview
@@ -429,68 +466,68 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Poglavje 3: Konfiguracija in avtentikacija
-**Predpogoji**: Zaključeno poglavje 1  
-**Trajanje**: 45-60 minut  
-**Kompleksnost**: ⭐⭐
+### ⚙️ Poglavje 3: Konfiguracija in preverjanje pristnosti
+**Predpogoji**: Zaključeno 1. poglavje  
+**Trajanje**: 45–60 minut  
+**Zahtevnost**: ⭐⭐
 
-#### Kaj boste naučili
-- Nastavitev in upravljanje okolja
-- Najboljše prakse avtentikacije in varnosti
-- Imenovanje in organizacija virov
+#### Kaj se boste naučili
+- Konfiguriranje in upravljanje okolij
+- Najboljše prakse za preverjanje pristnosti in varnost
+- Poimenovanje in organizacija virov
 
 #### Učni viri
-- **📖 Konfiguracija**: [Priročnik za konfiguracijo](docs/chapter-03-configuration/configuration.md) - Nastavitev okolja
-- **🔐 Varnost**: [Vzorec avtentikacije in upravljane identitete](docs/chapter-03-configuration/authsecurity.md) - Vzorec avtentikacije
-- **📝 Primeri**: [Primer aplikacije z bazo podatkov](examples/database-app/README.md) - Primeri za AZD bazo podatkov
+- **📖 Konfiguracija**: [Vodnik za konfiguracijo](docs/chapter-03-configuration/configuration.md) - Nastavitev okolja
+- **🔐 Varnost**: [Vzorci preverjanja pristnosti in upravljana identiteta](docs/chapter-03-configuration/authsecurity.md) - Vzorci preverjanja pristnosti
+- **📝 Primeri**: [Primer aplikacije z zbirko podatkov](examples/database-app/README.md) - Primeri AZD z zbirkami podatkov
 
 #### Praktične vaje
-- Nastavite več okolij (razvojno, testno, produkcijsko)
-- Nastavite upravljanje identitete avtentikacije
-- Uvedite konfiguracije specifične za okolje
+- Konfigurirajte več okolij (razvojno, pripravljalno, produkcijsko)
+- Nastavite preverjanje pristnosti z upravljano identiteto
+- Uvedite konfiguracije za posamezna okolja
 
-**💡 Izid poglavja**: Upravljajte več okolij z ustrezno avtentikacijo in varnostjo
+**💡 Cilj poglavja**: Upravljajte več okolij z ustreznim preverjanjem pristnosti in varnostjo
 
 ---
 
-### 🏗️ Poglavje 4: Infrastruktura kot koda in uvajanje
-**Predpogoji**: Zaključena poglavja 1-3  
-**Trajanje**: 1-1.5 ura  
-**Kompleksnost**: ⭐⭐⭐
+### 🏗️ 4. poglavje: Infrastruktura kot koda in uvajanje
+**Pogoji**: Dokončana poglavja 1–3  
+**Trajanje**: 1–1,5 ure  
+**Zahtevnost**: ⭐⭐⭐
 
-#### Kaj boste naučili
+#### Kaj se boste naučili
 - Napredni vzorci uvajanja
 - Infrastruktura kot koda z Bicep
-- Strategije za zagotavljanje virov
+- Strategije zagotavljanja virov
 
 #### Učni viri
-- **📖 Uvajanje**: [Priročnik za uvajanje](docs/chapter-04-infrastructure/deployment-guide.md) - Celotni delovni tokovi
-- **🏗️ Provisioning**: [Upravljanje Azure virov](docs/chapter-04-infrastructure/provisioning.md) - Upravljanje Azure virov
-- **📝 Primeri**: [Primer Container aplikacije](../../examples/container-app) - Uvajanje kontejnerjev
+- **📖 Uvajanje**: [Vodnik za uvajanje](docs/chapter-04-infrastructure/deployment-guide.md) - Celotni poteki dela
+- **🏗Zagotavljanje virov**: [Zagotavljanje virov](docs/chapter-04-infrastructure/provisioning.md) - Upravljanje virov Azure
+- **📝 Primeri**: [Primer aplikacije Container App](../../examples/container-app) - Uvajanje vsebnikov
 
 #### Praktične vaje
-- Ustvarite prilagojene Bicep predloge
-- Uvedite večstorivne aplikacije
-- Implementirajte strategije modro-zelene uvedbe
+- Ustvarite predloge Bicep po meri
+- Uvedite aplikacije z več storitvami
+- Uvedite strategije uvajanja blue-green
 
-**💡 Izid poglavja**: Uvajajte kompleksne večstorivne aplikacije s prilagojenimi predlogami infrastrukture
+**💡 Cilj poglavja**: Uvajajte zapletene aplikacije z več storitvami s predlogami infrastrukture po meri
 
 ---
 
-### 🎯 Poglavje 5: Večagentne AI rešitve (Napredno)
-**Predpogoji**: Zaključena poglavja 1-2  
-**Trajanje**: 2-3 ure  
-**Kompleksnost**: ⭐⭐⭐⭐
+### 🎯 5. poglavje: Rešitve z več agenti umetne inteligence (Napredno)
+**Pogoji**: Dokončani poglavji 1–2  
+**Trajanje**: 2–3 ure  
+**Zahtevnost**: ⭐⭐⭐⭐
 
-#### Kaj boste naučili
-- Vzorci za večagentno arhitekturo
-- Orkestracija in koordinacija agentov
-- Produkcijsko pripravljene AI uvedbe
+#### Kaj se boste naučili
+- Vzorci arhitektur z več agenti
+- Orkestracija in usklajevanje agentov
+- Produkcijsko pripravljene uvedbe umetne inteligence
 
 #### Učni viri
-- **🤖 Izpostavljena zasnova**: [Rešitev za več agentov za trgovino na drobno](examples/retail-scenario.md) - Arhitekturna zasnova, ne popolna aplikacija
-- **🛠️ ARM predloge**: [Paket ARM predlog](../../examples/retail-multiagent-arm-template) - Infrastrukturni temelj; preglej predpogoje in manjkajoče komponente aplikacije
-- **📖 Arhitektura**: [Vzorce koordinacije več agentov](docs/chapter-06-pre-deployment/coordination-patterns.md) - Vzorce
+- **🤖 Predstavljena zasnova**: [Rešitev za trgovino z več agenti](examples/retail-scenario.md) - Arhitekturni načrt, ne celotna aplikacija
+- **🛠Predloge ARM**: [Paket predlog ARM](../../examples/retail-multiagent-arm-template) - Ogrodje infrastrukture; preverite predpogoje in manjkajoče komponente aplikacije
+- **📖 Arhitektura**: [Vzorci usklajevanja več agentov](docs/chapter-06-pre-deployment/coordination-patterns.md) - Vzorci
 
 #### Praktične vaje
 ```bash
@@ -502,112 +539,112 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Cilj poglavja**: Razumeti zasnovo več agentov in prepoznati potrebna implementacijska, validacijska in operativna dela, ki presegajo infrastrukturo
+**💡 Cilj poglavja**: Razumite zasnovo rešitev z več agenti ter prepoznajte potrebna dela za implementacijo, preverjanje in delovanje, ki presegajo ogrodje infrastrukture
 
 ---
 
-### 🔍 Poglavje 6: Validacija in načrtovanje pred uvajanjem
-**Predpogoji**: Dokončano poglavje 4  
+### 🔍 6. poglavje: Preverjanje pred uvajanjem in načrtovanje
+**Pogoji**: Dokončano 4. poglavje  
 **Trajanje**: 1 ura  
 **Zahtevnost**: ⭐⭐
 
 #### Kaj se boste naučili
-- Načrtovanje kapacitet in validacija virov
-- Strategije izbire SKU
-- Preletni pregledi in avtomatizacija
+- Načrtovanje zmogljivosti in preverjanje virov
+- Strategije izbire SKU-jev
+- Preverjanja pred zagonom in avtomatizacija
 
 #### Učni viri
-- **📊 Načrtovanje**: [Načrtovanje kapacitet](docs/chapter-06-pre-deployment/capacity-planning.md) - Validacija virov
-- **💰 Izbira**: [Izbira SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Stroškovno učinkovite izbire
-- **✅ Validacija**: [Preletni pregledi](docs/chapter-06-pre-deployment/preflight-checks.md) - Avtomatizirani skripti
+- **📊 Načrtovanje**: [Načrtovanje zmogljivosti](docs/chapter-06-pre-deployment/capacity-planning.md) - Preverjanje virov
+- **💰 Izbira**: [Izbira SKU-jev](docs/chapter-06-pre-deployment/sku-selection.md) - Cenovno učinkovite izbire
+- **✅ Preverjanje**: [Preverjanja pred zagonom](docs/chapter-06-pre-deployment/preflight-checks.md) - Avtomatizirani skripti
 
 #### Praktične vaje
-- Zaženi skripte za validacijo kapacitet
-- Optimiziraj izbire SKU za stroške
-- Izvedi avtomatizirane preletne preglede pred uvajanjem
+- Zaženite skripte za preverjanje zmogljivosti
+- Optimizirajte izbiro SKU-jev glede na stroške
+- Uvedite avtomatizirana preverjanja pred uvajanjem
 
-**💡 Cilj poglavja**: Validirati in optimizirati uvajanja pred izvedbo
+**💡 Cilj poglavja**: Preverite in optimizirajte uvedbe pred izvedbo
 
 ---
 
-### 🚨 Poglavje 7: Odpravljanje težav in razhroščevanje
-**Predpogoji**: Dokončano katerokoli poglavje o uvajanju  
-**Trajanje**: 1-1,5 ure  
+### 🚨 7. poglavje: Odpravljanje težav in razhroščevanje
+**Pogoji**: Dokončano poljubno poglavje o uvajanju  
+**Trajanje**: 1–1,5 ure  
 **Zahtevnost**: ⭐⭐
 
 #### Kaj se boste naučili
 - Sistematični pristopi k razhroščevanju
 - Pogoste težave in rešitve
-- Odpravljanje težav specifičnih za AI
+- Odpravljanje težav, povezanih z umetno inteligenco
 
 #### Učni viri
 - **🔧 Pogoste težave**: [Pogoste težave](docs/chapter-07-troubleshooting/common-issues.md) - Pogosta vprašanja in rešitve
-- **🕵️ Razhroščevanje**: [Vodnik za razhroščevanje](docs/chapter-07-troubleshooting/debugging.md) - Strategije korak za korakom
-- **🤖 Težave AI**: [Odpravljanje težav specifičnih za AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Težave pri AI storitvah
+- **🕵Razhroščevanje**: [Vodnik za razhroščevanje](docs/chapter-07-troubleshooting/debugging.md) - Strategije po korakih
+- **🤖 Težave z umetno inteligenco**: [Odpravljanje težav, povezanih z umetno inteligenco](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Težave s storitvami umetne inteligence
 
 #### Praktične vaje
-- Diagnoza napak pri uvajanju
-- Rešitev težav z avtentikacijo
-- Odpravljanje težav s povezljivostjo AI storitev
+- Diagnosticirajte napake pri uvajanju
+- Odpravite težave s preverjanjem pristnosti
+- Odpravljajte težave s povezljivostjo storitev umetne inteligence
 
-**💡 Cilj poglavja**: Samostojno diagnosticirati in rešiti pogoste težave pri uvajanju
+**💡 Cilj poglavja**: Samostojno diagnosticirajte in odpravite pogoste težave pri uvajanju
 
 ---
 
-### 🏢 Poglavje 8: Produkcijski in poslovni vzorci
-**Predpogoji**: Dokončana poglavja 1-4  
-**Trajanje**: 2-3 ure  
+### 🏢 8. poglavje: Produkcijski vzorci in vzorci za podjetja
+**Pogoji**: Dokončana poglavja 1–4  
+**Trajanje**: 2–3 ure  
 **Zahtevnost**: ⭐⭐⭐⭐
 
 #### Kaj se boste naučili
 - Strategije produkcijskega uvajanja
-- Poslovni varnostni vzorci
+- Varnostni vzorci za podjetja
 - Spremljanje in optimizacija stroškov
 
 #### Učni viri
-- **🏭 Produkcija**: [Produkcijske AI najboljše prakse](docs/chapter-08-production/production-ai-practices.md) - Poslovni vzorci
-- **📝 Primeri**: [Primer mikrostoritev](../../examples/microservices) - Kompleksne arhitekture
+- **🏭 Produkcija**: [Najboljše prakse za produkcijsko umetno inteligenco](docs/chapter-08-production/production-ai-practices.md) - Vzorci za podjetja
+- **📝 Primeri**: [Primer mikrostoritev](../../examples/microservices) - Zapletene arhitekture
 - **📊 Spremljanje**: [Integracija Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Spremljanje
 
 #### Praktične vaje
-- Izvedi varnostne poslovne vzorce
-- Nastavi celovito spremljanje
-- Uvedi v produkcijo z ustreznim upravljanjem
+- Uvedite varnostne vzorce za podjetja
+- Nastavite celovito spremljanje
+- Uvedite aplikacijo v produkcijsko okolje z ustreznim upravljanjem
 
-**💡 Cilj poglavja**: Uvajati poslovno pripravljene aplikacije s polnimi produkcijskimi zmožnostmi
+**💡 Cilj poglavja**: Uvajajte aplikacije, pripravljene za podjetja, z vsemi zmogljivostmi produkcijskega okolja
 
 ---
 
-## 🎓 Pregled delavnice: Praktična izkušnja učenja
+## 🎓 Pregled delavnice: Praktična učna izkušnja
 
-> **⚠️ STATUS DELAVNICE: Aktivni razvoj**  
-> Materiali delavnice so trenutno v razvoju in nadgradnji. Osnovni moduli delujejo, napredni deli so delno nepopolni. Aktivno dokončujemo vse vsebine. [Sledi napredku →](workshop/README.md)
+> **⚠STANJE DELAVNICE: Aktivni razvoj**  
+> Gradivo za delavnico se trenutno razvija in izpopolnjuje. Osnovni moduli delujejo, nekateri napredni razdelki pa še niso dokončani. Aktivno si prizadevamo dokončati vso vsebino. [Spremljajte napredek →](workshop/README.md)
 
-### Interaktivni materiali delavnice
+### Interaktivno gradivo za delavnico
 **Celovito praktično učenje z orodji v brskalniku in vodenimi vajami**
 
-Naši materiali za delavnico nudijo strukturirano, interaktivno učno izkušnjo, ki dopolnjuje zgornjo vsebino po poglavjih. Delavnica je namenjena tako samostojnemu učenju kot sejem vodenim sejm.
+Naše gradivo za delavnico ponuja strukturirano, interaktivno učno izkušnjo, ki dopolnjuje zgornji učni načrt po poglavjih. Delavnica je namenjena tako samostojnemu učenju kot učenju pod vodstvom inštruktorja.
 
 #### 🛠️ Značilnosti delavnice
-- **Vmesnik v brskalniku**: Popolna delavnica poganjana z MkDocs, z iskanjem, kopiranjem in tematskimi funkcijami
-- **Integracija GitHub Codespaces**: Nastavitev razvojnega okolja z enim klikom
-- **Strukturirana učna pot**: 8-modulne vodene vaje (skupaj 3-4 ure)
-- **Postopna metodologija**: Uvod → Izbira → Validacija → Razčlenitev → Konfiguracija → Prilagoditev → Odprava → Povzetek
-- **Interaktivno razvojno okolje DevContainer**: Prednastavljena orodja in odvisnosti
+- **Vmesnik v brskalniku**: Celotna delavnica, ki temelji na MkDocs, z iskanjem, kopiranjem in možnostmi teme
+- **Integracija z GitHub Codespaces**: Nastavitev razvojnega okolja z enim klikom
+- **Strukturirana učna pot**: Vodene vaje v 8 modulih (Skupaj 3–4 ure)
+- **Postopna metodologija**: Uvod → Izbira → Preverjanje → Razčlenitev → Konfiguracija → Prilagajanje → Odstranitev → Zaključek
+- **Interaktivno okolje DevContainer**: Vnaprej konfigurirana orodja in odvisnosti
 
 #### 📚 Struktura modulov delavnice
-Delavnica sledi **8-modulni postopni metodologiji**, ki vas vodi od odkrivanja do mojstrstva uvajanja:
+Delavnica sledi **postopni metodologiji z 8 moduli** ki vas vodi od raziskovanja do obvladovanja uvajanja:
 
-| Modul | Tema | Kaj boste naredili | Trajanje |
+| Modul | Tema | Kaj boste počeli | Trajanje |
 |--------|-------|----------------|----------|
-| **0. Uvod** | Pregled delavnice | Razumeti učne cilje, predpogoje in strukturo delavnice | 15 min |
-| **1. Izbira** | Odkritje predlog | Raziskati AZD predloge in izbrati pravo AI predlogo za scenarij | 20 min |
-| **2. Validacija** | Uvedba in preverjanje | Uvedi predlogo z `azd up` in validiraj delovanje infrastrukture | 30 min |
-| **3. Razčlenitev** | Razumevanje strukture | Uporabi GitHub Copilot za raziskovanje arhitekture predloge, Bicep datotek in organizacije kode | 30 min |
-| **4. Konfiguracija** | Poglobljen ogled azure.yaml | Obvladaj konfiguracijo `azure.yaml`, življenjske klice in spremenljivke okolja | 30 min |
-| **5. Prilagoditev** | Prilagodi sebi | Omogoči AI iskanje, spremljanje, ocenjevanje in prilagodi za svoj scenarij | 45 min |
-| **6. Odprava** | Čiščenje | Varen odjem virov z `azd down --purge` | 15 min |
-| **7. Povzetek** | Naslednji koraki | Pregled dosežkov, ključnih pojmov in nadaljevanje učenja | 15 min |
+| **0. Uvod** | Pregled delavnice | Spoznajte učne cilje, predpogoje in strukturo delavnice | 15 min |
+| **1. Izbira** | Iskanje predlog | Raziščite predloge AZD in izberite ustrezno predlogo umetne inteligence za svoj scenarij | 20 min |
+| **2. Preverjanje** | Uvedba in preverjanje | Uvedite predlogo z `azd up` in preverite, ali infrastruktura deluje | 30 min |
+| **3. Razčlenitev** | Razumevanje strukture | Z orodjem GitHub Copilot raziščite arhitekturo predloge, datoteke Bicep in organizacijo kode | 30 min |
+| **4. Konfiguracija** | Poglobljen pregled datoteke azure.yaml | Obvladajte `azure.yaml` konfiguracijo, kavlje življenjskega cikla in spremenljivke okolja | 30 min |
+| **5. Prilagajanje** | Prilagodite po svoje | Omogočite iskanje z umetno inteligenco, sledenje in vrednotenje ter prilagodite rešitev svojemu scenariju | 45 min |
+| **6. Odstranitev** | Čiščenje | Varno odstranite vire z `azd down --purge` | 15 min |
+| **7. Zaključek** | Naslednji koraki | Preglejte dosežke in ključne koncepte ter nadaljujte učno pot | 15 min |
 
 **Potek delavnice:**
 ```
@@ -629,158 +666,165 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Cilji delavnice
-S končanjem delavnice bodo udeleženci:
-- **Uvedli produkcijske AI aplikacije**: Uporabili AZD z Microsoft Foundry storitvami
-- **Obvladali arhitekturo več agentov**: Implementirali koordinirane AI rešitve z več agenti
-- **Izvedli varnostnoprakse**: Nastavili avtentikacijo in nadzor dostopa
-- **Optimizirali za obseg**: Oblikovali stroškovno učinkovita in zmogljiva uvajanja
-- **Odpravljali težave uvajanja**: Samostojno rešili pogoste napake
+#### 🎯 Učni izidi delavnice
+Udeleženci bodo po končani delavnici znali:
+- **Uvajati produkcijske aplikacije umetne inteligence**: Uporabljati AZD s storitvami Microsoft Foundry
+- **Obvladati arhitekture z več agenti**: Implementirati usklajene rešitve z agenti umetne inteligence
+- **Uvesti najboljše varnostne prakse**: Konfigurirati preverjanje pristnosti in nadzor dostopa
+- **Optimizirati za večje skaliranje**: Načrtovati stroškovno učinkovite in zmogljive uvedbe
+- **Odpravljati težave pri uvajanju**: Samostojno odpravljati pogoste težave
 
 #### 📖 Viri delavnice
-- **🎥 Interaktivni vodnik**: [Materiali delavnice](workshop/README.md) - Učno okolje v brskalniku
-- **📋 Navodila po modulih**:
-  - [0. Uvod](workshop/docs/instructions/0-Introduction.md) - Pregled delavnice in cilji
-  - [1. Izbira](workshop/docs/instructions/1-Select-AI-Template.md) - Iskanje in izbira AI predlog
-  - [2. Validacija](workshop/docs/instructions/2-Validate-AI-Template.md) - Uvedba in preverjanje predlog
-  - [3. Razčlenitev](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Raziskovanje arhitekture predloge
-  - [4. Konfiguracija](workshop/docs/instructions/4-Configure-AI-Template.md) - Obvladovanje azure.yaml
-  - [5. Prilagoditev](workshop/docs/instructions/5-Customize-AI-Template.md) - Prilagoditev lastnemu scenariju
-  - [6. Odprava](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Čiščenje virov
-  - [7. Povzetek](workshop/docs/instructions/7-Wrap-up.md) - Pregled in nadaljnji koraki
-- **🛠️ AI laboratorij delavnice**: [AI laboratorij delavnice](docs/chapter-02-ai-development/ai-workshop-lab.md) - Vaje osredotočene na AI
-- **💡 Hiter začetek**: [Vodnik za nastavitev delavnice](workshop/README.md#browser-based-guide) - Konfiguracija okolja
+- **🎥 Interaktivni vodnik**: [Gradivo za delavnico](workshop/README.md) - Učno okolje v brskalniku
+- **📋 Navodila za posamezne module**:
+  - [0. Uvod](workshop/docs/instructions/0-Introduction.md) - Pregled in cilji delavnice
+  - [1. Izbira](workshop/docs/instructions/1-Select-AI-Template.md) - Poiščite in izberite predloge za umetno inteligenco
+  - [2. Preverjanje](workshop/docs/instructions/2-Validate-AI-Template.md) - Uvedite predloge in preverite njihovo delovanje
+  - [3. Razčlenitev](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Raziščite arhitekturo predloge
+  - [4. Konfiguracija](workshop/docs/instructions/4-Configure-AI-Template.md) - Obvladajte azure.yaml
+  - [5. Prilagajanje](workshop/docs/instructions/5-Customize-AI-Template.md) - Prilagodite svojemu scenariju
+  - [6. Odstranitev](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Počistite vire
+  - [7. Zaključek](workshop/docs/instructions/7-Wrap-up.md) - Pregled in naslednji koraki
+- **🛠Laboratorij za delavnico umetne inteligence**: [Laboratorij za delavnico umetne inteligence](docs/chapter-02-ai-development/ai-workshop-lab.md) - Vaje, osredotočene na umetno inteligenco
+- **💡 Hitri začetek**: [Vodnik za nastavitev delavnice](workshop/README.md#browser-based-guide) - Konfiguracija okolja
 
-**Popolno za**: Podjetniško usposabljanje, univerzitetne tečaje, samostojno učenje in razvojne bootcampe.
+**Primerno za**: Usposabljanje v podjetjih, univerzitetne predmete, samostojno učenje in intenzivne tečaje za razvijalce.
 
 ---
 
-## 📖 Poglobljen vpogled: Zmožnosti AZD
+## 📖 Poglobljen pregled: Zmogljivosti AZD
 
-Poleg osnovnih funkcij AZD ponuja močne zmožnosti za produkcijska uvajanja:
+Poleg osnovnih funkcij AZD ponuja zmogljive možnosti za produkcijske uvedbe:
 
-- **Uvajanja na osnovi predlog** - Uporabi vnaprej zgrajene predloge za običajne vzorce aplikacij
-- **Infrastruktura kot koda** - Upravljaj Azure vire s pomočjo Bicep ali Terraform  
-- **Integrirani delovni procesi** - Gladko uvajanje, nadzor in spremljanje aplikacij
-- **Prijazno do razvijalcev** - Optimizirano za produktivnost in izkušnjo razvijalca
+- **Uvajanje na podlagi predlog** - Uporabite vnaprej pripravljene predloge za pogoste vzorce aplikacij
+- **Infrastruktura kot koda** - Upravljajte vire Azure z uporabo Bicep ali Terraform  
+- **Integrirani poteki dela** - Nemoteno zagotavljajte vire, uvajajte in spremljajte aplikacije
+- **Prijazno razvijalcem** - Optimizirano za produktivnost in izkušnjo razvijalcev
 
-### **AZD + Microsoft Foundry: Popolno za AI uvajanja**
+### **AZD + Microsoft Foundry: odlična izbira za uvajanje umetne inteligence**
 
-**Zakaj AZD za AI rešitve?** AZD rešuje glavne izzive AI razvijalcev:
+**Zakaj AZD za rešitve umetne inteligence?** AZD rešuje največje izzive, s katerimi se srečujejo razvijalci umetne inteligence:
 
-- **Predloge pripravljene za AI** - Prednastavljene predloge za Microsoft Foundry modele, Azure AI storitve in ML delovne obremenitve
-- **Varnost AI uvajanj** - Vgrajeni varnostni vzorci za AI storitve, API ključe in končne točke modelov  
-- **Produkcijski AI vzorci** - Najboljše prakse za skalabilna, stroškovno učinkovita AI uvajanja aplikacij
-- **End-to-End AI delovni procesi** - Od razvoja modela do produkcijskega uvajanja z ustreznim spremljanjem
-- **Optimizacija stroškov** - Pametna dodelitev virov in strategije skaliranja za AI obremenitve
-- **Integracija Microsoft Foundry** - Neprekinjena povezava s katalogom in končnimi točkami Microsoft Foundry modelov
+- **Predloge, pripravljene za umetno inteligenco** - Vnaprej konfigurirane predloge za modele Microsoft Foundry, storitve Azure AI in delovne obremenitve strojnega učenja
+- **Varno uvajanje umetne inteligence** - Vgrajeni varnostni vzorci za storitve umetne inteligence, ključe API in končne točke modelov  
+- **Produkcijski vzorci za umetno inteligenco** - Najboljše prakse za razširljivo in stroškovno učinkovito uvajanje aplikacij umetne inteligence
+- **Celoviti poteki dela umetne inteligence** - Od razvoja modela do produkcijske uvedbe z ustreznim spremljanjem
+- **Optimizacija stroškov** - Pametna razporeditev virov in strategije skaliranja za delovne obremenitve umetne inteligence
+- **Integracija z Microsoft Foundry** - Nemotena povezava s katalogom modelov in končnimi točkami Microsoft Foundry
 
 ---
 
 ## 🎯 Knjižnica predlog in primerov
 
-### Izpostavljeno: Microsoft Foundry predloge
-**Začni tukaj, če uvajaš AI aplikacije!**
+### Izpostavljeno: Predloge Microsoft Foundry
+**Začnite tukaj, če uvajate aplikacije umetne inteligence!**
 
-> **Opomba:** Te predloge prikazujejo različne AI vzorce. Nekatere so zunanje Azure vzorci, druge so lokalne implementacije.
+> **Opomba:** Te predloge prikazujejo različne vzorce umetne inteligence. Nekatere so zunanji primeri Azure Samples, druge pa lokalne implementacije.
 
 | Predloga | Poglavje | Zahtevnost | Storitve | Vrsta |
 |----------|---------|------------|----------|------|
-| [**Začni z AI klepetom**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Poglavje 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Zunanje |
-| [**Začni z AI agenti**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Poglavje 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Zunanje |
-| [**Azure Search + OpenAI demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Poglavje 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (privzeto) + Storage | Zunanje |
-| [**OpenAI Chat App Hiter začetek**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Poglavje 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Zunanje |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Poglavje 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Zunanje |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Poglavje 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Zunanje |
-| [**Rešitev za več agentov v trgovini na drobno**](examples/retail-scenario.md) | Poglavje 5 | ⭐⭐⭐⭐ | Predlagana arhitektura in infrastruktura; potrebna implementacija aplikacije | **Lokalni načrt** |
+| [**Začnite z uporabo klepeta z umetno inteligenco**](https://github.com/Azure-Samples/get-started-with-ai-chat) | 2. poglavje | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Zunanja |
+| [**Začnite z uporabo agentov umetne inteligence**](https://github.com/Azure-Samples/get-started-with-ai-agents) | 2. poglavje | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Zunanja |
+| [**Predstavitev Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | 2. poglavje | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (privzeto) + Storage | Zunanja |
+| [**Hiter začetek za aplikacijo OpenAI Chat**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 2. poglavje | ⭐ | AzureOpenAI + Container Apps + Application Insights | Zunanja |
+| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | 5. poglavje | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Zunanja |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | 8. poglavje | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Zunanja |
+| [**Rešitev za trgovino z več agenti**](examples/retail-scenario.md) | 5. poglavje | ⭐⭐⭐⭐ | Predlagana arhitektura in ogrodje infrastrukture; potrebna je implementacija aplikacije | **Lokalni načrt** |
 
-### Izpostavljeno: Popolni učni scenariji
-**Predloge aplikacij pripravljene za produkcijo, usklajene z učnimi poglavji**
+### Izpostavljeno: Celoviti učni scenariji
+**Učne predloge, povezane s poglavji; preverite stanje vsakega izvornega projekta**
 
-| Predloga | Učno poglavje | Zahtevnost | Ključna naučena tema |
+Repozitorija `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, in `contoso-chat` sta bila **arhivirana**
+ob preverjanju 10. decembra 2026. Spodnje povezave so zgodovinske reference,
+ne vzdrževana priporočila za uvajanje. Uporabite
+[lokalne aplikacije](examples/README.md) ali aktivno predlogo, katere predpogoje
+ste preverili. Nobena zunanja predloga tukaj ni potrjena kot pripravljena za produkcijo.
+
+| Predloga | Učno poglavje | Zahtevnost | Ključna učna vsebina |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Poglavje 2 | ⭐ | Osnovni vzorci uvajanja AI |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Poglavje 2 | ⭐⭐ | Implementacija RAG z Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Poglavje 2 | ⭐⭐ | Agent-podprti klepet in testni primeri po meri |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Poglavje 5 | ⭐⭐⭐ | Okvir agentov in klic funkcij |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Poglavje 8 | ⭐⭐⭐ | Podjetniška AI orkestracija |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Poglavje 5 | ⭐⭐⭐⭐ | Arhitektura z več agenti za stranke in inventar |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | 2. poglavje | ⭐ | Osnovni vzorci uvajanja umetne inteligence |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | 2. poglavje | ⭐⭐ | Izvedba RAG z Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | 2. poglavje | ⭐⭐ | Klepet, ki ga podpirajo agenti, in preizkusi vrednotenja za posamezne primere |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | 5. poglavje | ⭐⭐⭐ | Ogrodje agentov in klicanje funkcij |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | 8. poglavje | ⭐⭐⭐ | Orkestracija umetne inteligence v podjetjih |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | 5. poglavje | ⭐⭐⭐⭐ | Arhitektura z več agenti za agenta za stranke in agenta za zaloge |
 
-### Učenje po vrsti primerov
+### Učenje na primerih
 
-> **📌 Lokalni vs. Zunanji primeri:**  
-> **Lokalni primeri** (v tem repozitoriju) = Preveri README primerov za status izvedbe in predpogoje
-> **Zunanji primeri** (Azure vzorci) = Kloniraj iz povezanih repozitorijev
+> **📌 Lokalni in zunanji primeri:**  
+> **Lokalni primeri** (v tem repozitoriju) = V datoteki README primera preverite stanje izvedbe in predpogoje
+> **Zunanji primeri** (Azure Samples) = Klonirajte iz povezanih repozitorijev
 
-#### Lokalni primeri (pripravljeni za uporabo)
-- [**Rešitev za več agentov v trgovini na drobno**](examples/retail-scenario.md) - Arhitekturni načrt z ARM infrastrukturo
-  - Predlagane vloge agentov za stranke in inventar
-  - Nadzor, ocena in koda aplikacije morajo biti implementirani in preverjeni
-  - Samo dodeljevanje virov ne zagotavlja delujoče maloprodajne aplikacije
+#### Lokalni primeri (Pripravljeno za uporabo)
+- [**Večagentna rešitev za maloprodajo**](examples/retail-scenario.md) - Načrt arhitekture z ogrodjem infrastrukture ARM
+  - Predlagani vlogi agenta za stranke in agenta za zaloge
+  - Nadzor, vrednotenje in kodo aplikacije je treba izvesti in preveriti
+  - Samo zagotavljanje virov ne ustvari delujoče maloprodajne aplikacije
 
-#### Lokalni primeri - aplikacije v vsebnikih (poglavja 2-5)
-**Celoviti primeri uvajanja vsebnikov v tem repozitoriju:**
-- [**Primeri aplikacij v vsebnikih**](examples/container-app/README.md) - Popoln vodič za uvajanja vsebnikov
-  - [Preprost Flask API](../../examples/container-app/simple-flask-api) - Osnovni REST API z možnostjo skaliranja do ničle
-  - [Arhitektura mikrostoritev](../../examples/container-app/microservices) - Dva storitvena učna primera; produkcijska utrditev zahteva dodaten trud
-  - Hitri začetki, produkcijski in napredni vzorci uvajanja
-  - Navodila za spremljanje, varnost in optimizacijo stroškov
+#### Lokalni primeri – vsebniške aplikacije (2.–5. poglavje)
+**Obsežni primeri uvajanja vsebnikov v tem repozitoriju:**
+- [**Primeri aplikacij vsebnikov**](examples/container-app/README.md) - Celovit vodnik za uvajanje aplikacij v vsebnikih
+  - [Preprost API Flask](../../examples/container-app/simple-flask-api) - Osnovni API REST s samodejnim skaliranjem na nič
+  - [Arhitektura mikrostoritev](../../examples/container-app/microservices) - Učni primer z dvema storitvama; za uporabo v produkciji je potrebna dodatna utrditev
+  - Vzorci za hitri začetek, produkcijo in napredno uvajanje
+  - Navodila za nadzor, varnost in optimizacijo stroškov
 
-#### Zunanji primeri - preproste aplikacije (poglavja 1-2)
-**Kloniraj te Azure vzorčne repozitorije za začetek:**
-- [Preprosta spletna aplikacija - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Osnovni vzorci uvajanja
-- [Statična spletna stran - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Uvajanje statične vsebine
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Namestitev REST API
+#### Zunanji primeri – preproste aplikacije (1.–2. poglavje)
+**Zgodovinski sklici in aktiven primer vsebniške aplikacije (pred uporabo preverite stanje):**
+- [Preprosta spletna aplikacija – Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Osnovni vzorci uvajanja
+- [Statično spletno mesto – React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Uvajanje statične vsebine
+- [Vsebniška aplikacija – Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Uvajanje API-ja REST
 
-#### Zunanji primeri - integracija baze podatkov (poglavji 3-4)  
-- [Database App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Vzorce povezovanja z bazo podatkov
-- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Brezstrežni podatkovni potek
+#### Zunanji primeri – integracija zbirk podatkov (3.–4. poglavje)  
+- [Aplikacija zbirke podatkov – C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Vzorci povezljivosti z zbirkami podatkov
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Brezstrežniški podatkovni potek dela
 
-#### Zunanji primeri - napredni vzorci (poglavja 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Večstoritevne arhitekture
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Ozadinsko procesiranje  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - Referenčni vzorci MLOps; ni predloga AZD za neposredno uporabo
+#### Zunanji primeri – napredni vzorci (4.–8. poglavje)
+- [Mikrostoritve Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Arhitekture z več storitvami
+- [Opravila aplikacij vsebnikov](https://github.com/Azure-Samples/container-apps-jobs) - Obdelava v ozadju  
+- [Podjetniški cevovod ML](https://github.com/Azure/mlops-v2) - Referenčni vzorci MLOps; ne gre za predlogo AZD, pripravljeno za neposredno uporabo
 
 ### Zbirke zunanjih predlog
-- [**Uradna galerija predlog AZD**](https://azure.github.io/awesome-azd/) - Kurirana zbirka uradnih in skupnostnih predlog
-- [**Predloge Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentacija predlog Microsoft Learn
-- [**Mapa primerov**](examples/README.md) - Lokalni učni primeri z podrobnimi pojasnili
+- [**Uradna galerija predlog AZD**](https://azure.github.io/awesome-azd/) - Izbrana zbirka uradnih predlog in predlog skupnosti
+- [**Predloge Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentacija predlog v storitvi Microsoft Learn
+- [**Imenik primerov**](examples/README.md) - Lokalni učni primeri s podrobnimi razlagami
 
 ---
 
 ## 📚 Učni viri in reference
 
-### Hitre reference
-- [**Povzetek ukazov**](resources/cheat-sheet.md) - Ključni ukazi azd organizirani po poglavjih
-- [**Slovarček**](resources/glossary.md) - Terminologija Azure in azd  
-- [**Pogosta vprašanja**](resources/faq.md) - Pogosta vprašanja organizirana po učnih poglavjih
-- [**Študijski vodič**](resources/study-guide.md) - Izčrpne praktične vaje
+### Hitri referenčni viri
+- [**Plonk listek ukazov**](resources/cheat-sheet.md) - Osnovni ukazi azd, razvrščeni po poglavjih
+- [**Glosar**](resources/glossary.md) - Terminologija za Azure in azd  
+- [**Pogosta vprašanja**](resources/faq.md) - Pogosta vprašanja, razvrščena po učnih poglavjih
+- [**Učni priročnik**](resources/study-guide.md) - Obsežne praktične vaje
 
-### Delavnice v živo
-- [**AI delavnica v laboratoriju**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Naredite svoje AI rešitve deploy-abilne z AZD (2-3 ure)
-- [**Interaktivna delavnica**](workshop/README.md) - 8 modulov vodenih vaj z MkDocs in GitHub Codespaces
-  - Sledi: Uvod → Izbor → Validacija → Dekonstrukcija → Konfiguracija → Prilagoditve → Razstavitev → Povzetek
+### Praktične delavnice
+- [**Laboratorij za delavnico o umetni inteligenci**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Omogočite uvajanje rešitev umetne inteligence z AZD (2–3 ure)
+- [**Interaktivna delavnica**](workshop/README.md) - Vodene vaje v 8 modulih z MkDocs in GitHub Codespaces
+  - Potek: Uvod → Izbira → Preverjanje veljavnosti → Razčlenitev → Konfiguracija → Prilagajanje → Odstranitev → Zaključek
 
 ### Zunanji učni viri
-- [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Dokumentacija za Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Center za arhitekturo Azure](https://learn.microsoft.com/en-us/azure/architecture/)
 - [Kalkulator cen Azure](https://azure.microsoft.com/pricing/calculator/)
-- [Status Azure](https://status.azure.com/)
+- [Stanje Azure](https://status.azure.com/)
 
-### Spretnosti AI agentov za vaš urejevalnik
-- [**Microsoft Azure veščine na skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 odprtih agentnih veščin za Azure AI, Foundry, namestitev, diagnostiko, optimizacijo stroškov in več. Namestite jih v GitHub Copilot, Cursor, Claude Code ali katerikoli podprti agent:
+### Znanja agentov umetne inteligence za vaš urejevalnik
+- [**Znanja za Microsoft Azure na skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 odprtih znanj agentov za Azure AI, Foundry, uvajanje, diagnostiko, optimizacijo stroškov in še več. Namestite jih v GitHub Copilot, Cursor, Claude Code ali katerega koli podprtega agenta:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Hiter vodnik za odpravljanje težav
+## 🔧 Kratki vodnik za odpravljanje težav
 
 **Pogoste težave začetnikov in takojšnje rešitve:**
 
 <details>
-<summary><strong>❌ "azd: ukaz ni najden"</strong></summary>
+<summary><strong>❌ »ukaz azd ni najden«</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Nobenega naročniškega paketa ni mogoče najti" ali "Naročniški paket ni nastavljen"</strong></summary>
+<summary><strong>❌ »Naročnina ni najdena« ali »Naročnina ni nastavljena«</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "InsufficientQuota" ali "Kvota presežena"</strong></summary>
+<summary><strong>❌ »InsufficientQuota« ali »Kvota je presežena«</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" spodleti na polovici</strong></summary>
+<summary><strong>❌ Ukaz »azd up« se na polovici ne izvede uspešno</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Avtentikacija ni uspela" ali "Žeton je potekel"</strong></summary>
+<summary><strong>❌ »Preverjanje pristnosti ni uspelo« ali »Žeton je potekel«</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Vira že obstaja" ali konflikti imen</strong></summary>
+<summary><strong>❌ »Vir že obstaja« ali spori pri poimenovanju</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Namestitev predloge traja predolgo</strong></summary>
+<summary><strong>❌ Uvajanje predloge traja predolgo</strong></summary>
 
 **Običajni časi čakanja:**
-- Preprosta spletna aplikacija: 5-10 minut
-- Aplikacija z bazo podatkov: 10-15 minut
-- AI aplikacije: 15-25 minut (upočasnjena priprava OpenAI)
+- Preprosta spletna aplikacija: 5–10 minut
+- Aplikacija z zbirko podatkov: 10–15 minut
+- Aplikacije umetne inteligence: 15–25 minut (Zagotavljanje virov OpenAI poteka počasi)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Dostop zavrnjen" ali "Prepovedano"</strong></summary>
+<summary><strong>❌ »Dostop zavrnjen« ali »Prepovedano«</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Ne more najti URL-ja nameščene aplikacije</strong></summary>
+<summary><strong>❌ URL-ja uvedene aplikacije ni mogoče najti</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,83 +971,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 Celotni učni viri za odpravljanje težav
+### 📚 Celoviti viri za odpravljanje težav
 
 - **Vodnik za pogoste težave:** [Podrobne rešitve](docs/chapter-07-troubleshooting/common-issues.md)
-- **Težave, specifične za AI:** [Odpravljanje AI težav](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Vodnik za odpravljanje napak:** [Korak za korakom odpravljanje napak](docs/chapter-07-troubleshooting/debugging.md)
-- **Dobite pomoč:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Težave, značilne za umetno inteligenco:** [Odpravljanje težav z umetno inteligenco](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Vodnik za odpravljanje napak:** [Odpravljanje napak po korakih](docs/chapter-07-troubleshooting/debugging.md)
+- **Poiščite pomoč:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 Zaključek tečaja in potrdilo
+## 🎓 Zaključek tečaja in pridobitev potrdila
 
 ### Spremljanje napredka
-Spremljajte svoj napredek pri učenju skozi vsako poglavje:
+Spremljajte učni napredek skozi posamezna poglavja:
 
-- [ ] **Poglavje 1**: Osnove in hiter začetek ✅
-- [ ] **Poglavje 2**: Razvoj z AI na prvem mestu ✅  
-- [ ] **Poglavje 3**: Konfiguracija in avtentikacija ✅
-- [ ] **Poglavje 4**: Infrastruktura kot koda in namestitev ✅
-- [ ] **Poglavje 5**: Večagentne AI rešitve ✅
-- [ ] **Poglavje 6**: Validacija in načrtovanje pred namestitvijo ✅
-- [ ] **Poglavje 7**: Odpravljanje težav in razhroščevanje ✅
-- [ ] **Poglavje 8**: Produkcijski in podjetniški vzorci ✅
+- [ ] **1. poglavje**: Osnove in hitri začetek ✅
+- [ ] **2. poglavje**: Razvoj z umetno inteligenco na prvem mestu ✅  
+- [ ] **3. poglavje**: Konfiguracija in preverjanje pristnosti ✅
+- [ ] **4. poglavje**: Infrastruktura kot koda in uvajanje ✅
+- [ ] **5. poglavje**: Rešitve umetne inteligence z več agenti ✅
+- [ ] **6. poglavje**: Preverjanje pred uvajanjem in načrtovanje ✅
+- [ ] **7. poglavje**: Odpravljanje težav in napak ✅
+- [ ] **8. poglavje**: Vzorci za produkcijo in podjetja ✅
 
 ### Preverjanje znanja
-Po zaključku vsakega poglavja preverite svoje znanje z:
-1. **Praktična vaja**: Izvedba praktične namestitve poglavja
-2. **Preverjanje znanja**: Pregled razdelka s pogostimi vprašanji vašega poglavja
-3. **Skupnostna razprava**: Delite svoje izkušnje na Azure Discord
-4. **Naslednje poglavje**: Prehod na naslednjo stopnjo zahtevnosti
+Po zaključku vsakega poglavja preverite svoje znanje tako, da:
+1. **Praktična vaja**: Izvedete praktično uvajanje iz poglavja
+2. **Preverjanje znanja**: Pregledate razdelek s pogostimi vprašanji za svoje poglavje
+3. **Razprava v skupnosti**: Delite svoje izkušnje v Azure Discord
+4. **Naslednje poglavje**: Preidete na naslednjo stopnjo zahtevnosti
 
-### Koristi zaključka tečaja
-Po opravljenih vseh poglavjih boste imeli:
-- **Izkušnje s produkcijo**: Deployed real AI applications to Azure
-- **Poklicne spretnosti**: Enterprise-ready deployment capabilities  
-- **Priznanje skupnosti**: Aktivni član Azure razvijalske skupnosti
-- **Napredek v karieri**: Iskan strokovnjak za AZD in AI namestitve
+### Prednosti zaključka tečaja
+Po zaključku vseh poglavij boste pridobili:
+- **Izkušnje s produkcijo**: Uvedli boste prave aplikacije umetne inteligence v Azure
+- **Strokovna znanja**: Zmogljivosti uvajanja, pripravljene za podjetja  
+- **Priznanje skupnosti**: Postali boste aktiven član skupnosti razvijalcev Azure
+- **Napredovanje v karieri**: Iskano strokovno znanje za AZD in uvajanje umetne inteligence
 
 ---
 
 ## 🤝 Skupnost in podpora
 
-### Pridobite pomoč in podporo
-- **Tehnične težave**: [Prijava napak in zahteve za funkcije](https://github.com/microsoft/azd-for-beginners/issues)
-- **Vprašanja glede učenja**: [Microsoft Azure Discord skupnost](https://discord.gg/microsoft-azure) in [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **AI-specifična pomoč**: Pridružite se [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Dokumentacija**: [Uradna dokumentacija Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+### Pomoč in podpora
+- **Tehnične težave**: [Prijavite napake in predlagajte funkcije](https://github.com/microsoft/azd-for-beginners/issues)
+- **Vprašanja o učenju**: [Skupnost Microsoft Azure Discord](https://discord.gg/microsoft-azure) in [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Pomoč za umetno inteligenco**: Pridružite se strežniku [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Dokumentacija**: [Uradna dokumentacija za Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Vpogledi skupnosti iz Microsoft Foundry Discord
+### Vpogledi v skupnost Microsoft Foundry Discord
 
 **Teme, o katerih razpravlja skupnost:**
-- Večstoritevne namestitve, upravljanje poverilnic in pripravljenost za produkcijo
-- AI-specifične predloge, vodniki za odpravljanje težav in najboljše prakse
+- Uvajanje več storitev, upravljanje poverilnic in pripravljenost za produkcijo
+- Predloge, značilne za umetno inteligenco, vodniki za odpravljanje težav in najboljše prakse
 
-**Pridružite se naši skupnosti za:**
-- Delitev svojih izkušenj z AZD + AI in pridobitev pomoči
-- Dostop do zgodnjih predogledov novih AI predlog
-- Prispevati k najboljšim praksam za namestitev AI
-- Vplivati na razvoj prihodnjih AI + AZD funkcij
+**Pridružite se naši skupnosti in:**
+- delite svoje izkušnje z AZD in umetno inteligenco ter poiščite pomoč
+- pridobite zgodnji dostop do predoglednih različic novih predlog za umetno inteligenco
+- prispevajte k najboljšim praksam za uvajanje umetne inteligence
+- vplivajte na prihodnji razvoj funkcij umetne inteligence in AZD
 
-### Sodelovanje pri tečaju
-Vabimo k sodelovanju! Prosimo, preberite naš [Vodnik za sodelovanje](CONTRIBUTING.md) za podrobnosti o:
-- **Izboljšavah vsebine**: Izboljšajte obstoječa poglavja in primere
-- **Novih primerih**: Dodajte primere iz resničnega sveta in predloge  
-- **Prevajanju**: Pomagajte vzdrževati podporo za več jezikov
-- **Poročilih o napakah**: Izboljšajte natančnost in jasnost
-- **Standardih skupnosti**: Upoštevajte naše vključujoče smernice skupnosti
+### Prispevanje k tečaju
+Veseli bomo vaših prispevkov! Preberite naš [Vodnik za prispevanje](CONTRIBUTING.md) za podrobnosti o:
+- **Izboljšave vsebine**: Izboljšajte obstoječa poglavja in primere
+- **Novi primeri**: Dodajte primere iz resničnega sveta in predloge  
+- **Prevajanje**: Pomagajte vzdrževati večjezično podporo
+- **Prijave napak**: Izboljšajte točnost in jasnost
+- **Standardi skupnosti**: Upoštevajte naša vključujoča pravila skupnosti
 
 ---
 
 ## 📄 Informacije o tečaju
 
 ### Licenca
-Ta projekt je licenciran pod licenco MIT - podrobnosti si oglejte v datoteki [LICENSE](../../LICENSE).
+Ta projekt je licenciran pod licenco MIT – podrobnosti najdete v datoteki [LICENSE](../../LICENSE) .
 
-### Sorodni Microsoft učni viri
+### Sorodni učni viri Microsoft
 
-Naša ekipa izdeluje tudi druge obsežne učne tečaje:
+Naša ekipa pripravlja tudi druge celovite učne tečaje:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1016,46 +1060,46 @@ Naša ekipa izdeluje tudi druge obsežne učne tečaje:
 [![AZD za začetnike](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI za začetnike](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP za začetnike](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI agenti za začetnike](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Agenti umetne inteligence za začetnike](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Serija Generativni AI
-[![Generativni AI za začetnike](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generativni AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generativni AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generativni AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Serija o generativni umetni inteligenci
+[![Generativna umetna inteligenca za začetnike](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generativna umetna inteligenca (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generativna umetna inteligenca (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generativna umetna inteligenca (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Osnovno učenje
-[![ML za začetnike](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+### Osrednje učenje
+[![Strojno učenje za začetnike](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Podatkovna znanost za začetnike](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI za začetnike](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Umetna inteligenca za začetnike](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kibernetska varnost za začetnike](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Spletni razvoj za začetnike](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT za začetnike](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR razvoj za začetnike](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Internet stvari za začetnike](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Razvoj XR za začetnike](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Serija Copilot
-[![Copilot za AI programiranje v paru](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+### Serija o Copilotu
+[![Copilot za programiranje s pomočjo umetne inteligence](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot za C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Avantura](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Navigacija po tečaju
+## 🗺️ Krmarjenje po tečaju
 
-**🚀 Pripravljeni na začetek učenja?**
+**🚀 Ste pripravljeni začeti z učenjem?**
 
-**Začetniki**: Začnite s [Poglavjem 1: Osnove in hiter začetek](#-chapter-1-foundation--quick-start)  
-**AI razvijalci**: Preskočite na [Poglavje 2: AI-na prvem mestu razvoj](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Izkušeni razvijalci**: Začnite z [Poglavjem 3: Konfiguracija in avtentikacija](#️-chapter-3-configuration--authentication)
+**Začetniki**: Začnite z [Poglavje 1: Osnove in hitri začetek](#-chapter-1-foundation--quick-start)  
+**Razvijalci umetne inteligence**: Skočite na [Poglavje 2: Razvoj, ki najprej upošteva umetno inteligenco](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Izkušeni razvijalci**: Začnite s [Poglavje 3: Konfiguracija in preverjanje pristnosti](#️-chapter-3-configuration--authentication)
 
-**Naslednji koraki**: [Začni Poglavje 1 - Osnove AZD](docs/chapter-01-foundation/azd-basics.md) →
+**Naslednji koraki**: [Začnite s poglavjem 1 – osnove AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

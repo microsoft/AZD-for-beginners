@@ -1,42 +1,42 @@
-# Dev posode in GitHub Codespaces za azd
+# Dev Containers in GitHub Codespaces za azd
 
-**Navigacija po poglavjih:**
-- **📚 Domov strani tečaja**: [AZD Za začetnike](../../README.md)
-- **📖 Trenutno poglavje**: Poglavje 1 - Osnove in hitri začetek
-- **⬅️ Prejšnje**: [Prinesite svojo aplikacijo](bring-your-own-app.md)
-- **🚀 Naslednje poglavje**: [Poglavje 2: Razvoj s poudarkom na AI](../chapter-02-ai-development/README.md)
+**Navigacija po poglavju:**
+- **📚 Domov tečaja**: [AZD For Beginners](../../README.md)
+- **📖 Trenutno poglavje**: Poglavje 1 – Osnove in hitri začetek
+- **⬅️ Prejšnje**: [Uporabite svojo aplikacijo](bring-your-own-app.md)
+- **🚀 Naslednje poglavje**: [Poglavje 2: Razvoj z umetno inteligenco na prvem mestu](../chapter-02-ai-development/README.md)
 
-> Cilj pregleda ukazov in konfiguracije: `azd 1.37.2` (november 2026). Izgradnje posod in uvajanja v Azure niso bili izvedeni kot del tega pregleda.
+> Cilj pregleda ukazov in konfiguracije: `azd 1.37.2` (november 2026). Kot del tega pregleda nismo izvedli gradnje vsebnikov ali uvajanj v Azure.
 
 ## Uvod
 
-Namestitev azd, ustreznega izvajalnega okolja za jezik, Dockerja in Azure CLI na vsakem računalniku je nadloga – in glavni razlog, da vodič, ki "deluje na mojem računalniku," pri nekaterih drugod ne uspe. **Razvojna posoda** to reši tako, da opiše celotno vašo orodjarno v datoteki. Kdor koli odpre projekt v VS Code ali GitHub Codespaces dobi točno enako okolje, z že nameščenim azd. Ta lekcija vam pokaže, kako dodati eno.
+Nameščanje azd, ustreznega izvajalnega okolja za jezik, Dockerja in Azure CLI v vsak računalnik je zamudno opravilo – in to je glavni razlog, da vadnica, ki »deluje pri meni«, pri drugih odpove. A **razvojni vsebnik** to reši tako, da celoten nabor orodij opiše v datoteki. Vsakdo, ki projekt odpre v VS Code ali GitHub Codespaces, dobi povsem enako okolje, v katerem je azd že nameščen. V tej lekciji je prikazano, kako ga dodati.
 
 ## Cilji učenja
 
-Do konca te lekcije boste:
-- Razumeli, kaj je razvojna posoda in kako pomaga pri azd
-- Dodali minimalni `.devcontainer/devcontainer.json` k projektu
-- Vključili azd, Azure CLI in Docker preko funkcij razvojne posode
-- Odprli projekt v GitHub Codespaces ali VS Code
+Ob koncu te lekcije boste znali:
+- razložiti, kaj je razvojni vsebnik in zakaj je uporaben za azd
+- dodati minimalno datoteko `.devcontainer/devcontainer.json` v projekt
+- vključiti azd, Azure CLI in Docker prek funkcij Dev Container *funkcije*
+- odpreti projekt v GitHub Codespaces ali VS Code
 
-## Rezultati učenja
+## Učni izidi
 
 Po zaključku te lekcije boste znali:
-- Ustvariti `devcontainer.json` za azd projekt
-- Dodati azd in Azure orodja brez ročne namestitve
-- Zagnati `azd up` znotraj posode ali Codespace-a
+- ustvariti datoteko `devcontainer.json` za projekt azd
+- dodati azd in orodja Azure brez ročnega nameščanja
+- zagnati `azd up` iz vsebnika ali okolja Codespace
 
 ---
 
-## Kaj je razvojna posoda?
+## Kaj je razvojni vsebnik?
 
-Razvojna posoda je razvojno okolje, osnovano na Dockerju, definirano z datoteko `.devcontainer/devcontainer.json` v vaši repozitoriji. Ko odprete projekt:
+Razvojni vsebnik je razvojno okolje, ki temelji na Dockerju in je določeno z datoteko `.devcontainer/devcontainer.json` v vašem repozitoriju. Ko odprete projekt:
 
-- **VS Code** (s pripono Dev Containers) zgradi posodo in se nanjo poveže.
-- **GitHub Codespaces** zgradi isto posodo v oblaku in vam omogoči urejevalnik v brskalniku.
+- **VS Code** (z razširitvijo Dev Containers) zgradi vsebnik in se poveže z njim.
+- **GitHub Codespaces** v oblaku zgradi isti vsebnik in vam ponudi urejevalnik, ki deluje v brskalniku.
 
-Vsak način zagotavlja enaka orodja za vse prispevke – ni več "ali si namestil azd?" težav.
+V obeh primerih vsak sodelavec dobi enaka orodja – brez odpravljanja težav v slogu »ali si namestil azd?«.
 
 ```mermaid
 graph LR
@@ -48,9 +48,9 @@ graph LR
 
 ---
 
-## Korak 1: Ustvarite datoteko devcontainer
+## 1. korak: Ustvarite datoteko devcontainer
 
-Ustvarite `.devcontainer/devcontainer.json` v korenu vašega projekta:
+Ustvarite `.devcontainer/devcontainer.json` v korenu projekta:
 
 ```json
 {
@@ -58,7 +58,7 @@ Ustvarite `.devcontainer/devcontainer.json` v korenu vašega projekta:
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.37.2" },
+    "ghcr.io/azure/azure-dev/azd:0": { "version": "1.40.2" },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/node:1": {}
   },
@@ -75,21 +75,25 @@ Ustvarite `.devcontainer/devcontainer.json` v korenu vašega projekta:
 }
 ```
 
-Kaj počne vsak del:
+Kaj počne posamezni del:
 
 | Ključ | Namen |
-|-------|-------|
-| `image` | Osnovni operacijski sistem za posodo |
-| `features` | Vnaprej pripravljene namestitve — tukaj: Azure CLI, **azd**, Docker in Node.js |
-| `customizations.vscode.extensions` | Samodejno namesti razširitve azd in Bicep za VS Code |
-| `forwardPorts` | Dovoli dostop do vrat vaše aplikacije iz brskalnika |
-| `postCreateCommand` | Izvede se enkrat po zgraditvi posode (tukaj preverjanje delovanja) |
+|-----|---------|
+| `image` | Osnovni operacijski sistem za vsebnik |
+| `features` | Vnaprej pripravljeni namestitveni programi – tukaj: Azure CLI, **azd**, Docker in Node.js |
+| `customizations.vscode.extensions` | Samodejno namesti razširitvi VS Code za azd in Bicep |
+| `forwardPorts` | Izpostavi vrata vaše aplikacije, da je dostopna v brskalniku |
+| `postCreateCommand` | Zažene se enkrat po izdelavi vsebnika (tukaj gre za preverjanje pravilnosti delovanja) |
 
-> Verzija funkcije (`azd:0`) in nameščena verzija CLI se razlikujeta. Nastavite možnost `version` funkcije na `"1.37.2"` za določitev verzije CLI; ne uporabljajte verzije CLI kot oznake funkcije.
+> Različica funkcije (`azd:0`) in nameščena različica CLI-ja se razlikujeta. Nastavite možnost `version` funkcije na `"1.40.2"` za določitev različice CLI-ja; različice CLI-ja ne uporabite kot oznake funkcije. Ta nastavitev različice je bila osvežena 10. decembra 2026; zgornji pregled iz novembra ostaja zgodovinski.
+
+Tečajni repozitorij uporablja objavljeno razvojno sliko za Python 3.15/Debian Bookworm
+in Node.js 26 LTS. Slike aplikacij so bile preizkušene ločeno;
+to pa ne potrjuje, da je bila v celoti zgrajena konfiguracija Codespaces ali funkcij Dev Containers.
 
 ---
 
-## Korak 2: Prilagodite funkcijo jeziku vaše aplikacije
+## 2. korak: Funkcijo prilagodite jeziku svoje aplikacije
 
 Zamenjajte funkcijo `node` s tisto, ki jo uporablja vaša aplikacija:
 
@@ -107,70 +111,83 @@ Zamenjajte funkcijo `node` s tisto, ki jo uporablja vaša aplikacija:
 "ghcr.io/devcontainers/features/go:1": {}
 ```
 
-Ohranite `docker-in-docker` pri lokalnem gradnji slik. Kot alternativa je lahko konfigurirana oddaljena ACR gradnja (`docker.remoteBuild: true`); sam tip gostitelja ne zahteva vedno lokalnega Dockerja.
+Ohranite `docker-in-docker` pri lokalni gradnji slik. Nastavljena gradnja v oddaljenem ACR je druga možnost; vrsta gostitelja sama po sebi ne pomeni vedno, da potrebujete lokalni Docker. (`docker.remoteBuild: true`) je druga možnost; vrsta gostitelja sama po sebi ne pomeni vedno, da potrebujete lokalni Docker.
 
 ---
 
-## Korak 3: Odprite projekt
+## 3. korak: Odprite okolje
 
 **V VS Code:**
-1. Namestite pripono **Dev Containers**.
-2. Odprite mapo s projektom.
-3. Kliknite **Ponovno odpri v posodi**, ko boste pozvani (ali zaženite *Dev Containers: Reopen in Container*).
+1. Namestite razširitev **Dev Containers** .
+2. Odprite mapo projekta.
+3. Kliknite **Znova odpri v vsebniku** ob pozivu (ali zaženite ukaz *Dev Containers: Znova odpri v vsebniku*).
 
 **V GitHub Codespaces:**
-1. Pushajte repozitorij na GitHub.
+1. Potisnite repozitorij v GitHub.
 2. Kliknite **Code → Codespaces → Create codespace on main**.
-3. Počakajte, da se posoda zgradi — azd bo pripravljen v terminalu.
+3. Počakajte, da se vsebnik zgradi – azd bo na voljo v terminalu.
+
+Če ukaz po ustvarjanju repozitorija ne more prenesti paketov Python zaradi
+napake pri rokovanju TLS, najprej preverite omrežno povezavo in navodila organizacije.
+Če zaupate javnemu zrcalnemu strežniku Tsinghua PyPI in ga smete uporabljati, lahko
+ukaz enkrat znova poskusite zagnati v terminalu vsebnika, ne da bi spreminjali
+konfiguracijo:
+
+```bash
+PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple pip3 install --user -r requirements-dev.txt && azd version && az --version
+```
+
+Tako se zahteve za pakete pošljejo temu zrcalnemu strežniku tretje osebe, preverjanje
+TLS pa ostane omogočeno. To je neobvezna rešitev, ne pa zahteva.
 
 ---
 
-## Korak 4: Uvajanje iz znotraj posode
+## 4. korak: Uvajanje iz vsebnika
 
-Posoda ima že nameščen azd, zato običajen potek dela preprosto deluje:
+azd je v vsebniku že nameščen, zato običajen potek dela deluje brez dodatnih korakov:
 
 ```bash
 azd auth login --use-device-code   # device code is handy inside Codespaces
 azd up
 ```
 
-> **Zakaj `--use-device-code`?** V oddaljeni posodi ali Codespace-u ni lokalnega brskalnika, kamor bi preusmeril, zato je prijava z uporabo codes naprave zanesljiva pot. V brskalnik boste prilepili kodo za dokončanje prijave.
+> **Zakaj `--use-device-code`?** V oddaljenem vsebniku ali okolju Codespace ni lokalnega brskalnika, na katerega bi se lahko preusmerili, zato je prijava s kodo naprave zanesljiva izbira. Za dokončanje prijave boste kodo prilepili v zavihek brskalnika.
 
 ---
 
-## Pogoste pasti
+## Pogoste težave
 
-| Past | Popravek |
-|-------|---------|
-| `azd up` ne more zgraditi slike | Dodajte funkcijo `docker-in-docker` |
-| Prijava v brskalnik se zatakne v Codespaces | Uporabite `azd auth login --use-device-code` |
-| Orodja se razlikujejo med sodelavci | Zaklenite CLI preko možnosti `version` v azd funkciji in zaklenite izvajalno okolje jezika |
+| Težava | Rešitev |
+|---------|-----|
+| `azd up` ni mogoče zgraditi slike | Dodajte funkcijo `docker-in-docker` funkcijo |
+| Prijava v brskalniku v Codespaces obstane | Uporabite `azd auth login --use-device-code` |
+| Orodja se med člani ekipe razlikujejo | Različico CLI-ja določite z možnostjo funkcije azd `version` in določite različice izvajalnih okolij jezikov |
 | Aplikacija ni dosegljiva v brskalniku | Dodajte vrata v `forwardPorts` |
 
 ---
 
 ## Povzetek
 
-- Razvojna posoda naredi vašo orodjarno azd reproducibilno za vse.
-- Dodajte azd, Azure CLI in Docker preko funkcij razvojne posode.
-- Prilagodite funkcijo jezika vaši aplikaciji in ohranite `docker-in-docker` za gostitelje posode.
-- Pri izvajanju v Codespaces uporabite prijavo z napravo.
+- Razvojni vsebnik omogoča, da je nabor orodij azd za vse ponovljiv.
+- Dodajte azd, Azure CLI in Docker prek funkcij Dev Container *funkcije*.
+- Jezikovna funkcija naj ustreza vaši aplikaciji, za gostitelje vsebnikov pa ohranite `docker-in-docker` za gostitelje vsebnikov.
+- Pri delu v Codespaces uporabite prijavo s kodo naprave.
 
 ---
 
 ## 🔗 Navigacija
 
-| Smer | Viri |
-|-------|------|
-| **Prejšnje** | [Prinesite svojo aplikacijo](bring-your-own-app.md) |
+| Smer | Vir |
+|-----------|----------|
+| **Prejšnje** | [Uporabite svojo aplikacijo](bring-your-own-app.md) |
 | **Domov poglavja** | [Poglavje 1: Osnove in hitri začetek](README.md) |
-| **Naslednje poglavje** | [Poglavje 2: Razvoj s poudarkom na AI](../chapter-02-ai-development/README.md) |
+| **Naslednje poglavje** | [Poglavje 2: Razvoj z umetno inteligenco na prvem mestu](../chapter-02-ai-development/README.md) |
 
 ## 📖 Sorodni viri
 
-- [Namestitev & nastavitev](installation.md)
-- [Prevodni list ukazov](../../resources/cheat-sheet.md)
-- [Uradna specifikacija Dev posod](https://containers.dev/)
+- [Namestitev in nastavitev](installation.md)
+- [Preglednica ukazov](../../resources/cheat-sheet.md)
+- [Uradna specifikacija Dev Containers](https://containers.dev/)
 - [Funkcija azd Dev Container](https://github.com/Azure/azure-dev/tree/main/ext/devcontainer)
 
 ---

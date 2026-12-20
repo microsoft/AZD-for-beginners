@@ -1,284 +1,308 @@
 # Flask i Azure SQL na App Service
 
-**Razina:** Srednja · **Vrijeme:** 30–60 minuta uključujući preduvjete
+**Razina:** Srednja · **Vrijeme:** 30–60 minuta nakon preduvjeta
 
-Ovaj primjer implementira Python Flask read API na **Linux App Service** i Basic
-Azure SQL bazu podataka. Izvorni kod, Bicep i azd konfiguracija su uključeni. To je
-aplikacija za učenje, a ne arhitektura baze podataka spremna za produkciju.
+Razmjestite Flask API samo za čitanje pomoću Azure Developer CLI (`azd`). Ovaj primjer upotrebljava
+Microsoft Entra tokene umjesto SQL lozinki. Upravljani identitet identitet je Azurea
+dodijeljen vašoj aplikaciji; Azure osigurava njegove vjerodajnice.
+
+Taj **isti Dockerfile radi lokalno i u Linux App Serviceu**. Za razliku od izvornog/ZIP
+postavljanja, ovo instalira stvarni Microsoft SQL ODBC sistemski upravljački program, kao i
+Python paketi. Nisu potrebne lozinke, API ključevi ni administratorske vjerodajnice registra
+.
 
 ## Što ćete naučiti
 
-- Osigurajte App Service, SQL i resurse za nadzor pomoću Bicep-a.
-- Konfigurirajte šifriranu SQL povezanost bez pohrane vjerodajnica.
-- Inicijalizirajte shemu prije pokretanja Gunicorn radnika.
-- Provjerite unesene podatke, odgovore "nije pronađeno" i zdravlje baze podataka.
+Osigurat ćete infrastrukturu, inicijalizirati bazu podataka kao implementacijski
+administrator, a zatim pokrenuti API kao zaseban identitet samo za čitanje.
+
+Također ćete razlikovati proizvod koji nedostaje (404) od prekida rada baze podataka (503 na
+krajnjoj točki za provjeru spremnosti), a lokalne ćete testove pokretati bez pretplate na Azure.
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-Resursi: posvećena grupa resursa, B1 Linux App Service plan, Python 3.11 Web
-aplikacija, SQL poslužitelj i Basic 2-GB baza podataka, Application Insights i Log Analytics.
-Web aplikacija koristi **izvorni/ZIP deployment i Oryx instalaciju ovisnosti**;
-`azd deploy` ne gradi niti implementira opcijski Dockerfile.
+Resursi: namjenska grupa resursa, plan usluge App Service za Linux B1, web-aplikacija s kontejnerom,
+osnovni Azure Container Registry, identitet kojim upravlja korisnik, SQL samo za Entra
+poslužitelj, osnovna SQL baza podataka od 2 GB, Application Insights i Log Analytics.
 
 ## Preduvjeti
 
-- Trenutni stabilni [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (objavljena verzija u vrijeme pregleda: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) za provjeru.
-- Azure pretplata, dopuštenja za kreiranje navedenih resursa i regionalni limit.
-- Python **3.11** za lokalni razvoj; predani `pyodbc==5.0.1` može zahtijevati
-  nativne alate za izgradnju na novijim verzijama Pythona.
-- Microsoft ODBC Driver 18 (ili 17) za SQL Server na lokalnim računalima. `pip install
-  pyodbc` ne instalira sustavni drajver. Pogledajte
-  [ODBC instalaciju](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- Docker samo ako testirate opcijski kontejner lokalno.
+Za implementaciju instalirajte alate u nastavku. Docker mora pokretati Linux spremnike.
+Python na hostu pokreće samo standardne hookove za implementaciju; nije potrebno instalirati
+Flask, pyodbc ili lokalno instalirani upravljački program ODBC.
 
-```bash
+Upotrijebite **isti Azure račun, tenant i pretplatu** za `az` i `azd`.
+Zadani predložak očekuje korisnički račun stvarne osobe za implementaciju, a ne servisni principal za CI.
+
+• **Azure Developer CLI:** stabilna verzija `azd` **1.40.1 ili novija**, uz podršku za implementaciju spremnika u App Service.
+• **Azure CLI:** Prijavite se identitetom koji se može postaviti kao administrator Entra za SQL.
+• **Docker:** Izradite i pokrenite Linux `amd64` spremnike, uključujući i na razvojnim računalima s ARM-om.
+• **Python:** Python 3.10+ na računalu domaćinu za hookove; slika aplikacije koristi **3.15.3**, najnovije stabilno izdanje potvrđeno 10. 12. 2026.
+• **PowerShell 7:** Obavezno za azd hookove u sustavu Windows. POSIX hookovi koriste `sh` i `python3`.
+• **Dozvole za Azure:** Stvaranje resursa te `Microsoft.Authorization/roleAssignments/write`, primjerice Contributor i Role Based Access Control Administrator u opsegu implementacije. Dodjelom se aplikaciji dodjeljuje AcrPull u opsegu ACR-a, a osobi koja provodi implementaciju AcrPush.
+• **Umrežavanje:** Saznajte javnu odlaznu IPv4 adresu svojeg računala. VPN ili korporativni proxy mogu promijeniti adresu koju vidi SQL.
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-Koristite istu pretplatu u oba alata. Naredbe u nastavku koriste Bash.
+Pythonove ovisnosti zaključane su na stabilna izdanja provjerena 10. 12. 2026.:
+Flask 3.1.3, pyodbc 5.5.0, Gunicorn 27.0.1, azure-identity 1.27.1 i
+microsoft-opentelemetry 1.6.0. Slika koristi Debian 13 (Trixie), uz podršku za
+Microsoft ODBC Driver 18 te instalira trenutačni `msodbcsql18` paket iz
+Microsoftova repozitorija za Debian 13. Tijekom izrade prihvaća se EULA tog upravljačkog programa.
+Izrada Docker slike prema zadanim postavkama koristi javni indeks PyPI; `PYTHON_PACKAGE_INDEX` je
+neobavezni argument izrade za pouzdanu HTTPS zrcalnu lokaciju paketa u organizaciji.
+Nikad nemojte stavljati vjerodajnice za zrcalnu lokaciju u argumente izrade.
 
-## Implementacija
+## Implementirajte i inicijalizirajte
 
-Iz korijena repozitorija:
+Sljedeće naredbe upotrebljavaju PowerShell iz korijena repozitorija. Svoju
+javnu IPv4 adresu navedite privatno; nemojte lijepiti podatke o računu ni tokene u
+Git, sustave za praćenje problema ni zapisnike. `azd` pohranjuje vrijednosti okruženja u zanemarenom `.azure`
+direktoriju.
 
-```bash
-cd examples/database-app
+Dodjela resursa mijenja Azureove resurse i stvara dokumentirane dodjele uloga.
+Prije pokretanja pregledajte predložak i moguće troškove.
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-Odaberite podržani regijnski podatak. `sqlAdminLogin` zadano postavlja na `sqladmin`; potrebno
-`sqlAdminPassword` je siguran parametar. Unesite jaku lozinku kad se zatraži.
-Držite vjerodajnice za deployment izvan Gita i izvještaja o greškama. Trenutna interpolacija
-connection string-a očekuje lozinku bez razdjelnika connection-string-a kao što su
-`;`; prilagodite escape prije upotrebe takvih vrijednosti.
+Odaberite podržanu regiju kada se to zatraži. `AZURE_PRINCIPAL_ID`, koju pruža azd,
+postaje administrator SQL-a u Entri. Provjera autentičnosti lozinkom za SQL onemogućena je.
+Nakon dodjele resursa ostaje nerazriješena referenca na sliku spremnika; web-mjesto počinje posluživati
+aplikaciju tek nakon što `azd deploy` izgradi, prenese i odabere svoju sliku.
 
-Bicep postavlja startnu naredbu koja izvršava `init_database()` **prije** nego što radnici Gunicorn-a počnu.
-Ovo je potrebno jer importiranje `app:app` ne izvršava
-Python-ov `if __name__ == '__main__'` blok. Na svježoj bazi podataka, inicijalizacija
-stvara `products` i umeće pet redaka. To je jednostavan nastavnički početak, a ne
-sustav za migracije u konkurentnom okruženju; koristite odgovarajuće migracije prije skaliranja instanci.
+Taj `postprovision` kuka:
 
-Aplikacija bira instalirani Microsoft ODBC Driver 18, zatim 17, ako connection
-string izričito ne navodi drajver. Ako ni jedan ne postoji, startanje ne uspijeva s
-izvedivom porukom o instalaciji. Provjerite dostupnost drajvera u odabranom
-runtime-u App Service-a umjesto da to pretpostavljate.
+1. Izrađuje lokalnu kopiju slike aplikacije s jedinstvenom oznakom.
+2. Dohvaća pristupni token ograničen na SQL iz sesije Azure CLI-ja, koristeći
+   dodijeljenu pretplatu.
+3. Prosljeđuje taj token kratkotrajnom spremniku putem **standardnog ulaza**, a ne kao argumente naredbe,
+   datoteku okruženja, sloj slike ni izlaze implementacije.
+4. Stvara `dbo.products` i unosi pet redaka samo ako je tablica prazna.
+5. Stvara ograničenog korisnika baze podataka za upravljani identitet aplikacije i dodjeljuje mu
+   **dozvolu SELECT nad `dbo.products` isključivo**. Izričito stvaranje na temelju SID-a izbjegava potrebu za
+   dozvolama za čitanje direktorija za identitet SQL poslužitelja. Za `TYPE = E`
+   upravljane identitete, ovaj SID kodira **ID klijenta**, a ne njegov
+   ID objekta/principala. Hook čita `WEB_IDENTITY_CLIENT_ID`; aplikacija odabire
+   isti identitet putem `AZURE_CLIENT_ID`.
+   ID-i principala i dalje su ispravni za dodjele uloga u Azureu, ali se ne smiju upotrebljavati za ovaj SQL SID.
+6. Atomarno potvrđuje transakciju ili je vraća u slučaju pogreške, a zatim uklanja svoju
+   sliku s jedinstvenom oznakom. Transakcijsko zaključavanje aplikacije serijalizira pokretanja inicijalizacije.
+   Vlasništvo nad transakcijom ostaje na strani ODBC-a (`autocommit=False` i
+   `commit()`/`rollback()`)ne dodaje se izričita SQL naredba `BEGIN TRANSACTION` povrh toga.
+   Uspjeh se bilježi tek nakon dovršetka potvrde i zatvaranja veze.
 
-## Provjera
+Aplikacija pri pokretanju nikad ne inicijalizira shemu niti unosi početne podatke i nema DDL/upisnih
+dozvola. Gunicorn jednostavno obrađuje zahtjeve. Bootstrap nakratko ponavlja provjeru spremnosti sustava SQL
+za rad. Ako ne uspije, provjerite svoj CLI identitet, SQL Entra administratora i
+adresu vatrozida, a zatim pokušajte ponovno:
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-Očekivano:
+Brisanje/zamjena identiteta aplikacije neće neprimjetno preslikati postojećeg
+SQL korisnika: početno postavljanje neće uspjeti pa administrator može najprije pregledati tog korisnika.
+Migracija sa starije verzije ovog primjera koja se temelji na lozinkama trebala bi koristiti
+**novo okruženje azd**; promjena autentikacije i korisnika postojećeg poslužitelja
+zasebna je administrativna migracija.
 
-- `/` vraća informacije o krajnjoj točki.
-- `/health` vraća 200 sa `{"status":"healthy","database":"connected"}`.
-- `/products` vraća pet unesena proizvoda na svježoj bazi.
-- `/products/1` vraća Laptop s cijenom 1299.99.
-- Nepostojeći proizvod vraća 404 s `{"error":"Product not found"}`.
+## Provjerite implementirani API
 
-API je samo za čitanje. Ne postoji PUT/POST/DELETE ruta ili korisničko sučelje u pregledniku.
-Neuspjeh povezivanja s bazom vraća 503 iz `/health`; to nije uspjeh.
+Nakon implementacije pozovite krajnje točke u nastavku. API nema korisničko sučelje u pregledniku ni rute za zapisivanje
+Prazna tablica je valjana; u netaknutoj bazi podataka trebali biste vidjeti pet
+proizvoda.
 
-## Datoteke i konfiguracija
+`/health` provjerava može li aplikacija izvršiti upit nad **stvarnom tablicom proizvoda**, a ne samo
+otvoriti vezu. Stoga otkriva nedostajuću shemu i nedostatak dozvole za SELECT
+kao i neuspjehe povezivanja.
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` se prosljeđuje kao siguran Bicep parametar modulu Web App-a
-i pohranjuje u postavke App Service-a, ne u izlazne podatke implementacije.
-`APPLICATIONINSIGHTS_CONNECTION_STRING` konfigurira izvoz zapisa.
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` omogućuje instalaciju ovisnosti na strani poslužitelja.
-Postavljanje proizvoljnih `azd env` vrijednosti ne mijenja automatski postavke aplikacije.
+Očekivano: home 200; health 200 s `status: healthy`; pet proizvoda; Laptop po cijeni
+1299.99; ID koji ne postoji 404. Pogreška baze podataka vraća health 503 i query 500,
+s generičkim pogreškama koje ne otkrivaju podatke o vezi/računa.
 
-SQL pravilo vatrozida `0.0.0.0` dopušta veze s **Azure servisa,
-uključujući pretplate drugih korisnika**, uz uvjet SQL autentifikacije. Nije
-ograničeno na ovu aplikaciju ili pretplatu. Javni mrežni pristup SQL-u je omogućen.
-Koristite selektivno umrežavanje i identitet aplikacije bez administratorskih prava prije produkcije.
+## Lokalna provjera bez Azurea
 
-## Lokalni razvoj
+Ove naredbe izgrađuju stvarno izvršno okruženje i pokreću jedinične testove standardne biblioteke.
+Testovi simuliraju SQL veze i vjerodajnice, **ne** Flask usmjeravanje ili obradu odgovora
+serijalizacijom. Prijava na Azure, SQL usluga, tajna ni odredište telemetrije nisu
+potrebni.
 
-Koristite Python 3.11 i instalirani Microsoft SQL ODBC drajver:
+HTTP testni fixture u nastavku izričito je **simulirani SQL**: provjerava Gunicorn i
+HTTP ugovor, a ne autentifikaciju u Azure SQL-u ni sintaksu SQL-a. Testne datoteke isključene su
+iz slike aplikacije.
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+Za brzu provjeru lokalnog HTTP-a uživo odaberite jedinstveni naziv spremnika i slobodan port:
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+Pričekajte trenutak da se Gunicorn pokrene prije slanja zahtjeva. Da biste provjerili pogreške,
+pokrenite sliku uobičajeno **bez SQL postavki**: `/` ostaje 200, a `/health`
+vraća 503. Namjerno ne postoji prekidač tijekom izvođenja koji omogućuje lažnu bazu podataka.
+
+Kompilirajte infrastrukturu bez dodjele resursa:
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## Lokalni razvoj uz stvarni SQL
+
+Za izvorni razvoj upotrijebite instalirani Python 3.15 i Microsoft ODBC Driver 18.
+Aplikacija koristi vaš identitet Azure CLI-ja kada `AZURE_CLIENT_ID` nije postavljena. Azure postavlja
+tu varijablu na dodijeljeni upravljani identitet u implementiranom spremniku.
+
+Prijavite se kao unaprijed postavljeni administrator SQL Entra ID-a ili zamolite administratora
+da izradi zasebnog korisnika za razvoj s odgovarajućim dozvolama za bazu podataka. Provjerite
+podudara li se pravilo vatrozida za razvojne programere s vašom trenutačnom odlaznom adresom.
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-Sigurno zamijenite rezervirana mjesta. Kopirana `.env` datoteka **nije automatski učitana**
-ovom aplikacijom. Izvezite varijable u svojem trenutačnom shellu.
-Za Azure SQL s laptopa privremeno dopustite samo vlastiti javni IP:
-
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
-
-Uklonite pravilo nakon testiranja:
-
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
-
-Opcijski test kontejnera iz ovog direktorija primjera:
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-Ova slika instalira Driver 18 koristeći Debian 12 repozitorij paketa koji odgovara
-njegovoj Bookworm osnovi, jednom inicijalizira bazu, zatim pokreće Gunicorn.
+`.env.sample` je referenca, **ne učitava se automatski**. Aplikacija izrađuje
+šifrirani niz za povezivanje iz zasebnih postavki naziva hosta/i postavki baze podataka te daje
+svjež token za pristup usluzi Entra za svaku vezu. ODBC udruživanje veza onemogućeno je kako se
+zatvorene veze autentificirane tokenom ne bi neočekivano ponovno koristile.
 
 ## Nadzor i otklanjanje problema
 
-Omogućite i pratite datotečni sustav zapisivanja aplikacije App Service-a pri dijagnosticiranju pokretanja:
+Aplikacija koristi distribuciju **Microsoft OpenTelemetry Distro**, koju sada preporučuje
+Microsoft Learn za novu instrumentaciju Pythona i migracije s OpenCensusa.
+Inicijalizira se prije Flaska i odabire samo imenovani `database_app` zapisivač.
+Postavke za Application Insights dobavljaju se putem infrastrukture, a u repozitorij se ne predaju
+nizovi za povezivanje niti se ispisuju izlazi implementacije.
 
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
+Automatska telemetrija Flask zahtjeva i imenovani zapisnici aplikacije omogućeni su kada
+`APPLICATIONINSIGHTS_CONNECTION_STRING` je prisutan. To **ne** konfigurira
+SQL reviziju, raspone ovisnosti SQL-a, upozorenja ni privatno umrežavanje. Lokalni testovi
+ostavljaju telemetriju onemogućenom. Nemojte inicijalizirati ni Microsoftove ni Azure Monitorove
+distribucije u istom procesu niti omogućiti dupliciranu automatsku instrumentaciju App Servicea.
 
-Ovaj kod izvozi aplikacijske **log traceove** putem zastarjelog OpenCensus handlera.
-Ne konfigurira automatsko praćenje Flask zahtjeva/ovisnosti, Live Metrics,
-SQL reviziju, dijagnostičke postavke ili alarme. Za te je potrebna zasebna konfiguracija.
-Za novu instrumentaciju, radije koristite Azure Monitor OpenTelemetry.
-
-U Application Insights Logs, nakon izvođenja API zahtjeva:
+Nakon zahtjeva pregledajte zapisnike servisa Application Insights, uzimajući u obzir kašnjenje pri unosu:
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-Dozvolite kašnjenje pri unosu. Aktivnost u tablici zahtjeva ili Live Metrics nije kriterij završetka
-ove samo-log instrukcije.
+• **Implementacija slike ne uspijeva:** Provjerite verziju azd-a, Docker, izlaz krajnje točke ACR-a i propagaciju dodjele uloga u registru. Pokušajte ponovno `azd deploy` nakon propagacije; nemojte omogućiti administratorske lozinke registra.
+• **Pogreške ODBC-a:** Slika instalira Driver 18 i `libgssapi-krb5-2`. Za izvorni razvoj potreban je isti podržani upravljački program; sama instalacija pyodbc-a nije dovoljna.
+• **Pokretanje početne konfiguracije ne uspijeva:** Provjerite podudaraju li se identitet CLI-ja i pretplata s azd-om, provjerite `SQL_CLIENT_IP`, a zatim ponovno pokrenite kuku. Kuka namjerno skriva izvorne iznimke vjerodajnica/upravljačkog programa.
+  Pogreške prikazuju samo SQLSTATE i numeričke SQL kodove pogrešaka, nikad poruku
+  upravljačkog programa. SQLSTATE `42000` sa SQL kodom `40615` označava odbijanje vatrozidom SQL-a.
+  Usluga HTTPS za odjek IP adrese kojoj se pristupa putem proxyja može prijaviti drukčiju javnu
+  IP adresu od izlazne adrese koju koristi SQL/TDS veza. Privatno provjerite stvarnu izlaznu adresu
+  SQL klijenta i dopustite samo tu točnu IPv4 adresu;
+  nikad nemojte radi otklanjanja poteškoća proširiti pravila vatrozida na sve adrese klijenata.
+• **Stanje 503:** Provjerite shemu, SID sadržanog korisnika, dopuštenje SELECT i vatrozid SQL-a. Nikad nemojte onemogućiti provjeru TLS-a radi zaobilaženja pogreške povezivanja.
+  Dnevnici izvođenja sadrže samo SQLSTATE i numeričke SQL kodove. U slučaju neuspjele prijave
+  provjerite kodira li SQL SID odabrani ID klijenta **upravljanog identiteta**.
+  Početna konfiguracija namjerno odbija postojećeg korisnika s drukčijim SID-om;
+  administrator mora pregledati i ponovno stvoriti tog oglednog korisnika, a ne ga tiho
+  preslikati.
+• **Promjene sheme:** Ažurirajte administrativne migracije/početne konfiguracije i ponovno pokrenite kuku. `azd deploy` samo po sebi namjerno ne može promijeniti shemu.
 
-- **Nedostajući drajver:** provjerite `pyodbc.drivers()` u runtime-u i instalirajte
-  podržani Microsoft ODBC drajver. Samo Python paket nije dovoljan.
-- **Neuspjeh veze:** provjerite SQL postavke, vjerodajnice, vatrozid i odabranu
-  pretplatu. Ne onemogućavajte enkripciju zaobići pogrešku.
-- **Nedostaje tablica proizvoda:** potvrdite jesu li Bicep startne naredbe implementirane;
-  start samo `gunicorn app:app` preskače inicijalizaciju.
-- **Neuspjeh izgradnje paketa:** koristite Python 3.11 ili osigurajte nativne preduvjete.
-- **Podaci s nulom kao cijenom:** nula je valjana decimalna cijena; mora se serijalizirati kao 0.0,
-  ne kao `null`.
+## Vježbe, troškovi i čišćenje
 
-## Praktične vježbe
+Pokušajte unijeti ID proizvoda koji ne postoji, a zatim postavite cijenu proizvoda na nulu putem SQL Query
+Editora kao administrator. `/products/1` trebao bi vratiti `0.0`, a ne `null`.
+Nakon toga vratite izvornu cijenu. Nemojte vježbati na produkcijskim podacima.
 
-### Vježba 1: Provjerite ponašanje za nedostajući proizvod
+B1 App Service, Basic SQL i Basic ACR podrazumijevaju trajne troškove; Log Analytics
+unos i pohrana podataka mogu povećati troškove. Zaustavljanje web-aplikacije ne zaustavlja troškove za App Service
+plan. Poslužite se [kalkulatorom cijena](https://azure.microsoft.com/pricing/calculator/).
 
-**Početna točka:** implementirani API i `WEB_URL` gore.
-**Cilj:** razlikovati nedostajući red od neispravne baze podataka.
-Zahtjevajte `/health` i `/products/999` koristeći naredbe gore.
-**Kriteriji uspjeha / odgovor:** zdravlje 200, nepostojeći proizvod 404 (ne 500 ili 503).
-**Česti problem:** pretpostavljati da odgovor "nije pronađeno" dokazuje da je SQL veza neispravna.
+**Pojednostavljenja za podučavanje:** Omogućeno je javno umrežavanje SQL-a. `AllowAzureServices`
+dopušta promet koji potječe iz Azurea iz pretplata drugih korisnika, kao i promet iz
+ove aplikacije, koji je i dalje podložan autorizaciji putem Entra. `DeveloperBootstrap` dopušta
+jednu navedenu IP adresu i ostaje spremljeno, pa ponovnim pokretanjem postupka inicijalnog postavljanja/lokalni razvoj ponovno funkcionira.
+Uklonite to pravilo kad vam više ne bude potrebno ili uklonite cijeli primjer pomoću azd.
+Za produkciju su potrebni i autentikacija API-ja, privatno/umrežavanje ograničenog opsega, formalne
+migracije, pregled nadzora, testiranje sigurnosnih kopija i/oporavka te ažuriranja ovisnosti.
 
-### Vježba 2: Promijenite unesenu vrijednost
-
-**Početna točka:** Azure SQL Query Editor, povezan na primjernu bazu podataka.
-**Cilj:** pokazati da se podaci API-ja pohranjuju u SQL, a ne u memoriju procesa.
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-Zahtjevajte `${WEB_URL}/products/1`. **Kriterij uspjeha:** cijena je `0.0`, ne `null`.
-Vratite vrijednost:
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**Česti problem:** uređivanje Python liste za unos ne ažurira već unesene retke u SQL.
-Ne pokrećite shemu/podatkovne vježbe protiv produkcijske baze.
-
-### Vježba 3: Dodajte read-only count endpoint
-
-**Početna točka:** `src/web/app.py`.
-**Cilj:** proširite API korištenjem agregačkog upita bez parametara.
-Dodajte ovo prije `if __name__ == '__main__':` bloka:
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-Pokrenite `azd deploy web`, zatim zahtjevajte `${WEB_URL}/product-count`.
-**Kriterij uspjeha:** 200 s `{"count":5}` na netaknutom unesenu bazi.
-**Česti problem:** promjena rute a zaboravljanje ponovne implementacije.
-Za produkciju dodajte rukovanje pogreškama/testove; ova kratka vježba se fokusira na upit.
-
-## Troškovi, produkcijski nedostaci i čišćenje
-
-B1 App Service i Basic baza se naplaćuju dok su osigurani. Zaustavljanje
-Web App ne zaustavlja naplatu App Service plana. Zapisi i pohrana mogu dodati troškove.
-Koristite [Azure kalkulator cijena](https://azure.microsoft.com/pricing/calculator/)
-za trenutne regionalne cijene. Prebacivanje na F1 također zahtijeva onemogućavanje `alwaysOn`;
-nije jednostavna zamjena s jednom naredbom. SQL serverless nije automatski besplatan.
-
-Rad u produkciji uključuje identitet aplikacije s minimalnim privilegijama (ne SQL admin),
-autentifikaciju/autorizaciju, privatnu mrežu, sigurne migracije, pregled poolinga/životnog ciklusa veze,
-telemetriju, revizije, alarme, testove i procedure oporavka.
-Redis caching i dodatne tablice su razvojne ideje, nisu implementirane vježbe.
-
-Iz ovog direktorija primjera:
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-Pregledajte upit za brisanje i provjerite da je posvećena grupa resursa uklonjena.
-Ne brišite grupe koje sadrže nepovezane podatke.
+Pregledajte upit za brisanje i uklonite samo resurse namijenjene uzorku.
+Uklonite vlastitu lokalnu testnu sliku pomoću `docker image rm database-app:local`.
 
-[Primjeri kontejnera](../../../../examples/container-app) ·
-[Razvoj AI](../../docs/chapter-02-ai-development/README.md) ·
-[Početna stranica tečaja](../../README.md) · [Prijavi problem](https://github.com/microsoft/AZD-for-beginners/issues)
+## Službene reference
+
+Implementacija je pregledana prema ovim izvorima na **2026-12-10**.
+implementacija u oblaku, autentifikacija Entra/dozvole i unos telemetrijskih podataka i dalje
+zahtijevaju stvarnu pretplatu za provjeru; lokalni mockovi to ne dokazuju.
+
+• [stabilna izdanja Pythona](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry: postavljanje za Python](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [izvorni kod distribucije Microsoft OpenTelemetry](https://github.com/microsoft/opentelemetry-distro-python)
+• [spremnici servisa App Service uz azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [kuke azd-a](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [ODBC Driver 18 u Linuxu](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [pristupni tokeni ODBC Entra](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [CREATE USER sa SID-om i TYPE-om](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [konfiguracija Entra za Azure SQL](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[Primjeri spremnika](../../../../examples/container-app) · [Početna stranica tečaja](../../README.md)
 
 ---
 

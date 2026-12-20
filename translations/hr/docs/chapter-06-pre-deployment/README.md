@@ -1,35 +1,38 @@
-# Poglavlje 6: Planiranje i validacija prije implementacije
+# Poglavlje 6: Planiranje i provjera prije implementacije
 
-**📚 Tečaj**: [AZD za početnike](../../README.md) | **⏱️ Trajanje**: 2-4 sata čitanja; dodatno vrijeme za prilagođene laboratorije | **⭐ Kompleksnost**: Srednja – Napredna
+**📚 Tečaj**: [AZD For Beginners](../../README.md) | **⏱️ Trajanje**: 2–4 sata čitanja; dodatno vrijeme za prilagođene laboratorijske vježbe | **⭐ Složenost**: Srednja – napredna
 
 ---
 
 ## Pregled
 
-Ovo poglavlje pokriva ključne korake planiranja i validacije prije implementacije vaše aplikacije. Naučite kako izbjeći skupe pogreške pravilnim planiranjem kapaciteta, odabirom SKU-a i provjerama prije izvođenja.
+Ovo poglavlje obuhvaća ključne korake planiranja i provjere prije implementacije aplikacije. Naučite kako izbjeći skupe pogreške pravilnim planiranjem kapaciteta, odabirom SKU-ova i provjerama prije implementacije.
 
-> Upute za naredbe pregledane u odnosu na objavljenu referencu `azd 1.37.2`. Implementacije u oblaku nisu izvršene. Dulje lekcije uključuju ilustrativne fragmente, ne potpune lokalne projekate implementacije.
+> **Opseg pregleda:** Upute za naredbe ovog poglavlja provjerene su u odnosu na `azd 1.37.2`
+> u studenome. Zasebna [provjera prosinačkog primjera](../../examples/VALIDATION.md)
+> koristi `azd 1.40.2` i pokazuje da pregledi i kvota nisu rezervacije kapaciteta
+> Dulji fragmenti lekcija nisu cjeloviti projekti implementacije.
 
 ## Ciljevi učenja
 
-Završetkom ovog poglavlja, moći ćete:
-- Izvršavati preflight provjere prije implementacije
-- Planirati kapacitet i procijeniti zahtjeve za resursima
-- Odabrati odgovarajuće SKU-ove za optimizaciju troškova
+Po završetku ovog poglavlja moći ćete:
+- Izvršiti provjere prije implementacije
+- Planirati kapacitet i procijeniti potrebne resurse
+- Odabrati odgovarajuće SKU-ove radi optimizacije troškova
 - Konfigurirati Application Insights za nadzor
-- Razumjeti obrasce koordinacije više agenata i njihove zahtjeve za implementaciju
+- Razumjeti obrasce koordinacije više agenata i preduvjete za njihovu implementaciju
 
 ---
 
 ## 📚 Lekcije
 
-| # | Lekcija | Opis | Vrijeme |
+| # | Lekcija | Opis | Trajanje |
 |---|--------|-------------|------|
-| 1 | [Preflight provjere](preflight-checks.md) | Validacija konfiguracije prije implementacije | 15 min |
-| 2 | [Planiranje kapaciteta](capacity-planning.md) | Procjena zahtjeva za resursima | 20 min |
-| 3 | [Odabir SKU-a](sku-selection.md) | Odabir odgovarajućih cjenovnih razina | 15 min |
+| 1 | [Provjere prije implementacije](preflight-checks.md) | Provjera konfiguracije prije implementacije | 15 min |
+| 2 | [Planiranje kapaciteta](capacity-planning.md) | Procjena potrebnih resursa | 20 min |
+| 3 | [Odabir SKU-ova](sku-selection.md) | Odabir odgovarajućih cjenovnih razina | 15 min |
 | 4 | [Application Insights](application-insights.md) | Konfiguracija nadzora | 20 min |
-| 5 | [Obrasci koordinacije](coordination-patterns.md) | Napredno dizajniranje orkestracije više agenata | 60-75 min |
+| 5 | [Obrasci koordinacije](coordination-patterns.md) | Napredni dizajn orkestracije više agenata | 60–75 min |
 
 ---
 
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Kontrolna lista prije implementacije
+## ☑️ Kontrolni popis prije implementacije
 
 ### Prije `azd provision`
 
 - [ ] Provjerena kvota za regiju
-- [ ] SKU-ovi odabrani prikladno
+- [ ] Odabrani odgovarajući SKU-ovi
 - [ ] Pregledana procjena troškova
 - [ ] Dosljedna konvencija imenovanja
-- [ ] Konfigurirana sigurnost/RBAC
+- [ ] Sigurnost/Konfiguriran RBAC
 
 ### Prije `azd deploy`
 
-- [ ] Postavljene varijable okoline
-- [ ] Tajne u Key Vaultu
-- [ ] Provjereni connection stringovi
-- [ ] Konfigurirane provjere zdravlja
+- [ ] Postavljene varijable okruženja
+- [ ] Tajne pohranjene u Key Vaultu
+- [ ] Provjereni nizovi za povezivanje
+- [ ] Konfigurirane provjere stanja
 
 ---
 
-## 💰 Vodič za odabir SKU-a
+## 💰 Vodič za odabir SKU-ova
 
-| Radno opterećenje | Razvoj | Produkcija |
+| Radno opterećenje | Razvojno okruženje | Produkcijsko okruženje |
 |----------|-------------|------------|
-| Container Apps | Potrošnja | Potrošnja ili posvećeni profil opterećenja, ovisno o izmjerenom opterećenju |
+| Container Apps | Potrošnja | Potrošnja ili namjenski profil radnog opterećenja, ovisno o izmjerenom opterećenju |
 | App Service | B1/B2 | P1v3+ |
-| Azure OpenAI modeli | Podržan tip implementacije po potrošnji | Po potrošnji ili s rezerviranom propusnošću; ovisno o modelu/regiji |
-| AI Search | Besplatno/Osnovno unutar granica | Osnovna ili Standardna razina dimenzionirana za indeks, replike i opterećenje upita |
+| Modeli Azure OpenAI | Podržana vrsta implementacije s plaćanjem prema potrošnji | Plaćanje prema potrošnji ili rezervirani protok; model/ovisi o regiji |
+| AI Search | Free/Basic unutar ograničenja | Razina Basic ili Standard, prilagođena indeksu, replikama i opterećenju upita |
 
 ---
 

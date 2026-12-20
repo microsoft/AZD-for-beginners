@@ -11,19 +11,19 @@
 Ta imenik vsebuje ARM predlogo, parametre in Bash skripto za uvajanje.
 Ni **virne kode `azure.yaml` ali maloprodajne aplikacije**.
 
-| Vir | Dejansko stanje po uvajanju |
+| Vir | Dejansko stanje po vzpostavitvi |
 |---|---|
-| Glavni Azure OpenAI račun | `gpt-4.1-chat` namestitev z uporabo `gpt-4.1` različice `2025-04-14`, `GlobalStandard` |
-| Sekundarni OpenAI račun (opcijsko) | `gpt-4.1-mini-inventory`, model `gpt-4.1-mini` različice `2025-04-14`, `GlobalStandard` |
-| Račun za vdelave (opcijsko) | `text-embedding-ada-002` različice `2`, `Standard`; brez indeksirnega procesa |
-| Grader OpenAI račun | `gpt-4.1-grader`, model `gpt-4.1` različice `2025-04-14`, `GlobalStandard`; brez ocenjevalca |
-| AI Iskanje | Prazna storitev; brez indeksa ali dokumentov |
-| Shranjevanje | Prazni `documents` in `uploads` blob zabojniki |
-| Cosmos DB | Brezstrežni račun, `chathistory` baza podatkov, `conversations` zabojnik partitiran po `/userId`, 30-dnevni TTL elementov |
-| Container Apps | Router in frontend oba tečeta `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na vratih 80 |
-| Key Vault (opcijsko) | Prazen zaklad z omogočenim RBAC; **brez skrivnosti ali dodelitev vlog** |
-| Application Insights / Log Analytics (opcijsko) | Viri in zbiranje dnevnikov okolja; brez lastne aplikacijske instrumentacije, opozoril ali nadzornih plošč |
-| Document Intelligence | S0 račun; brez procesa obdelave dokumentov |
+| Primarni račun Azure OpenAI | `chat` uvajanje z uporabo `gpt-6.1-sol` različica `2026-09-29`, `GlobalStandard` |
+| Sekundarni račun OpenAI (izbirno) | `inventory` uvajanje, model `gpt-5.4-mini` različica `2026-03-17`, `GlobalStandard` |
+| Račun za vdelave (izbirno) | `embedding` uvajanje, `text-embedding-3-small` različica `1`, `GlobalStandard`; brez cevovoda za indeksiranje |
+| Račun OpenAI za ocenjevanje | `grader` uvajanje, model `gpt-6.1-sol` različica `2026-09-29`, `GlobalStandard`; brez ocenjevalnika |
+| AI Search | Prazna storitev; brez indeksa ali dokumentov |
+| Shramba | Prazno `documents` in `uploads` vsebniki blobov |
+| Cosmos DB | Brezstrežniški račun, `chathistory` zbirka podatkov, `conversations` vsebnik, razdeljen po `/userId`, TTL elementov 30 dni |
+| Container Apps | Usmerjevalnik in sprednji del aplikacije delujeta `mcr.microsoft.com/azuredocs/containerapps-helloworld:latest` na vratih 80 |
+| Key Vault (izbirno) | Prazen trezor z omogočenim RBAC; **brez skrivnosti ali dodelitev vlog** |
+| Application Insights / Log Analytics (izbirno) | Zbiranje dnevnikov virov in okolja; brez instrumentacije aplikacije po meri, opozoril ali nadzornih plošč |
+| Document Intelligence | Račun ravni S0; brez poteka obdelave dokumentov |
 
 Stari Bing Search v7 je bil upokojljen 11. avgusta 2025 in NI **zagotovljen**.
 Nadomestna integracija spletne osnove ni implementirana.
@@ -38,12 +38,14 @@ funkcionalnosti aplikacije, varnosti, razpoložljivosti ali pripravljenosti za p
 
 ## Predpogoji in stroški
 
-- Bash (Git Bash/WSL na Windows) in
+- Bash (Git Bash/WSL v sistemu Windows) in
   [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- Python **3.11+**, na voljo kot `python3`, za življenjski cikel modela samo za branje/SKU/kvota
+  predhodno preverjanje. Uporablja samo standardno knjižnico Pythona.
 - Naročnina z dovoljenji za ustvarjanje vseh navedenih virov.
-- Preverite razpoložljivost **vsakega modela/različice/SKU v vsaki izbrani regiji** in
-  kvoto za vašo naročnino. Privzeti so primeri, ne garancije.
-  Posvetujte se z [razpoložljivostjo modelov](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
+- Preverite razpoložljivost **vsakega modela/različice/SKU-ja v vsaki izbrani regiji** in
+  kvoto za vašo naročnino. Privzete vrednosti so primeri, ne jamstva.
+  Oglejte si [razpoložljivost modela](https://learn.microsoft.com/azure/ai-services/openai/concepts/models).
 - Izberite namensko skupino virov, ki jo lahko po testiranju izbrišete.
 
 ```bash
@@ -53,10 +55,10 @@ az account show --query "{subscription:id,name:name}" -o table
 az cognitiveservices usage list --location eastus2 -o table
 ```
 
-Privzete lokacije: primarna `eastus2`, sekundarna `westus2`, vdelave `francecentral`;
-grader privzeto ciljna na primarno regijo, razen če je zagotovljen `graderLocation`.
-`--no-multi-region` preskoči sekundarne in račune za vdelave; ne preskoči
-računa graderja.
+Privzete lokacije: primarna `eastus2`, sekundarna `westus3`, vdelave `francecentral`;
+ocenjevalnik privzeto uporablja primarno regijo, razen če `graderLocation` je navedeno.
+`--no-multi-region` preskoči račune sekundarne regije in vdelav; ne preskoči
+računa ocenjevalnika.
 
 Za iskanje se zaračunava tudi, kadar je zagotovljeno, četudi prazno. Minimalne replike zabojnikov,
 redundanca shranjevanja, zahteve/shranjevanje Cosmos DB, modelni tokeni, klici Document Intelligence
@@ -80,6 +82,10 @@ jamstvo. Premium ne omogoča conovno redundantnih Container Apps: to zahteva
 dodatno zasnovo omrežja. Basic Search podpira vektorsko iskanje, obpogojeno z
 omejitvami storitve; ni inherentno nezdružljivo z vektorji.
 
+`GlobalStandard` obdelava ni omejena na regijo računa. Če imate
+zahteve glede lokacije podatkov, izberite podprto regionalno/SKU podatkovnega območja in posodobite
+tako uvedbo kot tudi ustrezne predhodne preverbe pred uporabo.
+
 ## 🚀 Hitro uvajanje
 
 Najprej preglejte `azuredeploy.json` in `azuredeploy.parameters.json`. Ukazi
@@ -93,10 +99,18 @@ bash deploy.sh --help
 bash deploy.sh -g retail-learning-rg -m minimal --no-multi-region
 ```
 
-Skripta uporablja poti relativno do lastnega imenika, preverja prijavo/orodja/argumente,
-ustvari skupino virov, če manjka, potrdi namestitev, zagotovi vire in
-prikaže ne-tajne izhode. Ni potrebno in ni izvedeno npr. `jq`, polnjenje podatkov, pridobivanje skrivnosti ali
-namestitev aplikacije po uvajanju.
+Skript uporablja poti glede na svoj imenik, preverja prijavo/orodja/argumente,
+zavrne modele, ki za svojo regijo niso navedeni kot splošno dostopni/SKU, ter preveri
+skupno zmogljivost modelov primerja z razpoložljivo kvoto, ustvari skupino virov, če
+ne obstaja, preveri uvedbo, jo vzpostavi in
+prikaže izhode, ki niso skrivni. Ne `jq`, polnjenje podatkov, pridobivanje skrivnosti ali
+nastavitev aplikacije po uvedbi ni potrebna in se ne izvaja.
+
+Uporabite `--subscription "$SUBSCRIPTION_ID"` za določanje ciljne naročnine brez spreminjanja
+privzetih nastavitev skupnega Azure CLI-ja. Za preverjanje modela samo za branje zaženite
+`python3 validate_models.py --location eastus2 --mode minimal --no-multi-region`.
+Njegove regresijske preizkuse brez povezave zaženite z
+`python3 -m unittest discover -s . -p "test_*.py"`.
 
 Privzete vrednosti ukazne vrstice skripte preglasijo ustrezne vrednosti v
 datoteki parametrov. Uredite datoteko parametrov za nastavitve kot so sekundarne/terciarne
@@ -120,16 +134,16 @@ omejitev življenjskega cikla modela. Ne ponavljajte slepo: najprej preberite ne
 
 | Parameter | Privzeto v predlogi | Pomen |
 |---|---|---|
-| `projectName` | Obvezno (`retail` v datoteki parametrov) | 3–10 malih črk/številk |
+| `projectName` | Obvezno (`retail` v datoteki parametrov) | 3–10 malih črk/števk |
 | `location` | Lokacija skupine virov | Primarna regija (`eastus2` v datoteki parametrov) |
-| `secondaryLocation` | `westus2` | Regija računa mini modela |
+| `secondaryLocation` | `westus3` | Regija računa za mini model |
 | `tertiaryLocation` | `francecentral` | Regija računa za vdelave |
-| `graderLocation` | Primarna regija | Regija neodvisnega računa graderja |
-| `environmentName` | `dev` | `dev`, `staging` ali `prod`; samo ime, ne stikalo za omilitev |
-| `deploymentMode` | `standard` | Izbira SKU/zmogljivosti |
-| `enableMultiRegion` | `true` | Dodaj sekundarni in račune za vdelave |
-| `enableMonitoring` | `true` | Dodaj Insights/ delovni prostor in zbiranje dnevnikov okolja |
-| `enableSecurity` | `true` | Ustvari samo prazen zaklad z omogočenim RBAC |
+| `graderLocation` | Primarna regija | Regija neodvisnega računa ocenjevalnika |
+| `environmentName` | `dev` | `dev`, `staging`, ali `prod`; samo ime, ne možnost za varnostno utrjevanje |
+| `deploymentMode` | `standard` | SKU/izbira zmogljivosti |
+| `enableMultiRegion` | `true` | Dodaj sekundarne račune in račune za vdelave |
+| `enableMonitoring` | `true` | Dodaj Insights/delovni prostor in zbiranje dnevnikov okolja |
+| `enableSecurity` | `true` | Ustvari samo prazen trezor z omogočenim RBAC |
 
 Zavajajoči parameter `openAiApiVersion` je bil odstranjen: različica API podatkovne ravni
 ne nadzoruje različic ARM virov ali modelov. Pari imena/različice modelov
@@ -163,24 +177,36 @@ curl --fail-with-body "$ROUTER_URL"
 Pričakovana stran HTTP 200 hello-world, **ne odziv klepeta**. HTTP napaka
 ne šteje kot uspešna verifikacija.
 
-Za preizkus dejanskega primarnega modela (zaračunljivo):
+Če želite preizkusiti vse štiri uvedbe modelov z **izključno sintetičnimi vhodi** (plačljivo),
+uporabite preverjevalnik smoke testov brez gesla. Vaša prijavljena identiteta potrebuje vlogo za izvajanje sklepanja
+na primer **Cognitive Services OpenAI User**, z obsegom, omejenim na nove račune, ali
+njihovo namensko skupino. Samo dovoljenje za upravljalno ravnino ne omogoča sklepanja z modelom
+Predloga vam te vloge ne dodeli.
 
 ```bash
-OPENAI_ENDPOINT=$(az deployment group show -g "$RG" -n "$DEPLOYMENT" \
-  --query properties.outputs.openAiEndpointPrimary.value -o tsv)
-OPENAI_NAME=$(az cognitiveservices account list -g "$RG" \
-  --query "[?kind=='OpenAI' && contains(name, '-openai-primary-')].name | [0]" -o tsv)
-OPENAI_KEY=$(az cognitiveservices account keys list -g "$RG" -n "$OPENAI_NAME" \
-  --query key1 -o tsv)
-curl --fail-with-body \
-  "${OPENAI_ENDPOINT%/}/openai/deployments/gpt-4.1-chat/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" -H "api-key: $OPENAI_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello"}],"max_tokens":20}'
-unset OPENAI_KEY
+python3 verify_inference.py \
+  --subscription "$SUBSCRIPTION_ID" \
+  --resource-group "$RG"
 ```
 
-Pričakovano: JSON z `choices` in `usage`. Ime uvajanja je
-`gpt-4.1-chat`, ne osnovno ime modela `gpt-4.1`.
+To zaženite iz tega vzorčnega imenika po **večregijski** uvedbi. En
+enoregijski hitri začetek namenoma preskoči inventar in vdelave, zato ta
+ne more opraviti tega preverjanja s štirimi uvedbami. Nastavite `SUBSCRIPTION_ID` in `RG` zaupno;
+njihovih vrednosti ali izpisa uvedbe ne vključujte v repozitorij.
+
+Pričakovano: zaključen pogovor/inventar/ocenjevalnik preveri pozitivno porabo žetonov in
+dva končna, neničelna vektorja vdelav z 1,536 dimenzijami. Preverjanje inventarja uporablja
+izmišljen izdelek in preveri njegovo SKU-oznako. Preverjevalnik uporablja kratkožive žetone Entra
+v pomnilniku, nikoli ne pridobiva ključev API, zavrača preusmeritve in ne
+izpisuje končnih točk, identifikatorjev virov, besedila modela ali vrednosti vdelav.
+
+Zahteve Responses nastavijo `store: false`; to ne izklopi veljavnih pravil Azure glede
+beleženja storitev ali spremljanja zlorab. Azure prejme sintetične preizkusne
+zahteve, pri čemer lahko `GlobalStandard` obdelava poteka zunaj regije računa.
+Žetoni za sklepanje se štejejo v omejitev izhoda; nepopoln odgovor pomeni
+neuspešno preverjanje, ne pa uspešen preizkus, ki preverja samo HTTP. To so preizkusi delovanja ob uvedbi,
+ne pa dokaz, da so implementirani agent, integracija inventarja, cevovod za pridobivanje podatkov
+ali preklop v primeru odpovedi med regijami.
 
 ## 🔧 Po uvajanju: Naslednji koraki
 
@@ -202,16 +228,21 @@ Oglejte si [osnutek arhitekture](../retail-scenario.md) za meje oblikovanja.
 
 ## Odpravljanje težav in varnostne meje
 
-- **Model ni na voljo:** preverite model/različico/SKU, regijo in kvoto naročnine;
-  skripta ne preverja katalogov modelov vnaprej.
-- **Nadzor je onemogočen:** cilj dnevnika okolja je `none`, ne
+- **Model ni na voljo:** posodobite model/različico/SKU in regijo skupaj. Skript
+  se ustavi pred ustvarjanjem virov, če življenjskega cikla, SKU-ja ali kvote ni mogoče potrditi.
+  Neposredni `az deployment` ukazi obidejo predhodno preverjanje modela v skriptu.
+- **Regionalna zmogljivost Search:** `InsufficientResourcesAvailable` se lahko pojavi celo
+  po uspešnem preverjanju ARM. Preglejte neuspešno operacijo uvedbe; preverjanja kvot za model
+  ne rezervirajo zmogljivosti Search. Uporabite odobreno podprto regijo
+  ali poskusite znova šele po spremembi zmogljivosti ter odstranite delno ustvarjene preskusne vire.
+- **Spremljanje je onemogočeno:** cilj dnevnika okolja je `none`, ne pa
   neveljavna prazna konfiguracija Log Analytics.
-- **Samo nadomestna mesta:** `/chat`, ocenjevanje agentov in vnosi datotek ne obstajajo.
-- **Omrežje/identiteta:** javni končni točki in lokalna avtentikacija sta omogočeni.
+- **Samo nadomestna mesta:** `/chat`, vrednotenje agenta in vnos datotek ne obstajajo.
+- **Omrežje/identiteta:** javne končne točke in lokalno preverjanje pristnosti so omogočeni.
   Samo omogočanje RBAC za Key Vault ne ustvari dodelitev vlog ali identitet.
-- **Produkcija:** dodajte avtentikacijo, določene identitete, upravljanje skrivnosti,
-  zasebno omrežje, kjer je primerno, zasnovo razpoložljivosti in operativne preizkuse.
-  Računi modelov na več regijah sami ne zagotavljajo nadomestne rešitve.
+- **Produkcija:** dodajte preverjanje pristnosti, identitete z omejenim obsegom, upravljanje skrivnosti,
+  zasebno omrežje, kjer je to primerno, zasnovo razpoložljivosti in operativne preskuse.
+  Večregionalni računi modelov sami po sebi ne zagotavljajo preklopa ob odpovedi.
 
 ## Čiščenje
 

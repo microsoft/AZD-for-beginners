@@ -1,54 +1,61 @@
-# Vaš prvi projekt - praktični vodič
+# Vaš prvi projekt – praktični vodič
 
-**Navigacija po poglavjih:**
+**Krmarjenje po poglavjih:**
 - **📚 Domača stran tečaja**: [AZD za začetnike](../../README.md)
-- **📖 Trenutno poglavje**: Poglavje 1 - Osnove in hiter začetek
+- **📖 Trenutno poglavje**: 1. poglavje – osnove in hiter začetek
 - **⬅️ Prejšnje**: [Namestitev in nastavitev](installation.md)
-- **➡️ Naslednje**: [Prinesi svojo aplikacijo](bring-your-own-app.md)
-- **🚀 Naslednje poglavje**: [Poglavje 2: AI-First razvoj](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Naslednje**: [Uporabite svojo aplikacijo](bring-your-own-app.md)
+- **🚀 Naslednje poglavje**: [2. poglavje: Razvoj z umetno inteligenco na prvem mestu](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Uvod
 
-Dobrodošli v vaš prvi projekt z Azure Developer CLI! Postavili boste aplikacijo todo z React sprednjim delom, Node.js API-jem in Azure Cosmos DB. Predloga ohranja zgodovinsko ime `todo-nodejs-mongo`; njena trenutna infrastruktura uporablja Cosmos DB za NoSQL, zato preglejte preneseni README in `infra/` namesto, da iz imena sklepate o API-ju baze podatkov.
+Dobrodošli pri svojem prvem projektu Azure Developer CLI! Razmestili boste aplikacijo za opravila s čelnim delom React, API-jem Node.js in Azure Cosmos DB. Predloga ohranja zgodovinsko ime `todo-nodejs-mongo`; njena trenutna infrastruktura uporablja Cosmos DB za NoSQL, zato preglejte preneseni README in `infra/` namesto da bi na podlagi imena sklepali o API-ju zbirke podatkov.
 
-> Pregledano v skladu z `azd 1.37.2` in javno predlogo novembra 2026. Spodnji primeri uporabljajo Bash; za izločanje JSON je potreben tudi `jq`. Implementacije Azure povzročajo stroške in med tem pregledom niso bile izvedene.
+> Pregledano glede na `azd 1.37.2` in javno predlogo novembra 2026. Spodnji primeri uporabljajo Bash; za pridobivanje podatkov iz JSON-a potrebujete tudi `jq`. Uvajanje virov v Azure povzroča stroške, med tem pregledom pa uvajanje ni bilo izvedeno.
+
+> **Obvestilo o arhivirani predlogi (2026-12-10):** Zunanja `todo-*` skladišča
+> v tem zgodovinskem vodiču so zdaj arhivirana. Združljivost njihovih odvisnosti z okolji/izvajanja
+> ni preverjena s trenutnimi vzorčnimi preizkusi tega tečaja. Za prvo uvajanje z vzdrževano predlogo
+> sledite vodiču za
+> [lokalni API Flask](../../examples/container-app/simple-flask-api/README.md).
+> Spodnjih ukazov za starejšo predlogo ne obravnavajte kot trenutno priporočeno pot.
 
 ## Cilji učenja
 
-Z zaključkom tega vodiča boste:
-- Obvladali postopek inicializacije projekta azd s pomočjo predlog
-- Razumeli strukturo projekta Azure Developer CLI in konfiguracijske datoteke
-- Izvedli popolno implementacijo aplikacije v Azure z zagotavljanjem infrastrukture
-- Uporabili strategije za posodobitve in ponovno implementacijo aplikacije
-- Upravljali več okolij za razvoj in testiranje
-- Uporabili prakse čiščenja virov in upravljanja stroškov
+Po zaključku tega vodiča boste znali:
+- obvladati potek inicializacije projekta azd s predlogami
+- razumeti strukturo projekta Azure Developer CLI in konfiguracijske datoteke
+- izvesti celotno uvajanje aplikacije v Azure, vključno z zagotavljanjem infrastrukture
+- izvajati posodobitve aplikacije in strategije ponovnega uvajanja
+- upravljati več okolij za razvoj in pripravo
+- uporabljati prakse čiščenja virov in upravljanja stroškov
 
-## Rezultati učenja
+## Učni izidi
 
-Po zaključku boste sposobni:
-- Neodvisno inicializirati in konfigurirati projekte azd iz predlog
-- Učinkovito navigirati po strukturah projektov azd in jih spreminjati
-- Implementirati aplikacije polnega sklada v Azure z enim ukazom
-- Reševati pogoste napake pri implementaciji in težave z avtentikacijo
-- Upravljati več okolij Azure za različne faze implementacije
-- Uvesti nenehne poteke dela za implementacijo posodobitev aplikacij
+Po zaključku boste znali:
+- samostojno inicializirati in konfigurirati projekte azd iz predlog
+- učinkovito krmariti po strukturah projektov azd in jih spreminjati
+- z enojnimi ukazi uvajati aplikacije s čelnim in zalednim delom v Azure
+- odpravljati pogoste težave pri uvajanju in preverjanju pristnosti
+- upravljati več okolij Azure za različne faze uvajanja
+- izvajati poteke neprekinjenega uvajanja za posodobitve aplikacij
 
 ## Začetek
 
 ### Kontrolni seznam predpogojev
-- ✅ Azure Developer CLI nameščen ([Navodila za namestitev](installation.md))
-- ✅ Opravljena avtentikacija AZD z `azd auth login`
-- ✅ Git nameščen na vašem sistemu
-- ✅ Node.js 22 LTS (ali podprta različica zahtevana s predlogo)
+- ✅ Nameščen Azure Developer CLI ([Navodila za namestitev](installation.md))
+- ✅ Opravljeno preverjanje pristnosti AZD z `azd auth login`
+- ✅ V sistemu je nameščen Git
+- ✅ Node.js 22 LTS (ali podprta različica, ki jo zahteva prenesena predloga)
 - ✅ Visual Studio Code (priporočeno)
 
-Pred nadaljevanjem zaženite validator nastavitev iz korenskega imenika repozitorija:
+Preden nadaljujete, zaženite preverjevalnik nastavitve iz korenske mape skladišča:
 
 **Windows:** `./validate-setup.ps1`
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Preverite svojo nastavitev
+### Preverite nastavitev
 ```bash
 # Check azd installation
 azd version
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### Preverite opcijsko avtentikacijo Azure CLI
+### Preverite izbirno preverjanje pristnosti Azure CLI
 
 ```bash
 az account show
@@ -70,7 +77,7 @@ node --version
 
 ## 1. korak: Izberite in inicializirajte predlogo
 
-Začnimo s priljubljeno predlogo aplikacije todo, ki vključuje React sprednji del in Node.js API zadnji del.
+Začnimo s priljubljeno predlogo aplikacije za opravila, ki vključuje čelni del React in zaledni API Node.js.
 
 ```bash
 # Browse available templates
@@ -88,14 +95,14 @@ azd init --template todo-nodejs-mongo .
 ```
 
 ### Kaj se je pravkar zgodilo?
-- Predloga je bila prenesena v vaš lokalni imenik
+- Koda predloge je bila prenesena v lokalno mapo
 - Ustvarjena je bila datoteka `azure.yaml` z definicijami storitev
-- Nastavljena je bila infrastruktura v imeniku `infra/`
+- Koda infrastrukture je bila pripravljena v mapi `infra/` directory
 - Ustvarjena je bila konfiguracija okolja
 
 ## 2. korak: Raziščite strukturo projekta
 
-Poglejmo, kaj je azd ustvaril za nas:
+Oglejmo si, kaj je azd ustvaril za nas:
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Videli boste:
+Videti bi morali:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,31 +135,31 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Ključne datoteke, ki jih je treba razumeti
+### Pomembne datoteke, ki jih morate poznati
 
-**azure.yaml** - Srce vašega azd projekta:
+**azure.yaml** – jedro vašega projekta azd:
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - Definicija infrastrukture:
+**infra/main.bicep** – definicija infrastrukture:
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## 3. korak: Prilagodite svoj projekt (neobvezno)
+## 3. korak: Prilagodite projekt (Izbirno)
 
-Pred implementacijo lahko prilagodite aplikacijo:
+Pred uvajanjem lahko prilagodite aplikacijo:
 
-### Spremenite sprednji del
+### Spremenite čelni del
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
 ```
 
-Naredite enostavno spremembo:
+Naredite preprosto spremembo:
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Ti dve prilagojeni vrednosti prikazujeta samo lokalno shranjevanje. Osnovna predloga ne uporablja `WEBSITE_TITLE` ali `API_VERSION`, zato ne spreminjata aplikacije. Jasna sprememba vira zgoraj spremeni prikazano naslovno vrstico.
+Ti dve vrednosti po meri dokazujeta samo lokalno shranjevanje. Osnovna predloga ne uporablja `WEBSITE_TITLE` niti `API_VERSION`, zato na aplikacijo ne vplivata. Zgoraj navedeno izrecno urejanje izvorne kode spremeni prikazani naslov.
 
-## 4. korak: Implementirajte na Azure
+## 4. korak: Uvedite v Azure
 
-Zdaj pa razburljiv del - implementirajte vse v Azure!
+Zdaj pa še najzanimivejši del – uvedite vse v Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### Kaj se dogaja med implementacijo?
+### Kaj se dogaja med uvajanjem?
 
-Potek dela zagotavlja infrastrukturo in pakira/implementira kodo. Natančen vrstni red je mogoče prilagoditi preko `workflows.up` v `azure.yaml`; ta predloga določa najprej zagotavljanje, nato implementacijo. Ne zanašajte se na enoten univerzalni vrstni red faz za vse predloge.
+Potek zagotovi infrastrukturo in zapakira kodo ter jo/uvede. Natančno zaporedje je mogoče prilagoditi z nastavitvami `workflows.up` v `azure.yaml`; ta predloga določa najprej zagotavljanje virov, nato uvajanje. Ne predpostavljajte, da je vrstni red faz enak za vse predloge.
 
-### Pričakovani izhod
+### Pričakovani rezultat
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## 5. korak: Preizkusite svojo aplikacijo
+## 5. korak: Preizkusite aplikacijo
 
-### Dostop do vaše aplikacije
-Kliknite na URL, ki je prikazan v izhodu implementacije, ali ga pridobite kadarkoli:
+### Odprite aplikacijo
+Kliknite URL, prikazan v izhodu uvajanja, ali ga kadar koli pridobite z ukazom:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Preizkusite aplikacijo Todo
-1. **Dodajte nalogo** - Kliknite "Dodaj Todo" in vnesite opravilo
-2. **Označite kot opravljeno** - Označite dokončane naloge
-3. **Izbrišite naloge** - Odstranite nenamerne todo-je
+### Preizkusite aplikacijo za opravila
+1. **Dodajte opravilo** – kliknite »Add Todo« in vnesite opravilo
+2. **Označite kot dokončano** – označite dokončana opravila
+3. **Izbrišite opravila** – odstranite opravila, ki jih ne potrebujete več
 
-### Spremljajte svojo aplikacijo
+### Spremljajte aplikacijo
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Preverite svojo implementacijo
+### ✅ Preverite uvajanje
 
-Pred nadaljevanjem preverite ta hitri kontrolni seznam, da potrdite, da vse dejansko deluje—ne domnevajte, da "implementacija je uspela" pomeni "aplikacija deluje":
+Pred nadaljevanjem preverite ta kratek seznam in se prepričajte, da vse res deluje – ne predpostavljajte, da »uvajanje je uspelo« pomeni tudi »aplikacija deluje«:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,17 +254,17 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**Implementacija je preverjena, če:**
-- ✅ `azd show` navaja dosegljivi naslov URL končne točke
+**Uvajanje je preverjeno, ko:**
+- ✅ `azd show` izpiše dosegljiv URL končne točke
 - ✅ URL se v brskalniku odpre brez napak
-- ✅ Osnovne funkcije delujejo (dodaj/opravi/izbriši todo)
-- ✅ `azd monitor --logs` prikazuje dohodne zahteve brez nepričakovanih napak
+- ✅ Ključne funkcije delujejo (dodajanje/dokončanje/brisanje opravila)
+- ✅ `azd monitor --logs` prikaže prejete zahteve brez nepričakovanih napak
 
-Če kateri koli pregled spodleti, pojdite na [Poglavje 7: Reševanje težav](../chapter-07-troubleshooting/README.md).
+Če katero od preverjanj ne uspe, odprite [7. poglavje: Odpravljanje težav](../chapter-07-troubleshooting/README.md).
 
-## 6. korak: Naredite spremembe in ponovno implementirajte
+## 6. korak: Spremenite in znova uvedite aplikacijo
 
-Naredimo spremembo in si poglejmo, kako enostavno je posodobiti:
+Spremenimo nekaj in si oglejmo, kako preprosto je posodobiti aplikacijo:
 
 ### Spremenite API
 ```bash
@@ -265,13 +272,13 @@ Naredimo spremembo in si poglejmo, kako enostavno je posodobiti:
 code src/api/src/routes/lists.ts
 ```
 
-Dodajte lastni odzivni header:
+Dodajte glavo odgovora po meri:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Implementirajte samo spremembe kode
+### Uvedite samo spremembe kode
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## 7. korak: Upravljanje več okolij
+## 7. korak: Upravljajte več okolij
 
-Ustvarite testno okolje za preizkušanje sprememb pred produkcijo:
+Ustvarite pripravljalno okolje za preizkušanje sprememb pred produkcijo:
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## 8. korak: Očistite vire
+## 8. korak: Počistite vire
 
-Ko končate z eksperimentiranjem, očistite vire, da se izognete stalnim stroškom:
+Ko končate preizkušanje, počistite vire, da se izognete nadaljnjim stroškom:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,23 +329,23 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Klasična aplikacija proti aplikaciji z AI: Enak potek dela
+## Klasična aplikacija v primerjavi z aplikacijo z umetno inteligenco: enak potek dela
 
-Pravkar ste implementirali tradicionalno spletno aplikacijo. Kaj pa, če bi želeli namesto tega implementirati aplikacijo z AI – na primer klepetalno aplikacijo, podprto z Microsoft Foundry modeli?
+Pravkar ste uvedli tradicionalno spletno aplikacijo. Kaj pa, če bi namesto nje želeli uvesti aplikacijo z umetno inteligenco – na primer klepetalno aplikacijo, ki uporablja modele Microsoft Foundry?
 
-Dobra novica: **potek dela je identičen.**
+Dobra novica: **potek dela je enak.**
 
-| Korak | Klasična Todo aplikacija | AI klepetalna aplikacija |
-|------|-------------------------|---------------------------|
-| Inicializacija (prazni imenik) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| Avtentikacija | `azd auth login` | `azd auth login` |
-| Implementacija | `azd up` | `azd up` |
+| Korak | Klasična aplikacija za opravila | Aplikacija za klepet z UI |
+|------|-----------------|-------------|
+| Inicializacija (prazna mapa) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
+| Preverjanje pristnosti | `azd auth login` | `azd auth login` |
+| Uvajanje | `azd up` | `azd up` |
 | Spremljanje | `azd monitor` | `azd monitor` |
 | Čiščenje | `azd down --force --purge` | `azd down --force --purge` |
 
-Ukazi življenjskega cikla so enaki, vendar so predpogoji različni. AI predloga lahko zahteva dostop do modelov, regionalno kvoto, vnos podatkov in dodatne nastavitve. Pred implementacijo preberite njen README; `azd up` ne more zagotoviti manjkajočih dovoljenj ali kvot.
+Ukazi življenjskega cikla so enaki, vendar se predpogoji razlikujejo. Predloga za UI lahko zahteva dostop do modela, regionalno kvoto, vnos podatkov in dodatno konfiguracijo. Pred uvajanjem preberite njen README; `azd up` ne more zagotoviti manjkajočih dovoljenj ali kvote.
 
-To je osnovno načelo azd: **en potek dela, kateri koli delovni nabor.** Veščine, ki ste jih vadili v tem vodiču – inicializacija, implementacija, spremljanje, ponovna implementacija in čiščenje – veljajo enako za aplikacije AI in agente.
+To je osrednje načelo azd: **en potek dela za katero koli vrsto obremenitve.** Veščine, ki ste jih vadili v tem vodiču – inicializacija, uvajanje, spremljanje, ponovno uvajanje in čiščenje – veljajo enako za aplikacije in agente z umetno inteligenco.
 
 ---
 
@@ -346,16 +353,16 @@ To je osnovno načelo azd: **en potek dela, kateri koli delovni nabor.** Vešči
 
 Čestitamo! Uspešno ste:
 - ✅ Inicializirali projekt azd iz predloge
-- ✅ Raziščili strukturo projekta in ključne datoteke
-- ✅ Implementirali celostno aplikacijo v Azure
-- ✅ Naredili spremembe kode in ponovno implementirali
+- ✅ Raziščite strukturo projekta in ključne datoteke
+- ✅ Uvedli aplikacijo s čelnim in zalednim delom v Azure
+- ✅ Spremenili kodo in aplikacijo znova uvedli
 - ✅ Upravljali več okolij
-- ✅ Očistili vire
+- ✅ Počistili vire
 
-## 🎯 Vadbeni testi za preverjanje veščin
+## 🎯 Vaje za preverjanje znanja
 
-### Vaja 1: Implementirajte drugo predlogo (15 minut)
-**Cilj**: Pokažite obvladovanje azd init in poteka implementacije
+### Vaja 1: Uvedite drugo predlogo (15 minut)
+**Cilj**: Pokažite, da obvladate azd init in potek uvajanja
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Kriteriji uspeha:**
-- [ ] Aplikacija se implementira brez napak
-- [ ] Do aplikacije je mogoče dostopati preko URL v brskalniku
-- [ ] Aplikacija deluje pravilno (dodaj/odstrani todo)
-- [ ] Vse vire ste uspešno očistili
+**Merila uspešnosti:**
+- [ ] Aplikacija se uvede brez napak
+- [ ] Do URL-ja aplikacije lahko dostopate v brskalniku
+- [ ] Aplikacija deluje pravilno (dodajanje/odstranjevanje opravil)
+- [ ] Vsi viri so bili uspešno počiščeni
 
 ### Vaja 2: Prilagodite konfiguracijo (20 minut)
-**Cilj**: Vadite lokalno shranjevanje vrednosti okolja brez zamenjave za konfiguracijo med izvajanjem
+**Cilj**: Vadite shranjevanje vrednosti lokalnega okolja, ne da bi ga zamenjali s konfiguracijo okolja izvajanja
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Kriteriji uspeha:**
-- [ ] Uspešno ustvarjeno lastno okolje
-- [ ] Nastavljene in dostopne so okoljske spremenljivke
+**Merila uspešnosti:**
+- [ ] Okolje po meri je bilo uspešno ustvarjeno
+- [ ] Spremenljivke okolja so nastavljene in jih je mogoče pridobiti
 - [ ] `azd env get-value APP_TITLE` izpiše `My Custom Todo App`
-- [ ] Lahko razložite, zakaj te vrednosti ne spreminjajo osnovne aplikacije, razen če jih koda/infrastruktura ne porabi
+- [ ] Znate pojasniti, zakaj te vrednosti ne spremenijo osnovne aplikacije, če jih koda/ali infrastruktura ne uporabljata
 
-### Vaja 3: Delovni tok za več okolij (25 minut)
-**Cilj**: Obvladajte upravljanje okolij in strategije implementacije
+### Vaja 3: Potek dela z več okolji (25 minut)
+**Cilj**: Obvladajte upravljanje okolij in strategije uvajanja
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Kriteriji uspeha:**
-- [ ] Ustvarjeni sta bili dva okolja z različnimi konfiguracijami
-- [ ] Oba okolja uspešno implementirana
+**Merila uspešnosti:**
+- [ ] Ustvarjeni sta dve okolji z različnima konfiguracijama
+- [ ] Obe okolji sta bili uspešno uvedeni
 - [ ] Med okolji lahko preklapljate z uporabo `azd env select`
-- [ ] Okoljske spremenljivke se razlikujejo med okolji
-- [ ] Obe okolji uspešno očiščeni
+- [ ] Spremenljivke okolja se med okolji razlikujejo
+- [ ] Obe okolji sta bili uspešno počiščeni
 
 ## 📊 Vaš napredek
 
-**Vloženi čas**: ~60-90 minut  
+**Porabljeni čas**: ~60–90 minut  
 **Pridobljene veščine**:
-- ✅ Inicializacija projekta na osnovi predlog
-- ✅ Zagotavljanje Azure virov
-- ✅ Poteki dela za implementacijo aplikacij
+- ✅ Inicializacija projektov na podlagi predlog
+- ✅ Zagotavljanje virov Azure
+- ✅ Poteki uvajanja aplikacij
 - ✅ Upravljanje okolij
 - ✅ Upravljanje konfiguracije
 - ✅ Čiščenje virov in upravljanje stroškov
 
-**Naslednja stopnja**: Pripravljeni ste na [Vodnik za konfiguracijo](../chapter-03-configuration/configuration.md) za napredne vzorce konfiguracije!
+**Naslednja stopnja**: Pripravljeni ste na [Vodič za konfiguracijo](../chapter-03-configuration/configuration.md) za učenje naprednih vzorcev konfiguracije!
 
-## Reševanje pogostih težav
+## Odpravljanje pogostih težav
 
-### Napake avtentikacije
+### Napake pri preverjanju pristnosti
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Napake implementacije
+### Neuspešno uvajanje
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,13 +490,13 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Konflikti imen virov
+### Spori imen virov
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Težave s porti/omrežjem
+### Vrata/Težave z omrežjem
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
@@ -498,18 +505,18 @@ netstat -an | grep :3100
 
 ## Naslednji koraki
 
-Zdaj, ko ste zaključili prvi projekt, raziščite te napredne teme:
+Zdaj, ko ste zaključili svoj prvi projekt, raziščite te napredne teme:
 
 ### 1. Prilagodite infrastrukturo
 - [Infrastruktura kot koda](../chapter-04-infrastructure/provisioning.md)
-- [Dodajte infrastrukturo baze podatkov](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+- [Dodajte infrastrukturo zbirke podatkov](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. Nastavite CI/CD
-- [Vodnik za implementacijo](../chapter-04-infrastructure/deployment-guide.md) - Popolni poteki CI/CD
-- [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Konfiguracija cevovoda
+- [Vodič za uvajanje](../chapter-04-infrastructure/deployment-guide.md) – popolni poteki CI/CD
+- [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) – konfiguracija cevovoda
 
 ### 3. Najboljše prakse za produkcijo
-- [Vodnik za implementacijo](../chapter-04-infrastructure/deployment-guide.md) - Varnost, zmogljivost in spremljanje
+- [Vodič za uvajanje](../chapter-04-infrastructure/deployment-guide.md) – varnost, zmogljivost in spremljanje
 
 ### 4. Raziščite več predlog
 ```bash
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Dodani viri
+## Dodatni viri
 
-### Učni materiali
+### Gradiva za učenje
 - [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Center arhitekture Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Dobro zasnovan okvir Azure](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Center za arhitekturo Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Ogrodje Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### Skupnost in podpora
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Skupnost razvijalcev Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [Azure Developer CLI na GitHubu](https://github.com/Azure/azure-dev)
+- [Skupnost Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+- [Stack Overflow – azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### Predloge in primeri
 - [Uradna galerija predlog](https://azure.github.io/awesome-azd/)
-- [Prispevki skupnosti](https://github.com/Azure/awesome-azd)
-- [Vir predloge Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [Prispevki skupnosti s predlogami](https://github.com/Azure/awesome-azd)
+- [Izvorna koda predloge za opravila](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Čestitamo za zaključek vašega prvega projekta azd!** Zdaj ste pripravljeni z zaupanjem graditi in uvajati izjemne aplikacije na Azure.
+**Čestitamo, zaključili ste svoj prvi projekt azd!** Zdaj ste pripravljeni samozavestno graditi in uvajati izjemne aplikacije v Azure.
 
 ---
 
-**Navigacija po poglavjih:**
+**Krmarjenje po poglavjih:**
 - **📚 Domača stran tečaja**: [AZD za začetnike](../../README.md)
-- **📖 Trenutno poglavje**: Poglavje 1 - Osnove in hiter začetek
+- **📖 Trenutno poglavje**: 1. poglavje – osnove in hiter začetek
 - **⬅️ Prejšnje**: [Namestitev in nastavitev](installation.md)
-- **➡️ Naslednje**: [Prinesi svojo aplikacijo](bring-your-own-app.md)
-- **🚀 Naslednje poglavje**: [Poglavje 2: AI-First razvoj](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ Naslednje**: [Uporabite svojo aplikacijo](bring-your-own-app.md)
+- **🚀 Naslednje poglavje**: [2. poglavje: Razvoj z umetno inteligenco na prvem mestu](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

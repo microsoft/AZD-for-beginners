@@ -1,293 +1,313 @@
-# Vodnik za učenje - Celoviti učni cilji
+# Učni priročnik – celoviti učni cilji
 
-**Navigacija učne poti**
-- **📚 Domov tečaja**: [AZD za začetnike](../README.md)
-- **📖 Začni z učenjem**: [Poglavje 1: Osnove in hiter začetek](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Sledenje napredku**: [Zaključek tečaja](../README.md#-course-completion--certification)
+**Navigacija po učni poti**
+- **📚 Domača stran tečaja**: [AZD za začetnike](../README.md)
+- **📖 Začnite se učiti**: [Poglavje 1: Osnove in hitri začetek](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Spremljanje napredka**: [Zaključek tečaja](../README.md#-course-completion--certification)
 
 ## Uvod
 
-Ta celovit vodnik za učenje ponuja strukturirane učne cilje, ključne koncepte, praktične vaje in ocenjevalne materiale, ki vam pomagajo obvladati Azure Developer CLI (azd). Uporabite ta vodnik za sledenje vašemu napredku in zagotovitev, da ste pokrili vse bistvene teme.
+Ta celoviti učni priročnik vsebuje strukturirane učne cilje, ključne koncepte, praktične vaje in gradivo za preverjanje znanja, ki vam bodo pomagali osvojiti Azure Developer CLI (azd). S tem priročnikom spremljajte svoj napredek in preverite, ali ste obravnavali vse bistvene teme.
 
-## Cilji učenja
+## Učni cilji
 
-Z dokončanjem tega vodnika boste:
-- Obvladali vse temeljne in napredne koncepte Azure Developer CLI
-- Razvili praktične spretnosti pri nameščanju in upravljanju Azure aplikacij
-- Pridobili samozavest pri odpravljanju težav in optimizaciji nameščanja
-- Razumeli prakse nameščanja pripravljene za produkcijo in varnostne vidike
+Po zaključku tega učnega priročnika boste:
+- obvladali vse temeljne in napredne koncepte orodja Azure Developer CLI
+- razvili praktične spretnosti za uvajanje aplikacij Azure in njihovo upravljanje
+- pridobili samozavest pri odpravljanju težav z uvajanjem in optimizaciji uvajanj
+- razumeli prakse uvajanja, pripravljene za produkcijo, in varnostne vidike
 
-## Izidi učenja
+## Učni izidi
 
-Po zaključku vseh razdelkov tega vodnika boste zmogli:
-- Načrtovati, nameščati in upravljati celotne arhitekture aplikacij z uporabo azd
-- Izvajati celovite strategije za spremljanje, varnost in optimizacijo stroškov
-- Samostojno odpraviti kompleksne težave pri nameščanju
-- Ustvarjati prilagojene predloge in prispevati v azd skupnost
+Po zaključku vseh razdelkov tega učnega priročnika boste znali:
+- načrtovati, uvajati in upravljati celovite arhitekture aplikacij z orodjem azd
+- izvajati celovite strategije za spremljanje, varnost in optimizacijo stroškov
+- samostojno odpravljati zapletene težave pri uvajanju
+- ustvarjati predloge po meri in prispevati k skupnosti azd
 
 ## Učna struktura v 8 poglavjih
 
-### Poglavje 1: Osnove in hiter začetek (1. teden)
-**Trajanje**: 30-45 minut | **Zahtevnost**: ⭐
+Uporabite [datirani vzorčni zapis preverjanja](../examples/VALIDATION.md) skupaj s
+tem priročnikom. Decembrska osnovna različica je **azd 1.40.2**; najmanjša zahtevana različica paketa Foundry pa je
+**1.37.0** in ne trditev o najnovejši različici. Preizkus delovanja je kratko preverjanje
+resnične delujoče storitve, na primer njenega zdravstvenega odziva. Uspešna gradnja
+sama po sebi ne dokazuje, da je bila storitev uvedena ali da deluje.
+
+Začnite z [učno potjo za lokalno aplikacijo](../examples/README.md#recommended-learning-path).
+Uporabljajte ustvarjene vhodne podatke in preverjanje pristnosti z identiteto Microsoft Entra, ne shranjenih ključev API
+ali resničnih podatkov strank. Maloprodajni ogrodni projekt in zunanji projekti imajo
+ločene omejitve glede izvedbe, omrežnih paketov in uvajanja; pri izbiri vaje se opirajte na
+zabeležene dokaze in ne predpostavljajte, da je vsak primer mogoče
+brez sprememb zagnati.
+
+### Poglavje 1: Osnove in hitri začetek (1. teden)
+**Trajanje**: 75–120 minut, vključno s prvim uvajanjem | **Zahtevnost**: ⭐
 
 #### Učni cilji
-- Razumeti temeljne pojme in terminologijo Azure Developer CLI
-- Uspešno namestiti in konfigurirati AZD na razvojni platformi
-- Namestiti svojo prvo aplikacijo s pomočjo obstoječe predloge
-- Učinkovito krmariti po AZD ukazni vrstici
+- Razumeti temeljne koncepte in izrazje orodja Azure Developer CLI
+- Uspešno namestiti in konfigurirati AZD na svoji razvojni platformi
+- Uvesti prvo aplikacijo z obstoječo predlogo
+- Učinkovito uporabljati vmesnik ukazne vrstice AZD
 
-#### Ključni koncepti za obvladovanje
-- Struktura AZD projekta in njegove sestavine (azure.yaml, infra/, src/)
-- Delovni tokovi nameščanja, ki temeljijo na predlogah
+#### Ključni koncepti, ki jih morate osvojiti
+- Struktura in komponente projekta AZD (azure.yaml, infra/, src/)
+- Poteki uvajanja na podlagi predlog
 - Osnove konfiguracije okolja
 - Upravljanje skupin virov in naročnin
 
 #### Praktične vaje
-1. **Preverjanje namestitve**: Namestite AZD in preverite z `azd version`
-2. **Prvo nameščanje**: Uspešno namestite predlogo todo-nodejs-mongo
-3. **Nastavitev okolja**: Konfigurirajte svoje prve spremenljivke okolja
-4. **Raziskovanje virov**: Krmarite po nameščenih virih v Azure portalu
+1. **Preverjanje namestitve**: Namestite AZD in preverite z ukazom `azd version`
+2. **Prvo uvajanje**: Uvedite [lokalni API Flask](../../../examples/container-app/simple-flask-api) ter preverite njegove odzive za stanje in operacije CRUD; ne začnite z arhiviranimi predlogami opravil
+3. **Nastavitev okolja**: Konfigurirajte prve spremenljivke okolja
+4. **Raziskovanje virov**: V portalu Azure si oglejte uvedene vire
+5. **Razvojno okolje**: Preverite `azd version` v [razvojnem vsebniku](../docs/chapter-01-foundation/dev-containers.md); razlikujte med uspešno gradnjo slike ter nastavitvijo po ustvarjanju in interaktivnim zagonom
+6. **Preverjanje čiščenja**: Preglejte `azd down` za izbrano okolje in potrdite, da so njegovi viri odstranjeni; projektov, ki jih ponovno uporabljate, ne izbrišite ali izpraznite samodejno
 
-#### Vprašanja za ocenjevanje
-- Kateri so osnovni sestavni deli AZD projekta?
-- Kako inicializirate nov projekt iz predloge?
+#### Vprašanja za preverjanje znanja
+- Katere so temeljne komponente projekta AZD?
+- Kako na podlagi predloge inicializirate nov projekt?
 - Kakšna je razlika med `azd up` in `azd deploy`?
-- Kako upravljate več okolj z AZD?
+- Kako z orodjem AZD upravljate več okolij?
 
 ---
 
-### Poglavje 2: AI-prvi razvoj (2. teden)
-**Trajanje**: 4-5 ur vključno z delavnico | **Zahtevnost**: ⭐⭐
+### Poglavje 2: Razvoj z umetno inteligenco na prvem mestu (2. teden)
+**Trajanje**: 4–5 ur, vključno z delavnico | **Zahtevnost**: ⭐⭐
 
 #### Učni cilji
-- Integrirati Microsoft Foundry storitve z AZD delovnimi tokovi
-- Uporabiti GA `microsoft.foundry` paket z AZD 1.37.0+ za razvoj gostovanega agenta
-- Namestiti in konfigurirati AI-pogonjene aplikacije
-- Razumeti vzorce implementacije RAG (generiranje s podpiranjem z iskanjem)
-- Upravljati nameščanje in skaliranje AI modelov
+- Integrirati storitve Microsoft Foundry v poteke dela AZD
+- Uporabiti splošno razpoložljivi paket `microsoft.foundry` z orodjem AZD 1.37.0 ali novejšim za razvoj gostujočega agenta
+- Uvesti in konfigurirati aplikacije z umetno inteligenco
+- Razumeti RAG (generiranje z dopolnjevanjem z iskanjem) in vzorce implementacije
+- Upravljati uvajanje modelov umetne inteligence in njihovo prilagajanje
 
-#### Ključni koncepti za obvladovanje
-- Integracija Microsoft Foundry Models in upravljanje API
-- Konfiguracija AI iskanja in vektorsko indeksiranje
-- Strategije nameščanja modelov in načrtovanje zmogljivosti
-- Spremljanje AI aplikacij in optimizacija delovanja
-- Lokalni agent inspector v primerjavi z oblaki sledmi, nameščanjem izvorne kode in evaluacijskimi sredstvi v nadzoru različic
+#### Ključni koncepti, ki jih morate osvojiti
+- Integracija storitve Microsoft Foundry Models in upravljanje API-jev
+- Konfiguracija AI Search in vektorsko indeksiranje
+- Strategije uvajanja modelov in načrtovanje zmogljivosti
+- Spremljanje aplikacij z umetno inteligenco in optimizacija zmogljivosti
+- Local Agent Inspector v primerjavi z oblačnimi sledmi, uvajanjem izvorne kode in sredstvi za vrednotenje v nadzoru različic
 
 #### Praktične vaje
-1. **Nameščanje AI klepeta**: Namestite predlogo azure-search-openai-demo
-2. **Implementacija RAG**: Konfigurirajte indeksiranje in pridobivanje dokumentov
-3. **Konfiguracija modela**: Nastavite več AI modelov z različnimi nameni
-4. **Spremljanje AI**: Uvedite Application Insights za AI delovne obremenitve
-5. **GA gostovani agent**: Sledite [vodiču po gostovanem agentu](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); primerjajte lokalne in oblačne odzive, preglejte rezultat evalvacije in preverite lastništvo čiščenja
+1. **Klepet brez gesla**: Upoštevajte navodila za [lokalni vmesnik CLI za klepet](../../../examples/azure-openai-chat) za zagotovitev namenskih virov ter preverjanje sintetičnega odgovora in zgodovine pogovorov
+2. **Izbirni projekt RAG**: Pred indeksiranjem ustvarjenih dokumentov preglejte [načrt uvajanja za Search + OpenAI](../examples/VALIDATION.md#external-deployment-plan-search--openai-demo) ; gradnja slike zaledja ne potrjuje delovanja celotne aplikacije
+3. **Konfiguracija modelov**: Nastavite več modelov umetne inteligence za različne namene
+4. **Spremljanje umetne inteligence**: Za delovne obremenitve umetne inteligence uvedite Application Insights
+5. **Gostujoči agent v splošni razpoložljivosti**: Upoštevajte navodila v [vodiču za gostujočega agenta](../docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga); primerjajte lokalne in oblačne odzive, preglejte rezultat vrednotenja ter preverite, kdo je odgovoren za čiščenje
 
-#### Vprašanja za ocenjevanje
-- Kako konfigurirate Microsoft Foundry Models storitve v AZD predlogi?
-- Kateri so ključni sestavni deli RAG arhitekture?
-- Kako upravljate zmogljivost in skaliranje AI modelov?
-- Kateri metri spremljanja so pomembni za AI aplikacije?
-- Katere razširitve so vključene v `microsoft.foundry` in zakaj so ocene nameščene ločeno?
-- Zakaj lokalni testi agenta še vedno povzročajo stroške Azure modelov?
-- Kaj `azd down` pusti za sabo, ko ponovno uporabite obstoječi Foundry projekt?
+#### Vprašanja za preverjanje znanja
+- Kako v predlogi AZD konfigurirate storitve Microsoft Foundry Models?
+- Katere so ključne komponente arhitekture RAG?
+- Kako upravljate zmogljivost in prilagajanje modelov umetne inteligence?
+- Katere metrike spremljanja so pomembne za aplikacije z umetno inteligenco?
+- Katere razširitve so vključene v `microsoft.foundry`, in zakaj se vrednotenja namestijo ločeno?
+- Zakaj lokalni preizkusi agentov še vedno povzročajo stroške za modele Azure?
+- Kaj za seboj pusti ukaz `azd down` , ko ponovno uporabite obstoječi projekt Foundry?
+- Zakaj delujoč lokalni vmesnik CLI za klepet ne dokazuje, da je bila uvedena aplikacija z gostujočim agentom ali RAG?
 
 ---
 
-### Poglavje 3: Konfiguracija in overjanje (3. teden)
-**Trajanje**: 45-60 minut | **Zahtevnost**: ⭐⭐
+### Poglavje 3: Konfiguracija in preverjanje pristnosti (3. teden)
+**Trajanje**: 90–150 minut, vključno z integracijsko vajo | **Zahtevnost**: ⭐⭐
 
 #### Učni cilji
-- Obvladati strategije konfiguracije in upravljanja okolij
-- Uvesti varne vzorce overjanja in upravljane identitete
+- Obvladati strategije konfiguriranja in upravljanja okolij
+- Izvajati varne vzorce preverjanja pristnosti in upravljano identiteto
 - Organizirati vire z ustreznimi pravili poimenovanja
-- Konfigurirati nameščanja v več okoljih (razvoj, testiranje, produkcija)
+- Konfigurirati uvajanje v več okoljih (dev, staging, prod)
 
-#### Ključni koncepti za obvladovanje
-- Hierarhija okolij in prednostna konfiguracija
-- Overjanje z upravljano identiteto in storitvenim glavnim računom
-- Integracija Key Vault za upravljanje skrivnosti
+#### Ključni koncepti, ki jih morate osvojiti
+- Hierarhija okolij in prednostni vrstni red konfiguracij
+- Upravljana identiteta in preverjanje pristnosti z glavnim imenom storitve
+- Integracija storitve Key Vault za upravljanje skrivnosti
 - Upravljanje parametrov, specifičnih za okolje
 
 #### Praktične vaje
-1. **Nastavitev več okolj**: Konfigurirajte razvojno, testno in produkcijsko okolje
-2. **Varnostna konfiguracija**: Uvedite overjanje z upravljano identiteto
-3. **Upravljanje skrivnosti**: Integrirajte Azure Key Vault za občutljive podatke
-4. **Upravljanje parametrov**: Ustvarite konfiguracije za posamezna okolja
+1. **Nastavitev več okolij**: Konfigurirajte okolja dev, staging in prod
+2. **Konfiguracija varnosti**: Uvedite preverjanje pristnosti z upravljano identiteto
+3. **Upravljanje skrivnosti**: Za občutljive podatke integrirajte Azure Key Vault
+4. **Upravljanje parametrov**: Ustvarite konfiguracije, specifične za okolje
 
-#### Vprašanja za ocenjevanje
-- Kako konfigurirate različna okolja z AZD?
-- Kakšne so prednosti uporabe upravljane identitete pred storitvenimi glavnimi računi?
+#### Vprašanja za preverjanje znanja
+- Kako z orodjem AZD konfigurirate različna okolja?
+- Katere so prednosti uporabe upravljane identitete namesto glavnih imen storitev?
 - Kako varno upravljate skrivnosti aplikacije?
-- Kakšna je hierarhija konfiguracije v AZD?
+- Kakšna je hierarhija konfiguracij v orodju AZD?
 
 ---
 
-### Poglavje 4: Infrastruktura kot koda in nameščanje (4.-5. teden)
-**Trajanje**: 1-1,5 ure | **Zahtevnost**: ⭐⭐⭐
+### Poglavje 4: Infrastruktura kot koda in uvajanje (4.–5. teden)
+**Trajanje**: 2–3 ure branja; za uvajanje namenite dodaten čas | **Zahtevnost**: ⭐⭐⭐
 
 #### Učni cilji
-- Ustvariti in prilagoditi Bicep predloge infrastrukture
-- Uvesti napredne vzorce nameščanja in delovne tokove
+- Ustvarjati in prilagajati infrastrukturne predloge Bicep
+- Izvajati napredne vzorce uvajanja in poteke dela
 - Razumeti strategije zagotavljanja virov
 - Načrtovati razširljive arhitekture z več storitvami
 
-- Namestiti kontejnerizirane aplikacije z Azure Container Apps in AZD
+- Uvajati vsebniške aplikacije z orodjema Azure Container Apps in AZD
 
 
-#### Ključni koncepti za obvladovanje
-- Struktura Bicep predlog in najboljše prakse
-- Odvisnosti virov in zaporedje nameščanja
-- Datoteke s parametri in modularnost predlog
-- Prilagojeni hooks in avtomatizacija nameščanja
-- Vzorce nameščanja kontejnerskih aplikacij (hiter začetek, produkcija, mikroservisi)
+#### Ključni koncepti, ki jih morate osvojiti
+- Struktura predlog Bicep in najboljše prakse
+- Odvisnosti med viri in vrstni red uvajanja
+- Datoteke parametrov in modularnost predlog
+- Kavlji po meri in avtomatizacija uvajanja
+- Vzorci uvajanja aplikacij v vsebnikih (hitri začetek, produkcija, mikrostoritve)
 
 #### Praktične vaje
-1. **Ustvarjanje prilagojene predloge**: Zgradite predlogo aplikacije z več storitvami
-2. **Obvladovanje Bicepa**: Ustvarite modularne, ponovno uporabne infrastrukturne komponente
-3. **Avtomatizacija nameščanja**: Uvedite hooks pred in po nameščanju
-4. **Oblikovanje arhitekture**: Namestite kompleksno mikroservisno arhitekturo
-5. **Nameščanje kontejnerske aplikacije**: Namestite primere [Preprost Flask API](../../../examples/container-app/simple-flask-api) in [Mikroservisne arhitekture](../../../examples/container-app/microservices) z uporabo AZD
+1. **Ustvarjanje predloge po meri**: Izdelajte predlogo za aplikacijo z več storitvami
+2. **Obvladovanje Bicep**: Ustvarite modularne infrastrukturne komponente za večkratno uporabo
+3. **Avtomatizacija uvajanja**: Izvajajte kavlje pred uvajanjem/in po njem
+4. **Načrtovanje arhitekture**: Uvedite zapleteno arhitekturo mikrostoritev
+5. **Uvajanje aplikacije v vsebniku**: Uvedite primere [preprostega API-ja Flask](../../../examples/container-app/simple-flask-api) in [arhitekture mikrostoritev](../../../examples/container-app/microservices) z orodjem AZD
 
-#### Vprašanja za ocenjevanje
-- Kako ustvarite prilagojene Bicep predloge za AZD?
-- Katere so najboljše prakse za organizacijo kode infrastrukture?
-- Kako ravnate z odvisnostmi virov v predlogah?
-- Kateri vzorci nameščanja podpirajo posodobitve brez izpadov?
+#### Vprašanja za preverjanje znanja
+- Kako ustvarite predloge Bicep po meri za AZD?
+- Katere so najboljše prakse za organizacijo infrastrukturne kode?
+- Kako v predlogah obravnavate odvisnosti med viri?
+- Kateri vzorci uvajanja podpirajo posodobitve brez izpada delovanja?
 
 ---
 
-### Poglavje 5: Večagentne AI rešitve (6.-7. teden)
-**Trajanje**: 2-3 ure | **Zahtevnost**: ⭐⭐⭐⭐
+### Poglavje 5: Rešitve z več agenti umetne inteligence (6.–7. teden)
+**Trajanje**: 2–3 ure | **Zahtevnost**: ⭐⭐⭐⭐
 
 #### Učni cilji
-- Načrtovati in izvajati večagentne AI arhitekture
-- Usmerjati koordinacijo in komunikacijo agentov
-- Namestiti produkcijske AI rešitve s spremljanjem
-- Razumeti specializacijo agentov in vzorce delovnih tokov
-- Integrirati kontejnerizirane mikroservise kot del večagentnih rešitev
+- Načrtovati in izvajati arhitekture umetne inteligence z več agenti
+- Usklajevati sodelovanje in komunikacijo agentov
+- Ugotoviti, kaj je treba izvesti in spremljati pred uporabo v produkciji
+- Razumeti specializacijo agentov in vzorce potekov dela
+- Kot del rešitev z več agenti integrirati vsebniške mikrostoritve
 
-#### Ključni koncepti za obvladovanje
-- Vzorci arhitekture za več agentov in načela oblikovanja
-- Protokoli komunikacije agentov in potek podatkov
-- Strategije uravnoteženja obremenitve in skaliranja AI agentov
-- Produkcijsko spremljanje večagentnih sistemov
-- Medstoritvena komunikacija v kontejneriziranih okoljih
+#### Ključni koncepti, ki jih morate osvojiti
+- Vzorci arhitekture z več agenti in načela načrtovanja
+- Komunikacijski protokoli agentov in pretok podatkov
+- Strategije uravnoteženja obremenitve in prilagajanja agentov umetne inteligence
+- Spremljanje sistemov z več agenti v produkciji
+- Komunikacija med storitvami v vsebniških okoljih
 
 #### Praktične vaje
-1. **Pregled arhitekture za maloprodajo**: Analizirajte načrt za maloprodajo in določite, kateri sestavni deli aplikacije morajo biti implementirani pred nameščanjem
-2. **Prilagajanje agentov**: Spremenite vedenje agentov za stranke in zaloge
-3. **Skaliranje arhitekture**: Uvedite uravnoteženje obremenitve in avtoskaliranje
-4. **Spremljanje produkcije**: Nastavite celovito spremljanje in opozorila
-5. **Integracija mikroservisov**: Razširite primer [Mikroservisne arhitekture](../../../examples/container-app/microservices) za podporo delovnim tokom, ki temeljijo na agentih
+1. **Pregled maloprodajne arhitekture**: Analizirajte maloprodajni načrt in ugotovite, katere komponente aplikacije je treba implementirati pred uvajanjem
+2. **Načrtovanje agentov**: Določite vedenje agentov Customer in Inventory kot delo, ki ga je treba implementirati; maloprodajni vsebniki ne vsebujejo kode agentov
+3. **Prilagajanje arhitekture**: Pripravite preizkuse za uravnoteženje obremenitve in preklop ob odpovedi, namesto da predpostavljate, da so že pripravljeni
+4. **Spremljanje v produkciji**: Opredelite zahteve za spremljanje in opozarjanje; zagotovitev storitve Application Insights ne pomeni, da je aplikacija instrumentirana
+5. **Integracija mikrostoritev**: Razširite primer [arhitekture mikrostoritev](../../../examples/container-app/microservices) za podporo potekom dela, ki temeljijo na agentih
+6. **Izbirni preizkus modela**: Preglejte maloprodajni [preverjevalnik sintetičnega sklepanja](../examples/retail-multiagent-arm-template/README.md#verify-provisioning) po ločeno odobrenem zagotavljanju virov; potrebne so vse štiri uvedbe, sklepanje modela pa ni preizkus delovanja agenta od začetka do konca
 
-#### Vprašanja za ocenjevanje
-- Kako načrtujete učinkovite vzorce komunikacije več agentov?
-- Kateri so ključni dejavniki pri skaliranju delovnih obremenitev AI agentov?
-- Kako spremljate in odpravljate napake v večagentnih AI sistemih?
-- Kateri proizvodni vzorci zagotavljajo zanesljivost AI agentov?
+#### Vprašanja za preverjanje znanja
+- Kako načrtujete učinkovite vzorce komunikacije med več agenti?
+- Kaj je treba upoštevati pri prilagajanju delovnih obremenitev agentov umetne inteligence?
+- Kako spremljate in odpravljate napake v sistemih z več agenti umetne inteligence?
+- Kateri produkcijski vzorci zagotavljajo zanesljivost agentov umetne inteligence?
 
 ---
 
-### Poglavje 6: Validacija in načrtovanje pred nameščanjem (8. teden)
-**Trajanje**: 1 ura | **Zahtevnost**: ⭐⭐
+### Poglavje 6: Preverjanje pred uvajanjem in načrtovanje (8. teden)
+**Trajanje**: 2–4 ure branja; za prilagojeno laboratorijsko vajo namenite dodaten čas | **Zahtevnost**: ⭐⭐
 
 #### Učni cilji
-- Izvesti celovito načrtovanje zmogljivosti in validacijo virov
-- Izbrati optimalne Azure SKU-je za stroškovno učinkovitost
-- Uvesti avtomatizirane predhodne preglede in validacijo
-- Načrtovati nameščanja z strategijami optimizacije stroškov
+- Izvesti celovito načrtovanje zmogljivosti in preverjanje virov
+- Izbrati optimalne SKU-je Azure za stroškovno učinkovitost
+- Uvesti avtomatizirana preverjanja in validacije pred zagonom
+- Načrtovati uvajanja s strategijami za optimizacijo stroškov
 
-#### Ključni koncepti za obvladovanje
+#### Ključni koncepti, ki jih morate osvojiti
 - Kvote virov Azure in omejitve zmogljivosti
-- Kriteriji izbire SKU-jev in optimizacija stroškov
-- Avtomatizirani validacijski skripti in testiranje
-- Načrtovanje nameščanja in ocena tveganj
+- Merila za izbiro SKU-jev in optimizacija stroškov
+- Avtomatizirani skripti za preverjanje in testiranje
+- Načrtovanje uvajanja in ocena tveganja
 
 #### Praktične vaje
-1. **Analiza zmogljivosti**: Analizirajte zahteve po virih za svoje aplikacije
-2. **Optimizacija SKU-jev**: Primerjajte in izberite stroškovno učinkovite storitvene nivoje
-3. **Avtomatizacija validacije**: Uvedite skripte za prednameščanje
-4. **Načrtovanje stroškov**: Ustvarite ocene stroškov nameščanja in proračune
+1. **Analiza zmogljivosti**: Analizirajte zahteve glede virov za svoje aplikacije
+2. **Optimizacija SKU-jev**: Primerjajte in izberite cenovno ugodne storitvene pakete
+3. **Avtomatizacija preverjanja**: Uvedite skripte za preverjanje pred uvajanjem
+4. **Načrtovanje stroškov**: Pripravite ocene stroškov uvajanja in proračune
 
-#### Vprašanja za ocenjevanje
-- Kako validirate Azure zmogljivost pred nameščanjem?
-- Kateri dejavniki vplivajo na odločitve pri izbiri SKU-jev?
-- Kako avtomatizirate predhodno validacijo nameščanja?
-- Katere strategije pomagajo optimizirati stroške nameščanja?
+#### Vprašanja za preverjanje znanja
+- Kako pred uvajanjem preverite zmogljivost Azure?
+- Kateri dejavniki vplivajo na izbiro SKU-ja?
+- Kako avtomatizirate preverjanje pred uvajanjem?
+- Katere strategije pomagajo optimizirati stroške uvajanja?
+- Zakaj lahko preverjanje ARM in razpoložljiva kvota za modele uspeta, storitev pa kljub temu zavrne zagotavljanje virov?
+- Kaj storite, ko Azure prijavi omejitev zagotavljanja virov na ravni računa in ne pomanjkanja zmogljivosti?
 
 ---
 
 ### Poglavje 7: Odpravljanje težav in razhroščevanje (9. teden)
-**Trajanje**: 1-1,5 ure | **Zahtevnost**: ⭐⭐
+**Trajanje**: 1–1,5 ure | **Zahtevnost**: ⭐⭐
 
 #### Učni cilji
-- Razviti sistematične pristope k razhroščevanju AZD nameščenj
-- Reševati pogoste težave z nameščanjem in konfiguracijo
-- Razhroščevati AI-specifične težave in težave z zmogljivostjo
+- Razviti sistematične pristope k razhroščevanju uvajanj AZD
+- Odpravljati pogoste težave pri uvajanju in konfiguraciji
+- Odpravljati težave, specifične za umetno inteligenco, in težave z zmogljivostjo
 - Uvesti spremljanje in opozarjanje za proaktivno zaznavanje težav
 
-#### Ključni koncepti za obvladovanje
+#### Ključni koncepti, ki jih morate osvojiti
 - Diagnostične tehnike in strategije beleženja
-- Pogosti vzorci napak in njihovi rešitve
+- Pogosti vzorci napak in njihove rešitve
 - Spremljanje in optimizacija zmogljivosti
-- Postopki odziva na incidente in okrevanja
+- Postopki odzivanja na incidente in obnovitve
 
 #### Praktične vaje
-1. **Diagnostične veščine**: Vadba z namerno pokvarjenimi nameščanji
-2. **Analiza dnevnikov**: Uporaba Azure Monitor in Application Insights učinkovito
-3. **Optimizacija zmogljivosti**: Izboljšajte delovanje počasnih aplikacij
-4. **Postopki okrevanja**: Uvedite varnostne kopije in obnovitev po nesrečah
+1. **Diagnostične spretnosti**: Vadite na namerno pokvarjenih uvajanjih
+2. **Analiza dnevnikov**: Učinkovito uporabljajte Azure Monitor in Application Insights
+3. **Prilagajanje zmogljivosti**: Optimizirajte aplikacije s počasnim delovanjem
+4. **Postopki obnovitve**: Uvedite varnostno kopiranje in obnovitev po nesreči
+5. **Varno obravnavanje napak**: Odstranite osebne podatke iz diagnostičnih podatkov; če storitev zaradi omejitve na strani storitve ne zagotovi virov, prekinite postopek in se obrnite na podporo Azure, namesto da bi to omejitev obšli s spremembo identitet, regij ali API-jev
 
-#### Vprašanja za ocenjevanje
-- Kateri so najpogostejši razlogi za napake pri AZD nameščanju?
-- Kako razhroščujete težave z overjanjem in dovoljenji?
-- Kateri sistemi spremljanja pomagajo preprečiti produkcijske težave?
-- Kako optimizirate delovanje aplikacij v Azure?
+#### Vprašanja za preverjanje znanja
+- Katere so najpogostejše napake pri uvajanju z AZD?
+- Kako odpravljate težave s preverjanjem pristnosti in dovoljenji?
+- Katere strategije spremljanja pomagajo preprečiti težave v produkciji?
+- Kako optimizirate zmogljivost aplikacij v Azure?
 
 ---
 
-### Poglavje 8: Produkcijski in podjetniški vzorci (10.-11. teden)
-**Trajanje**: 2-3 ure | **Zahtevnost**: ⭐⭐⭐⭐
+### Poglavje 8: Produkcijski in poslovni vzorci (10.–11. teden)
+**Trajanje**: 2–3 ure | **Zahtevnost**: ⭐⭐⭐⭐
 
 #### Učni cilji
-- Uvesti strategije nameščanja na ravni podjetja
+- Uvesti strategije uvajanja na ravni podjetja
 - Načrtovati varnostne vzorce in okvire skladnosti
-- Ustanoviti spremljanje, upravljanje in nadzor stroškov
-- Ustvariti razširljive CI/CD pipe z integracijo AZD
-- Uporabiti najboljše prakse za produkcijska nameščanja kontejnerskih aplikacij (varnost, spremljanje, stroški, CI/CD)
+- Vzpostaviti spremljanje, upravljanje in nadzor stroškov
+- Ustvariti razširljive cevovode CI/CD z integracijo AZD
+- Uporabljati najboljše prakse za uvajanje aplikacij v vsebnikih v produkciji (varnost, spremljanje, stroški, CI/CD)
 
-#### Ključni koncepti za obvladovanje
-- Zahteve podjetniške varnosti in skladnosti
-- Okviri upravljanja in izvajanje politik
+#### Ključni koncepti, ki jih morate osvojiti
+- Zahteve za varnost in skladnost na ravni podjetja
+- Okviri upravljanja in izvajanje pravilnikov
 - Napredno spremljanje in upravljanje stroškov
-- CI/CD integracija in avtomatizirani nameščevalni pipelini
-- Vzorci nameščanja blue-green in canary za kontejnerizirane delovne obremenitve
+- CI/CD-integracija in avtomatizirani cevovodi uvajanja
+- Strategije uvajanja modro-zelene različice in kanarčka za vsebniške delovne obremenitve
 
 #### Praktične vaje
-1. **Podjetniška varnost**: Uvedite celovite varnostne vzorce
+1. **Varnost na ravni podjetja**: Uvedite celovite varnostne vzorce
 2. **Okvir upravljanja**: Nastavite Azure Policy in upravljanje virov
-3. **Napredno spremljanje**: Ustvarite nadzorne plošče in avtomatizirana opozorila
-4. **CI/CD integracija**: Zgradite avtomatizirane pipeline za nameščanje
-5. **Proizvodni Container Apps**: Uporabite varnost, spremljanje in optimizacijo stroškov za [Arhitektura mikrostoritev](../../../examples/container-app/microservices) primer
+3. **Napredno spremljanje**: Ustvarite nadzorne plošče in avtomatizirano opozarjanje
+4. **CI/Integracija CD**: Ustvarite avtomatizirane cevovode uvajanja
+5. **Produkcijske Container Apps**: Uporabite varnostne prakse, spremljanje in optimizacijo stroškov za [Mikrostoritvena arhitektura](../../../examples/container-app/microservices) primer
 
-#### Vprašanja za ocenjevanje
-- Kako vpeljete podjetniško varnost v AZD nameščanjih?
+#### Vprašanja za preverjanje znanja
+- Kako v uvedbah AZD izvajate varnost na ravni podjetja?
 - Kateri vzorci upravljanja zagotavljajo skladnost in nadzor stroškov?
-- Kako oblikujete razširljivo spremljanje za proizvodne sisteme?
-- Kateri CI/CD vzorci najbolje delujejo z AZD delovnimi tokovi?
+- Kako zasnujete razširljivo spremljanje za produkcijske sisteme?
+- Kateri vzorci CI/CD so najprimernejši za poteke dela AZD?
 
-#### Cilji učenja
-- Razumeti osnovne koncepte in temeljne pojme Azure Developer CLI
-- Uspešno namestiti in konfigurirati azd v vašem razvojnem okolju
-- Dokončati svojo prvo namestitev z uporabo obstoječe predloge
-- Premikati se po strukturi projekta azd in razumeti ključne komponente
+#### Učni cilji
+- Razumeti osnove in ključne koncepte Azure Developer CLI
+- Uspešno namestiti in konfigurirati azd v razvojnem okolju
+- Dokončati prvo uvedbo z obstoječo predlogo
+- Spoznati strukturo projekta azd in razumeti ključne komponente
 
-#### Ključni koncepti za obvladovanje
+#### Ključni koncepti, ki jih morate osvojiti
 - Predloge, okolja in storitve
 - Struktura konfiguracije azure.yaml
-- Osnovna azd ukaza (init, up, down, deploy)
+- Osnovni ukazi azd (init, up, down, deploy)
 - Načela infrastrukture kot kode
-- Azure avtorizacija in avtorizacija
+- Preverjanje pristnosti in avtorizacija v Azure
 
-#### Vaje za prakso
+#### Praktične vaje
 
 **Vaja 1.1: Namestitev in nastavitev**
 ```text
@@ -299,14 +319,14 @@ Po zaključku vseh razdelkov tega vodnika boste zmogli:
 5. Explore available templates: azd template list
 ```
 
-**Vaja 1.2: Prva namestitev**
+**Vaja 1.2: Prva uvedba**
 ```text
-# Deploy a simple web application:
-1. Initialize project in an empty directory: azd init --template todo-nodejs-mongo .
+# Use the maintained local Flask sample:
+1. From the repository root: cd examples/container-app/simple-flask-api
 2. Review project structure and configuration files
-3. Deploy to Azure: azd up
-4. Test the deployed application
-5. Clean up resources: azd down
+3. Authenticate with azd auth login, select an isolated environment, and review azd up
+4. Verify /health and the documented CRUD responses using generated data
+5. Review azd down, then verify removal of only that environment's resources
 ```
 
 **Vaja 1.3: Analiza strukture projekta**
@@ -318,16 +338,16 @@ Analyze the following components:
 4. .azure/ directory - environment configurations
 ```
 
-#### Vprašanja za samoocenjevanje
-1. Kateri so trije osnovni koncepti arhitekture azd?
+#### Vprašanja za samooceno
+1. Kateri so trije temeljni koncepti arhitekture azd?
 2. Kakšen je namen datoteke azure.yaml?
-3. Kako okolja pomagajo upravljati različne cilje namestitve?
-4. Katere metode preverjanja pristnosti je mogoče uporabiti z azd?
-5. Kaj se zgodi, ko prvič zaženete `azd up`?
+3. Kako okolja pomagajo pri upravljanju različnih ciljnih okolij za uvedbo?
+4. Katere načine preverjanja pristnosti je mogoče uporabiti z azd?
+5. Kaj se zgodi, ko prvič zaženete `azd up` ?
 
 ---
 
-## Okvir za sledenje napredku in ocenjevanje
+## Spremljanje napredka in okvir za preverjanje znanja
 ```text
 # Create and configure multiple environments:
 1. Create development environment: azd env new development
@@ -355,31 +375,31 @@ Analyze the following components:
 4. Enable HTTPS and secure communication protocols
 ```
 
-#### Vprašanja za samopreizkus
-1. Kako azd upravlja s prednostjo okolijskih spremenljivk?
-2. Kaj so namestitveni kaveljci in kdaj jih morate uporabiti?
-3. Kako konfigurirati različne SKU-je za različna okolja?
-4. Kakšne varnostne posledice imajo različni načini preverjanja pristnosti?
-5. Kako upravljate s skrivnostmi in občutljivimi konfiguracijskimi podatki?
+#### Vprašanja za samooceno
+1. Kako azd določa prednost okoljskih spremenljivk?
+2. Kaj so kljuke za uvedbo in kdaj jih uporabite?
+3. Kako konfigurirate različne SKU-je za različna okolja?
+4. Kakšne so varnostne posledice različnih načinov preverjanja pristnosti?
+5. Kako upravljate skrivnosti in občutljive konfiguracijske podatke?
 
-### Modul 3: Namestitev in oskrba (4. teden)
+### Modul 3: Uvajanje in zagotavljanje virov (4. teden)
 
-#### Cilji učenja
-- Obvladati delovne tokove namestitve in najboljše prakse
+#### Učni cilji
+- Obvladati poteke dela za uvajanje in najboljše prakse
 - Razumeti infrastrukturo kot kodo s predlogami Bicep
-- Implementirati kompleksne večstoritevne arhitekture
-- Optimizirati zmogljivost in zanesljivost namestitve
+- Izvesti kompleksne arhitekture z več storitvami
+- Optimizirati zmogljivost in zanesljivost uvajanja
 
-#### Ključni pojmi za obvladati
-- Struktura predloge Bicep in moduli
-- Odvisnosti virov in vrstni red
-- Strategije namestitve (modro-zelena, postopne posodobitve)
-- Namestitve v več regijah
-- Migracije podatkovnih baz in upravljanje podatkov
+#### Ključni koncepti, ki jih morate osvojiti
+- Struktura predlog Bicep in moduli
+- Odvisnosti med viri in vrstni red
+- Strategije uvajanja (blue-green, postopne posodobitve)
+- Uvajanje v več regijah
+- Selitve podatkovnih baz in upravljanje podatkov
 
-#### Vaje za prakso
+#### Praktične vaje
 
-**Vaja 3.1: Po meri prilagojena infrastruktura**
+**Vaja 3.1: Infrastruktura po meri**
 ```text
 // Create custom Bicep templates for:
 1. Web application with custom domain and SSL
@@ -389,7 +409,7 @@ Analyze the following components:
 5. Network security groups and virtual networks
 ```
 
-**Vaja 3.2: Večstoritevna aplikacija**
+**Vaja 3.2: Aplikacija z več storitvami**
 ```text
 # Deploy a microservices architecture:
 1. Frontend web application
@@ -410,28 +430,28 @@ Analyze the following components:
 ```
 
 #### Vprašanja za samooceno
-1. Kakšne so prednosti uporabe Bicepa v primerjavi z ARM predlogami?
-2. Kako obravnavate migracije podatkovnih baz pri nameščanju z azd?
-3. Katere strategije obstajajo za nameščanja brez izpadov?
+1. Katere so prednosti uporabe Bicep v primerjavi s predlogami ARM?
+2. Kako v uvedbah azd obravnavate selitve podatkovnih baz?
+3. Katere strategije omogočajo uvedbo brez izpada?
 4. Kako upravljate odvisnosti med storitvami?
-5. Kakšna so razmišljanja glede nameščanja v več regijah?
+5. Kaj je treba upoštevati pri uvedbah v več regijah?
 
-### Modul 4: Validacija pred nameščanjem (5. teden)
+### Modul 4: Preverjanje pred uvedbo (5. teden)
 
-#### Cilji učenja
-- Izvedite celovite preglede pred nameščanjem
-- Obvladujte načrtovanje zmogljivosti in preverjanje virov
-- Razumite izbiro SKU in optimizacijo stroškov
-- Zgradite avtomatizirane preverjalne cevovode
+#### Učni cilji
+- Izvesti celovita preverjanja pred uvedbo
+- Obvladati načrtovanje zmogljivosti in preverjanje virov
+- Razumeti izbiro SKU-jev in optimizacijo stroškov
+- Zgraditi avtomatizirane cevovode za preverjanje
 
-#### Ključni pojmi za osvojitev
+#### Ključni koncepti, ki jih morate osvojiti
 - Kvote in omejitve virov Azure
-- Merila za izbiro SKU in vpliv na stroške
-- Avtomatizirani preverjalni skripti in orodja
-- Metode načrtovanja zmogljivosti
-- Testiranje zmogljivosti in optimizacija
+- Merila za izbiro SKU-jev in vpliv na stroške
+- Avtomatizirani skripti in orodja za preverjanje
+- Metodologije načrtovanja zmogljivosti
+- Testiranje in optimizacija zmogljivosti
 
-#### Vaje za prakso
+#### Praktične vaje
 
 **Vaja 4.1: Načrtovanje zmogljivosti**
 ```text
@@ -443,7 +463,7 @@ Analyze the following components:
 5. Document capacity requirements for each environment
 ```
 
-**Vaja 4.2: Preverjanje pred zagonom**
+**Vaja 4.2: Preverjanje pred uvedbo**
 ```text
 # Build comprehensive validation pipeline:
 1. Authentication and permissions validation
@@ -453,7 +473,7 @@ Analyze the following components:
 5. Cost estimation and budget verification
 ```
 
-**Vaja 4.3: Optimizacija SKU**
+**Vaja 4.3: Optimizacija SKU-jev**
 ```text
 # Optimize service configurations:
 1. Compare performance characteristics of different SKUs
@@ -464,28 +484,28 @@ Analyze the following components:
 ```
 
 #### Vprašanja za samooceno
-1. Kateri dejavniki bi morali vplivati na odločitve pri izbiri SKU?
-2. Kako preverite razpoložljivost virov Azure pred nameščanjem?
-3. Kateri so ključni sestavni deli sistema preverjanja pred zagonom?
-4. Kako ocenjujete in nadzorujete stroške nameščanja?
+1. Kateri dejavniki naj vplivajo na izbiro SKU-jev?
+2. Kako pred uvedbo preverite razpoložljivost virov Azure?
+3. Katere so ključne sestavine sistema preverjanja pred uvedbo?
+4. Kako ocenjujete in nadzorujete stroške uvajanja?
 5. Katero spremljanje je bistveno za načrtovanje zmogljivosti?
 
-### Modul 5: Odkrivanje in odpravljanje napak (6. teden)
+### Modul 5: Odpravljanje težav in razhroščevanje (6. teden)
 
-#### Cilji učenja
-- Obvladujte sistematične metode odpravljanja težav
-- Razvijte strokovnost pri odpravljanju zapletenih težav z nameščanjem
-- Izvedite celovito spremljanje in alarmiranje
-- Zgradite postopke za odziv na incidente in obnovo
+#### Učni cilji
+- Obvladati sistematične metode odpravljanja težav
+- Razviti strokovno znanje za razhroščevanje kompleksnih težav pri uvajanju
+- Izvesti celovito spremljanje in opozarjanje
+- Vzpostaviti postopke za odzivanje na incidente in obnovitev
 
-#### Ključni pojmi za osvojitev
-- Pogosti vzorci napak pri nameščanju
-- Analiza dnevnikov in tehnike korelacije
-- Spremljanje zmogljivosti in optimizacija
-- Zaznavanje in odzivanje na varnostne incidente
-- Obnova po katastrofi in neprekinjeno poslovanje
+#### Ključni koncepti, ki jih morate osvojiti
+- Pogosti vzorci napak pri uvajanju
+- Tehnike analize in povezovanja dnevnikov
+- Spremljanje in optimizacija zmogljivosti
+- Zaznavanje varnostnih incidentov in odzivanje nanje
+- Obnovitev po katastrofi in neprekinjeno poslovanje
 
-#### Vaje za prakso
+#### Praktične vaje
 
 **Vaja 5.1: Scenariji odpravljanja težav**
 ```text
@@ -497,7 +517,7 @@ Analyze the following components:
 5. Performance and scaling issues
 ```
 
-**Vaja 5.2: Implementacija spremljanja**
+**Vaja 5.2: Izvedba spremljanja**
 ```text
 # Set up comprehensive monitoring:
 1. Application performance monitoring with Application Insights
@@ -507,7 +527,7 @@ Analyze the following components:
 5. Health check endpoints and automated testing
 ```
 
-**Vaja 5.3: Odziv na incidente**
+**Vaja 5.3: Odzivanje na incidente**
 ```text
 # Build incident response procedures:
 1. Create runbooks for common problems
@@ -518,28 +538,28 @@ Analyze the following components:
 ```
 
 #### Vprašanja za samooceno
-1. Kakšen je sistematičen pristop k odpravljanju težav pri nameščanju z azd?
-2. Kako korelirate dnevnike med več storitvami in viri?
-3. Kateri merilniki spremljanja so najbolj ključni za zgodnje odkrivanje težav?
-4. Kako izvedete učinkovite postopke za obnovo po katastrofi?
-5. Kateri so ključni sestavni deli načrta odziva na incidente?
+1. Kakšen je sistematičen pristop k odpravljanju težav pri uvedbah azd?
+2. Kako povežete dnevnike iz več storitev in virov?
+3. Katere metrike spremljanja so najpomembnejše za zgodnje zaznavanje težav?
+4. Kako izvedete učinkovite postopke za obnovitev po katastrofi?
+5. Katere so ključne sestavine načrta odzivanja na incidente?
 
-### Modul 6: Napredne teme in najboljše prakse (7.-8. teden)
+### Modul 6: Napredne teme in najboljše prakse (7.–8. teden)
 
-#### Cilji učenja
-- Izvedite poslovne vzorce nameščanja na ravni podjetja
-- Obvladujte integracijo in avtomatizacijo CI/CD
-- Razvijajte lastne predloge in prispevajte skupnosti
-- Razumite napredne varnostne in skladnostne zahteve
+#### Učni cilji
+- Izvesti vzorce uvajanja za uporabo v podjetjih
+- Obvladati integracijo CI/CD in avtomatizacijo
+- Razvijati predloge po meri in prispevati k skupnosti
+- Razumeti napredne zahteve glede varnosti in skladnosti
 
-#### Ključni pojmi za osvojitev
-- Vzorce integracije CI/CD cevovodov
-- Razvoj in distribucija prilagojenih predlog
-- Upravljanje podjetja in skladnost
-- Napredne omrežne in varnostne konfiguracije
+#### Ključni koncepti, ki jih morate osvojiti
+- CI/Vzorci integracije cevovodov CD
+- Razvoj in distribucija predlog po meri
+- Upravljanje in skladnost na ravni podjetja
+- Napredne konfiguracije omrežij in varnosti
 - Optimizacija zmogljivosti in upravljanje stroškov
 
-#### Vaje za prakso
+#### Praktične vaje
 
 **Vaja 6.1: Integracija CI/CD**
 ```text
@@ -551,7 +571,7 @@ Analyze the following components:
 5. Security scanning and compliance checks
 ```
 
-**Vaja 6.2: Razvoj prilagojenih predlog**
+**Vaja 6.2: Razvoj predloge po meri**
 ```text
 # Create and publish custom templates:
 1. Design template for your organization's architecture
@@ -561,7 +581,7 @@ Analyze the following components:
 5. Publish and maintain template in template gallery
 ```
 
-**Vaja 6.3: Implementacija v podjetju**
+**Vaja 6.3: Izvedba za podjetja**
 ```text
 # Implement enterprise-grade features:
 1. Multi-tenant architecture with proper isolation
@@ -572,294 +592,294 @@ Analyze the following components:
 ```
 
 #### Vprašanja za samooceno
-1. Kako integrirate azd v obstoječe delovne procese CI/CD?
-2. Katera so ključna razmišljanja za razvoj prilagojenih predlog?
-3. Kako izvedete upravljanje in skladnost v nameščanju z azd?
-4. Katere so najboljše prakse za nameščanja na ravni podjetja?
-5. Kako učinkovito prispevate k skupnosti azd?
+1. Kako vključite azd v obstoječe poteke dela CI/CD?
+2. Kaj je treba upoštevati pri razvoju predlog po meri?
+3. Kako v uvedbah azd izvajate upravljanje in zagotavljanje skladnosti?
+4. Katere so najboljše prakse za uvedbe v velikem obsegu v podjetjih?
+5. Kako lahko učinkovito prispevate k skupnosti azd?
 
 ## Praktični projekti
 
-### Projekt 1: Osebna portfeljska spletna stran
-**Zahtevnost**: Začetnik  
-**Trajanje**: 1-2 tedna
+### Projekt 1: Osebno portfeljsko spletno mesto
+**Zahtevnost**: Začetna  
+**Trajanje**: 1–2 tedna
 
-Ustvarite in namestite osebno portfeljsko spletno stran z uporabo:
-- Gostovanje statične spletne strani na Azure Storage
-- Konfiguracija prilagojene domene
-- Integracija CDN za globalno zmogljivost
-- Avtomatiziran cevovod za nameščanje
+Zgradite in uvedite osebno portfeljsko spletno mesto z uporabo:
+- Gostovanja statičnega spletnega mesta v storitvi Azure Storage
+- Konfiguracije domene po meri
+- Integracije CDN za globalno zmogljivost
+- Avtomatiziranega cevovoda za uvajanje
 
-**Dobave**:
-- Delujoča spletna stran nameščena na Azure
-- Prilagojena azd predloga za nameščanje portfelja
-- Dokumentacija procesa nameščanja
-- Analiza stroškov in priporočila za optimizacijo
+**Rezultati**:
+- Delujoče spletno mesto, uvedeno v Azure
+- Predloge azd po meri za uvajanje portfeljskih spletnih mest
+- Dokumentacije postopka uvajanja
+- Analize stroškov in priporočil za optimizacijo
 
 ### Projekt 2: Aplikacija za upravljanje opravil
 **Zahtevnost**: Srednja  
-**Trajanje**: 2-3 tedne
+**Trajanje**: 2–3 tedne
 
-Ustvarite celovito aplikacijo za upravljanje opravil z:
-- Frontend v React, nameščen v App Service
-- Backend API v Node.js z avtentikacijo
-- Podatkovno bazo PostgreSQL z migracijami
+Ustvarite celovito aplikacijo za upravljanje opravil z naslednjimi elementi:
+- Uporabniški vmesnik React, uveden v App Service
+- Zaledni API Node.js s preverjanjem pristnosti
+- Podatkovna baza PostgreSQL s selitvami
 - Spremljanje z Application Insights
 
-**Dobave**:
-- Celovita aplikacija z uporabniško avtentikacijo
-- Shema podatkovne baze in migracijski skripti
-- Nadzorne plošče za spremljanje in pravila alarmiranja
-- Konfiguracija za več okolij nameščanja
+**Rezultati**:
+- Celovita aplikacija s preverjanjem pristnosti uporabnikov
+- Shema podatkovne baze in skripti za selitve
+- Nadzorne plošče za spremljanje in pravila za opozarjanje
+- Konfiguracija uvedbe za več okolij
 
-### Projekt 3: Platforma za e-trgovino s mikro-storitvami
-**Zahtevnost**: Napredno  
-**Trajanje**: 4-6 tednov
+### Projekt 3: Mikroservisna platforma za e-trgovino
+**Zahtevnost**: Napredna  
+**Trajanje**: 4–6 tednov
 
-Oblikujte in izvedite platformo za e-trgovino na osnovi mikro-storitev:
-- Več API storitev (katalog, naročila, plačila, uporabniki)
-- Integracija sporočilnega čakalnika z Service Bus
-- Redis predpomnilnik za optimizacijo zmogljivosti
+Zasnujte in izdelajte platformo za e-trgovino, ki temelji na mikrostoritvah:
+- Več storitev API (katalog, naročila, plačila, uporabniki)
+- Integracija čakalnih vrst sporočil s storitvijo Service Bus
+- Predpomnilnik Redis za optimizacijo zmogljivosti
 - Celovito beleženje in spremljanje
 
-**Referenčni primer**: Oglejte si [Arhitekturo mikro-storitev](../../../examples/container-app/microservices) za vzorčni primer dvoslužbene učenja in navodila za nameščanje. Čakalniki, vzdrževanje, avtentikacija, obdelava plačil in utrjevanje produkcije so ločeni projekti.
+**Referenčni primer**: Oglejte si [Mikrostoritvena arhitektura](../../../examples/container-app/microservices) za učni primer z dvema storitvama in vodnik za uvajanje. Čakalne vrste, trajno shranjevanje, preverjanje pristnosti, obdelava plačil in utrjevanje za produkcijsko okolje so ločene projektne naloge.
 
-**Dobave**:
-- Celovita arhitektura mikro-storitev
+**Rezultati**:
+- Celovita mikroservisna arhitektura
 - Vzorci komunikacije med storitvami
-- Testiranje zmogljivosti in optimizacija
-- Produkcijsko varna izvedba varnosti
+- Testiranje in optimizacija zmogljivosti
+- Varnostna izvedba, pripravljena za produkcijsko okolje
 
-## Vrednotenje in certifikacija
+## Preverjanje znanja in certificiranje
 
 ### Preverjanja znanja
 
-Izvedite te preglede po vsakem modulu:
+Po vsakem modulu opravite naslednja preverjanja:
 
-**Vrednotenje modula 1**: Osnovni pojmi in namestitev
-- VPrašanja z več izbirami o ključnih konceptih
-- Praktične naloge namestitve in konfiguracije
-- Preprosta vaja nameščanja
+**Preverjanje znanja iz 1. modula**: Osnovni koncepti in namestitev
+- Vprašanja z več možnimi odgovori o ključnih konceptih
+- Praktične naloge za namestitev in konfiguracijo
+- Preprosta vaja za uvajanje
 
-**Vrednotenje modula 2**: Konfiguracija in okolja
+**Preverjanje znanja iz 2. modula**: Konfiguracija in okolja
 - Scenariji upravljanja okolij
 - Vaje za odpravljanje težav s konfiguracijo
 - Izvedba varnostne konfiguracije
 
-**Vrednotenje modula 3**: Nameščanje in zagotavljanje
-- Izzivi načrtovanja infrastrukture
-- Scenariji nameščanja z več storitvami
+**Preverjanje znanja iz 3. modula**: Uvajanje in zagotavljanje virov
+- Izzivi pri zasnovi infrastrukture
+- Scenariji uvajanja več storitev
 - Vaje za optimizacijo zmogljivosti
 
-**Vrednotenje modula 4**: Validacija pred nameščanjem
+**Preverjanje znanja iz 4. modula**: Preverjanje pred uvedbo
 - Študije primerov načrtovanja zmogljivosti
 - Scenariji optimizacije stroškov
-- Izvedba preverjalnih cevovodov
+- Izvedba cevovoda za preverjanje
 
-**Vrednotenje modula 5**: Odkrivanje in odpravljanje napak
-- Vaje za diagnostiko težav
-- Naloge za implementacijo spremljanja
-- Simulacije odziva na incidente
+**Preverjanje znanja iz 5. modula**: Odpravljanje težav in razhroščevanje
+- Vaje za diagnosticiranje težav
+- Naloge za izvedbo spremljanja
+- Simulacije odzivanja na incidente
 
-**Vrednotenje modula 6**: Napredne teme
-- Oblikovanje CI/CD cevovodov
-- Razvoj prilagojenih predlog
-- Scenariji arhitekture podjetja
+**Preverjanje znanja iz 6. modula**: Napredne teme
+- CI/Zasnova cevovoda CD
+- Razvoj predlog po meri
+- Scenariji arhitekture za podjetja
 
-### Zaključni glavni projekt
+### Zaključni projekt
 
-Oblikujte in izvedite celovito rešitev, ki pokaže obvladovanje vseh konceptov:
+Zasnujte in izvedite celovito rešitev, ki dokazuje obvladovanje vseh konceptov:
 
 **Zahteve**:
 - Večnivojska arhitektura aplikacije
-- Več okolij za nameščanje
-- Celovito spremljanje in alarmiranje
-- Izvedba varnosti in skladnosti
-- Optimizacija stroškov in nastavitev zmogljivosti
-- Popolna dokumentacija in priročniki
+- Več okolij za uvajanje
+- Celovito spremljanje in opozarjanje
+- Izvedba varnosti in zagotavljanja skladnosti
+- Optimizacija stroškov in prilagajanje zmogljivosti
+- Celovita dokumentacija in operativni priročniki
 
-**Kriteriji ocenjevanja**:
-- Tehnična kakovost izvedbe
-- Popolnost dokumentacije
+**Merila ocenjevanja**:
+- Kakovost tehnične izvedbe
+- Celovitost dokumentacije
 - Upoštevanje varnosti in najboljših praks
 - Optimizacija zmogljivosti in stroškov
 - Učinkovitost odpravljanja težav in spremljanja
 
-## Študijski viri in reference
+## Učni viri in reference
 
 ### Uradna dokumentacija
-- [Dokumentacija Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Dokumentacija Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
+- [Dokumentacija za Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Dokumentacija za Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)
 - [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
 
 ### Viri skupnosti
 - [Galerija predlog AZD](https://azure.github.io/awesome-azd/)
 - [Organizacija Azure-Samples na GitHubu](https://github.com/Azure-Samples)
-- [GitHub repozitorij Azure Developer CLI](https://github.com/Azure/azure-dev)
+- [Repozitorij Azure Developer CLI na GitHubu](https://github.com/Azure/azure-dev)
 
-### Praktična okolja
-- [Brezplačen Azure račun](https://azure.microsoft.com/free/)
-- [Brezplačni nivo Azure DevOps](https://azure.microsoft.com/services/devops/)
+### Okolja za vajo
+- [Brezplačni račun Azure](https://azure.microsoft.com/free/)
+- [Brezplačna raven Azure DevOps](https://azure.microsoft.com/services/devops/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ### Dodatna orodja
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/)
 - [Visual Studio Code](https://code.visualstudio.com/)
-- [Paket razširitev za Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
+- [Paket razširitev Azure Tools](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack)
 
-## Priporočila študijskega urnika
+## Priporočila za urnik učenja
 
-### Redno študijsko obdobje (8 tednov)
-- **Tedni 1-2**: Moduli 1-2 (Uvod, konfiguracija)
-- **Tedni 3-4**: Moduli 3-4 (Nameščanje, pred-nameščanje)
-- **Tedni 5-6**: Moduli 5-6 (Odpravljanje težav, napredne teme)
-- **Tedni 7-8**: Praktični projekti in zaključna ocena
+### Redno učenje (8 tednov)
+- **1.–2. teden**: Modula 1–2 (Uvod, konfiguracija)
+- **3.–4. teden**: Modula 3–4 (Uvajanje, preverjanje pred uvedbo)
+- **5.–6. teden**: Modula 5–6 (Odpravljanje težav, napredne teme)
+- **7.–8. teden**: Praktični projekti in končno preverjanje znanja
 
-### Delo občasno (16 tednov)
-- **Tedni 1-4**: Modul 1 (Uvod)
-- **Tedni 5-7**: Modul 2 (Konfiguracija in okolja)
-- **Tedni 8-10**: Modul 3 (Nameščanje in zagotavljanje)
-- **Tedni 11-12**: Modul 4 (Validacija pred nameščanjem)
-- **Tedni 13-14**: Modul 5 (Odpravljanje težav in odpravljanje napak)
-- **Tedni 15-16**: Modul 6 (Napredne teme in vrednotenje)
+### Učenje ob delu (16 tednov)
+- **1.–4. teden**: Modul 1 (Uvod)
+- **5.–7. teden**: Modul 2 (Konfiguracija in okolja)
+- **8.–10. teden**: Modul 3 (Uvajanje in zagotavljanje virov)
+- **11.–12. teden**: Modul 4 (Preverjanje pred uvedbo)
+- **13.–14. teden**: Modul 5 (Odpravljanje težav in razhroščevanje)
+- **15.–16. teden**: Modul 6 (Napredne teme in preverjanje znanja)
 
 ---
 
-## Okvir sledenja napredku in ocenjevanja
+## Spremljanje napredka in okvir za preverjanje znanja
 
-### Kontrolni seznam dokončanja poglavij
+### Kontrolni seznam za zaključek poglavij
 
-Spremljajte svoj napredek skozi vsako poglavje s temi merljivimi rezultati:
+Spremljajte svoj napredek v vsakem poglavju s temi merljivimi rezultati:
 
 #### 📚 Poglavje 1: Osnove in hiter začetek
-- [ ] **Namestitev končana**: AZD nameščen in preverjen na vaši platformi
-- [ ] **Prvo nameščanje**: Uspešno nameščena predloga todo-nodejs-mongo
-- [ ] **Nastavitev okolja**: Konfigurirane začetne spremenljivke okolja
-- [ ] **Ravnanje z viri**: Raziskane nameščene vire v Azure portalu
-- [ ] **Obvladovanje ukazov**: Udomačeni z osnovnimi AZD ukazi
+- [ ] **Namestitev dokončana**: AZD je nameščen in preverjen na vaši platformi
+- [ ] **Prva uvedba**: Uspešno uvedena predloga todo-nodejs-mongo
+- [ ] **Nastavitev okolja**: Konfigurirane prve okoljske spremenljivke
+- [ ] **Pregled virov**: Pregledani uvedeni viri v portalu Azure
+- [ ] **Obvladovanje ukazov**: Zanesljiva uporaba osnovnih ukazov AZD
 
-#### 🤖 Poglavje 2: Razvoj z AI na prvem mestu  
-- [ ] **Nameščanje AI predloge**: Uspešno nameščena azure-search-openai-demo
+#### 🤖 Poglavje 2: Razvoj z umetno inteligenco na prvem mestu  
+- [ ] **Uvedba predloge AI**: Uspešno uvedena predloga azure-search-openai-demo
 - [ ] **Izvedba RAG**: Konfigurirano indeksiranje in pridobivanje dokumentov
-- [ ] **Nastavitev modelov**: Nastavljenih več AI modelov z različnimi nameni
-- [ ] **Spremljanje AI**: Implementiran Application Insights za AI delovne obremenitve
-- [ ] **Optimizacija zmogljivosti**: Nastavljena zmogljivost AI aplikacije
+- [ ] **Konfiguracija modelov**: Nastavljenih je več modelov AI za različne namene
+- [ ] **Spremljanje AI**: Za delovne obremenitve AI je bil uveden Application Insights
+- [ ] **Optimizacija zmogljivosti**: Prilagojena je zmogljivost aplikacije AI
 
-#### ⚙️ Poglavje 3: Konfiguracija in avtentikacija
-- [ ] **Nastavitev več okolij**: Konfigurirana razvojna, preizkusna in produkcijska okolja
-- [ ] **Izvedba varnosti**: Nastavljena avtentikacija z upravljano identiteto
-- [ ] **Upravljanje skrivnosti**: Integriran Azure Key Vault za občutljive podatke
-- [ ] **Upravljanje parametrov**: Ustvarjene konfiguracije za posamezna okolja
-- [ ] **Obvladovanje avtentikacije**: Implementirani varni vzorci dostopa
+#### ⚙️ Poglavje 3: Konfiguracija in preverjanje pristnosti
+- [ ] **Nastavitev več okolij**: Konfigurirana so razvojna, testna in produkcijska okolja
+- [ ] **Izvedba varnosti**: Nastavljeno preverjanje pristnosti z upravljano identiteto
+- [ ] **Upravljanje skrivnosti**: Azure Key Vault je integriran za občutljive podatke
+- [ ] **Upravljanje parametrov**: Ustvarjene so konfiguracije za posamezna okolja
+- [ ] **Obvladovanje preverjanja pristnosti**: Izvedeni so vzorci varnega dostopa
 
-#### 🏗️ Poglavje 4: Infrastruktura kot koda in nameščanje
-- [ ] **Ustvarjanje prilagojenih predlog**: Zgrajena predloga za večstoritevno aplikacijo
-- [ ] **Obvladovanje Bicepa**: Ustvarjeni modularni, ponovno uporabni infrastrukturni elementi
-- [ ] **Avtomatizacija nameščanja**: Implementirani pred in po nameščanju
-- [ ] **Načrtovanje arhitekture**: Nameščena kompleksna mikro-storitvena arhitektura
-- [ ] **Optimizacija predlog**: Optimizirane predloge za zmogljivost in stroške
+#### 🏗️ Poglavje 4: Infrastruktura kot koda in uvajanje
+- [ ] **Ustvarjanje predloge po meri**: Izdelana je predloga aplikacije z več storitvami
+- [ ] **Obvladovanje Bicep**: Ustvarjene so modularne in večkrat uporabne infrastrukturne komponente
+- [ ] **Avtomatizacija uvajanja**: Izvedene so kljuke pred uvedbo/in po uvedbi
+- [ ] **Zasnova arhitekture**: Uvedena je kompleksna mikroservisna arhitektura
+- [ ] **Optimizacija predlog**: Predloge so optimizirane za zmogljivost in stroške
 
 #### 🎯 Poglavje 5: Rešitve AI z več agenti
-- [ ] **Pregled arhitekture maloprodaje**: Identificirane manjkajoče sestavine aplikacije in načrt njihove izvedbe ter validacije
-- [ ] **Prilagoditev agentov**: Spremenjeno vedenje agentov za stranke in zaloge
-- [ ] **Razširljivost arhitekture**: Implementirano uravnoteženje obremenitve in avtomatsko skaliranje
-- [ ] **Spremljanje produkcije**: Nastavljeno celovito spremljanje in alarmiranje
-- [ ] **Nastavitev zmogljivosti**: Optimizirana zmogljivost sistema z več agenti
+- [ ] **Pregled maloprodajne arhitekture**: Manjkajoče komponente aplikacije so prepoznane, njihova izvedba in preverjanje pa načrtovana
+- [ ] **Prilagajanje agentov**: Spremenjeno je delovanje agentov Customer in Inventory
+- [ ] **Širjenje arhitekture**: Izvedeno je uravnoteženje obremenitve in samodejno prilagajanje velikosti
+- [ ] **Spremljanje produkcijskega okolja**: Nastavljeno je celovito spremljanje in opozarjanje
+- [ ] **Prilagajanje zmogljivosti**: Optimizirana je zmogljivost sistema z več agenti
 
-#### 🔍 Poglavje 6: Validacija in načrtovanje pred nameščanjem
-- [ ] **Analiza zmogljivosti**: Analizirane zahteve virov za aplikacije
-- [ ] **Optimizacija SKU**: Izbrane stroškovno učinkovite stopnje storitev
-- [ ] **Avtomatizacija validacije**: Implementirani skripti za preverjanje pred nameščanjem
-- [ ] **Načrtovanje stroškov**: Ustvarjene ocene stroškov nameščanja in proračuni
-- [ ] **Ocenjevanje tveganj**: Identificirana in ublažena tveganja nameščanja
+#### 🔍 Poglavje 6: Preverjanje in načrtovanje pred uvedbo
+- [ ] **Analiza zmogljivosti**: Analizirane zahteve aplikacij po virih
+- [ ] **Optimizacija SKU**: Izbrane stroškovno učinkovite ravni storitev
+- [ ] **Avtomatizacija preverjanja**: Izvedeni skripti za preverjanje pred uvedbo
+- [ ] **Načrtovanje stroškov**: Pripravljene ocene stroškov in proračuni za uvedbo
+- [ ] **Ocena tveganj**: Prepoznana in ublažena tveganja pri uvajanju
 
-#### 🚨 Poglavje 7: Odkrivanje in odpravljanje napak
-- [ ] **Diagnostične veščine**: Uspešno odpravljene namensko pokvarjene nameščanja
-- [ ] **Analiza dnevnikov**: Uporabljeno Azure Monitor in Application Insights učinkovito
-- [ ] **Optimizacija zmogljivosti**: Optimizirane počasi delujoče aplikacije
-- [ ] **Postopki obnove**: Implementirano varnostno kopiranje in obnova po katastrofi
-- [ ] **Nastavitev spremljanja**: Ustvarjeno proaktivno spremljanje in alarmiranje
+#### 🚨 7. poglavje: Odpravljanje težav in razhroščevanje
+- [ ] **Diagnostične spretnosti**: Uspešno odpravljene težave v namerno pokvarjenih uvedbah
+- [ ] **Analiza dnevnikov**: Učinkovita uporaba Azure Monitor in Application Insights
+- [ ] **Prilagajanje zmogljivosti**: Optimizirane aplikacije s počasnim delovanjem
+- [ ] **Postopki obnovitve**: Izvedeno varnostno kopiranje in obnovitev po nesreči
+- [ ] **Nastavitev spremljanja**: Vzpostavljeno proaktivno spremljanje in opozarjanje
 
-#### 🏢 Poglavje 8: Produkcijski in podjetniški vzorci
-- [ ] **Podjetniška varnost**: Implementirani celoviti varnostni vzorci
-- [ ] **Okvir upravljanja**: Nastavljena Azure politika in upravljanje virov
-- [ ] **Napredno spremljanje**: Ustvarjene nadzorne plošče in avtomatizirano alarmiranje
-- [ ] **Integracija CI/CD**: Zgrajeni avtomatizirani cevovodi nameščanja
-- [ ] **Izvedba skladnosti**: Izpolnjene zahteve poslovne skladnosti
+#### 🏢 8. poglavje: Vzorci za produkcijo in podjetja
+- [ ] **Varnost za podjetja**: Izvedeni celoviti varnostni vzorci
+- [ ] **Okvir upravljanja**: Nastavljena Azure Policy in upravljanje virov
+- [ ] **Napredno spremljanje**: Ustvarjene nadzorne plošče in avtomatizirano opozarjanje
+- [ ] **Integracija CI/CD**: Ustvarjeni avtomatizirani cevovodi za uvajanje
+- [ ] **Izvajanje skladnosti**: Izpolnjene zahteve podjetja glede skladnosti
 
-### Časovni načrt učenja in mejniki
+### Časovnica učenja in mejniki
 
-#### Tedna 1-2: Gradnja temeljev
-- **Mejnik**: Nameščena prva AI aplikacija z uporabo AZD
-- **Validacija**: Delujoča aplikacija dostopna preko javnega URL
-- **Veščine**: Osnovni delovni postopki AZD in integracija AI storitev
+#### 1.–2. teden: Gradnja temeljev
+- **Mejnik**: Uvedba prve aplikacije umetne inteligence z AZD
+- **Preverjanje**: Delujoča aplikacija, dostopna prek javnega URL-ja
+- **Spretnosti**: Osnovni delovni postopki AZD in integracija storitev umetne inteligence
 
-#### Tedna 3-4: Obvladovanje konfiguracije
-- **Mejnik**: Večokoljsko nameščanje z varno avtentikacijo
-- **Validacija**: Enaka aplikacija nameščena v razvojno/preizkusno/produkcijsko okolje
-- **Veščine**: Upravljanje okolij in izvedba varnosti
+#### 3.–4. teden: Obvladovanje konfiguracije
+- **Mejnik**: Uvajanje v več okoljih z varno avtentikacijo
+- **Preverjanje**: Ista aplikacija, uvedena v razvojno okolje/predprodukcijsko okolje/produkcijsko okolje
+- **Spretnosti**: Upravljanje okolij in izvajanje varnostnih ukrepov
 
-#### Tedna 5-6: Strokovnost infrastrukture
-- **Mejnik**: Prilagojena predloga za kompleksno večstoritevno aplikacijo
-- **Validacija**: Ponovno uporabna predloga nameščena s strani drugega člana ekipe
-- **Veščine**: Obvladovanje Bicepa in avtomatizacija infrastrukture
+#### 5.–6. teden: Strokovno znanje o infrastrukturi
+- **Mejnik**: Predloga po meri za kompleksno aplikacijo z več storitvami
+- **Preverjanje**: Drug član ekipe uvede ponovno uporabno predlogo
+- **Spretnosti**: Obvladovanje Bicepa in avtomatizacija infrastrukture
 
-#### Tedna 7-8: Napredna izvedba AI
-- **Mejnik**: Produkcijsko pripravljena rešitev AI z več agenti
-- **Validacija**: Sistem, ki obvladuje resnične obremenitve s spremljanjem
-- **Veščine**: Orkestracija več agentov in optimizacija zmogljivosti
+#### 7.–8. teden: Napredna uvedba umetne inteligence
+- **Mejnik**: Večagentska rešitev umetne inteligence, pripravljena za produkcijo
+- **Preverjanje**: Sistem, ki obvladuje obremenitve iz resničnega sveta in vključuje spremljanje
+- **Spretnosti**: Orkestracija več agentov in optimizacija zmogljivosti
 
-#### Tedna 9-10: Pripravljenost za produkcijo
-- **Mejnik**: Podjetniško nameščanje z izpolnitvijo vseh zahtev
-- **Validacija**: Izpolnjene varnostne preglede in revizijo optimizacije stroškov
-- **Veščine**: Upravljanje, spremljanje in integracija CI/CD
+#### 9.–10. teden: Pripravljenost na produkcijo
+- **Mejnik**: Uvedba za podjetja, skladna z vsemi zahtevami
+- **Preverjanje**: Uspešno prestan varnostni pregled in revizija optimizacije stroškov
+- **Spretnosti**: Upravljanje, spremljanje in CI/integracija CD
 
-### Vrednotenje in certifikacija
+### Ocenjevanje in certificiranje
 
 #### Metode preverjanja znanja
-1. **Praktične implementacije**: Delujoče aplikacije za vsak razdelek
-2. **Pregledi kode**: Ocena kakovosti predlog in konfiguracij
-3. **Reševanje problemov**: Scenariji in rešitve za odpravljanje težav
-4. **Poučevanje vrstnikov**: Razlaga konceptov drugim učencem
+1. **Praktične uvedbe**: Delujoče aplikacije za vsako poglavje
+2. **Pregledi kode**: Ocenjevanje kakovosti predlog in konfiguracij
+3. **Reševanje težav**: Scenariji odpravljanja težav in njihove rešitve
+4. **Učenje vrstnikov**: Razlaga konceptov drugim udeležencem
 5. **Prispevek skupnosti**: Deljenje predlog ali izboljšav
 
-#### Rezultati poklicnega razvoja
-- **Projekti v portfelju**: Učenje implementacij in arhitekturnih vaj; pripravljenost za produkcijo zahteva ločeno izvedbo in pregled
-- **Tehnične veščine**: Strokovno znanje standardnih industrijskih AZD in AI implementacij
-- **Sposobnosti reševanja problemov**: Samostojno odkrivanje in optimizacija težav
-- **Priznanje v skupnosti**: Aktivno sodelovanje v razvijalski skupnosti Azure
-- **Napredovanje v karieri**: Veščine, neposredno uporabne za vloge v oblaku in AI
+#### Rezultati strokovnega razvoja
+- **Projekti za portfelj**: Učne uvedbe in vaje iz arhitekture; pripravljenost za produkcijo zahteva ločeno izvedbo in pregled
+- **Tehnične spretnosti**: Strokovno znanje o AZD in uvajanju umetne inteligence po industrijskih standardih
+- **Sposobnosti reševanja težav**: Samostojno odpravljanje težav in optimizacija
+- **Priznanje skupnosti**: Aktivno sodelovanje v skupnosti razvijalcev Azure
+- **Napredovanje v karieri**: Spretnosti, neposredno uporabne pri delu v oblaku in na področju umetne inteligence
 
 #### Merila uspeha
-- **Stopnja uspešnosti implementacij**: >95 % uspešnih implementacij
-- **Čas odpravljanja težav**: <30 minut za običajne težave
-- **Optimizacija zmogljivosti**: Dokazane izboljšave pri stroških in zmogljivosti
-- **Varnostni pregled**: Dokumentiranje kontrol in preostalih vrzeli glede na zahteve vaše organizacije; zaključek tečaja ne potrjuje skladnosti
+- **Stopnja uspešnosti uvedb**: >95 % uspešnih uvedb
+- **Čas odpravljanja težav**: <30 minut za pogoste težave
+- **Optimizacija zmogljivosti**: Dokazljive izboljšave stroškov in zmogljivosti
+- **Varnostni pregled**: Dokumentirajte nadzorne ukrepe in preostale vrzeli glede na zahteve svoje organizacije; zaključek tečaja ne potrjuje skladnosti
 - **Prenos znanja**: Sposobnost mentoriranja drugih razvijalcev
 
-### Neprestano učenje in sodelovanje v skupnosti
+### Nenehno učenje in sodelovanje v skupnosti
 
-#### Ostani na tekočem
-- **Azure posodobitve**: Spremljajte izdaje Azure Developer CLI
-- **Skupnostni dogodki**: Sodelujte na dogodkih Azure in AI razvijalcev
-- **Dokumentacija**: Prispevajte v dokumentacijo in primere skupnosti
-- **Povratne informacije**: Podajte povratne informacije o vsebini tečaja in storitvah Azure
+#### Bodite na tekočem
+- **Posodobitve Azure**: Spremljajte opombe ob izdajah Azure Developer CLI
+- **Dogodki skupnosti**: Udeležujte se dogodkov za razvijalce Azure in umetne inteligence
+- **Dokumentacija**: Prispevajte k dokumentaciji in primerom skupnosti
+- **Povratne informacije**: Posredujte povratne informacije o vsebini tečaja in storitvah Azure
 
 #### Razvoj kariere
-- **Profesionalno omrežje**: Povežite se z Azure in AI strokovnjaki
-- **Priložnosti za nastop**: Predstavite pridobljeno znanje na konferencah ali srečanjih
-- **Prispevek odprti kodi**: Prispevajte k AZD predlogam in orodjem
-- **Mentorstvo**: Usmerjajte druge razvijalce na njihovi poti učenja AZD
+- **Poklicna mreža**: Povežite se s strokovnjaki za Azure in umetno inteligenco
+- **Priložnosti za nastopanje**: Predstavite pridobljeno znanje na konferencah ali srečanjih
+- **Prispevanje k odprtokodnim projektom**: Prispevajte predloge in orodja AZD
+- **Mentorstvo**: Usmerjajte druge razvijalce na njihovi učni poti z AZD
 
 ---
 
-**Navigacija po poglavjih:**
-- **📚 Domov tečaja**: [AZD za začetnike](../README.md)
-- **📖 Začni z učenjem**: [Poglavje 1: Osnove in hitro začetek](../README.md#-chapter-1-foundation--quick-start)
-- **🎯 Sledenje napredku**: Spremljajte svoj napredek skozi celovit osem-poglavni sistem učenja
-- **🤝 Skupnost**: [Azure Discord](https://discord.gg/microsoft-azure) za podporo in razprave
+**Krmarjenje po poglavjih:**
+- **📚 Začetna stran tečaja**: [AZD za začetnike](../README.md)
+- **📖 Začnite se učiti**: [1. poglavje: Temelji in hiter začetek](../README.md#-chapter-1-foundation--quick-start)
+- **🎯 Spremljanje napredka**: Spremljajte svoj napredek skozi celovit učni sistem z 8 poglavji
+- **🤝 Skupnost**: [Azure Discord](https://discord.gg/microsoft-azure) za podporo in razpravo
 
-**Sledenje napredku študija**: Uporabite ta strukturiran vodič za obvladovanje Azure Developer CLI z naprednim, praktičnim učenjem z merljivimi rezultati in koristmi za poklicni razvoj.
+**Spremljanje učnega napredka**: S tem strukturiranim vodnikom obvladajte Azure Developer CLI z naprednim, praktičnim učenjem, merljivimi rezultati in koristmi za strokovni razvoj.
 
 ---
 
