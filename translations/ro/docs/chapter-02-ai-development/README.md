@@ -1,24 +1,28 @@
-# Capitolul 2: Dezvoltare AI-First
+# Capitolul 2: Dezvoltare bazată pe AI
 
-**📚 Curs**: [AZD Pentru Începători](../../README.md) | **⏱️ Durată**: 4-5 ore inclusiv atelierul | **⭐ Complexitate**: Intermediar
+**📚 Curs**: [AZD For Beginners](../../README.md) | **⏱Durată**: 4–5 ore, inclusiv atelierul | **⭐ Complexitate**: Intermediar
 
 ---
 
 ## Prezentare generală
 
-Acest capitol se concentrează pe implementarea aplicațiilor alimentate de AI folosind Azure Developer CLI și serviciile Microsoft Foundry. De la aplicații simple de chat AI la agenți inteligenți cu instrumente.
+Acest capitol se concentrează pe implementarea aplicațiilor bazate pe AI folosind Azure Developer CLI și serviciile Microsoft Foundry. De la aplicații simple de chat cu AI la agenți inteligenți cu instrumente.
 
-> **Actualizare Foundry GA (2026-11-09):** Pachetul `microsoft.foundry` 1.0 este [disponibil general](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Folosiți `azd >= 1.37.0`; evaluările rămân o instalare separată. [Tutorialul agentului găzduit](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) acoperă testarea Inspectorului Agent local și implementarea codului de la distanță. Aceasta este o revizuire a documentației, nu o validare a implementării live; funcțiile de previzualizare opționale își păstrează propriul statut.
+> **Actualizare Foundry GA (2026-11-09):** Pachetul `microsoft.foundry` 1.0 este [disponibil în versiunea generală](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Folosiți `azd >= 1.37.0`; evaluările necesită o instalare separată. Ghidul pentru [agentul găzduit](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) prezintă testarea locală cu Agent Inspector și implementarea codului la distanță. Aceasta este o examinare a documentației, nu o validare a unei implementări live; funcțiile opționale de previzualizare își păstrează propriul statut.
 
-## Obiective de Învățare
+> **Dovezi din exemple (2026-12-10):** Înregistrarea de validare [azd 1.40.2](../../examples/VALIDATION.md)
+> include inferență locală fără parolă prin CLI pentru chat. Aceasta nu validează
+> ghidul pentru agentul găzduit, evaluările sau aplicațiile RAG externe complete pentru agenți/.
 
-Finalizând acest capitol, vei:
+## Obiective de învățare
+
+După parcurgerea acestui capitol, veți putea:
 - Implementa aplicații AI folosind șabloane AZD predefinite
 - Înțelege integrarea Microsoft Foundry cu AZD
-- Instala pachetul GA și testează un agent găzduit local înainte de a implementa sursa sa în Foundry
-- Revizuiește `azure.yaml`, resursele de evaluare și curățarea proiectelor noi versus reutilizate
-- Configurează și personalizează agenți AI cu instrumente
-- Implementează aplicații RAG (Generare augmentată prin recuperare)
+- Instala pachetul GA și testa local un agent găzduit înainte de a-i implementa codul sursă în Foundry
+- Examinați `azure.yaml`, activele de evaluare și curățarea proiectelor noi, comparativ cu cele reutilizate
+- Configura și personaliza agenți AI cu instrumente
+- Implementa aplicații RAG (generare augmentată prin regăsire) de informații
 
 ---
 
@@ -26,18 +30,18 @@ Finalizând acest capitol, vei:
 
 | # | Lecție | Descriere | Durată |
 |---|--------|-------------|------|
-| 1 | [Integrarea Microsoft Foundry](microsoft-foundry-integration.md) | Pachet GA, flux de lucru agent găzduit local-în-cloud și evaluări | 60 min |
-| 2 | [Ghid pentru Agenți AI](agents.md) | Implementarea agenților inteligenți cu instrumente | 45 min |
-| 3 | [Implementarea Modelului AI](ai-model-deployment.md) | Implementarea și configurarea modelelor AI | 30 min |
-| 4 | [Atelier AI Laborator](ai-workshop-lab.md) | Practic: Explorează un șablon și planifică conversia ta | 2-3 ore |
+| 1 | [Integrarea Microsoft Foundry](microsoft-foundry-integration.md) | Pachetul GA, fluxul de lucru de la agent găzduit testat local la implementarea în cloud și evaluările | 60 min |
+| 2 | [Ghid pentru agenți AI](agents.md) | Implementați agenți inteligenți cu instrumente | 45 min |
+| 3 | [Implementarea modelelor AI](ai-model-deployment.md) | Implementați și configurați modele AI | 30 min |
+| 4 | [Atelier practic AI](ai-workshop-lab.md) | Practic: explorați un șablon și planificați conversia | 2–3 ore |
 
 ---
 
-## 🚀 Pornire Rapidă
+## 🚀 Pornire rapidă
 
-Alege o opțiune într-un director nou gol. `.` la sfârșit inițializează directorul curent; altfel AZD poate crea un subdirector fără a schimba directorul de lucru al shell-ului tău.
+Alegeți o opțiune într-un director nou și gol. Comanda de la final `.` inițializează directorul curent; în caz contrar, AZD poate crea un subdirector fără să schimbe directorul de lucru al shell-ului.
 
-Pentru **calea de implementare a codului agentului găzduit GA**, începe cu [tutorialul ghidat](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Necesită AZD 1.37.0+, uv curent, Python 3.13+, permisiuni Foundry și cotă de modele. Șabloanele complete de aplicații de mai jos sunt alternative, nu prerechizite pentru acel tutorial.
+Pentru **fluxul de implementare a codului pentru agentul găzduit GA**, începeți cu [ghidul pas cu pas](microsoft-foundry-integration.md#hosted-agent-walkthrough-ga). Sunt necesare AZD 1.37.0+, versiunea curentă uv, Python 3.13+, permisiuni Foundry și cotă pentru modele. Șabloanele complete de aplicații de mai jos sunt alternative, nu cerințe preliminare pentru acest ghid.
 
 ```bash
 # Option 1: RAG Chat Application
@@ -55,27 +59,27 @@ azd up
 
 ---
 
-## 🤖 Șabloane AI Recomandate
+## 🤖 Șabloane AI recomandate
 
 | Șablon | Descriere | Servicii |
 |----------|-------------|----------|
 | [azure-search-openai-demo](https://github.com/Azure-Samples/azure-search-openai-demo) | Chat RAG cu citări | OpenAI + AI Search |
-| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agent AI cu instrumente | Serviciul Agent AI |
+| [get-started-with-ai-agents](https://github.com/Azure-Samples/get-started-with-ai-agents) | Agent AI cu instrumente | AI Agent Service |
 | [openai-chat-app-quickstart](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Chat AI de bază | OpenAI + Container Apps |
 
 ---
 
-## 💰 Conștientizarea Costurilor
+## 💰 Estimarea costurilor
 
-Acestea sunt intervale ilustrative, nu cotații sau limite; traficul modelului, SKU-urile de căutare/calcul, regiunea și funcțiile opționale pot depăși aceste valori. Consultă sfaturile actuale de preț pentru exemplul ales înainte de aprovizionare.
+Acestea sunt intervale orientative, nu oferte sau plafoane; traficul modelului, SKU-urile de calcul Search/și regiunea, precum și funcțiile opționale, pot duce la costuri mai mari. Consultați informațiile actuale despre prețuri pentru exemplul ales înainte de a aloca resurse.
 
-| Mediu | Cost Lunar Estimat |
+| Mediu | Cost lunar estimat |
 |-------------|----------------------|
-| Dezvoltare | 80-150 $ |
-| Staging | 150-300 $ |
-| Producție | 300-3.500+ $ |
+| Dezvoltare | $80-150 |
+| Pregătire | $150-300 |
+| Producție | $300-3,500+ |
 
-**Curățare:** Revizuiește `azd down` înainte de confirmare: pentru un proiect Foundry nou creat șterge grupul de resurse și tot ce conține. Pentru un proiect Foundry reutilizat, păstrează resursele proiectului și ale agentului; urmează [instrucțiunile de curățare din tutorial](microsoft-foundry-integration.md#7-clean-up-deliberately) pentru a elimina resursele nedorite separat.
+**Curățare:** Examinați `azd down` înainte de confirmare: pentru un proiect Foundry nou creat, se șterg grupul de resurse și toate resursele din acesta. Pentru un proiect Foundry reutilizat, proiectul și resursele agentului rămân; urmați [instrucțiunile de curățare din ghid](microsoft-foundry-integration.md#7-clean-up-deliberately) pentru a elimina separat resursele nedorite.
 
 ---
 
@@ -83,16 +87,16 @@ Acestea sunt intervale ilustrative, nu cotații sau limite; traficul modelului, 
 
 | Direcție | Capitol |
 |-----------|---------|
-| **Anterior** | [Capitolul 1: Fundament](../chapter-01-foundation/README.md) |
-| **Următor** | [Capitolul 3: Configurare](../chapter-03-configuration/README.md) |
-| **Salt la** | [Capitolul 8: Modele de Producție](../chapter-08-production/README.md) |
+| **Anterior** | [Capitolul 1: Fundamente](../chapter-01-foundation/README.md) |
+| **Următorul** | [Capitolul 3: Configurare](../chapter-03-configuration/README.md) |
+| **Treci la** | [Capitolul 8: Modele de producție](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Resurse Aflate în Legătură
+## 📖 Resurse conexe
 
-- [Depanare AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
-- [Practici AI pentru Producție](../chapter-08-production/production-ai-practices.md)
+- [Depanarea problemelor AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Practici AI pentru producție](../chapter-08-production/production-ai-practices.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 
 ---

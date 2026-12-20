@@ -1,22 +1,24 @@
-# Kapitola 1: Základy a Rýchly štart
+# Kapitola 1: Základy a rýchly začiatok
 
-**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱️ Trvanie**: 75-120 minút vrátane prvého nasadenia; doplnkové cvičenia trvajú dlhšie | **⭐ Zložitosť**: Začiatočník
+**📚 Kurz**: [AZD pre začiatočníkov](../../README.md) | **⏱Trvanie**: 75 – 120 minút vrátane prvého nasadenia; ďalšie cvičenia trvajú dlhšie | **⭐ Náročnosť**: Začiatočník
 
 ---
 
 ## Prehľad
 
-Táto kapitola predstavuje základy Azure Developer CLI (azd). Naučíte sa kľúčové koncepty, nainštalujete nástroje a nasadíte svoju prvú aplikáciu do Azure.
+Táto kapitola predstavuje Azure Developer CLI (azd) – základy. Naučíte sa základné koncepty, nainštalujete nástroje a nasadíte svoju prvú aplikáciu do Azure.
 
-> Cieľ revízie príkazov a konfigurácie: `azd 1.37.2` (november 2026). Pri revízii nebolo spustené živé nasadenie v Azure.
+> **Rozsah kontroly:** Príkazy v kapitole boli skontrolované podľa `azd 1.37.2` v novembri.
+> Samostatná [validácia decembrovej ukážky](../../examples/VALIDATION.md) využíva
+> `azd 1.40.2` a zahŕňa vybrané živé kontroly Azure, nie každý fragment lekcie.
 
-## Ciele učenia
+## Ciele vzdelávania
 
 Po dokončení tejto kapitoly budete:
-- Rozumieť, čo je Azure Developer CLI a ako sa líši od Azure CLI
-- Nainštalovať a nakonfigurovať AZD na vašej platforme
+- Pochopiť, čo je Azure Developer CLI a čím sa líši od Azure CLI
+- Nainštalovať a nakonfigurovať AZD na svojej platforme
 - Nasadiť svoju prvú aplikáciu do Azure pomocou `azd up`
-- Odstrániť zdroje pomocou `azd down`
+- Vyčistiť prostriedky pomocou `azd down`
 
 ---
 
@@ -24,17 +26,17 @@ Po dokončení tejto kapitoly budete:
 
 | # | Lekcia | Popis | Čas |
 |---|--------|-------------|------|
-| 1 | [Základy AZD](azd-basics.md) | Kľúčové koncepty, terminológia a štruktúra projektu | 15 min |
-| 2 | [Inštalácia a nastavenie](installation.md) | Návody na inštaláciu podľa platformy | 10 min |
+| 1 | [Základy AZD](azd-basics.md) | Základné koncepty, terminológia a štruktúra projektu | 15 min |
+| 2 | [Inštalácia a nastavenie](installation.md) | Návody na inštaláciu pre jednotlivé platformy | 10 min |
 | 3 | [Váš prvý projekt](first-project.md) | Prakticky: Nasadenie webovej aplikácie do Azure | 20 min |
 | 4 | [Použite vlastnú aplikáciu](bring-your-own-app.md) | Pridajte azd do existujúceho projektu, ktorý už máte | 15 min |
 | 5 | [Vývojové kontajnery a Codespaces](dev-containers.md) | Reprodukovateľné prostredia azd s vývojovými kontajnermi | 15 min |
 
 ---
 
-## ✅ Začnite tu: Overte svoje prostredie
+## ✅ Začnite tu: Overte nastavenie
 
-Pred začiatkom si overte, či je váš lokálny počítač pripravený pre šablónu Kapitoly 1:
+Skôr než začnete, overte, či je váš lokálny počítač pripravený na šablónu kapitoly 1:
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@ Pred začiatkom si overte, či je váš lokálny počítač pripravený pre šab
 bash ./validate-setup.sh
 ```
 
-Ak skript hlási chýbajúce nástroje, najskôr ich opravte a potom pokračujte v kapitole.
+Ak skript oznámi chýbajúce nástroje, najprv ich nainštalujte a potom pokračujte kapitolou.
 
 ---
 
-## 🚀 Rýchly štart
+## 🚀 Rýchly začiatok
+
+Spustite tieto príkazy Bash z koreňového priečinka repozitára, keď je Docker spustený. Použite
+udržiavanú lokálnu ukážku Flask; staršie šablóny todo sú archivované.
 
 ```bash
 # Check installation
@@ -60,15 +65,21 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+Očakávaná odpoveď kontroly stavu: HTTP 200 s `"status": "healthy"`. Postupujte podľa
+[príručky k ukážke](../../../../examples/container-app/simple-flask-api) a vykonajte kontroly CRUD.
+Potvrďte odstránenie prostriedkov v Azure; ako predvolenú možnosť nepoužívajte force ani purge.
 
 ---
 
@@ -81,7 +92,7 @@ azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | Smer | Kapitola |
 |-----------|---------|
-| **Ďalšia** | [Kapitola 2: Vývoj so zameraním na AI](../chapter-02-ai-development/README.md) |
+| **Ďalej** | [Kapitola 2: Vývoj s AI na prvom mieste](../chapter-02-ai-development/README.md) |
 | **Preskočiť na** | [Kapitola 3: Konfigurácia](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 Súvisiace zdroje
 
-- [Skript príkazov](../../resources/cheat-sheet.md)
-- [Často kladené otázky](../../resources/faq.md)
-- [Glosár](../../resources/glossary.md)
+- [Prehľad príkazov](../../resources/cheat-sheet.md)
+- [Časté otázky](../../resources/faq.md)
+- [Slovník pojmov](../../resources/glossary.md)
 
 ---
 

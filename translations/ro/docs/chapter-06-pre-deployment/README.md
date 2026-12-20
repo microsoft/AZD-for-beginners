@@ -1,39 +1,42 @@
-# Capitolul 6: Planificarea și Validarea Pre-Implementare
+# Capitolul 6: Planificarea și validarea înainte de implementare
 
-**📚 Curs**: [AZD Pentru Începători](../../README.md) | **⏱️ Durată**: 2-4 ore de lectură; timp suplimentar pentru laboratoare adaptate | **⭐ Complexitate**: Intermediar–Avansat
+**📚 Curs**: [AZD pentru începători](../../README.md) | **⏱️ Durată**: 2–4 ore de lectură; timp suplimentar pentru laboratoarele adaptate | **⭐ Complexitate**: Intermediar–avansat
 
 ---
 
 ## Prezentare generală
 
-Acest capitol acoperă pașii esențiali de planificare și validare înainte de implementarea aplicației tale. Învață să eviți greșelile costisitoare prin planificarea corectă a capacității, selectarea SKU-urilor și verificările prealabile.
+Acest capitol prezintă pașii esențiali de planificare și validare înainte de implementarea aplicației. Învață să eviți greșelile costisitoare prin planificarea adecvată a capacității, selectarea SKU-urilor și verificări preliminare.
 
-> Instrucțiunile de comandă au fost revizuite conform referinței `azd 1.37.2` lansate. Implementările în cloud nu au fost executate. Lecțiile mai lungi includ fragmente ilustrative, nu proiecte complete de implementare locală.
+> **Domeniul examinării:** Îndrumările privind comenzile din capitol au fost verificate în raport cu `azd 1.37.2`
+> în noiembrie. Validarea separată a exemplului din [decembrie](../../examples/VALIDATION.md)
+> utilizează `azd 1.40.2` și demonstrează că previzualizările și cotele nu reprezintă rezervări de capacitate
+> Fragmentele mai lungi ale lecțiilor nu constituie proiecte complete de implementare.
 
 ## Obiective de învățare
 
-Parcurgând acest capitol, vei:
-- Executa verificări prealabile înainte de implementare
-- Planifica capacitatea și estima cerințele de resurse
-- Selecta SKU-urile potrivite pentru optimizarea costurilor
-- Configura Application Insights pentru monitorizare
-- Înțelege modelele de coordonare multi-agent și cerințele lor de implementare
+La finalizarea acestui capitol, vei putea:
+- Să efectuezi verificări preliminare înainte de implementare
+- Să planifici capacitatea și să estimezi cerințele de resurse
+- Să selectezi SKU-uri adecvate pentru optimizarea costurilor
+- Să configurezi Application Insights pentru monitorizare
+- Să înțelegi modelele de coordonare multi-agent și cerințele lor de implementare
 
 ---
 
 ## 📚 Lecții
 
-| # | Lecție | Descriere | Timp |
+| # | Lecție | Descriere | Durată |
 |---|--------|-------------|------|
-| 1 | [Verificări Prealabile](preflight-checks.md) | Validarea configurării înainte de implementare | 15 min |
-| 2 | [Planificarea Capacității](capacity-planning.md) | Estimarea cerințelor de resurse | 20 min |
-| 3 | [Selectarea SKU](sku-selection.md) | Alegerea nivelurilor de preț potrivite | 15 min |
+| 1 | [Verificări preliminare](preflight-checks.md) | Validarea configurației înainte de implementare | 15 min |
+| 2 | [Planificarea capacității](capacity-planning.md) | Estimarea cerințelor de resurse | 20 min |
+| 3 | [Selectarea SKU-urilor](sku-selection.md) | Alegerea nivelurilor de preț adecvate | 15 min |
 | 4 | [Application Insights](application-insights.md) | Configurarea monitorizării | 20 min |
-| 5 | [Modele de Coordonare](coordination-patterns.md) | Design avansat de orchestrare multi-agent | 60-75 min |
+| 5 | [Modele de coordonare](coordination-patterns.md) | Proiectarea avansată a orchestrării multi-agent | 60–75 min |
 
 ---
 
-## 🚀 Pornire Rapidă
+## 🚀 Pornire rapidă
 
 ```bash
 # Check subscription quotas
@@ -51,33 +54,33 @@ azd env get-values
 
 ---
 
-## ☑️ Lista de verificare pre-implementare
+## ☑️ Listă de verificare înainte de implementare
 
 ### Înainte de `azd provision`
 
-- [ ] Cotă verificată pentru regiune
-- [ ] SKU-uri selectate corespunzător
-- [ ] Estimarea costurilor revizuită
-- [ ] Convenția de denumire consecventă
-- [ ] Securitate/RBAC configurate
+- [ ] Cota pentru regiune a fost verificată
+- [ ] SKU-urile au fost selectate corespunzător
+- [ ] Estimarea costurilor a fost analizată
+- [ ] Convenția de denumire este consecventă
+- [ ] Securitatea/RBAC este configurat
 
 ### Înainte de `azd deploy`
 
-- [ ] Variabile de mediu setate
-- [ ] Secrete în Key Vault
-- [ ] Șiruri de conexiune verificate
-- [ ] Verificări de sănătate configurate
+- [ ] Variabilele de mediu sunt setate
+- [ ] Secretele sunt în Key Vault
+- [ ] Șirurile de conexiune au fost verificate
+- [ ] Verificările de stare sunt configurate
 
 ---
 
-## 💰 Ghid pentru alegerea SKU
+## 💰 Ghid de selectare a SKU-urilor
 
-| Sarcină de lucru | Dezvoltare | Producție |
+| Tip de sarcină de lucru | Dezvoltare | Producție |
 |----------|-------------|------------|
-| Container Apps | Consum | Consum sau profil dedicat de sarcină de lucru, în funcție de încărcarea măsurată |
+| Container Apps | Pe bază de consum | Pe bază de consum sau profil de lucru dedicat, în funcție de sarcina măsurată |
 | App Service | B1/B2 | P1v3+ |
-| Modele Azure OpenAI | Tip de implementare pay-as-you-go acceptat | Pay-as-you-go sau throughput aprovizionat; depinde de model/regiune |
-| AI Search | Gratuit/Bază în limite | Nivel Basic sau Standard dimensionat pentru index, replici și încărcare de interogări |
+| Modele Azure OpenAI | Tip de implementare acceptat, cu plata în funcție de utilizare | Plată în funcție de utilizare sau capacitate de transfer asigurată; modelul/depinde de regiune |
+| AI Search | Gratuit/Basic, în limitele stabilite | Nivel Basic sau Standard dimensionat în funcție de index, replici și volumul de interogări |
 
 ---
 
@@ -85,16 +88,16 @@ azd env get-values
 
 | Direcție | Capitol |
 |-----------|---------|
-| **Anterior** | [Capitolul 5: Multi-Agent](../chapter-05-multi-agent/README.md) |
-| **Următor** | [Capitolul 7: Depanare](../chapter-07-troubleshooting/README.md) |
+| **Anterior** | [Capitolul 5: Multi-agent](../chapter-05-multi-agent/README.md) |
+| **Următorul** | [Capitolul 7: Depanare](../chapter-07-troubleshooting/README.md) |
 
 ---
 
-## 📖 Resurse Asemănătoare
+## 📖 Resurse conexe
 
-- [Ghid de Configurare](../chapter-03-configuration/configuration.md)
-- [Ghid de Implementare](../chapter-04-infrastructure/deployment-guide.md)
-- [Probleme Comune](../chapter-07-troubleshooting/common-issues.md)
+- [Ghid de configurare](../chapter-03-configuration/configuration.md)
+- [Ghid de implementare](../chapter-04-infrastructure/deployment-guide.md)
+- [Probleme frecvente](../chapter-07-troubleshooting/common-issues.md)
 
 ---
 

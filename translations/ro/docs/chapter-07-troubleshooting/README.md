@@ -1,22 +1,25 @@
-# Capitolul 7: Depanare și Debugging
+# Capitolul 7: Depanare și depanare
 
-**📚 Curs**: [AZD Pentru Începători](../../README.md) | **⏱️ Durată**: 1-1.5 ore | **⭐ Complexitate**: Intermediar
+**📚 Curs**: [AZD pentru începători](../../README.md) | **⏱️ Durată**: 1-1,5 ore | **⭐ Complexitate**: Intermediar
 
 ---
 
 ## Prezentare generală
 
-Acest capitol te ajută să diagnostichezi și să rezolvi probleme comune atunci când lucrezi cu Azure Developer CLI. De la eșecuri de implementare până la probleme specifice AI.
+Acest capitol vă ajută să diagnosticați și să rezolvați problemele frecvente întâmpinate când lucrați cu Azure Developer CLI. De la eșecuri de implementare la probleme specifice inteligenței artificiale.
 
-> Ghidul comenzilor revizuit în conformitate cu referința lansată `azd 1.37.2`. Implementările în cloud nu au fost executate. Înlocuiește numele și ID-urile de resurse de exemplu înainte de a folosi comenzile.
+> **Domeniul revizuirii:** Îndrumările privind comenzile din capitol au fost verificate în raport cu `azd 1.37.2`
+> în noiembrie. Validarea separată a exemplului din [decembrie](../../examples/VALIDATION.md)
+> folosește `azd 1.40.2` și consemnează eșecurile și limitele reale ale serviciilor.
+> Înlocuiți numele și ID-urile resurselor din exemple; nu publicați niciodată date de diagnostic private brute.
 
 ## Obiective de învățare
 
-Prin parcurgerea acestui capitol, vei:
-- Diagnostica eșecuri comune de implementare AZD
-- Depana probleme de autentificare și permisiuni
-- Rezolva probleme de conectivitate ale serviciilor AI
-- Folosi Portalul Azure și CLI pentru depanare
+După parcurgerea acestui capitol, veți putea:
+- Să diagnosticați eșecurile frecvente de implementare AZD
+- Să depanați problemele de autentificare și de permisiuni
+- Să rezolvați problemele de conectivitate ale serviciilor de inteligență artificială
+- Să utilizați Azure Portal și CLI pentru depanare
 
 ---
 
@@ -24,13 +27,13 @@ Prin parcurgerea acestui capitol, vei:
 
 | # | Lecție | Descriere | Durată |
 |---|--------|-------------|------|
-| 1 | [Probleme Comune](common-issues.md) | Probleme întâlnite frecvent | 30 min |
-| 2 | [Ghid de Debugging](debugging.md) | Strategii pas cu pas de debugging | 45 min |
-| 3 | [Depanare AI](ai-troubleshooting.md) | Probleme specifice AI | 30 min |
+| 1 | [Probleme frecvente](common-issues.md) | Probleme întâlnite frecvent | 30 min |
+| 2 | [Ghid de depanare](debugging.md) | Strategii de depanare pas cu pas | 45 min |
+| 3 | [Depanarea problemelor de inteligență artificială](ai-troubleshooting.md) | Probleme specifice inteligenței artificiale | 30 min |
 
 ---
 
-## 🚨 Remedii rapide
+## 🚨 Soluții rapide
 
 ### Probleme de autentificare
 ```bash
@@ -43,7 +46,7 @@ az login
 azd auth login --check-status
 ```
 
-### Eșecuri la provisioning
+### Eșecuri de furnizare
 ```bash
 azd show
 azd monitor --logs
@@ -51,34 +54,34 @@ az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
 ### Conflicte între resurse
-Verifică mai întâi resursa existentă și erorile de implementare. Nu șterge un mediu partajat sau de producție pentru a rezolva un conflict de denumire. Pentru un **mediu nou și dispensabil**, folosește un nume unic:
+Verificați mai întâi resursa existentă și erorile de implementare. Nu ștergeți un mediu partajat sau de producție pentru a rezolva un conflict de denumire. Pentru un **mediu nou, temporar**, folosiți un nume unic:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Depășirea cotei
+### Cotă depășită
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Modificarea `AZURE_LOCATION` nu mută resursele existente și poate cauza conflicte de locație la redeployment.
+Schimbarea `AZURE_LOCATION` nu mută resursele existente și poate provoca conflicte de locație la redeployare.
 
 ---
 
-## 📋 Referință coduri de eroare
+## 📋 Referință pentru codurile de eroare
 
 | Eroare | Cauză | Soluție |
 |-------|-------|----------|
-| `AuthenticationError` | Nu ești autentificat | `azd auth login` |
-| `ResourceNotFound` | Lipsă resursă | Verifică numele resurselor |
-| `QuotaExceeded` | Limite abonament | Solicita creșterea cotei |
+| `AuthenticationError` | Nu sunteți autentificat | `azd auth login` |
+| `ResourceNotFound` | Resursă lipsă | Verificați numele resurselor |
+| `QuotaExceeded` | Limitele abonamentului | Solicitați creșterea cotei |
 | `InvalidTemplate` | Eroare de sintaxă Bicep | `az bicep build` |
-| `Conflict` | Resursă existentă | Folosește nume nou sau șterge |
-| `Forbidden` | Permisiuni insuficiente | Verifică rolurile RBAC |
+| `Conflict` | Resursa există deja | Folosiți un nume nou sau ștergeți resursa |
+| `Forbidden` | Permisiuni insuficiente | Verificați rolurile RBAC |
 
 ---
 
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-Resetarea dură șterge date și poate schimba punctele finale. Fă backup înainte și analizează prompturile interactive de ștergere. `--force --purge` este potrivit doar pentru medii dispensabile când se intenționează ștergerea ireversibilă.
+Resetarea completă șterge datele și poate schimba punctele finale. Faceți mai întâi o copie de rezervă și examinați solicitările interactive de ștergere. `--force --purge` este adecvată numai pentru medii temporare, atunci când se dorește ștergerea ireversibilă.
 
 ---
 
@@ -101,15 +104,15 @@ Resetarea dură șterge date și poate schimba punctele finale. Fă backup înai
 
 | Direcție | Capitol |
 |-----------|---------|
-| **Anterior** | [Capitolul 6: Pre-Implementare](../chapter-06-pre-deployment/README.md) |
-| **Următor** | [Capitolul 8: Producție](../chapter-08-production/README.md) |
+| **Anterior** | [Capitolul 6: Înainte de implementare](../chapter-06-pre-deployment/README.md) |
+| **Următorul** | [Capitolul 8: Producție](../chapter-08-production/README.md) |
 
 ---
 
 ## 📖 Resurse conexe
 
-- [Verificări Pre-Implementare](../chapter-06-pre-deployment/preflight-checks.md)
-- [Ghid de Configurare](../chapter-03-configuration/configuration.md)
+- [Verificări înainte de implementare](../chapter-06-pre-deployment/preflight-checks.md)
+- [Ghid de configurare](../chapter-03-configuration/configuration.md)
 - [Probleme AZD pe GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---

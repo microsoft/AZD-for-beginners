@@ -12,13 +12,13 @@ pre každý príklad. Dostupnosť Azure a kvóty musíte skontrolovať vo vašom
 
 Existujú **štyri ukážkové aplikácie** a **jedna kostra infraštruktúry**:
 
-| Príklad | Lokálna implementácia | Fokus učenia | Úroveň |
+| Príklad | Lokálna implementácia | Zameranie výučby | Úroveň |
 |---|---|---|---|
-| [Jednoduché Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Nasadenie kontajnera, sondy, logy | Začiatočník |
-| [Dva mikroslužby](../../../examples/container-app/microservices) | Node.js brána a read-only Python produktová služba, Dockerfiles, Bicep, `azure.yaml` | Interná HTTPS komunikácia, nezávislé škálovanie | Stredne pokročilý |
-| [Databázová aplikácia](../../../examples/database-app) | Flask read API, Azure SQL, App Service, Bicep, `azure.yaml` | SQL konektivita, inicializácia, logy | Stredne pokročilý |
-| [Azure OpenAI chat](../../../examples/azure-openai-chat) | Lokálny Python CLI, Azure OpenAI a Key Vault Bicep, infraštruktúra len `azure.yaml` | Provisioning modelu, história chatu, odhad tokenov | Stredne pokročilý |
-| [Maloobchodná infraštruktúra](../../../examples/retail-multiagent-arm-template) | ARM šablóna, parametre, Bash inštalačný skript; **len hello-world kontajnery** | Infraštruktúra pre budúcu multi-agentnú aplikáciu | Pokročilý |
+| [Jednoduché Flask API](../../../examples/container-app/simple-flask-api) | Flask CRUD API, Dockerfile, Bicep, `azure.yaml` | Nasadenie kontajnera, sondy, protokoly | Začiatočník |
+| [Mikroslužby s dvoma službami](../../../examples/container-app/microservices) | Brána Node.js a služba produktov v Pythone iba na čítanie, Dockerfile, Bicep, `azure.yaml` | Interná komunikácia HTTPS, nezávislé škálovanie | Stredne pokročilý |
+| [Databázová aplikácia](../../../examples/database-app) | Rozhranie Flask API na čítanie, Azure SQL, App Service, Bicep, `azure.yaml` | Pripojenie k SQL, inicializácia, protokoly | Stredne pokročilý |
+| [Chat Azure OpenAI](../../../examples/azure-openai-chat) | Lokálne CLI v Pythone, účet Foundry bez hesla/projekt/model Bicep, iba infraštruktúra `azure.yaml` | Autentifikácia Entra, Responses v1, história chatu | Stredne pokročilý |
+| [Maloobchodná infraštruktúra](../../../examples/retail-multiagent-arm-template) | Šablóna ARM, parametre, skript nasadenia Bash; **iba kontajnery hello-world** | Infraštruktúra pre budúcu aplikáciu s viacerými agentmi | Pokročilý |
 
 Scenár [retail](retail-scenario.md) je **architektonický plán**, nie
 kompletná implementácia viacerých agentov. Nie je zahrnutý žiadny kód retail agenta, chat frontend,
@@ -27,6 +27,20 @@ ani produkčné zabezpečenie. Tieto musia byť navrhnuté, vybudované a otesto
 
 Prehľad [mikroslužieb](microservices/README.md) odkazuje na spustiteľný
 príklad s dvoma službami; nie je to ďalší adresár nasadenia.
+
+## Čo bolo overené
+
+Tento [validačný záznam z 10. decembra 2026](VALIDATION.md) uvádza presné kontroly
+pre každú lokálnu aplikáciu používajúcu azd 1.40.2. Patria sem skutočné kontroly HTTP,
+volania modelu bez hesla, kontroly perzistencie SQL a spravovanej identity a
+telemetria medzi službami tam, kde je implementovaná. Chatovacia aplikácia zostáva
+lokálnym rozhraním CLI, ktoré volá Azure, nie hostovanou webovou aplikáciou.
+
+Retail má úspešné dôkazy o inventári a inferencii embeddingov, no jeho
+úplná kostra pre viacero regiónov je stále zablokovaná a nie je poskytnutá funkčná aplikácia agenta
+úspešne prejde aj úplné zostavenie obrazu dev-containeru, pričom je zdokumentované
+predvolené obmedzenie sieťového prístupu k balíkom po vytvorení. Považujte zostavenie zo zdrojového kódu, zostavenie obrazu
+za odlišné výsledky od kontroly fungujúcej služby a úplného nasadenia v Azure.
 
 ## Odporúčaný učebný postup
 
@@ -58,9 +72,10 @@ curl --fail-with-body "${API_URL}/health"
 Očakávané: HTTP 200 a JSON obsahujúci `"status": "healthy"`.
 Na lokálnu zostavu kontajnera potrebujete bežiaci Docker.
 
-Pre chat postupujte podľa [čítania README chat](azure-openai-chat/README.md): použite
-`azd provision`, nahrajte API kľúč z Key Vault do aktuálnej shell session, nainštalujte
-`src/requirements.txt` a spustite `python src/chat.py`. Nie je tu žiadna hosťovaná chat služba.
+Pre chat postupujte podľa [README pre chat](azure-openai-chat/README.md): použite
+`azd provision`, načítajte netajný koncový bod/z výstupov nasadenia a prihláste sa pomocou
+Azure CLI a nainštalujte `src/requirements.txt`, a spustite `python src/chat.py`.
+Neexistuje žiadna hostovaná chatovacia služba a nie je potrebné získavať žiadny kľúč API.
 
 Pre retail používajte [ARM príručku](retail-multiagent-arm-template/README.md).
 Nemá `azure.yaml` a **nenasádza sa ani neodstraňuje** pomocou `azd up`/`azd down`.
@@ -99,6 +114,14 @@ Ich správci majú vlastné pokyny na nastavenie, implementáciu, závislosti a 
 | [Contoso Chat](https://github.com/Azure-Samples/contoso-chat) | Príklad konverzačnej AI |
 | [Java on Container Apps](https://github.com/Azure-Samples/java-on-aca) | Java mikroslužby |
 
+**Stav upstreamu overený 10. decembra 2026:** štyri `todo-*` repozitáre
+a `contoso-chat` v tejto tabuľke sú **archivované**. Ponechajte ich iba ako historické
+odkazy, nie ako aktuálne východiskové body nasadenia. Zvyšných päť repozitárov
+nebolo archivovaných. [pripnutý následný záznam](VALIDATION.md#external-source-pins-and-validation-scope)
+zaznamenáva 11 dokončených kontrol zostavenia/testovania komponentov z 20, vrátane alternatívnych
+verejných spôsobov distribúcie balíkov. Deväť jednotiek zostáva zablokovaných; žiadna z týchto externých
+aplikácií nedostala v tomto audite nové nasadenie do Azure.
+
 Objavte viac projektov v [galérii šablón AZD](https://azure.github.io/awesome-azd/).
 Neuznávajte, že externý projekt podporuje `azd` bez overenia jeho aktuálneho README.
 
@@ -127,9 +150,11 @@ Pre štyri AZD ukážky spustite toto **z vybraného adresára ukážky**:
 azd down
 ```
 
-Skontrolujte výzvu na odstránenie. Pre retail odstránte len špecifickú skupinu zdrojov,
-ktorú ste vytvorili podľa pokynov v ARM príručke. Po upratovaní skontrolujte Azure Cost Management;
-údaje o fakturácii môžu prísť oneskorene.
+Prečítajte si výzvu na odstránenie. V prípade maloobchodu odstráňte iba vyhradenú skupinu prostriedkov
+ktorú ste vytvorili, podľa pokynov v jej príručke ARM. Po vyčistení skontrolujte Azure Cost Management
+; fakturačné údaje môžu prísť neskôr. Overte, že odstránenie sa dokončilo,
+a nie že bolo iba odoslané. Neodstraňujte opätovne používané projekty Foundry ani natrvalo nemažte
+položky v stave obnoviteľného odstránenia bez samostatného posúdenia vlastníctva a výslovného schválenia.
 
 ## Prispievanie
 

@@ -1,24 +1,24 @@
-# AZD Pentru Începători: O Călătorie de Învățare Structurată
+# AZD pentru începători: un parcurs de învățare structurat
 
 ![AZD-pentru-începători](../../translated_images/ro/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub urmăritori](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub fork-uri](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub stele](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![Urmăritori pe GitHub](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Fork-uri pe GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![Stele pe GitHub](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
-[![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
 ### Traduceri automate (Întotdeauna la zi)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabă](../ar/README.md) | [Bengaleză](../bn/README.md) | [Bulgară](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chineză (Simplificată)](../zh-CN/README.md) | [Chineză (Tradițională, Hong Kong)](../zh-HK/README.md) | [Chineză (Tradițională, Macau)](../zh-MO/README.md) | [Chineză (Tradițională, Taiwan)](../zh-TW/README.md) | [Croată](../hr/README.md) | [Cehă](../cs/README.md) | [Daneză](../da/README.md) | [Olandeză](../nl/README.md) | [Estonă](../et/README.md) | [Finlandeză](../fi/README.md) | [Franceză](../fr/README.md) | [Germană](../de/README.md) | [Greacă](../el/README.md) | [Ebraică](../he/README.md) | [Hindi](../hi/README.md) | [Maghiară](../hu/README.md) | [Indoneziană](../id/README.md) | [Italiană](../it/README.md) | [Japoneză](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Coreeană](../ko/README.md) | [Lituaniană](../lt/README.md) | [Malaeză](../ms/README.md) | [Malaialamă](../ml/README.md) | [Marathi](../mr/README.md) | [Nepaleză](../ne/README.md) | [Pidgin Nigerian](../pcm/README.md) | [Norvegiană](../no/README.md) | [Persană (Farsi)](../fa/README.md) | [Poloneză](../pl/README.md) | [Portugheză (Brazilia)](../pt-BR/README.md) | [Portugheză (Portugalia)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Română](./README.md) | [Rusă](../ru/README.md) | [Sârbă (Chirilic)](../sr/README.md) | [Slovacă](../sk/README.md) | [Slovenă](../sl/README.md) | [Spaniolă](../es/README.md) | [Swahili](../sw/README.md) | [Suedeză](../sv/README.md) | [Tagalog (Filipineză)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thailandeză](../th/README.md) | [Turcă](../tr/README.md) | [Ucraineană](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnameză](../vi/README.md)
+[Arabă](../ar/README.md) | [Bengaleză](../bn/README.md) | [Bulgară](../bg/README.md) | [Birmaneză (Myanmar)](../my/README.md) | [Chineză (Simplificată)](../zh-CN/README.md) | [Chineză (Tradițională, Hong Kong)](../zh-HK/README.md) | [Chineză (Tradițională, Macao)](../zh-MO/README.md) | [Chineză (Tradițională, Taiwan)](../zh-TW/README.md) | [Croată](../hr/README.md) | [Cehă](../cs/README.md) | [Daneză](../da/README.md) | [Neerlandeză](../nl/README.md) | [Estonă](../et/README.md) | [Finlandeză](../fi/README.md) | [Franceză](../fr/README.md) | [Germană](../de/README.md) | [Greacă](../el/README.md) | [Ebraică](../he/README.md) | [Hindi](../hi/README.md) | [Maghiară](../hu/README.md) | [Indoneziană](../id/README.md) | [Italiană](../it/README.md) | [Japoneză](../ja/README.md) | [Kannada](../kn/README.md) | [Khmeră](../km/README.md) | [Coreeană](../ko/README.md) | [Lituaniană](../lt/README.md) | [Malaeză](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepaleză](../ne/README.md) | [Pidgin nigerian](../pcm/README.md) | [Norvegiană](../no/README.md) | [Persană (Farsi)](../fa/README.md) | [Poloneză](../pl/README.md) | [Portugheză (Brazilia)](../pt-BR/README.md) | [Portugheză (Portugalia)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Română](./README.md) | [Rusă](../ru/README.md) | [Sârbă (Chirilică)](../sr/README.md) | [Slovacă](../sk/README.md) | [Slovenă](../sl/README.md) | [Spaniolă](../es/README.md) | [Swahili](../sw/README.md) | [Suedeză](../sv/README.md) | [Tagalog (Filipineză)](../tl/README.md) | [Tamilă](../ta/README.md) | [Telugu](../te/README.md) | [Thailandeză](../th/README.md) | [Turcă](../tr/README.md) | [Ucraineană](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnameză](../vi/README.md)
 
 > **Preferi să clonezi local?**
 >
-> Acest depozit include traduceri în peste 50 de limbi, ceea ce crește semnificativ dimensiunea descărcării. Pentru a clona fără traduceri, folosește sparse checkout:
+> Acest depozit include traduceri în peste 50 de limbi, ceea ce mărește semnificativ dimensiunea descărcării. Pentru a clona fără traduceri, folosește checkout parțial:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Acest lucru îți oferă tot ce ai nevoie pentru a termina cursul cu o descărcare mult mai rapidă.
+> Astfel obții tot ce îți trebuie pentru a parcurge cursul, cu o descărcare mult mai rapidă.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Ce e Nou în azd Azi
+## 🆕 Noutăți despre azd astăzi
 
-> 📌 **Actualizarea Foundry GA (2026-11-09):** Pachetul **`microsoft.foundry` 1.0 este disponibil general**, anunțat pe [5 noiembrie 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Folosește **`azd >= 1.37.0`** și instalează-l cu `azd ext install microsoft.foundry`. Urmează [tutorialul cu agent găzduit](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) pentru configurare, testare locală și implementare. Această actualizare se bazează pe ghiduri publicate, nu pe o implementare Azure în direct; pachetul GA nu face automat disponibile toate funcțiile opționale, extensiile sau SDK-urile.
+> **Versiunea de referință pentru validare a exemplelor (2026-12-10):** Cea mai recentă versiune stabilă de bază este
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Această versiune modifică substituirea mediului pentru a păstra ghilimelele, barele oblice inverse
+> și liniile noi în Bicep/și parametrii Terraform. Pipeline-urile existente ar trebui rulate din nou
+> `azd pipeline config` și revizuite modificările generate. Noul
+> `azd infra generate` suport pentru furnizorii de extensii rămâne în **previzualizare**.
+> Consultă [înregistrarea validării exemplelor](examples/VALIDATION.md) pentru a vedea ce a fost efectiv
+> verificat; o revizuire a versiunii nu dovedește o implementare reușită în cloud.
 
-Azure Developer CLI suportă multe tipuri de aplicații, inclusiv aplicații web, API-uri și agenți AI, prin gazde, șabloane și extensii suportate.
+### Ce înseamnă verificările exemplelor din decembrie pentru parcursul tău de învățare
+
+Începe cu [cele patru exemple locale de aplicații](examples/README.md), care au dovezi de verificare Azure datate. Apelurile pentru inventarul de retail și cele pentru embeddings
+au trecut, de asemenea, verificările, însă implementarea completă de retail în mai multe regiuni rămâne blocată;
+containerele sale sunt substituenți, nu o aplicație funcțională cu mai mulți agenți.
+Imaginea completă Bookworm
+
+pentru containerul de dezvoltare [se construiește. Configurarea implicită de după creare a întâmpinat erori TLS cu PyPI public în rețeaua de validare;](docs/chapter-01-foundation/dev-containers.md)
+un mirror explicit, cu verificarea certificatului, a finalizat configurarea. Dintre cele zece
+depozite externe fixate, 11 din 20 de verificări ale construirii componentelor
+au fost finalizate, iar nouă/rămân blocate. Aceste rezultate nu certifică implementările externe Azure.
+Folosește
+ghidul de studiu [pentru un parcurs de exercițiu și](resources/study-guide.md) înregistrarea validării
+[pentru dovezile exacte și limitări.](examples/VALIDATION.md) Actualizare privind disponibilitatea generală Foundry
+
+> 📌 **Pachetul (2026-11-09):** 1.0 este disponibil în general **`microsoft.foundry` anunțat pe**, 5 noiembrie 2026 [. Folosește](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/)și instalează-l cu **`azd >= 1.37.0`** . Urmează `azd ext install microsoft.foundry`tutorialul pentru agenți găzduiți [pentru configurare, testare locală și implementare. Această actualizare se bazează pe îndrumări publicate, nu pe o implementare Azure reală; disponibilitatea generală a pachetului nu înseamnă că fiecare caracteristică opțională, extensie sau SDK este disponibilă în general.](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) Azure Developer CLI acceptă numeroase tipuri de aplicații, inclusiv aplicații web, API-uri și agenți AI, prin gazde, șabloane și extensii acceptate.
 
 Iată ce înseamnă asta pentru tine:
 
-- **Un pachet GA pentru dezvoltarea Foundry.** `microsoft.foundry` instalează șapte extensii principale, inclusiv agenți, proiecte și Agent Inspector. Codul agentului și setările de implementare rămân împreună în `azure.yaml`.
-- **Testează local, apoi deployează codul tău.** Folosește `azd ai agent init --deploy-mode code`, `azd provision` și `azd ai agent run` pentru a inspecta cererile și răspunsurile locale. Apoi folosește `azd deploy` pentru o construire la distanță în Foundry, fără construire locală în container.
-- **Măsoară calitatea separat.** Instalează **`azure.ai.evaluations`** pentru `azd ai eval generate`, `init` și `run start`; acesta nu este inclus în pachet. Păstrează seturile de date revizuite și rubricile împreună cu codul tău. Proiectele mai vechi ar trebui să urmeze [ghidul de migrare pentru evaluare și optimizare](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Refolosește configurația în CI/CD.** După un `azd up` reușit, configurează un pipeline cu `azd pipeline config`. Instalează pachetul pe runner și păstrează setările generate de autentificare și mediu.
-- **Baza zilnică mai lină.** Lansările recente au făcut `azd init` idempotent (sigur de rulat repetat), au clarificat automat `azd auth login` pentru a șterge token-urile învechite și au adăugat un prompt prietenos de configurare la prima rulare `azd tool`.
-- **Fluxul principal neschimbat.** Indiferent dacă implementezi o aplicație todo, un microserviciu sau o soluție AI cu mai mulți agenți, comenzile sunt aceleași.
+Un pachet GA pentru dezvoltarea cu Foundry
 
-> **Notă pentru utilizatorii Aspire:** Microsoft se referă acum la produs simplu ca **Aspire** (fostul ".NET Aspire"). Suportul azd pentru Aspire este neschimbat — doar numele a fost actualizat.
+- **instalează șapte extensii de bază, inclusiv agenți, proiecte și Agent Inspector. Codul agentului și setările de implementare rămân împreună în.** `microsoft.foundry` Testează local, apoi implementează-ți codul `azure.yaml`.
+- **Folosește.** , și `azd ai agent init --deploy-mode code`, `azd provision`pentru a inspecta solicitările și răspunsurile locale. Apoi folosește `azd ai agent run` pentru o compilare la distanță în Foundry, fără compilarea unui container local. `azd deploy` Măsoară calitatea separat
+- **Instalează.** pentru **`azure.ai.evaluations`** , și `azd ai eval generate`, `init`; nu este inclus în pachet. Păstrează seturile de date și rubricile revizuite împreună cu codul. Pentru proiectele mai vechi, urmează `run start`ghidul de migrare pentru evaluare și optimizare [Reutilizează configurația în CI](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **CD/După o execuție reușită a.** , configurează un pipeline cu `azd up`. Instalează pachetul pe runner și păstrează setările de autentificare și de mediu generate. `azd pipeline config`Noțiuni de bază mai simple pentru activitatea de zi cu zi
+- **Versiunile recente au făcut ca.** să fie idempotent `azd init` și sigur de rulat din nou (, au făcut ca)să curețe automat tokenurile expirate și au adăugat un mesaj util de `azd auth login` configurare la prima rulare. `azd tool` Fluxul de lucru de bază nu s-a schimbat
+- **Indiferent dacă implementezi o aplicație de tip todo, un microserviciu sau o soluție AI cu mai mulți agenți, comenzile sunt aceleași..** Notă pentru utilizatorii Aspire
 
-Dacă ai folosit azd înainte, suportul AI este o extensie naturală — nu un instrument separat sau o cale avansată. Dacă începi de la zero, vei învăța un singur flux de lucru care funcționează pentru tot.
+> **Microsoft se referă acum la produs pur și simplu ca la:** Aspire **denumit anterior „.NET Aspire”** (. Suportul azd pentru Aspire a rămas neschimbat — doar numele a fost actualizat.)Dacă ai mai folosit azd, suportul AI este o extensie firească, nu un instrument separat sau un nivel avansat. Dacă abia începi, vei învăța un singur flux de lucru, util pentru orice.
+
+🚀 Ce este Azure Developer CLI
 
 ---
 
-## 🚀 Ce este Azure Developer CLI (azd)?
+## azd (Azure Developer CLI)?
 
-**Azure Developer CLI (azd)** este un instrument prietenos pentru dezvoltatori în linia de comandă care face simplă implementarea aplicațiilor în Azure. În loc să creezi și să conectezi manual zeci de resurse Azure, poți implementa aplicații complete cu o singură comandă.
+**azd (este un instrument de linie de comandă ușor de folosit de către dezvoltatori, care simplifică implementarea aplicațiilor în Azure. În loc să creezi și să conectezi manual zeci de resurse Azure, poți implementa aplicații întregi cu o singură comandă.)** Magia lui
 
-### Magia lui `azd up`
+### Șablonul furnizează aplicația și configurația infrastructurii. Pentru o implementare reușită sunt în continuare necesare servicii acceptate, `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@ Dacă ai folosit azd înainte, suportul AI este o extensie naturală — nu un i
 azd up
 ```
 
-Șablonul furnizează configurația aplicației și infrastructurii. Implementarea cu succes necesită în continuare servicii/modeluri suportate, cotă și permisiuni suficiente, inputuri corecte și verificarea aplicației implementate. `azd up` nu face automat un șablon sigur, conform sau gata pentru producție.
+modele, cote și permisiuni suficiente, intrări corecte și verificarea aplicației implementate./nu face automat un șablon sigur, conform sau pregătit pentru producție. `azd up` ❓ Azure Developer CLI și Azure CLI: care este diferența?
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Care e diferența?
+## Aceasta este cea mai frecventă întrebare pusă de începători. Iată răspunsul simplu:
 
-Aceasta este cea mai frecventă întrebare a începătorilor. Iată răspunsul simplu:
+Caracteristică
 
-| Caracteristică | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
+| Azure CLI | **Azure Developer CLI (`az`)** | **Scop (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Scop** | Gestionarea resurselor Azure individuale | Implementarea aplicațiilor complete |
-| **Mentalitate** | Focus pe infrastructură | Focus pe aplicație |
-| **Exemplu** | `az webapp create --name myapp...` | `azd up` |
-| **Curba de învățare** | Trebuie să cunoști serviciile Azure | Trebuie să cunoști aplicația ta |
-| **Potrivit pentru** | DevOps, infrastructură | Dezvoltatori, prototipare |
+| **Gestionarea resurselor Azure individuale** | Implementarea aplicațiilor complete | Abordare |
+| **Axată pe infrastructură** | Axată pe aplicații | Exemplu |
+| **Nivelul de dificultate** | `az webapp create --name myapp...` | `azd up` |
+| **Trebuie să cunoști serviciile Azure** | Trebuie doar să-ți cunoști aplicația | Recomandat pentru |
+| **DevOps, infrastructură** | Dezvoltatori, prototipare | Analogie simplă |
 
-### O analogie simplă
+### Azure CLI
 
-- **Azure CLI** este ca și cum ai avea toate uneltele pentru a construi o casă - ciocane, ferăstraie, cuie. Poți construi orice, dar trebuie să știi construcții.
-- **Azure Developer CLI** este ca și cum ai angaja un antreprenor - descrii ce vrei și el se ocupă de construcție.
+- **este ca și cum ai avea toate uneltele pentru a construi o casă — ciocane, ferăstraie, cuie. Poți construi orice, dar trebuie să te pricepi la construcții.** Azure Developer CLI
+- **este ca și cum ai angaja un antreprenor — îi spui ce vrei, iar el se ocupă de construcție.** Când să le folosești
 
-### Când să folosești fiecare
+### Scenariu
 
-| Scenariu | Folosește asta |
+| Folosește | „Vreau să-mi implementez rapid aplicația web” |
 |----------|----------|
-| "Vreau să implementez rapid aplicația mea web" | `azd up` |
-| "Trebuie să creez doar un cont de stocare" | `az storage account create` |
-| "Construiesc o aplicație AI completă" | `azd init --template azure-search-openai-demo` |
-| "Trebuie să depan specific o resursă Azure" | `az resource show` |
-| "Vreau să implementez în mediul meu de producție configurat" | Revizuiește configurația, accesul, costul și porțile operaționale înainte de `azd up --environment production` |
+| „Trebuie să creez doar un cont de stocare” | `azd up` |
+| „Construiesc o aplicație AI completă” | `az storage account create` |
+| „Trebuie să depanez o anumită resursă Azure” | `azd init --template azure-search-openai-demo` |
+| „Vreau să implementez în mediul de producție configurat” | `az resource show` |
+| Revizuiește configurația, accesul, costurile și controalele operaționale înainte de | Funcționează împreună `azd up --environment production` |
 
-### Funcționează împreună!
+### AZD și Azure CLI au autentificare și configurare separate. Folosește!
 
-AZD și Azure CLI au autentificare și configurație separate. Folosește `azd auth login` pentru AZD și `az login` când un hook sau o comandă diagnostic necesită explicit Azure CLI. Le poți folosi pe amândouă:
+pentru AZD și `azd auth login` atunci când un hook sau o comandă de diagnosticare necesită explicit Azure CLI. Le poți folosi pe amândouă: `az login` 🌟 Găsește șabloane în Awesome AZD
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Găsește Șabloane în Awesome AZD
+## Nu începe de la zero
 
-Nu începe de la zero! **Awesome AZD** este colecția comunității de șabloane gata de implementare:
+Awesome AZD! **este colecția comunității de șabloane gata de implementat:** Resursă
 
-| Resursă | Descriere |
+| Descriere | Galeria Awesome AZD |
 |----------|-------------|
-| 🔗 [**Awesome AZD Gallery**](https://azure.github.io/awesome-azd/) | Răsfoiește 200+ șabloane cu implementare dintr-un click |
-| 🔗 [**Trimite un șablon**](https://github.com/Azure/awesome-azd/issues) | Contribuie cu propriul șablon în comunitate |
-| 🔗 [**Depozitul GitHub**](https://github.com/Azure/awesome-azd) | Evaluează și explorează sursa |
+| 🔗 [**Explorează peste 200 de șabloane și implementează-le cu un singur clic**](https://azure.github.io/awesome-azd/) | Trimite un șablon |
+| 🔗 [**Contribuie cu propriul șablon pentru comunitate**](https://github.com/Azure/awesome-azd/issues) | Depozitul GitHub |
+| 🔗 [**Acordă o stea și explorează codul sursă**](https://github.com/Azure/awesome-azd) | Șabloane AI populare din Awesome AZD |
 
-### Șabloane AI populare din Awesome AZD
+### Alege un șablon și folosește-l într-un director gol separat; comenzile de mai jos sunt alternative. Sufixul
 
-Alege un șablon într-un folder gol dedicat; comenzile de mai jos sunt alternative. Comanda finală `.` inițializează acel director.
+inițializează directorul respectiv. `.` 🎯 Primii pași în 3 etape
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,40 +169,40 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Începe în 3 Pași
+## Înainte de a începe, asigură-te că mașina ta este pregătită pentru șablonul pe care vrei să-l implementezi:
 
-Înainte de a începe, asigură-te că mașina ta este pregătită pentru șablonul pe care vrei să îl implementezi:
+Windows
 
-**Windows:**
+**macOS:**
 ```powershell
 .\validate-setup.ps1
 ```
 
-**macOS / Linux:**
+**Linux / Dacă vreo verificare obligatorie eșuează, rezolvă mai întâi problema, apoi continuă cu pornirea rapidă.:**
 ```bash
 bash ./validate-setup.sh
 ```
 
-Dacă vreo verificare necesară eșuează, remediază mai întâi și apoi continuă cu începutul rapid.
+Pasul 1: Instalează AZD
 
-### Pasul 1: Instalează AZD (2 minute)
+### 2 minute (Windows)
 
-**Windows:**
+**macOS:**
 ```powershell
 winget install microsoft.azd
 ```
 
-**macOS:**
+**Linux:**
 ```bash
 brew tap azure/azd && brew install azd
 ```
 
-**Linux:**
+**Pasul 2: Autentifică-te pentru AZD:**
 ```bash
 curl -fsSL https://aka.ms/install-azd.sh | bash
 ```
 
-### Pasul 2: Autentifică-te pentru AZD
+### Dacă nu știi sigur de care ai nevoie, urmează întregul proces de configurare din
 
 ```bash
 # Optional if you plan to use Azure CLI commands directly in this course
@@ -188,184 +212,197 @@ az login
 azd auth login
 ```
 
-Dacă nu ești sigur care-ți trebuie, urmează fluxul complet de configurare în [Instalare & Configurare](docs/chapter-01-foundation/installation.md#authentication-setup).
+Instalare și configurare [.](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Pasul 3: Implementă Prima Ta Aplicație
+### Pasul 3: Implementați prima aplicație
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Asta e tot!** Aplicația ta este acum live pe Azure.
+Așteptat: HTTP 200 cu `"status": "healthy"`. Un mesaj de finalizare a implementării
+singur nu dovedește că aplicația funcționează. Șablonul mai vechi `todo-nodejs-mongo`
+este arhivat; pentru acest ghid de pornire rapidă, folosiți exemplul local întreținut.
 
-### Curățare (Nu uita!)
+### Curățare (Nu uitați!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Rulați operațiunea de curățare din directorul exemplului selectat și verificați cu atenție mediul
+și grupul de resurse înainte de confirmare. Verificați eliminarea în Azure; o solicitare de
+ștergere nu înseamnă că ștergerea s-a încheiat. Resursele Foundry reutilizate și implementările ARM pentru retail
+necesită propria [verificare a curățării](examples/README.md#cleanup).
+Nu includeți acreditări, identificatori privați ai conturilor/sau date de mediu
+în commituri, tichete și solicitări de extragere.
 
 ---
 
-## 📚 Cum să folosești acest curs
+## 📚 Cum să parcurgeți acest curs
 
-Acest curs este conceput pentru **învățare progresivă** - începe de unde te simți confortabil și avansează:
+Acest curs este conceput pentru **învățare progresivă** — începeți de unde vă simțiți confortabil și avansați treptat:
 
-| Experiența ta | Începe aici |
+| Experiența dvs. | Începeți aici |
 |-----------------|------------|
-| **Nou-venit în Azure** | [Capitolul 1: Fundamente](#-chapter-1-foundation--quick-start) |
-| **Cunoști Azure, nou în AZD** | [Capitolul 1: Fundamente](#-chapter-1-foundation--quick-start) |
-| **Vrei să implementezi aplicații AI** | [Capitolul 2: Dezvoltare AI-First](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Vrei practică hands-on** | [🎓 Atelier Interactiv](workshop/README.md) - laborator ghidat de 3-4 ore |
-| **Ai nevoie de modele de producție** | [Capitolul 8: Producție & Enterprise](#-chapter-8-production--enterprise-patterns) |
+| **Nu ați mai folosit Azure** | [Capitolul 1: Noțiuni fundamentale](#-chapter-1-foundation--quick-start) |
+| **Cunoașteți Azure, dar nu și AZD** | [Capitolul 1: Noțiuni fundamentale](#-chapter-1-foundation--quick-start) |
+| **Doriți să implementați aplicații AI** | [Capitolul 2: Dezvoltare axată pe AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Doriți exerciții practice** | [🎓 Atelier interactiv](workshop/README.md) — laborator ghidat de 3–4 ore |
+| **Aveți nevoie de modele pentru producție** | [Capitolul 8: Producție și întreprinderi](#-chapter-8-production--enterprise-patterns) |
 
 ### Configurare rapidă
 
-1. **Fork-uiește acest depozit**: [![GitHub fork-uri](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Clonează-l**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Cere ajutor**: [Comunitatea Azure Discord](https://discord.com/invite/ByRwuEEgH4)
+1. **Creați un fork al acestui depozit**: [![forkurile GitHub](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Clonați-l**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **Cereți ajutor**: [Comunitatea Azure Discord](https://discord.com/invite/ByRwuEEgH4)
 
-> **Preferi să clonezi local?**
+> **Preferi să clonezi local??**
 
-> Acest depozit include traduceri în peste 50 de limbi, ceea ce mărește semnificativ dimensiunea descărcării. Pentru a clona fără traduceri, folosiți sparse checkout:
+> Acest depozit include peste 50 de traduceri, ceea ce mărește semnificativ dimensiunea descărcării. Pentru a clona fără traduceri, folosiți checkout-ul parțial:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/AZD-for-beginners.git
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Aceasta vă oferă tot ce aveți nevoie pentru a finaliza cursul cu o descărcare mult mai rapidă.
+> Astfel, veți avea tot ce vă trebuie pentru a parcurge cursul, cu o descărcare mult mai rapidă.
 
 
-## Prezentare generală a cursului
+## Prezentarea cursului
 
-Stăpâniți Azure Developer CLI (azd) prin capitole structurate, concepute pentru învățare progresivă. **Accent special pe implementarea aplicațiilor AI cu integrare Microsoft Foundry.**
+Stăpâniți Azure Developer CLI (azd) prin capitole structurate, concepute pentru învățare progresivă. **Accent special pe implementarea aplicațiilor AI cu integrarea Microsoft Foundry.**
 
-### De ce este acest curs esențial pentru dezvoltatorii moderni
+### De ce este esențial acest curs pentru dezvoltatorii moderni
 
-Dezvoltatorii care implementează sarcini AI au deseori nevoie de îndrumări privind:
+Dezvoltatorii care implementează sarcini de lucru AI au adesea nevoie de îndrumare pentru:
 - Arhitecturi AI complexe cu mai multe servicii
 - Cele mai bune practici pentru implementarea AI în producție  
 - Integrarea și configurarea serviciilor Azure AI
-- Optimizarea costurilor pentru sarcinile AI
-- Depanarea problemelor specifice implementării AI
+- Optimizarea costurilor pentru sarcinile de lucru AI
+- Depanarea problemelor specifice implementărilor AI
 
 ### Obiective de învățare
 
-Prin finalizarea acestui curs structurat, veți:
-- **Stăpâni fundamentele AZD**: Concepute de bază, instalare și configurare
-- **Implementa aplicații AI**: Folosiți AZD cu serviciile Microsoft Foundry
-- **Implementa Infrastructure as Code**: Gestionați resursele Azure cu șabloane Bicep
-- **Depana implementările**: Rezolvați probleme comune și identificați erori
-- **Optimiza pentru producție**: Securitate, scalare, monitorizare și gestionare a costurilor
-- **Construiți soluții multi-agent**: Implementați arhitecturi AI complexe
+După parcurgerea acestui curs structurat, veți putea:
+- **Stăpâni elementele fundamentale AZD**: Concepte de bază, instalare și configurare
+- **Implementa aplicații AI**: Utiliza AZD cu serviciile Microsoft Foundry
+- **Implementa infrastructura ca cod**: Gestiona resursele Azure cu șabloane Bicep
+- **Depana implementările**: Rezolva probleme obișnuite și depana erori
+- **Optimiza pentru producție**: Securitate, scalare, monitorizare și gestionarea costurilor
+- **Construi soluții cu mai mulți agenți**: Implementa arhitecturi AI complexe
 
-## Înainte să începeți: Conturi, Acces și Presupuneri
+## Înainte de a începe: conturi, acces și ipoteze
 
-Înainte de a începe Capitolul 1, asigurați-vă că aveți următoarele pregătite. Pașii de instalare din acest ghid presupun că aceste elemente de bază sunt deja gestionate.
+Înainte de a începe Capitolul 1, asigurați-vă că aveți pregătite următoarele. Pașii de instalare din continuarea acestui ghid presupun că aceste cerințe de bază sunt deja îndeplinite.
 
-- **Un abonament Azure**: Puteți folosi un abonament existent de la locul de muncă sau contul propriu, sau creați o [probă gratuită](https://aka.ms/azurefreetrial) pentru a începe.
-- **Permisiunea de a crea resurse Azure**: Pentru majoritatea exercițiilor, ar trebui să aveți cel puțin acces **Contributor** pe abonamentul sau grupul de resurse țintă. Unele capitole pot presupune și că puteți crea grupuri de resurse, identități administrate și alocări RBAC.
-- [**Un cont GitHub**](https://github.com): Este util pentru a forka depozitul, urmări modificările personale și pentru a folosi GitHub Codespaces la atelier.
-- **Precondiții de rulare pentru șabloane**: Unele șabloane necesită unelte locale precum Node.js, Python, Java sau Docker. Rulați validatorul de configurare înainte de începere pentru a detecta uneltele lipsă din timp.
-- **Familiaritate de bază cu terminalul**: Nu trebuie să fiți expert, dar ar trebui să fiți confortabil să rulați comenzi precum `git clone`, `azd auth login`, și `azd up`.
+- **Un abonament Azure**: Puteți folosi un abonament de la locul de muncă sau propriul cont ori puteți crea o [versiune de încercare gratuită](https://aka.ms/azurefreetrial) pentru a începe.
+- **Permisiunea de a crea resurse Azure**: Pentru majoritatea exercițiilor, ar trebui să aveți cel puțin rolul de **Contributor** la nivelul abonamentului sau al grupului de resurse vizat. Unele capitole pot presupune, de asemenea, că puteți crea grupuri de resurse, identități gestionate și atribuiri RBAC.
+- [**Un cont GitHub**](https://github.com): este util pentru a crea un fork al depozitului, a urmări propriile modificări și a folosi GitHub Codespaces pentru atelier.
+- **Cerințe preliminare pentru mediul de execuție al șabloanelor**: Unele șabloane necesită instrumente locale precum Node.js, Python, Java sau Docker. Rulați validatorul de configurare înainte de a începe, pentru a identifica din timp instrumentele lipsă.
+- **Familiaritate de bază cu terminalul**: Nu trebuie să fiți expert, dar ar trebui să vă simțiți confortabil să rulați comenzi precum `git clone`, `azd auth login`și `azd up`.
 
-> **Lucrați într-un abonament enterprise?**
-> Dacă mediul dvs. Azure este administrat de un administrator, confirmați în avans că puteți implementa resurse în abonamentul sau grupul de resurse pe care intenționați să îl folosiți. Dacă nu, solicitați un abonament sandbox sau acces Contributor înainte de a începe.
+> **Lucrul cu un abonament de întreprindere?**
+> Dacă mediul Azure este gestionat de un administrator, confirmați din timp că puteți implementa resurse în abonamentul sau grupul de resurse pe care intenționați să-l folosiți. Dacă nu, cereți un abonament sandbox sau acces Contributor înainte de a începe.
 
-> **Sunteți nou în Azure?**
-> Începeți cu propria probă Azure sau abonament pay-as-you-go la https://aka.ms/azurefreetrial pentru a putea finaliza exercițiile integral fără a aștepta aprobări la nivel de tenant.
+> **Dacă nu ați mai folosit Azure?**
+> Începeți cu propria versiune de încercare Azure sau cu un abonament cu plată în funcție de utilizare la https://aka.ms/azurefreetrial pentru a parcurge exercițiile de la un capăt la altul fără să așteptați aprobări la nivel de locatar.
 
-## 🗺️ Harta cursului: Navigare rapidă după capitol
+## 🗺️ Harta cursului: navigare rapidă după capitol
 
-Fiecare capitol are un README dedicat cu obiective de învățare, începuturi rapide și exerciții:
+Fiecare capitol are un fișier README dedicat, cu obiective de învățare, ghiduri de pornire rapidă și exerciții:
 
 | Capitol | Subiect | Lecții | Durată | Complexitate |
 |---------|-------|---------|----------|------------|
-| **[Cap 1: Fundament](docs/chapter-01-foundation/README.md)** | Începerea | [Bazele AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Instalare](docs/chapter-01-foundation/installation.md) &#124; [Primul Proiect](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Cap 2: Dezvoltare AI](docs/chapter-02-ai-development/README.md)** | Aplicații AI-First | [Integrare Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agenți AI](docs/chapter-02-ai-development/agents.md) &#124; [Implementare Model](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Atelier](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 ore | ⭐⭐ |
-| **[Cap 3: Configurare](docs/chapter-03-configuration/README.md)** | Autentificare & Securitate | [Configurare](docs/chapter-03-configuration/configuration.md) &#124; [Autentificare & Securitate](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Cap 4: Infrastructură](docs/chapter-04-infrastructure/README.md)** | IaC & Implementare | [Ghid Implementare](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisionare](docs/chapter-04-infrastructure/provisioning.md) | 1-1.5 ore | ⭐⭐⭐ |
-| **[Cap 5: Multi-Agent](docs/chapter-05-multi-agent/README.md)** | Soluții Agenți AI | [Scenariu Retail](examples/retail-scenario.md) &#124; [Modele de coordonare](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 ore | ⭐⭐⭐⭐ |
-| **[Cap 6: Pre-Implementare](docs/chapter-06-pre-deployment/README.md)** | Planificare & Validare | [Verificări Preliminare](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Planificare Capacitate](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Selecție SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 oră | ⭐⭐ |
-| **[Cap 7: Depanare](docs/chapter-07-troubleshooting/README.md)** | Debug & Fix | [Probleme Comune](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Depanare](docs/chapter-07-troubleshooting/debugging.md) &#124; [Probleme AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1.5 ore | ⭐⭐ |
-| **[Cap 8: Producție](docs/chapter-08-production/README.md)** | Modele Enterprise | [Practici de Producție](docs/chapter-08-production/production-ai-practices.md) | 2-3 ore | ⭐⭐⭐⭐ |
-| **[🎓 Atelier](workshop/README.md)** | Laborator Practic | [Introducere](workshop/docs/instructions/0-Introduction.md) &#124; [Selecție](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validare](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Dezansamblare](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Configurare](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Personalizare](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Demontare](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Încheiere](workshop/docs/instructions/7-Wrap-up.md) | 3-4 ore | ⭐⭐ |
+| **[Cap. 1: Noțiuni fundamentale](docs/chapter-01-foundation/README.md)** | Noțiuni introductive | [Noțiuni de bază AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Instalare](docs/chapter-01-foundation/installation.md) &#124; [Primul proiect](docs/chapter-01-foundation/first-project.md) | 30–45 min | ⭐ |
+| **[Cap. 2: Dezvoltare AI](docs/chapter-02-ai-development/README.md)** | Aplicații axate pe AI | [Integrare Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agenți AI](docs/chapter-02-ai-development/agents.md) &#124; [Implementarea modelelor](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Atelier](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1–2 ore | ⭐⭐ |
+| **[Cap. 3: Configurare](docs/chapter-03-configuration/README.md)** | Autentificare și securitate | [Configurare](docs/chapter-03-configuration/configuration.md) &#124; [Autentificare și securitate](docs/chapter-03-configuration/authsecurity.md) | 45–60 min | ⭐⭐ |
+| **[Cap. 4: Infrastructură](docs/chapter-04-infrastructure/README.md)** | IaC și implementare | [Ghid de implementare](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Furnizare](docs/chapter-04-infrastructure/provisioning.md) | 1–1,5 ore | ⭐⭐⭐ |
+| **[Cap. 5: Mai mulți agenți](docs/chapter-05-multi-agent/README.md)** | Soluții cu agenți AI | [Scenariu de retail](examples/retail-scenario.md) &#124; [Modele de coordonare](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2–3 ore | ⭐⭐⭐⭐ |
+| **[Cap. 6: Pregătirea implementării](docs/chapter-06-pre-deployment/README.md)** | Planificare și validare | [Verificări preliminare](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Planificarea capacității](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Selectarea SKU-urilor](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 oră | ⭐⭐ |
+| **[Cap. 7: Depanare](docs/chapter-07-troubleshooting/README.md)** | Depanați și remediați | [Probleme frecvente](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Depanare](docs/chapter-07-troubleshooting/debugging.md) &#124; [Probleme AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1–1,5 ore | ⭐⭐ |
+| **[Cap. 8: Producție](docs/chapter-08-production/README.md)** | Modele pentru întreprinderi | [Practici pentru producție](docs/chapter-08-production/production-ai-practices.md) | 2–3 ore | ⭐⭐⭐⭐ |
+| **[🎓 Atelier](workshop/README.md)** | Laborator practic | [Introducere](workshop/docs/instructions/0-Introduction.md) &#124; [Selectare](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validare](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Descompunere](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Configurare](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Personalizare](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Eliminare](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Concluzii](workshop/docs/instructions/7-Wrap-up.md) | 3–4 ore | ⭐⭐ |
 
-**Durata totală a cursului:** ~10-14 ore | **Progresie abilități:** Începător → Pregătit pentru producție
+**Durata totală a cursului:** ~10–14 ore | **Evoluția competențelor:** Începător → Pregătit pentru producție
 
 ---
 
 ## 📚 Capitole de învățare
 
-*Selectați traseul de învățare în funcție de nivelul de experiență și obiective*
+*Alegeți-vă traseul de învățare în funcție de experiență și obiective*
 
-### 🚀 Capitolul 1: Fundament & Începere rapidă
-**Precondiții**: Abonament Azure, cunoștințe de bază de linie de comandă  
-**Durată**: 30-45 minute  
+### 🚀 Capitolul 1: Noțiuni fundamentale și pornire rapidă
+**Cerințe preliminare**: Abonament Azure, cunoștințe de bază privind linia de comandă  
+**Durată**: 30–45 de minute  
 **Complexitate**: ⭐
 
-#### Ce vei învăța
-- Înțelegerea fundamentele Azure Developer CLI
-- Instalarea AZD pe platforma ta
+#### Ce veți învăța
+- Înțelegerea noțiunilor fundamentale ale Azure Developer CLI
+- Instalarea AZD pe platforma dvs.
 - Prima implementare reușită
 
 #### Resurse de învățare
-- **🎯 Începe aici**: [Ce este Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teorie**: [Bazele AZD](docs/chapter-01-foundation/azd-basics.md) - Concepute și terminologie de bază
-- **⚙️ Configurare**: [Instalare & Configurare](docs/chapter-01-foundation/installation.md) - Ghiduri specifice platformei
-- **🛠️ Practic**: [Primul tău proiect](docs/chapter-01-foundation/first-project.md) - Tutorial pas cu pas
-- **📋 Referință rapidă**: [Fișă comandă rapidă](resources/cheat-sheet.md)
+- **🎯 Începeți aici**: [Ce este Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
+- **📖 Teorie**: [Noțiuni de bază AZD](docs/chapter-01-foundation/azd-basics.md) — concepte și terminologie de bază
+- **⚙️ Configurare**: [Instalare și configurare](docs/chapter-01-foundation/installation.md) — ghiduri specifice platformei
+- **🛠️ Practică**: [Primul proiect](docs/chapter-01-foundation/first-project.md) — tutorial pas cu pas
+- **📋 Referință rapidă**: [Fișă de referință pentru comenzi](resources/cheat-sheet.md)
 
 #### Exerciții practice
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
-**💡 Rezultat Capitol:** Implementarea cu succes a unei aplicații web simple pe Azure folosind AZD
+**💡 Rezultatul capitolului**: Implementați cu succes o aplicație web simplă în Azure folosind AZD
 
 **✅ Validarea succesului:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Timp investit:** 30-45 minute  
-**📈 Nivelul de abilitate după:** Poate implementa aplicații de bază independent
+**📊 Timp necesar:** 30–45 de minute  
+**📈 Nivelul competențelor după capitol:** Poate implementa independent aplicații de bază
 
 ---
 
-### 🤖 Capitolul 2: Dezvoltare AI-First (Recomandat pentru dezvoltatorii AI)
-**Precondiții**: Capitolul 1 finalizat  
-**Durată**: 1-2 ore  
+### 🤖 Capitolul 2: Dezvoltare axată pe AI (Recomandat dezvoltatorilor AI)
+**Cerințe preliminare**: Capitolul 1 parcurs  
+**Durată**: 1–2 ore  
 **Complexitate**: ⭐⭐
 
-#### Ce vei învăța
+#### Ce veți învăța
 - Integrarea Microsoft Foundry cu AZD
-- Implementarea aplicațiilor AI
+- Implementarea aplicațiilor bazate pe AI
 - Înțelegerea configurațiilor serviciilor AI
 
 #### Resurse de învățare
-- **🎯 Începe aici**: [Integrare Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 Agenți AI**: [Ghid Agenți AI](docs/chapter-02-ai-development/agents.md) - Implementare agenți inteligenți cu AZD
-- **📖 Modele**: [Implementarea modelului AI](docs/chapter-02-ai-development/ai-model-deployment.md) - Implementare și gestionare modele AI
-- **🛠️ Atelier**: [Laborator AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Faceți soluțiile AI pregătite pentru AZD
-- **🎥 Ghid interactiv**: [Materiale atelier](workshop/README.md) - Învățare în browser cu MkDocs * Mediu DevContainer
+- **🎯 Începeți aici**: [Integrarea Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
+- **🤖 Agenți AI**: [Ghid pentru agenții AI](docs/chapter-02-ai-development/agents.md) — implementați agenți inteligenți cu AZD
+- **📖 Modele**: [Implementarea modelelor AI](docs/chapter-02-ai-development/ai-model-deployment.md) — implementați și gestionați modele AI
+- **🛠️ Atelier**: [Laboratorul atelierului AI](docs/chapter-02-ai-development/ai-workshop-lab.md) — pregătiți-vă soluțiile AI pentru AZD
+- **🎥 Ghid interactiv**: [Materialele atelierului](workshop/README.md) — învățare în browser cu MkDocs * Mediul DevContainer
 - **📋 Șabloane**: [Șabloane Microsoft Foundry](#featured-microsoft-foundry-templates)
-- **📝 Exemple**: [Exemple implementare AZD](examples/README.md)
+- **📝 Exemple**: [Exemple de implementare AZD](examples/README.md)
 
 #### Exerciții practice
 ```bash
@@ -378,7 +415,7 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Rezultat Capitol:** Implementarea și configurarea unei aplicații chat AI cu capabilități RAG
+**💡 Rezultatul capitolului**: Implementați și configurați o aplicație de chat bazată pe AI, cu funcții RAG
 
 **✅ Validarea succesului:**
 ```bash
@@ -392,31 +429,31 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Timp investit:** 1-2 ore  
-**📈 Nivelul de abilitate după:** Poate implementa aplicații AI și identifica cerințe adiționale pentru pregătirea pentru producție
-**💰 Conștientizarea costurilor:** Înțelegeți costuri de dezvoltare $80-150/lună, costuri de producție $300-3500/lună
+**📊 Timp necesar:** 1–2 ore  
+**📈 Nivelul competențelor după capitol:** Poate implementa aplicații de învățare bazate pe AI și identifica cerințe suplimentare pentru pregătirea producției
+**💰 Conștientizarea costurilor:** Înțelegeți $80-150/costurile lunare de dezvoltare, $300-3500/costurile lunare pentru producție
 
-#### 💰 Considerații privind costurile pentru implementările AI
+#### 💰 Considerații privind costurile implementărilor AI
 
-**Mediul de dezvoltare (Estimativ $80-150/lună):**
-- Modele Microsoft Foundry (Plată pe consum): $0-50/lună (în funcție de utilizarea tokenurilor)
-- AI Search (Nivel de bază): $75/lună
-- Container Apps (Consumație): $0-20/lună
+**Mediu de dezvoltare (Estimat $80-150/lună):**
+- Modele Microsoft Foundry (Plată în funcție de utilizare): $0-50/lună (în funcție de utilizarea tokenurilor)
+- AI Search (Nivel Basic): $75/lună
+- Container Apps (Consum): $0-20/lună
 - Stocare (Standard): $1-5/lună
 
-**Mediul de producție (Estimativ $300-3,500+/lună):**
-- Modele Microsoft Foundry (PTU pentru performanță constantă): $3,000+/lună SAU plată pe consum cu volum mare
-- AI Search (Nivel standard): $250/lună
-- Container Apps (Dedicate): $50-100/lună
+**Mediu de producție (Estimat $300-3,500+/lună):**
+- Modele Microsoft Foundry (PTU pentru performanță constantă): $3,000+/lună SAU plată în funcție de utilizare la volum ridicat
+- AI Search (Nivel Standard): $250/lună
+- Container Apps (Dedicat): $50-100/lună
 - Application Insights: $5-50/lună
 - Stocare (Premium): $10-50/lună
 
 **💡 Sfaturi pentru optimizarea costurilor:**
-- Verificați prețurile pentru inferența modelelor și creditele specifice contului; Azure OpenAI nu include o alocație lunară universală gratuită de 50.000 de tokenuri
-- Rulați `azd down` pentru a șterge resursele când nu mai sunt necesare, după revizuirea mediului selectat
-- Începeți cu facturare pe consumație, treceți la PTU doar pentru producție
-- Folosiți `azd provision --preview` pentru a inspecta infrastructura planificată, apoi calculați prețul resurselor rezultate cu Azure Pricing Calculator
-- Activați auto-scalarea: plătiți doar pentru utilizarea reală
+- Verificați prețurile pentru inferența modelelor și creditele specifice contului; Azure OpenAI nu include o alocație gratuită universală de 50.000 de tokenuri pe lună
+- Rulați `azd down` pentru a șterge resursele când nu mai sunt necesare, după ce verificați mediul selectat
+- Începeți cu facturarea în funcție de consum și treceți la PTU doar pentru producție
+- Folosiți `azd provision --preview` pentru a inspecta infrastructura planificată, apoi calculați costul resurselor rezultate cu Azure Pricing Calculator
+- Activați scalarea automată: plătiți doar pentru utilizarea efectivă
 
 **Monitorizarea costurilor:**
 ```bash
@@ -429,70 +466,70 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Capitolul 3: Configurare & Autentificare
-**Precondiții**: Capitolul 1 finalizat  
-**Durată**: 45-60 minute  
+### ⚙️ Capitolul 3: Configurare și autentificare
+**Cerințe preliminare**: Capitolul 1 parcurs  
+**Durată**: 45–60 de minute  
 **Complexitate**: ⭐⭐
 
 #### Ce vei învăța
-- Configurarea și gestionarea mediului
+- Configurarea și gestionarea mediilor
 - Cele mai bune practici pentru autentificare și securitate
 - Denumirea și organizarea resurselor
 
 #### Resurse de învățare
-- **📖 Configurare**: [Ghid Configurare](docs/chapter-03-configuration/configuration.md) - Setup mediu
-- **🔐 Securitate**: [Modele autentificare și identitate administrată](docs/chapter-03-configuration/authsecurity.md) - Modele autentificare
-- **📝 Exemple**: [Exemplu aplicație bază de date](examples/database-app/README.md) - Exemple AZD pentru baze de date
+- **📖 Configurare**: [Ghid de configurare](docs/chapter-03-configuration/configuration.md) - Configurarea mediului
+- **🔐 Securitate**: [Modele de autentificare și identitate gestionată](docs/chapter-03-configuration/authsecurity.md) - Modele de autentificare
+- **📝 Exemple**: [Exemplu de aplicație cu bază de date](examples/database-app/README.md) - Exemple AZD cu baze de date
 
 #### Exerciții practice
-- Configurați mai multe medii (dev, staging, prod)
-- Configurați autentificarea prin identitate administrată
-- Implementați configurații specifice mediului
+- Configurează mai multe medii (dezvoltare, testare, producție)
+- Configurează autentificarea cu identitate gestionată
+- Implementează configurații specifice mediului
 
-**💡 Rezultat Capitol:** Gestionați mai multe medii cu autentificare și securitate corespunzătoare
+**💡 Rezultatul capitolului**: Gestionează mai multe medii folosind autentificarea și securitatea corespunzătoare
 
 ---
 
-### 🏗️ Capitolul 4: Infrastructure as Code & Implementare
-**Precondiții**: Capitolele 1-3 finalizate  
-**Durată**: 1-1.5 ore  
+### 🏗️ Capitolul 4: Infrastructură ca cod și implementare
+**Cerințe preliminare**: Capitolele 1-3 finalizate  
+**Durată**: 1-1,5 ore  
 **Complexitate**: ⭐⭐⭐
 
 #### Ce vei învăța
 - Modele avansate de implementare
-- Infrastructure as Code cu Bicep
-- Strategii de provisionare a resurselor
+- Infrastructură ca cod cu Bicep
+- Strategii de furnizare a resurselor
 
 #### Resurse de învățare
-- **📖 Implementare**: [Ghid implementare](docs/chapter-04-infrastructure/deployment-guide.md) - Fluxuri complete de lucru
-- **🏗️ Provisionare**: [Provisionarea resurselor](docs/chapter-04-infrastructure/provisioning.md) - Gestionarea resurselor Azure
-- **📝 Exemple**: [Exemplu Container App](../../examples/container-app) - Implementări containerizate
+- **📖 Implementare**: [Ghid de implementare](docs/chapter-04-infrastructure/deployment-guide.md) - Fluxuri de lucru complete
+- **🏗️ Furnizare**: [Furnizarea resurselor](docs/chapter-04-infrastructure/provisioning.md) - Gestionarea resurselor Azure
+- **📝 Exemple**: [Exemplu de aplicație containerizată](../../examples/container-app) - Implementări containerizate
 
 #### Exerciții practice
-- Creați șabloane Bicep personalizate
-- Implementați aplicații multi-serviciu
-- Implementați strategii de implementare blue-green
+- Creează șabloane Bicep personalizate
+- Implementează aplicații cu mai multe servicii
+- Implementează strategii de implementare blue-green
 
-**💡 Rezultat Capitol:** Implementați aplicații complexe multi-serviciu folosind șabloane infrastructură personalizate
+**💡 Rezultatul capitolului**: Implementează aplicații complexe cu mai multe servicii folosind șabloane de infrastructură personalizate
 
 ---
 
-### 🎯 Capitolul 5: Soluții Multi-Agent AI (Avansat)
-**Precondiții**: Capitolele 1-2 finalizate  
+### 🎯 Capitolul 5: Soluții AI cu mai mulți agenți (Avansat)
+**Cerințe preliminare**: Capitolele 1-2 finalizate  
 **Durată**: 2-3 ore  
 **Complexitate**: ⭐⭐⭐⭐
 
 #### Ce vei învăța
-- Modele de arhitectură multi-agent
+- Modele de arhitectură cu mai mulți agenți
 - Orchestrarea și coordonarea agenților
 - Implementări AI pregătite pentru producție
 
 #### Resurse de învățare
-- **🤖 Design Recomandat**: [Soluție Multi-Agent pentru Retail](examples/retail-scenario.md) - Plan de arhitectură, nu o aplicație completă
-- **🛠️ Șabloane ARM**: [Pachet Șabloane ARM](../../examples/retail-multiagent-arm-template) - Schelet infrastructură; revizuiește prerechizitele și componentele lipsă ale aplicației
-- **📖 Arhitectură**: [Tipare de coordonare multi-agent](docs/chapter-06-pre-deployment/coordination-patterns.md) - Tipare
+- **🤖 Proiect recomandat**: [Soluție cu mai mulți agenți pentru retail](examples/retail-scenario.md) - Schiță de arhitectură, nu o aplicație completă
+- **🛠️ Șabloane ARM**: [Pachet de șabloane ARM](../../examples/retail-multiagent-arm-template) - Schelet de infrastructură; verifică cerințele preliminare și componentele lipsă ale aplicației
+- **📖 Arhitectură**: [Modele de coordonare a mai multor agenți](docs/chapter-06-pre-deployment/coordination-patterns.md) - Modele
 
-#### Exerciții Practice
+#### Exerciții practice
 ```bash
 # Inspect the retail infrastructure scaffold before choosing to deploy it
 cd examples/retail-multiagent-arm-template
@@ -502,114 +539,114 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Rezultatul Capitolului**: Înțelege designul multi-agent și identifică munca de implementare, validare și operațională necesară dincolo de un schelet de infrastructură
+**💡 Rezultatul capitolului**: Înțelege proiectarea soluțiilor cu mai mulți agenți și identifică activitățile de implementare, validare și operare necesare dincolo de scheletul de infrastructură
 
 ---
 
-### 🔍 Capitolul 6: Validare și Planificare înainte de Implementare
-**Prerechizite**: Capitolul 4 finalizat  
+### 🔍 Capitolul 6: Validare și planificare înainte de implementare
+**Cerințe preliminare**: Capitolul 4 finalizat  
 **Durată**: 1 oră  
 **Complexitate**: ⭐⭐
 
-#### Ce Vei Învața
+#### Ce vei învăța
 - Planificarea capacității și validarea resurselor
-- Strategii de selecție SKU
-- Verificări pre-lansare și automatizare
+- Strategii de selectare a SKU-urilor
+- Verificări preliminare și automatizare
 
-#### Resurse de Învățare
-- **📊 Planificare**: [Planificarea Capacității](docs/chapter-06-pre-deployment/capacity-planning.md) - Validarea resurselor
-- **💰 Selecție**: [Selecția SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Alegeri rentabile
-- **✅ Validare**: [Verificări Pre-lansare](docs/chapter-06-pre-deployment/preflight-checks.md) - Scripturi automate
+#### Resurse de învățare
+- **📊 Planificare**: [Planificarea capacității](docs/chapter-06-pre-deployment/capacity-planning.md) - Validarea resurselor
+- **💰 Selectare**: [Selectarea SKU-urilor](docs/chapter-06-pre-deployment/sku-selection.md) - Opțiuni rentabile
+- **✅ Validare**: [Verificări preliminare](docs/chapter-06-pre-deployment/preflight-checks.md) - Scripturi automatizate
 
-#### Exerciții Practice
-- Execută scripturile de validare a capacității
-- Optimizează selecțiile SKU pentru cost
-- Implementează verificări automate pre-implementare
+#### Exerciții practice
+- Rulează scripturi de validare a capacității
+- Optimizează selecția SKU-urilor pentru reducerea costurilor
+- Implementează verificări automate înainte de implementare
 
-**💡 Rezultatul Capitolului**: Validează și optimizează implementările înainte de execuție
+**💡 Rezultatul capitolului**: Validează și optimizează implementările înainte de executare
 
 ---
 
-### 🚨 Capitolul 7: Depanare și Debugging
-**Prerechizite**: Orice capitol de implementare finalizat  
-**Durată**: 1-1.5 ore  
+### 🚨 Capitolul 7: Depanare și depanare erori
+**Cerințe preliminare**: Orice capitol despre implementare finalizat  
+**Durată**: 1-1,5 ore  
 **Complexitate**: ⭐⭐
 
-#### Ce Vei Învața
+#### Ce vei învăța
 - Abordări sistematice de depanare
-- Probleme comune și soluții
-- Depanare specifică AI
+- Probleme frecvente și soluții
+- Depanarea problemelor specifice AI
 
-#### Resurse de Învățare
-- **🔧 Probleme Comune**: [Probleme Comune](docs/chapter-07-troubleshooting/common-issues.md) - Întrebări frecvente și soluții
-- **🕵️ Debugging**: [Ghid de Debugging](docs/chapter-07-troubleshooting/debugging.md) - Strategii pas cu pas
-- **🤖 Probleme AI**: [Depanare Specifică AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Probleme serviciu AI
+#### Resurse de învățare
+- **🔧 Probleme frecvente**: [Probleme frecvente](docs/chapter-07-troubleshooting/common-issues.md) - Întrebări frecvente și soluții
+- **🕵️ Depanare**: [Ghid de depanare](docs/chapter-07-troubleshooting/debugging.md) - Strategii pas cu pas
+- **🤖 Probleme AI**: [Depanarea problemelor specifice AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Probleme ale serviciilor AI
 
-#### Exerciții Practice
-- Diagnostică eșecuri de implementare
-- Rezolvă probleme de autentificare
+#### Exerciții practice
+- Diagnostichează eșecurile de implementare
+- Rezolvă problemele de autentificare
 - Depanează conectivitatea serviciilor AI
 
-**💡 Rezultatul Capitolului**: Diagnostică și rezolvă independent probleme comune de implementare
+**💡 Rezultatul capitolului**: Diagnostichează și rezolvă independent problemele frecvente de implementare
 
 ---
 
-### 🏢 Capitolul 8: Tipare de Producție și Enterprise
-**Prerechizite**: Capitolele 1-4 finalizate  
+### 🏢 Capitolul 8: Modele pentru producție și mediul enterprise
+**Cerințe preliminare**: Capitolele 1-4 finalizate  
 **Durată**: 2-3 ore  
 **Complexitate**: ⭐⭐⭐⭐
 
-#### Ce Vei Învața
+#### Ce vei învăța
 - Strategii de implementare în producție
-- Tipare de securitate enterprise
-- Monitorizare și optimizare a costurilor
+- Modele de securitate pentru mediul enterprise
+- Monitorizare și optimizarea costurilor
 
-#### Resurse de Învățare
-- **🏭 Producție**: [Cele mai bune practici AI pentru producție](docs/chapter-08-production/production-ai-practices.md) - Tipare enterprise
-- **📝 Exemple**: [Exemplu Microservicii](../../examples/microservices) - Arhitecturi complexe
+#### Resurse de învățare
+- **🏭 Producție**: [Cele mai bune practici pentru AI în producție](docs/chapter-08-production/production-ai-practices.md) - Modele pentru mediul enterprise
+- **📝 Exemple**: [Exemplu de microservicii](../../examples/microservices) - Arhitecturi complexe
 - **📊 Monitorizare**: [Integrarea Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Monitorizare
 
-#### Exerciții Practice
-- Implementează tiparele de securitate enterprise
-- Configurare completă a monitorizării
-- Implementare în producție cu guvernanță adecvată
+#### Exerciții practice
+- Implementează modele de securitate pentru mediul enterprise
+- Configurează monitorizarea cuprinzătoare
+- Implementează în producție cu guvernanța adecvată
 
-**💡 Rezultatul Capitolului**: Implementează aplicații gata pentru producție cu toate capabilitățile necesare
+**💡 Rezultatul capitolului**: Implementează aplicații pregătite pentru mediul enterprise, cu toate funcționalitățile necesare producției
 
 ---
 
-## 🎓 Prezentare Generală Workshop: Experiență de Învățare Practică
+## 🎓 Prezentarea atelierului: experiență practică de învățare
 
-> **⚠️ STATUS WORKSHOP: Dezvoltare Activă**  
-> Materialele workshopului sunt în curs de dezvoltare și rafinare. Modulele de bază sunt funcționale, dar unele secțiuni avansate sunt incomplete. Lucrăm activ pentru finalizarea întregului conținut. [Urmărește progresul →](workshop/README.md)
+> **⚠️ STAREA ATELIERULUI: în dezvoltare**  
+> Materialele atelierului sunt în curs de dezvoltare și îmbunătățire. Modulele de bază sunt funcționale, însă unele secțiuni avansate sunt incomplete. Lucrăm activ la finalizarea întregului conținut. [Urmărește progresul →](workshop/README.md)
 
-### Materiale Interactive pentru Workshop
-**Învățare practică cuprinzătoare cu instrumente browser-based și exerciții ghidate**
+### Materiale interactive pentru atelier
+**Învățare practică cuprinzătoare, cu instrumente în browser și exerciții ghidate**
 
-Materialele noastre oferă o experiență de învățare structurată și interactivă care completează curriculumul bazat pe capitole de mai sus. Workshopul este conceput atât pentru învățare individuală, cât și pentru sesiuni conduse de instructor.
+Materialele atelierului nostru oferă o experiență de învățare interactivă și structurată, care completează programa pe capitole de mai sus. Atelierul este conceput atât pentru învățare în ritm propriu, cât și pentru sesiuni conduse de un instructor.
 
-#### 🛠️ Caracteristici Workshop
-- **Interfață Browser-Based**: Workshop complet alimentat de MkDocs cu funcții de căutare, copiere și teme
-- **Integrare GitHub Codespaces**: Configurare mediu de dezvoltare cu un singur clic
-- **Parcurs Structurat de Învățare**: 8 module cu exerciții ghidate (3-4 ore total)
-- **Metodologie Progressive**: Introducere → Selecție → Validare → Deconstrucție → Configurare → Personalizare → Demontare → Încălzire
-- **Mediu DevContainer Interactiv**: Instrumente și dependențe preconfigurate
+#### 🛠️ Funcționalitățile atelierului
+- **Interfață bazată pe browser**: Atelier complet bazat pe MkDocs, cu funcții de căutare, copiere și schimbare a temei
+- **Integrare cu GitHub Codespaces**: Configurarea mediului de dezvoltare cu un singur clic
+- **Parcurs de învățare structurat**: Exerciții ghidate în 8 module (3-4 ore în total)
+- **Metodologie progresivă**: Introducere → Selectare → Validare → Analiză structurală → Configurare → Personalizare → Dezafectare → Concluzii
+- **Mediu DevContainer interactiv**: Instrumente și dependențe preconfigurate
 
-#### 📚 Structura Modulelor Workshop
-Workshopul urmează o **metodologie progresivă în 8 module** care te conduce de la descoperire la stăpânirea implementării:
+#### 📚 Structura modulelor atelierului
+Atelierul urmează o **metodologie progresivă în 8 module** care te conduce de la explorare la stăpânirea implementării:
 
-| Modul | Subiect | Ce Vei Face | Durată |
+| Modul | Subiect | Ce vei face | Durată |
 |--------|-------|----------------|----------|
-| **0. Introducere** | Prezentare Workshop | Înțelege obiectivele de învățare, prerechizitele și structura workshopului | 15 min |
-| **1. Selecție** | Descoperire Șabloane | Explorează șabloanele AZD și selectează șablonul AI potrivit pentru scenariul tău | 20 min |
-| **2. Validare** | Implementare & Verificare | Implementează șablonul cu `azd up` și validează funcționarea infrastructurii | 30 min |
-| **3. Deconstrucție** | Înțelegerea Structurii | Folosește GitHub Copilot pentru a explora arhitectura șablonului, fișierele Bicep și organizarea codului | 30 min |
-| **4. Configurare** | Analiză azure.yaml | Stăpânește configurarea `azure.yaml`, hook-uri de ciclu de viață și variabile de mediu | 30 min |
-| **5. Personalizare** | Fă-l al Tău | Activează AI Search, urmărire, evaluare și personalizează pentru scenariul tău | 45 min |
-| **6. Demontare** | Curățare | Deprovisionează în siguranță resursele cu `azd down --purge` | 15 min |
-| **7. Încălzire** | Pași Următori | Revizuiește realizările, conceptele cheie și continuă-ți drumul de învățare | 15 min |
+| **0. Introducere** | Prezentarea atelierului | Înțelege obiectivele de învățare, cerințele preliminare și structura atelierului | 15 min |
+| **1. Selectare** | Descoperirea șabloanelor | Explorează șabloanele AZD și selectează șablonul AI potrivit pentru scenariul tău | 20 min |
+| **2. Validare** | Implementare și verificare | Implementează șablonul folosind `azd up` și validează funcționarea infrastructurii | 30 min |
+| **3. Analiză structurală** | Înțelegerea structurii | Folosește GitHub Copilot pentru a explora arhitectura șablonului, fișierele Bicep și organizarea codului | 30 min |
+| **4. Configurare** | Analiză aprofundată a azure.yaml | Stăpânește `azure.yaml` configurarea, cârligele ciclului de viață și variabilele de mediu | 30 min |
+| **5. Personalizare** | Personalizează-l pentru tine | Activează AI Search, urmărirea și evaluarea și personalizează-l pentru scenariul tău | 45 min |
+| **6. Dezafectare** | Curățare | Dezafectează în siguranță resursele folosind `azd down --purge` | 15 min |
+| **7. Concluzii** | Pașii următori | Recapitulează realizările și conceptele-cheie și continuă-ți parcursul de învățare | 15 min |
 
-**Fluxul Workshopului:**
+**Fluxul atelierului:**
 ```
 Introduction → Selection → Validation → Deconstruction → Configuration → Customization → Teardown → Wrap-up
      ↓            ↓           ↓              ↓               ↓              ↓            ↓           ↓
@@ -618,7 +655,7 @@ Introduction → Selection → Validation → Deconstruction → Configuration �
              template                   structure                     scenario
 ```
 
-#### 🚀 Începerea Workshopului
+#### 🚀 Începe atelierul
 ```bash
 # Option 1: GitHub Codespaces (Recommended)
 # Click "Code" → "Create codespace on main" in the repository
@@ -629,158 +666,165 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Rezultatele Învățării Workshopului
-Finalizând workshopul, participanții vor:
-- **Implementa Aplicații AI de Producție**: Folosește AZD cu serviciile Microsoft Foundry
-- **Stăpâni Architecturi Multi-Agent**: Implementează soluții coordonate cu agenți AI
-- **Aplică Cele Mai Bune Practici de Securitate**: Configurează autentificarea și controlul accesului
-- **Optimizează pentru Scalabilitate**: Proiectează implementări rentabile și performante
-- **Depanează Implementările**: Rezolvă independent probleme comune
+#### 🎯 Rezultatele învățării în cadrul atelierului
+După finalizarea atelierului, participanții vor putea:
+- **Să implementeze aplicații AI pregătite pentru producție**: Să utilizeze AZD cu serviciile Microsoft Foundry
+- **Să stăpânească arhitecturile cu mai mulți agenți**: Să implementeze soluții coordonate cu agenți AI
+- **Să aplice cele mai bune practici de securitate**: Să configureze autentificarea și controlul accesului
+- **Să optimizeze pentru scalare**: Să proiecteze implementări rentabile și performante
+- **Să depaneze implementările**: Să rezolve independent problemele frecvente
 
-#### 📖 Resurse Workshop
-- **🎥 Ghid Interactiv**: [Materiale Workshop](workshop/README.md) - Mediu de învățare bazat pe browser
-- **📋 Instrucțiuni pas cu pas pe module**:
-  - [0. Introducere](workshop/docs/instructions/0-Introduction.md) - Prezentare generală și obiective workshop
-  - [1. Selecție](workshop/docs/instructions/1-Select-AI-Template.md) - Găsește și selectează șabloane AI
-  - [2. Validare](workshop/docs/instructions/2-Validate-AI-Template.md) - Implementează și verifică șabloane
-  - [3. Deconstrucție](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Explorează arhitectura șabloanelor
+#### 📖 Resursele atelierului
+- **🎥 Ghid interactiv**: [Materialele atelierului](workshop/README.md) - Mediu de învățare bazat pe browser
+- **📋 Instrucțiuni pentru fiecare modul**:
+  - [0. Introducere](workshop/docs/instructions/0-Introduction.md) - Prezentarea și obiectivele atelierului
+  - [1. Selectare](workshop/docs/instructions/1-Select-AI-Template.md) - Găsește și selectează șabloane AI
+  - [2. Validare](workshop/docs/instructions/2-Validate-AI-Template.md) - Implementează și verifică șabloanele
+  - [3. Analiză structurală](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Explorează arhitectura șablonului
   - [4. Configurare](workshop/docs/instructions/4-Configure-AI-Template.md) - Stăpânește azure.yaml
   - [5. Personalizare](workshop/docs/instructions/5-Customize-AI-Template.md) - Personalizează pentru scenariul tău
-  - [6. Demontare](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Curăță resursele
-  - [7. Încălzire](workshop/docs/instructions/7-Wrap-up.md) - Revizuire și pași următori
-- **🛠️ Laborator AI Workshop**: [Laborator AI Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) - Exerciții axate pe AI
-- **💡 Pornire Rapidă**: [Ghid Configurare Workshop](workshop/README.md#browser-based-guide) - Configurarea mediului
+  - [6. Dezafectare](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Curăță resursele
+  - [7. Concluzii](workshop/docs/instructions/7-Wrap-up.md) - Recapitulare și pașii următori
+- **🛠️ Laboratorul atelierului AI**: [Laboratorul atelierului AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Exerciții axate pe AI
+- **💡 Pornire rapidă**: [Ghidul de configurare a atelierului](workshop/README.md#browser-based-guide) - Configurarea mediului
 
-**Potrivit pentru**: Training corporativ, cursuri universitare, învățare pe cont propriu și bootcamp-uri pentru dezvoltatori.
-
----
-
-## 📖 Analiză Detaliată: Capabilități AZD
-
-Dincolo de elementele de bază, AZD oferă funcții puternice pentru implementări în producție:
-
-- **Implementări bazate pe șabloane** - Folosește șabloane predefinite pentru tipare comune de aplicații
-- **Infrastructură ca și Cod** - Gestionează resurse Azure folosind Bicep sau Terraform  
-- **Fluxuri integrate** - Provisiunează, implementează și monitorizează aplicații fără întreruperi
-- **Prietenos pentru dezvoltatori** - Optimizat pentru productivitatea și experiența dezvoltatorilor
-
-### **AZD + Microsoft Foundry: Ideal pentru implementări AI**
-
-**De ce AZD pentru soluții AI?** AZD răspunde celor mai mari provocări ale dezvoltatorilor AI:
-
-- **Șabloane Pregătite pentru AI** - Șabloane preconfigurate pentru modelele Microsoft Foundry, serviciile Azure AI și sarcinile de lucru ML
-- **Implementări AI Sigure** - Tipare de securitate încorporate pentru serviciile AI, chei API și puncte finale ale modelelor  
-- **Tipare AI pentru Producție** - Cele mai bune practici pentru implementări AI scalabile și cost-eficiente
-- **Fluxuri AI Complete** - De la dezvoltarea modelului la implementarea în producție cu monitorizare adecvată
-- **Optimizare a Costurilor** - Alocare inteligentă a resurselor și strategii de scalare pentru sarcinile AI
-- **Integrare Microsoft Foundry** - Conexiune fără întreruperi la catalogul de modele și punctele finale Microsoft Foundry
+**Ideal pentru**: Formare profesională în companii, cursuri universitare, învățare în ritm propriu și bootcamp-uri pentru dezvoltatori.
 
 ---
 
-## 🎯 Biblioteca de Șabloane & Exemple
+## 📖 Analiză aprofundată: funcționalitățile AZD
 
-### Recomandate: Șabloane Microsoft Foundry
+Pe lângă noțiunile de bază, AZD oferă funcționalități puternice pentru implementări în producție:
+
+- **Implementări bazate pe șabloane** - Folosește șabloane predefinite pentru modele uzuale de aplicații
+- **Infrastructură ca cod** - Gestionează resursele Azure folosind Bicep sau Terraform  
+- **Fluxuri de lucru integrate** - Furnizează, implementează și monitorizează aplicații fără întreruperi
+- **Ușor de folosit de către dezvoltatori** - Optimizat pentru productivitatea și experiența dezvoltatorilor
+
+### **AZD + Microsoft Foundry: soluția ideală pentru implementări AI**
+
+**De ce să folosești AZD pentru soluții AI?** AZD abordează principalele provocări cu care se confruntă dezvoltatorii AI:
+
+- **Șabloane pregătite pentru AI** - Șabloane preconfigurate pentru modelele Microsoft Foundry, Azure AI Services și sarcinile de lucru ML
+- **Implementări AI securizate** - Modele de securitate integrate pentru servicii AI, chei API și endpoint-uri de modele  
+- **Modele AI pentru producție** - Cele mai bune practici pentru implementări de aplicații AI scalabile și rentabile
+- **Fluxuri de lucru AI complete** - De la dezvoltarea modelului la implementarea în producție, cu monitorizarea corespunzătoare
+- **Optimizarea costurilor** - Strategii inteligente de alocare a resurselor și de scalare pentru sarcinile de lucru AI
+- **Integrarea Microsoft Foundry** - Conectare fără întreruperi la catalogul de modele și la endpoint-urile Microsoft Foundry
+
+---
+
+## 🎯 Bibliotecă de șabloane și exemple
+
+### Recomandat: șabloane Microsoft Foundry
 **Începe aici dacă implementezi aplicații AI!**
 
-> **Notă:** Aceste șabloane demonstrează diverse tipare AI. Unele sunt exemple externe Azure, altele sunt implementări locale.
+> **Notă:** Aceste șabloane prezintă diverse modele AI. Unele sunt exemple externe Azure Samples, iar altele sunt implementări locale.
 
 | Șablon | Capitol | Complexitate | Servicii | Tip |
 |----------|---------|------------|----------|------|
-| [**Începe cu chat AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Capitol 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Extern |
-| [**Începe cu agenți AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Capitol 2 | ⭐⭐ | Agenți Foundry + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Extern |
-| [**Demo Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Capitol 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (implicit) + Storage | Extern |
-| [**Start rapid cu aplicația Chat OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Capitol 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Extern |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Capitol 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Extern |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Capitol 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Extern |
-| [**Soluție Multi-Agent pentru Retail**](examples/retail-scenario.md) | Capitol 5 | ⭐⭐⭐⭐ | Arhitectură propusă și schelet infrastructură; implementare aplicație necesară | **Plan local** |
+| [**Începe să folosești chatul AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Capitolul 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Extern |
+| [**Începe să folosești agenți AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Capitolul 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Extern |
+| [**Demo Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Capitolul 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (implicit) + Storage | Extern |
+| [**Ghid introductiv rapid pentru aplicația de chat OpenAI**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Capitolul 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Extern |
+| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Capitolul 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Extern |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Capitolul 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Extern |
+| [**Soluție cu mai mulți agenți pentru retail**](examples/retail-scenario.md) | Capitolul 5 | ⭐⭐⭐⭐ | Arhitectură propusă și schelet de infrastructură; este necesară implementarea aplicației | **Schiță locală** |
 
-### Recomandate: Scenarii Complete de Învățare
-**Șabloane aplicații gata pentru producție corelate cu capitolele de învățare**
+### Recomandat: scenarii complete de învățare
+**Șabloane de învățare asociate capitolelor; verifică starea fiecărui proiect din amonte**
 
-| Șablon | Capitol de Învățare | Complexitate | Învățare Cheie |
+Proiectele `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, și `contoso-chat` au fost **arhivate**
+la verificarea din 10 decembrie 2026. Linkurile de mai jos sunt referințe istorice,
+nu recomandări de implementare întreținute. Folosește
+[aplicațiile locale](examples/README.md) sau un șablon activ ale cărui cerințe preliminare
+le-ai verificat. Niciun șablon extern nu este certificat aici ca fiind pregătit pentru producție.
+
+| Șablon | Capitol de învățare | Complexitate | Concepte-cheie învățate |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Capitol 2 | ⭐ | Tipare de bază pentru implementare AI |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Capitol 2 | ⭐⭐ | Implementare RAG cu Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Capitol 2 | ⭐⭐ | Chat susținut de agenți și teste de evaluare specifice exemplului |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Capitol 5 | ⭐⭐⭐ | Cadru agent și apelare funcții |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Capitol 8 | ⭐⭐⭐ | Orchestrare AI pentru enterprise |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Capitol 5 | ⭐⭐⭐⭐ | Arhitectură multi-agent cu agenți Client și Inventar |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Capitolul 2 | ⭐ | Modele de bază pentru implementarea AI |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Capitolul 2 | ⭐⭐ | Implementare RAG cu Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Capitolul 2 | ⭐⭐ | Chat bazat pe agenți și teste de evaluare specifice exemplului |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Capitolul 5 | ⭐⭐⭐ | Cadru pentru agenți și apelarea funcțiilor |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Capitolul 8 | ⭐⭐⭐ | Orchestrare AI pentru întreprinderi |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Capitolul 5 | ⭐⭐⭐⭐ | Arhitectură cu mai mulți agenți: agenți pentru clienți și inventar |
 
-### Învățare prin Tip de Exemplu
+### Tipul exemplelor de învățare
 
-> **📌 Exemple Locale vs. Externe:**  
-> **Exemple Locale** (în acest repo) = Consultă README-ul exemplului pentru status de implementare și prerechizite
-> **Exemple Externe** (Azure Samples) = Clonează din depozitele legate
+> **📌 Exemple locale vs. externe:**  
+> **Exemple locale** (în acest depozit) = Consultați fișierul README al exemplului pentru starea implementării și cerințele preliminare
+> **Exemple externe** (Azure Samples) = Clonați din depozitele asociate
 
-#### Exemple Locale (Gata de Folosit)
-- [**Soluție Multi-Agent pentru Retail**](examples/retail-scenario.md) - Plan arhitectural cu schelet infrastructură ARM
-  - Roluri propuse pentru agenții Client și Inventar
-  - Monitorizare, evaluare și cod aplicație trebuie implementate și verificate
-  - Provisionarea resurselor nu produce singură o aplicație retail funcțională
+#### Exemple locale (Gata de utilizare)
+- [**Soluție pentru comerțul cu amănuntul cu mai mulți agenți**](examples/retail-scenario.md) - Schiță arhitecturală cu un cadru de infrastructură ARM
+  - Roluri propuse pentru agenții pentru clienți și inventar
+  - Monitorizarea, evaluarea și codul aplicației trebuie implementate și verificate
+  - Simpla furnizare a resurselor nu creează o aplicație funcțională pentru comerțul cu amănuntul
 
-#### Exemple Locale - Aplicații Container (Capitolele 2-5)
-**Exemple complete de implementare container în acest depozit:**
-- [**Exemple Aplicații Container**](examples/container-app/README.md) - Ghid complet pentru implementări containerizate
-  - [API Flask Simplu](../../examples/container-app/simple-flask-api) - API REST de bază cu scalare zero
-  - [Arhitectură Microservicii](../../examples/container-app/microservices) - Exemplu de învățare cu două servicii; consolidarea producției necesită muncă suplimentară
+#### Exemple locale - Aplicații containerizate (Capitolele 2-5)
+**Exemple complete de implementare a containerelor din acest depozit:**
+- [**Exemple de aplicații containerizate**](examples/container-app/README.md) - Ghid complet pentru implementări containerizate
+  - [API Flask simplu](../../examples/container-app/simple-flask-api) - API REST de bază cu scalare la zero
+  - [Arhitectură de microservicii](../../examples/container-app/microservices) - Exemplu de învățare cu două servicii; sunt necesare lucrări suplimentare pentru consolidarea în vederea utilizării în producție
   - Modele rapide, de producție și avansate de implementare
-  - Ghiduri de monitorizare, securitate și optimizare costuri
+  - Recomandări privind monitorizarea, securitatea și optimizarea costurilor
 
-#### Exemple Externe - Aplicații Simple (Capitolele 1-2)
-**Clonează aceste depozite Azure Samples pentru a începe:**
-- [Aplicație Web Simplă - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Tipare de implementare de bază
-- [Website Static - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Implementare conținut static
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Implementarea REST API
+#### Exemple externe - Aplicații simple (Capitolele 1-2)
+**Referințe istorice și un exemplu activ de aplicație containerizată (verificați starea înainte de utilizare):**
+- [Aplicație web simplă - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Modele de implementare de bază
+- [Site web static - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Implementarea conținutului static
+- [Aplicație containerizată - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Implementarea unui API REST
 
-#### Exemple Externe - Integrarea Bazei de Date (Capitolele 3-4)  
-- [Database App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Modele de conectivitate la baza de date
-- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Flux de lucru fără server pentru date
+#### Exemple externe - Integrarea bazelor de date (Capitolele 3-4)  
+- [Aplicație de baze de date - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Modele de conectivitate la baze de date
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Flux de lucru de date fără server
 
-#### Exemple Externe - Modele Avansate (Capitolele 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Arhitecturi multi-serviciu
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Procesare în fundal  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - Modele de referință MLOps; nu este un șablon AZD gata de utilizare
+#### Exemple externe - Modele avansate (Capitolele 4-8)
+- [Microservicii Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Arhitecturi cu mai multe servicii
+- [Joburi Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - Procesare în fundal  
+- [Conductă ML pentru întreprinderi](https://github.com/Azure/mlops-v2) - Modele de referință MLOps; nu este un șablon AZD gata de utilizare
 
-### Colecții de Șabloane Externe
-- [**Galeria oficială de șabloane AZD**](https://azure.github.io/awesome-azd/) - Colecție selectă de șabloane oficiale și comunitare
+### Colecții de șabloane externe
+- [**Galeria oficială de șabloane AZD**](https://azure.github.io/awesome-azd/) - Colecție selectată de șabloane oficiale și ale comunității
 - [**Șabloane Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Documentație pentru șabloane Microsoft Learn
-- [**Director Exemplu**](examples/README.md) - Exemple locale de învățare cu explicații detaliate
+- [**Directorul de exemple**](examples/README.md) - Exemple locale de învățare cu explicații detaliate
 
 ---
 
-## 📚 Resurse de Învățare & Referințe
+## 📚 Resurse și referințe de învățare
 
-### Referințe Rapide
-- [**Fișă rapidă de comenzi**](resources/cheat-sheet.md) - Comenzi esențiale azd organizate pe capitole
+### Referințe rapide
+- [**Fișă de referință pentru comenzi**](resources/cheat-sheet.md) - Comenzi azd esențiale, organizate pe capitole
 - [**Glosar**](resources/glossary.md) - Terminologie Azure și azd  
-- [**Întrebări frecvente**](resources/faq.md) - Întrebări comune organizate pe capitole de învățare
-- [**Ghid de studiu**](resources/study-guide.md) - Exerciții practice cuprinzătoare
+- [**Întrebări frecvente**](resources/faq.md) - Întrebări frecvente organizate pe capitolele de învățare
+- [**Ghid de studiu**](resources/study-guide.md) - Exerciții practice complete
 
 ### Ateliere practice
-- [**Laborator AI Workshop**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Fă-ți soluțiile AI pregătite pentru implementare cu AZD (2-3 ore)
-- [**Atelier Interactiv**](workshop/README.md) - 8 module de exerciții ghidate cu MkDocs și GitHub Codespaces
-  - Urmează: Introducere → Selecție → Validare → Deconstrucție → Configurare → Personalizare → Demontare → Încheiere
+- [**Laborator de atelier AI**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Faceți soluțiile AI implementabile cu AZD (2-3 ore)
+- [**Atelier interactiv**](workshop/README.md) - Exerciții ghidate în 8 module cu MkDocs și GitHub Codespaces
+  - Urmează: Introducere → Selectare → Validare → Descompunere → Configurare → Personalizare → Eliminare → Recapitulare
 
-### Resurse Externe de Învățare
+### Resurse externe de învățare
 - [Documentația Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Centrul de Arhitectură Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Calculator Prețuri Azure](https://azure.microsoft.com/pricing/calculator/)
+- [Centrul de arhitectură Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Calculator de prețuri Azure](https://azure.microsoft.com/pricing/calculator/)
 - [Starea Azure](https://status.azure.com/)
 
-### Competențe AI Agent pentru Editorul Tău
-- [**Competențe Microsoft Azure pe skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 competențe deschise pentru agenți AI Azure, Foundry, implementare, diagnosticare, optimizare a costurilor și altele. Instalează-le în GitHub Copilot, Cursor, Claude Code sau orice agent suportat:
+### Competențe pentru agenți AI în editorul dvs.
+- [**Competențe Microsoft Azure pe skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 de competențe deschise pentru agenți, dedicate Azure AI, Foundry, implementării, diagnosticării, optimizării costurilor și nu numai. Instalați-le în GitHub Copilot, Cursor, Claude Code sau în orice agent compatibil:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Ghid Rapid de Remediere a Problemelor
+## 🔧 Ghid rapid de depanare
 
-**Problemele comune întâmpinate de începători și soluții imediate:**
+**Probleme frecvente întâlnite de începători și soluții imediate:**
 
 <details>
-<summary><strong>❌ "azd: comandă negăsită"</strong></summary>
+<summary><strong>❌ „azd: command not found”</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Nu a fost găsit un abonament" sau "Abonament neconfigurat"</strong></summary>
+<summary><strong>❌ „No subscription found” sau „Subscription not set”</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Cota insuficientă" sau "Cotă depășită"</strong></summary>
+<summary><strong>❌ „InsufficientQuota” sau „Quota exceeded”</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ "azd up" eșuează pe parcurs</strong></summary>
+<summary><strong>❌ „azd up” eșuează la jumătatea procesului</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Autentificare eșuată" sau "Token expirat"</strong></summary>
+<summary><strong>❌ „Authentication failed” sau „Token expired”</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Resursa există deja" sau conflicte de denumire</strong></summary>
+<summary><strong>❌ „Resource already exists” sau conflicte de denumire</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -882,10 +926,10 @@ azd up
 <details>
 <summary><strong>❌ Implementarea șablonului durează prea mult</strong></summary>
 
-**Timpuri normale de așteptare:**
+**Durate normale de așteptare:**
 - Aplicație web simplă: 5-10 minute
 - Aplicație cu bază de date: 10-15 minute
-- Aplicații AI: 15-25 minute (Provisionarea OpenAI este lentă)
+- Aplicații AI: 15-25 de minute (Furnizarea OpenAI este lentă)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Permisiune refuzată" sau "Interzis"</strong></summary>
+<summary><strong>❌ „Permission denied” sau „Forbidden”</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Nu se găsește URL-ul aplicației implementate</strong></summary>
+<summary><strong>❌ Nu găsesc URL-ul aplicației implementate</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,135 +971,135 @@ azd env get-values
 ```
 </details>
 
-### 📚 Resurse Complete pentru Remedierea Problemelor
+### 📚 Resurse complete pentru depanare
 
-- **Ghid de Probleme Comune:** [Soluții Detaliate](docs/chapter-07-troubleshooting/common-issues.md)
-- **Probleme Specifice AI:** [Remedierea Problemelor AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
+- **Ghid pentru probleme frecvente:** [Soluții detaliate](docs/chapter-07-troubleshooting/common-issues.md)
+- **Probleme specifice AI:** [Depanarea problemelor AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
 - **Ghid de depanare:** [Depanare pas cu pas](docs/chapter-07-troubleshooting/debugging.md)
-- **Obține Ajutor:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Obțineți ajutor:** [Discord Azure](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
-## 🎓 Finalizarea Cursului & Certificare
+## 🎓 Finalizarea cursului și certificare
 
-### Urmărirea Progresului
-Urmărește progresul de învățare prin fiecare capitol:
+### Urmărirea progresului
+Urmăriți-vă progresul de învățare pentru fiecare capitol:
 
-- [ ] **Capitolul 1**: Bazele & Pornire Rapidă ✅
+- [ ] **Capitolul 1**: Noțiuni fundamentale și pornire rapidă ✅
 - [ ] **Capitolul 2**: Dezvoltare axată pe AI ✅  
-- [ ] **Capitolul 3**: Configurare & Autentificare ✅
-- [ ] **Capitolul 4**: Infrastructură ca Cod & Implementare ✅
-- [ ] **Capitolul 5**: Soluții multi-agent AI ✅
-- [ ] **Capitolul 6**: Validare & Planificare Pre-Implementare ✅
-- [ ] **Capitolul 7**: Remediere a problemelor & depanare ✅
-- [ ] **Capitolul 8**: Modele de producție & enterprise ✅
+- [ ] **Capitolul 3**: Configurare și autentificare ✅
+- [ ] **Capitolul 4**: Infrastructură ca cod și implementare ✅
+- [ ] **Capitolul 5**: Soluții AI cu mai mulți agenți ✅
+- [ ] **Capitolul 6**: Validare și planificare înainte de implementare ✅
+- [ ] **Capitolul 7**: Depanare și diagnosticare ✅
+- [ ] **Capitolul 8**: Modele pentru producție și întreprinderi ✅
 
-### Verificarea Învățării
-După ce finalizezi fiecare capitol, verifică-ți cunoștințele prin:
-1. **Exercițiu practic**: Finalizează implementarea practică a capitolului
-2. **Verificarea cunoștințelor**: Revizuiește secțiunea Întrebări Frecvente pentru capitolul tău
-3. **Discuție comunitară**: Împărtășește-ți experiența în Azure Discord
-4. **Capitolul următor**: Treci la următorul nivel de complexitate
+### Verificarea învățării
+După parcurgerea fiecărui capitol, verificați-vă cunoștințele astfel:
+1. **Exercițiu practic**: Finalizați implementarea practică a capitolului
+2. **Verificarea cunoștințelor**: Consultați secțiunea cu întrebări frecvente pentru capitolul respectiv
+3. **Discuție în comunitate**: Împărtășiți-vă experiența pe Discord Azure
+4. **Capitolul următor**: Treceți la următorul nivel de complexitate
 
-### Beneficii la finalizarea cursului
-La finalizarea tuturor capitolelor, vei avea:
-- **Experiență de producție**: Aplicații AI reale implementate pe Azure
-- **Competențe profesionale**: Capacități de implementare pregătite pentru mediul enterprise  
-- **Recunoaștere în comunitate**: Membru activ al comunității dezvoltatorilor Azure
-- **Avansarea în carieră**: Expertiză la cerere în implementare AZD și AI
+### Avantajele finalizării cursului
+După finalizarea tuturor capitolelor, veți avea:
+- **Experiență de producție**: Aplicații AI reale implementate în Azure
+- **Competențe profesionale**: Capacități de implementare pregătite pentru întreprinderi  
+- **Recunoaștere în comunitate**: Calitatea de membru activ al comunității de dezvoltatori Azure
+- **Avansare în carieră**: Expertiză căutată în implementarea AZD și AI
 
 ---
 
-## 🤝 Comunitate & Suport
+## 🤝 Comunitate și asistență
 
-### Obține Ajutor & Suport
-- **Probleme tehnice**: [Raportează erori și solicită funcționalități](https://github.com/microsoft/azd-for-beginners/issues)
-- **Întrebări de învățare**: [Comunitatea Microsoft Azure Discord](https://discord.gg/microsoft-azure) și [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Ajutor specific AI**: Alătură-te [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+### Obțineți ajutor și asistență
+- **Probleme tehnice**: [Raportați erori și solicitați funcționalități](https://github.com/microsoft/azd-for-beginners/issues)
+- **Întrebări despre învățare**: [Comunitatea Microsoft Azure de pe Discord](https://discord.gg/microsoft-azure) și [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Ajutor specific pentru AI**: Alăturați-vă comunității [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **Documentație**: [Documentația oficială Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Perspective Comunitare din Microsoft Foundry Discord
+### Perspective ale comunității de pe Discord Microsoft Foundry
 
 **Subiecte discutate de comunitate:**
-- Implementări multi-serviciu, gestionarea acreditărilor și pregătirea pentru producție
-- Șabloane specifice AI, ghiduri de remediere a problemelor și bune practici
+- Implementări cu mai multe servicii, gestionarea acreditărilor și pregătirea pentru producție
+- Șabloane specifice AI, ghiduri de depanare și bune practici
 
-**Alătură-te comunității noastre pentru a:**
-- Împărtăși experiențe AZD + AI și a primi ajutor
+**Alăturați-vă comunității noastre pentru a:**
+- Împărtăși experiențele AZD + AI și a primi ajutor
 - Accesa previzualizări timpurii ale noilor șabloane AI
-- Contribui la cele mai bune practici de implementare AI
-- Influența dezvoltarea viitoare a caracteristicilor AI + AZD
+- Contribui la bunele practici pentru implementarea AI
+- Influența dezvoltarea viitoare a funcționalităților AI + AZD
 
-### Contribuția la Curs
-Salutăm contribuțiile! Te rugăm să citești [Ghidul de contribuții](CONTRIBUTING.md) pentru detalii despre:
-- **Îmbunătățiri de conținut**: Îmbunătățește capitolele și exemplele existente
-- **Exemple noi**: Adaugă scenarii și șabloane din lumea reală  
-- **Traduceri**: Ajută la menținerea suportului multilingv
-- **Raportări erori**: Îmbunătățește acuratețea și claritatea
-- **Standardele comunității**: Urmează ghidurile inclusive ale comunității noastre
+### Contribuții la curs
+Contribuțiile sunt binevenite! Vă rugăm să citiți [Ghidul de contribuții](CONTRIBUTING.md) pentru detalii despre:
+- **Îmbunătățirea conținutului**: Îmbunătățiți capitolele și exemplele existente
+- **Exemple noi**: Adăugați scenarii și șabloane din lumea reală  
+- **Traducere**: Ajutați la menținerea asistenței multilingve
+- **Raportarea erorilor**: Îmbunătățiți acuratețea și claritatea
+- **Standardele comunității**: Respectați regulile comunității noastre incluzive
 
 ---
 
 ## 📄 Informații despre curs
 
 ### Licență
-Acest proiect este licențiat sub Licența MIT - vezi fișierul [LICENSE](../../LICENSE) pentru detalii.
+Acest proiect este licențiat în baza licenței MIT - consultați fișierul [LICENSE](../../LICENSE) pentru detalii.
 
-### Resurse Microsoft Learning Asociate
+### Resurse de învățare Microsoft conexe
 
-Echipa noastră produce și alte cursuri cuprinzătoare de învățare:
+Echipa noastră oferă și alte cursuri complete de învățare:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j pentru Începători](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js pentru Începători](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain pentru Începători](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j pentru începători](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js pentru începători](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain pentru începători](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
 ### Azure / Edge / MCP / Agenți
-[![AZD pentru Începători](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI pentru Începători](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP pentru Începători](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Agenți AI pentru Începători](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AZD pentru începători](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge AI pentru începători](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP pentru începători](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Agenți AI pentru începători](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Seria AI Generativ
-[![AI Generativ pentru Începători](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Generativ (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![AI Generativ (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![AI Generativ (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Seria despre AI generativă
+[![AI generativă pentru începători](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI generativă (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![AI generativă (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![AI generativă (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Învățare de bază
-[![ML pentru Începători](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science pentru Începători](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI pentru Începători](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Securitate cibernetică pentru Începători](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Dezvoltare web pentru Începători](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT pentru Începători](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![Dezvoltare XR pentru Începători](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Învățare fundamentală
+[![Învățarea automată pentru începători](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Știința datelor pentru începători](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![AI pentru începători](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![Securitate cibernetică pentru începători](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![Dezvoltare web pentru începători](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT pentru începători](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Dezvoltare XR pentru începători](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Seria Copilot
-[![Copilot pentru programare asistată AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot pentru programare în pereche cu AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot pentru C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Aventura Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
-## 🗺️ Navigarea Cursului
+## 🗺️ Navigarea cursului
 
 **🚀 Ești gata să începi să înveți?**
 
-**Începători**: Începe cu [Capitolul 1: Bazele & Pornire Rapidă](#-chapter-1-foundation--quick-start)  
-**Dezvoltatori AI**: Sari la [Capitolul 2: Dezvoltare axată pe AI](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Dezvoltatori cu experiență**: Începe cu [Capitolul 3: Configurare & Autentificare](#️-chapter-3-configuration--authentication)
+**Începători**: Începeți cu [Capitolul 1: Fundamente și pornire rapidă](#-chapter-1-foundation--quick-start)  
+**Dezvoltatori AI**: Treci la [Dezvoltare bazată pe AI](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Dezvoltatori cu experiență**: Începeți cu [Capitolul 3: Configurare și autentificare](#️-chapter-3-configuration--authentication)
 
-**Pașii următori**: [Începe Capitolul 1 - Bazele AZD](docs/chapter-01-foundation/azd-basics.md) →
+**Pașii următori**: [Începeți Capitolul 1 - Noțiuni de bază AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

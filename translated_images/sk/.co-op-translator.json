@@ -1,152 +1,177 @@
 {
   "01-pick-template.60d2d5fff5ebc374.webp": {
-    "original_hash": "2517ada8ee02e296cd7158f4a87abed0",
-    "translation_date": "2026-01-16T15:08:46+00:00",
+    "original_hash": "8d4cb8a3de7d5bb3439a63f97d1911a2dcd32ff75a0d522edbe07fdb608385ee",
+    "translation_date": "2026-12-20T13:07:34+00:00",
     "source_file": "workshop/docs/instructions/assets/01-pick-template.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "02-provisioned-infra.46c706b14f56e0bf.webp": {
-    "original_hash": "ee6bbd68cc8d193952dbad793bac3fe9",
-    "translation_date": "2026-01-16T15:08:09+00:00",
+    "original_hash": "2e94f66e52cdd2836c44181e9629528ba44898fcab1af39548936466f5364014",
+    "translation_date": "2026-12-20T13:13:45+00:00",
     "source_file": "workshop/docs/instructions/assets/02-provisioned-infra.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "03-test-application.471910da12c3038e.webp": {
-    "original_hash": "29c420033698eb4e93a38ee84cc1f656",
-    "translation_date": "2026-01-16T15:04:26+00:00",
+    "original_hash": "5122cc96722f0cdbbb77ed992d66a251085d5066d44143301a11f45ba2317e59",
+    "translation_date": "2026-12-20T13:08:12+00:00",
     "source_file": "workshop/docs/instructions/assets/03-test-application.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "03-test-question.521c1e863cbaddb6.webp": {
-    "original_hash": "59e56717f3d511286f858931d33769c0",
-    "translation_date": "2026-01-16T15:10:18+00:00",
+    "original_hash": "034413a2840556cf9661b930da99af851fb8976aa3385d64e4f0f4af30de9a9e",
+    "translation_date": "2026-12-20T13:13:16+00:00",
     "source_file": "workshop/docs/instructions/assets/03-test-question.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "04-view-foundry-project.fb94ca41803f28f3.webp": {
-    "original_hash": "9bc9a6d841d1b77c02800b5f14a33a81",
-    "translation_date": "2026-01-16T15:09:40+00:00",
+    "original_hash": "d550b6b03fee6bcef8840b26b7239b4fc4e69e36e5a19b9ffd890870b782d4c9",
+    "translation_date": "2026-12-20T13:09:31+00:00",
     "source_file": "workshop/docs/instructions/assets/04-view-foundry-project.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "05-visit-foundry-portal.d734e98135892d7e.webp": {
-    "original_hash": "c94c5a71dedd317d42556568d060212f",
-    "translation_date": "2026-01-16T15:11:31+00:00",
+    "original_hash": "6175221ee0087e293dc2ebf5234c6dceacee3fc41996c39e13f3786fdb590591",
+    "translation_date": "2026-12-20T13:05:30+00:00",
     "source_file": "workshop/docs/instructions/assets/05-visit-foundry-portal.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "06-visit-agents.bccb263f77b00a09.webp": {
-    "original_hash": "f42a22ca9cdb20b3523018e461bc4146",
-    "translation_date": "2026-01-16T15:12:33+00:00",
+    "original_hash": "7515f5661028b14c794b19b249faaa6095ca097b38aa1904b1c422cd1e27f5a1",
+    "translation_date": "2026-12-20T13:04:59+00:00",
     "source_file": "workshop/docs/instructions/assets/06-visit-agents.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "07-view-agent-details.0e049f37f61eae62.webp": {
-    "original_hash": "6097d47a2547f3a33a634d731e86cf47",
-    "translation_date": "2026-01-16T15:11:56+00:00",
+    "original_hash": "bf06c965b6e2297b5bd6ce21b7d922815574d6b8b0252e000bf6104f72892f56",
+    "translation_date": "2026-12-20T13:04:32+00:00",
     "source_file": "workshop/docs/instructions/assets/07-view-agent-details.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "08-visit-data-indexes.5a4cc1686fa0d19a.webp": {
-    "original_hash": "34a17908597ca2d19cb8446d74fd97fc",
-    "translation_date": "2026-01-16T15:04:47+00:00",
+    "original_hash": "e96570d18c32385747b999281227ee11c9c44a60fe0e2c40da356e1595619727",
+    "translation_date": "2026-12-20T13:11:47+00:00",
     "source_file": "workshop/docs/instructions/assets/08-visit-data-indexes.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "09-ask-in-aca.4102297fc465a4d5.webp": {
-    "original_hash": "26bfb4f4cf502869145fcd693e208624",
-    "translation_date": "2026-01-16T15:09:54+00:00",
+    "original_hash": "56d3b1644ee196a48f408546ff279c856137b940a91c652f7c6a2711aa94ee5c",
+    "translation_date": "2026-12-20T13:06:22+00:00",
     "source_file": "workshop/docs/instructions/assets/09-ask-in-aca.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "09-ask-in-playground.a1b93794f78fa676.webp": {
-    "original_hash": "5b608c5c7849331a21508c80563bc8d7",
-    "translation_date": "2026-01-16T15:06:32+00:00",
+    "original_hash": "af9c04bd4f7e09b0b6018932005fb906ba6804ce4e0524b6728be4ab4b2a63c9",
+    "translation_date": "2026-12-20T13:12:38+00:00",
     "source_file": "workshop/docs/instructions/assets/09-ask-in-playground.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "10-view-run-info-meter.6cdb89a0eea5531f.webp": {
-    "original_hash": "7c164f1496706256079adf2947325a37",
-    "translation_date": "2026-01-16T15:04:20+00:00",
+    "original_hash": "572ab2ca6b0fa3a54cace383c37e9038002d767e3d235f4822b588ca0d20dfc4",
+    "translation_date": "2026-12-20T13:06:03+00:00",
     "source_file": "workshop/docs/instructions/assets/10-view-run-info-meter.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "10-view-run-info.b20ebd75fef6a1cc.webp": {
-    "original_hash": "80052d44487ceefcd3b783fc2dea6127",
-    "translation_date": "2026-01-16T15:11:06+00:00",
+    "original_hash": "cbfc2d9c087288b3fe47fd5e722c3360b8dfdae6624cde49a8bc3c0f5f84cffe",
+    "translation_date": "2026-12-20T13:09:52+00:00",
     "source_file": "workshop/docs/instructions/assets/10-view-run-info.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "11-view-run-info-metadata.7966986122c7c2df.webp": {
-    "original_hash": "a01756619b726598582ba03e9435238c",
-    "translation_date": "2026-01-16T15:10:41+00:00",
+    "original_hash": "18b4bc91d241eabd98f06f697cc98621debd589258104da1dc5d6557e905017f",
+    "translation_date": "2026-12-20T13:11:02+00:00",
     "source_file": "workshop/docs/instructions/assets/11-view-run-info-metadata.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "12-view-run-info-evaluations.ef25e4577d70efeb.webp": {
-    "original_hash": "ee4ea00b127fd95b57a2fe3dda731122",
-    "translation_date": "2026-01-16T15:05:53+00:00",
+    "original_hash": "9401abf723beef4bc920723cbeea071bfd8f50a1fde67f821d37e9220a1f0253",
+    "translation_date": "2026-12-20T13:10:26+00:00",
     "source_file": "workshop/docs/instructions/assets/12-view-run-info-evaluations.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "13-monitoring-resources.5148015f7311807f.webp": {
-    "original_hash": "5aadbb4b82b9b865c2173369accb7ad1",
-    "translation_date": "2026-01-16T15:13:00+00:00",
+    "original_hash": "4b4bbdbf6383a96b22339fe2533bf6dc3aaa0f2acaa1336b378f56437774f37d",
+    "translation_date": "2026-12-20T13:14:31+00:00",
     "source_file": "workshop/docs/instructions/assets/13-monitoring-resources.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "14-deploy-initial.30e4cf1c29b587bc.webp": {
-    "original_hash": "dc4279362af80a3f43b17e8cdce9e5e9",
-    "translation_date": "2026-01-16T15:05:22+00:00",
+    "original_hash": "74221a234c6c6d5c1915ac99219599a6d1dbbb36de0d0e9b160aada73525d68b",
+    "translation_date": "2026-12-20T13:08:31+00:00",
     "source_file": "workshop/docs/instructions/assets/14-deploy-initial.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "14-deploy-new.f7f3c355a3cf7299.webp": {
-    "original_hash": "d4fa67c97f62f9ab423488c716653437",
-    "translation_date": "2026-01-16T15:07:42+00:00",
+    "original_hash": "a80917b34351af86f1d84a04f4e6bae190a4aa83e3b8e6faa8d1c60bb83a6f27",
+    "translation_date": "2026-12-20T13:06:51+00:00",
     "source_file": "workshop/docs/instructions/assets/14-deploy-new.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "architecture.48d94861e6e6cdc0.webp": {
-    "original_hash": "fdf944befc531733fa2782fcc8c0ed7e",
-    "translation_date": "2026-01-16T15:04:07+00:00",
+    "original_hash": "52984c95852d0c6858697955077d1e07d7e69787b136d1233691207a3e51f8ec",
+    "translation_date": "2026-12-20T13:04:10+00:00",
     "source_file": "workshop/docs/assets/architecture.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "architecture.8cec470ec15c65c7.webp": {
-    "original_hash": "fdf944befc531733fa2782fcc8c0ed7e",
-    "translation_date": "2026-01-16T15:09:28+00:00",
+    "original_hash": "52984c95852d0c6858697955077d1e07d7e69787b136d1233691207a3e51f8ec",
+    "translation_date": "2026-12-20T13:15:22+00:00",
     "source_file": "workshop/docs/instructions/assets/architecture.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "azd-code-to-cloud.2d9503d69d3400da.webp": {
-    "original_hash": "15ec1b9b56fee654e8d19329fc9bcef7",
-    "translation_date": "2026-01-16T15:07:14+00:00",
+    "original_hash": "264e2836c022bc67ca4864cb35a03f72bab58c018ec27b92f417119b3afe4d6a",
+    "translation_date": "2026-12-20T13:09:04+00:00",
     "source_file": "workshop/docs/instructions/assets/azd-code-to-cloud.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "azd-flow.19ea67c2f81eaa66.webp": {
-    "original_hash": "41fc7dcc81164e332655a4da60b606f8",
-    "translation_date": "2026-01-16T15:04:32+00:00",
+    "original_hash": "bb280d7090d4e42227b847ae0f4e94b6bec21a8573a46ceb6f5be3ac0b601acb",
+    "translation_date": "2026-12-20T13:11:23+00:00",
     "source_file": "workshop/docs/instructions/assets/azd-flow.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "azdbeginners.5527441dd9f74068.webp": {
-    "original_hash": "ada36e188b9cc2ea2652348cea70606b",
-    "translation_date": "2026-01-16T15:03:33+00:00",
+    "original_hash": "fe5727528afabd10526dc87db567a1845029b3ffb7105f8939bd7c9a0765ddf1",
+    "translation_date": "2026-12-20T13:03:17+00:00",
     "source_file": "images/azdbeginners.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "logo.2b7b1b37bf4a09af.webp": {
-    "original_hash": "7815046193786b53e85cf916ceba7779",
-    "translation_date": "2026-01-16T15:04:16+00:00",
+    "original_hash": "62e983d605d3852a9a8d303368a7ab779421b7a96d30ec89a3d2ea37118d67b1",
+    "translation_date": "2026-12-20T13:03:30+00:00",
     "source_file": "workshop/docs/assets/logo.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   },
   "workshop.75906f133e6f8ba0.webp": {
-    "original_hash": "376d417dff86b55ddd7d4fc62a339fb6",
-    "translation_date": "2026-01-16T15:03:45+00:00",
+    "original_hash": "d6242f61ba4dab4e970617997d2540d2b347f4a70f55a819321a7055fd4748cb",
+    "translation_date": "2026-12-20T13:03:45+00:00",
     "source_file": "workshop/docs/assets/workshop.png",
-    "language_code": "sk"
+    "language_code": "sk",
+    "status": "succeeded"
   }
 }

@@ -18,7 +18,7 @@ flowchart LR
     Client -->|HTTPS| Gateway[Public Node.js gateway — port 8080]
     Gateway -->|HTTPS internal FQDN| Product[Internal Python product API — port 8000]
     Gateway -. request/dependency telemetry .-> Insights[Application Insights]
-    Product -. application log traces .-> Insights
+    Product -. OpenTelemetry requests/dependencies/logs .-> Insights
 ```
 
 Catalogul de produse conține cinci produse fixe în memorie. Nu există **handleri POST,
@@ -29,10 +29,10 @@ autorizarea aplicației.
 
 ## Cerințe preliminare
 
-Finalizează mai întâi [API-ul Flask simplu](../../../../../examples/container-app/simple-flask-api).
-Instalează o versiune stabilă curentă azd (release publicat la momentul revizuirii: 1.37.2), Azure CLI,
-și Docker cu daemon-ul activ. Ai nevoie de un abonament Azure, permisiuni pentru
-crearea resurselor și cotă regională pentru Container Apps.
+Finalizați [singurul API Flask](../../../../../examples/container-app/simple-flask-api) mai întâi.
+Instalați o versiune stabilă actuală de azd (versiune validată la 2026-12-10: 1.40.1), Azure CLI,
+și Docker cu daemonul pornit. Aveți nevoie de un abonament Azure, de permisiuni pentru crearea resurselor
+și atribuirea rolurilor, precum și de cotă regională pentru Container Apps.
 
 ```bash
 azd version
@@ -72,6 +72,16 @@ să nu încerce să tragă imagini inexistente dintr-un registru gol. Modulele B
 și fișierele de parametri specifice serviciului le înlocuiesc cu imagini construite și porturile/probele aplicației în timpul
 `azd deploy`. Parametrii principali păstrează numele imaginilor publicate pentru provisioning-ul ulterior.
 
+Pentru integrare, intrările principale rămân `environmentName`, `location`,
+`apiGatewayImage`, și `productServiceImage`. Valorile imaginii se asociază cu
+`SERVICE_API_GATEWAY_IMAGE_NAME` și `SERVICE_PRODUCT_SERVICE_IMAGE_NAME`.
+Parametrii serviciului utilizează `AZURE_CONTAINER_ENVIRONMENT_NAME`,
+`AZURE_CONTAINER_REGISTRY_NAME`, `APPLICATIONINSIGHTS_NAME`, `API_GATEWAY_NAME`,
+`PRODUCT_SERVICE_NAME`, și `PRODUCT_SERVICE_HOST` ieșiri. Endpointul registrului
+este `AZURE_CONTAINER_REGISTRY_ENDPOINT`; endpointul public de verificare este
+`API_GATEWAY_URL`. `PRODUCT_SERVICE_URL` este un URL HTTPS intern.
+Nu există acreditări noi furnizate de utilizator sau parametri de configurare.
+
 ## Servicii și rețelistică
 
 | Serviciu | Endpoint-uri expuse | Resurse implicite |
@@ -85,9 +95,11 @@ redirect; HTTPS corespunde ingress-ului configurat. Un nume DNS scurt trebuie s�
 **numele real al Container App**, nu cheii logice a serviciului `product-service`.
 Nu încercați să apelați direct URL-ul intern de pe laptopul dvs.
 
-Gateway-ul are un timp de așteptare de cinci secunde pentru apelurile de produs. ID-urile de produs lipsă
-se propagatează ca 404; eșecurile de transport/alte eșecuri backend returnează 503. Gateway-ul
+Gateway-ul are un timeout de cinci secunde pentru apelurile de produse. ID-urile de produs lipsă
+sunt returnate ca 404; erorile de transport/și alte erori de backend returnează 503. Gateway-ul
 `/health` verifică doar gateway-ul, nu disponibilitatea backend-ului.
+Răspunsurile nu expun adresele backend-urilor sau detaliile excepțiilor. JSON-ul malformat
+returnează 400, un corp JSON prea mare returnează 413, iar rutele necunoscute returnează JSON 404.
 
 ## Fișiere și configurare
 
@@ -102,7 +114,7 @@ infra/app/api-gateway.bicep
 infra/app/api-gateway.parameters.json
 infra/app/product-service.bicep
 infra/app/product-service.parameters.json
-src/api-gateway/{app.js,package.json,Dockerfile}
+src/api-gateway/{app.js,app.test.js,telemetry.test.js,package.json,package-lock.json,Dockerfile}
 src/product-service/{main.py,requirements.txt,Dockerfile}
 ```
 
@@ -117,8 +129,31 @@ azd deploy product-service
 azd deploy api-gateway
 ```
 
-Imaginea Node folosește Node 22; imaginea Python folosește Python 3.11. Ambele leagă la
-`0.0.0.0`. Ingress/probe folosesc port 8080 (gateway) și 8000 (produs), respectiv.
+Imaginea Node folosește Node 26 LTS; imaginea Python folosește Python 3.15, care respectă
+cerința impusă de Microsoft OpenTelemetry 1.6.0 `Python >=3.10` este îndeplinită. Ambele rulează ca utilizatori non-root și se leagă la
+`0.0.0.0`. Verificările Ingress/folosesc portul 8080 (gateway) și 8000 (produs), respectiv.
+Descărcările private de imagini folosesc identități gestionate separate, cu domeniu de aplicare limitat la registru `AcrPull`,
+nu parole de administrator ale registrului. Contul de administrator al registrului este dezactivat.
+
+Pentru testele de regresie ale codului sursă, utilizați local Python 3.15 și Node.js 26.12.1 sau o versiune ulterioară din seria 26.x:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r src/product-service/requirements.txt
+python -m unittest discover -s src/product-service -p 'test_main.py' -v
+cd src/api-gateway
+npm ci
+npm test
+```
+
+Se așteaptă: trec șase teste ale produsului și opt rezultate ale testelor Node. Testele Gateway
+exercită un backend local de testare, inclusiv timeout, deconectare, eroare 500 a backendului,
+404, ID-uri nevalide, JSON malformat și date de intrare prea mari. Nu au nevoie de acreditări
+Azure. Regresiile cu telemetria activată exercită, de asemenea, SDK-urile reale în procese noi,
+capturând local span-urile în loc să le trimită către Azure.
+Consultați [ghidul privind versiunile și testele HTTP](../README.md#versions-and-local-regression-checks)
+pentru versiunile stabile exacte, sursele oficiale și argumentele opționale de compilare pentru oglinda de pachete.
 
 ## Dezvoltare locală cu Docker
 
@@ -129,9 +164,10 @@ pentru ca un container să ajungă la celălalt**:
 docker network create azd-microservices-demo
 docker build -t local-product ./src/product-service
 docker build -t local-gateway ./src/api-gateway
-docker run -d --name azd-product --network azd-microservices-demo local-product
+docker run -d --name azd-product --network azd-microservices-demo \
+  -p 127.0.0.1:8001:8000 local-product
 docker run -d --name azd-gateway --network azd-microservices-demo \
-  -p 8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
+  -p 127.0.0.1:8080:8080 -e PRODUCT_SERVICE_URL=http://azd-product:8000 local-gateway
 curl --fail-with-body http://localhost:8080/api/products
 ```
 
@@ -151,11 +187,43 @@ az containerapp logs show --name "$GATEWAY_NAME" --resource-group "$RG_NAME" --f
 az containerapp logs show --name "$PRODUCT_NAME" --resource-group "$RG_NAME" --tail 100
 ```
 
-`azd monitor --logs` deschide o vizualizare portal; nu transmite fluxuri de jurnal terminal.
-SDK-ul Node colectează solicitările/dependențele gateway-ului. `AzureLogHandler` Python
-exportă **urmăriri de log**, nu solicitări automate Flask, dependențe SQL sau urmăririle
-distribuite complete. OpenCensus este un SDK moștenit; preferați Azure Monitor OpenTelemetry
-când extindeți acest exemplu.
+`azd monitor --logs` deschide o vizualizare de portal; nu transmite în flux jurnalele terminalului.
+SDK-ul Node trebuie pornit **înainte de încărcarea Express și Axios**. Application
+Insights 3.17.1 acceptă mediul de execuție Node.js 26.15.0 testat (motorul său Node 26
+are intervalul `^26.12.1`). Suprascrierile npm mențin în mod deliberat exporterul său la
+`1.0.0-beta.47`, corespunzând dependenței din Azure Monitor 1.21.0, iar API-ul OpenTelemetry
+la `1.9.1`, în intervalul de dependențe peer al SDK-ului 2.x. Exporterul `beta.48` introduce SDK 3.x
+dependențe; permiterea ambelor generații API în acest graf a cauzat erori de înregistrare
+și un furnizor de trasare no-op. Păstrați aceste constrângeri de compatibilitate până când
+o actualizare a SDK-ului trece testul de regresie pentru telemetria activată.
+Suprascrierea pentru instrumentarea HTTP fixează versiunea `@opentelemetry/instrumentation-http` la
+`0.222.0` pentru a remedia [CVE-2026-128080](https://github.com/advisories/GHSA-3v2p-hm54-8qcq).
+Această versiune redactează parametrii de interogare sensibili cunoscuți, precum datele de autentificare din URL-uri semnate,
+din spanurile cererilor primite. Testul de regresie pentru telemetrie verifică această
+redactare, păstrând în același timp parametrii de interogare care nu sunt sensibili.
+
+SDK-ul Node colectează solicitările gateway-ului/și dependențele. Python folosește distribuția acceptată
+`microsoft-opentelemetry` distro, nu OpenCensus, care a fost retras. Înainte de crearea aplicației Flask,
+`use_microsoft_opentelemetry(enable_azure_monitor=True, logger_name=__name__)`
+configurează instrumentarea automată a solicitărilor Flask și instrumentarea dependențelor acceptate
+și jurnalele aplicației. Importă `Flask` **după** apelul respectiv: instrumentorul
+înlocuiește `flask.Flask`, astfel încât o importare anterioară `from flask import Flask`
+păstrează o clasă fără instrumentare chiar dacă jurnalele și dependențele HTTP funcționează.
+Distro-ul citește
+`APPLICATIONINSIGHTS_CONNECTION_STRING` din mediul de execuție, injectată ca un
+secret Container Apps prin Bicep. Nu este pornit niciun exportator de telemetrie atunci când acea valoare
+lipsește, astfel încât testele locale funcționează offline. Instrumentarea Node și Python ar trebui să
+propagheze contextul standard de trasare; ingestia în Azure și corelarea între servicii
+necesită în continuare verificare după implementare.
+
+Spanurile HTTP SERVER de intrare ar trebui să populeze `requests`; cele HTTP CLIENT de ieșire
+populează `dependencies`. Mesajele Python `logger.info` populează `traces`,
+nu `requests`, chiar și atunci când textul lor spune „Request”. Mesajele Gateway `console.log`
+rămân jurnale stdout; telemetria consolei nu este activată. Eșantionarea și
+întârzierea ingestiei înseamnă că aceste tabele nu au neapărat același număr de rânduri.
+Un runtime nesetat `OTEL_SERVICE_NAME` produce un rol de rezervă precum
+`unknown_service:python3.15`; acest lucru, de unul singur, nu înseamnă că urmărirea solicitărilor este defectă.
+Acea variabilă de runtime nu este injectată în prezent de Bicep și nici mapată din azd env.
 
 În Application Insights Logs, generați solicitări și inspectați:
 
@@ -234,20 +302,24 @@ ore de replici, solicitări, registry și păstrarea jurnalelor în
 [calculatorul de prețuri Azure](https://azure.microsoft.com/pricing/calculator/).
 Ștergeți resursele de învățare prompt.
 
-Munca de producție include autentificare/autorizare, identități gestionate pe domenii,
-date persistente, validarea inputului/răspunsului, instrumentație de observabilitate suportată,
-testarea încărcării/eșecului, CI/CD, alerte și proceduri de recuperare. Adăugarea unui serviciu
-de comandă, coadă sau bază de date este o sarcină de implementare separată, nu un exercițiu finalizat
+Munca de producție include autentificarea/autorizarea, identități gestionate cu domeniu de aplicare limitat,
+date persistente, intrări/validarea răspunsurilor, verificarea observabilității,
+încărcare și/testarea defecțiunilor, CI/CD, alerte și proceduri de recuperare. Adăugarea unei comenzi
+serviciu, coadă sau bază de date este o sarcină de implementare separată, nu un exercițiu finalizat
 sau o funcționalitate deja disponibilă aici.
 
 ## Depanare și curățare
 
-- **Imaginea nu a fost găsită în timpul primei furnizări:** bootstrap ar trebui să folosească imaginea publică;
-  verificați valorile implicite ale parametrilor imaginii principale și mapările modulului de implementare.
-- **Produse 503:** verificați jurnalele produsului, revizia imaginii și URL-ul intern HTTPS injectat.
-- **404 cale neașteptată:** API-ul de produs este doar în citire; verificați ruta, nu un handler CRUD inexistent.
-- **Fără telemetrie:** inspectați șirurile de conexiune runtime fără a le expune și
-  permiteți întârzierea ingestiei. Tabelele de solicitări Python nu sunt populate de handler-ul său de log.
+- **Imagine negăsită la prima furnizare:** procesul bootstrap ar trebui să folosească imaginea publică;
+  verificați valorile implicite ale parametrului pentru imaginea principală și mapările modulului de implementare.
+- **503 produse:** verificați jurnalele produsului, revizia imaginii și URL-ul HTTPS intern injectat.
+- **404 cale neașteptată:** API-ul produsului este doar pentru citire; verificați ruta, nu un handler CRUD inexistent.
+- **Fără telemetrie:** inspectați șirurile de conexiune din timpul execuției fără a le expune și
+  permiteți o întârziere la ingestie. Confirmați că variabila de mediu pentru șirul de conexiune este
+  prezentă înainte de pornire; rulările locale lasă intenționat telemetria dezactivată.
+  Păstrați pornirea SDK înaintea importurilor frameworkului și instalați fișierul lockfile inclus în commit
+  cu `npm ci`; generațiile mixte ale API-ului OpenTelemetry pot dezactiva în mod silențios furnizorul
+  Node. Numai înregistrarea urmelor nu dovedește instrumentarea cererilor Flask.
 
 Din acest director exemplu:
 

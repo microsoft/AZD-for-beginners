@@ -1,24 +1,24 @@
-# AZD pre Začiatočníkov: Štruktúrovaná cesta učenia sa
+# AZD pre začiatočníkov: štruktúrovaná cesta učenia
 
-![AZD-pre-zaciatocnikov](../../translated_images/sk/azdbeginners.5527441dd9f74068.webp) 
+![AZD pre začiatočníkov](../../translated_images/sk/azdbeginners.5527441dd9f74068.webp) 
 
-[![GitHub sledovatelia](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
-[![GitHub forky](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
-[![GitHub hviezdy](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
+[![Pozorovatelia na GitHube](https://img.shields.io/github/watchers/microsoft/azd-for-beginners.svg?style=social&label=Watch)](https://github.com/microsoft/AZD-for-beginners)
+[![Forky na GitHube](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/network/)
+[![Hviezdičky na GitHube](https://img.shields.io/github/stars/microsoft/azd-for-beginners.svg?style=social&label=Star)](https://github.com/microsoft/AZD-for-beginners)
 
-[![Azure Discord](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+[![Discord Azure](https://dcbadge.limes.pink/api/server/nkVh3dp)](https://discord.com/invite/nkVh3dp)
+[![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ---
 
-### Automatizované preklady (vždy aktuálne)
+### Automatické preklady (Vždy aktuálne)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabčina](../ar/README.md) | [Bengálčina](../bn/README.md) | [Bulharčina](../bg/README.md) | [Barmčina (Mjanmarsko)](../my/README.md) | [Čínština (zjednodušená)](../zh-CN/README.md) | [Čínština (tradičná, Hongkong)](../zh-HK/README.md) | [Čínština (tradičná, Macao)](../zh-MO/README.md) | [Čínština (tradičná, Taiwan)](../zh-TW/README.md) | [Chorvátčina](../hr/README.md) | [Čeština](../cs/README.md) | [Dánčina](../da/README.md) | [Holandčina](../nl/README.md) | [Estónčina](../et/README.md) | [Fínčina](../fi/README.md) | [Francúzština](../fr/README.md) | [Nemčina](../de/README.md) | [Gréčtina](../el/README.md) | [Hebrejčina](../he/README.md) | [Hindčina](../hi/README.md) | [Maďarčina](../hu/README.md) | [Indonézština](../id/README.md) | [Taliančina](../it/README.md) | [Japončina](../ja/README.md) | [Kannada](../kn/README.md) | [Khmerčina](../km/README.md) | [Kórejčina](../ko/README.md) | [Litovčina](../lt/README.md) | [Malajčina](../ms/README.md) | [Malajalámčina](../ml/README.md) | [Maráthčina](../mr/README.md) | [Nepálčina](../ne/README.md) | [Nigerijský pidžin](../pcm/README.md) | [Nórčina](../no/README.md) | [Perzština (Farsi)](../fa/README.md) | [Poľština](../pl/README.md) | [Portugalčina (Brazília)](../pt-BR/README.md) | [Portugalčina (Portugalsko)](../pt-PT/README.md) | [Pandžábčina (Gurmukhi)](../pa/README.md) | [Rumunčina](../ro/README.md) | [Ruština](../ru/README.md) | [Srbčina (cyrilika)](../sr/README.md) | [Slovenčina](./README.md) | [Slovinčina](../sl/README.md) | [Španielčina](../es/README.md) | [Svahilčina](../sw/README.md) | [Švédčina](../sv/README.md) | [Tagalog (Filipínska)](../tl/README.md) | [Tamilčina](../ta/README.md) | [Telugčina](../te/README.md) | [Thajčina](../th/README.md) | [Turečtina](../tr/README.md) | [Ukrajinčina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamčina](../vi/README.md)
+[Arabčina](../ar/README.md) | [Bengálčina](../bn/README.md) | [Bulharčina](../bg/README.md) | [Barmčina (Mjanmarsko)](../my/README.md) | [Čínština (zjednodušená)](../zh-CN/README.md) | [Čínština (tradičná, Hongkong)](../zh-HK/README.md) | [Čínština (tradičná, Macao)](../zh-MO/README.md) | [Čínština (tradičná, Taiwan)](../zh-TW/README.md) | [Chorvátčina](../hr/README.md) | [Čeština](../cs/README.md) | [Dánčina](../da/README.md) | [Holandčina](../nl/README.md) | [Estónčina](../et/README.md) | [Fínčina](../fi/README.md) | [Francúzština](../fr/README.md) | [Nemčina](../de/README.md) | [Gréčtina](../el/README.md) | [Hebrejčina](../he/README.md) | [Hindčina](../hi/README.md) | [Maďarčina](../hu/README.md) | [Indonézština](../id/README.md) | [Taliančina](../it/README.md) | [Japončina](../ja/README.md) | [Kannadčina](../kn/README.md) | [Khmerčina](../km/README.md) | [Kórejčina](../ko/README.md) | [Litovčina](../lt/README.md) | [Malajčina](../ms/README.md) | [Malajálamčina](../ml/README.md) | [Marátčina](../mr/README.md) | [Nepálčina](../ne/README.md) | [Nigérijský pidžin](../pcm/README.md) | [Nórčina](../no/README.md) | [Perzština (Fársí)](../fa/README.md) | [Poľština](../pl/README.md) | [Portugalčina (Brazília)](../pt-BR/README.md) | [Portugalčina (Portugalsko)](../pt-PT/README.md) | [Pandžábčina (gurmukhi)](../pa/README.md) | [Rumunčina](../ro/README.md) | [Ruština](../ru/README.md) | [Srbčina (cyrilika)](../sr/README.md) | [Slovenčina](./README.md) | [Slovinčina](../sl/README.md) | [Španielčina](../es/README.md) | [Swahilčina](../sw/README.md) | [Švédčina](../sv/README.md) | [Tagalčina (Filipínčina)](../tl/README.md) | [Tamilčina](../ta/README.md) | [Telugčina](../te/README.md) | [Thajčina](../th/README.md) | [Turečtina](../tr/README.md) | [Ukrajinčina](../uk/README.md) | [Urdčina](../ur/README.md) | [Vietnamčina](../vi/README.md)
 
-> **Preferujete klonovanie lokálne?**
+> **Uprednostňujete lokálne klonovanie??**
 >
-> Toto úložisko obsahuje viac ako 50 jazykových prekladov, čo výrazne zväčšuje veľkosť sťahovania. Ak chcete klonovať bez prekladov, použite sparse checkout:
+> Toto úložisko obsahuje preklady do viac ako 50 jazykov, čo výrazne zväčšuje veľkosť sťahovania. Ak chcete klonovať bez prekladov, použite čiastočné načítanie:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -34,35 +34,59 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Toto vám poskytne všetko potrebné na dokončenie kurzu s oveľa rýchlejším stiahnutím.
+> Získate tak všetko potrebné na absolvovanie kurzu a sťahovanie bude oveľa rýchlejšie.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-## 🆕 Čo je nové v azd dnes
+## 🆕 Čo je nové v azd
 
-> 📌 **Aktualizácia Foundry GA (2026-11-09):** Balík **`microsoft.foundry` 1.0 je všeobecne dostupný**, oznámené [5. novembra 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Použite **`azd >= 1.37.0`** a nainštalujte ho pomocou `azd ext install microsoft.foundry`. Postupujte podľa [prechodu hostovaného agenta](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) pre nastavenie, lokálne testovanie a nasadenie. Táto aktualizácia je založená na zverejnených pokynoch, nie na živej implementácii Azure; GA balík nezabezpečuje všeobecnú dostupnosť každej voliteľnej funkcie, rozšírenia alebo SDK.
+> **Východiskový stav overenia ukážok (2026-12-10):** Najnovšia stabilná hlavná verzia je
+> [azd 1.40.2](https://github.com/Azure/azure-dev/releases/tag/azure-dev-cli_1.40.2).
+> Táto verzia mení substitúciu premenných prostredia tak, aby zachovávala úvodzovky, spätné lomky
+> a nové riadky v parametroch Bicep/a Terraform. Existujúce kanály by sa mali spustiť znova
+> `azd pipeline config` a skontrolovať vygenerované zmeny. Nová podpora
+> `azd infra generate` poskytovateľov rozšírení zostáva vo verzii **preview**.
+> Pozrite si [záznam overenia ukážok](examples/VALIDATION.md) a zistite, čo sa skutočne
+> overilo; kontrola vydania nedokazuje úspešné nasadenie do cloudu.
 
-Azure Developer CLI podporuje mnoho typov aplikácií, vrátane webových aplikácií, API a AI agentov, prostredníctvom podporovaných hostiteľov, šablón a rozšírení.
+### Čo znamenajú decembrové kontroly ukážok pre vaše učenie
 
-Tu je, čo to pre vás znamená:
+Začnite so [štyrmi ukážkami lokálnych aplikácií](examples/README.md), ktoré majú
+dôkazy o overení v Azure s uvedeným dátumom. Prešli aj testy inventára maloobchodného tovaru a volaní na vytváranie vektorových reprezentácií,
+no úplné nasadenie maloobchodného riešenia vo viacerých oblastiach je naďalej zablokované;
+jeho kontajnery sú zástupné prvky, nie funkčná aplikácia s viacerými agentmi.
 
-- **GA balík pre vývoj Foundry.** `microsoft.foundry` inštaluje sedem základných rozšírení, vrátane agentov, projektov a Agent Inspector. Kód agenta a nastavenia nasadenia zostávajú spolu v `azure.yaml`.
-- **Testujte lokálne, potom nasadzujte kód.** Použite `azd ai agent init --deploy-mode code`, `azd provision` a `azd ai agent run` na kontrolu lokálnych požiadaviek a odpovedí. Potom použite `azd deploy` pre vzdialenú zostavu v Foundry, bez lokálnej zostavy kontajneru.
-- **Merajte kvalitu samostatne.** Nainštalujte **`azure.ai.evaluations`** pre `azd ai eval generate`, `init` a `run start`; nie je súčasťou balíka. Uchovávajte revidované súbory dát a rubriky spolu s vaším kódom. Staršie projekty by mali sledovať [sprievodcu migráciou hodnotenia a optimalizácie](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
-- **Znovupoužite konfiguráciu v CI/CD.** Po úspešnom `azd up` nakonfigurujte pipeline s `azd pipeline config`. Nainštalujte balík na runner a uchovajte vygenerované autentifikačné a prostredné nastavenia.
-- **Plynulejšia každodenná práca.** Nedávne verzie spravili `azd init` idempotentným (bezpečným na opakované spustenie), automaticky vymazali neplatné tokeny v `azd auth login` a pridali priateľský prompt nastavenia pri prvom spustení v `azd tool`.
-- **Základný pracovný tok sa nezmenil.** Či už nasadzujete todo aplikáciu, mikroslužbu alebo multi-agentné AI riešenie, príkazy sú rovnaké.
+Úplný obraz Bookworm [kontajnera pre vývojové prostredie](docs/chapter-01-foundation/dev-containers.md)
+sa zostaví. Predvolený krok po vytvorení narazil v overovacej sieti na chyby TLS verejného PyPI;
+nastavenie sa dokončilo po výslovnom použití zrkadla s overením certifikátu. V desiatich pripnutých
+externých úložiskách bolo dokončených 11 z 20 kontrol zostavenia/komponentov a deväť
+zostáva zablokovaných. Tieto výsledky nepotvrdzujú nasadenia externých riešení v Azure.
+Využite [študijnú príručku](resources/study-guide.md) na precvičenie a
+[záznam overenia](examples/VALIDATION.md) na presné informácie o dôkazoch a obmedzeniach.
 
-> **Poznámka pre používateľov Aspire:** Microsoft teraz označuje produkt jednoducho ako **Aspire** (predtým ".NET Aspire"). Podpora Aspire v azd zostáva nezmenená—len sa zmenil názov.
+> 📌 **Aktualizácia o všeobecnej dostupnosti Foundry (2026-11-09):** Balík **`microsoft.foundry` 1.0 je všeobecne dostupný**, oznámené [5. novembra 2026](https://devblogs.microsoft.com/azure-sdk/microsoft-foundry-azure-developer-cli-ga/). Použite **`azd >= 1.37.0`** a nainštalujte ho pomocou `azd ext install microsoft.foundry`. Postupujte podľa [návodu na prácu s hosťovaným agentom](docs/chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga) na nastavenie, lokálne testovanie a nasadenie. Táto aktualizácia vychádza zo zverejnených pokynov, nie zo živého nasadenia v Azure; všeobecná dostupnosť balíka neznamená, že sú všeobecne dostupné všetky voliteľné funkcie, rozšírenia či súpravy SDK.
 
-Ak ste predtým používali azd, podpora AI je prirodzeným rozšírením—nie samostatným nástrojom alebo pokročilou cestou. Ak začínate od začiatku, naučíte sa jeden pracovný tok, ktorý funguje pre všetko.
+Azure Developer CLI podporuje mnoho typov aplikácií vrátane webových aplikácií, rozhraní API a agentov AI prostredníctvom podporovaných hostiteľov, šablón a rozšírení.
+
+Čo to znamená pre vás:
+
+- **Balík pre vývoj vo Foundry so všeobecnou dostupnosťou.** `microsoft.foundry` nainštaluje sedem základných rozšírení vrátane agentov, projektov a nástroja Agent Inspector. Kód agentov a nastavenia nasadenia zostávajú spolu v `azure.yaml`.
+- **Najprv testujte lokálne a až potom nasaďte kód.** Použite `azd ai agent init --deploy-mode code`, `azd provision`a `azd ai agent run` na kontrolu lokálnych požiadaviek a odpovedí. Potom použite `azd deploy` na vzdialené zostavenie vo Foundry bez lokálneho zostavovania kontajnera.
+- **Kvalitu vyhodnocujte samostatne.** Nainštalujte **`azure.ai.evaluations`** pre `azd ai eval generate`, `init`a `run start`; nie je súčasťou balíka. Skontrolované súbory údajov a hodnotiace kritériá uchovávajte spolu s kódom. Pri starších projektoch postupujte podľa [príručky na migráciu vyhodnocovania a optimalizácie](docs/chapter-08-production/production-ai-practices.md#evaluation-migration-and-quality-checks).
+- **Opätovné použitie konfigurácie v CI/a CD.** Po úspešnom `azd up`nastavte kanál pomocou `azd pipeline config`. Nainštalujte balík na spúšťacom zariadení a zachovajte vygenerované nastavenia overovania a prostredia.
+- **Jednoduchšia každodenná práca.** Nedávne vydania zabezpečili, že operácie sú `azd init` idempotentné (a možno ich bezpečne zopakovať), umožnili `azd auth login` automatické mazanie neplatných tokenov a pridali prívetivú `azd tool` úvodnú výzvu pri prvom spustení.
+- **Základný pracovný postup sa nezmenil.** Či nasadzujete aplikáciu na správu úloh, mikroslužbu alebo riešenie AI s viacerými agentmi, príkazy sú rovnaké.
+
+> **Poznámka pre používateľov Aspire:** Microsoft teraz produkt označuje jednoducho ako **Aspire** (predtým „.NET Aspire“). Podpora Aspire v azd sa nezmenila – zmenil sa iba názov.
+
+Ak ste už azd používali, podpora AI je prirodzeným rozšírením, nie samostatným nástrojom ani pokročilou učebnou cestou. Ak začínate od začiatku, naučíte sa jeden pracovný postup použiteľný na všetko.
 
 ---
 
 ## 🚀 Čo je Azure Developer CLI (azd)?
 
-**Azure Developer CLI (azd)** je používateľsky prívetivý nástroj príkazového riadku, ktorý zjednodušuje nasadenie aplikácií do Azure. Namiesto manuálneho vytvárania a prepájania desiatok Azure zdrojov môžete nasadiť celé aplikácie jedným príkazom.
+**Azure Developer CLI (azd)** je nástroj príkazového riadka vhodný pre vývojárov, ktorý zjednodušuje nasadzovanie aplikácií do Azure. Namiesto manuálneho vytvárania a prepájania desiatok prostriedkov Azure môžete nasadiť celé aplikácie jediným príkazom.
 
-### Magické vlastnosti `azd up`
+### Kúzlo nástroja `azd up`
 
 ```bash
 # This single command does everything:
@@ -74,40 +98,40 @@ Ak ste predtým používali azd, podpora AI je prirodzeným rozšírením—nie 
 azd up
 ```
 
-Šablóna poskytuje konfiguráciu aplikácie a infraštruktúry. Úspešné nasadenie stále vyžaduje podporované služby/modely, dostatočné kvóty a oprávnenia, správne vstupy a overenie nasadenej aplikácie. `azd up` automaticky nerobí šablónu zabezpečenou, v súlade s normami alebo pripravenou do produkcie.
+Šablóna poskytuje aplikáciu a konfiguráciu infraštruktúry. Úspešné nasadenie si stále vyžaduje podporované služby,/modely, dostatočnú kvótu a oprávnenia, správne vstupy a overenie nasadenej aplikácie. `azd up` nezabezpečuje automaticky, že je šablóna bezpečná, vyhovuje predpisom alebo je pripravená na produkčné nasadenie.
 
 ---
 
-## ❓ Azure Developer CLI vs Azure CLI: Aký je rozdiel?
+## ❓ Azure Developer CLI vs. Azure CLI: Aký je rozdiel?
 
-Toto je najčastejšia otázka, ktorú kladú začiatočníci. Tu je jednoduchá odpoveď:
+Toto je najčastejšia otázka začiatočníkov. Jednoduchá odpoveď je:
 
 | Funkcia | **Azure CLI (`az`)** | **Azure Developer CLI (`azd`)** |
 |---------|---------------------|--------------------------------|
-| **Účel** | Spravovať jednotlivé Azure zdroje | Nasaďovať kompletné aplikácie |
-| **Prístup** | Zameranie na infraštruktúru | Zameranie na aplikáciu |
+| **Účel** | Správa jednotlivých prostriedkov Azure | Nasadzovanie celých aplikácií |
+| **Prístup** | Zameranie na infraštruktúru | Zameranie na aplikácie |
 | **Príklad** | `az webapp create --name myapp...` | `azd up` |
-| **Učebná krivka** | Musíte poznať Azure služby | Stačí poznať svoju aplikáciu |
+| **Náročnosť učenia** | Treba poznať služby Azure | Stačí poznať svoju aplikáciu |
 | **Najvhodnejšie pre** | DevOps, infraštruktúru | Vývojárov, prototypovanie |
 
-### Jednoduchá analógia
+### Jednoduché prirovnanie
 
-- **Azure CLI** je ako mať všetky nástroje na stavbu domu - kladivá, píly, klince. Môžete postaviť čokoľvek, ale musíte vedieť, ako stavať.
-- **Azure Developer CLI** je ako si najať dodávateľa - opíšete, čo chcete, a on sa postará o stavbu.
+- **Azure CLI** je ako mať všetko náradie na stavbu domu – kladivá, píly, klince. Môžete postaviť čokoľvek, ale musíte rozumieť stavebníctvu.
+- **Azure Developer CLI** je ako najať si dodávateľa – opíšete, čo chcete, a on sa postará o realizáciu.
 
-### Kedy použiť ktorý
+### Kedy použiť ktorý nástroj
 
-| Scenár | Použite toto |
+| Scenár | Použite |
 |----------|----------|
 | „Chcem rýchlo nasadiť svoju webovú aplikáciu“ | `azd up` |
-| „Potrebujem vytvoriť len úložný účet“ | `az storage account create` |
-| „Staviam kompletnú AI aplikáciu“ | `azd init --template azure-search-openai-demo` |
-| „Potrebujem ladiť konkrétny Azure zdroj“ | `az resource show` |
-| „Chcem nasadiť do môjho nakonfigurovaného produkčného prostredia“ | Skontrolujte konfiguráciu, prístup, náklady a prevádzkové opatrenia pred `azd up --environment production` |
+| „Potrebujem vytvoriť iba účet úložiska“ | `az storage account create` |
+| „Vytváram úplnú aplikáciu AI“ | `azd init --template azure-search-openai-demo` |
+| „Potrebujem ladiť konkrétny prostriedok Azure“ | `az resource show` |
+| „Chcem nasadiť do nakonfigurovaného produkčného prostredia“ | Pred nasadením skontrolujte konfiguráciu, prístup, náklady a prevádzkové kontroly `azd up --environment production` |
 
-### Fungujú spolu!
+### Spolupracujú!
 
-AZD a Azure CLI majú samostatné overovanie a konfiguráciu. Používajte `azd auth login` pre AZD a `az login`, keď hák alebo diagnostický príkaz explicitne vyžaduje Azure CLI. Môžete použiť oba:
+AZD a Azure CLI majú samostatné overovanie a konfiguráciu. Pre AZD použite `azd auth login` a `az login` vtedy, keď hák alebo diagnostický príkaz výslovne potrebuje Azure CLI. Môžete používať oba nástroje:
 ```bash
 # Deploy your app with AZD
 azd up
@@ -118,19 +142,19 @@ az webapp config set --name myapp --always-on true
 
 ---
 
-## 🌟 Nájdenie šablón v Awesome AZD
+## 🌟 Nájdite šablóny v Awesome AZD
 
-Nezačínajte od nuly! **Awesome AZD** je komunitná zbierka pripravených na nasadenie šablón:
+Nezačínajte od nuly! **Awesome AZD** je komunitná zbierka šablón pripravených na nasadenie:
 
 | Zdroj | Popis |
 |----------|-------------|
-| 🔗 [**Awesome AZD Galéria**](https://azure.github.io/awesome-azd/) | Prezrite si viac ako 200 šablón s jedným kliknutím na nasadenie |
-| 🔗 [**Odošlite šablónu**](https://github.com/Azure/awesome-azd/issues) | Prispievajte vlastnou šablónou do komunity |
-| 🔗 [**GitHub Repozitár**](https://github.com/Azure/awesome-azd) | Hviezdičkujte a objavujte zdroj |
+| 🔗 [**Galéria Awesome AZD**](https://azure.github.io/awesome-azd/) | Prezrite si viac ako 200 šablón s nasadením jediným kliknutím |
+| 🔗 [**Odoslať šablónu**](https://github.com/Azure/awesome-azd/issues) | Prispejte vlastnou šablónou do komunity |
+| 🔗 [**Úložisko na GitHube**](https://github.com/Azure/awesome-azd) | Označte hviezdičkou a preskúmajte zdrojový kód |
 
-### Populárne AI šablóny z Awesome AZD
+### Obľúbené šablóny AI z Awesome AZD
 
-Vyberte si jednu šablónu v samostatnom prázdnom adresári; príkazy nižšie sú alternatívy. Koncové `.` inicializuje ten adresár.
+Každú šablónu vyberte do jej vlastného prázdneho adresára; nižšie uvedené príkazy sú alternatívami. Záverečný parameter `.` inicializuje daný adresár.
 
 ```bash
 # RAG Chat with Microsoft Foundry Models + AI Search
@@ -145,9 +169,9 @@ azd init --template get-started-with-ai-agents .
 
 ---
 
-## 🎯 Začnite v 3 krokoch
+## 🎯 Začíname v 3 krokoch
 
-Pred začatím sa uistite, že váš počítač je pripravený na šablónu, ktorú chcete nasadiť:
+Skôr než začnete, skontrolujte, či je váš počítač pripravený na nasadenie požadovanej šablóny:
 
 **Windows:**
 ```powershell
@@ -159,7 +183,7 @@ Pred začatím sa uistite, že váš počítač je pripravený na šablónu, kto
 bash ./validate-setup.sh
 ```
 
-Ak niektorá z požadovaných kontrol zlyhá, najprv ju opravte a potom pokračujte s rýchlym začiatkom.
+Ak niektorá požadovaná kontrola zlyhá, najprv to napravte a až potom pokračujte rýchlym úvodom.
 
 ### Krok 1: Inštalácia AZD (2 minúty)
 
@@ -188,48 +212,61 @@ az login
 azd auth login
 ```
 
-Ak si nie ste istí, ktorý potrebujete, postupujte podľa celého nastavenia v [Inštalácia a nastavenie](docs/chapter-01-foundation/installation.md#authentication-setup).
+Ak neviete, ktorý z nich potrebujete, postupujte podľa úplného procesu nastavenia v časti [Inštalácia a nastavenie](docs/chapter-01-foundation/installation.md#authentication-setup).
 
-### Krok 3: Nasadte svoju prvú aplikáciu
+### Krok 3: Nasadenie prvej aplikácie
 
 ```bash
-# Initialize from a template
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository; Docker must be running
+cd examples/container-app/simple-flask-api
 
-# Deploy to Azure (creates everything!)
+# Review and create the sample's resources
 azd up
+
+# Verify the deployed application
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
 
-**🎉 Hotovo!** Vaša aplikácia je teraz live na Azure.
+Očakávaný výsledok: HTTP 200 s `"status": "healthy"`. Samotná správa o dokončení nasadenia
+nie je dôkazom, že aplikácia funguje. Staršia `todo-nodejs-mongo`
+šablóna je archivovaná; na tento rýchly začiatok použite udržiavanú lokálnu ukážku.
 
-### Upratanie (nezabudnite!)
+### Vyčistenie (Nezabudnite!)
 
 ```bash
-# Remove all resources when done experimenting
-azd down --force --purge
+# Review the resources before confirming their removal
+azd down
 ```
+
+Spustite vyčistenie z adresára vybranej ukážky a pred potvrdením skontrolujte presné prostredie
+a skupinu prostriedkov. Overte odstránenie v Azure; odoslanie požiadavky na
+odstránenie neznamená, že bolo odstránenie dokončené. Opätovne použité prostriedky Foundry a nasadenia ARM pre maloobchod
+vyžadujú samostatnú kontrolu [vyčistenia](examples/README.md#cleanup).
+Poverenia, súkromné identifikátory prostriedkov/účtov a výpisy prostredí neuvádzajte
+v odovzdaniach zmien, problémoch ani požiadavkách na stiahnutie.
 
 ---
 
 ## 📚 Ako používať tento kurz
 
-Tento kurz je navrhnutý pre **postupné učenie** – začnite tam, kde sa cítite pohodlne, a pokračujte vpred:
+Tento kurz je určený na **postupné učenie** – začnite tam, kde sa cítite pohodlne, a postupne napredujte:
 
 | Vaše skúsenosti | Začnite tu |
 |-----------------|------------|
-| **Nováčik v Azure** | [Kapitola 1: Základy](#-chapter-1-foundation--quick-start) |
-| **Poznáte Azure, nový v AZD** | [Kapitola 1: Základy](#-chapter-1-foundation--quick-start) |
-| **Chcete nasadzovať AI aplikácie** | [Kapitola 2: Vývoj zameraný na AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
-| **Chcete praktické cvičenia** | [🎓 Interaktívny workshop](workshop/README.md) – 3-4 hodinové vedené laboratórium |
-| **Potrebujete produkčné vzory** | [Kapitola 8: Produkcia a podnik](#-chapter-8-production--enterprise-patterns) |
+| **Úplný nováčik v Azure** | [Kapitola 1: Základy](#-chapter-1-foundation--quick-start) |
+| **Poznáte Azure, ale nie AZD** | [Kapitola 1: Základy](#-chapter-1-foundation--quick-start) |
+| **Chcete nasadzovať aplikácie umelej inteligencie** | [Kapitola 2: Vývoj zameraný na AI](#-chapter-2-ai-first-development-recommended-for-ai-developers) |
+| **Chcete praktické skúsenosti** | [🎓 Interaktívny workshop](workshop/README.md) – vedené laboratórne cvičenie v trvaní 3 – 4 hodín |
+| **Potrebujete vzory pre produkčné prostredie** | [Kapitola 8: Produkcia a podnikové prostredie](#-chapter-8-production--enterprise-patterns) |
 
 ### Rýchle nastavenie
 
-1. **Forknite si tento repozitár**: [![GitHub forks](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
-2. **Skópujte si ho**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
-3. **Získajte pomoc**: [Azure Discord komunita](https://discord.com/invite/ByRwuEEgH4)
+1. **Vytvorte forkovanú kópiu tohto úložiska**: [![Forky GitHubu](https://img.shields.io/github/forks/microsoft/azd-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/azd-for-beginners/fork)
+2. **Naklonujte ho**: `git clone https://github.com/YOUR-USERNAME/azd-for-beginners.git`
+3. **Získajte pomoc**: [Komunita Azure na Discorde](https://discord.com/invite/ByRwuEEgH4)
 
-> **Preferujete lokálne klonovanie?**
+> **Radšej klonujete lokálne??**
 
 > Toto úložisko obsahuje viac ako 50 jazykových prekladov, čo výrazne zväčšuje veľkosť sťahovania. Ak chcete klonovať bez prekladov, použite sparse checkout:
 > ```bash
@@ -237,134 +274,134 @@ Tento kurz je navrhnutý pre **postupné učenie** – začnite tam, kde sa cít
 > cd AZD-for-beginners
 > git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
 > ```
-> Toto vám poskytne všetko, čo potrebujete na dokončenie kurzu, s oveľa rýchlejším sťahovaním.
+> Získate tak všetko potrebné na absolvovanie kurzu a sťahovanie bude oveľa rýchlejšie.
 
 
 ## Prehľad kurzu
 
-Ovládnite Azure Developer CLI (azd) cez štruktúrované kapitoly navrhnuté pre postupné učenie. **Špeciálny dôraz na nasadzovanie AI aplikácií s integráciou Microsoft Foundry.**
+Ovládnite Azure Developer CLI (azd) prostredníctvom štruktúrovaných kapitol navrhnutých na postupné učenie. **Osobitný dôraz sa kladie na nasadzovanie aplikácií AI s integráciou Microsoft Foundry.**
 
-### Prečo je tento kurz nevyhnutný pre moderných vývojárov
+### Prečo je tento kurz dôležitý pre moderných vývojárov
 
-Vývojári nasadzujúci AI pracovné záťaže často potrebujú návod na:
-- Komplexné viac-službové AI architektúry
-- Najlepšie postupy pre produkčné nasadenie AI  
-- Integráciu a konfiguráciu služieb Azure AI
-- Optimalizáciu nákladov pre AI záťaže
-- Riešenie špecifických problémov pri nasadzovaní AI
+Vývojári nasadzujúci úlohy AI často potrebujú pomoc s týmito témami:
+- Zložité architektúry AI s viacerými službami
+- Osvedčené postupy nasadzovania AI do produkcie  
+- Integrácia a konfigurácia služieb Azure AI
+- Optimalizácia nákladov na úlohy AI
+- Riešenie problémov špecifických pre nasadzovanie AI
 
-### Ciele učenia
+### Ciele vzdelávania
 
-Dokončením tohto štruktúrovaného kurzu:
-- **Ovládnete základy AZD**: Kľúčové koncepty, inštalácia a konfigurácia
-- **Nasadíte AI aplikácie**: Použijete AZD so službami Microsoft Foundry
-- **Implementujete infraštruktúru ako kód**: Spravujete Azure zdroje pomocou Bicep šablón
-- **Riešite problémy s nasadením**: Odstránite bežné chyby a debugujete problémy
-- **Optimalizujete pre produkciu**: Bezpečnosť, škálovanie, monitorovanie a riadenie nákladov
-- **Vytvoríte riešenia s viacerými agentmi**: Nasadíte komplexné AI architektúry
+Po absolvovaní tohto štruktúrovaného kurzu budete vedieť:
+- **Ovládnuť základy AZD**: Základné koncepty, inštalácia a konfigurácia
+- **Nasadzovať aplikácie AI**: Používať AZD so službami Microsoft Foundry
+- **Implementovať infraštruktúru ako kód**: Spravovať prostriedky Azure pomocou šablón Bicep
+- **Riešiť problémy s nasadzovaním**: Riešiť bežné problémy a ladiť chyby
+- **Optimalizovať pre produkčné prostredie**: Zabezpečenie, škálovanie, monitorovanie a správa nákladov
+- **Vytvárať riešenia s viacerými agentmi**: Nasadzovať zložité architektúry AI
 
-## Pred začiatkom: Účty, prístup a predpoklady
+## Pred začiatkom: účty, prístup a predpoklady
 
-Pred začiatkom 1. kapitoly sa uistite, že máte toto pripravené. Inštalačné kroky v tomto návode predpokladajú, že tieto základy už máte vyriešené.
+Pred začatím 1. kapitoly sa uistite, že máte pripravené nasledujúce veci. Kroky inštalácie v ďalšej časti tejto príručky predpokladajú, že tieto základné požiadavky už máte splnené.
 
-- **Predplatné Azure**: Môžete použiť existujúce predplatné z práce alebo vlastný účet, alebo vytvoriť si [bezplatnú skúšobnú verziu](https://aka.ms/azurefreetrial) na začatie.
-- **Oprávnenie na vytváranie Azure zdrojov**: Pre väčšinu cvičení by ste mali mať aspoň prístup **Contributor** na cieľovom predplatnom alebo skupine zdrojov. Niektoré kapitoly môžu tiež predpokladať, že môžete vytvárať skupiny zdrojov, spravované identity a priradenia RBAC.
-- [**GitHub účet**](https://github.com): Je užitočný na forkovanie úložiska, sledovanie vašich zmien a používanie GitHub Codespaces pre workshop.
-- **Predpoklady runtime pre šablóny**: Niektoré šablóny vyžadujú lokálne nástroje ako Node.js, Python, Java alebo Docker. Pred začiatkom spustite validátor nastavenia, aby ste včas zachytili chýbajúce nástroje.
-- **Základná znalosť terminálu**: Nemusíte byť expert, ale mali by ste byť pohodlní pri spúšťaní príkazov ako `git clone`, `azd auth login` a `azd up`.
+- **Predplatné Azure**: Môžete použiť existujúce pracovné predplatné alebo vlastný účet, prípadne si vytvoriť [bezplatnú skúšobnú verziu](https://aka.ms/azurefreetrial) a začať.
+- **Povolenie na vytváranie prostriedkov Azure**: Pre väčšinu cvičení by ste mali mať aspoň prístup **Contributor** k cieľovému predplatnému alebo skupine prostriedkov. V niektorých kapitolách sa môže predpokladať aj možnosť vytvárať skupiny prostriedkov, spravované identity a priradenia RBAC.
+- [**Účet GitHub**](https://github.com): Hodí sa na vytvorenie forkovanej kópie úložiska, sledovanie vlastných zmien a používanie GitHub Codespaces vo workshope.
+- **Predpoklady pre spustenie šablón**: Niektoré šablóny vyžadujú lokálne nástroje, napríklad Node.js, Python, Java alebo Docker. Pred začiatkom spustite overovací nástroj nastavenia, aby ste včas odhalili chýbajúce nástroje.
+- **Základná znalosť terminálu**: Nemusíte byť odborníkom, no mali by ste vedieť spúšťať príkazy, ako napríklad `git clone`, `azd auth login`a `azd up`.
 
-> **Pracujete v podnikovej predplatnej zmluve?**
-> Ak vaše Azure prostredie spravuje administrátor, vopred si overte, že môžete nasadzovať zdroje v predplatnom alebo skupine zdrojov, ktorú plánujete používať. Ak nie, požiadajte o sandboxové predplatné alebo prístup Contributor pred začiatkom.
+> **Práca v podnikovom predplatnom?**
+> Ak vaše prostredie Azure spravuje správca, vopred si overte, či môžete nasadzovať prostriedky v predplatnom alebo skupine prostriedkov, ktoré chcete použiť. Ak nie, pred začiatkom požiadajte o testovacie predplatné alebo prístup Contributor.
 
-> **Nový v Azure?**
-> Začnite so svojím vlastným Azure skúšobným alebo pay-as-you-go predplatným na https://aka.ms/azurefreetrial, aby ste mohli vykonať cvičenia od začiatku do konca bez čakania na povolenia na úrovni nájomníka.
+> **Ste v Azure noví??**
+> Začnite s vlastnou skúšobnou verziou Azure alebo predplatným s platbou podľa používania na stránke https://aka.ms/azurefreetrial a budete môcť dokončiť všetky cvičenia bez čakania na schválenia na úrovni tenanta.
 
-## 🗺️ Mapa kurzu: Rýchla navigácia podľa kapitoly
+## 🗺️ Mapa kurzu: rýchla navigácia podľa kapitol
 
-Každá kapitola má samostatný README so vzdelávacími cieľmi, rýchlym štartom a cvičeniami:
+Každá kapitola má vlastný súbor README s cieľmi vzdelávania, rýchlym začiatkom a cvičeniami:
 
-| Kapitola | Téma | Lekcie | Trvanie | Zložitosť |
+| Kapitola | Téma | Lekcie | Trvanie | Náročnosť |
 |---------|-------|---------|----------|------------|
-| **[Kapitola 1: Základy](docs/chapter-01-foundation/README.md)** | Začíname | [AZD základy](docs/chapter-01-foundation/azd-basics.md) &#124; [Inštalácia](docs/chapter-01-foundation/installation.md) &#124; [Prvý projekt](docs/chapter-01-foundation/first-project.md) | 30-45 min | ⭐ |
-| **[Kapitola 2: AI vývoj](docs/chapter-02-ai-development/README.md)** | AI-prvé aplikácie | [Integrácia Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [AI agenti](docs/chapter-02-ai-development/agents.md) &#124; [Nasadenie modelu](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1-2 hod | ⭐⭐ |
-| **[Kapitola 3: Konfigurácia](docs/chapter-03-configuration/README.md)** | Autentifikácia a bezpečnosť | [Konfigurácia](docs/chapter-03-configuration/configuration.md) &#124; [Autentifikácia a bezpečnosť](docs/chapter-03-configuration/authsecurity.md) | 45-60 min | ⭐⭐ |
-| **[Kapitola 4: Infraštruktúra](docs/chapter-04-infrastructure/README.md)** | IaC a nasadenie | [Návod na nasadenie](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Provisioning](docs/chapter-04-infrastructure/provisioning.md) | 1-1,5 hod | ⭐⭐⭐ |
-| **[Kapitola 5: Multi-agent](docs/chapter-05-multi-agent/README.md)** | AI agent riešenia | [Scenár maloobchodu](examples/retail-scenario.md) &#124; [Koordinačné vzory](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2-3 hod | ⭐⭐⭐⭐ |
-| **[Kapitola 6: Pred nasadením](docs/chapter-06-pre-deployment/README.md)** | Plánovanie a validácia | [Predletové kontroly](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Plánovanie kapacity](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Výber SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 hod | ⭐⭐ |
-| **[Kapitola 7: Riešenie problémov](docs/chapter-07-troubleshooting/README.md)** | Debug a opravy | [Bežné problémy](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Debugovanie](docs/chapter-07-troubleshooting/debugging.md) &#124; [AI problémy](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1-1,5 hod | ⭐⭐ |
-| **[Kapitola 8: Produkcia](docs/chapter-08-production/README.md)** | Podnikové vzory | [Produkčné postupy](docs/chapter-08-production/production-ai-practices.md) | 2-3 hod | ⭐⭐⭐⭐ |
-| **[🎓 Workshop](workshop/README.md)** | Praktická laboratória | [Úvod](workshop/docs/instructions/0-Introduction.md) &#124; [Výber](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Validácia](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Dekonštrukcia](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigurácia](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Prispôsobenie](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Zrušenie](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Záver](workshop/docs/instructions/7-Wrap-up.md) | 3-4 hod | ⭐⭐ |
+| **[Kapitola 1: Základy](docs/chapter-01-foundation/README.md)** | Začíname | [Základy AZD](docs/chapter-01-foundation/azd-basics.md) &#124; [Inštalácia](docs/chapter-01-foundation/installation.md) &#124; [Prvý projekt](docs/chapter-01-foundation/first-project.md) | 30 – 45 min | ⭐ |
+| **[Kapitola 2: Vývoj AI](docs/chapter-02-ai-development/README.md)** | Aplikácie zamerané na AI | [Integrácia Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md) &#124; [Agenti AI](docs/chapter-02-ai-development/agents.md) &#124; [Nasadenie modelov](docs/chapter-02-ai-development/ai-model-deployment.md) &#124; [Workshop](docs/chapter-02-ai-development/ai-workshop-lab.md) | 1 – 2 h | ⭐⭐ |
+| **[Kapitola 3: Konfigurácia](docs/chapter-03-configuration/README.md)** | Overovanie a zabezpečenie | [Konfigurácia](docs/chapter-03-configuration/configuration.md) &#124; [Overovanie a zabezpečenie](docs/chapter-03-configuration/authsecurity.md) | 45 – 60 min | ⭐⭐ |
+| **[Kapitola 4: Infraštruktúra](docs/chapter-04-infrastructure/README.md)** | IaC a nasadzovanie | [Príručka nasadzovania](docs/chapter-04-infrastructure/deployment-guide.md) &#124; [Zriaďovanie](docs/chapter-04-infrastructure/provisioning.md) | 1 – 1,5 h | ⭐⭐⭐ |
+| **[Kapitola 5: Viacerí agenti](docs/chapter-05-multi-agent/README.md)** | Riešenia s agentmi AI | [Scenár maloobchodu](examples/retail-scenario.md) &#124; [Vzory koordinácie](docs/chapter-06-pre-deployment/coordination-patterns.md) | 2 – 3 h | ⭐⭐⭐⭐ |
+| **[Kapitola 6: Príprava pred nasadením](docs/chapter-06-pre-deployment/README.md)** | Plánovanie a overovanie | [Predbežné kontroly](docs/chapter-06-pre-deployment/preflight-checks.md) &#124; [Plánovanie kapacity](docs/chapter-06-pre-deployment/capacity-planning.md) &#124; [Výber SKU](docs/chapter-06-pre-deployment/sku-selection.md) &#124; [App Insights](docs/chapter-06-pre-deployment/application-insights.md) | 1 h | ⭐⭐ |
+| **[Kapitola 7: Riešenie problémov](docs/chapter-07-troubleshooting/README.md)** | Ladenie a opravy | [Bežné problémy](docs/chapter-07-troubleshooting/common-issues.md) &#124; [Ladenie](docs/chapter-07-troubleshooting/debugging.md) &#124; [Problémy s AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) | 1 – 1,5 h | ⭐⭐ |
+| **[Kapitola 8: Produkcia](docs/chapter-08-production/README.md)** | Podnikové vzory | [Postupy pre produkčné prostredie](docs/chapter-08-production/production-ai-practices.md) | 2 – 3 h | ⭐⭐⭐⭐ |
+| **[🎓 Workshop](workshop/README.md)** | Praktické laboratórne cvičenie | [Úvod](workshop/docs/instructions/0-Introduction.md) &#124; [Výber](workshop/docs/instructions/1-Select-AI-Template.md) &#124; [Overovanie](workshop/docs/instructions/2-Validate-AI-Template.md) &#124; [Rozbor](workshop/docs/instructions/3-Deconstruct-AI-Template.md) &#124; [Konfigurácia](workshop/docs/instructions/4-Configure-AI-Template.md) &#124; [Prispôsobenie](workshop/docs/instructions/5-Customize-AI-Template.md) &#124; [Odstránenie nasadenia](workshop/docs/instructions/6-Teardown-Infrastructure.md) &#124; [Zhrnutie](workshop/docs/instructions/7-Wrap-up.md) | 3 – 4 h | ⭐⭐ |
 
-**Celkové trvanie kurzu:** ~10-14 hodín | **Pokrok v zručnostiach:** Začiatočník → Produkčne pripravený
+**Celkové trvanie kurzu:** ~10 – 14 hodín | **Postupné rozvíjanie zručností:** Začiatočník → pripravený na produkčné prostredie
 
 ---
 
-## 📚 Výukové kapitoly
+## 📚 Vzdelávacie kapitoly
 
-*Vyberte si svoju vzdelávaciu cestu podľa úrovne skúseností a cieľov*
+*Vyberte si študijnú cestu podľa svojich skúseností a cieľov*
 
-### 🚀 Kapitola 1: Základy a rýchly štart
-**Predpoklady**: Azure predplatné, základná znalosť príkazového riadku  
-**Trvanie**: 30-45 minút  
-**Zložitosť**: ⭐
+### 🚀 Kapitola 1: Základy a rýchly začiatok
+**Predpoklady**: Predplatné Azure, základná znalosť príkazového riadka  
+**Trvanie**: 30 – 45 minút  
+**Náročnosť**: ⭐
 
 #### Čo sa naučíte
-- Pochopenie základov Azure Developer CLI
-- Inštalácia AZD na vašej platforme
-- Vaše prvé úspešné nasadenie
+- Pochopiť základy Azure Developer CLI
+- Nainštalovať AZD na svoju platformu
+- Úspešne vykonať prvé nasadenie
 
 #### Vzdelávacie zdroje
 - **🎯 Začnite tu**: [Čo je Azure Developer CLI?](#-what-is-azure-developer-cli-azd)
-- **📖 Teória**: [AZD základy](docs/chapter-01-foundation/azd-basics.md) - Kľúčové koncepty a terminológia
-- **⚙️ Nastavenie**: [Inštalácia a nastavenie](docs/chapter-01-foundation/installation.md) - Návody pre konkrétne platformy
-- **🛠️ Prakticky**: [Váš prvý projekt](docs/chapter-01-foundation/first-project.md) - Krok za krokom tutoriál
-- **📋 Rýchly odkaz**: [Príkazový cheat sheet](resources/cheat-sheet.md)
+- **📖 Teória**: [Základy AZD](docs/chapter-01-foundation/azd-basics.md) – základné koncepty a terminológia
+- **⚙️ Nastavenie**: [Inštalácia a nastavenie](docs/chapter-01-foundation/installation.md) – príručky pre konkrétne platformy
+- **🛠️ Praktické cvičenie**: [Váš prvý projekt](docs/chapter-01-foundation/first-project.md) – návod krok za krokom
+- **📋 Rýchla referencia**: [Prehľad príkazov](resources/cheat-sheet.md)
 
 #### Praktické cvičenia
 ```bash
 # Quick installation check
 azd version
 
-# Deploy your first application
-azd init --template todo-nodejs-mongo .
+# From a checkout of this repository, with Docker running
+cd examples/container-app/simple-flask-api
 azd up
 ```
 
 **💡 Výsledok kapitoly**: Úspešne nasadiť jednoduchú webovú aplikáciu do Azure pomocou AZD
 
-**✅ Overenie úspechu:**
+**✅ Overenie úspešného dokončenia:**
 ```bash
 # After completing Chapter 1, you should be able to:
 azd version              # Shows installed version
-azd init --template todo-nodejs-mongo  # Initializes project
-azd up                  # Deploys to Azure
-azd show                # Displays running app URL
-# Application opens in browser and works
-azd down --force --purge  # Cleans up resources
+azd up                  # From the local Flask sample directory
+azd show                # Displays deployment information
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+azd down                # Review before confirming cleanup
 ```
 
-**📊 Časová náročnosť:** 30-45 minút  
-**📈 Zručnostná úroveň po:** Samostatné nasadenie základných aplikácií
+**📊 Časová náročnosť:** 30 – 45 minút  
+**📈 Úroveň zručností po dokončení:** Dokáže samostatne nasadzovať základné aplikácie
 
 ---
 
-### 🤖 Kapitola 2: AI-prvý vývoj (Odporúčané pre AI vývojárov)
+### 🤖 Kapitola 2: Vývoj zameraný na AI (Odporúčané pre vývojárov AI)
 **Predpoklady**: Dokončená kapitola 1  
-**Trvanie**: 1-2 hodiny  
-**Zložitosť**: ⭐⭐
+**Trvanie**: 1 – 2 hodiny  
+**Náročnosť**: ⭐⭐
 
 #### Čo sa naučíte
 - Integrácia Microsoft Foundry s AZD
-- Nasadzovanie AI poháňaných aplikácií
-- Pochopenie konfigurácií AI služieb
+- Nasadzovanie aplikácií využívajúcich AI
+- Pochopenie konfigurácií služieb AI
 
 #### Vzdelávacie zdroje
 - **🎯 Začnite tu**: [Integrácia Microsoft Foundry](docs/chapter-02-ai-development/microsoft-foundry-integration.md)
-- **🤖 AI agenti**: [Príručka AI agentov](docs/chapter-02-ai-development/agents.md) - Nasadzovanie inteligentných agentov s AZD
-- **📖 Vzory**: [Nasadenie AI modelu](docs/chapter-02-ai-development/ai-model-deployment.md) - Nasadzovanie a správa AI modelov
-- **🛠️ Workshop**: [AI workshop laboratórium](docs/chapter-02-ai-development/ai-workshop-lab.md) - Pripravte svoje AI riešenia na AZD
-- **🎥 Interaktívny sprievodca**: [Materiály z workshopu](workshop/README.md) - Prehliadačové učenie s MkDocs * DevContainer prostredie
-- **📋 Šablóny**: [Microsoft Foundry šablóny](#featured-microsoft-foundry-templates)
+- **🤖 Agenti AI**: [Príručka k agentom AI](docs/chapter-02-ai-development/agents.md) – nasadzujte inteligentných agentov pomocou AZD
+- **📖 Vzory**: [Nasadenie modelov AI](docs/chapter-02-ai-development/ai-model-deployment.md) – nasadzujte a spravujte modely AI
+- **🛠️ Workshop**: [Laboratórne cvičenie AI](docs/chapter-02-ai-development/ai-workshop-lab.md) – pripravte svoje riešenia AI na používanie s AZD
+- **🎥 Interaktívna príručka**: [Materiály workshopu](workshop/README.md) – výučba v prehliadači pomocou MkDocs * Prostredie DevContainer
+- **📋 Šablóny**: [Šablóny Microsoft Foundry](#featured-microsoft-foundry-templates)
 - **📝 Príklady**: [Príklady nasadenia AZD](examples/README.md)
 
 #### Praktické cvičenia
@@ -378,9 +415,9 @@ azd init --template openai-chat-app-quickstart .
 azd init --template agent-openai-python-prompty .
 ```
 
-**💡 Výsledok kapitoly**: Nasadiť a konfigurovať AI-poháňanú chatovaciu aplikáciu s RAG schopnosťami
+**💡 Výsledok kapitoly**: Nasadiť a nakonfigurovať chatovaciu aplikáciu využívajúcu AI s funkciami RAG
 
-**✅ Overenie úspechu:**
+**✅ Overenie úspešného dokončenia:**
 ```bash
 # After Chapter 2, you should be able to:
 azd init --template azure-search-openai-demo .
@@ -392,30 +429,30 @@ azd monitor  # Check Application Insights shows telemetry
 azd down --force --purge
 ```
 
-**📊 Časová náročnosť:** 1-2 hodiny  
-**📈 Zručnostná úroveň po:** Dokáže nasadiť AI učebné aplikácie a identifikovať ďalšie požiadavky na produkčnú pripravenosť
-**💰 Povšimnutie nákladov:** Pochopenie vývojových nákladov $80-150/mesiac, produkčných $300-3500/mesiac
+**📊 Časová náročnosť:** 1 – 2 hodiny  
+**📈 Úroveň zručností po dokončení:** Dokáže nasadzovať aplikácie AI a identifikovať ďalšie požiadavky na pripravenosť do produkcie
+**💰 Prehľad nákladov:** Pochopiť $80-150/mesačné náklady na vývoj a $300-3500/mesačné náklady na produkčnú prevádzku
 
-#### 💰 Nákladové úvahy pre AI nasadenia
+#### 💰 Náklady na nasadzovanie AI
 
-**Vývojové prostredie (odhad $80-150/mesiac):**
-- Microsoft Foundry modely (Pay-as-you-go): $0-50/mesiac (podľa spotreby tokenov)
-- AI Search (základná úroveň): $75/mesiac
-- Container Apps (Spotrebné): $0-20/mesiac
-- Ukladanie (štandard): $1-5/mesiac
+**Vývojové prostredie (Odhadované $80-150/mesiac):**
+- Modely Microsoft Foundry (Platba podľa používania): $0-50/mesiac (podľa využitia tokenov)
+- AI Search (Základná úroveň): $75/mesiac
+- Container Apps (Spotrebná úroveň): $0-20/mesiac
+- Úložisko (Štandardné): $1-5/mesiac
 
-**Produkčné prostredie (odhad $300-3 500+/mesiac):**
-- Microsoft Foundry modely (PTU pre konzistentný výkon): $3 000+/mesiac ALEBO Pay-as-you-go s vysokým objemom
-- AI Search (štandardná úroveň): $250/mesiac
-- Container Apps (dedikované): $50-100/mesiac
+**Produkčné prostredie (Odhadované $300-3,500+/mesiac):**
+- Modely Microsoft Foundry (PTU pre konzistentný výkon): $3,000+/mesiac ALEBO platba podľa používania pri vysokom objeme
+- AI Search (Štandardná úroveň): $250/mesiac
+- Container Apps (Vyhradené): $50-100/mesiac
 - Application Insights: $5-50/mesiac
-- Ukladanie (prémiové): $10-50/mesiac
+- Úložisko (Premium): $10-50/mesiac
 
 **💡 Tipy na optimalizáciu nákladov:**
-- Skontrolujte ceny inferencie modelov a kreditné limity účtu; Azure OpenAI nezahŕňa univerzálny mesačný bezplatný limit 50 000 tokenov
-- Spustite `azd down` na vymazanie zdrojov, keď už nie sú potrebné, po kontrole vybraného prostredia
-- Začnite s účtovaním podľa spotreby, upgradujte na PTU iba pre produkciu
-- Použite `azd provision --preview` na kontrolu plánovanej infraštruktúry a potom oceňte zdroje pomocou Azure Pricing Calculator
+- Skontrolujte ceny inferencie modelov a kredity priradené k vášmu účtu; Azure OpenAI neposkytuje univerzálny bezplatný mesačný limit 50 000 tokenov
+- Spustite `azd down` na odstránenie prostriedkov, keď ich už nepotrebujete, po kontrole vybraného prostredia
+- Začnite s fakturáciou podľa spotreby a na PTU prejdite až v produkčnom prostredí
+- Použite `azd provision --preview` na kontrolu plánovanej infraštruktúry a potom vypočítajte cenu výsledných prostriedkov pomocou kalkulačky cien Azure
 - Zapnite automatické škálovanie: platíte iba za skutočné využitie
 
 **Monitorovanie nákladov:**
@@ -429,68 +466,68 @@ az consumption budget list --resource-group <your-rg>
 
 ---
 
-### ⚙️ Kapitola 3: Konfigurácia a autentifikácia
+### ⚙️ Kapitola 3: Konfigurácia a overovanie
 **Predpoklady**: Dokončená kapitola 1  
-**Trvanie**: 45-60 minút  
-**Zložitosť**: ⭐⭐
+**Trvanie**: 45 – 60 minút  
+**Náročnosť**: ⭐⭐
 
 #### Čo sa naučíte
 - Konfigurácia a správa prostredí
-- Najlepšie praktiky autentifikácie a bezpečnosti
-- Pomenovanie zdrojov a organizácia
+- Osvedčené postupy autentifikácie a zabezpečenia
+- Pomenúvanie a organizácia prostriedkov
 
 #### Vzdelávacie zdroje
-- **📖 Konfigurácia**: [Návod na konfiguráciu](docs/chapter-03-configuration/configuration.md) - Nastavenie prostredia
-- **🔐 Bezpečnosť**: [Vzory autentifikácie a spravované identity](docs/chapter-03-configuration/authsecurity.md) - Vzory autentifikácie
-- **📝 Príklady**: [Príklad databázovej aplikácie](examples/database-app/README.md) - Príklady databáz v AZD
+- **📖 Konfigurácia**: [Príručka konfigurácie](docs/chapter-03-configuration/configuration.md) - Nastavenie prostredia
+- **🔐 Zabezpečenie**: [Vzory autentifikácie a spravovaná identita](docs/chapter-03-configuration/authsecurity.md) - Vzory autentifikácie
+- **📝 Príklady**: [Príklad databázovej aplikácie](examples/database-app/README.md) - Príklady databázových aplikácií AZD
 
 #### Praktické cvičenia
-- Konfigurácia viacerých prostredí (dev, staging, produkcia)
-- Nastavenie autentifikácie prostredníctvom spravovanej identity
-- Implementácia konfigurácií špecifických pre prostredie
+- Konfigurácia viacerých prostredí (dev, staging, prod)
+- Nastavenie autentifikácie pomocou spravovanej identity
+- Implementácia konfigurácií špecifických pre jednotlivé prostredia
 
-**💡 Výsledok kapitoly**: Spravovať viaceré prostredia s riadnou autentifikáciou a bezpečnosťou
+**💡 Výsledok kapitoly**: Správa viacerých prostredí so správnou autentifikáciou a zabezpečením
 
 ---
 
-### 🏗️ Kapitola 4: Infraštruktúra ako kód a nasadenie
-**Predpoklady**: Dokončené kapitoly 1-3  
-**Trvanie**: 1-1,5 hodiny  
-**Zložitosť**: ⭐⭐⭐
+### 🏗️ Kapitola 4: Infraštruktúra ako kód a nasadzovanie
+**Požiadavky**: Dokončené kapitoly 1 – 3  
+**Trvanie**: 1 – 1,5 hodiny  
+**Náročnosť**: ⭐⭐⭐
 
 #### Čo sa naučíte
-- Pokročilé vzory nasadenia
+- Pokročilé vzory nasadzovania
 - Infraštruktúra ako kód pomocou Bicep
-- Stratégie provisioning zdrojov
+- Stratégie zriaďovania prostriedkov
 
 #### Vzdelávacie zdroje
-- **📖 Nasadenie**: [Návod na nasadenie](docs/chapter-04-infrastructure/deployment-guide.md) - Kompletné pracovné postupy
-- **🏗️ Provisioning**: [Správa Azure zdrojov](docs/chapter-04-infrastructure/provisioning.md) - Správa Azure zdrojov
-- **📝 Príklady**: [Príklad Container App](../../examples/container-app) - Kontajnerované nasadenia
+- **📖 Nasadzovanie**: [Príručka nasadzovania](docs/chapter-04-infrastructure/deployment-guide.md) - Kompletné pracovné postupy
+- **🏗️ Zriaďovanie**: [Zriaďovanie prostriedkov](docs/chapter-04-infrastructure/provisioning.md) - Správa prostriedkov Azure
+- **📝 Príklady**: [Príklad aplikácie Container App](../../examples/container-app) - Nasadzovanie kontajnerizovaných aplikácií
 
 #### Praktické cvičenia
-- Vytvorte vlastné Bicep šablóny
-- Nasadte viac-službové aplikácie
-- Implementujte blue-green deployment stratégie
+- Vytváranie vlastných šablón Bicep
+- Nasadzovanie aplikácií s viacerými službami
+- Implementácia stratégií nasadzovania blue-green
 
-**💡 Výsledok kapitoly**: Nasadiť komplexné viac-službové aplikácie pomocou vlastných infraštruktúrnych šablón
+**💡 Výsledok kapitoly**: Nasadzovanie komplexných aplikácií s viacerými službami pomocou vlastných šablón infraštruktúry
 
 ---
 
-### 🎯 Kapitola 5: Multi-agent AI riešenia (pokročilé)
-**Predpoklady**: Dokončené kapitoly 1-2  
-**Trvanie**: 2-3 hodiny  
-**Zložitosť**: ⭐⭐⭐⭐
+### 🎯 Kapitola 5: Riešenia s viacerými agentmi AI (Pokročilé)
+**Požiadavky**: Dokončené kapitoly 1 – 2  
+**Trvanie**: 2 – 3 hodiny  
+**Náročnosť**: ⭐⭐⭐⭐
 
 #### Čo sa naučíte
-- Vzory multi-agent architektúr
-- Orchestrace a koordinácia agentov
-- Produkčne pripravené AI nasadenia
+- Vzory architektúry s viacerými agentmi
+- Orchestrácia a koordinácia agentov
+- Nasadzovanie AI pripravené na produkčné prostredie
 
 #### Vzdelávacie zdroje
-- **🤖 Odporúčaný dizajn**: [Retail Multi-Agent Solution](examples/retail-scenario.md) - Architektonický plán, nie kompletná aplikácia
-- **🛠️ ARM šablóny**: [ARM Template Package](../../examples/retail-multiagent-arm-template) - Infrastrukturný základ; skontrolujte predpoklady a chýbajúce komponenty aplikácie
-- **📖 Architektúra**: [Multi-agent coordination patterns](docs/chapter-06-pre-deployment/coordination-patterns.md) - Vzory
+- **🤖 Odporúčaný návrh**: [Riešenie pre maloobchod s viacerými agentmi](examples/retail-scenario.md) - Návrh architektúry, nie kompletná aplikácia
+- **🛠️ Šablóny ARM**: [Balík šablón ARM](../../examples/retail-multiagent-arm-template) - Základ infraštruktúry; skontrolujte požiadavky a chýbajúce súčasti aplikácie
+- **📖 Architektúra**: [Vzory koordinácie viacerých agentov](docs/chapter-06-pre-deployment/coordination-patterns.md) - Vzory
 
 #### Praktické cvičenia
 ```bash
@@ -502,112 +539,112 @@ cat README.md
 az deployment group show --resource-group <rg-name> --name <deployment-name>
 ```
 
-**💡 Výsledok kapitoly**: Pochopiť návrh viacagentových systémov a identifikovať implementačné, validačné a prevádzkové práce potrebné nad rámec infraštrukturálneho základu
+**💡 Výsledok kapitoly**: Pochopenie návrhu systémov s viacerými agentmi a identifikácia implementačných, validačných a prevádzkových úloh, ktoré treba vykonať nad rámec základu infraštruktúry
 
 ---
 
-### 🔍 Kapitola 6: Validácia a plánovanie pred nasadením
-**Predpoklady**: Ukončená kapitola 4  
-**Dĺžka**: 1 hodina  
-**Zložitosť**: ⭐⭐
+### 🔍 Kapitola 6: Overovanie a plánovanie pred nasadením
+**Požiadavky**: Dokončená kapitola 4  
+**Trvanie**: 1 hodina  
+**Náročnosť**: ⭐⭐
 
 #### Čo sa naučíte
-- Plánovanie kapacity a validácia zdrojov
+- Plánovanie kapacity a overovanie prostriedkov
 - Stratégie výberu SKU
-- Predletové kontroly a automatizácia
+- Kontroly pred nasadením a automatizácia
 
 #### Vzdelávacie zdroje
-- **📊 Plánovanie**: [Capacity Planning](docs/chapter-06-pre-deployment/capacity-planning.md) - Validácia zdrojov
-- **💰 Výber**: [SKU Selection](docs/chapter-06-pre-deployment/sku-selection.md) - Nákladovo efektívne možnosti
-- **✅ Validácia**: [Pre-flight Checks](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatizované skripty
+- **📊 Plánovanie**: [Plánovanie kapacity](docs/chapter-06-pre-deployment/capacity-planning.md) - Overovanie prostriedkov
+- **💰 Výber**: [Výber SKU](docs/chapter-06-pre-deployment/sku-selection.md) - Cenovo výhodné možnosti
+- **✅ Overovanie**: [Kontroly pred nasadením](docs/chapter-06-pre-deployment/preflight-checks.md) - Automatizované skripty
 
 #### Praktické cvičenia
-- Spustiť skripty na validáciu kapacity
-- Optimalizovať výber SKU pre náklady
-- Implementovať automatizované kontroly pred nasadením
+- Spustenie skriptov na overenie kapacity
+- Optimalizácia výberu SKU z hľadiska nákladov
+- Implementácia automatizovaných kontrol pred nasadením
 
-**💡 Výsledok kapitoly**: Validovať a optimalizovať nasadenia pred vykonaním
+**💡 Výsledok kapitoly**: Overenie a optimalizácia nasadení pred ich spustením
 
 ---
 
 ### 🚨 Kapitola 7: Riešenie problémov a ladenie
-**Predpoklady**: Ukončená hociktorá kapitola o nasadení  
-**Dĺžka**: 1-1,5 hodiny  
-**Zložitosť**: ⭐⭐
+**Požiadavky**: Dokončená ľubovoľná kapitola o nasadzovaní  
+**Trvanie**: 1 – 1,5 hodiny  
+**Náročnosť**: ⭐⭐
 
 #### Čo sa naučíte
 - Systematické prístupy k ladeniu
 - Bežné problémy a riešenia
-- Špecifické riešenie problémov AI
+- Riešenie problémov špecifických pre AI
 
 #### Vzdelávacie zdroje
-- **🔧 Bežné problémy**: [Common Issues](docs/chapter-07-troubleshooting/common-issues.md) - Často kladené otázky a riešenia
-- **🕵️ Ladenie**: [Debugging Guide](docs/chapter-07-troubleshooting/debugging.md) - Postupné stratégie
-- **🤖 AI problémy**: [AI-Specific Troubleshooting](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problémy služieb AI
+- **🔧 Bežné problémy**: [Bežné problémy](docs/chapter-07-troubleshooting/common-issues.md) - Často kladené otázky a riešenia
+- **🕵️ Ladenie**: [Príručka ladenia](docs/chapter-07-troubleshooting/debugging.md) - Postupy krok za krokom
+- **🤖 Problémy s AI**: [Riešenie problémov špecifických pre AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md) - Problémy so službami AI
 
 #### Praktické cvičenia
-- Diagnostikovať zlyhania nasadenia
-- Riešiť problémy s autentifikáciou
-- Ladiť konektivitu AI služieb
+- Diagnostika zlyhaní nasadenia
+- Riešenie problémov s autentifikáciou
+- Ladenie pripojenia k službám AI
 
-**💡 Výsledok kapitoly**: Samostatne diagnostikovať a riešiť bežné problémy pri nasadení
+**💡 Výsledok kapitoly**: Samostatná diagnostika a riešenie bežných problémov s nasadzovaním
 
 ---
 
 ### 🏢 Kapitola 8: Produkčné a podnikové vzory
-**Predpoklady**: Ukončené kapitoly 1-4  
-**Dĺžka**: 2-3 hodiny  
-**Zložitosť**: ⭐⭐⭐⭐
+**Požiadavky**: Dokončené kapitoly 1 – 4  
+**Trvanie**: 2 – 3 hodiny  
+**Náročnosť**: ⭐⭐⭐⭐
 
 #### Čo sa naučíte
-- Stratégie produkčného nasadenia
-- Podnikové bezpečnostné vzory
+- Stratégie nasadzovania do produkčného prostredia
+- Vzory podnikového zabezpečenia
 - Monitorovanie a optimalizácia nákladov
 
 #### Vzdelávacie zdroje
-- **🏭 Produkcia**: [Production AI Best Practices](docs/chapter-08-production/production-ai-practices.md) - Podnikové vzory
-- **📝 Príklady**: [Microservices Example](../../examples/microservices) - Komplexné architektúry
-- **📊 Monitorovanie**: [Application Insights integration](docs/chapter-06-pre-deployment/application-insights.md) - Monitorovanie
+- **🏭 Produkčné prostredie**: [Osvedčené postupy pre produkčné prostredie AI](docs/chapter-08-production/production-ai-practices.md) - Podnikové vzory
+- **📝 Príklady**: [Príklad mikroslužieb](../../examples/microservices) - Komplexné architektúry
+- **📊 Monitorovanie**: [Integrácia služby Application Insights](docs/chapter-06-pre-deployment/application-insights.md) - Monitorovanie
 
 #### Praktické cvičenia
-- Implementovať podnikové bezpečnostné vzory
-- Nastaviť komplexné monitorovanie
-- Nasadiť do produkcie s riadnou správou
+- Implementácia vzorov podnikového zabezpečenia
+- Nastavenie komplexného monitorovania
+- Nasadenie do produkčného prostredia so správnym riadením
 
-**💡 Výsledok kapitoly**: Nasadiť podnikovú aplikáciu pripravenú na produkciu s plnou funkčnosťou
+**💡 Výsledok kapitoly**: Nasadzovanie aplikácií pripravených pre podnikové prostredie s kompletnými produkčnými funkciami
 
 ---
 
-## 🎓 Prehľad workshopu: Praktické učenie
+## 🎓 Prehľad workshopu: Praktické vzdelávanie
 
 > **⚠️ STAV WORKSHOPU: Aktívny vývoj**  
-> Materiály workshopu sú momentálne vyvíjané a dolaďované. Základné moduly sú funkčné, ale niektoré pokročilé časti ešte nie sú dokončené. Aktívne pracujeme na dokončení celého obsahu. [Sledujte pokrok →](workshop/README.md)
+> Materiály workshopu sa v súčasnosti vyvíjajú a dolaďujú. Základné moduly sú funkčné, niektoré pokročilé časti však ešte nie sú dokončené. Aktívne pracujeme na doplnení celého obsahu. [Sledovať priebeh →](workshop/README.md)
 
 ### Interaktívne materiály workshopu
-**Komplexné praktické učenie s prehliadačovým rozhraním a riadenými cvičeniami**
+**Komplexné praktické vzdelávanie s nástrojmi v prehliadači a riadenými cvičeniami**
 
-Naše materiály workshopu poskytujú štruktúrovaný, interaktívny zážitok zo vzdelávania, ktorý dopĺňa vyššie uvedený študijný plán podľa kapitol. Workshop je vytvorený pre samostatné štúdium aj pre vedené kurzy.
+Naše materiály workshopu poskytujú štruktúrovanú, interaktívnu vzdelávaciu skúsenosť, ktorá dopĺňa vyššie uvedené učebné osnovy rozdelené do kapitol. Workshop je určený na samostatné štúdium aj na lekcie vedené lektorom.
 
 #### 🛠️ Funkcie workshopu
-- **Prehliadačové rozhranie**: Kompletný workshop poháňaný MkDocs s vyhľadávaním, kopírovaním a témami
-- **Integrácia GitHub Codespaces**: Jedným klikom nastaviť vývojové prostredie
-- **Štruktúrovaná učebná cesta**: 8 modulov riadených cvičení (3-4 hodiny celkom)
-- **Postupná metodológia**: Úvod → Výber → Validácia → Rozbor → Konfigurácia → Prispôsobenie → Ukončenie → Zhrnutie
-- **Interaktívne DevContainer prostredie**: Predkonfigurované nástroje a závislosti
+- **Rozhranie v prehliadači**: Kompletný workshop založený na MkDocs s vyhľadávaním, kopírovaním a motívmi
+- **Integrácia s GitHub Codespaces**: Nastavenie vývojového prostredia jedným kliknutím
+- **Štruktúrovaná vzdelávacia cesta**: Cvičenia vedené v 8 moduloch (Celkovo 3 – 4 hodiny)
+- **Postupná metodika**: Úvod → Výber → Overenie → Rozbor → Konfigurácia → Prispôsobenie → Odstránenie → Zhrnutie
+- **Interaktívne prostredie DevContainer**: Vopred nakonfigurované nástroje a závislosti
 
 #### 📚 Štruktúra modulov workshopu
-Workshop nasleduje **postupnú metodológiu v 8 moduloch**, ktorá vás prevedie od objavovania po majstrovstvo nasadenia:
+Workshop využíva **postupnú metodiku s 8 modulmi** ktorá vás prevedie od objavovania až po zvládnutie nasadzovania:
 
-| Modul | Téma | Čo budete robiť | Dĺžka |
+| Modul | Téma | Čo budete robiť | Trvanie |
 |--------|-------|----------------|----------|
-| **0. Úvod** | Prehľad workshopu | Pochopiť učebné ciele, predpoklady a štruktúru workshopu | 15 min |
-| **1. Výber** | Objav šablón | Preskúmať AZD šablóny a vybrať správnu AI šablónu pre váš scenár | 20 min |
-| **2. Validácia** | Nasadiť a overiť | Nasadiť šablónu pomocou `azd up` a overiť fungovanie infraštruktúry | 30 min |
-| **3. Rozbor** | Pochopiť štruktúru | Použiť GitHub Copilot na preskúmanie architektúry šablóny, Bicep súborov a organizácie kódu | 30 min |
-| **4. Konfigurácia** | Hĺbkový rozbor azure.yaml | Ovládnuť konfiguráciu `azure.yaml`, životné cykly háčikov a premenné prostredia | 30 min |
-| **5. Prispôsobenie** | Vytvorte podľa seba | Povoliť AI vyhľadávanie, trasovanie, hodnotenie a prispôsobiť pre váš scenár | 45 min |
-| **6. Ukončenie** | Upratať | Bezpečne odobrať zdroje pomocou `azd down --purge` | 15 min |
-| **7. Zhrnutie** | Ďalšie kroky | Prehľad úspechov, kľúčových konceptov a pokračovanie v učení | 15 min |
+| **0. Úvod** | Prehľad workshopu | Oboznámenie sa s cieľmi vzdelávania, požiadavkami a štruktúrou workshopu | 15 min |
+| **1. Výber** | Objavovanie šablón | Preskúmanie šablón AZD a výber správnej šablóny AI pre váš scenár | 20 min |
+| **2. Overenie** | Nasadenie a overenie | Nasadenie šablóny pomocou `azd up` a overenie funkčnosti infraštruktúry | 30 min |
+| **3. Rozbor** | Pochopenie štruktúry | Preskúmanie architektúry šablóny, súborov Bicep a organizácie kódu pomocou GitHub Copilot | 30 min |
+| **4. Konfigurácia** | Podrobný prehľad azure.yaml | Zvládnutie `azure.yaml` konfigurácie, hákov životného cyklu a premenných prostredia | 30 min |
+| **5. Prispôsobenie** | Prispôsobte si ho | Povolenie AI Search, trasovania a vyhodnocovania a prispôsobenie pre váš scenár | 45 min |
+| **6. Odstránenie** | Vyčistenie | Bezpečné zrušenie zriadenia prostriedkov pomocou `azd down --purge` | 15 min |
+| **7. Zhrnutie** | Ďalšie kroky | Zhrnutie dosiahnutých výsledkov a kľúčových pojmov a pokračovanie vo vzdelávaní | 15 min |
 
 **Priebeh workshopu:**
 ```
@@ -629,158 +666,165 @@ cd azd-for-beginners/workshop
 # Follow the setup instructions in workshop/README.md
 ```
 
-#### 🎯 Výsledky učenia z workshopu
-Po absolvovaní workshopu účastníci:
-- **Nasadia produkčné AI aplikácie**: Používajú AZD s Microsoft Foundry službami
-- **Ovládnu viacagentové architektúry**: Implementujú koordinované riešenia AI agentov
-- **Implementujú bezpečnostné najlepšie praktiky**: Konfigurujú autentifikáciu a riadenie prístupu
-- **Optimalizujú pre škálovateľnosť**: Navrhnú nákladovo efektívne, výkonné nasadenia
-- **Riešia problémy s nasadením**: Nezávisle vyriešia bežné problémy
+#### 🎯 Výsledky vzdelávania vo workshope
+Po absolvovaní workshopu budú účastníci vedieť:
+- **Nasadzovať produkčné aplikácie AI**: Používať AZD so službami Microsoft Foundry
+- **Zvládnuť architektúry s viacerými agentmi**: Implementovať koordinované riešenia s agentmi AI
+- **Implementovať osvedčené postupy zabezpečenia**: Konfigurovať autentifikáciu a riadenie prístupu
+- **Optimalizovať škálovanie**: Navrhovať cenovo efektívne a výkonné nasadenia
+- **Riešiť problémy s nasadzovaním**: Samostatne riešiť bežné problémy
 
 #### 📖 Zdroje workshopu
-- **🎥 Interaktívny sprievodca**: [Workshop Materials](workshop/README.md) - Prehliadačové učebné prostredie
-- **📋 Návody modul po module**:
+- **🎥 Interaktívna príručka**: [Materiály workshopu](workshop/README.md) - Vzdelávacie prostredie v prehliadači
+- **📋 Pokyny pre jednotlivé moduly**:
   - [0. Úvod](workshop/docs/instructions/0-Introduction.md) - Prehľad a ciele workshopu
-  - [1. Výber](workshop/docs/instructions/1-Select-AI-Template.md) - Nájsť a vybrať AI šablóny
-  - [2. Validácia](workshop/docs/instructions/2-Validate-AI-Template.md) - Nasadiť a overiť šablóny
-  - [3. Rozbor](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Preskúmať architektúru šablón
-  - [4. Konfigurácia](workshop/docs/instructions/4-Configure-AI-Template.md) - Ovládnuť azure.yaml
-  - [5. Prispôsobenie](workshop/docs/instructions/5-Customize-AI-Template.md) - Prispôsobiť podľa scenára
-  - [6. Ukončenie](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Upratať zdroje
+  - [1. Výber](workshop/docs/instructions/1-Select-AI-Template.md) - Vyhľadanie a výber šablón AI
+  - [2. Overenie](workshop/docs/instructions/2-Validate-AI-Template.md) - Nasadenie a overenie šablón
+  - [3. Rozbor](workshop/docs/instructions/3-Deconstruct-AI-Template.md) - Preskúmanie architektúry šablóny
+  - [4. Konfigurácia](workshop/docs/instructions/4-Configure-AI-Template.md) - Zvládnutie azure.yaml
+  - [5. Prispôsobenie](workshop/docs/instructions/5-Customize-AI-Template.md) - Prispôsobenie pre váš scenár
+  - [6. Odstránenie](workshop/docs/instructions/6-Teardown-Infrastructure.md) - Vyčistenie prostriedkov
   - [7. Zhrnutie](workshop/docs/instructions/7-Wrap-up.md) - Prehľad a ďalšie kroky
-- **🛠️ AI Workshop Lab**: [AI Workshop Lab](docs/chapter-02-ai-development/ai-workshop-lab.md) - Cvičenia zamerané na AI
-- **💡 Rýchly start**: [Workshop Setup Guide](workshop/README.md#browser-based-guide) - Konfigurácia prostredia
+- **🛠️ Laboratórium workshopu AI**: [Laboratórium workshopu AI](docs/chapter-02-ai-development/ai-workshop-lab.md) - Cvičenia zamerané na AI
+- **💡 Rýchly štart**: [Príručka nastavenia workshopu](workshop/README.md#browser-based-guide) - Konfigurácia prostredia
 
-**Ideálne pre**: Firemné školenia, univerzitné kurzy, samostatné štúdium a developerské bootcampy.
+**Ideálne pre**: Podnikové školenia, univerzitné kurzy, samostatné štúdium a intenzívne kurzy pre vývojárov.
 
 ---
 
-## 📖 Hlbší pohľad: Možnosti AZD
+## 📖 Podrobný prehľad: Možnosti AZD
 
-Okrem základov poskytuje AZD výkonné funkcie pre produkčné nasadenia:
+Okrem základných funkcií ponúka AZD výkonné možnosti pre nasadzovanie do produkčného prostredia:
 
-- **Nasadenia založené na šablónach** - Používajte predpripravené šablóny pre bežné vzory aplikácií
-- **Infrastruktúra ako kód** - Spravujte Azure zdroje pomocou Bicep alebo Terraform  
-- **Integrované pracovné postupy** - Bezproblémové zriaďovanie, nasadzovanie a monitorovanie aplikácií
-- **Vývojársky priateľské** - Optimalizované pre produktivitu a skúsenosti vývojárov
+- **Nasadzovanie založené na šablónach** - Používajte vopred vytvorené šablóny pre bežné vzory aplikácií
+- **Infraštruktúra ako kód** - Spravujte prostriedky Azure pomocou Bicep alebo Terraform  
+- **Integrované pracovné postupy** - Jednoducho zriaďujte, nasadzujte a monitorujte aplikácie
+- **Prispôsobené vývojárom** - Optimalizované pre produktivitu a používateľskú skúsenosť vývojárov
 
-### **AZD + Microsoft Foundry: Ideálne pre AI nasadenia**
+### **AZD + Microsoft Foundry: ideálne pre nasadzovanie AI**
 
-**Prečo AZD pre AI riešenia?** AZD rieši hlavné výzvy, ktorým čelia AI vývojári:
+**Prečo používať AZD pre riešenia AI?** AZD pomáha riešiť hlavné výzvy, ktorým čelia vývojári AI:
 
-- **AI pripravené šablóny** - Predkonfigurované šablóny pre Microsoft Foundry modely, Azure AI služby a ML záťaže
-- **Bezpečné AI nasadenia** - Vstavané bezpečnostné vzory pre AI služby, API kľúče a modelové endpointy  
-- **Produkčné AI vzory** - Najlepšie praktiky pre škálovateľné, nákladovo efektívne AI aplikácie
-- **Končené AI pracovné postupy** - Od vývoja modelu po produkčné nasadenie s vhodným monitorovaním
-- **Optimalizácia nákladov** - Inteligentné prideľovanie zdrojov a škálovacie stratégie pre AI záťaže
-- **Integrácia Microsoft Foundry** - Bezproblémové prepojenie s katalógom modelov a endpointmi Microsoft Foundry
+- **Šablóny pripravené na AI** - Vopred nakonfigurované šablóny pre modely Microsoft Foundry, služby Azure AI a úlohy strojového učenia
+- **Zabezpečené nasadzovanie AI** - Zabudované vzory zabezpečenia pre služby AI, kľúče API a koncové body modelov  
+- **Produkčné vzory AI** - Osvedčené postupy pre škálovateľné a cenovo efektívne nasadzovanie aplikácií AI
+- **Komplexné pracovné postupy AI** - Od vývoja modelu až po nasadenie do produkcie so správnym monitorovaním
+- **Optimalizácia nákladov** - Inteligentné prideľovanie prostriedkov a stratégie škálovania pre úlohy AI
+- **Integrácia Microsoft Foundry** - Jednoduché pripojenie ku katalógu modelov a koncovým bodom Microsoft Foundry
 
 ---
 
 ## 🎯 Knižnica šablón a príkladov
 
-### Odporúčané: Microsoft Foundry Šablóny
-**Začnite tu, ak nasadzujete AI aplikácie!**
+### Odporúčané: Šablóny Microsoft Foundry
+**Začnite tu, ak nasadzujete aplikácie AI!**
 
-> **Poznámka:** Tieto šablóny demonštrujú rôzne AI vzory. Niektoré sú externé Azure Samples, iné lokálne implementácie.
+> **Poznámka:** Tieto šablóny predstavujú rôzne vzory AI. Niektoré pochádzajú z externého projektu Azure Samples, iné sú lokálne implementácie.
 
-| Šablóna | Kapitola | Zložitosť | Služby | Typ |
+| Šablóna | Kapitola | Náročnosť | Služby | Typ |
 |----------|---------|------------|----------|------|
-| [**Začať s AI chatom**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Kapitola 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Externé |
-| [**Začať s AI agentmi**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitola 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Externé |
-| [**Azure Search + OpenAI demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitola 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (predvolené) + Storage | Externé |
-| [**OpenAI Chat App rýchly štart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitola 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Externé |
-| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapitola 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Externé |
-| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Kapitola 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Externé |
-| [**Retail Multi-Agent Solution**](examples/retail-scenario.md) | Kapitola 5 | ⭐⭐⭐⭐ | Navrhovaná architektúra a infraštruktúrny základ; implementácia aplikácie je potrebná | **Lokálny plán** |
+| [**Začíname s četom AI**](https://github.com/Azure-Samples/get-started-with-ai-chat) | Kapitola 2 | ⭐⭐ | AzureOpenAI + Azure AI Model Inference API + Azure AI Search + Azure Container Apps + Application Insights | Externá |
+| [**Začíname s agentmi AI**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitola 2 | ⭐⭐ | Foundry Agents + AzureOpenAI + Azure AI Search + Azure Container Apps + Application Insights| Externá |
+| [**Ukážka Azure Search + OpenAI**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitola 2 | ⭐⭐ | Azure OpenAI + Azure AI Search + Container Apps (predvolené) + Storage | Externá |
+| [**Rýchly štart aplikácie OpenAI Chat**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitola 2 | ⭐ | AzureOpenAI + Container Apps + Application Insights | Externá |
+| [**Agent OpenAI Python Prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapitola 5 | ⭐⭐⭐ | AzureOpenAI + Azure Functions + Prompty | Externá |
+| [**Contoso Chat RAG**](https://github.com/Azure-Samples/contoso-chat) | Kapitola 8 | ⭐⭐⭐⭐ | AzureOpenAI + AI Search + Cosmos DB + Container Apps | Externá |
+| [**Riešenie pre maloobchod s viacerými agentmi**](examples/retail-scenario.md) | Kapitola 5 | ⭐⭐⭐⭐ | Navrhovaná architektúra a základ infraštruktúry; vyžaduje implementáciu aplikácie | **Lokálny návrh** |
 
-### Odporúčané: Kompletné učenie cez scenáre
-**Produkčné šablóny aplikácií mapované na študijné kapitoly**
+### Odporúčané: Kompletné vzdelávacie scenáre
+**Vzdelávacie šablóny priradené ku kapitolám; overte stav každého nadradeného projektu**
 
-| Šablóna | Študijná kapitola | Zložitosť | Kľúčové učenie |
+Úložiská `todo-nodejs-mongo`, `todo-csharp-sql`, `todo-csharp-sql-swa-func`,
+`todo-python-mongo-swa-func`, ako aj `contoso-chat` boli **archivované**
+pri kontrole 10. decembra 2026. Ich odkazy uvedené nižšie sú historické referencie,
+nie odporúčaniami pre udržiavané nasadenie. Použite
+[lokálne aplikácie](examples/README.md) alebo aktívnu šablónu, ktorej požiadavky
+ste si preverili. Žiadna externá šablóna tu nie je certifikovaná ako pripravená na produkčné prostredie.
+
+| Šablóna | Vzdelávacia kapitola | Náročnosť | Kľúčové poznatky |
 |----------|------------------|------------|--------------|
-| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitola 2 | ⭐ | Základné AI nasadenia |
-| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitola 2 | ⭐⭐ | Implementácia RAG s Azure AI Search |
-| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitola 2 | ⭐⭐ | Chat podporený agentmi a hodnotiace testy špecifické pre príklady |
-| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapitola 5 | ⭐⭐⭐ | Agentný rámec a volanie funkcií |
-| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Kapitola 8 | ⭐⭐⭐ | Podniková AI orchestrácia |
-| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Kapitola 5 | ⭐⭐⭐⭐ | Viacagentová architektúra s agentmi pre zákazníka a inventár |
+| [**openai-chat-app-quickstart**](https://github.com/Azure-Samples/openai-chat-app-quickstart) | Kapitola 2 | ⭐ | Základné vzory nasadzovania AI |
+| [**azure-search-openai-demo**](https://github.com/Azure-Samples/azure-search-openai-demo) | Kapitola 2 | ⭐⭐ | Implementácia RAG pomocou Azure AI Search |
+| [**get-started-with-ai-agents**](https://github.com/Azure-Samples/get-started-with-ai-agents) | Kapitola 2 | ⭐⭐ | Chat s podporou agentov a testy vyhodnocovania špecifické pre ukážku |
+| [**agent-openai-python-prompty**](https://github.com/Azure-Samples/agent-openai-python-prompty) | Kapitola 5 | ⭐⭐⭐ | Rámec agentov a volanie funkcií |
+| [**contoso-chat**](https://github.com/Azure-Samples/contoso-chat) | Kapitola 8 | ⭐⭐⭐ | Orchestrácia podnikovej AI |
+| [**retail-multi-agent-solution**](examples/retail-scenario.md) | Kapitola 5 | ⭐⭐⭐⭐ | Architektúra viacerých agentov so zákazníckym agentom a agentom zásob |
 
-### Učenie podľa typu príkladu
+### Typ učenia na príkladoch
 
-> **📌 Lokálne vs. externé príklady:**  
-> **Lokálne príklady** (v tomto repozitári) = Skontrolujte README príkladu pre stav implementácie a predpoklady
-> **Externé príklady** (Azure Samples) = Klonujte z prepojených repozitárov
+> **📌 Lokálne a externé príklady:**  
+> **Lokálne príklady** (v tomto repozitári) = Pozrite si súbor README príkladu, kde nájdete stav implementácie a požiadavky
+> **Externé príklady** (Ukážky Azure) = Klonujte z prepojených repozitárov
 
-#### Lokálne príklady (pripravené na použitie)
-- [**Retail Multi-Agent Solution**](examples/retail-scenario.md) - Architektonický plán s infraštruktúrnym základom ARM
-  - Navrhované úlohy agentov pre zákazníka a inventár
-  - Monitorovanie, hodnotenie a aplikačný kód musia byť implementované a overené
-  - Samotné zriadenie zdrojov nevytvára funkčnú maloobchodnú aplikáciu
+#### Lokálne príklady (Pripravené na použitie)
+- [**Riešenie s viacerými maloobchodnými agentmi**](examples/retail-scenario.md) - Návrh architektúry s kostrou infraštruktúry ARM
+  - Navrhované roly zákazníckeho agenta a agenta zásob
+  - Monitorovanie, vyhodnocovanie a kód aplikácie treba implementovať a overiť
+  - Samotné zriadenie prostriedkov nevytvorí funkčnú maloobchodnú aplikáciu
 
-#### Lokálne príklady - kontajnerové aplikácie (kapitoly 2-5)
+#### Lokálne príklady – kontajnerové aplikácie (Kapitoly 2 – 5)
 **Komplexné príklady nasadenia kontajnerov v tomto repozitári:**
-- [**Príklady kontajnerových aplikácií**](examples/container-app/README.md) - Kompletný sprievodca nasadeniami kontajnerov
-  - [Jednoduché Flask API](../../examples/container-app/simple-flask-api) - Základné REST API so škálovaním na nulu
-  - [Architektúra mikroslužieb](../../examples/container-app/microservices) - Ukážka dvoch služieb; produkčná stabilizácia je ďalšia práca
-  - Vzory rýchleho štartu, produkcie a pokročilých nasadení
-  - Pokyny pre monitorovanie, bezpečnosť a optimalizáciu nákladov
+- [**Príklady aplikácií v kontajneroch**](examples/container-app/README.md) - Kompletný sprievodca nasadzovaním kontajnerizovaných aplikácií
+  - [Jednoduché rozhranie Flask API](../../examples/container-app/simple-flask-api) - Základné REST API s automatickým škálovaním na nulu
+  - [Architektúra mikroslužieb](../../examples/container-app/microservices) - Ukážka na učenie s dvoma službami; ďalšie úpravy sú potrebné na pripravenosť do produkcie
+  - Vzory rýchleho spustenia, produkčného a pokročilého nasadenia
+  - Pokyny na monitorovanie, zabezpečenie a optimalizáciu nákladov
 
-#### Externé príklady - jednoduché aplikácie (kapitoly 1-2)
-**Klonujte tieto Azure Samples repozitáre na začiatok:**
-- [Jednoduchá webová aplikácia - Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Základné vzory nasadenia
-- [Statická webová stránka - React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Nasadenie statického obsahu
-- [Container App - Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Nasadenie REST API
+#### Externé príklady – jednoduché aplikácie (Kapitoly 1 – 2)
+**Historické referencie a aktívny príklad kontajnerovej aplikácie (pred použitím skontrolujte stav):**
+- [Jednoduchá webová aplikácia – Node.js + MongoDB](https://github.com/Azure-Samples/todo-nodejs-mongo) - Základné vzory nasadenia
+- [Statická webová lokalita – React SPA](https://github.com/Azure-Samples/todo-csharp-sql-swa-func) - Nasadenie statického obsahu
+- [Kontajnerová aplikácia – Python Flask](https://github.com/Azure-Samples/container-apps-store-api-microservice) - Nasadenie REST API
 
-#### Externé príklady - Integrácia databázy (kapitoly 3-4)  
-- [Database App - C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Vzory pripojenia k databáze
-- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Serverless dátové workflow
+#### Externé príklady – integrácia databáz (Kapitoly 3 – 4)  
+- [Databázová aplikácia – C# + SQL](https://github.com/Azure-Samples/todo-csharp-sql) - Vzory pripojenia k databáze
+- [Functions + Cosmos DB](https://github.com/Azure-Samples/todo-python-mongo-swa-func) - Bezserverový pracovný postup s údajmi
 
-#### Externé príklady - Pokročilé vzory (kapitoly 4-8)
-- [Java Microservices](https://github.com/Azure-Samples/java-microservices-aca-lab) - Architektúry viacerých služieb
-- [Container Apps Jobs](https://github.com/Azure-Samples/container-apps-jobs) - Spracovanie na pozadí  
-- [Enterprise ML Pipeline](https://github.com/Azure/mlops-v2) - Referenčné vzory MLOps; nie je to šablóna AZD pre priame použitie
+#### Externé príklady – pokročilé vzory (Kapitoly 4 – 8)
+- [Mikroslužby v jazyku Java](https://github.com/Azure-Samples/java-microservices-aca-lab) - Architektúry s viacerými službami
+- [Úlohy Container Apps](https://github.com/Azure-Samples/container-apps-jobs) - Spracovanie úloh na pozadí  
+- [Podnikový kanál ML](https://github.com/Azure/mlops-v2) - Referenčné vzory MLOps; nejde o šablónu AZD pripravenú na okamžité použitie
 
-### Externé kolekcie šablón
-- [**Oficiálna galéria šablón AZD**](https://azure.github.io/awesome-azd/) - Starostlivo vybrané oficiálne a komunitné šablóny
-- [**Šablóny Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentácia šablón Microsoft Learn
-- [**Adresár príkladov**](examples/README.md) - Lokálne vzdelávacie príklady s podrobnými vysvetleniami
+### Kolekcie externých šablón
+- [**Oficiálna galéria šablón AZD**](https://azure.github.io/awesome-azd/) - Vybraná kolekcia oficiálnych šablón a šablón od komunity
+- [**Šablóny Azure Developer CLI**](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-templates) - Dokumentácia šablón v Microsoft Learn
+- [**Adresár s príkladmi**](examples/README.md) - Lokálne učebné príklady s podrobnými vysvetleniami
 
 ---
 
-## 📚 Učebné zdroje a odkazy
+## 📚 Učebné zdroje a referencie
 
-### Rýchle odkazy
-- [**Cheat sheet príkazov**](resources/cheat-sheet.md) - Kľúčové príkazy azd usporiadané podľa kapitol
+### Rýchle referencie
+- [**Prehľad príkazov**](resources/cheat-sheet.md) - Základné príkazy azd usporiadané podľa kapitol
 - [**Slovník pojmov**](resources/glossary.md) - Terminológia Azure a azd  
-- [**FAQ**](resources/faq.md) - Bežné otázky usporiadané podľa učebných kapitol
-- [**Študijný sprievodca**](resources/study-guide.md) - Komplexné cvičenia na precvičenie
+- [**Časté otázky**](resources/faq.md) - Bežné otázky usporiadané podľa učebných kapitol
+- [**Študijná príručka**](resources/study-guide.md) - Komplexné praktické cvičenia
 
 ### Praktické workshopy
-- [**AI Workshop Lab**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Urobte svoje AI riešenia nasaditeľné pomocou AZD (2-3 hodiny)
-- [**Interaktívny workshop**](workshop/README.md) - 8 modulov s vedenými cvičeniami cez MkDocs a GitHub Codespaces
-  - Postup: Úvod → Výber → Validácia → Deštrukcia → Konfigurácia → Prispôsobenie → Ukončenie → Zhrnutie
+- [**Laboratórium AI workshopu**](docs/chapter-02-ai-development/ai-workshop-lab.md) - Umožnite nasadzovanie riešení AI pomocou AZD (2 – 3 hodiny)
+- [**Interaktívny workshop**](workshop/README.md) - Riadené cvičenia v 8 moduloch s MkDocs a GitHub Codespaces
+  - Postup: Úvod → Výber → Overenie → Rozbor → Konfigurácia → Prispôsobenie → Odstránenie → Zhrnutie
 
 ### Externé učebné zdroje
 - [Dokumentácia Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/)
-- [Stav služby Azure](https://status.azure.com/)
+- [Centrum architektúry Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Kalkulačka cien Azure](https://azure.microsoft.com/pricing/calculator/)
+- [Stav Azure](https://status.azure.com/)
 
-### AI agentové zručnosti pre váš editor
-- [**Microsoft Azure Skills na skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 otvorených zručností pre agentov pre Azure AI, Foundry, nasadenie, diagnostiku, optimalizáciu nákladov a ďalšie. Nainštalujte ich v GitHub Copilot, Cursor, Claude Code alebo inom podporovanom agente:
+### Zručnosti AI agentov pre váš editor
+- [**Zručnosti Microsoft Azure na skills.sh**](https://skills.sh/microsoft/github-copilot-for-azure) - 37 otvorených zručností agentov pre Azure AI, Foundry, nasadzovanie, diagnostiku, optimalizáciu nákladov a ďalšie oblasti. Nainštalujte si ich v GitHub Copilot, Cursor, Claude Code alebo v ľubovoľnom podporovanom agentovi:
   ```bash
   npx skills add microsoft/github-copilot-for-azure
   ```
 
 ---
 
-## 🔧 Rýchly sprievodca riešením problémov
+## 🔧 Stručný sprievodca riešením problémov
 
 **Bežné problémy začiatočníkov a okamžité riešenia:**
 
 <details>
-<summary><strong>❌ "azd: príkaz nebol nájdený"</strong></summary>
+<summary><strong>❌ „azd: command not found“</strong></summary>
 
 ```bash
 # Install AZD first
@@ -799,7 +843,7 @@ azd version
 </details>
 
 <details>
-<summary><strong>❌ "Nenašla sa žiadna predplatné" alebo "Nepretriedené predplatné"</strong></summary>
+<summary><strong>❌ „No subscription found“ alebo „Subscription not set“</strong></summary>
 
 ```bash
 # List available subscriptions
@@ -817,7 +861,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Nedostatočná kvóta" alebo "Prekročený limit kvóty"</strong></summary>
+<summary><strong>❌ „InsufficientQuota“ alebo „Quota exceeded“</strong></summary>
 
 ```bash
 # Try different Azure region
@@ -833,7 +877,7 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Príkaz "azd up" zlyhal v polovici</strong></summary>
+<summary><strong>❌ Príkaz „azd up“ zlyhá v polovici</strong></summary>
 
 ```bash
 # Option 1: Inspect the error and retry after correcting its cause
@@ -852,7 +896,7 @@ azd monitor --logs
 </details>
 
 <details>
-<summary><strong>❌ "Nepodarilo sa overiť" alebo "Token expiroval"</strong></summary>
+<summary><strong>❌ „Authentication failed“ alebo „Token expired“</strong></summary>
 
 ```bash
 # Re-authenticate for AZD
@@ -869,7 +913,7 @@ az account show
 </details>
 
 <details>
-<summary><strong>❌ "Zdroj už existuje" alebo konflikt mien</strong></summary>
+<summary><strong>❌ „Resource already exists“ alebo konflikt názvov</strong></summary>
 
 ```bash
 # Inspect the conflicting resource before changing or deleting anything.
@@ -880,12 +924,12 @@ azd up
 </details>
 
 <details>
-<summary><strong>❌ Nasadenie šablóny trvá príliš dlho</strong></summary>
+<summary><strong>❌ Nasadzovanie šablóny trvá príliš dlho</strong></summary>
 
-**Bežné časy čakania:**
-- Jednoduchá webová aplikácia: 5-10 minút
-- Aplikácia s databázou: 10-15 minút
-- AI aplikácie: 15-25 minút (provízia OpenAI je pomalá)
+**Bežné čakacie doby:**
+- Jednoduchá webová aplikácia: 5 – 10 minút
+- Aplikácia s databázou: 10 – 15 minút
+- Aplikácie AI: 15 – 25 minút (Zriadenie OpenAI je pomalé)
 
 ```bash
 # Check progress
@@ -898,7 +942,7 @@ azd monitor --overview
 </details>
 
 <details>
-<summary><strong>❌ "Prístup odmietnutý" alebo "Zakázané"</strong></summary>
+<summary><strong>❌ „Permission denied“ alebo „Forbidden“</strong></summary>
 
 ```bash
 # Check your Azure role
@@ -912,7 +956,7 @@ az role assignment list --assignee $(az account show --query user.name -o tsv)
 </details>
 
 <details>
-<summary><strong>❌ Nemožno nájsť URL nasadenej aplikácie</strong></summary>
+<summary><strong>❌ Nedá sa nájsť URL nasadenej aplikácie</strong></summary>
 
 ```bash
 # Show all service endpoints
@@ -927,83 +971,83 @@ azd env get-values
 ```
 </details>
 
-### 📚 Kompletné zdroje na riešenie problémov
+### 📚 Úplné zdroje na riešenie problémov
 
 - **Sprievodca bežnými problémami:** [Podrobné riešenia](docs/chapter-07-troubleshooting/common-issues.md)
 - **Problémy špecifické pre AI:** [Riešenie problémov s AI](docs/chapter-07-troubleshooting/ai-troubleshooting.md)
-- **Sprievodca ladením:** [Postupné ladenie](docs/chapter-07-troubleshooting/debugging.md)
-- **Získať pomoc:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
+- **Sprievodca ladením:** [Ladenie krok za krokom](docs/chapter-07-troubleshooting/debugging.md)
+- **Získajte pomoc:** [Azure Discord](https://discord.gg/microsoft-azure) #azure-developer-cli
 
 ---
 
 ## 🎓 Dokončenie kurzu a certifikácia
 
 ### Sledovanie pokroku
-Sledujte svoj učebný pokrok v každej kapitole:
+Sledujte svoj učebný pokrok v jednotlivých kapitolách:
 
 - [ ] **Kapitola 1**: Základy a rýchly štart ✅
-- [ ] **Kapitola 2**: Vývoj orientovaný na AI ✅  
-- [ ] **Kapitola 3**: Konfigurácia a overovanie ✅
-- [ ] **Kapitola 4**: Infrastructure as Code a nasadenie ✅
-- [ ] **Kapitola 5**: Multi-agentné AI riešenia ✅
-- [ ] **Kapitola 6**: Validácia a plánovanie pred nasadením ✅
+- [ ] **Kapitola 2**: Vývoj s prioritou AI ✅  
+- [ ] **Kapitola 3**: Konfigurácia a overovanie totožnosti ✅
+- [ ] **Kapitola 4**: Infraštruktúra ako kód a nasadenie ✅
+- [ ] **Kapitola 5**: Riešenia AI s viacerými agentmi ✅
+- [ ] **Kapitola 6**: Overenie a plánovanie pred nasadením ✅
 - [ ] **Kapitola 7**: Riešenie problémov a ladenie ✅
 - [ ] **Kapitola 8**: Produkčné a podnikové vzory ✅
 
-### Overenie učenia
-Po dokončení každej kapitoly overte svoje znalosti:
-1. **Praktické cvičenie**: Dokončite praktické nasadenie kapitoly
-2. **Kontrola znalostí**: Prejdite sekciu FAQ k danej kapitole
-3. **Diskusia v komunite**: Podeľte sa o svoje skúsenosti v Azure Discord
-4. **Ďalšia kapitola**: Pokračujte na vyššiu úroveň zložitosti
+### Overenie znalostí
+Po dokončení každej kapitoly si overte svoje znalosti takto:
+1. **Praktické cvičenie**: Dokončite praktické nasadenie z kapitoly
+2. **Kontrola znalostí**: Pozrite si časť s častými otázkami pre svoju kapitolu
+3. **Diskusia v komunite**: Podeľte sa o svoje skúsenosti na Azure Discord
+4. **Nasledujúca kapitola**: Prejdite na ďalšiu úroveň náročnosti
 
 ### Výhody dokončenia kurzu
-Po absolvovaní všetkých kapitol získate:
-- **Produkčné skúsenosti**: Nasadené reálne AI aplikácie do Azure
-- **Profesionálne zručnosti**: Schopnosť nasadenia na podnikovej úrovni  
-- **Uznanie v komunite**: Aktívne členstvo v Azure developer komunite
-- **Kariérny posun**: Žiadané znalosti AZD a AI nasadenia
+Po dokončení všetkých kapitol budete mať:
+- **Produkčné skúsenosti**: Nasadili ste skutočné aplikácie AI v Azure
+- **Odborné zručnosti**: Schopnosti nasadzovania pripravené pre podnikové prostredie  
+- **Uznanie komunity**: Aktívne členstvo v komunite vývojárov Azure
+- **Kariérny postup**: Žiadané odborné znalosti v oblasti nasadzovania AZD a AI
 
 ---
 
 ## 🤝 Komunita a podpora
 
 ### Získajte pomoc a podporu
-- **Technické problémy**: [Nahláste chyby a požadujte funkcie](https://github.com/microsoft/azd-for-beginners/issues)
-- **Otázky k učeniu**: [Microsoft Azure Discord komunita](https://discord.gg/microsoft-azure) a [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
-- **Pomoc špecifická pre AI**: Pripojte sa k [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Technické problémy**: [Nahláste chyby a požiadajte o nové funkcie](https://github.com/microsoft/azd-for-beginners/issues)
+- **Otázky týkajúce sa učenia**: [Komunita Microsoft Azure na Discorde](https://discord.gg/microsoft-azure) a [![Microsoft Foundry na Discorde](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+- **Pomoc so špecifickými otázkami o AI**: Pridajte sa na [![Microsoft Foundry na Discorde](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 - **Dokumentácia**: [Oficiálna dokumentácia Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 
-### Postrehy komunity z Microsoft Foundry Discord
+### Postrehy komunity z Microsoft Foundry na Discorde
 
-**Témy diskutované komunitou:**
-- Nasadenia viacerých služieb, správa poverení a pripravenosť na produkciu
-- AI-špecifické šablóny, sprievodcovia riešením problémov a najlepšie postupy
+**Témy, o ktorých diskutuje komunita:**
+- Nasadenia viacerých služieb, správa poverení a pripravenosť do produkcie
+- Šablóny špecifické pre AI, príručky na riešenie problémov a osvedčené postupy
 
-**Pridajte sa do našej komunity, aby ste mohli:**
+**Pridajte sa k našej komunite a:**
 - Podeľte sa o svoje skúsenosti s AZD + AI a získajte pomoc
-- Získať skorý prístup k novým AI šablónam
-- Prispieť k najlepším postupom nasadenia AI
-- Ovplyvňovať budúci vývoj funkcií AI + AZD
+- Získajte predbežný prístup k novým šablónam AI
+- Prispejte k osvedčeným postupom nasadzovania AI
+- Ovplyvnite budúci vývoj funkcií AI + AZD
 
-### Príspevky do kurzu
-Radi prijímame príspevky! Prečítajte si náš [Sprievodca príspevkami](CONTRIBUTING.md) pre detaily o:
-- **Vylepšenie obsahu**: Zlepšite existujúce kapitoly a príklady
-- **Nové príklady**: Pridajte reálne scenáre a šablóny  
+### Prispievanie do kurzu
+Radi privítame vaše príspevky! Prečítajte si [Príručku pre prispievateľov](CONTRIBUTING.md) kde nájdete podrobnosti o týchto oblastiach:
+- **Vylepšenia obsahu**: Vylepšite existujúce kapitoly a príklady
+- **Nové príklady**: Pridajte scenáre a šablóny z reálneho sveta  
 - **Preklad**: Pomôžte udržiavať podporu viacerých jazykov
-- **Nahlásenie chýb**: Zlepšite presnosť a jasnosť
-- **Pravidlá komunity**: Dodržiavajte naše inkluzívne komunitné pravidlá
+- **Hlásenia chýb**: Zlepšite presnosť a zrozumiteľnosť
+- **Normy komunity**: Dodržiavajte naše pravidlá inkluzívnej komunity
 
 ---
 
 ## 📄 Informácie o kurze
 
 ### Licencia
-Tento projekt je licencovaný pod licenciou MIT - pre podrobnosti si pozrite súbor [LICENSE](../../LICENSE).
+Tento projekt je licencovaný pod licenciou MIT – podrobnosti nájdete v súbore [LICENSE](../../LICENSE) .
 
-### Súvisiace učebné zdroje Microsoft Learn
+### Súvisiace vzdelávacie zdroje od Microsoftu
 
-Náš tím vytvára aj ďalšie komplexné učebné kurzy:
+Náš tím vytvára aj ďalšie komplexné vzdelávacie kurzy:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -1020,42 +1064,42 @@ Náš tím vytvára aj ďalšie komplexné učebné kurzy:
 
 ---
  
-### Séria Generatívneho AI
-[![Generatívne AI pre začiatočníkov](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generatívne AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generatívne AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generatívne AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+### Séria o generatívnej AI
+[![Generatívna AI pre začiatočníkov](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generatívna AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generatívna AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generatívna AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Základné učenie
-[![ML pre začiatočníkov](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science pre začiatočníkov](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+### Základy vzdelávania
+[![Strojové učenie pre začiatočníkov](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Dátová veda pre začiatočníkov](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![AI pre začiatočníkov](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kybernetická bezpečnosť pre začiatočníkov](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Webový vývoj pre začiatočníkov](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Vývoj webových aplikácií pre začiatočníkov](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
 [![IoT pre začiatočníkov](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR vývoj pre začiatočníkov](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Vývoj XR pre začiatočníkov](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Séria Copilot
-[![Copilot pre AI párované programovanie](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot na párové programovanie s AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot pre C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Dobrodružstvo s Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ---
 
 ## 🗺️ Navigácia v kurze
 
-**🚀 Pripravení začať sa učiť?**
+**🚀 Ste pripravení začať sa učiť?**
 
 **Začiatočníci**: Začnite s [Kapitola 1: Základy a rýchly štart](#-chapter-1-foundation--quick-start)  
-**AI vývojári**: Preskočte na [Kapitola 2: Vývoj orientovaný na AI](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
-**Skúsenejší vývojári**: Začnite s [Kapitola 3: Konfigurácia a overenie](#️-chapter-3-configuration--authentication)
+**Vývojári AI**: Prejdite na [Kapitola 2: Vývoj s AI na prvom mieste](#-chapter-2-ai-first-development-recommended-for-ai-developers)  
+**Skúsení vývojári**: Začnite s [Kapitola 3: Konfigurácia a overovanie](#️-chapter-3-configuration--authentication)
 
-**Ďalšie kroky**: [Začnite Kapitolu 1 - Základy AZD](docs/chapter-01-foundation/azd-basics.md) →
+**Ďalšie kroky**: [Začnite 1. kapitolu – Základy AZD](docs/chapter-01-foundation/azd-basics.md) →
 
 ---
 

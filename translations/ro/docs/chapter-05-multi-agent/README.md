@@ -1,22 +1,24 @@
-# Capitolul 5: Soluții AI Multi-Agenti
+# Capitolul 5: Soluții AI multi-agent
 
-**📚 Curs**: [AZD Pentru Începători](../../README.md) | **⏱️ Durată**: 2-3 ore | **⭐ Complexitate**: Avansat
+**📚 Curs**: [AZD For Beginners](../../README.md) | **⏱️ Durată**: 2-3 ore | **⭐ Complexitate**: Avansat
 
 ---
 
 ## Prezentare generală
 
-Acest capitol acoperă modele avansate de arhitectură multi-agent, orchestrarea agenților și implementări AI pregătite pentru producție în scenarii complexe.
+Acest capitol prezintă modele avansate de arhitectură multi-agent, orchestrarea agenților și activitățile de proiectare necesare pentru implementări în producție.
 
-> Ghidul de comandă a fost revizuit în raport cu referința lansată `azd 1.37.2`. Implementările în cloud nu au fost executate.
+> **Domeniul analizei:** Recomandările privind comenzile din capitol au fost verificate în raport cu `azd 1.37.2`
+> în noiembrie. Validarea exemplului din [validarea exemplului din decembrie](../../examples/VALIDATION.md)
+> utilizează `azd 1.40.2`; apelurile modelului retail nu certifică funcționarea unei aplicații multi-agent.
 
 ## Obiective de învățare
 
-Prin finalizarea acestui capitol, vei:
-- Înțelege modelele de arhitectură multi-agent
-- Implementa sisteme AI de agenți coordonați
-- Implementa comunicarea între agenți
-- Construi soluții multi-agent pregătite pentru producție
+După parcurgerea acestui capitol, vei putea:
+- Să înțelegi modelele de arhitectură multi-agent
+- Să implementezi sisteme coordonate de agenți AI
+- Să implementezi comunicarea între agenți
+- Să identifici cerințele de implementare și operaționale înainte de lansarea în producție
 
 ---
 
@@ -24,11 +26,11 @@ Prin finalizarea acestui capitol, vei:
 
 | # | Lecție | Descriere | Durată |
 |---|--------|-------------|------|
-| 1 | [Bazele Multi-Agent](multi-agent-basics.md) | Practic: implementează o aplicație multi-agent funcțională cu `azd up` | 45 min |
-| 2 | [Modele de coordonare](../chapter-06-pre-deployment/coordination-patterns.md) | Strategii de orchestrare a agenților (continuă în Capitolul 6) | 30 min |
-| 3 | [Implementare șablon ARM](../../examples/retail-multiagent-arm-template/README.md) | Exemplu de implementare cu un singur click | 30 min |
+| 1 | [Noțiuni de bază despre sistemele multi-agent](multi-agent-basics.md) | Practică: implementează o aplicație multi-agent funcțională cu `azd up` | 45 min |
+| 2 | [Modele de coordonare](../chapter-06-pre-deployment/coordination-patterns.md) | Strategii de orchestrare a agenților (continuă în capitolul 6) | 30 min |
+| 3 | [Implementarea șablonului ARM](../../examples/retail-multiagent-arm-template/README.md) | Structură de bază pentru infrastructură și verificări cu modele sintetice; nu include o aplicație agent | Depinde de plan |
 
-> **Începe cu Lecția 1.** Este singura lecție complet practică și implementabilă din acest capitol. Lecția 2 este în Capitolul 6 (este împărțită cu planificarea pre-implementare), iar [Soluția Retail Multi-Agent](../../examples/retail-scenario.md) este un plan de arhitectură—un reper de design, nu un șablon executabil cu o singură comandă.
+> **Începe cu lecția 1.** Este singura lecție din acest capitol care include activități practice complete și poate fi implementată. Lecția 2 se găsește în capitolul 6 (este inclusă în planificarea pre-implementare), iar [Soluția Retail Multi-Agent](../../examples/retail-scenario.md) este un proiect de arhitectură — o referință de proiectare, nu un șablon care se implementează printr-o singură comandă.
 
 ---
 
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Ce abordare alegi?** Folosește `azd init --template` pentru a începe de la un exemplu funcțional. Folosește `azd ai agent init` interactiv, sau `azd ai agent init --template <path-to-azure.yaml>` pentru a adopta un proiect actual de agent. Vezi [referința AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) pentru cerințe de versiune și migrare de evaluare.
+> **Ce abordare?** Folosește `azd init --template` pentru a începe de la un exemplu funcțional. Folosește `azd ai agent init` în mod interactiv sau `azd ai agent init --template <path-to-azure.yaml>` pentru a adopta un proiect de agenți actual. Consultă [referința AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) pentru cerințele de versiune și migrarea evaluării.
 
-Rulează aceste alternative în dosare separate, goale. Fluxul GA Foundry necesită `azd >= 1.37.0`; fluxul său interactiv nu generează pipeline-ul personalizat Service Bus în lecția de coordonare. Pentru testare locală, implementare de cod și curățare de proiecte noi versus reutilizate, urmează [parcursul agentului gazdă](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Rulează aceste variante în directoare goale separate. Fluxul de lucru Foundry GA necesită `azd >= 1.37.0`; fluxul său interactiv nu generează conducta Service Bus personalizată din lecția despre coordonare. Pentru testare locală, implementarea codului și curățarea proiectelor noi față de cele reutilizate, urmează [tutorialul pentru agenți găzduiți](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Arhitectura Multi-Agent
+## 🤖 Arhitectură multi-agent
 
 ```mermaid
 graph TD
@@ -61,23 +63,25 @@ graph TD
 
 ---
 
-## 🎯 Soluția evidențiată: Retail Multi-Agent
+## 🎯 Soluție recomandată: Retail Multi-Agent
 
-Soluția [Retail Multi-Agent](../../examples/retail-scenario.md) demonstrează:
+Următoarea [Soluție Retail Multi-Agent](../../examples/retail-scenario.md) propune
+următoarea arhitectură; acești agenți nu sunt implementați de containerele
+marcatoare de substituent:
 
-- **Agent Client**: Gestionează interacțiunile și preferințele utilizatorului
-- **Agent Inventar**: Administrează stocul și procesarea comenzilor
-- **Orchestrator**: Coordonează între agenți
-- **Memorie Partajată**: Gestionarea contextului între agenți
+- **Agentul pentru clienți**: Gestionează interacțiunile și preferințele utilizatorilor
+- **Agentul de inventar**: Gestionează stocurile și procesarea comenzilor
+- **Orchestrator**: Coordonează interacțiunile dintre agenți
+- **Memorie partajată**: Gestionează contextul între agenți
 
-### Servicii Utilizate
+### Servicii utilizate
 
 | Serviciu | Scop |
 |---------|---------|
-| Microsoft Foundry Models | Înțelegerea limbajului |
+| Modele Microsoft Foundry | Înțelegerea limbajului |
 | Azure AI Search | Catalog de produse |
-| Cosmos DB | Starea și memoria agentului |
-| Container Apps | Găzduirea agentului |
+| Cosmos DB | Starea și memoria agenților |
+| Container Apps | Găzduirea agenților |
 | Application Insights | Monitorizare |
 
 ---
@@ -87,15 +91,15 @@ Soluția [Retail Multi-Agent](../../examples/retail-scenario.md) demonstrează:
 | Direcție | Capitol |
 |-----------|---------|
 | **Anterior** | [Capitolul 4: Infrastructură](../chapter-04-infrastructure/README.md) |
-| **Următor** | [Capitolul 6: Pre-implementare](../chapter-06-pre-deployment/README.md) |
+| **Următorul** | [Capitolul 6: Pre-implementare](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Resurse Aflate în Legătură
+## 📖 Resurse conexe
 
-- [Ghidul Agenților AI](../chapter-02-ai-development/agents.md)
-- [Practici AI pentru Producție](../chapter-08-production/production-ai-practices.md)
-- [Depanare AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Ghidul agenților AI](../chapter-02-ai-development/agents.md)
+- [Practici AI pentru producție](../chapter-08-production/production-ai-practices.md)
+- [Depanarea problemelor AI](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 
