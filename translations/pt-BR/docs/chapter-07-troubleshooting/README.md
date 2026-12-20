@@ -1,38 +1,41 @@
-# Capítulo 7: Solução de Problemas e Depuração
+# Capítulo 7: Solução de problemas e depuração
 
-**📚 Curso**: [AZD Para Iniciantes](../../README.md) | **⏱️ Duração**: 1-1.5 horas | **⭐ Complexidade**: Intermediário
+**📚 Curso**: [AZD For Beginners](../../README.md) | **⏱️ Duração**: 1 a 1,5 horas | **⭐ Complexidade**: Intermediário
 
 ---
 
-## Visão Geral
+## Visão geral
 
-Este capítulo ajuda você a diagnosticar e resolver problemas comuns ao trabalhar com o Azure Developer CLI. Desde falhas na implantação até problemas específicos de IA.
+Este capítulo ajuda você a diagnosticar e resolver problemas comuns ao trabalhar com o Azure Developer CLI, desde falhas de implantação até problemas específicos de IA.
 
-> Orientação de comandos revisada com base na referência `azd 1.37.2` lançada. Implantações na nuvem não foram executadas. Substitua nomes e IDs de recursos de exemplo antes de usar os comandos.
+> **Escopo da revisão:** As orientações sobre os comandos do capítulo foram revisadas com base em `azd 1.37.2`
+> em novembro. A validação separada de exemplos de [dezembro](../../examples/VALIDATION.md)
+> usa `azd 1.40.2` e registra falhas e limitações reais dos serviços.
+> Substitua nomes e IDs de recursos de exemplo; nunca publique dados brutos de diagnóstico privado.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Ao concluir este capítulo, você irá:
-- Diagnosticar falhas comuns de implantação no AZD
+Ao concluir este capítulo, você poderá:
+- Diagnosticar falhas comuns de implantação do AZD
 - Depurar problemas de autenticação e permissões
-- Resolver problemas de conectividade dos serviços de IA
-- Usar o Azure Portal e CLI para solução de problemas
+- Resolver problemas de conectividade com serviços de IA
+- Usar o Portal do Azure e a CLI para solucionar problemas
 
 ---
 
 ## 📚 Lições
 
-| # | Lição | Descrição | Tempo |
+| # | Lição | Descrição | Duração |
 |---|--------|-------------|------|
-| 1 | [Problemas Comuns](common-issues.md) | Problemas frequentes encontrados | 30 min |
-| 2 | [Guia de Depuração](debugging.md) | Estratégias passo a passo para depuração | 45 min |
-| 3 | [Solução de Problemas em IA](ai-troubleshooting.md) | Problemas específicos de IA | 30 min |
+| 1 | [Problemas comuns](common-issues.md) | Problemas frequentes | 30 min |
+| 2 | [Guia de depuração](debugging.md) | Estratégias de depuração passo a passo | 45 min |
+| 3 | [Solução de problemas de IA](ai-troubleshooting.md) | Problemas específicos de IA | 30 min |
 
 ---
 
-## 🚨 Correções Rápidas
+## 🚨 Soluções rápidas
 
-### Problemas de Autenticação
+### Problemas de autenticação
 ```bash
 # Required for AZD workflows
 azd auth login
@@ -43,46 +46,46 @@ az login
 azd auth login --check-status
 ```
 
-### Falhas na Provisão
+### Falhas no provisionamento
 ```bash
 azd show
 azd monitor --logs
 az deployment sub list --query "[?properties.provisioningState!='Succeeded']"
 ```
 
-### Conflitos de Recursos
-Inspecione os recursos existentes e erros de implantação primeiro. Não exclua um ambiente compartilhado ou de produção para resolver um conflito de nomes. Para um **novo ambiente descartável**, use um nome exclusivo:
+### Conflitos de recursos
+Inspecione primeiro o recurso existente e os erros de implantação. Não exclua um ambiente compartilhado ou de produção para resolver um conflito de nomenclatura. Para um **novo ambiente descartável**, use um nome exclusivo:
 
 ```bash
 azd env new different-name
 azd up
 ```
 
-### Cota Excedida
+### Cota excedida
 ```bash
 az vm list-usage --location eastus --output table
 # Check the affected service's own quotas, not just VM quotas.
 # For a new environment only, choose a supported region with available quota.
 ```
 
-Alterar `AZURE_LOCATION` não move recursos existentes e pode causar conflitos de localização na reimplantação.
+Alterar `AZURE_LOCATION` não move os recursos existentes e pode causar conflitos de localização em uma nova implantação.
 
 ---
 
-## 📋 Referência de Códigos de Erro
+## 📋 Referência de códigos de erro
 
 | Erro | Causa | Solução |
 |-------|-------|----------|
-| `AuthenticationError` | Não autenticado | `azd auth login` |
-| `ResourceNotFound` | Recurso ausente | Verifique nomes dos recursos |
-| `QuotaExceeded` | Limites da assinatura | Solicite aumento de cota |
-| `InvalidTemplate` | Erro de sintaxe no Bicep | `az bicep build` |
-| `Conflict` | Recurso já existe | Use nome novo ou exclua |
-| `Forbidden` | Permissões insuficientes | Verifique papéis RBAC |
+| `AuthenticationError` | Não conectado | `azd auth login` |
+| `ResourceNotFound` | Recurso ausente | Verifique os nomes dos recursos |
+| `QuotaExceeded` | Limites da assinatura | Solicite um aumento de cota |
+| `InvalidTemplate` | Erro de sintaxe do Bicep | `az bicep build` |
+| `Conflict` | O recurso já existe | Use um novo nome ou exclua o recurso |
+| `Forbidden` | Permissões insuficientes | Verifique as funções do RBAC |
 
 ---
 
-## 🔄 Reinicialização e Recuperação
+## 🔄 Redefinição e recuperação
 
 ```bash
 # Soft reset (keep resources, redeploy code)
@@ -93,7 +96,7 @@ azd down
 azd up
 ```
 
-A reinicialização completa exclui dados e pode alterar endpoints. Faça backup primeiro e revise os prompts interativos de exclusão. `--force --purge` é apropriado somente para ambientes descartáveis quando a exclusão irreversível é desejada.
+A redefinição completa exclui dados e pode alterar os endpoints. Faça um backup primeiro e revise as solicitações interativas de exclusão. `--force --purge` só é apropriado em ambientes descartáveis quando a intenção é realizar uma exclusão irreversível.
 
 ---
 
@@ -101,15 +104,15 @@ A reinicialização completa exclui dados e pode alterar endpoints. Faça backup
 
 | Direção | Capítulo |
 |-----------|---------|
-| **Anterior** | [Capítulo 6: Pré-Implantação](../chapter-06-pre-deployment/README.md) |
+| **Anterior** | [Capítulo 6: Pré-implantação](../chapter-06-pre-deployment/README.md) |
 | **Próximo** | [Capítulo 8: Produção](../chapter-08-production/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Verificações Pré-Implantação](../chapter-06-pre-deployment/preflight-checks.md)
-- [Guia de Configuração](../chapter-03-configuration/configuration.md)
+- [Verificações pré-implantação](../chapter-06-pre-deployment/preflight-checks.md)
+- [Guia de configuração](../chapter-03-configuration/configuration.md)
 - [Problemas do AZD no GitHub](https://github.com/Azure/azure-dev/issues)
 
 ---

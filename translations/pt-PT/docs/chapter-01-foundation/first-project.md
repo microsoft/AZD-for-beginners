@@ -1,45 +1,52 @@
-# O Seu Primeiro Projeto - Tutorial Prático
+# O seu primeiro projeto - Tutorial prático
 
-**Navegação do Capítulo:**
-- **📚 Página Inicial do Curso**: [AZD Para Iniciantes](../../README.md)
-- **📖 Capítulo Atual**: Capítulo 1 - Fundamentos e Arranque Rápido
-- **⬅️ Anterior**: [Instalação e Configuração](installation.md)
-- **➡️ Seguinte**: [Traga a Sua Própria Aplicação](bring-your-own-app.md)
-- **🚀 Próximo Capítulo**: [Capítulo 2: Desenvolvimento AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Navegação do capítulo:**
+- **📚 Página inicial do curso**: [AZD para principiantes](../../README.md)
+- **📖 Capítulo atual**: Capítulo 1 - Fundamentos e início rápido
+- **⬅️ Anterior**: [Instalação e configuração](installation.md)
+- **➡️ Seguinte**: [Traga a sua própria aplicação](bring-your-own-app.md)
+- **🚀 Capítulo seguinte**: [Capítulo 2: Desenvolvimento com IA em primeiro lugar](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## Introdução
 
-Bem-vindo ao seu primeiro projeto com Azure Developer CLI! Vai implantar uma aplicação de tarefas com frontend React, API Node.js, e Azure Cosmos DB. O modelo mantém o nome histórico `todo-nodejs-mongo`; a sua infraestrutura atual usa Cosmos DB para NoSQL, por isso inspecione o README descarregado e o `infra/` em vez de deduzir a API da base de dados pelo nome.
+Bem-vindo ao seu primeiro projeto do Azure Developer CLI! Vai implementar uma aplicação de tarefas com um frontend React, uma API Node.js e o Azure Cosmos DB. O modelo mantém o nome histórico `todo-nodejs-mongo`; a infraestrutura atual utiliza o Cosmos DB for NoSQL, por isso consulte o README transferido e o `infra/` em vez de deduzir a API da base de dados a partir do nome.
 
-> Revisado com base em `azd 1.37.2` e no template público em novembro de 2026. Exemplos abaixo usam Bash; a extração JSON requer também `jq`. Implantações Azure geram custos e não foram executadas durante esta revisão.
+> Revisto com base em `azd 1.37.2` e no modelo público em novembro de 2026. Os exemplos abaixo utilizam Bash; a extração de JSON também requer `jq`. As implementações do Azure implicam custos e não foram executadas durante esta revisão.
 
-## Objetivos de Aprendizagem
+> **Aviso sobre o modelo arquivado (2026-12-10):** Os repositórios externos `todo-*` utilizados neste tutorial histórico
+> estão agora arquivados. A compatibilidade das respetivas dependências e/ambientes de execução
+> não foi verificada pelos testes de exemplo atuais deste curso. Para uma primeira implementação
+> com manutenção ativa, siga o tutorial da
+> [API Flask local](../../examples/container-app/simple-flask-api/README.md).
+> Não considere os comandos do modelo antigo abaixo como o percurso atualmente recomendado.
 
-Ao concluir este tutorial, você irá:
-- Dominar o fluxo de trabalho de inicialização de projetos azd usando templates
-- Compreender a estrutura do projeto Azure Developer CLI e ficheiros de configuração
-- Executar a implantação completa da aplicação no Azure com provisionamento de infraestrutura
-- Implementar estratégias de atualização e reimplantação da aplicação
-- Gerir múltiplos ambientes para desenvolvimento e testes
+## Objetivos de aprendizagem
+
+Ao concluir este tutorial, irá:
+- Dominar o fluxo de inicialização de projetos azd através de modelos
+- Compreender a estrutura dos projetos do Azure Developer CLI e os ficheiros de configuração
+- Executar a implementação completa de uma aplicação no Azure, incluindo o aprovisionamento da infraestrutura
+- Implementar atualizações da aplicação e estratégias de nova implementação
+- Gerir vários ambientes de desenvolvimento e preparação
 - Aplicar práticas de limpeza de recursos e gestão de custos
 
-## Resultados de Aprendizagem
+## Resultados de aprendizagem
 
-Após completar, você será capaz de:
-- Inicializar e configurar projetos azd a partir de templates de forma independente
-- Navegar e modificar as estruturas de projetos azd eficazmente
-- Implantar aplicações full-stack no Azure com comandos únicos
-- Resolver problemas comuns de implantação e autenticação
-- Gerir vários ambientes Azure para diferentes fases de implantação
-- Implementar fluxos de trabalho de implantação contínua para atualizações de aplicações
+No final, será capaz de:
+- Inicializar e configurar autonomamente projetos azd a partir de modelos
+- Explorar e modificar eficazmente as estruturas de projetos azd
+- Implementar aplicações de pilha completa no Azure com comandos únicos
+- Resolver problemas comuns de implementação e autenticação
+- Gerir vários ambientes do Azure para diferentes fases de implementação
+- Implementar fluxos de trabalho de implementação contínua para atualizações de aplicações
 
-## Começar
+## Introdução
 
-### Lista de Pré-requisitos
-- ✅ Azure Developer CLI instalado ([Guia de Instalação](installation.md))
+### Lista de verificação de pré-requisitos
+- ✅ Azure Developer CLI instalado ([Guia de instalação](installation.md))
 - ✅ Autenticação AZD concluída com `azd auth login`
 - ✅ Git instalado no seu sistema
-- ✅ Node.js 22 LTS (ou versão suportada exigida pelo template descarregado)
+- ✅ Node.js 22 LTS (ou uma versão suportada exigida pelo modelo transferido)
 - ✅ Visual Studio Code (recomendado)
 
 Antes de continuar, execute o validador de configuração a partir da raiz do repositório:
@@ -48,7 +55,7 @@ Antes de continuar, execute o validador de configuração a partir da raiz do re
 
 **macOS / Linux:** `bash ./validate-setup.sh`
 
-### Verifique a Sua Configuração
+### Verificar a configuração
 ```bash
 # Check azd installation
 azd version
@@ -57,20 +64,20 @@ azd version
 azd auth login --check-status
 ```
 
-### Verifique a autenticação opcional do Azure CLI
+### Verificar a autenticação opcional do Azure CLI
 
 ```bash
 az account show
 ```
 
-### Verifique a versão do Node.js
+### Verificar a versão do Node.js
 ```bash
 node --version
 ```
 
-## Passo 1: Escolher e Inicializar um Template
+## Passo 1: Escolher e inicializar um modelo
 
-Vamos começar com um template popular para aplicação todo que inclui frontend React e API backend Node.js.
+Vamos começar com um modelo popular de aplicação de tarefas, que inclui um frontend React e um backend de API Node.js.
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### O Que Aconteceu?
-- Descarregou o código do template para o seu diretório local
-- Criou um ficheiro `azure.yaml` com definições de serviços
-- Configurou o código da infraestrutura na diretoria `infra/`
-- Criou uma configuração de ambiente
+### O que aconteceu?
+- O código do modelo foi transferido para o diretório local
+- Foi criado um ficheiro `azure.yaml` com definições de serviços
+- Foi configurado código de infraestrutura no diretório `infra/` directory
+- Foi criada uma configuração de ambiente
 
-## Passo 2: Explorar a Estrutura do Projeto
+## Passo 2: Explorar a estrutura do projeto
 
-Vamos examinar o que o azd criou para nós:
+Vamos analisar o que o azd criou:
 
 ```bash
 # View the project structure
@@ -104,7 +111,7 @@ tree /f   # Windows
 find . -type f | head -20   # macOS/Linux
 ```
 
-Você deve ver:
+Deverá ver:
 ```
 my-first-azd-app/
 ├── .azure/
@@ -128,9 +135,9 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### Ficheiros-Chave a Compreender
+### Ficheiros principais a conhecer
 
-**azure.yaml** - O coração do seu projeto azd:
+**azure.yaml** - O elemento central do seu projeto azd:
 ```bash
 # View the project configuration
 cat azure.yaml
@@ -142,11 +149,11 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## Passo 3: Personalize o Seu Projeto (Opcional)
+## Passo 3: Personalizar o projeto (Opcional)
 
-Antes de implantar, pode personalizar a aplicação:
+Antes de implementar, pode personalizar a aplicação:
 
-### Modificar o Frontend
+### Modificar o frontend
 ```bash
 # Open the React app component
 code src/web/src/layout/header.tsx
@@ -158,7 +165,7 @@ Faça uma alteração simples:
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### Configurar Variáveis de Ambiente
+### Configurar variáveis de ambiente
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-Estes dois valores personalizados demonstram armazenamento local apenas. O template padrão não consome `WEBSITE_TITLE` nem `API_VERSION`, por isso não alteram a aplicação. A edição explícita acima altera o título mostrado.
+Estes dois valores personalizados demonstram apenas o armazenamento local. O modelo predefinido não utiliza `WEBSITE_TITLE` nem `API_VERSION`, pelo que não alteram a aplicação. A edição explícita do código acima altera o título apresentado.
 
-## Passo 4: Implantar no Azure
+## Passo 4: Implementar no Azure
 
-Agora para a parte emocionante - implantar tudo no Azure!
+Agora vem a parte emocionante: implementar tudo no Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,11 +191,11 @@ azd up
 # 4. Display the application URL
 ```
 
-### O Que Está Acontecendo Durante a Implantação?
+### O que acontece durante a implementação?
 
-O fluxo de trabalho provisiona infraestrutura e embala/implanta código. A ordem exata pode ser personalizada através de `workflows.up` em `azure.yaml`; este template especifica provisionamento seguido de implantação. Não confie numa ordem universal para todos os templates.
+O fluxo de trabalho aprovisiona a infraestrutura e empacota o código/implementa o código. A ordem exata pode ser personalizada através de `workflows.up` em `azure.yaml`; este modelo especifica primeiro o aprovisionamento e depois a implementação. Não conte com uma ordem universal das fases para todos os modelos.
 
-### Saída Esperada
+### Resultado esperado
 ```
 Packaging services (azd package)
 
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## Passo 5: Testar a Sua Aplicação
+## Passo 5: Testar a aplicação
 
-### Aceder à Sua Aplicação
-Clique na URL fornecida na saída da implantação, ou obtenha-a a qualquer momento:
+### Aceder à aplicação
+Clique no URL apresentado no resultado da implementação ou obtenha-o em qualquer altura:
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### Testar a Aplicação Todo
-1. **Adicionar uma tarefa** - Clique em "Add Todo" e introduza uma tarefa
-2. **Marcar como concluída** - Marque as tarefas concluídas
-3. **Eliminar tarefas** - Remova listas que já não precisar
+### Testar a aplicação de tarefas
+1. **Adicionar uma tarefa** - Clique em «Add Todo» e introduza uma tarefa
+2. **Marcar como concluída** - Assinale as tarefas concluídas
+3. **Eliminar tarefas** - Remova as tarefas de que já não precisa
 
-### Monitorizar a Sua Aplicação
+### Monitorizar a aplicação
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ Verifique a Sua Implantação
+### ✅ Verificar a implementação
 
-Antes de avançar, execute esta lista de verificação rápida para confirmar que tudo funciona de facto — não presuma que "implantação bem-sucedida" significa "aplicação funciona":
+Antes de avançar, percorra esta lista de verificação rápida para confirmar que tudo funciona realmente — não presuma que «a implementação foi bem-sucedida» significa que «a aplicação funciona»:
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,17 +254,17 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**A implantação está verificada quando:**
-- ✅ `azd show` lista um URL de ponto final alcançável
-- ✅ O URL abre no seu navegador sem erros
-- ✅ Funcionalidades principais funcionam (adicionar/concluir/eliminar tarefas)
-- ✅ `azd monitor --logs` mostra pedidos a chegar sem erros inesperados
+**A implementação está verificada quando:**
+- ✅ `azd show` apresenta um URL de ponto final acessível
+- ✅ O URL abre no browser sem erros
+- ✅ As funcionalidades principais funcionam (adicionar/concluir/eliminar uma tarefa)
+- ✅ `azd monitor --logs` mostra pedidos recebidos sem erros inesperados
 
-Se alguma verificação falhar, vá a [Capítulo 7: Resolução de Problemas](../chapter-07-troubleshooting/README.md).
+Se alguma verificação falhar, consulte [o Capítulo 7: Resolução de problemas](../chapter-07-troubleshooting/README.md).
 
-## Passo 6: Fazer Alterações e Reimplantar
+## Passo 6: Efetuar alterações e implementar novamente
 
-Vamos fazer uma alteração e ver quão fácil é atualizar:
+Vamos fazer uma alteração e ver como é fácil atualizar:
 
 ### Modificar a API
 ```bash
@@ -265,13 +272,13 @@ Vamos fazer uma alteração e ver quão fácil é atualizar:
 code src/api/src/routes/lists.ts
 ```
 
-Adicione um cabeçalho de resposta personalizado:
+Adicionar um cabeçalho de resposta personalizado:
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
 ```
 
-### Implantar Apenas as Alterações no Código
+### Implementar apenas as alterações ao código
 ```bash
 # Deploy only the application code (skip infrastructure)
 azd deploy
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## Passo 7: Gerir Múltiplos Ambientes
+## Passo 7: Gerir vários ambientes
 
-Crie um ambiente de staging para testar alterações antes da produção:
+Crie um ambiente de preparação para testar as alterações antes da produção:
 
 ```bash
 # Create a new staging environment
@@ -297,7 +304,7 @@ azd env select dev
 azd env list
 ```
 
-### Comparação de Ambientes
+### Comparação de ambientes
 ```bash
 # View dev environment
 azd env select dev
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## Passo 8: Limpar Recursos
+## Passo 8: Limpar os recursos
 
-Quando terminar de experimentar, faça a limpeza para evitar custos contínuos:
+Quando terminar as experiências, limpe os recursos para evitar custos contínuos:
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## Aplicação Clássica vs. Aplicação com IA: Mesmo Fluxo de Trabalho
+## Aplicação clássica vs. aplicação com IA: o mesmo fluxo de trabalho
 
-Acabou de implantar uma aplicação web tradicional. Mas e se quisesse implantar uma aplicação alimentada por IA – digamos, uma aplicação de chat suportada por Microsoft Foundry Models?
+Acabou de implementar uma aplicação Web tradicional. Mas e se quisesse implementar uma aplicação com IA — por exemplo, uma aplicação de chat baseada nos modelos do Microsoft Foundry?
 
 A boa notícia: **o fluxo de trabalho é idêntico.**
 
-| Passo | Aplicação Todo Clássica | Aplicação de Chat IA |
-|------|-------------------------|--------------------|
+| Passo | Aplicação clássica de tarefas | Aplicação de chat com IA |
+|------|-----------------|-------------|
 | Inicializar (diretório vazio) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
 | Autenticar | `azd auth login` | `azd auth login` |
-| Implantar | `azd up` | `azd up` |
+| Implementar | `azd up` | `azd up` |
 | Monitorizar | `azd monitor` | `azd monitor` |
 | Limpar | `azd down --force --purge` | `azd down --force --purge` |
 
-Os comandos do ciclo de vida são os mesmos, mas os pré-requisitos diferem. Um template IA pode requerer acesso a modelos, quota regional, ingestão de dados e configuração adicional. Leia o seu README antes da implantação; `azd up` não pode fornecer permissões ou quota em falta.
+Os comandos do ciclo de vida são os mesmos, mas os pré-requisitos diferem. Um modelo de IA pode exigir acesso a modelos, quota regional, ingestão de dados e configuração adicional. Leia o respetivo README antes da implementação; `azd up` não consegue fornecer as permissões ou a quota em falta.
 
-Este é o princípio central do azd: **um fluxo de trabalho, qualquer carga de trabalho.** As competências que praticou neste tutorial – inicializar, implantar, monitorizar, reimplantar e limpar – aplicam-se igualmente a aplicações e agentes IA.
+Este é o princípio fundamental do azd: **um fluxo de trabalho, qualquer carga de trabalho.** As competências que praticou neste tutorial — inicializar, implementar, monitorizar, implementar novamente e limpar — aplicam-se igualmente a aplicações e agentes de IA.
 
 ---
 
-## O Que Aprendeu
+## O que aprendeu
 
-Parabéns! Você com sucesso:
-- ✅ Inicializou um projeto azd a partir de um template
-- ✅ Explorou a estrutura do projeto e ficheiros chave
-- ✅ Implantou uma aplicação full-stack no Azure
-- ✅ Fez alterações no código e reimplantou
-- ✅ Geriu múltiplos ambientes
-- ✅ Limpou recursos
+Parabéns! Concluiu com êxito as seguintes tarefas:
+- ✅ Inicializou um projeto azd a partir de um modelo
+- ✅ Explorou a estrutura do projeto e os ficheiros principais
+- ✅ Implementou uma aplicação de pilha completa no Azure
+- ✅ Alterou o código e implementou novamente
+- ✅ Geriu vários ambientes
+- ✅ Limpou os recursos
 
-## 🎯 Exercícios para Validar Competências
+## 🎯 Exercícios de validação de competências
 
-### Exercício 1: Implantar um Template Diferente (15 minutos)
-**Objetivo**: Demonstrar domínio do azd init e fluxo de trabalho de implantação
+### Exercício 1: Implementar outro modelo (15 minutos)
+**Objetivo**: Demonstrar domínio do fluxo de trabalho de inicialização e implementação do azd
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**Critérios de Sucesso:**
-- [ ] Aplicação implanta sem erros
-- [ ] Consegue aceder ao URL da aplicação no navegador
-- [ ] Aplicação funciona corretamente (adicionar/remover tarefas)
-- [ ] Recursos limpos com sucesso
+**Critérios de sucesso:**
+- [ ] A aplicação é implementada sem erros
+- [ ] É possível aceder ao URL da aplicação no browser
+- [ ] A aplicação funciona corretamente (adicionar/remover tarefas)
+- [ ] Todos os recursos foram limpos com êxito
 
-### Exercício 2: Personalizar Configuração (20 minutos)
-**Objetivo**: Praticar armazenamento de valores locais de ambiente sem confundi-los com configuração em runtime
+### Exercício 2: Personalizar a configuração (20 minutos)
+**Objetivo**: Praticar o armazenamento local de valores de ambiente sem o confundir com a configuração em tempo de execução
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**Critérios de Sucesso:**
-- [ ] Ambiente personalizado criado com sucesso
+**Critérios de sucesso:**
+- [ ] Ambiente personalizado criado com êxito
 - [ ] Variáveis de ambiente definidas e recuperáveis
-- [ ] `azd env get-value APP_TITLE` imprime `My Custom Todo App`
-- [ ] Consegue explicar porque estes valores não alteram a aplicação padrão a não ser que o código/infraestrutura os consuma
+- [ ] `azd env get-value APP_TITLE` apresenta `My Custom Todo App`
+- [ ] É possível explicar por que motivo estes valores não alteram a aplicação predefinida, a menos que o código/ou a infraestrutura os utilize
 
-### Exercício 3: Fluxo de Trabalho Multi-Ambiente (25 minutos)
-**Objetivo**: Dominar gestão de ambientes e estratégias de implantação
+### Exercício 3: Fluxo de trabalho com vários ambientes (25 minutos)
+**Objetivo**: Dominar a gestão de ambientes e as estratégias de implementação
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**Critérios de Sucesso:**
+**Critérios de sucesso:**
 - [ ] Dois ambientes criados com configurações diferentes
-- [ ] Ambos os ambientes implantados com sucesso
-- [ ] Consegue alternar entre ambientes usando `azd env select`
-- [ ] Variáveis de ambiente diferem entre ambientes
-- [ ] Recursos limpos com sucesso em ambos os ambientes
+- [ ] Ambos os ambientes implementados com êxito
+- [ ] É possível alternar entre ambientes utilizando `azd env select`
+- [ ] As variáveis de ambiente diferem entre os ambientes
+- [ ] Ambos os ambientes foram limpos com êxito
 
-## 📊 O Seu Progresso
+## 📊 O seu progresso
 
-**Tempo Investido**: ~60-90 minutos  
-**Competências Adquiridas**:
-- ✅ Inicialização de projeto baseada em template
-- ✅ Provisionamento de recursos Azure
-- ✅ Fluxos de trabalho de implantação de aplicações
+**Tempo investido**: ~60-90 minutos  
+**Competências adquiridas**:
+- ✅ Inicialização de projetos com base em modelos
+- ✅ Aprovisionamento de recursos do Azure
+- ✅ Fluxos de trabalho de implementação de aplicações
 - ✅ Gestão de ambientes
-- ✅ Gestão de configuração
+- ✅ Gestão da configuração
 - ✅ Limpeza de recursos e gestão de custos
 
-**Próximo Passo**: Está pronto para [Guia de Configuração](../chapter-03-configuration/configuration.md) para aprender padrões avançados de configuração!
+**Próximo nível**: Está preparado para o [Guia de configuração](../chapter-03-configuration/configuration.md) para aprender padrões avançados de configuração!
 
-## Resolução de Problemas Comuns
+## Resolução de problemas comuns
 
-### Erros de Autenticação
+### Erros de autenticação
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -471,7 +478,7 @@ azd auth login
 azd env get-value AZURE_SUBSCRIPTION_ID
 ```
 
-### Falhas de Implantação
+### Falhas de implementação
 ```bash
 # Enable debug logging
 azd up --debug
@@ -483,35 +490,35 @@ azd monitor --logs
 # az containerapp logs show --name <app-name> --resource-group <rg-name> --follow
 ```
 
-### Conflitos de Nome de Recursos
+### Conflitos de nomes de recursos
 ```bash
 # Use a unique environment name
 azd env new dev-$(whoami)-$(date +%s)
 ```
 
-### Problemas de Porta/Network
+### Porta/Problemas de rede
 ```bash
 # Check if ports are available
 netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## Próximos Passos
+## Passos seguintes
 
 Agora que concluiu o seu primeiro projeto, explore estes tópicos avançados:
 
-### 1. Personalizar Infraestrutura
-- [Infraestrutura como Código](../chapter-04-infrastructure/provisioning.md)
+### 1. Personalizar a infraestrutura
+- [Infraestrutura como código](../chapter-04-infrastructure/provisioning.md)
 - [Adicionar infraestrutura de base de dados](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. Configurar CI/CD
-- [Guia de Implantação](../chapter-04-infrastructure/deployment-guide.md) - Fluxos de trabalho CI/CD completos
-- [Documentação Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Configuração de pipelines
+- [Guia de implementação](../chapter-04-infrastructure/deployment-guide.md) - Fluxos de trabalho completos de CI/CD
+- [Documentação do Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - Configuração do pipeline
 
-### 3. Melhores Práticas de Produção
-- [Guia de Implantação](../chapter-04-infrastructure/deployment-guide.md) - Segurança, desempenho e monitorização
+### 3. Boas práticas de produção
+- [Guia de implementação](../chapter-04-infrastructure/deployment-guide.md) - Segurança, desempenho e monitorização
 
-### 4. Explore Mais Templates
+### 4. Explorar mais modelos
 ```bash
 # Browse templates by category
 azd template list --filter web
@@ -525,35 +532,35 @@ azd init --template todo-python-mongo .
 # azd init --template todo-java-mongo .
 ```
 
-## Recursos Adicionais
+## Recursos adicionais
 
-### Materiais de Aprendizagem
-- [Documentação Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
-- [Centro de Arquitectura Azure](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Framework Azure Bem-Arquitectado](https://learn.microsoft.com/en-us/azure/well-architected/)
+### Materiais de aprendizagem
+- [Documentação do Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
+- [Centro de Arquitetura do Azure](https://learn.microsoft.com/en-us/azure/architecture/)
+- [Estrutura Well-Architected do Azure](https://learn.microsoft.com/en-us/azure/well-architected/)
 
-### Comunidade e Suporte
-- [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
-- [Comunidade Azure Developer](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
+### Comunidade e suporte
+- [GitHub do Azure Developer CLI](https://github.com/Azure/azure-dev)
+- [Comunidade de programadores do Azure](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
 - [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
-### Templates & Exemplos
-- [Galeria Oficial de Templates](https://azure.github.io/awesome-azd/)
-- [Contribuições de Templates da Comunidade](https://github.com/Azure/awesome-azd)
-- [Fonte do Template Todo](https://github.com/Azure-Samples/todo-nodejs-mongo)
+### Modelos e exemplos
+- [Galeria oficial de modelos](https://azure.github.io/awesome-azd/)
+- [Contributos da comunidade para modelos](https://github.com/Azure/awesome-azd)
+- [Código-fonte do modelo de tarefas](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**Parabéns por completar o seu primeiro projeto azd!** Agora está pronto para criar e implantar aplicações incríveis no Azure com confiança.
+**Parabéns por concluir o seu primeiro projeto azd!** Está agora preparado para criar e implementar aplicações incríveis no Azure com confiança.
 
 ---
 
-**Navegação do Capítulo:**
-- **📚 Página Inicial do Curso**: [AZD Para Iniciantes](../../README.md)
-- **📖 Capítulo Atual**: Capítulo 1 - Fundamentos e Arranque Rápido
-- **⬅️ Anterior**: [Instalação e Configuração](installation.md)
-- **➡️ Seguinte**: [Traga a Sua Própria Aplicação](bring-your-own-app.md)
-- **🚀 Próximo Capítulo**: [Capítulo 2: Desenvolvimento AI-First](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**Navegação do capítulo:**
+- **📚 Página inicial do curso**: [AZD para principiantes](../../README.md)
+- **📖 Capítulo atual**: Capítulo 1 - Fundamentos e início rápido
+- **⬅️ Anterior**: [Instalação e configuração](installation.md)
+- **➡️ Seguinte**: [Traga a sua própria aplicação](bring-your-own-app.md)
+- **🚀 Capítulo seguinte**: [Capítulo 2: Desenvolvimento com IA em primeiro lugar](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

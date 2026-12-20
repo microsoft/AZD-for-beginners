@@ -1,43 +1,46 @@
-# Capítulo 4: Infraestrutura como Código & Implantação
+# Capítulo 4: Infraestrutura como Código e implantação
 
-**📚 Curso**: [AZD Para Iniciantes](../../README.md) | **⏱️ Duração**: 2-3 horas de leitura; reserve tempo extra para exercícios de implantação | **⭐ Complexidade**: Intermediário
+**📚 Curso**: [AZD para iniciantes](../../README.md) | **⏱️ Duração**: 2 a 3 horas de leitura; reserve tempo adicional para os exercícios de implantação | **⭐ Complexidade**: Intermediário
 
 ---
 
-## Visão Geral
+## Visão geral
 
-Este capítulo aborda padrões de Infraestrutura como Código (IaC) com templates Bicep, provisionamento de recursos e estratégias de implantação usando Azure Developer CLI.
+Este capítulo aborda padrões de Infraestrutura como Código (IaC) com modelos Bicep, provisionamento de recursos e estratégias de implantação usando o Azure Developer CLI.
 
-> Revisão de comandos e configuração alvo: `azd 1.37.2` (Novembro de 2026). Provisionamento ativo no Azure não foi executado durante a revisão.
+> **Escopo da revisão:** Os comandos do capítulo foram revisados com base em `azd 1.37.2` em novembro.
+> A validação separada das amostras de [dezembro](../../examples/VALIDATION.md) usa
+> `azd 1.40.2` e inclui verificações selecionadas no Azure em tempo real, não todos os fragmentos das lições.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Ao concluir este capítulo, você irá:
-- Entender a estrutura e sintaxe de templates Bicep
-- Provisionar recursos Azure com `azd provision`
-- Implantar aplicações com `azd deploy`
+Ao concluir este capítulo, você vai:
+- Entender a estrutura e a sintaxe dos modelos Bicep
+- Provisionar recursos do Azure com `azd provision`
+- Implantar aplicativos com `azd deploy`
 - Implementar estratégias de implantação blue-green e rolling
 
 ---
 
-## 📚 Aulas
+## 📚 Lições
 
-| # | Aula | Descrição | Tempo |
+| # | Lição | Descrição | Tempo |
 |---|--------|-------------|------|
-| 1 | [Provisionamento de Recursos](provisioning.md) | Gerenciamento de recursos Azure com AZD | 45 min |
-| 2 | [Guia de Implantação](deployment-guide.md) | Estratégias de implantação de aplicações | 45 min |
-| 3 | [Criando Seu Próprio Template](custom-templates.md) | Criar e publicar templates azd reutilizáveis | 30 min |
+| 1 | [Provisionamento de recursos](provisioning.md) | Gerenciamento de recursos do Azure com AZD | 45 min |
+| 2 | [Guia de implantação](deployment-guide.md) | Estratégias de implantação de aplicativos | 45 min |
+| 3 | [Criar seu próprio modelo](custom-templates.md) | Criar e publicar modelos azd reutilizáveis | 30 min |
 
 ---
 
-## 🚀 Começando Rápido
+## 🚀 Início rápido
+
+Na raiz do repositório, use o exemplo Flask mantido com o Docker em execução.
+Faça primeiro uma prévia e, em seguida, provisione e implante somente no ambiente de aprendizado escolhido.
 
 ```bash
-# Initialize from template
-mkdir infrastructure-practice
-cd infrastructure-practice
-azd init --template todo-nodejs-mongo .
+cd examples/container-app/simple-flask-api
 azd auth login
+azd env new infrastructure-practice
 
 # Preview what will be created
 azd provision --preview
@@ -48,13 +51,18 @@ azd provision
 # Deploy code only
 azd deploy
 
-# Or both together
-azd up
+# Verify the application, not just provisioning
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
 ```
+
+Como alternativa, `azd up` combina o provisionamento e a implantação; não o execute como
+uma etapa obrigatória adicional. Após a verificação, revise `azd down` e confirme
+a remoção dos recursos do ambiente selecionado.
 
 ---
 
-## 📁 Estrutura do Projeto AZD
+## 📁 Estrutura do projeto AZD
 
 ```
 my-project/
@@ -71,15 +79,15 @@ my-project/
 
 ---
 
-## 🔧 Comandos Essenciais
+## 🔧 Comandos essenciais
 
 | Comando | Descrição |
 |---------|-------------|
-| `azd init` | Inicializar projeto |
+| `azd init` | Inicializar o projeto |
 | `azd provision` | Criar recursos do Azure |
-| `azd deploy` | Implantar código da aplicação |
+| `azd deploy` | Implantar o código do aplicativo |
 | `azd up` | provisionar + implantar |
-| `azd down` | Excluir todos os recursos |
+| `azd down` | Revisar e excluir os recursos gerenciados do ambiente selecionado |
 
 ---
 
@@ -88,15 +96,15 @@ my-project/
 | Direção | Capítulo |
 |-----------|---------|
 | **Anterior** | [Capítulo 3: Configuração](../chapter-03-configuration/README.md) |
-| **Próximo** | [Capítulo 5: Soluções Multi-Agente](../chapter-05-multi-agent/README.md) |
+| **Próximo** | [Capítulo 5: Soluções multiagente](../chapter-05-multi-agent/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Verificações Pré-Implantação](../chapter-06-pre-deployment/README.md)
+- [Verificações pré-implantação](../chapter-06-pre-deployment/README.md)
 - [Exemplos de Container Apps](../../examples/container-app/README.md)
-- [Exemplo de Aplicação de Banco de Dados](../../examples/database-app/README.md)
+- [Exemplo de aplicativo de banco de dados](../../examples/database-app/README.md)
 
 ---
 

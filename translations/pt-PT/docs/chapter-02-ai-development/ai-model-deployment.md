@@ -1,51 +1,64 @@
-# Implementação de Modelos de IA com Azure Developer CLI
+# Implementação de modelos de IA com Azure Developer CLI
 
-**Navegação do Capítulo:**
-- **📚 Início do Curso**: [AZD Para Iniciantes](../../README.md)
-- **📖 Capítulo Atual**: Capítulo 2 - Desenvolvimento com IA em Primeiro Lugar
+**Navegação dos capítulos:**
+- **📚 Página inicial do curso**: [AZD For Beginners](../../README.md)
+- **📖 Capítulo atual**: Capítulo 2 - Desenvolvimento centrado na IA
 - **⬅️ Anterior**: [Agentes de IA](agents.md)
-- **➡️ Seguinte**: [Laboratório de IA](ai-workshop-lab.md)
-- **🚀 Próximo Capítulo**: [Capítulo 3: Configuração](../chapter-03-configuration/configuration.md)
+- **➡️ Seguinte**: [Laboratório prático de IA](ai-workshop-lab.md)
+- **🚀 Capítulo seguinte**: [Capítulo 3: Configuração](../chapter-03-configuration/configuration.md)
 
-Este guia fornece instruções abrangentes para a implementação de modelos de IA usando templates AZD, abrangendo desde a seleção do modelo até padrões de implementação em produção.
+Este guia fornece instruções abrangentes para implementar modelos de IA através de modelos AZD, abrangendo tudo, desde a seleção de modelos aos padrões de implementação em produção.
 
-> **Revisão da versão (2026-11-04):** Alterações relacionadas à CLI foram revisadas contra `azd` `1.37.2`; a disponibilidade do modelo, versões e quotas continuam dependendo da região e subscrição. `azd deploy --timeout <seconds>` controla a janela de implantação do serviço, não garante a ativação do agente. Consulte as [notas de lançamento atuais e orientações para migração de IA](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+> **Revisão da versão (2026-11-04):** As alterações relacionadas com a CLI foram revistas com base nas `azd` `1.37.2`; a disponibilidade de modelos, as versões e as quotas continuam a depender da região e da subscrição. `azd deploy --timeout <seconds>` controla a janela de implementação do serviço, não garante a ativação do agente. Consulte as [notas da versão atual e as orientações de migração de IA](../chapter-08-production/production-ai-practices.md#recent-release-changes-and-fixes).
+
+> **Atualização dos modelos (2026-12-10):** Os exemplos abaixo utilizam modelos GA verificados no catálogo,
+> e não versões do GPT-4.1 agora identificadas como `Legacy`. Verifique o ciclo de vida **e a** SKU/quota antes de
+> cada implementação; exclua versões antigas, preteridas e retiradas. Para um projeto sem palavra-passe e um cliente v1 atual, utilize o
+> exemplo de chat local
+> [Exemplo de chat local](../../examples/azure-openai-chat/README.md).
 
 ## Índice
 
-- [Estratégia de Seleção de Modelo](#model-selection-strategy)
-- [Configuração AZD para Modelos de IA](#azd-configuration-for-ai-models)
-- [Padrões de Implementação](#deployment-patterns)
-- [Gestão de Modelos](#model-management)
-- [Considerações de Produção](#production-considerations)
-- [Monitorização e Observabilidade](#monitoring-and-observability)
+- [Estratégia de seleção de modelos](#model-selection-strategy)
+- [Configuração AZD para modelos de IA](#azd-configuration-for-ai-models)
+- [Padrões de implementação](#deployment-patterns)
+- [Gestão de modelos](#model-management)
+- [Considerações de produção](#production-considerations)
+- [Monitorização e observabilidade](#monitoring-and-observability)
 
-## Estratégia de Seleção de Modelo
+## Estratégia de seleção de modelos
 
 ### Modelos Azure OpenAI no Microsoft Foundry
 
-Escolha o modelo certo para o seu caso de uso:
+Escolha o modelo certo para o seu caso de utilização:
 
-Declare as implementações do modelo em Bicep (abaixo), não em definições arbitrárias `services.*.config.AZURE_OPENAI_MODELS`. O AZD não interpreta tal definição como uma lista de recursos de modelo. O `project` de um serviço aponta para a origem da aplicação, não para o diretório `infra/`.
+Declare as implementações de modelos em Bicep (abaixo), e não em `services.*.config.AZURE_OPENAI_MODELS` definições arbitrárias. O AZD não interpreta uma definição deste tipo como uma lista de recursos de modelos. O `project` de um serviço aponta para o código-fonte da aplicação, não para o respetivo `infra/` diretório.
 
-Os exemplos usam a versão publicada `gpt-4.1-mini` **`2025-04-14`** e versão de embedding **`1`**. Confirme que a versão do modelo e o SKU de implantação são suportados na sua região/conta alvo antes de provisionar.
+Os exemplos utilizam `gpt-5.4-mini` versão **`2026-03-17`**, `gpt-6.1-sol` versão
+**`2026-09-29`**, e versão de incorporação **`1`**. Estavam listados como
+`GenerallyAvailable` na região East US 2 no momento da revisão. Confirme cada versão exata do modelo
+e a SKU de implementação na sua região/e conta antes do aprovisionamento.
 
-### Planeamento de Capacidade do Modelo
+### Planeamento da capacidade dos modelos
 
-| Tipo de Modelo | Caso de Uso | Demanda Ilustrativa de Tokens | Considerações de Custo |
+| Tipo de modelo | Caso de utilização | Procura ilustrativa de tokens | Considerações de custo |
 |------------|----------|---------------------|-------------------|
-| gpt-4.1-mini | Chat, Perguntas e Respostas | 10.000-50.000 TPM | Avalie custo e qualidade para a sua carga de trabalho |
-| gpt-4.1 | Tarefas Complexas | 20.000-100.000 TPM | Avalie ganhos de qualidade em relação ao custo por token |
-| text-embedding-3-large | Pesquisa, RAG | 30.000-120.000 TPM | Considere ingestão, bem como tráfego de consulta |
-| Whisper | Fala para texto | Planeie usando duração de áudio e limites de pedidos | Não aplique uma fórmula de capacidade TPM de modelo de texto |
+| gpt-5.4-mini | Chat, perguntas e respostas | 10 000-50 000 TPM | Avalie o custo e a qualidade para a sua carga de trabalho |
+| gpt-6.1-sol | Tarefas complexas | 20 000-100 000 TPM | Avalie os ganhos de qualidade face ao custo dos tokens |
+| text-embedding-3-large | Pesquisa, RAG | 30 000-120 000 TPM | Tenha em conta tanto o tráfego de ingestão como o de consultas |
+| Whisper | Conversão de voz em texto | Planeie com base na duração do áudio e nos limites de pedidos | Não aplique uma fórmula de capacidade TPM de modelos de texto |
 
-TPM significa tokens por minuto. Para estas implementações padrão de texto, o ARM `sku.capacity` está em unidades de **1.000 TPM**, não TPM individuais (capacidade `10` significa 10.000 TPM). A relação RPM-para-TPM varia por tipo de modelo/implementação; verifique ambos os limites contra a [documentação de quotas](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic). Estes intervalos são exemplos, não recomendações de dimensionamento.
+TPM significa tokens por minuto. O ARM `sku.capacity` utiliza **unidades específicas da SKU do modelo/unidades específicas da SKU do modelo**,
+e não TPM brutos. Não parta do princípio de que uma unidade equivale sempre a 1000 TPM num modelo moderno de raciocínio.
+Verifique o TPM por unidade e o RPM por unidade na
+[documentação das quotas](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits?view=foundry-classic).
+Estes intervalos ilustram a procura, não são recomendações de dimensionamento.
 
-## Configuração AZD para Modelos de IA
+## Configuração AZD para modelos de IA
 
-### Configuração do Template Bicep
+### Configuração do modelo Bicep
 
-Crie implementações de modelo através de templates Bicep:
+Crie implementações de modelos através de modelos Bicep:
 
 ```bicep
 // infra/main.bicep
@@ -55,14 +68,14 @@ param location string = resourceGroup().location
 @description('OpenAI model deployments')
 param openAiModelDeployments array = [
   {
-    name: 'gpt-4.1-mini'
+    name: 'gpt-5.4-mini'
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
     sku: {
-      name: 'Standard'
+      name: 'GlobalStandard'
       capacity: 10
     }
   }
@@ -108,24 +121,24 @@ resource deployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01
 }]
 ```
 
-Este é um **exemplo de infraestrutura de desenvolvimento** com escopo no grupo de recursos, não um template completo de aplicação AZD. A conta permite acesso à rede pública e requer autenticação Entra ID/RBAC (`Cognitive Services OpenAI User` para chamadores). A produção necessita do endpoint privado, DNS e conectividade da aplicação descritos no Capítulo 8. O AZD também precisa de um template principal/mapeamento de parâmetros e recursos do host da aplicação; use um exemplo funcional para uma implementação completa.
+Este é um exemplo de infraestrutura **de desenvolvimento com âmbito de grupo de recursos**, e não um modelo de aplicação AZD completo. A conta permite o acesso à rede pública e requer autenticação RBAC do Microsoft Entra ID/para autenticação RBAC (`Cognitive Services OpenAI User` para os chamadores). Em produção, são necessários o ponto final privado, o DNS e a conectividade da aplicação descritos no Capítulo 8. O AZD também precisa de um mapeamento de parâmetros do modelo principal/e de recursos de alojamento da aplicação; utilize um exemplo funcional para uma implementação completa.
 
-### Variáveis de Ambiente
+### Variáveis de ambiente
 
-Configure o ambiente da sua aplicação:
+Configure o ambiente da aplicação:
 
 ```bash
 # .env configuration
 AZURE_OPENAI_ENDPOINT=https://your-openai-resource.openai.azure.com/
-AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-5.4-mini
 AZURE_OPENAI_EMBED_DEPLOYMENT=text-embedding-3-large
 ```
 
-Estes são nomes definidos pela aplicação; ligue-os à sua configuração do host. O endpoint Azure OpenAI v1 usado pelo cheque de saúde abaixo não requer o parâmetro de consulta `api-version` desatualizado; clientes mais antigos `AzureOpenAI` sim, então siga a geração da API usada pela sua aplicação.
+Estes são nomes definidos pela aplicação; associe-os à configuração do anfitrião. O ponto final v1 do Azure OpenAI utilizado abaixo pela verificação de estado não requer o parâmetro de consulta `api-version` ; os clientes mais antigos `AzureOpenAI` requerem-no, por isso siga a geração da API utilizada pela sua aplicação.
 
-## Padrões de Implementação
+## Padrões de implementação
 
-### Padrão 1: Implementação numa Única Região
+### Padrão 1: Implementação numa única região
 
 ```yaml
 # azure.yaml - Single region
@@ -135,15 +148,15 @@ services:
     host: containerapp
     env:
       AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
-      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-4.1-mini
+      AZURE_OPENAI_CHAT_DEPLOYMENT: gpt-5.4-mini
 ```
 
-Melhor para:
+Ideal para:
 - Desenvolvimento e testes
-- Aplicações de um único mercado
+- Aplicações destinadas a um único mercado
 - Otimização de custos
 
-### Padrão 2: Implementação Multi-Região
+### Padrão 2: Implementação em várias regiões
 
 ```bicep
 // Illustrative fragment: extend the complete account declaration above.
@@ -157,18 +170,18 @@ resource openAiMultiRegion 'Microsoft.CognitiveServices/accounts@2023-05-01' = [
 }]
 ```
 
-As propriedades/SKU omitidas da conta devem ser fornecidas; este fragmento não é implantável como escrito. Implemente modelos em cada conta e implemente o encaminhamento/failover e controlos de residência de dados separadamente.
+As propriedades da conta omitidas/A SKU tem de ser fornecida; este fragmento não pode ser implementado tal como está escrito. Implemente modelos em cada conta e implemente separadamente o encaminhamento,/a comutação por falha e os controlos de residência dos dados.
 
-Melhor para:
+Ideal para:
 - Aplicações globais
-- Requisitos de alta disponibilidade
-- Distribuição de carga
+- Requisitos de elevada disponibilidade
+- Distribuição da carga
 
-### Padrão 3: Implementação Híbrida
+### Padrão 3: Implementação híbrida
 
-Combine Modelos Microsoft Foundry com outros serviços de IA:
+Combine modelos do Microsoft Foundry com outros serviços de IA:
 
-Os fragmentos seguintes assumem que nomes e `location` são fornecidos pelo template que os encapsula.
+Os fragmentos seguintes pressupõem que os nomes e `location` são fornecidos pelo modelo que os contém.
 
 ```bicep
 // Hybrid AI services
@@ -197,19 +210,19 @@ resource documentIntelligence 'Microsoft.CognitiveServices/accounts@2023-05-01' 
 }
 ```
 
-## Gestão de Modelos
+## Gestão de modelos
 
-### Controlo de Versão
+### Controlo de versões
 
-Rastreie as versões do modelo na configuração da sua aplicação ou IaC. Este JSON é um **exemplo definido pela aplicação**, não um esquema de modelo embutido no AZD; é necessário implementar e implantar explicitamente um fallback:
+Registe as versões dos modelos na configuração da aplicação ou na IaC. Este JSON é um exemplo **definido pela aplicação**, e não um esquema de modelos AZD incorporado; uma alternativa tem de ser implementada explicitamente:
 
 ```json
 {
   "models": {
     "chat": {
-      "name": "gpt-4.1-mini",
-      "version": "2025-04-14",
-      "fallback": "gpt-4.1"
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "fallback": "gpt-6.1-sol"
     },
     "embedding": {
       "name": "text-embedding-3-large",
@@ -219,9 +232,9 @@ Rastreie as versões do modelo na configuração da sua aplicação ou IaC. Este
 }
 ```
 
-### Atualizações de Modelo
+### Atualizações de modelos
 
-Utilize um hook do AZD para verificação de disponibilidade apenas leitura, depois atualize IaC e faça o provisionamento:
+Utilize um hook AZD para verificar a disponibilidade em modo só de leitura e, em seguida, atualize a IaC e aprovisione-a:
 
 ```bash
 #!/bin/bash
@@ -231,41 +244,41 @@ echo "Checking model availability..."
 az cognitiveservices account list-models \
   --name "$AZURE_OPENAI_ACCOUNT_NAME" \
   --resource-group "$AZURE_RESOURCE_GROUP" \
-  --query "[?name=='gpt-4.1-mini']"
+  --query "[?name=='gpt-5.4-mini' && lifecycleStatus=='GenerallyAvailable']"
 
 ```
 
-Execute `azd up` **fora** do hook para aplicar alterações na infraestrutura do modelo e implantar código. Nunca chame `azd deploy` a partir de um hook `predeploy`: isso desencadeia recursivamente o mesmo hook. `azd deploy --timeout 1800` estende o tempo limite de implementação da aplicação; não atualiza recursos Bicep.
+Execute `azd up` **fora** do hook para aplicar alterações à infraestrutura dos modelos e implementar o código. Nunca chame `azd deploy` a partir de um `predeploy` hook: isso aciona recursivamente o mesmo hook. `azd deploy --timeout 1800` prolonga o tempo limite de uma implementação da aplicação; não atualiza os recursos Bicep.
 
-### Testes A/B
+### Um/teste A/B
 
-O recurso ilustrativo abaixo seleciona um nome e capacidade de implementação; cria **uma** implementação, não um teste A/B. Para um experimento real, provisionar dois recursos de implementação distintos, encaminhar uma fração controlada de pedidos para cada um e comparar qualidade, latência e custo. Assume `openAi` do exemplo da conta:
+O recurso ilustrativo abaixo seleciona um nome de implementação e uma capacidade; cria **uma** implementação, não um teste A/B. Para uma experiência real, aprovisione dois recursos de implementação distintos, encaminhe uma fração controlada dos pedidos para cada um e compare a qualidade, a latência e o custo. Pressupõe/que provém do exemplo de conta: `openAi` que provém do exemplo de conta:
 
 ```bicep
 param enableABTesting bool = false
 
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = {
   parent: openAi
-  name: 'gpt-4.1-mini-${enableABTesting ? 'v1' : 'prod'}'
+  name: 'gpt-5.4-mini-${enableABTesting ? 'v1' : 'prod'}'
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4.1-mini'
-      version: '2025-04-14'
+      name: 'gpt-5.4-mini'
+      version: '2026-03-17'
     }
   }
   sku: {
-    name: 'Standard'
+    name: 'GlobalStandard'
     capacity: enableABTesting ? 5 : 10
   }
 }
 ```
 
-## Considerações de Produção
+## Considerações de produção
 
-### Planeamento de Capacidade
+### Planeamento da capacidade
 
-Calcule a capacidade necessária com base nos padrões de uso:
+Calcule a capacidade necessária com base nos padrões de utilização:
 
 ```python
 # Capacity calculation example
@@ -291,13 +304,15 @@ required_capacity = calculate_required_capacity(
 print(f"Required capacity: {required_capacity} TPM")
 ```
 
-Saída esperada: `Required capacity: 9100 TPM`. Com unidades de capacidade de 1.000 TPM, arredonde para pelo menos `10`, depois verifique RPM específicas do modelo e estimativas de limite de taxa do serviço (incluindo orçamento de saída solicitado). Esta estimativa de demanda de tokens não garante proteção contra throttling.
+Resultado esperado: `Required capacity: 9100 TPM`. Divida pela capacidade TPM por unidade documentada da/SKU
+do modelo selecionado, arredonde para cima e verifique o RPM e a estimativa do limite de taxa do serviço,
+incluindo o orçamento de saída pedido. Esta estimativa não garante a ausência de limitação de taxa.
 
-### Configuração de Autoescalonamento
+### Configuração de dimensionamento automático
 
-Configure autoescalonamento para Container Apps:
+Configure o dimensionamento automático para o Container Apps:
 
-**Recurso parcial:** mescle as definições `template.scale` num Container App completo com localização, ambiente gerido, imagem de container, recursos e entrada. Escalar réplicas não aumenta quota do modelo.
+**Recurso parcial:** combine as `template.scale` definições com uma aplicação Container App completa, incluindo localização, ambiente gerido, imagem do contentor, recursos e entrada. O dimensionamento das réplicas não aumenta a quota do modelo.
 
 ```bicep
 resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
@@ -333,11 +348,11 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
 }
 ```
 
-### Otimização de Custos
+### Otimização de custos
 
-Implemente controlos de custo:
+Implemente controlos de custos:
 
-**Recurso de orçamento ilustrativo:** defina `budgetStartDate` como o primeiro dia do mês atual em UTC (por exemplo, `2026-11-01T00:00:00Z` para esta revisão) e substitua o endereço de contacto. O início deve satisfazer as restrições de data atuais do serviço. Orçamentos alertam sobre dados de faturação atrasados; não param gastos.
+**Recurso de orçamento ilustrativo:** defina `budgetStartDate` como o primeiro dia do mês atual em UTC (por exemplo `2026-11-01T00:00:00Z` para esta revisão), e substitua o endereço de contacto. A data de início tem de cumprir as restrições de data atuais do serviço. Os orçamentos geram alertas com base em dados de faturação atrasados; não interrompem as despesas.
 
 ```bicep
 param budgetStartDate string
@@ -368,11 +383,11 @@ resource budgetAlert 'Microsoft.Consumption/budgets@2024-08-01' = if (enableCost
 }
 ```
 
-## Monitorização e Observabilidade
+## Monitorização e observabilidade
 
-### Integração com Application Insights
+### Integração com o Application Insights
 
-Configure monitorização para cargas de trabalho de IA:
+Configure a monitorização das cargas de trabalho de IA:
 
 ```bicep
 resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
@@ -387,13 +402,13 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 ```
 
-O fragmento assume `applicationInsightsName`, `location` e um `logAnalyticsWorkspace` existente. Provisione monitorização, mas não instrumenta a aplicação nem cria métricas personalizadas.
+O fragmento do recurso pressupõe `applicationInsightsName`, `location`e um `logAnalyticsWorkspace`existente. Aprovisiona a monitorização, mas não instrumenta a aplicação nem cria métricas personalizadas.
 
-### Métricas Personalizadas
+### Métricas personalizadas
 
-Rastreie métricas específicas de IA:
+Acompanhe métricas específicas de IA:
 
-Use a distribuição suportada [Azure Monitor OpenTelemetry](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), não o SDK legado Python `applicationinsights`. Instale `azure-monitor-opentelemetry`, configure `APPLICATIONINSIGHTS_CONNECTION_STRING` e inicialize uma vez na inicialização:
+Utilize a distribuição [Azure Monitor OpenTelemetry suportada](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python), e não o `applicationinsights` SDK Python legado. Instale `azure-monitor-opentelemetry`, configure `APPLICATIONINSIGHTS_CONNECTION_STRING`e inicialize uma vez no arranque:
 
 ```python
 from azure.monitor.opentelemetry import configure_azure_monitor
@@ -410,13 +425,13 @@ def record_request(model: str, tokens: int, latency_ms: int, success: bool):
         span.set_attribute("ai.success", success)
 ```
 
-Isto ilustra emissão de atributos, não instrumentação real de chamadas de modelo. Envolva o pedido real numa span para medir a sua duração; inspecione `dependencies`/`traces` no Application Insights. Não envie prompts, respostas, chaves ou mensagens brutas de exceção contendo dados sensíveis.
+Isto ilustra a emissão de atributos, não a instrumentação efetiva de chamadas ao modelo. Envolva o pedido real num span para medir a respetiva duração; examine `dependencies`/`traces` no Application Insights. Não envie prompts, respostas, chaves nem mensagens de exceção não tratadas que contenham dados confidenciais.
 
-### Checagens de Saúde
+### Verificações de estado
 
-Implemente monitorização de saúde do serviço de IA:
+Implemente a monitorização do estado dos serviços de IA:
 
-Instale `fastapi`, `uvicorn`, `httpx`, e `azure-identity`. Defina as variáveis de endpoint/implementação acima e conceda ao chamador `Cognitive Services OpenAI User`. Esta **sonda de prontidão** usa o plano de dados Azure OpenAI v1 com Entra ID; faz uma chamada de modelo faturável. Execute com `uvicorn health:app` depois de salvar como `health.py`. Use uma checagem de liveness leve separada, limite/cache resultados de prontidão, e não exponha esta rota publicamente sem controlos de acesso.
+Instale `fastapi`, `uvicorn`, `httpx`e `azure-identity`. Defina o ponto final/com as variáveis de implementação acima e conceda ao chamador `Cognitive Services OpenAI User`. Esta **sonda de prontidão** utiliza o plano de dados v1 do Azure OpenAI com o Microsoft Entra ID; efetua uma chamada ao modelo sujeita a custos. Execute com `uvicorn health:app` depois de guardar como `health.py`. Utilize uma verificação de vivacidade leve separada, limite a taxa,/armazene em cache os resultados de prontidão e não exponha esta rota publicamente sem controlos de acesso.
 
 ```python
 # health.py
@@ -441,40 +456,44 @@ async def check_ai_models():
                 json={
                     "model": os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"],
                     "messages": [{"role": "user", "content": "Reply OK."}],
-                    "max_completion_tokens": 8,
+                    "max_completion_tokens": 4096,
                 },
             )
         response.raise_for_status()
+        body = response.json()
+        choices = body.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop" or not choices[0].get("message", {}).get("content"):
+            raise RuntimeError("Model did not complete a text response")
         return {"status": "healthy"}
     except Exception:
         # Record sanitized internal diagnostics, not service responses/tokens.
         raise HTTPException(status_code=503, detail="AI readiness check failed") from None
 ```
 
-Esperado: `GET /health/ai-models` retorna `200 {"status":"healthy"}` quando a implementação de chat configurada é utilizável, ou `503` sem revelar detalhes ascendentes. Listar implementações é uma operação do plano de gestão e não é uma sonda válida do plano de dados para saúde.
+Esperado: `GET /health/ai-models` devolve `200 {"status":"healthy"}` quando a implementação de chat configurada está utilizável, ou `503` sem divulgar detalhes do serviço a montante. A listagem de implementações é uma operação do plano de gestão e não é uma sonda de estado válida para o plano de dados.
 
-## Próximos Passos
+## Passos seguintes
 
-1. **Revise o [Guia de Integração Microsoft Foundry](microsoft-foundry-integration.md)** para padrões de integração de serviços
-2. **Complete o [Laboratório de IA](ai-workshop-lab.md)** para experiência prática
-3. **Implemente as [Práticas de IA em Produção](../chapter-08-production/production-ai-practices.md)** para implementações empresariais
-4. **Explore o [Guia de Resolução de Problemas de IA](../chapter-07-troubleshooting/ai-troubleshooting.md)** para problemas comuns
+1. **Consulte o [Guia de integração do Microsoft Foundry](microsoft-foundry-integration.md)** para conhecer padrões de integração de serviços
+2. **Conclua o [Laboratório prático de IA](ai-workshop-lab.md)** para ganhar experiência prática
+3. **Implemente as [Práticas de IA em produção](../chapter-08-production/production-ai-practices.md)** para implementações empresariais
+4. **Explore o [Guia de resolução de problemas de IA](../chapter-07-troubleshooting/ai-troubleshooting.md)** para problemas comuns
 
 ## Recursos
 
-- [Disponibilidade de Modelos Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
-- [Documentação Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
-- [Escalonamento Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
-- [Otimização de Custos em Modelos de IA](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
+- [Disponibilidade dos modelos do Microsoft Foundry](https://learn.microsoft.com/azure/ai-services/openai/concepts/models)
+- [Documentação do Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/)
+- [Dimensionamento do Container Apps](https://learn.microsoft.com/azure/container-apps/scale-app)
+- [Otimização dos custos dos modelos de IA](https://learn.microsoft.com/azure/ai-services/openai/how-to/manage-costs)
 
 ---
 
-**Navegação do Capítulo:**
-- **📚 Início do Curso**: [AZD Para Iniciantes](../../README.md)
-- **📖 Capítulo Atual**: Capítulo 2 - Desenvolvimento com IA em Primeiro Lugar
+**Navegação dos capítulos:**
+- **📚 Página inicial do curso**: [AZD For Beginners](../../README.md)
+- **📖 Capítulo atual**: Capítulo 2 - Desenvolvimento centrado na IA
 - **⬅️ Anterior**: [Agentes de IA](agents.md)
-- **➡️ Seguinte**: [Laboratório de IA](ai-workshop-lab.md)
-- **🚀 Próximo Capítulo**: [Capítulo 3: Configuração](../chapter-03-configuration/configuration.md)
+- **➡️ Seguinte**: [Laboratório prático de IA](ai-workshop-lab.md)
+- **🚀 Capítulo seguinte**: [Capítulo 3: Configuração](../chapter-03-configuration/configuration.md)
 
 ---
 

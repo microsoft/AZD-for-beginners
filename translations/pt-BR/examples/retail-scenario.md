@@ -19,7 +19,6 @@
 **Objetivo:** projetar um sistema de suporte ao cliente com um agente de atendimento e um agente de inventário,
 identificar o que a infraestrutura oferece e planejar os contratos de aplicação pendentes e a verificação.
 
-
 **Público:** desenvolvedores que completaram o local
 [exemplo de chat](../../../examples/azure-openai-chat) e [exemplo de contêiner com dois serviços](../../../examples/container-app/microservices).
 Reserve 2–3 horas para estudo arquitetônico. Construir a aplicação é um projeto separado:

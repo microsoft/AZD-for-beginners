@@ -1,38 +1,40 @@
-# Capítulo 5: Soluções de IA Multi-Agentes
+# Capítulo 5: Soluções de IA multiagente
 
-**📚 Curso**: [AZD Para Iniciantes](../../README.md) | **⏱️ Duração**: 2-3 horas | **⭐ Complexidade**: Avançado
+**📚 Curso**: [AZD para iniciantes](../../README.md) | **⏱️ Duração**: 2–3 horas | **⭐ Complexidade**: Avançado
 
 ---
 
-## Visão Geral
+## Visão geral
 
-Este capítulo aborda padrões avançados de arquitetura multi-agente, orquestração de agentes e implantações de IA prontas para produção para cenários complexos.
+Este capítulo aborda padrões avançados de arquitetura multiagente, orquestração de agentes e o trabalho de design necessário para implantações em produção.
 
-> Orientação de comando revisada com base no `azd 1.37.2` de referência lançado. Implantações em nuvem não foram executadas.
+> **Escopo da revisão:** As orientações sobre comandos do capítulo foram revisadas com base em `azd 1.37.2`
+> em novembro. A [validação da amostra de dezembro](../../examples/VALIDATION.md)
+> usa `azd 1.40.2`; as chamadas ao modelo de varejo não certificam um aplicativo multiagente funcional.
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Ao concluir este capítulo, você irá:
-- Entender padrões de arquitetura multi-agente
+Ao concluir este capítulo, você será capaz de:
+- Compreender padrões de arquitetura multiagente
 - Implantar sistemas coordenados de agentes de IA
 - Implementar comunicação entre agentes
-- Construir soluções multi-agentes prontas para produção
+- Identificar os requisitos de implementação e operação antes da entrada em produção
 
 ---
 
-## 📚 Lições
+## 📚 Aulas
 
-| # | Lição | Descrição | Tempo |
+| # | Aula | Descrição | Tempo |
 |---|--------|-------------|------|
-| 1 | [Noções Básicas de Multi-Agentes](multi-agent-basics.md) | Prática: implante um aplicativo multi-agente funcional com `azd up` | 45 min |
-| 2 | [Padrões de Coordenação](../chapter-06-pre-deployment/coordination-patterns.md) | Estratégias de orquestração de agentes (continua no Capítulo 6) | 30 min |
-| 3 | [Implantação via Template ARM](../../examples/retail-multiagent-arm-template/README.md) | Exemplo de implantação com um clique | 30 min |
+| 1 | [Noções básicas de multiagentes](multi-agent-basics.md) | Prática: implante um aplicativo multiagente funcional com `azd up` | 45 min |
+| 2 | [Padrões de coordenação](../chapter-06-pre-deployment/coordination-patterns.md) | Estratégias de orquestração de agentes (continua no Capítulo 6) | 30 min |
+| 3 | [Implantação de modelo ARM](../../examples/retail-multiagent-arm-template/README.md) | Estrutura de infraestrutura e verificações sintéticas de modelo; nenhum aplicativo de agente | Depende do plano |
 
-> **Comece pela Lição 1.** É a única lição totalmente prática e implantável neste capítulo. A Lição 2 está no Capítulo 6 (compartilhada com o planejamento pré-implantação), e a [Solução Multi-Agente para Varejo](../../examples/retail-scenario.md) é um blueprint de arquitetura—uma referência de design, não um template de um comando.
+> **Comece pela Aula 1.** É a única aula totalmente prática e implantável deste capítulo. A Aula 2 está no Capítulo 6 (ela também é abordada no planejamento pré-implantação), e a [Solução multiagente para o varejo](../../examples/retail-scenario.md) é um modelo de arquitetura — uma referência de design, não um modelo que pode ser implantado com um único comando.
 
 ---
 
-## 🚀 Início Rápido
+## 🚀 Início rápido
 
 ```bash
 # Option 1: Deploy the multi-agent template used in Lesson 1
@@ -45,13 +47,13 @@ azd ai agent init
 azd up
 ```
 
-> **Qual abordagem?** Use `azd init --template` para começar com um exemplo funcional. Use `azd ai agent init` interativamente, ou `azd ai agent init --template <path-to-azure.yaml>` para adotar um projeto atual de agente. Veja a [referência AZD AI CLI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) para requisitos de versão e migração de avaliação.
+> **Qual abordagem?** Use `azd init --template` para começar com um exemplo funcional. Use `azd ai agent init` interativamente ou `azd ai agent init --template <path-to-azure.yaml>` para adotar um projeto de agente atual. Consulte a [referência da CLI do AZD AI](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) para ver os requisitos de versão e a migração da avaliação.
 
-Execute essas alternativas em pastas vazias separadas. O fluxo de trabalho GA Foundry requer `azd >= 1.37.0`; seu fluxo interativo não gera o pipeline customizado do Service Bus na lição de coordenação. Para testes locais, implantação de código e limpeza de projetos novos versus reaproveitados, siga o [tutorial do agente hospedado](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
+Execute essas alternativas em pastas vazias separadas. O fluxo de trabalho do Foundry em disponibilidade geral requer `azd >= 1.37.0`; o fluxo interativo não gera o pipeline personalizado do Service Bus da aula sobre coordenação. Para testes locais, implantação de código e limpeza de projetos novos ou reutilizados, siga o [guia passo a passo de agentes hospedados](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
-## 🤖 Arquitetura Multi-Agente
+## 🤖 Arquitetura multiagente
 
 ```mermaid
 graph TD
@@ -61,20 +63,22 @@ graph TD
 
 ---
 
-## 🎯 Solução em Destaque: Multi-Agente para Varejo
+## 🎯 Solução em destaque: multiagente para o varejo
 
-A [Solução Multi-Agente para Varejo](../../examples/retail-scenario.md) demonstra:
+A [Solução multiagente para o varejo](../../examples/retail-scenario.md) propõe
+a seguinte arquitetura; esses agentes não são implementados pelos contêineres de espaço reservado
+dela:
 
-- **Agente de Cliente**: Gerencia interações e preferências do usuário
-- **Agente de Inventário**: Administra estoque e processamento de pedidos
-- **Orquestrador**: Coordena entre os agentes
-- **Memória Compartilhada**: Gestão de contexto entre agentes
+- **Agente do cliente**: Gerencia as interações e preferências do usuário
+- **Agente de inventário**: Gerencia o estoque e o processamento de pedidos
+- **Orquestrador**: Coordena os agentes
+- **Memória compartilhada**: Gerenciamento de contexto entre agentes
 
-### Serviços Utilizados
+### Serviços utilizados
 
 | Serviço | Finalidade |
 |---------|---------|
-| Microsoft Foundry Models | Compreensão de linguagem |
+| Modelos do Microsoft Foundry | Compreensão da linguagem |
 | Azure AI Search | Catálogo de produtos |
 | Cosmos DB | Estado e memória do agente |
 | Container Apps | Hospedagem de agentes |
@@ -87,15 +91,15 @@ A [Solução Multi-Agente para Varejo](../../examples/retail-scenario.md) demons
 | Direção | Capítulo |
 |-----------|---------|
 | **Anterior** | [Capítulo 4: Infraestrutura](../chapter-04-infrastructure/README.md) |
-| **Próximo** | [Capítulo 6: Pré-Implantação](../chapter-06-pre-deployment/README.md) |
+| **Próximo** | [Capítulo 6: Pré-implantação](../chapter-06-pre-deployment/README.md) |
 
 ---
 
-## 📖 Recursos Relacionados
+## 📖 Recursos relacionados
 
-- [Guia de Agentes de IA](../chapter-02-ai-development/agents.md)
-- [Práticas de IA para Produção](../chapter-08-production/production-ai-practices.md)
-- [Solução de Problemas em IA](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [Guia de agentes de IA](../chapter-02-ai-development/agents.md)
+- [Práticas de IA para produção](../chapter-08-production/production-ai-practices.md)
+- [Solução de problemas de IA](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

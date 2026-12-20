@@ -5,11 +5,13 @@ Este projeto adotou o [Código de Conduta de Código Aberto da Microsoft](https:
 Recursos:
 
 - [Código de Conduta de Código Aberto da Microsoft](https://opensource.microsoft.com/codeofconduct/)
-- [FAQ do Código de Conduta da Microsoft](https://opensource.microsoft.com/codeofconduct/faq/)
-- Contacte [opencode@microsoft.com](mailto:opencode@microsoft.com) para questões ou preocupações
-- Os funcionários podem entrar em contacto através de [aka.ms/opensource/moderation-support](https://aka.ms/opensource/moderation-support)
+- [Perguntas frequentes sobre o Código de Conduta da Microsoft](https://opensource.microsoft.com/codeofconduct/faq/)
+- Contacte [opencode@microsoft.com](mailto:opencode@microsoft.com) em caso de dúvidas ou preocupações
+- Os funcionários podem contactar-nos através de [aka.ms/opensource/moderation-support](https://aka.ms/opensource/moderation-support)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante ter em conta que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
