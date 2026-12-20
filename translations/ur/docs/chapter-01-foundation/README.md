@@ -1,22 +1,24 @@
-# باب 1: بنیاد اور جلدی آغاز
+# باب 1: بنیاد اور فوری آغاز
 
-**📚 کورس**: [AZD برائے مبتدی](../../README.md) | **⏱️ مدت**: 75-120 منٹ، پہلا تعیناتی شامل؛ اضافی مشقیں زیادہ وقت لیتی ہیں | **⭐ مشکل**: مبتدی
+**📚 کورس**: [مبتدیوں کے لیے AZD](../../README.md) | **⏱دورانیہ**: پہلی تعیناتی سمیت 75–120 منٹ؛ اضافی مشقوں میں زیادہ وقت لگتا ہے | **⭐ پیچیدگی**: مبتدی
 
 ---
 
 ## جائزہ
 
-یہ باب Azure Developer CLI (azd) کے بنیادی اصول متعارف کراتا ہے۔ آپ بنیادی تصورات سیکھیں گے، آلات انسٹال کریں گے، اور اپنا پہلا ایپلیکیشن Azure پر تعینات کریں گے۔
+اس باب میں Azure Developer CLI کا تعارف پیش کیا گیا ہے (azd) کی بنیادی باتیں۔ آپ بنیادی تصورات سیکھیں گے، ٹولز انسٹال کریں گے، اور اپنی پہلی ایپلیکیشن Azure پر تعینات کریں گے۔
 
-> کمانڈ اور کنفیگریشن کا جائزہ ہدف: `azd 1.37.2` (نومبر 2026). جائزے کے دوران لائیو Azure پروویژننگ نہیں چلائی گئی۔
+> **جائزے کا دائرۂ کار:** باب کے کمانڈز کا جائزہ لیا گیا `azd 1.37.2` نومبر میں۔
+> الگ [دسمبر کی نمونہ جاتی توثیق](../../examples/VALIDATION.md) استعمال کرتی ہے
+> `azd 1.40.2` اور اس میں منتخب براہِ راست Azure جانچیں شامل ہیں، ہر سبق کا حصہ نہیں۔
 
-## تعلیمی مقاصد
+## سیکھنے کے مقاصد
 
-اس باب کو مکمل کرکے، آپ:
-- سمجھیں گے کہ Azure Developer CLI کیا ہے اور یہ Azure CLI سے کیسے مختلف ہے
-- اپنے پلیٹ فارم پر AZD انسٹال اور کنفیگر کریں گے
-- اپنے پہلے ایپلیکیشن کو Azure پر `azd up` کے ذریعے تعینات کریں گے
-- وسائل کو `azd down` کے ذریعے صاف کریں گے
+اس باب کو مکمل کرنے کے بعد، آپ یہ کر سکیں گے:
+- سمجھ سکیں گے کہ Azure Developer CLI کیا ہے اور یہ Azure CLI سے کس طرح مختلف ہے
+- اپنے پلیٹ فارم پر AZD انسٹال اور ترتیب دے سکیں گے
+- اپنی پہلی ایپلیکیشن Azure پر تعینات کر سکیں گے، اس کے ساتھ `azd up`
+- وسائل صاف کر سکیں گے، اس کے ساتھ `azd down`
 
 ---
 
@@ -24,33 +26,36 @@
 
 | # | سبق | تفصیل | وقت |
 |---|--------|-------------|------|
-| 1 | [AZD بنیادی اصول](azd-basics.md) | بنیادی تصورات، اصطلاحات، اور پراجیکٹ کی ساخت | 15 منٹ |
-| 2 | [انسٹالیشن اور سیٹ اپ](installation.md) | مخصوص پلیٹ فارم کے انسٹالیشن گائیڈ | 10 منٹ |
-| 3 | [آپ کا پہلا پراجیکٹ](first-project.md) | عمل میں: Azure پر ویب ایپ کی تعیناتی | 20 منٹ |
-| 4 | [اپنی ایپ لائیں](bring-your-own-app.md) | پہلے سے موجود پراجیکٹ میں azd شامل کریں | 15 منٹ |
-| 5 | [ڈیولپمنٹ کنٹینرز اور کوڈسپیسز](dev-containers.md) | ڈیولپمنٹ کنٹینرز کے ساتھ قابل تولید azd ماحول | 15 منٹ |
+| 1 | [AZD کی بنیادی باتیں](azd-basics.md) | بنیادی تصورات، اصطلاحات اور پروجیکٹ کی ساخت | 15 منٹ |
+| 2 | [انسٹالیشن اور سیٹ اپ](installation.md) | مخصوص پلیٹ فارمز کے لیے انسٹالیشن کی رہنما ہدایات | 10 منٹ |
+| 3 | [آپ کا پہلا پروجیکٹ](first-project.md) | عملی مشق: ایک ویب ایپ Azure پر تعینات کریں | 20 منٹ |
+| 4 | [اپنی ایپ لائیں](bring-your-own-app.md) | اپنے موجودہ پروجیکٹ میں azd شامل کریں | 15 منٹ |
+| 5 | [ڈویلپمنٹ کنٹینرز اور Codespaces](dev-containers.md) | ڈویلپمنٹ کنٹینرز کے ساتھ دوبارہ قابلِ تشکیل azd ماحول | 15 منٹ |
 
 ---
 
-## ✅ یہاں سے شروع کریں: اپنی ترتیب کی تصدیق کریں
+## ✅ یہاں سے شروع کریں: اپنے سیٹ اپ کی توثیق کریں
 
-شروع کرنے سے پہلے، یقینی بنائیں کہ آپ کا مقامی کمپیوٹر باب 1 کے ٹیمپلیٹ کے لیے تیار ہے:
+شروع کرنے سے پہلے، تصدیق کریں کہ آپ کی مقامی مشین باب 1 کے ٹیمپلیٹ کے لیے تیار ہے:
 
-**ونڈوز:**
+**Windows:**
 ```powershell
 .\validate-setup.ps1
 ```
 
-**macOS / لینکس:**
+**macOS / Linux:**
 ```bash
 bash ./validate-setup.sh
 ```
 
-اگر اسکرپٹ میں کوئی آلات غائب دکھائے، تو پہلے انہیں درست کریں پھر باب کے ساتھ جاری رکھیں۔
+اگر اسکرپٹ بتائے کہ کچھ ٹولز موجود نہیں ہیں، تو پہلے انہیں درست کریں اور پھر باب جاری رکھیں۔
 
 ---
 
-## 🚀 جلدی آغاز
+## 🚀 فوری آغاز
+
+Docker کے چلتے ہوئے، ریپوزٹری کی جڑ سے یہ Bash کمانڈز چلائیں۔ استعمال کریں
+برقرار رکھا گیا مقامی Flask نمونہ؛ پرانے todo ٹیمپلیٹس آرکائیو کر دیے گئے ہیں۔
 
 ```bash
 # Check installation
@@ -60,28 +65,34 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+متوقع صحت جانچ کا جواب: HTTP 200 اور `"status": "healthy"`۔ CRUD جانچوں کے لیے
+[نمونے کی رہنما ہدایات](../../../../examples/container-app/simple-flask-api) کی پیروی کریں۔
+Azure میں وسائل کی حذف کاری کی تصدیق کریں؛ بطورِ ڈیفالٹ force یا purge استعمال نہ کریں۔
 
 ---
 
 ## ✅ کامیابی کے معیار
 
-اس باب کو مکمل کرنے کے بعد، آپ کر سکیں گے:
+اس باب کو مکمل کرنے کے بعد، آپ یہ کر سکیں گے:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
@@ -90,16 +101,16 @@ azd down --force --purge # Cleans up resources
 
 | سمت | باب |
 |-----------|---------|
-| **اگلا** | [باب 2: AI-فرسٹ ڈیولپمنٹ](../chapter-02-ai-development/README.md) |
+| **اگلا** | [باب 2: AI پر مبنی ترقی](../chapter-02-ai-development/README.md) |
 | **چھلانگ لگائیں** | [باب 3: کنفیگریشن](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 متعلقہ وسائل
 
-- [کمانڈ چیٹ شیٹ](../../resources/cheat-sheet.md)
-- [عمومی سوالات](../../resources/faq.md)
-- [اصطلاحات](../../resources/glossary.md)
+- [کمانڈز کا فوری حوالہ](../../resources/cheat-sheet.md)
+- [اکثر پوچھے گئے سوالات](../../resources/faq.md)
+- [اصطلاحات کی فرہنگ](../../resources/glossary.md)
 
 ---
 

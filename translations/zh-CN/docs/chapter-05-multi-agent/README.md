@@ -1,14 +1,16 @@
 # 第 5 章：多智能体 AI 解决方案
 
-**📚 课程**: [面向初学者的 AZD](../../README.md) | **⏱️ 时长**: 2-3 小时 | **⭐ 难度**: 高级
+**📚 课程**: [面向初学者的 AZD](../../README.md) | **⏱️ 时长**: 2-3 小时 | **⭐ 复杂度**: 高级
 
 ---
 
 ## 概述
 
-本章介绍高级多智能体架构模式、智能体编排，以及面向复杂场景的生产就绪型 AI 部署。
+本章介绍高级多智能体架构模式、智能体编排，以及生产环境部署所需的设计工作。
 
-> 命令指南已对照已发布的 `azd 1.37.2` 参考资料进行审核。未执行云部署。
+> **审查范围:** 本章的命令指南已根据 `azd 1.37.2`
+> 于 11 月审查。 [12 月样例验证](../../examples/VALIDATION.md)
+> 使用 `azd 1.40.2`；零售模型调用并不能证明多智能体应用可以正常运行。
 
 ## 学习目标
 
@@ -16,19 +18,19 @@
 - 了解多智能体架构模式
 - 部署协同工作的 AI 智能体系统
 - 实现智能体间通信
-- 构建生产就绪型多智能体解决方案
+- 在投入生产前确定实施和运维要求
 
 ---
 
 ## 📚 课程
 
-| # | 课程 | 说明 | 时间 |
+| # | 课程 | 说明 | 时长 |
 |---|--------|-------------|------|
-| 1 | [多智能体基础](multi-agent-basics.md) | 实践：使用 `azd up` 部署可运行的多智能体应用 | 45 分钟 |
-| 2 | [协调模式](../chapter-06-pre-deployment/coordination-patterns.md) | 智能体编排策略（将在第 6 章继续介绍） | 30 分钟 |
-| 3 | [ARM 模板部署](../../examples/retail-multiagent-arm-template/README.md) | 一键部署示例 | 30 分钟 |
+| 1 | [多智能体基础](multi-agent-basics.md) | 动手实践：部署可运行的多智能体应用，使用 `azd up` | 45 分钟 |
+| 2 | [协调模式](../chapter-06-pre-deployment/coordination-patterns.md) | 智能体编排策略 (将在第 6 章继续介绍) | 30 分钟 |
+| 3 | [ARM 模板部署](../../examples/retail-multiagent-arm-template/README.md) | 基础设施框架和合成模型检查；不包含智能体应用 | 视计划而定 |
 
-> **从第 1 课开始。** 这是本章中唯一一节完全以实践为主、可部署的课程。第 2 课位于第 6 章（与部署前规划内容共享），而[零售多智能体解决方案](../../examples/retail-scenario.md)是一个架构蓝图——它是设计参考，而不是一条命令即可运行的模板。
+> **从第 1 课开始.** 这是本章中唯一一节可完整动手操作并可部署的课程。第 2 课位于第 6 章 (它与部署前规划共用)，而 [零售多智能体解决方案](../../examples/retail-scenario.md) 是一份架构蓝图——用于参考设计，而不是可通过一条命令运行的模板。
 
 ---
 
@@ -45,9 +47,9 @@ azd ai agent init
 azd up
 ```
 
-> **选择哪种方式？** 使用 `azd init --template` 从可运行的示例开始。使用 `azd ai agent init` 进行交互操作，或使用 `azd ai agent init --template <path-to-azure.yaml>` 采用当前的智能体项目。有关版本要求和评估迁移，请参阅 [AZD AI CLI 参考](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions)。
+> **哪种方法?** 使用 `azd init --template` 从可运行的示例开始。使用 `azd ai agent init` 进行交互式操作，或使用 `azd ai agent init --template <path-to-azure.yaml>` 采用当前的智能体项目。请参阅 [AZD AI CLI 参考](../chapter-08-production/production-ai-practices.md#azd-ai-cli-commands-and-extensions) 了解版本要求和评估迁移信息。
 
-请在不同的空文件夹中运行这些替代方案。GA Foundry 工作流需要 `azd >= 1.37.0`；其交互流程不会生成协调课程中的自定义 Service Bus 管道。有关本地测试、代码部署以及新建与复用项目的清理，请参阅[托管智能体演练](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga)。
+请在不同的空文件夹中运行这些替代方案。GA Foundry 工作流要求 `azd >= 1.37.0`；其交互流程不会生成协调课程中的自定义 Service Bus 管道。如需本地测试、代码部署，以及清理新项目与复用项目，请按照 [托管智能体操作指南](../chapter-02-ai-development/microsoft-foundry-integration.md#hosted-agent-walkthrough-ga).
 
 ---
 
@@ -63,12 +65,14 @@ graph TD
 
 ## 🎯 特色解决方案：零售多智能体
 
-[零售多智能体解决方案](../../examples/retail-scenario.md)展示了：
+该 [零售多智能体解决方案](../../examples/retail-scenario.md) 提出了
+以下架构；这些智能体并未通过其占位
+容器实现：
 
-- <strong>客户智能体</strong>：处理用户交互和偏好
-- <strong>库存智能体</strong>：管理库存和订单处理
-- <strong>编排器</strong>：协调各智能体之间的工作
-- <strong>共享内存</strong>：跨智能体上下文管理
+- <strong>客户智能体</strong>: 处理用户交互和偏好
+- <strong>库存智能体</strong>: 管理库存和订单处理
+- <strong>编排器</strong>: 协调各智能体之间的工作
+- <strong>共享记忆</strong>: 跨智能体上下文管理
 
 ### 使用的服务
 
@@ -95,7 +99,7 @@ graph TD
 
 - [AI 智能体指南](../chapter-02-ai-development/agents.md)
 - [生产环境 AI 实践](../chapter-08-production/production-ai-practices.md)
-- [AI 故障排除](../chapter-07-troubleshooting/ai-troubleshooting.md)
+- [AI 故障排查](../chapter-07-troubleshooting/ai-troubleshooting.md)
 
 ---
 

@@ -1,216 +1,153 @@
-# گفتگوی Azure OpenAI — رابط خط فرمان محلی و زیرساخت AZD
+# گفت‌وگوی Azure OpenAI بدون گذرواژه
 
-**سطح:** متوسط · **زمان:** ۳۵–۶۰ دقیقه شامل تنظیمات
+این نمونهٔ سطح متوسط، یک **حساب اختصاصی Microsoft Foundry، پروژه،
+و استقرار مدل**, سپس یک رابط خط فرمان چت پایتونی را روی دستگاه شما اجرا می‌کند. این برنامه از
+ورود با Microsoft Entra و OpenAI **v1 Responses API**. نیازی به کلید API، گذرواژه،
+راز Key Vault یا برنامهٔ چت میزبانی‌شده نیست.
 
-این نمونه یک **منبع Azure OpenAI و Key Vault** را فراهم می‌کند، سپس یک
-رابط خط فرمان تعاملی پایتون **روی دستگاه شما** اجرا می‌کند. این برنامه یک وب‌اپلیکیشن
-یا برنامه Container App را میزبانی نمی‌کند. مدل پیش‌فرض `gpt-4.1`، نسخه `2025-04-14` است، با
-ظرفیت استقرار `GlobalStandard` به میزان ۲۰. پیش از فراهم‌کردن، در
-منطقه انتخابی خود در دسترس بودن و سهمیه فعلی را بررسی کنید؛ تاریخ‌های چرخه عمر مدل ممکن است تغییر کنند.
+پیش‌فرض `gpt-6.1-sol`، نسخه `2026-09-29`, `GlobalStandard`، ظرفیت ۱۰.
+فهرست مدل‌های Azure این نسخه را به‌عنوان `GenerallyAvailable` در East US 2
+در ۱۰ دسامبر ۲۰۲۶. دسترس‌پذیری و سهمیه‌ها به اشتراک شما بستگی دارند. بررسی کنید
+فهرست فعلی و [راهنمای چرخهٔ عمر مدل را](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-retirements)
+پیش از استقرار؛ نسخه‌های منسوخ یا بازنشسته را انتخاب نکنید.
 
-## اهداف یادگیری
+## آنچه خواهید آموخت
 
-- فراهم‌کردن زیرساخت مدل با Bicep و azd.
-- بازیابی کلید API از Key Vault بدون قرار دادن آن در خروجی‌های استقرار.
-- ارسال درخواست‌های تکمیل گفت‌وگو و حفظ تاریخچه گفتگو.
-- تفسیر تعداد توکن‌ها و محدودیت‌های تخمین هزینه.
+- یک پروژه و مدل ایزولهٔ Foundry را با azd فراهم کنید/Bicep.
+- به هویتِ واردشده `Cognitive Services OpenAI User` دسترسی اعطا کنید.
+- از تازه‌سازی خودکار توکن استفاده کنید، بدون اینکه اعتبارنامه‌ها را در برنامه ذخیره کنید.
+- تاریخچهٔ گفتگو را به‌صورت محلی نگه دارید و میزان استفاده را بدون ساختن هزینه‌های تخمینی تفسیر کنید.
 
 ```mermaid
 flowchart LR
-    Deploy[azd provision + Bicep] --> AOAI[Azure OpenAI deployment]
-    Deploy --> KV[Key Vault stores endpoint + API key]
-    Shell[Your authenticated Azure CLI] -->|Read secret into local environment| KV
-    Chat[Local Python chat CLI] -->|HTTPS + API key| AOAI
+    Deploy[azd provision] --> Foundry[Dedicated Foundry account and project]
+    Foundry --> Model[GA model deployment]
+    Login[Microsoft Entra sign-in] --> CLI[Local Python CLI]
+    CLI -->|Bearer token, v1 Responses| Model
 ```
-
-در این نمونه، ادغام زمان اجرا با managed-identity، failover چندمنطقه‌ای، محدودکننده نرخ سفارشی، حالت پخش زنده، یا محاسبه میزبانی شده وجود ندارد. SDK OpenAI
-تا دو بار برای خطاهای قابل تلاش مجدد تلاش می‌کند؛ CLI خطاهای باقی‌مانده را گزارش می‌دهد.
-
 
 ## پیش‌نیازها
 
-- نسخه پایدار فعلی [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (نسخه منتشر شده در زمان بررسی: 1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
-- پایتون **3.10+** (3.11 توصیه می‌شود) و یک محیط مجازی.
-- یک اشتراک Azure با مجوز ایجاد منابع Cognitive Services و Key Vault،
-  استقرار مدل‌ها و خواندن اسرار vault.
-- در دسترس بودن منطقه‌ای و سقف `GlobalStandard` برای `gpt-4.1`. الزامات دسترسی
-  به اشتراک و ویژگی بستگی دارد؛ هیچ بازه زمانی تضمینی برای تأیید وجود ندارد.
+از نسخه پایدار فعلی استفاده کنید [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+(نسخه بررسی‌شده: **1.40.2**)، Azure CLI و Python **3.11+**. حسابی که عملیات
+استقرار را انجام می‌دهد باید مجاز به ایجاد منابع Foundry، استقرارهای مدل و
+تخصیص نقش باشد. استنتاج از هویت واردشده استفاده می‌کند، نه از مجوزهای مدیریت منابع
+به‌تنهایی.
 
 ```bash
-azd version
-az version
-python --version
 azd auth login
 az login
+azd version
+az version
 ```
 
-این‌ها نشست‌های احراز هویت جداگانه‌ای هستند. قبل از اجرای دستورات زیر در هر دو ابزار همان اشتراک را انتخاب کنید.
+اشتراک موردنظر را برای هر ابزار انتخاب کنید. توکن‌ها یا اطلاعات حساب
+را در کد منبع، اسکرین‌شات‌ها، گزارش‌های issue یا توضیحات PR کپی نکنید.
 
+## راه‌اندازی و اجرا
 
-## شروع سریع (Bash)
-
-از ریشه مخزن اجرا کنید:
+از ریشهٔ مخزن، محیط نمونه را مقداردهی اولیه کنید:
 
 ```bash
 cd examples/azure-openai-chat
-azd env new myopenai
+azd env new chat-learning
+azd env set AZURE_LOCATION eastus2
 azd provision
 ```
 
-منطقه‌ای پشتیبانی‌شده را انتخاب کنید. تهیه منابع یک گروه منابع، حساب OpenAI،
-استقرار مدل، Key Vault و اسرار `openai-endpoint`/`openai-api-key` را ایجاد می‌کند.
-هیچ **سرویسی برای استقرار** در `azure.yaml` وجود ندارد.
+تغییرات منبع و تخصیص نقش را پیش از پذیرش بررسی کنید. هیچ
+سرویس کاربردی در `azure.yaml`; `azd provision` زیرساخت را ایجاد می‌کند.
+پروژه‌ای با نام `chat-learning` در حساب تازه‌ایجادشده.
 
-خروجی‌های غیرمحرمانه را بارگذاری کنید و مقدار محرمانه را در شل فعلی خود بازیابی کنید:
+**Bash:**
 
 ```bash
 export AZURE_OPENAI_ENDPOINT="$(azd env get-value AZURE_OPENAI_ENDPOINT)"
 export AZURE_OPENAI_MODEL="$(azd env get-value AZURE_OPENAI_MODEL)"
-KV_NAME="$(azd env get-value AZURE_KEY_VAULT_NAME)"
-export AZURE_OPENAI_API_KEY="$(az keyvault secret show \
-  --vault-name "$KV_NAME" --name openai-api-key --query value --output tsv)"
-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r src/requirements.txt
 python src/chat.py
 ```
 
-در PowerShell، با استفاده از `.\.venv\Scripts\Activate.ps1` فعال کنید و محیط را اختصاص دهید
-متغیرها با `$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT`
-(و به همین ترتیب برای مدل). کلید API را با استفاده از دریافت کنید
-`$env:AZURE_OPENAI_API_KEY = az keyvault secret show --vault-name $KV_NAME --name openai-api-key --query value -o tsv`.
-ابتدا `$KV_NAME = azd env get-value AZURE_KEY_VAULT_NAME` را تنظیم کنید.
+**PowerShell:**
 
-کلید API را در گزارش‌های مشکل چاپ، کامیت یا پیست نکنید. CLI متغیرهای محیطی فرآیند را می‌خواند؛
-و **هیچ‌گاه** اسرار Key Vault را واکشی نمی‌کند یا فایل‌های `.env` را بارگذاری نمی‌کند.
-`config.py` در زمان راه‌اندازی نقطه پایان، محدودیت توکن و دما را اعتبارسنجی می‌کند.
-
-خروجی مورد انتظار (محتوا و کاربرد متغیر است):
-
-```text
-Azure OpenAI Chat Application
-Model: gpt-4.1
-...
-You: Say hello in one sentence.
-Assistant: Hello! How can I help you today?
-[Tokens: ... | Cost: $...]
+```powershell
+$env:AZURE_OPENAI_ENDPOINT = azd env get-value AZURE_OPENAI_ENDPOINT
+$env:AZURE_OPENAI_MODEL = azd env get-value AZURE_OPENAI_MODEL
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r src\requirements.txt
+python src\chat.py
 ```
 
-دستورات: `stats` مجموع‌ها را نمایش می‌دهد، `clear` تاریخچه گفتگو را پاک می‌کند، و
-`quit`/`exit` جلسه را پایان می‌دهد. هیچ دستور `--stream`، `--show-tokens`، `tokens`،
-یا `cost` وجود ندارد.
+مورد انتظار: نام مدل و محدودیت توکن نمایش داده می‌شوند و پس از آن `You:`. درخواست کنید یک
+سلام کوتاه. پاسخ موفق شامل متن و تعداد غیرصفر توکن است.
+SDK از `DefaultAzureCredential` استفاده می‌کند و توکن‌ها را به‌طور خودکار تازه‌سازی می‌کند.
+احراز هویت با کلید محلی در این حساب غیرفعال است.
 
-## بررسی استقرار
+دستورها: `stats`, `clear`، و `quit`/`exit`. `clear` تاریخچهٔ گفتگو را حذف می‌کند
+اما مجموع استفاده از نشست را حفظ می‌کند. درخواست‌ها تعیین می‌کنند `store=False`؛ برنامه
+تاریخچهٔ خود را فقط در حافظه نگه می‌دارد. این تضمینی برای نبودِ ثبت یا نگهداری داده در سمت سرویس نیست
+؛ سیاست‌های سرویس خود دربارهٔ نحوهٔ مدیریت داده‌ها را بررسی کنید.
 
-پس از بارگذاری متغیرهای شل بالا:
+## پیکربندی و هزینه‌ها
+
+| متغیر زمان اجرا | معنا |
+|---|---|
+| `AZURE_OPENAI_ENDPOINT` | نقطه پایانی منبع HTTPS موردنیاز، بدون مسیر API |
+| `AZURE_OPENAI_MODEL` | نام استقرار؛ پیش‌فرض `gpt-6.1-sol` |
+| `AZURE_OPENAI_MAX_TOKENS` | بودجه خروجی شامل استدلال؛ پیش‌فرض 4096، بازه 1–32768 |
+| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | نرخ اختیاری به دلار آمریکا برای هر ۱٬۰۰۰ توکن ورودی |
+| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | نرخ اختیاری به دلار آمریکا برای هر ۱٬۰۰۰ توکن خروجی |
+
+باید **هر دو** قیمت را تنظیم کنید یا هیچ‌کدام را. بدون آن‌ها CLI گزارش می‌دهد `not configured`,
+که برآورد گمراه‌کنندهٔ صفر دلاری ارائه نمی‌دهد.
+نام. برآوردهای پیکربندی‌شده تخفیف‌های ورودیِ کش‌شده، SKU/در منطقه
+و تفاوت‌ها، تلاش‌های مجدد یا مالیات را در نظر نمی‌گیرند؛ قیمت‌گذاری فعلی را بررسی کنید [قیمت‌گذاری فعلی](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/).
+
+برای انتخاب مدل جاری دیگری، `openAIModelName`, `openAIModelVersion`,
+و `openAICapacity` را در `infra/main.bicep`، چرخهٔ عمر کاتالوگ را بررسی کنید/SKU/، و
+دوباره تأمین کنید. یک متغیر مدل در زمان اجرا فقط یک استقرار موجود را انتخاب می‌کند.
+نمونه عمداً دما را حذف می‌کند، چون این قابلیت در همهٔ
+مدل‌های استدلالی پشتیبانی نمی‌شود. این نمونه از `max_output_tokens` به‌جای قدیمی `max_tokens`.
+
+## تأیید و عیب‌یابی
 
 ```bash
-curl --fail-with-body \
-  "${AZURE_OPENAI_ENDPOINT%/}/openai/deployments/${AZURE_OPENAI_MODEL}/chat/completions?api-version=2024-10-21" \
-  -H "Content-Type: application/json" \
-  -H "api-key: $AZURE_OPENAI_API_KEY" \
-  -d '{"messages":[{"role":"user","content":"Say hello!"}],"max_tokens":50}'
-
-az keyvault secret list --vault-name "$KV_NAME" --query "[].name" -o table
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
-موفقیت: API با HTTP 200 به همراه `choices[0].message.content` و `usage` پاسخ می‌دهد؛
-خزانه لیست‌های `openai-api-key` و `openai-endpoint` را می‌دهد. یک استقرار موفق ARM
-به تنهایی تأیید پیش‌بینی را تضمین نمی‌کند.
+این‌ها آزمون‌های رگرسیون شبیه‌سازی‌شده‌اند، نه مدرکی برای استنتاج ابری. استنتاج زنده را بررسی کنید
+با اجرای CLI پس از آماده‌سازی. برای آزمودن زمینه، از آن بخواهید به‌خاطر بسپارد
+`cedar`، سپس بپرسید کدام واژه را ارائه کردید. عبارت‌بندی دقیق مدل متفاوت است.
 
-## فایل‌ها و پیکربندی
+- **403:** مستأجرِ واردشده را بررسی کنید و `Cognitive Services OpenAI User` نقش را بررسی کنید؛
+  اعمال نقش‌های جدید ممکن است چند دقیقه طول بکشد تا منتشر شوند.
+- **404:** نقطه پایانی، نام استقرار، وضعیت مدل و محیط انتخاب‌شده را بررسی کنید.
+- **429:** صبر کنید و سهمیه منطقه‌ای را بررسی کنید. نوبت‌های ناموفق وارد سابقه محلی نمی‌شوند.
+- **پاسخ ناقص:** بودجه توکن‌های خروجی را افزایش دهید یا فیلترهای محتوا را بررسی کنید.
+- **گفت‌وگوی طولانی:** از `clear`استفاده کنید؛ نمونه، متن زمینه را کوتاه نمی‌کند.
 
-```text
-azure.yaml                         # Infrastructure-only AZD project
-infra/main.bicep                   # Subscription deployment
-infra/main.parameters.json         # Environment, location, principal ID
-infra/resources/openai.bicep       # Account + model
-infra/resources/keyvault.bicep     # Vault + deploying user's secret access policy
-infra/resources/secrets.bicep      # Writes secrets, no key output
-src/chat.py                        # Interactive CLI
-src/config.py                      # Environment validation
-src/requirements.txt               # Python packages
-```
+نقاط پایانی عمومی برای یادگیری فعال هستند. پیش از ساخت یک سرویس میزبانی‌شده، احراز هویت برنامه و کنترل‌های شبکه،
+ارزیابی، پایش و ماندگاری را اضافه کنید.
+این پروژه عامل‌ها، انتقال خودکار به پشتیبان یا سخت‌سازی برای محیط عملیاتی را پیاده‌سازی نمی‌کند.
 
-برای تغییر مدل/نسخه/ظرفیت تخصیص داده شده، پیش‌فرض‌ها را در
-`infra/main.bicep` ویرایش کرده و `azd provision` را اجرا کنید. تنظیم `AZURE_OPENAI_MODEL` در
-شل شما تنها یک **نام استقرار موجود** را انتخاب می‌کند؛ این کار مدل دیگری را مستقر نمی‌کند.
+## پاک‌سازی
 
-| متغیر زمان اجرا | مقدار پیش‌فرض / منبع |
-|---|---|
-| `AZURE_OPENAI_ENDPOINT` | الزامی؛ خروجی غیرمخفی azd |
-| `AZURE_OPENAI_API_KEY` | الزامی؛ بازیابی از Key Vault |
-| `AZURE_OPENAI_MODEL` | `gpt-4.1`؛ نام استقرار Azure |
-| `AZURE_OPENAI_MAX_TOKENS` | ۸۰۰ (دامنه اعتبارسنجی ۱–۴۰۹۶) |
-| `AZURE_OPENAI_TEMPERATURE` | ۰.۷ (دامنه ۰–۲) |
-| `AZURE_OPENAI_INPUT_PRICE_PER_1K` | ۰.۰۰۲ دلار؛ نرخ ورودی بدون کش تصویری |
-| `AZURE_OPENAI_OUTPUT_PRICE_PER_1K` | ۰.۰۰۸ دلار؛ نرخ خروجی تصویری |
-
-## هزینه‌ها و محدودیت‌های امنیتی
-
-نمایش هزینه‌ها یک **برآورد** است، نه صورتحساب Azure. این هزینه، مصرف توکن API را در
-نرخ‌های پیکربندی شده ضرب می‌کند و تخفیف‌های ورودی کش‌شده،
-تفاوت‌های منطقه‌ای/کالا، مالیات‌ها، تغییرات قیمت یا تماس‌های ناموفق/تلاش دوباره را در نظر نمی‌گیرد.
-هنگام استفاده از مدل یا کالا (SKU) دیگر، **هر دو نرخ** را بازنویسی کنید و
-[قیمت‌گذاری Azure OpenAI](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/) فعلی را بررسی کنید.
-
-برای مثال، ۱۰۰ درخواست با استفاده از ۵۰۰ توکن ورودی بدون کش و ۲۰۰ توکن خروجی هر کدام
-با نرخ‌های پیش‌فرض هزینه‌ای برابر با `100 × (500/1000 × .002 + 200/1000 × .008) = $0.26` دارد.
-عملیات گنجه کلید/ذخیره‌سازی هزینه‌های جداگانه‌ای دارند. هزینه ثابتی به مبلغ ۵۰ دلار در ماه
-برای این CLI محلی وجود ندارد و همچنین هیچ محاسبه میزبانی شده‌ای در قالب نیست.
-
-گنجه از سیاست دسترسی برای اصل متصدی پیاده‌سازی استفاده می‌کند؛ این یک نمونه برنامه RBAC یا
-شناسه مدیریت شده نیست. نقطه‌های پایانی عمومی و احراز هویت کلید API
-برای آموزش استفاده شده‌اند. قبل از تطبیق آن برای محیط تولید، مجوزها را محدود کرده و کنترل‌های مناسب هویت/شبکه را اضافه کنید.
-
-
-## تمرینات عملی
-
-### ۱. تایید زمینه و بازنشانی آن
-
-**شروع:** اجرای CLI. **هدف:** مشاهده تاریخچه.
-بگویید «کلمه سدر را به خاطر بسپار»، سپس بپرسید «چه کلمه‌ای را خواسته‌ام به خاطر بسپاری؟»
-`stats` را اجرا کنید؛ دو دور موفق باید به عنوان دو پیام ردوبدل شده شمرده شود.
-اجرای `clear` و `stats`؛ پیام‌های رد و بدل شده باید صفر باشند (مجموع توکن‌ها باقی می‌ماند).
-بیان دقیق مدل غیرقطعی است.
-
-### ۲. تغییر محدودیت پاسخ
-
-**شروع:** از CLI خارج شوید، در حالی که همان شل حفظ شود.
-اجرای `export AZURE_OPENAI_MAX_TOKENS=100`، راه‌اندازی مجدد `python src/chat.py` و درخواست
-توضیح کوتاهی از azd. بررسی کنید که بنر عدد ۱۰۰ را نشان دهد.
-بازیابی با `unset AZURE_OPENAI_MAX_TOKENS`. محدودیت پاسخ کمتر باعث
-کاهش توکن‌های تاریخچه ارسال شده قبلی نمی‌شود.
-
-### مشکلات رایج
-
-- **متغیرهای محیطی مفقود:** provision کردن مقادیر شل را صادر نمی‌کند؛
-  مراحل export را تکرار کنید. یک ترمینال جدید دوباره به آنها نیاز دارد.
-- **خطای ۴۰۳ هنگام خواندن Key Vault:** صحت اشتراک/ورود Azure CLI و هویت اصلی
-  در سیاست دسترسی به ولت را بررسی کنید. اعمال تغییرات سیاست ممکن است زمان ببرد.
-- **خطای ۴۰۴ در استنتاج:** نام استقرار، نقطه انتهایی و وضعیت استقرار را بررسی کنید.
-- **خطای ۴۲۹ در استنتاج:** منتظر بازنشانی محدودیت‌های نرخ باشید؛ سهمیه مدل منطقه‌ای را بررسی کنید.
-  CLI نوبت‌های ناموفق را از تاریخچه حذف می‌کند تا تلاش مجدد آنها را تکراری نکند.
-- **طول متن زمینه:** نمونه مکالمات طولانی را کوتاه نمی‌کند؛ از `clear` استفاده کنید.
-- **مدل در دسترس نیست/از رده خارج است:** در دسترس بودن مدل فعلی را بررسی کرده و مدل/نسخه/SKU
-  را با هم به‌روزرسانی کنید؛ نسخه API و نسخه مدل تنظیمات متفاوتی هستند.
-
-## پاکسازی و مراحل بعدی
+از این فهرست نمونه، منابع دقیق را پیش از تأیید بررسی کنید:
 
 ```bash
 azd down
-unset AZURE_OPENAI_API_KEY
 ```
 
-نگهداری حذف نرم Key Vault هفت روز است؛ پاکسازی نیاز به مجوزهای جداگانه دارد.
-مجموعه تست قطعی وجود ندارد؛ دستور `pytest tests/` که وجود ندارد را اجرا نکنید.
-قبل از گسترش کد، تست‌های API شبیه‌سازی‌شده اضافه کنید.
+**مهاجرت:** نسخه‌های قدیمی‌تر یک حساب OpenAI مبتنی بر کلید API و Key
+Vault ایجاد می‌کردند. این نسخه یک حساب متفاوت و بدون گذرواژه ایجاد می‌کند/توپولوژی پروژه.
+از یک **محیط جدید**, سپس هر محیط قدیمی را جداگانه بررسی و حذف کنید؛
+استقرار مجدد افزایشی به‌طور خودکار مخزن قدیمی را حذف نمی‌کند/اسرار.
 
-[نمونه‌های کانتینری](../../../../examples/container-app) · [طرح معماری فروشگاهی](../retail-scenario.md) ·
-[خانه دوره](../../README.md) · [گزارش مشکل](https://github.com/microsoft/AZD-for-beginners/issues)
+[API نسخهٔ v1 و احراز هویت](https://learn.microsoft.com/azure/ai-foundry/openai/api-version-lifecycle)
+· [فهرست مثال‌ها](../README.md) · [صفحهٔ اصلی دوره](../../README.md)
 
 ---
 

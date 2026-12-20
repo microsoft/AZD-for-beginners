@@ -1,24 +1,31 @@
-# 你的第一个项目 - 动手教程
+# 你的第一个项目 - 实战教程
 
 **章节导航:**
 - **📚 课程主页**: [AZD 初学者指南](../../README.md)
 - **📖 当前章节**: 第 1 章 - 基础与快速入门
 - **⬅️ 上一章**: [安装与设置](installation.md)
-- **➡️ 下一章**: [自带应用](bring-your-own-app.md)
+- **➡️ 下一章**: [使用你自己的应用](bring-your-own-app.md)
 - **🚀 下一章**: [第 2 章：AI 优先开发](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ## 简介
 
-欢迎开始你的第一个 Azure Developer CLI 项目! 你将部署一个待办事项应用，其中包含 React 前端、Node.js API 和 Azure Cosmos DB。此模板保留了历史名称 `todo-nodejs-mongo`；其当前基础设施使用适用于 NoSQL 的 Cosmos DB，因此请查看下载的 README 和 `infra/` ，不要仅凭名称推断数据库 API。
+欢迎开始你的第一个 Azure Developer CLI 项目! 你将部署一个待办事项应用，其中包含 React 前端、Node.js API 和 Azure Cosmos DB。该模板沿用了历史名称 `todo-nodejs-mongo`；其当前基础设施使用 Cosmos DB for NoSQL，因此请检查下载的 README 和 `infra/` ，不要仅凭名称推断数据库 API。
 
-> 审阅依据： `azd 1.37.2` 以及 2026 年 11 月的公开模板。以下示例使用 Bash；提取 JSON 还需要 `jq`。Azure 部署会产生费用，本次审阅期间未执行部署。
+> 审阅依据： `azd 1.37.2` 以及 2026 年 11 月的公开模板。以下示例使用 Bash；提取 JSON 还需要 `jq`。本次审阅期间未执行 Azure 部署，部署会产生费用。
+
+> **已归档模板公告 (2026-12-10):** 本历史演练中使用的外部 `todo-*` 仓库
+> 现已归档。其依赖项/运行时
+> 兼容性未经本课程当前示例测试验证。若要进行受维护的首次部署，请遵循
+> 维护中的首次部署指南：
+> [本地 Flask API 演练](../../examples/container-app/simple-flask-api/README.md).
+> 请勿将下面的旧模板命令视为当前推荐方案。
 
 ## 学习目标
 
 完成本教程后，你将能够：
-- 掌握使用模板初始化 azd 项目的工作流
+- 掌握使用模板初始化 azd 项目的工作流程
 - 了解 Azure Developer CLI 项目结构和配置文件
-- 通过完整部署应用程序来预配基础设施
+- 执行完整的应用部署并预配基础设施
 - 实施应用更新和重新部署策略
 - 管理用于开发和暂存的多个环境
 - 应用资源清理和成本管理实践
@@ -26,20 +33,20 @@
 ## 学习成果
 
 完成后，你将能够：
-- 独立地从模板初始化并配置 azd 项目
+- 独立从模板初始化和配置 azd 项目
 - 有效浏览和修改 azd 项目结构
 - 使用单条命令将全栈应用部署到 Azure
 - 排查常见部署问题和身份验证问题
-- 为不同部署阶段管理多个 Azure 环境
+- 管理用于不同部署阶段的多个 Azure 环境
 - 为应用更新实施持续部署工作流
 
 ## 开始使用
 
-### 先决条件检查清单
+### 先决条件清单
 - ✅ 已安装 Azure Developer CLI ([安装指南](installation.md))
 - ✅ 已完成 AZD 身份验证，使用 `azd auth login`
-- ✅ 系统已安装 Git
-- ✅ Node.js 22 LTS (或下载的模板所要求的受支持版本)
+- ✅ 系统中已安装 Git
+- ✅ Node.js 22 LTS (或下载模板所需的受支持版本)
 - ✅ Visual Studio Code (推荐)
 
 继续之前，请在仓库根目录运行设置验证程序：
@@ -68,9 +75,9 @@ az account show
 node --version
 ```
 
-## 第 1 步：选择并初始化模板
+## 步骤 1：选择并初始化模板
 
-我们先从一个热门的待办事项应用模板开始，它包含 React 前端和 Node.js API 后端。
+我们从一个广受欢迎的待办事项应用模板开始，其中包含 React 前端和 Node.js API 后端。
 
 ```bash
 # Browse available templates
@@ -89,11 +96,11 @@ azd init --template todo-nodejs-mongo .
 
 ### 刚才发生了什么？
 - 已将模板代码下载到本地目录
-- 已创建一个 `azure.yaml` 文件，其中包含服务定义
-- 已在 `infra/` 目录中设置基础设施代码
-- 已创建环境配置
+- 创建了一个 `azure.yaml` 文件，其中包含服务定义
+- 在 `infra/` 目录中设置了基础设施代码
+- 创建了环境配置
 
-## 第 2 步：浏览项目结构
+## 步骤 2：浏览项目结构
 
 我们来看看 azd 为我们创建了什么：
 
@@ -142,7 +149,7 @@ cat azure.yaml
 head -30 infra/main.bicep
 ```
 
-## 第 3 步：自定义项目 (可选)
+## 步骤 3：自定义项目 (可选)
 
 部署之前，你可以自定义应用：
 
@@ -152,7 +159,7 @@ head -30 infra/main.bicep
 code src/web/src/layout/header.tsx
 ```
 
-进行一项简单的更改：
+进行一项简单更改：
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-这两个自定义值仅演示本地存储。原始模板不会使用 `WEBSITE_TITLE` 或 `API_VERSION`，因此它们不会改变应用。上面的显式源代码修改会更改显示的标题。
+这两个自定义值仅用于演示本地存储。原始模板不会使用 `WEBSITE_TITLE` 或 `API_VERSION`，因此它们不会改变应用。上面明确进行的源代码编辑会更改显示的标题。
 
-## 第 4 步：部署到 Azure
+## 步骤 4：部署到 Azure
 
-现在到了激动人心的部分——将所有内容部署到 Azure!
+现在开始激动人心的部分——将所有内容部署到 Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,9 +191,9 @@ azd up
 # 4. Display the application URL
 ```
 
-### 部署过程中会发生什么？
+### 部署期间会发生什么？
 
-此工作流会预配基础设施并打包/部署代码。可以通过 `workflows.up` 中的 `azure.yaml`自定义具体顺序；此模板指定先预配、再部署。不要假定所有模板都采用相同的阶段顺序。
+此工作流会预配基础设施并打包/部署代码。可以通过 `workflows.up` 在 `azure.yaml`中自定义具体顺序；此模板指定先预配再部署。不要假定所有模板的阶段顺序都相同。
 
 ### 预期输出
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## 第 5 步：测试应用
+## 步骤 5：测试应用
 
 ### 访问应用
-点击部署输出中提供的 URL，或者随时运行以下命令获取：
+单击部署输出中提供的 URL，也可以随时获取该地址：
 ```bash
 # Get application endpoints
 azd show
@@ -214,9 +221,9 @@ azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
 ### 测试待办事项应用
-1. <strong>添加待办事项</strong> - 点击“Add Todo”并输入一项任务
-2. <strong>标记为已完成</strong> - 勾选已完成的项目
-3. <strong>删除项目</strong> - 删除不再需要的待办事项
+1. <strong>添加待办事项</strong> - 单击“Add Todo”并输入任务
+2. <strong>标记为已完成</strong> - 勾选已完成的事项
+3. <strong>删除事项</strong> - 删除不再需要的待办事项
 
 ### 监视应用
 ```bash
@@ -232,7 +239,7 @@ azd monitor --live
 
 ### ✅ 验证部署
 
-继续之前，请快速完成以下检查清单，确认一切确实正常运行——不要以为“部署成功”就代表“应用可用”：
+继续之前，请完成此快速检查清单，确认所有内容确实正常运行——不要想当然地认为“部署成功”就意味着“应用可用”：
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,15 +254,15 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**满足以下条件即可确认部署正常:**
-- ✅ `azd show` 列出了可访问的终结点 URL
-- ✅ URL 可在浏览器中打开，且没有错误
+**满足以下条件即可视为部署已通过验证:**
+- ✅ `azd show` 列出可访问的终结点 URL
+- ✅ URL 可在浏览器中打开，且不会出错
 - ✅ 核心功能正常 (添加/完成/删除待办事项)
 - ✅ `azd monitor --logs` 显示收到的请求，且没有意外错误
 
-如果任一项检查未通过，请跳转到 [第 7 章：故障排除](../chapter-07-troubleshooting/README.md).
+如果任何检查未通过，请跳转到 [第 7 章：故障排除](../chapter-07-troubleshooting/README.md).
 
-## 第 6 步：进行更改并重新部署
+## 步骤 6：进行更改并重新部署
 
 我们来进行一项更改，看看更新有多简单：
 
@@ -279,9 +286,9 @@ azd deploy
 # This is much faster than 'azd up' since infrastructure already exists
 ```
 
-## 第 7 步：管理多个环境
+## 步骤 7：管理多个环境
 
-创建暂存环境，以便在生产环境部署之前测试更改：
+创建暂存环境，以便在生产环境之前测试更改：
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## 第 8 步：清理资源
+## 步骤 8：清理资源
 
-完成试验后，请清理资源以避免持续产生费用：
+完成试验后，请进行清理，以避免持续产生费用：
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,27 +329,27 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## 传统应用与 AI 驱动应用：工作流相同
+## 经典应用与 AI 应用：工作流程相同
 
-你刚刚部署了一个传统 Web 应用。但如果你想部署一个 AI 驱动的应用呢？例如，一个由 Microsoft Foundry Models 提供支持的聊天应用？
+你刚刚部署了一个传统 Web 应用。但如果要部署 AI 应用呢？比如由 Microsoft Foundry Models 支持的聊天应用？
 
-好消息是： **工作流完全相同.**
+好消息是： **工作流程完全相同.**
 
-| 步骤 | 传统待办事项应用 | AI 聊天应用 |
+| 步骤 | 经典待办事项应用 | AI 聊天应用 |
 |------|-----------------|-------------|
 | 初始化 (空目录) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| 进行身份验证 | `azd auth login` | `azd auth login` |
+| 身份验证 | `azd auth login` | `azd auth login` |
 | 部署 | `azd up` | `azd up` |
 | 监视 | `azd monitor` | `azd monitor` |
 | 清理 | `azd down --force --purge` | `azd down --force --purge` |
 
-生命周期命令相同，但先决条件有所不同。AI 模板可能需要模型访问权限、区域配额、数据引入和额外配置。部署之前请阅读其 README； `azd up` 无法提供缺失的权限或配额。
+生命周期命令相同，但先决条件不同。AI 模板可能需要模型访问权限、区域配额、数据引入和额外配置。部署前请阅读其 README； `azd up` 无法补足缺失的权限或配额。
 
-这是 azd 的核心原则： **一个工作流，适用于任何工作负载.** 你在本教程中练习的技能——初始化、部署、监视、重新部署和清理——同样适用于 AI 应用和代理。
+这是 azd 的核心原则： **一个工作流程，适用于任何工作负载.** 你在本教程中练习的技能——初始化、部署、监视、重新部署和清理——同样适用于 AI 应用和代理。
 
 ---
 
-## 你学到了什么
+## 你学到的内容
 
 恭喜! 你已成功完成：
 - ✅ 从模板初始化 azd 项目
@@ -355,7 +362,7 @@ azd down --environment staging
 ## 🎯 技能验证练习
 
 ### 练习 1：部署其他模板 (15 分钟)
-<strong>目标</strong>: 展示对 azd init 和部署工作流的掌握
+<strong>目标</strong>: 展示对 azd init 和部署工作流程的掌握程度
 
 ```bash
 # Try Python + MongoDB stack
@@ -372,9 +379,9 @@ azd down --force --purge
 ```
 
 **成功标准:**
-- [ ] 应用部署成功，没有错误
-- [ ] 可以在浏览器中访问应用 URL
-- [ ] 应用运行正常 (添加/删除待办事项)
+- [ ] 应用部署成功，且没有错误
+- [ ] 可在浏览器中访问应用 URL
+- [ ] 应用运行正常 (添加/移除待办事项)
 - [ ] 成功清理所有资源
 
 ### 练习 2：自定义配置 (20 分钟)
@@ -400,11 +407,11 @@ azd env get-value APP_TITLE
 
 **成功标准:**
 - [ ] 成功创建自定义环境
-- [ ] 已设置环境变量并可读取
-- [ ] `azd env get-value APP_TITLE` 显示 `My Custom Todo App`
-- [ ] 能够解释为何这些值不会改变原始应用，除非代码/或基础设施使用了这些值
+- [ ] 设置并可读取环境变量
+- [ ] `azd env get-value APP_TITLE` 输出 `My Custom Todo App`
+- [ ] 能够解释为何这些值不会更改原始应用，除非代码/或基础设施使用这些值
 
-### 练习 3：多环境工作流 (25 分钟)
+### 练习 3：多环境工作流程 (25 分钟)
 <strong>目标</strong>: 掌握环境管理和部署策略
 
 ```bash
@@ -442,9 +449,9 @@ azd env select staging-$(whoami) && azd down --force --purge
 
 **成功标准:**
 - [ ] 创建了两个配置不同的环境
-- [ ] 两个环境均已成功部署
-- [ ] 能够使用 `azd env select`
-- [ ] 在不同环境之间切换
+- [ ] 两个环境均成功部署
+- [ ] 能够使用以下命令在环境之间切换： `azd env select`
+- [ ] 不同环境中的环境变量各不相同
 - [ ] 成功清理两个环境
 
 ## 📊 你的进度
@@ -452,7 +459,7 @@ azd env select staging-$(whoami) && azd down --force --purge
 <strong>投入时间</strong>: ~60-90 分钟  
 <strong>掌握的技能</strong>:
 - ✅ 基于模板初始化项目
-- ✅ 预配 Azure 资源
+- ✅ Azure 资源预配
 - ✅ 应用部署工作流
 - ✅ 环境管理
 - ✅ 配置管理
@@ -552,7 +559,7 @@ azd init --template todo-python-mongo .
 - **📚 课程主页**: [AZD 初学者指南](../../README.md)
 - **📖 当前章节**: 第 1 章 - 基础与快速入门
 - **⬅️ 上一章**: [安装与设置](installation.md)
-- **➡️ 下一章**: [自带应用](bring-your-own-app.md)
+- **➡️ 下一章**: [使用你自己的应用](bring-your-own-app.md)
 - **🚀 下一章**: [第 2 章：AI 优先开发](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---

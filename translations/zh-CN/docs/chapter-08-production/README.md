@@ -1,51 +1,55 @@
-# 第8章：生产与企业模式
+# 第 8 章：生产与企业级模式
 
-**📚 课程**：[AZD初学者](../../README.md) | **⏱️ 时长**：2-3小时 | **⭐ 复杂度**：高级
+**📚 课程**: [AZD 入门](../../README.md) | **⏱时长**: 2–3 小时 | **⭐ 复杂度**: 高级
 
 ---
 
 ## 概述
 
-本章涵盖企业级部署模式、安全加固、监控以及生产AI工作负载的成本优化。
+本章介绍适用于生产环境 AI 工作负载的企业级部署模式、安全强化、监控和成本优化。
 
-这是一个架构参考，不是完整的可部署生产模板。示例省略了必须在您自己的应用中提供和测试的集成细节；阅读清单并不意味着具备生产准备状态。
+这是一份架构参考，而非完整的可部署生产模板。示例省略了必须在你自己的应用中补充并测试的集成细节；阅读检查清单并不代表已达到生产就绪状态。
 
-> **Foundry GA 更新 (2026-11-09):** 使用 `azd >= 1.37.0` 和通用可用的 `microsoft.foundry` 1.0 包用于 Foundry 工作流；评估功能单独安装。请参阅 [版本范围和迁移](production-ai-practices.md#recent-release-changes-and-fixes) 以及 [身份验证管道示例](production-ai-practices.md#cicd-pipeline-configuration)。这是文档审核，而非实时部署验证或对可选预览功能的全面 GA 状态声明。
+> **Foundry 正式发布更新 (2026-11-09):** 使用 `azd >= 1.37.0` 以及正式发布的 `microsoft.foundry` 1.0 bundle 来完成 Foundry 工作流；评估功能需单独安装。请参阅 [发布范围与迁移](production-ai-practices.md#recent-release-changes-and-fixes) 以及 [经过身份验证的流水线示例](production-ai-practices.md#cicd-pipeline-configuration)。这是一项文档审查，并非对实时部署的验证，也不表示可选预览功能均已全面正式发布。
+
+> **示例证据 (2026-12-10):** 请参阅 [azd 1.40.2 验证记录](../../examples/VALIDATION.md)
+> ，了解具体的实时应用检查及尚存差距。这些检查并不能
+> 证明已达到生产就绪状态、具备弹性，或已部署此处介绍的模式。
 
 ## 学习目标
 
-完成本章内容后，您将能够：
-- 部署多区域弹性应用
-- 实现企业安全模式
-- 配置全面监控
-- 实现大规模成本优化
-- 使用 AZD 设置 CI/CD 管道
+完成本章后，你将能够：
+- 部署具备多区域弹性的应用
+- 实施企业级安全模式
+- 配置全面的监控
+- 大规模优化成本
+- 设置 CI/使用 AZD 配置 CD 流水线
 
 ---
 
 ## 📚 课程
 
-| # | 课程 | 描述 | 时间 |
+| # | 课程 | 说明 | 时长 |
 |---|--------|-------------|------|
-| 1 | [生产级 AI 实践](production-ai-practices.md) | 企业部署模式 | 90 分钟 |
+| 1 | [生产环境 AI 实践](production-ai-practices.md) | 企业级部署模式 | 90 分钟 |
 
 ---
 
-## 🚀 生产检查清单
+## 🚀 生产环境检查清单
 
-- [ ] 多区域部署以增强弹性
-- [ ] 使用托管身份进行认证（无密钥）
+- [ ] 部署到多个区域以提高弹性
+- [ ] 使用托管标识进行身份验证 (无需密钥)
 - [ ] 使用 Application Insights 进行监控
-- [ ] 配置成本预算和警报
-- [ ] 启用安全扫描
-- [ ] 集成 CI/CD 管道
-- [ ] 制定灾难恢复计划
+- [ ] 已配置成本预算和警报
+- [ ] 已启用安全扫描
+- [ ] CI/CD 流水线集成
+- [ ] 灾难恢复计划
 
 ---
 
 ## 🏗️ 架构模式
 
-### 模式 1: 微服务 AI
+### 模式 1：微服务 AI
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### 模式 2: 事件驱动 AI
+### 模式 2：事件驱动型 AI
 
 ```mermaid
 graph LR
@@ -87,12 +91,12 @@ properties: {
 
 | 策略 | 主要限制 |
 |----------|---------|
-| 缩放到零（容器应用） | 需要合适的触发器；其他服务仍会产生费用 |
-| 开发使用消费层 | 比较所选服务的定价和工作负载 |
-| 计划缩放 | 通过支持的基础设施/自动化进行缩放 |
-| 预留/预配容量 | 仅在支持时使用；承诺可能增加空闲成本 |
+| 缩减至零 (Container Apps) | 需要合适的触发条件；其他服务仍会产生费用 |
+| 开发环境使用按消耗量计费层 | 比较所选服务的定价与工作负载 |
+| 计划式缩放 | 通过受支持的基础设施进行缩放/自动化 |
+| 预留实例/预配容量 | 仅在受支持时使用；承诺用量可能增加闲置成本 |
 
-使用带有有效开始日期、计费范围、接收者和权限的[完整预算资源模式](production-ai-practices.md#2-cost-monitoring-and-budgets)。预算发送警报；它不会限制支出。节省取决于测量的使用情况，并不保证百分比。
+使用 [完整的预算资源模式](production-ai-practices.md#2-cost-monitoring-and-budgets) 并提供有效的开始日期、计费范围、收件人和权限。预算会发送警报，但不会限制支出。节省金额取决于实测利用率，不能保证达到特定比例。
 
 ---
 
@@ -115,15 +119,15 @@ az monitor metrics list --resource <resource-id>
 
 | 方向 | 章节 |
 |-----------|---------|
-| <strong>上一章</strong> | [第7章：故障排除](../chapter-07-troubleshooting/README.md) |
-| <strong>课程完成</strong> | [课程首页](../../README.md) |
+| <strong>上一章</strong> | [第 7 章：故障排除](../chapter-07-troubleshooting/README.md) |
+| <strong>课程完成</strong> | [课程主页](../../README.md) |
 
 ---
 
 ## 📖 相关资源
 
-- [AI代理指南](../chapter-02-ai-development/agents.md)
-- [应用洞察](../chapter-06-pre-deployment/application-insights.md)
+- [AI 代理指南](../chapter-02-ai-development/agents.md)
+- [Application Insights](../chapter-06-pre-deployment/application-insights.md)
 - [多代理解决方案](../chapter-05-multi-agent/README.md)
 - [微服务示例](../../examples/microservices/README.md)
 

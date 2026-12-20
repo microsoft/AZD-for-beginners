@@ -5,7 +5,6 @@
 使用 Azure Developer CLI (azd) 部署 Python Flask CRUD API。包含源码、Dockerfile、Bicep 和部署参数。
 这是一个<strong>学习示例</strong>，不是生产就绪的 API。
 
-
 ## 你将学到的内容
 
 - 通过 azd 构建并发布容器。
@@ -28,12 +27,12 @@ flowchart LR
 ## 前提条件
 
 - [当前稳定版 azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  （审查时发布的版本：1.37.2）。
-- 用于验证的 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)。
-- 具有正在运行守护进程的 Docker；构建默认本地镜像所必需。
-- Azure 订阅、资源创建权限及容器应用区域配额。
-- 用于以下命令的 Bash（或等效的 PowerShell）。
-- 可选本地开发用 Python 3.11。
+  (审核时经过验证的版本，2026-12-10：1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 用于验证。
+- Docker，且其守护进程正在运行；默认的本地映像构建需要它。
+- Azure 订阅、创建资源和分配角色的权限，以及 Container Apps 区域配额。
+- 用于运行以下命令的 Bash (或等效的 PowerShell).
+- 用于可选本地开发的 Python 3.15。
 
 ```bash
 azd version
@@ -68,6 +67,14 @@ curl --fail-with-body "${API_URL}/health"
 服务部署，启用镜像、入口和探针端口为 8000。
 请勿删除这些部署参数。
 
+对于集成，主要的 Bicep 输入仍为 `environmentName`, `location`,
+以及可选的 `apiImage`. `main.parameters.json` 将这些绑定到 `AZURE_ENV_NAME`,
+`AZURE_LOCATION`，以及 `SERVICE_API_IMAGE_NAME` (采用引导程序回退方案).
+服务部署会使用主要输出 `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`，并 `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+使用 `API_NAME`, `API_ENDPOINT`，以及 `AZURE_RESOURCE_GROUP` 用于验证。
+无需用户提供新的凭据或预配参数。
+
 ## 验证 CRUD
 
 在同一副本保持活动状态时，按顺序运行以下命令：
@@ -89,10 +96,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-成功：POST 201，读取/PUT 200，DELETE 204 无正文，然后缺失项目为 404。
-格式错误/非对象 JSON 或空名称返回 400。
-如果请求间项目消失，检查是否重启或缩放为零；
-这是内存中的有意限制，非持久存储。
+成功：POST 201，读取操作/PUT 200、DELETE 204（无响应正文），随后缺失项返回 404。
+格式错误的/非对象 JSON、空的/非字符串名称，或非字符串描述
+会返回 400。无效请求不会创建或修改条目。
+如果某个条目在请求之间消失，请检查是否发生了重启或缩容至零；
+这是有意为之的内存存储限制，并非持久化问题。
 
 | 端点 | 方法 |
 |---|---|
@@ -116,11 +124,16 @@ Application Insights 已预配，但此 Flask 代码<strong>未做监控接入</
 运行 `azd up`。默认值为 0.5 vCPU、1 GiB，最小 0 / 最大 1 副本，及
 50 个并发请求的 HTTP 阈值。缩放为零可能产生冷启动延迟。
 
+已禁用注册表管理员密码。应用使用其
+自己的托管标识和限定到注册表范围的 `AcrPull` 分配。保留该标识
+以及角色分配，并在调整此示例时将它们与应用模块一起保留。
+环境名称最长为 25 个字符，以便生成的应用名称符合
+Container Apps 的 32 个字符限制。
+
 任意 `azd env set MAX_REPLICAS`、`API_KEY`、`LOG_LEVEL` 或
 `SCALE_TO_ZERO_TIMEOUT` 值<strong>不映射至本模板或应用</strong>。
 设置值不会自动成为运行时环境变量。
 镜像明确绑定端口 8000；如更改端口，请同时更新 Dockerfile、Bicep 入口和探针。
-
 
 ## 文件
 
@@ -144,6 +157,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +168,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+预期的源代码测试结果：五项测试通过。它们涵盖 CRUD、格式错误的 JSON、
+无变更的无效输入、健康检查和缺失路由。该镜像以非 root 用户身份运行，使用一个 Gunicorn 工作进程；除非替换进程本地字典，否则不要增加工作进程。
+进程本地字典。请参阅
+版本和 HTTP 测试指南 [版本和 HTTP 测试指南](../README.md#versions-and-local-regression-checks)
+其中包含固定版本、官方参考资料、镜像配置和真实容器测试。
 
 第一次部署后的纯代码更改，请运行 `azd deploy api`。
 Bicep 更改后，运行 `azd up` 以重新配置并部署。
@@ -208,7 +228,6 @@ def version():
   和探针是否一致。不能在 Flask 端口上探测占位符。
 - **403/权限：** 确认订阅和资源创建权限。
 - **项目消失：** 内存状态在重启/缩放到零时重置；添加数据库实现持久化行为。
-
 
 ## 清理和下一步
 

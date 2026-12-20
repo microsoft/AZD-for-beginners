@@ -1,56 +1,61 @@
-# فصل ۱: پایه و شروع سریع
+# فصل ۱: مبانی و شروع سریع
 
-**📚 دوره**: [AZD برای مبتدیان](../../README.md) | **⏱️ مدت زمان**: ۷۵-۱۲۰ دقیقه شامل اولین استقرار؛ تمرینات اضافی زمان بیشتری می‌برد | **⭐ پیچیدگی**: مبتدی
+**📚 دوره**: [AZD برای مبتدیان](../../README.md) | **⏱️ مدت‌زمان**: ۷۵ تا ۱۲۰ دقیقه، شامل نخستین استقرار؛ انجام تمرین‌های تکمیلی زمان بیشتری می‌برد | **⭐ پیچیدگی**: مبتدی
 
 ---
 
-## مرور کلی
+## نمای کلی
 
-این فصل اصول اولیه Azure Developer CLI (azd) را معرفی می‌کند. شما مفاهیم اصلی را یاد می‌گیرید، ابزارها را نصب می‌کنید و اولین برنامه خود را در Azure مستقر می‌کنید.
+این فصل مبانی Azure Developer CLI (azd) را معرفی می‌کند. مفاهیم اصلی را یاد می‌گیرید، ابزارها را نصب می‌کنید و نخستین برنامه‌تان را در Azure مستقر می‌کنید.
 
-> هدف بازبینی فرمان و پیکربندی: `azd 1.37.2` (نوامبر ۲۰۲۶). تأمین زنده Azure در زمان بازبینی اجرا نشده است.
+> **محدودهٔ بازبینی:** دستورهای فصل بر اساس `azd 1.37.2` در ماه نوامبر بازبینی شدند.
+> اعتبارسنجی نمونهٔ جداگانهٔ [نمونه در دسامبر](../../examples/VALIDATION.md) از
+> `azd 1.40.2` استفاده می‌کند و شامل بررسی‌های زندهٔ منتخب در Azure است، نه همهٔ بخش‌های درس.
 
 ## اهداف یادگیری
 
-با تکمیل این فصل، شما:
-- درک می‌کنید Azure Developer CLI چیست و چگونه با Azure CLI تفاوت دارد
-- AZD را روی پلتفرم خود نصب و پیکربندی می‌کنید
-- اولین برنامه خود را با `azd up` در Azure مستقر می‌کنید
-- منابع را با `azd down` پاکسازی می‌کنید
+با تکمیل این فصل، می‌توانید:
+- بفهمید Azure Developer CLI چیست و چه تفاوتی با Azure CLI دارد
+- AZD را روی پلتفرم خود نصب و پیکربندی کنید
+- نخستین برنامه‌تان را با `azd up`
+- منابع را با `azd down`
 
 ---
 
 ## 📚 درس‌ها
 
-| شماره | درس | توضیحات | زمان |
+| # | درس | توضیحات | زمان |
 |---|--------|-------------|------|
-| ۱ | [مبانی AZD](azd-basics.md) | مفاهیم اصلی، اصطلاحات و ساختار پروژه | ۱۵ دقیقه |
-| ۲ | [نصب و راه‌اندازی](installation.md) | راهنمای نصب مخصوص پلتفرم | ۱۰ دقیقه |
-| ۳ | [اولین پروژه شما](first-project.md) | عملی: استقرار یک برنامه وب در Azure | ۲۰ دقیقه |
-| ۴ | [افزودن برنامه خود](bring-your-own-app.md) | افزودن azd به پروژه موجود | ۱۵ دقیقه |
-| ۵ | [کانتینرهای توسعه و Codespaces](dev-containers.md) | محیط‌های تکرارشونده azd با کانتینرهای توسعه | ۱۵ دقیقه |
+| 1 | [مبانی AZD](azd-basics.md) | مفاهیم اصلی، اصطلاحات و ساختار پروژه | ۱۵ دقیقه |
+| 2 | [نصب و راه‌اندازی](installation.md) | راهنماهای نصب مخصوص هر پلتفرم | ۱۰ دقیقه |
+| 3 | [نخستین پروژهٔ شما](first-project.md) | تمرین عملی: استقرار یک برنامهٔ وب در Azure | ۲۰ دقیقه |
+| 4 | [استفاده از برنامهٔ خودتان](bring-your-own-app.md) | افزودن azd به پروژهٔ موجودتان | ۱۵ دقیقه |
+| 5 | [کانتینرهای توسعه و Codespaces](dev-containers.md) | محیط‌های azd بازتولیدپذیر با کانتینرهای توسعه | ۱۵ دقیقه |
 
 ---
 
-## ✅ شروع اینجا: اعتبارسنجی تنظیمات شما
+## ✅ از اینجا شروع کنید: راه‌اندازی‌تان را اعتبارسنجی کنید
 
-قبل از شروع، اطمینان حاصل کنید که ماشین محلی شما آماده قالب فصل ۱ است:
+پیش از شروع، مطمئن شوید که رایانهٔ محلی‌تان برای قالب فصل ۱ آماده است:
 
-**ویندوز:**
+**Windows:**
 ```powershell
 .\validate-setup.ps1
 ```
 
-**macOS / لینوکس:**
+**macOS / Linux:**
 ```bash
 bash ./validate-setup.sh
 ```
 
-اگر اسکریپت ابزارهای مفقود را گزارش داد، ابتدا آنها را رفع کنید و سپس فصل را ادامه دهید.
+اگر اسکریپت از نبود ابزارهایی خبر داد، ابتدا آن‌ها را نصب کنید و سپس فصل را ادامه دهید.
 
 ---
 
 ## 🚀 شروع سریع
+
+این فرمان‌های Bash را از ریشهٔ مخزن و درحالی‌که Docker در حال اجراست، اجرا کنید. از
+نمونهٔ محلی Flask که نگه‌داری می‌شود استفاده کنید؛ قالب‌های قدیمی todo بایگانی شده‌اند.
 
 ```bash
 # Check installation
@@ -60,44 +65,50 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+پاسخ مورد انتظار برای سلامت: HTTP 200 با `"status": "healthy"`. برای بررسی‌های
+[راهنمای نمونه](../../../../examples/container-app/simple-flask-api) CRUD را دنبال کنید.
+حذف منابع را در Azure تأیید کنید؛ از force یا purge به‌عنوان روش پیش‌فرض استفاده نکنید.
 
 ---
 
 ## ✅ معیارهای موفقیت
 
-پس از تکمیل این فصل، شما باید بتوانید:
+پس از تکمیل این فصل، باید بتوانید:
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
 
-## 🔗 ناوبری
+## 🔗 پیمایش
 
 | جهت | فصل |
 |-----------|---------|
-| **بعدی** | [فصل ۲: توسعه هوش مصنوعی-محور](../chapter-02-ai-development/README.md) |
-| **پرش به** | [فصل ۳: پیکربندی](../chapter-03-configuration/README.md) |
+| **بعدی** | [فصل ۲: توسعه با رویکرد هوش مصنوعی در اولویت](../chapter-02-ai-development/README.md) |
+| **رفتن به** | [فصل ۳: پیکربندی](../chapter-03-configuration/README.md) |
 
 ---
 
 ## 📖 منابع مرتبط
 
-- [برگه تقلب دستورات](../../resources/cheat-sheet.md)
+- [برگهٔ تقلب فرمان‌ها](../../resources/cheat-sheet.md)
 - [پرسش‌های متداول](../../resources/faq.md)
 - [واژه‌نامه](../../resources/glossary.md)
 
