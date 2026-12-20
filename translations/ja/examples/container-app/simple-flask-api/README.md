@@ -1,17 +1,17 @@
 # シンプルな Flask API — Azure Container Apps
 
-**レベル:** 初心者向け · **所要時間:** セットアップ込みで30〜45分
+**レベル:** 初級 · **所要時間:** セットアップを含めて30～45分
 
-Azure Developer CLI (azd) を使って Python Flask の CRUD API をデプロイします。ソース、Dockerfile、
-Bicep、デプロイパラメーターが含まれています。これは<strong>学習用サンプル</strong>であり、
-本番対応の API ではありません。
+Azure Developer CLI を使って Python Flask CRUD API をデプロイする (azd)。ソース、Dockerfile、
+Bicep とデプロイ パラメーターが含まれています。これは **学習用サンプルで、**, 本番環境向けではない
+API です。
 
-## 学習内容
+## 学べること
 
-- azd を使ってコンテナのビルドと公開を行う。
-- Ingress と liveness/readiness プローブを設定する。
-- CRUD のレスポンスを検証し、アプリケーションログを調査する。
-- メモリ上のデータが永続的なアプリケーションに向かない理由を理解する。
+- azd を使ってコンテナーをビルドし、公開する。
+- イングレスとライブネス/／レディネス プローブを設定する。
+- CRUD の応答を確認し、アプリケーション ログを調べる。
+- インメモリ データが永続性の必要なアプリケーションに適さない理由を理解する。
 
 ```mermaid
 flowchart LR
@@ -20,20 +20,20 @@ flowchart LR
     API -->|stdout| Logs[Container Apps / Log Analytics]
 ```
 
-**重要:** アイテムは1つのプロセス内で保持されます。デフォルトは**1つの Gunicorn ワーカー、
-0〜1 レプリカ**であり、ワーカーやレプリカ間で不整合なデータが生じることを意図的に避けています。
-アイテムは再起動、リビジョン変更、スケール・トゥ・ゼロ時に失われます。レプリカを増やすには
-共有の永続ストレージが必要です。この API には認証や認可はありません。
+**重要:** 項目は1つのプロセス内に保持されます。デフォルトは **Gunicorn ワーカー1つで、
+レプリカ数は0～1に制限され、**, ワーカー間でデータに一貫性がなくなるのを意図的に避けています/レプリカ間でも同様です。
+再起動、リビジョンの変更、またはゼロスケールで項目は失われます。レプリカ数を増やすには、
+共有の永続ストレージが必要です。この API には認証も認可もありません。
 
 ## 前提条件
 
-- [Current stable azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (レビュー時点の公開リリース: 1.37.2)。
-- 検証用の [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)。
-- デフォルトのローカルイメージビルドに必要な、デーモンが稼働している Docker。
-- Azure サブスクリプション、リソース作成権限、およびコンテナ アプリのリージョンクォータ。
-- 以下のコマンド用の Bash（または同等の PowerShell）。
-- オプションのローカル開発用の Python 3.11。
+- [azd の最新安定版](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  (レビュー時点（2026-12-10）で検証済みのリリース：1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 検証用。
+- Docker と、起動中の Docker デーモン。デフォルトのローカル イメージ ビルドに必要です。
+- Azure サブスクリプション、リソース作成およびロール割り当ての権限、Container Apps のリージョン クォータ。
+- 以下のコマンドを実行するための Bash (または同等の PowerShell).
+- ローカル開発を行う場合は Python 3.15。
 
 ```bash
 azd version
@@ -43,11 +43,11 @@ azd auth login
 az login
 ```
 
-CLI ツールは別々のログイン セッションを持ちます。両方で同じサブスクリプションを使用してください。
+CLI ツールはそれぞれ別のログイン セッションを使用します。両方で同じサブスクリプションを使用してください。
 
-## クイックスタート
+## クイック スタート
 
-リポジトリのルートから:
+リポジトリのルートから実行します：
 
 ```bash
 cd examples/container-app/simple-flask-api
@@ -59,18 +59,26 @@ API_NAME=$(azd env get-value API_NAME)
 curl --fail-with-body "${API_URL}/health"
 ```
 
-期待される結果: HTTP 200 と `"status":"healthy"`、 
-`"service":"simple-flask-api"`、および現在の UTC タイムスタンプを含む JSON。
-プロビジョニングとイメージビルドには通常数分かかります。所要時間は異なります。
+期待される結果：HTTP 200 と、以下を含む JSON： `"status":"healthy"`,
+`"service":"simple-flask-api"`および現在の UTC タイムスタンプ。
+プロビジョニングとイメージのビルドには通常数分かかります。所要時間は状況によって異なります。
 
-初期プロビジョニングはポート 80 で待ち受けるパブリックな hello-world イメージを使用します。
-`azure.yaml` はサービスデプロイ用に `infra/app/api.bicep` とそれに対応するパラメータファイルを選択し、
-イメージ、イングレス、およびプローブをポート 8000 に切り替えます。
-それらのデプロイメントパラメータを削除しないでください。
+初回のプロビジョニングでは、ポート80でリッスンする公開 hello-world イメージを使用します。
+`azure.yaml` を選択し `infra/app/api.bicep` と対応するパラメーター ファイルを選択して
+サービスをデプロイします。これにより、イメージ、イングレス、プローブがポート8000用に切り替わります。
+これらのデプロイ パラメーターを削除しないでください。
+
+統合に使用する主要な Bicep 入力は引き続き `environmentName`, `location`,
+で、オプションの `apiImage`. `main.parameters.json` はこれらを `AZURE_ENV_NAME`,
+`AZURE_LOCATION`に設定し、 `SERVICE_API_IMAGE_NAME` (はブートストラップ時のフォールバックとします。).
+サービスのデプロイでは主要な出力の `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`と `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+を使用して `API_NAME`, `API_ENDPOINT`および `AZURE_RESOURCE_GROUP` 検証します。
+新たにユーザーが指定する認証情報やプロビジョニング パラメーターはありません。
 
 ## CRUD の検証
 
-同じレプリカがアクティブな間に、以下を順に実行してください:
+同じレプリカがアクティブな間に、以下を順番に実行します：
 
 ```bash
 # Create: HTTP 201; note the returned id (1 for a fresh process).
@@ -89,17 +97,18 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-成功: POST は 201、読み取り/PUT は 200、DELETE は本文なしで 204、その後アイテムが見つからず 404。
-不正な形式の JSON や非オブジェクト、または空の名前は 400 を返します。
-リクエスト間でアイテムが消えた場合は、再起動またはスケール・トゥ・ゼロを確認してください;
-これは意図的なメモリ内制限によるもので、永続化されていません。
+成功時：POST は201、読み取りは/PUT は200、DELETE は本文なしで204、その後、存在しない項目へのアクセスは404です。
+不正な形式の/オブジェクト以外の JSON、空の/文字列以外の名前、または文字列以外の説明
+は400を返します。不正なリクエストによって項目が作成または変更されることはありません。
+リクエスト間で項目が消えた場合は、再起動またはゼロスケールを確認してください。
+これは意図的なインメモリの制約であり、永続化の問題ではありません。
 
 | エンドポイント | メソッド |
 |---|---|
 | `/` | GET — サービス情報 |
 | `/health` | GET — ライブネス/レディネス |
-| `/api/items` | GET, POST |
-| `/api/items/{id}` | GET, PUT, DELETE |
+| `/api/items` | GET、POST |
+| `/api/items/{id}` | GET、PUT、DELETE |
 
 ## ログと構成
 
@@ -107,20 +116,26 @@ curl -i "${API_URL}/api/items/1"
 az containerapp logs show --name "$API_NAME" --resource-group "$RG_NAME" --follow
 ```
 
-期待されるもの: Gunicornの起動、リクエストアクセスログ、アプリケーションメッセージ。
-`azd monitor --logs` はポータルビューを開きます。端末へのストリーム出力は行いません。
-Application Insightsはプロビジョニングされていますが、**このFlaskコードによる計測は行われていません**；
-stdoutログはContainer Apps/Log Analyticsを利用してください。
+期待される内容：Gunicorn の起動、リクエストのアクセス ログ、アプリケーション メッセージ。
+`azd monitor --logs` を実行するとポータルのビューが開きます。ターミナルへのストリーミングではありません。
+Application Insights はプロビジョニングされていますが、 **この Flask コードでは計装されていません**;
+標準出力ログには Container Apps の/Log Analytics を使用してください。
 
-CPU/メモリ、レプリカの制限、スケールルールを設定するには`infra/app/api.bicep`を編集し、その後
-`azd up` を実行します。デフォルトは0.5 vCPU、1 GiB、最小0/最大1レプリカ、HTTPしきい値は同時リクエスト50です。スケールトゥゼロはコールドスタートのレイテンシを追加する可能性があります。
+を編集して `infra/app/api.bicep` CPU、/メモリ、レプリカの上限、またはスケール ルールを変更し、その後
+を実行します `azd up`。デフォルトは0.5 vCPU、1 GiB、最小レプリカ数0 / 最大レプリカ数1、
+HTTP のしきい値は同時リクエスト50件です。ゼロスケールによりコールド スタートの遅延が発生することがあります。
 
+レジストリ管理者パスワードは無効になっています。アプリは
+独自のマネージド ID と、レジストリにスコープされた `AcrPull` 割り当てを使用して、プライベート イメージをプルします。
+この例を応用する場合も、ID とロール割り当てはアプリ モジュールに含めてください。
+生成されるアプリ名が
+Container Apps の32文字制限に収まるよう、環境名は25文字までに制限されています。
 
-任意の `azd env set MAX_REPLICAS`、`API_KEY`、`LOG_LEVEL`、または
-`SCALE_TO_ZERO_TIMEOUT` の値は<strong>このテンプレートやアプリにはワイヤリングされていません</strong>。
-値を設定しても自動的にランタイム環境変数になるわけではありません。
-イメージはポート8000に明示的にバインドしています。ポートを変更する場合は、Dockerfile、Bicepのイングレス、およびプローブを一緒に更新してください。
-
+任意の `azd env set MAX_REPLICAS`, `API_KEY`, `LOG_LEVEL`または
+`SCALE_TO_ZERO_TIMEOUT` の値は、 **このテンプレートやアプリには接続されていません。**.
+値を設定しても、自動的にランタイム環境変数になるわけではありません。
+イメージはポート8000に明示的にバインドします。ポートを変更する場合は Dockerfile、Bicep のイングレス、プローブを
+まとめて更新してください。
 
 ## ファイル
 
@@ -138,32 +153,39 @@ src/requirements.txt
 
 ## ローカル開発
 
-この例のディレクトリから:
+このサンプルのディレクトリから実行します：
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
-他のターミナルで `http://localhost:8000/health` とCRUDエンドポイントをテストします。
-または実際のイメージをビルドして実行します:
+別のターミナルでテストします： `http://localhost:8000/health` と CRUD エンドポイントを。
+または、実際のイメージをビルドして実行します：
 
 ```bash
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
 
-初回デプロイ後のコードのみの変更には `azd deploy api` を実行します。
-Bicepの変更には `azd up` を実行して再プロビジョニングおよびデプロイします。
+期待されるソース テストの結果：5つのテストが成功します。CRUD、不正な JSON、
+データを変更しない不正な入力、ヘルス チェック、存在しないルートをテストします。イメージは
+非 root ユーザーとして1つの Gunicorn ワーカーで実行されます。プロセス内の辞書を置き換えずに
+ワーカー数を増やさないでください。 [バージョンと HTTP テストのガイド](../README.md#versions-and-local-regression-checks)
+には、固定されたリリース、公式リファレンス、ミラー構成、実際のコンテナーでのテストが記載されています。
+
+初回デプロイ後にコードのみを変更した場合は、次を実行します： `azd deploy api`.
+Bicep を変更した場合は、次を実行します： `azd up` 再プロビジョニングしてデプロイします。
 
 ## 実践演習
 
-### 1. 入力拒否の検証
+### 1. 入力の拒否を検証する
 
-**開始点:** 上記の `API_URL` にデプロイされたAPI。
-**目標:** APIが無効なJSON構造や名前の欠如を拒否することを検証する。
+**開始点:** デプロイ済み API、 `API_URL` 上記を参照。
+**目標:** API が不正な JSON の形式と、名前の欠落を拒否することを確認する。
 
 ```bash
 curl -i -X POST "${API_URL}/api/items" \
@@ -172,13 +194,13 @@ curl -i -X POST "${API_URL}/api/items" \
   -H "Content-Type: application/json" -d '{"name":""}'
 ```
 
-**成功基準/解決法:** どちらも500ではなく400とJSONのエラーを返すこと。
-**よくある問題:** JSONコンテントタイプヘッダーを省略すること。
+**成功条件 / 解答:** どちらも500ではなく、JSON エラーを含む400を返す。
+**よくある問題:** JSON の Content-Type ヘッダーを省略している。
 
-### 2. 読み取り専用バージョンエンドポイントを追加
+### 2. 読み取り専用のバージョン エンドポイントを追加する
 
-**開始点:** `src/app.py`。**目標:** APIを拡張して再デプロイ。
-`if __name__ == '__main__':` ブロックの前にこれを追加してください：
+**開始点:** `src/app.py`. **目標:** API を拡張して再デプロイする。
+次のブロックの前に、以下を追加します： `if __name__ == '__main__':` ブロック：
 
 ```python
 @app.route('/version', methods=['GET'])
@@ -186,29 +208,29 @@ def version():
     return jsonify({'version': '1.0.0'})
 ```
 
-`azd deploy api` を実行し、その後 `curl --fail-with-body "${API_URL}/version"` を実行します。
-**成功基準：** HTTP 200 と `{"version":"1.0.0"}`。
-**よくある問題:** ブロッキングな `app.run()` 呼び出しの後にルートを置くこと。 
-`python src/app.py` を使ったテストです。
+を実行し、 `azd deploy api`を実行します。その後 `curl --fail-with-body "${API_URL}/version"`.
+**成功条件:** HTTP 200 と `{"version":"1.0.0"}`.
+**よくある問題:** ブロッキング処理の後にルートを配置してしまうこと `app.run()` 次を使って
+テストする場合。 `python src/app.py`.
 
-### 知識チェックポイント
+### 理解度チェック
 
-なぜ1つのワーカーでは耐久性のあるデータに不十分なのか？それは、たとえ1つのプロセスでも再起動時に
-辞書を失うからです。製品版では永続的な共有ストレージ、
-認証、認可、マイグレーション、テスト、および運用監視が必要です。
+なぜワーカーが1つだけでは永続的なデータを扱えないのでしょうか？1つのプロセスでも、再起動すると
+その辞書が失われるためです。本番環境向けのバージョンには、永続的な共有ストレージ、
+認証、認可、マイグレーション、テスト、運用監視が必要です。
 
 ## コストとトラブルシューティング
 
-これは保証されたゼロ円のデプロイメントではありません：Basic レジストリとログのストレージ/取り込みは
-アプリのコンピュートがゼロでも料金が発生する場合があります。ご利用の地域の
-[pricing calculator](https://azure.microsoft.com/pricing/calculator/) をご利用ください。
+これは保証された $ゼロコストのデプロイではありません。Basic レジストリとログ ストレージの/取り込みには、
+アプリのコンピューティングがゼロでも料金が発生する場合があります。お使いのリージョンの
+[料金計算ツール](https://azure.microsoft.com/pricing/calculator/) を利用してください。
 
-- **Docker ビルド失敗：** `docker info`、ネットワークアクセス、依存関係を確認してください。
-- **正常でないアプリ：** コンソール/システムログを確認し、イメージポート、イングレス、
-  およびプローブが一致していることを確認してください。プレースホルダーは Flask ポートでプローブされてはなりません。
-- **403/権限：** サブスクリプションおよびリソース作成の権限を確認してください。
-- **アイテムが消える：** メモリ内の状態は再起動やスケールゼロでリセットされます。永続的な動作にはデータベースを追加してください。
-  を追加してください。
+- **Docker ビルドの失敗:** 次を確認してください： `docker info`ネットワーク アクセスと依存関係。
+- **アプリが正常でない:** コンソール ログと/システム ログを調べ、イメージのポート、イングレス、
+  プローブの設定が一致していることを確認します。Flask のポートにプレースホルダーをプローブしてはいけません。
+- **403/権限:** サブスクリプションとリソース作成の権限を確認してください。
+- **項目が消える:** 再起動するとインメモリの状態がリセットされ、/ゼロスケールでも同様です。データベースを追加してください
+  永続的に動作させるには。
 
 ## クリーンアップと次のステップ
 
@@ -216,11 +238,11 @@ def version():
 azd down
 ```
 
-削除プロンプトを確認し、専用のリソースグループが削除されたことを確認してください。
-関連しないデータを含むリソースグループに対して破壊的なクリーンアップは行わないでください。
+削除の確認プロンプトを確認し、専用のリソース グループが削除されたことを確かめてください。
+無関係なデータを含むリソース グループに対して、破壊的なクリーンアップを実行しないでください。
 
-[次へ: データベース アプリ](../../../../../examples/database-app) · [マイクロサービス](../../../../../examples/container-app/microservices) ·
-[コンテナーの概要](../README.md) · [コースホーム](../../../README.md) ·
+[次へ：データベース アプリ](../../../../../examples/database-app) · [マイクロサービス](../../../../../examples/container-app/microservices) ·
+[コンテナーの概要](../README.md) · [コース ホーム](../../../README.md) ·
 [問題を報告する](https://github.com/microsoft/AZD-for-beginners/issues)
 
 ---

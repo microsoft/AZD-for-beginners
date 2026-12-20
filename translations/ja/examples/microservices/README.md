@@ -14,10 +14,8 @@ cd examples/container-app/microservices
 
 その後、リンクされたREADMEに従って前提条件、展開、検証、ローカル開発、実習、費用、およびクリーンアップを行ってください。
 
-
 注文、ユーザー、通知、データベース、およびメッセージングサービスは拡張のアイデアであり、
 このリポジトリに含まれる実装ではありません。
-
 
 - [前へ: シンプルな Flask API](../../../../examples/container-app/simple-flask-api)
 - [次へ: データベースアプリ](../../../../examples/database-app)

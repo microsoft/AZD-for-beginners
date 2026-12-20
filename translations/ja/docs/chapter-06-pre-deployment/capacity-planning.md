@@ -1,54 +1,54 @@
 # 容量計画 - Azure リソースの可用性と制限
 
 **章のナビゲーション:**
-- **📚 コースホーム**: [AZD For Beginners](../../README.md)
-- **📖 現在の章**: 第6章 - 展開前の検証と計画
-- **⬅️ 前の章**: [第5章: マルチエージェントAIソリューション](../../examples/retail-scenario.md)
-- **➡️ 次の章**: [SKU選択](sku-selection.md)
+- **📚 コースのホーム**: [AZD For Beginners](../../README.md)
+- **📖 現在の章**: 第6章 - デプロイ前の検証と計画
+- **⬅️ 前の章**: [第5章: マルチエージェント AI ソリューション](../../examples/retail-scenario.md)
+- **➡️ 次へ**: [SKU の選択](sku-selection.md)
 - **🚀 次の章**: [第7章: トラブルシューティング](../chapter-07-troubleshooting/common-issues.md)
 
 ## はじめに
 
-この包括的なガイドは、Azure Developer CLI を使用して展開する前に Azure リソースの容量を計画し、検証する方法を支援します。クォータ、可用性、およびリージョンごとの制限を評価して、成功するデプロイメントを保証しながらコストとパフォーマンスを最適化する方法を学びます。異なるアプリケーションアーキテクチャやスケーリングシナリオのための容量計画技術を習得しましょう。
+この包括的なガイドでは、Azure Developer CLI を使用してデプロイする前に、Azure リソースの容量を計画し、検証する方法を説明します。クォータ、可用性、リージョンの制限を評価し、コストとパフォーマンスを最適化しながら、デプロイを確実に成功させる方法を学びます。さまざまなアプリケーションアーキテクチャやスケーリングシナリオに対応した容量計画の手法を習得しましょう。
 
 ## 学習目標
 
-このガイドを完了することで、以下が可能になります:
-- Azure のクォータ、制限、および地域ごとの可用性制約の理解
-- 展開前のリソースの利用可能性と容量を確認する技術の習得
-- 自動化された容量検証と監視戦略の実装
-- 適切なリソースサイズとスケーリングを考慮したアプリケーション設計
-- インテリジェントな容量計画によるコスト最適化戦略の適用
-- クォータ使用量とリソース可用性のアラートと監視の設定
+このガイドを完了すると、次のことができるようになります。
+- Azure のクォータ、制限、リージョン別の可用性制約を理解する
+- デプロイ前にリソースの可用性と容量を確認する手法を習得する
+- 容量検証と監視の自動化戦略を実装する
+- 適切なリソースのサイズ設定とスケーリングを考慮したアプリケーションを設計する
+- インテリジェントな容量計画を通じてコスト最適化戦略を適用する
+- クォータの使用状況とリソースの可用性に関するアラートと監視を構成する
 
 ## 学習成果
 
-完了後、以下が可能になります:
-- 展開前に Azure リソースの容量要件を評価し、検証する
-- 容量確認およびクォータ監視のための自動化スクリプトを作成する
-- 地域およびサブスクリプションの制限を考慮したスケーラブルなアーキテクチャを設計する
-- 異なるワークロードタイプに適した費用対効果の高いリソースサイズ戦略を実施する
-- 容量関連の問題に対するプロアクティブな監視とアラート設定を行う
-- 適切な容量配分を伴うマルチリージョン展開を計画する
+完了すると、次のことができるようになります。
+- デプロイ前に Azure リソースの容量要件を評価し、検証する
+- 容量確認とクォータ監視の自動スクリプトを作成する
+- リージョンとサブスクリプションの制限を考慮したスケーラブルなアーキテクチャを設計する
+- さまざまなワークロードの種類に応じた、費用対効果の高いリソースのサイズ設定戦略を実装する
+- 容量関連の問題を事前に監視し、アラートを構成する
+- 適切に容量を分散したマルチリージョンデプロイを計画する
 
-## なぜ容量計画が重要なのか
+## 容量計画が重要な理由
 
-> **範囲:** これらの Bash の例は Azure CLI、`jq`、および選択されたサブスクリプションを必要とします。これらは公開されている提供内容とクォータを調査しますが、物理的な容量の証明やリソースの予約は行いません。スニペットはご自身のプロジェクトで保存・適応してください。以下のスクリプト/設定ファイル名は例であり、チェックインされた成果物ではありません。VM のクォータは Container Apps、App Service、または Azure OpenAI のクォータを含みません。
+> **対象範囲:** これらの Bash の例では、Azure CLI、 `jq`、および選択済みのサブスクリプションが必要です。公開されているサービスとクォータを調べるものであり、物理的な容量を証明したり、リソースを予約したりするものではありません。/保存して/スニペットはご自身のプロジェクトに合わせて調整してください。以下のスクリプト設定ファイル名は例であり、リポジトリに含まれる成果物ではありません。VM クォータは Container Apps、App Service、Azure OpenAI のクォータを対象としていません。
 
-アプリケーションを展開する前に、以下を確認する必要があります:
-- <strong>必要なリソースに十分なクォータがあること</strong>
-- <strong>ターゲットリージョンでのリソースの可用性</strong>
-- <strong>サブスクリプションタイプに応じたサービス層の可用性</strong>
-- <strong>予想されるトラフィックに対応できるネットワーク容量</strong>
-- <strong>適切なサイズ設定によるコスト最適化</strong>
+アプリケーションをデプロイする前に、次の点を確認する必要があります。
+- <strong>十分なクォータ</strong> 必要なリソースに対して
+- <strong>リソースの可用性</strong> 対象リージョンで
+- <strong>サービス階層の可用性</strong> サブスクリプションの種類に応じて
+- <strong>ネットワーク容量</strong> 想定されるトラフィックに対して
+- <strong>コストの最適化</strong> 適切なサイズ設定によって
 
-## 📊 Azure クォータと制限の理解
+## 📊 Azure のクォータと制限を理解する
 
 ### 制限の種類
-1. <strong>サブスクリプションレベルのクォータ</strong> - サブスクリプションごとの最大リソース数
-2. <strong>リージョンクォータ</strong> - リージョンごとの最大リソース数
-3. <strong>リソース固有の制限</strong> - 個々のリソースタイプに対する制限
-4. <strong>サービス層の制限</strong> - サービスプランに基づく制限
+1. <strong>サブスクリプションレベルのクォータ</strong> - サブスクリプションごとのリソース数の上限
+2. <strong>リージョンクォータ</strong> - リージョンごとのリソース数の上限
+3. <strong>リソース固有の制限</strong> - 個々のリソースの種類ごとの制限
+4. <strong>サービス階層の制限</strong> - サービスプランに基づく制限
 
 ### 一般的なリソースクォータ
 ```bash
@@ -60,9 +60,9 @@ az network list-usages --location eastus2 --output table
 az storage account show-usage --location eastus2 --output table
 ```
 
-## 展開前の容量確認
+## デプロイ前の容量確認
 
-### 自動化された容量検証スクリプト
+### 容量検証の自動スクリプト
 ```bash
 #!/bin/bash
 # capacity-check.sh - Validate Azure capacity before deployment
@@ -248,7 +248,7 @@ check_container_apps_capacity() {
 }
 ```
 
-## 📍 リージョン別の可用性検証
+## 📍 リージョンの可用性検証
 
 ### リージョンごとのサービス可用性
 ```bash
@@ -283,9 +283,9 @@ for service in appservice containerapp postgres cosmosdb; do
 done
 ```
 
-### リージョン選択の検討（例示）
+### リージョン選択に関する考察 (例示)
 
-以下のラベルは調査のためのプロンプトであり、価格、ハードウェア、コンプライアンスのランキングを検証したものではありません。現在の地域別価格と測定された遅延を比較してください。GDPR は特定のドイツリージョンを要求していません。居住地、サービス機能、および組織／法的要件を総合的に評価する必要があります。
+以下のラベルは調査のためのヒントであり、価格、ハードウェア、コンプライアンスに関する検証済みのランキングではありません。現在のリージョン別価格と実測レイテンシを比較してください。GDPR は特定のドイツリージョンを必須としていません。データの所在地、サービス機能、組織の/法的要件を総合的に評価する必要があります。
 ```bash
 # Recommend optimal regions based on requirements
 recommend_region() {
@@ -406,9 +406,9 @@ recommend_sku() {
 }
 ```
 
-## 🚀 自動化されたプレフライトチェック
+## 🚀 自動化されたデプロイ前チェック
 
-### 包括的なプレフライトスクリプト
+### 包括的なデプロイ前チェック用スクリプト
 ```bash
 #!/bin/bash
 # preflight-check.sh - Complete pre-deployment validation
@@ -622,7 +622,7 @@ echo "  2. Monitor deployment progress"
 echo "  3. Verify application health post-deployment"
 ```
 
-### 設定ファイルテンプレート
+### 構成ファイルのテンプレート
 ```json
 {
   "requirements": {
@@ -656,9 +656,9 @@ echo "  3. Verify application health post-deployment"
 }
 ```
 
-## 📈 展開中の容量監視
+## 📈 デプロイ中の容量監視
 
-### リアルタイム容量監視
+### リアルタイムの容量監視
 ```bash
 # Monitor capacity during deployment
 monitor_deployment_capacity() {
@@ -693,7 +693,7 @@ monitor_deployment_capacity() {
 
 ## 🔗 AZD との統合
 
-### azure.yaml にプレフライトフックを追加
+### azure.yaml にデプロイ前フックを追加する
 ```yaml
 # azure.yaml
 hooks:
@@ -714,38 +714,38 @@ hooks:
 
 ## ベストプラクティス
 
-1. <strong>常に新しいリージョンに展開する前に容量を確認する</strong>
-2. **クォータ使用量を定期的に監視し、予期せぬ事態を防ぐ**
-3. <strong>将来の容量ニーズを見越して成長計画を立てる</strong>
-4. <strong>コスト見積もりツールを使って請求ショックを回避する</strong>
-5. <strong>チーム向けに容量要件を文書化する</strong>
-6. **CI/CD パイプラインで容量検証を自動化する**
-7. <strong>リージョン間フェイルオーバーの容量要件を考慮する</strong>
+1. <strong>必ず容量チェックを実行する</strong> 新しいリージョンにデプロイする前に
+2. <strong>クォータの使用状況を定期的に監視する</strong> 予期せぬ問題を避けるために
+3. <strong>将来の拡大を計画する</strong> 今後必要となる容量を確認して
+4. <strong>コスト見積もりツールを使用する</strong> 請求額の急増を避けるために
+5. <strong>容量要件を文書化する</strong> チームのために
+6. <strong>容量検証を自動化する</strong> CI/CD パイプラインで
+7. <strong>リージョン間のフェールオーバーを検討する</strong> ための容量要件
 
 ## 次のステップ
 
-- [SKU選択ガイド](sku-selection.md) - 最適なサービス層の選択
-- [プレフライトチェック](preflight-checks.md) - 自動検証スクリプト
-- [チートシート](../../resources/cheat-sheet.md) - クイックリファレンスコマンド
+- [SKU 選択ガイド](sku-selection.md) - 最適なサービス階層を選択する
+- [デプロイ前チェック](preflight-checks.md) - 自動検証スクリプト
+- [チートシート](../../resources/cheat-sheet.md) - コマンドのクイックリファレンス
 - [用語集](../../resources/glossary.md) - 用語と定義
 
-## 追加リソース
+## その他のリソース
 
-- [Azure サブスクリプション制限](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits)
-- [Azure 価格計算ツール](https://azure.microsoft.com/pricing/calculator/)
-- [Azure コスト管理](https://learn.microsoft.com/en-us/azure/cost-management-billing/)
-- [Azure 地域可用性](https://azure.microsoft.com/global-infrastructure/services/)
+- [Azure サブスクリプションの制限](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits)
+- [Azure 料金計算ツール](https://azure.microsoft.com/pricing/calculator/)
+- [Azure Cost Management](https://learn.microsoft.com/en-us/azure/cost-management-billing/)
+- [Azure リージョン別の可用性](https://azure.microsoft.com/global-infrastructure/services/)
 
 ---
 
 <strong>ナビゲーション</strong>
 - <strong>前のレッスン</strong>: [デバッグガイド](../chapter-07-troubleshooting/debugging.md)
 
-- <strong>次のレッスン</strong>: [SKU選択](sku-selection.md)
+- <strong>次のレッスン</strong>: [SKU の選択](sku-selection.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責事項：
-本書は AI 翻訳サービス「[Co-op Translator](https://github.com/Azure/co-op-translator)」を用いて翻訳されました。正確性には努めていますが、自動翻訳には誤りや不正確さが含まれる可能性があることをご了承ください。原文（原言語）の文書が正式な情報源と見なされます。重要な情報については、専門の人による翻訳をお勧めします。本翻訳の利用に起因するいかなる誤解や解釈の相違についても、当方は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
