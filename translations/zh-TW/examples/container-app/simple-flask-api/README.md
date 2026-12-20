@@ -28,12 +28,12 @@ flowchart LR
 ## 先決條件
 
 - [目前穩定版 azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (審查時發布版本：1.37.2)。
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 用於驗證。
-- Docker 及其守護程序運行中；為預設本地映像建構所需。
-- Azure 訂閱、資源建立權限，以及 Container Apps 區域配額。
-- 用於以下指令的 Bash（或相等的是 PowerShell）。
-- 選用本地開發的 Python 3.11。
+  (審查時已驗證的版本，2026-12-10：1.40.1).
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 供驗證使用。
+- Docker，且其 daemon 必須正在執行；預設的本機映像建置需要它。
+- Azure 訂用帳戶、建立資源與指派角色的權限，以及 Container Apps 區域配額。
+- 用於執行下列命令的 Bash (或相當的 PowerShell).
+- 用於選擇性本機開發的 Python 3.15。
 
 ```bash
 azd version
@@ -68,6 +68,14 @@ curl --fail-with-body "${API_URL}/health"
 進行服務部署，切換映像、入口與探測為 8000 埠。
 請勿刪除這些部署參數。
 
+為了整合，主要的 Bicep 輸入仍是 `environmentName`, `location`,
+以及選用的 `apiImage`. `main.parameters.json` 會將這些繫結至 `AZURE_ENV_NAME`,
+`AZURE_LOCATION`，以及 `SERVICE_API_IMAGE_NAME` (並使用 bootstrap 後援值).
+服務部署會使用主要輸出 `AZURE_CONTAINER_ENVIRONMENT_ID`,
+`AZURE_CONTAINER_REGISTRY_NAME`，以及 `AZURE_CONTAINER_REGISTRY_ENDPOINT`.
+使用 `API_NAME`, `API_ENDPOINT`，以及 `AZURE_RESOURCE_GROUP` 進行驗證。
+沒有新增由使用者提供的憑證或佈建參數。
+
 ## 驗證 CRUD
 
 在相同副本持續運作時，依序執行下列指令：
@@ -89,10 +97,11 @@ curl -i -X DELETE "${API_URL}/api/items/1"
 curl -i "${API_URL}/api/items/1"
 ```
 
-成功：POST 201，讀取/PUT 200，DELETE 204 無內容，接著缺少項目回傳 404。
-格式錯誤/非物件 JSON 或空名稱回傳 400。
-若項目於請求間消失，請檢查是否重新啟動或縮減至零；
-此為刻意的記憶體限制，非持久化行為。
+成功：POST 201、讀取/PUT 200、DELETE 204（無回應本文），接著缺少項目時為 404。
+格式錯誤的/非物件 JSON、空的/非字串名稱，或非字串描述
+會回傳 400。無效的請求不會建立或修改項目。
+如果項目在請求之間消失，請檢查是否發生重新啟動或縮減至零（scale-to-zero）；
+這是刻意採用的記憶體內限制，並非持久性問題。
 
 | 端點 | 方法 |
 |---|---|
@@ -116,11 +125,16 @@ az containerapp logs show --name "$API_NAME" --resource-group "$RG_NAME" --follo
 執行 `azd up`。預設值為 0.5 vCPU，1 GiB，最小 0 / 最大 1 副本，
 HTTP 閾值為 50 同時請求。縮減至零可能增加冷啟動延遲。
 
+已停用登錄管理員密碼。應用程式會使用其
+自己的受控識別，以及範圍限定於容器登錄的 `AcrPull` 指派。請將識別
+和角色指派與應用程式模組一併保留，以便調整此範例。
+環境名稱最多只能有 25 個字元，讓產生的應用程式名稱符合
+Container Apps 的 32 個字元限制。
+
 任意 `azd env set MAX_REPLICAS`、`API_KEY`、`LOG_LEVEL` 或
 `SCALE_TO_ZERO_TIMEOUT` 值 <strong>不與此範本或應用綁定</strong>。
 設定值不會自動作為執行時環境變數。
 映像明確綁定 8000 埠，若改變埠號須同時更新 Dockerfile、Bicep 入口與探測。
-
 
 ## 檔案
 
@@ -144,6 +158,7 @@ src/requirements.txt
 python -m venv .venv
 source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r src/requirements.txt
+python -m unittest discover -s src -p 'test_app.py' -v
 python src/app.py
 ```
 
@@ -154,6 +169,12 @@ python src/app.py
 docker build -t flask-api:local ./src
 docker run --rm -p 8000:8000 flask-api:local
 ```
+
+預期的來源測試結果：五項測試通過。涵蓋 CRUD、格式錯誤的 JSON、
+無效輸入不會造成變更、健康檢查及缺少的路由。此映像以非 root 使用者執行，並使用一個 Gunicorn 工作程序；除非替換
+程序本機字典，否則請勿增加工作程序。請參閱
+以取得 [版本與 HTTP 測試指南](../README.md#versions-and-local-regression-checks)
+固定版本、官方參考資料、鏡像站設定及實際容器測試。
 
 在首次部署後，僅對代碼變更執行 `azd deploy api`。
 對 Bicep 變更，執行 `azd up` 重新佈建並部署。
@@ -195,7 +216,6 @@ def version():
 
 為什麼只有一個工作程序不足以保存持久數據？因為即使是一個進程在重新啟動時也會丟失其字典。
 生產版本需要持久的共享存儲、身份驗證、授權、遷移、測試和運維監控。
-
 
 ## 成本與故障排除
 

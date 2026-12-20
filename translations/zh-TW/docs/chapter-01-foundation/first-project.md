@@ -1,52 +1,59 @@
-# 你的第一個專案 - 實作教程
+# 您的第一個專案－實作教學
 
-**章節導航：**
-- **📚 課程首頁**: [AZD 入門](../../README.md)
-- **📖 目前章節**: 第1章 - 基礎與快速開始
+**章節導覽:**
+- **📚 課程首頁**: [AZD For Beginners](../../README.md)
+- **📖 目前章節**: 第 1 章－基礎與快速入門
 - **⬅️ 上一章**: [安裝與設定](installation.md)
-- **➡️ 下一章**: [自備應用程式](bring-your-own-app.md)
-- **🚀 下一個章節**: [第2章：AI優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+- **➡️ 下一章**: [使用您自己的應用程式](bring-your-own-app.md)
+- **🚀 下一章**: [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
-## 介紹
+## 簡介
 
-歡迎使用你的第一個 Azure Developer CLI 專案！你將部署一個包含 React 前端、Node.js API 和 Azure Cosmos DB 的待辦事項應用程式。此範本保留了歷史名稱 `todo-nodejs-mongo`；其目前基礎架構使用 Cosmos DB 作為 NoSQL 資料庫，因此請檢視下載的 README 與 `infra/`，而不是僅從名稱推斷資料庫 API。
+歡迎開始您的第一個 Azure Developer CLI 專案! 您將部署一個待辦事項應用程式，其中包含 React 前端、Node.js API 和 Azure Cosmos DB。此範本保留了歷史名稱 `todo-nodejs-mongo`；目前的基礎結構使用 Cosmos DB for NoSQL，因此請檢視下載的 README 和 `infra/` 而不是根據名稱推斷資料庫 API。
 
-> 根據 `azd 1.37.2` 及 2026 年 11 月的公開範本進行檢視。以下範例使用 Bash；JSON 擷取亦需 `jq`。Azure 部署會產生費用，且在本次檢視期間未實際執行部署。
+> 本內容已依據 `azd 1.37.2` 以及 2026 年 11 月的公開範本進行檢閱。以下範例使用 Bash；JSON 擷取也需要 `jq`。Azure 部署會產生費用，且本次檢閱期間並未執行部署。
+
+> **已封存範本注意事項 (2026-12-10):** 外部 `todo-*` 存放庫
+> 此歷史教學使用的，目前已封存。其相依性/執行階段
+> 相容性未經本課程目前的範例測試驗證。若要進行
+> 維護中的首次部署，請參閱
+> [本機 Flask API 教學](../../examples/container-app/simple-flask-api/README.md).
+> 請勿將下方較舊的範本命令視為目前建議的做法。
 
 ## 學習目標
 
-完成本教程後，你將能：
-- 精通使用範本進行 azd 專案初始化流程
-- 理解 Azure Developer CLI 專案結構與設定檔
-- 執行完整應用程式部署及基礎架構配置於 Azure
+完成本教學後，您將能夠：
+- 熟悉使用範本初始化 azd 專案的工作流程
+- 了解 Azure Developer CLI 專案結構與設定檔
+- 執行完整的應用程式部署至 Azure，並佈建基礎結構
 - 實作應用程式更新與重新部署策略
-- 管理多重環境以支援開發與測試
-- 套用資源清理與成本管理實務
+- 管理多個開發與預備環境
+- 運用資源清除與成本管理實務
 
 ## 學習成果
 
-完成後，你將能：
-- 獨立從範本初始化與配置 azd 專案
-- 有效導航並修改 azd 專案架構
-- 透過單一指令部署全端應用程式至 Azure
-- 排解常見部署問題及驗證錯誤
-- 管理多個 Azure 環境以配合不同部署階段
-- 實作持續部署流程以更新應用程式
+完成後，您將能夠：
+- 獨立使用範本初始化及設定 azd 專案
+- 有效瀏覽及修改 azd 專案結構
+- 使用單一命令將完整堆疊應用程式部署至 Azure
+- 診斷常見部署問題與驗證問題
+- 管理不同部署階段所需的多個 Azure 環境
+- 為應用程式更新實作持續部署工作流程
 
-## 開始之前
+## 開始使用
 
-### 先決條件清單
+### 先決條件檢查清單
 - ✅ 已安裝 Azure Developer CLI ([安裝指南](installation.md))
-- ✅ 已使用 `azd auth login` 完成 AZD 認證
+- ✅ 已完成 AZD 驗證，使用 `azd auth login`
 - ✅ 系統已安裝 Git
-- ✅ Node.js 22 LTS（或下載範本所需的支援版本）
-- ✅ 推薦使用 Visual Studio Code
+- ✅ Node.js 22 LTS (或下載的範本所要求的支援版本)
+- ✅ Visual Studio Code (建議安裝)
 
-在繼續之前，請從儲存庫根目錄執行設定驗證程式：
+繼續之前，請從存放庫根目錄執行設定驗證工具：
 
-**Windows：** `./validate-setup.ps1`
+**Windows:** `./validate-setup.ps1`
 
-**macOS / Linux：** `bash ./validate-setup.sh`
+**macOS / Linux:** `bash ./validate-setup.sh`
 
 ### 驗證您的設定
 ```bash
@@ -57,7 +64,7 @@ azd version
 azd auth login --check-status
 ```
 
-### 驗證選用的 Azure CLI 認證
+### 驗證選用的 Azure CLI 驗證狀態
 
 ```bash
 az account show
@@ -70,7 +77,7 @@ node --version
 
 ## 步驟 1：選擇並初始化範本
 
-讓我們從一個包含 React 前端和 Node.js API 後端的熱門待辦清單應用程式範本開始。
+首先，我們來使用一個熱門的待辦事項應用程式範本，其中包含 React 前端和 Node.js API 後端。
 
 ```bash
 # Browse available templates
@@ -87,15 +94,15 @@ azd init --template todo-nodejs-mongo .
 # - Choose a region: "East US 2" (or your preferred region)
 ```
 
-### 剛才發生了什麼？
-- 將範本程式碼下載到您的本機目錄
-- 建立包含服務定義的 `azure.yaml` 檔案
-- 在 `infra/` 目錄中設定基礎架構程式碼
-- 建立環境設定檔
+### 剛才進行了什麼？
+- 已將範本程式碼下載至您的本機目錄
+- 已建立含有服務定義的 `azure.yaml` 檔案
+- 已在 `infra/` 目錄中設定基礎結構程式碼
+- 已建立環境設定
 
-## 步驟 2：探索專案結構
+## 步驟 2：瀏覽專案結構
 
-讓我們看看 azd 幫我們建立了什麼：
+我們來檢視 azd 為我們建立的內容：
 
 ```bash
 # View the project structure
@@ -128,23 +135,23 @@ my-first-azd-app/
 └── README.md                   # Project documentation
 ```
 
-### 重要檔案說明
+### 需要了解的重要檔案
 
-**azure.yaml** - 您 azd 專案的核心：
+**azure.yaml** －azd 專案的核心：
 ```bash
 # View the project configuration
 cat azure.yaml
 ```
 
-**infra/main.bicep** - 基礎架構定義：
+**infra/main.bicep** －基礎結構定義：
 ```bash
 # View the infrastructure code
 head -30 infra/main.bicep
 ```
 
-## 步驟 3：自訂您的專案（選用）
+## 步驟 3：自訂專案 (選用)
 
-在部署之前，您可以自訂應用程式：
+部署前，您可以自訂應用程式：
 
 ### 修改前端
 ```bash
@@ -152,13 +159,13 @@ head -30 infra/main.bicep
 code src/web/src/layout/header.tsx
 ```
 
-做一個簡單的更改：
+進行簡單的變更：
 ```tsx
 // Replace the existing <Text variant="xLarge">ToDo</Text> element
 <Text variant="xLarge">My Awesome Todo App</Text>
 ```
 
-### 配置環境變數
+### 設定環境變數
 ```bash
 # Set custom environment variables
 azd env set WEBSITE_TITLE "My First AZD App"
@@ -167,11 +174,11 @@ azd env set API_VERSION "v1.18"
 azd env get-values
 ```
 
-這兩個自訂值僅示範本地儲存。原始範本未使用 `WEBSITE_TITLE` 或 `API_VERSION`，因此不會改變應用程式功能。上方明確的程式碼變更則會更改顯示標題。
+這兩個自訂值僅示範本機儲存。原始範本不會使用 `WEBSITE_TITLE` 或 `API_VERSION`，因此不會改變應用程式。上方明確編輯的原始碼則會變更顯示的標題。
 
-## 步驟 4：部署到 Azure
+## 步驟 4：部署至 Azure
 
-現在是令人興奮的部分—將所有東西部署到 Azure！
+現在來到精彩的部分－將所有內容部署至 Azure!
 
 ```bash
 # Deploy infrastructure and application
@@ -184,9 +191,9 @@ azd up
 # 4. Display the application URL
 ```
 
-### 部署過程中發生什麼？
+### 部署期間會發生什麼事？
 
-工作流程會配置基礎設施並打包／部署程式碼。確切的排序可透過 `workflows.up` 在 `azure.yaml` 中自訂；此範本指定先配置再部署。不要假設所有範本的階段順序都相同。
+此工作流程會佈建基礎結構並封裝/部署程式碼。您可以透過 `workflows.up` 中的 `azure.yaml`自訂確切順序；此範本指定先佈建再部署。請勿假設所有範本都採用相同的階段順序。
 
 ### 預期輸出
 ```
@@ -201,10 +208,10 @@ Navigate to the Todo app at:
 https://app-web-abc123def.azurewebsites.net
 ```
 
-## 步驟 5：測試您的應用程式
+## 步驟 5：測試應用程式
 
 ### 存取您的應用程式
-點擊部署輸出中提供的 URL，或隨時取得：
+按一下部署輸出中提供的 URL，或隨時取得：
 ```bash
 # Get application endpoints
 azd show
@@ -213,12 +220,12 @@ azd show
 azd show --output json | jq -er '.services.web.ingressUrl'
 ```
 
-### 測試待辦清單應用程式
-1. <strong>添加待辦事項</strong> - 點擊「新增待辦」並輸入任務
-2. <strong>標記完成</strong> - 勾選已完成的項目
-3. <strong>刪除項目</strong> - 移除不再需要的待辦事項
+### 測試待辦事項應用程式
+1. <strong>新增待辦事項</strong> －按一下「Add Todo」並輸入工作
+2. <strong>標示為已完成</strong> －勾選已完成的項目
+3. <strong>刪除項目</strong> －移除不再需要的待辦事項
 
-### 監控您的應用程式
+### 監控應用程式
 ```bash
 # Open Azure portal for your resources
 azd monitor
@@ -230,9 +237,9 @@ azd monitor --logs
 azd monitor --live
 ```
 
-### ✅ 驗證您的部署
+### ✅ 驗證部署
 
-在繼續之前，請用這個快速清單確認一切正常運作—不要僅假設「部署成功」就代表「應用程式可用」：
+繼續之前，請執行這份快速檢查清單，確認所有項目確實正常運作——不要假設「部署成功」就代表「應用程式正常運作」：
 
 ```bash
 # 1. Confirm the endpoint exists and is reachable
@@ -247,17 +254,17 @@ API_URL=$(azd show --output json | jq -er '.services.api.ingressUrl')
 curl --fail --show-error "$API_URL/lists"
 ```
 
-**部署驗證成功條件：**
-- ✅ `azd show` 列出可連接的端點 URL
-- ✅ URL 可在瀏覽器中開啟，且無錯誤
-- ✅ 核心功能正常運作（新增／完成／刪除待辦事項）
-- ✅ `azd monitor --logs` 顯示請求到達，且無預期外的錯誤
+**符合以下條件，即表示部署已完成驗證:**
+- ✅ `azd show` 列出可連線的端點 URL
+- ✅ URL 可在瀏覽器中開啟，且沒有錯誤
+- ✅ 核心功能正常運作 (新增/完成/刪除待辦事項)
+- ✅ `azd monitor --logs` 顯示收到的要求，且沒有非預期錯誤
 
-如果任何檢查失敗，請前往 [第 7 章：故障排除](../chapter-07-troubleshooting/README.md)。
+如果任何檢查未通過，請前往 [第 7 章：疑難排解](../chapter-07-troubleshooting/README.md).
 
-## 步驟 6：進行更改並重新部署
+## 步驟 6：變更並重新部署
 
-讓我們進行更改，看看更新的流程有多簡單：
+我們來進行變更，看看更新有多簡單：
 
 ### 修改 API
 ```bash
@@ -265,7 +272,7 @@ curl --fail --show-error "$API_URL/lists"
 code src/api/src/routes/lists.ts
 ```
 
-添加自訂回應標頭：
+新增自訂回應標頭：
 ```javascript
 // Find a route handler and add:
 res.header('X-Powered-By', 'Azure Developer CLI');
@@ -281,7 +288,7 @@ azd deploy
 
 ## 步驟 7：管理多個環境
 
-建立一個預備環境以在正式發佈前測試：
+建立預備環境，在正式環境部署前測試變更：
 
 ```bash
 # Create a new staging environment
@@ -308,9 +315,9 @@ azd env select staging
 azd show
 ```
 
-## 步驟 8：清理資源
+## 步驟 8：清除資源
 
-實驗結束後，請清理以避免持續計費：
+完成實驗後，請清除資源以避免持續產生費用：
 
 ```bash
 # Review and delete BOTH environments created in this tutorial
@@ -322,40 +329,40 @@ azd down --environment staging
 # --purge affects supported soft-deleted Azure resources, not local .azure files.
 ```
 
-## 傳統應用程式與 AI 驅動應用程式：相同流程
+## 傳統應用程式與 AI 應用程式：工作流程相同
 
-您剛部署了一個傳統的網頁應用程式。但如果您想部署一個 AI 驅動的應用，例如以 Microsoft Foundry Models 為後盾的聊天應用呢？
+您剛才部署了傳統網頁應用程式。但如果您想部署 AI 應用程式呢？例如，使用 Microsoft Foundry Models 的聊天應用程式？
 
-好消息是：**工作流程是一樣的。**
+好消息是： **工作流程完全相同.**
 
-| 步驟 | 傳統待辦清單應用 | AI 聊天應用 |
+| 步驟 | 傳統待辦事項應用程式 | AI 聊天應用程式 |
 |------|-----------------|-------------|
 | 初始化 (空目錄) | `azd init --template todo-nodejs-mongo .` | `azd init --template azure-search-openai-demo .` |
-| 認證 | `azd auth login` | `azd auth login` |
+| 驗證 | `azd auth login` | `azd auth login` |
 | 部署 | `azd up` | `azd up` |
 | 監控 | `azd monitor` | `azd monitor` |
-| 清理 | `azd down --force --purge` | `azd down --force --purge` |
+| 清除 | `azd down --force --purge` | `azd down --force --purge` |
 
-生命週期命令相同，但先決條件不同。AI 範本可能需要模型存取權、區域配額、資料攝取及額外設定。部署前請閱讀其 README；`azd up` 無法補足缺失的權限或配額。
+生命週期命令相同，但先決條件有所不同。AI 範本可能需要模型存取權、區域配額、資料擷取及其他設定。部署前請先閱讀其 README； `azd up` 無法提供缺少的權限或配額。
 
-這是 azd 的核心原則：**一個工作流程，任何工作負載。** 你在本教程中練習的技能——初始化、部署、監控、重新部署和清理——同樣適用於 AI 應用程式和代理。
+這就是 azd 的核心原則： **一套工作流程，適用於任何工作負載.** 您在本教學中練習的技能——初始化、部署、監控、重新部署及清除——同樣適用於 AI 應用程式與代理程式。
 
 ---
 
-## 你學到了什麼
+## 您學到的內容
 
-恭喜！你已成功：
-- ✅ 從範本初始化 azd 專案
-- ✅ 探索專案結構與關鍵檔案
-- ✅ 部署全端應用程式到 Azure
+恭喜! 您已成功完成：
+- ✅ 使用範本初始化 azd 專案
+- ✅ 瀏覽專案結構與重要檔案
+- ✅ 將完整堆疊應用程式部署至 Azure
 - ✅ 修改程式碼並重新部署
 - ✅ 管理多個環境
-- ✅ 清理資源
+- ✅ 清除資源
 
 ## 🎯 技能驗證練習
 
-### 練習 1：部署其他範本（15 分鐘）
-<strong>目標</strong>：展現熟練 azd init 及部署流程
+### 練習 1：部署不同的範本 (15 分鐘)
+<strong>目標</strong>: 展現對 azd init 與部署工作流程的熟悉程度
 
 ```bash
 # Try Python + MongoDB stack
@@ -371,14 +378,14 @@ curl --fail "$(azd show --output json | jq -er '.services.web.ingressUrl')"
 azd down --force --purge
 ```
 
-**成功標準：**
-- [ ] 應用程式部署無錯誤
+**成功標準:**
+- [ ] 應用程式部署成功，沒有錯誤
 - [ ] 可在瀏覽器中存取應用程式 URL
-- [ ] 應用程式功能正常（新增/移除待辦事項）
-- [ ] 成功清理所有資源
+- [ ] 應用程式功能正常 (新增/移除待辦事項)
+- [ ] 成功清除所有資源
 
-### 練習 2：自訂設定（20 分鐘）
-<strong>目標</strong>：練習本地環境值儲存，且不誤認其為執行時設定
+### 練習 2：自訂設定 (20 分鐘)
+<strong>目標</strong>: 練習儲存本機環境值，並了解這不等同於執行階段設定
 
 ```bash
 # Return to your original my-first-azd-app directory first
@@ -398,14 +405,14 @@ azd env get-values | grep APP_TITLE
 azd env get-value APP_TITLE
 ```
 
-**成功標準：**
+**成功標準:**
 - [ ] 成功建立自訂環境
-- [ ] 環境變數已設定並可讀取
-- [ ] `azd env get-value APP_TITLE` 輸出 `My Custom Todo App`
-- [ ] 能解釋為何這些數值不會改變預設應用，除非程式碼/基礎設施使用它們
+- [ ] 設定環境變數並可擷取
+- [ ] `azd env get-value APP_TITLE` 會輸出 `My Custom Todo App`
+- [ ] 能說明為什麼這些值不會改變原始應用程式，除非程式碼或/基礎結構有使用這些值
 
-### 練習 3：多環境工作流程（25 分鐘）
-<strong>目標</strong>：精通環境管理與部署策略
+### 練習 3：多環境工作流程 (25 分鐘)
+<strong>目標</strong>: 熟悉環境管理與部署策略
 
 ```bash
 # Create dev environment
@@ -440,29 +447,29 @@ azd env select dev-$(whoami) && azd down --force --purge
 azd env select staging-$(whoami) && azd down --force --purge
 ```
 
-**成功標準：**
-- [ ] 建立兩個不同設定的環境
-- [ ] 兩個環境均成功部署
-- [ ] 可使用 `azd env select` 切換環境
-- [ ] 環境變數在不同環境間有所差異
-- [ ] 成功清理兩個環境
+**成功標準:**
+- [ ] 建立兩個具有不同設定的環境
+- [ ] 兩個環境皆成功部署
+- [ ] 能使用 `azd env select`
+- [ ] 在環境之間切換
+- [ ] 不同環境的環境變數有所差異
 
-## 📊 你的進展
+## 📊 您的進度
 
-<strong>投入時間</strong>：約 60-90 分鐘  
-<strong>獲得技能</strong>：
-- ✅ 範本式專案初始化
-- ✅ Azure 資源配置
-- ✅ 應用程式部署流程
+<strong>投入時間</strong>: ~60–90 分鐘  
+<strong>習得技能</strong>:
+- ✅ 以範本初始化專案
+- ✅ 佈建 Azure 資源
+- ✅ 應用程式部署工作流程
 - ✅ 環境管理
 - ✅ 設定管理
-- ✅ 資源清理與成本管理
+- ✅ 資源清除與成本管理
 
-<strong>下一階段</strong>：你已準備好進入 [設定指南](../chapter-03-configuration/configuration.md)，學習進階設定模式！
+<strong>下一階段</strong>: 您已準備好開始學習 [設定指南](../chapter-03-configuration/configuration.md) ，深入了解進階設定模式!
 
-## 疑難排解常見問題
+## 常見問題疑難排解
 
-### 認證錯誤
+### 驗證錯誤
 ```bash
 # Re-authenticate with azd (az login does not refresh azd's default credentials)
 azd auth login
@@ -496,20 +503,20 @@ netstat -an | grep :3000
 netstat -an | grep :3100
 ```
 
-## 下一步
+## 後續步驟
 
-現在你完成了第一個專案，探索以下進階主題：
+完成第一個專案後，請探索以下進階主題：
 
-### 1. 自訂基礎設施
-- [基礎設施即代碼](../chapter-04-infrastructure/provisioning.md)
-- [新增資料庫基礎設施](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
+### 1. 自訂基礎結構
+- [基礎結構即程式碼](../chapter-04-infrastructure/provisioning.md)
+- [新增資料庫基礎結構](../chapter-04-infrastructure/provisioning.md#%EF%B8%8F-database-provisioning)
 
 ### 2. 設定 CI/CD
-- [部署指南](../chapter-04-infrastructure/deployment-guide.md) - 完整 CI/CD 工作流程
-- [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) - 管線設定
+- [部署指南](../chapter-04-infrastructure/deployment-guide.md) －完整的 CI/CD 工作流程
+- [Azure Developer CLI 文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/configure-devops-pipeline) －管線設定
 
-### 3. 生產環境最佳實務
-- [部署指南](../chapter-04-infrastructure/deployment-guide.md) - 安全、效能與監控
+### 3. 正式環境最佳做法
+- [部署指南](../chapter-04-infrastructure/deployment-guide.md) －安全性、效能與監控
 
 ### 4. 探索更多範本
 ```bash
@@ -530,30 +537,30 @@ azd init --template todo-python-mongo .
 ### 學習資料
 - [Azure Developer CLI 文件](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/)
 - [Azure 架構中心](https://learn.microsoft.com/en-us/azure/architecture/)
-- [Azure 優良架構框架](https://learn.microsoft.com/en-us/azure/well-architected/)
+- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
 
 ### 社群與支援
 - [Azure Developer CLI GitHub](https://github.com/Azure/azure-dev)
 - [Azure Developer 社群](https://techcommunity.microsoft.com/t5/azure-developer-community/ct-p/AzureDevCommunity)
-- [Stack Overflow - azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
+- [Stack Overflow－azure-developer-cli](https://stackoverflow.com/questions/tagged/azure-developer-cli)
 
 ### 範本與範例
 - [官方範本庫](https://azure.github.io/awesome-azd/)
 - [社群範本貢獻](https://github.com/Azure/awesome-azd)
-- [Todo 範本來源](https://github.com/Azure-Samples/todo-nodejs-mongo)
+- [待辦事項範本原始碼](https://github.com/Azure-Samples/todo-nodejs-mongo)
 
 ---
 
-**恭喜完成你的第一個 azd 專案！** 你現在準備好自信地在 Azure 上構建與部署驚人的應用程式。
+**恭喜您完成第一個 azd 專案!** 現在您已準備好自信地在 Azure 上建置及部署精彩的應用程式。
 
 ---
 
-**章節導覽：**
-- **📚 課程首頁**：[初學者使用 AZD](../../README.md)
-- **📖 本章節**：第 1 章 - 基礎與快速入門
-- **⬅️ 上一章**：[安裝與設定](installation.md)
-- **➡️ 下一章**：[帶自己的應用程式](bring-your-own-app.md)
-- **🚀 下一章節**：[第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
+**章節導覽:**
+- **📚 課程首頁**: [AZD For Beginners](../../README.md)
+- **📖 目前章節**: 第 1 章－基礎與快速入門
+- **⬅️ 上一章**: [安裝與設定](installation.md)
+- **➡️ 下一章**: [使用您自己的應用程式](bring-your-own-app.md)
+- **🚀 下一章**: [第 2 章：AI 優先開發](../chapter-02-ai-development/microsoft-foundry-integration.md)
 
 ---
 

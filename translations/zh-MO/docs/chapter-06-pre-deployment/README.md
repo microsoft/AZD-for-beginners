@@ -1,39 +1,42 @@
-# 第6章：部署前規劃與驗證
+# 第 6 章：部署前規劃及驗證
 
-**📚 課程**：[初學者的AZD](../../README.md) | **⏱️ 時間**：閱讀2-4小時；另需適應性實驗時間 | **⭐ 複雜度**：中級–進階
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 閱讀需時 2–4 小時；改編實驗室需額外時間 | **⭐ 難度**: 中級至進階
 
 ---
 
 ## 概覽
 
-本章涵蓋部署應用程式前的重要規劃與驗證步驟。透過適當的容量規劃、SKU 選擇與預檢查，學會避免昂貴的錯誤。
+本章介紹部署應用程式前的重要規劃及驗證步驟。了解如何透過妥善的容量規劃、SKU 選擇及部署前檢查，避免代價高昂的錯誤。
 
-> 指令指南已依照發布的 `azd 1.37.2` 參考文件審查。未執行雲端部署。較長的課程包含示範片段，非完整本地部署專案。
+> **審閱範圍:** 本章的命令指引已根據 `azd 1.37.2`
+> 於 11 月審閱。獨立的 [12 月範例驗證](../../examples/VALIDATION.md)
+> 使用 `azd 1.40.2` ，並證明預覽和配額並非容量預留。
+> 較長的課程片段並非完整的部署專案。
 
 ## 學習目標
 
-完成本章後，您將能：
-- 部署前執行預檢查
+完成本章後，你將能夠：
+- 在部署前執行預檢
 - 規劃容量並估算資源需求
-- 選擇適當SKU以優化成本
-- 配置 Application Insights 進行監控
-- 了解多代理協調模式及其部署需求
+- 選擇合適的 SKU 以優化成本
+- 設定 Application Insights 以進行監察
+- 了解多代理協調模式及其部署要求
 
 ---
 
-## 📚 課程列表
+## 📚 課程
 
 | # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [預檢查](preflight-checks.md) | 驗證部署前配置 | 15 分鐘 |
+| 1 | [預檢](preflight-checks.md) | 驗證部署前的設定 | 15 分鐘 |
 | 2 | [容量規劃](capacity-planning.md) | 估算資源需求 | 20 分鐘 |
-| 3 | [SKU 選擇](sku-selection.md) | 選擇合適的價格層 | 15 分鐘 |
-| 4 | [Application Insights](application-insights.md) | 配置監控 | 20 分鐘 |
-| 5 | [協調模式](coordination-patterns.md) | 進階多代理協調設計 | 60-75 分鐘 |
+| 3 | [SKU 選擇](sku-selection.md) | 選擇合適的定價層級 | 15 分鐘 |
+| 4 | [Application Insights](application-insights.md) | 設定監察 | 20 分鐘 |
+| 5 | [協調模式](coordination-patterns.md) | 進階多代理協調設計 | 60–75 分鐘 |
 
 ---
 
-## 🚀 快速開始
+## 🚀 快速入門
 
 ```bash
 # Check subscription quotas
@@ -53,46 +56,46 @@ azd env get-values
 
 ## ☑️ 部署前檢查清單
 
-### `azd provision` 前
+### 之前 `azd provision`
 
-- [ ] 驗證區域配額
-- [ ] 適當選擇SKU
-- [ ] 成本估算審閱
+- [ ] 已確認區域配額
+- [ ] 已適當選擇 SKU
+- [ ] 已檢視成本估算
 - [ ] 命名慣例一致
-- [ ] 配置安全性/RBAC
+- [ ] 安全性/已設定 RBAC
 
-### `azd deploy` 前
+### 之前 `azd deploy`
 
-- [ ] 設定環境變數
-- [ ] 機密存於 Key Vault
-- [ ] 驗證連線字串
-- [ ] 配置健康檢查
+- [ ] 已設定環境變數
+- [ ] 機密已存於 Key Vault
+- [ ] 已驗證連接字串
+- [ ] 已設定健康狀態檢查
 
 ---
 
 ## 💰 SKU 選擇指南
 
-| 工作負載 | 開發 | 生產 |
+| 工作負載 | 開發 | 正式環境 |
 |----------|-------------|------------|
-| Container Apps | 消耗 | 消耗或專用工作負載配置，依據實測負載 |
-| App Service | B1/B2 | P1v3以上 |
-| Azure OpenAI 模型 | 支援隨用隨付部署類型 | 隨用隨付或預配吞吐量；依模型/區域而定 |
-| AI 搜尋 | 免費/基礎內限額 | 依索引、複本及查詢負載大小的基礎或標準層 |
+| Container Apps | 消耗型 | 消耗型或專用工作負載設定檔，視乎實際負載而定 |
+| App Service | B1/B2 | P1v3 以上 |
+| Azure OpenAI 模型 | 支援的隨用隨付部署類型 | 隨用隨付或已佈建輸送量；視乎模型/及地區而定 |
+| AI Search | 免費/在限制範圍內使用 Basic | 按索引、複本及查詢負載選擇合適的 Basic 或 Standard 層級 |
 
 ---
 
-## 🔗 導航
+## 🔗 導覽
 
 | 方向 | 章節 |
 |-----------|---------|
-| <strong>上一章</strong> | [第5章：多代理](../chapter-05-multi-agent/README.md) |
-| <strong>下一章</strong> | [第7章：疑難排解](../chapter-07-troubleshooting/README.md) |
+| <strong>上一章</strong> | [第 5 章：多代理](../chapter-05-multi-agent/README.md) |
+| <strong>下一章</strong> | [第 7 章：疑難排解](../chapter-07-troubleshooting/README.md) |
 
 ---
 
 ## 📖 相關資源
 
-- [配置指南](../chapter-03-configuration/configuration.md)
+- [設定指南](../chapter-03-configuration/configuration.md)
 - [部署指南](../chapter-04-infrastructure/deployment-guide.md)
 - [常見問題](../chapter-07-troubleshooting/common-issues.md)
 

@@ -1,40 +1,42 @@
 # 第 1 章：基礎與快速入門
 
-**📚 課程**: [AZD 入門](../../README.md) | **⏱️ 時長**: 75-120 分鐘（包括首次部署）；額外練習需更長時間 | **⭐ 難度**: 初學者
+**📚 課程**: [AZD 初學者指南](../../README.md) | **⏱️ 時長**: 75 至 120 分鐘（包括首次部署）；額外練習需時較長 | **⭐ 難度**: 初級
 
 ---
 
 ## 概覽
 
-本章介紹 Azure Developer CLI (azd) 的基本知識。您將學習核心概念、安裝工具，並將您的第一個應用程式部署到 Azure。
+本章介紹 Azure Developer CLI (azd) 的基礎知識。你將學習核心概念、安裝工具，並將你的第一個應用程式部署至 Azure。
 
-> 指令和設定回顧目標：`azd 1.37.2` (2026年11月)。回顧期間未執行實際 Azure 配置。
+> **審閱範圍:** 本章的命令已根據 `azd 1.37.2` 於 11 月審閱。
+> 獨立的 [12 月範例驗證](../../examples/VALIDATION.md) 使用
+> `azd 1.40.2` 並包括部分 Azure 即時檢查，並非涵蓋每個課程片段。
 
 ## 學習目標
 
-完成本章後，您將能夠：
-- 了解什麼是 Azure Developer CLI 以及它與 Azure CLI 的不同
-- 在您的平台上安裝與配置 AZD
-- 使用 `azd up` 部署您的第一個 Azure 應用程式
-- 使用 `azd down` 清理資源
+完成本章後，你將能夠：
+- 了解 Azure Developer CLI 是甚麼，以及它與 Azure CLI 有何不同
+- 在你的平台上安裝並設定 AZD
+- 使用 `azd up`
+- 清理資源 `azd down`
 
 ---
 
-## 📚 課程列表
+## 📚 課程
 
-| # | 課程 | 說明 | 時間 |
+| # | 課程 | 描述 | 時間 |
 |---|--------|-------------|------|
-| 1 | [AZD 基礎知識](azd-basics.md) | 核心概念、術語與專案結構 | 15 分鐘 |
-| 2 | [安裝與設定](installation.md) | 針對不同平台的安裝指南 | 10 分鐘 |
-| 3 | [您的第一個專案](first-project.md) | 實操：將網頁應用部署到 Azure | 20 分鐘 |
-| 4 | [帶入您的應用程式](bring-your-own-app.md) | 將 azd 新增到現有專案 | 15 分鐘 |
-| 5 | [開發容器與 Codespaces](dev-containers.md) | 使用開發容器實現可重現的 azd 環境 | 15 分鐘 |
+| 1 | [AZD 基礎](azd-basics.md) | 核心概念、術語及專案結構 | 15 分鐘 |
+| 2 | [安裝與設定](installation.md) | 各平台的安裝指南 | 10 分鐘 |
+| 3 | [你的第一個專案](first-project.md) | 實作：將網頁應用程式部署至 Azure | 20 分鐘 |
+| 4 | [使用自己的應用程式](bring-your-own-app.md) | 將 azd 加入你已有的現有專案 | 15 分鐘 |
+| 5 | [開發容器與 Codespaces](dev-containers.md) | 使用開發容器建立可重現的 azd 環境 | 15 分鐘 |
 
 ---
 
-## ✅ 從這裡開始：驗證您的環境
+## ✅ 從這裏開始：驗證你的設定
 
-開始之前，請確認您的本機已準備好使用第 1 章範本：
+開始之前，請確認你的本機電腦已準備好使用第 1 章範本：
 
 **Windows:**
 ```powershell
@@ -46,11 +48,14 @@
 bash ./validate-setup.sh
 ```
 
-如果腳本報告缺少工具，請先修正這些問題，然後繼續本章內容。
+如果指令碼顯示有工具欠缺，請先安裝所需工具，然後再繼續本章。
 
 ---
 
-## 🚀 快速開始
+## 🚀 快速入門
+
+在 Docker 執行期間，於儲存庫根目錄執行以下 Bash 命令。請使用
+維護中的本機 Flask 範例；較舊的 todo 範本已封存。
 
 ```bash
 # Check installation
@@ -60,33 +65,39 @@ azd version
 # Optional: az login if you plan to run Azure CLI commands directly
 azd auth login
 
-# Deploy your first app
-mkdir chapter1-demo
-cd chapter1-demo
-azd init --template todo-nodejs-mongo .
+# Review and deploy the local sample
+cd examples/container-app/simple-flask-api
 azd up
 
-# Clean up when done
-azd down --force --purge
+# Verify before cleanup
+API_URL="$(azd env get-value API_ENDPOINT)"
+curl --fail-with-body "${API_URL}/health"
+
+# Review the selected environment before confirming removal
+azd down
 ```
+
+預期的健康狀態回應：HTTP 200，並包含 `"status": "healthy"`。請參閱
+[範例指南](../../../../examples/container-app/simple-flask-api) 以進行 CRUD 檢查。
+請在 Azure 確認資源已移除；不要預設使用 force 或 purge。
 
 ---
 
-## ✅ 成功標準
+## ✅ 成功準則
 
-完成本章後，您應能：
+完成本章後，你應該能夠：
 
 ```bash
 azd version              # Shows installed version
 azd env list             # Lists the initialized environment
 azd up                   # Deploys to Azure
 azd show                 # Displays running app URL
-azd down --force --purge # Cleans up resources
+azd down                 # Review and remove the selected environment
 ```
 
 ---
 
-## 🔗 導航
+## 🔗 導覽
 
 | 方向 | 章節 |
 |-----------|---------|
@@ -97,9 +108,9 @@ azd down --force --purge # Cleans up resources
 
 ## 📖 相關資源
 
-- [指令速查表](../../resources/cheat-sheet.md)
+- [命令速查表](../../resources/cheat-sheet.md)
 - [常見問題](../../resources/faq.md)
-- [術語表](../../resources/glossary.md)
+- [詞彙表](../../resources/glossary.md)
 
 ---
 

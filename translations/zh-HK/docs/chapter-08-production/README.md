@@ -1,51 +1,55 @@
-# 第8章：生產及企業模式
+# 第 8 章：生產環境與企業模式
 
-**📚 課程**：[初學者的AZD](../../README.md) | **⏱️ 時間長度**：2-3 小時 | **⭐ 複雜度**：進階
+**📚 課程**: [AZD For Beginners](../../README.md) | **⏱️ 時長**: 2–3 小時 | **⭐ 複雜程度**: 進階
 
 ---
 
 ## 概覽
 
-本章節涵蓋企業級部署模式、安全強化、監控及生產型AI工作負載的成本優化。
+本章涵蓋適用於企業的部署模式、安全強化、生產環境 AI 工作負載的監控及成本最佳化。
 
-這是架構參考，而非完整的可部署生產範本。範例省略了必須由您自己應用中提供及測試的整合細節；閱讀清單不代表生產就緒。
+這是架構參考資料，並非可完整部署的生產環境範本。範例省略了必須在你的應用程式中補充並測試的整合細節；閱讀檢查清單並不代表已獲認證適用於生產環境。
 
-> **Foundry GA 更新 (2026-11-09)：** 請使用 `azd >= 1.37.0` 及已普遍提供的 `microsoft.foundry` 1.0 套件用於 Foundry 工作流程；評估版需另行安裝。詳見 [發行範圍及遷移](production-ai-practices.md#recent-release-changes-and-fixes) 及 [授權管線範例](production-ai-practices.md#cicd-pipeline-configuration)。這是文件審查，非實時部署驗證，亦不代表選用預覽功能的全面GA狀態。
+> **Foundry 正式推出更新 (2026-11-09):** 使用 `azd >= 1.37.0` 以及正式推出的 `microsoft.foundry` 1.0 套件來執行 Foundry 工作流程；評估功能需另外安裝。請參閱 [發行範圍與遷移](production-ai-practices.md#recent-release-changes-and-fixes) 以及 [已驗證管線範例](production-ai-practices.md#cicd-pipeline-configuration)。這是文件審核，並非即時部署驗證，也不代表所有選用的預覽功能均已正式推出。
+
+> **範例證據 (2026-12-10):** 請參閱 [azd 1.40.2 驗證記錄](../../examples/VALIDATION.md)
+> ，了解特定即時應用程式檢查及尚待解決的問題。這些檢查並不能
+> 證明已準備好投入生產環境、具備復原能力，或已部署此處的模式。
 
 ## 學習目標
 
-完成本章後，您將能：
-- 部署多區域彈性應用程式
-- 實施企業安全模式
-- 設定完整監控
-- 大規模優化成本
-- 使用AZD建立CI/CD管線
+完成本章後，你將能夠：
+- 部署具備多區域復原能力的應用程式
+- 實作企業級安全模式
+- 設定全面的監控
+- 大規模最佳化成本
+- 設定 CI/使用 AZD 設定 CD 管線
 
 ---
 
-## 📚 課程內容
+## 📚 課程
 
 | # | 課程 | 說明 | 時間 |
 |---|--------|-------------|------|
-| 1 | [生產型AI實務](production-ai-practices.md) | 企業部署模式 | 90 分鐘 |
+| 1 | [生產環境 AI 實務](production-ai-practices.md) | 企業部署模式 | 90 分鐘 |
 
 ---
 
-## 🚀 生產檢查清單
+## 🚀 生產環境檢查清單
 
-- [ ] 多區域部署實現彈性
-- [ ] 託管身份驗證（無需金鑰）
-- [ ] 使用 Application Insights 監控
-- [ ] 配置成本預算及警報
-- [ ] 啟用安全掃描
-- [ ] 整合CI/CD管線
+- [ ] 部署至多個區域以提升復原能力
+- [ ] 使用受控識別進行驗證 (不使用金鑰)
+- [ ] 使用 Application Insights 進行監控
+- [ ] 設定成本預算與警示
+- [ ] 啟用安全性掃描
+- [ ] CI/CD 管線整合
 - [ ] 災難復原計劃
 
 ---
 
 ## 🏗️ 架構模式
 
-### 模式1：微服務AI
+### 模式 1：微服務 AI
 
 ```mermaid
 graph LR
@@ -54,7 +58,7 @@ graph LR
     AI --> Data[Data Store]
 ```
 
-### 模式2：事件驅動AI
+### 模式 2：事件驅動 AI
 
 ```mermaid
 graph LR
@@ -63,7 +67,7 @@ graph LR
 
 ---
 
-## 🔐 安全最佳實務
+## 🔐 安全最佳做法
 
 ```bicep
 // Illustrative properties from different resources, NOT a standalone Bicep file.
@@ -83,16 +87,16 @@ properties: {
 
 ---
 
-## 💰 成本優化
+## 💰 成本最佳化
 
 | 策略 | 主要限制 |
 |----------|---------|
-| 零規模調整 (Container Apps) | 需合適觸發器；其他服務仍會產生成本 |
-| 開發用消耗層 | 比較所選服務價格及工作負載 |
-| 排程擴展 | 透過支援基礎設施/自動化調整規模 |
-| 預留/預配置容量 | 只有支援時；承諾可能增加閒置成本 |
+| 縮減至零 (Container Apps) | 需要合適的觸發程序；其他服務仍會產生成本 |
+| 開發環境使用用量層級 | 比較所選服務的定價與工作負載 |
+| 排程縮放 | 透過受支援的基礎架構進行縮放/自動化 |
+| 預留容量/佈建容量 | 僅在受支援時使用；承諾用量可能增加閒置成本 |
 
-使用帶有效起始日期、計費範圍、收件者和權限的 [完整預算資源模式](production-ai-practices.md#2-cost-monitoring-and-budgets)。預算會發送警報；不會限制開支。節省視實際利用率而定，不保證百分比。
+使用 [完整的預算資源模式](production-ai-practices.md#2-cost-monitoring-and-budgets) 並設定有效的開始日期、計費範圍、收件者及權限。預算會傳送警示，但不會限制支出。節省金額取決於實際使用率，並不保證可達指定百分比。
 
 ---
 
@@ -111,20 +115,20 @@ az monitor metrics list --resource <resource-id>
 
 ---
 
-## 🔗 導航
+## 🔗 導覽
 
 | 方向 | 章節 |
 |-----------|---------|
-| <strong>上一章</strong> | [第7章：疑難排解](../chapter-07-troubleshooting/README.md) |
-| <strong>完成課程</strong> | [課程首頁](../../README.md) |
+| <strong>上一章</strong> | [第 7 章：疑難排解](../chapter-07-troubleshooting/README.md) |
+| <strong>課程已完成</strong> | [課程首頁](../../README.md) |
 
 ---
 
 ## 📖 相關資源
 
-- [AI代理指南](../chapter-02-ai-development/agents.md)
+- [AI 代理程式指南](../chapter-02-ai-development/agents.md)
 - [Application Insights](../chapter-06-pre-deployment/application-insights.md)
-- [多代理解決方案](../chapter-05-multi-agent/README.md)
+- [多代理程式解決方案](../chapter-05-multi-agent/README.md)
 - [微服務範例](../../examples/microservices/README.md)
 
 ---

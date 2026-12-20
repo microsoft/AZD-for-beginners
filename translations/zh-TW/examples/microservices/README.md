@@ -14,10 +14,8 @@ cd examples/container-app/microservices
 
 接著請參照連結的 README 了解先決條件、部署、驗證、本機開發、實務練習、費用及清理。
 
-
 訂單、使用者、通知、資料庫及訊息服務是擴充點子， 
 並非本儲存庫中包含的實作。
-
 
 - [上一篇：簡易 Flask API](../../../../examples/container-app/simple-flask-api)
 - [下一篇：資料庫應用程式](../../../../examples/database-app)

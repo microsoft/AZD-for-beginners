@@ -1,284 +1,308 @@
 # App Service 上的 Flask 和 Azure SQL
 
-**程度:** 中級 · **時間:** 包括先決條件需時 30–60 分鐘
+**程度:** 中級 · **時間:** 完成先決條件後需 30–60 分鐘
 
-此範例會將 Python Flask 讀取 API 部署至 **Linux App Service** 和 Basic
-Azure SQL 資料庫。當中包含原始碼、Bicep 和 azd 設定。這是一個
-學習用應用程式，並非可供生產環境使用的資料庫架構。
+使用 Azure Developer CLI 部署唯讀 Flask API (`azd`)。此範例使用
+Microsoft Entra 權杖，而非 SQL 密碼。受控識別是指派給應用程式的 Azure
+身分識別；Azure 會提供其認證。
 
-## 你將學到
+同一個 **Dockerfile 可在本機和 Linux App Service 上執行**. 與來源/ZIP
+部署不同，此方法會安裝實際的 Microsoft SQL ODBC 系統驅動程式，以及
+Python 套件。不需要密碼、API 金鑰或登錄管理員認證。
+不需要。
 
-- 使用 Bicep 配置 App Service、SQL 和監控資源。
-- 設定加密的 SQL 連線，而不將認證提交至版本控制。
-- 在啟動 Gunicorn 工作程序前初始化結構描述。
-- 驗證預先填入的資料、找不到回應及資料庫健康狀況。
+## 你將學到的內容
+
+你會佈建基礎結構，以部署
+管理員身分初始化資料庫，然後以另一個唯讀身分執行 API。
+
+你亦會分辨產品不存在 (404) 和資料庫故障 (就緒端點上的 503
+，並在沒有 Azure 訂用帳戶的情況下執行本機測試。)，並在沒有 Azure 訂用帳戶的情況下執行本機測試。
 
 ```mermaid
 flowchart LR
-    User -->|HTTPS| Web[App Service — Flask]
-    Web -->|ODBC + encrypted SQL connection| SQL[Azure SQL — products table]
-    Web -. application log traces .-> AI[Application Insights]
+    User -->|HTTPS| Web[App Service container — Flask]
+    Web -->|Entra managed identity + encrypted ODBC| SQL[Azure SQL — products]
+    Bootstrap[Deployer's CLI identity — bootstrap only] --> SQL
+    ACR[Container Registry] -->|Managed identity pull| Web
+    Web -. OpenTelemetry requests and application logs .-> AI[Application Insights]
 ```
 
-資源：專用資源群組、B1 Linux App Service 方案、Python 3.11 Web
-App、SQL 伺服器和 Basic 2-GB 資料庫、Application Insights 及 Log Analytics。
-Web App 使用 **原始碼/ZIP 部署和 Oryx 相依項目安裝**;
-`azd deploy` 不會建置或部署可選的 Dockerfile。
+資源：專用資源群組、B1 Linux App Service 方案、容器 Web App、
+Basic Azure Container Registry、使用者指派的受控識別、僅限 Entra 的 SQL
+伺服器、Basic 2-GB SQL 資料庫、Application Insights 和 Log Analytics。
 
-## 前置條件
+## 先決條件
 
-- 目前最新穩定版本 [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  (審閱時發布的版本：1.37.2).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 以作驗證。
-- Azure 訂用帳戶、建立所列資源的權限，以及區域配額。
-- Python **3.11** 供本機開發使用；已提交的 `pyodbc==5.0.1` 可能需要
-  較新 Python 版本所需的原生建置工具。
-- Microsoft ODBC Driver 18 (或 17) 供本機電腦上的 SQL Server 使用。 `pip install
-  pyodbc` 不會安裝系統驅動程式。請參閱
-  [ODBC 安裝指南](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server).
-- 只有在本機測試可選容器時才需要 Docker。
+部署前，請安裝以下工具。Docker 必須正在執行 Linux 容器。
+主機上的 Python 只會執行標準程式庫部署掛鈎；不需要安裝
+Flask、pyodbc 或本機 ODBC 驅動程式。
 
-```bash
+請使用 **相同的 Azure 帳戶、租用戶和訂用帳戶** 來執行 `az` 及 `azd`.
+預設範本預期使用者是人類部署者，而非 CI 服務主體。
+
+• **Azure Developer CLI:** 穩定版本 `azd` **1.40.1 或更新版本**, 並支援 App Service 容器部署。
+• **Azure CLI:** 使用可成為 SQL Entra 管理員的身分登入。
+• **Docker:** 建置及執行 Linux `amd64` 容器，包括在 ARM 開發電腦上。
+• **Python:** 主機上的 Python 3.10+ 供掛鈎使用；應用程式映像會使用 **3.15.3**, 截至 2026-12-10 已驗證的最新穩定版本。
+• **PowerShell 7:** Windows azd 掛鈎必須使用。POSIX 掛鈎則使用 `sh` 和 `python3`.
+• **Azure 權限:** 建立資源，另加 `Microsoft.Authorization/roleAssignments/write`例如在部署範圍內授予 Contributor 和 Role Based Access Control Administrator。佈建時會將 ACR 範圍的 AcrPull 指派給應用程式，並將 AcrPush 指派給部署者。
+• **網絡:** 請了解你電腦的公用對外 IPv4 位址。VPN 或公司 Proxy 可能會改變 SQL 所見的位址。
+
+```powershell
 azd version
 az version
+docker version
 azd auth login
 az login
 ```
 
-請在兩個工具中使用相同的訂用帳戶。以下命令使用 Bash。
+Python 相依項目固定在截至 2026-12-10 已檢查的穩定版本：
+Flask 3.1.3、pyodbc 5.5.0、Gunicorn 27.0.1、azure-identity 1.27.1，以及
+microsoft-opentelemetry 1.6.0。映像使用 Debian 13 (Trixie)，並獲
+Microsoft ODBC Driver 18 支援，亦會從 `msodbcsql18` Microsoft 的 Debian 13 套件庫安裝目前的
+套件。建置時會接受該驅動程式的 EULA。
+Docker 建置預設使用公用 PyPI 索引； `PYTHON_PACKAGE_INDEX` 是組織可信 HTTPS 套件鏡像的
+可選建置引數。
+切勿將鏡像認證放在建置引數中。
 
-## 部署
+## 部署及初始化
 
-在存放庫根目錄執行：
+以下命令是在存放庫根目錄使用 PowerShell 執行。請私下提供你自己的
+公用 IPv4 位址；不要將帳戶資料或權杖貼到
+Git、問題回報或記錄中。 `azd` 會將環境值儲存在遭忽略的 `.azure`
+目錄中。
 
-```bash
-cd examples/database-app
+佈建會變更 Azure 資源，並建立文件所述的角色指派。
+執行前請先檢視範本及成本影響。
+
+```powershell
+Set-Location examples\database-app
 azd env new sql-demo
+azd env set SQL_CLIENT_IP (Read-Host "Your public outbound IPv4 address")
 azd provision
 azd deploy
-WEB_URL=$(azd env get-value WEB_APP_URI)
-WEB_NAME=$(azd env get-value WEB_APP_NAME)
-RG_NAME=$(azd env get-value AZURE_RESOURCE_GROUP)
+$WebUrl = azd env get-value WEB_APP_URI
 ```
 
-選擇支援的區域。 `sqlAdminLogin` 預設為 `sqladmin`；必須提供的
-`sqlAdminPassword` 是安全參數。系統提示時，請提供強密碼。
-請勿將部署認證放進 Git 或問題回報。此連線字串目前的
-插值方式預期密碼不包含連線字串分隔符號，例如
-如 `;`；使用這類值前，請調整跳脫處理方式。
+在提示時選擇支援的區域。 `AZURE_PRINCIPAL_ID`由 azd 提供的
+會成為 SQL Entra 管理員。SQL 密碼驗證已停用。
+佈建會留下待處理的容器映像參照；網站只有在
+建置、推送並選取其映像後，才會開始提供 `azd deploy` 應用程式服務。
 
-Bicep 設定了一個啟動命令，會在 `init_database()` <strong>之前執行</strong> Gunicorn
-工作程序啟動。這是必要的，因為匯入 `app:app` 不會執行
-Python 的 `if __name__ == '__main__'` 區塊。在全新的資料庫中，初始化程序會
-建立 `products` 並插入五筆資料。這只是教學用的簡易種子資料，並非
-並行遷移框架；擴展執行個體前，請使用適當的遷移機制。
+此 `postprovision` 掛鈎會：
 
-如果連線字串沒有明確指定驅動程式，應用程式會選用已安裝的 Microsoft ODBC Driver 18，否則選用 17。
-若兩者都不存在，啟動時會顯示明確指出如何安裝的錯誤訊息。請在所選的
-App Service 執行階段中確認驅動程式是否可用，
-而不要想當然地認為它已存在。
+1. 建置一份使用唯一標籤的本機應用程式映像副本。
+2. 使用已佈建的
+   訂用帳戶，從 Azure CLI 工作階段取得 SQL 範圍的存取權杖。
+3. 將該權杖透過 **stdin**, 而非命令引數、
+   環境檔案、映像層或部署輸出，傳入短暫執行的容器。
+4. 建立 `dbo.products` 並只在資料表為空時植入五筆資料。
+5. 為應用程式的受控識別建立包含式資料庫使用者，並授予
+   **對 `dbo.products` 唯一**. 的 SELECT 權限。明確使用 SID 建立使用者，可避免要求
+   SQL 伺服器身分識別具備目錄讀取權限。對於 `TYPE = E`
+   受控識別，此 SID 會編碼該身分識別的 **用戶端 ID**, ，而不是其
+   物件/主體 ID。掛鈎會讀取 `WEB_IDENTITY_CLIENT_ID`；應用程式則透過
+   選取相同的身分識別。 `AZURE_CLIENT_ID`主體 ID 對 Azure 角色指派仍然正確，但不得用於此 SQL SID。
+   主體 ID 對 Azure 角色指派仍然正確，但不得用於此 SQL SID。
+6. 以原子方式提交；若失敗則回復，然後移除容器及使用唯一標籤的映像。交易式應用程式鎖會序列化引導程序執行。
+   交易式應用程式鎖會序列化引導程序執行。
+   交易所有權由 ODBC (`autocommit=False` 和
+   `commit()`/`rollback()`)負責；不會額外加入明確的 SQL `BEGIN TRANSACTION` 陳述式。
+   只有在提交和關閉連線均完成後，才會記錄成功。
 
-## 驗證
+應用程式不會在啟動時初始化結構描述或植入資料，亦沒有 DDL/寫入
+權限。Gunicorn 只會提供請求服務。引導程序會短暫重試，等待 SQL
+就緒。如果失敗，請檢查 CLI 身分、SQL Entra 管理員和
+防火牆位址，然後重試：
 
-```bash
-curl --fail-with-body "${WEB_URL}/"
-curl --fail-with-body "${WEB_URL}/health"
-curl --fail-with-body "${WEB_URL}/products"
-curl --fail-with-body "${WEB_URL}/products/1"
-curl -i "${WEB_URL}/products/999"
+```powershell
+azd hooks run postprovision
+azd deploy
 ```
 
-預期結果：
+刪除/或替換應用程式身分識別，不會自動重新對應現有的
+SQL 使用者：引導程序會失敗，讓管理員先檢視該使用者。
+從此範例舊版的密碼式版本遷移時，應使用
+**新的 azd 環境**; 將現有伺服器的驗證方式和使用者轉換
+則屬於另一項管理遷移。
 
-- `/` 會傳回端點資訊。
-- `/health` 會傳回 200，並附有 `{"status":"healthy","database":"connected"}`.
-- `/products` 在全新的資料庫中會傳回五項預先填入的產品。
-- `/products/1` 會傳回價格為 1299.99 的 Laptop。
-- 不存在的產品會傳回 404，並附有 `{"error":"Product not found"}`.
+## 驗證已部署的 API
 
-此 API 為唯讀。沒有 POST/PUT/DELETE 路由或瀏覽器介面。
-資料庫連線失敗時， `/health`會傳回 503；這不代表成功。
+部署後，請呼叫以下端點。此 API 沒有瀏覽器 UI 或寫入
+路由。資料表為空是有效狀態；未經修改的資料庫應會顯示五項
+產品。
 
-## 檔案和設定
+`/health` 會檢查應用程式能否查詢 **實際的 products 資料表**, 而不只是
+開啟連線。因此，它亦能偵測結構描述缺失和 SELECT 權限不足，以及連線故障。
+開啟連線。因此，它亦能偵測結構描述缺失和 SELECT 權限不足，以及連線故障。
 
-```text
-azure.yaml                         # Python App Service source deployment
-infra/main.bicep
-infra/main.parameters.json
-infra/abbreviations.json
-infra/resources/sql-server.bicep
-infra/resources/sql-database.bicep
-infra/resources/app-service-plan.bicep
-infra/resources/web-app.bicep       # Settings + initialization/startup command
-infra/resources/app-insights.bicep
-src/web/app.py
-src/web/requirements.txt
-src/web/Dockerfile                 # Optional local container, not the azd target
-.env.sample
+```powershell
+curl.exe --fail-with-body "$WebUrl/"
+curl.exe --fail-with-body "$WebUrl/health"
+curl.exe --fail-with-body "$WebUrl/products"
+curl.exe --fail-with-body "$WebUrl/products/1"
+curl.exe -i "$WebUrl/products/999"
 ```
 
-`SQL_CONNECTION_STRING` 會以 Bicep 安全參數的形式傳遞給 Web App 模組
-並儲存在 App Service 設定中，而非部署輸出中。
-`APPLICATIONINSIGHTS_CONNECTION_STRING` 設定記錄匯出。
-`SCM_DO_BUILD_DURING_DEPLOYMENT=true` 啟用伺服器端相依項目安裝。
-設定任意 `azd env` 值不會自動變更應用程式設定。
+預期結果：home 為 200；health 為 200，並包含 `status: healthy`；五項產品；Laptop 價格為
+1299.99；不存在的 ID 為 404。資料庫故障會令 health 回傳 503、query 回傳 500，
+並顯示不會回顯連線/帳戶詳細資料的一般錯誤。
 
-SQL 防火牆的 `0.0.0.0` 規則允許來自 **Azure 服務的連線，
-包括其他客戶訂用帳戶中的服務**, 但須通過 SQL 驗證。它
-並未限制為只有此應用程式或訂用帳戶可連線。SQL 公用網絡存取已啟用。
-投入生產環境前，請使用範圍受限的網絡和非管理員應用程式身分識別。
+## 沒有 Azure 的本機驗證
 
-## 本機開發
+以下命令會建置實際執行環境，並執行標準程式庫單元測試。
+測試會模擬 SQL 連線和認證， <strong>而不是</strong> Flask 路由或回應
+序列化。無需 Azure 登入、SQL 服務、密碼或遙測目的地。
+序列化。無需 Azure 登入、SQL 服務、密碼或遙測目的地。
 
-請使用 Python 3.11，並安裝 Microsoft SQL ODBC 驅動程式：
+以下 HTTP 測試裝置會明確使用 **模擬 SQL**: ，用以驗證 Gunicorn 和
+HTTP 合約，而非 Azure SQL 驗證或 SQL 語法。測試檔案不會包含在應用程式映像中。
+測試檔案不會包含在應用程式映像中。
 
-```bash
+```powershell
+docker build --platform linux/amd64 -t database-app:local .\src\web
+$Sample = (Get-Location).Path
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$Sample,target=/sample,readonly" `
+  database-app:local python -m unittest discover -s /sample/tests -v
+```
+
+如要進行即時本機 HTTP 冒煙測試，請選擇唯一的容器名稱和未使用的連接埠：
+
+```powershell
+$Name = "database-app-mock-$([guid]::NewGuid().ToString('N').Substring(0,12))"
+docker run -d --platform linux/amd64 --name $Name -p 127.0.0.1:18080:8000 `
+  --mount "type=bind,source=$Sample\tests,target=/tests,readonly" `
+  database-app:local gunicorn --bind 0.0.0.0:8000 --pythonpath /app `
+  --chdir /tests mock_wsgi:application
+try {
+    curl.exe --fail-with-body http://127.0.0.1:18080/health
+    curl.exe --fail-with-body http://127.0.0.1:18080/products
+} finally {
+    docker rm -f $Name
+}
+```
+
+請稍等片刻，讓 Gunicorn 啟動後再發出請求。如要檢查故障，
+請在沒有 SQL 設定的情況下 <strong>正常執行映像</strong>: `/` 會維持 200，而 `/health`
+會回傳 503。刻意不提供可啟用假資料庫的執行階段開關。
+
+不進行佈建而編譯基礎結構：
+
+```powershell
+az bicep build --file .\infra\main.bicep --stdout | Out-Null
+```
+
+## 使用真實 SQL 進行本機開發
+
+進行原生開發時，請使用已安裝的 Python 3.15 和 Microsoft ODBC Driver 18。
+若未設定 `AZURE_CLIENT_ID` ，應用程式會使用你的 Azure CLI 身分。Azure 會將
+該變數設為已部署容器中指派的受控識別。
+
+以已佈建的 SQL Entra 管理員身分登入，或請管理員
+建立具備適當資料庫權限的獨立開發人員使用者。請確保
+開發人員防火牆規則符合你目前的對外位址。
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r src/web/requirements.txt
-export SQL_CONNECTION_STRING='Server=tcp:YOUR_SERVER.database.windows.net,1433;Database=YOUR_DATABASE;UID=YOUR_USER;PWD=YOUR_PASSWORD;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;'
-python src/web/app.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r .\src\web\requirements.txt
+$env:SQL_SERVER = azd env get-value SQL_SERVER
+$env:SQL_DATABASE = azd env get-value SQL_DATABASE
+Remove-Item Env:AZURE_CLIENT_ID -ErrorAction SilentlyContinue
+python .\src\web\app.py
 ```
 
-以安全方式替換佔位符。複製的 `.env` 檔案 <strong>不會由此應用程式自動載入</strong>
-。請改為在目前的 Shell 中匯出變數。
-如要從手提電腦連線至 Azure SQL，請暫時只允許自己的公用 IP：
+`.env.sample` 是參考資料， <strong>不會自動載入</strong>. 應用程式會建立
+加密連線字串，並由獨立的主機名稱/及資料庫設定組成，並為
+每個連線提供新的 Entra 存取權杖。ODBC 連線集區已停用，避免意外重用已關閉的權杖驗證連線。
+每個連線提供新的 Entra 存取權杖。ODBC 連線集區已停用，避免意外重用已關閉的權杖驗證連線。
 
-```bash
-SQL_SERVER=$(azd env get-value SQL_SERVER_NAME)
-MY_IP=YOUR_PUBLIC_IP
-az sql server firewall-rule create -g "$RG_NAME" -s "$SQL_SERVER" \
-  -n AllowMyLearningIP --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
-```
+## 監視及疑難排解
 
-測試後移除此規則：
+應用程式使用 **Microsoft OpenTelemetry Distro**, ，這是
+Microsoft Learn 目前對新的 Python 插樁及 OpenCensus 遷移所建議的方案。
+它會在 Flask 之前初始化，並只選取具名的 `database_app` 記錄器。
+Application Insights 設定由基礎結構提供，不會提交
+連線字串或列印部署輸出。
 
-```bash
-az sql server firewall-rule delete -g "$RG_NAME" -s "$SQL_SERVER" -n AllowMyLearningIP
-```
+當
+`APPLICATIONINSIGHTS_CONNECTION_STRING` 存在時，系統會啟用 Flask 請求自動遙測和具名應用程式記錄。這 <strong>並不會</strong> 設定
+SQL 稽核、SQL 相依性跨度、警示或私人網絡。本機測試會
+停用遙測。同一個處理程序中不要同時初始化 Microsoft 和 Azure Monitor
+Distro，亦不要啟用重複的 App Service 自動插樁。
 
-在此範例目錄中進行可選的容器測試：
-
-```bash
-docker build -t sql-flask:local src/web
-docker run --rm -p 8000:8000 -e SQL_CONNECTION_STRING sql-flask:local
-```
-
-此映像會使用與其 Bookworm 基礎映像相符的 Debian 12 套件存放庫安裝
-Driver 18，初始化資料庫一次，然後啟動 Gunicorn。
-
-## 監控和疑難排解
-
-啟用/疑難排解啟動問題時，請追蹤 App Service 檔案系統應用程式記錄：
-
-```bash
-az webapp log config --name "$WEB_NAME" --resource-group "$RG_NAME" \
-  --application-logging filesystem --level information
-az webapp log tail --name "$WEB_NAME" --resource-group "$RG_NAME"
-```
-
-此程式碼會透過舊版 OpenCensus 處理常式匯出應用程式 <strong>記錄追蹤</strong> 。
-它不會設定自動的 Flask 請求/相依性追蹤、Live Metrics、
-SQL 稽核、診斷設定或警示。這些都需要另外設定。
-如需新的檢測，建議使用 Azure Monitor OpenTelemetry。
-
-在 Application Insights Logs 中發出 API 要求後：
+發出請求後，請查看 Application Insights Logs，並預留資料擷取延遲時間：
 
 ```kusto
-traces
+requests
 | where timestamp > ago(1h)
-| where message contains "products" or message contains "Health check"
-| project timestamp, message, severityLevel
+| project timestamp, name, resultCode, success
 ```
 
-請預留資料擷取延遲時間。Request 資料表或 Live Metrics 活動並非此純記錄檢測的
-完成準則。
+• **映像部署失敗:** 請檢查 azd 版本、Docker、ACR 端點輸出和登錄角色指派傳播情況。傳播完成後 `azd deploy` 重試；不要啟用登錄管理員密碼。
+• **ODBC 錯誤:** 映像會安裝 Driver 18 和 `libgssapi-krb5-2`。原生開發需要相同的受支援驅動程式；只安裝 pyodbc 並不足夠。
+• **引導程序失敗:** 請確認 CLI 身分和訂用帳戶與 azd 相符，檢查 `SQL_CLIENT_IP`，然後重新執行掛鈎。掛鈎會刻意隱藏原始認證/和驅動程式例外。
+  故障只會回報 SQLSTATE 和數值 SQL 錯誤代碼，不會回報驅動程式的
+  訊息。SQLSTATE `42000` 配合 SQL 代碼 `40615` 表示 SQL 防火牆拒絕連線。
+  透過 Proxy 存取的 HTTPS IP 回報服務，可能會回報與 SQL
+  TDS 連線所用的對外位址不同的公用 IP。請私下核實實際的/SQL 用戶端對外位址，並只允許該確切 IPv4 位址；
+  疑難排解時切勿將防火牆範圍擴大至所有用戶端位址。
+  疑難排解時切勿將防火牆範圍擴大至所有用戶端位址。
+• **Health 回傳 503:** 請檢查結構描述、包含式使用者 SID、SELECT 授權和 SQL 防火牆。切勿停用 TLS 驗證來繞過連線錯誤。
+  執行階段記錄只會包含 SQLSTATE 和數值 SQL 代碼。若登入失敗，
+  請確認 SQL SID 編碼的是所選受控識別的 **用戶端 ID**.
+  引導程序會刻意拒絕 SID 不同的現有使用者；管理員必須先檢視並
+  重新建立該範例使用者，而非在沒有提示的情況下
+  重新對應。
+• **結構描述變更:** 更新管理員引導程序/遷移並重新執行掛鈎。 `azd deploy` 單獨使用此掛鈎刻意無法變更結構描述。
 
-- **找不到驅動程式:** 請在執行階段檢查 `pyodbc.drivers()` 並安裝受支援的 Microsoft ODBC 驅動程式。單靠 Python 套件並不足夠。
-  。
-- **連線失敗:** 請檢查 SQL 設定、認證、防火牆及所選的
-  訂用帳戶。請勿為了繞過錯誤而停用加密。
-- **找不到 products 資料表:** 請確認已部署 Bicep 啟動命令；
-  單獨啟動 `gunicorn app:app` 會略過初始化。
-- **套件建置失敗:** 請使用 Python 3.11，或提供原生建置所需的先決條件。
-- **零價格資料:** 零是有效的十進制價格；序列化時必須表示為 0.0，
-  而非 `null`.
+## 練習、成本及清理
 
-## 實作練習
+嘗試查詢不存在的產品 ID，然後以管理員身分透過 SQL Query
+Editor 將某項產品的價格設為零。 `/products/1` 應回傳 `0.0`，而不是 `null`.
+完成後還原原本價格。請勿使用正式環境資料進行練習。
 
-### 練習 1：驗證找不到產品時的行為
+B1 App Service、Basic SQL 和 Basic ACR 會持續產生費用；Log Analytics
+資料擷取和儲存亦可能增加成本。停止 Web App 不會停止 App Service
+方案費用。請參閱 [定價計算機](https://azure.microsoft.com/pricing/calculator/).
 
-**起點:** 已部署的 API 和 `WEB_URL` 以上內容。
-**目標:** 分辨資料列不存在和資料庫故障。
-使用以上命令要求 `/health` 以及 `/products/999` 。
-**成功準則 / 回應:** 健康狀態為 200，不存在的產品為 404 (而非 500 或 503).
-**常見問題:** 誤以為找不到回應代表 SQL 連線故障。
+**教學用簡化設定:** 已啟用 SQL 公用網絡。 `AllowAzureServices`
+會允許來自其他客戶訂用帳戶的 Azure 流量，以及
+此應用程式的流量，但仍須通過 Entra 授權。 `DeveloperBootstrap` 會允許你提供的
+單一 IP 位址，並會保留該設定，讓重新執行引導程序時/可進行本機開發。
+不再需要時請移除該規則，或使用 azd 移除整個範例。
+正式環境亦需要 API 驗證、私人/範圍網絡、正式的
+遷移、可觀測性檢視、備份/復原測試和相依項目更新。
 
-### 練習 2：變更預先填入的值
-
-**起點:** 已連線至範例資料庫的 Azure SQL 查詢編輯器。
-**目標:** 展示 API 資料儲存在 SQL 中，而非處理程序記憶體中。
-
-```sql
-UPDATE products SET price = 0 WHERE id = 1;
-SELECT id, name, price FROM products WHERE id = 1;
-```
-
-要求 `${WEB_URL}/products/1`. **成功準則:** 價格為 `0.0`，而非 `null`.
-還原該值：
-
-```sql
-UPDATE products SET price = 1299.99 WHERE id = 1;
-```
-
-**常見問題:** 編輯 Python 種子資料清單不會更新 SQL 中已有的資料列。
-請勿對生產資料庫執行結構描述/或資料練習。
-
-### 練習 3：新增唯讀計數端點
-
-**起點:** `src/web/app.py`.
-**目標:** 使用不含參數的彙總查詢擴充 API。
-請在 `if __name__ == '__main__':` 區塊之前加入：
-
-```python
-@app.route('/product-count')
-def product_count():
-    from contextlib import closing
-    with closing(get_db_connection()) as conn, closing(conn.cursor()) as cursor:
-        cursor.execute("SELECT COUNT(*) FROM products")
-        return jsonify({'count': cursor.fetchone()[0]})
-```
-
-執行 `azd deploy web`，然後要求 `${WEB_URL}/product-count`.
-**成功準則:** 傳回 200，並附有 `{"count":5}` ，且資料庫仍是原本預先填入資料的狀態。
-**常見問題:** 變更路由後忘記重新部署。
-生產環境中請加入錯誤處理/和測試；此簡短練習著重於查詢。
-
-## 成本、生產環境缺漏及清理
-
-佈建期間，B1 App Service 和 Basic 資料庫都會收費。停止
-Web App 並 <strong>不會</strong> 停止 App Service 方案的收費。記錄和儲存空間也可能增加費用。
-請使用 [Azure 定價計算機](https://azure.microsoft.com/pricing/calculator/)
-查閱目前的區域定價。切換至 F1 也需要停用 `alwaysOn`;
-這並非只需一行設定即可直接替換的方案。SQL 無伺服器不會自動免費。
-
-生產環境工作包括採用最低權限原則的應用程式身分識別 (而非 SQL 管理員),
-驗證/授權、私人網絡、安全的遷移、連線
-集區/生命週期檢視、遙測、稽核、警示、測試及復原程序。
-Redis 快取和額外資料表是開發構想，並非已實作的練習。
-
-在此範例目錄中執行：
-
-```bash
+```powershell
+$Group = azd env get-value AZURE_RESOURCE_GROUP
+$Server = azd env get-value SQL_SERVER_NAME
+az sql server firewall-rule delete -g $Group -s $Server -n DeveloperBootstrap
+# A future azd provision recreates the declared firewall rule.
 azd down
 ```
 
-查看刪除提示，並確認專用資源群組已移除。
-請勿刪除包含無關資料的群組。
+檢視刪除提示，只移除此範例專用的資源。
+使用以下命令移除你自己的本機測試映像 `docker image rm database-app:local`.
 
-[容器範例](../../../../examples/container-app) ·
-[AI 開發](../../docs/chapter-02-ai-development/README.md) ·
-[課程首頁](../../README.md) · [回報問題](https://github.com/microsoft/AZD-for-beginners/issues)
+## 官方參考資料
+
+已於 **2026-12-10**.
+檢視實作所依據的以下資料來源。雲端部署、Entra 驗證/權限和遙測資料擷取仍
+須透過實際訂用帳戶驗證；本機模擬無法證明這些項目正常運作。
+
+• [Python 穩定版本](https://www.python.org/downloads/)
+• [Microsoft OpenTelemetry：Python 設定](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python)
+• [Microsoft OpenTelemetry Distro 原始碼](https://github.com/microsoft/opentelemetry-distro-python)
+• [使用 azd 的 App Service 容器](https://learn.microsoft.com/azure/developer/azure-developer-cli/app-service-containers)
+• [azd 掛鈎](https://learn.microsoft.com/azure/developer/azure-developer-cli/azd-extensibility)
+• [Linux 上的 ODBC Driver 18](https://learn.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server)
+• [ODBC Entra 存取權杖](https://learn.microsoft.com/sql/connect/odbc/using-azure-active-directory)
+• [使用 SID 和 TYPE 的 CREATE USER](https://learn.microsoft.com/sql/t-sql/statements/create-user-transact-sql)
+• [Azure SQL Entra 設定](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure)
+
+[容器範例](../../../../examples/container-app) · [課程首頁](../../README.md)
 
 ---
 
